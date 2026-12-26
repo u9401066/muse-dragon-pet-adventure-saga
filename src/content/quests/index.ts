@@ -43,6 +43,7 @@ import m5StillHolding from './m5-still-holding.json';
 import m5ThirtySevenLamps from './m5-thirty-seven-lamps.json';
 import m5ThirtySeventh from './m5-thirty-seventh.json';
 import m5UnlitHill from './m5-unlit-hill.json';
+import m6BurnedSoup from './m6-burned-soup.json';
 import m6ElevenNames from './m6-eleven-names.json';
 import m6FoldCorner from './m6-fold-corner.json';
 import m6HundredCopies from './m6-hundred-copies.json';
@@ -285,6 +286,7 @@ export const files: readonly unknown[] = [
   m5ThirtySevenLamps,
   m5ThirtySeventh,
   m5UnlitHill,
+  m6BurnedSoup,
   m6ElevenNames,
   m6FoldCorner,
   m6HundredCopies,

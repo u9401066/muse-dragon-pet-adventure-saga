@@ -1,0 +1,696 @@
+{
+  "questId": "m6-burned-soup",
+  "title": "希爾薇留下的一鍋湯",
+  "curriculum": [
+    "綜 Bb-III-1",
+    "社 Cc-III-1"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 10,
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "小龍",
+  "note": "希爾薇走了，爐子上還有一鍋湯。你想留著，等她回來再喝。",
+  "needs": [
+    "done:m6-fold-corner"
+  ],
+  "cast": {
+    "apprentice": "諾拉",
+    "cyrus": "賽勒斯",
+    "veda": "維達"
+  },
+  "beats": [
+    {
+      "object": "soup-pot",
+      "at": "a01",
+      "until": "b01",
+      "objective": "爐子上的湯還是熱的。去看看火"
+    },
+    {
+      "object": "north-road",
+      "at": "b01",
+      "until": "c01",
+      "objective": "北邊的路口有人在喊名字，一個一個喊。去看看是誰"
+    },
+    {
+      "object": "pack",
+      "at": "c01",
+      "until": "d01",
+      "objective": "背包放在椅子上。今天要做什麼，沒有人告訴你"
+    },
+    {
+      "object": "copy-board",
+      "at": "d01",
+      "objective": "要出門了。去布告架，把牆上那十一個名字再抄一次"
+    }
+  ],
+  "adds": [
+    {
+      "id": "pack",
+      "kind": "clue",
+      "name": "你的背包",
+      "interior": "guest-room",
+      "at": [
+        3,
+        6
+      ],
+      "sprite": "detail-mail-bag",
+      "when": "before",
+      "talk": [
+        "背包站得好好的，帶子都扣好了。你一直沒有去動它。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "soup-pot",
+      "talk": [
+        "鍋底還是有一塊黑黑的，刷不掉。維達說不要緊，煮湯一樣好喝。"
+      ]
+    },
+    {
+      "object": "north-road",
+      "talk": [
+        "旗子插在路口，晨起點名。喊到她的時候，牠會多停一下。"
+      ]
+    },
+    {
+      "object": "copy-board",
+      "talk": [
+        "你抄名單的時候，有一個字寫歪了。你把它圈起來，在旁邊再寫一次。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "諾拉隔天就要回書庫去了。她抱了你一下，抱得很緊，骨頭筆戳到你的耳朵。她說，有信就寄到書庫，她每天都會去看信箱。",
+      "en": "Nora has to go back to the library the next day. She gives you a tight hug, and her bone pen pokes your ear.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "你要不要跟我一起走？……我知道，你要等她。那你記得吃飯。我講起來沒有她講的好聽，可是你要記得。",
+      "en": "Will you come with me? I know, you want to wait for her. Then remember to eat. It sounds better when she says it, but remember.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "車子走了以後，走廊忽然變得很長。小龍的腳步聲一聲一聲，叩，叩，叩，從這一頭走到那一頭，每一聲都聽得很清楚。",
+      "en": "After the cart leaves, the hall seems very long. You can hear each step of the dragon's feet from one end to the other.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "tale",
+      "title": "一直加水",
+      "text": "湯是胡蘿蔔、大蔥和麵餅的。\n\n第一天你沒有喝。你把鍋蓋打開看了一下，又蓋回去。你跟小龍說，這鍋湯要留著，她說看一眼，看一眼不會很久，她回來一定很冷，要喝熱的。\n\n你坐在爐子旁邊，看著火。火不可以太大，太大會滾；也不可以太小，太小會熄掉。你從前沒有看過這件事有多麻煩。你只知道，你每次走進來，湯都是熱的。\n\n湯少了一點，你加一碗水。\n\n維達把別的鍋子都搬到院子裡去煮，把這個爐子留給你。四十個學徒要吃飯，她一天來來回回跑很多趟，一句也沒有抱怨。她把麵包放在你旁邊，看看鍋子，什麼也沒有說，第二次來的時候，把麵包拿走，換了一塊新的。這種時候跟人家說話，人家也聽不見，她好像知道。\n\n晚上你睡在廚房的地板上，每隔一會兒就醒來添柴。小龍貼著爐子，把半邊的背烤得熱熱的，再翻過來，貼著你。\n\n第二天，湯已經不太像湯了。加了太多次水，胡蘿蔔煮成軟軟的一團，麵餅化掉了。你嚐了一口，淡淡的，幾乎沒有味道。你想加鹽，把鹽罐子拿起來，想起它昨天早上壓著一張紙，就又放回去了。\n\n「她每次都放多少？」你問小龍。\n\n小龍想了想，把爪子伸出來，用三根指頭捏了一下，在鍋子上面撒了撒。「這樣，」牠說，「然後她會看你一眼，再放一點點。」\n\n「為什麼要看我一眼？」\n\n「我不知道。」小龍說，「可是她每次都有看。」\n\n你捏了一點鹽，放下去。你抬起頭，沒有人可以看。你沒有再放第二次。\n\n第二天晚上刮風，每一次門響，你們兩個都坐起來。是風。又響了，還是風。後來響了很久，你跑去開門，是莉亞的那隻咖啡色的母雞，站在門檻上，歪著頭看你。\n\n第三天下午，陽光從窗戶照進來，照在你的膝蓋上，暖暖的。你想著，再一碗水就好，等一下就去提。水桶在門邊，走過去只要七步。你把頭靠在牆上，想閉一下眼睛。\n\n是那個味道把你叫醒的。\n\n一開始你還以為在做夢，夢裡面有人在燒東西。然後你就跳起來了。廚房裡都是煙，鍋子發出吱吱的聲音。你去抓鍋耳朵，燙到手，又去找布。等你把鍋子拿下來，放在石頭地上，一切都已經安靜了。\n\n你把鍋蓋掀開。\n\n一滴湯也沒有了。鍋底黑黑的一圈，中間黏著一片胡蘿蔔，切得很整齊，跟別的一樣大小，只是變成黑的。\n\n你蹲在那裡看著它。你守了三天，就是不想讓它變成這樣。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "小龍走過來，把頭伸進鍋子裡，聞了很久。牠抬起頭的時候，鼻子上都是黑的。",
+      "en": "The dragon puts its whole head into the pot. When it looks up, its nose is black.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我喜歡焦掉的。真的。焦掉的比較香。",
+      "en": "I like burned soup. Really. It smells better this way.",
+      "listen": "burned",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "牠說完就低下頭去舔，沿著鍋邊，舔了一圈，又舔了一圈。牠舔得很用力，尾巴都豎起來了。後來牠停下來，嘴巴裡含著一塊黑黑的東西，沒有吞下去。",
+      "en": "It licks all around the pot, very hard. Then it stops. There is something black in its mouth, and it can't swallow it.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "……我吃不完。",
+      "en": "I can't finish it.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你說沒關係。你把鍋子搬到井邊，用沙子、用稻草、用指甲，刷了一個下午。水很冰，你的手指凍得紅紅的。小龍在旁邊替你提水，提一次，灑一半。",
+      "en": "You carry the pot to the well and scrub it all afternoon with sand and straw. The water is icy. The dragon brings you more, and spills half.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "choice",
+      "prompt": "太陽快下山了，鍋底還有一塊黑的。爐子空著，你們還沒有吃晚餐。",
+      "options": [
+        {
+          "text": "再煮一鍋，照她的樣子煮",
+          "next": "ax1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "cooked-again"
+            }
+          ]
+        },
+        {
+          "text": "先去找維達，跟她說你把湯煮乾了",
+          "next": "ay1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "told-veda"
+            }
+          ]
+        }
+      ]
+    },
+    "ax1": {
+      "type": "narration",
+      "text": "你切胡蘿蔔，切得有大有小。你捏了三根指頭的鹽，撒下去，看了小龍一眼，再放一點點。小龍喝了一口，眼睛眨了好幾下。",
+      "en": "You cut the carrots, some big and some small. You add salt, look at the dragon, and then add a little more.",
+      "next": "ax2"
+    },
+    "ax2": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "好鹹。……再給我一碗。",
+      "en": "It's so salty. Give me one more bowl, please.",
+      "next": "az1"
+    },
+    "ay1": {
+      "type": "narration",
+      "text": "維達聽你說完，沒有說沒關係，也沒有說你應該早一點叫她。她把自己碗裡的麵餅撈出來，分成三份，請你們坐下。",
+      "en": "Veda listens to you. She doesn't say that it's all right. She takes the dumplings out of her own bowl and shares them with you.",
+      "next": "ay2"
+    },
+    "ay2": {
+      "type": "line",
+      "speaker": "veda",
+      "text": "我看不見字以後，每天早上都把那本書翻開，坐在前面等，等字自己回來。等了大半年，什麼事也不敢去做，怕一走開，它們剛好就回來了。",
+      "en": "When I couldn't see the words any more, I sat by that book every morning. I waited for them for half a year. I was afraid to do anything else.",
+      "next": "ay3"
+    },
+    "ay3": {
+      "type": "line",
+      "speaker": "veda",
+      "text": "後來有一天，廚房缺人削蘿蔔，我就去了。……字沒有回來。可是那天的蘿蔔湯，是我煮的，大家都有吃飽。",
+      "en": "Then one day the kitchen needed help with the carrots, so I went. The words didn't come back. But I made the soup that day, and everyone ate well.",
+      "next": "az1"
+    },
+    "az1": {
+      "type": "narration",
+      "text": "那天晚上你睡在床上。你把那張便條從口袋裡拿出來，又看了一次。「湯在爐上。」你想了很久，才發現，她從來沒有說，要你留給她。",
+      "en": "That night you sleep in your bed. You read her note again. \"The soup is on the stove.\" She never asked you to save it for her.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第二天天還沒有亮，你聽見外面有人喊。喊得很遠，聲音啪啪的，像布在風裡面抖。喊一個名字，停一下。再喊一個，停一下。",
+      "en": "Before sunrise you hear a voice outside. It sounds like cloth in the wind. It calls a name, waits, and calls another.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你們跑到北邊的路口。一輛翻倒的車子斜在水溝裡，桌椅掉了一地。路中間站著一面旗，墨線爬滿了整塊布，只剩下一個角還是紅的。補丁大大小小，十幾塊。",
+      "en": "You run to the north road. A cart lies in the ditch. In the middle of the road stands a flag, covered with black lines.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "我認得牠！是哨站的那面旗子！牠會點名，點到我，我有說「有」！",
+      "en": "I know it! It's the flag from the East Post! It called my name, and I said, \"Here!\"",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "哨站撤掉以後，東西一車一車運回來，牠大概是半路上掉的。沒有大門可以守，沒有人可以點名，牠又忘記自己是誰了。牠把旗桿橫過來，擋住整條路。",
+      "en": "The post was closed, and they were taking everything home. With no gate and no soldiers, the flag has forgotten itself again.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "「哈根。」牠喊，停一下。「佛列。哥文。尤安。」沒有人回答，牠抖得更厲害了。後來牠把旗角抬起來，對著你們這邊，喊了第五個名字。",
+      "en": "\"Hagen,\" it calls. \"Fred. Gawen. Ewan.\" Nobody answers. Then it lifts one corner toward you and calls a fifth name.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "「希爾薇。」",
+      "en": "\"Sylvie.\"",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "路上好安靜。小龍的嘴巴張開來，要替她喊「有」。你把手放在牠的頭上，搖搖頭。你們在哨站學過的，別人替他答的，不算。",
+      "en": "The road is silent. The dragon opens its mouth to say \"Here\" for her. You shake your head. If someone else answers for you, it doesn't count.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "旗子又喊了一次。喊完，墨線一下子爬到最後那個紅色的角上。旗桿離開地面，朝著你們掃過來。你往旁邊看，平常這個時候，那裡會有一面盾牌。",
+      "en": "It calls her once more. Then the black covers the last red corner, and the pole swings at you. You look to your side. There should be a shield there.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "要有人站在前面！……沒有人。沒有人站前面！",
+      "en": "Someone has to stand in front! But there's no one. No one is in front!",
+      "listen": "front",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "小龍往左邊跳，你往右邊跳，兩個人撞在一起。你爬起來，深深吸一口氣，張開嘴巴，從第一個字開始念牠的名字。",
+      "en": "The dragon jumps left, you jump right, and you bump into each other. You stand up, take a breath, and begin its name.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "battle",
+      "foe": "torn-banner",
+      "tune": {
+        "level": 6,
+        "share": 0.35,
+        "verse": "旗在人在旗倒人扶"
+      },
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "你念到一半，旗桿就到了。你被撞開，滾進路邊的草裡，嘴巴裡都是泥。你念出來的那幾個字，紅了一下，又一個一個暗掉了，後面沒有人接。",
+      "en": "You get through half of the name before the pole hits you. You roll into the grass. The words turn red, and go dark again.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我來噴火！火可以把字照亮，你念後面！我準備好了，你念！",
+      "en": "I'll use my fire! It can light up the words! You read the rest. I'm ready!",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "battle",
+      "foe": "torn-banner",
+      "tune": {
+        "level": 6,
+        "share": 0.35,
+        "verse": "晨起點名無一遺漏"
+      },
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "後半段念完了。可是小龍的火慢了一步，噴出來的時候，前半段已經不見了。牠急得又噴了一次，噴到水溝裡，冒出一大團白煙。",
+      "en": "You finish the second half. But the dragon's fire comes too late, and the first half is gone. The next fire goes into the ditch.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "旗子舉得高高的，轉了一圈，找不到可以打的東西，又開始從頭點名。你們躲在翻倒的車子後面，兩個人都在喘。小龍的肚子一鼓一鼓的。",
+      "en": "The flag turns around and begins to call its names again. You hide behind the cart, breathing hard.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "tale",
+      "title": "站得很歪",
+      "text": "「都是我太慢。」小龍說。\n\n「是我念太快。」你說。\n\n你們兩個都沒有看對方。車輪還在慢慢地轉，吱，吱，吱。\n\n從前是怎麼樣的呢？你想。從前你從來沒有想過這件事。從前她會說一聲「來」，然後盾牌就在那裡了。你站在盾牌後面，不必看旗桿，不必看腳下，只要看著字，一個一個念。你以為喚名就是把名字念對。\n\n原來有一個人，每一次都替你看著其他所有的東西。\n\n「她都怎麼站？」你問。\n\n小龍歪著頭想。牠從車子後面走出來，走到空地上，轉過身，面對著你。\n\n「先這樣，」牠把左邊的前腳往前踩，「然後，這隻腳在後面，要斜斜的。然後她會低一點。然後，」牠把一片翅膀拉到前面，彎起來，擋住自己的半張臉，「這樣。」\n\n牠站得好歪。左腳太前面，右腳太後面，屁股翹著，尾巴找不到地方放。牠的翅膀才那麼一點大，連牠自己都遮不滿。風一吹，牠就晃一下。\n\n「還有，」牠從翅膀後面露出一隻眼睛，很小聲地說，「她會說，『在我後面。』」\n\n你的鼻子忽然酸酸的。\n\n「你怕不怕？」你問。\n\n「怕。」小龍說，「她也怕。」\n\n「她跟你說的？」\n\n「沒有。可是我每次都站在她腳旁邊。」牠說，「她的腳，每次都會先抖一下，然後就不抖了。我看過好多次。」\n\n你不知道這件事。你跟她一起走了四年，你在她的背後，看過她的斗篷，她的緞帶，她的盾牌。你從來沒有看見她的腳。\n\n外面又喊到第四個名字了。\n\n你站起來，拍掉膝蓋上的泥。「這一次不要急。」你說，「你先站好。你站好了，我再念。你沒有站好，我就不念，我等你。」\n\n「要是牠打過來了呢？」\n\n「那我就等你站好再念。」\n\n小龍想了一下，點點頭。牠走出去，走到路中間，走到那面比牠高十倍的旗子前面。牠踩出左腳，踩出右腳。牠的腳抖了一下。\n\n牠把翅膀舉起來，吸了一口氣，用牠最大的聲音，喊了一句話。\n\n「在、我、後、面！」\n\n喊得太用力，喊到破掉了，尾巴還絆到自己的腳。牠晃了一下，又晃了一下。\n\n牠站住了。\n\n你在牠後面。你這一次沒有先看字。你先看牠的四隻腳，一隻，兩隻，三隻，四隻，都踩在地上。\n\n「好。」小龍說。\n\n你張開嘴巴，開始念。",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "battle",
+      "foe": "torn-banner",
+      "tune": {
+        "level": 6,
+        "share": 0.4,
+        "verse": "旗在人在旗倒人扶晨起點名無一遺漏"
+      },
+      "next": "b19"
+    },
+    "b19": {
+      "type": "narration",
+      "text": "十六個字，一口氣念到底。火跟著最後一個字一起到，把整面布照得透亮。墨線從中間往外退，紅顏色一圈一圈地回來了。旗桿慢慢放低，靠在路邊的石頭上。",
+      "en": "You read all sixteen words in one breath. The fire arrives with the last one. The black lines draw back, and the red returns.",
+      "listen": "breath",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "小龍還舉著翅膀，不敢放下來。你跟牠說好了，可以了。牠問，真的嗎？你說真的。牠的四隻腳一起軟掉，坐在地上。",
+      "en": "The dragon is still holding up its wing. You tell it that it's over. \"Really?\" it asks. Then all four legs give way at once.",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "narration",
+      "text": "旗子認出你們了。牠抖抖身上的灰塵，站直，又從頭點一次名，這一次聲音很清楚。哈根，佛列，哥文，尤安，牠都說了一句：「到家。」喊到第五個，牠停下來，旗角朝著你。",
+      "en": "The flag knows you now. It calls the names again. \"Hagen. Fred. Gawen. Ewan. All home,\" it says. At the fifth name it stops and waits.",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "choice",
+      "prompt": "旗子在等你告訴牠，第五個人在哪裡。",
+      "options": [
+        {
+          "text": "「她去看一眼，還沒有回來。」",
+          "next": "bx1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "flag-not-back"
+            }
+          ]
+        },
+        {
+          "text": "「我不知道她在哪裡。」",
+          "next": "by1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "flag-do-not-know"
+            }
+          ]
+        }
+      ]
+    },
+    "bx1": {
+      "type": "narration",
+      "text": "旗子把「還沒有回來」念了一遍。牠把那一格空著，沒有劃掉，也沒有寫別的。然後牠跳到路口的石頭堆裡，自己站好，面向北邊。",
+      "en": "The flag says it after you: \"Not back yet.\" It leaves her place open. Then it jumps to the roadside and stands facing north.",
+      "next": "bz1"
+    },
+    "by1": {
+      "type": "narration",
+      "text": "旗子想了一會兒。「不知道」，牠點名點了幾十年，沒有人這樣回答過。後來牠把那一格空著，跳到路口的石頭堆裡，自己站好，面向北邊。",
+      "en": "The flag thinks. In all its years nobody has ever answered, \"I don't know.\" It leaves her place open, and stands by the road, facing north.",
+      "next": "bz1"
+    },
+    "bz1": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠要在這裡等她！那我們就不用在這裡等了。……是不是？我們可以去做別的事了，是不是？",
+      "en": "It will wait for her here! So we don't have to. Right? We can go and do something else. Right?",
+      "next": "bz2"
+    },
+    "bz2": {
+      "type": "narration",
+      "text": "你看著那條路。太陽出來了，路很長，兩邊的草上都是水珠。你說，對。說完，你的肚子咕嚕叫了一聲，小龍的也叫了一聲。",
+      "en": "You look down the long, wet road. \"Right,\" you say. Then your stomach makes a noise, and so does the dragon's.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你回到廚房，把椅子上的背包搬到桌上，把帶子一條一條解開。一個星期了，你還沒有打開過。",
+      "en": "In the kitchen you put your bag on the table and open it. It has been there for a week, and you haven't touched it.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "水袋，繩子，火石，一小包鹽，你的乾襪子，六塊麵餅，硬得像木頭了。最底下有一本舊本子，封面用線縫過。是她的勤務紀錄，去年的寫完了，這一本才用到一半。她沒有帶走。",
+      "en": "There is water, rope, salt, and six dumplings as hard as wood. At the bottom you find a notebook. It is her duty book. She has left it behind.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我們說好了，寫著誰的紙，要先給那個人看。這一本是她寫的，寫的是她。……那我們可以看嗎？",
+      "en": "We made a promise about papers. She wrote this about herself. So are we allowed to look?",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你想了想，看見有一頁夾著東西，是一片乾掉的蔥。那一頁折了角，朝著外面，一打開就會先看到。她要是不想讓你看，不會這樣放。你跟小龍說，只看這一頁。",
+      "en": "One page has a folded corner. It opens there by itself. She must have left it that way for you. \"Only this page,\" you say.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "passage",
+      "title": "希爾薇的勤務紀錄，三月",
+      "text": "三月一日　晴。書塔。學徒搬進三樓。煮湯，學徒喝兩碗。\n\n三月三日　陰。修大門的門軸。學徒晚餐喝一碗，跟我說了很多話。\n\n三月五日　晴。補毯子。學徒下樓，喝半碗。\n　　　　　問他寫了什麼。他說想不起來。\n　　　　　我去數了樓梯。六十四級。他說今天好像只走了一半。\n\n三月八日　雨。劈柴。學徒沒有下樓。湯放在樓梯上，拿回來的時候冷了。\n　　　　　幼龍替他喝了。\n\n三月十日　晴。那間屋子。我靠著門，沒有坐。\n　　　　　晚上學徒沒有睡。換蠟燭一枝。\n\n三月十一日　晴。學徒說，不知道。\n　　　　　沒有吃午餐，沒有吃晚餐。看了他三次，都面向牆壁。\n\n三月十三日　晴。雞舍修好。\n　　　　　學徒替我綁頭髮。歪的。沒有拆。\n\n三月十四日　知道了。\n　　　　　煮湯。學徒說不要第二碗。\n\n　　（沒有寫日期。）\n　　　　　麵餅六塊。水袋滿。襪子一雙，補好。毯子厚的那一條給他。\n　　　　　天氣：看早上的霧，霧往上走，會晴。霧貼著地，會下雨。\n　　　　　歇腳：走到腳痛以前就要歇。他不會說，要看他的左邊鞋子，會拖地。\n　　　　　守夜：幼龍先睡。牠說牠不睏的時候，就是睏了。\n\n　　本人：",
+      "questions": [
+        {
+          "id": "m6-burned-soup-c05-1",
+          "level": "infer",
+          "prompt": "希爾薇為什麼要去數樓梯？",
+          "choices": [
+            "她想在冬天以前，把整座樓梯重新修一次",
+            "她跟維達打賭，猜一猜樓梯一共有幾級",
+            "他說只走了一半，她想知道他是不是太累了",
+            "她要算一算，端湯上去會不會冷掉幾分"
+          ],
+          "answer": 2,
+          "explanation": "前一行寫他想不起自己寫了什麼。又說樓梯好像少了一半，她就真的去數了一遍，把兩件事記在一起。"
+        },
+        {
+          "id": "m6-burned-soup-c05-2",
+          "level": "interpret",
+          "prompt": "「歪的。沒有拆。」這五個字最可能在說什麼？",
+          "choices": [
+            "結打得太緊，她怎麼拆也拆不下來",
+            "結打得不好，可是她很喜歡，就留著",
+            "結打得不好，她很生氣，懶得去管它",
+            "結打得太鬆，過了不久就自己散開了"
+          ],
+          "answer": 1,
+          "explanation": "她平常連緞帶的方向都很講究。歪了，她看得出來，也自己會綁，卻沒有重綁。"
+        },
+        {
+          "id": "m6-burned-soup-c05-3",
+          "level": "infer",
+          "prompt": "沒有寫日期的那一段，她是寫給誰看的？",
+          "choices": [
+            "寫給要自己上路的學徒，和小龍",
+            "寫給自己，免得半路上忘記帶東西",
+            "寫給諾拉，請她照著準備一份行李",
+            "寫給維達，提醒她明天要煮什麼菜"
+          ],
+          "answer": 0,
+          "explanation": "裡面說「給他」「要看他的左邊鞋子」「幼龍先睡」，都是她平常替你們做、以後要你們自己做的事。"
+        },
+        {
+          "id": "m6-burned-soup-c05-4",
+          "level": "retrieve",
+          "prompt": "「本人」後面寫了什麼？",
+          "choices": [
+            "寫了艾薇兩個字",
+            "寫了一切都很平安",
+            "寫了哪一天回來",
+            "什麼也沒有寫"
+          ],
+          "answer": 3,
+          "explanation": "她每天寫學徒喝幾碗、睡得好不好，寫到自己，只寫了「本人」，後面空著。"
+        }
+      ],
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你把那一頁看了三遍。喝兩碗，喝一碗，喝半碗，沒有下樓。她把你每天喝了幾碗湯都寫下來了。你在樓上抄了一百四十一頁，一頁也沒有寫到她。",
+      "en": "You read the page three times. She wrote down every bowl that you ate. Upstairs you copied one hundred and forty-one pages, and not one was about her.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "「本人」是什麼意思？",
+      "en": "What does \"myself\" mean here?",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你說，就是她自己。她本來要寫自己今天怎麼樣，寫到那裡，不知道要寫什麼。小龍把爪子放在空著的地方，放了一會兒，又拿開，沒有留下印子。",
+      "en": "It means Sylvie, you say. She wanted to write how she was, and didn't know what to say. The dragon puts one claw on the empty space, and takes it away.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "維達在門口叫你，有一封信，從書庫來的，今天早上跟著送紙的車一起到。信封上寫著：「給還在等的人。」是諾拉的字，寫得有一點趕。",
+      "en": "Veda calls you from the door. There is a letter from the library. \"To the one who is still waiting,\" it says. It is Nora's writing.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "passage",
+      "title": "諾拉的第一封信",
+      "text": "　　我到了。貝絲在門口就問我：「希爾薇呢？」我說了。她把毛巾捏在手上捏了好久，然後去把門前的臺階刷了一遍。她難過的時候都會刷東西。\n\n　　我去問墨婆婆，摺角底下那兩個字，她認不認得。她正在裝訂一本書，我把我抄的那一張給她看。她看了一眼，說：「字寫得很好。」我說，寫這封信的人，讓一個小孩按了封蠟。墨婆婆的針停住了。她說：「小孩子發燒的時候，讓她的手有事做，她就不會哭。」\n\n　　我問她怎麼知道。她說，不知道。她那天下午把同一頁縫了三遍。\n\n　　沒有人從書庫的路上看到希爾薇。\n\n　　你跟我說過，老師的爸爸媽媽幫人寫信，右邊都留一條寬邊。我這一張也留了，三根手指寬。你寫在旁邊，請送紙的車帶回來，就不用另外找紙了。\n\n　　要寫真的。你從前寫信給我，十封有九封都寫「我很好」。\n\n　　　　　　　　　　　　　　　　　　　諾拉",
+      "questions": [
+        {
+          "id": "m6-burned-soup-c10-1",
+          "level": "infer",
+          "prompt": "諾拉寫「我說了」，後面貝絲去刷臺階。貝絲為什麼這樣做？",
+          "choices": [
+            "她覺得臺階太髒，怕客人會滑倒",
+            "她在生諾拉的氣，不想跟她說話",
+            "她想讓希爾薇回來的時候走得穩",
+            "她心裡難過，又不知道要說什麼"
+          ],
+          "answer": 3,
+          "explanation": "諾拉在後面補了一句：「她難過的時候都會刷東西。」手上有事做，人比較站得住。"
+        },
+        {
+          "id": "m6-burned-soup-c10-2",
+          "level": "interpret",
+          "prompt": "信上沒有寫墨婆婆是誰。照她說的話和做的事來看，哪一個想法最小心？",
+          "choices": [
+            "她一定就是寫這封急信的人，只是不肯說出來",
+            "她覺得那兩個字寫得很醜，所以不想再看一次",
+            "她可能照顧過一個發燒的孩子，自己卻想不起來",
+            "她那天太累了，所以才會把同一頁縫了三遍"
+          ],
+          "answer": 2,
+          "explanation": "她說得出孩子發燒的時候要怎麼做，又說不知道自己怎麼會知道。信上只寫到這裡，還不能說一定是誰。"
+        }
+      ],
+      "next": "c11"
+    },
+    "c11": {
+      "type": "choice",
+      "prompt": "右邊空著三根手指寬。你拿起筆，寫下第一句。",
+      "options": [
+        {
+          "text": "「湯被我燒焦了。」",
+          "next": "cx1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "wrote-burned"
+            }
+          ]
+        },
+        {
+          "text": "「我很好。」",
+          "next": "cy1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "wrote-fine"
+            }
+          ]
+        }
+      ]
+    },
+    "cx1": {
+      "type": "narration",
+      "text": "寫完這一句，後面的就自己跑出來了。燒焦的鍋子，路口的旗子，小龍站得很歪。寬邊不夠寫，你轉過來，沿著紙的下面繼續寫，寫到字都擠在一起。",
+      "en": "After that line the rest comes by itself. You write about the pot, the flag, and the dragon. You fill the whole margin and go on along the bottom.",
+      "next": "cz1"
+    },
+    "cy1": {
+      "type": "narration",
+      "text": "你看著那三個字。小龍也看著，牠說：「我們沒有很好啊。」你把它劃掉，沒有塗黑，還看得見。在下面寫：「湯被我燒焦了。」後面的就自己跑出來了。",
+      "en": "\"But we are not fine,\" says the dragon. You cross it out. Under it you write, \"I burned the soup.\" After that, the rest comes by itself.",
+      "next": "cz1"
+    },
+    "cz1": {
+      "type": "narration",
+      "text": "信交給送紙的車，你回到桌子前面。你找了一張紙，學她的樣子，把明天要做的事寫下來。以前都是天亮了就有粥，粥喝完就出發，你從來不知道，這些事情是有順序的。",
+      "en": "You give the letter to the driver. Then you take a sheet of paper and plan tomorrow, as she did. You used to wake up, and there was breakfast. You never knew that all this had an order.",
+      "next": "cz2"
+    },
+    "cz2": {
+      "type": "order",
+      "prompt": "自己安排上路的第一天。看看她寫的那幾行，把一天的事排好。",
+      "items": [
+        "天剛亮，看霧往哪裡走，決定要不要帶油布",
+        "出門以前，煮好粥，把水袋裝滿",
+        "走到左邊的鞋子快要拖地，坐下來歇一歇",
+        "太陽還高，先找有水、風又吹不到的地方",
+        "趁看得見，撿柴、生火、煮湯",
+        "小龍說牠不睏的時候，叫牠先睡，你先守夜"
+      ],
+      "hint": "想想哪一件事沒有先做，後面那一件就做不成",
+      "explanation": "先看天氣，才知道帶什麼；先裝水，路上才有得喝；趁天還亮找地方、撿柴，湯才煮得成。這裡面隨便一件排錯了，也不會怎麼樣，只是會淋雨，會多走一點路，會吃冷的。",
+      "next": "cz3"
+    },
+    "cz3": {
+      "type": "tale",
+      "title": "練習走一天",
+      "text": "你們先練習了一天。\n\n你把順序排得很好，寫得很整齊，結果出門的時候忘了帶那張紙。\n\n霧往上走，所以不會下雨。你很有把握地說：「不用帶油布。」中午下了一場雨，很小，下得很認真。你們躲在一棵樹底下，小龍說，牠覺得這個霧有一點貼著地，牠早上就想說了，可是你好像很確定。\n\n「你下次要說。」你說。\n\n「你下次要問。」小龍說。\n\n後來雨停了，你們走到一個岔路口。左邊那條比較寬，右邊那條有車輪的印子。從前走到這種地方，她會停一下，看看太陽，看看樹，然後說「這邊」。你也停下來，看看太陽，看看樹。太陽在雲後面，樹就是樹。\n\n「這邊。」你說。\n\n那條路走了兩公里，走到一個池塘。池塘裡有一隻鵝，很兇，追了你們一百步。\n\n「剛才那邊才對。」小龍一邊跑一邊說。\n\n「我知道！」你一邊跑一邊說。\n\n跑完，你們兩個坐在草地上喘，忽然都笑了起來。你笑到肚子痛，笑到後來，不知道為什麼，眼淚一直掉。小龍不笑了，牠把下巴放在你的腿上，等你掉完。牠沒有問。\n\n傍晚你撿柴，撿到的一半是溼的。火生了五次。湯煮出來的時候，天已經全黑了，你們看不見碗裡有什麼，只知道是熱的。你想起那本子上寫的，把左邊的鞋子脫下來看，鞋底磨破了一塊。你走到腳痛才停下來的。要是她在，她中午以前就會說，我累了，我們歇一下。\n\n她每次都說是她累了。\n\n「我不睏。」小龍說。\n\n「你先睡。」你說。\n\n牠張開嘴巴要說什麼，打了一個好大的哈欠，頭就掉下去了。\n\n你抱著膝蓋坐在火旁邊。四周黑黑的，每一個聲音都很大。樹枝斷了一聲，你抓起一根木柴，站起來。是一隻兔子。你又坐下來。過了一會兒，你發現自己坐的地方，背靠著樹，面對著路，火在旁邊，不在前面，這樣眼睛才看得到黑的地方。\n\n沒有人教過你要這樣坐。你看她這樣坐了四年。\n\n今天的事，你數了一遍。看天，煮粥，裝水，看路，看鞋子，找地方，撿柴，生火，煮湯，守夜。十件。你做錯了六件。\n\n這十件事，她一天也沒有跟你說過，她正在做。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "三月二十四日早上，霧往上走。你問小龍，牠說牠也覺得是往上走。你還是帶了油布。",
+      "en": "On the morning of March twenty-fourth, the mist is going up. You ask the dragon, and it thinks so, too. You take the raincoat anyway.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你沒有往北邊走。你想了好幾天。她去看的是她的事，她說看一眼，沒有說你可以跟去。你手上也有一件你自己的事，還沒有做完。",
+      "en": "You don't take the north road. You have thought about it for days. She has gone to see about her own life. And you have something of your own to finish.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "你站在布告架前面，把牆上那十一個名字再抄一次，一個一個寫清楚，在後面空出一大塊，等著寫字。寫到康拉，寫到丹諾，寫到塔米，筆在紙上慢下來了。",
+      "en": "At the board you copy the eleven names once more. This time you leave a wide empty space after each one.",
+      "listen": "space",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "你輸給賽勒斯那天，桌子上有牆上的名字，有月報，有你的手札。你把看得見的證據都拿出來了，只有一樣你沒有。你從來沒有去問過那十一個人。",
+      "en": "When you lost to Cyrus, you brought out every paper that you had. But there was one thing that you never did. You never asked those eleven people.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "有人在看你。你抬起頭，三樓那扇很大的窗子開著，賽勒斯站在窗邊，手裡拿著筆。他看見你的背包，慢慢走下來了，走到門口的臺階上，沒有再往前。",
+      "en": "Someone is watching you. Cyrus stands at the big window with a pen in his hand. He comes slowly down to the front steps, and stops there.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "騎士的事，維達告訴我了。……我那裡有三封信，寄去東邊每一個還有人住的村子，請他們看見她，就請她喝一碗熱的。",
+      "en": "Veda told me about the knight. I have written to every village in the east. If they see her, I asked them to give her something hot.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "你沒有想到他會這麼做。你把抄好的名單舉起來給他看，說：「我要去問他們。」",
+      "en": "You never thought that he would do that. You hold up your list for him to see. \"I'm going to ask them,\" you say.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "他站在那裡，從第一個名字看到最後一個。他的嘴唇動了動，你知道他在想什麼，怕打雷的，愛吃栗子的，不吃胡蘿蔔的。",
+      "en": "He reads from the first name to the last. His lips move. You know that he is thinking of thunder, and chestnuts, and carrots.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "塔米膽子小，敲門要輕一點。……問完，請告訴我。不管他們說什麼。我是真的想知道。",
+      "en": "Tammy is easily scared, so please knock softly. And when you have asked them, tell me. I want to know, whatever they say.",
+      "listen": "knock",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "你說好。小龍已經走到前面去了，走了幾步，回過頭來，把左腳往前踩，右腳斜斜的放在後面，歪歪的站在路中間，等你。",
+      "en": "\"I will,\" you say. The dragon has already gone ahead. It turns around and stands in the middle of the road, a little crooked, waiting for you.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "ending",
+      "endingId": "stand-crooked",
+      "title": "小龍站在前面，站得很歪",
+      "entry": "我一直替那鍋湯加水，想等希爾薇回來，第三天還是煮乾了。哨站的旗子在路口點名，沒有人擋在前面，小龍學她站到最前面，站得很歪，一個名字念了三次才念完。她的本子裡，每天都寫我喝了幾碗湯。我要去問牆上那十一個人。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    }
+  }
+}
