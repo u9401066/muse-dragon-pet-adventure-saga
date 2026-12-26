@@ -38,7 +38,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   const { fresh, read } = shelf(readings.filter((r) => !isSea(r)), save.player.grade, progress), sea = seaOpen(progress) ? shelf(readings.filter(isSea), save.player.grade, progress) : undefined;
   const done = [...read, ...(sea?.read ?? [])];
   const proofs = tab === 'finds' ? evidenceOf(scripts, progress) : [], clues = tab === 'finds' ? cluesOf(progress) : [];
-  const people = quests.flatMap((x) => (x.thread !== 'main' && x.remembers && stateOf(x, progress) === 'done' ? [x.remembers] : []));
+  const people = quests.flatMap((x) => (x.remembers && stateOf(x, progress) === 'done' ? [x.remembers] : []));
   const stamps = stations.filter((s) => save.progress.flags.includes(stampOf(s.id)));
   const roads = walked(progress.roads);
   const listen = (id: string) => heardIn(scriptOf(id)).some((h) => voice.canSay(h.key)) && <button type="button" className="quiet small" onClick={() => onDictate(id)}>和希爾薇練聽寫</button>;

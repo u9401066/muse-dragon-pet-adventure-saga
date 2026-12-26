@@ -41,6 +41,9 @@ export const routes: Rule[] = [
     'count-them-in':['letters','昨晚最後來的客人吃到了餅。你看，他在籃底寫了自己的名字。'],
     'just-knocking':['bread','剛才有人敲門。我開門一看，旅店把籃子送回來了，裝滿了熱餅！'],
   }},
+  { id:'level', from:'m3-stone-measure', to:'seven-wells', object:'ore-cart', endings:{
+    'small-three':['stones','車板上有人用粉筆畫了石磨鎮的石斗，旁邊寫著：「裝滿了，要刮平。」推車的人每一車都照著做。'],
+  }},
   { id:'fourth', from:'q3-fourth-bell', to:'east-post', object:'stone-table', endings:{
     'bell-soup':['soup','第四聲鐘響的時候，哨兵也學港邊的人，替繞遠路的人留了一碗。'],
     'bell-barrels':['rope','從港口運來的紅桶都到了。這捆繩子，剛好打了六個結。'],

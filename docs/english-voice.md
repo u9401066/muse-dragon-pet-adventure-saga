@@ -46,7 +46,7 @@
 | 中文 | 英文 | | 中文 | 英文 |
 |---|---|---|---|---|
 | 寇爾（看門人） | Cole | | 柯爾（代號 kole） | 和 Cole 同音，臺詞裡避開不念名字 |
-| 尼爾（兩位同名） | Niall | | 蒂絲、歐本、小豆 | Tess、Oben、Bean |
+| 尼爾、路易（石磨鎮凳腳下的木板） | Niall、Louis | | 蒂絲、歐本、小豆 | Tess、Oben、Bean |
 | 柯提 | the cobbler | | 賽勒斯、葛蘭 | Lord Cyrus、Lord Glenn |
 | 灰渡 | Greyferry（中文直接說出地名時才用） | | 那個地方 | that place |
 | 信使莉芙 | rider | | 老信使 | courier |

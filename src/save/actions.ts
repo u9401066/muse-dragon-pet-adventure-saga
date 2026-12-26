@@ -73,6 +73,8 @@ export type GameAction =
   | { type: 'time'; mode: TimeMode }
   /** 讀的篇幅：短一點（3）或長一點（5）。決定先走哪條路、哪些對手標「困難」 */
   | { type: 'grade'; /** 讀到第幾卷；三年級到國一 */ grade: 3 | 4 | 5 | 6 | 7 }
+  /** 把自己的名字簽在書上 */
+  | { type: 'sign'; name: string }
   | { type: 'sound'; on: boolean }
   | { type: 'voice'; on: boolean }
   | { type: 'encounters'; on: boolean }
@@ -427,6 +429,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     }
     case 'time': save.settings.time = action.mode; break;
     case 'grade': save.player.grade = action.grade; add(progress.flags, volumeFlag(action.grade)); progress.lighthouses = lightsOf(save); break;
+    case 'sign': { const name = action.name.trim().slice(0, 12); if (name) save.player.name = name; break; }
     case 'voice': save.settings.voice = action.on; break;
     case 'autoSkills': save.settings.autoSkills = action.on; break;
     case 'encounters': save.settings.encounters = action.on; break;

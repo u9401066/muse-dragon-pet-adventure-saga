@@ -1,0 +1,767 @@
+{
+  "questId": "m5-thirty-seven-lamps",
+  "title": "三十七種打燈法",
+  "curriculum": [
+    "英 D-III-2",
+    "國 Ad-III-1",
+    "社 Ab-III-3"
+  ],
+  "grade": 5,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "turnback-reef",
+  "giver": "船長",
+  "note": "新的燈語簿少了停頓的小黑點，是管燈的瑪芮大人拿掉的。哈維船長說，那本簿子他也幫忙抄過，要把從前的事說給你們聽。",
+  "needs": [
+    "done:m5-how-long-dark"
+  ],
+  "cast": {
+    "captain": "船長",
+    "dorrie": "朵兒",
+    "bill": "比爾",
+    "hella": "海菈",
+    "leo": "里歐"
+  },
+  "beats": [
+    {
+      "object": "captain-table",
+      "at": "a01",
+      "until": "b01",
+      "objective": "哈維船長說，他還有一件事沒講。到他家靠窗的桌子旁邊坐下來"
+    },
+    {
+      "object": "lamp-desk",
+      "at": "b01",
+      "until": "c01",
+      "objective": "里歐家留著從前各家的打燈法。到小燈臺的書桌，看看箱子裡有什麼"
+    },
+    {
+      "object": "stop-boat",
+      "at": "c01",
+      "until": "d01",
+      "objective": "每條船的旁邊都畫著一條白線。到停石號旁邊，問船長那條線是誰畫的"
+    },
+    {
+      "object": "tl-captain",
+      "at": "d01",
+      "objective": "太陽快下山了，船長站在旗桿旁邊看海。去聽他把最後一段說完"
+    }
+  ],
+  "adds": [
+    {
+      "id": "tl-captain",
+      "kind": "npc",
+      "sprite": "sailor",
+      "name": "船長",
+      "at": [
+        18,
+        18
+      ],
+      "when": "before",
+      "talk": [
+        "“Sit down. It is a long story.” 坐吧，這件事要說很久。",
+        "名字說出來以後，全村的人都在叫。早上到現在，我已經回頭十九次了。"
+      ]
+    },
+    {
+      "id": "tl-lists",
+      "kind": "clue",
+      "sprite": "ledger",
+      "name": "三張舊名單",
+      "at": [
+        5,
+        5
+      ],
+      "room": "captain-room",
+      "when": "after",
+      "talk": [
+        "三個港的船長寫的名單，用一顆石頭壓著。船長那一張最短，上面有一隻狗，還有一個欠他錢的麵包師。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "stop-boat",
+      "talk": [
+        "船邊那條白線，比爾又重新描了一遍。旁邊多了五道小橫線，是他用水桶量出來的。",
+        "「一次最多坐五個大人。狗算半個。」比爾寫的。"
+      ]
+    },
+    {
+      "object": "bill",
+      "talk": [
+        "瑪芮大人拿掉小黑點，是怕大家看錯。……我本來想罵她的，現在不知道要罵誰。",
+        "我量過了，停石號坐五個人剛剛好。第六個人要等下一趟，就算是我也一樣。"
+      ]
+    },
+    {
+      "object": "leo",
+      "talk": [
+        "三十七種打法，我都收回箱子裡了。大家照新的打，舊的也不可以丟，不然以後沒有人看得懂從前的紙。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "夾進簿子裡的那張小紙，墨水乾了。船長一早又把它拿出來看，看完泡了一壺茶，把椅子一張一張拉開，請你們坐下。「有一件事，」他說，「那天晚上我沒有說完。」",
+      "en": "The ink on the little paper was dry. The captain made tea. \"There is one more thing,\" he said.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "captain",
+      "expr": "sad",
+      "text": "“I helped.” 新簿子上沒有小黑點，這件事我也有份。四百零七年，那本新簿子做好了，是我幫忙抄的。我抄了四十本。",
+      "en": "I helped. The new book has no dots, and I copied it forty times.",
+      "listen": "copied",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "小黑點是你弄不見的？可是你那天晚上說，你自己一停一停都在數！",
+      "en": "You took away the dots? But you counted every stop that night!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "哈維船長年輕的時候替潮塔開船。那時候在塔裡管燈的，是一個比他小三歲的女人，叫瑪芮。現在大家叫她瑪芮大人，五位塔主裡，燈和船都歸她管。",
+      "en": "When he was young, Captain Harvey sailed for the Tide Tower. The woman with the lamps was called Maree.",
+      "next": "a04b"
+    },
+    "a04b": {
+      "type": "narration",
+      "text": "你認得這個名字。去年一月，在晚鐘號旁邊的小燈島上，有個女人隔著一扇門教過你燈語。那就是瑪芮大人。她每個字都肯教，只有 No，她每次都說改天再教。",
+      "en": "You knew that name. Last year, Maree taught you lamp words through a closed door. But she never taught you \"No.\"",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dorrie",
+      "text": "她真的跟你說過話？爸爸每天晚上打燈問她，她從來不回答。我還以為她很兇。",
+      "en": "She really talked to you? My father asks her every night, but she never answers.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“She answered everyone.” 從前不是這樣。不管半夜幾點，不管多小的船，只要打燈問她，她一定回答。我沒有看過比她更會回答的人。",
+      "en": "She answered everyone. It was a big ship or a small boat, and she always answered.",
+      "listen": "small",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "他從櫃子最底下翻出一張紙，邊上都黃了。那是新簿子的第一頁，瑪芮自己寫的序。抄四十本的時候多抄了一張，他捨不得丟，跟著他搬了三次家。",
+      "en": "He found an old yellow page. It was the first page of the new book, and Maree wrote it.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "新版燈語簿的序",
+      "text": "請讓每個人都看得懂。\n\n我十三歲那年，有一天起霧，我家的船和隔壁家的船在海上碰面。我爸爸打燈說：「你先過。」隔壁家也打燈說了一句話。照我們家的打法，那句話也是「你先過」。照他們家的打法，那是「我先過」。兩條船都沉了。\n\n那時候沿海有三十七家人守燈，三十七家有三十七種打法。後來我划著小船，一家一家去學，學了十二年，才把每一家的打法都學會。\n\n可是學會的只有我一個人。霧裡碰面的人，不會先問我。\n\n所以這本新的簿子，各家自己的打法全部拿掉，以後海上只用一種。\n\n停幾下的小黑點，我也拿掉了。去年一整年，有二十三次，收燈的人數錯停幾下。有兩次，船因此開上了礁石。停頓太難數，手冷的時候會數錯，心急的時候也會數錯。\n\n以後要說兩句話，請分兩次打。先打第一句，等對方打燈說「懂了」，再打第二句。這樣誰也不用數。\n\n一定有人會說，我拿掉的是他阿公教他的。我知道。我們家的打法是我媽媽教我的，我第一個劃掉。\n\n剛學三天的孩子，也看得懂這本簿子。這是我想要的。\n\n　　　　　　　　　　　　　　　瑪芮　四百零七年",
+      "glossary": [
+        {
+          "word": "守燈",
+          "meaning": "看顧燈塔或燈臺，替船照路"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-thirty-seven-lamps-p01-1",
+          "level": "retrieve",
+          "prompt": "照這本新簿子，要說兩句話的人應該怎麼打燈？",
+          "choices": [
+            "停久一點，再打第二句話",
+            "兩句話接在一起，打快一點",
+            "等對方說懂了，再打第二句",
+            "請旁邊的人幫忙打第二句"
+          ],
+          "answer": 2,
+          "explanation": "序裡寫著：「以後要說兩句話，請分兩次打。先打第一句，等對方打燈說『懂了』，再打第二句。」新的辦法不必數停幾下，所以「停久一點」是舊的辦法。"
+        },
+        {
+          "id": "m5-thirty-seven-lamps-p01-2",
+          "level": "infer",
+          "prompt": "瑪芮為什麼決定把停頓的小黑點拿掉？",
+          "choices": [
+            "常有人數錯停幾下，害船出事",
+            "小黑點寫起來太占紙的地方",
+            "她學了十二年，還是學不會停",
+            "各家都說，不喜歡停下來等"
+          ],
+          "answer": 0,
+          "explanation": "她寫了理由：「去年一整年，有二十三次，收燈的人數錯停幾下。有兩次，船因此開上了礁石。」她是為了少出事才拿掉的。"
+        },
+        {
+          "id": "m5-thirty-seven-lamps-p01-3",
+          "level": "interpret",
+          "prompt": "「我們家的打法是我媽媽教我的，我第一個劃掉。」她寫這一句，最想讓讀的人知道什麼？",
+          "choices": [
+            "她家的打法很難，早就該丟了",
+            "她跟媽媽吵過架，不想再用了",
+            "她覺得別人家的打法比較好看",
+            "她要大家丟掉的，自己也丟了"
+          ],
+          "answer": 3,
+          "explanation": "前一句是「一定有人會說，我拿掉的是他阿公教他的。我知道。」她知道大家會捨不得，才說自己家的那一種，第一個就劃掉了。"
+        },
+        {
+          "id": "m5-thirty-seven-lamps-p01-4",
+          "level": "evaluate",
+          "prompt": "要是有一個地方沒有拿到新簿子，還照舊的辦法打燈，會發生什麼事？",
+          "choices": [
+            "他們會先問對方看不看得懂",
+            "他們停的那一段，對方不會寫下來",
+            "他們的燈會太暗，船上看不見",
+            "他們只會打一句話，不會打兩句"
+          ],
+          "answer": 1,
+          "explanation": "舊的辦法用停頓把兩句話分開；新簿子沒有停頓的記號，收燈的人不會寫，兩句話就黏在一起了。你們前幾天看過的 “No help.”，就是這樣來的。"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你本來準備好要生氣了。你把那一頁從頭讀到尾，又讀了一遍，想找一句可以罵的，沒有找到。幼龍也看著那張紙，尾巴垂在椅子旁邊。",
+      "en": "You wanted to be angry. You read the page two times. There was not one bad word.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "她說要分兩次打，還要等對方說懂了。那天晚上，岸上的人為什麼沒有分兩次？",
+      "en": "She said to send two messages. Why did the people on the shore send only one?",
+      "listen": "messages",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "captain",
+      "expr": "sad",
+      "text": "“They had the old book.” 新簿子我送過很多地方，那邊的燈手收下了，放在架子上。他說，我阿公教我的，我用了四十年，沒有看錯過。",
+      "en": "They had the old book. The lamp man there said, \"My grandfather taught me the old way.\"",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那兩邊都沒有做錯？那要怎麼辦？",
+      "en": "So nobody was wrong? Then what can we do?",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "沒有人回答。船長把茶喝完，說里歐家就是那三十七家裡的一家。從前瑪芮去學燈，在他們家住了九天，當時里歐還是個孩子，他一定記得。",
+      "en": "\"Leo's family is one of the thirty-seven,\" said the captain. \"Maree stayed with them for nine days.\"",
+      "listen": "family",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "小燈臺裡，里歐把你們要問的話聽完，從樓梯底下拖出一個木箱，吹掉上面的灰。箱子裡是三十七張硬紙，每一張畫著一家人的打燈法，有的角上還沾著飯粒。",
+      "en": "Leo pulled out a box with thirty-seven cards. Each card showed one family's way to use a lamp.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "leo",
+      "text": "這些是瑪芮大人畫的。她那年二十八歲，我九歲。她就睡在這張書桌底下，一醒來，就叫我阿公再打一次給她看。",
+      "en": "Maree drew these when she was twenty-eight. She slept under this desk.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dorrie",
+      "expr": "excited",
+      "text": "同一句「請讓路」，有三十七種！這一家好短，一下就打完了。這一家好長，我手都要斷了！",
+      "en": "\"Please move\" has thirty-seven ways! This one is short, and this one is so long!",
+      "listen": "short",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "里歐把三十七張紙在地上排開，排得沒有地方站了。他把燈調暗，要你坐在書桌前面，手放在擋板上。「你現在三十五歲，剛剛做了一個決定。」他說，「海上只能留一種。你來選。」",
+      "en": "Leo put the cards on the floor. \"Now you are Maree,\" he said. \"You can keep only one. You choose.\"",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "瑪芮坐在三十七張紙中間",
+      "text": "四百零七年的冬天，潮塔最上面那一層還沒有睡。\n\n你是瑪芮。你的手指凍得紅紅的，地上排著三十七張紙，是你划著一條小船，一家一家學回來的。每一張你都記得是在哪裡學的。這一張，是在一條漏水的船上，那家的奶奶一邊舀水一邊教你。那一張，教你的人只有七歲，他教一次要收一塊糖。還有一張，你去了五次，人家都不肯開門。第六次你幫他們補好了漁網，那家的爸爸才站在門口，舉起燈，打了一次給你看。只打一次。你在回家的船上，一路用手指頭在膝蓋上練。\n\n桌上另外有一疊紙，比較小。那是去年一年裡，各地送來的壞消息。\n\n三月，白帆號把停三下看成停七下，以為話說完了，掉頭走了，後面還有半句：「有礁石。」\n\n五月，燈手打了一個噴嚏，少數了兩下。\n\n八月，兩條船，一條說自己停了七下，一條說只有五下，到了岸上還在吵，吵到兩家的孩子不准一起玩。\n\n最底下那一張寫得最短。「船已經修好，人都還在，請不要難過。」寫信的人自己手斷了，還叫你不要難過。\n\n一共二十三張。你把它們照月份排好，又看了一遍。\n\n門口站著一個年輕的船長，抱著空白的簿子等你。他叫哈維，是來抄新簿子的。\n\n「還沒有好嗎？」他問。\n\n「快了。」\n\n「各家的人都說，不要動他們的。」哈維說，「我今天早上在港口聽到的。他們說，瑪芮這個人很好，就是管太多。」\n\n你沒有生氣。你也不想動。你拿起最靠近自己的那一張紙，那是你們家的。「請讓路」，短、短、長，最後多亮一下。多的那一下沒有什麼用處，是你媽媽加的。她說，請人家幫忙，最後要笑一下。\n\n十三歲那年起霧，你爸爸打的就是這一種。\n\n你把紙放回地上，跟別的紙排在一起，排得一樣齊。\n\n「哈維，」你說，「要是只能留一種，你會留誰家的？」\n\n年輕的船長抓了抓頭，看看地上，又看看你，看了很久。\n\n「留誰家的，別的三十六家都會不高興。」他說。\n\n「我知道。」\n\n「有人會說妳連停都要管。」\n\n「停是最難的。」你說，「亮著的時候，大家都看得見。黑的時候，每個人心裡數的都不一樣快。」你把那二十三張紙往他那邊推了一點，「我數得很準，你也數得很準。可是收燈的人，不會每次都是我們。」\n\n哈維把紙拿起來，一張一張看。看到最底下那一張，他把帽子拿了下來。\n\n「那妳還是要選。」他說。\n\n窗戶外面，海上有一盞很小的燈亮了。有人在問路。你站起來，走到大燈前面，拉開擋板，回答了他。那個人又問一次，你又回答一次。他停得太短了，你不確定他說完了沒有，你舉著手，在黑裡面等。\n\n一，二，三，四。\n\n等他真的走遠了，你才坐回來。\n\n「要選。」你說，「不選，明年還會有二十三張。你坐下來，今天晚上先抄第一頁。」",
+      "glossary": [
+        {
+          "word": "舀水",
+          "meaning": "用瓢子或碗把水裝起來倒出去"
+        },
+        {
+          "word": "擋板",
+          "meaning": "燈前面的小門，一開一關，燈就一亮一暗"
+        }
+      ],
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "你是瑪芮。三十七種「請讓路」，海上以後只能用一種。你想留……",
+      "options": [
+        {
+          "text": "最短的那一種。船快要撞上的時候，沒有時間打長的。",
+          "next": "b05a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "lamps-short"
+            }
+          ]
+        },
+        {
+          "text": "最長的那一種。慢一點沒關係，看得清楚最要緊。",
+          "next": "b05b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "lamps-long"
+            }
+          ]
+        },
+        {
+          "text": "自己家的那一種。我最熟，教起來最快。",
+          "next": "b05c",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "lamps-own"
+            }
+          ]
+        }
+      ]
+    },
+    "b05a": {
+      "type": "narration",
+      "text": "你選了最短的。朵兒拿它打給比爾看，比爾瞇著眼睛說：「你剛剛有打嗎？」里歐點點頭。「從前也有人這樣說。」他說，「眼睛不好的老燈手，一眨眼就錯過了。」",
+      "en": "You chose the short one. Dorrie used it, and Bill said, \"Did you do it yet?\"",
+      "listen": "yet",
+      "next": "b06"
+    },
+    "b05b": {
+      "type": "narration",
+      "text": "你選了最長的。朵兒拿它打給比爾看，還沒有打完，比爾已經走到她面前了。「從前也有人這樣說。」里歐說，「起大風的晚上，還沒打完，兩條船就碰在一起了。」",
+      "en": "You chose the long one. Dorrie was not finished, and Bill was already in front of her.",
+      "next": "b06"
+    },
+    "b05c": {
+      "type": "narration",
+      "text": "你選了瑪芮家的。里歐沒有說話，把另外三十六張一張一張放到你手上。每放一張，就說出一家人的姓。放到最後一張，他說：「這是我阿公的。你留你家的，那他呢？」",
+      "en": "You chose Maree's own card. Leo asked, \"And what about my grandfather's card?\"",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "「她後來哪一種也沒有留。」里歐說，「她重新編了一種，不長也不短，三十七家沒有人用過，她自己也沒有用過。這樣，每一家都要從頭學，連她也要。」",
+      "en": "\"She did not keep any of them,\" said Leo. \"She made a new one, and everyone had to learn it.\"",
+      "listen": "learn",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "leo",
+      "text": "我阿公氣了三個月。後來有一天起霧，他照新的打法打，對面馬上讓開了。他回來什麼也沒說，自己把這張紙收進箱子裡。",
+      "en": "My grandfather was angry for three months. Then one foggy day, the new way worked.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "bill",
+      "expr": "determined",
+      "text": "我還是覺得她不對！我來說給你們聽，她到底哪裡不對！",
+      "en": "I still think she is wrong! Let me tell you why!",
+      "listen": "wrong",
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "bill",
+      "prompt": "比爾氣呼呼地說了四句話。哪三句，和瑪芮自己寫的序對不起來？",
+      "claims": [
+        {
+          "text": "她拿掉小黑點，是嫌一點一點寫太麻煩！",
+          "evidence": "count",
+          "reply": "二十三次？……還有兩條船開上礁石。好吧，不是嫌麻煩。"
+        },
+        {
+          "text": "她叫別人丟掉阿公教的打法，自己家的一定偷偷留著！",
+          "evidence": "own",
+          "reply": "她第一個劃掉自己家的？……要是我，我一定會偷偷留。"
+        },
+        {
+          "text": "那邊的人用舊辦法打了四十年，會用舊的也很自然。"
+        },
+        {
+          "text": "她根本沒有想過，要說兩句話的人該怎麼辦！",
+          "evidence": "twice",
+          "reply": "她有想過。她連等對方說「懂了」都寫進去了。那……那我到底要罵誰？"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "count",
+          "title": "新版燈語簿的序　黑點",
+          "quote": "去年一整年，有二十三次，收燈的人數錯停幾下。"
+        },
+        {
+          "id": "own",
+          "title": "新版燈語簿的序　自己家",
+          "quote": "我們家的打法是我媽媽教我的，我第一個劃掉。"
+        },
+        {
+          "id": "twice",
+          "title": "新版燈語簿的序　兩句話",
+          "quote": "以後要說兩句話，請分兩次打。"
+        },
+        {
+          "id": "fog",
+          "title": "新版燈語簿的序　起霧",
+          "quote": "兩條船都沉了。"
+        }
+      ],
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "比爾氣也氣不起來，坐在三十七張紙中間，把腳邊那一張撿起來看。那是最慢的一種，說「請讓路」以前，要先問對方：「你今天好嗎？」他看著看著，自己笑了。",
+      "en": "Bill sat down and picked up a card. This family always asked, \"How are you today?\" first.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "太陽偏西，沙灘沒有那麼燙了。船長帶你們到停石號旁邊，蹲下來，用手指摸了摸船邊的一條白線。他每次開船以前都會摸一下。你想起三燈港的船，每一條也都畫著一樣的線。",
+      "en": "It was late in the day. The captain touched a white line on the boat. He always did this before a trip.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“When the water touches this line, no more people.” 水碰到這條線，就不可以再上人了。這也是瑪芮畫的，在四百零四年。",
+      "en": "When the water touches this line, no more people can get on.",
+      "listen": "line",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "那年秋天來了一場大風暴，三條漁船同時翻掉。瑪芮一個人划著救生船去救，船很大，坐三十五個人很穩。她從水裡拉起一個，再一個，數到三十三個，海水離船邊只剩一個手掌高。",
+      "en": "A big storm came that year. Maree went out in a boat, and she saved thirty-three people.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "浪裡面還有七個人。他們看得見她的燈，七隻手都伸得高高的。有一個人喊她的名字，她認得那個聲音，那是教她打燈的老奶奶家裡的人。",
+      "en": "There were seven more people in the water. One of them called her name.",
+      "listen": "seven",
+      "next": "ch02"
+    },
+    "ch02": {
+      "type": "choice",
+      "prompt": "你還是瑪芮。船上三十三個人，水裡七個人。你要……",
+      "options": [
+        {
+          "text": "把七個人都拉上來。一個也不能丟下。",
+          "next": "c05a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "storm-all-aboard"
+            }
+          ]
+        },
+        {
+          "text": "先把船上的人送回去，再回來接他們。",
+          "next": "c05b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "storm-two-trips"
+            }
+          ]
+        }
+      ]
+    },
+    "c05a": {
+      "type": "narration",
+      "text": "你伸出手。船長點點頭，說瑪芮也是這樣做的。她把七個人都拉上船，一共四十個。船划到一半，來了一個不大的浪，水從船邊慢慢流進來，整條船就翻過去了。",
+      "en": "You reached out your hand. Maree did the same, but a wave came and the boat turned over.",
+      "next": "c06"
+    },
+    "c05b": {
+      "type": "narration",
+      "text": "你想先划回去。船長搖搖頭，說來回要半個鐘頭，那天的水冷得像冰，等不了半個鐘頭。瑪芮沒有划走，她把七個人都拉上船，一共四十個。船划到一半，翻了。",
+      "en": "\"It takes half an hour,\" said the captain. \"The water was too cold.\" Maree took them all, and the boat turned over.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "後來別的船趕到，救起三十三個人。有七個人沒有回來，裡面有先上船的，也有後上船的。瑪芮在冷水裡找了一整夜，天亮以後才肯上岸。",
+      "en": "Other boats came and saved thirty-three people. Seven people did not come home.",
+      "listen": "saved",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "captain",
+      "expr": "sad",
+      "text": "“She painted the lines alone.” 第二天，她提著一桶白漆，沿著海岸一條船一條船畫線，畫了兩個月。後來再也沒有船因為坐太多人翻掉。",
+      "en": "The next day, she painted a white line on every boat. She painted for two months.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "bill",
+      "text": "這條線真的那麼準嗎？我們來試！奶奶，水桶借我！",
+      "en": "Is the line really right? Let's test it! Grandma, can I use your bucket?",
+      "listen": "bucket",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "海菈在岸邊用長繩拉住停石號。你們往空船裡放水桶，一桶水十公斤，放六桶，船就往下沉一根手指那麼多。從現在的水面到白線，還有五根手指。朵兒在沙上算：六十公斤，乘以五，是三百公斤。",
+      "en": "You put in six buckets of water. The boat went down one finger. The line was five fingers away.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "「一個大人大概六十公斤，」朵兒說，「三百公斤，剛好五個大人！」比爾算了算自己、海菈、里歐、朵兒，再加上老狗，正好坐得下。他很高興，抱著狗就要上船，海菈把他拎了回來。",
+      "en": "\"Five big people can sit here,\" said Dorrie. Bill wanted to bring the dog.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那第六個人呢？要是第六個人也很想上船呢？",
+      "en": "What about number six? What if he wants to get on, too?",
+      "listen": "number",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "比爾張開嘴，看看船，看看白線，又閉上了。船長把繩子接過來，慢慢收好。他說，瑪芮後來想的就是這一題。這一題，她想到現在。",
+      "en": "Bill looked at the boat and the line. \"Maree still thinks about that,\" said the captain.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "太陽快要碰到海了。船長站在旗桿旁邊，望著遠遠的東邊。那裡有一個小白點，好像是一張帆，朝著白茫茫的地方去，過了一會兒就看不見了。",
+      "en": "The sun was going down. Far away, you saw a small white sail.",
+      "listen": "sail",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "dorrie",
+      "text": "那條小船每年夏天都來！我揮手，它都不理我。爸爸打燈問它是誰，它也不回答。",
+      "en": "That boat comes every summer! I wave at it, but it never waves back.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "captain",
+      "expr": "sad",
+      "text": "“That is Maree.” 那就是她。她去量那片白又走近了多少。她一個人去，每年都去。",
+      "en": "That is Maree. She goes to see how near the white has come.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "甲板上的位子全是空的",
+      "text": "「那年一月，」船長說，「我們載的是麥子。」\n\n那是葛蘭請船隊運的糧食，從南邊幾個港口一袋一袋湊出來的，要送到大河邊的那個小地方去。船艙裝得滿滿的，船走起來很重。可是甲板上什麼也沒有放。瑪芮交代過，麥子放下以後，要是那裡有人想走，就讓他們上船。所以甲板洗得乾乾淨淨，排好了長椅，每張椅子上放著一條毯子。\n\n「我那條船，六十個位子。」他說，「毯子是我太太摺的。她怕有小孩子上船，還在每一條裡面夾了一顆糖。我出海的時候笑她，我說，人家家裡好好的，誰要來坐我們的椅子。」\n\n然後就是你們已經知道的事了。岸上的燈亮了，黑了，又亮了。照新的簿子寫下來，是 “No help.”。領頭的船打了燈，Go home，整隊的船一條接著一條轉過去。\n\n船長回頭看了一眼。甲板上六十條毯子，摺得方方正正，一條也沒有打開。他的船員裡有一個年紀最小的，才十六歲，站在長椅旁邊，問他要不要先把毯子收起來，免得溼掉。他說不用。他到現在都不知道，那時候為什麼說不用。\n\n「我是全隊最晚進港的。」他說，「瑪芮站在碼頭上等。她問我，有幾個人上船？我說，沒有。她問，他們說不用？我說，簿子上是這樣寫的。」\n\n說到「沒有」兩個字的時候，他把腋下那兩本航海簿夾得很緊，緊到封面都凹下去了。你看見了，不過沒有問。\n\n「你有沒有告訴她，你看見黑了七下？」你問。\n\n船長看著海，搖了搖頭。\n\n「我說了『簿子上是這樣寫的』。她點點頭。她看起來好像放心了。」他說，「過了幾天，軍隊的消息傳回來，她才知道。那天晚上，我看見潮塔的大燈亮了一整夜，朝著東邊，一直打同一句話。Say again. 再說一次。她打了一整夜，沒有人回答她了。」\n\n幼龍靠到你的腿旁邊。\n\n「從那以後，她就不回答了。有人打燈問路，她不回。有人打燈問她好不好，她也不回。大家問了幾次，就不問了。近海的漁船自己摸黑回家，有幾次差一點撞上。我去敲過她的門，她隔著門跟我說：『我答錯一次，那裡的燈就不亮了。我不敢再答了。』」\n\n你想起小燈島上那扇關著的門。她教過你 Yes，教過你 Wait，教了三遍也不嫌煩，就是不肯教你 No。你那時候以為，是自己學得不夠好。\n\n天邊只剩一條橘紅色的光。\n\n「可是她沒有停下來。每年冬天，她自己划小船到那片白的旁邊去，看有沒有人漂出來，有就撈。撈上來的人忘了自己叫什麼，她就讓他們住在島上，教他們做事。過了三年，她開始造大船。八條，每一條都比我那條大。一條坐一百五十個人。」\n\n「一百五十，乘以八，」朵兒扳著手指，「一千兩百個！」\n\n「要載誰？」希爾薇問。\n\n船長沒有馬上回答。他把手伸進大衣裡，拿出三張摺得很小的紙。\n\n「她也問了這一句。」他說，「她問的是我們。」",
+      "glossary": [
+        {
+          "word": "摸黑",
+          "meaning": "在黑暗中做事或走路"
+        }
+      ],
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "三張名單",
+      "text": "【四百一十七年三月，三個港的船長到潮塔開會。瑪芮大人說：「第一條船先造好，一百五十個位子。請你們寫，該讓誰上船。」每人發一張紙。】\n\n〔三燈港的船長寫的〕\n六十一人。\n我們碼頭的人，都寫上去了。他們最會游泳，也最會划船，上了船可以幫忙。\n\n〔南灣的船長寫的〕\n七十八人。\n南灣地勢最低，要是出事，我們最先淹水。人多，請見諒。\n\n〔回頭礁的船長寫的〕\n二十三人。\n我太太。她的媽媽。我弟弟一家六口。隔壁的一家五口。教我開船的老師傅。他的狗。麵包師，他還欠我兩個銀幣。……（後面還有七個名字）\n\n【潮塔的紀錄】\n三張加起來，一百六十二人。有兩個人，三燈港寫了，南灣也寫了，他們是嫁過去的姊妹。\n還是坐不下。\n\n三燈港說，南灣寫太多。\n南灣說，狗也算一個位子嗎？\n回頭礁說，那隻狗會看天氣。\n（這裡的字很亂，看不清楚。桌子翻了。）\n\n瑪芮大人把三張紙收走了。她問了最後一個問題：\n「你們的紙上，有沒有一個人，是你們不認識的？」\n沒有人回答。\n她說：「以後我自己寫。」",
+      "glossary": [
+        {
+          "word": "地勢",
+          "meaning": "地面高低的樣子"
+        },
+        {
+          "word": "見諒",
+          "meaning": "請人原諒的客氣話"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-thirty-seven-lamps-p02-1",
+          "level": "infer",
+          "prompt": "把重複的人算清楚以後，第一條船還是少了幾個位子？",
+          "choices": [
+            "八個位子",
+            "十個位子",
+            "十二個位子",
+            "二十三個位子"
+          ],
+          "answer": 1,
+          "explanation": "三張加起來是一百六十二人，有兩個人寫了兩次，所以真正有一百六十人。船上只有一百五十個位子，一百六十減一百五十，少了十個。"
+        },
+        {
+          "id": "m5-thirty-seven-lamps-p02-2",
+          "level": "interpret",
+          "prompt": "三個船長寫的理由聽起來都不一樣。哪一點卻是一樣的？",
+          "choices": [
+            "都先寫了最會游泳的人",
+            "都把自己排在最後一個",
+            "都說別的港寫得太多了",
+            "都只寫了自己認識的人"
+          ],
+          "answer": 3,
+          "explanation": "三燈港寫碼頭的人，南灣寫南灣的人，回頭礁寫家人、鄰居和師傅。瑪芮問有沒有一個是他們不認識的，「沒有人回答」。"
+        },
+        {
+          "id": "m5-thirty-seven-lamps-p02-3",
+          "level": "evaluate",
+          "prompt": "瑪芮說：「以後我自己寫。」照這份紀錄看，這個決定最可能帶來什麼新的麻煩？",
+          "choices": [
+            "船會造得太慢，趕不上時間",
+            "船長會太累，沒有力氣開船",
+            "寫錯了，旁邊沒有人看得出來",
+            "位子會變少，坐不下這麼多人"
+          ],
+          "answer": 2,
+          "explanation": "三個人一起寫會吵架，可是也會有人說「那太多了」。只有一個人寫，就沒有人在旁邊問了。這和葛蘭一個人數麥子，是差不多的事。"
+        }
+      ],
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你寫了一隻狗，還有欠你錢的人！",
+      "en": "You wrote down a dog, and a man who owes you money!",
+      "listen": "money",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“He still owes me.” 他到現在還欠著。……我寫他，是因為他每天早上都多給我一個麵包。寫的時候，我想到誰，就寫誰。寫完才發現，我沒有想到的人那麼多。",
+      "en": "He still owes me two coins. I wrote the people I knew, and I forgot so many others.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "希爾薇把三張紙看了很久。「她問得很對。」她說，「可是她收走以後，也沒有再問別人了。」風把紙吹得翹起來，船長用手掌壓著。",
+      "en": "Sylvie looked at the lists. \"She asked a good question,\" she said. \"Then she stopped asking.\"",
+      "listen": "question",
+      "next": "ch03"
+    },
+    "ch03": {
+      "type": "choice",
+      "prompt": "船長把三張紙翻過來，背面是空白的。「要是叫你來寫，」他問，「第一個，你會寫誰？」",
+      "options": [
+        {
+          "text": "「先寫家裡的人。我也會想到他們。」",
+          "next": "d07a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "lists-home-first"
+            }
+          ]
+        },
+        {
+          "text": "「先寫不會游泳的人，不管認不認識。」",
+          "next": "d07b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "lists-swim-last"
+            }
+          ]
+        }
+      ]
+    },
+    "d07a": {
+      "type": "narration",
+      "text": "你想到爸爸、媽媽、露露，還有燭匠街上每天跟你打招呼的人。你寫了四個名字就停住了。隔壁那一家，你只知道他們家門口有一盆蔥，不知道他們姓什麼。",
+      "en": "You thought about your family. Then you stopped. You did not know the name of the family next door.",
+      "next": "d08"
+    },
+    "d07b": {
+      "type": "narration",
+      "text": "「那要一個一個去問。」希爾薇說。比爾馬上舉手：「我會游泳！」朵兒問：「那你就不能上船了喔。」比爾的手慢慢放下來。他看看海，又小聲說：「……我只會一點點。」",
+      "en": "\"I can swim!\" said Bill. \"Then you can't get on,\" said Dorrie. Bill put his hand down.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "船長把三張紙重新摺好。他說，那八條大船，有七條已經有船長了。第八條，瑪芮去年叫人來問他。說到這裡，他看了一眼自己家的窗戶，忽然說天晚了，該吃東西了。",
+      "en": "\"Seven ships have a captain,\" he said. \"Last year, Maree asked me about number eight.\"",
+      "listen": "year",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他家裡有東西不想讓我們看。他剛剛摸了口袋兩次。",
+      "en": "There is something in his house. He does not want us to see it.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "那天晚上，里歐照常打燈問潮塔：「妳好嗎？」他說，從他阿公開始，每天都問一次。朵兒陪著他等。燈黑著，你們一起數，數過了七下，又數了七下，潮塔那邊沒有亮。",
+      "en": "That night, Leo's lamp asked the tower, \"How are you?\" You counted to seven two times. No lamp answered.",
+      "listen": "lamp",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "branch",
+      "if": {
+        "flag": "lists-home-first"
+      },
+      "then": "end-a",
+      "else": "end-b"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "home-first",
+      "title": "名單寫到第四個就停住了",
+      "entry": "瑪芮大人拿掉停的記號，因為一年有二十三次數錯，連自己家的打法她也第一個劃掉。她拉過四十個人上船，船翻了，才在每條船邊畫了白線。她問三個船長該載誰，大家都寫自己家裡的人。換成我來寫，也是先寫爸爸媽媽，寫到第四個就停住了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    },
+    "end-b": {
+      "type": "ending",
+      "endingId": "swim-last",
+      "title": "比爾說他只會游一點點",
+      "entry": "哈維船長說，瑪芮大人從前有問必答。那年船隊載著麥子掉頭，甲板上六十條毯子一條也沒有打開，她從此不再回答燈語，自己造八條大船。一條坐一百五十個人，要載誰？我說先寫不會游泳的，比爾馬上說他會，想了想，又把手放下來了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

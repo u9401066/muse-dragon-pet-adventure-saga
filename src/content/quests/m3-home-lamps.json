@@ -1,0 +1,829 @@
+{
+  "questId": "m3-home-lamps",
+  "title": "數到第四十一盞燈",
+  "curriculum": [
+    "國 Ba-II-2",
+    "數 N-3-2",
+    "綜 Bb-II-1"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 9,
+  "status": "published",
+  "zone": "east-post",
+  "giver": "希爾薇",
+  "note": "第一趟驢車要出發了，載你們三個回長明城。希爾薇只說好一個月，結果走了一整年。九月一日，老師要檢查功課。",
+  "needs": [
+    "done:m3-banked-fire"
+  ],
+  "cast": {
+    "hagen": "哈根",
+    "mender": "補衣服的女人",
+    "william": "爸爸",
+    "mona": "媽媽",
+    "lulu": "露露",
+    "teacher": "老師",
+    "pip": "皮普",
+    "bran": "布蘭"
+  },
+  "beats": [
+    {
+      "object": "hagen",
+      "at": "a01",
+      "until": "b01",
+      "objective": "要回家了。先去跟哈根和大家說再見"
+    },
+    {
+      "object": "hl-cart",
+      "at": "b01",
+      "objective": "驢車停在西邊的路上。上車，走三天，回長明城去"
+    }
+  ],
+  "adds": [
+    {
+      "id": "hl-cart",
+      "kind": "clue",
+      "sprite": "cart",
+      "name": "回家的驢車",
+      "at": [
+        4,
+        21
+      ],
+      "talk": [
+        "驢車停在路邊，籃子裡鋪了乾草。車上坐得下三位客人，還有兩袋烤豆子。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "hl-cart",
+      "talk": [
+        "驢車又回來了，等著載第二趟。乾草上還留著一個窩，是幼龍睡過的。"
+      ]
+    },
+    {
+      "object": "hagen",
+      "talk": [
+        "扣子？變不見了啊。我不是說過了，這次真的成功。",
+        "你寫信來，要寫清楚一點。不要寫什麼「我很好」，我看不懂。"
+      ]
+    },
+    {
+      "object": "mender",
+      "talk": [
+        "我練習過了。……還差一點點，好像就在嘴巴邊。你先說你的。"
+      ]
+    },
+    {
+      "object": "fred",
+      "talk": [
+        "聽說你把我們的名字寫進功課裡，還寫得跟別的字一樣大？……報告，知道了。"
+      ]
+    },
+    {
+      "object": "gowen",
+      "talk": [
+        "你、你把繩子的事念給全班聽？我也有在裡面？那、那我要寫信告訴我媽媽。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月二十八日清早，第一趟驢車停在院子裡。多姆塞給你一袋烤豆子，又塞了一袋，說長明城的人不會烤。露水很重，大家的鞋子都溼了，還是全部走到大門口來。",
+      "en": "August 28. The cart is ready. Dom gives you a bag of beans, and then one more. Everyone comes to the gate.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "哈根蹲下來，幫你扣斗篷。扣好了，他還蹲在那裡，看看有沒有扣歪。你發現他的胸前少了一顆銅扣，只剩一截線頭。",
+      "en": "Hagen closes the button on your cloak. Then you see it. One of his own buttons is gone.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "你的扣子呢？",
+      "en": "Where is your button?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "變不見了。我變了三十年，終於成功一次。",
+      "en": "I made it go away. Thirty years, and my trick works at last!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "補衣服的女人在後面忍住笑。你低頭一看，領口那顆扯掉的釦子已經補好了，新的那顆黃黃亮亮的，比別的大一點。你沒有說破。",
+      "en": "The mender tries not to laugh. You look down. The new button on your cloak is big and yellow. You say nothing.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "mender",
+      "expr": "gentle",
+      "text": "你叫做啥物名？",
+      "en": "What is your name?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你說了。說完，你反過來問她：「那妳呢？」她愣了一下，看看東南邊，又看看你。",
+      "en": "You tell her. Then you ask, \"And yours?\" She stops. She looks to the southeast, then at you.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "還沒想起來。你下次來，再問我一次。我會先練習。",
+      "en": "Not yet. Ask me again next time. I will practice.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "佛列和哥文站在大門兩邊敬禮，敬得好整齊。哥文忍了又忍，還是揮了手。車子動了，哈根也舉起手來，揮得好高。",
+      "en": "Fred and Gowen stand very straight. Then Gowen waves. The cart moves, and Hagen lifts his hand high.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "他的手心裡有一道紅紅的印子，還沒有全好。你看著那道印子，好像想起什麼事，可是車子轉了一個彎，就看不見他們了。",
+      "en": "There is a red line on his hand. It makes you think of something. But the cart turns, and they are gone.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "車子往西邊走，走得很慢。北邊的山坡頂上，還看得見風鈴哨塔，只剩手指頭那麼高。你翻開手札，想把這一年從頭看一遍，看到一半就睡著了。",
+      "en": "The cart goes west, very slowly. Far to the north, the Chime Tower is as small as your finger. You open your notebook to read the whole year. Soon you are asleep.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你們沒有國王，為什麼叫王國？",
+      "en": "You have no king. So why is it a kingdom?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "牠去年就問過了，那時候沒有人答得出來。現在走了一整年，還是沒有人答得出來。趕車的人想了半天，說大概是叫習慣了。希爾薇看著路，沒有說話。",
+      "en": "It asked this last year. No one knew then. No one knows now. \"We just say it,\" says the driver.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "回長明城一共五十一公里。第一天走了十八公里，第二天走了十七公里。今天還要走幾公里？",
+      "options": [
+        {
+          "text": "十六公里",
+          "next": "b05a"
+        },
+        {
+          "text": "三十三公里",
+          "next": "b05b"
+        },
+        {
+          "text": "三十五公里",
+          "next": "b05c"
+        }
+      ]
+    },
+    "b05b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那是只減掉第一天走的。第二天也走了十七公里，要再減一次。",
+      "en": "You only took away day one. Take away day two as well.",
+      "next": "b05a"
+    },
+    "b05c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "三十五是我們已經走過的。剩下的，要從五十一減掉它。",
+      "en": "That is how far we came. Take it away from fifty-one.",
+      "next": "b05a"
+    },
+    "b05a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "剩十六公里，天黑以前就到得了山坡。",
+      "en": "Sixteen more. We will be on the hill before dark.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第四十一盞燈",
+      "text": "第三天傍晚，車子爬上長明城外面的山坡，天就黑了。\n\n「停一下，」你說，「讓我數完。」\n\n趕車的人拉住驢子。整座城黑漆漆的，好像還沒有人住。然後，靠近塔的地方亮了一點。\n\n一盞，兩盞。\n\n去年冬天，你也站在這裡數過。那時候要去三燈港，城門關了，進不去。你在信上寫「我很好」，沒有寫你數了燈。\n\n光一盞接一盞，慢慢往東邊走。麵包店前面那一盞，還是隔了好久才亮。\n\n三十九，四十。\n\n第四十一盞在你家門口。它亮得特別慢，先是一小點，再慢慢變圓。\n\n這一次你看見了，燈底下站著一個人，手上拿著長桿子。他沒有走進屋裡。他把手放在眼睛上面，往山坡這邊看。\n\n那天早上你們出門，爸爸忘了把燈吹熄。後來你才知道，這一年他每天點完最後一盞，都要在底下站一會兒。媽媽叫他吃飯，他說，燈還沒有站穩。\n\n你跳下車，一直跑，一直跑，跑進東門。書包在背上打你的屁股，鞋帶也鬆了。\n\n爸爸看見你了。他想把桿子靠在牆上，靠了兩次，桿子都倒下來，他就不管它了。\n\n「我轉來矣。」你說。\n\n這是你在三燈港學來的話。船回來的時候，那裡的人都這樣喊。\n\n爸爸聽不懂。他蹲下來，把你從頭看到腳，又從腳看到頭。\n\n「高了。」他說。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "william",
+      "text": "……瘦了一點。肚子餓不餓？",
+      "en": "A little thin, too. Are you hungry?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "廚房還是那麼熱，還是那麼小。露露五歲了，她拿出一張紙，說她早就會寫你的外號了。上面寫著：「補夜人」。",
+      "en": "The kitchen is hot and small. Lulu is five now. She shows you a paper. She wrote your other name, and it is wrong again.",
+      "next": "b07a"
+    },
+    "b07a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "沒有寫錯啊。他有一次半夜起來補字，我看過。",
+      "en": "It is not wrong! I saw him mend words at night once.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "襪子呢？拿出來我看看。",
+      "en": "And your socks? Let me see them.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你把背包倒出來。去年她縫在一起的襪子，有兩雙還連在一起，線也沒有剪。媽媽拿起來聞了一下，馬上丟進水桶裡。",
+      "en": "You empty your bag. Two pairs are still sewn together. Mom smells them and drops them in the water.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "希爾薇捲起袖子，說她來煮湯。她先點火，等水滾，再放蘿蔔。媽媽喝了一口，把湯匙放下來，看著她。那是去年在這間廚房裡，媽媽教她的那一鍋，一樣也沒有少。",
+      "en": "Sylvie makes the soup. Mom tastes it and looks at her. It is the same soup she taught her last year.",
+      "next": "b10a"
+    },
+    "b10a": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "妳真的每天煮給他吃？",
+      "en": "Did you really make this for him every day?",
+      "next": "b10b"
+    },
+    "b10b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "沒有每天。有一天是您的孩子煮的，我們吃了三天的稀飯。",
+      "en": "Not every day. One day he cooked. After that we ate it for three days.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "大家都笑了。你沒有笑。這一年你寄了好多封信回家，每一封的第一句都是「我很好」。你看著湯，知道等一下就會有人問，那你在哨站好不好。",
+      "en": "Everyone laughs, but not you. All your letters home began, \"I am fine.\" Now you look at your soup.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "choice",
+      "prompt": "你放下湯匙。第十步的事，要怎麼說？",
+      "options": [
+        {
+          "text": "「我把希爾薇的手鬆開了，忘了自己叫什麼。」",
+          "next": "b13a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "hl-told"
+            }
+          ]
+        },
+        {
+          "text": "「要是我寫『我很好』，其實不好，妳會生氣嗎？」",
+          "next": "b13b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "hl-asked"
+            }
+          ]
+        }
+      ]
+    },
+    "b13a": {
+      "type": "narration",
+      "text": "你說了。你說得很快，怕停下來就說不下去了。大石頭，八步的繩子，第九步，第十步。說到幼龍喊你的名字，你的聲音變得好小。",
+      "en": "You tell them, very fast. The rock, the rope, step nine, step ten. Then your voice is very small.",
+      "next": "b14"
+    },
+    "b13b": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "你不說，我才會生氣。",
+      "en": "I will be angry if you do not tell me.",
+      "next": "b13c"
+    },
+    "b13c": {
+      "type": "narration",
+      "text": "你就從大石頭開始說。八步的繩子，第九步，第十步。媽媽沒有打斷你，一次也沒有。說到幼龍喊你的名字，你的聲音變得好小。",
+      "en": "So you tell them. The rock, the rope, step nine, step ten. Mom does not stop you, not once.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "廚房裡只剩下水滾的聲音。媽媽站起來去洗碗，洗得很慢，洗好的碗又拿起來再洗一次。那天晚上，她一句話也沒有說。",
+      "en": "No one speaks. Mom gets up and washes a bowl. Then she washes it again. She says nothing all evening.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "william",
+      "text": "這位騎士……妳把他帶回來了。",
+      "en": "You brought him home.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "sad",
+      "text": "他的手，是從我手裡鬆掉的。",
+      "en": "He let go of my hand. I did not hold on.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "william",
+      "text": "我是點燈的。燈被風吹熄，我就再點一次。妳也去拉了第二次。",
+      "en": "I light lamps. When the wind takes one, I light it again. You reached for him again. That is the same.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "希爾薇沒有說話。她把空碗拿起來喝了一口，才發現裡面沒有湯。",
+      "en": "Sylvie does not answer. She drinks from her bowl. It is empty.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "領子裡面的名字",
+      "text": "第二天早上，你是被太陽晒醒的。\n\n廚房的桌子上堆了好高一疊衣服，全是你的。襯衫、外套、睡衣，連那件穿不下的舊背心也在。媽媽坐在旁邊，手上還拿著針。蠟燭燒得只剩一點點，早就過了爸爸劃的那條線。\n\n她一整個晚上沒有睡。\n\n你拿起一件，翻開領子，裡面縫著你的名字。你再翻一件，也有。每一件都有，用白線縫的，一筆一筆，針腳小小的。\n\n「妳縫這個做什麼？」你問。\n\n「你不是會忘記嗎？」媽媽沒有抬頭，「忘記了，就翻開來看。」\n\n她咬斷線，又拿起一塊小小的紅布。那是幼龍的斗篷，希爾薇去年剪給牠的，現在穿起來像一條圍巾。\n\n幼龍把頭放在桌子上看。「我也要縫！」牠說，「要縫我的名字！」\n\n「你還沒有名字啊，」露露從桌子底下說，「你就叫幼龍。」\n\n媽媽縫好了，把領子翻開給牠看。裡面不是幼龍兩個字，還是你的名字。\n\n「你要是忘了該喊誰，」她說，「翻開來就看得見。」\n\n幼龍看了好久，沒有說話。牠把斗篷穿好，扣子扣到最上面那一顆，整個早上都不肯脫下來。\n\n有件事，媽媽後來才知道。那個領子，牠一次也沒有翻開來看過，因為牠早就背起來了。",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "妳的衣服也拿來，我一起縫。妳家在哪裡？縫上去，掉了人家才知道往哪裡送。",
+      "en": "Give me your shirt too. Where is your home? I will put it on, so people can send it back.",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "長明城。",
+      "en": "Everlight.",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "narration",
+      "text": "她說得很快，說完又停下來，好像還有半句話忘了講。媽媽拿著針等了一會兒。後來，希爾薇的領子裡只縫了名字，底下空了一小塊。",
+      "en": "She says it fast. Then she stops, as if there were more. Mom waits with the needle. In the end she sews only the name.",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "明年寫信，不可以只寫「我很好」。",
+      "en": "Next year, do not just write \"I am fine.\"",
+      "next": "b23"
+    },
+    "b23": {
+      "type": "narration",
+      "text": "「好。」你說，「不好的時候，我也會寫。」",
+      "en": "\"All right,\" you say. \"I will write the bad days too.\"",
+      "next": "b23a"
+    },
+    "b23a": {
+      "type": "narration",
+      "text": "那天下午，你把手札翻到八月十一日。那一頁只有最上面一行字，寫得好小。你把後面的事補上去：第八步，第十步，木樁，還有幼龍喊的三遍。",
+      "en": "That afternoon, you turn to August 11. There is only one small line at the top. You write the rest. Step eight, step ten, the post, and the three calls.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "九月一日，早上七點，鐘響了。你早就穿好衣服，坐在床邊等了好久。這一年第一次，你走進學徒庭的時候，教室裡還沒有人。",
+      "en": "September 1. The bell rings at seven. For the first time, you are the first one at school.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "門檻上刻著 LONG，老師要大家進門先念一遍，說那是我們的國名，後面磨掉了。你蹲下來看了很久，拿出手札，翻到冬天，再翻到春天。",
+      "en": "LONG is cut in the stone at the door. It is the name of our country, but the end is gone. You open your notebook.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "三燈港的燈柱上，刻的是 LONG L。蒂莉說是長長的燈。換馬亭那條路的里程石上，刻的是 LONG LI。哈洛說是長長的隊伍，大家排隊去喝湯。",
+      "en": "On the lamp post in the harbor, it was LONG L. On the road stone, it was LONG LI.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我知道了！是獅子！LONG LION！好長好長的獅子！",
+      "en": "I know! It is a lion! A LONG LION! A very, very long lion!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "三個地方，一次比一次多一個字母。會是同一個名字嗎？你把三行抄在一起，後面空了一段，還不敢填。這時候，同學們都來了。",
+      "en": "Each one has one more letter. Is it all one name? You write the three lines together and leave a space.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "pip",
+      "text": "你回來了！你不是說一個月嗎？",
+      "en": "You are back! You said one month!",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "他從口袋裡掏出一顆彈珠，放在你的桌子上。藍色的，有一點灰塵。「我一直帶著，」他說，「怕你回來那天我沒有帶。」",
+      "en": "He puts a blue marble on your desk. \"I had it with me every day,\" he says. \"I did not know when you would come.\"",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "紙上的字，我還是看不見。你念給我們聽。從第一頁開始，今天不上別的課。",
+      "en": "I still cannot see the words. Please read it to us, from page one. No other lessons today.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "老師說，先不要急著念。你把這一年的功課排好，從最前面那一頁開始。",
+      "hint": "秋天出門，夏天才回來",
+      "items": [
+        "石磨鎮：牆上有三行別人看不見的字",
+        "三燈港：桌上多擺了一個碗，等人回家",
+        "岔路旅店：柱子有六個孔，少一支路標",
+        "風鈴哨塔：第十一個鈴，解開來又響了",
+        "東境哨站：大石頭裡面，走到第十步"
+      ],
+      "explanation": "九月到石磨鎮，冬天到三燈港，春天在岔路旅店，夏天上哨塔，最後才到哨站。前一個地方沒有弄懂的事，都帶到下一個地方去問。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "你就開始念。念到湯瑪描牆，大家都很安靜。念到幼龍燒到自己的鼻子，大家都笑了。念到第五個碗，坐在窗邊的女生去擦眼睛。",
+      "en": "You begin to read. They laugh at the little dragon's nose. A girl cries a little when you read about the fifth bowl.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "中午的鐘響了，沒有人站起來。老師把自己的麵包切成三十片，一人一小片，叫你先喝口水，再繼續念。",
+      "en": "The noon bell rings, but no one gets up. The teacher cuts her bread into thirty small pieces.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "pip",
+      "text": "等一下。背那麼多，走那麼遠，到底要做什麼？從前我們全部用背的，也過得好好的啊。",
+      "en": "Wait. Why do all this? We just learned things by heart before. It was fine.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "testify",
+      "speaker": "pip",
+      "prompt": "皮普聽完一半，還是搖頭。他說從前全都用背的，也過得好好的。他說了四句話，哪幾句和你的手札對不上？",
+      "claims": [
+        {
+          "text": "麥子夠不夠，看單子就好，不用自己算。",
+          "evidence": "grain",
+          "reply": "單子沒有騙人，可是人變多了，單子不知道……好吧，要自己量。"
+        },
+        {
+          "text": "要不要關窗戶，看天氣籤就好，不用看天。",
+          "evidence": "slip",
+          "reply": "難怪那天我的帽子會飛走。那張籤也寫晴。"
+        },
+        {
+          "text": "書上的字會變白，所以多背一點沒有錯。"
+        },
+        {
+          "text": "走路的口訣背起來就好，不用真的去走。",
+          "evidence": "song",
+          "reply": "兩隊都背對了，還是走錯？那要背，也要去走走看。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "grain",
+          "title": "石磨鎮",
+          "quote": "單子上寫「夠」。我拿繩子一量，到雪融還少八十袋。"
+        },
+        {
+          "id": "slip",
+          "title": "風鈴哨塔",
+          "quote": "籤上寫晴，奧登自己看天，叫大家關窗戶。晚上就來了大風。"
+        },
+        {
+          "id": "song",
+          "title": "岔路旅店",
+          "quote": "兩隊照口訣唱一樣多遍，卻走到不同的地方。後來照馬的步子走，才找到石頭羊。"
+        },
+        {
+          "id": "bowl",
+          "title": "三燈港",
+          "quote": "桌上多擺了一個碗。"
+        }
+      ],
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "pip",
+      "text": "那我先背起來，再去量一次。這樣行不行？",
+      "en": "So I learn it first. Then I go and check. Is that all right?",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "可以。這就是明天的功課。",
+      "en": "Yes. And that is your homework for tomorrow.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "太陽晒到後面的牆上了。你翻過一頁，忽然停下來。這一頁的第一行，字寫得好小，擠在最上面。全班都抬頭看你。",
+      "en": "It is late now. You turn a page and stop. The words are very small. Everyone looks at you.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "choice",
+      "prompt": "下一頁，就是八月十一日。",
+      "options": [
+        {
+          "text": "照寫的念下去。",
+          "next": "c17a"
+        },
+        {
+          "text": "翻過去，念再下一頁。",
+          "next": "c17b"
+        }
+      ]
+    },
+    "c17b": {
+      "type": "narration",
+      "text": "你翻過去，念了八月二十五日。才念兩句，老師就問：「中間少了好幾天。那幾天沒有功課嗎？」她沒有生氣，只是在等。你把那一頁又翻回來。",
+      "en": "You turn to the next page and read. \"Some days are missing,\" says the teacher. She waits. You turn back.",
+      "next": "c17c"
+    },
+    "c17a": {
+      "type": "narration",
+      "text": "你吸了一口氣，照著寫的念。你念得比前面都慢，可是一個字也沒有跳過去。",
+      "en": "You take a breath and read what you wrote. You read slowly, and you do not leave out a word.",
+      "next": "c17c"
+    },
+    "c17c": {
+      "type": "narration",
+      "text": "「你們不要去，我去就好。」你念到這一句，教室裡安靜得聽得見外面的水井。你念到第八步，念到第十步，念到有人喊你的名字，喊了三遍。",
+      "en": "\"Do not come. I will go,\" you read. The room is very quiet. Step eight. Step ten. Someone calls your name, three times.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "坐在門口的布蘭把盾牌放下來。他守了塔門一年，塔門口現在有一張椅子了。今天他說膝蓋痛，要換個地方坐，其實已經聽了一整天。",
+      "en": "Old Bran sits by the door. He kept the tower door all year. Today he has listened to you all day.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "繩子拉緊了，她才搆得到你。那繩子的另一頭，誰在拉？",
+      "en": "The rope was tight, so she could reach you. Who was on the other end?",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "你看看手札。上面寫了木樁，寫了自己，寫了喊你的聲音。拉繩子的人，一個字也沒有。",
+      "en": "You look at the page. The post is there. You are there. But not one word about the people with the rope.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "narration",
+      "text": "你趕快往前翻，翻到三十年前的雪夜。元帥的聲音，元帥的燈，元帥的三十步，寫了滿滿兩頁。那條繩子中間有好多雙手的印子，你也沒有寫。",
+      "en": "You turn back to the snow night. There are two pages about the Marshal. You did not write about the hands on that rope.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "我也拉過繩子。拉的人都說不算什麼。你聽聽就好，還是要寫。",
+      "en": "I held a rope once too. We always say it is nothing. Write it down anyway.",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "narration",
+      "text": "你拿起筆，寫了六個名字。哈根、佛列、哥文、卡洛，在外面拉繩子。希爾薇，把手伸到最長。幼龍，喊了三遍。寫完了，才念出來。",
+      "en": "You write six names. Hagen, Fred, Gowen and Carlo held the rope. Sylvie reached out. The little dragon called three times.",
+      "next": "c24"
+    },
+    "c24": {
+      "type": "narration",
+      "text": "念完最後一頁，天都快黑了，全班沒有一個人先走。老師請皮普幫忙，她說一句，皮普寫一句，寫滿了一張紙，交給你念。",
+      "en": "It is almost dark when you finish. No one went home. The teacher speaks, Pip writes, and then you read it.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "老師批改你的功課",
+      "text": "看完了。用聽的看完的。\n\n一、字太多。有三頁都在寫湯。\n\n二、遲到的紀錄：沒有。因為你沒有來上課。\n\n三、弄錯的事，你寫了十七件，一件也沒有塗掉。這樣很好。\n\n四、八月十一日那一頁，第一次沒有寫拉繩子的人。加上去的那六個名字，要跟別的字寫得一樣大，不要縮在旁邊。\n\n五、下面這幾題，你沒有寫答案。我也不會。先空著，不要亂填。\n\n　　四條線碰在一起的地方，叫什麼？\n　　在裡面問你是誰的，是什麼？\n　　LONG，LONG L，LONG LI，後面還有沒有字？\n　　不點燈的船是誰的？去那裡做什麼？\n　　路名表上，第五號到哪裡去了？\n\n六、書塔又寄信來，問那個看得見字的孩子回來了沒有。這是第四封。我還沒有回。你念完這一頁，自己跟我說，要不要回。\n\n　　　　　　　　　　學徒庭　老師",
+      "questions": [
+        {
+          "id": "m3-home-lamps-p01-1",
+          "level": "retrieve",
+          "prompt": "遲到的紀錄為什麼是「沒有」？",
+          "choices": [
+            "因為他一整年都很早起",
+            "因為他一整年都不在學校",
+            "因為老師忘記寫下來了",
+            "因為紀錄的字變成白的"
+          ],
+          "answer": 1,
+          "explanation": "批改第二條寫著：「因為你沒有來上課。」"
+        },
+        {
+          "id": "m3-home-lamps-p01-2",
+          "level": "infer",
+          "prompt": "老師說弄錯的事「一件也沒有塗掉。這樣很好」，她喜歡的是什麼？",
+          "choices": [
+            "他弄錯的次數比別人還少",
+            "他的字寫得整齊又乾淨",
+            "他老實把錯的事留在紙上",
+            "他每一頁都寫得非常長"
+          ],
+          "answer": 2,
+          "explanation": "派遣單上就寫了，功課要寫「弄錯什麼」。他弄錯了十七件，都照樣留著，老師才說很好。"
+        },
+        {
+          "id": "m3-home-lamps-p01-3",
+          "level": "interpret",
+          "prompt": "老師要那六個名字「寫得一樣大」，是什麼意思？",
+          "choices": [
+            "幫忙的人和他自己一樣要緊",
+            "字太小了，老師會看不清楚",
+            "每個人寫的字都要一樣大",
+            "名字寫大一點，頁面才好看"
+          ],
+          "answer": 0,
+          "explanation": "那一頁第一次沒有寫拉繩子的人。沒有這六個，他就回不來，所以不能縮在旁邊。"
+        },
+        {
+          "id": "m3-home-lamps-p01-4",
+          "level": "evaluate",
+          "prompt": "老師把五個問題空著，沒有替他填。哪一句話最能說明她的理由？",
+          "choices": [
+            "那五個問題一點都不重要",
+            "她想考考別的同學會不會",
+            "她怕書塔的人看見會生氣",
+            "還不知道的事，不能亂寫"
+          ],
+          "answer": 3,
+          "explanation": "批改第五條寫著：「我也不會。先空著，不要亂填。」"
+        }
+      ],
+      "next": "c25"
+    },
+    "c25": {
+      "type": "narration",
+      "text": "你念到「第四封」，希爾薇抬起頭來。去年九月，你們才出門一天，書塔派來接你的人就到了。那個人是林妮，你後來在岔路旅店認識了她。可是派她來的大書記，你從來沒有見過。",
+      "en": "You read about the letters. The Book Tower sent Linnie to get you last September. She came one day late. You met her at the inn. But you never met the man who sent her.",
+      "next": "c26"
+    },
+    "c26": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "他們要找你做什麼？",
+      "en": "What do they want with you?",
+      "next": "c27"
+    },
+    "c27": {
+      "type": "choice",
+      "prompt": "老師拿著筆，等你說。書塔那封信，要不要回？",
+      "options": [
+        {
+          "text": "「先不要回。我還有好多題沒有寫完。」",
+          "next": "c28a"
+        },
+        {
+          "text": "「回吧。就說，等問完葛蘭大人再說。」",
+          "next": "c28b"
+        }
+      ]
+    },
+    "c28a": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "好。那我就告訴他們，功課還沒有改完。",
+      "en": "Good. I will tell them your homework is not done yet.",
+      "next": "c29"
+    },
+    "c28b": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "好。那我就寫，這個孩子出門問路去了，回來再說。",
+      "en": "Good. I will write that you are out, asking the way.",
+      "next": "c29"
+    },
+    "c29": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我答應過湯瑪，要當面去問葛蘭，為什麼一直不回信。衡塔的糧車，每個月都會到七井礦場去。我們在那裡等，就等得到人。",
+      "en": "I promised Thomas. I will ask Lord Glenn why he never wrote back. His grain cart goes to the mine every month.",
+      "next": "c30"
+    },
+    "c30": {
+      "type": "line",
+      "speaker": "pip",
+      "text": "七井礦場？我舅舅去過。那裡只有七口井，可是工人都說，第八口井的水最甜。",
+      "en": "The mine? My uncle went there. It has only seven wells. But they all say well number eight has the best water!",
+      "next": "c31"
+    },
+    "c31": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "門我再幫妳看著。這一次，不用跟我說幾個月。",
+      "en": "I will keep your door again. This time, do not tell me how many months.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "教室的人都回家了。桌上剩一小截蠟燭，還沒有燒到爸爸劃的那條線。你打開手札，前面是寫滿的功課，後面有一格一格空著的。",
+      "en": "Everyone goes home. You sit with one small candle and open your notebook. There are full pages and empty spaces.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "第一頁上，那句話還在：「錯了，就寫下來。」去年你以為，那是老師要罵人的意思。今天你在最後一行，自己又抄了一遍。",
+      "en": "On the first page it still says, \"If it is wrong, write it down.\" Tonight you write it again, on the last line.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "露露給你的那張紙，你夾在手札裡。「補夜人」三個字，我每次念到都要笑。可是你想想看，這一年，白天走路，晚上點蠟燭寫字，你真的都在晚上補字。她說不定沒有寫錯。",
+      "en": "You keep Lulu's paper in the notebook. It always makes me laugh. But you did mend words at night, by a candle. Maybe she was right.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "寫完了沒有？你說一次你的名字，我們就回家。",
+      "en": "Are you done? Say your name one time. Then we can go home.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你說了。街上的燈一盞一盞亮起來，爸爸扛著長桿子，正好走到學徒庭門口。他在等第十二盞站穩。",
+      "en": "You say it. Outside, the lamps come on, one by one. Your dad is at the school gate with his long pole.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "branch",
+      "if": {
+        "flag": "hl-told"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "told-at-dinner",
+      "title": "吃飯的時候，你把第十步說出來了",
+      "entry": "爸爸站在第四十一盞燈底下等我。吃飯的時候，我說我鬆開了希爾薇的手，忘了自己叫什麼。媽媽一個晚上沒有睡，在每一件衣服的領子裡縫上我的名字。開學那天，我念了一整天的功課，念到一半才發現，外面拉繩子的人我忘了寫。現在寫上去了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "asked-first",
+      "title": "你先問媽媽會不會生氣，才說出來",
+      "entry": "我從前寫信，每次都只寫「我很好」。這次我先問媽媽會不會生氣，她說，不說才會。我就把第十步的事都說了。她在每一件衣服的領子裡縫上我的名字，幼龍的斗篷也縫了。開學那天，我念了一整天的功課，把拉繩子的四個人補寫上去。錯了，就寫下來。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

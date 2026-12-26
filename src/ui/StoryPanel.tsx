@@ -16,6 +16,7 @@ import { ahead, type Flow, flows, land, stretchOf, type Told, turnOf } from '../
 import { Choices, useShuffled } from './Quiz.tsx';
 import { Speech, voice } from './voice.ts';
 import { DeskContext, SIZES } from './desk.ts';
+import { Recall, Write } from './Coda.tsx';
 import { Face } from './Face.tsx';
 import { TowerReply } from '../../assets/battle/masters/TowerReply.tsx';
 import { ProofSeal } from '../../assets/battle/masters/ProofSeal.tsx';
@@ -158,19 +159,19 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node: 
   };
   return (
     <section className="sheet testify">
-      <div className="witness">{!stance && <Face code={faceOf(node.speaker, cast)} name={name} />}<p className="count">{name}說的話　{left > 0 ? `說錯 ${all} 句，找到 ${solved.length} 句` : '說錯的都找到了'}</p></div>
+      <div className="witness">{!stance && <Face code={faceOf(node.speaker, cast)} name={name} />}<p className="count">{name}說的話　{node.unmoved ? (left > 0 ? `能問他的有 ${all} 句，問了 ${solved.length} 句` : '你想問的都問完了') : left > 0 ? `說錯 ${all} 句，找到 ${solved.length} 句` : '說錯的都找到了'}</p></div>
       <div className="scroll"><div ref={top} />
-        <TowerReply speaker={node.speaker} solved={solved.length} total={all} />
-        {stance && <img className="stance" src={left === 0 ? stance.yield : stance.stand} alt="" />}
+        {!node.unmoved && <TowerReply speaker={node.speaker} solved={solved.length} total={all} />}
+        {stance && <img className="stance" src={left === 0 && !node.unmoved ? stance.yield : stance.stand} alt="" />}
         <h2 className="ask">{node.prompt}</h2>
-        <h3><i>1</i>點一句你覺得說錯的話</h3>
+        <h3><i>1</i>{node.unmoved ? '點一句你想問他的話' : '點一句你覺得說錯的話'}</h3>
         <div className="choices claims">{node.claims.map((c, i) => { const ok = solved.includes(i), no = fine.includes(i); return (
-          <button key={i} type="button" className={`choice${ok ? ' right' : no ? ' struck' : i === claim ? ' on' : ''}`} aria-pressed={i === claim} disabled={left === 0 || ok || no} onClick={() => pick(i)}>「{c.text}」{ok && <b>說錯了，已經找到</b>}{no && <b>沒有說錯</b>}</button>); })}</div>
+          <button key={i} type="button" className={`choice${ok ? ' right' : no ? ' struck' : i === claim ? ' on' : ''}`} aria-pressed={i === claim} disabled={left === 0 || ok || no} onClick={() => pick(i)}>「{c.text}」{ok && <b>{node.unmoved ? '問過了' : '說錯了，已經找到'}</b>}{no && <b>沒有說錯</b>}</button>); })}</div>
         {left > 0 && <><h3 ref={records} className={claim === null ? 'wait' : ''}><i>2</i>{claim === null ? '再點一張和它對不上的紀錄' : '哪一張紀錄和這句話對不上？'}</h3>
           {claim !== null && <blockquote>「{node.claims[claim]!.text}」</blockquote>}
           <div className="choices records">{node.evidence.map((e) => <button key={e.id} type="button" className={claim === null ? 'choice record wait' : 'choice record'} onClick={() => show(e.id)}><b className="name">{e.title}</b>{e.quote}</button>)}</div></>}
       </div>
-      {says && <p className="why" role="status">{says.hit && <ProofSeal speaker={node.speaker} />}{says.text}</p>}
+      {says && <p className="why" role="status">{says.hit && !node.unmoved && <ProofSeal speaker={node.speaker} />}{says.text}</p>}
       {left === 0 ? <button type="button" className="go" onClick={onDone}>接著聽下去</button> : back}
     </section>
   );
@@ -266,7 +267,7 @@ export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer
   told: () => Told[];
   /** 走到新的節點，供存檔記住位置；turns 是這一步經過的岔路 */
   onAt: (id: string, turns: readonly string[]) => void; onAnswer: (id: string, choice: number) => void;
-  onBattle: (foe: string, next: string, turns: readonly string[]) => void; onFlag: (flag: string) => void; onGrade: (grade: 3 | 5) => void; onStop: (turns: readonly string[]) => void; onEnding: (id: string, dictate: boolean) => void;
+  onBattle: (foe: string, next: string, turns: readonly string[], tune: Extract<StoryNode, { type: 'battle' }>['tune']) => void; onFlag: (flag: string) => void; onGrade: (grade: 3 | 5) => void; onStop: (turns: readonly string[]) => void; onEnding: (id: string, dictate: boolean) => void;
 }) {
   /** 主線每一幕開始前的前情，只在第一次開始時出現 */
   const act = actNote(story.id), [intro, setIntro] = useState(() => (told().length === 0 ? act?.before : undefined));
@@ -286,7 +287,7 @@ export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer
     if (!past) return pictures.schedule(upcoming(story, id, until));
     return undefined;
   }, [story, id, until, past, pictures]);
-  useEffect(() => { if (node.type === 'battle') onBattle(node.foe, node.next, spend()); else onAt(id, spend()); }, [id]);
+  useEffect(() => { if (node.type === 'battle') onBattle(node.foe, node.next, spend(), node.tune); else onAt(id, spend()); }, [id]);
   const go = (next: string, option?: number, read = lines) => {
     if (option !== undefined) turns.current.push(turnOf(next, option));
     const to = settle(next), on = flows(node);
@@ -314,6 +315,8 @@ export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer
     case 'tale': return <Page key={id} tale node={node} art={taleArt(story.id, id)} done="翻到下一頁" keep={`${story.id}/${id}`} onDone={() => { desk.mark(`${story.id}/${id}`, null); go(node.next); }} />;
     case 'passage': return <Reading key={id} back={back} keep={`${story.id}/${id}`} node={node} art={taleArt(story.id, id)} onAnswer={onAnswer} onDone={() => go(node.next)} />;
     case 'testify': return <Testimony key={id} back={back} node={node} cast={story.cast} onDone={() => go(node.next)} />;
+    case 'recall': return <Recall key={id} back={back} node={node} onDone={() => go(node.next)} />;
+    case 'write': return <Write key={id} back={back} node={node} onDone={() => go(node.next)} />;
     case 'mend': return <Mend key={id} back={back} node={node} onDone={() => go(node.next)} />;
     case 'order': return <Order key={id} back={back} node={node} onDone={() => go(node.next)} />;
     case 'choice': {

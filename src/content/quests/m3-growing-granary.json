@@ -4,17 +4,19 @@
   "curriculum": ["數 N-3-3", "國 Ad-II-2", "健 Ea-II-1"],
   "grade": 3,
   "thread": "main",
-  "act": 4,
+  "act": 9,
   "status": "published",
   "zone": "millstone",
   "giver": "湯瑪",
   "note": "那年冬天，糧倉門邊的麵粉桶每天早上都多出幾碗。湯瑪一直以為有鬼，想請你們照著他的夜帳查一查。",
   "needs": [
-    "done:m3-black-white"
+    "done:m3-town-book"
   ],
   "cast": {
     "shipwright": "葛羅",
-    "woman": "黛恩"
+    "woman": "黛恩",
+    "elder": "貝嬸",
+    "old-courier": "柯提"
   },
   "beats": [
     {
@@ -194,7 +196,7 @@
     {
       "object": "rose",
       "talk": [
-        "奶奶那兩張食譜，我還是釘在原來的地方。現在我知道，她為什麼兩張都留著。",
+        "阿嬤那兩張食譜，我還是釘在原來的地方。現在我知道，她為什麼兩張都留著。",
         "我爸爸到現在還說他在找貓。貓明明就坐在他的腿上。"
       ]
     },
@@ -250,7 +252,7 @@
     "a07": {
       "type": "line",
       "speaker": "thomas",
-      "text": "昨天我在床底下找到它。我想弄清楚一件事：從第四十六天起，全鎮一天只用兩袋麥子。那麼多人，兩袋怎麼夠吃？",
+      "text": "就是床底下那一本，我前幾天翻出來了。我想弄清楚一件事：從第四十六天起，全鎮一天只用兩袋麥子。那麼多人，兩袋怎麼夠吃？",
       "en": "It was under my bed. Look at day forty-six. We used only two bags a day. How can two bags be enough?",
       "next": "a08"
     },
@@ -367,7 +369,7 @@
     },
     "a12": {
       "type": "narration",
-      "text": "幼龍趴下來，下巴貼著石階，仔細看麵粉上的腳印。腳印有好幾排，走向不同的地方。有兩排是鞋子踩的，還有一排又小又圓。",
+      "text": "幼龍趴下來，下巴貼著石階，看著麵粉上的腳印。有兩排是鞋子踩的，走向不同的地方，還有一排又小又圓。",
       "en": "The dragon looks at the flour. There are many footprints. Two lines are from shoes. One line is small and round.",
       "next": "a13"
     },
@@ -375,7 +377,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "簿子上寫了，白天來的人走在路中間，鬼都貼著牆走。我們跟著貼牆的那一排，就能找到他！",
-      "en": "The book tells us how the ghosts walk.",
+      "en": "The book says, people walk in the middle of the road. Ghosts walk close to the wall. Follow the footprints by the wall!",
       "next": "b00"
     },
     "b00": {
@@ -401,14 +403,14 @@
     "b03": {
       "type": "narration",
       "text": "沒有人相信他。葛羅把下巴抬得高高的，一臉「我什麼都不知道」的樣子。可是他的鬍子上，還黏著一點麵粉。",
-      "en": "Nobody talks. Garo is a hard man. When he says no, he means no. But today, there is flour on his face.",
+      "en": "Nobody believes him. Garo holds up his chin. \"I know nothing,\" says his face. But there is flour on his moustache.",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "sylvie",
       "text": "葛羅師傅，昨天半夜，您是不是去過糧倉？",
-      "en": "Garo, did you go to the grain house today?",
+      "en": "Garo, did you go to the grain house last night?",
       "next": "b05"
     },
     "b05": {
@@ -428,7 +430,7 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "昨天的事先不談。那麼十四年前的冬天，半夜送麵粉到糧倉去的，又是誰呢？",
-      "en": "Then what about that winter, fourteen years ago?",
+      "en": "Let us not talk about last night. But that winter, fourteen years ago, who took the flour there?",
       "next": "b08"
     },
     "b08": {
@@ -536,7 +538,7 @@
     "b16": {
       "type": "narration",
       "text": "葛羅說到這裡，自己愣住了，兩撇鬍子慢慢垂了下來。剛好有一隻真的貓從麻袋後面走出來，看了大家一眼，又走掉了。",
-      "en": "Nobody talks. Garo's face falls. A real cat walks out. It looks at everyone. It does not want to be found.",
+      "en": "Garo stops. His moustache comes down slowly. Then a real cat walks out from behind the bags. It looks at everyone and walks away.",
       "next": "b17"
     },
     "b17": {
@@ -549,7 +551,7 @@
     "t01": {
       "type": "tale",
       "title": "全鎮都在找貓",
-      "text": "你們想知道那年到底有幾個「鬼」，就帶著夜帳，一家一家去敲門。\n\n獵人沃恩的鞋底是軟的，麵粉上只留下淺淺的一圈。他看看簿子，看看自己的腳，把帽子往下拉，蓋住了整張臉。\n\n「是我。」帽子底下說，「不要講出去。」\n\n「有一個鬼，腳邊跟著一排鵝掌印。」這一句還沒有念完，養鵝的貝嬸耳朵就紅了。\n\n「我跟湯瑪說，我在找貓。」她說，「他居然沒有問我，找貓為什麼要帶著一隻鵝。」\n\n鐵匠杜根把門口堵得滿滿的，說沒有他的事。幼龍指指門邊那雙大鞋，鞋底有火星燙出來的小洞，和簿子上畫的一模一樣。杜根用腳把鞋子推到門後面。\n\n「是我們家。」他說，「不要講出去。」\n\n原來那年冬天，每一家都把自己的麵粉省下來，偷偷放進桶子裡。每一家都以為只有自己這樣做，還很認真地指著對面說：「不過對面沒有喔。他們是真的在找貓，我親眼看見的。」\n\n鎮長波頓的門，只開了一條縫。\n\n「有一個鬼，很愛清喉嚨。」你念。\n\n「咳。」門裡面說。\n\n過了一會兒，又說：「咳，咳。」門就關上了。\n\n幼龍坐在街上，扳著爪子算了三遍。\n\n「那年冬天，全鎮的人半夜都在找貓。」牠說，「只有一個人沒有。」\n\n「誰？」\n\n「湯瑪爺爺。貓就睡在他的腳上，他不用找。」",
+      "text": "你們想知道那年到底有幾個「鬼」，就帶著夜帳，一家一家去敲門。\n\n獵人沃恩的鞋底是軟的，麵粉上只留下淺淺的一圈。他看看簿子，看看自己的腳，把帽子往下拉，蓋住了整張臉。\n\n「是我。」帽子底下說，「不要講出去。」\n\n「有一個鬼，腳邊跟著一排鵝掌印。」這一句還沒有念完，養鵝的貝嬸耳朵就紅了。\n\n「我跟湯瑪說，我在找貓。」她說，「他居然沒有問我，找貓為什麼要帶著一隻鵝。」\n\n鐵匠杜根把門口堵得滿滿的，說沒有他的事。幼龍指指門邊那雙大鞋，鞋底有火星燙出來的小洞，和簿子上畫的一模一樣。杜根用腳把鞋子推到門後面。\n\n「是我們家。」他說，「不要講出去。」\n\n他的手很大，一抓就是半碗。那年冬天，從他家門口到糧倉，一路都有白白的一條線，他還以為天黑，沒有人看見。\n\n皮匠柯提不等你們開口，自己先說了：「那天半夜我在補靴子，沒有出門。」\n\n「我們還沒有說是半夜啊。」幼龍說。\n\n柯提想了一下，把門關上。過了一會兒，門又打開一條縫，伸出一隻手，手上拿著一個又舊又小的碗，碗邊還沾著麵粉。\n\n橋邊住著一對老夫妻，兩個人一起來開門。\n\n「不是我們。」老爺爺說，「那年冬天，我們家的麵粉每天都少一碗，我還以為有老鼠。」\n\n老奶奶低下頭：「那一碗是我拿去的。」\n\n老爺爺愣住了，過了一會兒，也低下頭：「我拿的是另外一碗。」\n\n「難怪！」老奶奶說，「難怪那年的湯那麼稀！我還跟你說，是水放太多了。」\n\n再過去那一家，你們還沒有敲門，裡面就有個小孩大聲喊：「我爸爸說他不在！他還說，那年冬天他沒有去過糧倉！」\n\n幼龍每問到一家，就用爪子在地上畫一個圈。畫到橋頭，路上已經沒有地方可以畫了。\n\n原來那年冬天，每一家都把自己的麵粉省下來，偷偷放進桶子裡。每一家都以為只有自己這樣做，還很認真地指著對面說：「不過對面沒有喔。他們是真的在找貓，我親眼看見的。」\n\n鎮長波頓的門，只開了一條縫。\n\n「有一個鬼，很愛清喉嚨。」你念。\n\n「咳。」門裡面說。\n\n過了一會兒，又說：「咳，咳。」門就關上了。\n\n幼龍坐在街上，扳著爪子算了三遍。\n\n「那年冬天，全鎮的人半夜都在找貓。」牠說，「只有一個人沒有。」\n\n「誰？」\n\n「湯瑪爺爺。貓就睡在他的腳上，他不用找。」",
       "glossary": [
         {
           "word": "居然",
@@ -581,7 +583,7 @@
     "k02": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "那麼，最後一個「鬼」，是從北邊逃來的孩子。可是他自己也沒有多少東西吃，為什麼還要拿麵粉來呢？",
+      "text": "最後一個「鬼」，是從北邊逃來的孩子。可是他自己也沒有多少東西吃，為什麼還要拿麵粉來呢？",
       "en": "A child from the north. He ate at the school. He did not have much. So why did he bring flour?",
       "next": "k03"
     },
@@ -652,7 +654,7 @@
     "k10": {
       "type": "line",
       "speaker": "woman",
-      "text": "這個我就不知道了。你們去問蘿絲吧。她奶奶那年寫的食譜，還釘在她家的壁爐上面。",
+      "text": "這個我就不知道了。你們去問蘿絲吧。她阿嬤那年寫的食譜，還釘在她家的壁爐上面。",
       "en": "I do not know that. Go and ask Rose. Her grandmother's soup paper is still on her wall.",
       "next": "c01"
     },
@@ -665,7 +667,7 @@
     "c02": {
       "type": "line",
       "speaker": "rose",
-      "text": "這是我奶奶的字，又大又圓。兩張都寫著「薄湯」，就是很稀的湯。我一直以為她寫了兩遍，忘了丟掉一張。",
+      "text": "這是我阿嬤的字，又大又圓。兩張都寫著「薄湯」，就是很稀的湯。我一直以為她寫了兩遍，忘了丟掉一張。",
       "en": "My grandmother wrote those. Big and round. They both say \"Thin Soup.\" I thought they were the same.",
       "listen": "grandmother",
       "next": "c03"
@@ -781,21 +783,21 @@
     },
     "c06": {
       "type": "narration",
-      "text": "蘿絲愣了一下，懂了。奶奶說的「給貓」，就是給糧倉那個桶子。她把兩張食譜又從頭讀了一遍，眼睛慢慢溼了。",
-      "en": "Rose reads the two papers again. She does not make a sound. She opens the pot. She closes it. Her eyes are wet.",
+      "text": "蘿絲愣了一下，懂了。阿嬤說的「給貓」，就是給糧倉那個桶子。她把兩張食譜又從頭讀了一遍，眼睛慢慢溼了。",
+      "en": "Now Rose understands. \"For the cat\" means \"for the bucket.\" She reads the two papers again. Her eyes are wet.",
       "next": "c07"
     },
     "c07": {
       "type": "line",
       "speaker": "rose",
       "expr": "gentle",
-      "text": "家裡的湯那麼稀，原來是因為奶奶把麵粉送給了別人。我那時候還罵她小氣，她也不生氣，只是坐下來講故事給我聽。",
+      "text": "家裡的湯那麼稀，原來是因為阿嬤把麵粉送給了別人。我那時候還罵她小氣，她也不生氣，只是坐下來講故事給我聽。",
       "en": "I got angry about the soup. She did not get angry. She sat down and told us stories. I still remember them all.",
       "next": "c07a"
     },
     "c07a": {
       "type": "narration",
-      "text": "蘿絲捲起袖子，說她想喝喝看，奶奶那時候的湯到底是什麼味道。她照著兩張食譜煮了兩小鍋，一鍋插一根湯匙。左邊那根站得直直的。右邊那根晃了一下，倒了下去。",
+      "text": "蘿絲捲起袖子，說她想喝喝看，阿嬤那時候的湯到底是什麼味道。她照著兩張食譜煮了兩小鍋，一鍋插一根湯匙。左邊那根站得直直的。右邊那根晃了一下，倒了下去。",
       "en": "Rose makes the two soups. She puts a spoon in each pot. The left spoon stands up. The right spoon falls down.",
       "listen": "spoon",
       "next": "c07b"
@@ -804,13 +806,13 @@
       "type": "line",
       "speaker": "dragon",
       "text": "左邊的湯好好喝，濃濃的。右邊的……嗯，好像在喝洗過蕪菁的熱水。",
-      "en": "The left one is good. The right one misses the left one.",
+      "en": "The left one is good and thick. The right one tastes like hot water.",
       "next": "c07c"
     },
     "c07c": {
       "type": "narration",
-      "text": "你們照奶奶寫的，慢慢喝，多嚼幾下。蕪菁真的有一點甜。喝完右邊那碗，蘿絲沒有急著收碗。她學奶奶那樣坐下來，說：「從前，有一隻胖貓……」",
-      "en": "You eat slowly, like Grandmother said. It is a little sweet. Rose looks at the fire. \"Once, there was a fat cat,\" she says.",
+      "text": "你們照阿嬤寫的，慢慢喝，多嚼幾下。蕪菁真的有一點甜。喝完右邊那碗，蘿絲沒有急著收碗。她學阿嬤那樣坐下來，說：「從前，有一隻胖貓……」",
+      "en": "You eat slowly, like Grandmother said. It is a little sweet. Rose sits down, like Grandmother did. \"Once, there was a fat cat,\" she says.",
       "next": "c08"
     },
     "c08": {
@@ -908,6 +910,47 @@
       "expr": "gentle",
       "text": "歌裡唱一百車麥子，我的帳上連一車也沒有。原來是大家一碗一碗省下來，才一起撐到雪融的。",
       "en": "The song says one hundred carts of wheat. My book says no carts. It only has these bowls. Bowl by bowl, we got to spring.",
+      "next": "c11y"
+    },
+    "c11y": {
+      "type": "narration",
+      "text": "蘿絲跑出門去，把貝嬸和皮匠柯提也拉了進來。幼龍問他們：「明明是你們送的，為什麼要說是衡塔送的？」",
+      "en": "Rose brings in Beth and the cobbler. The dragon asks them, \"It was you! Why did you say it was the Scale Tower?\"",
+      "next": "c11b"
+    },
+    "c11b": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "半夜送麵粉，誰好意思說啊？有人問，我們就說是衡塔送的。這樣大家都不用謝來謝去。",
+      "en": "We gave it at night. We were shy. People asked us. We said, \"The Scale Tower sent it.\"",
+      "next": "c11c"
+    },
+    "c11c": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "說久了，自己也信了。後來要算什麼，大家就說，交給衡塔就好，它那麼會送。",
+      "en": "We said it many, many times. Then we believed it, too.",
+      "next": "c11d"
+    },
+    "c11d": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "歌是我傳開的，我來改。「衡塔送麥，百車進了鎮」……改成「半夜找貓，幾十碗進了桶」。",
+      "en": "Everyone learned the song from me. I will change it. No carts. Just cats and bowls!",
+      "next": "c11e"
+    },
+    "c11e": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那要跺幾下腳？",
+      "en": "How many times do we stomp?",
+      "next": "c11f"
+    },
+    "c11f": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "不可以跺。跺了，貓會跑掉。",
+      "en": "No stomping! The cat will run away.",
       "next": "c11x"
     },
     "c11x": {
@@ -968,8 +1011,8 @@
     "c16": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "也許牠不是脾氣壞，是還在替您看著麥子。走吧，湯瑪師傅，我們去找牠。",
-      "en": "Maybe it is not bad. Maybe it is still waiting. Let us go, Thomas.",
+      "text": "我們去看看就知道了。走吧，湯瑪師傅，您和牠說好的事，今天就去。",
+      "en": "Let us go and see. Come, Thomas. You told it you would come. We will go today.",
       "next": "d01"
     },
     "d01": {
@@ -993,7 +1036,7 @@
     },
     "d04": {
       "type": "narration",
-      "text": "「冬天。」老樹人說話了，聲音又乾又慢，「現在還是冬天。春天沒有到，誰來我都不給。」牠用樹枝把陶甕抱得更緊了。",
+      "text": "「冬天。」老樹人說話了，聲音又乾又慢，「現在還是冬天。春天沒有到，誰來我都不給。」",
       "en": "\"Winter,\" says the tree slowly. \"It is still winter. You cannot have it. Nobody can.\" It holds the jar tight.",
       "next": "d05"
     },
@@ -1001,7 +1044,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "牠不是脾氣壞！牠答應過湯瑪爺爺，要等到春天。牠一直在保護那一甕麥子。",
-      "en": "It is not a bad tree. It is keeping something safe.",
+      "en": "It is not a bad tree! It told Thomas, \"I will wait for spring.\" It kept the wheat safe all this time.",
       "next": "d06"
     },
     "d06": {
@@ -1020,8 +1063,46 @@
     },
     "d08": {
       "type": "narration",
-      "text": "老樹人想起自己的名字了。樹皮上的霜化成水，一滴一滴流下來。牠低下頭，看看懷裡的陶甕，又看看湯瑪的白頭髮，問：「你的頭上，怎麼也下雪了？」",
-      "en": "The ice turns to water. The old tree looks down at Thomas. It looks for a long time. \"There is snow on your head, too,\" it says.",
+      "text": "名字想起來了，樹皮上的霜也化了一點，可是兩隻手臂抱得更緊。「我的名字我知道。」老樹人說，「可是春天還沒有來。」",
+      "en": "Now it knows its name. But it does not open its arms. \"It is still winter,\" it says.",
+      "next": "d08a"
+    },
+    "d08a": {
+      "type": "narration",
+      "text": "你又念了一次。牠點點頭，還是不動。這一次，光是把字念對還不夠。",
+      "en": "You read its name again. It nods. It does not move. The name is not enough this time.",
+      "next": "d08b"
+    },
+    "d08b": {
+      "type": "narration",
+      "text": "湯瑪從盾牌後面走出來。希爾薇想拉住他，他搖搖頭，把帽子拿下來，抱在胸前。",
+      "en": "Thomas walks out. Sylvie wants to stop him. He takes off his hat.",
+      "next": "d08c"
+    },
+    "d08c": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "春天來過了。三月四日，屋簷滴了一整夜的水。北邊的人一家一家回去，在門口跟我們握手。",
+      "en": "Spring came. The snow turned to water. The people from the north went home. They held our hands.",
+      "next": "d08d"
+    },
+    "d08d": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "二十袋麥子種下去，田裡全是綠的。你守的這一袋，最後沒有人需要動它。",
+      "en": "We put twenty bags in the ground. The fields were all green. We never needed this last bag.",
+      "next": "d08e"
+    },
+    "d08e": {
+      "type": "narration",
+      "text": "老樹人聽完，過了很久才說：「那麼，雪不會再掉下來了？」「那一年的雪，早就停了。」湯瑪說，「你可以放手了。」",
+      "en": "The tree thinks for a long time. \"No more snow?\" it asks. \"That snow stopped long ago,\" says Thomas. \"You can let go.\"",
+      "next": "d08f"
+    },
+    "d08f": {
+      "type": "narration",
+      "text": "霜化成水，一滴一滴流下來。老樹人低下頭，看看湯瑪的白頭髮，問：「你的頭上，怎麼也下雪了？」",
+      "en": "Water runs down the tree. It looks at the white hair of Thomas. \"Why is there snow on your head?\" it asks.",
       "next": "d09"
     },
     "d09": {
@@ -1040,16 +1121,16 @@
     },
     "d10a": {
       "type": "narration",
-      "text": "牠又問：「那年你種進田裡的麥子，後來有沒有發芽？我一直很想知道。」",
-      "en": "The tree thinks. \"What about the wheat in the field? Did it grow?\" It listens for the answer.",
-      "listen": "grow",
-      "next": "d10b"
+      "text": "牠又問：「田裡綠了以後呢？後來怎麼樣了？我一直很想知道。」",
+      "en": "\"And then?\" asks the tree. \"What about the green fields? Did the wheat grow?\"",
+      "next": "d10b",
+      "listen": "grow"
     },
     "d10b": {
       "type": "line",
       "speaker": "thomas",
-      "text": "發芽了！二十袋都種下去，整片田都是綠的。那年秋天，我們的糧倉又裝滿了。",
-      "en": "It did! Twenty bags. The field was all green. That autumn, the grain house was full again.",
+      "text": "後來變成金黃色的。那年秋天，我們的糧倉又裝滿了，大門差一點關不起來。",
+      "en": "It did! The fields were gold. That autumn, the grain house was full again.",
       "next": "d10c"
     },
     "d10c": {

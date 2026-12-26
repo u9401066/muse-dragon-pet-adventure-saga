@@ -1,0 +1,773 @@
+{
+  "questId": "m3-empty-bowl",
+  "title": "有人坐過那張凳子",
+  "curriculum": [
+    "社 Dc-II-1",
+    "國 Be-II-2"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 12,
+  "status": "published",
+  "zone": "millstone",
+  "giver": "湯瑪",
+  "note": "湯瑪在糧倉門口多擺了一張凳子，蘿絲每天放一碗熱湯。這天早上，凳子上的雪化了一塊，湯也喝光了。",
+  "needs": [
+    "done:m3-rider-north"
+  ],
+  "cast": {
+    "ruben": "波頓",
+    "woman": "黛恩",
+    "elder": "貝嬸",
+    "shipwright": "葛羅",
+    "finn": "芬恩"
+  },
+  "beats": [
+    {
+      "object": "wheel-tracks",
+      "at": "a01",
+      "until": "b01",
+      "objective": "小布在橋頭發現了奇怪的車輪印，快去看看"
+    },
+    {
+      "object": "pickle-tub",
+      "at": "b01",
+      "until": "c01",
+      "objective": "回到糧倉門口，看看那張空凳子"
+    },
+    {
+      "object": "school-table",
+      "at": "c01",
+      "until": "d01",
+      "objective": "信使馬帶來北邊的回信，帶去學舍念給大家聽"
+    },
+    {
+      "object": "granary",
+      "at": "d01",
+      "objective": "十二月初一，全鎮在糧倉門口等你一起開倉"
+    }
+  ],
+  "adds": [
+    {
+      "id": "wheel-tracks",
+      "kind": "clue",
+      "sprite": "detail-ruts",
+      "name": "雪地上的車輪印",
+      "at": [
+        5,
+        16
+      ],
+      "when": "before",
+      "talk": [
+        "又深又直的車輪印。這輛車很重，輪子也做得很好，走起來一點都不歪。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "pickle-tub",
+      "talk": [
+        "桶子旁邊的凳子還空著，擦得很乾淨。旁邊擺著一碗湯，冒著煙。",
+        "有人在凳子腳上綁了一小截打結的繩子，好像怕風把它吹走。"
+      ]
+    },
+    {
+      "object": "rose",
+      "talk": [
+        "凳子上那碗湯，我每天晚上還是會盛。有人喝就好，沒有人喝，早上就給貓。",
+        "要往海邊走的話，記得帶圍巾。海邊的風，跟我爸爸的脾氣一樣硬。"
+      ]
+    },
+    {
+      "object": "bram",
+      "talk": [
+        "繩子現在歸我管！結鬆了要重綁，數目不對要重量。下個月初一，你也來好不好？"
+      ]
+    },
+    {
+      "object": "thomas",
+      "talk": [
+        "每個月初一開倉。我站在旁邊看，他們要是問我，我才說話。……其實很難忍住。"
+      ]
+    },
+    {
+      "object": "dayan",
+      "talk": [
+        "現在早上我走到學舍，煙囪已經冒煙了。鑰匙在孩子們那裡，我還要敲門才進得去。"
+      ]
+    },
+    {
+      "object": "granary",
+      "talk": [
+        "牆上並排貼著兩張單子。左邊是衡塔寄來的，右邊是石磨鎮自己寫的：「十二月初一，四百二十袋。」"
+      ]
+    }
+  ],
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月二十九日，天剛亮，小布就來敲蘿絲家的門。他跑得太急，兩隻鞋子穿反了，帽子也只戴了一半。",
+      "en": "It is the end of November. Bram knocks on the door. It is very early. His shoes are on the wrong feet.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "橋頭有一輛車！不對，是有過一輛車！你們快來看，等一下雪就蓋住了！",
+      "en": "There is a cart by the bridge! No, there was a cart! Come quickly!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "橋頭的雪地上，有又深又直的車輪印。輪印中間，有一塊長方形的地，黑黑的，一點雪也沒有，好像剛剛才有東西蓋在上面。",
+      "en": "You see deep lines in the snow. In the middle, there is a dark place. There is no snow on it.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我半夜起來喝水，從窗子看見的。官車都會掛燈，還會搖鈴。這一輛什麼都沒有，連旗子也沒有。",
+      "en": "I saw it from my window last night. A lord's cart has lamps and bells. This one had nothing.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "沒有掛燈，也沒有搖鈴。坐車的人，不想讓人知道他來過。",
+      "en": "No lamps. No bells. Somebody did not want us to know.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "雪地上還有鞋印，從黑黑的那塊地走出去，又走回來。有的印子蓋了厚厚的雪，有的只蓋了薄薄一層，有的上面什麼也沒有。",
+      "en": "There are footprints, too. Some have a lot of snow on them. Some have only a little. Some have no snow at all.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "雪下了一整夜。看看哪些印子蓋的雪多，哪些蓋的雪少，把昨天晚上的事排出先後。",
+      "items": [
+        "車子來了：這兩道輪印，上面蓋了厚厚的雪",
+        "車停在橋頭：車底下那塊地，一整夜沒有淋到雪",
+        "有人下車走向糧倉：鞋印上蓋了半截手指厚的雪",
+        "那個人走回來：鞋印上只有薄薄一層雪",
+        "車子走了：這兩道輪印清清楚楚，上面沒有雪"
+      ],
+      "hint": "印子上面的雪越厚，就是越早留下來的。",
+      "explanation": "雪一直下，先留下的印子會被蓋得比較厚。去糧倉的鞋印雪多，回來的鞋印雪少，可見那個人在鎮上待了很久。車子走的時候，雪已經停了。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "所以他走到糧倉，在那裡待了好久，天亮以前才走！",
+      "en": "So he walked to the grain house. He was there for a long time. Then he left.",
+      "next": "a07a"
+    },
+    "a07a": {
+      "type": "narration",
+      "text": "小布把鐵匠杜根也拉來了。杜根趴在雪地上看輪印，鬍子上全是雪。輪印裡面，每隔一個手掌，就有一個方方的小洞，排得整整齊齊。",
+      "en": "Bram brings Dugan, the blacksmith. Dugan looks at the lines. His black beard is full of snow. There are small square holes in the lines, too.",
+      "next": "a07b"
+    },
+    "a07b": {
+      "type": "narration",
+      "text": "「那是輪子上的鐵釘。」杜根說，「我們的車用圓頭釘，都是我打的，歪來歪去。這麼整齊的方頭釘，我只在塔裡派來的官車上看過。」",
+      "en": "\"Those are from nails,\" says Dugan. \"I make round ones for our carts. Square ones? I only see them on carts from the Towers.\"",
+      "listen": "nails",
+      "next": "a07c"
+    },
+    "a07c": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "是塔裡的官車！那他們為什麼不掛燈？官車最喜歡讓大家知道是官車了。",
+      "en": "A cart from the Towers! So why no lamps? They always want us to see them.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這裡還有別的印子！是馬！牠往前走三步，轉一圈，再走三步，又轉一圈……我看得頭好暈。",
+      "en": "Look! A horse was here. It walks and turns. It walks and turns. Oh, my head!",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你們跟著一圈一圈的馬蹄印，走到橋邊的樹叢後面。一匹白鼻子的馬站在那裡，脖子上掛著舊信袋，急得一直踏腳。",
+      "en": "You follow the horse. It is behind the trees. There is an old mail bag on its neck. It cannot stand still.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "就是牠拉車的嗎？",
+      "en": "Is this the horse with the cart?",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "不是。牠身上掛的是信袋，牠是送信的馬。你看牠一直轉圈，牠把路忘光了，連自己的名字也忘了。大家退後，補頁人，請你念給牠聽！",
+      "en": "No. It has a mail bag. It forgot the road. It forgot its name, too. Stand back, everyone! Please read its name!",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "battle",
+      "foe": "lost-courier-horse",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "信使馬不轉圈了。牠低下頭，用鼻子把信袋推到你手裡。袋子裡只有一封信，封口的蠟上，按著四個不一樣大的指印。",
+      "en": "The horse stops. It pushes the bag into your hands. There is one letter in it. It has four finger marks.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "信封上寫著：「石磨鎮修院學舍收。三松村寄。」是北邊那四個孩子的回信！小布抱著馬脖子，一直說謝謝。",
+      "en": "It is from Three Pines! The four children from the north wrote back! Bram hugs the horse. \"Thank you!\"",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你們先回到糧倉門口。蘿絲和湯瑪站在那張凳子前面，一個人看左邊，一個人看右邊，都沒有伸手去碰。",
+      "en": "You go back to the grain house. Rose and Thomas look at the little stool. They do not touch it.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "我昨天晚上盛了一碗湯放在這裡，想說給路過的人喝。之前每天早上，碗裡都是雪。今天，碗空了。",
+      "en": "I put some soup here last night. Every morning, there is only snow in the bowl. But look! Today it is empty.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "凳子上的雪也化了一塊，圓圓的，剛好是一個人坐過的大小。旁邊的地上，並排著兩個鞋印，鞋尖對著石牆。",
+      "en": "The snow on the stool is gone in one place. Somebody sat here. He sat and looked at the wall.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "蘿絲把碗拿起來，底下壓著一粒麥子。麥子擦得很乾淨，端端正正放在碗的正中間。",
+      "en": "Rose takes the bowl. There is one grain of wheat under it. It is very clean.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "這算是付我湯錢嗎？一粒麥子？",
+      "en": "Did he pay me for the soup? With one grain?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "一粒也是付過了。妳要是找錢給他，要找半粒。",
+      "en": "One grain is one grain. You must give him half a grain back.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "兩個人討論了好久，討論不出來。你走到石牆前面。你寫的「四百袋」旁邊，有一道淡淡的指印，從第一個字，一個字一個字摸到最後一個。",
+      "en": "They talk and talk. You go to the wall. There is a mark on it. Somebody's finger touched every word, from the first to the last.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他坐在這裡，看完牆上的字，喝完湯，就走了。他為什麼不敲門呢？",
+      "en": "He sat here. He read the wall. He ate the soup. Why did he not knock?",
+      "next": "b08a"
+    },
+    "b08a": {
+      "type": "narration",
+      "text": "你們去問了一圈，沒有人聽見敲門的聲音。貝嬸說，她的鵝半夜叫了一聲，叫完又睡了。波頓的狗沒有叫，可是牠今天不肯吃早餐，鬍子上還沾著麵包屑。",
+      "en": "You ask everyone. Nobody heard a knock. Beth's goose made one sound and went back to sleep. Boton's dog was quiet. But there is bread on its face!",
+      "listen": "bread",
+      "next": "b08b"
+    },
+    "b08b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他請狗吃麵包，所以狗沒有叫！我覺得他不是壞人。",
+      "en": "He gave the dog some bread. So it was quiet! I do not think he is a bad person.",
+      "next": "b08c"
+    },
+    "b08c": {
+      "type": "line",
+      "speaker": "rose",
+      "expr": "sad",
+      "text": "昨天晚上那麼冷。他只要敲一下門，我就會請他進來烤火，再多盛一碗給他。",
+      "en": "It was so cold last night. One knock, and I would open the door. I would give him one more bowl.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "湯瑪沒有說話。他把手指頭放在那道指印上，跟著走了一遍。走到「誰都可以再量一次」，指印停得特別久，那幾個字的墨都被摸淡了。",
+      "en": "Thomas does not speak. He puts his finger on the mark. It stops at the last line for a long time. \"Anyone can measure again.\"",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "choice",
+      "prompt": "蘿絲把那一粒麥子放在手心裡，問你：「你說，這一粒要放在哪裡好？」",
+      "options": [
+        {
+          "text": "放進學舍的陶罐，跟全鎮的麥粒在一起",
+          "next": "b11",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "grain-in-jar"
+            }
+          ]
+        },
+        {
+          "text": "種進糧倉前面的陶盆，看它會不會發芽",
+          "next": "b12",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "grain-in-pot"
+            }
+          ]
+        }
+      ]
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "好。他要是哪一天回來，就跟大家一樣，也有一粒在裡面。",
+      "en": "Good. It can stay with ours.",
+      "next": "b13"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "好，種在那三根麥芽旁邊。我又多一根可以數了。",
+      "en": "Good. It can grow next to my three. I can count to four now.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "湯瑪把凳子上的雪掃乾淨，又放回原來的地方。蘿絲把空碗洗好，也擺了回去。",
+      "en": "Thomas cleans the stool. He puts it back. Rose washes the bowl. She puts it back, too.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第二天晚上，全鎮都到學舍來了。桌上擺著那個陶罐。黛恩老師請大家安靜，把信交給你，請你從頭念。",
+      "en": "The next night, everyone comes to the school. The teacher gives you the letter. \"Please read it,\" she says.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m3-black-white:ask-first"
+      },
+      "then": "p01a",
+      "else": "p01b"
+    },
+    "p01a": {
+      "type": "passage",
+      "title": "三松村的回信",
+      "text": "石磨鎮修院學舍的大家：\n\n我是路易。我替我們四個人寫這封信。\n\n我們四個都有床了。我二十四歲，比床還長，腳都露在外面。蒂絲做了木匠，我的床是她做的，她說是我長得不對。歐本養羊，一共三十隻。小豆現在自己會寫名字，寫得比我好看。\n\n那天晚上，我們以為自己投了「不要」，門就會關起來。第二天早上鞋子乾了，門還是開的。桌上有四碗湯，那位阿嬤說，慢慢喝。我們到現在還在講那碗湯。\n\n你們問，木板上的字可不可以念給大家聽。可以。是我們寫的，不用藏起來。\n\n聽說今年還有幾家人留在鎮上。請替我們問候他們。\n\n路易　蒂絲　歐本　小豆\n（最後一個名字是我自己寫的）",
+      "glossary": [
+        {
+          "word": "問候",
+          "meaning": "向人說你好，問他過得好不好"
+        },
+        {
+          "word": "木匠",
+          "meaning": "用木頭做東西的人"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-empty-bowl-p01a-1",
+          "level": "retrieve",
+          "prompt": "四個孩子裡面，誰做了木匠？",
+          "choices": [
+            "路易",
+            "蒂絲",
+            "歐本",
+            "小豆"
+          ],
+          "answer": 1,
+          "explanation": "信上寫著：「蒂絲做了木匠。」"
+        },
+        {
+          "id": "m3-empty-bowl-p01a-2",
+          "level": "infer",
+          "prompt": "那天晚上，四個孩子以為會發生什麼事？",
+          "choices": [
+            "鎮上的人會請他們喝湯",
+            "大人會重新投一次麥粒",
+            "他們的鞋子會被火燒壞",
+            "門會關上，他們得離開"
+          ],
+          "answer": 3,
+          "explanation": "信上說：「我們以為自己投了『不要』，門就會關起來。」所以他們連鞋子都擦好了，準備要走。"
+        },
+        {
+          "id": "m3-empty-bowl-p01a-3",
+          "level": "interpret",
+          "prompt": "路易說「不用藏起來」，最可能是什麼意思？",
+          "choices": [
+            "木板放在外面，比較不會壞",
+            "那天的事，他們願意讓大家知道",
+            "他們想把木板要回去",
+            "木板上的字已經看不見了"
+          ],
+          "answer": 1,
+          "explanation": "他們答應把木板念給大家聽，因為「是我們寫的」。那天晚上自己做的事，他們不覺得丟臉。"
+        }
+      ],
+      "next": "c03a"
+    },
+    "c03a": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "他們說可以。那我就念了。",
+      "en": "They said yes. Now we can read it to everyone.",
+      "next": "c04"
+    },
+    "p01b": {
+      "type": "passage",
+      "title": "三松村的回信",
+      "text": "石磨鎮修院學舍的大家：\n\n我是路易。我替我們四個人寫這封信。\n\n我們四個都有床了。我二十四歲，比床還長，腳都露在外面。蒂絲做了木匠，我的床是她做的，她說是我長得不對。歐本養羊，一共三十隻。小豆現在自己會寫名字，寫得比我好看。\n\n那天晚上，我們以為自己投了「不要」，門就會關起來。第二天早上鞋子乾了，門還是開的。桌上有四碗湯，那位阿嬤說，慢慢喝。我們到現在還在講那碗湯。\n\n四粒白麥子收到了。我們種在門口，一人一粒，春天來看。\n\n聽說今年還有幾家人留在鎮上。請替我們問候他們。\n\n路易　蒂絲　歐本　小豆\n（最後一個名字是我自己寫的）",
+      "glossary": [
+        {
+          "word": "問候",
+          "meaning": "向人說你好，問他過得好不好"
+        },
+        {
+          "word": "木匠",
+          "meaning": "用木頭做東西的人"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-empty-bowl-p01b-1",
+          "level": "retrieve",
+          "prompt": "四個孩子裡面，誰做了木匠？",
+          "choices": [
+            "路易",
+            "蒂絲",
+            "歐本",
+            "小豆"
+          ],
+          "answer": 1,
+          "explanation": "信上寫著：「蒂絲做了木匠。」"
+        },
+        {
+          "id": "m3-empty-bowl-p01b-2",
+          "level": "infer",
+          "prompt": "那天晚上，四個孩子以為會發生什麼事？",
+          "choices": [
+            "鎮上的人會請他們喝湯",
+            "大人會重新投一次麥粒",
+            "他們的鞋子會被火燒壞",
+            "門會關上，他們得離開"
+          ],
+          "answer": 3,
+          "explanation": "信上說：「我們以為自己投了『不要』，門就會關起來。」所以他們連鞋子都擦好了，準備要走。"
+        },
+        {
+          "id": "m3-empty-bowl-p01b-3",
+          "level": "interpret",
+          "prompt": "他們把四粒白麥子種在門口，最可能是因為什麼？",
+          "choices": [
+            "家裡沒有麥子可以吃了",
+            "白麥子不能磨成麵粉",
+            "很珍惜，想看著它們長大",
+            "要還給石磨鎮四袋麥子"
+          ],
+          "answer": 2,
+          "explanation": "他們一人種一粒，種在每天都看得到的門口，還邀請大家春天來看。這份心意，他們想好好留著。"
+        }
+      ],
+      "next": "c03b"
+    },
+    "c03b": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "春天，我們就去看麥子。學舍的孩子，一個都不要少。",
+      "en": "In spring, we will go and see. All the children, too!",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "念完信，葛羅拿袖子擦了擦鬍子，說爐子的煙太大。波頓站到前面來，桌上擺著兩盤麥粒，一盤白的，一盤黑的。",
+      "en": "Garo cleans his face with his sleeve. \"Too much smoke,\" he says. Boton stands up. There are two plates on the table.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "咳。今天晚上，再投一次麥粒。以後每個月初一，我們自己開倉，自己數，好不好？",
+      "en": "Tonight we vote again. On the first day of every month, let us open the grain house and count. Yes or no?",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "branch",
+      "if": {
+        "flag": "done:q3-oiled-boots"
+      },
+      "then": "c07",
+      "else": "c08"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "投票以前，波頓停了一下，說：「十四年前屋子後面那句話，是我說的。」說完，他坐下來。沒有人罵他。貝嬸把椅子往他那邊挪了一點。",
+      "en": "\"One more thing,\" says Boton. \"The bad words that night were mine.\" He sits down. Nobody is angry. Beth moves her chair next to him.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "這一次不用布簾，想說什麼都可以說。孩子也有一粒。",
+      "en": "No curtain this time. You can say what you think. The children can vote, too.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "沒有布簾的投麥粒",
+      "text": "三十七戶，一戶一粒。學舍的七個孩子，一人一粒。黛恩老師先在牆上寫好：一共四十四粒。\n\n「這次數目要是又不對，」葛羅說，「先去看凳子底下。」\n\n大家都笑了，笑得最大聲的是貝嬸。\n\n大家排成一排，慢慢往前走。罐子放在燈下，誰拿了什麼顏色，每個人都看得到。\n\n第一個投的是貝嬸。她把白麥粒舉得高高的，轉了一圈，才放進去。\n\n「看清楚了沒有？」她回頭對葛羅和柯提說，「第一粒白的，是我家投的！」\n\n「這次讓妳。」葛羅說。\n\n做木桶的伯伯排在後面。十四年前的那天晚上，他剛從北邊逃來，在磨坊烤火，不知道大家為了他吵到半夜。他把麥粒在手心裡擦了又擦，才放進罐子。\n\n你和希爾薇不是鎮上的人，就坐在旁邊看。幼龍說牠要幫忙顧罐子，顧了一會兒，下巴靠著桌子，眼睛就閉上了。\n\n輪到杜根，他捏著一粒黑的，站在罐子前面，臉脹得好紅。\n\n「我不是不要數。」他說，「我是說，一月的倉庫像冰窖。去年我進去搬麥子，手黏在鐵門把上，拔都拔不下來。每個月都要數，誰受得了？」\n\n從前沒有人這樣說過。大家都停下來想。\n\n「門口可以生一盆火。」蘿絲說。\n\n「可以輪流。」沃恩說，「一次去五個人，手冷了就換。」\n\n「我可以煮湯。」艾妲說。\n\n杜根想了想。他把黑麥粒投進去，說：「那我還是投黑的。你們說好要生火，我才來。」\n\n「好。」波頓拿筆記下來，「生火，輪流，煮湯。」\n\n輪到小布。他把白麥粒放進罐子裡，放得很輕，好像怕它會痛。後面最小的那個孩子搆不到罐口，希爾薇把她抱起來。她拿著一粒黑的，看了看大家。\n\n「我也怕冷。」她小聲說，「而且我只會數到二十。」\n\n「那妳數前面二十袋。」小布說，「後面的我來。」\n\n她想了想，還是把黑的投進去了。沒有人叫她換一粒。\n\n湯瑪排在最後一個。他說，他守了一輩子的倉，每次都是一個人數，數到半夜，連說話的人也沒有。現在有這麼多人要陪他，他投完白的，還站在罐子旁邊笑，忘了要讓開。\n\n倒出來數，白的三十九粒，黑的五粒。小布數了一遍，老師數了一遍，葛羅路過，也數了一遍。\n\n一共四十四粒，剛剛好。\n\n「五粒黑的，都說了原因。」黛恩老師說，「有人怕冷，有人怕累，有人怕數錯。我們一個一個來解決。」\n\n那天晚上，大家很晚才回家。走的時候，沒有人把手藏在口袋裡。",
+      "glossary": [
+        {
+          "word": "冰窖",
+          "meaning": "放冰塊的地方，非常冷"
+        },
+        {
+          "word": "搆不到",
+          "meaning": "手伸長了也碰不到"
+        }
+      ],
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "那就說定了。每個月初一開倉，自己數。衡塔的單子來了，也一起貼，兩個並排。數目不一樣，我就寫信去問。",
+      "en": "So it is yes. We count every month. We put our paper next to the Tower's paper. If they are not the same, I will write to them.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那要是又回你「核對中」呢？",
+      "en": "What if they write \"We are checking\" again?",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "那我就請他們自己來看牆。來的時候，順便把麵包錢還我。",
+      "en": "Then they can come and look at our wall. And they can pay me for the bread!",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "十二月初一，天氣很冷，可是沒有下雪。糧倉門口生了一盆火，全鎮的人都來了。湯瑪拿著大鑰匙，把門打開。",
+      "en": "It is the first of December. It is cold. There is a fire by the door. Everyone is here. Thomas opens the grain house.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "孩子們拉繩子，大人輪流爬上去看。數完一排，就到火邊烤手，喝一碗湯。小布把數目一個一個記下來，拿去貼在石牆上。",
+      "en": "The children pull the rope. The grown-ups go up. They count. They stand by the fire. Bram writes the numbers and puts them on the wall.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "牆上的初一單",
+      "text": "【石磨鎮自己的單子　十二月初一，開倉】\n\n原有四百袋。\n\n各家補三十七袋。\n\n從南邊買回四十三袋。\n\n吃掉六十袋。從十一月十六日到三十日，十五天，一天四袋。\n\n現在四百二十袋。\n\n量的人：小布、湯瑪、波頓、葛羅（量了兩次）。\n\n衡塔的單子貼在左邊。\n\n【小布加寫】\n\n這張如果有錯，請告訴我。我會再量，不會生氣。\n\n【不知道是誰，用炭筆寫】\n\n沒有錯。我路過的時候量過了。",
+      "glossary": [
+        {
+          "word": "開倉",
+          "meaning": "把糧倉的門打開"
+        },
+        {
+          "word": "初一",
+          "meaning": "每個月的第一天"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-empty-bowl-p02-1",
+          "level": "infer",
+          "prompt": "補了麥子，也買了麥子，還沒有吃掉以前，一共有幾袋？",
+          "choices": [
+            "四百三十七袋",
+            "四百四十三袋",
+            "四百八十袋",
+            "五百四十袋"
+          ],
+          "answer": 2,
+          "explanation": "400＋37＝437，437＋43＝480。剛好是到雪融需要的四百八十袋。"
+        },
+        {
+          "id": "m3-empty-bowl-p02-2",
+          "level": "infer",
+          "prompt": "「吃掉六十袋」是怎麼算出來的？",
+          "choices": [
+            "一天四袋，吃了十五天",
+            "一天三袋，吃了二十天",
+            "一天十五袋，吃了四天",
+            "一天兩袋，吃了三十天"
+          ],
+          "answer": 0,
+          "explanation": "單子上寫著「十五天，一天四袋」。4×15＝60，吃掉六十袋。480－60＝420，現在還有四百二十袋。"
+        },
+        {
+          "id": "m3-empty-bowl-p02-3",
+          "level": "evaluate",
+          "prompt": "小布的單子，跟衡塔的單子有什麼不一樣？",
+          "choices": [
+            "小布寫的數目比較大",
+            "小布的字寫得比較漂亮",
+            "小布請大家不用再算",
+            "小布寫了怎麼算，也請人來檢查"
+          ],
+          "answer": 3,
+          "explanation": "衡塔的單子說「各地不必自行計算」。小布把每一個數目怎麼來的都寫出來，還說有錯要告訴他。看的人可以自己查。"
+        }
+      ],
+      "next": "d02a"
+    },
+    "d02a": {
+      "type": "narration",
+      "text": "太陽從山後面爬上來，照在新貼的單子上。湯瑪看著那個「四百二十」，嘴裡念了兩遍，然後把下巴抬得高高的。",
+      "en": "The sun comes up. It shines on the new paper. Thomas reads the number two times. He looks proud.",
+      "next": "d02b"
+    },
+    "d02b": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "我守了一輩子的倉。今天第一次，全鎮都知道裡面有幾袋。以後不管誰來問，隨便哪一個孩子都答得出來。",
+      "en": "I worked here all my life. Today, everyone knows the number. You can ask any child in town!",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "小布，這條繩子給你。結鬆了就重綁，數目不對就重量。",
+      "en": "Bram, this rope is for you. If a knot is loose, tie it again. If a number is wrong, measure again.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "給我？那爺爺你要做什麼？",
+      "en": "For me? Then what will you do?",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "我站在旁邊看。你要是問我，我就說。你不問，我就喝湯。",
+      "en": "I will stand here and watch. You can ask me anything. If you do not ask, I will eat my soup.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我也有東西要給。這是學舍的鑰匙，這是爐鉤。從前老師交給我，現在換你們。早上誰先到，誰開門，誰點火。",
+      "en": "I have something, too. This is the key to the school. My teacher gave it to me. Now it is for you. Who comes first can open the door.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "七個孩子圍過來，你摸一下，我摸一下，誰也捨不得先放手。鑰匙很舊了，握的地方被磨得又細又亮。",
+      "en": "The seven children all touch the key. It is very old. Many hands held it before.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "Hello! 鹽賣完了，我又要回海邊去！",
+      "en": "Hello! I sold all my salt. I am going back to the sea!",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "三燈港也有一個人，天天多擺一個碗。我問她在等誰，she said, nobody.",
+      "en": "There is a woman at Three Lamps Harbor. Every day, she puts out one more bowl. I asked, \"Who is it for?\" She said, \"Nobody.\"",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "大家都轉頭去看那張凳子。希爾薇把《旅人手札》放進你的背包，扣好。你們在石磨鎮住了快三個月，該出發了。",
+      "en": "Everyone looks at the stool. Sylvie puts your book in your bag. You were here for almost three months. It is time to go.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "海邊的路好走一點，三燈港的海不會結冰。記得帶圍巾，海邊的風跟我爸爸的脾氣一樣硬。",
+      "en": "The road to the sea is not so bad. Take this scarf. The wind there is hard, like my dad!",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "我的脾氣哪裡硬？……圍巾要打兩個結，才不會飛走。",
+      "en": "Me? Hard? Hmm. Tie it two times. Then it will not fly away.",
+      "next": "d12a"
+    },
+    "d12a": {
+      "type": "narration",
+      "text": "你的背包越來越重。貝嬸塞進六個煮熟的鵝蛋，柯提替你的靴子換了新鞋底，黛恩老師從頭髮上抽出一支粉筆送給你，還是溫溫的。",
+      "en": "Your bag gets heavier. Beth gives you six eggs. The cobbler fixed your boots. Miss Dayan takes a piece of chalk from her hair. \"This is for you,\" she says.",
+      "next": "d12b"
+    },
+    "d12b": {
+      "type": "narration",
+      "text": "小布剪下一段打結的繩子給你，剛好十格，第一個結上也綁著一截毛線。「看到奇怪的東西，就量一量。」他說，「量兩次。」",
+      "en": "Bram gives you some of his rope. There are ten spaces on it. \"Is something strange? Measure it,\" he says. \"Measure it two times.\"",
+      "next": "d12c"
+    },
+    "d12c": {
+      "type": "narration",
+      "text": "波頓跟你握手，是用右手握的。他的手暖暖的，口袋扁扁的，裡面什麼也沒有了。他想說話，一開口，先說了天氣，說完自己笑了起來。",
+      "en": "Boton shakes your hand. He uses his right hand. His pocket is empty now. He wants to say something. \"Nice day,\" he says. Then he laughs.",
+      "next": "d12d"
+    },
+    "d12d": {
+      "type": "line",
+      "speaker": "thomas",
+      "expr": "gentle",
+      "text": "那天要不是你念信給我聽，我現在還在描牆。前面的路上要是有字，請你也替那裡的人念一念。",
+      "en": "You read my letter to me that day. Without you, I would still paint that wall. Please read for other people, too.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "全鎮的人送你們到橋頭。小布一直跟著走，走到路標才停下來。他沒有說再見，他說：「下個月初一，我寫信告訴你數目。」",
+      "en": "Everyone walks with you to the bridge. Bram stops at the sign. He does not say goodbye. \"I will send you the numbers,\" he says.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "你們過了橋，回頭看。蘿絲又盛了一碗湯，放在空凳子旁邊。「食飽未？」她對著凳子說。那是她阿嬤的話，意思是，你吃飽了沒有？",
+      "en": "You cross the bridge and look back. Rose puts a bowl of soup by the stool. \"Did you eat?\" she asks the stool.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "first-of-month",
+      "title": "石磨鎮每個月自己數一次",
+      "entry": "有一輛官車停了一夜就走，留下一粒麥子。鎮上又投了一次麥粒，決定每個月初一自己開倉，把數目寫在牆上。量糧的繩子交給小布了。我一直以為是信弄丟了。信沒有丟，只是沒有人敢說。凳子上坐過的是誰，我也還不知道。蘿絲說，湯她會繼續煮。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        }
+      ]
+    }
+  }
+}
