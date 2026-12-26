@@ -945,6 +945,9 @@
 | `m6-four-villages--t02` | 章回頁 | 農具屋的門後面，男孩舉著燈看一行小小的炭筆字，小龍把鼻子貼在字的下面；門外的長凳上坐著八十二歲的伊達奶奶，雷尼翻開小簿子數線 | `player`、`dragon`、`granny-ida`、`renny` |
 | `m6-four-villages--d08` | 轉折 | 月圓的夜裡，舊河床的白石頭一顆一顆發亮，石橋巨人脖子綁著紅繩、胸前掛著木牌，張開兩手擋住去路；老元帥站在牠腳邊抬頭敬禮 | `bridge-colossus`、`rhodes`、`odette`、`elsa`、`player` |
 | `m6-four-villages--e01` | 結局 | 地圖室的地板鋪滿一百八十八張紙，從門口排到窗下，小龍縮著尾巴在中間走；洗衣服的太太坐在椅子上，手心有一根舊釘子 | `moved-woman`、`rhodes`、`hagen`、`player`、`dragon` |
+| `m6-i-do-not-agree--t01` | 章回頁 | 雨後斜光照進地圖室，老元帥趴在地板上，一根手指沿著舊地圖上的河慢慢走，停在一格空白旁邊；男孩握著炭筆，手札翻到空白頁，四周的人都屏住呼吸 | `rhodes`、`player`、`dragon`、`hagen`、`elsa` |
+| `m6-i-do-not-agree--t02` | 章回頁 | 夜裡的燭光下，老元帥把一把齒都磨圓的長鐵鑰匙放在男孩手心，大手包著小手，還沒有放開；哈根站在門邊低著頭 | `rhodes`、`player`、`hagen`、`dragon` |
+| `m6-i-do-not-agree--d17a` | 結局 | 薄霧的清晨，路口的里程石旁，老元帥把手舉得很高，一直揮；遠遠的彎路上，男孩和小龍回過頭來 | `rhodes`、`player`、`dragon` |
 <!--G6SUMMER-->
 
 ### 東橋遺址主線第一幕：5 張
