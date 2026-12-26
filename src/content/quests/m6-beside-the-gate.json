@@ -1,0 +1,1173 @@
+{
+  "questId": "m6-beside-the-gate",
+  "title": "希爾薇走回長明塔",
+  "curriculum": [
+    "國 Bd-III-3",
+    "健 Db-III-5",
+    "社 Cc-III-1"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 12,
+  "status": "published",
+  "zone": "everlight",
+  "giver": "布蘭",
+  "note": "布蘭替希爾薇守塔門，守了快四年。他每天擦門邊那塊碑，擦久了，發現碑上有一個字的顏色跟旁邊不一樣。",
+  "needs": [
+    "done:m6-i-do-not-agree"
+  ],
+  "cast": {
+    "bran": "布蘭",
+    "cyrus": "賽勒斯",
+    "glenn": "葛蘭",
+    "elaine": "伊蓮",
+    "maree": "瑪芮",
+    "rhodes": "羅德",
+    "teacher": "老師",
+    "lulu": "露露",
+    "mona": "媽媽",
+    "william": "爸爸"
+  },
+  "beats": [
+    {
+      "object": "bran",
+      "at": "a01",
+      "until": "a04",
+      "objective": "下雨了，布蘭坐在城門口，用盾牌當傘。去跟他打招呼"
+    },
+    {
+      "object": "oath-stone",
+      "at": "a04",
+      "until": "b01",
+      "objective": "布蘭說，塔門旁邊的碑上，有一個字怪怪的。去看看"
+    },
+    {
+      "object": "sylvie-home",
+      "at": "b01",
+      "until": "c01",
+      "objective": "有人站在塔門口。走過去"
+    },
+    {
+      "object": "board",
+      "at": "c01",
+      "until": "d01",
+      "objective": "布告板上貼了一張大告示，好多人圍著看。去讀讀看"
+    },
+    {
+      "object": "tower-crowd",
+      "at": "d01",
+      "until": "e01",
+      "objective": "八月三十一日中午。塔前站滿了人，賽勒斯要說話了"
+    },
+    {
+      "object": "four-lords",
+      "at": "e01",
+      "until": "f01",
+      "objective": "葛蘭、伊蓮、瑪芮和羅德都來了。到他們旁邊去"
+    },
+    {
+      "object": "my-house",
+      "at": "f01",
+      "objective": "天黑了。跟希爾薇一起回家吃晚餐"
+    }
+  ],
+  "adds": [
+    {
+      "id": "oath-stone",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "塔門旁的碑",
+      "at": [
+        18,
+        9
+      ],
+      "talk": [
+        "守門的人每天早上都要看一眼這塊碑，再開始站哨。碑擦得很乾淨，連背面都擦過。"
+      ],
+      "later": [
+        "「我在，人就在。」「人」字刻得很深，手指放進去，剛好摸到底。",
+        "碑的旁邊多了一張凳子。布蘭現在搬到屋簷裡面吃早餐，盾牌靠在牆上。"
+      ]
+    },
+    {
+      "id": "sylvie-home",
+      "kind": "npc",
+      "sprite": "sylvie",
+      "name": "希爾薇",
+      "at": [
+        21,
+        11
+      ],
+      "talk": [
+        "你們先去忙，我不走。我就在這裡。"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "tower-crowd",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "來聽消息的人",
+      "at": [
+        14,
+        12
+      ],
+      "talk": [
+        "我們村子派我來聽。我走了六天，鞋子都破了，還好趕上了。",
+        "要是他真的有辦法，我回去就跟大家說，以後可以好好睡覺了。"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "cyrus-at-tower",
+      "kind": "npc",
+      "sprite": "cyrus",
+      "name": "賽勒斯",
+      "at": [
+        20,
+        12
+      ],
+      "talk": [
+        "你來了。路上還順利嗎？你瘦了一點。"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "four-lords",
+      "kind": "npc",
+      "sprite": "glenn",
+      "name": "葛蘭",
+      "at": [
+        11,
+        11
+      ],
+      "talk": [
+        "衡塔的秤，這幾天是布莉在看。她叫我不要擔心，自己先擔心了一晚上。"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "elaine-at-tower",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "伊蓮",
+      "at": [
+        12,
+        12
+      ],
+      "talk": [
+        "今天會不會下雨？……我覺得會。大概六成。"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "maree-at-tower",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "瑪芮",
+      "at": [
+        10,
+        12
+      ],
+      "talk": [
+        "“Good. You ate.” 你們都吃過了，很好。我看得出來。"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "rhodes-at-tower",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "羅德",
+      "at": [
+        11,
+        13
+      ],
+      "talk": [
+        "你是哪一站的孩子？……腳上的鞋帶綁得很好。"
+      ],
+      "when": "before"
+    }
+  ],
+  "changes": [
+    {
+      "object": "bran",
+      "talk": [
+        "她說這一次不知道要去多久。比上次老實。",
+        "門我繼續看著。看門很簡單，把該回來的人一個一個記住就好了。"
+      ]
+    },
+    {
+      "object": "board",
+      "talk": [
+        "重抄的告示還貼著，旁邊有人用很小的字寫：「那我們會不會寫錯，要去問誰？」",
+        "隔天那一行字被刮掉了，板子上留下一塊白白的。"
+      ]
+    },
+    {
+      "object": "palace",
+      "talk": [
+        "大廳的門開著，地板剛掃過。那張很高的椅子還在最裡面，前面的石板，有兩個淺淺的腳印。",
+        "布蘭說，這四年都是他去鞠躬。他問椅子，椅子也沒有說話。"
+      ]
+    },
+    {
+      "object": "lulu",
+      "talk": [
+        "我把街上的招牌全部抄在本子裡了。「燭」最難寫，我寫了八次。",
+        "希爾薇姊姊說我可以幫她看家。我現在要看兩個人的家。"
+      ]
+    },
+    {
+      "object": "mother",
+      "talk": [
+        "碗我多買了兩個。買一個怕不夠。",
+        "回來要先吃飯，再講話。你爸爸說這句話要寫在門上。"
+      ]
+    },
+    {
+      "object": "father",
+      "talk": [
+        "招牌白掉的那天晚上，我把長桿子舉高，照了很久。看不見字，可是我知道店在那裡。",
+        "一年，也有三百六十五個晚上。我一盞一盞點。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月二十八日，你們走到長明城，下著細細的雨。城裡大大小小的城堡都溼了，石頭變得很黑，像一群坐在雨裡的老人。布蘭坐在城門口，把盾牌頂在頭上當傘，膝蓋上放著半顆蛋。",
+      "en": "On August 28th, you came home to Everlight in the rain. Old Bran was sitting at the city gate. He held his shield over his head like an umbrella.",
+      "listen": "umbrella",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "回來了。城門還沒關。",
+      "en": "You are back. The gate is still open.",
+      "listen": "open",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "她跟我說一個月。我每到月底就來這裡看一看，看了四十七次。……今天沒有看到她。先看到你們，也不錯。",
+      "en": "She said one month. I have come here at the end of every month to look for her, forty-seven times. Today I see you two. That is good, too.",
+      "listen": "month",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "他把蛋吃完，帶你們往塔門走。他左邊的膝蓋還是不太能彎，你們就走得很慢。長明塔頂那條石龍全身滴著水，旁邊的空城堡開著門，裡面黑黑的，地板剛掃過，聞得到水的味道。",
+      "en": "He finished his egg and walked with you to the dragon tower. His left knee was still bad, so you all walked slowly. The empty castle next to it was dark inside, and its floor was wet and clean.",
+      "listen": "knee",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "塔門旁邊立著一塊碑，跟你一樣高。你從小就看過，從來沒有停下來讀。上面刻著五個字：「我在，門就在。」守門的人接班那一天，都要把手放在上面念一次。",
+      "en": "Beside the tower door, there was an old stone. It said, \"While I am here, the gate is here.\" Every new guard put a hand on it and read it out loud.",
+      "listen": "guard",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "我每天擦。別的字越擦越淡，只有這個「門」，黑得像昨天才寫的。……你過來，從旁邊看。",
+      "en": "I clean it every day. The other words get lighter. But this one, \"gate,\" is as black as if someone wrote it yesterday. Come and look from the side.",
+      "listen": "lighter",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你蹲下來，斜著看過去。別的字都是刻的，凹下去，裡面有青苔。「門」字是平的。有人用灰泥把一個洞填滿，抹平，再用很好的墨，寫上一個很漂亮的字。",
+      "en": "You looked from the side. The other words were cut deep into the stone. \"Gate\" was flat. Someone had filled the old word and painted a new one over it.",
+      "listen": "flat",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "我發現兩年了。字我不敢動，萬一是我弄壞的，怎麼賠？可是顏色騙不了我，我擦了四年。",
+      "en": "I saw it two years ago, but I was afraid to touch it. What if I broke it? But I have cleaned this stone for four years, and I know what I see.",
+      "listen": "broke",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "choice",
+      "prompt": "你看得出來，底下有另外一個字。你想……",
+      "options": [
+        {
+          "text": "先把現在的樣子照著描下來，再動它。",
+          "next": "a10a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "traced-stone"
+            }
+          ]
+        },
+        {
+          "text": "請布蘭自己決定，要不要看底下。",
+          "next": "a10b"
+        }
+      ]
+    },
+    "a10a": {
+      "type": "narration",
+      "text": "你用身體擋著雨，把整塊碑描在手札上，連墨水滴下來的那一點也描了。寫的人不知道是誰，為什麼要改，也不知道。你在旁邊寫了日期，畫了一個問號，才把筆收起來。",
+      "en": "You copied the stone into your notebook, with the date and a question mark. You did not know who had changed it, or why.",
+      "listen": "question",
+      "next": "a11"
+    },
+    "a10b": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "……看吧。我這把年紀，腰一年比一年彎。我想知道，我天天念給它聽的那一句，到底對不對。",
+      "en": "Let's look. I am an old man. I say those words every morning, and I want to know if they are right.",
+      "listen": "old",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "小龍把兩隻前腳搭在碑上，吸一口氣，慢慢吐出來。牠吐的是溫溫的氣，沒有火。灰泥吸了雨，又被烤暖，邊邊就翹起來了。雨水沿著翹起來的地方流進去，把墨一條一條帶走。",
+      "en": "The dragon put its feet on the stone and breathed out, slow and warm. The rain ran under the paint and carried the black away.",
+      "listen": "warm",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "底下的字很簡單，只有兩筆。左邊一撇，右邊一捺，刻得很深，裡面乾乾淨淨。布蘭用拇指順著筆畫摸了一遍，又摸了一遍。雨打在他的盾牌上，咚，咚，咚。",
+      "en": "The word below was very simple, just two lines. It was cut deep. Bran followed it with his thumb, once, and then again.",
+      "listen": "thumb",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "bran",
+      "expr": "surprised",
+      "text": "……是「人」。",
+      "en": "It says \"people.\"",
+      "listen": "people",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我在，人就在！……那你守了四年，都守錯了嗎？",
+      "en": "\"While I am here, the people are here!\" Then, were you guarding the wrong thing for four years?",
+      "listen": "wrong",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "我想想。……每天早上，賣牛奶的從這裡過，我問她膝蓋好了沒有。學徒庭有個孩子躲在門後面哭，我分他半顆蛋。這樣，算不算？",
+      "en": "Let me think. The milk lady goes by every morning, and I ask about her knee. A boy was crying behind the door, so I gave him half my egg. Does that count?",
+      "listen": "milk",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "小龍說算。你也說算。布蘭點點頭，把盾牌從頭上拿下來，掛到碑上面，不讓雨淋到那個字。他自己站在雨裡，頭髮貼在額頭上，好像覺得這樣比較對。",
+      "en": "You both said yes. Bran nodded. He took his shield and put it over the stone to keep it dry. Then he stood there in the rain.",
+      "listen": "dry",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "雨一直下到天快黑。爸爸從街那頭開始點燈，一盞，又一盞。小龍本來趴在門口打瞌睡，忽然抬起頭，鼻子動了動。牠站起來，沒有叫，一直看著廣場的另一邊。",
+      "en": "It rained until evening. Far down the street, your father was lighting the lamps. The dragon was sleepy by the door. Then it lifted its nose and looked across the square.",
+      "listen": "nose",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "有個人從大拱門底下走過來，走得不快，每一步都踩得很穩。緋紅的披風褪了色，少掉的那一角還是少著。銀甲上都是乾掉的泥，靴子全是泥，只有頭上那條紅緞帶，洗得很乾淨。",
+      "en": "Someone came through the great arch. Her red cape was old, and her boots were covered with mud. Only the red ribbon in her hair was clean.",
+      "listen": "mud",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "小龍衝了過去，跌了一跤，爬起來再衝，撞在她的膝蓋上，跟四年前撞你的那一次一模一樣。牠已經長大很多，把她撞得坐在地上。她抱著牠的脖子，臉埋在鱗片裡，沒有起來。",
+      "en": "The dragon ran, fell, and ran again. It hit her knees, just as it had hit yours four years ago. But it was much bigger now, and she sat down in the water. She put her arms around its neck.",
+      "listen": "neck",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你走過去。你在船上、在路塔、在一百八十八扇門前面，想好了好多要跟她說的話。你一句一句背過，連順序都排好了。走到她面前，全部不見了。你聽見自己問她：",
+      "en": "You walked to her. For five months, you had planned what to say. Now every word was gone. You heard yourself ask:",
+      "listen": "planned",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "prompt": "你問希爾薇：",
+      "options": [
+        {
+          "text": "「妳有沒有吃飯？」",
+          "next": "b06"
+        },
+        {
+          "text": "「妳吃飯了沒有？餓不餓？」",
+          "next": "b06"
+        }
+      ]
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "……有。中午吃了一塊餅乾，用葉子包著的，放在人家的門檻上。",
+      "en": "Yes. At noon, I ate a cookie. Someone had left it at a door, with a leaf around it.",
+      "listen": "leaf",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你記得那塊餅乾。你放在第三個村子的門檻上，那天是八月初。都過了二十幾天，一定硬得像瓦片。她看著你的臉，知道是你了，就笑起來，笑到一半，用手背擦了一下眼睛。",
+      "en": "You remembered that cookie. You had left it there at the start of August! It must have been as hard as a stone. She looked at you and knew. She laughed, and then she wiped her eyes.",
+      "listen": "cookie",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "很硬。我含著走了半座山。……你長高了。你的袖子短了，是誰幫你放的？",
+      "en": "It was very hard. I kept it in my mouth for half a mountain. You are taller. Your sleeves are too short!",
+      "listen": "sleeves",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你沒有回答袖子。你把手札打開，翻到那一頁，用兩隻手拿給她。去年八月你們說好，看到哪一張紙上寫著誰，就先給那個人看。你那一次晚了一天。這一次你遇到她才一下子，就拿出來了。",
+      "en": "You did not answer. You opened your notebook and held it out with two hands. Last time, you were one day late. This time, you did not wait.",
+      "listen": "wait",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "那一頁上只有兩個字，寫得太用力，紙都凸起來了。你說，這是路塔的羅德用手指走出來的，寫下來以後沒有不見。你十四天前就想拿給她了，可是不知道她在哪裡。",
+      "en": "There were only two words on the page. You told her how Rhodes had found them with his finger. \"I wanted to give them to you fourteen days ago,\" you said. \"But I did not know where you were.\"",
+      "listen": "finger",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "她看了很久，然後念出來。她念得跟羅德不一樣，跟你也不一樣，後面那個字的尾巴輕輕往上，像有人站在門口，叫小孩回家。念完，她自己嚇了一跳，用手摀住嘴巴。",
+      "en": "She read it out loud. She did not say it as Rhodes did. Her voice went up at the end, like someone calling a child home. It surprised her, too.",
+      "listen": "calling",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "妳念的比較好聽！那才是對的念法吧？妳再念一次，我要改過來。",
+      "en": "You say it better! I think that is the right way. Say it again. I want to learn it.",
+      "listen": "better",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "站了三天",
+      "text": "布蘭把門邊的燈點起來，搬了一張凳子給她，自己坐在盾牌底下。他沒有問她去了哪裡，只說：「四十七次。」\n\n「對不起。」她說，「我說一個月。」\n\n「我沒有在算。」布蘭說。\n\n她把靴子脫下來倒，倒出一小堆泥。她說，她三月先回北坡，住到四月，把伊索德媽媽的屋頂修好，然後往東走。四個村子的人都從那邊搬來的，她想，總有人記得路。沒有人記得。可是他們的門都歪了，她就留下來修門。修一扇，問一句。\n\n「你們有看到嗎？」\n\n「有。」你說，「門後面。」\n\n她點點頭，把靴子放好，兩隻的鞋尖對齊。\n\n修完門，她一個人往東邊走。沒有路，她就看太陽。走到後來，草變少了，蟲不叫了，前面就是白的。不是霧，也不是雪。她站在邊上，伸手進去，看不見自己的手指。\n\n「我站了三天。」她說，「第一天，我想進去。我想，我是從那裡出來的，總會走回去。我走了七步，就不知道自己的腳在哪裡，趕快退出來。」\n\n「第二天呢？」小龍問。\n\n「第二天我想喊。」她說，「站在門口，總要喊一聲，裡面的人才知道有人來了。我張開嘴，才發現不知道要喊什麼。我不知道那個地方叫什麼。」\n\n你低頭看手札。燈光照在那兩個字上。\n\n「第三天晚上，我聽見鐘。」她說得很小聲，「很遠，在裡面。敲得不太準，慢慢的，一聲，停好久，再一聲。那裡面還有人在敲鐘。」\n\n小龍的耳朵豎起來。你手臂上的毛也豎起來了。\n\n「有人在裡面，有人在敲鐘。」她說，「我一個人進不去。……後來我坐在那裡想，要是有一天進得去呢？我也不想一個人進去。我想到你們會在什麼地方，會不會有人叫你去睡覺，小龍有沒有又吃到糖。我就站起來，往回走了。」\n\n她說完，才發現自己把緞帶的尾巴繞在手指上，繞了好幾圈。她慢慢鬆開。",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "布蘭咳了一聲，把盾牌移開，指指碑。燈光從旁邊照過去，「人」字的兩筆，影子特別深。希爾薇站起來。這塊碑她看了六年，每天早上把手放在上面念一次，再去站哨。",
+      "en": "Bran moved his shield and pointed at the stone. Sylvie stood up. For six years, she had put her hand on it every morning.",
+      "listen": "six",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "她把手放上去，手指找到那兩筆，停了一會兒。她沒有看碑，她轉過來看你，看小龍，說得很慢，好像這五個字是今天才學會的。",
+      "en": "She put her hand on it again. But she was not looking at the stone. She turned and looked at you and the dragon.",
+      "listen": "turned",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "我在，人就在。",
+      "en": "While I am here, the people are here.",
+      "listen": "here",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "她說完，拿過你手上的炭筆，翻到夾著便條的那一頁。「我去看一眼。湯在爐上。」後面還空著一塊，有一個小黑點。她從那個黑點開始，畫了一扇小門。這一次，門是開著的。",
+      "en": "She took your pencil and found her old note: \"I am going to have a look. The soup is on the stove.\" After the last word, she drew a small door. This time, the door was open.",
+      "listen": "drew",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "那，交班嗎？",
+      "en": "Well, do you want your job back?",
+      "listen": "job",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "還不行。我還要再出去一次，這次不是一個人。……這次要多久，我不知道。",
+      "en": "Not yet. I have to go out one more time, and not alone. I don't know how long it will take.",
+      "listen": "alone",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "比上次老實。",
+      "en": "That is more honest than last time.",
+      "listen": "honest",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "希爾薇笑了。她走下臺階以前，往旁邊的空城堡看了一眼。大門開著，裡面太暗了，看不見最裡面那張椅子，只看得見門口的地板，掃得很乾淨。她問，這四年的早上，是誰去行禮？",
+      "en": "Sylvie smiled. Then she looked at the empty castle. It was too dark to see the tall chair at the back. \"Who has been going there every morning?\" she asked.",
+      "listen": "tall",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "我。腰一到那裡就自己彎下去了，也不知道是向誰。我問過椅子。椅子很高，不理我。",
+      "en": "Me. When I get there, my back just goes down. I don't know who it is for. I asked the chair, but it did not answer.",
+      "listen": "chair",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "narration",
+      "text": "希爾薇站在那裡，又看了一會兒。你以為她要走進去，她沒有。她說她今晚回北坡，她答應過老媽媽，回來了要先讓她看一眼。三天以後，她來你們家吃飯。",
+      "en": "She looked for a moment longer, but she did not go in. She wanted to see her old mother first. \"In three days, I will come to your house for dinner,\" she said.",
+      "listen": "dinner",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第二天，布告板貼上了一張新的告示，跟門板一樣大。字寫得非常漂亮，每一筆都一樣黑，你一看就知道是誰寫的。圍著看的人很多，後面的人請前面的人念，前面的人念得很大聲。",
+      "en": "The next day, there was a new notice on the board, as big as a door. The writing was beautiful. You knew at once whose it was.",
+      "listen": "notice",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "重抄的告示",
+      "text": "告全國的人：\n\n　　字一天比一天白。照現在的樣子，《王國編年史》到明年八月，就會白到最後一頁。\n\n　　書為什麼會白？因為書裡有錯。\n\n　　三百九十八年，有人把一張藥方上的「三匙」抄成「三碗」。只錯一個字，三十三個人喝了，在床上躺了十天。\n\n　　一個字就會這樣，何況各地還有幾千本簿子。星塔的火，十次裡錯了七次。衡塔的麥子讓大家自己數，少了九袋。海邊打燈，三十七家有三十七種打法。每個人都很用心，還是錯了。\n\n　　所以，不可以再讓大家各寫各的。\n\n　　從今年九月起，全國的書都收進書塔，由一個人從頭重抄，一個字也不漏，一個字也不錯。沒有錯的書，就沒有東西可以刮。等書抄完，大家就可以安心睡覺，不必再害怕。\n\n　　請各地把簿子送來。請四座塔，把該拿出來的拿出來。\n\n　　　　　　　　　書塔　賽勒斯",
+      "questions": [
+        {
+          "id": "m6-beside-the-gate-p01-1",
+          "level": "retrieve",
+          "prompt": "告示裡說，書為什麼會白？",
+          "choices": [
+            "因為紙放太久了，又舊又溼",
+            "因為書裡面有寫錯的地方",
+            "因為讀書的人一年比一年少",
+            "因為書塔的墨水不夠黑"
+          ],
+          "answer": 1,
+          "explanation": "告示寫：「書為什麼會白？因為書裡有錯。」它把這句話當成已經知道的事，沒有拿出證據。"
+        },
+        {
+          "id": "m6-beside-the-gate-p01-2",
+          "level": "interpret",
+          "prompt": "告示先寫「三匙」抄成「三碗」的事，再說要由一個人重抄。把這個例子放在前面，有什麼用？",
+          "choices": [
+            "讓人覺得藥太苦，以後不要亂喝",
+            "讓人記住，那三十三個人好倒楣",
+            "讓人先害怕寫錯，再聽他的辦法",
+            "讓人知道，書塔從前也賣過藥"
+          ],
+          "answer": 2,
+          "explanation": "讀的人先想到三十三個人生病，心裡已經覺得寫錯好可怕，接著看到「一個人重抄，一個字也不錯」，就很容易點頭。"
+        },
+        {
+          "id": "m6-beside-the-gate-p01-3",
+          "level": "evaluate",
+          "prompt": "去年安瑟說過，煮湯的那幾家，有好幾家覺得湯太稠，可是想到是書塔寫的，就不敢問。告示少寫了這件事，讀的人會少想到什麼？",
+          "choices": [
+            "有人敢問，那碗湯就不會喝下去",
+            "藥粉要是便宜，大家就會多煮幾碗",
+            "抄藥方的人，應該要把字寫得更大",
+            "生病的人，應該要多喝一點白開水"
+          ],
+          "answer": 0,
+          "explanation": "字是一個人抄錯的，可是好幾個人都看出怪怪的。要是他們敢問，病就停在那裡了。告示只寫「錯了」，沒有寫「不敢問」。"
+        },
+        {
+          "id": "m6-beside-the-gate-p01-4",
+          "level": "infer",
+          "prompt": "「十次裡錯了七次」「少了九袋」，你都在場，知道這些數目是真的。它們有什麼一樣的地方？",
+          "choices": [
+            "都是同一天裡面發生的事情",
+            "都是有人故意寫錯，想騙大家",
+            "都是書塔的學徒去查出來的",
+            "都只寫了壞掉的那一半"
+          ],
+          "answer": 3,
+          "explanation": "錯七次，還有三次是對的。少九袋，是大家自己背回來三十一袋以後，才剩下的數目。數目沒有騙人，可是只給你看一半。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "order",
+      "prompt": "小龍說，這張告示讀起來好順，順到牠差一點就蓋腳印了。你把它的話拆開，照先後排排看。",
+      "items": [
+        "先說一件大家都怕的事：明年八月，書會全白",
+        "再說原因：因為書裡有錯",
+        "接著舉例子：三匙抄成三碗，一個鎮的人病了",
+        "然後說辦法：由一個人從頭重抄",
+        "最後說好處：不必再害怕"
+      ],
+      "explanation": "排開來就看見了。第二步說「因為書裡有錯」，沒有拿證據，後面每一步卻都踩在它上面。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "我讀了三次。第一次，我鬆了一口氣。第二次，我想到班上那個吃紙的孩子。……第三次，我還是不敢說他不對。",
+      "en": "I read it three times. First, I felt happy. Then I thought about the boy who ate his paper. After the third time, I still could not say it was wrong.",
+      "listen": "third",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "那天晚上，你在自己的床上翻手札，翻到書塔那幾頁。上面有兩樣東西是你抄回來的，一樣在牆上，一樣是賽勒斯自己拿給你的。你把它們抄在一張乾淨的紙上，放進口袋。",
+      "en": "That night, you looked through your notebook. You found two things from the book tower. You copied them onto a clean piece of paper and put it in your pocket.",
+      "listen": "clean",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "口袋裡的那張紙",
+      "text": "【頂樓有窗的房間，床後面的牆上】\n\n十一個孩子住過這裡。每個人都刻了名字，過了兩三年，又刻了一行：\n\n　　今天看不見了。\n\n最短的一個，住了一年多。\n\n【賽勒斯大人七十歲那年寫的】\n\n他把心裡背的，跟架上的書對。三百八十一頁，對了四十天。\n\n　　三處不同。不知是書錯，還是我錯。\n　　從明天起，早一個鐘頭起床。",
+      "questions": [
+        {
+          "id": "m6-beside-the-gate-p02-1",
+          "level": "infer",
+          "prompt": "十一個孩子刻的是同一句話。他們抄的書一個字也沒有錯，為什麼會「看不見」？",
+          "choices": [
+            "房間的窗子太小，光照不進來",
+            "只顧著抄對，很久沒有問意思",
+            "年紀大了，眼睛就會慢慢變差",
+            "牆上刻了太多字，把書擋住了"
+          ],
+          "answer": 1,
+          "explanation": "你一個一個去問過他們。他們說不出是哪一天開始的，只發現自己很久沒有問那些字在說什麼了。"
+        },
+        {
+          "id": "m6-beside-the-gate-p02-2",
+          "level": "interpret",
+          "prompt": "「不知是書錯，還是我錯。」這一句最能看出，一個人自己對書，有什麼難處？",
+          "choices": [
+            "一個人對書，點燈要花很多錢",
+            "一個人對書，對完會忘記吃飯",
+            "一個人對書，字會越寫越潦草",
+            "一個人對書，對不出是誰錯了"
+          ],
+          "answer": 3,
+          "explanation": "書和他說的不一樣，旁邊沒有第三個人，他就沒有辦法知道該相信哪一邊。"
+        }
+      ],
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "八月三十一日中午，廣場上站得滿滿的，連沒有屋頂的那座城堡，牆頭上都坐著人。有從三燈港坐船來的，有從礦場走來的，還有幾個，你在四個村子的門口見過。賽勒斯一個人走上塔門的臺階。",
+      "en": "On August 31st, at noon, the square was full. People had come from the sea, from the mines, and from the four villages. Cyrus walked up the steps alone.",
+      "listen": "full",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "他說得很清楚",
+      "text": "賽勒斯七十六歲了，沒有人扶他。他走到最上面那一階，先轉過身，對著廣場彎腰，彎得很低，久久沒有起來。吵吵鬧鬧的聲音就一點一點停了。\n\n「謝謝大家走這麼遠的路。」他說，「前面的小朋友可以坐下，後面的人就看得見了。」\n\n小朋友坐下了。有人把孩子抱到肩膀上。他等最後一個人站好，才繼續說。\n\n他說話沒有很大聲，可是每一個字都聽得見。他說，書還有一年就要白完了。他說，這不是誰的錯，每一個寫字的人都很用心，他看過，他知道。他說起一個鎮，鎮上有三十三個人因為一個字，躺了十天。三十三個名字，他到現在都背得出來。\n\n「我那年四十四歲。」他說，「我去敲每一家的門。有人跟我說，那碗湯好稠，湯匙插著都會站住，他覺得怪怪的。可是他不敢問，因為那是書塔寫的。」\n\n你站在人群裡，心跳了一下。告示上沒有寫的，他自己當著全國的人說出來了。你以為他的下一句會是，所以要請大家一起看。\n\n「所以書塔不可以再錯。」賽勒斯說，「我想了三十二年。我不要再有人端著一碗湯，懷疑自己是不是看錯了。我不要再有孩子半夜起來，看看自己的名字還在不在。大家怕了這麼久，很累了。這件事，交給我吧。我一個字一個字抄，抄錯了，算我的，不算你們的。你們回去種田、煮飯、睡覺。明年八月，我把一本沒有錯的書，放在這裡。」\n\n他指著腳下的臺階。他的手指都是墨，中間那一根，關節腫得很大。\n\n有人哭了。是一個抱著孩子的男人，他把臉埋在孩子的衣服裡，肩膀一直動。\n\n鼓掌是從後面開始的。一個，兩個，然後整片整片地響起來，像下大雨。你數不清楚，大概有一半的人。另外一半的人看著自己的手。\n\n你也看著自己的手。你的兩隻手，已經抬起來了。\n\n你覺得他說得有道理。你在船塢裡為了三十個名字，好幾個晚上睡不著。要是有一個人跟你說，不用選了，交給我，你也會哭的。你把手慢慢放下來，放進口袋，摸到了那張紙。\n\n「還要請四座塔幫忙。」賽勒斯說，「衡塔的帳本，星塔的星圖，潮塔的燈語簿，還有從前裁開的那幾條紙邊。沒有它們，我抄不完整。」\n\n他沒有看你。可是你的背包一下子變得好重。四條紙邊，就在裡面。",
+      "next": "d01a"
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "賽勒斯走下臺階，走到第二階就停住了。坐在最前面的一個小男孩站起來，抱著他的石板，臉白白的。你認得他，他就是把寫錯的紙吃下去的那個一年級學生。他問，那我要是寫錯了，怎麼辦？",
+      "en": "Cyrus stopped on the second step. A small boy stood up with his slate. He was the boy who had eaten his paper. \"What if I write something wrong?\" he asked.",
+      "listen": "slate",
+      "next": "d01b"
+    },
+    "d01b": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "gentle",
+      "text": "你叫艾迪，對不對？你不用怕。以後字都由我來寫，你就不會寫錯了。",
+      "en": "Your name is Eddie, isn't it? Don't be afraid. I will do all the writing now, so you can't make a mistake.",
+      "listen": "mistake",
+      "next": "d01c"
+    },
+    "d01c": {
+      "type": "narration",
+      "text": "艾迪想了一下，肩膀放下來了，臉也有顏色了。他把手上那枝短短的炭筆遞給賽勒斯，說，那這個給您。賽勒斯用兩隻手接過去，謝謝他，很小心地收進胸前的口袋。",
+      "en": "Eddie thought about it, and he looked better. \"Then you can have this,\" he said, and he gave Cyrus his short pencil. Cyrus took it with two hands and thanked him.",
+      "listen": "pencil",
+      "next": "d01d"
+    },
+    "d01d": {
+      "type": "narration",
+      "text": "小龍看看艾迪空空的手，又看看你。你握著口袋裡的炭筆，那枝筆是蒂莉給的，用到只剩一根手指長。艾迪坐回去，兩隻手不知道要放在哪裡，就把它們壓在腿底下。",
+      "en": "The dragon looked at the boy's empty hands. You held your own pencil in your pocket. Eddie sat down again. He did not know what to do with his hands, so he put them under his legs.",
+      "listen": "empty",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "他走下最後一階，來找你。大家讓開一條路，都以為他要摸摸你的頭。他彎下腰，先看你的手，看那塊繭還在不在。這一次你沒有等他先開口。你說得很小聲，只有你們兩個聽得見。",
+      "en": "He came down to find you. He looked at your hand first, as he always did. This time, you did not wait for him to speak. You spoke very quietly.",
+      "listen": "quietly",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "testify",
+      "speaker": "cyrus",
+      "prompt": "賽勒斯跟你說了三句話。把口袋裡的紙拿出來，一句一句問他。",
+      "unmoved": true,
+      "claims": [
+        {
+          "text": "只要沒有錯，就不會有人受傷。",
+          "evidence": "wall",
+          "reply": "他們受的傷，我記著。每一個我都記著。可是二十一個人在門外面，你也要記著。"
+        },
+        {
+          "text": "一個人抄，才不會亂。",
+          "evidence": "seventy",
+          "reply": "……三處。對。所以我只剩一年。再晚，我就沒有把握了。"
+        },
+        {
+          "text": "你也沒有更好的辦法。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "wall",
+          "title": "牆上的字",
+          "quote": "今天看不見了。"
+        },
+        {
+          "id": "seventy",
+          "title": "七十歲那年對書",
+          "quote": "三處不同。不知是書錯，還是我錯。"
+        }
+      ],
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "第三句你沒有東西可以拿。你在書塔說過「我不知道」，走了一個暑假，問了一百八十八家，寫壞了三十個名字，今天站在他面前，那個地方還是空的。他等了你一下，等得很客氣。",
+      "en": "You had nothing for the last one. In spring, you told him, \"I don't know.\" You had walked all summer, and you still did not know. He waited for you, politely.",
+      "listen": "politely",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "gentle",
+      "text": "沒有關係。你沒有騙我，這樣很好。……紙邊在你那裡吧？他們四個，都很喜歡你。",
+      "en": "That's all right. You did not lie to me, and that is good. You have the paper strips, don't you? The four of them like you very much.",
+      "listen": "lie",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "choice",
+      "prompt": "他把手伸出來，手心朝上，沒有催你。你想說……",
+      "options": [
+        {
+          "text": "「我還不能給您。我還沒有想完。」",
+          "next": "d07a"
+        },
+        {
+          "text": "「我可以跟您一起看。我不能只交給您一個人。」",
+          "next": "d07b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "look-together"
+            }
+          ]
+        }
+      ]
+    },
+    "d07a": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "好。那你慢慢想。……我沒有辦法等你，你知道的。可是你慢慢想。",
+      "en": "All right. Take your time. I can't wait for you, you know that. But take your time.",
+      "listen": "wait",
+      "next": "e01"
+    },
+    "d07b": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "一起看。……我跟人一起看過一次。你知道後來怎麼了。",
+      "en": "Together. I did that once, with four other people. You know what happened.",
+      "listen": "once",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "有一雙靴子走過來，停在你的左邊。然後右邊也有了人，後面也有了。你抬起頭，看見葛蘭灰灰的袍子，伊蓮被風吹亂的頭髮，瑪芮磨破的手套。羅德站在最前面，把你擋住了一半。",
+      "en": "A pair of boots stopped on your left. Then someone was on your right, and behind you, too. It was Glenn, Elaine and Maree. Rhodes stood in front of you.",
+      "listen": "front",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "廣場上的人安靜下來。有些老人家記得，十五年前的那個冬天，這五個人也站在一起過。那一次，他們在同一張紙上簽了名字。今天四個人站在這一邊，賽勒斯一個人站在那一邊。",
+      "en": "The square became quiet. Fifteen years ago, these five stood together and signed one paper. Today, four stood on this side. Cyrus stood on the other side, alone.",
+      "listen": "signed",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "葛蘭，帳本帶來了嗎？",
+      "en": "Glenn, did you bring your books?",
+      "listen": "bring",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "帳本在各鎮的牆上，不在我這裡。……你要對，就去牆邊對。旁邊的人會告訴你，哪一筆是他家的。",
+      "en": "They are on the walls of every town. I don't have them. If you want to check them, go and stand by a wall. The people there will help you.",
+      "listen": "walls",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "賽勒斯點點頭，好像早就猜到了。他看伊蓮。伊蓮的手抓著自己的袖子，抓得很緊，她最怕這麼多人看她。她吸了一口氣，把手放開。",
+      "en": "Cyrus nodded. Then he looked at Elaine. She was afraid of so many eyes. She held her sleeve, took a breath, and let it go.",
+      "listen": "breath",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我也不知道哪一張對，所以不能只留一張。你把錯的都丟掉，要是丟錯了呢？",
+      "en": "I don't know which one is right, so we can't keep only one. What if you throw away the right one?",
+      "listen": "throw",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“Not this time.” 從前你們寫什麼，我都簽。這次不行。……你晚上有沒有睡？你的臉好白。",
+      "en": "Not this time. I signed everything before. Not now. Do you sleep at night? You look so pale.",
+      "listen": "signed",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "……抄完就睡。",
+      "en": "I will sleep when it is finished.",
+      "listen": "finished",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "最後是羅德。他把旁邊的三個人一個一個看過去，看得很認真，像在路口查人。哈根站在他後面，手腕上綁著繩子的另外一頭。羅德看完，搖了搖頭。",
+      "en": "Rhodes was last. He looked at the three people next to him, one by one. Hagen stood behind him, holding the other end of the rope. Rhodes shook his head.",
+      "listen": "rope",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "我不認得你們。",
+      "en": "I don't know any of you.",
+      "listen": "any",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "line",
+      "speaker": "rhodes",
+      "expr": "determined",
+      "text": "這條路，我不贊成。後面的人看不見前面。前面那個人要是走錯了，誰喊他？",
+      "en": "But I do not agree with this road. The people at the back can't see. If the man in front goes the wrong way, who will call to him?",
+      "listen": "front",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "narration",
+      "text": "賽勒斯看了他很久。他們認識好多年了。他伸手替羅德把歪掉的披風扣子扣好，拍了兩下。羅德很有禮貌地說謝謝，問他是哪一站的。賽勒斯張開嘴，只說，在南邊，很遠。",
+      "en": "Cyrus had known him for many, many years. He fixed a button on Rhodes's cape. \"Thank you,\" said Rhodes politely. \"Where are you from?\" \"From the south,\" said Cyrus. \"Far away.\"",
+      "listen": "button",
+      "next": "e12a"
+    },
+    "e12a": {
+      "type": "narration",
+      "text": "瑪芮把手套脫下來，塞給你。她說廣場上風大，你的手是冰的。伊蓮抬頭看雲，小聲說快下雨了，六成。葛蘭把口袋裡的梨切成五片，一人分一片，第五片他拿在手上，看了一會兒，走過去遞給賽勒斯。",
+      "en": "Maree gave you her gloves. Glenn took a pear from his pocket and cut it into five. He gave a piece to each of the others. Then he walked across the square with the last one.",
+      "listen": "gloves",
+      "next": "e12b"
+    },
+    "e12b": {
+      "type": "narration",
+      "text": "賽勒斯接過去，吃了。他說很甜。他們兩個站在廣場中間，沒有再說別的話，葛蘭就走回來了。四個人沒有一個覺得自己贏了，你從他們的臉上看得出來。",
+      "en": "Cyrus ate it. \"It is sweet,\" he said. They stood there together for a moment, and then Glenn walked back. None of the four looked like a winner.",
+      "listen": "sweet",
+      "next": "e12c"
+    },
+    "e12c": {
+      "type": "choice",
+      "prompt": "旁邊有個老太公拉拉你的袖子，問你到底該聽誰的。你想……",
+      "options": [
+        {
+          "text": "跟他說，你也還不知道，你還在找。",
+          "next": "e12d"
+        },
+        {
+          "text": "問他，他自己想聽誰的，為什麼。",
+          "next": "e12e"
+        }
+      ]
+    },
+    "e12d": {
+      "type": "narration",
+      "text": "老太公看看你，說，連你也不知道啊。他有一點失望，又好像有一點放心。他把手上的饅頭分你一半，說那就一起不知道吧，站這麼久了，先吃。",
+      "en": "\"You don't know?\" said the old man. He looked sad, and then he looked a little happier. He gave you half his bread. \"Then we can both not know,\" he said. \"Eat first.\"",
+      "listen": "bread",
+      "next": "e13"
+    },
+    "e12e": {
+      "type": "narration",
+      "text": "老太公想了很久。他說他想聽賽勒斯的，因為他累了，他太太的名字，他每天晚上要念十次才敢睡。他說完看著四個塔主，又說，可是我也不想把她的名字交出去。",
+      "en": "The old man thought for a long time. \"I want to listen to Cyrus, because I am tired,\" he said. \"Every night I say my wife's name ten times. But I don't want to give her name away, either.\"",
+      "listen": "tired",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "narration",
+      "text": "廣場開始吵了。有人喊，那怎麼辦？總要有人記啊！有人說交給書塔，有人說不行。抱著孩子的男人站起來，他的眼睛還是紅的，他指著塔頂的石龍，又指著你旁邊，喊得比誰都大聲。",
+      "en": "People began to shout. \"Then what can we do? Someone has to remember!\" A man with red eyes pointed at the stone dragon on the tower. Then he pointed at your friend.",
+      "listen": "pointed",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "narration",
+      "text": "「不是有龍了嗎？叫牠記啊！」",
+      "en": "\"We have a dragon, don't we? Let the dragon remember it!\"",
+      "listen": "remember",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "narration",
+      "text": "一下子，全部的人都轉過來看小龍。有人笑了，是鬆了一口氣的那種笑。有人把孩子抱高，讓孩子看。小龍的眼睛睜得好大，牠看看左邊，看看右邊，慢慢把胸口挺起來。",
+      "en": "Everyone turned to look. Some people smiled. They lifted up their children to see. The dragon's eyes were very big. It looked left and right, and it stood up tall.",
+      "listen": "tall",
+      "next": "e16"
+    },
+    "e16": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我記得！我記得好多！我連一百八十八戶門口有幾雙鞋都記得！",
+      "en": "I can! I remember so many things! I remember all the shoes at one hundred and eighty-eight doors!",
+      "listen": "shoes",
+      "next": "e17"
+    },
+    "e17": {
+      "type": "narration",
+      "text": "大家拍起手來，這一次，幾乎每一個人都拍了。小龍挺得好高，連尾巴尖都伸直了。你也用力拍，拍到手心都紅了。牠出生的時候，頭上還黏著一片蛋殼呢。",
+      "en": "This time, almost everyone clapped. The dragon stood as tall as it could, all the way to the end of its tail. You clapped, too, until your hands were red.",
+      "listen": "clapped",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "賽勒斯沒有生氣。他請人把塔裡的《王國編年史》抬出來，裝進鋪了棉布的木箱，自己蓋上蓋子。他對大家說，書塔從今天起關門，專心抄書，抄好了再打開。他謝謝每一個人。",
+      "en": "Cyrus was not angry. The great book was put in a wooden box, and he closed it himself. \"The book tower will be closed from today,\" he said. \"It will open again when the work is finished.\"",
+      "listen": "wooden",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "narration",
+      "text": "馬車往南邊走。林妮抱著一疊本子坐在最後面，一路都沒有抬頭。車子快要轉彎的時候，她回過頭來，看了長明塔一眼，又看了你一眼。她的嘴動了動，太遠了，你沒有聽見。",
+      "en": "The wagon went south. Linnie sat at the back with some books in her arms. Just before the corner, she turned and looked at you. She said something, but she was too far away.",
+      "listen": "corner",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "天黑了，你和希爾薇、小龍一起走回家。走到燭匠街，露露一個人站在燭火商鋪的招牌底下，仰著頭。她八歲了，小時候那件罩衫早就穿不下，口袋裡還是喀喀響。",
+      "en": "It was dark when you walked home with Sylvie. On your street, Lulu was standing under the candle shop sign, looking up. She was eight now.",
+      "listen": "candle",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "line",
+      "speaker": "lulu",
+      "expr": "sad",
+      "text": "哥哥，前面兩個字不見了。我每天都從這裡走過去，我明明知道那是什麼字。我站在這裡想，想到脖子好痠。",
+      "en": "The first two words are gone. I walk past here every day. I know what they say! I have been thinking and thinking, and my neck hurts.",
+      "listen": "neck",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "narration",
+      "text": "招牌白了一半，只剩下「商鋪」。前面的地方空空的，白得很新。你看得見，你念了出來。那兩個字黑了一點，跟灰塵一樣淡，你再念一次，還是只有那麼淡。四年前，你念一次，它就全黑了。",
+      "en": "Half of the sign was white. You could still see the words, so you read them out. They came back, but only a little, as light as dust. Four years ago, one time was enough.",
+      "listen": "dust",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "choice",
+      "prompt": "露露還仰著頭。你想……",
+      "options": [
+        {
+          "text": "請她先說，這家店裡賣什麼。",
+          "next": "f07a"
+        },
+        {
+          "text": "牽她的手，在她手心裡寫那兩個字。",
+          "next": "f07b"
+        }
+      ]
+    },
+    "f07a": {
+      "type": "line",
+      "speaker": "lulu",
+      "text": "賣蠟燭啊！最長的排前面，最短的還能亮一頓晚餐。……燭火！是燭火商鋪！",
+      "en": "Candles! The long ones are in front, and the shortest one is enough for one dinner. Candle! It's the candle shop!",
+      "listen": "shortest",
+      "next": "f08"
+    },
+    "f07b": {
+      "type": "line",
+      "speaker": "lulu",
+      "text": "好癢喔！有火，旁邊有火……是燭！第二個字也是火！燭火！",
+      "en": "That tickles! There is a fire in this one, and this one is all fire. Candle! I know it!",
+      "listen": "fire",
+      "next": "f08"
+    },
+    "f08": {
+      "type": "narration",
+      "text": "她喊得整條街都聽見了。招牌上那兩個字，又黑了一點點。她從口袋裡拿出一枝短短的炭筆，馬上寫在自己的手臂上，寫得好大。寫完，她拉著希爾薇的手，說媽媽煮了三天的湯在等妳。",
+      "en": "The whole street heard her. The words on the sign became a little darker. She wrote them on her own arm. Then she took Sylvie's hand and said, \"Dinner is waiting for you.\"",
+      "listen": "darker",
+      "next": "f09"
+    },
+    "f09": {
+      "type": "narration",
+      "text": "廚房裡很亮。桌上本來是四個碗，小龍有自己的盆子。媽媽看見希爾薇，什麼也沒有問，先看她的靴子，再看她的臉，轉身從碗櫃最裡面，拿出一個新的碗、一雙新的筷子，擺在你旁邊。",
+      "en": "The kitchen was bright. Your mother looked at Sylvie's boots, and then at her face. She did not ask anything. She took out a new bowl and put it next to yours.",
+      "listen": "bowl",
+      "next": "f10"
+    },
+    "f10": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "春天就買好了。先吃飯，吃完再講話。",
+      "en": "I bought it in spring. Eat first. We can talk later.",
+      "listen": "spring",
+      "next": "f11"
+    },
+    "f11": {
+      "type": "narration",
+      "text": "希爾薇坐下來，兩隻手捧著那個碗，碗底畫著一條很小的紅線。她喝了一口，說，鹽放得剛剛好。她喝得很慢，喝到第二碗，媽媽才在她旁邊坐下來，把她披風上乾掉的泥，一點一點搓掉。",
+      "en": "Sylvie held the bowl in both hands. There was a thin red line on it. She ate slowly. During her second bowl, your mother sat down and cleaned the mud from her cape.",
+      "listen": "thin",
+      "next": "f12"
+    },
+    "f12": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "今天全部的人都幫我拍手！他們說有我就好了！我以後要記全部的東西，我今天已經開始記了，我記了一百零三個人的帽子！",
+      "en": "Everyone clapped for me today! They said they only need me! I'm going to remember everything. I have started. I know one hundred and three hats!",
+      "listen": "hats",
+      "next": "f13"
+    },
+    "f13": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "這樣啊。那你要多吃一點。",
+      "en": "Is that so? Then you should eat a little more.",
+      "listen": "more",
+      "next": "f14"
+    },
+    "f14": {
+      "type": "narration",
+      "text": "爸爸最後一個回來，把長桿子靠在門邊，洗了手。他說東門的燈今天多點了三盞，外地來的人找不到路。他坐下來，看看桌上每一個碗，數了一次，好像鬆了一口氣，才開始吃。",
+      "en": "Your father came home last. He washed his hands and sat down. He counted the bowls on the table, and then he began to eat.",
+      "listen": "counted",
+      "next": "f15"
+    },
+    "f15": {
+      "type": "line",
+      "speaker": "william",
+      "text": "書塔關門了，外面的人都在說。……還有一年。",
+      "en": "The book tower is closed. Everyone is talking about it. We have one more year.",
+      "listen": "year",
+      "next": "f16"
+    },
+    "f16": {
+      "type": "narration",
+      "text": "沒有人接話，湯在鍋子裡冒著小泡泡。你把脖子上的鑰匙拿下來，放在桌子中間，鹽罐的旁邊。希爾薇看著它，看了好一會兒。她問你，門後面還有幾個人，你說二十一個。",
+      "en": "The soup made small sounds on the stove. You took the key from your neck and put it on the table. Sylvie looked at it. \"How many people are still out there?\" \"Twenty-one.\"",
+      "listen": "table",
+      "next": "f17"
+    },
+    "f17": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "什麼時候走？",
+      "en": "When do we leave?",
+      "listen": "leave",
+      "next": "f18"
+    },
+    "f18": {
+      "type": "narration",
+      "text": "你想說明天。你看看媽媽，看看希爾薇碗裡還剩一半的湯，又看看露露手臂上那兩個大大的字。小龍已經趴在桌子底下睡著了，嘴巴一動一動的，不知道在數誰的帽子。",
+      "en": "You wanted to say, \"Tomorrow.\" You looked at your mother, and at the soup in Sylvie's bowl. Under the table, the dragon was asleep. Its mouth was still moving.",
+      "listen": "asleep",
+      "next": "f19"
+    },
+    "f19": {
+      "type": "choice",
+      "prompt": "你跟希爾薇說：",
+      "options": [
+        {
+          "text": "「先吃完。」",
+          "next": "end-a"
+        },
+        {
+          "text": "「妳先睡飽。睡飽了，我們一起走。」",
+          "next": "end-a"
+        }
+      ]
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "beside-the-gate",
+      "title": "媽媽多擺了一個碗",
+      "entry": "塔門旁的碑，底下的字是「人」。希爾薇自己走回來了，靴子全是泥，她說：「我在，人就在。」我把那兩個字先拿給她看。賽勒斯要把書從頭抄一遍，抄到沒有錯，一半的人都鼓掌，我也覺得有道理。葛蘭、伊蓮、瑪芮和羅德什麼也沒有交。有人喊，叫龍記啊，小龍好高興。書塔關門了，只剩一年。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 60
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

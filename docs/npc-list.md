@@ -4737,3 +4737,14 @@
 - 立繪：neutral（目前借用 `elder`）
 - 地圖：不在地圖上
 - 外觀：`a small thin medieval bell keeper man of seventy, sun-browned wrinkled face, very large ears, short white hair, faded orange-brown padded vest, patched wool trousers, a polishing cloth on his belt, hugging a big bronze bell in both arms, gentle teasing smile`
+
+### 來聽消息的人 `tower-listener`
+
+六年級暑假 `m6-beside-the-gate`，從外地走了六天，來長明塔前面聽賽勒斯說話。四十歲，女，1.60 公尺。
+
+- 臉與髮：晒黑的圓臉，深棕色頭髮包在頭巾裡
+- 衣著：褪色的藍綠長裙，灰色旅行披肩，鞋尖破了一個洞
+- 隨身物：一個小布包
+- 姿態與脾氣：踮著腳往前看，聽得很認真
+- 立繪：地圖立牌即可；先借 `woman`
+- 外觀(英文)：`a tired but hopeful medieval traveler woman of forty, round sun-tanned face, dark brown hair under a headscarf, faded teal long dress, grey travel shawl, worn shoes with a hole at the toe, small cloth bundle, standing on tiptoe`

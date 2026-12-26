@@ -134,6 +134,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-unlit-hill","zone":"thunder-cliff","title":"沒有點火的北山頭"},
   {"id":"m5-why-not-grab","zone":"silent-granary","title":"為什麼不搶"},
   {"id":"m5-window-room","zone":"sealed-library","title":"書塔有窗的房間"},
+  {"id":"m6-beside-the-gate","zone":"everlight","title":"希爾薇走回長明塔"},
   {"id":"m6-first-hello","zone":"tide-tower","title":"潮塔的燈又亮了"},
   {"id":"m6-four-villages","zone":"road-tower","title":"四個村子一戶一戶問"},
   {"id":"m6-i-do-not-agree","zone":"road-tower","title":"羅德交出關門的鑰匙"},
