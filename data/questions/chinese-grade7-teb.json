@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "chinese-g7-teb-001",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "下列詞語的用字，何者完全正確？",
       "choices": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "chinese-g7-teb-002",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "下列「強」字的讀音，何者與「強迫」的「強」相同？",
       "choices": [
@@ -40,7 +40,7 @@
     },
     {
       "id": "chinese-g7-teb-003",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "「他跑得很快」一句中，「很」字的詞性是什麼？",
       "choices": [
@@ -58,7 +58,7 @@
     },
     {
       "id": "chinese-g7-teb-004",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "「他做事一向______，絕不拖泥帶水。」缺空處填入哪個成語最恰當？",
       "choices": [
@@ -76,7 +76,7 @@
     },
     {
       "id": "chinese-g7-teb-005",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "「小華問我明天要不要一起去圖書館」這句話的句末，應使用哪個標點符號最恰當？",
       "choices": [
@@ -94,7 +94,7 @@
     },
     {
       "id": "chinese-g7-teb-006",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "下列量詞的使用，何者最恰當？",
       "choices": [
@@ -112,14 +112,14 @@
     },
     {
       "id": "chinese-g7-teb-007",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-reading",
       "type": "choice",
       "prompt": "關於「新詩」（現代詩）的敘述，下列何者正確？",
       "choices": [
-        "每首限定四句",
-        "每句必須對仗",
-        "必須嚴格押韻",
-        "形式自由，不受字數與格律限制"
+        "每首詩都限定四句",
+        "上下句都必須對仗",
+        "每一行都必須押韻",
+        "句數和字數都很自由"
       ],
       "answer": 3,
       "explanation": "新詩又稱現代詩、白話詩，興起於五四運動前後，主張以白話寫作，句數、字數、押韻都沒有硬性規定。限定句數、講究對仗與平仄押韻，是絕句、律詩等近體詩的特色。",
@@ -130,7 +130,7 @@
     },
     {
       "id": "chinese-g7-teb-008",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "國語的詞可分為實詞與虛詞，下列何者屬於「虛詞」？",
       "choices": [
@@ -148,7 +148,7 @@
     },
     {
       "id": "chinese-g7-teb-009",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "下列句子中的成語，何者使用最恰當？",
       "choices": [
@@ -166,7 +166,7 @@
     },
     {
       "id": "chinese-g7-teb-010",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "下列「樂」字的讀音，何者與「快樂」的「樂」相同？",
       "choices": [
@@ -184,7 +184,7 @@
     },
     {
       "id": "chinese-g7-teb-011",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-reading",
       "type": "choice",
       "prompt": "閱讀下文，推論作者最想表達的意思：「爺爺的老收音機早就發不出聲音了，他卻始終把它擺在床頭，每天用布輕輕擦拭，像照顧一位老朋友。」",
       "choices": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "chinese-g7-teb-012",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "下列句子的標點符號，何者使用完全正確？",
       "choices": [
@@ -220,7 +220,7 @@
     },
     {
       "id": "chinese-g7-teb-013",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-classical",
       "type": "choice",
       "prompt": "王安石詩句「春風又綠江南岸」中，「綠」字在句中作什麼詞使用？",
       "choices": [
@@ -238,7 +238,7 @@
     },
     {
       "id": "chinese-g7-teb-014",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "「面對突如其來的狀況，他依然______，冷靜地處理每一個細節。」缺空處填入哪個成語最恰當？",
       "choices": [
@@ -256,13 +256,13 @@
     },
     {
       "id": "chinese-g7-teb-015",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-reading",
       "type": "choice",
       "prompt": "閱讀下文，選出最符合本文主旨的選項：「巷口的麵攤開了三十年，老闆娘記得每位熟客的口味：誰不吃蔥、誰要多辣、誰的麵要煮軟一點。有人勸她漲價，也有人勸她展店，她總是笑著搖頭：『把眼前的每一碗麵煮好，就夠了。』」",
       "choices": [
         "經商應該積極擴大規模，才能成功",
-        "老闆娘個性固執，不懂得變通",
-        "專注做好本分、用心對待他人，是一種動人的堅持",
+        "老闆娘太固執，不懂得變通",
+        "把眼前的事用心做好，就很動人",
         "巷口麵攤的生意競爭十分激烈"
       ],
       "answer": 2,
@@ -274,7 +274,7 @@
     },
     {
       "id": "chinese-g7-teb-016",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-reading",
       "type": "choice",
       "prompt": "新詩詩句：「路燈彎下腰，把我的影子輕輕送回家。」這兩行主要使用了哪一種修辭技巧？",
       "choices": [
@@ -292,7 +292,7 @@
     },
     {
       "id": "chinese-g7-teb-017",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "下列「的、得」的使用，何者完全正確？",
       "choices": [
@@ -310,7 +310,7 @@
     },
     {
       "id": "chinese-g7-teb-018",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "下列成語，何者與「勤奮努力」的意思「無關」？",
       "choices": [
@@ -328,7 +328,7 @@
     },
     {
       "id": "chinese-g7-teb-019",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-reading",
       "type": "choice",
       "prompt": "下列四個句子，重新排列後何者順序最通順？（甲）於是我也拿起掃帚，加入他們的行列（乙）清晨的公園裡，落葉鋪滿了步道（丙）幾位志工正彎著腰，一下一下地清掃（丁）看著他們的背影，我心裡湧起一股暖意",
       "choices": [
@@ -346,7 +346,7 @@
     },
     {
       "id": "chinese-g7-teb-020",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "下列句子，何者「沒有」語病？",
       "choices": [
@@ -364,7 +364,7 @@
     },
     {
       "id": "chinese-g7-teb-021",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "關於書信中的稱謂用語，下列敘述何者正確？",
       "choices": [
@@ -382,7 +382,7 @@
     },
     {
       "id": "chinese-g7-teb-022",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "「聞」這個字，查字典時應該歸在哪一個部首？",
       "choices": [
@@ -400,7 +400,7 @@
     },
     {
       "id": "chinese-g7-teb-023",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "「雪中送炭」的意思，與下列哪一個成語最相反？",
       "choices": [
@@ -418,7 +418,7 @@
     },
     {
       "id": "chinese-g7-teb-024",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "「休」字由「人」靠著「木（樹）」，表示人在樹下休息。依造字方法，它屬於六書中的哪一種？",
       "choices": [
@@ -436,7 +436,7 @@
     },
     {
       "id": "chinese-g7-teb-025",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "下列句子，何者使用了「誇飾」的修辭手法？",
       "choices": [
@@ -454,7 +454,7 @@
     },
     {
       "id": "chinese-g7-teb-026",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "下列題辭，最適合用來祝賀他人「新居落成」的是哪一個？",
       "choices": [
@@ -472,7 +472,7 @@
     },
     {
       "id": "chinese-g7-teb-027",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "「這篇報導誇大不實，刻意______讀者的情緒，引起不必要的恐慌。」缺空處填入哪個詞語最恰當？",
       "choices": [
@@ -490,11 +490,11 @@
     },
     {
       "id": "chinese-g7-teb-028",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "「他的心，是一座上了鎖的城堡。」這句話使用了哪一種譬喻（比喻）？",
       "choices": [
-        "暗喻（隱喻）",
+        "暗喻",
         "明喻",
         "借喻",
         "誇飾"
@@ -508,14 +508,14 @@
     },
     {
       "id": "chinese-g7-teb-029",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-reading",
       "type": "choice",
       "prompt": "閱讀下文，選出作者最想表達的意思：「有些人總把『我沒時間』掛在嘴邊，卻能記得每一齣連續劇的播出時刻。時間對每個人其實都是公平的，差別只在於你把它放在哪裡。」",
       "choices": [
         "現代人的休閒生活過於單調乏味",
         "看連續劇會白白浪費寶貴的時間",
-        "每個人所擁有的時間其實並不相等",
-        "「沒時間」往往不是真的沒有，而在於如何取捨安排"
+        "每個人擁有的時間其實並不相等",
+        "所謂的沒時間，常是取捨的問題"
       ],
       "answer": 3,
       "explanation": "作者以「口口聲聲沒時間，卻記得連續劇時刻」的對比，帶出「時間對每個人都公平」，說明所謂沒時間常常是取捨與安排的問題，並非真的沒有。文中並未批評休閒單調或連續劇本身，也明白說時間對每個人公平，故其餘選項皆不合文意。",
@@ -526,7 +526,7 @@
     },
     {
       "id": "chinese-g7-teb-030",
-      "unitId": "chinese-7-mixed",
+      "unitId": "chinese-IV-words",
       "type": "choice",
       "prompt": "下列文句，完全「沒有」錯別字的是哪一項？",
       "choices": [
