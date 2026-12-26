@@ -121,13 +121,42 @@ export function typo(rows: readonly string[]): [Make, Make, Make] {
 /** 「句子（_ 是空格）|正確的一組|填進去說不通的三組」 */
 export const joins = (rows: readonly string[]): { text: string; a: string; w: string[] }[] => rows.map((row) => { const [text, a, w] = cut(row) as [string, string, string]; return { text, a, w: w.split(',') }; });
 const HINT: Readonly<Record<string, string>> = {
+  '因為……所以': '前面是原因，後面是它帶來的結果', '雖然……但是': '後面的結果和前面想的相反',
   '只要……就': '做到前面的條件，後面的結果就會出現', '不但……還': '前後兩件事都有，後面再加上一樣', '不是……就是': '只有兩種可能，一定是其中一種', '與其……不如': '比較以後，選擇後面那一件',
+  '縱使……也': '就算前面的情形發生，結果還是不變', '非但……反而': '沒有得到預期的結果，還得到相反的結果', '之所以……是': '先說結果，再說原因',
   '無論……都': '不管前面是哪一種情形，結果都一樣', '即使……也': '就算前面的情形發生，結果還是不變', '除非……否則': '不做到前面那件事，就會有後面的結果', '既然……就': '前面已經是事實，所以應該照後面去做', '寧可……也不': '兩件事都不好受，情願選前面，絕不選後面',
 };
 export const hint = (j: string): string => HINT[j] ?? '';
 export const joiner = (rows: readonly string[]): Make => {
   const list = joins(rows);
   return (r) => { const x = r.of(list), [one, two] = x.a.split('……') as [string, string]; return { q: `「${x.text.replaceAll('_', BLANK)}」兩個括號依序應該填哪一組？`, a: x.a, w: r.mix(x.w), s: `「${x.a}」表示${hint(x.a)}：「${x.text.replace('_', one).replace('_', two)}」換成其他三組，前後的意思就接不起來。` }; };
+};
+
+// ── 成語 ─────────────────────────────
+
+/** 第一份是要考的成語，其他幾份只用來查意思。每一列：「成語|挖空的字:錯字三個|意思|情形|不合的三個成語」 */
+export function idiom([rows, ...more]: readonly [readonly string[], ...(readonly string[])[]]): [Make, Make, Make] {
+  const read = (line: string) => { const [name, hole, mean, scene, no] = cut(line) as [string, string, string, string, string]; return { name, c: hole[0]!, slips: [...hole.slice(2)], mean, scene, no: no.split(',') }; };
+  const list = rows.map(read), meaning = new Map([...list, ...more.flat().map(read)].map((x) => [x.name, x.mean]));
+  return [
+    (r) => { const x = r.of(list); return { q: `「${x.mean}」，可以用成語「${x.name.replace(x.c, BLANK)}」來說。括號裡是哪一個字？`, a: x.c, w: r.mix(x.slips), s: `成語寫作「${x.name}」，意思是${x.mean}。「${x.slips[0]}」和「${x.c}」容易混淆，不能互換。` }; },
+    (r) => {
+    const x = r.of(list), ask = r.n(0, 1) === 0;
+    return ask ? { q: `哪一個成語的意思是「${x.mean}」？`, a: x.name, w: r.mix(x.no), s: `「${x.name}」的意思就是${x.mean}。「${x.no[0]}」是${meaning.get(x.no[0]!)}，意思不同。` }
+      : { q: `「${x.name}」是什麼意思？`, a: x.mean, w: r.mix(x.no).map((n) => meaning.get(n)!), s: `「${x.name}」是${x.mean}。「${meaning.get(x.no[0]!)}」說的是「${x.no[0]}」。` };
+  },
+    (r) => { const x = r.of(list); return { q: `${x.scene}。用哪一個成語形容這個情形最合適？`, a: x.name, w: r.mix(x.no), s: `「${x.name}」是${x.mean}，和這個情形相合。「${x.no[0]}」是${meaning.get(x.no[0]!)}，在這裡用不上。` }; },
+  ];
+}
+
+/** 同一組連接詞從兩句話裡不見了 */
+export const lostJoiner = (rows: readonly string[]): Make => {
+  const same = joins(rows);
+  return (r) => {
+    const a = r.of([...new Set(same.map((x) => x.a))]), [x, y] = some(r, same.filter((z) => z.a === a), 2) as [(typeof same)[number], (typeof same)[number]], open = (t: string) => t.replaceAll('_', BLANK);
+    const [one, two] = a.split('……') as [string, string];
+    return { q: `有一組連接詞從兩句話裡不見了：①${open(x.text)}②${open(y.text)}把哪一組補回空格，兩句都說得通？`, a, w: r.mix(x.w), s: `「${a}」表示${hint(a)}。補回來，第一句就是「${x.text.replace('_', one).replace('_', two)}」，前後的關係又清楚了。` };
+  };
 };
 
 // ── 消失題 ─────────────────────────────
@@ -142,4 +171,22 @@ export function vanish(rows: readonly string[], kinds: Readonly<Record<string, s
     return { q: `${lead}：「${without(row, k)}」少了哪一種？`, a: kinds[k]!, w: keys.filter((x) => x !== k).map((x) => kinds[x]!),
       s: `${k === '標' ? '整段話沒有停頓，不知道該在哪裡斷開' : `不見的是${gone.map((g) => `「${g}」`).join('、')}，其他三種都還在`}。補回來以後，又讀得通了：「${without(row, '')}」` };
   };
+}
+
+// ── 分類題 ─────────────────────────────
+
+const ROUND = ['①', '②', '③', '④'];
+export interface Sorting { /** 問一個例子是哪一類 */ one: (text: string) => string; /** 問哪一個例子屬於這一類 */ pick: (kind: string) => string; /** 四個例子裡哪兩個同類 */ two: string; tell: Readonly<Record<string, string>>; show?: (text: string) => string; name?: (kind: string) => string }
+/** 「類別 → 例子」的資料表，做成三種問法：是哪一類、哪一個是這一類、哪兩個同一類 */
+export function sorts(table: Readonly<Record<string, readonly string[]>>, how: Sorting): [Make, Make, Make] {
+  const kinds = Object.keys(table), show = how.show ?? ((t: string) => t), name = how.name ?? ((k: string) => k), why = (k: string) => `${name(k)}：${how.tell[k]}`;
+  return [
+    (r) => { const k = r.of(kinds), t = r.of(table[k]!), w = some(r, kinds.filter((x) => x !== k), 3); return { q: how.one(show(t)), a: k, w, s: `${why(k)}。${why(w[0]!)}。` }; },
+    (r) => { const k = r.of(kinds), rest = some(r, kinds.filter((x) => x !== k), 3); return { q: how.pick(k), a: show(r.of(table[k]!)), w: rest.map((x) => show(r.of(table[x]!))), s: `${why(k)}。其他三個分別是${rest.map(name).join('、')}。` }; },
+    (r) => {
+      const [k, x, y] = some(r, kinds, 3) as [string, string, string], four = r.mix([...some(r, table[k]!, 2).map((t) => ({ t, k })), { t: r.of(table[x]!), k: x }, { t: r.of(table[y]!), k: y }]);
+      const say = (l: readonly number[]) => l.map((i) => ROUND[i]).join('和'), hit = [0, 1, 2, 3].filter((i) => four[i]!.k === k), all = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]].map(say), other = [0, 1, 2, 3].filter((i) => !hit.includes(i));
+      return { q: `${four.map((z, i) => ROUND[i] + show(z.t)).join('')}${how.two}`, a: say(hit), w: some(r, all.filter((z) => z !== say(hit)), 3), s: `${say(hit)}都是${why(k)}。${other.map((i) => `${ROUND[i]}是${name(four[i]!.k)}`).join('，')}。` };
+    },
+  ];
 }
