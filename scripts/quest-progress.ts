@@ -17,6 +17,9 @@ export const idOf = (s: Script): string => s.questId ?? s.taleId ?? s.chapterId!
 const gradeOf = (s: Script) => Number(/\d/.exec(idOf(s))![0]);
 const KIND: Record<string, string> = { M: '主線', L: '長支線', S: '短支線', T: '鎮民故事' };
 
+/** 劇本已改名、大綱還沒跟上的（docs/canon-v5.md 第 2 節：三年級往前移兩年）。大綱改好以後刪掉這一條 */
+const RENAMED: Record<string, string> = { 元帥的十六雙靴底: '元帥的十四雙靴底' };
+
 export function outlines(grade: number): Outline[] {
   const out: Outline[] = [];
   let chapter = '';
@@ -26,7 +29,7 @@ export function outlines(grade: number): Outline[] {
     // 兩種寫法：「#### S5-1-1〈…〉」一份一節，或「- **T5-2-1〈…〉**｜…」一份一行
     for (const item of part.split(/^(?=- \*\*[MLST]\d)/m)) {
       const m = /^(?:#### |- \*\*)([MLST])(\d\S*?)〈(.+?)〉/.exec(item), codes = /課綱：([^｜\n]+)/.exec(item);
-      if (m) out.push({ id: m[1]! + m[2]!, title: m[3]!, kind: KIND[m[1]!]!, chapter, codes: codes?.[1]!.trim().split('、') ?? [] });
+      if (m) out.push({ id: m[1]! + m[2]!, title: RENAMED[m[3]!] ?? m[3]!, kind: KIND[m[1]!]!, chapter, codes: codes?.[1]!.trim().split('、') ?? [] });
     }
   }
   return out;

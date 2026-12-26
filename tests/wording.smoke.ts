@@ -43,3 +43,36 @@ test('遊戲文字與題庫都是臺灣的繁體中文', () => {
   }
   expect(bad).toEqual([]);
 });
+
+/**
+ * 三年級的故事在 426–427 年，離那年冬天十四年；五年級在 428–429 年，離十六年（docs/canon-v5.md 第 2 節）。
+ * 兩個年級都讀得到的地方（地圖、怪物、物品、共用痕跡）寫「那年冬天」「好多年前」「十幾年」，不寫死年數。
+ */
+const TOO_LATE = /(?<![二三四五六七八九])十六(?:年|個(?:冬|春|夏|秋)天)|四百二十[八九]|(?<!\d)42[89](?!\d)|sixteen (?:\w+ )?(?:years|winters|springs)|(?:four hundred and )twenty-(?:eight|nine)/gi;
+/** 代號、出處網址與規劃編號不是孩子讀到的字 */
+const NOT_READ = new Set(['id', 'questId', 'chapterId', 'taleId', 'next', 'at', 'flag', 'needs', 'from', 'after', 'plan', 'source', 'sources', 'url', 'rows', 'path', 'size']);
+/** 允許的例外：和那年冬天無關的十六年。格式是「檔名：那一句裡的字」 */
+const LATE_OK: readonly string[] = [
+  'src/content/roads/w3-names-under-bridge.json：【第十六年', // 顧橋人的簿子，寫的是接手以後第幾年
+];
+const FIVE_ZONES = ['east-bridge', 'sealed-library', 'silent-granary', 'thunder-cliff', 'turnback-reef'];
+const forThird = (f: string): boolean => {
+  const [dir, name] = f.replace('src/content/', '').split('/') as [string, string?];
+  if (f.startsWith('data/')) return false;
+  if (dir === 'traces') return !FIVE_ZONES.some((z) => name === `${z}.json`);
+  return !/^(?:ch-g5|[mqwser]5-)/.test(name ?? '');
+};
+
+test('三年級讀得到的內容，都照十四年寫', () => {
+  const bad: string[] = [];
+  const listed = [...files, ...['narration/g3', 'heard/g3'].map((f) => `src/content/${f}.json`)].filter(forThird);
+  expect(listed.length).toBeGreaterThan(150);
+  for (const f of listed) {
+    const text = JSON.stringify(JSON.parse(readFileSync(`${root}/${f}`, 'utf8')), (k, v: unknown) => (NOT_READ.has(k) || typeof v === 'number' || /^[mqwse]\d-|^ch-g/.test(String(v)) ? undefined : v));
+    for (const m of text.matchAll(TOO_LATE)) {
+      const near = text.slice(Math.max(0, m.index - 12), m.index + 16);
+      if (!LATE_OK.some((x) => x.startsWith(`${f}：`) && near.includes(x.slice(f.length + 1)))) bad.push(`${f} 「${m[0]}」：${near}`);
+    }
+  }
+  expect(bad).toEqual([]);
+});
