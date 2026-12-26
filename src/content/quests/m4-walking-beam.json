@@ -166,7 +166,7 @@
     "d19": {"type": "narration", "text": "你叫牠，牠不醒。達克叫牠，大嬸拿剛煮好的豆子放在牠鼻子前面，牠也不醒，只有鼻子動了兩下。希爾薇把牠抱起來，牠左邊的臉被石頭壓得扁扁的。", "en": "You call it. It does not wake up. The cook brings hot beans. Only its nose moves. Sylvie picks it up. One side of its face is flat.", "next": "d20"},
     "d20": {"type": "line", "speaker": "cook", "text": "這孩子站了一整晚，早餐留兩份給牠！……不對，留三份，牠平常就吃兩份。", "en": "It stood all night! Keep two breakfasts for it. No, three! It always eats two.", "next": "d21"},
     "d21": {"type": "line", "speaker": "dirk", "text": "老梁不要搬，也不要換。以後每天早上，敲完三下，要記得跟牠說一聲早。", "en": "The old beam stays here. We will not change it. Knock three times every day. And say good morning to it.", "next": "d22"},
-    "d22": {"type": "narration", "text": "回去的路上，你聞到伙房的味道，比平常淡很多。大嬸站在門口，數著牆邊的麵粉袋，數了一遍，又數一遍，臉越來越長。裡面已經有人在吵了。", "en": "You walk back. The kitchen does not smell good today. The cook counts her sacks of flour. She counts them again. Inside, people are fighting.", "next": "x01"},
+    "d22": {"type": "narration", "text": "回去的路上，你聞到伙房的味道，比平常淡很多。大嬸圍裙也沒有脫，站在門口，數著牆邊的麵粉袋，數了一遍，又數一遍，臉越來越長。裡面已經有人在吵了。", "en": "You walk back. The kitchen does not smell good today. The cook counts her sacks of flour. She counts them again. Inside, people are fighting.", "next": "x01"},
     "x01": {"type": "ending", "endingId": "stood-all-night", "title": "幼龍貼著石頭睡著了", "entry": "坑裡最老的梁撐得太久，忘了自己是誰，站起來想去看太陽。我們把牠的真名念給牠聽，牠就走回去了。托本教我，三根一樣長的木頭圍起來，每個角六十度，推不倒。幼龍陪牠站了一個晚上，睡著了也沒有坐下。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "star-berry"}]}
   }
 }

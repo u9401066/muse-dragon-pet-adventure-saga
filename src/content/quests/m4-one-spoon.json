@@ -127,7 +127,7 @@
     "b16": {"type": "line", "speaker": "sylvie", "text": "伙房有一箱舊單子。去看看，就知道是從哪一天開始的。", "en": "There is a box of old papers in the kitchen. We can look there.", "next": "b17"},
     "b17": {"type": "line", "speaker": "mira", "text": "我要在家裡等媽媽。……那個，學徒，這件事……", "en": "I must wait for Mom. Um, about this...", "next": "b18"},
     "b18": {"type": "narration", "text": "「交給我就好！」你已經跑到門口了。跑下坡的時候，你回頭看，她還站在門邊，兩隻手抓著門框，影子細細長長的。", "en": "\"Leave it to me!\" you say. You are already at the door. You run down the hill. You look back. She is still standing there.", "next": "c01"},
-    "c01": {"type": "narration", "text": "你一路跑到伙房，肚子裡的番薯還是熱的。你在心裡把那三個數字念了一遍又一遍，怕一停下來就忘記。", "en": "You run to the kitchen. You say the numbers again and again. You do not want to forget them.", "next": "c02"},
+    "c01": {"type": "narration", "text": "你一路跑到伙房，肚子裡的番薯還是熱的。你在心裡把「七十一瓢又三勺」念了一遍又一遍，怕一停下來就忘記。路上有人跟你說晚安，你也回答他：「又三勺。」", "en": "You run to the kitchen. You say the numbers again and again. \"Good night,\" says a man. \"And three spoons!\" you say.", "next": "c02"},
     "c02": {"type": "narration", "text": "伙房的爐子還有一點紅紅的火，大嬸坐在旁邊打瞌睡，湯勺抱在懷裡。舊箱子放在牆角，是從閣樓搬下來的，扁扁長長，少了一個角。", "en": "There is a small red fire in the kitchen. The cook is asleep with her spoon. The old box is in the corner. It is long and flat.", "next": "c03"},
     "c03": {"type": "narration", "text": "你把手伸進去拿單子。才摸到第一張，蓋子「喀」的一聲合了起來，咬住了你的袖子。箱子底下伸出四隻短短的腳，往後拖。", "en": "You put your hand in the box. Snap! It bites your sleeve. It has four little legs. It pulls you.", "next": "c04"},
     "c04": {"type": "line", "speaker": "dragon", "expr": "surprised", "text": "箱子咬人！我認得這種！去年也有一個！", "en": "The box bites! I know this one! We met one last year!", "next": "c05"},
