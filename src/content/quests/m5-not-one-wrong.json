@@ -14,7 +14,7 @@
   "giver": "諾拉",
   "note": "蓓卡照著大書記的告示慢慢走，還是踩斷了梯子。大書記把十六年來寫的告示全拿出來，請你們幫他找出錯字。",
   "needs": [
-    "done:m5-thirty-seventh"
+    "done:m5-three-hundred"
   ],
   "cast": {
     "apprentice": "諾拉",
@@ -253,6 +253,8 @@
     "a01": {
       "type": "narration",
       "text": "抄寫室裡傳來喀的一聲，然後是蓓卡的叫聲。你跑進去看，還好，人沒有受傷。可是取書用的小木梯，第三級斷成了兩截，蓓卡坐在地板上，一隻鞋卡在中間。",
+      "en": "Crack! Becca shouts in the writing room. The small ladder is broken.",
+      "listen": "ladder",
       "next": "a02"
     },
     "a02": {
@@ -267,6 +269,8 @@
     "a03": {
       "type": "narration",
       "text": "梯子旁邊的牆上貼著一張告示，字很漂亮：「取書小梯，宜緩行。」意思是走慢一點。底下還有兩行小字，蓓卡看不太懂。諾拉和柏恩老師讀了，都點點頭，又一起皺起眉頭。",
+      "en": "The notice on the wall is beautiful. It only says, \"Walk slowly.\"",
+      "listen": "slowly",
       "next": "a04"
     },
     "a04": {
@@ -286,6 +290,8 @@
     "a06": {
       "type": "narration",
       "text": "「因為第三級太舊了。」有人在門口回答，是賽勒斯。他走進來，沒有先看梯子，先蹲下去請蓓卡把腳踝轉一圈，看她有沒有扭傷。",
+      "en": "\"The third step is too old,\" says Cyrus. He looks at Becca's foot first.",
+      "listen": "foot",
       "next": "a07"
     },
     "a07": {
@@ -313,28 +319,33 @@
     "a10": {
       "type": "narration",
       "text": "聽起來很有道理，蓓卡想不出話來回答。幼龍在你腳邊小聲地問：「可是它響的時候，腳已經踩在上面了啊。」",
+      "en": "\"But then your foot is already on it,\" Dragon says quietly.",
       "next": "a11"
     },
     "a11": {
       "type": "narration",
       "text": "賽勒斯把斷掉的木板撿起來，靠牆放好。柏恩老師把梯子轉過去，讓壞掉的那一面朝著牆，免得又有人踩上去。",
+      "en": "Bern turns the ladder around. Now nobody can step on the broken side.",
       "next": "a11a"
     },
     "a11a": {
       "type": "narration",
-      "text": "賽勒斯昨天傍晚才從書塔來。諾拉請他坐在併起來的舊桌子旁邊，一抬頭，就是第八格。他看了好久，什麼也沒說。諾拉有一個問題，已經等了好多天，她決定現在就問。",
+      "text": "賽勒斯這幾天一直住在書庫樓上，沒有回書塔。昨天他站在那張掛起來的舊回條前面，站了很久，什麼也沒說。諾拉有一個問題，已經等了好多天，她決定現在就問。",
+      "en": "Cyrus still lives upstairs. Nora has waited many days to ask him something.",
+      "listen": "upstairs",
       "next": "a11b"
     },
     "a11b": {
       "type": "line",
       "speaker": "apprentice",
-      "text": "老師，十六年前，芙莉姊姊寫過紙條，說那道命令怪怪的，您知道嗎？回條上說，大書記不會錯。",
-      "en": "Sixteen years ago, Flory wrote a note about your order. Do you know about it? The answer said that you are never wrong.",
+      "text": "老師，牆上那張回條，您看過了。芙莉姊姊寫紙條說那道命令怪怪的，您那個時候知道嗎？",
+      "en": "You saw the reply on the wall. Flory wrote a note about your order. Did you know about it then?",
       "next": "a11c"
     },
     "a11c": {
       "type": "narration",
       "text": "抄寫室裡忽然很安靜。賽勒斯看著牆邊那兩截木板，看了一會兒才開口。他沒有說他知不知道芙莉的事，只說了回條上的那一句。",
+      "en": "The room is quiet. Cyrus does not say yes, and he does not say no.",
       "next": "a12"
     },
     "a12": {
@@ -347,7 +358,9 @@
     },
     "a13": {
       "type": "narration",
-      "text": "他從腰帶上解下一把小鑰匙，交給諾拉。「側門裡面是告示庫。這十六年我寫過的告示，底稿全在抽屜裡。」他說，「請你們去找。找得到一個錯字，就算你們贏。」",
+      "text": "諾拉還想再問。他從腰帶上解下一把小鑰匙，交給她：「去數錯字吧。」側門裡面是告示庫，十六年的底稿全在抽屜裡。找得到一個錯字，就算你們贏。",
+      "en": "He gives Nora a small key. \"Go and find one mistake. Then you win.\"",
+      "listen": "key",
       "next": "a14"
     },
     "a14": {
@@ -369,6 +382,8 @@
     "a16": {
       "type": "narration",
       "text": "那是大書記每天用的鵝毛筆，每個學徒都想要。可是諾拉臉都白了，把兩隻手背到身後，不敢碰它。",
+      "en": "It is his own pen. Nora is afraid to touch it.",
+      "listen": "pen",
       "next": "a17"
     },
     "a17": {
@@ -389,6 +404,7 @@
     "b01": {
       "type": "narration",
       "text": "告示庫不大，一整面牆都是抽屜，每一個都掛著小木牌寫著年份，從「四百一十三年」排到今年。賽勒斯十六年來寫的告示，全在這裡。",
+      "en": "The notice room has a wall of drawers. Sixteen years of notices are here.",
       "next": "b02"
     },
     "b02": {
@@ -410,6 +426,8 @@
     "b04": {
       "type": "narration",
       "text": "諾拉先挑了六張攤在桌上，請大家一起讀。最舊的和最新的隔了十六年，可是字都一樣整齊，一筆也不亂。",
+      "en": "Nora puts six notices on the desk. The writing is always neat.",
+      "listen": "neat",
       "next": "p01"
     },
     "p01": {
@@ -513,6 +531,21 @@
           "explanation": "告示提到了第三級，也沒有錯字，所以不能說寫錯。蓓卡讀懂了「緩行」，也照著做了。她沒有讀到的，是「這一級會斷，不要踩」。"
         }
       ],
+      "next": "p01b"
+    },
+    "p01b": {
+      "type": "narration",
+      "text": "你把東門那一張拿起來，看了又看。你家就在東門邊的燭匠街，每天上學都從那裡經過，上面爬滿了藤。你一直以為，那裡本來就是一堵牆。",
+      "en": "You live near the East Gate. You always thought it was only a wall.",
+      "listen": "wall",
+      "next": "p01c"
+    },
+    "p01c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那是一道門。有門軸，有門閂。我當守門的，看得出來。",
+      "en": "It is a gate. I can see that. I was a guard.",
+      "listen": "guard",
       "next": "t01"
     },
     "t01": {
@@ -534,11 +567,14 @@
     "c01": {
       "type": "narration",
       "text": "第二天一早，貝絲在大門口擦告示牌。聽說你們一個錯字也沒找到，她哼了一聲，從圍裙口袋裡掏出一張紙：「沒有錯字，不等於有用。這一張是我寫的告示，他幫我改過，你們看看。」",
+      "en": "The next morning, Bess shows you a paper. \"I wrote this one,\" she says.",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
       "text": "牌子上貼的，是貝絲自己寫的：「請洗手。請慢走。請不要摺書角，書會記得。」她手裡那張，是賽勒斯改過的：「來客淨手，緩步。書角宜平，書有記性。」",
+      "en": "Her sign says \"Please do not fold the pages.\" His sign never says that.",
+      "listen": "fold",
       "next": "c03"
     },
     "c03": {
@@ -584,21 +620,26 @@
     "c07a": {
       "type": "narration",
       "text": "「是很短沒錯。」貝絲說，「可是客人念完，還要回頭問我：所以到底可以摺，還是不可以摺？我寧可多寫幾個字，也不想一天回答幾十遍。」",
+      "en": "\"Yes, it is short,\" says Bess. \"But people still ask me what it means.\"",
       "next": "c07x"
     },
     "c07b": {
       "type": "narration",
       "text": "貝絲拍了一下大腿。「對，就是這樣！」她說，「我叫他們不要摺，他卻在稱讚書角很平。只聽到稱讚，誰會想到要把手收回去？」",
+      "en": "\"That is right!\" says Bess. \"He only says nice things about the pages.\"",
       "next": "c07x"
     },
     "c07c": {
       "type": "narration",
       "text": "諾拉搖搖頭：「可是昨天那些底稿裡，到處都是『請』，老師最喜歡這個字了。他想拿掉的，應該不是『請』。」貝絲問：「那他想拿掉的是什麼？」",
+      "en": "Nora shakes her head. \"He likes the word 'please.' It is another word.\"",
       "next": "c07x"
     },
     "c07x": {
       "type": "narration",
       "text": "希爾薇請大家扮客人試試看。她先念賽勒斯那張，幼龍聽完點點頭，尾巴甩過去，還是掃到了書角。她再念貝絲那張，才念到一半，幼龍就趕快把尾巴抱在懷裡了。",
+      "en": "Dragon listens to his sign and nods. Then he hears hers, and he holds his tail.",
+      "listen": "tail",
       "next": "c08"
     },
     "c08": {
@@ -621,11 +662,14 @@
     "d01": {
       "type": "narration",
       "text": "諾拉抱來一大疊課卷，蓓卡也拿來一張。賽勒斯去水井邊散步了，不在屋裡。他的茶杯底下壓著一張便條：「杯已淨。晨風涼，請記得關窗。」",
+      "en": "Nora brings her old homework. Cyrus is out for a walk by the well.",
+      "listen": "homework",
       "next": "d02"
     },
     "d02": {
       "type": "narration",
       "text": "諾拉挑出五張排在桌上，有她自己的，也有西蒙和蓓卡的。學徒原來寫的句子放左邊，老師用紅筆改過的放右邊。你們一組一組比，看看少了什麼。",
+      "en": "The student's words are on the left. The teacher's red words are on the right.",
       "next": "p02"
     },
     "p02": {
@@ -730,6 +774,7 @@
     "d03": {
       "type": "narration",
       "text": "你指著左邊的句子，一組一組指給諾拉看。諾拉忽然懂了。她轉身拉開昨天查過的抽屜，把告示一張一張翻出來再看一遍。",
+      "en": "You point at the lines one by one. Then Nora opens the drawers again.",
       "next": "d04"
     },
     "d04": {
@@ -751,6 +796,8 @@
     "d05x": {
       "type": "narration",
       "text": "希爾薇走到窗邊，用告示上的話喊了一遍：「此門暫未開放。」再換一句：「不准過去。」院子裡一隻正要跳上臺階的麻雀聽見第二句，嚇得停了下來。",
+      "en": "Sylvie reads two signs out loud. A small bird stops when it hears \"Do not.\"",
+      "listen": "bird",
       "next": "d05y"
     },
     "d05y": {
@@ -763,6 +810,21 @@
     "d06": {
       "type": "narration",
       "text": "諾拉慢慢坐下來。昨天她把三百二十六張紙全看過了，只檢查寫出來的字對不對，沒有發現有一個字從來沒有出現過。",
+      "en": "Nora sits down slowly. She only checked the words that were there.",
+      "next": "d06b"
+    },
+    "d06b": {
+      "type": "narration",
+      "text": "有一張很短：「今年雪大，問塔日停辦一回。」日子是四百一十三年二月一日。每年那一天，誰都可以去問塔主任何事情。隔壁抽屜有書庫當年的簿子，二月一日寫著：「晴。雪停了十天，晒棉被。」",
+      "en": "One notice says, \"Too much snow. No questions today.\" But that day was sunny.",
+      "listen": "sunny",
+      "next": "d06c"
+    },
+    "d06c": {
+      "type": "narration",
+      "text": "你把兩張放在一起，給諾拉看。她看了一會兒，也抄進小簿子裡，在旁邊畫了一個問號。她說，今天先找「不」字，這個以後再找。",
+      "en": "You show Nora both papers. She draws a question mark in her book.",
+      "listen": "question",
       "next": "d07"
     },
     "d07": {
@@ -776,11 +838,13 @@
     "d07a": {
       "type": "narration",
       "text": "「那天夜裡，我照著原信重抄，老師說有一個字，我寫得比他好。」諾拉說，「就是急信上的那個『不』。原來他自己早就不寫這個字了。」",
+      "en": "\"He said I write one word better than he does,\" says Nora. \"It was 'not.'\"",
       "next": "d08"
     },
     "d07b": {
       "type": "narration",
       "text": "諾拉從本子裡抽出一張壓平的紙。那是她從字紙簍撿回來的，整張只寫了一個「不」字，寫到最後，筆尖把紙都劃破了。「他會寫。」她說，「他是躲著大家寫。」",
+      "en": "Nora has one old page. It says \"not\" from top to bottom. \"He can write it.\"",
       "next": "d08"
     },
     "d08": {
@@ -802,6 +866,8 @@
     "d10": {
       "type": "narration",
       "text": "抽屜照年份排，最底下卻有一個沒有掛木牌。你蹲下去拉，裡面有東西卡住了。諾拉用尺慢慢撥，撥出六片撕碎的紙。那是一張告示的草稿，上面滴了好幾團墨。",
+      "en": "One drawer has no label. Inside, there are six pieces of torn paper.",
+      "listen": "torn",
       "next": "m01"
     },
     "m01": {
@@ -823,11 +889,14 @@
     "d11": {
       "type": "narration",
       "text": "拼好了。三團墨，每一團都剛好蓋住一個「不」字。這一天是一月二十一日，他寫了三次都寫不下去，最後換成「暫未開放」。你正想看清楚，那些墨忽然動了一下。",
+      "en": "Three drops of ink cover the same word. He tried three times that day.",
+      "listen": "drops",
       "next": "d12"
     },
     "d12": {
       "type": "narration",
       "text": "墨從紙上滑下來，三團併成一團，越拉越高，變成一個披著黑斗篷的影子，兩隻眼睛白白的。「不要看這裡。」牠的聲音溼溼的，「這裡髒了。」",
+      "en": "The ink moves. It becomes a tall shadow with white eyes. \"Don't look,\" it says.",
       "next": "d13"
     },
     "d13": {
@@ -840,26 +909,33 @@
     "d14": {
       "type": "narration",
       "text": "「寫的人說的。墨滴到我身上，他就換一句。」墨漬鬼影縮成一團，「他換了三次，後來就再也不寫我了。」牠轉身從窗縫流了出去。糟了，便條上明明寫著要關窗！",
+      "en": "\"The ink fell on me, so he changed the words,\" it says. Then it runs away.",
       "next": "d15"
     },
     "d15": {
       "type": "narration",
       "text": "院子那頭馬上傳來貝絲的喊聲：「誰把我的字拿走了？」希爾薇趕快推開門。幼龍貼著地面聞：「鬼影滴下的墨點是圓的，邊上有一圈細細的刺。跟著那個走，不要跟錯了。」",
+      "en": "\"Who took my word?\" shouts Bess. Dragon smells the round ink spots.",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
       "text": "鬼影一路跑，一路拿走「不」字。大門口的牌子變成：「請　要摺書角，書會記得。」有位客人照著做，已經很用心地摺好三本，貝絲只好追在後面，一頁一頁扳平。",
+      "en": "The shadow takes every \"not.\" Now the sign says, \"Please fold the pages.\"",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
       "text": "墨點停在水池邊的大石頭前面。學徒在石頭上寫過幾個照鏡子也不會變的字，現在「不」字那一格空了。鬼影舉著小鏡子左照右照，鏡子裡只有一團黑。",
+      "en": "The spots stop at the big stone. The shadow looks into a little mirror.",
+      "listen": "mirror",
       "next": "e03"
     },
     "e03": {
       "type": "narration",
       "text": "「牠們有橫，有豎。」牠從袖子裡掏出兩個拿來的「不」字，「我跟牠們比過了。我什麼也沒有，我只是一團髒東西。」說完，牠的斗篷往地上一塌，黑墨漫了過來。",
+      "en": "\"I am only a dirty spot,\" it says. Black ink runs over the ground.",
+      "listen": "dirty",
       "next": "e04"
     },
     "e04": {
@@ -878,6 +954,7 @@
     "e06": {
       "type": "narration",
       "text": "「我是一字並非汙痕。」真名念完，斗篷不再滴墨了。墨一點一點收成一橫，一撇，一豎，最後落下一個小小的點。牠照了照鏡子，原來自己是一個「不」字！",
+      "en": "The ink becomes four lines. The shadow looks in the mirror. It is a word!",
       "next": "e07"
     },
     "e07": {
@@ -891,6 +968,8 @@
     "e08": {
       "type": "narration",
       "text": "另外兩個「不」字高高興興地跳起來，一個回到石頭上，一個回到貝絲的牌子上。剩下的這一個，停在諾拉的肩膀上。牠是被墨蓋掉的那個字，沒有告示可以回去。",
+      "en": "Two words jump home. The last one sits on Nora's shoulder. It has no home.",
+      "listen": "shoulder",
       "next": "t02"
     },
     "t02": {
@@ -968,11 +1047,14 @@
     "f01": {
       "type": "narration",
       "text": "寫完紀錄，諾拉想起抄寫室牆上那張「宜緩行」還貼著，今天早上又有人差一點踩上那架壞梯子。她另外拿了一張新紙，重寫一張告示，舉起來給大家看。",
+      "en": "Nora takes a clean sheet of paper. She writes a new notice for the ladder.",
       "next": "f02"
     },
     "f02": {
       "type": "narration",
       "text": "「小梯壞了，不要踩。」末尾畫著一隻蝸牛。那個沒有家的「不」字飛過去，圍著紙上剛寫好的「不」轉了一圈，看起來很羨慕。",
+      "en": "\"The ladder is broken. Do not step on it.\" She draws a snail, too.",
+      "listen": "broken",
       "next": "f03"
     },
     "f03": {
@@ -1019,6 +1101,7 @@
     "g01": {
       "type": "narration",
       "text": "諾拉吸了一口氣，把小簿子翻到那一頁，壓平，跟新告示一起放在桌上。她站到你旁邊，緊張得手心都是汗。",
+      "en": "Nora opens her little book and puts it on the desk. Her hands are wet.",
       "next": "t03a"
     },
     "t03a": {
@@ -1030,6 +1113,7 @@
     "h01": {
       "type": "narration",
       "text": "諾拉吸了一口氣，把小簿子闔上，收進袖子，桌上只留下那張新告示。沒有掛牌子的抽屜還開著一條縫，她想去關，可是已經來不及了，賽勒斯推開了門。",
+      "en": "Nora closes her little book. Then Cyrus opens the door.",
       "next": "t03b"
     },
     "t03b": {
@@ -1041,11 +1125,35 @@
     "z01": {
       "type": "narration",
       "text": "諾拉剛把告示貼好，外面就下雨了。雨點打在屋頂上，答，答，越來越密，整座林子都沙沙地響了起來。",
+      "en": "The new notice is up. Then it starts to rain on the roof.",
+      "listen": "rain",
+      "next": "z01b"
+    },
+    "z01b": {
+      "type": "narration",
+      "text": "貝絲拿著漿糊桶經過，看了看新告示，又用炭筆在旁邊補了兩個字：「毋通！」那是她家裡的說法，意思是千萬不可以。她說林子裡有幾個老人家不認得「踩」字，這兩個字，他們從小聽到大。",
+      "en": "Bess adds two words in her home language. They mean \"Never do it!\"",
+      "listen": "language",
+      "next": "z01c"
+    },
+    "z01c": {
+      "type": "narration",
+      "text": "傍晚，信使送來一個小包裹，是媽媽寄的。裡面有一枝蠟燭，旁邊刻了十二道，還有一張紙：「今天你滿十二歲。吃飯了沒有？」你這才想起來，今天是你的生日。",
+      "en": "A small box comes from Mom. There is a candle for your birthday.",
+      "listen": "birthday",
+      "next": "z01d"
+    },
+    "z01d": {
+      "type": "narration",
+      "text": "蠟燭點起來，大家都圍過來。漢娜切了派，蓓卡唱歌唱錯了兩個字，賽勒斯站在最後面，手裡端著茶。幼龍數了十二道刻痕，又數一次，說牠明年也要刻，刻四百道。",
+      "en": "You light the candle, and Becca sings. Dragon wants four hundred lines next year.",
+      "listen": "sings",
       "next": "z02"
     },
     "z02": {
       "type": "narration",
-      "text": "你們擠在窗口看雨。西邊的簷角有一隻石像，下雨的時候，它應該張開嘴，把水遠遠地吐出去。可是今天它一滴水也沒有吐，雨水貼著牆往下流，牆都溼了。",
+      "text": "你們擠在窗口看雨。西邊的簷角有一隻石像，下雨的時候，它應該張開嘴，把水遠遠地吐出去。可是你看見它一滴水也沒有吐，雨水貼著牆往下流，牆都溼了。你想，大概等一下就會吐了。",
+      "en": "The stone beast should spit out the rain. Today no water comes out.",
       "next": "z03"
     },
     "z03": {
