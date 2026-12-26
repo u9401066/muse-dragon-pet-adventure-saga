@@ -472,6 +472,12 @@ const gap = (p: string): number => { const [l, r] = p.split('，')[0]!.split(' =
 
 export const JUDGE: Record<number, Judge> = { 4: FOUR, 6: SIX, 7: SEVEN };
 
+/** 動手題沒有選項：用這幾種技能的解法重算題幹，看 answer（寫給孩子看的答案）對不對得上。回傳找到幾種解法、有沒有全部相符 */
+export function solved(grade: number, skills: readonly string[], prompt: string, answer: string): { hits: number; ok: boolean } {
+  const hits = skills.flatMap((id) => (JUDGE[grade]![id] ?? []).filter(([re]) => re.test(prompt)));
+  return { hits: hits.length, ok: hits.some(([, solve]) => { try { const want = solve(numbers(prompt), prompt, null as unknown as Figure); return typeof want === 'function' ? want(answer) : typeof want === 'number' ? same(val(answer), Math.round(want * 1e9) / 1e9) : answer === want; } catch { return false; } }) };
+}
+
 /** 找出和獨立解法不一致的地方 */
 export function wrongs(grade: number, skill: string, q: { prompt: string; choices?: string[] | undefined; answer?: unknown; figure?: string | undefined }): string[] {
   const hits = (JUDGE[grade]![skill] ?? []).filter(([re]) => re.test(q.prompt));

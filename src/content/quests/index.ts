@@ -92,20 +92,37 @@ import m5ThreeSpoons from './m5-three-spoons.json';
 import m5UnlitHill from './m5-unlit-hill.json';
 import m5WhyNotGrab from './m5-why-not-grab.json';
 import m5WindowRoom from './m5-window-room.json';
+import m6BesideTheGate from './m6-beside-the-gate.json';
 import m6BreadFirst from './m6-bread-first.json';
 import m6BrokenLeg from './m6-broken-leg.json';
+import m6BurnedSoup from './m6-burned-soup.json';
 import m6EightyRings from './m6-eighty-rings.json';
+import m6ElevenNames from './m6-eleven-names.json';
 import m6FirstFire from './m6-first-fire.json';
+import m6FirstHello from './m6-first-hello.json';
+import m6FoldCorner from './m6-fold-corner.json';
 import m6FortySacks from './m6-forty-sacks.json';
+import m6FourVillages from './m6-four-villages.json';
 import m6GreatWindChart from './m6-great-wind-chart.json';
+import m6HundredCopies from './m6-hundred-copies.json';
+import m6IDoNotAgree from './m6-i-do-not-agree.json';
 import m6MarketStone from './m6-market-stone.json';
+import m6NameByName from './m6-name-by-name.json';
 import m6NineDaysGrain from './m6-nine-days-grain.json';
 import m6NineShort from './m6-nine-short.json';
+import m6NoAnswer from './m6-no-answer.json';
+import m6NotAllowed from './m6-not-allowed.json';
+import m6NotOneLess from './m6-not-one-less.json';
 import m6OneList from './m6-one-list.json';
+import m6OneNinetyOne from './m6-one-ninety-one.json';
 import m6OscarBridge from './m6-oscar-bridge.json';
 import m6OwnWalls from './m6-own-walls.json';
 import m6QuestionDay from './m6-question-day.json';
+import m6TenDays from './m6-ten-days.json';
+import m6ThirtiethName from './m6-thirtieth-name.json';
+import m6ThirtyNine from './m6-thirty-nine.json';
 import m6ThreeKeys from './m6-three-keys.json';
+import m6TwelveYears from './m6-twelve-years.json';
 import m6TwoFewer from './m6-two-fewer.json';
 import m6WhoCried from './m6-who-cried.json';
 import m7BedsAndBoats from './m7-beds-and-boats.json';
@@ -399,20 +416,37 @@ export const files: readonly unknown[] = [
   m5UnlitHill,
   m5WhyNotGrab,
   m5WindowRoom,
+  m6BesideTheGate,
   m6BreadFirst,
   m6BrokenLeg,
+  m6BurnedSoup,
   m6EightyRings,
+  m6ElevenNames,
   m6FirstFire,
+  m6FirstHello,
+  m6FoldCorner,
   m6FortySacks,
+  m6FourVillages,
   m6GreatWindChart,
+  m6HundredCopies,
+  m6IDoNotAgree,
   m6MarketStone,
+  m6NameByName,
   m6NineDaysGrain,
   m6NineShort,
+  m6NoAnswer,
+  m6NotAllowed,
+  m6NotOneLess,
   m6OneList,
+  m6OneNinetyOne,
   m6OscarBridge,
   m6OwnWalls,
   m6QuestionDay,
+  m6TenDays,
+  m6ThirtiethName,
+  m6ThirtyNine,
   m6ThreeKeys,
+  m6TwelveYears,
   m6TwoFewer,
   m6WhoCried,
   m7BedsAndBoats,

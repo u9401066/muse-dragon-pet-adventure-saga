@@ -157,6 +157,13 @@ describe('知識卡', () => {
       }
     }
   });
+  test('四、六年級和國一的卡片不比三、五年級少', () => {
+    const count = (f: string) => { const k = JSON.parse(raw(f)) as Knowledge; return k.lost.cards.length + k.kinds.reduce((n, d) => n + d.cards.length, 0); };
+    for (const s of ['science', 'social']) {
+      const least = Math.max(count(`${s}-g3.json`), count(`${s}-g5.json`));
+      for (const g of [4, 6, 7]) expect(count(`${s}-g${g}.json`)).toBeGreaterThanOrEqual(least);
+    }
+  });
   test('用字照臺灣標準，不碰主線留的謎', () => {
     for (const f of files) expect(`${f} ${/[濕污裏爲麽羣着衆綫牀啓]|台灣|橋|渡口|燈語|求救|句點|們这说为国书/.exec(raw(f))?.[0] ?? ''}`).toBe(`${f} `);
   });

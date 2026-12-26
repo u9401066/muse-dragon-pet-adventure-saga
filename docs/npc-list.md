@@ -4532,6 +4532,40 @@
 - 立繪：neutral、gentle
 - 外觀：`a neat old seamstress in her seventies, white hair combed into a bun, small round glasses, dark green wool dress, apron pocket with needle and thread, holding a very small old linen shirt`
 
+### 莉亞 `lia`
+
+書塔最小的學徒。六歲，女，1.12 公尺。去年秋天才來，爸媽忘了自己開的是什麼店。
+
+- 臉與髮：圓臉，深褐色短髮剪得齊齊的，少兩顆門牙
+- 衣著：灰色學徒袍，太長，袖口用布帶打活結綁起來
+- 隨身物：坐在兩本疊起來的舊帳簿上，腳踩小木箱
+- 姿態與脾氣：寫一個字要站起來一次；寫好了自己笑
+- 關係：怕黑，賽勒斯讓她睡在走廊有燈的那一邊
+- 立繪：neutral、smile（沒有立繪前用 `girl`）
+- 外觀：`a tiny scribe apprentice girl of six, round face, short dark brown bob, two missing front teeth, oversized grey robe with sleeves tied by cloth ribbons, holding a quill too long for her`
+
+### 佩里 `perry`
+
+書塔的學徒，眼睛容易酸。十一歲，男，1.43 公尺。
+
+- 臉與髮：瘦臉，沙色捲髮，常常眨眼睛
+- 衣著：灰色學徒袍，袖口乾淨
+- 姿態與脾氣：很有禮貌，先把粥吞下去才說話；被問到抄了什麼，會很認真地想不起來
+- 關係：坐在諾拉從前的位子旁邊
+- 立繪：neutral（沒有立繪前用 `boy`）
+- 外觀：`a polite thin scribe apprentice boy of eleven, sandy curly hair, tired blinking eyes, neat grey robe, ink on his right forefinger`
+
+### 柔伊 `zoe`
+
+書塔的學徒，家裡的店忘了自己賣什麼。十二歲，女，1.48 公尺。
+
+- 臉與髮：鵝蛋臉，深色皮膚，黑髮包在一條藍頭巾裡
+- 衣著：灰色學徒袍，領口別著一顆綠色的舊鈕釦（招牌的顏色）
+- 姿態與脾氣：安靜，坐在柱子旁邊；想問的事會先在心裡放很久
+- 關係：每天抄十張，都在找有沒有一張寫到她家
+- 立繪：neutral、sad（沒有立繪前用 `girl`）
+- 外觀：`a quiet scribe apprentice girl of twelve, oval face, dark skin, black hair wrapped in a blue headscarf, neat grey robe with one old green button pinned at the collar`
+
 ### 約恩 `yorn`
 〈星塔〉。每年冬天都把桌子搬上二樓的老人。六十八歲，男，1.68 公尺。
 - 臉與髮：寬額頭，鼻子凍得紅紅的，白髮剪得很短
@@ -4747,6 +4781,28 @@
 - 衣著：短褲、補過的襪子
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`an active girl of ten, reddish-brown ponytail, old scrapes on her knees, knee breeches, darned stockings, hopping between stones`
+### 藤壺騎士 `barnacle-knight`
+潮塔碼頭的失名者，復名後會說話。盔甲裡沒有人，只有海水，稱「牠」，1.90 公尺。跟回頭礁、舊渡船邊的那幾副長得一樣，不是同一副。
+- 姿態與脾氣：聲音悶在頭盔裡，說話很短，怕別人趕不上船
+- 立繪：用戰鬥圖 `barnacle-knight-blank`、`-charge`、`-restored`，不另外畫臉
+- 外觀(英文)：見 `docs/monster-list.md` 的 `barnacle-knight`
+### 石橋巨人 `bridge-colossus`
+東橋的守橋石巨人，五年級復名，六年級夏天又被綁上紅繩，復名後會說話。稱「牠」，3.20 公尺。
+- 姿態與脾氣：很有禮貌，一輩子只會請人過橋；不讓人過的時候，手會抖
+- 立繪：用戰鬥圖 `bridge-colossus` 的三張，不另外畫臉
+- 外觀(英文)：見 `docs/monster-list.md` 的 `bridge-colossus`；六年級這一場，脖子多一圈紅繩，胸前掛一塊小木牌（牌子上不畫字）
+
+### 沒有人的腳印 `last-footprint`
+路塔的失名者，復名後會說話。一雙舊軍靴，上面沒有人，稱「牠」，1.70 公尺。是羅德從前每年冬天走進白裡穿的那一雙。
+- 姿態與脾氣：走到差一點點的地方就回頭；說話很輕，像在問自己
+- 立繪：用戰鬥圖 `last-footprint` 的三張，不另外畫臉
+- 外觀(英文)：見 `docs/monster-list.md` 的 `last-footprint`
+
+### 塞壬像 `prow-siren`
+潮塔外海的失名者，復名後會說話。刻在船頭的木頭人像，稱「她」，1.70 公尺。破船上的另一座，不是三燈港外那一座。
+- 姿態與脾氣：只會唱，不會數數；唱錯一句，自己不知道
+- 立繪：用戰鬥圖 `prow-siren` 的三張，不另外畫臉
+- 外觀(英文)：見 `docs/monster-list.md` 的 `prow-siren`
 ### 送命令的騎士 `order-rider`
 〈路塔〉。每年春天送一趟命令。四十歲，男，1.75 公尺。
 - 臉與髮：整齊的短鬍子，帽子壓出一圈白印
@@ -4866,3 +4922,14 @@
 - 立繪：neutral（目前借用 `elder`）
 - 地圖：不在地圖上
 - 外觀：`a small thin medieval bell keeper man of seventy, sun-browned wrinkled face, very large ears, short white hair, faded orange-brown padded vest, patched wool trousers, a polishing cloth on his belt, hugging a big bronze bell in both arms, gentle teasing smile`
+
+### 來聽消息的人 `tower-listener`
+
+六年級暑假 `m6-beside-the-gate`，從外地走了六天，來長明塔前面聽賽勒斯說話。四十歲，女，1.60 公尺。
+
+- 臉與髮：晒黑的圓臉，深棕色頭髮包在頭巾裡
+- 衣著：褪色的藍綠長裙，灰色旅行披肩，鞋尖破了一個洞
+- 隨身物：一個小布包
+- 姿態與脾氣：踮著腳往前看，聽得很認真
+- 立繪：地圖立牌即可；先借 `woman`
+- 外觀(英文)：`a tired but hopeful medieval traveler woman of forty, round sun-tanned face, dark brown hair under a headscarf, faded teal long dress, grey travel shawl, worn shoes with a hole at the toe, small cloth bundle, standing on tiptoe`

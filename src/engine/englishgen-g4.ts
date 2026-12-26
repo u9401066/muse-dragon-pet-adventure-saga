@@ -38,9 +38,9 @@ const beats = (w: string): number => Number(Object.keys(BEATS).find((k) => BEATS
 // ── 位置、作息、標示、節慶 ────────────────────
 
 const AT: readonly (readonly [string, string])[] = [['in', '裡面'], ['on', '上面'], ['under', '下面'], ['behind', '後面'], ['in front of', '前面'], ['next to', '旁邊']];
-const HOLD: readonly (readonly [string, string, readonly string[]])[] = [['box', '箱子', ['in', 'on', 'under', 'behind', 'in front of', 'next to']], ['bag', '袋子', ['in', 'on', 'under', 'behind', 'next to']], ['chair', '椅子', ['on', 'under', 'behind', 'in front of', 'next to']], ['door', '門', ['behind', 'in front of', 'next to']], ['desk', '書桌', ['on', 'under', 'behind', 'in front of', 'next to']], ['sofa', '沙發', ['on', 'under', 'behind', 'in front of', 'next to']], ['tree', '樹', ['under', 'behind', 'in front of', 'next to']], ['bed', '床', ['on', 'under', 'next to']]];
-const SMALL: readonly (readonly [string, string, string])[] = [['cat', '貓', '隻'], ['dog', '狗', '隻'], ['ball', '球', '顆'], ['key', '鑰匙', '把'], ['book', '書', '本'], ['hat', '帽子', '頂'], ['robot', '機器人', '個'], ['doll', '洋娃娃', '個'], ['umbrella', '雨傘', '把'], ['rabbit', '兔子', '隻']];
-const zhAt = (p: string): string => AT.find(([en]) => en === p)![1];
+export const HOLD: readonly (readonly [string, string, readonly string[]])[] = [['box', '箱子', ['in', 'on', 'under', 'behind', 'in front of', 'next to']], ['bag', '袋子', ['in', 'on', 'under', 'behind', 'next to']], ['chair', '椅子', ['on', 'under', 'behind', 'in front of', 'next to']], ['door', '門', ['behind', 'in front of', 'next to']], ['desk', '書桌', ['on', 'under', 'behind', 'in front of', 'next to']], ['sofa', '沙發', ['on', 'under', 'behind', 'in front of', 'next to']], ['tree', '樹', ['under', 'behind', 'in front of', 'next to']], ['bed', '床', ['on', 'under', 'next to']]];
+export const SMALL: readonly (readonly [string, string, string])[] = [['cat', '貓', '隻'], ['dog', '狗', '隻'], ['ball', '球', '顆'], ['key', '鑰匙', '把'], ['book', '書', '本'], ['hat', '帽子', '頂'], ['robot', '機器人', '個'], ['doll', '洋娃娃', '個'], ['umbrella', '雨傘', '把'], ['rabbit', '兔子', '隻']];
+export const zhAt = (p: string): string => AT.find(([en]) => en === p)![1];
 /** 一天的作息：英文（第三人稱）、中文 */
 const DAY: readonly (readonly [string, string])[] = [['gets up', '起床'], ['eats breakfast', '吃早餐'], ['goes to school', '上學'], ['feeds the cat', '餵貓'], ['plays soccer', '踢足球'], ['does his homework', '寫功課'], ['takes a bath', '洗澡'], ['eats dinner', '吃晚餐'], ['goes to bed', '上床睡覺']];
 const BOYS = ['Ben', 'Gavin', 'Allen', 'Hans', 'Peter'];

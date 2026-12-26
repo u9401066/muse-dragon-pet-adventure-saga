@@ -184,7 +184,7 @@
 | 4 | `m6-one-ninety-one` 蒂莉數出一百九十一人 | 四十七條小漁船 | `prow-siren` |
 | 5 | `m6-first-hello` 潮塔的燈又亮了 | 名單拆開，第三條紙邊 | `tide-choir` |
 | 6 | `ch-g6-whose-order` 羅德問是誰下的令 | 沒有人可以吵 | `last-footprint` |
-| 7 | `m6-four-villages` 四個村子一戶一戶問 | 六十戶，十二條令 | `bridge-colossus` |
+| 7 | `m6-four-villages` 四個村子一戶一戶問 | 一百八十八戶，十二條令 | `bridge-colossus` |
 | 8 | `m6-i-do-not-agree` 羅德交出關門的鑰匙 | 念出那兩個字，第四條紙邊 | — |
 | 9 | `m6-beside-the-gate` 希爾薇走回長明塔 | 賽勒斯宣布重抄，四個人不交 | — |
 

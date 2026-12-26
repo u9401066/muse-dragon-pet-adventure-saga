@@ -133,7 +133,7 @@ export const handRound = (subject: Subject, grade: number, unit: string | null, 
   const turns = Array.from({ length: size }, (_, i) => kinds.flatMap((k) => k[i] ?? [])).flat().slice(0, size - again.length);
   return mix([...again, ...turns], Math.random);
 };
-/** 有動手題的單元；四、六年級和國一是空的 */
+/** 有動手題的單元 */
 export const handUnits = (subject: Subject, grade: number): string[] => { const r = rng('units'); return [...new Set(handBatch(subject, grade, 60, () => r.n(0, 999) / 1000).map((h) => h.unitId))]; };
 
 /** 讀過的路邊故事，換一個樣子在戰鬥裡回來：和這個對手同科同年級的線索題；英語對手問的是聽過的海語 */
@@ -256,7 +256,7 @@ export const content: Content = {
 /** 國一才走得到的地方，由西到東：白霧退到第幾步才露出來（realm.ts「retreat」） */
 export const FAR = [...(kingdom.later ?? []).filter((p) => !p.within), kingdom.finale].map((p, i) => ({ name: p.name, at: p.at, grade: p.grade, step: i + 1, after: p.after }));
 /** 大地圖上的一座城鎮在哪裡。長明塔和塔前廣場在長明城裡，從城門進去 */
-export const stopNamed = (name: string) => (kingdom.later?.find((p) => p.name === name)?.within ? kingdom.center : [kingdom.center, ...kingdom.regions.flatMap((r) => r.stops), ...FAR].find((s) => s.name === name))!;
+export const stopNamed = (name: string) => (kingdom.later?.find((p) => p.name === name)?.within ? kingdom.center : [kingdom.center, ...kingdom.regions.flatMap((r) => r.stops), ...kingdom.villages, ...FAR].find((s) => s.name === name))!;
 /** 走進另一座城裡才到得了 */
 export const inCastle = (z: Zone): boolean => !!kingdom.later?.find((p) => p.name === z.name)?.within;
 /** 白霧退到第幾步：國一開始露出梨坡關，之後一章退一步；大風那九天又推回來，天亮以後只剩天邊一小塊 */
