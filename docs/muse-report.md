@@ -112,3 +112,22 @@
 
 ### 真機走一遍（M-7 第 2 步）與挑字（第 3 步）
 - 未做：本輪只有 audit viewport，首頁（翻開第一頁/聲音）顯示正常；下學期主線、經驗條、五境行旅真機一條路等待主人真手機走一遍後補記。
+## 2026-12-26 換最新版（main 9b573bf / 0.4.5）＋新曲試作
+
+裝置：Muse space（冒險地圖）audit 的 desktop 與 mobile viewport，非真手機；FPS、搖桿手感待主人實機回報。
+
+### 換版
+- 整個 `dist/game/`（383MB、449 檔）清空舊資料夾後整包換入冒險地圖，同版 `dist/server.js`（23MB）一起換；存檔 DB、漫遊 30 分鐘與工作經驗 2 小時排程不動，`getStatus` 回 `9b573bf`，封面顯示 0.4.5 與「搬存檔」。
+- 新版程式拆成主程式＋懶載入 chunk（`part-*.js`，出題程式翻開存檔才下載），兩者互相引用。原檔名 `.js` 裝入 build 失敗（space staged client 只准一個 JS bundle，找到 3 個），改名 `.bin` 由 `game/index.html` bootstrap 以 blob 模組載入：主程式的動態 `import("./part-….js")` 改走 `window.__gamePart()` 延遲載入，chunk 的靜態 import 改指主程式 blob 網址；懶載入與 live binding 保留。`docs/playtest.md`「每次換版重做改名」這一步現在要處理兩個檔與這段 bootstrap。
+- 存檔搬入狀態：audit 時 `save_imports` 尚無紀錄（還沒搬入），提交後 `runUpgradeCheck` 以本版標籤備份三本、重讀核對、還原一次，並重新派搬入任務（只寫空格、衝突格不覆寫）；結果與數值只在 space 的「主人核對」面板，本報告不寫數值。搬入確認前不要先開新存檔。
+- 注意：推報告時 remote `main` 已前進到 `ee6905f`（0.4.6 修正存檔打不開），本次裝的是主人指定的 9b573bf 打包版；下一輪換版請 Claude 打包 0.4.6 後再裝。
+
+### 自動檢查（M-7 第 1 步，main 9b573bf 本地）
+- `bun run typecheck` ✅
+- `bun run test` ❌ 2796 pass / 3 fail（75 檔、241 秒）：其中 2 個是 5 秒逾時（`動手題不會漏進只認得四選一的地方`、`7 年級數學出題 > 比例式、正比與反比 難度 1`），單獨重跑都通過，是本機負載逾時；剩下 1 個真失敗：`同一個地方最多四條支線、一人一件事；出現過的不會被擠掉，最後每一條都輪得到`（tests/quest.smoke.ts，單跑 hands+quest 兩檔仍 fail）。照 M-7 只回報、未順手改程式，請 Claude 看支線輪替邏輯（此題 0da4249 時也 fail 過）。
+- `bun run balance --check` ✅（exit 0）
+- `bun run demo` 未重跑：直接裝 main 9b573bf 已打包的 `dist/`，避免覆蓋打包產物。
+
+### 新曲試作「三燈港的潮聲」（harbor，未進遊戲本體）
+- 主人問音樂是不是 8-bit MIDI：不是。全部 Web Audio 即時合成（木笛週期波＋抖音、豎琴撥弦、風琴長音、殘響），沒有音檔；boss 曲「霧將軍」已在 main 內、待接線。
+- 試作一首給三燈港：G 米索利地安、4/4、66 BPM、16 小節循環，木笛旋律、豎琴分解像潮水、風琴墊底、每四小節一聲燈塔鐘、潮聲噪聲漲落。樂譜格式與 `audio-songs.ts` 相同（音名:拍數、每小節一和弦），先放在冒險地圖 space 的「試聽新曲」面板播放；主人喜歡再寫進 `SCORES` 並接三燈港場景，跑 `tests/audio.smoke.ts` 驗拍數與和聲。
