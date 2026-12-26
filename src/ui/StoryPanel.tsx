@@ -3,6 +3,7 @@ import { actNote, actTitle } from './saga.ts';
 import { steady } from '../engine/steady.ts';
 import { DialogueImages, upcoming } from '../../assets/runtime/dialogue.ts';
 import { Plate } from './Plate.tsx';
+import { cluesFrom } from './clues.ts';
 import { Entry, Phrases } from './Entry.tsx';
 import { Fragment, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import type { StoryNode } from '../content/schema.ts';
@@ -331,6 +332,7 @@ export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer
         {story.quest?.remembers && <p><b>想起來的人：{story.quest.remembers.name}</b><br />{story.quest.remembers.note}</p>}
         {gifts(story.id, node.endingId).map((i) => <div key={i.id} className="gift"><ItemIcon item={i} alt="" /><p><b>得到{i.name}</b>{i.text}</p></div>)}
         {act && <p className="still"><b>還要再查</b>{act.still}</p>}
+        {cluesFrom(story.id).map((c) => <p key={c.id} className="soft">手札「線索」多了一條：{c.title}</p>)}
         {hear && <button type="button" className="quiet" onClick={() => onEnding(node.endingId, true)}>先聽寫幾句海語</button>}
         <button type="button" className="go" onClick={() => onEnding(node.endingId, false)}>{story.quest || story.tale ? '完成' : '繼續'}</button></section>
     );

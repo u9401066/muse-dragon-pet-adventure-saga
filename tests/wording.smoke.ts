@@ -65,7 +65,7 @@ const forThird = (f: string): boolean => {
 
 test('三年級讀得到的內容，都照十四年寫', () => {
   const bad: string[] = [];
-  const listed = [...files, ...['narration/g3', 'heard/g3'].map((f) => `src/content/${f}.json`)].filter(forThird);
+  const listed = [...files, ...['narration/g3', 'clues/g3', 'heard/g3'].map((f) => `src/content/${f}.json`)].filter(forThird);
   expect(listed.length).toBeGreaterThan(150);
   for (const f of listed) {
     const text = JSON.stringify(JSON.parse(readFileSync(`${root}/${f}`, 'utf8')), (k, v: unknown) => (NOT_READ.has(k) || typeof v === 'number' || /^[mqwse]\d-|^ch-g/.test(String(v)) ? undefined : v));

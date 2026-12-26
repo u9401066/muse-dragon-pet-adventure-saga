@@ -1,0 +1,35 @@
+/** 線索頁：碎片接得到劇本，照順序出現，沒走到的不會先說出來 */
+import { expect, test } from 'bun:test';
+import '../src/ui/packs-all.ts';
+import { chapters } from '../src/content/catalog.ts';
+import { quests } from '../src/ui/content.ts';
+import { cluesFrom, cluesOf, threads } from '../src/ui/clues.ts';
+
+const ids = new Set([...chapters.map((c) => c.id), ...quests.map((q) => q.questId)]);
+const done = (...list: string[]) => ({ story: Object.fromEntries(list.map((id) => [id, { beat: 9, at: null, ending: 'x', turns: [] }])) });
+
+test('每一塊碎片都接在已出版的劇本上，同一條線索不重複', () => {
+  expect(new Set(threads.map((t) => t.id)).size).toBe(threads.length);
+  for (const t of threads) {
+    const from = t.pieces.map((x) => x.from);
+    for (const id of [...from, ...(t.answer ? [t.answer.from] : [])]) expect(ids.has(id), `${t.id} ${id}`).toBe(true);
+    expect(new Set(from).size, t.id).toBe(from.length);
+    expect(t.ask.endsWith('？'), t.id).toBe(true);
+  }
+});
+test('三年級的主線，每一幕走完都多一條線索', () => {
+  for (const id of ids) if (/^(m3|ch-g3)-/.test(id)) expect(cluesFrom(id).length, id).toBeGreaterThan(0);
+});
+test('線索不會先說出後面的祕密', () => {
+  expect(JSON.stringify(threads.filter((t) => t.pieces.every((x) => /3-/.test(x.from))))).not.toMatch(/灰渡|緘默|誓約|蕾雅|小蘆|收養|刮頁|艾薇|國王/);
+});
+test('走過才看得到，還沒解開的不寫答案', () => {
+  expect(cluesOf(done())).toEqual([]);
+  const first = cluesOf(done('ch-g3-millstone-wall')).find((c) => c.id === 'cl-winter-grain')!;
+  expect(first.got.length).toBe(1);
+  expect(first.more && first.answer === undefined).toBe(true);
+  const all = cluesOf(done('m3-line-46', 'ch-g3-millstone-wall', 'm3-black-white', 'm3-growing-granary')).find((c) => c.id === 'cl-winter-grain')!;
+  expect(all.got).toEqual(threads.find((t) => t.id === 'cl-winter-grain')!.pieces.map((x) => x.text));
+  expect(all.more).toBe(false);
+  expect(all.answer).toBeTruthy();
+});

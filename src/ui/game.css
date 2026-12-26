@@ -262,3 +262,4 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 
 /* 戰鬥裡的動手題：數字鍵改成一排六個，才不會把題目擠上去 */
 .hand-duel .hand-keys { grid-template-columns: repeat(6, 1fr); max-width: none; gap: 5px; margin: 6px 0; } .hand-duel p { margin: 6px 0; }
+.clue { margin: 8px 0; padding-left: 0; list-style: none; border-left: 2px solid #3a281755; margin-left: 10px; } .clue li { position: relative; padding: 6px 0 6px 16px; } .clue li::before { content: ''; position: absolute; left: -6px; top: 16px; width: 10px; height: 10px; border-radius: 50%; background: var(--red); } .clue .lack { opacity: 0.7; } .clue .lack::before { background: var(--paper, #f3e6c8); border: 2px dashed var(--red); }

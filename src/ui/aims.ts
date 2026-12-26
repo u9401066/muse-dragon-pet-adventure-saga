@@ -15,9 +15,9 @@ export const viewOf = (z: Zone, p: Progress): Zone => {
   const busy = new Set([...(goal ? [goal.object] : []), ...offer.filter((q) => q.zone === z.id && stateOf(q, p) !== 'done').flatMap((q) => { const b = beatOf(q, p); return b ? [b.object] : []; })]);
   return leaveTraces(dress(present(z, !!p.story[z.story]?.ending), offer, p), townOf(z, p)?.traces ?? [], busy);
 };
-const TOWN_QUESTS = questZones.map((q) => ({ questId: q.id, zone: q.zone }));
+const TOWN_QUESTS = questZones.map((q) => ({ questId: q.id, zone: q.zone, main: !!q.title }));
 /** 全王國的主線：每個地方的第一幕，加上後面的每一幕 */
-const MAIN = () => [...zones.map((z) => z.story), ...questZones.filter((q) => q.id.startsWith('m')).map((q) => q.id)];
+const MAIN = () => [...zones.map((z) => z.story), ...questZones.filter((q) => q.title).map((q) => q.id)];
 const SAW = (id: string) => `saw:${id}`;
 /** 還沒走近看過的痕跡，依擺著它的物件分 */
 export const freshIn = (shown: Zone, p: Progress): string[] => objectsOf(shown).filter((o) => tracesAt(o).some((id) => !p.flags.includes(SAW(id)))).map((o) => o.id);
@@ -92,7 +92,7 @@ export function boardOf(save: SaveData, here: string) {
     ahead: route.filter((z) => z.id !== heading?.id && !begun(z)).map((z) => ({ id: z.id, name: z.name, shut: closedTo(z, p) ? (!tooEarly(z, p) ? '還要先去別的地方' : z.term === 'summer' ? '夏天才走得到' : '雪融化了才走得到') : '' })),
     done: zones.flatMap((z) => {
       const ids = [...(p.story[z.story]?.ending ? [z.story] : []), ...quests.filter((q) => q.zone === z.id && stateOf(q, p) === 'done').sort((a, b) => Number(b.thread === 'main') - Number(a.thread === 'main')).map((q) => q.questId)];
-      return ids.length ? [{ zone: z.id, name: z.name, ids, side: ids.filter((id) => id.startsWith('q')).length, all: TOWN_QUESTS.filter((q) => q.zone === z.id && q.questId.startsWith('q')).length }] : [];
+      return ids.length ? [{ zone: z.id, name: z.name, ids, side: TOWN_QUESTS.filter((q) => !q.main && ids.includes(q.questId)).length, all: TOWN_QUESTS.filter((q) => q.zone === z.id && !q.main).length }] : [];
     }),
   };
 }

@@ -570,7 +570,7 @@ const remarkSchema = z.object({ title: z.string().min(1).max(16), text: z.string
 
 export const questSchema = z
   .object({
-    /** q＝支線；m＝主線第二幕以後，同一個地點的故事接著往下走 */
+    /** q＝支線；m＝主線第二幕以後，同一個地點的故事接著往下走。後來升成主線的支線，編號照舊是 q */
     questId: z.string().regex(/^[qm][3-7]-[a-z0-9-]+$/),
     title: z.string().min(1).max(12),
     grade: gradeSchema,
@@ -581,7 +581,7 @@ export const questSchema = z
     /** 臺灣原型的故事才有 */
     remark: remarkSchema.optional(),
     /** 主線的第幾幕；第一幕寫在 story/ */
-    act: z.number().int().min(2).max(6).optional(),
+    act: z.number().int().min(2).max(16).optional(),
     status: z.enum(['draft', 'published']),
     zone: z.string().min(1),
     /** 託付的人，給手札顯示 */
@@ -605,7 +605,8 @@ export const questSchema = z
     checkNodes(q, ctx);
     const bad = (message: string, ...path: (string | number)[]) => ctx.addIssue({ code: 'custom', path, message });
     if (q.questId[1] !== String(q.grade)) bad('編號的年級與 grade 不符', 'questId');
-    if ((q.thread === 'main') !== q.questId.startsWith('m') || (q.thread === 'main') !== (q.act !== undefined)) bad('主線的編號用 m 開頭，並且要寫 act；支線用 q 開頭', 'thread');
+    if (q.questId.startsWith('m') && q.thread !== 'main') bad('m 開頭的編號只給主線用', 'thread');
+    if ((q.thread === 'main') !== (q.act !== undefined)) bad('主線要寫 act，支線不寫', 'act');
     if (q.thread === 'main' && !q.needs?.some((n) => n.startsWith('done:'))) bad('主線要寫明接在哪一幕之後', 'needs');
     if (q.thread === 'greywater' && !q.remembers) bad('灰渡的人需要 remembers', 'remembers');
     for (const o of q.adds ?? []) if (o.buried && (o.kind !== 'chest' || !o.loot)) bad(`${o.id}：只有放了東西的 chest 可以埋起來`, 'adds');
@@ -819,3 +820,16 @@ export type Heart = z.infer<typeof heartFileSchema>['hearts'][number];
 const actNoteSchema = z.object({ before: z.string().min(40).max(140).optional(), after: z.string().min(30).max(140), still: z.string().min(6).max(44) }).strict();
 export const narrationFileSchema = z.object({ acts: z.record(z.string().min(1), actNoteSchema) }).strict();
 export type ActNote = z.infer<typeof actNoteSchema>;
+
+/** 線索：同一個謎的碎片收在一起。走完 from 那一篇才看得到（docs/clues.md） */
+const clueSchema = z.object({ from: z.string().min(1), text: z.string().min(20).max(120) }).strict();
+export const clueFileSchema = z.object({ threads: z.array(z.object({
+  id: z.string().regex(/^cl-[a-z0-9-]+$/),
+  title: z.string().min(2).max(14),
+  /** 孩子現在想知道的事 */
+  ask: z.string().min(6).max(44),
+  pieces: z.array(clueSchema).min(2),
+  /** 解開了：走完這一篇就有答案。還沒有寫到的不填 */
+  answer: clueSchema.optional(),
+}).strict()).min(1) }).strict();
+export type ClueThread = z.infer<typeof clueFileSchema>['threads'][number];

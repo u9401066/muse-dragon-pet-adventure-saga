@@ -3,6 +3,8 @@ import { StationAlbum } from '../../assets/maps/station-fit/Album.tsx';
 import { STATION, PORTRAIT } from './art-list.ts';
 import { EchoBook } from '../../assets/map/memory/Book.tsx';
 import { Changes } from './Changes.tsx';
+import { Clues } from './Clues.tsx';
+import { cluesOf } from './clues.ts';
 import { FoeBook, metFoes } from './FoeBook.tsx';
 import { WaysideBook } from './Wayside.tsx';
 import { useState, type ReactNode } from 'react';
@@ -35,7 +37,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
 
   const { fresh, read } = shelf(readings.filter((r) => !isSea(r)), save.player.grade, progress), sea = seaOpen(progress) ? shelf(readings.filter(isSea), save.player.grade, progress) : undefined;
   const done = [...read, ...(sea?.read ?? [])];
-  const proofs = tab === 'finds' ? evidenceOf(scripts, progress) : [];
+  const proofs = tab === 'finds' ? evidenceOf(scripts, progress) : [], clues = tab === 'finds' ? cluesOf(progress) : [];
   const people = quests.flatMap((x) => (x.thread !== 'main' && x.remembers && stateOf(x, progress) === 'done' ? [x.remembers] : []));
   const stamps = stations.filter((s) => save.progress.flags.includes(stampOf(s.id)));
   const roads = walked(progress.roads);
@@ -49,8 +51,9 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   );
   if (tab === 'tasks') return <Leaf head={head}><Tasks save={save} here={here} onLead={onLead} reread={reread} listen={listen} /></Leaf>;
   return <section className="sheet">{head}
-    <Jumps list={[['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['proof', '證物', proofs.length], ['foes', '失名者', 0], ['road', '足跡', 0]]} />
+    <Jumps list={[['clue', '線索', clues.filter((c) => !c.answer).length], ['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['proof', '證物', proofs.length], ['foes', '失名者', 0], ['road', '足跡', 0]]} />
     <div className="scroll">
+      <Clues list={clues} />
       <h3 id="to-found">撿到的文字</h3>
       <p className="soft">{fresh.length > 0 ? '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
       {fresh.map(row)}
