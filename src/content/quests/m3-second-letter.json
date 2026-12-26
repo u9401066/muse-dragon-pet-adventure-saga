@@ -1,0 +1,602 @@
+{
+  "questId": "m3-second-letter",
+  "title": "哈洛自己寫了一封回信",
+  "curriculum": [
+    "國 Be-II-4",
+    "社 Ab-II-2",
+    "數 N-3-3"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 9,
+  "status": "published",
+  "zone": "crossroads-inn",
+  "giver": "哈洛",
+  "note": "路塔來信了。旅店不把第六支路標拿下來，就不能寫在旅人名冊上，公家的車也不停。哈洛算了一個晚上的帳。",
+  "needs": [
+    "done:m3-what-to-write"
+  ],
+  "cast": {
+    "harold": "哈洛",
+    "innkeeper": "佩拉",
+    "girl": "潔米",
+    "old-courier": "老信使",
+    "man": "韋德",
+    "apprentice": "林妮"
+  },
+  "beats": [
+    {
+      "object": "hall-counter",
+      "at": "a01",
+      "until": "c01",
+      "objective": "路塔的韋德又來了。這次他沒有去數牌子，直接走進大廳，去看看出了什麼事"
+    },
+    {
+      "object": "harold",
+      "at": "c01",
+      "until": "d01",
+      "objective": "天黑了，哈洛還在櫃檯邊算帳，眉頭皺得緊緊的。去陪他算一算"
+    },
+    {
+      "object": "post",
+      "at": "d01",
+      "until": "e01",
+      "objective": "天還沒亮，外面有梯子的聲音。快到路口去看看"
+    },
+    {
+      "object": "hall-keys",
+      "at": "e01",
+      "until": "f01",
+      "objective": "哈洛說要再看一樣東西。跟他回大廳，看牆上那塊路況板"
+    },
+    {
+      "object": "courier",
+      "at": "f01",
+      "until": "g01",
+      "objective": "回信寫好了，要找信使送。陪潔米到馬廄去找老信使"
+    },
+    {
+      "object": "dorn",
+      "at": "g01",
+      "objective": "傍晚，多恩在外面一直招手，不知道帶了誰來。去看看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "m3second-wade",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "韋德",
+      "at": [
+        4,
+        5
+      ],
+      "room": "inn-hall",
+      "when": "before",
+      "talk": [
+        "我今天不想數牌子。五支，還是六支，我心裡都覺得怪怪的。",
+        "這塊路況板真好用。我一個月才來一次，它每天都有新的。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "harold",
+      "talk": [
+        "路塔還沒有回信。沒關係，我每天晚上照樣點燈。",
+        "那天晚上，五位車夫走路來喝湯。我三十年沒有哭過……那是煙，是煙啦！"
+      ]
+    },
+    {
+      "object": "pella",
+      "talk": [
+        "名冊又不能煮湯！不過，五位車夫很會喝湯。"
+      ]
+    },
+    {
+      "object": "jamie",
+      "talk": [
+        "我送了公家的信！驛站的人問我幾歲，我說，信使不問年紀。"
+      ]
+    },
+    {
+      "object": "post",
+      "talk": [
+        "第六支路標底下換了一盞大一點的燈。每天天一黑，哈洛就來點亮它，燈光照著東南邊的草地。",
+        "有一根釘子特別亮，是哈洛拔下來，又自己釘回去的。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "五月二十三日，太陽很大。牆上的路況板掛了十天，已經寫了十九行。每天早上，客人都要先站在板子前面念一遍，才決定走哪一條路。",
+      "en": "It is the twenty-third of May. It is sunny. The board on the wall has nineteen lines now. Every morning, the guests read it. Then they go.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "門外傳來「喀、喀、喀」的聲音，是路塔的韋德！可是他沒有先去數牌子。他把量路的輪子靠在牆邊，直接走進大廳，手裡捏著一封信。",
+      "en": "Click, click, click! It is Wade from the Road Tower. But he does not count the signs today. He comes in with a letter.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "韋德！從上一個路口到這裡，今天是幾公尺？",
+      "en": "Wade! How many meters is the road today?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "man",
+      "text": "九千四百零二，路沒有變長。……老闆，這是路塔寄給你的信。照章程，我要當面交給你，等你讀完。真對不起。",
+      "en": "Nine thousand four hundred and two. The road is not longer. Mr. Harold, this letter is for you. I am sorry.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "路塔的公文",
+      "text": "岔路旅店：\n\n一、貴店路口的第六支路標，總表上沒有。書塔已經寫信請貴店取下。到五月十八日為止，沒有收到取下的消息。\n\n二、大路章程第十二條：旅人名冊上的旅店，門口的路標要和總表一樣。\n\n三、從收到這封信的那一天起，旅人名冊先不列貴店。公家的車經過，也不停車，不吃飯，不換馬。\n\n四、路標取下以後，請寫信來，我們馬上把貴店寫回名冊上。\n\n五、寫這封信，沒有要責罰貴店的意思。旅人看不到我們，只看得到路標。路標要是和表上不一樣，有人走錯了，我們就不知道該到哪裡去找他。\n\n請多保重。\n\n（路塔的印章。沒有寫名字。）",
+      "glossary": [
+        {
+          "word": "旅人名冊",
+          "meaning": "寫著各地旅店的本子，出門的人看了，就知道晚上可以住哪裡"
+        },
+        {
+          "word": "公家的車",
+          "meaning": "五座塔派出來送信、送糧食的車"
+        },
+        {
+          "word": "責罰",
+          "meaning": "因為做錯事，被罵或是被處罰"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-second-letter-p01-1",
+          "level": "retrieve",
+          "prompt": "旅店要怎麼做，才會重新寫回名冊上？",
+          "choices": [
+            "寫信去向路塔道歉三次",
+            "取下路標，再寫信告訴路塔",
+            "請公家的車每天都來停",
+            "把第六條路寫到總表上"
+          ],
+          "answer": 1,
+          "explanation": "第四條寫著：「路標取下以後，請寫信來，我們馬上把貴店寫回名冊上。」"
+        },
+        {
+          "id": "m3-second-letter-p01-2",
+          "level": "infer",
+          "prompt": "第三條會讓旅店少掉什麼？",
+          "choices": [
+            "少掉大廳牆上的舊地圖",
+            "少掉路口原本的五支路標",
+            "少掉來幫忙修房子的木匠",
+            "少掉看名冊來的客人和車夫"
+          ],
+          "answer": 3,
+          "explanation": "不列在名冊上，看名冊找旅店的人就不會來。公家的車「不停車，不吃飯」，車夫也不來了。"
+        },
+        {
+          "id": "m3-second-letter-p01-3",
+          "level": "interpret",
+          "prompt": "路塔為什麼要路標和表上一樣？信裡說的理由是什麼？",
+          "choices": [
+            "有人走錯路，他們才知道去哪裡找",
+            "路標太多支，柱子會被壓得歪掉",
+            "每間旅店的路標都要一樣好看才行",
+            "他們覺得哈洛的字寫得不夠端正"
+          ],
+          "answer": 0,
+          "explanation": "第五條寫著：「路標要是和表上不一樣，有人走錯了，我們就不知道該到哪裡去找他。」他們也是怕有人走丟。"
+        },
+        {
+          "id": "m3-second-letter-p01-4",
+          "level": "evaluate",
+          "prompt": "有一件要緊的事，路塔好像不知道，信裡也沒有提。是哪一件？",
+          "choices": [
+            "第六支路標還掛在路口",
+            "岔路旅店有一條門口的路",
+            "有一位客人走進去沒回來",
+            "書塔已經寫過信給旅店了"
+          ],
+          "answer": 2,
+          "explanation": "信裡說怕有人走錯了找不到，可是真的已經有一位客人沒有回來，信裡一個字也沒有提到。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "名冊？名冊又不能煮湯！不列就不列，有什麼了不起！",
+      "en": "The guest list? You cannot make soup from a list! Who needs it?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "哈洛沒有笑。他把信拿過去，又看了一遍，手指停在「公家的車」那幾個字上，停了好久。",
+      "en": "Harold does not laugh. He reads the letter again. His finger stops on one line. It is the line about the wagons.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "韋德，這封信是誰寫的？底下只有印章，沒有名字。",
+      "en": "Wade, who wrote this letter? There is no name on it.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "man",
+      "text": "路塔的信都是這樣。日子到了，章程寫到哪一條，信就照著寄出來。羅德大人有沒有看過……我也不知道。",
+      "en": "All our letters are like this. The rule says \"send a letter,\" so a letter goes out. Did Lord Rhodes read it? I do not know.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "韋德從懷裡拿出一張小紙，摺得比指甲還小，外面包著油紙。「還有這個。是林妮小姐託書塔的快馬帶來的，要交給有第五瓶墨水的人。」你把它打開。",
+      "en": "Wade has one more thing. It is a very small paper. \"Miss Linnie sent this. It is for the person with bottle five.\" That is you! You open it.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我搭上便車，四天就到了。我問了，大人沒有生氣，還說我問得很好。第二天，我就被調去擦架子。架子有三百多格，我一格一格擦，也一格一格找第五號。還沒有找到。",
+      "en": "I asked him. He was not angry. \"Good question,\" he said. The next day, they gave me a new job. I clean the shelves now. I clean, and I look for number five.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她還在找！她說不會只問一句就算了，是真的！",
+      "en": "She is still looking! She did not stop at one question!",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "那天晚上，客人都睡了，櫃檯的燈還亮著。哈洛攤開帳簿，拿豆子排來排去。公家的車一個星期來一次，一次有五位車夫，每個人都要喝兩碗湯。",
+      "en": "That night, the lamp on the desk is still on. Harold counts with beans. The wagons come one time a week. There are five drivers. Each one has two bowls of soup.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "choice",
+      "prompt": "一個月算四個星期。公家的車不來了，旅店一個月會少賣幾碗湯？",
+      "options": [
+        {
+          "text": "十碗",
+          "next": "c03b"
+        },
+        {
+          "text": "二十碗",
+          "next": "c03b"
+        },
+        {
+          "text": "四十碗",
+          "next": "c03a"
+        }
+      ]
+    },
+    "c03a": {
+      "type": "line",
+      "speaker": "harold",
+      "expr": "sad",
+      "text": "四十碗……跟我算的一樣。少了這四十碗，我就要想一想，下個月拿什麼錢去買麵粉。",
+      "en": "Forty bowls. Yes, I have the same number. Without them, how can I buy flour next month?",
+      "next": "c04"
+    },
+    "c03b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "五位車夫，一人兩碗，來一次就是十碗。一個月來四次，所以是四十碗。",
+      "en": "Five drivers, two bowls each. That is ten bowls. They come four times a month. So it is forty bowls.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "harold",
+      "expr": "sad",
+      "text": "我不怕別人罵我。我怕旅店開不下去。佩拉、潔米、老信使，還有那匹馬，大家都住在這裡啊。",
+      "en": "People can be angry with me. That is OK. But what if I must close the inn? Pella, Jamie, the old courier, and the horse all live here.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "那……我以後少喝一點。一天喝兩盆就好。",
+      "en": "Then I will eat less soup. Only two big bowls a day.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "哈洛摸摸牠的頭，叫你們快去睡。你躺在床上，一直沒有睡著。過了很久，樓下的門閂輕輕響了一聲，接著是梯子碰到石頭的聲音。",
+      "en": "Harold sends you to bed. You cannot sleep. Late at night, you hear the front door. Then you hear a ladder.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "tale",
+      "title": "哈洛又爬上路口的梯子",
+      "text": "你們披上斗篷跑出去。天還沒亮，哈洛站在梯子上，一隻手扶著第六支路標，一隻手拿著鉗子。\n\n「我又來了。」他看見你們，不好意思地笑了一下，「這一次，我沒有把鑰匙包起來。」他動一動，腰上的鑰匙就叮叮噹噹響。\n\n四根釘子，他已經拔下一根。\n\n「把它收起來，寫封信去，名冊上就有我們了。」他說，「很簡單。昨天晚上我算了七遍，每一遍都應該這樣做。」\n\n希爾薇走過去，替他扶住梯子。她沒有說好，也沒有說不好，只說：「石頭是溼的，小心腳。」\n\n哈洛用鉗子夾住第二根釘子，夾了好久，沒有拔。\n\n牌子上那扇點燈的小窗子，剛好對著他的臉。風吹過來，底下的小牌敲著柱子，叩，叩。\n\n「我每天晚上都在旅店門口點燈，點了三十年。」哈洛說，「燈是點給誰看的？給還沒到的人看。我剛才忽然想到，要是那位客人走回來了，他從東南邊走過來，第一眼看到的，就是這支路標。」\n\n他說的，是客人簿上只寫著「一位」的那個人。雨停以後，哈洛每天下午都唱著老信使的歌，走到換馬亭，朝著東南邊喊他，喊到嗓子都啞了。他試過再往前走，才走幾十步，就忘了自己在喊誰，只好回來。\n\n「要是連這個都沒有了，他會以為自己又走錯了。」\n\n幼龍把掉在地上的那根釘子撿起來，用兩隻前爪捧著，舉得高高的，一直舉到哈洛的手邊。\n\n哈洛看看釘子，又看看大路。天邊有一點亮了。他把鉗子放回口袋，一步一步爬下來。\n\n「先幫我拿著，」他對幼龍說，「我要再去看一樣東西。」",
+      "glossary": [
+        {
+          "word": "鉗子",
+          "meaning": "用來夾東西、拔釘子的工具"
+        }
+      ],
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "哈洛走進大廳，沒有回櫃檯，走到牆上的路況板前面。他把燈舉高，請你念給他聽。",
+      "en": "Harold goes back into the hall. He holds up his lamp. \"Please read the board to me,\" he says.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "路況板上最後八行",
+      "text": "十五日　往北。有一棵樹倒在路中間，我一個人搬不動。　礦工\n\n十六日　往北。樹搬開了，我們四個人一起搬的。　補鍋的兄弟\n\n十七日　往三燈港。第二座橋少一塊木板，晚上不要走。　多恩\n\n十九日　往三燈港。橋板補好了，釘子是羅文給的。　補網的瑪琳\n\n二十日　本來要往東南。看到小牌，我先進來問，問完改走大路去長明城，今天平安回來了。　（這位客人不會寫字，佩拉幫他寫。）\n\n二十一日　往長明城。路很好走。湯太鹹，我一路上都在找水喝。　裁縫\n\n二十二日　往西。森林邊的草莓紅了，大家可以吃，不要一個人吃光。　抄寫士\n\n二十三日　我哪裡也沒有去，我只是喜歡看大家寫的。　潔米",
+      "questions": [
+        {
+          "id": "m3-second-letter-p02-1",
+          "level": "retrieve",
+          "prompt": "三燈港那座橋的木板，是哪一天說補好了？",
+          "choices": [
+            "十六日，補鍋的兄弟",
+            "十七日，多恩",
+            "十九日，補網的瑪琳",
+            "二十日，不會寫字的客人"
+          ],
+          "answer": 2,
+          "explanation": "十七日多恩寫少了一塊木板，十九日瑪琳寫：「橋板補好了，釘子是羅文給的。」"
+        },
+        {
+          "id": "m3-second-letter-p02-2",
+          "level": "infer",
+          "prompt": "十五日倒在路上的那棵樹，為什麼隔天就搬開了？",
+          "choices": [
+            "因為那位礦工半夜又回去搬",
+            "後來的人看了板子，一起去搬",
+            "因為路塔派了四個人來修路",
+            "因為大風把那棵樹吹到旁邊"
+          ],
+          "answer": 1,
+          "explanation": "礦工寫「我一個人搬不動」，隔天就有「我們四個人一起搬」。看到板子的人知道那裡需要人，就去幫忙了。"
+        },
+        {
+          "id": "m3-second-letter-p02-3",
+          "level": "infer",
+          "prompt": "二十日那位客人，要是沒有看到小牌，最可能會怎麼樣？",
+          "choices": [
+            "在旅店裡住上好幾天",
+            "自己學會寫字再來",
+            "沿著大路平安到家",
+            "往東南邊一直走進去"
+          ],
+          "answer": 3,
+          "explanation": "他「本來要往東南」，是「看到小牌」才先進來問的。沒有小牌，他就會自己走進去。"
+        },
+        {
+          "id": "m3-second-letter-p02-4",
+          "level": "interpret",
+          "prompt": "這些人只是經過旅店，為什麼還願意寫一行？",
+          "choices": [
+            "他們知道後面走的人用得到",
+            "哈洛說寫了就可以少付湯錢",
+            "他們想比比看誰的字最漂亮",
+            "路塔規定每個旅人都要寫字"
+          ],
+          "answer": 0,
+          "explanation": "「晚上不要走」「樹搬開了」「大家可以吃」，每一行都是告訴後面的人。自己走過了，還替別人想。"
+        }
+      ],
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "你念完了，哈洛還站在那裡。他用手指點著二十日那一行，點了兩下。公雞叫了，佩拉端著麵團走出來，看見你們嚇了一跳。",
+      "en": "You stop reading. Harold puts his finger on one line. It is the twentieth of May. Then Pella comes in. \"You are up early!\" she says.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "harold",
+      "expr": "determined",
+      "text": "名冊告訴大家哪裡有床。這塊板子，讓大家平安走到家。牌子我不拆了！我要寫回信，自己寫。",
+      "en": "The list tells people about beds. This board takes people home. The sign stays! I will write back. I will write it myself.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "第一張紙，他寫「對不起」，寫了三次，紙就滿了。第二張紙，他寫今年下了多少雨，寫了一整頁。佩拉看完說：「他們會以為你要賣傘。」",
+      "en": "On the first paper, he writes \"I am sorry\" three times. On the second paper, he writes about the rain. \"They will think you sell umbrellas,\" says Pella.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "choice",
+      "prompt": "哈洛拿出第三張紙，抬頭看你。哪一句應該寫在最前面？",
+      "options": [
+        {
+          "text": "今年的蘿蔔很甜，請來喝湯",
+          "next": "e06b"
+        },
+        {
+          "text": "你們不列名冊，我很難過",
+          "next": "e06b"
+        },
+        {
+          "text": "第六支路標，我沒有拿下來",
+          "next": "e06a"
+        }
+      ]
+    },
+    "e06a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "對。他們最想知道的就是這件事。先回答，再說為什麼，看信的人才不會猜來猜去。",
+      "en": "Yes. They want to know that first. Say it, and then say why.",
+      "next": "e07"
+    },
+    "e06b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "這個可以寫在後面。路塔最想知道的，是路標拿下來了沒有。先回答這一件，再說為什麼。",
+      "en": "You can write that later. They want to know about the sign. Say that first, and then say why.",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "man",
+      "text": "老闆，我可以說一句話嗎？章程的第一頁，是羅德大人親手寫的：「路上少了一個人，就要有人去找。」我每次出門以前，都念一遍。",
+      "en": "May I say something? Lord Rhodes wrote page one of our rules. \"When one person is lost, someone must go and look.\" I read it every morning.",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "哈洛的筆停了一下，然後越寫越快。他寫一句，剪一條，排在櫃檯上，看看怎麼說最清楚。這時候，幼龍打了一個大噴嚏，紙條全都飛起來了！",
+      "en": "Harold writes faster and faster. He cuts the paper into lines, and puts them on the desk. Then the dragon sneezes! All the lines fly away!",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "把紙條撿回來，照哈洛的意思排好：先回答，再說發生了什麼事，最後說想請路塔做什麼。",
+      "title": "哈洛的回信",
+      "cols": 1,
+      "pieces": [
+        "第六支路標，我沒有拿下來。",
+        "有三位客人照著它走進去，",
+        "兩位回來了，一位還沒有。",
+        "要是把牌子拿掉，第四位客人",
+        "就不知道要停下來問一聲。",
+        "章程第一頁說，少了一個人，",
+        "就要有人去找。請派人來找他。"
+      ],
+      "explanation": "第一句先回答路塔的問題。接著說三位客人的事，再說為什麼不能拿掉。最後才說要請他們幫什麼忙。",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "哈洛把信抄好，簽上名字，寫得比平常大：「岔路旅店，哈洛。」想了想，他在旁邊補了一行小字：「湯是熱的，歡迎來坐。」",
+      "en": "Harold writes the letter again. He writes his name, very big. Then he writes one small line. \"The soup is hot. Please come in.\"",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "line",
+      "speaker": "man",
+      "text": "章程說，巡路員只送信來，不可以帶信回去，回信要交給信使。不過，我會在回報上寫：「這封回信，我親眼看他寫完，句句是真的。」",
+      "en": "I cannot take your letter. A courier must take it. That is the rule. But I will write in my report, \"I saw him write it. It is all true.\"",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "excited",
+      "text": "這裡就有信使啊！我去！讓我去送！",
+      "en": "We have a courier! It is me! Let me take it!",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "你們跑到馬廄，紅馬早就把頭伸出來等了。從旅店到下一個驛站，騎馬半天就到，那裡每天都有車往路塔去。老信使坐在木箱上，揉著膝蓋。",
+      "en": "You run to the stable. The red horse is ready. The next post house is half a day away. From there, a wagon goes to the Road Tower.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "這是公家的信，不可以弄溼，也不可以弄丟。潔米，規矩背給我聽。",
+      "en": "This is an important letter. Keep it dry. Do not lose it. Jamie, tell me the rules.",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "determined",
+      "text": "雨來了，先蓋信袋，再戴帽子！不拆信，不猜信！還有，信要交到人的手上，不可以放在門口就走！",
+      "en": "Rain? First the bag, then my hat! Do not open the letter. Give it to a person. Do not leave it at the door!",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "branch",
+      "if": {
+        "flag": "done:q3-one-satchel"
+      },
+      "then": "f05a",
+      "else": "f05b"
+    },
+    "f05a": {
+      "type": "narration",
+      "text": "老信使點點頭。潔米把信放進自己的信袋，蓋好，又打開來看一次，再蓋好。她送過好多張字條，公家的信，這是第一封。",
+      "en": "The old courier says yes. Jamie puts the letter in her bag. She looks at it again. This is her first big letter.",
+      "next": "f06"
+    },
+    "f05b": {
+      "type": "narration",
+      "text": "老信使點點頭，把自己的信袋掛到潔米身上。帶子太長了，袋子垂到她的膝蓋。「先借妳，要還的喔。」他說。這是潔米送的第一封公家的信。",
+      "en": "The old courier gives his bag to Jamie. It is too long for her. \"You can use it today,\" he says. This is her first big letter.",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "line",
+      "speaker": "old-courier",
+      "expr": "smile",
+      "text": "慢慢騎。馬認得路，妳知道信要交給誰，這樣就夠了。",
+      "en": "Go slowly. The horse knows the road. You know the name on the letter. That is all you need.",
+      "next": "f07"
+    },
+    "f07": {
+      "type": "narration",
+      "text": "紅馬噠噠噠跑了出去。哈洛追到門口，對著她的背影大喊：「順行！」那是渡口話，祝人一路平安。喊完，他自己也愣住了，想不起是跟誰學的。",
+      "en": "The horse runs out. Harold runs to the door. \"Sūn-kiânn!\" he shouts. It means \"Have a good trip.\" Who taught him that? He does not know.",
+      "next": "g01"
+    },
+    "g01": {
+      "type": "tale",
+      "title": "五位車夫走路來喝湯",
+      "text": "那天傍晚，本來是公家的車要來的日子。佩拉忘了，照樣煮了一大鍋湯，煮好才想起來，站在鍋子前面，不知道該不該把火熄掉。\n\n「來了！來了！」多恩在外面大喊。\n\n大家跑到門口。路上一輛車也沒有，只有多恩走在最前面，後面跟著五個人，排成一排，鞋子上全是灰。\n\n「他們就是公家的車夫。」多恩說，「信上說，公家的車不可以停在這裡。我就跟他們說，對，車不要停在這裡，停在前面那棵大橡樹底下就好。」\n\n「然後我們就用走的。」帶頭的車夫說，「一共走了一百二十步。章程沒有說，人不可以走路來吧？」\n\n大家都轉頭看韋德。韋德趕快把章程拿出來，從第一頁翻到最後一頁，一個字一個字找。\n\n「真的沒有寫。」他說。他把章程合起來，拿了一個空碗，自己也去排隊了。\n\n哈洛搬椅子，潔米擺湯匙，幼龍站在門口，每進來一個人，就大聲報一次數。\n\n「還是這裡的湯夠鹹。」帶頭的車夫喝了一大口，「昨天那一站的湯，我喝了半天，還以為是洗碗水。」\n\n「你們這樣走路來，不會被罵嗎？」哈洛問。\n\n「車子停好了，馬也餵了，一樣也沒有少做。」車夫說，「吃晚餐要走幾步路，是我自己的事。」\n\n五位車夫，一人兩碗，剛好十碗。加上韋德的，十一碗。佩拉一邊盛一邊罵他們來得太晚，湯都煮鹹了，罵得好大聲，嘴角卻一直往上翹。\n\n吃飽了，車夫們走到路況板前面。帶頭的那一位拿起炭筆，寫下第二十行：「往東的大路，今天平安。這間旅店名冊上沒有，可是很好找。」\n\n哈洛把臉轉過去，用袖子擦眼睛。他說是爐子的煙太大了。\n\n那天的爐子燒得很好，一點煙也沒有。",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "天黑以前，哈洛又爬上路口的梯子。幼龍攤開爪子，早上那根釘子還在，被牠握了一整天，握得熱熱的。咚，咚，咚，釘子回到了原來的地方。",
+      "en": "Before dark, Harold goes up the ladder again. The dragon opens his hand. The nail is still there! It is warm. Harold puts it back in the sign.",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "narration",
+      "text": "哈洛又提來一盞大一點的燈，掛在路標底下，把它點亮。燈光照向東南邊的草地，大概照得到十步遠。",
+      "en": "Then Harold puts a big lamp under the sign. The light goes out to the southeast. It is about ten steps long.",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那位客人看得到嗎？他說不定在比十步更遠的地方。",
+      "en": "Can that guest see it? Maybe he is far away.",
+      "next": "g05"
+    },
+    "g05": {
+      "type": "line",
+      "speaker": "harold",
+      "expr": "gentle",
+      "text": "我不知道。可是點著，他走到十步的地方，就看得到了。",
+      "en": "I do not know. But maybe he will come near. Then he can see it.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "letter-in-own-words",
+      "title": "哈洛回信說路標不拿下來",
+      "entry": "路塔說，不拿下路標，旅店就不能寫在名冊上，一個月會少賣四十碗湯。哈洛爬上梯子，拔了一根釘子，又想起還有一位客人沒有回來。他自己寫了回信：少了一個人，就要有人去找。潔米騎馬去送。傍晚，公家的車沒有停，五位車夫走了一百二十步來喝湯。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

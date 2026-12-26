@@ -3,11 +3,11 @@ import { canvas, Ink, INK, PAPER, RED, WASH, type Pt } from './ink.ts';
 
 const pick = <V,>(ink: Ink, list: readonly V[]): V => list[Math.min(list.length - 1, Math.floor(ink.rnd(0, list.length)))]!;
 const clip = (ink: Ink, pts: readonly Pt[], draw: () => void) => { const g = ink.g; g.save(); g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.closePath(); g.clip(); draw(); g.restore(); };
-const dark = (ink: Ink, pts: readonly Pt[], a: number) => ink.poly(pts, '#2a1a10', 0, a, 0);
+export const dark = (ink: Ink, pts: readonly Pt[], a: number) => ink.poly(pts, '#2a1a10', 0, a, 0);
 const GREY = ['#a59b86', '#b3a993', '#988e7a', '#bcb19a'] as const;
 
 /** 石砌牆：大小不一的石塊與深色灰縫 */
-function masonry(ink: Ink, x: number, y: number, w: number, h: number, tones: readonly string[] = GREY, course = 10): void {
+export function masonry(ink: Ink, x: number, y: number, w: number, h: number, tones: readonly string[] = GREY, course = 10): void {
   clip(ink, [[x, y], [x + w, y], [x + w, y + h], [x, y + h]], () => {
     const g = ink.g; g.fillStyle = '#5f5646'; g.fillRect(x, y, w, h);
     for (let b = y, k = 0; b < y + h; b += course, k++) for (let a = x - (k % 2) * 9 - 3; a < x + w;) {
@@ -24,7 +24,7 @@ const plaster = (ink: Ink, pts: readonly Pt[], tone = '#e9dab2') => { ink.poly(p
 const beam = (ink: Ink, a: Pt, b: Pt, w = 5.5) => { ink.line([a, b], w + 2.2, INK, 1, 0.2); ink.line([a, b], w, '#6d4626', 1, 0.2); ink.line([[a[0] - 1, a[1] - 1], [b[0] - 1, b[1] - 1]], 1.1, '#b98650', 0.7, 0.2); };
 
 /** 屋瓦：逐片畫出弧形的木瓦，右側較暗，屋脊較亮 */
-function roof(ink: Ink, pts: readonly Pt[], tones: readonly string[], light = 0): void {
+export function roof(ink: Ink, pts: readonly Pt[], tones: readonly string[], light = 0): void {
   const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]), l = Math.min(...xs), r = Math.max(...xs), t = Math.min(...ys), b = Math.max(...ys), g = ink.g;
   clip(ink, pts, () => {
     g.fillStyle = tones[0]!; g.fillRect(l, t, r - l, b - t);
@@ -46,7 +46,7 @@ export function pane(ink: Ink, x: number, y: number, w: number, h: number, lit: 
   ink.line([[x + w / 2, y], [x + w / 2, y + h]], 2, '#4a2f1a', 1, 0); ink.line([[x - 5, y + h + 4], [x + w + 5, y + h + 4]], 3.4, '#4a2f1a', 1, 0.2);
 }
 /** 拱形木門：石框、鐵鉸鍊與門環 */
-function door(ink: Ink, cx: number, base: number, w: number, h: number, leaves = 1): void {
+export function door(ink: Ink, cx: number, base: number, w: number, h: number, leaves = 1): void {
   const g = ink.g, arch = (e: number) => { g.beginPath(); g.moveTo(cx - w / 2 - e, base); g.lineTo(cx - w / 2 - e, base - h * 0.68); g.quadraticCurveTo(cx - w / 2 - e, base - h - e, cx, base - h - e); g.quadraticCurveTo(cx + w / 2 + e, base - h - e, cx + w / 2 + e, base - h * 0.68); g.lineTo(cx + w / 2 + e, base); g.closePath(); };
   g.strokeStyle = INK; arch(6); g.fillStyle = '#b9ae97'; g.fill(); g.lineWidth = 1.8; g.stroke();
   for (let i = 0; i < 9; i++) { const a = Math.PI * (1 + i / 8), x = cx + Math.cos(a) * (w / 2 + 3), y = base - h * 0.62 + Math.sin(a) * h * 0.42; ink.line([[x - Math.cos(a) * 3, y - Math.sin(a) * 3], [x + Math.cos(a) * 4, y + Math.sin(a) * 4]], 1, INK, 0.6, 0); }
@@ -69,7 +69,7 @@ export function cask(ink: Ink, x: number, base: number, w: number, h: number): v
   dark(ink, [[x + w * 0.66, base], [x + w * 0.66, base - h], [x + w, base - h], [x + w * 1.06, base - h / 2], [x + w, base]], 0.24);
   g.fillStyle = '#c69a62'; g.beginPath(); g.ellipse(x + w / 2, base - h, w / 2, w * 0.17, 0, 0, 7); g.fill(); g.stroke();
 }
-const ivy = (ink: Ink, x: number, base: number, h: number) => { const g = ink.g; for (let i = 0; i < h * 0.9; i++) { const y = base - ink.rnd(0, h), s = 1 - (base - y) / h; g.fillStyle = pick(ink, ['#5f7034', '#76863f', '#4e5d2b']); g.beginPath(); g.ellipse(x + ink.rnd(-9, 9) * (0.4 + s), y, 3, 2.3, ink.rnd(0, 3), 0, 7); g.fill(); } };
+export const ivy = (ink: Ink, x: number, base: number, h: number) => { const g = ink.g; for (let i = 0; i < h * 0.9; i++) { const y = base - ink.rnd(0, h), s = 1 - (base - y) / h; g.fillStyle = pick(ink, ['#5f7034', '#76863f', '#4e5d2b']); g.beginPath(); g.ellipse(x + ink.rnd(-9, 9) * (0.4 + s), y, 3, 2.3, ink.rnd(0, 3), 0, 7); g.fill(); } };
 const box = (ink: Ink, x: number, y: number, w: number) => { ink.poly([[x, y], [x + w, y], [x + w - 2, y + 6], [x + 2, y + 6]], '#7a4d28', 1.3, 1, 0.3); for (let i = 3; i < w; i += 5) { const g = ink.g; g.fillStyle = '#6f8038'; g.beginPath(); g.arc(x + i, y - 1, 3, 0, 7); g.fill(); g.fillStyle = i % 2 ? '#c0432e' : '#f1e6c6'; g.beginPath(); g.arc(x + i, y - 3, 1.8, 0, 7); g.fill(); } };
 
 const RED_ROOF = ['#a4523a', '#b3614a', '#97472f', '#ad5a3c'] as const, SLATE = ['#6d7078', '#7b7f86', '#5f636c', '#747a80'] as const;

@@ -3,15 +3,15 @@
   "name": "長明塔",
   "grade": 7,
   "term": "second",
-  "story": "ch-g7-sixth-chair",
+  "story": "ch-g7-sixth-chair", "after": "m7-before-daybreak",
   "epigraph": "坐下來，慢慢對",
   "rows": [
     "##########################",
     "##########################",
-    "#.......................##",
-    "#.........HHHHH.........##",
-    "#.........HHHHH.........##",
-    "#..T......HHHHH......T..##",
+    "#HHHHHHHHH..............##",
+    "#HHHHHHHHHHHHHH.........##",
+    "#HHHHHHHHHHHHHH.........##",
+    "#HHHHHHHHHHHHHH......T..##",
     "#.....::::::::::::::....##",
     "#.....::::::::::::::....##",
     "#.HHH.::::::::::::::.HHH##",
@@ -42,9 +42,10 @@
     {"object": "small-stool", "at": "b01", "objective": "走進塔裡。圓桌邊有六張椅子，第六張還沒有人坐"}
   ],
   "exits": [
-    {"at": [12, 27], "dir": "south", "label": "往南，走回大街"}
+    {"at": [12, 27], "dir": "south", "label": "往南，走回大街", "to": "everlight"}
   ],
   "objects": [
+    {"id": "palace-7", "kind": "building", "sprite": "castle-hall", "name": "空城堡", "at": [1, 2], "size": [9, 4], "talk": ["大門開著。你第一次進去的那一天，希爾薇正對著一張空椅子鞠躬。", "那張很高的椅子已經搬到圓桌室去了。大廳裡現在什麼也沒有，說話會有回音。"]},
     {"id": "ever-tower", "kind": "building", "sprite": "tower", "name": "長明塔", "at": [10, 3], "size": [5, 3], "talk": ["塔門開著。門板很厚，外面這一面磨得發亮，是三百年來守門的人背靠出來的。"], "door": {"at": [12, 5], "to": "round-room", "label": "走進塔裡"}},
     {"id": "court-school", "kind": "building", "sprite": "school", "name": "學徒庭", "at": [2, 8], "size": [3, 3], "talk": ["走廊牆上那一排小圖還在，每一張旁邊都有一個記號。從前罰站的時候，你一張一張看過。"], "door": {"at": [3, 10], "to": "class-room7", "label": "走進學徒庭"}},
     {"id": "copy-house", "kind": "building", "sprite": "house", "name": "抄寫房", "at": [21, 8], "size": [3, 3], "talk": ["林妮把書塔的小桌子搬到這裡。門上貼著一張紙：「寫錯的，請來。看出別人寫錯的，也請來。」"], "door": {"at": [22, 10], "to": "copy-room", "label": "走進抄寫房"}},
@@ -87,7 +88,7 @@
       "objects": [
         {"id": "round-table", "kind": "clue", "sprite": "table", "name": "圓桌", "at": [6, 5], "size": [2, 1], "talk": ["桌面中間有一塊顏色比較淺，放過一本很大的書，放了三百年。", "桌底刻著一行字，要蹲下來才看得到：「會補頁的人，坐高的那一張。」"]},
         {"id": "small-stool", "kind": "clue", "sprite": "crate", "name": "第六張椅子", "at": [7, 7], "talk": ["一張小凳子，比別的椅子矮一截，坐的地方磨得光光的。坐下去，剛好和大家的眼睛一樣高。"]},
-        {"id": "high-chair", "kind": "clue", "sprite": "bookshelf", "name": "蓋著布的大櫃子", "at": [11, 2], "talk": ["一塊灰布蓋著很高的東西。大家都說是壞掉的櫃子，沒有人掀開看過。"], "later": ["布掀開了，底下是一張很高的椅子。椅背上刻著：“LONG LIVE THE K”，後面的字母不見了。"]},
+        {"id": "high-chair", "kind": "clue", "sprite": "bookshelf", "name": "蓋著布的大櫃子", "at": [11, 2], "talk": ["一塊灰布蓋著很高的東西。圓桌剛擺好的時候，椅子不夠，大家從別的地方搬了一件來，用不上，就先蓋起來。現在大家都說那是壞掉的櫃子。"], "later": ["布掀開了，底下是一張很高的椅子。椅背上刻著：“LONG LIVE THE K”，後面的字母不見了。"]},
         {"id": "edge-frame", "kind": "clue", "sprite": "sign", "name": "釘紙邊的木板", "at": [3, 2], "talk": ["木板上釘著四條舊紙邊，四邊都有刀口。中間空著一塊，剛好是一頁的大小。"]},
         {"id": "tower-window", "kind": "clue", "sprite": "stone-wall", "name": "東邊的窗臺", "at": [6, 2], "size": [2, 1], "talk": ["從這裡看得見東門，也看得見更遠的那條白線。窗臺上有人用指甲刻了日期，一天一道。"]},
         {"id": "tower-lamp7", "kind": "clue", "sprite": "lamp", "name": "塔頂的燈", "at": [1, 5], "talk": ["歐娜點的第一盞燈。四百多年來，燈油換過，燈罩換過，火沒有滅過。"]},

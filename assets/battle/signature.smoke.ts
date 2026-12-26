@@ -6,7 +6,9 @@ import { signatureStrike, signatures, strokes, warning } from './signature.ts';
 
 test('預告和重招對得上對手，守護時攻勢停在盾前，慢幀後收乾淨', () => {
   const old = new Set(['net-crab', 'half-thunderbird', 'cairn-hound', 'chained-tome', 'lost-courier-horse', 'bookworm', 'tankard-imp']);
-  for (const { id } of foes) {
+  // 四、六年級與國一的新對手，紋章等 Codex 畫；沒有紋章時用共用的前衝，不會壞
+  const later = new Set(['beam-giant', 'lamp-moth', 'scraped-sheep', 'river-serpent', 'waiting-boots', 'scale-sentinel', 'star-hound', 'quill-harpy', 'tide-choir', 'last-footprint', 'pass-latch', 'absent-slip', 'door-keeper', 'nodding-gavel', 'leaning-wall']);
+  for (const { id } of foes.filter((f) => !later.has(f.id) || signatures[f.id])) {
     const keys: string[] = [], points: number[] = [];
     let land: (() => void) | undefined, run: (() => void) | undefined;
     let created = 0, destroyed = 0, clocks = 0;

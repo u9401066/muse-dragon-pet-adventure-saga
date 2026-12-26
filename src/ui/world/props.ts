@@ -83,6 +83,7 @@ import { includeGestures } from '../../../assets/map/gestures/index.ts';
 import { NPC, TRACE } from '../art-list.ts';
 import { drawMaterial, type Material, type Tile, type Tiles } from './ground.ts';
 import { INDOORS } from './indoors.ts';
+import { OLD_CITY } from './oldcity.ts';
 import { drawBin, drawGranary, drawHouse, drawMill, drawProp, drawRock, drawTree, OUTDOORS, PROPS } from './town.ts';
 
 /** 立牌的附加點，單位為地圖像素；以腳底中央為原點，往上為正 */
@@ -143,7 +144,7 @@ const DRAWN: Record<string, Drawn> = {
 };
 DRAWN.school = DRAWN['house-1-lit']!;
 for (const [k, make] of Object.entries(INDOORS)) DRAWN[k] ??= { make };
-for (const [k, make] of Object.entries(OUTDOORS)) DRAWN[k] = { make };
+for (const [k, make] of Object.entries({ ...OUTDOORS, ...OLD_CITY })) DRAWN[k] = { make };
 for (const k of PROPS) DRAWN[k] = { make: () => drawProp(k) };
 DRAWN['lamp-lit']!.fire = [0, 56, 110];
 for (let n = 1; n <= 3; n++) {

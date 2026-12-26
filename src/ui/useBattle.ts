@@ -53,7 +53,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
   };
   /** 在路上落敗：回到最近一個去過的城鎮 */
   const retreat = () => {
-    const [x, y] = at.current, away = (z: Zone) => { const p = z.home ? START : stopOf(z).at; return Math.hypot(p[0] - x, p[1] - y); };
+    const [x, y] = at.current, away = (z: Zone) => { const p = gateOf(z); return Math.hypot(p[0] - x, p[1] - y); };
     const near = zones.filter((z) => z.home || visited(z, book.current!.save.progress)).sort((a, b) => away(a) - away(b))[0]!;
     mark(); at.current = gateOf(near);
     road.current?.arrive(at.current);

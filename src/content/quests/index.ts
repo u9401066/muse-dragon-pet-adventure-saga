@@ -1,17 +1,36 @@
 /** 自動產生，請勿手改：bun run content */
+import m3BankedFire from './m3-banked-fire.json';
 import m3BlackWhite from './m3-black-white.json';
 import m3BlankColumn from './m3-blank-column.json';
 import m3EighteenLetters from './m3-eighteen-letters.json';
 import m3EleventhRing from './m3-eleventh-ring.json';
+import m3EmptyBowl from './m3-empty-bowl.json';
+import m3FiveRoads from './m3-five-roads.json';
 import m3FourSmallThings from './m3-four-small-things.json';
 import m3FourthPost from './m3-fourth-post.json';
 import m3GrowingGranary from './m3-growing-granary.json';
+import m3HomeLamps from './m3-home-lamps.json';
+import m3LampsByTurns from './m3-lamps-by-turns.json';
 import m3Line46 from './m3-line-46.json';
+import m3LinnieLetter from './m3-linnie-letter.json';
+import m3NewYearTable from './m3-new-year-table.json';
 import m3RiderNorth from './m3-rider-north.json';
+import m3RopeCount from './m3-rope-count.json';
+import m3SaidRiverMouth from './m3-said-river-mouth.json';
+import m3SecondLetter from './m3-second-letter.json';
 import m3ShipThatWaits from './m3-ship-that-waits.json';
 import m3SignGone from './m3-sign-gone.json';
 import m3SingingRoad from './m3-singing-road.json';
 import m3SixteenYearsLate from './m3-sixteen-years-late.json';
+import m3SkySlip from './m3-sky-slip.json';
+import m3StoneMeasure from './m3-stone-measure.json';
+import m3TenSteps from './m3-ten-steps.json';
+import m3ThirdGuest from './m3-third-guest.json';
+import m3ThirtyOneBoats from './m3-thirty-one-boats.json';
+import m3ThirtySevenLamps from './m3-thirty-seven-lamps.json';
+import m3ThirtySteps from './m3-thirty-steps.json';
+import m3TownBook from './m3-town-book.json';
+import m3TwoLongPlanks from './m3-two-long-planks.json';
 import m3WalkingGriffin from './m3-walking-griffin.json';
 import m3WhatToWrite from './m3-what-to-write.json';
 import m4BehindDoor from './m4-behind-door.json';
@@ -23,16 +42,23 @@ import m4WhiteLine from './m4-white-line.json';
 import m5AiringDay from './m5-airing-day.json';
 import m5AverageSixteen from './m5-average-sixteen.json';
 import m5BackOfTheSlip from './m5-back-of-the-slip.json';
+import m5BellsGoHome from './m5-bells-go-home.json';
+import m5BridgeHat from './m5-bridge-hat.json';
 import m5CountTogether from './m5-count-together.json';
+import m5CrossedOutName from './m5-crossed-out-name.json';
 import m5EightBells from './m5-eight-bells.json';
+import m5FiftyFiveDays from './m5-fifty-five-days.json';
 import m5GiveBackMyWords from './m5-give-back-my-words.json';
 import m5HowLongDark from './m5-how-long-dark.json';
+import m5IsThereWind from './m5-is-there-wind.json';
+import m5LeftHandSun from './m5-left-hand-sun.json';
 import m5LooksFull from './m5-looks-full.json';
 import m5NotOneWrong from './m5-not-one-wrong.json';
 import m5OurOwnLamp from './m5-our-own-lamp.json';
 import m5SameWinter from './m5-same-winter.json';
 import m5Snowbound from './m5-snowbound.json';
 import m5StillHolding from './m5-still-holding.json';
+import m5ThirtySevenLamps from './m5-thirty-seven-lamps.json';
 import m5ThirtySeventh from './m5-thirty-seventh.json';
 import m5UnlitHill from './m5-unlit-hill.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
@@ -225,19 +251,38 @@ import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
 export const files: readonly unknown[] = [
+  m3BankedFire,
   m3BlackWhite,
   m3BlankColumn,
   m3EighteenLetters,
   m3EleventhRing,
+  m3EmptyBowl,
+  m3FiveRoads,
   m3FourSmallThings,
   m3FourthPost,
   m3GrowingGranary,
+  m3HomeLamps,
+  m3LampsByTurns,
   m3Line46,
+  m3LinnieLetter,
+  m3NewYearTable,
   m3RiderNorth,
+  m3RopeCount,
+  m3SaidRiverMouth,
+  m3SecondLetter,
   m3ShipThatWaits,
   m3SignGone,
   m3SingingRoad,
   m3SixteenYearsLate,
+  m3SkySlip,
+  m3StoneMeasure,
+  m3TenSteps,
+  m3ThirdGuest,
+  m3ThirtyOneBoats,
+  m3ThirtySevenLamps,
+  m3ThirtySteps,
+  m3TownBook,
+  m3TwoLongPlanks,
   m3WalkingGriffin,
   m3WhatToWrite,
   m4BehindDoor,
@@ -249,16 +294,23 @@ export const files: readonly unknown[] = [
   m5AiringDay,
   m5AverageSixteen,
   m5BackOfTheSlip,
+  m5BellsGoHome,
+  m5BridgeHat,
   m5CountTogether,
+  m5CrossedOutName,
   m5EightBells,
+  m5FiftyFiveDays,
   m5GiveBackMyWords,
   m5HowLongDark,
+  m5IsThereWind,
+  m5LeftHandSun,
   m5LooksFull,
   m5NotOneWrong,
   m5OurOwnLamp,
   m5SameWinter,
   m5Snowbound,
   m5StillHolding,
+  m5ThirtySevenLamps,
   m5ThirtySeventh,
   m5UnlitHill,
   q3AfraidOfDark,

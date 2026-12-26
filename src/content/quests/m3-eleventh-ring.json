@@ -200,6 +200,33 @@
     "a07": {
       "type": "narration",
       "text": "老奶奶扶住女人的手，一低頭，看見她左腳包著布。她嚇了一跳，轉過身對奧登喊：「她的腳受傷了，你還站著！去搬椅子，搬有靠背的那一把！」",
+      "next": "a07a"
+    },
+    "a07a": {
+      "type": "narration",
+      "text": "門邊釘著星塔今天送來的天氣籤：「明日晴，風如常。」幼龍跑過去看，又跑回來看天上，再跑過去看一遍。",
+      "en": "Today's slip from the Star Tower is by the door. \"Clear tomorrow. Wind as usual.\" The little dragon looks at it, then at the sky.",
+      "next": "a07b"
+    },
+    "a07b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這張籤寫錯了！後面那條黑雲，追了我們一整天耶！",
+      "en": "It is wrong! That black cloud ran after us all day!",
+      "next": "a07c"
+    },
+    "a07c": {
+      "type": "narration",
+      "text": "奧登抬頭看雲。安塞說，羊從中午就擠在一起。你翻開手札，上一次也是南邊先黑，第二天就來了大風。三個人看的東西不一樣，說的都是要變天。",
+      "en": "Auden looks at the clouds. Anse looks at the sheep. You look at your notebook. All three say the weather will turn.",
+      "next": "a07d"
+    },
+    "a07d": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "determined",
+      "text": "我自己看的風，從來只寫在簿子裡，不敢跟別人說。今天我不等籤了。安塞，快去告訴每一家牧人，晚上有大風！",
+      "en": "I never told anyone what I saw. Today I will not wait for the slip. Anse, tell every shepherd! A big wind is coming!",
       "next": "a08"
     },
     "a08": {
@@ -272,6 +299,35 @@
     "a14": {
       "type": "narration",
       "text": "雨點打下來了，一顆一顆，跟豆子一樣大。陪你們來的哈根把驢子牽進棚子，帽子裡裝了半帽子的水。奧登關上塔門，放下門閂，又搬來一塊石頭頂住。",
+      "next": "a14a"
+    },
+    "a14a": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "外口風真透！大家都坐過來，靠近爐子一點。",
+      "en": "The wind is strong outside! Come and sit near the fire.",
+      "next": "a14b"
+    },
+    "a14b": {
+      "type": "narration",
+      "text": "老奶奶說的是渡口話，意思是外面風好大。幼龍一聽見風叫，馬上鑽進希爾薇的披風裡。希爾薇拍拍牠，說：「免驚，我佇遮。」",
+      "en": "The little dragon hides in Sylvie's cloak. She pats it and says some words you do not know.",
+      "next": "a14c"
+    },
+    "a14c": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "surprised",
+      "text": "哎喲，妳也會說啊？這是不要怕，我在這裡的意思。",
+      "en": "Oh, you can speak it too? It means: do not be afraid, I am here.",
+      "next": "a14d"
+    },
+    "a14d": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "我剛才……說了什麼？我沒有學過這種話啊。",
+      "en": "What did I just say? I never learned those words.",
       "next": "t01"
     },
     "t01": {
@@ -1013,6 +1069,34 @@
       "expr": "smile",
       "text": "我也會剪一條……不對，床單到時候也會破！",
       "en": "And the sheet will have a hole!",
+      "next": "h07a"
+    },
+    "h07a": {
+      "type": "narration",
+      "text": "奧登把風向簿放在桌子中間，一邊坐著老奶奶，一邊坐著安塞。他教他們怎麼看旗子，怎麼看樹枝，看到什麼，就寫什麼。",
+      "en": "Auden puts the wind book on the table. He teaches the granny and Anse how to look at the flag and the trees.",
+      "next": "h07b"
+    },
+    "h07b": {
+      "type": "line",
+      "speaker": "man",
+      "text": "從今天起，我們三個人輪流記。星塔的籤照樣貼在門邊，旁邊再貼一張我們自己看的。",
+      "en": "From today, the three of us take turns. We put our own page next to the slip.",
+      "next": "h07c"
+    },
+    "h07c": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "我不太會寫字。我畫羊行不行？羊擠成一團，就是要變天。",
+      "en": "I do not write well. Can I draw sheep? Sheep close together means bad weather.",
+      "next": "h07d"
+    },
+    "h07d": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "smile",
+      "text": "行！那我第一個寫。我就寫：前天晚上那麼大的風，籤上說沒有。",
+      "en": "Yes! I will go first. I will write: big wind last night. The slip said no wind.",
       "next": "h08"
     },
     "h08": {

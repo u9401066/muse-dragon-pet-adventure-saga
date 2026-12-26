@@ -29,7 +29,7 @@ export const objectsOf = (zone: Zone): ZoneObject[] => [...zone.objects, ...(zon
 // ── 門與出口 ─────────────────────────────────────────
 
 /** 走近時會出現按鈕的通道；x、y 是感應點 */
-export interface Gate { kind: 'gate'; id: string; label: string; to: 'room' | 'town' | 'kingdom'; x: number; y: number; dir: 'north' | 'south' | 'east' | 'west' }
+export interface Gate { kind: 'gate'; id: string; label: string; to: 'room' | 'town' | 'kingdom' | 'zone'; /** 通往哪一張圖 */ zone?: string; /** 開在地圖邊上，要真的走到邊 */ edge?: true; x: number; y: number; dir: 'north' | 'south' | 'east' | 'west' }
 
 /** 把房間當成一張小地圖，碰撞與移動沿用同一套規則 */
 export function roomZone(zone: Zone, id: string): Zone {
@@ -46,6 +46,7 @@ export function doorstep(zone: Zone, room: string): [number, number] {
 
 const EDGE = { north: [0.5, 0], south: [0.5, 1], west: [0, 0.5], east: [1, 0.5] } as const;
 
+const rim = (zone: Zone, e: { at: readonly number[] }) => e.at[0] === 0 || e.at[1] === 0 || e.at[0] === zone.rows[0]!.length - 1 || e.at[1] === zone.rows.length - 1;
 /** 這張圖（或這間房）的所有通道 */
 export function gatesOf(zone: Zone, room: string | null): Gate[] {
   if (room) {
@@ -55,14 +56,14 @@ export function gatesOf(zone: Zone, room: string | null): Gate[] {
   return [
     ...zone.objects.flatMap((o): Gate[] => (o.door
       ? [{ kind: 'gate', id: o.door.to, label: o.door.label ?? `走進${o.name}`, to: 'room', x: (o.door.at[0] + 0.5) * TILE, y: (o.door.at[1] + 1) * TILE, dir: 'north' }] : [])),
-    ...(zone.exits ?? []).map((e, i): Gate => ({ kind: 'gate', id: `exit-${i}`, label: e.label, to: 'kingdom', x: (e.at[0] + EDGE[e.dir][0]) * TILE, y: (e.at[1] + EDGE[e.dir][1]) * TILE, dir: e.dir })),
+    ...(zone.exits ?? []).map((e, i): Gate => ({ kind: 'gate', id: `exit-${i}`, label: e.label, ...(e.to ? { to: 'zone', zone: e.to } : { to: 'kingdom' }), ...(rim(zone, e) ? { edge: true } : {}), x: (e.at[0] + EDGE[e.dir][0]) * TILE, y: (e.at[1] + EDGE[e.dir][1]) * TILE, dir: e.dir })),
   ];
 }
 
 /** 站在這裡碰不碰得到這個通道。邊緣出口要真的走到邊上，免得一進地圖就冒出按鈕 */
 export function atGate(g: Gate, x: number, y: number): boolean {
   const dx = Math.abs(x - g.x), dy = Math.abs(y - g.y);
-  if (g.to !== 'kingdom') return Math.hypot(dx, dy) < 34;
+  if (!g.edge) return Math.hypot(dx, dy) < 34;
   return g.dir === 'north' || g.dir === 'south' ? dy < 22 && dx < TILE : dx < 22 && dy < TILE;
 }
 
@@ -76,7 +77,7 @@ export function approach(zone: Zone, g: Gate): { tile: [number, number]; end: [n
 /** 站在這裡，按鈕該給誰。at 給會走動的人目前的位置；skip 是看不到或已安撫的物件 */
 export function nearest(objects: readonly ZoneObject[], gates: readonly Gate[], x: number, y: number, targets: ReadonlySet<string>, skip: (o: ZoneObject) => boolean = () => false, at: (o: ZoneObject) => { x: number; y: number } | undefined = () => undefined): ZoneObject | Gate | null {
   let best: ZoneObject | Gate | null = null, bestD = 54, goal: ZoneObject | null = null, goalD = 60, door: Gate | null = null, doorD = 0;
-  for (const g of gates) if (atGate(g, x, y)) { door = g; doorD = Math.hypot(x - g.x, y - g.y); best = g; bestD = g.to === 'kingdom' ? 0 : doorD - 20; }
+  for (const g of gates) if (atGate(g, x, y)) { door = g; doorD = Math.hypot(x - g.x, y - g.y); best = g; bestD = g.edge ? 0 : doorD - 20; }
   for (const o of objects) {
     if (skip(o)) continue;
     const p = at(o), [w, h] = o.size ?? [1, 1];
