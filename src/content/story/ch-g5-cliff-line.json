@@ -139,7 +139,7 @@
     "a12": {
       "type": "line",
       "speaker": "shepherd",
-      "text": "他替我把門階掃得乾乾淨淨，天沒亮就走了。真奇怪，他是往南邊走的，南邊明明沒有路。",
+      "text": "他幫我把門階掃得乾乾淨淨，天沒亮就走了。真奇怪，他是往南邊走的，南邊明明沒有路。",
       "en": "He cleaned my steps and left before the sun came up. He went south, but there is no road.",
       "listen": "before",
       "next": "a13"
@@ -168,7 +168,7 @@
     "b03": {
       "type": "narration",
       "text": "他說得很快，好像不想讓人再問下去。可是他伸手去拿簿子的時候，連看都不用看，一下子就抽出了那一本。看來他自己也常常拿出來翻。",
-      "en": "He spoke fast, like a closed door. But his hand found the book without looking.",
+      "en": "He spoke fast, as if he did not want more questions. But his hand found the book without looking.",
       "next": "p01"
     },
     "p01": {
@@ -311,8 +311,8 @@
     },
     "c01": {
       "type": "narration",
-      "text": "葛妲門上的羊鈴被風吹得沙沙響。屋裡有個小女孩踩著凳子往牆上釘木釘，再用紅毛線連起來。她是葛妲的孫女妮莎，正在把那年一月的鈴數排成一條線。",
-      "en": "The bell on the door did not move. Inside, a girl was putting red wool on the wall.",
+      "text": "葛妲門上的羊鈴被風吹得響個不停。屋裡有個小女孩踩著凳子往牆上釘木釘，再用紅毛線連起來。她是葛妲的孫女妮莎，正在把那年一月的鈴數排成一條線。",
+      "en": "The bell on the door shook in the wind. Inside, a girl was putting red wool on the wall. She was Nisha, Greta's granddaughter.",
       "next": "c02"
     },
     "c02": {
@@ -374,15 +374,15 @@
         {
           "id": "ch-g5-cliff-line-p02-3",
           "level": "interpret",
-          "prompt": "葛妲說：「這件事，我不靠記性。」她想表達的是什麼？",
+          "prompt": "葛妲承認自己也會記錯事情。既然這樣，她為什麼還敢說，那一夜真的打過雷？",
           "choices": [
-            "年紀大了，很多事她早就忘光了",
-            "這件事實在太可怕，她寧可不要再想起來",
-            "她把事情講給妮莎聽，讓妮莎替她記",
-            "她知道人會記錯，所以留下憑據"
+            "來借宿的信使，也說他聽見了打雷的聲音",
+            "她只會記錯小事，大事從來沒有記錯過",
+            "妮莎每年都寫一張，每張寫的都一樣",
+            "她每年刻一道痕，又留著燒焦的樹皮"
           ],
           "answer": 3,
-          "explanation": "她先承認自己「記錯過鹽放在哪裡，也記錯過妮莎的生日」，接著說「所以」每過一年就在牧杖上刻一道。再加上收在針線籃裡的樹皮，都是不靠記性也查得到的東西。"
+          "explanation": "她先承認自己「記錯過鹽放在哪裡，也記錯過妮莎的生日」，接著說「所以這件事，我不靠記性」：每過一年，她就在牧杖上刻一道，針線籃裡還收著一塊燒焦的樹皮。信使來借宿，她只說「以後再說」；妮莎是現在才寫下來的。"
         },
         {
           "id": "ch-g5-cliff-line-p02-4",
@@ -417,8 +417,8 @@
     "c07": {
       "type": "line",
       "speaker": "shepherd",
-      "text": "外面又亮了，雲也壓過來了，跟白天完全不一樣。牆上的線先不要管，快跟我去把羊趕進來。",
-      "en": "There is that light again, and now I see black clouds. Forget the wall and check the sheep.",
+      "text": "外面又亮了，雲也壓過來了，跟早上完全不一樣。牆上的線先不要管，快跟我去把羊趕進來。",
+      "en": "There is that light again, and now I see black clouds. Forget the wall for now. Come and help me bring the sheep in.",
       "next": "t02"
     },
     "t02": {
@@ -712,10 +712,10 @@
           "level": "interpret",
           "prompt": "葛妲說：「『猜』這個字，寫字的你要幫我寫大一點。」她為什麼這樣要求？",
           "choices": [
-            "她年紀大了，字太小會看不清楚",
-            "她覺得自己猜得很準，想讓大家佩服",
+            "她怕席恩的老師讀到以後，會生她的氣",
+            "她覺得自己猜得很準，想讓大家先看到",
             "她想讓人分清楚，這不是她看見的",
-            "她不相信席恩會把她的話照實寫下來"
+            "她怕席恩不同意，會把這一段刪掉"
           ],
           "answer": 2,
           "explanation": "她接著說：「我沒有進過那座塔，也沒有看過她的手。我親眼看見的只有兩件事。」她把看見的和猜想的分開，不讓別人把猜想當成事實。"
@@ -766,7 +766,7 @@
     },
     "d11b": {
       "type": "narration",
-      "text": "過了幾天就是除夕。大家圍著葛妲家的長桌，一人一碗羊肉湯。葛妲多擺了一副碗筷，旁邊沒有坐人。「給路上的人，」她說，「今天晚上，總有誰還在路上。」",
+      "text": "過了幾天就是除夕。大家圍著葛妲家的長桌，一人一碗羊肉湯。葛妲多擺了一個碗和一支湯匙，那個位子沒有坐人。「給路上的人，」她說，「今天晚上，總有誰還在路上。」",
       "en": "A few days later, it was the last night of the year. There was hot soup for everyone. Greta put down one more bowl. \"It is for someone on the road,\" she said.",
       "next": "d11c"
     },
