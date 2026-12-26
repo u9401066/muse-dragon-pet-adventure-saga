@@ -544,6 +544,66 @@
       "type": "narration",
       "text": "你們站在碼頭上，誰也沒有說要走。小龍的火越來越小，牠撐著，撐到打了一個好大的呵欠，火就熄了。奇怪的是，你還看得見牠的臉。你抬頭，東邊的山上有一條白白的線，比剛才寬了一點。",
       "en": "You stood on the quay and no one said it was time to go. The dragon's flame grew smaller. At last it gave a great yawn, and the fire went out. But you could still see its face. Over the hills in the east there was a line of white, wider than before.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "branch",
+      "if": {
+        "flag": "song-both"
+      },
+      "then": "c08w",
+      "else": "c08k"
+    },
+    "c08k": {
+      "type": "branch",
+      "if": {
+        "flag": "song-reed"
+      },
+      "then": "c08r",
+      "else": "c08l"
+    },
+    "c08l": {
+      "type": "branch",
+      "if": {
+        "flag": "song-bell"
+      },
+      "then": "c08b",
+      "else": "d01"
+    },
+    "c08r": {
+      "type": "narration",
+      "text": "天還沒有全亮，有人又從第一句哼起。唱到第二句，艾妲帶頭：「蘆花點頭，替船引路。」唱到「點頭」，她的頭也點了一下，跟石磨鎮橋上的小孩一模一樣。",
+      "en": "It was not quite day. Someone began the song again. Ada led the second line: \"The reeds nod and show the boat the way.\" At the word \"nod\", her own head went down, just like the children on the Millstone bridge.",
+      "next": "c08s"
+    },
+    "c08s": {
+      "type": "narration",
+      "text": "你教過小布這一句，小布教給橋上的小孩，艾妲每天在廚房裡聽他們提水。小龍看見她點頭，也跟著點，碼頭上的人一個接一個點起頭來。唱完，大家又安靜下來，等天亮。",
+      "en": "You had taught Bram that line. He had taught the children, and Ada heard them every day from her kitchen. The dragon saw her nod and nodded, too, and then one person after another did the same. When the song was over, everyone was quiet again and waited for the light.",
+      "next": "d01"
+    },
+    "c08b": {
+      "type": "narration",
+      "text": "天還沒有全亮，有人又從第一句哼起。唱到第二句，艾妲看著珂拉，唱的是：「銅鐘點頭，替船引路。」你教過小布這一句，石磨鎮橋上的小孩，現在都這樣唱。",
+      "en": "It was not quite day. Someone began the song again. At the second line, Ada looked at Cora and sang, \"The bell nods and shows the boat the way.\" You had taught Bram that line. All the children on the Millstone bridge sang it now.",
+      "next": "c08c"
+    },
+    "c08c": {
+      "type": "narration",
+      "text": "那兩個字是珂拉十五歲在大霧裡改的，她以為只有芬恩聽見。她張著嘴，忘了唱。大家停下來等她，等她自己把這一句唱完。後來碼頭上又安靜下來，等天亮。",
+      "en": "Cora had changed that word in the fog when she was fifteen. She thought only Finn had heard it. Her mouth was open, but she forgot to sing. Everyone stopped and waited until she sang the line herself. Then the quay was quiet again, waiting for the light.",
+      "next": "d01"
+    },
+    "c08w": {
+      "type": "narration",
+      "text": "天還沒有全亮，有人又從第一句哼起。唱到第二句，艾妲唱「蘆花點頭——」，珂拉慢了半拍，唱的是「銅鐘點頭——」。兩個人互相看了一眼，一起唱完：「替船引路。」",
+      "en": "It was not quite day. Someone began the song again. At the second line, Ada sang, \"The reeds nod.\" Half a beat late, Cora sang, \"The bell nods.\" They looked at each other and finished it together: \"and show the boat the way.\"",
+      "next": "c08x"
+    },
+    "c08x": {
+      "type": "narration",
+      "text": "你教過小布這樣唱。石磨鎮橋上的小孩，也是一個唱蘆花，一個接銅鐘，艾妲每天在廚房裡聽。碼頭上的人分成兩邊，一邊唱一種，都等珂拉半拍。唱完，大家又安靜下來，等天亮。",
+      "en": "You had taught Bram to sing it like that. On the Millstone bridge, one child sang about the reeds and another answered with the bell, and Ada heard them every day. Now the people on the quay took one side each, and both sides waited for Cora. When the song was over, everyone was quiet again and waited for the light.",
       "next": "d01"
     },
     "d01": {
