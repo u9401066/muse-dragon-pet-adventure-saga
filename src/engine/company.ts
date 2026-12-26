@@ -7,6 +7,8 @@ export interface Absence { who: Mate; after: string; until?: string }
 export const ABSENCES: readonly Absence[] = [
   // 六年級下學期：希爾薇自己離開，暑假才走回來
   { who: 'sylvie', after: 'm6-fold-corner', until: 'm6-beside-the-gate' },
+  // 國一上學期：小龍背了太多名字，躺在晚梨村休息；把名字都寫下來以後才起來
+  { who: 'dragon', after: 'm7-fog-bell-silent', until: 'm7-read-the-road' },
 ];
 export const absent = (who: Mate, p: Pick<SaveData['progress'], 'story'>, list: readonly Absence[] = ABSENCES): boolean =>
   list.some((a) => a.who === who && !!p.story[a.after]?.ending && !(a.until && p.story[a.until]?.ending));

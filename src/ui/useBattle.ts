@@ -62,6 +62,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
   };
   const fight = (f: Fight) => {
     const { progress, dragon } = book.current!.save, { losses, ember, restored } = progress, past = losses[against(f)], foe = rival(f, book.current!.save);
+    if (absent('dragon', progress)) { tell('小龍還躺著，不能陪你喚名。先回晚梨村看看牠。'); return; }
     if (f.curse === REGALIA && regaliaState(progress) !== 'ready') return;
     // 開戰前先存檔，寫不進去也不擋住孩子，照常會再試
     flush(); clearTools();

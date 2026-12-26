@@ -156,6 +156,7 @@ export class Party {
     this.dragon.setDepth(this.dragon.y - 0.5);
     this.shades[1]!.setPosition(this.dragon.x, this.dragon.y + 1).setDepth(this.dragon.y - 1.5).setAlpha(this.dragon.alpha).setVisible(this.dragon.visible);
     this.dragon.scaleY = this.dragon.scaleX * (this.still || held ? 1 : 1 + Math.sin(this.scene.time.now / (pause.gesture === 'rest' ? 540 : 260)) * 0.02);
+    if (attire.resting) { this.dragon.setVisible(false); this.shades[1]!.setVisible(false); }
     this.follow(dt);
     [this.hero, this.dragon, this.guide].forEach((who, i) => this.rings[i]!.update(who.x, who.y - 1, who.y - 2, i === 0, who.visible && who.alpha > 0.5, 0));
   }

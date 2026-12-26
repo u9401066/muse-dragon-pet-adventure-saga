@@ -48,6 +48,15 @@
   ],
   "adds": [
     {
+      "id": "dragon-resting",
+      "kind": "npc",
+      "sprite": "dragon",
+      "name": "小龍",
+      "at": [11, 16],
+      "when": "before",
+      "talk": ["牠躺在棉被上，眼睛只睜開一條縫，嘴巴一直在動。你靠過去聽，是一個一個名字。"]
+    },
+    {
       "id": "bell-rider-road",
       "kind": "npc",
       "sprite": "sailor",
