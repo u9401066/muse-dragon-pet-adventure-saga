@@ -679,8 +679,8 @@
     },
     "c12": {
       "type": "narration",
-      "text": "你把這個問題問出來。葛蘭看了你很久，久到你以為他要回答了。結果他站起來，彎下腰，往爐子裡添了一根柴。",
-      "en": "You ask him. He looks at you for such a long time that you think he will answer. But he stands up and puts a piece of wood on the fire.",
+      "text": "你把這個問題問出來。貝琪也問，那些糧現在在哪裡。葛蘭只說了一句：「不在這座山上。」說完他站起來，彎下腰，往爐子裡添了一根柴。",
+      "en": "You ask him. \"And where is it now?\" says Becky. \"Not on this mountain,\" says Glenn. Then he stands up and puts a piece of wood on the fire.",
       "next": "c13"
     },
     "c13": {
