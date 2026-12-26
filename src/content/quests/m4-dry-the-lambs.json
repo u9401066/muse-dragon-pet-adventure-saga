@@ -27,7 +27,7 @@
     {"object": "barken", "talk": ["……羊好了。你的手，也擦得很好。先肚子，再腳。……不要忘了。", "從前的事，說出來以後，晚上比較好睡。……羊也這麼覺得。"]}
   ],
   "nodes": {
-    "a01": {"type": "narration", "text": "雨停了，坡上全是泥。三隻小羊縮在牧舍的稻草上，叫得很小聲。別的羊也好不了多少，毛溼溼地貼在身上，走一步，滴一灘水。是你勸大家把羊留在坡上的，你站在門口，不敢走進去。", "en": "The rain stops. There is mud on the hill. The three lambs lie on the straw. You told people to leave the sheep outside. You stand at the door.", "listen": "mud", "next": "a02"},
+    "a01": {"type": "narration", "text": "雨停了，坡上全是泥。三隻小羊縮在牧舍的稻草上，叫得很小聲。別的羊也好不了多少，毛溼溼地貼在身上，走一步，滴一灘水。「會放晴」這句話，是你帶回來告訴大家的，你站在門口，不敢走進去。", "en": "The rain stops. There is mud on the hill. The three lambs lie on the straw. You told people, \"It will be sunny.\" You stand at the door.", "listen": "mud", "next": "a02"},
     "a02": {"type": "line", "speaker": "barken", "text": "……站在那裡，羊不會乾。進來。", "en": "The sheep will not get dry if you stand there. Come in.", "next": "a03"},
     "a03": {"type": "narration", "text": "他把一塊乾布丟給你，自己跪在稻草上，抱起一隻小羊。你等著他說昨天的事，等了好久，他只說了一句：「從哪裡擦起，你知道嗎？」", "en": "He gives you a dry cloth. You wait for angry words. But he only asks, \"Where do you start?\"", "next": "a04"},
     "a04": {"type": "choice", "prompt": "小羊全身都是溼的，要從哪裡擦起？", "options": [{"text": "從背上擦起，那裡最溼", "next": "a05"}, {"text": "從肚子擦起，那裡最怕冷", "next": "a06"}, {"text": "從腳擦起，腳上都是泥", "next": "a07"}]},
