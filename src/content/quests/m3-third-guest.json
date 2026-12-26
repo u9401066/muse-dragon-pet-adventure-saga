@@ -270,7 +270,7 @@
       "type": "order",
       "prompt": "班諾把走進白草地的規矩說了一遍。照先後排好，等一下就這樣做。",
       "items": [
-        "把繩子的一頭綁在換馬亭的柱子上",
+        "把繩子的一頭綁在換馬亭最直的柱子上",
         "每個人都用一隻手抓住繩子，排隊走",
         "每走到一個結，就停下來數一次人",
         "走到最後一個結，馬上轉身回來"
@@ -287,7 +287,7 @@
     },
     "c02": {
       "type": "narration",
-      "text": "班諾把繩子綁在柱子上，用力拉了三下。盧登抱著紅鍋蓋走在最前面，你走第二個。後面跟著幼龍、希爾薇、哈洛和韋德，班諾走在最後。",
+      "text": "班諾把繩子綁在最直的那根柱子上，用力拉了三下。盧登抱著紅鍋蓋走在最前面，你走第二個。後面跟著幼龍、希爾薇、哈洛和韋德，班諾走在最後。",
       "en": "Benno ties the rope. Ludden goes first with his red lid. You are number two. The dragon, Sylvie, Harold, and Wade come next. Benno is last.",
       "next": "t01"
     },
