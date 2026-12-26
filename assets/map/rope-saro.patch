@@ -1,0 +1,8 @@
+diff --git a/src/ui/art.ts b/src/ui/art.ts
+index d30ade14..5ccfcd54 100644
+--- a/src/ui/art.ts
++++ b/src/ui/art.ts
+@@ -8,2 +8,3 @@ export const PEOPLE: Readonly<Record<string, string>> = {
+   小龍: 'dragon',
++  薩羅: 'rope-saro',
+   // 小站的人（docs/stations.md）
