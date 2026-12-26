@@ -1895,6 +1895,19 @@
 - 地圖：旅店大廳的菜單板前，站著。輪廓是腰上一排墨水瓶加背後的紙捲，主色灰綠。不要畫成諾拉（十三歲的學徒）
 - 外觀：`a quick, earnest nineteen-year-old medieval scribe woman, narrow face, round nose tip with an ink smudge, chestnut hair pinned up with an old quill, loose strands, grey-green scribe's short robe with cloth-tied cuffs, cream long skirt, muddy low boots, a roll of parchment on her back, five small ink bottles hanging in a row from her belt, a stub of charcoal in her hand`
 
+### 韋德 `wade`
+
+路塔的巡路員，每個月到岔路口數一次路標。二十八歲，男，1.75 公尺。劇本的對話與地圖暫用 `man`。
+
+- 臉與髮：晒黑的方臉，濃眉，短短的黑髮被帽子壓扁一圈
+- 衣著：土黃色短外套，胸口縫著一條白色直線（路塔的記號），綁腿，鞋底很厚
+- 隨身物：一個比腰還高的木頭量路輪，轉一圈一公尺，喀一聲；掛在腰上的本子和一小罐油
+- 姿態與脾氣：有禮貌、手腳勤快，先修牌子再數牌子；一切照章程，沒有命令的事不敢做，可是看到的都會老實寫下來
+- 關係：阿嬤走大路去看過海，他因此進了路塔；沒有見過羅德
+- 立繪：neutral、smile、gentle、sad
+- 地圖：路口柱子旁邊，扶著大輪子。輪廓是人加一個大圓輪，主色土黃
+- 外觀：`a polite sunburnt young road inspector of twenty-eight, man, square face, thick eyebrows, short black hair flattened by a cap, ochre short coat with a single white vertical stripe on the chest, leg wraps, thick-soled boots, pushing a waist-high wooden measuring wheel, a small notebook and a little oil tin on his belt`
+
 ### 伯蘭 `berland`
 
 趕羊過路的牧羊人，在會上主張把路標取下。五十八歲，男，1.74 公尺。劇本的對話暫用 `man`。

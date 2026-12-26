@@ -1,0 +1,754 @@
+{
+  "questId": "m3-five-roads",
+  "title": "羅德修的五條大路",
+  "curriculum": [
+    "社 Cb-II-1",
+    "社 Ab-II-2",
+    "數 N-3-2",
+    "國 Ad-II-2"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "crossroads-inn",
+  "giver": "哈洛",
+  "note": "路塔的巡路員每個月來數一次路標，表上只有五支。大廳牆上掛著一張舊地圖，是羅德大人畫的。去聽聽這五條大路是怎麼來的。",
+  "needs": [
+    "done:ch-g3-missing-sign"
+  ],
+  "cast": {
+    "harold": "哈洛",
+    "innkeeper": "佩拉",
+    "sailor": "多恩",
+    "girl": "潔米",
+    "old-courier": "老信使",
+    "man": "韋德"
+  },
+  "beats": [
+    {
+      "object": "m3road-map",
+      "at": "a01",
+      "until": "b01",
+      "objective": "路塔的人今天要來數路標。哈洛一直在大廳擦一張舊地圖，去問他在緊張什麼"
+    },
+    {
+      "object": "post",
+      "at": "b01",
+      "until": "c01",
+      "objective": "巡路員到了。到路口去，看他怎麼數木牌"
+    },
+    {
+      "object": "courier",
+      "at": "c01",
+      "until": "d01",
+      "objective": "五條大路是誰修的？到馬廄問老信使，他走過修路以前的路"
+    },
+    {
+      "object": "dorn",
+      "at": "d01",
+      "until": "e01",
+      "objective": "老信使說，多恩的爸爸是羅德大人背下山的。去停車的地方問多恩"
+    },
+    {
+      "object": "m3road-map",
+      "at": "e01",
+      "objective": "圖角有兩行很小的字。回大廳去，把它念出來"
+    }
+  ],
+  "adds": [
+    {
+      "id": "m3road-map",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "牆上的行軍圖",
+      "at": [
+        5,
+        2
+      ],
+      "room": "inn-hall",
+      "talk": [
+        "一張好大的羊皮地圖，五條大路畫得清清楚楚。圖角有兩行字，寫得很小。"
+      ]
+    },
+    {
+      "id": "m3road-wade",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "韋德",
+      "at": [
+        9,
+        9
+      ],
+      "when": "before",
+      "talk": [
+        "我是路塔的巡路員。我的輪子走一圈是一公尺，喀一聲就是一圈。從上一個路口到這裡，喀了九千多聲。",
+        "晚上我閉上眼睛，還是聽得到喀、喀、喀。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "m3road-map",
+      "talk": [
+        "圖角寫著：「最多用十年。河邊的事，問河邊的人。」底下寫的年份是三百九十三年，算一算，已經三十四年了。",
+        "東南邊那一塊，墨色比別的地方淡。哈洛每天早上都會站在這裡看一下。"
+      ]
+    },
+    {
+      "object": "harold",
+      "talk": [
+        "羅德大人家裡也是開旅店的。難怪他一輩子都怕客人出了門，就沒有回來。",
+        "我還是想聽路塔的話。可是圖上自己寫著要問河邊的人，我總得先找到那條河啊。"
+      ]
+    },
+    {
+      "object": "dorn",
+      "talk": [
+        "我爸爸說，羅德大人的背上都是汗，熱得像爐子。他一直記得那個熱熱的感覺。",
+        "我一輩子只走有牌子的路。第六支嘛……有牌子，可是沒有字，害我每次經過都要想一想。"
+      ]
+    },
+    {
+      "object": "courier",
+      "talk": [
+        "潔米說我學羅德大人走路學得很像。我跟他送過三年的信，那個背影，我閉著眼睛都看得見。",
+        "二十六天變成九天，我這兩條腿最清楚。那是他一塊石頭一塊石頭鋪出來的。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "你們在旅店住了四天，天天幫忙。這天早上，哈洛搬了椅子，站在大廳的牆邊擦一張地圖。圖上已經沒有灰塵了，他還是從左擦到右，再從右擦到左。",
+      "en": "You are at the inn. It is morning. Harold is cleaning a big map on the wall. It is very clean now, but he does not stop.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "老闆，你擦第四遍了。圖會不會被你擦不見？",
+      "en": "You cleaned it four times! Will the map go away?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "今天路塔的巡路員要來。他每個月來一次，數一數路標，看看有沒有少。以前都是五支，沒有出過錯。",
+      "en": "A man from the Road Tower comes today. He counts the signs every month. There are always five.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "branch",
+      "if": {
+        "flag": "sixth-sign-up"
+      },
+      "then": "a05",
+      "else": "a06"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "可是現在，柱子上有六支。第六支指著東南邊，上面沒有字。哈洛一想到這件事，手上的抹布又從左擦到右。",
+      "en": "But now there are six signs. The sixth sign has no words. Harold thinks about it, and he cleans the map again.",
+      "next": "a07"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "可是現在，窗邊多了一支沒有字的木牌，柱子上空著的那個孔還掛了一盞燈。哈洛一想到這件事，手上的抹布又從左擦到右。",
+      "en": "But now there is one more sign by the window. It has no words. Harold thinks about it, and he cleans the map again.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你可以老老實實告訴他，我們找到了第六支。",
+      "en": "You can tell him. We found the sixth sign.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "我會說。可是你們不要忘了，我們這裡每一個人，都是靠路塔的路過日子的。我爸爸那時候，冬天根本不敢開門做生意。",
+      "en": "I will. But we all need the roads from the Road Tower. My father could not open this inn in winter.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "外面傳來「喀、喀、喀」的聲音，越來越近。哈洛從椅子上跳下來，抹布掉在幼龍的頭上。",
+      "en": "Click, click, click. There is a noise outside. Harold jumps down. The cloth falls on the dragon.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "路口來了一個年輕人，推著一個比他的腰還高的木輪子。輪子轉一圈，就喀一聲。他推到柱子底下才停，翻開本子，寫下一個數目，再對大家點點頭。",
+      "en": "A young man is at the post. He is pushing a big wheel. It goes click, click. He stops and writes a number in his book.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "smile",
+      "text": "早安！我是路塔的韋德。從上一個路口到這裡，九千四百零二公尺，和上個月一樣，路沒有變長。",
+      "en": "Good morning! I am Wade from the Road Tower. I walked nine thousand meters. The road is not longer today.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "韋德先不數牌子。他把柱子底下的石頭踩緊，換掉一根快要生鏽的釘子，又爬上梯子，替每一支木牌刷了一層油。他說刷了油，漆才不會再掉。",
+      "en": "Wade works first. He puts in a new nail. He puts oil on every sign. Now the paint will stay.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "我摸黑把牌子插錯了，害四批客人走錯路。你要不要記我一筆？",
+      "en": "I put two signs in the wrong place. Four groups of people got lost. Will you write that down?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "man",
+      "text": "要記。不過，我也要記你自己改好了。羅德大人的章程寫得很清楚，記錯不記對，這本子就不公平了。",
+      "en": "Yes. And I will write that you fixed it. Our rules say so. A good book tells both.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "然後他一支一支數，用手指點著他的表。「往北，有。往東北，有。往東，有。往南，有。往西，有。五支，對！」他打了一個大大的勾。",
+      "en": "Then he counts with his list. \"North, yes. Northeast, yes. East, south, west. Five signs. Good!\"",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "你漏掉一支了！有六支才對！",
+      "en": "You missed one! There are six!",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我看到了。可是表上沒有它，我不知道它該不該在這裡，所以不能算進去。我只能照實寫：「五支，對。另有一支，不在表上。」",
+      "en": "I see it. But it is not on my list. I will write, \"Five signs. And one more. It is not on the list.\"",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "choice",
+      "prompt": "韋德的筆停在本子上。「另外那一支，你們知道什麼，都可以告訴我。」你要告訴他……",
+      "options": [
+        {
+          "text": "地上有很舊的車轍，一直往東南邊去",
+          "next": "b10a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "report-ruts"
+            }
+          ]
+        },
+        {
+          "text": "每一支牌子的角落，都有三道小水波",
+          "next": "b10b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "report-waves"
+            }
+          ]
+        }
+      ]
+    },
+    "b10a": {
+      "type": "narration",
+      "text": "韋德蹲下來，用輪子量了車轍。他在本子上寫：「有舊車轍，相隔一公尺二十公分，長滿青苔。」他抓抓頭說：「這裡走過車，表上卻沒有路，真奇怪。」",
+      "en": "Wade looks at the old marks. He writes about them. \"There were cars here,\" he says. \"But there is no road on my list. How strange.\"",
+      "next": "b11"
+    },
+    "b10b": {
+      "type": "narration",
+      "text": "韋德爬上梯子，一支一支看過去。他在本子上寫：「六支都刻著三道水波，刻法一樣。」他抓抓頭說：「同一個人刻的，表上卻少一支，真奇怪。」",
+      "en": "Wade looks at every sign. He writes, \"Six signs. The same little waves.\" Then he says, \"One person made them all. How strange.\"",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "你寫上去以後，會怎麼樣？",
+      "en": "You wrote it down. What happens next?",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "man",
+      "text": "送回路塔。路塔看了，會轉給書塔去核對，因為字的事歸書塔管。什麼時候有回音，我也不知道。大家都很忙，不過一定會照章程辦。",
+      "en": "It goes to the Road Tower. Then the Book Tower checks it. I do not know when. But they will follow the rules.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "gentle",
+      "text": "我阿嬤住在山裡，一輩子想看海。五條大路修好以後，她六十歲，自己走了九天去看，又自己走九天回來。所以我才來當巡路員。",
+      "en": "My grandma lived in the hills. She wanted to see the sea. She walked nine days on the new road. So I work for the roads.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "九天？以前要幾天？",
+      "en": "Nine days? How many days was it before?",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "韋德說不出來，那時候他還沒有出生。潔米拉拉你的袖子，指著馬廄。店裡走過舊路的人，只剩下老信使了。",
+      "en": "Wade does not know. He is too young. Jamie points to the stable. The old courier walked on the old road.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "老信使正在替馬刷毛。聽到你們問從前的路，他放下刷子，從牆上的釘子取下一本很小的簿子。簿子的角都圓了，是摸圓的。",
+      "en": "The old courier is with his horse. You ask about the old days. He takes a very small book from the wall.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "我二十七歲那年，第一次從山上送信到海邊。你念念看，那時候的路是什麼樣子。",
+      "en": "I was twenty-seven. I took my first letters from the hills to the sea. Read this. You will see the old road.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "老信使的送信簿",
+      "text": "三百七十九年，春天，第一趟\n第三天，走到一條溪，橋沒有了。往回走，繞了兩天。\n第八天，岔路有三條，沒有牌子。問一個放羊的小孩，他指左邊。走到晚上，前面是懸崖。\n第十二天，又回到岔路。小孩說，他指的是他家。\n第十九天，下雪。在樹洞裡睡了三晚。\n第二十六天，看到海。信溼了四封。\n同一天出發的有五個送信的人，到海邊的只有三個。我在碼頭等了十天，另外兩個一直沒有來。\n\n三百九十五年，春天，大路修好了\n第一天到第八天，沒有事情可以寫。每個路口都有牌子，每條溪都有橋。\n第九天，看到海。信一封也沒有溼。\n同一天出發的有五個，到海邊的也是五個。我們在碼頭一起吃了一條烤魚。",
+      "glossary": [
+        {
+          "word": "懸崖",
+          "meaning": "又高又陡、下不去的山邊"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-five-roads-p01-1",
+          "level": "retrieve",
+          "prompt": "第十二天，老信使為什麼又回到岔路？",
+          "choices": [
+            "橋沒有了，只好走回來等人修",
+            "小孩指的是自己家，走錯了",
+            "他想回去拿忘記帶的信",
+            "雪下得太大，路被蓋住了"
+          ],
+          "answer": 1,
+          "explanation": "第八天他照小孩指的左邊走，「前面是懸崖」。第十二天寫著：「小孩說，他指的是他家。」"
+        },
+        {
+          "id": "m3-five-roads-p01-2",
+          "level": "infer",
+          "prompt": "大路修好以後，從山上走到海邊，少走了幾天？",
+          "choices": [
+            "九天",
+            "二十天",
+            "二十六天",
+            "十七天"
+          ],
+          "answer": 3,
+          "explanation": "第一趟在「第二十六天」看到海，修好以後在「第九天」看到海。26 減 9，是 17 天。"
+        },
+        {
+          "id": "m3-five-roads-p01-3",
+          "level": "interpret",
+          "prompt": "「第一天到第八天，沒有事情可以寫。」老信使寫這句話，心情最可能是什麼？",
+          "choices": [
+            "很放心，因為路上平平安安",
+            "很無聊，覺得送信不好玩了",
+            "很生氣，因為沒有人跟他說話",
+            "很難過，因為朋友都不在了"
+          ],
+          "answer": 0,
+          "explanation": "上一趟的事情，不是「橋沒有了」，就是「前面是懸崖」。這一趟沒有事情可以寫，表示什麼壞事都沒有發生。"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "五個人出門，只到了三個……另外兩個後來呢？",
+      "en": "Five people went. Three came. Where were the other two?",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "old-courier",
+      "expr": "sad",
+      "text": "第二年春天雪融了，有人在山溝裡撿到一頂信使帽。每年冬天都是這樣。所以後來聽說有人要修路，我第一個報名去替他們送信。",
+      "en": "In spring, someone found a hat in the snow. It was the same every winter. Then a man wanted to make roads. I went to help him.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "撿帽子的孩子",
+      "text": "那個人叫羅德，修路的時候才十八歲。\n\n他家在山腳下，爸爸修路，家裡開一間小旅店，比這間還小，只有四個房間。冬天，客人喝完湯，戴上帽子，推開門走出去。大部分的人春天會再來。有幾個不會。\n\n小時候，雪一融，羅德就到山溝裡去玩。他撿到過紅色的帽子、有兔毛的帽子，還有一頂小小的，綁帶打了蝴蝶結。他拿回家，他媽媽一看就知道是誰的，把帽子洗乾淨，掛在門後的釘子上，等人來拿。\n\n門後的釘子，一年比一年多。有一年冬天特別冷，春天掛上去的帽子有七頂。羅德站在門後面，把七頂都摸了一遍。\n\n「我問他，你為什麼要修路？」老信使說，「他就跟我說帽子的事。說完，又去搬石頭了。」\n\n羅德話很少。別人用車推石頭，他用背的，因為山上沒有路，車子上不去。每到一個村子，他先坐下來，問住在那裡的人：「哪裡會淹水？哪裡會掉石頭？」問清楚了，才打第一根木樁。\n\n一條路修三年，五條路修了十五年。每修好一段，他就自己先走一遍，再叫人走。他走在最前面，大家都認得他的背影，左邊肩膀比右邊低一點，是背石頭背歪的。\n\n「就像這樣。」老信使站起來，把左肩放低，大步往前走。他的腿痛得一拐一拐，那個樣子卻很有精神。\n\n潔米跟在他後面學，幼龍跟在潔米後面，把左邊的翅膀放得低低的。信使馬看了一會兒，也走出馬欄，排在幼龍後面，左前腳踩得特別重。\n\n四個排成一排，在馬廄裡繞了三圈。\n\n「最後那年，」老信使坐下來喘氣，「他媽媽門後的釘子，一整個冬天，沒有再多一頂帽子。」",
+      "glossary": [
+        {
+          "word": "山溝",
+          "meaning": "兩座山中間低下去的地方"
+        },
+        {
+          "word": "木樁",
+          "meaning": "打進土裡、用來做記號的木棍"
+        }
+      ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "羅德修一段路，要做五件事。照老信使說的，排出先後。",
+      "items": [
+        "坐下來，問村子裡的人哪裡會淹水",
+        "打下第一根木樁，把路線定好",
+        "把石頭一塊一塊背上山，鋪成路面",
+        "自己先走一遍，看看好不好走",
+        "叫大家一起來走這條新的路"
+      ],
+      "explanation": "他「問清楚了，才打第一根木樁」，有了路線才知道石頭要鋪在哪裡。修好一段，「他就自己先走一遍，再叫人走」。",
+      "hint": "照他做事的先後點選",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "他一個人就把路修好了嗎？",
+      "en": "Did he make the road alone?",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "沒有，跟著他的有三百多人。可是最重的那一塊石頭，每次都是他去背。你們去問多恩，他爸爸就讓羅德大人背過。",
+      "en": "No. Three hundred people helped. But he always took the biggest stone. Ask Dorn. That man carried his father, too.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "surprised",
+      "text": "多恩的爸爸，是石頭嗎？",
+      "en": "Was his father a stone?",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "老信使笑得咳了起來。他只說：「去問他，他講這個故事最好聽。」就把你們推出馬廄了。",
+      "en": "The old courier laughs. \"Go and ask him!\" he says.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "多恩正在洗車輪。他一聽到羅德大人四個字，馬上把手擦乾，站得直直的。韋德也推著輪子過來，說這一段他只在書上看過，想聽多恩講。",
+      "en": "Dorn is washing his wheels. He hears the name Rhodes. He stands up. Wade wants to hear the story, too.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "我爸爸結婚那天，帶了十個人去接新娘。大路要走三天，有人說旁邊有一條近路，只要一天。他急著看新娘，就走進去了。",
+      "en": "It was my father's wedding day. He went to meet his bride with ten people. There was a short way. He took it.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "走到一半，下大雪，十一個人全困在石縫裡。第四天早上，他們聽見有人在上面喊。是羅德大人，他一路找過來的。",
+      "en": "Then it snowed. Eleven people could not get out. On day four, a man called to them. It was Rhodes.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "choice",
+      "prompt": "多恩把一包燕麥放到你的背上。「你來當羅德大人。山坡很陡，一次只背得動一個人。石縫裡有十一個，你先背誰？」",
+      "options": [
+        {
+          "text": "喊得最大聲的新郎",
+          "next": "d05a"
+        },
+        {
+          "text": "年紀最大的老奶奶",
+          "next": "d05b"
+        },
+        {
+          "text": "坐在角落、沒有出聲的小男孩",
+          "next": "d05c"
+        }
+      ]
+    },
+    "d05a": {
+      "type": "narration",
+      "text": "「那是我爸爸！」多恩哈哈大笑，「他喊得最大聲，羅德大人卻對他說：『你還有力氣喊，你最後一個。』他先背的，是角落裡沒有出聲的小男孩。」",
+      "en": "\"That is my father!\" Dorn laughs. \"Rhodes said, 'You can shout. You are the last.' He took the quiet boy first.\"",
+      "next": "d06"
+    },
+    "d05b": {
+      "type": "narration",
+      "text": "「老奶奶是第二個。」多恩說，「她自己說的：『我還會罵人，沒事。先背他。』她指著角落裡那個沒有出聲的小男孩。」",
+      "en": "\"Grandma was number two,\" says Dorn. \"She said, 'I am fine. Take him first.' She pointed to the quiet boy.\"",
+      "next": "d06"
+    },
+    "d05c": {
+      "type": "narration",
+      "text": "多恩點點頭。「就是他。羅德大人說，會喊的人還有力氣，冷到不出聲的人最急。我後來趕車，碰到事情，都先找沒有出聲的那個。」",
+      "en": "\"Yes,\" says Dorn. \"The quiet boy. People who shout are still strong. A quiet person needs help first.\"",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "韋德趕快翻開本子，把這一句抄下來。你背著燕麥，在車子旁邊走了一趟，腿已經有點抖了。",
+      "en": "Wade writes that in his book. You walk around with the bag on your back. It is heavy!",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "十一趟",
+      "text": "「從石縫到大路，走一趟要一個鐘頭。」多恩說，「背一個人，走一個鐘頭；空著手回去，又走一個鐘頭。雪一直下，剛踩出來的腳印，回頭就看不見了。」\n\n有人勸羅德休息，叫別人去背。羅德問那個人：「你知道哪一塊石頭會滑嗎？」那個人不知道。羅德說：「那你在這裡等，我去就好。」\n\n他背了小男孩，背了老奶奶，背了兩個抬禮物的人，又背了吹喇叭的人。吹喇叭的人凍得牙齒打架，還是不肯丟掉喇叭，羅德就連喇叭一起背。\n\n天黑了，他還在背。大家在大路上生了火，每隔兩個鐘頭，就看見一個影子，左肩低低的，從雪裡慢慢走出來。\n\n輪到新郎，已經是最後一趟，天都快亮了。\n\n「我爸爸不好意思，說他自己走。」多恩說，「才走兩步，就摔進雪裡。羅德大人把他拉起來，什麼也沒罵，只叫他抱緊一點。我爸爸說，羅德大人的背上都是汗，熱得像爐子。」\n\n到了大路上，羅德把他放下來，數了兩遍。一、二、三……十一。一個也沒有少。\n\n他這才坐下來。坐下來以後，就站不起來了。有人遞給他一碗熱水，他的手抖得端不住，水灑了一半。\n\n他對新郎說：「沒有牌子的路，不要走。」說完就睡著了，是坐著睡的，手上還抓著繩子。\n\n三天以後，新郎走大路，準時到了新娘家。過了三年，生了一個男孩，就是多恩。\n\n「所以我一輩子只走有牌子的路。」多恩拍拍他的車，「不管多遠，我都多繞那幾步。」\n\n你低頭看看自己的手，想像雪下得很大，只有一個人知道哪一塊石頭會滑。一次背一個，背了十一趟。你從來沒有聽過這麼厲害的人。",
+      "glossary": [
+        {
+          "word": "石縫",
+          "meaning": "兩塊大石頭中間窄窄的地方"
+        },
+        {
+          "word": "新郎",
+          "meaning": "要結婚的男生"
+        }
+      ],
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我要當羅德大人！從今天起，重的東西都我來搬！",
+      "en": "I want to be like Rhodes! I will carry all the heavy things!",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "幼龍搶先抓住燕麥袋，袋子沒有動，牠自己倒是飛起來，掛在袋子上。你把袋子接過去，忽然想起一件事，問大家：「他後來呢？」",
+      "en": "The dragon pulls the bag. The bag does not move. You take it. Then you ask, \"Where is he now?\"",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "man",
+      "text": "羅德大人當了元帥，現在一個人住在東邊的路塔。我沒有見過他。我們照他寫的章程做事，照著做，就不會錯。",
+      "en": "He is the head of the Road Tower now. He lives there alone. I never met him. We follow his rules.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "佩拉站在門口喊大家喝湯。你想起大廳那張圖，那是羅德大人親手畫的，圖角上還有兩行小字，你早上沒有看清楚。",
+      "en": "Pella calls you for soup. You think of the big map. Rhodes made it. There are small words in one corner.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "哈洛把那張圖從牆上拿下來，鋪在桌上，四個角用湯碗壓住。別人看圖角，只看到兩條灰灰的線。你把臉湊過去，一個字一個字念出來。",
+      "en": "Harold puts the map on the table. Other people see two grey lines in the corner. You can read them.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "羅德畫的行軍圖",
+      "text": "【行軍圖的正中間】\n岔路旅店。湯很鹹，可以住。\n\n【五條大路，每一條旁邊都有字】\n往北，七井礦場。第三座橋，春天要換木板。\n往東北，石磨鎮。坡很陡，上坡讓車先走。\n往東，長明城。全部鋪好了。\n往南，三燈港。海風大，牌子要釘四根釘子。\n往西，封印書庫。樹會長，每年要砍一次樹枝。\n\n【圖的東南邊】\n（墨色很淡。有一條細細的線彎過去，旁邊的字看不出來。）\n\n【圖的角落，字寫得很小】\n最多用十年。\n河邊的事，問河邊的人。\n　　　　　　　羅德　三百九十三年",
+      "glossary": [
+        {
+          "word": "行軍圖",
+          "meaning": "軍隊走路時用的地圖，路和橋都要畫清楚"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-five-roads-p02-1",
+          "level": "retrieve",
+          "prompt": "羅德大人自己寫的，這張圖可以用多久？",
+          "choices": [
+            "用到大路全部鋪好",
+            "用到畫圖的人換了",
+            "最多十年",
+            "沒有寫，隨便用多久都行"
+          ],
+          "answer": 2,
+          "explanation": "圖的角落寫著：「最多用十年。」"
+        },
+        {
+          "id": "m3-five-roads-p02-2",
+          "level": "infer",
+          "prompt": "今年是四百二十七年。照圖角那句話算，這張圖該在哪一年換新的？",
+          "choices": [
+            "四百零三年",
+            "三百九十三年",
+            "四百二十七年",
+            "四百一十三年"
+          ],
+          "answer": 0,
+          "explanation": "圖是三百九十三年畫的。393 加 10，是 403。到今年四百二十七年，已經超過二十四年了。"
+        },
+        {
+          "id": "m3-five-roads-p02-3",
+          "level": "interpret",
+          "prompt": "「第三座橋，春天要換木板。」「樹會長，每年要砍一次樹枝。」從這些字看，羅德覺得路是什麼樣子？",
+          "choices": [
+            "修好一次，就再也不用去管它",
+            "只要牌子還在，路就不會變",
+            "走的人越多，路就會越短",
+            "路會一直變，要常常去看它"
+          ],
+          "answer": 3,
+          "explanation": "他寫下的都是會變的事：木板會壞，「樹會長」。所以他才寫「最多用十年」，時間到了就該重新看一遍。"
+        },
+        {
+          "id": "m3-five-roads-p02-4",
+          "level": "interpret",
+          "prompt": "「河邊的事，問河邊的人。」羅德為什麼要特別寫這一句？",
+          "choices": [
+            "他不喜歡河，不想自己走去看",
+            "住在那裡的人最清楚，他怕自己畫錯",
+            "他想請河邊的人幫忙修五條大路",
+            "他想提醒大家，河邊的人喜歡聊天"
+          ],
+          "answer": 1,
+          "explanation": "老信使說過，他每到一個村子，都先問那裡的人「哪裡會淹水」。他知道有些事自己看不見，要去問住在那裡的人。"
+        }
+      ],
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "「湯很鹹，可以住。」他也來過我們店裡啊！等等，三十四年前，那是誰煮的湯？",
+      "en": "\"The soup has too much salt. You can sleep here.\" He came to our inn! Who made that soup?",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "是我媽媽煮的。……先不要管湯。韋德，這張圖早就過期了嗎？",
+      "en": "My mother made it. But look, Wade. Is this map too old?",
+      "next": "tm1"
+    },
+    "tm1": {
+      "type": "testify",
+      "speaker": "man",
+      "prompt": "韋德把兩隻手放在輪子上，替路塔說話。聽他說完，找出和圖上的字對不起來的那一句。",
+      "claims": [
+        {
+          "text": "這張圖是羅德大人親手畫的，他走過每一條路。"
+        },
+        {
+          "text": "我每個月都來，五支木牌一支也沒有少。"
+        },
+        {
+          "text": "圖畫好了就是好了，再用一百年也不必換。",
+          "evidence": "ten",
+          "reply": "……「最多用十年。」這是他自己寫的字，跟章程第一頁的字一模一樣。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "town",
+          "title": "羅德畫的行軍圖",
+          "quote": "岔路旅店。湯很鹹，可以住。"
+        },
+        {
+          "id": "ten",
+          "title": "羅德畫的行軍圖",
+          "quote": "最多用十年。"
+        },
+        {
+          "id": "sea",
+          "title": "老信使的送信簿",
+          "quote": "第九天，看到海。信一封也沒有溼。"
+        }
+      ],
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "韋德的臉紅了。他從袋子裡拿出一本厚厚的章程，一頁一頁翻。翻到中間，他的手指停下來，念得很小聲。",
+      "en": "Wade's face is red. He opens a thick book of rules. He finds a page and reads it in a low voice.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "man",
+      "text": "後來章程改過了：「大路二十年重量一次。」上一次是四百零三年量的，加二十年，是四百二十三年。啊，四年前就該量了。",
+      "en": "The rules say, \"Check the roads every twenty years.\" The last time was 403. So the next time was 423. That was four years ago!",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那為什麼沒有人來量？",
+      "en": "Why did nobody come?",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "man",
+      "text": "沒有收到命令。沒有命令，我們不可以自己去量。我每個月數牌子，都有命令的。",
+      "en": "Nobody told us to. We cannot do it without an order. I have an order to count the signs.",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "河邊的人又是誰？圖上有河嗎？",
+      "en": "And who are the people by the river? Is there a river on the map?",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "大家低下頭，在圖上找。五條大路畫得又黑又清楚，一條河也沒有。只有東南邊那一塊，墨色淡得快要看不見，有一條細線彎過去，彎到紙的邊邊。",
+      "en": "Everyone looks for a river. There is no river on the map. But in the southeast, there is a thin grey line. It goes to the end of the paper.",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "narration",
+      "text": "誰也沒有說話。老客人坐在窗邊，把椅子往右邊轉了一點點。過了好久，佩拉用湯勺敲敲桌子：「湯好了，喝湯。圖拿開，不要滴到。」",
+      "en": "Nobody speaks. The old guest by the window moves his chair a little. Then Pella says, \"The soup is ready. Move the map!\"",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我把這一句也寫進回報：「圖上寫著，最多用十年。」命令我不能下，可是我可以寫。",
+      "en": "I will write this, too. \"The map says ten years.\" I cannot give an order. But I can write.",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "narration",
+      "text": "傍晚，韋德推著輪子走了，喀，喀，喀。哈洛把圖掛回牆上，這次沒有擦，只站在前面看著東南邊那條細細的線。",
+      "en": "In the evening, Wade goes away. Click, click, click. Harold puts the map back. He looks at the thin line for a long time.",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "narration",
+      "text": "那天晚上，幼龍從窗子看見你一個人在院子裡。你把燕麥袋背在背上，從水井走到馬廄，再走回來，一趟，兩趟。牠數到第十一趟，你才把袋子放下。",
+      "en": "That night, you are in the yard. You have the bag on your back. You walk to the stable and back. You do it eleven times.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "five-roads-heard",
+      "title": "聽多恩說羅德背人下山",
+      "entry": "路塔的巡路員韋德來數路標，數到五支就打勾，第六支不在表上，他只好另外寫一行。老信使說，羅德大人小時候每年春天都撿到客人的帽子，長大修了五條大路。多恩的爸爸就是他背下山的。大廳那張圖角上寫著：最多用十年。今年已經是第三十四年了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}
