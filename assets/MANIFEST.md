@@ -2700,7 +2700,7 @@
 | `dragon/crest/young-breath.webp` | 青年龍吐息的認名紋路 | 1200×1024 WebP，透明背景 | 13920 | `5d530f81ab6011ee3edee35b2998ace4de9b1d9fff20bb707e9be5dd191f4fdb` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
 | `dragon/crest/young-hurt.webp` | 青年龍受傷的認名紋路 | 1200×1024 WebP，透明背景 | 12298 | `acaeaba43301ccf68e8dea930f1c46c3ceb9ba2bbd00c76c338c70bf48bcf077` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
 | `dragon/crest/young-idle.webp` | 青年龍待機的認名紋路 | 1200×1024 WebP，透明背景 | 12660 | `b0289d3b3a8ef29a83c016edce3dc7db4604f65cd976cd31d821faed488eae8e` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
-| `scenes/m7-nine-oclock--n14.webp` | 國一〈九點，桌上三樣東西〉東窗 | 1080×720 WebP，不透明 | 200196 | `1569aa766b9b3f71d1c031c3749441c2bc689be2066a9bcee8adfcf9af3689e6` | ImageGen 原創，ImageMagick 製版。小龍的鼻子撞上膝頭，諾拉提筆等著，窗外是台灣高山的雲霧 |
+| `scenes/m7-nine-oclock--n14.webp` | 國一〈九點，桌上三樣東西〉東窗 | 1080×720 WebP，不透明 | 119460 | `520b0657631a3fb9dc6b71a0c6d1da7fee8aa75c65dcb56342be216980ba60e6` | ImageGen 原創，ImageMagick 製版。小龍的鼻子撞上膝頭，諾拉提筆等著，窗外是台灣高山的雲霧 |
 | `battle/actors/ancient-idle.webp` | 古龍待機 | 1200×1024 WebP，透明背景 | 170144 | `75652109fa5cd98cd86388e008879ef1c6adce3f10f4f010308059361845b7d0` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻，依六階比例稿，向右的銀白龍，緋紅披巾與藍寶石胸針，垂鬚與分岔金色長角 |
 | `battle/actors/young-breath.webp` | 青年龍吐息 | 1200×1024 WebP，透明背景 | 156456 | `5a73a87c5093fadbd3b8023d876d2caed1d03edfa4a0a9866052762abf7362ab` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻，依六階比例稿，向右的銀白龍，緋紅披巾與藍寶石胸針，輕盈長腿與揚起的翼 |
 | `battle/actors/young-hurt.webp` | 青年龍受擊 | 1200×1024 WebP，透明背景 | 161054 | `fa25b1c3914bea266cc61374c6c5d45a659bd947b4cbeb21e3fa2e8939895bfd` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻，依六階比例稿，向右的銀白龍，緋紅披巾與藍寶石胸針，輕盈長腿與揚起的翼 |
