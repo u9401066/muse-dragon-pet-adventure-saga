@@ -4594,6 +4594,16 @@
 - 地圖：正面立牌一張（先借用 `elder`）
 - 外觀：`a lean blind medieval knife-grinder of sixty-six, half-closed eyes, short grey beard, a straw behind his left ear, grey-brown jacket, leather apron, neat leg wraps, round whetstone strapped on his back, bamboo walking cane, calm listening pose`
 
+### 小八 `little-eight`
+〈芬恩去對岸接珂拉〉起。灰渡名冊上第三百一十二個，生下來三天就上了船，是晚鐘號那天夜裡拉上船的第八個人。在晚鐘號補帆。十八歲，女，1.66 公尺。
+- 臉與髮：晒黑的方圓臉，粗黑短髮，左邊眉毛有一道曬不黑的小疤
+- 衣著：帆布背心，褲腳捲到小腿，腰上一捲補帆的粗線
+- 隨身物：一根很粗的骨針，別在領子上
+- 姿態與脾氣：站在甲板上很穩，站在陸地上會晃；緊張的時候去抓媽媽的手
+- 關係：媽媽也在船上補帆，兩個人都不知道她是在哪裡生的，一直把一月八日當生日
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`a sturdy sun-tanned sailmaker girl of eighteen, square-round face, thick short black hair, a tiny pale scar through her left eyebrow, canvas vest, trousers rolled to the calf, a coil of heavy sail thread at her belt, a large bone needle pinned to her collar`
+
 ### 老亨 `old-heng`
 
 雷痕崖從前的守鈴人，年輕時從南邊的河上來，守了四十年的鈴。410 年把鈴抱回家，那年冬天過後又活了兩年，已經過世，只在舊事裡出場。七十歲上下，男，1.60 公尺。
