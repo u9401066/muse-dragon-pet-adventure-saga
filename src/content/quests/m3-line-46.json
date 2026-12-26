@@ -16,7 +16,8 @@
     "ruben": "波頓",
     "shipwright": "葛羅",
     "elder": "貝嬸",
-    "old-courier": "柯提"
+    "old-courier": "柯提",
+    "finn": "芬恩"
   },
   "beats": [
     {
@@ -183,8 +184,8 @@
     "a04a": {
       "type": "line",
       "speaker": "thomas",
-      "text": "十二月三日，我寫第二封信給葛蘭大人的時候，就已經算出來了。過了一月二十七日，糧倉就會空掉。",
-      "en": "My second letter to Lord Glenn was on December third. I already knew about that day.",
+      "text": "十二月三日，我寫那封信的時候，就已經算出來了。過了一月二十七日，糧倉就會空掉。",
+      "en": "I knew it on December third, when I wrote that letter. After January twenty-seventh, there is no wheat.",
       "next": "a05"
     },
     "a05": {
@@ -246,6 +247,13 @@
       "speaker": "dragon",
       "text": "忘記一車還有可能，一百車也太多了吧！我連昨天吃過幾塊餅都記得。",
       "en": "You can forget one cart. It is hard to forget one hundred.",
+      "next": "a10a"
+    },
+    "a10a": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "再說，我那封信根本沒有寄出去。他不知道我們缺麥子，怎麼會送車來？",
+      "en": "And I never sent my letter. He did not know. Why would he send wheat?",
       "next": "a11"
     },
     "a11": {
@@ -257,7 +265,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "你們走到街上。路邊擺著幾箱蘋果和蕪菁，有人正在買菜。帶頭唱歌的老人又高又瘦，穿著深藍色的罩袍。他左手打拍子，右手卻一直插在口袋裡，不肯拿出來。",
+      "text": "你們走到街上。路邊擺著幾箱蘋果。帶頭唱歌的老人又高又瘦，穿著深藍色的罩袍。他左手打拍子，右手卻一直插在口袋裡。他就是那天說「交給衡塔就好」的老人。",
       "en": "There are apples on the street. A tall old man leads the song. He has a blue robe. His left hand keeps time. His right hand stays in his pocket.",
       "next": "b02"
     },
@@ -278,8 +286,35 @@
     },
     "b04": {
       "type": "narration",
-      "text": "圍著的人都笑了，有個孩子笑得太用力，把手上的蘋果都弄掉了。旁邊的木柱上釘著歌單，歌詞抄得很漂亮，空白的地方卻擠滿了別人添上去的話。你把整張歌單讀了一遍。",
+      "text": "圍著的人都笑了，有個孩子把手上的蘋果都笑掉了。一個背著鹽袋的人從人群裡擠出來，草帽歪到一邊，拍手拍得最大聲。",
       "en": "Everyone laughs. The words of the song are on the post. Many people wrote on the paper. Some words are big. Some are small.",
+      "next": "b04a"
+    },
+    "b04a": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "Good song! 我叫芬恩，背鹽去海邊賣。我一路走一路唱，三燈港的人都學會了！",
+      "en": "Good song! I am Finn. I sell salt. I sing it on the road. Everyone at the sea can sing it now!",
+      "next": "b04b"
+    },
+    "b04b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那你看見車隊了嗎？",
+      "en": "Did you see the carts?",
+      "next": "b04c"
+    },
+    "b04c": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "No. 我只看見歌單。",
+      "en": "No. I only saw the song on the paper.",
+      "next": "b04d"
+    },
+    "b04d": {
+      "type": "narration",
+      "text": "他指指旁邊的木柱。上面釘著歌單，歌詞抄得很漂亮，空白的地方卻擠滿了別人添上去的話。你把整張歌單讀了一遍。",
+      "en": "He points to a post. The song is on it. Many people wrote small notes around it. You read them all.",
       "next": "p01"
     },
     "p01": {
@@ -504,7 +539,7 @@
     "c02": {
       "type": "line",
       "speaker": "rose",
-      "text": "這是我奶奶刻的。她管磨坊的帳，一天刻一行，那天運出去幾袋麥子就刻幾道，從來沒有漏過。",
+      "text": "這是我阿嬤刻的。她管磨坊的帳，一天刻一行，那天運出去幾袋麥子就刻幾道，從來沒有漏過。",
       "en": "My grandmother cut these lines. One line was one bag. She did it every day.",
       "listen": "bag",
       "next": "c03"
@@ -633,7 +668,7 @@
     "c05": {
       "type": "line",
       "speaker": "rose",
-      "text": "奶奶刻到這一行，就不再刻了。那年我問過她為什麼，她說，因為小刀鈍了。",
+      "text": "阿嬤刻到這一行，就不再刻了。那年我問過她為什麼，她說，因為小刀鈍了。",
       "en": "I asked Grandmother about it. \"Why did you stop?\" She said, \"My knife is not sharp now.\"",
       "listen": "sharp",
       "next": "c06"
@@ -647,14 +682,14 @@
     },
     "c07": {
       "type": "narration",
-      "text": "蘿絲愣住了。奶奶說小刀鈍了，她就相信了十四年，從來沒有想過這句話怪怪的。她摸摸門柱上最亮的那塊木頭，再抬頭看看磨坊小小的閣樓窗。",
+      "text": "蘿絲愣住了。阿嬤說小刀鈍了，她就相信了十四年，從來沒有想過這句話怪怪的。她摸摸門柱上最亮的那塊木頭，再抬頭看看磨坊小小的閣樓窗。",
       "en": "Rose believed that for fourteen years. She looks at her hands. She does not know what to say. Then she looks up at a little window.",
       "next": "c08"
     },
     "c08": {
       "type": "line",
       "speaker": "rose",
-      "text": "你說得對，奶奶一定有別的原因。她有一個帳箱，本來放在閣樓，說不定裡面寫著後來的事。跟我來，我們從側門進去。",
+      "text": "你說得對，阿嬤一定有別的原因。她有一個帳箱，本來放在閣樓，說不定裡面寫著後來的事。跟我來，我們從側門進去。",
       "en": "Grandmother had a box. It was at the top of the mill. Come with me.",
       "next": "c09"
     },
@@ -750,7 +785,7 @@
     "d12": {
       "type": "line",
       "speaker": "rose",
-      "text": "真正的數目，奶奶一定都記在帳箱裡了。爸爸，箱子呢？我記得放在閣樓上。",
+      "text": "真正的數目，阿嬤一定都記在帳箱裡了。爸爸，箱子呢？我記得放在閣樓上。",
       "en": "The real numbers must be in her box. Where is it?",
       "next": "d13"
     },
@@ -808,9 +843,35 @@
     },
     "e07": {
       "type": "narration",
-      "text": "箱子想起自己的名字，不咬人了。原來鑰匙一直掛在鎖頭旁邊，柄上纏著一圈舊圍裙布。箱子自己轉了半圈，把掛著鑰匙的那一面對著蘿絲，讓她來拿。",
-      "en": "The key was always on the box. The box turns around. Now Rose can take the key.",
-      "listen": "key",
+      "text": "箱子想起自己的名字，不跳也不咬人了。鑰匙就掛在鎖頭旁邊，柄上纏著一圈舊圍裙布。蘿絲伸手去拿，箱子卻把蓋子一合，輕輕咬住鑰匙，不肯放。",
+      "en": "The box knows its name now. It does not jump. Rose puts out her hand for the key. The box bites the key and holds it.",
+      "next": "e07a",
+      "listen": "key"
+    },
+    "e07a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠想起自己是誰了，為什麼還是不肯放？",
+      "en": "It knows its name. Why does it not let go?",
+      "next": "e07b"
+    },
+    "e07b": {
+      "type": "narration",
+      "text": "你蹲下來看。箱子的蓋子上刻著一行小字：「不可以給別人看。」這件事，牠一直記得很清楚。",
+      "en": "You look closely. There are small words on the box. \"Do not show other people.\" The box still remembers that.",
+      "next": "e07c"
+    },
+    "e07c": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "阿嬤叫你不要給人看，是怕大家看見麥子變少，晚上睡不著。那個冬天早就過完了。請讓我們看一下，看完我會放回去。",
+      "en": "Grandma was afraid for us. But that winter is over now. Please let us look. I will put it back.",
+      "next": "e07d"
+    },
+    "e07d": {
+      "type": "narration",
+      "text": "箱子想了很久。蓋子慢慢打開一條縫，鑰匙「叮」的一聲，掉在蘿絲的手心裡。",
+      "en": "The box thinks for a long time. It opens a little. The key falls into Rose's hand. Ding.",
       "next": "e08"
     },
     "e08": {
@@ -829,13 +890,13 @@
     },
     "e10": {
       "type": "narration",
-      "text": "箱子裡沒有金幣，只有一把小刀，和一本手掌大的小簿子。蘿絲摸了摸刀口。小刀亮亮的，一點也不鈍，奶奶當年果然沒有說實話。她翻開小簿子，請你念給大家聽。",
+      "text": "箱子裡沒有金幣，只有一把小刀，和一本手掌大的小簿子。蘿絲摸了摸刀口。小刀亮亮的，一點也不鈍，阿嬤當年果然沒有說實話。她翻開小簿子，請你念給大家聽。",
       "en": "There is no gold in the box. There is a small knife and a little book. The knife is very sharp! Rose opens the book.",
       "next": "p03"
     },
     "p03": {
       "type": "passage",
-      "title": "奶奶的小簿子",
+      "title": "阿嬤的小簿子",
       "text": "【第四十六天　十二月二十八日】\n門柱從今天起不刻了。刻五道的時候，大家走過去都會摸一摸，說：「還有麥子呢。」要是改刻兩道，今晚就沒有人睡得著。我改記在這裡，只給磨坊的人看。\n今日兩袋，還剩一百五十三袋。\n\n【第六十天　一月十一日】\n路上的雪比人還高，沒有車，也沒有馬。兒子問我還剩多少，我說，夠明天的。這句話，不算騙他。\n今日兩袋，還剩一百二十五袋。\n\n【第七十六天　一月二十七日】\n湯瑪算過，麥子今天就該吃完。我提著燈進倉去數，數了兩遍。投麥粒那一晚，有人說，門一開，麥子就不夠了。門開了，麥子還在。\n今日兩袋，還剩九十三袋。\n\n【第一百一十二天　三月四日】\n雪融了。今日兩袋，還剩二十一袋。\n街上有人唱起新歌，唱得好高興。我替他們打拍子，沒有跟著唱。\n\n【最後一頁】\n有一件事，我到現在還想不通。每天只有兩袋，怎麼算都不夠吃。可是六十七天裡，沒有一家來敲我的門，說鍋子空了。",
       "glossary": [
         {
@@ -868,7 +929,7 @@
         {
           "id": "m3-line-46-p03-2",
           "level": "infer",
-          "prompt": "奶奶為什麼不肯再刻門柱？",
+          "prompt": "阿嬤為什麼不肯再刻門柱？",
           "choices": [
             "怕大家看見了會擔心",
             "門柱已經刻得滿滿的",
@@ -881,7 +942,7 @@
         {
           "id": "m3-line-46-p03-3",
           "level": "infer",
-          "prompt": "奶奶說「夠明天的」，為什麼又說這「不算騙他」？",
+          "prompt": "阿嬤說「夠明天的」，為什麼又說這「不算騙他」？",
           "choices": [
             "她知道衡塔明天會送麥子來",
             "兒子早就偷看過這本簿子",
@@ -907,7 +968,7 @@
         {
           "id": "m3-line-46-p03-5",
           "level": "interpret",
-          "prompt": "「我替他們打拍子，沒有跟著唱。」奶奶心裡最可能在想什麼？",
+          "prompt": "「我替他們打拍子，沒有跟著唱。」阿嬤心裡最可能在想什麼？",
           "choices": [
             "這首歌太難唱了，她還沒學會",
             "她生氣大家唱得太大聲",
@@ -922,8 +983,8 @@
     },
     "t01": {
       "type": "tale",
-      "title": "奶奶每天晚上的回答",
-      "text": "葛羅在磨盤邊坐下來，過了好一會兒才開口。\n\n「她的椅子本來就放在那裡。」他指著窗下，「桌上一根蠟燭，一碗湯。我每天晚上走進來，鞋子還沒脫，就先問：媽媽，還剩多少？」\n\n「夠明天的。」蘿絲替奶奶回答。\n\n「對。說完，她就把湯推給我。我問她怎麼不喝，她說喝過了。有一次，我看見她的碗乾乾的，一滴湯也沒有。我還以為，媽媽洗碗洗得真快。」\n\n「她沒有喝。」希爾薇輕輕地說，「她把自己的湯給您了。」\n\n老人點點頭，用袖子擦了擦眼睛。\n\n「第四十六天以後，還有六十七個晚上。還剩九十三袋，她知道。還剩二十一袋，她也知道。全鎮只有她一個人知道，她一定很害怕。我還跟她抱怨，床太硬，害我睡不好。」\n\n幼龍走過去，把下巴放在他的膝蓋上。\n\n「她為什麼不告訴你？」\n\n「因為我知道了，就會睡不著啊。」葛羅說。\n\n蘿絲把小簿子從頭翻到尾。「今日兩袋」，「今日兩袋」，每一頁都一樣。沒有一行寫著車隊，也沒有一行寫著衡塔。最後那個問題底下，還空著半頁。\n\n「一天只有兩袋，為什麼沒有人挨餓？」希爾薇說，「奶奶自己也想不通，所以留了半頁，等別人來寫答案。」\n\n街上又唱起歌來。咚，咚，咚。這一次，磨坊裡沒有人跟著跺腳。",
+      "title": "阿嬤每天晚上的回答",
+      "text": "葛羅在磨盤邊坐下來，過了好一會兒才開口。\n\n「她的椅子本來就放在那裡。」他指著窗下，「桌上一根蠟燭，一碗湯。我每天晚上走進來，鞋子還沒脫，就先問：媽媽，還剩多少？」\n\n「夠明天的。」蘿絲替阿嬤回答。\n\n「對。說完，她就把湯推給我。我問她怎麼不喝，她說喝過了。有一次，我看見她的碗乾乾的，一滴湯也沒有。我還以為，媽媽洗碗洗得真快。」\n\n「她沒有喝。」希爾薇輕輕地說，「她把自己的湯給您了。」\n\n老人點點頭，用袖子擦了擦眼睛。\n\n「第四十六天以後，還有六十七個晚上。還剩九十三袋，她知道。還剩二十一袋，她也知道。全鎮只有她一個人知道，她一定很害怕。我還跟她抱怨，床太硬，害我睡不好。」\n\n幼龍走過去，把下巴放在他的膝蓋上。\n\n「她為什麼不告訴你？」\n\n「因為我知道了，就會睡不著啊。」葛羅說。\n\n蘿絲把小簿子從頭翻到尾。「今日兩袋」，「今日兩袋」，每一頁都一樣。沒有一行寫著車隊，也沒有一行寫著衡塔。最後那個問題底下，還空著半頁。\n\n「一天只有兩袋，為什麼沒有人挨餓？」希爾薇說，「阿嬤自己也想不通，所以留了半頁，等別人來寫答案。」\n\n街上又唱起歌來。咚，咚，咚。這一次，磨坊裡沒有人跟著跺腳。",
       "glossary": [
         {
           "word": "抱怨",
@@ -946,11 +1007,11 @@
         "三百六十袋麥子收進糧倉",
         "葛蘭大人騎馬來，在牆上寫「一百二十日」",
         "北邊雪崩，門柱開始一天刻五道",
-        "十二月三日，湯瑪寫下第二封信",
+        "十二月三日，湯瑪寫信說麥子不夠",
         "門柱不刻了，改記在小簿子裡",
         "雪融了，倉裡還剩二十一袋"
       ],
-      "explanation": "雪崩是第十一行，第二封信寫在十二月三日，小簿子從十二月二十八日記起，雪融是三月四日。一件接著一件，找不到地方放那一百車麥子。",
+      "explanation": "雪崩是第十一行，湯瑪的信寫在十二月三日，小簿子從十二月二十八日記起，雪融是三月四日。一件接著一件，找不到地方放那一百車麥子。",
       "next": "e12"
     },
     "e12": {
@@ -963,7 +1024,7 @@
     "e13": {
       "type": "line",
       "speaker": "rose",
-      "text": "奶奶說，這本簿子只給磨坊的人看。可是她留下的問題，我們自己答不出來，總要找人一起想。",
+      "text": "阿嬤說，這本簿子只給磨坊的人看。可是她留下的問題，我們自己答不出來，總要找人一起想。",
       "en": "This book was only for the mill. But Grandmother had a question. Someone must help her.",
       "next": "e14"
     },
@@ -1045,6 +1106,19 @@
       "speaker": "ruben",
       "text": "咳。我這個……我這個叫作補充，不叫亂寫。",
       "en": "Ahem. I only helped a little.",
+      "next": "f08a"
+    },
+    "f08a": {
+      "type": "narration",
+      "text": "葛羅從磨坊那頭走過來，把整張歌單看完，哼了一聲。",
+      "en": "Garo comes from the mill. He reads the whole song. \"Hmph!\" he says.",
+      "next": "f08b"
+    },
+    "f08b": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "沒有車隊就沒有車隊。可是我跟你們說，葛蘭大人那個人，是真的好。哪天來找我，我拿一樣東西給你們看。",
+      "en": "No carts. All right. But Lord Glenn is a good man. Come and see me one day. I will show you something.",
       "next": "t02"
     },
     "g01": {
@@ -1063,7 +1137,7 @@
     "g03": {
       "type": "line",
       "speaker": "rose",
-      "text": "奶奶也在數。第七十六天晚上，她提著燈進糧倉，就是想看看麥子是不是真的吃完了。",
+      "text": "阿嬤也在數。第七十六天晚上，她提著燈進糧倉，就是想看看麥子是不是真的吃完了。",
       "en": "She counted, too. She took a lamp and went inside. She wanted to see if you were right.",
       "listen": "lamp",
       "next": "g04"
@@ -1114,12 +1188,19 @@
       "type": "narration",
       "text": "湯瑪笑出聲來，笑到一半又皺起眉頭。「那早上的麵包是哪裡來的？那個香味，我記得清清楚楚。」葛羅好像知道什麼，卻不肯說。他彎下腰，很認真地擦起自己的鞋子。",
       "en": "Thomas laughs. Then he stops. \"But I could smell bread every morning. Why?\" Garo looks down and cleans his shoes.",
+      "next": "g10a"
+    },
+    "g10a": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "看什麼看！沒有車隊就沒有車隊。可是葛蘭大人那個人，是真的好。哪天來找我，我拿一樣東西給你們看。",
+      "en": "Do not look at me! No carts. All right. But Lord Glenn is a good man. Come and see me one day. I will show you something.",
       "next": "t02"
     },
     "t02": {
       "type": "tale",
       "title": "蘿絲把刻痕補上去",
-      "text": "太陽快下山的時候，蘿絲拿著奶奶的小刀，站在門柱前面。\n\n「從前奶奶不敢刻，是怕大家看了睡不著。」她說，「現在可以刻了。」\n\n她摸了摸木頭最亮的那個地方，刻下一道，又刻下一道。\n\n「第四十六行，兩袋。」她吹掉木屑，「晚了十四年。」\n\n「刻得不夠直。」葛羅在後面說。\n\n「那爸爸你來。」\n\n老人接過刀，瞇起眼睛，刻了第四十七行，結果更歪。父女兩個你一行，我一行，輪流刻下去。石牛跪在旁邊，鼻子上落了一層木屑。\n\n天黑了，還沒有刻完。蘿絲提來一盞燈。\n\n「有一件事我還是不懂。」希爾薇看著那一行一行的兩道刻痕，「鎮上那麼多人，本來一天要吃五袋。後來只剩兩袋，怎麼每一家的鍋子都不空？」\n\n沒有人答得出來。\n\n「簿子裡寫的『投麥粒那一晚』，我倒是記得很清楚。」葛羅挺起胸膛，「北邊的人逃來的那天晚上，要不要開門讓他們住，全鎮一起投麥粒決定。白的是開，黑的是不開。第一粒白的，就是我家投的！」\n\n啪的一聲，街上有人推開窗子。\n\n「亂講！」一個老婦人喊，「第一粒是我家投的！」\n\n另一扇窗也開了。「你們都記錯了！是我家！」\n\n幼龍看看左邊，又看看右邊。\n\n「第一個只能有一個啊，」牠說，「怎麼會有三個人都是第一個？」",
+      "text": "太陽快下山的時候，蘿絲拿著阿嬤的小刀，站在門柱前面。\n\n「從前阿嬤不敢刻，是怕大家看了睡不著。」她說，「現在可以刻了。」\n\n她摸了摸木頭最亮的那個地方，刻下一道，又刻下一道。\n\n「第四十六行，兩袋。」她吹掉木屑，「晚了十四年。」\n\n「刻得不夠直。」葛羅在後面說。\n\n「那爸爸你來。」\n\n老人接過刀，瞇起眼睛，刻了第四十七行，結果更歪。父女兩個你一行，我一行，輪流刻下去。石牛跪在旁邊，鼻子上落了一層木屑。\n\n天黑了，還沒有刻完。蘿絲提來一盞燈。\n\n「有一件事我還是不懂。」希爾薇看著那一行一行的兩道刻痕，「鎮上那麼多人，本來一天要吃五袋。後來只剩兩袋，怎麼每一家的鍋子都不空？」\n\n沒有人答得出來。\n\n「簿子裡寫的『投麥粒那一晚』，我倒是記得很清楚。」葛羅挺起胸膛，「北邊的人逃來的那天晚上，要不要開門讓他們住，全鎮一起投麥粒決定。白的是開，黑的是不開。第一粒白的，就是我家投的！」\n\n啪的一聲，街上有人推開窗子。\n\n「亂講！」一個老婦人喊，「第一粒是我家投的！」\n\n另一扇窗也開了。「你們都記錯了！是我家！」\n\n幼龍看看左邊，又看看右邊。\n\n「第一個只能有一個啊，」牠說，「怎麼會有三個人都是第一個？」",
       "glossary": [
         {
           "word": "木屑",
@@ -1139,8 +1220,8 @@
     "z01": {
       "type": "ending",
       "endingId": "read-aloud",
-      "title": "全鎮都聽了奶奶的小簿子",
-      "entry": "鎮上的人唱歌都會跺腳，歌裡說衡塔送來一百車麥子。我們一個一個問，沒有人看過車隊。奶奶的小簿子寫著，從第四十六天起，每天只用兩袋，麥子天天變少，沒有一天變多。我們把簿子念給街上的人聽。說起那年的湯，好幾個人忽然臉紅，都說家裡還有事，全走了。",
+      "title": "全鎮都聽了阿嬤的小簿子",
+      "entry": "鎮上的人唱歌都會跺腳，歌裡說衡塔送來一百車麥子。我們一個一個問，沒有人看過車隊。阿嬤的小簿子寫著，從第四十六天起，每天只用兩袋，麥子天天變少，沒有一天變多。我們把簿子念給街上的人聽。說起那年的湯，好幾個人忽然臉紅，都說家裡還有事，全走了。",
       "rewards": [
         {
           "kind": "coins",
@@ -1151,8 +1232,8 @@
     "z02": {
       "type": "ending",
       "endingId": "mill-folk",
-      "title": "湯瑪先看了奶奶的小簿子",
-      "entry": "湯瑪說，麥子一月就該吃完了。那春天剩下的是誰送的？我們打開磨坊的箱子，裡面有奶奶的小簿子，每一頁都寫「今日兩袋」。湯瑪聽完說，原來他沒有算錯。他又問，那早上的麵包是哪裡來的？葛羅不說話，低頭一直擦鞋子。",
+      "title": "湯瑪先看了阿嬤的小簿子",
+      "entry": "湯瑪說，麥子一月就該吃完了。那春天剩下的是誰送的？我們打開磨坊的箱子，裡面有阿嬤的小簿子，每一頁都寫「今日兩袋」。湯瑪聽完說，原來他沒有算錯。他又問，那早上的麵包是哪裡來的？葛羅不說話，低頭一直擦鞋子。",
       "rewards": [
         {
           "kind": "coins",

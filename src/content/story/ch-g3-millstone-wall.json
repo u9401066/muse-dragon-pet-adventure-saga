@@ -15,7 +15,7 @@
     "t01": {
       "type": "tale",
       "title": "出城",
-      "text": "出了城門，路上的東西一樣一樣變白。\n\n不是下雪，也不是被太陽晒的。路標上的字淡了，橋頭的石碑空了。有個賣蘋果的人坐在推車旁邊，想不起自己要去哪一個市集。\n\n「書裡的字不見了，外面的東西也跟著忘了自己。」希爾薇說。\n\n你走到石碑前面，把那座橋的名字念出來。石碑亮了一下，像有人在裡面點了燈。賣蘋果的人站起來，拍了拍褲子：「對了，過了橋往左！」他送給你們三顆蘋果，幼龍一口氣吃掉兩顆。\n\n「要走很遠嗎？」幼龍從你身後探出頭來，嘴邊還沾著果皮。\n\n「不知道。」希爾薇說，「先走到第一個忘得最多的地方吧。」\n\n你們沿著河往北走。河邊的水車本來應該吱呀吱呀地轉，現在一動也不動。山腳下有一座小鎮，屋頂上沒有炊煙。\n\n天還沒亮，鎮上卻已經有人起床了。",
+      "text": "九月二日早上，你們出了東門，路上的東西一樣一樣變白。\n\n不是下雪，也不是被太陽晒的。路標上的字淡了，橋頭的石碑空了。有個賣蘋果的人坐在推車旁邊，想不起自己要去哪一個市集。\n\n「書裡的字不見了，外面的東西也跟著忘了自己。」希爾薇說。\n\n你走到石碑前面，把那座橋的名字念出來。石碑亮了一下，像有人在裡面點了燈。賣蘋果的人站起來，拍了拍褲子：「對了，過了橋往左！」他送給你們三顆蘋果，幼龍一口氣吃掉兩顆。\n\n「要走很遠嗎？」幼龍從你身後探出頭來，嘴邊還沾著果皮。\n\n「不知道。」希爾薇說，「老師的派遣單上只寫著『出門認字』。先走到第一個忘得最多的地方吧。」\n\n中午，希爾薇在河邊煮了一鍋湯。你媽媽只教過她這一鍋，她也只會煮這一鍋。湯有一點焦，你還是喝了兩碗。\n\n你們沿著河往北走，走了一天一夜。河邊的水車本來應該吱呀吱呀地轉，現在一動也不動。山腳下有一座小鎮，屋頂上沒有炊煙。\n\n天還沒亮，鎮上卻已經有人起床了。",
       "glossary": [
         {
           "word": "炊煙",
@@ -69,6 +69,25 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "如果是在數日子，昨天寫一百二十，今天就應該改成一百一十九。可是老師傅每天描的，都是同一個數字。",
+      "next": "n03e"
+    },
+    "n03e": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那麼，今年的麥子夠吃幾天呢？",
+      "en": "How many days of wheat do you have this year?",
+      "next": "n03f"
+    },
+    "n03f": {
+      "type": "narration",
+      "text": "一個穿深藍罩袍的老人牽著狗走過，聽見了，笑著說：「還在算啊？這種事，交給衡塔就好。」街上的人也都笑了。",
+      "en": "An old man in a blue robe walks by with his dog. \"Still counting? Leave it to the Scale Tower.\" The people laugh.",
+      "next": "n03g"
+    },
+    "n03g": {
+      "type": "narration",
+      "text": "湯瑪沒有笑。他把刷子放進墨桶，又描了一筆。",
+      "en": "The old man on the ladder does not laugh. He paints one more line.",
       "next": "n04"
     },
     "n04": {
@@ -96,8 +115,8 @@
     },
     "n05a": {
       "type": "narration",
-      "text": "希爾薇沒有馬上拆信。她先拿去給老人看，等他點了頭，才把火漆挑開。她看看正面，又翻過來看看背面。",
-      "en": "Sylvie does not open it. She looks at the old man. He nods. Then she opens the letter.",
+      "text": "希爾薇先把信拿給老人看，等他點了頭，才把火漆挑開。她看看正面，又看看背面。信的右上角沾著一塊灰泥，你覺得底下好像還有字。",
+      "en": "Sylvie shows him the letter. He nods. Then she opens it. There is dry mud on one corner. Are there words under it?",
       "next": "n05b"
     },
     "n05b": {
@@ -124,12 +143,8 @@
     "p01": {
       "type": "passage",
       "title": "牆縫裡的信",
-      "text": "致葛蘭大人：\n\n我是石磨鎮的守倉人湯瑪，在燭光下向您問安。這是我寄給您的第二封信。第一封交給信使帶走了，不知道您收到了沒有。\n\n今年秋收，鎮上的糧倉存了三百六十袋麥子。您騎馬來到鎮上，親手替我們算過：全鎮每天吃三袋，可以吃一百二十天，正好等到雪融。您把「一百二十日」寫上石牆，大家看了都很安心，連剛學說話的孩子也會念。\n\n可是十天以後，北邊的山發生雪崩。許多人踏著雪逃來，有的身上只裹著一條毯子。我們敞開門，把磨坊和修院學舍都讓給他們住。從那天起，鎮上每天要吃五袋麥子。\n\n我在夜裡重算了三遍，燒完兩根蠟燭，三遍的答案都一樣。牆上的數字不對了。我想把它改掉，鎮長卻攔住我說：「那是葛蘭大人親手寫的，怎麼會錯呢？」\n\n大人，我不是說您算錯了。您落筆的那天，它是對的。只是後來人變多了，數字卻沒有跟著變。\n\n我們會省著吃，也會自己想辦法。我再寫這封信，是怕別的地方也有一面這樣的牆。\n\n懇請您，也再算一次。\n\n石磨鎮守倉人　湯瑪\n十二月三日",
+      "text": "致葛蘭大人：\n\n我是石磨鎮的守倉人湯瑪，在燭光下向您問安。\n\n今年秋收，鎮上的糧倉存了三百六十袋麥子。您騎馬來到鎮上，親手替我們算過：全鎮每天吃三袋，可以吃一百二十天，正好等到雪融。您把「一百二十日」寫上石牆，大家看了都很安心，連剛學說話的孩子也會念。\n\n可是十天以後，北邊的山發生雪崩。許多人踏著雪逃來，有的身上只裹著一條毯子。我們敞開門，把磨坊和修院學舍都讓給他們住。從那天起，鎮上每天要吃五袋麥子。\n\n我在夜裡重算了三遍，燒完兩根蠟燭，三遍的答案都一樣。牆上的數字不對了。我想把它改掉，鎮長卻攔住我說：「那是葛蘭大人親手寫的，怎麼會錯呢？」\n\n大人，我不是說您算錯了。您落筆的那天，它是對的。只是後來人變多了，數字卻沒有跟著變。\n\n我們會省著吃，也會自己想辦法。我寫這封信，是怕別的地方也有一面這樣的牆。\n\n懇請您，也再算一次。\n\n石磨鎮守倉人　湯瑪\n十二月三日\n\n（信的右上角沾著灰泥，蓋住三個小小的字。）",
       "glossary": [
-        {
-          "word": "信使",
-          "meaning": "替人送信的人，多半騎馬趕路"
-        },
         {
           "word": "秋收",
           "meaning": "秋天收割成熟的莊稼"
@@ -211,6 +226,25 @@
       "type": "narration",
       "text": "你把信念完了。原來寫信的人，就是眼前這位老人，他叫湯瑪。念到「重算了三遍」的時候，他的嘴唇也跟著動，好像慢慢想起來了。",
       "en": "You read the last line. The old man cannot see the words. But his lips move with you.",
+      "next": "n06c"
+    },
+    "n06c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "右上角那裡呢？你念了沒有？",
+      "en": "What about that corner? Did you read it?",
+      "next": "n06d"
+    },
+    "n06d": {
+      "type": "narration",
+      "text": "那三個字很小，又沾著泥。你急著算麥子，就說：「都念完了。」",
+      "en": "There are three small words. There is mud on them. You want to count the wheat. \"I read it all,\" you say.",
+      "next": "n06e"
+    },
+    "n06e": {
+      "type": "narration",
+      "text": "幼龍歪著頭看了看那個角落，沒有再問。",
+      "en": "The little dragon looks at the corner. It does not ask again.",
       "next": "n07"
     },
     "n07": {
@@ -236,25 +270,29 @@
     "n07a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "信裡說，這是第二封。那第一封信呢？葛蘭大人有沒有回信給您？",
-      "en": "What about the first letter? Did Lord Glenn write back?",
-      "listen": "write",
+      "text": "信還封得好好的，塞在牆縫裡。湯瑪師傅，這封信是不是沒有寄出去？",
+      "en": "The letter was still closed. It was in the wall. Sir, did you ever send it?",
       "next": "n07b"
     },
     "n07b": {
       "type": "line",
       "speaker": "thomas",
-      "text": "沒有，他一直沒有回信。我寫好這第二封，還來不及寄，大雪就把路封住了。我怕信弄丟，才把它藏在牆縫裡。",
-      "en": "No, he did not. Then the snow came. The road was closed. So I hid this letter in the wall.",
-      "listen": "snow",
+      "text": "封口沒有拆過……那就是沒有寄。葛蘭大人從頭到尾都不知道，麥子不夠了。",
+      "en": "Nobody opened it. So I did not send it. Lord Glenn never knew. We did not have enough wheat.",
       "next": "n07b2"
     },
     "n07b2": {
       "type": "line",
       "speaker": "thomas",
-      "expr": "gentle",
-      "text": "雪停了我等，雪化了我還在等。路上的馬蹄聲來來去去，沒有一匹停在我門前。後來字不見了，我也忘了自己在等什麼，只記得要來描牆。",
-      "en": "I waited and waited. Many horses came. No horse stopped at my door.",
+      "expr": "sad",
+      "text": "我一直在等他回信，雪停了我等，雪化了我還在等。原來我連信都沒有寄，他要怎麼回？",
+      "en": "I waited and waited for his letter. But I never sent mine! How could he answer?",
+      "next": "n07b3"
+    },
+    "n07b3": {
+      "type": "narration",
+      "text": "他把信翻過來，又翻過去，一句話也不說了。風把刷子上的墨吹乾了。那天早上，他沒有再描。",
+      "en": "He turns the letter over and over. He says nothing. The wind dries the ink on his brush. He does not paint again that morning.",
       "next": "n07c"
     },
     "n07c": {
@@ -293,7 +331,7 @@
     },
     "n08": {
       "type": "narration",
-      "text": "「碰！」木門整扇飛了出來，一頭石頭做的大牛衝上大街。從前河水結冰，水車轉不動的時候，磨坊師傅就刻上牠的名字喚醒牠，請牠推磨。現在牠身上的名字掉了一半，牠忘了自己是誰，也忘了怎麼停下來。",
+      "text": "「碰！」木門整扇飛了出來，一頭石頭做的大牛衝上大街。從前水車轉不動的時候，磨坊師傅就喚醒牠，請牠推磨。現在牠身上的名字掉了一半，連怎麼停下來也忘了。",
       "en": "The door flies open. The stone ox walks into the street. Half of its body is white. It forgot its name. It forgot how to stop.",
       "next": "n08a"
     },
@@ -451,17 +489,16 @@
     "n12e": {
       "type": "line",
       "speaker": "thomas",
-      "text": "我還有一件事想拜託你們。以後如果見到葛蘭大人，請幫我問一聲，我寄給他的第一封信，他到底有沒有收到？",
-      "en": "Please ask Lord Glenn for me. Did he get my first letter?",
+      "text": "我還有一件事想拜託你們。以後如果見到葛蘭大人，請替我跟他說一聲，我寫過信。是我自己忘了寄。",
+      "en": "Please tell Lord Glenn something for me. I did write to him. I just forgot to send it.",
       "next": "n12f"
     },
     "n12f": {
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "我答應您，我會當面問他。騎士答應的事，一定會做到。",
-      "en": "I will ask him. That is a knight's promise.",
-      "listen": "promise",
+      "text": "我記住了。見到他，我會說。",
+      "en": "I will remember. I will tell him.",
       "next": "e01"
     },
     "n12z": {
@@ -474,10 +511,10 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "gentle",
-      "text": "七十六天！和那天晚上算的一樣。原來我沒有算錯，只是一直沒有人回信，我才以為是自己弄錯了。",
-      "en": "Seventy-six. It is the same number. I was right. But nobody answered me.",
-      "listen": "number",
-      "next": "n13a"
+      "text": "七十六天！和那天晚上算的一樣。原來我沒有算錯。",
+      "en": "Seventy-six. It is the same number. I was right.",
+      "next": "n13a",
+      "listen": "number"
     },
     "n13a": {
       "type": "line",
@@ -495,8 +532,8 @@
     "n13c": {
       "type": "line",
       "speaker": "thomas",
-      "text": "寫了信沒有人回，那我就再寫一封。這一次，我要親手把信交給信使，看著他騎馬出發。",
-      "en": "Nobody answered my letter. So I will write a new one. This time, I will watch it go.",
+      "text": "信塞在牆縫裡，當然沒有人回。那我就重寫一封。這一次，我要親手把信交給信使，看著他騎馬出發。",
+      "en": "The letter was in the wall, so nobody answered. I will write a new one. This time, I will watch it go.",
       "next": "n13d"
     },
     "n13d": {
@@ -521,7 +558,7 @@
       "type": "ending",
       "endingId": "fourth-count",
       "title": "湯瑪重算一次，又開始寫信",
-      "entry": "湯瑪天天描牆上的字，自己卻忘了是為什麼。我們把信還給他，讓他拿木炭再算一次。每天三袋，吃十天，再來每天五袋。第四遍還是七十六！他沒有算錯，只是一直沒有人回他的信。那天晚上，他的小窗亮到很晚，他又在寫信了。",
+      "entry": "湯瑪天天描牆上的字，自己卻忘了是為什麼。我們把信還給他，讓他拿木炭再算一次。每天三袋，吃十天，再來每天五袋。第四遍還是七十六！他沒有算錯。只是信一直塞在牆縫裡，他以為自己忘了寄。那天晚上，他的小窗亮到很晚，他要重寫一封。",
       "rewards": [
         {
           "kind": "coins",
