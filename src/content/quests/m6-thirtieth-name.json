@@ -1,0 +1,892 @@
+{
+  "questId": "m6-thirtieth-name",
+  "title": "寫到第三十個名字",
+  "curriculum": [
+    "數 N-6-6",
+    "社 Aa-III-1",
+    "綜 Cc-III-4"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "tide-tower",
+  "giver": "瑪芮",
+  "note": "瑪芮把筆和紙推給你，請你寫一份公平的名單給她看。你打算照各地的人數來分，誰也不能說你偏心。",
+  "needs": [
+    "done:ch-g6-eight-ships"
+  ],
+  "cast": {
+    "tilly": "蒂莉",
+    "maree": "瑪芮",
+    "dock-worker": "扛木頭的船工",
+    "far-bank-woman": "從河對岸來的太太"
+  },
+  "beats": [
+    {
+      "object": "pier-table",
+      "at": "a01",
+      "until": "b01",
+      "objective": "坐到碼頭的木桌前面，先想好一千兩百個位子要怎麼分"
+    },
+    {
+      "object": "pier-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "人數分好了。從三燈港的二十四個開始寫"
+    },
+    {
+      "object": "small-boat",
+      "at": "c01",
+      "until": "d01",
+      "objective": "蒂莉拿著那張紙，走到她的小船旁邊去了。去找她"
+    },
+    {
+      "object": "pier-table",
+      "at": "d01",
+      "objective": "天黑了。回到木桌前面，把停石村的八個寫完"
+    }
+  ],
+  "changes": [
+    {
+      "object": "pier-table",
+      "talk": [
+        "桌上收得很乾淨，只有一個地方刻著你的筆痕。你寫得太用力，紙破了，字印在木頭上，摸得出來。"
+      ]
+    },
+    {
+      "object": "dock-man",
+      "talk": [
+        "那天你算給我們聽，四比四十五，我回去跟我太太說，算得真清楚。我太太問我，那我們家呢？我說，分不到半個。",
+        "後來我們兩個就沒有再講話，坐著把豆子剝完了。"
+      ]
+    },
+    {
+      "object": "tilly",
+      "talk": [
+        "我去問完就回來了。……你那張紙還在嗎？不要丟掉。寫壞的也是寫過。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "六月九日，天一亮你就坐在碼頭的木桌前面。四塊石頭壓著白紙，炭筆已經削好了。小龍把下巴放在桌子邊上，當你的第五塊石頭。",
+      "en": "On June 9th, you sat at the table by the sea. The dragon put its chin on the paper to hold it down.",
+      "listen": "paper",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "tilly",
+      "expr": "smile",
+      "text": "我多削了六枝，你盡量寫！我昨天晚上睡不著，一直想，要是連名單都寫得出公平的，那瑪芮大人就可以睡覺了。",
+      "en": "I made six more pencils for you. If you can write a fair list, Lady Maree can sleep at last.",
+      "listen": "fair",
+      "next": "a02a"
+    },
+    "a02a": {
+      "type": "narration",
+      "text": "規矩你昨天晚上就在想了。先想到抽籤，可是抽到的全是小孩子，船就沒有人划。又想到先來的先坐，可是河對岸的人走五天才到得了，輪到他們，位子早就沒有了。",
+      "en": "You had thought about it all night. You could draw names from a hat, but then maybe no one could row. First come, first served? Then the people from far away would get nothing.",
+      "listen": "hat",
+      "next": "a02b"
+    },
+    "a02b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "也可以照身高啊。矮的先坐，高的站在水裡，頭還會露出來。",
+      "en": "Or by height! Short people get seats. Tall people can stand in the water.",
+      "listen": "height",
+      "next": "a02c"
+    },
+    "a02c": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "海很深好不好！照年紀呢？小的先上。……不行，我大伯公會哭，他每次分餅都要第一塊。",
+      "en": "The sea is deep! What about age? Small children first? No, my great-uncle will cry. He always wants the first piece of cake.",
+      "listen": "age",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你們笑了好久。最後的辦法是你想到的，寫在第一張紙的最上面，寫得很大：「照人數分。人多的地方多，人少的地方少。」",
+      "en": "You wrote your rule at the top: \"Big towns get more seats. Small towns get fewer.\"",
+      "listen": "rule",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我呢？我算一個人，還是算一條龍？",
+      "en": "What about me? Am I one person or one dragon?",
+      "listen": "dragon",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "你不佔位子。你睡走道，大家的腳都放在你肚子上取暖。……好，然後呢？每個地方有幾個人，你怎麼知道？",
+      "en": "You sleep on the floor and keep our feet warm, so you don't need a seat. But how do you know how many people live in each place?",
+      "listen": "feet",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "這個你有。去年秋天到冬天，你跟著葛蘭的糧車跑了十一個鎮，每一個鎮牆上寫的人數，你都抄在手札裡。你把那幾頁攤開來，挑出沿海的幾行，抄成一張乾淨的表。",
+      "en": "You had the numbers. Last winter, you copied them from the walls of eleven towns. Now you made a clean table.",
+      "listen": "numbers",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "一千兩百個位子，照人數分",
+      "text": "全國　一萬三千五百人　　位子　一千兩百個\n一千兩百比一萬三千五百，兩邊同時除以三百，得到四比四十五。\n所以，每四十五個人，分到四個位子。\n\n三燈港　二百七十人　　二十四個\n停石村　九十人　　　　八個\n沙洲　　四十五人　　　四個\n河對岸　九百人　　　　八十個\n長明城　二千七百人　　二百四十個\n（其他的地方照這樣算。）\n\n【算完以後，每個人都問了一句】\n小龍：算出來有半個人的時候怎麼辦？\n蒂莉：去掉，還是多給一個？\n我：四捨五入。大家都用一樣的辦法，就公平。\n船工大叔：這樣好。誰也沒有話說。\n\n【今天早上加寫的】\n這張表沒有寫任何一個人的名字，所以我沒有偏心。",
+      "glossary": [
+        {
+          "word": "四捨五入",
+          "meaning": "滿五就多算一個，不滿五就去掉"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-thirtieth-name-p01-1",
+          "level": "retrieve",
+          "prompt": "照這張表，每四十五個人可以分到幾個位子？",
+          "choices": [
+            "三個",
+            "四個",
+            "八個",
+            "十二個"
+          ],
+          "answer": 1,
+          "explanation": "一千兩百比一萬三千五百，化簡以後是四比四十五，也就是四十五個人分四個位子。"
+        },
+        {
+          "id": "m6-thirtieth-name-p01-2",
+          "level": "infer",
+          "prompt": "有一個山村住了一百八十個人。用同樣的辦法，它分得到幾個位子？",
+          "choices": [
+            "八個",
+            "十二個",
+            "十六個",
+            "二十四個"
+          ],
+          "answer": 2,
+          "explanation": "一百八十是四十五的四倍，位子也是四的四倍，就是十六個。"
+        },
+        {
+          "id": "m6-thirtieth-name-p01-3",
+          "level": "evaluate",
+          "prompt": "他說：「沒有寫任何一個人的名字，所以我沒有偏心。」這張表真正做完的是哪一件事？",
+          "choices": [
+            "決定每個地方有幾個位子",
+            "決定每個位子要坐哪一個人",
+            "決定哪一個人可以先上大船",
+            "決定誰要留在岸上照顧老人"
+          ],
+          "answer": 0,
+          "explanation": "表上只有地方和數目。二十四個位子要給三燈港的哪二十四個人，還沒有決定，最難的事還在後面。"
+        }
+      ],
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "expr": "smile",
+      "text": "四比四十五，我聽得懂。長明城大，就多幾個，沙洲小，就少幾個，沒有人占便宜。小朋友，你比我們工頭會算。",
+      "en": "Four for every forty-five. I understand that. Big towns, more seats. You count better than my boss.",
+      "listen": "count",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "幾個船工放下木頭，圍過來看。有人叫你把他老家也算出來，你算了，連驗算都寫給他看。大家一直點頭。你把背挺直了一點，心想，等一下拿上樓去，瑪芮不知道會說什麼。",
+      "en": "The workers came to look. You did the sum for each of their towns. Everyone nodded. You sat up very straight.",
+      "listen": "nodded",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "far-bank-woman",
+      "text": "那個……我們河對岸，有八十個？這麼多啊。那我家四個人，可以分到幾個？",
+      "en": "So the far bank has eighty seats? That is a lot. There are four people in my family. How many do we get?",
+      "listen": "family",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "昨天那位太太站在最後面。你很高興有人問，馬上算給她看：四十五個人分四個，那麼四個人……你的筆停了一下。四除以四十五，再乘以四。答案連半個也不到。",
+      "en": "It was the woman from last night. You began to do the sum for four people. Then your pencil stopped. It was not even half a seat.",
+      "listen": "half",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "choice",
+      "prompt": "她踮起腳，等你把答案寫出來。你說……",
+      "options": [
+        {
+          "text": "我把算式唸給妳聽。答案是半個不到。",
+          "next": "a12a"
+        },
+        {
+          "text": "要看是誰家先寫。後面我還沒有想好。",
+          "next": "a12b"
+        }
+      ]
+    },
+    "a12a": {
+      "type": "narration",
+      "text": "「半個不到。」她跟著念了一次，看看自己的手，好像要從上面找出那一半在哪裡。然後她說：「那還是有的嘛。比沒有好。」她謝謝你，抱著布包走到旁邊去坐著。",
+      "en": "\"Less than half,\" she said. She looked at her hands. \"Well, it is better than nothing.\" She thanked you.",
+      "listen": "nothing",
+      "next": "a13"
+    },
+    "a12b": {
+      "type": "narration",
+      "text": "「喔，還沒有想好。」她點點頭，一點也沒有怪你。「不急，不急。你慢慢想，我可以等。」她抱著布包走到旁邊去坐著，坐在你抬頭就看得到的地方。",
+      "en": "\"You don't know yet,\" she said kindly. \"Take your time. I can wait.\" She sat where you could see her.",
+      "listen": "wait",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "半個人要怎麼坐船？",
+      "en": "How can half a person sit on a ship?",
+      "listen": "person",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "「那只是算式。」你說。你把那張表用石頭壓好，翻到第二張紙。這一張紙上要寫名字了。",
+      "en": "\"It is only a sum,\" you said. You took a new sheet of paper. This one was for names.",
+      "listen": "names",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第二張紙最上面寫著「三燈港，二十四個」，底下畫了二十四條橫線，間隔一樣寬，是你用尺比著畫的。蒂莉站在你後面，把整個港口從碼頭這一頭，一家一家念給你聽。",
+      "en": "You wrote \"Three Lamps Harbour, 24\" and drew twenty-four lines. Tilly told you the name of every family.",
+      "listen": "twenty-four",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "剛開始寫得很快。歐文會造船，第一個。漁夫丹尼會看浪，第二個。寫到第三個，你停了下來，因為蒂莉說的兩個人都很要緊，橫線只有一條。",
+      "en": "At first it was easy. Then Tilly said two names, and both were important. You had only one line.",
+      "listen": "easy",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "choice",
+      "prompt": "第三條線。安諾是蒂莉的哥哥，會修船，還會補帆。芙蘿阿姨會接生，全港口的孩子都是她接的。寫誰？",
+      "options": [
+        {
+          "text": "安諾。船在海上壞了，要有人會修。",
+          "next": "b04a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-anno"
+            }
+          ]
+        },
+        {
+          "text": "芙蘿阿姨。船上會有人要生孩子。",
+          "next": "b04b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-flo"
+            }
+          ]
+        }
+      ]
+    },
+    "b04a": {
+      "type": "narration",
+      "text": "你寫下安諾，旁邊寫「會修船」。芙蘿阿姨已經念出來了，你就在底下寫了她的名字，再畫一條線。蒂莉說：「她去年還幫我剪辮子。」她只說了這一句。",
+      "en": "You wrote Anno's name. You wrote Flo too, and then crossed her out. \"She cut my hair last year,\" said Tilly.",
+      "listen": "crossed",
+      "next": "b05"
+    },
+    "b04b": {
+      "type": "narration",
+      "text": "你寫下芙蘿阿姨，旁邊寫「會接生」。安諾的名字已經念出來了，你就在底下寫了，再畫一條線。蒂莉說：「我哥會說沒關係。」她撥了撥自己的辮子。",
+      "en": "You wrote Flo's name. You wrote Anno too, and then crossed him out. \"My brother will say it's fine,\" said Tilly.",
+      "listen": "brother",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你想起瑪芮的字，每一筆都那麼直。你現在知道那是怎麼畫的了，線要畫得直，就不能慢，也不能看底下的字。你往下寫，寫了會打繩結的，寫了會看星星的。",
+      "en": "Now you knew how Maree made her lines so straight. You must be quick, and you must not look at the name.",
+      "listen": "quick",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "choice",
+      "prompt": "第九條線。漁夫太太剛生了孩子，還要抱在手上。賣鹽的老奶奶七十八歲，全港口只有她知道哪一塊礁石底下有淡水。寫誰？",
+      "options": [
+        {
+          "text": "抱著嬰兒的漁夫太太。",
+          "next": "b07a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-baby"
+            }
+          ]
+        },
+        {
+          "text": "知道哪裡有淡水的老奶奶。",
+          "next": "b07b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-salt"
+            }
+          ]
+        }
+      ]
+    },
+    "b07a": {
+      "type": "narration",
+      "text": "你寫下漁夫太太，寫了「有嬰兒」。那麼嬰兒算不算一個？你想了一下，又用掉一條線。賣鹽的老奶奶去年送過小龍一塊鹽巴，小龍記得，牠把頭從桌邊縮回去了。",
+      "en": "You wrote the young mother. Then you needed one more line for the baby. The dragon moved its head away from the table.",
+      "listen": "baby",
+      "next": "b08"
+    },
+    "b07b": {
+      "type": "narration",
+      "text": "你寫下賣鹽的老奶奶，寫了「知道哪裡有淡水」。漁夫太太的名字劃掉以後，你又看見旁邊還有一個小小的「和嬰兒」。你把那三個字也劃掉，花了比較久。",
+      "en": "You wrote the old salt seller. Then you crossed out the young mother. Next to her it said \"and baby.\" You crossed that out too.",
+      "listen": "salt",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "你每畫一條線，我的肚子就怪怪的。我們可以先吃午餐嗎？",
+      "en": "Every time you draw a line, my stomach feels funny. Can we eat lunch first?",
+      "listen": "stomach",
+      "next": "b08a"
+    },
+    "b08a": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "……還有兩個是我同學。雙胞胎。你寫一個的話，另外那個會以為自己做錯了什麼事。",
+      "en": "The next two are my friends. They are twins. If you write only one, the other one will think he did something wrong.",
+      "listen": "twins",
+      "next": "b08b"
+    },
+    "b08b": {
+      "type": "narration",
+      "text": "你說那就兩個都寫，寫完發現後面要少一個別人。你把線數了一遍，又數了一遍，線沒有變多。蒂莉沒有再說話。從那時候起，她只念名字，不說那個人是誰了。",
+      "en": "You wrote both twins. That meant one less for someone else. After that, Tilly only read the names. She stopped telling you about the people.",
+      "listen": "both",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "沒有人想吃。太陽移到頭頂，紙上白得刺眼。你決定用更快的辦法：會游泳的先不寫，他們自己有辦法。這樣一下子就劃掉了五個，其中一個是漢克叔叔。蒂莉的爸爸。",
+      "en": "No one wanted to eat. \"People who can swim don't need a seat,\" you decided. You crossed out five names. One was Tilly's father.",
+      "listen": "swim",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "……我爸爸游得很好，沒關係。他本來就會說要留下來敲鐘。",
+      "en": "My father swims very well. It's all right. He will want to stay and ring the bell anyway.",
+      "listen": "stay",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "choice",
+      "prompt": "第十六條線。補帆布的老喬家有兩個孩子，尼克九歲，會自己划船。米莉三歲，沒有人抱就會哭。只剩一條線可以給他們家。寫誰？",
+      "options": [
+        {
+          "text": "九歲的尼克。他會自己拉繩子。",
+          "next": "b12a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-nick"
+            }
+          ]
+        },
+        {
+          "text": "三歲的米莉。她還太小，不能不管她。",
+          "next": "b12b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-milly"
+            }
+          ]
+        }
+      ]
+    },
+    "b12a": {
+      "type": "narration",
+      "text": "你寫下尼克，寫了「會自己拉繩子」。寫完你覺得這句話好熟。是瑪芮的名單上寫的，一個字也沒有改。你昨天看到那一行的時候，覺得她好嚴格。",
+      "en": "You wrote \"Nick, he can pull a rope himself.\" The words felt strange. They were Maree's words.",
+      "listen": "words",
+      "next": "b13"
+    },
+    "b12b": {
+      "type": "narration",
+      "text": "你寫下米莉，寫了「還太小」。小龍問：「那誰抱她？」你在旁邊補上「要有人抱」，又發現沒有人的名字後面寫著「會抱別人家的孩子」。",
+      "en": "You wrote \"Milly, too small.\" \"Then who will hold her?\" asked the dragon. You had no answer.",
+      "listen": "hold",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "下午兩點，只剩兩條線。最後一條，你早就留給會打燈語的人了，所以第二十三條只能寫一個。瑪莎會煮湯，會照顧人。碼頭最外面那一間的老婆婆跟你說過，她坐著睡就可以了。",
+      "en": "Only two lines were left, and you were saving the last one for someone who could read the lights. So it was Martha, or the old net-maker, who said she could sleep sitting up.",
+      "listen": "sitting",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "choice",
+      "prompt": "第二十三條線。寫誰？",
+      "options": [
+        {
+          "text": "補網的老婆婆。希爾薇答應過她。",
+          "next": "b15a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-net"
+            }
+          ]
+        },
+        {
+          "text": "瑪莎。船上要有會照顧人的人。",
+          "next": "b15b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-martha"
+            }
+          ]
+        }
+      ]
+    },
+    "b15a": {
+      "type": "narration",
+      "text": "你寫下老婆婆，心裡鬆了一口氣，至少這一個沒有錯。瑪莎的旁邊，你寫「船上已經有會煮飯的人」，再畫一條線。你畫的時候，聽見後面削炭筆的聲音停了一下。",
+      "en": "You wrote the old net-maker, and you felt better. Then you drew a line through Martha. Behind you, Tilly's knife stopped for a moment.",
+      "listen": "knife",
+      "next": "b16"
+    },
+    "b15b": {
+      "type": "narration",
+      "text": "你寫下瑪莎，想到老婆婆拍你的手。你把筆換到另一隻手，又換回來，最後還是把瑪莎劃掉，改成老婆婆。答應過的事，不可以不算。後面削炭筆的聲音，停了一下。",
+      "en": "You wrote Martha. Then you remembered the promise to the old woman. You crossed Martha out. Behind you, Tilly's knife stopped.",
+      "listen": "promise",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "最後一條線，你早就想好了。蒂莉會打燈語，會划船，十三歲，認得每一家人。每一個理由都對，誰來看都會同意。你寫下她的名字，把筆放下，手指黑得像煤炭。二十四個，寫完了。",
+      "en": "The last line was easy. Tilly can read the lights, and she can row. You wrote her name. Twenty-four. Finished.",
+      "listen": "Finished",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "你把今天用過的理由，照先後想一遍。哪一個先，哪一個後？",
+      "hint": "照剛才寫名單時，事情發生的先後",
+      "items": [
+        "照人數分，三燈港可以寫二十四個",
+        "會造船的歐文，寫在第一條線",
+        "兩個人都重要，一條線只能寫一個",
+        "會游泳的先不寫，劃掉漢克叔叔",
+        "蒂莉會打燈語，寫在最後一條線"
+      ],
+      "explanation": "一開始用的是人數，後來用的是「會做什麼」，再後來是「會游泳就不用寫」。規矩換了三次，每一次換的時候，都很快，也都有道理。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你抬起頭，想叫蒂莉來看。小凳子上只有一堆木屑，六枝炭筆排得好好的。第二張紙不見了。她站在自己的小船旁邊，背對著你，紙拿得很低，低到風一直把它吹起來。",
+      "en": "Tilly was not on her chair. The list was not on the table. She stood by her boat with the paper in her hand.",
+      "listen": "chair",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "蒂莉說，你把我擦掉啊",
+      "text": "你走過去的時候，還想著她會說寫得真好。\n\n你連要怎麼回答都想好了，你要說，都是妳名字念得好，我們兩個一起寫的。等一下可以一起拿上樓去。\n\n蒂莉沒有轉身。她用手指按著紙的最下面那一行，按得紙都凹下去了。\n\n「你把我寫上去了。」她說。\n\n「對啊，妳會燈語，又會划船，妳是最應該寫的……」\n\n「把我媽媽留在岸上？」\n\n你愣住了。你的眼睛往上找，找到瑪莎的名字，上面有一條線。是你畫的，畫得很直。那個時候你在想老婆婆，在想希爾薇答應過的話，在想橫線只剩兩條。你沒有想到，那兩個名字是同一張餐桌上的人。前天晚上，那個人才在你旁邊多擺了一副碗筷，什麼也沒有問。\n\n「那是照人數分的，」你說，「三燈港只有二十四個。」\n\n「我知道是二十四個，我站在旁邊看你畫的線。」蒂莉轉過來，她的眼睛是紅的，可是聲音很硬，「我爸爸會游泳，所以不用寫。我媽媽會煮湯，可是船上已經有廚子。每一個你都有理由。你有沒有想過，船開的時候，我站在上面，他們三個站在碼頭上，我要跟他們說什麼？說我會打燈語？」\n\n「那總要有人被劃掉啊！」你也大聲起來了，「不然妳說，要寫誰？妳站在旁邊看了一整天，妳也沒有說不行！」\n\n「我在等你自己看見！」\n\n碼頭上搬木頭的人都停下來了。小龍站在你們中間，看看這一個，又看看那一個，把翅膀張開一點點，又收回去。牠從前吵架的時候都有希爾薇，她會先叫大家坐下，問有沒有人餓了。\n\n蒂莉把紙塞還給你。\n\n「那你把我擦掉。」她說，「把我擦掉，寫我媽媽。」\n\n「不行。」\n\n「為什麼不行？」\n\n「因為妳會燈語！」你說，「船在霧裡，要有人看得懂燈，不然整條船的人都會有危險。妳不能因為是妳媽媽，就……」\n\n你沒有把話說完。蒂莉看著你，好像你臉上忽然長出了什麼東西。她往後退了一步，腳跟碰到了船邊。\n\n「你跟裡面那個人，」她指著塔頂，「一模一樣。你知不知道你剛才說話的聲音，跟她一模一樣？」\n\n「我跟她不一樣！我是照……」\n\n「希爾薇就不會這樣寫。」\n\n這句話你沒有準備。你的臉一下子熱了，又一下子冷了，嘴巴比你先動：「希爾薇連自己的位子都會讓掉！就是她這樣，才會沒有人敢寫她！她現在在哪裡？她也走了！」\n\n說完，碼頭上只剩下海浪的聲音。小龍把頭低到地上，用兩隻前爪蓋住耳朵。\n\n蒂莉沒有再罵你。她彎下腰，解開繩子，把船推下水，跳上去，坐好，拿起槳。她做這些事的時候手很穩，跟平常一模一樣。只有把槳放進槳架的時候，第一次沒有對準，第二次才放進去。\n\n「妳要去哪裡？」你問，「天要黑了。」\n\n「去問別人。」她說，「我不要一個人坐在這裡想。」\n\n船離開了碼頭。她划得很快，辮子一長一短，在背上甩來甩去。你站在那裡，手上拿著那張紙，想喊一句什麼。對不起在喉嚨裡，妳等一下也在喉嚨裡，兩句卡在一起，哪一句也沒有出來。\n\n她划過白浪的時候，沒有回頭。後來你看見她把右手的槳放下，用袖子擦了一下臉，又拿起來，繼續划。",
+      "glossary": [
+        {
+          "word": "槳架",
+          "meaning": "船邊用來架住槳的地方"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "她沒有帶晚餐。……你剛才那樣說希爾薇，希爾薇又聽不到。那是說給誰聽的？",
+      "en": "Tilly didn't take her dinner. And Sylvie can't hear you. So who were you talking to?",
+      "listen": "dinner",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你也不知道。你把那張紙拿起來，對著光看。二十四個名字，乾乾淨淨，每一行都有一個很好的理由。這是你寫過最整齊的東西，你現在卻很想把它丟到海裡。",
+      "en": "You did not know. The list was the neatest thing you had ever written. You wanted to throw it into the sea.",
+      "listen": "throw",
+      "next": "c03a"
+    },
+    "c03a": {
+      "type": "choice",
+      "prompt": "小龍等著你，海上的船影已經很小了。你想……",
+      "options": [
+        {
+          "text": "把蒂莉劃掉，寫上瑪莎。這樣她就會回來了吧。",
+          "next": "c03b"
+        },
+        {
+          "text": "把整張紙重抄一遍，看看哪裡還可以多擠一個。",
+          "next": "c03c"
+        }
+      ]
+    },
+    "c03b": {
+      "type": "narration",
+      "text": "你把筆按在蒂莉的名字上，按了很久，紙上只多了一個黑點。要是劃掉她，船在霧裡，誰來看燈？她媽媽站在船上，又會怎麼看你？你把筆拿開。不管換成誰，都有一個人站在岸上。",
+      "en": "You put your pencil on Tilly's name, but you could not draw the line. If you change the name, someone else must stay on the shore.",
+      "listen": "change",
+      "next": "c04"
+    },
+    "c03c": {
+      "type": "narration",
+      "text": "你把二十四行從頭抄了一遍，字寫得更小，行距縮得更窄。紙上空出一大塊地方，再寫十個人也寫得下。可是船上的位子還是二十四個。你對著那塊空白看了很久。",
+      "en": "You copied the list again in smaller letters. Now there was room for ten more names on the paper. But there were still only twenty-four seats.",
+      "listen": "smaller",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "小朋友，我有四個孩子。你剛才算給我聽的時候，我一直說好。……你要是寫到我們家，不要告訴我哪一個有，哪一個沒有。",
+      "en": "I have four children. If you write my family, please don't tell me who is on the list and who is not.",
+      "listen": "children",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "他說完就回去扛木頭了。坐在旁邊的那位太太也不見了，她坐過的地方，留著一個小布包壓出來的印子。",
+      "en": "He went back to work. The woman from the far bank was gone too.",
+      "listen": "gone",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "等船的三天",
+      "text": "第一天，你坐在碼頭上，把要說的話練習了一遍。\n\n你決定先說對不起，再說你的理由。練到中午，你發現理由比對不起長太多，就把理由刪掉一半。練到傍晚，只剩下對不起。可是海上來來去去的船，沒有一條是她的。拉斯送來兩碗豆子湯，看見旁邊那張空凳子，什麼也沒有問，把第三碗端回去了。\n\n小龍問你：「這次是不是也要一直加水？」\n\n你知道牠說的是那鍋湯。三月的時候，希爾薇走了以後，你一直替那鍋湯加水，等到第三天，還是煮乾了。你說，這次沒有湯。小龍想了想，說那還好，至少不會焦掉。\n\n第二天下雨。你躲進船塢裡，沿著八條大船慢慢走。歐文趴在第三條船底下補一條縫，請你替他拿燈。你一面拿燈，一面看著船邊的木板，心裡算著這裡坐得下幾個人，那裡坐得下幾個人。後來你忽然發現，你看見每一個走過去的船工，都在想他會不會游泳，今年幾歲，家裡有幾個人。扛木頭的大叔對你笑，你想的是：四個孩子，力氣大，寫得上去，孩子寫不上去。\n\n你把燈拿歪了，歐文問你怎麼了，你說手痠。\n\n下午，那個每天數海鷗的小女孩跑來找你。她把手張開，裡面是一根灰色的羽毛。「這是只有一隻腳的那一隻掉的。」她說，「送給你。你會把我寫上去嗎？」\n\n她才八歲，缺一顆門牙。你問她，是誰叫妳來的？她說沒有人叫她來。她聽見大人在說，碼頭上有一個人在寫名字，被他寫到的人，可以坐大船。大人說完以後，都把頭髮梳得很整齊。\n\n「我也有梳。」她轉過頭給你看，後面有一撮翹起來，「我還會數到兩百。你要不要聽？」\n\n她真的開始數了，數得又快又清楚，中間沒有換氣，眼睛一直看著你的手，看你有沒有拿筆。數到四十幾，你叫她停。你說妳很厲害，妳不用數給我聽。\n\n你沒有收她的羽毛。你說妳留著，那一隻以後說不定還要。她跑開以後，你走到木桌旁邊，把那六枝炭筆拿起來，想收進口袋，不要再讓別人看見。可是已經來不及了。從昨天起，碼頭上每一個經過你旁邊的人，都會先對你笑一下。他們從前不是這樣笑的。那位從河對岸來的太太，也是這樣笑的。\n\n你想起瑪芮每年春天划小船去看人，看完了不進門，也不說她是誰。你第一次讀到那一行的時候，覺得她好奇怪。\n\n那天晚上，你把手札翻到前面，翻到去年七月。那幾頁寫的是晒魚乾、撿鱗片、海莉船長和芬恩同時把頭歪向左邊。你在每一頁上都看見蒂莉。她把碗疊得太高，她跟海鳥搶一條魚，她教你怎麼看風。你從前寫到她的時候，從來沒有寫過她會什麼。\n\n第三天，天晴了。你坐回木桌前面，不是因為想寫。你只是想，寫到一半的東西放在那裡，每個人經過都會看它一眼。你想趕快把它寫完，然後就可以不要再看了。\n\n天黑以前，你又往海上看了一次。還是沒有船。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "桌上點了一盞燈，你換了一張新的紙，想把停石村的八個寫完。你告訴自己，寫完就好了，寫完再去想別的事。",
+      "en": "At night, you lit a lamp and began the next village. \"Finish this first,\" you told yourself. \"Think about other things later.\"",
+      "listen": "lamp",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "停石村我會背。海菈，比爾，里歐，朵兒，老狗……老狗要不要寫？",
+      "en": "I know all their names. Hella, Bill, Leo, Dorrie, and the old dog. Do we write the dog?",
+      "listen": "dog",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "第二十五個是海菈，會數人頭。然後是會打繩結的阿公，會看潮水的一對夫妻。你寫得很慢，每寫一個，就會看見那個人在做什麼：補船，晒海帶，把鹹蛋切成一樣大的六塊。",
+      "en": "You wrote slowly now. With each name, you could see that person working, or cutting an egg into six pieces.",
+      "listen": "egg",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "第二十九個是朵兒，九歲，看燈很準。你寫得很快。然後是第三十條線。停石村只剩三條線了，後面還有五十幾個人，可是這一條線前面，一定得先決定兩個人。",
+      "en": "Number twenty-nine was Dorrie. That was quick. Then you came to line thirty, and there were two people.",
+      "listen": "thirty",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "choice",
+      "prompt": "第三十條線。里歐是朵兒的爸爸，朵兒每天要聽他說完晚安才睡得著。比爾是海菈的孫子，海菈只有他一個孫子。寫誰？",
+      "options": [
+        {
+          "text": "里歐。朵兒不能沒有爸爸。",
+          "next": "d06a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-leo"
+            }
+          ]
+        },
+        {
+          "text": "比爾。海菈不能沒有孫子。",
+          "next": "d06b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-bill"
+            }
+          ]
+        }
+      ]
+    },
+    "d06a": {
+      "type": "narration",
+      "text": "你寫下里歐。然後你看見比爾坐在沙灘上，把兩根大拇指綁在一起，說他三歲就會解了。你把里歐劃掉，寫比爾。寫完你又聽見朵兒在燈臺上喊爸爸。你把比爾劃掉。",
+      "en": "You wrote Leo. Then you saw Bill's face, and you crossed Leo out. You wrote Bill. Then you heard Dorrie call her father.",
+      "listen": "heard",
+      "next": "d07"
+    },
+    "d06b": {
+      "type": "narration",
+      "text": "你寫下比爾。然後你看見里歐扶著鏡子，問朵兒有沒有歪，朵兒站得遠遠的，喊：「左邊一點！」你把比爾劃掉，寫里歐。寫完，你又看見海菈一個人在煮兩人份的湯。",
+      "en": "You wrote Bill. Then you saw Leo and Dorrie with their lamp, and you crossed Bill out. You wrote Leo. Then you saw Hella, all alone.",
+      "listen": "alone",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "你寫了，劃掉。寫了，劃掉。後來你已經分不出哪一個名字在上面。炭筆斷了一次，你換一枝，換到第四枝的時候，嗤的一聲，筆尖穿過紙，刻到木頭裡去了。",
+      "en": "You wrote and crossed out, again and again. Then your pencil went through the paper and into the wood.",
+      "listen": "through",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "你寫的名單，前三十行",
+      "text": "（紙的中間破了一個洞。）\n\n【三燈港】\n一　歐文。會造船。七十四歲，老一點沒關係。\n二　漁夫丹尼。會看浪。\n三　（安諾和芙蘿阿姨，留下一個，劃掉一個。）\n四到八　會打繩結的，會看星星的，會補網的，會記帳的，力氣大的。\n（劃掉）老水手班。會看天。可是七十二歲，太老了。\n九、十　（漁夫太太、賣鹽的老奶奶，留下一個，劃掉一個。）\n（劃掉）漢克、阿泰、老喬、沙利、瓊恩。會游泳，先不寫。\n十一到十五　這裡寫的五個都會游泳。船上要有人能下水救人。\n十六　（尼克和米莉，留下一個，劃掉一個。）\n十七到二十二　小孩六人。九歲以上。\n（劃掉）瑪莎。會煮湯。船上已經有會煮飯的人。\n二十三　補網的老婆婆。答應過她。\n二十四　蒂莉。會燈語。\n\n【停石村】\n二十五　海菈。會數人頭。\n二十六到二十八　會打繩結的阿公，會看潮水的夫妻兩人。\n二十九　朵兒。看燈很準。\n三十　（破掉了，看不出來。）",
+      "questions": [
+        {
+          "id": "m6-thirtieth-name-p02-1",
+          "level": "retrieve",
+          "prompt": "瑪莎的名字被劃掉，旁邊寫的理由是什麼？",
+          "choices": [
+            "她年紀太大，走不快了",
+            "她會游泳，可以晚一點走",
+            "船上已經有會煮飯的人",
+            "她自己說過要留在岸上"
+          ],
+          "answer": 2,
+          "explanation": "名單上寫著：「瑪莎。會煮湯。船上已經有會煮飯的人。」"
+        },
+        {
+          "id": "m6-thirtieth-name-p02-2",
+          "level": "infer",
+          "prompt": "哪兩個人的年紀差不多，卻一個寫上去，一個因為年紀被劃掉？",
+          "choices": [
+            "漁夫丹尼和漢克",
+            "歐文和老水手班",
+            "海菈和瑪莎",
+            "阿泰和沙利"
+          ],
+          "answer": 1,
+          "explanation": "歐文七十四歲，寫著「老一點沒關係」；班七十二歲，卻寫「太老了」。同一個理由，用在兩個人身上，結果不一樣。"
+        },
+        {
+          "id": "m6-thirtieth-name-p02-3",
+          "level": "interpret",
+          "prompt": "「會游泳」這個理由，前後用了兩次。這兩次有什麼不同？",
+          "choices": [
+            "第一次是寫給大人的，第二次是寫給小孩的",
+            "第一次算錯了人數，第二次才把人數算對",
+            "第一次用來多寫幾個，第二次用來少寫幾個",
+            "第一次用來劃掉人，第二次用來把人留下"
+          ],
+          "answer": 3,
+          "explanation": "漢克他們五個「會游泳，先不寫」，後面五個卻因為會游泳，「能下水救人」才寫上去。"
+        },
+        {
+          "id": "m6-thirtieth-name-p02-4",
+          "level": "evaluate",
+          "prompt": "有人看完這張名單說：「寫的人一定是故意偏心。」哪一種看法比較站得住腳？",
+          "choices": [
+            "對，因為他寫了自己的好朋友",
+            "對，因為他沒有把理由寫出來",
+            "不對，他每次都有理由，只是一直在換",
+            "不對，因為名單上每個人的理由都一樣"
+          ],
+          "answer": 2,
+          "explanation": "每一行旁邊都有理由，單獨看都說得通。放在一起，才看得出「年紀」和「會游泳」前後說法不一樣。寫的人自己大概也沒有發現。"
+        }
+      ],
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "你把破掉的紙攤平，從第一行看到最後一行。看到漢克，再看到下面那五個會游泳的，你停住了。那五個是同一天下午寫的，隔不到半個鐘頭。你當時一點也沒有覺得奇怪。",
+      "en": "You read your list again. In one place, \"can swim\" meant no seat. In another place, it meant a seat. You had not seen it at all.",
+      "listen": "swim",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "有人把一杯熱茶放在你手邊。你不知道她什麼時候下樓來的。瑪芮站在你旁邊，斗篷上沾著夜裡的水氣，低著頭，看你的三十行字。她看得很仔細，連劃掉的也看。",
+      "en": "Someone put a cup of hot tea by your hand. Maree was standing next to you. She read every line, even the crossed-out ones.",
+      "listen": "tea",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "你等她說話。她可以說，你看，我早就告訴你了。你連要怎麼忍住都想好了。可是她只伸出一根手指，輕輕放在紙破掉的地方，放在第三十行上面。",
+      "en": "You waited for her to say, \"I told you so.\" She did not. She put one finger on the hole in the paper.",
+      "listen": "finger",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "maree",
+      "expr": "gentle",
+      "text": "“Thirty.” 三十個。我第一次寫，也是停在這裡。那兩個人，是一對姊妹。",
+      "en": "Thirty. The first time, I stopped here too. My two people were sisters.",
+      "listen": "sisters",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "「後來妳寫了誰？」你問。",
+      "en": "\"Which one did you write?\" you asked.",
+      "listen": "Which",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "妹妹。後來我每年春天去看她，都從姊姊家門口走過去。姊姊會跟我招手。……今年也招了。",
+      "en": "The younger one. Every spring, I walk past the older sister's door. She waves at me. This year, too.",
+      "listen": "waves",
+      "next": "d13a"
+    },
+    "d13a": {
+      "type": "narration",
+      "text": "你指著紙上那兩行「會游泳」，問她是不是早就看出來了。瑪芮把燈移近一點，看了看上面那一行，又看了看下面那一行，好像在看一塊她從前踩過的石頭。",
+      "en": "You pointed at the two lines about swimming. \"Did you see this?\" you asked. Maree moved the lamp closer.",
+      "listen": "swimming",
+      "next": "d13b"
+    },
+    "d13b": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "我到第五年才看出來。第一本我寫，老人經驗多，要留。第三本我寫，老人走得慢，先不算。兩本都是我寫的，兩次我都覺得自己沒有變。",
+      "en": "I saw mine in the fifth year. In my first book, I kept the old people. In my third book, I didn't. Both times, I thought I was the same.",
+      "listen": "fifth",
+      "next": "d13c"
+    },
+    "d13c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那有沒有一種規矩，寫到最後都不會變？",
+      "en": "Is there a rule that never changes, all the way to the end?",
+      "listen": "rule",
+      "next": "d13d"
+    },
+    "d13d": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "有。船邊那一條線。……所以我只相信那一條。別的，都是我想出來的。",
+      "en": "Yes. The white line on the ship. That is the only one I trust. I made up all the others.",
+      "listen": "trust",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "她在蒂莉的小凳子上坐下來。那張凳子對她來說太矮了，她的膝蓋頂得高高的。海上很黑，船塢裡的錘子聲早就停了。過了一會兒，她才說下一句，像在回答你還沒有問的事。",
+      "en": "She sat down on Tilly's little chair. It was too small for her. The sea was dark and quiet.",
+      "listen": "dark",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "maree",
+      "expr": "sad",
+      "text": "“I wrote it for twelve years.” 我寫了十二年。",
+      "en": "I wrote it for twelve years.",
+      "listen": "twelve",
+      "next": "d15a"
+    },
+    "d15a": {
+      "type": "narration",
+      "text": "十二年前你才一歲。你學走路的時候，她在寫。你第一次寫自己的名字，把筆畫寫到格子外面，那一年她也在寫。你算這種題目一向很快，今天算出來，卻把茶杯轉了一圈又一圈，沒有喝。",
+      "en": "Twelve years ago, you were one year old. When you learned to walk, she was writing. When you learned to write your name, she was still writing.",
+      "listen": "learned",
+      "next": "d15b"
+    },
+    "d15b": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "第一年，我寫給船長們看，要他們知道，沒有自己人的名單是什麼樣子。我也想過，等我寫好了，他們就會說，原來可以這樣。……沒有寫好過。",
+      "en": "The first year, I wanted to show the captains a fair list. I thought, \"They will read it and understand.\" But I never finished a good one.",
+      "listen": "finished",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "你把兩隻手放到茶杯上。手指是黑的，杯子上馬上印了十個指印。你想說對不起，不知道該跟誰說。是跟她說，跟蒂莉說，還是跟那位分不到半個位子的太太說？",
+      "en": "You put your hands around the cup. Your fingers left black marks. You wanted to say sorry, but to whom?",
+      "listen": "marks",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "我可不可以不要排第一個？……我也不要排在別人的前面。我睡在碼頭就好。",
+      "en": "Can I not be first? I don't want to be in front of anyone. I can sleep here on the pier.",
+      "listen": "front",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "外面風大。茶端著，跟我上來。……那張紙也帶著，不要丟。破掉的那一張，最難寫。",
+      "en": "It is windy here. Bring your tea and come up with me. Keep that paper, too. The torn one is the hardest to write.",
+      "listen": "Keep",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "narration",
+      "text": "你把破掉的名單摺起來，放進手札裡。小龍替你叼著燈。走到塔門口，你回頭看了一眼海。東邊、西邊、南邊，都沒有划船的影子。",
+      "en": "You folded the torn list and put it in your notebook. You looked back at the sea. There was no small boat.",
+      "listen": "folded",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "torn-paper",
+      "title": "寫到第三十行，紙破了",
+      "entry": "我照人數分，四十五個人分四個位子，每一步都算對了。三燈港的二十四個人裡有蒂莉，她媽媽瑪莎不在。蒂莉問我怎麼可以這樣寫，我們大吵一架，她划著船走了。寫到第三十個名字，里歐和比爾只能寫一個，我寫到紙都破了。瑪芮端了一杯茶給我，她說，她寫了十二年。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

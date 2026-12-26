@@ -99,6 +99,14 @@ export const routes: Rule[] = [
     'ten-years-only':['sign','渡船旁照東橋的樣子立了牌子。十年之後，得再看一次水路。'],
     'ask-the-riverside':['stones','東橋來的工匠沿岸問了一圈。每問到一處暗礁，就添一顆石頭。'],
   }},
+  { id:'cat-seat', from:'m4-white-line', to:'tide-tower', object:'small-boat', endings:{
+    'next-boat':['rope','船頭多了一塊小墊子，上面黏著貓毛。蒂莉說，晚鐘號的船來過一趟，貓坐了一個位子，誰也沒有趕牠。'],
+    'cat-waits':['rope','船頭多了一塊小墊子。蒂莉聽說有一隻貓在岸上等過一趟，就先替牠留好位子。'],
+  }},
+  { id:'riverside', from:'ch-g5-river-moved', to:'road-tower', object:'rest-well', endings:{
+    'ten-years-only':['letters','井邊釘著一張去回頭礁的小圖，角落寫著：「最多用十年。」有人在下面記了今年的年份。'],
+    'ask-the-riverside':['letters','井邊釘著一張去回頭礁的小圖，角落寫著：「先問河邊的人。」紙邊被很多手摸得起毛。'],
+  }},
   { id:'ladles', from:'q5-three-ladles', to:'east-bridge', object:'dry-ferry', endings:{
     'fifteen-lines':['book','渡口也用了穀窖的分湯簿。數到第十五行，墨跡還亮著。'],
     'ask-first':['soup','從穀窖來的人放下湯杓。輪到誰，就先問他今天餓不餓。'],

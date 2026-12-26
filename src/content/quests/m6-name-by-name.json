@@ -583,7 +583,7 @@
     "e07": {
       "type": "line",
       "speaker": "dragon",
-      "text": "往東的路，都封起來了。哈根的信上說，要有羅德的鑰匙才進得去。……陸路不能走，那我們坐船？",
+      "text": "往東的路，都封起來了。哈根早上送來的信說，要有羅德的鑰匙才進得去。……陸路不能走，那我們坐船？",
       "en": "All the roads to the east are closed. Hagen says that we need the key from Lord Rhodes. If we can't walk, can we take a ship?",
       "listen": "ship",
       "next": "e08"
