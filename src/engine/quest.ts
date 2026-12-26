@@ -48,35 +48,63 @@ export function onOffer(quests: readonly Quest[], p: Progress): Quest[] {
   return quests.filter((q) => kept.has(q));
 }
 
-/** 這個地方接下來的一幕主線 */
-export const actOf = (quests: readonly Quest[], zone: string, p: Progress): Quest | undefined =>
-  quests.filter((q) => q.thread === 'main' && q.zone === zone && ['open', 'taken'].includes(stateOf(q, p))).sort((a, b) => a.act! - b.act!)[0];
+/**
+ * 補看：這一幕是後來才補寫的，存檔已經走過接在它後面的幕。照樣可以看，但不擋路，也不叫人回頭。
+ * 主線一條接一條，正常走的人不會遇到。
+ */
+export function passed(id: string, quests: readonly Quest[], zones: readonly Zone[], p: Pick<Progress, 'story'>, seen: Set<string> = new Set()): boolean {
+  if (seen.has(id)) return false;
+  seen.add(id);
+  const next = [...quests.filter((q) => q.thread === 'main' && (q.needs ?? []).some((f) => f.startsWith('done:') && f.split(':')[1] === id)).map((q) => q.questId), ...zones.filter((z) => z.after === id).map((z) => z.story)];
+  return next.some((n) => !!p.story[n] || passed(n, quests, zones, p, seen));
+}
+/** 這個地方接下來的一幕主線；補看的不算 */
+export const actOf = (quests: readonly Quest[], zone: string, p: Progress, zones: readonly Zone[] = []): Quest | undefined =>
+  quests.filter((q) => q.thread === 'main' && q.zone === zone && ['open', 'taken'].includes(stateOf(q, p)) && !passed(q.questId, quests, zones, p)).sort((a, b) => a.act! - b.act!)[0];
 
-/** 路口還封著：春天的地方要看過第一部的結尾頁，夏天的地方要看過第二部的。已經走進去過的存檔照常 */
-export const tooEarly = (z: Zone, p: Progress): boolean => !p.flags.includes(z.term === 'summer' ? 'part-two-read' : 'part-one-read');
-export const closedTo = (z: Zone, p: Progress): boolean => !!z.closed && !p.story[z.story] && (tooEarly(z, p) || (!!z.after && !p.story[z.after]?.ending));
+/** 故事分部：第一部是上學期與寒假，第二部是下學期，第三部是暑假。每一卷（年級）各記各的，旗標記住結尾頁看過了沒 */
+export const PARTS = [{ id: 'one', terms: ['first', 'winter'], mark: 'part-one-read' }, { id: 'two', terms: ['second'], mark: 'part-two-read' }, { id: 'three', terms: ['summer'], mark: 'part-three-read' }] as const;
+export type Part = (typeof PARTS)[number] & { /** 第幾卷 */ grade: number; flag: string };
+const partFlag = (i: number, grade: number) => `${PARTS[i]!.mark}-${grade}`;
+/** 五卷故事。從第一卷或第三卷開始讀，其他的要接著上一卷 */
+const VOLUMES = [3, 4, 5, 6, 7], STARTS = [3, 5];
+/** 走到第幾卷了。設定或升卷時記下，讓那一卷在長明城的戲只給那一卷的人看 */
+export const volumeFlag = (grade: number) => `volume-${grade}`;
+/** 這個程度讀的是哪一卷；那一卷還沒寫好，就讀前面最近的一卷 */
+export const volumeOf = (route: readonly Zone[], grade: number): number => (route.some((z) => !z.home && z.grade === grade) ? grade : grade >= 5 ? 5 : 3);
+/** 上一卷還沒讀完，這一卷整卷都不該先看到 */
+export const sealed = (z: Zone, p: Pick<Progress, 'flags'>): boolean => !z.home && !STARTS.includes(z.grade) && !VOLUMES.some((g) => g >= z.grade - 1 && p.flags.includes(partFlag(2, g)));
+/** 路口還封著：春天的地方要看過第一部的結尾頁，夏天的地方要看過第二部的。讀到更後面一卷的也算。已經走進去過的存檔照常 */
+export const tooEarly = (z: Zone, p: Progress): boolean => {
+  const i = PARTS.findIndex((x) => (x.terms as readonly string[]).includes(z.term));
+  return sealed(z, p) || (i > 0 && !VOLUMES.some((g) => g >= z.grade && p.flags.includes(partFlag(i - 1, g))));
+};
+export const closedTo = (z: Zone, p: Progress): boolean => !z.home && !p.story[z.story] && (tooEarly(z, p) || (!!z.after && !p.story[z.after]?.ending));
 /** 這個地方還有主線沒走完 */
-export const unfinished = (z: Zone, quests: readonly Quest[], p: Progress): boolean => !p.story[z.story]?.ending || !!actOf(quests, z.id, p);
+export const unfinished = (z: Zone, quests: readonly Quest[], p: Progress, zones: readonly Zone[] = []): boolean => (!p.story[z.story]?.ending && !passed(z.story, quests, zones, p)) || !!actOf(quests, z.id, p, zones);
 /** 正在跟著走的支線：接下後自動跟著，做完或改走主線就放開 */
 export const trackedOf = (quests: readonly Quest[], p: Progress & Pick<SaveData['progress'], 'tracked'>): Quest | undefined => quests.find((q) => q.questId === p.tracked && stateOf(q, p) === 'taken');
 /** 接下來的主線在哪裡；route 依建議順序排好。太難的、還封著的不算 */
 export const nextStop = (route: readonly Zone[], quests: readonly Quest[], p: Progress, grade: number): Zone | undefined => {
-  // 序章是後來才加的：已經上路的舊存檔不必回頭補
+  // 序章是後來才加的：已經上路的舊存檔不必回頭補，但後面幾卷在長明城的戲照走
   const home = route.find((z) => z.home), begun = Object.keys(p.story).some((id) => id !== home?.story);
-  return route.find((z) => z.grade <= grade && !closedTo(z, p) && !(z.home && begun) && unfinished(z, quests, p));
+  return route.find((z) => z.grade <= grade && !closedTo(z, p) && (z.home && begun ? !!actOf(quests, z.id, p, route) : unfinished(z, quests, p, route)));
 };
-/** 故事分部：第一部是上學期與寒假，第二部是下學期，第三部是暑假。旗標記住結尾頁看過了沒 */
-export const PARTS = [{ id: 'one', terms: ['first', 'winter'], flag: 'part-one-read' }, { id: 'two', terms: ['second'], flag: 'part-two-read' }, { id: 'three', terms: ['summer'], flag: 'part-three-read' }] as const;
-export type Part = (typeof PARTS)[number];
-/** 自己程度的主線走完了哪幾部。前一部沒走完，後一部不算；還封著的地方也不算 */
+/** 自己這一卷的主線走完了哪幾部。前一部沒走完，後一部不算；還封著的地方也不算。看過結尾頁的，之後補了新的幕也算走完 */
 export const partsDone = (route: readonly Zone[], quests: readonly Quest[], p: Progress, grade: number): Part[] => {
-  const out: Part[] = [];
-  for (const part of PARTS) {
-    const own = route.filter((z) => !z.home && z.grade === (grade >= 5 ? 5 : 3) && (part.terms as readonly string[]).includes(z.term));
-    if (!own.length || own.some((z) => closedTo(z, p) || unfinished(z, quests, p))) break;
-    out.push(part);
+  const out: Part[] = [], volume = volumeOf(route, grade);
+  for (const [i, part] of PARTS.entries()) {
+    const own = route.filter((z) => !z.home && z.grade === volume && (part.terms as readonly string[]).includes(z.term)), flag = partFlag(i, volume);
+    if (!p.flags.includes(flag) && (!own.length || own.some((z) => closedTo(z, p) || unfinished(z, quests, p, route)))) break;
+    out.push({ ...part, grade: volume, flag });
   }
   return out;
+};
+/** 該記成第幾卷：一卷讀完、下一卷也寫好了，就往下一卷走；舊存檔沒記過的，記下現在這一卷 */
+export const turnTo = (route: readonly Zone[], p: Pick<Progress, 'flags'>, grade: number): number | undefined => {
+  const now = volumeOf(route, grade), next = now + 1;
+  if (p.flags.includes(partFlag(2, now)) && route.some((z) => !z.home && z.grade === next)) return next;
+  return p.flags.includes(volumeFlag(grade)) ? undefined : grade;
 };
 
 /** 碰到這個物件時該說的事：主線最優先，再來是已接下的支線 */

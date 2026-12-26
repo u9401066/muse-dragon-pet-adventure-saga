@@ -17,7 +17,8 @@ test('主線每一幕都有旁白，沒有多出來的', () => {
   }
 });
 test('旁白不會先說出後面的祕密', () => {
-  for (const a of acts) expect(`${a.before ?? ''}${a.after}${a.still}`, a.id).not.toMatch(/灰渡|緘默|誓約|蕾雅|小蘆|收養/);
+  // 國一就是揭開的那一卷
+  for (const a of acts.filter((x) => !/^(m7|ch-g7)-/.test(x.id))) expect(`${a.before ?? ''}${a.after}${a.still}`, a.id).not.toMatch(/灰渡|緘默|誓約|蕾雅|小蘆|收養/);
 });
 test('手札只列走完的幕', () => {
   const p = defaultSave().progress;

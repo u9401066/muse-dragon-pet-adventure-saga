@@ -1,0 +1,56 @@
+{
+  "chapterId": "ch-g6-no-winter-road",
+  "title": "冬天不准上星塔",
+  "curriculum": [
+    "國 Bc-III-4",
+    "自 INd-III-7",
+    "自 INc-III-1"
+  ],
+  "status": "draft",
+  "gradeBand": [
+    6,
+    7
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "cast": {
+    "elaine": "伊蓮",
+    "wood-man": "趕柴車的叔叔"
+  },
+  "startNode": "t01",
+  "nodes": {
+    "t01": {
+      "type": "narration",
+      "text": "牌子上寫著：「冬季不准上山。」底下蓋著路塔的印，日期是十年前。牌子後面有一條小路，雪地上都是腳印，每一個都往山上走。",
+      "en": "The sign says no one can go up in winter.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "line",
+      "speaker": "wood-man",
+      "text": "葛蘭大人每年都送柴上去，我們走後面的小路。守牌子的人？他也走這條路，回家吃飯了。你來推這邊，小心結冰。",
+      "en": "We take the small road every year. Push here.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我都知道。你帶來的這幾本，都對。……好，那你去告訴他們。",
+      "en": "I know. Now go and tell them.",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "go-tell-them",
+      "title": "伊蓮叫我自己去說",
+      "entry": "上星塔的路封了，我們跟著木柴車走小路上去。我把三本簿子一本一本拿給伊蓮看，她說她都知道，每一本都對。然後她說，那你去告訴他們。我說好。我想，這有什麼難的。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

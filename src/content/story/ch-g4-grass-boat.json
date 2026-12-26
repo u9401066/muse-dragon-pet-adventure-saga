@@ -1,0 +1,17 @@
+{
+  "chapterId": "ch-g4-grass-boat",
+  "title": "舊渡口的船停在草地上",
+  "curriculum": ["自 INc-II-8", "自 INc-II-9", "數 N-4-9", "社 Ca-II-1"],
+  "status": "draft",
+  "gradeBand": [3, 4],
+  "unlock": {"type": "always"},
+  "cast": {"edd": "埃德", "odette": "歐黛"},
+  "startNode": "a01",
+  "nodes": {
+    "a01": {"type": "line", "speaker": "edd", "text": "坐船嗎？一個人一枚銅幣，下船退給你。坐好，河很寬，要划二十下。", "next": "b01"},
+    "b01": {"type": "narration", "text": "船停在草地上，一動也不動。埃德一下一下划，你在旁邊數，剛好二十下。他收起槳，說：「到了。」你們還在原來的地方。", "next": "c01"},
+    "c01": {"type": "narration", "text": "石階最上面刻著幾個海語字母：LONG L VE，中間有一條裂縫。你把薄紙蓋上去，用炭輕輕擦，照諾拉教的辦法拓了下來。", "next": "d01"},
+    "d01": {"type": "line", "speaker": "odette", "text": "不要再往下走。最後那幾階是白的，那裡我也不去。你們站在這邊看就好。", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "twenty-strokes", "title": "他退給你一枚銅幣", "entry": "草地上停著一條船，埃德每天坐在裡面划二十下，說這樣就過河了。草裡有圓石頭和河蚌殼，這裡從前真的是河。石階最後幾階已經白了，我們站在上面看，沒有走下去。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "mill-loaf"}]}
+  }
+}
