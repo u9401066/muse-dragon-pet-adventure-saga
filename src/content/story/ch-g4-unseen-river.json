@@ -24,7 +24,7 @@
     "a14": {"type": "line", "speaker": "barken", "expr": "gentle", "text": "牠叫渡口。……今年春天，第一隻出生的。", "en": "Her name is Ferry. She was the first baby this spring.", "listen": "name", "next": "a15"},
     "a15": {"type": "line", "speaker": "dragon", "text": "渡口？那不是坐船的地方嗎？羊又不會坐船，為什麼要叫這個名字？", "en": "Ferry? That is a place for boats! Why does a sheep have that name?", "next": "a16"},
     "a16": {"type": "line", "speaker": "barken", "text": "每年第一隻，都叫這個。去年那一隻也叫渡口，在那邊吃草。……前年的，站在石頭上。", "en": "The first baby always gets that name. Last year's Ferry is there. She is eating grass.", "next": "a17"},
-    "a17": {"type": "narration", "text": "你往坡上看，喊了一聲：「渡口！」一下子有十幾隻羊抬起頭來。大的、小的、少了一隻耳朵的，全部看著你。過了一會兒，發現沒有鹽可以吃，又全部低下頭去。", "en": "You call, \"Ferry!\" More than ten sheep look up. You have no salt, so they eat again.", "next": "a18"},
+    "a17": {"type": "narration", "text": "你往坡上看，喊了一聲：「渡口！」一下子有七、八隻羊抬起頭來。大的、小的、少了一隻耳朵的，全部看著你。過了一會兒，發現沒有鹽可以吃，又全部低下頭去。", "en": "You call, \"Ferry!\" Eight sheep look up. You have no salt, so they eat again.", "next": "a18"},
     "a18": {"type": "line", "speaker": "barken", "text": "我爸爸這樣叫，我就這樣叫。……他為什麼這樣叫，我小時候沒有問。等到想問，他已經不在了。", "en": "My father used this name. So I use it. I never asked him why. Now I cannot ask him.", "next": "a19"},
     "a19": {"type": "narration", "text": "你拿出手札，把「渡口」兩個字寫下來。寫完，你的筆停在第一個字的左邊。那裡有三點。你想起諾拉那張拓片，就在旁邊畫了一個小小的問號。", "en": "You write the name in your notebook. You see three small dots in the word. You think of Nora. You draw a question mark.", "next": "a19b"},
     "a19b": {"type": "narration", "text": "你用的還是出門時帶的那枝舊筆，筆尖分叉，寫出來的字毛毛的。老先生留下來的好筆，包在布裡，跟三封沒有寄的信放在一起。從紙坊走到這裡，你一次也沒有拿出來。", "en": "You use your old pen. It is not very good. The old man's good pen is in your bag. You never use it.", "listen": "pen", "next": "a20"},
