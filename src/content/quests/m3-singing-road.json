@@ -14,7 +14,7 @@
   "giver": "老信使",
   "note": "哈洛想知道東南邊那條路通到哪裡。老信使有一首走路的口訣，請你們照著唱、照著走，把路上的里程石找出來。",
   "needs": [
-    "done:m3-sign-gone"
+    "done:m3-five-roads"
   ],
   "cast": {
     "harold": "哈洛",
@@ -27,7 +27,7 @@
       "object": "courier",
       "at": "a01",
       "until": "b01",
-      "objective": "雨停了。哈洛想去走東南邊那條路，到馬廄找他和老信使"
+      "objective": "大雨停了。哈洛想去走東南邊那條路，到馬廄找他和老信使"
     },
     {
       "object": "dorn",
@@ -178,6 +178,7 @@
       "object": "milestone",
       "talk": [
         "石頭上「三日路」三個字黑黑的，摸得到凹痕。可是地名的那一格平平的，好像從來沒有刻過字。",
+        "石頭背面的小水波，越往下刻得越新。最底下的 LONG LI 埋在土裡，後面還有字，可是挖不出來。",
         "草坡後面，有一個塌了一角的屋頂。先不要往前走，等大人陪你一起去。",
         "石頭頂上放著一個蘋果，底下壓著佩拉的紙條：「還沒有梨，先用這個。給忘了帶午餐的人。」"
       ]
@@ -234,14 +235,14 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "下了好多天的雨終於停了。住在岔路旅店的客人，一半都在天亮的時候上路了。每個人出門以前，都先告訴哈洛自己要往哪裡去。你和希爾薇、幼龍留下來，因為答應了哈洛一件事。",
-      "en": "The rain has stopped. Water falls from the roof. Water falls from the trees. Many guests leave early. They all tell Harold, \"I am going there.\"",
+      "text": "四月了，一連下了三天大雨，今天早上才停。這一個月，每個客人出門以前，哈洛都會問一句：「你要往哪裡去？」韋德來數過一次牌子，還是五支，對。",
+      "en": "It is April. It rained for three days. Now it stops. Harold asks every guest, \"Where will you go?\" Wade came back and counted. Five signs.",
       "next": "a02"
     },
     "a02": {
       "type": "narration",
-      "text": "馬廄裡，老信使坐在木桶上，把溼掉的口訣本攤開來晾。哈洛也在，靴子剛擦過油，外套穿了又脫，脫了又穿。看得出來，他有一點緊張。",
-      "en": "The old courier dries his rhyme book. Harold is here, too. He puts on his coat. He takes it off. He puts it on again.",
+      "text": "馬廄裡，老信使坐在木桶上，手裡拿著口訣本，本子上全是蘿蔔湯的味道。哈洛也在，靴子剛擦過油，外套穿了又脫，脫了又穿。看得出來，他有一點緊張。",
+      "en": "The rain stops. The old courier has his book. It smells like soup! Harold puts on his coat. He takes it off. He puts it on again.",
       "next": "a03"
     },
     "a03": {
@@ -254,8 +255,8 @@
     "a04": {
       "type": "line",
       "speaker": "harold",
-      "text": "小牌上寫著「請先進來問」。人家真的進來問我，那條路通到哪裡，我卻一句也答不出來。這樣怎麼行呢？",
-      "en": "Our sign says, \"Come in and ask.\" And people do! So I need an answer for them.",
+      "text": "表上說沒有這條路，口訣本說有。聽你念了那張圖，我想了一個月。羅德大人都說要去問，那我自己去看。走得通，我就信！",
+      "en": "The list says there is no road. The book says there is one. I want to see it. If we can walk there, I will believe it!",
       "next": "a05"
     },
     "a05": {
@@ -309,8 +310,8 @@
     },
     "a12": {
       "type": "narration",
-      "text": "他把口訣本翻到最後。那兩頁從前黏在一起，誰也沒有發現。連下九天雨，紙溼了，自己張開了，裡面真的有字！可是字淡得快要看不見，他就把本子遞給你念。",
-      "en": "He opens the last two pages. They were always closed. After all that rain, they are open. The words are very light. He gives you the book.",
+      "text": "他把口訣本翻到最後。那兩頁從前黏在一起，誰也沒有發現。昨晚本子淋溼了，佩拉放在湯鍋旁邊烘，蒸氣一熏，兩頁自己張開了，裡面有字！可是字淡得快要看不見，他就把本子遞給你念。",
+      "en": "He opens the last two pages. The steam from the soup opened them last night! There are words. But he cannot see them. \"Please read it to me,\" he says.",
       "next": "p01"
     },
     "p01": {
@@ -948,7 +949,7 @@
     },
     "e05": {
       "type": "narration",
-      "text": "「這條路睡著了。」老樹人說，「十四年沒有車子來，它累了。前些天，有人提著燈來唱歌，差一點把它吵醒。現在還在下雪，你們快回家。」",
+      "text": "「這條路睡著了。」老樹人說，「十四年沒有車子來，它累了。前一陣子，有人提著燈來唱歌，差一點把它吵醒。現在還在下雪，你們快回家。」",
       "en": "\"The road,\" says the old tree. \"No carts came for fourteen years. It was tired. Now it is asleep. Go home.\"",
       "next": "e06"
     },
@@ -980,8 +981,8 @@
     "e09": {
       "type": "line",
       "speaker": "harold",
-      "text": "我懂了。我也做過這種事。我怕路標害人走丟，就把它包在毯子裡，塞到床底下，以為這樣就沒事了。",
-      "en": "I did that, too. I put a blanket on the sign. I put it under my bed. I thought, \"Now it is safe.\"",
+      "text": "我懂了，我也做過這種事。柱子上那個空的孔，十幾年來我都跟客人說是木匠多挖的。其實我是怕人家問那邊有什麼，我答不出來。",
+      "en": "I know why. I did this, too. For years, I told people that hole was a mistake. I was afraid of the question.",
       "next": "e10"
     },
     "e10": {
@@ -1130,7 +1131,34 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "不只地名不見了，大家連那裡住了人都忘記了。還好石頭上刻著，我們才會知道。",
-      "en": "We do not remember them. But the stone remembers a little for us.",
+      "en": "The name is gone. And we forgot the people, too. But the stone did not forget.",
+      "next": "f04d"
+    },
+    "f04d": {
+      "type": "narration",
+      "text": "幼龍跑到石頭後面，叫你們快過去。石頭背面刻著小水波，三道一組，三道一組，一直往下刻，刻到土裡去。撥開草，最底下還有幾個海語字，刻得又深又大。",
+      "en": "The dragon runs to the back of the stone. There are little waves on it. So many! At the bottom, there are big sea letters, too.",
+      "next": "f04e"
+    },
+    "f04e": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "“LONG LI”，後面的埋在土裡，看不見了。怎麼又是 LONG？學徒庭的門口有，三燈港的燈柱上也有！",
+      "en": "It says \"LONG LI\". Then it goes into the ground. We saw LONG at school, and at the harbor, too!",
+      "next": "f04f"
+    },
+    "f04f": {
+      "type": "line",
+      "speaker": "harold",
+      "expr": "smile",
+      "text": "我知道，是 LONG LINE！很長很長的一排。一定是說，從前有好多客人排隊走這條路，一路排到我家來喝湯。",
+      "en": "I know! It is LONG LINE. So many guests came here. They stood in a long line for soup!",
+      "next": "f04g"
+    },
+    "f04g": {
+      "type": "narration",
+      "text": "哈洛很喜歡這個意思，念了好幾遍。潔米卻一直看那些小水波。最上面的一組很舊，邊邊都磨圓了，越往下越新。「刻的人每年都來。」她說，「他是誰啊？」",
+      "en": "Harold likes that. Jamie looks at the waves. \"Some are old, and some are new,\" she says. \"Someone comes every year. Who is it?\"",
       "next": "f05"
     },
     "f05": {
@@ -1316,14 +1344,8 @@
     },
     "t03": {
       "type": "tale",
-      "title": "哈洛站在小牌前面想了很久",
-      "text": "你們回到路口的時候，太陽快下山了。\n\n佩拉站在門口，手上還拿著湯勺。她先數人，再數馬，最後數龍。\n\n「都回來了。」她說，「湯在鍋裡。」\n\n哈洛沒有馬上進去。他走到柱子底下，抬頭看著第六支木牌，看著底下那塊小牌。\n\n「還沒走通，請先進來問。」他念了一遍，伸手捏住繩結。\n\n大家都停下來看他。今天找到里程石了，他是不是要把小牌拿下來？\n\n他想了很久，又把手放開了。\n\n「石頭找到了，」他說，「可是路通到哪裡，我還說不出來。再掛幾天吧。」\n\n「有人進來問，你要說什麼？」幼龍問。\n\n昨天有人問，哈洛只會抓鬍子。今天他扳著手指頭，一樣一樣說給牠聽。\n\n「我會說，前面有一塊大石頭。過了石頭，要走三天。第二天有人賣梨，梨很硬，不要急著咬。第三天，有人會問你餓不餓。」\n\n「還有呢？」\n\n「還有河。」老信使坐在馬上說。\n\n那天晚上，老信使把信袋掛回馬欄旁邊的釘子上。裡面有一張摺好的紙，上面寫著「里程石」三個字。\n\n今天的信送到了。他摸摸馬的脖子，又唱了一遍歌。這一次，他是唱給牠聽的。",
-      "glossary": [
-        {
-          "word": "捏",
-          "meaning": "用手指夾住"
-        }
-      ],
+      "title": "哈洛把老闆不在的小木片拿下來",
+      "text": "你們回到路口的時候，太陽快下山了。\n\n佩拉站在門口，手上還拿著湯勺。她先數人，再數馬，最後數龍。\n\n「都回來了。」她說，「湯在鍋裡。」\n\n哈洛沒有馬上進去。他走到柱子底下，伸手取下一塊小木片。早上出門以前，他把這塊木片掛在路標上，寫著：「老闆去走第六條路。傍晚回來。沒有回來，請來找。」\n\n他開店三十年，第一次在白天出門，出去以前寫了半個鐘頭，連「請來找」三個字也描了兩遍。\n\n「回來了。」他把木片舉得高高的，對著夕陽看了一會兒，笑得八字鬍都翹起來。\n\n「老闆，現在你信了嗎？」幼龍問。\n\n「信了。」哈洛說，「走得通，就是路。表上有沒有，它都是路。」\n\n「那有人進來問，那條路通到哪裡，你要說什麼？」\n\n以前有人問，哈洛只會抓鬍子。今天他扳著手指頭，一樣一樣說給牠聽。\n\n「我會說，前面有一塊大石頭。過了石頭，要走三天。第二天有人賣梨，梨很硬，不要急著咬。第三天，有人會問你餓不餓。」\n\n「還有呢？」\n\n「還有河。」老信使坐在馬上說。\n\n「還有很長的一排客人。」哈洛又補了一句。\n\n那天晚上，老信使把信袋掛回馬欄旁邊的釘子上。裡面有一張摺好的紙，上面寫著「里程石」三個字。\n\n今天的信送到了。他摸摸馬的脖子，又唱了一遍歌。這一次，他是唱給牠聽的。",
       "next": "i01"
     },
     "i01": {
