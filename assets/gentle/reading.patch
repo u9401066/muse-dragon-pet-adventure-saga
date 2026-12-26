@@ -1,0 +1,161 @@
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index 530d9f29..c2d1fefe 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -1,3 +1,4 @@
++import { gentleName, gentleText } from '../../assets/gentle/display.ts';
+ /** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
+ import { watchMedia } from '../../assets/runtime/monitor.ts';
+ import { sun } from '../../assets/map/daylight/sun.ts';
+@@ -399,9 +400,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+       {/* 有提示、帶路、對手或任務就在手邊時，路上的話都讓開 */}
+       {save && world && <Overheard zone={where === 'zone' ? zone.id : null} open={free && !wait && !guiding && !toast && !scene.alone && !scene.early && near?.kind !== 'foe' && !(near && near.id === guide) && save.progress.flags.includes(TIP)} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
+       {free && where === 'zone' && !guiding && near && (
+-        <button type="button" className="act" onClick={touch}>{near.kind === 'gate' ? near.label : near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${near.name}`}</button>
++        <button type="button" className="act" onClick={touch}>{near.kind === 'gate' ? near.label : near.kind === 'npc' ? `和${gentleText(near.name)}說話` : near.kind === 'foe' ? `靠近${gentleName(near.foe ?? near.id, near.name)}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${gentleText(near.name)}`}</button>
+       )}
+-      {free && where === 'kingdom' && shadow && <button type="button" className="act up" onClick={() => { const encounter = shadow; shadowAt.current = null; setShadow(null); setOverlay({ kind: 'road', encounter }); }}>看看{shadow.foe.name}的影子</button>}
++      {free && where === 'kingdom' && shadow && <button type="button" className="act up" onClick={() => { const encounter = shadow; shadowAt.current = null; setShadow(null); setOverlay({ kind: 'road', encounter }); }}>看看{gentleName(shadow.foe.id, shadow.foe.name)}的影子</button>}
+       {free && where === 'kingdom' && !guiding && wayside && (() => { const v = waysides.find((e) => e.id === wayside); if (v) return <button type="button" className="act" onClick={() => { sound.play('page'); setOverlay({ kind: 'wayside', id: v.id }); }}>看看{v.name}</button>; const t = roadTraces.find((e) => e.id === wayside)!; return <button type="button" className="act" onClick={() => { sound.play('page'); setOverlay({ kind: 'talk', o: markObject(t), line: 0 }); }}>{t.kind === 'npc' ? `和${t.name}說話` : `看看${t.name}`}</button>; })()}
+       {free && where === 'kingdom' && !(wayside && !guiding) && camp && campTale && save && <button type="button" className="act" onClick={() => ready(() => needPacks(roadPacks(camp.region)), () => { marker.current(); setOverlay(resume(campTale.id)); })}>{save.progress.story[campTale.id]?.at ? '接著往下看' : '過去看看'}</button>}
+       {free && where === 'kingdom' && !(wayside && !guiding) && camp && !campTale && save && <button type="button" className="act" onClick={() => {
+@@ -428,7 +429,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+           onAt={(id, turns) => keep(o.script, id, undefined, turns, o.again)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice, ...(o.again && { drill: true }) }).gains)}
+           onBattle={(f, next, turns, tune) => {
+             // 再走一次不必重打，也不會再拿一次獎勵
+-            if (o.again) { keep(o.script, next, undefined, turns, true); tell(`${foeById(f).name}還記得自己的名字，不用再打一次`); return setOverlay(resume(o.script, next, true)); }
++            if (o.again) { keep(o.script, next, undefined, turns, true); tell(`${gentleName(f, foeById(f).name)}還記得自己的名字，不用再打一次`); return setOverlay(resume(o.script, next, true)); }
+             fight({ foe: f, ...(tune && { tune }), object: null, next, script: o.script, turns }); }} onFlag={(flag) => act({ type: 'flag', flag, ...(o.again && { chapter: o.script }) })} onGrade={regrade}
+           onStop={(turns) => { if (o.again) { keep(o.script, null, stand(o.script, true).beat + 1, turns, true); return setOverlay(resume(o.script, undefined, true)); } const { quest } = scriptOf(o.script); if (quest) tell(quest.title, stand(o.script).beat === 0 ? 'accepted' : 'progress'); keep(o.script, null, stand(o.script).beat + 1, turns); if (quest && quest.thread !== 'main') act({ type: 'track', quest: o.script }); setOverlay(null); redress(); }}
+           hear={save.settings.voice && heardIn(scriptOf(o.script)).some((h) => voice.canSay(h.key))}
+@@ -445,7 +446,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+             setOverlay(test ? { kind: 'dictation', script: o.script } : null);
+           }} /></Speech.Provider>}
+       {o?.kind === 'dictation' && save && <Dictation script={scriptOf(o.script)} grade={grade} seen={save.progress.seen} onAnswer={(id, text) => cheer(act({ type: 'dictate', id, text }).gains)} onDone={() => { voice.stop(); if (o.back) turn(o.back); else setOverlay(null); }} />}
+-      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={lines[o.line]!}
++      {o?.kind === 'talk' && <Bubble key={o.line} who={gentleText(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
+         onNext={() => {
+           if (o.line + 1 < lines.length) return setOverlay({ ...o, line: o.line + 1 });
+           if (echo) act({ type: 'flag', flag: echo.flag });
+@@ -458,7 +459,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+         height={Math.round(stage.current!.clientHeight * 0.45)} team={teamFor(save, o.encounter.foe.id)} onAnswer={(q, choice) => act({ type: 'answer', id: q.id, choice }).gains} onWin={() => act({ type: 'win', foe: o.encounter.foe.id, road: true }).gains} onLeave={(lost) => { setOverlay(null); if (lost) battle.retreat(); }} />}
+       {o?.kind === 'ask' && foe && (
+         <section className="sheet low">
+-          <h2>{foe.name}</h2><Challenge foe={foe} hard={isTooHard(foe.level, grade)} /><p>{foe.intro}</p>
++          <h2>{gentleName(foe.id, foe.name)}</h2><Challenge foe={foe} hard={isTooHard(foe.level, grade)} /><p>{gentleText(foe.intro)}</p>
+           {isTooHard(foe.level, grade) && <p className="note">這裡的題目比較深。{away ? '龍會迎戰，你在旁邊幫忙念字。' : '希爾薇和龍會迎戰，你可以在後方幫忙念字。'}</p>}
+           <div className="row"><button type="button" className="quiet" onClick={() => setOverlay(null)}>先繞開</button>
+             <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是想試試看' : '替牠喚名'}</button></div>
+diff --git a/src/ui/Entry.tsx b/src/ui/Entry.tsx
+index 87663afd..dd944d0a 100644
+--- a/src/ui/Entry.tsx
++++ b/src/ui/Entry.tsx
+@@ -1,4 +1,5 @@
++import { gentleText } from '../../assets/gentle/display.ts';
+ /** 走完故事以後的手札日記：一小段話，有起有轉，不貼標籤（docs/first-principles.md） */
+ /** 長標題只在逗號、頓號後面換行，不會把一個詞拆成兩半 */
+ export const Phrases = ({ text }: { text: string }) => <>{text.split(/(?<=[，、：])/).map((p, i) => <span key={i} className="phrase">{p}</span>)}</>;
+-export const Entry = ({ text }: { text: string }) => <p className="entry">{text}</p>;
++export const Entry = ({ text }: { text: string }) => <p className="entry">{gentleText(text)}</p>;
+diff --git a/src/ui/Nest.tsx b/src/ui/Nest.tsx
+index b431b72e..5cac1059 100644
+--- a/src/ui/Nest.tsx
++++ b/src/ui/Nest.tsx
+@@ -1,3 +1,4 @@
++import { gentleName } from '../../assets/gentle/display.ts';
+ /** 龍巢：餵食、陪伴、成長條件、和復名的夥伴練習（SPEC §2.1、§2.2） */
+ import { meal } from '../../assets/items/checks/consumables.ts';
+ import { NestDragon } from '../../assets/dragon/NestDragon.tsx';
+@@ -80,11 +81,11 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
+         <div className="grow"><h3>牠的五種氣息</h3>
+           <ul className="airs">{BREATHS.map((b) => { const { name, color, wakes } = BREATH[b], v = vigor(save, b), n = dragon.essence[b] ?? 0, to = AIR_AT[v];
+             return <li key={b}><b style={{ color }}>{name}</b><span>喚醒{wakes}</span><i role="meter" aria-label={`${name}等級`} aria-valuenow={v} aria-valuemin={0} aria-valuemax={5} style={{ color }}>{[1, 2, 3, 4, 5].map((n) => <u key={n} className={n <= v ? 'on' : ''} />)}</i><small>{to ? `${n}／${to}` : '練滿了'}</small></li>; })}</ul>
+-          <p className="soft">打贏哪一種失名者，就練到哪一種氣息。{awake.length ? `牠已經記住了${awake.map((b) => BREATH[b].name).join('、')}。` : '練到 1 級，牠就會記住，塔底的門也會打開。'}{mate && `牠好久沒用${BREATH[breathOf(mate.kind)].name}了，找${mate.friend}練一場，會多得 1 顆星莓。`}</p>
++          <p className="soft">打贏哪一種失名者，就練到哪一種氣息。{awake.length ? `牠已經記住了${awake.map((b) => BREATH[b].name).join('、')}。` : '練到 1 級，牠就會記住，塔底的門也會打開。'}{mate && `牠好久沒用${BREATH[breathOf(mate.kind)].name}了，找${gentleName(mate.id, mate.friend)}練一場，會多得 1 顆星莓。`}</p>
+           {looks.length > 1 && <div className="friends">{looks.map((l) => <button key={l.id} type="button" className="quiet" aria-pressed={l.id === dragon.look} onClick={() => act({ type: 'look', look: l.id })}>{l.name}</button>)}</div>}</div>
+         {friends.length > 0 && <div className="grow"><h3>找夥伴練習</h3>
+           <p className="soft">每位夥伴每天第一次練習贏了，會送你 1 顆星莓。</p>
+-          <div className="friends">{friends.map((f) => <button key={f.id} type="button" className="quiet" onClick={() => onPractice(f)}>{f.friend}{save.daily.practiced.includes(f.id) && <small>今天練過了</small>}</button>)}</div></div>}
++          <div className="friends">{friends.map((f) => <button key={f.id} type="button" className="quiet" onClick={() => onPractice(f)}>{gentleName(f.id, f.friend)}{save.daily.practiced.includes(f.id) && <small>今天練過了</small>}</button>)}</div></div>}
+       </div>
+     </section>
+   );
+diff --git a/src/ui/Novel.tsx b/src/ui/Novel.tsx
+index dd3b2617..2bcf6359 100644
+--- a/src/ui/Novel.tsx
++++ b/src/ui/Novel.tsx
+@@ -1,3 +1,4 @@
++import { gentleText } from '../../assets/gentle/display.ts';
+ /** 連讀頁：連著的旁白與對話排成一頁小說，讀過的留在上面，可以往上捲（docs/story-format.md） */
+ import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+ import type { Flow } from '../engine/retell.ts';
+@@ -29,8 +30,8 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
+   /** 「先聽再看」已經翻開的句子，和剛才念的那一句 */
+   const [open, setOpen] = useState<readonly string[]>(lines.slice(0, -1)), [said, setSaid] = useState<string | null>(null);
+   const shown = [...lines, ...rest], last = lines.at(-1)!, now = story.nodes[last] as Flow;
+-  const spoken = (id: string): Spoken | null => { const n = story.nodes[id] as Flow, key = `${story.id}/${id}`; return n.en ? { key, en: n.en, speaker: n.type === 'line' ? n.speaker : 'narrator' } : null; };
+-  const heard = (id: string) => { const s = silent(story.quest?.hush, story.nodes[id] as Flow) ? null : spoken(id); return on && s && voice.canSay(s.key) ? s : null; };
++  const spoken = (id: string): Spoken | null => { const n = story.nodes[id] as Flow, key = `${story.id}/${id}`; return n.en ? { key, en: gentleText(n.en), speaker: n.type === 'line' ? n.speaker : 'narrator' } : null; };
++  const heard = (id: string) => { const s = silent(story.quest?.hush, story.nodes[id] as Flow) ? null : spoken(id); return on && s && voice.reads(s) ? s : null; };
+   const veiled = (id: string) => subtitle === 'listen' && !!heard(id) && !open.includes(id) && (whole || (id === last && !foot));
+   const say = (id: string, slow = false) => { const s = heard(id); if (s) { voice.say(s, slow); setSaid(id); } };
+
+@@ -76,7 +77,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
+     else onNext();
+   };
+   const words = (id: string) => {
+-    const n = story.nodes[id] as Flow, text = named(n.text, desk);
++    const n = story.nodes[id] as Flow, text = named(gentleText(n.text), desk);
+     // 孩子的名字全書只印一次，那一格不再用海語印一遍
+     const s = n.en?.includes('{name}') ? null : spoken(id);
+     if (veiled(id)) return <button type="button" className="unheard" onClick={() => { if (!whole) return step(); setOpen([...open, id]); }}>先聽聽看。聽完點這裡，看看寫了什麼。</button>;
+diff --git a/src/ui/StoryPanel.tsx b/src/ui/StoryPanel.tsx
+index 2e7411c1..441d015b 100644
+--- a/src/ui/StoryPanel.tsx
++++ b/src/ui/StoryPanel.tsx
+@@ -1,3 +1,4 @@
++import { gentleText } from '../../assets/gentle/display.ts';
+ /** 劇情：旁白、對話、殘卷與閱讀題、選擇。逐節點走完一段劇本 */
+ import { actNote, actTitle } from './saga.ts';
+ import { steady } from '../engine/steady.ts';
+@@ -27,7 +28,7 @@ import glennYield from '../../assets/battle/masters/glenn-yield.webp';
+ const STANCE: Record<string, { stand: string; yield: string } | undefined> = { glenn: { stand: glennStand, yield: glennYield } };
+
+ /** 手札小註：讀完之後，用現在的話說出故事在臺灣的真實原型（docs/taiwan.md） */
+-export const Remark = ({ of }: { of: { title: string; text: string } }) => <aside className="remark"><b>手札小註・{of.title}</b><p>{of.text}</p></aside>;
++export const Remark = ({ of }: { of: { title: string; text: string } }) => <aside className="remark"><b>手札小註・{of.title}</b><p>{gentleText(of.text)}</p></aside>;
+ type Passage = Extract<StoryNode, { type: 'passage' }>;
+
+ /** 走在路上和人閒聊、看東西：一次一句 */
+@@ -55,7 +56,7 @@ function Prose({ text, terms, zh, en, onWord }: { text: string; terms: readonly
+     <Fragment key={i}><p lang={en ? 'en' : undefined} className={p.includes('\n') ? 'verse' : undefined}>{split ? p.split(split).map((s, k) => {
+       const g = terms.find((t) => t.word.toLowerCase() === s.toLowerCase());
+       return g ? <button key={k} type="button" className="term" onClick={() => onWord(g)}>{s}</button> : s;
+-    }) : p}</p>{zh?.[i] && <p className="zh">{zh[i]}</p>}</Fragment>
++    }) : p}</p>{zh?.[i] && <p className="zh">{gentleText(zh[i])}</p>}</Fragment>
+   ))}</>;
+ }
+
+@@ -65,8 +66,8 @@ export interface Sea { key: string; zh?: string | undefined; /** 一打開就把
+ function ReadAloud({ id, text }: { id: string; text: string }) {
+   const { on } = useContext(Speech);
+   useEffect(() => () => voice.stop(), []);
+-  if (!on || !voice.canSay(id)) return null;
+   const line = { key: id, en: text, speaker: 'narrator' };
++  if (!on || !voice.reads(line)) return null;
+   return <><button type="button" className="quiet small" onClick={() => voice.say(line)}>念給我聽</button><button type="button" className="quiet small" onClick={() => voice.say(line, true)}>慢慢念</button><button type="button" className="quiet small" onClick={() => voice.stop()}>停</button></>;
+ }
+
+@@ -93,10 +94,10 @@ export function Page({ node, found, art, tale, sea, done, keep, q = 0, onDone, o
+       <div className="heading"><h2>{node.title}</h2><button type="button" className="size" aria-label={`字的大小：${SIZES.find(([s]) => s === desk.size)![1]}。按一下換一種`} onClick={() => desk.resize(SIZES[(SIZES.findIndex(([s]) => s === desk.size) + 1) % SIZES.length]![0])}>字<small>{SIZES.find(([s]) => s === desk.size)![1]}</small></button></div>
+       {from > 0 && <p className="soft">接著上次讀到的地方。往上捲，可以從頭看。</p>}
+       {found && <p className="soft">{found}</p>}
+-      {sea && <div className="aids"><ReadAloud id={sea.key} text={node.text} />{sea.zh && <button type="button" className={beside ? 'quiet small on' : 'quiet small'} aria-pressed={beside} onClick={() => setBeside(!beside)}>中文對照</button>}</div>}
++      {sea && <div className="aids"><ReadAloud id={sea.key} text={gentleText(node.text)} />{sea.zh && <button type="button" className={beside ? 'quiet small on' : 'quiet small'} aria-pressed={beside} onClick={() => setBeside(!beside)}>中文對照</button>}</div>}
+       <div className="scroll" ref={box} onScroll={note} onLoadCapture={back} onPointerDown={() => { touched.current = true; }} onWheel={() => { touched.current = true; }}>
+         {art && <Plate src={art} />}
+-        <Prose text={node.text} terms={node.glossary ?? []} onWord={setWord} zh={zh} en={!!sea} />
++        <Prose text={gentleText(node.text)} terms={node.glossary ?? []} onWord={setWord} zh={zh} en={!!sea} />
+       </div>
+       {word && <p className="gloss" role="status"><b>{word.word}</b>　{word.meaning}</p>}
+       {onLeave ? <div className="row"><button type="button" className="quiet" onClick={onLeave}>先夾回去</button><button type="button" className="go" onClick={onDone}>{done}</button></div>

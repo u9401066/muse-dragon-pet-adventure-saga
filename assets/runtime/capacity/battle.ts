@@ -2,7 +2,7 @@
 import { crestTextures } from '../../dragon/crest/index.ts';
 import type { Crest } from '../../../src/engine/crest.ts';
 import type { DragonStage } from '../../../src/save/types.ts';
-import { ACTOR_ART, dragonActor, FOES, foeSkin, lookTextures, SCENES } from '../../../src/ui/battle-art.ts';
+import { ACTOR_ART, dragonActor, FOES, foeSkin, gentleUrl, lookTextures, SCENES } from '../../../src/ui/battle-art.ts';
 
 type Entry = [key: string, url: string | undefined];
 type Store = {
@@ -30,7 +30,8 @@ export class BattleImages {
       ...crestTextures(stage, data.crest),
     ];
     const skin = foeSkin(foe.id, scene);
-    for (const [pose, url] of Object.entries(FOES[skin] ?? {})) want.push(['art-' + skin + '-' + pose, url]);
+    if (skin.startsWith('gentle-')) want.push(['art-' + skin + '-blank', gentleUrl(skin)]);
+    else for (const [pose, url] of Object.entries(FOES[skin] ?? {})) want.push(['art-' + skin + '-' + pose, url]);
     if (canRelease) {
       const keep = new Set(want.map(([key]) => key));
       for (const key of this.owned) if (!keep.has(key)) {

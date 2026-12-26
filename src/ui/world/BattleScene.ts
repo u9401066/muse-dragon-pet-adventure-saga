@@ -7,6 +7,8 @@ import { lowerWard, raiseWard, wardFrame, type Ward } from '../../../assets/batt
 import { scatter } from '../../../assets/battle/impact.ts';
 import { signatureStrike, warning } from '../../../assets/battle/signature.ts';
 import Phaser from 'phaser';
+import { gentle } from '../../../assets/gentle/mode.ts';
+import { familiar } from '../../../assets/gentle/display.ts';
 import type { Foe } from '../../content/schema.ts';
 import { BREATH, breathOf, LOOKS, type Breath } from '../../engine/breath.ts';
 import { recoil, response, type Blow } from '../../../assets/battle/recoil.ts';
@@ -28,6 +30,9 @@ interface Actor { img: Phaser.GameObjects.Image; x: number; y: number; scale: nu
 
 export class BattleScene extends Phaser.Scene {
   private d!: BattleInit;
+  // 進場時讀一次。安心顯示只改演出，命中時間仍依原本的減少動態設定。
+  private calm = false;
+  private get quiet(): boolean { return this.calm || this.d.still; }
   private w = 0;
   private h = 0;
   /** 1 公尺等於幾個畫面單位 */
@@ -53,6 +58,7 @@ export class BattleScene extends Phaser.Scene {
 
   create(data: BattleInit): void {
     this.generation++;
+    this.calm = gentle();
     this.nameLines = undefined;
     this.lineKeys.clear();
     this.layers.clear();
@@ -64,16 +70,19 @@ export class BattleScene extends Phaser.Scene {
     const cam = this.cameras.main, H = (this.h = data.height), W = (this.w = cam.width / data.dpr);
     cam.setOrigin(0, 0).setZoom(data.dpr).setScroll(0, 0).setBackgroundColor('#ecdcb4');
     const small = dragonActor(data.stage) === 'dragon';
-    const { id, height, lift } = data.foe, skin = foeSkin(id, data.scene), art = 'art-' + skin;
-    const drawn = this.textures.exists(art + '-blank');
-    const img = this.add.image(0, 0, drawn ? art + '-blank' : id + '-blank');
+    const { id, height } = data.foe, skin = foeSkin(id, data.scene), art = 'art-' + skin;
+    // 即使曾在一般模式快取同一對手，缺圖時也只能用紙葉。
+    const drawn = (!this.calm || skin.startsWith('gentle-')) && this.textures.exists(art + '-blank');
+    // 紙葉、船燈與河鯉等工藝品放在地上，不沿用飛行高度。
+    const lift = this.calm && (!drawn || !familiar.has(id)) ? 0 : data.foe.lift;
+    const img = this.add.image(0, 0, drawn ? art + '-blank' : this.calm ? this.paperLeaf() : id + '-blank');
     const size = foeMeasure(drawn ? skin : '', height, img.width, img.height);
     this.measure = size;
     this.m = battleScale(W, H, small, size, lift);
     // 大龍後移，前景只稍微拉遠，古龍參戰時孩子仍看得清希爾薇與對手。
     if (grown(data.stage)) this.m = Math.min(this.m, H * .239, W * .196);
     this.backdrop(W, H);
-    if (!data.still) {
+    if (!this.quiet) {
       const turn = this.generation;
       warmSpells(this, () => turn === this.generation && this.sys.isActive());
     }
@@ -98,7 +107,21 @@ export class BattleScene extends Phaser.Scene {
       this.shadows.set(a, this.add.ellipse(a.x, a === this.foe ? floor : a.y, r * 2 * this.m, r * 0.36 * this.m, 0x2a1a0c, a === this.foe && lift ? .16 : .3).setDepth(1));
     this.foe.img.setDepth(2); this.sylvie.img.setDepth(3); this.dragon.img.setDepth(small ? 4 : 1.8);
     for (const [a, ms] of [...(data.solo ? [] : [[this.sylvie, 1500] as const]), [this.dragon, dragonProfile(data.stage).inhale], [this.foe, 1700]] as const) this.breathe(a, ms);
-    if (data.foe.lift && !data.still) this.tweens.add({ targets: this.foe.img, y: this.foe.y - 9, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+    if (lift && !this.quiet) this.tweens.add({ targets: this.foe.img, y: this.foe.y - 9, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+  }
+
+  /** 共用一枚摺紙嫩芽，離線也能看清對手所在的位置。 */
+  private paperLeaf(): string {
+    const key = 'gentle-paper-leaf';
+    if (!this.textures.exists(key)) this.textures.addCanvas(key, canvas(96, 112, 2, ink => {
+      ink.poly([[47, 94], [13, 67], [5, 29], [40, 51]], '#bbbf79');
+      ink.poly([[47, 94], [5, 29], [40, 51]], '#e7d99b', 0);
+      ink.poly([[47, 94], [41, 43], [88, 5], [78, 62]], '#75916a');
+      ink.poly([[47, 94], [41, 43], [88, 5]], '#b2c483', 0);
+      ink.line([[5, 29], [47, 94], [88, 5]], 2, '#fff0ae');
+      ink.line([[45, 77], [47, 94], [45, 110]], 3, '#695235');
+    }));
+    return key;
   }
 
   /** 選到裝備才讀圖。離場時丟棄未完成的載入，跨場沿用 Phaser 的材質快取。 */
@@ -182,7 +205,7 @@ export class BattleScene extends Phaser.Scene {
       const actor = DRAGON_SLOTS.includes(slot) ? this.dragon : this.sylvie;
       const img = actor.img, mount = mountOf(img.texture.key, item);
       if (!mount) { layer.setVisible(false); continue; }
-      if (!this.d.still && (slot === 'weapon' || slot === 'shield') && reflects(id)) {
+      if (!this.quiet && (slot === 'weapon' || slot === 'shield') && reflects(id)) {
         const lit = img.texture.key.endsWith(slot === 'weapon' ? '-attack' : '-guard');
         const target = 'gear-' + id + (lit ? '-lit' : '');
         if (target !== layer.texture.key) layer.setTexture(target);
@@ -257,7 +280,7 @@ export class BattleScene extends Phaser.Scene {
     return { img: img.setScale(scale), x, y, scale, tall, art };
   }
   private breathe(a: Actor, ms: number): void {
-    if (this.d.still) return;
+    if (this.d.still || (this.calm && a === this.foe)) return;
     if (a.art === 'actor-egg') {
       this.tweens.add({ targets: a.img, angle: 3, duration: ms, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       return;
@@ -266,6 +289,7 @@ export class BattleScene extends Phaser.Scene {
   }
   /** 有對應動作圖就換上，時間到換回；沒有就只靠位移演出 */
   private pose(a: Actor, name: string, ms: number, rest: string): void {
+    if (this.calm && name !== 'guard') return;
     const key = `${a.art}-${name}`, back = `${a.art}-${rest}`;
     if (!this.textures.exists(key) || !this.textures.exists(back)) return;
     this.poseTimers.get(a)?.remove();
@@ -278,14 +302,16 @@ export class BattleScene extends Phaser.Scene {
   private mid(a: Actor): number { return a.img.y - a.tall * 0.52; }
 
   private dash(a: Actor, dx: number, hold = 90): void {
-    if (this.d.still) return;
+    if (this.d.still || (this.calm && a === this.foe)) return;
+    // 夥伴只向前小踏一步，對手留在原地。
+    if (this.calm) dx = Math.min(dx, this.m * .06);
     this.movement.get(a)?.stop();
     a.img.setRotation(0);
     this.movement.set(a, this.tweens.add({ targets: a.img, x: a.x + dx, duration: 150, hold, yoyo: true, ease: 'Cubic.out', onComplete: () => a.img.setX(a.x) }));
   }
   /** 地面退讓以腳底為支點，懸浮角色保留自己的升降節奏。 */
   private hurt(a: Actor, hit: Blow): void {
-    if (this.d.still) return;
+    if (this.quiet) return;
     this.movement.get(a)?.stop();
     const foe = a === this.foe, dragon = a === this.dragon;
     const tall = foe ? this.measure.height : a.tall / this.m;
@@ -299,7 +325,7 @@ export class BattleScene extends Phaser.Scene {
   }
   /** 接觸點的金色飛屑。只畫一個物件，守護時向對手彈回。 */
   private sparks(x: number, y: number, direction: number, color: number, weight = 1): void {
-    if (this.d.still) return;
+    if (this.quiet) return;
     const g = this.add.graphics({ x, y }).setDepth(7);
     const size = this.m * weight;
     for (let i = 0; i < 11; i++) {
@@ -313,7 +339,7 @@ export class BattleScene extends Phaser.Scene {
       alpha: 0, duration: 240, ease: 'Quad.out', onComplete: () => g.destroy() });
   }
   private burst(x: number, y: number, color: number, n: number, far = 95): void {
-    if (this.d.still) return;
+    if (this.quiet) return;
     for (let i = 0; i < n; i++) {
       const p = this.add.rectangle(x, y, Phaser.Math.Between(3, 8), Phaser.Math.Between(3, 8), color).setRotation(Math.random() * 3).setDepth(8);
       const a = Math.random() * Math.PI * 2, d = Phaser.Math.Between(30, far);
@@ -321,14 +347,15 @@ export class BattleScene extends Phaser.Scene {
     }
   }
   private label(x: number, y: number, text: string, color: string, size = 32): void {
+    if (this.calm) size = Math.min(size, 26, (this.w - 20) / text.length);
     const t = this.add.text(x, y, text, { fontFamily: "'Kai Game', serif", fontSize: `${size}px`, fontStyle: 'bold', color, stroke: '#fbf4dc', strokeThickness: 7, resolution: this.d.dpr }).setOrigin(0.5).setDepth(9);
-    if (this.d.still) { this.time.delayedCall(800, () => t.destroy()); return; }
+    if (this.quiet) { this.time.delayedCall(800, () => t.destroy()); return; }
     this.tweens.add({ targets: t, y: y - 38, duration: 950, ease: 'Quad.out' });
     this.tweens.add({ targets: t, alpha: 0, delay: 600, duration: 350, onComplete: () => t.destroy() });
   }
   /** 弧光穿過接觸點，正反手交錯。劍尖與劍尾收細，亮芯只停留幾幀。 */
   private blade(angle: number, hit: 'cut' | 'slash' | 'finish'): void {
-    if (this.d.still) return;
+    if (this.quiet) return;
     const weight = hit === 'finish' ? 1.38 : hit === 'cut' ? .86 : 1;
     const key = 'battle-blade';
     if (!this.textures.exists(key)) this.textures.addCanvas(key, canvas(180, 72, 2, ({ g }) => {
@@ -414,7 +441,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** 先自龍口射出，再在對手身前散開。旺度增加密度，不延後命中或下一題。 */
   private exhale(airs: readonly Breath[], combo = false, gifts = true): void {
-    if (this.d.still) return;
+    if (this.quiet) return;
     const particles = airs.map(air => ({ air, key: this.mote(air) }));
     const img = this.dragon.img, unit = this.dragon.art.endsWith('-glaze') ? .5 : 1;
     // 只有本命合擊才附帶法術。主氣息畫在對手身邊，副氣息若有回春，另在我方冒芽。
@@ -437,9 +464,9 @@ export class BattleScene extends Phaser.Scene {
     this.exhale([breath]);
     this.time.delayedCall(this.d.still ? 0 : 380, () => {
       onHit();
-      if (enhanced && !this.d.still) chainLight(this, 'breath', this.foe.x, this.mid(this.foe), this.m);
+      if (enhanced && !this.quiet) chainLight(this, 'breath', this.foe.x, this.mid(this.foe), this.m);
       const air = BREATH[breath];
-      if (!this.d.still) scatter(this, this.d.foe, this.foe.img.x, this.mid(this.foe), this.m, this.h * .93, 'breath');
+      if (!this.quiet) scatter(this, this.d.foe, this.foe.img.x, this.mid(this.foe), this.m, this.h * .93, 'breath');
       this.hurt(this.foe, 'breath');
       this.label(this.foe.x, this.mid(this.foe) - 24, String(damage), air.color, 38);
     });
@@ -463,13 +490,22 @@ export class BattleScene extends Phaser.Scene {
       this.label(this.w / 2, this.h * .56, title + ' ' + damage, '#8f2d1b', 28);
       return;
     }
+    const cuts = [36, -42, 17], beat = (i: number) => 560 + i * 150;
+    if (this.calm) {
+      this.label(this.w / 2, this.h * .42, title, '#8f2d1b');
+      this.time.delayedCall(beat(cuts.length - 1), () => {
+        onHit();
+        this.label(this.foe.x, this.mid(this.foe) - 30, String(damage), '#8f2d1b');
+      });
+      return;
+    }
     const dim = this.add.rectangle(-20, -20, this.w + 40, this.h + 40, 0x1c0d08, 0.62).setOrigin(0).setDepth(1.5);
     this.label(this.w / 2, this.h * 0.42, title, '#8f2d1b', 34);
     this.pose(this.dragon, 'breath', 1000, 'idle'); this.pose(this.sylvie, 'windup', 520, 'idle');
     this.exhale(airs.length ? airs : [breathOf(this.d.foe.kind)], true, airs.length > 0);
     this.time.delayedCall(420, () => this.dash(this.sylvie, this.swordStep(), 420));
-    [36, -42, 17].forEach((angle, i) => this.time.delayedCall(560 + i * 150, () => {
-      const finish = i === 2;
+    cuts.forEach((angle, i) => this.time.delayedCall(beat(i), () => {
+      const finish = i === cuts.length - 1;
       this.pose(this.sylvie, i === 1 ? 'guard' : 'attack', 320, 'idle');
       this.blade(angle, finish ? 'finish' : 'cut');
       this.hurt(this.foe, finish ? 'finish' : 'cut');
@@ -486,20 +522,20 @@ export class BattleScene extends Phaser.Scene {
   guard(enhanced = false): void {
     this.pose(this.sylvie, 'guard', 700, 'idle');
     this.syncWard(true);
-    if (enhanced && !this.d.still) {
+    if (enhanced && !this.quiet) {
       const { x, y, scale } = wardFrame(this.w, this.h, this.m, this.dragon);
       chainLight(this, 'guard', x - 80 * scale, y, this.m);
     }
   }
   /** 夥伴開場保護與土息也會授盾，但不應搶走龍息或揮劍的姿勢。 */
   syncWard(active: boolean): void {
-    if (active && !this.ward) this.ward = raiseWard(this, wardFrame(this.w, this.h, this.m, this.dragon), this.d.still);
+    if (active && !this.ward) this.ward = raiseWard(this, wardFrame(this.w, this.h, this.m, this.dragon), this.quiet);
     if (!active && this.ward) { lowerWard(this, this.ward, false); this.ward = null; }
   }
   private shieldEdge(): number { return wardFrame(this.w, this.h, this.m, this.dragon).x; }
   /** 大招和原本的 140ms 命中點同步，擋下時停在護盾上。 */
   private heavyEffect(blocked: boolean): (() => void) | undefined {
-    if (this.d.still) return;
+    if (this.quiet) return;
     const id = this.d.foe.id, x = blocked ? this.shieldEdge() : this.sylvie.x, y = this.mid(this.sylvie);
     const m = this.m, start = this.foe.x - .2 * m;
     const land = signatureStrike(this, id, m, { x: start, y: this.mid(this.foe) }, { x, y }, this.h * .93, blocked);
@@ -612,11 +648,11 @@ export class BattleScene extends Phaser.Scene {
           this.label(this.sylvie.x, this.sylvie.y - this.sylvie.tall - 16, '擋下了', '#8a6310', 25);
           const shield = this.ward;
           this.ward = null;
-          if (shield) lowerWard(this, shield, !this.d.still);
+          if (shield) lowerWard(this, shield, !this.quiet);
           return;
         }
         this.pose(this.sylvie, 'hurt', 480, 'idle'); this.pose(this.dragon, 'hurt', 480, 'idle');
-        if (!this.d.still && heavy) this.cameras.main.shake(145, .006);
+        if (!this.quiet && heavy) this.cameras.main.shake(145, .006);
         this.sparks(this.sylvie.x, this.mid(this.sylvie), -1, 0xd68338, heavy ? 1.25 : .85);
         this.hurt(this.sylvie, heavy ? 'heavy' : 'strike');
         this.hurt(this.dragon, heavy ? 'heavy' : 'strike');
@@ -628,6 +664,8 @@ export class BattleScene extends Phaser.Scene {
   stance(intent: Intent): void {
     this.aura?.stop(); this.aura = null;
     this.crest?.destroy(); this.crest = undefined;
+    // 安心模式由 BattlePanel 的文字預告保留招式、時機與傷害。
+    if (this.calm) return;
     const { img, art } = this.foe, ready = intent !== 'attack' && this.textures.exists(`${art}-charge`);
     if (this.textures.exists(`${art}-blank`)) img.setTexture(ready ? `${art}-charge` : `${art}-blank`);
     img.clearTint();
@@ -644,6 +682,7 @@ export class BattleScene extends Phaser.Scene {
     this.movement.get(this.foe)?.stop();
     img.setX(this.foe.x).setRotation(0);
     this.tweens.killTweensOf(img);
+    if (this.calm) return; // 留下進場的安全圖，復名文字由結算面板呈現。
     const key = [`${art}-restored`, `${art}-blank`, `${id}-restored`].find((k) => this.textures.exists(k))!;
     const whole = this.add.image(this.foe.x, this.d.foe.lift ? img.y : this.foe.y, key).setOrigin(.5, img.originY).setAlpha(0).setDepth(2);
     whole.setScale(img.displayWidth / whole.width);

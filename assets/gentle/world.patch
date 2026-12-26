@@ -1,0 +1,132 @@
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index a9e1df8f..3c1afbf5 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -19,4 +19,4 @@ import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
+ import { foes } from '../content.ts';
+-import { foeSkin } from '../battle-art.ts';
+-import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
++import { mapBody, mapFigure, mapFacing } from '../../../assets/gentle/world.ts';
++import { gentleName } from '../../../assets/gentle/display.ts';
+ import { isTooHard } from '../../engine/foe.ts';
+@@ -36,3 +36,3 @@ import { CYCLE as VISIT_CYCLE, errand, turnTo, type Turn } from '../../../assets
+ import { frameAt } from './gait.ts';
+-import { Blank, CYCLE, face, footShade, Pace, Party, stature } from './walker.ts';
++import { Blank, CYCLE, face as turnFigure, footShade, Pace, Party, stature } from './walker.ts';
+
+@@ -55,3 +55,5 @@ const PIN = { main: ['！', '#8f2d1b', 'icon-pin-main'], taken: ['！', '#2f5d7c
+ /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
+-interface Actor { visit?: Turn; shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; /** 走過的距離，用來推進步伐 */ went?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
++interface Actor { setPose?: ReturnType<typeof mapFigure>; visit?: Turn; shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; /** 走過的距離，用來推進步伐 */ went?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
++// 借用失名者立牌的角色轉身時沿用當前貼圖，不能由走路畫格換回舊模樣。
++const face: typeof turnFigure = (img, who, dx, dy, frame) => turnFigure(img, mapFacing(img, who), dx, dy, frame);
+ /** 人走到後面會變半透明的立牌 */
+@@ -283,4 +285,5 @@ export class ZoneScene extends Phaser.Scene {
+     if (foe && !this.textures.exists(detailOf(o, this.d.completed) ?? '')) {
+-      const img = this.stand(o.sprite, x, y - 3, 0.13, 0.95, 0);
+-      void foeOnMap(this.textures, foeSkin(foe.id, this.d.zone.id), o.sprite.endsWith('blank') ? 'blank' : 'restored').then((key) => { if (key && img.active) img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(o.height ?? foe.height)); });
++      const pose = o.sprite.endsWith('blank') ? 'blank' : 'restored';
++      const img = this.stand(mapBody(this.textures, foe.id, pose), x, y - 3, 0.13, 0.95, 0);
++      mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, pose);
+       return;
+@@ -291,2 +294,3 @@ export class ZoneScene extends Phaser.Scene {
+     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
++    if (foe) mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, o.sprite.endsWith('blank') ? 'blank' : 'restored', true);
+     if (!big && !this.d.room) this.sight.push(img);
+@@ -321,6 +325,8 @@ export class ZoneScene extends Phaser.Scene {
+       img.setScale(borrowed ?? drawn?.scale ?? stature(img, body, 64)); this.tinted.push(img);
+-      if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+-      const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) }, was = /^(.+)-(blank|restored)$/.exec(o.sprite);
++      const was = /^(.+)-(blank|restored)$/.exec(o.sprite), foe = was && foes.find(f => f.id === was[1]);
++      if (!foe && !o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
++      const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) };
+       // 以失名者模樣站在地圖上的角色（信使馬、酒杯小妖）用戰鬥的正式圖
+-      const foe = was && foes.find((f) => f.id === was[1]); if (foe && !(body.startsWith('detail-') && this.textures.exists(body))) this.dressFoe(actor, foe, was[2] as 'blank' | 'restored', true);
++      if (foe) actor.setPose = mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height,
++        o.sprite.endsWith('blank') ? 'blank' : 'restored', body.startsWith('detail-') && this.textures.exists(body));
+       if (SHEETS[body]) actor.shade = footShade(this, 22).setPosition(x, img.y).setDepth(img.depth - 1);
+@@ -331,8 +337,12 @@ export class ZoneScene extends Phaser.Scene {
+     const foe = this.d.foes.find((f) => f.id === o.foe)!, calm = this.d.calmed.includes(o.id);
+-    const img = this.add.image(x, y, `${foe.id}-${calm ? 'restored' : 'blank'}`).setOrigin(0.5, 0.95).setScale(0.13).setDepth(y), actor: Actor = { o, img, home: foot, goal: foot, stops, leg: 0, rest: 0 };
+-    this.tinted.push(img); this.dressFoe(actor, foe, calm ? 'restored' : 'blank');
++    const pose = calm ? 'restored' : 'blank', hard = isTooHard(foe.level, this.d.childGrade);
++    const img = this.add.image(x, y, mapBody(this.textures, foe.id, pose)).setOrigin(0.5, 0.95).setScale(0.13).setDepth(y), actor: Actor = { o, img, home: foot, goal: foot, stops, leg: 0, rest: 0 };
++    this.tinted.push(img);
+     if (!calm) {
+-      const hard = isTooHard(foe.level, this.d.childGrade);
+-      actor.tag = this.add.text(x, y - 62, hard ? '困難' : foe.name, { fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
++      actor.tag = this.add.text(x, y - 62, hard ? '困難' : gentleName(foe.id, foe.name), { fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
+     }
++    actor.setPose = mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, pose, false, rise => {
++      actor.rise = rise;
++      actor.tag?.setText(hard ? '困難' : gentleName(foe.id, foe.name)).setY(img.y - rise);
++    });
+     this.actors.push(actor);
+@@ -518,14 +528,2 @@ export class ZoneScene extends Phaser.Scene {
+
+-  /** 墨線圖先頂著，正式圖縮好就換上；名牌跟著身高移動 */
+-  private dressFoe(a: Actor, foe: Foe, pose: 'blank' | 'restored', always = false): void {
+-    const { img } = a;
+-    void foeOnMap(this.textures, foeSkin(foe.id, this.d.zone.id), pose).then((key) => {
+-      if (!key || !img.active || (!always && this.d.calmed.includes(a.o.id) !== (pose === 'restored'))) return;
+-      const tall = a.o.height ?? foe.height;
+-      img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(tall));
+-      a.rise = tall * PER_METER + 8;
+-      a.tag?.setY(img.y - a.rise);
+-    });
+-  }
+-
+   openChest(id: string): void {
+@@ -540,6 +538,5 @@ export class ZoneScene extends Phaser.Scene {
+     this.d.calmed.push(id);
+-    a.img.setTexture(`${a.o.foe}-restored`).setScale(0.13);
+-    this.dressFoe(a, this.d.foes.find((f) => f.id === a.o.foe)!, 'restored');
+     a.tag?.destroy();
+     delete a.tag;
++    a.setPose?.('restored');
+   }
+@@ -552,3 +549,3 @@ export class ZoneScene extends Phaser.Scene {
+     const pose = !a.o.path && gestureFrame(a.o.id, near, time, this.d.still, this.d.completed);
+-    if (pose && this.textures.exists(pose)) {
++    if (pose && !a.setPose && this.textures.exists(pose)) {
+       if (img.texture.key !== pose) img.setTexture(pose);
+diff --git a/src/ui/world/foe-map.ts b/src/ui/world/foe-map.ts
+index d8b28a8f..797b5b00 100644
+--- a/src/ui/world/foe-map.ts
++++ b/src/ui/world/foe-map.ts
+@@ -3,3 +3,3 @@ import { PER_METER } from '../../../assets/map/scale.ts';
+ import type Phaser from 'phaser';
+-import { FOES } from '../battle-art.ts';
++import { FOES, gentleUrl } from '../battle-art.ts';
+ import { loadImage } from './figures.ts';
+@@ -8,3 +8,5 @@ export { PER_METER };
+ const TALL = 200;
+-const busy = new Map<string, Promise<string | null>>();
++const gentleKeys = new Map<string, string>();
++// 不同遊戲實例有各自的貼圖庫。舊存檔仍在下載的圖不可誤當成新實例已經載好。
++const pending = new WeakMap<Phaser.Textures.TextureManager, Map<string, Promise<string | null>>>();
+
+@@ -12,7 +14,20 @@ const busy = new Map<string, Promise<string | null>>();
+ export function foeOnMap(textures: Phaser.Textures.TextureManager, id: string, pose: 'blank' | 'restored'): Promise<string | null> {
+-  const key = `map-${id}-${pose}`, url = FOES[id]?.[pose];
+-  if (textures.exists(key)) return Promise.resolve(key);
++  // 安心版兩種狀態共用同一張縮圖，鍵名與一般版分開。
++  const safe = id.startsWith('gentle-');
++  const url = safe ? gentleUrl(id) : FOES[id]?.[pose];
+   if (!url) return Promise.resolve(null);
++  // 借同一張安心原畫的角色共用縮圖，各自的顯示高度仍依角色設定。
++  const key = safe ? gentleKeys.get(url) ?? 'map-' + id : `map-${id}-${pose}`;
++  if (safe) gentleKeys.set(url, key);
++  if (textures.exists(key)) return Promise.resolve(key);
++  let busy = pending.get(textures);
++  if (!busy) pending.set(textures, busy = new Map());
+   let job = busy.get(key);
+-  if (!job) busy.set(key, (job = loadImage(url).then((img) => { textures.addCanvas(key, shrink(img)); return key; }, () => null).finally(() => busy.delete(key))));
++  if (!job) {
++    job = loadImage(url).then(img => {
++      if (!textures.exists(key)) textures.addCanvas(key, shrink(img));
++      return key;
++    }).catch(() => null).finally(() => busy.delete(key));
++    busy.set(key, job);
++  }
+   return job;
