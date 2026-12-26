@@ -1,0 +1,707 @@
+{
+  "questId": "m7-house-to-house",
+  "title": "搬小凳子去問人家",
+  "curriculum": [
+    "國 Bd-IV-1",
+    "英 D-IV-2",
+    "社 公Bc-IV-3",
+    "數 N-7-6"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 9,
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "排隊的人",
+  "note": "棚子的牌子換過了。想問事情的，先去問隔壁；隔壁不知道，你陪他去。",
+  "needs": [
+    "done:m7-high-chair"
+  ],
+  "cast": {
+    "maree": "瑪芮",
+    "cyrus": "賽勒斯",
+    "rose": "蘿絲",
+    "linnie": "林妮",
+    "waiting-man": "喝茶的人",
+    "apprentice": "諾拉",
+    "dirk": "迪爾克",
+    "joyi": "喬依",
+    "joyi-mother": "灰頭巾的太太",
+    "gelo": "葛洛",
+    "sura": "蘇拉",
+    "granny-ink": "汀娜",
+    "isolde": "伊索德",
+    "luka": "布告板旁邊的人",
+    "grinder-grey": "葛瑞"
+  },
+  "beats": [
+    {
+      "object": "ask-line",
+      "at": "a01",
+      "until": "b01",
+      "objective": "第一個來的人走了兩天的路。這一次，換一個辦法"
+    },
+    {
+      "object": "square-well7",
+      "at": "b01",
+      "until": "c01",
+      "objective": "葛洛和蘇拉又吵起來了，聽說牆自己會動。去井邊看看"
+    },
+    {
+      "object": "bread-shop7",
+      "at": "c01",
+      "until": "d01",
+      "objective": "把小凳子搬到人家門口，問他們那一頁該怎麼寫"
+    },
+    {
+      "object": "nora7",
+      "at": "d01",
+      "objective": "諾拉要登記，問你這本書叫什麼名字。上樓找她"
+    }
+  ],
+  "changes": [
+    {
+      "object": "ask-line",
+      "talk": [
+        "牌子換成了「請先問隔壁」。底下兩張凳子每天換人坐，今天是賣掃帚的和做鞋子的，兩個人聊得忘了招呼客人。"
+      ]
+    },
+    {
+      "object": "square-well7",
+      "talk": [
+        "井旁邊那兩戶人家中間，牆矮了三塊磚。三塊磚疊在底下，剛好坐一個人。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "你把「請問補頁人」那塊牌子拿下來，翻到背面，寫了一行新的，再掛回去。小龍替你扶著竹竿，扶得很認真，牠昨天終於去河邊丟過石頭了，丟了一整個下午。",
+      "en": "You take down the sign from the stall. You turn it over, write something new on the back, and hang it up again. The dragon holds the pole for you. Yesterday, at last, you went to the river together and threw stones all afternoon.",
+      "listen": "yesterday",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "第一個來的人叫迪爾克，種麥子的。他的鞋底都磨穿了，褲腳上全是泥。他抬頭把新的牌子念了一遍，臉一點一點紅起來。",
+      "en": "The first man in line is called Dirk, and he grows wheat. There are holes in his shoes and mud on his trousers. He looks up and reads the new sign. His face slowly turns red.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dirk",
+      "text": "「請先問隔壁。」……我走了兩天！兩天！我要是想問隔壁，我在家裡問就好了！",
+      "en": "\"Please ask next door first.\" I've walked for two days! Two days! If I'd wanted to ask next door, I could have stayed at home!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "他說得沒有錯。要是你走了兩天，看見這一行字，你也會很生氣。你跟他說對不起，問他怎麼了，叫什麼名字，家裡種了幾塊田。這三件事，上個月你一件也沒有問過別人。",
+      "en": "He's quite right to be angry. You tell him you're sorry. Then you ask him what his name is, and what's wrong, and how many fields he has. Last month you never asked anybody any of those things.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dirk",
+      "text": "……三塊。麥子的葉子上長了黑點，一塊傳一塊。我爸爸說燒掉，我哥哥說澆水。你就跟我說哪一個對，我好回家。",
+      "en": "Three. There are black spots on the wheat, and they're going from field to field. My father says burn it. My brother says water it. Just tell me which one is right, and I'll go home.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你在石磨鎮看過黑點，看過一次。你想說燒掉，嘴巴都張開了。你又想到，那年巴特的田是黏土，他的田是什麼土，你不知道。你說，我不太確定。我陪你去問，走一條街就好，好不好？",
+      "en": "You saw black spots like that once, in Stone Mill Town. \"Burn it\" is almost out of your mouth. But that was a different field, and a different sort of earth. \"I'm not sure,\" you say. \"I'll go with you and ask. It's only one street more.\"",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "迪爾克瞪著你看。他後面的人也瞪著你看。補頁人說他不確定，這是第一次。你的耳朵有點熱，可是地板沒有裂開，太陽也還在。",
+      "en": "Dirk stares at you. The people behind him stare at you, too. The page-mender isn't sure! Your ears feel hot. But the ground doesn't open, and the sun is still there.",
+      "listen": "stares",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "再多走一條街",
+      "text": "棚子隔壁是燭匠，燭匠不知道。他很想幫忙，把迪爾克的手翻過來看，說你的手指甲也有一點黑，迪爾克說那是泥巴。燭匠的隔壁是賣線的，賣線的說，我不種東西，我家的蔥都是自己死掉的，上個月死了一排，這個月又死了一排，不過巷子底那位貝拉奶奶，院子裡的花開得比誰都好。\n\n「我在這條街上住了十四年，」你跟小龍說，「我不知道巷子底住著一位貝拉奶奶。」\n\n「你都用跑的。」小龍說。\n\n貝拉奶奶的門口擺著十一個花盆，每一盆都轉過半圈，讓花晒得到太陽。你每天從巷口跑過去，跑了這麼多年，一盆也沒有看過。\n\n迪爾克走在後面，踢著一顆石頭，嘴裡一直唸，說他回去一定要跟全村的人講，城裡的補頁人什麼都不懂。你聽見了，沒有回頭。過了一下，他自己又說，不過他有承認啦。\n\n貝拉奶奶正在剪枝。她看見一個滿腳泥巴的男人、一個你、一條龍，還有八個跟來看熱鬧的，把剪刀收起來，問誰要喝水。\n\n迪爾克說他不喝水，他要問黑點。\n\n「帶來了嗎？」貝拉奶奶問。\n\n他從懷裡掏出一片葉子，包在手帕裡，包了三層。貝拉奶奶把葉子舉高，對著光看，聞了聞，用指甲在黑點上刮。刮下來的是粉。\n\n「我嫁來城裡以前，家裡也種麥子。」她說，「刮得下來，就是長在外面的。刮不下來，才是裡面壞了。你爸爸看過刮不下來的，你哥哥看過刮得下來的，所以他們兩個才會吵。」\n\n迪爾克的嘴巴張得大大的。他說，他們吵了一個月，都快不同桌吃飯了。\n\n「有黑點的拔掉，燒了。沒有黑點的不要再澆水，讓風吹得到。」貝拉奶奶說，「你隔壁沒有人種麥子嗎？」\n\n迪爾克低頭看自己的鞋。\n\n有，他說。隔壁是老摩根家，兩家的田就隔一條水溝。三年前水溝改了道，兩家吵過一次，從那時候起，看見面都把頭轉開。他說到這裡停了一下。\n\n「他們家的麥子，今年沒有黑點。」迪爾克說得很慢，「我看見的。我每天都看見。」\n\n「那你怎麼不去問他？」小龍問。\n\n迪爾克沒有說話。過了一會兒，他說，所以我才走了兩天來這裡啊。\n\n貝拉奶奶笑了。她說水錢不用付，不過她院子的門壞了，關不起來，貓一直跑掉。迪爾克蹲下去看那扇門，看了兩眼，說這個簡單，去跟人家借了鎚子。他修門，你扶著，小龍負責把貓抓回來。貓不太願意，小龍的鼻子上多了三條線，牠一直問大家看不看得出來。迪爾克一面敲釘子，一面問你，你家隔壁住誰？你說左邊賣掃帚，右邊空著。他說空著也好，不會吵架。敲了兩下，又說，空著也不好。\n\n他說，水溝改道那天，其實是他先丟的石頭。丟完他就後悔了，可是老摩根的太太站在門口看，他不好意思過去說。拖過一個秋天，就更不好意思了。第二年老摩根生病，躺了一個月，他們家還是從別的村子聽來的。他說完，把釘子敲進去，敲得比剛才輕。\n\n修好已經中午了，貝拉奶奶煮了麵。迪爾克吃了三碗，吃得滿頭是汗，一面吃一面說，他爸爸的脾氣，他哥哥的脾氣，還有老摩根從前會借他們家牛，牛很兇，只聽老摩根的話。有一次牛跑到他們家田裡，他爸爸怎麼拉都拉不動，老摩根站在水溝那邊喊了一聲，牛就自己走回去了，走得好乖，他們兩家站在那裡笑了好久。那是水溝改道以前的事。他說，明天走回去，剛好是傍晚，老摩根那時候會坐在水溝邊洗腳。\n\n「那我要說什麼？」他忽然問你。\n\n這種問題你本來很會答。你想了想，說你也不知道，你沒有見過老摩根。\n\n「你可以問牛啊。」小龍說。\n\n後來的事是別人告訴你的。半個月以後，停石村來了一個人，帶了一袋豆子給貝拉奶奶，說是兩家一起送的。那個人說，那天傍晚迪爾克在水溝邊站了好久，天都黑了，他才開口說，欸，你們家的牛還兇不兇？\n\n老摩根說，兇啊。\n\n然後兩家就一起吃晚餐了。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你走回棚子，才過了一個上午，你只問完一個人。隊伍還在那裡，有人等得不耐煩，回家了。奇怪的是，也有人沒有走，他們前後兩個聊起來了，聊一聊，其中一個拍拍屁股，說他問好了。",
+      "en": "It has taken you the whole morning to help one person. When you get back, some of the others have given up and gone home. But some of them have started to talk to each other. One man gets up. \"It's all right,\" he says. \"She knew the answer.\"",
+      "listen": "morning",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "排在第三個的，穿一條藍裙子，木底鞋，一個人來的。你認得那雙手。你把凳子擦乾淨請她坐，先問了一句你欠她很久的話，請問妳叫什麼名字？",
+      "en": "The third in line is wearing a blue skirt and wooden shoes. She has come by herself. You know those hands. You wipe the stool for her. Then you ask the thing you should have asked her weeks ago. \"What's your name?\"",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "joyi",
+      "text": "喬依。……上次你說的那個，我沒有照做。我回家以後，跟我媽媽三天沒有說話。",
+      "en": "Joyi. I didn't do what you said last time. I went home, and I didn't speak to my mother for three days.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你說，上次我應該先問妳的。妳那時候想說什麼？喬依看了看自己的手，把它們翻過來。指頭上的疤有新的，也有舊的，一點一點。",
+      "en": "\"I should have asked you first,\" you say. \"What did you want to say that day?\" Joyi looks at her hands and turns them over. There are old burns on her fingers, and new ones, too.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "joyi",
+      "text": "我想打鐵。我每天晚上去奧拉夫的打鐵舖幫忙，去了一年，我媽媽以為我去學繡花。……我會打鉤子了，直的那種也會。",
+      "en": "I want to be a blacksmith. I've been helping Olaf at his forge every evening for a year. My mother thinks I'm learning to sew. I can make hooks now.",
+      "listen": "blacksmith",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "她說完，呼了好大一口氣。你發現灰頭巾的太太就站在棚子的柱子後面，不知道跟來多久了，手裡還抓著一條沒有晒的床單。",
+      "en": "She lets out a long breath. And then you see that her mother is standing behind the post. She must have followed her daughter here. She still has a wet sheet in her hand.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "joyi-mother",
+      "text": "繡花！我還跟隔壁說妳繡得好！……我爸爸就是打鐵的，妳知不知道？一塊火星子跳進他眼睛裡，他後來走路都要摸牆。妳才十八歲！",
+      "en": "Sewing! And I told the neighbours how good you were! My father was a blacksmith. Did you know that? A spark jumped into his eye, and for the rest of his life he had to feel his way along the wall. You're eighteen!",
+      "listen": "spark",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "喬依愣住了，她從來沒有聽過外公是打鐵的。你本來有一句很好的話要說，看看她們兩個，就把它吞下去了。你站起來，把自己那張凳子推到灰頭巾的太太旁邊。",
+      "en": "Joyi has never heard this before. You have something very clever to say. You look at the two of them, and you don't say it. You stand up and push your own stool over to her mother.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "她們兩個面對面坐著，沒有人看你了。媽媽講外公的事，講到哭，喬依拿床單的角給她擦。喬依說，奧拉夫做了一個罩子，遮住眼睛的，她可不可以帶媽媽去看？媽媽沒有說好。她說，去看看是可以的。",
+      "en": "Now they are sitting face to face, and nobody is looking at you. The mother talks about her father until she cries. \"Olaf has made a thing to cover your eyes,\" says Joyi. \"Will you come and see it?\" Her mother doesn't say yes. \"I suppose I could look,\" she says.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "她們走到街角，喬依又跑回來。她說，那個做屋瓦的，她也去問過了。他說他不急，他家屋頂一年要用三千根釘子，正在愁沒有人打。",
+      "en": "At the corner, Joyi comes running back. She has talked to the young man who makes roof tiles, too. He says he's in no hurry. He needs three thousand nails a year, and he can't find anyone to make them.",
+      "listen": "nails",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "那天晚上林妮把舊簿子翻出來，第八題，「灰頭巾太太的女兒」劃掉，寫上喬依。最後一欄她寫得很擠：「想先學打鐵。她媽媽去看了，還沒有說好。」整本簿子，那是第一格有字的。",
+      "en": "That night Linnie gets out the old book. At number eight she crosses out \"daughter of the woman in the grey scarf\" and writes \"Joyi.\" Then she fills in the last box. In the whole book, it's the first one with anything in it.",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "皮普畫在柱子上的傳話表",
+      "text": "（用粉筆畫的。皮普說，這樣補頁人就可以去睡午覺了。）\n\n有一件事要告訴大家，一個人去說，要走到腳斷掉。\n換一個辦法：一個人去跟兩家說。每一家再去跟兩家說。\n\n第一輪　2 家\n第二輪　2×2＝4 家\n第三輪　2×2×2＝8 家\n第四輪　16 家\n第五輪　32 家\n第六輪　64 家\n\n（底下有人寫）六輪加起來是 126 家，比我們整條街還多！\n（再底下，米菈寫）我去試了。第三輪就傳錯了，「請先問隔壁」傳成「請先吻隔壁」。後來我叫大家聽完要先說一遍，就沒有再錯了。",
+      "questions": [
+        {
+          "id": "m7-house-to-house-p1-1",
+          "level": "interpret",
+          "prompt": "第六輪的 64，是把 2 乘了幾次？可以怎麼寫？",
+          "choices": [
+            "2 個 6 相乘，寫成 6 的 2 次方",
+            "6 個 2 相乘，寫成 2 的 6 次方",
+            "6 個 2 相加，寫成 2×6",
+            "64 個 2 相乘，寫成 2 的 64 次方"
+          ],
+          "answer": 1,
+          "explanation": "每多一輪就再乘一個 2，第六輪是 2×2×2×2×2×2＝64，寫成 2 的 6 次方。2×6 只有 12，6 的 2 次方是 36。"
+        },
+        {
+          "id": "m7-house-to-house-p1-2",
+          "level": "infer",
+          "prompt": "照這個辦法再傳一輪，第七輪會有幾家？",
+          "choices": [
+            "66 家",
+            "126 家",
+            "128 家",
+            "70 家"
+          ],
+          "answer": 2,
+          "explanation": "第七輪是第六輪的兩倍，64×2＝128。126 是前面六輪全部加起來的數目。"
+        },
+        {
+          "id": "m7-house-to-house-p1-3",
+          "level": "evaluate",
+          "prompt": "米菈說聽完要先說一遍。為什麼這個辦法特別需要這樣做？",
+          "choices": [
+            "說兩遍，可以讓每一輪多出兩家來",
+            "因為大家本來都不想聽別人說話",
+            "因為粉筆寫的字過了一天就會不見",
+            "一家聽錯，後面跟著他聽的每一家都會錯"
+          ],
+          "answer": 3,
+          "explanation": "每一家都要再傳給兩家。第三輪錯了一家，第六輪就會有八家跟著錯，所以要在傳出去以前先對一遍。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "五月初，井邊又吵起來了。你還沒有走到就聽見葛洛的聲音，蘇拉的聲音，還有第三個聲音，低低的，咕嚕咕嚕的，好像一塊大石頭在地上磨。",
+      "en": "It's early May, and there is shouting at the well again. You can hear Gelo from the end of the street, and then Sura. And there's a third voice, very low, like a big stone rolling over the ground.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "gelo",
+      "text": "牠昨天晚上走到我的床邊來！我一睜開眼睛，一道牆！",
+      "en": "It came right up to my bed last night! I opened my eyes, and there was a wall!",
+      "listen": "bed",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "sura",
+      "text": "牠也來過我家！牠站在廚房裡，我叫牠讓一讓，牠就往我身上倒！",
+      "en": "It came to my house, too! It stood in my kitchen. I asked it to move, and it fell on me!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "牆真的不在原來的地方。它站在水井旁邊，歪歪的，先往左邊靠，左邊沒有人，又往右邊靠。最上面那三塊磚一直抖。地上拖出兩條長長的痕跡。",
+      "en": "The wall is not where it used to be. It's standing next to the well. It leans to the left, but there's nobody there, and so it leans to the right. The three bricks at the top are shaking.",
+      "listen": "standing",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你走過去，用手摸摸黃色的灰泥。它是熱的。那個低低的聲音停了一下，然後從磚頭縫裡冒出來，問了一句話。它問的是：「我是誰家的？」",
+      "en": "You go up to it and put your hand on the old yellow clay. It feels warm. The low voice stops. Then it speaks again from between the bricks. It's asking you something. \"Whose am I?\"",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "葛洛說，當然是我家的！蘇拉說，當然是我家的！牆聽見左邊，就往左邊倒，聽見右邊，就往右邊倒，愈倒愈快。上一次你跳下來宣布答案的時候，它也在聽。你跟大家喊，往後退！",
+      "en": "\"Mine, of course!\" says Gelo. \"Mine, of course!\" says Sura. The wall leans to one side, and then to the other, faster and faster. The last time, when you gave your answer to the crowd, it must have been listening, too. \"Get back, everyone!\" you shout.",
+      "next": "bt1"
+    },
+    "bt1": {
+      "type": "battle",
+      "foe": "leaning-wall",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "灰塵落下來，牆站在水井旁邊喘氣，如果牆會喘氣的話。最底下那一排磚上，有一行小字亮了起來，矮矮的，要趴在地上才看得見：「兩家都可以靠著歇」。",
+      "en": "The dust settles. The wall stands beside the well, out of breath, if a wall can be out of breath. Some small words begin to shine in the lowest row of bricks. You have to lie on the ground to read them. \"Both houses can lean here and rest.\"",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "sura",
+      "text": "……這是我阿嬤的字。她寫字都寫得很低，因為她喜歡坐在地上寫。",
+      "en": "That's my grandmother's writing. She always wrote low down, because she liked to sit on the ground.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "gelo",
+      "text": "後面那個「歇」，是我爸爸的。他寫什麼都像在縫鞋子，一針一針的。",
+      "en": "The last word is my father's. He wrote the way he sewed. Look, you can see the stitches.",
+      "listen": "stitches",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "兩個人都趴在地上看，頭差一點撞在一起。你把手放在口袋裡，抓住裡面那顆豆子，忍著不說話。上一次你答得太快了，你還欠他們一個問題。你問，那三塊磚，是為了什麼放上去的？",
+      "en": "They are both lying on the ground now, with their heads almost touching. You hold on to the bean in your pocket and keep quiet for a bit. Last time you answered too soon. \"Those three bricks,\" you say at last. \"What did you put them there for?\"",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "gelo",
+      "text": "……第一塊是我放的。我太太走了以後，我下午都睡在院子裡。我不想給人家看到。",
+      "en": "I put up the first one. After my wife died, I used to lie out in the yard in the afternoons. I didn't want anyone to see me.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "sura",
+      "text": "我以為你在生我的氣。我從前每天從牆上遞米糕給你們，有一天忽然多了一塊磚，手伸不過去。……我就想，好啊，我也放。我說是因為貓。",
+      "en": "I thought you were angry with me. I used to pass you rice cakes over the wall every day. Then one morning there was a brick there, and I couldn't reach. So I thought, all right, I'll put one up, too. I said it was because of the cats.",
+      "listen": "reach",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "葛洛沒有說話。他坐起來，拍身上的灰，拍了很久，後來小聲問，今天有米糕嗎？蘇拉說有，不過昨天的，有一點硬。他說，硬的好。",
+      "en": "Gelo doesn't say anything. He sits up and brushes the dust off his clothes for a very long time. Then he asks in a small voice, \"Are there any rice cakes today?\" \"Only yesterday's,\" says Sura. \"They're a bit hard.\" \"I like them hard,\" he says.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "牆聽到這裡，自己動了。它慢慢地、很小心地走回兩家中間，走到門口還側過身子，怕撞到蘇拉的花盆。最上面那三塊磚一塊一塊跳下來，疊在牆腳，剛好坐一個人。",
+      "en": "When the wall hears this, it begins to move. It walks slowly back to its place between the two houses, and at the gate it turns sideways, so as not to hit Sura's flowerpots. The three bricks jump down, one by one, and make a little seat at the bottom.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠最後到底是誰家的？",
+      "en": "So whose is it, in the end?",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "你說，你去問牠。小龍真的跑去問了，耳朵貼在牆上聽。牠聽了好久，回來跟你說，牠說牠想先睡一下。",
+      "en": "\"Go and ask it,\" you say. The dragon really does. It puts its ear to the bricks and listens for a long time. Then it comes back. \"It says it wants to have a sleep first,\" it tells you.",
+      "listen": "bricks",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "還有一件事，你想了好幾個月，一直不敢開始。五條紙邊還攤在圓桌上，圍著中間那塊空白。八月以前，那一頁要寫。可是要寫什麼？",
+      "en": "There's one more thing. You've been afraid to start it for months. On the round table, the five strips of paper lie around an empty space. By August, that page must be written. But what should it say?",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "五位塔主各有各的說法。賽勒斯已經替你擬了一句，寫在很好的紙上：「四百一十二年冬，河水改道，灰渡受災。」一個錯字也沒有。你念了三遍，念不出來哪裡不對，只覺得冷。",
+      "en": "The masters each have their own idea. Cyrus has already written a sentence for you, on very good paper. \"In the winter of 412 the river changed its course, and Greyferry suffered.\" There isn't one mistake in it. You read it three times. You can't say what's wrong with it. You only feel cold.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "這一句，誰都不會反對。……你去問，每個人說的都不一樣，到時候你要抄誰的？",
+      "en": "Nobody could say no to that sentence. If you go and ask people, they'll all tell you something different. Whose will you copy then?",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你說你不知道。隔天早上，你把小凳子夾在手臂底下，下了樓。小龍背著紙，林妮拿著筆，喝茶的人說他沒有事，也想跟著走走。",
+      "en": "\"I don't know,\" you tell him. Next morning you put the small stool under your arm and go down the stairs. The dragon carries the paper, and Linnie has the pens. The tea man has nothing to do, he says. He might as well come for a walk.",
+      "next": "c1"
+    },
+    "c1": {
+      "type": "choice",
+      "prompt": "街上有那麼多扇門。你先去敲哪一家？",
+      "options": [
+        {
+          "text": "蘿絲的麵包店，門口已經有人在排隊",
+          "next": "c05a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "start-bread"
+            }
+          ]
+        },
+        {
+          "text": "北坡汀娜的房子，藍門那一家從前是她的鄰居",
+          "next": "c05b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "start-door"
+            }
+          ]
+        },
+        {
+          "text": "城牆邊的棚子，葛瑞在那裡磨刀，他坐過那條小漁船",
+          "next": "c05c",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "start-boat"
+            }
+          ]
+        }
+      ]
+    },
+    "c05a": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "灰渡的人喔？他們冬天會來買麵包，一個人都買兩個。……一個要在路上吃的。我問過，路那麼遠，不吃會冷。你就寫這個，行不行？",
+      "en": "Greyferry people? They used to come in the winter and buy bread. Always two each. One was to eat on the way home, they told me, because it was so far and so cold. Can you write that?",
+      "listen": "bread",
+      "next": "c06a"
+    },
+    "c06a": {
+      "type": "narration",
+      "text": "你把小凳子放在烤爐旁邊，坐下來寫。那是第一句。蘿絲的小孫子趴在你的膝蓋上看，手指沾了糖粉，把「兩個」那兩個字按得黏黏的。",
+      "en": "You put your stool next to the oven and write it down. That's the first one. Rose's little grandson leans on your knee to watch. He has sugar on his fingers, and soon it's all over the paper.",
+      "next": "c07"
+    },
+    "c05b": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "藍門那一家啊。門檻有一塊會鬆，他講要修，講了三年。你寫，請大家過門檻小心。……我每次都差一點跌倒，跌了我就罵，罵了他就笑。",
+      "en": "The house with the blue door. One of the boards at the door was loose. He was going to mend it. He said so for three years. Write that people must mind their feet. I nearly fell every time. I shouted at him, and he laughed.",
+      "next": "c06b"
+    },
+    "c06b": {
+      "type": "narration",
+      "text": "你把小凳子放在她的縫紉桌旁邊，坐下來寫。那是第一句。希爾薇站在窗子旁邊替兩個老人家換窗紙，背對著你們，她的手停了一下，再繼續貼。",
+      "en": "You put your stool by her table and write it down. That's the first one. Sylvie is by the window, putting up new paper for the old ladies, with her back to you. Her hands stop for a moment. Then they go on.",
+      "next": "c07"
+    },
+    "c05c": {
+      "type": "line",
+      "speaker": "grinder-grey",
+      "text": "三百六十步。從界石走到第一扇門。……你寫這個。我那時候坐在船上，看不見，我就想，這條路以後誰會走呢？寫下來，人家才找得到。",
+      "en": "Three hundred and sixty steps, from the border stone to the first door. Write that. I was sitting in the boat, and I can't see. I thought, who's ever going to walk that road again? If you write it down, they can find it.",
+      "next": "c06c"
+    },
+    "c06c": {
+      "type": "narration",
+      "text": "你把小凳子放在磨刀石旁邊，坐下來寫。那是第一句。葛瑞叫你念一遍給他聽，念完，他伸出手，摸了摸紙上還沒有乾的字，指頭黑了一塊。",
+      "en": "You put your stool by the grindstone and write it down. That's the first one. Grey asks you to read it to him. Then he puts out a hand and feels the wet words. It leaves his finger black.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你一家一家走。有時候一個早上走兩家，有時候走半家，因為那家的小孩要先給小龍看他的蟲子。你的小凳子很矮，坐在人家門口，大家要跟你說話就得蹲下來，蹲著蹲著，也就坐下來了。",
+      "en": "You go from door to door. Some mornings you visit two houses. Some mornings you only get halfway through one, because a child has to show the dragon his beetles first. Your stool is so low that people must bend down to talk to you. After a while they sit down, too.",
+      "listen": "beetles",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "有人要你寫塔主的名字，五個都要寫。隔壁的馬上說不可以。有一位老太爺說了一個下午，說的都是他的牙齒，快走的時候，他才在門邊講了一句，講得很輕，說那年，他也在人群裡喊了好。",
+      "en": "Some people want the names of all five masters in it. The house next door says no, never. One old man talks about his teeth for a whole afternoon. Only when you are leaving does he say it, very softly, at the door. That winter he was in the crowd, and he shouted \"Yes!\" with the rest.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "布告板旁邊站著一個男人，大概三十八歲，穿一件很舊的外套，天氣這麼熱也不脫。你認得他，有時候布告板上會多一張小小的紙，貼上去沒多久，字就淡了。他看著你的凳子，不肯坐。",
+      "en": "There is a man by the notice board. He's wearing a very old coat, and he won't take it off, though the day is hot. You've seen him before. Sometimes there's a small piece of paper on that board, and soon the words on it are gone. He looks at the stool, but he won't sit down.",
+      "listen": "notice",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "luka",
+      "text": "這件事可以寫。……不要寫我。",
+      "en": "You can write about it. Don't write about me.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "你問，那我寫「有一個人，不想留名字」，這樣可以嗎？他想了好久。他把外套拉緊，手按在胸口裡面的地方，好像那裡縫著什麼。然後他點頭，走掉了。",
+      "en": "\"Can I write, 'There was somebody who didn't want to leave his name'?\" you ask. He thinks for a long time. He pulls his coat tight and presses one hand to the inside of it, as if something were sewn there. Then he nods and walks away.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "走到第三十家，你在河邊看見一條船，倒過來放在架子上，一個很瘦的男人正在刷船底。你的臉熱起來了。你走過去，說，對不起，上次你還沒有說完，我就叫你賣掉。",
+      "en": "At number thirty you see a boat by the river, upside down on two blocks. A very thin man is painting the bottom of it. Your face goes hot. You go up to him. \"I'm sorry,\" you say. \"You hadn't finished, and I told you to sell it.\"",
+      "listen": "painting",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "他抬起頭，臉上沾了漆。他說，喔，沒有賣啊。那天我走到水井旁邊，愈想愈奇怪，你答得那麼快，一定是沒有聽到我說那塊板子。他用刷子指給你看，歪歪的，釘了七根釘子。",
+      "en": "He looks up. There's paint on his nose. \"Oh, I didn't sell it,\" he says. \"When I got to the well, I thought, he answered so fast, he can't have heard me about the board.\" He points with his brush. There it is. It's not straight, and it has seven nails in it.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "他問你要不要坐坐看。你們坐在倒過來的船上，他把那塊板子的事，從頭講了一遍給你聽。你寫下來的那一句只有九個字，是他教你的：「釘歪了，也沒有漏過水。」",
+      "en": "\"Come and sit,\" he says. So you sit on the boat, and he tells you the whole story of that board, from the beginning. The sentence you write down is quite short. \"We put it in crooked, and it never let in a drop.\"",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "妳長這麼高了",
+      "text": "希爾薇每個星期三去北坡吃晚餐。\n\n她說那裡的樓梯太陡，汀娜不該一個人提水，所以她是去提水的。伊索德說，她自己有手，提了三十年的水。汀娜住進隔壁的小房間以後，兩個老人家輪流煮，輪流嫌對方煮得太鹹，誰也不肯先承認，她們一個月裡沒有吵架的日子只有兩天，隔壁的小孩都學會了，在院子裡扮家家酒，一個喊鹹，一個喊不鹹。有一天還是因為伊索德喉嚨痛。\n\n那個星期三你也去了，抱著小凳子，問第三十六家。\n\n門一打開，汀娜抬起頭，看見希爾薇，手上的針停下來。\n\n「妳長這麼高了。」她說。\n\n你以為她忘記了。你記得上個星期三她也說過，一模一樣的一句。你看看希爾薇，希爾薇彎下腰，讓她摸得到頭頂，還自己把頭往旁邊側了一點。\n\n「嗯。」希爾薇說，「又長了一點。」\n\n後來伊索德在廚房裡跟你說，她沒有忘。汀娜每次都知道，可是她十八年沒有看，要一點一點補回來，一個星期補一次，還早得很。\n\n那天輪到汀娜煮，可是她說手痠，叫希爾薇去。希爾薇從腰帶後面拿出那根木湯勺，捲起袖子。你沒有事，就在旁邊洗蘿蔔。\n\n「這個要切厚一點。」她教你，「馬鈴薯薄一點。這樣才會一起熟。」\n\n你說好。你切了一塊，太薄，她拿起來看看，丟進自己嘴裡吃掉了，叫你再切。你切到第五塊，她才點頭。\n\n「火要多大？」\n\n「用聽的。」她把你的頭拉過去，靠近鍋子，「這樣咕嚕咕嚕，太大了。要嘟，嘟，嘟，像有人慢慢在走路。」\n\n「然後呢？」\n\n「然後等。」她說，「不要一直開蓋子。你去做別的，做到聞到香味，再回來。」\n\n「鹽呢？」\n\n「最後。」她把一小撮鹽放在你手心裡，「不可以抓了就放。先嚐一口，放一點，再嚐一口。我爸爸都是抓了就放，所以我們家的湯很鹹。」她說我爸爸的時候，聲音很平常，像隔壁房間有人在那裡一樣。\n\n你照著做。你嚐一口，放一點，再嚐一口。你問她，幹麼教我這個？\n\n「你十四歲了。」希爾薇說，「總要有一樣拿得出來的。」\n\n她把湯勺洗乾淨，沒有插回腰帶上。她把它掛在伊索德的爐子旁邊，那裡有一根釘子，不知道是什麼時候釘的。\n\n等湯的時候，你才想起來你是來問第三十六家的。你問伊索德，那一頁該怎麼寫。她把圍裙摺起來又打開，想了好一陣子。\n\n「那年冬天，我先生早上去守門，抱回來一個孩子，燒得好燙，沒有人知道她從哪裡來。」她說，「我不會看病，我就先煮了一鍋湯。你寫湯就好，不要寫我。」\n\n「她有沒有喝？」汀娜問。\n\n「喝了三碗。」\n\n「沒有嫌鹹？」\n\n「她那時候還不會說話。」\n\n汀娜點點頭，把那根針又穿了回去。希爾薇在旁邊擦鍋蓋，擦了好久，那個鍋蓋本來就是乾的。\n\n小龍聞到香味，從院子裡衝進來，嘴裡含著一顆石頭，黃黃的，沾著泥巴。牠把石頭吐在希爾薇的靴子上，口水牽得好長。\n\n「這個像不像？」牠問，「上次去河邊撿的。我找了好多天，找不到更像的了。」\n\n希爾薇蹲下去，把石頭擦乾，拿到燈底下看。石頭的一邊有一塊深色，像耳朵。她看了很久，然後走到窗臺前面。窗臺上排著五顆石頭，有大有小，家裡四個人，一隻貓。她把黃的那一顆放在最旁邊，退後一步。\n\n「第六顆。」汀娜說。\n\n「牠都睡門口。」希爾薇把它轉了一下，轉成臉朝外，「要這樣放。」\n\n吃飯的時候，汀娜喝了一口湯，放下湯匙。你緊張得不敢動。\n\n「太鹹。」她說。\n\n她喝了三碗，還把鍋底刮乾淨。\n\n飯後希爾薇在院子裡晒碗，嘴裡小聲地唱，月亮下河，洗她的銀梳。汀娜坐在門檻上，沒有開燈，等她唱完第三句，就接上去：「天光進前，逐家轉來。」一個唱，一個接，唱了兩遍，伊索德在屋子裡敲敲窗戶，說隔壁的小孩睡了。\n\n走的時候，汀娜站在門口，跟每個星期三一樣，把手搭在希爾薇的手肘上。\n\n「後擺閣來。」她說，下次再來。\n\n「好。」希爾薇說。\n\n你們走下山坡，走到轉角，你回頭看，門還開著，裡面的光一直鋪到路上。",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "第四十一家問完，是五月二十日。你把紙一張一張攤在圓桌上，四十一句話，蓋滿了整張桌子。喝茶的人站在桌子旁邊看，從這一頭看到那一頭，走了好幾圈。",
+      "en": "On the twentieth of May you finish the forty-first house. You lay the papers out on the round table, and they cover it from edge to edge. The tea man walks round and round, reading.",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "四十一句話（選十二句）",
+      "text": "（問的是同一件事：四百一十二年冬天，灰渡那一頁，該怎麼寫？）\n\n一、寫他們那天有東西吃。（賣線的）\n二、寫燈。寫那天晚上沒有燈。（燭匠）\n三、寫名字。不夠寫，就把字寫小一點。（北坡，縫名冊的）\n四、寫塔主的名字，五個都要寫。誰蓋的章，誰就要在上面。（城牆邊的老兵）\n五、不要寫塔主的名字。寫了，大家就會說，喔，是他們，然後把書合起來。（衡塔退休的書記）\n六、寫清楚走幾步，以後的人才找得到。（磨刀的）\n七、不要寫。寫了，孩子們晚上會睡不著。（修屋頂的）\n八、要寫。我現在就睡不著，因為你們每次都講到一半。（修屋頂的女兒，九歲）\n九、寫那年雪很大。（洗衣店）\n十、雪哪有很大。不要拿雪當理由。（洗衣店隔壁）\n十一、這件事可以寫。不要寫我。（有一個人，不想留名字）\n十二、我那時候在人群裡。有人喊好，我也跟著喊。這個也要寫嗎？（牙齒痛的老先生）",
+      "questions": [
+        {
+          "id": "m7-house-to-house-p2-1",
+          "level": "retrieve",
+          "prompt": "第七句和第八句是同一戶人家說的。八號為什麼說「要寫」？",
+          "choices": [
+            "她在學堂要交一篇作文",
+            "她覺得爸爸寫的字很漂亮",
+            "大人每次都講到一半，她反而睡不著",
+            "她想看自己的名字印在書上"
+          ],
+          "answer": 2,
+          "explanation": "爸爸怕寫了孩子會睡不著，女兒說她現在就睡不著，因為大人講到一半就停住。"
+        },
+        {
+          "id": "m7-house-to-house-p2-2",
+          "level": "interpret",
+          "prompt": "第四句和第五句說法相反。他們兩個人擔心的，有什麼地方一樣？",
+          "choices": [
+            "都怕那件事沒有人好好負起責任",
+            "都怕塔主知道是誰說的話",
+            "都怕紙太小，寫不下五個名字",
+            "都怕寫錯了塔主的名字"
+          ],
+          "answer": 0,
+          "explanation": "老兵要寫名字，是怕蓋章的人躲掉。書記不要寫名字，是怕大家把事情全推給五個人，自己就不用想了。"
+        },
+        {
+          "id": "m7-house-to-house-p2-3",
+          "level": "evaluate",
+          "prompt": "如果只抄賽勒斯那一句「河水改道，灰渡受災」，十二句裡面哪一句的事情會完全看不見？",
+          "choices": [
+            "沒有一句，那一句全部說到了",
+            "十二，有人跟著喊了好",
+            "九，因為雪和河水是同一件事",
+            "六，因為三百六十步寫在那一句裡面"
+          ],
+          "answer": 1,
+          "explanation": "那一句說的是河，是天災。人群裡有人喊好、他也跟著喊，這是人做的事，那一句裡找不到。燈、麵包和步數也都不見了。"
+        }
+      ],
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "……九跟十，雪到底大不大？你總要查清楚一個。",
+      "en": "Nine and ten. Was the snow heavy, or wasn't it? You'll have to find out which.",
+      "listen": "snow",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "你說，可以去查。伊蓮那裡有那年的天氣單子。可是查到了，另外那一句也不拿掉，留在旁邊。賽勒斯拿起第十二句，看了又看。他那年也在廣場上。他是站在臺子上面的那一個。",
+      "en": "\"We can look it up,\" you say. \"Elaine has the weather notes for that year. But I'll keep the other one, too, next to it.\" Cyrus picks up number twelve and reads it again and again. He was in the square that winter, too. He was one of those on the platform.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "這位老先生，……牙齒現在好一點了嗎？",
+      "en": "This old gentleman. Are his teeth any better?",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "你說，沒有，拔了兩顆。賽勒斯把紙放回去，放在第十一句和第十三句中間，用手指推正。隔天有人看見他提著一盒軟的梨子糕，在城牆邊問路。",
+      "en": "\"No,\" you say. \"They pulled out two of them.\" Cyrus puts the paper back in its place and makes it straight with one finger. The next day somebody sees him by the city wall with a box of soft pear cakes, asking the way.",
+      "next": "c19a"
+    },
+    "c19a": {
+      "type": "narration",
+      "text": "那個星期，他的桌上多了一個陶罐。是裴兒的媽媽自己提上來的。她說她算過了，麵是麵，紙是紙，不可以加在一起。麵要謝，所以湯給他。紙的那一件，她還沒有想好。",
+      "en": "That week there is a big pot on his desk. Perle's mother carried it up herself. She has thought about it, she said. The noodles are one thing, and the paper is another, and you can't add them together. She thanks him for the noodles, so here is the soup. She hasn't decided about the paper.",
+      "next": "c19b"
+    },
+    "c19b": {
+      "type": "narration",
+      "text": "賽勒斯把湯喝完了，罐子洗乾淨，自己走去北坡還。來開門的是裴兒，她把罐子拿起來，對著太陽檢查了裡面，說，可以。然後就把門關上了。",
+      "en": "Cyrus finishes the soup, washes the pot, and walks up North Hill to give it back. Perle opens the door. She holds the pot up to the sun and looks inside. \"All right,\" she says, and shuts the door.",
+      "next": "c19c"
+    },
+    "c19c": {
+      "type": "narration",
+      "text": "康拉沒有來。他還在外面走那四十三戶，每個月寄一本簿子回來，寄給你，沒有寄給老師。這個月的那一本上，三十一戶補好了，十二戶的後面寫著「待問」。",
+      "en": "Conrad doesn't come. He is still walking from one of the forty-three homes to the next. Every month he sends a notebook. He sends it to you, not to his teacher. In this one, thirty-one homes have their names. After the other twelve he has written, \"Ask again.\"",
+      "next": "c19d"
+    },
+    "c19d": {
+      "type": "narration",
+      "text": "你把簿子放在圓桌上，沒有收起來。第二天早上你發現，有人用鉛筆在其中三戶的旁邊，寫了很小的字：這一戶的女兒嫁到鹽田，可以去問。字又直又勻。",
+      "en": "You leave the notebook on the round table. The next morning there are some very small words in pencil beside three of the homes. \"Their daughter married a man at the salt fields. Ask her.\" The writing is straight and even.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "諾拉把四十一張紙收齊，用線縫了起來，縫得很鬆，她說這樣以後還可以加。縫好了，她拿出登記的簿子，把筆沾好墨，抬頭看你。",
+      "en": "Nora puts the forty-one papers together and sews them. She does it very loosely. \"Then we can add more,\" she says. She opens the library list, puts her pen in the ink, and looks up at you.",
+      "listen": "loosely",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "要登記啊。每一本書都要有名字，不然人家要怎麼找？……這一本叫什麼？",
+      "en": "I have to put it on the list. Every book needs a name, or how would anyone find it? What's this one called?",
+      "listen": "list",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "你想了一個下午。你把賽勒斯的書架從頭看到尾，看人家的書都叫什麼。後來你坐直，用你最好看的字，在封面上寫了七個字。",
+      "en": "You think about it all afternoon. You look at every shelf in Cyrus's room to see what other books are called. Then you sit up straight, and in your best writing you put a title on the front.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "《王國編年史補遺》。你站起來，念給大家聽，念得很大聲。",
+      "en": "\"Additions to the Chronicle of the Kingdom.\" You stand up and read it out in a loud voice.",
+      "listen": "additions",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "小龍打了一個呵欠。那個呵欠好長好長，看得見牠最裡面的那顆牙齒，最後還咿的一聲。",
+      "en": "The dragon yawns. It's a very, very long yawn. You can see its last tooth, right at the back.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "你假裝沒有看見。林妮在咬她的嘴唇。諾拉寫了「王國編」三個字，問你「補遺」是什麼意思，小孩子會不會想翻開。你說意思就是，補上漏掉的東西。你自己又念了一遍，聽起來很像葛蘭的帳本。",
+      "en": "You pretend not to see. Linnie is biting her lip. \"What does it mean?\" asks Nora. \"Would a child want to open it?\" It means that we're putting in what was left out, you tell her. You read it again to yourself. It does sound a bit like one of Glenn's account books.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "那先這樣登記。我用鉛筆寫喔。",
+      "en": "I'll put that down for now, then. In pencil.",
+      "listen": "pencil",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "我也想過一個名字。……很久以前，給另外一本。後來那一本沒有用到。",
+      "en": "I thought of a name for a book, once. It was a long time ago. They never used it.",
+      "listen": "used",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "你問他是什麼名字。他說他忘了，大概也很像帳本。小龍安慰你們兩個，說沒有關係，牠聽到帳本也會睡得很好。",
+      "en": "You ask him what it was. He has forgotten, he says, but he thinks it sounded like an account book, too. \"Never mind,\" says the dragon kindly. \"I always sleep well when people talk about account books.\"",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "你把書放在圓桌中間，那塊顏色比較淺的地方，它太小了，四邊都空出好大一圈。隔天早上你再來看，有人在第四十一句後面，用別針別了一張小紙，寫著第四十二句。字很醜，是你沒有看過的字。",
+      "en": "You put the book in the middle of the round table, on the pale place where the big one used to lie. It's much too small for it. When you come back next morning, somebody has pinned a scrap of paper behind the last page. Number forty-two. It's in terrible writing that you've never seen before.",
+      "listen": "pinned",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "house-to-house",
+      "title": "四十一家，四十一句",
+      "entry": "我把牌子換成「請先問隔壁」。姊姊叫喬依，她想先學打鐵。牆的真名是「兩家都可以靠著歇」，兩家又一起吃米糕了。我搬著小凳子問了四十一家，那一頁該怎麼寫，得到四十一句話，有好幾句互相吵架，我都抄下來了。書名先叫《王國編年史補遺》。小龍打了一個大呵欠，我看見了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

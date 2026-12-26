@@ -45,25 +45,25 @@
     {"at": [12, 27], "dir": "south", "label": "往南，走回大街", "to": "everlight"}
   ],
   "objects": [
-    {"id": "palace-7", "kind": "building", "sprite": "castle-hall", "name": "空城堡", "at": [1, 2], "size": [9, 4], "talk": ["大門開著。你第一次進去的那一天，希爾薇正對著一張空椅子鞠躬。", "那張很高的椅子已經搬到圓桌室去了。大廳裡現在什麼也沒有，說話會有回音。"]},
+    {"id": "palace-7", "kind": "building", "sprite": "castle-hall", "name": "空城堡", "at": [1, 2], "size": [9, 4], "talk": ["大門開著。你第一次進去的那一天，希爾薇正對著一張空椅子鞠躬。", "大廳裡現在什麼也沒有，連那張椅子也不見了。地板上有四個淺淺的印子，說話會有回音。"]},
     {"id": "ever-tower", "kind": "building", "sprite": "tower", "name": "長明塔", "at": [10, 3], "size": [5, 3], "talk": ["塔門開著。門板很厚，外面這一面磨得發亮，是三百年來守門的人背靠出來的。"], "door": {"at": [12, 5], "to": "round-room", "label": "走進塔裡"}},
     {"id": "court-school", "kind": "building", "sprite": "school", "name": "學徒庭", "at": [2, 8], "size": [3, 3], "talk": ["走廊牆上那一排小圖還在，每一張旁邊都有一個記號。從前罰站的時候，你一張一張看過。"], "door": {"at": [3, 10], "to": "class-room7", "label": "走進學徒庭"}},
     {"id": "copy-house", "kind": "building", "sprite": "house", "name": "抄寫房", "at": [21, 8], "size": [3, 3], "talk": ["林妮把書塔的小桌子搬到這裡。門上貼著一張紙：「寫錯的，請來。看出別人寫錯的，也請來。」"], "door": {"at": [22, 10], "to": "copy-room", "label": "走進抄寫房"}},
     {"id": "candle-shop7", "kind": "building", "sprite": "house", "name": "燭火商鋪", "at": [21, 13], "size": [3, 2], "talk": ["招牌每天早上淡一點。爸爸經過的時候，會停下來念一遍，念完再去吹燈。"]},
     {"id": "bread-shop7", "kind": "building", "sprite": "house", "name": "麵包店", "at": [2, 13], "size": [3, 2], "talk": ["門上用粉筆寫著全家的名字，一共五個。早上開門以前，他們先念一遍，再去揉麵。"]},
-    {"id": "tower-steps", "kind": "clue", "sprite": "noticeboard", "name": "塔門口的木板", "at": [9, 7], "talk": ["木板上寫著：「問塔日。什麼都可以問。答不出來，我們會說不知道。」底下簽了五個名字，第五個的墨還是溼的。"], "later": ["問的人排到大街上。最後一個問題是一個小孩寫的：「你們會不會累？」"]},
+    {"id": "tower-steps", "kind": "clue", "sprite": "noticeboard", "name": "塔門口的木板", "at": [9, 7], "talk": ["木板上寫著：「問塔日。什麼都可以問。答不出來，我們會說不知道。」底下簽了五個名字，第五個的墨還是溼的。"], "later": ["問的人排到大街上。最後一張紙摺了很多年才打開：「你們會不會累？」"]},
     {"id": "bran-chair", "kind": "clue", "sprite": "desk", "name": "布蘭的椅子", "at": [15, 7], "talk": ["一張舊椅子，扶手上掛著盾牌。講好坐一個月，椅腳下的石板已經磨出四個小坑。"]},
-    {"id": "east-lookout", "kind": "clue", "sprite": "ladder", "name": "看城牆外面的梯子", "at": [22, 18], "talk": ["爬上去就看得見東邊的田。田埂的那一頭，草的顏色比昨天淡了一點。"], "later": ["東邊的田全白了。白停在第三道田埂，離城牆還有好大一段路。"]},
+    {"id": "east-lookout", "kind": "clue", "sprite": "ladder", "name": "看城牆外面的梯子", "at": [22, 18], "talk": ["爬上去就看得見東邊的田。田埂的那一頭，草的顏色比昨天淡了一點。"], "later": ["爬上去就看得見東邊的田。更遠的地方有一條白線，看起來很細，好像一根放在地上的繩子。"]},
     {"id": "east-gate7", "kind": "clue", "sprite": "fence", "name": "東門", "at": [22, 22], "size": [2, 1], "talk": ["門開著，守門的人換了。寇爾貼了一張表，每個人守多久、誰來接，都寫得清清楚楚。"]},
     {"id": "square-well7", "kind": "clue", "sprite": "well", "name": "廣場的水井", "at": [8, 15], "talk": ["從前大家來這裡打水，順便說今天的事。現在大家打完水，先排隊去問問題。"]},
-    {"id": "ask-line", "kind": "clue", "sprite": "stall", "name": "問事的棚子", "at": [16, 13], "size": [2, 1], "talk": ["棚子底下有兩張凳子。牌子上寫著「請問補頁人」，有人在後面加了兩個字：「大人」。"], "later": ["牌子換了：「想問事情的，先去問隔壁。隔壁不知道，我陪你去。」"]},
+    {"id": "ask-line", "kind": "clue", "sprite": "stall", "name": "問事的棚子", "at": [16, 13], "size": [2, 1], "talk": ["賣菜的棚子，冬天沒有人用。竹竿上掛著一塊牌子，牌子上還沒有寫字。"]},
     {"id": "road-anvil-tower", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [17, 16], "talk": ["廣場的鐵砧。布蘭說，最近來修的都是鍋子和水壺，沒有人來修劍了。"], "forge": true},
     {"id": "dragon-stone", "kind": "clue", "sprite": "stone", "name": "晒得到太陽的大石頭", "at": [7, 8], "talk": ["石頭是暖的，形狀剛好是小龍趴著的樣子。牠現在趴上去，尾巴會垂到地上。"]},
     {"id": "sylvie-tower", "kind": "npc", "sprite": "sylvie", "name": "希爾薇", "at": [13, 8], "talk": ["「布蘭說今天他守。我說好，我去吃飯。」她每個星期有一天，會一個人往北坡走，天黑才回來。"], "later": ["「阿嬤說我長高了。我二十八歲了，她每次都這樣說。」"]},
     {"id": "bran-tower", "kind": "npc", "sprite": "man", "name": "布蘭", "at": [16, 8], "talk": ["「一個月早就到了。我想看完最後一班再退休。不要問我是哪一班，我也不知道。」"]},
     {"id": "rose-tower", "kind": "npc", "sprite": "rose", "name": "蘿絲", "at": [8, 11], "talk": ["「我從石磨鎮帶了十二條麵包來。吵架的人要先吃，肚子餓的時候，誰的話都不好聽。」"]},
     {"id": "linnie-tower", "kind": "npc", "sprite": "linnie", "name": "林妮", "at": [19, 12], "talk": ["「老師還在上面。他把燈點到天亮，我把窗戶打開，他又關上。我們就這樣開了三次、關了三次。」"]},
-    {"id": "clerk7", "kind": "npc", "sprite": "clerk", "name": "燭匠", "at": [20, 16], "talk": ["「蠟燭自己拿，錢放在盤子裡。我要去排隊問事情，今天排到六十八號。」"], "shop": "lantern"},
+    {"id": "clerk7", "kind": "npc", "sprite": "clerk", "name": "燭匠", "at": [20, 16], "talk": ["「蠟燭自己拿，錢放在盤子裡。我要去排隊問事情，今天的隊伍排到我家門口了。」"], "shop": "lantern"},
     {"id": "pip-tower", "kind": "npc", "sprite": "pip", "name": "皮普", "at": [6, 16], "talk": ["「我以前都說老師書拿錯了。現在我會先看看隔壁的。」"], "path": [[6, 13]]}
   ],
   "rooms": [
@@ -86,10 +86,10 @@
       "spawn": [7, 9],
       "door": [7, 10],
       "objects": [
-        {"id": "round-table", "kind": "clue", "sprite": "table", "name": "圓桌", "at": [6, 5], "size": [2, 1], "talk": ["桌面中間有一塊顏色比較淺，放過一本很大的書，放了三百年。", "桌底刻著一行字，要蹲下來才看得到：「會補頁的人，坐高的那一張。」"]},
+        {"id": "round-table", "kind": "clue", "sprite": "table", "name": "圓桌", "at": [6, 5], "size": [2, 1], "talk": ["桌面中間有一塊顏色比較淺，放過一本很大的書，放了三百年。"]},
         {"id": "small-stool", "kind": "clue", "sprite": "crate", "name": "第六張椅子", "at": [7, 7], "talk": ["一張小凳子，比別的椅子矮一截，坐的地方磨得光光的。坐下去，剛好和大家的眼睛一樣高。"]},
-        {"id": "high-chair", "kind": "clue", "sprite": "bookshelf", "name": "蓋著布的大櫃子", "at": [11, 2], "talk": ["一塊灰布蓋著很高的東西。圓桌剛擺好的時候，椅子不夠，大家從別的地方搬了一件來，用不上，就先蓋起來。現在大家都說那是壞掉的櫃子。"], "later": ["布掀開了，底下是一張很高的椅子。椅背上刻著：“LONG LIVE THE K”，後面的字母不見了。"]},
-        {"id": "edge-frame", "kind": "clue", "sprite": "sign", "name": "釘紙邊的木板", "at": [3, 2], "talk": ["木板上釘著四條舊紙邊，四邊都有刀口。中間空著一塊，剛好是一頁的大小。"]},
+        {"id": "high-chair", "kind": "clue", "sprite": "bookshelf", "name": "蓋著布的大櫃子", "at": [11, 2], "talk": ["一塊灰布蓋著很高的東西。圓桌剛擺好的時候，椅子不夠，大家從別的地方搬了一件來，用不上，就先蓋起來。現在大家都說那是壞掉的櫃子。"]},
+        {"id": "edge-frame", "kind": "clue", "sprite": "sign", "name": "釘紙邊的木板", "at": [3, 2], "talk": ["一塊新的木板，釘子已經敲好了，還沒有釘上東西。"], "later": ["五條紙邊釘成一圈，每一條都有刀口。中間空著一塊，剛好是一頁的大小。"]},
         {"id": "tower-window", "kind": "clue", "sprite": "stone-wall", "name": "東邊的窗臺", "at": [6, 2], "size": [2, 1], "talk": ["從這裡看得見東門，也看得見更遠的那條白線。窗臺上有人用指甲刻了日期，一天一道。"]},
         {"id": "tower-lamp7", "kind": "clue", "sprite": "lamp", "name": "塔頂的燈", "at": [1, 5], "talk": ["歐娜點的第一盞燈。四百多年來，燈油換過，燈罩換過，火沒有滅過。"]},
         {"id": "glenn7", "kind": "npc", "sprite": "glenn", "name": "葛蘭", "at": [4, 5], "talk": ["「先數椅子，再數人，再數麵包。都夠，才可以開始吵。」"]},
@@ -115,7 +115,7 @@
       "spawn": [5, 6],
       "door": [5, 7],
       "objects": [
-        {"id": "copy-desk", "kind": "clue", "sprite": "desk", "name": "長桌", "at": [3, 3], "talk": ["兩張紙並排放著，壓在同一塊石頭底下。桌上寫著：「不要動。明天早上再看。」"]},
+        {"id": "copy-desk", "kind": "clue", "sprite": "desk", "name": "長桌", "at": [3, 3], "talk": ["一張很長的桌子，桌面擦得很乾淨，角落有洗不掉的墨水印。"]},
         {"id": "copy-shelf", "kind": "clue", "sprite": "bookshelf", "name": "頁邊的簿子", "at": [8, 2], "talk": ["林妮的簿子，封面只寫「誰補了什麼」。第一頁的第一行是她自己：「林妮，看見少一號，三次，沒有問。」"]},
         {"id": "copy-letters", "kind": "clue", "sprite": "shelf", "name": "排隊等補的紙", "at": [1, 2], "talk": ["全國各地寄來的紙，有的寫在麵粉袋上，有的寫在船帆上。每一張都要留一個空的邊。"]},
         {"id": "nora7", "kind": "npc", "sprite": "apprentice", "name": "諾拉", "at": [5, 3], "talk": ["「書名呢？每一本都要有書名，不然我不知道要放哪裡。」"]}
@@ -138,7 +138,7 @@
       "spawn": [6, 7],
       "door": [6, 8],
       "objects": [
-        {"id": "black-board7", "kind": "clue", "sprite": "noticeboard", "name": "黑板", "at": [5, 2], "size": [2, 1], "talk": ["黑板上寫著今天要念的句子。有一個字少了一點，看得很清楚。"]},
+        {"id": "black-board7", "kind": "clue", "sprite": "noticeboard", "name": "黑板", "at": [5, 2], "size": [2, 1], "talk": ["黑板上寫著今天要念的句子。最底下留了一行空的，老師說，那是給問問題的人寫的。"]},
         {"id": "late-desk", "kind": "clue", "sprite": "desk", "name": "最後面的桌子", "at": [3, 5], "talk": ["你從前的桌子。桌角刻著五道，一年一道，最後一道是今年刻的。"]},
         {"id": "class-hearth", "kind": "clue", "sprite": "hearth", "name": "爐子", "at": [9, 2], "talk": ["爐子燒得很旺。九歲的孩子圍在旁邊，正在比誰家的門上粉筆字最多。"]},
         {"id": "teacher7", "kind": "npc", "sprite": "elder", "name": "老師", "at": [4, 2], "talk": ["「從前不准問，現在每天都要問。我改了十五年才改過來，你讓我習慣一下。」"]},

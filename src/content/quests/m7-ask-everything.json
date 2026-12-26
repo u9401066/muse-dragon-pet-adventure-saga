@@ -1,0 +1,683 @@
+{
+  "questId": "m7-ask-everything",
+  "title": "大家什麼都來問他",
+  "curriculum": [
+    "數 D-7-1",
+    "數 D-7-2",
+    "數 A-7-4",
+    "綜 輔 Dc-IV-2"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 6,
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "排隊的人",
+  "note": "五位塔主回去想辦法，來問事的人還在排隊。他們說，那就問你好了。",
+  "needs": [
+    "done:m7-two-sheets"
+  ],
+  "cast": {
+    "linnie": "林妮",
+    "kober": "寇爾",
+    "gelo": "葛洛",
+    "sura": "蘇拉",
+    "waiting-man": "喝茶的人",
+    "joyi-mother": "灰頭巾的太太",
+    "cyrus": "賽勒斯",
+    "miner-hammo": "哈莫",
+    "elaine": "伊蓮"
+  },
+  "beats": [
+    {
+      "object": "ask-line",
+      "at": "a01",
+      "until": "b01",
+      "objective": "有人在大街邊替你搭了一個棚子，放了兩張凳子。過去坐坐看"
+    },
+    {
+      "object": "square-well7",
+      "at": "b01",
+      "until": "c01",
+      "objective": "葛洛和蘇拉在井邊等你評理。去看看他們兩家中間的牆"
+    },
+    {
+      "object": "kober-tower",
+      "at": "c01",
+      "objective": "有一把木槌跟在你後面走，寇爾看見了。去問他那是什麼"
+    }
+  ],
+  "adds": [
+    {
+      "id": "kober-tower",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "寇爾",
+      "at": [
+        11,
+        15
+      ],
+      "talk": [
+        "「守門的表，我先寫誰來換，再寫誰去守。」他說，「次序反過來，就會有人站到天亮。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "ask-line",
+      "talk": [
+        "棚子底下有兩張凳子。牌子上寫著「請問補頁人」，有人在後面加了兩個字：「大人」。"
+      ]
+    },
+    {
+      "object": "round-table",
+      "talk": [
+        "桌子中間躺著一把木槌，柄上刻著：「有話請你慢慢說完」。現在誰拿著牠，就輪到誰說話。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "五位塔主都說要回去想。葛蘭回衡塔去量勺子，瑪芮去看船，伊蓮把自己關在塔頂，賽勒斯每天拿著筷子問學徒。可是來問事的人不知道，他們照樣天天來排隊。",
+      "en": "The tower masters have all gone away to think. Glenn is counting spoons, Maree is with her ships, and Cyrus is asking his pupils questions all day. But nobody told the people in the line. They still come every morning.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "有一天早上，站在最前面的人看見你走過去，就說，不然，問你好了。你讀得到淡掉的字，又走過那麼多地方。後面的人都說對啊，怎麼沒有想到。",
+      "en": "One morning the man at the front of the line sees you walking past. \"Well, then, I'll ask you,\" he says. \"You can read what we can't, and you've been everywhere.\" \"Of course!\" say the people behind him.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "下午你再經過，大街邊那個賣菜的空棚子已經掃乾淨了，竹竿上綁了一塊布遮太陽，底下放著兩張凳子。小龍先去坐了一張，凳子就剩一張了，大家又去找來一張。",
+      "en": "When you come back that afternoon, somebody has swept the empty market stall and put up a cloth to keep off the sun. There are two stools. The dragon tries one of them. Then there is only one, and they have to find another.",
+      "listen": "stall",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他們幫我們做了一間店！我們賣什麼？",
+      "en": "They made us a shop! What do we sell?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "賣回答。……我來記。誰問了什麼，你答了什麼，一欄一欄寫清楚，免得以後有人說沒有問過。",
+      "en": "Answers. I'll write everything down. Who asked, and what you said, all in neat lines.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第一天來了八個人",
+      "text": "第一天來了八個人。\n\n第一個就是那個排在最前面的，他種田。他說東邊那塊地，種麥子麥子黃，種蘿蔔蘿蔔苦，爸爸那一代就這樣了，是不是得罪了誰？你跟著他走去看。田邊有一塊石頭，字都淡掉了，別人看是一塊石頭，你看是一塊招牌，上面寫著：鹽倉。\n\n「這裡從前放鹽的。」你說，「土是鹹的。你種豆子看看，豆子比較不怕鹹。」\n\n那個人蹲下去，抓了一把土放進嘴裡，嚼了兩下，眼睛愈睜愈大。他呸呸呸地吐了半天，站起來抓住你的手，握了好久。他說他爸爸到死都以為是自己不會種田。\n\n你走回來的時候，覺得自己的腳好像沒有碰到地。\n\n第二個人拿著一張阿嬤留下來的食譜，上面糊掉一行，照著煮，每次都不對。你念給他聽：「鹽，最後放。」第三個是個小孩，他要問藥太苦可不可以加糖，你說可以，加糖不會壞掉，要是餵小嬰兒，就不可以加蜂蜜。這是從前在藥草鋪抄藥方的時候學的。第四個是抱鵝的太太。\n\n「牠是我家的，還是隔壁家的？」她把鵝放在你的腿上。\n\n那隻鵝你認得，問塔日那天叫得最大聲的就是牠。你想了想，把鵝放在兩家門口的正中間，請大家都不要出聲。鵝左看看，右看看，抖一抖尾巴，走進右邊那一家，跳上窗臺，坐進一個破臉盆裡，轉了兩圈才趴好，一看就知道那是坐過很多次的樣子。\n\n全街的人都拍手了。輸的那一家也拍手，那個太太說，吵了三代，原來問鵝就好了。\n\n第五天，來了二十三個人。第七天，三十一個。你發現一件很奇怪的事，你真的都答得出來。你走過的地方太多了，七井的人怎麼挖井，三燈港的人怎麼補網，石磨鎮怎麼聽麥子的聲音，隨便哪一件，都有人正好要問。店該搬去井邊，因為井邊人多。會踢被子的弟弟睡下鋪。兩把一樣的傘，在傘柄上綁不一樣的線。隔壁的狗半夜叫，是因為怕黑，門口留一盞燈就好。\n\n有人回來說，留了燈，狗真的不叫了。\n\n也有一次，你差一點答不出來。那是第八天，有個很瘦的男人坐下來，坐了半天才說話。他說他家有一條船，爸爸的，擺在河邊兩年沒有下水了，他不會划。有人出價要買，價錢很好。\n\n「你想問該不該賣？」你說。\n\n「對。」他說，「還有，就是，」他的手在膝蓋上搓來搓去，「船底有一塊板子，是我小時候幫忙釘的，釘歪了，爸爸沒有拔掉。我不知道買的人會不會……」\n\n他說得好慢。後面的人在看你，再後面的人踮起腳來看，看怎麼這麼久。你怕他們以為你不會。\n\n「賣掉吧。」你很快地說，「船放著會爛。」\n\n他愣了一下，說，喔，好，謝謝。他站起來走了，走到水井那邊又停住，回頭看了一眼。你想把他叫回來，問他那塊板子後來怎麼樣，可是下一位已經把一個壞掉的茶壺放在你的膝蓋上了。\n\n早上你還沒有到，棚子前面就排好了。有人放了一籃蛋，有人放了一把剛拔的蔥，根上還帶著泥，有人放了一雙襪子，尺寸剛剛好。燭匠把他的好椅墊拿出來，說坐木凳子一天，屁股會痛。做麵包的雙胞胎兄弟搶著替你倒水，一個倒，一個又倒，你喝了一肚子的水，中午以前跑了三次廁所，排隊的人都很有耐心地等。蘿絲從你旁邊經過，大聲地跟別人說，這孩子第一次吃我的麵包才九歲，那時候還會噎到。她說這話的樣子，好像是她把你生出來的。\n\n第八天有人在竹竿上掛了一塊牌子：請問補頁人。你假裝沒有看見，可是你一天總要從那底下走過好幾次。\n\n第九天，一位老先生問完事情，站起來，對你彎了一下腰。\n\n「謝謝您，大人。」他說。\n\n你看看後面，後面沒有人。小龍也看看後面。\n\n「他在叫誰？」小龍問。\n\n第十天，牌子上那五個字的後面，已經有人加上去了：大人。那天早上，隊伍從棚子前面排過水井，排過燭匠的店，轉了一個彎。林妮從頭數到尾，又從尾數到頭，一共六十八個。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "諾拉來送紙，看見這麼多人，嚇了一跳。她把十天的人數畫成一張圖，貼在棚子的柱子上，一天一根黑柱子，愈來愈高，最後一根高到紙的外面去，她又接了一小張。",
+      "en": "Nora comes by with some paper, and she can't believe how many people there are. She draws ten black bars, one for each day. The last one is so tall that she must glue on another piece of paper.",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "柱子上的那張圖",
+      "text": "問事棚，三月。來了幾個人（諾拉畫，林妮數的）\n\n第一天　八\n第二天　九\n第三天　十一\n第四天　十四\n第五天　二十三\n第六天　二十三\n第七天　三十一\n第八天　四十\n第九天　五十二\n第十天　六十八\n\n（旁邊有人用炭筆寫）一天平均快二十八個人！\n（再旁邊，另一個人寫）胡說，我第三天來，只有十一個，一下就輪到我了。\n（最底下，林妮寫）兩位都沒有說錯。明天請早。",
+      "questions": [
+        {
+          "id": "m7-ask-everything-p1-1",
+          "level": "retrieve",
+          "prompt": "十天加起來是兩百七十九人。照這樣算，「平均快二十八個人」對不對？",
+          "choices": [
+            "不對，279÷10＝2.79，還不到三個",
+            "不對，要拿最多的六十八除以二，是三十四",
+            "對，因為第五天和第六天都是二十三",
+            "對，279÷10＝27.9，將近二十八"
+          ],
+          "answer": 3,
+          "explanation": "平均是把全部的人數加起來，再平分到每一天，27.9 人。可是真正來了二十七或二十八人的日子，一天也沒有。"
+        },
+        {
+          "id": "m7-ask-everything-p1-2",
+          "level": "interpret",
+          "prompt": "把十天從少排到多，正中間那兩天都是二十三人，中位數就是 23。它說的是哪一件事？",
+          "choices": [
+            "每一天都剛好有二十三個人來問事情",
+            "有一半的日子不超過二十三人，另一半不少於二十三人",
+            "十天裡面，人最多的那一天有二十三人",
+            "以後每一天也都會有二十三個人"
+          ],
+          "answer": 1,
+          "explanation": "中位數看的是排在中間的位置。前五天是 8 到 23 人，後五天是 23 到 68 人。它不會因為最後一天特別多，就跟著變大。"
+        },
+        {
+          "id": "m7-ask-everything-p1-3",
+          "level": "infer",
+          "prompt": "要準備明天的椅子，看平均數、中位數，還是看這十天怎麼變的，比較有用？",
+          "choices": [
+            "看平均數，準備二十八張，一定夠每個人坐",
+            "看中位數，準備二十三張，剛好是最中間",
+            "看怎麼變的，人一天比一天多，明天可能比六十八還多",
+            "看第一天，準備八張，因為第一天最準"
+          ],
+          "answer": 2,
+          "explanation": "平均數和中位數把十天混在一起看，看不出先後。這張圖一天比一天高，照二十八張準備，後面四十個人都要站著。"
+        }
+      ],
+      "next": "a06b"
+    },
+    "a06b": {
+      "type": "narration",
+      "text": "賽勒斯也來過一次。他沒有排隊，站在棚子後面，從頭聽你答了六題。等到那個人走了，他把林妮的簿子拿過去，一題一題往下看，看得很仔細。",
+      "en": "Cyrus comes by, too. He doesn't stand in line. He stands behind the stall and listens while you answer six people. Then he reads Linnie's book, line by line.",
+      "next": "a06c"
+    },
+    "a06c": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "答得很好。我年輕的時候走遍全國，也沒有你答得這麼快。……這裡面，有幾題你是猜的？",
+      "en": "These are good answers. I walked all over this kingdom when I was young, and I was never as quick as you. How many of them did you guess?",
+      "listen": "guess",
+      "next": "a06d"
+    },
+    "a06d": {
+      "type": "narration",
+      "text": "你想說沒有，看到他的眼睛，又想了一下。你說，有一題，船那一題。賽勒斯點點頭，拿出他的小本子記下來。他說，才一題，那已經很少了，他自己當大書記的第一年，猜了七題。",
+      "en": "You want to say \"none.\" But he is looking at you, so you think again. \"One,\" you say. \"The boat.\" He nods and writes it down. \"Only one is very good,\" he says. \"In my first year as Head Writer, I guessed seven.\"",
+      "next": "a06e"
+    },
+    "a06e": {
+      "type": "narration",
+      "text": "他說這話的時候，看著你的樣子，跟他看佩里那張漂亮的字是一樣的。你坐得更直了一點。他走了以後你才想到，忘記問他，那七題後來怎麼樣了。",
+      "en": "He looks at you the way he looks at a beautiful page. You sit up a little straighter. When he has gone, you remember that you forgot to ask what happened to those seven people.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "第十天的第一位，是一個圍著灰頭巾的太太。她坐下來，先把你的茶杯擦乾淨，再把後面的女兒往前拉了一步。那位姊姊大概十八歲，穿一條藍裙子，兩隻手很大，指頭上有燙過的小疤。",
+      "en": "The first person on the tenth day is a woman in a grey headscarf. She pulls her daughter forward. The daughter is about eighteen. She wears a blue skirt, and there are little burn marks on her large hands.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "joyi-mother",
+      "text": "大人，我女兒該不該嫁？對方是做屋瓦的，人很老實，屋頂不漏水。他們家下個月就要回話。",
+      "en": "Should my daughter marry him? He makes roof tiles. He's an honest man, and his roof doesn't leak. They want an answer next month.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "這一題有點難。可是你後面還有六十七個人，太陽已經爬到棚子頂上了。你在心裡把兩邊的理由排了排，很快就有了答案。",
+      "en": "This one is harder. But there are sixty-seven people waiting, and the sun is already high. You put the reasons side by side in your head, and soon you have an answer.",
+      "listen": "reasons",
+      "next": "c1"
+    },
+    "c1": {
+      "type": "choice",
+      "prompt": "灰頭巾的太太看著你。藍裙子的姊姊看著地上。",
+      "options": [
+        {
+          "text": "「可以嫁。人老實，手藝也好，離妳家又近。」",
+          "next": "a10a"
+        },
+        {
+          "text": "「再等一年。下個月太趕了，可以多認識一點。」",
+          "next": "a10b"
+        }
+      ]
+    },
+    "a10a": {
+      "type": "line",
+      "speaker": "joyi-mother",
+      "text": "我就說嘛！離家近最要緊。……聽到沒有？大人也這樣說。",
+      "en": "That's just what I said! And it's close to home. Did you hear that? The page-mender thinks so, too.",
+      "next": "a11"
+    },
+    "a10b": {
+      "type": "line",
+      "speaker": "joyi-mother",
+      "text": "等一年，等一年也好，瓦又不會跑掉。……聽到沒有？大人這樣說，那就等一年。",
+      "en": "A year. Well, why not? Roof tiles don't run away. Did you hear that? We'll wait a year.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "林妮把問題和答案都寫進簿子裡。那位姊姊抬起頭，嘴巴張開了一點點，看著你。後面有人說，下一位！她把嘴巴閉起來，跟著她媽媽走了。她的木底鞋踩在石板上，叩，叩，叩。",
+      "en": "Linnie writes down the question and the answer. The daughter looks up at you, and her mouth opens a little. \"Next!\" somebody calls. She closes her mouth and follows her mother away.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "你那時候覺得她大概是害羞。下一位是要問晚上吃什麼的，你說蘿蔔，他很滿意地回家了。",
+      "en": "You think she is probably shy. The next man wants to know what to have for supper. \"Carrots,\" you say, and he goes home very pleased.",
+      "next": "a12b"
+    },
+    "a12b": {
+      "type": "narration",
+      "text": "下午的時候，隊伍裡有一個位子特別寬。前面的人往前擠，後面的人往後躲，中間是小龍。牠乖乖地排著，已經排了兩個鐘頭，一直排到第四十七號。",
+      "en": "In the afternoon there is a very wide place in the line. The people in front lean forward, and the people behind lean back. In the middle is the dragon. It has been waiting for two hours, and now it is number forty-seven.",
+      "next": "a12c"
+    },
+    "a12c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我排隊了，沒有插隊喔。……我想問你，今天可不可以去河邊丟石頭？",
+      "en": "I waited in line. I didn't push. I want to ask if we can go to the river today and throw stones.",
+      "next": "a12d"
+    },
+    "a12d": {
+      "type": "narration",
+      "text": "你笑出來，隊伍裡的人也笑了。可是你看看小龍後面，還有二十一個人，有一個老奶奶是從停石村走來的。你說，等一下好不好？等這些人問完。",
+      "en": "You laugh, and so does everyone in the line. But behind the dragon there are twenty-one more people, and one old woman has walked for days. \"Can it wait a bit?\" you say. \"Just until I've finished with these?\"",
+      "next": "a12e"
+    },
+    "a12e": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "好。",
+      "en": "All right.",
+      "listen": "right",
+      "next": "a12f"
+    },
+    "a12f": {
+      "type": "narration",
+      "text": "牠想了一下，又走到隊伍的最後面去，重新排了一次。等你把最後一個人的問題答完，天已經黑了，河邊什麼也看不見。你答應牠明天去。林妮在簿子上寫了「四十七、小龍」，答案那一格，她沒有寫。",
+      "en": "It thinks for a moment, and then it goes to the end of the line and starts again. By the time you have answered the last person, it's dark, and there is nothing to see at the river. \"Tomorrow,\" you promise. Linnie writes \"47, dragon\" in her book. She leaves the answer empty.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "喝茶的人坐在對面的石階上，他每天都來，從來不問問題，只是聽。有一次你抬起頭，看見他的嘴唇在動。你說種豆，他的嘴唇也說種豆。你說井邊人多，他比你還早說完半句。",
+      "en": "The tea man sits on the steps across the street. He is there every day, but he never asks anything. Once you look up and see his lips moving. You say \"Plant beans,\" and his lips say it, too. Sometimes he gets to the end before you do.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "你以為他很佩服你，對他笑了一下。他也對你笑，把茶杯舉起來，喝了一口。茶早就喝完了，你從這裡看得見，那個杯子是空的。",
+      "en": "You think he is impressed, so you smile at him. He smiles back and lifts his cup and drinks. But you can see from here that the cup is empty.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "傍晚，爸爸來點街燈。他聽見有人說，大人，明天可不可以先看我的。爸爸往左右看了看，找那個大人在哪裡，後來他找到了。",
+      "en": "In the evening your father comes to light the street lamps. He hears someone say, \"Sir, can you see me first tomorrow?\" He looks left and right to see who \"sir\" is. Then he finds out.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "他把點燈的長桿子靠在牆上，沒有出聲。你忙著聽下一個人說話，等你有空抬頭，燈已經亮了，桿子不在那裡，爸爸也走了。棚子的柱子旁邊放著一個用布包好的飯糰，還是熱的。",
+      "en": "He leans his long pole against the wall and says nothing. You are busy with the next person. When you have time to look up again, the lamps are burning and he is gone. By the post there is a rice ball wrapped in cloth, still warm.",
+      "listen": "wrapped",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "三盞歪掉的燈",
+      "text": "那天晚上你很晚才回到家。\n\n燭火商鋪的門沒有關，裡面留了一盞小燈。媽媽已經把碗洗好了，灶上有一個碗倒扣著，底下是你的晚餐。露露還沒有睡，她穿著睡覺的衣服，抱著枕頭，坐在樓梯上等你。她本來應該一個鐘頭以前就睡了。她看見你進來，站起來，很正經地彎了一下腰。\n\n「大人，」她說，「請問今天可不可以幫我洗腳？」\n\n你拿襪子丟她。她尖叫著跑上樓，枕頭掉在樓梯中間也不撿，跑到一半又探頭下來，說她是認真的，她今天在學徒庭聽見三個人說，她家有一位大人，她找了一個下午，把每個房間都看過了，沒有找到。\n\n媽媽叫她去睡，自己也上樓了。爸爸坐在桌邊擦燈罩。他把一排燈罩擺在桌上，一個一個呵氣，再用布轉著擦。你坐在他對面吃飯。你想跟他說今天有六十八個人，想跟他說那隻狗真的不叫了，說牆上那塊牌子。你等他問你。\n\n「灰頭巾太太的瓦匠，」你忍不住先說了，「還有一條船，還有兩個人為了一堵牆，明天要找我。我都答得出來喔。」\n\n「嗯，我聽說了。」爸爸說，「街上的人都在講。」\n\n他說完，又拿起下一個。你有一點失望。你想了一整條路，想他會說什麼，沒有想到是嗯。\n\n爸爸擦完第三個，把它舉起來對著燈看。\n\n「今天爬了幾級樓梯？」他問。\n\n你沒有聽懂。\n\n「你從棚子到塔裡，上上下下。」爸爸說，「我看你走路的時候，左腳拖著。」\n\n你說還好。你低頭喝湯，才發現左腳真的很酸，酸了一整天，你一次也沒有想起來。\n\n「我剛接這條街的時候，」爸爸說，「也有人什麼都來問我。現在幾點了？明天會不會下雨？那時候點燈的人站得高，大家以為站得高的人什麼都看得見。我也喜歡人家問我。後來燈多了，從十二盞變成四十一盞，我一個人點。東半邊，每一盞，油加幾勺，芯剪多短，哪一盞遇到南風會熄，只有我知道。我覺得自己很厲害。」他說，那時候有人勸他收個徒弟，他說不用，教人比自己點還慢。\n\n他換了一個燈罩。\n\n「你六歲那年，我發高燒。」他說，「起不來。天黑了，我躺在床上聽，外面沒有聲音，街上暗暗的，有人踢到水桶，在罵。我一直想，南邊第三盞的芯要剪短，不剪會冒煙，會把人家的窗簾燻黑。我想叫人去剪，嘴巴一張開，才想到，我從來沒有跟誰講過要怎麼剪。我連自己太太都沒有講過。」\n\n「後來呢？」\n\n「後來有人把燈點起來了。」爸爸說，「是對面賣掃帚的那個小孩，你媽媽，還有皮普他外公。三個人，一個扶梯子，一個拿油，一個上去點。隔天早上我扶著牆出去看，四十一盞，有三盞點歪了，有一盞罩子裝反了，油滴了一地。我一路走，一路擦，擦了整個早上。」\n\n「都沒有亮嗎？」\n\n「都有亮。」爸爸說，「我擦到轉角那一盞，就是罩子裝反的那一盞，樓上的窗戶打開了，那家的先生跟我說，昨天晚上他太太生了一個女兒，接生的人走錯路，就是看見那盞歪的燈，才找到門的。」\n\n他說到這裡笑了一下。\n\n「你生氣嗎？」你問。\n\n「我那時候很生氣。」爸爸說，「我想，看吧，沒有我就是不行。我回來念給你媽媽聽，哪一盞歪了，歪多少。你媽媽正在餵你妹妹吃飯，她連頭都沒有抬。她說，威廉，你昨天晚上在睡覺，街上是亮的。」\n\n「然後呢？」\n\n「然後我就去找那個賣掃帚的小孩。」爸爸說，「他看見我就跑，以為我要罵他。我追了兩條街才追到，跑得頭又昏了。我跟他說，南邊第三盞的芯，要剪短一點。」他用手指比給你看，比出一粒米那麼長，叫那個小孩也比一次給他看，「他現在比我會剪。」\n\n他把最後一個燈罩擦好，擺回架子上，把布摺起來。你等著他把後面的話說出來，說你應該怎麼樣，不應該怎麼樣。他沒有說。他把你的碗拿過去，看了看裡面，又替你盛了半碗。\n\n「腳泡一下熱水再睡。」爸爸說，「明天回來吃晚餐嗎？」\n\n你說，明天可能也很多人。\n\n「喔。」爸爸說，「那我把燈留著。」",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第十一天一大早，有兩個人不肯排隊。他們說他們的事很急，一個從左邊拉你的袖子，一個從右邊拉，把你拉到水井那裡去。左邊的是做鞋子的葛洛，右邊的是做米糕的蘇拉。",
+      "en": "Early on day eleven, two people will not stand in line. It can't wait, they say. One pulls you by the left sleeve and the other by the right, and they take you to the well. He is Gelo, and he makes shoes. She is Sura, and she makes rice cakes.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "gelo",
+      "text": "牆歪了！歪到我這邊來了！我掛在牆上的鞋子，全部滑下來！",
+      "en": "The wall is leaning! It's leaning over to my side! All my shoes slide off!",
+      "listen": "leaning",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "sura",
+      "text": "亂講，是歪到我這邊！我晒米糕的竹盤，昨天掉了三個，三個！是你爸爸砌歪的！",
+      "en": "Nonsense! It's leaning over to my side! I lost three trays of rice cakes yesterday. Three! It was your father who built it wrong!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "gelo",
+      "text": "是妳阿嬤砌歪的！",
+      "en": "It was your grandmother!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "兩家中間真的有一道牆，比你高一個頭。你先站到左邊看，牆歪向左邊。你再繞過去，站到右邊看，牆歪向右邊。小龍說牠頭昏，坐了下來。",
+      "en": "There really is a wall between the two houses. You look at it from the left, and it leans to the left. You walk around and look from the right, and it leans to the right. The dragon says it feels dizzy, and it sits down.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你向葛洛借了一條縫鞋的線，綁上一顆石頭，從牆頂垂下來。在七井的時候有人教過你，線不會騙人。線跟牆從底下一路貼得好好的，貼到上面，忽然分開了。",
+      "en": "You borrow a thread from Gelo and tie a stone to it. Then you let it hang from the top of the wall. They taught you this in Seven Wells. A thread never lies. For most of the way down, the wall and the thread are close together. Only at the top is there a gap.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你爬上去，用手指摸磚頭中間的灰泥。底下十二層是黃的，上面三塊是灰的，摸起來也比較粗。這三塊是後來才加上去的，一塊往左邊凸，兩塊往右邊凸。",
+      "en": "You climb up and feel the bricks. The bottom twelve rows were built with yellow clay. Only the three bricks at the top are set in something grey. They were added later. One sticks out to the left, and two to the right.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你跳下來，宣布你的答案。底下十二層一點也沒有歪，葛洛的爸爸砌得很好，蘇拉的阿嬤也砌得很好。歪的是後來加高的那三塊磚。",
+      "en": "You jump down and give your answer. The old wall is perfectly straight. His father built it well, and so did her grandmother. It is only the three bricks on top that are wrong.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "圍過來看的人都鼓掌了，有人喊，厲害！葛洛摸著下巴，蘇拉踮起腳往上看。你等著他們說謝謝，然後握手。",
+      "en": "Everyone who came to watch claps. \"Amazing!\" somebody shouts. Gelo rubs his chin. Sura stands on her toes to see. You wait for them to say thank you and shake hands.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "sura",
+      "text": "那三塊是誰放上去的？",
+      "en": "So who put those three bricks up there?",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "gelo",
+      "text": "對啊，誰？妳家要晒米糕，嫌牆太矮，貓會跳過來！",
+      "en": "Yes, who? You wanted it higher, because of the cats!",
+      "listen": "higher",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "sura",
+      "text": "你家怕我們看見你在院子裡睡午覺！",
+      "en": "You wanted it higher, because you sleep all afternoon in your yard and don't want us to see!",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "兩個人一左一右走回自己家，門關得好大聲。牆還是那個樣子，三塊磚也還在上面。看熱鬧的人散了，你對著兩扇關起來的門站著。答案是對的啊，你檢查過了，每一塊都摸過。",
+      "en": "They walk off, one to the left and one to the right, and two doors bang shut. The three bricks are still up there. You stand between the two closed doors. But the answer was right. You checked every brick.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "你想，不然我自己把磚拿下來好了。你又爬上去，才搬起第一塊，左邊的窗子打開了，葛洛叫你不要動，那一塊是他爸爸的。你把手移到第二塊，右邊的窗子也開了。",
+      "en": "Maybe you should just take the bricks down yourself. You climb up again and pick up the first one. The window on the left opens. \"Leave it alone!\" shouts Gelo. \"That was my father's!\" You put your hand on the second one, and the window on the right opens, too.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "sura",
+      "text": "大人，您說得很對！可是您不要碰！",
+      "en": "You're quite right, sir! But don't touch it!",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "你只好爬下來。小龍還坐在地上，牠問你，那你到底答對了沒有？你說答對了。牠看看左邊的門，又看看右邊的門，用尾巴把掉在地上的一塊米糕撥過來，吃掉了。",
+      "en": "So you have to climb down. The dragon is still sitting on the ground. \"Did you get it right or not?\" it asks. \"I did,\" you say. It looks at one door, and then at the other. Then it pulls over a rice cake that is lying on the ground, and eats it.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你走回棚子的路上，後面有聲音。叩，叩，叩。你停下來，它也停下來。你轉過身，石板路上站著一把木槌，柄朝下，頭朝上，槌頭圓圓的，磨得很亮。",
+      "en": "On the way back to the stall you hear something behind you. Knock, knock, knock. You stop, and it stops. You turn around. A wooden hammer is standing on the stones, all by itself.",
+      "listen": "hammer",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠從昨天就跟著我們了。我以為是你的。",
+      "en": "It has been following us since yesterday. I thought it was yours.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "寇爾站在塔門外面，正在釘一張表。他從衡塔一路走來，說塔門以後要有人守，守門的事他懂。那張表很奇怪，每一格左邊空著，右邊先寫好了名字。",
+      "en": "Kober is outside the tower door, putting up a list. He has come all the way from the Scale Tower to help, because he knows about guarding doors. It's a strange kind of list. On the left it's all empty. The names are on the right.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "右邊寫的是誰來換。先寫好誰來換，左邊那個人才站得住。……我站過一次，右邊沒有寫。",
+      "en": "The right side is for the person who comes next. Write that first, and then the one on the left can stand there and not worry. I stood guard once with nothing on the right.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "他看了看你後面，手上的釘子停住了。木槌站在你的影子裡，頭往前點了一下，好像在跟他打招呼。",
+      "en": "He looks past you, and his hand stops. The hammer is standing in your shadow. It bends its head a little, as if to say hello.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "這把木槌本來放在圓桌上，開會的時候用的。搬桌子的人說，牠在路上從車子滾下來，後來就找不到了。牠怎麼會跟著你？",
+      "en": "That belongs to the round table. They used it for meetings. The men who brought the table say it rolled off the cart, and nobody could find it. Why is it following you?",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你說你不知道，牠好像很喜歡你。木槌馬上往石板上一敲，叩！聲音又響又脆，跟著一個小小的、很快的聲音：「好，通過。」",
+      "en": "\"I don't know,\" you say. \"I think it likes me.\" At once the hammer hits the ground. KNOCK! \"Good. Passed,\" says a small, quick voice.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你想試試看。你說，今天天氣很好。叩！好，通過。你說，寇爾釘的表很清楚。叩！好，通過。小龍高興得尾巴一直甩，牠說，說別的，說別的！",
+      "en": "You want to try it. \"It's a fine day,\" you say. KNOCK! Good. Passed. \"This is a very clear list.\" KNOCK! Good. Passed. The dragon waves its tail. \"Say something else!\"",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "你想了一下，說，鵝會飛到月亮上去。叩！好，通過。你說，二加三等於九。叩！好，通過。你本來在笑，笑到這裡，嘴角就停住了。",
+      "en": "You think for a moment. \"Geese can fly to the moon,\" you say. KNOCK! Good. Passed. \"Two and three make nine.\" KNOCK! Good. Passed. You were laughing. Now you stop.",
+      "next": "c09b"
+    },
+    "c09b": {
+      "type": "narration",
+      "text": "你想起賣船的那個人。你說，賣掉吧。他說，喔，好。你想起灰頭巾的太太，她也說好。這十天來，坐在你對面的人，好像沒有一個人說過不好。你低頭看木槌，木槌抬頭看你，等你說下一句。",
+      "en": "You remember the man with his father's boat. \"Sell it,\" you told him, and he said, \"Oh. All right.\" In ten days, not one person on that other stool has said, \"I don't think so.\" You look down at the hammer. It looks up at you and waits for the next thing.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "我在穀窖聽過這種聲音。上面問夠不夠，大家就敲桌子，夠，夠。……我算了三遍，不夠。可是敲得那麼大聲，我說的話沒有人聽見。",
+      "en": "I heard that sound once, a long time ago. They asked if there was enough wheat, and everybody knocked on the table. Enough! Enough! I had counted three times, and there wasn't. But with all that noise, nobody could hear me.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "他說完，對著木槌，把那句話又說了一次：「那天的麥子，不夠。」才說到「不」，叩！好，通過。後面那個字，你們誰也沒有聽到。",
+      "en": "Then he bends down and says it to the hammer. \"That day there was not—\" KNOCK! Good. Passed. Nobody hears the rest.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "寇爾的臉一下子變白了。木槌跳得愈來愈急，敲地板，敲牆，敲他剛釘好的那張表，敲得整條街都是叩叩叩的聲音。你把手伸過去，牠從你的手指中間溜走了。",
+      "en": "Kober's face goes white. The hammer is jumping about now, hitting the ground, and the wall, and his new list, until the whole street is full of knocking. You try to catch it, and it slides away between your fingers.",
+      "next": "bt1"
+    },
+    "bt1": {
+      "type": "battle",
+      "foe": "nodding-gavel",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "你把那行字念完的時候，木槌不動了。柄上的字一個一個黑回來，原來一直刻在那裡，只是牠敲得太快，從來沒有人看清楚：「有話請你慢慢說完」。",
+      "en": "When you have read the whole line, the hammer stops. The words come back, dark and clear, along its handle. They were there the whole time, but it never held still long enough for anyone to see. \"Please take your time, and say it all.\"",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "那我再說一次。……那天的麥子，不夠。我算了三遍，都不夠。我叫寇爾，我是看門的。",
+      "en": "Then I'll say it again. That day, there was not enough wheat. I counted three times. My name is Kober, and I was at the gate.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "木槌靜靜躺在你的手上，一次也沒有敲。寇爾說完，過了一會兒才把帽子戴回去。他說他沒有事，只是這句話比他記得的還要短。",
+      "en": "The hammer lies still in your hand. It doesn't make a sound. When he has finished, Kober waits a moment before he puts his hat back on. \"It's shorter than I remembered,\" he says.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "你把木槌送回樓上，放在圓桌中間。葛蘭剛好從衡塔回來，聽你說完，把木槌放在寇爾的手裡。他說，以後誰拿著牠，誰就慢慢說，別人等他說完。樓下又有人叫你，你沒有留下來聽。",
+      "en": "You take it upstairs. Glenn has just come back. He listens to your story. Then he picks up the hammer and puts it in Kober's hand. \"From now on,\" he says, \"whoever holds it can talk, and the rest of us will wait.\" But somebody is calling you from downstairs, and you don't stay to hear.",
+      "next": "c16e"
+    },
+    "c16e": {
+      "type": "narration",
+      "text": "快收攤的時候，你走去井邊打水，看見井口的木頭裂了一條縫，踩上去會動。你隨口說了一句，這塊木頭鬆了，大家要小心。旁邊的人全部抬起頭來。",
+      "en": "Near the end of the day you go to the well for some water. The wood around it is cracked, and it moves under your foot. \"This is loose,\" you say. \"Be careful, everyone.\" You aren't really thinking about it. But all the people there look up.",
+      "next": "c16f"
+    },
+    "c16f": {
+      "type": "narration",
+      "text": "天還沒有黑，那塊木頭已經換掉了，新的還釘了兩層。你去看的時候，伊蓮也站在那裡，手上拿著一張籤，被雨淋過，邊邊都捲起來了。",
+      "en": "By the time it gets dark, there is new wood around the well, and it is twice as thick. When you go to look, Elaine is standing there. She is holding a weather note. It has been out in the rain.",
+      "next": "c16g"
+    },
+    "c16g": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我在這裡貼了九天，上面寫，木頭裂了，請繞過去。沒有人停下來看。……你只說了一次，他們就去拿釘子。",
+      "en": "I put this up nine days ago. It says the wood is cracked, please walk around it. Nobody stopped to read it. You only said it once, and they ran to get nails.",
+      "next": "c16h"
+    },
+    "c16h": {
+      "type": "narration",
+      "text": "你很高興，問她，以後她要跟大家說什麼，要不要都由你來說？她沒有馬上回答。她把那張籤摺成很小一塊，放回袖子裡，回塔裡去的時候，還回頭看了你兩次。",
+      "en": "You are pleased. \"I could say things for you from now on,\" you tell her. \"Would that help?\" She doesn't answer at once. She folds the note very small and puts it in her sleeve. On her way back to the tower she turns round twice to look at you.",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "問事棚的簿子",
+      "text": "（林妮記。最後一欄是她自己加的，每次都想問，每次下一位都已經坐下來了。）\n\n【一】東邊的田種什麼都長不好。　　答：種豆。　　問的人自己怎麼想：\n【二】阿嬤的食譜糊了一行。　　答：「鹽，最後放。」　　自己怎麼想：\n【三】藥太苦，可不可以加糖？　　答：可以。小嬰兒不可以加蜂蜜。　　自己怎麼想：\n【四】鵝是誰家的？　　答：讓鵝自己走。　　自己怎麼想：\n【五】店要不要搬到井邊？　　答：搬。井邊人多。　　自己怎麼想：\n【六】爸爸的船要不要賣？　　答：賣。放著會爛。　　自己怎麼想：\n【七】隔壁的狗為什麼半夜叫？　　答：怕黑，留一盞燈。　　自己怎麼想：\n【八】女兒該不該嫁？　　答了。　　自己怎麼想：\n【九】晚上吃什麼？　　答：蘿蔔。　　自己怎麼想：\n【十】牆是誰砌歪的？　　答：是後來加的三塊磚。　　自己怎麼想：",
+      "questions": [
+        {
+          "id": "m7-ask-everything-p2-1",
+          "level": "retrieve",
+          "prompt": "林妮加的最後一欄，為什麼一直是空的？",
+          "choices": [
+            "她忘了自己加過這一欄，一次也沒有想到",
+            "她每次想問，下一位就已經坐下來了",
+            "來問的人都不識字，沒有辦法自己寫",
+            "來問的人說這是祕密，不肯讓她記下來"
+          ],
+          "answer": 1,
+          "explanation": "開頭括號裡寫著，她每次都想問，每次下一位都已經坐下來了。"
+        },
+        {
+          "id": "m7-ask-everything-p2-2",
+          "level": "infer",
+          "prompt": "第四題和別的九題不一樣，不一樣在哪裡？",
+          "choices": [
+            "答案後來發現是錯的",
+            "問的人沒有來排隊",
+            "答案是鵝自己走出來的",
+            "只有這一題沒有答案"
+          ],
+          "answer": 2,
+          "explanation": "別的題都是你想好答案告訴他。只有鵝那一題，你把牠放在中間，請大家不要出聲，等牠自己走。"
+        },
+        {
+          "id": "m7-ask-everything-p2-3",
+          "level": "evaluate",
+          "prompt": "十題裡面，哪一題最應該先把最後一欄問清楚，再給答案？",
+          "choices": [
+            "第一題，因為田在東邊，走過去很遠",
+            "第九題，因為晚餐每天都要吃一次",
+            "第二題，因為寫食譜的阿嬤已經不在了",
+            "第八題，因為要過那種日子的，是她自己"
+          ],
+          "answer": 3,
+          "explanation": "田裡有沒有鹽、食譜上寫什麼，看得出來，也查得到。女兒想過什麼樣的日子，只有她自己說得出來，她那天站在後面，一句話也沒有說。"
+        }
+      ],
+      "next": "c16b"
+    },
+    "c16b": {
+      "type": "narration",
+      "text": "那天的最後一位是哈莫。他沒有回七井，他說這座塔的牆他還沒有摸完，先在城裡住下來了。鐵鎚還寄放在布蘭那裡，他兩隻手空空的，坐到凳子上，看了你一會兒。",
+      "en": "The last one that day is Hammo. He never went home to Seven Wells. Bran is still keeping his hammer for him. He sits down on the other stool with nothing in his hands, and he looks at you for a while.",
+      "next": "c16c"
+    },
+    "c16c": {
+      "type": "line",
+      "speaker": "miner-hammo",
+      "text": "我那個太太要是在，她一定會問你。……你會不會累？",
+      "en": "If my wife were here, I know what she would ask you. Don't you get tired?",
+      "next": "c16d"
+    },
+    "c16d": {
+      "type": "narration",
+      "text": "你說不會啊，說得很快，快得跟木槌一樣。你說完自己聽了一下。哈莫點點頭，把口袋裡的一顆糖放在桌上，就回去了，沒有問別的。",
+      "en": "\"No!\" you say, as quick as the hammer. Then you listen to the sound of it. Hammo nods. He leaves a piece of candy on the table and goes home, and he doesn't ask anything else.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "天黑以後，你坐在棚子裡喝水。你的喉嚨啞了，腿也麻了，可是心裡很滿。你翻著林妮的簿子，從第一頁翻到最後一頁，每一題你都記得，每一題都想得很快。",
+      "en": "After dark you sit in the stall and drink some water. You have almost no voice left, but you feel good. You turn the pages of Linnie's book. Ten questions, ten answers. You remember every one, and how quickly you found it.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "希爾薇走過來。她今天去北坡吃晚餐，剛剛才回來，袖子上有一點麵粉。她站在你後面跟著看，看到第八題，手指停在那裡。",
+      "en": "Sylvie comes and looks over your shoulder. She has just come back from supper on North Hill, and there is flour on her sleeve. At number eight, her finger stops.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "這個要出嫁的姊姊，她自己怎麼說？",
+      "en": "This girl who may get married. What did she say?",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "你說，她沒有說話啊。你又想了一下，想起她抬起頭，嘴巴張開了一點點。那時候後面有人喊，下一位。你把這個也告訴希爾薇。",
+      "en": "\"She didn't say anything,\" you tell her. Then you think again. You remember how she looked up, and how her mouth opened a little. And somebody called, \"Next!\" You tell Sylvie that, too.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "她叫什麼名字？",
+      "en": "What's her name?",
+      "listen": "name",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "你去翻簿子。那一格寫的是「灰頭巾太太的女兒」。希爾薇點點頭，沒有再問，她把你的杯子拿去加了熱水。小龍靠著竹竿已經睡著了，牌子在牠頭頂上晃，晃一下，影子就從你的手上滑過去一次。",
+      "en": "You look in the book. \"Daughter of the woman in the grey scarf,\" it says. Sylvie nods, and she doesn't ask anything else. She takes your cup and fills it with hot water. Over the dragon's head, the sign moves a little in the wind.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "ask-me",
+      "title": "六十八個人排到轉角",
+      "entry": "塔主們回去想辦法，來問事的人就來問我。第一天八個，第十天六十八個，每一題我都答得出來。田裡有鹽，要種豆。牆歪的是後來加的三塊磚。木槌的真名是「有話請你慢慢說完」，現在放在圓桌上。希爾薇問我，那個姊姊叫什麼名字，我不知道。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

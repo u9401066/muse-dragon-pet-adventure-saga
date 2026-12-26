@@ -155,6 +155,9 @@ export const routes: Rule[] = [
     'fifteen-lines':['soup','鍋子旁邊貼著胡戈那十五行規矩。今天人多，前面十四行都來不及看，蘿絲用炭筆圈了最後一行：「看他還回來的碗。」'],
     'ask-first':['soup','十個拿湯勺的人，都先問一句：「今天餓不餓？」這一句是胡戈教的，從穀窖一路傳到塔門口。'],
   }},
+  { id:'nineteen-marks', from:'m6-question-day', to:'everlight-tower', object:'east-lookout', endings:{
+    'nineteen-months':['book','梯子旁邊的牆上，有人用粉筆畫了十九條線，過一個月就擦掉一條。底下寫著：「手指不夠數，畫在這裡。」'],
+  }},
   { id:'one-more-place', from:'m6-beside-the-gate', to:'pear-pass', object:'cook-pot', endings:{
     'beside-the-gate':['soup','長桌邊多擺了一個新碗，碗底有一條很小的紅線。媽媽託補給車送來的，指名要給希爾薇。'],
   }},
