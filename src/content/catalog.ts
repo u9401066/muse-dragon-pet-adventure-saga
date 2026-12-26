@@ -82,6 +82,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-thirty-seven-lamps","zone":"turnback-reef","title":"三十七種打燈法"},
   {"id":"m5-thirty-seventh","zone":"sealed-library","title":"重抄那一夜的信"},
   {"id":"m5-unlit-hill","zone":"thunder-cliff","title":"沒有點火的北山頭"},
+  {"id":"m7-boot-circles","zone":"pear-pass","title":"羅德對著白喊名字"},
   {"id":"q3-afraid-of-dark","zone":"crossroads-inn"},
   {"id":"q3-ahoy-downstream","zone":"millstone"},
   {"id":"q3-always-east","zone":"crossroads-inn","title":"老客人的椅子"},

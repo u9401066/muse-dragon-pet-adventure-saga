@@ -1,0 +1,783 @@
+{
+  "questId": "m7-boot-circles",
+  "title": "羅德對著白喊名字",
+  "curriculum": [
+    "數 G-7-1",
+    "數 N-7-5",
+    "自 La-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "pear-pass",
+  "giver": "哈根",
+  "note": "草地上有一個踩出來的圓圈，鞋尖朝著四面八方。元帥問你是誰踩的，哈根知道，可是他不說。",
+  "needs": [
+    "done:ch-g7-our-side-latch"
+  ],
+  "cast": {
+    "hagen": "哈根",
+    "rhodes": "羅德",
+    "pia": "皮亞",
+    "bart": "巴特"
+  },
+  "beats": [
+    {
+      "object": "boot-circle-a",
+      "at": "a01",
+      "until": "b01",
+      "objective": "草地上有一個踩出來的圓圈，和舊河床上的一樣。蹲下來看看"
+    },
+    {
+      "object": "hagen",
+      "at": "b01",
+      "until": "c01",
+      "objective": "哈根手上拿著掉在地上的梨。問他元帥每年冬天去哪裡"
+    },
+    {
+      "object": "gate-window",
+      "at": "c01",
+      "until": "d01",
+      "objective": "走上關樓，看看窗臺上那五個手肘的印子"
+    },
+    {
+      "object": "pass-gate",
+      "at": "d01",
+      "objective": "天黑了，門自己關上了。去看看是誰關的"
+    }
+  ],
+  "adds": [
+    {
+      "id": "pia-pass",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "皮亞",
+      "at": [
+        15,
+        16
+      ],
+      "when": "after",
+      "talk": [
+        "「我叫皮亞，坐不住。你叫什麼名字？寫給我，我用紅線穿起來，這樣就不會掉了。」",
+        "她抬起一隻腳給你看鞋底：「第三次換的。元帥那雙太大，我塞了兩年的稻草。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "boot-circle-a",
+      "talk": [
+        "圓圈還在。十五顆小石頭旁邊，多了一顆新的，是哈根放的。他說今年提早算，因為門開了。"
+      ]
+    },
+    {
+      "object": "rhodes",
+      "talk": [
+        "「今天早上有人告訴我，我以前帶過四個人出來。」他說，「他們有鞋子穿。」說完，他又去數木樁。"
+      ]
+    },
+    {
+      "object": "hagen",
+      "talk": [
+        "「帽子輕了好多。」哈根把帽子拿下來搖一搖，掉出兩顆豆子，「以前裡面有一張紙，不敢用力搖。」"
+      ]
+    },
+    {
+      "object": "pass-gate",
+      "talk": [
+        "門開著。門閂自己靠在牆邊，睡得很熟。每天早上第一個起床的人，要跟牠說一聲：「天亮了。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "門開了一夜，沒有人走出來。九月二十一日早上，你去打水，提著水桶往回走，走到草地中間，差一點把水灑光。",
+      "en": "The gate was open all night, but nobody came out. In the morning, you carry a bucket across the grass and suddenly stop.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "草地上有一個圓圈，是用腳踩出來的。草都不長了，露出硬硬的泥土，靴印一個疊著一個，鞋尖朝著四面八方。",
+      "en": "There is a circle in the grass. Somebody's boots made it. Nothing grows there now, and the boot marks point in every direction.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "我看過這個！在舊河床旁邊，補靴子的老爺爺腳底下，也有一個一模一樣的圓圈！",
+      "en": "I've seen this before! The old man who mended boots by the dry river had a circle just like it!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "補靴子的老爺爺就是羅德，你們後來才知道。現在他剛好從關樓那邊走過來，看見你們蹲著，也彎下腰來看。",
+      "en": "That old man was Rhodes, though you only learned it later. Now he walks over, sees you, and bends down to look, too.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "這是誰踩的？",
+      "en": "Who made this?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "他看得很認真，把自己的左腳放進其中一個印子裡，從腳尖到腳跟，剛剛好。他想了想，得到一個結論。",
+      "en": "He looks at it carefully. He puts his own left boot into one of the marks. It fits perfectly. He thinks about that.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "這個人的腳，跟我一樣大。站了很多年。……他在等人。",
+      "en": "His feet are as big as mine. He stood here for many years. He was waiting for somebody.",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "羅德說完，轉身要去看木樁。這個圓圈是他自己踩的，你要現在告訴他嗎？",
+      "options": [
+        {
+          "text": "告訴他：「這是您的靴子踩的。」",
+          "next": "a7a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "told-circle"
+            }
+          ]
+        },
+        {
+          "text": "先不說，等問清楚了再告訴他",
+          "next": "a7d",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "kept-circle"
+            }
+          ]
+        }
+      ]
+    },
+    "a7a": {
+      "type": "narration",
+      "text": "你說了。羅德停下來，回頭看看圓圈，再看看自己的鞋底。他沒有說不可能，他從來不跟證據吵架。",
+      "en": "You tell him. Rhodes stops and looks at the circle, and then at the bottom of his boot. He never argues with what he can see.",
+      "next": "a7b"
+    },
+    "a7b": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "是我啊。……那我等到了沒有？",
+      "en": "So it was me. And did they come, the people I was waiting for?",
+      "next": "a7c"
+    },
+    "a7c": {
+      "type": "narration",
+      "text": "你答不出來。羅德等了一下，點點頭，說：「那就還要再等。」他跟你借了炭筆，在自己的手掌上寫了幾個字，走開了。",
+      "en": "You have no answer. \"Then I must wait longer,\" he says. He borrows your charcoal, writes something on his hand, and walks away.",
+      "next": "a08"
+    },
+    "a7d": {
+      "type": "narration",
+      "text": "你把話吞回去。他要是知道了，會難過一整天；到了明天早上，又什麼都忘記了，那今天不是白白難過嗎？",
+      "en": "You say nothing. If he knew, he would be sad all day. And tomorrow he would forget it. What would be the use?",
+      "next": "a7e"
+    },
+    "a7e": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你幹嘛不跟他說？你剛剛嘴巴有動，我看到了。",
+      "en": "Why didn't you tell him? I saw your mouth move.",
+      "next": "a7f"
+    },
+    "a7f": {
+      "type": "narration",
+      "text": "你說等一下再告訴牠。其實你也不太確定。這樣算體貼，還是算騙人，你想了一整個早上，沒有想出來。",
+      "en": "You say you will explain later. You are not sure yourself. Is this being kind, or is it a kind of lie? You think about it all morning.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "巴特提著另一個水桶過來，一看見圓圈，先放低聲音，像走進有人在睡覺的房間。鞋印他只看了一眼，倒是蹲下來看草。",
+      "en": "Bart comes over with another bucket. When he sees the circle, he speaks in a low voice. He is more interested in the grass than in the boot marks.",
+      "next": "a8a"
+    },
+    "a8a": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "你看，正中間連草根都沒有，那是每年踩的。旁邊這一圈長的是青苔，再外面是矮矮的草，最外面都有小樹苗了。",
+      "en": "Look. In the middle, there are no roots at all. Around it there is moss, then short grass. And out here there are baby trees.",
+      "next": "a8b"
+    },
+    "a8b": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "地空出來，先長青苔，再長草，草長久了，樹才敢來。這個人剛開始走來走去，後來越站越中間，站到只剩下這麼一小塊。",
+      "en": "Moss comes first, then grass, then trees. So at first this man walked around a lot. Then he stood closer and closer to the middle.",
+      "next": "a8c"
+    },
+    "a8c": {
+      "type": "narration",
+      "text": "小樹苗有你的腰那麼高。你數了數上面的枝節，一年一節，十四節。最外面那一圈，已經十四年沒有人踩過了。",
+      "en": "The baby tree comes up to your waist. You count its joints, one for each year. Nobody has stepped here for fourteen years.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "圓圈旁邊排著十五顆小石頭。最左邊的長了青苔，越往右越乾淨，最右邊那一顆，底下的草還是綠的。",
+      "en": "Fifteen small stones lie beside the circle. The ones on the left are green and old. The last one on the right looks almost new.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "關門到現在，剛好十五個冬天。每年放一顆。你把鞋尖的方向記下來好不好？上面疊了好多層，要一層一層分。",
+      "en": "There have been fifteen winters since the gate was shut. One stone for each. Could you write down which way the boots point?",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你回石屋拿紙，畫好方格，把圓圈的正中間當作零。往東、往北寫正的，往西、往南寫負的。描到最後，紙上有二十二個箭頭。",
+      "en": "You draw squares on a piece of paper and call the middle of the circle zero. When you finish, there are twenty-two arrows.",
+      "next": "p0"
+    },
+    "p0": {
+      "type": "passage",
+      "title": "圓圈的圖",
+      "text": "（你畫的。一格是一步。）\n\n圓圈的正中間：零。\n往東走，第一個數目是正的；往西走，第一個數目是負的。\n往北走，第二個數目是正的；往南走，第二個數目是負的。\n\n鞋尖朝哪裡：\n　東，五個。\n　東南，九個。\n　南，三個。\n　其他五個方向，各一個。\n\n圓圈外面還有三樣東西：\n　大門的門檻，在（2，5）。\n　十五顆小石頭，在（−2，0）。\n　一塊平平的大石頭，在（2，0）。坐得下一個人，石頭後面的草也踩平了。鞋印比較小，歪歪的。",
+      "questions": [
+        {
+          "id": "m7-boot-circles-p0-1",
+          "level": "retrieve",
+          "prompt": "大石頭和十五顆小石頭，哪一個離圓圈的正中間比較遠？",
+          "choices": [
+            "大石頭比較遠，因為二比負二大",
+            "一樣遠，兩個都是離中間兩步",
+            "小石頭比較遠，因為它有負號",
+            "看不出來，因為方向是相反的"
+          ],
+          "answer": 1,
+          "explanation": "大石頭在東邊兩步，小石頭在西邊兩步。正和負只說明是哪一邊，離中間的距離都是兩步。"
+        },
+        {
+          "id": "m7-boot-circles-p0-2",
+          "level": "retrieve",
+          "prompt": "鞋尖朝東、東南、南的，加起來有幾個？占了全部的多少？",
+          "choices": [
+            "十四個，大約是全部的一半",
+            "十七個，剛好是全部的一半",
+            "十七個，全部二十二個，超過四分之三",
+            "二十二個，每一個都朝這三個方向"
+          ],
+          "answer": 2,
+          "explanation": "五加九加三等於十七。其他五個方向各一個，全部是二十二個。十七除以二十二，大約是零點七七，超過四分之三。"
+        },
+        {
+          "id": "m7-boot-circles-p0-3",
+          "level": "infer",
+          "prompt": "「石頭後面的草也踩平了，鞋印比較小，歪歪的。」這一句說明了什麼？",
+          "choices": [
+            "羅德的腳有時候大，有時候小",
+            "羅德累了，就會去石頭上坐著",
+            "晚梨村的人曾經走到這裡敲門",
+            "有另外一個人，在石頭後面待過"
+          ],
+          "answer": 3,
+          "explanation": "圓圈裡的靴印跟羅德的腳一樣大。石頭後面的鞋印比較小，而且歪歪的，是另一個人留下來的。他待在石頭後面，羅德可能看不見他。"
+        }
+      ],
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "歪歪的、比較小的鞋印……哈根走路就是歪歪的！他昨天還跟我說，那是因為他一邊的豆子比較多！",
+      "en": "Small marks that lean to one side? Hagen walks like that! He says it's because he keeps more beans on one side!",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "你抬起頭找哈根。他在草地那一頭變戲法給芬恩看，袖子一抖，梨子掉在地上。他追了兩步，看見你手上的紙，就停下來了。",
+      "en": "You look for Hagen. He is doing a trick for Finn, and his pear falls on the ground. Then he sees the paper in your hand and stops.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "哈根坐在路邊，用袖子擦那顆掉在地上的梨。芬恩已經走開了，走的時候吹著口哨，沒有問他怎麼了。",
+      "en": "Hagen sits by the road, cleaning the pear with his sleeve. Finn has gone away. He didn't ask any questions.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "元帥每年冬天，都說要去巡路。一個人去，一個人回來。我跟大家說，他是去看河。",
+      "en": "Every winter the marshal says he is going to check the road. He goes alone and comes back alone. I tell people that he goes to look at the river.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你跟過他，對不對？石頭後面的鞋印是你的，歪左邊！",
+      "en": "You followed him, didn't you? The marks behind the big stone are yours. They lean to the left!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "……是右邊。左邊是空的，右邊才有放豆子。好啦，我跟過。就那一次。",
+      "en": "It's the right, actually. I keep my beans on the right. All right, I followed him. But only one time.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "哈根跟過一次",
+      "text": "那是四二六年的冬天。哈根會跟去，起因是一雙靴子。\n\n元帥的靴子都是哈根在補。別人的靴子，壞在鞋跟，或是壞在大腳趾，元帥的不一樣，他的鞋底磨出來是一圈一圈的，像有人把靴子放在石磨上轉。哈根補了十年，越補越想不通：一個人要怎麼走路，才會把鞋底走成那樣？問他，他也低頭看看，說：「這是誰的靴子？」\n\n所以那年元帥揹起背包，說要去巡路，哈根就在鍋子裡留了三天的豆子，告訴大家他去看牙齒，然後遠遠地跟在後面。\n\n他本來就缺一顆牙，沒有人懷疑。\n\n元帥走得很快。哈根那年六十六歲，跟得上氣不接下氣，躲又躲不好，有兩次踩斷了樹枝，元帥都停下來聽，聽完說：「是鹿。」又往前走。哈根說，他當了一輩子的兵，第一次有人把他當成鹿。\n\n晚上更難。元帥在前面生火，哈根不敢生，只能坐在樹底下，把豆子放在胳肢窩裡，等它軟。他看見元帥煮了一鍋湯，盛了兩碗，一碗放在自己面前，一碗放在火堆對面。對面沒有人。元帥喝完自己那一碗，看看對面那碗，等它涼了，才端起來喝掉。\n\n「我那時候差一點就走出去了。」哈根說，「真的，差一點點。那碗是鹹的，我聞得出來，有放肉。」\n\n走了四天，走到這裡。門關著，草地上那個圓圈已經有了，積了一點雪。元帥先蹲下來，在旁邊放了一顆石頭，擺得跟前面那些對齊。然後他走到圓圈正中間，站好，把背包放下，把披風拉直，像是要去見什麼重要的人。\n\n他開始喊。\n\n「他先朝東南。」哈根說，「他喊的是我們那十四個弟兄的名字。一個一個喊，從年紀最大的那個開始。喊一個，停一下。你知道他停多久嗎？停到剛好夠一個人回答『在這裡』，再喊下一個。」\n\n哈根每天早上都要告訴元帥他自己叫什麼名字。元帥連一個弟兄都想不起來，連最小的那個，出發那天回頭揮手的那個，他都想不起來。可是站在那個圓圈裡，他的嘴巴自己會說。一個都沒有漏，次序也沒有錯。\n\n「我躲在石頭後面，用兩隻手把嘴巴壓住。」哈根說，「我怕我會回答。」\n\n喊完東南，他往右轉一點，朝南，再喊一遍。然後西南、西、西北，每一個方向都站好、喊完、等完。他當然也知道人不會在西邊，他自己就是從西邊來的。可是他說不定是想，萬一呢。\n\n最後，他轉到東邊，正對著這扇關起來的門。\n\n「這一邊他喊得不一樣。」哈根說，「他不知道那些人叫什麼。那天晚上在門外面的人，他一個也不認識。他只看過他們的攤子。所以他就喊：『賣梨的！做木桶的！放羊的！開客棧的！』他喊得很大聲，還是一樣，喊一個，停一下。沒有人回答他，他又從頭喊一次，這一次在後面加了一個『請』。『賣梨的，請妳出來。』」\n\n小龍本來在咬自己的尾巴，這時候不咬了。\n\n「外面要是有人聽見，」牠問，「怎麼知道他是在叫自己？賣梨的又不是名字。」\n\n哈根低下頭，用拇指去摳梨子上的一塊泥。\n\n「天快黑的時候，他喊完了。他對著門站了一會兒，說：『好，那明年再來。』好像是跟誰約好的一樣。然後他把背包揹起來，轉過身，走回去。走了幾步，他就不記得了，他低頭看見自己的靴子溼了，還問：『下雨了嗎？』」\n\n哈根在石頭後面又蹲了一下。他本來想去把那個圓圈踩平，草長回來，明年元帥找不到，說不定就不用來了。他走過去，抬起腳，看見那一排石頭，又把腳放下來。\n\n他抄近路，拚了命跑，比元帥早半天回到哨站。他剛把鍋子放上去，元帥就進門了，說河水還好，沒有漲。\n\n說完，元帥看了看他腳上那雙溼透了的靴子，很有禮貌地問：\n\n「你也去看河了嗎？」",
+      "glossary": [
+        {
+          "word": "哨站",
+          "meaning": "在邊界看守、放哨的地方"
+        },
+        {
+          "word": "上氣不接下氣",
+          "meaning": "跑得很急，喘不過氣來"
+        }
+      ],
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "哈根把梨子上的泥擦乾淨了，沒有吃。他把帽子拿下來，從裡面抽出兩張紙。一張是十四個名字，另外一張摺得很小。",
+      "en": "The pear is clean now, but Hagen doesn't eat it. He takes off his hat and pulls out two papers. One of them is folded very small.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "後面那八年，他只在門口喊。可是前面那七年，他是真的走進去。這張我寫的，除了我，沒有人看過。",
+      "en": "In those later years he only called from here. But in the first seven years, he really went in. I wrote this. Nobody else has ever seen it.",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "哈根帽子裡的小紙",
+      "text": "元帥冬天去東邊。\n\n四一六年　去三天，帶回一個。回來看見桌上搬村子的命令，問我：「這是誰下的？」\n四一七年　去五天，沒有。\n四一八年　去四天，帶回一個。老廚子端薑湯給他，他說謝謝，問人家是哪一位。老廚子跟了他二十六年。\n四一九年　去六天，沒有。\n四二〇年　去四天，帶回一個。半夜他坐在樓梯上。我問他怎麼不回房，他說，他在等人告訴他是哪一間。\n四二一年　去七天，沒有。\n四二二年　去六天，帶回一個。\n\n共三十五天，四個人。\n沒有帶回人的那三年，他回來都好好的。\n每次帶人回來，他都沒有穿鞋。\n元帥今天問我，我們在找誰。",
+      "questions": [
+        {
+          "id": "m7-boot-circles-p1-1",
+          "level": "retrieve",
+          "prompt": "帶回人的那四次，一共走了幾天？",
+          "choices": [
+            "十七天",
+            "十八天",
+            "二十天",
+            "三十五天"
+          ],
+          "answer": 0,
+          "explanation": "三加四加四加六，等於十七天。三十五天是七次全部加起來。"
+        },
+        {
+          "id": "m7-boot-circles-p1-2",
+          "level": "infer",
+          "prompt": "把哪幾年「好好的」、哪幾年忘了事情對在一起看，看得出什麼？",
+          "choices": [
+            "去的天數越多，忘掉的事就越大",
+            "每隔一年會忘，是因為年紀大了",
+            "每帶回一個人，他就忘掉一樣事",
+            "在路上走太久，身體才會不舒服"
+          ],
+          "answer": 2,
+          "explanation": "去七天的那年沒有事，去三天的那年反而忘了，所以跟天數沒有關係。忘掉事情的四年，剛好就是帶回人的四年。"
+        },
+        {
+          "id": "m7-boot-circles-p1-3",
+          "level": "infer",
+          "prompt": "「每次帶人回來，他都沒有穿鞋。」最有可能是為什麼？",
+          "choices": [
+            "路太長，鞋底每次都磨穿了",
+            "他把鞋子給了帶出來的那個人",
+            "他忘了鞋子放在自己哪一間房",
+            "白把皮做的東西都弄不見了"
+          ],
+          "answer": 1,
+          "explanation": "沒有帶回人的那三年「都好好的」，沒有說他光著腳。只有帶人回來的時候才少了鞋子，而且每次都是一雙，所以最可能是給了那個人。"
+        },
+        {
+          "id": "m7-boot-circles-p1-4",
+          "level": "evaluate",
+          "prompt": "哈根把這張紙藏了八年。下面哪一個理由，最能從紙上找到根據？",
+          "choices": [
+            "他怕別人笑他的字寫得不好看",
+            "他想等紙變貴了，再拿出來賣",
+            "他覺得這些事都很小，不重要",
+            "他把元帥忘掉的事，一件一件都記著"
+          ],
+          "answer": 3,
+          "explanation": "他連老廚子跟了幾年、元帥半夜坐在哪裡都寫下來，可見每一件他都放在心上。一個覺得「不重要」的人，不會寫，也不會藏。"
+        }
+      ],
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "哈根沒有把「忘了什麼」寫明白。照紙上的年份，把元帥忘掉的四件事依先後排好。",
+      "items": [
+        "忘了自己下過的命令",
+        "忘了老部下的臉",
+        "忘了自己住在哪一間",
+        "忘了自己為什麼要來"
+      ],
+      "hint": "每一次帶人回來，紙上就多寫一件怪事。",
+      "explanation": "四一六年問命令是誰下的，四一八年不認得老廚子，四二〇年找不到自己的房間，四二二年問「我們在找誰」。越後面忘掉的，離他自己越近。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "忘了命令，忘了朋友，忘了房間，最後連來做什麼都忘了……那他隔年怎麼還會來？",
+      "en": "He forgot his orders, his friend, his room, and then why he came. So why did he still come the next year?",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "因為腳啊。冬天一到，他的腳就往這邊走，走到這裡他自己也很吃驚。我以為他冷淡了一輩子，其實他是記不得。",
+      "en": "His feet brought him. When winter comes, they walk this way. He is always surprised to be here. People think he is cold. He just can't remember.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你想起夏天在路塔，他把撤哨令還給你，問：「這是誰下的令？」那時候你氣得一個晚上沒有睡。現在你有點想回去，把那個晚上重睡一次。",
+      "en": "You remember how angry you were in summer, when he asked, \"Who gave this order?\" You couldn't sleep that night. Now you wish you had known.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "四二二年那一次，他帶出來的是誰？關樓的窗臺上，我看見有刻字。我們上去看看。",
+      "en": "Who came out with him in 422? I saw some words cut into the window up in the tower. Let's go and see.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "關樓的窗戶朝東，窗臺抹了一層軟軟的灰泥，上面有五個凹下去的印子，是手肘壓出來的。一個高，四個矮。",
+      "en": "The window in the gate tower looks east. In the soft plaster there are five marks from people's elbows. One is higher than the others.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "高的是元帥。帶出來的人，剛開始都不敢睡，怕一睡著又不見了。元帥就陪他們趴在這裡，等天亮，一等就是好幾天。",
+      "en": "The high one is the marshal's. The people he saved were afraid to sleep. So he stayed here with them, night after night, until morning came.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "最右邊那個矮的印子旁邊，刻著一行很淺的字：「四二二年，冬」。你把手放上去，一個字一個字念出來。窗外的白忽然靠近了。",
+      "en": "Beside the last small mark, someone has cut the words \"Winter, 422.\" You put your hand there and read them. The white outside comes closer.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "你只有一個人的名字",
+      "text": "從這裡開始，這本書是從羅德的眼睛裡寫的，我就照著念給你聽。\n\n你是羅德，六十歲。這是四二二年的十二月，你在白裡面走到第三天。繩子第一天就用完了，你把繩頭綁在最後一根木樁上，自己繼續走。你不擔心走錯。你的腳知道什麼時候要轉，你只要跟著它。\n\n你手裡握著一張小紙條。這是你今年秋天去問來的。有一位戴扁帽的老先生，從前是晚梨村的人，你問他，還有誰在裡面。他拍了三次額頭，才想起一個完整的名字。他說，學堂隔壁那個坐不住的，叫皮亞。\n\n一年問一個，一個人想得起一個。沒有名字，你就算站在門口，門也不會開。你試過三次，三次都空著手回來。\n\n白裡面沒有白天和晚上，也沒有聲音。你出門前跟廚房借了一個小鈴，綁在背包上，好讓自己聽見一點東西。走了兩天，鈴還在搖，可是你已經聽不見它了，要用手去摸，才知道它在動。你就改成數步子，數到一千，在口袋裡放一顆豆子。豆子是一個老兵給你的，他說用得到。\n\n傍晚的時候，你的靴子踢到一級石階。你會知道是傍晚，是因為第十一顆豆子放進去，肚子餓了。\n\n石階上面有一扇門，門後面好像有人在走來走去，走三步，轉彎，走三步，再轉彎。你把紙條舉到眼睛前面，大聲念：「皮亞。」\n\n門上的字黑了一下，又淡掉了。\n\n你再念一次。黑一下，淡掉。你知道少了什麼。上一次也是這樣，上上次也是。一個人說的，不夠，還要有一個人跟你說一樣的話。可是這裡只有你。\n\n於是你又念了一次。這一次，你覺得有一樣東西，從你身上走出去，站到你旁邊，跟你一起開口。你不知道那是什麼。你只覺得左邊的口袋忽然變輕了，伸手去摸，裡面什麼也沒有少。\n\n「皮亞。」你們兩個說。\n\n門開了。\n\n一個女人差一點撞在你身上。她的辮子散了一半，光著腳，一手抓著裙子。「天亮了嗎？」她問，沒有等你回答，又往你背後看，「其他人呢？歐珀姊姊呢？隔壁那兩個小的，剛剛還在哭。」\n\n「我只有妳的名字。」你說。\n\n她不肯走。她說她只要回去敲三扇門，很快，她認得路。你也不說話，只是低頭看她的腳。腳已經凍得發紫了。你坐在石階上，把自己的靴子脫下來，放在她面前，擺正。\n\n「先走。」你說，「走得回去，才有下一次。」\n\n她看著那雙靴子，又看看你的襪子。你的襪子有一個洞，大腳趾從洞裡露出來。大概就是因為那個大腳趾，她把裙子一拉，坐下來，開始穿鞋。\n\n你的靴子對她來說，大得像兩條船。她把手套塞進鞋尖，把裙子的邊撕下來，塞進鞋跟，站起來，走一步，掉一隻。後來她想出一個辦法，不抬腳，用拖的。你們就這樣往回走，一個沒有穿鞋，一個穿了兩艘船。\n\n她一路都在說話。她說梨樹，說學堂的鐘慢了五分鐘，說她本來坐得住，都怪椅子太硬。你不太會聊天，她說十句，你回一個「嗯」。雪一樣的白在旁邊走，她說話的時候，它離得遠一點；她喘氣的時候，它又靠過來。後來你發現了，就多回她幾個字。你說：「哪一種梨？」你說：「慢五分鐘，怎麼不修？」這樣她就可以再說好久。\n\n第五天夜裡，你停下來了。\n\n你站在那裡，前面是白，後面也是白。你光著腳，手裡牽著一個不認識的女人。你的腳還想往前走，可是你低頭看著它，不知道它要去哪裡。\n\n「怎麼了？」她問。\n\n「我們，」你很小心地說，「要去哪裡？」\n\n她沒有說話。那是她第一次安靜下來。然後你覺得手被拉了一下，換她走到前面去了。\n\n「回去啊。」她說，「你帶我來的路，我剛剛都有看。走這邊。」\n\n所以，後來的人都說，是元帥拉著皮亞的手，把她從白裡面帶出來的。只有她自己知道，最後那一段，是誰拉著誰。\n\n天亮的時候，你看見一扇窗，窗裡有一盞燈，燈後面有一個光頭的老兵，正拚命朝你揮手。你認得他。你覺得你應該認得他。你走到他面前，想了又想，問他：\n\n「我們在找誰？」\n\n老兵的嘴巴歪了一下。你旁邊那個女人踩著兩艘船走上來，替他回答。\n\n「找我啊。」她說，「你找到了。」",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "窗臺回來了。你的手還放在那行字上，腳底冰冰的，你低頭確定了一下，自己的鞋子還在。",
+      "en": "You are back at the window. Your hand is still on the words, and your feet are cold. You look down. Your shoes are still there.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "樓梯上有人。羅德站在最上面那一級，不知道站了多久。哈根念那張紙的時候，窗戶開著，他在底下全都聽見了。",
+      "en": "Someone is on the stairs. It is Rhodes. The window was open, and he heard every word that Hagen read down there.",
+      "next": "c5a"
+    },
+    "c5a": {
+      "type": "branch",
+      "if": {
+        "flag": "told-circle"
+      },
+      "then": "c5b",
+      "else": "c5d"
+    },
+    "c5b": {
+      "type": "narration",
+      "text": "羅德攤開手掌。炭筆的字糊掉了一半，還認得出來：「圓圈是我踩的。還沒有等到。」他今天把那隻手握了一整天。",
+      "en": "Rhodes opens his hand. The charcoal is half gone, but you can still read it. \"I made the circle. They have not come yet.\"",
+      "next": "c5c"
+    },
+    "c5c": {
+      "type": "narration",
+      "text": "哈根看見那行字，把帽子摘下來，按在胸口。他藏了八年的事，有個孩子一個早上就說了，元帥也好好的，還去數了木樁。",
+      "en": "Hagen sees the words and takes off his hat. He kept a secret for eight years. A child told it in one morning, and the marshal was all right.",
+      "next": "c06"
+    },
+    "c5d": {
+      "type": "narration",
+      "text": "你不敢看他的眼睛。早上你有機會說的，你沒有說。你跟哈根想的一樣，連理由都一模一樣，你自己還覺得很體貼。",
+      "en": "You can't look at him. You could have told him this morning, but you didn't. You had the same reason as Hagen, and you thought it was kind.",
+      "next": "c5e"
+    },
+    "c5e": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "原來你早上想跟我解釋的，就是這個。……下次還是先說好了，不然他站在樓梯上聽，腿會痠。",
+      "en": "So this is what you wanted to explain. Next time, let's just tell him. His legs must hurt from standing on the stairs.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "sad",
+      "text": "元帥，我……我不是故意要瞞您。我怕您知道了會難過，可是隔天您又會忘記，那不就等於難過完，什麼也沒有留下來。",
+      "en": "Sir, I didn't mean to hide it. I was afraid you'd be sad, and the next day you'd forget. Then you'd have been sad for nothing.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "羅德把那張小紙接過去，從第一行看到最後一行。他沒有問命令，也沒有問房間。他把紙拿到窗邊，手指停在倒數第二行。",
+      "en": "Rhodes takes the paper and reads it all. He does not ask about the orders or the room. His finger stops at the second line from the end.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "那四個人，後來有沒有鞋子穿？",
+      "en": "Those four people. Did they have shoes, later?",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "哈根的嘴巴動了兩下，沒有聲音。樓梯底下倒是有聲音，咚、咚、咚，一次跳兩級，有人用力踩著上來。",
+      "en": "Hagen tries to speak, but no sound comes out. Then there is a sound from the stairs. Somebody is running up, two steps at a time.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "有！我就穿在腳上！聽說有人拿到鑰匙往東走，我三天前就出門了，昨天在半路看見燈，鞋帶沒綁好就跑來了！",
+      "en": "Yes! I'm wearing mine! I heard that someone had the key, so I left home three days ago. Last night I saw your light, and I ran!",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "她一手扶著牆，把右腳抬起來。那是一雙很舊的男人靴子，改小過，鞋底厚厚的，一層一層換過三次，縫線的顏色都不一樣。",
+      "en": "She holds the wall and lifts one foot. It is a man's old boot, cut smaller. The bottom has been changed three times.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "席格的靴子傳給他兒子了。諾爾那雙穿到開口笑，還捨不得丟。海柔拿來種花。……元帥，您坐一下好不好？我抬頭抬得脖子好酸。",
+      "en": "Sig gave his boots to his son. Noel still wears his. Hazel grows flowers in hers. Would you sit down, Marshal? My neck hurts.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "羅德坐下來了。他看著那雙靴子，像在看一條走了很遠的路。過了一會兒，他說：「補得很好。」他沒有認出她是誰。",
+      "en": "Rhodes sits down. He looks at the boots as if they were a long road. \"Well mended,\" he says at last. He doesn't know who she is.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "pia",
+      "expr": "smile",
+      "text": "沒關係，我每次都重新介紹。八年了，我介紹得越來越短。……那張紙，可以給我看嗎？上面最後一個，是我吧？",
+      "en": "That's all right. I tell him my name every time. It gets shorter every year. May I see that paper? I'm the last one on it, aren't I?",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "……給妳。妳來保管。這東西放在我帽子裡八年，我變戲法一直失手，就是怕把它變出來。",
+      "en": "Here, you keep it. It was in my hat for eight years. That's why my tricks always went wrong. I was afraid it would come out.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "真的嗎？那你以後就會成功了？",
+      "en": "Really? So your tricks will work from now on?",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "哈根手一翻，一顆梨從袖子裡飛出來，打中希爾薇的肩膀，彈到樓梯底下去了。皮亞把那張紙摺好，用一根紅線穿起來，掛在脖子上。",
+      "en": "Hagen turns his hand. A pear flies out, hits Sylvie, and falls down the stairs. Pia puts the paper on a red string around her neck.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "說到那三扇門，我記得很清楚。要是元帥那天有兩個人，隔壁那兩個小的，就不用等到現在了。",
+      "en": "I still remember those three doors. If there had been two of you that day, the little ones next door wouldn't still be waiting.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "晚餐的時候，皮亞坐在你旁邊，一碗湯換了三個位置才喝完。她先說自己的名字，再問你的，問完寫在小紙條上，穿進紅線裡。",
+      "en": "At dinner Pia changes seats three times with the same bowl of soup. She asks your name, writes it down, and puts it on her red string.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "我進去的時候二十六歲，出來還是二十六歲。外面已經過了七年。我回去找最好的朋友，她抱著一個這麼大的小孩，叫我阿姨。",
+      "en": "I was twenty-six when it happened, and still twenty-six when I came out. But seven years had gone by. My best friend had a big child.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那裡面的人，現在都還跟十五年前一樣大？那外面等他們的人，不是都變老了？",
+      "en": "So the people inside are still the same age as fifteen years ago? And the people waiting for them outside have all grown old?",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "對。所以他們問「今天幾號」的時候，你們不要急著回答。先給他們吃東西。我那時候要是沒有先喝湯，聽完一定會昏倒。",
+      "en": "Yes. So when they ask what day it is, don't answer too fast. Give them something to eat first. I needed that soup before I heard the date.",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "narration",
+      "text": "巴特聽見了，馬上又去切了三根蘿蔔。你把皮亞說的話記在本子上，寫到那三扇門的時候，停了一下：兩個人。賽勒斯那一夜，也是一個人走進去叫的。你還沒有想完，外面砰的一聲。",
+      "en": "Bart cuts three more carrots. You write down what Pia said. Two people. Cyrus went in alone, too. Then a loud noise makes everyone jump.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "大門自己關上了。靠在牆邊的門閂不見了，它橫在門上，兩頭緊緊套住鐵環，跟你們昨天剛來的時候一樣。",
+      "en": "The gate has shut itself. The bar is not by the wall any more. It lies across the doors, holding tight to the iron rings.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "我還在門外面晾抹布呢！我跑進來的時候，它就從我頭上飛過去！元帥，這根木頭會動！",
+      "en": "I was outside, hanging up my cloths! I ran in, and it flew right over my head! Marshal, that piece of wood can move!",
+      "next": "d2a"
+    },
+    "d2a": {
+      "type": "narration",
+      "text": "外面有人在敲門嗎？你們全都安靜下來聽。沒有。只有門閂自己在響，鐵環碰著鐵環，咯咯咯咯，像很冷的人牙齒在打架。",
+      "en": "Is someone knocking? You all listen. No. It is only the bar. Its iron rings are knocking together, like the teeth of someone very cold.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠不是壞人。牠抖得好厲害，鐵環一直響。牠一定有名字，只是牠自己忘記了。",
+      "en": "It isn't bad. Look how it is shaking! I'm sure it has a name. It has only forgotten it.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "希爾薇伸手去搬，門閂發出很兇的聲音，把鐵環扭緊了一圈。太陽剛剛下山，門縫裡最後一點光也不見了。",
+      "en": "Sylvie tries to move it. It makes an angry sound and holds on even tighter. The sun has set, and the last light in the crack is gone.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "天黑了。……天黑了，要關門。",
+      "en": "It is dark. When it gets dark, the gate must be shut.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "他說得很輕，像在念一句很久以前背過的話。門閂聽見他的聲音，不抖了。你想起賽勒斯說的那一夜：是羅德把它閂上的。",
+      "en": "He says it softly, like something he learned long ago. When the bar hears him, it stops shaking. Rhodes was the one who put it there that night.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "牠在守他交代的事。沒有人來告訴牠可以放手，牠就一直抓到現在。你有心石，去聽聽看，那天晚上他跟牠說了什麼。",
+      "en": "It is still doing what he asked. Nobody told it that it could let go. Use your heart stone. Find out what he said to it that night.",
+      "next": "bt"
+    },
+    "bt": {
+      "type": "battle",
+      "foe": "pass-latch",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "「先關著，」你從木頭裡聽見羅德的聲音，比現在年輕十五歲，喘得很厲害，「天亮以後，我就來開。」",
+      "en": "Inside the wood you hear Rhodes, fifteen years younger and out of breath. \"Stay shut for now. When it's morning, I'll come and open you.\"",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "後來天亮了五千多次，沒有一次有人來。牠分不出哪一次才算數，只好一次也不算。",
+      "en": "Morning came more than five thousand times, but nobody opened the gate. It didn't know which morning was the right one.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "羅德走過去，把手放在門閂上。你以為他想起來了。他沒有，他只是聽見有人等了很久，覺得應該有人去說一聲。",
+      "en": "Rhodes walks up and puts his hand on the wood. You think he remembers. He doesn't. But someone has waited a long time and should be told.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "辛苦了。明天天一亮，我就來開。……誰幫我記一下，明天早上叫我。",
+      "en": "Well done. I will open you as soon as it's morning. Will somebody remember this and wake me?",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "哈根舉手，皮亞舉手，巴特舉起湯杓，小龍舉起一隻前腳。門閂的鐵環一個一個鬆開，牠自己滑下來，靠到牆邊，不動了。",
+      "en": "Hagen puts up his hand. So do Pia and Bart, and the dragon lifts a paw. One by one, the rings open. The bar slides down and rests.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "隔天早上，天才灰灰的，就有五個人站在門口，誰也不肯承認自己是怕睡過頭，整夜沒有睡。羅德把手放在門板上，推開。",
+      "en": "The next morning, before it is really light, five people are at the gate. None of them has slept. Rhodes puts his hand on the door and pushes.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "天亮了。",
+      "en": "It's morning.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "門閂靠在牆邊，鐵環輕輕碰了一下，像翻了個身。然後它就變成一根很普通的粗木頭，上面停了一隻瓢蟲，走了半天，沒有人趕牠。",
+      "en": "Against the wall, the bar makes one small sound, as if turning over in bed. Then it is just a thick piece of wood, with a ladybird on it.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "小龍跑到門檻上，把頭伸出去看。白退了一步。昨天停在「一」的地方，露出來一塊灰灰的石板，縫裡已經有一點綠，是青苔。",
+      "en": "The dragon looks out. The white has moved back one step. There is a new grey stone in the road, with a little green moss on it already.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "he-calls-names",
+      "title": "天亮了，羅德把門打開",
+      "entry": "草地上的圓圈是羅德踩的。他每年冬天站在那裡，朝每個方向喊名字。前七年他走進白裡，帶回四個人，每帶回一個，就忘掉一樣事，也少一雙靴子。他聽完，只問那四個人有沒有鞋子穿。皮亞說有。隔天天一亮，他對門閂說：「天亮了。」",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}
