@@ -116,7 +116,7 @@
     },
     "a06b": {
       "type": "narration",
-      "text": "簿子旁邊有一個石墩，是看門人寇爾從前坐的。石墩側面刻著一排短線，一共十五道，一年冬天一道。最新的那一道是去年刻的，石粉還是白的。",
+      "text": "簿子旁邊有一個石墩，是看門人寇爾從前坐的。石墩側面刻著一排短線，一共十五道，一年冬天一道。最早的幾道都磨平了，最新的那一道是去年冬天刻的，邊邊還很利。",
       "en": "There is a stone seat next to the book. Fifteen short lines are cut into its side, one for each winter. The newest one is from last year.",
       "next": "b01"
     },
@@ -381,8 +381,8 @@
     "n04d": {
       "type": "line",
       "speaker": "glenn",
-      "text": "這裡沒有什麼好看的。我寫張字條，請莫里等一等，明天一早送你們下山，天黑以前就能到石屋。",
-      "en": "There is nothing to see here. I will write a note to Mori. He can take you down tomorrow morning.",
+      "text": "我剛才聽見車鈴，莫里的車停在第十二彎吧。我寫張字條請他等一等，明天一早送你們下山，天黑以前就能到石屋。",
+      "en": "I heard a bell, so Mori is at the twelfth turn. I will write him a note. He can take you down tomorrow morning.",
       "next": "n04e"
     },
     "n04e": {
@@ -407,15 +407,15 @@
     "w02": {
       "type": "line",
       "speaker": "glenn",
-      "text": "一斗二十勺，多收一勺，是一百份裡的五份。存一年，全國就多十八天的糧。歉收那年冬天，剛好缺了十五天。",
-      "en": "It was five parts out of one hundred. In one year, that is food for eighteen days. In the bad winter, we needed fifteen.",
+      "text": "一戶一個月一勺，四戶合起來才一瓢。可是全國的一勺放在一起，存九年，夠全國的人吃十三天。大歉收那年，有七個地方斷糧，補給他們的就是這一勺。",
+      "en": "It was one spoon a month from each home. In nine years, that made food for the whole country for thirteen days. In the bad year, seven places had nothing to eat. I sent them this wheat.",
       "next": "w03"
     },
     "w03": {
       "type": "line",
       "speaker": "glenn",
-      "text": "你把這件事念出來，我就停了。你量得對。停了以後，下一次領糧，有十一戶空著手回去。",
-      "en": "You read it out, so I stopped. You were right. At the next wheat day, eleven homes got nothing.",
+      "text": "你把這件事念出來，我就停了。你量得對。停了以後，下一次領糧，有四戶搬走三袋，有十六戶只分到半袋。",
+      "en": "You read it out, so I stopped. You were right. At the next wheat day, four homes took three bags each. Sixteen homes got only half a bag.",
       "next": "w04"
     },
     "w04": {
@@ -427,8 +427,8 @@
     "w05": {
       "type": "line",
       "speaker": "glenn",
-      "text": "今天晚上就補給他。發了鐵牌以後，九個月，一戶也沒有漏過，除了他。你看，有人告訴我，我就能改。可是全國有一百多座倉，你一次只能站在一座前面。",
-      "en": "He will get his wheat. We missed nobody else in nine months. When someone tells me, I can fix it. But there are over a hundred granaries. You can stand at only one.",
+      "text": "今天晚上就補給他。發了鐵牌以後，第一個月漏過一戶，後來八個月都沒有，除了他。你看，有人告訴我，我就能改。可是全國有一百多座倉，你一次只能站在一座前面。",
+      "en": "He will get his wheat tonight. After the first month, we missed nobody but him. When someone tells me, I can fix it. But there are over a hundred granaries. You can stand at only one.",
       "next": "w06"
     },
     "w06": {
@@ -461,8 +461,8 @@
     },
     "w08": {
       "type": "narration",
-      "text": "你看著手札，後面沒有題目了。他每一題都有數目，每一個數目都有道理，你這幾個月想好的話，一頓飯還沒吃完就用光了。",
-      "en": "There are no more questions in your notebook. He has a number for everything. You worked on these questions for months, and now they are gone.",
+      "text": "你看著手札，後面沒有題目了。他每一題都有數目，每一個數目都有道理。你想了三個星期的話，一頓飯還沒吃完就用光了。",
+      "en": "There are no more questions in your notebook. He has a number for everything. You worked on these questions for three weeks, and now they are gone.",
       "next": "w09"
     },
     "w09": {
@@ -542,8 +542,8 @@
     "n05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "大人，我也有一件事要問。石磨鎮的湯瑪寫信給您，問麥子夠不夠。那封信到了，您為什麼不回？",
-      "en": "My lord, I have a question, too. Thomas of Millstone wrote to you about the wheat. Why did you never answer?",
+      "text": "大人，我也有一件事要問。石磨鎮的湯瑪寫信給您，問麥子夠不夠。衡塔開了回條，說信收到了。您為什麼不回？",
+      "en": "My lord, I have a question, too. Thomas of Millstone wrote to you about the wheat. Your tower said the letter came. Why did you never answer?",
       "next": "n05a"
     },
     "n05a": {
@@ -556,29 +556,29 @@
     },
     "n05c": {
       "type": "narration",
-      "text": "他挪開燭臺，底下壓著八封信。最早的一封拆過很多次，紙邊都起了毛。最上面那一封是今年夏天寄來的，封口還好好的，沒有拆。",
-      "en": "There are eight letters under his candle. He has opened the oldest one many times. The newest one, from this summer, is still closed.",
+      "text": "他挪開燭臺，底下壓著五封信。最早的一封拆過很多次，紙邊都起了毛。最上面那一封是今年夏天寄來的，封口還好好的，沒有拆。",
+      "en": "There are five letters under his candle. He has opened the oldest one many times. The newest one, from this summer, is still closed.",
       "next": "n05d"
     },
     "n05d": {
       "type": "line",
       "speaker": "sylvie",
       "expr": "gentle",
-      "text": "不用拆也沒關係。湯瑪怕寄不到，每一封都念給我聽過，請我背起來。我背給您聽。",
-      "en": "You do not have to open it. Thomas read them all to me, in case they got lost. I can say them to you.",
+      "text": "不用拆也沒關係。湯瑪怕信又走丟，每一封都多抄一份寄給我，請我背起來。我背給您聽。",
+      "en": "You do not have to open it. Thomas was afraid they might get lost, so he sent me copies. I can say them to you.",
       "next": "p04"
     },
     "p04": {
       "type": "passage",
-      "title": "湯瑪的八封信",
-      "text": "第一封，四一二年十二月。\n「大人，石磨鎮來了一百多個逃難的人。我們照鎮上的人數算了三次，麥子到不了春天。您那裡接的人更多，請您也再算一次。」\n\n第二封，四一三年春天。\n「大人，我想您很忙。我們照自己算的數目分，一人少吃一點，撐過去了。您那裡呢？」\n\n第三封。\n「大人，我聽說您上山去了。信改寄山上。」\n\n第四封到第六封，每封都只有一句：「大人，您收到了嗎？」\n\n第七封，四二六年。\n「大人，我們鎮上現在換了一個做法。一個人數，另一個人對，兩個人都簽名。前幾天查出一個錯，是我自己的。大家笑了我一下午，然後把數目改過來，就沒事了。」\n\n第八封，今年夏天。\n「大人，我不問您為什麼了。請您把第一行寄來就好。第一行寫什麼都可以。我看到有字，就知道您收到了。」",
+      "title": "湯瑪的五封信",
+      "text": "第一封，四一二年十一月。\n「大人，石磨鎮來了好多逃難的人。您寫在牆上的一百二十日，是照原來的人數算的。現在吃飯的人多了，麥子到不了春天。您那裡接的人更多，請您也再算一次。」\n\n第二封，四一二年十二月三日。大雪封了路，沒有寄出去，過了十四年才補寄。\n「大人，我不是說您算錯了。您落筆的那天，它是對的。我再寫這封信，是怕別的地方也有一面這樣的牆。」\n\n第三封，四二六年，第一場雪以前。\n「大人，我知道您收到了。」\n（後面還有滿滿一頁，是你在石磨鎮陪他寫完的。）\n\n第四封，四二七年。\n「大人，我們鎮上現在換了一個做法。一個人數，另一個人對，兩個人都簽名。前幾天查出一個錯，是我自己的。大家笑了我一下午，然後把數目改過來，就沒事了。」\n\n第五封，今年夏天。\n「大人，我不問您為什麼了。請您把第一行寄來就好。第一行寫什麼都可以。我看到有字，就知道您收到了。」",
       "questions": [
         {
           "id": "read-g5-thomas-001",
           "level": "retrieve",
           "prompt": "湯瑪在第一封信裡，請葛蘭做什麼事？",
           "choices": [
-            "送一百多袋麥子到石磨鎮來。",
+            "送三百袋麥子到石磨鎮來。",
             "派人到石磨鎮，教他們分糧。",
             "照現在的人數，再算一次麥子。",
             "告訴他上山的路要怎麼走。"
@@ -589,7 +589,7 @@
         {
           "id": "read-g5-thomas-002",
           "level": "infer",
-          "prompt": "第七封信，湯瑪為什麼要說自己算錯的事？",
+          "prompt": "第四封信，湯瑪為什麼要說自己算錯的事？",
           "choices": [
             "讓葛蘭知道，算錯了說出來也沒關係。",
             "讓葛蘭知道，石磨鎮的人都不會算數。",
@@ -602,7 +602,7 @@
         {
           "id": "read-g5-thomas-003",
           "level": "interpret",
-          "prompt": "第八封信只要「第一行」。湯瑪真正想知道的是什麼？",
+          "prompt": "第五封信只要「第一行」。湯瑪真正想知道的是什麼？",
           "choices": [
             "葛蘭的字現在寫得好不好看。",
             "山上的紙夠不夠用，要不要送去。",
@@ -630,13 +630,13 @@
     },
     "n05f": {
       "type": "narration",
-      "text": "門外很久都沒有聲音。葛蘭十六年沒有說過這兩個字。然後鍋蓋掀開，巴特的腳步聲很快，很亂，他在找柴火。",
+      "text": "門外一下子沒有聲音了。葛蘭十六年沒有說過這兩個字。然後鍋蓋掀開，巴特的腳步聲很快，很亂，他在找柴火。",
       "en": "For a long time, there is no sound. Glenn has not said that for sixteen years. Then you hear Bart running to find more wood.",
       "next": "r01"
     },
     "r01": {
       "type": "narration",
-      "text": "第二天早上，巴特說要修鍋子，莫里說車輪要上油，沒有人提下山的事。你們劈柴，洗碗，住了下來。到了十一月四日晚上，葛蘭叫你去書桌那裡。",
+      "text": "第二天早上，巴特說要修鍋子，莫里說車輪要上油，字條還壓在桌上，沒有人提下山的事。你們劈柴，洗碗，住了下來。到了十一月四日晚上，葛蘭叫你去書桌那裡。",
       "en": "The next morning, Bart has to fix a pot, and Mori has to fix his cart. Nobody talks about leaving, so you stay. One evening, Glenn calls you to his desk.",
       "next": "r01b"
     },
@@ -1018,7 +1018,7 @@
     "t05": {
       "type": "tale",
       "title": "第五章　第一場雪",
-      "text": "早上，門推不開。\n\n希爾薇用肩膀頂，頂出一條縫，雪就從縫裡倒進來。門楣上結了好多年的冰跟著掉下來，碎了一地，第四行誓詞露出來了。一個晚上，外面全白了。這是今年第一場雪，十一月二十二日。\n\n你們的背包已經綁好了，放在門邊。沒有人去拿，也沒有人說要拆開。葛蘭還沒有出來。米菈坐在爐子旁邊，膝蓋上鋪著一塊布，布上是昨天那個碗。碎片一片都沒有少，照大小排在她前面，看起來有人排過了。她用松脂一片一片黏，黏到一半，皺起眉頭。\n\n「這一片好像放反了。」她說，「可是已經乾了。」\n\n巴特一早就下山去搬莫里留在第十二彎的鹽。他回來的時候，鬍子上結著冰，鹽袋還扛在肩膀上，人就站在石墩旁邊不動了。\n\n「大人。」他隔著門喊，聲音怪怪的，「石墩上，多了一道。」\n\n大家都跑出去看。昨天還是十五道，現在是十六道。新的那一道是白的，石粉還落在雪上。旁邊有一行很小的字，用刀尖刻的，希爾薇蹲下來念：\n\n「今年也沒有人來。我再回去站一會兒。」\n\n雪地上有一排腳印，從東邊來，往東邊去，已經給雪蓋住一半了。\n\n「我看到他了。」米菈小聲說，「天還沒亮的時候。我以為是做夢，他問我：『換班的人來了沒有？』我說，我去叫大人。我出來的時候，就沒有人了。」\n\n「你怎麼沒有叫我們？」你問。\n\n「我去敲門了。」米菈看看你，又看看葛蘭的門，「門沒有鎖，可是我不敢推。」\n\n巴特把鹽放下來，拿掃把去掃石墩上的雪。他掃得很慢，掃乾淨了，又把旁邊也掃一掃，好像等一下就有人要坐。\n\n「伊會轉來。」他說，「第一場雪他就會回來。明年我早一點起床。」\n\n小龍在那排腳印旁邊踩了一下，牠的腳印比較小。牠想了很久，說了一件從來沒有說過的事：\n\n「葛蘭晚上翻書的聲音，我以前聽過。我還在蛋裡的時候，有五個人在外面說話，說了一整夜。有一個人一直翻書，翻過去，又翻回來。後來有人哭了，哭得很小聲。」\n\n沒有人接話。你轉過頭，看見石門開了一半。葛蘭站在門裡面，手扶著門邊，不知道聽了多久。",
+      "text": "早上，石門推不開。你們這些天都睡在門裡面的通鋪，巴特和米菈睡在門外的灶屋。\n\n希爾薇用肩膀頂，頂出一條縫，雪就從縫裡倒進來。門楣上結了好多年的冰跟著掉下來，碎了一地，第四行誓詞露出來了。一個晚上，外面全白了。這是今年第一場雪，十一月二十二日。\n\n你們的背包已經綁好了，放在門邊。沒有人去拿，也沒有人說要拆開。葛蘭還沒有出來。米菈早就起來了，坐在灶屋的爐子旁邊，膝蓋上鋪著一塊布，布上是昨天那個碗。她說，天還沒亮，這包碎片就放在門檻上，一片都沒有少，還照大小排過。她用松脂一片一片黏，黏到一半，皺起眉頭。\n\n「這一片好像放反了。」她說，「可是已經乾了。」\n\n莫里昨天又送貨上來，天黑了，鹽先卸在第十二彎，巴特一早就去搬。他回來的時候，鬍子上結著冰，鹽袋還扛在肩膀上，人就站在石墩旁邊不動了。\n\n「大人。」他隔著門喊，聲音怪怪的，「石墩上，多了一道。」\n\n大家都跑出去看。昨天還是十五道，現在是十六道。新的那一道是白的，石粉還落在雪上。旁邊有一行很小的字，用刀尖刻的，希爾薇蹲下來念：\n\n「今年也沒有人來。我再回去站一會兒。」\n\n雪地上有一排腳印，從東邊來，往東邊去，已經給雪蓋住一半了。\n\n「我看到他了。」米菈小聲說，「天還沒亮的時候。我以為是做夢，他問我：『換班的人來了沒有？』我說，我去叫大人。我出來的時候，就沒有人了。」\n\n「你怎麼沒有叫我們？」你問。\n\n「我敲了。」米菈看看那扇石門，「裡面沒有人醒。門沒有鎖，可是我不敢推。」\n\n巴特聽見這一句，低下頭，把鹽袋換到另外一邊的肩膀。\n\n過了一會兒，他把鹽放下來，拿掃把去掃石墩上的雪。他掃得很慢，掃乾淨了，又把旁邊也掃一掃，好像等一下就有人要坐。\n\n「伊會轉來。」他說，「第一場雪他就會回來。明年我早一點起床。」\n\n小龍在那排腳印旁邊踩了一下，牠的腳印比較小。牠歪著頭想，說了一件從來沒有說過的事：\n\n「葛蘭晚上翻書的聲音，我以前聽過。我還在蛋裡的時候，有五個人在外面說話，說了一整夜。有一個人一直翻書，翻過去，又翻回來。後來有人哭了，哭得很小聲。」\n\n沒有人接話。你轉過頭，看見石門開了一半。葛蘭站在門裡面，手扶著門邊，不知道聽了多久。",
       "glossary": [
         {
           "word": "松脂",
@@ -1060,7 +1060,7 @@
     "t04b": {
       "type": "tale",
       "title": "第六章　側著喝的碗",
-      "text": "葛蘭走出來，看了那十六道刻痕，又看往東邊去的腳印。希爾薇站在腳印旁邊，紅緞帶上都是雪。\n\n「您要不要追？」她問。\n\n「追不上了。」葛蘭說，「他在這裡等的時候，我在裡面。隔著一扇門，我也沒有追上。」\n\n他抬頭看山，看了很久。「十二月，這條路常常塌。住到路穩了再走吧。」他說這句話的時候，看著你們綁好的背包。\n\n米菈把黏好的碗拿來了。有一片黏反了，碗邊凸出一個小角，湯會從那裡漏出來。她說她再去拿一個好的，葛蘭搖搖頭，接過來，轉了半圈，側著喝，一滴也沒有漏。\n\n從那天起，他只用那個碗。巴特替他盛湯，也記得盛得比別人少一點，才不會流到袖子上。\n\n門檻裡面放了一張板凳。葛蘭坐這頭，巴特坐那頭，中間放鹽罐。兩個人就這樣喝，有時候一整頓飯只說一句話。\n\n「鹹了。」\n\n「嗯。」\n\n晚上，你看見希爾薇坐在離火最遠的地方擦劍，擦著擦著，手停下來，去摸頭上的緞帶。\n\n「那個來問糧食的孩子，」她忽然問，「後來等到了嗎？」\n\n葛蘭的勺子停在半空中。你以為他又會說湯涼了，要去熱湯。\n\n「我還不能說。」他說，「可是我不騙您。」\n\n希爾薇點點頭，把劍收好。你坐在她旁邊，打開手札，寫老師出的那一題：寫一件你弄錯的事。你想起那枝放在右手邊的筆，寫了一行。\n\n「我沒有拿筆。」",
+      "text": "葛蘭走出來，看了那十六道刻痕，又看往東邊去的腳印。希爾薇站在腳印旁邊，紅緞帶上都是雪。\n\n「您要不要追？」她問。\n\n「追不上了。」葛蘭說，「他在這裡等的時候，我在裡面。隔著一扇門，我也沒有追上。」\n\n他抬頭看山，看雪積到了第幾塊岩石。「十二月，這條路常常塌。住到路穩了再走吧。」他說這句話的時候，看著你們綁好的背包。\n\n米菈把黏好的碗拿來了。有一片黏反了，碗邊凸出一個小角，湯會從那裡漏出來。她說她再去拿一個好的，葛蘭搖搖頭，接過來，轉了半圈，側著喝，一滴也沒有漏。\n\n從那天起，他只用那個碗。巴特替他盛湯，也記得盛得比別人少一點，才不會流到袖子上。\n\n門檻裡面放了一張板凳。葛蘭坐這頭，巴特坐那頭，中間放鹽罐。兩個人就這樣喝，有時候一整頓飯只說一句話。\n\n「鹹了。」\n\n「嗯。」\n\n晚上，你看見希爾薇坐在離火最遠的地方擦劍，擦著擦著，手停下來，去摸頭上的緞帶。\n\n「那個來問糧食的孩子，」她忽然問，「後來等到了嗎？」\n\n葛蘭的勺子停在半空中。你以為他又會說湯涼了，要去熱湯。\n\n「我還不能說。」他說，「可是我不騙您。」\n\n希爾薇點點頭，把劍收好。你坐在她旁邊，打開手札，寫老師出的那一題：寫一件你弄錯的事。你想起那枝放在右手邊的筆，寫了一行。\n\n「我沒有拿筆。」",
       "next": "e02"
     },
     "e02": {

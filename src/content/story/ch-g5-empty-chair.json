@@ -71,8 +71,8 @@
     },
     "a06a": {
       "type": "narration",
-      "text": "書吏很客氣，請你坐下。他說上個月有人撿到別人的牌子，一個早上領了兩次，害最後一家沒有領到。沒有牌子，他分不出誰說真話。",
-      "en": "The clerk is polite. Last month, a man used two tags, and the last family got nothing. Without a tag, he cannot know who is telling the truth.",
+      "text": "書吏很客氣，請你坐下。他說剛發牌子的第一個月，有人撿到別人的牌子，一個早上領了兩次，害最後一家沒有領到。沒有牌子，他分不出誰說真話。",
+      "en": "The clerk is polite. In the first month, a man used two tags, and the last family got nothing. Without a tag, he cannot know who is telling the truth.",
       "next": "a07"
     },
     "a06b": {
