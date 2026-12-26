@@ -1,19 +1,26 @@
 {
   "questId": "q5-endless-list",
   "title": "抄不完的名單",
-  "curriculum": ["國 Ab-III-3", "數 R-5-3"],
+  "curriculum": [
+    "國 Ab-III-3",
+    "數 R-5-3"
+  ],
   "grade": 5,
-  "thread": "greywater",
+  "thread": "main",
+  "act": 7,
   "status": "published",
   "zone": "sealed-library",
   "giver": "墨婆婆",
   "note": "墨婆婆每晚在夢裡抄一百二十一個名字，醒來紙上只剩半個字，連自己都認不得。奧提斯說那是亂畫的，今天就要把紙片收走。",
   "needs": [
-    "done:ch-g5-missing-word"
+    "done:ch-g5-missing-word",
+    "done:m5-not-one-wrong"
   ],
   "cast": {
     "elder": "墨婆婆",
-    "man": "奧提斯"
+    "man": "奧提斯",
+    "apprentice": "諾拉",
+    "flory": "芙莉"
   },
   "beats": [
     {
@@ -25,13 +32,25 @@
     {
       "object": "name-slips",
       "at": "r01",
-      "until": "b01",
+      "until": "s01",
       "objective": "看看晾紙架上那四疊紙片，還有墨婆婆每天早上寫的筆記"
+    },
+    {
+      "object": "granny-ink",
+      "at": "s01",
+      "until": "b01",
+      "objective": "照蠟燭的記號排好了。回去找墨婆婆，請她看看這一百二十一張紙片"
     },
     {
       "object": "otis",
       "at": "b01",
-      "objective": "奧提斯要拿紙片去墊書背。趕快到裝訂坊找他，告訴他那不是亂畫的"
+      "objective": "奧提斯要拿紙片去墊書背。趕快到裝訂坊找他，告訴他那不是亂畫的",
+      "until": "w01"
+    },
+    {
+      "object": "pond-stone",
+      "at": "w01",
+      "objective": "天黑了，希爾薇還沒有回來。到水池邊看看她在不在"
     }
   ],
   "adds": [
@@ -115,6 +134,25 @@
       "text": "她拿起一張紙片給你看。左邊有三點水，右邊是空的。又拿一張，左邊是個「木」，右邊也是空的。每一張都只寫了一個人名字的第一個字，而且只有左半邊，所以她認不出是誰。",
       "en": "She showed you two small pieces of paper. Each word was only half there.",
       "listen": "half",
+      "next": "m03b"
+    },
+    "m03b": {
+      "type": "narration",
+      "text": "墨婆婆養了一隻灰貓，每天晚上都睡在紙片上。有好幾張被壓得彎彎的，中間鼓起一塊，兩邊還有尖尖的耳朵。你指著那個形狀，問這是哪一個字的左半邊。墨婆婆看了看，說：「是貓。」",
+      "en": "You find a strange shape on one paper. \"What word is this?\" \"That is my cat,\" she says.",
+      "listen": "cat",
+      "next": "t00"
+    },
+    "t00": {
+      "type": "tale",
+      "title": "昨天半夜，有人在寫字",
+      "text": "你想起昨天半夜的事。\n\n你口渴，起來找水喝，看見抄寫室裡有光。門開著一條縫。你以為是諾拉又在用功，推開門，想叫她去睡覺。\n\n不是諾拉。墨婆婆坐在角落的椅子上，頭歪在一邊，嘴巴微微張開，睡得很熟，還有一點點打呼。水盆中央插著一枝蠟燭，已經燒到只剩三指高。\n\n可是她的手在動。\n\n那支綁在小指上的筆，先在墨碟裡沾一沾，在碟子邊上刮兩下，再落到紙片上。寫完一張，左手就把它推到旁邊，拿下一張。動作很輕，一次也沒有碰倒東西。你站在那裡看了好久，她一共寫了七張。每寫一張以前，她的手都會先抬起來，在空中停一下，手指彎著，點三下。\n\n灰貓醒了，看看你，又把頭放下去。\n\n你走近一步，想看清楚她寫什麼。紙上先出現兩個短短的點，再一撇，接著一捺，是一個「火」字，瘦瘦的，擠在左邊。然後筆移到右邊，一直在寫，寫得很用力，連桌子都跟著抖。你明明看見筆尖在走，墨也是溼的。\n\n可是字沒有留下來。墨一碰到紙，就不見了，好像水滴在熱熱的石頭上。\n\n她寫完右邊，停下來，等了一下，好像在等誰點頭。然後她把紙片推開，拿下一張。\n\n你把旁邊那條毯子拿起來，蓋在她的膝蓋上。毯子上都是貓毛，你打了一個噴嚏，趕快用袖子摀住。她沒有醒，手也沒有停。\n\n水盆裡的水映著燭光，一晃一晃的，照在她臉上。平常她磨墨，背總是彎著，走路要扶著桌子。可是現在她坐在那裡，看起來不像在屋子裡，像一個人走在很冷的路上，走得很快，後面還有好多家沒有去。\n\n她在夢裡說了一句話，聲音很小，聽起來不像對你說的。\n\n「天冷，進去吧。」她說，「我寫好了。」",
+      "glossary": [
+        {
+          "word": "墨碟",
+          "meaning": "裝墨水的小盤子"
+        }
+      ],
       "next": "m04"
     },
     "m04": {
@@ -137,6 +175,21 @@
       "text": "我不想，可是我說不出為什麼要留。風又把紙片吹亂了，連哪一張先寫的，都分不清了。",
       "en": "I cannot say why I should keep them. The wind has mixed them up, too.",
       "listen": "wind",
+      "next": "m07"
+    },
+    "m07": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "墨婆婆，紙片是妳的，要先問妳。我們去跟奧提斯先生說，請他先不要收，好不好？",
+      "en": "These papers are yours. Can we ask Otis to wait?",
+      "listen": "wait",
+      "next": "m08"
+    },
+    "m08": {
+      "type": "narration",
+      "text": "墨婆婆看著諾拉，看了好一會兒。她說，十幾年來，大家都問她紙片上寫什麼，她答不出來，就笑一笑。沒有人問過她要不要留。她點點頭，把綁著線的那隻手，慢慢放到諾拉的手上。",
+      "en": "Nobody has ever asked her that question before. She nods and takes Nora's hand.",
+      "listen": "nods",
       "next": "r01"
     },
     "r01": {
@@ -235,6 +288,107 @@
       "text": "她抄完最後一疊，又聽見水聲，表示她走回第一條街了。那扇開著的門，就在第一條街上。",
       "en": "She heard water again at the end. The open door was on the first street.",
       "listen": "again",
+      "next": "s01"
+    },
+    "s01": {
+      "type": "narration",
+      "text": "你們把紙片搬到大廳。墨婆婆說，紙片疊在一起，她認不出來，要是攤開來，像走路一樣一家一家看過去，說不定會想起什麼。芙莉也來幫忙，她最會把薄薄的紙拿起來，又不讓它皺掉。",
+      "en": "You carry the papers to the hall. \"Maybe I can walk along them,\" says Granny Ink.",
+      "listen": "walk",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "大廳地上的一個鎮",
+      "text": "你們先鋪水邊街。\n\n四十七張，兩邊各排一排，從大門口一直排到書桌底下，還要轉一個彎。諾拉跪在地上，每放一張，就用手掌量一量，讓一家和一家隔得一樣遠。木匠巷三十八張，接在轉角後面。窯火坊二十一張，擠在樓梯口，靠得很近，好像大家都要烤火。剩下十五張，你和幼龍拿到樓梯上去放，一級放一張，有時候隔兩級才放一張，因為她說過，坡上住得散，走好久才有一家。\n\n鋪完，大廳裡沒有地方站了。大家都退到牆邊。\n\n「燈。」墨婆婆說。\n\n芙莉替她點了一盞。她把鞋子脫掉，提著燈，從大門口走進去。\n\n她走得很慢。走到第一張前面，她停下來，舉起另外一隻手，在空中敲了三下。沒有門，也沒有聲音。她等了一下，好像有人來開門了，她就點點頭，往下一張走。\n\n「這一家的狗，會咬鞋帶。」她說。\n\n諾拉趕快把這句話寫下來。\n\n「這一家有五個小孩，問名字的時候，每次都要從最大的數到最小的，數一數，又跑掉一個。」「這一家的老先生耳朵不好，要敲很久。」「這一家，」她站在轉角的第一張前面，燈光晃了一下，「門口掛的網破了一個大洞，他說明年一定補，說了三年。」\n\n「他叫什麼名字？」幼龍問。\n\n墨婆婆低下頭，把燈拿近。三點水，右邊是空的。她看了很久。\n\n「我記得他的網。」她說，「我記得他請我吃魚丸，太燙了，我把舌頭都燙麻了。……他叫什麼，我想不起來。」\n\n她又往前走。走進木匠巷，她把袖子拉起來，遮住鼻子，好像地上真的有木屑。走到窯火坊，她伸出手，貼在樓梯的欄杆上，貼了好一會兒，才拿下來搓一搓。\n\n幼龍跟在後面，走得比誰都小心，把尾巴抱在懷裡，怕掃到別人家。牠經過每一張紙片，都小聲說一句「打擾了」。說到第三十幾家，牠口渴了，還是沒有停下來。\n\n爬坡的時候她走不快，希爾薇就走過去，扶著她的手肘。兩個人一級一級往上走。走到第四級，墨婆婆說：「這裡要小心，有一塊石板是鬆的。」希爾薇已經把腳抬高，跨了過去。\n\n那一級是木頭的，一點也沒有鬆。\n\n你看見了。希爾薇自己也低頭看了一眼，沒有說話。\n\n最後，墨婆婆走下來，走回水邊街。她沒有在哪一張紙片前面停，而是站在兩張紙片中間，一塊空空的地板上。貓跑過來，坐在那裡，尾巴繞著自己的腳。\n\n「門開著。」墨婆婆說，「桌上有一個碗。」\n\n她把燈舉高。一百二十一張紙片在地上，每一張都只有半個字，風從門縫裡吹進來，它們就一起輕輕動一下。",
+      "glossary": [
+        {
+          "word": "魚丸",
+          "meaning": "用魚肉打成的丸子"
+        }
+      ],
+      "next": "s02"
+    },
+    "s02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "她記得他們的狗，記得他們的網，記得誰的耳朵不好。只有名字不見了。",
+      "en": "She remembers their dogs and their nets. Only the names are gone.",
+      "listen": "nets",
+      "next": "s03"
+    },
+    "s03": {
+      "type": "narration",
+      "text": "墨婆婆坐在樓梯上休息，把腳伸到燈旁邊烤。她說，從前敲門的時候，嘴裡都要念幾句，天氣冷，念著念著就不會抖。諾拉請她念，她念一句，諾拉寫一句，念到一半，她自己笑了出來。",
+      "en": "She used to say a little poem at every door. Now Nora writes it down.",
+      "listen": "poem",
+      "next": "s04"
+    },
+    "s04": {
+      "type": "narration",
+      "text": "她念到「會記得」，忽然不念了。你發現她的手指又在動，在膝蓋上輕輕點了三下。希爾薇跟著點了三下，拍子一樣。諾拉問那是什麼，墨婆婆說是敲門，希爾薇說，她只是手癢。",
+      "en": "Granny Ink taps three times with her finger. Sylvie does the same thing.",
+      "listen": "taps",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "敲門的時候念的",
+      "text": "【墨婆婆念，諾拉寫】\n\n水邊街，路最長，\n先看網，再敲門板響三響。\n木匠巷，鋸子忙，\n等它停一停，才問得到名和姓。\n窯火坊，牆燙燙，\n手先借來貼一貼，字才寫得直。\n坡上風大，燈放低，\n一家看不見一家，慢慢找。\n\n問名字，不問借過多少米；\n問幾個人，吃奶的也算一個。\n出門去的也要寫，\n船還沒有回來的，先替他留一格。\n\n寫好了，念一遍給他聽，\n他點頭，我才走。\n今年記過，明年再來，\n名字在這裡，會記得。\n\n（最後三個字，她說是照家裡的話念的，跟我們平常念的聲音不一樣。「名」這個字，她也念了一次給我聽，很短，像在門上輕輕敲一下。）\n\n【諾拉的分類表】\n\n三點水　四十七張　水邊街\n木字邊　三十八張　木匠巷\n火字邊　二十一張　窯火坊\n各種各樣　十五張　坡上\n合起來　一百二十一張\n\n【諾拉試試看】\n\n一個字的左邊，常常告訴我們它跟什麼有關係；右邊，常常幫忙出聲音。那天我們找「杯」字，就是這樣。\n我拿書庫裡的人來試。\n漢娜的「漢」，遮住右邊，剩三點水。\n柏恩的「柏」，遮住右邊，剩木字邊。右邊那個「白」，念起來跟「柏」很像。\n如果只給我左邊的三點水，我猜得到是漢娜嗎？\n猜不到。江、河、海、清、溪、洪，都是三點水。",
+      "questions": [
+        {
+          "id": "q5-endless-list-p02-1",
+          "level": "retrieve",
+          "prompt": "照這首詩，墨婆婆要等到什麼時候，才離開一戶人家？",
+          "choices": [
+            "那一家請她喝完一碗熱湯",
+            "門板上已經敲滿了三下",
+            "把那一家借過的米都問清楚",
+            "念過一遍，那個人也點了頭"
+          ],
+          "answer": 3,
+          "explanation": "詩裡寫：「寫好了，念一遍給他聽，他點頭，我才走。」敲三下是開始，不是離開的時候。"
+        },
+        {
+          "id": "q5-endless-list-p02-2",
+          "level": "infer",
+          "prompt": "「船還沒有回來的，先替他留一格。」這一句說明名冊是怎麼記的？",
+          "choices": [
+            "人不在家，也還是鎮上的人，要記進去",
+            "只有會捕魚的人，才可以寫在名冊上",
+            "名冊的格子太多了，要想辦法把它填滿",
+            "出門的人，要等他回來才算鎮上的人"
+          ],
+          "answer": 0,
+          "explanation": "前一句寫「出門去的也要寫」，連吃奶的孩子也算一個。這本名冊記的是住在這裡的每一個人，不管他那天有沒有來開門。"
+        },
+        {
+          "id": "q5-endless-list-p02-3",
+          "level": "interpret",
+          "prompt": "諾拉為什麼要拿「漢娜」和「柏恩」來試？",
+          "choices": [
+            "她覺得他們兩個人也住過那個小鎮",
+            "她想幫他們兩個人取一個新的名字",
+            "她想知道只看左半邊，猜不猜得出原來的字",
+            "她想證明三點水的字，比木字邊的字多"
+          ],
+          "answer": 2,
+          "explanation": "她遮住認識的人名字的右邊，再問自己猜不猜得到，結論是「猜不到」。用已經知道答案的字來試，才知道這個方法行不行。"
+        },
+        {
+          "id": "q5-endless-list-p02-4",
+          "level": "evaluate",
+          "prompt": "有人說：「反正都是三點水，就隨便補一個『江』吧，總比空著好。」諾拉的紙上，哪一點最能說明這樣不行？",
+          "choices": [
+            "水邊街的紙片一共有四十七張，太多了",
+            "三點水的字有很多，猜的很可能是別人",
+            "坡上的名字各種各樣，沒有兩家相像",
+            "右邊的「白」，念起來跟「柏」很像"
+          ],
+          "answer": 1,
+          "explanation": "她列了江、河、海、清、溪、洪，每一個都有三點水。隨便挑一個補上去，名冊看起來滿了，寫的卻可能不是那個人。"
+        }
+      ],
       "next": "b01"
     },
     "b01": {
@@ -275,12 +429,12 @@
         {
           "id": "borrow",
           "title": "晨記：翻過的借書簿",
-          "quote": "去年一整年，來借書的一共二十六個人。"
+          "quote": "去年一整年，來借書的一共二十六個人"
         },
         {
           "id": "candle",
           "title": "晨記：睡前的習慣",
-          "quote": "我睡前點一枝新蠟燭，十指高，插在水盆中央。"
+          "quote": "我睡前點一枝新蠟燭，十指高，插在水盆中央"
         },
         {
           "id": "bowl",
@@ -302,12 +456,51 @@
       "text": "一條街一疊……我以前裝訂過這種東西。這叫名冊，是記一個鎮上住了哪些人用的。",
       "en": "One pile for each street. I have made books like this. It is a town list.",
       "listen": "town",
+      "next": "b03b"
+    },
+    "b03b": {
+      "type": "narration",
+      "text": "諾拉跑去拿一張單子，是上次從蓋章簿抄下來的，送到書塔核對、還沒有還的簿子，一共一百六十七本。她用手指一行一行找，停在中間：「名冊，一本。」後面該寫是哪裡送來的，那兩格是白的。",
+      "en": "Nora has a list of books that never came back. One line says, \"Town list, one book.\"",
+      "listen": "never",
+      "next": "b03c"
+    },
+    "b03c": {
+      "type": "narration",
+      "text": "奧提斯忽然站起來，走到牆角，把一本等著補背的舊書翻過來。書背裡塞著幾塊墊紙，是前年的，他自己塞的。他用骨刀慢慢挑出來，攤在木板上，臉色不太好看。",
+      "en": "Otis opens the back of an old book. He takes out some old paper.",
+      "listen": "takes",
+      "next": "k01"
+    },
+    "k01": {
+      "type": "mend",
+      "prompt": "請照意思，把剪開的墊紙接回去。",
+      "title": "奧提斯從書背裡挑出來的墊紙",
+      "cols": 1,
+      "pieces": [
+        "名冊怎麼記，寫給明年來幫忙的人：先",
+        "敲門，等人來開，不可以推門進去。再",
+        "問名字，一個人寫一行，孩子也寫。寫",
+        "好了，念一遍給他聽。不在家的，先留",
+        "一格，回來了再補。最後，寫的人把自",
+        "己的名字寫在最後一頁，才算記完。"
+      ],
+      "explanation": "上一片最後的字，要跟下一片的開頭接得起來：「先」接「敲門」，「再」接「問名字」，「寫」接「好了」，「先留」接「一格」，「自」接「己」。這張紙最後說，寫的人也要把自己寫進去。",
+      "next": "b03d"
+    },
+    "b03d": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "sad",
+      "text": "這是我剪的。我那時候只看紙厚不厚，沒有看上面寫什麼。",
+      "en": "I cut this paper. I did not read it first.",
+      "listen": "read",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "elder",
-      "text": "名冊！我想起來了。每年一月，我提著燈，一家一家去敲門，把每個人的名字記下來。",
+      "text": "名冊！我想起來了。每年一月，我提著燈，一家一家去敲門，把每個人的名字記下來。……這張紙，是我教別人的。",
       "en": "A town list. Yes. Every January I took my lamp and knocked on every door.",
       "listen": "knocked",
       "next": "b05"
@@ -350,8 +543,115 @@
     },
     "b10": {
       "type": "narration",
-      "text": "她家在第一條街，名字也是三點水。可是她沒有把這一張疊到第一疊上，而是放在桌子的另一頭，離得遠遠的。你問她為什麼，她把那張紙片拿回來，放到第一疊上面，看了看，又搬走了。「不能放在一起。」她說，「可是為什麼不能，我說不上來。」",
+      "text": "她家在第一條街，名字也是三點水。可是她沒有把這張疊到第一疊上，而是放到桌子的另一頭。你問她為什麼，她拿回來疊上去，又搬走了。「不能放在一起。」她說，「為什麼不能，我說不上來。」",
       "en": "She did not put her name on the first pile. She put it far away, but she could not say why.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "那就是第一百二十二張。……她為什麼覺得，自己不算在裡面？",
+      "en": "This is number one hundred and twenty-two. Why is she not with the others?",
+      "listen": "others",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "沒有人答得出來。墨婆婆把寫著「汀娜」的紙片拿起來，照著詩裡寫的，念了一遍給自己聽。「汀娜。」念完，她等了一下，對自己點了點頭。那隻灰貓走過來，一屁股坐在她的名字上。",
+      "en": "She reads her own name out loud, and she nods. Then the cat sits on it.",
+      "listen": "sits",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "好了，這一張也有貓的形狀了。",
+      "en": "Now this one has a cat shape, too.",
+      "listen": "shape",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我去找硬紙板，今天就把它裝訂起來。只是右半邊都空著，不太好看。要不要先猜一個，填上去？",
+      "en": "I will make a real book. But half of every name is empty. Should we guess?",
+      "listen": "guess",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "大家都看著你。那一百二十一個右半邊，現在該怎麼辦？",
+      "options": [
+        {
+          "text": "空著。等到有人真的想起來，再寫上去。",
+          "next": "c02",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "names-stay-blank"
+            }
+          ]
+        },
+        {
+          "text": "用炭筆在旁邊寫下猜的字，畫一個問號，擦得掉的。",
+          "next": "c03",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "names-in-pencil"
+            }
+          ]
+        }
+      ]
+    },
+    "c02": {
+      "type": "narration",
+      "text": "奧提斯照原來的寬度裁紙，右邊一格一格都留著。墨婆婆拿手指量了量，說夠寬，寫得下。芙莉在封面裡面黏了一張小紙條：「認得的人，請寫。不認得，請不要猜。」",
+      "en": "Otis leaves the space on every page. Flory writes, \"Please don't guess.\"",
+      "listen": "space",
+      "next": "c04"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "諾拉拿炭筆寫了三個，每一個都畫上問號。墨婆婆看著「江？」搖頭，看著「洪？」也搖頭。看到第三個，她說：「不是。不過他弟弟的名字，好像有一點像。」諾拉把字擦掉，把「弟弟」兩個字留下來。",
+      "en": "Nora writes three guesses in pencil. Granny Ink shakes her head at each one.",
+      "listen": "pencil",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "今年記過，明年再來。……我好多年沒有去敲門了。他們會不會以為，我把他們忘了？",
+      "en": "I have not knocked on their doors for years. Do they think I forgot them?",
+      "listen": "doors",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "妳每天晚上都有去啊。妳去了一百二十一家。",
+      "en": "But you go every night. You go to all of them!",
+      "next": "w01"
+    },
+    "w01": {
+      "type": "narration",
+      "text": "天黑了，水池邊只有青蛙在叫。希爾薇還沒有回來。她吃過晚餐就說要出去走走，沒有說去哪裡。大石頭上放著她的提燈和一本小簿子，是她每天寫的勤務紀錄，翻開的那一頁，墨還沒有乾。",
+      "en": "It is dark. Sylvie is out for a walk. Her small book is open on the stone.",
+      "listen": "dark",
+      "next": "w02"
+    },
+    "w02": {
+      "type": "narration",
+      "text": "上面只有兩行。「入夜，繞書庫三圈，再往外走，走到第二條溪。」「書庫附近，沒有柳樹。」林子那頭有腳步聲，走走停停，好像有人每走幾步，就抬頭看一棵樹。",
+      "en": "It says, \"I walked around the library. There are no willow trees near here.\"",
+      "listen": "willow",
+      "next": "w03"
+    },
+    "w03": {
+      "type": "narration",
+      "text": "你把簿子照原來的樣子放好，坐在石頭上等。等到月亮升到屋頂，她才走出來，鞋子都溼了。她說：「還沒睡啊？」你說：「幼龍睡不著。」（我那時候早就睡著了。他想問的話，他自己沒有問。）",
+      "en": "You wait for her, but you do not ask. \"Still awake?\" she says.",
+      "listen": "awake",
       "next": "x01"
     },
     "x01": {

@@ -324,6 +324,8 @@
     "a03": {
       "type": "narration",
       "text": "漢娜站第一個，抱著空的派盤。第二個人牽著羊，隔了三個人，有個男人看天看樹，就是不敢看那隻羊。隊伍中間，一對夫妻正在小聲吵架，聽起來吵過很多次了。",
+      "en": "A long line waits at the door. One man has a sheep. Two people are arguing.",
+      "listen": "line",
       "next": "a04"
     },
     "a04": {
@@ -336,6 +338,8 @@
     "a05": {
       "type": "narration",
       "text": "「那年春天，書塔貼過告示，」貝絲告訴你們，「叫大家把可疑的文書送來保管，怕有寫錯的字傳出去。大家一車一車送來，一放就是十六年，都沒有還。」說到「可疑」兩個字，她的聲音變小了。",
+      "en": "\"Sixteen years ago, people sent their papers here,\" says Bess. \"Nobody gave them back.\"",
+      "listen": "papers",
       "next": "a06"
     },
     "a06": {
@@ -349,11 +353,14 @@
     "a07": {
       "type": "narration",
       "text": "貝絲也覺得該還了。十天前，她就寫信問過書塔，能不能把這些紙還給大家。大書記賽勒斯的回信昨天夜裡到了，字寫得很漂亮。她清清喉嚨，念給你們聽。",
+      "en": "Bess wrote to the tower and asked. Last night, the answer came.",
       "next": "a08"
     },
     "a08": {
       "type": "narration",
       "text": "「貝絲：來信收到。客人等很久了，請先倒茶。舊紙怕水怕火，拿的時候要小心。每個人都先洗手。至於能不能還，我離書庫太遠，不便決定，請值班的人自己斟酌。賽勒斯。」",
+      "en": "\"Give the guests some tea first,\" Cyrus writes. \"Then you must decide.\"",
+      "listen": "decide",
       "next": "a09"
     },
     "a09": {
@@ -375,6 +382,8 @@
     "a11": {
       "type": "narration",
       "text": "是貝絲自己。她低頭看看腰上那串鑰匙，想了一會兒，把毛巾往肩膀上一甩。「洗手！」她對著整條隊伍喊，「袖口捲起來！一個一個進來領！羊留在外面！」",
+      "en": "Bess looks at her keys. \"Wash your hands!\" she shouts. \"Then come in, one by one!\"",
+      "listen": "wash",
       "next": "a12"
     },
     "a12": {
@@ -388,6 +397,7 @@
     "b01": {
       "type": "narration",
       "text": "大廳的地板上放著一個木箱，裡面有十七張舊紙，每一張都綁著一張小單子，寫著它哪裡「可疑」。諾拉跪在旁邊，已經把門口每個人說的話都記下來了，還記了兩遍。",
+      "en": "There are seventeen old papers in the box. Each one has a small note on it.",
       "next": "b02"
     },
     "b02": {
@@ -513,6 +523,8 @@
     "b06": {
       "type": "narration",
       "text": "漢娜接過第四號，看到一半，用手指點著那一行，又看一遍。「倒掉？」她說，「有一匙鹽是要倒掉的？我媽天天喊『鹽多放一匙』，怎麼從來沒說過要『倒掉』！」",
+      "en": "Hannah reads her mom's recipe. \"Throw away one spoon of salt? She never told me!\"",
+      "listen": "salt",
       "next": "b07"
     },
     "b07": {
@@ -526,6 +538,8 @@
     "b08": {
       "type": "narration",
       "text": "她又翻到綁在後面的單子。「『疑為暗號』？食譜怎麼會是暗號！」她大聲問，「這是誰寫的？」大廳裡忽然很安靜。貝絲低著頭，一直擦一張本來就很乾淨的桌子。",
+      "en": "\"A secret code? It is only a recipe! Who wrote this?\" Bess looks down.",
+      "listen": "secret",
       "next": "b09"
     },
     "b09": {
@@ -539,26 +553,35 @@
     "b10": {
       "type": "narration",
       "text": "漢娜瞪著她，把空派盤塞進她懷裡。「妳欠我一個派。照這張食譜做，鹽兩匙。少一匙，我就懷疑妳！」貝絲抱著派盤，臉一直紅到耳朵後面。",
+      "en": "\"You owe me a pie,\" says Hannah. Bess's face is very red.",
+      "listen": "owe",
       "next": "b11"
     },
     "b11": {
       "type": "narration",
       "text": "第六號洗衣單也有人來領。那個人盯著「襪子七隻」，說他十六年來一直想知道，第八隻到底有沒有送去洗。諾拉在簿子上打了一個勾。",
+      "en": "One man reads his old washing list. Seven socks! Where is number eight?",
+      "listen": "socks",
       "next": "b11b"
     },
     "b11b": {
       "type": "narration",
       "text": "接著是個高個子年輕人，來領他七歲畫的畫，屋頂上有一團紅紅的東西。單子上寫著：「疑為放火的計畫。」他說那是太陽，紙太小畫不下，太陽只好坐在屋頂上。",
+      "en": "A tall young man takes his old picture. The red thing is the sun, not a fire.",
+      "listen": "picture",
       "next": "b11c"
     },
     "b11c": {
       "type": "narration",
       "text": "第三號是一張謎語，單子上寫：「有問無答，存心隱瞞。」你把紙翻過來，謎底就在背面，字還特別大。貝絲立刻說，這一張真的不是她寫的。大家都笑了。",
+      "en": "Number three is a riddle. The answer is on the back, in very big letters.",
+      "listen": "riddle",
       "next": "b11e"
     },
     "b11e": {
       "type": "narration",
       "text": "到了中午，箱子空了一大半。第九號是歐洛借羊的字據。他要顧著羊，不能進來，諾拉就替他送出去。她捧著那張舊紙，往門口走。",
+      "en": "At noon, the box is almost empty. Nora takes the sheep paper to the door.",
       "next": "b12"
     },
     "b12": {
@@ -579,11 +602,15 @@
     "b14": {
       "type": "narration",
       "text": "諾拉把第九號照著抄了一份，又抄一份來檢查，再把抄本伸到書的面前。書聞一聞，讓開了。原來抄本可以帶走，只有舊紙不行。這樣，歐洛也看得到字據了。",
+      "en": "Nora makes a copy. The big book smells it and lets her pass.",
+      "listen": "copy",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
       "text": "歐洛站在院子裡，羊正在啃他的鞋帶。馬汀背對著他，假裝在看樹。這兩個人是鄰居，為了三隻羊，已經十三年沒有好好說過話了。",
+      "en": "Orlo and Martin are neighbors. They have not talked for thirteen years.",
+      "listen": "neighbors",
       "next": "c02"
     },
     "c02": {
@@ -603,6 +630,7 @@
     "c04": {
       "type": "narration",
       "text": "諾拉要留在裡面顧箱子，就把抄本交給你。你打開來念。歐洛一聽見那個「送」字，臉色就變了。馬汀伸長脖子看了一眼，笑瞇瞇的，好像已經贏了。",
+      "en": "You read the paper out loud. It says \"gave.\" Orlo's face changes.",
       "next": "c05"
     },
     "c05": {
@@ -663,11 +691,15 @@
     "c07": {
       "type": "narration",
       "text": "歐洛盯著自己的鞋子。「『借』字……我寫到一半，忘了怎麼寫。」他說，「『送』字我會。女兒出嫁那年，送碗、送被子，我寫了一整天的『送』。」",
+      "en": "\"I forgot how to write one word,\" says Orlo. \"So I wrote 'give.'\"",
+      "listen": "forgot",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
       "text": "馬汀不笑了，低頭扳起手指算。三隻羊生了小羊，小羊長大又生，現在他家山坡上一共有二十六隻。「原來那三隻早就老死了。」他說，「你要牽哪三隻回去？」",
+      "en": "Martin counts on his fingers. Three sheep became twenty-six sheep!",
+      "listen": "fingers",
       "next": "c09"
     },
     "c09": {
@@ -680,11 +712,14 @@
     "c10": {
       "type": "narration",
       "text": "兩個人一起牽羊去喝水。馬汀問：「你真的每年春天都來啊？」歐洛說：「我哪一年沒有經過你家門口？」馬汀有點不好意思，蹲下去，替他把剩下的半條鞋帶綁好。",
+      "en": "They take the sheep to the water together. Martin ties Orlo's shoe for him.",
+      "listen": "ties",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
       "text": "你回到大廳。大家領到了舊紙，卻帶不出去，只好坐在樓梯上等。那對夫妻坐在第三級，太太叫希達，先生叫雷蒙，正在為手裡的一封信吵架。",
+      "en": "People have their papers, but they cannot leave. Hilda and Raymond are arguing.",
       "next": "d02"
     },
     "d02": {
@@ -705,6 +740,7 @@
     "d04": {
       "type": "narration",
       "text": "「你看，又來了！」希達說，「結婚那天，我問他要不要把那個字改過來，他說沒有寫錯。我年年問，他年年都這樣回答。後來信被收走，我們沒有信可以看，還是照樣吵。」",
+      "en": "\"I ask him every year,\" says Hilda. \"Every year he says it is not wrong.\"",
       "next": "d05"
     },
     "d05": {
@@ -822,6 +858,7 @@
     "e01": {
       "type": "narration",
       "text": "太陽快下山了，諾拉把簿子數了兩遍。早上來了十九個人，歐洛和馬汀合領一張，希達和雷蒙合領一封，算起來應該領走十七張。可是箱子裡還剩下一張。",
+      "en": "The sun is going down. There should be no papers left, but there is one.",
       "next": "e02"
     },
     "e02": {
@@ -835,11 +872,14 @@
     "e03": {
       "type": "narration",
       "text": "你把最後一張拿出來，這是第十七號。它的右邊切得筆直，是用刀從一本書上割下來的。諾拉正要看單子上寫什麼，門口忽然叮叮噹噹響成一片。",
+      "en": "It is number seventeen. Someone cut this page out of a book with a knife.",
+      "listen": "knife",
       "next": "f01"
     },
     "f01": {
       "type": "narration",
       "text": "守在門口的《百家書信帖》站起來了！牠盯著你手裡那張紙，三條鐵鍊繃得筆直，連門板都在抖。諾拉趕快叫樓梯上的人退到上面去，抱緊自己的舊紙。",
+      "en": "The book at the door stands up! It looks at the page in your hand.",
       "next": "f02"
     },
     "f02": {
@@ -867,6 +907,8 @@
     "f05": {
       "type": "narration",
       "text": "牠的真名亮了起來：「願借所有愛書之人。」牠想起自己是一本借給大家看的書，鐵鍊一條一條滑到地上。牠攤開在缺頁的地方，你把第十七號放上去，剛剛好。",
+      "en": "It remembers its name. The chains fall down. The lost page fits perfectly.",
+      "listen": "chains",
       "next": "f06"
     },
     "f06": {
@@ -880,11 +922,14 @@
     "f07": {
       "type": "narration",
       "text": "諾拉去請裝訂坊的奧提斯來，把這一頁縫回去。奧提斯看了一眼，轉頭往門外喊：「芙莉！補紙的事，妳比我行。」進來一個瘦瘦的女人，她先伸出手給書聞一聞，免得嚇到牠。",
+      "en": "Flory comes to fix the book. First, she lets it smell her hand.",
       "next": "f08"
     },
     "f08": {
       "type": "narration",
       "text": "芙莉一針一針縫，縫到頁尾，看見那裡畫著一片小小的葉子。她好像在哪裡見過，盯著看了好一會兒，才把最後一針縫完。剪線的時候，她故意多留了一小截。",
+      "en": "At the end of the page, there is a small leaf. Flory looks at it for a long time.",
+      "listen": "leaf",
       "next": "f09"
     },
     "f09": {
@@ -905,6 +950,7 @@
     "f11": {
       "type": "narration",
       "text": "芙莉收好針線，回裝訂坊去了，沒有說她在哪裡見過那片葉子。書轉過來，把剛縫好的那一頁朝著你，頁角輕輕掀了兩下。牠要你念給大家聽。",
+      "en": "Flory goes back to work. The book turns the new page to you. Please read it!",
       "next": "p03"
     },
     "p03": {
@@ -995,6 +1041,8 @@
     "g02": {
       "type": "narration",
       "text": "貝絲把寫著「可疑」的單子全收回來，一共十七張。她往廚房走了兩步，灶上正燒著火。「燒掉算了，」她說，「看了就難為情。裡面有六張是我寫的。」",
+      "en": "Bess takes all the small notes to the kitchen. \"I want to burn them,\" she says.",
+      "listen": "burn",
       "next": "g02b"
     },
     "g02b": {
@@ -1040,16 +1088,19 @@
     "g04a": {
       "type": "narration",
       "text": "貝絲追到院子裡，把單子一張一張綁回去。歐洛和馬汀搶著看「語氣卻很小氣」，兩個人都說寫的是對方。漢娜要貝絲把「疑為暗號」再念一遍，念大聲一點。",
+      "en": "Bess ties the notes back on the papers. People read them and laugh.",
       "next": "g05"
     },
     "g04b": {
       "type": "narration",
       "text": "奧提斯把十七張單子釘成一本。諾拉問封面寫什麼，貝絲說：「照實寫。」封面上就寫了「書庫疑心過的事」。貝絲把它放在門口，自己先翻到第四號，從頭看完。",
+      "en": "Otis makes the notes into a book. Bess reads page four first. It is hers.",
       "next": "g05"
     },
     "g05": {
       "type": "narration",
       "text": "人都走了，院子裡安靜下來。臺階底下有一張凳子，是貝絲替排在最後的那位老人搬的。凳子還在，人卻不見了。泥地上有一行鞋印，步子很短，往南邊去了。",
+      "en": "Everyone goes home. The old man's chair is there, but he is gone.",
       "next": "g06"
     },
     "g06": {
@@ -1063,6 +1114,8 @@
     "h01": {
       "type": "narration",
       "text": "老人坐在一塊大石頭旁邊，用手指沾著茶水，在石頭上寫字。他的手抖得很厲害，寫一橫，就變成彎彎曲曲的波浪。",
+      "en": "The old man writes on a stone with tea. His hand shakes and shakes.",
+      "listen": "stone",
       "next": "h02"
     },
     "h02": {
@@ -1091,6 +1144,8 @@
     "h05": {
       "type": "narration",
       "text": "老人說，他叫安瑟，今年七十四歲，從前是抄書的人。二十四歲那年，他替書塔抄過一本厚書，抄了兩年才抄完。後來有一年冬天，他的手開始發抖，就再也不能抄了。",
+      "en": "His name is Ansel. He was a writer, but one winter his hands began to shake.",
+      "listen": "winter",
       "next": "h06"
     },
     "h06": {
@@ -1128,11 +1183,14 @@
     "i01": {
       "type": "narration",
       "text": "那天夜裡，貝絲在大門外掛上一塊新木板，請諾拉寫上：「日出開門，日落關門。來領舊紙的人，先洗手。」從明天起，誰都可以進來了。",
+      "en": "Bess puts up a new sign. \"Open from morning to evening. Wash your hands first.\"",
+      "listen": "sign",
       "next": "i02"
     },
     "i02": {
       "type": "narration",
       "text": "諾拉沒有去睡。那封急信和行軍令的字，還並排放在大書桌上，一張九個字，一張八個字。她低頭看著，連幼龍踩到她的袍子都不知道。",
+      "en": "Nora cannot sleep. She looks at the two letters. One has nine words, one has eight.",
       "next": "i03"
     },
     "i03": {
@@ -1169,11 +1227,13 @@
     "x01": {
       "type": "narration",
       "text": "過了幾天，漢娜的鋪子掛出新招牌：「暗號派，鹽兩匙。」貝絲寫的那張單子就釘在旁邊。來買派的人都要問暗號是什麼，漢娜就壓低聲音說：「一匙要倒掉。」",
+      "en": "Hannah has a new sign: \"Secret Code Pie, two spoons of salt.\"",
       "next": "end1"
     },
     "x02": {
       "type": "narration",
       "text": "過了幾天，那本《書庫疑心過的事》被大家翻得捲了角。常常有人指著第四號問：「這是誰寫的啊？」貝絲一開始假裝擦桌子。到了第五天，她抬起頭，大大方方地說：「我。」",
+      "en": "People ask, \"Who wrote number four?\" On the fifth day, Bess says, \"I did.\"",
       "next": "end2"
     },
     "end1": {

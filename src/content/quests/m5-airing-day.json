@@ -14,7 +14,7 @@
   "giver": "諾拉",
   "note": "雨下了九天，封印書庫漏水了，三樓的舊書快要溼掉。大人為了先搬哪一架吵起來，貝絲請你們幫忙想一想。",
   "needs": [
-    "done:m5-not-one-wrong"
+    "done:q5-endless-list"
   ],
   "cast": {
     "apprentice": "諾拉",
@@ -23,7 +23,9 @@
     "woman": "貝絲",
     "man": "奧提斯",
     "finn": "芬恩",
-    "gate-gargoyle-restored": "石像鬼"
+    "gate-gargoyle-restored": "石像鬼",
+    "hannah": "漢娜",
+    "colleen": "柯琳"
   },
   "beats": [
     {
@@ -129,16 +131,22 @@
     "a01": {
       "type": "narration",
       "text": "雨下到第九天，封印書庫裡什麼都溼溼的。牆壁是溼的，貝絲的抹布是溼的，連大門都脹得推不開。屋頂還漏水了，大廳的書桌上擺著三個接水的木盆，咚，叮，叮。",
+      "en": "It has rained for nine days. Everything in the library is wet.",
+      "listen": "wet",
       "next": "a02"
     },
     "a02": {
       "type": "narration",
       "text": "幼龍用尾巴打拍子，教木盆唱歌：「一日雨，洗屋瓦。二日雨，養青蛙。三日雨，鞋發芽。九日雨，全村都來搬你家。」貝絲說牠唱錯了，最後一句應該是「搬我家」。",
+      "en": "Dragon teaches the buckets a rain song. Bess says one line is wrong.",
+      "listen": "song",
       "next": "a03"
     },
     "a03": {
       "type": "narration",
       "text": "諾拉來換木盆。她端起滿的那一個，走了兩步，忽然站住。盆裡的水灰灰的，有一絲一絲黑色的東西慢慢散開。幼龍湊過去聞了聞，尾巴就不動了。",
+      "en": "Nora picks up a bucket. There is something black in the water.",
+      "listen": "black",
       "next": "a04"
     },
     "a04": {
@@ -153,16 +161,26 @@
     "a05": {
       "type": "narration",
       "text": "奧提斯衝上樓，又衝下來，褲腳全溼了。「三樓西牆在流水！」他喘著氣說，「西邊屋簷有一隻石像鬼，本來要負責把雨水吐出去。可是牠不見了，水全倒灌進來了！」",
+      "en": "\"Water is coming in on the third floor!\" shouts Otis. \"The stone beast is gone!\"",
       "next": "a06"
     },
     "a06": {
       "type": "narration",
-      "text": "下雨第一天，你和幼龍就說過，石像沒有吐水。可是大人讀了賽勒斯的告示，「近日吐水稍緩」，以為只是慢了一點，就沒有去修。原來是石像不見了！",
+      "text": "下雨的第一天，你就看見石像沒有吐水。你想，大概等一下就會吐了，也就沒有去說。大人讀了告示上那句「近日吐水稍緩」，也以為只是慢了一點，沒有去修。",
+      "en": "You saw the stone beast on the first day. You did not tell anyone.",
+      "next": "a06b"
+    },
+    "a06b": {
+      "type": "narration",
+      "text": "「我那天就看見了。」你說，聲音很小。貝絲看了你一眼，把抹布塞到你手裡。「我看了九天的木盆，也沒有想到要上樓看。」她說，「下次看見就喊，喊錯了也沒關係。先擦地。」",
+      "en": "\"I saw it on the first day,\" you say. \"Next time, shout!\" says Bess.",
+      "listen": "shout",
       "next": "a07"
     },
     "a07": {
       "type": "narration",
       "text": "賽勒斯也站在告示前面，把自己寫的那幾行字從頭讀到尾。他把告示揭下來，收好，然後捲起袖子，要跟大家一起搬書。",
+      "en": "Cyrus reads his own notice again. Then he takes it down and comes to help.",
       "next": "a08"
     },
     "a08": {
@@ -184,26 +202,35 @@
     "a10a": {
       "type": "narration",
       "text": "上樓以前，賽勒斯拿出一個包了三層的軟布包，放在你手裡。「請幫我收在乾的地方。」他說。你知道，裡面就是那封少不得的急信，上面寫著他漏掉的那個「不」字。",
+      "en": "Cyrus gives you a soft bundle. \"Please keep this dry,\" he says. The letter is inside.",
+      "listen": "dry",
       "next": "a11"
     },
     "a10b": {
       "type": "narration",
       "text": "諾拉打開書桌上的鎖，把急信和行軍令夾進兩塊乾木板中間，放在你手裡。賽勒斯看看漏水的屋頂，脫下自己的外袍，蓋在木板上，沒有讓它們淋到一滴水。",
+      "en": "Nora gives you the two letters. Cyrus covers them with his own coat.",
+      "listen": "coat",
       "next": "a11"
     },
     "a11": {
       "type": "narration",
-      "text": "貝絲打開廚房最高、最乾的櫥櫃，把你手上的東西放進去，鎖好，鑰匙掛回自己腰上。「誰來拿，我都要先看他的手乾不乾。」她說。",
+      "text": "貝絲打開廚房最高、最乾的櫥櫃，把你手上的東西放進去，跟她那一甕酸菜放在一起，鎖好，鑰匙掛回自己腰上。「誰來拿，我都要先看他的手乾不乾。」她說。",
+      "en": "Bess locks them in the highest kitchen cupboard, next to her pickles.",
+      "listen": "pickles",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
       "text": "一共有六架書要搬，一趟只能搬一架。樓梯口擠著八個大人，誰都說自己那一架該先搬。貝絲攔住孩子：「樓梯又溼又滑，你們不要上去。站在這裡，幫我們想清楚先後順序。」",
+      "en": "There are six shelves to move. Eight people all want to go first.",
+      "listen": "shelves",
       "next": "b02"
     },
     "b02": {
       "type": "narration",
       "text": "八個大人搶著說話，誰也聽不見誰。諾拉爬上凳子，用力敲了敲木盆。「一個一個說！」她喊，「說了我就寫，寫完念給大家聽。」",
+      "en": "\"One at a time!\" shouts Nora. \"I will write down what you say.\"",
       "next": "p01"
     },
     "p01": {
@@ -294,6 +321,7 @@
     "b03": {
       "type": "narration",
       "text": "第一架抬下來，字淡了一點，還看得見。奧提斯去抱第二架的信盒，手上卻沾了一道紅褐色。書庫的書和信盒都拴著鐵鍊，溼了幾天，全生鏽了。鏽水會流進盒子，弄髒信紙。",
+      "en": "Red water runs from the old chains. It will make the letters dirty.",
       "next": "b04"
     },
     "b04": {
@@ -307,16 +335,22 @@
     "b05": {
       "type": "narration",
       "text": "貝絲拿出腰上那串鑰匙，把鎖一個一個打開。十六年來第一次，樓上的書都沒有鎖著。門邊的《百家書信帖》聽見了，好像很高興，每打開一把鎖，牠就叮的響一聲。",
+      "en": "Bess opens every lock. For the first time in sixteen years, the books are free.",
+      "listen": "lock",
       "next": "b05x"
     },
     "b05x": {
       "type": "narration",
       "text": "你照著排好的單子喊，搬下來一疊，諾拉就畫一筆。蓓卡用乾布按住溼掉的紙。「只能輕輕按，不能擦。」她告訴幼龍，「一擦，字就糊掉了。」幼龍馬上把兩隻前爪藏到背後。",
+      "en": "You call out the list. Becca presses the wet paper. \"Don't rub it,\" she says.",
+      "listen": "rub",
       "next": "b06"
     },
     "b06": {
       "type": "narration",
       "text": "搬完兩架，八個大人都累得坐在樓梯上喘氣，柏恩老師的手抖得握不住欄杆。可是還有四架，雨一點也沒有變小。",
+      "en": "They move two shelves, and everyone is tired. Four more are waiting.",
+      "listen": "tired",
       "next": "b07"
     },
     "b07": {
@@ -329,16 +363,21 @@
     "b08": {
       "type": "narration",
       "text": "諾拉跑到大門前面。為了擋雨，貝絲把兩扇大門關緊了，只留一扇小門，一次只過得了一個人，連一張桌子都抬不出去。大門泡了九天的水，門閂也生鏽了，推都推不動。",
+      "en": "The big doors are shut. They are wet and heavy, and nobody can push them.",
       "next": "b09"
     },
     "b09": {
       "type": "narration",
       "text": "諾拉用肩膀去頂，門閂動也不動。她再頂一次，旁邊多了一雙手，是賽勒斯。當年就是他叫人把書庫鎖起來的。兩個人一起用力，門閂尖叫了一聲，開了。",
+      "en": "Nora pushes. Then another pair of hands helps her. It is Cyrus!",
+      "listen": "hands",
       "next": "b10"
     },
     "b10": {
       "type": "narration",
       "text": "諾拉站在門口，朝著雨裡大喊：「書庫漏水了！請來幫忙！」林子裡的葉子沙沙響，好像在幫她傳話。等了一會兒，樹叢中間亮起一盞燈，接著又是一盞。",
+      "en": "\"Help! The library is wet!\" Nora shouts into the rain. Small lights come on in the trees.",
+      "listen": "lights",
       "next": "b11"
     },
     "b11": {
@@ -347,6 +386,13 @@
       "text": "我們聽見了！需要人手嗎？我把整個村子的人都帶來了，還有一塊很大的油布！",
       "en": "Do you need hands? I brought the whole village, and a very big cloth!",
       "listen": "village",
+      "next": "b11b"
+    },
+    "b11b": {
+      "type": "line",
+      "speaker": "hannah",
+      "text": "做大水了！大家快來鬥相共！",
+      "en": "The water is coming in! Everybody, come and help!",
       "next": "t01"
     },
     "t01": {
@@ -368,16 +414,20 @@
     "c01": {
       "type": "narration",
       "text": "書都搬出來了，可是水還在往樓裡灌，要把石像鬼找回來。希爾薇確定沒有打雷，才讓你和幼龍披上油布出去。她要你們離屋簷遠一點，溼透的瓦片隨時會掉下來。",
+      "en": "The water is still coming in. You and Dragon go out to find the stone beast.",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
       "text": "長梯旁邊釘著一張舊單子，說石像鬼本來守著一座舊城門，後來被請來看守書庫。牠就在前面！牠背對著書庫，翅膀張得開開的，可是有半邊已經變成空白的羊皮紙，快要消失了。",
+      "en": "There it is! Its back is to you. Half of it is already white paper.",
       "next": "c02x"
     },
     "c02x": {
       "type": "narration",
       "text": "幼龍低頭看，草地上有一圈踩出來的腳印，每一個都有三根爪子。腳印貼著外牆，繞了一圈又一圈。看起來，石像鬼每天都在繞著書庫走，好像在找什麼。",
+      "en": "There are footprints in the grass. They go around and around the walls.",
+      "listen": "footprints",
       "next": "c03"
     },
     "c03": {
@@ -391,6 +441,8 @@
     "c04": {
       "type": "narration",
       "text": "「我沒空，我在找門。」石像鬼沒有回頭，「他們叫我來守一扇門。我每天晚上繞著書庫找，繞了這麼多年，只找到牆。」",
+      "en": "\"I am looking for the door,\" says the stone beast. \"I only find walls.\"",
+      "listen": "walls",
       "next": "c05"
     },
     "c05": {
@@ -403,6 +455,8 @@
     "c06": {
       "type": "narration",
       "text": "「那是牆。」牠說，「門是會開的。我每天晚上去推，它從來沒有開過。」這時候，漢娜那群人說說笑笑，從正面走過來。石像鬼猛然轉身：「牆裡跑出人來了！有小偷！」",
+      "en": "\"That is a wall. A door opens,\" it says. Then it sees Hannah. \"A thief!\"",
+      "listen": "thief",
       "next": "c07"
     },
     "c07": {
@@ -422,6 +476,8 @@
     "c09": {
       "type": "narration",
       "text": "「守此門者不眠不休。」真名亮了，石像鬼收起翅膀，冷靜下來。你們帶牠繞到正面，兩扇大門全打開了，燈光照在溼石板上。牠站在門前，看了好久。",
+      "en": "It remembers its name. You take it to the front. The doors are open.",
+      "listen": "front",
       "next": "c10"
     },
     "c10": {
@@ -435,6 +491,8 @@
     "c11": {
       "type": "narration",
       "text": "石像鬼飛回西邊的簷角，把位子上的落葉掏乾淨，坐好，張開嘴。嘩的一聲，雨水從牠嘴裡噴出去，遠遠地落在草地上，再也不會流進屋子裡了。",
+      "en": "The stone beast sits on the roof again. The rain flies far from its mouth.",
+      "listen": "roof",
       "next": "c12"
     },
     "c12": {
@@ -448,16 +506,29 @@
     "c13": {
       "type": "narration",
       "text": "石像鬼想回答，可是嘴裡全是水，只發出一串咕嚕咕嚕。大廳的木盆也慢慢不響了。到了半夜，你醒過來，什麼聲音也沒有。雨停了。",
+      "en": "It wants to answer, but its mouth is full. At midnight, the rain stops.",
+      "listen": "full",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
       "text": "第十天早上，雨停了，天陰陰的，還有風。奧提斯很高興。「就要這種天！」他說，「太陽一晒，紙會捲起來，字也會褪色。把溼掉的紙掛在樹蔭底下，讓風慢慢吹乾，最好。」",
+      "en": "The rain has stopped. \"Dry the paper in the wind, not in the sun,\" says Otis.",
+      "listen": "wind",
       "next": "d02"
     },
     "d02": {
       "type": "narration",
       "text": "大人在樹和樹中間牽起十二條繩子，高的給大人夾，矮的給孩子夾。黏在一起的紙不可以硬撕，要交給芙莉，她會用骨刀慢慢分開。",
+      "en": "They put up twelve lines in the trees. Flory opens the wet papers slowly.",
+      "next": "d02b"
+    },
+    "d02b": {
+      "type": "line",
+      "speaker": "hannah",
+      "text": "等一下，日頭出來了！這一條晒得到，快搬到樹蔭底下！",
+      "en": "Wait, the sun is out! Move this line into the shade, quick!",
+      "listen": "shade",
       "next": "d02x"
     },
     "d02x": {
@@ -471,17 +542,26 @@
     "d03a": {
       "type": "narration",
       "text": "「夾子要夾在空白的邊上，不要夾到字。」芙莉教你。貝絲把她十五歲寫的那張紙條也還給她。紙條沒有溼，她還是把它夾在矮的繩子上，讓大家都看得見：「前後兩句好像在打架。」",
-      "next": "t02"
+      "en": "Flory hangs up her old note, too. \"The two lines are fighting,\" it says.",
+      "next": "d03c"
     },
     "d03b": {
       "type": "narration",
       "text": "「夾子要夾在空白的邊上，不要夾到字。」芙莉教你。她把十五歲寫的那張紙條也帶來了。紙條沒有溼，她還是把它夾在矮的繩子上，讓大家都看得見：「前後兩句好像在打架。」",
+      "en": "Flory hangs up her old note, too. \"The two lines are fighting,\" it says.",
+      "next": "d03c"
+    },
+    "d03c": {
+      "type": "narration",
+      "text": "諾拉從紙坊帶來的那一櫃「待查」，也泡到水了。裡面有十七張黏成一塊，芙莉用骨刀分了一個早上，才一張一張分開。你把它們夾在繩子最東邊。大家都忙，還沒有人念過上面寫什麼。",
+      "en": "Seventeen papers from Nora's old box are wet, too. You hang them at the end.",
+      "listen": "end",
       "next": "t02"
     },
     "t02": {
       "type": "tale",
       "title": "溼掉的紙晾在林子裡",
-      "text": "中午以前，十二條繩子都夾滿了。\n\n走進林子，等於走進一本攤開的書裡面。左邊是九年前的羊隻字據，右邊是一張沒有寄出去的請帖，頭頂上飄著半首歌。風一來，所有的紙一起掀起來，又一起放下，幾百張嘴同時吸了一口氣。\n\n村裡的人說是來幫忙，夾完了，卻沒有一個人回家。他們站在繩子底下，仰著頭，開始念。\n\n「今借到……羊，十二顆。」一個小男孩大聲念。\n\n「是『頭』！十二頭！」他後面的老奶奶說，「羊又不是蘿蔔。」\n\n大家哄笑起來。小男孩也笑，搔搔頭，又從第一個字重新念過一遍。這次是十二頭。\n\n隔著兩棵樹，漢娜念錯了一個地名，有人告訴她，她說：「喔！我就說嘛，我怎麼沒去過。」再過去，兩個老人為了一個字該怎麼念爭了起來，爭到後來，一起跑去問墨婆婆。墨婆婆說，兩種都有人念，他們就一人念一種。\n\n那個還沒有家的「不」字也來了。牠在繩子上跑來跑去，發現到處都有牠的親戚：「不必還了」、「我不冷」、「不見不散」。牠在每一個旁邊都坐了一會兒。\n\n有一張紙不是書庫的，是昨天才託人帶到的信，信封上寫著「給雪地裡的朋友們」。裡面沒有字，只有一張圖，一粒麥子，頂端冒出一個綠色的小尖。底下簽著：奧娜。冬天的時候，她揹著一袋麥種，和你們一起困在大雪裡。你把它夾在最當風的地方。\n\n賽勒斯站在繩子底下。\n\n他一早就站在那裡了，手上拿著一個夾子，一直沒有夾出去。每次有人念錯，他的肩膀就會縮一下，嘴巴微微張開。可是每一次，都有別人比他先開口。念錯的人聽了，喔一聲，改過來，往下念。沒有人哭，也沒有人把紙收走。\n\n有一次，隔了好幾口氣，還是沒有人糾正。賽勒斯往前跨了半步。\n\n「那個字，」小男孩自己停下來，歪著頭看，「怪怪的。」\n\n他又看了一遍，改對了。\n\n老人把那半步收了回來。然後，你看見他仰起頭，嘴唇動著，跟著大家一起念。他念得很小聲，念的是一張夾在舊信裡的食譜，蘿蔔湯，四人份。",
+      "text": "中午以前，十二條繩子都夾滿了。\n\n走進林子，等於走進一本攤開的書裡面。左邊是九年前的羊隻字據，右邊是一張沒有寄出去的請帖，頭頂上飄著半首歌。風一來，所有的紙一起掀起來，又一起放下，幾百張嘴同時吸了一口氣。\n\n村裡的人說是來幫忙，夾完了，卻沒有一個人回家。他們站在繩子底下，仰著頭，開始念。\n\n「今借到……羊，十二顆。」一個小男孩大聲念。\n\n「是『頭』！十二頭！」他後面的老阿嬤說，「羊又不是蘿蔔。」\n\n大家哄笑起來。小男孩也笑，搔搔頭，又從第一個字重新念過一遍。這次是十二頭。\n\n隔著兩棵樹，漢娜念錯了一個地名，有人告訴她，她說：「喔！我就說嘛，我怎麼沒去過。」再過去，兩個老人為了一個字該怎麼念爭了起來，爭到後來，一起跑去問墨婆婆。墨婆婆說，兩種都有人念，他們就一人念一種。\n\n那個還沒有家的「不」字也來了。牠在繩子上跑來跑去，發現到處都有牠的親戚：「不必還了」、「我不冷」、「不見不散」。牠在每一個旁邊都坐了一會兒。\n\n有一張紙不是書庫的，是昨天才託人帶到的信，信封上寫著「給雪地裡的朋友們」。裡面沒有字，只有一張圖，一粒麥子，頂端冒出一個綠色的小尖。底下簽著：奧娜。冬天的時候，她揹著一袋麥種，和你們一起困在大雪裡。你把它夾在最當風的地方。\n\n賽勒斯站在繩子底下。\n\n他一早就站在那裡了，手上拿著一個夾子，一直沒有夾出去。每次有人念錯，他的肩膀就會縮一下，嘴巴微微張開。可是每一次，都有別人比他先開口。念錯的人聽了，喔一聲，改過來，往下念。沒有人哭，也沒有人把紙收走。\n\n有一次，隔了好幾口氣，還是沒有人糾正。賽勒斯往前跨了半步。\n\n「那個字，」小男孩自己停下來，歪著頭看，「怪怪的。」\n\n他又看了一遍，改對了。\n\n老人把那半步收了回來。然後，你看見他仰起頭，嘴唇動著，跟著大家一起念。他念得很小聲，念的是一張夾在舊信裡的食譜，蘿蔔湯，四人份。",
       "glossary": [
         {
           "word": "字據",
@@ -492,6 +572,21 @@
           "meaning": "對著風吹來的方向"
         }
       ],
+      "next": "d03e"
+    },
+    "d03e": {
+      "type": "line",
+      "speaker": "colleen",
+      "text": "這一張，寫的是退咳的藥方！我兒子從冬天咳到現在，晚上都睡不好。我可以抄嗎？",
+      "en": "This is a recipe for a cough! My son coughs every night. Can I copy it?",
+      "listen": "cough",
+      "next": "d03f"
+    },
+    "d03f": {
+      "type": "narration",
+      "text": "洗衣婦柯琳跟貝絲借了筆，靠在樹幹上抄。她抄得很急，抄完自己看了一遍，謝了大家三次，就提著裙子跑回家了。賽勒斯往前走了兩步，好像想叫住她，可是她已經跑進樹林裡了。",
+      "en": "Colleen copies it fast and runs home. Cyrus wants to say something, but she is gone.",
+      "listen": "copies",
       "next": "d04"
     },
     "d04": {
@@ -505,16 +600,19 @@
     "d05a": {
       "type": "narration",
       "text": "貝絲看過賽勒斯的手是乾的，才把軟布包還給他。他看著繩子上還空著的那一小段，看了好一會兒，好像也想把那封急信夾上去。可是最後，他還是把布包收了起來。",
+      "en": "Bess gives the bundle back to Cyrus. He looks at the empty line for a long time.",
       "next": "d06"
     },
     "d05b": {
       "type": "narration",
       "text": "諾拉把急信和行軍令也夾了上去，左邊九個字，右邊八個字。經過的人都停下來，伸出手指數一遍，再數一遍。賽勒斯站在旁邊看，他沒有攔住她，也沒有走開。",
+      "en": "Nora hangs up the two letters. People stop and count the words.",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
       "text": "下午，紙快要乾了。大家都在問同一件事：等紙收回去，書庫的大門要不要再鎖上？有人贊成，有人反對，還各寫了一張紙，貼在老樹的樹幹上。",
+      "en": "Should they lock the library again? There are two papers on the big tree.",
       "next": "p02"
     },
     "p02": {
@@ -638,11 +736,14 @@
     "d08": {
       "type": "narration",
       "text": "諾拉輕輕搖頭，要蓓卡不要說出來。賽勒斯站在人群後面，正在讀左邊那張。他讀到「半畝菜園」，抬起頭，看見漢娜和她姊姊坐在樹根上，正在分一塊派。",
+      "en": "Nora shakes her head. Cyrus is there, and he is reading the paper, too.",
       "next": "d09"
     },
     "d09": {
       "type": "narration",
       "text": "貝絲把大門那支又大又重的鑰匙放在你手裡。「吵了一個下午，兩邊都有道理。」她說，「你是外地來的，不會偏心。你幫我們想一個辦法，我們先試一年看看。」",
+      "en": "Bess gives you the big key. \"You are a guest,\" she says. \"Please help us choose.\"",
+      "listen": "guest",
       "next": "ch01"
     },
     "ch01": {
@@ -673,7 +774,16 @@
     },
     "f01": {
       "type": "narration",
-      "text": "舉手要看門的人太多，諾拉只好畫一張表，十五戶人家，一戶輪一天。看門的人要做三件事：看見漏水就喊；聽見有人念錯就說；有人要抄一張帶走，要兩個人對過才可以。",
+      "text": "舉手要看門的人太多，諾拉只好畫一張表，十五戶人家，一戶輪一天。看門的人要做三件事：看見漏水就喊；聽見有人念錯就說；有人要抄一張帶走，就借他筆。",
+      "en": "Fifteen families will watch the door, one day each. Nora draws a table.",
+      "listen": "families",
+      "next": "f01b"
+    },
+    "f01b": {
+      "type": "narration",
+      "text": "諾拉本來還寫了一條：「抄完，請旁邊的人再對一遍。」大家都說不用這麼麻煩，自己看兩遍就好，旁邊的人也有事要忙。諾拉想了想，把那一條劃掉了。",
+      "en": "Nora wants two people to check every copy. \"Too much trouble,\" people say. She crosses it out.",
+      "listen": "check",
       "next": "f02"
     },
     "f02": {
@@ -687,11 +797,14 @@
     "f03": {
       "type": "narration",
       "text": "諾拉有點驚訝。她在表的最後面加了一格，寫上「下雨天」，再寫上老師的名字。那支大鑰匙用不到了，貝絲把它拿去壓酸菜。",
+      "en": "Nora writes \"rainy days\" and her teacher's name. The big key goes to the kitchen.",
+      "listen": "rainy",
       "next": "e00"
     },
     "g01": {
       "type": "narration",
-      "text": "要鎖的只有三樓最老的那一間。奧提斯換了新鎖，貝絲把鑰匙掛在門外，掛得很低，孩子也拿得到。諾拉在旁邊添了一行字：「要抄一張帶走的，請兩個人對過，才出門。」",
+      "text": "要鎖的只有三樓最老的那一間。奧提斯換了新鎖，貝絲把鑰匙掛在門外，孩子也拿得到。諾拉在旁邊添了一行字：「要抄一張帶走的，請自己看兩遍。」她本來想寫請兩個人對，大家都說太麻煩。",
+      "en": "They only lock one old room. The key is outside, and children can reach it.",
       "next": "g02"
     },
     "g02": {
@@ -705,16 +818,20 @@
     "g03": {
       "type": "narration",
       "text": "賽勒斯寫了一整個傍晚，哪一張溼過，哪一張補過，全寫清楚了。最後一行是：「有疑者，請敲門，請問我。」從前他最怕有人來敲門。諾拉把單子貼在門上，貼得低低的，讓大家都看得見。",
+      "en": "Cyrus writes a long list for the door. \"Any questions? Please knock,\" it says.",
+      "listen": "knock",
       "next": "e00"
     },
     "e00": {
       "type": "narration",
       "text": "紙一共晾了三天，白天夾出去，傍晚收進來。到了第三天傍晚，每一張都乾了，彈一下，會發出清脆的聲音。奧提斯說，可以放回去了。",
+      "en": "After three days, every paper is dry. \"Now we can put them back,\" says Otis.",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
       "text": "紙放回架子以前，要先清點。諾拉站在「四百一十三年」那一架前面，先數箱單，再數架子，最後再數一次箱單。數來數去，架子中間還是有一個空位，剛好放得下一本簿子。",
+      "en": "Nora counts the list and the shelf again. One book is still missing.",
       "next": "e02"
     },
     "e02": {
@@ -728,6 +845,7 @@
     "e03": {
       "type": "narration",
       "text": "這本書沒有送到，大家早就知道了。可是諾拉把箱單翻過來，手指忽然停住。下了九天的雨，背面的舊漿糊鬆開了，露出一張小紙條。十六年來，從來沒有人看見過它！",
+      "en": "An old note is on the back of the list. Nobody has seen it for sixteen years!",
       "next": "p03"
     },
     "p03": {
@@ -820,6 +938,8 @@
     "e04": {
       "type": "narration",
       "text": "諾拉把架子上的「未到」，換成一張新紙條：「燈語簿。已借出。借的人：一位船長。還書日：空著。」賽勒斯拿起那張借書條，讀到「有一頁，想再看一遍」，就停住了。",
+      "en": "Nora writes a new card. \"The lamp book. A ship captain has it.\"",
+      "listen": "captain",
       "next": "e05"
     },
     "e05": {
@@ -850,18 +970,21 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "smile",
-      "text": "那我們就往海邊走，去回頭礁找他。那本燈語簿到底怎麼了，要當面問他才知道。",
+      "text": "等這裡忙完，那我們就往海邊走，去回頭礁找他。燈語簿到底怎麼了，要當面問他才知道。",
       "en": "Then we go to the sea. Someone should ask him about the book, and we will.",
       "next": "e09"
     },
     "e09": {
       "type": "narration",
-      "text": "第二天一早，諾拉送你們到大門口，塞給你一塊方方正正的油布。「簿子怕水。」她說，「找到了，請用這個包起來。」布的角落裡，繡著一隻小小的蝸牛。",
+      "text": "諾拉跑上樓，拿了一塊方方正正的油布塞給你。「先放在你那裡，免得我忘記。」她說，「簿子怕水。找到了，請用這個包起來。」布的角落裡，繡著一隻小小的蝸牛。",
+      "en": "Nora gives you a square cloth. It keeps books dry. There is a small snail on it.",
+      "listen": "snail",
       "next": "e10"
     },
     "e10": {
       "type": "narration",
-      "text": "你們往海邊出發了。簷角的石像鬼把最後一口雨水吐得遠遠的，朝你們眨了眨眼。你走到林子口，回頭看了一眼書庫。",
+      "text": "可是你們還不能走。大廳裡還有好幾架書等著清點，從紙坊帶來的那一櫃也攤在桌上，十七張，沒有人念過。諾拉說，念完再出發。你走到大門口，往外面看了一眼。",
+      "en": "But you can't go yet. There are seventeen papers that nobody has read.",
       "next": "e11"
     },
     "e11": {
@@ -874,19 +997,21 @@
     },
     "e12a": {
       "type": "narration",
-      "text": "兩扇大門都開著。今天輪值的老人坐在門檻上，捧著一本食譜大聲念。他念錯了一個字，樓上馬上有人探出頭來，告訴他對的怎麼念。",
+      "text": "兩扇大門都開著。輪值的老人坐在門檻上，捧著一本食譜大聲念。他念錯了一個字，樓上馬上有人探出頭來，告訴他對的怎麼念。",
+      "en": "The two big doors are open. An old man reads a recipe out loud.",
       "next": "end-a"
     },
     "e12b": {
       "type": "narration",
       "text": "兩扇大門都開著。樓上傳來敲門聲，叩，叩。有個小女孩很有禮貌地問：「請問裡面有沒有人？」等了一會兒，沒有人回答，她才拿起掛在門外的鑰匙，把門打開。",
+      "en": "The doors are open. Upstairs, a little girl knocks before she goes in.",
       "next": "end-b"
     },
     "end-a": {
       "type": "ending",
       "endingId": "two-doors-open",
       "title": "書庫大門從此不上鎖了",
-      "entry": "水從三樓流了好幾天，一直沒有人發現，因為書庫的門鎖著。漢娜和十四個村民都來幫忙，有人頂著烤盤，有人抬著澡盆，一疊一疊把書傳出去。紙晾在林子裡，有人把羊念成十二「顆」，旁邊的老奶奶馬上教他念對。大門後來不鎖了，賽勒斯說，下雨天排他看門。",
+      "entry": "水從三樓流了好幾天，一直沒有人發現，因為書庫的門鎖著。漢娜和十四個村民都來幫忙，有人頂著烤盤，有人抬著澡盆，一疊一疊把書傳出去。紙晾在林子裡，有人把羊念成十二「顆」，旁邊的老阿嬤馬上教他念對。大門後來不鎖了，賽勒斯說，下雨天排他看門。",
       "rewards": [
         {
           "kind": "coins",
