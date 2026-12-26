@@ -255,6 +255,25 @@
         {
           "from": "m3-sixteen-years-late",
           "text": "潮塔還是沒有亮。三燈港看清楚海上只有一條船，就自己用三盞燈說「進來」，藍帆船十四年來第一次開進港。"
+        },
+        {
+          "from": "m3-two-long-planks",
+          "text": "潮塔的採買一年買走兩千四百根長木頭。他說是船長交代的，越快越好。歐文說，這麼長的木頭只有造大船才用得到。"
+        }
+      ]
+    },
+    {
+      "id": "cl-long-l",
+      "title": "燈柱上的 LONG L",
+      "ask": "LONG L 後面缺掉的，是什麼字？",
+      "pieces": [
+        {
+          "from": "m3-ship-that-waits",
+          "text": "第一根燈柱的底座刻著 LONG L，後面缺了一角。蒂莉猜是 LONG LAMP。學徒庭的門檻上，也刻著 LONG。"
+        },
+        {
+          "from": "m3-two-long-planks",
+          "text": "海莉船長摸著燈柱上的 LONG L，手指還往後面寫了好幾個字母。她說：“That is only half.” 這裡只有一半。"
         }
       ]
     }

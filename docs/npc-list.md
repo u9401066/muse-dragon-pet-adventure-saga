@@ -1558,6 +1558,19 @@
 - 立繪：不畫，只有 `m3-thirty-seven-lamps--t01` 那張插圖
 - 外觀：`a determined eighteen-year-old boat girl, sun-browned face with peeling nose, one damp braid, patched short shirt, trousers rolled to the knees, barefoot, standing steady in a small borrowed rowboat, holding a shuttered lamp and papers wrapped in oilcloth`
 
+### 潮塔的採買 `tide-buyer`
+
+替潮塔跑遍各港買東西的人，一直沒有說自己的名字。四十二歲，男，1.74 公尺。
+
+- 臉與髮：短短的深褐頭髮梳得很整齊，眼睛下面有黑眼圈，常常點頭
+- 衣著：深藍長外套，釦子扣到最上面一顆；做事的時候脫下來摺好，捲起白襯衫的袖子
+- 隨身物：一本數木頭的本子；一枝綁著線的鉛筆
+- 姿態與脾氣：對每個人都鞠躬，連幼龍也不漏；看見破船，臉色會變白，先問人平不平安
+- 關係：替瑪芮做事，很敬重她；不知道木頭要拿去做什麼
+- 立繪：neutral、smile、gentle、sad（沒畫以前暫用 `clerk`）
+- 地圖：碼頭，暫用 `clerk`
+- 外觀：`a courteous man of forty-two, neat short dark brown hair, tired shadows under kind eyes, long dark blue coat buttoned to the top, white shirt, a tally notebook under one arm and a pencil tied on a string, bowing slightly`
+
 ### 托維 `tovi`
 
 北山頭舊烽火臺的守火人，父親傳給她。十六年來天天換乾草，沒有點過一次火。四十一歲，女，1.70 公尺。
