@@ -61,6 +61,7 @@ import m7CountYourselves from './m7-count-yourselves.json';
 import m7FogBellSilent from './m7-fog-bell-silent.json';
 import m7HalfName from './m7-half-name.json';
 import m7LittleBoats from './m7-little-boats.json';
+import m7ReadTheRoad from './m7-read-the-road.json';
 import m7WroteAlone from './m7-wrote-alone.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
@@ -314,6 +315,7 @@ export const files: readonly unknown[] = [
   m7FogBellSilent,
   m7HalfName,
   m7LittleBoats,
+  m7ReadTheRoad,
   m7WroteAlone,
   q3AfraidOfDark,
   q3AhoyDownstream,
