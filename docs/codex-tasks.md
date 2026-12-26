@@ -7,14 +7,14 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 **每個場景有哪些人、物件、觸發什麼、還缺哪張圖，看 [`scene-objects.md`](scene-objects.md)**（程式產生，永遠是最新的）。
 **整部作品要畫什麼，看 [`production-list.md`](production-list.md)**（怪物、塔主、場景、人物四張總表，分七批）。本檔是目前這一批的細節。
 
-## 現在畫這些（0.3.4，2026-12-26）
+## 現在畫這些（0.3.5，2026-12-26）
 
-0.3.4 已出版。`gear-art`、`gear-fittings`、`summer-pages`、`cast-031`、`traces-side`、`art-capacity` 都已收下，補丁也已套用，謝謝。主線章回頁、回訪物件、一百多件裝備都齊了。還缺這些，互不衝突：
+0.3.5 已出版。`main-turns`、`cast-034`、`duel-034`、`economy-034` 都已收下，補丁也已套用，謝謝。主線章回頁、轉折與結局都畫齊了。還缺這些，互不衝突：
 
 | 順序 | 分支 | 內容 | 清單在哪裡 |
 |---|---|---|---|
-| 1 | `main-turns` | 主線的轉折與結局，還缺 27 張 | [`scene-list.md`](scene-list.md) 裡 `ch-`、`m` 開頭 |
-| 2 | `cast-034` | 還沒有立牌或立繪的人物，45 位。先畫風鈴哨塔、東境哨站、回頭礁、東橋的人 | [`scene-objects.md`](scene-objects.md)「要畫的人物」，外觀看 [`npc-list.md`](npc-list.md) |
+| 1 | `cast-035` | 還沒有立牌或立繪的人物，剩下的繼續畫，先畫支線多的 | [`scene-objects.md`](scene-objects.md)「要畫的人物」，外觀看 [`npc-list.md`](npc-list.md) |
+| 2 | `straw-pile` | 麥稈堆由 16 捆改成 14 捆（三年級故事改為十四年前） | `assets/map` 的麥稈堆 |
 | 3 | `station-pages-2` | 路邊故事與小站的插圖，還缺 62 張 | `scene-list.md` 裡 `w`、`s` 開頭 |
 | 4 | `quest-pages-<地點>` | 支線插圖，還缺 139 張：岔路旅店、封印書庫、風鈴哨塔、東境哨站、回頭礁、東橋，一個地點一條分支 | `scene-list.md` 裡 `q` 開頭 |
 | 5 | `summer-props` | 暑假四個地點還在借圖的物件，先畫十二個風鈴、軍旗、藍門、小燈臺 | `scene-objects.md`「要畫的物件」 |
@@ -22,6 +22,8 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 - 石磨鎮、無聲穀窖、三燈港、雷痕崖的支線插圖還缺 220 張，由 Muse 畫，Codex 請先不要畫，免得重複。
 - 0.3.3 把故事名、章節名和結局名都改過，畫之前請看最新的劇本。檔名用節點代號，沒有改。
+- 三年級故事改成十四年前，四張還沒畫的圖，數量照新的說明：`m3-eleventh-ring--c03` 十三條布條、`q3-leaf-says--c06` 十一顆豆子和十四本、`q3-sixteen-soles--a01` 十四片、`q3-east-on-top--t01` 十四張。
+- 0.4.0 會改主線劇本。主線的新圖等交班清單出來再畫；支線、路邊故事不受影響。
 - 要知道還缺哪幾張，執行 `bun assets/runtime/capacity/audit.ts --list`。
 
 ## 0.3.1 的工作包（已由上面取代，留作紀錄）
