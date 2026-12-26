@@ -251,7 +251,8 @@ describe('smoke：任務指引', () => {
     expect(next.id).toBe('crossroads-inn');
     // 春天的主線也走完，就是第二部結尾；只先走春天的，不會跳過第一部
     p.story[next.story] = { beat: 9, at: null, ending: 'x', turns: [] };
-    for (let i = 0; i < 4; i++) { expect(partsDone(route(3), quests, p, 3)).toHaveLength(1); p.story[actOf(quests, next.id, p)!.questId] = { beat: 9, at: null, ending: 'x', turns: [] }; }
+    const spring = quests.filter((q) => q.thread === 'main' && q.zone === next.id).length;
+    for (let i = 0; i < spring; i++) { expect(partsDone(route(3), quests, p, 3)).toHaveLength(1); p.story[actOf(quests, next.id, p)!.questId] = { beat: 9, at: null, ending: 'x', turns: [] }; }
     expect(partsDone(route(3), quests, p, 3).map((x) => x.id)).toEqual(['one', 'two']);
     // 夏天的路，看過第二部的結尾頁才開
     const tower = zones.find((z) => z.id === 'chime-watch')!;

@@ -1932,6 +1932,19 @@
 - 地圖：旅店大廳的菜單板前，站著。輪廓是腰上一排墨水瓶加背後的紙捲，主色灰綠。不要畫成諾拉（十三歲的學徒）
 - 外觀：`a quick, earnest nineteen-year-old medieval scribe woman, narrow face, round nose tip with an ink smudge, chestnut hair pinned up with an old quill, loose strands, grey-green scribe's short robe with cloth-tied cuffs, cream long skirt, muddy low boots, a roll of parchment on her back, five small ink bottles hanging in a row from her belt, a stub of charcoal in her hand`
 
+### 韋德 `wade`
+
+路塔的巡路員，每個月到岔路口數一次路標。二十八歲，男，1.75 公尺。劇本的對話與地圖暫用 `man`。
+
+- 臉與髮：晒黑的方臉，濃眉，短短的黑髮被帽子壓扁一圈
+- 衣著：土黃色短外套，胸口縫著一條白色直線（路塔的記號），綁腿，鞋底很厚
+- 隨身物：一個比腰還高的木頭量路輪，轉一圈一公尺，喀一聲；掛在腰上的本子和一小罐油
+- 姿態與脾氣：有禮貌、手腳勤快，先修牌子再數牌子；一切照章程，沒有命令的事不敢做，可是看到的都會老實寫下來
+- 關係：阿嬤走大路去看過海，他因此進了路塔；沒有見過羅德
+- 立繪：neutral、smile、gentle、sad
+- 地圖：路口柱子旁邊，扶著大輪子。輪廓是人加一個大圓輪，主色土黃
+- 外觀：`a polite sunburnt young road inspector of twenty-eight, man, square face, thick eyebrows, short black hair flattened by a cap, ochre short coat with a single white vertical stripe on the chest, leg wraps, thick-soled boots, pushing a waist-high wooden measuring wheel, a small notebook and a little oil tin on his belt`
+
 ### 伯蘭 `berland`
 
 趕羊過路的牧羊人，在會上主張把路標取下。五十八歲，男，1.74 公尺。劇本的對話暫用 `man`。
@@ -1944,6 +1957,19 @@
 - 立繪：neutral
 - 地圖：不上地圖（只在會上的對話與插圖出現）
 - 外觀：`a weathered fifty-eight-year-old medieval shepherd man, square sunburnt face, short curly grey hair, short beard along the jaw, narrowed eyes, faded ochre heavy wool cloak with a leather rain cape on the shoulders, leg wraps, wooden-soled shoes, a crook in one hand and a small nervous lamb in his arms`
+
+### 補鍋的哥哥 `pot-mender`
+
+兄弟兩人推著掛滿鍋子的小車，走到哪裡補到哪裡。四十歲，男，1.68 公尺。只在〈第三位客人的斗篷〉的旁白和插圖出現，沒有對話框。
+
+- 臉與髮：圓臉，鼻子上有一點黑煤灰；棕色短髮，額頭綁著一條布
+- 衣著：灰藍色短衣，皮圍裙，袖子捲到手肘
+- 隨身物：小鐵鎚、一串舊湯匙
+- 姿態與脾氣：不催客人付錢，總是請人先看清楚再選
+- 關係：和弟弟一起在路況板上寫過「樹搬開了，我們四個人一起搬的」
+- 立繪：不需要
+- 地圖：不上地圖
+- 外觀：`a round-faced medieval tinker man of forty, soot smudge on his nose, short brown hair with a cloth headband, grey-blue short tunic, leather apron, sleeves rolled to the elbow, a small hammer and a string of old spoons on his belt, standing beside a handcart hung with pots`
 
 ### 芙莉 `flory`
 

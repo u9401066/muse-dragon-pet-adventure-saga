@@ -300,9 +300,11 @@ ch-g3-millstone-wall/n13b.mp3	narrator	He puts the letter in his pocket. There i
 ch-g3-millstone-wall/n13c.mp3	thomas	The letter was in the wall, so nobody answered. I will write a new one. This time, I will watch it go.
 ch-g3-millstone-wall/n13c1.mp3	narrator	At noon, Rose brings hot bread. The boy gives half of his to the little dragon. Thomas is thinking about his letter. He bites his black stick, not his bread!
 ch-g3-millstone-wall/n13d.mp3	narrator	That night, his light is on for a long time. He takes a clean page. He writes: Dear Lord Glenn.
+ch-g3-missing-sign/n01b.mp3	narrator	Two people sit at the table. They are lost, too. They look at you and make room.
+ch-g3-missing-sign/n01c.mp3	narrator	Pella tries the soup from Martha. "It has more salt than my soup!" she says. But she puts it in her best pot.
 ch-g3-missing-sign/n01.mp3	narrator	This is Harold. He is the innkeeper. His keys ring when he walks. Pella is the cook. She has a very big voice.
 ch-g3-missing-sign/n02.mp3	harold	Sit down and eat. Lost people are always hungry.
-ch-g3-missing-sign/n03.mp3	sylvie	We followed the sign. But we came back here.
+ch-g3-missing-sign/n03.mp3	sylvie	We followed the sign to the harbor. But we got on a white road.
 ch-g3-missing-sign/n04.mp3	harold	They all say that. Before, it was two or three a year. Now it is every day.
 ch-g3-missing-sign/n05.mp3	dragon	Is the road broken?
 ch-g3-missing-sign/n06.mp3	harold	No. I put the signs back myself. Look at my book. I write in it every day.
@@ -326,12 +328,14 @@ ch-g3-missing-sign/c05.mp3	old-courier	Sun on your left eye. And then? I do not 
 ch-g3-missing-sign/c06.mp3	dragon	This morning! The sun was on our left eyes!
 ch-g3-missing-sign/c07.mp3	harold	I started in the north. I put them in one by one. One hole was left at the end.
 ch-g3-missing-sign/c08.mp3	narrator	You draw it again. Move this sign to the south. Move that one to the west. Now the southeast is empty.
-ch-g3-missing-sign/c09.mp3	harold	Maybe that hole is a mistake. There were always five signs.
-ch-g3-missing-sign/c09b.mp3	girl	But he left a box here, too. It is under the shelf!
+ch-g3-missing-sign/c09.mp3	harold	I made a mistake. I am sorry. But maybe that hole is a mistake, too.
+ch-g3-missing-sign/c09a.mp3	harold	There were always five signs. The Road Tower has a big list. It says five roads, too. If it is not on the list, it is not a road.
+ch-g3-missing-sign/c09b.mp3	girl	Only five signs? Then why are there so many nails? He left a box under the shelf. I will get it!
 ch-g3-missing-sign/c10.mp3	narrator	Jamie finds a box of nails. Four nails for each sign. You count them. There are twenty-four.
 ch-g3-missing-sign/c12a.mp3	dragon	Six signs! And six holes!
 ch-g3-missing-sign/c12b.mp3	girl	Four, eight, twelve, sixteen, twenty, twenty-four. That makes six signs! And six holes!
 ch-g3-missing-sign/c13.mp3	old-courier	So there is a sixth road. I lost my horse there, by the stone.
+ch-g3-missing-sign/c13b.mp3	girl	You told us many times. We did not believe you. I am sorry.
 ch-g3-missing-sign/c14.mp3	sylvie	That road makes us forget. But you do not forget. Please help us remember.
 ch-g3-missing-sign/m01.mp3	sylvie	What are we looking for?
 ch-g3-missing-sign/m03a.mp3	sylvie	Yes, a big stone by the road. Thank you.
@@ -1117,7 +1121,7 @@ m3-eighteen-letters/d20.mp3	narrator	The box gives its key to the old courier. "
 m3-eighteen-letters/d21.mp3	narrator	He counts them two times. Eighteen and one. He puts them in his bag. This morning, the bag was empty. "Now we take the letters," he tells you.
 m3-eighteen-letters/e01.mp3	narrator	Harold cleans his hands. He cannot see the words. He touches the dry flower on the letter. "I see this every day. But where?"
 m3-eighteen-letters/e02.mp3	harold	It is my letter. We can open it. Please read it to me. Read it slowly.
-m3-eighteen-letters/e03.mp3	narrator	You finish the letter. Nobody talks. Someone's spoon falls on the floor. He does not pick it up.
+m3-eighteen-letters/e03.mp3	narrator	You finish the letter. Nobody talks. Harold holds the dry flower. Something soft and white flies up. He looks up at the bedrooms.
 m3-eighteen-letters/e04.mp3	harold	Our pillows! They are full of these soft white flowers. I never asked who made them.
 m3-eighteen-letters/e05.mp3	innkeeper	I wash them every year. I never asked, either. Twenty years! Not one time.
 m3-eighteen-letters/e06a.mp3	shipwright	That wood does not like rain. It is true. I asked her to write that. She lives next door to me.
@@ -1149,15 +1153,17 @@ m3-eighteen-letters/f10.mp3	old-courier	We must do both. But it will be dark soo
 m3-eighteen-letters/y01.mp3	narrator	You write fourteen cards very carefully. "Your old letter is not lost. Nobody opened it. Do you want it back? Please tell us."
 m3-eighteen-letters/y01b.mp3	dragon	There are no writers' names. Who do we give the cards to?
 m3-eighteen-letters/y02.mp3	old-courier	The seal tells us the town. Go there. Show them the seal. Ask for help.
-m3-eighteen-letters/y02b.mp3	old-courier	Fourteen cards, six towns. Millstone is first. That child asked me again and again.
+m3-eighteen-letters/y02b.mp3	old-courier	Fourteen cards, six towns. Millstone is first. That child wrote five letters. He waited the longest.
 m3-eighteen-letters/y03.mp3	narrator	Dorn puts the Millstone cards in his coat. Other guests take the other cards. The cart goes away. The old courier listens until he cannot hear it.
 m3-eighteen-letters/z01.mp3	narrator	You go back to the horse house. You put up a big note. "Your eighteen letters are at the inn. Please come in. The soup is hot."
 m3-eighteen-letters/z02.mp3	sylvie	Will you come home with us?
 m3-eighteen-letters/z03.mp3	narrator	"More letters will come," says the box. It finds a sunny corner. You walk away. You can still hear it. "The soup is hot..."
-m3-eighteen-letters/g01.mp3	narrator	It is evening. Harold looks up at the small sign. "This road is not open yet. Come in and ask." The wind turns it around.
-m3-eighteen-letters/g02.mp3	harold	We did not know that road then. So we wrote this. Now I know something. Someone there wrote to me.
-m3-eighteen-letters/g03.mp3	girl	So what do we write on the sign now?
-m3-eighteen-letters/g04.mp3	narrator	Harold does not answer yet. The pillow maker lived there. The child's friend lived there, too. But what is that place called? Nobody can say.
+m3-eighteen-letters/g01.mp3	narrator	In the evening, Harold stands under the signs. He looks at the sixth road. He cleans the words on the post.
+m3-eighteen-letters/g02.mp3	harold	Last month, I knew nothing about that road. Now I know. People live there. They made our pillows.
+m3-eighteen-letters/g03.mp3	girl	So what can we write now? "Walk three days. Someone will ask, are you hungry?"
+m3-eighteen-letters/g04.mp3	narrator	Harold laughs. Then he stops. There is a grandma, and there are children. But the place has no name. What can he write?
+m3-eighteen-letters/g04c.mp3	narrator	You go back in. The old guest looks at his hands. The letter talks about a neighbor. He is a carpenter. His letters on paper look like worms.
+m3-eighteen-letters/g04d.mp3	dragon	I saw his words in the guest book. They look like worms!
 m3-eleventh-ring/a03.mp3	mender	It is a south wind.
 m3-eleventh-ring/a04.mp3	man	It will get stronger tonight.
 m3-eleventh-ring/a05.mp3	mender	Yes.
@@ -1276,6 +1282,61 @@ m3-empty-bowl/d12c.mp3	narrator	Boton shakes your hand. He uses his right hand. 
 m3-empty-bowl/d12d.mp3	thomas	You read my letter to me that day. Without you, I would still paint that wall. Please read for other people, too.
 m3-empty-bowl/d13.mp3	narrator	Everyone walks with you to the bridge. Bram stops at the sign. He does not say goodbye. "I will send you the numbers," he says.
 m3-empty-bowl/d14.mp3	narrator	You cross the bridge and look back. Rose puts a bowl of soup by the stool. "Did you eat?" she asks the stool.
+m3-five-roads/a01.mp3	narrator	You are at the inn for a week now. It is morning. Harold is cleaning a big map on the wall. It is very clean now, but he does not stop.
+m3-five-roads/a02.mp3	dragon	You cleaned it four times! Will the map go away?
+m3-five-roads/a03.mp3	harold	A man from the Road Tower comes today. He counts the signs every month. There are always five.
+m3-five-roads/a05.mp3	narrator	But now there are six signs. The sixth sign has no words. Harold thinks about it, and he cleans the map again.
+m3-five-roads/a06.mp3	narrator	But now there is one more sign by the window. It has no words. Harold thinks about it, and he cleans the map again.
+m3-five-roads/a07.mp3	sylvie	You can tell him. We found the sixth sign.
+m3-five-roads/a08.mp3	harold	I will. But we all need the roads from the Road Tower. My father could not open this inn in winter.
+m3-five-roads/a09.mp3	narrator	Click, click, click. There is a noise outside. Harold jumps down. The cloth falls on the dragon.
+m3-five-roads/b01.mp3	narrator	A young man is at the post. He is pushing a big wheel. It goes click, click. He stops and writes a number in his book.
+m3-five-roads/b02.mp3	man	Good morning! I am Wade from the Road Tower. I walked nine thousand meters. The road is not longer today.
+m3-five-roads/b03.mp3	narrator	Wade works first. He puts in a new nail. He puts oil on every sign. Now the paint will stay.
+m3-five-roads/b04.mp3	harold	I put two signs in the wrong place. Four groups of people got lost. Will you write that down?
+m3-five-roads/b05.mp3	man	Yes. And I will write that you fixed it. Our rules say so. A good book tells both.
+m3-five-roads/b06.mp3	narrator	Then he counts with his list. "North, yes. Northeast, yes. East, south, west. Five signs. Good!"
+m3-five-roads/b07.mp3	dragon	You missed one! There are six!
+m3-five-roads/b08.mp3	man	I see it. But it is not on my list. I will write, "Five signs. And one more. It is not on the list."
+m3-five-roads/b10a.mp3	narrator	Wade looks at the old marks. He writes about them. "There were cars here," he says. "But there is no road on my list. How strange."
+m3-five-roads/b10b.mp3	narrator	Wade looks at every sign. He writes, "Six signs. The same little waves." Then he says, "One person made them all. How strange."
+m3-five-roads/b11.mp3	harold	You wrote it down. What happens next?
+m3-five-roads/b12.mp3	man	It goes to the Road Tower. Then the Book Tower checks it. I do not know when. But they will follow the rules.
+m3-five-roads/b13.mp3	man	My grandma lived in the hills. She wanted to see the sea. She walked nine days on the new road. So I work for the roads.
+m3-five-roads/b14.mp3	dragon	Nine days? How many days was it before?
+m3-five-roads/b15.mp3	narrator	Wade does not know. He is too young. Jamie points to the stable. The old courier walked on the old road.
+m3-five-roads/c01.mp3	narrator	The old courier is with his horse. You ask about the old days. He takes a very small book from the wall.
+m3-five-roads/c02.mp3	old-courier	I was twenty-seven. I took my first letters from the hills to the sea. Read this. You will see the old road.
+m3-five-roads/c03.mp3	girl	Five people went. Three came. Where were the other two?
+m3-five-roads/c04.mp3	old-courier	In spring, someone found a hat in the snow. It was the same every winter. Then a man wanted to make roads. I went to help him.
+m3-five-roads/c05.mp3	dragon	Did he make the road alone?
+m3-five-roads/c06.mp3	old-courier	No. Three hundred people helped. But he always took the biggest stone. Ask Dorn. That man carried his father, too.
+m3-five-roads/c07.mp3	girl	Was his father a stone?
+m3-five-roads/c08.mp3	narrator	The old courier laughs. "Go and ask him!" he says.
+m3-five-roads/d01.mp3	narrator	Dorn is washing his wheels. He hears the name Rhodes. He stands up. Wade wants to hear the story, too.
+m3-five-roads/d02.mp3	sailor	It was my father's wedding day. He went to meet his bride with ten people. There was a short way. He took it.
+m3-five-roads/d03.mp3	sailor	Then it snowed. Eleven people could not get out. On day four, a man called to them. It was Rhodes.
+m3-five-roads/d05a.mp3	narrator	"That is my father!" Dorn laughs. "Rhodes said, 'You can shout. You are the last.' He took the quiet boy first."
+m3-five-roads/d05b.mp3	narrator	"Grandma was number two," says Dorn. "She said, 'I am fine. Take him first.' She pointed to the quiet boy."
+m3-five-roads/d05c.mp3	narrator	"Yes," says Dorn. "The quiet boy. People who shout are still strong. A quiet person needs help first."
+m3-five-roads/d06.mp3	narrator	Wade writes that in his book. You walk around with the bag on your back. It is heavy!
+m3-five-roads/d07.mp3	dragon	I want to be like Rhodes! I will carry all the heavy things!
+m3-five-roads/d08.mp3	narrator	The dragon pulls the bag. The bag does not move. You take it. Then you ask, "Where is he now?"
+m3-five-roads/d09.mp3	man	He is the head of the Road Tower now. He lives there alone. I never met him. We follow his rules.
+m3-five-roads/d10.mp3	narrator	Pella calls you for soup. You think of the big map. Rhodes made it. There are small words in one corner.
+m3-five-roads/e01.mp3	narrator	Harold puts the map on the table. Other people see two grey lines in the corner. You can read them.
+m3-five-roads/e02.mp3	innkeeper	"The soup has too much salt. You can sleep here." He came to our inn! Who made that soup?
+m3-five-roads/e03.mp3	harold	My mother made it. But look, Wade. Is this map too old?
+m3-five-roads/e04.mp3	narrator	Wade's face is red. He opens a thick book of rules. He finds a page and reads it in a low voice.
+m3-five-roads/e05.mp3	man	The rules say, "Check the roads every twenty years." The last time was 403. So the next time was 423. That was four years ago!
+m3-five-roads/e06.mp3	girl	Why did nobody come?
+m3-five-roads/e07.mp3	man	Nobody told us to. We cannot do it without an order. I have an order to count the signs.
+m3-five-roads/e08.mp3	dragon	And who are the people by the river? Is there a river on the map?
+m3-five-roads/e09.mp3	narrator	Everyone looks for a river. There is no river on the map. But in the southeast, there is a thin grey line. It goes to the end of the paper.
+m3-five-roads/e10.mp3	narrator	Nobody speaks. The old guest by the window moves his chair a little. Then Pella says, "The soup is ready. Move the map!"
+m3-five-roads/e11.mp3	man	I will write this, too. "The map says ten years." I cannot give an order. But I can write.
+m3-five-roads/e12.mp3	narrator	In the evening, Wade goes away. Click, click, click. Harold puts the map back. He looks at the thin line for a long time.
+m3-five-roads/e13.mp3	narrator	That night, you are in the yard. You have the bag on your back. You walk to the stable and back. You do it eleven times.
 m3-four-small-things/a03.mp3	mender	Is this where the bell points? Do you want to draw it on the big map?
 m3-four-small-things/a04.mp3	dragon	No drawing! Hagen has only one map!
 m3-four-small-things/a08.mp3	mender	Hold the knot and pull. Then tell me where the line goes.
@@ -1743,6 +1804,65 @@ m3-line-46/g08.mp3	dragon	And what else?
 m3-line-46/g09.mp3	shipwright	Turnips. And then, more turnips.
 m3-line-46/g10.mp3	narrator	Thomas laughs. Then he stops. "But I could smell bread every morning. Why?" Garo looks down and cleans his shoes.
 m3-line-46/g10a.mp3	shipwright	Do not look at me! No carts. All right. But Lord Glenn is a good man. Come and see me one day. I will show you something.
+m3-linnie-letter/a01.mp3	narrator	It is the eighth of May. It rains and rains. Six days! The guests cannot leave. They sit in the hall and dry their socks.
+m3-linnie-letter/a02.mp3	narrator	Then there is a sound. Ding! And again. Ding! It comes near. Everyone looks at the door.
+m3-linnie-letter/a03.mp3	dragon	Is it a man with bells? Or a sheep with a bell and no umbrella?
+m3-linnie-letter/a04.mp3	narrator	Last year, someone ran after you. You did not know! One day earlier, and you would be in the Book Tower now.
+m3-linnie-letter/a05.mp3	apprentice	I ran after you, but I lost you. Lord Cyrus was not angry. He said, "Next time, leave early."
+m3-linnie-letter/a06.mp3	narrator	When she says "Lord Cyrus," she bows. And the five bottles go, ding!
+m3-linnie-letter/a07.mp3	dragon	Can I try? Lord Cyrus! Lord Cyrus! Lord Cyrus!
+m3-linnie-letter/a08.mp3	narrator	Ding, ding, ding. Linnie bows three times. Her face is red. "Please stop!" she says. "I have a letter for Mr. Harold."
+m3-linnie-letter/c01.mp3	narrator	Harold takes the letter with two hands. The hall is quiet. The letter is from Cyrus, the head of the Book Tower.
+m3-linnie-letter/c02.mp3	harold	It is really his hand! When I was a boy, I learned to write from his book. And he writes to me!
+m3-linnie-letter/c03.mp3	dragon	But the Book Tower is far away. How does he know about our sign?
+m3-linnie-letter/c04a.mp3	apprentice	A man from the Road Tower wrote it. "Five signs. One more, not on the list. Old wheel marks go southeast." Lord Cyrus read it.
+m3-linnie-letter/c04b.mp3	apprentice	A man from the Road Tower wrote it. "Five signs. One more, not on the list. It has three little waves." Lord Cyrus read it.
+m3-linnie-letter/c05.mp3	narrator	Wade wrote that, and you told him. You hoped someone would come and see the road. But nobody came. Only a letter came.
+m3-linnie-letter/c06.mp3	harold	The man with this pen never walked on a road! No sign, but the road is still there! People will still go in!
+m3-linnie-letter/c07.mp3	apprentice	No! Lord Cyrus walked on many, many roads! I cannot tell it well now. Can I tell you tomorrow?
+m3-linnie-letter/c08.mp3	narrator	That night, Harold does not come for soup. Linnie sits next to you. She has a picture of a tower. She points to the top window.
+m3-linnie-letter/c09.mp3	apprentice	This is the best room in the tower. It has a big window. The bed is soft. It is for a child with very good eyes.
+m3-linnie-letter/c10.mp3	apprentice	You can see the words. We cannot. Lord Cyrus wants to meet you. After the rain, will you come with me?
+m3-linnie-letter/c11.mp3	narrator	Your heart goes fast. A room, just for you! And so many books! Maybe someone there knows why words go away.
+m3-linnie-letter/c13a.mp3	apprentice	The room was empty when I came. Now they are big, and they write for people. Their names? I did not ask. Why did I not ask?
+m3-linnie-letter/c13b.mp3	apprentice	The rule says, no pets with fire. But he is your friend, not your pet. I will ask about it.
+m3-linnie-letter/c13c.mp3	apprentice	Of course! The room will wait. When I choose something, I write it down three times first.
+m3-linnie-letter/c14.mp3	narrator	Then the dragon calls your name. It is so loud! Everyone stops and looks at him.
+m3-linnie-letter/c15.mp3	dragon	Nothing. I just wanted to say it. Your soup is getting cold.
+m3-linnie-letter/c16.mp3	narrator	But your bowl is empty. The dragon puts his tail around your foot. All night, he does not let go.
+m3-linnie-letter/d01.mp3	narrator	In the morning, it still rains. Harold is still angry. Linnie takes off her five bottles. Now she can bow, and there is no ding.
+m3-linnie-letter/d02.mp3	apprentice	Mr. Harold, please listen. It is a story about Lord Cyrus. He was young then. After that, you can still be angry.
+m3-linnie-letter/d03.mp3	harold	OK. But I tell you now. When I am angry, I am angry until Friday.
+m3-linnie-letter/d04.mp3	dragon	I knew it! The cook hears everything! Pella hears everything, too!
+m3-linnie-letter/d05.mp3	innkeeper	Of course. You say my soup is salty. I hear you from the kitchen.
+m3-linnie-letter/d06.mp3	narrator	The old woman was Hattie. She put a paper in a dry place. But where? Cyrus lay on the kitchen floor. He found it under the rice jar!
+m3-linnie-letter/d07.mp3	harold	I was wrong yesterday. He walked more roads than me. So maybe he is right about the sign?
+m3-linnie-letter/d08.mp3	innkeeper	Wait. Where is the little dragon? You said "rice jar," and he was gone!
+m3-linnie-letter/g01.mp3	narrator	Bang! You run to the kitchen. You see the rice jar, and a dragon tail. The tail moves left and right.
+m3-linnie-letter/g02.mp3	dragon	I found it! There is something under the rice jar! But this one is soft. And it smells good.
+m3-linnie-letter/g03.mp3	narrator	He has a bag. There are six apple pies in it. Yesterday, Pella said, "No more pies." Now everyone looks at Pella.
+m3-linnie-letter/g04.mp3	innkeeper	I wanted to keep them for a bad day! OK, OK. Bring the plates. Cut each pie into four!
+m3-linnie-letter/g05.mp3	narrator	Six pies, four parts each. That is twenty-four. Twenty-three guests and Jamie each get one. Harold says he is not hungry.
+m3-linnie-letter/g06.mp3	shipwright	Miss Linnie, who wrote the paper under the rice jar?
+m3-linnie-letter/g07.mp3	apprentice	Hattie, the cook. She wrote it, and she kept it at home.
+m3-linnie-letter/g08.mp3	shipwright	And today? If someone writes a paper at home, is it good, too?
+m3-linnie-letter/g09.mp3	apprentice	Now there is a rule. All the books go to the Book Tower. We check them. Then they are good.
+m3-linnie-letter/g10.mp3	shipwright	If all of them go to the tower, there is nothing under the rice jar next time.
+m3-linnie-letter/g11.mp3	narrator	Linnie stops eating. She writes his words in her book. "I do not know the answer," she says. "I have to think."
+m3-linnie-letter/h01.mp3	narrator	In the evening, the rain is light. You think, "Maybe Lord Cyrus is right." You carry the ladder to the signs.
+m3-linnie-letter/h02.mp3	sylvie	I will hold the ladder. Two steps, no more. Are you sure about this? I am not sure.
+m3-linnie-letter/h03.mp3	narrator	Linnie runs after you. She has the list of roads. You put one foot on the ladder. Now you can touch the nails.
+m3-linnie-letter/h05a.mp3	narrator	The nails are cold. You stop. What if everyone forgets its place? First, you must write down its number.
+m3-linnie-letter/h05b.mp3	sylvie	Good idea! Write it down first. Linnie, are there numbers on your list?
+m3-linnie-letter/h06.mp3	apprentice	Yes! Number one is the road to the Everlight. Look down the list.
+m3-linnie-letter/h08a.mp3	dragon	One, two, three, four, six. Look! Where is number five?
+m3-linnie-letter/h08b.mp3	sylvie	Read the numbers slowly. One, two, three, four, six. Listen. There is no number five.
+m3-linnie-letter/h09.mp3	apprentice	An old road keeps its number. We write "closed" next to it. But here, there is nothing. I copied this list three times. I saw it three times.
+m3-linnie-letter/h10.mp3	dragon	The song has a hole, too! And the boat signs! Why is there always one missing?
+m3-linnie-letter/h11.mp3	narrator	You step down. Lord Cyrus says, "Check first." The tower checked this list three times. But number five is gone. Who can check the list?
+m3-linnie-letter/h12.mp3	apprentice	Leave the sign. I will tell everyone about it, by myself. But please give me some days. I must think.
+m3-linnie-letter/h13.mp3	narrator	You say yes. She says "Lord Cyrus" again, but this time she does not bow. You put the ladder next to the door.
+m3-linnie-letter/h14.mp3	narrator	At night, the rain is strong again. Harold looks out at the six signs. Pella calls him three times. He does not hear her.
 m3-new-year-table/a01.mp3	narrator	Today is the last day of the year. Tonight we all eat at one table. Tilly waits for you.
 m3-new-year-table/a02.mp3	girl	Come on! I want to ask every home. What do you eat tonight?
 m3-new-year-table/a04a.mp3	narrator	There is a little white at every door. Suna has a new sign. My brooms do not clean!
@@ -2027,6 +2147,45 @@ m3-said-river-mouth/g02.mp3	narrator	A man reads your note. He comes in. I will 
 m3-said-river-mouth/h01.mp3	dragon	Achoo! I am cold. Oh? Where is my cape?
 m3-said-river-mouth/h02.mp3	narrator	The dragon lost its cape! It did not know! Tilly laughs. Martha laughs, too.
 m3-said-river-mouth/h03.mp3	narrator	Martha gives the dragon two pairs of socks. Tomorrow, she will ask the tag maker.
+m3-second-letter/a01.mp3	narrator	It is the twenty-third of May. It is sunny. The board on the wall has nineteen lines now. Every morning, the guests read it. Then they go.
+m3-second-letter/a02.mp3	narrator	Click, click, click! It is Wade from the Road Tower. But he does not count the signs today. He comes in with a letter.
+m3-second-letter/a03.mp3	dragon	Wade! How many meters is the road today?
+m3-second-letter/a04.mp3	man	Nine thousand four hundred and two. The road is not longer. Mr. Harold, this letter is for you. I am sorry.
+m3-second-letter/a05.mp3	innkeeper	The guest list? You cannot make soup from a list! Who needs it?
+m3-second-letter/a06.mp3	narrator	Harold does not laugh. He reads the letter again. His finger stops on one line. It is the line about the wagons.
+m3-second-letter/a07.mp3	sylvie	Wade, who wrote this letter? There is no name on it.
+m3-second-letter/a08.mp3	man	All our letters are like this. The rule says "send a letter," so a letter goes out. Did Lord Rhodes read it? I do not know.
+m3-second-letter/a09.mp3	narrator	Wade has one more thing. It is a very small paper. "Miss Linnie sent this. It is for the person with bottle five." That is you! You open it.
+m3-second-letter/a10.mp3	apprentice	I asked him. He was not angry. "Good question," he said. The next day, they gave me a new job. I clean the shelves now. I clean, and I look for number five.
+m3-second-letter/a11.mp3	dragon	She is still looking! She did not stop at one question!
+m3-second-letter/c01.mp3	narrator	That night, the lamp on the desk is still on. Harold counts with beans. The wagons come one time a week. There are five drivers. Each one has two bowls of soup.
+m3-second-letter/c03a.mp3	harold	Forty bowls. Yes, I have the same number. Without them, how can I buy flour next month?
+m3-second-letter/c03b.mp3	sylvie	Five drivers, two bowls each. That is ten bowls. They come four times a month. So it is forty bowls.
+m3-second-letter/c04.mp3	harold	People can be angry with me. That is OK. But what if I must close the inn? Pella, Jamie, the old courier, and the horse all live here.
+m3-second-letter/c05.mp3	dragon	Then I will eat less soup. Only two big bowls a day.
+m3-second-letter/c06.mp3	narrator	Harold sends you to bed. You cannot sleep. Late at night, you hear the front door. Then you hear a ladder.
+m3-second-letter/e01.mp3	narrator	Harold goes back into the hall. He holds up his lamp. "Please read the board to me," he says.
+m3-second-letter/e02.mp3	narrator	You stop reading. Harold puts his finger on one line. It is the twentieth of May. Then Pella comes in. "You are up early!" she says.
+m3-second-letter/e03.mp3	harold	The list tells people about beds. This board takes people home. The sign stays! I will write back. I will write it myself.
+m3-second-letter/e04.mp3	narrator	On the first paper, he writes "I am sorry" three times. On the second paper, he writes about the rain. "They will think you sell umbrellas," says Pella.
+m3-second-letter/e06a.mp3	sylvie	Yes. They want to know that first. Say it, and then say why.
+m3-second-letter/e06b.mp3	sylvie	You can write that later. They want to know about the sign. Say that first, and then say why.
+m3-second-letter/e07.mp3	man	May I say something? Lord Rhodes wrote page one of our rules. "When one person is lost, someone must go and look." I read it every morning.
+m3-second-letter/e08.mp3	narrator	Harold writes faster and faster. He cuts the paper into lines, and puts them on the desk. Then the dragon sneezes! All the lines fly away!
+m3-second-letter/e09.mp3	narrator	Harold writes the letter again. He writes his name, very big. Then he writes one small line. "The soup is hot. Please come in."
+m3-second-letter/e10.mp3	man	I cannot take your letter. A courier must take it. That is the rule. But I will write in my report, "I saw him write it. It is all true."
+m3-second-letter/e11.mp3	girl	We have a courier! It is me! Let me take it!
+m3-second-letter/f01.mp3	narrator	You run to the stable. The red horse is ready. The next post house is half a day away. From there, a wagon goes to the Road Tower.
+m3-second-letter/f02.mp3	old-courier	This is an important letter. Keep it dry. Do not lose it. Jamie, tell me the rules.
+m3-second-letter/f03.mp3	girl	Rain? First the bag, then my hat! Do not open the letter. Give it to a person. Do not leave it at the door!
+m3-second-letter/f05a.mp3	narrator	The old courier says yes. Jamie puts the letter in her bag. She looks at it again. This is her first big letter.
+m3-second-letter/f05b.mp3	narrator	The old courier gives his bag to Jamie. It is too long for her. "You can use it today," he says. This is her first big letter.
+m3-second-letter/f06.mp3	old-courier	Go slowly. The horse knows the road. You know the name on the letter. That is all you need.
+m3-second-letter/f07.mp3	narrator	The horse runs out. Harold runs to the door. "Sūn-kiânn!" he shouts. It means "Have a good trip." Who taught him that? He does not know.
+m3-second-letter/g02.mp3	narrator	Before dark, Harold goes up the ladder again. The dragon opens his hand. The nail is still there! It is warm. Harold puts it back in the sign.
+m3-second-letter/g03.mp3	narrator	Then Harold puts a big lamp under the sign. The light goes out to the southeast. It is about ten steps long.
+m3-second-letter/g04.mp3	dragon	Can that guest see it? Maybe he is far away.
+m3-second-letter/g05.mp3	harold	I do not know. But maybe he will come near. Then he can see it.
 m3-ship-that-waits/a01.mp3	narrator	Tilly comes back. She has a sheep! It has a blue ribbon.
 m3-ship-that-waits/a02.mp3	girl	They want a sheep! I can hear it. Sheep!
 m3-ship-that-waits/a03.mp3	dragon	A sheep! Is it lunch?
@@ -2146,8 +2305,8 @@ m3-ship-that-waits/y04.mp3	narrator	Finn reads the word. He keeps the note. He l
 m3-ship-that-waits/e04.mp3	innkeeper	Every ship is from somewhere. Why is that line empty on my tag?
 m3-ship-that-waits/e05.mp3	narrator	Hank takes the soup to the ship. Tilly changes her notes. Sheep? No. Ship!
 m3-ship-that-waits/e06.mp3	dragon	The light does not talk. The tag does not talk.
-m3-sign-gone/a02.mp3	narrator	The sixth sign is up. The next day, it rains. It rains for eight days! There is water on two roads. The other roads are all mud.
-m3-sign-gone/a03.mp3	narrator	The sixth sign stood by the window. The old man put it back on the post. The next day, it rains. It rains for eight days! Nobody can go out.
+m3-sign-gone/a02.mp3	narrator	It is the tenth of May. Eight days of rain! There is water on two roads. The other roads are all mud. The letter from Lord Cyrus is still on the desk.
+m3-sign-gone/a03.mp3	narrator	Benno's sign stood there for twelve days. In May, it started to rain. Now it is day eight! Nobody can go out. The letter from Lord Cyrus is still on the desk.
 m3-sign-gone/a04.mp3	narrator	The inn is very full. Twelve rooms, and two people in every room. Wet socks hang over the fire. The dragon's nose is not happy.
 m3-sign-gone/a05.mp3	innkeeper	A thief! But who would take a piece of wood? There is not one word on it!
 m3-sign-gone/a06.mp3	narrator	Harold runs in with a towel around his waist. You do not hear his feet. "Nobody leaves!" he says. "We must catch him!"
@@ -2156,6 +2315,11 @@ m3-sign-gone/a08.mp3	narrator	Nobody puts up a hand. The front door is locked fr
 m3-sign-gone/a10b.mp3	sylvie	He went far away? Then who locked the door from inside? He went out. Then he came back in.
 m3-sign-gone/a10a.mp3	sylvie	Yes. You cannot lock this door from outside. He went out. Then he came back in.
 m3-sign-gone/a11.mp3	narrator	Now the big room is very quiet. People move away from each other. They look left. They look right. Nobody wants to talk first.
+m3-sign-gone/a11b.mp3	narrator	First, they all look at Linnie. The letter says, "Take the sign down." She brought it! Linnie shows everyone her five bottles.
+m3-sign-gone/a11c.mp3	apprentice	It was not me! I go ding, ding, ding when I walk. At night, everyone can hear me!
+m3-sign-gone/a11d.mp3	narrator	"And the ladder?" someone says. The ladder is wet. Someone used it last night. Two days ago, you carried it to the signs. Now they all look at you.
+m3-sign-gone/a11e.mp3	narrator	Your face is hot. Two days ago, you wanted to take the sign down. But last night, you did not go out! You cannot find the words.
+m3-sign-gone/a11f.mp3	sylvie	He was next to me last night. We were awake. He did not go out. And Linnie did not go out. Please do not guess.
 m3-sign-gone/a12.mp3	innkeeper	I sleep next to the kitchen. Jamie and the old courier sleep in the stable. The door was locked. They could not come in.
 m3-sign-gone/a13.mp3	sylvie	The board upstairs made a noise last night. So it is someone from upstairs. But wait. Let us go and look at the post first.
 m3-sign-gone/b01.mp3	narrator	There is a lot of water on the road. "Wait here," says Sylvie. She takes a long stick. She finds a safe way. Then she comes back for you.
@@ -2173,11 +2337,14 @@ m3-sign-gone/b11.mp3	dragon	It is a hat for a pot. The pot must be cold.
 m3-sign-gone/b12.mp3	sylvie	Let us take it back. Let us ask whose it is. Who is staying at the inn? We must find out.
 m3-sign-gone/c01.mp3	narrator	The people stay in small groups. They all look at each other. Nobody plays games now. The cat jumps up high. It wants to see everything.
 m3-sign-gone/c01b.mp3	narrator	"You looked at that sign yesterday!" "I looked at the rain!" "Why are your shoes wet?" "Everyone's shoes are wet!" They get louder and louder.
-m3-sign-gone/c01c.mp3	sylvie	The rain will stop one day. But will they still be friends? Let us be quick.
+m3-sign-gone/c01c.mp3	sylvie	They are all guessing. Soon they will be angry with each other. We must find out fast.
 m3-sign-gone/c02.mp3	harold	Here is my book. I am smart this time. I asked about their front doors, too! Which way do they open?
 m3-sign-gone/c03.mp3	dragon	Why did you ask about doors?
 m3-sign-gone/c04.mp3	harold	People can forget where they are going. But they open their own door every day. Nobody forgets that.
 m3-sign-gone/c05.mp3	sylvie	It rained very hard last night. Someone went out. So that person has a wet cape.
+m3-sign-gone/c04b.mp3	narrator	You stop at the words "One person." What happened next? You look at Harold. He closes the book. He does not look at you.
+m3-sign-gone/d11b.mp3	narrator	You stand up. You point at Matty. "He does not tell the truth! He took the sign!" you say. Matty's face is very red.
+m3-sign-gone/d11c.mp3	sylvie	Wait. Is it true, or not? That is one question. Did he take the sign? That is another question. Listen to him first.
 m3-sign-gone/c06.mp3	narrator	The capes hang by the desk. You touch them one by one. Dry, dry, dry. Then number twelve. Water falls on your hand.
 m3-sign-gone/c07.mp3	dragon	Number twelve! It is Luca!
 m3-sign-gone/c08.mp3	narrator	Everyone looks at Luca. She is small, but her arms are strong. She looks at the cape. She looks at Harold. She does not say a word.
@@ -2200,8 +2367,10 @@ m3-sign-gone/d08.mp3	narrator	Twenty-four people sit at one long table. They sit
 m3-sign-gone/d09.mp3	sylvie	The soup is hot. Eat slowly. What did you do last night? What did you hear? Please tell us.
 m3-sign-gone/d10.mp3	harold	And tell us about your front door, too!
 m3-sign-gone/d11.mp3	dragon	His door keeps the sea wind out? But there is no sea in Millstone!
-m3-sign-gone/d12.mp3	man	They are fish! I was afraid to tell you. I wanted them in my room. These fish cost more than me!
+m3-sign-gone/d12.mp3	man	They are fish! I was afraid to tell you. I wanted them in my room. These fish cost more than me! But I did not take the sign.
 m3-sign-gone/d13.mp3	innkeeper	So that is why! All my bread smells like the sea!
+m3-sign-gone/d13b.mp3	narrator	This morning, people looked at you like that. And you did the same to Matty. You tell him, "I am sorry. I will wash your barrel."
+m3-sign-gone/d13c.mp3	man	It is OK. This morning, I thought it was you! There are four barrels. The cats will help you.
 m3-sign-gone/d14.mp3	narrator	Everyone laughs. Luca laughs, too. Then water falls on her nose. Everyone looks up. It is wet up there.
 m3-sign-gone/d15.mp3	sylvie	Room twelve is right over us.
 m3-sign-gone/d16.mp3	woman	There is a hole in the roof. The rain falls on my bed. I put my cape there. Three nights now.
@@ -2236,16 +2405,18 @@ m3-sign-gone/g02.mp3	narrator	Harold puts down the plate. The towel falls. Ring,
 m3-sign-gone/h01.mp3	innkeeper	You? You shouted, "Catch him!" You were the loudest of all!
 m3-sign-gone/h02.mp3	harold	I was afraid. So I shouted. The sign is under my bed. Please come with me.
 m3-sign-gone/h03.mp3	ruben	I did not ask anyone. I just went in. Maybe I would take that sign down, too.
-m3-sign-gone/h04.mp3	shipwright	But now the sign is gone. So there is nothing there at all.
-m3-sign-gone/h05.mp3	narrator	Everyone hears the old man. Harold holds the sign. Put it back? Then people can get lost. But the empty hole looks at him, too.
+m3-sign-gone/h03b.mp3	narrator	Linnie opens the letter from Lord Cyrus. She reads it two times. "Someone went in and did not come back," she says. "The letter does not say that."
+m3-sign-gone/h03c.mp3	harold	I did not do it for the letter. Three people went in. Only two came back. I am afraid for number four.
+m3-sign-gone/h04.mp3	shipwright	But now the sign is gone. Nobody will know there is a road.
+m3-sign-gone/h05.mp3	narrator	Everyone hears Benno. Harold holds the sign. Put it back? Then people can get lost. But without it, everyone will forget the window and the lamp.
 m3-sign-gone/h05b.mp3	woman	In our mine, some roads are not safe. We put a sign there. No sign? That is the most dangerous one.
 m3-sign-gone/h05c.mp3	man	It is the same at the harbor. We put a red cloth in the shallow water. Then the boats know. They ask first.
 m3-sign-gone/h05d.mp3	ruben	Our city had a broken bridge. A man stood next to it. But it rains here every day. Who wants to stand there?
 m3-sign-gone/h06.mp3	narrator	Jamie and the old courier come in. The old man is wet. He listens for a while. Then he knocks on the door.
-m3-sign-gone/h07.mp3	old-courier	I lost line six of my rhyme. I did not make up a new one. I did not hide it.
+m3-sign-gone/h07.mp3	old-courier	For fourteen years, I did not know line six of my rhyme. I did not make up a new one. I did not hide it.
 m3-sign-gone/h08.mp3	old-courier	I just stop there. People hear me stop. Then they know there is more.
 m3-sign-gone/h09.mp3	dragon	So the sign can stop there, too.
-m3-sign-gone/h10.mp3	sylvie	Put a small sign under it. The big sign says, "Here is a road." The small sign says, "This is the road now."
+m3-sign-gone/h10.mp3	sylvie	Good idea! We can talk about the letter later, all together. But first, nobody should get lost. Put the sign back. Put a small sign under it.
 m3-sign-gone/h11.mp3	narrator	Matty has some old wood. Luca makes it smooth. Ludden finds something to write with. Harold's hand is not still. So he asks you to write.
 m3-sign-gone/i02.mp3	woman	You cannot go? Did the road fall down? I can dig! I will go tomorrow!
 m3-sign-gone/i03.mp3	ruben	Is there a bear? Is there a hole? Now I really want to go and look!
@@ -2262,13 +2433,14 @@ m3-sign-gone/j04d.mp3	narrator	"You do not know, and you say so. Good," says the
 m3-sign-gone/k01.mp3	narrator	Harold puts a paper on his own door. "This is Harold's room. You cannot sleep? You want to talk? Please knock."
 m3-sign-gone/l01.mp3	narrator	Harold puts the cup on his desk. There is a paper next to it. "Is it hard to say? Turn the cup over. I will come and sit with you."
 m3-sign-gone/j06.mp3	narrator	Then he writes one more line in his book. "Harold. One." Twenty-five! Now the number is right.
+m3-sign-gone/j06b.mp3	narrator	In the afternoon, you wash Matty's barrels. One, two, three, four. The three cats watch you. Now your hands smell like fish. The dragon wants to sleep alone.
 m3-sign-gone/j07.mp3	narrator	That night, everyone wakes up. The board does not make a noise. Nobody is walking. But something is missing. The rain has stopped!
-m3-sign-gone/j08.mp3	harold	I want to change that small sign one day. So first, I must learn about that road.
-m3-sign-gone/j09.mp3	narrator	The old courier says his rhyme in the stable. One, two, three, four, five. Then he stops. You wait for line six. It does not come.
-m3-singing-road/a01.mp3	narrator	The rain has stopped. Water falls from the roof. Water falls from the trees. Many guests leave early. They all tell Harold, "I am going there."
-m3-singing-road/a02.mp3	narrator	The old courier dries his rhyme book. Harold is here, too. He puts on his coat. He takes it off. He puts it on again.
+m3-sign-gone/j08.mp3	harold	Tomorrow, I will call everyone. Lord Cyrus says no sign. You say yes. We must talk about it. Miss Linnie, please come, too.
+m3-sign-gone/j09.mp3	narrator	Linnie says yes. Ding! You lie in bed. You think about that one person in the book. Nobody asked his name. The rain has stopped. Will he come back?
+m3-singing-road/a01.mp3	narrator	It is April. It rained for three days. Now it stops. Harold asks every guest, "Where will you go?" Wade came back and counted. Five signs.
+m3-singing-road/a02.mp3	narrator	The rain stops. The old courier has his book. It smells like soup! Harold puts on his coat. He takes it off. He puts it on again.
 m3-singing-road/a03.mp3	harold	Today, I will walk on that road. I will go to the big stone. Then I will come back.
-m3-singing-road/a04.mp3	harold	Our sign says, "Come in and ask." And people do! So I need an answer for them.
+m3-singing-road/a04.mp3	harold	The list says there is no road. The book says there is one. I want to see it. If we can walk there, I will believe it!
 m3-singing-road/a05.mp3	narrator	Bang! Jamie and Rowan run in. There is mud on their legs. "The stone is gone!" says Jamie.
 m3-singing-road/a06.mp3	girl	The old road is under water. I looked over the water. There was no stone. There was a very big tree!
 m3-singing-road/a07.mp3	girl	That tree was not there before the rain!
@@ -2276,7 +2448,7 @@ m3-singing-road/a08.mp3	dragon	A stone cannot walk. A tree can, sometimes.
 m3-singing-road/a09.mp3	old-courier	The old road is for sunny days. After heavy rain, go by the forest. It is higher there. The water cannot get there.
 m3-singing-road/a10.mp3	sylvie	It is easy to get lost in a forest. Do you remember the way?
 m3-singing-road/a11.mp3	old-courier	I have a rhyme for it. But this one is for road six. I last sang it fourteen years ago.
-m3-singing-road/a12.mp3	narrator	He opens the last two pages. They were always closed. After all that rain, they are open. The words are very light. He gives you the book.
+m3-singing-road/a12.mp3	narrator	He opens the last two pages. The steam from the soup opened them last night! There are words. But he cannot see them. "Please read it to me," he says.
 m3-singing-road/a13.mp3	girl	"The steps are not mine." Then whose steps are they?
 m3-singing-road/a14.mp3	old-courier	Why did I write that? I cannot remember. Go and ask Dorn. He has an old book. Cart men used that road, too.
 m3-singing-road/b01.mp3	narrator	Dorn is cleaning his wheels. He takes out a thick old book. It says, "For the next cart man. This is the road I took."
@@ -2306,7 +2478,7 @@ m3-singing-road/c13.mp3	dragon	He sang on the horse! The horse did the walking!
 m3-singing-road/c14.mp3	harold	That horse is in the stable right now. It is eating my apples!
 m3-singing-road/d01.mp3	narrator	The old courier opens his mouth. He says nothing. His horse puts its head over him. It blows on his neck.
 m3-singing-road/d02.mp3	old-courier	Yes. The road was bad. I did not get down. I sang up there. My horse walked.
-m3-singing-road/d03.mp3	old-courier	I wrote so many things wrong. But I got my horse right!
+m3-singing-road/d03.mp3	old-courier	I am old, and I forget many things. But I wrote this down. The steps are my horse's!
 m3-singing-road/d04.mp3	sylvie	Will you ride again? Only your horse can walk those steps.
 m3-singing-road/d08.mp3	narrator	First, they walk in a small circle. Knock, knock, knock, knock. The four feet come down, one by one. Not fast, not slow. Everyone listens.
 m3-singing-road/d10b.mp3	old-courier	That is too slow! The horse took nine steps for one line. My book says four.
@@ -2320,7 +2492,7 @@ m3-singing-road/d14a.mp3	girl	Thirty times 2 meters. It is 60 meters!
 m3-singing-road/d15.mp3	dragon	Thirty, sixty, ninety. The stone sheep is between me and Sylvie!
 m3-singing-road/d16.mp3	narrator	The old courier rides in front. Rowan walks with the horse. Harold counts. You and Sylvie walk behind. You follow the song.
 m3-singing-road/e01.mp3	narrator	They start again at the low tree. They sing it ten times. The horse stops. Sylvie opens the tall grass. It is the stone sheep!
-m3-singing-road/e01b.mp3	harold	Nobody came to see you for fourteen years! And you still wait here!
+m3-singing-road/e01b.mp3	harold	It is really here! Not one step wrong! Little sheep, nobody came to see you for fourteen years!
 m3-singing-road/e01c.mp3	narrator	You turn left. Now you hear water on your right. You sing five more times. Then you see a tree. It is in two parts.
 m3-singing-road/e01g.mp3	girl	Knock on that one. It sounds empty. It went to sleep long ago. Look at the other one. I see something green!
 m3-singing-road/e01f.mp3	girl	Yes! New leaves! This one is awake!
@@ -2334,7 +2506,7 @@ m3-singing-road/e06.mp3	harold	The snow is gone! Look down! The grass is so tall
 m3-singing-road/e07.mp3	narrator	The old tree does not look. It pulls its long feet closer. "Wheels hurt it," it says. "I cover it up. Do not wake it."
 m3-singing-road/e07b.mp3	narrator	The dragon sings one line, very softly. Something moves under the tree. You can see a little of the road. The old tree is afraid. It covers the road again.
 m3-singing-road/e08.mp3	narrator	Harold wants to say more. Then he stops. He sits down and looks. One dry leaf falls. He puts it back.
-m3-singing-road/e09.mp3	harold	I did that, too. I put a blanket on the sign. I put it under my bed. I thought, "Now it is safe."
+m3-singing-road/e09.mp3	harold	I know why. I did this, too. For years, I told people that hole was a mistake. I was afraid of the question.
 m3-singing-road/e10.mp3	sylvie	It does not want to hurt us. It forgot that it is spring. Everyone, stand behind me.
 m3-singing-road/e11.mp3	sylvie	Half of its name is still there. You read. I will stand by you.
 m3-singing-road/f01.mp3	narrator	Last time, there were no words on this stone. Now something comes up. One line. One more line. The words turn black!
@@ -2343,11 +2515,15 @@ m3-singing-road/f03.mp3	narrator	One part is flat and cold. The name of the plac
 m3-singing-road/f03b.mp3	narrator	Harold wants to hear it again. "Someone will ask, are you hungry?" you read. He takes out a pen. He writes it on his hand.
 m3-singing-road/f04.mp3	harold	Someone sells pears. Someone asks if you are hungry. So there is a real place! There are many people!
 m3-singing-road/f04b.mp3	girl	They sell pears. They keep horses. They cook. So many people! Why did we never hear about them?
-m3-singing-road/f04c.mp3	sylvie	We do not remember them. But the stone remembers a little for us.
+m3-singing-road/f04c.mp3	sylvie	The name is gone. And we forgot the people, too. But the stone did not forget.
+m3-singing-road/f04d.mp3	narrator	The dragon runs to the back of the stone. There are little waves on it. So many! At the bottom, there are big sea letters, too.
+m3-singing-road/f04e.mp3	dragon	It says "LONG LI". Then it goes into the ground. We saw LONG at school, and at the harbor, too!
+m3-singing-road/f04f.mp3	harold	I know! It is LONG LINE. So many guests came here. They stood in a long line for soup!
+m3-singing-road/f04g.mp3	narrator	Harold likes that. Jamie looks at the waves. "Some are old, and some are new," she says. "Someone comes every year. Who is it?"
 m3-singing-road/f05.mp3	narrator	The old courier puts his hand on the stone. He closes his eyes. He says his rhyme. One, two, three, four, five. Everyone waits.
 m3-singing-road/f06.mp3	old-courier	Go past this stone, and you can smell...
 m3-singing-road/f07.mp3	narrator	He stops. But the wind does not stop. It comes from the southeast. The dragon looks up. Its nose moves.
-m3-singing-road/f08.mp3	dragon	A river.
+m3-singing-road/f08.mp3	dragon	I can smell it! It is a river! There is a river over there!
 m3-singing-road/f09.mp3	narrator	The old courier opens his eyes. "You can smell a river!" He says it three times, louder and louder. He opens his book. He writes one word.
 m3-singing-road/f10.mp3	old-courier	It is not done. There must be more after the river. But I have one word. I am so happy!
 m3-singing-road/f11.mp3	narrator	Jamie looks past the stone. The road is still very light. It goes over a green hill. There is a roof behind it. One corner is broken.
@@ -2708,6 +2884,64 @@ m3-ten-steps/e01.mp3	narrator	You write, "There is nothing on the post." But you
 m3-ten-steps/e11.mp3	narrator	You write, "I let go of her hand." You write it very small. Then you can sleep.
 m3-ten-steps/f01.mp3	narrator	You do not know this. That night, Sylvie did not sleep. She sat by the door and looked at her right hand.
 m3-ten-steps/f02.mp3	narrator	In the post log, Hagen wrote one line. "August 11. One was lost. We got him back."
+m3-third-guest/a01.mp3	narrator	It is the twenty-fifth of May. A wagon with pots stops at the inn. Ludden looks at three lids. He takes one up. He puts it down. He looks and looks.
+m3-third-guest/a02.mp3	ruben	On that road, I lost four white lids. You found one. The other three fell on the white grass. I cannot find them!
+m3-third-guest/a03.mp3	dragon	You need a new lid? Do you want to go in there again?
+m3-third-guest/a04.mp3	ruben	Yes. I remember my pots and my home. But I forgot something in there. It was important! I know that road. I will take you. We can look for the lost guest, too.
+m3-third-guest/a05.mp3	narrator	The pot man puts the three lids in a line. Each one has a card. "Do not pay yet," he says. "Read first. Then choose."
+m3-third-guest/a06.mp3	narrator	Ludden pays ten coins. He takes the red lid. He hits it with a spoon. BONG! All the birds on the roof fly away.
+m3-third-guest/a07.mp3	ruben	I can see this one on the grass. And I can hear it, too!
+m3-third-guest/b01.mp3	narrator	In the hall, Harold packs a bag. Water, bread, red ribbons, a lamp. Benno has a long rope. There is a knot every ten steps. There are ten knots.
+m3-third-guest/b02.mp3	harold	I will come, too. For thirty years, I waited for guests at the door. Today, I will go in and look for one.
+m3-third-guest/b02b.mp3	harold	Every day, I went to the horse house and called him. After that, I forget everything. Now we have Benno's rope. We can always come back!
+m3-third-guest/b03.mp3	narrator	Someone is at the door. It is Wade! He has no wheel today, and no Road Tower coat.
+m3-third-guest/b04.mp3	man	I have no order, so I cannot look for him. But today is my day off. I can walk anywhere on my day off.
+m3-third-guest/b05.mp3	innkeeper	Listen to me! At the end of the rope, you come back! I will make six bowls of soup and one big bowl. I want to see you all tonight!
+m3-third-guest/c01.mp3	narrator	You sing the old courier's song. You walk past the stone sheep and the milestone. Then you see the old horse house. After that, the grass is white.
+m3-third-guest/c02.mp3	narrator	Benno ties the rope. Ludden goes first with his red lid. You are number two. The dragon, Sylvie, Harold, and Wade come next. Benno is last.
+m3-third-guest/d01.mp3	harold	It is his! It is dark green, with two wooden buttons. He had this cape that day. He ate my soup in it!
+m3-third-guest/d02.mp3	narrator	Then the stones on the ground move. They make a big dog! Half of it is white. It runs around the tree, again and again.
+m3-third-guest/d03.mp3	sylvie	It is a Cairn Hound. People make stone piles to show the way. But he forgot his place, so he runs in a circle. Do not follow him!
+m3-third-guest/d04.mp3	sylvie	Everyone, hold the rope! You, stand behind my shield. Read his true name!
+m3-third-guest/d06.mp3	narrator	The stones go back to their places. The Cairn Hound sits down. He touches the cape with his nose. Then he looks at Ludden for a long time.
+m3-third-guest/d07.mp3	cairn-hound	I remember you. You had many pots. You stood here, and you did not move. The man in the cape turned your cart. He pushed it.
+m3-third-guest/d08.mp3	ruben	That is it! Someone said, "Go to the sound." My cart moved, and the pots made a noise. He helped me! And I did not say thank you!
+m3-third-guest/d09.mp3	harold	And him? Where did he go? What is his name?
+m3-third-guest/d10.mp3	cairn-hound	He said, "Leave the cape here. Someone may be cold." Then he went to the smell of the river. He did not know his name.
+m3-third-guest/d11.mp3	narrator	You look down. There are footprints! They are very light. The others cannot see them. But the rope is at its end.
+m3-third-guest/d13a.mp3	narrator	You take half a step. The dragon bites your coat. He does not let you go.
+m3-third-guest/d13b.mp3	narrator	You say it. But you look at the footprints again. You can see them so well! You take half a step.
+m3-third-guest/e01.mp3	narrator	You all walk back. Harold has the cape. The Cairn Hound comes, too. You do not speak. "Nobody could stop Lord Rhodes," you think.
+m3-third-guest/e03a.mp3	narrator	You walk very fast. Then it is quiet behind you. You do not want to look back. The dragon runs to you. "Wade is tying his shoes," he says.
+m3-third-guest/e03b.mp3	narrator	You kick a little stone. It rolls to Wade. He kicks it back. You kick it again. You two kick the stone for a long, long way.
+m3-third-guest/e04.mp3	man	Do you remember Dorn's story? There was a fire on the big road. People waited there for Lord Rhodes. They counted, every time.
+m3-third-guest/e05.mp3	narrator	You remember. But you are still angry. "I forgot," you say.
+m3-third-guest/e06.mp3	dragon	You did not forget! You said, "Only I can remember!"
+m3-third-guest/e07.mp3	narrator	You almost laugh. You look the other way, very fast.
+m3-third-guest/f01.mp3	narrator	It is dark. Pella stands at the door and counts. "Six, and one big bowl!" She brings the soup. Harold's hand is still not quiet.
+m3-third-guest/f02.mp3	harold	I was too loud today. I am sorry. But if you go again, I will be loud again.
+m3-third-guest/f03.mp3	narrator	You look at your bowl. You nod, but only a little. Harold cleans the cape. He puts it by the front door. Everyone can see it there.
+m3-third-guest/f04.mp3	narrator	Harold opens the guest book. After "One person," he writes, "He helped Ludden. We have his cape." Ludden writes on the board, too. "Thank you for the push."
+m3-third-guest/f05.mp3	ruben	Maybe he will never see it. That is OK. I write it, so I will not forget.
+m3-third-guest/f07a.mp3	shipwright	There are footprints. So he walked well, by himself. Thank you for telling us. Only you can see them.
+m3-third-guest/f07b.mp3	shipwright	I will check the rope every day. Next time, we will bring a longer one.
+m3-third-guest/f07c.mp3	shipwright	Me, too. My home was so near, and I had to turn back. I was angry. I rolled the rope wrong three times.
+m3-third-guest/f08.mp3	narrator	Benno turns his chair a little and eats his soup. You go to bed. You are still angry, but only a little.
+m3-third-guest/g01.mp3	narrator	It is the twenty-sixth of May. The old courier calls Jamie to the stable. His old rhyme book is on his knee.
+m3-third-guest/g02.mp3	old-courier	My knee is bad. I cannot go far now. This book is for you. There are six lines. Say them to me.
+m3-third-guest/g03.mp3	girl	The old oak, sing ten times. The stone sheep eats no grass... no grass... Oh no! I forget the next one!
+m3-third-guest/g04.mp3	old-courier	Ta̍uh-ta̍uh-á. It means "slowly, slowly." You forget? Stop. Go back to a place you know. Start again from there. It is the same on the road.
+m3-third-guest/g05.mp3	narrator	Jamie closes her eyes. She starts again, very slowly. She says all six lines! You stand by the door. You think about the end of the rope.
+m3-third-guest/g07a.mp3	narrator	Her bag is ready. The old courier puts the book in it. His hand stays on the bag for a while.
+m3-third-guest/g07b.mp3	narrator	The old courier makes the bag short, just for Jamie. He puts it on her. "You can keep it," he says.
+m3-third-guest/g08.mp3	girl	Now I have everything. What will you do?
+m3-third-guest/g09.mp3	old-courier	I will sit here and wait for you. You can tell me about the road. I told stories all my life. Now I will listen.
+m3-third-guest/h01.mp3	narrator	It is the twenty-seventh of May. It is time to go. You look at the sixth sign. You do not speak. Sylvie waits for you.
+m3-third-guest/h02.mp3	old-courier	Go east, to the Wind-Bell Tower. The people there listen to the wind every day. Ask them about that road.
+m3-third-guest/h03.mp3	harold	Which road will you take? East? Good, I will write it down. We will still look for our guest. Be careful, and write to me!
+m3-third-guest/h04.mp3	narrator	You have a red ribbon in your bag. You tie it to the sixth sign. Harold looks at it. He comes, and he ties it one more time.
+m3-third-guest/h05.mp3	dragon	Sūn-kiânn! Good trip! Wait. We are the ones on the trip. You have to say it to me!
+m3-third-guest/h06.mp3	narrator	Everyone laughs, and you laugh, too. You walk a long way. You look back. The lamp is still on. Harold forgot it! The wind comes from the east. You hear little bells.
 m3-thirty-one-boats/a01.mp3	narrator	Tilly stands on a box. She takes down the weather note. Sunny tomorrow, wind as usual.
 m3-thirty-one-boats/a02.mp3	girl	It is wrong! It said sunny. But there was fog. The boats were lost!
 m3-thirty-one-boats/a03.mp3	narrator	Old Owen runs to her. He takes the note. He puts it back on the post.
@@ -3068,10 +3302,10 @@ m3-walking-griffin/g09c.mp3	man	It comes every summer. It goes to the white plac
 m3-walking-griffin/g09d.mp3	narrator	You write one line: "A ship with no light." Auden gives Sylvie the torn flag. Then he brings a small bag of tea.
 m3-walking-griffin/g10.mp3	man	Ask them to fix the flag. And if you see her, give her this tea. Say the water is hot.
 m3-walking-griffin/g11.mp3	elder	The post is south of here. The footprints in the snow went that way, too.
-m3-what-to-write/a01.mp3	narrator	Half a month goes by. It rains again. A young woman looks at the inn's menu. She has five ink bottles. They ring when she walks.
-m3-what-to-write/a02.mp3	narrator	The menu says, "Today: one bowl of sleepy soup." The young woman takes out a pencil. She writes a new word. "Salty." Pella comes out with her big spoon.
+m3-what-to-write/a01.mp3	narrator	It is the twelfth of May. There is a big meeting at the inn tonight. Linnie looks at the menu. Her five ink bottles ring when she walks.
+m3-what-to-write/a02.mp3	narrator	The menu says, "Today: one bowl of sleepy soup." Linnie takes out a pencil. She writes a new word. "Salty." Pella comes out with her big spoon.
 m3-what-to-write/a03.mp3	innkeeper	So that is why! People ask me every day, "Is the soup asleep?"
-m3-what-to-write/a04.mp3	apprentice	I am sorry. I see a wrong word. I must fix it! I am Linnie. I write books at the Book Tower.
+m3-what-to-write/a04.mp3	apprentice	I am sorry. When I see a wrong word, I have to fix it. I looked at this menu for four days!
 m3-what-to-write/a05.mp3	narrator	She talks fast. She writes slowly. She writes one word. She blows on it two times. Then she reads it again.
 m3-what-to-write/a06.mp3	dragon	Why do you have five bottles of ink?
 m3-what-to-write/a07.mp3	apprentice	One is for writing. One is for later. The other three? They are for later, too!
@@ -3083,14 +3317,14 @@ m3-what-to-write/a10c.mp3	narrator	Linnie laughs. But she looks at the letters b
 m3-what-to-write/a10d.mp3	apprentice	Eighteen signs. The same part is empty on every one. Did you forget to write it?
 m3-what-to-write/a10e.mp3	dragon	We did not forget. Nobody knows.
 m3-what-to-write/a10f.mp3	narrator	Linnie takes out her pencil. Then she puts it back. "I see an empty box. I always want to write in it. But not this one."
-m3-what-to-write/a11.mp3	apprentice	I am here with a letter. The Head Writer wrote it. I must put it in Harold's hands.
-m3-what-to-write/b01.mp3	narrator	The big room is quiet. Harold cleans his hands. He takes the letter with two hands. There is a feather on the red seal. Pella stands up very straight.
-m3-what-to-write/b02.mp3	harold	Lord Cyrus wrote this! I learned to write from his book. I was a little boy. Please read it to me. I want to listen well.
+m3-what-to-write/a11.mp3	apprentice	You know about number five. I will tell everyone tonight. I want to say it by myself. Please wait for me.
+m3-what-to-write/b01.mp3	narrator	Harold takes out the letter. He holds it with two hands. "We vote tonight," he says. "Everyone must know the words in this letter." Pella calls all the guests.
+m3-what-to-write/b02.mp3	harold	Last time, I was angry, and I read too fast. Please read it again, from the top. I want to listen well.
 m3-what-to-write/b03.mp3	harold	He is right. First we must be sure. We can take the sign down for now. That is OK.
 m3-what-to-write/b04.mp3	innkeeper	But the hole is still there! You can take the sign away. The hole will not close.
-m3-what-to-write/b05.mp3	harold	What if someone follows the sign? What if they get lost?
+m3-what-to-write/b05.mp3	harold	What if someone follows the sign? What if they get lost? One guest is still not back.
 m3-what-to-write/b06.mp3	innkeeper	What if someone wants to go home? What if they only see a hole?
-m3-what-to-write/b07.mp3	narrator	They both look at Linnie. She steps back. The five bottles ring. "I only bring the letter," she says. "But I think it should come down."
+m3-what-to-write/b07.mp3	narrator	They both look at Linnie. She steps back. The five bottles ring. "First check it, then put it up," she says. "But..." She looks at you. She does not say more.
 m3-what-to-write/b08.mp3	harold	People use this road every day. I cannot say yes or no alone.
 m3-what-to-write/b09.mp3	harold	Let us all talk tonight! You sleep here? Then you have one vote.
 m3-what-to-write/b10.mp3	girl	Me, too? One guest said, "Children should only listen."
@@ -3100,8 +3334,8 @@ m3-what-to-write/c01.mp3	narrator	The list is very new. You keep it dry under Sy
 m3-what-to-write/c03a.mp3	dragon	Southeast! There are five roads on the list. There are six signs on the post.
 m3-what-to-write/c03b.mp3	sylvie	That one is on the list. Now look at the sign with no words. It points southeast. It is not on the list.
 m3-what-to-write/c04.mp3	dragon	Let me count the numbers. One, two, three, four, six. Did I count too fast?
-m3-what-to-write/c05.mp3	narrator	The dragon counts again, very slowly. One, two, three, four, six. You count, too. Four and six are close together. There is no space between them.
-m3-what-to-write/c06.mp3	sylvie	Sometimes a road closes. Its number still stays on the list. But this number is not here at all.
+m3-what-to-write/c05.mp3	narrator	The dragon counts again, very slowly. You count, too. Number five is still not there. There is no space between four and six.
+m3-what-to-write/c06.mp3	sylvie	Linnie is right. When a road closes, its number stays on the list. But number five is not here at all.
 m3-what-to-write/c07.mp3	dragon	Did the Head Writer make a mistake?
 m3-what-to-write/c08.mp3	sylvie	Everyone says he never gets a word wrong. Let us not guess. Write down what you see.
 m3-what-to-write/c09.mp3	narrator	The rain stops. People walk by. "Let us watch them," says Sylvie. "Where do they go with a sign? And with no sign?"
@@ -3109,13 +3343,14 @@ m3-what-to-write/c10.mp3	narrator	Sylvie puts her cape over the sixth sign. One 
 m3-what-to-write/c11.mp3	narrator	Now Sylvie takes her cape away. The next man sees the small sign. He goes into the inn. The next one goes in, too. The last one goes north.
 m3-what-to-write/c13a.mp3	sylvie	It is only six people. We cannot be sure. But tell everyone tonight.
 m3-what-to-write/c13b.mp3	dragon	But look. With no sign, two people went that way. With the sign, they stopped and asked.
-m3-what-to-write/c14.mp3	narrator	You write about the six people. Then you write, "No number five on the list." Sylvie closes your book. "Listen first. Then show them."
+m3-what-to-write/c14.mp3	narrator	You write about the six people. Sylvie closes your book. "Linnie will talk about number five. Listen first. Then tell them about the six people."
 m3-what-to-write/d04.mp3	harold	Give the dragon one more. We have thirteen votes. Nobody eats a bean this time! Dorn, you go first!
-m3-what-to-write/d04a.mp3	narrator	Rowan stands up on the small chair. His face is red. "I say... keep it." He gets down very fast.
+m3-what-to-write/d04a.mp3	narrator	Rowan stands up on the chair, too. His face is red. His ears are red. "I... want to keep it," he says. He gets down very fast. Everyone claps.
+m3-what-to-write/d04b.mp3	ruben	Take it down! I was on that road. I forgot my name in there. I do not want that for anyone.
 m3-what-to-write/d05.mp3	innkeeper	I will be fast, too. You can take the sign away. You cannot take the hole away.
 m3-what-to-write/d06.mp3	narrator	The beans go into the bowls, one by one. The cup imp counts them. "Black bowl, seven! White bowl, five! One bean is not here yet!"
-m3-what-to-write/d07.mp3	narrator	That last bean is in your hand. You stand on the small chair. You talk about the six people. Then you show the list. You ask Linnie about it.
-m3-what-to-write/d08.mp3	narrator	Harold takes the list to the lamp. Everyone looks at it. They count with their fingers. They stop at number four. Only Linnie does not look.
+m3-what-to-write/d07.mp3	narrator	That last bean is in your hand. You stand on the small chair. You talk about the six people. Then you show the list. You look at Linnie. She stands up.
+m3-what-to-write/d08.mp3	narrator	They look at the list under the lamp. They count with their fingers. After four, there is six. Only Linnie does not look. She looks at her shoes.
 m3-what-to-write/d09.mp3	man	Did someone forget to write one line?
 m3-what-to-write/d10.mp3	harold	But the Head Writer never gets a word wrong.
 m3-what-to-write/d11.mp3	narrator	Nobody knows what to say now. Linnie takes the list. She walks to a table in the corner. She sits down alone.
@@ -3126,7 +3361,8 @@ m3-what-to-write/e07.mp3	apprentice	Harold, can I move my bean? I want to take i
 m3-what-to-write/e08.mp3	harold	We are still talking. Of course you can!
 m3-what-to-write/e09.mp3	narrator	She moves her bean to the white bowl. "We must check our words. I still think so. But my list has a hole, too. We cannot hide it."
 m3-what-to-write/e10.mp3	man	I heard about the six people. The sign says, "We do not know yet." So people stop and ask. That is good.
-m3-what-to-write/e11.mp3	narrator	Berland moves his bean to the white bowl, too. Then three more people stand up. "Slow down!" shouts the cup imp. "One by one!"
+m3-what-to-write/e10b.mp3	ruben	That day, there was no small sign. With one, I would stop and ask! OK, I will change, too!
+m3-what-to-write/e11.mp3	narrator	Berland moves his bean to the white bowl. Ludden, too. Then two more people stand up. "Slow down!" shouts the cup imp. "One by one!"
 m3-what-to-write/e12a.mp3	narrator	"White, eleven! Black, two!" The cup imp jumps three times. Harold takes out the two black beans. He does not throw them away.
 m3-what-to-write/e12b.mp3	narrator	"White, ten! Black, three!" The cup imp jumps three times. Harold takes out the three black beans. He does not throw them away.
 m3-what-to-write/e13.mp3	harold	The sign stays. But the black beans are right, too. People can get lost. So the rope stays. The cloth stays.
@@ -3140,8 +3376,9 @@ m3-what-to-write/v05.mp3	narrator	She sits down by the stone. She writes three t
 m3-what-to-write/v07a.mp3	apprentice	Yes. The lines say there is a road. The stone says how far. But the letters say who.
 m3-what-to-write/v07b.mp3	apprentice	That one is about the road. It is not about people. But look at the letters. Every letter is for someone.
 m3-what-to-write/v07c.mp3	apprentice	The stone talks about people, too. They sell pears. They ask, "Are you hungry?" It fits the letters.
+m3-what-to-write/v07d.mp3	narrator	You all call to the southeast. "Hello! Come this way!" You call again and again. You only hear the wind. "Past the horse house, people forget," says Sylvie. "We need a plan first. Nobody goes in now."
 m3-what-to-write/v08.mp3	narrator	The wind is cold and wet. Linnie closes her book. "Are they still there now? I do not know. So I write, I do not know."
-m3-what-to-write/v09.mp3	narrator	At the inn, Harold takes out a new board. "This is good, hard wood," he says. "It does not mind the rain." The old man by the window smiles.
+m3-what-to-write/v09.mp3	narrator	At the inn, Harold takes out a new board. "This is good, hard wood," he says. "It does not mind the rain." Benno touches it and smiles.
 m3-what-to-write/v10.mp3	narrator	Now a small new sign is on the table. Who will write on it? Linnie does not talk. She gives you her first bottle of ink.
 m3-what-to-write/e15.mp3	harold	You read the letters. You walked on the road. Please write this sign for us.
 m3-what-to-write/e16.mp3	apprentice	I only ask one thing. Write what you really know.
@@ -3149,7 +3386,10 @@ m3-what-to-write/r01.mp3	narrator	You clean the small sign. You do not write one
 m3-what-to-write/r02.mp3	girl	It is empty. Will people think we forgot?
 m3-what-to-write/r03.mp3	old-courier	No. Look at the pencil. It says, "Now it is your turn."
 m3-what-to-write/s01.mp3	narrator	You draw a line. You draw one more next to it. It is a river. "Turn it a little more," says the dragon. It does not know why.
-m3-what-to-write/s02.mp3	narrator	The old man by the window comes over. He looks for a long time. He puts his finger on the river. He goes down it slowly. He stops at the end of the wood.
+m3-what-to-write/s02.mp3	narrator	Benno comes over. He looks for a long time. He puts his finger on the river. He goes down it slowly. He stops at the end of the wood.
+m3-what-to-write/t01b.mp3	narrator	That afternoon, Harold puts a big board on the wall. It says, "Which road did you take? How is it? Please write one line."
+m3-what-to-write/t01c.mp3	harold	Before, the Road Tower came one time a month. From today, we tell each other about the roads!
+m3-what-to-write/t01d.mp3	narrator	The egg lady writes first. "Road to Millstone. Mud by the bridge. Go slowly." Then someone writes, "I am hungry." Pella writes, "Come in."
 m3-what-to-write/s03.mp3	apprentice	There are no words. But I can read it. Everyone can read it.
 m3-what-to-write/u01.mp3	narrator	You use Linnie's ink. You write very slowly. "Someone lives there." Then you blow on it, just like Linnie. You read it again.
 m3-what-to-write/u02.mp3	apprentice	The letters tell us about the past. People lived there. Are they there now? We must go and see.
@@ -3163,8 +3403,9 @@ m3-what-to-write/g01.mp3	narrator	An old woman stops first. She sells eggs. She 
 m3-what-to-write/g02.mp3	narrator	A man stops first. He sees the river and starts to sing. "That is funny. Who taught me this song?" He comes in to ask.
 m3-what-to-write/g03.mp3	narrator	A woman stops first. She gives Harold some cheese. "Is someone still there? Then this is for them." The dragon does not touch it!
 m3-what-to-write/h01.mp3	apprentice	I will ask about number five again. This time, I will not stop at one question.
-m3-what-to-write/h02.mp3	narrator	Linnie gives you one bottle of ink. Now she has four. She walks west. Then she runs back. She fixes the word "salty" again!
-m3-what-to-write/h03.mp3	narrator	You draw the signpost in your book. You draw a line from the sixth sign. It goes southeast, to the end of the paper. There is nothing there. Does someone still live there?
+m3-what-to-write/h01b.mp3	narrator	"And the room with the window?" she says. "I will tell him, you are still thinking." You nod. The dragon's tail was tight. Now it is not.
+m3-what-to-write/h02.mp3	narrator	Linnie gives you one bottle of ink. It says, "Bottle five. Where is number five?" Now she has four. She walks west. Then she runs back. She fixes the word "salty" again!
+m3-what-to-write/h03.mp3	narrator	You draw the signpost in your book. You draw a line from the sixth sign. It goes southeast, to the end of the paper. What is there? Is that lost guest there, too?
 m5-airing-day/a04.mp3	dragon	I can smell ink. The words from the books are in this water!
 m5-airing-day/a08.mp3	cyrus	Otis, tell us how to move the books. I can carry one corner.
 m5-airing-day/b04.mp3	man	Take off the chains first! Rust will bite the paper, and it will never leave.
@@ -4270,10 +4511,16 @@ m5-unlit-hill/h04.mp3	dragon	I want to ask that man one thing. The wind stopped 
 q3-always-east/a01.mp3	narrator	The old man sits by the east window. First, he turns his chair a little. Then he eats his soup.
 q3-always-east/a02.mp3	innkeeper	Your soup is getting cold. Why do you turn your chair?
 q3-always-east/a03.mp3	shipwright	If I do not turn, it tastes bad. I do not know why.
+q3-always-east/a03b.mp3	narrator	Every day, Pella puts the chair back. Every day, he turns it. So she draws four circles on the floor. One for each chair leg.
+q3-always-east/a03c.mp3	dragon	Now the chair has a place! Can my tail have a circle, too?
 q3-always-east/a04.mp3	harold	In the letter, Benno sits here, too. He looks at his home. Is this man Benno?
 q3-always-east/a05.mp3	sailor	No! I took him to the cliff. There, he always looked south.
 q3-always-east/a06.mp3	innkeeper	In Three Lamps, he looked east, too. But there, he turned to the left!
 q3-always-east/a07.mp3	dragon	East, south, and east again. Is his home running around?
+q3-always-east/a07b.mp3	harold	Wait! I have the guest books. I write in them every night. He comes every spring. Please look for him.
+q3-always-east/a07c.mp3	narrator	Harold takes out the old books. You look in every book. You find the pages about the old guest.
+q3-always-east/a07d.mp3	narrator	You read the pages. Everyone looks at the old guest. He is eating bowl three! But Dorn is not sure.
+q3-always-east/a07e.mp3	sailor	OK, he is like Benno. But at the cliff, he looked south. Why? Benno always looks at his home.
 q3-always-east/a08.mp3	sylvie	Homes do not run. People do. Go out to his window. Look where he looks.
 q3-always-east/b01.mp3	narrator	You sit under the window. You face east. Then you turn right, just a little.
 q3-always-east/b03a.mp3	dragon	Between two roads? But there is only grass. It is all white!
@@ -4290,11 +4537,23 @@ q3-always-east/c06.mp3	shipwright	No. Someone is there. She is looking at me.
 q3-always-east/c07.mp3	narrator	The old man stands behind you. He still has his spoon. "Please walk with me," he says. "Just to the stone."
 q3-always-east/d01.mp3	harold	I said I never forget. But I forgot you. For fourteen years.
 q3-always-east/d02.mp3	shipwright	Not everything. Every spring, you gave me room six.
+q3-always-east/d02b.mp3	harold	But every year, I asked your name! You are my friend, and I did not know you.
+q3-always-east/d02c.mp3	shipwright	I did not know it, either. But you gave me the same room. I sat by the same window. For fourteen years!
 q3-always-east/d03.mp3	narrator	You read the letter two times. He remembers a window and a lamp. But the name of the town is gone.
+q3-always-east/x02a.mp3	narrator	You walk with Benno. After thirty steps, he stops. "Which sign do we fix today?" he asks you.
+q3-always-east/x03a.mp3	dragon	Benno! Your name is Benno! Someone waits for you. Quick, go back to the stone!
+q3-always-east/x04a.mp3	narrator	Benno hears his name. You all walk back. He touches the stone. Now he remembers again.
+q3-always-east/x02b.mp3	narrator	Benno looks at the white grass. "You are right," he says. "I may forget her again." He takes out a piece of wood.
+q3-always-east/x03b.mp3	narrator	He cuts four pictures: a window, a lamp, an apron, a cup of tea. "If I forget, I can look at this," he says.
+q3-always-east/x05.mp3	harold	Let us go home today. One day, we will walk this road. I will go with you.
+q3-always-east/x06.mp3	shipwright	OK. But I want to do one thing. Harold, can I have the empty sign?
 q3-always-east/d05a.mp3	narrator	He climbs up to the empty sign. He cuts a small window in the wood. There is a lamp in it.
 q3-always-east/d05b.mp3	narrator	He cuts a small window in the sign. Then he puts the sign on the post. The lamp is under it now.
 q3-always-east/d06.mp3	shipwright	The name can wait. Now people will know. Someone lives there.
 q3-always-east/d07.mp3	narrator	Pella uses less salt today. Benno turns his chair. He eats one bowl. Then two. Then three!
+q3-always-east/d08.mp3	narrator	After dinner, Harold opens the guest book. For fourteen years, there was no name. Now the old man writes: Benno.
+q3-always-east/d09.mp3	dragon	Worms! They look like worms! The grandma in the letter was right!
+q3-always-east/d10.mp3	narrator	Everyone laughs. The next box says, "Where are you from?" He draws a small window there, too.
 q3-backward-knot/a01.mp3	narrator	Six students mend nets. They all use their left hands.
 q3-backward-knot/a02.mp3	man	Our teacher is left-handed. We want to be like her!
 q3-backward-knot/a03.mp3	narrator	Ted runs here with a net. Ted says, I cannot open this knot!
