@@ -30,7 +30,7 @@
     "a01": {
       "type": "narration",
       "text": "從海邊到低語林，你們走了八天。第一天，風裡還有鹽的味道。第四天，鞋底換了一層泥。第八天早上，小龍站在路中間，一口氣打了三個噴嚏。",
-      "en": "We walked for eight days. The little dragon sneezed three times.",
+      "en": "You walked for eight days. The little dragon sneezed three times.",
       "next": "a02"
     },
     "a02": {

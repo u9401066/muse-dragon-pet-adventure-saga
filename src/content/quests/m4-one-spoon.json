@@ -140,7 +140,7 @@
     "c11": {"type": "narration", "text": "「單子是替四十八戶收的，」牠說，聲音像紙張在摩擦，「誰要來對，都可以對。我等了好久，都沒有人來對。」", "en": "\"These papers are for the forty-eight houses,\" it says. \"Anyone can come and look. I waited and waited. Nobody came.\"", "next": "c12"},
     "c12": {"type": "narration", "text": "然後牠張開嘴巴，把九年的單子，一疊一疊吐在地上，連摺角都壓平了。大嬸翻了一個身，說了一句「不要滴到湯」，又睡著了。", "en": "Then it opens its mouth. Nine years of papers come out. The cook turns in her sleep. \"Do not drip on the soup,\" she says.", "next": "c13"},
     "c13": {"type": "line", "speaker": "cook", "expr": "sleepy", "text": "……還有誰沒有吃……", "en": "Who did not eat?", "next": "c14"},
-    "c14": {"type": "line", "speaker": "dragon", "text": "九年都沒有人來看過？一次也沒有？", "en": "Nobody came in nine years? Not one time?", "next": "c15"},
+    "c14": {"type": "line", "speaker": "dragon", "text": "九年都沒有人來看過？一次也沒有？", "en": "Nobody has come in nine years? Not one time?", "next": "c15"},
     "c15": {"type": "narration", "text": "「有一個，」箱子想了想，「三年前，一個很瘦的女人，提著水桶來的。她看了三張，看完放回去，一句話也沒有說。」你正忙著點蠟燭，沒有聽清楚。", "en": "\"One came,\" says the box. \"Three years ago. A thin woman with a bucket. She looked at three papers. Then she put them back.\" You are busy with your candle. You do not hear it well.", "next": "c16"},
     "c16": {"type": "narration", "text": "你坐在地上，把單子一張一張攤開。去年的、前年的、大歉收那一年的。最底下那幾張，紙都黃了，邊邊被蟲咬成波浪。", "en": "You sit on the floor. You put the papers on the floor. Last year. The year before. The oldest papers are yellow.", "next": "c17"},
     "c17": {"type": "order", "prompt": "把這幾張領糧單，從最早的排到最近的。", "items": ["四一八年九月：秤，用舊秤", "四一八年十月：秤，換衡塔新秤", "四二一年十二月：有人在旁邊畫了一隻公雞", "四二四年六月：紙上有一個湯碗的印子", "四二七年九月：秤，用衡塔新秤"], "hint": "先看年，再看月。", "explanation": "四一八年九月還用舊秤，十月就換成衡塔的新秤，一直用到今年九月。", "next": "p02"},

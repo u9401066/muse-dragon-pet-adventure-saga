@@ -28,7 +28,7 @@
     {"object": "pasture-boy", "talk": ["我以後看羊，要連天空一起看。……可是天空好大，要從哪裡開始看？"]}
   ],
   "nodes": {
-    "a01": {"type": "narration", "text": "來到牧場快兩個星期了。明天要剪羊毛，全牧場忙了一整天，磨剪刀，搬木板，洗袋子。小龍負責把袋子一個一個撐開，每撐開一個，就要進去檢查一次。", "en": "You are here for almost two weeks. Tomorrow they will cut the wool. Everyone is busy all day.", "listen": "busy", "next": "a02"},
+    "a01": {"type": "narration", "text": "來到牧場快兩個星期了。明天要剪羊毛，全牧場忙了一整天，磨剪刀，搬木板，洗袋子。小龍負責把袋子一個一個撐開，每撐開一個，就要進去檢查一次。", "en": "You have been here for almost two weeks. Tomorrow they will cut the wool. Everyone is busy all day.", "listen": "busy", "next": "a02"},
     "a02": {"type": "line", "speaker": "dragon", "expr": "smile", "text": "這個袋子沒有破。這個袋子也沒有破。……這個袋子很舒服，我要再檢查一下。", "en": "This bag is good. This bag is good, too. This bag is very soft. I need to check it again.", "next": "a03"},
     "a03": {"type": "narration", "text": "傍晚收工的時候，天上只有幾片薄薄的雲，風也不大。可是坡上的羊不吃草了。一百二十三隻羊全部擠在一起，頭朝裡面，屁股朝外面，像一顆好大的毛線球。", "en": "It is evening. The sky looks good. But the sheep stop eating. They all stand very close together.", "next": "a04"},
     "a04": {"type": "narration", "text": "男孩揮著手跑過去趕，牧羊犬也繞著跑，羊就是不散開。牠們推過來，擠過去，縫都沒有露出一條，連叫渡口的那隻小羊在哪裡都看不見。", "en": "The boy runs at them. The dog runs around them. But the sheep do not move. You cannot see little Ferry.", "next": "a05"},

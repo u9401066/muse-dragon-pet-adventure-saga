@@ -629,7 +629,7 @@
       "type": "line",
       "speaker": "door-voice",
       "text": "你來了十五天，我還沒有問過。你叫什麼名字？",
-      "en": "You came here for fifteen days. I did not ask you. What is your name?",
+      "en": "You have been here for fifteen days, and I did not ask you. What is your name?",
       "listen": "name",
       "next": "d14"
     },
