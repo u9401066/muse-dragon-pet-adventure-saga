@@ -16,7 +16,7 @@ const talk=async()=>{let seen={};let last='',same=0;
   const st=await p.evaluate(()=>{const q=x=>document.querySelector(x),T=x=>q(x)?.textContent??'';return{bubble:T('.bubble')||(q('.novel .foot')?'':T('.novel .scroll')+T('.novel .go')+(q('.novel .scroll')?.scrollTop??'')),letter:!!q('.letter:not(.novel *)'),count:T('.count'),ask:T('.ask'),go:T('.sheet .go:not([disabled])'),end:!!q('.ending'),mend:!!q('.mend'),battle:T('.prompt'),act:!!q('.act'),hud:!!q('.hud'),h2:T('.sheet h2'),skills:!!q('.skills .go'),any:[...document.querySelectorAll('button')].map(b=>b.textContent).join('|').slice(0,200)}});
   const key=JSON.stringify(st);same=key===last?same+1:0;last=key;if(same>12){console.log('卡住',key.slice(0,400));await s();return false}
   if(st.hud||/^第[一二]部/.test(st.h2))return true
-  const kind=st.mend?'mend':st.end?'end':st.battle?'battle':st.letter?'letter':st.bubble?'bubble':/說的話/.test(st.count)?'testify':(await p.locator('.ranked').count())?'order':st.count?'quiz':'choice';
+  const kind=st.mend?'mend':st.end?'end':st.battle?'battle':st.letter?'letter':st.bubble?'bubble':/說的話/.test(st.count)&&!/第 ?\d+ ?題/.test(st.count)?'testify':(await p.locator('.ranked').count())?'order':st.count?'quiz':'choice';
   if(st.h2==='回程的路上'){await p.getByRole('button',{name:'下次再說'}).click();await p.waitForTimeout(300);continue}
   if(kind==='end'){seen[kind]=1;await p.waitForTimeout(150);await s()}
   if(st.end){console.log('結局',st.h2);await p.locator('.sheet .go').first().click()}

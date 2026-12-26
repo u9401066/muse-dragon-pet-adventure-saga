@@ -17,7 +17,7 @@ for(let k=0;k<400;k++){
   const st=await p.evaluate(()=>{const q=x=>document.querySelector(x),T=x=>q(x)?.textContent??'';return{bubble:T('.bubble')||(q('.novel .foot')?'':T('.novel .scroll')+T('.novel .go')+(q('.novel .scroll')?.scrollTop??'')),letter:!!q('.letter:not(.novel *)'),count:T('.count'),ask:T('.ask'),go:T('.sheet .go:not([disabled])'),end:!!q('.ending'),mend:!!q('.mend'),battle:T('.prompt'),act:!!q('.act'),hud:!!q('.hud'),h2:T('.sheet h2'),skills:!!q('.skills .go'),any:[...document.querySelectorAll('button')].map(b=>b.textContent).join('|').slice(0,200)}});
   const key=JSON.stringify(st);same=key===last?same+1:0;last=key;if(same>12){console.log('卡住',key.slice(0,400));await s();bad++;break}
   if(st.hud&&!st.bubble&&!st.h2&&!st.count){if(end||same>6)break;await p.waitForTimeout(200);continue}
-  const kind=st.mend?'mend':st.end?'end':st.battle?'battle':st.letter?'letter':st.bubble?'bubble':/說的話/.test(st.count)?'testify':(await p.locator('.ranked').count())?'order':st.count?'quiz':'choice';
+  const kind=st.mend?'mend':st.end?'end':st.battle?'battle':st.letter?'letter':st.bubble?'bubble':/說的話/.test(st.count)&&!/第 ?\d+ ?題/.test(st.count)?'testify':(await p.locator('.ranked').count())?'order':st.count?'quiz':'choice';
   if(!seen[kind]||['end','letter'].includes(kind)){seen[kind]=1;await p.waitForTimeout(150);await s()}
   if(st.end){end=st.h2;console.log('結局',st.h2);await p.locator('.sheet .go').first().click()}
   else if(st.go==='開始'){await p.locator('.sheet .go').click()}
