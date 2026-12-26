@@ -235,7 +235,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       },
     );
   };
-  const spritesOf = (z: Zone) => [...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []), ...[...objectsOf(z), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o)), ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).flatMap((t) => (t.sprite ? [settle(artOf(t))] : []))];
+  const spritesOf = (z: Zone) => [...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []), ...[...objectsOf(z), ...objectsOf(view(z)), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o)), ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).flatMap((t) => (t.sprite ? [settle(artOf(t))] : []))];
   const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); };
   const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
   /** 搭驛馬到去過的地方 */

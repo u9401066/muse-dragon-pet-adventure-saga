@@ -5,14 +5,19 @@ import { absent } from '../engine/company.ts';
 import { TABLE, shutOn } from '../engine/closing.ts';
 import { activeTraces, leaveTraces, kingdomShare, shareOf, stageOf } from '../engine/trace.ts';
 import { questZones } from '../content/catalog.ts';
-import { actOf, beatOf, closedTo, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, stepOf, trackedOf } from '../engine/quest.ts';
+import { actOf, beatOf, closedTo, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, stepOf, trackedOf, volumeFlag } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
 import { chapterTitle, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
 import type { Pin } from './world/ZoneScene.ts';
 
 type Progress = SaveData['progress'];
 /** 這個地區現在該擺出來的東西：主線解開前後不同，支線也會添上人和物件 */
-export const viewOf = (z: Zone, p: Progress): Zone => {
+/** 家裡的妹妹會長大：讀到六年級以後，鎮上站著的是大一點的她 */
+const grow = (o: ZoneObject): ZoneObject => (o.id === 'lulu' ? { ...o, sprite: 'npc-lulu-grown|girl' } : o);
+const older = (z: Zone, p: Progress): Zone => p.flags.some((f) => f === volumeFlag(6) || f === volumeFlag(7))
+  ? { ...z, objects: z.objects.map(grow), rooms: z.rooms?.map((r) => ({ ...r, objects: r.objects.map(grow) })) } : z;
+export const viewOf = (raw: Zone, p: Progress): Zone => {
+  const z = older(raw, p);
   const offer = onOffer(quests, p), goal = stepOf(z.story, z.beats, p);
   const busy = new Set([...(goal ? [goal.object] : []), ...offer.filter((q) => q.zone === z.id && stateOf(q, p) !== 'done').flatMap((q) => { const b = beatOf(q, p); return b ? [b.object] : []; })]);
   const shown = leaveTraces(dress(present(z, !!p.story[z.story]?.ending), offer, p), townOf(z, p)?.traces ?? [], busy);
