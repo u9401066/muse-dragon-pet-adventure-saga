@@ -145,3 +145,21 @@
   .spell-choice img { width: 32px; height: 32px; }
   .battle .skills.next .skill small { font-size: 11px; }
 }
+
+/* 換題時才交出指揮權，與答題區分開。 */
+.battle .status { gap: 7px; justify-content: space-between; }
+.battle .status .c17-stars > span + span { display: none; }
+.battle .chain { white-space: nowrap; font: 700 14px/1.4 var(--sans); color: #664625; }
+.battle .chain.full { padding: 3px 6px; color: #fff0ae; background: #693211; border-radius: 5px; }
+.battle .partner-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-shrink: 0; font-size: 15px; color: #54381d; }
+.battle .partner-switch, .battle .partner-row .go { min-height: 44px; padding: 4px 10px; font-size: 15px; flex: none; }
+.battle .partner-switch { color: #512b12; border: 1px solid #795233; border-radius: 6px; background: linear-gradient(#fff8df,#e7c689); font-weight: 700; }
+.battle .partner-switch[aria-pressed=true] { background: #35564a; color: #fff7d7; }
+.battle .skills[data-enhanced=true] .skill:enabled { box-shadow: inset 0 0 0 2px #ffeb91, 0 0 6px #be700e99; }
+.battle .skills .skill em { display: block; font: 700 12px/1.35 var(--sans); }
+@media (max-width: 350px) {
+  .battle .status { gap: 4px; }
+  .battle .partner-switch, .battle .partner-row .go { padding-inline: 6px; font-size: 14px; }
+  .battle .partner-row { font-size: 14px; }
+  .battle .chain { font-size: 13px; }
+}

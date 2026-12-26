@@ -15,6 +15,7 @@ import { WORN } from '../art-list.ts';
 import { bladeClip, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, dragonArt, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 import { spell, warmSpells } from '../../../assets/battle/spells/paint.ts';
+import { chainLight } from '../../../assets/battle/trials/light.ts';
 import { stream } from '../../../assets/battle/stream.ts';
 import { finish, reflects } from '../../../assets/battle/worn/surface.ts';
 
@@ -406,12 +407,13 @@ export class BattleScene extends Phaser.Scene {
       destroy: () => { for (const layer of layers) layer?.destroy(); },
     });
   }
-  breath(damage: number, onHit: () => void, breath: Breath = breathOf(this.d.foe.kind)): void {
+  breath(damage: number, onHit: () => void, breath: Breath = breathOf(this.d.foe.kind), enhanced = false): void {
     this.pose(this.dragon, 'breath', 760, 'idle');
     this.dash(this.dragon, this.dragonDash, 420);
     this.exhale([breath]);
     this.time.delayedCall(this.d.still ? 0 : 380, () => {
       onHit();
+      if (enhanced && !this.d.still) chainLight(this, 'breath', this.foe.x, this.mid(this.foe), this.m);
       const air = BREATH[breath];
       if (!this.d.still) scatter(this, this.d.foe, this.foe.img.x, this.mid(this.foe), this.m, this.h * .93, 'breath');
       this.hurt(this.foe, 'breath');
@@ -428,7 +430,7 @@ export class BattleScene extends Phaser.Scene {
     this.label(this.foe.x + 26, this.mid(this.foe) + 14, String(damage), BREATH.fire.color, 24);
   }
   /** 合擊：變暗、本命氣息一起吐出、三連斬。銀白龍叫緋紅龍息斬，長大以後用自己樣子的名字 */
-  combo(damage: number, onHit: () => void, airs: readonly Breath[] = []): void {
+  combo(damage: number, onHit: () => void, airs: readonly Breath[] = [], enhanced = false): void {
     const own = LOOKS.find((l) => l.id === this.d.look && l.needs !== 0), title = own ? `${own.name}龍息斬` : '緋紅龍息斬';
     if (this.d.still) {
       onHit();
@@ -448,6 +450,7 @@ export class BattleScene extends Phaser.Scene {
       this.blade(angle, finish ? 'finish' : 'cut');
       this.hurt(this.foe, finish ? 'finish' : 'cut');
       if (finish) {
+        if (enhanced) chainLight(this, 'combo', this.foe.x, this.mid(this.foe), this.m);
         onHit();
         this.cameras.main.shake(155, .007);
         this.label(this.foe.x, this.mid(this.foe) - 30, String(damage), '#8f2d1b', 46);
@@ -456,9 +459,13 @@ export class BattleScene extends Phaser.Scene {
     this.tweens.add({ targets: dim, alpha: 0, delay: 1000, duration: 350, onComplete: () => dim.destroy() });
   }
   /** 護盾掛在隊伍前方，直到擋下一次行動 */
-  guard(): void {
+  guard(enhanced = false): void {
     this.pose(this.sylvie, 'guard', 700, 'idle');
     this.syncWard(true);
+    if (enhanced && !this.d.still) {
+      const { x, y, scale } = wardFrame(this.w, this.h, this.m, this.dragon);
+      chainLight(this, 'guard', x - 80 * scale, y, this.m);
+    }
   }
   /** 夥伴開場保護與土息也會授盾，但不應搶走龍息或揮劍的姿勢。 */
   syncWard(active: boolean): void {

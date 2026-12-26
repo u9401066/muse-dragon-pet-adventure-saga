@@ -1,5 +1,6 @@
 /** bun assets/battle/trials/paired.ts。固定同一份試卷、速度和對錯，只改一件事。 */
 import { packsOf } from '../../../scripts/list-content.ts';
+import { partner } from './partner.ts';
 import { KIDS } from '../../../scripts/balance.ts';
 import { foes, itemById, sets } from '../../../src/ui/content.ts';
 import { GROWN } from '../../../src/ui/flow.ts';
@@ -12,7 +13,7 @@ import { DRAGON, SYLVIE, learned } from '../../../src/engine/skilltree.ts';
 import type { Foe, Question } from '../../../src/content/schema.ts';
 
 type Turn = { q: Question; right: boolean; late: boolean; speed: number };
-type Plan = { gear?: string; skills?: string[]; spell?: Breath; soup?: boolean; situational?: boolean; tactic?: 'guard' | 'combo' | 'wait' };
+type Plan = { previous?: boolean; gear?: string; skills?: string[]; spell?: Breath; soup?: boolean; situational?: boolean; tactic?: 'guard' | 'mixed' | 'partner' | 'combo' | 'wait' };
 type Pair = { foe: Foe; turns: Turn[]; stage: 'hatchling' | 'juvenile' };
 const packs = packsOf(), samples: Pair[] = [];
 for (const [i, f] of foes.entries()) {
@@ -46,11 +47,14 @@ function run({ foe, turns, stage }: Pair, p: Plan) {
   let d = newDuel(foe.hp, team), hits = 0, used = false, casts = 0;
   for (const { q, right, late, speed } of turns) {
     if (p.soup && !used && d.hp <= 60) { d = heal(d); used = true; }
-    const skill = p.tactic === 'guard' ? (intentOf(d.turn, foe.period) === 'heavy' ? 'guard' : null)
+    if (p.previous) d = { ...d, chain: 0 };
+    const plan = p.tactic === 'partner' ? partner(d, foe) : undefined;
+    const skill = p.tactic === 'partner' ? plan?.skill : p.tactic === 'mixed' && intentOf(d.turn, foe.period) === 'heavy' && canUse(d, 'guard') ? 'guard'
+      : p.tactic === 'guard' ? (intentOf(d.turn, foe.period) === 'heavy' ? 'guard' : null)
       : p.tactic === 'combo' ? 'combo' : p.tactic === 'wait' ? null : 'breath';
     if (skill && canUse(d, skill)) {
       // 有機會直接復名就用共鳴。否則依目前體力或對手預告決定是否改用另一種氣息。
-      const air = p.spell, normal = cast(d, skill, foe);
+      const air = plan?.skill === 'breath' ? plan.air : p.spell, normal = cast(d, skill, foe);
       const useOther = !p.situational || (normal.next.foeHp > 0 && (
         (air === 'wood' && d.hp <= 50) ||
         (air === 'ice' && !d.chill && intentOf(d.turn, foe.period) === 'heavy') ||
@@ -96,6 +100,17 @@ function compare(title: string, a: Plan, b: Plan, pool = samples) {
 }
 console.log('| 對照 | 場數 | 原勝 | 轉勝 | 轉敗 | 皆勝 | 少答 | 多答 | 少挨打 | 多留體力 | 新組有出招（熱湯列為喝湯） |');
 console.log('|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|');
+if (process.argv.includes('--chain')) {
+  for (const [title, plan] of [
+    ['滿三星放龍息', {}], ['存合擊', { tactic: 'combo' }], ['大招前守護，平時用龍息', { tactic: 'mixed' }],
+    ['大招前守護', { tactic: 'guard' }], ['滿三星放龍息，帶木盾', { gear: 'door-shield' }],
+    ['滿三星放龍息，帶熱湯', { soup: true }],
+  ] as [string, Plan][]) compare(title, { ...plan, previous: true }, plan);
+  compare('滿三星放龍息 → 夥伴出招', {}, { tactic: 'partner' });
+  compare('大招前守護，平時用龍息 → 夥伴出招', { tactic: 'mixed' }, { tactic: 'partner' });
+  compare('學會山壁與回春，滿三星放龍息 → 夥伴出招', { skills: ['earth-1', 'wood-1'] }, { tactic: 'partner', skills: ['earth-1', 'wood-1'] });
+  process.exit(0);
+}
 for (const id of ['mill-blade', 'door-shield', 'wool-cape', 'ship-bell']) compare(itemById(id)!.name, {}, { gear: id });
 compare('一罐熱湯', {}, { soup: true });
 for (const b of SYLVIE) for (const [i, skill] of b.skills.entries()) {

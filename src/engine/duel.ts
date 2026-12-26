@@ -24,6 +24,9 @@ export const MAX_STARS = 5;
 /** 技能需要的星星 */
 export const COST = { guard: 2, breath: 3, combo: 5 } as const;
 export type Skill = keyof typeof COST;
+/** 三題都要親自答對。守護還星，其餘增加命中點數。 */
+export const CHAIN = { need: 3, guard: 1, breath: 4, combo: 12 } as const;
+export const charged = (d: Duel) => d.chain === CHAIN.need;
 /** 學會「滿月」以後，合擊少用一顆星 */
 export const costOf = (team: Pick<Team, 'arts'>, skill: Skill): number => COST[skill] - (skill === 'combo' && team.arts?.includes('full-moon') ? 1 : 0);
 export type Intent = 'attack' | 'charge' | 'heavy';
@@ -50,6 +53,9 @@ export interface Duel {
   /** 餘火：還會燒幾題 */
   burn: number;
   stars: number;
+  /** 只記實際連對，滿了保留到下一次成功施放。 */
+  chain: number;
+  /** 劍技和星星的連對數，可受風息、錯了再想影響。 */
   streak: number;
   wrongStreak: number;
   difficulty: Difficulty;
@@ -63,7 +69,7 @@ export const FRESH: Start = { ember: false, kept: 0, ally: null, times: 0 };
 export const EMBER_STARS = 2;
 
 export const newDuel = (foeHp: number, team: Team = NEW_TEAM, start: Start = FRESH): Duel => ({
-  team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, chill: 0, burn: 0, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
+  team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, chill: 0, burn: 0, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), chain: 0, streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
 });
 
 /** 對手預告：普通攻擊……蓄力、大招，依 period 循環 */
@@ -178,7 +184,7 @@ export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>,
     const slash = gearPoints(base, d.team.perks.slash, d.slashCredit);
     dealt = Math.min(d.foeHp, base + slash.points + (chance?.effect === 'slash' ? chance.amount : 0));
     mid = {
-      ...d, slashCredit: slash.credit, answered, correct: d.correct + 1, streak, wrongStreak: 0, foeHp: d.foeHp - dealt,
+      ...d, slashCredit: slash.credit, answered, correct: d.correct + 1, chain: Math.min(CHAIN.need, d.chain + 1), streak, wrongStreak: 0, foeHp: d.foeHp - dealt,
       stars: Math.min(MAX_STARS, d.stars + (streak >= 3 ? 2 : 1)),
       difficulty: streak % 3 === 0 ? adjustDifficulty(d.difficulty, streak, 0) : d.difficulty,
     };
@@ -186,7 +192,7 @@ export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>,
     const wrongStreak = d.wrongStreak + 1, difficulty = adjustDifficulty(d.difficulty, 0, wrongStreak);
     // 「錯了再想」：每場第一次答錯，連續答對不中斷
     const kept = d.answered === d.correct && d.team.arts?.includes('try-again');
-    mid = { ...d, answered, streak: kept ? d.streak : 0, wrongStreak: difficulty === d.difficulty ? wrongStreak : 0, difficulty, stars: Math.max(0, d.stars - 1) };
+    mid = { ...d, answered, chain: charged(d) ? d.chain : 0, streak: kept ? d.streak : 0, wrongStreak: difficulty === d.difficulty ? wrongStreak : 0, difficulty, stars: Math.max(0, d.stars - 1) };
   }
   // 餘火不管答對答錯都會燒，燒完最後一點，對手就來不及出手
   const burnt = d.burn > 0 ? Math.min(mid.foeHp, GIFTS.fire[rankOf(d.team.arts, 'fire')]) : 0;
@@ -216,8 +222,9 @@ export function spellPower(team: Team, air: Breath, lacks: Breath | undefined): 
 export function cast(d: Duel, skill: Skill, foe?: Pick<Rules, 'id' | 'period' | 'kind'>, air?: Breath): { next: Duel; dealt: number } {
   const lacks = foe?.kind && breathOf(foe.kind);
   if (!canUse(d, skill) || (air && lacks && !spellsOf(d.team, lacks).includes(air))) return { next: d, dealt: 0 };
-  const paid = { ...d, stars: d.stars - costOf(d.team, skill) };
-  if (skill === 'guard') return { next: { ...paid, shield: true }, dealt: 0 };
+  const boost = charged(d) ? CHAIN[skill] : 0;
+  const paid = { ...d, chain: charged(d) ? 0 : d.chain, stars: d.stars - costOf(d.team, skill) };
+  if (skill === 'guard') return { next: { ...paid, shield: true, stars: paid.stars + boost }, dealt: 0 };
   const breath = air ?? lacks, chance = foe && opening(d, foe);
   // 合擊帶著龍的本命氣息：有幾種，就一起發動幾種
   const airs = skill === 'combo' ? d.team.attuned ?? [] : breath ? [breath] : [];
@@ -229,7 +236,7 @@ export function cast(d: Duel, skill: Skill, foe?: Pick<Rules, 'id' | 'period' | 
     power = comboDamage(base + slash.points, fire);
     paid.slashCredit = slash.credit;
   }
-  const dealt = Math.min(d.foeHp, power + (power > 0 && chance?.effect === skill ? chance.amount : 0) + (airs.includes('earth') ? GIFTS.earth[rankOf(d.team.arts, 'earth')] : 0));
+  const dealt = Math.min(d.foeHp, power + (power > 0 ? boost + (chance?.effect === skill ? chance.amount : 0) : 0) + (airs.includes('earth') ? GIFTS.earth[rankOf(d.team.arts, 'earth')] : 0));
   return { next: airs.reduce(gifted, { ...paid, foeHp: d.foeHp - dealt }), dealt };
 }
 /** 五種氣息各自的餘威；土息多打的直接算在傷害裡 */
