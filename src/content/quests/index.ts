@@ -66,6 +66,7 @@ import m5WhyNotGrab from './m5-why-not-grab.json';
 import m5WindowRoom from './m5-window-room.json';
 import m7CloseFromOutside from './m7-close-from-outside.json';
 import m7EmptySeat from './m7-empty-seat.json';
+import m7LastShift from './m7-last-shift.json';
 import m7NamesOnDoor from './m7-names-on-door.json';
 import m7NineOclock from './m7-nine-oclock.json';
 import m7OpenGranary from './m7-open-granary.json';
@@ -328,6 +329,7 @@ export const files: readonly unknown[] = [
   m5WindowRoom,
   m7CloseFromOutside,
   m7EmptySeat,
+  m7LastShift,
   m7NamesOnDoor,
   m7NineOclock,
   m7OpenGranary,

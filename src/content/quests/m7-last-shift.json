@@ -1,0 +1,919 @@
+{
+  "questId": "m7-last-shift",
+  "title": "輪值表上空一格",
+  "curriculum": [
+    "國 Be-IV-1",
+    "國 Be-IV-2",
+    "英 Ae-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 9,
+  "status": "published",
+  "zone": "tower-square",
+  "giver": "寇爾",
+  "note": "塔門邊貼了一張大表，三百六十五格，一人一天。後來過了六十九年。",
+  "needs": [
+    "done:m7-close-from-outside"
+  ],
+  "cast": {
+    "kober": "寇爾",
+    "waiting-man": "等路的人",
+    "bran": "布蘭",
+    "grain-measure-restored": "石斗",
+    "nora": "諾拉",
+    "glenn": "葛蘭",
+    "elaine": "伊蓮",
+    "maree": "瑪芮",
+    "rhodes": "羅德",
+    "hagen": "哈根",
+    "cyrus": "賽勒斯",
+    "lulu": "露露",
+    "rose": "蘿絲"
+  },
+  "beats": [
+    {
+      "object": "ever-door",
+      "at": "a01",
+      "until": "b01",
+      "objective": "寇爾在門邊貼一張表。去填上你的名字"
+    },
+    {
+      "object": "waiting-man7",
+      "at": "b01",
+      "until": "c01",
+      "objective": "東邊來了一支商隊。去叫等路的人"
+    },
+    {
+      "object": "road-map-wall",
+      "at": "c01",
+      "until": "d01",
+      "objective": "冬天了。看看五位塔主都去了哪裡"
+    },
+    {
+      "object": "nine-table",
+      "at": "d01",
+      "objective": "六十九年過去了。把最後一本書拿出來"
+    }
+  ],
+  "adds": [
+    {
+      "id": "duty-chart",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "輪值表",
+      "at": [
+        14,
+        6
+      ],
+      "when": "after",
+      "talk": [
+        "三百六十五格，一人一天。有的格子換過好多次名字，擦了又寫，紙都磨毛了。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "ever-door",
+      "talk": [
+        "門板上用粉筆寫著今天值日的人。三個刻痕被手指描得光光滑滑的。門檻前面有一個空碗，已經洗乾淨了。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月一日，中午。大家睡了一個上午，起來到處找東西吃。塔門邊多了一張紙，很大，用八根釘子釘著，畫滿了格子。寇爾站在旁邊，鼻子上有墨。",
+      "en": "It is September first, noon. There is a very big sheet of paper next to the tower door, full of little boxes. Kober stands beside it with ink on his nose.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "三百六十五格。一格一天。……風昨天走了，可是它夜裡還會回來推一推。不大，一個人就夠。",
+      "en": "Three hundred and sixty-five boxes, one for each day. ... The big wind is gone, but a little wind will still come at night and push. It is small. One person is enough.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "他早上先試過了。他把自己的名字用粉筆寫在門上，在旁邊坐了一個上午，小風來推了三次，門沒有動。然後他用抹布把粉筆擦掉，還記得自己叫什麼，也記得還沒有吃早餐。",
+      "en": "He tried it this morning, before the sun was high. He wrote his name on the door in chalk and sat there. The wind pushed, and the door did not move. Then he cleaned the chalk off. He still knew his own name.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "passage",
+      "title": "門邊的規矩",
+      "text": "一、先寫好明天是誰，再寫你自己。\n二、名字用粉筆寫在門上。隔天早上擦掉。只借一天。\n三、坐在小凳子上。有人來說「我寫錯了一個地方」，你就聽，請他自己補在頁邊。\n四、書上寫錯的，不擦。旁邊再寫，要簽名。（賽勒斯加的）\n五、不准站，要坐。站久了會變成門。\n六、要吃飯。（蘿絲加的）\n七、誰家臨時有事，跟隔壁那一格換。不用解釋。\n八、下雨帶傘。會不會下雨，不知道。（伊蓮加的）",
+      "questions": [
+        {
+          "id": "m7-last-shift-a04-1",
+          "level": "retrieve",
+          "prompt": "名字寫在門上，要寫多久？",
+          "choices": [
+            "寫一整年，明年再換人",
+            "寫一天，隔天早上就擦掉",
+            "寫到有人來叫他為止",
+            "寫到風停了再擦掉"
+          ],
+          "answer": 1,
+          "explanation": "「隔天早上擦掉。只借一天。」昨天晚上刻上去的名字，讓人忘了自己。這次只用粉筆，天亮就還他。"
+        },
+        {
+          "id": "m7-last-shift-a04-2",
+          "level": "infer",
+          "prompt": "第五條說：「站久了會變成門。」這是誰會寫的？為什麼？",
+          "choices": [
+            "葛蘭，他覺得站著比較容易肚子餓",
+            "伊蓮，她怕有人站太久會淋到雨",
+            "寇爾，他站過三天三夜，沒有人來換",
+            "羅德，他走路走太多，想叫大家坐下"
+          ],
+          "answer": 2,
+          "explanation": "寇爾在東門說過：「沒有人換班的人，久了，就變成門。有人換班，才是站崗的。」"
+        },
+        {
+          "id": "m7-last-shift-a04-3",
+          "level": "interpret",
+          "prompt": "第七條說「不用解釋」。訂這一條的人，是怎麼想的？",
+          "choices": [
+            "換班不丟臉，開口的人才不會怕",
+            "大家都很忙，沒有時間聽別人說話",
+            "解釋了也沒有用，一樣不准請假",
+            "守門是小事，誰沒有來都沒有關係"
+          ],
+          "answer": 0,
+          "explanation": "規矩第一條就是先寫好誰來換。要大家願意開口換班，就不可以讓人覺得不好意思。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "一開始，大家都站得遠遠的。昨天晚上忘記過自己的人，看到門就想摸摸口袋，確定自己還在。沒有人先動。",
+      "en": "At first, everyone stands back. Some of them forgot who they were last night. Now they see that door, and they put their hands in their pockets, as if they were checking that they are still there.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "等路的人從人群裡走出來，走得很慢，拿起粉筆。他把粉筆在手指上轉了轉，在九月一日那一格停住了。他抬起頭，看看寇爾。",
+      "en": "The Waiting Man comes out of the crowd and takes the chalk. He stops at the box for September first and looks up at Kober.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "我沒有名字可以寫。……可以寫「倒茶的」嗎？",
+      "en": "I have no name to write. ... Can I write “the man with the tea”?",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "門會認嗎？",
+      "en": "Will the door know who that is?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "昨天晚上有幾百個人喝過他的茶，誰不認得！寫！",
+      "en": "Hundreds of people drank his tea last night! Of course we know who that is! Write it!",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "他就寫了。旁邊的人看見他寫字，都把頭靠過來，發現他在三個字的旁邊，還畫了一個很小很小的杯子，有在冒煙。",
+      "en": "So he writes it. Next to the words, he draws a very small cup with steam coming out of it.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "第二天，我。",
+      "en": "The second day, me.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "grain-measure-restored",
+      "text": "第三天是我！我不用坐，我本來就這麼矮！一粒都不准少！",
+      "en": "The third day is mine! I don't need a chair. I am this short already! And no one loses one grain!",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "隊伍排起來了，排到水井，又繞回來。石巨人的那一格要蹲著才寫得到。米菈寫了自己的，又替爸爸寫，她爸爸說，我自己來。教室裡的小孩十個人合寫一格，字擠得像一碗飯。",
+      "en": "A line begins. It goes all the way to the well and back again. The Stone Giant has to get down on his knees to write. Ten children share one box.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "order",
+      "prompt": "前面六天，不要排錯人。把九月一日到六日的名單排好。",
+      "items": [
+        "倒茶的。他第一個走過來拿粉筆",
+        "布蘭。他說：「第二天，我。」",
+        "石斗。牠不用坐凳子",
+        "米菈。她算過了，那一天學校剛好放假",
+        "托本。就在他女兒的後面，他要自己寫",
+        "石巨人。牠說牠想等久一點，排在這幾個人的最後面"
+      ],
+      "hint": "前三天，剛剛大家都聽見了。後面三天，看誰在誰的後面，誰最想等。",
+      "explanation": "倒茶的、布蘭、石斗，再來是米菈，她後面是爸爸。石巨人最後，牠最會等。",
+      "next": "a40"
+    },
+    "a40": {
+      "type": "narration",
+      "text": "到了下午，三百六十四格都滿了。只剩下一格，在右邊最底下，八月三十一日。大家走到那裡，都停一下，看看日子，把粉筆放回去。",
+      "en": "By the afternoon, three hundred and sixty-four boxes are full. Only one is empty, down in the corner. August thirty-first. People stop there, look at the date, and put the chalk back.",
+      "next": "a41"
+    },
+    "a41": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "那天是大風的日子。……誰要那一天啊？",
+      "en": "That is the day of the big wind. ... Who would want that one?",
+      "next": "a42"
+    },
+    "a42": {
+      "type": "narration",
+      "text": "你往前走。小龍跟在你後面，尾巴在地上拖著。你蹲下來，那一格剛好跟你的膝蓋一樣高，紙是白的，一點摺痕也沒有。",
+      "en": "You walk up to it. The dragon follows you, with his tail on the ground. You get down on your knees. The paper there is white and smooth.",
+      "next": "a43"
+    },
+    "a43": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "你想清楚。寫了，明年就是你，後年也是你。",
+      "en": "Think about it first. If you write it, it is yours next year, and the year after that.",
+      "next": "a44"
+    },
+    "a44": {
+      "type": "write",
+      "prompt": "八月三十一日，值日的人：",
+      "hint": "把你的名字寫在這一格",
+      "keep": "name",
+      "next": "a45"
+    },
+    "a45": {
+      "type": "narration",
+      "text": "粉筆寫在紙上，沙沙的。寫完，你把粉筆放回盒子，手指在褲子上擦一擦。寇爾看看那一格，看看你，把你的鼻子也抹了一點墨。",
+      "en": "The chalk makes a soft sound on the paper. You put it back in the box. Kober looks at your name, and then he puts a little ink on your nose, too.",
+      "next": "a46"
+    },
+    "a46": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "滿了。",
+      "en": "It is full.",
+      "next": "a47"
+    },
+    "a47": {
+      "type": "narration",
+      "text": "小龍低下頭，用鼻子碰了碰最後那一格，再碰碰大門上那三個刻痕。今天早上那碗湯已經涼了。你把它端去倒掉，把碗洗乾淨，跟蘿絲說，明天早上，可不可以再給你一碗。",
+      "en": "The dragon touches that last box with his nose, and then the three marks on the door. The soup from this morning is cold. You wash the bowl and ask Rose if you can have another one tomorrow morning.",
+      "next": "a48"
+    },
+    "a48": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "可以啊。你要平常那一種嗎？",
+      "en": "Of course. The usual one?",
+      "next": "a49"
+    },
+    "a49": {
+      "type": "narration",
+      "text": "你點點頭。",
+      "en": "You nod.",
+      "next": "a50"
+    },
+    "a50": {
+      "type": "narration",
+      "text": "那天晚上，第一個值日的人坐在門口。你和小龍抱著毯子坐在旁邊陪他。門上寫著三個白白的字，「倒茶的」。風來推了一下，推不動，在臺階上轉了一圈。",
+      "en": "That night, the first person on duty sits by the door. You and the dragon sit with him in a blanket. “The man with the tea,” it says on the door. The wind comes and pushes. The door does not move.",
+      "next": "a51"
+    },
+    "a51": {
+      "type": "narration",
+      "text": "有一位太太走過來，走到五步遠的地方就停住了，圍裙捏在手裡。她說，她昨天晚上寫錯了一個地方。她寫那碗麵是她煮的，其實是她和她先生一起煮的。",
+      "en": "A woman comes up and stops a few steps away. “I wrote something wrong last night,” she says. “I wrote that I made those noodles. But my husband and I made them together.”",
+      "next": "a52"
+    },
+    "a52": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "那妳要改嗎？",
+      "en": "Do you want to change it?",
+      "next": "a53"
+    },
+    "a53": {
+      "type": "narration",
+      "text": "太太想了想，說不要改，她要在旁邊再寫一句。可是她又說，也不要寫得太好，不然他會很得意。等路的人就倒了一杯茶給她，請她慢慢想。",
+      "en": "She thinks about it. She does not want to change it. She wants to add a line. “But not a very nice one,” she says, “or he will be too happy with himself.” The Waiting Man gives her some tea.",
+      "next": "a54"
+    },
+    "a54": {
+      "type": "narration",
+      "text": "後來又來了四個人。有一個人什麼都沒有寫錯，他只是睡不著。等到天亮，茶喝掉了兩壺。寇爾來換抹布，等路的人自己把「倒茶的」擦掉，擦完看看手，又看看腳。",
+      "en": "Four more people come. One of them has nothing to fix. He just can't sleep. In the morning, the Waiting Man cleans the words off the door. Then he looks at his hands and his feet.",
+      "next": "a55"
+    },
+    "a55": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "我還在。……而且，有好多人來。",
+      "en": "I am still here. ... And so many people came.",
+      "next": "a80"
+    },
+    "a80": {
+      "type": "narration",
+      "text": "過了幾天，布蘭在騎士的房間收櫃子。二十幾個櫃子，每一個門上都有名牌。最靠門的那一個沒有。他拿著鑰匙一支一支試，試到最後一支，才打開。",
+      "en": "A few days later, Bran is cleaning the knights' room. Every locker has a name on it, except the one next to the door. He tries his keys, one after another. The last one opens it.",
+      "next": "a81"
+    },
+    "a81": {
+      "type": "narration",
+      "text": "裡面有一套舊盔甲，擦得很亮，太大了，肩膀的地方用布墊過。底下有一雙備用的靴子，鞋帶是綁好的。還有一疊紙，用繩子捆著，跟磚頭一樣厚。",
+      "en": "Inside is an old set of armor. It is very clean, but it was too big for someone, so there is cloth in the shoulders. There is also a pair of boots, and a pile of papers as thick as a brick.",
+      "next": "a82"
+    },
+    "a82": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "盔甲是公家的吧。……紙是空的。一張一張，全部都是白的。誰會把白紙收得這麼整齊？",
+      "en": "The armor belongs to all of us, I think. ... But this paper is empty. Every page is white. Who would keep white paper so neatly?",
+      "next": "a83"
+    },
+    "a83": {
+      "type": "narration",
+      "text": "他把那一疊遞給你看。小龍的頭從窗戶伸進來。你們兩個都沒有說話。紙上寫滿了字，一天一行，字很小，最後一筆都收得很好。",
+      "en": "He gives it to you. The dragon puts his head in through the window. You both say nothing. The pages are full of words, one line for each day, in small and careful letters.",
+      "next": "a84"
+    },
+    "a84": {
+      "type": "narration",
+      "text": "「出城。晴。鞋帶兩次。」「雨。走外面那一邊。」「他今天自己問路了。我站遠一點。」「湯。第四次。大家都有喝完。」「不要現在。」那一天，後面什麼也沒寫。",
+      "en": "“We left the city. Fine day. Shoes, two times.” “Rain. I walked on the outside.” “Today he asked for the way by himself. I stood back a little.” “Soup, the fourth time. Everyone finished it.”",
+      "next": "a85"
+    },
+    "a85": {
+      "type": "narration",
+      "text": "你翻到最後一張。八月三十一日。「北坡，晚餐，蘿蔔。阿嬤綁了三次。手指要纏薄一點，不然握不住筆。」",
+      "en": "You turn to the last page. August thirty-first. “Dinner on the north hill. Carrots. Grandma tied it three times. The cloth on the finger must be thin, or a pen will not fit.”",
+      "next": "a86"
+    },
+    "a86": {
+      "type": "narration",
+      "text": "你問布蘭，白紙可不可以給你。布蘭說，拿去，拿去寫字也好，丟掉浪費。他把盔甲搬到窗邊的光底下，找了一塊布，坐下來開始擦。",
+      "en": "You ask Bran if you can have the paper. “Take it,” he says. “You can write on it.” He carries the armor to the window, finds a cloth, and sits down to clean it.",
+      "next": "a87"
+    },
+    "a87": {
+      "type": "narration",
+      "text": "那天晚上，你從第一張開始念。你念一行，小龍聽一行。念到鞋帶兩次，牠說，三次，她少寫了一次。你把一張新的紙鋪在旁邊，寫下第一個字：「我」。",
+      "en": "That night, you begin with the first page. You read one line, and the dragon listens. “It was three times,” he says. “She forgot one.” You put a new sheet of paper next to it, and you write the first word. “I.”",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "十月，東邊的路通了。先來的是一陣鈴鐺聲，叮，叮，叮，從東門外面一路響進來，後面是駱駝，一匹接一匹，嘴巴一直動，好像在念書。",
+      "en": "In October, the road to the east opens. First you hear bells. Then camels come through the gate, one after another. Their mouths move all the time, as if they were reading.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "商隊的人穿著你沒有看過的衣服，袖子很寬。他們在井邊卸貨，說話的聲音像唱歌。你跑去找等路的人。他在棚子底下磨墨，頭低低的，沒有聽見鈴聲。",
+      "en": "The people with them wear wide sleeves, and their language sounds like singing. You run to find the Waiting Man. He is making ink, and he has not heard the bells.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "他抬起頭來。他看著那些駱駝，看著那些袖子，手上的墨條掉進水裡。有一個年輕人在後面罵駱駝，罵得很快，等路的人的嘴巴跟著動，一個字一個字，他全部聽得懂。",
+      "en": "He looks up. He sees the camels and the wide sleeves, and the ink falls into the water. A young man is shouting at a camel. The Waiting Man's mouth moves with the words. He understands every one of them.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "他說……那隻駱駝，跟他舅舅一樣懶。",
+      "en": "He says ... that this camel is as lazy as his uncle.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "他笑了，笑得蹲到地上，好久沒有站起來。站起來的時候，他忽然叫了一聲，把帽子拿掉，把頭伸到你面前。",
+      "en": "He laughs so hard that he has to sit down. When he gets up, he gives a little shout. He takes off his hat and puts his head in front of you.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "你看！你看這裡！是不是白的？",
+      "en": "Look! Look here! Is it white?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "他的頭髮裡，左邊耳朵上面，有一根白頭髮，短短的，剛長出來。他四十五歲，已經三百年了。你說是白的，他就要你再看一次，再看一次。",
+      "en": "Above his left ear, there is one short white hair. He has been forty-five years old for three hundred years. You say that it is white. He asks you to look again, and then again.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "他頂著那根頭髮，走遍了整個廣場。他給蘿絲看，給寇爾看，給石巨人看，石巨人看了很久，說，恭喜。他給葛瑞看，葛瑞用手指摸了摸，說，嗯，是白的。",
+      "en": "He shows it to everyone in the square. Rose looks at it. Kober looks at it. The Stone Giant looks for a long time and says, “Well done.” Grey, who cannot see, feels it with his fingers. “Yes,” he says. “It is white.”",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "等路的人往東走",
+      "text": "他收了三天行李。其實沒有什麼好收，一箱書，幾塊墨，一個茶杯。茶杯他包了三層布，打開來看看，又包了一次。\n\n最後一天早上，商隊在東門外面排好了，駱駝都跪著。等路的人穿著他來的時候穿的那件衣服，洗過很多次，袖子短了一截。他站在路邊，跟來送他的人一個一個說再見。\n\n賽勒斯替他磨了一塊新墨，用紙包好，紙上寫著：「一次磨一點，不要急。」瑪芮畫了一張星星的圖給他，說東邊她沒有去過，後半張是空的，請他自己畫。葛蘭給他一袋米，九十瓢，路上吃，他抱起來差一點跌倒。巴特給他一包鹽。媽媽給他十二枝蠟燭，說晚上寫信，燒到線就要睡。小布送他一張紙，上面寫著「等路的人，順風」，「順」字少了一撇。他看了，很高興，問小布，可不可以就這樣留著。\n\n「你家在哪裡啊？」露露問他。\n\n「往東走，走到沒有路，再走。」他說，「有一個城，城門是紅的，門口有一棵樹，歪的。」\n\n「樹現在還在嗎？」\n\n「不知道。」他說。他說不知道的時候，跟伊蓮很像，說完，還看看天空。\n\n「那你妹妹呢？」\n\n大人們都低下頭，去看自己的鞋子。三百年了，誰都會算。\n\n等路的人蹲下來，跟露露一樣高。\n\n「我走的時候，」他說，「她在換牙。她說，哥哥你快去快回，我的牙齒長出來要給你看。我說，好啊，去去就回。」他想了想，「我想回去跟她講一聲，我看到了。」\n\n「你又沒有看到。」\n\n「我看到一根白頭髮。」他說，「也很像。」\n\n露露想了很久，覺得這樣說得通。\n\n他最後走到你面前。你手上拿著那枝舊筆，你要還給他，筆桿上那個字，是他妹妹刻的。他把你的手推回來，推了兩次。\n\n「我帶著它，就老想把字寫完。」他說，「你們人多，慢慢寫。」\n\n「雁歸驛那邊怎麼辦？」小龍問，「要是有人寫信給你呢？」\n\n「我留了一張紙，在第一格。」\n\n「寫什麼？」\n\n「去去就回。」\n\n商隊的人喊他了，用那種像唱歌的話。他應了一聲，也是那種話，應得很快，很大聲，你從來沒有聽過他這麼大聲說話。他爬到駱駝上面，駱駝站起來，後腿先站，他往前一撲，抱住駱駝的脖子，帽子掉了。\n\n大家都笑了。羅德走過去，把帽子撿起來，拍一拍灰塵，遞給他。\n\n「出城直走。」羅德說，「第一個岔路，走有梨樹的那一邊。」\n\n「你怎麼知道？」\n\n羅德低頭看看自己的靴子。\n\n「它們知道。」他說。\n\n鈴鐺響起來，叮，叮，叮。他們往東邊走了，走過康拉插的路標，一支，兩支。他一直回頭，一直揮手，揮到只剩一個小點，那個小點還在揮。\n\n你站到看不見了才回家。那天晚上，你們照平常的樣子擺碗，擺到一半，露露多擺了一個，看一看，又收回去。她說，他那麼會倒茶，路上一定有人請他吃飯。\n\n後來每隔幾年，會有一支商隊從東邊來。你每次都去問，有沒有看過一個倒茶倒得很好的人，頭髮是白的。\n\n有一次，一個賣布的老闆說，有啊，再過去三個城，路邊有一間小茶館，不收錢，喝茶的人要說一個自己的名字，寫在牆上。牆都快寫滿了。\n\n「他自己的呢？」你問，「他寫了什麼？」\n\n老闆想了想。\n\n「牆的最上面，他自己留了一格，空的。」他說，「我也問過他。他說不急。」",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "branch",
+      "if": {
+        "flag": "asked-home"
+      },
+      "then": "b70",
+      "else": "c01"
+    },
+    "b70": {
+      "type": "narration",
+      "text": "他走了以後，你在自己的硯臺底下找到一張紙，摺成小小的一塊。你在五月的時候問過他，還想不想回家，他那時候沒有回答。",
+      "en": "After he has gone, you find a small folded paper under your ink dish. In May, you asked him if he still wanted to go home. He did not answer you then.",
+      "next": "b71"
+    },
+    "b71": {
+      "type": "narration",
+      "text": "紙上寫著：「想。要是妹妹還在，我叫她教你寫『家』。要是不在，我來教。」底下是一個東方的字，寫得很大，像一個屋頂，屋頂底下有一隻小豬。",
+      "en": "The paper says, “Yes. If my sister is still there, I will ask her to teach you how to write ‘home.’ If she is not, I will teach you.” Under it is one big word from the east. It looks like a roof with a little pig under it.",
+      "next": "b72"
+    },
+    "b72": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "豬為什麼在屋子裡面？……喔。因為是家啊。",
+      "en": "Why is the pig in the house? ... Oh. Because it's home.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "冬天來了。長明塔的五張椅子全部空著，門口掛著一塊牌子：「去灰渡住五天。有急事，請先問隔壁。」",
+      "en": "Winter comes. All five chairs in the tower are empty. There is a sign on the door. “We are in Greyford for five days. If you need help, please ask your neighbor first.”",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你和小龍也去了。渡口的燈亮著，坡上的房子有煙。五個人擠在一間小屋子裡，圍著爐子坐成一圈。他們說好了，這五天不帶廚子，要自己煮。",
+      "en": "You and the dragon go, too. The lamp is on at the river, and smoke comes from the houses on the hill. The five lords are in one small room by the fire. This week, they have no cook. They must do it themselves.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "米我量好了。一人一瓢半。……誰煮？",
+      "en": "I have measured the rice. One and a half cups each. ... Who will cook it?",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "choice",
+      "prompt": "五個人都看著你。你說讓誰煮？",
+      "options": [
+        {
+          "text": "葛蘭，他最知道要放多少",
+          "next": "c11"
+        },
+        {
+          "text": "瑪芮，她說她在船上煮過",
+          "next": "c14"
+        },
+        {
+          "text": "羅德，他已經走到爐子旁邊了",
+          "next": "c17"
+        }
+      ]
+    },
+    "c11": {
+      "type": "narration",
+      "text": "葛蘭量了三次水，量了三次米，一粒都沒有錯。只是他忘了點火。大家坐了半個鐘頭，誰也沒有聞到味道，伊蓮才去把鍋蓋打開看。",
+      "en": "Glenn measures the water three times and the rice three times. Everything is perfect, but he forgets to light the fire. After half an hour, Elaine opens the pot and looks inside.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "什麼時候會熟？……這個我知道。不會熟。",
+      "en": "When will it be ready? ... This one, I know. Never.",
+      "next": "c20"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "瑪芮煮得很快，兩隻手一起來，聲音很大。端上來的時候，碗裡有米，有魚頭，有一段繩子。她把繩子撿起來，看了看，說，這是她的，找了一天了。",
+      "en": "Maree cooks fast, with both hands, and she makes a lot of noise. In the bowls, there is rice, a fish head, and a piece of rope. She takes the rope out. “That's mine,” she says. “I looked for it all day.”",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "Eat. 船上都這樣。It's good for you.",
+      "en": "Eat. It is always like this on a ship. It's good for you.",
+      "next": "c20"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "羅德煮了一鍋很好喝的湯，大家都嚇了一跳，問他是跟誰學的。他拿著勺子想了好久，說不知道，他的手自己會。他又說，這鍋湯，好像應該要送到一個地方去。",
+      "en": "Rhodes makes a very good soup, and everyone is surprised. “Who taught you?” they ask. He does not know. His hands just do it. “I think I should take this soup somewhere,” he says.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "您每年走三十五天，路上都自己煮，元帥。……煮好了，就對著河，放一碗。",
+      "en": "Every winter, you walked for thirty-five days, sir, and you cooked for yourself. ... Then you always put one bowl by the river.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "吃飽了，碗疊在一起，誰也不想去洗。外面下著雪，下得很安靜。小龍把下巴放在門檻上，問他們，你們現在不管糧倉，不管路，也不管書了，那你們是做什麼的？",
+      "en": "They have finished eating, and nobody wants to wash the bowls. Outside, it is snowing. The dragon has a question. “You don't rule the towers alone anymore. So what are you now?”",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我是數麥子的。",
+      "en": "I count wheat.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我是看天的。",
+      "en": "I watch the sky.",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "I keep the light.",
+      "en": "I keep the light.",
+      "next": "c24"
+    },
+    "c24": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "我是走路的。",
+      "en": "I walk.",
+      "next": "c25"
+    },
+    "c25": {
+      "type": "narration",
+      "text": "大家看著賽勒斯。他坐在最靠近窗戶的地方，膝蓋上放著一本舊舊的簿子，是《渡口簿》，他正在讀，讀得很慢，手指沿著右邊的寬邊往下走。",
+      "en": "They all look at Cyrus. He is by the window with an old book on his knees. It is the River Book. He is reading it slowly, and his finger moves down the margin.",
+      "next": "c26"
+    },
+    "c26": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "……我是抄書的。",
+      "en": "... I copy books.",
+      "next": "c27"
+    },
+    "c27": {
+      "type": "narration",
+      "text": "他翻過一頁，又抬起頭來，說，上面有一個人寫，柴太溼，請再送一次。底下有人寫，收到了，也是溼的。他把這兩行念給大家聽，念了兩次，自己笑到要把眼鏡拿下來擦。",
+      "en": "He turns a page. “Someone wrote, ‘The wood is wet. Please send it again,’” he says. “And under it, someone wrote, ‘It came. It is wet again.’” He laughs so much that he has to take off his glasses.",
+      "next": "c28"
+    },
+    "c28": {
+      "type": "narration",
+      "text": "過了年，二月一日，問塔日。長明塔的門從早上就開著。隊伍排到水井，跟大風那一夜一樣長，不過今天沒有人緊張，有人還帶了瓜子來嗑。",
+      "en": "Then comes February first, Question Day. The tower is open from early morning. The line is as long as it was on the night of the big wind. But today, nobody is afraid. Some people have even brought snacks.",
+      "next": "c29"
+    },
+    "c29": {
+      "type": "narration",
+      "text": "五位塔主坐在圓桌旁邊，第六張是一張小凳子，誰來問，誰就坐。第一個坐上去的是一個小男孩，他問，為什麼羊吃草，不吃肉。五個人互相看了一下。",
+      "en": "The five lords sit at the round table. The sixth chair is a small stool for the person with the question. The first one is a little boy. “Why do sheep eat grass and not meat?” he asks.",
+      "next": "c30"
+    },
+    "c30": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "不知道。",
+      "en": "I don't know.",
+      "next": "c31"
+    },
+    "c31": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "不知道。",
+      "en": "I don't know.",
+      "next": "c32"
+    },
+    "c32": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "No idea.",
+      "en": "No idea.",
+      "next": "c33"
+    },
+    "c33": {
+      "type": "narration",
+      "text": "賽勒斯把這一題寫在簿子上，後面空了三行。葛妲在隊伍中間舉起拐杖，說她知道，可是她要照順序排，叫他先不要走。小男孩就坐在門檻上，等了一個鐘頭。",
+      "en": "Cyrus writes the question in a book and leaves three empty lines after it. In the middle of the line, Gerda holds up her stick. “I know,” she says, “but I will wait for my turn.” So the boy sits down and waits for an hour.",
+      "next": "c34"
+    },
+    "c34": {
+      "type": "narration",
+      "text": "那本簿子後來寫了好多本。有的問題當天就有人答，有的過了三年，有人從很遠的地方走來，指著其中一行說，這個，我會。",
+      "en": "In time, that book grew into many books. Some questions had an answer on the same day. Others waited for three years, until someone walked in from far away and said, “This one. I know this one.”",
+      "next": "c35"
+    },
+    "c35": {
+      "type": "passage",
+      "title": "灰渡寄出來的一張紙",
+      "text": "（每年冬天，五個人合寫一張，貼在長明塔門口。這是第三年的。）\n\n柴劈好了。今年去了二十六戶。有一戶不讓我劈，叫我坐下喝茶。　葛蘭\n\n雪下了四天。明天會不會停，不知道。燒水了。　伊蓮\n\nThe lamp here is small. I clean it every night.\nA boat came at ten. Nobody was in trouble. They only wanted to say hello.　Maree\n\n早上醒來，有人告訴我，我是羅德。我去看了，河還在。　（哈根代寫，他自己簽的名）\n\n上面四位，共有錯字三個。我沒有改，我寫在旁邊了。　賽勒斯\n（底下有人用很小的字補：你的「旁」也寫錯了。）",
+      "questions": [
+        {
+          "id": "m7-last-shift-c35-1",
+          "level": "retrieve",
+          "prompt": "十點鐘來的那條船，要做什麼？",
+          "choices": [
+            "船上有人生病了，要找地方休息",
+            "船燈壞了，要借一盞新的燈",
+            "沒有什麼事，只是想打聲招呼",
+            "船上的人迷路了，要問方向"
+          ],
+          "answer": 2,
+          "explanation": "“Nobody was in trouble. They only wanted to say hello.” 沒有人有麻煩，他們只是想說聲哈囉。"
+        },
+        {
+          "id": "m7-last-shift-c35-2",
+          "level": "infer",
+          "prompt": "葛蘭劈柴的那二十六戶，是什麼樣的人家？從他以前答應過的事想想看。",
+          "choices": [
+            "灰渡今年剛搬回來的二十六戶",
+            "他從前多收過糧，要去還的人家",
+            "塔門口輪值表上前面的二十六戶",
+            "沒有兒子，請不起工人的人家"
+          ],
+          "answer": 1,
+          "explanation": "他端粥的時候跟托本說過：「冬天，我去你們家劈柴。」一年去幾戶，慢慢還。"
+        },
+        {
+          "id": "m7-last-shift-c35-3",
+          "level": "interpret",
+          "prompt": "「柴劈好了」「燒水了」「我清燈」「我去看了，河還在」。五個人寫的事，有什麼地方很像？",
+          "choices": [
+            "都是別人請他們去做的事",
+            "都是做完就可以休息的事",
+            "都是大家以前沒有聽過的事",
+            "都是小小的，每天每年要做的事"
+          ],
+          "answer": 3,
+          "explanation": "沒有一個人寫自己下了什麼命令。他們寫的都是手上做的事，做完，明天還要再做。"
+        }
+      ],
+      "next": "c36"
+    },
+    "c36": {
+      "type": "narration",
+      "text": "夏天又到了。八月三十一日，輪到你。這一年，三百六十四個人都來過了，沒有一天空著。你把自己的名字用粉筆寫在門上，坐在小凳子上，等天黑。",
+      "en": "Summer comes again, and then August thirty-first. It is your turn. For a whole year, someone came every night. You write your name on the door, sit down on the stool, and wait for the dark.",
+      "next": "c37"
+    },
+    "c37": {
+      "type": "narration",
+      "text": "你和小龍說好了。今天門有人守，她可以回來了。風來推了一下，門沒有動。你站起來，對著門板，叫了她的名字。",
+      "en": "You and the dragon have a plan. You are guarding the door now, so she can come home. The wind pushes, and the door does not move. You stand up in front of it and call her name.",
+      "next": "c38"
+    },
+    "c38": {
+      "type": "narration",
+      "text": "沒有聲音。小龍也叫。你們一個叫完，換另一個，叫到半夜，叫到喉嚨都痛了。露露提著燈來找你，站在旁邊看了一會兒。",
+      "en": "There is no answer. The dragon calls, too. You take turns until midnight, until your throats hurt. Lulu comes to look for you with a lamp. She stands there and watches.",
+      "next": "c39"
+    },
+    "c39": {
+      "type": "line",
+      "speaker": "lulu",
+      "text": "你們兩個，嘴巴一直張開做什麼？……沒有聲音啊。",
+      "en": "Why do you two keep opening your mouths? ... I can't hear anything.",
+      "next": "c40"
+    },
+    "c40": {
+      "type": "narration",
+      "text": "你看看小龍。你又叫了一次，叫得很大聲。露露歪著頭，看著你的嘴巴，搖搖頭，把外套披在你身上，回去睡覺了。",
+      "en": "You look at the dragon. You call once more, as loudly as you can. Lulu looks at your mouth and shakes her head. She puts a coat around you and goes back to bed.",
+      "next": "c41"
+    },
+    "c41": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……我們兩個，本來就記得。",
+      "en": "... You and I never forgot her.",
+      "next": "c42"
+    },
+    "c42": {
+      "type": "narration",
+      "text": "牠把下巴放在門檻上，看著那三個刻痕，想了好久。",
+      "en": "He puts his chin down in front of the door and looks at the three marks. He thinks for a long time.",
+      "next": "c43"
+    },
+    "c43": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "門板上的字，寫在書上的字，都要有人來讀，才會黑回來。五年都是這樣。……要一個本來不知道的人，自己讀出來。",
+      "en": "The words on signs and in books came back when someone read them. It was like that for five years. ... It must be someone who doesn't know yet. That person must read it.",
+      "next": "c44"
+    },
+    "c44": {
+      "type": "narration",
+      "text": "你說，那就寫下去。寫多一點。寫到有人讀出來為止。你把已經涼掉的湯端起來，一半給牠，一半給你。",
+      "en": "“Then I will write,” you say. “I will write more, until someone reads it.” The soup is cold now. You give him one half and drink the other.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "八月三十一日，六十九次",
+      "text": "第一年，就是那樣過去的。早上你把粉筆擦掉，把湯喝了，去上學。\n\n第二年，你把手指放在那三個刻痕上，描了一遍，把湯放在門檻前面。\n\n「吃飯了。」你說。\n\n有個小孩蹲在旁邊看，問你在描什麼。你說，老規矩。他說喔，也伸手描了一遍。\n\n第三年，描的人排成一排。有人問蘿絲，為什麼要放一碗湯，蘿絲說，本來就要放啊。\n\n第五年，石巨人值日，他來遲了，因為他在路上停下來，等一隻蝸牛過馬路。\n\n第七年，小布畢業。他把老麵分了一碗帶回家，寫了一張很長的單子教人家怎麼餵它，寫錯四個字，他自己圈起來了。\n\n第八年，你當了老師。你第一天上課就遲到，三十個學生坐得很直，等你解釋。你在黑板上寫字，寫錯了一個，還沒有放下粉筆，全班一起大叫起來，叫得外面的鴿子都飛了。你把板擦丟給第一排的小孩。\n\n第十二年，你寫好第一本書，諾拉替你抄。書裡有石磨鎮，有三燈港，有一位騎士，頭髮上綁著紅緞帶。諾拉抄到她的名字，每一次都停下來，問，這裡又是三個空格？你說，對。她就仔細量好，空三格，一格也沒有少。讀者來信說，這位騎士很好，就是名字印壞了。\n\n第十七年，問塔日那天，坐在葛蘭椅子上的人是米菈。她算得比葛蘭還快，算完，會用手去摸一摸米袋在不在。\n\n第二十年，灰渡那間小屋，爐子旁邊少了一張椅子。第二年，又少了一張。五天還是有人去住，碗還是自己洗。\n\n第二十四年，伊蓮的籤是奧斯卡的孫女在寫。她報不知道的時候，中氣十足。\n\n第二十六年，有個學生跑來跟你說，他讀了你寫的十一本書，每一本都有那位騎士，十一本都印壞了，你要不要去跟印書的人講一聲？你請他吃了一塊餅乾。他問你，那她到底叫什麼？你跟他說了。他看著你的嘴巴，等了一下，說，老師，你沒有出聲音耶。他說沒關係，拿著餅乾走了。小龍在窗戶外面，把下巴又放回地上。\n\n第二十九年，你爸爸不能爬梯子了，露露去點燈。她點到第四十一盞，也會慢慢來。你下了課走過去，在臺階上坐一下。她在上面剪燈芯，你在下面告訴她，今天又遲到了。\n\n第三十五年，輪值表換了一張新的，舊的那張，名字擦了又寫，已經薄得透光。換的時候，你自己去釘最底下那一格。\n\n第四十年，布蘭那套盔甲，換一個年輕的騎士擦。他問，這是誰的？人家告訴他，公家的，擦就對了，腰帶後面那裡要擦乾淨一點，不知道為什麼，布蘭交代的。\n\n第五十一年，小龍進不了塔門了。牠睡在院子裡，早上要等牠翻身，大家才過得去。牠說話愈來愈慢。小孩子去問牠問題，問完可以先去吃飯，吃完回來，剛好聽到答案。\n\n第六十年，你走到門口，要走很久。小凳子換過三張，都是一樣高。你坐下來，手指放進刻痕裡，手指比較粗了，刻痕也比較淺了，剛剛好。\n\n「吃飯了。」你說。\n\n小龍的頭放在你旁邊的地上，比你整個人還大。牠跟你一起等。每一年都等到天亮。\n\n第六十九年，你沒有自己走過去。露露的兒子用椅子抬你去的。你把粉筆拿起來，手一直抖，名字寫得歪歪的，寫完，你自己看了，笑出來。\n\n「跟九歲的時候一樣。」你跟小龍說。\n\n「沒有。」小龍想了好久，說，「九歲的時候，你的字，比較醜。」",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "長明曆五百年，秋天。你八十三歲。塔頂那張抄寫桌還在，桌角磨圓了。桌上放著一疊紙，是你的最後一本書，今天早上才寫完最後一行。",
+      "en": "It is the fall of the year 500. You are eighty-three. The old table is still in the tower, and its corners are round now. On it is your last book. You wrote the last line this morning.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "門推開了，露露端著碗走進來。她今年七十八歲，走路比你快，罵人也比你大聲。她把湯放在你手邊，再把另外一碗放在窗臺上，那一碗是要拿去門口的。",
+      "en": "The door opens, and Lulu comes in with two bowls. She is seventy-eight. She walks faster than you, and she shouts louder, too. One bowl is for you. The other is for the great door.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "lulu",
+      "text": "你又寫到吃飯都忘了。……我今天值日的時候，有人來問我，為什麼每天要放這碗湯。",
+      "en": "You forgot to eat again. ... Someone asked me today why we put this soup by the door every day.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "你把筆放下，看著她。小龍的耳朵在窗戶外面動了一下。你問，那妳怎麼說？",
+      "en": "You put down your pen. Outside, the dragon's ear moves. “What did you tell them?” you ask.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "lulu",
+      "text": "我說我不知道啊，從小就這樣。可是有一次我忘記放，整個晚上都睡不好，半夜爬起來，穿著睡衣去補。……那個人就說，喔，那明天他來放。",
+      "en": "I said that I don't know. We have always done it. But I forgot it once, and I could not sleep, so I got up and brought it in my pajamas. ... Then he said, “All right, I will bring it tomorrow.”",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "她把你的領子拉平，跟媽媽從前一樣，拉了一次，又拉一次。走到門口，她回過頭來，說，湯趁熱喝，鹽最後才放的。",
+      "en": "She makes your collar flat, once and then again, just as Mom used to do. At the door, she looks back. “Drink it while it is hot,” she says. “I put the salt in last.”",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "你寫了一輩子，每寫好一張，就先念給小龍聽。牠進不了屋子，你就把窗戶打開。牠聽完會說「嗯」，要是哪裡寫錯了，牠就不說「嗯」。",
+      "en": "All your life, when you finished a page, you read it to the dragon first. He is too big for the room now, so you open the window. If it is right, he says, “Mm.” If something is wrong, he says nothing.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "露露的孫女趴在桌子旁邊，她七歲，缺兩顆門牙。她說今天換她念，把封面拿起來，舉得高高的，一個字一個字念。",
+      "en": "Lulu's granddaughter is seven, and she has lost two front teeth. “I will read today,” she says. She holds up the cover and reads it, one word at a time.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "「王、國、編、年、史、補、遺。」念到「遺」，她打了一個呵欠，打得好大。念完，她把臉放在封面上，睡著了，口水流在「補」字上面。",
+      "en": "“More... Pages... for the... Chronicle... of the Kingdom.” She yawns, a very big one. Then she puts her head down on the cover and goes to sleep.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "窗戶外面傳來一聲很低的聲音，呼嚕，呼嚕。小龍也睡著了。你坐在那裡，看看小的，看看大的，笑得椅子都在抖。",
+      "en": "From outside the window comes a low sound. The dragon is asleep, too. You look at the little one, and then at the big one. You laugh until your chair shakes.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "你把封面從她的臉底下抽出來，輕輕的，拿起舊筆。這個書名你用了六十九年，一直覺得像帳本。你畫了一條線，把它劃掉。",
+      "en": "You pull the cover out from under her face, very gently, and pick up the old pen. You have used this title for sixty-nine years. It always sounded like a list of numbers. You draw a line through it.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "然後你想了很久。太陽從窗戶的左邊走到右邊。你想起你念過的招牌，想起石頭做的朋友，想起從白裡走出來的二十一個人，想起一條小船，一雙小鞋，還有門上那三個刻痕。",
+      "en": "Then you think for a long time. The sun moves from one side of the window to the other. You think about the signs that you read, the stone friends, a little boat, a pair of small shoes, and three marks on a door.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "你想，這些年做的事，說起來也很簡單，就是把名字一個一個送回家。你蘸了墨，寫下四個字：歸名物語。",
+      "en": "All those years, you did one simple thing. You took names home, one by one. You put the pen in the ink and write a new title. “The Tale of Names Coming Home.”",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "墨還沒有乾，你就念給小龍聽。你念得很小聲。院子裡的呼嚕停了，一隻很大很大的眼睛，在窗戶外面慢慢張開。",
+      "en": "The ink is still wet when you read it to the dragon. You read it very softly. In the yard, the low sound stops. A great big eye opens outside the window.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "嗯。",
+      "en": "Mm.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "你把筆擦乾淨，把那一疊紙對齊，用紅色的線綁好。你走到窗邊，走了十二步，中間歇一次。牠把爪子伸過來，攤開，掌心比這張桌子還大。",
+      "en": "You clean the pen. You put the pages together and tie them with red thread. You walk to the window. It is twelve steps, and you rest once. He holds out his foot and opens it. It is bigger than the table.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "你把書放上去，再把筆放在書上面。你說，小龍，這枝筆給你。你慢慢念，不用急。念給下一個聽得懂的人聽。",
+      "en": "You put the book on it, and then the pen on top. “This is for you,” you say. “Read it slowly. There is no hurry. Read it to the next one who understands.”",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你不要我幫你背嗎？……我背得起來。",
+      "en": "Don't you want me to learn it by heart? ... I could.",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "narration",
+      "text": "你搖搖頭。你說，牠從前替大家背過五百個名字，背到飛不起來。這本書有紙，紙會自己記住。牠只要帶著就好。",
+      "en": "You shake your head. Long ago, he learned five hundred names for other people, and they were so heavy that he could not fly. “The paper will remember,” you say. “You only have to carry it.”",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "好。……那我一樣，留兩個就好。",
+      "en": "All right. ... Then I will keep only two, the same as before.",
+      "next": "d21"
+    },
+    "d21": {
+      "type": "narration",
+      "text": "你沒有問是哪兩個。你伸手去摸牠的鼻子，牠的鼻子熱熱的，跟你的背一樣寬。牠從前可以睡在你的帽子裡。",
+      "en": "You do not ask which two. You put your hand on his nose. It is warm, and as wide as your back. Once, he could sleep in your hat.",
+      "next": "d22"
+    },
+    "d22": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "書上，有三個空格的地方……要怎麼念？",
+      "en": "The places with three blank spaces ... how do I read them?",
+      "next": "d23"
+    },
+    "d23": {
+      "type": "narration",
+      "text": "「停一下。」你說，「等一等，看有沒有人問。」",
+      "en": "“Stop there,” you say. “Wait a moment. See if anyone asks.”",
+      "next": "d24"
+    },
+    "d24": {
+      "type": "narration",
+      "text": "風從東邊吹進來，很小，翻了一頁，又放下去。牠把爪子慢慢合起來，合得很輕，好像裡面是一顆蛋。然後牠低下頭，對著窗戶，叫了你一聲。",
+      "en": "A small wind comes from the east. It turns one page and puts it down again. He closes his foot around the book, as if it were an egg. Then he puts his head down to the window and calls you.",
+      "next": "d25"
+    },
+    "d25": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "{name}。",
+      "en": "{name}.",
+      "next": "d26"
+    },
+    "d26": {
+      "type": "narration",
+      "text": "你說：「在。」",
+      "en": "“Here,” you say.",
+      "next": "d27"
+    },
+    "d27": {
+      "type": "ending",
+      "endingId": "last-shift",
+      "title": "我守了六十九年的那一格",
+      "entry": "輪值表有三百六十五格，八月三十一日那一格是我的，我守了六十九年。每天描一描門上的刻痕，放一碗湯，說一聲吃飯了。等路的人長了白頭髮，往東走了。書寫完了，名字也換好了。小龍，筆給你，你慢慢念，不用急。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}
