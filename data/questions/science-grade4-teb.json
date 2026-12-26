@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "science-g4-teb-001",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-animals",
       "type": "choice",
       "prompt": "昆蟲的身體可以分為哪三個部分？",
       "choices": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "science-g4-teb-002",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-animals",
       "type": "choice",
       "prompt": "昆蟲的成蟲有幾隻腳？",
       "choices": [
@@ -40,14 +40,14 @@
     },
     {
       "id": "science-g4-teb-003",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-light",
       "type": "choice",
       "prompt": "晴天時人站在陽光下會有影子，影子形成的主要原因是什麼？",
       "choices": [
-        "光會自動轉彎繞過人",
-        "人的身體會發光",
-        "光沿直線前進，被不透光的身體擋住",
-        "空氣把光吸走了"
+        "光會自動轉彎，繞過人的身體",
+        "人的身體發出黑色的光",
+        "光直線前進，被身體擋住了",
+        "空氣把人旁邊的光都吸走"
       ],
       "answer": 2,
       "explanation": "光是沿直線前進的，遇到不透光的物體會被擋住，物體後方照不到光的地方就形成影子。如果光會轉彎，就不會有影子了，所以影子的存在正好證明光走直線。",
@@ -58,7 +58,7 @@
     },
     {
       "id": "science-g4-teb-004",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-earth",
       "type": "choice",
       "prompt": "農曆十五前後，晚上看到又圓又亮的月亮，這種月形稱為什麼？",
       "choices": [
@@ -76,13 +76,13 @@
     },
     {
       "id": "science-g4-teb-005",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-magnet-circuit",
       "type": "choice",
       "prompt": "用電池、電線和燈泡組成電路，燈泡要能發亮，最重要的條件是什麼？",
       "choices": [
-        "電池越大顆燈泡一定越亮",
-        "電路要連接成一個接通的通路",
-        "電線越長越好",
+        "電池要用最大顆的才行",
+        "電路要接成完整的通路",
+        "電線要接得越長越好",
         "只要接上電池正極就可以"
       ],
       "answer": 1,
@@ -94,14 +94,14 @@
     },
     {
       "id": "science-g4-teb-006",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-earth",
       "type": "choice",
       "prompt": "布袋蓮能浮在水面上生活，主要是因為什麼構造？",
       "choices": [
-        "葉子特別重可以壓住水面",
+        "葉子特別重，可以壓住水面",
         "根牢牢抓住水底的泥土",
-        "葉柄膨大，裡面有許多充滿空氣的空隙",
-        "它會像魚一樣游泳"
+        "葉柄膨大，裡面充滿空氣",
+        "莖會像魚的尾巴一樣划水"
       ],
       "answer": 2,
       "explanation": "布袋蓮的葉柄膨大成葫蘆狀，裡面有許多充滿空氣的空隙，就像救生圈一樣讓它浮在水面上。這是漂浮性水生植物適應水中生活的特殊構造，浮萍也有類似漂浮的本領。",
@@ -112,7 +112,7 @@
     },
     {
       "id": "science-g4-teb-007",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-magnet-circuit",
       "type": "choice",
       "prompt": "乾電池的兩端分別稱為什麼？",
       "choices": [
@@ -130,13 +130,13 @@
     },
     {
       "id": "science-g4-teb-008",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-earth",
       "type": "choice",
       "prompt": "月亮的形狀從新月、上弦月、滿月再回到新月，這樣變化一輪大約需要多久？",
       "choices": [
-        "一天",
-        "一星期",
-        "一年",
+        "大約一天",
+        "大約一星期",
+        "大約一年",
         "大約一個月"
       ],
       "answer": 3,
@@ -148,13 +148,13 @@
     },
     {
       "id": "science-g4-teb-009",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-animals",
       "type": "choice",
       "prompt": "蜻蜓的幼蟲叫做水蠆，牠生活在什麼環境中？",
       "choices": [
         "乾燥的土壤裡",
-        "高高的樹上",
-        "池塘或溪流的水中",
+        "高高的大樹上",
+        "池塘或溪流裡",
         "乾燥的岩石縫"
       ],
       "answer": 2,
@@ -166,7 +166,7 @@
     },
     {
       "id": "science-g4-teb-010",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-earth",
       "type": "choice",
       "prompt": "晴天在操場上觀察自己的影子，中午十二點左右的影子和早上比起來有什麼不同？",
       "choices": [
@@ -184,7 +184,7 @@
     },
     {
       "id": "science-g4-teb-011",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-magnet-circuit",
       "type": "choice",
       "prompt": "把下列物品分別接進電路中，哪一種會讓燈泡發亮？",
       "choices": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "science-g4-teb-012",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-animals",
       "type": "choice",
       "prompt": "蝴蝶的一生會經過完全變態，正確的成長順序是哪一個？",
       "choices": [
@@ -220,7 +220,7 @@
     },
     {
       "id": "science-g4-teb-013",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-earth",
       "type": "choice",
       "prompt": "我們看到月亮每天東升西落，主要原因是什麼？",
       "choices": [
@@ -238,7 +238,7 @@
     },
     {
       "id": "science-g4-teb-014",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-animals",
       "type": "choice",
       "prompt": "魚生活在水中，牠是用什麼構造呼吸的？",
       "choices": [
@@ -256,7 +256,7 @@
     },
     {
       "id": "science-g4-teb-015",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-light",
       "type": "choice",
       "prompt": "在暗室中用手電筒照射玩偶，把玩偶慢慢靠近手電筒，牆上的影子會有什麼變化？",
       "choices": [
@@ -274,7 +274,7 @@
     },
     {
       "id": "science-g4-teb-016",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-magnet-circuit",
       "type": "choice",
       "prompt": "把兩顆電池以正極接負極的方式串聯起來接上燈泡，和只用一顆電池相比，燈泡會怎麼樣？",
       "choices": [
@@ -292,13 +292,13 @@
     },
     {
       "id": "science-g4-teb-017",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-earth",
       "type": "choice",
       "prompt": "農曆初一的晚上幾乎看不到月亮，主要原因是什麼？",
       "choices": [
-        "月亮躲到雲的後面",
-        "月亮暫時消失不見了",
-        "月亮被太陽照亮的那一面背對著地球",
+        "月亮整晚躲在雲的後面",
+        "月亮暫時從天空中消失了",
+        "月亮的亮面背對著地球",
         "月亮離地球太遠看不到"
       ],
       "answer": 2,
@@ -310,7 +310,7 @@
     },
     {
       "id": "science-g4-teb-018",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-animals",
       "type": "choice",
       "prompt": "蜻蜓的一生屬於不完全變態，牠不會經過下列哪一個階段？",
       "choices": [
@@ -328,14 +328,14 @@
     },
     {
       "id": "science-g4-teb-019",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-magnet-circuit",
       "type": "choice",
       "prompt": "如果用電線不經過燈泡，直接把電池的正極和負極連接起來，會發生什麼情形？（這樣做很危險，請不要嘗試）",
       "choices": [
-        "燈泡會變得更亮",
-        "完全沒有任何影響",
-        "電池的電力會變強",
-        "形成短路，電池會發燙而且很快沒電"
+        "燈泡會變得比原來更亮",
+        "電線會變冷，電池沒有影響",
+        "電池的電力會變得比較強",
+        "形成短路，電池會發燙"
       ],
       "answer": 3,
       "explanation": "電線直接連接電池兩極稱為短路，大量電流快速通過，會使電池和電線發燙，電力很快耗盡，嚴重時甚至可能引起危險。做電路實驗時千萬不可以短路，家裡電器的電線破損也可能造成短路引發火災。",
@@ -346,14 +346,14 @@
     },
     {
       "id": "science-g4-teb-020",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-earth",
       "type": "choice",
       "prompt": "淡水河口紅樹林裡的水筆仔，果實會先在母樹上發芽，長成筆狀的胎生苗才掉落，這對它有什麼好處？",
       "choices": [
-        "可以隨風飄到很遠的山上",
-        "掉落後能插進泥灘，比較快生根存活",
-        "能吸引動物來把它吃掉",
-        "讓果實變得比較甜"
+        "掉落後能隨風飄到很遠的山上",
+        "掉落後能插進泥灘，較快生根",
+        "能吸引更多動物來把它吃掉",
+        "能讓果實變得比較甜、比較大"
       ],
       "answer": 1,
       "explanation": "河口泥灘鬆軟又常被潮水淹沒，一般種子容易被沖走；水筆仔的胎生苗掉落時像箭一樣插入泥灘，能很快生根站穩，提高存活機會。這是紅樹林植物適應河口環境的特殊繁殖方式，在淡水、竹圍一帶就能觀察到。",
@@ -364,7 +364,7 @@
     },
     {
       "id": "science-g4-teb-021",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-light",
       "type": "choice",
       "prompt": "「太陽、點亮的電燈、發光的螢火蟲」這些物體有一個共同的特點，這個特點是什麼？",
       "choices": [
@@ -382,14 +382,14 @@
     },
     {
       "id": "science-g4-teb-022",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-magnet-circuit",
       "type": "choice",
       "prompt": "圖中是用電池、電線和燈泡連接成的電路。根據圖中電線的連接情形判斷，接上電池後燈泡會不會亮？",
       "choices": [
         "會亮，只要有接上電池，燈泡就一定會亮",
         "會亮，但是亮度會比正常時暗一些",
         "不會亮，因為這顆電池一定沒有電了",
-        "不會亮，因為電路右側有一處斷開，沒有形成完整的通路"
+        "不會亮，因為電路右側有一處斷開"
       ],
       "answer": 3,
       "explanation": "電流必須沿著電池、電線和燈泡形成完整接通的通路才能流動；圖中電路右邊的電線有一個缺口，電流無法通過，所以燈泡不會亮。這種電路稱為斷路，只要把缺口接好變成通路，燈泡就會亮。",
@@ -401,7 +401,7 @@
     },
     {
       "id": "science-g4-teb-023",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-animals",
       "type": "choice",
       "prompt": "圖中是一隻昆蟲的身體，用甲、乙、丙標示牠的三個部分。從圖中可以看出，昆蟲的六隻腳是長在哪一個部分？",
       "choices": [
@@ -420,7 +420,7 @@
     },
     {
       "id": "science-g4-teb-024",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-light",
       "type": "choice",
       "prompt": "清晨太陽從東方升起。圖中桿子右邊標「東」、左邊標「西」，太陽正掛在東方的天空。根據光沿直線前進的道理，這根桿子的影子會朝向哪一個方向？",
       "choices": [
@@ -439,7 +439,7 @@
     },
     {
       "id": "science-g4-teb-025",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-earth",
       "type": "choice",
       "prompt": "圖中是某天晚上看到的月亮，圓面的右半邊是明亮的、左半邊是暗的，看起來像半個圓。這種月相最可能是下列哪一個？",
       "choices": [
@@ -458,7 +458,7 @@
     },
     {
       "id": "science-g4-teb-026",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-animals",
       "type": "choice",
       "prompt": "下面的長條圖是四年一班同學調查校園中四種小動物的數量。根據圖中的資料，數量最多的一種和數量最少的一種相差幾隻？",
       "choices": [
@@ -477,14 +477,14 @@
     },
     {
       "id": "science-g4-teb-027",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-light",
       "type": "choice",
       "prompt": "在明亮的房間裡，我們能從平面鏡中看到自己的臉，這主要是因為光發生了什麼現象？",
       "choices": [
-        "光被鏡子完全吸收了",
-        "鏡子本身會發光照亮我們的臉",
-        "光照到平滑的鏡面後反射回我們的眼睛",
-        "光直接穿過鏡子跑到後面去了"
+        "光碰到鏡子，全部被吸收了",
+        "鏡子本身會發光，照亮了臉",
+        "光碰到鏡面，反射到眼睛裡",
+        "光直接穿過鏡子，跑到後面"
       ],
       "answer": 2,
       "explanation": "光照到平滑的鏡面會整齊地反射，反射光進入眼睛，我們就能在鏡中看見自己，這種現象叫做光的反射。鏡子本身不會發光，所以在完全沒有光的房間裡，鏡子也照不出影像。",
@@ -495,7 +495,7 @@
     },
     {
       "id": "science-g4-teb-028",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-magnet-circuit",
       "type": "choice",
       "prompt": "把兩個相同的小燈泡「串聯」接在同一個電路上，原本兩個都亮著。如果其中一個燈泡的燈絲突然斷掉，另一個燈泡會怎麼樣？",
       "choices": [
@@ -513,14 +513,14 @@
     },
     {
       "id": "science-g4-teb-029",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-magnet-circuit",
       "type": "choice",
       "prompt": "家裡使用的電線，金屬線的外面通常會包覆一層塑膠皮。這樣設計最主要的原因是什麼？",
       "choices": [
-        "塑膠不容易導電，可以避免我們碰到電線時觸電",
-        "塑膠可以讓電流在電線裡流動得更快",
-        "只是為了讓電線的顏色看起來比較漂亮",
-        "增加電線的重量，讓它比較不會被風吹動"
+        "塑膠不容易導電，可以避免觸電",
+        "塑膠可以讓電流在電線裡流得更快",
+        "塑膠的顏色鮮豔，看起來比較漂亮",
+        "塑膠比較重，電線不會被風吹動"
       ],
       "answer": 0,
       "explanation": "塑膠是不容易導電的絕緣體，包在會導電的金屬線外面，可以擋住電流、避免我們直接碰到金屬而觸電。裡面的金屬（銅或鋁）是導體負責通電，外層絕緣體負責保護安全，這也是電線一旦破皮露出金屬就特別危險的原因。",
@@ -531,7 +531,7 @@
     },
     {
       "id": "science-g4-teb-030",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-earth",
       "type": "choice",
       "prompt": "水族箱裡常見的金魚藻，整株都沉在水面下生長。像這樣的水生植物屬於下列哪一類？",
       "choices": [
@@ -549,14 +549,14 @@
     },
     {
       "id": "science-g4-teb-031",
-      "unitId": "science-4-mixed",
+      "unitId": "science-4-earth",
       "type": "choice",
       "prompt": "小明在農曆十五的晚上看到又大又圓的滿月。再過大約一個星期（農曆二十二、二十三左右）的晚上，月亮最可能變成什麼樣子？",
       "choices": [
-        "又立刻變回完整的滿月",
-        "亮面大約只剩一半的下弦月",
-        "完全看不到的新月",
-        "月亮會一整晚都不出現"
+        "又大又圓的滿月",
+        "亮面約一半的下弦月",
+        "細細彎彎的月牙",
+        "完全看不到的新月"
       ],
       "answer": 1,
       "explanation": "月相大約一個月變化一輪，順序是新月、上弦月、滿月、下弦月，再回到新月。滿月之後亮面會慢慢變少，大約一個星期後變成半圓形的下弦月，再過大約一個星期才會到幾乎看不見的新月。",
@@ -567,14 +567,14 @@
     },
     {
       "id": "science-g4-teb-032",
-      "unitId": "science-4-mixed",
+      "unitId": "science-II-animals",
       "type": "choice",
       "prompt": "青蛙小時候是在水中游動的蝌蚪，長大後變成能到陸地上活動的青蛙。關於蝌蚪和青蛙的呼吸方式，下列敘述哪一個正確？",
       "choices": [
         "蝌蚪和青蛙都一直用肺呼吸",
-        "蝌蚪用鰓在水中呼吸，長成青蛙後主要改用肺呼吸",
+        "蝌蚪用鰓，青蛙主要用肺呼吸",
         "蝌蚪和青蛙都一直用鰓呼吸",
-        "蝌蚪用肺呼吸，青蛙反而用鰓呼吸"
+        "蝌蚪用肺，青蛙主要用鰓呼吸"
       ],
       "answer": 1,
       "explanation": "蝌蚪生活在水中，用鰓吸收溶在水裡的氧氣；長成青蛙後可以到陸地上活動，主要改用肺呼吸，皮膚也能幫忙呼吸。呼吸方式的改變，正好配合牠從水中到陸地的生活。",

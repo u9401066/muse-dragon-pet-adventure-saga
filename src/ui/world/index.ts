@@ -15,6 +15,7 @@ export class World {
   private readonly battleImages = new BattleImages();
   /** 戰鬥前所在的場景，結束後回到原地 */
   private place: 'kingdom' | 'zone' | null = 'kingdom';
+  private basics: Promise<unknown> = Promise.resolve();
   private constructor(private game: Phaser.Game, private dpr: number, private still: boolean) {}
 
   static async boot(parent: HTMLElement): Promise<World> {
@@ -27,7 +28,6 @@ export class World {
     ];
     const drawn = [...['pin-main', 'pin-quest'].map((k) => [`icon-${k}`, ICON[k]] as const), ...Object.entries(LIFE).map(([k, url]) => [`life-${k}`, url] as const)];
     const images = await Promise.all(art.map(async ([key, svg]) => [key, await loadImage(dataUri(svg)).catch(() => null)] as const));
-    images.push(...await Promise.all(drawn.map(async ([key, url]) => [key, url ? await loadImage(url).catch(() => null) : null] as const)));
     const game = new Phaser.Game({
       type: Phaser.AUTO, parent, backgroundColor: '#ecdcb4', banner: false,
       width: parent.clientWidth * dpr, height: parent.clientHeight * dpr,
@@ -47,7 +47,9 @@ export class World {
     });
     game.canvas.addEventListener('webglcontextrestored', () => clearTimeout(gone));
     const world = new World(game, dpr, still);
-    await world.sheets(partySheets());
+    // 圖還在路上也先讓孩子翻開書；走進地區以前（prepare）再等它們到齊
+    world.basics = Promise.all([world.sheets(partySheets()),
+      ...drawn.map(async ([key, url]) => { const img = url ? await loadImage(url).catch(() => null) : null; if (img && !game.textures.exists(key)) game.textures.addImage(key, img); })]);
     return world;
   }
   /** 載入立牌；讀不到的改用墨線圖，不中斷遊戲 */
@@ -61,7 +63,7 @@ export class World {
   /** 希爾薇換裝：圖到了，地圖上的她才換 */
   async dress(suit: string): Promise<void> { attire.suit = suit; if (suit !== 'sylvie') await this.sheets(suitSheets(suit)); }
   /** 走進地區之前先備好那裡要用的圖 */
-  prepare(sprites: readonly string[]): Promise<void> { return this.sheets(zoneSheets(sprites)); }
+  async prepare(sprites: readonly string[]): Promise<void> { await Promise.all([this.basics, this.sheets(zoneSheets(sprites))]); }
 
   get zoneScene(): ZoneScene { return this.game.scene.getScene('zone') as ZoneScene; }
   get kingdomScene(): KingdomScene { return this.game.scene.getScene('kingdom') as KingdomScene; }

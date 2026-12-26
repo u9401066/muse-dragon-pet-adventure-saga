@@ -1,4 +1,5 @@
 /** 人物與失名者的墨線小人（暫用；正式立繪由 docs/art-tasks.md 提供） */
+import { steady } from '../../../assets/runtime/steady.ts';
 import { urlOf } from '../bundle.ts';
 import { INK } from './ink.ts';
 
@@ -298,9 +299,7 @@ export const dataUri = (s: string) => `data:image/svg+xml;charset=utf-8,${encode
 export async function loadImage(from: string): Promise<HTMLImageElement> {
   const src = await urlOf(from);
   if (/^(data|blob):/.test(src)) return decode(src);
-  const res = await fetch(src);
-  if (!res.ok) throw new Error(`圖片下載失敗：${res.status}`);
-  const url = URL.createObjectURL(await res.blob());
+  const url = URL.createObjectURL(await steady(src));
   try { return await decode(url); } finally { URL.revokeObjectURL(url); }
 }
 function decode(src: string): Promise<HTMLImageElement> {

@@ -41,3 +41,9 @@ test('規則與存檔不碰瀏覽器，Phaser 只出現在 ui/world', () => {
   expect(plain.filter((f) => /(?<![\w'"/-])(window|document|localStorage)\./.test(source.get(f)!))).toEqual([]);
   expect(files.filter((f) => /from ['"]phaser['"]/.test(source.get(f)!) && !f.startsWith('src/ui/world/'))).toEqual([]);
 });
+
+test('封面不必等出題程式：主程式碰不到句型與知識卡，只有整包的檔案會帶進來', () => {
+  const seen = new Set<string>(), walk = (f: string): void => { if (seen.has(f) || !source.has(f)) return; seen.add(f); for (const g of uses(f, false)) walk(g); };
+  walk('src/ui/main-packs.ts');
+  expect([...seen].filter((f) => /engine\/(made|hands|loregen|\w+gen-g\d\w*|makers-all)\.ts$|content\/knowledge\.ts$/.test(f))).toEqual([]);
+});

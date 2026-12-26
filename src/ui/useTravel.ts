@@ -6,6 +6,7 @@ import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
 import type { Zone } from '../content/schema.ts';
 import { objectsOf } from '../engine/map.ts';
 import { artOf } from '../engine/trace.ts';
+import { aheadOf } from './ahead.ts';
 import { completedOf, freshIn, grow, viewOf, type Aims } from './aims.ts';
 import { WAYSIDE } from './art-list.ts';
 import { FAR, foes, mistOf, quests, traceFiles } from './content.ts';
@@ -44,7 +45,8 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   const bound = useRef<readonly [number, number] | null>(null);
   /** 王國的地面與樹石；第一次走出城時下載 */
   const land = useRef<Art | null>(null);
-  const fetchLand = async () => { land.current = await landArt(); };
+  /** 走上大地圖以前：地面樹石，還有走在路上的三個夥伴 */
+  const fetchLand = async () => { const [art] = await Promise.all([landArt(), world!.prepare([])]); land.current = art; };
   useEffect(() => { hold.on = overlay !== null || wait !== null || where === 'title'; }, [overlay, wait, where]);
 
   /** 走動時每 6 秒記一次位置；離開頁面時立刻寫入 */
@@ -117,7 +119,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     explored.current = [...progress.explored[z.id] ?? []];
     inside.current = z; walk.setZone(z); walk.setPlace(null); show(null); walk.setWhere('zone');
   };
-  const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); };
+  const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); void aheadOf(z.id); };
   const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
   /** 搭驛馬到去過的地方 */
   const ride = (z: Zone) => {

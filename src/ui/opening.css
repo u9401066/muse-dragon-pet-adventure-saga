@@ -90,3 +90,6 @@
   .phone .title h1.book-name, .phone .opening .name h1 { font-size: 40px; top: 6%; }
   .opening .name p { top: calc(6% + 56px); }
 }
+
+/* 封面圖還沒到的時候 */
+.phone .jacket .on-the-way { position: absolute; left: 0; right: 0; top: 46%; margin: 0; text-align: center; color: #ecdcb4; animation: shot-in 1s 1.2s ease-out both; }

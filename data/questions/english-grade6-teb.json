@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "english-g6-teb-001",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "I am ___ a book now.（我現在正在讀一本書）空格應填入哪一個字？",
       "choices": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "english-g6-teb-002",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-dialogue",
       "type": "choice",
       "prompt": "在商店裡問店員 How much is it? 是想知道什麼？",
       "choices": [
@@ -40,7 +40,7 @@
     },
     {
       "id": "english-g6-teb-003",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "I ___ at home yesterday.（我昨天在家）空格應填入哪一個字？",
       "choices": [
@@ -58,14 +58,14 @@
     },
     {
       "id": "english-g6-teb-004",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "taller 是形容詞 tall（高的）的什麼形式？",
       "choices": [
         "比較級（更高的）",
-        "過去式",
-        "複數形",
-        "縮寫"
+        "最高級（最高的）",
+        "過去式（以前的事）",
+        "複數形（兩個以上）"
       ],
       "answer": 0,
       "explanation": "形容詞字尾加上 er 就變成比較級，taller 的意思是「更高的」，用來比較兩個人或東西。例如：I am taller than you.（我比你高。）",
@@ -76,7 +76,7 @@
     },
     {
       "id": "english-g6-teb-005",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "They ___ playing basketball now.（他們現在正在打籃球）空格應填入哪一個字？",
       "choices": [
@@ -94,7 +94,7 @@
     },
     {
       "id": "english-g6-teb-006",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-dialogue",
       "type": "choice",
       "prompt": "店員說：It's ninety dollars. 表示這樣東西賣多少錢？",
       "choices": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "english-g6-teb-007",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "We ___ in Tainan last week.（我們上星期在臺南）空格應填入哪一個字？",
       "choices": [
@@ -130,7 +130,7 @@
     },
     {
       "id": "english-g6-teb-008",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "She is ___ to music.（她正在聽音樂）空格應填入哪一個字？",
       "choices": [
@@ -148,7 +148,7 @@
     },
     {
       "id": "english-g6-teb-009",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "形容詞 big（大的）的比較級是下列哪一個？",
       "choices": [
@@ -166,7 +166,7 @@
     },
     {
       "id": "english-g6-teb-010",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "He ___ TV last night.（他昨晚看了電視）空格應填入哪一個字？",
       "choices": [
@@ -184,7 +184,7 @@
     },
     {
       "id": "english-g6-teb-011",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-dialogue",
       "type": "choice",
       "prompt": "A: How much is the cap?  B: ___  下列哪一個回答最合適？",
       "choices": [
@@ -202,14 +202,14 @@
     },
     {
       "id": "english-g6-teb-012",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "I am taller than my sister. 這句話的中文意思是什麼？",
       "choices": [
         "我和妹妹一樣高。",
         "我比妹妹高。",
         "妹妹比我高。",
-        "我是全家最矮的。"
+        "我和妹妹都很高。"
       ],
       "answer": 1,
       "explanation": "taller than 的意思是「比……高」，所以這句話是「我比妹妹（姊姊）高」。比較級句型「A is 形容詞er than B」表示 A 勝過 B，方向不要弄反了。",
@@ -220,7 +220,7 @@
     },
     {
       "id": "english-g6-teb-013",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "___ you at school yesterday?（你昨天在學校嗎？）空格應填入哪一個字？",
       "choices": [
@@ -238,7 +238,7 @@
     },
     {
       "id": "english-g6-teb-014",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "Look! The birds are ___.（看！那些鳥正在飛）空格應填入哪一個字？",
       "choices": [
@@ -256,7 +256,7 @@
     },
     {
       "id": "english-g6-teb-015",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "動詞 go（去）的過去式是下列哪一個？",
       "choices": [
@@ -274,13 +274,13 @@
     },
     {
       "id": "english-g6-teb-016",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "A: What are you doing?  B: ___  下列哪一個回答正確？",
       "choices": [
         "I did my homework yesterday.",
-        "I do my homework every day, yes.",
-        "I can homework.",
+        "I do my homework every day.",
+        "I can do my homework.",
         "I'm doing my homework."
       ],
       "answer": 3,
@@ -292,7 +292,7 @@
     },
     {
       "id": "english-g6-teb-017",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "An elephant is ___ than a mouse.（大象比老鼠大）空格應填入哪一個字？",
       "choices": [
@@ -310,7 +310,7 @@
     },
     {
       "id": "english-g6-teb-018",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-dialogue",
       "type": "choice",
       "prompt": "閱讀對話：A: How much are these apples?  B: They're thirty dollars. 請問這些蘋果賣多少錢？",
       "choices": [
@@ -328,7 +328,7 @@
     },
     {
       "id": "english-g6-teb-019",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "She was happy because she ___ a gift.（她很開心，因為她收到了一份禮物）空格應填入哪一個字？",
       "choices": [
@@ -346,7 +346,7 @@
     },
     {
       "id": "english-g6-teb-020",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-dialogue",
       "type": "choice",
       "prompt": "閱讀對話：A: Were you at the park last Sunday?  B: No, I wasn't. I was at the library. 請問 B 上星期日在哪裡？",
       "choices": [
@@ -364,7 +364,7 @@
     },
     {
       "id": "english-g6-teb-021",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-dialogue",
       "type": "choice",
       "prompt": "A: ___ is my pen?  B: It's on the desk.（我的筆在哪裡？在書桌上）空格應填入哪一個字？",
       "choices": [
@@ -382,7 +382,7 @@
     },
     {
       "id": "english-g6-teb-022",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-dialogue",
       "type": "choice",
       "prompt": "一星期的順序是 Sunday, Monday, ___, Wednesday...。空格裡的「星期二」英文是哪一個？",
       "choices": [
@@ -400,7 +400,7 @@
     },
     {
       "id": "english-g6-teb-023",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "Fish can ___ in the water.（魚會在水裡游泳）空格應填入哪一個字？",
       "choices": [
@@ -418,7 +418,7 @@
     },
     {
       "id": "english-g6-teb-024",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "My father ___ coffee every morning.（我爸爸每天早上喝咖啡）空格應填入哪一個字？",
       "choices": [
@@ -436,7 +436,7 @@
     },
     {
       "id": "english-g6-teb-025",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-reading",
       "type": "choice",
       "prompt": "The ball is under the chair. 句中 under 的意思是什麼？",
       "choices": [
@@ -454,7 +454,7 @@
     },
     {
       "id": "english-g6-teb-026",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "Look at the dark clouds! It ___ rain soon.（看那些烏雲！快要下雨了）空格應填入哪一個字？",
       "choices": [
@@ -472,7 +472,7 @@
     },
     {
       "id": "english-g6-teb-027",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "I want ___ a doctor in the future.（我將來想當醫生）空格應填入哪一個字？",
       "choices": [
@@ -490,7 +490,7 @@
     },
     {
       "id": "english-g6-teb-028",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-tense",
       "type": "choice",
       "prompt": "Yushan (Mt. Jade) is the ___ mountain in Taiwan.（玉山是臺灣最高的山）空格應填入哪一個字？",
       "choices": [
@@ -500,7 +500,7 @@
         "more tall"
       ],
       "answer": 2,
-      "explanation": "句中有 the，又有範圍 in Taiwan（在臺灣），表示「最……」要用最高級 tallest，寫成 the tallest mountain（最高的山）。taller 是比較級，用在兩者相比；原級 tall 不能和 the 一起表示最高級。",
+      "explanation": "句中有 the，又有範圍 in Taiwan（在臺灣），表示「最……」要用最高級 tallest，寫成 the tallest mountain（最高的山，也常說 the highest mountain）。taller 是比較級，用在兩者相比；原級 tall 不能表示「最高」。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -508,7 +508,7 @@
     },
     {
       "id": "english-g6-teb-029",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-dialogue",
       "type": "choice",
       "prompt": "閱讀對話：A: What day is the school picnic?  B: It's on Wednesday, not Tuesday. 請問學校的野餐在星期幾？",
       "choices": [
@@ -526,7 +526,7 @@
     },
     {
       "id": "english-g6-teb-030",
-      "unitId": "english-6-mixed",
+      "unitId": "english-III-reading",
       "type": "choice",
       "prompt": "閱讀短文：Amy gets up at six every day. She eats breakfast and then goes to school by bus. 請問 Amy 怎麼去上學？",
       "choices": [

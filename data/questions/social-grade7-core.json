@@ -1,0 +1,2389 @@
+{
+  "subject": "social",
+  "grade": 7,
+  "questions": [
+    {
+      "id": "social-g7-core-001",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "下圖是臺灣歷史的年代線，標出了政權改變的年份。哪一個統治時期最長？",
+      "choices": [
+        "荷蘭時期",
+        "鄭氏時期",
+        "清帝國時期",
+        "日本時期"
+      ],
+      "answer": 2,
+      "explanation": "用後面的年份減前面的：清帝國1895−1683＝212年，荷蘭38年，鄭氏21年，日本50年。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷A-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"156\" viewBox=\"0 0 340 156\" font-family=\"sans-serif\"><rect width=\"340\" height=\"156\" fill=\"#f7efdb\"/><line x1=\"10\" y1=\"75\" x2=\"330\" y2=\"75\" stroke=\"#33251a\" stroke-width=\"3\"/><circle cx=\"30\" cy=\"75\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"62\" cy=\"75\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"80\" cy=\"75\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"262\" cy=\"75\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"306\" cy=\"75\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><line x1=\"30\" y1=\"75\" x2=\"30\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"62\" y1=\"75\" x2=\"62\" y2=\"102\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"75\" x2=\"80\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"262\" y1=\"75\" x2=\"262\" y2=\"102\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"306\" y1=\"75\" x2=\"306\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"30\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">荷蘭</text><text x=\"30\" y=\"42\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1624</text><text x=\"62\" y=\"120\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">鄭氏</text><text x=\"62\" y=\"140\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1662</text><text x=\"84\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">清帝國</text><text x=\"84\" y=\"42\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1683</text><text x=\"262\" y=\"120\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">日本</text><text x=\"262\" y=\"140\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1895</text><text x=\"300\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">戰後</text><text x=\"300\" y=\"42\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1945</text></svg>"
+    },
+    {
+      "id": "social-g7-core-002",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "學校打算修改服裝規定，學生想表達意見。下面哪一個方式最正當有效？",
+      "choices": [
+        "每天故意穿錯制服表示抗議",
+        "在校門口亂貼匿名的大字報",
+        "請同學一起罷課到規定改變",
+        "透過學生自治組織提案討論"
+      ],
+      "answer": 3,
+      "explanation": "學生自治組織可以收集意見，派代表和學校開會。說清楚理由、依程序進行，意見才容易被認真看待。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ab-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-003",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "「農民採收鳳梨、工廠製成鳳梨罐頭、超市販賣罐頭」，三項活動依序屬於哪一級產業？",
+      "choices": [
+        "第一級、第二級、第三級",
+        "第一級、第三級、第二級",
+        "第三級、第二級、第一級",
+        "第二級、第一級、第三級"
+      ],
+      "answer": 0,
+      "explanation": "直接從自然取得產品是第一級，加工製造是第二級，買賣和服務是第三級。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ae-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-004",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "1966年，政府在高雄設立「加工出口區」。區內工廠主要做什麼事？",
+      "choices": [
+        "挖煤礦供應全國的火車",
+        "把古蹟整修後開放參觀",
+        "種植稻米供應軍隊食用",
+        "進口原料加工後再外銷"
+      ],
+      "answer": 3,
+      "explanation": "工廠用免稅的方式進口原料，僱用很多工人加工，再賣到國外，帶動了臺灣的出口和就業。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Fb-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-005",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "下面哪一種行為，最能表現現代公民「關心公共事務」的德性？",
+      "choices": [
+        "參加討論，提出改善公園的建議",
+        "別人怎麼投票，我就跟著怎麼投",
+        "只在乎自己家門口乾不乾淨",
+        "看到公物壞了，反正不是自己的"
+      ],
+      "answer": 0,
+      "explanation": "公民不只是守法，還願意了解共同的問題、說出理由，並一起想辦法改善。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Aa-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-006",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "下面四句話，哪一句說的是「氣候」，而不是「天氣」？",
+      "choices": [
+        "恆春半島冬季少雨，氣溫偏高",
+        "這個週末花蓮高溫三十四度",
+        "明天清晨苗栗會有濃霧",
+        "剛才那場雷雨下了四十分鐘"
+      ],
+      "answer": 0,
+      "explanation": "氣候是一個地方長時間的平均狀況，常用「季節」「每年」來描述；天氣是短時間的變化，像明天、週末或剛才。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ac-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-007",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "十七世紀，荷蘭東印度公司占領大員（今臺南安平一帶）。這家公司來到亞洲，最主要是為了什麼？",
+      "choices": [
+        "讓荷蘭的窮人有地可種",
+        "尋找適合居住的無人島",
+        "替清廷管理福建的港口",
+        "和中國、日本做生意"
+      ],
+      "answer": 3,
+      "explanation": "荷蘭東印度公司是貿易公司，想用臺灣當據點，買賣生絲、瓷器、鹿皮等貨物。後來招漢人種田，也是為了利益。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Bb-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-008",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "工地裡一位外籍移工受了重傷，有人說：「他不是我們國家的人，不必急著救。」這句話違反了什麼？",
+      "choices": [
+        "人人都有的基本人權",
+        "國家之間的貿易協定",
+        "社團入社的投票規則",
+        "公司訂定的上班時間"
+      ],
+      "answer": 0,
+      "explanation": "生命和健康的權利，不因國籍、種族或身分而不同，所以稱為普世人權。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ad-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-009",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "蔬菜包裝上印著「產銷履歷」和條碼，消費者掃描後最主要能知道什麼？",
+      "choices": [
+        "明天的菜價會漲多少錢",
+        "買菜的人住在哪一個縣市",
+        "這種菜在國外賣得好不好",
+        "在哪裡種、怎麼種出來的"
+      ],
+      "answer": 3,
+      "explanation": "產銷履歷記錄了產地、生產者和用藥等過程，有問題時也追查得到，讓消費者比較安心。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ae-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-010",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "臺灣原住民族早期沒有使用文字，祖先遷徙的故事主要是靠什麼方式一代一代傳下來？",
+      "choices": [
+        "口說和歌謠",
+        "每日的報紙",
+        "石碑上的文字",
+        "官府的公文"
+      ],
+      "answer": 0,
+      "explanation": "族人用說故事、唱歌和祭典把歷史傳給後代，這叫口傳。口傳資料也是研究歷史的重要線索。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ba-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-011",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "看圖上的家庭成員，他們住在同一個屋簷下。這種三代同住的家庭型態稱為什麼？",
+      "choices": [
+        "核心家庭",
+        "單親家庭",
+        "頂客家庭",
+        "折衷家庭"
+      ],
+      "answer": 3,
+      "explanation": "祖父母、父母和未婚的孩子三代同住，叫折衷家庭，也叫三代同堂。核心家庭只有父母和未婚子女兩代。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ba-IV-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><rect x=\"30\" y=\"8\" width=\"280\" height=\"162\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"108\" y=\"22\" width=\"44\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"130\" y=\"42\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">祖父</text><rect x=\"188\" y=\"22\" width=\"44\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"210\" y=\"42\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">祖母</text><line x1=\"152\" y1=\"36\" x2=\"188\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"170\" y1=\"36\" x2=\"170\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"148\" y=\"76\" width=\"44\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">父親</text><rect x=\"228\" y=\"76\" width=\"44\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"250\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">母親</text><line x1=\"192\" y1=\"90\" x2=\"228\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"210\" y1=\"90\" x2=\"210\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"188\" y=\"130\" width=\"44\" height=\"28\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"210\" y=\"150\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">小美</text><text x=\"72\" y=\"150\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">（同住）</text></svg>"
+    },
+    {
+      "id": "social-g7-core-012",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "圖上甲、乙、丙、丁是臺灣四個地勢較低平的地方。哪一個是夾在兩座山脈之間的「花東縱谷」？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "花東縱谷在東部，夾在中央山脈和海岸山脈之間。甲是臺北盆地，乙是嘉南平原，丁是屏東平原。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ab-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect width=\"340\" height=\"188\" fill=\"#c6d9e3\"/><polygon points=\"195.4,10.5 205.3,18 217,25 209,33 210.9,46 205.3,60.5 199.1,76.5 194.4,95.5 187.9,120.5 177.5,138 165.3,158.5 162.9,180.5 157.3,179.5 150.3,157.5 135.2,145.5 125.3,123 129.6,105.5 131,85.5 141.8,71.5 146.5,62 158.3,43 165.8,33 172.3,22.5 181.8,19.5 189.3,16.5\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"193.5\" y1=\"23\" x2=\"147.5\" y2=\"27\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"193.5\" cy=\"23\" r=\"4.5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><rect x=\"136.5\" y=\"18\" width=\"22\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"147.5\" y=\"33\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"138.5\" y1=\"108\" x2=\"78.5\" y2=\"108\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"138.5\" cy=\"108\" r=\"4.5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><rect x=\"67.5\" y=\"99\" width=\"22\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"78.5\" y=\"114\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"184.6\" y1=\"105.5\" x2=\"254.6\" y2=\"111.5\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"184.6\" cy=\"105.5\" r=\"4.5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><rect x=\"243.6\" y=\"102.5\" width=\"22\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"254.6\" y=\"117.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><line x1=\"147.9\" y1=\"143\" x2=\"83.9\" y2=\"151\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"147.9\" cy=\"143\" r=\"4.5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><rect x=\"72.9\" y=\"142\" width=\"22\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"83.9\" y=\"157\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><line x1=\"312\" y1=\"77\" x2=\"312\" y2=\"51\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"312,43 306.3,54.7 317.7,54.7\" fill=\"#33251a\"/><text x=\"312\" y=\"38\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">北</text></svg>"
+    },
+    {
+      "id": "social-g7-core-013",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "清代的臺灣，同一個港口做買賣的商人常組成「郊」。這種組織最像今天的什麼？",
+      "choices": [
+        "法院",
+        "軍隊",
+        "學生社團",
+        "同業公會"
+      ],
+      "answer": 3,
+      "explanation": "「郊」是商人組成的團體，一起訂規則、運貨，也出錢修橋鋪路、蓋廟，和現在的同業公會相近。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ca-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-014",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "小華想參加社區的賞鳥協會。這種民主社會裡的志願結社，最主要的特徵是什麼？",
+      "choices": [
+        "自己決定要不要加入或退出",
+        "一出生就自動成為會員",
+        "加入以後就不能再退出",
+        "政府指派每個人加入一個"
+      ],
+      "answer": 0,
+      "explanation": "志願結社是人們因為共同的興趣或目標，自願組成的團體。家庭則是出生就屬於，不是自己選的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Bb-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-015",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "圖中橫線是赤道，直線是0度經線（本初子午線）。哪一個點的位置是「南緯、東經」？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 3,
+      "explanation": "赤道以南是南緯，0度經線以東是東經，所以要找右下方的點。只看南北或只看東西，都會找錯。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Aa-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"180\" viewBox=\"0 0 340 180\" font-family=\"sans-serif\"><rect width=\"340\" height=\"180\" fill=\"#f7efdb\"/><rect x=\"20\" y=\"10\" width=\"260\" height=\"160\" fill=\"#c6d9e3\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"20\" y1=\"90\" x2=\"280\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"3\"/><line x1=\"150\" y1=\"10\" x2=\"150\" y2=\"170\" stroke=\"#33251a\" stroke-width=\"3\"/><rect x=\"41\" y=\"71\" width=\"34\" height=\"18\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"58\" y=\"84\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">赤道</text><rect x=\"121.8\" y=\"13\" width=\"56.4\" height=\"18\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"150\" y=\"26\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">0度經線</text><circle cx=\"84\" cy=\"48\" r=\"6\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"104\" y=\"54\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"222\" cy=\"48\" r=\"6\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"242\" y=\"54\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"84\" cy=\"134\" r=\"6\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"104\" y=\"140\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"222\" cy=\"134\" r=\"6\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"242\" y=\"140\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><line x1=\"312\" y1=\"103\" x2=\"312\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"312,69 306.3,80.7 317.7,80.7\" fill=\"#33251a\"/><text x=\"312\" y=\"64\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">北</text></svg>"
+    },
+    {
+      "id": "social-g7-core-016",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "鄭成功的軍隊在1661年登陸臺灣。1661年屬於西元第幾世紀？",
+      "choices": [
+        "15世紀",
+        "16世紀",
+        "17世紀",
+        "18世紀"
+      ],
+      "answer": 2,
+      "explanation": "1601到1700年是第17世紀。世紀的數字比年份開頭的兩位數多1，看到16就說16世紀，是最常見的錯誤。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷A-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-017",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "某部落每年一起舉行祭典，族人受傷時，大家輪流幫忙耕作，重要的事也一起商量。由此可見，部落對族人最重要的意義是什麼？",
+      "choices": [
+        "替國家收稅和審判的政府機關",
+        "互相照顧、傳承文化的共同體",
+        "只是地圖上的一個普通地名",
+        "專門替遊客表演歌舞的團體"
+      ],
+      "answer": 1,
+      "explanation": "部落不只是住在一起，還有共同的文化、規範和互助關係，族人也從中得到認同感。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ba-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-018",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "小鎮有便利商店和小診所，想看大醫院或逛百貨公司就要到城市去。這說明城市和小鎮最大的不同是什麼？",
+      "choices": [
+        "城市提供的服務種類更多",
+        "城市的商店開得比較早",
+        "小鎮的居民不需要大醫院",
+        "城市的居民比較喜歡逛街"
+      ],
+      "answer": 0,
+      "explanation": "聚落的等級越高，提供的商品和服務種類越多，服務的範圍也越大。日常用品則在小鎮就買得到。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Af-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-019",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "日治前期，臺灣兒童大多讀「公學校」，日本兒童則讀「小學校」，兩邊的設備和課程不同。這個現象最能反映什麼？",
+      "choices": [
+        "臺灣和日本的學制完全相同",
+        "兩種學校只是名稱寫法不同",
+        "當時的兒童可以自己選學校",
+        "臺灣人和日本人待遇不同"
+      ],
+      "answer": 3,
+      "explanation": "把孩子依身分分開，資源又不一樣，是殖民統治下的差別待遇。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Eb-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-020",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "下面哪一件事，是政府機關在行使「權力」，而不是人民在主張「權利」？",
+      "choices": [
+        "老人依規定申請社會福利補助",
+        "警察對違規的車輛開罰單",
+        "市民在網路上發表自己的意見",
+        "學生對不公平的處分提出申訴"
+      ],
+      "answer": 1,
+      "explanation": "權力由國家依法行使，人民要服從，例如開罰單。申訴、發表意見和申請補助，則是人民可以主張的權利。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ab-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-021",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "某縣去年出生3000人，死亡3800人。如果不計算搬進和搬出的人，這個縣的人口有什麼變化？",
+      "choices": [
+        "減少6800人",
+        "沒有改變",
+        "減少800人",
+        "增加800人"
+      ],
+      "answer": 2,
+      "explanation": "出生減死亡是「自然增加」：3000−3800，少了800人。這是人口老化的地方常見的情形。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ad-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-022",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "下圖是考古遺址的剖面，土層沒有被翻動過。哪一種遺物的年代最早？",
+      "choices": [
+        "鐵刀",
+        "打製石器",
+        "玉耳飾",
+        "青瓷碗"
+      ],
+      "answer": 1,
+      "explanation": "泥土一層一層往上堆，越下面的越早。打製石器在最底層，所以比玉耳飾、鐵刀和青瓷碗都早。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ba-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><defs><pattern id=\"p-plain\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#fbf6e8\"/></pattern><pattern id=\"p-dots\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#f0e2bd\"/><circle cx=\"3\" cy=\"3\" r=\"1.500\" fill=\"#33251a\"/><circle cx=\"9\" cy=\"9\" r=\"1.500\" fill=\"#33251a\"/></pattern><pattern id=\"p-slant\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#dcc48d\"/><path d=\"M-2 14L14 -2\" stroke=\"#33251a\" stroke-width=\"1.400\"/></pattern><pattern id=\"p-cross\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#b98f73\"/><path d=\"M0 0L12 12M12 0L0 12\" stroke=\"#33251a\" stroke-width=\"1.300\"/></pattern></defs><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"170\" y=\"18\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">遺址剖面</text><rect x=\"45\" y=\"26\" width=\"250\" height=\"38\" fill=\"url(#p-plain)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"143\" y=\"36\" width=\"54\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"170\" y=\"51\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">青瓷碗</text><rect x=\"45\" y=\"64\" width=\"250\" height=\"38\" fill=\"url(#p-dots)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"151\" y=\"74\" width=\"38\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"170\" y=\"89\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">鐵刀</text><rect x=\"45\" y=\"102\" width=\"250\" height=\"38\" fill=\"url(#p-slant)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"143\" y=\"112\" width=\"54\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"170\" y=\"127\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">玉耳飾</text><rect x=\"45\" y=\"140\" width=\"250\" height=\"38\" fill=\"url(#p-cross)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"135\" y=\"150\" width=\"70\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"170\" y=\"165\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">打製石器</text></svg>"
+    },
+    {
+      "id": "social-g7-core-023",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "樓上住戶半夜拖動椅子，吵得樓下睡不著。樓下住戶第一步怎麼做最合適？",
+      "choices": [
+        "平和地說明情況，請他改善",
+        "把他的車輪放氣，給他教訓",
+        "在電梯張貼罵他的紙條",
+        "半夜也用棍子敲天花板"
+      ],
+      "answer": 0,
+      "explanation": "對方可能不知道聲音這麼大。先溝通，沒有改善再請管理員或調解委員會協助。報復只會讓衝突變大。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ca-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-024",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "從前某地的海邊地勢平緩、沙灘寬廣，但是港口常被泥沙填滿，大船進不來。這種海岸屬於哪一類？",
+      "choices": [
+        "斷層海岸",
+        "珊瑚礁海岸",
+        "岩岸",
+        "沙岸"
+      ],
+      "answer": 3,
+      "explanation": "沙岸由泥沙堆積而成，海水淺、坡度緩，適合晒鹽或養殖，卻不容易發展大型港口。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ab-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-025",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "阿公的畢業證書上寫著「民國五十年」。民國元年是1912年，民國五十年是西元幾年？",
+      "choices": [
+        "1950年",
+        "1960年",
+        "1961年",
+        "1962年"
+      ],
+      "answer": 2,
+      "explanation": "民國年加上1911，就是西元年：50＋1911＝1961。直接加1912會多算一年。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷A-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-026",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "幾個好朋友對小傑說：「不抽一口，就不是我們的人。」小傑最合適的做法是什麼？",
+      "choices": [
+        "抽一口就好，免得失去朋友",
+        "叫他們去找班上別的同學抽",
+        "先答應，等以後再慢慢戒掉",
+        "堅定拒絕，並另找朋友支持"
+      ],
+      "answer": 3,
+      "explanation": "這是同儕壓力。真正的朋友會尊重你的決定，菸也會傷害健康，還可以把情況告訴師長。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Bb-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-027",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "桃園一帶有一種地形：頂部寬廣平坦，四周的邊坡卻突然變陡。這種地形稱為什麼？",
+      "choices": [
+        "丘陵",
+        "臺地",
+        "盆地",
+        "平原"
+      ],
+      "answer": 1,
+      "explanation": "臺地像一張桌子，上面平、邊緣陡。盆地是四周高、中間低；丘陵則高高低低，頂部不平坦。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ab-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-028",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "臺灣在戒嚴時期（1949到1987年），人民的哪一種自由受到最明顯的限制？",
+      "choices": [
+        "和家人一起過年",
+        "家裡種什麼花草",
+        "集會、結社和辦報",
+        "到市場買菜賣菜"
+      ],
+      "answer": 2,
+      "explanation": "戒嚴時期不能自由組成政黨、辦新的報紙，集會也受限制。1987年解嚴後，這些限制才陸續放寬。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Fa-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-029",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "投票時，選民要在有布幕遮住的地方圈選，也不能拍下自己的選票。這是為了符合哪一項選舉原則？",
+      "choices": [
+        "祕密",
+        "直接",
+        "普通",
+        "平等"
+      ],
+      "answer": 0,
+      "explanation": "祕密投票讓別人不知道你投給誰，就不怕被威脅或收買。「平等」指每人一票、每票價值相同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Cc-IV-3"
+      ]
+    },
+    {
+      "id": "social-g7-core-030",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "許多貨輪從東北亞開往東南亞和歐洲，途中會在高雄港轉運貨物。這和臺灣的哪一項位置特性最有關係？",
+      "choices": [
+        "位在西太平洋的航運要道",
+        "位在歐亞大陸的正中央",
+        "位在南半球的熱帶海域",
+        "位在大西洋的主要航線上"
+      ],
+      "answer": 0,
+      "explanation": "臺灣在東亞島弧的中間，連接東北亞和東南亞，適合當貨物的轉運站。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Aa-IV-3"
+      ]
+    },
+    {
+      "id": "social-g7-core-031",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "日治時期，日本把臺灣生產的米和糖大量運回國內。日本改良稻米和甘蔗，最主要的目的是什麼？",
+      "choices": [
+        "和歐洲各國交換機器",
+        "供應日本國內的需要",
+        "使臺灣人吃得更飽",
+        "讓臺灣農民先富起來"
+      ],
+      "answer": 1,
+      "explanation": "當時日本發展工業，需要糧食和糖，所以把臺灣當成農產的供應地。臺灣的農業進步了，獲利多半歸日本。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ea-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-032",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "下面哪一種行為只是「沒有禮貌」，通常不會受到法律處罰？",
+      "choices": [
+        "騎機車不戴安全帽",
+        "把垃圾丟在馬路上",
+        "拿走店裡沒付錢的筆",
+        "遇見熟人不打招呼"
+      ],
+      "answer": 3,
+      "explanation": "打招呼屬於習慣和禮節，違反時頂多被別人批評。其他三項都有法律規定，會受到處罰。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Bc-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-033",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "每年五、六月，臺灣常連續下好幾天的雨，東西容易發霉。造成這種天氣的主要原因是什麼？",
+      "choices": [
+        "東北季風翻過高山",
+        "颱風在外海形成",
+        "鋒面在臺灣附近停留",
+        "海風和陸風互相交替"
+      ],
+      "answer": 2,
+      "explanation": "春夏之交，冷暖空氣勢力相當，形成滯留的鋒面，雨就下個不停，稱為梅雨。颱風多在夏秋季。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ac-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-034",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "考古學家在遺址裡挖到一大堆貝殼，還夾雜著魚骨和陶片。這種「貝塚」最能幫助我們了解史前人的什麼？",
+      "choices": [
+        "吃些什麼食物",
+        "信仰哪一種神",
+        "怎樣選出領袖",
+        "說的是哪種語言"
+      ],
+      "answer": 0,
+      "explanation": "貝塚是史前人吃完貝類後丟棄的地方，可以看出他們的食物和生活環境。語言和想法很難從貝殼得知。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ba-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-035",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "看圖上的親屬關係。「林志明」和小安是哪一種親屬？",
+      "choices": [
+        "有血緣關係的血親",
+        "因婚姻而產生的姻親",
+        "沒有任何親屬關係",
+        "因收養產生的血親"
+      ],
+      "answer": 1,
+      "explanation": "志明是阿姨的丈夫，小安要叫他姨丈，兩人沒有血緣，是透過阿姨的婚姻才成為親屬，所以是姻親。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ba-IV-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><rect x=\"108\" y=\"12\" width=\"44\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"130\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">外公</text><rect x=\"188\" y=\"12\" width=\"44\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"210\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">外婆</text><line x1=\"152\" y1=\"26\" x2=\"188\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"170\" y1=\"26\" x2=\"170\" y2=\"60\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"110\" y1=\"60\" x2=\"220\" y2=\"60\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"110\" y1=\"60\" x2=\"110\" y2=\"80\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"220\" y1=\"60\" x2=\"220\" y2=\"80\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"88\" y=\"80\" width=\"44\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"110\" y=\"100\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">媽媽</text><rect x=\"198\" y=\"80\" width=\"44\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"220\" y=\"100\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">阿姨</text><rect x=\"12\" y=\"80\" width=\"44\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"34\" y=\"100\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">爸爸</text><rect x=\"270\" y=\"80\" width=\"60\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"300\" y=\"100\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">林志明</text><line x1=\"56\" y1=\"94\" x2=\"88\" y2=\"94\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"242\" y1=\"94\" x2=\"270\" y2=\"94\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"72\" y1=\"94\" x2=\"72\" y2=\"148\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"50\" y=\"148\" width=\"44\" height=\"28\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"72\" y=\"168\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">小安</text><text x=\"236\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">橫線：夫妻　直線：親子</text></svg>"
+    },
+    {
+      "id": "social-g7-core-036",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "某市市中心的房價不斷上升，外圍的三個鎮則蓋起許多大樓，早上通往市區的路大排長龍。最先能減輕塞車的做法是什麼？",
+      "choices": [
+        "在市中心蓋更多停車場",
+        "再開一條路到更遠的鎮",
+        "增加外圍到市區的大眾運輸",
+        "讓市區的房價再漲一些"
+      ],
+      "answer": 2,
+      "explanation": "大家住外圍、到市區上班，上下班的方向集中。加開公車、鐵路，一次載更多人，路上的車就能減少。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Af-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-037",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "清廷曾在漢人和原住民的居住地之間挖溝、堆土，畫出一條界線，稱為「土牛溝」。官方設界最主要的用意是什麼？",
+      "choices": [
+        "把水牛圈在一起方便照顧",
+        "標出鐵路將要經過的地方",
+        "讓農田的灌溉用水更充足",
+        "防止漢人越界、引起衝突"
+      ],
+      "answer": 3,
+      "explanation": "清廷怕漢人進入原住民的土地引發糾紛，所以設立界線。但是越界開墾仍不斷發生，原住民的土地越來越少。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ca-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-038",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "從前許多學校規定學生頭髮的長度，現在大多不再用處罰來管頭髮。這種改變最能說明什麼？",
+      "choices": [
+        "現在的學校不再有任何規定",
+        "社會規範會隨時代觀念調整",
+        "以前的學生都比較不守規矩",
+        "規範一改變，社會就會大亂"
+      ],
+      "answer": 1,
+      "explanation": "大家越來越重視學生的身體自主，規範就跟著修改。規範會改變，但不表示不需要規範。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Bc-IV-3"
+      ]
+    },
+    {
+      "id": "social-g7-core-039",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "下圖是某地區的人口金字塔，數字的單位是千人。依照圖中的形狀，當地政府最先需要增加哪一項設施？",
+      "choices": [
+        "托兒所和小學",
+        "大型博物館",
+        "銀髮族日照中心",
+        "安養中心"
+      ],
+      "answer": 0,
+      "explanation": "圖的底部最寬，表示小孩很多，往上越來越窄，老人很少。所以最先需要托育和學校，而不是安養設施。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ad-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"110\" y=\"16\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">男</text><text x=\"230\" y=\"16\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">女</text><rect x=\"32\" y=\"134\" width=\"104\" height=\"22\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"134\" width=\"99\" height=\"22\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"150\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">0–14</text><text x=\"28\" y=\"150\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">42</text><text x=\"307\" y=\"150\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">40</text><rect x=\"61.7\" y=\"108\" width=\"74.3\" height=\"22\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"108\" width=\"71.8\" height=\"22\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"124\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">15–29</text><text x=\"57.7\" y=\"124\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><text x=\"279.8\" y=\"124\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">29</text><rect x=\"86.5\" y=\"82\" width=\"49.5\" height=\"22\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"82\" width=\"49.5\" height=\"22\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"98\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">30–44</text><text x=\"82.5\" y=\"98\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><text x=\"257.5\" y=\"98\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">20</text><rect x=\"106.3\" y=\"56\" width=\"29.7\" height=\"22\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"56\" width=\"32.2\" height=\"22\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"72\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">45–59</text><text x=\"102.3\" y=\"72\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">12</text><text x=\"240.2\" y=\"72\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">13</text><rect x=\"123.6\" y=\"30\" width=\"12.4\" height=\"22\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"30\" width=\"14.9\" height=\"22\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"46\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">60以上</text><text x=\"119.6\" y=\"46\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">5</text><text x=\"222.9\" y=\"46\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">6</text><line x1=\"4\" y1=\"158\" x2=\"336\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"180\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">單位：千人</text></svg>"
+    },
+    {
+      "id": "social-g7-core-040",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "1935年，總督府舉辦「始政四十周年記念臺灣博覽會」，展出工業、交通和教育的成果，吸引兩百多萬人次參觀。官方舉辦的主要目的是什麼？",
+      "choices": [
+        "紀念臺灣民主國的成立",
+        "反對日本政府增加稅收",
+        "慶祝第二次世界大戰結束",
+        "宣揚日本統治臺灣的成績"
+      ],
+      "answer": 3,
+      "explanation": "從名稱就看得出來：「始政四十周年」是從1895年日本開始統治算起。展覽的內容由官方挑選，會強調好的一面。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Eb-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-041",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "一位富翁說：「我繳的稅比別人多，投票時應該讓我投十票。」他的想法違反了哪一項選舉原則？",
+      "choices": [
+        "直接",
+        "祕密",
+        "平等",
+        "普通"
+      ],
+      "answer": 2,
+      "explanation": "平等原則是一人一票、每一票價值相同，不因財富、地位而不同。「普通」是指符合年齡等條件的公民都能投票。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Cc-IV-3"
+      ]
+    },
+    {
+      "id": "social-g7-core-042",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "水庫的蓄水量一年比一年少，工程人員發現不是漏水，而是上游的泥沙不斷堆進來。從「源頭」改善的做法是哪一項？",
+      "choices": [
+        "請下游居民少用一點水",
+        "定期派船挖出底部的泥",
+        "做好上游山坡的水土保持",
+        "把水庫的牆再加高一些"
+      ],
+      "answer": 2,
+      "explanation": "山坡有植物抓住土壤，泥沙就比較不會沖進水庫。清除淤泥有幫助，卻是在問題發生後才處理。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ac-IV-3"
+      ]
+    },
+    {
+      "id": "social-g7-core-043",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "十七世紀，臺灣中部有一位「大肚王」，能號令許多個平埔族的村社，荷蘭人也曾派兵和他交戰。這件事最能反駁哪一種說法？",
+      "choices": [
+        "當時的原住民只有零散的小村子",
+        "當時的平埔族住在中部平原一帶",
+        "當時的臺灣已有許多不同的族群",
+        "當時的荷蘭人想擴大自己的統治"
+      ],
+      "answer": 0,
+      "explanation": "大肚王的例子說明，當時已經有跨村社的政治組織。臺灣的歷史並不是等外國人來了才開始。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ba-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-044",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "看表，這是一家四口平日做家事的時間。爸媽都在上班。怎麼調整最能讓分工更公平？",
+      "choices": [
+        "讓媽媽提早一小時起床做完",
+        "把洗碗和倒垃圾分給其他人",
+        "等媽媽請假時再一次做完",
+        "買一臺更好的洗衣機給媽媽"
+      ],
+      "answer": 1,
+      "explanation": "媽媽做了150分鐘，其他三人合起來才40分鐘。兩個人都上班，家事就不該只落在一個人身上。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ba-IV-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"25.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">家人</text><text x=\"153.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">做的家事</text><text x=\"297.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">每天時間</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"25.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">媽媽</text><text x=\"153.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">煮飯、洗碗、洗衣、倒垃圾</text><text x=\"297.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">150分</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"25.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">爸爸</text><text x=\"153.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">偶爾拖地</text><text x=\"297.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20分</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"25.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">姊姊</text><text x=\"153.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">摺自己的衣服</text><text x=\"297.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10分</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"25.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">弟弟</text><text x=\"153.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">餵魚</text><text x=\"297.4\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10分</text><line x1=\"47.8\" y1=\"4\" x2=\"47.8\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"258.7\" y1=\"4\" x2=\"258.7\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-core-045",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "臺灣平地小、工資高，稻米的成本比許多國家高。下面哪一種做法最符合「提高農產品的價值」？",
+      "choices": [
+        "把更多山坡地改種水稻",
+        "把米放在倉庫不賣出去",
+        "降低米的品質，壓低售價",
+        "培育有特色的米，做成禮盒"
+      ],
+      "answer": 3,
+      "explanation": "比價格比不過大面積生產的國家，就要比品質、特色和服務。開墾更多山坡地，反而會破壞水土保持。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ae-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-046",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "原住民族過去被官方稱為「山胞」，經過多年爭取，1994年憲法增修條文才改稱「原住民」。爭取改名最重要的意義是什麼？",
+      "choices": [
+        "讓原住民都搬到平地住",
+        "由自己決定怎麼被稱呼",
+        "讓各族改說同一種語言",
+        "讓政府更容易統計人數"
+      ],
+      "answer": 1,
+      "explanation": "「山胞」是別人取的，也不正確，因為許多族人並不住在山上。用自己認同的名稱，是尊嚴和權利的問題。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Fa-IV-3"
+      ]
+    },
+    {
+      "id": "social-g7-core-047",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "有店家在門口公布偷竊者的照片，並寫著「慣竊，見一次打一次」。關於這種做法，哪一個說法最合適？",
+      "choices": [
+        "只要沒有真的打人，就完全合法",
+        "他偷東西，就不再有任何人權",
+        "可以報警處理，但不該公開羞辱",
+        "只要照片是真的，就可以公開張貼"
+      ],
+      "answer": 2,
+      "explanation": "偷竊要由警察和法院處理。犯錯的人仍有人格尊嚴，公開照片、鼓勵打人，可能反而讓店家觸法。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ad-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-048",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "下表是某市一年的人口資料。這個市的總人口有什麼變化？",
+      "choices": [
+        "減少500人",
+        "增加1300人",
+        "增加1800人",
+        "增加2300人"
+      ],
+      "answer": 1,
+      "explanation": "自然增加是2500−3000＝−500人，社會增加是3000−1200＝1800人，合起來增加1300人。只算一種就會答錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ad-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"118\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">項目</text><text x=\"284\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">人數</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"118\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">出生</text><text x=\"284\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2500</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"118\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">死亡</text><text x=\"284\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3000</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"118\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">從外地搬進來</text><text x=\"284\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3000</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"118\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">搬到外地去</text><text x=\"284\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1200</text><line x1=\"231.9\" y1=\"4\" x2=\"231.9\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-core-049",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "下圖是十七世紀荷蘭人的貿易路線。從圖上看，當時的大員（今臺南安平）扮演什麼角色？",
+      "choices": [
+        "各地貨物的轉運站",
+        "白銀最多的開採地",
+        "生絲和瓷器的原產地",
+        "只輸入貨物的市場"
+      ],
+      "answer": 0,
+      "explanation": "生絲和瓷器從中國運到大員，再送往日本和歐洲；白銀則從日本運來。貨物在這裡集中、轉送。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Bb-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><rect x=\"0\" y=\"0\" width=\"340\" height=\"186\" fill=\"#c6d9e3\" stroke=\"#33251a\" stroke-width=\"0\"/><rect x=\"30\" y=\"46\" width=\"44\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"52\" y=\"66\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">中國</text><rect x=\"228\" y=\"16\" width=\"44\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"250\" y=\"36\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">日本</text><rect x=\"148\" y=\"90\" width=\"44\" height=\"28\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"110\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">大員</text><rect x=\"200\" y=\"146\" width=\"124\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"262\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">巴達維亞、歐洲</text><line x1=\"78\" y1=\"68\" x2=\"136.6\" y2=\"92.9\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"144,96 135.4,86.2 131,96.6\" fill=\"#33251a\"/><text x=\"80\" y=\"106\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">生絲、瓷器</text><line x1=\"188\" y1=\"88\" x2=\"226.1\" y2=\"53.4\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"232,48 219.5,51.7 227.1,60.1\" fill=\"#33251a\"/><text x=\"160\" y=\"58\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">鹿皮、生絲</text><line x1=\"262\" y1=\"48\" x2=\"211.9\" y2=\"94.6\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"206,100 218.4,96.2 210.7,87.9\" fill=\"#33251a\"/><text x=\"262\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">白銀</text><line x1=\"182\" y1=\"120\" x2=\"207.6\" y2=\"139.2\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"214,144 208,132.5 201.2,141.5\" fill=\"#33251a\"/><text x=\"148\" y=\"148\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">生絲、瓷器</text></svg>"
+    },
+    {
+      "id": "social-g7-core-050",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "表決後，甲案以二十票對十五票通過。支持乙案的小文說：「我會照做，也會繼續說明乙案的優點。」哪一個評論最恰當？",
+      "choices": [
+        "他輸了，就不能再談乙案的優點",
+        "他不服從多數，應該要受到處罰",
+        "他應該拒絕執行甲案，才算堅持",
+        "他既遵守決定，也保有表達自由"
+      ],
+      "answer": 3,
+      "explanation": "民主講求服從多數、尊重少數。少數的一方要遵守決議，但仍然可以繼續說服別人，下次再提案。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Cc-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-051",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "某縣全縣平均每平方公里只住70人，但小美到縣裡的平原小鎮，卻覺得人很多、房子很密。最合理的解釋是什麼？",
+      "choices": [
+        "縣民集中在小塊平原上",
+        "小美去的那天剛好放假",
+        "平均數一定比實際大",
+        "縣政府把人口算錯了"
+      ],
+      "answer": 0,
+      "explanation": "人口密度是把全縣面積平均計算。山地占了大部分又少人居住，平均就很低，但平原上可以很擁擠。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Af-IV-3"
+      ]
+    },
+    {
+      "id": "social-g7-core-052",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "清代客家歌謠〈渡臺悲歌〉唱著：「勸君切莫過臺灣，臺灣恰似鬼門關。」作者主要想表達什麼？",
+      "choices": [
+        "臺灣的風景比家鄉優美",
+        "官府歡迎大家搬來臺灣",
+        "臺灣的廟會熱鬧又好玩",
+        "渡海來臺的危險和艱苦"
+      ],
+      "answer": 3,
+      "explanation": "「鬼門關」比喻去了可能回不來。船隻容易遇難，來臺後生活又苦，作者勸人想清楚。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Cb-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-053",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "小芸做海報時，在網路上看到一位攝影師的照片，想直接拿來印在要販賣的明信片上。她應該怎麼做？",
+      "choices": [
+        "寫上「網路圖片」就行",
+        "先取得攝影師的同意",
+        "把照片改成黑白就行",
+        "只賣五十張以內就行"
+      ],
+      "answer": 1,
+      "explanation": "照片是別人的創作，受著作權保護。要拿來販賣，一定要先得到同意；改顏色或數量少，都不能代替同意。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Bj-IV-4"
+      ]
+    },
+    {
+      "id": "social-g7-core-054",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "臺灣的能源大多從國外用船運來。如果海上運輸中斷好幾個月，最先受到影響的會是什麼？",
+      "choices": [
+        "山區的原始森林",
+        "國內採收的青菜",
+        "發電和工廠生產",
+        "水庫儲存的水量"
+      ],
+      "answer": 2,
+      "explanation": "煤、石油和天然氣多靠進口，存量用完，發電和工業就會受影響。所以要注意能源的儲存、來源和自己能生產多少。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ae-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-055",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "1900年，黃玉階等人成立「天然足會」，鼓勵婦女不再纏足；十多年後，官方也下令禁止。這項改變對婦女最直接的影響是什麼？",
+      "choices": [
+        "行動方便，能走出家門",
+        "可以自己選擇結婚對象",
+        "從此有了投票的權利",
+        "都能到日本念大學了"
+      ],
+      "answer": 0,
+      "explanation": "纏足讓腳變形，走路很痛苦。放足以後，婦女比較容易上學、工作。投票等其他權利，還要更久才爭取到。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Eb-IV-3"
+      ]
+    },
+    {
+      "id": "social-g7-core-056",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "十歲的小安常被單獨留在家好幾天，沒有人準備三餐。爸媽說：「我們家的事，別人管不著。」哪一個說法正確？",
+      "choices": [
+        "只有打人才算沒有照顧好孩子",
+        "父母有保護教養孩子的責任",
+        "孩子是父母的，怎麼對待都行",
+        "小安滿十八歲後才能請人幫忙"
+      ],
+      "answer": 1,
+      "explanation": "親子之間有權利，也有義務。父母沒有好好照顧，孩子可能有危險時，政府依法可以介入保護。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ba-IV-3"
+      ]
+    },
+    {
+      "id": "social-g7-core-057",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "下表是四個氣象站1991到2020年的平均雨量。其中一個是基隆，應該是哪一個？",
+      "choices": [
+        "甲站",
+        "乙站",
+        "丙站",
+        "丁站"
+      ],
+      "answer": 0,
+      "explanation": "基隆冬天在東北季風的迎風面，冬雨比夏雨還多，只有甲站符合。乙站冬天極乾、夏天多雨，是高雄。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ac-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><text x=\"170\" y=\"19\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">平均雨量（毫米）</text><rect x=\"4\" y=\"26\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"34.3\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">氣象站</text><text x=\"134.9\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">冬季（12–2月）</text><text x=\"270.6\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">夏季（6–8月）</text><line x1=\"4\" y1=\"58\" x2=\"336\" y2=\"58\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"34.3\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲站</text><text x=\"134.9\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1034</text><text x=\"270.6\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">621</text><line x1=\"4\" y1=\"90\" x2=\"336\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"34.3\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙站</text><text x=\"134.9\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">56</text><text x=\"270.6\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1306</text><line x1=\"4\" y1=\"122\" x2=\"336\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"34.3\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙站</text><text x=\"134.9\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">216</text><text x=\"270.6\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">623</text><line x1=\"4\" y1=\"154\" x2=\"336\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"34.3\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁站</text><text x=\"134.9\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">87</text><text x=\"270.6\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">541</text><line x1=\"64.6\" y1=\"26\" x2=\"64.6\" y2=\"186\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"205.3\" y1=\"26\" x2=\"205.3\" y2=\"186\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"26\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-core-058",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "下表是日治時期臺灣兒童讀小學的比例。根據這張表，哪一個說法正確？",
+      "choices": [
+        "1920年已有過半數兒童上學",
+        "1940年所有的兒童都已經上學",
+        "1940年仍有約四成兒童沒上學",
+        "1930年比1920年增加了約三成"
+      ],
+      "answer": 2,
+      "explanation": "1940年是58%，沒上學的約42%。1920到1930年只從25%升到33%，增加了8個百分點。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Eb-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"47.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">年</text><text x=\"213.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">臺灣兒童的就學率</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1920</text><text x=\"213.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">約25%</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1930</text><text x=\"213.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">約33%</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1940</text><text x=\"213.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">約58%</text><line x1=\"90.2\" y1=\"4\" x2=\"90.2\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-core-059",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "班上40人投票選校外教學地點，規定「得票超過出席人數的一半才通過」，今天全班出席。看表，下一步怎麼做最符合規定？",
+      "choices": [
+        "直接去得票最多的動物園",
+        "把動物園和海邊的票相加",
+        "四個地點都取消，留在學校",
+        "取前兩名，再投一次"
+      ],
+      "answer": 3,
+      "explanation": "要超過20票才通過，動物園只有16票，沒有過半。通常會就得票最高的兩個再投一次，讓結果得到多數人支持。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Cc-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"87\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">地點</text><text x=\"253\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">得票數</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"87\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">動物園</text><text x=\"253\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">16</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"87\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">海邊</text><text x=\"253\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"87\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">科學館</text><text x=\"253\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"87\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">農場</text><text x=\"253\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4</text><line x1=\"170\" y1=\"4\" x2=\"170\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-core-060",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "我國的經濟海域從海岸的基線往外算，最多到200浬。一艘外國漁船想在離基線100浬的海上捕魚，哪一個說法正確？",
+      "choices": [
+        "那裡是領海，不能經過",
+        "那裡是公海，誰都能捕",
+        "只要白天捕魚就可以",
+        "要先得到我國的許可"
+      ],
+      "answer": 3,
+      "explanation": "領海是12浬以內。100浬在領海外、經濟海域內，船可以航行通過，但是捕魚等資源利用要經我國同意。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ab-IV-3"
+      ]
+    },
+    {
+      "id": "social-g7-core-061",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "有一份1759年的土地契約，用羅馬字母拼寫臺南平埔族的語言，稱為「新港文書」。荷蘭人在1662年已離開臺灣。這最能說明什麼？",
+      "choices": [
+        "平埔族的語言和荷蘭語相同",
+        "這份契約一定是後人偽造的",
+        "荷蘭人教的文字繼續被使用",
+        "荷蘭人在1759年又統治臺灣"
+      ],
+      "answer": 2,
+      "explanation": "荷蘭傳教士教平埔族用羅馬字母書寫。統治者離開快一百年了，族人仍用這種文字寫契約，保護自己的土地。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Bb-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-062",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "市政府打算拓寬一條老街，先公開計畫內容，再舉辦公聽會。這樣做最主要的理由是什麼？",
+      "choices": [
+        "讓受影響的人了解並表達意見",
+        "讓拓寬工程可以立刻動工",
+        "讓反對的人以後不能再發言",
+        "讓市政府不必負擔工程費用"
+      ],
+      "answer": 0,
+      "explanation": "政策會影響居民的生活和財產。先把資訊公開，聽取意見，決定才會周全，也比較能得到支持。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ca-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-063",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "甲地圖的比例尺是1：5000，乙地圖是1：100000，兩張紙一樣大。想找出住家附近每一條巷子，該用哪一張？",
+      "choices": [
+        "甲，畫的範圍大、內容詳細",
+        "甲，畫的範圍小、內容詳細",
+        "乙，畫的範圍大、內容簡略",
+        "乙，畫的範圍小、內容詳細"
+      ],
+      "answer": 1,
+      "explanation": "1：5000是把實際縮小5000倍，縮得比較少，所以看得到巷子，但是範圍小。乙圖適合看整個縣市。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Aa-IV-4"
+      ]
+    },
+    {
+      "id": "social-g7-core-064",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "1970年代，有些鄉鎮鼓勵「客廳即工廠」：許多媽媽在家裡組裝玩具、燈飾，再交給工廠外銷。這種做法最能反映當時的什麼情形？",
+      "choices": [
+        "農業的收入高過工業",
+        "工廠全都搬到國外了",
+        "出口工業需要大量人手",
+        "臺灣人都不再買玩具"
+      ],
+      "answer": 2,
+      "explanation": "當時臺灣大量外銷輕工業產品，工廠人手不夠，就把簡單的工作分給家庭，也增加了家裡的收入。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Fb-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-065",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "阿廷的社群網站上，每一則貼文都支持他的看法，他就說：「大家都贊成。」他最可能忽略了什麼？",
+      "choices": [
+        "網路上的意見全都是假的",
+        "平臺會推送他喜歡的內容",
+        "平臺上每個人都用真實姓名",
+        "贊成的人都已經投過票了"
+      ],
+      "answer": 1,
+      "explanation": "社群平臺會依照你的喜好挑選內容，所以看到的意見很相似，不能代表全體。要主動看看不同的來源。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Cb-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-066",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "同樣是農村，甲地到處都有水源，農家分散在各自的田邊；乙地水井少，大家的房子就擠在一起。造成差別的主要因素是什麼？",
+      "choices": [
+        "取得用水的難易",
+        "離海邊的遠近",
+        "作物價格的高低",
+        "農民年齡的高低"
+      ],
+      "answer": 0,
+      "explanation": "水源到處都有，就能住在田邊，形成散村；水源少，大家圍著水井住，形成集村。防禦和開墾方式也會有影響。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Af-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-067",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "阿公說，他小時候穿過用麵粉袋做的內褲，上面還印著「中美合作」。這種麵粉袋最可能是從哪裡來的？",
+      "choices": [
+        "清朝末年劉銘傳買的機器",
+        "1980年代新竹園區的產品",
+        "日治時期總督府發的制服",
+        "1950年代美國援助的物資"
+      ],
+      "answer": 3,
+      "explanation": "1950年代起，美國提供臺灣麵粉、棉花等物資，稱為「美援」。當時物資缺乏，麵粉袋也捨不得丟。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Fb-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-068",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "下表整理四種社會規範。空格裡最適合填入哪一項？",
+      "choices": [
+        "國家依法處罰",
+        "被信徒勸告改過",
+        "受到親友的責備",
+        "心裡覺得不安"
+      ],
+      "answer": 0,
+      "explanation": "法律由國家制定，違反時由政府機關依法處罰。這是法律和風俗、道德、宗教最大的不同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Bc-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"57.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">規範</text><text x=\"223.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">違反時的主要後果</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"57.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">風俗習慣</text><text x=\"223.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">別人覺得奇怪、批評</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"57.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">道德</text><text x=\"223.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">良心不安、受到責備</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"57.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">宗教規範</text><text x=\"223.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">受到信徒和戒律約束</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"57.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">法律</text><text x=\"223.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">（　　　　）</text><line x1=\"111.8\" y1=\"4\" x2=\"111.8\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-core-069",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "臺灣採用東經120度的時間，每差15度經線，時間差1小時。0度經線的地方是中午12時，臺灣是幾點？",
+      "choices": [
+        "下午3時",
+        "凌晨4時",
+        "晚上8時",
+        "午夜12時"
+      ],
+      "answer": 2,
+      "explanation": "120÷15＝8，差8小時。臺灣在東邊，比較早看到太陽，所以時間要加，是晚上8時。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Aa-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-core-070",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "清代有一句俗語：「一府、二鹿、三艋舺。」配合下圖，可以看出當時繁榮的港市怎麼變化？",
+      "choices": [
+        "由北往南，依序興起",
+        "由南往北，依序興起",
+        "由東往西，依序興起",
+        "三個城市一直沒有改變"
+      ],
+      "answer": 1,
+      "explanation": "「府」是臺南，「鹿」是鹿港，「艋舺」在今天的臺北萬華。這和開墾由南往北，以及各地港口的興起有關。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ca-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect width=\"340\" height=\"188\" fill=\"#c6d9e3\"/><polygon points=\"195.4,10.5 205.3,18 217,25 209,33 210.9,46 205.3,60.5 199.1,76.5 194.4,95.5 187.9,120.5 177.5,138 165.3,158.5 162.9,180.5 157.3,179.5 150.3,157.5 135.2,145.5 125.3,123 129.6,105.5 131,85.5 141.8,71.5 146.5,62 158.3,43 165.8,33 172.3,22.5 181.8,19.5 189.3,16.5\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"131.5\" y1=\"125.5\" x2=\"71.5\" y2=\"131.5\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"131.5\" cy=\"125.5\" r=\"4.5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><rect x=\"52.5\" y=\"122.5\" width=\"38\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"71.5\" y=\"137.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">一府</text><line x1=\"142.7\" y1=\"72.5\" x2=\"82.7\" y2=\"66.5\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"142.7\" cy=\"72.5\" r=\"4.5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><rect x=\"63.7\" y=\"57.5\" width=\"38\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"82.7\" y=\"72.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">二鹿</text><line x1=\"193\" y1=\"24\" x2=\"119\" y2=\"24\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"193\" cy=\"24\" r=\"4.5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><rect x=\"92\" y=\"15\" width=\"54\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"119\" y=\"30\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">三艋舺</text><line x1=\"300\" y1=\"77\" x2=\"300\" y2=\"51\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"300,43 294.3,54.7 305.7,54.7\" fill=\"#33251a\"/><text x=\"300\" y=\"38\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">北</text></svg>"
+    },
+    {
+      "id": "social-g7-core-071",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "十幾個家長組成「安全上學聯盟」，記錄危險路口、向市政府提出改善建議，最後促成加設紅綠燈。這件事最能說明什麼？",
+      "choices": [
+        "民間團體可以代替法院判案",
+        "只有政治人物才能提出建議",
+        "人數不夠多，政府就不理會",
+        "民間團體能影響公共事務"
+      ],
+      "answer": 3,
+      "explanation": "志願組成的團體能集合力量、蒐集證據，把大家的需要傳達給政府，讓公共生活變得更好。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Bb-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-core-072",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "看圖上的等高線（單位：公尺）。這座山的哪一側坡度最陡？",
+      "choices": [
+        "東側",
+        "西側",
+        "南側",
+        "北側"
+      ],
+      "answer": 1,
+      "explanation": "等高線越密，表示同樣的水平距離要爬得越高，坡度越陡。西側的線擠在一起，東側最疏、最平緩。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ab-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><ellipse cx=\"158\" cy=\"94\" rx=\"142\" ry=\"84\" fill=\"#c9d3a5\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"138\" cy=\"94\" rx=\"110\" ry=\"64\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"118\" cy=\"94\" rx=\"80\" ry=\"44\" fill=\"#d9c59a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"98\" cy=\"94\" rx=\"50\" ry=\"24\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"274\" y=\"99\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">100</text><text x=\"222\" y=\"99\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">200</text><text x=\"172\" y=\"99\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">300</text><text x=\"126\" y=\"99\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">400</text><circle cx=\"84\" cy=\"94\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"84\" y=\"86\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">山頂</text><line x1=\"320\" y1=\"77\" x2=\"320\" y2=\"51\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"320,43 314.3,54.7 325.7,54.7\" fill=\"#33251a\"/><text x=\"320\" y=\"38\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">北</text></svg>"
+    },
+    {
+      "id": "social-g7-core-073",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "1987年11月，政府開放民眾到中國大陸探親。許多老兵隔了將近四十年，才第一次回到家鄉。為什麼會分隔這麼久？",
+      "choices": [
+        "日治時期規定臺灣人不准出國",
+        "當時還沒有發明飛機和輪船",
+        "1949年後兩岸長期對立隔絕",
+        "老兵都不想再回自己的家鄉"
+      ],
+      "answer": 2,
+      "explanation": "1949年中華民國政府遷到臺灣，兩岸軍事對立，人民不能往來，連寫信都很困難，許多家庭因此分離。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Fa-IV-4"
+      ]
+    },
+    {
+      "id": "social-g7-hard-001",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "外國交換學生吃飯時把整碗麵吸得很大聲，同學覺得他沒禮貌；他卻說，在他家鄉這表示很好吃。哪一個想法最合適？",
+      "choices": [
+        "我們應該從此改成大聲吸麵才對",
+        "規範和文化有關，彼此說明再調整",
+        "他的家鄉比較落後，要好好教他",
+        "全世界的用餐禮儀都應該相同"
+      ],
+      "answer": 1,
+      "explanation": "同一個動作，在不同文化裡的意義可能相反。先了解原因，再告訴對方這裡的習慣，比直接批評更好。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Bc-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-hard-002",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "「扶養比」是每100個青壯年（15到64歲）要扶養多少個幼年和老年人。看表，哪一個鎮青壯年的負擔最重？",
+      "choices": [
+        "甲鎮",
+        "乙鎮",
+        "丙鎮",
+        "丁鎮"
+      ],
+      "answer": 2,
+      "explanation": "用（幼年＋老年）÷青壯年：甲約43人、乙約54人、丙100人、丁約67人。不能只比老年人，要把幼年和老年加起來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ad-IV-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"41.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">鎮名</text><text x=\"117.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">幼年</text><text x=\"207.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">青壯年</text><text x=\"298.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">老年</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"41.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲鎮</text><text x=\"117.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20%</text><text x=\"207.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">70%</text><text x=\"298.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10%</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"41.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙鎮</text><text x=\"117.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10%</text><text x=\"207.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">65%</text><text x=\"298.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">25%</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"41.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙鎮</text><text x=\"117.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">25%</text><text x=\"207.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">50%</text><text x=\"298.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">25%</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"41.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁鎮</text><text x=\"117.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8%</text><text x=\"207.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">60%</text><text x=\"298.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">32%</text><line x1=\"79.8\" y1=\"4\" x2=\"79.8\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"155.6\" y1=\"4\" x2=\"155.6\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"260.2\" y1=\"4\" x2=\"260.2\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-hard-003",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "白色恐怖時期，有人因為參加讀書會被判刑，判決書寫他「意圖叛亂」。幾十年後，政府宣布撤銷這類不公正的判決。閱讀當年的判決書時，哪一種態度最合適？",
+      "choices": [
+        "注意時代背景，再和其他資料對照",
+        "判決書是官方文件，內容一定正確",
+        "判決被撤銷了，這份文件就沒有用",
+        "只看判決書的日期，內容不必理會"
+      ],
+      "answer": 0,
+      "explanation": "戒嚴時期審判常缺少公平的程序，判決書的內容不一定是真相；但它仍是重要的史料，能看出當時政府怎麼對待人民。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Fa-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-hard-004",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "某公司規定：「所有員工都要會搬二十公斤的箱子。」但職缺是電話客服。這項規定表面上人人相同，問題在哪裡？",
+      "choices": [
+        "客服人員應該改成負責送貨才對",
+        "每個人的標準相同，就沒有問題",
+        "與工作無關，卻排除了某些人",
+        "規定的重量太輕，應該再加重"
+      ],
+      "answer": 2,
+      "explanation": "規定看似一樣，卻讓身心障礙者或力氣小的人失去機會，而搬重物和接電話沒有關係，可能是不合理的差別待遇。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ad-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-hard-005",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "圖是四個城鎮的道路，線上的數字是公里。政府只有經費蓋一所大醫院，希望四個城鎮的人「走最遠的那一段」越短越好。應該蓋在哪裡？",
+      "choices": [
+        "甲鎮",
+        "乙鎮",
+        "丙鎮",
+        "丁鎮"
+      ],
+      "answer": 2,
+      "explanation": "算出每個鎮到其他鎮最遠的距離：甲30、乙20、丙15、丁30公里。丙鎮最遠只要15公里，對大家最公平。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Af-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><line x1=\"40\" y1=\"40\" x2=\"150\" y2=\"40\" stroke=\"#33251a\" stroke-width=\"3\"/><rect x=\"82.4\" y=\"29\" width=\"25.2\" height=\"22\" fill=\"#f7efdb\"/><text x=\"95\" y=\"46\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10</text><line x1=\"150\" y1=\"40\" x2=\"200\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"3\"/><rect x=\"167.2\" y=\"69\" width=\"15.6\" height=\"22\" fill=\"#f7efdb\"/><text x=\"175\" y=\"86\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5</text><line x1=\"200\" y1=\"120\" x2=\"305\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"3\"/><rect x=\"239.9\" y=\"109\" width=\"25.2\" height=\"22\" fill=\"#f7efdb\"/><text x=\"252.5\" y=\"126\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">15</text><circle cx=\"40\" cy=\"40\" r=\"16\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"40\" y=\"46\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"150\" cy=\"40\" r=\"16\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"150\" y=\"46\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"200\" cy=\"120\" r=\"16\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"200\" y=\"126\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"305\" cy=\"120\" r=\"16\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"305\" y=\"126\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "social-g7-hard-006",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "吳鳳的故事曾經寫進課本，把鄒族說成野蠻的人。後來學者研究，發現故事有許多編造的地方，課本就不再收錄。這件事最能說明什麼？",
+      "choices": [
+        "寫進課本的內容永遠不會有錯",
+        "原住民族的歷史沒有人能研究",
+        "學者說的話都不必再拿出證據",
+        "歷史說法可以依證據重新檢討"
+      ],
+      "answer": 3,
+      "explanation": "故事是由有權力的一方寫的，還傷害了鄒族。有了新的研究，就應該修正，並且聽聽當事族群的說法。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Fa-IV-3"
+      ]
+    },
+    {
+      "id": "social-g7-hard-007",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "小美既是合唱團團長，又是班上的學藝股長。校慶那天，合唱團排練和教室布置同時進行。哪一種做法最能負責地處理？",
+      "choices": [
+        "哪邊都不去，免得有一邊覺得不公平",
+        "只去合唱團，教室布置讓別人自己發現",
+        "兩邊都答應下來，到時候再看著辦",
+        "先說明衝突，協調時間並找人代理"
+      ],
+      "answer": 3,
+      "explanation": "兩個角色同時有要求，就是角色衝突。早點說清楚、排出先後、請人幫忙，兩邊的工作才不會落空。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Bb-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-hard-008",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "某鄉為了增加人口，每生一個孩子發給獎金，五年後出生人數略增，年輕夫妻卻仍陸續搬走。從這個結果看，還最需要改善什麼？",
+      "choices": [
+        "每年宣傳獎金的次數",
+        "每個孩子獎金的發放日期",
+        "當地的工作、托育和學校",
+        "鄉公所登記人口的方法"
+      ],
+      "answer": 2,
+      "explanation": "一次的獎金留不住人。家庭要考慮長期的工作、托育和教育，生活條件改善了，年輕人才願意住下來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ad-IV-4"
+      ]
+    },
+    {
+      "id": "social-g7-hard-009",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "兩位阿嬤回憶年輕時到加工區上班。甲：「賺的錢都寄回家，讓弟弟念書。」乙：「我第一次有自己的錢，還學會看英文標籤。」哪一個結論最合適？",
+      "choices": [
+        "工作帶來機會，也背負家庭期待",
+        "當時的女工都很討厭自己的工作",
+        "當時女性讀書的機會比男性還多",
+        "兩個人說法不同，其中一個記錯了"
+      ],
+      "answer": 0,
+      "explanation": "甲的話反映家庭先栽培兒子，乙的話說出工作帶來的自主和新經驗。同一段歷史，每個人的感受可以不同。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Fb-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-hard-010",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "小芸撿到錢包，心想：「還給失主是對的事；而且法律也規定不能占為己有。」這個例子最能說明道德和法律有什麼關係？",
+      "choices": [
+        "有了法律，就不需要道德了",
+        "同一件事可能同時受兩者規範",
+        "法律管不到的事都可以去做",
+        "道德的處罰一定比法律更重"
+      ],
+      "answer": 1,
+      "explanation": "歸還失物既是道德的要求，也是法律的規定。有些事法律沒有管，例如不讓座，仍會受到道德的評價。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Bc-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-hard-011",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "小文看了這張1991到2020年的平均雨溫圖說：「七月將近30度，這一定是高雄。」哪一個理由最能說明他判斷錯誤？",
+      "choices": [
+        "七月的氣溫不夠高",
+        "一月的氣溫在10度以下",
+        "冬季的雨比夏季多",
+        "全年都沒有下過雨"
+      ],
+      "answer": 2,
+      "explanation": "臺灣各地平地七月都很熱，只看氣溫分不出來。高雄冬天很乾，這張圖冬季雨量卻多於夏季，是基隆。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ac-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"16\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">℃</text><text x=\"336\" y=\"16\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">毫米</text><text x=\"170\" y=\"17\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\"></text><line x1=\"40\" y1=\"150\" x2=\"300\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"35\" y=\"155\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><text x=\"305\" y=\"155\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">0</text><line x1=\"40\" y1=\"121\" x2=\"300\" y2=\"121\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"126\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><text x=\"305\" y=\"126\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">100</text><line x1=\"40\" y1=\"92\" x2=\"300\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"97\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><text x=\"305\" y=\"97\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">200</text><line x1=\"40\" y1=\"63\" x2=\"300\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"68\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><text x=\"305\" y=\"68\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">300</text><line x1=\"40\" y1=\"34\" x2=\"300\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"39\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><text x=\"305\" y=\"39\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">400</text><rect x=\"43\" y=\"54.9\" width=\"15.7\" height=\"95.1\" fill=\"#2f5f82\"/><rect x=\"64.7\" y=\"48.5\" width=\"15.7\" height=\"101.5\" fill=\"#2f5f82\"/><rect x=\"86.3\" y=\"70.5\" width=\"15.7\" height=\"79.5\" fill=\"#2f5f82\"/><rect x=\"108\" y=\"88.8\" width=\"15.7\" height=\"61.2\" fill=\"#2f5f82\"/><rect x=\"129.7\" y=\"67.6\" width=\"15.7\" height=\"82.4\" fill=\"#2f5f82\"/><rect x=\"151.3\" y=\"65.9\" width=\"15.7\" height=\"84.1\" fill=\"#2f5f82\"/><rect x=\"173\" y=\"115.2\" width=\"15.7\" height=\"34.8\" fill=\"#2f5f82\"/><rect x=\"194.7\" y=\"88.8\" width=\"15.7\" height=\"61.2\" fill=\"#2f5f82\"/><rect x=\"216.3\" y=\"36.9\" width=\"15.7\" height=\"113.1\" fill=\"#2f5f82\"/><rect x=\"238\" y=\"40.4\" width=\"15.7\" height=\"109.6\" fill=\"#2f5f82\"/><rect x=\"259.7\" y=\"34.9\" width=\"15.7\" height=\"115.1\" fill=\"#2f5f82\"/><rect x=\"281.3\" y=\"46.5\" width=\"15.7\" height=\"103.5\" fill=\"#2f5f82\"/><polyline points=\"50.8,103.3 72.5,102.4 94.2,97.5 115.8,87.4 137.5,78.1 159.2,70 180.8,64.4 202.5,65.6 224.2,71.1 245.8,79.8 267.5,87.7 289.2,97.8\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><text x=\"50.8\" y=\"167\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">1</text><text x=\"94.2\" y=\"167\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"137.5\" y=\"167\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"180.8\" y=\"167\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">7</text><text x=\"224.2\" y=\"167\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">9</text><text x=\"267.5\" y=\"167\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">11</text><text x=\"170\" y=\"184\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">月份（長條：雨量　折線：氣溫）</text></svg>"
+    },
+    {
+      "id": "social-g7-hard-012",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "有人說：「日本在臺灣蓋鐵路，完全是為了讓臺灣人方便。」哪一項資料最能反駁「完全是」？",
+      "choices": [
+        "火車比牛車快，車票有兩種價格",
+        "許多臺灣人搭火車去看親戚",
+        "車站裡有賣當地便當的小販",
+        "鐵路貨運中，糖和米占很大部分"
+      ],
+      "answer": 3,
+      "explanation": "鐵路大量載運糖和米，再從港口送到日本，可見還有經濟上的目的。臺灣人也得到方便，兩件事可以同時成立。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ea-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-hard-013",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "老師的手機在辦公室不見了。有人建議：「把全校學生的手機都打開來檢查。」這個做法最大的問題是什麼？",
+      "choices": [
+        "學生的手機可能會不小心摔壞",
+        "沒有根據，侵犯太多人的隱私",
+        "全校的手機太多，會檢查太久",
+        "應該只檢查成績不好的學生"
+      ],
+      "answer": 1,
+      "explanation": "找東西的目的雖然正當，手段卻不合比例：還沒有證據，就查看所有人的隱私。應該先調監視器或報警。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ab-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-hard-014",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "下圖是某地區的人口金字塔，單位是千人。15到44歲的男性特別多，最合理的解釋是什麼？",
+      "choices": [
+        "工廠林立，吸引男性來工作",
+        "當地設有很多老人安養中心",
+        "當地女性的壽命比男性短很多",
+        "當地出生的嬰兒幾乎都是男孩"
+      ],
+      "answer": 0,
+      "explanation": "0到14歲的男女一樣多，可見不是出生造成的。只有工作年齡的男性突然變多，應該是從外地移入。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ad-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"110\" y=\"16\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">男</text><text x=\"230\" y=\"16\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">女</text><rect x=\"107.6\" y=\"134\" width=\"28.4\" height=\"22\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"134\" width=\"28.4\" height=\"22\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"150\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">0–14</text><text x=\"103.6\" y=\"150\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">12</text><text x=\"236.4\" y=\"150\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">12</text><rect x=\"41.5\" y=\"108\" width=\"94.5\" height=\"22\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"108\" width=\"42.5\" height=\"22\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"124\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">15–29</text><text x=\"37.5\" y=\"124\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><text x=\"250.5\" y=\"124\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">18</text><rect x=\"32\" y=\"82\" width=\"104\" height=\"22\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"82\" width=\"47.3\" height=\"22\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"98\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">30–44</text><text x=\"28\" y=\"98\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">44</text><text x=\"255.3\" y=\"98\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">20</text><rect x=\"88.7\" y=\"56\" width=\"47.3\" height=\"22\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"56\" width=\"40.2\" height=\"22\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"72\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">45–59</text><text x=\"84.7\" y=\"72\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><text x=\"248.2\" y=\"72\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">17</text><rect x=\"110\" y=\"30\" width=\"26\" height=\"22\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"204\" y=\"30\" width=\"30.7\" height=\"22\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"46\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">60以上</text><text x=\"106\" y=\"46\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">11</text><text x=\"238.7\" y=\"46\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">13</text><line x1=\"4\" y1=\"158\" x2=\"336\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"180\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">單位：千人</text></svg>"
+    },
+    {
+      "id": "social-g7-hard-015",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "考古隊在一個三千年前的土層裡，挖到一個塑膠瓶蓋。隊員提出四種解釋，哪一種最合理？",
+      "choices": [
+        "三千年前的測定全部都錯",
+        "瓶蓋埋在土裡會變成古物",
+        "史前人已經會製造塑膠",
+        "這裡的土後來被人挖動過"
+      ],
+      "answer": 3,
+      "explanation": "塑膠是近代才有的，出現在古老土層裡，最可能是後來挖洞、施工或動物翻動混進去的，所以要記錄土層有沒有被擾動。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ba-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-hard-016",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "兩張圖用的是同一份資料。甲候選人的陣營只貼出左圖，說：「我們遙遙領先！」這張圖最容易誤導人的地方是什麼？",
+      "choices": [
+        "左圖把乙的票算少了",
+        "只有兩位候選人的資料",
+        "左邊的數字沒有從0開始",
+        "兩張圖的寬度不相同"
+      ],
+      "answer": 2,
+      "explanation": "甲52%、乙48%其實只差4個百分點。左圖的軸從46開始，長條的高度差就被放大了。看圖要先看座標軸。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Cb-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><text x=\"88\" y=\"18\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲陣營貼的圖</text><text x=\"256\" y=\"18\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">完整的圖</text><line x1=\"42\" y1=\"30\" x2=\"42\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"42\" y1=\"150\" x2=\"164\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"37\" y=\"155\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">46</text><text x=\"37\" y=\"95\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">50</text><text x=\"37\" y=\"50\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">53</text><rect x=\"58\" y=\"60\" width=\"36\" height=\"90\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"112\" y=\"120\" width=\"36\" height=\"30\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"76\" y=\"170\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">甲</text><text x=\"130\" y=\"170\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">乙</text><line x1=\"214\" y1=\"30\" x2=\"214\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"214\" y1=\"150\" x2=\"334\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"209\" y=\"155\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><text x=\"209\" y=\"95\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">50</text><text x=\"209\" y=\"36\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">100</text><rect x=\"230\" y=\"87.6\" width=\"36\" height=\"62.4\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"284\" y=\"92.4\" width=\"36\" height=\"57.6\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"248\" y=\"170\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">甲</text><text x=\"302\" y=\"170\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">乙</text></svg>"
+    },
+    {
+      "id": "social-g7-hard-017",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "某河的上游蓋了水庫，也蓋了許多攔住泥沙的水壩。二十年後，河口的沙灘向陸地後退了好幾十公尺。兩件事最可能有什麼關係？",
+      "choices": [
+        "送到河口補充的泥沙變少了",
+        "水庫放水，把河口的沙挖深了",
+        "河水變多，沙灘才會越來越短",
+        "水壩讓海水的溫度變得更低了"
+      ],
+      "answer": 0,
+      "explanation": "沙灘靠河流帶來的泥沙補充，海浪又會不斷帶走。上游把泥沙攔住，補充的比帶走的少，海岸就後退。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ab-IV-4"
+      ]
+    },
+    {
+      "id": "social-g7-hard-018",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "開港通商以後，臺灣的茶和樟腦賣得很好，商人不斷往山區開闢茶園、砍伐樟樹。這件事對山區的原住民族最可能造成什麼影響？",
+      "choices": [
+        "全都改行到港口當船員",
+        "生活空間縮小，衝突增加",
+        "獵場變大，獵物也變多",
+        "完全沒有受到什麼影響"
+      ],
+      "answer": 1,
+      "explanation": "茶園和樟樹林多在丘陵和山區，漢人往內山推進，就侵入原住民族的土地。貿易繁榮的背後，也有人付出代價。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Cb-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-hard-019",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "街頭藝人在公園表演，附近居民說太吵。下表是四個方案。哪一個最能兼顧表演的自由和居民的安寧？",
+      "choices": [
+        "甲案",
+        "乙案",
+        "丙案",
+        "丁案"
+      ],
+      "answer": 1,
+      "explanation": "甲案完全犧牲表演者，丙案完全犧牲居民，丁案看運氣，誰都沒有保障。乙案用時間和音量，讓雙方各退一步。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ca-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"30.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">方案</text><text x=\"196.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">內容</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"30.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲案</text><text x=\"196.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">全面禁止在公園表演</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"30.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙案</text><text x=\"196.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">週末下午可表演，並限制音量</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"30.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙案</text><text x=\"196.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">不管時間和音量，自由表演</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"30.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁案</text><text x=\"196.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">每天抽籤，決定誰要離開公園</text><line x1=\"57.6\" y1=\"4\" x2=\"57.6\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-hard-020",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "北半球的颱風，風會繞著中心「逆時針」吹。圖中颱風中心在臺灣的東方海上，這時臺灣主要吹什麼風？",
+      "choices": [
+        "從北方吹來的風",
+        "從西方吹來的風",
+        "從南方吹來的風",
+        "從東方吹來的風"
+      ],
+      "answer": 0,
+      "explanation": "逆時針轉時，中心的西側是由北往南吹，臺灣正好在西側，所以吹北風。北部山區常因此下大雨。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ac-IV-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect width=\"340\" height=\"188\" fill=\"#c6d9e3\"/><polygon points=\"195.4,10.5 205.3,18 217,25 209,33 210.9,46 205.3,60.5 199.1,76.5 194.4,95.5 187.9,120.5 177.5,138 165.3,158.5 162.9,180.5 157.3,179.5 150.3,157.5 135.2,145.5 125.3,123 129.6,105.5 131,85.5 141.8,71.5 146.5,62 158.3,43 165.8,33 172.3,22.5 181.8,19.5 189.3,16.5\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"275\" cy=\"86\" rx=\"8\" ry=\"8\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M275 60A26 26 0 0 0 249 86\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><path d=\"M275 112A26 26 0 0 0 301 86\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><path d=\"M243 79L249 89L256 80\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><path d=\"M294 93L301 83L307 93\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><rect x=\"241\" y=\"125\" width=\"70\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"276\" y=\"140\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">颱風中心</text><line x1=\"40\" y1=\"77\" x2=\"40\" y2=\"51\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"40,43 34.3,54.7 45.7,54.7\" fill=\"#33251a\"/><text x=\"40\" y=\"38\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">北</text></svg>"
+    },
+    {
+      "id": "social-g7-hard-021",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "下表是四張老照片的線索。依照拍攝的時間，由早到晚的正確順序是哪一個？",
+      "choices": [
+        "乙→丙→丁→甲",
+        "乙→甲→丙→丁",
+        "丙→乙→甲→丁",
+        "乙→丙→甲→丁"
+      ],
+      "answer": 3,
+      "explanation": "乙是1890年代劉銘傳鐵路剛通車的清末，丙是日治的1935年，甲是1950年代，丁是2007年以後才有高鐵。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷A-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"32.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">照片</text><text x=\"198.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">照片裡的線索</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"198.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">阿姨領「中美合作」的麵粉</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"198.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">清朝官員站在新火車旁</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"198.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">街上掛著臺灣博覽會布條</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.6\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"198.6\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">旅客在高鐵車站前合照</text><line x1=\"61.1\" y1=\"4\" x2=\"61.1\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-hard-022",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "某電視節目請觀眾打電話投票，結果有九成的人贊成延長寒假，主持人說：「全國民眾都想延長寒假。」這個結論最大的問題是什麼？",
+      "choices": [
+        "主持人沒有說出自己贊不贊成",
+        "九成的比例太高，一定是造假",
+        "打電話的人不能代表全國民眾",
+        "應該改成請觀眾寄信來投票"
+      ],
+      "answer": 2,
+      "explanation": "會打電話的，多半是看這個節目又很在意這件事的人。樣本偏向某一群，人數再多，也不能推論到全國。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Cb-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-hard-023",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "海邊城鎮發布海嘯警報，15分鐘後海浪會到。大家每分鐘可走80公尺，要逃到20公尺以上的高處。看表，該去哪裡？",
+      "choices": [
+        "甲學校",
+        "乙公園",
+        "丙山頂",
+        "丁停車場"
+      ],
+      "answer": 1,
+      "explanation": "15分鐘最多走1200公尺。甲和丁不夠高；丙夠高，卻要走20分鐘；只有乙又夠高又來得及。兩個條件要同時符合。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ab-IV-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"61\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">地點</text><text x=\"165.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">高度</text><text x=\"274.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">距離</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"61\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲學校</text><text x=\"165.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12公尺</text><text x=\"274.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">400公尺</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"61\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙公園</text><text x=\"165.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">25公尺</text><text x=\"274.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1000公尺</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"61\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙山頂</text><text x=\"165.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">40公尺</text><text x=\"274.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1600公尺</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"61\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁停車場</text><text x=\"165.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">18公尺</text><text x=\"274.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">600公尺</text><line x1=\"118\" y1=\"4\" x2=\"118\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"212.2\" y1=\"4\" x2=\"212.2\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-hard-024",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "清代某次民變（為練習而設計），官府文書寫：「奸民聚眾作亂。」一位參加者的家書卻寫：「官吏一再加收錢糧，實在活不下去。」想知道民變的原因，還最需要哪一項資料？",
+      "choices": [
+        "參加者的年齡",
+        "當年收稅的紀錄",
+        "今天當地的人口",
+        "官府審問的地點"
+      ],
+      "answer": 1,
+      "explanation": "家書說原因是加稅。找出當年到底收了多少錢，就能檢查這個說法。官府和參加者的話，都要再用別的證據對照。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ca-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-hard-025",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "學校餐廳要不要停用免洗餐具？下面四位同學的發言，哪一位最能幫助大家做出理性的決定？",
+      "choices": [
+        "甲：「贊成的人才是真的愛地球的好學生。」",
+        "乙：「反對的人一定都是懶惰，不想要洗碗。」",
+        "丙：「一天用掉八百個，洗碗要多兩人力。」",
+        "丁：「我們班的人都這麼想，不必再討論了。」"
+      ],
+      "answer": 2,
+      "explanation": "丙說出具體的數量和代價，讓大家衡量好處和成本。甲、乙是在評論人，丁則是用人多來停止討論。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Cb-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-hard-026",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "政府想在山區興建水庫，會淹沒一個原住民族部落的耕地和祖先的墓地。「給族人新房子，問題就解決了。」這個想法忽略了什麼？",
+      "choices": [
+        "下游居民每天需要用多少水",
+        "水庫完工以後可以發多少電",
+        "新房子離學校有多遠的路程",
+        "土地和文化、祖先的連結"
+      ],
+      "answer": 3,
+      "explanation": "土地對族人不只是住的地方，也有祭儀、記憶和生活方式。做決定以前，要讓族人充分了解和參與。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Af-IV-4"
+      ]
+    },
+    {
+      "id": "social-g7-hard-027",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "看表比較兩個時期臺灣人的抗日活動。造成方式改變的原因，哪一項最合理？",
+      "choices": [
+        "臺灣人不再關心自己的權益",
+        "武力難取勝，新知識分子增加",
+        "日本政府已經允許臺灣獨立",
+        "辦演講比起義更容易被處死"
+      ],
+      "answer": 1,
+      "explanation": "武裝抗日犧牲慘重；同時，受過新式教育的人變多，改用演講、辦報和請願來爭取權益。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Eb-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"66.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">時期</text><text x=\"176.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">主要方式</text><text x=\"280.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">例子</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"66.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1895到1915年</text><text x=\"176.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">武裝反抗</text><text x=\"280.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">西來庵事件</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"66.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1920年代</text><text x=\"176.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">演講、請願</text><text x=\"280.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">臺灣文化協會</text><line x1=\"129.3\" y1=\"4\" x2=\"129.3\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"224.2\" y1=\"4\" x2=\"224.2\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-hard-028",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "班上表決要不要買飲水機。贊成15票、反對12票、沒有意見8票，出席35人。看規定，結果應該是什麼？",
+      "choices": [
+        "不通過，贊成的沒有過半",
+        "通過，贊成的票比反對多",
+        "不通過，反對的票比較多",
+        "通過，沒意見的算是贊成"
+      ],
+      "answer": 0,
+      "explanation": "規定要「出席人數的過半數」贊成。35人的一半是17.5，所以至少要18票，15票不夠。贊成比反對多，並不等於過半。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Cc-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"112\" viewBox=\"0 0 340 112\" font-family=\"sans-serif\"><rect width=\"340\" height=\"112\" fill=\"#f7efdb\"/><rect x=\"20\" y=\"10\" width=\"300\" height=\"92\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"2.5\"/><text x=\"170\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">班會規則第三條</text><text x=\"170\" y=\"62\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">提案要有出席人數的過半數</text><text x=\"170\" y=\"86\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">贊成，才算通過。</text></svg>"
+    },
+    {
+      "id": "social-g7-hard-029",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "下表是某地每季的雨水和用水量（單位：萬噸）。如果要靠水庫調節，水庫最少要在夏天結束時存多少水，才夠用到冬天結束？",
+      "choices": [
+        "30萬噸",
+        "60萬噸",
+        "90萬噸",
+        "160萬噸"
+      ],
+      "answer": 1,
+      "explanation": "秋天缺80−50＝30，冬天缺70−40＝30，合計缺60萬噸，這些水要在夏天先存起來。30萬噸只夠撐過秋天。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ac-IV-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"44.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">季節</text><text x=\"154.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">流進水庫</text><text x=\"280.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">用水量</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">春</text><text x=\"154.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">90</text><text x=\"280.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">90</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">夏</text><text x=\"154.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">260</text><text x=\"280.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">秋</text><text x=\"154.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">50</text><text x=\"280.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">80</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">冬</text><text x=\"154.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">40</text><text x=\"280.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">70</text><line x1=\"84.1\" y1=\"4\" x2=\"84.1\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"225.3\" y1=\"4\" x2=\"225.3\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-hard-030",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "下圖是兩個遺址的剖面。科學家測出甲地的黑陶大約是2000年前的東西。如果兩地的黑陶年代相同，乙地的紅陶大約有多久？",
+      "choices": [
+        "不到2000年",
+        "剛好2000年",
+        "超過2000年",
+        "完全無法判斷"
+      ],
+      "answer": 2,
+      "explanation": "乙地的紅陶在黑陶的下面，比黑陶更早，所以超過2000年。先用相同的遺物對照兩地，再看上下的順序。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ba-IV-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><defs><pattern id=\"p-plain\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#fbf6e8\"/></pattern><pattern id=\"p-dots\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#f0e2bd\"/><circle cx=\"3\" cy=\"3\" r=\"1.500\" fill=\"#33251a\"/><circle cx=\"9\" cy=\"9\" r=\"1.500\" fill=\"#33251a\"/></pattern><pattern id=\"p-brick\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#c9a06a\"/><path d=\"M0 1H12M0 7H12M3 1V7M9 7V13\" stroke=\"#33251a\" stroke-width=\"1.200\"/></pattern><pattern id=\"p-slant\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#dcc48d\"/><path d=\"M-2 14L14 -2\" stroke=\"#33251a\" stroke-width=\"1.400\"/></pattern><pattern id=\"p-cross\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#b98f73\"/><path d=\"M0 0L12 12M12 0L0 12\" stroke=\"#33251a\" stroke-width=\"1.300\"/></pattern></defs><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"88\" y=\"18\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲地</text><rect x=\"18\" y=\"26\" width=\"140\" height=\"38\" fill=\"url(#p-plain)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"69\" y=\"36\" width=\"38\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"88\" y=\"51\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">瓷片</text><rect x=\"18\" y=\"64\" width=\"140\" height=\"38\" fill=\"url(#p-dots)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"69\" y=\"74\" width=\"38\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"88\" y=\"89\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">黑陶</text><rect x=\"18\" y=\"102\" width=\"140\" height=\"38\" fill=\"url(#p-brick)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"69\" y=\"112\" width=\"38\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"88\" y=\"127\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">石塊</text><text x=\"252\" y=\"18\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙地</text><rect x=\"182\" y=\"26\" width=\"140\" height=\"38\" fill=\"url(#p-slant)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"233\" y=\"36\" width=\"38\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"252\" y=\"51\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">鐵器</text><rect x=\"182\" y=\"64\" width=\"140\" height=\"38\" fill=\"url(#p-dots)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"233\" y=\"74\" width=\"38\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"252\" y=\"89\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">黑陶</text><rect x=\"182\" y=\"102\" width=\"140\" height=\"38\" fill=\"url(#p-cross)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"233\" y=\"112\" width=\"38\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"252\" y=\"127\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">紅陶</text></svg>"
+    },
+    {
+      "id": "social-g7-hard-031",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "看表，甲、乙兩區同樣面臨竊盜問題，只有甲區裝了監視器。議員說：「監視器讓竊案減少了60件。」哪一個評論最合理？",
+      "choices": [
+        "兩區的竊案不同，資料完全不能使用",
+        "乙區也減少，不能全算監視器的功勞",
+        "甲區減少60件，議員的話完全正確",
+        "乙區減少比較少，所以監視器沒有用"
+      ],
+      "answer": 1,
+      "explanation": "沒裝監視器的乙區也少了40件，可能有共同的原因，例如加強巡邏。甲區多減少的20件，才比較可能和監視器有關。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Cc-IV-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"84.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">地區</text><text x=\"207.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">去年竊案</text><text x=\"293\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">今年竊案</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"84.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲區（有監視器）</text><text x=\"207.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">160件</text><text x=\"293\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100件</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"84.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙區（沒有）</text><text x=\"207.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">160件</text><text x=\"293\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">120件</text><line x1=\"164.2\" y1=\"4\" x2=\"164.2\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"250.1\" y1=\"4\" x2=\"250.1\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-hard-032",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "看表判斷三個地區的特性，哪一個配對最合理？",
+      "choices": [
+        "甲是都市，乙是工業區，丙是農村",
+        "甲是工業區，乙是農村，丙是都市",
+        "甲是農村，乙是都市，丙是工業區",
+        "甲是都市，乙是農村，丙是工業區"
+      ],
+      "answer": 3,
+      "explanation": "甲的人口密度最高，又以服務業為主，是都市；乙人口稀疏、農業最多，是農村；丙的工業比例最高，是工業區。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Af-IV-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"158\" viewBox=\"0 0 340 158\" font-family=\"sans-serif\"><rect width=\"340\" height=\"158\" fill=\"#f7efdb\"/><text x=\"170\" y=\"19\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">密度：人／平方公里　其餘：就業比例</text><rect x=\"4\" y=\"26\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"31\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">地區</text><text x=\"105.7\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">人口密度</text><text x=\"180.3\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">農業</text><text x=\"234.3\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">工業</text><text x=\"298.7\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">服務業</text><line x1=\"4\" y1=\"58\" x2=\"336\" y2=\"58\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"31\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"105.7\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9500</text><text x=\"180.3\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1%</text><text x=\"234.3\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">19%</text><text x=\"298.7\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">80%</text><line x1=\"4\" y1=\"90\" x2=\"336\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"31\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"105.7\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">120</text><text x=\"180.3\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">48%</text><text x=\"234.3\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12%</text><text x=\"298.7\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">40%</text><line x1=\"4\" y1=\"122\" x2=\"336\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"31\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"105.7\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1800</text><text x=\"180.3\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5%</text><text x=\"234.3\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">60%</text><text x=\"298.7\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">35%</text><line x1=\"58\" y1=\"26\" x2=\"58\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"153.3\" y1=\"26\" x2=\"153.3\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"207.3\" y1=\"26\" x2=\"207.3\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"261.4\" y1=\"26\" x2=\"261.4\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"26\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g7-hard-033",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "一張1941年的官方宣傳照片：一家臺灣人穿著和服，在日式客廳裡微笑。用這張照片研究當時的生活，最應該注意什麼？",
+      "choices": [
+        "照片有人微笑，可見大家都快樂",
+        "照片是真的，不必再找別的資料",
+        "官方拍照是為了宣傳，未必普遍",
+        "當時的臺灣人都已經改穿和服了"
+      ],
+      "answer": 2,
+      "explanation": "宣傳照片會挑選想讓人看到的樣子。它能說明官方「希望」臺灣人怎麼生活，實際情形要查日記、訪談等資料。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ea-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-hard-034",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "有人說：「我只有一票，投不投都沒有差別。」哪一項資料最能反駁這種想法？",
+      "choices": [
+        "某次里長選舉，兩人只差一票",
+        "某次選舉，有八成選民去投票",
+        "某次選舉，當選人贏了十萬票",
+        "某次選舉，投票所設在學校裡"
+      ],
+      "answer": 0,
+      "explanation": "只差一票的例子，直接說明一票可能決定結果。贏十萬票的例子反而會讓人覺得少一票沒關係。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Cc-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-hard-035",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "村民討論要不要在近海設置風力發電機。甲說：「能減少燒煤。」乙說：「會影響我們捕魚。」最合適的下一步是什麼？",
+      "choices": [
+        "馬上動工，因為減少燒煤比較重要",
+        "調查對漁場的影響，再一起協商",
+        "請離海邊最遠的村民來投票決定",
+        "立刻取消，因為有漁民表示反對"
+      ],
+      "answer": 1,
+      "explanation": "兩邊說的都可能是真的。先查清楚影響有多大，再討論位置、時間和補償，才能兼顧環境和漁民的生活。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Ae-IV-4"
+      ]
+    },
+    {
+      "id": "social-g7-hard-036",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "兩份資料談同一件事（為練習而改寫）。甲、官員報告：「開路入山，教化當地人，成效良好。」乙、族人口述：「士兵來了以後，我們失去獵場。」哪一個判斷最合理？",
+      "choices": [
+        "官員的報告是文字，所以才可信",
+        "族人的口述沒有寫下來，不能用",
+        "兩份資料互相矛盾，一定有人說謊",
+        "立場不同，看重的事情也不同"
+      ],
+      "answer": 3,
+      "explanation": "官員關心政績，族人關心土地和生活。把兩種資料放在一起，才看得到開發帶來的不同影響。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Cb-IV-1"
+      ]
+    },
+    {
+      "id": "social-g7-hard-037",
+      "unitId": "social-IV-civics",
+      "type": "choice",
+      "prompt": "小傑說：「現在外食、托育和長照都很普遍，所以家庭已經沒有用了。」哪一個回應最有道理？",
+      "choices": [
+        "家庭的功能從古到今完全沒有改變",
+        "家庭應該全部自己做，不能用托育",
+        "有些功能分擔出去，情感仍難取代",
+        "外食比較好吃，所以家庭確實沒用"
+      ],
+      "answer": 2,
+      "explanation": "飲食、照顧可以請人協助，家庭的功能會隨社會改變；但是親密的關心和歸屬感，仍然多半來自家庭。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "公Ba-IV-4"
+      ]
+    },
+    {
+      "id": "social-g7-hard-038",
+      "unitId": "social-IV-geography",
+      "type": "choice",
+      "prompt": "「甲、臺灣四面環海，海產豐富；乙、臺灣進出口貨物多靠船運；丙、太平洋是世界最大的海洋。」要說明「港口對臺灣經濟很重要」，哪一項最直接？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "甲和丙"
+      ],
+      "answer": 1,
+      "explanation": "要支持「港口對經濟重要」，最直接的證據是貨物靠船運。甲談的是漁產，丙只說明海洋大小，都沒有提到港口的作用。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "地Aa-IV-2"
+      ]
+    },
+    {
+      "id": "social-g7-hard-039",
+      "unitId": "social-IV-history",
+      "type": "choice",
+      "prompt": "嘉南大圳完工後，有農民說：「看天田變成有水的良田。」也有人說：「水租很重，種什麼還要照規定。」綜合兩種說法，哪一個評價最完整？",
+      "choices": [
+        "產量提高，農民也多了負擔和限制",
+        "大圳完全沒有用處，農民都反對它",
+        "大圳只有好處，抱怨的人都是懶惰",
+        "兩種說法相反，所以都不能夠採用"
+      ],
+      "answer": 0,
+      "explanation": "大圳改善了灌溉，但要繳水租，也要配合輪流種稻、甘蔗和雜糧。同一項建設，可以有好處，也有代價。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "歷Ea-IV-2"
+      ]
+    }
+  ]
+}

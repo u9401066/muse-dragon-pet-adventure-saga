@@ -1,0 +1,3762 @@
+{
+  "subject": "science",
+  "grade": 6,
+  "questions": [
+    {
+      "id": "science-g6-core-001",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "地球上白天和黑夜輪流出現，主要是因為什麼？",
+      "choices": [
+        "地球繞太陽公轉",
+        "月球繞地球轉動",
+        "太陽繞著地球轉",
+        "地球自轉"
+      ],
+      "answer": 3,
+      "explanation": "地球一邊自己轉，一邊輪流讓不同的地方面向太陽，所以有白天和黑夜。公轉一圈要一年，造成的是四季，不是晝夜。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-002",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "小安生日許願：「等地球再繞太陽一圈，我就要學會游泳。」她給自己多少時間？",
+      "choices": [
+        "大約一年",
+        "大約一天",
+        "大約一個月",
+        "大約一季"
+      ],
+      "answer": 0,
+      "explanation": "地球繞太陽公轉一圈大約要一年。一天是地球自轉一圈的時間，不要把自轉和公轉弄混。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-003",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "看圖，四個月亮中，哪一個最像農曆十五晚上看到的月亮？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "農曆十五前後是滿月，整個圓面都亮，所以是丙。彎彎的月亮出現在月初或月底，半圓的月亮約在初八和二十二。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"120\" viewBox=\"0 0 340 120\" font-family=\"sans-serif\"><rect width=\"340\" height=\"120\" fill=\"#f7efdb\"/><circle cx=\"48\" cy=\"48\" r=\"32\" fill=\"#5a4a3c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M48 16A32 32 0 0 1 48 80A19.2 32 0 0 0 48 16Z\" fill=\"#fff3c4\" stroke=\"none\"/><text x=\"48\" y=\"106\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"130\" cy=\"48\" r=\"32\" fill=\"#5a4a3c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M130 16A32 32 0 0 1 130 80A0 32 0 0 1 130 16Z\" fill=\"#fff3c4\" stroke=\"none\"/><text x=\"130\" y=\"106\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"212\" cy=\"48\" r=\"32\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"212\" y=\"106\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"294\" cy=\"48\" r=\"32\" fill=\"#5a4a3c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M294 16A32 32 0 0 0 294 80A19.2 32 0 0 1 294 16Z\" fill=\"#fff3c4\" stroke=\"none\"/><text x=\"294\" y=\"106\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g6-core-004",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "從農曆初一到十五，月亮亮的部分會怎樣變化？",
+      "choices": [
+        "一天比一天少",
+        "先變少再變多",
+        "每天都一樣多",
+        "一天比一天多"
+      ],
+      "answer": 3,
+      "explanation": "初一幾乎看不到月亮，之後亮的部分越來越多，到十五前後變成滿月。十五以後才會一天比一天少。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-005",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "月球自己不會發光，為什麼晚上看起來亮亮的？",
+      "choices": [
+        "月球反射城市的燈光",
+        "月球表面有火在燃燒",
+        "月球反射太陽的光",
+        "月球把白天的熱變成光"
+      ],
+      "answer": 2,
+      "explanation": "月球像一面粗糙的鏡子，把太陽光反射到地球。月球表面沒有火，城市的燈光也太弱，照不亮月球。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-006",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "這次滿月到下一次滿月，大約相隔多久？",
+      "choices": [
+        "約7天",
+        "約30天",
+        "約15天",
+        "約365天"
+      ],
+      "answer": 1,
+      "explanation": "月相大約29到30天變化一輪，農曆的一個月就是這樣來的。15天只夠從滿月變到看不見的新月。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-007",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "夏至那天，臺灣的白天和夜晚哪一個比較長？",
+      "choices": [
+        "白天比夜晚長",
+        "夜晚比白天長",
+        "兩個一樣長",
+        "整天都是白天"
+      ],
+      "answer": 0,
+      "explanation": "夏至是北半球一年中白天最長的一天，所以白天比夜晚長。冬至剛好相反；只有靠近北極的地方才會整天都是白天。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-008",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "地球儀的轉軸都做成斜的，不是直直站著。這是為什麼？",
+      "choices": [
+        "讓地球儀比較不容易倒",
+        "讓地球儀轉得比較快",
+        "方便把地名寫得比較大",
+        "模仿地球傾斜的自轉軸"
+      ],
+      "answer": 3,
+      "explanation": "地球自轉的軸本來就是傾斜的，地球儀照著做成斜的。這個傾斜和四季的變化有關，不是為了好看或好放。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-009",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "下列哪一個說法最能說明「星座」是什麼？",
+      "choices": [
+        "一群繞著太陽轉動的行星",
+        "把星星連起來想像的圖形",
+        "一群離地球一樣遠的星星",
+        "劃過夜空後就消失的流星"
+      ],
+      "answer": 1,
+      "explanation": "星座是人們把看起來靠近的星星連成圖形，方便辨認。同一個星座的星星，其實離地球有遠有近。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g6-core-010",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "月食發生的時候，滿月會慢慢變暗，是因為月球走進了什麼地方？",
+      "choices": [
+        "太陽的影子裡",
+        "厚厚的雲層裡",
+        "地球的影子裡",
+        "火星的影子裡"
+      ],
+      "answer": 2,
+      "explanation": "月食時，地球擋住射向月球的陽光，月球進入地球的影子。太陽自己會發光，不會有影子落在月球上。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-011",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "在暗房裡用手電筒照著地球儀，模擬太陽照地球。沒有被照到的那一面，代表什麼？",
+      "choices": [
+        "正在冬天的地方",
+        "正在下雨的地方",
+        "沒有人住的地方",
+        "正在黑夜的地方"
+      ],
+      "answer": 3,
+      "explanation": "手電筒代表太陽，照不到的那一面就是黑夜。季節和陽光照射的角度有關，不是有沒有照到。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-012",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "觀察月亮時，要寫下哪兩項資料，別人才能知道月亮在天空的位置？",
+      "choices": [
+        "方位和高度角",
+        "顏色和明暗度",
+        "風向和雲量",
+        "大小和重量"
+      ],
+      "answer": 0,
+      "explanation": "方位說明朝哪個方向看，高度角說明要抬頭多高，兩個合起來才能找到位置。顏色或大小只說明月亮的樣子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-013",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "臺灣正是中午的時候，地球上正好相反的另一邊最接近什麼時候？",
+      "choices": [
+        "中午",
+        "半夜",
+        "清晨",
+        "傍晚"
+      ],
+      "answer": 1,
+      "explanation": "臺灣正對著太陽，正好相反的另一邊就背對太陽，所以是半夜。清晨和傍晚是在白天與黑夜交界的地方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-014",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "圖中的星座在冬天晚上很容易看到，中間有三顆亮星排成一直線。它是哪一個星座？",
+      "choices": [
+        "天蠍座",
+        "獅子座",
+        "獵戶座",
+        "大熊座"
+      ],
+      "answer": 2,
+      "explanation": "三顆排成一線的亮星是獵人的腰帶，這是獵戶座的特徵。天蠍座要在夏天看，形狀像一個彎彎的鉤子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-14"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><line x1=\"128\" y1=\"36\" x2=\"208\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"128\" y1=\"36\" x2=\"156\" y2=\"94\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"156\" y1=\"94\" x2=\"170\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"170\" y1=\"90\" x2=\"184\" y2=\"86\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"184\" y1=\"86\" x2=\"208\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"156\" y1=\"94\" x2=\"140\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"184\" y1=\"86\" x2=\"216\" y2=\"142\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><line x1=\"140\" y1=\"150\" x2=\"216\" y2=\"142\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"4 4\"/><circle cx=\"128\" cy=\"36\" r=\"6\" fill=\"#f2b84b\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"208\" cy=\"44\" r=\"5\" fill=\"#f2b84b\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"156\" cy=\"94\" r=\"4.5\" fill=\"#f2b84b\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"170\" cy=\"90\" r=\"4.5\" fill=\"#f2b84b\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"184\" cy=\"86\" r=\"4.5\" fill=\"#f2b84b\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"140\" cy=\"150\" r=\"4.5\" fill=\"#f2b84b\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"216\" cy=\"142\" r=\"6\" fill=\"#f2b84b\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-core-015",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "我們每天都看到太陽從東方升起、西方落下。這表示地球是往哪個方向自轉？",
+      "choices": [
+        "由西向東",
+        "由東向西",
+        "由南向北",
+        "由北向南"
+      ],
+      "answer": 0,
+      "explanation": "地球由西向東轉，所以天上的太陽看起來往相反方向移動，變成東升西落。就像坐車往前，窗外的樹看起來往後退。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-016",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "圖是從北極上空往下看的地球。這時候，哪一個地方正是半夜？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 1,
+      "explanation": "陽光從左邊來，丁正對著太陽，是中午；乙在正好背對太陽的一面，是半夜。甲和丙在明暗交界，是清晨或傍晚。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><circle cx=\"170\" cy=\"95\" r=\"46\" fill=\"#6b5b4c\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M170 49A46 46 0 0 0 170 141Z\" fill=\"#fdf3cf\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"170\" cy=\"95\" r=\"3\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"12\" y1=\"38\" x2=\"58\" y2=\"38\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"66,38 55.2,32.8 55.2,43.2\" fill=\"#b06a10\"/><line x1=\"12\" y1=\"95\" x2=\"58\" y2=\"95\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"66,95 55.2,89.8 55.2,100.2\" fill=\"#b06a10\"/><line x1=\"12\" y1=\"152\" x2=\"58\" y2=\"152\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"66,152 55.2,146.8 55.2,157.2\" fill=\"#b06a10\"/><text x=\"38\" y=\"72\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">陽光</text><circle cx=\"170\" cy=\"49\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"33\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"216\" cy=\"95\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"236\" y=\"101\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"170\" cy=\"141\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"169\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"124\" cy=\"95\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"104\" y=\"101\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><path d=\"M194 86A26 26 0 0 0 146 86\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2\"/><polygon points=\"144,93 139,82 152,82\" fill=\"#a33b2c\"/></svg>"
+    },
+    {
+      "id": "science-g6-core-017",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "小明連續三天記錄月亮升起的時刻，如下表。如果變化的情形差不多，農曆十一日的月亮大約幾時升起？",
+      "choices": [
+        "下午2時40分",
+        "下午1時50分",
+        "下午1時整",
+        "下午3時30分"
+      ],
+      "answer": 0,
+      "explanation": "表中每天大約晚50分鐘升起。初十是13時50分，再加50分鐘就是14時40分，也就是下午2時40分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"64.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">農曆</text><text x=\"230.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">月亮升起</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"64.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">初八</text><text x=\"230.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12:10</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"64.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">初九</text><text x=\"230.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">13:00</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"64.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">初十</text><text x=\"230.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">13:50</text><line x1=\"124.2\" y1=\"4\" x2=\"124.2\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-core-018",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "農曆初八的傍晚，太陽剛剛下山。這時候想找月亮，應該先往哪裡看？",
+      "choices": [
+        "東方的地平線",
+        "北方的地平線",
+        "西方的地平線",
+        "南方的高空"
+      ],
+      "answer": 3,
+      "explanation": "初八的月亮大約中午從東方升起，到傍晚已經走到南方的高空。傍晚才從東方升起的，是十五前後的滿月。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-019",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "圖中，月球走到甲、乙、丙、丁哪一個位置時，地球上看到的是滿月？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 3,
+      "explanation": "滿月時，地球在太陽和月球中間，我們剛好看到月球被照亮的整面，所以是丁。乙在太陽那一側，亮面背對地球，是看不見的新月。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><circle cx=\"140\" cy=\"96\" r=\"66\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><circle cx=\"140\" cy=\"96\" r=\"17\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"140\" y=\"130\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">地球</text><line x1=\"330\" y1=\"40\" x2=\"276\" y2=\"40\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"268,40 278.8,45.2 278.8,34.8\" fill=\"#b06a10\"/><line x1=\"330\" y1=\"96\" x2=\"276\" y2=\"96\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"268,96 278.8,101.2 278.8,90.8\" fill=\"#b06a10\"/><line x1=\"330\" y1=\"150\" x2=\"276\" y2=\"150\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"268,150 278.8,155.2 278.8,144.8\" fill=\"#b06a10\"/><text x=\"300\" y=\"76\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">陽光</text><circle cx=\"140\" cy=\"30\" r=\"11\" fill=\"#6b5b4c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M140 19A11 11 0 0 1 140 41Z\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"166\" y=\"22\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"206\" cy=\"96\" r=\"11\" fill=\"#6b5b4c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M206 85A11 11 0 0 1 206 107Z\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"230\" y=\"102\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"140\" cy=\"162\" r=\"11\" fill=\"#6b5b4c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M140 151A11 11 0 0 1 140 173Z\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"166\" y=\"182\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"74\" cy=\"96\" r=\"11\" fill=\"#6b5b4c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M74 85A11 11 0 0 1 74 107Z\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"50\" y=\"102\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g6-core-020",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "日全食時，月球剛好擋住整個太陽。這種現象只可能出現在農曆的哪一天前後？",
+      "choices": [
+        "初八",
+        "初一",
+        "十五",
+        "二十二"
+      ],
+      "answer": 1,
+      "explanation": "日食時，月球在太陽和地球中間，這正是農曆初一的位置。十五時月球在地球的另一側，能發生的是月食。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-021",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "十二月，澳洲雪梨的小朋友穿短袖到海邊玩，同一天臺灣卻很冷。最主要的原因是什麼？",
+      "choices": [
+        "兩地受陽光照射的角度不同",
+        "雪梨比臺灣靠近太陽很多",
+        "雪梨一整年都是夏天",
+        "臺灣的冬天沒有太陽"
+      ],
+      "answer": 0,
+      "explanation": "十二月時，南半球向太陽傾斜，陽光照得比較直，所以是夏天；北半球照得比較斜，就是冬天。兩地離太陽的距離差得很少。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-022",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "圖是在臺灣面向南方，畫下春分、夏至、冬至三天太陽走過的路。哪一條是冬至？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "甲和乙都有可能"
+      ],
+      "answer": 2,
+      "explanation": "冬至時太陽升得最低，在天空的時間也最短，而且從東邊偏南的地方升起，所以是丙。甲最高，是夏至；乙從正東升起、正西落下，是春分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><line x1=\"10\" y1=\"146\" x2=\"330\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2.5\"/><path d=\"M12 146A158 124 0 0 1 328 146\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><rect x=\"160\" y=\"13\" width=\"20\" height=\"20\" fill=\"#f7efdb\"/><text x=\"170\" y=\"28\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><path d=\"M52 146A118 88 0 0 1 288 146\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><rect x=\"160\" y=\"49\" width=\"20\" height=\"20\" fill=\"#f7efdb\"/><text x=\"170\" y=\"64\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><path d=\"M88 146A82 52 0 0 1 252 146\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><rect x=\"160\" y=\"85\" width=\"20\" height=\"20\" fill=\"#f7efdb\"/><text x=\"170\" y=\"100\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"52\" y=\"168\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">東</text><text x=\"170\" y=\"168\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">南</text><text x=\"288\" y=\"168\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">西</text></svg>"
+    },
+    {
+      "id": "science-g6-core-023",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "秋天晚上，可以用一個「大四邊形」當起點來找星星。這個四邊形主要屬於哪一個星座？",
+      "choices": [
+        "獵戶座",
+        "天蠍座",
+        "獅子座",
+        "飛馬座"
+      ],
+      "answer": 3,
+      "explanation": "秋季的大四邊形主要是飛馬座的身體。獅子座在春天、天蠍座在夏天、獵戶座在冬天比較容易看到。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g6-core-024",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "星座盤上東方和西方的位置，和一般地圖剛好相反。使用時應該怎麼拿才對？",
+      "choices": [
+        "平放地上，低頭對照著看",
+        "高舉過頭，對準方位往上看",
+        "對著鏡子，看鏡中的星座盤",
+        "翻到背面，隔著紙板倒著看"
+      ],
+      "answer": 1,
+      "explanation": "星座盤畫的是抬頭看到的天空，要舉到頭頂上方看，東西方位才會和真正的方向一致。放在地上看就會左右相反。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g6-core-025",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "不管哪一天，我們看到的月球表面圖案幾乎都一樣。這是因為什麼？",
+      "choices": [
+        "月球的每一面長得都一樣",
+        "月球停在原地，不會轉動",
+        "月球總是用同一面對著地球",
+        "月球只有朝向地球的一面"
+      ],
+      "answer": 2,
+      "explanation": "月球繞地球一圈的時間，和它自己轉一圈的時間一樣，所以總是同一面對著我們。它有背面，也一直在轉動。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-hard-001",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "有一篇故事寫道：「除夕夜，一輪圓圓的明月高掛空中。」哪一個理由最能說明這樣寫不合理？",
+      "choices": [
+        "除夕在月底，看不到滿月",
+        "除夕在冬天，冬天沒有月亮",
+        "月亮只有在中秋節才會圓",
+        "圓圓的月亮只在白天出現"
+      ],
+      "answer": 0,
+      "explanation": "除夕是農曆一年的最後一天，接近初一，月亮幾乎看不見。每個月的十五前後都有滿月，不是只有中秋節才有。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-026",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "日本東京在臺灣的東邊。同一天早上，哪裡的人先看到日出？為什麼？",
+      "choices": [
+        "臺灣，因為地球由東向西轉",
+        "臺灣，因為臺灣比較靠近赤道",
+        "兩地同時，因為太陽只有一個",
+        "東京，因為地球由西向東轉"
+      ],
+      "answer": 3,
+      "explanation": "地球由西向東轉，越東邊的地方越早轉到面向太陽的位置，所以東京先看到日出。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-027",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "六月時，北極附近有好多天太陽整天都不下山。這是因為什麼？",
+      "choices": [
+        "北極那一端離太陽最近",
+        "北極那一端向太陽傾斜",
+        "地球在六月會停止自轉",
+        "北極的冰把陽光留住了"
+      ],
+      "answer": 1,
+      "explanation": "六月時，地球自轉軸的北端向太陽傾斜，地球怎麼轉，北極附近都照得到陽光。地球並沒有停下來。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-028",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "暗房裡，桌燈代表太陽，你的頭代表地球，手上的白球代表月球。你背對桌燈，把球舉得比頭高，看到的球是什麼樣子？",
+      "choices": [
+        "整面都暗，像新月",
+        "只亮右邊，像弦月",
+        "整面都亮，像滿月",
+        "只亮左邊，像弦月"
+      ],
+      "answer": 2,
+      "explanation": "背對燈時，你在燈和球的中間，剛好看到球被照亮的整面，就像滿月。球在燈和你的中間時，才會看到暗的一面。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-029",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "中秋節晚上，全家想看月亮剛從東方升起的樣子。最適合什麼時候到東邊的海岸等？",
+      "choices": [
+        "傍晚太陽下山前後",
+        "中午太陽最高的時候",
+        "清晨太陽升起以後",
+        "半夜十二時左右"
+      ],
+      "answer": 0,
+      "explanation": "滿月時，月球和太陽在地球的兩側，太陽下山時月亮差不多剛好升起。半夜時，滿月已經走到很高的地方了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-030",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "圖是同一個月裡的四種月相。依照農曆日期由早到晚，正確的順序是哪一個？",
+      "choices": [
+        "乙→丙→甲→丁",
+        "乙→丁→甲→丙",
+        "丁→乙→甲→丙",
+        "甲→丙→乙→丁"
+      ],
+      "answer": 1,
+      "explanation": "月初先是右邊亮的彎月，再到右半邊亮的上弦月，十五變成滿月，之後是左半邊亮的下弦月。右邊先亮、左邊後亮，是在臺灣看的規律。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"120\" viewBox=\"0 0 340 120\" font-family=\"sans-serif\"><rect width=\"340\" height=\"120\" fill=\"#f7efdb\"/><circle cx=\"48\" cy=\"48\" r=\"32\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"48\" y=\"106\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"130\" cy=\"48\" r=\"32\" fill=\"#5a4a3c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M130 16A32 32 0 0 1 130 80A20.5 32 0 0 0 130 16Z\" fill=\"#fff3c4\" stroke=\"none\"/><text x=\"130\" y=\"106\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"212\" cy=\"48\" r=\"32\" fill=\"#5a4a3c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M212 16A32 32 0 0 0 212 80A0 32 0 0 0 212 16Z\" fill=\"#fff3c4\" stroke=\"none\"/><text x=\"212\" y=\"106\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"294\" cy=\"48\" r=\"32\" fill=\"#5a4a3c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M294 16A32 32 0 0 1 294 80A0 32 0 0 1 294 16Z\" fill=\"#fff3c4\" stroke=\"none\"/><text x=\"294\" y=\"106\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g6-hard-002",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "圖是從北極上空往下看的地球，紅色箭頭是自轉的方向。哪一個地方的人快要看到日出了？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "乙正對太陽是中午，丁是半夜。順著箭頭轉，丁會先轉到丙，再轉到乙，所以丙在黑夜要變白天的地方。甲則是正要天黑。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><circle cx=\"170\" cy=\"95\" r=\"46\" fill=\"#6b5b4c\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M170 49A46 46 0 0 1 170 141Z\" fill=\"#fdf3cf\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"170\" cy=\"95\" r=\"3\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"328\" y1=\"38\" x2=\"282\" y2=\"38\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"274,38 284.8,43.2 284.8,32.8\" fill=\"#b06a10\"/><line x1=\"328\" y1=\"95\" x2=\"282\" y2=\"95\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"274,95 284.8,100.2 284.8,89.8\" fill=\"#b06a10\"/><line x1=\"328\" y1=\"152\" x2=\"282\" y2=\"152\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"274,152 284.8,157.2 284.8,146.8\" fill=\"#b06a10\"/><text x=\"302\" y=\"72\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">陽光</text><circle cx=\"170\" cy=\"49\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"33\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"216\" cy=\"95\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"236\" y=\"101\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"170\" cy=\"141\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"169\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"124\" cy=\"95\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"104\" y=\"101\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><path d=\"M194 86A26 26 0 0 0 146 86\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2\"/><polygon points=\"144,93 139,82 152,82\" fill=\"#a33b2c\"/></svg>"
+    },
+    {
+      "id": "science-g6-hard-003",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "圖中，月球依照甲、丁、丙、乙的方向繞地球。月球在甲的位置時，在臺灣看到的月亮是什麼樣子？",
+      "choices": [
+        "左半邊是亮的",
+        "整個圓都是亮的",
+        "幾乎完全看不到",
+        "右半邊是亮的"
+      ],
+      "answer": 3,
+      "explanation": "乙是新月，丁是滿月。甲在新月之後、滿月之前，是上弦月，亮的是右半邊。丙在滿月之後，才是左半邊亮的下弦月。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><circle cx=\"140\" cy=\"96\" r=\"66\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><circle cx=\"140\" cy=\"96\" r=\"17\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"140\" y=\"130\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">地球</text><line x1=\"330\" y1=\"40\" x2=\"276\" y2=\"40\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"268,40 278.8,45.2 278.8,34.8\" fill=\"#b06a10\"/><line x1=\"330\" y1=\"96\" x2=\"276\" y2=\"96\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"268,96 278.8,101.2 278.8,90.8\" fill=\"#b06a10\"/><line x1=\"330\" y1=\"150\" x2=\"276\" y2=\"150\" stroke=\"#b06a10\" stroke-width=\"3\"/><polygon points=\"268,150 278.8,155.2 278.8,144.8\" fill=\"#b06a10\"/><text x=\"300\" y=\"76\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">陽光</text><circle cx=\"140\" cy=\"30\" r=\"11\" fill=\"#6b5b4c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M140 19A11 11 0 0 1 140 41Z\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"166\" y=\"22\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"206\" cy=\"96\" r=\"11\" fill=\"#6b5b4c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M206 85A11 11 0 0 1 206 107Z\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"230\" y=\"102\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"140\" cy=\"162\" r=\"11\" fill=\"#6b5b4c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M140 151A11 11 0 0 1 140 173Z\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"166\" y=\"182\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"74\" cy=\"96\" r=\"11\" fill=\"#6b5b4c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M74 85A11 11 0 0 1 74 107Z\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"50\" y=\"102\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g6-hard-004",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "表中是臺灣同一個地方三天的日出和日落時刻。白天最長的一天，比白天最短的一天長多少？",
+      "choices": [
+        "3小時",
+        "1小時30分",
+        "2小時",
+        "13小時40分"
+      ],
+      "answer": 0,
+      "explanation": "甲日白天13小時40分，乙日10小時40分，丙日12小時20分。最長減最短是3小時。只比日出時刻，會少算傍晚的差別。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13",
+        "INd-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"51\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">日子</text><text x=\"152.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">日出</text><text x=\"271.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">日落</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"152.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5:05</text><text x=\"271.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">18:45</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"152.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6:35</text><text x=\"271.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">17:15</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"152.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5:50</text><text x=\"271.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">18:10</text><line x1=\"98\" y1=\"4\" x2=\"98\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"206.2\" y1=\"4\" x2=\"206.2\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-hard-005",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "兩個人在討論獵戶座。甲說：「這些星星離地球一樣遠。」乙說：「它們有遠有近，只是看起來排在一起。」誰說得對？",
+      "choices": [
+        "甲對，同一個星座才會一樣亮",
+        "甲對，不一樣遠就連不成圖形",
+        "都不對，星座是真的連在一起",
+        "乙對，方向相近，距離可以不同"
+      ],
+      "answer": 3,
+      "explanation": "從地球看，方向相近的星星就會像排在同一個平面，其實距離差很多。連線是人想像的，天上並沒有線。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g6-hard-006",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "小華說：「夏天比較熱，是因為地球離太陽比較近。」下列哪一項事實最能說明他錯了？",
+      "choices": [
+        "夏天的白天比冬天的長",
+        "太陽比地球大了很多倍",
+        "地球每年一月離太陽最近",
+        "地球一天會自轉一圈"
+      ],
+      "answer": 2,
+      "explanation": "地球一月初離太陽最近，北半球卻是冬天，可見四季不是距離造成的。白天比較長是真的，但它沒有反駁「距離」這個理由。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-hard-007",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "用同一支手電筒、同樣的距離照方格紙：直直照時亮12格，斜斜照時亮20格。這個實驗可以說明什麼？",
+      "choices": [
+        "斜照時光變多，每格得到的較多",
+        "直照時光分散，每格得到的較少",
+        "不管怎麼照，每格得到的一樣多",
+        "斜照時光分散，每格得到的較少"
+      ],
+      "answer": 3,
+      "explanation": "手電筒發出的光一樣多，亮的格子越多，每格分到的就越少。冬天陽光斜射，地面得到的熱比較少，也是同樣的道理。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g6-hard-008",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "如果地球的自轉軸不是斜的，而是直立著繞太陽公轉，臺灣最可能會有什麼改變？",
+      "choices": [
+        "白天和黑夜不再輪流",
+        "月亮不再有圓缺變化",
+        "四季的差別變得不明顯",
+        "一年變得只剩下一天"
+      ],
+      "answer": 2,
+      "explanation": "四季是因為斜斜的自轉軸，讓各地受到陽光的角度在一年中改變。地球還是會自轉，所以晝夜照樣輪流，月相也不受影響。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-hard-009",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "假如地球自轉變慢，轉一圈要48小時，其他都不變。春分那天，臺灣從日出到日落大約有多久？",
+      "choices": [
+        "大約12小時",
+        "大約24小時",
+        "大約48小時",
+        "大約6小時"
+      ],
+      "answer": 1,
+      "explanation": "春分時白天和夜晚差不多各占一半。轉一圈變成48小時，一半就是24小時。現在一圈24小時，白天才是12小時。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-hard-010",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "天剛亮的時候，小安看到月亮掛在南方的高空，而且只有左半邊是亮的。這一天最可能是農曆幾日？",
+      "choices": [
+        "二十二日前後",
+        "初七和初八前後",
+        "十五日前後",
+        "初三前後"
+      ],
+      "answer": 0,
+      "explanation": "左半邊亮的是下弦月，大約半夜升起，天亮時走到南方高空，日期約在二十二、二十三。初八的上弦月是右半邊亮，傍晚才在南方。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-hard-011",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "每個月都有滿月，卻不是每個月都有月食。最合理的解釋是什麼？",
+      "choices": [
+        "月球在有些月份會離開地球不見",
+        "月球常從影子的上方或下方經過",
+        "地球在有些月份不會產生影子",
+        "月球在滿月時常常自己發光"
+      ],
+      "answer": 1,
+      "explanation": "月球繞地球的路線有一點傾斜，滿月時多半從影子的上面或下面經過，沒有走進影子。地球被太陽照著，影子一直都在。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-hard-012",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "小華說：「彎彎的月亮，是被地球的影子遮住了一部分。」哪一個理由最能說明他錯了？",
+      "choices": [
+        "彎月時，地球剛好沒有影子",
+        "彎月只在冬天出現，影子很短",
+        "月球會自己發光，不怕影子遮住",
+        "彎月時，月球不在地球影子那一側"
+      ],
+      "answer": 3,
+      "explanation": "月初、月底的彎月，月球在比較靠近太陽的那一側，地球的影子卻在背對太陽的一側，根本碰不到。月相是因為我們只看到一部分亮面。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g6-hard-013",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "下表是每天晚上7時觀察月亮的紀錄。農曆初十晚上7時，月亮最可能在哪個方位？",
+      "choices": [
+        "西方",
+        "東南方",
+        "西南方",
+        "西北方"
+      ],
+      "answer": 1,
+      "explanation": "同一個時刻，月亮從西方、西南方移到南方，一天比一天偏東。再過幾天，就會到東南方。月亮每天晚一點升起，所以才會這樣。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"48.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">農曆</text><text x=\"153.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">方位</text><text x=\"275.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">高度角</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"48.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">初三</text><text x=\"153.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">西方</text><text x=\"275.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20度</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"48.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">初五</text><text x=\"153.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">西南方</text><text x=\"275.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">43度</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"48.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">初七</text><text x=\"153.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">南方</text><text x=\"275.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">66度</text><line x1=\"92.3\" y1=\"4\" x2=\"92.3\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"214.1\" y1=\"4\" x2=\"214.1\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-hard-014",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "晚上8時，一顆星星在正南方。地球大約每小時自轉15度，到了晚上10時，這顆星大約移動了多少？",
+      "choices": [
+        "往西移動約30度",
+        "往東移動約30度",
+        "往西移動約15度",
+        "往東移動約15度"
+      ],
+      "answer": 0,
+      "explanation": "過了2小時，15 × 2 = 30，移動約30度。地球由西向東轉，星星看起來就由東往西移動，方向相反。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-14",
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-hard-015",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "圖中四個位置的地球，自轉軸都朝同一個方向傾斜。地球在哪一個位置時，臺灣是夏天？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 0,
+      "explanation": "臺灣在北半球，北極那一端向太陽傾斜時就是夏天。甲的北端朝右，正好偏向太陽。丙的北端背對太陽，是冬天。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><ellipse cx=\"170\" cy=\"96\" rx=\"118\" ry=\"58\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.200\" stroke-dasharray=\"5 4\"/><circle cx=\"170\" cy=\"96\" r=\"20\" fill=\"#f2b84b\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"170\" y=\"101\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">太陽</text><circle cx=\"52\" cy=\"96\" r=\"15\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"41\" y1=\"120\" x2=\"63\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"2.2\"/><circle cx=\"63\" cy=\"72\" r=\"3.500\" fill=\"#a33b2c\"/><text x=\"20\" y=\"102\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"170\" cy=\"154\" r=\"15\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"159\" y1=\"178\" x2=\"181\" y2=\"130\" stroke=\"#33251a\" stroke-width=\"2.2\"/><circle cx=\"181\" cy=\"130\" r=\"3.500\" fill=\"#a33b2c\"/><text x=\"204\" y=\"172\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"288\" cy=\"96\" r=\"15\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"277\" y1=\"120\" x2=\"299\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"2.2\"/><circle cx=\"299\" cy=\"72\" r=\"3.500\" fill=\"#a33b2c\"/><text x=\"322\" y=\"102\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"170\" cy=\"38\" r=\"15\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"159\" y1=\"62\" x2=\"181\" y2=\"14\" stroke=\"#33251a\" stroke-width=\"2.2\"/><circle cx=\"181\" cy=\"14\" r=\"3.500\" fill=\"#a33b2c\"/><text x=\"136\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><circle cx=\"222\" cy=\"19\" r=\"3.500\" fill=\"#a33b2c\"/><text x=\"230\" y=\"24\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">北極那一端</text></svg>"
+    },
+    {
+      "id": "science-g6-hard-016",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "同一天正午，甲城的竿子沒有影子，北邊800公里的乙城，同樣的竿子卻有影子。兩根竿子都垂直地面。最合理的解釋是什麼？",
+      "choices": [
+        "甲城的太陽和乙城的不是同一個",
+        "乙城的陽光比較弱，影子比較長",
+        "地面是彎的，兩地陽光角度不同",
+        "乙城的竿子比較靠近太陽"
+      ],
+      "answer": 2,
+      "explanation": "太陽非常遠，陽光幾乎是平行的。如果地面是平的，兩根竿子的影子應該一樣，影子不同正是地面彎曲的證據。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-hard-017",
+      "unitId": "science-III-earth",
+      "type": "choice",
+      "prompt": "小美和阿勇在不同的晚上觀察北斗七星，兩人都在晚上8時看，卻發現斗柄指的方向不同。最可能的原因是什麼？",
+      "choices": [
+        "觀察的日期相隔了幾個月",
+        "其中一人站得比較高",
+        "北斗七星的形狀改變了",
+        "其中一人的時鐘慢了1分鐘"
+      ],
+      "answer": 0,
+      "explanation": "地球繞太陽公轉，同一個時刻看到的星空會隨季節慢慢轉動，所以幾個月後斗柄的方向就不同。1分鐘的差別，肉眼看不出來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-14"
+      ]
+    },
+    {
+      "id": "science-g6-core-031",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "圖中的人用鐵撬撬石頭。甲、乙、丙三個位置中，哪一個是支點？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "甲和丙"
+      ],
+      "answer": 1,
+      "explanation": "支點是撐住鐵撬、讓它可以轉動的地方，也就是乙。甲是石頭壓著的抗力點，丙是手出力的施力點。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"150\" viewBox=\"0 0 340 150\" font-family=\"sans-serif\"><rect width=\"340\" height=\"150\" fill=\"#f7efdb\"/><line x1=\"40\" y1=\"104\" x2=\"310\" y2=\"44\" stroke=\"#7d6a55\" stroke-width=\"7\"/><polygon points=\"112,90 96,122 128,122\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"10\" y1=\"122\" x2=\"330\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"50\" cy=\"84\" rx=\"30\" ry=\"18\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"300\" y1=\"10\" x2=\"300\" y2=\"34\" stroke=\"#a33b2c\" stroke-width=\"3\"/><polygon points=\"300,42 305.2,31.2 294.8,31.2\" fill=\"#a33b2c\"/><text x=\"270\" y=\"20\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">手</text><text x=\"50\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"112\" y=\"142\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"322\" y=\"38\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"50\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">石頭</text></svg>"
+    },
+    {
+      "id": "science-g6-core-032",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "騎腳踏車時，腳踩踏板的力，是靠什麼傳到後輪的？",
+      "choices": [
+        "把手和剎車",
+        "坐墊和彈簧",
+        "鏈條和齒輪",
+        "車燈和電線"
+      ],
+      "answer": 2,
+      "explanation": "踏板帶動前面的齒輪，鏈條再把轉動傳到後面的齒輪，後輪就跟著轉。剎車是用來減速，不是用來傳動。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-033",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "兩個齒輪的齒互相咬合。其中一個往順時針方向轉，另一個會怎樣？",
+      "choices": [
+        "往順時針方向轉",
+        "停在原地不動",
+        "先順後逆來回轉",
+        "往逆時針方向轉"
+      ],
+      "answer": 3,
+      "explanation": "咬合的地方，兩個齒輪的齒往同一邊推，所以轉動的方向相反。用鏈條或皮帶連接的兩個輪子才會同方向轉。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-034",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "搬家工人在卡車後面搭一塊長木板，把重箱子推上車。和直接抬上去比，這樣做有什麼好處？",
+      "choices": [
+        "走的距離比較短",
+        "箱子會變得比較輕",
+        "需要的力比較小",
+        "箱子會自己滑上車"
+      ],
+      "answer": 2,
+      "explanation": "木板形成斜面，可以用比較小的力把箱子移到高處。箱子的重量沒有變，推的距離反而比直接抬高更長。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-035",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "同一根螺絲起子，手握粗粗的握柄轉，和只捏住細細的金屬桿轉，哪一個比較省力？",
+      "choices": [
+        "握粗柄比較省力",
+        "捏細桿比較省力",
+        "兩種一樣省力",
+        "要看螺絲的顏色"
+      ],
+      "answer": 0,
+      "explanation": "螺絲起子是輪軸，握柄像大輪，金屬桿像軸。在大輪上出力比較省力，所以握柄都做得比較粗。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-036",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "兩個一樣重的小朋友坐蹺蹺板，想讓蹺蹺板保持水平，應該怎麼坐？",
+      "choices": [
+        "都坐在同一邊",
+        "一個遠，一個近",
+        "一個坐在支點上",
+        "離支點一樣遠"
+      ],
+      "answer": 3,
+      "explanation": "重量一樣時，到支點的距離也要一樣，兩邊才會平衡。如果一遠一近，坐得遠的那一邊會往下沉。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-037",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "往下拉窗簾繩，窗簾就往上升。窗簾上方固定不動的小滑輪，主要改變了什麼？",
+      "choices": [
+        "窗簾的重量",
+        "用力的方向",
+        "窗簾的長度",
+        "繩子的粗細"
+      ],
+      "answer": 1,
+      "explanation": "固定不動的滑輪是定滑輪，它讓我們往下拉、東西往上升，改變的是用力的方向。它不能讓窗簾變輕，也不會省力。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-038",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "天平的支點在正中間。左盤放一顆蘋果，右盤放三個50公克的砝碼，天平剛好水平。蘋果大約多重？",
+      "choices": [
+        "50公克",
+        "100公克",
+        "150公克",
+        "300公克"
+      ],
+      "answer": 2,
+      "explanation": "天平兩邊到支點一樣長，水平時兩邊就一樣重。50 × 3 = 150，蘋果大約150公克。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4",
+        "INc-III-1"
+      ]
+    },
+    {
+      "id": "science-g6-core-039",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "用鐵鎚的羊角拔釘子時，手扳動長長的木柄，釘子就被撬起來。這時候鐵鎚是當作什麼來用？",
+      "choices": [
+        "滑輪",
+        "齒輪",
+        "斜面",
+        "槓桿"
+      ],
+      "answer": 3,
+      "explanation": "鎚頭靠在木板上的地方是支點，手在長柄的一端出力，釘子在另一端被撬起，這就是槓桿。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-040",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "兩個輪子用一條沒有交叉的皮帶連在一起。左輪往順時針方向轉，右輪會怎樣轉？",
+      "choices": [
+        "逆時針方向",
+        "完全不會轉",
+        "順時針方向",
+        "一下順一下逆"
+      ],
+      "answer": 2,
+      "explanation": "皮帶把兩個輪子的邊緣往同一個方向拉，所以轉動方向相同。齒輪直接咬合時，方向才會相反。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-041",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "用釣竿時，一手當支點，另一手在靠近支點的地方用力，所以比較費力。那為什麼還要這樣設計？",
+      "choices": [
+        "手動一點點，竿尾就移動很多",
+        "這樣可以讓釣到的魚變輕",
+        "這樣可以讓釣竿比較不會彎",
+        "用力越大，魚就會越快上鉤"
+      ],
+      "answer": 0,
+      "explanation": "費力的槓桿可以省距離：手移動一小段，竿尾就快速移動一大段，方便把魚拉起來。魚的重量不會因此改變。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-042",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "圖中的槓桿，每個方塊一樣重。右邊「？」的位置要掛幾個方塊，槓桿才會水平？",
+      "choices": [
+        "1個",
+        "2個",
+        "3個",
+        "6個"
+      ],
+      "answer": 1,
+      "explanation": "左邊是3個方塊掛在第2格：3 × 2 = 6。右邊在第3格：6 ÷ 3 = 2，要掛2個。數量一樣不代表會平衡，還要看距離。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"170\" viewBox=\"0 0 340 170\" font-family=\"sans-serif\"><rect width=\"340\" height=\"170\" fill=\"#f7efdb\"/><polygon points=\"170,50 150,160 190,160\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"12\" y=\"38\" width=\"316\" height=\"12\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"20\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">6</text><circle cx=\"45\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"45\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">5</text><circle cx=\"70\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"70\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">4</text><circle cx=\"95\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"95\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">3</text><circle cx=\"120\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"120\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">2</text><circle cx=\"145\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"145\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">1</text><circle cx=\"170\" cy=\"44\" r=\"5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"195\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"195\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">1</text><circle cx=\"220\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"220\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">2</text><circle cx=\"245\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"245\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">3</text><circle cx=\"270\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"270\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">4</text><circle cx=\"295\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"295\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">5</text><circle cx=\"320\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"320\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">6</text><line x1=\"120\" y1=\"44\" x2=\"120\" y2=\"64\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"111\" y=\"64\" width=\"18\" height=\"15\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"111\" y=\"81\" width=\"18\" height=\"15\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"111\" y=\"98\" width=\"18\" height=\"15\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"245\" y1=\"44\" x2=\"245\" y2=\"64\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"245\" y=\"82\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text></svg>"
+    },
+    {
+      "id": "science-g6-core-043",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "用一個動滑輪提起600公克重的物品。如果滑輪的重量和摩擦都不計，大約要用多少力？",
+      "choices": [
+        "600公克重",
+        "200公克重",
+        "300公克重",
+        "1200公克重"
+      ],
+      "answer": 2,
+      "explanation": "動滑輪由兩段繩子一起撐住物品，每段分擔一半：600 ÷ 2 = 300。如果是定滑輪，才需要600公克重。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-hard-018",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "圖中三種裝置，紅色箭頭是手拉繩子的方向。想要省力，又想站在地上往下拉，應該選哪一種？",
+      "choices": [
+        "甲",
+        "乙",
+        "甲和丙都可以",
+        "丙"
+      ],
+      "answer": 3,
+      "explanation": "丙有動滑輪可以省力，也有定滑輪改變方向，能往下拉。甲只有定滑輪，不省力；乙能省力，但是要往上拉。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><line x1=\"8\" y1=\"12\" x2=\"332\" y2=\"12\" stroke=\"#7d6a55\" stroke-width=\"6\"/><line x1=\"60\" y1=\"12\" x2=\"60\" y2=\"42\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"42\" r=\"15\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"60\" cy=\"42\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"45\" y1=\"42\" x2=\"45\" y2=\"118\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"31\" y=\"118\" width=\"28\" height=\"22\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"45\" y=\"135\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">物</text><line x1=\"75\" y1=\"42\" x2=\"75\" y2=\"120\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"75,128 80.2,117.2 69.8,117.2\" fill=\"#a33b2c\"/><text x=\"60\" y=\"184\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"155\" y1=\"12\" x2=\"155\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"92\" r=\"15\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"92\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"170\" y1=\"92\" x2=\"170\" y2=\"126\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"156\" y=\"126\" width=\"28\" height=\"22\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"143\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">物</text><line x1=\"185\" y1=\"92\" x2=\"185\" y2=\"34\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"185,26 179.8,36.8 190.2,36.8\" fill=\"#a33b2c\"/><text x=\"170\" y=\"184\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"248\" y1=\"12\" x2=\"248\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"263\" cy=\"100\" r=\"15\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"263\" cy=\"100\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"263\" y1=\"100\" x2=\"263\" y2=\"130\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"249\" y=\"130\" width=\"28\" height=\"22\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"263\" y=\"147\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">物</text><line x1=\"278\" y1=\"100\" x2=\"278\" y2=\"42\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"293\" y1=\"12\" x2=\"293\" y2=\"42\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"293\" cy=\"42\" r=\"15\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"293\" cy=\"42\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"308\" y1=\"42\" x2=\"308\" y2=\"120\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"308,128 313.2,117.2 302.8,117.2\" fill=\"#a33b2c\"/><text x=\"280\" y=\"184\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text></svg>"
+    },
+    {
+      "id": "science-g6-core-044",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "大齒輪有40齒，小齒輪有10齒，兩個互相咬合。大齒輪轉1圈時，小齒輪會轉幾圈？",
+      "choices": [
+        "4圈",
+        "1圈",
+        "10圈",
+        "30圈"
+      ],
+      "answer": 0,
+      "explanation": "大齒輪轉1圈，有40齒經過咬合的地方，小齒輪也要走過40齒：40 ÷ 10 = 4圈。齒數少的轉得比較多圈。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-045",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "圖中三個齒輪排成一排，互相咬合。甲照紅色箭頭的方向轉，乙和丙會怎樣轉？",
+      "choices": [
+        "乙順時針，丙順時針",
+        "乙逆時針，丙順時針",
+        "乙逆時針，丙逆時針",
+        "乙順時針，丙逆時針"
+      ],
+      "answer": 1,
+      "explanation": "箭頭是順時針。相鄰的齒輪轉動方向相反，所以乙是逆時針，丙和乙相反，又變回順時針。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"140\" viewBox=\"0 0 340 140\" font-family=\"sans-serif\"><rect width=\"340\" height=\"140\" fill=\"#f7efdb\"/><rect x=\"-4\" y=\"-45\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(66 74) rotate(0)\"/><rect x=\"-4\" y=\"-45\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(66 74) rotate(30)\"/><rect x=\"-4\" y=\"-45\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(66 74) rotate(60)\"/><rect x=\"-4\" y=\"-45\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(66 74) rotate(90)\"/><rect x=\"-4\" y=\"-45\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(66 74) rotate(120)\"/><rect x=\"-4\" y=\"-45\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(66 74) rotate(150)\"/><rect x=\"-4\" y=\"-45\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(66 74) rotate(180)\"/><rect x=\"-4\" y=\"-45\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(66 74) rotate(210)\"/><rect x=\"-4\" y=\"-45\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(66 74) rotate(240)\"/><rect x=\"-4\" y=\"-45\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(66 74) rotate(270)\"/><rect x=\"-4\" y=\"-45\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(66 74) rotate(300)\"/><rect x=\"-4\" y=\"-45\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(66 74) rotate(330)\"/><circle cx=\"66\" cy=\"74\" r=\"38\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"66\" cy=\"74\" r=\"3\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"66\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"-4\" y=\"-49\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(160 74) rotate(20.8)\"/><rect x=\"-4\" y=\"-49\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(160 74) rotate(48.5)\"/><rect x=\"-4\" y=\"-49\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(160 74) rotate(76.2)\"/><rect x=\"-4\" y=\"-49\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(160 74) rotate(103.8)\"/><rect x=\"-4\" y=\"-49\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(160 74) rotate(131.5)\"/><rect x=\"-4\" y=\"-49\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(160 74) rotate(159.2)\"/><rect x=\"-4\" y=\"-49\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(160 74) rotate(186.9)\"/><rect x=\"-4\" y=\"-49\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(160 74) rotate(214.6)\"/><rect x=\"-4\" y=\"-49\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(160 74) rotate(242.3)\"/><rect x=\"-4\" y=\"-49\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(160 74) rotate(270)\"/><rect x=\"-4\" y=\"-49\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(160 74) rotate(297.7)\"/><rect x=\"-4\" y=\"-49\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(160 74) rotate(325.4)\"/><rect x=\"-4\" y=\"-49\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(160 74) rotate(353.1)\"/><circle cx=\"160\" cy=\"74\" r=\"42\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"74\" r=\"3\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"160\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(0)\"/><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(25.7)\"/><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(51.4)\"/><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(77.1)\"/><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(102.9)\"/><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(128.6)\"/><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(154.3)\"/><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(180)\"/><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(205.7)\"/><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(231.4)\"/><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(257.1)\"/><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(282.9)\"/><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(308.6)\"/><rect x=\"-4\" y=\"-53\" width=\"8\" height=\"9\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.200\" transform=\"translate(262 74) rotate(334.3)\"/><circle cx=\"262\" cy=\"74\" r=\"46\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"262\" cy=\"74\" r=\"3\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"262\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><path d=\"M46.8 57.6A24 24 0 0 1 85.2 57.6\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"90.2,65.6 77.2,58.6 90.2,50.6\" fill=\"#a33b2c\"/></svg>"
+    },
+    {
+      "id": "science-g6-core-046",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "下列哪一組工具，用起來比較費力，但是夾東西時比較靈活、方便？",
+      "choices": [
+        "鐵撬和開瓶器",
+        "胡桃鉗和鐵撬",
+        "鑷子和筷子",
+        "開瓶器和剪鐵剪刀"
+      ],
+      "answer": 2,
+      "explanation": "鑷子和筷子的施力點在支點和東西之間，手動一點，尖端就張開很多。鐵撬、開瓶器、胡桃鉗都是為了省力。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-047",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "推同一扇門，手推在靠近門軸的地方，比推在門把的地方吃力很多。原因是什麼？",
+      "choices": [
+        "靠近門軸，門變得比較重",
+        "門把是金屬，比較容易推",
+        "推門把時，門的支點消失了",
+        "靠近門軸，施力臂比較短"
+      ],
+      "answer": 3,
+      "explanation": "門軸是支點，離支點越近，施力臂越短，就越費力。所以門把都裝在離門軸最遠的那一邊。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-048",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "想知道「施力點離支點多遠，會不會影響用力的大小」，實驗應該怎麼安排？",
+      "choices": [
+        "只改變施力點的位置，其他都相同",
+        "只改變重物的重量，其他都相同",
+        "施力點的位置和重物都一起改變",
+        "每一次都換長度不同的棍子和重物"
+      ],
+      "answer": 0,
+      "explanation": "想知道哪一項的影響，就只改變那一項。如果重物也一起變，就分不出用力改變是誰造成的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g6-core-049",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "水龍頭的旋鈕掉了，只剩中間細細的軸。直接用手指轉軸，會比裝著旋鈕時怎樣？",
+      "choices": [
+        "比較省力，因為軸比較細",
+        "一樣用力，因為水量沒有變",
+        "比較省力，因為少了旋鈕的重量",
+        "比較費力，因為少了大輪"
+      ],
+      "answer": 3,
+      "explanation": "旋鈕和軸合起來是輪軸，在大輪上出力比較省力。只剩下軸，施力的地方離中心太近，就會很費力。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-050",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "爸爸體重60公斤，坐在離支點1公尺的地方。小美體重30公斤，要坐在另一邊離支點多遠，蹺蹺板才會平衡？",
+      "choices": [
+        "1公尺",
+        "2公尺",
+        "0.5公尺",
+        "3公尺"
+      ],
+      "answer": 1,
+      "explanation": "兩邊的重量乘以距離要相等：60 × 1 = 60，60 ÷ 30 = 2，所以是2公尺。體重是一半，距離就要兩倍。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-051",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "用鐵撬撬不動一塊大石頭。不換人也不換工具，怎樣調整最有效？",
+      "choices": [
+        "把支點移近石頭",
+        "把支點移近手",
+        "手往支點靠近",
+        "手改握棍子的正中間"
+      ],
+      "answer": 0,
+      "explanation": "支點靠近石頭，抗力臂變短，同時施力臂變長，就更省力。支點移近手，或手往支點靠近，都會讓施力臂變短，更加吃力。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-052",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "用彈簧秤把同一包沙子慢慢提起：直接提要200公克重，用裝置甲要205公克重，用裝置乙要110公克重。甲和乙最可能各是什麼？",
+      "choices": [
+        "甲是動滑輪，乙是定滑輪",
+        "甲和乙都是定滑輪",
+        "甲和乙都是動滑輪",
+        "甲是定滑輪，乙是動滑輪"
+      ],
+      "answer": 3,
+      "explanation": "定滑輪不省力，因為有一點摩擦，讀數會和直接提差不多。動滑輪能省力，讀數大約剩一半，所以乙是動滑輪。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-hard-019",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "圖中的槓桿現在往左邊傾斜，每個方塊一樣重。再加上哪一個做法，槓桿就會水平？",
+      "choices": [
+        "在右邊第2格掛2個",
+        "在右邊第4格掛2個",
+        "在右邊第6格掛1個",
+        "在右邊第3格掛1個"
+      ],
+      "answer": 2,
+      "explanation": "左邊：4 × 3 = 12。右邊原來：2 × 3 = 6，還差6。第6格掛1個剛好是6；第2格掛2個只有4，第4格掛2個是8，第3格掛1個是3。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"170\" viewBox=\"0 0 340 170\" font-family=\"sans-serif\"><rect width=\"340\" height=\"170\" fill=\"#f7efdb\"/><polygon points=\"170,50 150,160 190,160\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"12\" y=\"38\" width=\"316\" height=\"12\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"20\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"20\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">6</text><circle cx=\"45\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"45\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">5</text><circle cx=\"70\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"70\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">4</text><circle cx=\"95\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"95\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">3</text><circle cx=\"120\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"120\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">2</text><circle cx=\"145\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"145\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">1</text><circle cx=\"170\" cy=\"44\" r=\"5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"195\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"195\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">1</text><circle cx=\"220\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"220\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">2</text><circle cx=\"245\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"245\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">3</text><circle cx=\"270\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"270\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">4</text><circle cx=\"295\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"295\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">5</text><circle cx=\"320\" cy=\"44\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"320\" y=\"28\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">6</text><line x1=\"95\" y1=\"44\" x2=\"95\" y2=\"64\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"86\" y=\"64\" width=\"18\" height=\"15\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"86\" y=\"81\" width=\"18\" height=\"15\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"86\" y=\"98\" width=\"18\" height=\"15\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"86\" y=\"115\" width=\"18\" height=\"15\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"245\" y1=\"44\" x2=\"245\" y2=\"64\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"236\" y=\"64\" width=\"18\" height=\"15\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"236\" y=\"81\" width=\"18\" height=\"15\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-hard-020",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "表中是用同一根棍子撬同一塊石頭，支點和石頭的位置都不變。施力點離支點60公分時，大約要用多少力？",
+      "choices": [
+        "1公斤重",
+        "2公斤重",
+        "3公斤重",
+        "4公斤重"
+      ],
+      "answer": 1,
+      "explanation": "距離和用力相乘都是120，例如30 × 4 = 120。所以60公分時，120 ÷ 60 = 2。距離變兩倍，用力只要一半。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4",
+        "INd-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"77.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">離支點</text><text x=\"243.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">用的力</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"77.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">10公分</text><text x=\"243.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12公斤重</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"77.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">20公分</text><text x=\"243.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6公斤重</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"77.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">30公分</text><text x=\"243.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4公斤重</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"77.4\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">40公分</text><text x=\"243.4\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3公斤重</text><line x1=\"150.8\" y1=\"4\" x2=\"150.8\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-hard-021",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "用一個動滑輪，把一桶水升高2公尺。手要把繩子往上拉多長？",
+      "choices": [
+        "2公尺",
+        "1公尺",
+        "4公尺",
+        "6公尺"
+      ],
+      "answer": 2,
+      "explanation": "動滑輪兩邊各有一段繩子撐著水桶，水桶升高2公尺，兩段都要縮短2公尺，合起來要拉4公尺。省了力，就要多拉距離。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-hard-022",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "一輛腳踏車的前齒輪有36齒，後齒輪可以切換，如下表。騎上陡坡時想踩得比較輕鬆，應該選哪一個後齒輪？",
+      "choices": [
+        "甲，後輪轉得多，比較省力",
+        "丙，後輪轉得少，比較省力",
+        "甲，齒輪比較小，車子變輕",
+        "丙，踩一圈可以前進得最遠"
+      ],
+      "answer": 1,
+      "explanation": "後齒輪齒數越多，踩一圈後輪轉得越少，走得近但是比較省力，適合上坡。甲踩一圈前進最遠，適合在平路上騎快。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"46.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">後齒輪</text><text x=\"122.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">齒數</text><text x=\"246.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">踩一圈，後輪轉</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"122.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12齒</text><text x=\"246.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3圈</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"122.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">18齒</text><text x=\"246.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2圈</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"122.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">36齒</text><text x=\"246.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1圈</text><line x1=\"89.5\" y1=\"4\" x2=\"89.5\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"156.1\" y1=\"4\" x2=\"156.1\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-hard-023",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "剪鐵片的剪刀，刀口短、握柄長；剪紙的剪刀，刀口長、握柄短。這兩種設計各是為了什麼？",
+      "choices": [
+        "剪鐵片要省力，剪紙要剪得快",
+        "剪鐵片要剪得快，剪紙要省力",
+        "剪鐵片怕生鏽，剪紙怕把紙弄溼",
+        "剪鐵片怕太重，剪紙怕剪刀太輕"
+      ],
+      "answer": 0,
+      "explanation": "握柄長、刀口短，施力臂比抗力臂長，才剪得動硬鐵片。紙很軟，不需要省力，刀口長一次可以剪比較長的距離。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-hard-024",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "小華說：「省力的工具可以少出力，還可以少移動距離。」下列哪一個評論最正確？",
+      "choices": [
+        "不對，省力的工具用起來反而更費力",
+        "對，動滑輪就是既省力又省繩子",
+        "對，工具會讓東西的重量變小",
+        "不對，省力時手要移動比較長的距離"
+      ],
+      "answer": 3,
+      "explanation": "簡單機械不能同時省力又省距離。例如動滑輪只要一半的力，繩子卻要多拉一倍；走長斜坡省力，路也比較長。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-hard-025",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "用光滑的斜面把同一個箱子推到同樣的高度：斜面長1公尺要用60公斤重的力，2公尺要30公斤重，3公尺要20公斤重。如果只出得了12公斤重的力，斜面至少要多長？",
+      "choices": [
+        "4公尺",
+        "5公尺",
+        "6公尺",
+        "10公尺"
+      ],
+      "answer": 1,
+      "explanation": "長度乘以用力都是60：1 × 60 = 60、2 × 30 = 60、3 × 20 = 60。所以60 ÷ 12 = 5，至少要5公尺；4公尺還需要15公斤重。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-hard-026",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "單輪手推車的輪子在最前面，把手在最後面。要載同樣的磚塊，磚塊放在哪裡，手抬起來最省力？",
+      "choices": [
+        "靠近輪子的地方",
+        "靠近把手的地方",
+        "輪子和把手的正中間",
+        "放哪裡都一樣省力"
+      ],
+      "answer": 0,
+      "explanation": "輪子是支點，磚塊越靠近輪子，抗力臂越短，手就越省力。靠近把手時，大部分的重量都要由手來撐。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-hard-027",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "水井上有一個輪軸，輪的半徑40公分，軸的半徑10公分。繩子繞在軸上，吊著8公斤重的水桶。不計摩擦，轉動輪子大約要用多少力？",
+      "choices": [
+        "4公斤重",
+        "8公斤重",
+        "32公斤重",
+        "2公斤重"
+      ],
+      "answer": 3,
+      "explanation": "輪的半徑是軸的40 ÷ 10 = 4倍，用力就只要四分之一：8 ÷ 4 = 2。如果反過來在軸上出力，才會要用更大的力。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-hard-028",
+      "unitId": "science-6-machine",
+      "type": "choice",
+      "prompt": "用動滑輪提起200公克重的沙包，彈簧秤讀數是115公克重，不是剛好100。最合理的原因是什麼？",
+      "choices": [
+        "動滑輪其實沒有省力的效果",
+        "沙包提高以後，重量會增加",
+        "滑輪本身有重量，還有摩擦",
+        "繩子拉得越長，讀數就會越大"
+      ],
+      "answer": 2,
+      "explanation": "手除了分擔沙包的重量，還要分擔滑輪的重量，並克服摩擦，所以比一半多一點。115還是比200小很多，確實有省力。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-053",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "指北針的指針能自由轉動時，最後都會指向南北方向。這是因為什麼？",
+      "choices": [
+        "北方的天氣比較冷",
+        "地球本身有磁場",
+        "北極星會吸引指針",
+        "指針會跟著太陽轉"
+      ],
+      "answer": 1,
+      "explanation": "地球像一個大磁鐵，磁力讓指針停在南北方向。北極星只是剛好在北方，對指針沒有吸引力。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-9"
+      ]
+    },
+    {
+      "id": "science-g6-core-054",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "做電磁鐵時，線圈裡面放哪一種東西，吸迴紋針的力量會最強？",
+      "choices": [
+        "竹筷",
+        "吸管",
+        "鐵釘",
+        "鋁棒"
+      ],
+      "answer": 2,
+      "explanation": "鐵釘會被線圈的磁力磁化，讓磁力變強很多。鋁雖然也是金屬，卻不容易被磁化，效果和竹筷、吸管差不多。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-055",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "打開電風扇，葉片就轉動起來。電風扇主要把電能轉換成什麼？",
+      "choices": [
+        "光能",
+        "化學能",
+        "聲能",
+        "動能"
+      ],
+      "answer": 3,
+      "explanation": "葉片轉動是動能，這是電風扇主要的用途。它雖然也會發出一點聲音，但那只是很小的一部分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-5"
+      ]
+    },
+    {
+      "id": "science-g6-core-056",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "下列哪一種電器，主要的功能是把電能轉換成熱能？",
+      "choices": [
+        "電暖器",
+        "電風扇",
+        "收音機",
+        "果汁機"
+      ],
+      "answer": 0,
+      "explanation": "電暖器就是用來發熱的。收音機主要把電能變成聲音，電風扇和果汁機主要變成轉動的動能。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-5"
+      ]
+    },
+    {
+      "id": "science-g6-core-057",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "屋頂上的太陽能板可以發電，它把哪一種能量轉換成電能？",
+      "choices": [
+        "動能",
+        "光能",
+        "聲能",
+        "化學能"
+      ],
+      "answer": 1,
+      "explanation": "太陽能板照到陽光就能產生電，是光能轉換成電能。風力發電才是利用風吹動葉片的動能。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-5",
+        "INg-III-5"
+      ]
+    },
+    {
+      "id": "science-g6-core-058",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "水力發電廠讓水庫裡的水從高處往下沖，這些水先做了什麼事？",
+      "choices": [
+        "把發電機泡在水裡降溫",
+        "變成電流進電線",
+        "推動水輪機轉動",
+        "燃燒以後產生熱能"
+      ],
+      "answer": 2,
+      "explanation": "水往下沖的動能推動水輪機，水輪機再帶動發電機發電。水本身不會變成電，發電後仍然是水。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-5",
+        "INg-III-5"
+      ]
+    },
+    {
+      "id": "science-g6-core-059",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "用指北針找方位時，應該離什麼東西遠一點，才不會看錯？",
+      "choices": [
+        "鐵櫃和磁鐵",
+        "木桌和紙箱",
+        "玻璃和塑膠尺",
+        "棉布和樹葉"
+      ],
+      "answer": 0,
+      "explanation": "鐵櫃和磁鐵會影響指針的方向，讓它不再指向南北。木頭、紙、玻璃和布都不會影響磁針。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-9"
+      ]
+    },
+    {
+      "id": "science-g6-core-060",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "下列哪一組，都是可以一直補充的再生能源？",
+      "choices": [
+        "煤和石油",
+        "天然氣和太陽能",
+        "風力和太陽能",
+        "石油和風力"
+      ],
+      "answer": 2,
+      "explanation": "風和陽光會不斷出現，用了還會再有。煤、石油和天然氣要經過非常久才能形成，用完就沒有了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-III-5"
+      ]
+    },
+    {
+      "id": "science-g6-core-061",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "廢鐵場的吊車用大型電磁鐵吸起廢鐵。要把廢鐵放下來，應該怎麼做？",
+      "choices": [
+        "增加電流",
+        "增加線圈的圈數",
+        "把電池前後對調",
+        "切斷電流"
+      ],
+      "answer": 3,
+      "explanation": "電磁鐵沒有電流就沒有磁性，廢鐵會掉下來。增加電流或圈數會吸得更緊；電池對調只是南北極交換，還是吸得住。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-062",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "微波爐、手機和收音機，都會用到下列哪一種東西？",
+      "choices": [
+        "超音波",
+        "電磁波",
+        "水蒸氣",
+        "核能"
+      ],
+      "answer": 1,
+      "explanation": "微波爐用電磁波加熱食物，手機和收音機用電磁波傳送訊息。超音波是一種聲音，和電磁波不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-III-6"
+      ]
+    },
+    {
+      "id": "science-g6-core-063",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "把一條通電的電線靠近指北針，指針就偏轉了；切斷電源，指針又回到原來的方向。這說明什麼？",
+      "choices": [
+        "電線通電後變成了永久磁鐵",
+        "指針被電線的熱吹動了",
+        "指針需要電才能指出方向",
+        "電線通電時會產生磁力"
+      ],
+      "answer": 3,
+      "explanation": "通電時才偏轉、斷電就恢復，表示磁力是電流造成的。如果電線變成永久磁鐵，斷電以後指針應該還是偏的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-064",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "表中是四組電磁鐵的實驗結果。想知道「圈數」對磁力的影響，應該比較哪兩組？",
+      "choices": [
+        "甲和乙",
+        "甲和丙",
+        "乙和丙",
+        "甲和丁"
+      ],
+      "answer": 0,
+      "explanation": "甲和乙的電池都是1顆，只有圈數不同，才能看出圈數的影響。甲和丙比的是電池數；甲和丁兩項都不同，分不出是誰造成的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-10",
+        "INd-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"35.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">組別</text><text x=\"101.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">圈數</text><text x=\"167.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">電池</text><text x=\"267.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">吸起迴紋針</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"101.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30圈</text><text x=\"167.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1顆</text><text x=\"267.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4個</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"101.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">60圈</text><text x=\"167.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1顆</text><text x=\"267.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9個</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"101.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30圈</text><text x=\"167.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2顆</text><text x=\"267.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8個</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"101.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">60圈</text><text x=\"167.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2顆</text><text x=\"267.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">17個</text><line x1=\"67.6\" y1=\"4\" x2=\"67.6\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"136.1\" y1=\"4\" x2=\"136.1\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"199.7\" y1=\"4\" x2=\"199.7\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-core-065",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "小安用漆包線做電磁鐵，接上新電池卻吸不起迴紋針。老師請他先把線兩端的漆刮掉。為什麼？",
+      "choices": [
+        "漆太重，會把磁力壓住",
+        "漆會吸走電池裡的電",
+        "漆太滑，迴紋針會掉下來",
+        "漆不導電，電流沒辦法通過"
+      ],
+      "answer": 3,
+      "explanation": "漆包線外層的漆是用來絕緣的，兩端沒有刮掉就接不通電路。沒有電流，線圈就不會有磁性。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-066",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "玩具車的小馬達接上電池後往前轉。把連接馬達的兩條電線對調，會發生什麼事？",
+      "choices": [
+        "馬達轉得比較快",
+        "馬達完全不會轉",
+        "馬達往反方向轉",
+        "馬達轉的方向不變"
+      ],
+      "answer": 2,
+      "explanation": "電線對調後，電流方向相反，馬達裡電磁鐵的南北極也跟著對調，所以轉動方向相反。電池數沒變，不會因此變快。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-10"
+      ]
+    },
+    {
+      "id": "science-g6-core-067",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "不斷按壓手壓式手電筒的把手，燈泡就會亮。能量轉換的順序是哪一個？",
+      "choices": [
+        "動能→電能→光能",
+        "電能→動能→光能",
+        "光能→電能→動能",
+        "動能→光能→電能"
+      ],
+      "answer": 0,
+      "explanation": "手按壓讓裡面的小發電機轉動，這是動能；發電機產生電能；燈泡再把電能變成光能。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-5",
+        "INa-III-6"
+      ]
+    },
+    {
+      "id": "science-g6-core-068",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "圖中的擺錘從甲盪到丙，再盪回來。擺錘經過哪一個位置時速度最快、動能最大？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "甲和丙"
+      ],
+      "answer": 1,
+      "explanation": "擺錘從高處盪下來越來越快，到最低的乙最快。甲和丙是最高的地方，擺錘在那裡會停一下，再往回盪。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><line x1=\"110\" y1=\"14\" x2=\"230\" y2=\"14\" stroke=\"#7d6a55\" stroke-width=\"5\"/><line x1=\"170\" y1=\"14\" x2=\"81.7\" y2=\"83\" stroke=\"#33251a\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><circle cx=\"81.7\" cy=\"83\" r=\"11\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"81.7\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"170\" y1=\"14\" x2=\"170\" y2=\"126\" stroke=\"#33251a\" stroke-width=\"1.6\"/><circle cx=\"170\" cy=\"126\" r=\"11\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"170\" y=\"158\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"170\" y1=\"14\" x2=\"258.3\" y2=\"83\" stroke=\"#33251a\" stroke-width=\"1.6\" stroke-dasharray=\"6 4\"/><circle cx=\"258.3\" cy=\"83\" r=\"11\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"258.3\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><path d=\"M96 98A112 112 0 0 0 244 98\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"3 5\"/></svg>"
+    },
+    {
+      "id": "science-g6-core-069",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "同一顆球從斜坡滾下，撞到坡底的紙盒。第一次紙盒被推動10公分，第二次被推動25公分。最合理的推論是什麼？",
+      "choices": [
+        "第二次球變得比較重",
+        "第一次球撞到時速度比較快",
+        "第二次球撞到時速度比較快",
+        "兩次球的動能一樣大"
+      ],
+      "answer": 2,
+      "explanation": "同一顆球重量不變，推得越遠表示動能越大，也就是速度越快。第二次可能是從比較高的地方放開。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-7"
+      ]
+    },
+    {
+      "id": "science-g6-core-070",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "使用指北針找北方，下列步驟的順序哪一個正確？甲：轉動盤面，讓「北」字對準指針的N極。乙：把指北針平放。丙：等指針停下來。",
+      "choices": [
+        "乙→丙→甲",
+        "甲→乙→丙",
+        "丙→甲→乙",
+        "乙→甲→丙"
+      ],
+      "answer": 0,
+      "explanation": "先平放，指針才能自由轉動；等它停下來，再轉盤面對準。指針還在晃動時就轉盤面，讀到的方位會不準。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-9",
+        "INc-III-1"
+      ]
+    },
+    {
+      "id": "science-g6-hard-029",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "一顆LED燈和一顆傳統燈泡一樣亮。用手靠近，傳統燈泡很燙，LED燈只有微溫。哪一個說法最合理？",
+      "choices": [
+        "LED燈有較多電能變成熱",
+        "傳統燈泡有較多電能變成熱",
+        "兩顆燈用掉的電能一樣多",
+        "傳統燈泡發出的光比較多"
+      ],
+      "answer": 1,
+      "explanation": "兩顆一樣亮，傳統燈泡又多出許多熱，表示它用了更多電，而且很多沒有變成光。所以LED燈比較省電。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-5",
+        "INg-III-5"
+      ]
+    },
+    {
+      "id": "science-g6-core-071",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "火力發電廠用煤發電，下列過程的順序哪一個正確？",
+      "choices": [
+        "燒煤→水變蒸汽→推動渦輪→發電",
+        "燒煤→推動渦輪→水變蒸汽→發電",
+        "水變蒸汽→燒煤→發電→推動渦輪",
+        "推動渦輪→燒煤→水變蒸汽→發電"
+      ],
+      "answer": 0,
+      "explanation": "先燒煤加熱水，水變成高壓蒸汽，蒸汽推動渦輪轉動，再帶動發電機。要先有蒸汽，才有力量推動渦輪。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-5",
+        "INa-III-6"
+      ]
+    },
+    {
+      "id": "science-g6-core-072",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "圖是線圈圈數和吸起迴紋針數量的關係。如果電池不變，繞50圈時，大約可以吸起幾個？",
+      "choices": [
+        "8個",
+        "10個",
+        "12個",
+        "16個"
+      ],
+      "answer": 1,
+      "explanation": "圖上40圈吸起8個，60圈吸起12個，50圈在正中間，大約是10個。要沿著折線讀中間的位置，不能只看旁邊的點。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">迴紋針（個）</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"44\" y1=\"96\" x2=\"330\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"101\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"44\" y1=\"72\" x2=\"330\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"77\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">12</text><line x1=\"44\" y1=\"48\" x2=\"330\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"53\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">16</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,120 145.3,96 230.7,72 316,48\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"120\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"145.3\" cy=\"96\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"230.7\" cy=\"72\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"48\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">20</text><text x=\"145.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">40</text><text x=\"230.7\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">60</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">80</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">線圈圈數</text></svg>"
+    },
+    {
+      "id": "science-g6-core-073",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "小美吃了早餐後去跑步，跑得全身發熱。食物裡的化學能，主要轉換成了什麼？",
+      "choices": [
+        "光能和聲能",
+        "電能和光能",
+        "動能和熱能",
+        "只有動能"
+      ],
+      "answer": 2,
+      "explanation": "食物提供的能量讓身體跑動，也讓身體發熱，所以是動能和熱能。會覺得熱，就表示不是全部都變成動能。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-5"
+      ]
+    },
+    {
+      "id": "science-g6-hard-030",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "圖中，指北針紅色箭頭的一端是N極，它被電磁鐵的甲端吸引。如果把電池反過來接，甲端會變成什麼極？",
+      "choices": [
+        "S極",
+        "沒有磁極",
+        "同時是N極和S極",
+        "N極"
+      ],
+      "answer": 3,
+      "explanation": "異極相吸，指北針的N極被甲端吸引，表示甲端原來是S極。電池反接後電流方向相反，兩極對調，甲端就變成N極。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"170\" viewBox=\"0 0 340 170\" font-family=\"sans-serif\"><rect width=\"340\" height=\"170\" fill=\"#f7efdb\"/><rect x=\"100\" y=\"50\" width=\"150\" height=\"18\" fill=\"#b9b4ab\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M116 72Q120 40 125 46\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><path d=\"M129 72Q133 40 138 46\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><path d=\"M142 72Q146 40 151 46\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><path d=\"M155 72Q159 40 164 46\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><path d=\"M168 72Q172 40 177 46\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><path d=\"M181 72Q185 40 190 46\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><path d=\"M194 72Q198 40 203 46\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><path d=\"M207 72Q211 40 216 46\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><path d=\"M220 72Q224 40 229 46\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\"/><line x1=\"118\" y1=\"72\" x2=\"118\" y2=\"128\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"228\" y1=\"72\" x2=\"228\" y2=\"128\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"118\" y1=\"128\" x2=\"160\" y2=\"128\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"228\" y1=\"128\" x2=\"186\" y2=\"128\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"160\" y=\"116\" width=\"26\" height=\"24\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"173\" y=\"158\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">電池</text><text x=\"84\" y=\"42\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"266\" y=\"42\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"44\" cy=\"88\" r=\"26\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"28\" y1=\"102\" x2=\"55\" y2=\"78.3\" stroke=\"#a33b2c\" stroke-width=\"3\"/><polygon points=\"61,73 49.4,76.2 56.3,84.1\" fill=\"#a33b2c\"/><text x=\"58\" y=\"94\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">N</text><text x=\"44\" y=\"134\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">指北針</text></svg>"
+    },
+    {
+      "id": "science-g6-hard-031",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "指北針指針的N極會指向北方。如果把地球看成一個大磁鐵，靠近北方的那一端應該是哪一極？",
+      "choices": [
+        "N極，因為那裡是北方",
+        "N極，因為同極相吸",
+        "S極，因為異極相吸",
+        "沒有磁極，因為太冷了"
+      ],
+      "answer": 2,
+      "explanation": "指針的N極被北方吸引，異極才會相吸，所以地球磁鐵靠近北方的一端是S極。不要因為名字叫北方，就以為是N極。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-9"
+      ]
+    },
+    {
+      "id": "science-g6-hard-032",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "電鈴通電後會一直響。下列四件事的順序，哪一個正確？甲：鐵片彈回去，電路又接通。乙：電磁鐵通電，吸引鐵片。丙：鐵片離開接點，電流中斷。丁：小鎚敲到鈴。",
+      "choices": [
+        "乙→甲→丁→丙",
+        "丁→乙→甲→丙",
+        "丙→丁→乙→甲",
+        "乙→丁→丙→甲"
+      ],
+      "answer": 3,
+      "explanation": "通電後鐵片被吸過去，小鎚敲響鈴；同時鐵片離開接點，電就斷了；沒有磁力，鐵片彈回，電路再接通，不停重複。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-10"
+      ]
+    },
+    {
+      "id": "science-g6-hard-033",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "電磁鐵斷電後，用鐵釘做的鐵芯還能吸起一兩根大頭針。最合理的解釋是什麼？",
+      "choices": [
+        "電線裡還有很多電流",
+        "鐵釘留下了一點磁性",
+        "斷電後電磁鐵變得更強",
+        "大頭針自己產生了電流"
+      ],
+      "answer": 1,
+      "explanation": "鐵釘被磁化後，斷電時可能還保留一點點磁性，所以吸得住很輕的東西。電路已經斷開，電線裡就沒有電流了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-10",
+        "INe-III-9"
+      ]
+    },
+    {
+      "id": "science-g6-hard-034",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "兩個電磁鐵靠近時互相排斥。如果把「兩個」電磁鐵的電池都反過來接，會怎樣？",
+      "choices": [
+        "變成互相吸引",
+        "兩個都沒有磁性",
+        "一個吸引，一個排斥",
+        "仍然互相排斥"
+      ],
+      "answer": 3,
+      "explanation": "靠近的兩端本來是同極，兩個都反接後，兩端同時變成另一極，還是同極，所以仍然排斥。只反接其中一個，才會變成吸引。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-10"
+      ]
+    },
+    {
+      "id": "science-g6-hard-035",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "小明設計一台機器：電風扇吹動小風車發電，發出的電再供給電風扇。他說這樣就能永遠轉下去。哪一個評論最正確？",
+      "choices": [
+        "不行，風車發的電不能給風扇用",
+        "可以，能量轉換時會越變越多",
+        "不行，轉換時有能量變成熱散掉",
+        "可以，只要風扇的葉片做大一點"
+      ],
+      "answer": 2,
+      "explanation": "每次轉換都有一部分能量變成熱和聲音，風車發出的電一定比風扇用掉的少，機器很快就會停下來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-5",
+        "INa-III-6"
+      ]
+    },
+    {
+      "id": "science-g6-hard-036",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "圖是某天太陽能板每3小時量一次的發電情形。一家商店主要在晚上用電，下列哪一個建議最合適？",
+      "choices": [
+        "白天把多的電存進電池，晚上使用",
+        "把太陽能板轉向，晚上就能發電",
+        "只在上午9時前打開太陽能板",
+        "傍晚多擦幾次板子，發電會變多"
+      ],
+      "answer": 0,
+      "explanation": "圖中6時和18時都是0，沒有陽光就不能發電。要在晚上使用，就得把白天發的電先存起來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-III-5",
+        "INa-III-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">發電量（瓦）</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"96\" x2=\"330\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"101\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"72\" x2=\"330\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"77\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"44\" y1=\"48\" x2=\"330\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"53\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">80</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"54.2\" y=\"144\" width=\"36.1\" height=\"0\" fill=\"#2f5f82\"/><rect x=\"110.6\" y=\"96\" width=\"36.1\" height=\"48\" fill=\"#2f5f82\"/><rect x=\"167\" y=\"48\" width=\"36.1\" height=\"96\" fill=\"#2f5f82\"/><rect x=\"223.4\" y=\"84\" width=\"36.1\" height=\"60\" fill=\"#2f5f82\"/><rect x=\"279.8\" y=\"144\" width=\"36.1\" height=\"0\" fill=\"#2f5f82\"/><text x=\"72.2\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"128.6\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">9</text><text x=\"185\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"241.4\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">15</text><text x=\"297.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">18</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">時刻（時）</text></svg>"
+    },
+    {
+      "id": "science-g6-hard-037",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "清晨，小隊面向剛升起的太陽，指北針卻顯示北方在他們的右手邊。最合理的判斷是什麼？",
+      "choices": [
+        "指北針沒有錯，太陽從西方升起",
+        "指北針沒有錯，右手邊就是北方",
+        "早上的溫度太低，指針會倒過來",
+        "附近有鐵器或磁鐵，影響了指針"
+      ],
+      "answer": 3,
+      "explanation": "面向日出就是面向東方，北方應該在左手邊。指針相反，很可能是受到旁邊的鐵器、磁鐵或手機影響，應該換個地方再量。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-9",
+        "INc-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-hard-038",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "1000瓦的電器用1小時，會用掉1度電。依照表中一天的使用情形，哪一種電器最耗電？",
+      "choices": [
+        "吹風機",
+        "電鍋",
+        "冷氣",
+        "電視"
+      ],
+      "answer": 2,
+      "explanation": "瓦數乘以小時再比：冷氣1000 × 4 = 4000，吹風機1200 × 0.5 = 600，電鍋800 × 1 = 800，電視100 × 5 = 500。只看瓦數或只看時間都會選錯。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-III-5",
+        "INa-III-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"53\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">電器</text><text x=\"156.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">耗電</text><text x=\"273.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">一天使用</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">吹風機</text><text x=\"156.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1200瓦</text><text x=\"273.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0.5小時</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">冷氣</text><text x=\"156.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1000瓦</text><text x=\"273.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4小時</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">電鍋</text><text x=\"156.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">800瓦</text><text x=\"273.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1小時</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">電視</text><text x=\"156.5\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100瓦</text><text x=\"273.5\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5小時</text><line x1=\"102\" y1=\"4\" x2=\"102\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"210.9\" y1=\"4\" x2=\"210.9\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-hard-039",
+      "unitId": "science-6-magnet",
+      "type": "choice",
+      "prompt": "小華把電磁鐵的線圈從30圈改成60圈，同時多加一顆電池，迴紋針從4個變成17個。他說：「圈數加倍，磁力就變成四倍多。」他的問題在哪裡？",
+      "choices": [
+        "同時改了兩項，分不出是誰的影響",
+        "迴紋針太輕，不能用來比較磁力",
+        "圈數增加以後，磁力應該會變弱",
+        "電池變多以後，電磁鐵會沒有磁性"
+      ],
+      "answer": 0,
+      "explanation": "圈數和電池都改了，磁力變強可能是兩者一起造成的。要知道圈數的影響，電池數就要保持相同。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-10",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g6-core-074",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "從冰箱拿出一瓶冰水，不久瓶子外面出現許多小水珠。這些水珠是從哪裡來的？",
+      "choices": [
+        "瓶裡的水滲到外面",
+        "空氣中的水蒸氣凝結",
+        "瓶子的塑膠溶化了",
+        "瓶裡的水蒸發上來"
+      ],
+      "answer": 1,
+      "explanation": "空氣中看不見的水蒸氣碰到冰冷的瓶子，就凝結成小水珠。瓶子沒有破洞，裡面的水不會跑出來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-12"
+      ]
+    },
+    {
+      "id": "science-g6-core-075",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "推動大自然水循環的能量，主要來自哪裡？",
+      "choices": [
+        "太陽",
+        "月球",
+        "海浪",
+        "雨水"
+      ],
+      "answer": 0,
+      "explanation": "太陽的熱讓海洋和地面的水蒸發，水才能升到空中再變成雲和雨。雨水是水循環的一部分，不是能量的來源。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-12"
+      ]
+    },
+    {
+      "id": "science-g6-core-076",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "圖是一張簡化的天氣圖。圖中寫著「高」的地方，代表什麼？",
+      "choices": [
+        "最高的山頂",
+        "氣溫最高的地方",
+        "高氣壓的中心",
+        "下雨最多的地方"
+      ],
+      "answer": 2,
+      "explanation": "天氣圖上的「高」代表那裡的氣壓比四周高，通常天氣比較穩定。它不是山的高度，也不是溫度。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"160\" viewBox=\"0 0 340 160\" font-family=\"sans-serif\"><rect width=\"340\" height=\"160\" fill=\"#f7efdb\"/><ellipse cx=\"92\" cy=\"82\" rx=\"27.5\" ry=\"22\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.600\"/><ellipse cx=\"92\" cy=\"82\" rx=\"52.5\" ry=\"42\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.600\"/><ellipse cx=\"92\" cy=\"82\" rx=\"77.5\" ry=\"62\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.600\"/><ellipse cx=\"262\" cy=\"82\" rx=\"18.4\" ry=\"16\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.600\"/><ellipse cx=\"262\" cy=\"82\" rx=\"34.5\" ry=\"30\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.600\"/><ellipse cx=\"262\" cy=\"82\" rx=\"50.599999999999994\" ry=\"44\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.600\"/><ellipse cx=\"262\" cy=\"82\" rx=\"66.69999999999999\" ry=\"58\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.600\"/><text x=\"92\" y=\"90\" font-size=\"22\" text-anchor=\"middle\" fill=\"#2f5f82\" font-weight=\"bold\">高</text><text x=\"262\" y=\"89\" font-size=\"20\" text-anchor=\"middle\" fill=\"#a33b2c\" font-weight=\"bold\">低</text></svg>"
+    },
+    {
+      "id": "science-g6-core-077",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "氣象署發布颱風警報後，住在公寓的小安家應該先做什麼？",
+      "choices": [
+        "到海邊看看浪有多高",
+        "把陽台的花盆搬進屋裡",
+        "把窗戶全部打開通風",
+        "到屋頂上觀察雲的變化"
+      ],
+      "answer": 1,
+      "explanation": "強風可能把花盆吹落，砸傷路人，要先收好或固定。颱風接近時，到海邊或屋頂都非常危險，門窗也要關緊。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ]
+    },
+    {
+      "id": "science-g6-core-078",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "雲和霧都是很多小水滴聚在一起，兩者最主要的差別是什麼？",
+      "choices": [
+        "霧是水，雲是煙",
+        "顏色一定不相同",
+        "只有雲會讓人溼",
+        "出現的高度不同"
+      ],
+      "answer": 3,
+      "explanation": "霧貼近地面，雲飄在高空中，但組成很相近。站在高山上走進雲裡，看起來就像在霧中。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-12"
+      ]
+    },
+    {
+      "id": "science-g6-core-079",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "下列哪一種氣體增加太多，會讓地球留住更多的熱，使氣溫慢慢上升？",
+      "choices": [
+        "氧氣",
+        "二氧化碳",
+        "氮氣",
+        "氦氣"
+      ],
+      "answer": 1,
+      "explanation": "二氧化碳是溫室氣體，會留住地面散出的熱。氮氣和氧氣雖然在空氣中最多，卻沒有這種效果。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-080",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "衛星從太空拍下的雲圖上，一大片白色的地方最可能是什麼？",
+      "choices": [
+        "雲層",
+        "海水",
+        "沙灘",
+        "高山"
+      ],
+      "answer": 0,
+      "explanation": "雲會反射陽光，在衛星雲圖上看起來是白色，越厚通常越白。看白色的地方怎樣移動，可以幫忙預測天氣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ]
+    },
+    {
+      "id": "science-g6-core-081",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "圖中這種帶有三角形的線，在天氣圖上代表什麼？",
+      "choices": [
+        "暖鋒",
+        "冷鋒",
+        "颱風中心",
+        "高氣壓中心"
+      ],
+      "answer": 1,
+      "explanation": "線上畫三角形的是冷鋒，三角形的尖端指向它前進的方向。暖鋒畫的是半圓形，不是三角形。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"100\" viewBox=\"0 0 340 100\" font-family=\"sans-serif\"><rect width=\"340\" height=\"100\" fill=\"#f7efdb\"/><path d=\"M20 60Q170 20 320 60\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"4\"/><polygon points=\"37,53.8 63,53.8 50,74.8\" fill=\"#2f5f82\"/><polygon points=\"97,44.2 123,44.2 110,65.2\" fill=\"#2f5f82\"/><polygon points=\"157,41.0 183,41.0 170,62.0\" fill=\"#2f5f82\"/><polygon points=\"217,44.2 243,44.2 230,65.2\" fill=\"#2f5f82\"/><polygon points=\"277,53.8 303,53.8 290,74.8\" fill=\"#2f5f82\"/></svg>"
+    },
+    {
+      "id": "science-g6-core-082",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "想知道一杯果汁有多少毫升，用哪一種工具量最準確？",
+      "choices": [
+        "直尺",
+        "彈簧秤",
+        "溫度計",
+        "量筒"
+      ],
+      "answer": 3,
+      "explanation": "量筒上有毫升的刻度，可以量液體的體積。彈簧秤量的是重量，溫度計量的是溫度。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-1"
+      ]
+    },
+    {
+      "id": "science-g6-core-083",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "在菜市場買菜時，選哪一種菜，通常運送和保存時排放的二氧化碳最少？",
+      "choices": [
+        "附近農田當季的青菜",
+        "從外國空運來的青菜",
+        "從外國船運來的青菜",
+        "冷凍一年後才賣的青菜"
+      ],
+      "answer": 0,
+      "explanation": "附近農田的菜運送距離短，也不用長時間冷凍，碳足跡通常比較小。空運的距離長，排放的二氧化碳也多。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-III-6"
+      ]
+    },
+    {
+      "id": "science-g6-core-084",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "圖是水在大自然中的循環。水蒸氣在高空遇冷變成小水滴，形成雲，是哪一個箭頭的過程？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 1,
+      "explanation": "乙是水蒸氣上升後變冷、凝結成雲。甲是海水蒸發，丙是降雨，丁是雨水沿著地面流回海裡。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-12"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><path d=\"M0 150L0 60L46 28L96 92L140 132L190 144L190 186L0 186Z\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><rect x=\"178\" y=\"146\" width=\"162\" height=\"40\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"262\" y=\"172\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">海</text><circle cx=\"130\" cy=\"36\" r=\"17\" fill=\"#fdfaf0\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"156\" cy=\"26\" r=\"17\" fill=\"#fdfaf0\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"182\" cy=\"36\" r=\"17\" fill=\"#fdfaf0\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"158\" cy=\"42\" r=\"17\" fill=\"#fdfaf0\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"128\" y=\"24\" width=\"60\" height=\"26\" fill=\"#fdfaf0\"/><text x=\"158\" y=\"42\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">雲</text><line x1=\"284\" y1=\"142\" x2=\"284\" y2=\"88\" stroke=\"#a33b2c\" stroke-width=\"3\"/><polygon points=\"284,80 278.8,90.8 289.2,90.8\" fill=\"#a33b2c\"/><text x=\"304\" y=\"116\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"280\" y1=\"50\" x2=\"213.9\" y2=\"37.5\" stroke=\"#a33b2c\" stroke-width=\"3\"/><polygon points=\"206,36 215.6,43.1 217.6,32.9\" fill=\"#a33b2c\"/><text x=\"248\" y=\"30\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"140\" y1=\"66\" x2=\"133\" y2=\"88\" stroke=\"#2f5f82\" stroke-width=\"2.2\" stroke-dasharray=\"7 4\"/><line x1=\"156\" y1=\"66\" x2=\"149\" y2=\"88\" stroke=\"#2f5f82\" stroke-width=\"2.2\" stroke-dasharray=\"7 4\"/><line x1=\"172\" y1=\"66\" x2=\"165\" y2=\"88\" stroke=\"#2f5f82\" stroke-width=\"2.2\" stroke-dasharray=\"7 4\"/><text x=\"196\" y=\"86\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><line x1=\"66\" y1=\"74\" x2=\"144.3\" y2=\"152.3\" stroke=\"#2f5f82\" stroke-width=\"3\"/><polygon points=\"150,158 146.1,146.7 138.7,154.1\" fill=\"#2f5f82\"/><text x=\"80\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g6-core-085",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "每年五、六月，臺灣常連續下好幾天的雨，稱為梅雨。這時候天氣圖上常出現什麼？",
+      "choices": [
+        "快速通過的強烈冷鋒",
+        "每天都有一個颱風",
+        "在附近停留很久的滯留鋒",
+        "籠罩臺灣的強大高氣壓"
+      ],
+      "answer": 2,
+      "explanation": "冷、暖空氣勢力差不多，交界的鋒面就停在附近不太移動，所以一直下雨。高氣壓籠罩時，通常是晴朗的天氣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ]
+    },
+    {
+      "id": "science-g6-core-086",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "冬天，一道冷鋒剛剛通過臺灣北部。接下來最可能出現哪一種天氣變化？",
+      "choices": [
+        "氣溫下降，吹起較冷的北風",
+        "氣溫上升，吹起溫暖的南風",
+        "氣溫不變，天空立刻放晴",
+        "氣溫上升，下起午後雷陣雨"
+      ],
+      "answer": 0,
+      "explanation": "冷鋒通過後，後面跟著的是冷空氣，所以氣溫下降，風也多半從北方吹來。午後雷陣雨常見於夏天。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ]
+    },
+    {
+      "id": "science-g6-core-087",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "颱風來襲時，風雨突然停了，天空還有一點亮。廣播說颱風眼正在通過。這時候應該怎麼做？",
+      "choices": [
+        "到外面散步，颱風已經過去",
+        "馬上到河邊看水退了沒有",
+        "留在屋內，風雨可能很快再來",
+        "爬上屋頂，修理吹壞的地方"
+      ],
+      "answer": 2,
+      "explanation": "颱風眼裡風雨很小，但只是暫時的。颱風眼一離開，強風大雨會再度出現，風向還會改變。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ]
+    },
+    {
+      "id": "science-g6-core-088",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "晴朗無風的清晨，草葉上常有露珠，昨晚卻沒有下雨。露珠是怎麼形成的？",
+      "choices": [
+        "夜裡雲中的小水滴，慢慢落到葉子上",
+        "早上的陽光太強，把葉子晒出水來",
+        "半夜的海水蒸發後，直接落在葉子上",
+        "夜裡草葉變冷，水蒸氣凝結在上面"
+      ],
+      "answer": 3,
+      "explanation": "夜裡草葉散熱變冷，附近空氣中的水蒸氣碰到冷的葉面就凝結成水珠。太陽出來以後，露珠反而會蒸發不見。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-12"
+      ]
+    },
+    {
+      "id": "science-g6-core-089",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "老師在燒杯裡裝熱水，杯口蓋上一盤冰塊。不久，盤子底下滴下水滴。這個實驗最像大自然的哪一個過程？",
+      "choices": [
+        "河水把泥沙帶到出海口堆積",
+        "水蒸氣上升變冷，形成雲和雨",
+        "冬天的湖水慢慢結成冰",
+        "海水被風吹動，產生海浪"
+      ],
+      "answer": 1,
+      "explanation": "熱水蒸發成水蒸氣，碰到冰冷的盤底就凝結成水滴，像水蒸氣升到高空變冷成雲、再下雨。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-12"
+      ]
+    },
+    {
+      "id": "science-g6-core-090",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "圖是某地一星期每天中午的氣溫。冷鋒最可能在哪兩天之間通過？",
+      "choices": [
+        "4日和5日之間",
+        "1日和2日之間",
+        "3日和4日之間",
+        "6日和7日之間"
+      ],
+      "answer": 0,
+      "explanation": "4日到5日，氣溫從22度降到13度，突然下降很多，最像冷鋒通過、冷空氣到來。其他相鄰兩天只差一兩度。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">氣溫（°C）</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"121.2\" x2=\"330\" y2=\"121.2\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"126.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">5</text><line x1=\"44\" y1=\"98.4\" x2=\"330\" y2=\"98.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"103.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"75.6\" x2=\"330\" y2=\"75.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"80.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">15</text><line x1=\"44\" y1=\"52.8\" x2=\"330\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"57.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">25</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,52.8 102.7,48.2 145.3,48.2 188,43.7 230.7,84.7 273.3,89.3 316,80.2\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"52.8\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"102.7\" cy=\"48.2\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"145.3\" cy=\"48.2\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"188\" cy=\"43.7\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"230.7\" cy=\"84.7\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"273.3\" cy=\"89.3\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"80.2\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">1</text><text x=\"102.7\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"145.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"188\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">4</text><text x=\"230.7\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"273.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">7</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">日期</text></svg>"
+    },
+    {
+      "id": "science-g6-core-091",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "小美量同一枝鉛筆五次，結果是15.1、15.2、15.1、18.3、15.2公分。她接下來最應該怎麼做？",
+      "choices": [
+        "選最大的18.3，當作正確答案",
+        "說鉛筆在第四次時突然變長了",
+        "把18.3偷偷改成15.3再交出去",
+        "重新量一次，檢查18.3是否量錯"
+      ],
+      "answer": 3,
+      "explanation": "多次測量本來就會有一點差別，但18.3差太多，可能是看錯刻度，應該重量一次。直接把資料改掉是不誠實的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-4",
+        "INc-III-1"
+      ]
+    },
+    {
+      "id": "science-g6-core-092",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "圖是量筒的中間一段，每一小格是2毫升。量筒裡大約裝了多少毫升的水？",
+      "choices": [
+        "62毫升",
+        "64毫升",
+        "66毫升",
+        "72毫升"
+      ],
+      "answer": 1,
+      "explanation": "要看液面中間最低的地方。它在60上面兩小格，2 × 2 = 4，所以是64毫升。如果把一小格當成1毫升，就會讀錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><rect x=\"130\" y=\"78.80000000000001\" width=\"70\" height=\"103.19999999999999\" fill=\"#a9c3d1\"/><path d=\"M130 71.80000000000001Q165 85.80000000000001 200 71.80000000000001V80.80000000000001H130Z\" fill=\"#a9c3d1\" stroke=\"none\"/><path d=\"M130 71.80000000000001Q165 85.80000000000001 200 71.80000000000001\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M130 6V182M200 6V182\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"200\" y1=\"170\" x2=\"176\" y2=\"170\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"208\" y=\"175\" font-size=\"15\" text-anchor=\"start\" fill=\"#33251a\">40</text><line x1=\"200\" y1=\"162.4\" x2=\"188\" y2=\"162.4\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"154.8\" x2=\"188\" y2=\"154.8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"147.2\" x2=\"188\" y2=\"147.2\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"139.6\" x2=\"188\" y2=\"139.6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"132\" x2=\"176\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"208\" y=\"137\" font-size=\"15\" text-anchor=\"start\" fill=\"#33251a\">50</text><line x1=\"200\" y1=\"124.4\" x2=\"188\" y2=\"124.4\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"116.8\" x2=\"188\" y2=\"116.8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"109.2\" x2=\"188\" y2=\"109.2\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"101.6\" x2=\"188\" y2=\"101.6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"94\" x2=\"176\" y2=\"94\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"208\" y=\"99\" font-size=\"15\" text-anchor=\"start\" fill=\"#33251a\">60</text><line x1=\"200\" y1=\"86.4\" x2=\"188\" y2=\"86.4\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"78.8\" x2=\"188\" y2=\"78.8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"71.2\" x2=\"188\" y2=\"71.2\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"63.6\" x2=\"188\" y2=\"63.6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"56\" x2=\"176\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"208\" y=\"61\" font-size=\"15\" text-anchor=\"start\" fill=\"#33251a\">70</text><line x1=\"200\" y1=\"48.4\" x2=\"188\" y2=\"48.4\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"40.8\" x2=\"188\" y2=\"40.8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"33.2\" x2=\"188\" y2=\"33.2\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"25.6\" x2=\"188\" y2=\"25.6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"200\" y1=\"18\" x2=\"176\" y2=\"18\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"208\" y=\"23\" font-size=\"15\" text-anchor=\"start\" fill=\"#33251a\">80</text><text x=\"268\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">毫升</text></svg>"
+    },
+    {
+      "id": "science-g6-core-093",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "兩個相同的玻璃箱各放一支溫度計，一起晒太陽。甲箱蓋上透明蓋子，乙箱沒有蓋。一小時後，甲箱比較熱。這最像哪一種現象？",
+      "choices": [
+        "溫室氣體使熱不容易散出去",
+        "颱風把海上的熱氣帶到陸地",
+        "冷鋒讓地面的溫度很快下降",
+        "月球把陽光反射回地球上"
+      ],
+      "answer": 0,
+      "explanation": "蓋子讓箱裡的熱不容易跑出去，溫度就比較高。大氣中的溫室氣體也會留住熱，雖然方法不完全相同，結果很像。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-094",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "表是甲、乙兩地四個季節的雨量。小安想在冬天找一個比較不會下雨的地方露營，應該選哪裡？為什麼？",
+      "choices": [
+        "甲地，冬天的雨量只有50毫米",
+        "甲地，全年的雨量都很平均",
+        "乙地，冬天的雨量只有50毫米",
+        "乙地，夏天的雨量是最少的"
+      ],
+      "answer": 2,
+      "explanation": "看表中「冬」那一列，甲地350毫米，乙地只有50毫米，所以選乙地。乙地的雨集中在夏天，冬天反而很乾。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"40.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">季節</text><text x=\"142\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲地雨量</text><text x=\"271.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙地雨量</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">春</text><text x=\"142\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">300毫米</text><text x=\"271.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">200毫米</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">夏</text><text x=\"142\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">250毫米</text><text x=\"271.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">900毫米</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">秋</text><text x=\"142\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">400毫米</text><text x=\"271.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">250毫米</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">冬</text><text x=\"142\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">350毫米</text><text x=\"271.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">50毫米</text><line x1=\"77.4\" y1=\"4\" x2=\"77.4\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"206.7\" y1=\"4\" x2=\"206.7\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-core-095",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "圖是地球上海水和淡水的比例，淡水裡大部分又是冰和地下水。關於用水，哪一個說法最合理？",
+      "choices": [
+        "地球上水很多，永遠用不完",
+        "海水最多，可以直接拿來喝",
+        "淡水占了一半，不用擔心缺水",
+        "容易取用的淡水很少，要珍惜"
+      ],
+      "answer": 3,
+      "explanation": "圖中淡水只有3%，又大多是冰或在地底下，河流和湖泊的水更少。海水太鹹，不能直接喝，也不能直接澆田。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-12",
+        "INg-III-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><defs><pattern id=\"p-plain\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#fbf6e8\"/></pattern><pattern id=\"p-dots\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#f0e2bd\"/><circle cx=\"3\" cy=\"3\" r=\"1.500\" fill=\"#33251a\"/><circle cx=\"9\" cy=\"9\" r=\"1.500\" fill=\"#33251a\"/></pattern></defs><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><path d=\"M96 93L96 11A82 82 0 1 1 80.6 12.5Z\" fill=\"url(#p-plain)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L80.6 12.5A82 82 0 0 1 96 11Z\" fill=\"url(#p-dots)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"196\" y=\"64\" width=\"26\" height=\"24\" fill=\"url(#p-plain)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"82\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">海水 97%</text><rect x=\"196\" y=\"98\" width=\"26\" height=\"24\" fill=\"url(#p-dots)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"116\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">淡水 3%</text></svg>"
+    },
+    {
+      "id": "science-g6-hard-040",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "表中是晴天的中午和半夜，在海邊量到的溫度。白天時，海邊的風最常怎樣吹？",
+      "choices": [
+        "從陸地吹向海面",
+        "從天空直直吹下來",
+        "從海面吹向陸地",
+        "白天不會有風"
+      ],
+      "answer": 2,
+      "explanation": "中午沙灘比海水熱，沙灘上的熱空氣上升，海面上較冷的空氣就流過來補充。半夜沙灘比較冷，風向常常相反。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11",
+        "INd-III-12"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"54.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">地點</text><text x=\"162.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">中午</text><text x=\"278.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">半夜</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"54.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">沙灘</text><text x=\"162.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">42°C</text><text x=\"278.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">22°C</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"54.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">海水</text><text x=\"162.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">28°C</text><text x=\"278.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">26°C</text><line x1=\"104.5\" y1=\"4\" x2=\"104.5\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"220.2\" y1=\"4\" x2=\"220.2\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-hard-041",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "圖中的曲線是等壓線，越密的地方風通常越大。如果甲、乙兩地都在海邊，哪一個說法最合理？",
+      "choices": [
+        "乙地的風比較大，要小心海浪",
+        "甲地的風比較大，要小心海浪",
+        "兩地在同一張圖上，風一樣大",
+        "乙地離低氣壓比較遠，所以沒有風"
+      ],
+      "answer": 1,
+      "explanation": "甲附近的線擠在一起，表示氣壓在短距離內變化很大，風就強。乙附近的線很疏，風比較弱，但不代表完全沒有風。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><ellipse cx=\"110\" cy=\"88\" rx=\"19.8\" ry=\"18\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.600\"/><ellipse cx=\"110\" cy=\"88\" rx=\"35.2\" ry=\"32\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.600\"/><ellipse cx=\"110\" cy=\"88\" rx=\"50.6\" ry=\"46\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.600\"/><ellipse cx=\"160\" cy=\"88\" rx=\"152\" ry=\"78\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.600\"/><text x=\"110\" y=\"95\" font-size=\"20\" text-anchor=\"middle\" fill=\"#a33b2c\" font-weight=\"bold\">低</text><circle cx=\"150\" cy=\"88\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"164\" y=\"79\" width=\"20\" height=\"20\" fill=\"#f7efdb\"/><text x=\"174\" y=\"94\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"262\" cy=\"88\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"252\" y=\"59\" width=\"20\" height=\"20\" fill=\"#f7efdb\"/><text x=\"262\" y=\"74\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text></svg>"
+    },
+    {
+      "id": "science-g6-hard-042",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "颱風中心離小鎮480公里，每小時往小鎮前進20公里。颱風的暴風範圍，是從中心向外120公里。小鎮大約幾小時後開始進入暴風範圍？",
+      "choices": [
+        "24小時",
+        "6小時",
+        "30小時",
+        "18小時"
+      ],
+      "answer": 3,
+      "explanation": "暴風範圍的邊緣會先到，它離小鎮480 − 120 = 360公里，360 ÷ 20 = 18小時。用480 ÷ 20算出的24小時，是中心到達的時間。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ]
+    },
+    {
+      "id": "science-g6-hard-043",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "四條一樣的溼毛巾，原來都重200公克，晒兩小時後的重量如下表。想知道「有沒有風」對水蒸發的影響，應該比較哪兩條？",
+      "choices": [
+        "甲和丁",
+        "甲和乙",
+        "乙和丙",
+        "甲和丙"
+      ],
+      "answer": 1,
+      "explanation": "甲和乙都在太陽下，只有風不同，可以看出風的影響。甲和丙比的是陽光；甲和丁、乙和丙都有兩項不同，不能這樣比。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-12",
+        "INd-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"41.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">毛巾</text><text x=\"117.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">陽光</text><text x=\"179\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">風</text><text x=\"269.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">剩下重量</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"41.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"117.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><text x=\"179\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><text x=\"269.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">110公克</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"41.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"117.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><text x=\"179\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">無</text><text x=\"269.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">140公克</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"41.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"117.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">無</text><text x=\"179\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><text x=\"269.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">155公克</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"41.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"117.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">無</text><text x=\"179\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">無</text><text x=\"269.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">185公克</text><line x1=\"79.8\" y1=\"4\" x2=\"79.8\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"155.6\" y1=\"4\" x2=\"155.6\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"202.5\" y1=\"4\" x2=\"202.5\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-hard-044",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "乾旱時，甲池的水深從100公分降到80公分，乙池從50公分降到35公分。哪一個池子減少的「比例」比較大？",
+      "choices": [
+        "乙池，少了原來的30%",
+        "甲池，少了原來的20%",
+        "甲池，比乙池多少了5公分",
+        "兩池一樣，都少了一些水"
+      ],
+      "answer": 0,
+      "explanation": "甲池少20公分，20 ÷ 100 = 20%；乙池少15公分，15 ÷ 50 = 30%。少的公分數甲比較多，可是和原來相比，乙的變化更大。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-3"
+      ]
+    },
+    {
+      "id": "science-g6-hard-045",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "今年一月有一天特別冷，小華說：「全球暖化一定是假的。」下列哪一個評論最正確？",
+      "choices": [
+        "不對，那一天的溫度計一定壞了",
+        "對，暖化時每天都應該比較熱",
+        "不對，要看很多年的氣溫變化",
+        "對，冬天變冷就表示地球在變冷"
+      ],
+      "answer": 2,
+      "explanation": "一天的天氣不能代表長期的氣候。全球暖化說的是許多年的平均氣溫上升，其中仍然會有特別冷的日子。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-hard-046",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "甲杯：冰塊浮在水面。乙杯：冰塊放在露出水面的石頭上。記下水位，等冰塊全部融化後，哪一杯的水位明顯上升？",
+      "choices": [
+        "乙杯，像陸地上的冰流進海裡",
+        "甲杯，像海上的浮冰融化",
+        "兩杯，水位都會明顯上升",
+        "兩杯，水位都會明顯下降"
+      ],
+      "answer": 0,
+      "explanation": "甲的冰本來就浮在水中，融化後水位幾乎不變。乙的冰原來不在水裡，融化後多了水，水位上升，就像陸地上的冰河融化。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-III-4",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g6-hard-047",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "冬天，溼冷的東北季風吹向臺灣。基隆常常下雨，西南部的平原卻多半晴朗。最合理的解釋是什麼？",
+      "choices": [
+        "西南部沒有海，空氣中沒有水",
+        "基隆的山比較高，離太陽比較近",
+        "溼空氣先在迎風的北部變成雨",
+        "東北季風只會吹到基隆就停止"
+      ],
+      "answer": 2,
+      "explanation": "潮溼的空氣遇到北部的山地往上升，變冷成雲下雨。越過山地以後，空氣裡的水氣變少，西南部就比較乾燥。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7",
+        "INd-III-11"
+      ]
+    },
+    {
+      "id": "science-g6-hard-048",
+      "unitId": "science-6-weather",
+      "type": "choice",
+      "prompt": "水燒開時，壺嘴外面有一小段看不到東西，再遠一點才有白色的煙霧。白色的煙霧其實是什麼？",
+      "choices": [
+        "看得見的白色水蒸氣",
+        "水燒開後產生的二氧化碳",
+        "壺底被燒熱後冒出的煙",
+        "水蒸氣遇冷變成的小水滴"
+      ],
+      "answer": 3,
+      "explanation": "水蒸氣是看不見的，就在壺嘴外面那一小段。它再往外遇到冷空氣，凝結成小水滴，才看得到白霧。雲也是這樣來的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-12"
+      ]
+    },
+    {
+      "id": "science-g6-core-096",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "小丑魚躲在海葵的觸手裡，比較不會被大魚吃掉；小丑魚也會趕走想吃海葵的魚。兩者是什麼關係？",
+      "choices": [
+        "寄生",
+        "互利共生",
+        "競爭",
+        "捕食"
+      ],
+      "answer": 1,
+      "explanation": "兩種生物住在一起，彼此都得到好處，就是互利共生。如果只有一方得到好處、另一方受害，才是寄生。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-097",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "跳蚤住在狗的身上吸血，狗又癢又不舒服。跳蚤和狗是什麼關係？",
+      "choices": [
+        "競爭",
+        "互利共生",
+        "互不影響",
+        "寄生"
+      ],
+      "answer": 3,
+      "explanation": "跳蚤得到養分和住的地方，狗卻受到傷害，這是寄生。互利共生是兩邊都有好處。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-098",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "兩棵小樹種得太近，都想得到更多陽光和水，結果都長不好。這兩棵樹之間是什麼關係？",
+      "choices": [
+        "競爭",
+        "捕食",
+        "寄生",
+        "互利共生"
+      ],
+      "answer": 0,
+      "explanation": "兩棵樹需要相同的陽光和水，資源不夠時就會互相競爭。它們沒有吃掉對方，也沒有住在對方身上。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-099",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "小安的頭髮天生捲捲的，和媽媽一樣。這種特徵由父母傳給孩子的現象叫做什麼？",
+      "choices": [
+        "學習",
+        "模仿",
+        "遺傳",
+        "傳染"
+      ],
+      "answer": 2,
+      "explanation": "天生的特徵由親代傳給子代，就是遺傳。說話的習慣或騎腳踏車的方法是後來學會的，不是遺傳。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-100",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "同一座池塘裡，所有的吳郭魚合起來，稱為什麼？",
+      "choices": [
+        "一個群集",
+        "一個族群",
+        "一個生態系",
+        "一條食物鏈"
+      ],
+      "answer": 1,
+      "explanation": "同一個地方、同一種生物的全部個體，就是族群。如果把池塘裡的魚、青蛙、水草都算進來，才是群集。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-8"
+      ]
+    },
+    {
+      "id": "science-g6-core-101",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "想保護一種野生動物，讓牠能長久生存，最根本的做法是什麼？",
+      "choices": [
+        "把牠帶回家裡飼養",
+        "每天到野外餵牠吃東西",
+        "把牠全部送到動物園",
+        "保護牠居住的環境"
+      ],
+      "answer": 3,
+      "explanation": "有適合的環境，動物才能自己找到食物、躲避敵人和養育後代。常常餵食會改變牠的習慣，反而可能害了牠。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-6",
+        "INg-III-3"
+      ]
+    },
+    {
+      "id": "science-g6-core-102",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "臺灣西部的河口，有些樹能生長在又鹹又溼的泥灘地上，根部還會露出地面呼吸。這是哪一種環境？",
+      "choices": [
+        "高山草原",
+        "紅樹林",
+        "熱帶沙漠",
+        "針葉林"
+      ],
+      "answer": 1,
+      "explanation": "紅樹林長在河口的泥灘，水筆仔就是其中一種。泥裡缺少空氣，所以有些植物的根會露出地面來呼吸。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-9",
+        "INe-III-12"
+      ]
+    },
+    {
+      "id": "science-g6-core-103",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "有人看到牛蒡的果實黏在狗毛上，發現上面有許多小鉤子，因此想出一種發明。這種發明是什麼？",
+      "choices": [
+        "橡皮筋",
+        "迴紋針",
+        "魔鬼氈",
+        "透明膠帶"
+      ],
+      "answer": 2,
+      "explanation": "魔鬼氈一面是小鉤子，一面是小毛圈，就是模仿果實鉤住動物毛的方法。透明膠帶靠的是黏膠，原理不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-III-3"
+      ]
+    },
+    {
+      "id": "science-g6-core-104",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "天氣很熱時，人會流汗。流汗對身體最主要的幫助是什麼？",
+      "choices": [
+        "汗水蒸發帶走熱，讓體溫不會太高",
+        "把多餘的養分排出來，讓身體變輕",
+        "讓皮膚變溼，陽光就照不進身體",
+        "讓身體少喝水，可以在太陽下久一點"
+      ],
+      "answer": 0,
+      "explanation": "汗水蒸發會帶走熱，幫助體溫保持穩定。流汗會失去水分，所以更要記得多喝水。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-5"
+      ]
+    },
+    {
+      "id": "science-g6-core-105",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "小美家養的烏龜長太大，不想繼續養了。她應該怎麼做最好？",
+      "choices": [
+        "放到公園的池塘，讓牠自由",
+        "丟進附近的小溪，讓牠回家",
+        "放到海邊，讓牠游到別的地方",
+        "找合適的人領養，或請教獸醫"
+      ],
+      "answer": 3,
+      "explanation": "家裡養的動物放到野外，可能活不下去，也可能搶走本地動物的食物和住處。要找人領養，或請教獸醫、動物收容單位。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-III-2"
+      ]
+    },
+    {
+      "id": "science-g6-core-106",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "圖是一片稻田的食物網，箭頭指向吃牠的動物。哪一種動物有兩種食物來源？",
+      "choices": [
+        "青蛙",
+        "蝗蟲",
+        "蛇",
+        "大冠鷲"
+      ],
+      "answer": 2,
+      "explanation": "看有幾個箭頭指進來：蛇有兩個，來自青蛙和田鼠。青蛙只吃蝗蟲，蝗蟲只吃稻，大冠鷲在圖中只吃蛇。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><line x1=\"59\" y1=\"148.1\" x2=\"88.3\" y2=\"129.8\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"95.1,125.6 83.1,126.9 88.7,135.7\" fill=\"#33251a\"/><line x1=\"59.5\" y1=\"160\" x2=\"175\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"183,160 172.2,154.8 172.2,165.2\" fill=\"#33251a\"/><line x1=\"122.4\" y1=\"93\" x2=\"126.4\" y2=\"64.9\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"127.6,57 120.9,66.9 131.2,68.4\" fill=\"#33251a\"/><line x1=\"156.9\" y1=\"47.3\" x2=\"198.9\" y2=\"58.7\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"206.6,60.7 197.5,52.9 194.8,63\" fill=\"#33251a\"/><line x1=\"212.9\" y1=\"143\" x2=\"221.8\" y2=\"90.8\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"223.1,83 216.2,92.7 226.4,94.5\" fill=\"#33251a\"/><line x1=\"245\" y1=\"53.3\" x2=\"261.8\" y2=\"42.1\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"268.5,37.7 256.6,39.3 262.4,48\" fill=\"#33251a\"/><rect x=\"24.5\" y=\"147\" width=\"31\" height=\"26\" rx=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"40\" y=\"165\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">稻</text><rect x=\"97\" y=\"97\" width=\"46\" height=\"26\" rx=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"120\" y=\"115\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">蝗蟲</text><rect x=\"187\" y=\"147\" width=\"46\" height=\"26\" rx=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"210\" y=\"165\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">田鼠</text><rect x=\"107\" y=\"27\" width=\"46\" height=\"26\" rx=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"130\" y=\"45\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">青蛙</text><rect x=\"210.5\" y=\"53\" width=\"31\" height=\"26\" rx=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"226\" y=\"71\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">蛇</text><rect x=\"261.5\" y=\"9\" width=\"61\" height=\"26\" rx=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"292\" y=\"27\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">大冠鷲</text></svg>"
+    },
+    {
+      "id": "science-g6-core-107",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "下列哪一個特徵，是後來才有的，不會由父母遺傳給孩子？",
+      "choices": [
+        "手臂上受傷留下的疤",
+        "有沒有雙眼皮",
+        "天生頭髮的顏色",
+        "耳垂和臉頰是否分開"
+      ],
+      "answer": 0,
+      "explanation": "疤痕是受傷後才有的，不會傳給下一代。雙眼皮、髮色和耳垂的形狀，都是天生的、可以遺傳的特徵。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-108",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "櫻花鉤吻鮭只生活在臺灣高山上水溫很低的溪流。如果溪邊的樹木被砍光，陽光直接照進溪裡，最可能發生什麼事？",
+      "choices": [
+        "水溫下降，牠們長得更快",
+        "水溫升高，牠們不容易生存",
+        "水變得更清，牠們會更多",
+        "陽光變多，牠們改吃水草"
+      ],
+      "answer": 1,
+      "explanation": "樹蔭能讓溪水保持低溫，樹沒了，水溫就會升高，泥沙也容易沖進溪裡，對牠們的生存很不利。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-12",
+        "INg-III-2"
+      ]
+    },
+    {
+      "id": "science-g6-hard-049",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "豆科植物的根上有小瘤，裡面住著細菌。細菌提供植物需要的氮養分，植物提供細菌糖分。如果把細菌都除掉，種在貧瘠土裡的豆子最可能怎樣？",
+      "choices": [
+        "長得比較好，因為不用分出糖分",
+        "完全不受影響，因為根還在",
+        "長得比較差，因為少了氮養分",
+        "馬上變成另外一種植物"
+      ],
+      "answer": 2,
+      "explanation": "兩者是互利共生，少了細菌，植物在貧瘠的土裡就缺少氮，長得比較差。只想到省下糖分，就忘了植物也得到好處。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-109",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "山蘇常長在大樹的樹幹上，它有綠色的葉子，也不會吸取大樹的養分。下列哪一個說法最正確？",
+      "choices": [
+        "山蘇寄生在樹上，搶走大樹的養分",
+        "山蘇借住在樹上，自己製造養分",
+        "山蘇和大樹互相吃掉對方的葉子",
+        "山蘇沒有根，所以不需要任何水"
+      ],
+      "answer": 1,
+      "explanation": "山蘇的葉子會行光合作用，只是借大樹的高處來得到陽光，這叫附生。住在別的生物身上，不一定就是寄生。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-110",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "菟絲子是黃色的細藤，幾乎沒有葉子，會纏住別的植物並把吸器伸進莖裡。被它纏住的植物，最可能怎樣？",
+      "choices": [
+        "養分被吸走，長得越來越差",
+        "得到更多養分，長得更茂盛",
+        "完全沒有影響，照樣生長",
+        "學會不靠陽光也能生長"
+      ],
+      "answer": 0,
+      "explanation": "菟絲子不太能自己製造養分，要靠吸取別的植物來生活，是寄生植物。被寄生的植物會變得虛弱，甚至枯死。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-13"
+      ]
+    },
+    {
+      "id": "science-g6-core-111",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "有些山區公路的下方，會蓋一條給動物走的通道。這樣做最主要的目的是什麼？",
+      "choices": [
+        "讓動物住在裡面，不再到山上",
+        "讓下雨時的雨水流得比較快",
+        "讓開車的人可以停下來看動物",
+        "讓動物安全地到公路的另一邊"
+      ],
+      "answer": 3,
+      "explanation": "公路把動物的棲息地切成兩半，動物過馬路容易被車撞。有了通道，牠們就能安全地覓食和找伴侶。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-III-2",
+        "INd-III-6"
+      ]
+    },
+    {
+      "id": "science-g6-core-112",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "表中是甲、乙兩種動物在不同氣溫下的體溫。甲和乙最可能是什麼？",
+      "choices": [
+        "甲是老鼠，乙是蜥蜴",
+        "甲是麻雀，乙是老鼠",
+        "甲是蜥蜴，乙是老鼠",
+        "甲是蜥蜴，乙是青蛙"
+      ],
+      "answer": 2,
+      "explanation": "甲的體溫跟著氣溫改變，像蜥蜴、青蛙；乙的體溫一直維持在37度左右，像老鼠。麻雀的體溫也會保持穩定，不會像甲那樣跟著氣溫改變。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"44.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">氣溫</text><text x=\"148.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲的體溫</text><text x=\"273.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙的體溫</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">10°C</text><text x=\"148.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">11°C</text><text x=\"273.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">37°C</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">20°C</text><text x=\"148.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">21°C</text><text x=\"273.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">37°C</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">30°C</text><text x=\"148.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">31°C</text><text x=\"273.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">37°C</text><line x1=\"85.8\" y1=\"4\" x2=\"85.8\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"210.9\" y1=\"4\" x2=\"210.9\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-core-113",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "一家人的兩兄弟，長相有一點像，又不完全一樣。最主要的原因是什麼？",
+      "choices": [
+        "兩人出生時的天氣不同",
+        "哥哥把特徵先用完了",
+        "弟弟只得到媽媽的特徵",
+        "兩人得到父母特徵的組合不同"
+      ],
+      "answer": 3,
+      "explanation": "每個孩子都從爸爸和媽媽各得到一部分特徵，但得到的組合不同，所以相似卻不相同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-core-114",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "人類常從生物身上得到發明的靈感。下列哪一組配對最正確？",
+      "choices": [
+        "蝙蝠的回聲—防滑的鞋底",
+        "荷葉不沾水—防水的塗料",
+        "壁虎的腳—測量距離的聲納",
+        "鳥的翅膀—保暖的羽絨外套"
+      ],
+      "answer": 1,
+      "explanation": "荷葉表面有細小的突起，水珠會滾走，可以用來設計防水塗料。聲納像蝙蝠和海豚的回聲，壁虎的腳則啟發了黏貼材料。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-III-3"
+      ]
+    },
+    {
+      "id": "science-g6-core-115",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "果園附近噴了太多農藥，蜜蜂幾乎都不見了。接下來果園最可能發生什麼事？",
+      "choices": [
+        "授粉變少，結的果實也變少",
+        "花不再被採蜜，果實變得更甜",
+        "沒有蜜蜂搶養分，果樹長得更高",
+        "花改由泥土裡的水來傳播花粉"
+      ],
+      "answer": 0,
+      "explanation": "許多果樹要靠蜜蜂傳播花粉才能結果。蜜蜂不見了，授粉變少，果實跟著減少，也會影響吃果實的動物。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-13",
+        "INg-III-2"
+      ]
+    },
+    {
+      "id": "science-g6-hard-050",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "表中是一片草原五年來的動物數量。關於田鼠和貓頭鷹的變化，哪一個說法最合理？",
+      "choices": [
+        "貓頭鷹先到最多，田鼠隨後才最多",
+        "田鼠先到最多，貓頭鷹隨後才最多",
+        "兩種動物在同一年達到了最多",
+        "兩種動物的數量完全沒有關係"
+      ],
+      "answer": 1,
+      "explanation": "田鼠在第2年最多，食物變多，貓頭鷹到第3年才最多。貓頭鷹多了，田鼠被吃得多，數量又下降，貓頭鷹也跟著減少。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-10",
+        "INc-III-8"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"30\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"35.1\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">年</text><text x=\"131.7\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">田鼠</text><text x=\"266.6\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">貓頭鷹</text><line x1=\"4\" y1=\"34\" x2=\"336\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.1\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1</text><text x=\"131.7\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100隻</text><text x=\"266.6\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4隻</text><line x1=\"4\" y1=\"64\" x2=\"336\" y2=\"64\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.1\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2</text><text x=\"131.7\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">180隻</text><text x=\"266.6\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6隻</text><line x1=\"4\" y1=\"94\" x2=\"336\" y2=\"94\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.1\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">3</text><text x=\"131.7\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">140隻</text><text x=\"266.6\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10隻</text><line x1=\"4\" y1=\"124\" x2=\"336\" y2=\"124\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.1\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">4</text><text x=\"131.7\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">70隻</text><text x=\"266.6\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8隻</text><line x1=\"4\" y1=\"154\" x2=\"336\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.1\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">5</text><text x=\"131.7\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">60隻</text><text x=\"266.6\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4隻</text><line x1=\"66.2\" y1=\"4\" x2=\"66.2\" y2=\"184\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"197.3\" y1=\"4\" x2=\"197.3\" y2=\"184\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"180\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-hard-051",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "一片草原上，草很多，吃草的兔子比較少，吃兔子的老鷹更少。最主要的原因是什麼？",
+      "choices": [
+        "能量每傳一層就減少很多",
+        "老鷹的身體比兔子還要大",
+        "草長得比動物的毛還快",
+        "老鷹不喜歡和同伴在一起"
+      ],
+      "answer": 0,
+      "explanation": "兔子吃進的能量，大多用在活動和維持體溫，只有一小部分留在身體裡給老鷹。所以越上層的動物，能養活的數量越少。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-10"
+      ]
+    },
+    {
+      "id": "science-g6-hard-052",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "平均氣溫上升後，原來長在海拔1500公尺的某種植物，現在在1700公尺也找得到。最合理的解釋是什麼？",
+      "choices": [
+        "低處變暖，使它長得更加高大",
+        "高處的陽光消失了，它才能長",
+        "植物怕熱，所以自己往上走",
+        "高處變暖，也適合它生長了"
+      ],
+      "answer": 3,
+      "explanation": "海拔越高越涼。氣溫上升後，原來太冷的高處變得適合生長，種子落在那裡就能長大。山頂的植物卻可能無處可退。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-12",
+        "INg-III-3",
+        "INg-III-4"
+      ]
+    },
+    {
+      "id": "science-g6-hard-053",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "圖中把草地分成20個一樣大的格子，隨意選了5格，數出裡面的植物（圓點）。整片草地大約有多少棵？",
+      "choices": [
+        "60棵",
+        "15棵",
+        "75棵",
+        "300棵"
+      ],
+      "answer": 0,
+      "explanation": "5格共有2 + 4 + 3 + 1 + 5 = 15棵，平均每格3棵，20格大約3 × 20 = 60棵。15棵只是選到的那5格，不是整片草地。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-8"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"172\" viewBox=\"0 0 340 172\" font-family=\"sans-serif\"><rect width=\"340\" height=\"172\" fill=\"#f7efdb\"/><rect x=\"58\" y=\"10\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"103\" y=\"10\" width=\"45\" height=\"38\" fill=\"#fdf6df\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"114\" cy=\"19\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"137\" cy=\"21\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"148\" y=\"10\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"193\" y=\"10\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"238\" y=\"10\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"58\" y=\"48\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"103\" y=\"48\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"148\" y=\"48\" width=\"45\" height=\"38\" fill=\"#fdf6df\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"159\" cy=\"57\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"182\" cy=\"59\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"171\" cy=\"66\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"159\" cy=\"75\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"193\" y=\"48\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"238\" y=\"48\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"58\" y=\"86\" width=\"45\" height=\"38\" fill=\"#fdf6df\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"69\" cy=\"95\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"92\" cy=\"97\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"81\" cy=\"104\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"103\" y=\"86\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"148\" y=\"86\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"193\" y=\"86\" width=\"45\" height=\"38\" fill=\"#fdf6df\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"204\" cy=\"95\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"238\" y=\"86\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"58\" y=\"124\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"103\" y=\"124\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"148\" y=\"124\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"193\" y=\"124\" width=\"45\" height=\"38\" fill=\"#cfc3a6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"238\" y=\"124\" width=\"45\" height=\"38\" fill=\"#fdf6df\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"249\" cy=\"133\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"272\" cy=\"135\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"261\" cy=\"142\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"249\" cy=\"151\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"272\" cy=\"151\" r=\"4\" fill=\"#4d7a3a\" stroke=\"#33251a\" stroke-width=\"1\"/></svg>"
+    },
+    {
+      "id": "science-g6-hard-054",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "石蠅的幼蟲只能生活在乾淨的溪水中，紅蟲則能忍受骯髒的水。依照表中的調查，哪一個推論最合理？",
+      "choices": [
+        "甲河段受到的汙染最嚴重",
+        "三個河段的水一樣乾淨",
+        "丙河段受到的汙染最嚴重",
+        "乙河段的水比甲河段乾淨"
+      ],
+      "answer": 2,
+      "explanation": "石蠅越少、紅蟲越多，表示水越髒，所以丙最嚴重。這些小動物可以幫我們判斷水質，因為牠們每天都住在水裡。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-12",
+        "INg-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"47.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">河段</text><text x=\"166.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">石蠅幼蟲</text><text x=\"289.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">紅蟲</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"166.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">25隻</text><text x=\"289.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1隻</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"166.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8隻</text><text x=\"289.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12隻</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"166.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0隻</text><text x=\"289.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">60隻</text><line x1=\"90.5\" y1=\"4\" x2=\"90.5\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"242.9\" y1=\"4\" x2=\"242.9\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-hard-055",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "海獺吃海膽，海膽吃海藻，許多小魚躲在海藻裡。人類大量捕捉海獺以後，小魚最可能怎樣？",
+      "choices": [
+        "變多，因為海獺不再吃牠們",
+        "變多，因為海膽變少了",
+        "不變，因為小魚不吃海獺",
+        "變少，因為海藻被吃掉太多"
+      ],
+      "answer": 3,
+      "explanation": "海獺變少，海膽就變多，海藻被大量吃掉，小魚失去躲藏的地方，數量也減少。生物之間的影響會一個接一個傳下去。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-10",
+        "INg-III-2"
+      ]
+    },
+    {
+      "id": "science-g6-hard-056",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "一種不容易分解的農藥流進湖裡。水草裡有一點點，吃水草的小魚多一些，大魚更多。下列哪一種生物體內累積的農藥最可能最多？",
+      "choices": [
+        "吃水草的小魚",
+        "吃小魚的大魚",
+        "吃大魚的老鷹",
+        "湖裡的水草"
+      ],
+      "answer": 2,
+      "explanation": "每一層動物都吃下很多下一層的生物，農藥又排不出去，就越積越多，所以食物鏈最上層的老鷹最多。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-10",
+        "INg-III-2"
+      ]
+    },
+    {
+      "id": "science-g6-hard-057",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "沙漠裡的狐狸耳朵很大，寒冷北極的狐狸耳朵很小。如果耳朵主要的作用和散熱有關，哪一個解釋最合理？",
+      "choices": [
+        "大耳朵容易保溫，適合炎熱的地方",
+        "小耳朵容易散熱，適合寒冷的地方",
+        "小耳朵比較好看，適合寒冷的地方",
+        "大耳朵容易散熱，適合炎熱的地方"
+      ],
+      "answer": 3,
+      "explanation": "耳朵大，流過的血液容易把熱散到空氣中，適合炎熱的沙漠。北極的狐狸要減少散熱，耳朵小才不容易失去熱。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-12",
+        "INd-III-5"
+      ]
+    },
+    {
+      "id": "science-g6-hard-058",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "植物上有許多蚜蟲。表中是三天後的結果，實驗開始時每株都有50隻蚜蟲。哪一個推論最合理？",
+      "choices": [
+        "螞蟻會趕走瓢蟲，保護蚜蟲",
+        "螞蟻會吃蚜蟲，讓蚜蟲變少",
+        "瓢蟲會照顧蚜蟲，讓蚜蟲變多",
+        "螞蟻會幫助瓢蟲，一起吃蚜蟲"
+      ],
+      "answer": 0,
+      "explanation": "只有瓢蟲時，蚜蟲只剩5隻；多了螞蟻，蚜蟲還有45隻，表示螞蟻阻擋了瓢蟲。蚜蟲會分泌甜甜的蜜露給螞蟻，兩者互相得利。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-13",
+        "INd-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"35.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">植株</text><text x=\"134.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">放入的動物</text><text x=\"268.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">三天後蚜蟲</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"134.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">都不放</text><text x=\"268.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">70隻</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"134.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">只放瓢蟲</text><text x=\"268.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5隻</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"134.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">瓢蟲和螞蟻</text><text x=\"268.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">45隻</text><line x1=\"66.8\" y1=\"4\" x2=\"66.8\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"201.4\" y1=\"4\" x2=\"201.4\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g6-hard-059",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "甲、乙兩片樹林都有100棵樹。甲只有1種樹，乙有5種樹、每種20棵。如果出現一種只吃「某一種樹」的害蟲，而且那種樹兩片樹林都有，哪一片損失可能較大？",
+      "choices": [
+        "乙，因為樹的種類多，害蟲也多",
+        "甲，因為全部的樹都可能受害",
+        "兩片一樣，因為都有100棵樹",
+        "乙，因為每一種樹都會被吃光"
+      ],
+      "answer": 1,
+      "explanation": "甲的100棵都是同一種，可能全部受害；乙最多只有20棵是那種樹。種類越多，生態系遇到變化時越穩定。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-III-3",
+        "INd-III-6"
+      ]
+    },
+    {
+      "id": "science-g6-hard-060",
+      "unitId": "science-6-life",
+      "type": "choice",
+      "prompt": "山坡上的老森林被砍掉，改種成同一種果樹。小華說：「樹的數量一樣多，對動物沒有影響。」哪一個評論最正確？",
+      "choices": [
+        "不對，果樹不會行光合作用製造氧氣",
+        "對，只要有樹，所有的動物都能生存",
+        "不對，樹種變少，食物和住處也變少",
+        "對，果樹的果實夠所有的動物一起吃"
+      ],
+      "answer": 2,
+      "explanation": "老森林裡有高高低低、各種不同的植物，能提供許多食物和躲藏的地方。只剩一種樹時，很多動物就無法在那裡生活。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-III-1",
+        "INd-III-6"
+      ]
+    }
+  ]
+}

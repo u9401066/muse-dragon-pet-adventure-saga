@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "math-g4-teb-001",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-number",
       "type": "choice",
       "prompt": "「三萬五千零七十」寫成數字是多少？",
       "choices": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "math-g4-teb-002",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-muldiv",
       "type": "choice",
       "prompt": "20＋5×3＝？",
       "choices": [
@@ -40,7 +40,7 @@
     },
     {
       "id": "math-g4-teb-003",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-shape",
       "type": "choice",
       "prompt": "一個直角是幾度？",
       "choices": [
@@ -58,7 +58,7 @@
     },
     {
       "id": "math-g4-teb-004",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-area",
       "type": "choice",
       "prompt": "一個正方形的邊長是 6 公分，它的面積是多少平方公分？",
       "choices": [
@@ -76,7 +76,7 @@
     },
     {
       "id": "math-g4-teb-005",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-decimal",
       "type": "choice",
       "prompt": "下列哪一個小數最大？",
       "choices": [
@@ -94,7 +94,7 @@
     },
     {
       "id": "math-g4-teb-006",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-number",
       "type": "choice",
       "prompt": "3487 用四捨五入法取到百位，約是多少？",
       "choices": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "math-g4-teb-007",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-area",
       "type": "choice",
       "prompt": "一個長方形長 7 公分、寬 4 公分，它的面積是多少平方公分？",
       "choices": [
@@ -130,7 +130,7 @@
     },
     {
       "id": "math-g4-teb-008",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-number",
       "type": "choice",
       "prompt": "下列四個數，哪一個最大？",
       "choices": [
@@ -148,7 +148,7 @@
     },
     {
       "id": "math-g4-teb-009",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-muldiv",
       "type": "choice",
       "prompt": "（36－12）÷4＝？",
       "choices": [
@@ -166,7 +166,7 @@
     },
     {
       "id": "math-g4-teb-010",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-shape",
       "type": "choice",
       "prompt": "時鐘 3 點整時，時針和分針所夾的角是幾度？",
       "choices": [
@@ -184,7 +184,7 @@
     },
     {
       "id": "math-g4-teb-011",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-number",
       "type": "choice",
       "prompt": "52381 用四捨五入法取到千位，約是多少？",
       "choices": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "math-g4-teb-012",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-decimal",
       "type": "choice",
       "prompt": "2.5＋1.7＝？",
       "choices": [
@@ -220,7 +220,7 @@
     },
     {
       "id": "math-g4-teb-013",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-area",
       "type": "choice",
       "prompt": "一個長方形的面積是 96 平方公分，長是 12 公分，寬是幾公分？",
       "choices": [
@@ -238,7 +238,7 @@
     },
     {
       "id": "math-g4-teb-014",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-muldiv",
       "type": "choice",
       "prompt": "一枝原子筆 25 元，小威買了 3 枝原子筆和 1 本 45 元的筆記本，共要付多少元？",
       "choices": [
@@ -256,7 +256,7 @@
     },
     {
       "id": "math-g4-teb-015",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-number",
       "type": "choice",
       "prompt": "某鎮人口有 48632 人，用四捨五入法取到萬位，約是多少人？",
       "choices": [
@@ -274,7 +274,7 @@
     },
     {
       "id": "math-g4-teb-016",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-muldiv",
       "type": "choice",
       "prompt": "100－10×8＝？",
       "choices": [
@@ -292,7 +292,7 @@
     },
     {
       "id": "math-g4-teb-017",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-shape",
       "type": "choice",
       "prompt": "一個角是 145 度，它比平角小幾度？",
       "choices": [
@@ -310,7 +310,7 @@
     },
     {
       "id": "math-g4-teb-018",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-area",
       "type": "choice",
       "prompt": "一張長 9 公分、寬 6 公分的長方形色紙，剪掉一個邊長 2 公分的正方形，剩下的面積是多少平方公分？",
       "choices": [
@@ -328,7 +328,7 @@
     },
     {
       "id": "math-g4-teb-019",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-decimal",
       "type": "choice",
       "prompt": "5－1.8＝？",
       "choices": [
@@ -346,7 +346,7 @@
     },
     {
       "id": "math-g4-teb-020",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-muldiv",
       "type": "choice",
       "prompt": "125×8＝？",
       "choices": [
@@ -364,7 +364,7 @@
     },
     {
       "id": "math-g4-teb-021",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-decimal",
       "type": "choice",
       "prompt": "一條緞帶平分成 8 段，妹妹用了其中 3 段，姊姊用了其中 2 段，兩人一共用了這條緞帶的幾分之幾？",
       "choices": [
@@ -382,7 +382,7 @@
     },
     {
       "id": "math-g4-teb-022",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-decimal",
       "type": "choice",
       "prompt": "把假分數「四分之十一」化成帶分數，是多少？",
       "choices": [
@@ -400,7 +400,7 @@
     },
     {
       "id": "math-g4-teb-023",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-muldiv",
       "type": "choice",
       "prompt": "一箱汽水有 24 瓶，一共有 36 箱，總共有多少瓶汽水？",
       "choices": [
@@ -418,7 +418,7 @@
     },
     {
       "id": "math-g4-teb-024",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-muldiv",
       "type": "choice",
       "prompt": "有 100 顆糖果，每個袋子裝 7 顆，最多可以裝滿幾袋？還剩下幾顆？",
       "choices": [
@@ -436,7 +436,7 @@
     },
     {
       "id": "math-g4-teb-025",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-data",
       "type": "choice",
       "prompt": "一場電影從下午 2 時 40 分開始，播放了 1 小時 35 分鐘，結束時是下午幾時幾分？",
       "choices": [
@@ -454,7 +454,7 @@
     },
     {
       "id": "math-g4-teb-026",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-area",
       "type": "choice",
       "prompt": "一個正方形花圃的邊長是 15 公尺，沿著花圃邊緣走一圈，一共走了多少公尺？",
       "choices": [
@@ -472,7 +472,7 @@
     },
     {
       "id": "math-g4-teb-027",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-muldiv",
       "type": "choice",
       "prompt": "8＋7×5＝？",
       "choices": [
@@ -490,7 +490,7 @@
     },
     {
       "id": "math-g4-teb-028",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-data",
       "type": "choice",
       "prompt": "下面長條圖是四年一班同學最喜歡水果的人數統計。喜歡蘋果的人數比喜歡香蕉的人數多幾人？",
       "choices": [
@@ -509,9 +509,9 @@
     },
     {
       "id": "math-g4-teb-029",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-decimal",
       "type": "choice",
-      "prompt": "下面數線上，箭頭所指的位置是多少？",
+      "prompt": "下圖的數線上，箭頭所指的位置是多少？",
       "choices": [
         "3.5",
         "3.6",
@@ -528,7 +528,7 @@
     },
     {
       "id": "math-g4-teb-030",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-shape",
       "type": "choice",
       "prompt": "如下圖，A、O、C 三點在同一直線上，已知角 AOB 是 125 度，角 BOC 是幾度？",
       "choices": [
@@ -547,7 +547,7 @@
     },
     {
       "id": "math-g4-teb-031",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-area",
       "type": "choice",
       "prompt": "下圖是一個 L 形的圖形，每一小格代表 1 平方公分，這個 L 形的面積是多少平方公分？",
       "choices": [
@@ -566,7 +566,7 @@
     },
     {
       "id": "math-g4-teb-032",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-data",
       "type": "choice",
       "prompt": "下面折線圖記錄某一天上午 6 時到 10 時的氣溫。氣溫上升最多的是哪一個時段？",
       "choices": [

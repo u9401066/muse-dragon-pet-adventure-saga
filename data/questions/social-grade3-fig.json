@@ -1,0 +1,505 @@
+{
+  "subject": "social",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "social-g3-fig-001",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "看圖上的地圖。從學校出發，要往哪個方向走才會到圖書館？",
+      "choices": [
+        "往南走",
+        "往北走",
+        "往東走",
+        "往西走"
+      ],
+      "answer": 3,
+      "explanation": "地圖上的箭頭指著北方，上面是北，左邊就是西。圖書館在學校的左邊，所以往西走。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ab-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"180\" viewBox=\"0 0 340 180\" font-family=\"sans-serif\"><rect width=\"340\" height=\"180\" fill=\"#f7efdb\"/><rect x=\"6\" y=\"6\" width=\"252\" height=\"168\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"110\" y=\"20\" width=\"44\" height=\"28\" rx=\"5\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"132\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">公園</text><rect x=\"18\" y=\"76\" width=\"60\" height=\"28\" rx=\"5\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"48\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">圖書館</text><rect x=\"110\" y=\"76\" width=\"44\" height=\"28\" rx=\"5\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"132\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">學校</text><rect x=\"194\" y=\"76\" width=\"44\" height=\"28\" rx=\"5\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"216\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">郵局</text><rect x=\"110\" y=\"132\" width=\"44\" height=\"28\" rx=\"5\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"132\" y=\"152\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">市場</text><line x1=\"300\" y1=\"77\" x2=\"300\" y2=\"51\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"300,43 294.3,54.7 305.7,54.7\" fill=\"#33251a\"/><text x=\"300\" y=\"38\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">北</text></svg>"
+    },
+    {
+      "id": "social-g3-fig-002",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "下表是三年一班選班長的結果，得票最多的人當選。誰當選？",
+      "choices": [
+        "小傑",
+        "巴奈",
+        "宜蓁",
+        "小傑和宜蓁"
+      ],
+      "answer": 1,
+      "explanation": "巴奈 12 票，比小傑的 9 票和宜蓁的 6 票都多，所以巴奈當選。小傑和宜蓁加起來雖然比較多，但票數不能合在一起算。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"89.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">候選人</text><text x=\"255.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">得票</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"89.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">小傑</text><text x=\"255.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9 票</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"89.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">巴奈</text><text x=\"255.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12 票</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"89.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">宜蓁</text><text x=\"255.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6 票</text><line x1=\"174.7\" y1=\"4\" x2=\"174.7\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g3-fig-003",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "看圖中的家庭樹。小安要怎麼稱呼「媽媽的媽媽」？",
+      "choices": [
+        "外婆",
+        "姑姑",
+        "阿姨",
+        "奶奶"
+      ],
+      "answer": 0,
+      "explanation": "從小安往上找到媽媽，再往上就是媽媽的媽媽，稱呼是外婆。奶奶是爸爸的媽媽，在圖的另一邊。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Aa-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><line x1=\"80\" y1=\"44\" x2=\"80\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"260\" y1=\"44\" x2=\"260\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"80\" y1=\"98\" x2=\"80\" y2=\"112\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"260\" y1=\"98\" x2=\"260\" y2=\"112\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"80\" y1=\"112\" x2=\"260\" y2=\"112\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"170\" y1=\"112\" x2=\"170\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"28\" y=\"8\" width=\"104\" height=\"36\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"80\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">爸爸的媽媽</text><rect x=\"208\" y=\"8\" width=\"104\" height=\"36\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"260\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">媽媽的媽媽</text><rect x=\"48\" y=\"62\" width=\"64\" height=\"36\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"80\" y=\"86\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">爸爸</text><rect x=\"228\" y=\"62\" width=\"64\" height=\"36\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"260\" y=\"86\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">媽媽</text><rect x=\"138\" y=\"132\" width=\"64\" height=\"36\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"170\" y=\"156\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">小安</text></svg>"
+    },
+    {
+      "id": "social-g3-fig-004",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "看下表小美這個星期的記帳本。她哪一天花的錢最多？",
+      "choices": [
+        "星期五",
+        "星期一",
+        "星期三",
+        "星期日"
+      ],
+      "answer": 2,
+      "explanation": "「花掉」那一欄，星期三是 45 元，最多。星期日的 100 元寫在「收入」那一欄，是拿到的錢，不是花掉的錢。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-II-2",
+        "Db-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"44.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">日期</text><text x=\"131.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">收入</text><text x=\"215.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">花掉</text><text x=\"295.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">買什麼</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">星期日</text><text x=\"131.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100 元</text><text x=\"215.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0 元</text><text x=\"295.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\"></text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">星期一</text><text x=\"131.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0 元</text><text x=\"215.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20 元</text><text x=\"295.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">橡皮擦</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">星期三</text><text x=\"131.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0 元</text><text x=\"215.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">45 元</text><text x=\"295.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">彩色筆</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">星期五</text><text x=\"131.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0 元</text><text x=\"215.5\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">15 元</text><text x=\"295.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">飲料</text><line x1=\"85.9\" y1=\"4\" x2=\"85.9\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"176.8\" y1=\"4\" x2=\"176.8\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"254.1\" y1=\"4\" x2=\"254.1\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g3-fig-005",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "看圖，社區裡有四種標示。看到哪一種，就知道地震後可以到那裡避難？",
+      "choices": [
+        "丙",
+        "丁",
+        "乙",
+        "甲"
+      ],
+      "answer": 0,
+      "explanation": "丙寫著「避難收容處所」，是災害時可以去的地方。甲是停車場，乙是廁所，丁是垃圾回收的地方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Bb-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"120\" viewBox=\"0 0 340 120\" font-family=\"sans-serif\"><rect width=\"340\" height=\"120\" fill=\"#f7efdb\"/><rect x=\"6\" y=\"12\" width=\"78\" height=\"66\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"45\" y=\"50\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">停車場</text><text x=\"45\" y=\"104\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"89\" y=\"12\" width=\"78\" height=\"66\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"128\" y=\"50\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">廁所</text><text x=\"128\" y=\"104\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"172\" y=\"12\" width=\"78\" height=\"66\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"211\" y=\"39\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">避難</text><text x=\"211\" y=\"61\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">收容處所</text><text x=\"211\" y=\"104\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><rect x=\"255\" y=\"12\" width=\"78\" height=\"66\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"294\" y=\"39\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">資源</text><text x=\"294\" y=\"61\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">回收站</text><text x=\"294\" y=\"104\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "social-g3-fig-006",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "看圖，一個麵包要經過很多人的工作才能送到我們手上。「？」應該是誰的工作？",
+      "choices": [
+        "修理麵包店的燈",
+        "在田裡種植小麥",
+        "開車載客人回家",
+        "把麵粉做成麵包"
+      ],
+      "answer": 3,
+      "explanation": "前一步有了麵粉，後一步是店裡賣麵包，中間要有人把麵粉揉成麵團、烤成麵包。種小麥是更前面的工作。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"68\" viewBox=\"0 0 340 68\" font-family=\"sans-serif\"><rect width=\"340\" height=\"68\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"6\" width=\"69.5\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"38.8\" y=\"29\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">農夫</text><text x=\"38.8\" y=\"49\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">種小麥</text><line x1=\"74.5\" y1=\"34\" x2=\"84.5\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"90.5,34 81.5,29.7 81.5,38.3\" fill=\"#33251a\"/><rect x=\"91.5\" y=\"6\" width=\"69.5\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"126.3\" y=\"29\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">工廠</text><text x=\"126.3\" y=\"49\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">磨麵粉</text><line x1=\"162\" y1=\"34\" x2=\"172\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"178,34 169.0,29.7 169.0,38.3\" fill=\"#33251a\"/><rect x=\"179\" y=\"6\" width=\"69.5\" height=\"56\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"213.8\" y=\"39\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\">？</text><line x1=\"249.5\" y1=\"34\" x2=\"259.5\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"265.5,34 256.5,29.7 256.5,38.3\" fill=\"#33251a\"/><rect x=\"266.5\" y=\"6\" width=\"69.5\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"301.3\" y=\"29\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">店員</text><text x=\"301.3\" y=\"49\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">賣麵包</text></svg>"
+    },
+    {
+      "id": "social-g3-fig-007",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "看圖上的街道，一格是一條街。小華從家裡「先往東走 2 格，再往北走 1 格」，會走到哪裡？",
+      "choices": [
+        "學校",
+        "郵局",
+        "藥局",
+        "公園"
+      ],
+      "answer": 2,
+      "explanation": "上面是北，右邊是東。從家裡往右走 2 格，再往上走 1 格，就是藥局。如果看反了方向，往下走 1 格，就會走到學校。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ab-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><line x1=\"30\" y1=\"162\" x2=\"30\" y2=\"24\" stroke=\"#d9c59a\" stroke-width=\"9\"/><line x1=\"88\" y1=\"162\" x2=\"88\" y2=\"24\" stroke=\"#d9c59a\" stroke-width=\"9\"/><line x1=\"146\" y1=\"162\" x2=\"146\" y2=\"24\" stroke=\"#d9c59a\" stroke-width=\"9\"/><line x1=\"204\" y1=\"162\" x2=\"204\" y2=\"24\" stroke=\"#d9c59a\" stroke-width=\"9\"/><line x1=\"262\" y1=\"162\" x2=\"262\" y2=\"24\" stroke=\"#d9c59a\" stroke-width=\"9\"/><line x1=\"30\" y1=\"162\" x2=\"262\" y2=\"162\" stroke=\"#d9c59a\" stroke-width=\"9\"/><line x1=\"30\" y1=\"116\" x2=\"262\" y2=\"116\" stroke=\"#d9c59a\" stroke-width=\"9\"/><line x1=\"30\" y1=\"70\" x2=\"262\" y2=\"70\" stroke=\"#d9c59a\" stroke-width=\"9\"/><line x1=\"30\" y1=\"24\" x2=\"262\" y2=\"24\" stroke=\"#d9c59a\" stroke-width=\"9\"/><circle cx=\"30\" cy=\"162\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"88\" cy=\"162\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"146\" cy=\"162\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"204\" cy=\"162\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"262\" cy=\"162\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"30\" cy=\"116\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"88\" cy=\"116\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"146\" cy=\"116\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"204\" cy=\"116\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"262\" cy=\"116\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"30\" cy=\"70\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"88\" cy=\"70\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"146\" cy=\"70\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"204\" cy=\"70\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"262\" cy=\"70\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"30\" cy=\"24\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"88\" cy=\"24\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"146\" cy=\"24\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"204\" cy=\"24\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"262\" cy=\"24\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><rect x=\"19\" y=\"104\" width=\"22\" height=\"24\" rx=\"4\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"30\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">家</text><rect x=\"127\" y=\"58\" width=\"38\" height=\"24\" rx=\"4\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"146\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">藥局</text><rect x=\"127\" y=\"150\" width=\"38\" height=\"24\" rx=\"4\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"146\" y=\"168\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">學校</text><rect x=\"69\" y=\"12\" width=\"38\" height=\"24\" rx=\"4\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"88\" y=\"30\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">公園</text><rect x=\"243\" y=\"104\" width=\"38\" height=\"24\" rx=\"4\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"262\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">郵局</text><line x1=\"310\" y1=\"77\" x2=\"310\" y2=\"51\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"310,43 304.3,54.7 315.7,54.7\" fill=\"#33251a\"/><text x=\"310\" y=\"38\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">北</text></svg>"
+    },
+    {
+      "id": "social-g3-fig-008",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "下表是一處公園開放使用的時間。王奶奶早上七點想去跳舞，下午三點想去看書。哪一個說法正確？",
+      "choices": [
+        "兩個時間都沒有開放",
+        "兩個時間都有開放",
+        "早上可以，下午不行",
+        "早上不行，下午可以"
+      ],
+      "answer": 1,
+      "explanation": "廣場六點就開放，早上七點可以跳舞；閱覽室九點到下午五點開放，下午三點也可以看書。查表時，要先找到地點，再看時間。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Dc-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"71.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">地方</text><text x=\"237.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">開放時間</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"71.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">廣場（可跳舞）</text><text x=\"237.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">早上 6 點到晚上 9 點</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"71.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">閱覽室</text><text x=\"237.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">早上 9 點到下午 5 點</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"71.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">兒童遊戲區</text><text x=\"237.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">早上 8 點到晚上 7 點</text><line x1=\"138.3\" y1=\"4\" x2=\"138.3\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g3-fig-009",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "看圖，班上想決定同樂會要做什麼。如果少了「大家說理由」這一步，最可能發生什麼事？",
+      "choices": [
+        "投票的時候沒有人能舉手",
+        "同樂會一定不能順利舉辦",
+        "有人還不了解，就要做決定",
+        "老師會忘記同樂會的日期"
+      ],
+      "answer": 2,
+      "explanation": "先聽理由，才知道每個提議的好處和困難。少了這一步，還是可以投票，但很多人可能沒有想清楚就決定了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"92\" viewBox=\"0 0 340 92\" font-family=\"sans-serif\"><rect width=\"340\" height=\"92\" fill=\"#f7efdb\"/><text x=\"170\" y=\"20\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">同樂會的決定過程</text><rect x=\"4\" y=\"30\" width=\"69.5\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"38.8\" y=\"53\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">提出</text><text x=\"38.8\" y=\"73\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">想法</text><line x1=\"74.5\" y1=\"58\" x2=\"84.5\" y2=\"58\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"90.5,58 81.5,53.7 81.5,62.3\" fill=\"#33251a\"/><rect x=\"91.5\" y=\"30\" width=\"69.5\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"126.3\" y=\"53\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">大家</text><text x=\"126.3\" y=\"73\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">說理由</text><line x1=\"162\" y1=\"58\" x2=\"172\" y2=\"58\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"178,58 169.0,53.7 169.0,62.3\" fill=\"#33251a\"/><rect x=\"179\" y=\"30\" width=\"69.5\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"213.8\" y=\"53\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">投票</text><text x=\"213.8\" y=\"73\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">表決</text><line x1=\"249.5\" y1=\"58\" x2=\"259.5\" y2=\"58\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"265.5,58 256.5,53.7 256.5,62.3\" fill=\"#33251a\"/><rect x=\"266.5\" y=\"30\" width=\"69.5\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"301.3\" y=\"53\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">一起</text><text x=\"301.3\" y=\"73\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">準備</text></svg>"
+    },
+    {
+      "id": "social-g3-fig-010",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "下圖是四個班一週借書的本數，學校想增加閱讀的活動，最應該先去關心哪一班？",
+      "choices": [
+        "甲班",
+        "乙班",
+        "丁班",
+        "丙班"
+      ],
+      "answer": 3,
+      "explanation": "丙班只借了 10 本，是最少的，可以先了解他們遇到什麼困難。甲班借得最多，可以請他們分享經驗。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">借書（本）</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"121.2\" x2=\"330\" y2=\"121.2\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"126.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"98.4\" x2=\"330\" y2=\"98.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"103.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"75.6\" x2=\"330\" y2=\"75.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"80.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><line x1=\"44\" y1=\"52.8\" x2=\"330\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"57.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">50</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56.7\" y=\"30\" width=\"45.1\" height=\"114\" fill=\"#2f5f82\"/><rect x=\"127.2\" y=\"64.2\" width=\"45.1\" height=\"79.8\" fill=\"#2f5f82\"/><rect x=\"197.7\" y=\"121.2\" width=\"45.1\" height=\"22.8\" fill=\"#2f5f82\"/><rect x=\"268.2\" y=\"75.6\" width=\"45.1\" height=\"68.4\" fill=\"#2f5f82\"/><text x=\"79.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">甲班</text><text x=\"149.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">乙班</text><text x=\"220.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">丙班</text><text x=\"290.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">丁班</text></svg>"
+    },
+    {
+      "id": "social-g3-fig-011",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "下表是小美家的家事分工。爸爸說：「我這星期要加班，不能做家事了。」怎樣調整最公平？",
+      "choices": [
+        "全家一起商量，分擔爸爸的工作",
+        "妹妹年紀最小，把工作都給她做",
+        "爸爸的工作先放著，沒有人要做",
+        "全部都交給媽媽一個人來做"
+      ],
+      "answer": 0,
+      "explanation": "媽媽原本就有三項工作，再全部給她就太多了。家事是大家的事，有人忙的時候，可以一起商量、互相幫忙。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bc-II-2",
+        "Aa-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"39.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">家人</text><text x=\"205.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">負責的家事</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">媽媽</text><text x=\"205.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">煮飯、洗衣服、買菜</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">爸爸</text><text x=\"205.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">倒垃圾、拖地</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">小美</text><text x=\"205.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">洗碗</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.6\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">妹妹</text><text x=\"205.6\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">收玩具</text><line x1=\"75.1\" y1=\"4\" x2=\"75.1\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g3-fig-012",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "看圖中小安家的年代線。姊姊在 2013 年出生，這件事應該放在哪兩件事的中間？",
+      "choices": [
+        "小安出生和搬到新家",
+        "爸媽結婚和小安出生",
+        "爸媽結婚以前",
+        "搬到新家和養小狗"
+      ],
+      "answer": 1,
+      "explanation": "姊姊在 2013 年出生，2013 在 2011 和 2016 中間，所以是在爸媽結婚以後、小安出生以前。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Cb-II-1",
+        "Aa-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"130\" viewBox=\"0 0 340 130\" font-family=\"sans-serif\"><rect width=\"340\" height=\"130\" fill=\"#f7efdb\"/><line x1=\"14\" y1=\"74\" x2=\"326\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"3\"/><circle cx=\"48\" cy=\"74\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"48\" y=\"56\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">爸媽結婚</text><text x=\"48\" y=\"34\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2011</text><circle cx=\"136\" cy=\"74\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"136\" y=\"122\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">小安出生</text><text x=\"136\" y=\"102\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2016</text><circle cx=\"218\" cy=\"74\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"218\" y=\"56\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">搬到新家</text><text x=\"218\" y=\"34\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2019</text><circle cx=\"296\" cy=\"74\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"296\" y=\"122\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">養小狗</text><text x=\"296\" y=\"102\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2022</text></svg>"
+    },
+    {
+      "id": "social-g3-fig-013",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "看下表，三家店賣同樣的鉛筆。小傑要買 6 枝，去哪一家最省錢？",
+      "choices": [
+        "三家都要付 60 元",
+        "甲店，付 60 元",
+        "乙店，付 48 元",
+        "丙店，付 54 元"
+      ],
+      "answer": 2,
+      "explanation": "甲店 10 × 6 = 60 元；乙店 3 枝 24 元，買兩組是 48 元；丙店 9 × 6 = 54 元。乙店最省。比價錢時，要用一樣的數量來比。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-II-1",
+        "Ad-II-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"53.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">商店</text><text x=\"219.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">鉛筆的價錢</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲店</text><text x=\"219.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1 枝 10 元</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙店</text><text x=\"219.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3 枝 24 元</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙店</text><text x=\"219.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1 枝 9 元</text><line x1=\"102.5\" y1=\"4\" x2=\"102.5\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g3-fig-014",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "下圖是小琪每個月底撲滿裡的錢。哪一個月，她花掉的錢比存進去的多？",
+      "choices": [
+        "二月",
+        "五月",
+        "三月",
+        "四月"
+      ],
+      "answer": 3,
+      "explanation": "四月底的錢比三月底少，從 300 元變成 200 元，表示拿出來花掉的比較多。其他月份的線都往上走，錢是增加的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-II-2",
+        "Da-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">撲滿（元）</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"125\" x2=\"330\" y2=\"125\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">50</text><line x1=\"44\" y1=\"106\" x2=\"330\" y2=\"106\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"111\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">100</text><line x1=\"44\" y1=\"87\" x2=\"330\" y2=\"87\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"92\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">150</text><line x1=\"44\" y1=\"68\" x2=\"330\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"73\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">200</text><line x1=\"44\" y1=\"49\" x2=\"330\" y2=\"49\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"54\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">250</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">300</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,106 124,68 188,30 252,68 316,49\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"106\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"124\" cy=\"68\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"188\" cy=\"30\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"252\" cy=\"68\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"49\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">一月</text><text x=\"124\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">二月</text><text x=\"188\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">三月</text><text x=\"252\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">四月</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">五月</text></svg>"
+    },
+    {
+      "id": "social-g3-fig-015",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "看圖，社區想在甲、乙、丙三個地點選一個蓋兒童遊戲場，希望孩子走過去最安全。選哪裡最好？為什麼？",
+      "choices": [
+        "三個都一樣，因為都在同一個社區",
+        "乙，因為離學校近，又不用過大馬路",
+        "丙，因為離停車場近，開車最方便",
+        "甲，因為離學校近，只要過大馬路"
+      ],
+      "answer": 1,
+      "explanation": "題目重視的是孩子走路安全。乙和學校在同一邊，不必穿越大馬路。甲要過大馬路，丙又遠又靠近車子進出的停車場。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ab-II-1",
+        "Dc-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"180\" viewBox=\"0 0 340 180\" font-family=\"sans-serif\"><rect width=\"340\" height=\"180\" fill=\"#f7efdb\"/><rect x=\"6\" y=\"6\" width=\"328\" height=\"168\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"7\" y=\"70\" width=\"326\" height=\"34\" fill=\"#d9c59a\"/><text x=\"290\" y=\"93\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">大馬路</text><line x1=\"16\" y1=\"87\" x2=\"252\" y2=\"87\" stroke=\"#33251a\" stroke-width=\"2\" stroke-dasharray=\"12 9\"/><rect x=\"30\" y=\"118\" width=\"70\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"65\" y=\"141\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">學校</text><circle cx=\"140\" cy=\"135\" r=\"14\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"140\" y=\"141\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"65\" cy=\"42\" r=\"14\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"65\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"222\" cy=\"40\" r=\"14\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"222\" y=\"46\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><rect x=\"248\" y=\"22\" width=\"70\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"283\" y=\"45\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">停車場</text></svg>"
+    },
+    {
+      "id": "social-g3-fig-016",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "下圖比較一條老街從前和現在的商店。哪一個說法，從圖中「看不出來」？",
+      "choices": [
+        "從前的老闆都比較親切",
+        "現在的飲料店比從前多",
+        "現在的打鐵店比從前少",
+        "雜貨店的數量變少了"
+      ],
+      "answer": 0,
+      "explanation": "圖只告訴我們每種店有幾家，沒有說老闆親不親切。看圖說話時，要分清楚哪些是圖裡有的，哪些是自己猜的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Cc-II-1",
+        "Ca-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><text x=\"4\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">商店（家）</text><rect x=\"150\" y=\"8\" width=\"16\" height=\"14\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">從前</text><rect x=\"248\" y=\"8\" width=\"16\" height=\"14\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"268\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">現在</text><line x1=\"40\" y1=\"150\" x2=\"332\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"35\" y=\"155\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"40\" y1=\"130\" x2=\"332\" y2=\"130\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"135\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">2</text><line x1=\"40\" y1=\"110\" x2=\"332\" y2=\"110\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"115\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"40\" y1=\"90\" x2=\"332\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"95\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">6</text><line x1=\"40\" y1=\"70\" x2=\"332\" y2=\"70\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"75\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"40\" y1=\"50\" x2=\"332\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"55\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><rect x=\"62.3\" y=\"90\" width=\"26\" height=\"60\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"88.3\" y=\"140\" width=\"26\" height=\"10\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"88.3\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">打鐵店</text><rect x=\"159\" y=\"70\" width=\"26\" height=\"80\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"185\" y=\"130\" width=\"26\" height=\"20\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"185\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">雜貨店</text><rect x=\"255.7\" y=\"140\" width=\"26\" height=\"10\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"281.7\" y=\"60\" width=\"26\" height=\"90\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"281.7\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">飲料店</text></svg>"
+    },
+    {
+      "id": "social-g3-fig-017",
+      "unitId": "social-II-community",
+      "type": "choice",
+      "prompt": "看下表。社區的溪水變髒，大家想找出原因。從三個地點的紀錄來看，髒水最可能從哪裡流進溪裡？",
+      "choices": [
+        "從市場下面的海邊流上來",
+        "在山腳和橋邊之間流進來",
+        "從最上面的山腳就開始髒",
+        "在橋邊和市場之間流進來"
+      ],
+      "answer": 3,
+      "explanation": "山腳和橋邊的水都很清，到了市場才變混，還有油，所以髒水是在橋邊和市場之間流進來的。沿著河一段一段比，就能找到位置。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-II-2",
+        "Ab-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"81.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">地點</text><text x=\"247.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">溪水的樣子</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"81.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">上游：山腳</text><text x=\"247.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">很清，有小魚</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"81.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">中游：橋邊</text><text x=\"247.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">很清，有小魚</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"81.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">下游：市場旁</text><text x=\"247.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">混濁，水面有油</text><line x1=\"158.4\" y1=\"4\" x2=\"158.4\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g3-fig-018",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "下表是班上投票選校外教學地點的結果。班長說：「選農場的人最多，去動物園的人就不必管了。」哪一個回應最好？",
+      "choices": [
+        "改去動物園，因為有 9 個人想去",
+        "去農場，也可以安排看動物的活動",
+        "分成三隊，每個人去自己想去的",
+        "重新投票，投到大家都一樣為止"
+      ],
+      "answer": 1,
+      "explanation": "農場 14 票最多，照結果去農場。但是還有 14 個人選了別的地方，在活動裡加進他們喜歡的內容，就能照顧到不同的想法。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-II-1",
+        "Aa-II-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"100.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">地點</text><text x=\"266.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">票數</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"100.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">農場</text><text x=\"266.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">14</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"100.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">動物園</text><text x=\"266.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"100.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">科學館</text><text x=\"266.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5</text><line x1=\"196.6\" y1=\"4\" x2=\"196.6\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g3-fig-019",
+      "unitId": "social-II-school",
+      "type": "choice",
+      "prompt": "看下表，操場只有一個籃球架，每天都有人為了搶球場吵架。哪一個辦法最合適？",
+      "choices": [
+        "把籃球架拆掉，都不要再打球",
+        "第三節誰先跑到，就讓誰使用",
+        "只有第三節輪流，其他時間照舊",
+        "三節都要輪流，每次都要抽籤"
+      ],
+      "answer": 2,
+      "explanation": "從表中可以看出，只有第三節下課兩個年級都想用，才會吵架。把這一節排好日子輪流，其他時間沒有人搶，就不必改變。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-II-1",
+        "Dc-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"74.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">下課時間</text><text x=\"240.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">想用的人</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"74.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第一節下課</text><text x=\"240.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">中年級</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"74.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第二節下課</text><text x=\"240.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">高年級</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"74.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第三節下課</text><text x=\"240.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">中年級、高年級</text><line x1=\"144.9\" y1=\"4\" x2=\"144.9\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g3-fig-020",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "下表是小文家晚上的時間安排。小文想和爸爸說話半小時，兩個人都有空的是哪一段時間？",
+      "choices": [
+        "八點到八點半",
+        "七點半到八點",
+        "七點到七點半",
+        "八點半到九點"
+      ],
+      "answer": 0,
+      "explanation": "爸爸八點以後才有空，小文八點半要洗澡、睡覺，兩人都有空的只有八點到八點半。先找出一個人有空的時間，再看另一個人行不行。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Bc-II-2",
+        "Da-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"64.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">時間</text><text x=\"177.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">爸爸</text><text x=\"283.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">小文</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"64.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">7:00–7:30</text><text x=\"177.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">在回家路上</text><text x=\"283.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有空</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"64.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">7:30–8:00</text><text x=\"177.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">洗碗</text><text x=\"283.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有空</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"64.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">8:00–8:30</text><text x=\"177.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有空</text><text x=\"283.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有空</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"64.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">8:30–9:00</text><text x=\"177.5\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有空</text><text x=\"283.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">洗澡、睡覺</text><line x1=\"124.7\" y1=\"4\" x2=\"124.7\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"230.3\" y1=\"4\" x2=\"230.3\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g3-fig-021",
+      "unitId": "social-II-family",
+      "type": "choice",
+      "prompt": "看下表，小芸寫下奶奶和自己小時候的生活。她想多寫一列，放在表裡最合適的是哪一項？",
+      "choices": [
+        "奶奶的名字：陳阿好／沒有記錄",
+        "今天的天氣：下雨／有帶雨傘出門",
+        "小芸的生日：五月十日／會吃蛋糕",
+        "上學的方式：走一小時路／搭公車"
+      ],
+      "answer": 3,
+      "explanation": "這張表比較的是兩個人小時候「同一件事」有什麼不同。上學的方式兩個人都有，也能看出生活的改變，其他幾項都不能拿來比較。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Cc-II-1",
+        "Cb-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"47\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">小時候</text><text x=\"160.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">奶奶</text><text x=\"283.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">小芸</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">玩什麼</text><text x=\"160.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">跳格子、玩泥巴</text><text x=\"283.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">積木、桌遊</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">怎麼聯絡</text><text x=\"160.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">寫信</text><text x=\"283.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">傳訊息</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text><text x=\"160.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\"></text><text x=\"283.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\"></text><line x1=\"89.9\" y1=\"4\" x2=\"89.9\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"231.5\" y1=\"4\" x2=\"231.5\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g3-fig-022",
+      "unitId": "social-II-economy",
+      "type": "choice",
+      "prompt": "小志有 100 元，想買一個 80 元的玩具，又需要買作業本。看下表，他怎麼做最好？",
+      "choices": [
+        "玩具和作業本兩樣都買回家",
+        "先買作業本，剩的錢再存起來",
+        "先買玩具，剩的錢夠買作業本",
+        "兩樣都不要買，去買一杯飲料"
+      ],
+      "answer": 1,
+      "explanation": "作業本 35 元，明天上課就要用，是需要的東西。買了玩具只剩 20 元，就買不起作業本；兩樣都買要 115 元，錢不夠。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-II-1",
+        "Db-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"48\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">東西</text><text x=\"133.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">價錢</text><text x=\"255.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">什麼時候用</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"48\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">玩具</text><text x=\"133.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">80 元</text><text x=\"255.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有空的時候玩</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"48\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">作業本</text><text x=\"133.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">35 元</text><text x=\"255.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">明天上課要用</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"48\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">飲料</text><text x=\"133.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30 元</text><text x=\"255.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">口渴的時候喝</text><line x1=\"92\" y1=\"4\" x2=\"92\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"175.2\" y1=\"4\" x2=\"175.2\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    }
+  ]
+}

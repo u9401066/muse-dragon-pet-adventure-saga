@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "science-g7-teb-001",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-cell",
       "type": "choice",
       "prompt": "下列何者是植物細胞有、而動物細胞沒有的構造？",
       "choices": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "science-g7-teb-002",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-cell",
       "type": "choice",
       "prompt": "細胞中儲存遺傳物質 DNA、負責調控細胞活動的構造是？",
       "choices": [
@@ -40,7 +40,7 @@
     },
     {
       "id": "science-g7-teb-003",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-cell",
       "type": "choice",
       "prompt": "植物細胞中進行光合作用的胞器是？",
       "choices": [
@@ -58,7 +58,7 @@
     },
     {
       "id": "science-g7-teb-004",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-body",
       "type": "choice",
       "prompt": "人體對澱粉的消化最早從哪個器官開始？",
       "choices": [
@@ -76,7 +76,7 @@
     },
     {
       "id": "science-g7-teb-005",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-cell",
       "type": "choice",
       "prompt": "酵素（酶）的主要組成成分是？",
       "choices": [
@@ -94,7 +94,7 @@
     },
     {
       "id": "science-g7-teb-006",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-body",
       "type": "choice",
       "prompt": "血液中紅血球的主要功能是？",
       "choices": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "science-g7-teb-007",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-body",
       "type": "choice",
       "prompt": "人體進行氣體交換的主要場所是？",
       "choices": [
@@ -130,7 +130,7 @@
     },
     {
       "id": "science-g7-teb-008",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-body",
       "type": "choice",
       "prompt": "構成神經系統、負責傳遞訊息的基本單位是？",
       "choices": [
@@ -148,7 +148,7 @@
     },
     {
       "id": "science-g7-teb-009",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-body",
       "type": "choice",
       "prompt": "能分泌胰島素以調節血糖的器官是？",
       "choices": [
@@ -166,7 +166,7 @@
     },
     {
       "id": "science-g7-teb-010",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-heredity",
       "type": "choice",
       "prompt": "孟德爾進行遺傳實驗時所使用的實驗材料是？",
       "choices": [
@@ -184,7 +184,7 @@
     },
     {
       "id": "science-g7-teb-011",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-heredity",
       "type": "choice",
       "prompt": "基因型為 Tt 的高莖豌豆自交，後代高莖與矮莖的比例約為？",
       "choices": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "science-g7-teb-012",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-body",
       "type": "choice",
       "prompt": "血液循環中，負責把血液自心臟運送出去的血管是？",
       "choices": [
@@ -220,7 +220,7 @@
     },
     {
       "id": "science-g7-teb-013",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-body",
       "type": "choice",
       "prompt": "能幫助脂肪乳化以利消化的膽汁，是由哪個器官製造的？",
       "choices": [
@@ -238,7 +238,7 @@
     },
     {
       "id": "science-g7-teb-014",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-body",
       "type": "choice",
       "prompt": "當手不小心碰到燙物立即縮回，這類反射動作的神經中樞通常位於？",
       "choices": [
@@ -256,7 +256,7 @@
     },
     {
       "id": "science-g7-teb-015",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-heredity",
       "type": "choice",
       "prompt": "在生態系中，能利用光合作用自行製造養分的生物稱為？",
       "choices": [
@@ -274,7 +274,7 @@
     },
     {
       "id": "science-g7-teb-016",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-heredity",
       "type": "choice",
       "prompt": "父母的基因型皆為 Aa（A 對 a 為顯性），則子代表現隱性性狀（aa）的機率為何？",
       "choices": [
@@ -292,7 +292,7 @@
     },
     {
       "id": "science-g7-teb-017",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-heredity",
       "type": "choice",
       "prompt": "生物分類的階層由大到小排列，「界」之下緊接的一階是？",
       "choices": [
@@ -310,7 +310,7 @@
     },
     {
       "id": "science-g7-teb-018",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-heredity",
       "type": "choice",
       "prompt": "以「天擇（自然選擇）」解釋生物演化的科學家是？",
       "choices": [
@@ -328,14 +328,14 @@
     },
     {
       "id": "science-g7-teb-019",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-heredity",
       "type": "choice",
       "prompt": "在食物鏈中，能量流動的方向與特性為何？",
       "choices": [
-        "由消費者流向生產者",
-        "在生物間雙向來回流動",
-        "由生產者流向消費者且逐級遞減",
-        "在各營養階層間循環而不減少"
+        "由消費者流向生產者，且逐級遞增",
+        "在各種生物之間，雙向來回流動",
+        "由生產者流向消費者，且逐級遞減",
+        "在各營養階層間循環，總量不減少"
       ],
       "answer": 2,
       "explanation": "能量由生產者經各級消費者單向流動，且每經一階多以熱能散失，故逐級遞減。常見錯誤是把可循環的物質（如碳、氮）與不可循環、單向遞減的能量流動混淆。",
@@ -346,7 +346,7 @@
     },
     {
       "id": "science-g7-teb-020",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-body",
       "type": "choice",
       "prompt": "人體吸氣時，橫膈膜的變化為何？",
       "choices": [
@@ -364,7 +364,7 @@
     },
     {
       "id": "science-g7-teb-021",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-cell",
       "type": "choice",
       "prompt": "下圖為複式顯微鏡的構造示意圖，圖中「甲」所指的鏡頭位於旋轉盤下方、最接近載物臺上的觀察物，此構造為？",
       "choices": [
@@ -383,7 +383,7 @@
     },
     {
       "id": "science-g7-teb-022",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-cell",
       "type": "choice",
       "prompt": "使用顯微鏡觀察時，若目鏡為 10 倍、物鏡為 4 倍，則此時的總放大倍率為？",
       "choices": [
@@ -401,14 +401,14 @@
     },
     {
       "id": "science-g7-teb-023",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-cell",
       "type": "choice",
       "prompt": "關於「擴散作用」的敘述，下列何者正確？",
       "choices": [
         "物質由低濃度往高濃度移動，且需消耗能量",
         "物質由高濃度往低濃度移動，且不需消耗能量",
-        "只有水分子才能進行的移動現象",
-        "物質分子完全靜止不動的平衡狀態"
+        "只有水分子才能進行，其他物質都不能移動",
+        "物質分子會完全靜止不動，直到達成平衡為止"
       ],
       "answer": 1,
       "explanation": "擴散是物質由濃度高處往濃度低處移動的現象，不需消耗細胞的能量；水分子通過選擇性通透的膜（如細胞膜）的擴散，則特別稱為滲透作用。常見錯誤是和需要消耗能量的主動運輸混淆。",
@@ -419,7 +419,7 @@
     },
     {
       "id": "science-g7-teb-024",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-body",
       "type": "choice",
       "prompt": "下圖為某綠色植物在固定溫度下，光合作用速率與光照強度的關係圖。由圖判斷，光照強度增加到約多少（單位：千勒克斯）以後，光合作用速率不再明顯增加？",
       "choices": [
@@ -438,14 +438,14 @@
     },
     {
       "id": "science-g7-teb-025",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-body",
       "type": "choice",
       "prompt": "關於植物體內運輸構造與功能的敘述，下列何者正確？",
       "choices": [
         "木質部主要負責由上往下運送有機養分",
-        "韌皮部主要運送根部所吸收的水分",
-        "木質部運送水分與無機鹽，方向由根往莖葉",
-        "韌皮部僅分布於根部，莖內並沒有"
+        "韌皮部主要負責運送根部所吸收的水分",
+        "木質部把水和無機鹽由根往莖葉運送",
+        "韌皮部僅分布於根部，莖裡面並沒有"
       ],
       "answer": 2,
       "explanation": "木質部（導管）負責把根部吸收的水分與無機鹽由根往莖葉運送；韌皮部（篩管）則運送葉片光合作用製造的有機養分。常見錯誤是把兩者所運送的物質或運送方向弄反。",
@@ -456,7 +456,7 @@
     },
     {
       "id": "science-g7-teb-026",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-heredity",
       "type": "choice",
       "prompt": "下圖為某草原上甲、乙、丙、丁四種動物的個體數調查長條圖。由圖判斷，乙的個體數約為丁的幾倍？",
       "choices": [
@@ -475,7 +475,7 @@
     },
     {
       "id": "science-g7-teb-027",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-body",
       "type": "choice",
       "prompt": "植物體內的水分，主要以水蒸氣的形式經由葉片的哪個構造散失到大氣中（即蒸散作用）？",
       "choices": [
@@ -493,7 +493,7 @@
     },
     {
       "id": "science-g7-teb-028",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-heredity",
       "type": "choice",
       "prompt": "下圖為某班 40 位學生血型分布的圓餅圖。由圖判斷，全班 O 型的學生共有幾人？",
       "choices": [
@@ -512,14 +512,14 @@
     },
     {
       "id": "science-g7-teb-029",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-heredity",
       "type": "choice",
       "prompt": "下圖為某草原生態系的食物網（箭頭代表能量流動的方向）。若青蛙的數量因疾病而大量減少，短期內圖中蝗蟲的數量最可能如何變化？",
       "choices": [
         "增加，因為被捕食的壓力減少",
-        "減少，因為食物來源變少",
-        "不變，因為與青蛙無關",
-        "減少，因為天敵大量增多"
+        "減少，因為牠的食物來源變少",
+        "不變，因為和青蛙沒有關係",
+        "減少，因為天敵大量增加了"
       ],
       "answer": 0,
       "explanation": "由圖可知青蛙以蝗蟲為食，是蝗蟲在此食物網中的主要天敵；當青蛙大量減少，蝗蟲被捕食的壓力降低，短期內數量會增加。常見錯誤是誤以為食物網中一種生物減少與其他生物無關，忽略了捕食關係的連動影響。",
@@ -531,7 +531,7 @@
     },
     {
       "id": "science-g7-teb-030",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-heredity",
       "type": "choice",
       "prompt": "人類的體細胞含有 46 條染色體，經減數分裂所形成的精子或卵子，其染色體數目為？",
       "choices": [
@@ -549,7 +549,7 @@
     },
     {
       "id": "science-g7-teb-031",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-heredity",
       "type": "choice",
       "prompt": "依林奈所提出的二名法，每一種生物的學名是由哪兩部分組合而成？",
       "choices": [
@@ -567,7 +567,7 @@
     },
     {
       "id": "science-g7-teb-032",
-      "unitId": "science-7-mixed",
+      "unitId": "science-IV-heredity",
       "type": "choice",
       "prompt": "在同一地區、同一種生物所組成的群體稱為「族群」；那麼在同一環境中，所有不同族群共同組成的整體稱為？",
       "choices": [

@@ -3,7 +3,7 @@ import { StationLayer } from '../../maps/station-life/layer.ts';
 import type Phaser from 'phaser';
 import type { Lights } from '../../../src/ui/world/air.ts';
 import { plate, radiance, SkyPlate } from './sky.ts';
-import { sun } from './sun.ts';
+import { daylight, sun } from './sun.ts';
 
 type Image = Phaser.GameObjects.Image;
 type Position = { x: number; y: number };
@@ -67,6 +67,9 @@ export class Outdoors {
     for (const [x,y] of lights.windows) this.lamp(x, y, 28);
     for (const [x,y,r] of lights.fires) this.lamp(x, y, r * .54);
   }
+
+  // 正午沿用同一色階，投影仍需跟著太陽移動。只讀時刻，不推進時間。
+  get light() { return daylight(sun.step(0, this.still, true)); }
 
   setHorizon(horizon: Image | undefined) {
     this.horizon = horizon;

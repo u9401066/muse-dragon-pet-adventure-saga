@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "math-g6-teb-001",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-divide",
       "type": "choice",
       "prompt": "3 分之 2 × 4 分之 3＝？",
       "choices": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "math-g6-teb-002",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "50 的 20% 是多少？",
       "choices": [
@@ -40,7 +40,7 @@
     },
     {
       "id": "math-g6-teb-003",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "3：5 的比值是多少？",
       "choices": [
@@ -58,7 +58,7 @@
     },
     {
       "id": "math-g6-teb-004",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-shape",
       "type": "choice",
       "prompt": "一個圓的半徑是 5 公分，圓周長是多少公分？（圓周率用 3.14）",
       "choices": [
@@ -76,7 +76,7 @@
     },
     {
       "id": "math-g6-teb-005",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-divide",
       "type": "choice",
       "prompt": "4.8÷0.6＝？",
       "choices": [
@@ -94,7 +94,7 @@
     },
     {
       "id": "math-g6-teb-006",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "一輛遊覽車 2 小時行駛 120 公里，它的時速是多少公里？",
       "choices": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "math-g6-teb-007",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-divide",
       "type": "choice",
       "prompt": "2 分之 1 ÷ 4 分之 1＝？",
       "choices": [
@@ -130,7 +130,7 @@
     },
     {
       "id": "math-g6-teb-008",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-shape",
       "type": "choice",
       "prompt": "一個圓的半徑是 10 公分，圓面積是多少平方公分？（圓周率用 3.14）",
       "choices": [
@@ -148,7 +148,7 @@
     },
     {
       "id": "math-g6-teb-009",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "一件外套原價 200 元，打 8 折後賣多少元？",
       "choices": [
@@ -166,7 +166,7 @@
     },
     {
       "id": "math-g6-teb-010",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "調製糖水時，糖和水的重量比是 2：3。若用了 8 公克的糖，要加多少公克的水？",
       "choices": [
@@ -184,7 +184,7 @@
     },
     {
       "id": "math-g6-teb-011",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "爸爸騎機車以時速 45 公里行駛 3 小時，共行駛多少公里？",
       "choices": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "math-g6-teb-012",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-divide",
       "type": "choice",
       "prompt": "0.5＋4 分之 1＝？",
       "choices": [
@@ -220,7 +220,7 @@
     },
     {
       "id": "math-g6-teb-013",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "全班有 30 人，其中男生 18 人，男生人數占全班人數的比值是多少？",
       "choices": [
@@ -238,7 +238,7 @@
     },
     {
       "id": "math-g6-teb-014",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "數學小考共 25 題，小婷答對 22 題，她的答對率是多少？",
       "choices": [
@@ -256,7 +256,7 @@
     },
     {
       "id": "math-g6-teb-015",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-shape",
       "type": "choice",
       "prompt": "一個圓的圓周長是 62.8 公分，它的半徑是多少公分？（圓周率用 3.14）",
       "choices": [
@@ -274,7 +274,7 @@
     },
     {
       "id": "math-g6-teb-016",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "一輛汽車的秒速是 15 公尺，換算成分速是多少？",
       "choices": [
@@ -292,7 +292,7 @@
     },
     {
       "id": "math-g6-teb-017",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-divide",
       "type": "choice",
       "prompt": "4 分之 3 ÷ 2 分之 1 × 3 分之 2＝？",
       "choices": [
@@ -310,7 +310,7 @@
     },
     {
       "id": "math-g6-teb-018",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "一雙球鞋原價 500 元，週年慶先打 9 折，再折抵 50 元，最後要付多少元？",
       "choices": [
@@ -328,7 +328,7 @@
     },
     {
       "id": "math-g6-teb-019",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-shape",
       "type": "choice",
       "prompt": "一個半圓的直徑是 8 公分，這個半圓的面積是多少平方公分？（圓周率用 3.14）",
       "choices": [
@@ -346,7 +346,7 @@
     },
     {
       "id": "math-g6-teb-020",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "哥哥和弟弟按 3：2 的比例分 600 元的紅包，哥哥可以分到多少元？",
       "choices": [
@@ -364,7 +364,7 @@
     },
     {
       "id": "math-g6-teb-021",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-stats",
       "type": "choice",
       "prompt": "下面長條圖是某飲料店週一到週五賣出果汁的杯數，這五天平均每天賣出幾杯？",
       "choices": [
@@ -383,7 +383,7 @@
     },
     {
       "id": "math-g6-teb-022",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-stats",
       "type": "choice",
       "prompt": "六年一班有 40 位同學，最喜歡水果的調查結果如圓餅圖。喜歡芒果的同學有幾人？",
       "choices": [
@@ -402,7 +402,7 @@
     },
     {
       "id": "math-g6-teb-023",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-shape",
       "type": "choice",
       "prompt": "如圖是一個扇形，半徑 6 公分，圓心角 90 度。這個扇形的面積是多少平方公分？（圓周率用 3.14）",
       "choices": [
@@ -421,7 +421,7 @@
     },
     {
       "id": "math-g6-teb-024",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-shape",
       "type": "choice",
       "prompt": "如圖是一塊 L 形空地（單位：公尺），它的面積是多少平方公尺？",
       "choices": [
@@ -440,7 +440,7 @@
     },
     {
       "id": "math-g6-teb-025",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-shape",
       "type": "choice",
       "prompt": "如圖是一個圓柱形水桶，底面半徑 5 公分，高 10 公分。它的體積是多少立方公分？（圓周率用 3.14）",
       "choices": [
@@ -459,7 +459,7 @@
     },
     {
       "id": "math-g6-teb-026",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-divide",
       "type": "choice",
       "prompt": "一條緞帶長 6 公尺，做勞作用掉了全長的 3 分之 2，用掉了幾公尺？",
       "choices": [
@@ -477,7 +477,7 @@
     },
     {
       "id": "math-g6-teb-027",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-divide",
       "type": "choice",
       "prompt": "蘋果 1 公斤賣 45 元，媽媽買了 2.5 公斤，要付多少元？",
       "choices": [
@@ -495,7 +495,7 @@
     },
     {
       "id": "math-g6-teb-028",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "3 支原子筆賣 24 元，照這個價錢買 5 支要多少元？",
       "choices": [
@@ -513,7 +513,7 @@
     },
     {
       "id": "math-g6-teb-029",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "小明把 5000 元存入銀行，年利率 2%，存滿一年後可以領回的本利和是多少元？",
       "choices": [
@@ -531,7 +531,7 @@
     },
     {
       "id": "math-g6-teb-030",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "一張地圖上 1 公分代表實際 5 公里。地圖上甲、乙兩地相距 4 公分，實際相距多少公里？",
       "choices": [
@@ -549,7 +549,7 @@
     },
     {
       "id": "math-g6-teb-031",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-ratio",
       "type": "choice",
       "prompt": "甲、乙兩地相距 210 公里。一輛車從甲地開到乙地，去程時速 70 公里，回程時速 105 公里，這趟來回的平均時速是多少公里？",
       "choices": [
@@ -567,7 +567,7 @@
     },
     {
       "id": "math-g6-teb-032",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-divide",
       "type": "choice",
       "prompt": "一個數的 5 分之 3 是 18，這個數是多少？",
       "choices": [

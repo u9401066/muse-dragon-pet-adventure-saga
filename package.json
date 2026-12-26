@@ -36,11 +36,12 @@
     "quests": "bun run scripts/check-quests.ts",
     "progress": "bun run scripts/quest-progress.ts",
     "voice": "bun run scripts/list-voice.ts",
-    "demo": "bun run scripts/build-demo.ts"
+    "demo": "bun run scripts/build-demo.ts",
+    "web": "bun run scripts/build-demo.ts web"
   },
   "simple-git-hooks": {
     "pre-commit": "bun run scripts/precommit-test.ts"
   },
   "type": "module",
-  "version": "0.4.1"
+  "version": "0.4.4"
 }

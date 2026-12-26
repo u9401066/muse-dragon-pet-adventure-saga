@@ -1,0 +1,3622 @@
+{
+  "subject": "math",
+  "grade": 6,
+  "questions": [
+    {
+      "id": "math-g6-core-001",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "小於 20 的質數一共有幾個？",
+      "choices": [
+        "10 個",
+        "9 個",
+        "8 個",
+        "7 個"
+      ],
+      "answer": 2,
+      "explanation": "小於 20 的質數是 2、3、5、7、11、13、17、19，共 8 個。最常漏掉 2，或把 1、9、15 也算進去。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-002",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "關於質數，下面哪一個說法正確？",
+      "choices": [
+        "2 是質數，也是偶數",
+        "1 是最小的質數",
+        "所有的奇數都是質數",
+        "所有的質數都是奇數"
+      ],
+      "answer": 0,
+      "explanation": "2 只有 1 和 2 兩個因數，所以是質數，它也是唯一的偶數質數。1 只有一個因數，不是質數；9 是奇數，但不是質數。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-003",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "小安用圖中的樹狀圖把 84 一直分解到只剩質數。？的地方是多少？",
+      "choices": [
+        "18",
+        "3",
+        "17",
+        "7"
+      ],
+      "answer": 3,
+      "explanation": "84 分成 4 和 21，21 = 3 × 7，所以？是 7。不是用 21 減 3，而是問 3 乘以多少等於 21。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"172\" viewBox=\"0 0 340 172\" font-family=\"sans-serif\"><rect width=\"340\" height=\"172\" fill=\"#f7efdb\"/><line x1=\"170\" y1=\"34\" x2=\"110\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"170\" y1=\"34\" x2=\"230\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"110\" y1=\"94\" x2=\"76\" y2=\"134\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"110\" y1=\"94\" x2=\"144\" y2=\"134\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"230\" y1=\"94\" x2=\"196\" y2=\"134\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"230\" y1=\"94\" x2=\"264\" y2=\"134\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"24\" r=\"18\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"170\" y=\"30\" font-size=\"18\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">84</text><circle cx=\"110\" cy=\"84\" r=\"18\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"110\" y=\"90\" font-size=\"18\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">4</text><circle cx=\"230\" cy=\"84\" r=\"18\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"230\" y=\"90\" font-size=\"18\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">21</text><circle cx=\"76\" cy=\"146\" r=\"18\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"76\" y=\"152\" font-size=\"18\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2</text><circle cx=\"144\" cy=\"146\" r=\"18\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"144\" y=\"152\" font-size=\"18\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2</text><circle cx=\"196\" cy=\"146\" r=\"18\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"196\" y=\"152\" font-size=\"18\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">3</text><circle cx=\"264\" cy=\"146\" r=\"18\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"264\" y=\"152\" font-size=\"18\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text></svg>"
+    },
+    {
+      "id": "math-g6-core-004",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "兩個數的公因數只有 1，就叫做互質。下面哪一組數互質？",
+      "choices": [
+        "6 和 9",
+        "8 和 9",
+        "12 和 15",
+        "14 和 21"
+      ],
+      "answer": 1,
+      "explanation": "8 的因數是 1、2、4、8，9 的因數是 1、3、9，公因數只有 1。8 和 9 自己都不是質數，還是可以互質。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-005",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "24 是 8 的倍數。8 和 24 的最大公因數、最小公倍數，依序是多少？",
+      "choices": [
+        "8、24",
+        "1、192",
+        "24、8",
+        "8、192"
+      ],
+      "answer": 0,
+      "explanation": "8 能整除 24，所以最大公因數就是 8；24 也是 8 的倍數，所以最小公倍數就是 24。有倍數關係時，不必把兩數相乘。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-006",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "看圖中的短除法，24 和 36 的最大公因數要怎麼算？",
+      "choices": [
+        "2 × 2",
+        "2 × 2 × 3",
+        "2 × 2 × 3 × 2 × 3",
+        "2 × 3"
+      ],
+      "answer": 1,
+      "explanation": "左邊一直除出來的 2、2、3 是兩數共有的質因數，相乘得 12，就是最大公因數。再乘上最下面的 2 和 3，得到的是最小公倍數 72。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"158\" viewBox=\"0 0 340 158\" font-family=\"sans-serif\"><rect width=\"340\" height=\"158\" fill=\"#f7efdb\"/><text x=\"110\" y=\"32\" font-size=\"20\" text-anchor=\"middle\" fill=\"#a33b2c\" font-weight=\"bold\">2</text><path d=\"M128 12V41H250\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"32\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\">24</text><text x=\"222\" y=\"32\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\">36</text><text x=\"110\" y=\"66\" font-size=\"20\" text-anchor=\"middle\" fill=\"#a33b2c\" font-weight=\"bold\">2</text><path d=\"M128 46V75H250\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"66\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"222\" y=\"66\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\">18</text><text x=\"110\" y=\"100\" font-size=\"20\" text-anchor=\"middle\" fill=\"#a33b2c\" font-weight=\"bold\">3</text><path d=\"M128 80V109H250\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"162\" y=\"100\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"222\" y=\"100\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\">9</text><text x=\"162\" y=\"134\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"222\" y=\"134\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\">3</text></svg>"
+    },
+    {
+      "id": "math-g6-core-007",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "某數的質因數分解是 2 × 3 × 3 × 5，這個數是多少？",
+      "choices": [
+        "30",
+        "13",
+        "90",
+        "45"
+      ],
+      "answer": 2,
+      "explanation": "把質因數全部乘起來：2 × 3 × 3 × 5 = 90。3 出現兩次就要乘兩次，只乘一次會得到 30；相加得到 13 也不對。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-008",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "把 30 公分和 45 公分的彩帶，都剪成一樣長、又不剩下的小段。想知道每段最長幾公分，要先求什麼？",
+      "choices": [
+        "兩數相加的和",
+        "兩數相減的差",
+        "兩數的最小公倍數",
+        "兩數的最大公因數"
+      ],
+      "answer": 3,
+      "explanation": "每段的長度要能整除 30，也能整除 45，又要最長，所以求最大公因數。剪短用公因數，接長才會用到公倍數。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-009",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "把小於 10 的質數全部加起來，和是多少？",
+      "choices": [
+        "26",
+        "17",
+        "15",
+        "18"
+      ],
+      "answer": 1,
+      "explanation": "小於 10 的質數是 2、3、5、7，2 + 3 + 5 + 7 = 17。把 1 算進去會變成 18，把 9 算進去會變成 26。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-010",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "個位是 5 的兩位數，例如 15、25、35，為什麼都不是質數？",
+      "choices": [
+        "因為都能被 5 整除",
+        "因為都能被 2 整除",
+        "因為都能被 3 整除",
+        "因為十位都不是 0"
+      ],
+      "answer": 0,
+      "explanation": "個位是 5 的數都是 5 的倍數，除了 1 和自己，還有因數 5，所以不是質數。25、35 都不能被 3 整除，可見不是因為 3。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-011",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "甲 = 2 × 2 × 3，乙 = 2 × 3 × 5。甲和乙的最小公倍數是多少？",
+      "choices": [
+        "360",
+        "6",
+        "30",
+        "60"
+      ],
+      "answer": 3,
+      "explanation": "共有的 2、3 各取一次，再乘上甲多的 2 和乙多的 5：2 × 3 × 2 × 5 = 60。直接把甲、乙相乘得到 360，共有的 2 和 3 就多乘了一次。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-012",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "把 72 分解成質因數的連乘積，一共會寫出幾個質因數（一樣的也要重複算）？",
+      "choices": [
+        "6 個",
+        "2 個",
+        "5 個",
+        "4 個"
+      ],
+      "answer": 2,
+      "explanation": "72 = 2 × 2 × 2 × 3 × 3，共 5 個。如果停在 8 × 9 就只看到兩個數，但 8 和 9 都還可以再分解。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-013",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "表中兩條接駁車路線都從 9:00 開始發車。從 9:00 到 10:00（包含這兩個時間），兩線同時發車幾次？",
+      "choices": [
+        "1 次",
+        "3 次",
+        "6 次",
+        "2 次"
+      ],
+      "answer": 1,
+      "explanation": "10 和 15 的最小公倍數是 30，每 30 分鐘同時發車：9:00、9:30、10:00，共 3 次。別忘了 9:00 出發的那一次。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"37.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">路線</text><text x=\"118.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第一班</text><text x=\"250.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">每隔多久一班</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"37.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">紅線</text><text x=\"118.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9:00</text><text x=\"250.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10 分鐘</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"37.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">藍線</text><text x=\"118.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9:00</text><text x=\"250.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">15 分鐘</text><line x1=\"71.7\" y1=\"4\" x2=\"71.7\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"165.2\" y1=\"4\" x2=\"165.2\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g6-core-014",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "一張長 72 公分、寬 48 公分的紙，要剪成一樣大的正方形，不能剩下，而且正方形要最大。可以剪成幾張？",
+      "choices": [
+        "144 張",
+        "24 張",
+        "5 張",
+        "6 張"
+      ],
+      "answer": 3,
+      "explanation": "72 和 48 的最大公因數是 24，正方形邊長 24 公分。長可以排 72 ÷ 24 = 3 張，寬可以排 48 ÷ 24 = 2 張，共 3 × 2 = 6 張。24 是邊長，不是張數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-015",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "雅婷說：「91 不能被 2、3、5 整除，所以 91 是質數。」再用哪一個數去除，就能發現她說錯了？",
+      "choices": [
+        "7",
+        "17",
+        "11",
+        "9"
+      ],
+      "answer": 0,
+      "explanation": "91 ÷ 7 = 13，剛好整除，所以 91 = 7 × 13，不是質數。檢查質數時，除了 2、3、5，還要試 7。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-016",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "50 到 100 之間，6 和 8 的公倍數有哪些？",
+      "choices": [
+        "64、80、96",
+        "60、72、84",
+        "72、96",
+        "56、72、96"
+      ],
+      "answer": 2,
+      "explanation": "6 和 8 的最小公倍數是 24，24 的倍數在 50 到 100 之間有 72 和 96。56、64、80 只是 8 的倍數，60、84 只是 6 的倍數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-017",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "兩個數的最大公因數是 12，其中一個數是 36。另一個數可能是多少？",
+      "choices": [
+        "30",
+        "72",
+        "18",
+        "48"
+      ],
+      "answer": 3,
+      "explanation": "36 和 48 的最大公因數是 12。36 和 18 的是 18，36 和 30 的是 6，36 和 72 的是 36，都不是 12。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-018",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "蘋果 36 顆、橘子 54 顆，全部裝成內容一樣的禮盒，盒數要最多。每盒裡一共有幾顆水果？",
+      "choices": [
+        "18 顆",
+        "90 顆",
+        "5 顆",
+        "6 顆"
+      ],
+      "answer": 2,
+      "explanation": "36 和 54 的最大公因數是 18，最多裝 18 盒。每盒有蘋果 36 ÷ 18 = 2 顆、橘子 54 ÷ 18 = 3 顆，共 2 + 3 = 5 顆。18 是盒數，不是一盒的顆數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-019",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "承恩說：「兩個質數相加，和一定是偶數。」哪一個例子可以證明他說錯了？",
+      "choices": [
+        "3 + 5 = 8",
+        "2 + 3 = 5",
+        "5 + 7 = 12",
+        "1 + 4 = 5"
+      ],
+      "answer": 1,
+      "explanation": "2 和 3 都是質數，和是 5，是奇數。1 和 4 都不是質數，不能當例子；3 + 5、5 + 7 的和都是偶數，正好符合他的說法。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-020",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "「5□」是一個兩位數的質數，□ 裡可以填哪些數字？",
+      "choices": [
+        "3 和 9",
+        "7 和 9",
+        "1、3、7、9",
+        "1 和 3"
+      ],
+      "answer": 0,
+      "explanation": "51 = 3 × 17，57 = 3 × 19，都不是質數；53 和 59 才是。個位是奇數不代表就是質數，還要檢查能不能被 3、7 整除。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-021",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "大齒輪有 24 齒，小齒輪有 18 齒，互相咬合。兩個紅點現在對在一起，大齒輪至少要轉幾圈，紅點才會再對在一起？",
+      "choices": [
+        "72 圈",
+        "6 圈",
+        "4 圈",
+        "3 圈"
+      ],
+      "answer": 3,
+      "explanation": "24 和 18 的最小公倍數是 72，要轉過 72 齒。大齒輪轉 72 ÷ 24 = 3 圈，小齒輪轉 72 ÷ 18 = 4 圈。題目問的是大齒輪。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-022",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "180 = 2 × 2 × 3 × 3 × 5。不用做除法，下面哪一個積是 180 的因數？",
+      "choices": [
+        "3 × 3 × 3",
+        "2 × 5 × 5",
+        "2 × 3 × 5",
+        "2 × 2 × 2"
+      ],
+      "answer": 2,
+      "explanation": "180 的質因數裡有 2、3、5，所以 2 × 3 × 5 是它的因數。180 只有兩個 2、兩個 3、一個 5，不夠湊出另外三個。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-hard-001",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "一盒彈珠有 30 多顆。每 4 顆一數，剩 1 顆；每 6 顆一數，也剩 1 顆。這盒彈珠有幾顆？",
+      "choices": [
+        "36 顆",
+        "37 顆",
+        "31 顆",
+        "33 顆"
+      ],
+      "answer": 1,
+      "explanation": "先拿走 1 顆，就能被 4 和 6 整除，也就是 12 的倍數。30 多的是 36，再加回 1 顆，是 37 顆。33 每 6 顆一數會剩 3 顆。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-hard-002",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "一排積木，每 5 個排一列，最後一列少 1 個；每 6 個排一列，最後一列也少 1 個。積木最少有幾個？",
+      "choices": [
+        "29 個",
+        "11 個",
+        "59 個",
+        "31 個"
+      ],
+      "answer": 0,
+      "explanation": "再補 1 個，就能被 5 和 6 整除。5 和 6 的最小公倍數是 30，30 − 1 = 29。「少 1 個」要減 1，「多 1 個」才是加 1。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-hard-003",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "小傑求 36 和 60 的最大公因數：先同除以 2，得 18 和 30；再同除以 3，得 6 和 10，就說答案是 2 × 3 = 6。他錯在哪裡？",
+      "choices": [
+        "18 和 30 不能同除以 3",
+        "應該把 2 和 3 相加",
+        "第一次一定要先除以 3",
+        "6 和 10 還能同除以 2"
+      ],
+      "answer": 3,
+      "explanation": "6 和 10 還有公因數 2，要除到兩數互質才能停，最大公因數是 2 × 3 × 2 = 12。先除以哪一個公因數，不影響結果。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-hard-004",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "兩個數的最大公因數是 6，最小公倍數是 72。其中一個數是 18，另一個數是多少？",
+      "choices": [
+        "24",
+        "12",
+        "66",
+        "36"
+      ],
+      "answer": 0,
+      "explanation": "兩數相乘等於最大公因數乘以最小公倍數：6 × 72 = 432，432 ÷ 18 = 24。檢查：18 和 24 的最大公因數是 6，最小公倍數是 72。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-hard-005",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "長 96 公尺、寬 72 公尺的長方形公園，四周要等距離種樹，四個角都要種，間隔要最大。一共要種幾棵樹？",
+      "choices": [
+        "15 棵",
+        "24 棵",
+        "14 棵",
+        "7 棵"
+      ],
+      "answer": 2,
+      "explanation": "間隔是 96 和 72 的最大公因數 24 公尺。周長是 (96 + 72) × 2 = 336 公尺，336 ÷ 24 = 14 棵。繞一圈時，樹的棵數和間隔數一樣，不用加 1。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-hard-006",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "小軒每 4 天、小芸每 6 天去一次圖書館，兩人 5 月 3 日都去了。5 月 3 日以後，他們在 5 月裡還會同一天去幾次？",
+      "choices": [
+        "3 次",
+        "2 次",
+        "1 次",
+        "4 次"
+      ],
+      "answer": 1,
+      "explanation": "4 和 6 的最小公倍數是 12，下一次是 5 月 15 日，再下一次是 5 月 27 日，之後就到 6 月了，所以還有 2 次。5 月 3 日那次不能算。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-hard-007",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "兩個質數的和是 21。這兩個質數相乘，積是多少？",
+      "choices": [
+        "68",
+        "38",
+        "110",
+        "104"
+      ],
+      "answer": 1,
+      "explanation": "21 是奇數，一定是一個奇數加一個偶數，而偶數的質數只有 2，所以兩數是 2 和 19，積是 2 × 19 = 38。10 + 11、8 + 13、4 + 17 都有一個不是質數。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-hard-008",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "用長 15 公分、寬 9 公分的卡片，全部朝同一個方向，拼成一個正方形，沒有空隙。最少要用幾張卡片？",
+      "choices": [
+        "135 張",
+        "8 張",
+        "15 張",
+        "45 張"
+      ],
+      "answer": 2,
+      "explanation": "正方形的邊長要是 15 和 9 的公倍數，最小是 45 公分。一排 45 ÷ 15 = 3 張，要 45 ÷ 9 = 5 排，共 3 × 5 = 15 張。45 是邊長，不是張數。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-hard-009",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "圖中把 31 到 50 裡 2 的倍數和 3 的倍數都劃掉了。沒有劃掉的數裡，還有哪幾個不是質數？",
+      "choices": [
+        "35 和 49",
+        "31 和 49",
+        "37 和 47",
+        "35 和 41"
+      ],
+      "answer": 0,
+      "explanation": "沒劃掉的是 31、35、37、41、43、47、49。35 = 5 × 7，49 = 7 × 7，都還有別的因數；其他五個才是質數。只劃掉 2 和 3 的倍數還不夠，5 和 7 的倍數也要檢查。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"92\" viewBox=\"0 0 340 92\" font-family=\"sans-serif\"><rect width=\"340\" height=\"92\" fill=\"#f7efdb\"/><rect x=\"5\" y=\"6\" width=\"33\" height=\"40\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"21.5\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">31</text><rect x=\"38\" y=\"6\" width=\"33\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"54.5\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">32</text><line x1=\"42\" y1=\"42\" x2=\"67\" y2=\"10\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"71\" y=\"6\" width=\"33\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"87.5\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">33</text><line x1=\"75\" y1=\"42\" x2=\"100\" y2=\"10\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"104\" y=\"6\" width=\"33\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"120.5\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">34</text><line x1=\"108\" y1=\"42\" x2=\"133\" y2=\"10\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"137\" y=\"6\" width=\"33\" height=\"40\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"153.5\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">35</text><rect x=\"170\" y=\"6\" width=\"33\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"186.5\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">36</text><line x1=\"174\" y1=\"42\" x2=\"199\" y2=\"10\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"203\" y=\"6\" width=\"33\" height=\"40\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"219.5\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">37</text><rect x=\"236\" y=\"6\" width=\"33\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"252.5\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">38</text><line x1=\"240\" y1=\"42\" x2=\"265\" y2=\"10\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"269\" y=\"6\" width=\"33\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"285.5\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">39</text><line x1=\"273\" y1=\"42\" x2=\"298\" y2=\"10\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"302\" y=\"6\" width=\"33\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"318.5\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">40</text><line x1=\"306\" y1=\"42\" x2=\"331\" y2=\"10\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"5\" y=\"46\" width=\"33\" height=\"40\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"21.5\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">41</text><rect x=\"38\" y=\"46\" width=\"33\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"54.5\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">42</text><line x1=\"42\" y1=\"82\" x2=\"67\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"71\" y=\"46\" width=\"33\" height=\"40\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"87.5\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">43</text><rect x=\"104\" y=\"46\" width=\"33\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"120.5\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">44</text><line x1=\"108\" y1=\"82\" x2=\"133\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"137\" y=\"46\" width=\"33\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"153.5\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">45</text><line x1=\"141\" y1=\"82\" x2=\"166\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"170\" y=\"46\" width=\"33\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"186.5\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">46</text><line x1=\"174\" y1=\"82\" x2=\"199\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"203\" y=\"46\" width=\"33\" height=\"40\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"219.5\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">47</text><rect x=\"236\" y=\"46\" width=\"33\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"252.5\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">48</text><line x1=\"240\" y1=\"82\" x2=\"265\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"269\" y=\"46\" width=\"33\" height=\"40\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"285.5\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">49</text><rect x=\"302\" y=\"46\" width=\"33\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"318.5\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">50</text><line x1=\"306\" y1=\"82\" x2=\"331\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g6-hard-010",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "正方形磁磚每盒 12 片。買來的磁磚要全部用完，拼成一個實心的大正方形，最少要買幾盒？",
+      "choices": [
+        "4 盒",
+        "12 盒",
+        "2 盒",
+        "3 盒"
+      ],
+      "answer": 3,
+      "explanation": "大正方形的片數是「每邊片數 × 每邊片數」。12 = 2 × 2 × 3，還缺一個 3，買 3 盒是 36 片，36 = 6 × 6。2 盒 24 片和 4 盒 48 片都排不成正方形。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-hard-011",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "甲、乙是兩個不同的質數。下面哪一個說法一定正確？",
+      "choices": [
+        "甲和乙的最小公倍數是較大的數",
+        "甲乘以乙的積是質數",
+        "甲和乙的最大公因數是 1",
+        "甲加乙的和一定是質數"
+      ],
+      "answer": 2,
+      "explanation": "質數只有 1 和自己兩個因數，兩個不同的質數公因數只有 1。用 3 和 5 檢查：和是 8，積是 15，最小公倍數也是 15，另外三個說法都不對。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-1",
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-hard-012",
+      "unitId": "math-6-factor",
+      "type": "choice",
+      "prompt": "一條 120 公分的繩子，從左端開始，每 8 公分畫一個紅點，每 12 公分畫一個藍點，兩個端點都不畫。紅點和藍點重疊的地方有幾處？",
+      "choices": [
+        "5 處",
+        "3 處",
+        "24 處",
+        "4 處"
+      ],
+      "answer": 3,
+      "explanation": "8 和 12 的最小公倍數是 24，重疊在 24、48、72、96 公分，共 4 處。120 ÷ 24 = 5，但第 5 個在端點，題目說不畫。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-023",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "如圖，2 公升的果汁，每 1/3 公升倒成一杯，可以倒成幾杯？",
+      "choices": [
+        "6 杯",
+        "2/3 杯",
+        "3 杯",
+        "5 杯"
+      ],
+      "answer": 0,
+      "explanation": "1 公升可以倒 3 杯，2 公升可以倒 6 杯，也就是 2 ÷ 1/3 = 6。如果算成 2 × 1/3 = 2/3，連一杯都不到，和圖不合。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"112\" viewBox=\"0 0 340 112\" font-family=\"sans-serif\"><rect width=\"340\" height=\"112\" fill=\"#f7efdb\"/><rect x=\"16\" y=\"38\" width=\"49\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"65\" y=\"38\" width=\"49\" height=\"40\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"114\" y=\"38\" width=\"49\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"16\" y=\"38\" width=\"147\" height=\"40\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3.5\"/><text x=\"89\" y=\"28\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1 公升</text><text x=\"40\" y=\"98\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">1/3</text><rect x=\"176\" y=\"38\" width=\"49\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"225\" y=\"38\" width=\"49\" height=\"40\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"274\" y=\"38\" width=\"49\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"176\" y=\"38\" width=\"147\" height=\"40\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3.5\"/><text x=\"249\" y=\"28\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1 公升</text><text x=\"200\" y=\"98\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">1/3</text></svg>"
+    },
+    {
+      "id": "math-g6-core-024",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "6/7 ÷ 2/7 = ？",
+      "choices": [
+        "12/49",
+        "3",
+        "3/7",
+        "1/3"
+      ],
+      "answer": 1,
+      "explanation": "6 個 1/7 裡，每 2 個 1/7 一份，可以分成 6 ÷ 2 = 3 份。分母相同時，直接用分子相除就好，答案不用再寫分母 7。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-core-025",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "6 ÷ 2/3 和下面哪一個算式的答案一樣？",
+      "choices": [
+        "6 × 3/2",
+        "1/6 × 3/2",
+        "1/6 × 2/3",
+        "6 × 2/3"
+      ],
+      "answer": 0,
+      "explanation": "除以一個分數，等於乘以它的倒數，2/3 的倒數是 3/2，所以是 6 × 3/2 = 9。只有除數要顛倒，前面的 6 不變。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-core-026",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "不用算出正確答案，19.8 ÷ 0.49 最接近下面哪一個數？",
+      "choices": [
+        "4",
+        "400",
+        "40",
+        "10"
+      ],
+      "answer": 2,
+      "explanation": "19.8 接近 20，0.49 接近 0.5，20 ÷ 0.5 = 40。除以 0.5 是看 20 裡有幾個 0.5，商會比 20 大；算成 20 × 0.5 才會得到 10。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-core-027",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "0.6 ÷ 0.15 和下面哪一個算式的商一樣？",
+      "choices": [
+        "60 ÷ 1.5",
+        "0.6 ÷ 15",
+        "6 ÷ 15",
+        "60 ÷ 15"
+      ],
+      "answer": 3,
+      "explanation": "被除數和除數同時乘以 100，商不變：0.6 變成 60，0.15 變成 15。兩個數要乘一樣的倍數，只移動一邊的小數點，商就變了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-core-028",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "一瓶 1.5 公升的牛奶，每杯倒 0.25 公升，可以倒滿幾杯？",
+      "choices": [
+        "0.6 杯",
+        "6 杯",
+        "60 杯",
+        "4 杯"
+      ],
+      "answer": 1,
+      "explanation": "1.5 ÷ 0.25 = 150 ÷ 25 = 6。兩個數都要乘以 100，不能把 1.5 只看成 15。檢查：0.25 × 6 = 1.5。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-core-029",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "2又1/2 的倒數是多少？",
+      "choices": [
+        "2又2/1",
+        "1/5",
+        "5/2",
+        "2/5"
+      ],
+      "answer": 3,
+      "explanation": "先把 2又1/2 化成假分數 5/2，再把分子、分母對調，倒數是 2/5。兩數相乘等於 1，才是互為倒數：5/2 × 2/5 = 1。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-core-030",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "3/4 公斤的茶葉賣 600 元。照這個價錢，1 公斤賣多少元？",
+      "choices": [
+        "800 元",
+        "750 元",
+        "200 元",
+        "450 元"
+      ],
+      "answer": 0,
+      "explanation": "600 ÷ 3/4 = 600 × 4/3 = 800（元）。1 公斤比 3/4 公斤多，價錢一定比 600 元多；算成 600 × 3/4 = 450 就不合理。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-core-031",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "9.3 公尺的繩子，每 1.8 公尺剪一段，剪到不夠為止。可以剪幾段，還剩幾公尺？",
+      "choices": [
+        "5 段，剩 3 公尺",
+        "5 段，剩 0.03 公尺",
+        "5 段，剩 0.3 公尺",
+        "6 段，剩 0.3 公尺"
+      ],
+      "answer": 2,
+      "explanation": "1.8 × 5 = 9，9.3 − 9 = 0.3，剩 0.3 公尺。用 93 ÷ 18 算時，餘數 3 是放大 10 倍的結果，要對齊原來的小數點。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-core-032",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "5 ÷ 0.7 的商，用四捨五入法取到小數第一位，是多少？",
+      "choices": [
+        "7.0",
+        "7.1",
+        "7.2",
+        "0.7"
+      ],
+      "answer": 1,
+      "explanation": "用 50 ÷ 7 去算，商是 7.14……，小數第二位是 4，捨去，得 7.1。要算到小數第二位才知道該捨還是該進。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-core-033",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "3/4 × 0.8 + 1/4 × 0.8 = ？",
+      "choices": [
+        "0.64",
+        "0.8",
+        "0.4",
+        "1.6"
+      ],
+      "answer": 1,
+      "explanation": "兩邊都乘以 0.8，可以先加起來：(3/4 + 1/4) × 0.8 = 1 × 0.8 = 0.8。先看出共同的數，比一步一步算快，也不容易錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-5",
+        "R-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-034",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "8 − 1/2 ÷ 1/4 = ？",
+      "choices": [
+        "6",
+        "7又7/8",
+        "4",
+        "30"
+      ],
+      "answer": 0,
+      "explanation": "先算除法：1/2 ÷ 1/4 = 2，再算 8 − 2 = 6。由左往右先減，會得到 7又1/2 ÷ 1/4 = 30；把除法算成乘法，會得到 7又7/8。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-5"
+      ]
+    },
+    {
+      "id": "math-g6-core-035",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "圖中長方形布告欄的面積是 3/5 平方公尺，寬是 1/2 公尺。長是多少公尺？",
+      "choices": [
+        "1/10 公尺",
+        "3/10 公尺",
+        "5/6 公尺",
+        "1又1/5 公尺"
+      ],
+      "answer": 3,
+      "explanation": "長 = 面積 ÷ 寬 = 3/5 ÷ 1/2 = 3/5 × 2 = 6/5，也就是 1又1/5 公尺。3/5 × 1/2 = 3/10 是把面積又乘了一次寬。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"140\" viewBox=\"0 0 340 140\" font-family=\"sans-serif\"><rect width=\"340\" height=\"140\" fill=\"#f7efdb\"/><rect x=\"70\" y=\"22\" width=\"220\" height=\"86\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"180\" y=\"71\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">3/5 平方公尺</text><text x=\"34\" y=\"60\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1/2</text><text x=\"34\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">公尺</text><text x=\"180\" y=\"130\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">？公尺</text></svg>"
+    },
+    {
+      "id": "math-g6-core-036",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "小禎說：「除法算出來的商，一定比被除數小。」哪一個算式可以證明她說錯了？",
+      "choices": [
+        "0.6 ÷ 3",
+        "6 ÷ 1.5",
+        "6 ÷ 0.5",
+        "6 ÷ 2"
+      ],
+      "answer": 2,
+      "explanation": "6 ÷ 0.5 = 12，商比 6 大。除數比 1 小時，商會比被除數大；另外三個的除數都比 1 大，商就變小了，正好符合她的說法。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-core-037",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "一條登山步道，走了全長的 2/7，剛好是 6 公里。還要走幾公里才到終點？",
+      "choices": [
+        "8 公里",
+        "21 公里",
+        "15 公里",
+        "14 公里"
+      ],
+      "answer": 2,
+      "explanation": "全長是 6 ÷ 2/7 = 21 公里，還剩 21 − 6 = 15 公里。21 是全長，題目問的是還沒走的路。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-3",
+        "N-6-5"
+      ]
+    },
+    {
+      "id": "math-g6-core-038",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "芭樂 1.2 公斤賣 84 元。照這個價錢，買 0.5 公斤要多少元？",
+      "choices": [
+        "140 元",
+        "70 元",
+        "42 元",
+        "35 元"
+      ],
+      "answer": 3,
+      "explanation": "先求 1 公斤：84 ÷ 1.2 = 70（元），再算 70 × 0.5 = 35（元）。42 元是 84 元的一半，那是 0.6 公斤的價錢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-hard-013",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "7 公尺的布，每 3/4 公尺做一個袋子。最多可以做幾個，還剩幾公尺的布？",
+      "choices": [
+        "9 個，剩 3/4 公尺",
+        "9 個，剩 1/4 公尺",
+        "9 個，剩 1/3 公尺",
+        "10 個，剩 1/4 公尺"
+      ],
+      "answer": 1,
+      "explanation": "7 ÷ 3/4 = 9又1/3，可以做 9 個。1/3 是「1/3 個袋子」，換成布是 3/4 × 1/3 = 1/4 公尺。也可以用 7 − 3/4 × 9 = 1/4 檢查。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-hard-014",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "小宇算 3/4 ÷ 2/5，寫成 4/3 × 2/5 = 8/15。哪裡錯了？正確答案是多少？",
+      "choices": [
+        "要顛倒的是 2/5，答案是 1又7/8",
+        "要先通分再顛倒，答案是 1又1/15",
+        "兩個分數都不用顛倒，答案是 3/10",
+        "兩個分數都要顛倒，答案是 3又1/3"
+      ],
+      "answer": 0,
+      "explanation": "除以 2/5 等於乘以 5/2，被除數 3/4 不變：3/4 × 5/2 = 15/8 = 1又7/8。只顛倒除數，也就是除號後面的那一個。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-hard-015",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "瑪亞做除法時，把除數 0.4 看成 4，算出來的商是 1.5。正確的商是多少？",
+      "choices": [
+        "15",
+        "6",
+        "2.4",
+        "0.15"
+      ],
+      "answer": 0,
+      "explanation": "先還原被除數：1.5 × 4 = 6，再除以正確的除數：6 ÷ 0.4 = 15。除數看成 10 倍大，商就變成十分之一，所以正確的商是 1.5 的 10 倍。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-hard-016",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "打掃禮堂，甲組單獨做要 6 小時，乙組單獨做要 3 小時。兩組一起做，要幾小時？",
+      "choices": [
+        "4.5 小時",
+        "2 小時",
+        "3 小時",
+        "9 小時"
+      ],
+      "answer": 1,
+      "explanation": "甲組 1 小時做 1/6，乙組 1 小時做 1/3，合起來 1/6 + 1/3 = 1/2，1 ÷ 1/2 = 2 小時。一起做一定比最快的 3 小時還快，平均成 4.5 小時不合理。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-3",
+        "N-6-5"
+      ]
+    },
+    {
+      "id": "math-g6-hard-017",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "看表，四家水果攤賣同一種橘子。哪一攤每公斤最便宜？",
+      "choices": [
+        "丁攤",
+        "甲攤",
+        "乙攤",
+        "丙攤"
+      ],
+      "answer": 2,
+      "explanation": "每公斤的價錢 = 總價 ÷ 公斤數：甲 72 ÷ 0.8 = 90，乙 126 ÷ 1.5 = 84，丙 210 ÷ 2.4 = 87.5，丁 44 ÷ 0.5 = 88。丁攤總價最少，只是因為買得少。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"41.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">攤位</text><text x=\"150.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">重量</text><text x=\"278.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">總價</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"41.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"150.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0.8 公斤</text><text x=\"278.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">72 元</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"41.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"150.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1.5 公斤</text><text x=\"278.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">126 元</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"41.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"150.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2.4 公斤</text><text x=\"278.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">210 元</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"41.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"150.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0.5 公斤</text><text x=\"278.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">44 元</text><line x1=\"78.6\" y1=\"4\" x2=\"78.6\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"221.5\" y1=\"4\" x2=\"221.5\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g6-hard-018",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "甲數大於 0。下面哪一個算式的結果最大？",
+      "choices": [
+        "甲數 × 1/3",
+        "甲數 × 2又1/2",
+        "甲數 ÷ 1又1/2",
+        "甲數 ÷ 1/3"
+      ],
+      "answer": 3,
+      "explanation": "除以 1/3 等於乘以 3，結果是甲數的 3 倍，比 2又1/2 倍大。乘以 1/3、除以 1又1/2 都會變小。可以把甲數當成 6 來檢查。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-hard-019",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "一桶水，先用掉全部的 1/4，再用掉剩下的 1/3，最後還有 6 公升。這桶水原來有幾公升？",
+      "choices": [
+        "14.4 公升",
+        "24 公升",
+        "12 公升",
+        "18 公升"
+      ],
+      "answer": 2,
+      "explanation": "先剩下 3/4，再用掉其中的 1/3，還剩 3/4 × 2/3 = 1/2，6 ÷ 1/2 = 12 公升。第二次是「剩下的 1/3」，不能直接算 1 − 1/4 − 1/3。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-5"
+      ]
+    },
+    {
+      "id": "math-g6-hard-020",
+      "unitId": "math-6-divide",
+      "type": "choice",
+      "prompt": "12.5 × 3.2 × 0.25 = ？（先想想 3.2 可以怎麼拆，會比較好算）",
+      "choices": [
+        "10",
+        "100",
+        "12.5",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "3.2 = 8 × 0.4，所以 12.5 × 8 = 100，0.4 × 0.25 = 0.1，100 × 0.1 = 10。也可以估算：12.5 的四分之一約 3，3 乘以 3.2 約是 10。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-5",
+        "R-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-039",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "看圖，圓形和正方形的數量比，化成最簡單的整數比是多少？",
+      "choices": [
+        "2：3",
+        "3：2",
+        "3：5",
+        "9：6"
+      ],
+      "answer": 1,
+      "explanation": "圓形 9 個、正方形 6 個，9：6 同除以 3，得 3：2。題目先說圓形，圓形就寫在前面；3：5 是圓形和全部的比。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"116\" viewBox=\"0 0 340 116\" font-family=\"sans-serif\"><rect width=\"340\" height=\"116\" fill=\"#f7efdb\"/><circle cx=\"30\" cy=\"22\" r=\"13\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"88\" y=\"10\" width=\"24\" height=\"24\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"22\" r=\"13\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"240\" cy=\"22\" r=\"13\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"298\" y=\"10\" width=\"24\" height=\"24\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"18\" y=\"46\" width=\"24\" height=\"24\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"100\" cy=\"58\" r=\"13\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"58\" r=\"13\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"228\" y=\"46\" width=\"24\" height=\"24\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"310\" cy=\"58\" r=\"13\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"30\" cy=\"94\" r=\"13\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"88\" y=\"82\" width=\"24\" height=\"24\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"94\" r=\"13\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"228\" y=\"82\" width=\"24\" height=\"24\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"310\" cy=\"94\" r=\"13\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/></svg>"
+    },
+    {
+      "id": "math-g6-core-040",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "下面哪一個比和 4：6 相等？",
+      "choices": [
+        "6：8",
+        "8：10",
+        "6：4",
+        "10：15"
+      ],
+      "answer": 3,
+      "explanation": "4：6 = 2：3，10：15 同除以 5 也是 2：3。前後項要「乘以或除以」同一個數才會相等，兩邊各加 2 變成 6：8，比就變了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-6"
+      ]
+    },
+    {
+      "id": "math-g6-core-041",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "聲音在空氣中每秒大約傳 340 公尺。看到閃電 3 秒後才聽到雷聲，打雷的地方大約離你多遠？",
+      "choices": [
+        "1020 公尺",
+        "10200 公尺",
+        "343 公尺",
+        "113 公尺"
+      ],
+      "answer": 0,
+      "explanation": "路程 = 速率 × 時間，340 × 3 = 1020（公尺），大約 1 公里。光幾乎立刻就到，所以這 3 秒就是聲音傳過來的時間。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-7"
+      ]
+    },
+    {
+      "id": "math-g6-core-042",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "商店「買一送一」，兩件的定價一樣。平均起來，等於每件打幾折？",
+      "choices": [
+        "2 折",
+        "5 折",
+        "9 折",
+        "1 折"
+      ],
+      "answer": 1,
+      "explanation": "拿到 2 件，只付 1 件的錢，每件付定價的一半，也就是 50%，叫做 5 折。5 折是付一半，不是便宜 5%。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-8"
+      ]
+    },
+    {
+      "id": "math-g6-core-043",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "地圖上寫著比例尺 1：25000，這是什麼意思？",
+      "choices": [
+        "圖上 1 公分，實際 2500 公尺",
+        "圖上 1 公分，實際 25 公尺",
+        "圖上 1 公分，實際 250 公尺",
+        "圖上 1 公尺，實際 250 公尺"
+      ],
+      "answer": 2,
+      "explanation": "圖上 1 公分代表實際 25000 公分，也就是 250 公尺。1 公尺是 100 公分，換算時要去掉兩個 0，不是三個或一個。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-044",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "把一個三角形的每一邊都放大成 3 倍。原來有一個角是 40 度，放大後這個角是幾度？",
+      "choices": [
+        "80 度",
+        "120 度",
+        "43 度",
+        "40 度"
+      ],
+      "answer": 3,
+      "explanation": "放大只改變邊長，形狀不變，所以角度還是 40 度。如果三個角都變成 3 倍，加起來就會超過 180 度，不可能是三角形。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-045",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "下面四個，哪一個跑得最快？",
+      "choices": [
+        "每分鐘 900 公尺的機車",
+        "每秒 14 公尺的羚羊",
+        "每秒 8 公尺的短跑選手",
+        "每小時 45 公里的貨車"
+      ],
+      "answer": 0,
+      "explanation": "都換成每秒：機車 900 ÷ 60 = 15 公尺，貨車 45000 ÷ 3600 = 12.5 公尺，都和 14、8 公尺比，機車最快。單位不同時，不能直接比數字大小。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-7"
+      ]
+    },
+    {
+      "id": "math-g6-core-046",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "圖是小岑騎車離家的距離。她出發後前 20 分鐘的平均時速是多少公里？",
+      "choices": [
+        "6 公里",
+        "80 公里",
+        "4 公里",
+        "12 公里"
+      ],
+      "answer": 3,
+      "explanation": "20 分鐘騎了 4 公里，1 小時有 3 個 20 分鐘，4 × 3 = 12，時速 12 公里。4 公里是 20 分鐘走的路程，不是時速。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">公里</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">2</text><line x1=\"44\" y1=\"96\" x2=\"330\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"101\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"44\" y1=\"72\" x2=\"330\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"77\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">6</text><line x1=\"44\" y1=\"48\" x2=\"330\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"53\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,144 124,120 188,96 252,96 316,48\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"144\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"124\" cy=\"120\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"188\" cy=\"96\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"252\" cy=\"96\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"48\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"124\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">10</text><text x=\"188\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">20</text><text x=\"252\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">30</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">40</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">分鐘</text></svg>"
+    },
+    {
+      "id": "math-g6-core-047",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "果汁 1 瓶 45 元，店家「買二送一」。買 2 瓶拿到 3 瓶，平均 1 瓶多少元？",
+      "choices": [
+        "40 元",
+        "30 元",
+        "15 元",
+        "22.5 元"
+      ],
+      "answer": 1,
+      "explanation": "付 45 × 2 = 90 元，拿到 3 瓶，90 ÷ 3 = 30（元）。平均時要除以拿到的 3 瓶，不是除以付錢的 2 瓶。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-8"
+      ]
+    },
+    {
+      "id": "math-g6-core-048",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "表是四杯糖水用的糖和水。哪一杯最甜？",
+      "choices": [
+        "甲杯",
+        "丙杯",
+        "乙杯",
+        "丁杯"
+      ],
+      "answer": 2,
+      "explanation": "比「糖 ÷ 水」：甲 20 ÷ 100 = 0.2，乙 30 ÷ 120 = 0.25，丙 25 ÷ 125 = 0.2，丁 40 ÷ 200 = 0.2，乙最大。丁杯的糖最多，可是水也最多，只看糖不準。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"40.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">杯子</text><text x=\"137\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">糖</text><text x=\"266.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">水</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"137\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20 公克</text><text x=\"266.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100 公克</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"137\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30 公克</text><text x=\"266.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">120 公克</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"137\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">25 公克</text><text x=\"266.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">125 公克</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"137\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">40 公克</text><text x=\"266.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">200 公克</text><line x1=\"76.2\" y1=\"4\" x2=\"76.2\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"197.8\" y1=\"4\" x2=\"197.8\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g6-core-049",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "看圖，沿著紅線從學校走到書店，實際要走幾公尺？",
+      "choices": [
+        "800 公尺",
+        "1600 公尺",
+        "1000 公尺",
+        "1400 公尺"
+      ],
+      "answer": 1,
+      "explanation": "紅線經過 2 + 5 + 1 = 8 格，比例尺寫著 1 格代表 200 公尺，200 × 8 = 1600（公尺）。直的和橫的格子都要數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><line x1=\"20\" y1=\"30\" x2=\"20\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"30\" x2=\"50\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"80\" y1=\"30\" x2=\"80\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"110\" y1=\"30\" x2=\"110\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"140\" y1=\"30\" x2=\"140\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"170\" y1=\"30\" x2=\"170\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"230\" y1=\"30\" x2=\"230\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"260\" y1=\"30\" x2=\"260\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"290\" y1=\"30\" x2=\"290\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"320\" y1=\"30\" x2=\"320\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"20\" y1=\"30\" x2=\"320\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"20\" y1=\"60\" x2=\"320\" y2=\"60\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"20\" y1=\"90\" x2=\"320\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"20\" y1=\"120\" x2=\"320\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"20\" y1=\"150\" x2=\"320\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><polyline points=\"80,120 80,60 230,60 230,90\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"5\"/><circle cx=\"80\" cy=\"120\" r=\"6\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"230\" cy=\"90\" r=\"6\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><rect x=\"23\" y=\"111\" width=\"38\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"42\" y=\"126\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">學校</text><rect x=\"249\" y=\"81\" width=\"38\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"268\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">書店</text><line x1=\"40\" y1=\"172\" x2=\"70\" y2=\"172\" stroke=\"#33251a\" stroke-width=\"4\"/><line x1=\"40\" y1=\"165\" x2=\"40\" y2=\"179\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"70\" y1=\"165\" x2=\"70\" y2=\"179\" stroke=\"#33251a\" stroke-width=\"2.5\"/><text x=\"82\" y=\"178\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">＝ 200 公尺</text></svg>"
+    },
+    {
+      "id": "math-g6-core-050",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "一張長 6 公分、寬 4 公分的照片，照原來的形狀放大，長變成 15 公分。寬是幾公分？",
+      "choices": [
+        "10 公分",
+        "8 公分",
+        "12 公分",
+        "13 公分"
+      ],
+      "answer": 0,
+      "explanation": "長從 6 變成 15，是 15 ÷ 6 = 2.5 倍，寬也要 2.5 倍，4 × 2.5 = 10（公分）。長多了 9 公分，寬不能也加 9，那樣照片會變形。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-051",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "六年級男生有 120 人，女生人數是男生的 5/6。六年級一共有幾人？",
+      "choices": [
+        "100 人",
+        "144 人",
+        "220 人",
+        "264 人"
+      ],
+      "answer": 2,
+      "explanation": "男生是基準量，女生是 120 × 5/6 = 100（人），全部是 120 + 100 = 220（人）。100 只是女生，題目問的是全年級。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-8"
+      ]
+    },
+    {
+      "id": "math-g6-hard-021",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "火車長 150 公尺，每秒前進 25 公尺，通過一座 600 公尺長的橋。從車頭上橋到車尾離開橋，要幾秒？",
+      "choices": [
+        "24 秒",
+        "6 秒",
+        "18 秒",
+        "30 秒"
+      ],
+      "answer": 3,
+      "explanation": "車尾也要離開橋，火車一共要前進 600 + 150 = 750（公尺），750 ÷ 25 = 30（秒）。只算橋長會得到 24 秒，那時整列車還在橋上。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-7"
+      ]
+    },
+    {
+      "id": "math-g6-hard-022",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "操場一圈 400 公尺。阿光每分鐘走 70 公尺，小惠每分鐘走 90 公尺，兩人從同一點往相反方向走，幾分鐘後第一次相遇？",
+      "choices": [
+        "10 分鐘",
+        "5 分鐘",
+        "20 分鐘",
+        "2.5 分鐘"
+      ],
+      "answer": 3,
+      "explanation": "相遇時，兩人合起來剛好走了一圈，每分鐘共走 70 + 90 = 160（公尺），400 ÷ 160 = 2.5（分鐘）。同方向走才是用 90 − 70 去除，要 20 分鐘。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-7"
+      ]
+    },
+    {
+      "id": "math-g6-hard-023",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "看表，四家店賣同一款定價 800 元的書包。哪一家付的錢最少？",
+      "choices": [
+        "甲店",
+        "丁店",
+        "丙店",
+        "乙店"
+      ],
+      "answer": 2,
+      "explanation": "甲 800 × 0.8 = 640，乙 800 − 150 = 650，丙 (800 − 100) × 0.9 = 630，丁 800 × 0.85 − 40 = 640，丙店最少。折扣數字最漂亮的，不一定最便宜。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-8"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"33\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">店</text><text x=\"199\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">優惠方式</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲店</text><text x=\"199\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">打 8 折</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙店</text><text x=\"199\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">滿 500 元減 150 元</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙店</text><text x=\"199\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">先減 100 元，再打 9 折</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁店</text><text x=\"199\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">先打 85 折，再減 40 元</text><line x1=\"61.9\" y1=\"4\" x2=\"61.9\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g6-hard-024",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "比例尺 1：200 的平面圖上，教室長 5 公分、寬 4 公分。小元算：「5 × 4 × 200 = 4000，實際是 4000 平方公分。」他錯在哪裡？",
+      "choices": [
+        "要乘以 200 再除以 2",
+        "長和寬都要乘以 200",
+        "面積不用管比例尺",
+        "應該除以 200 才對"
+      ],
+      "answer": 1,
+      "explanation": "實際的長是 5 × 200 = 1000 公分，寬是 4 × 200 = 800 公分，也就是 10 公尺和 8 公尺，面積 80 平方公尺。4000 平方公分比一張小桌子還小，不合理。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-hard-025",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "姊姊和妹妹的錢數比是 5：3。姊姊給妹妹 10 元後，兩人的錢一樣多。姊姊原來有幾元？",
+      "choices": [
+        "50 元",
+        "30 元",
+        "40 元",
+        "25 元"
+      ],
+      "answer": 0,
+      "explanation": "給出 10 元後一樣多，表示原來相差 10 × 2 = 20 元，也就是 5 − 3 = 2 份，1 份是 20 ÷ 2 = 10 元，姊姊有 10 × 5 = 50 元。把相差當成 10 元，就會算成 25 元。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-6"
+      ]
+    },
+    {
+      "id": "math-g6-hard-026",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "從家裡走到學校，哥哥要 12 分鐘，妹妹要 15 分鐘。哥哥和妹妹的速率比是多少？",
+      "choices": [
+        "5：4",
+        "4：5",
+        "1：3",
+        "5：9"
+      ],
+      "answer": 0,
+      "explanation": "走一樣的路，時間越少，速率越快。把路程當成 1，速率比是 1/12：1/15，同乘以 60 得 5：4。4：5 是時間的比，用在速率上就變成哥哥比較慢。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-7",
+        "N-6-6"
+      ]
+    },
+    {
+      "id": "math-g6-hard-027",
+      "unitId": "math-6-ratio",
+      "type": "choice",
+      "prompt": "甲班 25 人，有 10 人帶傘；乙班 20 人，有 9 人帶傘。哪一班帶傘的比率比較高？為什麼？",
+      "choices": [
+        "甲班，因為 10 人比 9 人多",
+        "甲班，因為全班人數比較多",
+        "一樣高，因為只差 1 個人",
+        "乙班，因為 45% 比 40% 高"
+      ],
+      "answer": 3,
+      "explanation": "甲班是 10 ÷ 25 = 0.4，乙班是 9 ÷ 20 = 0.45，乙班比較高。兩班人數不同，要除以全班人數才能比，只看帶傘的人數不公平。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-8"
+      ]
+    },
+    {
+      "id": "math-g6-core-052",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "圓周率大約是 3.14。圓周率是什麼意思？",
+      "choices": [
+        "圓面積是直徑的幾倍",
+        "直徑是圓周長的幾倍",
+        "圓周長是直徑的幾倍",
+        "圓周長是半徑的幾倍"
+      ],
+      "answer": 2,
+      "explanation": "圓周率 = 圓周長 ÷ 直徑，不管圓多大，圓周長都大約是直徑的 3.14 倍。半徑只有直徑的一半，圓周長大約是半徑的 6.28 倍。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-core-053",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "圖中塗色的扇形，佔整個圓的幾分之幾？",
+      "choices": [
+        "1/60",
+        "1/6",
+        "1/3",
+        "1/4"
+      ],
+      "answer": 1,
+      "explanation": "一整圈是 360 度，60 ÷ 360 = 1/6。分母不能直接寫 60，要看 360 度裡有幾個 60 度。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"172\" viewBox=\"0 0 340 172\" font-family=\"sans-serif\"><rect width=\"340\" height=\"172\" fill=\"#f7efdb\"/><circle cx=\"170\" cy=\"86\" r=\"74\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M170 86L244 86A74 74 0 0 0 207 21.9Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M194 86A24 24 0 0 0 182 65\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"258\" y=\"60\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">60 度</text><line x1=\"206\" y1=\"64\" x2=\"254\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.2\"/></svg>"
+    },
+    {
+      "id": "math-g6-core-054",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "一個圓的直徑變成原來的 2 倍，圓周長會變成原來的幾倍？",
+      "choices": [
+        "4 倍",
+        "2 倍",
+        "3.14 倍",
+        "6.28 倍"
+      ],
+      "answer": 1,
+      "explanation": "圓周長 = 直徑 × 3.14，直徑變 2 倍，圓周長也跟著變 2 倍。變成 4 倍的是圓面積，因為半徑要乘兩次。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-core-055",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "把圓柱的側面沿著高剪開攤平，是一個長方形。長方形的一邊是圓柱的高，另一邊等於什麼？",
+      "choices": [
+        "底面的圓周長",
+        "底面的半徑",
+        "底面的面積",
+        "底面的直徑"
+      ],
+      "answer": 0,
+      "explanation": "側面原來剛好繞底面一圈，攤平後，這一邊就和底面的圓周一樣長。所以圓柱的側面積 = 底面圓周長 × 高。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-core-056",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "下面哪一種立體，不能用「底面積 × 高」算出體積？",
+      "choices": [
+        "圓柱",
+        "長方體",
+        "圓錐",
+        "六角柱"
+      ],
+      "answer": 2,
+      "explanation": "從下到上都一樣粗的柱體，才能用底面積 × 高。圓錐愈往上愈尖，體積比同樣底面和高的圓柱小。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-core-057",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "圓規的兩隻腳張開 3 公分，畫出一個圓。這個圓的圓周長是幾公分？（圓周率用 3.14）",
+      "choices": [
+        "9.42 公分",
+        "6 公分",
+        "28.26 公分",
+        "18.84 公分"
+      ],
+      "answer": 3,
+      "explanation": "圓規張開的距離是半徑，直徑是 3 × 2 = 6 公分，圓周長是 6 × 3.14 = 18.84 公分。9.42 是把 3 公分當成直徑。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-core-058",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "如圖，把一個圓切成很多一樣的小扇形，交錯排成近似的長方形。寬是圓的半徑，長（？的地方）等於什麼？",
+      "choices": [
+        "圓的半徑",
+        "圓周長的一半",
+        "圓的直徑",
+        "整個圓周長"
+      ],
+      "answer": 1,
+      "explanation": "圓周被分成兩半，一半排在上面，一半排在下面，所以長是圓周長的一半。長 × 寬 = 圓周長的一半 × 半徑，就是圓面積公式的由來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"150\" viewBox=\"0 0 340 150\" font-family=\"sans-serif\"><rect width=\"340\" height=\"150\" fill=\"#f7efdb\"/><polygon points=\"62,104 98,104 80,30\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"80,30 116,30 98,104\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"98,104 134,104 116,30\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"116,30 152,30 134,104\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"134,104 170,104 152,30\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"152,30 188,30 170,104\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"170,104 206,104 188,30\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"188,30 224,30 206,104\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"206,104 242,104 224,30\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"224,30 260,30 242,104\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"242,104 278,104 260,30\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><polygon points=\"260,30 296,30 278,104\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><line x1=\"62\" y1=\"122\" x2=\"278\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"62\" y1=\"116\" x2=\"62\" y2=\"128\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"278\" y1=\"116\" x2=\"278\" y2=\"128\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"142\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">長是？</text><text x=\"30\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">半徑</text></svg>"
+    },
+    {
+      "id": "math-g6-core-059",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "一個圓的面積是 60 平方公分。從它剪下圓心角 120 度的扇形，扇形的面積是幾平方公分？",
+      "choices": [
+        "40 平方公分",
+        "30 平方公分",
+        "20 平方公分",
+        "15 平方公分"
+      ],
+      "answer": 2,
+      "explanation": "120 ÷ 360 = 1/3，扇形是整個圓的 1/3，60 × 1/3 = 20（平方公分）。40 平方公分是剪掉以後剩下的部分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-core-060",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "圖中的三角柱，體積是幾立方公分？",
+      "choices": [
+        "240 立方公分",
+        "12 立方公分",
+        "80 立方公分",
+        "120 立方公分"
+      ],
+      "answer": 3,
+      "explanation": "底面是三角形，面積是 6 × 4 ÷ 2 = 12 平方公分，柱高 10 公分，體積是 12 × 10 = 120 立方公分。忘了除以 2，就會算成 240。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"182\" viewBox=\"0 0 340 182\" font-family=\"sans-serif\"><rect width=\"340\" height=\"182\" fill=\"#f7efdb\"/><polygon points=\"40,140 130,140 85,80\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"130,140 270,96 225,36 85,80\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"40\" y1=\"140\" x2=\"180\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"180\" y1=\"96\" x2=\"270\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"180\" y1=\"96\" x2=\"225\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"85\" y1=\"80\" x2=\"85\" y2=\"140\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"85\" y=\"162\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6 公分</text><text x=\"36\" y=\"98\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">高 4 公分</text><text x=\"262\" y=\"140\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">柱高 10 公分</text></svg>"
+    },
+    {
+      "id": "math-g6-core-061",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "圖中的跑道，兩邊是直線，兩端是半圓。沿著外框跑一圈是幾公尺？（圓周率用 3.14）",
+      "choices": [
+        "388.4 公尺",
+        "294.2 公尺",
+        "260 公尺",
+        "576.8 公尺"
+      ],
+      "answer": 0,
+      "explanation": "兩段直線是 100 × 2 = 200 公尺，兩個半圓合成一個圓，是 60 × 3.14 = 188.4 公尺，一共 200 + 188.4 = 388.4 公尺。只算一個半圓就會少一半的彎道。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"170\" viewBox=\"0 0 340 170\" font-family=\"sans-serif\"><rect width=\"340\" height=\"170\" fill=\"#f7efdb\"/><path d=\"M100 30H240A50 50 0 0 1 240 130H100A50 50 0 0 1 100 30Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><line x1=\"100\" y1=\"30\" x2=\"100\" y2=\"130\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"240\" y1=\"30\" x2=\"240\" y2=\"130\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"170\" y=\"156\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100 公尺</text><text x=\"170\" y=\"86\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">直徑 60 公尺</text><line x1=\"108\" y1=\"38\" x2=\"108\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1.2\"/></svg>"
+    },
+    {
+      "id": "math-g6-core-062",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "用一條 31.4 公尺的繩子剛好圍成一個圓。這個圓的面積是幾平方公尺？（圓周率用 3.14）",
+      "choices": [
+        "314 平方公尺",
+        "78.5 平方公尺",
+        "98.596 平方公尺",
+        "15.7 平方公尺"
+      ],
+      "answer": 1,
+      "explanation": "直徑是 31.4 ÷ 3.14 = 10 公尺，半徑 5 公尺，面積是 5 × 5 × 3.14 = 78.5 平方公尺。把直徑 10 當成半徑，會算成 314。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-core-063",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "圓柱杯的底面積是 50 平方公分，水深 12 公分。把水全部倒進底面積 75 平方公分的方盒，水深是幾公分？",
+      "choices": [
+        "8 公分",
+        "12 公分",
+        "6 公分",
+        "18 公分"
+      ],
+      "answer": 0,
+      "explanation": "水的體積不變：50 × 12 = 600 立方公分，600 ÷ 75 = 8 公分。方盒的底面比較大，水會變淺，所以不可能是 18 公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-core-064",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "圖中扇形的周長是幾公分？（圓周率用 3.14）",
+      "choices": [
+        "25.7 公分",
+        "15.7 公分",
+        "78.5 公分",
+        "35.7 公分"
+      ],
+      "answer": 3,
+      "explanation": "弧長是 10 × 2 × 3.14 ÷ 4 = 15.7 公分，再加兩條半徑：15.7 + 10 × 2 = 35.7 公分。扇形的「周長」要把兩條直的邊也算進去。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"172\" viewBox=\"0 0 340 172\" font-family=\"sans-serif\"><rect width=\"340\" height=\"172\" fill=\"#f7efdb\"/><path d=\"M110 146L236 146A126 126 0 0 0 110 20Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M110 130H126V146\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"170\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10 公分</text><text x=\"66\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10 公分</text></svg>"
+    },
+    {
+      "id": "math-g6-core-065",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "六角柱的底面積是 40 平方公分，底面周長是 24 公分，高是 10 公分。它的表面積是幾平方公分？",
+      "choices": [
+        "280 平方公分",
+        "240 平方公分",
+        "320 平方公分",
+        "400 平方公分"
+      ],
+      "answer": 2,
+      "explanation": "兩個底面是 40 × 2 = 80，側面攤平是長方形，面積 24 × 10 = 240，一共 80 + 240 = 320。只加一個底面會變成 280；400 是體積的數字。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-core-066",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "半徑 3 公分和半徑 4 公分的兩塊圓形黏土餅，揉成一塊一樣厚的大圓餅。大圓餅的半徑是幾公分？",
+      "choices": [
+        "5 公分",
+        "7 公分",
+        "12 公分",
+        "3.5 公分"
+      ],
+      "answer": 0,
+      "explanation": "厚度一樣，面積就要相等：3 × 3 + 4 × 4 = 25，25 = 5 × 5，所以半徑是 5 公分。合起來的是面積，半徑不能直接相加成 7 公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-core-067",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "圓桌的直徑是 2 公尺，每個人需要 0.6 公尺長的桌邊。最多可以坐幾個人？（圓周率用 3.14）",
+      "choices": [
+        "5 人",
+        "3 人",
+        "11 人",
+        "10 人"
+      ],
+      "answer": 3,
+      "explanation": "桌邊長是 2 × 3.14 = 6.28 公尺，6.28 ÷ 0.6 的商是 10.4……，最多坐 10 人。剩下的桌邊不夠再坐 1 人，所以不能進位成 11 人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-core-068",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "水溝的截面是梯形，上底 5 公寸、下底 3 公寸、高 2 公寸，水溝長 10 公寸。裝滿水是幾立方公寸？",
+      "choices": [
+        "160 立方公寸",
+        "80 立方公寸",
+        "60 立方公寸",
+        "100 立方公寸"
+      ],
+      "answer": 1,
+      "explanation": "截面積是 (5 + 3) × 2 ÷ 2 = 8 平方公寸，把水溝的長當成柱高，8 × 10 = 80 立方公寸。忘了除以 2，會算成 160。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-hard-028",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "圖中正方形的邊長是 10 公分，兩個四分之一圓重疊成葉子形。葉子形的面積是幾平方公分？（圓周率用 3.14）",
+      "choices": [
+        "21.5 平方公分",
+        "78.5 平方公分",
+        "57 平方公分",
+        "43 平方公分"
+      ],
+      "answer": 2,
+      "explanation": "兩個四分之一圓的面積和是 10 × 10 × 3.14 ÷ 4 × 2 = 157，比正方形多出來的，就是重疊的葉子：157 − 100 = 57。21.5 是葉子外面其中一塊白色的面積。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><rect x=\"100\" y=\"10\" width=\"140\" height=\"140\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M100 150A140 140 0 0 1 240 10A140 140 0 0 1 100 150Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"170\" y=\"171\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10 公分</text><text x=\"62\" y=\"86\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10 公分</text></svg>"
+    },
+    {
+      "id": "math-g6-hard-029",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "圖中大半圓的直徑是 12 公分，裡面兩個小半圓一樣大。塗色部分的面積是幾平方公分？（圓周率用 3.14）",
+      "choices": [
+        "28.26 平方公分",
+        "56.52 平方公分",
+        "14.13 平方公分",
+        "42.39 平方公分"
+      ],
+      "answer": 0,
+      "explanation": "大半圓是 6 × 6 × 3.14 ÷ 2 = 56.52；兩個小半圓合成一個半徑 3 公分的圓，是 3 × 3 × 3.14 = 28.26；相減得 56.52 − 28.26 = 28.26。只減掉一個小半圓，就會得到 42.39。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"164\" viewBox=\"0 0 340 164\" font-family=\"sans-serif\"><rect width=\"340\" height=\"164\" fill=\"#f7efdb\"/><path d=\"M50 134A120 120 0 0 1 290 134Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M50 134A60 60 0 0 1 170 134Z\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M170 134A60 60 0 0 1 290 134Z\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"170\" y=\"157\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12 公分</text></svg>"
+    },
+    {
+      "id": "math-g6-hard-030",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "繞圓形池塘走一圈，如果改走離岸邊 1 公尺的外圈，會多走幾公尺？（圓周率用 3.14）",
+      "choices": [
+        "2 公尺",
+        "6.28 公尺",
+        "1 公尺",
+        "3.14 公尺"
+      ],
+      "answer": 1,
+      "explanation": "半徑多 1 公尺，直徑就多 2 公尺，圓周長多 2 × 3.14 = 6.28 公尺。不管池塘多大，都是多 6.28 公尺，所以不必知道原來的半徑。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-hard-031",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "底面半徑 5 公分、高 10 公分的圓柱木頭，沿著底面直徑直直切成兩半。表面積一共增加幾平方公分？",
+      "choices": [
+        "50 平方公分",
+        "100 平方公分",
+        "157 平方公分",
+        "200 平方公分"
+      ],
+      "answer": 3,
+      "explanation": "切面是長方形，一邊是直徑 10 公分，一邊是高 10 公分，面積 10 × 10 = 100。切開後兩半各多一個切面，所以增加 100 × 2 = 200 平方公分。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-hard-032",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "用一樣長的 62.8 公分鐵絲，一條圍成圓，一條圍成正方形。哪一個的面積比較大？（圓周率用 3.14）",
+      "choices": [
+        "不能比，因為形狀不一樣",
+        "一樣大，因為鐵絲一樣長",
+        "圓形，面積是 314 平方公分",
+        "正方形，因為它有四個角"
+      ],
+      "answer": 2,
+      "explanation": "圓的半徑是 62.8 ÷ 3.14 ÷ 2 = 10，面積 10 × 10 × 3.14 = 314；正方形邊長 62.8 ÷ 4 = 15.7，面積不到 16 × 16 = 256。周長一樣，面積不一定一樣。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-hard-033",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "圓柱形水缸的底面半徑是 10 公分。放進一塊石頭，完全沉入水中，水面上升 2 公分，水沒有滿出來。石頭的體積是幾立方公分？（圓周率用 3.14）",
+      "choices": [
+        "62.8 立方公分",
+        "314 立方公分",
+        "125.6 立方公分",
+        "628 立方公分"
+      ],
+      "answer": 3,
+      "explanation": "上升的水是底面積 × 2 公分：10 × 10 × 3.14 × 2 = 628，等於石頭的體積。314 只是底面積，還要乘以水面上升的高度。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-hard-034",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "圖中的凹字形柱體，底面是缺了一塊的長方形，柱高 10 公分。體積是幾立方公分？",
+      "choices": [
+        "420 立方公分",
+        "380 立方公分",
+        "100 立方公分",
+        "480 立方公分"
+      ],
+      "answer": 1,
+      "explanation": "底面先看成完整的長方形 8 × 6 = 48，扣掉缺口 (8 − 3 − 3) × 5 = 10，是 38 平方公分，38 × 10 = 380 立方公分。缺口的寬 2 公分要自己算出來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><polygon points=\"60,160 60,52 114,52 114,142 150,142 150,52 204,52 204,160\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M60 52L112 18H166L114 52M150 52L202 18H256L204 52M256 18V126L204 160M166 18V52M150 142L166 131\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><text x=\"132\" y=\"182\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8 公分</text><text x=\"30\" y=\"110\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"30\" y=\"128\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">公分</text><text x=\"87\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"177\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"103\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"278\" y=\"164\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">柱高 10 公分</text></svg>"
+    },
+    {
+      "id": "math-g6-hard-035",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "一個扇形的半徑是 6 公分，面積是 18.84 平方公分。它的圓心角是幾度？（圓周率用 3.14）",
+      "choices": [
+        "30 度",
+        "120 度",
+        "60 度",
+        "90 度"
+      ],
+      "answer": 2,
+      "explanation": "整個圓是 6 × 6 × 3.14 = 113.04，113.04 ÷ 18.84 = 6，扇形是圓的 1/6，360 ÷ 6 = 60（度）。先算出佔幾分之幾，再換成角度。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-hard-036",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "披薩店沒有直徑 30 公分的披薩了，老闆說：「用兩個直徑 15 公分的換，厚度和價錢都一樣。」這樣換划算嗎？",
+      "choices": [
+        "不划算，只有原來的一半",
+        "不划算，只有原來的 1/4",
+        "划算，兩個比一個多",
+        "沒有差別，15 加 15 是 30"
+      ],
+      "answer": 0,
+      "explanation": "直徑變一半，面積只剩 1/2 × 1/2 = 1/4，兩個合起來是 1/4 × 2 = 1/2，只有原來的一半。吃到多少要比面積，不能把直徑相加。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-hard-037",
+      "unitId": "math-6-shape",
+      "type": "choice",
+      "prompt": "甲、乙都是圓柱罐。甲罐的高是乙罐的 2 倍，乙罐的底面半徑是甲罐的 2 倍。哪一罐裝得比較多？",
+      "choices": [
+        "一樣多，剛好互相抵消",
+        "乙罐，是甲罐的 4 倍",
+        "甲罐，是乙罐的 2 倍",
+        "乙罐，是甲罐的 2 倍"
+      ],
+      "answer": 3,
+      "explanation": "半徑 2 倍，底面積是 2 × 2 = 4 倍；高只有甲的一半，所以乙的體積是甲的 4 × 1/2 = 2 倍。半徑要乘兩次，影響比高大。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-core-069",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "想讓大家一眼看出「早餐吃什麼」各種答案佔全班的幾分之幾，用哪一種圖最合適？",
+      "choices": [
+        "圓形圖",
+        "折線圖",
+        "樹狀圖",
+        "長條圖"
+      ],
+      "answer": 0,
+      "explanation": "圓形圖把全部當成一整個圓，每一塊佔多少很清楚。長條圖適合比較各項的數量，折線圖適合看隨時間的變化。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-070",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "擲一顆普通的骰子一次，下面哪一件事一定會發生？",
+      "choices": [
+        "點數是偶數",
+        "點數小於 7",
+        "點數大於 1",
+        "點數是 6"
+      ],
+      "answer": 1,
+      "explanation": "骰子只有 1 到 6 點，都小於 7，所以一定會發生。點數大於 1 很常見，但是擲出 1 點時就不成立，不是「一定」。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-071",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "圖中的轉盤分成一樣大的 8 格。指針轉一次，停在哪兩個字母的可能性一樣大？",
+      "choices": [
+        "B 和 C",
+        "A 和 B",
+        "C 和 D",
+        "A 和 D"
+      ],
+      "answer": 2,
+      "explanation": "A 有 4 格，B 有 2 格，C 和 D 都只有 1 格，格數一樣，可能性就一樣大。要看佔幾格，不是看字母有沒有排在一起。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><path d=\"M170 89L250 89A80 80 0 0 0 226.6 32.4Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"219.9\" y=\"74.3\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><path d=\"M170 89L226.6 32.4A80 80 0 0 0 170 9Z\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"190.7\" y=\"45.1\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><path d=\"M170 89L170 9A80 80 0 0 0 113.4 32.4Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"149.3\" y=\"45.1\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><path d=\"M170 89L113.4 32.4A80 80 0 0 0 90 89Z\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"120.1\" y=\"74.3\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">C</text><path d=\"M170 89L90 89A80 80 0 0 0 113.4 145.6Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"120.1\" y=\"115.7\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><path d=\"M170 89L113.4 145.6A80 80 0 0 0 170 169Z\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"149.3\" y=\"144.9\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><path d=\"M170 89L170 169A80 80 0 0 0 226.6 145.6Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"190.7\" y=\"144.9\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><path d=\"M170 89L226.6 145.6A80 80 0 0 0 250 89Z\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"219.9\" y=\"115.7\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">D</text><line x1=\"170\" y1=\"89\" x2=\"184\" y2=\"62\" stroke=\"#a33b2c\" stroke-width=\"4\"/><circle cx=\"170\" cy=\"89\" r=\"6\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"2\"/></svg>"
+    },
+    {
+      "id": "math-g6-core-072",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "思妤看一本書，前 3 天平均每天看 20 頁。這 3 天一共看了幾頁？",
+      "choices": [
+        "40 頁",
+        "20 頁",
+        "60 頁",
+        "23 頁"
+      ],
+      "answer": 2,
+      "explanation": "總數 = 平均 × 天數，20 × 3 = 60（頁）。平均 20 頁不代表每天都剛好 20 頁，但是合起來一定是 60 頁。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6"
+      ]
+    },
+    {
+      "id": "math-g6-core-073",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "圖是圖書館每天的借書人次。從哪一天到哪一天，人次增加最多？",
+      "choices": [
+        "星期三到星期四",
+        "星期二到星期三",
+        "星期四到星期五",
+        "星期一到星期二"
+      ],
+      "answer": 1,
+      "explanation": "星期二到星期三從 30 增加到 60，多 30。星期三到星期四、星期四到星期五的線往下，是減少，不是增加。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">人次</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"125\" x2=\"330\" y2=\"125\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"106\" x2=\"330\" y2=\"106\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"111\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"87\" x2=\"330\" y2=\"87\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"92\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><line x1=\"44\" y1=\"68\" x2=\"330\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"73\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"49\" x2=\"330\" y2=\"49\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"54\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">50</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,106 124,87 188,30 252,49 316,125\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"106\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"124\" cy=\"87\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"188\" cy=\"30\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"252\" cy=\"49\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"125\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">一</text><text x=\"124\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">二</text><text x=\"188\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">三</text><text x=\"252\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">四</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">五</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">星期</text></svg>"
+    },
+    {
+      "id": "math-g6-core-074",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "圓形圖裡，佔 25% 的那一塊，圓心角是幾度？",
+      "choices": [
+        "90 度",
+        "45 度",
+        "75 度",
+        "25 度"
+      ],
+      "answer": 0,
+      "explanation": "整個圓是 360 度，360 × 0.25 = 90（度），也就是四分之一個圓。25% 不是 25 度，百分率和角度要換算。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-075",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "小妤的圓形圖有四項：40%、30%、20%、20%。不看題目的資料，怎麼知道她一定算錯了？",
+      "choices": [
+        "沒有一項超過 50%",
+        "有兩項的百分率相同",
+        "每一項都是 10 的倍數",
+        "加起來超過 100%"
+      ],
+      "answer": 3,
+      "explanation": "40 + 30 + 20 + 20 = 110，超過全部的 100%，一定有錯。兩項相同、沒有一項過半，都是可能發生的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-076",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "桌上有三張卡片，分別寫著 2、4、8。隨便抽一張，抽到奇數的可能性是怎樣？",
+      "choices": [
+        "不可能",
+        "很有可能",
+        "一定會",
+        "不太可能，但會發生"
+      ],
+      "answer": 0,
+      "explanation": "三張都是偶數，沒有奇數可以抽，所以不可能發生。「不太可能」是機會很小但還是有，和完全沒有不一樣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-077",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "巴奈每天早上量豆苗的高度，量了兩個星期。想看出豆苗什麼時候長得最快，用哪一種圖最合適？",
+      "choices": [
+        "統計表",
+        "樹狀圖",
+        "折線圖",
+        "圓形圖"
+      ],
+      "answer": 2,
+      "explanation": "折線圖能看出數量隨時間的變化，線愈陡，表示那幾天長得愈快。圓形圖適合看各部分佔全部的多少。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6"
+      ]
+    },
+    {
+      "id": "math-g6-core-078",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "圖是農場四種作物的種植面積。水稻的面積是番薯的幾倍？",
+      "choices": [
+        "2 倍",
+        "40 倍",
+        "3 倍",
+        "5 倍"
+      ],
+      "answer": 3,
+      "explanation": "水稻佔 50%，番薯佔 10%，50 ÷ 10 = 5 倍。問「幾倍」要用除的，50 − 10 = 40 是相差 40%。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><defs><pattern id=\"p-plain\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#fbf6e8\"/></pattern><pattern id=\"p-dots\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#f0e2bd\"/><circle cx=\"3\" cy=\"3\" r=\"1.500\" fill=\"#33251a\"/><circle cx=\"9\" cy=\"9\" r=\"1.500\" fill=\"#33251a\"/></pattern><pattern id=\"p-slant\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#dcc48d\"/><path d=\"M-2 14L14 -2\" stroke=\"#33251a\" stroke-width=\"1.400\"/></pattern><pattern id=\"p-brick\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#c9a06a\"/><path d=\"M0 1H12M0 7H12M3 1V7M9 7V13\" stroke=\"#33251a\" stroke-width=\"1.200\"/></pattern></defs><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><path d=\"M96 93L96 11A82 82 0 0 1 96 175Z\" fill=\"url(#p-plain)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L96 175A82 82 0 0 1 14 93Z\" fill=\"url(#p-dots)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L14 93A82 82 0 0 1 47.8 26.7Z\" fill=\"url(#p-slant)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L47.8 26.7A82 82 0 0 1 96 11Z\" fill=\"url(#p-brick)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"196\" y=\"30\" width=\"26\" height=\"24\" fill=\"url(#p-plain)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"48\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">水稻 50%</text><rect x=\"196\" y=\"64\" width=\"26\" height=\"24\" fill=\"url(#p-dots)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"82\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">玉米 25%</text><rect x=\"196\" y=\"98\" width=\"26\" height=\"24\" fill=\"url(#p-slant)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"116\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">花生 15%</text><rect x=\"196\" y=\"132\" width=\"26\" height=\"24\" fill=\"url(#p-brick)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"150\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">番薯 10%</text></svg>"
+    },
+    {
+      "id": "math-g6-core-079",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "圖是班級圖書的種類。哪兩種合起來，剛好佔全部的 3/5？",
+      "choices": [
+        "漫畫和科普",
+        "小說和科普",
+        "小說和漫畫",
+        "小說和其他"
+      ],
+      "answer": 1,
+      "explanation": "3/5 = 60%，小說 40% 加科普 20% 剛好 60%。小說加漫畫是 65%，小說加其他是 55%，漫畫加科普是 45%。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><defs><pattern id=\"p-plain\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#fbf6e8\"/></pattern><pattern id=\"p-dots\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#f0e2bd\"/><circle cx=\"3\" cy=\"3\" r=\"1.500\" fill=\"#33251a\"/><circle cx=\"9\" cy=\"9\" r=\"1.500\" fill=\"#33251a\"/></pattern><pattern id=\"p-slant\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#dcc48d\"/><path d=\"M-2 14L14 -2\" stroke=\"#33251a\" stroke-width=\"1.400\"/></pattern><pattern id=\"p-brick\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#c9a06a\"/><path d=\"M0 1H12M0 7H12M3 1V7M9 7V13\" stroke=\"#33251a\" stroke-width=\"1.200\"/></pattern></defs><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><path d=\"M96 93L96 11A82 82 0 0 1 144.2 159.3Z\" fill=\"url(#p-plain)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L144.2 159.3A82 82 0 0 1 29.7 141.2Z\" fill=\"url(#p-dots)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L29.7 141.2A82 82 0 0 1 29.7 44.8Z\" fill=\"url(#p-slant)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L29.7 44.8A82 82 0 0 1 96 11Z\" fill=\"url(#p-brick)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"196\" y=\"30\" width=\"26\" height=\"24\" fill=\"url(#p-plain)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"48\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">小說 40%</text><rect x=\"196\" y=\"64\" width=\"26\" height=\"24\" fill=\"url(#p-dots)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"82\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">漫畫 25%</text><rect x=\"196\" y=\"98\" width=\"26\" height=\"24\" fill=\"url(#p-slant)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"116\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">科普 20%</text><rect x=\"196\" y=\"132\" width=\"26\" height=\"24\" fill=\"url(#p-brick)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"150\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">其他 15%</text></svg>"
+    },
+    {
+      "id": "math-g6-core-080",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "袋子裡有 3 顆紅球、8 顆白球。至少再放進幾顆紅球，抽到紅球的可能性才會比白球大？",
+      "choices": [
+        "3 顆",
+        "8 顆",
+        "6 顆",
+        "5 顆"
+      ],
+      "answer": 2,
+      "explanation": "紅球要比 8 顆白球多，至少要有 9 顆，9 − 3 = 6，要再放 6 顆。只放 5 顆時，紅、白都是 8 顆，可能性一樣大。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-081",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "五位同學的平均身高是 150 公分。下面哪一個說法一定正確？",
+      "choices": [
+        "五個人都剛好是 150 公分",
+        "至少有一個人是 150 公分",
+        "最高和最矮的平均是 150 公分",
+        "五人的身高總和是 750 公分"
+      ],
+      "answer": 3,
+      "explanation": "總和 = 平均 × 人數，150 × 5 = 750。平均是把高的分給矮的以後的結果，可能一個 150 公分的人都沒有，例如 140、140、155、155、160。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6"
+      ]
+    },
+    {
+      "id": "math-g6-core-082",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "阿鴻四次測驗的平均是 85 分，前三次是 80 分、90 分、82 分。第四次是幾分？",
+      "choices": [
+        "85 分",
+        "88 分",
+        "84 分",
+        "92 分"
+      ],
+      "answer": 1,
+      "explanation": "四次總分是 85 × 4 = 340，前三次共 80 + 90 + 82 = 252，第四次是 340 − 252 = 88。84 是前三次的平均，不是第四次的分數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6"
+      ]
+    },
+    {
+      "id": "math-g6-core-083",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "看表，哪一班平均每人回收的寶特瓶最多？",
+      "choices": [
+        "丙班",
+        "丁班",
+        "甲班",
+        "乙班"
+      ],
+      "answer": 0,
+      "explanation": "用瓶數除以人數：甲 100 ÷ 20 = 5，乙 110 ÷ 25 = 4.4，丙 99 ÷ 18 = 5.5，丁 120 ÷ 30 = 4，丙班最多。丁班的總瓶數最多，是因為人也最多。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"47.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">班級</text><text x=\"146.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">人數</text><text x=\"269.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">寶特瓶</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲班</text><text x=\"146.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20 人</text><text x=\"269.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100 個</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙班</text><text x=\"146.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">25 人</text><text x=\"269.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">110 個</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙班</text><text x=\"146.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">18 人</text><text x=\"269.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">99 個</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁班</text><text x=\"146.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30 人</text><text x=\"269.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">120 個</text><line x1=\"90.5\" y1=\"4\" x2=\"90.5\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"203.4\" y1=\"4\" x2=\"203.4\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g6-core-084",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "圓形圖裡「走路上學」那一塊的圓心角是 72 度。走路上學的人佔全部的百分之幾？",
+      "choices": [
+        "72%",
+        "20%",
+        "25%",
+        "36%"
+      ],
+      "answer": 1,
+      "explanation": "72 ÷ 360 = 0.2，也就是 20%。要除以一整圈的 360 度，不能把 72 度直接當成 72%。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-085",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "圖是蠟燭點燃後的高度。照這樣燒下去，這根蠟燭從點燃到燒完，一共可以燒幾小時？",
+      "choices": [
+        "5 小時",
+        "20 小時",
+        "4 小時",
+        "6 小時"
+      ],
+      "answer": 0,
+      "explanation": "每過 1 小時，高度減少 4 公分，原來 20 公分，20 ÷ 4 = 5（小時）。第 4 小時還剩 4 公分，還能再燒 1 小時。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6",
+        "R-6-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">公分</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"121.2\" x2=\"330\" y2=\"121.2\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"126.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"44\" y1=\"98.4\" x2=\"330\" y2=\"98.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"103.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"44\" y1=\"75.6\" x2=\"330\" y2=\"75.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"80.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">12</text><line x1=\"44\" y1=\"52.8\" x2=\"330\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"57.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">16</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,30 124,52.8 188,75.6 252,98.4 316,121.2\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"30\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"124\" cy=\"52.8\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"188\" cy=\"75.6\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"252\" cy=\"98.4\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"121.2\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"124\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">1</text><text x=\"188\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"252\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">4</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">小時</text></svg>"
+    },
+    {
+      "id": "math-g6-core-086",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "擲一顆骰子一次。「點數大於 2」「點數是奇數」「點數是 5」，從最可能排到最不可能，是哪一個順序？",
+      "choices": [
+        "大於 2、是 5、奇數",
+        "奇數、大於 2、是 5",
+        "是 5、奇數、大於 2",
+        "大於 2、奇數、是 5"
+      ],
+      "answer": 3,
+      "explanation": "大於 2 有 3、4、5、6 四種，奇數有 1、3、5 三種，是 5 只有一種。符合的點數愈多，就愈可能發生。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-087",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "甲校有 400 人，30% 騎腳踏車上學；乙校有 600 人，20% 騎腳踏車上學。哪一校騎腳踏車的人比較多？",
+      "choices": [
+        "資料不夠，不能比較",
+        "乙校比較多",
+        "兩校一樣多",
+        "甲校比較多"
+      ],
+      "answer": 2,
+      "explanation": "甲校 400 × 0.3 = 120 人，乙校 600 × 0.2 = 120 人，一樣多。百分率高不代表人數多，還要看全部有幾人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-core-088",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "一種糖果，平均每 10 包有 1 包附貼紙。小傑買了 10 包，下面哪一個說法正確？",
+      "choices": [
+        "最多只會有 1 張貼紙",
+        "前 9 包沒有，第 10 包一定有",
+        "一定剛好有 1 張貼紙",
+        "可能一張貼紙都沒有"
+      ],
+      "answer": 3,
+      "explanation": "「平均 10 包有 1 包」是買很多很多包時的大約情形，不能保證每 10 包都剛好 1 張。可能沒有，也可能有 2 張以上。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-089",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "文具店賣出的商品畫成圓形圖，鉛筆佔 30%，剛好是 60 枝；橡皮擦佔 45%。橡皮擦賣出幾個？",
+      "choices": [
+        "200 個",
+        "75 個",
+        "90 個",
+        "27 個"
+      ],
+      "answer": 2,
+      "explanation": "全部是 60 ÷ 0.3 = 200，橡皮擦是 200 × 0.45 = 90。也可以想 45% 是 30% 的 1.5 倍，60 × 1.5 = 90。不能因為多 15%，就只加 15 個。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-hard-038",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "圖是甲、乙兩種電池的使用時間。店員說：「看長條的高度，乙的使用時間是甲的 3 倍。」哪裡不對？",
+      "choices": [
+        "應該改用圓形圖來比",
+        "數量軸不是從 0 開始",
+        "長條應該要一樣寬",
+        "甲和乙要換位置才能比"
+      ],
+      "answer": 1,
+      "explanation": "甲是 92 小時，乙是 96 小時，只差 4 小時。數量軸從 90 開始，省略了下面一大段，長條看起來才像 3 倍。看圖前要先看刻度。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><text x=\"8\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">小時</text><line x1=\"60\" y1=\"142\" x2=\"320\" y2=\"142\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"54\" y=\"147\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">90</text><line x1=\"60\" y1=\"106\" x2=\"320\" y2=\"106\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"54\" y=\"111\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">92</text><line x1=\"60\" y1=\"70\" x2=\"320\" y2=\"70\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"54\" y=\"75\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">94</text><line x1=\"60\" y1=\"34\" x2=\"320\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"54\" y=\"39\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">96</text><line x1=\"60\" y1=\"142\" x2=\"60\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"105\" y=\"106\" width=\"50\" height=\"36\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"225\" y=\"34\" width=\"50\" height=\"108\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"130\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">甲</text><text x=\"250\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">乙</text></svg>"
+    },
+    {
+      "id": "math-g6-hard-039",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "圖是一個家庭上個月的支出。餐費裡有 1/4 是早餐，早餐佔全部支出的百分之幾？",
+      "choices": [
+        "10%",
+        "65%",
+        "25%",
+        "15%"
+      ],
+      "answer": 0,
+      "explanation": "餐費佔全部的 40%，早餐是這 40% 的 1/4，40 × 1/4 = 10，佔全部的 10%。1/4 是「餐費的 1/4」，不是全部支出的 25%。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><defs><pattern id=\"p-plain\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#fbf6e8\"/></pattern><pattern id=\"p-dots\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#f0e2bd\"/><circle cx=\"3\" cy=\"3\" r=\"1.500\" fill=\"#33251a\"/><circle cx=\"9\" cy=\"9\" r=\"1.500\" fill=\"#33251a\"/></pattern><pattern id=\"p-slant\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#dcc48d\"/><path d=\"M-2 14L14 -2\" stroke=\"#33251a\" stroke-width=\"1.400\"/></pattern><pattern id=\"p-brick\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#c9a06a\"/><path d=\"M0 1H12M0 7H12M3 1V7M9 7V13\" stroke=\"#33251a\" stroke-width=\"1.200\"/></pattern></defs><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><path d=\"M96 93L96 11A82 82 0 0 1 144.2 159.3Z\" fill=\"url(#p-plain)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L144.2 159.3A82 82 0 0 1 29.7 141.2Z\" fill=\"url(#p-dots)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L29.7 141.2A82 82 0 0 1 29.7 44.8Z\" fill=\"url(#p-slant)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L29.7 44.8A82 82 0 0 1 96 11Z\" fill=\"url(#p-brick)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"196\" y=\"30\" width=\"26\" height=\"24\" fill=\"url(#p-plain)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"48\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">餐費 40%</text><rect x=\"196\" y=\"64\" width=\"26\" height=\"24\" fill=\"url(#p-dots)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"82\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">教育 25%</text><rect x=\"196\" y=\"98\" width=\"26\" height=\"24\" fill=\"url(#p-slant)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"116\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">交通 20%</text><rect x=\"196\" y=\"132\" width=\"26\" height=\"24\" fill=\"url(#p-brick)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"150\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">其他 15%</text></svg>"
+    },
+    {
+      "id": "math-g6-hard-040",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "甲班 20 人，平均 80 分；乙班 30 人，平均 90 分。兩班合起來平均幾分？",
+      "choices": [
+        "86 分",
+        "84 分",
+        "87 分",
+        "85 分"
+      ],
+      "answer": 0,
+      "explanation": "總分是 80 × 20 + 90 × 30 = 4300，除以 50 人，4300 ÷ 50 = 86。乙班人比較多，平均會靠近 90；直接取 80 和 90 的中間 85，就沒有考慮到人數。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6"
+      ]
+    },
+    {
+      "id": "math-g6-hard-041",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "五位隊員的平均年齡是 12 歲，加上一位 36 歲的教練後，六個人的平均年齡是幾歲？",
+      "choices": [
+        "12 歲",
+        "16 歲",
+        "19.2 歲",
+        "24 歲"
+      ],
+      "answer": 1,
+      "explanation": "五人總和是 12 × 5 = 60，加上教練 60 + 36 = 96，96 ÷ 6 = 16。不能算 (12 + 36) ÷ 2，因為 12 歲代表五個人，不是一個人。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6"
+      ]
+    },
+    {
+      "id": "math-g6-hard-042",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "同時擲兩顆骰子，把點數加起來。下面哪一個和最容易出現？",
+      "choices": [
+        "12",
+        "6",
+        "7",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "和是 7 的有 1 加 6、2 加 5、3 加 4 和它們對調，共 6 種；和是 6 的有 5 種；2 和 12 都只有 1 種。能湊出來的方法愈多，愈容易出現。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-hard-043",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "袋子裡有 10 顆球。每次摸 1 顆，記錄後放回，結果如表。袋子裡的球最可能是怎樣？",
+      "choices": [
+        "紅 3 顆、白 3 顆、藍 4 顆",
+        "紅 8 顆、白 1 顆、藍 1 顆",
+        "紅 2 顆、白 6 顆、藍 2 顆",
+        "紅 6 顆、白 2 顆、藍 2 顆"
+      ],
+      "answer": 3,
+      "explanation": "摸 50 次，紅球出現 31 次，大約是 3/5，10 顆裡大約有 6 顆紅球；白和藍各約 1/5，大約各 2 顆。實驗結果不會剛好等於比率，要找最接近的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"72\" viewBox=\"0 0 340 72\" font-family=\"sans-serif\"><rect width=\"340\" height=\"72\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"45.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">顏色</text><text x=\"115.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">紅</text><text x=\"170\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">白</text><text x=\"224.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">藍</text><text x=\"294.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">合計</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"45.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">次數</text><text x=\"115.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">31</text><text x=\"170\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9</text><text x=\"224.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10</text><text x=\"294.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">50</text><line x1=\"86.8\" y1=\"4\" x2=\"86.8\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"144.4\" y1=\"4\" x2=\"144.4\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"195.6\" y1=\"4\" x2=\"195.6\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"253.2\" y1=\"4\" x2=\"253.2\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"64\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g6-hard-044",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "詠晴前四次平時考的平均是 88 分。第五次要考幾分，五次的平均才會是 90 分？",
+      "choices": [
+        "92 分",
+        "98 分",
+        "90 分",
+        "94 分"
+      ],
+      "answer": 1,
+      "explanation": "五次總分要 90 × 5 = 450，前四次是 88 × 4 = 352，450 − 352 = 98。考 92 分只能讓「88 和 92」的平均是 90，前面卻有四次。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6"
+      ]
+    },
+    {
+      "id": "math-g6-hard-045",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "圖是麵包店星期一到五賣出的麵包數。老闆希望整個星期七天平均每天賣 40 個，週末兩天平均每天要賣幾個？",
+      "choices": [
+        "100 個",
+        "40 個",
+        "50 個",
+        "60 個"
+      ],
+      "answer": 2,
+      "explanation": "七天總共要 40 × 7 = 280 個，前五天賣了 40 + 30 + 50 + 20 + 40 = 180 個，還差 280 − 180 = 100 個，平均一天 100 ÷ 2 = 50 個。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">個</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"121.2\" x2=\"330\" y2=\"121.2\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"126.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"98.4\" x2=\"330\" y2=\"98.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"103.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"75.6\" x2=\"330\" y2=\"75.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"80.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><line x1=\"44\" y1=\"52.8\" x2=\"330\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"57.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">50</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"54.2\" y=\"52.8\" width=\"36.1\" height=\"91.2\" fill=\"#2f5f82\"/><rect x=\"110.6\" y=\"75.6\" width=\"36.1\" height=\"68.4\" fill=\"#2f5f82\"/><rect x=\"167\" y=\"30\" width=\"36.1\" height=\"114\" fill=\"#2f5f82\"/><rect x=\"223.4\" y=\"98.4\" width=\"36.1\" height=\"45.6\" fill=\"#2f5f82\"/><rect x=\"279.8\" y=\"52.8\" width=\"36.1\" height=\"91.2\" fill=\"#2f5f82\"/><text x=\"72.2\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">一</text><text x=\"128.6\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">二</text><text x=\"185\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">三</text><text x=\"241.4\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">四</text><text x=\"297.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">五</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">星期</text></svg>"
+    },
+    {
+      "id": "math-g6-hard-046",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "運動社去年 100 人，40% 選籃球；今年 200 人，30% 選籃球。小齊說：「選籃球的人變少了。」他說得對嗎？",
+      "choices": [
+        "不對，兩年選籃球的人一樣多",
+        "對，百分率從 40% 降到 30%",
+        "對，選籃球的少了 10 個人",
+        "不對，人數從 40 人變成 60 人"
+      ],
+      "answer": 3,
+      "explanation": "去年 100 × 0.4 = 40 人，今年 200 × 0.3 = 60 人，人數變多了。變少的是「佔全部的比率」，因為全社的人數變成 2 倍。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-1"
+      ]
+    },
+    {
+      "id": "math-g6-hard-047",
+      "unitId": "math-6-stats",
+      "type": "choice",
+      "prompt": "一枚公平的硬幣，擲 10 次出現 7 次正面。小羽說：「擲 1000 次，大約會有 700 次正面。」這樣說合理嗎？",
+      "choices": [
+        "不合理，會接近 500 次",
+        "合理，正面本來就比較多",
+        "合理，把次數放大 100 倍",
+        "不合理，之後反面會補回來"
+      ],
+      "answer": 0,
+      "explanation": "公平的硬幣，正反面的可能性一樣大，擲得愈多次，愈接近一半，大約是 500 次。前面的結果不會影響後面，反面不會特別「補回來」。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-090",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "用牙籤排相連的三角形，如圖。照這樣排下去，第 4 圖要用幾根牙籤？",
+      "choices": [
+        "10 根",
+        "8 根",
+        "12 根",
+        "9 根"
+      ],
+      "answer": 3,
+      "explanation": "第 1 圖 3 根，以後每多 1 個三角形，只要多 2 根：3、5、7、9，第 4 圖是 9 根。相鄰的三角形共用一根，所以不是 3 × 4 = 12。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"108\" viewBox=\"0 0 340 108\" font-family=\"sans-serif\"><rect width=\"340\" height=\"108\" fill=\"#f7efdb\"/><polygon points=\"34,70 66,70 50,40\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"120,70 152,70 136,40\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"136,40 168,40 152,70\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"226,70 258,70 242,40\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"242,40 274,40 258,70\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><polygon points=\"258,70 290,70 274,40\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><text x=\"50\" y=\"98\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 1 圖</text><text x=\"144\" y=\"98\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 2 圖</text><text x=\"258\" y=\"98\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 3 圖</text></svg>"
+    },
+    {
+      "id": "math-g6-core-091",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "每本簿子 x 元，買 4 本，付 100 元，找回 20 元。哪一個式子正確？",
+      "choices": [
+        "4 × x + 20 = 100",
+        "4 + x + 20 = 100",
+        "4 × x − 20 = 100",
+        "4 × x + 100 = 20"
+      ],
+      "answer": 0,
+      "explanation": "簿子的錢加上找回的錢，就是付出去的 100 元，所以是 4 × x + 20 = 100。買 4 本要用乘的，不是 4 + x。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-core-092",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "哥哥今年 14 歲，弟弟 9 歲。3 年後，哥哥比弟弟大幾歲？",
+      "choices": [
+        "8 歲",
+        "5 歲",
+        "3 歲",
+        "2 歲"
+      ],
+      "answer": 1,
+      "explanation": "兩人每年都一起長大 1 歲，年齡差不會變，一直是 14 − 9 = 5 歲。3 年後是 17 歲和 12 歲，還是差 5 歲。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-core-093",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "一包糖有 n 顆，平分給 5 個人，沒有剩下。每人分到幾顆？",
+      "choices": [
+        "5 ÷ n",
+        "n − 5",
+        "n ÷ 5",
+        "n × 5"
+      ],
+      "answer": 2,
+      "explanation": "把全部 n 顆平分成 5 份，被分的數要寫在前面，是 n ÷ 5。5 ÷ n 是把 5 顆分給 n 個人，意思不一樣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-core-094",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "2、5、8、11、14……照這個規律一直寫下去，下面哪一個數會出現？",
+      "choices": [
+        "22",
+        "20",
+        "18",
+        "21"
+      ],
+      "answer": 1,
+      "explanation": "每次多 3：14、17、20、23，所以 20 會出現。這些數除以 3 都剩 2，18、21 除以 3 沒有剩，22 剩 1，都不會出現。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-core-095",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "小安想一個數，先加 5，再乘以 3，得到 36。他想的數是多少？",
+      "choices": [
+        "12",
+        "31",
+        "7",
+        "17"
+      ],
+      "answer": 2,
+      "explanation": "從最後一步往回推：36 ÷ 3 = 12，12 − 5 = 7。往回推時，乘要變成除，加要變成減，順序也要倒過來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-core-096",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "表是租腳踏車的費用。照這個規律，租 6 小時要多少元？",
+      "choices": [
+        "130 元",
+        "180 元",
+        "120 元",
+        "110 元"
+      ],
+      "answer": 0,
+      "explanation": "每多 1 小時多 20 元，4 小時是 90 元，5 小時 110 元，6 小時 130 元。第 1 小時是 30 元，後面每小時 20 元，所以不能直接算 30 × 6 = 180。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"72\" viewBox=\"0 0 340 72\" font-family=\"sans-serif\"><rect width=\"340\" height=\"72\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"63.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">時數</text><text x=\"141.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1</text><text x=\"180\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2</text><text x=\"218.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">3</text><text x=\"256.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">4</text><text x=\"288.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">5</text><text x=\"318.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">6</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"63.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">費用（元）</text><text x=\"141.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30</text><text x=\"180\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">50</text><text x=\"218.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">70</text><text x=\"256.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">90</text><text x=\"288.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\"></text><text x=\"318.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">？</text><line x1=\"122.4\" y1=\"4\" x2=\"122.4\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"160.8\" y1=\"4\" x2=\"160.8\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"199.2\" y1=\"4\" x2=\"199.2\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"237.6\" y1=\"4\" x2=\"237.6\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"276\" y1=\"4\" x2=\"276\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"301.8\" y1=\"4\" x2=\"301.8\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"64\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g6-core-097",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "路邊種了一排樹，共 8 棵，相鄰兩棵都距離 5 公尺。從第 1 棵到第 8 棵有多長？",
+      "choices": [
+        "30 公尺",
+        "45 公尺",
+        "40 公尺",
+        "35 公尺"
+      ],
+      "answer": 3,
+      "explanation": "8 棵樹之間只有 8 − 1 = 7 個間隔，7 × 5 = 35（公尺）。用手指想一想：5 根手指之間，只有 4 個空隙。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-core-098",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "一艘船在靜水中每小時走 12 公里，河水每小時流 3 公里。這艘船逆流而上，每小時可以走幾公里？",
+      "choices": [
+        "9 公里",
+        "15 公里",
+        "4 公里",
+        "36 公里"
+      ],
+      "answer": 0,
+      "explanation": "逆流時河水把船往回推，12 − 3 = 9（公里）。順流才是 12 + 3 = 15（公里）。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-core-099",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "雞和兔子共 10 隻，共有 26 隻腳。先假設全部是雞，會比實際少 6 隻腳。兔子有幾隻？",
+      "choices": [
+        "6 隻",
+        "7 隻",
+        "4 隻",
+        "3 隻"
+      ],
+      "answer": 3,
+      "explanation": "把 1 隻雞換成兔子，腳會多 2 隻，6 ÷ 2 = 3，要換 3 隻，所以兔子有 3 隻。檢查：3 × 4 + 7 × 2 = 26。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-core-100",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "一個長方形的周長是 20 公分，長是 x 公分。寬是幾公分？",
+      "choices": [
+        "20 − 2 × x",
+        "10 − x",
+        "20 ÷ x",
+        "20 − x"
+      ],
+      "answer": 1,
+      "explanation": "長加寬是周長的一半，20 ÷ 2 = 10，所以寬是 10 − x。20 − 2 × x 是兩條寬合起來的長度，還要再除以 2。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-3"
+      ]
+    },
+    {
+      "id": "math-g6-core-101",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "圓點排成正方形的框，如圖，第 1 圖 4 個、第 2 圖 8 個、第 3 圖 12 個。第 10 圖有幾個圓點？",
+      "choices": [
+        "44 個",
+        "36 個",
+        "40 個",
+        "100 個"
+      ],
+      "answer": 2,
+      "explanation": "每一圖都比前一圖多 4 個，第 n 圖是 4 × n 個，4 × 10 = 40。第 10 圖每邊有 11 個點，不能算 11 × 4 = 44，因為四個角會重複算。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"142\" viewBox=\"0 0 340 142\" font-family=\"sans-serif\"><rect width=\"340\" height=\"142\" fill=\"#f7efdb\"/><circle cx=\"53\" cy=\"65\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"53\" cy=\"83\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"71\" cy=\"65\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"71\" cy=\"83\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"150\" cy=\"56\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"150\" cy=\"74\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"150\" cy=\"92\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"168\" cy=\"56\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"168\" cy=\"92\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"186\" cy=\"56\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"186\" cy=\"74\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"186\" cy=\"92\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"249\" cy=\"47\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"249\" cy=\"65\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"249\" cy=\"83\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"249\" cy=\"101\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"267\" cy=\"47\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"267\" cy=\"101\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"285\" cy=\"47\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"285\" cy=\"101\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"303\" cy=\"47\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"303\" cy=\"65\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"303\" cy=\"83\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"303\" cy=\"101\" r=\"6\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"62\" y=\"132\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 1 圖</text><text x=\"168\" y=\"132\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 2 圖</text><text x=\"276\" y=\"132\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 3 圖</text></svg>"
+    },
+    {
+      "id": "math-g6-core-102",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "撲滿裡有 5 元和 10 元硬幣共 12 枚，一共 85 元。10 元硬幣有幾枚？",
+      "choices": [
+        "6 枚",
+        "8 枚",
+        "5 枚",
+        "7 枚"
+      ],
+      "answer": 2,
+      "explanation": "假設全部是 5 元，有 5 × 12 = 60 元，少了 85 − 60 = 25 元。每換 1 枚 10 元多 5 元，25 ÷ 5 = 5 枚。7 枚是 5 元硬幣的數量。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-core-103",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "媽媽今年 38 歲，小樂 10 歲。幾年前，媽媽的年齡剛好是小樂的 5 倍？",
+      "choices": [
+        "5 年前",
+        "7 年前",
+        "2 年前",
+        "3 年前"
+      ],
+      "answer": 3,
+      "explanation": "年齡差一直是 38 − 10 = 28 歲。媽媽是小樂的 5 倍時，差 4 份，1 份是 28 ÷ 4 = 7 歲，小樂 7 歲是 3 年前。7 是當時的歲數，不是幾年前。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-core-104",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "弟弟每分鐘走 60 公尺，先走了 5 分鐘。哥哥從同一點出發，每分鐘走 80 公尺去追。哥哥幾分鐘可以追上？",
+      "choices": [
+        "4 分鐘",
+        "15 分鐘",
+        "20 分鐘",
+        "5 分鐘"
+      ],
+      "answer": 1,
+      "explanation": "弟弟先走 60 × 5 = 300 公尺，哥哥每分鐘多走 80 − 60 = 20 公尺，300 ÷ 20 = 15（分鐘）。弟弟也一直在走，不能只用 300 ÷ 80。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-core-105",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "如圖，兩人同時從甲村和乙村出發，面對面走。幾分鐘後會相遇？",
+      "choices": [
+        "6 分鐘",
+        "10 分鐘",
+        "12 分鐘",
+        "15 分鐘"
+      ],
+      "answer": 0,
+      "explanation": "兩人每分鐘共走近 70 + 80 = 150 公尺，900 ÷ 150 = 6（分鐘）。用 900 ÷ 75 = 12，是只算了一個人在走。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"132\" viewBox=\"0 0 340 132\" font-family=\"sans-serif\"><rect width=\"340\" height=\"132\" fill=\"#f7efdb\"/><line x1=\"50\" y1=\"66\" x2=\"290\" y2=\"66\" stroke=\"#d9c59a\" stroke-width=\"5\"/><circle cx=\"50\" cy=\"66\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"290\" cy=\"66\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"50\" y=\"44\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲村</text><text x=\"290\" y=\"44\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙村</text><text x=\"170\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">相距 900 公尺</text><path d=\"M66 84H116M106 78L118 84L106 90\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M274 84H224M234 78L222 84L234 90\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text x=\"84\" y=\"116\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">每分鐘 70 公尺</text><text x=\"256\" y=\"116\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">每分鐘 80 公尺</text></svg>"
+    },
+    {
+      "id": "math-g6-core-106",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "圓形池塘一圈長 120 公尺，每隔 6 公尺種一棵樹。一共種了幾棵樹？",
+      "choices": [
+        "19 棵",
+        "21 棵",
+        "22 棵",
+        "20 棵"
+      ],
+      "answer": 3,
+      "explanation": "繞成一圈時，最後一個間隔會接回第 1 棵，棵數和間隔數一樣，120 ÷ 6 = 20（棵）。排成一直線、兩端都種時才要加 1。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-core-107",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "志豪從 1 樓走到 3 樓，花了 40 秒。用一樣的速率，從 1 樓走到 6 樓要幾秒？",
+      "choices": [
+        "80 秒",
+        "200 秒",
+        "100 秒",
+        "120 秒"
+      ],
+      "answer": 2,
+      "explanation": "1 樓到 3 樓是 2 層樓梯，每層 40 ÷ 2 = 20 秒；1 樓到 6 樓是 5 層，20 × 5 = 100 秒。用 3 樓的 2 倍是 6 樓來想，會錯成 80 秒。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-core-108",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "把長桌併成一排，座位如圖：1 張坐 6 人，2 張坐 10 人，3 張坐 14 人。50 個人要併幾張桌子才剛好坐滿？",
+      "choices": [
+        "12 張",
+        "10 張",
+        "13 張",
+        "8 張"
+      ],
+      "answer": 0,
+      "explanation": "每多 1 張桌子多 4 個座位，兩端固定 2 個，(50 − 2) ÷ 4 = 12（張）。不能算 50 ÷ 6，因為併起來以後，中間的桌子兩端不能坐人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"124\" viewBox=\"0 0 340 124\" font-family=\"sans-serif\"><rect width=\"340\" height=\"124\" fill=\"#f7efdb\"/><rect x=\"24\" y=\"50\" width=\"30\" height=\"26\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"33\" cy=\"41\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"33\" cy=\"85\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"45\" cy=\"41\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"45\" cy=\"85\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"15\" cy=\"63\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"63\" cy=\"63\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"92\" y=\"50\" width=\"60\" height=\"26\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"101\" cy=\"41\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"101\" cy=\"85\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"113\" cy=\"41\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"113\" cy=\"85\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"131\" cy=\"41\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"131\" cy=\"85\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"143\" cy=\"41\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"143\" cy=\"85\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"122\" y1=\"50\" x2=\"122\" y2=\"76\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"83\" cy=\"63\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"161\" cy=\"63\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"200\" y=\"50\" width=\"90\" height=\"26\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"209\" cy=\"41\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"209\" cy=\"85\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"221\" cy=\"41\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"221\" cy=\"85\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"239\" cy=\"41\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"239\" cy=\"85\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"251\" cy=\"41\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"251\" cy=\"85\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"230\" y1=\"50\" x2=\"230\" y2=\"76\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"269\" cy=\"41\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"269\" cy=\"85\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"281\" cy=\"41\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"281\" cy=\"85\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"260\" y1=\"50\" x2=\"260\" y2=\"76\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"191\" cy=\"63\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"299\" cy=\"63\" r=\"5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"39\" y=\"114\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1 張</text><text x=\"122\" y=\"114\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2 張</text><text x=\"245\" y=\"114\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3 張</text></svg>"
+    },
+    {
+      "id": "math-g6-core-109",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "三個人共有 60 張卡片，乙比甲多 6 張，丙比乙多 6 張。甲有幾張？",
+      "choices": [
+        "20 張",
+        "14 張",
+        "26 張",
+        "16 張"
+      ],
+      "answer": 1,
+      "explanation": "丙比甲多 6 + 6 = 12 張。拿走乙、丙多出來的 6 + 12 = 18 張，三人就一樣多，(60 − 18) ÷ 3 = 14（張）。20 是平均，也是乙的張數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-core-110",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "電話月租費 200 元，每通話 1 分鐘再加 3 元。這個月帳單是 320 元，通話幾分鐘？",
+      "choices": [
+        "107 分鐘",
+        "40 分鐘",
+        "120 分鐘",
+        "60 分鐘"
+      ],
+      "answer": 1,
+      "explanation": "先扣掉月租費：320 − 200 = 120（元），120 ÷ 3 = 40（分鐘）。120 是通話的費用，還要除以每分鐘 3 元。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-4"
+      ]
+    },
+    {
+      "id": "math-g6-core-111",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "1 + 3 = 4，1 + 3 + 5 = 9，1 + 3 + 5 + 7 = 16。照這個規律，1 + 3 + 5 + …… + 19 是多少？",
+      "choices": [
+        "90",
+        "361",
+        "81",
+        "100"
+      ],
+      "answer": 3,
+      "explanation": "加了幾個奇數，和就是幾乘以自己。從 1 到 19 有 10 個奇數，10 × 10 = 100。先數清楚有幾個數，不是用最後一個數 19 × 19。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-1",
+        "R-6-2"
+      ]
+    },
+    {
+      "id": "math-g6-hard-048",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "一艘船順流走 48 公里要 3 小時，逆流走 30 公里也要 3 小時。河水每小時流幾公里？",
+      "choices": [
+        "3 公里",
+        "6 公里",
+        "9 公里",
+        "13 公里"
+      ],
+      "answer": 0,
+      "explanation": "順流每小時 48 ÷ 3 = 16 公里，逆流每小時 30 ÷ 3 = 10 公里。兩者相差 6 公里，是水速的 2 倍，所以水速是 6 ÷ 2 = 3 公里。13 是船在靜水中的速率。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-hard-049",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "餐廳有 12 張桌子，方桌坐 4 人，圓桌坐 6 人，全部坐滿是 56 人。圓桌有幾張？",
+      "choices": [
+        "6 張",
+        "2 張",
+        "4 張",
+        "8 張"
+      ],
+      "answer": 2,
+      "explanation": "假設全部是方桌，坐 4 × 12 = 48 人，少了 56 − 48 = 8 人。每換成 1 張圓桌多 2 人，8 ÷ 2 = 4（張）。少的 8 人不能直接當成 8 張。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-hard-050",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "用一條繩子繞大樹 3 圈，還多 20 公分；繞 4 圈，就少 30 公分。這條繩子長幾公分？",
+      "choices": [
+        "170 公分",
+        "150 公分",
+        "230 公分",
+        "50 公分"
+      ],
+      "answer": 0,
+      "explanation": "多繞 1 圈，從多 20 變成少 30，所以樹圍是 20 + 30 = 50 公分，繩長是 50 × 3 + 20 = 170 公分。50 是樹圍，不是繩長。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-hard-051",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "如圖，白磚排成正方形，外面圍一圈深色磚。當深色磚剛好用了 36 塊時，裡面有幾塊白磚？",
+      "choices": [
+        "49 塊",
+        "81 塊",
+        "64 塊",
+        "36 塊"
+      ],
+      "answer": 2,
+      "explanation": "白磚每邊 n 塊時，深色磚是 4 × n + 4 塊：8、12、16……。36 − 4 = 32，32 ÷ 4 = 8，每邊 8 塊，白磚 8 × 8 = 64 塊。別忘了四個角的 4 塊深色磚。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"142\" viewBox=\"0 0 340 142\" font-family=\"sans-serif\"><rect width=\"340\" height=\"142\" fill=\"#f7efdb\"/><rect x=\"34\" y=\"34\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"34\" y=\"54\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"34\" y=\"74\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"54\" y=\"34\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"54\" y=\"54\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"54\" y=\"74\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"74\" y=\"34\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"74\" y=\"54\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"74\" y=\"74\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"122\" y=\"24\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"122\" y=\"44\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"122\" y=\"64\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"122\" y=\"84\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"142\" y=\"24\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"142\" y=\"44\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"142\" y=\"64\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"142\" y=\"84\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"162\" y=\"24\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"162\" y=\"44\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"162\" y=\"64\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"162\" y=\"84\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"182\" y=\"24\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"182\" y=\"44\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"182\" y=\"64\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"182\" y=\"84\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"226\" y=\"14\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"226\" y=\"34\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"226\" y=\"54\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"226\" y=\"74\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"226\" y=\"94\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"246\" y=\"14\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"246\" y=\"34\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"246\" y=\"54\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"246\" y=\"74\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"246\" y=\"94\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"266\" y=\"14\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"266\" y=\"34\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"266\" y=\"54\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"266\" y=\"74\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"266\" y=\"94\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"286\" y=\"14\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"286\" y=\"34\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"286\" y=\"54\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"286\" y=\"74\" width=\"20\" height=\"20\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"286\" y=\"94\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"306\" y=\"14\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"306\" y=\"34\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"306\" y=\"54\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"306\" y=\"74\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"306\" y=\"94\" width=\"20\" height=\"20\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"64\" y=\"134\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 1 圖</text><text x=\"162\" y=\"134\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 2 圖</text><text x=\"276\" y=\"134\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 3 圖</text></svg>"
+    },
+    {
+      "id": "math-g6-hard-052",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "一座鐘敲 4 下，從第 1 下到第 4 下共花 6 秒。敲 8 下，從第 1 下到第 8 下要幾秒？",
+      "choices": [
+        "13 秒",
+        "16 秒",
+        "12 秒",
+        "14 秒"
+      ],
+      "answer": 3,
+      "explanation": "敲 4 下有 3 個間隔，每個間隔 6 ÷ 3 = 2 秒；敲 8 下有 7 個間隔，2 × 7 = 14（秒）。下數變 2 倍，間隔數並不是 2 倍，所以不是 12 秒。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-hard-053",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "雞兔共 8 隻，腳共 22 隻。小光說：「假設全是兔子有 32 隻腳，多了 10 隻，10 ÷ 2 = 5，所以兔子有 5 隻。」哪裡錯了？",
+      "choices": [
+        "沒有錯，兔子就是 5 隻",
+        "5 隻是雞，兔子是 3 隻",
+        "不能假設全部都是兔子",
+        "多的腳要除以 4 才對"
+      ],
+      "answer": 1,
+      "explanation": "假設全是兔子時，多出來的腳是因為把雞當成兔子，所以 5 是雞的數量，兔子有 8 − 5 = 3 隻。檢查：3 × 4 + 5 × 2 = 22。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-hard-054",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "37 個人要過河，只有一條船，每次最多坐 5 人，而且每次都要有 1 個人把船划回來。船最少要從這一岸划去對岸幾次？",
+      "choices": [
+        "10 次",
+        "9 次",
+        "8 次",
+        "7 次"
+      ],
+      "answer": 1,
+      "explanation": "前面每次去 5 人、回 1 人，只送走 4 人；最後一次 5 人不用回來。(37 − 5) ÷ 4 = 8，再加最後一次，8 + 1 = 9（次）。37 ÷ 5 沒有想到划船回來的人。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-hard-055",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "圖中的框圈住 9 個日期，總和是 99。把框移到別的位置，9 個日期的總和變成 126，框裡最大的日期是幾日？",
+      "choices": [
+        "14 日",
+        "15 日",
+        "22 日",
+        "23 日"
+      ],
+      "answer": 2,
+      "explanation": "總和是正中間那個數的 9 倍，99 ÷ 9 = 11。126 ÷ 9 = 14，中間是 14 日，最大的在右下角，比中間多 1 又多 7：14 + 8 = 22。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"180\" viewBox=\"0 0 340 180\" font-family=\"sans-serif\"><rect width=\"340\" height=\"180\" fill=\"#f7efdb\"/><text x=\"35\" y=\"22\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">日</text><text x=\"80\" y=\"22\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">一</text><text x=\"125\" y=\"22\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">二</text><text x=\"170\" y=\"22\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">三</text><text x=\"215\" y=\"22\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">四</text><text x=\"260\" y=\"22\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">五</text><text x=\"305\" y=\"22\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">六</text><line x1=\"8\" y1=\"30\" x2=\"332\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"125\" y=\"50\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1</text><text x=\"170\" y=\"50\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"215\" y=\"50\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"260\" y=\"50\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4</text><text x=\"305\" y=\"50\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"35\" y=\"79\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"80\" y=\"79\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">7</text><text x=\"125\" y=\"79\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8</text><text x=\"170\" y=\"79\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9</text><text x=\"215\" y=\"79\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10</text><text x=\"260\" y=\"79\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">11</text><text x=\"305\" y=\"79\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"35\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">13</text><text x=\"80\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">14</text><text x=\"125\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">15</text><text x=\"170\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">16</text><text x=\"215\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">17</text><text x=\"260\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">18</text><text x=\"305\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">19</text><text x=\"35\" y=\"137\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20</text><text x=\"80\" y=\"137\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">21</text><text x=\"125\" y=\"137\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">22</text><text x=\"170\" y=\"137\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">23</text><text x=\"215\" y=\"137\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">24</text><text x=\"260\" y=\"137\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">25</text><text x=\"305\" y=\"137\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">26</text><text x=\"35\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">27</text><text x=\"80\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">28</text><text x=\"125\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">29</text><text x=\"170\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30</text><path d=\"M192 31h136v84h-136z\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"3\" stroke-linejoin=\"round\"/></svg>"
+    },
+    {
+      "id": "math-g6-hard-056",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "每 3 個空瓶可以換 1 瓶新的汽水。買 9 瓶汽水，喝完再拿空瓶去換，一直換到不能換。一共可以喝到幾瓶？",
+      "choices": [
+        "13 瓶",
+        "12 瓶",
+        "15 瓶",
+        "18 瓶"
+      ],
+      "answer": 0,
+      "explanation": "9 個空瓶換 3 瓶，喝完的 3 個空瓶再換 1 瓶，一共 9 + 3 + 1 = 13（瓶）。只換一次會算成 12 瓶，忘了換來的汽水喝完也有空瓶。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-hard-057",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "哥哥和弟弟共有 100 元。哥哥給弟弟 15 元以後，還比弟弟多 10 元。哥哥原來有幾元？",
+      "choices": [
+        "60 元",
+        "55 元",
+        "65 元",
+        "70 元"
+      ],
+      "answer": 3,
+      "explanation": "給完以後，哥哥有 (100 + 10) ÷ 2 = 55 元，再加回給出去的 15 元，55 + 15 = 70（元）。檢查：弟弟原來 30 元，給完是 55 元和 45 元，差 10 元。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-6-9"
+      ]
+    },
+    {
+      "id": "math-g6-hard-058",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "一臺機器把放進去的數變成另一個數，如表。放進 10 會出來多少？",
+      "choices": [
+        "30",
+        "90",
+        "66",
+        "102"
+      ],
+      "answer": 3,
+      "explanation": "1、4、9、16 是放進去的數乘以自己，再各加 2，就是 3、6、11、18。放進 10，得到 10 × 10 + 2 = 102。只看前兩組，會以為是乘以 3，但 3 × 3 不等於 11。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"72\" viewBox=\"0 0 340 72\" font-family=\"sans-serif\"><rect width=\"340\" height=\"72\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"45.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">放進</text><text x=\"105.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1</text><text x=\"144.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2</text><text x=\"192.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">3</text><text x=\"249.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">4</text><text x=\"307.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">10</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"45.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">出來</text><text x=\"105.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"144.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"192.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">11</text><text x=\"249.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">18</text><text x=\"307.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">？</text><line x1=\"86.6\" y1=\"4\" x2=\"86.6\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"125.2\" y1=\"4\" x2=\"125.2\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"163.7\" y1=\"4\" x2=\"163.7\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"221.1\" y1=\"4\" x2=\"221.1\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"278.6\" y1=\"4\" x2=\"278.6\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"64\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g6-hard-059",
+      "unitId": "math-6-relation",
+      "type": "choice",
+      "prompt": "甲桶有 40 公升的水，每分鐘漏掉 2 公升；乙桶有 10 公升的水，每分鐘注入 3 公升。幾分鐘後，兩桶的水一樣多？",
+      "choices": [
+        "5 分鐘",
+        "10 分鐘",
+        "6 分鐘",
+        "30 分鐘"
+      ],
+      "answer": 2,
+      "explanation": "兩桶相差 40 − 10 = 30 公升，每分鐘拉近 2 + 3 = 5 公升，30 ÷ 5 = 6（分鐘）。檢查：甲剩 40 − 12 = 28，乙有 10 + 18 = 28。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-6-4"
+      ]
+    }
+  ]
+}

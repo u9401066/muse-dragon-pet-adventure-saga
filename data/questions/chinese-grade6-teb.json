@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "chinese-g6-teb-001",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "成語「參差不齊」的「參差」，注音是下列哪一個？",
       "choices": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "chinese-g6-teb-002",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-reading",
       "type": "choice",
       "prompt": "「床前明月光，疑是地上霜。」這首詩的作者是誰？",
       "choices": [
@@ -40,7 +40,7 @@
     },
     {
       "id": "chinese-g6-teb-003",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "成語「臥薪嘗膽」的主角是下列哪一位歷史人物？",
       "choices": [
@@ -58,7 +58,7 @@
     },
     {
       "id": "chinese-g6-teb-004",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "「再接再ㄌㄧˋ」的正確寫法是下列哪一個？",
       "choices": [
@@ -76,17 +76,17 @@
     },
     {
       "id": "chinese-g6-teb-005",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-reading",
       "type": "choice",
       "prompt": "一篇文章的「主旨」指的是什麼？",
       "choices": [
         "文章的中心思想",
-        "文章的總字數",
-        "文章使用的標點",
-        "文章分成幾段"
+        "文章第一段的大意",
+        "文章裡最優美的句子",
+        "文章寫到的人物"
       ],
       "answer": 0,
-      "explanation": "主旨是作者想透過文章傳達的中心思想，是全文最重要的觀念。找主旨時要綜觀全文，特別留意開頭與結尾的關鍵句，而不是只看其中一段的細節。",
+      "explanation": "主旨是作者想透過文章傳達的中心思想，是全文最重要的觀念。找主旨時要綜觀全文，特別留意開頭與結尾的關鍵句；只看第一段，或只挑一個優美的句子，都不能代表全文。",
       "difficulty": 1,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -94,7 +94,7 @@
     },
     {
       "id": "chinese-g6-teb-006",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-reading",
       "type": "choice",
       "prompt": "古詩中的「絕句」，每一首共有幾句？",
       "choices": [
@@ -112,17 +112,17 @@
     },
     {
       "id": "chinese-g6-teb-007",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "成語「守口如瓶」用來形容什麼樣的人？",
       "choices": [
-        "酒量很好的人",
-        "嘴巴長得小巧的人",
-        "話很多停不下來的人",
+        "喝水時很小心、不會灑出來的人",
+        "吃東西特別挑嘴、很少開口的人",
+        "想到什麼就說、停不下來的人",
         "說話謹慎、能保守祕密的人"
       ],
       "answer": 3,
-      "explanation": "「守口如瓶」是說嘴巴像塞緊的瓶口一樣，形容說話謹慎、能保守祕密。這個成語是比喻用法，不能照字面解釋成嘴巴小或會喝酒。",
+      "explanation": "「守口如瓶」是說嘴巴像塞緊的瓶口一樣，形容說話謹慎、能保守祕密。這個成語是比喻用法，和喝水、吃東西沒有關係；「想到什麼就說」則正好相反。",
       "difficulty": 1,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -130,7 +130,7 @@
     },
     {
       "id": "chinese-g6-teb-008",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "成語「一暴十寒」的「暴」，注音是下列哪一個？",
       "choices": [
@@ -148,17 +148,17 @@
     },
     {
       "id": "chinese-g6-teb-009",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-reading",
       "type": "choice",
       "prompt": "文章開頭引用名言佳句，主要的作用是什麼？",
       "choices": [
         "引起讀者興趣並帶出主題",
-        "增加文章的字數",
-        "炫耀作者的學問",
-        "讓文章看起來比較長"
+        "讓讀者先知道故事的結局",
+        "介紹說這句話的人的生平",
+        "取代後面的理由和例子"
       ],
       "answer": 0,
-      "explanation": "開頭引用名言可以吸引讀者注意，並自然帶出文章的主題，是常見的寫作手法，稱為「引用法」。引用要和主題相關才有效果，單純堆砌名言反而會離題。",
+      "explanation": "開頭引用名言可以吸引讀者注意，並自然帶出文章的主題，是常見的寫作手法，稱為「引用法」。引用要和主題相關才有效果，而且後面還是要有自己的理由和例子，不能只靠名言。",
       "difficulty": 2,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -166,7 +166,7 @@
     },
     {
       "id": "chinese-g6-teb-010",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "下列哪一個句子的成語使用正確？",
       "choices": [
@@ -184,7 +184,7 @@
     },
     {
       "id": "chinese-g6-teb-011",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-reading",
       "type": "choice",
       "prompt": "「春眠不覺曉，處處聞啼鳥。」的下兩句是什麼？",
       "choices": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "chinese-g6-teb-012",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "下列哪一個詞語的用字完全正確？",
       "choices": [
@@ -220,17 +220,17 @@
     },
     {
       "id": "chinese-g6-teb-013",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-reading",
       "type": "choice",
       "prompt": "小威在網路上看到「吃某種食物就能治百病」的訊息，他最應該採取什麼做法？",
       "choices": [
-        "馬上分享給所有親友",
+        "先分享給親友，再慢慢查證",
         "先查證訊息的來源和可信度",
-        "立刻照著訊息去做",
-        "從此不再相信任何資訊"
+        "看留言說有效的人多不多",
+        "自己先試吃一點看有沒有效"
       ],
       "answer": 1,
-      "explanation": "面對來路不明的網路訊息，應該先查證來源是否可靠、有沒有科學根據，這是重要的媒體識讀素養。未經查證就轉傳可能散播錯誤訊息，完全不信任何資訊也太極端，都不是好做法。",
+      "explanation": "面對來路不明的網路訊息，應該先查證來源是否可靠、有沒有科學根據，這是重要的媒體識讀素養。未經查證就轉傳可能散播錯誤訊息；留言可能是假的，自己試吃也可能傷害身體，都不是好做法。",
       "difficulty": 2,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -238,7 +238,7 @@
     },
     {
       "id": "chinese-g6-teb-014",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "「他花了很多時間，終於說服大家接受這個計畫。」句中「說服」的「說」，注音是下列哪一個？",
       "choices": [
@@ -256,14 +256,14 @@
     },
     {
       "id": "chinese-g6-teb-015",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "成語「篳路藍縷」的意思是什麼？",
       "choices": [
-        "道路年久失修很破爛",
-        "衣服穿得破破爛爛",
-        "藍色的道路很少見",
-        "形容創業的過程非常艱辛"
+        "道路年久失修，很難通行",
+        "生活貧窮，買不起新衣服",
+        "長途旅行，走得十分疲累",
+        "開創事業的過程非常艱辛"
       ],
       "answer": 3,
       "explanation": "「篳路藍縷」原指駕著柴車、穿著破衣去開闢山林，形容創業的艱苦，常用在描述先人開墾或事業草創的階段。這個成語不能照字面解釋成道路或衣服的樣子，要記住它的比喻義。",
@@ -274,7 +274,7 @@
     },
     {
       "id": "chinese-g6-teb-016",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-reading",
       "type": "choice",
       "prompt": "古詩中的「律詩」，每一首共有幾句？",
       "choices": [
@@ -292,7 +292,7 @@
     },
     {
       "id": "chinese-g6-teb-017",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "下列哪一個選項的讀音完全正確？",
       "choices": [
@@ -310,17 +310,17 @@
     },
     {
       "id": "chinese-g6-teb-018",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-reading",
       "type": "choice",
       "prompt": "記敘文寫作中的「倒敘法」是指什麼？",
       "choices": [
-        "完全按照時間順序來寫",
-        "只寫故事的結局",
-        "一邊敘述一邊發表評論",
-        "先寫結果或後來的事，再回頭敘述經過"
+        "按照事情發生的先後順序來寫",
+        "先寫主要的事，中間插入另一件事",
+        "一邊敘述，一邊發表自己的看法",
+        "先寫後來的事，再回頭敘述經過"
       ],
       "answer": 3,
-      "explanation": "倒敘法是先寫出事情的結果或最精彩的片段，再回頭交代事情的經過，可以製造懸念、吸引讀者。按時間先後寫的是「順敘法」，兩種手法的差別在敘述的起點不同。",
+      "explanation": "倒敘法是先寫出事情的結果或最精彩的片段，再回頭交代事情的經過，可以製造懸念、吸引讀者。按時間先後寫的是「順敘法」，中間插入另一件事的是「插敘法」，差別在敘述的順序不同。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -328,17 +328,17 @@
     },
     {
       "id": "chinese-g6-teb-019",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-reading",
       "type": "choice",
       "prompt": "「石虎是臺灣珍貴的野生動物，因為棲地不斷被開發，數量急速減少。近年來許多團體推動友善農作，希望讓農民的生計與石虎的生存能夠共存。」這段文章的主旨是什麼？",
       "choices": [
-        "石虎長得很像家貓",
-        "保育石虎需要在人類生活與自然之間找到共存的方法",
-        "農民都不喜歡石虎",
-        "臺灣的石虎數量非常多"
+        "為了保護石虎，農民應該停止耕種",
+        "保育石虎，要讓人類和自然都能共存",
+        "石虎是臺灣數量最多的野生動物",
+        "石虎減少，是因為農民不喜歡牠們"
       ],
       "answer": 1,
-      "explanation": "文章先說明石虎因棲地開發而減少，再提出友善農作讓農民與石虎「共存」的做法，主旨是保育需要兼顧人類生活與自然。「數量非常多」與文意相反，其他選項文中都沒有提到，不能選。",
+      "explanation": "文章先說明石虎因棲地開發而減少，再提出友善農作讓農民與石虎「共存」的做法，主旨是保育需要兼顧人類生活與自然。文章希望農民的生計也能維持，所以不是要農民停止耕種；其他兩個選項和文意不合。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -346,14 +346,14 @@
     },
     {
       "id": "chinese-g6-teb-020",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-reading",
       "type": "choice",
       "prompt": "「誰知盤中飧，粒粒皆辛苦。」這兩句詩提醒我們什麼？",
       "choices": [
-        "吃飯要吃得又多又快",
-        "農夫很辛苦，但不需要我們幫忙",
+        "種田很辛苦，長大不要當農夫",
+        "吃飯時要慢慢吃，不要說話",
         "要珍惜食物，感謝農人的辛勞",
-        "吃完飯要把盤子洗乾淨"
+        "吃完飯，要記得把碗盤洗乾淨"
       ],
       "answer": 2,
       "explanation": "這兩句出自〈憫農詩〉，意思是碗中的每一粒飯，都是農人辛苦耕種得來的，提醒我們珍惜食物、感謝農人。讀詩句要體會它背後的道理，不能只照字面理解成吃飯或洗盤子的事。",
@@ -364,7 +364,7 @@
     },
     {
       "id": "chinese-g6-teb-021",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-rhetoric",
       "type": "choice",
       "prompt": "「春天邁著輕快的腳步走來了。」這個句子使用了下列哪一種修辭法？",
       "choices": [
@@ -382,13 +382,13 @@
     },
     {
       "id": "chinese-g6-teb-022",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "下列詞語中的量詞使用，哪一個是正確的？",
       "choices": [
-        "一「條」書",
+        "一「朵」書",
         "一「首」歌曲",
-        "一「棵」老師",
+        "一「雙」老師",
         "一「間」鉛筆"
       ],
       "answer": 1,
@@ -400,7 +400,7 @@
     },
     {
       "id": "chinese-g6-teb-023",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "「想」這個字的部首是下列哪一個？",
       "choices": [
@@ -418,7 +418,7 @@
     },
     {
       "id": "chinese-g6-teb-024",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "「慷慨」的相反詞是下列哪一個？",
       "choices": [
@@ -436,7 +436,7 @@
     },
     {
       "id": "chinese-g6-teb-025",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-rhetoric",
       "type": "choice",
       "prompt": "下列句子中，哪一句的標點符號使用完全正確？",
       "choices": [
@@ -454,7 +454,7 @@
     },
     {
       "id": "chinese-g6-teb-026",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "「日」「月」「山」「水」這些字，都是依照物體的形狀描繪出來的，屬於六書中的哪一種造字方法？",
       "choices": [
@@ -472,7 +472,7 @@
     },
     {
       "id": "chinese-g6-teb-027",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "形容一個人做事有始有終、堅持到底，可以用下列哪一個成語？",
       "choices": [
@@ -490,14 +490,14 @@
     },
     {
       "id": "chinese-g6-teb-028",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-reading",
       "type": "choice",
       "prompt": "「欲窮千里目，更上一層樓。」這兩句詩主要告訴我們什麼道理？",
       "choices": [
-        "登樓看風景其實很危險",
-        "樓層越高就會越涼快",
-        "看得越遠就越容易迷路",
-        "想要開闊眼界、追求更高的目標，就要不斷努力提升自己"
+        "登樓看風景時，要注意安全",
+        "站得越高，天氣就越涼快",
+        "看得太遠，反而容易迷路",
+        "想看得更遠，就要更加努力"
       ],
       "answer": 3,
       "explanation": "這兩句出自王之渙〈登鸛雀樓〉，字面是想看得更遠就要再登高一層，引申為想擁有更寬廣的眼界、達到更高的目標，就必須不斷精進自己。其他選項只停留在字面，沒有掌握詩句的比喻義。",
@@ -508,7 +508,7 @@
     },
     {
       "id": "chinese-g6-teb-029",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-vocab",
       "type": "choice",
       "prompt": "下列「　」中的「為」字，讀音和其他三個不同的是哪一個？",
       "choices": [
@@ -526,7 +526,7 @@
     },
     {
       "id": "chinese-g6-teb-030",
-      "unitId": "chinese-6-mixed",
+      "unitId": "chinese-III-rhetoric",
       "type": "choice",
       "prompt": "「問渠那得清如許？為有源頭活水來。」上句先發問，下句立刻自己回答，這種修辭法叫做什麼？",
       "choices": [

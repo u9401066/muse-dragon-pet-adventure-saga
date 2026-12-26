@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "chinese-g4-teb-001",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "「夜深了，大家都睡了。」句中「深」的意思是什麼？",
       "choices": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "chinese-g4-teb-002",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-measure",
       "type": "choice",
       "prompt": "「妹妹的臉紅得像蘋果。」這句話使用了什麼修辭法？",
       "choices": [
@@ -40,17 +40,17 @@
     },
     {
       "id": "chinese-g4-teb-003",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-measure",
       "type": "choice",
       "prompt": "下列哪一句使用了擬人法？",
       "choices": [
-        "今天的天空很藍。",
+        "藍藍的天空一片雲也沒有。",
         "風兒輕輕地唱著歌。",
         "他跑得像風一樣快。",
-        "今天天氣非常好。"
+        "風把樹葉吹得滿地都是。"
       ],
       "answer": 1,
-      "explanation": "「風兒唱著歌」把風當成會唱歌的人來寫，是擬人法。「他跑得像風一樣快」有比喻詞「像」，是譬喻法，兩種修辭的差別是判斷的關鍵。",
+      "explanation": "「風兒唱著歌」把風當成會唱歌的人來寫，是擬人法。「他跑得像風一樣快」有比喻詞「像」，是譬喻法；「風把樹葉吹得滿地都是」是風真的會做到的事，沒有把它當成人。",
       "difficulty": 1,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -58,14 +58,14 @@
     },
     {
       "id": "chinese-g4-teb-004",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "成語「畫蛇添足」的意思是什麼？",
       "choices": [
-        "畫畫的技術很好",
-        "蛇本來就有腳",
+        "事情做到一半，沒有把它做完",
+        "畫畫的技術很好，畫得很像",
         "多此一舉，反而把事情弄糟",
-        "做事情要仔細觀察"
+        "做事太慢，錯過了好的機會"
       ],
       "answer": 2,
       "explanation": "「畫蛇添足」出自畫蛇比賽的故事，先畫好的人多畫了腳反而輸了，比喻做多餘的事，反而弄巧成拙。使用時是批評別人做了不必要的事，不是稱讚畫技。",
@@ -76,7 +76,7 @@
     },
     {
       "id": "chinese-g4-teb-005",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-measure",
       "type": "choice",
       "prompt": "頓號「、」主要的用途是什麼？",
       "choices": [
@@ -94,7 +94,7 @@
     },
     {
       "id": "chinese-g4-teb-006",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "「明天下午學校要開會。」句中「開」的意思是什麼？",
       "choices": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "chinese-g4-teb-007",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "下列哪一個成語可以形容人非常專心？",
       "choices": [
@@ -130,17 +130,17 @@
     },
     {
       "id": "chinese-g4-teb-008",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-measure",
       "type": "choice",
       "prompt": "下列哪一句使用了譬喻法？",
       "choices": [
-        "月亮從山後出來了。",
+        "圓圓的月亮從山後出來了。",
         "月亮害羞地躲進雲裡。",
         "彎彎的月亮像一艘小船。",
-        "今天晚上的月色很美。"
+        "今晚的月亮好像比昨天圓。"
       ],
       "answer": 2,
-      "explanation": "「彎彎的月亮像一艘小船」用「像」把月亮比喻成小船，是譬喻法。「月亮害羞地躲進雲裡」是把月亮當成人來寫，屬於擬人法，要分辨兩者的不同。",
+      "explanation": "「彎彎的月亮像一艘小船」用「像」把月亮比喻成小船，是譬喻法。「好像比昨天圓」的「好像」是表示猜測，沒有把月亮比成別的東西；「月亮害羞地躲進雲裡」是把月亮當成人來寫，屬於擬人法。",
       "difficulty": 2,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -148,7 +148,7 @@
     },
     {
       "id": "chinese-g4-teb-009",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-measure",
       "type": "choice",
       "prompt": "「媽媽買了蘋果（　）香蕉（　）葡萄和芒果。」句中兩個空格應該填入哪一種標點符號？",
       "choices": [
@@ -166,17 +166,17 @@
     },
     {
       "id": "chinese-g4-teb-010",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "下列哪一個句子的成語使用正確？",
       "choices": [
         "比賽輸了，他垂頭喪氣地走回家。",
-        "他興高采烈地大哭了一場。",
-        "下課時教室吵得鴉雀無聲。",
-        "他愁眉苦臉地開懷大笑。"
+        "看完悲傷的電影，他興高采烈地擦眼淚。",
+        "下課時大家玩得很開心，教室裡鴉雀無聲。",
+        "收到想要的禮物，她愁眉苦臉地向媽媽道謝。"
       ],
       "answer": 0,
-      "explanation": "「垂頭喪氣」形容失望沮喪的樣子，用在比賽輸了的情境很恰當。其他選項都自相矛盾：「興高采烈」是高興，不會大哭；「鴉雀無聲」是非常安靜，不會吵；「愁眉苦臉」是難過的表情，不會開懷大笑。",
+      "explanation": "「垂頭喪氣」形容失望沮喪的樣子，用在比賽輸了的情境很恰當。其他選項都前後矛盾：「興高采烈」是高興，不會擦眼淚；「鴉雀無聲」是非常安靜；「愁眉苦臉」是難過的表情，和收到想要的禮物不合。",
       "difficulty": 2,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -184,7 +184,7 @@
     },
     {
       "id": "chinese-g4-teb-011",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "「打電話」的「打」，意思是什麼？",
       "choices": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "chinese-g4-teb-012",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-measure",
       "type": "choice",
       "prompt": "「小溪一路唱著歌，快樂地向前跑。」這句話把小溪當作什麼來描寫？",
       "choices": [
@@ -220,7 +220,7 @@
     },
     {
       "id": "chinese-g4-teb-013",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "成語「自相矛盾」用來形容什麼？",
       "choices": [
@@ -238,14 +238,14 @@
     },
     {
       "id": "chinese-g4-teb-014",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-reading",
       "type": "choice",
       "prompt": "「臺灣的夜市小吃遠近馳名，蚵仔煎、鹽酥雞、珍珠奶茶都深受歡迎，許多外國旅客還特地來臺灣品嘗。」這段話主要在說什麼？",
       "choices": [
-        "外國旅客都很有錢",
+        "外國旅客來臺灣，都是為了喝珍珠奶茶",
         "臺灣夜市小吃有名又受歡迎",
-        "珍珠奶茶是最好喝的飲料",
-        "夜市裡人山人海"
+        "珍珠奶茶是夜市裡最好喝的飲料",
+        "蚵仔煎和鹽酥雞是臺灣才有的小吃"
       ],
       "answer": 1,
       "explanation": "這段話先說夜市小吃有名，再舉例說明受歡迎的程度，重點是「臺灣夜市小吃有名又受歡迎」。找段落大意時，要找出能涵蓋全段的句子，而不是只看其中一個例子。",
@@ -256,7 +256,7 @@
     },
     {
       "id": "chinese-g4-teb-015",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "下列詞語中的「光」，哪一個是「完、盡」的意思？",
       "choices": [
@@ -274,17 +274,17 @@
     },
     {
       "id": "chinese-g4-teb-016",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-measure",
       "type": "choice",
       "prompt": "下列哪一句使用了「誇飾法」？",
       "choices": [
-        "弟弟的房間有點亂。",
-        "老師的聲音很宏亮。",
+        "弟弟的房間亂得找不到襪子。",
+        "老師的聲音宏亮，全班都聽得見。",
         "他的歌聲把整個屋頂都掀翻了。",
-        "妹妹笑得很開心。"
+        "妹妹笑得很開心，露出了門牙。"
       ],
       "answer": 2,
-      "explanation": "誇飾法是把事物的特點故意放大或縮小，讓句子更生動。「歌聲把屋頂掀翻」明顯超過事實，是誇大形容歌聲宏亮，屬於誇飾法；其他三個選項都只是平實的描述，沒有使用修辭。",
+      "explanation": "誇飾法是把事物的特點故意放大或縮小，讓句子更生動。「歌聲把屋頂掀翻」不可能真的發生，是誇大形容歌聲宏亮，屬於誇飾法；其他三句都是真的可能發生的事，只是照實描寫。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -292,12 +292,12 @@
     },
     {
       "id": "chinese-g4-teb-017",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-measure",
       "type": "choice",
       "prompt": "下列哪一句引號和冒號的使用完全正確？",
       "choices": [
-        "老師說，大家要準時交作業。」",
-        "老師說：大家要準時交作業。",
+        "老師說，「大家要準時交作業。",
+        "老師說：大家要準時交作業。」",
         "老師說「：大家要準時交作業。」",
         "老師說：「大家要準時交作業。」"
       ],
@@ -310,17 +310,17 @@
     },
     {
       "id": "chinese-g4-teb-018",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "成語「亡羊補牢」的意思是什麼？",
       "choices": [
         "出了問題及時補救，還不算晚",
-        "羊走丟了就再也找不回來",
-        "養羊之前要先把羊圈蓋好",
-        "做事情拖拖拉拉不積極"
+        "東西丟了，再找也找不回來",
+        "事情發生以前，就要先做好準備",
+        "做事情拖拖拉拉，錯過了時間"
       ],
       "answer": 0,
-      "explanation": "「亡羊補牢」是說羊走失後趕快修補羊圈，其他的羊就不會再丟，比喻出了差錯後及時補救，還來得及。這個成語帶有正面鼓勵的意思，提醒人犯錯後要趕快改正。",
+      "explanation": "「亡羊補牢」是說羊走失後趕快修補羊圈，其他的羊就不會再丟，比喻出了差錯後及時補救，還來得及。事情發生以前就先準備好，是「未雨綢繆」，時間點不一樣。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -328,7 +328,7 @@
     },
     {
       "id": "chinese-g4-teb-019",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "「負責」的「負」，意思是什麼？",
       "choices": [
@@ -346,14 +346,14 @@
     },
     {
       "id": "chinese-g4-teb-020",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-reading",
       "type": "choice",
       "prompt": "爸爸常說：「一分耕耘，一分收穫。」小威原本考試成績不理想，後來他每天認真複習功課，這次段考進步了十名。這個故事印證了什麼道理？",
       "choices": [
-        "天才不需要努力",
-        "考試成績全靠運氣",
+        "天生聰明，讀書就會輕鬆",
+        "考試前一天努力，就夠了",
         "努力付出就會有收穫",
-        "讀書沒有什麼用處"
+        "和別人比較，才會進步"
       ],
       "answer": 2,
       "explanation": "小威因為每天認真複習而進步，正好印證「一分耕耘，一分收穫」，也就是努力付出就會有收穫。閱讀時要把故事內容和引用的話語連結起來，找出兩者共同的道理。",
@@ -364,14 +364,14 @@
     },
     {
       "id": "chinese-g4-teb-021",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-measure",
       "type": "choice",
       "prompt": "下列量詞的使用，哪一個是正確的？",
       "choices": [
         "一顆星星",
         "一棵貓咪",
         "一隻大樓",
-        "一間西瓜"
+        "一朵西瓜"
       ],
       "answer": 0,
       "explanation": "「顆」用來計算圓形或小而成粒的東西，「一顆星星」是正確的用法。貓咪要用「隻」、大樓要用「棟」、西瓜要用「顆」或「粒」，量詞必須配合對應的名詞，不能隨便互換。",
@@ -382,7 +382,7 @@
     },
     {
       "id": "chinese-g4-teb-022",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "「花」「草」「菜」這三個字有相同的部首，這個部首和什麼最有關係？",
       "choices": [
@@ -400,7 +400,7 @@
     },
     {
       "id": "chinese-g4-teb-023",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "「勤勞」的相反詞是下列哪一個？",
       "choices": [
@@ -418,7 +418,7 @@
     },
     {
       "id": "chinese-g4-teb-024",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "下列「樂」字的讀音，哪一個和其他三個不同？",
       "choices": [
@@ -436,7 +436,7 @@
     },
     {
       "id": "chinese-g4-teb-025",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-measure",
       "type": "choice",
       "prompt": "「（　）天氣很冷，（　）他還是每天早起去運動。」空格中最適合填入的關聯詞是？",
       "choices": [
@@ -454,7 +454,7 @@
     },
     {
       "id": "chinese-g4-teb-026",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "「他做事很有恆心，從不會半（　）而廢。」空格中應該填入哪一個字才正確？",
       "choices": [
@@ -472,17 +472,17 @@
     },
     {
       "id": "chinese-g4-teb-027",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-measure",
       "type": "choice",
       "prompt": "下列句子的標點符號，哪一句使用得完全正確？",
       "choices": [
-        "我最喜歡看西遊記這本書。",
+        "我最喜歡看「西遊記」，這本書。",
         "我最喜歡看《西遊記》這本書。",
         "我最喜歡看、西遊記、這本書。",
         "我最喜歡看──西遊記──這本書。"
       ],
       "answer": 1,
-      "explanation": "書名要用書名號《》來標示，所以「《西遊記》」是正確的。頓號「、」是用來隔開並列的詞語，破折號「──」用來表示解釋或語氣的轉折，都不能拿來標示書名。",
+      "explanation": "書名要用書名號《》來標示，而且「《西遊記》」和「這本書」連在一起，中間不必停頓。頓號「、」是用來隔開並列的詞語，破折號「──」用來表示解釋或語氣的轉折，都不能拿來標示書名。",
       "difficulty": 2,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -490,7 +490,7 @@
     },
     {
       "id": "chinese-g4-teb-028",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-words",
       "type": "choice",
       "prompt": "農夫看見一隻兔子撞死在樹樁上，白白撿到了兔子，從此他天天守在樹樁旁等兔子來撞，結果田地全都荒廢了。這個故事最適合用哪一個成語來形容？",
       "choices": [
@@ -508,17 +508,17 @@
     },
     {
       "id": "chinese-g4-teb-029",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-measure",
       "type": "choice",
       "prompt": "下列哪一句使用了「排比法」？",
       "choices": [
-        "他的個子像竹竿一樣高。",
-        "小鳥在枝頭快樂地唱歌。",
+        "他的個子像竹竿一樣高，走路像風一樣快。",
+        "小鳥在枝頭快樂地唱歌，蝴蝶在花間跳舞。",
         "讀書可以增加知識，可以陶冶性情，可以開闊視野。",
-        "天空中飄著幾朵白雲。"
+        "天空中飄著幾朵白雲，草地上有幾隻小羊在吃草。"
       ],
       "answer": 2,
-      "explanation": "排比法是把三個以上結構相似的語句排在一起，用來加強語氣。「可以增加知識，可以陶冶性情，可以開闊視野」連用三個相同的句型，就是排比。「像竹竿一樣高」是譬喻，「小鳥快樂地唱歌」是擬人。",
+      "explanation": "排比法是把三個以上結構相似的語句排在一起，用來加強語氣。「可以增加知識，可以陶冶性情，可以開闊視野」連用三個相同的句型，就是排比。「像竹竿一樣高」是譬喻，「小鳥唱歌、蝴蝶跳舞」是擬人。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -526,7 +526,7 @@
     },
     {
       "id": "chinese-g4-teb-030",
-      "unitId": "chinese-4-mixed",
+      "unitId": "chinese-II-reading",
       "type": "choice",
       "prompt": "「小明看到公車來了，急忙往前跑，卻還是慢了一步，只能眼睜睜看著公車開走。他嘆了一口氣，低頭看了看手錶，皺起了眉頭。」從這段話可以推測小明現在的心情最可能是？",
       "choices": [

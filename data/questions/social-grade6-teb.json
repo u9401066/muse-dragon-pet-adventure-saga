@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "social-g6-teb-001",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-history",
       "type": "choice",
       "prompt": "清朝在甲午戰爭戰敗後簽訂馬關條約，臺灣從哪一年開始由日本統治？",
       "choices": [
@@ -22,13 +22,13 @@
     },
     {
       "id": "social-g6-teb-002",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "我國的總統是如何產生的？",
       "choices": [
         "用抽籤決定",
         "由公民直接投票選出",
-        "由立法院指定",
+        "由立法院的委員開會指定",
         "由上一任總統的子女繼承"
       ],
       "answer": 1,
@@ -40,7 +40,7 @@
     },
     {
       "id": "social-g6-teb-003",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "在我國中央政府組織中，負責制定法律、審查政府預算的機關是哪一個？",
       "choices": [
@@ -58,9 +58,9 @@
     },
     {
       "id": "social-g6-teb-004",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
-      "prompt": "依照我國現行規定，國民年滿幾歲才可以投票選舉總統？",
+      "prompt": "《中華民國憲法》第130條寫著：國民年滿幾歲，「有依法選舉之權」？",
       "choices": [
         "15歲",
         "16歲",
@@ -68,7 +68,7 @@
         "20歲"
       ],
       "answer": 3,
-      "explanation": "依據憲法規定，國民年滿20歲才有選舉權，可以投票選舉總統和各項公職人員。要注意的是，公民投票的年齡門檻是18歲，兩者的規定不同，容易混淆。",
+      "explanation": "憲法第130條寫的是年滿20歲有選舉權，年滿23歲有被選舉權。公民投票的年齡門檻是18歲，兩者不同；投票年齡是否下修常有討論，實際投票時要看中央選舉委員會當次的公告。",
       "difficulty": 1,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -76,7 +76,7 @@
     },
     {
       "id": "social-g6-teb-005",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "依照我國法律，接受國民教育對學齡兒童來說，既是權利也是什麼？",
       "choices": [
@@ -94,7 +94,7 @@
     },
     {
       "id": "social-g6-teb-006",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-history",
       "type": "choice",
       "prompt": "日治時期的臺灣總督府廳舍，就是今天的哪一棟建築？",
       "choices": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "social-g6-teb-007",
-      "unitId": "social-6-mixed",
+      "unitId": "social-6-world",
       "type": "choice",
       "prompt": "下列哪一個國際組織，主要在關心和幫助全世界的兒童？",
       "choices": [
@@ -130,7 +130,7 @@
     },
     {
       "id": "social-g6-teb-008",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-history",
       "type": "choice",
       "prompt": "日治時期設計並監造嘉南大圳，讓嘉南平原成為重要米倉的水利工程師是誰？",
       "choices": [
@@ -148,7 +148,7 @@
     },
     {
       "id": "social-g6-teb-009",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-history",
       "type": "choice",
       "prompt": "1987年，政府宣布了哪一項重要措施，成為臺灣民主化的重要里程碑？",
       "choices": [
@@ -166,7 +166,7 @@
     },
     {
       "id": "social-g6-teb-010",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "我國直轄市（例如臺北市、高雄市）的行政首長稱為什麼？",
       "choices": [
@@ -184,12 +184,12 @@
     },
     {
       "id": "social-g6-teb-011",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "關於法律的功能，下列敘述何者最正確？",
       "choices": [
         "保障人民權利並維持社會秩序",
-        "只是用來處罰小孩子",
+        "只是用來處罰犯錯的小孩子",
         "限制所有自由，對人民沒有好處",
         "只有政府官員需要遵守"
       ],
@@ -202,13 +202,13 @@
     },
     {
       "id": "social-g6-teb-012",
-      "unitId": "social-6-mixed",
+      "unitId": "social-6-world",
       "type": "choice",
       "prompt": "下列哪一個現象最能表現「全球化」的特色？",
       "choices": [
-        "人們只吃自己村莊生產的食物",
+        "人們只吃自己村莊裡生產的新鮮食物",
         "各國禁止人民出國旅行",
-        "各國之間完全不相往來",
+        "各國只使用自己國家生產的東西",
         "臺灣的珍珠奶茶在世界許多國家開店販售"
       ],
       "answer": 3,
@@ -220,14 +220,14 @@
     },
     {
       "id": "social-g6-teb-013",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "我國選舉採用「無記名投票」（選票上不寫投票人姓名），主要目的是什麼？",
       "choices": [
-        "方便快速計算票數",
+        "讓選務人員可以更快速地計算票數",
         "保障選民能自由表達意願，不受他人壓力",
         "節省選票的紙張",
-        "讓候選人知道誰投票給自己"
+        "讓候選人知道哪些人投票給自己"
       ],
       "answer": 1,
       "explanation": "無記名投票讓別人無法知道每個人投給誰，選民才能依自己的想法自由投票，不必擔心被威脅或報復。我國選舉同時採普通、平等、直接、無記名四大原則，共同保障選舉的公平。",
@@ -238,7 +238,7 @@
     },
     {
       "id": "social-g6-teb-014",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-history",
       "type": "choice",
       "prompt": "日治時期，蔣渭水等人成立什麼團體，透過演講和辦報啟發民智、爭取臺灣人的權益？",
       "choices": [
@@ -256,13 +256,13 @@
     },
     {
       "id": "social-g6-teb-015",
-      "unitId": "social-6-mixed",
+      "unitId": "social-6-world",
       "type": "choice",
       "prompt": "我國是以什麼名義加入世界貿易組織（WTO）的？",
       "choices": [
         "從未加入過WTO",
         "以聯合國會員國的身分",
-        "以觀察員身分，不能參與任何事務",
+        "以觀察員的身分，只能旁聽不能發言",
         "以「臺澎金馬個別關稅領域」的名義"
       ],
       "answer": 3,
@@ -274,14 +274,14 @@
     },
     {
       "id": "social-g6-teb-016",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "民主國家把政府權力分成行政、立法、司法等部門，主要目的是什麼？",
       "choices": [
         "避免權力過度集中，讓各部門互相監督制衡",
-        "增加公務員的人數",
-        "讓政府做事情更緩慢",
-        "方便把權力傳給特定的人"
+        "增加公務員的人數，讓更多的人都有工作做",
+        "讓每個部門都能自己決定所有的事",
+        "方便總統把權力傳給他指定的人"
       ],
       "answer": 0,
       "explanation": "權力分立讓行政、立法、司法各部門分工並互相監督，避免權力集中在少數人手中而被濫用。例如立法院可以審查行政院的預算，法院獨立審判不受干涉，這些設計都是為了保障人民的權利。",
@@ -292,14 +292,14 @@
     },
     {
       "id": "social-g6-teb-017",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-history",
       "type": "choice",
       "prompt": "1960到1970年代，臺灣經濟快速發展，主要是靠什麼方式？",
       "choices": [
-        "輸出石油賺取外匯",
-        "只依靠觀光業",
+        "開採並輸出石油，賺取大量外匯",
+        "大量開放觀光，全靠遊客的消費",
         "發展加工出口工業，產品外銷世界各地",
-        "只發展農業"
+        "把工廠改成農田，專心發展農業"
       ],
       "answer": 2,
       "explanation": "當時政府設立加工出口區，發展紡織、電子等工業，產品大量外銷，創造了「臺灣經濟奇蹟」，使臺灣名列亞洲四小龍。這段時期奠定的工業基礎，後來逐漸轉型為今日的高科技產業。",
@@ -310,7 +310,7 @@
     },
     {
       "id": "social-g6-teb-018",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "依據《兒童權利公約》的精神，學校或政府在做出與兒童有關的決定時，應該優先考量什麼？",
       "choices": [
@@ -328,7 +328,7 @@
     },
     {
       "id": "social-g6-teb-019",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "依據我國《公民投票法》，國民年滿幾歲就可以投公民投票的票？",
       "choices": [
@@ -338,7 +338,7 @@
         "18歲"
       ],
       "answer": 3,
-      "explanation": "《公民投票法》規定年滿18歲的國民即可參與公民投票，對重大政策表達意見。這比選舉總統等公職人員的20歲門檻更低，是青年參與公共事務的重要管道，兩種年齡規定要分清楚。",
+      "explanation": "《公民投票法》規定年滿18歲的國民即可參與公民投票，對重大政策表達意見。公民投票是對一件公共事務表示意見，和選出總統、市長的選舉不同，兩者的年齡規定寫在不同的法律裡，要分清楚。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -346,11 +346,11 @@
     },
     {
       "id": "social-g6-teb-020",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-history",
       "type": "choice",
       "prompt": "日治後期（中日戰爭爆發後），總督府在臺灣推行「皇民化運動」，下列何者是這項運動的內容？",
       "choices": [
-        "鼓勵臺灣人多說臺語",
+        "鼓勵臺灣人在學校多說臺語、客語",
         "鼓勵臺灣人改用日本姓名、說日語",
         "開放臺灣人自由組織政黨",
         "恢復傳統的科舉考試"
@@ -364,7 +364,7 @@
     },
     {
       "id": "social-g6-teb-021",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "臺灣本島南北狹長、山脈居中，河川大多短而急。下列哪一條是臺灣本島全長最長的河流？",
       "choices": [
@@ -382,14 +382,14 @@
     },
     {
       "id": "social-g6-teb-022",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "小華在超市買了一盒餅乾，回家後發現已經過期。依據《消費者保護法》保障消費者的精神，他最適當的做法是什麼？",
       "choices": [
-        "把餅乾丟掉並自認倒楣",
+        "把餅乾和發票丟掉，自認倒楣算了",
         "保留商品與發票，向店家反映並要求處理",
-        "偷偷放回貨架換一盒新的",
-        "在店門口大聲辱罵店員"
+        "趁店員不注意，偷偷放回架上換新的",
+        "在店門口大聲辱罵店員，要他們當眾道歉"
       ],
       "answer": 1,
       "explanation": "《消費者保護法》保障消費者的權益，買到過期或有瑕疵的商品時，可憑發票向店家要求退換貨或申訴，必要時還能向消費者服務專線求助。自認倒楣會讓自己的權益受損，辱罵店員或私自換貨則不合法也不合理，都不是正確的做法。",
@@ -400,7 +400,7 @@
     },
     {
       "id": "social-g6-teb-023",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "地球上的陸地可分為七大洲。其中面積最大、也是臺灣所在的一洲是哪一洲？",
       "choices": [
@@ -418,7 +418,7 @@
     },
     {
       "id": "social-g6-teb-024",
-      "unitId": "social-6-mixed",
+      "unitId": "social-6-society",
       "type": "choice",
       "prompt": "下圖是六年一班全班40位同學票選「最想參觀的社會領域主題」的結果。請問選擇「地圖判讀」的同學共有幾人？",
       "choices": [
@@ -437,7 +437,7 @@
     },
     {
       "id": "social-g6-teb-025",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-history",
       "type": "choice",
       "prompt": "十七世紀時，曾經占領臺灣南部，並在今天臺南一帶興建熱蘭遮城作為統治與貿易據點的是哪一個國家？",
       "choices": [
@@ -455,7 +455,7 @@
     },
     {
       "id": "social-g6-teb-026",
-      "unitId": "social-6-mixed",
+      "unitId": "social-6-society",
       "type": "choice",
       "prompt": "下圖是某社區一週回收四種材料的重量統計。請問回收重量最少的是哪一種材料？",
       "choices": [
@@ -474,14 +474,14 @@
     },
     {
       "id": "social-g6-teb-027",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "政府向人民收取的稅金（例如所得稅），主要用來做什麼？",
       "choices": [
         "交給總統個人自由使用",
-        "全部存起來永遠不動用",
-        "興建公共建設並提供教育、醫療、國防等服務",
-        "償還私人公司的欠款"
+        "全部存進銀行，永遠都不拿出來動用",
+        "興建公共建設，提供教育、醫療等服務",
+        "替經營不好的私人公司償還欠款"
       ],
       "answer": 2,
       "explanation": "人民依法納稅是應盡的義務，政府把收到的稅金用來興建道路、學校，並推動教育、醫療、國防等公共服務，讓全體人民共同享用。稅收屬於全民，不是給任何個人使用，因此依規定誠實納稅，是每個國民的責任。",
@@ -492,7 +492,7 @@
     },
     {
       "id": "social-g6-teb-028",
-      "unitId": "social-6-mixed",
+      "unitId": "social-6-society",
       "type": "choice",
       "prompt": "下圖是某地區從1960年到2020年的人口變化。從圖中判斷，這個地區的人口在2000年以後呈現什麼趨勢？",
       "choices": [
@@ -511,7 +511,7 @@
     },
     {
       "id": "social-g6-teb-029",
-      "unitId": "social-6-mixed",
+      "unitId": "social-6-society",
       "type": "choice",
       "prompt": "下圖是某社區的簡易地圖，圖上方為正北方。請問「醫院」位於「學校」的哪一個方位？",
       "choices": [
@@ -530,7 +530,7 @@
     },
     {
       "id": "social-g6-teb-030",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "北回歸線大約通過臺灣的嘉義、花蓮一帶。北回歸線以南的臺灣地區，主要屬於哪一種氣候帶？",
       "choices": [
@@ -548,7 +548,7 @@
     },
     {
       "id": "social-g6-teb-031",
-      "unitId": "social-6-mixed",
+      "unitId": "social-III-civic",
       "type": "choice",
       "prompt": "下圖是一張經緯線地圖，橫線為緯線、直線為經線。圖中「甲」地的位置最接近下列哪一組座標？",
       "choices": [
@@ -567,11 +567,11 @@
     },
     {
       "id": "social-g6-teb-032",
-      "unitId": "social-6-mixed",
+      "unitId": "social-6-world",
       "type": "choice",
       "prompt": "近年各國共同推動「永續發展」，希望在發展經濟的同時也能保護環境。下列哪一項生活行為最符合永續發展的精神？",
       "choices": [
-        "為了方便而大量使用免洗餐具",
+        "為了方便，外出時都使用免洗餐具和塑膠袋",
         "常常浪費食物並隨意丟棄",
         "長時間讓電器待機、不關電源",
         "隨手關燈、做好資源回收與節約用水"

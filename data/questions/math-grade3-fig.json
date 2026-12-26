@@ -1,0 +1,542 @@
+{
+  "subject": "math",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "math-g3-fig-001",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "看圖，數線上每一小格一樣長。箭頭指的數是多少？",
+      "choices": [
+        "3004",
+        "3500",
+        "3400",
+        "3040"
+      ],
+      "answer": 2,
+      "explanation": "3000 到 4000 分成 10 小格，每一小格是 100。箭頭在 3000 右邊第 4 格，所以是 3400。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-11",
+        "N-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"110\" viewBox=\"0 0 340 110\" font-family=\"sans-serif\"><rect width=\"340\" height=\"110\" fill=\"#f7efdb\"/><line x1=\"22\" y1=\"66\" x2=\"322\" y2=\"66\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"30\" y1=\"55\" x2=\"30\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"2.2\"/><text x=\"30\" y=\"94\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">3000</text><line x1=\"58\" y1=\"60\" x2=\"58\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"86\" y1=\"60\" x2=\"86\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"114\" y1=\"60\" x2=\"114\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"60\" x2=\"142\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"170\" y1=\"60\" x2=\"170\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"198\" y1=\"60\" x2=\"198\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"226\" y1=\"60\" x2=\"226\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"254\" y1=\"60\" x2=\"254\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"282\" y1=\"60\" x2=\"282\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"310\" y1=\"55\" x2=\"310\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"2.2\"/><text x=\"310\" y=\"94\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">4000</text><line x1=\"142\" y1=\"30\" x2=\"142\" y2=\"51\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"142,57 146.3,48.0 137.7,48.0\" fill=\"#a33b2c\"/><text x=\"142\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-002",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "看圖，鉛筆的左端對齊尺的 0。鉛筆長多少？",
+      "choices": [
+        "7 公分 5 毫米",
+        "7 公分 4 毫米",
+        "8 公分 4 毫米",
+        "4 公分 7 毫米"
+      ],
+      "answer": 1,
+      "explanation": "右端超過 7 公分，再多 4 小格，每小格是 1 毫米，所以是 7 公分 4 毫米。右端還沒有到 8，不能說 8 公分多。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-12"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"116\" viewBox=\"0 0 340 116\" font-family=\"sans-serif\"><rect width=\"340\" height=\"116\" fill=\"#f7efdb\"/><rect x=\"20\" y=\"20\" width=\"196\" height=\"22\" fill=\"#e0b04c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M216 20L242 31L216 42Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"242\" y1=\"31\" x2=\"242\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><rect x=\"9\" y=\"62\" width=\"322\" height=\"44\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M23 62v7M26 62v7M29 62v7M32 62v7M35 62v11M38 62v7M41 62v7M44 62v7M47 62v7M53 62v7M56 62v7M59 62v7M62 62v7M65 62v11M68 62v7M71 62v7M74 62v7M77 62v7M83 62v7M86 62v7M89 62v7M92 62v7M95 62v11M98 62v7M101 62v7M104 62v7M107 62v7M113 62v7M116 62v7M119 62v7M122 62v7M125 62v11M128 62v7M131 62v7M134 62v7M137 62v7M143 62v7M146 62v7M149 62v7M152 62v7M155 62v11M158 62v7M161 62v7M164 62v7M167 62v7M173 62v7M176 62v7M179 62v7M182 62v7M185 62v11M188 62v7M191 62v7M194 62v7M197 62v7M203 62v7M206 62v7M209 62v7M212 62v7M215 62v11M218 62v7M221 62v7M224 62v7M227 62v7M233 62v7M236 62v7M239 62v7M242 62v7M245 62v11M248 62v7M251 62v7M254 62v7M257 62v7M263 62v7M266 62v7M269 62v7M272 62v7M275 62v11M278 62v7M281 62v7M284 62v7M287 62v7M293 62v7M296 62v7M299 62v7M302 62v7M305 62v11M308 62v7M311 62v7M314 62v7M317 62v7\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><path d=\"M20 62v16M50 62v16M80 62v16M110 62v16M140 62v16M170 62v16M200 62v16M230 62v16M260 62v16M290 62v16M320 62v16\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"95\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"50\" y=\"95\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">1</text><text x=\"80\" y=\"95\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"110\" y=\"95\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"140\" y=\"95\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">4</text><text x=\"170\" y=\"95\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"200\" y=\"95\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"230\" y=\"95\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">7</text><text x=\"260\" y=\"95\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">8</text><text x=\"290\" y=\"95\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">9</text><text x=\"320\" y=\"95\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">10</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-003",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "看圖中的四個角。比直角大的角叫做「鈍角」。哪一個角是鈍角？",
+      "choices": [
+        "乙",
+        "甲",
+        "丁",
+        "丙"
+      ],
+      "answer": 3,
+      "explanation": "鈍角比直角大。甲和丁都比直角小，是銳角；乙是直角；丙張得比直角開，是鈍角。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-13",
+        "S-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"150\" viewBox=\"0 0 340 150\" font-family=\"sans-serif\"><rect width=\"340\" height=\"150\" fill=\"#f7efdb\"/><path d=\"M80 100L14 100L64.6 57.6\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"14\" cy=\"100\" r=\"3\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"28\" y=\"124\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><path d=\"M162 100L100 100L100 38\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"100\" cy=\"100\" r=\"3\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"114\" y=\"124\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><path d=\"M254 100L208 100L178.4 64.8\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"208\" cy=\"100\" r=\"3\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"222\" y=\"124\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><path d=\"M330 100L268 100L294.2 43.8\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"268\" cy=\"100\" r=\"3\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"282\" y=\"124\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-004",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "看圖，一個圓形蛋糕平分成幾塊，塗色的部分表示吃掉的。吃掉的是整個蛋糕的幾分之幾？",
+      "choices": [
+        "3/8",
+        "3/5",
+        "8/3",
+        "5/8"
+      ],
+      "answer": 0,
+      "explanation": "蛋糕平分成 8 塊，吃掉 3 塊，所以是 3/8。3/5 是拿吃掉的和剩下的來比，不是和整個蛋糕比。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-9"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"160\" viewBox=\"0 0 340 160\" font-family=\"sans-serif\"><rect width=\"340\" height=\"160\" fill=\"#f7efdb\"/><path d=\"M170 80L170 10A70 70 0 0 1 219.5 30.5Z\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M170 80L219.5 30.5A70 70 0 0 1 240 80Z\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M170 80L240 80A70 70 0 0 1 219.5 129.5Z\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M170 80L219.5 129.5A70 70 0 0 1 170 150Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M170 80L170 150A70 70 0 0 1 120.5 129.5Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M170 80L120.5 129.5A70 70 0 0 1 100 80Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M170 80L100 80A70 70 0 0 1 120.5 30.5Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M170 80L120.5 30.5A70 70 0 0 1 170 10Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/></svg>"
+    },
+    {
+      "id": "math-g3-fig-005",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "看圖，一條紙條平分成 10 格。塗色的部分用小數表示，是多少條？",
+      "choices": [
+        "7",
+        "0.7",
+        "0.3",
+        "1.7"
+      ],
+      "answer": 1,
+      "explanation": "平分成 10 格，每一格是 0.1 條，塗了 7 格是 0.7 條。0.3 是沒有塗色的部分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"70\" viewBox=\"0 0 340 70\" font-family=\"sans-serif\"><rect width=\"340\" height=\"70\" fill=\"#f7efdb\"/><rect x=\"20\" y=\"16\" width=\"30\" height=\"38\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"50\" y=\"16\" width=\"30\" height=\"38\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"80\" y=\"16\" width=\"30\" height=\"38\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"110\" y=\"16\" width=\"30\" height=\"38\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"140\" y=\"16\" width=\"30\" height=\"38\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"170\" y=\"16\" width=\"30\" height=\"38\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"200\" y=\"16\" width=\"30\" height=\"38\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"230\" y=\"16\" width=\"30\" height=\"38\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"260\" y=\"16\" width=\"30\" height=\"38\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"290\" y=\"16\" width=\"30\" height=\"38\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/></svg>"
+    },
+    {
+      "id": "math-g3-fig-006",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "看下表，三年級一共有幾個人選「躲避球」？",
+      "choices": [
+        "26 人",
+        "13 人",
+        "29 人",
+        "16 人"
+      ],
+      "answer": 2,
+      "explanation": "躲避球那一列，男生 16 人，女生 13 人，16 + 13 = 29。只看其中一格，就會漏掉另一半的人。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"65.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">最喜歡的球類</text><text x=\"179.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">男生（人）</text><text x=\"283.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">女生（人）</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"65.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">躲避球</text><text x=\"179.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">16</text><text x=\"283.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">13</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"65.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">籃球</text><text x=\"179.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"283.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">7</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"65.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">桌球</text><text x=\"179.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8</text><text x=\"283.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">14</text><line x1=\"127\" y1=\"4\" x2=\"127\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"231.5\" y1=\"4\" x2=\"231.5\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-fig-007",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "看圖，每一盒裝的蛋都一樣多。照這樣裝，9 盒一共有幾顆蛋？",
+      "choices": [
+        "54 顆",
+        "18 顆",
+        "45 顆",
+        "15 顆"
+      ],
+      "answer": 0,
+      "explanation": "圖中一盒有 2 排，每排 3 顆，是 6 顆，6 × 9 = 54。18 是圖上看到的三盒的數量，不是九盒。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-3",
+        "N-3-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"96\" viewBox=\"0 0 340 96\" font-family=\"sans-serif\"><rect width=\"340\" height=\"96\" fill=\"#f7efdb\"/><rect x=\"14\" y=\"12\" width=\"96\" height=\"70\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"32\" cy=\"31\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"62\" cy=\"31\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"92\" cy=\"31\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"32\" cy=\"63\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"62\" cy=\"63\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"92\" cy=\"63\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"122\" y=\"12\" width=\"96\" height=\"70\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"140\" cy=\"31\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"170\" cy=\"31\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"200\" cy=\"31\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"140\" cy=\"63\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"170\" cy=\"63\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"200\" cy=\"63\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"230\" y=\"12\" width=\"96\" height=\"70\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"248\" cy=\"31\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"278\" cy=\"31\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"308\" cy=\"31\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"248\" cy=\"63\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"278\" cy=\"63\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"308\" cy=\"63\" rx=\"10\" ry=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-fig-008",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "看下表的錢幣。這些錢一共是多少元？",
+      "choices": [
+        "2350 元",
+        "21350 元",
+        "3305 元",
+        "3350 元"
+      ],
+      "answer": 3,
+      "explanation": "2 張 1000 元是 2000 元，13 個 100 元是 1300 元，5 個 10 元是 50 元，合起來是 3350 元。滿 10 個 100 要換成 1 個 1000，不能把 13 直接寫進數字裡。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"99.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">錢幣</text><text x=\"265.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">數量</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"99.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1000 元</text><text x=\"265.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2 張</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"99.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">100 元</text><text x=\"265.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">13 張</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"99.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">10 元</text><text x=\"265.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5 個</text><line x1=\"194.7\" y1=\"4\" x2=\"194.7\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-fig-009",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "看圖中的水。要裝滿到 1 公升，還要再倒進多少毫升？",
+      "choices": [
+        "700 毫升",
+        "300 毫升",
+        "30 毫升",
+        "3 毫升"
+      ],
+      "answer": 1,
+      "explanation": "1000 毫升分成 10 格，每格 100 毫升，水面在第 7 格，是 700 毫升。1 公升是 1000 毫升，1000 − 700 = 300。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-15"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><rect x=\"112\" y=\"62\" width=\"66\" height=\"84\" fill=\"#a9c3d1\"/><path d=\"M110 14V146H180V14\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line x1=\"158\" y1=\"134\" x2=\"180\" y2=\"134\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"158\" y1=\"122\" x2=\"180\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"158\" y1=\"110\" x2=\"180\" y2=\"110\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"158\" y1=\"98\" x2=\"180\" y2=\"98\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"158\" y1=\"86\" x2=\"180\" y2=\"86\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"158\" y1=\"74\" x2=\"180\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"158\" y1=\"62\" x2=\"180\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"158\" y1=\"50\" x2=\"180\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"158\" y1=\"38\" x2=\"180\" y2=\"38\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"158\" y1=\"26\" x2=\"180\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"1.6\"/><text x=\"186\" y=\"31\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">1000</text><text x=\"186\" y=\"151\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">0</text><text x=\"186\" y=\"14\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">毫升</text><text x=\"145\" y=\"170\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">量杯</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-010",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "看圖中塗色的圖形，它的面積是多少平方公分？",
+      "choices": [
+        "15 平方公分",
+        "14 平方公分",
+        "16 平方公分",
+        "13 平方公分"
+      ],
+      "answer": 3,
+      "explanation": "一格是 1 平方公分。上面兩排各 2 格是 4，下面兩排是 5 + 4 = 9，一共 13 平方公分。一排一排數，才不會漏掉或重複。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-14"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><rect x=\"64\" y=\"8\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"94\" y=\"8\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"64\" y=\"38\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"94\" y=\"38\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"64\" y=\"68\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"94\" y=\"68\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"124\" y=\"68\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"154\" y=\"68\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"184\" y=\"68\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"64\" y=\"98\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"94\" y=\"98\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"124\" y=\"98\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"154\" y=\"98\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><line x1=\"34\" y1=\"8\" x2=\"34\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"64\" y1=\"8\" x2=\"64\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"94\" y1=\"8\" x2=\"94\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"124\" y1=\"8\" x2=\"124\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"154\" y1=\"8\" x2=\"154\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"184\" y1=\"8\" x2=\"184\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"214\" y1=\"8\" x2=\"214\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"244\" y1=\"8\" x2=\"244\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"274\" y1=\"8\" x2=\"274\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"304\" y1=\"8\" x2=\"304\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"34\" y1=\"8\" x2=\"304\" y2=\"8\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"34\" y1=\"38\" x2=\"304\" y2=\"38\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"34\" y1=\"68\" x2=\"304\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"34\" y1=\"98\" x2=\"304\" y2=\"98\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"34\" y1=\"128\" x2=\"304\" y2=\"128\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"34\" y1=\"158\" x2=\"304\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><text x=\"170\" y=\"180\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">每一小格的邊長是 1 公分</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-011",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "小芸說：「圖中乙的邊比較長，所以乙角比較大。」哪一個說法才正確？",
+      "choices": [
+        "兩個角一樣大，因為都有兩條邊",
+        "乙角比較大，因為兩邊畫得比較長",
+        "甲角比較大，因為兩邊張得比較開",
+        "沒辦法比較，因為邊長不一樣"
+      ],
+      "answer": 2,
+      "explanation": "角的大小看兩條邊張開的程度，和邊畫多長沒有關係。甲的邊雖然短，但是張得比較開，所以比較大。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-13",
+        "S-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"150\" viewBox=\"0 0 340 150\" font-family=\"sans-serif\"><rect width=\"340\" height=\"150\" fill=\"#f7efdb\"/><path d=\"M110 104L60 104L77.1 57\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"60\" cy=\"104\" r=\"3\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"74\" y=\"128\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><path d=\"M298 104L180 104L273 31.4\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><circle cx=\"180\" cy=\"104\" r=\"3\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"194\" y=\"128\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-012",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "看圖中的四個圖形。哪一個圖的塗色部分，是整個圖形的 1/4？",
+      "choices": [
+        "丙",
+        "乙",
+        "丁",
+        "甲"
+      ],
+      "answer": 0,
+      "explanation": "丙平分成一樣大的 4 份，塗了 1 份。甲雖然有 4 塊，但是大小不同；乙平分成 3 份；丁塗了 2 份，不是 1 份。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-9"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"128\" viewBox=\"0 0 340 128\" font-family=\"sans-serif\"><rect width=\"340\" height=\"128\" fill=\"#f7efdb\"/><path d=\"M46 50L46 12A38 38 0 0 1 46 88Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M46 50L46 88A38 38 0 0 1 13.1 69Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M46 50L13.1 69A38 38 0 0 1 13.1 31Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M46 50L13.1 31A38 38 0 0 1 46 12Z\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"46\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><path d=\"M128 50L128 12A38 38 0 0 1 160.9 69Z\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M128 50L160.9 69A38 38 0 0 1 95.1 69Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M128 50L95.1 69A38 38 0 0 1 128 12Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"128\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><path d=\"M210 50L210 12A38 38 0 0 1 248 50Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M210 50L248 50A38 38 0 0 1 210 88Z\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M210 50L210 88A38 38 0 0 1 172 50Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M210 50L172 50A38 38 0 0 1 210 12Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"210\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><path d=\"M292 50L292 12A38 38 0 0 1 330 50Z\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M292 50L330 50A38 38 0 0 1 292 88Z\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M292 50L292 88A38 38 0 0 1 254 50Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M292 50L254 50A38 38 0 0 1 292 12Z\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"292\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-013",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "看圖，一盒有 12 格，原本裝滿了蛋。被拿走的蛋是一盒的幾分之幾？",
+      "choices": [
+        "5/12",
+        "5/7",
+        "1/5",
+        "7/12"
+      ],
+      "answer": 0,
+      "explanation": "一盒 12 格，還有 7 顆蛋，拿走 12 − 7 = 5 顆，所以是 5/12。7/12 是剩下的部分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-9"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"116\" viewBox=\"0 0 340 116\" font-family=\"sans-serif\"><rect width=\"340\" height=\"116\" fill=\"#f7efdb\"/><rect x=\"40\" y=\"10\" width=\"260\" height=\"96\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"62\" cy=\"34\" rx=\"13\" ry=\"17\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"105\" cy=\"34\" rx=\"13\" ry=\"17\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><ellipse cx=\"148\" cy=\"34\" rx=\"13\" ry=\"17\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"191\" cy=\"34\" rx=\"13\" ry=\"17\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"234\" cy=\"34\" rx=\"13\" ry=\"17\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><ellipse cx=\"277\" cy=\"34\" rx=\"13\" ry=\"17\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"62\" cy=\"82\" rx=\"13\" ry=\"17\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><ellipse cx=\"105\" cy=\"82\" rx=\"13\" ry=\"17\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"148\" cy=\"82\" rx=\"13\" ry=\"17\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"191\" cy=\"82\" rx=\"13\" ry=\"17\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/><ellipse cx=\"234\" cy=\"82\" rx=\"13\" ry=\"17\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"277\" cy=\"82\" rx=\"13\" ry=\"17\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-dasharray=\"3 3\"/></svg>"
+    },
+    {
+      "id": "math-g3-fig-014",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "看圖，數線上箭頭指的數是多少？",
+      "choices": [
+        "3.2",
+        "2.03",
+        "2.3",
+        "1.3"
+      ],
+      "answer": 2,
+      "explanation": "1 到 2 分成 10 格，每格是 0.1。箭頭在 2 的右邊第 3 格，所以是 2.3。從 1 開始數，才會誤答成 1.3。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "N-3-11"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"110\" viewBox=\"0 0 340 110\" font-family=\"sans-serif\"><rect width=\"340\" height=\"110\" fill=\"#f7efdb\"/><line x1=\"22\" y1=\"66\" x2=\"322\" y2=\"66\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"30\" y1=\"55\" x2=\"30\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"2.2\"/><text x=\"30\" y=\"94\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">1</text><line x1=\"44\" y1=\"60\" x2=\"44\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"58\" y1=\"60\" x2=\"58\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"72\" y1=\"60\" x2=\"72\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"86\" y1=\"60\" x2=\"86\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"100\" y1=\"60\" x2=\"100\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"114\" y1=\"60\" x2=\"114\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"128\" y1=\"60\" x2=\"128\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"60\" x2=\"142\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"156\" y1=\"60\" x2=\"156\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"170\" y1=\"55\" x2=\"170\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"2.2\"/><text x=\"170\" y=\"94\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">2</text><line x1=\"184\" y1=\"60\" x2=\"184\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"198\" y1=\"60\" x2=\"198\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"212\" y1=\"60\" x2=\"212\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"226\" y1=\"60\" x2=\"226\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"240\" y1=\"60\" x2=\"240\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"254\" y1=\"60\" x2=\"254\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"268\" y1=\"60\" x2=\"268\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"282\" y1=\"60\" x2=\"282\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"296\" y1=\"60\" x2=\"296\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"310\" y1=\"55\" x2=\"310\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"2.2\"/><text x=\"310\" y=\"94\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">3</text><line x1=\"212\" y1=\"30\" x2=\"212\" y2=\"51\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"212,57 216.3,48.0 207.7,48.0\" fill=\"#a33b2c\"/><text x=\"212\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-015",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "看圖，用火柴棒排正方形。照這樣排下去，排 6 個正方形要用幾根？",
+      "choices": [
+        "22 根",
+        "19 根",
+        "24 根",
+        "18 根"
+      ],
+      "answer": 1,
+      "explanation": "1 個用 4 根，以後每多一個只要加 3 根，4 + 3 × 5 = 19。24 是把每個正方形都當成 4 根，忘了相鄰的共用一根。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"96\" viewBox=\"0 0 340 96\" font-family=\"sans-serif\"><rect width=\"340\" height=\"96\" fill=\"#f7efdb\"/><line x1=\"14\" y1=\"16\" x2=\"14\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"52\" y1=\"16\" x2=\"52\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"18\" y1=\"14\" x2=\"48\" y2=\"14\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"18\" y1=\"52\" x2=\"48\" y2=\"52\" stroke=\"#a33b2c\" stroke-width=\"4\"/><text x=\"33\" y=\"82\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">1 個</text><line x1=\"88\" y1=\"16\" x2=\"88\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"126\" y1=\"16\" x2=\"126\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"164\" y1=\"16\" x2=\"164\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"92\" y1=\"14\" x2=\"122\" y2=\"14\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"92\" y1=\"52\" x2=\"122\" y2=\"52\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"130\" y1=\"14\" x2=\"160\" y2=\"14\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"130\" y1=\"52\" x2=\"160\" y2=\"52\" stroke=\"#a33b2c\" stroke-width=\"4\"/><text x=\"126\" y=\"82\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">2 個</text><line x1=\"200\" y1=\"16\" x2=\"200\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"238\" y1=\"16\" x2=\"238\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"276\" y1=\"16\" x2=\"276\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"314\" y1=\"16\" x2=\"314\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"204\" y1=\"14\" x2=\"234\" y2=\"14\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"204\" y1=\"52\" x2=\"234\" y2=\"52\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"242\" y1=\"14\" x2=\"272\" y2=\"14\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"242\" y1=\"52\" x2=\"272\" y2=\"52\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"280\" y1=\"14\" x2=\"310\" y2=\"14\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"280\" y1=\"52\" x2=\"310\" y2=\"52\" stroke=\"#a33b2c\" stroke-width=\"4\"/><text x=\"257\" y=\"82\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">3 個</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-016",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "看下表，媽媽買 4 枝彩色筆和 1 本筆記本，付 200 元，應該找回多少元？",
+      "choices": [
+        "75 元",
+        "165 元",
+        "135 元",
+        "65 元"
+      ],
+      "answer": 3,
+      "explanation": "4 枝彩色筆 25 × 4 = 100 元，加筆記本 35 元是 135 元，200 − 135 = 65。135 是要付的錢，還要再算找回的錢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-7",
+        "N-3-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"66.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">文具</text><text x=\"232.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">價錢</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"66.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">彩色筆</text><text x=\"232.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">一枝 25 元</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"66.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">筆記本</text><text x=\"232.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">一本 35 元</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"66.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">膠水</text><text x=\"232.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">一瓶 18 元</text><line x1=\"128.7\" y1=\"4\" x2=\"128.7\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-fig-017",
+      "unitId": "math-3-number",
+      "type": "choice",
+      "prompt": "看圖中的兩條數線。甲和乙兩個箭頭指的數，哪一個比較大？大多少？",
+      "choices": [
+        "一樣大",
+        "乙大，大 100",
+        "甲大，大 3",
+        "甲大，大 300"
+      ],
+      "answer": 1,
+      "explanation": "上面每格是 100，甲是 700；下面每格是 200，乙是 800。甲的位置雖然比較右邊，但是兩條數線每格代表的數不一樣，要先看一格是多少。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-11"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><line x1=\"22\" y1=\"56\" x2=\"322\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"30\" y1=\"45\" x2=\"30\" y2=\"67\" stroke=\"#33251a\" stroke-width=\"2.2\"/><text x=\"30\" y=\"84\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">0</text><line x1=\"58\" y1=\"50\" x2=\"58\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"86\" y1=\"50\" x2=\"86\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"114\" y1=\"50\" x2=\"114\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"50\" x2=\"142\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"170\" y1=\"50\" x2=\"170\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"198\" y1=\"50\" x2=\"198\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"226\" y1=\"50\" x2=\"226\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"254\" y1=\"50\" x2=\"254\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"282\" y1=\"50\" x2=\"282\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"310\" y1=\"45\" x2=\"310\" y2=\"67\" stroke=\"#33251a\" stroke-width=\"2.2\"/><text x=\"310\" y=\"84\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">1000</text><line x1=\"226\" y1=\"20\" x2=\"226\" y2=\"41\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"226,47 230.3,38.0 221.7,38.0\" fill=\"#a33b2c\"/><text x=\"226\" y=\"15\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"22\" y1=\"140\" x2=\"322\" y2=\"140\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"30\" y1=\"129\" x2=\"30\" y2=\"151\" stroke=\"#33251a\" stroke-width=\"2.2\"/><text x=\"30\" y=\"168\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">0</text><line x1=\"58\" y1=\"134\" x2=\"58\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"86\" y1=\"134\" x2=\"86\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"114\" y1=\"134\" x2=\"114\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"134\" x2=\"142\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"170\" y1=\"134\" x2=\"170\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"198\" y1=\"134\" x2=\"198\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"226\" y1=\"134\" x2=\"226\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"254\" y1=\"134\" x2=\"254\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"282\" y1=\"134\" x2=\"282\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"310\" y1=\"129\" x2=\"310\" y2=\"151\" stroke=\"#33251a\" stroke-width=\"2.2\"/><text x=\"310\" y=\"168\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">2000</text><line x1=\"142\" y1=\"104\" x2=\"142\" y2=\"125\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"142,131 146.3,122.0 137.7,122.0\" fill=\"#a33b2c\"/><text x=\"142\" y=\"99\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-018",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "看圖中的兩條緞帶。甲比乙長多少？",
+      "choices": [
+        "1 公分 3 毫米",
+        "一樣長",
+        "2 公分 3 毫米",
+        "7 毫米"
+      ],
+      "answer": 0,
+      "explanation": "甲從 1 到 7 公分 5 毫米，長 6 公分 5 毫米；乙從 3 到 8 公分 2 毫米，長 5 公分 2 毫米，相差 1 公分 3 毫米。只比右端會看成乙比較長，因為左端沒有對齊 0。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-12"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"150\" viewBox=\"0 0 340 150\" font-family=\"sans-serif\"><rect width=\"340\" height=\"150\" fill=\"#f7efdb\"/><rect x=\"50\" y=\"14\" width=\"195\" height=\"20\" fill=\"#d9b48a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"147\" y=\"30\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"110\" y=\"50\" width=\"156\" height=\"20\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"188\" y=\"66\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"50\" y1=\"34\" x2=\"50\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line x1=\"245\" y1=\"34\" x2=\"245\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line x1=\"110\" y1=\"70\" x2=\"110\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><line x1=\"266\" y1=\"70\" x2=\"266\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"1\" stroke-dasharray=\"3 3\"/><rect x=\"9\" y=\"92\" width=\"322\" height=\"44\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M23 92v7M26 92v7M29 92v7M32 92v7M35 92v11M38 92v7M41 92v7M44 92v7M47 92v7M53 92v7M56 92v7M59 92v7M62 92v7M65 92v11M68 92v7M71 92v7M74 92v7M77 92v7M83 92v7M86 92v7M89 92v7M92 92v7M95 92v11M98 92v7M101 92v7M104 92v7M107 92v7M113 92v7M116 92v7M119 92v7M122 92v7M125 92v11M128 92v7M131 92v7M134 92v7M137 92v7M143 92v7M146 92v7M149 92v7M152 92v7M155 92v11M158 92v7M161 92v7M164 92v7M167 92v7M173 92v7M176 92v7M179 92v7M182 92v7M185 92v11M188 92v7M191 92v7M194 92v7M197 92v7M203 92v7M206 92v7M209 92v7M212 92v7M215 92v11M218 92v7M221 92v7M224 92v7M227 92v7M233 92v7M236 92v7M239 92v7M242 92v7M245 92v11M248 92v7M251 92v7M254 92v7M257 92v7M263 92v7M266 92v7M269 92v7M272 92v7M275 92v11M278 92v7M281 92v7M284 92v7M287 92v7M293 92v7M296 92v7M299 92v7M302 92v7M305 92v11M308 92v7M311 92v7M314 92v7M317 92v7\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"0.8\" stroke-linejoin=\"round\"/><path d=\"M20 92v16M50 92v16M80 92v16M110 92v16M140 92v16M170 92v16M200 92v16M230 92v16M260 92v16M290 92v16M320 92v16\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><text x=\"20\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"50\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">1</text><text x=\"80\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"110\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"140\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">4</text><text x=\"170\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"200\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"230\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">7</text><text x=\"260\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">8</text><text x=\"290\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">9</text><text x=\"320\" y=\"125\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">10</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-019",
+      "unitId": "math-3-measure",
+      "type": "choice",
+      "prompt": "看圖中的兩個量杯。把甲、乙的水倒在一起，一共有多少毫升？",
+      "choices": [
+        "500 毫升",
+        "600 毫升",
+        "700 毫升",
+        "1000 毫升"
+      ],
+      "answer": 2,
+      "explanation": "甲杯 500 毫升分 5 格，每格 100，水有 300 毫升；乙杯 1000 毫升分 5 格，每格 200，水有 400 毫升，一共 700。把兩杯都當成每格 100，就會答成 500。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-15"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><rect x=\"42\" y=\"74\" width=\"66\" height=\"72\" fill=\"#a9c3d1\"/><path d=\"M40 14V146H110V14\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line x1=\"88\" y1=\"122\" x2=\"110\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"88\" y1=\"98\" x2=\"110\" y2=\"98\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"88\" y1=\"74\" x2=\"110\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"88\" y1=\"50\" x2=\"110\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"88\" y1=\"26\" x2=\"110\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"1.6\"/><text x=\"116\" y=\"31\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">500</text><text x=\"116\" y=\"151\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">0</text><text x=\"116\" y=\"14\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">毫升</text><text x=\"75\" y=\"170\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"202\" y=\"98\" width=\"66\" height=\"48\" fill=\"#a9c3d1\"/><path d=\"M200 14V146H270V14\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line x1=\"248\" y1=\"122\" x2=\"270\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"248\" y1=\"98\" x2=\"270\" y2=\"98\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"248\" y1=\"74\" x2=\"270\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"248\" y1=\"50\" x2=\"270\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"248\" y1=\"26\" x2=\"270\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"1.6\"/><text x=\"276\" y=\"31\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">1000</text><text x=\"276\" y=\"151\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">0</text><text x=\"276\" y=\"14\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">毫升</text><text x=\"235\" y=\"170\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-020",
+      "unitId": "math-3-shape",
+      "type": "choice",
+      "prompt": "看圖中塗色的圖形，它的面積是多少平方公分？",
+      "choices": [
+        "8 平方公分",
+        "12 平方公分",
+        "9 平方公分",
+        "10 平方公分"
+      ],
+      "answer": 3,
+      "explanation": "完整的有 8 格。另外 4 個三角形都是半格，兩個拼成一格，共 2 格，8 + 2 = 10。把半格也算成一格，就會答成 12。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-14"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><rect x=\"94\" y=\"38\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"124\" y=\"38\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"154\" y=\"38\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"184\" y=\"38\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"94\" y=\"68\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"124\" y=\"68\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"154\" y=\"68\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><rect x=\"184\" y=\"68\" width=\"30\" height=\"30\" fill=\"#d9b48a\"/><path d=\"M94 38L94 68L64 68Z\" fill=\"#d9b48a\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M214 38L244 68L214 68Z\" fill=\"#d9b48a\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M64 68L94 68L94 98Z\" fill=\"#d9b48a\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M214 68L244 68L214 98Z\" fill=\"#d9b48a\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"34\" y1=\"8\" x2=\"34\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"64\" y1=\"8\" x2=\"64\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"94\" y1=\"8\" x2=\"94\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"124\" y1=\"8\" x2=\"124\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"154\" y1=\"8\" x2=\"154\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"184\" y1=\"8\" x2=\"184\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"214\" y1=\"8\" x2=\"214\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"244\" y1=\"8\" x2=\"244\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"274\" y1=\"8\" x2=\"274\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"304\" y1=\"8\" x2=\"304\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"34\" y1=\"8\" x2=\"304\" y2=\"8\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"34\" y1=\"38\" x2=\"304\" y2=\"38\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"34\" y1=\"68\" x2=\"304\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"34\" y1=\"98\" x2=\"304\" y2=\"98\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"34\" y1=\"128\" x2=\"304\" y2=\"128\" stroke=\"#33251a\" stroke-width=\"0.9\"/><line x1=\"34\" y1=\"158\" x2=\"304\" y2=\"158\" stroke=\"#33251a\" stroke-width=\"0.9\"/><text x=\"170\" y=\"180\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">每一小格的邊長是 1 公分</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-021",
+      "unitId": "math-3-muldiv",
+      "type": "choice",
+      "prompt": "看圖，甲、乙兩條繩子合起來長 96 公分。乙繩長幾公分？",
+      "choices": [
+        "72 公分",
+        "32 公分",
+        "64 公分",
+        "24 公分"
+      ],
+      "answer": 0,
+      "explanation": "甲是 1 段，乙是一樣長的 3 段，一共 4 段，96 ÷ 4 = 24，乙有 3 段，24 × 3 = 72。只用 96 ÷ 3，是忘了把甲也算進去。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-7",
+        "N-3-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"110\" viewBox=\"0 0 340 110\" font-family=\"sans-serif\"><rect width=\"340\" height=\"110\" fill=\"#f7efdb\"/><text x=\"18\" y=\"36\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"40\" y=\"18\" width=\"72\" height=\"26\" fill=\"#d9b48a\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"18\" y=\"84\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"40\" y=\"66\" width=\"72\" height=\"26\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"112\" y=\"66\" width=\"72\" height=\"26\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"184\" y=\"66\" width=\"72\" height=\"26\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"296\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">共 96 公分</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-022",
+      "unitId": "math-3-fraction",
+      "type": "choice",
+      "prompt": "看圖，兩條紙條一樣長。甲塗了 2/6，乙塗了 2/8。小傑說：「都塗 2 份，所以一樣多。」哪一個說法才正確？",
+      "choices": [
+        "甲塗得多，所以甲這條紙條比較長",
+        "乙塗得多，分的份數多，每份比較大",
+        "一樣多，兩條都剛好塗了 2 份",
+        "甲塗得多，分的份數少，每份比較大"
+      ],
+      "answer": 3,
+      "explanation": "同樣長的紙條，分成 6 份的一份，比分成 8 份的一份長。都塗 2 份時，甲就比較多。比分數時，不能只看塗了幾份。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-9"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"112\" viewBox=\"0 0 340 112\" font-family=\"sans-serif\"><rect width=\"340\" height=\"112\" fill=\"#f7efdb\"/><text x=\"16\" y=\"38\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"36\" y=\"16\" width=\"48\" height=\"32\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"84\" y=\"16\" width=\"48\" height=\"32\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"132\" y=\"16\" width=\"48\" height=\"32\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"180\" y=\"16\" width=\"48\" height=\"32\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"228\" y=\"16\" width=\"48\" height=\"32\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"276\" y=\"16\" width=\"48\" height=\"32\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><text x=\"16\" y=\"86\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"36\" y=\"64\" width=\"36\" height=\"32\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"72\" y=\"64\" width=\"36\" height=\"32\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"108\" y=\"64\" width=\"36\" height=\"32\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"144\" y=\"64\" width=\"36\" height=\"32\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"180\" y=\"64\" width=\"36\" height=\"32\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"216\" y=\"64\" width=\"36\" height=\"32\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"252\" y=\"64\" width=\"36\" height=\"32\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"288\" y=\"64\" width=\"36\" height=\"32\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/></svg>"
+    },
+    {
+      "id": "math-g3-fig-023",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "看圖，一隻螞蟻從甲爬到乙，再從乙爬回 1 公尺的地方。牠一共爬了幾公尺？",
+      "choices": [
+        "1.6 公尺",
+        "0.8 公尺",
+        "2.4 公尺",
+        "3.2 公尺"
+      ],
+      "answer": 2,
+      "explanation": "甲在 0.8 公尺，乙在 2.1 公尺，先爬 2.1 − 0.8 = 1.3 公尺；再從 2.1 爬回 1，是 1.1 公尺。1.3 + 1.1 = 2.4。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "N-3-11"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"116\" viewBox=\"0 0 340 116\" font-family=\"sans-serif\"><rect width=\"340\" height=\"116\" fill=\"#f7efdb\"/><line x1=\"22\" y1=\"66\" x2=\"322\" y2=\"66\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"30\" y1=\"55\" x2=\"30\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"2.2\"/><text x=\"30\" y=\"94\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">0</text><line x1=\"41.2\" y1=\"60\" x2=\"41.2\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"52.4\" y1=\"60\" x2=\"52.4\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"63.6\" y1=\"60\" x2=\"63.6\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"74.8\" y1=\"60\" x2=\"74.8\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"86\" y1=\"60\" x2=\"86\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"97.2\" y1=\"60\" x2=\"97.2\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"108.4\" y1=\"60\" x2=\"108.4\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"119.6\" y1=\"60\" x2=\"119.6\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"130.8\" y1=\"60\" x2=\"130.8\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"55\" x2=\"142\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"2.2\"/><text x=\"142\" y=\"94\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">1</text><line x1=\"153.2\" y1=\"60\" x2=\"153.2\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"164.4\" y1=\"60\" x2=\"164.4\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"175.6\" y1=\"60\" x2=\"175.6\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"186.8\" y1=\"60\" x2=\"186.8\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"198\" y1=\"60\" x2=\"198\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"209.2\" y1=\"60\" x2=\"209.2\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"220.4\" y1=\"60\" x2=\"220.4\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"231.6\" y1=\"60\" x2=\"231.6\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"242.8\" y1=\"60\" x2=\"242.8\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"254\" y1=\"55\" x2=\"254\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"2.2\"/><text x=\"254\" y=\"94\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">2</text><line x1=\"265.2\" y1=\"60\" x2=\"265.2\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"276.4\" y1=\"60\" x2=\"276.4\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"287.6\" y1=\"60\" x2=\"287.6\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"298.8\" y1=\"60\" x2=\"298.8\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"310\" y1=\"60\" x2=\"310\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"119.6\" y1=\"30\" x2=\"119.6\" y2=\"51\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"119.6,57 123.9,48.0 115.3,48.0\" fill=\"#a33b2c\"/><text x=\"119.6\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"265.2\" y1=\"30\" x2=\"265.2\" y2=\"51\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"265.2,57 269.5,48.0 260.9,48.0\" fill=\"#a33b2c\"/><text x=\"265.2\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"328\" y=\"24\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">公尺</text></svg>"
+    },
+    {
+      "id": "math-g3-fig-024",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "下表是兩班回收瓶罐的數量，有幾格被水弄糊了。「？」應該是多少？",
+      "choices": [
+        "43",
+        "37",
+        "27",
+        "53"
+      ],
+      "answer": 1,
+      "explanation": "全部是 155，甲班 48 + 32 = 80，乙班就有 155 − 80 = 75，再減掉寶特瓶 38，得到 37。算出來以後，加回去檢查看看是不是 155。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"47.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">班級</text><text x=\"126.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">寶特瓶</text><text x=\"204.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">鋁罐</text><text x=\"292.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">合計</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲班</text><text x=\"126.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">48</text><text x=\"204.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">32</text><text x=\"292.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">80</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙班</text><text x=\"126.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">38</text><text x=\"204.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">？</text><text x=\"292.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">（糊了）</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">兩班合計</text><text x=\"126.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">86</text><text x=\"204.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">（糊了）</text><text x=\"292.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">155</text><line x1=\"91.7\" y1=\"4\" x2=\"91.7\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"160.5\" y1=\"4\" x2=\"160.5\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"248.3\" y1=\"4\" x2=\"248.3\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    }
+  ]
+}

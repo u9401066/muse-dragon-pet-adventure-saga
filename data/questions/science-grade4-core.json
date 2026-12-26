@@ -1,0 +1,3702 @@
+{
+  "subject": "science",
+  "grade": 4,
+  "questions": [
+    {
+      "id": "science-g4-core-001",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "毛毛蟲從卵裡孵出來以後，大部分的時間都在做什麼？",
+      "choices": [
+        "不停吃葉子，讓身體長大",
+        "停在花上，伸長口器吸蜜",
+        "到處尋找對象，準備產卵",
+        "在花朵之間飛來飛去傳粉"
+      ],
+      "answer": 0,
+      "explanation": "幼蟲期最重要的事是吃和長大。飛行、吸蜜和產卵，都是羽化成蝴蝶以後才做的事。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-3",
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g4-core-002",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "想在菜園裡找紋白蝶的卵，最應該先看哪裡？",
+      "choices": [
+        "高麗菜的葉子上",
+        "池塘的水面上",
+        "乾燥的水泥地上",
+        "枯樹幹的裂縫裡"
+      ],
+      "answer": 0,
+      "explanation": "紋白蝶把卵產在高麗菜這類植物的葉子上，幼蟲一孵出來就有東西吃。產在水面或水泥地上，幼蟲會找不到食物。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-8",
+        "INd-II-3"
+      ]
+    },
+    {
+      "id": "science-g4-core-003",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "昆蟲頭上的觸角，主要有什麼功能？",
+      "choices": [
+        "撐住身體，幫忙走路",
+        "把葉子咬成小碎片",
+        "拍動起來，幫忙飛行",
+        "感覺氣味和碰到的東西"
+      ],
+      "answer": 3,
+      "explanation": "觸角像是昆蟲的鼻子和手指，可以聞氣味、碰觸東西。走路靠腳，咬東西靠口器，飛行靠翅膀。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-4",
+        "INe-II-10"
+      ]
+    },
+    {
+      "id": "science-g4-core-004",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "下過雨後，花盆底盤積了水。怎樣做最能防止蚊子在這裡繁殖？",
+      "choices": [
+        "換上新的清水，天天加滿",
+        "把底盤搬到陰暗的角落裡",
+        "把底盤裡的水攪拌幾下",
+        "倒掉積水，再把底盤刷乾淨"
+      ],
+      "answer": 3,
+      "explanation": "蚊子把卵產在有水的容器，卵會黏在內壁，所以倒掉水還要刷洗。乾淨的清水一樣會長孑孓，只換水並不夠。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-8",
+        "INf-II-5"
+      ]
+    },
+    {
+      "id": "science-g4-core-005",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "水黽能站在水面上滑行，不會沉下去。這和牠的哪一個特徵最有關係？",
+      "choices": [
+        "腳細長，還有不沾水的細毛",
+        "一直拍動翅膀，飛在水面",
+        "腳趾之間有像鴨子的大蹼",
+        "身體裡面裝滿了很多水"
+      ],
+      "answer": 0,
+      "explanation": "水黽的腳又細又長，還有不沾水的細毛，能輕輕撐在水面上。牠站著時沒有在飛，腳上也沒有蹼。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-7",
+        "INc-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-006",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "鴨子常用嘴把油脂抹在羽毛上。這樣做對牠最有什麼幫助？",
+      "choices": [
+        "羽毛會變硬，擋住敵人",
+        "羽毛的顏色會一直變",
+        "羽毛會變重，方便潛水",
+        "羽毛不容易被水弄溼"
+      ],
+      "answer": 3,
+      "explanation": "油和水不容易混在一起，抹了油脂的羽毛不容易溼，能保暖也容易浮著。油脂不會改變羽毛的顏色，也不會讓羽毛變硬。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-4",
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g4-core-007",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "許多魚的身體是兩頭尖、中間寬的形狀。這對牠們最有什麼好處？",
+      "choices": [
+        "不用鰓也能在水裡呼吸",
+        "可以在岸上走得比較快",
+        "能把吃下的食物存很久",
+        "游泳時水的阻力比較小"
+      ],
+      "answer": 3,
+      "explanation": "兩頭尖的流線形能讓水順順流過，游起來比較省力。呼吸靠鰓，和身體的外形沒有直接關係。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-7",
+        "INc-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-008",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "下列哪一種昆蟲，小時候的樣子和長大後最像？",
+      "choices": [
+        "獨角仙",
+        "蝗蟲",
+        "蝴蝶",
+        "蒼蠅"
+      ],
+      "answer": 1,
+      "explanation": "蝗蟲沒有蛹期，小時候就像縮小版的成蟲，只是翅膀還沒長好。蝴蝶、獨角仙和蒼蠅的幼蟲都像一條蟲，和成蟲很不一樣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-3"
+      ]
+    },
+    {
+      "id": "science-g4-core-009",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "蜻蜓常用尾端一下一下地碰水面，這種「蜻蜓點水」的動作是在做什麼？",
+      "choices": [
+        "把卵產在水裡",
+        "嚇走水裡的魚",
+        "把身體洗乾淨",
+        "用尾巴喝池水"
+      ],
+      "answer": 0,
+      "explanation": "蜻蜓的幼蟲在水裡生活，所以雌蜻蜓點水是在產卵。蜻蜓喝水用的是頭上的口器，不是尾端。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-3",
+        "INc-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-010",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "養蠶的時候，常在盒子裡看到蠶寶寶脫下的舊皮。牠為什麼要脫皮？",
+      "choices": [
+        "吃了太多桑葉，把皮給撐壞了",
+        "天氣太熱，脫掉一層比較涼快",
+        "身體生病，皮膚一塊塊掉下來",
+        "舊皮不會跟著長大，要換成新的"
+      ],
+      "answer": 3,
+      "explanation": "蠶的皮不會一直跟著身體變大，長到一個程度就要脫掉舊皮。這是正常的成長，不是生病，也和冷熱無關。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-3"
+      ]
+    },
+    {
+      "id": "science-g4-core-011",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "圖是小安養一隻紋白蝶的紀錄。從幼蟲孵出來，到羽化成蝴蝶，一共經過幾天？",
+      "choices": [
+        "16天",
+        "25天",
+        "30天",
+        "44天"
+      ],
+      "answer": 1,
+      "explanation": "從孵化到羽化，會經過幼蟲期和蛹期，16＋9＝25天。卵的5天在孵化以前，不可以加進去。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-3",
+        "INd-II-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><text x=\"170\" y=\"19\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">一隻紋白蝶的紀錄</text><rect x=\"4\" y=\"26\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"56.8\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">階段</text><text x=\"222.8\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">經過的天數</text><line x1=\"4\" y1=\"58\" x2=\"336\" y2=\"58\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"56.8\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">卵</text><text x=\"222.8\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5天</text><line x1=\"4\" y1=\"90\" x2=\"336\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"56.8\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">幼蟲</text><text x=\"222.8\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">16天</text><line x1=\"4\" y1=\"122\" x2=\"336\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"56.8\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">蛹</text><text x=\"222.8\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9天</text><line x1=\"4\" y1=\"154\" x2=\"336\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"56.8\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">成蟲</text><text x=\"222.8\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">14天</text><line x1=\"109.6\" y1=\"26\" x2=\"109.6\" y2=\"186\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"26\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-core-012",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "圖是一張動物檢索圖，最上面的「？」應該填哪一個問題，才能把四種動物分對？",
+      "choices": [
+        "有六隻腳嗎",
+        "會飛嗎",
+        "住在土裡嗎",
+        "會產卵嗎"
+      ],
+      "answer": 0,
+      "explanation": "蜜蜂和工蟻都有六隻腳，蝸牛和蚯蚓都沒有，所以問腳的數目最清楚。工蟻不會飛，問「會飛嗎」就會把牠分到另一邊。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-II-3",
+        "INb-II-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><line x1=\"170\" y1=\"32\" x2=\"86\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"119\" y=\"42\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"128\" y=\"58\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">是</text><line x1=\"170\" y1=\"32\" x2=\"254\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"203\" y=\"42\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"212\" y=\"58\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">否</text><line x1=\"86\" y1=\"100\" x2=\"44\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"65\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">是</text><line x1=\"86\" y1=\"100\" x2=\"128\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"98\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"107\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">否</text><line x1=\"254\" y1=\"100\" x2=\"212\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"224\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"233\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">是</text><line x1=\"254\" y1=\"100\" x2=\"296\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"266\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"275\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">否</text><rect x=\"155\" y=\"4\" width=\"30\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">？</text><rect x=\"55\" y=\"72\" width=\"62\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"86\" y=\"92\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有翅膀</text><rect x=\"231\" y=\"72\" width=\"46\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"254\" y=\"92\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有殼</text><text x=\"44\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">蜜蜂</text><text x=\"128\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">工蟻</text><text x=\"212\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">蝸牛</text><text x=\"296\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">蚯蚓</text></svg>"
+    },
+    {
+      "id": "science-g4-core-013",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "小美在泥灘上數走出洞外的招潮蟹，結果如圖。哪一個說法最符合紀錄？",
+      "choices": [
+        "潮水越低，出洞的招潮蟹越多",
+        "天色越亮，出洞的招潮蟹越多",
+        "時間越晚，出洞的招潮蟹越多",
+        "不管潮水高低，隻數都差不多"
+      ],
+      "answer": 0,
+      "explanation": "乾潮時有44隻和46隻，滿潮時一隻也沒有，所以隻數和潮水有關。正午天色最亮卻是0隻，表示不是越亮越多。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-8",
+        "INe-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"30\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"46.3\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">時間</text><text x=\"143\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">潮水</text><text x=\"266.7\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">洞外隻數</text><line x1=\"4\" y1=\"34\" x2=\"336\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.3\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">6時</text><text x=\"143\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">乾潮</text><text x=\"266.7\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">44</text><line x1=\"4\" y1=\"64\" x2=\"336\" y2=\"64\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.3\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">9時</text><text x=\"143\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">漲潮中</text><text x=\"266.7\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">15</text><line x1=\"4\" y1=\"94\" x2=\"336\" y2=\"94\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.3\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">12時</text><text x=\"143\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">滿潮</text><text x=\"266.7\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0</text><line x1=\"4\" y1=\"124\" x2=\"336\" y2=\"124\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.3\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">15時</text><text x=\"143\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">退潮中</text><text x=\"266.7\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">17</text><line x1=\"4\" y1=\"154\" x2=\"336\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.3\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">18時</text><text x=\"143\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">乾潮</text><text x=\"266.7\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">46</text><line x1=\"88.7\" y1=\"4\" x2=\"88.7\" y2=\"184\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"197.4\" y1=\"4\" x2=\"197.4\" y2=\"184\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"180\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-core-014",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "小琪把柑橘樹上的鳳蝶幼蟲移到榕樹葉上。兩天後，葉子完全沒有被咬，幼蟲也變得沒有力氣。最合理的原因是什麼？",
+      "choices": [
+        "幼蟲本來就不用吃東西",
+        "牠馬上就要變成蝴蝶了",
+        "榕樹的葉子長得太小片",
+        "牠只吃某幾種植物的葉子"
+      ],
+      "answer": 3,
+      "explanation": "很多蝴蝶的幼蟲只吃特定的植物，柑橘樹上的鳳蝶幼蟲不吃榕樹葉。葉子沒有被咬，就是牠吃不到食物的證據。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-7",
+        "INc-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-015",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "食蚜蠅不會螫人，身上卻有像蜜蜂的黃黑條紋。這對牠最有什麼好處？",
+      "choices": [
+        "敵人以為牠會螫，不敢吃牠",
+        "牠也會採花蜜，做出蜂蜜",
+        "蜜蜂會把牠帶回蜂巢照顧",
+        "牠可以飛得和蜜蜂一樣遠"
+      ],
+      "answer": 0,
+      "explanation": "鳥被蜜蜂螫過後，看到黃黑條紋就會避開，食蚜蠅因此比較安全。長得像只是外表像，並沒有得到蜜蜂的本領。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-7",
+        "INe-II-11"
+      ]
+    },
+    {
+      "id": "science-g4-core-016",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "蝌蚪長成青蛙，會經過四個階段：甲、長出前腳；乙、只有一條尾巴；丙、長出後腳；丁、尾巴不見了。正確的順序是哪一個？",
+      "choices": [
+        "乙、甲、丙、丁",
+        "丙、乙、丁、甲",
+        "丁、丙、甲、乙",
+        "乙、丙、甲、丁"
+      ],
+      "answer": 3,
+      "explanation": "蝌蚪一開始只有尾巴，先長後腳，再長前腳，最後尾巴才慢慢不見。最常弄錯的是前腳和後腳的先後。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-3"
+      ]
+    },
+    {
+      "id": "science-g4-core-017",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "螢火蟲在夜裡用一閃一閃的光尋找對象。步道裝了很亮的路燈以後，螢火蟲越來越少。最直接的原因可能是什麼？",
+      "choices": [
+        "路燈太高，牠們飛不過去找水喝",
+        "路燈的光把牠們的翅膀晒乾了",
+        "牠們改在白天發光，沒有人看見",
+        "燈太亮，牠們看不清彼此的閃光"
+      ],
+      "answer": 3,
+      "explanation": "螢火蟲靠黑夜裡的閃光找到對象，燈太亮就看不清楚彼此的訊號，也就比較難繁殖。所以賞螢時也要關掉手電筒。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-10",
+        "INf-II-5"
+      ]
+    },
+    {
+      "id": "science-g4-core-018",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "圖是四種昆蟲腳的特徵。哪一種昆蟲最可能在泥土裡挖地道？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 1,
+      "explanation": "挖地道需要寬大、像耙子的前腳，螻蛄就是這樣。像槳的腳適合划水，像鐮刀的適合抓獵物，粗長的後腳適合跳。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-4",
+        "INb-II-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"36.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">昆蟲</text><text x=\"202.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">腳的特徵</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"36.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"202.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">後腳扁扁的，像船槳</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"36.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"202.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">前腳又寬又硬，像耙子</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"36.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"202.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">前腳彎彎有刺，像鐮刀</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"36.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"202.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">後腳又粗又長</text><line x1=\"69.8\" y1=\"4\" x2=\"69.8\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-core-019",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "清晨很涼，一隻蝴蝶停在晒得到太陽的葉子上，張開翅膀一動也不動。牠最可能在做什麼？",
+      "choices": [
+        "晒太陽讓身體變暖，才飛得動",
+        "把翅膀晒成比較漂亮的顏色",
+        "等翅膀掉下來，再長出新的",
+        "用翅膀吸收陽光，製造養分"
+      ],
+      "answer": 0,
+      "explanation": "蝴蝶的體溫會受氣溫影響，太冷時飛不太動，所以先晒太陽。用陽光製造養分是綠色植物的本領，動物做不到。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-10",
+        "INa-II-5"
+      ]
+    },
+    {
+      "id": "science-g4-core-020",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "悶熱的早晨，魚缸裡好幾條魚都浮到水面，嘴巴一張一合。最先應該怎麼做？",
+      "choices": [
+        "倒進一大杯熱水，讓魚暖一點",
+        "打開打氣機，讓空氣進入水中",
+        "用布蓋住魚缸，不讓魚看到光",
+        "多倒一些飼料，讓魚吃飽一點"
+      ],
+      "answer": 1,
+      "explanation": "魚浮到水面張口，常是水裡的氧氣不夠，打氣能增加水中的氧氣。倒熱水會讓氧氣更少，多餘的飼料也會弄髒水。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-4",
+        "INa-II-7"
+      ]
+    },
+    {
+      "id": "science-g4-core-021",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "小偉家的烏龜長得太大，他想把牠放到學校的池塘裡。老師說不可以，最重要的原因是什麼？",
+      "choices": [
+        "牠只認得飼料，會找不到吃的",
+        "池塘的水太深，烏龜不會游泳",
+        "學校池塘的水比魚缸裡的水冷",
+        "牠會和原來的動物搶食物和住處"
+      ],
+      "answer": 3,
+      "explanation": "寵物放到野外，可能搶走原來動物的食物和住處，還會傳染疾病。養不下時要找人接手或請教獸醫，不能隨便放生。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-II-5",
+        "INc-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-hard-001",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "小寶想知道「溫度」會不會影響蠶長大的快慢。哪一種安排最好？",
+      "choices": [
+        "兩盒都放20隻同一天孵的蠶，溫度也都相同",
+        "兩盒都放20隻同一天孵的蠶，只有溫度不同",
+        "一盒餵桑葉，一盒餵萵苣，兩盒的溫度不同",
+        "一盒放1隻蠶，一盒放20隻蠶，溫度也不同"
+      ],
+      "answer": 1,
+      "explanation": "想知道溫度的影響，就只能讓溫度不同，蠶的數目、年齡和食物都要一樣。連食物或數目也改變，就分不出是誰造成的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-2",
+        "INe-II-1"
+      ]
+    },
+    {
+      "id": "science-g4-hard-002",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "圖是養蠶的結果。小琪說：「溫度越高長得越快，所以放在50°C一定最快結繭。」她的說法有什麼問題？",
+      "choices": [
+        "紀錄顯示，溫度低的反而比較快",
+        "結繭的天數，和溫度完全沒關係",
+        "兩盒的蠶一樣多，所以不能比較",
+        "只試過兩種溫度，不能推到50°C"
+      ],
+      "answer": 3,
+      "explanation": "紀錄只能說28°C比20°C快。更高的溫度沒有試過，50°C很可能讓蠶受不了而死掉，不能順著猜下去。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-2",
+        "INe-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"59.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">盒子</text><text x=\"149.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">溫度</text><text x=\"260\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">平均幾天結繭</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"59.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲盒20隻</text><text x=\"149.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20°C</text><text x=\"260\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">34天</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"59.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙盒20隻</text><text x=\"149.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">28°C</text><text x=\"260\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">25天</text><line x1=\"114.7\" y1=\"4\" x2=\"114.7\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"184\" y1=\"4\" x2=\"184\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-hard-003",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "農夫在第1週噴藥，圖是田裡蚜蟲和瓢蟲的數量。第5週蚜蟲比噴藥前還多，最合理的原因是什麼？",
+      "choices": [
+        "吃蚜蟲的瓢蟲變少了",
+        "藥水讓蚜蟲長得更強壯",
+        "蚜蟲太少，瓢蟲不想吃",
+        "瓢蟲長大後變成了蚜蟲"
+      ],
+      "answer": 0,
+      "explanation": "藥把瓢蟲幾乎殺光了，剩下的蚜蟲沒有天敵，很快又大量繁殖。瓢蟲和蚜蟲是不同的昆蟲，不會互相變來變去。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-1",
+        "INf-II-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"64.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">週次</text><text x=\"183.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">蚜蟲</text><text x=\"288.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">瓢蟲</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"64.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">噴藥前</text><text x=\"183.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">200隻</text><text x=\"288.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30隻</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"64.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第1週</text><text x=\"183.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20隻</text><text x=\"288.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2隻</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"64.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第3週</text><text x=\"183.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">160隻</text><text x=\"288.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1隻</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"64.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第5週</text><text x=\"183.4\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">520隻</text><text x=\"288.5\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3隻</text><line x1=\"125.9\" y1=\"4\" x2=\"125.9\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"241\" y1=\"4\" x2=\"241\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-hard-004",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "草叢裡有一隻小蟲：六隻腳，後腳又粗又長，很會跳，翅膀很短。一星期後牠脫了皮，翅膀變長了一些。牠最可能是什麼？",
+      "choices": [
+        "剛從蛹出來的甲蟲",
+        "剛羽化的紋白蝶",
+        "還沒長大的蝗蟲",
+        "還沒長大的蜘蛛"
+      ],
+      "answer": 2,
+      "explanation": "脫皮後翅膀變長，表示牠還在長大，後腳粗長又像蝗蟲。蝴蝶和甲蟲羽化後就不再脫皮長大，蜘蛛則有八隻腳。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-3",
+        "INb-II-5"
+      ]
+    },
+    {
+      "id": "science-g4-hard-005",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "圖是四個池塘的調查結果。想證明「有魚會讓水蠆變少」，應該比較哪兩個池塘？",
+      "choices": [
+        "甲和丁",
+        "甲和乙",
+        "乙和丙",
+        "甲和丙"
+      ],
+      "answer": 1,
+      "explanation": "要看魚的影響，就要找水草一樣多、只有魚不同的兩個池塘，甲和乙正好這樣。甲和丁連水草也不同，分不出是誰的影響。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-8",
+        "INe-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"44.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">池塘</text><text x=\"126.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">水草</text><text x=\"207.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">魚</text><text x=\"292.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">水蠆</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"126.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">很多</text><text x=\"207.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">沒有</text><text x=\"292.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30隻</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"126.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">很多</text><text x=\"207.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><text x=\"292.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8隻</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"126.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">很少</text><text x=\"207.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">沒有</text><text x=\"292.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12隻</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"126.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">很少</text><text x=\"207.6\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><text x=\"292.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2隻</text><line x1=\"85.4\" y1=\"4\" x2=\"85.4\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"166.9\" y1=\"4\" x2=\"166.9\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"248.3\" y1=\"4\" x2=\"248.3\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-hard-006",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "海龜被漁網纏在海底，身上沒有受傷，卻可能在幾小時內死掉。最主要的原因是什麼？",
+      "choices": [
+        "牠離開陸地太久，身體會乾掉",
+        "牠只能吃陸地上的草，會餓死",
+        "牠用肺呼吸，不能浮上來換氣",
+        "牠用鰓呼吸，網子擋住了海水"
+      ],
+      "answer": 2,
+      "explanation": "海龜雖然住在海裡，卻是用肺呼吸，要浮出水面換氣。住在水裡的動物不一定都有鰓，這是最常弄錯的地方。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-4",
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g4-hard-007",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "毛毛蟲吃葉子，蝴蝶吸花蜜。同一種昆蟲，小時候和長大後吃不同的東西，最可能有什麼好處？",
+      "choices": [
+        "葉子和花蜜混著吃比較好消化",
+        "幼蟲可以不用長大就直接產卵",
+        "蝴蝶吃飽後能再變回毛毛蟲",
+        "大的和小的不會搶同樣的食物"
+      ],
+      "answer": 3,
+      "explanation": "幼蟲和成蟲吃的東西不同，就不用互相搶，兩個時期都比較容易活下來。昆蟲長大後不會再變回幼蟲。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-3",
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g4-hard-008",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "小明在樹幹上找到12個空空的蟬殼，背上都有一條裂縫。他說：「有12隻蟬死在這裡。」哪一個說法比較正確？",
+      "choices": [
+        "蟬殼是蟬的卵殼，裡面有小蟬",
+        "蟬殼是鳥吃剩的，所以都破掉了",
+        "蟬殼是蟬蓋的家，晚上會回來睡",
+        "蟬殼是羽化時脫下的皮，蟬飛走了"
+      ],
+      "answer": 3,
+      "explanation": "蟬的幼蟲爬上樹，背部裂開，成蟲鑽出來後飛走，留下空殼。空殼和背上的裂縫，正是脫皮的證據，不是死掉的蟬。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-3",
+        "INd-II-1"
+      ]
+    },
+    {
+      "id": "science-g4-hard-009",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "孑孓常倒掛在水面下，把尾端的管子伸出水面。老師在水面滴了一層油，不久孑孓都死了。這最能說明什麼？",
+      "choices": [
+        "孑孓喝到油，管子就變長了",
+        "孑孓用管子吸水面上的空氣",
+        "孑孓用鰓呼吸，不需要空氣",
+        "孑孓用管子吸水裡的食物"
+      ],
+      "answer": 1,
+      "explanation": "油擋住了管子和空氣，孑孓就死了，表示牠要靠管子吸空氣。如果牠像魚一樣用鰓呼吸，就不必把管子伸到水面。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-4",
+        "INc-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-hard-010",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "一片樹林的樹幹原本是淺色，淺色的蛾比深色的多。工廠的煙把樹幹燻黑後，過了很多年，深色的蛾變得比較多。最合理的解釋是什麼？",
+      "choices": [
+        "淺色蛾停在黑樹幹上，容易被鳥吃掉",
+        "淺色蛾被煙燻久了，都變成了深色蛾",
+        "深色蛾喜歡吃煙，所以長得比較快",
+        "樹幹變黑後，鳥就只吃深色的蛾了"
+      ],
+      "answer": 0,
+      "explanation": "樹幹變黑後，淺色的蛾變得很顯眼，被吃掉的比較多，深色的留下較多後代。並不是每一隻淺色蛾都被煙燻成深色。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-11",
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g4-core-022",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "打開手電筒的開關，燈就亮了。開關在電路裡做了什麼事？",
+      "choices": [
+        "把燈泡換成比較亮的",
+        "把沒電的電池充飽了電",
+        "把斷開的電路接成通路",
+        "把電線變得比原來粗"
+      ],
+      "answer": 2,
+      "explanation": "開關打開（接通）時，電路變成完整的通路，電才能流過燈泡。開關本身不會產生電，也不會幫電池充電。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-023",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "小安用一段電線接電池和燈泡，兩端的塑膠皮都沒有剝掉，燈泡不亮。原因是什麼？",
+      "choices": [
+        "塑膠皮不容易導電，擋住了電",
+        "塑膠皮太重，把電線壓斷了",
+        "電線要染成紅色，電才會過",
+        "塑膠皮把電都吸進裡面存著"
+      ],
+      "answer": 0,
+      "explanation": "塑膠不容易導電，電池碰到的是塑膠皮，電就過不去。要剝開兩端，讓裡面的金屬碰到電池和燈泡。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-024",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "拔掉電風扇的插頭時，哪一種做法最安全？",
+      "choices": [
+        "抓住電線，用力往外扯",
+        "用鐵夾子夾住插頭往外拉",
+        "手溼溼的，快快拔掉就好",
+        "擦乾手，握住插頭拔出來"
+      ],
+      "answer": 3,
+      "explanation": "要用乾的手握住插頭，直直拔出來。拉扯電線會讓電線斷裂、漏電，手溼或用鐵夾子都很容易觸電。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-II-1",
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-025",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "鐘裡的乾電池沒電了，換下來的舊電池應該怎麼處理？",
+      "choices": [
+        "丟進火裡讓它燒成灰",
+        "交給電池回收的地方",
+        "埋進學校花圃的泥土裡",
+        "丟進廚餘桶和菜葉混在一起"
+      ],
+      "answer": 1,
+      "explanation": "廢電池含有會汙染環境的物質，要拿去回收。埋進土裡可能汙染土壤和水，丟進火裡還可能爆開，非常危險。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-II-3",
+        "INf-II-1"
+      ]
+    },
+    {
+      "id": "science-g4-core-026",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "幫遙控器裝新電池時，怎樣放才會有電？",
+      "choices": [
+        "＋對＋、－對－，碰在一起",
+        "隨便放，用力壓緊就有電",
+        "照著盒裡的＋和－記號放",
+        "兩顆都把＋朝同一邊就好"
+      ],
+      "answer": 2,
+      "explanation": "電池盒裡都畫有＋和－，照著放，電路才會接通。很多電池盒的兩顆電池方向相反，不能只憑感覺都朝同一邊。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-II-1",
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-027",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "一條延長線上同時插了電鍋、電暖器和烤箱，為什麼很危險？",
+      "choices": [
+        "電線會過熱，可能起火",
+        "插頭太多，容易拔錯邊",
+        "電器會搶電，飯煮不熟",
+        "電會太強，食物變燒焦"
+      ],
+      "answer": 0,
+      "explanation": "這些電器都很耗電，一起用會讓延長線變得很燙，可能燒起來。耗電量大的電器應該分開使用不同的插座。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-II-1",
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-028",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "圖中的四種接法，哪一種能讓燈泡亮起來？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "電要從電池的一端出發，經過燈泡，再回到另一端，只有丙接成完整的通路。甲有缺口，乙的兩條電線都接在電池同一端，丁少了一條電線。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"162\" height=\"86\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"18\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"60\" y=\"55\" width=\"50\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"110\" y=\"61\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"72\" y=\"72\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"98\" y=\"72\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text><circle cx=\"85\" cy=\"24\" r=\"12\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"76.6\" y1=\"15.6\" x2=\"93.4\" y2=\"32.4\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"76.6\" y1=\"32.4\" x2=\"93.4\" y2=\"15.6\" stroke=\"#33251a\" stroke-width=\"1.6\"/><polyline points=\"60,66 38,66 38,24 73,24\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"97,24 146,24 146,36\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"146,54 146,66 116,66\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><rect x=\"174\" y=\"4\" width=\"162\" height=\"86\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"188\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"230\" y=\"55\" width=\"50\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"280\" y=\"61\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"242\" y=\"72\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"268\" y=\"72\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text><circle cx=\"255\" cy=\"24\" r=\"12\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"246.6\" y1=\"15.6\" x2=\"263.4\" y2=\"32.4\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"246.6\" y1=\"32.4\" x2=\"263.4\" y2=\"15.6\" stroke=\"#33251a\" stroke-width=\"1.6\"/><polyline points=\"230,66 208,66 208,24 243,24\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"267,24 316,24 316,84 220,84 220,66\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><rect x=\"4\" y=\"98\" width=\"162\" height=\"86\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"18\" y=\"118\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><rect x=\"60\" y=\"149\" width=\"50\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"110\" y=\"155\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"72\" y=\"166\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"98\" y=\"166\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text><circle cx=\"85\" cy=\"118\" r=\"12\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"76.6\" y1=\"109.6\" x2=\"93.4\" y2=\"126.4\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"76.6\" y1=\"126.4\" x2=\"93.4\" y2=\"109.6\" stroke=\"#33251a\" stroke-width=\"1.6\"/><polyline points=\"60,160 38,160 38,118 73,118\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"97,118 146,118 146,160 116,160\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><rect x=\"174\" y=\"98\" width=\"162\" height=\"86\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"188\" y=\"118\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><rect x=\"230\" y=\"149\" width=\"50\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"280\" y=\"155\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"242\" y=\"166\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"268\" y=\"166\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text><circle cx=\"255\" cy=\"118\" r=\"12\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"246.6\" y1=\"109.6\" x2=\"263.4\" y2=\"126.4\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"246.6\" y1=\"126.4\" x2=\"263.4\" y2=\"109.6\" stroke=\"#33251a\" stroke-width=\"1.6\"/><polyline points=\"230,160 208,160 208,118 243,118\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-core-029",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "門鈴按下去才響，手放開就停。手放開時，門鈴的電路怎麼了？",
+      "choices": [
+        "變成斷路，電過不去",
+        "電池裡的電都用完了",
+        "變成通路，電一直流",
+        "電鈴裡的電線燒斷了"
+      ],
+      "answer": 0,
+      "explanation": "門鈴的按鈕是開關，按著時電路接通，放開就斷開，所以鈴聲停止。下一次按還會響，表示電池和電線都沒有壞。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-030",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "燈泡亮著的時候，小美把電線繞成一圈一圈，兩端仍然接得好好的。燈泡會怎樣？",
+      "choices": [
+        "變成紅色",
+        "一閃一閃",
+        "馬上熄滅",
+        "還是亮著"
+      ],
+      "answer": 3,
+      "explanation": "只要電路還是接通的，電線彎曲或繞圈都不要緊。電不會因為轉彎而卡住，斷掉或鬆開才會熄滅。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-031",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "颱風過後，路邊有一條電線垂到地上。看到時應該怎麼做？",
+      "choices": [
+        "穿上雨鞋，走過去看它有沒有電",
+        "離得遠遠的，請大人通報電力公司",
+        "用乾的樹枝把電線撥到旁邊去",
+        "用手拿起來，掛回旁邊的電線桿"
+      ],
+      "answer": 1,
+      "explanation": "掉下來的電線可能還有電，靠近就有危險，尤其地面常常是溼的。要離得遠遠的，提醒別人，並請大人通報。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-II-1",
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-032",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "小馬達接上電池後，風扇葉片會轉。如果把接在電池兩端的電線對調，葉片會怎樣？",
+      "choices": [
+        "停下來，完全不會轉",
+        "轉的方向和原來一樣",
+        "往相反的方向轉",
+        "先正轉一圈，再反轉一圈"
+      ],
+      "answer": 2,
+      "explanation": "電流的方向相反，小馬達就會反過來轉。電路仍然是接通的，所以不會停下來。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-033",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "小安把LED燈接上電池，電線都接好了卻不亮。他把LED燈的兩隻腳對調，就亮了。這說明什麼？",
+      "choices": [
+        "LED燈要先休息一下才會發光",
+        "LED燈要分清楚正負極才會亮",
+        "LED燈不用接成通路也會發光",
+        "LED燈的兩隻腳要一樣長才行"
+      ],
+      "answer": 1,
+      "explanation": "LED燈的兩隻腳分正極和負極，接反了電就不能通過。這和一般小燈泡不同，小燈泡兩邊對調仍然會亮。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-034",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "圖中的電池和燈泡都相同，乙電路用了兩顆並聯的電池。兩個燈泡比起來會怎樣？",
+      "choices": [
+        "乙不會亮，因為電池太多顆",
+        "甲亮很多，因為電線比較短",
+        "乙亮很多，因為電池比較多",
+        "亮度差不多，乙能亮比較久"
+      ],
+      "answer": 3,
+      "explanation": "電池並聯時，燈泡和只用一顆電池時差不多亮，但是兩顆一起供電，可以用得比較久。想要更亮，要把電池串聯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-9"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"170\" viewBox=\"0 0 340 170\" font-family=\"sans-serif\"><rect width=\"340\" height=\"170\" fill=\"#f7efdb\"/><text x=\"85\" y=\"20\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲電路</text><text x=\"255\" y=\"20\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙電路</text><line x1=\"170\" y1=\"8\" x2=\"170\" y2=\"162\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"85\" cy=\"48\" r=\"14\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"75.2\" y1=\"38.2\" x2=\"94.8\" y2=\"57.8\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"75.2\" y1=\"57.8\" x2=\"94.8\" y2=\"38.2\" stroke=\"#33251a\" stroke-width=\"1.6\"/><polyline points=\"71,48 24,48 24,110 57,110\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"99,48 146,48 146,110 119,110\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><rect x=\"57\" y=\"99\" width=\"56\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"113\" y=\"105\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"69\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"101\" y=\"116\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text><circle cx=\"255\" cy=\"48\" r=\"14\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"245.2\" y1=\"38.2\" x2=\"264.8\" y2=\"57.8\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"245.2\" y1=\"57.8\" x2=\"264.8\" y2=\"38.2\" stroke=\"#33251a\" stroke-width=\"1.6\"/><polyline points=\"241,48 190,48 190,146 227,146\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"190,104 227,104\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"269,48 320,48 320,146 289,146\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"320,104 289,104\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><rect x=\"227\" y=\"93\" width=\"56\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"283\" y=\"99\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"239\" y=\"110\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"271\" y=\"110\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text><rect x=\"227\" y=\"135\" width=\"56\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"283\" y=\"141\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"239\" y=\"152\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"271\" y=\"152\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text></svg>"
+    },
+    {
+      "id": "science-g4-core-035",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "圖中甲、乙兩個燈泡都亮著。把甲燈泡拿下來，乙燈泡會怎樣？",
+      "choices": [
+        "亮一下就熄",
+        "一直閃爍",
+        "繼續亮著",
+        "跟著熄滅"
+      ],
+      "answer": 2,
+      "explanation": "甲和乙是並聯，各有自己的路可以通到電池，甲拿掉後，乙的路還是通的。如果是串聯，拿下一個，另一個才會跟著熄滅。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-9"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"172\" viewBox=\"0 0 340 172\" font-family=\"sans-serif\"><rect width=\"340\" height=\"172\" fill=\"#f7efdb\"/><circle cx=\"170\" cy=\"28\" r=\"14\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"160.2\" y1=\"18.2\" x2=\"179.8\" y2=\"37.8\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"160.2\" y1=\"37.8\" x2=\"179.8\" y2=\"18.2\" stroke=\"#33251a\" stroke-width=\"1.6\"/><circle cx=\"170\" cy=\"84\" r=\"14\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"160.2\" y1=\"74.2\" x2=\"179.8\" y2=\"93.8\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"160.2\" y1=\"93.8\" x2=\"179.8\" y2=\"74.2\" stroke=\"#33251a\" stroke-width=\"1.6\"/><polyline points=\"156,28 70,28 70,144 142,144\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"70,84 156,84\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"184,28 270,28 270,144 204,144\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"270,84 184,84\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><rect x=\"142\" y=\"133\" width=\"56\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"198\" y=\"139\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"154\" y=\"150\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"186\" y=\"150\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text><text x=\"200\" y=\"20\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"200\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text></svg>"
+    },
+    {
+      "id": "science-g4-core-036",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "一顆電池接一個燈泡，燈泡很亮。如果把另一個相同的燈泡串聯進去，兩個燈泡會怎樣？",
+      "choices": [
+        "都比原來暗",
+        "都比原來更亮",
+        "一個很亮，一個不亮",
+        "都和原來一樣亮"
+      ],
+      "answer": 0,
+      "explanation": "兩個燈泡串聯，電要接連通過兩個燈泡，流過的電變小，所以都變暗。因為是同一條路，兩個會一起亮，不會只亮一個。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-9"
+      ]
+    },
+    {
+      "id": "science-g4-core-037",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "把鉛筆兩端都削尖，用筆芯接在電路裡，燈泡微微亮起；改用鉛筆外面的木頭去接，就不亮。這說明什麼？",
+      "choices": [
+        "不是金屬的東西，都不會導電",
+        "鉛筆裡面藏著一顆很小的電池",
+        "木頭會導電，筆芯不容易導電",
+        "筆芯會導電，木頭不容易導電"
+      ],
+      "answer": 3,
+      "explanation": "燈泡亮表示電能通過筆芯。筆芯是石墨和黏土做的，並不是金屬，可見會導電的東西不一定是金屬。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-038",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "手電筒不亮了。小傑換上新電池，還是不亮；再換上新燈泡，就亮了。哪一個推論最合理？",
+      "choices": [
+        "手電筒開關壞了",
+        "原來的燈泡壞了",
+        "舊燈泡比較省電",
+        "新的電池沒有電"
+      ],
+      "answer": 1,
+      "explanation": "換了燈泡就亮，表示電池、開關和電路都是好的，問題出在舊燈泡。一次只換一樣東西，才找得出毛病在哪裡。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-039",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "圖中有甲、乙兩個開關，現在都是斷開的。怎樣做，燈泡才會亮？",
+      "choices": [
+        "甲和乙兩個都要接通",
+        "只要接通甲就可以了",
+        "只要接通乙就可以了",
+        "隨便接通其中一個就好"
+      ],
+      "answer": 0,
+      "explanation": "甲和乙在同一條路上，只要有一個斷開，整條路就不通。兩個開關都接通，電才能繞完一圈，讓燈泡亮起來。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"150\" viewBox=\"0 0 340 150\" font-family=\"sans-serif\"><rect width=\"340\" height=\"150\" fill=\"#f7efdb\"/><circle cx=\"170\" cy=\"28\" r=\"14\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"160.2\" y1=\"18.2\" x2=\"179.8\" y2=\"37.8\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"160.2\" y1=\"37.8\" x2=\"179.8\" y2=\"18.2\" stroke=\"#33251a\" stroke-width=\"1.6\"/><polyline points=\"156,28 50,28 50,116 74,116\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"110,116 142,116\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"204,116 230,116\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"266,116 290,116 290,28 184,28\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><circle cx=\"74\" cy=\"116\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"110\" cy=\"116\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"74\" y1=\"116\" x2=\"104\" y2=\"98\" stroke=\"#a33b2c\" stroke-width=\"4\"/><text x=\"92\" y=\"138\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"230\" cy=\"116\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"266\" cy=\"116\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"230\" y1=\"116\" x2=\"260\" y2=\"98\" stroke=\"#a33b2c\" stroke-width=\"4\"/><text x=\"248\" y=\"138\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"142\" y=\"105\" width=\"56\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"198\" y=\"111\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"154\" y=\"122\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"186\" y=\"122\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text></svg>"
+    },
+    {
+      "id": "science-g4-core-040",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "小琪在磁鐵和迴紋針之間隔上紙，結果如圖。如果隔15張紙，最可能吸起幾個迴紋針？",
+      "choices": [
+        "3個",
+        "8個",
+        "10個",
+        "12個"
+      ],
+      "answer": 0,
+      "explanation": "隔10張吸起5個，隔20張吸起1個，15張在中間，結果也應該在1到5個之間，所以3個最合理。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-7",
+        "INd-II-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">個</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"125\" x2=\"330\" y2=\"125\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">2</text><line x1=\"44\" y1=\"106\" x2=\"330\" y2=\"106\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"111\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"44\" y1=\"87\" x2=\"330\" y2=\"87\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"92\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">6</text><line x1=\"44\" y1=\"68\" x2=\"330\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"73\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"44\" y1=\"49\" x2=\"330\" y2=\"49\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"54\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">12</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56.7\" y=\"30\" width=\"45.1\" height=\"114\" fill=\"#2f5f82\"/><rect x=\"127.2\" y=\"68\" width=\"45.1\" height=\"76\" fill=\"#2f5f82\"/><rect x=\"197.7\" y=\"96.5\" width=\"45.1\" height=\"47.5\" fill=\"#2f5f82\"/><rect x=\"268.2\" y=\"134.5\" width=\"45.1\" height=\"9.5\" fill=\"#2f5f82\"/><text x=\"79.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"149.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"220.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">10</text><text x=\"290.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">20</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">隔幾張紙</text></svg>"
+    },
+    {
+      "id": "science-g4-core-041",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "小風車的馬達接一顆電池，轉得很慢。想讓它轉得快一點，可以怎麼做？",
+      "choices": [
+        "再串聯一個燈泡，一起發光",
+        "把電池拿掉，用手按住接點",
+        "再串聯一顆電池，方向放對",
+        "把電線換成比較長的塑膠繩"
+      ],
+      "answer": 2,
+      "explanation": "電池串聯後供電比較強，馬達會轉得比較快，方向放反了反而不行。多串聯一個燈泡，會讓馬達轉得更慢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-9"
+      ]
+    },
+    {
+      "id": "science-g4-core-042",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "玩具車要用兩顆電池，跑得越來越慢。換電池時，哪一種做法最好？",
+      "choices": [
+        "換一顆大的，另一顆放小的",
+        "舊電池加熱後再放回去用",
+        "兩顆都換成同一種新電池",
+        "換一顆新的，另一顆繼續用"
+      ],
+      "answer": 2,
+      "explanation": "新舊電池混在一起用，舊的那顆容易過度放電而漏液，所以要一起換成同一種。加熱電池可能會爆開，千萬不可以做。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-II-1",
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-hard-011",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "圖是測試四種東西的結果。小明說：「磁鐵吸得住的東西，才能讓燈泡亮。」哪一項紀錄可以證明他說錯了？",
+      "choices": [
+        "鐵釘：吸得住，燈泡會亮",
+        "木筷：吸不住，燈泡不亮",
+        "鐵釘和木筷的結果都不同",
+        "銅線：吸不住，燈泡會亮"
+      ],
+      "answer": 3,
+      "explanation": "要反駁他，就要找「吸不住、燈泡卻亮」的東西，銅線正是這樣。鐵釘和木筷的結果都和他說的一樣，不能用來反駁。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8",
+        "INe-II-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"33.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">東西</text><text x=\"136.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">磁鐵吸得住嗎</text><text x=\"273.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">接上後燈泡</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">鐵釘</text><text x=\"136.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">吸得住</text><text x=\"273.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">亮</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">銅線</text><text x=\"136.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">吸不住</text><text x=\"273.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">亮</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">鋁箔</text><text x=\"136.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">吸不住</text><text x=\"273.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">亮</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">木筷</text><text x=\"136.5\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">吸不住</text><text x=\"273.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">不亮</text><line x1=\"62.6\" y1=\"4\" x2=\"62.6\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"210.5\" y1=\"4\" x2=\"210.5\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-hard-012",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "圖中的兩個開關現在都是斷開的。如果只接通開關乙，會發生什麼事？",
+      "choices": [
+        "只有2號燈泡會亮",
+        "只有1號燈泡會亮",
+        "兩個燈泡都不亮",
+        "兩個燈泡都會亮"
+      ],
+      "answer": 0,
+      "explanation": "沿著電線走一圈：接通乙，電可以經過2號燈泡回到電池；1號的路上有甲擋著，還是斷路。並聯的兩條路可以分開控制。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-9"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"182\" viewBox=\"0 0 340 182\" font-family=\"sans-serif\"><rect width=\"340\" height=\"182\" fill=\"#f7efdb\"/><circle cx=\"120\" cy=\"28\" r=\"14\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"110.2\" y1=\"18.2\" x2=\"129.8\" y2=\"37.8\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"110.2\" y1=\"37.8\" x2=\"129.8\" y2=\"18.2\" stroke=\"#33251a\" stroke-width=\"1.6\"/><circle cx=\"120\" cy=\"88\" r=\"14\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"110.2\" y1=\"78.2\" x2=\"129.8\" y2=\"97.8\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"110.2\" y1=\"97.8\" x2=\"129.8\" y2=\"78.2\" stroke=\"#33251a\" stroke-width=\"1.6\"/><text x=\"120\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1號</text><text x=\"120\" y=\"118\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2號</text><polyline points=\"106,28 50,28 50,154 142,154\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"50,88 106,88\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"134,28 200,28\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"236,28 290,28 290,154 204,154\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"134,88 200,88\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"236,88 290,88\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><circle cx=\"200\" cy=\"28\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"236\" cy=\"28\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"200\" y1=\"28\" x2=\"230\" y2=\"10\" stroke=\"#a33b2c\" stroke-width=\"4\"/><text x=\"218\" y=\"50\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"200\" cy=\"88\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"236\" cy=\"88\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"200\" y1=\"88\" x2=\"230\" y2=\"70\" stroke=\"#a33b2c\" stroke-width=\"4\"/><text x=\"218\" y=\"110\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"142\" y=\"143\" width=\"56\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"198\" y=\"149\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"154\" y=\"160\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"186\" y=\"160\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text></svg>"
+    },
+    {
+      "id": "science-g4-hard-013",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "小美家前門和後門各有一個按鈕。只按前門，鈴會響；只按後門，鈴也會響。兩個按鈕應該怎麼接？",
+      "choices": [
+        "並聯，各有一條路通到電鈴",
+        "串聯，兩個按鈕排在同一條路",
+        "只接前門，後門的不用接電線",
+        "兩個都接在電池的同一端就好"
+      ],
+      "answer": 0,
+      "explanation": "只按一個就會響，表示兩個按鈕各有自己的路，也就是並聯。如果是串聯，要兩個人同時按，鈴才會響。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-9"
+      ]
+    },
+    {
+      "id": "science-g4-hard-014",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "燈泡本來亮著。小志多接了圖中上方那條電線後，燈泡就不亮了，電線還變熱。最合理的原因是什麼？",
+      "choices": [
+        "新的電線把電池的電擋在外面",
+        "新的電線把燈泡的電存了起來",
+        "電線太多條，電不知道往哪裡走",
+        "電大多走新的電線，不經過燈泡"
+      ],
+      "answer": 3,
+      "explanation": "新電線讓電不經過燈泡就回到電池，這就是短路。流過的電很大，電線和電池會發燙，要馬上拆掉，不可以自己嘗試。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><circle cx=\"170\" cy=\"72\" r=\"14\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"160.2\" y1=\"62.2\" x2=\"179.8\" y2=\"81.8\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"160.2\" y1=\"81.8\" x2=\"179.8\" y2=\"62.2\" stroke=\"#33251a\" stroke-width=\"1.6\"/><polyline points=\"156,72 60,72 60,144 142,144\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"184,72 280,72 280,144 204,144\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><rect x=\"142\" y=\"133\" width=\"56\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"198\" y=\"139\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"154\" y=\"150\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"186\" y=\"150\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text><polyline points=\"100,72 100,28 240,28 240,72\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"4\"/><text x=\"170\" y=\"20\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">新加的電線</text><circle cx=\"100\" cy=\"72\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"240\" cy=\"72\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-hard-015",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "四條電線甲、乙、丙、丁中，有一條裡面斷了，外表看不出來。每次要用兩條接電路：用甲和乙，燈泡亮；用乙和丙，不亮；用甲和丁，亮。斷掉的是哪一條？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "燈泡亮時，用到的兩條都是好的，所以甲、乙、丁都沒問題。乙和丙不亮，乙又是好的，斷的就是丙。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-hard-016",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "一串燈有10顆。拿下其中一顆，有另外4顆跟著熄滅，其他5顆還亮著。這串燈最可能怎麼接？",
+      "choices": [
+        "10顆全部串聯，接成同一條路",
+        "10顆全部並聯，每顆各走一條路",
+        "每5顆串聯成一組，兩組再並聯",
+        "每2顆串聯成一組，五組再並聯"
+      ],
+      "answer": 2,
+      "explanation": "拿下一顆，同一條路上的會一起熄，所以那一組共有5顆；另外5顆還亮，表示走另一條路。全部串聯會全熄，全部並聯則其他9顆都還亮。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-9"
+      ]
+    },
+    {
+      "id": "science-g4-hard-017",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "小安想知道甲牌和乙牌電池哪一種比較耐用。哪一種做法最公平？",
+      "choices": [
+        "兩種都用新的，比哪一種摸起來重",
+        "甲用新的，乙用舊的，接一樣的燈泡",
+        "都用新的，甲接燈泡，乙接馬達來比",
+        "都用新的，接一樣的燈泡，比誰亮得久"
+      ],
+      "answer": 3,
+      "explanation": "要比較耐用，只有牌子可以不同，新舊和接的東西都要一樣，再比可以用多久。重量不能代表電池能用多久。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-II-1",
+        "INd-II-2"
+      ]
+    },
+    {
+      "id": "science-g4-hard-018",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "盒子裡藏著電線，連著一些接點。用電池和燈泡測試，結果如圖。如果改測「乙和丙」，燈泡會怎樣？",
+      "choices": [
+        "不亮，因為乙和丁也不會亮",
+        "不亮，因為乙和丙沒有測過",
+        "會亮，因為乙經過甲通到丙",
+        "會亮，因為四個接點都相通"
+      ],
+      "answer": 2,
+      "explanation": "甲通乙、甲通丙，所以從乙可以經過甲走到丙，燈泡會亮。乙和丁不亮，只表示丁沒有和它們相通，不會影響乙和丙。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><rect x=\"20\" y=\"20\" width=\"120\" height=\"130\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"40\" cy=\"40\" r=\"6\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"120\" cy=\"40\" r=\"6\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"40\" cy=\"130\" r=\"6\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"120\" cy=\"130\" r=\"6\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"62\" y=\"46\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"98\" y=\"46\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"62\" y=\"136\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"98\" y=\"136\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"80\" y=\"92\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">看不見裡面</text><text x=\"200\" y=\"44\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">接點</text><text x=\"200\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">甲和乙</text><text x=\"200\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">甲和丙</text><text x=\"200\" y=\"140\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">乙和丁</text><text x=\"290\" y=\"44\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">燈泡</text><text x=\"290\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">亮</text><text x=\"290\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">亮</text><text x=\"290\" y=\"140\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">不亮</text><rect x=\"156\" y=\"20\" width=\"172\" height=\"130\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"156\" y1=\"54\" x2=\"328\" y2=\"54\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"156\" y1=\"86\" x2=\"328\" y2=\"86\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"156\" y1=\"118\" x2=\"328\" y2=\"118\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"244\" y1=\"20\" x2=\"244\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"1\"/></svg>"
+    },
+    {
+      "id": "science-g4-hard-019",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "圖中的電池和燈泡都相同。甲、乙、丙三個電路的燈泡，由最亮排到最暗，哪一個順序正確？",
+      "choices": [
+        "乙、丙、甲",
+        "乙、甲、丙",
+        "甲、乙、丙",
+        "丙、甲、乙"
+      ],
+      "answer": 1,
+      "explanation": "乙有兩顆電池串聯，最亮；丙只有一顆電池，卻要通過兩個串聯的燈泡，最暗；甲在中間。燈泡多，不代表比較亮。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-9"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"150\" viewBox=\"0 0 340 150\" font-family=\"sans-serif\"><rect width=\"340\" height=\"150\" fill=\"#f7efdb\"/><text x=\"56\" y=\"142\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"170\" y=\"142\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"113.3\" y1=\"8\" x2=\"113.3\" y2=\"142\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"284\" y=\"142\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><line x1=\"226.6\" y1=\"8\" x2=\"226.6\" y2=\"142\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"56\" cy=\"34\" r=\"13\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"46.9\" y1=\"24.9\" x2=\"65.1\" y2=\"43.1\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"46.9\" y1=\"43.1\" x2=\"65.1\" y2=\"24.9\" stroke=\"#33251a\" stroke-width=\"1.6\"/><polyline points=\"43,34 12,34 12,100 32,100\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"69,34 102,34 102,100 86,100\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><rect x=\"32\" y=\"89\" width=\"48\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"80\" y=\"95\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"44\" y=\"106\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"68\" y=\"106\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text><circle cx=\"170\" cy=\"34\" r=\"13\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"160.9\" y1=\"24.9\" x2=\"179.1\" y2=\"43.1\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"160.9\" y1=\"43.1\" x2=\"179.1\" y2=\"24.9\" stroke=\"#33251a\" stroke-width=\"1.6\"/><polyline points=\"157,34 122,34 122,100 126,100\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"183,34 220,34 220,100 216,100\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><rect x=\"126\" y=\"89\" width=\"38\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"164\" y=\"95\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"138\" y=\"106\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"152\" y=\"106\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text><rect x=\"172\" y=\"89\" width=\"38\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"210\" y=\"95\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"184\" y=\"106\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"198\" y=\"106\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text><circle cx=\"262\" cy=\"34\" r=\"13\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"252.9\" y1=\"24.9\" x2=\"271.1\" y2=\"43.1\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"252.9\" y1=\"43.1\" x2=\"271.1\" y2=\"24.9\" stroke=\"#33251a\" stroke-width=\"1.6\"/><circle cx=\"306\" cy=\"34\" r=\"13\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"296.9\" y1=\"24.9\" x2=\"315.1\" y2=\"43.1\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"296.9\" y1=\"43.1\" x2=\"315.1\" y2=\"24.9\" stroke=\"#33251a\" stroke-width=\"1.6\"/><polyline points=\"249,34 236,34 236,100 260,100\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"275,34 293,34\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><polyline points=\"319,34 332,34 332,100 314,100\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3.5\"/><rect x=\"260\" y=\"89\" width=\"48\" height=\"22\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"308\" y=\"95\" width=\"6\" height=\"10\" fill=\"#33251a\"/><text x=\"272\" y=\"106\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">－</text><text x=\"296\" y=\"106\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">＋</text></svg>"
+    },
+    {
+      "id": "science-g4-hard-020",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "冰箱的門一打開，裡面的燈就亮；關上門，燈就熄。門旁邊有一個會被門壓住的小按鈕。這個按鈕應該怎麼設計？",
+      "choices": [
+        "按一次就亮，要再按一次才熄",
+        "被門壓住時斷路，放開時通路",
+        "被門壓住時通路，放開時斷路",
+        "不管有沒有被壓住，都是通路"
+      ],
+      "answer": 1,
+      "explanation": "關門時按鈕被壓住，燈要熄，所以是斷路；開門時按鈕彈起來，變成通路，燈才亮。這和門鈴「壓住才接通」剛好相反。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-hard-021",
+      "unitId": "science-II-magnet-circuit",
+      "type": "choice",
+      "prompt": "遊戲規則：拿著鐵環套過彎彎的鐵絲，鐵環碰到鐵絲，蜂鳴器就響。小美還沒開始玩，環也沒碰到鐵絲，蜂鳴器卻一直響。最可能是哪裡出了問題？",
+      "choices": [
+        "電池的電用完了，要換上新電池",
+        "鐵環太小，沒有套在鐵絲的中間",
+        "有一條電線斷了，電路沒有接通",
+        "有兩條不該相碰的電線碰在一起"
+      ],
+      "answer": 3,
+      "explanation": "一直響，表示電路已經接通，可能有電線在別的地方碰到了。電池沒電或電線斷掉，蜂鳴器應該不會響才對。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-043",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "房間的門窗全部遮住，一點光都沒有。這時候站在鏡子前面，看得到自己嗎？",
+      "choices": [
+        "看不到，因為沒有光可以反射",
+        "看得到，因為鏡子自己會發光",
+        "看不到，因為鏡子被晒熱了",
+        "看得到，只要眼睛睜得夠大"
+      ],
+      "answer": 0,
+      "explanation": "要有光照到臉，再從鏡子反射到眼睛，才看得到自己。鏡子不會發光，眼睛睜得再大也沒有用。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-044",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "想在白天把房間變得很暗，用哪一種材料做窗簾最適合？",
+      "choices": [
+        "有洞的漁網",
+        "透明的塑膠布",
+        "厚厚的黑布",
+        "薄薄的白紗"
+      ],
+      "answer": 2,
+      "explanation": "厚黑布不透光，光照不進來，房間才會暗。塑膠布、白紗和漁網都會讓很多光穿過去。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-1",
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-045",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "浴室的窗戶常用霧霧的毛玻璃。這樣做有什麼好處？",
+      "choices": [
+        "從外面可以看得比較清楚",
+        "光進得來，外面又看不清楚裡面",
+        "把照進來的光變成熱水",
+        "光進不來，浴室裡會比較涼快"
+      ],
+      "answer": 1,
+      "explanation": "毛玻璃能讓光通過，但是光會散開，看不清楚另一邊的東西。這樣白天夠亮，又能保護隱私。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-1",
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-046",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "小安要看清楚遠處樹頂上的鳥巢，又不想打擾小鳥。用哪一種工具最適合？",
+      "choices": [
+        "望遠鏡",
+        "放大鏡",
+        "平面鏡",
+        "顯微鏡"
+      ],
+      "answer": 0,
+      "explanation": "望遠鏡能把遠方的東西看得更清楚。放大鏡和顯微鏡都要很靠近東西，適合看小東西。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-7"
+      ]
+    },
+    {
+      "id": "science-g4-core-047",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "為什麼不可以用放大鏡或望遠鏡直接看太陽？",
+      "choices": [
+        "強光會聚在一起，燒傷眼睛",
+        "太陽會被鏡子照得移動位置",
+        "鏡片會把太陽變得比較暗",
+        "鏡片會變冷，凍傷眼睛"
+      ],
+      "answer": 0,
+      "explanation": "鏡片會把太陽的光和熱聚在一起，一下子就會傷害眼睛，而且可能好不了。就算只看一眼也很危險。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-7"
+      ]
+    },
+    {
+      "id": "science-g4-core-048",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "用手電筒照一顆紅色的蘋果，牆上蘋果的影子是什麼顏色？",
+      "choices": [
+        "和蘋果一樣紅",
+        "黑黑暗暗的",
+        "和燈光一樣亮",
+        "紅色和綠色"
+      ],
+      "answer": 1,
+      "explanation": "影子是光被擋住、照不到的地方，所以是暗的。不管東西是什麼顏色，只要不透光，影子都是暗暗的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-049",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "汽車兩側有後照鏡，駕駛不用回頭就能看到後面的車。這是利用光的什麼性質？",
+      "choices": [
+        "能夠穿過鏡面",
+        "碰到鏡面會消失",
+        "碰到鏡面會停住",
+        "碰到鏡面會反射"
+      ],
+      "answer": 3,
+      "explanation": "後面的車照來的光，碰到鏡面反射到駕駛的眼睛，所以看得到。光沒有穿過鏡子，也沒有停在鏡子上。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6",
+        "INf-II-1"
+      ]
+    },
+    {
+      "id": "science-g4-core-050",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "要蓋一間給蔬菜用的溫室，讓陽光能照到菜，又能擋住風雨。屋頂用什麼材料最適合？",
+      "choices": [
+        "厚木板",
+        "鐵皮",
+        "透明塑膠板",
+        "黑色帆布"
+      ],
+      "answer": 2,
+      "explanation": "透明塑膠板能讓光通過，又能擋住風雨。木板、鐵皮和黑帆布都不透光，蔬菜會照不到陽光。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-1"
+      ]
+    },
+    {
+      "id": "science-g4-core-051",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "下列哪一個東西，最容易照出清楚的樣子？",
+      "choices": [
+        "凹凸的石牆",
+        "平靜的水面",
+        "起毛的毛巾",
+        "粗糙的木板"
+      ],
+      "answer": 1,
+      "explanation": "平靜的水面很平滑，光會整齊地反射，就像鏡子一樣。木板、毛巾和石牆表面粗糙，光往四面八方散開，照不出樣子。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-052",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "用放大鏡看課本上的字，字看起來變大了。把放大鏡拿開，紙上的字會怎樣？",
+      "choices": [
+        "變得比原來小",
+        "全部不見了",
+        "變得比原來大",
+        "和原來一樣大"
+      ],
+      "answer": 3,
+      "explanation": "放大鏡只是讓我們「看起來」變大，紙上的字並沒有改變。拿開放大鏡，看到的就是原來的大小。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-7"
+      ]
+    },
+    {
+      "id": "science-g4-core-053",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "清晨的樹林裡有薄霧，陽光從樹葉間照下來，看得到一道一道的光。這些光的樣子說明什麼？",
+      "choices": [
+        "光碰到霧會轉彎",
+        "光沿著直線前進",
+        "樹葉會自己發光",
+        "光往下掉是因為很重"
+      ],
+      "answer": 1,
+      "explanation": "霧裡的小水珠讓我們看見光走的路，每一道都是直的，可見光沿直線前進。光很亮，但不是因為有重量才往下掉。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-054",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "小琪站在平面鏡前，舉起右手。鏡子裡的「小琪」看起來像舉起自己的哪一隻手？",
+      "choices": [
+        "左手",
+        "右手",
+        "兩隻手",
+        "沒有舉手"
+      ],
+      "answer": 0,
+      "explanation": "鏡子裡的樣子和本人左右相反，所以看起來像舉起左手。真正舉起的還是右手，只是鏡中的樣子相反。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-055",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "圖中的紅色箭頭是照到鏡子的光。反射以後，光會沿著哪一條藍色箭頭走？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "光照進來和反射出去的斜度一樣，就像球斜斜地碰到地板再彈起。只有丙和照進來的光左右對稱。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><line x1=\"20\" y1=\"150\" x2=\"320\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"5\"/><line x1=\"26\" y1=\"163\" x2=\"36\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"46\" y1=\"163\" x2=\"56\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"66\" y1=\"163\" x2=\"76\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"86\" y1=\"163\" x2=\"96\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"106\" y1=\"163\" x2=\"116\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"126\" y1=\"163\" x2=\"136\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"146\" y1=\"163\" x2=\"156\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"166\" y1=\"163\" x2=\"176\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"186\" y1=\"163\" x2=\"196\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"206\" y1=\"163\" x2=\"216\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"226\" y1=\"163\" x2=\"236\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"246\" y1=\"163\" x2=\"256\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"70\" y1=\"50\" x2=\"162.3\" y2=\"140.4\" stroke=\"#a33b2c\" stroke-width=\"4\"/><polygon points=\"168,146 163.9,134.7 156.6,142.2\" fill=\"#a33b2c\"/><text x=\"52\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">光</text><line x1=\"170\" y1=\"150\" x2=\"170\" y2=\"40\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"170\" y1=\"148\" x2=\"97.7\" y2=\"128.1\" stroke=\"#2f5f82\" stroke-width=\"2.5\"/><polygon points=\"90,126 99,133.9 101.8,123.8\" fill=\"#2f5f82\"/><text x=\"76\" y=\"132\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"170\" y1=\"148\" x2=\"170\" y2=\"42\" stroke=\"#2f5f82\" stroke-width=\"2.5\"/><polygon points=\"170,34 164.8,44.8 175.2,44.8\" fill=\"#2f5f82\"/><text x=\"188\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"170\" y1=\"148\" x2=\"266.2\" y2=\"55.5\" stroke=\"#2f5f82\" stroke-width=\"2.5\"/><polygon points=\"272,50 260.6,53.7 267.8,61.3\" fill=\"#2f5f82\"/><text x=\"288\" y=\"56\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><line x1=\"170\" y1=\"148\" x2=\"298.1\" y2=\"125.4\" stroke=\"#2f5f82\" stroke-width=\"2.5\"/><polygon points=\"306,124 294.5,120.7 296.3,131\" fill=\"#2f5f82\"/><text x=\"322\" y=\"130\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"292\" y=\"172\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">鏡子</text></svg>"
+    },
+    {
+      "id": "science-g4-core-056",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "三張卡片都有一個小洞，手電筒的光卻照不到牆上，如圖。應該怎麼做？",
+      "choices": [
+        "把乙往下移，三個洞排成直線",
+        "把乙往上移，讓光從下面繞過",
+        "把手電筒換成比較亮的就行了",
+        "把丙拿掉，光就能穿過乙卡片"
+      ],
+      "answer": 0,
+      "explanation": "光沿直線前進，三個洞要排成一直線才通得過。乙的洞太高，光被乙擋住；光不會自己繞過去，換更亮的燈也沒有用。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"170\" viewBox=\"0 0 340 170\" font-family=\"sans-serif\"><rect width=\"340\" height=\"170\" fill=\"#f7efdb\"/><rect x=\"105\" y=\"16\" width=\"10\" height=\"49\" fill=\"#e6d3a8\"/><rect x=\"105\" y=\"75\" width=\"10\" height=\"55\" fill=\"#e6d3a8\"/><rect x=\"105\" y=\"16\" width=\"10\" height=\"49\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"105\" y=\"75\" width=\"10\" height=\"55\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"110\" y=\"152\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"175\" y=\"16\" width=\"10\" height=\"19\" fill=\"#e6d3a8\"/><rect x=\"175\" y=\"45\" width=\"10\" height=\"85\" fill=\"#e6d3a8\"/><rect x=\"175\" y=\"16\" width=\"10\" height=\"19\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"175\" y=\"45\" width=\"10\" height=\"85\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"180\" y=\"152\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"245\" y=\"16\" width=\"10\" height=\"49\" fill=\"#e6d3a8\"/><rect x=\"245\" y=\"75\" width=\"10\" height=\"55\" fill=\"#e6d3a8\"/><rect x=\"245\" y=\"16\" width=\"10\" height=\"49\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"245\" y=\"75\" width=\"10\" height=\"55\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"250\" y=\"152\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><rect x=\"14\" y=\"58\" width=\"44\" height=\"24\" fill=\"#cbbf9f\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"58\" y=\"52\" width=\"14\" height=\"36\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"74\" y1=\"70\" x2=\"174\" y2=\"70\" stroke=\"#a33b2c\" stroke-width=\"3\"/><rect x=\"320\" y=\"16\" width=\"8\" height=\"114\" fill=\"#33251a\"/><line x1=\"8\" y1=\"130\" x2=\"332\" y2=\"130\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"44\" y=\"48\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">手電筒</text><text x=\"308\" y=\"152\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">牆</text></svg>"
+    },
+    {
+      "id": "science-g4-core-057",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "圖中有三盞高低不同的燈，每次只開一盞。哪一盞燈照出來的影子最短？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "一樣長"
+      ],
+      "answer": 0,
+      "explanation": "燈越高，光越斜著往下照，被竿子擋住的地方就越短，所以甲最短。中午太陽最高時影子最短，也是同樣的道理。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"182\" viewBox=\"0 0 340 182\" font-family=\"sans-serif\"><rect width=\"340\" height=\"182\" fill=\"#f7efdb\"/><line x1=\"10\" y1=\"160\" x2=\"330\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"2.5\"/><rect x=\"196\" y=\"90\" width=\"8\" height=\"70\" fill=\"#33251a\"/><text x=\"226\" y=\"112\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">竿子</text><circle cx=\"70\" cy=\"34\" r=\"9\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"82\" y1=\"34\" x2=\"87\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"78.5\" y1=\"42.5\" x2=\"82\" y2=\"46\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"46\" x2=\"70\" y2=\"51\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"61.5\" y1=\"42.5\" x2=\"58\" y2=\"46\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"58\" y1=\"34\" x2=\"53\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"61.5\" y1=\"25.5\" x2=\"58\" y2=\"22\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"22\" x2=\"70\" y2=\"17\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"78.5\" y1=\"25.5\" x2=\"82\" y2=\"21.9\" stroke=\"#33251a\" stroke-width=\"1.6\"/><text x=\"34\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"70\" cy=\"76\" r=\"9\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"82\" y1=\"76\" x2=\"87\" y2=\"76\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"78.5\" y1=\"84.5\" x2=\"82\" y2=\"88\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"88\" x2=\"70\" y2=\"93\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"61.5\" y1=\"84.5\" x2=\"58\" y2=\"88\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"58\" y1=\"76\" x2=\"53\" y2=\"76\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"61.5\" y1=\"67.5\" x2=\"58\" y2=\"64\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"64\" x2=\"70\" y2=\"59\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"78.5\" y1=\"67.5\" x2=\"82\" y2=\"63.9\" stroke=\"#33251a\" stroke-width=\"1.6\"/><text x=\"34\" y=\"82\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"70\" cy=\"116\" r=\"9\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"82\" y1=\"116\" x2=\"87\" y2=\"116\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"78.5\" y1=\"124.5\" x2=\"82\" y2=\"128\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"128\" x2=\"70\" y2=\"133\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"61.5\" y1=\"124.5\" x2=\"58\" y2=\"128\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"58\" y1=\"116\" x2=\"53\" y2=\"116\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"61.5\" y1=\"107.5\" x2=\"58\" y2=\"104\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"70\" y1=\"104\" x2=\"70\" y2=\"99\" stroke=\"#33251a\" stroke-width=\"1.6\"/><line x1=\"78.5\" y1=\"107.5\" x2=\"82\" y2=\"103.9\" stroke=\"#33251a\" stroke-width=\"1.6\"/><text x=\"34\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"290\" y=\"152\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">影子在這邊</text></svg>"
+    },
+    {
+      "id": "science-g4-core-058",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "把四種材料放在燈前，測量穿過的光，結果如圖。想做柔和、看不清裡面燈泡的燈罩，選哪一種最好？",
+      "choices": [
+        "厚紙板",
+        "色紙",
+        "描圖紙",
+        "玻璃片"
+      ],
+      "answer": 2,
+      "explanation": "描圖紙能讓一部分的光穿過，又看不清楚後面的東西，最適合。玻璃片會看到燈泡，色紙和厚紙板幾乎把光都擋住了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-1",
+        "INe-II-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"44.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">材料</text><text x=\"136.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">穿過的光</text><text x=\"262.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">看後面的東西</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">玻璃片</text><text x=\"136.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">90</text><text x=\"262.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">很清楚</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">描圖紙</text><text x=\"136.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">45</text><text x=\"262.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">看不清楚</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">色紙</text><text x=\"136.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8</text><text x=\"262.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">看不到</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"44.5\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">厚紙板</text><text x=\"136.5\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"262.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">看不到</text><line x1=\"84.9\" y1=\"4\" x2=\"84.9\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"188.1\" y1=\"4\" x2=\"188.1\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-core-059",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "兩面鏡子立著夾成一個角，中間放一枚硬幣，看到的硬幣像如圖。如果夾角變成45度，最可能看到幾個像？",
+      "choices": [
+        "不到2個",
+        "3到5個",
+        "比5個多",
+        "剛好5個"
+      ],
+      "answer": 2,
+      "explanation": "從圖中看出，夾角越小，看到的像越多。45度比60度還小，所以像會比5個更多。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6",
+        "INd-II-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"99.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">兩面鏡子的夾角</text><text x=\"265.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">看到幾個像</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"99.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">120度</text><text x=\"265.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2個</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"99.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">90度</text><text x=\"265.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3個</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"99.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">60度</text><text x=\"265.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5個</text><line x1=\"195.1\" y1=\"4\" x2=\"195.1\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-core-060",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "晚上在路邊跑步的人，常穿有反光條的背心。車燈照到時，反光條為什麼看起來很亮？",
+      "choices": [
+        "把車燈的光全部都吸進去",
+        "把車燈的光反射回駕駛眼中",
+        "裡面裝了電池，自己會發光",
+        "白天先把陽光存起來再放出"
+      ],
+      "answer": 1,
+      "explanation": "反光條會把車燈的光反射回去，駕駛就看得見。它自己不會發光，所以沒有燈照到時就不亮。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6",
+        "INf-II-1"
+      ]
+    },
+    {
+      "id": "science-g4-core-061",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "小美用放大鏡看葉子，看到的樣子模模糊糊。她應該先怎麼做？",
+      "choices": [
+        "把葉子拿到黑暗的地方",
+        "把放大鏡轉到背面看",
+        "把葉子折成兩半再看",
+        "把放大鏡慢慢前後移動"
+      ],
+      "answer": 3,
+      "explanation": "放大鏡和東西的距離要剛好，才看得清楚，所以要慢慢前後移動。放大鏡兩面都可以看，不用轉到背面。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-7"
+      ]
+    },
+    {
+      "id": "science-g4-core-062",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "有些救護車車頭的「救護車」三個字，寫得左右相反。這樣做是為了什麼？",
+      "choices": [
+        "讓路邊的行人，遠遠就覺得好奇",
+        "讓後面的車子，看得比較清楚",
+        "前車從後照鏡看，字剛好是正的",
+        "寫錯的字比較大，晚上會發光"
+      ],
+      "answer": 2,
+      "explanation": "鏡子會讓樣子左右相反，反著寫的字從前車的後照鏡看，就變成正的。前車駕駛看懂了，就會趕快讓路。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6",
+        "INf-II-1"
+      ]
+    },
+    {
+      "id": "science-g4-core-063",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "池塘的水滴裡住著很小的生物，用眼睛和放大鏡都看不到。應該用哪一種工具？",
+      "choices": [
+        "老花眼鏡",
+        "望遠鏡",
+        "平面鏡",
+        "顯微鏡"
+      ],
+      "answer": 3,
+      "explanation": "顯微鏡能放大很多倍，可以看到非常小的生物。望遠鏡看的是遠方的東西，平面鏡不能放大。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-7"
+      ]
+    },
+    {
+      "id": "science-g4-core-064",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "洗完熱水澡，浴室的鏡子一片霧，照不出人的臉。這是為什麼？",
+      "choices": [
+        "小水珠讓光往各方向散開",
+        "鏡子太熱，把光吸進去了",
+        "熱水把鏡子的銀色洗掉了",
+        "鏡子變成透明，光穿過去"
+      ],
+      "answer": 0,
+      "explanation": "水蒸氣碰到較冷的鏡子，變成許多小水珠，鏡面不再平滑，光就散開了。用毛巾擦掉水珠，又能照出清楚的臉。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6",
+        "INc-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-065",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "把下面的字寫在紙上，拿到鏡子前面照。哪一個字看起來和原來一樣？",
+      "choices": [
+        "中",
+        "打",
+        "石",
+        "左"
+      ],
+      "answer": 0,
+      "explanation": "「中」的左右兩邊一樣，照鏡子左右相反後，看起來還是一樣。其他三個字左右不同，照出來就會變成反的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-hard-022",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "圖是有兩面鏡子的潛望鏡，光從上面進來，眼睛在下面看。如果把下面那面鏡子拿掉，會怎樣？",
+      "choices": [
+        "看得到外面，但是變得很小",
+        "看不到外面，光會退回上面",
+        "看得到外面，只是左右相反",
+        "看不到外面，光會直直往下走"
+      ],
+      "answer": 3,
+      "explanation": "上面的鏡子把光反射向下，光就直直往下走，要靠下面的鏡子再反射一次，才會轉向眼睛。少了一面，光就到不了眼睛。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><path d=\"M120 14H210V136H290V178H168V56H120Z\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"172\" y1=\"18\" x2=\"206\" y2=\"52\" stroke=\"#2f5f82\" stroke-width=\"6\"/><line x1=\"172\" y1=\"140\" x2=\"206\" y2=\"174\" stroke=\"#2f5f82\" stroke-width=\"6\"/><text x=\"228\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">上</text><text x=\"154\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">下</text><line x1=\"26\" y1=\"36\" x2=\"104\" y2=\"36\" stroke=\"#a33b2c\" stroke-width=\"3.5\"/><polygon points=\"112,36 101.2,30.8 101.2,41.2\" fill=\"#a33b2c\"/><text x=\"60\" y=\"26\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">外面的光</text><circle cx=\"310\" cy=\"157\" r=\"9\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"307\" cy=\"157\" r=\"3.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"312\" y=\"140\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">眼睛</text></svg>"
+    },
+    {
+      "id": "science-g4-hard-023",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "下午，白板上有一塊刺眼的亮光。坐左邊的小安看不到字，坐右邊的小傑卻看得很清楚。最合理的原因是什麼？",
+      "choices": [
+        "白板只有左邊的字會不見",
+        "亮光朝小安的方向反射過去",
+        "小傑的眼睛會自己發出光",
+        "白板把光都吸到右邊去了"
+      ],
+      "answer": 1,
+      "explanation": "光照到平滑的白板，會朝一定的方向反射，剛好在那個方向的人才覺得刺眼。拉上窗簾或換個位置，就看得到字。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-hard-024",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "圖是從上往下看的教室，牆上只有一面小鏡子。小安看著鏡子，能看到哪一個位置的人？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "光照進鏡子和反射出去的斜度一樣。小安在鏡子左邊2格、下面3格，所以會看到右邊2格、下面3格的丙。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><line x1=\"10\" y1=\"22\" x2=\"10\" y2=\"182\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"22\" x2=\"50\" y2=\"182\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"90\" y1=\"22\" x2=\"90\" y2=\"182\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"130\" y1=\"22\" x2=\"130\" y2=\"182\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"170\" y1=\"22\" x2=\"170\" y2=\"182\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"210\" y1=\"22\" x2=\"210\" y2=\"182\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"250\" y1=\"22\" x2=\"250\" y2=\"182\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"290\" y1=\"22\" x2=\"290\" y2=\"182\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"330\" y1=\"22\" x2=\"330\" y2=\"182\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"10\" y1=\"22\" x2=\"330\" y2=\"22\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"10\" y1=\"62\" x2=\"330\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"10\" y1=\"102\" x2=\"330\" y2=\"102\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"10\" y1=\"142\" x2=\"330\" y2=\"142\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"10\" y1=\"182\" x2=\"330\" y2=\"182\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"156\" y1=\"22\" x2=\"184\" y2=\"22\" stroke=\"#2f5f82\" stroke-width=\"8\"/><text x=\"216\" y=\"18\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">小鏡子</text><circle cx=\"90\" cy=\"142\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"90\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">小安</text><circle cx=\"50\" cy=\"62\" r=\"5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"66\" y=\"82\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"170\" cy=\"142\" r=\"5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"186\" y=\"162\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"250\" cy=\"142\" r=\"5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"266\" y=\"162\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"290\" cy=\"62\" r=\"5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"306\" y=\"82\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g4-hard-025",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "燈和牆都不動，小傑移動紙偶並測量影子，結果如圖。想讓影子的高度是40公分，紙偶可以放在離燈多遠的地方？",
+      "choices": [
+        "15公分",
+        "25公分",
+        "45公分",
+        "75公分"
+      ],
+      "answer": 2,
+      "explanation": "影子要在60和30公分之間，紙偶就要放在離燈30到60公分之間，只有45公分符合。離燈越遠，影子越小。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6",
+        "INd-II-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"78.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">紙偶離燈</text><text x=\"244.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">影子的高度</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"78.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">20公分</text><text x=\"244.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">90公分</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"78.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">30公分</text><text x=\"244.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">60公分</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"78.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">60公分</text><text x=\"244.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30公分</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"78.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">90公分</text><text x=\"244.9\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20公分</text><line x1=\"153.8\" y1=\"4\" x2=\"153.8\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-hard-026",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "圖是從上往下看的走廊。手電筒的光要照到寶盒，最少要在走廊裡放幾面平面鏡？",
+      "choices": [
+        "1面",
+        "2面",
+        "3面",
+        "4面"
+      ],
+      "answer": 1,
+      "explanation": "光沿直線前進，走廊有兩個轉角，每個轉角放一面斜斜的鏡子，光轉兩次彎就能照到寶盒。放1面只能轉第一個彎。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><path d=\"M10 108H138V20H330\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><path d=\"M10 156H190V68H330\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><rect x=\"14\" y=\"122\" width=\"36\" height=\"20\" fill=\"#cbbf9f\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"50\" y=\"117\" width=\"12\" height=\"30\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"66\" y1=\"132\" x2=\"102\" y2=\"132\" stroke=\"#a33b2c\" stroke-width=\"3.5\"/><polygon points=\"110,132 99.2,126.8 99.2,137.2\" fill=\"#a33b2c\"/><circle cx=\"308\" cy=\"44\" r=\"9\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"284\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">寶盒在這裡</text><circle cx=\"308\" cy=\"44\" r=\"3\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-hard-027",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "小琪想知道「紙的顏色」會不會影響反射的光有多少。哪一種做法最公平？",
+      "choices": [
+        "顏色和大小都不同，但是用同一盞燈",
+        "白紙用很亮的燈，黑紙用比較暗的燈",
+        "紙的大小和燈都一樣，只換紙的顏色",
+        "白紙放得近，黑紙放得遠，燈都一樣"
+      ],
+      "answer": 2,
+      "explanation": "想知道顏色的影響，就只能改變顏色，燈、距離和紙的大小都要一樣。燈的亮度或距離也不同，就分不出原因。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6",
+        "INd-II-2"
+      ]
+    },
+    {
+      "id": "science-g4-hard-028",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "舞臺上只站著一個人，地上卻有兩個影子，一個在他的左邊，一個在右邊。最合理的推論是什麼？",
+      "choices": [
+        "只有一盞燈，在他的正上方",
+        "有一盞燈，忽然變得特別亮",
+        "左右兩邊各有一盞燈照著他",
+        "地板太亮，影子自己分成兩個"
+      ],
+      "answer": 2,
+      "explanation": "影子在背對光的那一邊。左右各有影子，表示左邊和右邊都有光照過來，至少有兩盞燈。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-hard-029",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "小志說：「我看得見書，是因為眼睛會發出光，照在書上。」哪一個事實最能證明他說錯了？",
+      "choices": [
+        "閉上眼睛以後，就看不見桌上的書了",
+        "在全黑的房間裡，睜大眼睛也看不見",
+        "書放得太遠，字就會看得不太清楚",
+        "在有燈的房間裡，書上的字看得很清楚"
+      ],
+      "answer": 1,
+      "explanation": "如果眼睛會發光，在全黑的房間裡也應該看得見。其實是光照到書，再反射進我們的眼睛，才看得見。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-hard-030",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "牆上的時鐘沒有數字。小安從鏡子裡看到它的樣子如圖。真正的時間是幾時？",
+      "choices": [
+        "2時",
+        "4時",
+        "8時",
+        "10時"
+      ],
+      "answer": 1,
+      "explanation": "鏡子會讓左右相反，看起來指著8的短針，真正指的是另一邊的4。長針指著正上方，左右相反後還是一樣，所以是4時。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><circle cx=\"170\" cy=\"94\" r=\"78\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"3\"/><line x1=\"170\" y1=\"26\" x2=\"170\" y2=\"18\" stroke=\"#33251a\" stroke-width=\"4\"/><line x1=\"204\" y1=\"35.1\" x2=\"208\" y2=\"28.2\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"228.9\" y1=\"60\" x2=\"235.8\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"238\" y1=\"94\" x2=\"246\" y2=\"94\" stroke=\"#33251a\" stroke-width=\"4\"/><line x1=\"228.9\" y1=\"128\" x2=\"235.8\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"204\" y1=\"152.9\" x2=\"208\" y2=\"159.8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"170\" y1=\"162\" x2=\"170\" y2=\"170\" stroke=\"#33251a\" stroke-width=\"4\"/><line x1=\"136\" y1=\"152.9\" x2=\"132\" y2=\"159.8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"111.1\" y1=\"128\" x2=\"104.2\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"102\" y1=\"94\" x2=\"94\" y2=\"94\" stroke=\"#33251a\" stroke-width=\"4\"/><line x1=\"111.1\" y1=\"60\" x2=\"104.2\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"136\" y1=\"35.1\" x2=\"132\" y2=\"28.2\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"170\" y1=\"94\" x2=\"170\" y2=\"42\" stroke=\"#33251a\" stroke-width=\"4\"/><polygon points=\"170,34 164.8,44.8 175.2,44.8\" fill=\"#33251a\"/><line x1=\"170\" y1=\"94\" x2=\"142.3\" y2=\"110\" stroke=\"#33251a\" stroke-width=\"6\"/><polygon points=\"135.4,114 147.3,113.1 142.1,104.1\" fill=\"#33251a\"/><circle cx=\"170\" cy=\"94\" r=\"5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"48\" y=\"30\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">鏡子裡</text><text x=\"48\" y=\"52\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">看到的</text></svg>"
+    },
+    {
+      "id": "science-g4-hard-031",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "盒子一面有小針孔，對面貼著薄紙。燭火的光穿過針孔，薄紙上出現上下、左右都相反的燭火。如果燭火往右移，紙上的燭火會怎樣？",
+      "choices": [
+        "停在原位",
+        "往上移",
+        "往右移",
+        "往左移"
+      ],
+      "answer": 3,
+      "explanation": "光沿直線前進，右邊來的光穿過針孔後會照到左邊，所以往相反的方向移。上下顛倒也是同樣的原因。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-hard-032",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "白天站在窗邊，可以看清楚外面。晚上打開屋裡的燈，窗玻璃卻像鏡子一樣照出自己。最主要的原因是什麼？",
+      "choices": [
+        "屋裡的燈把玻璃照成了不透明的牆",
+        "外面很暗，玻璃反射的光變得明顯",
+        "晚上的玻璃會變厚，光就穿不過去",
+        "晚上的光走得慢，都停在玻璃上面"
+      ],
+      "answer": 1,
+      "explanation": "玻璃一直都會反射一些光，白天外面太亮，不容易發現。晚上外面很暗，反射回來的光就變得很明顯；關掉燈，又看得到外面。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-hard-033",
+      "unitId": "science-4-light",
+      "type": "choice",
+      "prompt": "小芸的一邊臉頰上有貼紙。她看著平面鏡，貼紙出現在她看過去的右邊。貼紙真正貼在哪裡？",
+      "choices": [
+        "額頭正中間",
+        "左臉頰",
+        "兩邊臉頰",
+        "右臉頰"
+      ],
+      "answer": 3,
+      "explanation": "鏡中的樣子就在正對面，右臉頰的光會從鏡子右邊反射回來，所以看到右邊就是貼在右臉。別人站在對面看她，才會覺得貼紙在左邊。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-066",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "把毛筆的筆尖碰到墨汁，墨汁會自己往上跑進筆毛裡。下列哪一個現象的道理和它一樣？",
+      "choices": [
+        "冰棒拿出冷凍庫後慢慢融化",
+        "水煮開以後，冒出很多大氣泡",
+        "紙巾一角碰到水，整張慢慢變溼",
+        "水從打開的水龍頭往下流出來"
+      ],
+      "answer": 2,
+      "explanation": "水沿著細縫往上爬或往旁邊跑，叫做毛細現象，筆毛和紙巾裡都有很多細縫。水龍頭的水是往低處流，道理不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-067",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "很多房子的屋頂做成斜斜的。下雨時，這樣做有什麼好處？",
+      "choices": [
+        "雨水會停在屋頂中間",
+        "雨水很快往低處流走",
+        "雨水碰到屋頂會變成冰",
+        "雨水會沿著屋頂往上爬"
+      ],
+      "answer": 1,
+      "explanation": "水會從高處往低處流，斜的屋頂不容易積水，也比較不會漏水。平平的屋頂，水就容易停在上面。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-1",
+        "INb-II-1"
+      ]
+    },
+    {
+      "id": "science-g4-core-068",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "圖中的容器，左邊粗、右邊細，底部相通，開口都沒有蓋住。倒水進去，等水不動以後，會是哪一個樣子？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 1,
+      "explanation": "底部相通的容器，水靜止後兩邊的水面一樣高，和管子的粗細沒有關係。茶壺的壺身和壺嘴也是這樣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"170\" viewBox=\"0 0 340 170\" font-family=\"sans-serif\"><rect width=\"340\" height=\"170\" fill=\"#f7efdb\"/><rect x=\"10\" y=\"90\" width=\"36\" height=\"40\" fill=\"#a9c3d1\"/><rect x=\"62\" y=\"50\" width=\"12\" height=\"80\" fill=\"#a9c3d1\"/><rect x=\"46\" y=\"118\" width=\"16\" height=\"12\" fill=\"#a9c3d1\"/><path d=\"M10 30V130H74V30M46 30V118H62V30\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"10\" y1=\"90\" x2=\"46\" y2=\"90\" stroke=\"#2f5f82\" stroke-width=\"2\"/><line x1=\"62\" y1=\"50\" x2=\"74\" y2=\"50\" stroke=\"#2f5f82\" stroke-width=\"2\"/><text x=\"42\" y=\"156\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"94\" y=\"70\" width=\"36\" height=\"60\" fill=\"#a9c3d1\"/><rect x=\"146\" y=\"70\" width=\"12\" height=\"60\" fill=\"#a9c3d1\"/><rect x=\"130\" y=\"118\" width=\"16\" height=\"12\" fill=\"#a9c3d1\"/><path d=\"M94 30V130H158V30M130 30V118H146V30\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"94\" y1=\"70\" x2=\"130\" y2=\"70\" stroke=\"#2f5f82\" stroke-width=\"2\"/><line x1=\"146\" y1=\"70\" x2=\"158\" y2=\"70\" stroke=\"#2f5f82\" stroke-width=\"2\"/><text x=\"126\" y=\"156\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"178\" y=\"50\" width=\"36\" height=\"80\" fill=\"#a9c3d1\"/><rect x=\"230\" y=\"90\" width=\"12\" height=\"40\" fill=\"#a9c3d1\"/><rect x=\"214\" y=\"118\" width=\"16\" height=\"12\" fill=\"#a9c3d1\"/><path d=\"M178 30V130H242V30M214 30V118H230V30\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"178\" y1=\"50\" x2=\"214\" y2=\"50\" stroke=\"#2f5f82\" stroke-width=\"2\"/><line x1=\"230\" y1=\"90\" x2=\"242\" y2=\"90\" stroke=\"#2f5f82\" stroke-width=\"2\"/><text x=\"210\" y=\"156\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><rect x=\"262\" y=\"60\" width=\"36\" height=\"70\" fill=\"#a9c3d1\"/><rect x=\"314\" y=\"118\" width=\"12\" height=\"12\" fill=\"#a9c3d1\"/><rect x=\"298\" y=\"118\" width=\"16\" height=\"12\" fill=\"#a9c3d1\"/><path d=\"M262 30V130H326V30M298 30V118H314V30\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"262\" y1=\"60\" x2=\"298\" y2=\"60\" stroke=\"#2f5f82\" stroke-width=\"2\"/><text x=\"294\" y=\"156\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g4-core-069",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "泡茶時用濾網，可以把茶葉和茶水分開。濾網為什麼能做到？",
+      "choices": [
+        "茶葉比茶水重，會沉下去",
+        "網子是鐵做的，會吸茶葉",
+        "茶葉比網洞大，會被擋住",
+        "茶葉碰到網子，就溶化了"
+      ],
+      "answer": 2,
+      "explanation": "茶水能穿過網洞，茶葉比網洞大，所以留在網子上，這就是過濾。濾網不是靠吸力，換成塑膠濾網也一樣有用。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-2"
+      ]
+    },
+    {
+      "id": "science-g4-core-070",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "鹽田裡的海水晒了很多天，最後留下白色的鹽。原來的水到哪裡去了？",
+      "choices": [
+        "被陽光晒到完全消失不見",
+        "躲進鹽粒裡面，看不出來",
+        "變成鹽，留在鹽田的地上",
+        "變成水蒸氣，跑到空氣中"
+      ],
+      "answer": 3,
+      "explanation": "水受熱變成水蒸氣，飄散到空氣中，鹽不會跟著飛走，就留了下來。水沒有消失，也不會變成鹽。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-2",
+        "INc-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-071",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "下列哪一樣東西放進水裡，會浮在水面上？",
+      "choices": [
+        "實心的玻璃珠",
+        "蓋緊的空寶特瓶",
+        "十元硬幣",
+        "實心的鐵螺絲"
+      ],
+      "answer": 1,
+      "explanation": "蓋緊的空瓶裡面都是空氣，很容易浮起來。鐵螺絲、玻璃珠和硬幣雖然小，還是會沉下去。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-072",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "游泳圈要先吹飽，才能幫助人浮在水面。這是因為游泳圈裡面裝了什麼？",
+      "choices": [
+        "很多空氣",
+        "很多熱水",
+        "很多油",
+        "很多沙"
+      ],
+      "answer": 0,
+      "explanation": "裝滿空氣的游泳圈很輕，又占了很大的空間，水能把它托起來。漏了氣就會變扁，不能再幫人浮著。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-8",
+        "INa-II-2"
+      ]
+    },
+    {
+      "id": "science-g4-core-073",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "把一塊冰放進一杯水裡，冰會怎樣？",
+      "choices": [
+        "浮著，大部分在水面下",
+        "停在水的正中間不動",
+        "沉到杯底，動也不動",
+        "浮著，全部都在水面上"
+      ],
+      "answer": 0,
+      "explanation": "冰會浮在水面，但是大部分在水面下，只露出一小部分。所以海上的冰山，看得到的只是一小塊。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-8",
+        "INc-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-074",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "用裝滿水的軟管，把魚缸的水引到水桶裡。水桶要放在哪裡，水才會自己流過去？",
+      "choices": [
+        "比魚缸的水面高的地方",
+        "和魚缸的水面一樣高",
+        "放在哪裡水都會流過去",
+        "比魚缸的水面低的地方"
+      ],
+      "answer": 3,
+      "explanation": "利用虹吸現象時，出水口要比魚缸的水面低，水才會繼續流。水桶放得太高，水就流不過去。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-3"
+      ]
+    },
+    {
+      "id": "science-g4-core-075",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "老師把鐵粉不小心倒進沙子裡。想把鐵粉拿出來，用哪一種方法最快？",
+      "choices": [
+        "加水後放進冰箱",
+        "拿磁鐵在沙子裡吸",
+        "放在太陽底下晒",
+        "用扇子用力搧風"
+      ],
+      "answer": 1,
+      "explanation": "鐵粉會被磁鐵吸住，沙子不會，用磁鐵最快。用扇子搧，沙子和鐵粉會一起飛走。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-2"
+      ]
+    },
+    {
+      "id": "science-g4-core-076",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "綠豆和麵粉混在一起，用下列哪一種工具最容易分開？",
+      "choices": [
+        "一支溫度計",
+        "沒有洞的盤子",
+        "有小洞的篩子",
+        "一塊強力磁鐵"
+      ],
+      "answer": 2,
+      "explanation": "麵粉的顆粒很小，會從洞掉下去，綠豆比較大，會留在篩子上。它們都不含鐵，用磁鐵吸不起來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-2"
+      ]
+    },
+    {
+      "id": "science-g4-core-077",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "把裝了半杯水的杯子拿斜，等水不晃動了，水面會是圖中的哪一個樣子？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "不管杯子怎麼斜，靜止的水面都是平的，所以是丙。最常弄錯的是甲，以為水面會跟著杯子一起斜。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"130\" viewBox=\"0 0 340 130\" font-family=\"sans-serif\"><rect width=\"340\" height=\"130\" fill=\"#f7efdb\"/><polygon points=\"65.9,64 48.7,95.6 4.8,71.6 22.1,40\" fill=\"#a9c3d1\"/><polyline points=\"39.3,8.4 4.8,71.6 48.7,95.6 83.2,32.4\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><text x=\"44\" y=\"118\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><polygon points=\"141.7,79 132.7,95.6 88.8,71.6 114.3,25\" fill=\"#a9c3d1\"/><polyline points=\"123.3,8.4 88.8,71.6 132.7,95.6 167.2,32.4\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><text x=\"128\" y=\"118\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><polygon points=\"240.5,52 216.7,95.6 172.8,71.6 183.5,52\" fill=\"#a9c3d1\"/><polyline points=\"207.3,8.4 172.8,71.6 216.7,95.6 251.2,32.4\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><text x=\"212\" y=\"118\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><polygon points=\"333.5,31.5 335.2,32.4 300.7,95.6 258.5,72.5\" fill=\"#a9c3d1\"/><polyline points=\"291.3,8.4 256.8,71.6 300.7,95.6 335.2,32.4\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><text x=\"296\" y=\"118\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g4-core-078",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "下列哪一種做法，利用了水沿著細縫移動的毛細現象？",
+      "choices": [
+        "用水桶裝滿自來水",
+        "用鍋蓋擋住滾水的蒸氣",
+        "用水管把水噴到樹上",
+        "用抹布擦乾桌上的水"
+      ],
+      "answer": 3,
+      "explanation": "抹布的纖維之間有很多細縫，水會跑進去，桌子就乾了。水桶只是裝水，沒有用到細縫。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-079",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "毛巾一端泡在臉盆的水裡，另一端垂在臉盆外，比盆裡的水面還低。放一個晚上，最可能看到什麼？",
+      "choices": [
+        "水從外面那端一直滴下來",
+        "臉盆裡的水變得比原來多",
+        "水爬到盆邊就全部停住了",
+        "毛巾只有泡水的地方是溼的"
+      ],
+      "answer": 0,
+      "explanation": "水沿著毛巾的細縫往上爬過盆邊，再往下流，滴到外面。所以洗臉後，毛巾不要一端泡著、一端垂在外面。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-6",
+        "INb-II-3"
+      ]
+    },
+    {
+      "id": "science-g4-core-080",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "兩面牆隔得很遠。工人用一條透明的長水管裝水，讓兩端各靠著一面牆。這樣做最可能是為了什麼？",
+      "choices": [
+        "在兩面牆上畫出一樣高的記號",
+        "看看哪一面牆比較容易被弄溼",
+        "比較兩面牆哪一面蓋得比較直",
+        "測量兩面牆之間隔了多少公尺"
+      ],
+      "answer": 0,
+      "explanation": "水管兩端的水面會一樣高，照著水面畫記號，兩面牆的記號就一樣高，這是利用連通管。水管兩端的高度和牆的距離沒有關係。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-3"
+      ]
+    },
+    {
+      "id": "science-g4-core-081",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "圖是三支粗細不同、兩端都有開口的玻璃管。把它們的下端插進水裡，哪一支管子裡的水爬得最高？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "一樣高"
+      ],
+      "answer": 1,
+      "explanation": "管子越細，毛細現象越明顯，水爬得越高，所以最細的乙最高。粗的管子裡，水幾乎看不出往上爬。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"160\" viewBox=\"0 0 340 160\" font-family=\"sans-serif\"><rect width=\"340\" height=\"160\" fill=\"#f7efdb\"/><line x1=\"61\" y1=\"14\" x2=\"61\" y2=\"104\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"79\" y1=\"14\" x2=\"79\" y2=\"104\" stroke=\"#33251a\" stroke-width=\"2.5\"/><text x=\"36\" y=\"60\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"167.5\" y1=\"14\" x2=\"167.5\" y2=\"104\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"172.5\" y1=\"14\" x2=\"172.5\" y2=\"104\" stroke=\"#33251a\" stroke-width=\"2.5\"/><text x=\"136\" y=\"60\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"249\" y1=\"14\" x2=\"249\" y2=\"104\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"283\" y1=\"14\" x2=\"283\" y2=\"104\" stroke=\"#33251a\" stroke-width=\"2.5\"/><text x=\"232\" y=\"60\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><rect x=\"20\" y=\"118\" width=\"300\" height=\"28\" fill=\"#a9c3d1\"/><path d=\"M20 108V146H320V108\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><text x=\"294\" y=\"138\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">水</text></svg>"
+    },
+    {
+      "id": "science-g4-core-082",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "把四種紙條的下端放進水裡，5分鐘後量水爬了多高，結果如圖。桌上打翻一杯水，用哪一種紙擦最好？",
+      "choices": [
+        "廚房紙巾",
+        "色紙",
+        "影印紙",
+        "報紙"
+      ],
+      "answer": 0,
+      "explanation": "水在廚房紙巾上爬得最高，表示它最會吸水。影印紙和色紙吸水慢，擦的時候水容易流到別的地方。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-6",
+        "INd-II-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">公分</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">3</text><line x1=\"44\" y1=\"96\" x2=\"330\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"101\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">6</text><line x1=\"44\" y1=\"72\" x2=\"330\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"77\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">9</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56.7\" y=\"72\" width=\"45.1\" height=\"72\" fill=\"#2f5f82\"/><rect x=\"127.2\" y=\"112\" width=\"45.1\" height=\"32\" fill=\"#2f5f82\"/><rect x=\"197.7\" y=\"128\" width=\"45.1\" height=\"16\" fill=\"#2f5f82\"/><rect x=\"268.2\" y=\"136\" width=\"45.1\" height=\"8\" fill=\"#2f5f82\"/><text x=\"79.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">廚房紙巾</text><text x=\"149.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">報紙</text><text x=\"220.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">影印紙</text><text x=\"290.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">色紙</text></svg>"
+    },
+    {
+      "id": "science-g4-core-083",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "小安想用軟管把水桶裡的水引到低處。管子一端已經放進水裡，水卻流不出來。最可能是什麼原因？",
+      "choices": [
+        "管子是軟的，要換成硬的才行",
+        "桶裡的水太冷，要先加熱才行",
+        "管子裡都是空氣，沒有裝滿水",
+        "出水口太低，要比水桶高才行"
+      ],
+      "answer": 2,
+      "explanation": "虹吸要先讓管子裝滿水，水才會連續流動。出水口放低是對的，把管子整條泡進水裡裝滿，再按住管口拉出來就行了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-3"
+      ]
+    },
+    {
+      "id": "science-g4-core-084",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "圖中的管子裝滿水，兩端都泡在水裡，水從甲流到乙。如果乙不會滿出來，水會流到什麼時候停止？",
+      "choices": [
+        "甲和乙的水面一樣高時",
+        "乙的水和甲一樣多時",
+        "管子裡的水變熱時",
+        "甲的水全部流完時"
+      ],
+      "answer": 0,
+      "explanation": "只要甲的水面比較高，水就會繼續流，兩邊的水面一樣高就停止。看的是水面的高低，不是水的多少。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"30\" y=\"120\" width=\"96\" height=\"62\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"34\" y=\"60\" width=\"88\" height=\"58\" fill=\"#a9c3d1\"/><path d=\"M34 30V118H122V30\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><rect x=\"204\" y=\"150\" width=\"96\" height=\"30\" fill=\"#a9c3d1\"/><path d=\"M204 90V180H300V90\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><path d=\"M78 100V22Q78 14 86 14H240Q248 14 248 22V168\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"9\"/><path d=\"M78 100V22Q78 14 86 14H240Q248 14 248 22V168\" fill=\"none\" stroke=\"#a9c3d1\" stroke-width=\"5\"/><text x=\"16\" y=\"84\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"318\" y=\"140\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text></svg>"
+    },
+    {
+      "id": "science-g4-core-085",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "圖中四支管子的底部相通，上面都有開口。從甲管慢慢倒水，等水靜止後，哪一個說法正確？",
+      "choices": [
+        "丁管最粗，所以水面最低",
+        "四支管子的水面一樣高",
+        "丙管最細，所以水面最高",
+        "甲管的水面最高，因為從甲倒"
+      ],
+      "answer": 1,
+      "explanation": "底部相通時，水會流來流去，直到每支管子的水面一樣高。形狀、粗細和從哪裡倒水，都不會改變這個結果。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><rect x=\"20\" y=\"24\" width=\"302\" height=\"118\" fill=\"#fffdf6\"/><path d=\"M20 24V142H322V24\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><path d=\"M50 24V128H92L74 24\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"2.5\"/><path d=\"M154 24L132 128H190V24\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"2.5\"/><path d=\"M202 24V128H252V24\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"2.5\"/><text x=\"35\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"112\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"196\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"288\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><line x1=\"34\" y1=\"6\" x2=\"34\" y2=\"32\" stroke=\"#2f5f82\" stroke-width=\"3\"/><polygon points=\"34,40 39.2,29.2 28.8,29.2\" fill=\"#2f5f82\"/></svg>"
+    },
+    {
+      "id": "science-g4-core-086",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "把混了泥沙的鹽水用濾紙過濾，流下來的水變得很清。這杯清清的水裡還有什麼？",
+      "choices": [
+        "什麼都沒有，只剩下純水",
+        "還有鹽，溶在水裡看不見",
+        "鹽和泥沙都被濾紙擋住了",
+        "還有泥沙，只是變透明了"
+      ],
+      "answer": 1,
+      "explanation": "鹽溶在水裡，會跟著水穿過濾紙，泥沙才會被擋住。水看起來清澈，不代表裡面沒有別的東西。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-2",
+        "INe-II-3"
+      ]
+    },
+    {
+      "id": "science-g4-core-087",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "一塊黏土放進水裡會沉下去，捏成薄薄的小船形狀卻能浮起來。黏土的什麼改變了？",
+      "choices": [
+        "重量變輕，所以浮起來",
+        "黏土變成木頭，所以會浮",
+        "黏土吸滿了水，所以會浮",
+        "形狀改變，占的空間變大"
+      ],
+      "answer": 3,
+      "explanation": "捏成船以後，中間空空的，能推開比較多的水，水就能把它托起來。黏土沒有增加或減少，重量還是一樣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-8",
+        "INd-II-9"
+      ]
+    },
+    {
+      "id": "science-g4-core-088",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "同一艘小紙船放在水面，每次多放5枚硬幣。船浸在水裡的部分會怎樣改變？",
+      "choices": [
+        "完全不變",
+        "先深後淺",
+        "越來越深",
+        "越來越淺"
+      ],
+      "answer": 2,
+      "explanation": "船越重，就要推開越多的水才浮得住，所以越沉越深。硬幣放得太多，水漫過船邊，船就會沉。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-8",
+        "INe-II-1"
+      ]
+    },
+    {
+      "id": "science-g4-core-089",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "圖中的瓶子裝了水，旁邊有三個一樣大的洞，用膠帶貼住。同時撕開膠帶，哪一個洞的水噴得最有力？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "一樣"
+      ],
+      "answer": 2,
+      "explanation": "洞的位置越低，上面的水越多、壓得越用力，所以丙噴得最有力。水面下降以後，噴水的力量也會越來越小。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-1",
+        "INd-II-8"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><rect x=\"118\" y=\"40\" width=\"84\" height=\"126\" fill=\"#a9c3d1\"/><path d=\"M146 6V18Q118 26 118 44V166H202V44Q202 26 174 18V6\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><circle cx=\"202\" cy=\"66\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"224\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"202\" cy=\"106\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"224\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"202\" cy=\"146\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"224\" y=\"152\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"70\" y=\"60\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">水面</text><line x1=\"88\" y1=\"55\" x2=\"116\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-core-090",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "很多大樓把水塔放在屋頂，而不是放在一樓。這樣做最主要的好處是什麼？",
+      "choices": [
+        "水可以自己往下流到各樓",
+        "水會沿著水管自己往上爬",
+        "水塔在高處，水比較不重",
+        "水離太陽近，不會被弄髒"
+      ],
+      "answer": 0,
+      "explanation": "水會往低處流，先用馬達把水打到屋頂，各樓打開水龍頭就有水。水不會自己往上流，所以要靠馬達送上去。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-1",
+        "INg-II-1"
+      ]
+    },
+    {
+      "id": "science-g4-core-091",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "潛水艇想要往下潛時，會把海水灌進船身裡的水艙。這樣做為什麼有用？",
+      "choices": [
+        "船身變熱，就會往下沉",
+        "船身變重，就會往下沉",
+        "海水變少，船沒地方浮",
+        "船身變大，就會往下沉"
+      ],
+      "answer": 1,
+      "explanation": "灌進海水後，大小不變，卻變重了，所以會下沉。要浮上來時，再用空氣把水艙裡的水推出去。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-092",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "磚牆的下半部常常溼溼的，雨沒有淋到，也沒有水管漏水。水最可能是怎麼來的？",
+      "choices": [
+        "屋裡的燈光照在牆上變成水",
+        "磚塊晒到太陽後融化成水",
+        "牆裡的磚塊自己流出汗來",
+        "地下的水沿著磚縫往上爬"
+      ],
+      "answer": 3,
+      "explanation": "磚塊和水泥裡有很多細小的縫，泥土裡的水會沿著細縫往上爬，這也是毛細現象。磚塊不會流汗，也不會融化。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-hard-034",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "透明的彎管底部相通。小傑用手指緊緊按住右邊管口，再從左邊倒水。結果右邊的水面比左邊低，為什麼？",
+      "choices": [
+        "左邊的水比較重，所以停在上面",
+        "手指的熱讓右邊的水變成了冰",
+        "右邊的空氣跑不出去，占住了位置",
+        "右邊的管子比較細，水擠不進去"
+      ],
+      "answer": 2,
+      "explanation": "空氣也占有空間，管口被按住，空氣出不去，水就進不來。把手指放開，空氣跑掉，兩邊的水面就會一樣高。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-3"
+      ]
+    },
+    {
+      "id": "science-g4-hard-035",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "圖中的管子已經裝滿水。如果從紅點剪短，讓出水口在不同的高度，剪在哪裡時水流得最快？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 3,
+      "explanation": "出水口比水面低越多，水流得越快，所以丁最快。出水口在甲或乙，沒有比水面低，水就流不出來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"20\" y=\"112\" width=\"130\" height=\"70\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"24\" y=\"50\" width=\"122\" height=\"60\" fill=\"#a9c3d1\"/><path d=\"M24 28V110H146V28\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><path d=\"M90 92V24Q90 12 102 12H190Q202 12 202 24V176\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"9\"/><path d=\"M90 92V24Q90 12 102 12H190Q202 12 202 24V176\" fill=\"none\" stroke=\"#a9c3d1\" stroke-width=\"5\"/><line x1=\"24\" y1=\"50\" x2=\"330\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"6 5\"/><circle cx=\"202\" cy=\"30\" r=\"6\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"224\" y=\"36\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"202\" cy=\"50\" r=\"6\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"224\" y=\"70\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"202\" cy=\"92\" r=\"6\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"224\" y=\"98\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"202\" cy=\"160\" r=\"6\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"224\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"296\" y=\"44\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">水面的高度</text></svg>"
+    },
+    {
+      "id": "science-g4-hard-036",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "裝滿水的軟管兩端都泡在水裡，水正從高處的甲桶流到低處的乙桶。這時把乙桶抬到比甲桶高，會怎樣？",
+      "choices": [
+        "水停住，再也不會流動",
+        "水從乙桶流回甲桶",
+        "兩桶的水都往上噴出來",
+        "水繼續從甲桶流到乙桶"
+      ],
+      "answer": 1,
+      "explanation": "水會從水面高的一邊流向低的一邊，乙桶抬高後，水就反過來流。管子裡沒有箭頭，方向要看哪邊的水面高。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-3"
+      ]
+    },
+    {
+      "id": "science-g4-hard-037",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "圖中兩支管子一樣粗，中間的夾子把水擋住。左邊水高20公分，右邊10公分。拿掉夾子，等水靜止後，左邊的水面高幾公分？",
+      "choices": [
+        "10公分",
+        "15公分",
+        "20公分",
+        "30公分"
+      ],
+      "answer": 1,
+      "explanation": "水會從左邊流到右邊，直到兩邊一樣高。兩支一樣粗，左邊減少多少，右邊就增加多少，所以都是15公分。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><rect x=\"70\" y=\"40\" width=\"40\" height=\"120\" fill=\"#a9c3d1\"/><rect x=\"220\" y=\"100\" width=\"40\" height=\"60\" fill=\"#a9c3d1\"/><rect x=\"110\" y=\"140\" width=\"110\" height=\"20\" fill=\"#a9c3d1\"/><path d=\"M70 16V160H260V16M110 16V140H220V16\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><rect x=\"158\" y=\"134\" width=\"14\" height=\"32\" fill=\"#a33b2c\"/><text x=\"165\" y=\"126\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">夾子</text><text x=\"58\" y=\"46\" font-size=\"16\" text-anchor=\"end\" fill=\"#33251a\">20公分</text><line x1=\"61\" y1=\"40\" x2=\"70\" y2=\"40\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"272\" y=\"106\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">10公分</text><line x1=\"260\" y1=\"100\" x2=\"269\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"2\"/></svg>"
+    },
+    {
+      "id": "science-g4-hard-038",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "小美猜：「管子越細，水爬得越高。」要檢查她的想法，哪一組材料最適合？",
+      "choices": [
+        "三支粗細不同的玻璃管，都插在清水裡",
+        "一支細管插清水，一支粗管插紅墨水",
+        "三支一樣細的玻璃管，插在不同的水裡",
+        "一支細玻璃管、一條毛巾、一張影印紙"
+      ],
+      "answer": 0,
+      "explanation": "要檢查粗細的影響，就只能讓粗細不同，材料和水都要一樣。粗細和水都改變，就分不出水爬得高是因為什麼。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-6",
+        "INd-II-2"
+      ]
+    },
+    {
+      "id": "science-g4-hard-039",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "一塊實心的木頭浮在水面。把它鋸成一大一小兩塊，再分別放進水裡，會怎樣？",
+      "choices": [
+        "小的沉，大的浮",
+        "兩塊都沉下去",
+        "大的沉，小的浮",
+        "兩塊都浮著"
+      ],
+      "answer": 3,
+      "explanation": "木頭還是同樣的木頭，切成大塊或小塊都會浮。會不會浮不能只看大小或輕重，所以大木頭也不會沉。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-hard-040",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "想知道一頭大象有多重，可是沒有那麼大的秤。先讓大象上船，在船邊畫下水面的記號；大象下船後，接下來該怎麼做？",
+      "choices": [
+        "把船裝滿水，再秤一秤那些水",
+        "搬石頭上船到同一記號，再秤石頭",
+        "把船拉上岸，再量船身有多長",
+        "讓很多人上船，再數一數船槳"
+      ],
+      "answer": 1,
+      "explanation": "船沉到同一個記號，表示載的東西一樣重，所以石頭的總重就是大象的重量。石頭可以分開，一塊一塊慢慢秤。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-8",
+        "INc-II-1"
+      ]
+    },
+    {
+      "id": "science-g4-hard-041",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "圖中的量筒先裝水，再放石頭，最後再放彈珠，水面的刻度（毫升）標在旁邊。哪一個說法正確？",
+      "choices": [
+        "石頭占了68毫升的空間",
+        "石頭和彈珠占的空間一樣",
+        "石頭占的空間比彈珠大",
+        "彈珠占的空間比石頭大"
+      ],
+      "answer": 2,
+      "explanation": "放石頭後水面從50升到68，多了18毫升；再放彈珠，從68升到75，只多了7毫升。要看「增加多少」，不是看最後的刻度。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-II-2",
+        "INc-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><rect x=\"20\" y=\"76\" width=\"44\" height=\"70\" fill=\"#a9c3d1\"/><path d=\"M20 26V146H64V26\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"20\" y1=\"76\" x2=\"64\" y2=\"76\" stroke=\"#2f5f82\" stroke-width=\"2\"/><line x1=\"20\" y1=\"118\" x2=\"30\" y2=\"118\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"20\" y1=\"90\" x2=\"30\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"20\" y1=\"62\" x2=\"30\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"20\" y1=\"34\" x2=\"30\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"70\" y=\"82\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\" font-weight=\"bold\">50</text><text x=\"44\" y=\"166\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">只有水</text><rect x=\"134\" y=\"50.8\" width=\"44\" height=\"95.2\" fill=\"#a9c3d1\"/><path d=\"M134 26V146H178V26\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"134\" y1=\"50.8\" x2=\"178\" y2=\"50.8\" stroke=\"#2f5f82\" stroke-width=\"2\"/><line x1=\"134\" y1=\"118\" x2=\"144\" y2=\"118\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"134\" y1=\"90\" x2=\"144\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"134\" y1=\"62\" x2=\"144\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"134\" y1=\"34\" x2=\"144\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"184\" y=\"56.8\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\" font-weight=\"bold\">68</text><ellipse cx=\"154\" cy=\"134\" rx=\"15\" ry=\"11\" fill=\"#9c8a72\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"158\" y=\"166\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">加石頭</text><rect x=\"248\" y=\"41\" width=\"44\" height=\"105\" fill=\"#a9c3d1\"/><path d=\"M248 26V146H292V26\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"248\" y1=\"41\" x2=\"292\" y2=\"41\" stroke=\"#2f5f82\" stroke-width=\"2\"/><line x1=\"248\" y1=\"118\" x2=\"258\" y2=\"118\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"248\" y1=\"90\" x2=\"258\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"248\" y1=\"62\" x2=\"258\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"248\" y1=\"34\" x2=\"258\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"298\" y=\"47\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\" font-weight=\"bold\">75</text><ellipse cx=\"266\" cy=\"134\" rx=\"15\" ry=\"11\" fill=\"#9c8a72\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"284\" cy=\"139\" r=\"6\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"272\" y=\"166\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">再加彈珠</text><text x=\"170\" y=\"18\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">單位：毫升</text></svg>"
+    },
+    {
+      "id": "science-g4-hard-042",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "小芸用寶特瓶做濾水器，由上到下放碎石、細沙、棉花。為什麼先讓髒水通過碎石，再通過細沙？",
+      "choices": [
+        "先擋住大的雜質，細沙才不容易塞住",
+        "細沙怕水，所以要離髒水越遠越好",
+        "碎石會把髒水染白，看起來比較乾淨",
+        "碎石比較重，放在上面才不會被沖走"
+      ],
+      "answer": 0,
+      "explanation": "碎石的縫比較大，先擋下樹葉和大顆粒，細沙再擋小顆粒。如果細沙放最上面，很快就會被大雜質塞住，水流不下去。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-2"
+      ]
+    },
+    {
+      "id": "science-g4-hard-043",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "小志用沙子和棉花過濾溪水，水變得很清澈。他說：「這樣就可以喝了。」哪一個說法比較正確？",
+      "choices": [
+        "可以喝，因為溪水本來就都很乾淨",
+        "可以喝，因為水已經變得很透明了",
+        "還不行，因為過濾會讓水變成酸的",
+        "還不行，裡面可能有看不見的細菌"
+      ],
+      "answer": 3,
+      "explanation": "過濾只能擋住看得見的雜質，細菌太小，還是會通過。水看起來清澈不等於乾淨，不可以直接喝。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-2",
+        "INf-II-7"
+      ]
+    },
+    {
+      "id": "science-g4-hard-044",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "兩個一樣的杯子放在桌上，甲裝了水，乙是空的，中間搭一條紙巾，如圖。放了很久以後，最可能怎樣？（不考慮蒸發）",
+      "choices": [
+        "甲的水全部跑到乙裡面去",
+        "甲的水沒有減少，乙還是空的",
+        "乙的水比甲多，水面比較高",
+        "兩杯水差不多，水面一樣高"
+      ],
+      "answer": 3,
+      "explanation": "水沿著紙巾的細縫爬過去，流進乙杯。等兩邊的水面一樣高，就不會再增加，所以甲不會全部流光。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-6",
+        "INb-II-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"170\" viewBox=\"0 0 340 170\" font-family=\"sans-serif\"><rect width=\"340\" height=\"170\" fill=\"#f7efdb\"/><rect x=\"40\" y=\"50\" width=\"80\" height=\"100\" fill=\"#a9c3d1\"/><path d=\"M40 34V150H120V34\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><path d=\"M220 34V150H300V34\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><path d=\"M80 140V34Q80 14 100 14H240Q260 14 260 34V140\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"10\"/><path d=\"M80 140V34Q80 14 100 14H240Q260 14 260 34V140\" fill=\"none\" stroke=\"#fffdf6\" stroke-width=\"6\"/><text x=\"24\" y=\"100\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"318\" y=\"100\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"170\" y=\"40\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">長條紙巾</text><line x1=\"8\" y1=\"151.5\" x2=\"332\" y2=\"151.5\" stroke=\"#33251a\" stroke-width=\"2\"/></svg>"
+    },
+    {
+      "id": "science-g4-hard-045",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "小寶說：「重的東西會沉，輕的東西會浮。」用圖中的哪兩項紀錄，最能證明他說錯了？",
+      "choices": [
+        "玻璃珠和鐵鍋蓋",
+        "小鐵釘和玻璃珠",
+        "大木塊和小鐵釘",
+        "大木塊和西瓜"
+      ],
+      "answer": 2,
+      "explanation": "大木塊很重卻會浮，小鐵釘很輕卻會沉，正好和他說的相反。會浮或會沉，還要看是什麼材料、占多大的空間。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-8",
+        "INa-II-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"30\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"49.3\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">東西</text><text x=\"157.5\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">重量</text><text x=\"278.2\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">放進水裡</text><line x1=\"4\" y1=\"34\" x2=\"336\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.3\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">大木塊</text><text x=\"157.5\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3000公克</text><text x=\"278.2\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">浮</text><line x1=\"4\" y1=\"64\" x2=\"336\" y2=\"64\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.3\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">西瓜</text><text x=\"157.5\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5000公克</text><text x=\"278.2\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">浮</text><line x1=\"4\" y1=\"94\" x2=\"336\" y2=\"94\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.3\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">小鐵釘</text><text x=\"157.5\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3公克</text><text x=\"278.2\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">沉</text><line x1=\"4\" y1=\"124\" x2=\"336\" y2=\"124\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.3\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">玻璃珠</text><text x=\"157.5\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20公克</text><text x=\"278.2\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">沉</text><line x1=\"4\" y1=\"154\" x2=\"336\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.3\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">鐵鍋蓋</text><text x=\"157.5\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">600公克</text><text x=\"278.2\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">沉</text><line x1=\"94.7\" y1=\"4\" x2=\"94.7\" y2=\"184\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"220.3\" y1=\"4\" x2=\"220.3\" y2=\"184\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"180\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-hard-046",
+      "unitId": "science-4-water",
+      "type": "choice",
+      "prompt": "杯子裡的油浮在水的上面。小琪想把下層的水弄出來，又盡量不帶走油。哪一個方法最好？",
+      "choices": [
+        "把杯子拿斜，先倒出上面的水",
+        "用湯匙從杯子最上面慢慢舀水",
+        "軟管插到杯底，用虹吸引出水",
+        "把油和水攪拌均勻，再倒出來"
+      ],
+      "answer": 2,
+      "explanation": "水在下層，把管口放到杯底，就能先引出水。直接倒或從上面舀，先出來的都是油；攪拌會讓油和水混得更難分。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-2",
+        "INb-II-3"
+      ]
+    },
+    {
+      "id": "science-g4-core-093",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "晚上的月亮看起來亮亮的。月亮的光是從哪裡來的？",
+      "choices": [
+        "太陽照到月亮，再反射過來",
+        "月亮裡面有火，自己在燃燒",
+        "地球上的燈光，照亮了月亮",
+        "旁邊的星星，把光借給月亮"
+      ],
+      "answer": 0,
+      "explanation": "月亮自己不會發光，它反射太陽的光，我們才看得到。太陽下山後，陽光還是照得到天上的月亮。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g4-core-094",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "上課時突然發生地震，搖得很厲害。坐在座位上的你，最先應該怎麼做？",
+      "choices": [
+        "跑到書櫃前面，用手扶住書櫃",
+        "站到窗戶旁邊，看外面的情形",
+        "馬上跑下樓梯，衝到操場上去",
+        "躲到桌下，保護頭頸，抓住桌腳"
+      ],
+      "answer": 3,
+      "explanation": "搖晃時要「趴下、掩護、穩住」，躲在桌下抓住桌腳。跑下樓梯容易跌倒，窗戶和書櫃旁邊可能有東西掉落。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-095",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "刷牙的時候，哪一種做法最能節省水？",
+      "choices": [
+        "先放掉一大盆水再開始刷",
+        "用漱口杯裝水，關上水龍頭",
+        "邊刷牙邊用水沖洗臉盆",
+        "讓水龍頭開著，水流小一點"
+      ],
+      "answer": 1,
+      "explanation": "用杯子裝水，刷牙時關上水龍頭，水就不會白白流掉。水流小一點還是一直在流，浪費的水仍然很多。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-II-2"
+      ]
+    },
+    {
+      "id": "science-g4-core-096",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "喝完瓶裝水，寶特瓶要拿去回收。回收以前最好先怎麼做？",
+      "choices": [
+        "塞進用過的衛生紙再丟掉",
+        "裝滿水再丟進回收桶裡面",
+        "倒光沖一沖，再把瓶子壓扁",
+        "剪碎以後和果皮放在一起"
+      ],
+      "answer": 2,
+      "explanation": "沖乾淨才不會發臭、弄髒別的回收物，壓扁可以少占空間。混進果皮或衛生紙，就很難再利用了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-II-3"
+      ]
+    },
+    {
+      "id": "science-g4-core-097",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "下列哪一種土壤，最適合用來種青菜？",
+      "choices": [
+        "全部是大石頭，沒有細土",
+        "鬆鬆軟軟，混有腐爛的落葉",
+        "剛從海邊挖來的鹹鹹沙子",
+        "硬硬的一大塊，水滲不進去"
+      ],
+      "answer": 1,
+      "explanation": "鬆軟的土讓根容易生長，也有空氣和水，腐爛的落葉能提供養分。鹹鹹的海沙會讓大部分的青菜枯掉。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-9"
+      ]
+    },
+    {
+      "id": "science-g4-core-098",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "傍晚快要日落時，太陽在天空的哪一邊？",
+      "choices": [
+        "西邊",
+        "頭頂上",
+        "東邊",
+        "北邊"
+      ],
+      "answer": 0,
+      "explanation": "太陽每天從東邊升起，在西邊落下，所以傍晚要往西邊看。中午前後，太陽的位置才最高。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g4-core-099",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "小明說：「月亮只有晚上才看得到。」哪一個說法正確？",
+      "choices": [
+        "只有在冬天，白天才有月亮",
+        "有些日子，白天也看得到月亮",
+        "白天的月亮，都躲到太陽後面",
+        "白天的月亮，全部變成了雲"
+      ],
+      "answer": 1,
+      "explanation": "有些日子的上午或下午，月亮就掛在天空，只是天很亮，不容易注意到。月亮並不是只在晚上才出來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g4-core-100",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "家裡準備地震用的緊急避難包，下列哪一組東西最應該放進去？",
+      "choices": [
+        "電鍋、檯燈、電視、電扇",
+        "冰淇淋、鮮奶、生魚、蛋",
+        "水、乾糧、手電筒、哨子",
+        "積木、漫畫、彈珠、貼紙"
+      ],
+      "answer": 2,
+      "explanation": "避難時可能停水停電，水、乾糧、手電筒和哨子最有用。要插電的電器用不了，生鮮食物很快會壞掉。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-101",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "想要看到很多星星，下列哪一個地方最適合？",
+      "choices": [
+        "掛滿亮亮招牌的商店街",
+        "開著很多大燈的棒球場",
+        "四周都是高樓的停車場",
+        "沒有路燈、四周空曠的草地"
+      ],
+      "answer": 3,
+      "explanation": "四周越暗、視野越開闊，越容易看到星星。燈光太亮，會蓋過比較暗的星星；高樓則會擋住天空。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g4-core-102",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "圖是農曆同一個月裡四個晚上的月亮。從月初到月底，正確的順序是哪一個？",
+      "choices": [
+        "甲、乙、丁、丙",
+        "丙、丁、甲、乙",
+        "乙、甲、丙、丁",
+        "乙、甲、丁、丙"
+      ],
+      "answer": 3,
+      "explanation": "農曆月初是右邊亮的細月牙，接著是右半邊亮，十五前後是滿月，之後亮的一邊換到左邊，越來越小。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"130\" viewBox=\"0 0 340 130\" font-family=\"sans-serif\"><rect width=\"340\" height=\"130\" fill=\"#f7efdb\"/><circle cx=\"46\" cy=\"52\" r=\"34\" fill=\"#5a4a3c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M46 18A34 34 0 0 1 46 86A0 34 0 0 1 46 18Z\" fill=\"#fff3c4\"/><text x=\"46\" y=\"116\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"129\" cy=\"52\" r=\"34\" fill=\"#5a4a3c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M129 18A34 34 0 0 1 129 86A24.5 34 0 0 0 129 18Z\" fill=\"#fff3c4\"/><text x=\"129\" y=\"116\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"212\" cy=\"52\" r=\"34\" fill=\"#5a4a3c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M212 18A34 34 0 0 0 212 86A13.6 34 0 0 1 212 18Z\" fill=\"#fff3c4\"/><text x=\"212\" y=\"116\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"295\" cy=\"52\" r=\"34\" fill=\"#5a4a3c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"295\" cy=\"52\" r=\"34\" fill=\"#fff3c4\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"295\" y=\"116\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g4-core-103",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "小安在同一個地方觀察月亮，紀錄如圖。晚上10時的月亮最可能在哪裡？",
+      "choices": [
+        "東南方，高度約58度",
+        "東方，高度約20度",
+        "西方，高度約58度",
+        "東南方，高度約33度"
+      ],
+      "answer": 0,
+      "explanation": "每過一小時，月亮升高約13度，並且慢慢往南移，46再加上約13，大約是58度。月亮還在上升，不會突然跑到西方。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10",
+        "INd-II-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"65.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">時間</text><text x=\"185.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">方位</text><text x=\"290\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">高度角</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"65.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">晚上7時</text><text x=\"185.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">東方</text><text x=\"290\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20度</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"65.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">晚上8時</text><text x=\"185.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">東方偏南</text><text x=\"290\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">33度</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"65.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">晚上9時</text><text x=\"185.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">東南方</text><text x=\"290\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">46度</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"65.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">晚上10時</text><text x=\"185.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">？</text><text x=\"290\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">？</text><line x1=\"126.5\" y1=\"4\" x2=\"126.5\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"244\" y1=\"4\" x2=\"244\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-core-104",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "三種土壤一樣多，各倒入100毫升的水，10分鐘後流出的水如圖。要種很怕積水的植物，選哪一種土最好？",
+      "choices": [
+        "都一樣",
+        "壤土",
+        "砂土",
+        "黏土"
+      ],
+      "answer": 2,
+      "explanation": "砂土流出的水最多，表示水最容易通過，不容易積水。黏土只流出很少，水都留在土裡，怕積水的植物根會爛掉。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-9",
+        "INd-II-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">毫升</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"96\" x2=\"330\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"101\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"72\" x2=\"330\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"77\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"44\" y1=\"48\" x2=\"330\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"53\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">80</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"60.9\" y=\"48\" width=\"60.2\" height=\"96\" fill=\"#2f5f82\"/><rect x=\"154.9\" y=\"84\" width=\"60.2\" height=\"60\" fill=\"#2f5f82\"/><rect x=\"248.9\" y=\"120\" width=\"60.2\" height=\"24\" fill=\"#2f5f82\"/><text x=\"91\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">砂土</text><text x=\"185\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">壤土</text><text x=\"279\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">黏土</text></svg>"
+    },
+    {
+      "id": "science-g4-core-105",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "水蘊草整株長在水裡，葉子又細又薄，莖也很柔軟。這對它在流動的水裡生活有什麼好處？",
+      "choices": [
+        "太陽晒到時，不會變乾掉",
+        "水流過時，不容易被折斷",
+        "能抓住小魚，吃進葉子裡",
+        "可以站得很直，伸出水面"
+      ],
+      "answer": 1,
+      "explanation": "細軟的莖葉會順著水流擺動，不容易折斷。它整株都在水裡，不需要像荷花那樣挺出水面。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-8",
+        "INb-II-7"
+      ]
+    },
+    {
+      "id": "science-g4-core-106",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "圖是池塘裡的四種水生植物。哪一種的根沒有長在泥土裡，整株浮在水面？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "丙的根垂在水中，沒有碰到泥土，像布袋蓮一樣會隨水漂動。乙的葉子也在水面，但是根長在泥土裡，要看清楚根的位置。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-8",
+        "INb-II-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><rect x=\"6\" y=\"60\" width=\"328\" height=\"96\" fill=\"#a9c3d1\"/><rect x=\"6\" y=\"156\" width=\"328\" height=\"26\" fill=\"#e6d3a8\"/><line x1=\"6\" y1=\"60\" x2=\"334\" y2=\"60\" stroke=\"#2f5f82\" stroke-width=\"2\"/><path d=\"M44 158V30M44 60Q30 50 30 40M56 158V44\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><ellipse cx=\"44\" cy=\"26\" rx=\"20\" ry=\"7\" fill=\"#8fa876\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"62\" cy=\"42\" rx=\"14\" ry=\"5\" fill=\"#8fa876\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M130 158Q118 110 126 62M138 158Q152 110 148 62\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><ellipse cx=\"122\" cy=\"59\" rx=\"20\" ry=\"4.500\" fill=\"#8fa876\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"158\" cy=\"59\" rx=\"16\" ry=\"4.500\" fill=\"#8fa876\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M206 72V90M212 72V94M218 72V88\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"200\" cy=\"50\" rx=\"11\" ry=\"9\" fill=\"#8fa876\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"224\" cy=\"50\" rx=\"11\" ry=\"9\" fill=\"#8fa876\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"202\" y=\"56\" width=\"20\" height=\"14\" fill=\"#8fa876\" stroke=\"#33251a\" stroke-width=\"1.5\" rx=\"6\"/><path d=\"M284 158V88M296 158V80M284 140L272 130M284 124L272 114M284 108L274 98M296 146L310 136M296 128L310 118M296 110L308 100\" fill=\"none\" stroke=\"#55703f\" stroke-width=\"2.5\"/><text x=\"84\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"140\" y=\"44\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"250\" y=\"44\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"256\" y=\"128\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"24\" y=\"176\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">泥土</text></svg>"
+    },
+    {
+      "id": "science-g4-core-107",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "地震停止後，小美聞到家裡有瓦斯味。哪一種做法最安全？",
+      "choices": [
+        "打開電燈，慢慢找漏的地方",
+        "打開抽風機，把味道趕快抽走",
+        "點一根蠟燭，看看哪裡漏了",
+        "不碰電器，關瓦斯，輕輕開窗"
+      ],
+      "answer": 3,
+      "explanation": "開關電器可能產生火花，讓瓦斯爆炸，抽風機和電燈都不能碰，更不能點火。關好瓦斯、輕輕推開窗戶以後，要趕快到戶外找大人；漏得很多，就在戶外打119。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-108",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "下課時你在操場上玩，突然發生地震。應該怎麼做比較好？",
+      "choices": [
+        "避開籃球架和大樹，在空地等搖完",
+        "爬到遊戲器材的最上面，抓緊欄杆",
+        "趕快跑進教室，躲到自己的桌子下",
+        "靠著圍牆站好，用背把圍牆頂住"
+      ],
+      "answer": 0,
+      "explanation": "操場很空曠，只要避開籃球架、足球門和大樹這些可能倒下的東西，留在原地等搖晃停止就好。這時跑進教室或靠近圍牆，反而更危險。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-II-6"
+      ]
+    },
+    {
+      "id": "science-g4-core-109",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "隨手關燈可以節約用電。為什麼節約用電，也能節省煤和天然氣？",
+      "choices": [
+        "有很多電是燒煤和天然氣發的",
+        "電線是用煤和天然氣做成的",
+        "電燈裡面裝著煤和天然氣",
+        "煤和天然氣要用電才長得出來"
+      ],
+      "answer": 0,
+      "explanation": "很多發電廠要燃燒煤或天然氣來發電，少用電就能少燒一些。煤和天然氣用掉後，要非常久才能再形成。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-II-1",
+        "INa-II-8"
+      ]
+    },
+    {
+      "id": "science-g4-core-110",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "夏天開冷氣時，哪一種做法最能省電，又讓房間涼快？",
+      "choices": [
+        "設定26度，一直開關房門",
+        "設定26到28度，搭配電風扇",
+        "設定18度，再蓋上厚棉被",
+        "設定20度，把窗戶都打開"
+      ],
+      "answer": 1,
+      "explanation": "溫度不要設得太低，用電風扇幫忙讓冷空氣流動，就很涼快。開著窗戶或一直開門，冷空氣會跑掉，更耗電。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-II-2"
+      ]
+    },
+    {
+      "id": "science-g4-core-111",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "洗沾滿油的盤子時，哪一種做法最不會弄髒溪流？",
+      "choices": [
+        "把油直接倒進水槽用水沖走",
+        "倒很多清潔劑，多洗好幾次",
+        "把油倒進路邊的水溝裡面",
+        "先用廢紙擦掉油，再用水洗"
+      ],
+      "answer": 3,
+      "explanation": "先擦掉油，流進水溝的油就變少，也不用倒很多清潔劑。水溝的水常會流到溪流，油和清潔劑都會傷害水裡的生物。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-II-7",
+        "INf-II-5"
+      ]
+    },
+    {
+      "id": "science-g4-core-112",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "圖是從上往下看的客廳。地震搖得很厲害時，躲在哪裡最安全？",
+      "choices": [
+        "甲：大窗戶旁邊",
+        "乙：高書櫃前面",
+        "丙：堅固的桌子下",
+        "丁：大吊燈下面"
+      ],
+      "answer": 2,
+      "explanation": "堅固的桌子能擋住掉落的東西。窗戶可能破裂，沒固定的書櫃可能倒下，吊燈可能掉落，都要離開。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-II-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"10\" y=\"10\" width=\"320\" height=\"160\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"4\"/><rect x=\"70\" y=\"6\" width=\"90\" height=\"9\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"115\" y=\"36\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">大窗戶</text><text x=\"46\" y=\"36\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"14\" y=\"90\" width=\"24\" height=\"72\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"84\" y=\"118\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">沒固定的</text><text x=\"84\" y=\"136\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">高書櫃</text><text x=\"56\" y=\"156\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"196\" y=\"92\" width=\"84\" height=\"52\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"238\" y=\"124\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">堅固桌子</text><text x=\"238\" y=\"162\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"262\" cy=\"42\" r=\"14\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"262\" y=\"76\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">吊燈下</text><text x=\"296\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g4-hard-047",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "月亮大約每29到30天圓一次。如果3月5日是滿月，下一次滿月最可能是哪一天？",
+      "choices": [
+        "5月5日",
+        "4月3日",
+        "3月20日",
+        "4月20日"
+      ],
+      "answer": 1,
+      "explanation": "3月有31天，3月5日過29到30天，是4月3日或4日。3月20日只過了15天，那時候月亮幾乎看不見。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g4-hard-048",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "小志晚上8時看天空，找不到月亮，就說：「今天一定是農曆初一。」他的想法有什麼問題？",
+      "choices": [
+        "月亮也可能還沒升起，或被雲遮住",
+        "農曆初一的月亮，要到海邊才看得到",
+        "晚上8時太早，星星都還沒有出來",
+        "農曆初一的晚上，月亮一定是圓的"
+      ],
+      "answer": 0,
+      "explanation": "看不到月亮有好幾種原因，例如還沒升起、已經落下，或被雲和房子遮住。只看一次，不能確定是初一。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g4-hard-049",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "今天傍晚，太陽剛下山，西邊低低的天空有一彎右邊亮的細月牙。大約再過幾天會看到滿月？",
+      "choices": [
+        "約3天",
+        "約12天",
+        "約20天",
+        "約30天"
+      ],
+      "answer": 1,
+      "explanation": "傍晚出現在西邊的細月牙，大約是農曆初三，滿月在十五前後，還要約12天。過3天，月亮只會變胖一點，還不到半圓。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ]
+    },
+    {
+      "id": "science-g4-hard-050",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "農曆十五的月亮在傍晚5時50分升起，十六在6時40分升起，之後每天也晚約50分鐘。弟弟晚上8時睡覺，從十五算起，他最晚哪一天還看得到月亮升起？",
+      "choices": [
+        "農曆十六",
+        "農曆十八",
+        "農曆十七",
+        "農曆二十"
+      ],
+      "answer": 2,
+      "explanation": "十七大約7時30分升起，弟弟還沒睡；十八大約8時20分，他已經睡了。所以最晚是十七，要一天一天加50分鐘。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10",
+        "INe-II-1"
+      ]
+    },
+    {
+      "id": "science-g4-hard-051",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "小傑想比較砂土和黏土哪一種比較容易讓水通過。他用200公克砂土和400公克黏土，各倒100毫升的水。要改哪裡才公平？",
+      "choices": [
+        "兩種土壤都要換成砂土",
+        "兩種土壤要在不同天做",
+        "兩種土壤的重量要一樣",
+        "兩種土壤倒的水要不同"
+      ],
+      "answer": 2,
+      "explanation": "黏土放得比較多，水本來就比較難通過，不能算公平。只能讓土壤的種類不同，重量、水量和容器都要一樣。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-9",
+        "INd-II-2"
+      ]
+    },
+    {
+      "id": "science-g4-hard-052",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "圖是兩盒落葉剩下的紀錄。小美說：「沒有蚯蚓，落葉就不會變少。」哪一個說法正確？",
+      "choices": [
+        "她說對了，沒有蚯蚓那盒一直是100公克",
+        "她說錯了，沒有蚯蚓也減少，只是較慢",
+        "她說錯了，沒有蚯蚓那盒反而減少較快",
+        "她說對了，兩盒到最後剩下的一樣多"
+      ],
+      "answer": 1,
+      "explanation": "沒有蚯蚓的盒子從100公克減到62公克，可見落葉還是會變少，因為土裡還有其他小生物。蚯蚓的作用是讓它更快。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-1",
+        "INe-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"47.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">週次</text><text x=\"151.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">有蚯蚓</text><text x=\"273.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">沒有蚯蚓</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">開始</text><text x=\"151.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100公克</text><text x=\"273.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100公克</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第2週</text><text x=\"151.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">70公克</text><text x=\"273.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">89公克</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第4週</text><text x=\"151.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">36公克</text><text x=\"273.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">75公克</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"47.6\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第6週</text><text x=\"151.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12公克</text><text x=\"273.5\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">62公克</text><line x1=\"91.2\" y1=\"4\" x2=\"91.2\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"210.9\" y1=\"4\" x2=\"210.9\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g4-hard-053",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "圖是小安家一天的用水量。哪一種做法省下的水最多？",
+      "choices": [
+        "洗澡的水少用四分之一",
+        "洗衣服的水少用10公升",
+        "洗碗的水少用一半",
+        "沖馬桶的水少用20公升"
+      ],
+      "answer": 0,
+      "explanation": "洗澡120公升的四分之一是30公升，洗碗30公升的一半是15公升。省一半聽起來很多，但要看原來用了多少。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-II-2",
+        "INd-II-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">公升</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><line x1=\"44\" y1=\"96\" x2=\"330\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"101\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"44\" y1=\"72\" x2=\"330\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"77\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">90</text><line x1=\"44\" y1=\"48\" x2=\"330\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"53\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">120</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56.7\" y=\"48\" width=\"45.1\" height=\"96\" fill=\"#2f5f82\"/><rect x=\"127.2\" y=\"72\" width=\"45.1\" height=\"72\" fill=\"#2f5f82\"/><rect x=\"197.7\" y=\"80\" width=\"45.1\" height=\"64\" fill=\"#2f5f82\"/><rect x=\"268.2\" y=\"120\" width=\"45.1\" height=\"24\" fill=\"#2f5f82\"/><text x=\"79.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">洗澡</text><text x=\"149.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">沖馬桶</text><text x=\"220.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">洗衣服</text><text x=\"290.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">洗碗</text></svg>"
+    },
+    {
+      "id": "science-g4-hard-054",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "小芸說：「瓶裝水喝完有回收就好了。」小安說：「自己帶水壺更好。」為什麼小安的做法更環保？",
+      "choices": [
+        "寶特瓶不能回收，只能埋在土裡面",
+        "水壺裡的水比較重，喝起來比較飽",
+        "瓶裝水的瓶子比水壺還要堅固耐用",
+        "回收也要用水和電，不製造垃圾更好"
+      ],
+      "answer": 3,
+      "explanation": "寶特瓶可以回收，但是運送、清洗和再製都要用水和電。一開始就不製造垃圾，比用過再回收更省資源。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INg-II-3",
+        "INg-II-2"
+      ]
+    },
+    {
+      "id": "science-g4-hard-055",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "用燈當太陽，球當月亮，圖是從上往下看。人舉高球，站在中間轉身看。球在哪一個位置時，看到的整面都是亮的？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "球被照亮的是靠近燈的那一面。球在丙時，亮的那面剛好朝著人，就像滿月；在甲時，亮的那面背對著人，就像初一。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><circle cx=\"170\" cy=\"95\" r=\"11\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"126\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">人</text><circle cx=\"170\" cy=\"95\" r=\"66\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><circle cx=\"236\" cy=\"95\" r=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"211\" y=\"101\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"170\" cy=\"29\" r=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"144\" y=\"21\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"104\" cy=\"95\" r=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"76\" y=\"101\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"170\" cy=\"161\" r=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"144\" y=\"183\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><rect x=\"294\" y=\"78\" width=\"30\" height=\"34\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"309\" y=\"132\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">燈</text><line x1=\"288\" y1=\"95\" x2=\"270\" y2=\"95\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"262,95 272.8,100.2 272.8,89.8\" fill=\"#33251a\"/><line x1=\"288\" y1=\"82\" x2=\"269.3\" y2=\"73.4\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"262,70 269.6,79.3 274,69.8\" fill=\"#33251a\"/><line x1=\"288\" y1=\"108\" x2=\"269.3\" y2=\"116.6\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"262,120 274,120.2 269.6,110.7\" fill=\"#33251a\"/></svg>"
+    },
+    {
+      "id": "science-g4-hard-056",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "池塘的布袋蓮越長越多，把整個水面都蓋滿了。幾個月後，水底的水草少了很多。最合理的原因是什麼？",
+      "choices": [
+        "布袋蓮讓池塘的水變成了鹽水",
+        "布袋蓮的根把水草吃掉了",
+        "水草長到水面，變成布袋蓮",
+        "陽光被擋住，水草照不到光"
+      ],
+      "answer": 3,
+      "explanation": "水草要有陽光才能製造養分，水面蓋滿了，光就照不進去。布袋蓮的根吸收水裡的養分，並不會吃水草。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-8",
+        "INe-II-11"
+      ]
+    },
+    {
+      "id": "science-g4-hard-057",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "兩條溪流的上游，甲是茂密的森林，乙的樹剛被砍光。同樣下過大雨後，乙的溪水變得又黃又濁。最合理的解釋是什麼？",
+      "choices": [
+        "沒有樹根抓住泥土，被雨水沖走了",
+        "乙溪的雨水，本來就比較黃比較濁",
+        "砍下來的樹葉，讓溪水變成了茶水",
+        "沒有樹木遮陰，溪水被太陽晒黃了"
+      ],
+      "answer": 0,
+      "explanation": "樹葉能擋雨，樹根能抓住泥土；樹砍光後，雨水容易把泥土沖進溪裡。題目說兩條溪的雨一樣，所以不是雨水的顏色不同。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-5",
+        "INf-II-5"
+      ]
+    },
+    {
+      "id": "science-g4-hard-058",
+      "unitId": "science-4-earth",
+      "type": "choice",
+      "prompt": "圖是小琪的月亮觀察紀錄，其中有一天的月形一定記錯了。是哪一天？",
+      "choices": [
+        "農曆十五",
+        "農曆初八",
+        "農曆二十三",
+        "農曆初三"
+      ],
+      "answer": 2,
+      "explanation": "滿月以後，月亮亮的一邊會換到左邊，所以二十三應該是左半邊亮。右半邊亮的月亮，出現在初八前後。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-II-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"62.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">農曆</text><text x=\"228.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">看到的月形</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"62.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">初三</text><text x=\"228.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">右邊細細的亮</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"62.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">初八</text><text x=\"228.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">右半邊亮</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"62.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">十五</text><text x=\"228.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">整個圓都亮</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"62.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">二十三</text><text x=\"228.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">右半邊亮</text><line x1=\"121.4\" y1=\"4\" x2=\"121.4\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    }
+  ]
+}

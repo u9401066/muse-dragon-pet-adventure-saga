@@ -1,3 +1,5 @@
+import { dressBanks, pieces } from '../../../assets/map/route-depth/dress.ts';
+import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
 /** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
 import Phaser from 'phaser';
 import { Trail as GroundTrail } from '../../../assets/map/atlas/Trail.ts';
@@ -25,7 +27,7 @@ import { Clues } from './clues.ts';
 import { drawGround, drawRoom } from './ground.ts';
 import { INK } from './ink.ts';
 import { ABOVE_DECK, attire, boots, deck, emit, hold, stick, type Near, type Ground } from './link.ts';
-import { sheltered } from '../../../assets/map/sightline/view.ts';
+import { overlaps, sheltered } from '../../../assets/map/sightline/view.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
 import { bodyOf, isDrawn, Props, settle, SHEETS, spriteOf } from './props.ts';
 import { artOf } from '../../engine/trace.ts';
@@ -76,6 +78,7 @@ export class ZoneScene extends Phaser.Scene {
   private lighting = '';
   private daylight: Outdoors | null = null;
   private motion: StreetMotion | null = null;
+  private sunShadows: Shadows | null = null;
   private blank: Blank | null = null;
   private actors: Actor[] = [];
   private covers: Cover[] = [];
@@ -130,6 +133,11 @@ export class ZoneScene extends Phaser.Scene {
       return finishFloor(el, map, room, north, this.textures, side, scale);
     })).setOrigin(0).setScale(1/scale).setDepth(-10);
     this.motion = room || data.still ? null : new StreetMotion(this, map);
+    this.sunShadows = !room && pieces[map.id] ? new Shadows(this, () => this.daylight!.light) : null;
+    if (this.sunShadows) for (const item of dressBanks(this, map)) {
+      this.tinted.push(item);
+      this.sunShadows.track(item, 'verge');
+    }
     if (!room) { this.tinted.push(ground); this.wilds(); this.light(data.zone.lamp, lights); }
     this.glints.clear();
     this.street = new StreetSet();
@@ -146,6 +154,10 @@ export class ZoneScene extends Phaser.Scene {
       if (img) return img.visible && img.alpha ? { x: img.x, y: img.y - 20 } : null;
       return { x: (o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, y: (o.at[1] + .5) * TILE };
     };
+    if (this.sunShadows) {
+      this.party.ringStrength = .38;
+      for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.sunShadows.track(body, 'team');
+    }
     this.party.look(room ? -1 : 1);
     this.party.dragon.setVisible(!data.alone && !attire.resting); this.party.together = !data.alone; this.party.apart = map.objects.some((o) => o.name === '希爾薇'); this.party.guide.setVisible(!data.alone && !attire.away && !this.party.apart);
     if (room) this.dusk(room, W, H, lights);
@@ -228,6 +240,7 @@ export class ZoneScene extends Phaser.Scene {
   /** 立起一張圖，並登記色調與遮擋 */
   private stand(key: string, x: number, y: number, scale: number, foot: number, under: number, wild = false): Phaser.GameObjects.Image {
     const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale).setDepth(y - under), w = img.displayWidth, h = img.displayHeight;
+    if (!wild && h >= 38) this.sunShadows?.track(img, under === 8 ? 'house' : h > 80 ? 'tree' : 'verge');
     if (h > 90 || wild || (!this.d.room && under > 0 && h > 48)) this.covers.push({ img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under, hide: false, faded: wild ? .18 : .38 });
     this.tinted.push(img);
     return img;
@@ -311,6 +324,7 @@ export class ZoneScene extends Phaser.Scene {
       // 以失名者模樣站在地圖上的角色（信使馬、酒杯小妖）用戰鬥的正式圖
       const foe = was && foes.find((f) => f.id === was[1]); if (foe && !(body.startsWith('detail-') && this.textures.exists(body))) this.dressFoe(actor, foe, was[2] as 'blank' | 'restored', true);
       if (SHEETS[body]) actor.shade = footShade(this, 22).setPosition(x, img.y).setDepth(img.depth - 1);
+      this.sunShadows?.track(img, 'folk');
       this.actors.push(actor);
       return;
     }
@@ -702,8 +716,10 @@ export class ZoneScene extends Phaser.Scene {
     this.tick = 0;
     const view = this.cameras.main.worldView;
     for (const c of this.covers) {
-      const covers = (x:number,y:number) => y < c.b && y > c.t - (this.d.room ? 0 : 12) && x + 12 > c.l && x - 12 < c.r;
-      c.hide = covers(p.x,p.y) || [party.dragon, party.guide].some((e) => e.visible && covers(e.x, e.y));
+      const covers = (who: Phaser.GameObjects.Image) => who.visible && who.y < c.b &&
+        who.y > c.t - (this.d.room ? 0 : 12) && who.x + 12 > c.l && who.x - 12 < c.r &&
+        (!this.sunShadows || overlaps(c.img, who));
+      c.hide = covers(party.hero) || covers(party.dragon) || covers(party.guide);
       // 畫面外的房屋與樹不必送去繪製；留一點邊，走路時不會突然冒出來
       c.img.visible = c.r > view.x - 70 && c.l < view.right + 70 && c.b > view.y - 60 && c.t < view.bottom + 60;
       if (!this.d.room && !c.hide && c.img.visible) c.hide = sheltered(c, party, this.actors, this.sight);

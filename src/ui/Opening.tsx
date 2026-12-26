@@ -40,18 +40,26 @@ export const SHOTS: readonly Shot[] = [
 /** 圖包到了才有網址；沒送到就只剩底色，字照樣看得到 */
 export function useArt(src: string): string | undefined {
   const [url, setUrl] = useState(() => urlNow(src));
-  useEffect(() => { let live = true; urlOf(src).then((u) => { if (live) setUrl(u); }, () => undefined); return () => { live = false; }; }, [src]);
+  useEffect(() => {
+    let live = true, later: ReturnType<typeof setTimeout> | undefined;
+    // 封面是孩子看到的第一張圖：網路一時斷了，過幾秒自己再要一次
+    const ask = () => { urlOf(src).then((u) => { if (live) setUrl(u); }, () => { if (live) later = setTimeout(ask, 6000); }); };
+    ask();
+    return () => { live = false; clearTimeout(later); };
+  }, [src]);
   return url;
 }
 function Art({ src, layer }: { src: string; layer: string }) {
-  const url = useArt(src);
-  return url ? <img className={layer} src={url} alt="" /> : null;
+  const url = useArt(src), [again, setAgain] = useState(0);
+  return url ? <img key={again} className={layer} src={url} alt="" onError={() => { if (again < 5) setTimeout(() => setAgain(again + 1), 1500 * (again + 1)); }} /> : null;
 }
 
 const reduced = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 export function Cover() {
   const [still] = useState(() => reduced() || !window.CSS?.supports('animation-name', 'cover-push'));
+  const there = useArt(still ? flat : sky);
   return <div className="jacket" aria-hidden="true">
+    {!there && <p className="on-the-way">封面的圖還在路上……</p>}
     {still ? <Art src={flat} layer="flat" /> : <>
       {Object.entries(COVER).map(([layer, src]) => <Art key={layer} src={src} layer={layer} />)}
       {[12, 59, 83].map((x, i) => <i key={x} style={{ left: `${x}%`, animationDelay: `-${i * 4}s` }} />)}

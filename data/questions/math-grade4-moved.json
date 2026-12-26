@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "math-g4-frac-009",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-decimal",
       "type": "choice",
       "prompt": "20 顆星星的 1/4 是幾顆？",
       "answer": 1,
@@ -26,23 +26,29 @@
     },
     {
       "id": "math-g4-div-015",
-      "unitId": "math-4-mixed",
-      "type": "fill",
-      "prompt": "144÷12＝？（填入數字）",
-      "answer": "12",
-      "explanation": "12×12＝144，所以 144÷12＝12。",
-      "difficulty": 3,
+      "unitId": "math-4-muldiv",
+      "type": "choice",
+      "prompt": "144÷12＝？",
+      "answer": 2,
+      "explanation": "12×12＝144，所以 144÷12＝12。12×11 只有 132，12×14 是 168，都不對。",
+      "difficulty": 2,
       "status": "published",
       "author": "muse",
       "sourceNote": "原創題目；原題號 math-g3-div-015，依領綱移到四年級",
       "zhuyin": false,
       "curriculumCodes": [
         "N-4"
+      ],
+      "choices": [
+        "11",
+        "14",
+        "12",
+        "102"
       ]
     },
     {
       "id": "math-g4-hub-014",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-area",
       "type": "choice",
       "prompt": "長方形長 8 公分、寬 5 公分，周長是幾公分？",
       "choices": [
@@ -64,7 +70,7 @@
     },
     {
       "id": "math-g4-hub-015",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-area",
       "type": "choice",
       "prompt": "正方形的周長是 36 公分，一邊長幾公分？",
       "choices": [
@@ -86,7 +92,7 @@
     },
     {
       "id": "math-g4-hub-038",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-area",
       "type": "choice",
       "prompt": "三角形三邊各長 7、9、12 公分，周長是幾公分？",
       "choices": [
@@ -108,7 +114,7 @@
     },
     {
       "id": "math-g4-hub-043",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-decimal",
       "type": "choice",
       "prompt": "24 顆糖的 3/8 是幾顆？",
       "choices": [
@@ -130,7 +136,7 @@
     },
     {
       "id": "math-g4-cc5-010",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-shape",
       "type": "choice",
       "prompt": "下列哪一個時刻，時針和分針所成的角是鈍角？",
       "choices": [
@@ -152,7 +158,7 @@
     },
     {
       "id": "math-g4-cc5-011",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-shape",
       "type": "choice",
       "prompt": "下列哪一個時刻，時針和分針所成的角是銳角？",
       "choices": [
@@ -174,7 +180,7 @@
     },
     {
       "id": "math-g4-cc5-012",
-      "unitId": "math-4-mixed",
+      "unitId": "math-4-shape",
       "type": "choice",
       "prompt": "時鐘從 12 點整開始走，在 1 點整、2 點整、3 點整……這些整點中，時針和分針第一次形成鈍角是在幾點整？",
       "choices": [

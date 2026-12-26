@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "math-g7-teb-001",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-numbers",
       "type": "choice",
       "prompt": "計算 (−3)+(−5) 的值為何？",
       "choices": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "math-g7-teb-002",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-numbers",
       "type": "choice",
       "prompt": "|−7| 的值為何？",
       "choices": [
@@ -40,7 +40,7 @@
     },
     {
       "id": "math-g7-teb-003",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-numbers",
       "type": "choice",
       "prompt": "計算 (−2)×(−6) 的值為何？",
       "choices": [
@@ -58,7 +58,7 @@
     },
     {
       "id": "math-g7-teb-004",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-numbers",
       "type": "choice",
       "prompt": "計算 (−4)+9 的值為何？",
       "choices": [
@@ -76,7 +76,7 @@
     },
     {
       "id": "math-g7-teb-005",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-numbers",
       "type": "choice",
       "prompt": "計算 3²×3³ 的值為何？",
       "choices": [
@@ -94,7 +94,7 @@
     },
     {
       "id": "math-g7-teb-006",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-linear",
       "type": "choice",
       "prompt": "解方程式 x+5=12，x 的值為何？",
       "choices": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "math-g7-teb-007",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-ratio",
       "type": "choice",
       "prompt": "比例式 2:3=x:12，x 的值為何？",
       "choices": [
@@ -130,7 +130,7 @@
     },
     {
       "id": "math-g7-teb-008",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-numbers",
       "type": "choice",
       "prompt": "計算 (−2)³ 的值為何？",
       "choices": [
@@ -148,14 +148,14 @@
     },
     {
       "id": "math-g7-teb-009",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-numbers",
       "type": "choice",
       "prompt": "計算 2/3 + 1/6 的值為何？",
       "choices": [
         "5/6",
         "3/9",
         "1/2",
-        "3/6"
+        "1/9"
       ],
       "answer": 0,
       "explanation": "先通分，2/3=4/6，故 4/6 + 1/6 = 5/6。常見錯誤是分子、分母各自相加得到 3/9。",
@@ -166,7 +166,7 @@
     },
     {
       "id": "math-g7-teb-010",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-linear",
       "type": "choice",
       "prompt": "解方程式 2x−3=11，x 的值為何？",
       "choices": [
@@ -184,7 +184,7 @@
     },
     {
       "id": "math-g7-teb-011",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-linear",
       "type": "choice",
       "prompt": "解方程式 3(x−2)=9，x 的值為何？",
       "choices": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "math-g7-teb-012",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-numbers",
       "type": "choice",
       "prompt": "計算 2⁴÷2² 的值為何？",
       "choices": [
@@ -220,7 +220,7 @@
     },
     {
       "id": "math-g7-teb-013",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-coord",
       "type": "choice",
       "prompt": "在直角坐標平面上，點 A(−3, 2) 位於第幾象限？",
       "choices": [
@@ -238,7 +238,7 @@
     },
     {
       "id": "math-g7-teb-014",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-coord",
       "type": "choice",
       "prompt": "解聯立方程式「x+y=5，x−y=1」，x 的值為何？",
       "choices": [
@@ -256,7 +256,7 @@
     },
     {
       "id": "math-g7-teb-015",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-linear",
       "type": "choice",
       "prompt": "某數的 3 倍再加上 7 等於 25，則這個數為何？",
       "choices": [
@@ -274,7 +274,7 @@
     },
     {
       "id": "math-g7-teb-016",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-coord",
       "type": "choice",
       "prompt": "買 3 支筆和 2 本簿子共 130 元，買 2 支筆和 3 本簿子共 120 元，則一支筆多少元？",
       "choices": [
@@ -292,7 +292,7 @@
     },
     {
       "id": "math-g7-teb-017",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-linear",
       "type": "choice",
       "prompt": "方程式 |x−3|=5 的兩解之和為何？",
       "choices": [
@@ -310,7 +310,7 @@
     },
     {
       "id": "math-g7-teb-018",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-ratio",
       "type": "choice",
       "prompt": "某地圖比例尺為 1:50000，圖上量得兩地相距 4 公分，則實際距離為多少公尺？",
       "choices": [
@@ -328,7 +328,7 @@
     },
     {
       "id": "math-g7-teb-019",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-numbers",
       "type": "choice",
       "prompt": "計算 (2⁵×2³)/2⁴ 的值為何？",
       "choices": [
@@ -346,7 +346,7 @@
     },
     {
       "id": "math-g7-teb-020",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-coord",
       "type": "choice",
       "prompt": "在坐標平面上，點 P(2, −3) 與點 Q(2, 4) 之間的距離為何？",
       "choices": [
@@ -364,7 +364,7 @@
     },
     {
       "id": "math-g7-teb-021",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-coord",
       "type": "choice",
       "prompt": "如圖，坐標平面上點 P 的坐標為何？",
       "choices": [
@@ -383,7 +383,7 @@
     },
     {
       "id": "math-g7-teb-022",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-numbers",
       "type": "choice",
       "prompt": "如圖，數線上 A、B 兩點的位置如圖所示，則線段 AB 的中點所表示的數為何？",
       "choices": [
@@ -402,7 +402,7 @@
     },
     {
       "id": "math-g7-teb-023",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-stats",
       "type": "choice",
       "prompt": "如圖為某班學生最喜歡運動項目的長條圖，則喜歡籃球的人數比喜歡羽球的人數多幾人？",
       "choices": [
@@ -421,7 +421,7 @@
     },
     {
       "id": "math-g7-teb-024",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-stats",
       "type": "choice",
       "prompt": "如圖為某班 40 位學生上學交通方式的圓餅圖，其中「步行」所對應扇形的圓心角為 90°，則步行上學的人數為多少人？",
       "choices": [
@@ -440,7 +440,7 @@
     },
     {
       "id": "math-g7-teb-025",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-ratio",
       "type": "choice",
       "prompt": "如圖，直線 L 通過原點且經過點 (2, 6)，且 y 與 x 成正比。若此直線也通過點 (a, 15)，則 a 的值為何？",
       "choices": [
@@ -459,7 +459,7 @@
     },
     {
       "id": "math-g7-teb-026",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-ratio",
       "type": "choice",
       "prompt": "一件外套定價 1200 元，商店以定價的七五折出售，則售價為多少元？",
       "choices": [
@@ -477,7 +477,7 @@
     },
     {
       "id": "math-g7-teb-027",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-numbers",
       "type": "choice",
       "prompt": "將 56000 用科學記號表示，下列何者正確？",
       "choices": [
@@ -495,7 +495,7 @@
     },
     {
       "id": "math-g7-teb-028",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-numbers",
       "type": "choice",
       "prompt": "甲每 6 天到圖書館一次，乙每 8 天到圖書館一次。若兩人在 7 月 1 日同一天一起到圖書館，則下一次兩人同一天到圖書館是在幾天後？",
       "choices": [
@@ -513,7 +513,7 @@
     },
     {
       "id": "math-g7-teb-029",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-linear",
       "type": "choice",
       "prompt": "解方程式 x/2 + x/3 = 10，x 的值為何？",
       "choices": [
@@ -531,7 +531,7 @@
     },
     {
       "id": "math-g7-teb-030",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-ratio",
       "type": "choice",
       "prompt": "設 x 為整數，若 2x−1<7，則 x 的最大值為何？",
       "choices": [
@@ -549,7 +549,7 @@
     },
     {
       "id": "math-g7-teb-031",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-ratio",
       "type": "choice",
       "prompt": "某工程由 6 名工人施工需 10 天完工。若在相同工作量下改由 15 名工人施工（每人效率相同），則需幾天完工？",
       "choices": [
@@ -567,7 +567,7 @@
     },
     {
       "id": "math-g7-teb-032",
-      "unitId": "math-7-mixed",
+      "unitId": "math-7-numbers",
       "type": "choice",
       "prompt": "正整數 72 共有幾個正因數？",
       "choices": [

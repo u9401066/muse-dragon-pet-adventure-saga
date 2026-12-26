@@ -1,0 +1,549 @@
+{
+  "subject": "science",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "science-g3-fig-001",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "看圖，植物的哪一個部位長在土裡，負責吸收水分？",
+      "choices": [
+        "丙",
+        "乙",
+        "丁",
+        "甲"
+      ],
+      "answer": 2,
+      "explanation": "丁是根，長在土裡，會吸收水分，也讓植物站穩。甲是花，乙是葉，丙是莖。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-6",
+        "INb-II-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><path d=\"M20 128H320\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"20\" y=\"128\" width=\"300\" height=\"54\" fill=\"#b98f73\"/><path d=\"M170 128V46\" fill=\"none\" stroke=\"#8fa870\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M170 128V172M170 138L146 160M170 142L196 166M170 150L156 174\" fill=\"none\" stroke=\"#f7efdb\" stroke-width=\"3\" stroke-linejoin=\"round\"/><ellipse cx=\"140\" cy=\"88\" rx=\"28\" ry=\"11\" fill=\"#8fa870\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"200\" cy=\"74\" rx=\"28\" ry=\"11\" fill=\"#8fa870\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"183\" cy=\"32\" r=\"8\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"174\" cy=\"44.4\" r=\"8\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"159.5\" cy=\"39.6\" r=\"8\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"159.5\" cy=\"24.4\" r=\"8\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"174\" cy=\"19.6\" r=\"8\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"170\" cy=\"32\" r=\"7\" fill=\"#e0b04c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"194\" y1=\"32\" x2=\"278\" y2=\"32\" stroke=\"#33251a\" stroke-width=\"1.4\"/><text x=\"292\" y=\"38\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"230\" y1=\"74\" x2=\"278\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"1.4\"/><text x=\"292\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"166\" y1=\"112\" x2=\"74\" y2=\"112\" stroke=\"#33251a\" stroke-width=\"1.4\"/><text x=\"60\" y=\"118\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><line x1=\"146\" y1=\"164\" x2=\"74\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1.4\"/><text x=\"60\" y=\"170\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-002",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "看圖中的溫度計。現在的氣溫是幾度？",
+      "choices": [
+        "27°C",
+        "37°C",
+        "25°C",
+        "23°C"
+      ],
+      "answer": 0,
+      "explanation": "20 和 30 之間有 10 小格，每一小格是 1 度。紅色液柱的頂端在 20 上面第 7 格，所以是 27°C。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-7",
+        "INd-II-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><rect x=\"143\" y=\"14\" width=\"14\" height=\"146\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"146\" y=\"111.2\" width=\"8\" height=\"48.8\" fill=\"#a33b2c\"/><circle cx=\"150\" cy=\"170\" r=\"12\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"159\" y1=\"156\" x2=\"178\" y2=\"156\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"184\" y=\"161\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">20</text><line x1=\"159\" y1=\"149.6\" x2=\"167\" y2=\"149.6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"143.2\" x2=\"167\" y2=\"143.2\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"136.8\" x2=\"167\" y2=\"136.8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"130.4\" x2=\"167\" y2=\"130.4\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"124\" x2=\"172\" y2=\"124\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"117.6\" x2=\"167\" y2=\"117.6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"111.2\" x2=\"167\" y2=\"111.2\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"104.8\" x2=\"167\" y2=\"104.8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"98.4\" x2=\"167\" y2=\"98.4\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"92\" x2=\"178\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"184\" y=\"97\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">30</text><line x1=\"159\" y1=\"85.6\" x2=\"167\" y2=\"85.6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"79.2\" x2=\"167\" y2=\"79.2\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"72.8\" x2=\"167\" y2=\"72.8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"66.4\" x2=\"167\" y2=\"66.4\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"60\" x2=\"172\" y2=\"60\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"53.6\" x2=\"167\" y2=\"53.6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"47.2\" x2=\"167\" y2=\"47.2\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"40.8\" x2=\"167\" y2=\"40.8\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"34.4\" x2=\"167\" y2=\"34.4\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"159\" y1=\"28\" x2=\"178\" y2=\"28\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"184\" y=\"33\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">40</text><text x=\"120\" y=\"30\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">°C</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-003",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "看圖中的三種動物，頭上細細的觸角不算腳。哪一種有八隻腳？",
+      "choices": [
+        "三種都是",
+        "甲",
+        "乙",
+        "丙"
+      ],
+      "answer": 1,
+      "explanation": "甲是蜘蛛，有八隻腳。乙和丙都是六隻腳，是昆蟲。數腳的時候，要把身體兩邊的腳都算進去。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"120\" viewBox=\"0 0 340 120\" font-family=\"sans-serif\"><rect width=\"340\" height=\"120\" fill=\"#f7efdb\"/><path d=\"M53.75 37L37.25 17M53.75 51L37.25 71\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M59.25 37L53.75 17M59.25 51L53.75 71\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M64.75 37L70.25 17M64.75 51L70.25 71\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M70.25 37L86.75 17M70.25 51L86.75 71\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><circle cx=\"74\" cy=\"44\" r=\"8\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"56\" cy=\"44\" r=\"14\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"62\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><path d=\"M164.5 37L153.5 17M164.5 51L153.5 71\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M170 37L170 17M170 51L170 71\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M175.5 37L186.5 17M175.5 51L186.5 71\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><circle cx=\"150\" cy=\"44\" r=\"13\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"170\" cy=\"44\" r=\"8\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"188\" cy=\"44\" r=\"9\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M195 39l9 -9M195 49l9 9\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><text x=\"170\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><path d=\"M272.5 37L261.5 17M272.5 51L261.5 71\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M278 37L278 17M278 51L278 71\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M283.5 37L294.5 17M283.5 51L294.5 71\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><ellipse cx=\"272\" cy=\"44\" rx=\"22\" ry=\"15\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"250\" y1=\"44\" x2=\"288\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"298\" cy=\"44\" r=\"8\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M304 40l10 -7M304 48l10 7\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><text x=\"278\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-004",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "看圖，下面三組磁鐵慢慢靠近，哪一組會互相吸引？",
+      "choices": [
+        "丙組",
+        "甲組和丙組",
+        "甲組",
+        "乙組"
+      ],
+      "answer": 3,
+      "explanation": "不同極會互相吸引，乙組靠近的兩端是 N 和 S。甲組是 N 對 N，丙組是 S 對 S，同極會互相推開。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"152\" viewBox=\"0 0 340 152\" font-family=\"sans-serif\"><rect width=\"340\" height=\"152\" fill=\"#f7efdb\"/><text x=\"34\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲組</text><rect x=\"74\" y=\"13\" width=\"50\" height=\"30\" fill=\"#b9cbd6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"99\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">S</text><rect x=\"124\" y=\"13\" width=\"50\" height=\"30\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"149\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">N</text><rect x=\"212\" y=\"13\" width=\"50\" height=\"30\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"237\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">N</text><rect x=\"262\" y=\"13\" width=\"50\" height=\"30\" fill=\"#b9cbd6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"287\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">S</text><text x=\"34\" y=\"82\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙組</text><rect x=\"74\" y=\"61\" width=\"50\" height=\"30\" fill=\"#b9cbd6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"99\" y=\"82\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">S</text><rect x=\"124\" y=\"61\" width=\"50\" height=\"30\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"149\" y=\"82\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">N</text><rect x=\"212\" y=\"61\" width=\"50\" height=\"30\" fill=\"#b9cbd6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"237\" y=\"82\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">S</text><rect x=\"262\" y=\"61\" width=\"50\" height=\"30\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"287\" y=\"82\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">N</text><text x=\"34\" y=\"130\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙組</text><rect x=\"74\" y=\"109\" width=\"50\" height=\"30\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"99\" y=\"130\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">N</text><rect x=\"124\" y=\"109\" width=\"50\" height=\"30\" fill=\"#b9cbd6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"149\" y=\"130\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">S</text><rect x=\"212\" y=\"109\" width=\"50\" height=\"30\" fill=\"#b9cbd6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"237\" y=\"130\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">S</text><rect x=\"262\" y=\"109\" width=\"50\" height=\"30\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"287\" y=\"130\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">N</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-005",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "看下表，把四種東西分別放進水裡攪拌。哪一種「溶解」在水中？",
+      "choices": [
+        "木屑",
+        "砂糖",
+        "沙拉油",
+        "沙子"
+      ],
+      "answer": 1,
+      "explanation": "溶解以後看不到顆粒，水也是透明的，所以是砂糖。沙子沉在杯底，油和木屑浮在水面，都沒有溶解。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"51.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">放進水裡</text><text x=\"217.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">攪拌後看到的</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">砂糖</text><text x=\"217.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">看不到顆粒，水是透明的</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">沙子</text><text x=\"217.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">沉在杯底</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">沙拉油</text><text x=\"217.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">浮在水面，分成兩層</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">木屑</text><text x=\"217.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">浮在水面</text><line x1=\"98.5\" y1=\"4\" x2=\"98.5\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g3-fig-006",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "看圖，這是豆苗每隔兩天的高度。哪一段時間長得最多？",
+      "choices": [
+        "第 4 到第 6 天",
+        "三段都一樣多",
+        "第 2 到第 4 天",
+        "第 6 到第 8 天"
+      ],
+      "answer": 3,
+      "explanation": "第 6 到第 8 天從 6 公分長到 12 公分，長了 6 公分，線也最陡。前面兩段只長了 2 公分和 2 公分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-2",
+        "INb-II-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">高度（公分）</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"125\" x2=\"330\" y2=\"125\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">2</text><line x1=\"44\" y1=\"106\" x2=\"330\" y2=\"106\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"111\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"44\" y1=\"87\" x2=\"330\" y2=\"87\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"92\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">6</text><line x1=\"44\" y1=\"68\" x2=\"330\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"73\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"44\" y1=\"49\" x2=\"330\" y2=\"49\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"54\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">12</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,125 145.3,106 230.7,87 316,30\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"125\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"145.3\" cy=\"106\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"230.7\" cy=\"87\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"30\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"145.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">4</text><text x=\"230.7\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">8</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">天</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-007",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "看圖，一個星期裡，雨量最多的是哪一天？",
+      "choices": [
+        "星期三",
+        "星期五",
+        "星期四",
+        "星期二"
+      ],
+      "answer": 0,
+      "explanation": "長條越高，雨量越多，星期三的長條最高，有 40 毫米。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">雨量（毫米）</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"96\" x2=\"330\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"101\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"72\" x2=\"330\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"77\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><line x1=\"44\" y1=\"48\" x2=\"330\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"53\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"54.2\" y=\"144\" width=\"36.1\" height=\"0\" fill=\"#2f5f82\"/><rect x=\"110.6\" y=\"108\" width=\"36.1\" height=\"36\" fill=\"#2f5f82\"/><rect x=\"167\" y=\"48\" width=\"36.1\" height=\"96\" fill=\"#2f5f82\"/><rect x=\"223.4\" y=\"84\" width=\"36.1\" height=\"60\" fill=\"#2f5f82\"/><rect x=\"279.8\" y=\"132\" width=\"36.1\" height=\"12\" fill=\"#2f5f82\"/><text x=\"72.2\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">一</text><text x=\"128.6\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">二</text><text x=\"185\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">三</text><text x=\"241.4\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">四</text><text x=\"297.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">五</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">星期</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-008",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "看圖，同樣的豆苗種了一星期。要知道「光」會不會影響豆苗，應該比較哪兩盆？",
+      "choices": [
+        "三盆一起比",
+        "甲和丙",
+        "甲和乙",
+        "乙和丙"
+      ],
+      "answer": 2,
+      "explanation": "甲和乙都有澆水，只有光不同，差別才能算是光造成的。沒有光的乙長得又細又高，葉子小又偏黃，並不健康。甲和丙是水不同；乙和丙的光和水都不同，分不出原因。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-11"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"24\" y=\"104\" width=\"56\" height=\"34\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M52 104V42\" fill=\"none\" stroke=\"#8fa870\" stroke-width=\"4\" stroke-linejoin=\"round\"/><ellipse cx=\"40\" cy=\"66.80000000000001\" rx=\"12\" ry=\"5\" fill=\"#8fa870\" stroke=\"#33251a\" stroke-width=\"1.2\"/><ellipse cx=\"64\" cy=\"54.4\" rx=\"12\" ry=\"5\" fill=\"#8fa870\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"52\" y=\"158\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"52\" y=\"178\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">有澆水</text><text x=\"52\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">有光</text><rect x=\"142\" y=\"104\" width=\"56\" height=\"34\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M170 104V32\" fill=\"none\" stroke=\"#d9c25a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><ellipse cx=\"163\" cy=\"46\" rx=\"7\" ry=\"3\" fill=\"#e8d67a\" stroke=\"#33251a\" stroke-width=\"1.2\"/><ellipse cx=\"177\" cy=\"38\" rx=\"7\" ry=\"3\" fill=\"#e8d67a\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"170\" y=\"158\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"170\" y=\"178\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">有澆水</text><text x=\"170\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">沒有光</text><rect x=\"260\" y=\"104\" width=\"56\" height=\"34\" fill=\"#b98f73\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M288 104V82\" fill=\"none\" stroke=\"#8fa870\" stroke-width=\"4\" stroke-linejoin=\"round\"/><ellipse cx=\"276\" cy=\"90.8\" rx=\"12\" ry=\"5\" fill=\"#8fa870\" stroke=\"#33251a\" stroke-width=\"1.2\"/><ellipse cx=\"300\" cy=\"86.4\" rx=\"12\" ry=\"5\" fill=\"#8fa870\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"288\" y=\"158\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"288\" y=\"178\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">沒澆水</text><text x=\"288\" y=\"22\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">有光</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-009",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "看下面的檢索圖。一片葉子的邊緣是平滑的，葉脈像網子。它是哪一種葉子？",
+      "choices": [
+        "乙",
+        "丙",
+        "甲",
+        "丁"
+      ],
+      "answer": 0,
+      "explanation": "從最上面開始問：邊緣有鋸齒嗎？沒有，往右邊走。再問葉脈是不是平行：像網子就不是平行，所以走「否」，得到乙。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><line x1=\"170\" y1=\"32\" x2=\"86\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"119\" y=\"42\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"128\" y=\"58\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">是</text><line x1=\"170\" y1=\"32\" x2=\"254\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"203\" y=\"42\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"212\" y=\"58\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">否</text><line x1=\"86\" y1=\"100\" x2=\"44\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"65\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">是</text><line x1=\"86\" y1=\"100\" x2=\"128\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"98\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"107\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">否</text><line x1=\"254\" y1=\"100\" x2=\"212\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"224\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"233\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">是</text><line x1=\"254\" y1=\"100\" x2=\"296\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"266\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"275\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">否</text><rect x=\"115\" y=\"4\" width=\"110\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">邊緣有鋸齒？</text><rect x=\"39\" y=\"72\" width=\"94\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"86\" y=\"92\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">葉子細長？</text><rect x=\"207\" y=\"72\" width=\"94\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"254\" y=\"92\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">葉脈平行？</text><text x=\"44\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"128\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"212\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"296\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-010",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "看圖，從上面往下看，旗子被風吹向東南方。這時候吹的是什麼風？",
+      "choices": [
+        "西南風",
+        "東北風",
+        "西北風",
+        "東南風"
+      ],
+      "answer": 2,
+      "explanation": "風的名稱是看「從哪裡吹來」。旗子飄向東南，表示風從相反的西北方吹來，是西北風。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-7",
+        "INd-II-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><circle cx=\"130\" cy=\"88\" r=\"7\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><path d=\"M139.2 78.8Q159 87.3 166.1 108.5T185.2 143.2Q162.5 140.3 149.8 124.8T120.8 97.2Z\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\" stroke-linejoin=\"round\"/><text x=\"111.6\" y=\"75.6\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">旗桿</text><line x1=\"280\" y1=\"105\" x2=\"280\" y2=\"79\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"280,71 274.3,82.7 285.7,82.7\" fill=\"#33251a\"/><text x=\"280\" y=\"66\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">北</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-011",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "看圖，烤肉區在正中間，今天吹「東風」。烤肉的煙最可能飄到哪裡？",
+      "choices": [
+        "操場",
+        "教室",
+        "花圃",
+        "圖書館"
+      ],
+      "answer": 3,
+      "explanation": "東風是從東邊吹來的風，會把煙往西邊吹。圖書館在烤肉區的西邊，所以煙飄向圖書館。以為東風就是往東吹，是最常見的錯誤。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-7",
+        "INd-II-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"180\" viewBox=\"0 0 340 180\" font-family=\"sans-serif\"><rect width=\"340\" height=\"180\" fill=\"#f7efdb\"/><rect x=\"6\" y=\"6\" width=\"252\" height=\"168\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"110\" y=\"20\" width=\"44\" height=\"28\" rx=\"5\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"132\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">花圃</text><rect x=\"18\" y=\"76\" width=\"60\" height=\"28\" rx=\"5\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"48\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">圖書館</text><rect x=\"102\" y=\"76\" width=\"60\" height=\"28\" rx=\"5\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"132\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">烤肉區</text><rect x=\"194\" y=\"76\" width=\"44\" height=\"28\" rx=\"5\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"216\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">教室</text><rect x=\"110\" y=\"132\" width=\"44\" height=\"28\" rx=\"5\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"132\" y=\"152\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">操場</text><line x1=\"300\" y1=\"77\" x2=\"300\" y2=\"51\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"300,43 294.3,54.7 305.7,54.7\" fill=\"#33251a\"/><text x=\"300\" y=\"38\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">北</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-012",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "看圖，這是蝴蝶一生的四個階段。「？」的階段叫做什麼？",
+      "choices": [
+        "卵",
+        "蛹",
+        "幼鳥",
+        "若蟲"
+      ],
+      "answer": 1,
+      "explanation": "蝴蝶的一生是卵、幼蟲、蛹、成蟲。幼蟲長大後會變成不太動的蛹，再從蛹裡羽化成蝴蝶。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"150\" viewBox=\"0 0 340 150\" font-family=\"sans-serif\"><rect width=\"340\" height=\"150\" fill=\"#f7efdb\"/><rect x=\"16\" y=\"16\" width=\"88\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"60\" y=\"42\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">卵</text><rect x=\"226\" y=\"16\" width=\"88\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"270\" y=\"42\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">幼蟲</text><rect x=\"226\" y=\"94\" width=\"88\" height=\"40\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"270\" y=\"120\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text><rect x=\"16\" y=\"94\" width=\"88\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"60\" y=\"120\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">成蟲</text><line x1=\"106\" y1=\"36\" x2=\"218\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"224,36 215.0,31.7 215.0,40.3\" fill=\"#33251a\"/><line x1=\"270\" y1=\"58\" x2=\"270\" y2=\"86\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"270,92 274.3,83.0 265.7,83.0\" fill=\"#33251a\"/><line x1=\"224\" y1=\"114\" x2=\"112\" y2=\"114\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"106,114 115.0,118.3 115.0,109.7\" fill=\"#33251a\"/><line x1=\"60\" y1=\"92\" x2=\"60\" y2=\"64\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"60,58 55.7,67.0 64.3,67.0\" fill=\"#33251a\"/></svg>"
+    },
+    {
+      "id": "science-g3-fig-013",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "看圖中兩種鳥的嘴和腳。哪一個說法最合理？",
+      "choices": [
+        "甲適合撕開肉，乙適合撈水草",
+        "甲適合啄樹洞，乙適合吸花蜜",
+        "兩種鳥吃的東西應該完全相同",
+        "甲適合抓魚蝦，乙適合撕開肉"
+      ],
+      "answer": 3,
+      "explanation": "甲的嘴和腳都很長，可以站在淺水裡夾魚蝦。乙的嘴像鉤子，爪子又尖又彎，適合抓住獵物、撕開肉。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-4",
+        "INb-II-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"180\" viewBox=\"0 0 340 180\" font-family=\"sans-serif\"><rect width=\"340\" height=\"180\" fill=\"#f7efdb\"/><ellipse cx=\"86\" cy=\"78\" rx=\"30\" ry=\"18\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M64 68Q48 50 58 34\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"7\" stroke-linejoin=\"round\"/><path d=\"M64 68Q48 50 58 34\" fill=\"none\" stroke=\"#fbf6e8\" stroke-width=\"4\" stroke-linejoin=\"round\"/><circle cx=\"58\" cy=\"30\" r=\"9\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"56\" cy=\"28\" r=\"1.8\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M50 31L10 44\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3.5\" stroke-linejoin=\"round\"/><path d=\"M78 95V148M94 95V148M66 150H84M84 150H102\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text x=\"86\" y=\"172\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><ellipse cx=\"262\" cy=\"84\" rx=\"38\" ry=\"24\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"228\" cy=\"54\" r=\"17\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"223\" cy=\"50\" r=\"2.5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M212 50Q196 52 200 70Q206 62 214 62Z\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1\" stroke-linejoin=\"round\"/><path d=\"M248 107V126M278 107V126\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"5\" stroke-linejoin=\"round\"/><path d=\"M248 126q-14 2 -14 14M248 126v16M248 126q12 2 12 14M278 126q-14 2 -14 14M278 126v16M278 126q12 2 12 14\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\" stroke-linejoin=\"round\"/><text x=\"262\" y=\"172\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-014",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "看圖，同一塊磁鐵隔著不同張數的紙板吸迴紋針。隔 4 張時，最可能吸起幾個？",
+      "choices": [
+        "9 個",
+        "6 個",
+        "1 個",
+        "12 個"
+      ],
+      "answer": 1,
+      "explanation": "紙板越多，吸起的越少。4 張在 3 張（8 個）和 5 張（4 個）的中間，所以最可能是 6 個。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">迴紋針（個）</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"125\" x2=\"330\" y2=\"125\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">2</text><line x1=\"44\" y1=\"106\" x2=\"330\" y2=\"106\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"111\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"44\" y1=\"87\" x2=\"330\" y2=\"87\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"92\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">6</text><line x1=\"44\" y1=\"68\" x2=\"330\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"73\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"44\" y1=\"49\" x2=\"330\" y2=\"49\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"54\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">12</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56.7\" y=\"30\" width=\"45.1\" height=\"114\" fill=\"#2f5f82\"/><rect x=\"127.2\" y=\"68\" width=\"45.1\" height=\"76\" fill=\"#2f5f82\"/><rect x=\"197.7\" y=\"106\" width=\"45.1\" height=\"38\" fill=\"#2f5f82\"/><rect x=\"268.2\" y=\"144\" width=\"45.1\" height=\"0\" fill=\"#2f5f82\"/><text x=\"79.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">1 張</text><text x=\"149.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">3 張</text><text x=\"220.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">5 張</text><text x=\"290.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">7 張</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-015",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "看圖，三條一樣的橡皮筋，各掛上一個袋子。哪一個說法正確？",
+      "choices": [
+        "甲袋最重，橡皮筋拉得最短",
+        "三袋一樣重，因為橡皮筋都一樣",
+        "丙袋最重，橡皮筋拉得最長",
+        "乙袋最重，因為它掛在正中間"
+      ],
+      "answer": 2,
+      "explanation": "掛的東西越重，拉橡皮筋的力越大，就伸得越長。丙的橡皮筋最長，所以丙袋最重，和掛在哪個位置沒有關係。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-9",
+        "INd-II-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"180\" viewBox=\"0 0 340 180\" font-family=\"sans-serif\"><rect width=\"340\" height=\"180\" fill=\"#f7efdb\"/><line x1=\"20\" y1=\"14\" x2=\"320\" y2=\"14\" stroke=\"#33251a\" stroke-width=\"6\"/><path d=\"M65 16V54M75 16V54\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M48 60H92L97 98H43Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M56 60L70 52L84 60\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"70\" y=\"86\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><path d=\"M165 16V74M175 16V74\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M148 80H192L197 118H143Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M156 80L170 72L184 80\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"170\" y=\"106\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><path d=\"M265 16V102M275 16V102\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M248 108H292L297 146H243Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M256 108L270 100L284 108\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"270\" y=\"134\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-016",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "看下表，水溫和水量都一樣，三杯放進同樣多的糖。這個實驗想知道什麼？",
+      "choices": [
+        "糖的顆粒大小會不會影響溶解的快慢",
+        "攪拌的次數會不會影響溶解的快慢",
+        "水的溫度高低會不會影響溶解的快慢",
+        "水量的多和少會不會影響溶解的快慢"
+      ],
+      "answer": 0,
+      "explanation": "三杯只有糖的顆粒大小不一樣，其他都相同，所以是在研究顆粒大小。結果是顆粒越小，溶解得越快。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-2",
+        "INe-II-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"30.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">杯子</text><text x=\"104.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">糖的樣子</text><text x=\"186.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">攪拌</text><text x=\"278.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">溶完的時間</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"30.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"104.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">細粉</text><text x=\"186.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10 下</text><text x=\"278.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">15 秒</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"30.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"104.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">小顆粒</text><text x=\"186.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10 下</text><text x=\"278.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">40 秒</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"30.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"104.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">大方塊</text><text x=\"186.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10 下</text><text x=\"278.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">95 秒</text><line x1=\"57.5\" y1=\"4\" x2=\"57.5\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"151.7\" y1=\"4\" x2=\"151.7\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"221.4\" y1=\"4\" x2=\"221.4\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g3-fig-017",
+      "unitId": "science-II-plants",
+      "type": "choice",
+      "prompt": "看圖，黑點是今年長出來的小苗，大樹在中間。這棵大樹的種子最可能怎樣傳播？",
+      "choices": [
+        "掉進小溪，漂到下游的岸邊",
+        "果實裂開，彈到樹的四周",
+        "黏在動物身上，沿著小路掉落",
+        "被風吹走，落在四面八方"
+      ],
+      "answer": 2,
+      "explanation": "小苗幾乎都排在動物走的小路旁，所以種子很可能是動物帶走的。如果靠風或彈開，小苗會散在樹的四周；靠水就會長在溪邊。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-II-7",
+        "INb-II-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><path d=\"M14 40C70 50 100 96 170 96S270 60 326 46\" fill=\"none\" stroke=\"#e6d3a8\" stroke-width=\"14\" stroke-linejoin=\"round\"/><path d=\"M14 156C90 140 250 172 326 150\" fill=\"none\" stroke=\"#a9c3d1\" stroke-width=\"16\" stroke-linejoin=\"round\"/><circle cx=\"170\" cy=\"74\" r=\"20\" fill=\"#8fa870\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"170\" y=\"80\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">樹</text><circle cx=\"44\" cy=\"52\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"70\" cy=\"60\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"92\" cy=\"76\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"116\" cy=\"84\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"142\" cy=\"88\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"196\" cy=\"88\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"222\" cy=\"80\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"246\" cy=\"66\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"272\" cy=\"60\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"300\" cy=\"54\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"62\" cy=\"48\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"232\" cy=\"68\" r=\"4\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"272\" y=\"32\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">動物走的小路</text><text x=\"60\" y=\"180\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">小溪</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-018",
+      "unitId": "science-II-air-weather",
+      "type": "choice",
+      "prompt": "看圖，甲、乙兩地同一天的氣溫。哪一個說法正確？",
+      "choices": [
+        "兩地都是下午 6 點最熱",
+        "乙地一天裡溫度變化比較大",
+        "甲地從早到晚都比乙地熱",
+        "甲地一天裡溫度變化比較大"
+      ],
+      "answer": 3,
+      "explanation": "甲地最高 30 度、最低 18 度，相差 12 度；乙地最高 26、最低 22，只差 4 度。早上 6 點甲地 18 度，比乙地還冷。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-7",
+        "INd-II-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"86.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">時間</text><text x=\"211.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲地</text><text x=\"294.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙地</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"86.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">早上 6 點</text><text x=\"211.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">18°C</text><text x=\"294.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">22°C</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"86.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">中午 12 點</text><text x=\"211.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30°C</text><text x=\"294.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">26°C</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"86.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">下午 6 點</text><text x=\"211.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">23°C</text><text x=\"294.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">24°C</text><line x1=\"169.7\" y1=\"4\" x2=\"169.7\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"252.8\" y1=\"4\" x2=\"252.8\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g3-fig-019",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "看圖，三個箱子一半溼、一半乾，只放進鼠婦。小琪說：「鼠婦喜歡溼的地方。」為什麼要做三箱，不只做一箱？",
+      "choices": [
+        "三箱比較漂亮，方便拍照",
+        "多做幾次，才知道不是碰巧",
+        "三箱都要得到不同的結果",
+        "一箱放不下那麼多隻鼠婦"
+      ],
+      "answer": 1,
+      "explanation": "只做一次，結果可能只是碰巧。三箱都是溼的那邊比較多，結果一致，說法才更可靠。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-10",
+        "INc-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"170\" viewBox=\"0 0 340 170\" font-family=\"sans-serif\"><rect width=\"340\" height=\"170\" fill=\"#f7efdb\"/><text x=\"58\" y=\"20\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第一箱</text><rect x=\"8\" y=\"28\" width=\"50\" height=\"106\" fill=\"#a9c3d1\"/><rect x=\"8\" y=\"28\" width=\"100\" height=\"106\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"58\" y1=\"28\" x2=\"58\" y2=\"134\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"22\" cy=\"42\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"44\" cy=\"42\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"22\" cy=\"62\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"44\" cy=\"62\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"22\" cy=\"82\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"44\" cy=\"82\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"22\" cy=\"102\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"44\" cy=\"102\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"72\" cy=\"42\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"94\" cy=\"42\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><text x=\"33\" y=\"154\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">溼</text><text x=\"83\" y=\"154\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">乾</text><text x=\"170\" y=\"20\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第二箱</text><rect x=\"120\" y=\"28\" width=\"50\" height=\"106\" fill=\"#a9c3d1\"/><rect x=\"120\" y=\"28\" width=\"100\" height=\"106\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"170\" y1=\"28\" x2=\"170\" y2=\"134\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"134\" cy=\"42\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"156\" cy=\"42\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"134\" cy=\"62\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"156\" cy=\"62\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"134\" cy=\"82\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"156\" cy=\"82\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"134\" cy=\"102\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"156\" cy=\"102\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"134\" cy=\"122\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"184\" cy=\"42\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><text x=\"145\" y=\"154\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">溼</text><text x=\"195\" y=\"154\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">乾</text><text x=\"282\" y=\"20\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第三箱</text><rect x=\"232\" y=\"28\" width=\"50\" height=\"106\" fill=\"#a9c3d1\"/><rect x=\"232\" y=\"28\" width=\"100\" height=\"106\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"282\" y1=\"28\" x2=\"282\" y2=\"134\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"246\" cy=\"42\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"268\" cy=\"42\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"246\" cy=\"62\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"268\" cy=\"62\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"246\" cy=\"82\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"268\" cy=\"82\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"246\" cy=\"102\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"296\" cy=\"42\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"318\" cy=\"42\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><ellipse cx=\"296\" cy=\"62\" rx=\"7\" ry=\"4.5\" fill=\"#33251a\"/><text x=\"257\" y=\"154\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">溼</text><text x=\"307\" y=\"154\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">乾</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-020",
+      "unitId": "science-II-animals",
+      "type": "choice",
+      "prompt": "看圖，池塘裡的蝌蚪越來越少。小宇說：「蝌蚪一定都死掉了。」哪一個回應最有根據？",
+      "choices": [
+        "不一定，青蛙變多，有些長成青蛙了",
+        "他說得對，因為蝌蚪的數量只剩 4 隻",
+        "不一定，圖中的蝌蚪其實越來越多",
+        "他說得對，因為青蛙和蝌蚪沒有關係"
+      ],
+      "answer": 0,
+      "explanation": "蝌蚪長大會變成青蛙。圖中蝌蚪減少的時候，青蛙從 0 隻增加到 12 隻，所以至少有些是長大了。看圖要兩種長條一起看。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-3",
+        "INe-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><text x=\"4\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">數量（隻）</text><rect x=\"150\" y=\"8\" width=\"16\" height=\"14\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">蝌蚪</text><rect x=\"248\" y=\"8\" width=\"16\" height=\"14\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"268\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">青蛙</text><line x1=\"40\" y1=\"150\" x2=\"332\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"35\" y=\"155\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"40\" y1=\"116.7\" x2=\"332\" y2=\"116.7\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"121.7\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"40\" y1=\"83.3\" x2=\"332\" y2=\"83.3\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"88.3\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"40\" y1=\"50\" x2=\"332\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"55\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><rect x=\"62.3\" y=\"50\" width=\"26\" height=\"100\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"88.3\" y=\"150\" width=\"26\" height=\"0\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"88.3\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">第 1 週</text><rect x=\"159\" y=\"90\" width=\"26\" height=\"60\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"185\" y=\"130\" width=\"26\" height=\"20\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"185\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">第 3 週</text><rect x=\"255.7\" y=\"136.7\" width=\"26\" height=\"13.3\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"281.7\" y=\"110\" width=\"26\" height=\"40\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"281.7\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">第 5 週</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-021",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "看圖，甲、乙兩個磁鐵排成一排，中間的兩端互相推開。「？」是乙的右端，它是什麼極？",
+      "choices": [
+        "N 極",
+        "兩種都有可能",
+        "沒有極性",
+        "S 極"
+      ],
+      "answer": 3,
+      "explanation": "互相推開表示同極，所以乙的左端也是 N 極。同一個磁鐵的兩端一定不同極，乙的右端就是 S 極。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-II-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"90\" viewBox=\"0 0 340 90\" font-family=\"sans-serif\"><rect width=\"340\" height=\"90\" fill=\"#f7efdb\"/><rect x=\"22\" y=\"30\" width=\"62\" height=\"34\" fill=\"#b9cbd6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"53\" y=\"53\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">S</text><rect x=\"84\" y=\"30\" width=\"62\" height=\"34\" fill=\"#e2b3a6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"115\" y=\"53\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">N</text><rect x=\"194\" y=\"30\" width=\"62\" height=\"34\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"225\" y=\"53\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">　</text><rect x=\"256\" y=\"30\" width=\"62\" height=\"34\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"287\" y=\"53\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text><text x=\"84\" y=\"82\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"256\" y=\"82\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"172\" y1=\"20\" x2=\"154\" y2=\"20\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"148,20 157.0,24.3 157.0,15.7\" fill=\"#a33b2c\"/><line x1=\"172\" y1=\"20\" x2=\"188\" y2=\"20\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"194,20 185.0,15.7 185.0,24.3\" fill=\"#a33b2c\"/></svg>"
+    },
+    {
+      "id": "science-g3-fig-022",
+      "unitId": "science-II-force",
+      "type": "choice",
+      "prompt": "看圖，同一輛車從同樣高的斜坡滑下，在三種地面上跑的距離。小東說：「斜坡越高，跑得越遠。」這個實驗能證明嗎？",
+      "choices": [
+        "不能，因為車子跑得太慢",
+        "能，因為木板上跑得最遠",
+        "不能，三次的斜坡都一樣高",
+        "能，因為毛巾上跑得最近"
+      ],
+      "answer": 2,
+      "explanation": "這個實驗只改變了地面，斜坡的高度都一樣，所以只能知道地面的影響。要證明小東的話，得換成不同高度的斜坡再試。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-9",
+        "INc-II-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">距離（公分）</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"125\" x2=\"330\" y2=\"125\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"106\" x2=\"330\" y2=\"106\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"111\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"87\" x2=\"330\" y2=\"87\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"92\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"44\" y1=\"68\" x2=\"330\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"73\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">80</text><line x1=\"44\" y1=\"49\" x2=\"330\" y2=\"49\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"54\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">100</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">120</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"60.9\" y=\"30\" width=\"60.2\" height=\"114\" fill=\"#2f5f82\"/><rect x=\"154.9\" y=\"87\" width=\"60.2\" height=\"57\" fill=\"#2f5f82\"/><rect x=\"248.9\" y=\"106\" width=\"60.2\" height=\"38\" fill=\"#2f5f82\"/><text x=\"91\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">木板</text><text x=\"185\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">地毯</text><text x=\"279\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">毛巾</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-023",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "看圖，兩個一樣的盒子裡有一樣大的冰塊，甲用毛巾包著。20 分鐘後，甲剩下的冰比較多。哪個解釋最合理？",
+      "choices": [
+        "毛巾會製造冷氣，讓冰塊變大",
+        "毛巾擋住外面的熱，冰化得慢",
+        "毛巾比較重，把冰壓得更結實",
+        "毛巾會發出熱，讓冰化得更快"
+      ],
+      "answer": 1,
+      "explanation": "毛巾不會自己發熱，也不會製造冷。它讓外面的熱比較慢傳進去，所以冰化得慢。衣服讓人保暖，也是同樣的道理。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-II-4",
+        "INa-II-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"160\" viewBox=\"0 0 340 160\" font-family=\"sans-serif\"><rect width=\"340\" height=\"160\" fill=\"#f7efdb\"/><rect x=\"22\" y=\"20\" width=\"132\" height=\"100\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"46\" y=\"40\" width=\"84\" height=\"74\" rx=\"14\" fill=\"#d9b48a\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"68\" y=\"58\" width=\"40\" height=\"40\" fill=\"#d5e4ec\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"88\" y=\"146\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲：包毛巾</text><rect x=\"186\" y=\"20\" width=\"132\" height=\"100\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"241\" y=\"96\" width=\"22\" height=\"22\" fill=\"#d5e4ec\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M204 118H300\" stroke=\"#a9c3d1\" stroke-width=\"5\"/><text x=\"252\" y=\"146\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙：沒有包</text></svg>"
+    },
+    {
+      "id": "science-g3-fig-024",
+      "unitId": "science-II-matter",
+      "type": "choice",
+      "prompt": "看圖，一杯熱水放在桌上，每 10 分鐘量一次溫度。教室是 25 度。再過很久以後，水溫最可能是幾度？",
+      "choices": [
+        "25 度左右",
+        "0 度左右",
+        "一直降到比教室更冷",
+        "回升到 80 度左右"
+      ],
+      "answer": 0,
+      "explanation": "熱水把熱傳給周圍，溫度越降越慢，最後和教室的溫度差不多，就不再下降。水不會自己變得比教室還冷。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-II-2",
+        "INa-II-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">水溫（°C）</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"96\" x2=\"330\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"101\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"72\" x2=\"330\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"77\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"44\" y1=\"48\" x2=\"330\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"53\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">80</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,48 124,78 188,94.8 252,104.4 316,109.2\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"48\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"124\" cy=\"78\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"188\" cy=\"94.8\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"252\" cy=\"104.4\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"109.2\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"124\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">10</text><text x=\"188\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">20</text><text x=\"252\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">30</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">40</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">分鐘</text></svg>"
+    }
+  ]
+}

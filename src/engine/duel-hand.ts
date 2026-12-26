@@ -2,7 +2,8 @@
 import type { Subject } from '../save/types.ts';
 import type { Difficulty } from './battle.ts';
 import { SEEDS } from './gen.ts';
-import { hand, handSkills, type Hand } from './hands.ts';
+import type { Hand } from './hands-core.ts';
+import { hand, handSkills } from './makers.ts';
 
 /** 動手題猜不到也比較花時間：沙漏加倍，答對的力量是平常的一倍半 */
 export const HAND = { fromGrade: 5, time: 2, power: 1.5 } as const;

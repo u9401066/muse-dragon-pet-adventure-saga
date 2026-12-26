@@ -3,11 +3,13 @@ import type { Question } from '../content/schema.ts';
 import type { Difficulty } from './battle.ts';
 import { chineseBatch, chineseById } from './chinesegen.ts';
 import { englishBatch, englishById } from './englishgen.ts';
-import { SEEDS } from './gen.ts';
+import { isLost, SEEDS } from './gen.ts';
 import { loreScience, loreSocial } from './loregen.ts';
 import { mathBatch, mathById } from './mathgen.ts';
 import { scienceBatch, scienceById } from './sciencegen.ts';
 import { socialBatch, socialById } from './socialgen.ts';
+
+export { isLost };
 
 interface Maker {
   batch: (grade: number, per: number, rnd: () => number, levels?: Difficulty[]) => Question[];
@@ -27,8 +29,6 @@ export const SUBJECTS_MADE = Object.keys(MAKERS);
 export const madeBatch = (subject: string, grade: number, per: number, rnd: () => number, levels?: Difficulty[]): Question[] =>
   (MAKERS[subject] ?? []).flatMap((m) => m.batch(grade, per, rnd, levels));
 
-/** 「少了什麼」的題目（docs/vanished.md）：技能名稱都叫 lost，或以 lore 開頭 */
-export const isLost = (id: string): boolean => /-gen-(lost|lorelost|loreif)-/.test(id);
 /** 消失題是這個世界的主題，題庫再大也要常遇到：每個難度另外多備 each 題 */
 export function lostBatch(subject: string, grade: number, each: number, rnd: () => number): Question[] {
   const one = (MAKERS[subject] ?? []).flatMap((m) => m.batch(grade, 1, rnd).filter((q) => isLost(q.id)).map((q) => ({ m, q })));

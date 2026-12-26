@@ -25,12 +25,11 @@ import { guardOf, levelsOf } from '../engine/hearts.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
 import { alive, heardBatch, heardQuestion, heardRef, type Told } from '../engine/heardgen.ts';
 import { trialGrade } from '../engine/duel.ts';
-import { isLost } from '../engine/made.ts';
 import { shares } from '../engine/reach.ts';
 import { dueNow, kinOf, pickSpread, STUDY, type Reviews, type Units } from '../engine/study.ts';
-import { SEEDS } from '../engine/gen.ts';
-import { handBatch, handById, judge, written, type Hand } from '../engine/hands.ts';
-import { lostBatch, madeBatch, madeById, recallBatch, taleOf, SUBJECTS_MADE } from '../engine/made.ts';
+import { isLost, SEEDS } from '../engine/gen.ts';
+import { judge, written, type Hand } from '../engine/hands-core.ts';
+import { handBatch, handById, lostBatch, madeBatch, madeById, recallBatch, taleOf } from '../engine/makers.ts';
 import { objectsOf } from '../engine/map.ts';
 import { closedTo } from '../engine/quest.ts';
 import { marksOf } from '../engine/paths.ts';
@@ -210,7 +209,7 @@ export const heartQuestions = (b: Breath, layer: number, won: number, grade: num
 const REALLY_HARD = /-(hard|hub|cc\d+)-/;
 /** 解咒只出自己程度裡最難的題，五科輪流，不讓題數多的科目佔滿 */
 export const hardQuestions = (grade: number | ((s: Subject) => number), seen: Readonly<Record<string, number>>): Question[] => {
-  const level = (s: Subject) => trialGrade(typeof grade === 'number' ? grade : grade(s)), all = [...banks.filter((b) => b.grade === level(b.subject)).flatMap((b) => b.questions).filter((q) => q.difficulty === 3 && q.type === 'choice' && REALLY_HARD.test(q.id)), ...SUBJECTS_MADE.flatMap((s) => madeBatch(s, level(s as Subject), 1, Math.random, [3]))];
+  const level = (s: Subject) => trialGrade(typeof grade === 'number' ? grade : grade(s)), all = [...banks.filter((b) => b.grade === level(b.subject)).flatMap((b) => b.questions).filter((q) => q.difficulty === 3 && q.type === 'choice' && REALLY_HARD.test(q.id)), ...Object.values(KIND_SUBJECT).flatMap((s) => madeBatch(s, level(s), 1, Math.random, [3]))];
   // 各科分別補滿，避免某一科只剩舊題時，整場都抽不到它。
   const bySubject = new Map<string, Question[]>();
   for (const q of all) {

@@ -18,7 +18,7 @@ const Meter = ({ label, value, text }: { label: string; value: number; text: str
 /** 這一科要列哪些單元：答過的，加上目前程度那個年級的 */
 export function unitsToShow(subject: Subject, progress: Pick<SaveData['progress'], 'subjects' | 'units'>): { id: string; name: string; grades: number[] }[] {
   const near = levelAt(progress.subjects[subject].reach);
-  return (curriculum.subjects.find((s) => s.id === subject)?.units ?? []).filter((u) => !u.id.endsWith('-mixed') && (progress.units[u.id]?.n || u.grades.includes(near)));
+  return (curriculum.subjects.find((s) => s.id === subject)?.units ?? []).filter((u) => (progress.units[u.id]?.n || u.grades.includes(near)));
 }
 
 function OddList() {

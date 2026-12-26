@@ -11,16 +11,16 @@ export const DIRS: readonly Dir[] = ['北', '東北', '東', '東南', '南', '�
 /** 從某方位順時針轉幾格 */
 export const turn = (d: Dir, steps: number): Dir => DIRS[(((DIRS.indexOf(d) + steps) % 8) + 8) % 8]!;
 
-const f1 = (n: number): number => Math.round(n * 10) / 10;
+export const f1 = (n: number): number => Math.round(n * 10) / 10;
 /** 字串大約多寬：中文一個字寬，數字與英文約六成 */
 export const wide = (s: string, size = 16): number => [...s].reduce((n, c) => n + (c.charCodeAt(0) > 0x2000 ? size : size * 0.6), 0);
 interface Ink { size?: number; anchor?: 'start' | 'middle' | 'end'; fill?: string; bold?: boolean }
 export const label = (x: number, y: number, s: string, { size = 16, anchor = 'middle', fill = INK, bold = false }: Ink = {}): string =>
   `<text x="${f1(x)}" y="${f1(y)}" font-size="${size}" text-anchor="${anchor}" fill="${fill}"${bold ? ' font-weight="bold"' : ''}>${s}</text>`;
-const line = (x1: number, y1: number, x2: number, y2: number, w = 2, more = '', color = INK): string => `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${color}" stroke-width="${w}"${more}/>`;
-const box = (x: number, y: number, w: number, h: number, fill = 'none', sw = 1.5): string => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`;
-const dot = (x: number, y: number, r = 5, fill = INK): string => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="1.500"/>`;
-const arrow = (x1: number, y1: number, x2: number, y2: number, w = 3, color = INK): string => {
+export const line = (x1: number, y1: number, x2: number, y2: number, w = 2, more = '', color = INK): string => `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2)}" y2="${f1(y2)}" stroke="${color}" stroke-width="${w}"${more}/>`;
+export const box = (x: number, y: number, w: number, h: number, fill = 'none', sw = 1.5): string => `<rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${fill}" stroke="${INK}" stroke-width="${sw}"/>`;
+export const dot = (x: number, y: number, r = 5, fill = INK): string => `<circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="${fill}" stroke="${INK}" stroke-width="1.500"/>`;
+export const arrow = (x1: number, y1: number, x2: number, y2: number, w = 3, color = INK): string => {
   const a = Math.atan2(y2 - y1, x2 - x1), at = (t: number) => `${f1(x2 - 13 * Math.cos(a + t))},${f1(y2 - 13 * Math.sin(a + t))}`;
   return `<line x1="${f1(x1)}" y1="${f1(y1)}" x2="${f1(x2 - 8 * Math.cos(a))}" y2="${f1(y2 - 8 * Math.sin(a))}" stroke="${color}" stroke-width="${w}"/><polygon points="${f1(x2)},${f1(y2)} ${at(0.45)} ${at(-0.45)}" fill="${color}"/>`;
 };
@@ -40,7 +40,7 @@ export type Pattern = keyof typeof PATTERNS;
 const defs = (names: readonly Pattern[]): string => [...new Set(names)].map((n) => `<pattern id="p-${n}" width="12" height="12" patternUnits="userSpaceOnUse">${PATTERNS[n]}</pattern>`).join('');
 const fillOf = (n: Pattern): string => `url(#p-${n})`;
 /** 花樣上的字要有底才看得清楚 */
-const tag = (x: number, y: number, s: string): string => `<rect x="${f1(x - wide(s) / 2 - 3)}" y="${f1(y - 15)}" width="${f1(wide(s) + 6)}" height="20" fill="${PAPER}" rx="4"/>${label(x, y, s, { bold: true })}`;
+export const tag = (x: number, y: number, s: string): string => `<rect x="${f1(x - wide(s) / 2 - 3)}" y="${f1(y - 15)}" width="${f1(wide(s) + 6)}" height="20" fill="${PAPER}" rx="4"/>${label(x, y, s, { bold: true })}`;
 
 /** 表格：第一列是欄名，第一欄是列名 */
 export function table(rows: readonly (readonly (string | number)[])[], title = ''): string {
@@ -65,7 +65,7 @@ export function thermometers(list: readonly { name: string; at: number; from: nu
 }
 
 /** 指北的箭頭：up 是圖的上方所代表的方位 */
-const north = (x: number, y: number, up: Dir): string => {
+export const north = (x: number, y: number, up: Dir): string => {
   const a = (-DIRS.indexOf(up) * Math.PI) / 4 - Math.PI / 2, r = 17;
   return arrow(x - r * Math.cos(a), y - r * Math.sin(a), x + r * Math.cos(a), y + r * Math.sin(a)) + label(x + 28 * Math.cos(a), y + 28 * Math.sin(a) + 6, '北', { bold: true });
 };

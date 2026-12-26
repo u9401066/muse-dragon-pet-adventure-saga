@@ -1,0 +1,1322 @@
+{
+  "subject": "science",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "science-g5-core-001",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "天上的雲看起來像棉花。雲主要是由什麼組成的？",
+      "choices": [
+        "工廠排出的白煙",
+        "看不見的水蒸氣",
+        "很輕的白色灰塵",
+        "很小的水滴或冰晶"
+      ],
+      "answer": 3,
+      "explanation": "水蒸氣遇冷變成很小的水滴或冰晶，聚在一起就是雲。水蒸氣是看不見的，看得見的白色已經是小水滴了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11"
+      ]
+    },
+    {
+      "id": "science-g5-core-002",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "霧和雲都是由小水滴聚集成的。它們最主要的差別是什麼？",
+      "choices": [
+        "霧比較熱，雲比較冷",
+        "霧是煙塵，雲是水滴",
+        "霧靠近地面，雲在高空",
+        "霧會下雨，雲不會下雨"
+      ],
+      "answer": 2,
+      "explanation": "兩者都是水蒸氣凝結成的小水滴，只是位置不同。在山腳下看到的山頂上的雲，走進去就變成身邊的霧。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11"
+      ]
+    },
+    {
+      "id": "science-g5-core-003",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "昨晚沒有下雨，清晨停在路邊的汽車玻璃卻布滿水珠。這些水珠是怎麼來的？",
+      "choices": [
+        "玻璃在夜裡慢慢融化成水",
+        "空氣中的水蒸氣遇冷凝結",
+        "汽車裡的水從玻璃滲出來",
+        "地上的水被風吹到玻璃上"
+      ],
+      "answer": 1,
+      "explanation": "夜裡玻璃變得很冷，空氣中的水蒸氣碰到它就凝結成水珠，這就是露。水珠在玻璃外面，不是從車裡滲出來的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11"
+      ]
+    },
+    {
+      "id": "science-g5-core-004",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "水蒸氣遇冷變成小水滴，這種變化叫做什麼？",
+      "choices": [
+        "凝結",
+        "凝固",
+        "融化",
+        "蒸發"
+      ],
+      "answer": 0,
+      "explanation": "氣態的水蒸氣變成液態的水，叫做凝結。蒸發剛好相反，是水變成水蒸氣；凝固則是水變成冰。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11"
+      ]
+    },
+    {
+      "id": "science-g5-core-005",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "地球上的水分布在很多地方，其中哪裡的水最多？",
+      "choices": [
+        "河流",
+        "湖泊",
+        "海洋",
+        "雲和霧"
+      ],
+      "answer": 2,
+      "explanation": "海洋的水占了地球上水的絕大部分，不過是鹹的。河流和湖泊的水對人很重要，但是只占一點點，所以要珍惜淡水。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-12"
+      ]
+    },
+    {
+      "id": "science-g5-core-006",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "氣象報告說：「今天的雨量是30。」後面應該接哪一個單位？",
+      "choices": [
+        "毫升",
+        "毫米",
+        "度",
+        "公斤"
+      ],
+      "answer": 1,
+      "explanation": "雨量是看雨水積了多高，所以用長度單位毫米。毫升是體積，容器大小不同，接到的毫升數就會不同，不能直接比較。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-15"
+      ]
+    },
+    {
+      "id": "science-g5-core-007",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "地面天氣圖上，一圈圈的線中間寫著「H」（高）。它代表什麼？",
+      "choices": [
+        "雨量最高的地方",
+        "氣溫最高的地方",
+        "高氣壓的中心",
+        "山最高的地方"
+      ],
+      "answer": 2,
+      "explanation": "H是高氣壓的中心，那裡的天氣通常比較穩定。H說的是氣壓，不是氣溫、高度或雨量。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-core-008",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "氣象站的屋頂上，有三個小杯子被風吹得一直轉。這種儀器是用來測量什麼？",
+      "choices": [
+        "雨下了多少",
+        "空氣有多溼",
+        "太陽有多熱",
+        "風吹得多快"
+      ],
+      "answer": 3,
+      "explanation": "這是風速計，風越大，小杯子轉得越快。雨量要用雨量筒測，空氣的溼度要用溼度計測。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-15"
+      ]
+    },
+    {
+      "id": "science-g5-core-009",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "看氣象衛星拍的雲圖時，臺灣上方有一大片又濃又厚的白色。這片白色代表什麼？",
+      "choices": [
+        "陽光很強",
+        "沙灘很大",
+        "下了大雪",
+        "有很多雲"
+      ],
+      "answer": 3,
+      "explanation": "衛星從高空往下看，白色的地方是雲。雲多又厚，就比較可能下雨，但是要配合別的資料才能確定。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-core-010",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "影響臺灣的颱風，大多是在哪裡形成的？",
+      "choices": [
+        "溫暖的海面上",
+        "乾燥的沙漠裡",
+        "臺灣的平原上",
+        "寒冷的高山上"
+      ],
+      "answer": 0,
+      "explanation": "溫暖的海水提供大量水蒸氣和熱，颱風才能形成和變強。登上陸地後，少了海水供應，颱風會慢慢變弱。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-core-011",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "颱風警報已經發布，海邊的浪越來越高。哪一種做法最正確？",
+      "choices": [
+        "走到消波塊上，看浪有多高",
+        "趁雨還沒下，趕快下海游泳",
+        "站在堤防上，拍下大浪的樣子",
+        "留在屋裡，注意最新的消息"
+      ],
+      "answer": 3,
+      "explanation": "颱風還沒到，大浪就可能突然打上堤防，把人捲走。就算沒有下雨，也不可以到海邊觀浪或戲水。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-core-012",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "臺灣的梅雨季，通常出現在什麼時候？",
+      "choices": [
+        "2、3月，冬末春初",
+        "5、6月，春末夏初",
+        "8、9月，夏末秋初",
+        "11、12月，秋末冬初"
+      ],
+      "answer": 1,
+      "explanation": "5、6月時，冷空氣和暖空氣常在臺灣附近互相推擠，形成滯留鋒，雨會下很多天。8、9月的大雨，大多和颱風、午後雷陣雨有關。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-core-013",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "水在大海、天空和陸地之間不停循環。讓海水蒸發的能量，主要從哪裡來？",
+      "choices": [
+        "風車",
+        "地震",
+        "月亮",
+        "太陽"
+      ],
+      "answer": 3,
+      "explanation": "太陽把海面晒熱，水就蒸發成水蒸氣，升到空中成為雲。沒有太陽的熱，水循環就會慢下來，幾乎停住。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-12"
+      ]
+    },
+    {
+      "id": "science-g5-core-014",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "圖是水循環的一部分。哪一個箭頭表示海水蒸發成水蒸氣？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 0,
+      "explanation": "甲從海面往上，表示海水蒸發。乙是風把雲吹向陸地，丙是下雨，丁是陸地上的水流回海洋。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-12"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"0\" y=\"150\" width=\"152\" height=\"38\" fill=\"#a9c3d1\"/><path d=\"M150 188V150Q190 146 220 96L262 58L300 92L340 74V188Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"0\" y1=\"150\" x2=\"150\" y2=\"150\" stroke=\"#2f5f82\" stroke-width=\"2\"/><path d=\"M196 46a16 16 0 0 1 28 -14a20 20 0 0 1 36 4a14 14 0 0 1 4 26H200a12 12 0 0 1 -4 -16Z\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.8\"/><path d=\"M66 40a14 14 0 0 1 24 -12a18 18 0 0 1 32 4a12 12 0 0 1 2 22H70a10 10 0 0 1 -4 -14Z\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.8\"/><line x1=\"80\" y1=\"144\" x2=\"80\" y2=\"74\" stroke=\"#a33b2c\" stroke-width=\"3.5\"/><polygon points=\"80,66 74.8,76.8 85.2,76.8\" fill=\"#a33b2c\"/><text x=\"62\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"134\" y1=\"42\" x2=\"180\" y2=\"42\" stroke=\"#a33b2c\" stroke-width=\"3.5\"/><polygon points=\"188,42 177.2,36.8 177.2,47.2\" fill=\"#a33b2c\"/><text x=\"160\" y=\"30\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"222\" y1=\"66\" x2=\"218.1\" y2=\"80.3\" stroke=\"#2f5f82\" stroke-width=\"2\"/><polygon points=\"216,88 223.9,78.9 213.8,76.2\" fill=\"#2f5f82\"/><line x1=\"234\" y1=\"66\" x2=\"230.1\" y2=\"80.3\" stroke=\"#2f5f82\" stroke-width=\"2\"/><polygon points=\"228,88 235.9,78.9 225.8,76.2\" fill=\"#2f5f82\"/><line x1=\"246\" y1=\"66\" x2=\"242.1\" y2=\"80.3\" stroke=\"#2f5f82\" stroke-width=\"2\"/><polygon points=\"240,88 247.9,78.9 237.8,76.2\" fill=\"#2f5f82\"/><text x=\"194\" y=\"92\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><line x1=\"222\" y1=\"116\" x2=\"171.1\" y2=\"142.3\" stroke=\"#a33b2c\" stroke-width=\"3.5\"/><polygon points=\"164,146 176,145.7 171.2,136.4\" fill=\"#a33b2c\"/><text x=\"214\" y=\"146\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"40\" y=\"176\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">海洋</text><text x=\"286\" y=\"150\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">陸地</text></svg>"
+    },
+    {
+      "id": "science-g5-core-015",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "下雨後，有些雨水滲進土裡。這些水後來會怎樣？",
+      "choices": [
+        "永遠留在土裡，不再參加水循環",
+        "全部被泥土吃掉，從地球上消失",
+        "變成地下水，慢慢流向河流或海洋",
+        "馬上變成石頭，把泥土黏在一起"
+      ],
+      "answer": 2,
+      "explanation": "滲進土裡的水會變成地下水，慢慢流動，有些再流進河流和海洋，也有些被植物吸收。水只是換了地方，沒有消失。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-12",
+        "INc-III-12"
+      ]
+    },
+    {
+      "id": "science-g5-core-016",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "寒冷的清晨，高山上的草葉蓋了一層白白的霜。霜是怎麼形成的？",
+      "choices": [
+        "雲太重了，從天上掉到草地上",
+        "水蒸氣在很冷的葉面直接變成冰",
+        "葉子裡的水流出來，再慢慢變白",
+        "夜裡下的雪，剛好落在葉面上"
+      ],
+      "answer": 1,
+      "explanation": "當葉面冷到0°C以下，空氣中的水蒸氣會直接變成小冰晶，這就是霜。雪是在高空形成後才落下來，兩者不同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11"
+      ]
+    },
+    {
+      "id": "science-g5-core-017",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "圖是簡化的天氣圖，曲線是等壓線。甲、乙兩地比起來，哪裡的風通常比較大？",
+      "choices": [
+        "甲地，因為等壓線比較密",
+        "乙地，因為圖上空白較多",
+        "甲地，因為離圖中的字近",
+        "乙地，因為等壓線比較疏"
+      ],
+      "answer": 0,
+      "explanation": "等壓線擠得越密，表示氣壓在短距離內變化越大，風就越強。乙地的線隔得很開，風通常比較小。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"180\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><ellipse cx=\"96\" cy=\"94\" rx=\"20\" ry=\"20\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.8\"/><ellipse cx=\"96\" cy=\"94\" rx=\"36\" ry=\"32\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.8\"/><ellipse cx=\"96\" cy=\"94\" rx=\"52\" ry=\"45\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.8\"/><ellipse cx=\"96\" cy=\"94\" rx=\"68\" ry=\"58\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.8\"/><text x=\"96\" y=\"100\" font-size=\"18\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">L</text><path d=\"M186 4Q196 94 186 184M250 4Q270 94 250 184M318 4Q332 94 318 184\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.8\"/><circle cx=\"156\" cy=\"94\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"176\" y=\"100\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"290\" cy=\"94\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"290\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"221\" y=\"26\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">等壓線</text></svg>"
+    },
+    {
+      "id": "science-g5-core-018",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "冷空氣和暖空氣勢力差不多，鋒面停在臺灣附近，雨下了好幾天。這種鋒面在天氣圖上是哪一個符號？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "丙是滯留鋒，三角形和半圓形分在線的兩邊，表示冷暖空氣互相推擠。甲是冷鋒，乙是暖鋒，丁是颱風。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><rect x=\"8\" y=\"4\" width=\"158\" height=\"82\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"24\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"174\" y=\"4\" width=\"158\" height=\"82\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"190\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"8\" y=\"90\" width=\"158\" height=\"82\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"24\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><rect x=\"174\" y=\"90\" width=\"158\" height=\"82\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"190\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><line x1=\"36\" y1=\"52\" x2=\"156\" y2=\"52\" stroke=\"#33251a\" stroke-width=\"3.5\"/><polygon points=\"43,53 61,53 52,67\" fill=\"#2f5f82\"/><polygon points=\"73,53 91,53 82,67\" fill=\"#2f5f82\"/><polygon points=\"103,53 121,53 112,67\" fill=\"#2f5f82\"/><polygon points=\"133,53 151,53 142,67\" fill=\"#2f5f82\"/><line x1=\"202\" y1=\"52\" x2=\"322\" y2=\"52\" stroke=\"#33251a\" stroke-width=\"3.5\"/><path d=\"M209 51A9 9 0 0 1 227 51Z\" fill=\"#a33b2c\"/><path d=\"M239 51A9 9 0 0 1 257 51Z\" fill=\"#a33b2c\"/><path d=\"M269 51A9 9 0 0 1 287 51Z\" fill=\"#a33b2c\"/><path d=\"M299 51A9 9 0 0 1 317 51Z\" fill=\"#a33b2c\"/><line x1=\"36\" y1=\"138\" x2=\"156\" y2=\"138\" stroke=\"#33251a\" stroke-width=\"3.5\"/><polygon points=\"43,139.5 61,139.5 52,153.5\" fill=\"#2f5f82\"/><polygon points=\"103,139.5 121,139.5 112,153.5\" fill=\"#2f5f82\"/><path d=\"M73 136.5A9 9 0 0 1 91 136.5Z\" fill=\"#a33b2c\"/><path d=\"M133 136.5A9 9 0 0 1 151 136.5Z\" fill=\"#a33b2c\"/><circle cx=\"258\" cy=\"134\" r=\"13\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"4\"/><path d=\"M245 134Q246 114 264 104M271 134Q270 154 252 164\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"5\"/></svg>"
+    },
+    {
+      "id": "science-g5-core-019",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "圖是某地一天的氣溫變化，這天有一道冷鋒通過。冷鋒最可能在什麼時候通過？",
+      "choices": [
+        "12時到15時",
+        "6時到9時",
+        "9時到12時",
+        "15時到18時"
+      ],
+      "answer": 0,
+      "explanation": "冷鋒通過後，冷空氣會讓氣溫很快下降。12時到15時從26°C降到17°C，降得最多；平常這段時間反而是最熱的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7",
+        "INd-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">°C</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"125\" x2=\"330\" y2=\"125\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">5</text><line x1=\"44\" y1=\"106\" x2=\"330\" y2=\"106\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"111\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"87\" x2=\"330\" y2=\"87\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"92\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">15</text><line x1=\"44\" y1=\"68\" x2=\"330\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"73\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"49\" x2=\"330\" y2=\"49\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"54\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">25</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,68 124,56.6 188,45.2 252,79.4 316,87\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"68\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"124\" cy=\"56.6\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"188\" cy=\"45.2\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"252\" cy=\"79.4\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"87\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"124\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">9</text><text x=\"188\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"252\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">15</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">18</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">時</text></svg>"
+    },
+    {
+      "id": "science-g5-core-020",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "圖是颱風經過某地時的氣壓紀錄。颱風中心最接近這裡，最可能是哪一天？",
+      "choices": [
+        "星期四",
+        "星期二",
+        "星期三",
+        "星期一"
+      ],
+      "answer": 2,
+      "explanation": "颱風中心的氣壓最低，越接近，測到的氣壓就越低，所以是星期三的965。氣壓最高的那天，颱風反而還很遠。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7",
+        "INf-III-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"30\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"62.7\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">時間</text><text x=\"228.7\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">氣壓（百帕）</text><line x1=\"4\" y1=\"34\" x2=\"336\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"62.7\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">星期一</text><text x=\"228.7\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1008</text><line x1=\"4\" y1=\"64\" x2=\"336\" y2=\"64\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"62.7\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">星期二</text><text x=\"228.7\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">992</text><line x1=\"4\" y1=\"94\" x2=\"336\" y2=\"94\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"62.7\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">星期三</text><text x=\"228.7\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">965</text><line x1=\"4\" y1=\"124\" x2=\"336\" y2=\"124\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"62.7\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">星期四</text><text x=\"228.7\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">986</text><line x1=\"4\" y1=\"154\" x2=\"336\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"62.7\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">星期五</text><text x=\"228.7\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1005</text><line x1=\"121.4\" y1=\"4\" x2=\"121.4\" y2=\"184\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"180\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g5-core-021",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "小安在瓶子裡裝一點溫水，瓶口放一盤冰塊，再放進一點線香的煙，瓶裡就出現白霧。煙的主要作用是什麼？",
+      "choices": [
+        "讓瓶子變得更冷，溫水結成了冰",
+        "讓水蒸氣附著，容易凝結成水滴",
+        "把瓶裡的冰塊，變成白色的煙霧",
+        "把溫水加熱，讓它一直保持沸騰"
+      ],
+      "answer": 1,
+      "explanation": "水蒸氣遇冷時，有小顆粒可以附著，就更容易變成小水滴，天上的雲也是這樣形成的。看到的白霧大多是水滴，不只是煙。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-core-022",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "潮溼的風吹到高山，沿著山坡往上爬，那裡就常常下雨。最主要的原因是什麼？",
+      "choices": [
+        "空氣上升變冷，水蒸氣凝結成雲",
+        "風被山擋住後，全部變成了雨水",
+        "山上離太陽近，水蒸氣變得更多",
+        "山上的石頭，會把雨水吸引過來"
+      ],
+      "answer": 0,
+      "explanation": "空氣上升時溫度會下降，水蒸氣就凝結成雲，水滴夠大就落下成雨。高山上比平地冷，並不會因為離太陽近一點就變熱、水蒸氣變多。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11",
+        "INd-III-12"
+      ]
+    },
+    {
+      "id": "science-g5-core-023",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "冬天時，潮溼的東北風從海上吹來，遇到高山，如圖。甲、乙兩地的雨量通常會怎樣？",
+      "choices": [
+        "兩地都一樣多",
+        "甲地比較多",
+        "兩地都不下雨",
+        "乙地比較多"
+      ],
+      "answer": 1,
+      "explanation": "甲在迎風面，溼空氣被山抬高後變冷，容易下雨。翻過山以後，空氣裡的水蒸氣變少，所以背風面的乙比較乾。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11",
+        "INd-III-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><path d=\"M0 150H70L176 40L282 150H340V176H0Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"14\" y1=\"92\" x2=\"66\" y2=\"92\" stroke=\"#2f5f82\" stroke-width=\"4\"/><polygon points=\"74,92 63.2,86.8 63.2,97.2\" fill=\"#2f5f82\"/><text x=\"44\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">東北風</text><path d=\"M98 44a12 12 0 0 1 20 -12a16 16 0 0 1 30 2a11 11 0 0 1 4 20H102a9 9 0 0 1 -4 -10Z\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.8\"/><circle cx=\"104\" cy=\"114\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"134\" y=\"124\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"248\" cy=\"114\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"222\" y=\"124\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"176\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">山</text><text x=\"30\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">東北</text><text x=\"308\" y=\"168\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">西南</text></svg>"
+    },
+    {
+      "id": "science-g5-core-024",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "颱風天風狂雨大，忽然風停雨歇，還看得見天空。氣象報告說颱風中心正好在這裡。這時應該怎麼做？",
+      "choices": [
+        "趕快出門，到海邊撿漂流木",
+        "打開門窗，因為颱風走遠了",
+        "留在屋裡，風雨很快會再來",
+        "到屋頂上，修理吹壞的水塔"
+      ],
+      "answer": 2,
+      "explanation": "這是颱風眼經過，大約20到30分鐘後，狂風暴雨又會出現，而且風向相反。風雨暫停不代表颱風走了，出門非常危險。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-core-025",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "夏天常常早上晴朗炎熱，到了下午就下起雷陣雨。最合理的解釋是什麼？",
+      "choices": [
+        "早上的雨水太重，到下午才落下來",
+        "下午的太陽變冷，雲就結成冰掉下",
+        "地面被晒熱，溼熱空氣上升變成雲",
+        "下午時海水都流到了天空上再落下"
+      ],
+      "answer": 2,
+      "explanation": "太陽把地面晒熱，溼熱的空氣快速上升，遇冷凝結成厚厚的雲，就容易下雷陣雨。所以夏天的爬山活動，常安排在早上。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11",
+        "INd-III-12"
+      ]
+    },
+    {
+      "id": "science-g5-core-026",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "小安一家在溪邊玩水，這裡是晴天，但是上游的山上烏雲密布。溪水忽然變濁，還漂來樹枝。應該怎麼做？",
+      "choices": [
+        "馬上離開溪邊，往高處走",
+        "到上游看看發生什麼事",
+        "繼續玩，等這裡下雨再走",
+        "走到溪中央的大石頭上"
+      ],
+      "answer": 0,
+      "explanation": "上游下大雨，溪水可能在很短的時間內暴漲，就算這裡是晴天也很危險。站在溪中的石頭上，水一漲就會被困住。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-III-5"
+      ]
+    },
+    {
+      "id": "science-g5-core-027",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "測量氣溫的百葉箱漆成白色，四面有透氣的縫，離地面有一段距離。這樣設計是為了什麼？",
+      "choices": [
+        "讓箱子看起來漂亮，容易被發現",
+        "讓溫度計晒到太陽，數字比較高",
+        "讓雨水流進箱子，順便測量雨量",
+        "讓溫度計測到通風陰涼處的氣溫"
+      ],
+      "answer": 3,
+      "explanation": "白色能反射陽光，透氣能讓空氣流通，離開地面能避免地面的熱，量到的才是空氣的溫度。直接晒太陽，讀數會太高。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-15",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-047",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "圖是山谷裡某天早上的紀錄。霧在8時以後慢慢散去，最合理的原因是什麼？",
+      "choices": [
+        "天色變亮，所以眼睛看得比較遠",
+        "氣溫降低，小水滴全都結成了冰",
+        "霧越來越重，全部落到地面上",
+        "氣溫升高，小水滴蒸發成水蒸氣"
+      ],
+      "answer": 3,
+      "explanation": "紀錄中氣溫越高，看得越遠。太陽出來後空氣變暖，霧的小水滴蒸發成看不見的水蒸氣，霧就散了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11",
+        "INd-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"30\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"42.6\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">時刻</text><text x=\"125.8\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">氣溫</text><text x=\"253.2\" y=\"25\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">能看多遠</text><line x1=\"4\" y1=\"34\" x2=\"336\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"42.6\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">5時</text><text x=\"125.8\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12°C</text><text x=\"253.2\" y=\"55\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">200公尺</text><line x1=\"4\" y1=\"64\" x2=\"336\" y2=\"64\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"42.6\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">6時</text><text x=\"125.8\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12°C</text><text x=\"253.2\" y=\"85\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">150公尺</text><line x1=\"4\" y1=\"94\" x2=\"336\" y2=\"94\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"42.6\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">7時</text><text x=\"125.8\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">14°C</text><text x=\"253.2\" y=\"115\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">400公尺</text><line x1=\"4\" y1=\"124\" x2=\"336\" y2=\"124\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"42.6\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">8時</text><text x=\"125.8\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">18°C</text><text x=\"253.2\" y=\"145\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1500公尺</text><line x1=\"4\" y1=\"154\" x2=\"336\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"42.6\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">9時</text><text x=\"125.8\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">22°C</text><text x=\"253.2\" y=\"175\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10000公尺</text><line x1=\"81.3\" y1=\"4\" x2=\"81.3\" y2=\"184\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"170.4\" y1=\"4\" x2=\"170.4\" y2=\"184\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"180\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g5-hard-048",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "在臺灣附近，颱風的風繞著中心逆時針吹，如圖。甲地在颱風中心的北方，這時甲地吹的是什麼風？",
+      "choices": [
+        "北風",
+        "西風",
+        "東風",
+        "南風"
+      ],
+      "answer": 2,
+      "explanation": "在中心的北方，逆時針的風是由東往西吹。風的名稱看它「從哪裡來」，從東方吹來就是東風，不是西風。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7",
+        "INf-III-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><circle cx=\"150\" cy=\"94\" r=\"12\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"3\"/><path d=\"M150 34A60 60 0 0 0 90 94\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><line x1=\"91\" y1=\"84\" x2=\"90.6\" y2=\"90\" stroke=\"#2f5f82\" stroke-width=\"3\"/><polygon points=\"90,98 96,87.6 85.6,86.9\" fill=\"#2f5f82\"/><path d=\"M150 154A60 60 0 0 0 210 94\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><line x1=\"209\" y1=\"104\" x2=\"209.4\" y2=\"98\" stroke=\"#2f5f82\" stroke-width=\"3\"/><polygon points=\"210,90 204,100.4 214.4,101.1\" fill=\"#2f5f82\"/><path d=\"M90 94A60 60 0 0 0 150 154\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><line x1=\"140\" y1=\"153.5\" x2=\"146\" y2=\"153.7\" stroke=\"#2f5f82\" stroke-width=\"3\"/><polygon points=\"154,154 143.4,148.4 143,158.8\" fill=\"#2f5f82\"/><path d=\"M210 94A60 60 0 0 0 150 34\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><line x1=\"160\" y1=\"34.5\" x2=\"154\" y2=\"34.3\" stroke=\"#2f5f82\" stroke-width=\"3\"/><polygon points=\"146,34 156.6,39.6 157,29.2\" fill=\"#2f5f82\"/><circle cx=\"150\" cy=\"14\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"172\" y=\"20\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"300\" y1=\"74\" x2=\"300\" y2=\"42\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"300,34 294.8,44.8 305.2,44.8\" fill=\"#33251a\"/><text x=\"300\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">北</text><text x=\"150\" y=\"128\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">颱風中心</text><text x=\"290\" y=\"130\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">箭頭是</text><text x=\"290\" y=\"150\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">風的方向</text></svg>"
+    },
+    {
+      "id": "science-g5-hard-049",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "圖是颱風中心和臺灣的距離。如果它一直用同樣的快慢直直靠近，明天上午8時大約距離幾公里？",
+      "choices": [
+        "300公里",
+        "420公里",
+        "540公里",
+        "600公里"
+      ],
+      "answer": 1,
+      "explanation": "每6小時靠近120公里。從今天20時到明天8時是12小時，會再靠近240公里，660－240＝420公里。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-III-5",
+        "INc-III-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"74\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">時刻</text><text x=\"240\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">和臺灣的距離</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"74\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">今天8時</text><text x=\"240\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">900公里</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"74\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">今天14時</text><text x=\"240\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">780公里</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"74\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">今天20時</text><text x=\"240\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">660公里</text><line x1=\"143.9\" y1=\"4\" x2=\"143.9\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g5-hard-050",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "四件一樣溼的衣服晾在不同的地方，結果如圖。想知道「空氣的溼度」對晾乾時間的影響，應該比較哪兩件？",
+      "choices": [
+        "丙和丁",
+        "甲和丙",
+        "乙和丁",
+        "甲和乙"
+      ],
+      "answer": 3,
+      "explanation": "甲和乙的氣溫和風都相同，只有溼度不同，才能看出溼度的影響。其他三組至少有風或氣溫也不同，分不出是誰造成的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11",
+        "INd-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"34\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">衣服</text><text x=\"98.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">氣溫</text><text x=\"151.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">風</text><text x=\"200.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">溼度</text><text x=\"283.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">晾乾時間</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"34\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"98.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">28°C</text><text x=\"151.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><text x=\"200.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">50%</text><text x=\"283.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2小時</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"34\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"98.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">28°C</text><text x=\"151.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有</text><text x=\"200.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">90%</text><text x=\"283.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6小時</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"34\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"98.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">28°C</text><text x=\"151.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">無</text><text x=\"200.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">50%</text><text x=\"283.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4小時</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"34\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"98.6\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20°C</text><text x=\"151.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">無</text><text x=\"200.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">90%</text><text x=\"283.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12小時</text><line x1=\"64\" y1=\"4\" x2=\"64\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"133.1\" y1=\"4\" x2=\"133.1\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"170.3\" y1=\"4\" x2=\"170.3\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"230.3\" y1=\"4\" x2=\"230.3\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g5-hard-051",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "小志說：「雲是海水蒸發變成的，海水是鹹的，所以雨水也是鹹的。」他的說法哪裡有問題？",
+      "choices": [
+        "雲只會從河水來，海水不會變成雲",
+        "海水蒸發時，鹽先飛到更高的地方",
+        "雨水本來很鹹，落下時才變成淡水",
+        "海水蒸發時，鹽留在海裡沒有上去"
+      ],
+      "answer": 3,
+      "explanation": "蒸發時只有水變成水蒸氣，鹽會留在海裡，所以雨水幾乎沒有鹹味。晒鹽時水不見了、鹽留下來，就是同樣的道理。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-12"
+      ]
+    },
+    {
+      "id": "science-g5-hard-052",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "小琪在玻璃瓶裡放溼土和小植物，封緊後放在窗邊。一個月沒有澆水，植物還活著，瓶壁常有水珠。最合理的解釋是什麼？",
+      "choices": [
+        "水蒸發後碰到瓶壁凝結，再流回土裡",
+        "外面的空氣穿過玻璃，把水帶進瓶裡",
+        "玻璃慢慢變成水，一滴一滴流下來",
+        "植物自己製造出很多水，用也用不完"
+      ],
+      "answer": 0,
+      "explanation": "瓶裡的水蒸發、凝結、流回土裡，不停循環，就像小小的水循環。瓶子是封緊的，外面的水進不去，玻璃也不會變成水。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-12",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-053",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "圖是四個地方同一天的下雨紀錄。哪裡的馬路最可能在短時間內積水？",
+      "choices": [
+        "甲地",
+        "乙地",
+        "丙地",
+        "丁地"
+      ],
+      "answer": 0,
+      "explanation": "要看平均每小時下多少：甲45毫米、乙5毫米、丙10毫米、丁8毫米。乙地的總雨量最多，但是下了12小時，水比較來得及排走。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-15",
+        "INf-III-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"43.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">地方</text><text x=\"140\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">總雨量</text><text x=\"266.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">下了多久</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"43.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲地</text><text x=\"140\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">45毫米</text><text x=\"266.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1小時</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"43.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙地</text><text x=\"140\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">60毫米</text><text x=\"266.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12小時</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"43.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙地</text><text x=\"140\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30毫米</text><text x=\"266.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3小時</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"43.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁地</text><text x=\"140\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">16毫米</text><text x=\"266.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2小時</text><line x1=\"82.7\" y1=\"4\" x2=\"82.7\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"197.4\" y1=\"4\" x2=\"197.4\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g5-hard-054",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "冬天時，農夫最擔心夜裡結霜，凍壞蔬菜。下列哪一種夜晚最容易結霜？",
+      "choices": [
+        "雲層很厚、下著小雨的寒夜",
+        "雲層很厚、又悶又暖的夜晚",
+        "風很大、樹葉一直搖的寒夜",
+        "晴朗無雲、沒什麼風的寒夜"
+      ],
+      "answer": 3,
+      "explanation": "晴朗無雲時，地面的熱很快散到天空，又沒有風把暖一點的空氣帶下來，葉面就會變得特別冷。雲像棉被，會讓地面比較保暖。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11"
+      ]
+    },
+    {
+      "id": "science-g5-hard-055",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "小美把不同溫度的水裝進同樣的鐵罐，觀察罐子外面有沒有水珠，結果如圖。根據結果，水珠大約從罐子冷到幾度時開始出現？",
+      "choices": [
+        "20到24°C之間",
+        "16到20°C之間",
+        "要冷到0°C以下",
+        "12到16°C之間"
+      ],
+      "answer": 1,
+      "explanation": "20°C時沒有水珠，16°C時已經有一點，所以開始出現的溫度在兩者之間。空氣中的水蒸氣變多時，這個溫度也會跟著改變。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-11",
+        "INd-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"93.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">罐子裡的水溫</text><text x=\"259.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">罐子外面</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"93.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">24°C</text><text x=\"259.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">沒有水珠</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"93.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">20°C</text><text x=\"259.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">沒有水珠</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"93.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">16°C</text><text x=\"259.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有一點水珠</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"93.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">12°C</text><text x=\"259.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">很多水珠</text><line x1=\"183.6\" y1=\"4\" x2=\"183.6\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g5-hard-056",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "圖是今天的天氣圖，冷鋒正往南移動，會在明天通過乙地。明天乙地的天氣最可能怎樣變化？",
+      "choices": [
+        "可能下雨，氣溫明顯上升",
+        "完全不變，和今天一樣",
+        "可能下雨，氣溫明顯下降",
+        "天氣放晴，氣溫明顯上升"
+      ],
+      "answer": 2,
+      "explanation": "冷鋒帶來冷空氣，通過時容易下雨，通過後氣溫下降。甲地已經在鋒面後面，只有14°C，正好讓我們看出乙地接下來的變化。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"180\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"150\" x2=\"300\" y2=\"60\" stroke=\"#33251a\" stroke-width=\"4\"/><polygon points=\"63,141.92307692307693 81,135.92307692307693 77,152.92307692307693\" fill=\"#2f5f82\"/><polygon points=\"128,119.42307692307692 146,113.42307692307692 142,130.4230769230769\" fill=\"#2f5f82\"/><polygon points=\"193,96.92307692307692 211,90.92307692307692 207,107.92307692307692\" fill=\"#2f5f82\"/><polygon points=\"258,74.42307692307692 276,68.42307692307692 272,85.42307692307692\" fill=\"#2f5f82\"/><circle cx=\"110\" cy=\"50\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"110\" y=\"38\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"110\" y=\"76\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">14°C 雨停</text><circle cx=\"250\" cy=\"140\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"250\" y=\"128\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"250\" y=\"166\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">25°C 多雲</text><line x1=\"20\" y1=\"60\" x2=\"20\" y2=\"32\" stroke=\"#33251a\" stroke-width=\"3\"/><polygon points=\"20,24 14.8,34.8 25.2,34.8\" fill=\"#33251a\"/><text x=\"38\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">北</text></svg>"
+    },
+    {
+      "id": "science-g5-hard-057",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "氣象預報說明天的降雨機率是30%，結果明天下雨了。小傑說：「預報一定錯了。」哪一個說法比較合理？",
+      "choices": [
+        "30%表示會下30毫米的雨，要看雨量",
+        "30%表示也可能下雨，不一定是錯",
+        "30%表示一定不下雨，所以預報錯了",
+        "30%表示全天有三成的時間會下雨"
+      ],
+      "answer": 1,
+      "explanation": "降雨機率30%是說下雨的可能性不高，但還是可能發生。只看一次的結果，不能判斷預報準不準，要看很多次的紀錄。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INd-III-7",
+        "INd-III-2"
+      ]
+    },
+    {
+      "id": "science-g5-hard-058",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "颱風中心已經離開臺灣，南部卻連續三天下大雨。最可能的原因是什麼？",
+      "choices": [
+        "颱風引來潮溼的西南氣流，帶來水蒸氣",
+        "颱風把雨水存在山上，再慢慢倒下來",
+        "颱風走了以後，海水直接流到南部上空",
+        "颱風中心離開後，風雨就會變得更強大"
+      ],
+      "answer": 0,
+      "explanation": "颱風離開後，常會引來從海上吹向臺灣的潮溼西南氣流，碰到山就下大雨。所以警報解除後，仍要注意豪雨和土石流。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-III-5",
+        "INd-III-7"
+      ]
+    },
+    {
+      "id": "science-g5-hard-059",
+      "unitId": "science-III-weather",
+      "type": "choice",
+      "prompt": "同樣一場大雨，圖是兩個社區的雨水去處。想減少淹水，乙社區最適合怎麼做？",
+      "choices": [
+        "把水溝填平，讓馬路變寬",
+        "把剩下的草地都鋪上水泥",
+        "把樹砍掉，讓雨水直接落下",
+        "把部分水泥地改成草地和樹林"
+      ],
+      "answer": 3,
+      "explanation": "甲社區的草地多，雨水大多滲進土裡；乙社區水泥多，水都流到馬路和水溝。增加能滲水的地面，就能減少淹水。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INf-III-5",
+        "INd-III-12"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"53.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">雨水去處</text><text x=\"161.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲（草地多）</text><text x=\"277.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙（水泥多）</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">滲進土裡</text><text x=\"161.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">50%</text><text x=\"277.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10%</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">從地面流走</text><text x=\"161.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20%</text><text x=\"277.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">70%</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">蒸發等</text><text x=\"161.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30%</text><text x=\"277.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20%</text><line x1=\"102.9\" y1=\"4\" x2=\"102.9\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"219.5\" y1=\"4\" x2=\"219.5\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g5-core-028",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "圖是一張動物分類檢索圖。「？」的位置可以放進哪一種動物？",
+      "choices": [
+        "蜘蛛",
+        "壁虎",
+        "章魚",
+        "老鷹"
+      ],
+      "answer": 1,
+      "explanation": "「？」要有脊椎骨、但是沒有羽毛，壁虎符合。老鷹有羽毛，要放在麻雀那一邊；蜘蛛和章魚都沒有脊椎骨。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-8"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><line x1=\"170\" y1=\"32\" x2=\"86\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"119\" y=\"42\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"128\" y=\"58\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">是</text><line x1=\"170\" y1=\"32\" x2=\"254\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"203\" y=\"42\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"212\" y=\"58\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">否</text><line x1=\"86\" y1=\"100\" x2=\"44\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"65\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">是</text><line x1=\"86\" y1=\"100\" x2=\"128\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"98\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"107\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">否</text><line x1=\"254\" y1=\"100\" x2=\"212\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"224\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"233\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">是</text><line x1=\"254\" y1=\"100\" x2=\"296\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"266\" y=\"113\" width=\"18\" height=\"20\" fill=\"#f7efdb\"/><text x=\"275\" y=\"129\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">否</text><rect x=\"131\" y=\"4\" width=\"78\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有脊椎骨</text><rect x=\"55\" y=\"72\" width=\"62\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"86\" y=\"92\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有羽毛</text><rect x=\"215\" y=\"72\" width=\"78\" height=\"28\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"254\" y=\"92\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有六隻腳</text><text x=\"44\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">麻雀</text><text x=\"128\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text><text x=\"212\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">蝴蝶</text><text x=\"296\" y=\"166\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">蝸牛</text></svg>"
+    },
+    {
+      "id": "science-g5-core-029",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "圖是一朵花的構造。「授粉」是花粉從哪裡移到哪裡？",
+      "choices": [
+        "從甲移到乙",
+        "從甲移到丙",
+        "從乙移到甲",
+        "從丙移到丁"
+      ],
+      "answer": 0,
+      "explanation": "甲是雄蕊，頂端有花粉；乙是雌蕊的柱頭，花粉到了這裡才算授粉。丙是花瓣，丁是萼片，都不能接受花粉。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><ellipse cx=\"0\" cy=\"-40\" rx=\"17\" ry=\"34\" transform=\"translate(150 96) rotate(-78)\" fill=\"#f1d3c8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><ellipse cx=\"0\" cy=\"-40\" rx=\"17\" ry=\"34\" transform=\"translate(150 96) rotate(-40)\" fill=\"#f1d3c8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><ellipse cx=\"0\" cy=\"-40\" rx=\"17\" ry=\"34\" transform=\"translate(150 96) rotate(40)\" fill=\"#f1d3c8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><ellipse cx=\"0\" cy=\"-40\" rx=\"17\" ry=\"34\" transform=\"translate(150 96) rotate(78)\" fill=\"#f1d3c8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><path d=\"M150 188V112\" fill=\"none\" stroke=\"#55703f\" stroke-width=\"6\"/><path d=\"M132 118Q118 124 108 138M168 118Q182 124 192 138\" fill=\"none\" stroke=\"#55703f\" stroke-width=\"7\"/><path d=\"M150 106Q136 104 136 92Q136 80 147 78V34H153V78Q164 80 164 92Q164 104 150 106Z\" fill=\"#c9d8a8\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"150\" cy=\"31\" rx=\"9\" ry=\"5\" fill=\"#c9d8a8\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M138 104Q124 80 122 54M162 104Q176 80 178 54\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><ellipse cx=\"122\" cy=\"48\" rx=\"6\" ry=\"9\" fill=\"#e6b84c\" stroke=\"#33251a\" stroke-width=\"2\"/><ellipse cx=\"178\" cy=\"48\" rx=\"6\" ry=\"9\" fill=\"#e6b84c\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"184\" y1=\"46\" x2=\"268\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"282\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"159\" y1=\"30\" x2=\"230\" y2=\"12\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"244\" y=\"18\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"224\" y1=\"84\" x2=\"280\" y2=\"84\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"294\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><line x1=\"192\" y1=\"138\" x2=\"260\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"274\" y=\"152\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g5-core-030",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "圖是四種動物每次生下的數量，以及會不會照顧後代。根據圖中的資料，哪一個說法最合理？",
+      "choices": [
+        "會照顧的，每次生下的比較多",
+        "身體越大，每次生下的越多",
+        "住在水裡，就會照顧後代",
+        "會照顧的，每次生下的比較少"
+      ],
+      "answer": 3,
+      "explanation": "燕子和大象會照顧後代，生的數量少，活下來的機會比較大。海龜和鯉魚不照顧，就靠大量的卵，讓一些後代能活下來。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-11"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"35.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">動物</text><text x=\"134.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">每次的數量</text><text x=\"268.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">照顧後代嗎</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">燕子</text><text x=\"134.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">約5顆蛋</text><text x=\"268.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">會</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">大象</text><text x=\"134.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1隻</text><text x=\"268.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">會</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">海龜</text><text x=\"134.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">約100顆蛋</text><text x=\"268.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">不會</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">鯉魚</text><text x=\"134.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">上萬顆卵</text><text x=\"268.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">不會</text><line x1=\"66.8\" y1=\"4\" x2=\"66.8\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"201.4\" y1=\"4\" x2=\"201.4\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g5-hard-060",
+      "unitId": "science-III-life",
+      "type": "choice",
+      "prompt": "圖是兩盆豆苗種了10天的紀錄。小杰說：「暗處的豆苗比較高，所以豆苗在暗處長得比較好。」哪一個說法最能反駁他？",
+      "choices": [
+        "暗處的豆苗其實比較矮，他把圖看錯了",
+        "兩盆澆的水一樣多，所以不能拿來比較",
+        "暗處的莖又細又軟，葉子黃，並不健康",
+        "豆苗只要長得高，就一定能活得比較久"
+      ],
+      "answer": 2,
+      "explanation": "不能只看高度。暗處的豆苗缺少陽光，葉子發黃、莖又細又軟，養分用完就會死掉；它長得快，是為了找到光。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-7",
+        "INd-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"59.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\"></text><text x=\"170\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">照得到光</text><text x=\"280.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">放在暗處</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"59.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">高度</text><text x=\"170\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12公分</text><text x=\"280.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">19公分</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"59.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">莖</text><text x=\"170\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">粗壯直立</text><text x=\"280.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">細軟會倒</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"59.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">葉子</text><text x=\"170\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">綠色</text><text x=\"280.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">黃色</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"59.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">每天澆水</text><text x=\"170\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20毫升</text><text x=\"280.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20毫升</text><line x1=\"114.7\" y1=\"4\" x2=\"114.7\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"225.3\" y1=\"4\" x2=\"225.3\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g5-core-031",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "圖是同一根竿子在一天中的影子長度。上午11時，影子最可能有多長？",
+      "choices": [
+        "35公分",
+        "50公分",
+        "70公分",
+        "90公分"
+      ],
+      "answer": 1,
+      "explanation": "11時在10時和12時之間，影子的長度也在70和40公分之間，所以50公分最合理。中午影子最短，不會比40公分更短。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-13"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">公分</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">50</text><line x1=\"44\" y1=\"96\" x2=\"330\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"101\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">100</text><line x1=\"44\" y1=\"72\" x2=\"330\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"77\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">150</text><line x1=\"44\" y1=\"48\" x2=\"330\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"53\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">200</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,72 124,110.4 188,124.8 252,108 316,69.6\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"72\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"124\" cy=\"110.4\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"188\" cy=\"124.8\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"252\" cy=\"108\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"69.6\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">8</text><text x=\"124\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">10</text><text x=\"188\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"252\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">14</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">16</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">時</text></svg>"
+    },
+    {
+      "id": "science-g5-core-032",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "光從空氣斜斜照進水裡時會偏折，靠近圖中的虛線。光進入水中後，會沿著哪一條路走？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 0,
+      "explanation": "甲比原來的方向更靠近虛線，符合偏折的情形。乙是沒有偏折的直線，丙離虛線更遠，丁跑到另一邊，都不對。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-8"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"0\" y=\"92\" width=\"340\" height=\"96\" fill=\"#a9c3d1\"/><line x1=\"0\" y1=\"92\" x2=\"340\" y2=\"92\" stroke=\"#2f5f82\" stroke-width=\"2.5\"/><line x1=\"170\" y1=\"12\" x2=\"170\" y2=\"180\" stroke=\"#33251a\" stroke-width=\"1.2\" stroke-dasharray=\"5 4\"/><line x1=\"92\" y1=\"14\" x2=\"162.3\" y2=\"84.3\" stroke=\"#a33b2c\" stroke-width=\"4\"/><polygon points=\"168,90 164.1,78.7 156.7,86.1\" fill=\"#a33b2c\"/><text x=\"66\" y=\"28\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">光</text><text x=\"300\" y=\"80\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">空氣</text><text x=\"26\" y=\"178\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">水</text><line x1=\"170\" y1=\"92\" x2=\"240.3\" y2=\"162.3\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"246,168 242.1,156.7 234.7,164.1\" fill=\"#33251a\"/><text x=\"262\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"170\" y1=\"92\" x2=\"217.8\" y2=\"169.2\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"222,176 220.8,164.1 211.9,169.6\" fill=\"#33251a\"/><text x=\"236\" y=\"184\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"170\" y1=\"92\" x2=\"282.4\" y2=\"131.4\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"290,134 281.5,125.5 278.1,135.4\" fill=\"#33251a\"/><text x=\"308\" y=\"142\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><line x1=\"170\" y1=\"92\" x2=\"122.2\" y2=\"169.2\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"118,176 128.1,169.6 119.2,164.1\" fill=\"#33251a\"/><text x=\"102\" y=\"180\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "science-g5-core-033",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "把北斗七星斗口的1、2兩顆星連起來，由1往2的方向延長約5倍，可以找到北極星。圖中哪一顆最可能是北極星？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 0,
+      "explanation": "從1畫線到2，再繼續往上延長，會碰到甲。方向要從斗底往斗口，乙、丙和丁都不在這條延長線上。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-14"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><rect width=\"340\" height=\"186\" fill=\"#26313d\"/><polyline points=\"74,166 94,150 112,148 132,142 138,164 164,158 160,136 132,142\" fill=\"none\" stroke=\"#8fa3b5\" stroke-width=\"1.5\"/><circle cx=\"74\" cy=\"166\" r=\"4\" fill=\"#fff3c4\"/><circle cx=\"94\" cy=\"150\" r=\"4\" fill=\"#fff3c4\"/><circle cx=\"112\" cy=\"148\" r=\"4\" fill=\"#fff3c4\"/><circle cx=\"132\" cy=\"142\" r=\"4\" fill=\"#fff3c4\"/><circle cx=\"138\" cy=\"164\" r=\"4\" fill=\"#fff3c4\"/><circle cx=\"164\" cy=\"158\" r=\"4\" fill=\"#fff3c4\"/><circle cx=\"160\" cy=\"136\" r=\"4\" fill=\"#fff3c4\"/><circle cx=\"140\" cy=\"26\" r=\"4.500\" fill=\"#fff3c4\"/><text x=\"160\" y=\"32\" font-size=\"16\" text-anchor=\"middle\" fill=\"#fff3c4\" font-weight=\"bold\">甲</text><circle cx=\"262\" cy=\"60\" r=\"4.500\" fill=\"#fff3c4\"/><text x=\"282\" y=\"66\" font-size=\"16\" text-anchor=\"middle\" fill=\"#fff3c4\" font-weight=\"bold\">乙</text><circle cx=\"60\" cy=\"60\" r=\"4.500\" fill=\"#fff3c4\"/><text x=\"80\" y=\"66\" font-size=\"16\" text-anchor=\"middle\" fill=\"#fff3c4\" font-weight=\"bold\">丙</text><circle cx=\"290\" cy=\"130\" r=\"4.500\" fill=\"#fff3c4\"/><text x=\"310\" y=\"136\" font-size=\"16\" text-anchor=\"middle\" fill=\"#fff3c4\" font-weight=\"bold\">丁</text><text x=\"48\" y=\"142\" font-size=\"14\" text-anchor=\"middle\" fill=\"#fff3c4\">北斗七星</text><text x=\"180\" y=\"166\" font-size=\"14\" text-anchor=\"middle\" fill=\"#fff3c4\">1</text><text x=\"176\" y=\"138\" font-size=\"14\" text-anchor=\"middle\" fill=\"#fff3c4\">2</text></svg>"
+    },
+    {
+      "id": "science-g5-hard-061",
+      "unitId": "science-III-sky",
+      "type": "choice",
+      "prompt": "面向北方看，星星每24小時繞北極星逆時針轉約一圈。圖中的星在晚上8時的位置，到了半夜2時會移到哪裡？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 1,
+      "explanation": "從8時到半夜2時是6小時，轉了四分之一圈。從右邊逆時針轉四分之一圈，就到正上方的乙；甲只轉了3小時。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-14"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><circle cx=\"150\" cy=\"94\" r=\"66\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.200\" stroke-dasharray=\"5 4\"/><circle cx=\"150\" cy=\"94\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"150\" y=\"122\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">北極星</text><circle cx=\"216\" cy=\"94\" r=\"7\" fill=\"#fbe9a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"272\" y=\"90\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">晚上8時</text><text x=\"272\" y=\"108\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">看到這顆星</text><circle cx=\"150\" cy=\"28\" r=\"7\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"126\" y=\"28\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"84\" cy=\"94\" r=\"7\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"60\" y=\"100\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"150\" cy=\"160\" r=\"7\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"126\" y=\"174\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><circle cx=\"196.7\" cy=\"47.3\" r=\"7\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"216\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text></svg>"
+    },
+    {
+      "id": "science-g5-core-034",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "三杯水一樣多，溶解的食鹽不一樣多。放進同樣的雞蛋，結果如圖。哪一杯溶解的鹽最多？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "一樣多"
+      ],
+      "answer": 2,
+      "explanation": "溶解的鹽越多，雞蛋越容易浮起來，丙杯的蛋浮在水面，所以鹽最多。甲杯的蛋沉在杯底，鹽最少。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-2",
+        "INe-III-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><rect x=\"20\" y=\"50\" width=\"80\" height=\"90\" fill=\"#a9c3d1\"/><path d=\"M20 28V140H100V28\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><ellipse cx=\"60\" cy=\"125\" rx=\"19\" ry=\"14\" fill=\"#fdf0d5\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"60\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"130\" y=\"50\" width=\"80\" height=\"90\" fill=\"#a9c3d1\"/><path d=\"M130 28V140H210V28\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><ellipse cx=\"170\" cy=\"96\" rx=\"19\" ry=\"14\" fill=\"#fdf0d5\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"170\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"240\" y=\"50\" width=\"80\" height=\"90\" fill=\"#a9c3d1\"/><path d=\"M240 28V140H320V28\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><ellipse cx=\"280\" cy=\"50\" rx=\"19\" ry=\"14\" fill=\"#fdf0d5\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"280\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text></svg>"
+    },
+    {
+      "id": "science-g5-core-035",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "把泥沙、食鹽和水攪拌後過濾，如圖。甲是留在濾紙上的東西，乙是流下來的液體。哪一個說法正確？",
+      "choices": [
+        "甲和乙都有一樣多的泥沙",
+        "甲有泥沙和鹽，乙是純水",
+        "甲有泥沙，乙有溶解的鹽",
+        "甲有鹽，乙有泥沙和水"
+      ],
+      "answer": 2,
+      "explanation": "泥沙不溶於水，顆粒大，留在濾紙上；鹽已經溶解，會和水一起穿過濾紙。乙看起來透明，還是鹽水。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><path d=\"M110 20L170 92L230 20Z\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2.5\"/><path d=\"M124 37L170 92L216 37Z\" fill=\"#a9c3d1\" stroke=\"none\" stroke-width=\"0\"/><path d=\"M150 68L170 92L190 68Z\" fill=\"#a98f66\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M110 20L170 92L230 20\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><path d=\"M165 92V122M175 92V122\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\"/><rect x=\"122\" y=\"146\" width=\"96\" height=\"32\" fill=\"#a9c3d1\"/><path d=\"M122 112V178H218V112\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><line x1=\"184\" y1=\"74\" x2=\"262\" y2=\"60\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"276\" y=\"66\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"210\" y1=\"162\" x2=\"262\" y2=\"156\" stroke=\"#33251a\" stroke-width=\"1.2\"/><text x=\"276\" y=\"162\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"66\" y=\"34\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">濾紙漏斗</text></svg>"
+    },
+    {
+      "id": "science-g5-core-036",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "圖是某種白色粉末在100毫升水中最多能溶解的公克數。想把60公克全部溶解，下列哪一個水溫就夠了，而且最省熱？",
+      "choices": [
+        "20°C",
+        "40°C",
+        "60°C",
+        "80°C"
+      ],
+      "answer": 2,
+      "explanation": "40°C最多只能溶解45公克，不夠；60°C可以溶解75公克，就夠了。80°C雖然也可以，但要用更多熱。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">公克</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><line x1=\"44\" y1=\"96\" x2=\"330\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"101\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"44\" y1=\"72\" x2=\"330\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"77\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">90</text><line x1=\"44\" y1=\"48\" x2=\"330\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"53\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">120</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,120 145.3,108 230.7,84 316,48\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"120\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"145.3\" cy=\"108\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"230.7\" cy=\"84\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"48\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">20</text><text x=\"145.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">40</text><text x=\"230.7\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">60</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">80</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">°C</text></svg>"
+    },
+    {
+      "id": "science-g5-hard-062",
+      "unitId": "science-III-solution",
+      "type": "choice",
+      "prompt": "小安在小蘇打水中加入紫色高麗菜汁，再一滴一滴加入白醋，結果如圖。加到10滴後，如果改加一些小蘇打水，顏色最可能怎樣？",
+      "choices": [
+        "繼續變紅色",
+        "變成沒有顏色",
+        "一直保持紫色",
+        "變回藍綠色"
+      ],
+      "answer": 3,
+      "explanation": "加醋讓液體由鹼性變成接近中性，顏色變紫。再加小蘇打水，又會變回鹼性，顏色就回到藍綠，酸鹼的變化可以來回改變。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"46.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">白醋</text><text x=\"143\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">顏色</text><text x=\"266.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">酸鹼</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">0滴</text><text x=\"143\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">藍綠色</text><text x=\"266.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">鹼性</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">10滴</text><text x=\"143\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">紫色</text><text x=\"266.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">接近中性</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">20滴</text><text x=\"143\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">紅色</text><text x=\"266.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">酸性</text><line x1=\"88.7\" y1=\"4\" x2=\"88.7\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"197.4\" y1=\"4\" x2=\"197.4\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g5-core-037",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "用彈簧秤在四種地面上慢慢拉同一個木塊，需要的力如圖。哪一種地面最不容易讓人滑倒？",
+      "choices": [
+        "木頭地板",
+        "粗水泥地",
+        "光滑磁磚",
+        "溼的磁磚"
+      ],
+      "answer": 1,
+      "explanation": "拉動時需要的力越大，表示摩擦力越大，鞋子也比較不會滑。磁磚溼了以後摩擦力更小，走路要特別小心。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INb-III-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">公克重</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"96\" x2=\"330\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"101\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"72\" x2=\"330\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"77\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"44\" y1=\"48\" x2=\"330\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"53\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">80</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56.7\" y=\"48\" width=\"45.1\" height=\"96\" fill=\"#2f5f82\"/><rect x=\"127.2\" y=\"84\" width=\"45.1\" height=\"60\" fill=\"#2f5f82\"/><rect x=\"197.7\" y=\"108\" width=\"45.1\" height=\"36\" fill=\"#2f5f82\"/><rect x=\"268.2\" y=\"132\" width=\"45.1\" height=\"12\" fill=\"#2f5f82\"/><text x=\"79.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">粗水泥地</text><text x=\"149.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">木頭地板</text><text x=\"220.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">光滑磁磚</text><text x=\"290.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">溼的磁磚</text></svg>"
+    },
+    {
+      "id": "science-g5-core-038",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "圖是小美從家裡走到學校，離家的距離和時間的關係。她在哪一段時間走得最快？",
+      "choices": [
+        "10到15分",
+        "15到20分",
+        "0到5分",
+        "5到10分"
+      ],
+      "answer": 0,
+      "explanation": "10到15分走了400公尺，同樣是5分鐘，距離增加最多，線也最斜。5到10分的線是平的，表示她停在原地。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INc-III-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">公尺</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"127.7\" x2=\"330\" y2=\"127.7\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"132.7\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">100</text><line x1=\"44\" y1=\"111.4\" x2=\"330\" y2=\"111.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"116.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">200</text><line x1=\"44\" y1=\"95.1\" x2=\"330\" y2=\"95.1\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"100.1\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">300</text><line x1=\"44\" y1=\"78.9\" x2=\"330\" y2=\"78.9\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"83.9\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">400</text><line x1=\"44\" y1=\"62.6\" x2=\"330\" y2=\"62.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"67.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">500</text><line x1=\"44\" y1=\"46.3\" x2=\"330\" y2=\"46.3\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"51.3\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">600</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">700</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,144 124,111.4 188,111.4 252,46.3 316,30\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"144\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"124\" cy=\"111.4\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"188\" cy=\"111.4\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"252\" cy=\"46.3\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"30\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"124\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"188\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">10</text><text x=\"252\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">15</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">20</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">分</text></svg>"
+    },
+    {
+      "id": "science-g5-core-039",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "三支一樣長的棒子，一端黏上奶油，另一端同時泡進熱水，結果如圖。要做鍋子的把手，選哪一種最好？",
+      "choices": [
+        "都一樣",
+        "木棒",
+        "鐵棒",
+        "銅棒"
+      ],
+      "answer": 1,
+      "explanation": "木棒上的奶油最慢掉落，表示熱傳得最慢，做把手比較不燙手。銅棒傳熱最快，適合做需要快點變熱的鍋底。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-8"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"50.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">棒子</text><text x=\"216.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">奶油多久掉落</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"50.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">銅棒</text><text x=\"216.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20秒</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"50.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">鐵棒</text><text x=\"216.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">70秒</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"50.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">木棒</text><text x=\"216.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10分鐘還沒掉</text><line x1=\"96.2\" y1=\"4\" x2=\"96.2\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g5-hard-063",
+      "unitId": "science-III-force-heat",
+      "type": "choice",
+      "prompt": "箱子有兩支管子，點燃的蠟燭放在甲管下面，把冒煙的線香放在乙管口，如圖。煙最可能怎樣流動？",
+      "choices": [
+        "在乙管口往上，不進箱子",
+        "從甲管往下，再從乙管往上",
+        "從乙管往下，留在箱子底部",
+        "從乙管往下，再從甲管往上"
+      ],
+      "answer": 3,
+      "explanation": "蠟燭上方的空氣變熱，從甲管上升，外面的冷空氣就從乙管流進來補充，把煙帶進去。這是空氣的對流。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INa-III-8"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><path d=\"M60 160V70H84V20H124V70H216V20H256V70H280V160Z\" fill=\"#fffdf6\"/><path d=\"M84 20V70H60V160H280V70H256V20M124 20V70H216V20\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"3\"/><rect x=\"97\" y=\"130\" width=\"14\" height=\"30\" fill=\"#efe4c6\"/><rect x=\"97\" y=\"130\" width=\"14\" height=\"30\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M104 128Q94 114 104 102Q114 114 104 128Z\" fill=\"#f0a23a\" stroke=\"#a33b2c\" stroke-width=\"1.8\"/><line x1=\"262\" y1=\"6\" x2=\"244\" y2=\"14\" stroke=\"#7a5b3a\" stroke-width=\"4\"/><text x=\"300\" y=\"20\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">線香</text><text x=\"66\" y=\"44\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲管</text><text x=\"284\" y=\"50\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙管</text><text x=\"150\" y=\"150\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">蠟燭</text></svg>"
+    },
+    {
+      "id": "science-g5-core-040",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "圖是大樓的一層樓。左邊房間起火冒煙，右邊走廊沒有煙，你該怎麼逃？",
+      "choices": [
+        "走乙梯，離開火和濃煙",
+        "搭電梯，因為下樓比較快",
+        "走甲梯，因為離起火處近",
+        "留在走廊，等火自己熄滅"
+      ],
+      "answer": 0,
+      "explanation": "要往沒有煙的方向走，乙梯離火最遠。火災時電梯可能停電，煙也會跑進去，千萬不可以搭。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-3",
+        "INf-III-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><rect x=\"8\" y=\"20\" width=\"324\" height=\"146\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"3\"/><line x1=\"8\" y1=\"76\" x2=\"332\" y2=\"76\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"8\" y1=\"112\" x2=\"332\" y2=\"112\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"14\" y=\"78\" width=\"46\" height=\"32\" fill=\"#d9d2c2\"/><text x=\"37\" y=\"100\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">甲梯</text><rect x=\"280\" y=\"78\" width=\"46\" height=\"32\" fill=\"#d9d2c2\"/><text x=\"303\" y=\"100\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">乙梯</text><rect x=\"146\" y=\"114\" width=\"48\" height=\"50\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"170\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">電梯</text><line x1=\"76\" y1=\"20\" x2=\"76\" y2=\"76\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"160\" y1=\"20\" x2=\"160\" y2=\"76\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"244\" y1=\"20\" x2=\"244\" y2=\"76\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"42\" y=\"46\" font-size=\"16\" text-anchor=\"middle\" fill=\"#a33b2c\" font-weight=\"bold\">起火</text><text x=\"42\" y=\"66\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">濃煙</text><circle cx=\"200\" cy=\"48\" r=\"6\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"200\" y=\"70\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">你在這裡</text><text x=\"118\" y=\"98\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">走廊</text><line x1=\"84\" y1=\"94\" x2=\"74\" y2=\"94\" stroke=\"#fffdf6\" stroke-width=\"1\"/><polygon points=\"66,94 76.8,99.2 76.8,88.8\" fill=\"#fffdf6\"/></svg>"
+    },
+    {
+      "id": "science-g5-core-041",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "把一樣的鐵釘放在溼度不同的盒子裡，兩星期後生鏽的面積如圖。根據結果，工具箱裡怎樣做最能防鏽？",
+      "choices": [
+        "噴一點水，讓溼度升高",
+        "放乾燥劑，讓溼度降低",
+        "放一杯鹽水，讓它蒸發",
+        "常常打開，讓溼氣進來"
+      ],
+      "answer": 1,
+      "explanation": "圖中溼度越高，生鏽的面積越大，所以要讓空氣保持乾燥。鹽水蒸發會增加溼度，反而更容易生鏽。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">格</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"121.2\" x2=\"330\" y2=\"121.2\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"126.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"44\" y1=\"98.4\" x2=\"330\" y2=\"98.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"103.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"44\" y1=\"75.6\" x2=\"330\" y2=\"75.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"80.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">12</text><line x1=\"44\" y1=\"52.8\" x2=\"330\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"57.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">16</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56.7\" y=\"138.3\" width=\"45.1\" height=\"5.7\" fill=\"#2f5f82\"/><rect x=\"127.2\" y=\"121.2\" width=\"45.1\" height=\"22.8\" fill=\"#2f5f82\"/><rect x=\"197.7\" y=\"75.6\" width=\"45.1\" height=\"68.4\" fill=\"#2f5f82\"/><rect x=\"268.2\" y=\"30\" width=\"45.1\" height=\"114\" fill=\"#2f5f82\"/><text x=\"79.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">40%</text><text x=\"149.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">60%</text><text x=\"220.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">80%</text><text x=\"290.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">95%</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">空氣的溼度</text></svg>"
+    },
+    {
+      "id": "science-g5-hard-064",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "小傑整理了滅火的方法和原理，如圖。哪一組的原理寫錯了？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 3,
+      "explanation": "用沙子蓋住火，是隔絕空氣中的氧氣，並沒有把可燃物移走。甲、乙、丙的原理都正確，關掉瓦斯才是移走可燃物。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"35.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">組別</text><text x=\"134.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">方法</text><text x=\"268.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">滅火的原理</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"134.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">蓋上鍋蓋</text><text x=\"268.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">隔絕氧氣</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"134.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">關掉瓦斯</text><text x=\"268.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">移走可燃物</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"134.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">對木頭灑水</text><text x=\"268.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">降低溫度</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"35.4\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"134.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">用沙子蓋住</text><text x=\"268.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">移走可燃物</text><line x1=\"66.8\" y1=\"4\" x2=\"66.8\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"201.4\" y1=\"4\" x2=\"201.4\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "science-g5-hard-065",
+      "unitId": "science-III-combustion",
+      "type": "choice",
+      "prompt": "在一樣多的雙氧水中，放進不同量的胡蘿蔔塊來製造氧氣，結果如圖。哪一個結論最符合資料？",
+      "choices": [
+        "胡蘿蔔的量，和產生氧氣的快慢沒關係",
+        "胡蘿蔔越多，產生的氧氣總量也會越多",
+        "胡蘿蔔越少，產生氧氣越快，總量不變",
+        "胡蘿蔔越多，產生氧氣越快，總量不變"
+      ],
+      "answer": 3,
+      "explanation": "三次最後都收集到200毫升，但是胡蘿蔔越多，用的時間越短。氧氣來自雙氧水，胡蘿蔔只是讓它產生得更快。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "INe-III-2",
+        "INd-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"46.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">胡蘿蔔</text><text x=\"161.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">收集到的氧氣</text><text x=\"285.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">花的時間</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">5公克</text><text x=\"161.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">200毫升</text><text x=\"285.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8分鐘</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">10公克</text><text x=\"161.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">200毫升</text><text x=\"285.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4分鐘</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">20公克</text><text x=\"161.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">200毫升</text><text x=\"285.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2分鐘</text><line x1=\"88.2\" y1=\"4\" x2=\"88.2\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"234.1\" y1=\"4\" x2=\"234.1\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "social-g4-teb-001",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-culture",
       "type": "choice",
       "prompt": "臺灣的端午節有哪些常見的傳統習俗？",
       "choices": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "social-g4-teb-002",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-culture",
       "type": "choice",
       "prompt": "每年夏天舉辦「豐年祭」，以歌舞感謝豐收聞名的是哪一個原住民族？",
       "choices": [
@@ -40,7 +40,7 @@
     },
     {
       "id": "social-g4-teb-003",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "四周都被海水環繞的陸地，這種地形稱為什麼？",
       "choices": [
@@ -58,7 +58,7 @@
     },
     {
       "id": "social-g4-teb-004",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-culture",
       "type": "choice",
       "prompt": "農曆八月十五的中秋節，最具代表性的活動是什麼？",
       "choices": [
@@ -76,14 +76,14 @@
     },
     {
       "id": "social-g4-teb-005",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-life",
       "type": "choice",
       "prompt": "臺灣高鐵是重要的交通建設，它主要行駛在哪裡？",
       "choices": [
-        "海面上",
-        "陸地上，連接西部南北各大城市",
-        "天空中",
-        "河流上"
+        "海面上，連接臺灣和離島",
+        "陸地上，連接西部各大城市",
+        "天空中，連接東部各機場",
+        "河流上，連接上游和下游"
       ],
       "answer": 1,
       "explanation": "臺灣高鐵是行駛於陸地上的軌道運輸，路線沿臺灣西部走廊，從南港到左營，大幅縮短南北往來的時間。海上交通靠船舶，空中交通靠飛機，不同的交通工具各有適合的用途。",
@@ -94,7 +94,7 @@
     },
     {
       "id": "social-g4-teb-006",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "以捕魚維生、漁業發達的家鄉，大多位於什麼地方？",
       "choices": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "social-g4-teb-007",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-culture",
       "type": "choice",
       "prompt": "居住在蘭嶼，以飛魚祭和拼板舟聞名的是哪一個原住民族？",
       "choices": [
@@ -130,7 +130,7 @@
     },
     {
       "id": "social-g4-teb-008",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "小華的家鄉氣候溫暖多雨、雲霧多，有許多排水良好的山坡地，最適合發展下列哪種作物的種植？",
       "choices": [
@@ -148,14 +148,14 @@
     },
     {
       "id": "social-g4-teb-009",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-life",
       "type": "choice",
       "prompt": "雪山隧道通車後，對臺北與宜蘭之間的往來產生什麼影響？",
       "choices": [
-        "交通變得更不方便",
-        "完全沒有任何影響",
-        "往來時間大幅縮短，兩地交流更頻繁",
-        "從此只有貨車可以通行"
+        "路程變遠，交通更不方便",
+        "兩地的往來完全沒有改變",
+        "往來時間縮短，交流更頻繁",
+        "從此只有運貨的卡車能通行"
       ],
       "answer": 2,
       "explanation": "雪山隧道通車後，開車從臺北到宜蘭不必再繞行山路，時間大幅縮短，觀光和生活往來都更加頻繁。交通建設的進步會改變人們的生活圈，也帶動地方的發展與變化。",
@@ -166,7 +166,7 @@
     },
     {
       "id": "social-g4-teb-010",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-culture",
       "type": "choice",
       "prompt": "每年吸引數十萬人參與的大甲媽祖遶境進香，屬於哪一類活動？",
       "choices": [
@@ -184,7 +184,7 @@
     },
     {
       "id": "social-g4-teb-011",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "臺灣的夏、秋兩季，最常出現並可能造成災害的天氣現象是什麼？",
       "choices": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "social-g4-teb-012",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "在彰化平原上種植稻米，屬於哪一種產業？",
       "choices": [
@@ -220,14 +220,14 @@
     },
     {
       "id": "social-g4-teb-013",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-rights",
       "type": "choice",
       "prompt": "參觀原住民族部落的傳統祭典時，下列哪一種行為最恰當？",
       "choices": [
         "大聲喧嘩並隨意拍照",
         "事先了解並遵守部落的規範",
         "隨意觸摸祭典中的器物",
-        "要求族人隨時為遊客表演"
+        "要求族人隨時停下來為遊客表演"
       ],
       "answer": 1,
       "explanation": "祭典是部落神聖而重要的文化活動，參觀前應先了解相關規範，例如哪些場合不能拍照、哪些區域不能進入。尊重不同族群的文化，是多元社會中每個人應有的態度。",
@@ -238,7 +238,7 @@
     },
     {
       "id": "social-g4-teb-014",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "臺北市周圍被山地環繞、中間地勢較低平，這種地形稱為什麼？",
       "choices": [
@@ -256,7 +256,7 @@
     },
     {
       "id": "social-g4-teb-015",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-life",
       "type": "choice",
       "prompt": "下列臺灣的交通建設，出現時間最晚的是哪一項？",
       "choices": [
@@ -274,14 +274,14 @@
     },
     {
       "id": "social-g4-teb-016",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-culture",
       "type": "choice",
       "prompt": "清明節掃墓祭祖，主要表達的意義是什麼？",
       "choices": [
         "慎終追遠、感念祖先",
         "慶祝農作物豐收",
         "驅趕傳說中的年獸",
-        "祈求考試順利"
+        "祈求學生考試都能順利"
       ],
       "answer": 0,
       "explanation": "清明節掃墓是為了整理祖先墳墓、追思祭拜，表達慎終追遠、飲水思源的精神。節慶習俗背後都有其文化意義，例如過年圍爐象徵團圓，了解意義比只記住活動更重要。",
@@ -292,7 +292,7 @@
     },
     {
       "id": "social-g4-teb-017",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "某條老街發展觀光後，許多居民改為經營民宿、餐飲和導覽解說，這些工作屬於哪一種產業？",
       "choices": [
@@ -310,14 +310,14 @@
     },
     {
       "id": "social-g4-teb-018",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "冬天東北季風盛行時，宜蘭常常下雨，高雄卻相對乾燥晴朗，主要原因是什麼？",
       "choices": [
-        "高雄的冬天氣溫太高不會下雨",
-        "宜蘭的人口比較多",
-        "高雄離海洋太遠",
-        "中央山脈阻擋季風，高雄位於背風側"
+        "高雄冬天太熱，不會下雨",
+        "宜蘭住的人口比較多",
+        "高雄離海洋實在太遠",
+        "高雄在山脈的背風側"
       ],
       "answer": 3,
       "explanation": "東北季風從海上帶來水氣，宜蘭正好位於迎風面，所以冬天多雨；季風越過中央山脈後水氣減少，位於背風側的高雄就比較乾燥。山脈走向對臺灣各地氣候影響很大，這是家鄉氣候差異的重要原因。",
@@ -328,7 +328,7 @@
     },
     {
       "id": "social-g4-teb-019",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-culture",
       "type": "choice",
       "prompt": "臺南著名的民俗活動「鹽水蜂炮」，是在哪一個節日舉行的？",
       "choices": [
@@ -346,7 +346,7 @@
     },
     {
       "id": "social-g4-teb-020",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "根據下方的地圖與方位指標，「火車站」位於「學校」的哪一個方位？",
       "choices": [
@@ -365,7 +365,7 @@
     },
     {
       "id": "social-g4-teb-021",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "提供民眾免費借閱書籍、查詢資料，並可安靜閱讀的公共場所，是下列哪一種公共設施？",
       "choices": [
@@ -383,7 +383,7 @@
     },
     {
       "id": "social-g4-teb-022",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "下方是某地一年四季平均降雨量的長條圖。從圖中判斷，哪一個季節的降雨量最多？",
       "choices": [
@@ -402,7 +402,7 @@
     },
     {
       "id": "social-g4-teb-023",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-culture",
       "type": "choice",
       "prompt": "每年四、五月油桐花盛開時舉辦的「桐花祭」，主要展現臺灣哪一個族群的文化特色？",
       "choices": [
@@ -420,7 +420,7 @@
     },
     {
       "id": "social-g4-teb-024",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "下方是某個家鄉就業人口的產業比例圓餅圖。從圖中判斷，就業人口比例最高的是哪一種產業？",
       "choices": [
@@ -439,13 +439,13 @@
     },
     {
       "id": "social-g4-teb-025",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-rights",
       "type": "choice",
       "prompt": "小明發現住家附近的社區公園垃圾亂丟、遊具損壞。下列哪一種做法最恰當？",
       "choices": [
         "假裝沒看到，反正不關自己的事",
-        "自己偷偷把遊具全部拆掉丟棄",
-        "向村里辦公處反映，並號召居民一起整理",
+        "自己偷偷把公園的遊具全部拆掉丟棄",
+        "向村里辦公處反映，邀居民一起整理",
         "把垃圾撿起來丟到隔壁社區去"
       ],
       "answer": 2,
@@ -457,7 +457,7 @@
     },
     {
       "id": "social-g4-teb-026",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "根據下方地圖與比例尺，甲、乙兩地的實際距離大約是多少公里？",
       "choices": [
@@ -476,7 +476,7 @@
     },
     {
       "id": "social-g4-teb-027",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-life",
       "type": "choice",
       "prompt": "在生活中做好垃圾分類與資源回收，對家鄉環境最主要的好處是什麼？",
       "choices": [
@@ -494,7 +494,7 @@
     },
     {
       "id": "social-g4-teb-028",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "根據下方地圖的圖例，位於道路北側（上方）的十字形符號，代表哪一種公共設施？",
       "choices": [
@@ -513,12 +513,12 @@
     },
     {
       "id": "social-g4-teb-029",
-      "unitId": "social-4-mixed",
+      "unitId": "social-II-hometown",
       "type": "choice",
       "prompt": "像石門水庫、曾文水庫這類大型水庫，對民眾生活最主要的功能是什麼？",
       "choices": [
-        "蓄存水源，供應民生用水與農田灌溉",
-        "專門用來養殖魚類拿去販賣",
+        "蓄存水源，供應家庭和農田",
+        "專門養殖魚類，再拿到市場販賣",
         "作為賽車比賽的專用場地",
         "開採石油和天然氣"
       ],
@@ -531,13 +531,13 @@
     },
     {
       "id": "social-g4-teb-030",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-culture",
       "type": "choice",
       "prompt": "臺灣有些地方的地名叫做「鹽埕」「打鐵街」「魚市仔」。從這些地名，最能推測出當地早期發展過什麼？",
       "choices": [
-        "曾經發生過大地震",
+        "當地曾經發生過很大的地震",
         "與地名有關的行業或產業",
-        "居民全部都是外國人",
+        "當地居民全部都是外國人",
         "從來都沒有人居住"
       ],
       "answer": 1,
@@ -549,14 +549,14 @@
     },
     {
       "id": "social-g4-teb-031",
-      "unitId": "social-4-mixed",
+      "unitId": "social-4-life",
       "type": "choice",
       "prompt": "阿公說他小時候要聯絡遠方親友只能寫信，等好幾天才收到回音；現在則能用手機立刻通話。這個改變最能說明什麼？",
       "choices": [
         "家鄉的人口越來越少",
         "寫信一定比手機更方便",
         "過去的生活比現在進步",
-        "隨著科技進步，生活變得更便利"
+        "科技進步，生活更便利"
       ],
       "answer": 3,
       "explanation": "從寫信到使用手機，說明通訊科技不斷進步，讓人們的聯絡更加快速便利，這是家鄉隨時間變遷的具體例子。比較過去與現在的生活，可以幫助我們了解社會如何演變與進步。",
