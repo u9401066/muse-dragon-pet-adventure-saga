@@ -1,9 +1,9 @@
 /**
- * 四首原創循環曲的樂譜（docs/audio.md）。純資料，不碰 Web Audio。
+ * 五首原創循環曲的樂譜（docs/audio.md）。純資料，不碰 Web Audio。
  * 寫法：每小節用 | 分開，「音名:拍數」，r 為休止；和弦每小節一個。
  */
 export type Voice = 'lute' | 'harp' | 'organ' | 'flute' | 'drum';
-export type SongName = 'road' | 'town' | 'quiet' | 'battle';
+export type SongName = 'road' | 'town' | 'quiet' | 'battle' | 'boss';
 /** at、len 以拍為單位，從曲首算起；pitch 為 MIDI 音高 */
 export interface Note { voice: Voice; at: number; pitch: number; len: number; vol: number }
 
@@ -28,7 +28,7 @@ export interface Score {
   form: readonly string[]; sections: Readonly<Record<string, Section>>;
 }
 
-const DORIAN = [0, 2, 3, 5, 7, 9, 10], MIXOLYDIAN = [0, 2, 4, 5, 7, 9, 10], LYDIAN = [0, 2, 4, 6, 7, 9, 11];
+const DORIAN = [0, 2, 3, 5, 7, 9, 10], MIXOLYDIAN = [0, 2, 4, 5, 7, 9, 10], LYDIAN = [0, 2, 4, 6, 7, 9, 11], PHRYGIAN = [0, 1, 3, 5, 7, 8, 10];
 
 export const SCORES: Readonly<Record<SongName, Score>> = {
   /** 書封與大地圖：木笛在豎琴上方緩緩展開 */
@@ -120,6 +120,31 @@ export const SCORES: Readonly<Record<SongName, Score>> = {
         lines: [
           ['flute', 'F#5:1.5 A5:1.5 F#5:1 | D5:3 r:1 | E5:1.5 A5:1.5 E5:1 | C5:3 r:1 | A5:1 F#5:1 D5:1 F#5:1 | G5:1 E5:1 C5:1 E5:1 | D5:1.5 G5:1.5 D5:1 | E5:2 B4:2', 0.48],
           ['harp', 'D5:1.5 F#5:1.5 D5:1 | A4:1 D5:1 F#5:1 A5:1 | C5:1.5 E5:1.5 C5:1 | A4:1 C5:1 E5:1 A5:1 | F#5:1 D5:1 A4:1 D5:1 | E5:1 C5:1 G4:1 C5:1 | B4:1.5 D5:1.5 B4:1 | G4:2 G4:2', 0.42],
+        ],
+      },
+    },
+  },
+  /** 霧將軍：弗里吉亞的半音壓迫，手鼓更密，給霧將軍戰 */
+  boss: {
+    title: '霧將軍', bpm: 132, beats: 4, tonic: 64, mode: PHRYGIAN, level: 0.66, form: ['A', 'A2', 'B', 'A', 'C', 'A2'],
+    sections: {
+      A: {
+        chords: 'Em Em F Em Em G F Em', drone: 0.25, figures: [['lute', '0.23.23.', 0.4], ['drum', 'x..o..x.', 0.65]],
+        lines: [['lute', 'E5:1.5 G5:1.5 E5:1 | B4:1.5 D5:.5 E5:1 G5:1 | F5:1.5 A5:1.5 F5:1 | E5:3 r:1 | G5:1.5 F5:.5 E5:1 D5:1 | D5:1.5 G5:1.5 B4:1 | A5:1.5 G5:.5 F5:1 D5:1 | E5:3 r:1', 0.62]],
+      },
+      A2: {
+        chords: 'Em C G Am Em F G Em', drone: 0.3, figures: [['lute', '02343234', 0.42], ['drum', 'x..x..xo', 0.65]],
+        lines: [['flute', 'E5:2 B5:2 | C6:1.5 B5:.5 G5:1 E5:1 | D5:2 G5:2 | A5:3 r:1 | B5:1 G5:1 F5:.5 E5:.5 D5:1 | A5:2 F5:1 C5:1 | B5:1.5 G5:1.5 D5:1 | E5:3 r:1', 0.5]],
+      },
+      B: {
+        chords: 'C G Am Em F G Am Am', drone: 0.32, figures: [['lute', '0..2..1.', 0.42], ['drum', 'x...o...', 0.55]],
+        lines: [['harp', 'C5:1 E5:1 G5:2 | B4:1 D5:1 G5:2 | A5:1.5 G5:.5 E5:1 C5:1 | B4:2 E5:2 | F5:1 A5:1 C6:1 A5:1 | G5:1 D5:1 B4:1 D5:1 | E5:1.5 A5:1.5 E5:1 | A4:3 r:1', 0.62]],
+      },
+      C: {
+        chords: 'F F Em Em G Am F Em', drone: 0.3, figures: [['lute', '02343432', 0.44], ['drum', 'x..x.ox.', 0.68]],
+        lines: [
+          ['flute', 'A5:1.5 C6:1.5 A5:1 | F5:3 r:1 | G5:1.5 B5:1.5 G5:1 | E5:3 r:1 | D5:1.5 G5:1.5 D5:1 | E5:1.5 A5:1.5 E5:1 | C6:1.5 A5:.5 F5:1 D5:1 | E5:2 B4:2', 0.48],
+          ['harp', 'F5:1.5 A5:1.5 F5:1 | C5:1 F5:1 A5:1 C6:1 | E5:1.5 G5:1.5 E5:1 | B4:1 E5:1 G5:1 B5:1 | B4:1.5 D5:1.5 B4:1 | C5:1.5 E5:1.5 C5:1 | A4:1.5 C5:1.5 A4:1 | B4:2 B4:2', 0.42],
         ],
       },
     },
