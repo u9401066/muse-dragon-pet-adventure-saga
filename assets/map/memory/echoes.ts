@@ -135,6 +135,10 @@ export const routes: Rule[] = [
     'paper-under-door':['letters','你去年沒有投進木箱，直接把紙推進了門縫。她撿起來了，現在拿它當書籤。'],
     'question-in-the-book':['book','你去年的問題沒有投進木箱，是夾在席恩的抄本裡。她讀到了，現在拿它當書籤。'],
   }},
+  { id:'high-window', from:'m5-window-room', to:'book-tower', object:'oak-gap', endings:{
+    'he-will-wait':['light','從石頭上看過去，最上面那扇窗開著一條縫。去年他說，窗子會一直開著。'],
+    'said-i-wanted-to':['letters','石頭底下壓著一張紙，字很整齊，是賽勒斯寫的。「從這裡看窗子，看得最清楚。」'],
+  }},
 ];
 
 export type Echo = { flag: string; object: string; icon: Icon; text: string; read: boolean };

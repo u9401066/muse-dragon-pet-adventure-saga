@@ -1,0 +1,608 @@
+{
+  "questId": "m6-name-by-name",
+  "title": "去找牆上那十一個人",
+  "curriculum": [
+    "國 Cc-III-1",
+    "國 Cb-III-2",
+    "綜 Bb-III-1"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 11,
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "艾咪",
+  "note": "牆上有十一個名字。你要一個一個去問他們同一個問題。最近的兩個就在塔裡。",
+  "needs": [
+    "done:m6-burned-soup"
+  ],
+  "cast": {
+    "amy": "艾咪",
+    "veda": "維達",
+    "bess": "貝絲",
+    "becca": "蓓卡",
+    "cyrus": "賽勒斯",
+    "apprentice": "諾拉",
+    "isolde": "伊索德"
+  },
+  "beats": [
+    {
+      "object": "amy",
+      "at": "a01",
+      "until": "b01",
+      "objective": "先從最近的開始問。去抄寫廳找艾咪"
+    },
+    {
+      "object": "bess",
+      "at": "b01",
+      "until": "c01",
+      "objective": "書庫有人來幫忙了。去客房外面找貝絲"
+    },
+    {
+      "object": "short-table",
+      "at": "c01",
+      "until": "d01",
+      "objective": "五月，你走回書塔。抄寫廳最矮的那張桌子，腳底下墊著一疊紙"
+    },
+    {
+      "object": "map-table",
+      "at": "d01",
+      "until": "e01",
+      "objective": "諾拉把六張拓印攤在大桌子上，等你去量"
+    },
+    {
+      "object": "north-road",
+      "at": "e01",
+      "objective": "該回長明城了。走北邊的路口，路上去敲一扇門"
+    }
+  ],
+  "adds": [
+    {
+      "id": "bess",
+      "kind": "npc",
+      "name": "貝絲",
+      "at": [
+        6,
+        13
+      ],
+      "sprite": "woman",
+      "when": "before",
+      "talk": [
+        "我帶了三條毛巾，兩本借書單，還有一個派。先洗手。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "amy",
+      "talk": [
+        "我今天寫信給我阿嬤，寫了兩張。沒有原稿，我自己想的。寫錯三個字，我圈起來了。"
+      ]
+    },
+    {
+      "object": "map-table",
+      "talk": [
+        "六張拓印還攤在桌上。有人在最短的那一張後面，用很淡的炭筆畫了一個問號。"
+      ]
+    },
+    {
+      "object": "window-room-bed",
+      "talk": [
+        "床單換過了，沒有人睡。窗子開著，窗臺上有一碗栗子，已經冷了。"
+      ]
+    },
+    {
+      "object": "cyrus",
+      "talk": [
+        "塔米還怕關門的聲音嗎？……不怕了。好。那就好。"
+      ]
+    },
+    {
+      "object": "short-table",
+      "talk": [
+        "桌腳底下換成一塊木頭了，桌子不搖了。莉亞說，寫字的時候有一點不習慣。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "你們才走出書塔二十步，小龍就停下來了。牠說，十一個名字裡，不是有兩個就住在這裡嗎？你轉過身，又走回去。",
+      "en": "You have only walked twenty steps when the dragon stops. \"Two of the eleven live right here,\" it says. So you turn around.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "維達在廚房洗蘿蔔。你還沒開口，小龍先擠到前面去。牠說，問人以前，要先問他們有沒有吃飯，希爾薇都是這樣問的。",
+      "en": "Veda is washing carrots. The dragon pushes in front of you. Before you ask people anything, it says, you must ask if they have eaten.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "veda",
+      "expr": "smile",
+      "text": "我是煮飯的，你問我有沒有吃飯？……沒有。你們這樣一問，我才想起來，我從早上到現在都還沒有吃。",
+      "en": "I'm the cook, and you ask me if I've eaten? Well, no. Now that you ask, I haven't had a thing since this morning.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你們分了一塊麵包，坐在水桶旁邊。然後你問她那個問題。每一個人，你都要問一樣的話：「你是哪一天開始看不見的？」",
+      "en": "You share some bread, sitting by the bucket. Then you ask her. You will ask everyone the same question. \"On which day did you stop seeing the words?\"",
+      "listen": "question",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "veda",
+      "text": "四百二十八年一月，牆上寫著呢。……不對。那是我發現的那一天。你讓我想想，我想一下。",
+      "en": "January, four years ago. No, two years ago. It's on the wall. Wait, that's only the day that I found out. Let me think.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "她把蘿蔔放下，兩隻手泡在水裡不動，泡到水都不晃了。後來她搖搖頭，請你先去問艾咪，她要再想一想。",
+      "en": "She puts the carrot down and thinks for so long that the water stands still. \"Ask Amy first,\" she says. \"I need more time.\"",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "艾咪坐在第一排，十根手指頭有八根是黑的。你問她有沒有吃飯，她說，等一下，這一行還有四個字。寫完才抬起頭來。",
+      "en": "Amy sits in the front row. Eight of her fingers are black. \"Have you eaten?\" you ask. \"Wait,\" she says, \"four more words.\"",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "tale",
+      "title": "本來要來的是你",
+      "text": "「哪一天啊。」艾咪把筆架好，「我不知道欸。我只知道我是哪一天來的。九月十四日，下雨。」\n\n「你記得這麼清楚？」\n\n「因為那天本來不是我啊。」她說。\n\n她說得很平常，像在說今天的粥有一點稀。\n\n「那一年本來要來的是你。」艾咪說，「學徒庭的月報上寫，有一個人，還讀得出來。老師好高興，派林妮姊姊去接。她路上馬掉了一個鐵蹄，晚了一天。到的時候，學徒庭說，你昨天剛走，跟一個騎士出城了。」\n\n她把手指頭上的墨擦在抹布上，擦了一根，換一根。\n\n「林妮姊姊回來的時候，經過我們村子，在我阿嬤的攤子吃蘿蔔糕。我在旁邊看她的書，跟她說，這裡有一個字顏色好淡。她手上的蘿蔔糕就掉下去了。」\n\n「然後呢？」\n\n「然後就換我了。」她說，「床單是新的，窗臺上有栗子。桌上還有一個名字牌，寫好了，不是我的。老師把它收起來，叫我等一下，他重寫一張。」\n\n你站在那裡，廳裡四十枝筆的聲音都聽不見了。\n\n四年前的九月，你跟著希爾薇走出城門，早餐吃的是黑麵包，左邊的鞋子有一點大。你從來不知道，那天要是晚一天出門，要是下雨，要是鞋子找不到，後面那些事情就全部都是另外一個人的了。那張床，那扇窗子，牆上最上面的那個名字。\n\n「妳會不會氣我？」你問。\n\n「氣你什麼？」艾咪看著你，是真的聽不懂，「這裡有飯吃，老師教我寫字。我阿嬤說，我們村子從來沒有人字寫得這麼好。」她想了一下，「我只是有時候會想，原來不是要找我。像人家敲門，你跑去開，他說，啊，走錯了，不過妳也可以。」\n\n小龍把下巴放在她的膝蓋上。\n\n你從書架上抽出一本很舊的書，翻到一頁，右邊有一整格都淡掉了，你還讀得出來。你跟艾咪說，我們來試一件事。我念一句，妳不要抄。妳先跟我說，這一句在說什麼。\n\n「不要抄？」她把手放到桌子底下，又拿上來，不知道該放哪裡。\n\n你念：「天冷，媽媽把鞋底又縫厚了一層。」\n\n「說……十三個字。」她說。說完她自己搖頭，「不對。說鞋子。有人在做鞋子。」\n\n「誰在做？」\n\n「一個媽媽。」艾咪閉上眼睛，「她做的那個人，要走很遠。不走遠，不用那麼厚。……她不想讓他去。可是她沒有說，她就一直縫，一直縫。」\n\n你看看書，後面真的還有一句，你還沒有念。那一句寫的是：「問他幾時走，他說明早。」\n\n「我說錯了對不對？」艾咪張開眼睛，「我亂猜的。」\n\n你把書推過去，讓她看。她低下頭。她先看左邊，再看右邊，看到那一格白白的地方，本來要滑過去，又停下來了。她把臉靠近一點，再靠近一點，鼻子都快要碰到紙了。\n\n「這裡，」她的手指懸在上面，不敢放下去，「有一點顏色。」\n\n「什麼顏色？」\n\n「很淡，像茶水乾掉。只有一點點。」她眨了眨眼睛，「……沒有了。我也不知道是不是有。我不敢確定。」",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "她把那本書借走了，夾在兩本舊帳簿中間，說晚上再看一次。你問她，她從什麼時候開始，不想知道那些字在說什麼了。",
+      "en": "She borrows the book, to look again tonight. You ask her when she stopped wondering what the words were about.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "amy",
+      "text": "剛開始我都會問。後來老師說，抄完再講。抄完都很晚了，我就睏了。……有一天我發現，我好久沒有睏以前想問什麼了。",
+      "en": "At first I always asked. Then it was, \"After we finish.\" We finished late, and I was sleepy. One day I noticed that I hadn't wanted to ask for a long time.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你走到門口，維達追出來，手上還滴著水。她說她想到了。她說得很慢，怕說錯。",
+      "en": "At the door Veda runs after you, with wet hands. She has remembered something. She speaks slowly, to get it right.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "veda",
+      "expr": "sad",
+      "text": "不是哪一天。是有一天我發現，我很久沒有問了。……跟艾咪說的一樣嗎？真的？我以為只有我這樣。",
+      "en": "It wasn't one day. One day I found that I hadn't asked anything for a very long time. Amy said the same? I thought that it was only me.",
+      "listen": "same",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "三月底，院子裡來了一輛車。貝絲先跳下來，看看你的手，把你帶到井邊，用她的毛巾從指甲縫一根一根洗乾淨。洗完她才抱你。",
+      "en": "At the end of March a cart comes into the yard. Bess jumps down and washes your hands, finger by finger. Only then does she hug you.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "bess",
+      "text": "你寫給諾拉的那封信，她念給我們聽了。寬邊都寫滿了，連湯燒焦幾次都寫。……十一個名字，要怎麼找？我就想，看人借過什麼書，最快。",
+      "en": "Nora read us your letter. So you need to find eleven people? I thought, let's look at who borrowed what.",
+      "listen": "borrowed",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "柏恩老師和蓓卡抱著兩本很厚的借書簿，蓓卡一面走一面打噴嚏。他們翻了三個晚上，抄出一張單子來。",
+      "en": "Bern and Becca carry two thick library books. Becca is sneezing. They have worked on them for three nights.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "passage",
+      "title": "從借書單抄出來的",
+      "text": "（蓓卡抄，柏恩老師對過。左邊是名字，右邊是他們借了什麼，貝絲在旁邊添了幾句。）\n\n　　羅賓　　《口哨譜》，借了十一次。每次都是當天還。\n　　　　　貝絲：這個人就住在村子裡，幫柏恩老師擦黑板。我天天看到他！他從來沒有說過他在書塔住過。\n\n　　諾伯　　《認識樹皮》《一百種紙》。寄書的地方：羊皮紙坊。\n　　塔米　　《一百種紙》。寄書的地方：羊皮紙坊。\n　　　　　貝絲：同一本，諾伯還了，隔一個禮拜，塔米借。\n\n　　潘西　　沒有借書。還了一本食譜，是別人忘在客房裡的。\n　　　　　附一張字條，請旅店老闆哈洛寫的：「她說她不寫字。」\n\n　　卡翠　　《記帳的方法》。寄書的地方：石磨鎮，磨坊，湯瑪轉交。\n　　　　　她在書後面的空白頁，把書上的一題算錯的答案改過來了。\n\n　　伊凡　　《招牌的顏色》。寄書的地方：長明城，燭匠街。\n\n　　歐雯　　沒有借書。寄來過一包海邊的貝殼，送給墨婆婆壓紙。\n　　丹諾　　沒有借書。寄來過一封信，問：「你們有沒有缺人抄字？我會寫很多字。」\n\n　　康拉　　沒有。",
+      "questions": [
+        {
+          "id": "m6-name-by-name-b04-1",
+          "level": "infer",
+          "prompt": "羅賓天天跟貝絲見面，貝絲為什麼到今天才知道他住過書塔？",
+          "choices": [
+            "他用了一個假的名字，不讓人發現",
+            "他每次都等貝絲出門以後才來借書",
+            "他其實沒有住過，只是名字一樣",
+            "他自己從來沒有提起過這一件事"
+          ],
+          "answer": 3,
+          "explanation": "貝絲寫了「他從來沒有說過」。牆上的每一個人，都以為看不見是自己一個人的事，就沒有告訴別人。"
+        },
+        {
+          "id": "m6-name-by-name-b04-2",
+          "level": "interpret",
+          "prompt": "諾伯和塔米的兩行，放在一起看，看得出什麼？",
+          "choices": [
+            "兩個人是好朋友，約好了輪流去借同一本書",
+            "兩個人在吵架，所以故意不借同一天的書",
+            "兩個人在同一個地方工作，可能彼此都不知道",
+            "兩個人想開一間紙坊，正在一起學怎麼造紙"
+          ],
+          "answer": 2,
+          "explanation": "寄書的地方一樣，借的書也一樣，卻是各借各的。要是他們常常說話，也許就會傳給對方看了。"
+        },
+        {
+          "id": "m6-name-by-name-b04-3",
+          "level": "infer",
+          "prompt": "卡翠把書上算錯的一題改過來，表示她現在怎麼樣？",
+          "choices": [
+            "她很喜歡在別人的書上，亂寫自己的名字",
+            "她還會看出哪裡不對，也會把它說出來",
+            "她看書看得很快，都沒有看清楚前後的題目",
+            "她不想幫湯瑪記帳了，所以拿書來出氣"
+          ],
+          "answer": 1,
+          "explanation": "牆上十一個人都看不見淡掉的字了。可是她看見一個答案怪怪的，就去算，算完還寫下來。"
+        }
+      ],
+      "next": "b05"
+    },
+    "b05": {
+      "type": "order",
+      "prompt": "照牆上的日期，把這六個人住進去的先後排好。",
+      "items": [
+        "康拉，抱著鞋子，怕弄髒地板",
+        "歐雯，打雷的時候躲到桌子底下念書",
+        "丹諾，在牆上寫：「我會寫很多字喔。」",
+        "伊凡，在紙邊畫滿了小鳥",
+        "塔米，在牆上寫：「對不起。」",
+        "艾咪，本來要來的不是她"
+      ],
+      "hint": "從最下面的名字往上想",
+      "explanation": "四一六、四一七、四一八、四二〇、四二四、四二六年。新的人一來，前面的人就搬到樓下，把床讓出來。十一個人都睡過同一張床，卻沒有人問過，前一個睡在這裡的是誰。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "tale",
+      "title": "四月，一扇門一扇門敲",
+      "text": "羅賓最好找。\n\n你們走進書庫旁邊的村子，就聽見有人在吹口哨，吹到第三句，走音了。他二十歲，拿著一塊溼布站在梯子上。你還沒問，他先從梯子上下來。你說牆，他說：「床板後面那一面？」他的臉一下子紅了，紅到脖子。\n\n「我以為老師早就刷掉了。」他說。\n\n你問他哪一天。他把布擰乾，又泡溼，又擰乾，水桶裡的水都變灰了。「有一天早上，」他說，「我下樓的時候發現自己沒有吹口哨。我站在樓梯上想，我什麼時候開始不吹的？想不起來。那時候字還看得見。過了一個月，就看不見了。」\n\n然後是紙坊。\n\n塔米不在屋子裡，有人說他在河邊晾皮。諾伯在切紙邊，一刀一刀，切得又直又快，冬天過了，他的鼻子還是塞塞的。你敲門敲得很輕。你問完那個問題，他手上的刀不動了，切到一半的紙邊掛在那裡。\n\n「你小聲一點，」他看看外面，「這裡沒有人知道。我怕人家覺得，我是被退回來的。」\n\n「被誰退回來？」\n\n「書塔啊。」諾伯說，「老師對我那麼好，我還是看不見了。他們一定覺得，這個人不行。」\n\n這時候門開了，進來一個瘦瘦的年輕人，抱著一大疊皮，擋住了臉。門在他背後關上，砰的一聲。他跳了一下，不過只跳了一小下。\n\n小龍認出來了。牠聞到過，在那面牆前面。牠很大聲地說：「你是塔米！你也在牆上！」\n\n那疊皮掉在地上。\n\n諾伯轉過頭去看他，他也看著諾伯。他們兩個在同一間屋子裡工作了快四年，中午吃同一鍋湯，諾伯切紙邊，塔米就在他對面，把切下來的紙邊掃起來。\n\n「你也……」塔米說。\n\n「床單是新的。」諾伯說。\n\n「窗臺上有栗子。」塔米說。\n\n後來就沒有人說話了。諾伯把刀放下，蹲下去，幫他撿那些皮，撿一張，拍一拍，疊一張。撿到最後一張，塔米坐在地上，用袖子一直擦眼睛。他說，他在牆上寫了對不起，寫完又覺得自己寫得太小，老師會看不到。他這幾年一直很擔心這件事。\n\n「他沒有看到。」你說，「他說，他一直以為你們不好意思跟他說話，是因為他房間不夠暖。」\n\n塔米愣了一下，然後笑了，眼淚還掛在臉上。「那間房間好熱喔。」他說。\n\n諾伯也笑了。「熱死了。」他說，「我都把腳伸到外面睡。」\n\n你問塔米那個問題。他看看諾伯，等他先說。他們兩個一起想了一會兒，說出來的話幾乎一樣。\n\n不是哪一天。是有一天，發現自己很久沒有問了。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "tale",
+      "title": "潘西的手，卡翠的帳本",
+      "text": "到岔路旅店的那天，下著小雨。\n\n哈洛老闆一看見你，就往你後面看，看完沒有問。他給小龍一條乾毛巾，給你一碗湯，說：「康拉？兩天前才走的！唉呀，你要是早兩天。」\n\n他說，康拉還是老樣子，付錢付得剛剛好，桌子擦得比他來的時候還亮，背著一支拆下來的路標，說書塔要的。那麼長的一支，他睡覺的時候就把它立在床邊。\n\n「他說他要去問，那條路是不是真的還在用。」哈洛搔搔頭，「不在用的，書塔就不留了。我說在用啊，天天有人走。他說，要簽名才算。我就簽了。他還說謝謝。」\n\n潘西在後面洗碗。她二十二歲，袖子捲到手肘，洗得很快。你把那張紙拿給她看，她的手上都是泡沫，她沒有接。\n\n「我不碰紙。」她說，「你念給我聽就好。」\n\n你念了她寫在牆上的那一行。「他們都對我很好。」\n\n水桶的木塞沒有塞緊，滴，滴，滴。她把一個碗洗了三遍。\n\n「是真的很好。」潘西說，「好到我每天都在怕。我怕有一天我說，這個字我不知道是什麼意思，他們就會很失望。我就不說了。我不說，也沒有人生氣，大家都很高興。後來我連自己不知道，都不知道了。」\n\n她把碗放好，手在圍裙上擦了擦。她看了看那張紙，看了看你，伸出一根手指頭，在桌子的水漬上，寫了一個「潘」字。寫完馬上用手掌抹掉了。\n\n「胡蘿蔔你自己挑出來。」她說，「我也不喜歡吃。」\n\n石磨鎮的麥子長到膝蓋高了。\n\n卡翠坐在磨坊的窗邊，面前一本大帳本，頭髮上都是麥糠。湯瑪在旁邊磨粉，兩個人隔著一整個屋子吵架，吵今年的燕麥到底是一百零四袋，還是一百零五袋。\n\n「一百零四！」卡翠喊。\n\n「我明明搬了一百零五！」湯瑪喊。\n\n「有一袋是上個禮拜的！」\n\n「……喔。」\n\n她轉過來，才發現你站在門口。你問她那個問題，她一點也沒有想，很快就回答了。\n\n「問的那一天，跟不問的那一天，中間還隔著好幾天。」她說，「我算過。我這種人，什麼都要算一下。我把那兩年的事，從頭想了一遍。我不問了以後，過了四十幾天，字就看不見了。」\n\n「妳怎麼會去算這個？」\n\n「因為我來這裡第一天，」卡翠用筆指指湯瑪，「他跟我說，這本帳我看不懂的地方，妳一定要問我。我也看不懂的話，我們就去數麥子。」她低下頭，把一百零四圈起來，「我那天晚上一直哭。我也不知道我在哭什麼。」\n\n她把帳本往前翻，翻到第一頁。最上面有一塊油漬，旁邊有幾個很淡、很淡的字，是從前的人寫的。\n\n「這幾個字，去年冬天我還看不見。」她說，「現在，你看，這裡，是不是一個『夠』？我不敢說。我每天早上都看一眼。」",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你在路上收到兩封回信，都是用書庫的信封轉寄來的。一封裡面都是沙子，一封寫得滿滿的，連信封背面都有字。",
+      "en": "On the road two letters reach you. One is full of sand. The other is covered with writing, even on the back.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "passage",
+      "title": "海邊寄來的兩封信",
+      "text": "　　【歐雯的信】\n　　你問我哪一天。我抱著我女兒想了一個禮拜。\n　　不是哪一天。是有一天，她指著天上問我：「媽媽，那是什麼？」我張開嘴巴，發現我已經好幾年，沒有用過這幾個字了。那是什麼。\n　　我們去問了一個老漁夫。他說那叫捲雲。他說也有人叫它馬尾巴。\n　　這裡打雷很大聲。我現在會抱著她躲到桌子底下，一起念書。老師坐過桌子底下，你知道嗎？他的膝蓋不好，坐下去就站不起來，我要拉他。\n　　信封裡的沙是我女兒放的。她說要送你。\n\n　　【丹諾的信】\n　　你好！我現在在三燈港替人寫信，生意很好！我會寫很多字！\n　　可是我跟你說一件事。有一位太太請我寫信給她先生，她說：「就寫你好嗎。」我寫好了。她問我：「你覺得他好嗎？」我說，我不知道，我只會寫字。她就哭了。\n　　我後來想了三個晚上。我從前在書塔，念過幾千頁。有一個人很好，有一個人不好，我都念得一樣大聲。\n　　你問哪一天。我不知道。就是有一天，我發現我可以一面念，一面想晚餐吃什麼。\n　　我現在寫信以前，都先問人家三個問題，所以寫得很慢，錢比較少。\n　　你有沒有吃飯？信使說你都這樣問人，那我也問你。",
+      "questions": [
+        {
+          "id": "m6-name-by-name-b09-1",
+          "level": "interpret",
+          "prompt": "歐雯說的「那是什麼」，跟丹諾說的「先問人家三個問題」，有什麼一樣的地方？",
+          "choices": [
+            "兩個人都是後來跟別人在一起，才又開始問",
+            "兩個人都後悔離開書塔，想要回去再抄書",
+            "兩個人都是因為缺錢，才找了現在的工作",
+            "兩個人都覺得問問題會惹人生氣，很麻煩"
+          ],
+          "answer": 0,
+          "explanation": "歐雯是因為女兒問她，丹諾是因為一位太太問他。他們都不是自己一個人想起來的。"
+        },
+        {
+          "id": "m6-name-by-name-b09-2",
+          "level": "infer",
+          "prompt": "丹諾「可以一面念，一面想晚餐吃什麼」，這句話說明了什麼？",
+          "choices": [
+            "字從他的嘴巴經過，他沒有在聽裡面的事",
+            "他在書塔的時候常常吃不飽，念書沒力氣",
+            "他很聰明，可以同時做好兩件困難的事情",
+            "他念的那些書，寫的都是跟晚餐有關的事"
+          ],
+          "answer": 0,
+          "explanation": "他說好的人和不好的人，都念得一樣大聲。嘴巴念得很順，裡面說什麼，已經沒有碰到他了。"
+        },
+        {
+          "id": "m6-name-by-name-b09-3",
+          "level": "evaluate",
+          "prompt": "找到的人都說「不是哪一天」。只靠這些話，可以確定什麼？",
+          "choices": [
+            "只要重新開始問，字一定全部都會再看見",
+            "他們看不見字，是因為書塔的飯菜不好吃",
+            "賽勒斯早就知道原因，只是不肯告訴他們",
+            "他們不再問的時候在前面，看不見字在後面"
+          ],
+          "answer": 3,
+          "explanation": "羅賓說先不吹口哨，過了一個月才看不見；卡翠算過，隔了四十幾天。艾咪和卡翠看到一點顏色，可是兩個人都說不敢確定。"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "五月中，你走回書塔。諾拉也來了，跟著送紙的車，肩膀上揹著一捲東西。抄寫廳最矮的那張桌子喀喀地搖，莉亞趴在上面寫字。她說，桌腳短了一截，底下的紙越壓越扁，又開始搖了。",
+      "en": "In the middle of May you walk back to the tower. Leah is writing at the shortest table, and it shakes. One leg is too short.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你蹲下去看。桌腳底下墊著一疊摺起來的紙，被壓得又扁又硬，邊邊黑黑的，不知道墊了幾年。小龍把鼻子伸過去，聞了一下，耳朵動了動。",
+      "en": "You kneel down. There is a pad of folded paper under the leg, flat and hard and very old. The dragon smells it.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "有沙子的味道！跟雁歸驛的信一樣！是那個一直寫信給妹妹的人！",
+      "en": "It smells like sand! It's the same as the letters from the old East Station! It's the man who always wrote to his sister!",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你們找了一塊木頭把桌腳墊好，把紙拿出來，一張一張攤開。是詩。有幾首你在學徒庭背過，寫得一邊高、一邊低。抄的人在紙角寫著：不知誰作，字不合格，留作墊桌。",
+      "en": "You put a piece of wood there instead, and open the papers. They are poems. \"The writing isn't good enough,\" says a note. \"Use it under a table.\"",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "最上面那首只有四行。「君自故鄉來，應知故鄉事。來日綺窗前，寒梅著花未？」諾拉說，這個人遇見一個從家鄉來的人，問他，我家窗戶前面的梅樹，開花了沒有。",
+      "en": "The first poem has four lines. A man meets someone from his old home, Nora says. He only asks if the tree by his window has flowers yet.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "他什麼都沒有問，沒有問家裡的人好不好。他只敢問梅花。……最底下這一張不是詩，是一封信。封起來的，從來沒有人打開過。",
+      "en": "He doesn't dare to ask about his family. He only asks about the flowers. Look, the last one isn't a poem. It's a letter, and nobody has opened it.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "passage",
+      "title": "雁歸驛最後一封信",
+      "text": "（信封上：給下一個讀得懂的人。）\n\n　　讀此信者，吾不識君，君亦不識吾。\n　　昔有一書，吾獨讀之，九夜不寐。書存，而吾名亡。\n\n　　　（怕你讀不懂，我再用這裡的話寫一次。）\n\n　　你讀得懂這封信。我不認識你，你也不認識我。\n　　從前有一本書，我一個人讀，讀了九個晚上，沒有睡。書留下來了，我的名字沒有。\n\n　　這件事，我一直沒有寫給家裡。我跟他們說，天氣很好。\n\n　　你要是讀得懂，請不要一個人讀。\n\n　　茶在桌上。\n\n　　　（寫名字的地方，空著。）",
+      "glossary": [
+        {
+          "word": "吾",
+          "meaning": "我"
+        },
+        {
+          "word": "君",
+          "meaning": "你，很客氣的說法"
+        },
+        {
+          "word": "寐",
+          "meaning": "睡著"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-name-by-name-c07-1",
+          "level": "interpret",
+          "prompt": "「書存，而吾名亡」，用今天的話怎麼說？",
+          "choices": [
+            "書不見了，可是我還記得名字",
+            "書寫完了，我就把名字擦掉了",
+            "書還在，可是我的名字不見了",
+            "書賣掉了，沒有人付我一毛錢"
+          ],
+          "answer": 2,
+          "explanation": "存是還在，亡是沒有了。他在底下自己又寫了一次：「書留下來了，我的名字沒有。」"
+        },
+        {
+          "id": "m6-name-by-name-c07-2",
+          "level": "infer",
+          "prompt": "他為什麼跟家裡說「天氣很好」？",
+          "choices": [
+            "那九天裡，天氣真的都很好",
+            "不想讓家裡的人替他擔心",
+            "他忘了自己那時候在做什麼",
+            "他想請家裡的人過去找他玩"
+          ],
+          "answer": 1,
+          "explanation": "前一句說「這件事，我一直沒有寫給家裡」。他有一件很難過的事，寫信的時候只說了天氣。"
+        },
+        {
+          "id": "m6-name-by-name-c07-3",
+          "level": "interpret",
+          "prompt": "「請不要一個人讀。」照整封信看，他最可能為什麼這樣說？",
+          "choices": [
+            "他怕讀的人看不懂，會把信撕破",
+            "他一個人讀過，知道後來會怎麼樣",
+            "他希望有很多人稱讚他的字很美",
+            "他覺得這封信太長，一個人念不完"
+          ],
+          "answer": 1,
+          "explanation": "他一個人讀了九夜，最後連自己的名字也沒有了。他沒有說要怎麼做才對，只請下一個人不要照他那樣。"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你把那一句看了三遍。你想起三樓的窗戶，想起那九天，你念，他抄，門關著。你想起小龍排在門口的石頭。",
+      "en": "You read that line many times. You think of the room upstairs, with its door shut, and the little stones that the dragon left outside.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "你把信摺好，沒有放進手札。你放在胸前的口袋裡，跟那張便條放在一起。",
+      "en": "You fold the letter. You don't put it in your notebook. You put it in the pocket over your heart, next to Sylvie's note.",
+      "listen": "pocket",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "諾拉把她揹來的那一捲打開。她把大桌子清空，把六張拓印一張一張攤開。這是四年來你到處蹲在地上，用炭擦下來的舊石頭。",
+      "en": "Nora has brought a roll of papers. She lays six of them on the big table. They are the words that you copied from old stones, over four years.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "芬恩說，這是有人在喊話，祝人家活得很久很久。後半是什麼，我們到現在都還不知道。……我把你寄來的都找出來了。你看，每一塊後面，都有一段磨平的地方。",
+      "en": "Finn says that someone is shouting this. It's a wish for a long, long life. We still don't know the second half. And look, there is an empty space after every one.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "尺在別人手上，你就用手掌量，手指併攏，一掌一掌往前移。你量，諾拉寫，小龍負責說「好」。",
+      "en": "Somebody has taken the ruler, so you measure with your hand. You measure, Nora writes, and the dragon says \"Next.\"",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "passage",
+      "title": "六塊石頭",
+      "text": "　　在哪裡　　　　　　　刻的字　　　　大家怎麼說　　　　　　後面磨平的長度\n\n　　學徒庭的門檻　　　　LONG　　　　　是我們的國名　　　　　二掌\n　　三燈港的燈柱　　　　LONG L　　　　長長的燈　　　　　　　三掌\n　　換馬亭的里程石　　　LONG LI　　　　長長的隊伍　　　　　　二掌半\n　　七井礦場的井欄　　　NG LIV　　　　　石匠的名字　　　　　　四掌\n　　舊渡口的石階　　　　LONG L VE　　　很長的愛　　　　　　一掌半\n　　封印書庫的拓片　　　LONG LIVE　　　住很久（舊卡）　　　　　　　　三掌半\n\n　　（諾拉寫：我把六塊的字上下對齊。L 對 L，I 對 I，全部都對得起來。前面應該是同一句。）\n　　（小龍說：後面呢？）",
+      "questions": [
+        {
+          "id": "m6-name-by-name-d04-1",
+          "level": "infer",
+          "prompt": "六塊石頭後面空著的長度都不一樣。這最可能表示什麼？",
+          "choices": [
+            "後面接的字，每一塊都不同",
+            "後面接的字，每一塊都一樣",
+            "刻字的人手掌有大也有小",
+            "石頭太硬，刻到一半就停"
+          ],
+          "answer": 0,
+          "explanation": "同一句話後面，如果接的是一樣的字，磨掉的長度就會差不多。有的一掌半，有的四掌，接的應該是不同的字。"
+        },
+        {
+          "id": "m6-name-by-name-d04-2",
+          "level": "retrieve",
+          "prompt": "磨平的地方，最長的和最短的差了幾掌？",
+          "choices": [
+            "兩掌",
+            "一掌半",
+            "三掌半",
+            "兩掌半"
+          ],
+          "answer": 3,
+          "explanation": "最長的是七井礦場，四掌；最短的是舊渡口，一掌半。四減一半，再減一，是兩掌半。"
+        },
+        {
+          "id": "m6-name-by-name-d04-3",
+          "level": "evaluate",
+          "prompt": "哪一個做法，最能幫忙弄清楚後面本來接什麼？",
+          "choices": [
+            "選一個大家最喜歡的說法，當作正確的答案",
+            "再把六塊石頭的字，重新擦得更清楚一點",
+            "找說海語的人，問他們喊這句話，後面接什麼",
+            "請字寫得最好的人，把後面空的地方補滿"
+          ],
+          "answer": 2,
+          "explanation": "前面的字已經對得起來了，不清楚的是後面。磨掉的字看不回來，就去問平常真的在喊這句話的人。補上去的字再漂亮，也還是猜的。"
+        }
+      ],
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "要是後面都不一樣，那會不會是名字？每一個地方，都住著不一樣的人啊。",
+      "en": "If they are all different, could they be names? Different people live in every place.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "諾拉和你一起轉頭看牠。諾拉把這句話寫在紙的最下面，寫上「小龍說」，再畫一個問號。她沒有寫「大概是」。",
+      "en": "You and Nora both look at it. Nora writes that down: \"The dragon says so.\" Then she adds a question mark.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "有人在你們後面咳了一聲。賽勒斯站在書架旁邊，不知道站了多久。他瘦了一點，手上的墨比從前更黑。",
+      "en": "Someone coughs behind you. Cyrus is standing by the bookshelf. He is thinner now, and there is more ink on his hands.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "你答應過，問完要告訴我。……不急。你先坐。你吃飯了沒有？",
+      "en": "You promised to tell me what they said. There's no hurry. Sit down first. Have you eaten?",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "tale",
+      "title": "你把他們的話告訴他",
+      "text": "你說了一個下午。\n\n他拉了一張椅子坐在你對面，膝蓋上放著一本小簿子。你說一個人，他寫一個人。你說歐雯有一個女兒，他寫下來，在旁邊畫了一個很小的圈。你說丹諾替人寫信先問三個問題，他笑了一下。你說諾伯和塔米坐在地上撿皮，他的筆停在紙上，沒有寫。\n\n「塔米，」他問，「還怕不怕關門的聲音？」\n\n「跳了一下。只有一小下。」\n\n「好。」他說，「那就好。」\n\n你說，他們說那間房間好熱。他把筆放下來。「太熱了？」他說，「我砌那座爐子，是因為……」他沒有說完，自己搖搖頭。「他們怎麼不跟我說呢？」\n\n沒有人回答他。他坐在那裡，看著桌面，那句話剛才是從他自己嘴裡說出來的，他還在聽。\n\n然後你說了那個問題，你問了九個人，九個人說的都差不多。不是哪一天。是有一天，發現自己很久沒有問了。問在前面，看不見在後面。\n\n他聽得很仔細。聽完，他把這兩行寫下來，寫得很慢，一筆一筆，寫完自己念了一遍。\n\n「我想了十四年。」賽勒斯說，「我想過墨，想過紙，想過光。我沒有想過這個。謝謝你。你走了這麼遠的路。」\n\n你的心跳得很快。你等著他說下面的話。\n\n「所以，不應該再叫孩子來了。」他說，「你走了以後，我就沒有再叫。以後也不會。這一條，我記下來了。」\n\n他把小簿子闔上，放進袍子裡，貼著胸口的地方。\n\n「可是名字還在淡。」他說，「大家都去問，要問多久，字才會回來？艾咪看到一點點顏色，她不敢確定。卡翠每天早上看一眼，也不敢確定。我昨天晚上，又白了四頁。我等不到他們確定。」\n\n他站起來，請你跟他走幾步，走到最裡面那張桌子。桌上放著一本新的書，封面是空的，很厚，紙白得發亮。他把它翻開。\n\n第一頁，寫滿了。第二頁，寫滿了。字還是那麼漂亮，一個錯也沒有。你往後翻，翻了三十幾頁。沒有一個人幫他念，他是背出來的。每一頁的邊邊，都切得整整齊齊，沒有留白。\n\n「我一個人來。」他說，「這樣，就不會再害到誰了。」\n\n你站在那裡，說不出話來。你走了兩個月，一個一個去問，把答案帶回來給他。他全部都聽進去了，一句也沒有反駁。\n\n然後他坐下來，把筆蘸滿了墨。",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "五月二十二日，你在北邊的路口跟諾拉說再見。旗子插在石頭堆裡，正在點名。牠喊到希爾薇，停了一下，那一格還是空的。",
+      "en": "On May twenty-second you say goodbye to Nora at the north road. The flag is calling its names. At Sylvie's name it waits. Her place is still empty.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "回到長明城，你先去燭匠街。街口新描的招牌底下，有人站在梯子上，正在店名旁邊畫一隻很小的鳥。你喊：「伊凡！」他差一點掉下來。",
+      "en": "In Everlight, a man on a ladder on Candle Street is painting a tiny bird beside a shop sign. \"Ivan!\" you shout, and he nearly falls off.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "他說的跟大家一樣。最後他補了一句：「老師說不要畫小鳥，我就不畫了。後來我連紙邊有沒有空，都不看了。」他說他畫這條街，已經畫了八隻。",
+      "en": "He says what they all said. \"Teacher asked me not to draw birds. So I stopped looking at the edges of the paper at all.\" He has painted eight birds on this street.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "第十個。你把他的名字圈起來。十一個人，只剩康拉。媽媽在門口喊你回家吃飯，你說，等一下，還有一扇門。",
+      "en": "That makes ten. Only Conrad is left. Your mother calls you to dinner. \"Just a moment,\" you say. \"There is one more door.\"",
+      "listen": "door",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "tale",
+      "title": "北坡的那扇門",
+      "text": "那扇門在北坡最上面，漆成深綠色，門前掃得很乾淨。\n\n你站在門口，手舉起來，又放下。小龍把鼻子貼在門縫上，聞了一下，尾巴就搖了起來，搖得你的腿都痛了。\n\n「她在這裡睡過！」牠說，「有一點舊了，可是是她！」\n\n門開了。\n\n是一位頭髮全白的老奶奶，戴著小圓眼鏡，手上拿著縫到一半的東西，針還插在上面。她看看你，看看小龍，看看你左邊的鞋子。\n\n「進來坐。」她說，「先坐，再說話。」\n\n她叫伊索德。她的屋子很小，什麼東西都放得正正的。爐子旁邊的牆上有兩個釘子，一個掛著一件很舊的騎士斗篷，另外一個是空的，比較低，是給小孩子掛東西的高度。\n\n「三月二十二日來的。」伊索德說，「走到門口，鞋底都掉了。她進來，坐在你現在坐的地方，把一張抄下來的紙放在桌上，問我：『媽，妳知不知道這兩個字是誰？』」\n\n她把針在頭髮上擦了擦，繼續縫。她的手一直在動。\n\n「我說我不知道。我真的不知道。」她說，「葛雷抱她回來的，是下雪那一年。他是守塔門的騎士。她燒得好燙，話都說不出來，只會說一個音，薇，薇。我們就叫她希爾薇。等她燒退了，春天都來了，我問葛雷，你是在哪裡遇見她的？他說，怪了，我想不起來。我也想不起來。」\n\n「那妳有跟她說過嗎？」小龍問。\n\n伊索德的手停了。\n\n「說過一半。」她說，「我說，妳發過一場高燒，忘了一些事。她有一次問我，紅緞帶是誰買的，我說溜嘴，說，妳來的時候就綁著了。她聽見了，看著我的臉。她沒有再問。那時候她十一歲。」\n\n她低下頭，把線拉緊。\n\n「我想，等她問了，我再說。她想，等我說了，她再問。她是個很乖的孩子，她怕我難過。」伊索德說，「我們兩個人坐在同一張桌子上吃飯，吃了十幾年，都在等對方先開口。」\n\n爐子裡的木頭斷了一聲。你想到那天晚上的廚房，她把最後一個碗拿在手上，讓水一滴一滴滴下來。\n\n伊索德站起來，打開櫃子最底下的抽屜，拿出一件小衣服。那麼小，你想不出來希爾薇怎麼穿得下。白色的，洗得很薄，袖口補過。\n\n「她來的那天穿的。」她說，「這裡，衣領裡面，有一塊汙漬。我洗了好多次，洗不掉，我就算了。我還跟她說，對不起啊，媽媽洗不乾淨。」\n\n她把衣領翻開來。\n\n你看得見。那是線縫的，線的顏色已經褪得跟布一樣了。針腳很密，很小，很急，最後一針還打了兩次結。有一個人縫這件衣服的時候，很怕它會掉。\n\n艾薇。\n\n「她把那張抄下來的紙放在衣領旁邊，一筆一筆對。對完，她把臉埋在這件衣服裡面，」伊索德說，「一句話也沒有說。後來她抬起頭，問我，家裡有沒有梯子。」\n\n「梯子？」\n\n「她說屋頂漏水。」伊索德笑了，用手背擦了擦眼睛，「她住了二十九天，把屋頂修好，把籬笆修好，把我冬天要燒的柴都劈完了。我們家這個孩子，心裡一有事，就要找東西修。」\n\n小龍用力點頭。\n\n「四月二十日早上，她把斗篷穿好，站在那個門口。她說，媽，我去東邊看一眼。看完我就回來。」伊索德說，「我這次問了。我問她，那妳回來，我要叫妳哪一個名字？」\n\n「她怎麼說？」\n\n「她說，她要走一走，才知道。」\n\n伊索德把手上的東西縫好了，咬斷線頭，抖一抖，遞給你。你這時候才認出來，那是一雙襪子，跟你腳上的一樣大。\n\n「她說你會來。」伊索德說，「她說你左腳的襪子，腳跟的地方每次都先破。還有，她叫我問你一件事。」\n\n「什麼事？」\n\n「她叫我問你，有沒有吃飯。」\n\n你本來要說有。你走了七天的路，今天早上吃了半塊麵包。\n\n「沒有。」你說。\n\n伊索德點點頭，她早就知道了。她把鍋子放到爐子上，拿出兩個碗，看看門口，又拿出一個，放在靠門的位子。",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "你在那裡喝了兩碗湯，胡蘿蔔切得一樣大小。天黑以後你走下北坡，東邊的天空沒有燈，只有一顆星星，很低，很亮。",
+      "en": "You have two bowls of soup, with carrots cut into even pieces. It is dark when you go down the hill. In the east there is one low, bright star.",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "往東的路，都封起來了。哈根的信上說，要有羅德的鑰匙才進得去。……陸路不能走，那我們坐船？",
+      "en": "All the roads to the east are closed. Hagen says that we need the key from Lord Rhodes. If we can't walk, can we take a ship?",
+      "listen": "ship",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "ending",
+      "endingId": "ten-found",
+      "title": "找到十個人，還有一個康拉",
+      "entry": "牆上的十一個人，我找到十個，他們說的都一樣：不是哪一天，是有一天，發現自己很久沒有問了。賽勒斯全部寫下來，謝謝我，然後坐下來，自己一個人開始抄。桌腳底下有一封信，請讀得懂的人不要一個人讀。希爾薇四月往東邊去了，她問我有沒有吃飯。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

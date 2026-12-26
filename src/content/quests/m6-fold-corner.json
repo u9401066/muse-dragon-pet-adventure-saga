@@ -1,0 +1,549 @@
+{
+  "questId": "m6-fold-corner",
+  "title": "急信摺角上的名字",
+  "curriculum": [
+    "國 Cb-III-2",
+    "綜 Bb-III-1"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 9,
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "諾拉",
+  "note": "急信的右下角有一個摺角，十七年來沒有人揭開過。諾拉燒了一盆熱水。",
+  "needs": [
+    "done:m6-no-answer"
+  ],
+  "cast": {
+    "apprentice": "諾拉"
+  },
+  "beats": [
+    {
+      "object": "urgent-letter",
+      "at": "a01",
+      "until": "b01",
+      "objective": "諾拉在客房裡燒了一盆熱水。去窗邊的桌子，幫她把封蠟泡軟"
+    },
+    {
+      "object": "sylvie",
+      "at": "b01",
+      "until": "d01",
+      "objective": "希爾薇在爐子旁邊煮湯。她叫你過去"
+    },
+    {
+      "object": "kitchen-table",
+      "at": "d01",
+      "objective": "天亮了，樓下好安靜。去廚房的桌子看看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "sylvie",
+      "kind": "npc",
+      "name": "希爾薇",
+      "room": "guest-room",
+      "at": [
+        4,
+        3
+      ],
+      "sprite": "sylvie",
+      "when": "before",
+      "talk": [
+        "湯快好了。先去洗手。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "urgent-letter",
+      "talk": [
+        "諾拉把信收起來了。桌上留著一圈水印，是那盆熱水的。"
+      ]
+    },
+    {
+      "object": "kitchen-table",
+      "talk": [
+        "桌子擦得很乾淨。放便條的地方，你每次吃飯都會繞開。"
+      ]
+    },
+    {
+      "object": "soup-pot",
+      "talk": [
+        "湯還是熱的。你把火再開小一點。"
+      ]
+    },
+    {
+      "object": "guest-bed-a",
+      "talk": [
+        "被子摺得整整齊齊，四個角都對好了。床底下沒有靴子了，地板上留著兩塊沒有灰的地方。"
+      ]
+    },
+    {
+      "object": "wood-pile",
+      "talk": [
+        "柴疊到窗臺那麼高，每一根都一樣粗。斧頭擦過油，用布包好了，靠在牆邊。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "你在客房從昨天中午睡到今天中午。起來的時候，諾拉坐在窗邊的桌子前面，面前放著一盆熱水，白白的蒸氣一直往上冒。急信架在兩枝木湯匙上，摺角朝下，對著蒸氣。",
+      "en": "You sleep from noon to noon. When you get up, Nora is at the window table. The letter lies over a bowl of hot water.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我想了一年，不知道要怎麼開。昨天艾咪跟我說，她阿嬤拆信都用蒸的，蒸蘿蔔糕的時候順便。……老師都說可以了，我就試試看。",
+      "en": "I have wondered for a year how to open this. Yesterday Amy told me that her grandma uses steam. So I'm trying it.",
+      "listen": "steam",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "封蠟是紅色的，跟指甲差不多大。蒸氣一直燻著，它的邊邊亮起來，像快要化掉的糖。蠟的正中間有一個小小的指印，連指紋都看得見，一圈一圈的。",
+      "en": "The wax is red and small. In the middle there is a tiny fingerprint. You can see every line in it.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這是小孩子的手！跟露露的差不多大。",
+      "en": "That is a child's finger! It's no bigger than Lulu's.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "去年我就在想，是誰家的小孩跑來玩，按了一下。寫信的人那麼急，旁邊還有一個小孩在按封蠟。……好了，軟了。你幫我拿著這一邊。",
+      "en": "Last year I wondered whose child it was. Somebody was in such a hurry, and a child was playing with the wax. Now, hold this side for me.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "諾拉用骨頭筆的尾巴，一點一點把蠟挑開。挑到最後，紙發出很小的一聲，她的臉馬上白了。摺角沒有全破，只有黏著蠟的那一條，斷成了四小片，掉在桌上。",
+      "en": "Nora lifts the wax with the end of her pen. There is a tiny sound. One strip of the paper has broken into four pieces.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "mend",
+      "prompt": "四片小紙掉在桌上，上面有字。照斷掉的邊，把它們拼回去。",
+      "title": "摺角底下的第一行",
+      "cols": 2,
+      "pieces": [
+        "隨信送上",
+        "一個孩子，",
+        "請代為",
+        "照看。"
+      ],
+      "explanation": "拼好了。這一行字比信上的小，寫得一樣急，可是最後兩個字，寫得特別慢。",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "諾拉把那一行念了兩遍。她站起來，又坐下去，最後把盆子端起來，水灑了一點在裙子上。",
+      "en": "Nora reads it twice. She stands up, sits down, and stands up again. Then she picks up the bowl.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "後面還有。還有一點黏著，不能硬拉。……你先看。我去把盆子還給廚房，換一盆熱的，馬上回來。",
+      "en": "There is more under there, but it is still sticking. You look first. I'll get some fresh hot water. I'll be right back.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "tale",
+      "title": "摺角底下的兩個字",
+      "text": "門關上了。諾拉的腳步聲穿過走廊，越來越遠。\n\n小龍把鼻子湊過來，跟你一起看。\n\n那一小塊紙還翹著，蒸氣的水珠掛在邊上，圓圓的，要掉不掉。你沒有去拉它，你只是低下頭，吹了一口氣。水珠滾下來，紙自己鬆開了，軟軟地倒向旁邊，像一個人翻身，把臉露出來。\n\n底下是兩個字。\n\n寫信的人沒有把它接在後面。她另外起了一行，寫在正中間。她的墨已經快用完了，前面那些字，筆畫裡都是一絲一絲的白。可是寫這兩個字以前，她一定又去蘸了一次墨。很黑，很滿，一筆一筆，就像在教一個小孩子怎麼寫自己的名字。\n\n艾薇。\n\n你念了一次，沒有出聲。\n\n你第一個想到的，是最後那個音。\n\n薇。\n\n你的背上一陣冷，你還不知道為什麼。你告訴自己，叫這個音的人很多。然後你就看見了蠟上面那個指印。四百一十三年一月。\n\n希爾薇今年春天，二十六歲。二十六減掉十七，是九歲。九歲的手指頭，差不多就是這麼大。\n\n你坐在那裡，好多事情一件一件，自己走過來站好，你沒有叫它們，它們就來了。\n\n三燈港的船長，手上拿著一條舊的紅緞帶，三條往左，一條往右。「小姐，晚安。」\n\n封印書庫裡的墨婆婆，問：「妳怎麼知道那裡有一棵柳樹？」希爾薇說：「我不知道。我只是覺得，要撥開柳條，才走得過去。」那天下午，墨婆婆的手自己寫出了一個名字，汀娜。\n\n旅店的走廊上，她背靠著牆，等你把湯喝完，說了一句渡口話。「我佇遮。」她自己也愣了一下，不知道是從哪裡學來的。\n\n「我記得的事，再早一點，就是白的。」\n\n原來它們一直都在排隊。你每一件都看見了，每一件你都覺得有一點怪，每一次你都想，也許有很多人都是這樣。賽勒斯說的那五張椅子，也是這樣。每個人都看見了一點，沒有一個人說出來。\n\n小龍也看懂了。牠的眼睛睜得很大，背上的鱗片一片一片立起來。牠吸了一口氣要喊，你馬上用手捂住牠的嘴。\n\n外面的走廊有聲音。\n\n那個聲音你聽過幾千次，右腳比左腳重一點，因為劍掛在那一邊。她在跟維達說話，問蔥要切多細。維達笑了，她也笑了。\n\n你從昨天到現在，第一次聽見有人笑。\n\n你看著那兩個字。你知道她要是看見了，會怎麼樣。她會去的。那個地方在白的裡面，那座橋不可以走。她一定會去。她會在今天就去。\n\n昨天你才輸掉一場。你把房間還了，筆還了，名字也還了。你躺在她替你鋪的床上，臉朝著牆，躺到剛剛才起來。這座塔裡面，現在你還有的東西，就是廚房裡那個聲音。\n\n你的手自己動了。\n\n它把那塊軟軟的紙扶起來，照著原來的摺痕摺回去。它把蠟壓在上面。蠟還是溫的。你的大拇指按下去，剛好蓋住那個小小的指印。\n\n腳步聲停在門口，又走過去了。\n\n你把手拿開，指頭上紅紅的。",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "諾拉端著新的一盆熱水回來，用肩膀推開門。「怎麼樣？」她問，「看到了嗎？」",
+      "en": "Nora comes back and pushes the door with her shoulder. \"Well?\" she asks. \"Did you see it?\"",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "你說，還沒有乾，現在拉會破。你說明天再看好了。你說得很順，連你自己都嚇了一跳。",
+      "en": "You tell her that it is still wet, and that it could tear. Let's look tomorrow, you say. It comes out so easily that you scare yourself.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "也對。十七年都等了，不差這一天。……你的手怎麼了？沾到蠟了，會不會燙？",
+      "en": "You're right. It has waited for seventeen years. One more day is nothing. What happened to your hand? Did the wax burn you?",
+      "listen": "burn",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "你說不會。小龍把頭轉過去，看著牆壁。",
+      "en": "You say no. The dragon turns its head and looks at the wall.",
+      "next": "a14a"
+    },
+    "a14a": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我一直在想那個孩子。那時候幾歲啊？現在也應該長大了。她知不知道，有人替她寫過這一行字？……要是我，我一定很想知道。",
+      "en": "I keep thinking about that child. She must be grown up now. Does she know that someone wrote this line for her? If it were me, I would want to know.",
+      "next": "a14b"
+    },
+    "a14b": {
+      "type": "narration",
+      "text": "你去把窗子關起來，關了又打開。你說有一點風。諾拉低著頭抄字，抄到「照看」，把筆蘸滿了墨才寫。小龍還是看著牆壁，那面牆上什麼也沒有。",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "passage",
+      "title": "急信（全文）",
+      "text": "（諾拉抄在旁邊的一張紙上。大的字是正面，照原來三個一排寫開。）\n\n　　　　　　□　　橋　　不\n　　　　　　可　　行　　請\n　　　　　　走　　北　　岸\n\n　　　（右下角往上摺，用紅蠟黏住。摺角底下：）\n\n　　　　　　隨信送上一個孩子，請代為照看。\n\n　　　　　　（還有字，沒有乾，明天再看。）\n\n　　　（信的背面，值門學徒的登記章：四百一十三年一月八日，天剛亮。入。）\n　　　（登記簿上寫：信使不肯坐，站著等回音。）",
+      "glossary": [
+        {
+          "word": "代為",
+          "meaning": "替別人做"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-fold-corner-a15-1",
+          "level": "infer",
+          "prompt": "寫信的人為什麼把孩子的事摺起來，不跟橋的事寫在一起？",
+          "choices": [
+            "怕孩子在路上把信打開來看，會哭著要回家",
+            "怕字太多了，信使在路上背不起來，會弄錯",
+            "怕看信的人只看到孩子，耽誤了大家過河的事",
+            "怕看信的人生氣，不肯替她照看別人的小孩"
+          ],
+          "answer": 2,
+          "explanation": "九個字全是急事，要讓收信的人一眼就看到。孩子的事也重要，所以寫了，可是放在底下。"
+        },
+        {
+          "id": "m6-fold-corner-a15-2",
+          "level": "interpret",
+          "prompt": "「隨信送上一個孩子」，從這一句可以知道什麼？",
+          "choices": [
+            "孩子是自己走路到長明城的",
+            "孩子是跟信使一起到長明城的",
+            "孩子會替寫信的人把信念出來",
+            "孩子長大以後才拿到這一封信"
+          ],
+          "answer": 1,
+          "explanation": "「隨信送上」就是跟著這封信一起送來。所以那天天剛亮，站在書塔門口等的，不只信使一個人。"
+        },
+        {
+          "id": "m6-fold-corner-a15-3",
+          "level": "infer",
+          "prompt": "登記簿上寫了信，寫了字數，寫了信使。它沒有寫到什麼？",
+          "choices": [
+            "有一個孩子也來了，後來誰也沒有去問她",
+            "信是哪一天的早上，送進書塔的大門的",
+            "信使那時候很急，連椅子都不肯坐下來",
+            "信上的字，一共有幾個，有沒有數清楚"
+          ],
+          "answer": 0,
+          "explanation": "登記簿記得很仔細，日期、字數、信使都有。可是摺角一直沒有人揭開，也就沒有人知道，應該去找一個孩子。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "爐子上的鍋子咕嚕咕嚕響。希爾薇背對著你在切胡蘿蔔，切得一樣大小，排成一排。她沒有回頭，就知道是你。",
+      "en": "The pot is bubbling. Sylvie is cutting carrots into even pieces. She knows that it is you without turning around.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "醒了？餓不餓？維達說這裡的粥放栗子，我說我們家的湯不放。……你過來，幫我嚐一口鹹淡。",
+      "en": "Are you awake? Are you hungry? Come and taste this for me. Does it need more salt?",
+      "listen": "salt",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "她把湯匙吹涼了，遞到你面前。你喝了，什麼味道也沒有喝出來。你說好喝。",
+      "en": "She blows on the spoon and holds it out. You can't taste anything at all. You say that it's good.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你怎麼了？",
+      "en": "What's wrong?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你說沒什麼。她放下刀子，用圍裙擦擦手，彎下腰看你的臉。你看著她肩膀旁邊的紅緞帶，三條往左，一條往右。",
+      "en": "\"Nothing,\" you say. She puts down the knife and bends down to see your face. You look at the red ribbon by her shoulder.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "choice",
+      "prompt": "湯在滾。廚房裡只有你們兩個，和一隻低著頭的龍。",
+      "options": [
+        {
+          "text": "「明天再說。」",
+          "next": "bx1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "said-tomorrow"
+            }
+          ]
+        },
+        {
+          "text": "「等妳喝完湯。」",
+          "next": "by1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "said-after-soup"
+            }
+          ]
+        }
+      ]
+    },
+    "bx1": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "好。明天再說。……這兩天很難受吧。你不用急著講給我聽。",
+      "en": "All right. Tomorrow. These days have been hard, haven't they? You don't have to tell me now.",
+      "next": "bz1"
+    },
+    "by1": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "好啊，那我喝快一點。……這兩天很難受吧。不想講也沒關係，先吃飽。",
+      "en": "All right, I'll eat quickly. These days have been hard, haven't they? You don't have to talk. Eat first.",
+      "next": "bz1"
+    },
+    "bz1": {
+      "type": "narration",
+      "text": "她把胡蘿蔔倒進鍋子，蓋上鍋蓋，說湯要煮到晚上才會好喝。她以為你說的是賽勒斯。你看著她轉回去切胡蘿蔔，那句話已經到了舌頭上，又吞回去了。",
+      "en": "She thinks that you mean Cyrus. You watch her turn back to the carrots. The words are ready, but you swallow them.",
+      "next": "bz2"
+    },
+    "bz2": {
+      "type": "tale",
+      "title": "修雞舍的那個下午",
+      "text": "那天下午特別長。\n\n希爾薇說，雞舍的屋頂還差兩塊板子，你要是躺夠了，就來幫她遞釘子。你去了。你站在梯子底下，手心裡放著一把釘子，她伸手下來，你就放一根在她手上。\n\n太陽很好。雞在你們腳邊走來走去，莉亞的那隻咖啡色的母雞，一直想啄你手上的釘子。\n\n「昨天諾拉跟我說了一點。」希爾薇嘴裡咬著一根釘子，說得含含糊糊的，「她說你跟他說，你不知道。」\n\n「嗯。」\n\n「我覺得這一句很好。」她敲了兩下，「我在城門站了那麼多年，每天有人來問路。有的守衛不知道，就隨便指一個方向，因為說不知道很丟臉。那個人就走錯了。」\n\n你又放了一根釘子在她手上。你不想聽她稱讚你。你從來沒有這麼不想聽過。\n\n「不知道也沒有關係。」她說，「知道了，記得說就好。」\n\n釘子從你手裡掉下去，掉進乾草堆裡。你蹲下來找，把乾草一把一把撥開。小龍也來幫忙找，牠一下子就找到了，咬在嘴裡，看著你，不肯還給你。\n\n後來她從梯子上下來，紅緞帶鬆了，一半的頭髮散在肩膀上。她兩隻手都是木屑，就背對著你蹲下來，說：「你幫我綁一下。」\n\n你從來沒有替她綁過。\n\n「左邊壓右邊。」她說，「三條往左，一條往右。然後從底下穿過去，拉緊。不要怕，拉緊，不會痛。」\n\n緞帶很舊了，邊邊都起了毛，中間有一個地方補過，補的線跟緞帶的顏色差一點點。你拉緊了。你打得歪歪的。\n\n她用手摸了摸，摸到那個結，笑了。「誰教我這樣綁的，我也不記得了。」她說，「手自己會。奇怪吧？頭腦忘記的東西，手還留著。」\n\n你說：「奇怪。」\n\n她站起來，去抱剩下的木板。那個歪歪的結，在她背後一晃一晃的。你跟在後面，心裡想，等她把這塊板子釘好，就說。\n\n她把那塊板子釘好了。你想，還有一塊。",
+      "next": "bz3"
+    },
+    "bz3": {
+      "type": "narration",
+      "text": "還有一塊也釘好了。太陽下山，雞自己走回去睡覺，屋頂上一個洞也沒有。她拍拍手上的木屑，說，吃飯了。",
+      "en": "The last board goes up, too. The sun sets, and the hens walk home by themselves. Sylvie brushes the dust off her hands. \"Dinner,\" she says.",
+      "next": "bz4"
+    },
+    "bz4": {
+      "type": "tale",
+      "title": "那天晚上的湯",
+      "text": "湯很好喝，大家都說好喝。\n\n維達喝了三碗，諾拉喝了兩碗。諾拉說，她今天終於把蠟泡軟了，明天就可以看到摺角底下寫什麼，她好緊張。「說不定是寫信的人的名字。」她說。\n\n「是什麼樣的信？」希爾薇問。\n\n「就是那封急信啊。書庫的。」諾拉說，「底下說，有一個孩子跟著信一起來的。」\n\n希爾薇拿著湯匙的手，在半空中停了一下。\n\n「孩子？」她說，「多大的孩子？」\n\n「不知道，還沒有看完。明天就知道了。」\n\n你把碗端起來，擋住自己的臉。碗已經空了，你還是端著，喝裡面沒有的湯。\n\n小龍沒有吃。牠的盤子放在桌子底下，胡蘿蔔、麵餅都還在。你用腳碰了碰牠，牠把盤子推給你，推得很慢。牠看著你。牠從蛋裡出來到現在，什麼事情都會大聲說出來，牠不會別的辦法。牠把嘴巴閉得好緊，緊得下巴都在發抖。那是你叫牠閉起來的。\n\n「牠怎麼不吃？」希爾薇彎下腰來看。\n\n「牠下午偷吃栗子。」你說。\n\n這是今天的第三次了。第一次最難，第二次很順，第三次你連想都沒有想。\n\n吃完飯，她洗碗，你擦碗。你們兩個從前也是這樣的，她洗一個，你擦一個，一句話也不用說。今天也是一句話也沒有說。她洗到最後一個，沒有遞給你，她拿在手上，讓水一滴一滴滴下來。\n\n「我以前做過一個夢。」她說，「做了好多次。夢裡面我坐在一張很高的椅子上，腳踩不到地，旁邊有一個人在寫字，寫得很快。有一枝蠟燭。我知道我不可以吵她。然後她跟我說：『來，這個給妳按。』」\n\n她把碗遞過來。\n\n「我按下去，好燙。」她說，「然後就醒了。每次都是這樣。我也不知道我按了什麼。」\n\n你接過那個碗，擦了一圈，又擦一圈。你要是現在說，就只晚了半天。半天，跟她說的時候，可以說「下午才看到的」。她會生氣一下子，也許不會生氣。\n\n「那個夢，」你說，「後來還有再做嗎？」\n\n「剛才在這裡切胡蘿蔔的時候，有一點聞到那個味道。」她說，「蠟的味道。」\n\n水桶裡的水晃了一下，又平了。\n\n她等了一會兒。後來你才想到，她是在等你。\n\n你把碗放到架子上，說你睏了。",
+      "next": "bz5"
+    },
+    "bz5": {
+      "type": "narration",
+      "text": "那天夜裡你聽見她起來過兩次。一次是去看爐火。另一次，她走到窗邊的桌子前面，站到月光從桌子的這一頭，走到那一頭。她沒有碰那個木盒子。那是諾拉的東西，她不會不問就打開。",
+      "en": "That night you hear her get up twice. Once she stands at the window table for a long time. She doesn't touch Nora's box.",
+      "next": "bz6"
+    },
+    "bz6": {
+      "type": "narration",
+      "text": "小龍睡在你腳邊，背對著你。",
+      "en": "The dragon sleeps by your feet, with its back to you.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第二天下午，諾拉去抄寫廳教莉亞寫字。你把信從木盒子裡拿出來，走到廚房。你在樓梯那裡走過去又走回來，走了四次。",
+      "en": "The next afternoon Nora is teaching Leah. You take the letter out of the box. You walk to the kitchen and back four times before you go in.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "希爾薇在縫你的襪子。你說，有一張紙，上面寫著妳。你說了以後，就把信放在桌上，往她那邊推過去。",
+      "en": "Sylvie is mending your sock. \"There is a paper about you,\" you say. You push the letter across the table to her.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "tale",
+      "title": "你昨天就看見了？",
+      "text": "她先把針插回線團上，把襪子摺好，放在旁邊。然後才伸手拿信。\n\n正面九個字，她讀過，她在書庫就讀過了。她把紙轉過來，看見右下角。蠟已經鬆了，紙一碰就打開。\n\n「隨信送上一個孩子，」她念出聲音來，念得很慢，像在布告架前面，把告示念給不識字的人聽，「請代為照看。」\n\n她念到這裡停住了。\n\n後面還有兩個字。她沒有念出來。你看見她的嘴唇動了一下，先動了第二個字，再回去動第一個字。她動了好幾次。你在旁邊看著，覺得她人在一個很遠的地方，一間一間地開門，看看裡面有沒有人。\n\n爐子上的水開了。沒有人去拿。\n\n後來她把右手的食指伸出來，放在蠟上，放在那個指印上面。她的手指頭有繭，有一道切蔥切到的舊疤，太大了，把那個小小的印子整個蓋住，還多出來一圈。\n\n她把手指拿開，看看指印，又放上去。\n\n「好燙。」她小聲說。\n\n蠟早就冷了。\n\n你坐在對面，不敢動。你準備了很多話，你在樓梯上走四趟的時候都排好了。你要說，墨婆婆說不定認得這個筆跡，書庫不遠，我們可以一起去問。你還要說，妳看，妳有名字，再早一點，不是白的。\n\n她低著頭，又看了一次那塊蠟。這一次她看得很近。\n\n蠟的旁邊，靠近邊上的地方，還有另外一個指印。只有半個，大一點，新的，是大拇指。\n\n她抬起頭來看你的手。\n\n你把手藏到桌子底下。你藏完才想到，不應該藏的。\n\n「你昨天就看見了？」她說。\n\n她問的第一句話是這個。沒有問那是誰寫的，也沒有問那是不是她。\n\n你說：「嗯。」\n\n「昨天什麼時候？」\n\n「中午。」你說，「諾拉去換水的時候。」\n\n「我在切胡蘿蔔。」\n\n「嗯。」\n\n「我問你怎麼了，你說沒什麼。」\n\n你低著頭。桌子的木頭上有一條縫，縫裡卡著一點點麵粉。去年八月，在旅店的走廊上，她把緞帶咬在嘴裡，說，以後看到哪一張紙上寫著誰，就先拿給那個人看。不管好的壞的。你說好。你說了兩次好。\n\n「對不起。」你說。\n\n「你怕我走。」她說。\n\n你點頭。你的眼淚掉在那條縫裡，把麵粉弄溼了。\n\n「我知道你為什麼。」希爾薇說。她的聲音不大，也沒有發抖，就是因為沒有發抖，你才更不敢抬頭。「可是我已經晚了十七年，你又讓我晚了一天。」\n\n爐子上的水滾得鍋蓋一直跳，叩叩叩叩。她站起來，走過去，把鍋蓋掀開，把火弄小。她背對著你站在那裡，兩隻手扶著爐子的邊，扶到水都不滾了。\n\n「昨天晚上，」她沒有回頭，「我把那個夢說給你聽的時候，你知道那是什麼。」\n\n「知道。」你說。\n\n「你問我，後來還有沒有再做。」\n\n這一句，你連對不起都說不出來了。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "我也知道。我的嘴巴閉起來了。……我不應該閉起來的。",
+      "en": "I knew it, too. I kept my mouth shut. I shouldn't have.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "希爾薇蹲下來，摸了摸小龍的角。她摸得很輕，跟平常一樣。她沒有摸你的頭。",
+      "en": "Sylvie bends down and touches the dragon's horn, as gently as ever. She doesn't touch your hair.",
+      "next": "c05a"
+    },
+    "c05a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我剛去守門的那一年，每天下了哨，都會繞去看布告架，看看有沒有人在找一個小女孩。我想，要是有人丟了我，總會貼一張吧。",
+      "en": "My first year at the gate, I checked the notice board every night. If someone had lost me, I thought, they would put up a notice.",
+      "next": "c05b"
+    },
+    "c05b": {
+      "type": "narration",
+      "text": "她看了一整年。有人找羊，有人找一把傘，有人找他喝醉的弟弟。沒有人找小女孩。她就不看了，她想，大概是沒有人在找。這件事她沒有跟誰說過，她說，因為那時候覺得有點丟臉。",
+      "next": "c05c"
+    },
+    "c05c": {
+      "type": "narration",
+      "text": "她把信拿起來，又念了一次「請代為照看」，這次念得很小聲。「原來有寫。」她說，「寫在這裡，壓在一塊蠟底下。我每天從書塔的車子旁邊走過去，都沒有問一聲，你們那裡有沒有我的信。」",
+      "next": "c05d"
+    },
+    "c05d": {
+      "type": "narration",
+      "text": "你一直以為，她看到這張紙會高興，或者會難過，你只想過這兩種。你沒有想過她等過一張布告，等了一整年。你要是早一天知道這件事，昨天中午你的手還會不會動，你不敢想。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "去把諾拉叫過來吧。那是她等了一年的信，她也應該知道。……我煮湯。今天放大蔥。",
+      "en": "Go and call Nora. She has waited a year for that letter. She should know, too. I'll make soup.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "那天晚上，湯還是煮好了。她幫你盛了一碗，把裡面最大的一塊麵餅給你。大家都喝得很安靜，連湯匙都沒有碰到碗。",
+      "en": "That night the soup is ready on time. She fills your bowl and gives you the biggest dumpling. Everyone eats quietly. You finish every drop.",
+      "listen": "biggest",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "諾拉把信看完了。她把艾薇兩個字看了三遍，又看看希爾薇，用兩隻手摀住嘴巴。希爾薇替她把湯吹涼，跟她說，妳開得很好，一個字也沒有破。",
+      "en": "Nora reads the letter. She looks at the name, and then at Sylvie, and covers her mouth. \"You opened it so well,\" Sylvie tells her. \"Not one word is torn.\"",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "那……我們以後要叫妳什麼？",
+      "en": "Then what should we call you now?",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "我也還不知道。這個名字，我念起來，像在叫別人。……先叫希爾薇吧。你們這樣叫，我會回頭。",
+      "en": "I don't know yet. When I say that name, it feels like calling someone else. Call me Sylvie for now. When you say that, I turn around.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "她說「你們」的時候，看了諾拉，看了維達，看了小龍，最後也看了你。她看你的時候，停得比別人久一點，像在數你碗裡的東西夠不夠。",
+      "en": "She looks at Nora, at Veda, at the dragon, and last of all at you. She looks at you a little longer, as if she is checking that you have enough to eat.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "她問你還要不要，你說不要了。後來你一直想，那時候應該說要的。",
+      "en": "\"Do you want more?\" she asks. You say no. Later you think about that many times. You should have said yes.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "tale",
+      "title": "那天晚上她做的事",
+      "text": "後來你把那天晚上想了很多遍，才發現她什麼都做在你的眼睛前面了。\n\n她問維達，湯放在小火上，可以放幾天。維達說，要是有人記得加水，三天。她點點頭，說三天夠了。\n\n她把鹽罐子拿下來擦，擦完沒有放回架子上，放在桌子正中間，那是誰坐下來都會看見的地方。\n\n她坐在門邊替靴子上油。左腳上了一次，右腳上了一次，又從左腳開始。諾拉說，妳的靴子昨天才上過。她說，喔，是喔。她把油蓋起來，還是繼續擦。\n\n她把牆上的舊地圖看了一會兒，用手指從書塔走到長明城，再從長明城往東，走到路旁邊的字開始看不清楚的地方。手指停在那裡，往前又移了一點，移到紙上什麼也沒有的地方。她把手收回來，放在圍裙上擦了擦，那上面什麼也沒有沾到。\n\n小龍要睡覺的時候，她替牠把腳擦乾淨，四隻都擦了。平常她只擦前面兩隻，後面兩隻叫牠自己來。她跟牠說：「你最近長高了。」小龍說：「真的嗎？」她說：「真的，再高一點，就搆得到我的盾牌了。」\n\n小龍高興得在被子上轉了三圈。\n\n你坐在自己的床邊，看著這些事情，一件接一件。每一件你都看見了。每一件你都覺得有一點怪。\n\n你可以問的。你可以說，妳是不是要走了？只有七個字。她那個人，你問她，她就會說。\n\n可是你想，你才做錯了那麼大的一件事，現在沒有資格問。你又想，也許是你想太多了。你還想，要是不問，說不定就不是真的。\n\n她吹熄了蠟燭。\n\n黑暗裡面，她的聲音從對面的床傳過來，很輕，跟平常一樣。\n\n「睡了沒有？」\n\n你沒有睡。你閉著眼睛，聽見自己的心跳，一下，一下。你不知道為什麼，沒有回答。\n\n過了一會兒，她說：「晚安。」",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "tale",
+      "title": "天亮以後",
+      "text": "你是被安靜吵醒的。\n\n平常這個時候，廚房裡會有聲音。水倒進鍋子，刀子放在板子上，靴子走過來，走過去，右腳重一點。你躺著等了一會兒，等那個聲音開始。\n\n小龍不在你的腳邊。\n\n你坐起來。對面那張床，被子疊得整整齊齊的，四個角都對好了，枕頭放在正中間，像從來沒有人睡過。床底下的靴子不見了。牆上掛斗篷的釘子，空空的。\n\n你沒有穿鞋就跑出去。\n\n走廊很冷。廚房的門開著，爐子上有一鍋湯，鍋蓋斜斜地蓋著，留了一條縫，這樣才不會滿出來。底下是小火，很小，剛剛好。桌子擦過了，還有一點溼。你的襪子放在桌邊，補好了，兩隻捲在一起。\n\n襪子旁邊有一張便條，用鹽罐子壓著。\n\n你認得她的字。她寫字跟站著一樣，每一筆都很直。\n\n「我去看一眼。湯在爐上。」\n\n你把它翻過來。背面什麼也沒有。\n\n你又看了一次正面。沒有寫給誰，沒有寫名字。她從前留便條，都會在最後面畫一個小小的門，說這樣你就知道是她寫的。這一張沒有畫門。那裡有一個小黑點，她大概把筆放在上面，放了一會兒，後來又拿起來了。\n\n門邊的椅子上放著你的背包。你記得你沒有整理它，你從樓上搬下來的時候，是隨便塞的。現在它站得好好的，帶子都扣好了，水袋裝滿了水，旁邊的袋子裡有六塊用布包起來的麵餅。最外面綁著那條厚的毯子。\n\n是一個要走遠路的人用的背包。她替你準備好了，她自己的斗篷裡面，不知道有沒有帶麵餅。\n\n你跑到院子裡，石頭地上都是霜，凍得腳底發痛。布告架，井，樹，柴堆。門前的霜上面有一排腳印，走到北邊的路口，停了一下，那裡有兩個腳印並排，腳尖朝著塔，她在那裡回頭站過。然後腳印轉過去，一直往外走，一個一個，距離都一樣，走得不快，也沒有再停下來。\n\n小龍站在路口。\n\n牠一定追出去了，又走回來。腳上都是泥，肚子上的鱗片結了一層白白的霜。牠聽見你的聲音，回過頭來看你。\n\n牠沒有說話。牠看看你，又看看那條路，又看看你。你想喊她。你吸了一口氣，肚子裡都是冷的。你要喊哪一個名字呢？喊希爾薇，她會回頭。你知道她會回頭。她說過了，你們這樣叫，她就會回頭。\n\n你沒有喊。\n\n太陽還沒有出來，天是灰藍色的，那條路走到很遠的地方，跟天的顏色一樣了，就看不出來了。\n\n你走過去，站在牠旁邊。\n\n這一頁我念過很多次了。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "passage",
+      "title": "便條",
+      "text": "我去看一眼。湯在爐上。",
+      "questions": [
+        {
+          "id": "m6-fold-corner-d02-1",
+          "level": "infer",
+          "prompt": "便條上只有兩句。第二句「湯在爐上」，除了說湯在哪裡，她最可能還想說什麼？",
+          "choices": [
+            "她希望你把這鍋湯送去給她喝",
+            "她覺得湯煮得太鹹，要你重煮",
+            "她要你趕快把爐子的火熄掉",
+            "她還在照顧你，要你記得吃飯"
+          ],
+          "answer": 3,
+          "explanation": "她寫得很短，沒有說她生不生氣。可是她天還沒亮就起來，把湯煮好，火調好，襪子也補好。"
+        },
+        {
+          "id": "m6-fold-corner-d02-2",
+          "level": "retrieve",
+          "prompt": "這張便條沒有寫到哪一件事？",
+          "choices": [
+            "湯現在放在哪裡",
+            "她要出門去做什麼",
+            "爐子上有什麼東西",
+            "她什麼時候回來"
+          ],
+          "answer": 3,
+          "explanation": "她寫了要去看一眼，也寫了湯在爐上。去哪裡看、去多久，她都沒有寫。"
+        },
+        {
+          "id": "m6-fold-corner-d02-3",
+          "level": "interpret",
+          "prompt": "她寫的是「看一眼」。讀完這兩天的事，這三個字聽起來怎麼樣？",
+          "choices": [
+            "像要去跟人吵架，已經想好要說什麼話了",
+            "像出門去買菜，一下子就會走回來煮飯",
+            "像很快就回來，又像不敢說自己要去多久",
+            "像生氣得不得了，再也不想看到你們了"
+          ],
+          "answer": 2,
+          "explanation": "「看一眼」說得很輕，聽起來不遠。可是那個地方很遠，她也沒有寫哪一天回來。她自己可能也不知道。"
+        }
+      ],
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "諾拉披著毯子跑出來，看見路口那一排腳印，就不跑了。她走到你旁邊，把毯子拉開，蓋住你，也蓋住小龍。你們三個在那裡站到太陽出來，霜化了，腳印就沒有了。",
+      "en": "Nora runs out with a blanket and puts it around all three of you. You stand there until the sun comes up. Then the frost melts, and the footprints are gone.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "ending",
+      "endingId": "one-day-late",
+      "title": "我晚了一天才拿給她看",
+      "entry": "急信的摺角底下寫著：「隨信送上一個孩子，請代為照看。」孩子叫艾薇，蠟上有她的指印。我怕希爾薇走，把信摺回去，隔天才拿給她。她問：「你昨天就看見了？」今天早上，她的床疊得好整齊，桌上一張便條，爐上一鍋湯。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,555 @@
+{
+  "questId": "m6-not-one-less",
+  "title": "五個人簽下的假話",
+  "curriculum": [
+    "國 Bd-III-3",
+    "國 Cb-III-2"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 6,
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "賽勒斯",
+  "note": "十五年前的一月，五位塔主坐在這張桌子旁邊，想把裁掉的那一頁寫回去。賽勒斯要說給你聽。",
+  "needs": [
+    "done:m6-not-allowed"
+  ],
+  "cast": {
+    "cyrus": "賽勒斯",
+    "apprentice": "諾拉"
+  },
+  "beats": [
+    {
+      "object": "five-chairs",
+      "at": "a01",
+      "until": "d01",
+      "objective": "坐在賽勒斯從前坐的那張椅子上，聽他說十五年前的那個中午"
+    },
+    {
+      "object": "back-lamp",
+      "at": "d01",
+      "until": "e01",
+      "objective": "桌上的燈快滅了。去角落拿油來添，再聽下去"
+    },
+    {
+      "object": "five-chairs",
+      "at": "e01",
+      "objective": "還有兩張椅子。回到桌子旁邊，聽完那張紙後來怎麼了"
+    }
+  ],
+  "changes": [
+    {
+      "object": "five-chairs",
+      "talk": [
+        "五張椅子，五個人的位子。你現在知道哪一張是誰的了。葛蘭那一張的桌邊，有五個手指頭的印子。"
+      ]
+    },
+    {
+      "object": "back-lamp",
+      "talk": [
+        "燈油又添滿了。瓶子旁邊放著兩個漏斗，一個大，一個小。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "賽勒斯說，十五年前那個中午，長明塔的五樓下著一點雪。窗子關不緊，雪從縫裡飄進來，落在桌上，沒有人去撥。兩年前的同一天，五個人在同一張桌子旁邊，把一頁書裁了下來。",
+      "en": "It was noon, fifteen years ago, and a little snow came in. Two years before that, five people had cut a page out of the book.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "那一頁上寫的，是那年冬天一個鎮的事。裁掉以後，那個鎮的名字，誰也說不出來了。我們只好叫它「那個地方」。",
+      "en": "The page was about one town in one winter. After we cut it, nobody could say the name. So we called it \"that place.\"",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "希爾薇靠在門邊，手指本來在撥紅緞帶的尾巴，聽到這裡停住了。她沒有說話。",
+      "en": "Sylvie is by the door, playing with the end of her red ribbon. Her fingers stop.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "裁掉那一頁的時候，五個人都相信，裁掉錯的，剩下的就都是對的。可是兩年過去，全國的字一天比一天淡，連不相干的菜單、路標都開始變白。他們才想到，也許那一頁不該裁。",
+      "en": "They thought that cutting out the bad page would save the book. But for two years, words faded everywhere.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "所以我們約好，把它寫回去。五個人都來了。……你們不要以為我們是去說謊的。那天早上，每一個人都是想去做對一件事的。",
+      "en": "So we agreed to write it back. Don't think that we went there to lie. That morning, all five of us wanted to do something right.",
+      "next": "a05a"
+    },
+    "a05a": {
+      "type": "narration",
+      "text": "他說，那天大家都帶了東西來。葛蘭帶了一小袋麥子，說寫完要煮粥。瑪芮提著船上的燈，怕寫到天黑。羅德的地圖捲成一筒，靠在椅子旁邊。伊蓮的袖子裡有一本小簿子，露出一個角。",
+      "next": "a05b"
+    },
+    "a05b": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我帶了最好的墨，自己磨了一個早上。我們五個人，兩年沒有坐在一起了。葛蘭說他胖了，椅子都變窄了，大家還笑了。",
+      "en": "I brought my best ink. We had not sat together for two years. Glenn said that his chair had become too small, and we all laughed.",
+      "next": "a05c"
+    },
+    "a05c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那你們後來有沒有喝到粥？",
+      "en": "So, did you get to eat the porridge?",
+      "next": "a05d"
+    },
+    "a05d": {
+      "type": "narration",
+      "text": "賽勒斯搖搖頭。他說，那袋麥子、那盞燈、那張地圖和那本小簿子，一直到最後，都放在桌子底下。沒有一個人把它拿到桌子上面來。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "tale",
+      "title": "第一張椅子：賽勒斯",
+      "text": "你六十歲。你的手比去年抖，可是筆一碰到紙，它就不抖了。\n\n紙是新的，跟編年史一樣大，早上剛剛裁好。葛蘭替你壓住左邊的角，羅德壓住右邊。你蘸了墨，寫下第一行，年份，月份。你的字很好看，伊蓮輕輕吸了一口氣。你有一點高興。你已經很久沒有寫過讓別人吸一口氣的字了。\n\n「河水很大。」你寫。這是真的。\n\n接著應該要寫急信。\n\n那年一月八日，天剛剛亮，有一封信送進書塔。信是溼的，九個字，那個地方的人寫來問路。你抄的。你把它抄給了軍隊。那三天三夜，你抄了三百封信，沒有睡，這一封是第幾封，你不記得了。後來你把原來的那一張拿出來，跟抄的那一張放在一起看，才知道自己的眼睛曾經閉起來過，閉了大約寫一個字那麼久。\n\n那是四筆的一個字。\n\n這件事你沒有告訴過任何人。你把筆停在那裡。墨在筆尖上越聚越大，快要滴下來了。你只要往下寫，照實寫：「抄信的人漏了一個字。」九個字。你寫過比這個難寫一百倍的東西。\n\n你抬起頭。桌子旁邊有四張臉，都在等你。葛蘭的指甲裡還有麥糠。他信你。這張桌子上的人都信你，全國的人都信你。藥方是你核對的，契約是你核對的，孩子們照著你的字學寫字。要是他們知道，你也會這樣，那明天早上，全國的人拿起藥方，還敢不敢煮？\n\n你想到核桃鎮。你想到有人會因為害怕，把對的藥也倒掉。\n\n這個理由很好。你那時候真的覺得它很好。後來十五年，你每天都把它拿出來看一次，每天都看得到它後面，還站著另外一個比較小的理由。你怕他們看你的眼神會變。\n\n墨滴下來以前，你把筆移開，換了一行。那個地方，你就這樣跳過去了，誰也沒有看見。\n\n接下來的字寫得很順。人往外走，走去哪裡？你不知道。你沒有問過。你想起路上有一個村子，那裡的人很好，你去過，他們請你吃過梨子。他們一定會開門的，換成是你，也會這樣想。\n\n你寫：「那天夜裡，晚梨村收留了那裡的人，一個也沒有少。」\n\n寫完，你自己看了一遍。字好漂亮。那是你這輩子寫得最漂亮的一行。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "賽勒斯說到這裡，停下來喝水。諾拉的臉轉向他，嘴巴微微打開。她把兩隻手抱在胸前，那裡放著那個扁扁的木盒子。",
+      "en": "Cyrus stops to drink. Nora holds the flat wooden box against her chest and looks at him.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "老師。您剛才說，您跳過去了。跳過去的那一個，是什麼字？",
+      "en": "Teacher, you said that you left something out. What was the word?",
+      "listen": "word",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "明天早上，我拿給你們看。請妳把妳帶來的那一樣東西也帶來。今天讓我先把這張桌子上的事說完。說到一半停下來，我怕我明天就不敢說了。",
+      "en": "I will show you tomorrow morning. Please bring that box, too. Let me finish this first, or I may not dare.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "choice",
+      "prompt": "你坐在他的椅子上。要是你，筆停在那裡的時候，你會怎麼寫？",
+      "options": [
+        {
+          "text": "「我會照實寫，九個字就寫完了。」",
+          "next": "ax1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "would-write-truth"
+            }
+          ]
+        },
+        {
+          "text": "「……我不知道我敢不敢。」",
+          "next": "ay1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "not-sure-truth"
+            }
+          ]
+        }
+      ]
+    },
+    "ax1": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "gentle",
+      "text": "你今年十二歲，你會這樣說，很好。我希望你到六十歲還會這樣說。那時候，看著你的人會比現在多。",
+      "en": "You are twelve, and that is a good answer. I hope that you can still say it at sixty, when more people are watching you.",
+      "next": "ax2"
+    },
+    "ax2": {
+      "type": "narration",
+      "text": "他說得很溫和，一點也沒有笑你。你想起第五天晚上，希爾薇問你寫了什麼，旁邊只有她一個人，你都覺得有點難說出口。",
+      "en": "He isn't laughing at you. You remember how hard it was to tell even Sylvie that you couldn't remember.",
+      "next": "az1"
+    },
+    "ay1": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "gentle",
+      "text": "我也不知道。我坐上那張椅子以前，還以為我知道。你比我早四十八年發現，這是好事。",
+      "en": "I didn't know either. Before I sat in that chair, I thought I did. You have found it out forty-eight years earlier than me.",
+      "next": "ay2"
+    },
+    "ay2": {
+      "type": "narration",
+      "text": "他把水杯放下，杯底在灰塵上印了一個圓圈。你低頭看扶手上凹下去的地方，把手指從那裡拿開了。",
+      "en": "He puts down his cup, and it leaves a ring in the dust. You take your fingers off the worn place on the chair.",
+      "next": "az1"
+    },
+    "az1": {
+      "type": "narration",
+      "text": "賽勒斯說，另外四個人，他只看得見外面。葛蘭的嘴巴張開過，又閉起來。伊蓮說了半句話。瑪芮用拇指蓋住一行字。羅德問了一條路，自己回答。",
+      "en": "Cyrus could only tell his own part. My hero spent a year asking the other four. I put them here together, as it was that day.",
+      "next": "az1b"
+    },
+    "az1b": {
+      "type": "narration",
+      "text": "那時候他們心裡在想什麼，是我的主角後來花了一年，一張椅子一張椅子去問回來的。我把它們排在這裡，念給你們聽。這樣，比較像那天中午的樣子。",
+      "next": "az2"
+    },
+    "az2": {
+      "type": "tale",
+      "title": "第二張椅子：葛蘭",
+      "text": "你四十歲，衡塔的司庫。你替賽勒斯壓著紙的左上角，看著那些字從他的筆下一個一個走出來。你心裡想的是另外一件事。\n\n你想的是一千兩百袋。\n\n那年冬天，衡塔有一千兩百袋麥子，本來要分三百袋給那個地方。有人來問過，你回答「夠」。後來你自己去數，已經來不及了。這張紙寫完，會不會寫到你？他寫字這麼慢，你的手心一直在出汗，把紙角都捏溼了。\n\n他沒有寫到糧。\n\n你鬆了一口氣。這口氣才吐到一半，你看見了那一行：「一個也沒有少。」\n\n你是數麥子的人。你看見一個數目，手指就會自己動起來。你的手指在桌子底下動了一下，沒有碰到東西。這一句裡面，沒有數目。\n\n幾個人裡面，一個也沒有少？\n\n本來有多少人，收留了多少人，路上走散了多少人？一個也沒有少，總要先有一個「幾」，才減得出來。你把那一句又看了一遍，它很好聽，好聽得像冬天窗戶裡的燈。可是你在裡面找來找去，找不到一個地方可以把手指放上去。\n\n你想問，這是誰數的？\n\n你的嘴巴已經張開了。你看看旁邊。賽勒斯專心地在吹墨，伊蓮低著頭，瑪芮在看窗外，羅德在看門。沒有人露出奇怪的樣子。書的事，他最懂。他寫了四十年，沒有錯過。你一個算帳的，連「糠」字都要想一下才寫得對，你要去跟他說，你這一句寫得怪怪的？\n\n而且你要是問了，他也許會說：「那糧呢？」\n\n你把嘴巴閉起來的那一下，聽見自己的牙齒碰在一起，喀的一聲。你從小就是這樣。爸爸替人家記帳，他說，沒有親手數過的東西，不要說出數目。你數麥子，數得比誰都準。沒有數過的事，就讓懂的人去說。這樣大家都省事。你一直覺得這是你的好處。\n\n可是那天，你的手指在桌子底下，還在自己動。三百，減多少？三百一十，減多少？你不知道那裡有幾個人。你是全王國裡，唯一一個應該知道的人。每年冬天發多少糧給他們，就是照人數算的。那個數目在你的帳本上，在衡塔三樓，靠窗的第二個架子。你只要說一句「等一下，我回去查」，騎馬來回六天。\n\n六天。你想，大家都等了兩年了，不好意思再讓大家等六天。\n\n筆傳到你手上。你蘸了墨，寫下自己的名字。你寫名字一向很快，那天寫到最後一筆，手指自己在桌邊敲了五下，像在數什麼。你把手收到桌子底下去了。",
+      "next": "az3"
+    },
+    "az3": {
+      "type": "tale",
+      "title": "第三張椅子：伊蓮",
+      "text": "妳三十二歲，是五個人裡面最年輕的。從進門到現在，妳還沒有說過一句話。\n\n紙轉過來，轉到妳面前。妳從第一行讀起，讀到中間，有一句話，短短的，夾在兩句長的中間。\n\n「那天天氣很好。」\n\n妳把這句話讀了三次。\n\n紙上寫的那一天，妳記得很清楚。前一天夜裡，山上的八個鈴一個也沒有響。妳站在星塔的平臺上，風停得太乾淨，連掛在繩子上的襪子都不動。簿子上應該寫一個「零」。妳寫了，後來妳又拿小刀把它刮掉。那本簿子，現在就在妳的袖子裡。妳跟自己說，鈴大概是壞了。\n\n隔天來的，是十年裡最大的風。\n\n「天氣這一句……」妳說。\n\n妳說出來了。妳真的說出來了。妳聽見自己的聲音在屋子裡，細細的，像一根針掉在地板上。\n\n沒有人抬頭。\n\n葛蘭在看自己的手，羅德在穿外套，賽勒斯把筆轉過來，筆桿朝著妳，很有禮貌地等。妳把手縮進袖子裡。妳想，也許他們沒有聽見。也許他們聽見了，覺得天氣只是一件小事。人都已經收留了，一個也沒有少，天氣好不好，還有什麼關係呢？妳要是說下去，他們就會問，妳怎麼知道天氣不好？\n\n那妳就要說到那一個「零」了。\n\n四百零七年秋天，塔上點過一次火，叫大家上山避風。風沒有來，全港的人在山上坐了一夜。火是老師傅點的，妳只是站在旁邊看。可是第二年，走到哪裡都有人拿這件事開玩笑，妳也跟著笑，笑得比別人大聲。從那以後，妳要說話，都先在心裡數到十，數完了，常常就不說了。妳開始數。數到七的時候，賽勒斯輕輕地說：「塔主，這裡。」\n\n他的手指指著紙上空著的地方。\n\n妳看著他的手指。那根手指中間歪了一節，指甲縫裡都是墨。他一定也很累。五個人，誰不累呢？妳想，等一下就好，等大家簽完，等只剩下兩個人的時候，妳再去跟葛蘭說。葛蘭人很好，他不會笑妳的。\n\n妳那天沒有跟葛蘭說。第二天沒有，後來也沒有。他後來寫了三封信來問妳，第三封只有三個字，妳回了他一張空白的紙。那張紙妳寄出去以前，拿在手上看了一整個晚上，總覺得在哪裡見過一樣的白。\n\n妳接過筆，簽了。妳的名字寫得好小，小到後來要湊得很近才看得見。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "桌上的燈跳了兩下，暗了。你站起來，去角落把油瓶拿過來。瓶子比你想的重，旁邊放著兩個漏斗，一大一小。賽勒斯請你用小的，大的會灑出來。",
+      "en": "The lamp jumps and grows dim. You fetch the oil. There are two funnels beside it, and Cyrus tells you to use the small one.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你一邊倒油，一邊想葛蘭。他在衡塔的牆上寫「少九袋」，寫得那麼大，每個人都看得見。原來十五年前，他的嘴巴就張開過一次了。",
+      "en": "You pour the oil and think of Glenn. Fifteen years ago he opened his mouth once, and then he closed it.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "葛蘭的嘴巴都張開了，伊蓮的話也說了一半。那張桌子那麼小，只要有一個人說完，旁邊的人就會接下去……",
+      "en": "Glenn opened his mouth. Elaine said half of it. It was such a small table. If only one of them had finished...",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "可是他們不知道別人也知道。我在抄寫廳就是這樣。我看見一個字怪怪的，旁邊的人都沒有抬頭，我就想，那一定是我怪怪的。",
+      "en": "But they didn't know about each other. When I found a strange word, no one looked up. So I thought that I was the strange one.",
+      "listen": "strange",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那天我也在。我在蛋裡面，就在那本書旁邊。我聽見有人說「天氣」，說得好小聲。後來就只有寫字的聲音了，寫了五次。",
+      "en": "I was there too, in my egg beside the book. I heard someone say \"weather\" in a tiny voice. Then I heard only writing, five times.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "order",
+      "prompt": "三個人都簽了名。照紙傳過去的先後，把每個人心裡的話排好。",
+      "items": [
+        "「抄信的事，跳過去就好。」他寫完最漂亮的一行，吹乾了墨",
+        "「一個也沒有少？是誰數的？」他的手指在桌子底下動了一下",
+        "「天氣這一句……」她說出來了，沒有人抬頭",
+        "她數到七，接過筆，把名字寫得很小"
+      ],
+      "explanation": "賽勒斯寫，葛蘭壓著紙先看到，接著紙轉到伊蓮面前。伊蓮先開口，沒有人接話，她數到七，才簽了名。三個人各自發現一件事，三個人都以為只有自己覺得怪。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "燈亮起來了。你把油瓶蓋好，放回原來的地方。桌子對面還有兩張椅子，灰厚厚的，你走回去坐下。",
+      "en": "The lamp is bright again. There are still two chairs left, grey with dust. You go back and sit down.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "tale",
+      "title": "第四張和第五張：瑪芮和羅德",
+      "text": "妳四十二歲，在海上長大，說洛恩話的時候，有時候要停下來找字。\n\n那年一月八日夜裡，妳的船到了岸邊。岸上有燈，一閃一閃的，妳的燈手看了，抄下來：No help. 妳看了那兩個字。妳是船上長大的，妳知道，沒有人會在那樣的晚上，跑到岸邊點燈，就為了告訴妳不用幫忙。妳叫燈手再看一次。燈手說，風把燈吹得搖來搖去，他看到的就是這樣。後來那盞燈還在閃，一直閃，妳站在船尾看著它，越來越小，閃到看不見為止。妳那時候想，岸上的人真有禮貌，還在跟我們說再見。\n\n可是風越來越大，船上還有六十個自己人。燈語簿上就是這樣寫的。妳下了令，已經掉頭了。\n\n現在，那兩個字在這張紙上，變成了一句洛恩話：「他們說，不需要幫忙。」\n\n它站在那裡，好整齊，好有禮貌，像有人微笑著把門關上。妳看著它，喉嚨很乾。妳想說，那盞燈閃了很多次。說「不」的人，閃一次就夠了，為什麼要閃那麼多次？\n\n這句話用海上的話說，妳一口氣就說完了。用洛恩話，妳要想一想。妳想的時候，紙已經傳過來了。妳伸出拇指，蓋住那一句，蓋得剛剛好，一個字也看不見。然後妳用另外一隻手，簽了名。\n\n紙傳到最後一張椅子。\n\n你五十二歲，靴子上還有泥，全國的路都是你走出來的。你不太會讀長的句子，你讀路。所以你在這張紙上找路。\n\n「晚梨村在第幾號路？」你問。\n\n沒有人回答。賽勒斯看著筆尖，伊蓮看著袖子。你等了一下，你從前在路上問話，總是有人會回答的。後來你就自己說：「第五號。」\n\n你自己問，自己答。從那個地方沿著第五號路走到晚梨村，要走一天多。那年一月十二日，你帶著人走到那個地方，在地圖上寫了三個字，叫做「圖無誤」。那天那裡有沒有人往晚梨村走過？路上的雪是平的，你記得。你記得很清楚，因為你的腳印是上面唯一的一行。\n\n你的眼睛離開那張紙，去看窗戶。你看見的是另外一扇窗，在那個地方，靠河的一間屋子。桌上的碗還擺著，一共五個，你用手指摸了一下，結冰了。你帶去的人站在門口，等你下令。你說了一句話。後來你跟自己說，那句話你沒有說過。\n\n這件事你要不要說？說了，路就要重畫，地圖上「圖無誤」三個字就要擦掉。底下的人照著那張圖，已經走了兩年了。\n\n你想，也許他們走的是別條路。也許你記錯了。寫書的人總比你清楚。\n\n筆在你手上看起來很小。你簽得很用力，把紙都戳破了一點。\n\n五個名字，都在上面了。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "我的主角問羅德這一段的時候，羅德想了整整一個下午。他後來記不得很多事情了，可是那行腳印，他還記得。",
+      "en": "When my hero asked Lord Rhodes about this, he needed a whole afternoon. He had forgotten many things, but he still remembered his footprints.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "桌子對面，賽勒斯閉上眼睛。那張紙早就不在了，可是上面的字，他一個也沒有忘。他把它從頭背給你聽，你寫在自己的本子上。那個地方的名字，他背到那裡，停了兩個字那麼久。",
+      "en": "Cyrus closes his eyes. The paper is gone, but he remembers every word. You write it down as he speaks.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "passage",
+      "title": "那張紙",
+      "text": "四百一十三年一月。河水很大。\n\n　　　　　　的人往外走。\n\n　　那天天氣很好。\n\n　　船到了岸邊，問要不要幫忙。他們說，不需要幫忙。\n\n　　那天夜裡，晚梨村收留了那裡的人，一個也沒有少。\n\n　　簽名的人，都看過了。\n\n　　　　　賽勒斯　葛蘭　伊蓮　瑪芮　羅德\n　　　　　　　　四百一十五年一月二十日",
+      "glossary": [
+        {
+          "word": "收留",
+          "meaning": "讓沒有地方去的人住下來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-not-one-less-e04-1",
+          "level": "retrieve",
+          "prompt": "這張紙上，哪一件事後來的人沒有辦法去查對？",
+          "choices": [
+            "簽名的人一共有幾個",
+            "這張紙是哪一天寫好的",
+            "船到岸邊以後問了什麼",
+            "晚梨村一共收留了幾個人"
+          ],
+          "answer": 3,
+          "explanation": "「一個也沒有少」聽起來很完整，可是沒有寫本來有幾個人，也沒有寫收留了幾個，誰都沒有辦法拿別的簿子來對。簽名、日期和船問的話，紙上都寫了。"
+        },
+        {
+          "id": "m6-not-one-less-e04-2",
+          "level": "infer",
+          "prompt": "葛蘭看到「一個也沒有少」，伸手找不到地方放。他在找的是什麼？",
+          "choices": [
+            "一個可以簽名的空白地方",
+            "一個可以查出地名的記號",
+            "一個可以加加減減的數目",
+            "一個可以證明天氣的日期"
+          ],
+          "answer": 2,
+          "explanation": "他是數麥子的人。要先知道本來有幾個，才能說少了幾個。這一句沒有數目，所以他覺得怪。"
+        },
+        {
+          "id": "m6-not-one-less-e04-3",
+          "level": "interpret",
+          "prompt": "五個人都覺得有一句不對，卻都簽了。讀完五張椅子的事，最接近的原因是什麼？",
+          "choices": [
+            "五個人事先約好了，要一起騙全國的人",
+            "說出那一句，就得說出自己做錯的那一件",
+            "五個人都太累了，沒有把紙從頭看到尾",
+            "賽勒斯不准大家說話，誰說就不能簽名"
+          ],
+          "answer": 1,
+          "explanation": "葛蘭怕被問到糧，伊蓮怕說到那個「零」，瑪芮蓋住那句話，羅德告訴自己也許記錯了。沒有人逼他們，也沒有人約好。每個人看見別人那一句，都要先碰到自己那一件。"
+        },
+        {
+          "id": "m6-not-one-less-e04-4",
+          "level": "evaluate",
+          "prompt": "要讓這張紙變成可以相信的紀錄，最先該加上的是什麼？",
+          "choices": [
+            "每個人自己做錯、自己看見的那件事",
+            "五個人的印章，還有更漂亮的字",
+            "晚梨村的人過得很好的一段描寫",
+            "一句「以上都是真的，請大家放心」"
+          ],
+          "answer": 0,
+          "explanation": "印章、好看的字和保證，這張紙差不多都有了，它還是錯的。少掉的，是五個人心裡各自知道、卻沒有說出來的那幾件。"
+        }
+      ],
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "你把四句話並排寫好，翻開自己的手札。四年來你抄過的東西，都在裡面。賽勒斯睜開眼睛，看見你在做什麼，把燈往你這邊推了一點。",
+      "en": "You open your own notebook. Four years of notes are in it. Cyrus sees what you are doing, and moves the lamp closer to you.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "passage",
+      "title": "手札裡找出來的四頁",
+      "text": "（你從自己的手札裡翻出來，抄在同一張紙上。後面寫的是你在哪裡抄到的。）\n\n　　【一】衡塔舊帳，那個地方那一年的人數：三百一十二。\n　　　　（衡塔，六年級上學期）\n　　　　墨婆婆的晨記，每天夜裡在夢裡寫的名字：一共一百二十一張。\n　　　　（封印書庫，五年級下學期）\n\n　　【二】三本鈴簿合在一起：八個鈴全停，十次。隔天大風，三次。\n　　　　四百一十三年一月，有一天的數目，被小刀刮掉了。\n　　　　（星塔，六年級寒假）\n\n　　【三】沉船的燈語簿，一月八日夜。\n　　　　船問：Can●●●we●●●land●●●●●●●\n　　　　岸答：No●●●●●●●Help●●●Help●●●Help●●●●●●●\n　　　　停三下，是同一句話。停七下，是一句話說完了。\n　　　　（三燈港，五年級暑假）\n\n　　【四】三隻鵝的帳單：客人只有四枚。還有三隻鵝。\n　　　　（書塔的廚房，維達給我看的。這一條大概沒有用，先放著。）",
+      "questions": [
+        {
+          "id": "m6-not-one-less-e06-1",
+          "level": "infer",
+          "prompt": "照【三】的規則，岸上的人打的燈，意思最接近哪一個？",
+          "choices": [
+            "不可以上岸！救命！救命！救命！",
+            "不需要幫忙，謝謝你們的好意。",
+            "沒有人能幫忙，請你們快回去。",
+            "不要來幫忙，這裡已經沒有人了。"
+          ],
+          "answer": 0,
+          "explanation": "「No」後面停了七下，表示那一句已經說完，是在回答「可以上岸嗎」。後面的 Help 是另外一句，說了三次。把兩句黏在一起，才會變成「不用幫忙」。"
+        },
+        {
+          "id": "m6-not-one-less-e06-2",
+          "level": "interpret",
+          "prompt": "【一】的兩個數目，哪一種用法最小心？",
+          "choices": [
+            "證明那一夜剛好有一百二十一個人都不見了",
+            "證明晚梨村收留了三百一十二個人，都平安",
+            "證明墨婆婆每天晚上夢見的，都是她的親人",
+            "至少讓人想到，有很多名字後來沒有人再提起"
+          ],
+          "answer": 3,
+          "explanation": "三百一十二是人數，一百二十一是夢裡寫下的名字，兩邊怎麼接起來，還沒有人知道。可是「一個也沒有少」這句話，已經不能隨便相信了。"
+        }
+      ],
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "你要拿它跟別的對？……好。我從來沒有對過。這張紙，我說給你聽一遍，你告訴我，哪一句站不住。",
+      "en": "You want to check it against other papers? Good. I never did. I will say the lines again, and you tell me which ones are false.",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "testify",
+      "speaker": "cyrus",
+      "prompt": "賽勒斯把紙上的四句話再念一次。請從你的手札裡，找出跟它們對不起來的紀錄。",
+      "claims": [
+        {
+          "text": "那天夜裡，晚梨村收留了那裡的人，一個也沒有少。",
+          "evidence": "names",
+          "reply": "一百二十一個名字。她夢見的時候，是一個一個寫的？……我寫的那一句，一個名字也沒有。"
+        },
+        {
+          "text": "那天天氣很好。",
+          "evidence": "bells",
+          "reply": "隔天大風，三次。那一夜，是三次裡面的一次。伊蓮那天開過口，我聽見了。我把筆遞給她，假裝沒有聽見。"
+        },
+        {
+          "text": "他們說，不需要幫忙。",
+          "evidence": "lamp",
+          "reply": "停了七下，才說 Help。說了三次。……瑪芮蓋住這一句的時候，我看見她的拇指了。"
+        },
+        {
+          "text": "簽名的人，都看過了。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "names",
+          "title": "墨婆婆的晨記",
+          "quote": "一共一百二十一張。"
+        },
+        {
+          "id": "bells",
+          "title": "三本鈴簿",
+          "quote": "八個鈴全停，十次。隔天大風，三次。"
+        },
+        {
+          "id": "lamp",
+          "title": "沉船的燈語簿",
+          "quote": "岸答：No●●●●●●●Help●●●Help●●●Help"
+        },
+        {
+          "id": "geese",
+          "title": "三隻鵝的帳單",
+          "quote": "客人只有四枚。還有三隻鵝。"
+        }
+      ],
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "只有最後一句，你找不到東西可以打破它。五個人，真的都看過了。每個人都看過，每個人都看見了一句不對。",
+      "en": "You can't break the last line. All five of them really did read it. And each of them really did see something wrong.",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "narration",
+      "text": "你把這句話也寫下來，寫的時候，胃有一點緊。告示那一次，工作單上寫著四十個「對過，一樣」。你那時候還覺得，是因為抄的人年紀太小。",
+      "en": "You write that down as well, and it feels bad. You thought that the forty apprentices missed the mistake because they were young.",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "sad",
+      "text": "那個地方的人，後來有人看到這張紙嗎？有沒有人回來說，不對，我們少了好多人？",
+      "en": "Did anyone from that place ever see this paper? Did someone come back and say, \"No, many of us are gone\"?",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "沒有來得及。最後一個名字的墨還沒有乾。",
+      "en": "There was no time. The last name was still wet.",
+      "next": "e12a"
+    },
+    "e12a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那大家怎麼不要停下來，說等一下，我們再看一次？",
+      "en": "Why did nobody stop and say, \"Wait, let's look again\"?",
+      "next": "e12b"
+    },
+    "e12b": {
+      "type": "narration",
+      "text": "賽勒斯看著桌子中間，那裡本來是放紙的地方。他說，筆傳到第三個人的時候，前面已經有兩個名字了。傳到第五個人，前面有四個。名字越多，後面的人就越覺得，那一定是對的。",
+      "next": "e12c"
+    },
+    "e12c": {
+      "type": "narration",
+      "text": "你想起工作單上那一排「對過，一樣」。莉亞是最後一個寫的，前面有三十九個人。她才六歲，她怎麼會說不一樣呢？",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "tale",
+      "title": "紙從簽名的地方開始白",
+      "text": "羅德把筆放下，往後退了一步。\n\n那時候，先看見的是瑪芮。她的拇指本來壓在紙上，她把手拿起來，拇指上的墨印不見了，乾乾淨淨。她以為是自己擦掉了。\n\n然後葛蘭說：「我的名字呢？」\n\n五個名字，從最後面的一個開始，一個一個變淡。羅德，瑪芮，伊蓮，葛蘭，賽勒斯。像有人拿著一塊溼布，從右邊慢慢擦到左邊，擦得很輕，很平均，一點聲音也沒有。擦完名字，往上面走，擦掉日期，擦掉「都看過了」，擦掉「一個也沒有少」。那是賽勒斯這輩子寫得最漂亮的一行，它是從中間開始不見的。\n\n沒有人伸手去救。大家都站著看。\n\n每個人心裡，都在找是哪一句寫錯了。葛蘭想，是人數那一句，書塔應該要數的。伊蓮想，是天氣，我說過了，他們沒有聽見。瑪芮想，是那句 No help. 羅德想，是路，那條路上沒有腳印。賽勒斯想的是那個他跳過去的地方。\n\n五個人，每個人都知道一句。葛蘭以為整張紙只錯在人數，伊蓮以為只錯在天氣，每個人都以為，錯的只有自己看見的那一句，看見的也只有自己。沒有一個人轉過頭，去看看旁邊的人的臉。\n\n要是有人轉過頭，他就會看見一模一樣的表情，有五個。\n\n紙全白了。白得跟早上剛裁好的時候一樣。\n\n「再寫一次。」葛蘭說，「我們再寫一次就好了。」\n\n賽勒斯已經把筆拿起來了。他低下頭，去看旁邊那本編年史，想看看從前的人是怎麼寫開頭的。他翻了一頁，又翻一頁，翻得越來越快。\n\n「怎麼了？」伊蓮問。\n\n「淡掉的字，」賽勒斯說，「我看不見了。」\n\n以前還看得到一點影子的地方，現在什麼也沒有。他把書推給葛蘭，葛蘭看不見。推給伊蓮，伊蓮也看不見。五個人圍著那本書，像五個小孩圍著一口乾掉的井。\n\n窗外的雪停了。羅德走到窗邊往下看。長明塔下面有一條大路，一直往東邊去，路口有一支路標，釘著五塊木牌。他看著那支路標，看到窗玻璃上都是他呼出來的白氣，才說了一句話，聲音很低。\n\n「第五塊，」他說，「上面有寫字的嗎？」",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "narration",
+      "text": "賽勒斯不說話了。燈油添得很滿，火光一動也不動。你低頭看自己的手，手上還捏著那枝抄四句話的筆，捏得太緊，手指上有一條凹下去的印子。",
+      "en": "Cyrus is silent. The flame stands still. You have been holding your pen so tightly that there is a line on your finger.",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那個字白掉了，就跑出去了嗎？白白的那個東西，牠會跑嗎？",
+      "en": "Did the white get out of the paper? Can it run?",
+      "next": "e16"
+    },
+    "e16": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "會。平常它走得很慢，一年只走幾步路。那一天，它用跑的。……第五塊牌子上寫的，是晚梨村。",
+      "en": "It can. Most years it only walks a few steps. That day it ran. And the fifth sign said Late Pear Village.",
+      "next": "e17"
+    },
+    "e17": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那個村子，那天晚上，有人在裡面睡覺嗎？",
+      "en": "Were there people sleeping in that village that night?",
+      "listen": "sleeping",
+      "next": "e18"
+    },
+    "e18": {
+      "type": "narration",
+      "text": "賽勒斯沒有看她，看著燈。他把燈芯調小了一點。",
+      "en": "He doesn't look at her. He looks at the lamp, and turns it down a little.",
+      "next": "e19"
+    },
+    "e19": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "六十四個。",
+      "en": "Sixty-four.",
+      "next": "e20"
+    },
+    "e20": {
+      "type": "ending",
+      "endingId": "five-signatures",
+      "title": "五個人都在假話底下簽了名",
+      "entry": "賽勒斯讓我坐在他從前坐的椅子上，說十五年前那個中午。五個人想把裁掉的那一頁寫回去，他寫：「一個也沒有少。」每個人都看出有一句不對，可是要說那一句，就得說出自己做錯的事，所以都簽了名。最後一個簽完，紙開始變白，白往晚梨村跑過去。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}

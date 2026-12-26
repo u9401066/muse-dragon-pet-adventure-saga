@@ -4532,6 +4532,40 @@
 - 立繪：neutral、gentle
 - 外觀：`a neat old seamstress in her seventies, white hair combed into a bun, small round glasses, dark green wool dress, apron pocket with needle and thread, holding a very small old linen shirt`
 
+### 莉亞 `lia`
+
+書塔最小的學徒。六歲，女，1.12 公尺。去年秋天才來，爸媽忘了自己開的是什麼店。
+
+- 臉與髮：圓臉，深褐色短髮剪得齊齊的，少兩顆門牙
+- 衣著：灰色學徒袍，太長，袖口用布帶打活結綁起來
+- 隨身物：坐在兩本疊起來的舊帳簿上，腳踩小木箱
+- 姿態與脾氣：寫一個字要站起來一次；寫好了自己笑
+- 關係：怕黑，賽勒斯讓她睡在走廊有燈的那一邊
+- 立繪：neutral、smile（沒有立繪前用 `girl`）
+- 外觀：`a tiny scribe apprentice girl of six, round face, short dark brown bob, two missing front teeth, oversized grey robe with sleeves tied by cloth ribbons, holding a quill too long for her`
+
+### 佩里 `perry`
+
+書塔的學徒，眼睛容易酸。十一歲，男，1.43 公尺。
+
+- 臉與髮：瘦臉，沙色捲髮，常常眨眼睛
+- 衣著：灰色學徒袍，袖口乾淨
+- 姿態與脾氣：很有禮貌，先把粥吞下去才說話；被問到抄了什麼，會很認真地想不起來
+- 關係：坐在諾拉從前的位子旁邊
+- 立繪：neutral（沒有立繪前用 `boy`）
+- 外觀：`a polite thin scribe apprentice boy of eleven, sandy curly hair, tired blinking eyes, neat grey robe, ink on his right forefinger`
+
+### 柔伊 `zoe`
+
+書塔的學徒，家裡的店忘了自己賣什麼。十二歲，女，1.48 公尺。
+
+- 臉與髮：鵝蛋臉，深色皮膚，黑髮包在一條藍頭巾裡
+- 衣著：灰色學徒袍，領口別著一顆綠色的舊鈕釦（招牌的顏色）
+- 姿態與脾氣：安靜，坐在柱子旁邊；想問的事會先在心裡放很久
+- 關係：每天抄十張，都在找有沒有一張寫到她家
+- 立繪：neutral、sad（沒有立繪前用 `girl`）
+- 外觀：`a quiet scribe apprentice girl of twelve, oval face, dark skin, black hair wrapped in a blue headscarf, neat grey robe with one old green button pinned at the collar`
+
 ### 約恩 `yorn`
 〈星塔〉。每年冬天都把桌子搬上二樓的老人。六十八歲，男，1.68 公尺。
 - 臉與髮：寬額頭，鼻子凍得紅紅的，白髮剪得很短
