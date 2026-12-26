@@ -256,7 +256,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "一月五日，席恩把那句話也釘上了木板：八個鈴，都沒有響。你們去看紙有沒有被風吹走。紙還夾得好好的，前面卻圍了一圈人在吵架。妮莎擠在最前面，兩手扠腰，氣得綁頭髮的紅毛線都鬆了。",
+      "text": "一月五日，席恩把那句話也釘上了木板：八個鈴，都沒有響，用手推又都會響。妮莎在底下加了一句：「八個鈴不會一起壞。」你們去看紙有沒有被風吹走，前面卻圍了一圈人在吵架。妮莎擠在最前面。",
       "next": "a02"
     },
     "a02": {
@@ -310,14 +310,14 @@
       "type": "line",
       "speaker": "dragon",
       "text": "「不是不可能」，就等於「真的是這樣」嗎？我覺得這兩句話差很多。",
-      "en": "How far is it from \"not impossible\" to \"true\"?",
+      "en": "Is \"not impossible\" the same as \"true\"? I think they are very different.",
       "next": "a08"
     },
     "a08": {
       "type": "line",
       "speaker": "nisha",
       "text": "那我們就來試試看！也掛八個鈴在屋頂上，等風停的那一天，看它們會不會一起不響！",
-      "en": "It is eight bells away! We can hang eight bells, too. When the wind stops, will they all be quiet together?",
+      "en": "Then let us try it! We can hang eight bells on a roof, too. When the wind stops, will they all be quiet together?",
       "listen": "quiet",
       "next": "a09"
     },
@@ -435,8 +435,8 @@
           "level": "interpret",
           "prompt": "魯本和艾克開的條件，都附上一句「不要說是我」。這句話最可能表示什麼？",
           "choices": [
-            "兩個人都怕對方來討自己的鈴",
-            "兩個人都不相信席恩寫的字據",
+            "他們怕對方知道了，會來討自己的鈴",
+            "他們答應過席恩，不能說出換鈴的事",
             "他們想關心對方，又不好意思",
             "他們約好要合開對方一個玩笑"
           ],
@@ -520,7 +520,13 @@
     },
     "b04": {
       "type": "narration",
-      "text": "爬屋頂掛鈴是大人的事。培林等到風小的時候，在腰上綁好繩子，踩著梯子上去。席恩拉緊繩子，魯本和艾克扶著梯子。你和妮莎站在院子另一頭，告訴他每個鈴該掛哪個方向。",
+      "text": "爬屋頂掛鈴是大人的事。可是那幾天風太大，梯子立不住，大家一等就是十天。妮莎說，奶奶答應的七天，要等鈴掛好才開始算。葛妲聽了，把嘴巴抿得更緊。",
+      "next": "b04b"
+    },
+    "b04b": {
+      "type": "narration",
+      "text": "一月十六日，風小了一點。培林在腰上綁好繩子，踩著梯子上去。席恩拉緊繩子，魯本和艾克扶著梯子。你和妮莎站在院子另一頭，告訴他每個鈴該掛哪個方向。",
+      "en": "On January 16, the wind is a little weaker. Perrin climbs the ladder with a rope around him. Sean holds the rope. You and Nisha tell him where each bell goes.",
       "next": "b05"
     },
     "b05": {
@@ -875,7 +881,7 @@
     },
     "d09": {
       "type": "narration",
-      "text": "伊沃看著她，看了很久，把圍巾拉下來一點，露出嘴巴。「我們兩個都在等，都不敢說，好笨喔。」他說。梅格笑了，笑著笑著，把臉埋進他的圍巾裡。伊沃彎下腰，把剩下的半團羊毛撿起來，雙手捧到席恩面前。",
+      "text": "伊沃看了媽媽很久，把圍巾拉下來一點。「我們兩個都在等，都不敢說，好笨喔。」他說。梅格笑了，笑著笑著，把臉埋進他的圍巾裡。伊沃把剩下的半團羊毛撿起來，雙手捧到席恩面前。",
       "next": "d09b"
     },
     "d09b": {
@@ -941,7 +947,7 @@
     "d14": {
       "type": "line",
       "speaker": "shipwright",
-      "text": "八個都要包？我可不想天天爬梯子。……有了！在布套上縫兩條長繩子，我站在地上拉就好。",
+      "text": "八個都要包？我可不想天天爬梯子。這樣吧，我在布套上縫兩條長繩子，站在地上拉就好。",
       "en": "Cover all eight? I am not climbing up there every day. Wait, I know! We can pull the covers with long ropes.",
       "next": "d15"
     },
@@ -1017,7 +1023,7 @@
     "e09": {
       "type": "line",
       "speaker": "shepherd",
-      "text": "我那年也跟你一樣，是被安靜吵醒的，後來就來了暴風。……來，快幫我趕羊。",
+      "text": "我那年也跟你一樣，是被安靜吵醒的，後來就來了暴風。你來得正好，快幫我趕羊。",
       "en": "It was the same for me that year. The quiet woke me up. Come and help me with the sheep.",
       "next": "e10"
     },
@@ -1029,8 +1035,8 @@
     "e11": {
       "type": "line",
       "speaker": "shepherd",
-      "text": "你們看！我早就——",
-      "en": "I always said...",
+      "text": "你們看，風一停，羊也不肯動，跟我說的一模一樣！我早就——",
+      "en": "Look! The wind stopped, and the sheep will not move, just as I said! I always said...",
       "next": "e12"
     },
     "e12": {
