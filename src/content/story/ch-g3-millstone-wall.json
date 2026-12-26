@@ -15,7 +15,7 @@
     "t01": {
       "type": "tale",
       "title": "出城",
-      "text": "九月二日早上，你們出了東門，路上的東西一樣一樣變白。\n\n不是下雪，也不是被太陽晒的。路標上的字淡了，橋頭的石碑空了。有個賣蘋果的人坐在推車旁邊，想不起自己要去哪一個市集。\n\n「書裡的字不見了，外面的東西也跟著忘了自己。」希爾薇說。\n\n你走到石碑前面，把那座橋的名字念出來。石碑亮了一下，像有人在裡面點了燈。賣蘋果的人站起來，拍了拍褲子：「對了，過了橋往左！」他送給你們三顆蘋果，幼龍一口氣吃掉兩顆。\n\n「要走很遠嗎？」幼龍從你身後探出頭來，嘴邊還沾著果皮。\n\n「不知道。」希爾薇說，「老師的派遣單上只寫著『出門認字』。先走到第一個忘得最多的地方吧。」\n\n中午，希爾薇在河邊煮了一鍋湯。你媽媽只教過她這一鍋，她也只會煮這一鍋。湯有一點焦，你還是喝了兩碗。\n\n你們沿著河往北走，走了一天一夜。河邊的水車本來應該吱呀吱呀地轉，現在一動也不動。山腳下有一座小鎮，屋頂上沒有炊煙。\n\n天還沒亮，鎮上卻已經有人起床了。",
+      "text": "九月二日早上，你們出了東門，路上的東西一樣一樣變白。\n\n不是下雪，也不是被太陽晒的。路標上的字淡了，橋頭的石碑空了。有個賣蘋果的人坐在推車旁邊，想不起自己要去哪一個市集。他坐了太久，最上面那幾顆蘋果都晒皺了。\n\n「書裡的字不見了，外面的東西也跟著忘了自己。」希爾薇說。\n\n你走到石碑前面，把那座橋的名字念出來。石碑亮了一下，像有人在裡面點了燈。賣蘋果的人站起來，拍了拍褲子：「對了，過了橋往左！我女兒在那邊等我！」他送給你們三顆蘋果，幼龍一口氣吃掉兩顆。推車走到橋中間，他還回頭喊：「下次請你們喝蘋果汁！」\n\n「要走很遠嗎？」幼龍從你身後探出頭來，嘴邊還沾著果皮。\n\n希爾薇拿出那張短短的紙。在她眼裡，那是一張白紙，所以由你來念：「歡迎每一位旅人。沿著河往北走，看見大水車就到了。鎮上的麵包，每天早上出爐。」\n\n「每天早上！」幼龍說，「那我們要在早上走到。」\n\n中午，希爾薇在河邊煮了一鍋湯。你媽媽只教過她這一鍋，她也只會煮這一鍋。湯有一點焦，你還是喝了兩碗。\n\n下午，你們經過一個小村子。有個老婆婆站在門口敲門，敲了很久，沒有人來開。原來那就是她自己的家。門牌上的字白了，她不敢隨便進去，隔壁的人也說不準，兩個人就在門口站了一個早上。你把門牌念給她聽，她才推開門，還回頭請你們進去坐。\n\n「這裡的人忘了門牌，剛才那個人忘了市集。」希爾薇一邊走一邊說，「不知道前面的鎮，忘了什麼。」\n\n天黑以後，你們在河邊的草棚裡睡了一下。希爾薇把毯子給你，自己坐在門口。她守了很多年的塔，坐著也睡得著。月亮升到頭頂，她叫醒你，你們又繼續走。\n\n就這樣，你們沿著河往北走，走了一天一夜。\n\n「水車！」幼龍先看見了。\n\n河邊立著一座好大的水車。它本來應該吱呀吱呀地轉，現在一動也不動，河水從木板旁邊流過去，推不動它。山腳下的小鎮黑黑的，屋頂上沒有炊煙。\n\n幼龍伸長脖子，用力吸了吸鼻子。「紙上不是說有麵包嗎？我什麼味道也沒聞到。」\n\n天還沒亮，鎮上卻已經有人起床了。遠遠的，有一盞小燈掛在很高的地方，往左邊移一點，停一下，又往左邊移一點。",
       "glossary": [
         {
           "word": "炊煙",
@@ -26,13 +26,13 @@
     },
     "n01": {
       "type": "narration",
-      "text": "銀脊山腳下的石磨鎮，從前靠一座大磨坊過日子。磨盤一轉，滿街都是麵包香。現在磨坊停了，街上冷冷清清，只有一位老人天天早起做同一件事。",
-      "en": "Every town has one thing that must not stop. In Millstone, it was the mill. Now the mill is still. Only one old man keeps working.",
+      "text": "銀脊山腳下的石磨鎮，從前靠一座大磨坊過日子。磨盤一轉，滿街都是麵包香。現在磨坊停了，麵包店的招牌也白了，街上冷冷清清，只有一位老人天天早起，做同一件事。",
+      "en": "Millstone had a big mill. In the morning, the streets smelled of bread. Now the mill is still. Only one old man gets up early to work.",
       "next": "n02"
     },
     "n02": {
       "type": "narration",
-      "text": "天還沒亮，他就提著墨桶，爬上糧倉前的木梯，把石牆上的五個大字重新描一遍。每個字都比人還高，寫的是「一百二十日」。",
+      "text": "他把小燈掛在木梯上，提著墨桶爬上去，把糧倉石牆上的五個大字重新描一遍。每個字都比人還高，寫的是「一百二十日」。",
       "en": "The sun is not up yet. The old man climbs a ladder. He paints five big words on the wall. They say: one hundred and twenty days.",
       "next": "n03"
     },
@@ -40,7 +40,7 @@
       "type": "line",
       "speaker": "thomas",
       "text": "你問我，一百二十日是什麼意思？我也想知道。我忘了這是誰寫的，也忘了為什麼要寫。我只記得它很重要，不能讓它淡掉，所以每天早上都來描一遍。",
-      "en": "What day is it for? I want to know, too. I only know this. I must paint it every morning.",
+      "en": "You ask me about the words? I forgot who wrote them. I forgot why. I only know this. I must paint them every morning.",
       "listen": "morning",
       "next": "n03a"
     },
@@ -69,24 +69,62 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "如果是在數日子，昨天寫一百二十，今天就應該改成一百一十九。可是老師傅每天描的，都是同一個數字。",
+      "next": "s01"
+    },
+    "s01": {
+      "type": "narration",
+      "text": "天亮了，街上的門一扇一扇打開。一個男人坐在攤子後面，舉著一塊白木板，問每一個走過去的人：「請問，我是賣什麼的？」幼龍跑過去，在他的布袋上舔了一口，五官都皺在一起。",
+      "en": "The sun is up. A man holds up a white sign. \"What do I sell?\" he asks everyone. The little dragon licks his bag. It makes a face.",
+      "next": "s02"
+    },
+    "s02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "是鹽！你是賣鹽的！呸，好鹹！",
+      "en": "Salt! You sell salt! Yuck!",
+      "next": "s03"
+    },
+    "s03": {
+      "type": "narration",
+      "text": "麵包店門口站著一位老婆婆，手上提著空籃子。她是第一個，後面卻沒有別人。她說：「我記得每天早上都要來這裡排隊。排了三天，怎麼還沒有輪到我？」",
+      "en": "An old woman stands at the bread shop. Her basket is empty. \"I have been here for three days,\" she says. \"When is it my turn?\"",
+      "next": "s04"
+    },
+    "s04": {
+      "type": "narration",
+      "text": "你把白招牌上的字念出來：「麵包店，天亮開門。」招牌亮了一下，字又回來了。老婆婆推開門，裡面的烤爐是冷的，麵粉缸也空了，連缸底都刮得乾乾淨淨。",
+      "en": "You read the white sign. The words come back. The old woman opens the door. The oven is cold. There is no flour at all.",
+      "next": "s05"
+    },
+    "s05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "水車不轉，磨坊就停了。磨坊停了，就沒有麵粉，也沒有麵包。鎮上的人自己還沒發現，他們快要餓肚子了。",
+      "en": "No mill, no flour. No flour, no bread. These people will be hungry soon. They do not know it yet.",
+      "next": "s06"
+    },
+    "s06": {
+      "type": "narration",
+      "text": "你們趕快回到糧倉。老人描完了四個字，正在描最後的「日」。希爾薇抬起頭，對著梯子上面問話。",
+      "en": "You run back to the old man. He is painting the last word now. Sylvie looks up at him.",
       "next": "n03e"
     },
     "n03e": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "那麼，今年的麥子夠吃幾天呢？",
-      "en": "How many days of wheat do you have this year?",
+      "text": "老師傅，糧倉裡還有麥子嗎？今年的麥子，夠大家吃幾天呢？",
+      "en": "Sir, is there any wheat in there? How many days can the town eat?",
       "next": "n03f"
     },
     "n03f": {
       "type": "narration",
-      "text": "一個穿深藍罩袍的老人牽著狗走過，聽見了，笑著說：「還在算啊？這種事，交給衡塔就好。」街上的人也都笑了。",
+      "text": "老人還沒回答，一個穿深藍罩袍的老先生牽著狗走過來，笑著說：「還在算啊？這種事，交給衡塔就好。」旁邊的人聽了，也都跟著笑。",
       "en": "An old man in a blue robe walks by with his dog. \"Still counting? Leave it to the Scale Tower.\" The people laugh.",
       "next": "n03g"
     },
     "n03g": {
       "type": "narration",
-      "text": "湯瑪沒有笑。他把刷子放進墨桶，又描了一筆。",
+      "text": "梯子上的老人沒有笑。他把刷子放進墨桶，又描了一筆。",
       "en": "The old man on the ladder does not laugh. He paints one more line.",
       "next": "n04"
     },
@@ -185,10 +223,10 @@
           "level": "infer",
           "prompt": "牆上的數字後來不對了，是什麼原因？",
           "choices": [
-            "葛蘭大人寫字那天就算錯了",
-            "鎮上人變多，每天吃掉的麥子也變多",
-            "鎮長後來把數字改掉了",
-            "秋收的麥子其實沒有三百六十袋"
+            "葛蘭大人那天就算錯了",
+            "人變多了，每天吃得比較多",
+            "鎮長後來把數字改掉",
+            "秋收的麥子沒有那麼多"
           ],
           "answer": 1,
           "explanation": "看這兩句：「從那天起，鎮上每天要吃五袋麥子」、「後來人變多了，數字卻沒有跟著變」。信裡也說「您落筆的那天，它是對的」，可見一開始沒有算錯。"
@@ -297,28 +335,28 @@
     },
     "n07c": {
       "type": "narration",
-      "text": "湯瑪正說著，磨坊那邊忽然傳來「咚」的一聲，連墨桶裡的墨都震出了波紋。接著又是一聲，比剛才更近，像有一個很重的東西，正一步一步走過來。",
-      "en": "The town is quiet now. Then there is a big sound from the mill. Boom. It is coming closer.",
+      "text": "街上靜靜的。磨坊那邊忽然傳來「咚」的一聲，連墨桶裡的墨都震出了波紋。接著又是一聲，比剛才更響，像有一個很重的東西關在裡面，走過來，又走過去。",
+      "en": "The street is quiet. Then there is a big sound from the mill. Boom. Boom. Something heavy is walking inside.",
       "next": "n07d"
     },
     "n07d": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你們聽，那是腳步聲！地都在震，那個東西一定比房子還重。牠好像往我們這邊走過來了！",
-      "en": "Listen! Those are footsteps! The ground is shaking. It must be very heavy. It is coming here!",
+      "text": "你們聽，那是腳步聲！地都在震，那個東西一定比房子還重。牠想要出來！",
+      "en": "Listen! Those are footsteps! The ground is shaking. It is very heavy, and it wants to come out!",
       "next": "n07e"
     },
     "n07e": {
       "type": "narration",
       "text": "一位婦人從磨坊那頭跑過來，圍裙上全是麵粉，跑得上氣不接下氣。她是在磨坊做事的蘿絲。",
-      "en": "Rose runs down the street. There is flour on her apron.",
+      "en": "A woman runs from the mill. There is flour all over her. Her name is Rose. She works there.",
       "next": "n07e2"
     },
     "n07e2": {
       "type": "line",
       "speaker": "rose",
       "text": "快躲開！磨坊裡的石牛瘋了，牠在裡面轉了一整夜，停不下來！門閂已經被牠撞斷，我用橫木頂住門，現在連橫木也裂了！",
-      "en": "The mill door is broken! It walked around all night. I cannot stop it!",
+      "en": "Get back! The stone ox walked around all night. It cannot stop! It broke the lock. I put a big log on the door, and that is breaking, too!",
       "listen": "door",
       "next": "n07f"
     },
@@ -376,11 +414,58 @@
       "text": "你好好休息吧。今年的麥子，我們自己來磨。",
       "en": "You can rest now. We will make the flour this year.",
       "listen": "rest",
+      "next": "r01"
+    },
+    "r01": {
+      "type": "narration",
+      "text": "吱呀——吱呀——河邊的大水車也動了。它停了太久，轉第一圈的時候，還甩下來一大團水草，剛好掉在幼龍頭上。",
+      "en": "The big water wheel turns again! A lot of wet grass falls off. It lands on the little dragon's head.",
+      "next": "r02"
+    },
+    "r02": {
+      "type": "narration",
+      "text": "希爾薇想起包包裡那張短短的紙。她拿出來一看，這次連她也看得見上面的字了。蘿絲湊過來，才看了一眼就叫出聲。",
+      "en": "Sylvie takes out the short paper. Now she can see the words, too! Rose looks at it. She gives a shout.",
+      "next": "r03"
+    },
+    "r03": {
+      "type": "line",
+      "speaker": "rose",
+      "expr": "surprised",
+      "text": "「鎮上的麵包，每天早上出爐」，這是我寫的啊！我貼在南邊的路口，怎麼會跑到你們那裡去？",
+      "en": "I wrote this! I put it up by the south road. How did you get it?",
+      "next": "r04"
+    },
+    "r04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "它被風吹到城外，有人撿到了。那時候上面的字都不見了，是補頁人念出來的，我們就跟著它一路走到這裡。",
+      "en": "The wind took it to the city. The words were gone. Our friend here read it to us. So we came.",
+      "next": "r05"
+    },
+    "r05": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "難怪這麼久都沒有客人來，我還以為是我烤得不好吃。可是……上面寫每天早上有麵包，今天早上沒有。真對不起。",
+      "en": "So that is why nobody came! I thought my bread was bad. But there is no bread this morning. I am sorry.",
+      "next": "r06"
+    },
+    "r06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "沒關係，我可以等到中午。中午不行的話，下午也可以。",
+      "en": "That is fine. I can wait until noon.",
+      "next": "r07"
+    },
+    "r07": {
+      "type": "narration",
+      "text": "蘿絲笑了。她說石牛轉了一整夜，磨出來的麵粉堆得比她的膝蓋還高，中午一定有麵包。排了三天的老婆婆聽見了，馬上提著籃子，站到磨坊門口去。",
+      "en": "Rose laughs. The ox made flour all night! There will be bread at noon. The old woman picks up her basket. She is first in line again.",
       "next": "n10b"
     },
     "n10b": {
       "type": "narration",
-      "text": "大家知道沒事了，把窗子一扇一扇推開。其中一扇窗裡，有個女人輕輕唱起歌來。鎮上的人都停下手邊的事，靜靜地聽。",
+      "text": "街上的窗子一扇一扇推開，大家都探出頭來看。其中一扇窗裡，有個女人輕輕唱起歌來。鎮上的人停下手邊的事，靜靜地聽。",
       "en": "The windows open one by one. A woman is singing softly. Everyone stops and listens.",
       "next": "n10c"
     },
@@ -482,7 +567,7 @@
     },
     "n12d": {
       "type": "narration",
-      "text": "中午，蘿絲端來一鍋熱湯，大家就坐在糧倉的石階上吃。小布搶到最大的一塊麵包，掰成兩半，一半分給幼龍。湯瑪捧著碗，大口大口地喝，他說好久沒有覺得湯這麼好喝了。",
+      "text": "中午，蘿絲端來一鍋熱湯和剛出爐的麵包，大家就坐在糧倉的石階上吃。小布搶到最大的一塊麵包，掰成兩半，一半分給幼龍。湯瑪捧著碗，大口大口地喝，他說好久沒有覺得湯這麼好喝了。",
       "en": "At noon, Rose brings hot soup. The boy takes the biggest bread. He gives half to the little dragon.",
       "next": "n12e"
     },
@@ -534,6 +619,12 @@
       "speaker": "thomas",
       "text": "信塞在牆縫裡，當然沒有人回。那我就重寫一封。這一次，我要親手把信交給信使，看著他騎馬出發。",
       "en": "The letter was in the wall, so nobody answered. I will write a new one. This time, I will watch it go.",
+      "next": "n13c1"
+    },
+    "n13c1": {
+      "type": "narration",
+      "text": "中午，蘿絲送來剛出爐的麵包。小布搶到最大的一塊，掰成兩半，一半分給幼龍。湯瑪一手拿麵包，一手想著怎麼寫信，結果把木炭當成麵包，咬了一口。",
+      "en": "At noon, Rose brings hot bread. The boy gives half of his to the little dragon. Thomas is thinking about his letter. He bites his black stick, not his bread!",
       "next": "n13d"
     },
     "n13d": {
