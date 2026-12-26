@@ -136,9 +136,9 @@
     "a05": {
       "type": "line",
       "speaker": "hagen",
-      "text": "……我替他收了一輩子的圖，從來沒有看過他拼這一張。他拼得好像每天都在拼。",
-      "en": "I have looked after his maps all my life. I never saw him do this one. He does it like something he does every day.",
-      "listen": "life",
+      "text": "……我跟了他三十四年，從來沒有看過他拼圖。他拼得好像每天都在拼。",
+      "en": "I served him for thirty-four years. I never saw him put a map together. He does it like something he does every day.",
+      "listen": "together",
       "next": "m1"
     },
     "m1": {
@@ -588,8 +588,8 @@
     "c20": {
       "type": "line",
       "speaker": "hagen",
-      "text": "十七年了，他煮湯都是照人數多煮。我一直以為，他就是喜歡煮多一點。",
-      "en": "For seventeen years, he has made too much soup. I thought he just liked to make a lot.",
+      "text": "塔裡的人說，他每次煮湯都會多煮，誰也勸不動。……大家一直以為，他就是喜歡煮多一點。",
+      "en": "People here say he always makes too much soup. They thought he just liked to make a lot.",
       "listen": "soup",
       "next": "d01"
     },
@@ -676,15 +676,15 @@
     },
     "d08a": {
       "type": "narration",
-      "text": "你從口袋裡再拿出另一張，是前天他自己寫的新命令，字還很黑。最後一句是：「天黑以前少了一個，不要等天亮，去找。」你把兩張並排放在桌上，一張十年前，一張前天，最後一橫都往上翹。",
-      "en": "You took out another paper, his new order from this week. \"If one is missing at dark, do not wait for morning. Go and find him.\" You put them next to each other. The writing was the same.",
+      "text": "你再拿出另一張，是昨天他自己寫的新命令。最後一句是：「天黑以前少了一個，不要等天亮，去找。」你把兩張並排放在桌上。一張是十年前想的，一張是昨天想的，怕的都是同一件事。",
+      "en": "You took out another paper, yesterday's new order. \"If one is missing at dark, do not wait for morning. Go and find him.\" You put them next to each other. The words were different, but they were afraid of the same thing.",
       "listen": "missing",
       "next": "t02"
     },
     "t02": {
       "type": "tale",
       "title": "我不贊成",
-      "text": "羅德沒有馬上說話。\n\n他把兩張紙都拿過去，一張一張，自己又看了一次。外面的蟲叫得很響。蠟燭燒了一截，哈根走過來，換了一根新的，再走回門邊去站好。\n\n「少了一個，不准關門。」他說，「這是誰……」他停下來，自己搖了搖頭，「是我。你們說過了。」\n\n「是您。」哈根說。\n\n「那我為什麼關門？」\n\n哈根的喉嚨動了一下。「那一夜白追過來了，元帥。不關，整個國家都要沒有了。您關的時候，跟它說，先關著，天亮再開。」\n\n「後來呢？」\n\n「後來……」哈根說，「天亮了很多次。」\n\n羅德坐在椅子上，坐了很久。他把手伸進衣領裡，拉出一條細細的皮繩，繩子上掛著一把鑰匙。鐵的，很長，齒都磨圓了。你看見他的胸口有一道印子，跟鑰匙的形狀一樣，掛了十五年，皮膚都認得它了。\n\n「這個，」他說，「我每天早上摸到，都不知道是開哪裡的。我想，丟了會不會有人找，所以一直掛著。」\n\n「是梨坡關的。」哈根說。\n\n「梨坡關。」他跟著念，念得很生。他把皮繩從頭上拿下來，鉤到耳朵，他自己解開。他把鑰匙放在你的手心，沒有放開，他的手包著你的手，很大，很粗，暖暖的。\n\n「我不贊成。」他說。\n\n你抬起頭看他。\n\n「我不贊成。」他又說了一次，一個字一個字說，好像怕自己明天就忘了，要趁今天說清楚，「裡面看不見路，喊了也沒有人應。會走路的進去，也沒有出來。你今年十三歲。你比那個孩子還小四歲。你問我一百次，我都是這一句。」\n\n「那您為什麼……」\n\n「因為紙上寫，少了，就去找。」他說，「紙上沒有寫，要我贊成。」\n\n小龍把頭從你背後伸出來，看看他，又看看你。\n\n「去的人，要回來。」羅德說，「你答應我。不要說不會少。說你會回來。」\n\n你張開嘴巴。你在路上答應過好多人好多事，有的做到了，有的晚了一天。你把手上的鑰匙握緊，它被他掛得好暖。\n\n「我會回來。」你說，「我們去幾個，就回來幾個。我會數。」\n\n他這才把手放開。他放得很慢，先是小指頭，再來是別的指頭，最後才是大拇指。",
+      "text": "羅德沒有馬上說話。\n\n他把兩張紙都拿過去，一張一張，自己又看了一次。外面的蟲叫得很響。蠟燭燒了一截，哈根走過來，換了一根新的，再走回門邊去站好。\n\n「少了一個，不准關門。」他說，「這是誰……」他停下來，自己搖了搖頭，「是我。你們說過了。」\n\n「是您。」哈根說。\n\n「那我為什麼關門？」\n\n哈根的喉嚨動了一下。「那一夜白追過來了，元帥。不關，整個國家都要沒有了。您關的時候，跟它說，先關著，天亮再開。」\n\n「後來呢？」\n\n「後來……」哈根說，「天亮了很多次。」\n\n羅德坐在椅子上，坐了很久。他把手伸進衣領裡，拉出一條細細的皮繩，繩子上掛著一把鑰匙。鐵的，很長，齒都磨圓了。你看見他的胸口有一道印子，跟鑰匙的形狀一樣，掛了十五年，皮膚都認得它了。\n\n「這個，」他說，「我每天早上摸到，都不知道是開哪裡的。我想，丟了會不會有人找，所以一直掛著。」\n\n「是梨坡關的。」哈根說。\n\n「梨坡關。」他跟著念，念得很生。他把皮繩從頭上拿下來，鉤到耳朵，他自己解開。他把鑰匙放在你的手心，沒有放開，他的手包著你的手，很大，很粗，暖暖的。\n\n「我不贊成。」他說。\n\n你抬起頭看他。\n\n「我不贊成。」他又說了一次，一個字一個字說，好像怕自己明天就忘了，要趁今天說清楚，「裡面看不見路，喊了也沒有人應。會走路的進去，也沒有出來。你幾歲？」\n\n「十三。」\n\n「傑米那年十七。」哈根在門邊說，聲音很輕。\n\n「你比他還小四歲。」羅德說，「你問我一百次，我都是這一句。」\n\n「那您為什麼……」\n\n「因為紙上寫，少了，就去找。」他說，「紙上沒有寫，要我贊成。」\n\n小龍把頭從你背後伸出來，看看他，又看看你。\n\n「去的人，要回來。」羅德說，「你答應我。不要說不會少。說你會回來。」\n\n你張開嘴巴。你在路上答應過好多人好多事，有的做到了，有的晚了一天。你把手上的鑰匙握緊，它被他掛得好暖。\n\n「我會回來。」你說，「我們去幾個，就回來幾個。我會數。」\n\n他這才把手放開。他放得很慢，先是小指頭，再來是別的指頭，最後才是大拇指。",
       "glossary": [
         {
           "word": "不贊成",
@@ -695,7 +695,7 @@
     },
     "d09": {
       "type": "narration",
-      "text": "哈根送你們到樓梯口。他說，十五年來，每年都有人來求這把鑰匙，有的哭，有的罵，元帥一次也沒有給過。他搓了搓光光的頭，從你的領子後面變出一顆豆子，這次沒有掉。",
+      "text": "哈根送你們到樓梯口。塔裡的人告訴過他，十五年來，每年都有人來求這把鑰匙，有的哭，有的罵，元帥一次也沒有給過。他搓了搓光光的頭，從你的領子後面變出一顆豆子，這次沒有掉。",
       "en": "Hagen walked you to the stairs. \"Every year, people asked him for that key,\" he said. \"He never gave it to anyone.\" Then he took a bean from behind your collar, and this time it did not fall.",
       "listen": "collar",
       "next": "d10"
@@ -827,8 +827,8 @@
     },
     "d13": {
       "type": "narration",
-      "text": "那天早上，送命令的騎士從北邊回來。這一次他的袋子裡沒有命令，只有信。有一封是給你的，是學徒庭的老師寫的。她的字還是那樣，「的」字的最後一點，總是點得特別遠。",
-      "en": "That morning, the rider came back from the north. There was a letter for you. It was from your teacher in Everlight.",
+      "text": "你們幫愛爾莎重新量河，又住了幾天。八月十九日，送命令的騎士從北邊回來，這次袋子裡只有信。有一封是學徒庭的老師寫給你的，她的「的」字，最後一點總是點得特別遠。",
+      "en": "You stayed a few more days and helped Elsa measure the river again. On August 19th, the rider came back from the north. There was a letter for you. It was from your teacher in Everlight.",
       "listen": "teacher",
       "next": "p02"
     },

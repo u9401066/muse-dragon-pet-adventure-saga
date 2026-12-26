@@ -126,8 +126,8 @@
     "a05": {
       "type": "line",
       "speaker": "tilly",
-      "text": "你不佔位子，你睡在他的腳上。……好，然後呢？每個地方有幾個人，你怎麼知道？",
-      "en": "You sleep on his feet, so you don't need a seat. But how do you know how many people live in each place?",
+      "text": "你不佔位子。你睡走道，大家的腳都放在你肚子上取暖。……好，然後呢？每個地方有幾個人，你怎麼知道？",
+      "en": "You sleep on the floor and keep our feet warm, so you don't need a seat. But how do you know how many people live in each place?",
       "listen": "feet",
       "next": "a06"
     },
@@ -447,8 +447,8 @@
     },
     "b13": {
       "type": "narration",
-      "text": "下午兩點，你寫到第二十三條線。後面還有兩個名字沒有寫。一個是瑪莎，會煮湯，會照顧人。一個是碼頭最外面那一間的老婆婆。她跟你說過，她坐著睡就可以了。",
-      "en": "There were only two lines left. One name was Martha. One was the old net-maker, who said she could sleep sitting up.",
+      "text": "下午兩點，只剩兩條線。最後一條，你早就留給會打燈語的人了，所以第二十三條只能寫一個。瑪莎會煮湯，會照顧人。碼頭最外面那一間的老婆婆跟你說過，她坐著睡就可以了。",
+      "en": "Only two lines were left, and you were saving the last one for someone who could read the lights. So it was Martha, or the old net-maker, who said she could sleep sitting up.",
       "listen": "sitting",
       "next": "b14"
     },
@@ -494,7 +494,7 @@
     },
     "b16": {
       "type": "narration",
-      "text": "最後一條線你想都沒有想。蒂莉會打燈語，會划船，十三歲，認得每一家人。每一個理由都對，誰來看都會同意。你寫下她的名字，把筆放下，手指黑得像煤炭。二十四個，寫完了。",
+      "text": "最後一條線，你早就想好了。蒂莉會打燈語，會划船，十三歲，認得每一家人。每一個理由都對，誰來看都會同意。你寫下她的名字，把筆放下，手指黑得像煤炭。二十四個，寫完了。",
       "en": "The last line was easy. Tilly can read the lights, and she can row. You wrote her name. Twenty-four. Finished.",
       "listen": "Finished",
       "next": "o1"

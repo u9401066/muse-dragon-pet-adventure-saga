@@ -42,10 +42,10 @@
       "objective": "布蘭說，塔門旁邊的碑上，有一個字怪怪的。去看看"
     },
     {
-      "object": "sylvie-home",
+      "object": "oath-stone",
       "at": "b01",
       "until": "c01",
-      "objective": "有人站在塔門口。走過去"
+      "objective": "雨還沒有停，天快黑了。在碑旁邊，陪布蘭再等一會兒"
     },
     {
       "object": "board",
@@ -83,24 +83,7 @@
       ],
       "talk": [
         "守門的人每天早上都要看一眼這塊碑，再開始站哨。碑擦得很乾淨，連背面都擦過。"
-      ],
-      "later": [
-        "「我在，人就在。」「人」字刻得很深，手指放進去，剛好摸到底。"
       ]
-    },
-    {
-      "id": "sylvie-home",
-      "kind": "npc",
-      "sprite": "sylvie",
-      "name": "希爾薇",
-      "at": [
-        21,
-        11
-      ],
-      "talk": [
-        "你們先去忙，我不走。我就在這裡。"
-      ],
-      "when": "before"
     },
     {
       "id": "tower-crowd",
@@ -189,6 +172,13 @@
     }
   ],
   "changes": [
+    {
+      "object": "oath-stone",
+      "talk": [
+        "「我在，人就在。」「人」字刻得很深，手指放進去，剛好摸到底。",
+        "是誰把它改掉的，到現在還是沒有人知道。布蘭每天早上照樣擦一遍，連背面也擦。"
+      ]
+    },
     {
       "object": "bran",
       "talk": [
@@ -315,8 +305,8 @@
     },
     "a10a": {
       "type": "narration",
-      "text": "你用身體擋著雨，把整塊碑描在手札上，連墨水滴下來的那一點也描了。寫的人不知道是誰，為什麼要改，也不知道。你在旁邊寫了日期，畫了一個問號，才把筆收起來。",
-      "en": "You copied the stone into your notebook, with the date and a question mark. You did not know who had changed it, or why.",
+      "text": "你用身體擋著雨，把整塊碑描在手札上，連墨水滴下來的那一點也描了。你在旁邊寫了日期，畫了一個問號，才把筆收起來。",
+      "en": "You copied the stone into your notebook, even the small black drop at the bottom. You wrote the date and a question mark next to it.",
       "listen": "question",
       "next": "a11"
     },
@@ -372,6 +362,29 @@
       "text": "小龍說算。你也說算。布蘭點點頭，把盾牌從頭上拿下來，掛到碑上面，不讓雨淋到那個字。他自己站在雨裡，頭髮貼在額頭上，好像覺得這樣比較對。",
       "en": "You both said yes. Bran nodded. He took his shield and put it over the stone to keep it dry. Then he stood there in the rain.",
       "listen": "dry",
+      "next": "a16a"
+    },
+    "a16a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那是誰改的？為什麼要改？",
+      "en": "Who changed it? Why?",
+      "listen": "changed",
+      "next": "a16b"
+    },
+    "a16b": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "我問過。從前守門的，塔裡的老人，刻石頭的師傅，我一個一個問。沒有人知道，簿子上也查不到。",
+      "en": "I asked. I asked the old guards, the old people in the tower, and the stonecutter. No one knows. It is not in any book.",
+      "listen": "asked",
+      "next": "a16c"
+    },
+    "a16c": {
+      "type": "narration",
+      "text": "你把手札拿出來，寫下碑上原來的字、改過的字和今天的日期。寫到「誰改的」，你停了一下，看看布蘭。他搖搖頭。你沒有亂猜，留了一整行空白給它，才把手札合起來。",
+      "en": "You wrote down the old word, the new word and the date. Then you came to \"Who changed it?\" Bran shook his head. You did not guess. You left that line empty.",
+      "listen": "empty",
       "next": "b01"
     },
     "b01": {
@@ -420,15 +433,15 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "……有。中午吃了一塊餅乾，用葉子包著的，放在人家的門檻上。",
-      "en": "Yes. At noon, I ate a cookie. Someone had left it at a door, with a leaf around it.",
+      "text": "……有。中午吃了最後半塊餅乾。有人用葉子包著，放在人家的門檻上，我留了好多天。",
+      "en": "Yes. At noon, I ate the last half of a cookie. Someone had left it at a door, under a leaf. I kept it for days.",
       "listen": "leaf",
       "next": "b07"
     },
     "b07": {
       "type": "narration",
-      "text": "你記得那塊餅乾。你放在第三個村子的門檻上，那天是八月初。都過了二十幾天，一定硬得像瓦片。她看著你的臉，知道是你了，就笑起來，笑到一半，用手背擦了一下眼睛。",
-      "en": "You remembered that cookie. You had left it there at the start of August! It must have been as hard as a stone. She looked at you and knew. She laughed, and then she wiped her eyes.",
+      "text": "你記得那塊餅乾。你放在第四個村子的門檻上，最後一戶。都二十天了，一定硬得像瓦片。她看著你的臉，知道是你了，就笑起來，笑到一半，用手背擦了一下眼睛。",
+      "en": "You remembered that cookie. You had left it at the last door of the fourth village, twenty days ago! It must have been as hard as a stone. She looked at you and knew. She laughed, and then she wiped her eyes.",
       "listen": "cookie",
       "next": "b08"
     },
@@ -450,8 +463,8 @@
     },
     "b10": {
       "type": "narration",
-      "text": "那一頁上只有兩個字，寫得太用力，紙都凸起來了。你說，這是路塔的羅德用手指走出來的，寫下來以後沒有不見。你十四天前就想拿給她了，可是不知道她在哪裡。",
-      "en": "There were only two words on the page. You told her how Rhodes had found them with his finger. \"I wanted to give them to you fourteen days ago,\" you said. \"But I did not know where you were.\"",
+      "text": "那一頁上只有兩個字，寫得太用力，紙都凸起來了。你說，這是路塔的羅德用手指走出來的，寫下來以後沒有不見。你十五天前就想拿給她了，可是不知道她在哪裡。",
+      "en": "There were only two words on the page. You told her how Rhodes had found them with his finger. \"I wanted to give them to you fifteen days ago,\" you said. \"But I did not know where you were.\"",
       "listen": "finger",
       "next": "b11"
     },
@@ -562,7 +575,7 @@
     "p01": {
       "type": "passage",
       "title": "重抄的告示",
-      "text": "告全國的人：\n\n　　字一天比一天白。照現在的樣子，《王國編年史》到明年八月，就會白到最後一頁。\n\n　　書為什麼會白？因為書裡有錯。\n\n　　三百九十八年，有人把一張藥方上的「三匙」抄成「三碗」。只錯一個字，三十三個人喝了，在床上躺了十天。\n\n　　一個字就會這樣，何況各地還有幾千本簿子。星塔的火，十次裡錯了七次。衡塔的麥子讓大家自己數，少了九袋。海邊打燈，三十七家有三十七種打法。每個人都很用心，還是錯了。\n\n　　所以，不可以再讓大家各寫各的。\n\n　　從今年九月起，全國的書都收進書塔，由一個人從頭重抄，一個字也不漏，一個字也不錯。沒有錯的書，就沒有東西可以刮。等書抄完，大家就可以安心睡覺，不必再害怕。\n\n　　請各地把簿子送來。請四座塔，把該拿出來的拿出來。\n\n　　　　　　　　　書塔　賽勒斯",
+      "text": "告全國的人：\n\n　　字一天比一天白。照現在的樣子，《王國編年史》到明年八月，就會白到最後一頁。\n\n　　書為什麼會白？因為書裡有錯。\n\n　　三百九十八年，有人把一張藥方上的「三匙」抄成「三碗」。只錯一個字，三十三個人喝了，在床上躺了十天。\n\n　　一個字就會這樣，何況各地還有幾千本簿子。星塔的火，十二次裡錯了八次。衡塔的麥子讓大家自己數，少了九袋。海邊打燈，三十七家有三十七種打法。每個人都很用心，還是錯了。\n\n　　所以，不可以再讓大家各寫各的。\n\n　　從今年九月起，全國的書都收進書塔，由一個人從頭重抄，一個字也不漏，一個字也不錯。沒有錯的書，就沒有東西可以刮。等書抄完，大家就可以安心睡覺，不必再害怕。\n\n　　請各地把簿子送來。請四座塔，把該拿出來的拿出來。\n\n　　　　　　　　　書塔　賽勒斯",
       "questions": [
         {
           "id": "m6-beside-the-gate-p01-1",
@@ -606,7 +619,7 @@
         {
           "id": "m6-beside-the-gate-p01-4",
           "level": "infer",
-          "prompt": "「十次裡錯了七次」「少了九袋」，你都在場，知道這些數目是真的。它們有什麼一樣的地方？",
+          "prompt": "「十二次裡錯了八次」「少了九袋」，你都在場，知道這些數目是真的。它們有什麼一樣的地方？",
           "choices": [
             "都是同一天裡面發生的事情",
             "都是有人故意寫錯，想騙大家",
@@ -614,7 +627,7 @@
             "都只寫了壞掉的那一半"
           ],
           "answer": 3,
-          "explanation": "錯七次，還有三次是對的。少九袋，是大家自己背回來三十一袋以後，才剩下的數目。數目沒有騙人，可是只給你看一半。"
+          "explanation": "錯八次，還有四次是對的。少九袋，是大家自己背回來三十一袋以後，才剩下的數目。數目沒有騙人，可是只給你看一半。"
         }
       ],
       "next": "c02"

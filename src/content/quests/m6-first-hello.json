@@ -913,7 +913,7 @@
     },
     "d04": {
       "type": "narration",
-      "text": "她把簿子還給你，叫你收好，這一本不用再重抄了。你又從手札裡拿出一疊拓印，是四年來在舊石頭上抄的。每一塊後面都磨掉了，字最多的那一塊，看得出 LONG LIVE。你想，海語的事要問她。",
+      "text": "她把簿子還給你，叫你收好，這一本不用再重抄了。你又從手札裡拿出一疊拓印，是四年來在舊石頭上抄的。後面都磨掉了，字最多的那一塊，看得出 LONG LIVE。你想，海語的事要問她。",
       "en": "You took some papers from your notebook. For four years, you had copied words from old stones. The ends were all gone. \"What does this say?\" you asked.",
       "listen": "copied",
       "next": "d05"
