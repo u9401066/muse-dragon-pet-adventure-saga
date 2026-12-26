@@ -558,6 +558,21 @@
       "text": "葛妲看著魯本，魯本看著葛妲。兩個人隔著一道牆，吵了十六年，原來誰都沒有記錯，他們說的是兩個不同的晚上。",
       "en": "They looked at each other. For sixteen years, they had talked about two different nights.",
       "listen": "different",
+      "next": "d06b"
+    },
+    "d06b": {
+      "type": "line",
+      "speaker": "ruben",
+      "expr": "sad",
+      "text": "所以我們兩個都沒有錯？那我這十六年是在吵什麼？好虧喔！",
+      "en": "So we were both right? Then why did we fight for sixteen years? What a waste!",
+      "next": "d06c"
+    },
+    "d06c": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "我也不高興。不然換一件事吵。你家的牆，往我這邊歪了半步。",
+      "en": "I am not happy, either. Let us fight about a new thing. Your wall is half a step on my side.",
       "next": "d07"
     },
     "d07": {
