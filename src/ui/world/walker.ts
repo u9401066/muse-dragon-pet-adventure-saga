@@ -71,6 +71,8 @@ export class Party {
   private rest = 0;
   private toward: [number, number] = [0, 1];
   private shades: Phaser.GameObjects.Image[];
+  lift?: (x: number, y: number) => number;
+  ringStrength = 1;
   private rings: Halo[];
   /** 幼龍聞到東西的地方；有值時牠先跑去那裡 */
   lure: { x: number; y: number } | null = null;
@@ -160,7 +162,14 @@ export class Party {
     this.dragon.scaleY = this.dragon.scaleX * (this.still || held ? 1 : 1 + Math.sin(this.scene.time.now / (pause.gesture === 'rest' ? 540 : 260)) * 0.02);
     if (attire.resting) { this.dragon.setVisible(false); this.shades[1]!.setVisible(false); }
     this.follow(dt);
-    [this.hero, this.dragon, this.guide].forEach((who, i) => this.rings[i]!.update(who.x, who.y - 1, who.y - 2, i === 0, who.visible && who.alpha > 0.5, 0));
+    [this.hero, this.dragon, this.guide].forEach((who, i) => {
+      const rise = this.lift?.(who.x, who.y) ?? 0;
+      if (this.lift && who.displayHeight) {
+        who.setOrigin(who.originX, PERSON_FOOT + rise / who.displayHeight);
+        this.shades[i]!.y -= rise;
+      }
+      this.rings[i]!.update(who.x, who.y - 1 - rise, who.y - 2, i === 0, who.visible && who.alpha > 0.5, 0, this.ringStrength);
+    });
   }
   /** 希爾薇踩著走過的路跟上來，停在一步之外；離得近時不擠到孩子身上 */
   private follow(dt: number): void {

@@ -1,0 +1,183 @@
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index c54cef48..7fc6ff1d 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -1,2 +1,4 @@
++import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
++import { routeWeight } from '../../../assets/maps/route-land/route.ts';
+ /** 王國：五個大區、海岸與王畿連成一片，每區從這頭走到那頭約五分鐘（docs/world-map.md） */
+ import { Halo } from './halo.ts';
+@@ -23,4 +25,5 @@ export class KingdomScene extends Phaser.Scene {
+   private party!: Party;
+   private groundTrail: GroundTrail | null = null;
++  private shadows!: Shadows;
+   private country!: Country;
+   private daylight!: Outdoors;
+@@ -55,5 +58,9 @@ export class KingdomScene extends Phaser.Scene {
+     this.groundTrail = still ? null : new GroundTrail(this, this.party.x, this.party.y, CYCLE.hero / 2, realm);
+     this.daylight = new Outdoors(this, still, this.party);
+-    this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party);
++    this.shadows = new Shadows(this, () => this.daylight.light);
++    for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.shadows.track(body, 'team');
++    this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party, this.shadows);
++    this.party.lift = this.country.relief.lift;
++    if (this.groundTrail) this.groundTrail.lift = this.party.lift;
+     this.party.interest = () => this.country.interest(this.party.dragon);
+     this.shimmer = this.add.graphics().setDepth(-8);
+@@ -127,4 +134,6 @@ export class KingdomScene extends Phaser.Scene {
+     // 沿路走時若被卡住，就停下來讓孩子自己走
+     if (this.path.length && !hold.on && went < v * 0.05) { if ((this.stuck += dt) > 900) { this.stuck = 0; this.halt(); } }
++    this.shadows.strength = routeWeight(realm, p.x * S, p.y * S);
++    this.party.ringStrength = 1 - .62 * this.shadows.strength;
+     this.party.moveTo(p.x * S, p.y * S, dt, hold.on);
+     this.compose(false);
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 10bd6733..a9e1df8f 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -1,2 +1,4 @@
++import { dressBanks, pieces } from '../../../assets/map/route-depth/dress.ts';
++import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
+ /** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
+ import Phaser from 'phaser';
+@@ -26,5 +28,5 @@ import { drawGround, drawRoom } from './ground.ts';
+ import { INK } from './ink.ts';
+ import { ABOVE_DECK, attire, boots, deck, emit, hold, stick, type Near, type Ground } from './link.ts';
+-import { sheltered } from '../../../assets/map/sightline/view.ts';
++import { overlaps, sheltered } from '../../../assets/map/sightline/view.ts';
+ import { detailOf, openedKey } from '../../../assets/map/details.ts';
+ import { bodyOf, isDrawn, Props, settle, SHEETS, spriteOf } from './props.ts';
+@@ -77,4 +79,5 @@ export class ZoneScene extends Phaser.Scene {
+   private daylight: Outdoors | null = null;
+   private motion: StreetMotion | null = null;
++  private sunShadows: Shadows | null = null;
+   private blank: Blank | null = null;
+   private actors: Actor[] = [];
+@@ -131,4 +134,9 @@ export class ZoneScene extends Phaser.Scene {
+     })).setOrigin(0).setScale(1/scale).setDepth(-10);
+     this.motion = room || data.still ? null : new StreetMotion(this, map);
++    this.sunShadows = !room && pieces[map.id] ? new Shadows(this, () => this.daylight!.light) : null;
++    if (this.sunShadows) for (const item of dressBanks(this, map)) {
++      this.tinted.push(item);
++      this.sunShadows.track(item, 'verge');
++    }
+     if (!room) { this.tinted.push(ground); this.wilds(); this.light(data.zone.lamp, lights); }
+     this.glints.clear();
+@@ -147,4 +155,8 @@ export class ZoneScene extends Phaser.Scene {
+       return { x: (o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, y: (o.at[1] + .5) * TILE };
+     };
++    if (this.sunShadows) {
++      this.party.ringStrength = .38;
++      for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.sunShadows.track(body, 'team');
++    }
+     this.party.look(room ? -1 : 1);
+     this.party.dragon.setVisible(!data.alone && !attire.resting); this.party.together = !data.alone; this.party.apart = map.objects.some((o) => o.name === '希爾薇'); this.party.guide.setVisible(!data.alone && !attire.away && !this.party.apart);
+@@ -229,4 +241,5 @@ export class ZoneScene extends Phaser.Scene {
+   private stand(key: string, x: number, y: number, scale: number, foot: number, under: number, wild = false): Phaser.GameObjects.Image {
+     const img = this.add.image(x, y, key).setOrigin(0.5, foot).setScale(scale).setDepth(y - under), w = img.displayWidth, h = img.displayHeight;
++    if (!wild && h >= 38) this.sunShadows?.track(img, under === 8 ? 'house' : h > 80 ? 'tree' : 'verge');
+     if (h > 90 || wild || (!this.d.room && under > 0 && h > 48)) this.covers.push({ img, l: x - w / 2 + 14, r: x + w / 2 - 14, t: y - h * foot + 16, b: y - under, hide: false, faded: wild ? .18 : .38 });
+     this.tinted.push(img);
+@@ -312,4 +325,5 @@ export class ZoneScene extends Phaser.Scene {
+       const foe = was && foes.find((f) => f.id === was[1]); if (foe && !(body.startsWith('detail-') && this.textures.exists(body))) this.dressFoe(actor, foe, was[2] as 'blank' | 'restored', true);
+       if (SHEETS[body]) actor.shade = footShade(this, 22).setPosition(x, img.y).setDepth(img.depth - 1);
++      this.sunShadows?.track(img, 'folk');
+       this.actors.push(actor);
+       return;
+@@ -703,6 +717,8 @@ export class ZoneScene extends Phaser.Scene {
+     const view = this.cameras.main.worldView;
+     for (const c of this.covers) {
+-      const covers = (x:number,y:number) => y < c.b && y > c.t - (this.d.room ? 0 : 12) && x + 12 > c.l && x - 12 < c.r;
+-      c.hide = covers(p.x,p.y) || [party.dragon, party.guide].some((e) => e.visible && covers(e.x, e.y));
++      const covers = (who: Phaser.GameObjects.Image) => who.visible && who.y < c.b &&
++        who.y > c.t - (this.d.room ? 0 : 12) && who.x + 12 > c.l && who.x - 12 < c.r &&
++        (!this.sunShadows || overlaps(c.img, who));
++      c.hide = covers(party.hero) || covers(party.dragon) || covers(party.guide);
+       // 畫面外的房屋與樹不必送去繪製；留一點邊，走路時不會突然冒出來
+       c.img.visible = c.r > view.x - 70 && c.l < view.right + 70 && c.b > view.y - 60 && c.t < view.bottom + 60;
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index de709ae7..c2b44077 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -1,2 +1,5 @@
++import { Relief } from '../../../assets/map/route-depth/relief.ts';
++import type { Shadows } from '../../../assets/map/route-depth/shadows.ts';
++import { routeWeight } from '../../../assets/maps/route-land/route.ts';
+ /** 鏡頭附近的王國：地面一塊塊畫好再掛上，樹石、房屋與故事地標依前後排序，走遠就收掉 */
+ import { Sight, sill } from '../../../assets/maps/station-fit/sight.ts';
+@@ -75,4 +78,5 @@ function covers({ hero, guide, dragon }: Party, name: Phaser.GameObjects.Text, t
+
+ export class Country {
++  readonly relief: Relief;
+   private sight: Sight;
+   private ground: Ground;
+@@ -83,5 +87,6 @@ export class Country {
+   private gone = false;
+
+-  constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1]) {
++  constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1], private shadows: Shadows) {
++    this.relief = new Relief(realm, TILE, routeWeight);
+     this.sight = new Sight(scene, party);
+     this.ground = new Ground(realm, art);
+@@ -157,5 +162,5 @@ export class Country {
+   private lay(key: string): void {
+     const [i, j] = key.split('/').map(Number) as [number, number], id = `soil-${key}`, { scene } = this;
+-    if (!scene.textures.exists(id)) scene.textures.addCanvas(id, this.ground.tile(i, j));
++    if (!scene.textures.exists(id)) scene.textures.addCanvas(id, this.relief.project(this.ground.tile(i, j), i, j));
+     const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setDepth(-10);
+     const growth = this.ground.scatter(i, j).filter(g => {
+@@ -167,6 +172,7 @@ export class Country {
+       return roomyWithoutRoad(this.realm, g.x, g.y, g.w * .86, g.h * .92);
+     }).map((g) => {
+-      const tree = scene.add.image(g.x, g.y, `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
++      const tree = scene.add.image(g.x, g.y - this.relief.lift(g.x, g.y), `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
+       tree.setData('sway', /camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
++      if (g.h > 52 && routeWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
+       return tree;
+     });
+@@ -215,4 +221,6 @@ export class Country {
+       const grounded = f.gate && this.ground.entries.some((e) => e.base?.x === f.x && e.base.y === f.y);
+       if (!grounded) parts.push(footShade(scene, f.resident ? 24 : img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5));
++      if (routeWeight(this.realm, f.x, f.y) > .1 && !f.tall)
++        this.shadows.track(img, f.resident ? 'folk' : img.displayHeight > 112 ? 'house' : 'verge');
+       const text = f.label?.();
+       if (text) parts.push(scene.add.text(f.x, nameTop(f, img), text, { fontFamily: 'Iansui, serif', fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: Math.max(this.density, scene.cameras.main.zoom) }).setOrigin(0.5, 0).setDepth(90000));
+diff --git a/src/ui/world/halo.ts b/src/ui/world/halo.ts
+index 844d8f18..71390536 100644
+--- a/src/ui/world/halo.ts
++++ b/src/ui/world/halo.ts
+@@ -22,7 +22,7 @@ export class Halo {
+     this.img = scene.add.image(0, 0, KEY).setTint(COLOR[glow]);
+   }
+-  update(x: number, y: number, depth: number, near: boolean, shown: boolean, time: number): void {
++  update(x: number, y: number, depth: number, near: boolean, shown: boolean, time: number, strength = 1): void {
+     const wanted = WANTED.has(this.glow), beat = this.still || !wanted ? 0 : (Math.sin(time / 320) + 1) / 2, w = this.width * (1 + beat * 0.12);
+-    this.img.setPosition(x, y).setDepth(depth).setVisible(shown).setDisplaySize(w, w * RATIO).setAlpha(near ? 1 : wanted ? 0.72 + beat * 0.28 : this.glow === 'team' ? 0.8 : 0.6);
++    this.img.setPosition(x, y).setDepth(depth).setVisible(shown).setDisplaySize(w, w * RATIO).setAlpha(strength * (near ? 1 : wanted ? 0.72 + beat * 0.28 : this.glow === 'team' ? 0.8 : 0.6));
+   }
+   destroy(): void { this.img.destroy(); }
+diff --git a/src/ui/world/walker.ts b/src/ui/world/walker.ts
+index 2c3a948d..787fd028 100644
+--- a/src/ui/world/walker.ts
++++ b/src/ui/world/walker.ts
+@@ -72,4 +72,6 @@ export class Party {
+   private toward: [number, number] = [0, 1];
+   private shades: Phaser.GameObjects.Image[];
++  lift?: (x: number, y: number) => number;
++  ringStrength = 1;
+   private rings: Halo[];
+   /** 幼龍聞到東西的地方；有值時牠先跑去那裡 */
+@@ -161,5 +163,12 @@ export class Party {
+     if (attire.resting) { this.dragon.setVisible(false); this.shades[1]!.setVisible(false); }
+     this.follow(dt);
+-    [this.hero, this.dragon, this.guide].forEach((who, i) => this.rings[i]!.update(who.x, who.y - 1, who.y - 2, i === 0, who.visible && who.alpha > 0.5, 0));
++    [this.hero, this.dragon, this.guide].forEach((who, i) => {
++      const rise = this.lift?.(who.x, who.y) ?? 0;
++      if (this.lift && who.displayHeight) {
++        who.setOrigin(who.originX, PERSON_FOOT + rise / who.displayHeight);
++        this.shades[i]!.y -= rise;
++      }
++      this.rings[i]!.update(who.x, who.y - 1 - rise, who.y - 2, i === 0, who.visible && who.alpha > 0.5, 0, this.ringStrength);
++    });
+   }
+   /** 希爾薇踩著走過的路跟上來，停在一步之外；離得近時不擠到孩子身上 */

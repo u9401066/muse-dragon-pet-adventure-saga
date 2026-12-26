@@ -93,6 +93,7 @@ interface Mark {
 }
 
 export class Trail {
+  lift?: (x: number, y: number) => number;
   private marks: Mark[] = [];
   private next = 0;
   private travel = 0;
@@ -115,7 +116,7 @@ export class Trail {
     const m = this.marks[this.next]!;
     this.next = (this.next + 1) % this.marks.length;
     if (!m.image.visible) this.alive++;
-    m.kind = kind; m.age = 0; m.life = life; m.x = x; m.y = y;
+    m.kind = kind; m.age = 0; m.life = life; m.x = x; m.y = y - (this.lift?.(x, y) ?? 0);
     m.dx = dx; m.dy = dy; m.angle = angle; m.width = width; m.opacity = opacity;
     m.image.setFrame(kind).setFlipY(flip).setVisible(true);
   }

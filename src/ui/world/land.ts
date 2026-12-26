@@ -2,6 +2,7 @@
  * 王國的地面：依真實地形一塊一塊畫出來。筆法沿用 Codex 的長路（assets/maps/expedition/terrain.ts），
  * 五區的色調依位置慢慢交融，沒有接縫。只畫貼著地面的東西；會擋到人的樹石由 scatter 列出，交給場景依前後排好。
  */
+import { cultivated, embankment, plotsAt, terraces } from '../../../assets/maps/route-land/fields.ts';
 import { slopes, footing } from '../../../assets/maps/grounding/soil.ts';
 import { court, jetty, type Entrance } from '../../../assets/maps/station-fit/court.ts';
 import { HALF, sample, SCALE, type Lines, type Pt, type Realm } from '../../engine/realm.ts';
@@ -53,6 +54,7 @@ export class Ground {
   /** 腳印在這一塊裡的樹、岩與動物。會遮住人，所以不畫進地面 */
   scatter(i: number, j: number): Growth[] {
     const X = i * TILE, Y = j * TILE, out: Growth[] = [], put = (key: string, x: number, y: number, h: number, flip: boolean) => { const img = this.art[key]; if (img?.naturalWidth) out.push({ key, x, y, h, w: (h * img.width) / img.height, flip }); };
+    const fields = plotsAt(this.realm, X, Y, TILE);
     const mine = (x: number, y: number) => x >= X && x < X + TILE && y >= Y && y < Y + TILE;
     // 屋後的防風林或岩坡用當地樹種。樹腳必須在屋後，樹冠仍交給道路淨空檢查。
     for (const { base } of this.entries) {
@@ -68,7 +70,7 @@ export class Ground {
       }
     }
     this.grid(X, Y, 88, 90, (x, y, t) => {
-      if (!mine(x, y)) return;
+      if (!mine(x, y) || cultivated(fields, x, y)) return;
       const u = x / S, v = y / S, g = this.realm.ground(u, v);
       if (g === '^') {
         const cold = this.realm.biomes(u, v)[0]! > 0.4, key = t(3) < 0.2 ? (cold ? 'fir-snow' : 'cypress') : cold ? (t(4) < 0.16 ? 'crag' : 'snow-rock') : t(4) < 0.4 ? 'basalt' : 'crag';
@@ -80,7 +82,7 @@ export class Ground {
       put(key, x, y, tall, t(6) > 0.5);
     });
     this.grid(X, Y, 330, 0, (x, y, t) => {
-      if (!mine(x, y) || t(3) > 0.4) return;
+      if (!mine(x, y) || t(3) > 0.4 || cultivated(fields, x, y)) return;
       const u = x / S, v = y / S, g = this.realm.ground(u, v), b = this.realm.biomeAt(u, v, 0.5);
       if ((g !== '.' && g !== 't') || this.realm.verge(u, v, 2) < 0.6 || !this.open(u, v, 0.5)) return;
       if (b === 1 || b === 3) put(t(4) > 0.5 ? 'night-heron' : 'leopard-cat', x, y, t(4) > 0.5 ? 38 : 36, t(5) > 0.5);
@@ -136,6 +138,10 @@ export class Ground {
     this.grid(X, Y, 46, 110, (x, y, t) => { if (realm.massif(x / S, y / S) > 0.3 + t(3) * 0.2) wash(x, y, 56 + t(4) * 40, 40 + t(5) * 22, at(x, y)[0]! > 0.4 ? '#5c6c80' : '#5a5346', 0.4); });
 
     slopes(g, this.mask, X, Y, TILE);
+
+    const fields = plotsAt(realm, X, Y, TILE);
+    terraces(g, this.layer, fields, this.art);
+    embankment(g, realm, X, Y, TILE);
 
     // ── 水 ──
     const cx = (X + TILE / 2) / S, cy = (Y + TILE / 2) / S, coast = realm.coast.near(cx, cy, 14), wet = coast || !realm.isLand(cx, cy), water = here.water;
@@ -221,7 +227,7 @@ export class Ground {
 
     // ── 草與花 ──
     if (!wet || coast) {
-      const clear = (x: number, y: number, room: number) => { const c = realm.ground(x / S, y / S); return (c === '.' || c === 't') && realm.verge(x / S, y / S, 1) > room && !(coast && realm.coast.near(x / S, y / S, 0.5)); };
+      const clear = (x: number, y: number, room: number) => { if (cultivated(fields, x, y)) return false; const c = realm.ground(x / S, y / S); return (c === '.' || c === 't') && realm.verge(x / S, y / S, 1) > room && !(coast && realm.coast.near(x / S, y / S, 0.5)); };
       this.grid(X, Y, 21, 42, (x, y, t) => {
         const l = lookAt(x, y, t(9)); if (t(3) > 0.62 * l.lush || !clear(x, y, 0.1)) return;
         const a = t(4) * 8 + 3; g.strokeStyle = t(5) > 0.52 ? l.dust + '91' : l.edge + '63'; g.lineWidth = 0.9; g.beginPath();

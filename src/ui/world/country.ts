@@ -1,3 +1,6 @@
+import { Relief } from '../../../assets/map/route-depth/relief.ts';
+import type { Shadows } from '../../../assets/map/route-depth/shadows.ts';
+import { routeWeight } from '../../../assets/maps/route-land/route.ts';
 /** 鏡頭附近的王國：地面一塊塊畫好再掛上，樹石、房屋與故事地標依前後排序，走遠就收掉 */
 import { Sight, sill } from '../../../assets/maps/station-fit/sight.ts';
 import { boroughs } from '../../../assets/maps/boroughs/index.ts';
@@ -74,6 +77,7 @@ function covers({ hero, guide, dragon }: Party, name: Phaser.GameObjects.Text, t
 }
 
 export class Country {
+  readonly relief: Relief;
   private sight: Sight;
   private ground: Ground;
   private tiles = new Map<string, Tile>();
@@ -82,7 +86,8 @@ export class Country {
   private pending = new Set<Fixture>();
   private gone = false;
 
-  constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1]) {
+  constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1], private shadows: Shadows) {
+    this.relief = new Relief(realm, TILE, routeWeight);
     this.sight = new Sight(scene, party);
     this.ground = new Ground(realm, art);
     for (const [k, img] of Object.entries(art)) if (!scene.textures.exists(`land-${k}`)) scene.textures.addImage(`land-${k}`, img);
@@ -156,7 +161,7 @@ export class Country {
   }
   private lay(key: string): void {
     const [i, j] = key.split('/').map(Number) as [number, number], id = `soil-${key}`, { scene } = this;
-    if (!scene.textures.exists(id)) scene.textures.addCanvas(id, this.ground.tile(i, j));
+    if (!scene.textures.exists(id)) scene.textures.addCanvas(id, this.relief.project(this.ground.tile(i, j), i, j));
     const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setDepth(-10);
     const growth = this.ground.scatter(i, j).filter(g => {
       // 一棵大樹也可能把棚口和住民整排蓋住，腳下和樹冠一併檢查。
@@ -166,8 +171,9 @@ export class Country {
       if (this.fixtures.some(f => f.tall !== undefined && g.y >= f.y - 12 && Math.abs(g.x - f.x) < g.w / 2 + 62 && g.y - g.h < f.y + 8)) return false;
       return roomyWithoutRoad(this.realm, g.x, g.y, g.w * .86, g.h * .92);
     }).map((g) => {
-      const tree = scene.add.image(g.x, g.y, `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
+      const tree = scene.add.image(g.x, g.y - this.relief.lift(g.x, g.y), `land-${g.key}`).setOrigin(0.5, 0.97).setDepth(g.y).setFlipX(g.flip).setDisplaySize(g.w, g.h);
       tree.setData('sway', /camphor|cypress|fern|rain|taiwania|fir/.test(g.key) ? sample(Math.round(g.x), Math.round(g.y), 3) * 6 : null);
+      if (g.h > 52 && routeWeight(this.realm, g.x, g.y) > .1) this.shadows.track(tree, 'tree');
       return tree;
     });
     // 樹根的影子貼在地上
@@ -214,6 +220,8 @@ export class Country {
       // 有地基的建築已把接地陰影畫進地面，避免再疊一層放大的腳影。
       const grounded = f.gate && this.ground.entries.some((e) => e.base?.x === f.x && e.base.y === f.y);
       if (!grounded) parts.push(footShade(scene, f.resident ? 24 : img.displayWidth * 0.94).setPosition(f.x, f.y - 4).setDepth(-5));
+      if (routeWeight(this.realm, f.x, f.y) > .1 && !f.tall)
+        this.shadows.track(img, f.resident ? 'folk' : img.displayHeight > 112 ? 'house' : 'verge');
       const text = f.label?.();
       if (text) parts.push(scene.add.text(f.x, nameTop(f, img), text, { fontFamily: 'Iansui, serif', fontSize: f.main ? '21px' : '15px', color: f.main ? '#3a2817' : '#5b3a1c', stroke: '#f6ebcd', strokeThickness: f.main ? 6 : 4, resolution: Math.max(this.density, scene.cameras.main.zoom) }).setOrigin(0.5, 0).setDepth(90000));
       this.built.set(f, { parts, img });

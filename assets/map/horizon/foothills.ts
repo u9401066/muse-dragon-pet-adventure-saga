@@ -1,0 +1,207 @@
+import type Phaser from 'phaser';
+import type { Zone } from '../../../src/content/schema.ts';
+import { TILE } from '../../../src/engine/map.ts';
+import { outcrop, SIDE } from './terrain.ts';
+
+/** 中景的視差以地圖中央為基準。北側出口左右留一段固定的空隙，
+ * 即使在鏡頭最左或最右的位置，樹冠仍然不會跨過出城的路。 */
+export const RISE = 106, DRIFT = 38;
+const apron = SIDE * TILE + DRIFT;
+export const traverse = (centre: number, width: number, still: boolean) =>
+  -apron + (still ? 0 : Math.max(-DRIFT, Math.min(DRIFT, (centre - width / 2) * .26)));
+
+export function ridgeWidth(zone: Zone) {
+  return zone.rows[0]!.length * TILE + 2 * apron;
+}
+
+const landscapes = {
+  everlight: {
+    trees: ['camphor', 'cypress', 'rain-tree'], rocks: 'marble',
+    roofs: ['home', 'bakery', 'candles'], fog: '#eed6ac',
+    villages: [.09, .23, .61, .79, .96],
+  },
+  millstone: {
+    trees: ['camphor', 'rain-tree', 'fern-tree'], rocks: 'marble',
+    roofs: ['rose', 'vacant'], fog: '#f3e2b6', villages: [.07, .74],
+  },
+  'three-lamps-harbor': {
+    trees: ['camphor', 'fern-tree'], rocks: 'basalt',
+    roofs: ['fisher', 'quayinn'], fog: '#bcd9d5', villages: [.17, .84],
+  },
+};
+
+export const onRoute = (id: string): id is keyof typeof landscapes => Object.hasOwn(landscapes, id);
+
+function picture(textures: Phaser.Textures.TextureManager, id: string) {
+  const key = 'town-' + id;
+  if (textures.exists(key)) return textures.get(key).getSourceImage() as HTMLImageElement;
+}
+
+/** 由遠而近畫背光的小聚落、稜線和靠近街道的樹梢。只用這座城已載入的原畫。
+ * 整條山脊烘在一張窄帶，底端接地，既不延伸到場內，也不需要逐格重繪。 */
+export function foothills(zone: Zone, textures: Phaser.Textures.TextureManager, dpr: number) {
+  const canvas = document.createElement('canvas');
+  const scale = Math.min(1.5, Math.max(1.25, dpr));
+  const width = ridgeWidth(zone);
+  canvas.width = Math.ceil(scale * width);
+  canvas.height = Math.ceil(scale * RISE);
+  const g = canvas.getContext('2d')!;
+  g.scale(scale, scale);
+  g.imageSmoothingQuality = 'high';
+  if (!onRoute(zone.id)) return canvas;
+  const palette = landscapes[zone.id], roofs = palette.roofs;
+  let seed = 731;
+  const rnd = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
+  const at = (x: number) => 68 + 12 * Math.sin(x / 82) + 7 * Math.cos(x / 47);
+  function draw(id: string, x: number, y: number, w: number, flip = false) {
+    const img = picture(textures, id);
+    if (!img) return;
+    const h = Math.min(y - 2, w * img.height / img.width);
+    g.save();
+    g.translate(x, y);
+    if (flip) g.scale(-1, 1);
+    g.drawImage(img, -w / 2, -h, w, h);
+    g.restore();
+  }
+  const trees = palette.trees;
+  for (let x = 0; x <= width; x += 12 + rnd() * 9) {
+    draw(trees[Math.floor(rnd() * trees.length)]!, x, at(x), 19 + rnd() * 19, rnd() > .5);
+  }
+  for (const v of palette.villages) {
+    const mid = apron + (width - 2 * apron) * v;
+    for (let j = 0; j < (zone.id === 'everlight' ? 5 : 3); j++) {
+      const x = mid + (j - 1) * 17;
+      draw(roofs[j % roofs.length]!, x, at(x) + 6 + rnd() * 8, 22 + rnd() * 14);
+    }
+  }
+  g.globalCompositeOperation = 'source-atop';
+  g.fillStyle = palette.fog + '59';
+  g.fillRect(0, 0, width, RISE);
+  g.globalCompositeOperation = 'source-over';
+  for (let x = 0; x < width + 36; x += 22 + rnd() * 14) {
+    draw(palette.rocks, x, at(x) + 31, 57 + rnd() * 28, rnd() < .5);
+    draw(trees[Math.floor(rnd() * trees.length)]!, x - 13, at(x) + 26, 28 + rnd() * 25, rnd() > .5);
+  }
+  g.globalCompositeOperation = 'source-atop';
+  const haze = g.createLinearGradient(0, 0, 0, RISE);
+  haze.addColorStop(0, palette.fog + '52');
+  haze.addColorStop(.63, palette.fog + '26');
+  haze.addColorStop(1, '#1a342941');
+  g.fillStyle = haze;
+  g.fillRect(0, 0, width, RISE);
+  g.globalCompositeOperation = 'destination-out';
+  const blend = g.createLinearGradient(0, RISE - 34, 0, RISE);
+  blend.addColorStop(0, '#0000');
+  blend.addColorStop(1, '#000');
+  g.fillStyle = blend;
+  g.fillRect(0, 0, width, RISE);
+  for (const gap of openings(zone.rows[0]!)) {
+    const left = apron + gap.left, right = apron + gap.right;
+    const mist = g.createLinearGradient(left - TILE, 0, right + TILE, 0);
+    const feather = TILE / (right - left + 2 * TILE);
+    mist.addColorStop(0, '#0000');
+    mist.addColorStop(feather, '#000');
+    mist.addColorStop(1 - feather, '#000');
+    mist.addColorStop(1, '#0000');
+    g.fillStyle = mist;
+    g.fillRect(0, 0, width, RISE);
+  }
+  return canvas;
+}
+
+export function openings(row: string) {
+  return [...row.matchAll(/[=:B~]+/g)].map(({ index, 0: run }) => ({
+    left: index! * TILE - DRIFT, right: (index! + run.length) * TILE + DRIFT,
+  }));
+}
+
+/** 午後斜光和屋脊投影同向。用四分之一解析度合併枝葉輪廓，
+ * 林緣疏密跟著原本的樹形走，兩株樹的陰影相疊也不會變成黑塊。 */
+export function canopyShade(g: CanvasRenderingContext2D, zone: Zone, textures: Phaser.Textures.TextureManager) {
+  if (!onRoute(zone.id)) return;
+  const w = zone.rows[0]!.length * TILE, h = zone.rows.length * TILE;
+  const mask = document.createElement('canvas');
+  mask.width = w / 4;
+  mask.height = h / 4;
+  const ink = mask.getContext('2d')!;
+  ink.scale(.25, .25);
+  for (const [r, row] of zone.rows.entries()) {
+    for (let c = 0; c < row.length; c++) {
+      if (row[c] !== '#' && row[c] !== 'T') continue;
+      const tree = outcrop(zone, c, r);
+      if (!tree || !['cypress', 'rain-tree', 'camphor', 'fern-tree'].includes(tree.id)) continue;
+      const src = picture(textures, tree.id);
+      if (!src) continue;
+      const height = tree.width * src.height / src.width;
+      ink.save();
+      ink.translate(tree.x, tree.y);
+      ink.transform(tree.flip ? -1 : 1, 0, -.42, -.19, 0, 0);
+      ink.drawImage(src, -tree.width / 2, -height * .96, tree.width, height);
+      ink.restore();
+    }
+  }
+  ink.globalCompositeOperation = 'source-in';
+  ink.fillStyle = '#17231c50';
+  ink.fillRect(0, 0, w, h);
+  g.save();
+  g.imageSmoothingEnabled = true;
+  g.drawImage(mask, 0, 0, w, h);
+  g.restore();
+}
+
+/** 三燈港的北口從山灣出去。從地面取路與路肩共三格，
+ * 往上收窄並轉入屋後，避免遠海直接接上土路。跟街道對齊，不隨遠山移動。 */
+export const SPUR = 240, PASS = 82;
+export function headland(textures: Phaser.Textures.TextureManager, centre: number, north: number, width: number) {
+  const el = document.createElement('canvas');
+  el.width = SPUR * 2;
+  el.height = PASS * 2;
+  const g = el.getContext('2d')!;
+  g.scale(2, 2);
+  g.imageSmoothingQuality = 'high';
+  g.translate(SPUR / 2, PASS);
+  const stamp = (id: string, x: number, y: number, w: number, flip = false) => {
+    const img = picture(textures, id);
+    if (!img) return;
+    g.save();
+    g.translate(x, y);
+    if (flip) g.scale(-1, 1);
+    const h = w * img.height / img.width;
+    g.drawImage(img, -w / 2, -h, w, h);
+    g.restore();
+  };
+  stamp('basalt', -42, -14, 103);
+  stamp('basalt', 46, -14, 97, true);
+  stamp('tideline', 0, -38, 151);
+  const ground = textures.get('three-lamps-harbor-ground').getSourceImage() as HTMLCanvasElement;
+  const s = ground.width / (width + 2 * SIDE * TILE);
+  for (let i = 0; i < 94; i++) {
+    const t = i / 94, w = TILE * 3 * (.14 + t * .86);
+    g.drawImage(ground, (centre + SIDE * TILE - TILE * 1.5) * s, (north - 47 + i / 2) * s,
+      TILE * 3 * s, s, 27 * (1 - t) ** 2 - w / 2, -47 + i / 2, w, .8);
+  }
+  stamp('camphor', 24, -41, 28);
+  stamp('fern', 35, -39, 18);
+  stamp('camphor', -25, -32, 42);
+  stamp('fisher', -12, -20, 43);
+  stamp('quayinn', 58, -27, 49);
+  stamp('fern-tree', 72, -12, 32);
+  stamp('basalt', -66, -8, 89);
+  stamp('basalt', 68, -9, 79, true);
+  stamp('reed', -39, -16, 20);
+  stamp('fern', 47, -16, 20);
+  const light = g.createLinearGradient(0, -PASS, 0, 0);
+  light.addColorStop(0, '#d2ebe993');
+  light.addColorStop(.65, '#d2ebe91a');
+  light.addColorStop(1, '#d2ebe900');
+  g.globalCompositeOperation = 'source-atop';
+  g.fillStyle = light;
+  g.fillRect(-SPUR / 2, -PASS, SPUR, PASS);
+  g.globalCompositeOperation = 'destination-out';
+  const fade = g.createLinearGradient(0, -18, 0, 0);
+  fade.addColorStop(0, '#0000');
+  fade.addColorStop(1, '#000');
+  g.fillStyle = fade;
+  g.fillRect(-SPUR / 2, -18, SPUR, 18);
+  return el;
+}

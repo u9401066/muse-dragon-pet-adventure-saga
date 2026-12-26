@@ -1,3 +1,4 @@
+import { DRIFT, onRoute, openings, PASS, ridgeWidth, RISE, traverse } from './foothills.ts';
 import { expect, test } from 'bun:test';
 import { files } from '../../../src/content/maps/index.ts';
 import { zoneSchema } from '../../../src/content/schema.ts';
@@ -44,5 +45,40 @@ test('石磨鎮退霧後，糧倉後方有林帶、低岩與通向遠景的缺�
   for (const c of [10, 11]) {
     expect(ridge[c]!.id).toBe(c === 10 ? 'marble' : 'tea');
     expect(ridge[c]!.width).toBeLessThan(80);
+  }
+});
+
+
+test('三城的中景不伸進路面，鏡頭平移與減少動態都保留北口淨寬', () => {
+  const route = files.map(file => zoneSchema.parse(file)).filter(z => onRoute(z.id));
+  expect(route.map(z => z.id).sort()).toEqual(['everlight', 'millstone', 'three-lamps-harbor']);
+  expect(Math.max(PASS, RISE)).toBeLessThan(NORTH * TILE);
+  for (const z of route) {
+    const width = z.rows[0]!.length * TILE;
+    const gaps = openings(z.rows[0]!);
+    const apron = (ridgeWidth(z) - width) / 2;
+    if (z.id === 'three-lamps-harbor') {
+      expect(gaps).toEqual([{ left: 8 * TILE - DRIFT, right: 10 * TILE + DRIFT }]);
+    } else expect(gaps).toEqual([]);
+    expect(Math.ceil(ridgeWidth(z) * 1.5)).toBeLessThan(4096);
+    for (const centre of [-100, width / 4, width / 2, width, width + 100]) {
+      expect(traverse(centre,width,true)).toBe(-apron);
+      const x = traverse(centre,width,false);
+      expect(x).toBeLessThanOrEqual(-SIDE * TILE);
+      expect(x + ridgeWidth(z)).toBeGreaterThanOrEqual(width + SIDE * TILE);
+      for (const gap of gaps) {
+        expect(x + apron + gap.left).toBeLessThanOrEqual(gap.left + DRIFT);
+        expect(x + apron + gap.right).toBeGreaterThanOrEqual(gap.right - DRIFT);
+      }
+    }
+  }
+});
+
+test('長明城北面岩溝和林帶交錯，坡腳都落在不可走的兩列', () => {
+  const zone = files.map(file => zoneSchema.parse(file)).find(z => z.id === 'everlight')!;
+  for (const r of [0,1]) {
+    const row = [...zone.rows[r]!].map((_,c) => outcrop(zone,c,r)!);
+    expect(new Set(row.map(shape => shape.id)).size).toBeGreaterThan(3);
+    expect(row.every(s => s.y <= 2*TILE && s.y >= 0)).toBe(true);
   }
 });

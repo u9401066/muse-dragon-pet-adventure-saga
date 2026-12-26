@@ -27,3 +27,12 @@ bun run typecheck
 bun test ./assets/map/motion/shore.smoke.ts ./assets/map/horizon/terrain.smoke.ts ./assets/maps/expedition/eco/eco.smoke.ts ./assets/maps/expedition/*.smoke.ts ./tests/{road,zone,packs,architecture,wording}.smoke.ts
 bun run demo
 ```
+
+## 石磨鎮、三燈港的立體水面
+
+直接合併 `agent/codex/route-water`。由城鎮地板的 `finishFloor` 和原有 `StreetMotion` 接入，沿用角色腳點和復名狀態。畫面只讀地圖，沒有改橋的通行格、尋路或劇情。
+
+- 石磨鎮橋下兩側有深淺不同的投影，左右兩岸的淺水露出卵石，溪水沿著中央的深槽往東。穿過木橋或棧橋，靠近腳步的樁邊會蕩開一圈水紋。
+- 三燈港的浪往北，石滬、淺灘、木樁附近把浪收短。調到夜晚，先在石滬旁找兩道倒影，霧鐘回來後第三道才會出現。
+- 水色與橋影烘進原本的地板。減少動態時仍可看到這層，省略水紋、倒影與踏橋動畫。動態沿用每秒 24 次上限、128 筆上限與離場釋放。只有這兩地把筆觸圖從 144 × 248 延長到 144 × 402，單份 RGBA 增加 88,704 位元組，不增加下載圖檔。
+- 驗收時來回進屋、開戰、離場，確認水紋隨底圖一起停住或消失。對照 320、390 像素寬的手機，注意棧橋頭、燈影及兩岸，確認沒有波光爬到陸地上。執行 `bun test ./assets/map/motion/shore.smoke.ts ./assets/map/daylight/daylight.smoke.ts ./assets/map/horizon/terrain.smoke.ts`。

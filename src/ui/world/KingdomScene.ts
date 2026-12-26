@@ -1,3 +1,5 @@
+import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
+import { routeWeight } from '../../../assets/maps/route-land/route.ts';
 /** 王國：五個大區、海岸與王畿連成一片，每區從這頭走到那頭約五分鐘（docs/world-map.md） */
 import { Halo } from './halo.ts';
 import Phaser from 'phaser';
@@ -22,6 +24,7 @@ export class KingdomScene extends Phaser.Scene {
   private d!: KingdomInit;
   private party!: Party;
   private groundTrail: GroundTrail | null = null;
+  private shadows!: Shadows;
   private country!: Country;
   private daylight!: Outdoors;
   private pace = new Pace();
@@ -54,7 +57,11 @@ export class KingdomScene extends Phaser.Scene {
     this.party = new Party(this, x * S, y * S, 64, still, data.big);
     this.groundTrail = still ? null : new GroundTrail(this, this.party.x, this.party.y, CYCLE.hero / 2, realm);
     this.daylight = new Outdoors(this, still, this.party);
-    this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party);
+    this.shadows = new Shadows(this, () => this.daylight.light);
+    for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.shadows.track(body, 'team');
+    this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party, this.shadows);
+    this.party.lift = this.country.relief.lift;
+    if (this.groundTrail) this.groundTrail.lift = this.party.lift;
     this.party.interest = () => this.country.interest(this.party.dragon);
     this.shimmer = this.add.graphics().setDepth(-8);
     this.air = this.add.graphics().setDepth(89980).setScrollFactor(1);
@@ -126,6 +133,8 @@ export class KingdomScene extends Phaser.Scene {
     this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
     // 沿路走時若被卡住，就停下來讓孩子自己走
     if (this.path.length && !hold.on && went < v * 0.05) { if ((this.stuck += dt) > 900) { this.stuck = 0; this.halt(); } }
+    this.shadows.strength = routeWeight(realm, p.x * S, p.y * S);
+    this.party.ringStrength = 1 - .62 * this.shadows.strength;
     this.party.moveTo(p.x * S, p.y * S, dt, hold.on);
     this.compose(false);
     this.daylight.update(delta, this.party, hold.on);

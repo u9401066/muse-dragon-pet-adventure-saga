@@ -1,0 +1,986 @@
+{
+  "subject": "math",
+  "grade": 3,
+  "questions": [
+    {
+      "id": "math-g3-core-001",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "看圖，量筒裡有多少公升的水？",
+      "choices": [
+        "1.6 公升",
+        "14 公升",
+        "0.4 公升",
+        "1.4 公升"
+      ],
+      "answer": 3,
+      "explanation": "1 公升平分成 10 格，每格是 0.1 公升。水面在 1 的上面第 4 格，所以是 1.4 公升。只看 1 以上的部分，才會答成 0.4。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "N-3-11"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"123\" y=\"65.2\" width=\"54\" height=\"86.8\" fill=\"#a9c3d1\"/><line x1=\"123\" y1=\"65.2\" x2=\"177\" y2=\"65.2\" stroke=\"#2f5f82\" stroke-width=\"2.4\"/><path d=\"M122 12V153H178V12\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"178\" y1=\"152\" x2=\"158\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"178\" y1=\"145.8\" x2=\"167\" y2=\"145.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"139.6\" x2=\"167\" y2=\"139.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"133.4\" x2=\"167\" y2=\"133.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"127.2\" x2=\"167\" y2=\"127.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"121\" x2=\"163\" y2=\"121\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"114.8\" x2=\"167\" y2=\"114.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"108.6\" x2=\"167\" y2=\"108.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"102.4\" x2=\"167\" y2=\"102.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"96.2\" x2=\"167\" y2=\"96.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"90\" x2=\"158\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"178\" y1=\"83.8\" x2=\"167\" y2=\"83.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"77.6\" x2=\"167\" y2=\"77.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"71.4\" x2=\"167\" y2=\"71.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"65.2\" x2=\"167\" y2=\"65.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"59\" x2=\"163\" y2=\"59\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"52.8\" x2=\"167\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"46.6\" x2=\"167\" y2=\"46.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"40.4\" x2=\"167\" y2=\"40.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"34.2\" x2=\"167\" y2=\"34.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"178\" y1=\"28\" x2=\"158\" y2=\"28\" stroke=\"#33251a\" stroke-width=\"2.4\"/><text x=\"184\" y=\"158\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">0</text><text x=\"184\" y=\"96\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">1 公升</text><text x=\"184\" y=\"34\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">2 公升</text><text x=\"150\" y=\"178\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">水</text></svg>"
+    },
+    {
+      "id": "math-g3-core-002",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "3 個 1 和 8 個 0.1，合起來是多少？",
+      "choices": [
+        "3.8",
+        "8.3",
+        "11",
+        "38"
+      ],
+      "answer": 0,
+      "explanation": "3 個 1 是 3，8 個 0.1 是 0.8，合起來是 3.8。11 是把個數 3 和 8 直接相加，沒有看清楚一個是多少。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-core-003",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "一塊積木代表 0.1。小奇拿了 34 塊，合起來是多少？",
+      "choices": [
+        "30.4",
+        "0.34",
+        "34",
+        "3.4"
+      ],
+      "answer": 3,
+      "explanation": "10 個 0.1 是 1，30 個 0.1 就是 3，還有 4 個 0.1 是 0.4，所以是 3.4。34 是 34 個 1。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-core-004",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "一隻瓢蟲長 7 毫米。用公分當單位，是幾公分？",
+      "choices": [
+        "0.7 公分",
+        "70 公分",
+        "1.7 公分",
+        "7 公分"
+      ],
+      "answer": 0,
+      "explanation": "1 公分平分成 10 份，一份是 1 毫米，也就是 0.1 公分。7 毫米是 7 個 0.1 公分，所以是 0.7 公分，還不到 1 公分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "N-3-12"
+      ]
+    },
+    {
+      "id": "math-g3-core-005",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "下面哪一個數最接近 3？",
+      "choices": [
+        "2.5",
+        "3.8",
+        "2.9",
+        "3.3"
+      ],
+      "answer": 2,
+      "explanation": "2.9 和 3 只差 0.1；3.3 差 0.3，2.5 差 0.5，3.8 差 0.8。個位是 3 的數，不一定最接近 3。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "N-3-11"
+      ]
+    },
+    {
+      "id": "math-g3-core-006",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "下面哪一個數比 4 大，又比 5 小？",
+      "choices": [
+        "4.6",
+        "3.9",
+        "6.4",
+        "5.4"
+      ],
+      "answer": 0,
+      "explanation": "4.6 是 4 再多 0.6，還不到 5。5.4 已經超過 5，3.9 還不到 4。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "N-3-11"
+      ]
+    },
+    {
+      "id": "math-g3-core-007",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "看圖，甲、乙、丙、丁四個箭頭中，哪一個指著 3.6？",
+      "choices": [
+        "甲",
+        "乙",
+        "丙",
+        "丁"
+      ],
+      "answer": 2,
+      "explanation": "3 到 4 平分成 10 格，每格是 0.1。3.6 在 3 的右邊第 6 格，是丙。乙在 4 的左邊第 6 格，是 3.4；丁是 4.6。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "N-3-11"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"106\" viewBox=\"0 0 340 106\" font-family=\"sans-serif\"><rect width=\"340\" height=\"106\" fill=\"#f7efdb\"/><line x1=\"18\" y1=\"66\" x2=\"324\" y2=\"66\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"30\" y1=\"55\" x2=\"30\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"44\" y1=\"60\" x2=\"44\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"58\" y1=\"60\" x2=\"58\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"72\" y1=\"60\" x2=\"72\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"86\" y1=\"60\" x2=\"86\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"100\" y1=\"60\" x2=\"100\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"114\" y1=\"60\" x2=\"114\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"128\" y1=\"60\" x2=\"128\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"60\" x2=\"142\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"156\" y1=\"60\" x2=\"156\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"170\" y1=\"55\" x2=\"170\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"184\" y1=\"60\" x2=\"184\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"198\" y1=\"60\" x2=\"198\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"212\" y1=\"60\" x2=\"212\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"226\" y1=\"60\" x2=\"226\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"240\" y1=\"60\" x2=\"240\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"254\" y1=\"60\" x2=\"254\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"268\" y1=\"60\" x2=\"268\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"282\" y1=\"60\" x2=\"282\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"296\" y1=\"60\" x2=\"296\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"310\" y1=\"55\" x2=\"310\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"2.4\"/><text x=\"30\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"170\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4</text><text x=\"310\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5</text><line x1=\"58\" y1=\"30\" x2=\"58\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"58,57 62.5,48 53.5,48\" fill=\"#a33b2c\"/><text x=\"58\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><line x1=\"86\" y1=\"30\" x2=\"86\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"86,57 90.5,48 81.5,48\" fill=\"#a33b2c\"/><text x=\"86\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"114\" y1=\"30\" x2=\"114\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"114,57 118.5,48 109.5,48\" fill=\"#a33b2c\"/><text x=\"114\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><line x1=\"254\" y1=\"30\" x2=\"254\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"254,57 258.5,48 249.5,48\" fill=\"#a33b2c\"/><text x=\"254\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "math-g3-core-008",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "一條吐司平分成 10 片，早餐吃掉 8 片。吃掉的 8/10 條寫成小數，是多少條？",
+      "choices": [
+        "10.8 條",
+        "8.1 條",
+        "0.2 條",
+        "0.8 條"
+      ],
+      "answer": 3,
+      "explanation": "平分成 10 份，1 份是 1/10，也就是 0.1。8 份是 8 個 0.1，寫成 0.8。0.2 條是剩下的部分。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-core-009",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "一條緞帶長 6 公尺，綁禮物用掉 2.3 公尺。還剩幾公尺？",
+      "choices": [
+        "4.3 公尺",
+        "4.7 公尺",
+        "3.7 公尺",
+        "3.3 公尺"
+      ],
+      "answer": 2,
+      "explanation": "把 6 看成 6.0，小數那一位不夠減，要向個位借 1，6.0 − 2.3 = 3.7。4.7 是借了 1，個位卻忘記少 1。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-core-010",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "下表是四個人跑 50 公尺的時間。誰跑得最快？",
+      "choices": [
+        "志偉",
+        "婉婷",
+        "巴奈",
+        "承翰"
+      ],
+      "answer": 1,
+      "explanation": "跑同樣的距離，花的時間越少越快。先比整數部分，9 秒多的有婉婷和承翰，再比 9.6 和 9.8，9.6 比較小，所以婉婷最快。10.3 最大，是跑得最慢的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "D-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"56.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">姓名</text><text x=\"222.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">時間（秒）</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"56.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">志偉</text><text x=\"222.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10.3</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"56.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">婉婷</text><text x=\"222.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9.6</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"56.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">巴奈</text><text x=\"222.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10.1</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"56.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">承翰</text><text x=\"222.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9.8</text><line x1=\"109.6\" y1=\"4\" x2=\"109.6\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-core-011",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "圖中是同一個量筒早上和晚上的水。這一天用掉了幾公升的水？",
+      "choices": [
+        "0.8 公升",
+        "0.7 公升",
+        "2.2 公升",
+        "1.2 公升"
+      ],
+      "answer": 0,
+      "explanation": "早上有 1.5 公升，晚上剩 0.7 公升，1.5 − 0.7 = 0.8。5 不夠減 7，要先向個位借 1；如果倒過來用 7 減 5，就會答成 1.2。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "N-3-11"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"38\" y=\"59\" width=\"54\" height=\"93\" fill=\"#a9c3d1\"/><line x1=\"38\" y1=\"59\" x2=\"92\" y2=\"59\" stroke=\"#2f5f82\" stroke-width=\"2.4\"/><path d=\"M37 12V153H93V12\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"93\" y1=\"152\" x2=\"73\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"93\" y1=\"145.8\" x2=\"82\" y2=\"145.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"139.6\" x2=\"82\" y2=\"139.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"133.4\" x2=\"82\" y2=\"133.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"127.2\" x2=\"82\" y2=\"127.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"121\" x2=\"78\" y2=\"121\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"114.8\" x2=\"82\" y2=\"114.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"108.6\" x2=\"82\" y2=\"108.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"102.4\" x2=\"82\" y2=\"102.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"96.2\" x2=\"82\" y2=\"96.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"90\" x2=\"73\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"93\" y1=\"83.8\" x2=\"82\" y2=\"83.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"77.6\" x2=\"82\" y2=\"77.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"71.4\" x2=\"82\" y2=\"71.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"65.2\" x2=\"82\" y2=\"65.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"59\" x2=\"78\" y2=\"59\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"52.8\" x2=\"82\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"46.6\" x2=\"82\" y2=\"46.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"40.4\" x2=\"82\" y2=\"40.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"34.2\" x2=\"82\" y2=\"34.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"28\" x2=\"73\" y2=\"28\" stroke=\"#33251a\" stroke-width=\"2.4\"/><text x=\"99\" y=\"158\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">0</text><text x=\"99\" y=\"96\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">1 公升</text><text x=\"99\" y=\"34\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">2 公升</text><text x=\"65\" y=\"178\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">早上</text><rect x=\"208\" y=\"108.6\" width=\"54\" height=\"43.4\" fill=\"#a9c3d1\"/><line x1=\"208\" y1=\"108.6\" x2=\"262\" y2=\"108.6\" stroke=\"#2f5f82\" stroke-width=\"2.4\"/><path d=\"M207 12V153H263V12\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"263\" y1=\"152\" x2=\"243\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"263\" y1=\"145.8\" x2=\"252\" y2=\"145.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"139.6\" x2=\"252\" y2=\"139.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"133.4\" x2=\"252\" y2=\"133.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"127.2\" x2=\"252\" y2=\"127.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"121\" x2=\"248\" y2=\"121\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"114.8\" x2=\"252\" y2=\"114.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"108.6\" x2=\"252\" y2=\"108.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"102.4\" x2=\"252\" y2=\"102.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"96.2\" x2=\"252\" y2=\"96.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"90\" x2=\"243\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"263\" y1=\"83.8\" x2=\"252\" y2=\"83.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"77.6\" x2=\"252\" y2=\"77.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"71.4\" x2=\"252\" y2=\"71.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"65.2\" x2=\"252\" y2=\"65.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"59\" x2=\"248\" y2=\"59\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"52.8\" x2=\"252\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"46.6\" x2=\"252\" y2=\"46.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"40.4\" x2=\"252\" y2=\"40.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"34.2\" x2=\"252\" y2=\"34.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"28\" x2=\"243\" y2=\"28\" stroke=\"#33251a\" stroke-width=\"2.4\"/><text x=\"269\" y=\"158\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">0</text><text x=\"269\" y=\"96\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">1 公升</text><text x=\"269\" y=\"34\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">2 公升</text><text x=\"235\" y=\"178\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">晚上</text></svg>"
+    },
+    {
+      "id": "math-g3-core-012",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "看圖，紙條的左端沒有對齊 0。紙條長幾公分？",
+      "choices": [
+        "4.3 公分",
+        "3.3 公分",
+        "3.4 公分",
+        "5.3 公分"
+      ],
+      "answer": 1,
+      "explanation": "左端在 1，右端在 4.3，長度是 4.3 − 1 = 3.3（公分）。只讀右端的數字，會多算前面空著的 1 公分。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "N-3-12"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"112\" viewBox=\"0 0 340 112\" font-family=\"sans-serif\"><rect width=\"340\" height=\"112\" fill=\"#f7efdb\"/><rect x=\"8\" y=\"54\" width=\"324\" height=\"48\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><line x1=\"22\" y1=\"54\" x2=\"22\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"26.9\" y1=\"54\" x2=\"26.9\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"31.8\" y1=\"54\" x2=\"31.8\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"36.7\" y1=\"54\" x2=\"36.7\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"41.6\" y1=\"54\" x2=\"41.6\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"46.5\" y1=\"54\" x2=\"46.5\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"51.4\" y1=\"54\" x2=\"51.4\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"56.3\" y1=\"54\" x2=\"56.3\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"61.2\" y1=\"54\" x2=\"61.2\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"66.1\" y1=\"54\" x2=\"66.1\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"71\" y1=\"54\" x2=\"71\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"75.9\" y1=\"54\" x2=\"75.9\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"80.8\" y1=\"54\" x2=\"80.8\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"85.7\" y1=\"54\" x2=\"85.7\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"90.6\" y1=\"54\" x2=\"90.6\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"95.5\" y1=\"54\" x2=\"95.5\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"100.4\" y1=\"54\" x2=\"100.4\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"105.3\" y1=\"54\" x2=\"105.3\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"110.2\" y1=\"54\" x2=\"110.2\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"115.1\" y1=\"54\" x2=\"115.1\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"120\" y1=\"54\" x2=\"120\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"124.9\" y1=\"54\" x2=\"124.9\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"129.8\" y1=\"54\" x2=\"129.8\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"134.7\" y1=\"54\" x2=\"134.7\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"139.6\" y1=\"54\" x2=\"139.6\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"144.5\" y1=\"54\" x2=\"144.5\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"149.4\" y1=\"54\" x2=\"149.4\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"154.3\" y1=\"54\" x2=\"154.3\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"159.2\" y1=\"54\" x2=\"159.2\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"164.1\" y1=\"54\" x2=\"164.1\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"169\" y1=\"54\" x2=\"169\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"173.9\" y1=\"54\" x2=\"173.9\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"178.8\" y1=\"54\" x2=\"178.8\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"183.7\" y1=\"54\" x2=\"183.7\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"188.6\" y1=\"54\" x2=\"188.6\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"193.5\" y1=\"54\" x2=\"193.5\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"198.4\" y1=\"54\" x2=\"198.4\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"203.3\" y1=\"54\" x2=\"203.3\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"208.2\" y1=\"54\" x2=\"208.2\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"213.1\" y1=\"54\" x2=\"213.1\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"218\" y1=\"54\" x2=\"218\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"222.9\" y1=\"54\" x2=\"222.9\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"227.8\" y1=\"54\" x2=\"227.8\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"232.7\" y1=\"54\" x2=\"232.7\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"237.6\" y1=\"54\" x2=\"237.6\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"242.5\" y1=\"54\" x2=\"242.5\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"247.4\" y1=\"54\" x2=\"247.4\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"252.3\" y1=\"54\" x2=\"252.3\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"257.2\" y1=\"54\" x2=\"257.2\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"262.1\" y1=\"54\" x2=\"262.1\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"267\" y1=\"54\" x2=\"267\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"271.9\" y1=\"54\" x2=\"271.9\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"276.8\" y1=\"54\" x2=\"276.8\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"281.7\" y1=\"54\" x2=\"281.7\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"286.6\" y1=\"54\" x2=\"286.6\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"291.5\" y1=\"54\" x2=\"291.5\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"296.4\" y1=\"54\" x2=\"296.4\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"301.3\" y1=\"54\" x2=\"301.3\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"306.2\" y1=\"54\" x2=\"306.2\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"311.1\" y1=\"54\" x2=\"311.1\" y2=\"63\" stroke=\"#33251a\" stroke-width=\"1.1\"/><line x1=\"316\" y1=\"54\" x2=\"316\" y2=\"74\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"22\" y=\"92\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"71\" y=\"92\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">1</text><text x=\"120\" y=\"92\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"169\" y=\"92\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"218\" y=\"92\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">4</text><text x=\"267\" y=\"92\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"316\" y=\"92\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">6</text><rect x=\"71.0\" y=\"20\" width=\"161.7\" height=\"20\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.2\"/><line x1=\"71\" y1=\"16\" x2=\"71\" y2=\"54\" stroke=\"#a33b2c\" stroke-width=\"1.2\"/><line x1=\"232.7\" y1=\"16\" x2=\"232.7\" y2=\"54\" stroke=\"#a33b2c\" stroke-width=\"1.2\"/><text x=\"330\" y=\"20\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">公分</text></svg>"
+    },
+    {
+      "id": "math-g3-core-013",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "8.9 再加上幾個 0.1，就會等於 10？",
+      "choices": [
+        "2 個",
+        "10 個",
+        "11 個",
+        "1 個"
+      ],
+      "answer": 2,
+      "explanation": "8.9 加 1 個 0.1 是 9，9 到 10 還差 1，也就是 10 個 0.1，一共要 11 個。只加 1 個，才到 9 而已。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-core-014",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "從 2.7 開始，每次加 0.1，加了 4 次以後是多少？",
+      "choices": [
+        "6.7",
+        "2.11",
+        "3",
+        "3.1"
+      ],
+      "answer": 3,
+      "explanation": "2.8、2.9、3、3.1，加 4 次到 3.1。2.9 再加 0.1 時，10 個 0.1 要換成 1，所以是 3，不會變成 2.10。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-core-015",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "一瓶果汁有 0.4 公升，也就是幾毫升？",
+      "choices": [
+        "400 毫升",
+        "4000 毫升",
+        "40 毫升",
+        "4 毫升"
+      ],
+      "answer": 0,
+      "explanation": "1 公升是 1000 毫升，平分成 10 份，一份是 100 毫升，所以 0.1 公升是 100 毫升。0.4 公升有 4 份，是 400 毫升。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "N-3-15"
+      ]
+    },
+    {
+      "id": "math-g3-core-016",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "阿凱說：「2.9 比 3.1 大，因為 9 比 1 大。」哪一個說法才正確？",
+      "choices": [
+        "2.9 比較大，因為數字加起來較大",
+        "3.1 比較大，要先比個位的數字",
+        "一樣大，因為都有兩個數字",
+        "2.9 比較大，要先比小數點後面"
+      ],
+      "answer": 1,
+      "explanation": "比大小要從最左邊的個位先比：3 個 1 比 2 個 1 多，所以 3.1 大。個位一樣時，才接著比小數點後面的數字。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-hard-001",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "子晴算 4.7 + 5，得到 5.2。她最可能錯在哪裡？",
+      "choices": [
+        "把加法算成了減法",
+        "把 5 當成 0.7 來加",
+        "把 5 當成 0.5 來加",
+        "把 4.7 看成 4.2"
+      ],
+      "answer": 2,
+      "explanation": "4.7 + 0.5 = 5.2，剛好是她的答案，可見她把 5 對齊到小數點後面那一位。5 是 5 個 1，要和個位的 4 對齊，正確答案是 9.7。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-hard-002",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "看圖，要從甲量筒倒多少公升的水到乙量筒，兩個量筒的水才會一樣多？",
+      "choices": [
+        "1 公升",
+        "1.3 公升",
+        "0.8 公升",
+        "0.5 公升"
+      ],
+      "answer": 3,
+      "explanation": "甲有 1.8 公升，乙有 0.8 公升，相差 1 公升。把相差的一半 0.5 公升倒過去，兩邊都是 1.3 公升。如果倒 1 公升，就換成乙比甲多。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "N-3-11"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><rect x=\"38\" y=\"40.4\" width=\"54\" height=\"111.6\" fill=\"#a9c3d1\"/><line x1=\"38\" y1=\"40.4\" x2=\"92\" y2=\"40.4\" stroke=\"#2f5f82\" stroke-width=\"2.4\"/><path d=\"M37 12V153H93V12\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"93\" y1=\"152\" x2=\"73\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"93\" y1=\"145.8\" x2=\"82\" y2=\"145.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"139.6\" x2=\"82\" y2=\"139.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"133.4\" x2=\"82\" y2=\"133.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"127.2\" x2=\"82\" y2=\"127.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"121\" x2=\"78\" y2=\"121\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"114.8\" x2=\"82\" y2=\"114.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"108.6\" x2=\"82\" y2=\"108.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"102.4\" x2=\"82\" y2=\"102.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"96.2\" x2=\"82\" y2=\"96.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"90\" x2=\"73\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"93\" y1=\"83.8\" x2=\"82\" y2=\"83.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"77.6\" x2=\"82\" y2=\"77.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"71.4\" x2=\"82\" y2=\"71.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"65.2\" x2=\"82\" y2=\"65.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"59\" x2=\"78\" y2=\"59\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"52.8\" x2=\"82\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"46.6\" x2=\"82\" y2=\"46.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"40.4\" x2=\"82\" y2=\"40.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"34.2\" x2=\"82\" y2=\"34.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"93\" y1=\"28\" x2=\"73\" y2=\"28\" stroke=\"#33251a\" stroke-width=\"2.4\"/><text x=\"99\" y=\"158\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">0</text><text x=\"99\" y=\"96\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">1 公升</text><text x=\"99\" y=\"34\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">2 公升</text><text x=\"65\" y=\"178\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"208\" y=\"102.4\" width=\"54\" height=\"49.6\" fill=\"#a9c3d1\"/><line x1=\"208\" y1=\"102.4\" x2=\"262\" y2=\"102.4\" stroke=\"#2f5f82\" stroke-width=\"2.4\"/><path d=\"M207 12V153H263V12\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"263\" y1=\"152\" x2=\"243\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"263\" y1=\"145.8\" x2=\"252\" y2=\"145.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"139.6\" x2=\"252\" y2=\"139.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"133.4\" x2=\"252\" y2=\"133.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"127.2\" x2=\"252\" y2=\"127.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"121\" x2=\"248\" y2=\"121\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"114.8\" x2=\"252\" y2=\"114.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"108.6\" x2=\"252\" y2=\"108.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"102.4\" x2=\"252\" y2=\"102.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"96.2\" x2=\"252\" y2=\"96.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"90\" x2=\"243\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"263\" y1=\"83.8\" x2=\"252\" y2=\"83.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"77.6\" x2=\"252\" y2=\"77.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"71.4\" x2=\"252\" y2=\"71.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"65.2\" x2=\"252\" y2=\"65.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"59\" x2=\"248\" y2=\"59\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"52.8\" x2=\"252\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"46.6\" x2=\"252\" y2=\"46.6\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"40.4\" x2=\"252\" y2=\"40.4\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"34.2\" x2=\"252\" y2=\"34.2\" stroke=\"#33251a\" stroke-width=\"1.3\"/><line x1=\"263\" y1=\"28\" x2=\"243\" y2=\"28\" stroke=\"#33251a\" stroke-width=\"2.4\"/><text x=\"269\" y=\"158\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">0</text><text x=\"269\" y=\"96\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">1 公升</text><text x=\"269\" y=\"34\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">2 公升</text><text x=\"235\" y=\"178\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text></svg>"
+    },
+    {
+      "id": "math-g3-hard-003",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "一盒彈珠連盒子重 2.1 公斤。拿走一半的彈珠後，連盒子重 1.3 公斤。空盒子重幾公斤？",
+      "choices": [
+        "0.4 公斤",
+        "0.5 公斤",
+        "0.8 公斤",
+        "1.6 公斤"
+      ],
+      "answer": 1,
+      "explanation": "少掉的 2.1 − 1.3 = 0.8 公斤，是一半的彈珠。盒子裡剩下的另一半也是 0.8 公斤，1.3 − 0.8 = 0.5，就是空盒子。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-hard-004",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "從 1、3、6、8 四張數字卡選出兩張，排成「□.□」。排出的最大數和最小數相差多少？",
+      "choices": [
+        "9.9",
+        "6.7",
+        "7.3",
+        "7"
+      ],
+      "answer": 2,
+      "explanation": "最大的數，個位放 8、後面放 6，是 8.6；最小的數，個位放 1、後面放 3，是 1.3。8.6 − 1.3 = 7.3。9.9 是把兩個數加起來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10"
+      ]
+    },
+    {
+      "id": "math-g3-hard-005",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "看圖，3 到 5 平分成 10 小格。箭頭指的數是多少？",
+      "choices": [
+        "3.8",
+        "3.4",
+        "4.4",
+        "3.6"
+      ],
+      "answer": 0,
+      "explanation": "3 到 4 是 1，也就是 10 個 0.1，占了 5 小格。10 ÷ 5 = 2，每小格是 2 個 0.1，就是 0.2。從 3 往右數 4 小格：3.2、3.4、3.6、3.8。把每格當成 0.1，就會答成 3.4。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "N-3-11"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"106\" viewBox=\"0 0 340 106\" font-family=\"sans-serif\"><rect width=\"340\" height=\"106\" fill=\"#f7efdb\"/><line x1=\"18\" y1=\"66\" x2=\"324\" y2=\"66\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"30\" y1=\"55\" x2=\"30\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"2.4\"/><line x1=\"58\" y1=\"60\" x2=\"58\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"86\" y1=\"60\" x2=\"86\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"114\" y1=\"60\" x2=\"114\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"142\" y1=\"60\" x2=\"142\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"170\" y1=\"60\" x2=\"170\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"198\" y1=\"60\" x2=\"198\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"226\" y1=\"60\" x2=\"226\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"254\" y1=\"60\" x2=\"254\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"282\" y1=\"60\" x2=\"282\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"1.4\"/><line x1=\"310\" y1=\"55\" x2=\"310\" y2=\"77\" stroke=\"#33251a\" stroke-width=\"2.4\"/><text x=\"30\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"310\" y=\"96\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5</text><line x1=\"142\" y1=\"30\" x2=\"142\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><polygon points=\"142,57 146.5,48 137.5,48\" fill=\"#a33b2c\"/><text x=\"142\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text></svg>"
+    },
+    {
+      "id": "math-g3-hard-006",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "看表，一個提袋最多只能裝 5 公斤。選哪兩個包裹一起裝，不會超過，而且最重？",
+      "choices": [
+        "甲和丙",
+        "乙和丙",
+        "乙和丁",
+        "甲和乙"
+      ],
+      "answer": 3,
+      "explanation": "甲和乙是 2.8 + 1.9 = 4.7 公斤。乙和丙是 4.2 公斤，沒有超過，但是比較輕；甲和丙、乙和丁都是 5.1 公斤，超過 5 公斤了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10",
+        "D-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"61\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">包裹</text><text x=\"227\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">重量</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"61\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"227\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2.8 公斤</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"61\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"227\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1.9 公斤</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"61\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"227\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2.3 公斤</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"61\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"227\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3.2 公斤</text><line x1=\"117.9\" y1=\"4\" x2=\"117.9\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-hard-007",
+      "unitId": "math-3-decimal",
+      "type": "choice",
+      "prompt": "圖中的加法直式被貼紙蓋住了兩個數字。甲和乙各是多少？",
+      "choices": [
+        "甲是 4，乙是 7",
+        "甲是 5，乙是 3",
+        "甲是 4，乙是 3",
+        "甲是 5，乙是 7"
+      ],
+      "answer": 0,
+      "explanation": "6 加乙的尾數是 3，只有 6 + 7 = 13，所以乙是 7，並且向個位進 1。甲 + 2 + 1 = 7，甲是 4。忘了進位的 1，才會答成甲是 5。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-3-10"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"136\" y=\"12\" width=\"28\" height=\"28\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><text x=\"150\" y=\"33\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"178\" y=\"36\" font-size=\"24\" text-anchor=\"middle\" fill=\"#33251a\">.</text><text x=\"206\" y=\"36\" font-size=\"24\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"108\" y=\"74\" font-size=\"24\" text-anchor=\"middle\" fill=\"#33251a\">＋</text><text x=\"150\" y=\"74\" font-size=\"24\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"178\" y=\"74\" font-size=\"24\" text-anchor=\"middle\" fill=\"#33251a\">.</text><rect x=\"192\" y=\"50\" width=\"28\" height=\"28\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><text x=\"206\" y=\"71\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><line x1=\"92\" y1=\"88\" x2=\"232\" y2=\"88\" stroke=\"#33251a\" stroke-width=\"2.5\"/><text x=\"150\" y=\"116\" font-size=\"24\" text-anchor=\"middle\" fill=\"#33251a\">7</text><text x=\"178\" y=\"116\" font-size=\"24\" text-anchor=\"middle\" fill=\"#33251a\">.</text><text x=\"206\" y=\"116\" font-size=\"24\" text-anchor=\"middle\" fill=\"#33251a\">3</text></svg>"
+    },
+    {
+      "id": "math-g3-core-017",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "看表，喜歡水餃的比喜歡湯麵的多幾人？",
+      "choices": [
+        "3 人",
+        "14 人",
+        "22 人",
+        "6 人"
+      ],
+      "answer": 3,
+      "explanation": "水餃有 14 人，湯麵有 8 人，14 − 8 = 6。「多幾人」要相減；22 是把兩種加起來。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"72\" viewBox=\"0 0 340 72\" font-family=\"sans-serif\"><rect width=\"340\" height=\"72\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"34.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">午餐</text><text x=\"96.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">水餃</text><text x=\"158.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">湯麵</text><text x=\"219.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">炒飯</text><text x=\"293.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">咖哩飯</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"34.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">人數</text><text x=\"96.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">14</text><text x=\"158.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8</text><text x=\"219.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">11</text><text x=\"293.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">17</text><line x1=\"65.7\" y1=\"4\" x2=\"65.7\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"127.4\" y1=\"4\" x2=\"127.4\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"189.1\" y1=\"4\" x2=\"189.1\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"250.8\" y1=\"4\" x2=\"250.8\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"64\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-core-018",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "下表是圖書室借出的書本數。星期三下午借出幾本？",
+      "choices": [
+        "27 本",
+        "35 本",
+        "18 本",
+        "16 本"
+      ],
+      "answer": 1,
+      "explanation": "先找到「星期三」那一欄，再往下找到「下午」那一列，交會的地方是 35。18 是星期三上午的數量。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"36.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\"></text><text x=\"113.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">星期一</text><text x=\"202.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">星期二</text><text x=\"291.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">星期三</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"36.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">上午</text><text x=\"113.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">23</text><text x=\"202.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">31</text><text x=\"291.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">18</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"36.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">下午</text><text x=\"113.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">27</text><text x=\"202.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">16</text><text x=\"291.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">35</text><line x1=\"68.6\" y1=\"4\" x2=\"68.6\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"157.7\" y1=\"4\" x2=\"157.7\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"246.9\" y1=\"4\" x2=\"246.9\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-core-019",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "數字照規律排列：90、84、78、□、66、60。□ 是多少？",
+      "choices": [
+        "70",
+        "76",
+        "72",
+        "74"
+      ],
+      "answer": 2,
+      "explanation": "90 到 84、84 到 78 都少 6，所以 78 − 6 = 72。再檢查一次：72 − 6 = 66，剛好接得上。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-core-020",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "看圖，圖形照規律重複排列。兩個問號依序是什麼？",
+      "choices": [
+        "正方形、三角形",
+        "正方形、圓形",
+        "三角形、正方形",
+        "圓形、三角形"
+      ],
+      "answer": 1,
+      "explanation": "每 4 個是一組：圓形、三角形、三角形、正方形。第 8 個是這一組的最後一個正方形，第 9 個又從圓形開始。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"60\" viewBox=\"0 0 340 60\" font-family=\"sans-serif\"><rect width=\"340\" height=\"60\" fill=\"#f7efdb\"/><circle cx=\"22\" cy=\"30\" r=\"14\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"59,15 75,43 43,43\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"96,15 112,43 80,43\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"120\" y=\"17\" width=\"26\" height=\"26\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"30\" r=\"14\" fill=\"#a9c3d1\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"207,15 223,43 191,43\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><polygon points=\"244,15 260,43 228,43\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"281\" y=\"37\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text><text x=\"318\" y=\"37\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text></svg>"
+    },
+    {
+      "id": "math-g3-core-021",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "看圖，用「正」字記錄大家最想養的動物，一筆代表一票。兔子有幾票？",
+      "choices": [
+        "16 票",
+        "4 票",
+        "20 票",
+        "15 票"
+      ],
+      "answer": 0,
+      "explanation": "一個「正」字有 5 筆。兔子有 3 個完整的正字，是 15 票，後面還有 1 筆，一共 16 票。不能只數有幾個字。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"122\" viewBox=\"0 0 340 122\" font-family=\"sans-serif\"><rect width=\"340\" height=\"122\" fill=\"#f7efdb\"/><text x=\"10\" y=\"29\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\" font-weight=\"bold\">小狗</text><line x1=\"92\" y1=\"13\" x2=\"112\" y2=\"13\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"102\" y1=\"13\" x2=\"102\" y2=\"33\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"102\" y1=\"23\" x2=\"111\" y2=\"23\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"95\" y1=\"22\" x2=\"95\" y2=\"33\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"91\" y1=\"33\" x2=\"113\" y2=\"33\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"124\" y1=\"13\" x2=\"144\" y2=\"13\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"134\" y1=\"13\" x2=\"134\" y2=\"33\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"134\" y1=\"23\" x2=\"143\" y2=\"23\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"127\" y1=\"22\" x2=\"127\" y2=\"33\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"123\" y1=\"33\" x2=\"145\" y2=\"33\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"156\" y1=\"13\" x2=\"176\" y2=\"13\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"166\" y1=\"13\" x2=\"166\" y2=\"33\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"166\" y1=\"23\" x2=\"175\" y2=\"23\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><text x=\"10\" y=\"67\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\" font-weight=\"bold\">貓咪</text><line x1=\"4\" y1=\"42\" x2=\"336\" y2=\"42\" stroke=\"#33251a\" stroke-width=\"0.8\"/><line x1=\"92\" y1=\"51\" x2=\"112\" y2=\"51\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"102\" y1=\"51\" x2=\"102\" y2=\"71\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"102\" y1=\"61\" x2=\"111\" y2=\"61\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"95\" y1=\"60\" x2=\"95\" y2=\"71\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"91\" y1=\"71\" x2=\"113\" y2=\"71\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"124\" y1=\"51\" x2=\"144\" y2=\"51\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"134\" y1=\"51\" x2=\"134\" y2=\"71\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"134\" y1=\"61\" x2=\"143\" y2=\"61\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"127\" y1=\"60\" x2=\"127\" y2=\"71\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><text x=\"10\" y=\"105\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\" font-weight=\"bold\">兔子</text><line x1=\"4\" y1=\"80\" x2=\"336\" y2=\"80\" stroke=\"#33251a\" stroke-width=\"0.8\"/><line x1=\"92\" y1=\"89\" x2=\"112\" y2=\"89\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"102\" y1=\"89\" x2=\"102\" y2=\"109\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"102\" y1=\"99\" x2=\"111\" y2=\"99\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"95\" y1=\"98\" x2=\"95\" y2=\"109\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"91\" y1=\"109\" x2=\"113\" y2=\"109\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"124\" y1=\"89\" x2=\"144\" y2=\"89\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"134\" y1=\"89\" x2=\"134\" y2=\"109\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"134\" y1=\"99\" x2=\"143\" y2=\"99\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"127\" y1=\"98\" x2=\"127\" y2=\"109\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"123\" y1=\"109\" x2=\"145\" y2=\"109\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"156\" y1=\"89\" x2=\"176\" y2=\"89\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"166\" y1=\"89\" x2=\"166\" y2=\"109\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"166\" y1=\"99\" x2=\"175\" y2=\"99\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"159\" y1=\"98\" x2=\"159\" y2=\"109\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"155\" y1=\"109\" x2=\"177\" y2=\"109\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><line x1=\"188\" y1=\"89\" x2=\"208\" y2=\"89\" stroke=\"#33251a\" stroke-width=\"2.4\" class=\"vote\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"114\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-core-022",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "奕辰第 1 天跳繩 25 下，以後每天都比前一天多跳 5 下。第 4 天跳幾下？",
+      "choices": [
+        "100 下",
+        "45 下",
+        "40 下",
+        "20 下"
+      ],
+      "answer": 2,
+      "explanation": "第 1 天 25、第 2 天 30、第 3 天 35、第 4 天 40。從第 1 天到第 4 天只多加 3 次 5；加了 4 次，就會變成第 5 天的 45。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-core-023",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "下表是四個班借書的本數。哪一班兩種書合起來借得最多？",
+      "choices": [
+        "甲班",
+        "乙班",
+        "丙班",
+        "丁班"
+      ],
+      "answer": 1,
+      "explanation": "合起來甲班 39 本、乙班 41 本、丙班 38 本、丁班 40 本，乙班最多。丙班的故事書最多，但是科學書少，不能只看其中一格。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"48.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\"></text><text x=\"153.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">故事書</text><text x=\"275.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">科學書</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"48.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲班</text><text x=\"153.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">24</text><text x=\"275.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">15</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"48.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙班</text><text x=\"153.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">18</text><text x=\"275.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">23</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"48.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙班</text><text x=\"153.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">26</text><text x=\"275.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"48.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁班</text><text x=\"153.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">21</text><text x=\"275.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">19</text><line x1=\"92.3\" y1=\"4\" x2=\"92.3\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"214.1\" y1=\"4\" x2=\"214.1\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-core-024",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "下表是早餐店賣出的飯糰。星期四賣出的，比星期二的 2 倍少幾個？",
+      "choices": [
+        "19 個",
+        "56 個",
+        "28 個",
+        "9 個"
+      ],
+      "answer": 3,
+      "explanation": "星期二賣 28 個，2 倍是 56 個。星期四賣 47 個，56 − 47 = 9。19 是直接用 47 減 28，忘了先算 2 倍。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"72\" viewBox=\"0 0 340 72\" font-family=\"sans-serif\"><rect width=\"340\" height=\"72\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"76.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">星期</text><text x=\"171.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">一</text><text x=\"218.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">二</text><text x=\"265.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">三</text><text x=\"312.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">四</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"76.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">飯糰（個）</text><text x=\"171.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">35</text><text x=\"218.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">28</text><text x=\"265.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">42</text><text x=\"312.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">47</text><line x1=\"148.5\" y1=\"4\" x2=\"148.5\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"195.4\" y1=\"4\" x2=\"195.4\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"242.2\" y1=\"4\" x2=\"242.2\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"289.1\" y1=\"4\" x2=\"289.1\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"64\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-core-025",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "數字照規律排列：1、2、4、8、16、□。□ 是多少？",
+      "choices": [
+        "32",
+        "24",
+        "18",
+        "20"
+      ],
+      "answer": 0,
+      "explanation": "後面的數都是前一個數的 2 倍：1、2、4、8、16，所以下一個是 16 × 2 = 32。24 是再加一次 8，但是每次增加的數並不一樣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-core-026",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "這個月的第一個星期三是 5 日。第四個星期三是幾日？",
+      "choices": [
+        "33 日",
+        "26 日",
+        "20 日",
+        "25 日"
+      ],
+      "answer": 1,
+      "explanation": "每隔一個星期，日期就多 7：5、12、19、26，第四個星期三是 26 日。33 是加了 4 次 7，一個月也沒有 33 日。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-core-027",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "看圖，用方塊照規律排圖形。第 6 個圖形要用幾個方塊？",
+      "choices": [
+        "9 個",
+        "12 個",
+        "11 個",
+        "13 個"
+      ],
+      "answer": 2,
+      "explanation": "1 個、3 個、5 個，每次都在上面和右邊各多 1 個，也就是多 2 個。接下去是 7、9、11，第 6 個圖形要 11 個。9 是第 5 個圖形。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"116\" viewBox=\"0 0 340 116\" font-family=\"sans-serif\"><rect width=\"340\" height=\"116\" fill=\"#f7efdb\"/><rect x=\"40\" y=\"64\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><text x=\"52\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 1 個</text><rect x=\"118\" y=\"64\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"142\" y=\"64\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"118\" y=\"40\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><text x=\"142\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 2 個</text><rect x=\"226\" y=\"64\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"250\" y=\"64\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"274\" y=\"64\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"226\" y=\"40\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"226\" y=\"16\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><text x=\"262\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 3 個</text></svg>"
+    },
+    {
+      "id": "math-g3-core-028",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "下表是三年級學生的上學方式。哪一個說法正確？",
+      "choices": [
+        "搭公車的一共有 9 人",
+        "走路的男生比女生多",
+        "家人接送的人數最多",
+        "女生一共比男生多 4 人"
+      ],
+      "answer": 3,
+      "explanation": "女生有 15 + 6 + 11 = 32 人，男生有 12 + 9 + 7 = 28 人，多 4 人。搭公車的要把男生 9 人和女生 6 人加起來，是 15 人；人數最多的是走路，27 人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"36.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\"></text><text x=\"100.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">走路</text><text x=\"177.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">搭公車</text><text x=\"279.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">家人接送</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"36.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">男生</text><text x=\"100.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"177.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9</text><text x=\"279.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">7</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"36.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">女生</text><text x=\"100.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">15</text><text x=\"177.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"279.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">11</text><line x1=\"68.6\" y1=\"4\" x2=\"68.6\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"133.1\" y1=\"4\" x2=\"133.1\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"222.3\" y1=\"4\" x2=\"222.3\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-core-029",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "珠子照「紅、藍、黃、綠」的順序一直重複串下去。第 18 顆是什麼顏色？",
+      "choices": [
+        "紅色",
+        "藍色",
+        "黃色",
+        "綠色"
+      ],
+      "answer": 1,
+      "explanation": "每 4 顆一組，18 ÷ 4 = 4 餘 2。前 4 組用掉 16 顆，第 17 顆是紅色，第 18 顆是藍色。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-core-030",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "一臺數字機器會照同一個規則變出新的數，結果如下表。放進 12，會出來多少？",
+      "choices": [
+        "16",
+        "60",
+        "18",
+        "17"
+      ],
+      "answer": 3,
+      "explanation": "2 變 7、5 變 10、8 變 13，都是加 5，所以 12 + 5 = 17。16 是跟著下面那一列加 3，忘了上面從 8 到 12 是多 4。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"72\" viewBox=\"0 0 340 72\" font-family=\"sans-serif\"><rect width=\"340\" height=\"72\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"71.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">放進的數</text><text x=\"157.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2</text><text x=\"202.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">5</text><text x=\"255.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">8</text><text x=\"309.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">12</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"71.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">出來的數</text><text x=\"157.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">7</text><text x=\"202.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10</text><text x=\"255.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">13</text><text x=\"309.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">？</text><line x1=\"139.6\" y1=\"4\" x2=\"139.6\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"175.5\" y1=\"4\" x2=\"175.5\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"229\" y1=\"4\" x2=\"229\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"282.5\" y1=\"4\" x2=\"282.5\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"64\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-hard-008",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "冠宇 8:15 走到甲站，要搭公車去乙站。看時刻表，他最早幾點會到乙站？",
+      "choices": [
+        "9:00",
+        "8:25",
+        "8:50",
+        "9:15"
+      ],
+      "answer": 0,
+      "explanation": "第一班 8:05 已經開走。第二班雖然 8:25 開，但是乙站不停；要搭第三班，9:00 到乙站。讀時刻表，要同時看是哪一班和哪一站。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"51.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">班次</text><text x=\"138.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲站</text><text x=\"217.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙站</text><text x=\"296.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙站</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第一班</text><text x=\"138.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8:05</text><text x=\"217.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8:25</text><text x=\"296.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8:40</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第二班</text><text x=\"138.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8:25</text><text x=\"217.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">不停</text><text x=\"296.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8:50</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第三班</text><text x=\"138.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8:35</text><text x=\"217.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9:00</text><text x=\"296.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9:15</text><line x1=\"98.8\" y1=\"4\" x2=\"98.8\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"177.8\" y1=\"4\" x2=\"177.8\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"256.9\" y1=\"4\" x2=\"256.9\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-hard-009",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "看圖，用方塊照規律排樓梯。第 6 個樓梯要用幾個方塊？",
+      "choices": [
+        "12 個",
+        "15 個",
+        "21 個",
+        "18 個"
+      ],
+      "answer": 2,
+      "explanation": "第 2 個比第 1 個多 2，第 3 個比第 2 個多 3，每次多的方塊都再多 1。1、3、6、10、15、21，第 6 個是 21。15 是第 5 個樓梯。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"116\" viewBox=\"0 0 340 116\" font-family=\"sans-serif\"><rect width=\"340\" height=\"116\" fill=\"#f7efdb\"/><rect x=\"40\" y=\"64\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><text x=\"52\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 1 個</text><rect x=\"118\" y=\"64\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"118\" y=\"40\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"142\" y=\"64\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><text x=\"142\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 2 個</text><rect x=\"226\" y=\"64\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"226\" y=\"40\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"226\" y=\"16\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"250\" y=\"64\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"250\" y=\"40\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"274\" y=\"64\" width=\"24\" height=\"24\" fill=\"#c9875f\" stroke=\"#33251a\" stroke-width=\"1.8\"/><text x=\"262\" y=\"108\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">第 3 個</text></svg>"
+    },
+    {
+      "id": "math-g3-hard-010",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "看圖，把海報貼成一排，靠在一起的兩張會共用圖釘。20 個圖釘剛好用完，一共貼了幾張？",
+      "choices": [
+        "10 張",
+        "9 張",
+        "8 張",
+        "5 張"
+      ],
+      "answer": 1,
+      "explanation": "1 張用 4 個，以後每多 1 張只要加 2 個。20 − 4 = 16，16 ÷ 2 = 8，第 1 張再加 8 張是 9 張。5 是用 20 ÷ 4，忘了有共用的圖釘。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"92\" viewBox=\"0 0 340 92\" font-family=\"sans-serif\"><rect width=\"340\" height=\"92\" fill=\"#f7efdb\"/><rect x=\"24\" y=\"14\" width=\"34\" height=\"40\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><circle cx=\"29\" cy=\"19\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"29\" cy=\"49\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"53\" cy=\"19\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"53\" cy=\"49\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"41\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1 張</text><rect x=\"94\" y=\"14\" width=\"34\" height=\"40\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"128\" y=\"14\" width=\"34\" height=\"40\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><circle cx=\"99\" cy=\"19\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"99\" cy=\"49\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"128\" cy=\"19\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"128\" cy=\"49\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"157\" cy=\"19\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"157\" cy=\"49\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"128\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2 張</text><rect x=\"204\" y=\"14\" width=\"34\" height=\"40\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"238\" y=\"14\" width=\"34\" height=\"40\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><rect x=\"272\" y=\"14\" width=\"34\" height=\"40\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"1.8\"/><circle cx=\"209\" cy=\"19\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"209\" cy=\"49\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"238\" cy=\"19\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"238\" cy=\"49\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"272\" cy=\"19\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"272\" cy=\"49\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"301\" cy=\"19\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><circle cx=\"301\" cy=\"49\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"255\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3 張</text></svg>"
+    },
+    {
+      "id": "math-g3-hard-011",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "一排數字照規律排列：7、11、15、19……語彤說：「一直寫下去，30 會出現。」哪一個說法正確？",
+      "choices": [
+        "不會，因為寫到 27 就要停下來",
+        "會，因為 19 再加 11 就是 30",
+        "會，因為數字越來越大，一定寫到 30",
+        "不會，因為 27 的下一個數是 31"
+      ],
+      "answer": 3,
+      "explanation": "每次都加 4，接下去是 23、27、31，直接跳過 30。數字越來越大，不代表每一個數都會寫到。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-hard-012",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "下表是參加球類活動的人數，「合計」裡有一格寫錯了。寫錯的是哪一格？",
+      "choices": [
+        "籃球的合計",
+        "男生的合計",
+        "羽球的合計",
+        "女生的合計"
+      ],
+      "answer": 2,
+      "explanation": "羽球有男生 9 人、女生 16 人，9 + 16 = 25，表上卻寫 24。其他的合計加起來都對。橫的、直的各加一次，就能互相檢查。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"37.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\"></text><text x=\"103.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">籃球</text><text x=\"170\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">羽球</text><text x=\"236.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">桌球</text><text x=\"302.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">合計</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"37.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">男生</text><text x=\"103.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"170\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9</text><text x=\"236.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">14</text><text x=\"302.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">35</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"37.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">女生</text><text x=\"103.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8</text><text x=\"170\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">16</text><text x=\"236.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">7</text><text x=\"302.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">31</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"37.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">合計</text><text x=\"103.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20</text><text x=\"170\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">24</text><text x=\"236.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">21</text><text x=\"302.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">66</text><line x1=\"70.4\" y1=\"4\" x2=\"70.4\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"136.8\" y1=\"4\" x2=\"136.8\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"203.2\" y1=\"4\" x2=\"203.2\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"269.6\" y1=\"4\" x2=\"269.6\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g3-hard-013",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "阿哲有 10 元，以後每天存 5 元；雅筑有 28 元，以後每天存 2 元。幾天後兩人的錢一樣多？",
+      "choices": [
+        "6 天後",
+        "9 天後",
+        "4 天後",
+        "18 天後"
+      ],
+      "answer": 0,
+      "explanation": "現在相差 28 − 10 = 18 元，阿哲每天比雅筑多存 3 元，18 ÷ 3 = 6 天。檢查一下：6 天後阿哲有 40 元，雅筑也有 40 元。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-hard-014",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "把一根木頭鋸成 4 段，花了 12 分鐘。每鋸斷一次的時間都一樣，把另一根同樣的木頭鋸成 7 段，要花幾分鐘？",
+      "choices": [
+        "18 分鐘",
+        "24 分鐘",
+        "21 分鐘",
+        "28 分鐘"
+      ],
+      "answer": 1,
+      "explanation": "鋸成 4 段只要鋸 3 次，每次 12 ÷ 3 = 4 分鐘。鋸成 7 段要鋸 6 次，4 × 6 = 24 分鐘。鋸的次數比段數少 1；拿 4 段去除，就會答成 21。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "R-3-2"
+      ]
+    },
+    {
+      "id": "math-g3-hard-015",
+      "unitId": "math-3-pattern",
+      "type": "choice",
+      "prompt": "看表，2 個大人帶 1 個兒童去植物園，假日比平日要多付多少元？",
+      "choices": [
+        "55 元",
+        "35 元",
+        "205 元",
+        "50 元"
+      ],
+      "answer": 0,
+      "explanation": "假日每個大人多 80 − 60 = 20 元，2 個大人多 40 元；兒童多 45 − 30 = 15 元，一共多 55 元。35 只算了 1 個大人和 1 個兒童。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-3-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"89.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">票價（元）</text><text x=\"215.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">大人</text><text x=\"295.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">兒童</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"89.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">平日</text><text x=\"215.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">60</text><text x=\"295.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">30</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"89.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">假日</text><text x=\"215.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">80</text><text x=\"295.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">45</text><line x1=\"175.7\" y1=\"4\" x2=\"175.7\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"255.9\" y1=\"4\" x2=\"255.9\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    }
+  ]
+}

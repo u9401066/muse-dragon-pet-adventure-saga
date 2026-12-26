@@ -22,7 +22,7 @@ interface Facade extends Figure {
 }
 const side = 32;
 const silhouettes = new WeakMap<Facade['frame'], Uint8ClampedArray | null>();
-function overlaps(front: Figure, target: Figure) {
+export function overlaps(front: Figure, target: Figure) {
   if (!('frame' in front)) return true;
   const img = front as Facade, f = img.frame;
   let alpha = silhouettes.get(f);
