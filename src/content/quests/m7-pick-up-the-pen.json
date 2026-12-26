@@ -91,8 +91,8 @@
     },
     "a04": {
       "type": "narration",
-      "text": "牠念得很慢。一天大約念五頁，念完要喘一口氣。牠念過一個遲到的孩子、一顆睡過頭的蛋、一鍋湯、一條小船、九個起風的晚上。念到今天，書只剩最後一張了。",
-      "en": "He reads very slowly, about five pages a day. He has read to you about a child who was always late, an egg that slept too long, a soup, a small boat, and nine nights of wind. Now there is only one page left.",
+      "text": "牠念得很慢。一天大約念五頁，念完要喘一口氣。牠念過一顆睡過頭的蛋、一鍋湯、一條小船、九個起風的晚上。念到今天，書只剩最後一張了。那一張的字特別大，歪歪的，像用爪子抓出來的。",
+      "en": "He reads very slowly, about five pages a day. He has read to you about an egg that slept too long, a soup, a small boat, and nine nights of wind. Now there is only one page left. Its letters are big and crooked, as if someone wrote them with a claw.",
       "next": "a05"
     },
     "a05": {
@@ -598,8 +598,8 @@
     },
     "c01": {
       "type": "narration",
-      "text": "天亮以前，風來了。咚。大門動了一下。門板上的三個刻痕還在，不過外面已經沒有人在頂了。門慢慢打開一條縫，縫裡白白的，什麼也沒有，書頁開始翻。",
-      "en": "Just before morning, the wind comes. Boom. The great door moves. The three marks are still there, but nobody is holding it from outside now. It opens a little. There is only white in the gap. The pages of the book begin to turn.",
+      "text": "天還沒有全亮，風來了。咚。大門動了一下。門板上的三個刻痕還在，不過外面已經沒有人在頂了。門慢慢打開一條縫，縫裡白白的，什麼也沒有，書頁開始翻。",
+      "en": "It is not quite day yet when the wind comes. Boom. The great door moves. The three marks are still there, but nobody is holding it from outside now. It opens a little. There is only white in the gap. The pages of the book begin to turn.",
       "next": "c02"
     },
     "c02": {
@@ -756,8 +756,8 @@
     },
     "d01": {
       "type": "narration",
-      "text": "九月一日，早上。你用抹布把粉筆擦掉，跑上塔頂的房間。那張抄寫桌還在，桌角圓圓的。她把書放在桌上，翻到最後一頁。",
-      "en": "It is the morning of September first. You clean your name off the door and run up to the top of the tower. The old table is still there. She puts the book on it and opens it to the last page.",
+      "text": "九月一日，早上。你用抹布把粉筆擦掉，跑上塔頂的房間。那張抄寫桌還在，桌角圓圓的。桌上攤著編年史，大得像一張床。她把我們那本放在它旁邊，替你把厚的那一本翻到最後一頁。",
+      "en": "It is the morning of September first. You clean your name off the door and run up to the top of the tower. The old table is still there, with the great Chronicle on it, as big as a bed. She puts our book next to it, and she opens the big one to its last page.",
       "next": "d02"
     },
     "d02": {
@@ -774,8 +774,8 @@
     },
     "d04": {
       "type": "narration",
-      "text": "桌上放著一枝筆，很舊，筆桿上刻著一個東方的字。我從窗戶伸進一根爪子尖，把它推到你面前。我只伸得進一根。",
-      "en": "There is an old pen on the table, with a word from the east on it. I put the end of one claw through the window and push it over to you. Only one claw will fit.",
+      "text": "桌上放著一枝筆，很舊，筆桿尾巴刻著兩個東方的字。我從窗戶伸進一根爪子尖，把它推到你面前。我只伸得進一根。",
+      "en": "There is an old pen on the table, with two small words from the east on it. I put the end of one claw through the window and push it over to you. Only one claw will fit.",
       "next": "d05"
     },
     "d05": {
@@ -826,8 +826,14 @@
     },
     "d12": {
       "type": "narration",
-      "text": "你抱著書走下樓。學徒庭的院子裡，已經有人來了。一個很小的孩子站在井邊，今天第一天上學，帽子太大，蓋住了眼睛。他看見你手上的書，問：「那本在講什麼？」",
-      "en": "You carry the book down the stairs. Someone is already in the school yard. A very small child stands by the well in a hat that is too big. It is the first day of school. “What is that book about?” the child asks.",
+      "text": "你抱著我們那本書走下樓。大門開著，一百年來第一次，大家從那裡走進走出。學徒庭的院子裡，也有人來了。",
+      "en": "You carry our book down the stairs. The great door is open. For the first time in a hundred years, people walk in and out through it. Someone is in the school yard, too.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "一個很小的孩子站在井邊，今天第一天上學，帽子太大，蓋住了眼睛。他看見你手上的書，問：「那本在講什麼？」",
+      "en": "A very small child stands by the well in a hat that is too big. It is the first day of school. “What is that book about?” the child asks.",
       "next": "d20"
     },
     "d20": {

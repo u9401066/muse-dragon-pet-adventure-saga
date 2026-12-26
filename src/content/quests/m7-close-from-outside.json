@@ -338,32 +338,38 @@
     },
     "a38": {
       "type": "narration",
-      "text": "希爾薇開始收東西。她把毛巾一條一條發給坐在牆邊的人，把地上的水桶挪開，免得有人踢到。蘿絲的長柄勺剛剛掉到門縫外面去了，她從腰帶後面抽出一支木頭湯勺。",
-      "en": "Sylvie begins to put things in order. She gives everyone a towel and moves a bucket out of the way. Rose has lost her ladle in the wind, so Sylvie takes a wooden spoon from the back of her belt.",
+      "text": "希爾薇開始收東西。她把毛巾一條一條發給坐在牆邊的人，把地上的水桶挪開，免得有人踢到。蘿絲的長柄勺剛剛掉到門縫外面去了。",
+      "en": "Sylvie begins to put things in order. She gives everyone a towel and moves a bucket out of the way. The wind has just taken Rose's ladle.",
       "next": "a39"
     },
     "a39": {
-      "type": "line",
-      "speaker": "sylvie",
-      "text": "蘿絲，這支妳先用。……柄會燙，要包布。",
-      "en": "Rose, use this one for now. ... The handle gets hot, so put a cloth around it.",
+      "type": "narration",
+      "text": "她從腰帶後面抽出一支木頭湯勺。這支勺子這幾個月都掛在北坡的爐子旁邊，今天去吃晚餐，她又把它帶了回來。",
+      "en": "Sylvie takes a wooden spoon from the back of her belt. For months, it was on the wall next to the stove on the north hill. She brought it back with her after dinner tonight.",
       "next": "a40"
     },
     "a40": {
       "type": "line",
-      "speaker": "rose",
-      "text": "謝啦！湯等一下就好，妳不要跑太遠！",
-      "en": "Thanks! The soup is almost ready, so don't go too far!",
+      "speaker": "sylvie",
+      "text": "蘿絲，這支妳先用。……柄會燙，要包布。",
+      "en": "Rose, use this one for now. ... The handle gets hot, so put a cloth around it.",
       "next": "a41"
     },
     "a41": {
       "type": "line",
-      "speaker": "sylvie",
-      "text": "我阿嬤和我媽媽在教室睡著了。……不要叫她們起來。她們醒著，會叫我。",
-      "en": "My grandma and my mom are asleep in the classroom. ... Please don't wake them up. If they are awake, they will call me.",
+      "speaker": "rose",
+      "text": "謝啦！湯等一下就好，妳不要跑太遠！",
+      "en": "Thanks! The soup is almost ready, so don't go too far!",
       "next": "a42"
     },
     "a42": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我阿嬤和我媽媽在教室睡著了。……不要叫她們起來。她們醒著，會叫我。",
+      "en": "My grandma and my mom are asleep in the classroom. ... Please don't wake them up. If they are awake, they will call me.",
+      "next": "a43"
+    },
+    "a43": {
       "type": "narration",
       "text": "蘿絲說好，好，去攪她的湯了。你看著希爾薇。她蹲下來，跟你一樣高，先看你的鞋帶，再看你纏著布的手指。鞋帶是好的。",
       "en": "“All right, all right,” says Rose, and she goes back to her soup. Sylvie gets down and looks at your shoes. Then she looks at your finger. Your shoes are fine.",
