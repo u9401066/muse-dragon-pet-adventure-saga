@@ -663,8 +663,8 @@
     },
     "c30": {
       "type": "narration",
-      "text": "他沒有說她做得對，也沒有說自己錯了。後來你數過，那天早上，他對林妮說的那三句話，每一句都不到十個字。",
-      "en": "He didn't say that she was right. He didn't say that he was wrong. Later you count. He said three things to Linnie that morning, and each of them was shorter than ten words.",
+      "text": "他沒有說她做得對，也沒有說自己錯了。你扳著手指數，那天早上，他對林妮說的那三句話，每一句都不到十個字。",
+      "en": "He didn't say that she was right. He didn't say that he was wrong. You count on your fingers. He said three things to Linnie that morning, and each of them was shorter than ten words.",
       "next": "c31"
     },
     "c31": {

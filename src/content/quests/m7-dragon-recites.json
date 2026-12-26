@@ -651,7 +651,7 @@
     },
     "c18b": {
       "type": "narration",
-      "text": "你把最後一行又看了一遍。「由我們五個人自己說。」要說給誰聽，紙上沒有寫。你抬起頭，發現希爾薇也在看同一行。",
+      "text": "你把最後一行又看了一遍。「由我們五個人自己說。」要說給誰聽，紙上沒有寫。你抬起頭，發現希爾薇也在看，看的是同一行。",
       "en": "You read the last line again. \"The five of us will tell it ourselves.\" It does not say who they must tell. When you look up, Sylvie is reading the same line.",
       "next": "c18c"
     },
@@ -751,7 +751,7 @@
     },
     "c24": {
       "type": "narration",
-      "text": "她看見你醒了，用嘴巴做出兩個字，沒有出聲：沒風。你點點頭，又睡著了。",
+      "text": "她看見你醒了，用嘴巴做出兩個字，沒有出聲：沒風。你點點頭，把斗篷拉到下巴，又睡著了。",
       "en": "She sees that you are awake. Without a sound, she makes two words with her mouth: \"No wind.\" You nod and go back to sleep.",
       "next": "e01"
     },
