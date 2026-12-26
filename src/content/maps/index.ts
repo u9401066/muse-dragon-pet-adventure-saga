@@ -11,6 +11,7 @@ import everlight from './everlight.json';
 import greyford from './greyford.json';
 import latePear from './late-pear.json';
 import millstone from './millstone.json';
+import northStore from './north-store.json';
 import oldFerry from './old-ferry.json';
 import parchmentMill from './parchment-mill.json';
 import pearPass from './pear-pass.json';
@@ -38,6 +39,7 @@ export const files: readonly unknown[] = [
   greyford,
   latePear,
   millstone,
+  northStore,
   oldFerry,
   parchmentMill,
   pearPass,
