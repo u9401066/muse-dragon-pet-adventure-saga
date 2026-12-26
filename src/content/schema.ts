@@ -61,7 +61,7 @@ export type QuestionFile = z.infer<typeof questionFileSchema>;
 const heardWord = z.union([z.tuple([z.string().min(1), z.string().min(1)]), z.tuple([z.string().min(1), z.string().min(1), z.string().min(1)])]);
 /** 聽過的海語（src/content/heard）：從劇本裡挑出來、逐句看過的英文句子，一個年級一檔 */
 export const heardFileSchema = z.object({
-  grade: z.union([z.literal(3), z.literal(5)]),
+  grade: gradeSchema,
   lines: z.array(z.object({
     /** 編號寫進題號，定了就不改；刪掉的號碼不再用 */
     n: z.number().int().min(1).max(9999),
