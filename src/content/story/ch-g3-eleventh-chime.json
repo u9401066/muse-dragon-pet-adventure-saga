@@ -37,7 +37,7 @@
     "a03": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "趕車的人說，塔上的人天天看風，最會認方向。我們想知道，東南邊那條沒有名字的路，到底通到哪裡。去問問他吧。",
+      "text": "老信使說，塔上的人天天看風，最會認方向。我們想知道，東南邊那條沒有名字的路，到底通到哪裡。去問問他吧。",
       "en": "The tower man knows every road. Let's ask him about the southeast.",
       "next": "a05"
     },
