@@ -460,7 +460,7 @@
     },
     "c05": {
       "type": "narration",
-      "text": "你覺得好玩，就對著小木人揮揮手。埃文看著那盆水，自己的手也慢慢舉起來，跟著揮了兩下。他愣住了，好像想起了什麼。",
+      "text": "你覺得好玩，就對著小木人揮揮手。埃文看著那盆水，自己的手也舉起來，跟著揮了兩下。揮到第三下，他忽然大叫一聲。",
       "en": "You wave to the little man. Evan looks at the water. He waves, too.",
       "next": "c06"
     },
@@ -517,7 +517,7 @@
     },
     "c13": {
       "type": "narration",
-      "text": "他們低頭看船。姊姊摸摸這一頭，弟弟摸摸那一頭，兩個人都張大了嘴巴。弟弟小聲問：「這條船……有兩個船頭嗎？」",
+      "text": "他們低頭看船。姊姊摸摸這一頭：「這是船頭！」弟弟摸摸那一頭：「這邊也是船頭啊！」兩個人把船轉過來又轉過去。弟弟問：「這條船……有兩個船頭嗎？」",
       "en": "They look at the boat. She has one end. He has the other end. Does this boat have two fronts?",
       "next": "c14"
     },
