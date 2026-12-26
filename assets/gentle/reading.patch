@@ -1,81 +1,23 @@
 diff --git a/src/ui/App.tsx b/src/ui/App.tsx
-index 530d9f29..e38e3e7d 100644
+index 49316ac0..855ae00b 100644
 --- a/src/ui/App.tsx
 +++ b/src/ui/App.tsx
-@@ -1,3 +1,5 @@
-+import { available, practiceSet } from '../../assets/gentle/quiz.ts';
-+import { gentleName, gentleText } from '../../assets/gentle/display.ts';
- /** 遊戲主畫面：書封 → 大地圖 → 各地區。進度由 src/save 結算與保存 */
- import { watchMedia } from '../../assets/runtime/monitor.ts';
- import { sun } from '../../assets/map/daylight/sun.ts';
-@@ -344,7 +346,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
-   /** 底部列要提醒的事 */
-   const heed = save && { sylvie: !absent('sylvie', save.progress) && canLearn(save, 'sylvie'), dragon: canLearn(save, 'dragon'), hungry: save.dragon.needs.hunger < 30, grow: !!nextStage(save)?.ready };
-   const scene = { alone: !save || aloneIn(save), early: where === 'zone' && early(zone), town: where === 'zone' };
--  const learn = !!heed && (heed.sylvie || (!scene.alone && heed.dragon)), care = !!heed && !scene.alone && !scene.early && (heed.hungry || heed.grow), missed = save ? missedIn(save.progress.wrongBook).length : 0;
-+  const learn = !!heed && (heed.sylvie || (!scene.alone && heed.dragon)), care = !!heed && !scene.alone && !scene.early && (heed.hungry || heed.grow), missed = save ? practiceSet(missedIn(save.progress.wrongBook)).length : 0;
-   /** 打開面板的一頁。面板開著時也用它換頁 */
-   const turn = (tab: Tab, say?: string) => {
-     if (tab === 'nest') act({ type: 'tick' }); else if (panelOf(tab) === 'atlas') marker.current();
-@@ -382,7 +384,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
-         <header className="hud">
-           <div className="objective">
-             <button type="button" className="aim" aria-label="打開任務" onClick={() => turn('tasks')}><span>{where === 'zone'
--              ? <>{aims?.about && <i className={aims.about.side ? 'tag side' : 'tag'}>{aims.about.side ? '委託' : '主線'}</i>}{aim?.objective ?? onward}</>
-+              ? <>{aims?.about && <i className={aims.about.side ? 'tag side' : 'tag'}>{aims.about.side ? '委託' : '主線'}</i>}{gentleText(aim?.objective ?? onward ?? '')}</>
-               : <>{route ?? (aims?.ended ? `第${aims.ended.id === 'one' ? '一' : '二'}部走完了，後面的故事還在寫` : '這一帶的墨線都長回來了')}{heading && way && <small> 約 {way.km} 公里</small>}</>}</span></button>
-             {where === 'kingdom'
-               ? heading && (guiding || place?.name !== heading.name) && <button type="button" className="guide-walk" onClick={() => (guiding ? world!.kingdomScene.halt() : walkTo(stopOf(heading).at))}>{guiding ? '停下' : '沿路走'}</button>
-@@ -399,9 +401,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
-       {/* 有提示、帶路、對手或任務就在手邊時，路上的話都讓開 */}
-       {save && world && <Overheard zone={where === 'zone' ? zone.id : null} open={free && !wait && !guiding && !toast && !scene.alone && !scene.early && near?.kind !== 'foe' && !(near && near.id === guide) && save.progress.flags.includes(TIP)} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
-       {free && where === 'zone' && !guiding && near && (
--        <button type="button" className="act" onClick={touch}>{near.kind === 'gate' ? near.label : near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${near.name}`}</button>
-+        <button type="button" className="act" onClick={touch}>{near.kind === 'gate' ? near.label : near.kind === 'npc' ? `和${gentleText(near.name)}說話` : near.kind === 'foe' ? `靠近${gentleName(near.foe ?? near.id, near.name)}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${gentleText(near.name)}`}</button>
-       )}
--      {free && where === 'kingdom' && shadow && <button type="button" className="act up" onClick={() => { const encounter = shadow; shadowAt.current = null; setShadow(null); setOverlay({ kind: 'road', encounter }); }}>看看{shadow.foe.name}的影子</button>}
-+      {free && where === 'kingdom' && shadow && <button type="button" className="act up" onClick={() => { const encounter = shadow; shadowAt.current = null; setShadow(null); setOverlay({ kind: 'road', encounter }); }}>看看{gentleName(shadow.foe.id, shadow.foe.name)}的影子</button>}
-       {free && where === 'kingdom' && !guiding && wayside && (() => { const v = waysides.find((e) => e.id === wayside); if (v) return <button type="button" className="act" onClick={() => { sound.play('page'); setOverlay({ kind: 'wayside', id: v.id }); }}>看看{v.name}</button>; const t = roadTraces.find((e) => e.id === wayside)!; return <button type="button" className="act" onClick={() => { sound.play('page'); setOverlay({ kind: 'talk', o: markObject(t), line: 0 }); }}>{t.kind === 'npc' ? `和${t.name}說話` : `看看${t.name}`}</button>; })()}
-       {free && where === 'kingdom' && !(wayside && !guiding) && camp && campTale && save && <button type="button" className="act" onClick={() => ready(() => needPacks(roadPacks(camp.region)), () => { marker.current(); setOverlay(resume(campTale.id)); })}>{save.progress.story[campTale.id]?.at ? '接著往下看' : '過去看看'}</button>}
-       {free && where === 'kingdom' && !(wayside && !guiding) && camp && !campTale && save && <button type="button" className="act" onClick={() => {
-@@ -428,24 +430,24 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
-           onAt={(id, turns) => keep(o.script, id, undefined, turns, o.again)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice, ...(o.again && { drill: true }) }).gains)}
-           onBattle={(f, next, turns, tune) => {
-             // 再走一次不必重打，也不會再拿一次獎勵
--            if (o.again) { keep(o.script, next, undefined, turns, true); tell(`${foeById(f).name}還記得自己的名字，不用再打一次`); return setOverlay(resume(o.script, next, true)); }
-+            if (o.again) { keep(o.script, next, undefined, turns, true); tell(`${gentleName(f, foeById(f).name)}還記得自己的名字，不用再打一次`); return setOverlay(resume(o.script, next, true)); }
-             fight({ foe: f, ...(tune && { tune }), object: null, next, script: o.script, turns }); }} onFlag={(flag) => act({ type: 'flag', flag, ...(o.again && { chapter: o.script }) })} onGrade={regrade}
-           onStop={(turns) => { if (o.again) { keep(o.script, null, stand(o.script, true).beat + 1, turns, true); return setOverlay(resume(o.script, undefined, true)); } const { quest } = scriptOf(o.script); if (quest) tell(quest.title, stand(o.script).beat === 0 ? 'accepted' : 'progress'); keep(o.script, null, stand(o.script).beat + 1, turns); if (quest && quest.thread !== 'main') act({ type: 'track', quest: o.script }); setOverlay(null); redress(); }}
--          hear={save.settings.voice && heardIn(scriptOf(o.script)).some((h) => voice.canSay(h.key))}
-+          hear={save.settings.voice && heardIn(scriptOf(o.script)).some((h) => available(h) && voice.canSay(h.key))}
-           onShut={() => { if (book.current!.save.progress.story[o.script]?.ending) keep(o.script, null); setOverlay(null); redress(); }}
-           onEnding={(ending, test) => {
-             const script = scriptOf(o.script);
-             const before = townOf(zone, save.progress), { gains } = act({ type: 'ending', chapter: o.script, ending }), after = townOf(zone, book.current!.save.progress);
-             const left = after?.traces.filter((t) => t.name && !before?.traces.includes(t)) ?? [];
-             if (left.length) setTimeout(() => tell(after!.stage > before!.stage ? after!.text : `${zone.name}有些地方不一樣了，會閃的就是`), 3600);
--            if (o.again) tell(`〈${script.title}〉這一次怎麼走的，也寫進手札了`); else if (script.quest || script.tale) tell(`${script.title}　${gainText(gains)}`, 'completed'); else cheer(gains);
-+            if (o.again) tell(`〈${gentleText(script.title)}〉這一次怎麼走的，也寫進手札了`); else if (script.quest || script.tale) tell(`${gentleText(script.title)}　${gainText(gains)}`, 'completed'); else cheer(gains);
-             if (script.tale?.station) { const { station } = script.tale; act({ type: 'flag', flag: stampOf(station) }); setHeard(stations.find((s) => s.id === station)?.name ?? null); }
-             if (script.tale) world!.kingdomScene.relabel(); // 路邊故事不改變城鎮，只換上讀過的記號
-              else if (script.quest) redress(); else if (zone.home) { world!.zoneScene.befriend(); redress(); } else world!.zoneScene.restore(redress);
-             setOverlay(test ? { kind: 'dictation', script: o.script } : null);
-           }} /></Speech.Provider>}
-       {o?.kind === 'dictation' && save && <Dictation script={scriptOf(o.script)} grade={grade} seen={save.progress.seen} onAnswer={(id, text) => cheer(act({ type: 'dictate', id, text }).gains)} onDone={() => { voice.stop(); if (o.back) turn(o.back); else setOverlay(null); }} />}
--      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={lines[o.line]!}
-+      {o?.kind === 'talk' && <Bubble key={o.line} who={gentleText(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
-         onNext={() => {
-           if (o.line + 1 < lines.length) return setOverlay({ ...o, line: o.line + 1 });
-           if (echo) act({ type: 'flag', flag: echo.flag });
-@@ -458,7 +460,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
-         height={Math.round(stage.current!.clientHeight * 0.45)} team={teamFor(save, o.encounter.foe.id)} onAnswer={(q, choice) => act({ type: 'answer', id: q.id, choice }).gains} onWin={() => act({ type: 'win', foe: o.encounter.foe.id, road: true }).gains} onLeave={(lost) => { setOverlay(null); if (lost) battle.retreat(); }} />}
-       {o?.kind === 'ask' && foe && (
-         <section className="sheet low">
--          <h2>{foe.name}</h2><Challenge foe={foe} hard={isTooHard(foe.level, grade)} /><p>{foe.intro}</p>
-+          <h2>{gentleName(foe.id, foe.name)}</h2><Challenge foe={foe} hard={isTooHard(foe.level, grade)} /><p>{gentleText(foe.intro)}</p>
-           {isTooHard(foe.level, grade) && <p className="note">這裡的題目比較深。{away ? '龍會迎戰，你在旁邊幫忙念字。' : '希爾薇和龍會迎戰，你可以在後方幫忙念字。'}</p>}
-           <div className="row"><button type="button" className="quiet" onClick={() => setOverlay(null)}>先繞開</button>
-             <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是想試試看' : '替牠喚名'}</button></div>
+@@ -1,3 +1,4 @@
++import { gentleText } from '../../assets/gentle/display.ts';
+ /** 遊戲主畫面：現在顯示哪個畫面。書封 → 大地圖 → 各地區；接線在 usePlay.ts，進度由 src/save 結算與保存 */
+ import { QuestBanner } from '../../assets/ui/kit.tsx';
+ import { crestOf } from '../engine/crest.ts';
+@@ -104,8 +105,8 @@ export function App({ backend }: { backend?: Backend | undefined }) {
+       {save && world && <Overheard zone={where === 'zone' ? zone.id : null} open={!hush} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
+       {free && save && <Nearby play={play} save={save} />}
+       {toast && o?.kind !== 'battle' && o?.kind !== 'road' && (toast.quest
+-        ? <div key={toast.id} className="sealed"><QuestBanner state={toast.quest} title={toast.text} /></div>
+-        : <p key={toast.id} className={free ? 'toast under' : 'toast'} role="status">{toast.text}</p>)}
++        ? <div key={toast.id} className="sealed"><QuestBanner state={toast.quest} title={gentleText(toast.text)} /></div>
++        : <p key={toast.id} className={free ? 'toast under' : 'toast'} role="status">{gentleText(toast.text)}</p>)}
+
+       {save && <Telling play={play} save={save} />}
+       {save && <Fights play={play} save={save} />}
 diff --git a/src/ui/Entry.tsx b/src/ui/Entry.tsx
 index 87663afd..dd944d0a 100644
 --- a/src/ui/Entry.tsx
@@ -87,6 +29,73 @@ index 87663afd..dd944d0a 100644
  export const Phrases = ({ text }: { text: string }) => <>{text.split(/(?<=[，、：])/).map((p, i) => <span key={i} className="phrase">{p}</span>)}</>;
 -export const Entry = ({ text }: { text: string }) => <p className="entry">{text}</p>;
 +export const Entry = ({ text }: { text: string }) => <p className="entry">{gentleText(text)}</p>;
+diff --git a/src/ui/Fights.tsx b/src/ui/Fights.tsx
+index 5fc628b7..35bb2642 100644
+--- a/src/ui/Fights.tsx
++++ b/src/ui/Fights.tsx
+@@ -1,3 +1,4 @@
++import { gentleName, gentleText } from '../../assets/gentle/display.ts';
+ /** 和失名者有關的畫面：要不要靠近、路上的影子、戰鬥、營火。打完去哪裡在 useBattle.ts */
+ import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
+ import { RoadEncounter } from '../../assets/battle/encounters/RoadEncounter.tsx';
+@@ -25,7 +26,7 @@ function Ask({ play: { battle, show }, save, o }: Page<'ask'>) {
+   const foe = foeById(o.o.foe!), hard = isTooHard(foe.level, save.player.grade);
+   return (
+     <section className="sheet low">
+-      <h2>{foe.name}</h2><Challenge foe={foe} hard={hard} /><p>{foe.intro}</p>
++      <h2>{gentleName(foe.id, foe.name)}</h2><Challenge foe={foe} hard={hard} /><p>{gentleText(foe.intro)}</p>
+       {hard && <p className="note">這裡的題目比較深。{absent('sylvie', save.progress)
+         ? '龍會迎戰，你在旁邊幫忙念字。'
+         : '希爾薇和龍會迎戰，你可以在後方幫忙念字。'}</p>}
+diff --git a/src/ui/Hud.tsx b/src/ui/Hud.tsx
+index f24b41dc..d9abdcd7 100644
+--- a/src/ui/Hud.tsx
++++ b/src/ui/Hud.tsx
+@@ -1,3 +1,4 @@
++import { gentleText } from '../../assets/gentle/display.ts';
+ /** 走路時上方那一列：現在該做的事、帶路、小地圖、存檔狀態 */
+ import { SaveMark } from '../../assets/ui/kit.tsx';
+ import { bearing } from '../engine/map.ts';
+@@ -18,7 +19,7 @@ export const routeOf = (travel: Travel | null, aims: Aims | null) => (aims ? way
+ export function Hud({ play: { shelf, walk, trip, pages, aims } }: { play: Play }) {
+   const { book, save, refresh } = shelf, { world, where, zone, near, place, guiding, travel, fps } = walk, { explored, pins } = trip, { turn } = pages;
+   const { aim, guide, heading, about } = aims ?? {}, way = wayFrom(travel, aims);
+-  const town = <>{about && <i className={about.side ? 'tag side' : 'tag'}>{about.side ? '委託' : '主線'}</i>}{aim?.objective ?? aims?.onward ?? ''}</>;
++  const town = <>{about && <i className={about.side ? 'tag side' : 'tag'}>{about.side ? '委託' : '主線'}</i>}{gentleText(aim?.objective ?? aims?.onward ?? '')}</>;
+   const open = <>
+     {routeOf(travel, aims) ?? (aims?.ended ? `第${aims.ended.id === 'one' ? '一' : '二'}部走完了，後面的故事還在寫` : '這一帶的墨線都長回來了')}
+     {heading && way && <small> 約 {way.km} 公里</small>}</>;
+diff --git a/src/ui/Nearby.tsx b/src/ui/Nearby.tsx
+index d0c385e8..308aa253 100644
+--- a/src/ui/Nearby.tsx
++++ b/src/ui/Nearby.tsx
+@@ -1,3 +1,4 @@
++import { gentleName, gentleText } from '../../assets/gentle/display.ts';
+ /** 走路時底下的行動按鈕：腳邊有什麼就做什麼。鎮上看手邊的物件，大地圖上依序是影子、路旁的東西、小站、城鎮、小路 */
+ import type { Zone } from '../content/schema.ts';
+ import { TILE } from '../engine/map.ts';
+@@ -18,9 +19,9 @@ const Act = ({ up, onClick, children }: { /** 疊在另一顆的上面 */ up?: b
+ const lidded = (o: Near, zone: Zone, save: SaveData) => o.kind === 'chest' && !save.progress.opened.includes(`${zone.id}/${o.id}`);
+ const nameOf = (near: Near, zone: Zone, save: SaveData) =>
+   near.kind === 'gate' ? near.label
+-    : near.kind === 'npc' ? `和${near.name}說話`
+-    : near.kind === 'foe' ? `靠近${near.name}`
+-    : lidded(near, zone, save) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${near.name}`;
++    : near.kind === 'npc' ? `和${gentleText(near.name)}說話`
++    : near.kind === 'foe' ? `靠近${gentleName(near.foe ?? near.id, near.name)}`
++    : lidded(near, zone, save) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${gentleText(near.name)}`;
+
+ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }) {
+   const { shelf: { act }, notice: { tell, cheer }, walk: { world, zone }, trip, story: { resume }, aims, show } = play;
+@@ -83,7 +84,7 @@ function OnRoad({ play, save }: { play: Play; save: SaveData }) {
+   const tale = !wayside && !place && !guiding && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
+   const reread = () => { trip.mark(); show(told?.ending ? { kind: 'again', script: tale!.id } : resume(tale!.id)); };
+   return <>
+-    {shadow && <Act up onClick={() => { walk.meet(); show({ kind: 'road', encounter: shadow }); }}>看看{shadow.foe.name}的影子</Act>}
++    {shadow && <Act up onClick={() => { walk.meet(); show({ kind: 'road', encounter: shadow }); }}>看看{gentleName(shadow.foe.id, shadow.foe.name)}的影子</Act>}
+     {!guiding && wayside && <Roadside id={wayside} show={show} />}
+     {!(wayside && !guiding) && camp && <AtCamp play={play} camp={camp} save={save} />}
+     {!(wayside && !guiding) && place && !camp && (here
 diff --git a/src/ui/Nest.tsx b/src/ui/Nest.tsx
 index b431b72e..5cac1059 100644
 --- a/src/ui/Nest.tsx
@@ -389,3 +398,53 @@ index 72689891..141a3ac8 100644
      </details>}
      {b.ahead.length > 0 && <details className="done"><summary><b>還沒去的地方</b>　{b.ahead.length} 處</summary>
        {b.ahead.map((z) => <p key={z.id}>{z.name}{z.shut && <small className="soft">　{z.shut}</small>}</p>)}</details>}
+diff --git a/src/ui/Telling.tsx b/src/ui/Telling.tsx
+index ca8afe12..24823bd8 100644
+--- a/src/ui/Telling.tsx
++++ b/src/ui/Telling.tsx
+@@ -1,3 +1,5 @@
++import { gentleName, gentleText } from '../../assets/gentle/display.ts';
++import { available } from '../../assets/gentle/quiz.ts';
+ /** 正在讀的東西：一段故事、聽寫、一句對話、重讀。讀到哪裡由 useStory.ts 記 */
+ import { echoes } from '../../assets/map/memory/echoes.ts';
+ import type { ZoneObject } from '../content/schema.ts';
+@@ -53,10 +55,10 @@ function Tale({ play, save, o }: Page<'story'>) {
+       onBattle={(foe, next, turns, tune) => {
+         if (!o.again) return battle.fight({ foe, ...(tune && { tune }), object: null, next, script: o.script, turns });
+         // 再走一次不必重打，也不會再拿一次獎勵
+-        keep(o.script, next, undefined, turns, true); tell(`${foeById(foe).name}還記得自己的名字，不用再打一次`); show(resume(o.script, next, true));
++        keep(o.script, next, undefined, turns, true); tell(`${gentleName(foe, foeById(foe).name)}還記得自己的名字，不用再打一次`); show(resume(o.script, next, true));
+       }}
+       onFlag={(flag) => act({ type: 'flag', flag, ...(o.again && { chapter: o.script }) })} onGrade={story.regrade} onStop={stop}
+-      hear={save.settings.voice && heardIn(script).some((h) => voice.canSay(h.key))}
++      hear={save.settings.voice && heardIn(script).some((h) => available(h) && voice.canSay(h.key))}
+       onShut={() => { if (progress().story[o.script]?.ending) keep(o.script, null); show(null); redress(); }} onEnding={end} /></Speech.Provider>;
+ }
+
+@@ -67,7 +69,7 @@ function Talk({ play, save, o }: Page<'talk'>) {
+   // 先走完原有任務與對話，讀完新增的最後一句才留下足跡。
+   const echo = echoes(zone, progress).find((e) => !e.read && e.object === o.o.id);
+   const lines = [...words(o.o), ...(o.o.left ?? []).flatMap((t) => t.talk ?? []), ...(echo ? [echo.text] : [])];
+-  return <Bubble key={o.line} who={o.o.name} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={lines[o.line]!}
++  return <Bubble key={o.line} who={gentleText(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
+     onNext={() => {
+       if (o.line + 1 < lines.length) return show({ ...o, line: o.line + 1 });
+       if (echo) act({ type: 'flag', flag: echo.flag });
+diff --git a/src/ui/pages.ts b/src/ui/pages.ts
+index 72a4a173..ea1a250e 100644
+--- a/src/ui/pages.ts
++++ b/src/ui/pages.ts
+@@ -1,3 +1,4 @@
++import { practiceSet } from '../../assets/gentle/quiz.ts';
+ /** 面板與分頁：現在看得到哪些、該提醒什麼、翻到哪一頁。分頁的名單在 panels.ts */
+ import { absent } from '../engine/company.ts';
+ import { nextStage } from '../engine/growth.ts';
+@@ -21,7 +22,7 @@ export function pagesOf({ shelf: { save, act }, walk: { where, zone }, trip, ove
+   };
+   const scene = { alone: !save || aloneIn(save), early: where === 'zone' && trip.early(zone), town: where === 'zone' };
+   const learn = !!heed && (heed.sylvie || (!scene.alone && heed.dragon)), care = !!heed && !scene.alone && !scene.early && (heed.hungry || heed.grow);
+-  const missed = save ? missedIn(save.progress.wrongBook).length : 0;
++  const missed = save ? practiceSet(missedIn(save.progress.wrongBook)).length : 0;
+   const panel = o?.kind === 'panel' ? panelOf(o.tab) : null;
+   /** 打開面板的一頁。面板開著時也用它換頁 */
+   const turn = (tab: Tab, say?: string) => {
