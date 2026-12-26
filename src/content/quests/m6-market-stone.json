@@ -140,15 +140,22 @@
     "a05": {
       "type": "line",
       "speaker": "apprentice",
-      "text": "那個，我跟你說一件事。十五年前老師也是站在這裡說的。那天也是市集，天氣也很好。她也是一個人，準備了很多天。",
-      "en": "I have to tell you something. My teacher stood right here fifteen years ago. It was a market day too, and the weather was just as nice.",
+      "text": "那個，我跟你說一件事。老師那年也是在這裡說的，桌子就架在這塊石頭上面。那天也是市集，天氣也很好。她也是一個人，準備了很多天。",
+      "en": "I have to tell you something. My teacher spoke here too. Her table stood on top of this stone. It was a market day, and the weather was just as nice.",
       "next": "a06"
     },
     "a06": {
       "type": "narration",
-      "text": "你點點頭，眼睛還看著筆記的第一行。洛克又說了幾句話，提到橋，提到桌子，你聽見了，可是沒有聽進去。後來你在手札上寫，那天早上有三個人想攔你，你一個也沒有發現。",
-      "en": "You nod, but your eyes stay on your notes. Later you write in your book that three people tried to stop you that morning. You did not notice any of them.",
-      "listen": "notice",
+      "text": "你說你知道，你去年就讀過那張紙，路上又跟席恩數過一遍。你的眼睛還看著筆記的第一行。洛克又說了幾句話，提到橋，提到桌子，你聽見了，可是沒有聽進去。",
+      "en": "You say you know. You read her old paper last year, and you counted it all with Cian. Your eyes stay on your notes, and you do not really listen.",
+      "listen": "notes",
+      "next": "a06d"
+    },
+    "a06d": {
+      "type": "narration",
+      "text": "你在心裡回答他，不一樣，她那時候沒有鈴簿，我有。後來你在手札上寫，那天早上有三個人想攔你，你一個也沒有發現。",
+      "en": "In your head, you answer him. \"She had no records. I do.\" Later you write in your notebook that three people tried to stop you that morning, and you did not notice.",
+      "listen": "notebook",
       "next": "a06a"
     },
     "a06a": {
@@ -622,6 +629,41 @@
       "text": "太陽下山以前，市集就散了。往年最後一次市集，大家會留到很晚，一起唱歌。今年沒有人唱。你把撿回來的帽子排在橋頭的石墩上，一共十四頂，等人來拿。",
       "en": "The market ends before sunset. Other years, people stay late and sing. This year nobody sings. You put fourteen hats on the stone by the bridge and wait.",
       "listen": "sunset",
+      "next": "d12a"
+    },
+    "d12a": {
+      "type": "narration",
+      "text": "第一個來拿的是一個年輕人。他的綠帽子壓扁了，他拿在手上，把帽邊往外扳，扳了好幾次，還是不走。後來他說，剛才第一個跑的人，就是他。",
+      "en": "The first to come is a young man. He holds his flat green hat and does not leave. At last he says, \"The first person who ran was me.\"",
+      "listen": "flat",
+      "next": "d12b"
+    },
+    "d12b": {
+      "type": "narration",
+      "text": "他說他沒有想要跑。他爸爸腿不好，一個人在河的南邊。他聽見「不肯說」三個字，等他想清楚，腳已經在橋上了。他看著你，問得很小聲：「你說的大風，是真的嗎？」",
+      "en": "He did not plan to run. His father cannot walk well and was alone at home. Then he asks very quietly, \"The great wind. Is it true?\"",
+      "listen": "alone",
+      "next": "d12c"
+    },
+    "d12c": {
+      "type": "narration",
+      "text": "布告板前面還有人在笑。你想說是真的，嘴巴已經張開了。你看看他，又看看那座橋。你說：「帽子用熱水蒸一下，就會圓回來。」他等了一會兒，說了謝謝，走了。",
+      "en": "You open your mouth to say yes. Then you look at the bridge. \"Put the hat over hot water,\" you say. \"It will be round again.\" He waits a little, thanks you, and goes.",
+      "listen": "round",
+      "next": "d12d"
+    },
+    "d12d": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他問的不是帽子耶。",
+      "en": "He was not asking about the hat.",
+      "next": "d12e"
+    },
+    "d12e": {
+      "type": "narration",
+      "text": "你說，我知道。你把剩下的帽子一頂一頂重新擺過，擺得很整齊，擺了很久。塔上那扇窗的燈亮起來了，今天亮得比昨天早。",
+      "en": "\"I know,\" you say. You put the other hats in a straight line, and you take a long time. High on the mountain, the window lights up earlier than yesterday.",
+      "listen": "earlier",
       "next": "end-a"
     },
     "end-a": {

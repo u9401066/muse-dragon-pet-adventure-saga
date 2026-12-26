@@ -26,7 +26,8 @@
     "oscar": "奧斯卡",
     "little-tub": "小桶",
     "man": "戴皮帽的人",
-    "yorn": "約恩"
+    "yorn": "約恩",
+    "woman": "毛線披肩太太"
   },
   "beats": [
     {
@@ -258,6 +259,72 @@
       "text": "她把第十七封拿起來，看了好久，沒有放回右邊那一疊。她把它壓在墨水瓶底下，跟奧斯卡的三行字放在一起。那天晚上你聽見她問洛克，貓要怎麼抓才不會被抓傷。",
       "en": "She does not put the seventeenth letter back. She keeps it under her ink bottle, next to Oscar's three lines. That night she asks Locke how to pick up a cat.",
       "listen": "seventeenth",
+      "next": "a13a"
+    },
+    "a13a": {
+      "type": "narration",
+      "text": "接下來幾天，你跟洛克下山去撒爐灰、借籃子。走到哪裡，都聽見有人在吵同一件事：下次火再亮起來，還去不去？在井邊吵，在麵包爐旁邊也吵，吵完了，照樣跟對方借梯子。",
+      "en": "For the next few days, you and Locke go down to spread ash on the path. Everywhere people argue about one thing. If the fire is lit again, will they go?",
+      "listen": "argue",
+      "next": "a13b"
+    },
+    "a13b": {
+      "type": "line",
+      "speaker": "man",
+      "text": "十次裡有七次是白跑！我家六個孩子，白跑一次，就病了兩個。我家是石頭屋，離河又遠。你們算給我聽，我為什麼要去？",
+      "en": "Seven times out of ten, we walk for nothing! I have six children, and two of them got sick. My house is stone, and it is far from the river. Why should I go?",
+      "listen": "stone",
+      "next": "a13c"
+    },
+    "a13c": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我家就在河邊。那年冬天，我婆婆在水裡站到天亮，膝蓋就是那樣壞的。白跑七次，換她不用再站一次，我願意。",
+      "en": "My house is right by the river. That winter, my husband's mother stood in the water until morning. I will walk for nothing seven times, if she never has to do that again.",
+      "listen": "river",
+      "next": "a13d"
+    },
+    "a13d": {
+      "type": "narration",
+      "text": "兩個人都轉過頭來看你。你想幫披肩太太說話，又想起戴皮帽的人家裡，真的有兩個孩子在咳嗽。你說，我也不知道，你家跟她家不一樣。戴皮帽的人哼了一聲，好像沒有剛才那麼生氣了。",
+      "en": "They both look at you. You want to help her, but his children really are coughing. \"I don't know,\" you say. \"Your two houses are different.\" He seems a little less angry.",
+      "listen": "coughing",
+      "next": "a13e"
+    },
+    "a13e": {
+      "type": "narration",
+      "text": "學人說話的年輕人也在井邊，把伊蓮又學了一遍。這次笑的人比較少。有位老先生問他，那天晚上，是誰揹我上山的？年輕人說，是我。老先生說，那你下次還揹不揹？他抓抓頭，說，看那天腳痠不痠。",
+      "en": "The young man copies Elaine again, but fewer people laugh. \"Who carried me up the hill that night?\" asks an old man. \"I did.\" \"Will you do it again?\" He scratches his head. \"If my feet don't hurt.\"",
+      "listen": "copies",
+      "next": "a13f"
+    },
+    "a13f": {
+      "type": "narration",
+      "text": "奧斯卡太太坐在門口編籃子的蓋子。每個人經過都問她下次去不去，她每次都說，我還沒有決定，我還在生氣。你數了一下，她已經編到第三個蓋子了。",
+      "en": "Oscar's wife sits at her door and makes a lid for a basket. \"I have not decided. I am still angry,\" she tells everyone. You count the lids. She is already on her third one.",
+      "listen": "lid",
+      "next": "a13g"
+    },
+    "a13g": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "老師，我有一個辦法。下一次，您不要說十次裡有幾次，您就說「一定會來」。這樣大家就都會去了，連戴皮帽的也會去！",
+      "en": "I have an idea, Teacher. Next time, don't say how many times out of ten. Just say that it will surely come. Then everybody will go!",
+      "listen": "surely",
+      "next": "a13h"
+    },
+    "a13h": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "會去。去一次。",
+      "en": "Yes, they will go. Once.",
+      "next": "a13i"
+    },
+    "a13i": {
+      "type": "narration",
+      "text": "洛克想了想，把嘴巴閉起來了。窗臺上那塊打火石還在，跟八顆小石頭排在一起。你發現有人把它擦過，灰黑色的邊邊亮亮的。",
+      "en": "Locke thinks about it and says nothing more. The fire stone is still on the window ledge. Somebody has cleaned it.",
+      "listen": "cleaned",
       "next": "b01"
     },
     "b01": {
@@ -490,7 +557,7 @@
     "t01": {
       "type": "tale",
       "title": "伊蓮在窗邊數了三次燈",
-      "text": "太陽下山以後，你爬上一百零七階，去告訴伊蓮每一家都去過了。\n\n觀星室裡沒有點燈，她說點了燈，就看不清楚外面。爐子裡的火也用灰蓋住了。你站在門口，等眼睛習慣，才看見她站在窗前，兩隻手放在窗臺上，手邊是那八顆小石頭，還有那塊打火石。\n\n窗縫裡一點風也沒有。\n\n「都去過了。」你說，「三十九家。」\n\n「幾家肯走？」\n\n你說你不知道。大家走的時候天還亮著，一群一群的，你在橋頭幫忙，沒有數。她點點頭，沒有再問。\n\n山上的空地在塔的西邊，比塔低一點。白天從這裡看，只看得到幾根木樁。現在什麼都看不見，山是黑的，天也是黑的，連在一起。\n\n「他們到了，就會掛燈。」伊蓮說。\n\n你在她旁邊站好。洛克坐在門邊的地上，抱著膝蓋，把臉埋在圍巾裡，他已經兩天沒有睡，可是他不肯去睡。\n\n亮了一盞。\n\n很小，黃黃的，晃了一下才停住。接著又一盞，再一盞。有時候隔很久才亮一盞，你就想，沒有了，就這些了，然後旁邊又亮起來。\n\n「一，二，三。」伊蓮開始數。她數得很慢，跟去年你在樓梯底下聽見的一樣。那時候她數的是平常的晚上，每一盞燈底下，都有人準備要睡覺。\n\n「十九，二十。」\n\n上一次，山上有三十七盞。你記得很清楚，洛克寫在簿子上，還描了兩遍。後來大家罵了一整個早上，寫來二十三封信。你在心裡猜過今天會剩下幾盞，猜過二十，也猜過十，有一天晚上，你猜的是一盞都沒有。\n\n「三十三，三十四。」她停了一下。「三十五。」\n\n外面沒有再亮了。你們等了一陣子，還是沒有。\n\n伊蓮用手把窗框上的霜擦掉，從最左邊再數一次。她的手指點在玻璃上，數一盞，點一下，玻璃上留下一個一個的小印子。\n\n「三十五。」\n\n「我們再一起數一次。」她說。這是她第一次叫你陪她數。你們兩個一起，一個數出聲音，一個在心裡數。你數到三十五，轉頭看她，她也剛好停下來。\n\n三十五。\n\n你聽見洛克在後面把呼吸憋住了。\n\n伊蓮沒有動。過了好久，她問你，聲音很低，好像怕把那些燈吹熄了：\n\n「他們罵成那樣，怎麼還來？」\n\n你想了想奧斯卡的三行，想了想那兩張並排的紙，還有那袋焦了三顆的栗子。你說：\n\n「因為妳說過不一定。」\n\n她的眼睛一直看著窗外。她伸手去桌上摸那枝筆，摸了兩次才摸到，在窗框最邊邊的木頭上寫了兩個數目，寫得很小，要很靠近才看得見。\n\n37、35。\n\n寫完，她把筆放下，又從最左邊開始數。\n\n數到一半，窗縫裡吹進來一點什麼，暖暖的，溼溼的，有海的味道。窗臺上，放在東南邊的那顆小石頭，輕輕滾了一下。",
+      "text": "太陽下山以後，你爬上一百零七階，去告訴伊蓮每一家都去過了。\n\n觀星室裡沒有點燈，她說點了燈，就看不清楚外面。爐子裡的火也用灰蓋住了。你站在門口，等眼睛習慣，才看見她站在窗前，兩隻手放在窗臺上，手邊是那八顆小石頭，還有那塊打火石。\n\n窗縫裡一點風也沒有。\n\n「都去過了。」你說，「三十九家。」\n\n「幾家肯走？」\n\n你說你不知道。大家走的時候天還亮著，一群一群的，你在橋頭幫忙，沒有數。她點點頭，沒有再問。\n\n山上的空地在塔的西邊，比塔低一點。白天從這裡看，只看得到幾根木樁。現在什麼都看不見，山是黑的，天也是黑的，連在一起。\n\n「他們到了，就會掛燈。」伊蓮說。\n\n你在她旁邊站好。洛克坐在門邊的地上，抱著膝蓋，把臉埋在圍巾裡，他已經兩天沒有睡，可是他不肯去睡。\n\n亮了一盞。\n\n很小，黃黃的，晃了一下才停住。接著又一盞，再一盞。有時候隔很久才亮一盞，你就想，沒有了，就這些了，然後旁邊又亮起來。\n\n你想認出哪一盞是誰家的。小桶說過，今天的燈要讓他掛，所以奧斯卡家的應該掛得最低。披肩太太家的，應該靠著大石頭，那裡沒有風。可是太遠了，每一盞都一樣小，你一盞也認不出來。\n\n「一，二，三。」伊蓮開始數。她數得很慢，跟去年你在樓梯底下聽見的一樣。那時候她數的是平常的晚上，每一盞燈底下，都有人準備要睡覺。\n\n「十九，二十。」\n\n上一次，山上有三十七盞。你記得很清楚，洛克寫在簿子上，還描了兩遍。後來大家罵了一整個早上，寫來二十三封信。你在心裡猜過今天會剩下幾盞，猜過二十，也猜過十，有一天晚上，你猜的是一盞都沒有。\n\n「三十三，三十四。」她停了一下。「三十五。」\n\n外面沒有再亮了。你們等了一陣子，還是沒有。\n\n伊蓮用手把窗框上的霜擦掉，從最左邊再數一次。她的手指點在玻璃上，數一盞，點一下，玻璃上留下一個一個的小印子。\n\n「三十五。」\n\n「我們再一起數一次。」她說。這是她第一次叫你陪她數。你們兩個一起，一個數出聲音，一個在心裡數。你數到三十五，轉頭看她，她也剛好停下來。\n\n三十五。\n\n你聽見洛克在後面把呼吸憋住了。\n\n伊蓮沒有動。過了好久，她問你，聲音很低，好像怕把那些燈吹熄了：\n\n「他們罵成那樣，怎麼還來？」\n\n你想了想奧斯卡的三行，想了想那兩張並排的紙，還有那袋焦了三顆的栗子。你說：\n\n「因為妳說過不一定。」\n\n她的眼睛一直看著窗外。她伸手去桌上摸那枝筆，摸了兩次才摸到，在窗框最邊邊的木頭上寫了兩個數目，寫得很小，要很靠近才看得見。\n\n37、35。\n\n寫完，她把筆放下，又從最左邊開始數。\n\n數到一半，窗縫裡吹進來一點什麼，暖暖的，溼溼的，有海的味道。窗臺上，放在東南邊的那顆小石頭，輕輕滾了一下。",
       "next": "c01"
     },
     "c01": {

@@ -12,7 +12,7 @@
   "status": "published",
   "zone": "star-tower",
   "giver": "小龍",
-  "note": "問塔日過後，葛蘭的回信到了。小龍趴在爐子旁邊，說牠想起一件事。",
+  "note": "問塔日過後，葛蘭的回信到了。小龍趴在爐子旁邊，說蛋裡聽過的話，牠現在聽得懂了。",
   "needs": [
     "done:m6-question-day"
   ],
@@ -36,7 +36,7 @@
       "object": "star-hearth",
       "at": "b01",
       "until": "c01",
-      "objective": "小龍趴在爐子旁邊，說牠想起蛋裡聽過的聲音了。去聽牠說"
+      "objective": "小龍趴在爐子旁邊，說蛋裡聽過的話，牠現在聽得懂了。去聽牠背"
     },
     {
       "object": "scraped-page",
@@ -106,15 +106,51 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "問塔日的第二天，伊蓮睡了一整個下午。她坐在椅子上睡著的，手裡還拿著筆，洛克把筆抽出來，她也沒有醒。洛克說他來了三年，沒有看過老師白天睡覺，叫你們走路都用腳尖。",
-      "en": "The day after Question Day, Elaine sleeps all afternoon in her chair. Locke has never seen this in three years. He makes everyone walk on their toes.",
+      "text": "問塔日的第二天，伊蓮睡了一整個下午。她坐在椅子上睡著的，手裡還拿著筆，洛克把筆抽出來，她也沒有醒。洛克說他來了四年，沒有看過老師白天睡覺，叫你們走路都用腳尖。",
+      "en": "The day after Question Day, Elaine sleeps all afternoon in her chair. Locke has never seen this in four years. He makes everyone walk on their toes.",
       "listen": "chair",
       "next": "a02"
     },
     "a02": {
       "type": "narration",
-      "text": "傍晚她醒過來，第一句話是現在幾點了。她記得奧斯卡太太叫她去吃飯。你們陪她走下山，走到木桶店門口，她站住了，手舉起來，沒有敲。她轉頭看你，你用嘴巴說，我、來、看、看。",
-      "en": "In the evening you walk with her to the barrel shop. She lifts her hand but does not knock. She looks at you, and you make the words with your mouth: \"I came to see you.\"",
+      "text": "傍晚她醒過來，第一句話是現在幾點了。她記得奧斯卡太太叫她去吃飯。你們陪她走下山，經過北村，有一個人在門口搬石板，已經搬了十幾塊，外套都溼了。",
+      "en": "In the evening she wakes up and asks what time it is. She remembers the dinner at Oscar's house. On the way down you pass a man who is carrying flat stones. His coat is wet.",
+      "listen": "flat",
+      "next": "a02a"
+    },
+    "a02a": {
+      "type": "narration",
+      "text": "你認得他。昨天在塔上，是他說十九個月夠他把屋頂換成石板。他太太靠在門邊，眼睛腫腫的。她說他一整晚沒有睡，天還沒亮就在搬，叫他吃飯也不停。",
+      "en": "Yesterday he said that nineteen months was enough time for a new roof. \"He did not sleep last night,\" says his wife. \"He started before the sun came up.\"",
+      "listen": "roof",
+      "next": "a02b"
+    },
+    "a02b": {
+      "type": "narration",
+      "text": "伊蓮的腳步停下來了。你聽見她很小聲地說：「早一天說，就多怕一天。」這句話你去年就聽過，那時候你很不服氣。今天你看著那位太太的眼睛，沒有馬上說她不對。",
+      "en": "Elaine stops. \"Tell them a day earlier, and they are afraid for one more day,\" she says very quietly. Last year you did not like those words. Today you look at the wife's eyes and say nothing.",
+      "listen": "quietly",
+      "next": "a02c"
+    },
+    "a02c": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我昨天說的那件事，是不是讓你們睡不著？我下次……我是不是應該晚一點再說？",
+      "en": "Did I keep you awake with what I said yesterday? Should I have waited longer?",
+      "listen": "awake",
+      "next": "a02d"
+    },
+    "a02d": {
+      "type": "narration",
+      "text": "那個人把石板放下來，喘了好幾口氣。他說：「怕是怕。我昨天晚上還哭了一下。可是妳要是到明年夏天才說，我這些石板搬得完嗎？」他太太拿毛巾給他擦臉，擦得很用力，叫他明天再搬。",
+      "en": "The man puts down his stone. \"I am afraid. I even cried a little last night. But if you told me next summer, could I finish this roof in time?\" His wife wipes his face and tells him to rest.",
+      "listen": "finish",
+      "next": "a02e"
+    },
+    "a02e": {
+      "type": "narration",
+      "text": "伊蓮走了幾步，又回頭看那堆石板。走到木桶店門口，她站住了，手舉起來，沒有敲。她轉頭看你，你用嘴巴說，我、來、看、看。",
+      "en": "Elaine looks back at the stones once more. At Oscar's door she lifts her hand, but she does not knock. She looks at you, and you move your lips. \"I came to see you.\"",
       "listen": "knock",
       "next": "a03"
     },
@@ -195,19 +231,34 @@
       "speaker": "elaine",
       "text": "他沒有問我，為什麼讓他猜了十五年。",
       "en": "He did not ask why I let him guess for fifteen years.",
+      "next": "a13a"
+    },
+    "a13a": {
+      "type": "narration",
+      "text": "你問她，妳信上第一句寫什麼？她說，第一句寫手套，手套很大，很暖。第二句才寫日子。她排了好久，寫完還是不知道次序對不對。那副手套就放在她手邊，食指破過一個洞，已經補好了。",
+      "en": "You ask her what she wrote first. \"The gloves,\" she says. \"I wrote that they are big and warm. The day came second.\" The gloves are next to her hand. She has mended a hole in one finger.",
+      "listen": "mended",
+      "next": "a13b"
+    },
+    "a13b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "他寄手套來，您就先回手套。他的信我也看了，後面那三把小鑰匙，他是畫給您看的，不然算式旁邊不用畫圖。",
+      "en": "He sent you gloves, so you wrote about the gloves first. And look at the three little keys he drew. You do not need a picture next to a sum. He drew them for you.",
+      "listen": "drew",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "爐子旁邊，小龍一直沒有出聲。你以為牠睡著了，走過去才看見牠睜著眼睛，耳朵朝著伊蓮，一動也不動。牠說，她剛才那樣說話，牠聽過。隔著一層硬硬的東西聽過。",
-      "en": "The dragon has been very quiet by the fire. Its eyes are open, and its ears point at Elaine. \"I have heard her talk like that before,\" it says. \"I heard it through something hard.\"",
-      "listen": "ears",
+      "text": "爐子旁邊，小龍一直沒有出聲。你以為牠睡著了，走過去才看見牠睜著眼睛，耳朵朝著伊蓮，一動也不動。去年冬天牠就聽出來了，蛋裡那五個人，有一個就是伊蓮。這件事，牠一直沒有當面跟她說過。",
+      "en": "The dragon lies by the stove with its eyes open and its ears toward Elaine. Last winter it already knew that hers was one of the five voices outside its egg. It has never told her.",
+      "listen": "egg",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "dragon",
-      "text": "伊蓮，妳就是一直走到窗邊的那一個。妳每走一次，就問外面有沒有風。那天晚上他們說的話，我以前聽不懂，現在有一些聽得懂了。我背給你們聽，好不好？",
+      "text": "伊蓮，妳就是一直走到窗邊的那一個。我去年就知道了。那天晚上他們說的話，我以前聽不懂，現在我長大了，有一些聽得懂了。我背給妳聽，好不好？",
       "en": "Elaine, you are the one who kept walking to the window. You asked about the wind every time. I did not understand your words then, but now I know some of them. Shall I say them?",
       "listen": "understand",
       "next": "t01"
@@ -215,7 +266,7 @@
     "t01": {
       "type": "tale",
       "title": "小龍背出蛋裡聽過的那一夜",
-      "text": "伊蓮沒有說好，也沒有說不好。她站在桌子旁邊，手還放在葛蘭的信上。\n\n「妳要是不想聽，我就不背。」小龍說，「我可以留著。我留了好久了，不會壞掉。」\n\n「背吧。」伊蓮說，「我想知道我聽起來是什麼樣子。」\n\n小龍坐直了，尾巴圍住自己的腳。牠背東西的時候，聲音會變。你聽過牠學約恩，學洛克，每次都學得大家笑出來。這一次牠沒有在學誰，那些聲音本來就放在牠身體裡，牠只是把嘴巴張開。\n\n「怎麼寫？」\n\n第一句很輕，很有禮貌，像有人拿著筆，在等別人念。你不知道這是誰，手臂上卻起了一粒一粒的疙瘩。\n\n「裁掉吧，就不會有人再照著錯的走。」\n\n「糧我來補，不要寫出來。」\n\n你的背挺了起來。那一句說得好快，字跟字黏在一起。你在帳房外面聽過一個人用這種聲音數麥子。葛蘭在那裡，那一夜他也在。桌上那封信，就在伊蓮的手底下。\n\n「那一行，是我刮的。」\n\n那個聲音比現在年輕，說得好快，說完馬上接著走路的聲音，走到一個地方，停下來。小龍連腳步都學了，用爪子在地板上敲，叩，叩，叩。\n\n「然後妳就問，外面有風嗎。」小龍說，「他們說有，風很大。妳就走回去坐下。過一會兒，妳又去問。那天晚上妳問了好多次。」\n\n沒有人看伊蓮。洛克低頭看自己的鞋子，席恩看著爐火。你也很用力地看著地板上的一道裂縫。你忽然想到，她這十七年每天站在窗邊，也許一直都還在問那一句。\n\n“I wrote it wrong.”\n\n這一句小龍背得特別慢，牠說那個人說完，過了很久都沒有別的聲音。\n\n「十個人還沒有回來。」\n\n小龍停下來了。\n\n「再來沒有人說話。」牠用自己的聲音說，「有人哭。有人翻書，翻得很慢。翻一頁，停一下，翻一頁，又停一下。哭的那個人哭得很小聲，好像不想給別人聽見，可是蛋殼會震，我都知道。」\n\n「十個人是誰？」洛克問。\n\n小龍說牠不知道，沒有人說名字。\n\n爐子裡的柴垮下來，冒出一陣火星。希爾薇坐在火光照不太到的地方，兩隻手放在膝蓋上，握得很緊。\n\n「後來呢？」你問。\n\n「後來有刀子的聲音。然後天就亮了。」小龍說。牠歪著頭，想了一想。牠出生三年多了，在牠認識的人裡面，每一個人哭的時候，旁邊都有人。小桶哭，奧斯卡會蹲下來。你哭，希爾薇會坐在你的左邊。所以牠問得很自然，跟問湯好了沒有一樣。\n\n「哭的那個人，後來有人陪他嗎？」\n\n伊蓮把臉轉過去了。\n\n她看著窗外。窗外什麼也沒有，今天晚上有雲，連燈都看不太清楚。她就一直看著那個什麼都沒有的地方。你從旁邊看得見她的喉嚨動了一下，又動了一下。\n\n她沒有回答。過了好久，久到爐火都變小了，你才明白，那就是她的回答了。",
+      "text": "伊蓮沒有說好，也沒有說不好。她站在桌子旁邊，手還放在葛蘭的信上。\n\n「妳要是不想聽，我就不背。」小龍說，「我可以留著。我留了好久了，不會壞掉。」\n\n「背吧。」伊蓮說，「我想知道我聽起來是什麼樣子。」\n\n「蛋殼裡面很黑。」小龍先說明，「我那時候還不知道那是說話，我以為那是一種雨，有的大，有的小。你們要當作隔著一扇門在聽。」\n\n牠坐直了，尾巴圍住自己的腳。牠背東西的時候，聲音會變。你聽過牠學約恩，學洛克，每次都學得大家笑出來。這一次牠沒有在學誰，那些聲音本來就放在牠身體裡，牠只是把嘴巴張開。\n\n「怎麼寫？」\n\n第一句很輕，很有禮貌，像有人拿著筆，在等別人念。你不知道這是誰，手臂上卻起了一粒一粒的疙瘩。\n\n「裁掉吧，就不會有人再照著錯的走。」\n\n「糧我來補，不要寫出來。」\n\n你的背挺了起來。那一句說得好快，字跟字黏在一起。你在帳房外面聽過一個人用這種聲音數麥子。你早就知道葛蘭那一夜也在，可是知道他在，跟聽見他說話，不一樣。他真的補了，一補就是十五年。桌上那封信，就在伊蓮的手底下。\n\n「那一行，是我刮的。」\n\n那個聲音比現在年輕，說得好快，說完馬上接著走路的聲音，走到一個地方，停下來。小龍連腳步都學了，用爪子在地板上敲，叩，叩，叩。\n\n「然後妳就問，外面有風嗎。」小龍說，「他們說有，風很大。妳就走回去坐下。過一會兒，妳又去問。那天晚上妳問了好多次。」\n\n沒有人看伊蓮。洛克低頭看自己的鞋子，席恩看著爐火。你也很用力地看著地板上的一道裂縫。你忽然想到，她這十七年每天站在窗邊，也許一直都還在問那一句。\n\n“I wrote it wrong.”\n\n這一句小龍背得特別慢，牠說那個人說完，過了很久都沒有別的聲音。\n\n「十個人還沒有回來。」\n\n小龍停下來了。\n\n「再來沒有人說話。」牠用自己的聲音說，「有人哭。有人翻書，翻得很慢。翻一頁，停一下，翻一頁，又停一下。哭的那個人哭得很小聲，好像不想給別人聽見，可是蛋殼會震，我都知道。」\n\n「十個人是誰？」洛克問。\n\n小龍說牠不知道，沒有人說名字。\n\n爐子裡的柴垮下來，冒出一陣火星。希爾薇坐在火光照不太到的地方，兩隻手放在膝蓋上，握得很緊。\n\n「後來呢？」你問。\n\n「後來有刀子的聲音。然後天就亮了。」小龍說。牠歪著頭，想了一想。牠出生三年多了，在牠認識的人裡面，每一個人哭的時候，旁邊都有人。小桶哭，奧斯卡會蹲下來。你哭，希爾薇會坐在你的左邊。所以牠問得很自然，跟問湯好了沒有一樣。\n\n「哭的那個人，後來有人陪他嗎？」\n\n伊蓮把臉轉過去了。\n\n她看著窗外。窗外什麼也沒有，今天晚上有雲，連燈都看不太清楚。她就一直看著那個什麼都沒有的地方。你從旁邊看得見她的喉嚨動了一下，又動了一下。\n\n洛克張開嘴，想替她說一句什麼，席恩對他搖搖頭。\n\n她沒有回答。過了好久，久到爐火都變小了，你才明白，那就是她的回答了。",
       "next": "c0"
     },
     "c0": {
@@ -371,8 +422,8 @@
     "c06": {
       "type": "line",
       "speaker": "elaine",
-      "text": "我也量。……四指，少一點。我的指節腫，冬天握刀握的。",
-      "en": "I will measure it too. A little less than four. My fingers are thick in the winter, from holding the knife.",
+      "text": "我也量。……四指，少一點。我的指節腫，冬天握刀握的。葛蘭的手套那麼大，他來量，大概三指就滿了。",
+      "en": "I will measure it too. A little less than four. My fingers are thick in the winter, from holding the knife. Look at the size of Glenn's gloves. He would need only three.",
       "next": "p01"
     },
     "p01": {
@@ -462,7 +513,7 @@
     "t02": {
       "type": "tale",
       "title": "伊蓮讀出她刮掉的那一行",
-      "text": "她的手指往右移，移得很慢。\n\n「鈴。」她念。\n\n然後就停住了。她把手指移回去，再來一次。鈴。後面是白的。她閉上眼睛，摸那個地方，好像字要用摸的才摸得到。\n\n「那天早上，」她閉著眼睛說，「我自己先上去過。席恩還在睡。我翻沙漏，站在八個鈴中間，等。沙子漏完了，我以為我沒有聽見，就再翻一次。翻了三次。我下樓，磨墨，把數目寫下來，然後去搖醒席恩，跟他說鈴壞了，叫他拆下來送去修。」\n\n席恩把頭抬起來。這一段，他從來不知道。\n\n「傍晚我量完冰，把後面的格子也填滿了。一整行，填得很整齊。我看著那個字，覺得它不應該在那裡。那個格子裡，從前寫過七十二，寫過五十，最少的時候寫過十九。我十八歲進塔，在那一格裡面，沒有看過這個字。」她的手指停在白的地方，「我想，世界上沒有這種日子。沒有這種日子，那就是鈴壞了。鈴壞了，這個字就是錯的。」\n\n「錯的，就要刮掉。」洛克小聲說。這是塔裡教他的第一條規矩。\n\n「刮掉以後，我好過多了。」伊蓮說，「那天晚上星星很多，一點聲音也沒有，我睡得很好。第二天夜裡，東邊的天就開始閃了。」\n\n她沒有再往下說。希爾薇站在門邊，不知道什麼時候上來的，手扶著門框。\n\n外面起了一點風，北邊的鈴響了一聲。她睜開眼睛。\n\n你看見她在看那張紙。她看紙的樣子，跟從前不一樣了，她不是在找，她好像突然在人群裡面，看見一個認識的人。她的嘴脣動了動，沒有聲音。小龍的爪子在自己的嘴上壓得更緊。\n\n「零。」她說。\n\n「鈴零聲。冰三指。晴。」\n\n她又念了一遍。念完，她低下頭，額頭差一點碰到紙。沒有人說讀得真好。洛克用袖子擦眼睛，擦得很大力。你跟小龍互相看了一眼，心裡好像有一塊石頭放下來，又有另一塊提上去。席恩也沒有出聲，他伸出手，在桌子上，把那本簿子往燈那邊推近了一點點，讓她看得清楚。\n\n「一聲也沒有響，」伊蓮說，「就是零。不是壞了，也不是沒有數。我數了三次，數到的就是零。」\n\n她拿起筆，在框的旁邊寫：「零。四三〇年二月二日讀出來。」寫到日期，她停了一下，把那三個長度又看了一遍。四指，四指多一點，四指少一點。她沒有劃掉哪一個。\n\n「我從前就是想把它們改成一樣。」她說，「八個鈴都要一樣，每個地方的籤都要一樣。一樣了，大家才不會吵架。那時候我真的這樣想。」\n\n「還有兩個字，」小龍把爪子放下來，憋了好久，喘了一口氣，「沒有啦，沒有別的字了！我只是想說，妳念完了，我可以講話了！」\n\n洛克笑了出來，眼淚還掛在臉上。伊蓮沒有笑，不過她也沒有轉頭去看窗戶。她把簿子合起來，走到架子前面，放回四一二和四一四的中間。這一次，書背朝外。",
+      "text": "她的手指往右移，移得很慢。\n\n「鈴。」她念。\n\n然後就停住了。她把手指移回去，再來一次。鈴。後面是白的。她閉上眼睛，摸那個地方，好像字要用摸的才摸得到。\n\n「那天早上，」她閉著眼睛說，「我自己先上去過。席恩還在睡。我翻沙漏，站在八個鈴中間，等。沙子漏完了，我以為我沒有聽見，就再翻一次。翻了三次。我下樓，磨墨，把數目寫下來，然後去搖醒席恩，跟他說鈴壞了，叫他拆下來送去修。」\n\n席恩把頭抬起來。這一段，他從來不知道。\n\n「傍晚我量完冰，把後面的格子也填滿了。一整行，填得很整齊。我看著那個字，覺得它不應該在那裡。那個格子裡，從前寫過七十二，寫過五十，最少的時候寫過十九。我十八歲進塔，在那一格裡面，沒有看過這個字。」她的手指停在白的地方，「我想，世界上沒有這種日子。沒有這種日子，那就是鈴壞了。鈴壞了，這個字就是錯的。」\n\n「錯的，就要刮掉。」洛克小聲說。這是塔裡教他的第一條規矩。\n\n「我那時候還去看了簿子的前面。」伊蓮說，「三百年，一本一本翻，翻到很晚，想找看看有沒有人也寫過。沒有找到。我就更相信是我錯了。」\n\n她把右手翻過來看，好像刀子還在那裡。\n\n「刮掉以後，我好過多了。」她說，「那天晚上星星很多，一點聲音也沒有，我睡得很好。第二天夜裡，東邊的天就開始閃了。」\n\n她沒有再往下說。希爾薇站在門邊，不知道什麼時候上來的，手扶著門框。\n\n外面起了一點風，北邊的鈴響了一聲。她睜開眼睛。\n\n你看見她在看那張紙。她看紙的樣子，跟從前不一樣了，她不是在找，她好像突然在人群裡面，看見一個認識的人。她的嘴脣動了動，沒有聲音。小龍的爪子在自己的嘴上壓得更緊。\n\n「零。」她說。\n\n「鈴零聲。冰三指。晴。」\n\n她又念了一遍。念完，她低下頭，額頭差一點碰到紙。沒有人說讀得真好。洛克用袖子擦眼睛，擦得很大力。你跟小龍互相看了一眼，心裡好像有一塊石頭放下來，又有另一塊提上去。席恩也沒有出聲，他伸出手，在桌子上，把那本簿子往燈那邊推近了一點點，讓她看得清楚。\n\n「一聲也沒有響，」伊蓮說，「就是零。不是壞了，也不是沒有數。我數了三次，數到的就是零。」\n\n她拿起筆，在框的旁邊寫：「零。四三〇年二月二日讀出來。」寫到日期，她停了一下，把那三個長度又看了一遍。四指，四指多一點，四指少一點。她沒有劃掉哪一個。\n\n「我從前就是想把它們改成一樣。」她說，「八個鈴都要一樣，每個地方的籤都要一樣。一樣了，大家才不會吵架。那時候我真的這樣想。」\n\n「還有兩個字，」小龍把爪子放下來，憋了好久，喘了一口氣，「沒有啦，沒有別的字了！我只是想說，妳念完了，我可以講話了！」\n\n洛克笑了出來，眼淚還掛在臉上。伊蓮沒有笑，不過她也沒有轉頭去看窗戶。她把簿子合起來，走到架子前面，放回四一二和四一四的中間。這一次，書背朝外。",
       "next": "d01"
     },
     "d01": {

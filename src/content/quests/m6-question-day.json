@@ -97,7 +97,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "二月一日早上，你走到塔下，看見伊蓮站在門口，手上拿著一把小刀。你的心跳了一下。你知道那把刀，刀柄纏著藍線，十七年來，她就是用它把一行一行的天氣刮掉的。",
+      "text": "二月一日早上，你走到塔下，看見伊蓮站在門口，手上拿著一把小刀。你的心跳了一下。你認得那把刀，刀柄纏著藍線。籤背面那些真的天氣，從前是她用它刮掉的，後來是洛克。",
       "en": "On the morning of February first, Elaine is standing at the tower door with a small knife. Your heart jumps. It is the knife she used for years to scrape words away.",
       "listen": "knife",
       "next": "a02"
@@ -112,7 +112,7 @@
     "a03": {
       "type": "line",
       "speaker": "apprentice",
-      "text": "從前每年二月一日，誰都可以走進塔裡，坐在小凳子上，當面問塔主任何一件事。這叫問塔日，五座塔都有。我進來三年，每一年都是我去補漿糊。",
+      "text": "從前每年二月一日，誰都可以走進塔裡，坐在小凳子上，當面問塔主任何一件事。這叫問塔日，五座塔都有。我進來四年，每一年都是我去補漿糊。",
       "en": "On February first, anyone could walk in, sit on the little stool and ask the tower lord anything. All five towers did it. I have only ever put new paste on that paper.",
       "listen": "anyone",
       "next": "a04"
@@ -236,16 +236,16 @@
     },
     "o1": {
       "type": "order",
-      "prompt": "五件要準備的事，伊蓮想從自己家裡能做的開始，一步一步說到最遠的地方。請你幫她排好。",
+      "prompt": "五件要準備的事，伊蓮想從今天晚上在家就能做的說起，再把人安頓好，再走出門，最後說到最遠的地方。請你幫她排好。",
       "items": [
-        "每一家先備三天的水，放在自己家裡",
-        "老人先搬到離親人近的地方住",
-        "把名字寫在門上，也寫在每個人身上",
-        "每一家認好自己到時候要去的地方",
-        "九天的糧在衡塔，已經有人替大家存好了"
+        "每一家先備三天的水，今天晚上就可以裝",
+        "把老人接到離親人近的地方，人先住好",
+        "人都住好了，把名字寫在門上，也寫在身上",
+        "名字寫好了，走出門，認好自己要去的地方",
+        "最遠的在衡塔，九天的糧有人替大家存好了"
       ],
-      "hint": "先說家裡的水，再說家裡的人，最後說遠方的糧",
-      "explanation": "水今天晚上就能裝，所以放第一件。接著是把人安頓好，寫上名字，再認好要去的地方。糧食在衡塔，不用每一家自己擔心，放在最後，聽了可以放心。",
+      "hint": "先說水，再說家裡的人，再走出門，最後說遠方的糧",
+      "explanation": "水今天晚上就能裝，所以放第一件。接著讓老人住好，人都到齊了才寫名字，寫好名字再出門認路。糧食在衡塔，不用每一家自己擔心，放在最後，聽了可以放心。",
       "next": "c03"
     },
     "c03": {
@@ -259,9 +259,9 @@
     "c04": {
       "type": "line",
       "speaker": "elaine",
-      "text": "會。那一夜，全國的字會一起變白，最大的那一本書也一樣。字不見的時候，人會跟著忘記，你們都遇過招牌變白的事。寫在門上，寫在手臂上，至少天亮以後，有個地方可以從頭念起。",
-      "en": "You will. That night all the writing in the kingdom will turn white, and people will forget. If your name is on your arm, you can start reading there the next morning.",
-      "listen": "writing",
+      "text": "會。那一夜全國的字會一起變白，字不見了，人會跟著忘記。寫在手臂上的，會不會也變白，我不知道。所以門上寫，身上也寫，多寫幾個地方，也許有一個會留下來。",
+      "en": "You will. That night every word in the country will turn white, and people will forget. I do not know if the words on your arms will stay. So write the names in many places. Perhaps one of them will stay.",
+      "listen": "arms",
       "next": "c05"
     },
     "c05": {
@@ -281,7 +281,7 @@
     },
     "c05b": {
       "type": "narration",
-      "text": "磨刀的布洛從牆邊站起來，背上還揹著他的磨刀石。屋子裡有人笑他膽小。你沒有笑。你坐在這裡一個早上，肚子裡一直有一塊東西硬硬的，跟他想的是同一件事。",
+      "text": "磨刀的布洛從牆邊站起來，背上還揹著他的磨刀石。屋子裡有人笑他膽小。你沒有笑。你在這裡坐了大半天，肚子裡一直有一塊東西硬硬的，跟他想的是同一件事。",
       "en": "Old Brom stands up with his grindstone on his back. Someone laughs at him, but you do not. You have been thinking the same thing all morning.",
       "listen": "laughs",
       "next": "c05c"
@@ -318,7 +318,7 @@
     "t02": {
       "type": "tale",
       "title": "伊蓮說出那一天",
-      "text": "五件事都說完了。有人小聲問隔壁的，三天的水要裝幾個桶子。伊蓮站在屋子中間，兩隻手垂在旁邊，手裡沒有拿紙。\n\n你站在她後面。你剛才幫別人想好了樓梯，現在忽然發現，自己也很想走出去坐在那裡。\n\n這幾個月，你一直知道有這麼一個日子，可是它沒有數目，就像一間還沒有點燈的屋子。上個月你說先不要，她就替你把門關著。現在門要開了，開了以後，你就再也不能假裝不知道裡面有什麼。希爾薇的手伸過來，握住你的手。她的手心也有汗。\n\n「四三一年，」伊蓮說，「八月三十一日夜裡。」\n\n她停下來，讓大家聽清楚。\n\n「從八月二十二日夜裡開始颳風，一共九天。最後一夜，字會全部變白。從今天算起，還有十九個月。」\n\n你沒有喘氣。你在等那個聲音，椅子往後推，腳踩在地板上，有人喊快跑。\n\n沒有。\n\n爐子裡的火燒著。戴皮帽的人的大女兒靠在牆上，伸出手指頭，一個一個彎下來，彎完一隻手，換另一隻。彎的人越來越多。約恩閉著眼睛，嘴巴在動。你也在心裡數。到那個時候，你十四歲，希爾薇二十八歲。\n\n織毛線的太太也來了，坐在離門最近的地方，先生坐在她和門的中間。她把手放在肚子上。\n\n「那時候，他會走路了。」她說。\n\n「早就會了。」披肩太太說，「我家那個，一歲就滿屋子跑。」\n\n有人輕輕笑了一下。\n\n然後大家開始說話，一次一個人說。有人說，十九個月，夠他把屋頂換成石板。有人說，他要去問他嫁到南方的姊姊，要不要先搬回來住。有人說，聽一個從衡塔回來的親戚講，那邊的麥子一共是二千七百三十一袋，每一袋都有好多人數過，連少了九袋都寫在牆上，這種事總不會是假的。說「二千七百三十一」的時候，他說得好熟，好像那是他家的地址。\n\n也有人哭了。是賣蠟燭的老先生。他說他沒有事，他只是想到，那年要是也這樣坐著講，就好了。\n\n洛克從門邊走過來，把帽子摘掉，拿出那個邊邊磨毛了的信封。他去年數完窗框上的刻痕，把日子寫在裡面，放在頭頂上，放了快一年。他把信封交給你。\n\n「現在可以打開了。」他說。\n\n你把它拆開。裡面只有一行字，跟她剛才說的一模一樣。紙的下半張，有好幾個圓圓的、皺皺的印子，是水滴到又乾掉的。你把它摺回去，沒有告訴別人你看見了什麼。\n\n伊蓮還站在屋子中間。過了一陣子，她好像發現自己站了很久，左邊看看，右邊看看。奧斯卡站起來，把小凳子讓給她。\n\n她坐下來了。凳子很矮，她的膝蓋頂到了下巴。",
+      "text": "五件事都說完了。有人小聲問隔壁的，三天的水要裝幾個桶子。伊蓮站在屋子中間，兩隻手垂在旁邊，手裡沒有拿紙。\n\n你站在她後面。你剛才幫別人想好了樓梯，現在忽然發現，自己也很想走出去坐在那裡。\n\n這幾個月，你一直知道有這麼一個日子，可是它沒有數目，就像一間還沒有點燈的屋子。上個月你說先不要，她就替你把門關著。現在門要開了，開了以後，你就再也不能假裝不知道裡面有什麼。希爾薇的手伸過來，握住你的手。她的手心也有汗。\n\n「四三一年，」伊蓮說，「八月三十一日夜裡。」\n\n她停下來，讓大家聽清楚。\n\n「從八月二十二日夜裡開始颳風，一共九天。最後一夜，字會全部變白。從今天算起，還有十九個月。」\n\n你沒有喘氣。你在等那個聲音，椅子往後推，腳踩在地板上，有人喊快跑。\n\n沒有。\n\n爐子裡的火燒著。戴皮帽的人的大女兒靠在牆上，伸出手指頭，一個一個彎下來，彎完一隻手，換另一隻。彎的人越來越多。約恩閉著眼睛，嘴巴在動。你也在心裡數。到那個時候，你十四歲，希爾薇二十八歲。\n\n織毛線的太太也來了，坐在離門最近的地方，先生坐在她和門的中間。她把手放在肚子上。\n\n「那時候，他會走路了。」她說。\n\n「早就會了。」披肩太太說，「我家那個，一歲就滿屋子跑。」\n\n有人輕輕笑了一下。\n\n然後大家開始說話，一次一個人說。有人說，十九個月，夠他把屋頂換成石板。有人說，他要去問他嫁到南方的姊姊，要不要先搬回來住。有人扳手指扳到一半，抬起頭問，那是在收麥子以前，還是以後？隔壁的人說，以後。他說，喔，那就好，麥子不會等人。賣栗子的女孩舉手問，最後那一夜，燈可不可以點？伊蓮說，不知道，風很大，也許點不住。她馬上拿筆記下來，說她會去問。有人說，聽一個從衡塔回來的親戚講，那邊的麥子一共是二千七百三十一袋，每一袋都有好多人數過，連少了九袋都寫在牆上，這種事總不會是假的。說「二千七百三十一」的時候，他說得好熟，好像那是他家的地址。\n\n也有人哭了。是賣蠟燭的老先生。他說他沒有事，他只是想到，那年要是也這樣坐著講，就好了。\n\n洛克從門邊走過來，把帽子摘掉，拿出那個邊邊磨毛了的信封。他去年數完窗框上的刻痕，把日子寫在裡面，放在頭頂上，放了快一年。他把信封交給你。\n\n「現在可以打開了。」他說。\n\n你把它拆開。裡面只有一行字，跟她剛才說的一模一樣。紙的下半張，有好幾個圓圓的、皺皺的印子，是水滴到又乾掉的。你把它摺回去，沒有告訴別人你看見了什麼。\n\n伊蓮還站在屋子中間。過了一陣子，她好像發現自己站了很久，左邊看看，右邊看看。奧斯卡站起來，把小凳子讓給她。\n\n她坐下來了。凳子很矮，她的膝蓋頂到了下巴。",
       "next": "c06"
     },
     "c06": {
@@ -407,6 +407,68 @@
       "text": "沒有人答得出來。伊蓮張開嘴，你知道她又要說不知道了。小桶自己先想到了，他把籃子抱緊，說，那我每天叫牠一百次，叫到我就算忘記了，嘴巴也還記得。",
       "en": "Nobody has an answer. Then Little Tub finds one by himself. \"I will call it a hundred times every day,\" he says. \"Then my mouth will remember, even if I forget.\"",
       "listen": "mouth",
+      "next": "c08a"
+    },
+    "c08a": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "等一下。妳剛才說，妳每年都推一次。那妳是哪一年算出來的？",
+      "en": "Wait a minute. You said that you work it out every year. So when did you first know the day?",
+      "listen": "first",
+      "next": "c08b"
+    },
+    "c08b": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "四一四年，春天。",
+      "en": "In the spring of 414.",
+      "listen": "spring",
+      "next": "c08c"
+    },
+    "c08c": {
+      "type": "narration",
+      "text": "十六年。披肩太太站起來了。她說那年秋天大水，她家泡壞了，要重蓋。她先生想搬到高一點的地方，可是第二年春天，布告板上貼出「看錯了」。他們就說，那蓋回原來的地方吧。",
+      "en": "Sixteen years. The woman stands up. After the flood they had to build their house again. Her husband wanted to move up the hill. Then they read the note, \"I made a mistake,\" and they built it by the river again.",
+      "listen": "built",
+      "next": "c08d"
+    },
+    "c08d": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我天天從河邊走過去，妳天天在上面看。妳看見我家在那裡，妳一次也沒有想到，要叫我搬嗎？",
+      "en": "I walk by that river every day, and you look down from up here every day. You saw my house. Did you never think of telling me to move?",
+      "listen": "move",
+      "next": "c08e"
+    },
+    "c08e": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "……我沒有想到房子。我只想到你們會跑，會受傷。我天天數燈，妳家那一盞我也數。我以為數到了，就是平安。",
+      "en": "I never thought about houses. I only thought that you would run and get hurt. I counted your lamp every night. I believed that if it was there, you were safe.",
+      "listen": "counted",
+      "next": "c08f"
+    },
+    "c08f": {
+      "type": "line",
+      "speaker": "yorn",
+      "text": "話說回來，那時候她就算說了，我們會聽嗎？那張紙上，湯太鹹那一句是我寫的。大家都在笑，我也在笑。",
+      "en": "But would we have listened? The joke about the salty soup was mine. Everyone was laughing, and so was I.",
+      "listen": "salty",
+      "next": "c08g"
+    },
+    "c08g": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "會不會聽，是我們的事！她要先說啊！……我不管，這件事我還要氣很久。",
+      "en": "That was for us to decide! She had to tell us first! I am going to be angry about this for a long time.",
+      "listen": "decide",
+      "next": "c08h"
+    },
+    "c08h": {
+      "type": "narration",
+      "text": "伊蓮沒有替自己說話。她拿起筆，問那年大水以後，在河邊重蓋的一共有幾家。大家七嘴八舌數了一遍，七家。她把七家的名字寫在第二件事的旁邊，寫完，推過去給披肩太太看有沒有寫錯。",
+      "en": "Elaine does not defend herself. She asks how many houses were built again by the river. There are seven. She writes down the seven names and asks the woman to check them.",
+      "listen": "check",
       "next": "d01"
     },
     "d01": {
