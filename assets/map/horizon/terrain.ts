@@ -70,13 +70,44 @@ export function outcrop(zone: Zone, c: number, r: number) {
   const shape = formation(zone, c, r);
   if (!shape) return;
   const row = zone.rows[r]!, art = towns[zone.id]!;
-  if (lane(zone.rows[r-1]?.[c])) {
+  const behind = zone.rows[r-1]?.[c];
+  const previous = c > 0 && /[#T]/.test(row[c-1]!) ? formation(zone,c-1,r) : undefined;
+  const uphill = behind === 'T' || behind === '#' ? formation(zone,c,r-1) : undefined;
+  const patch = (c * 31 + r * 53 + zone.id.length * 7) % 17;
+  const grass = art.edges.find(id => id !== 'lily') ?? art.edges[0]!;
+  // 相鄰兩格的大樹與岩壁若取到同一輪廓，改成當地的林下層或小岩脊，保留高低落差。
+  const sameRow = previous?.id === shape.id && previous.width >= 70;
+  const sameSlope = uphill?.id === shape.id && uphill.width >= 70;
+  if (shape.width >= 70 && (sameRow || sameSlope)) {
+    const tree = art.trees.findIndex(id => id === shape.id);
+    if (tree >= 0 && patch < 3 && zone.ground !== 'snow') shape.id = grass;
+    else if (tree >= 0) shape.id = art.trees[(tree+1) % art.trees.length]!;
+    else if (shape.id !== 'basalt' && patch < 9) shape.id = art.trees[patch % art.trees.length]!;
+    else if (shape.id === 'marble' && art.rock && patch > 12) shape.id = art.rock;
+    shape.width = shape.id === grass ? 32 + patch : 52 + patch;
+    shape.y = (r+1)*TILE - 4 - patch;
+    if (sameSlope && c > 0 && c+1 < row.length) shape.x += (patch % 2 ? 1 : -1) * 7;
+  }
+  // 位在空地正前方時改用矮樹叢，行人走到路肩以外也保留視線。
+  if (behind === '.' && shape.id !== 'basalt') {
+    const ledge = art.ledges?.[patch % art.ledges.length];
+    shape.id = ledge && (row[c] === '#' || patch < 6) ? ledge : grass;
+    shape.width = shape.id === ledge ? 51 + patch : 25 + patch;
+    shape.y = (r+1)*TILE - 4;
+  }
+  if (lane(behind)) {
     const ledge = row[c] === '#' && art.ledges?.[0];
-    shape.id = ledge || art.edges.find(id => id !== 'lily') || art.edges[0]!;
-    shape.width = ledge ? 65 + c % 8 : 37 + c % 6;
+    shape.id = ledge || grass;
+    shape.width = ledge ? 55 + c % 13 : 34 + c % 7;
     shape.y = (r+1)*TILE - 3;
   }
   const left = lane(row[c-1]), right = lane(row[c+1]);
+  // 臺灣杉窄而高。兩列外還有小徑時，高度以實際樹冠比例收至小徑邊緣。
+  const next = zone.rows[r-2]?.[c];
+  if (next === '.' || lane(next)) {
+    const ratio = shape.id === 'taiwania' ? 1.71 : shape.id === 'fir-snow' ? 1.25 : 1.1;
+    shape.width = Math.min(shape.width, (shape.y-(r-1)*TILE)/ratio);
+  }
   if (left || right) {
     shape.width = Math.min(shape.width, TILE + 8 + (r+c) % 5);
     shape.x = (c+.5)*TILE + (Number(left)-Number(right))*4;

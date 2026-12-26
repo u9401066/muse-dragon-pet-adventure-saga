@@ -3377,15 +3377,15 @@
 | `foes/leaning-wall-blank.webp` | 國一失名者，兩家中間那道牆（失名） | 768×640 WebP，透明背景 | 125532 | `e6e845400e6165b41d57430d42f024c328b1937d48aa8355c2e787b54479d580` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，石牆兩張臉都愁眉不展，薜荔攀上磚頭。 |
 | `foes/leaning-wall-charge.webp` | 國一失名者，兩家中間那道牆（蓄力） | 768×640 WebP，透明背景 | 126112 | `21eed81a6ed2dba24b6142b2d2d907c5873e58f5dd871cd8bd9dc4144857bfac` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，牆身歪斜，碎石滾下。 |
 | `foes/leaning-wall-restored.webp` | 國一失名者，兩家中間那道牆（復名） | 768×640 WebP，透明背景 | 136702 | `eca85ea8fe3a5c927ed83ae78436eab50470b76aa0bd4d8f2dc350cffe4c072a` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，磚石歸位，左右各添一把椅子。 |
-| `foes/gentle-books.webp` | 安心顯示的替身，把字掃走的書刷（書蠹） | 368×368 WebP，透明背景 | 39970 | `42c5c37a86604d8858a2c4de79650999259145da9eef76f97f2ffe84bbf6330d` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
-| `foes/gentle-carp.webp` | 安心顯示的替身，找不到河的河鯉（河蛇） | 368×368 WebP，透明背景 | 31138 | `806b0c02983fd4b7ac69ba1019cd89f342ca1d361544a7f914337894b28a2fe7` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
-| `foes/gentle-gate.webp` | 安心顯示的替身，找不到城門的守門石塔（石像鬼） | 368×368 WebP，透明背景 | 32926 | `668da361d523bc1c35b93c19e5a02f77c0522d882d19b1b949139dbeb9d31ab9` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
-| `foes/gentle-ink.webp` | 安心顯示的替身，墨水瓶（墨漬鬼影、解咒與禮甲共用） | 368×368 WebP，透明背景 | 33204 | `8b7fe8842cc6be07950c9b2af0ff8113f9b109e25d87ea3b957b73972cc0fdda` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
-| `foes/gentle-lamp.webp` | 安心顯示的替身，忘了燈語的船燈（船燈蛾） | 368×368 WebP，透明背景 | 32854 | `9e712710d18d1d39223c69b35bd1ee707bc217ad359578b3e0a29c456ec9528f` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
-| `foes/gentle-net.webp` | 安心顯示的替身，解不開結的補網籃（補網蟹） | 368×368 WebP，透明背景 | 36640 | `ca75e926bacab7f8cf1c951150366a476118a609916fa560b29377a31ec14ce9` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
-| `foes/gentle-shield.webp` | 安心顯示的替身，潮汐騎士的盾甲（藤壺騎士） | 368×368 WebP，透明背景 | 35570 | `d585b644b775c5fb201b793093c1568902c4b5c533f324ade85aec87d69f9aaf` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
-| `foes/gentle-tree.webp` | 安心顯示的替身，冒新葉的老樹樁（老樹人） | 368×368 WebP，透明背景 | 51486 | `3ca0622039c5d47d639436a5886b98044f864654ff1396a4701f4d85e0551f15` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
-| `foes/gentle-wheel.webp` | 安心顯示的替身，紡車（還沒登記的新對手） | 368×368 WebP，透明背景 | 56632 | `0086dc4f6a48eb173bd4adf075a5e8aa8ef6b841bfe4f9e4b8be92837771c896` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-books.webp` | 安心顯示的替身，把字掃走的書刷（書蠹） | 368×368 WebP，透明背景 | 39970 | `42c5c37a86604d8858a2c4de79650999259145da9eef76f97f2ffe84bbf6330d` | Codex 使用 OpenAI 影像生成工具製作原創九宮格，分切透明 WebP（PR #134）。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-carp.webp` | 安心顯示的替身，找不到河的河鯉（河蛇） | 368×368 WebP，透明背景 | 31138 | `806b0c02983fd4b7ac69ba1019cd89f342ca1d361544a7f914337894b28a2fe7` | Codex 使用 OpenAI 影像生成工具製作原創九宮格，分切透明 WebP（PR #134）。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-gate.webp` | 安心顯示的替身，找不到城門的守門石塔（石像鬼） | 368×368 WebP，透明背景 | 32926 | `668da361d523bc1c35b93c19e5a02f77c0522d882d19b1b949139dbeb9d31ab9` | Codex 使用 OpenAI 影像生成工具製作原創九宮格，分切透明 WebP（PR #134）。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-ink.webp` | 安心顯示的替身，墨水瓶（墨漬鬼影、解咒與禮甲共用） | 368×368 WebP，透明背景 | 33204 | `8b7fe8842cc6be07950c9b2af0ff8113f9b109e25d87ea3b957b73972cc0fdda` | Codex 使用 OpenAI 影像生成工具製作原創九宮格，分切透明 WebP（PR #134）。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-lamp.webp` | 安心顯示的替身，忘了燈語的船燈（船燈蛾） | 368×368 WebP，透明背景 | 32854 | `9e712710d18d1d39223c69b35bd1ee707bc217ad359578b3e0a29c456ec9528f` | Codex 使用 OpenAI 影像生成工具製作原創九宮格，分切透明 WebP（PR #134）。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-net.webp` | 安心顯示的替身，解不開結的補網籃（補網蟹） | 368×368 WebP，透明背景 | 36640 | `ca75e926bacab7f8cf1c951150366a476118a609916fa560b29377a31ec14ce9` | Codex 使用 OpenAI 影像生成工具製作原創九宮格，分切透明 WebP（PR #134）。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-shield.webp` | 安心顯示的替身，潮汐騎士的盾甲（藤壺騎士） | 368×368 WebP，透明背景 | 35570 | `d585b644b775c5fb201b793093c1568902c4b5c533f324ade85aec87d69f9aaf` | Codex 使用 OpenAI 影像生成工具製作原創九宮格，分切透明 WebP（PR #134）。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-tree.webp` | 安心顯示的替身，冒新葉的老樹樁（老樹人） | 368×368 WebP，透明背景 | 51486 | `3ca0622039c5d47d639436a5886b98044f864654ff1396a4701f4d85e0551f15` | Codex 使用 OpenAI 影像生成工具製作原創九宮格，分切透明 WebP（PR #134）。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-wheel.webp` | 安心顯示的替身，紡車（還沒登記的新對手） | 368×368 WebP，透明背景 | 56632 | `0086dc4f6a48eb173bd4adf075a5e8aa8ef6b841bfe4f9e4b8be92837771c896` | Codex 使用 OpenAI 影像生成工具製作原創九宮格，分切透明 WebP（PR #134）。戰鬥、地圖立牌與圖鑑共用一張。 |
 | `scenes/ch-g7-our-side-latch--t01.webp` | 國一章回頁，羅德的靴子先轉了彎，巴特的鍋裡坐著一隻青蛙 | 1080×720 WebP | 113870 | `6f3783016afe238d153d7d8d4ae4c127987eb1ec39485dfe333d9527e48aac7f` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
 | `scenes/m7-boot-circles--t01.webp` | 國一章回頁，關門前一圈靴印，哈根躲在石頭後面憋笑 | 1080×720 WebP | 110474 | `866ff77d386d5600c133572d7ac358b10017c4ff546f416b0d8081c7b03c72b0` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
 | `scenes/m7-count-yourselves--t01.webp` | 國一章回頁，營地的人排隊簽名，幼龍舉起沾了墨的爪子 | 1080×720 WebP | 117744 | `8352d409a7971fa306288bc1f2904db842d8fbcfe8eabf4baf44f1026700c970` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
@@ -3398,3 +3398,18 @@
 | `scenes/m7-fog-bell-silent--t01.webp` | 國一章回頁，老梨樹下，幼龍的尾巴護著兩片葉子 | 1080×720 WebP | 116108 | `ef703ac410ae23a8796d639448bcafd51656ed4ce48f840d4093e71a665ebfcf` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
 | `scenes/ch-g7-sixth-chair--t01.webp` | 國一章回頁，老礦工舉起大鐵鎚，嘴裡塞了半條麵包 | 1080×720 WebP | 113678 | `3096601221add1f848fcbd3d8119aec296d7f0ce502152d8dab9c8c29a9fb03b` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
 | `scenes/ch-g7-wind-from-east--t01.webp` | 國一章回頁，燭匠街一盞一盞亮起來，連鴨子也上了車 | 1080×720 WebP | 116170 | `348ad3e677b64bbe8dd5c5281f2d455fe96495a54b8cf77466bdafa6098fcd79` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
+| `map/ratio048/galley-house.webp` | 晚鐘號低門船艙 | 576×512 WebP，透明背景 | 112896 | `29130a3b97e00d2fb75ffd62a640b003b4d718ee7221cc9ca45e97437799b7c4` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/villager-apron.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 9848 | `3c2ad204462d3234332a349d8b884ab5a504882fde7f871ca46877292220a3c4` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/villager-flax-back.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 10620 | `3694381119338d4695535a2d52695eddc5d5756c37beb6340b923c35b26c284d` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/villager-indigo-side.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 8602 | `c2811776817f86b4afe7789a254df2c2f42cf44fc862e3f2ce442c234abd0752` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/villager-ochre.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 6396 | `e9ae34927d90afddc26041f50bf7ec8b00eef7c5662f2a399b43b3e0ab9bf6d0` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/villager-flax.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 10732 | `8c558df41ee30692d933eb503a5e39e3b80a1e7f214c95954bad860eaf0a8b91` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/villager-ochre-side.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 5518 | `a6dce5985fd19c04a3ac180e7d853334d79182ae41c8e38619d31b86abf0091d` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/villager-flax-side.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 7774 | `0fe43b04b4d95066fe9f767a2a71361c38b97ab1ba530292b07ddd35e5b00118` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/villager-ochre-back.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 5922 | `772f74b905125dda0ac41c5ac32cc156105f36ef4d65e688055faa4e525ced48` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/fleece-rest.webp` | 羊皮紙坊碎皮縫的羊，回頭與歇息 | 176×116 WebP，透明背景 | 5932 | `08f3bb790be6a092a3c85174657d882b23ed2d182fe4913b7d2a4abceae0854e` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/fleece-turn.webp` | 羊皮紙坊碎皮縫的羊，回頭與歇息 | 152×170 WebP，透明背景 | 11744 | `9f0c5f71d124dbec89c49d2abca04f1536d0362eea7857695f35a942ad248c38` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/villager-apron-back.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 9336 | `bf27103290e624e5cd475b1e33a2196835e2243461512879295e41d19f944f6c` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/villager-indigo.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 10956 | `2733bd8611d200de5326d287dc190c7c5aee6cf3e6d7569b53c3a8e836a35c73` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/villager-indigo-back.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 10834 | `f9d93fc6abd7f37f3bbde403053875a50c9a62f1ffbf912b91c267c0478ef3b5` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/town048/villager-apron-side.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 8484 | `2b9071f82357556d1d9db82d9fe882da858833ade7095e054bd6bc3316bebba5` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |

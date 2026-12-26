@@ -70,7 +70,8 @@ export function foothills(zone: Zone, textures: Phaser.Textures.TextureManager, 
   function draw(id: string, x: number, y: number, w: number, flip = false) {
     const img = picture(textures, id);
     if (!img) return;
-    const h = Math.min(y - 2, w * img.height / img.width);
+    w = Math.min(w,(y - 2) * img.width / img.height);
+    const h = w * img.height / img.width;
     g.save();
     g.translate(x, y);
     if (flip) g.scale(-1, 1);
@@ -78,7 +79,7 @@ export function foothills(zone: Zone, textures: Phaser.Textures.TextureManager, 
     g.restore();
   }
   const trees = palette.trees;
-  for (let x = 0; x <= width; x += 12 + rnd() * 9) {
+  for (let x = 0; x <= width; x += 14 + rnd() * 11) {
     draw(trees[Math.floor(rnd() * trees.length)]!, x, at(x), 19 + rnd() * 19, rnd() > .5);
   }
   for (const v of palette.villages) {
@@ -92,9 +93,9 @@ export function foothills(zone: Zone, textures: Phaser.Textures.TextureManager, 
   g.fillStyle = palette.fog + '59';
   g.fillRect(0, 0, width, RISE);
   g.globalCompositeOperation = 'source-over';
-  for (let x = 0; x < width + 36; x += 22 + rnd() * 14) {
-    if (palette.rocks) draw(palette.rocks, x, at(x) + 31, 57 + rnd() * 28, rnd() < .5);
-    draw(trees[Math.floor(rnd() * trees.length)]!, x - 13, at(x) + 26, 28 + rnd() * 25, rnd() > .5);
+  for (let x = 0; x < width + 36; x += 24 + rnd() * 18) {
+    if (palette.rocks && rnd() > .27) draw(palette.rocks, x, at(x) + 31, 53 + rnd() * 24, rnd() < .5);
+    draw(trees[Math.floor(rnd() * trees.length)]!, x - 13, at(x) + 20 + rnd() * 12, 19 + rnd() * 30, rnd() > .5);
   }
   g.globalCompositeOperation = 'source-atop';
   const haze = g.createLinearGradient(0, 0, 0, RISE);
@@ -164,10 +165,14 @@ export function canopyShade(g: CanvasRenderingContext2D, zone: Zone, textures: P
   g.restore();
 }
 
-/** 三燈港的北口從山灣出去。從地面取路與路肩共三格，
- * 往上收窄並轉入屋後，避免遠海直接接上土路。跟街道對齊，不隨遠山移動。 */
-export const SPUR = 240, PASS = 82;
-export function headland(textures: Phaser.Textures.TextureManager, centre: number, north: number, width: number) {
+/** 只接上真實道路，河面和雲海保留開口。岔路旅店的兩個北口各有一段。 */
+export function passes(zone: Zone) {
+  return [...zone.rows[0]!.matchAll(/[=:B]+/g)].map(m => (m.index! + m[0].length / 2) * TILE);
+}
+
+/** 從地面取路與路肩共三格，往上收窄轉入屋後或山坳。跟街道對齊，不隨遠山移動。 */
+export const SPUR = 240, PASS = 94;
+export function headland(textures: Phaser.Textures.TextureManager, zone: Zone, centre: number, north: number, width: number) {
   const el = document.createElement('canvas');
   el.width = SPUR * 2;
   el.height = PASS * 2;
@@ -181,42 +186,70 @@ export function headland(textures: Phaser.Textures.TextureManager, centre: numbe
     g.save();
     g.translate(x, y);
     if (flip) g.scale(-1, 1);
+    w = Math.min(w,(PASS + y - 2) * img.width / img.height);
     const h = w * img.height / img.width;
     g.drawImage(img, -w / 2, -h, w, h);
     g.restore();
   };
-  stamp('basalt', -42, -14, 103);
-  stamp('basalt', 46, -14, 97, true);
-  stamp('tideline', 0, -38, 151);
-  const ground = textures.get('three-lamps-harbor-ground').getSourceImage() as HTMLCanvasElement;
-  const s = ground.width / (width + 2 * SIDE * TILE);
-  for (let i = 0; i < 94; i++) {
-    const t = i / 94, w = TILE * 3 * (.14 + t * .86);
-    g.drawImage(ground, (centre + SIDE * TILE - TILE * 1.5) * s, (north - 47 + i / 2) * s,
-      TILE * 3 * s, s, 27 * (1 - t) ** 2 - w / 2, -47 + i / 2, w, .8);
+  const art = towns[zone.id]!, harbour = zone.id === 'three-lamps-harbor';
+  const rock = art.ledges?.[0] ?? art.rock ?? art.trees[0]!;
+  const bank = art.edges.find(k => k !== 'lily')!;
+  const bend = harbour || centre < width / 2 ? 1 : -1;
+  if (harbour) {
+    stamp('basalt', -42, -14, 103);
+    stamp('basalt', 46, -14, 97, true);
+    stamp('tideline', 0, -38, 151);
+  } else {
+    stamp(rock, -56, -23, 101);
+    stamp(rock, 54, -19, 91, true);
   }
-  stamp('camphor', 24, -41, 28);
-  stamp('fern', 35, -39, 18);
-  stamp('camphor', -25, -32, 42);
-  stamp('fisher', -12, -20, 43);
-  stamp('quayinn', 58, -27, 49);
-  stamp('fern-tree', 72, -12, 32);
-  stamp('basalt', -66, -8, 89);
-  stamp('basalt', 68, -9, 79, true);
-  stamp('reed', -39, -16, 20);
-  stamp('fern', 47, -16, 20);
+  const ground = textures.get(zone.id+'-ground').getSourceImage() as HTMLCanvasElement;
+  const s = ground.width / (width + 2 * SIDE * TILE);
+  const run = harbour ? 47 : 64;
+  for (let i = 0; i < 2 * run; i++) {
+    const t = i / (2 * run), w = TILE * 3 * (.13 + t * .87);
+    const offset = bend * (harbour ? 27 : 44) * (1-t) ** 2;
+    g.drawImage(ground, (centre + SIDE * TILE - TILE * 1.5) * s, (north - run + i / 2) * s,
+      TILE * 3 * s, s, offset - w / 2, -run + i / 2, w, .5);
+  }
+  if (harbour) {
+    stamp('camphor', 24, -41, 28);
+    stamp('fern', 35, -39, 18);
+    stamp('camphor', -25, -32, 42);
+    stamp('fisher', -12, -20, 43);
+    stamp('quayinn', 58, -27, 49);
+    stamp('fern-tree', 72, -12, 32);
+    stamp('basalt', -66, -8, 89);
+    stamp('basalt', 68, -9, 79, true);
+    stamp('reed', -39, -16, 20);
+    stamp('fern', 47, -16, 20);
+  } else {
+    // 先讓坡頂的林叢遮住道路遠端，近處以當地岩塊、蕨類與蘆葦收路肩。
+    stamp(rock, bend*50, -52, 36);
+    stamp(art.trees[0]!, bend*49, -53, 33);
+    stamp(art.trees.at(-1)!, -bend*7, -43, 46, true);
+    stamp(rock, -bend*42, -17, 65);
+    stamp(art.trees[0]!, -bend*62, -22, 64);
+    stamp(art.trees.at(-1)!, bend*70, -25, 56, true);
+    stamp(rock, bend*67, -10, 60, true);
+    stamp(bank, bend*44, -30, 20);
+    stamp(bank, -bend*34, -13, 27, true);
+  }
   const light = g.createLinearGradient(0, -PASS, 0, 0);
-  light.addColorStop(0, '#d2ebe993');
-  light.addColorStop(.65, '#d2ebe91a');
-  light.addColorStop(1, '#d2ebe900');
+  const fog = hillsOf(zone)?.fog ?? '#d2ebe9';
+  light.addColorStop(0, fog + 'a8');
+  light.addColorStop(.65, fog + '1a');
+  light.addColorStop(1, fog + '00');
   g.globalCompositeOperation = 'source-atop';
   g.fillStyle = light;
   g.fillRect(-SPUR / 2, -PASS, SPUR, PASS);
   g.globalCompositeOperation = 'destination-out';
-  const fade = g.createLinearGradient(0, -18, 0, 0);
-  fade.addColorStop(0, '#0000');
+  const fade = g.createLinearGradient(0, -PASS, 0, 0);
+  fade.addColorStop(0, '#000');
+  fade.addColorStop(.23, '#0000');
+  fade.addColorStop(.72, '#0000');
   fade.addColorStop(1, '#000');
   g.fillStyle = fade;
-  g.fillRect(-SPUR / 2, -18, SPUR, 18);
+  g.fillRect(-SPUR / 2, -PASS, SPUR, PASS);
   return el;
 }

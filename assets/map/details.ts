@@ -1,3 +1,8 @@
+import fleeceTurn from './town048/fleece-turn.webp';
+import fleeceRest from './town048/fleece-rest.webp';
+import galleyHouse from './ratio048/galley-house.webp';
+import pastureDog from './npc-king-dog-side.webp';
+import stack from './prop-haystack.webp';
 /** 物件以任務代號區分，同一個借用圖可能對應許多種道具。 */
 import type { ZoneObject } from '../../src/content/schema.ts';
 import type { Sheet } from '../../src/ui/world/props.ts';
@@ -194,8 +199,30 @@ const innLights = {
 } as const;
 
 export const details: Readonly<Record<string, Sheet>> = {
+  'detail-scraped-sheep-run': { url: fleeceTurn },
+  'detail-scraped-sheep-stay': { url: fleeceRest },
+  'detail-galley-house': { url: galleyHouse, foot: .95, windows: [[-32, 42], [32,42]], chimney: [-45,102] },
   ...scenerySheets,
   ...errandSheets,
+  // 多地仍共用早期線稿代號，依場景中的用途借用相應物件，保留原始調查點。
+  'detail-sheepdog': { url: pastureDog, foot: .94 },
+  'detail-sheep-a': { url: artSheepOld, scale:.226 },
+  'detail-sheep-b': { url: artSheepGray, scale:.242 },
+  'detail-sheep-c': { url: artSheepOld, scale:.205 },
+  'detail-barn-sheep': { url: artSheepGray },
+  'detail-empty-bunks': { url: artDouMat },
+  'detail-roll-beds': { url: artDouMat },
+  'detail-soldier-blanket': { url: artDouMat },
+  'detail-sleep-straw': { url: artDouMat },
+  'detail-straw': { url: stack, scale:.16 },
+  'detail-two-papers': { url: artNoteStack },
+  'detail-withdraw-order': { url: artFirstWordLetter },
+  'detail-room-note': { url: artFirstWordLetter },
+  'detail-map-corner': { url: artScrapedLetters },
+  'detail-old-star-chart': { url: artScrapedLetters },
+  'detail-old-ledger': { url: artGuestBook },
+  'detail-chronicle': { url: artM3blankLedger },
+  'detail-ledger': { url: artLookBook, scale:.205 },
   // 回頭礁的沉船可以進船艙，停石號則是沙灘上倒扣的小船。
   'detail-watch-tower': { url: watchTower },
   'detail-watch-tower-free': { url: watchTowerFree },
@@ -414,7 +441,14 @@ export function detailOf(o: ZoneObject, done: readonly string[] = []): string | 
   if (o.kind === 'foe') return;
   if (o.kind === 'npc' && o.id !== 'duck-treant' && o.id !== 'duck-treant-awake') return;
   const key = o.id === 'big-scale' ? 'detail-mill-scale' : 'detail-' + o.id;
-  if (!details[key]) return;
+  if (!details[key]) {
+    if (o.kind === 'clue') {
+      if (o.sprite === 'anvil') return 'detail-road-anvil';
+      if (o.sprite === 'cairn') return 'detail-cairn-road';
+      if (o.sprite === 'ledger' || o.sprite === 'straw') return 'detail-' + o.sprite;
+    }
+    return;
+  }
   if (o.kind === 'building' && normalKey(o.sprite) === key && details[o.sprite]) return o.sprite;
   const pair = after[o.id];
   return pair && done.includes(pair[0]) ? key + '-' + pair[1] : key;

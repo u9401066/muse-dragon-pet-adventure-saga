@@ -26,6 +26,7 @@ const PERSON: Build = { hem: 0.68, hip: 0.5, mid: 0.5, reach: 0.38, lap: 0.04 },
 const SKIRT: Partial<Build> = { hem: 0.84, hip: 0.6, mid: 0.52, reach: 0.3, lap: 0 };
 /** 衣服長短不同的人 */
 const BUILDS: Readonly<Record<string, Partial<Build>>> = {
+  'npc-flax': { hem: .66 }, 'npc-indigo': { hem: .71 }, 'npc-apron': { hem: .88, lap: 0 }, 'npc-ochre': { hem: .88, lap: 0 },
   player: { hem: 0.765, hip: 0.56, mid: 0.5, reach: 0.27, lap: 0.01 }, 'npc-martha': { hem: 0.89, hip: 0.6, lap: 0, reach: 0.24 }, 'npc-tilly': { hem: 0.82, hip: 0.6, lap: 0, reach: 0.27 },
   'npc-hank': { hem: 0.675, hip: 0.55, lap: 0, reach: 0.31 }, 'npc-anno': { hem: 0.565, hip: 0.53, lap: 0, reach: 0.31 }, 'npc-shipwright': { hem: 0.8, hip: 0.6, lap: 0, reach: 0.27 },
   sylvie: SKIRT, 'road-3': SKIRT, 'road-3-coat': SKIRT, 'road-3-helm': SKIRT,

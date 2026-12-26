@@ -1,3 +1,5 @@
+import { neighbourScale } from '../../../assets/map/town048/people.ts';
+import { contact } from '../../../assets/map/town048/contact.ts';
 import { besideChest, cornerStep } from '../../../assets/maps/turns/step.ts';
 import { dressBanks, pieces } from '../../../assets/map/route-depth/dress.ts';
 import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
@@ -166,6 +168,7 @@ export class ZoneScene extends Phaser.Scene {
       this.party.ringStrength = .38;
       for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.sunShadows.track(body, 'team');
     }
+    if (room) this.party.ringStrength = .40;
     this.party.look(room ? -1 : 1);
     this.party.dragon.setVisible(!data.alone && !attire.resting); this.party.together = !data.alone; this.party.apart = map.objects.some((o) => o.name === '希爾薇'); this.party.guide.setVisible(!data.alone && !attire.away && !this.party.apart);
     if (room) this.dusk(room, W, H, lights);
@@ -302,6 +305,7 @@ export class ZoneScene extends Phaser.Scene {
     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
     if (foe) mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, o.sprite.endsWith('blank') ? 'blank' : 'restored', true);
     if (!big && !this.d.room) this.sight.push(img);
+    if (!o.buried && !foe) contact(img,big,!!this.d.room);
     if (key === 'town-mill') this.motion?.mill(this, this.props, img);
     if (o.kind === 'chest') this.chests.set(o.id, img.setVisible(!this.underground(o)));
     for (const [dx, up] of windows ?? []) lights.windows.push([x + dx, y - up, y - 7]);
@@ -330,7 +334,7 @@ export class ZoneScene extends Phaser.Scene {
       const pose = !o.path && gestureFrame(o.id, false, this.time.now, this.d.still, this.d.completed);
       const body = resting ? 'npc-king-dog-rest' : pose && this.textures.exists(pose) ? pose : bodyOf(o), drawn = !this.textures.exists(body) && isDrawn(body) ? this.props.look(body) : null, img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
       const borrowed = SHEETS[body] ? undefined : borrowedScale(o.name, body, img.height);
-      img.setScale(borrowed ?? drawn?.scale ?? stature(img, body, 64)); this.tinted.push(img);
+      img.setScale(neighbourScale(o, body) ?? borrowed ?? drawn?.scale ?? stature(img, body, 64)); this.tinted.push(img);
       const was = /^(.+)-(blank|restored)$/.exec(o.sprite), foe = was && foes.find(f => f.id === was[1]);
       if (!(foe && gentle()) && !o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) };

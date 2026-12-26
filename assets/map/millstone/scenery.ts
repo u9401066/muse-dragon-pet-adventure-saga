@@ -1,3 +1,12 @@
+import store from '../semester/relay-house.webp';
+import mine from '../../ref/expedition/mine.webp';
+import bookTower from '../../ref/expedition/tower-book.webp';
+import roadTower from '../../ref/expedition/tower-road.webp';
+import scaleTower from '../../ref/expedition/tower-scale.webp';
+import starTower from '../../ref/expedition/tower-star.webp';
+import tideTower from '../../ref/expedition/tower-tide.webp';
+import stable from '../bld-stable.webp';
+import smithy from '../smithy.webp';
 import vergeAtlas from '../route-depth/verge.webp';
 import { atlas, pieces } from '../route-depth/banks.ts';
 import trades from '../town-life/trades.webp';
@@ -54,6 +63,7 @@ import type { Sheet } from '../../../src/ui/world/props.ts';
 
 const files = {
   ...cityFiles,
+  mine, bookTower, roadTower, scaleTower, starTower, tideTower, stable, smithy, store,
   fisher,
   shipyard,
   quayinn,
@@ -119,20 +129,20 @@ const heights: Town = {
   houses: {}, trees: ['taiwania', 'cypress'], rock: 'crag', ledges: ['marble'], edges: ['fern', 'tea'],
 };
 export const towns: Record<string, Town> = {
-  'book-tower': { ...heights, trees: ['cypress', 'camphor', 'taiwania'], edges: ['fern', 'lily'] },
-  'cloud-pasture': { ...heights, ledges: ['marble', 'pine'], edges: ['reed', 'fern'] },
+  'book-tower': { ...heights, houses: { 'tower-door': 'bookTower' }, trees: ['cypress', 'camphor', 'taiwania'], edges: ['fern', 'lily'] },
+  'cloud-pasture': { ...heights, houses: { barn: 'stable' }, ledges: ['marble', 'pine'], edges: ['reed', 'fern'] },
   'evening-bell': { ...headland, trees: ['fern-tree'], ledges: ['basalt'] },
-  greyford: { ...snow, extras: banks },
+  greyford: { ...snow, houses: { 'old-granary': 'stores', bakery7: 'bakery' }, extras: banks },
   'late-pear': { ...heights, trees: ['rain-tree', 'cypress', 'camphor'], edges: ['tea', 'lily'] },
-  'north-store': snow,
+  'north-store': { ...snow, houses: { 'scale-tower': 'scaleTower', 'pancake-house': 'bakery' } },
   'old-ferry': { ...heights, trees: ['camphor', 'cypress'], edges: ['reed', 'fern'] },
-  'parchment-mill': { ...heights, trees: ['camphor', 'fern-tree', 'cypress'], edges: ['fern', 'reed'], extras: banks },
+  'parchment-mill': { ...heights, houses: { 'store-barn': 'store' }, trees: ['camphor', 'fern-tree', 'cypress'], edges: ['fern', 'reed'], extras: banks },
   'pear-pass': { ...heights, trees: ['taiwania', 'rain-tree'], ledges: ['marble', 'pine'] },
-  'road-tower': { ...heights, trees: ['camphor', 'rain-tree', 'cypress'] },
-  'scale-tower': { ...heights, trees: ['cypress', 'camphor'], edges: ['tea', 'reed'] },
-  'seven-wells': { ...heights, trees: ['taiwania'], ledges: ['marble', 'pine'], edges: ['fern', 'reed'] },
-  'star-tower': { ...snow, trees: ['fir-snow', 'taiwania'], extras: banks },
-  'tide-tower': headland,
+  'road-tower': { ...heights, houses: { 'tower-door': 'roadTower', 'store-house': 'store' }, trees: ['camphor', 'rain-tree', 'cypress'] },
+  'scale-tower': { ...heights, houses: { 'tower-door': 'scaleTower' }, trees: ['cypress', 'camphor'], edges: ['tea', 'reed'] },
+  'seven-wells': { ...heights, houses: { 'mine-gate': 'mine' }, trees: ['taiwania'], ledges: ['marble', 'pine'], edges: ['fern', 'reed'] },
+  'star-tower': { ...snow, houses: { 'tower-door': 'starTower' }, trees: ['fir-snow', 'taiwania'], extras: banks },
+  'tide-tower': { ...headland, houses: { 'lamp-stairs': 'tideTower' } },
   'east-bridge': {
     houses: {}, trees: ['cypress', 'camphor', 'rain-tree'], rock: 'crag', ledges: ['marble'],
     edges: ['fern', 'tea', 'reed'], extras: banks,
@@ -186,7 +196,7 @@ export const towns: Record<string, Town> = {
     edges: ['fern', 'tea', 'lily'], extras: [...banks, 'pots'],
   },
   'crossroads-inn': {
-    houses: { inn: 'ivyinn' }, trees: ['camphor', 'rain-tree', 'cypress'],
+    houses: { inn: 'ivyinn', smithy: 'smithy' }, trees: ['camphor', 'rain-tree', 'cypress'],
     edges: ['fern', 'tea', 'reed'], extras: [...banks, 'logs'],
   },
 };
@@ -200,6 +210,11 @@ export function sceneryKeys(id: string): string[] {
   return id === 'sealed-library' ? [...keys, ...standKeys] : keys;
 }
 const points: Partial<Record<Art, Partial<Sheet>>> = {
+  // 五塔沿用大地圖的外觀，按入口拱高取尺，不擴張街上的佔地。
+  bookTower: { scale:.50, foot:496/500 }, roadTower: { scale:.68, foot:507/520 },
+  scaleTower: { scale:.54, foot:495/500 }, starTower: { scale:.61, foot:499/502 },
+  tideTower: { scale:.66, foot:510/522, fire:[0,264,56] },
+  mine: { scale:.268, foot:493/500 }, stable: { scale:.207 }, store: { scale:.225, foot:397/410 }, smithy: { foot:.966 },
   granary: { foot: .954, words: {text:'一百二十日', x:292, y:364, size:84}, windows:[[108,45]] },
   mill: { foot:.943, chimney:[16,156], windows:[[-56,40],[8,40],[-15,109]] },
   rose: { foot:.942, chimney:[-37,136], windows:[[-37,43],[38,43],[3,89]] },

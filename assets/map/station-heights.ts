@@ -1,5 +1,5 @@
-/** 小站住民站姿高度（公尺），鞋底至帽頂。立牌每公尺 128 像素，腳底在第 722 像素。 */
-export default {
+/** 小站住民原畫站姿高度（公尺），鞋底至帽頂。立牌每公尺 128 像素，腳底在第 722 像素。 */
+const original = {
   'st-thousand-steps': 1.67, // 千階田・插秧的老農
   'st-switchback': 1.71, // 之字坡・礦車駕車人
   'st-smoking-vale': 1.77, // 冒煙谷・採硫礦工
@@ -31,3 +31,42 @@ export default {
   'st-free-tea': 1.63, // 奉茶亭・燒水人
   'st-lantern-market': 1.67, // 提燈夜市・夜市攤主
 } as const;
+
+export default original;
+
+/** 按人物設定換算顯示高度，不改小站座標。 */
+const heights: Record<keyof typeof original, number> = {
+  'st-thousand-steps': 1.62,
+  'st-switchback': 1.78,
+  'st-smoking-vale': 1.74,
+  'st-swaying-bridge': 1.28,
+  'st-seashell-pass': 1.66,
+  'st-cloud-sea-hut': 1.86,
+  'st-flower-carts': 1.74,
+  'st-jelly-well': 1.50,
+  'st-green-bamboo': 1.58,
+  'st-oldest-tree': 1.70,
+  'st-covered-walk': 1.78,
+  'st-persimmon-racks': 1.52,
+  'st-walled-garden': 1.68,
+  'st-gold-lily-slope': 1.34,
+  'st-marble-gorge': 1.72,
+  'st-lights-out-hill': 1.62,
+  'st-banyan-market': 1.66,
+  'st-hundred-ponds': 1.72,
+  'st-melon-sandbar': 1.60,
+  'st-ox-sugar-mill': 1.66,
+  'st-moon-gullies': 1.70,
+  'st-long-net-beach': 1.76,
+  'st-oyster-racks': 1.52,
+  'st-hanging-pencils': 1.69,
+  'st-dark-beach': 1.68,
+  'st-spoonbill-marsh': 1.74,
+  'st-turtle-back-isle': 1.73,
+  'st-seven-storey-light': 1.74,
+  'st-free-tea': 1.78,
+  'st-lantern-market': 1.58,
+};
+export const stationScale: Readonly<Record<string, number>> = Object.fromEntries(
+  (Object.keys(original) as (keyof typeof original)[]).map(k => ['npc-'+k, heights[k]/original[k]]),
+);

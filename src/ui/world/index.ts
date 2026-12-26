@@ -1,3 +1,5 @@
+import { compact, ImageQueue, TownSheets } from '../../../assets/map/town048/stream.ts';
+import { forgetBounds } from './gait.ts';
 /** 遊戲世界的外殼：啟動 Phaser、處理解析度、切換三個場景 */
 import Phaser from 'phaser';
 import { BattleScene, type BattleInit } from './BattleScene.ts';
@@ -12,6 +14,8 @@ import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
 type Rest<T> = Omit<T, 'dpr' | 'still'>;
 
 export class World {
+  private readonly images = new ImageQueue(loadImage);
+  private readonly towns = new TownSheets();
   private readonly battleImages = new BattleImages();
   /** 戰鬥前所在的場景，結束後回到原地 */
   private place: 'kingdom' | 'zone' | null = 'kingdom';
@@ -53,17 +57,32 @@ export class World {
     return world;
   }
   /** 載入立牌；讀不到的改用墨線圖，不中斷遊戲 */
-  private async sheets(keys: readonly string[]): Promise<void> {
+  private async sheets(keys: readonly string[], local = false): Promise<void> {
     const { textures } = this.game;
     await Promise.all(keys.filter((k) => !textures.exists(k)).map(async (key) => {
-      const ink = FIGURES[key], img = await loadImage(SHEETS[key]!.url).catch(() => (ink ? loadImage(dataUri(ink)).catch(() => null) : null));
-      if (img && !textures.exists(key)) textures.addImage(key, img);
+      const ink = FIGURES[key], img = await this.images.get(SHEETS[key]!.url).catch(() => (ink ? loadImage(dataUri(ink)).catch(() => null) : null));
+      if (!img || textures.exists(key)) return;
+      const body = compact(key,img);
+      if (body instanceof HTMLCanvasElement) textures.addCanvas(key,body);
+      else textures.addImage(key,body);
+      if (local) this.towns.added(key);
     }));
   }
   /** 希爾薇換裝：圖到了，地圖上的她才換 */
   async dress(suit: string): Promise<void> { attire.suit = suit; if (suit !== 'sylvie') await this.sheets(suitSheets(suit)); }
   /** 走進地區之前先備好那裡要用的圖 */
-  async prepare(sprites: readonly string[]): Promise<void> { await Promise.all([this.basics, this.sheets(zoneSheets(sprites))]); }
+  async prepare(sprites: readonly string[]): Promise<void> {
+    const keys = sprites.length ? zoneSheets(sprites) : [];
+    this.towns.plan(keys);
+    await Promise.all([this.basics, this.sheets(keys, true)]);
+  }
+  private releasePrevious(): void {
+    const {textures} = this.game;
+    this.game.events.once('postrender', this.towns.afterSwitch(key => {
+      forgetBounds(key);
+      for (const id of [key + '~walk',key]) if (textures.exists(id)) textures.remove(id);
+    }));
+  }
 
   get zoneScene(): ZoneScene { return this.game.scene.getScene('zone') as ZoneScene; }
   get kingdomScene(): KingdomScene { return this.game.scene.getScene('kingdom') as KingdomScene; }
@@ -72,13 +91,15 @@ export class World {
   private only(key: 'kingdom' | 'zone', data: object): void {
     this.battleImages.cancel();
     this.place = key;
+    if (key === 'kingdom') this.towns.plan([]);
+    this.releasePrevious();
     for (const k of ['kingdom', 'zone', 'battle']) if (k !== key) this.game.scene.stop(k);
     this.game.scene.start(key, { ...data, dpr: this.dpr, still: this.still });
   }
   kingdom(data: Rest<KingdomInit>): void { this.only('kingdom', data); }
   zone(data: Rest<ZoneInit>): void { this.only('zone', data); }
   /** 走長路時地圖收起來；長路有自己的畫布（src/ui/road/） */
-  rest(): void { this.battleImages.cancel(); this.place = null; for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); }
+  rest(): void { this.battleImages.cancel(); this.place = null; this.towns.plan([]); this.releasePrevious(); for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); }
   /** 戰鬥時地圖只是睡著，結束後回到原地 */
   async battle(data: Rest<BattleInit>): Promise<boolean> {
     const ready = await this.battleImages.prepare(data, this.game.textures, loadImage, !this.game.scene.isActive('battle'));

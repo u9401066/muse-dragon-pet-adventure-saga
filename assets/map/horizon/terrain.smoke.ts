@@ -1,4 +1,4 @@
-import { DRIFT, hillsOf, onRoute, openings, PASS, ridgeWidth, RISE, traverse } from './foothills.ts';
+import { DRIFT, hillsOf, onRoute, openings, passes, PASS, ridgeWidth, RISE, traverse } from './foothills.ts';
 import { expect, test } from 'bun:test';
 import { files } from '../../../src/content/maps/index.ts';
 import { zoneSchema } from '../../../src/content/schema.ts';
@@ -120,6 +120,43 @@ test('全區主路兩側留出淨寬，路南的岩塊和矮灌木不蓋到路�
       if (lane(zone.rows[r-1]?.[c])) {
         const height = width * (towns[zone.id]!.ledges?.some(k => k === id) ? .56 : 1);
         expect(y - height).toBeGreaterThanOrEqual(r*TILE);
+      }
+    }
+  }
+});
+
+test('各鎮北緣的坡道對齊出入口，河口與海面不長出陸路', () => {
+  let count = 0;
+  for (const file of files) {
+    const zone = zoneSchema.parse(file), row = zone.rows[0]!;
+    const centres = passes(zone);
+    if (zone.id === 'crossroads-inn') expect(centres).toEqual([11*TILE, 19*TILE]);
+    for (const x of centres) {
+      expect(row.slice(x / TILE - 1, x / TILE + 1)).toBe('==');
+      expect(x - 1.5*TILE).toBeGreaterThanOrEqual(0);
+      expect(x + 1.5*TILE).toBeLessThanOrEqual(row.length*TILE);
+      count++;
+    }
+  }
+  expect(count).toBe(13);
+});
+
+test('城邊的高樹和岩壁不連排重複，草地正前方換成矮林和低石', () => {
+  for (const file of files) {
+    const z = zoneSchema.parse(file);
+    for (const [r,row] of z.rows.entries()) for (const [c,mark] of [...row].entries()) {
+      if (mark !== 'T' && mark !== '#') continue;
+      const plant = outcrop(z,c,r)!;
+      if (z.rows[r-1]?.[c] === '.') {
+        const low = towns[z.id]!.ledges?.some(k => k === plant.id);
+        const height = plant.width * (low ? .56 : 1.1);
+        expect(plant.y - .96*height).toBeGreaterThan((r-.5)*TILE);
+      }
+      if (plant.width < 70) continue;
+      for (const [x,y] of [[c-1,r],[c,r-1]] as const) {
+        if (!/[#T]/.test(z.rows[y]?.[x] ?? '')) continue;
+        const near = outcrop(z,x,y)!;
+        if (near.width >= 70) expect(plant.id).not.toBe(near.id);
       }
     }
   }

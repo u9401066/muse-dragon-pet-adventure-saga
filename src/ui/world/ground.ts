@@ -1,6 +1,9 @@
 /** 地面：草地、泥路、卵石、石板、水岸與室內地板。先畫可拼接的材質，再依格子剪出自然的邊緣，一層層疊上去 */
 import type { Zone } from '../../content/schema.ts';
-import { groundAt, TILE, tileAt } from '../../engine/map.ts';
+import { cover, surface, texture, vergeLight } from '../../../assets/map/terrain048/terrain.ts';
+import { coping, recess, threshold, wallShade } from '../../../assets/map/terrain048/interior.ts';
+import { daylight, deck, interior } from '../../../assets/map/terrain048/wood.ts';
+import { TILE, tileAt } from '../../engine/map.ts';
 import { canvas, Ink, INK, type Pt } from './ink.ts';
 
 const T = TILE;
@@ -51,51 +54,6 @@ export const drawMaterial = (kind: Material) => canvas(128, 128, 2, (ink) => {
 }, 23);
 
 type Has = (c: number, r: number) => boolean;
-/** 把符合的格子連成一整塊，角落圓、邊緣毛 */
-function region(ink: Ink, cols: number, rows: number, has: Has, grow: number, ragged: number): void {
-  const g = ink.g, h = T / 2;
-  g.fillStyle = '#000'; g.beginPath();
-  const dot = (x: number, y: number, r: number) => { g.moveTo(x + r, y); g.arc(x, y, r, 0, 7); };
-  for (let r = -1; r <= rows; r++) for (let c = -1; c <= cols; c++) {
-    if (!has(c, r)) continue;
-    const x = c * T + h, y = r * T + h, right = has(c + 1, r), down = has(c, r + 1);
-    dot(x, y, h + grow);
-    if (right) g.rect(x, y - h - grow, T, T + grow * 2);
-    if (down) g.rect(x - h - grow, y, T + grow * 2, T);
-    if (right && down && has(c + 1, r + 1)) g.rect(x, y, T, T);
-    for (const [dc, dr] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) {
-      if (has(c + dc, r + dr)) continue;
-      for (let i = 0; i < 9; i++) { const k = ink.rnd(-h, h), r2 = ink.rnd(1.2, 1.2 + ragged * ink.rnd(0.3, 1)), e = h + grow - ink.rnd(0, r2); dot(x + (dc ? dc * e : k), y + (dr ? dr * e : k), r2); }
-    }
-  }
-  g.fill();
-  // 再從外側咬掉一些小缺口，邊緣才不會像一排雲
-  g.globalCompositeOperation = 'destination-out'; g.beginPath();
-  for (let r = -1; r <= rows; r++) for (let c = -1; c <= cols; c++) if (has(c, r)) for (const [dc, dr] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) {
-    if (has(c + dc, r + dr)) continue;
-    for (let i = 0; i < 6; i++) { const k = ink.rnd(-h, h), r2 = ink.rnd(1, 1 + ragged * 0.55), e = h + grow + ink.rnd(-1, r2 * 0.8), x = c * T + h, y = r * T + h; dot(x + (dc ? dc * e : k), y + (dr ? dr * e : k), r2); }
-  }
-  g.fill(); g.globalCompositeOperation = 'source-over';
-}
-
-/** 用材質填滿一塊區域，再連同邊緣的影子貼到底圖 */
-function lay(ink: Ink, w: number, h: number, scale: number, tile: Tile | string, shape: (i: Ink) => void, rim: string, blur: number): void {
-  const layer = canvas(w, h, scale, (i) => {
-    shape(i);
-    i.g.globalCompositeOperation = 'source-in';
-    if (typeof tile === 'string') i.g.fillStyle = tile;
-    else { const p = i.g.createPattern(tile.img, 'repeat')!; p.setTransform(new DOMMatrix().scale(1 / tile.unit)); i.g.fillStyle = p; }
-    i.g.fillRect(0, 0, w, h);
-  }, 31);
-  if (blur) {
-    // 縮小再放大就是柔邊的影子，比 shadowBlur 省得多
-    const soft = canvas(w, h, 1 / blur, (i) => { i.g.drawImage(layer, 0, 0, w, h); i.g.globalCompositeOperation = 'source-in'; i.g.fillStyle = rim; i.g.fillRect(0, 0, w, h); });
-    ink.g.drawImage(soft, 0, 0, soft.width * blur, soft.height * blur);
-  }
-  ink.g.drawImage(layer, 0, 0, w, h);
-  layer.width = 0; // 立刻還記憶體
-}
-
 const tuft = (ink: Ink, x: number, y: number, s = 1) => { for (let i = -2; i <= 2; i++) ink.line([[x + i * 1.7 * s, y], [x + i * 3.1 * s, y - (8 - Math.abs(i) * 1.6) * s]], 1.3, i % 2 ? '#56652c' : '#7b8a41', 0.95, 0.2); };
 const pebble = (ink: Ink, x: number, y: number, r: number) => { const g = ink.g; g.fillStyle = INK; g.globalAlpha = 0.25; g.beginPath(); g.ellipse(x + 1, y + r * 0.5, r * 1.3, r * 0.7, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.fillStyle = '#cfc2a2'; g.strokeStyle = INK; g.lineWidth = 0.9; g.beginPath(); g.ellipse(x, y, r * 1.2, r * 0.8, 0, 0, 7); g.fill(); g.stroke(); };
 const flower = (ink: Ink, x: number, y: number, c: string) => { ink.line([[x, y], [x, y - 6]], 1, '#56652c', 1, 0); const g = ink.g; g.fillStyle = c; for (let i = 0; i < 5; i++) { const a = i * 1.257; g.beginPath(); g.arc(x + Math.cos(a) * 1.9, y - 7 + Math.sin(a) * 1.9, 1.5, 0, 7); g.fill(); } g.fillStyle = '#e8c65a'; g.beginPath(); g.arc(x, y - 7, 1.2, 0, 7); g.fill(); };
@@ -125,24 +83,31 @@ function ruts(ink: Ink, cols: number, rows: number, dirt: Has): void {
 /** 戶外地面。rows 可以多畫幾列，讓道路與樹林延伸到操作鈕底下 */
 export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles): HTMLCanvasElement {
   const cols = zone.rows[0]!.length, W = cols * T, H = rows * T;
-  const is = (...kinds: string[]): Has => (c, r) => kinds.includes(groundAt(zone, c, r));
+  const { is, kinds } = surface(zone, rows);
   const cell = (c: number, r: number) => tileAt(zone, Math.min(Math.max(c, 0), cols - 1), Math.min(Math.max(r, 0), zone.rows.length - 1));
   return canvas(W, H, scale, (ink) => {
     const g = ink.g, each = (has: Has, fn: (x: number, y: number, c: number, r: number) => void) => { for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (has(c, r)) fn(c * T, r * T, c, r); };
     const snowy = zone.ground === 'snow';
-    lay(ink, W, H, scale, tiles(snowy ? 'snow' : 'grass'), (i) => i.g.fillRect(0, 0, W, H), '', 0);
-    for (let i = 0; i < 60; i++) ink.blot(ink.rnd(0, W), ink.rnd(0, H), ink.rnd(50, 130), snowy ? '#9fb0c4' : i % 2 ? '#6f7d3f' : '#cdbf7f', ink.rnd(0.08, 0.2)); // 打散重複感
-    lay(ink, W, H, scale, '#85795f', (i) => region(i, cols, rows, is('rock'), 4, 9), '#3a2817aa', 7);
-    if (zone.rows.some((r) => r.includes('~'))) {
-      lay(ink, W, H, scale, '#947c52', (i) => region(i, cols, rows, is('water'), 9, 8), '#4b3a1e88', 5);
-      lay(ink, W, H, scale, '#5a4728', (i) => region(i, cols, rows, is('water'), 1, 5), '', 0);
-      // 水面往南挪一點，北岸就露出一截土壁
-      lay(ink, W, H, scale, tiles('water'), (i) => { i.g.translate(0, 7); region(i, cols, rows, is('water'), 0, 4); i.g.translate(0, -7); }, '#2f3f3a', 3);
+    g.fillStyle = texture(g,tiles(snowy ? 'snow' : 'grass'),1.76,1.36);
+    g.fillRect(0,0,W,H);
+    for (let i=0;i<60;i++) ink.blot(ink.rnd(0,W),ink.rnd(0,H),ink.rnd(65,160),snowy ? '#9fb0c4' : i%2 ? '#647339' : '#cdbf7f',ink.rnd(.08,.2));
+    if (kinds.has('rock')) cover(g,cols,rows,is('rock'),'#85795f',4,9,'#3a2817aa',7);
+    if (kinds.has('water')) {
+      const wet = is('water');
+      if (zone.water==='mist') cover(g,cols,rows,wet,'#d1dce5',1,7,'#75899bb8',6);
+      else {
+        cover(g,cols,rows,wet,'#947c52',9,8,'#4b3a1e88',5);
+        cover(g,cols,rows,wet,'#5a4728',1,5,'',0);
+        cover(g,cols,rows,wet,texture(g,tiles('water'),1.5,.87),0,4,'#2f3f3a',3,7);
+      }
     }
-    lay(ink, W, H, scale, tiles('dirt'), (i) => region(i, cols, rows, (c, r) => is('dirt', 'cobble')(c, r), 3, 8), '#5a4a22bb', 5);
-    ruts(ink, cols, rows, is('dirt'));
-    lay(ink, W, H, scale, tiles('cobble'), (i) => region(i, cols, rows, is('cobble'), -2, 9), '#4a3a22cc', 3);
-    lay(ink, W, H, scale, tiles('flag'), (i) => region(i, cols, rows, is('flag'), 4, 3), '#2b2015cc', 6);
+    if (kinds.has('dirt') || kinds.has('cobble')) {
+      cover(g,cols,rows,is('dirt','cobble'),texture(g,tiles('dirt'),1.37,1.12),3,8,'#5a4a22bb',5);
+      ruts(ink,cols,rows,is('dirt'));
+    }
+    if (kinds.has('cobble')) cover(g,cols,rows,is('cobble'),texture(g,tiles('cobble'),1,.84),-2,9,'#4a3a22cc',3);
+    if (kinds.has('flag')) cover(g,cols,rows,is('flag'),texture(g,tiles('flag'),1,.84),4,3,'#2b2015cc',6);
+    vergeLight(g,zone,is);
     // 水岸：北岸看得到土壁；河邊有蘆葦與睡蓮，海面只有細浪，崖外是一團團雲霧
     each(is('water'), (x, y, c, r) => {
       const wet = is('water');
@@ -154,16 +119,7 @@ export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles
       if (bank !== null && ink.rnd() < 0.5) { const a = x + ink.rnd(6, T - 6); for (let i = 0; i < 5; i++) { const b = a + i * 3 - 6, tall = ink.rnd(12, 21); ink.line([[b, bank], [b + ink.rnd(-3, 3), bank - tall]], 1.5, '#5f6d33', 1, 0.3); if (i % 2) ink.line([[b, bank - tall + 1], [b, bank - tall + 7]], 3, '#7a4f2a', 1, 0); } }
       else if (ink.rnd() < 0.2) for (let i = 0; i < 3; i++) { const a = x + ink.rnd(8, T - 8), b = y + ink.rnd(14, T - 10); g.fillStyle = '#7f9651'; g.strokeStyle = INK; g.lineWidth = 0.9; g.beginPath(); g.ellipse(a, b, 5.5, 3.2, 0, 0.35, 6); g.lineTo(a, b); g.closePath(); g.fill(); g.stroke(); }
     });
-    // 木橋：石墩、橋板、扶手
-    each((c, r) => cell(c, r) === 'B', (x, y, c, r) => {
-      const first = cell(c, r - 1) !== 'B', last = cell(c, r + 1) !== 'B', top = first ? y - 8 : y, bottom = y + T + (last ? 8 : 0);
-      for (let yy = top; yy < bottom - 1; yy += 9) { g.fillStyle = ['#a97f4e', '#b58b58', '#9e7445', '#ad8452'][Math.round(yy / 9) % 4]!; g.fillRect(x, yy, T, 8.6); ink.line([[x, yy + 8.6], [x + T, yy + 8.6]], 1.3, INK, 0.75, 0.3); ink.line([[x + ink.rnd(2, 20), yy + 4], [x + ink.rnd(24, 46), yy + 4]], 0.8, '#5d3f22', 0.4, 0.4); }
-      for (const [side, px] of [[cell(c - 1, r) !== 'B', x + 3], [cell(c + 1, r) !== 'B', x + T - 3]] as const) {
-        if (!side) continue;
-        ink.line([[px, top], [px, bottom]], 6, '#4a3018', 1, 0.4); ink.line([[px - 1, top], [px - 1, bottom]], 2.4, '#b08a58', 1, 0.4);
-        for (const py of [top + 2, bottom - 4]) { g.fillStyle = '#7d5a35'; g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.roundRect(px - 5, py - 9, 10, 13, 2); g.fill(); g.stroke(); }
-      }
-    });
+    if (zone.rows.some(row=>row.includes('B'))) deck(g,zone,rows,cell,tiles('plank'));
     // 建築與樹在地上的影子：光從左上來
     const shadow = (x: number, y: number, rx: number, ry: number, a: number) => { g.save(); g.translate(x, y); g.scale(1, ry / rx); ink.blot(0, 0, rx, '#2a2410', a); g.restore(); };
     for (const o of zone.objects) if (o.kind === 'building') { const [w, h] = o.size ?? [1, 1]; shadow((o.at[0] + w / 2) * T + 14, (o.at[1] + h) * T - 4, w * T * 0.66, 34, 0.5); shadow((o.at[0] + w) * T + 8, (o.at[1] + h) * T - 18, 40, 42, 0.32); }
@@ -189,10 +145,9 @@ export function drawRoom(zone: Zone, scale: number, tiles: Tiles): HTMLCanvasEle
   const cols = zone.rows[0]!.length, rows = zone.rows.length, W = cols * T, H = rows * T;
   const at = (c: number, r: number) => tileAt(zone, c, r), floor = (c: number, r: number) => '_:D'.includes(zone.rows[r]?.[c] ?? 'W');
   return canvas(W, H, scale, (ink) => {
-    const g = ink.g, pattern = (kind: Material) => { const t = tiles(kind), p = g.createPattern(t.img, 'repeat')!; p.setTransform(new DOMMatrix().scale(1 / t.unit)); return p; };
-    const wood = pattern('plank'), stone = pattern('flag');
+    const g = ink.g, wood = tiles('plank'), stone = tiles('flag');
     g.fillStyle = '#17110c'; g.fillRect(0, 0, W, H);
-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (floor(c, r)) { g.fillStyle = at(c, r) === '_' ? wood : stone; g.fillRect(c * T, r * T, T, T); }
+    const floorShape=interior(g,zone,wood,stone);
     let l = cols, right = 0, top = rows;
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (floor(c, r) && at(c, r) !== 'D') { l = Math.min(l, c); right = Math.max(right, c + 1); top = Math.min(top, r); }
     const x0 = l * T, x1 = right * T, y1 = top * T, y0 = y1 - 92, dug = zone.rows.every((row) => !row.includes('_'));
@@ -200,38 +155,58 @@ export function drawRoom(zone: Zone, scale: number, tiles: Tiles): HTMLCanvasEle
     g.fillStyle = dug ? '#7d7565' : '#cdb88c'; g.fillRect(x0, y0, x1 - x0, 92);
     g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, 92); g.clip(); for (let i = 0; i < 26; i++) ink.blot(ink.rnd(x0, x1), ink.rnd(y0, y1), ink.rnd(14, 34), i % 2 ? '#6d5a3a' : '#efe0b8', 0.12); g.restore();
     const course = dug ? y0 : y1 - 34;
-    for (let y = course, k = 0; y < y1; y += 11.4, k++) for (let x = x0 - (k % 2) * 13; x < x1;) { const w = ink.rnd(19, 33), a = Math.max(x, x0), b = Math.min(x + w, x1); if (b - a > 3) { g.fillStyle = ['#8f8672', '#9d947e', '#857c69', '#a59b83'][Math.floor(ink.rnd(0, 4))]!; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.roundRect(a + 0.6, y + 0.6, b - a - 1.2, 10.4, 2.5); g.fill(); g.stroke(); } x += w; }
-    const beam = (a: number, b: number, w: number, h: number) => { g.fillStyle = '#5a3c21'; g.strokeStyle = INK; g.lineWidth = 1.5; g.fillRect(a, b, w, h); g.strokeRect(a, b, w, h); g.fillStyle = '#d9ad6d'; g.globalAlpha = 0.25; g.fillRect(a + 1, b + 1, w > h ? w - 2 : 2, w > h ? 2 : h - 2); g.globalAlpha = 1; };
+    g.fillStyle = texture(g,stone,.83,.54);
+    g.fillRect(x0,course,x1-x0,y1-course);
+    const shade=g.createLinearGradient(0,course,0,y1);
+    shade.addColorStop(0,'#372717ce');shade.addColorStop(.36,'#5846384c');shade.addColorStop(1,'#3324197e');
+    g.fillStyle=shade;g.fillRect(x0,course,x1-x0,y1-course);
+    const oak = texture(g,wood,1.44,.75), copingStone = texture(g,stone,.83,.54);
+    const beam = (a:number,b:number,w:number,h:number) => {
+      g.save();g.translate(a,b);
+      g.fillStyle='#24160b56';g.fillRect(3,4,w,h);
+      if (h>w) { g.translate(w,0);g.rotate(Math.PI/2);[w,h]=[h,w]; }
+      g.fillStyle=oak;g.fillRect(0,0,w,h);
+      const edge=g.createLinearGradient(0,0,0,h);
+      edge.addColorStop(0,'#d6a36f8a');edge.addColorStop(.32,'#4d311779');edge.addColorStop(1,'#25150ec9');
+      g.fillStyle=edge;g.fillRect(0,0,w,h);
+      g.strokeStyle=INK;g.lineWidth=1.3;g.strokeRect(0,0,w,h);
+      g.restore();
+    };
     if (!dug) {
       for (let c = l; c <= right; c += 2) beam(Math.min(c * T, x1 - 8) - (c === l ? 0 : 4), y0, 8, 58);
       beam(x0, course - 6, x1 - x0, 7);
       // 拱窗：外面的天光。前面擺著高家具的位置不開窗
       const tall = zone.objects.filter((o) => o.at[1] === top), free = (x: number) => !tall.some((o) => x > o.at[0] * T - 26 && x < (o.at[0] + (o.size?.[0] ?? 1)) * T + 26);
       for (let c = l + 1, last = -9; c < right; c++) {
-        const cx = c * T + ((c - l) % 2 ? 0 : T), w = 15, b = course - 12;
+        const cx = c * T;
         if ((c - l) % 2 === 0 || c - last < 3 || !free(cx)) continue;
         last = c;
-        const arch = (e: number) => { g.beginPath(); g.moveTo(cx - w - e, b + e); g.lineTo(cx - w - e, b - 20); g.quadraticCurveTo(cx - w - e, b - 36 - e, cx, b - 41 - e); g.quadraticCurveTo(cx + w + e, b - 36 - e, cx + w + e, b - 20); g.lineTo(cx + w + e, b + e); g.closePath(); };
-        arch(4); g.fillStyle = '#8f8672'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.4; g.stroke();
-        arch(0); const sky = g.createLinearGradient(0, b - 40, 0, b); sky.addColorStop(0, '#9fb6c4'); sky.addColorStop(1, '#f0dfae'); g.fillStyle = sky; g.fill(); g.stroke();
-        g.save(); arch(0); g.clip(); for (let i = -4; i < 5; i++) { ink.line([[cx + i * 9 - 20, b + 2], [cx + i * 9 + 24, b - 44]], 0.9, INK, 0.65, 0); ink.line([[cx + i * 9 + 20, b + 2], [cx + i * 9 - 24, b - 44]], 0.9, INK, 0.65, 0); } g.restore();
-        // 灑在地板上的光
-        g.fillStyle = '#ffe9b0'; g.globalAlpha = 0.2; g.beginPath(); g.moveTo(cx - 13, y1 + 4); g.lineTo(cx + 15, y1 + 4); g.lineTo(cx + 44, y1 + 92); g.lineTo(cx + 2, y1 + 92); g.fill(); g.globalAlpha = 1;
+        recess(g,zone,oak,cx,course-12);
+        daylight(g,floorShape,cx,y1,zone.ground==='snow');
       }
     }
     beam(x0 - 6, y0 - 6, x1 - x0 + 12, 9);
     // 牆腳與兩側的陰影，讓房間有深度
-    const dim = (a: number, b: number, w: number, h: number, dx: number, dy: number) => { const s = g.createLinearGradient(a, b, a + dx, b + dy); s.addColorStop(0, '#120b06b0'); s.addColorStop(1, '#120b0600'); g.fillStyle = s; g.fillRect(a, b, w, h); };
-    dim(x0, y1, x1 - x0, 30, 0, 30); dim(x0, y1, 34, H, 34, 0); g.save(); g.beginPath(); g.rect(0, y1, x1, H); g.clip(); dim(x1, y1, -34, H, -34, 0); g.restore();
+    g.save();g.clip(floorShape);
+    wallShade(g,x0,y1,0,30,x1-x0);
+    for (let r=top;r<rows;r++) for (let c=0;c<cols;c++) {
+      if (floor(c,r)) continue;
+      const x=c*T,y=r*T;
+      if (floor(c+1,r)) wallShade(g,x+T,y,28,0,T);
+      if (floor(c-1,r)) wallShade(g,x,y,-28,0,T);
+      if (floor(c,r-1)) wallShade(g,x,y,0,-19,T);
+      if (floor(c,r+1)) wallShade(g,x,y+T,0,23,T);
+    }
+    g.restore();
     // 剖開的牆頂與門口
     for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) {
       const x = c * T, y = r * T;
       if (at(c, r) === 'D') {
-        dim(x, y + T, T, -T, 0, -T); g.fillStyle = '#ffe9b0'; g.globalAlpha = 0.35; g.fillRect(x + 6, y + 8, T - 12, T - 8); g.globalAlpha = 1;
+        threshold(g,copingStone,x,y,zone.ground==='snow');
         for (const px of [x - 4, x + T - 4]) beam(px, y - 10, 8, T + 10);
       } else if (!floor(c, r) && y >= y1) {
         // 牆的剖面：外側一圈切開的石塊
-        const cut = (a: number, b: number, w: number, h: number) => { g.fillStyle = ['#574d3d', '#62573f', '#50473a'][Math.floor(ink.rnd(0, 3))]!; g.strokeStyle = '#120b06'; g.lineWidth = 1.4; g.fillRect(a, b, w, h); g.strokeRect(a, b, w, h); };
+        const cut = (a:number,b:number,w:number,h:number) => coping(g,copingStone,a,b,w,h);
         for (let i = 0; i < 2; i++) { if (floor(c + 1, r)) cut(x + T - 13, y + i * 24, 13, 24); if (floor(c - 1, r)) cut(x, y + i * 24, 13, 24); if (floor(c, r - 1)) cut(x + i * 24, y, 24, 14); }
       }
     }

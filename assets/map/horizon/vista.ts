@@ -1,4 +1,4 @@
-import { headland, PASS, SPUR, openings, foothills, hillsOf, ridgeWidth, RISE, traverse } from './foothills.ts';
+import { headland, PASS, SPUR, passes, foothills, hillsOf, ridgeWidth, RISE, traverse } from './foothills.ts';
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
@@ -77,21 +77,24 @@ export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: 
   const still = (scene.sys.settings.data as { still?: boolean } | undefined)?.still ?? false;
   const ridge = land ? scene.add.image(0, -RISE, props.make('ridge-' + zone.id, () => foothills(zone, scene.textures, dpr)))
     .setOrigin(0).setDepth(-8.9).setDisplaySize(ridgeWidth(zone), RISE) : undefined;
-  if (zone.id === 'three-lamps-harbor' && scene.textures.exists(zone.id + '-ground')) {
-    const gate = openings(zone.rows[0]!)[0];
-    if (gate) {
-      const centre = (gate.left + gate.right) / 2;
-      const key = props.make('north-bend-' + zone.id, () => headland(scene.textures, centre, height, width));
+  if (scene.textures.exists(zone.id + '-ground')) {
+    for (const centre of passes(zone)) {
+      const key = props.make('north-bend-' + zone.id + '-' + centre, () => headland(scene.textures, zone, centre, height, width));
       scene.add.image(centre, -PASS, key).setOrigin(.5, 0).setDepth(-8.8).setDisplaySize(SPUR, PASS);
     }
   }
+  let lastWidth = -1, lastX = NaN;
   const update=()=>{
     const w=scene.scale.width/dpr;
-    const span=Math.max(w+2,height*img.width/img.height);
+    if (lastWidth === w && (still || lastX === cam.worldView.centerX)) return;
+    if (lastWidth !== w) img.setDisplaySize(Math.max(w+2,height*img.width/img.height), height);
+    lastWidth = w;
+    lastX = cam.worldView.centerX;
+    const span=img.displayWidth;
     const pos = still ? .5 : cam.worldView.centerX / width;
     if (ridge) ridge.x = traverse(cam.worldView.centerX, width, still);
     const pan=Math.min(span-w,Math.max(0,span*focus-w*.39+(pos-.5)*Math.min(width*.39,span*.46)));
-    img.setDisplaySize(span,height).setX((scene.scale.width-w)/2-pan);
+    img.setX((scene.scale.width-w)/2-pan);
   };
   update();
   scene.events.on('postupdate',update);

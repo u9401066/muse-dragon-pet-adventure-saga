@@ -1,3 +1,4 @@
+import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
 import { PlantLayout } from '../../../assets/maps/turns/planting.ts';
 import { lowPlant, obscures, storySite } from '../../../assets/maps/turns/roadside.ts';
 import { canopy, caption, nearby, smooth, sweep } from '../../../assets/maps/turns/window.ts';
@@ -12,7 +13,7 @@ import type Phaser from 'phaser';
 import { objectScale, stops as TOWNS } from '../../../assets/maps/expedition/scale.ts';
 import { textures as RELIEF } from '../../../assets/maps/depth/textures.ts';
 import { sample, SCALE, type Realm } from '../../engine/realm.ts';
-import { PER_METER, PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
+import { figureScale, PER_METER, PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
 import { arrange, framing, widthOf, type Gate } from '../../../assets/maps/station-fit/frame.ts';
 import { sizes } from '../../../assets/maps/station-fit/sizes.ts';
 import { setback } from '../../../assets/maps/station-fit/verge.ts';
@@ -93,12 +94,28 @@ export class Country {
   private built = new Map<Fixture, Landmark>();
   private pending = new Set<Fixture>();
   private gone = false;
+  private readonly local = new MapTextures();
+
+  private own(id: string, fixture = false) {
+    const textures = this.scene.textures;
+    if (!textures.exists(id)) return;
+    const texture = textures.get(id), src = texture.getSourceImage();
+    this.local.add(id, () => {
+      if (textures.exists(id) && textures.get(id) === texture) textures.remove(id);
+    }, fixture ? src.width * src.height * 4 : 0);
+  }
 
   constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1], private shadows: Shadows) {
     this.relief = new Relief(realm, TILE, routeWeight);
     this.sight = new Sight(scene, party);
     this.ground = new Ground(realm, art);
-    for (const [k, img] of Object.entries(art)) if (!scene.textures.exists(`land-${k}`)) scene.textures.addImage(`land-${k}`, img);
+    // 地面與岸線由 Ground 直接取原圖烘製，不必再放一份到 Phaser。
+    for (const [k, img] of Object.entries(art)) {
+      const id = 'land-' + k;
+      if (/^(ground-|bank-|tideline$)/.test(k) || scene.textures.exists(id)) continue;
+      scene.textures.addImage(id, img);
+      this.own(id);
+    }
     for (const key of new Set([...LOOK.flatMap(l => l.trees), 'fir-snow','crag','snow-rock','cypress','basalt'])) {
       const tree = art[key];
       if (tree?.height) this.span = Math.max(this.span, 122 * tree.width / tree.height + 8);
@@ -106,7 +123,10 @@ export class Country {
     // 橋面與欄杆不再縮進地板。橋在水光上、行人下，過岸後也不會切換貼圖。
     for (const {x,y,angle,span} of this.ground.crossings) {
       const deck = this.ground.bridge(x,angle);
-      if (!scene.textures.exists(deck.key)) scene.textures.addCanvas(deck.key, deck.paint!());
+      if (!scene.textures.exists(deck.key)) {
+        scene.textures.addCanvas(deck.key, deck.paint!());
+        this.own(deck.key);
+      }
       scene.add.image(x,y,deck.key).setOrigin(.5,deck.foot).setRotation(deck.angle).setScale(deck.scale * span / deck.length,deck.scale).setDepth(-7);
     }
     this.settle();
@@ -272,9 +292,19 @@ export class Country {
     this.pending.add(f);
     const loading = !scene.textures.exists(id);
     try {
-      if (!scene.textures.exists(id)) { const img = await loadImage(f.url); if (!this.gone && !scene.textures.exists(id)) { if (f.tall === null) scene.textures.addCanvas(id, boardOf(img)); else scene.textures.addImage(id, img); } }
+      if (loading) {
+        const img = await loadImage(f.url);
+        if (this.gone || !this.wanted.has(f)) return;
+        if (!scene.textures.exists(id)) {
+          if (f.tall === null) scene.textures.addCanvas(id, boardOf(img));
+          else scene.textures.addImage(id, img);
+          this.own(id, true);
+        }
+      }
       if (this.gone || !this.wanted.has(f)) return;
-      const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, f.sheet ? f.sheet.foot ?? 0.97 : f.resident || f.tall ? PERSON_FOOT : 0.97).setDepth(f.y), scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? SHEET_SCALE : f.tall !== undefined ? (f.tall ?? BOARD) * PER_METER / img.height : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
+      const img = scene.add.image(f.x, f.y, id).setOrigin(0.5, f.sheet ? f.sheet.foot ?? 0.97 : f.resident || f.tall ? PERSON_FOOT : 0.97).setDepth(f.y), scale = f.sheet ? f.sheet.scale ?? SHEET_SCALE : f.resident ? figureScale(f.key) : f.tall !== undefined ? (f.tall ?? BOARD) * PER_METER / img.height : f.width ? f.width / img.width : objectScale(f.key, img.height), parts: Phaser.GameObjects.GameObject[] = [img];
+      const release = this.local.use(id);
+      if (release) img.once('destroy', release);
       img.setScale(scale).setDepth(f.y - sill(f.key, img.displayHeight));
       // 有地基的建築已把接地陰影畫進地面，避免再疊一層放大的腳影。
       const grounded = f.gate && this.ground.entries.some((e) => e.base?.x === f.x && e.base.y === f.y);
@@ -320,5 +350,5 @@ export class Country {
     for (const { img } of this.built.values()) this.sight.check(img);
     this.sight.paint();
   }
-  destroy(): void { this.gone = true; this.layout.clear(); this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); }
+  destroy(): void { this.gone = true; this.layout.clear(); this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
 }

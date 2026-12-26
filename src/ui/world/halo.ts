@@ -23,7 +23,7 @@ export class Halo {
   }
   update(x: number, y: number, depth: number, near: boolean, shown: boolean, time: number, strength = 1): void {
     const wanted = WANTED.has(this.glow), beat = this.still || !wanted ? 0 : (Math.sin(time / 320) + 1) / 2, w = this.width * (1 + beat * 0.12);
-    this.img.setPosition(x, y).setDepth(depth).setVisible(shown).setDisplaySize(w, w * RATIO).setAlpha(strength * (near ? 1 : wanted ? 0.72 + beat * 0.28 : this.glow === 'team' ? 0.8 : 0.6));
+    this.img.setPosition(x, y).setDepth(depth).setVisible(shown).setDisplaySize(w, w * RATIO).setAlpha(strength * (near ? 1 : wanted ? 0.72 + beat * 0.28 : this.glow === 'team' ? 0.8 : this.glow === 'folk' ? .32 : .6));
   }
   destroy(): void { this.img.destroy(); }
 }

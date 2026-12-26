@@ -1,7 +1,9 @@
+import { neighbour, neighbours } from '../../../assets/map/town048/people.ts';
 /**
  * 小地圖立牌登記表：有正式圖就用圖，沒有就用程式畫。
  * Codex 交件後只要在 SHEETS 加一行，例如：'house-1': { url: houseA, chimney: [30, 120] }
  */
+import { facade } from '../../../assets/map/ratio048/facades.ts';
 import { details, detailOf, normalKey } from '../../../assets/map/details.ts';
 import type Phaser from 'phaser';
 import groundGrass from '../../../assets/map/ground-grass.webp';
@@ -157,6 +159,9 @@ for (let n = 1; n <= 3; n++) {
 
 /** 希爾薇換上的行裝，穿上時才載入 */
 for (const [id, views] of Object.entries(suits)) views!.forEach((url, i) => { SHEETS[id + ['', '-side', '-back'][i]!] = person(url); });
+for (const [id, views] of Object.entries(neighbours)) {
+  views.forEach((url, i) => { SHEETS['npc-' + id + ['', '-side', '-back'][i]!] = person(url); });
+}
 /** 去掉方向與狀態，取得立牌的本名 */
 const base = (key: string): string => key.replace(/-(side|back|open|lit)$/, '');
 /** 隊伍走到哪都要用的圖，一開場就載入 */
@@ -175,7 +180,23 @@ export function zoneSheets(sprites: readonly string[]): string[] {
 export const isDrawn = (name: string): boolean => name in DRAWN;
 export const DRAWN_NAMES: readonly string[] = [...new Set([...Object.keys(DRAWN), ...Object.keys(SHEETS)])];
 /** 鎮民的立牌：依名字找正式圖，還沒有圖的先用劇本指定的墨線小人 */
-export const bodyOf = (o: ZoneObject): string => { const id = (GROWN.has(o.sprite.split('|')[0]!.replace('npc-', '')) ? undefined : PEOPLE[o.name]) ?? settle(o.sprite), own = `npc-${id === 'boy' ? 'bram' : id}`; return o.kind === 'npc' && SHEETS[own] ? own : (o.changed ? undefined : detailOf(o)) ?? settle(o.sprite); };
+const oldTown: Record<string,string> = {
+  'castle-hall':'palace', 'castle-ivy':'ivy', 'castle-twin':'twin', columns:'columns',
+  'ruin-keep':'roofless', 'ruin-tower':'round', 'ruin-wall':'wall',
+};
+export function bodyOf(o: ZoneObject): string {
+  if (o.kind === 'building' && oldTown[o.sprite]) return 'town-' + oldTown[o.sprite];
+  if (o.kind === 'npc') {
+    const id = (GROWN.has(o.sprite.split('|')[0]!.replace('npc-', '')) ? undefined : PEOPLE[o.name]) ?? settle(o.sprite);
+    const own = 'npc-' + (id === 'boy' && o.name === '小布' ? 'bram' : id);
+    if (SHEETS[own] && !(id === 'innkeeper' && o.name === '伙房的大嬸')) return own;
+    const original = settle(o.sprite);
+    if (SHEETS[original]) return original;
+    const extra = neighbour(o);
+    if (extra && SHEETS[extra]) return extra;
+  }
+  return (o.changed ? undefined : detailOf(o)) ?? settle(o.sprite);
+}
 /** 有燈火的房子才點窗、才有炊煙；同一種立牌依 id 換樣子 */
 export const spriteOf = (o: ZoneObject): string =>
   o.sprite.includes('|') ? settle(o.sprite) : detailOf(o) ?? (o.sprite === 'house' ? `house-${(o.id.charCodeAt(o.id.length - 1) % 2) + 1}${o.door ? '-lit' : ''}` : o.sprite);
@@ -188,7 +209,10 @@ export class Props {
   /** 找不到同名的點燈版正式圖時，退回一般版 */
   look(name: string, anew?: ZoneObject['wall']): Look {
     const key = SHEETS[name] ? name : SHEETS[name.replace(/-lit$/, '')] ? name.replace(/-lit$/, '') : name, sheet = SHEETS[key];
-    if (sheet && this.textures.exists(key)) return { key: sheet.words ? this.write(key, sheet.words, anew) : key, scale: sheet.scale ?? SHEET_SCALE, foot: sheet.foot ?? 0.97, spots: sheet };
+    if (sheet && this.textures.exists(key)) {
+      const source = sheet.words ? this.write(key, sheet.words, anew) : key;
+      return facade(key, source, sheet, this.textures.get(source).getSourceImage() as HTMLImageElement, (id,draw) => this.make(id,draw));
+    }
     const drawn = DRAWN[name];
     if (!drawn) return { key: name, scale: 0.5, foot: 1, spots: {} };
     return { key: this.make(name, drawn.make), scale: 0.5, foot: 1, spots: drawn };
