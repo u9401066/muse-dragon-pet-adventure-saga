@@ -1,0 +1,705 @@
+{
+  "questId": "m5-nine-wrong-copies",
+  "title": "抄錯的退咳藥方",
+  "curriculum": [
+    "社 Ac-III-2",
+    "國 Be-III-1",
+    "數 N-5-11"
+  ],
+  "grade": 5,
+  "thread": "main",
+  "act": 10,
+  "status": "published",
+  "zone": "sealed-library",
+  "giver": "貝絲",
+  "note": "柯琳照著抄回家的藥方煮湯，兒子喝一口就吐了。書庫開門十天，抄出去六十一張，還有沒有別的也抄錯了？",
+  "needs": [
+    "done:m5-seventeen-slips"
+  ],
+  "cast": {
+    "woman": "貝絲",
+    "apprentice": "諾拉",
+    "cyrus": "賽勒斯",
+    "colleen": "柯琳"
+  },
+  "beats": [
+    {
+      "object": "bess",
+      "at": "a01",
+      "until": "b01",
+      "objective": "半夜有人敲書庫的大門。去看看是誰來了"
+    },
+    {
+      "object": "great-desk",
+      "at": "b01",
+      "until": "c01",
+      "objective": "賽勒斯在大廳的書桌旁邊，問諾拉抄出去幾張"
+    },
+    {
+      "object": "door-stone",
+      "at": "c01",
+      "until": "d01",
+      "objective": "門關了三天，十五戶人家都來了。到大門前面聽大家怎麼說"
+    },
+    {
+      "object": "visitor-book",
+      "at": "d01",
+      "until": "e01",
+      "objective": "賽勒斯答應先試半個月。到進門的簿子旁邊，看看這半個月發生了什麼事"
+    },
+    {
+      "object": "great-desk",
+      "at": "e01",
+      "objective": "半個月到了。賽勒斯在大廳的書桌上，把抄出去的紙全部再對一次"
+    }
+  ],
+  "changes": [
+    {
+      "object": "bess",
+      "talk": [
+        "第十六天，又從漢娜家開始排。鵝回來了，還帶了一隻朋友。",
+        "柯琳的兒子每天來問，今天有沒有藥可以試喝。我說沒有。"
+      ]
+    },
+    {
+      "object": "visitor-book",
+      "talk": [
+        "看門簿寫到第二本了。封面裡貼著公約，五條，每一條旁邊都畫了十五個小勾，第五條多一個，畫得歪歪的，是柯琳的兒子。"
+      ]
+    },
+    {
+      "object": "great-desk",
+      "talk": [
+        "桌子的左邊放原本，右邊放抄本，中間擺著兩支筆，一支給抄的人，一支給看的人。",
+        "左邊的抽屜裡，有一本記蜂箱的舊簿子，夾著一張紙條：「找到了。明天送去。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "半夜，有人用力敲書庫的大門。貝絲披著毯子去開。門外站著柯琳，鞋子穿錯了腳，手裡捏著她抄回去的藥方，後面跟著她的兒子，才七歲，整張臉皺在一起，像一顆酸梅。",
+      "en": "Someone knocks at midnight. It is Colleen and her son. His face looks strange.",
+      "listen": "midnight",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "colleen",
+      "expr": "sad",
+      "text": "他喝了一口，全部吐出來了！我是不是把他毒死了？",
+      "en": "He drank it, and it all came out! Did I hurt him?",
+      "listen": "drank",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "「我沒有死。」她兒子說，「很酸。」貝絲趕快倒水給他漱口，又跑去把隔壁的藥草師叫起來。藥草師聞了聞碗底，看了看他的舌頭，說沒事，只是醋喝多了，今天晚上不要再喝就好。",
+      "en": "\"I'm fine,\" says the boy. \"It is very sour.\" He only drank too much vinegar.",
+      "listen": "sour",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "醋？不是退咳的湯嗎？",
+      "en": "Vinegar? But it was a drink for his cough!",
+      "listen": "cough",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "諾拉光著腳跑上樓，把原本拿下來，跟柯琳抄的那一張並排放在桌上。賽勒斯也出來了，他沒有穿外袍，頭髮還是散的。他一眼就看到了，可是沒有說，等諾拉自己找。",
+      "en": "Nora puts the two papers next to each other. Cyrus sees the mistake at once.",
+      "listen": "mistake",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "兩張退咳的藥方",
+      "text": "【原本】\n\n退咳湯，一碗的量\n\n薑三片，梨半顆，切丁，水兩碗。\n煮到剩一碗，熄火。\n等到不燙嘴了，再放蜂蜜六匙、醋半匙，攪一攪。\n睡前喝，喝三天。\n一歲以下的孩子，不可以吃蜂蜜。\n\n【柯琳抄的】\n\n退咳湯，一碗的量\n\n薑三片，梨半顆，切丁，水兩碗。\n煮到剩一碗，熄火。\n等到不燙嘴了，再放蜂蜜半匙、醋六匙，攪一攪。\n睡前喝，喝三天。\n一歲以下的孩子，不可以吃蜂蜜。\n\n【諾拉問，柯琳答】\n\n問：妳抄完有沒有再看一遍？\n答：有啊，看了一遍。每一個字都對，沒有漏，也沒有寫錯字。\n\n問：煮的時候，有沒有覺得哪裡怪？\n答：有。倒醋的時候，倒到第四匙，瓶子就快空了。我想，怎麼要這麼多？\n\n問：那妳後來怎麼做？\n答：我去隔壁借了一瓶。……我想，紙上是這樣寫的，書庫的東西，一定對。\n\n問：以前怎麼沒有來抄？\n答：他從冬天咳到現在，藥方就在樓上，門關著，我怎麼知道？",
+      "questions": [
+        {
+          "id": "m5-nine-wrong-copies-p01-1",
+          "level": "retrieve",
+          "prompt": "柯琳抄的那一張，錯在哪裡？",
+          "choices": [
+            "把薑三片抄成了梨三片",
+            "漏掉了要先熄火的那一行",
+            "把喝三天抄成了喝六天",
+            "把蜂蜜和醋的分量抄反了"
+          ],
+          "answer": 3,
+          "explanation": "原本是蜂蜜六匙、醋半匙，她抄成蜂蜜半匙、醋六匙。其他每一行都一樣。"
+        },
+        {
+          "id": "m5-nine-wrong-copies-p01-2",
+          "level": "infer",
+          "prompt": "柯琳看了一遍，為什麼沒有找到錯？",
+          "choices": [
+            "她看的時候太睏，沒有把字看完",
+            "兩個數目都在紙上，沒有多字也沒有漏字",
+            "她不認得「匙」這個字，不敢問人",
+            "原本的字太淡了，所以她看不清楚"
+          ],
+          "answer": 1,
+          "explanation": "她說每一個字都對，沒有漏，也沒有寫錯字。「六」和「半」都在，只是換了位置，單看自己這一張，看不出來。"
+        },
+        {
+          "id": "m5-nine-wrong-copies-p01-3",
+          "level": "evaluate",
+          "prompt": "煮湯的時候，柯琳其實有一個機會可以發現不對。是哪一個？",
+          "choices": [
+            "倒到第四匙，她覺得醋怎麼要這麼多",
+            "她切梨的時候，發現梨只剩下半顆",
+            "她去跟隔壁借醋，隔壁的人問她要做什麼",
+            "她兒子睡覺以前，說今天不想喝湯"
+          ],
+          "answer": 0,
+          "explanation": "她自己已經覺得怪了，可是想到「書庫的東西，一定對」，就照著做下去。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "開門十天，抄出去幾張？",
+      "en": "The door was open for ten days. How many copies went out?",
+      "listen": "copies",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "……六十一張。",
+      "en": "Sixty-one.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "賽勒斯回樓上穿好外袍，提了一盞燈，就往大門外走。你趕快拿了另一盞燈跟上去。林子裡很黑，露水沾溼了他的袍角，他走得比平常快很多，一次也沒有停下來喘氣。",
+      "en": "Cyrus takes a lamp and goes out. You take one, too, and follow him.",
+      "listen": "lamp",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "一個晚上，六十一張紙",
+      "text": "第一家的燈早就熄了。賽勒斯站在門口，把袍子上的露水拍掉，才輕輕敲了三下。\n\n「失禮，這麼晚。」他說，「請把前幾天抄的那張紙，借我看一看。」\n\n來開門的老先生還以為失火了，手上拿著水桶。聽完，他把紙從牆上拿下來，是一首歌，有一行抄了兩遍。\n\n「難怪我唱起來，總覺得卡卡的。」老先生說。\n\n第二家抄的是種豆的日子。第三家抄的是洗毛衣的辦法，原本寫「冷水」，紙上寫「熱水」。開門的婦人不說話，轉身進去，拿出一件毛衣給你們看，只有貓穿得下。幼龍用兩根爪子把它拎起來，在自己的尾巴上比了比，剛剛好。\n\n第十二家沒有人應門，窗子裡卻有燈。賽勒斯站在外面等，等到裡面的嬰兒不哭了，才又敲一次。那一家抄的是一首哄孩子睡覺的歌，一個字也沒有錯。年輕的爸爸抱著孩子，問這張能不能不要收，今天晚上還要唱。\n\n賽勒斯想了想，把歌從頭到尾對了兩遍，還給他。他在自己的單子上寫：「第十二家，已對，未收。」\n\n第二十家是一位老奶奶。她把紙藏在背後，不肯拿出來。\n\n「你們上次也說，借去看一看。」她說，「我先生記蜂箱的那本簿子，十六年了。」\n\n賽勒斯的手停在半空中。林子裡有貓頭鷹叫，叫了兩聲。你等著他說規矩，說那是為了大家好。他沒有說。他把單子翻到背面，寫了一行字，撕下來，雙手遞給她。\n\n你幫她把燈舉高。上面寫著：「借抄本一張，明天日落以前還。賽勒斯。」底下還有一行，寫得小一點：「蜂箱的簿子，我去找。」\n\n老奶奶看了兩遍，才把紙拿出來。那一張，一個字也沒有錯。\n\n「我抄了三次，才敢帶回家。」她說。\n\n一家一家敲過去。賽勒斯每一次都先說失禮，再說借看，看完，不管對還是錯，都說：「明天還你。」他沒有說誰抄錯了，也沒有說為什麼要收。可是大家看見他半夜站在門口，臉色都變了，沒有人問第二句。\n\n走到溪邊那一家，是鐵匠的弟弟。他抄的是燙傷要怎麼處理，紙就掛在爐子旁邊，準備天亮用。\n\n原本寫：「先用冷水沖，沖很久。藥布煮過，放涼了再敷。」\n\n紙上寫：「先用冷水沖，沖很久。藥布煮過，放了再敷。」\n\n賽勒斯把那張紙拿到燈底下，看了很久。燈光在紙上抖，你這才看見，是他的手在抖。\n\n「還沒有用過吧？」他問。\n\n「還沒有。我嫂嫂的手燙到了，沖過冷水，要等天亮再敷藥……」那個人把紙拿回去看，看了三次，臉慢慢白了，「我抄的時候還想，剛煮好就敷，不會太燙嗎？」\n\n「還沒有就好。」賽勒斯說。他說了兩遍。\n\n他在那一家的門檻上坐了一下，把燈放在腳邊。你想起安瑟說過，三十幾年前，他也是這樣，一戶一戶問完了十一家。那個時候，他敲門以前，已經有人躺在床上了。\n\n你想說點什麼，可是想不出來。他也沒有等你說。他站起來，把紙一張一張疊好，抱在胸口。\n\n「還有二十三家。」他說。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "天亮的時候，除了那首哄孩子的歌，抄本全收回來了，鋪滿大廳的書桌。諾拉把原本一張一張找出來，你念，她對，賽勒斯在旁邊看。對到中午，錯的那一疊有九張。沒有人喊累，也沒有人去吃派。",
+      "en": "By noon, they have checked every copy. Nine of them are wrong.",
+      "listen": "noon",
+      "next": "w01"
+    },
+    "w01": {
+      "type": "narration",
+      "text": "諾拉把最後一本原本搬過來，翻到燙傷藥布那一頁，愣住了。那一頁不在。書背上只剩半截鐵鍊，還在晃。頭頂上啪啪兩聲，一張舊紙從屋梁上飛下來，貼在大門上，邊角一直往門縫裡鑽。",
+      "en": "One old page is not in its book. It is flying to the door!",
+      "listen": "page",
+      "next": "w02"
+    },
+    "w02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠說，抄本都可以出去玩，為什麼只有牠要留在家裡？",
+      "en": "It says, \"The copies can go out. Why must I stay home?\"",
+      "listen": "copies",
+      "next": "w03"
+    },
+    "w03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "不行！你要是走了，以後抄錯了，我們拿什麼來對？",
+      "en": "No! If you go, how can we check the copies?",
+      "listen": "check",
+      "next": "w04"
+    },
+    "w04": {
+      "type": "narration",
+      "text": "那張紙聽不進去，把自己捲成一個尖尖的筒，往幼龍的鼻子上撞。桌上的抄本全被風掀了起來。希爾薇舉起盾，擋在桌子前面：「你念牠的真名，紙我來顧。」",
+      "en": "The page hits Dragon's nose. \"Read its true name!\" says Sylvie. \"I will guard the papers.\"",
+      "listen": "guard",
+      "next": "w05"
+    },
+    "w05": {
+      "type": "battle",
+      "foe": "loose-page",
+      "next": "w06"
+    },
+    "w06": {
+      "type": "narration",
+      "text": "「此頁歸書永不離鏈。」真名念完，書頁慢慢攤平，飄回書裡，自己把鐵鍊扣好。諾拉替牠把捲起來的角撫平，小聲說：「你在這裡，大家抄錯了，才有地方可以回來對。」",
+      "en": "The page goes back to its book. \"People can find the way because you stay here,\" says Nora.",
+      "listen": "stay",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "六十一張抄本的檢查表",
+      "text": "諾拉記。對的五十二張，不寫在這裡。錯的九張，抄的人我都去問過了，問他們後來有沒有覺得怪怪的。\n\n【一】退咳湯：蜂蜜和醋的分量抄反。\n覺得怪：有。醋的瓶子都倒光了。\n\n【二】燙傷敷藥布：「放涼了再敷」漏了「涼」。\n覺得怪：有。想說會不會太燙。\n\n【三】蘿蔔湯：四人份抄成四十人份。\n覺得怪：有。買蘿蔔的時候。\n\n【四】借據：二十枚抄成十二枚。\n覺得怪：沒有。\n\n【五】種豆的日子：三月抄成五月。\n覺得怪：有。隔壁都已經長出來了。\n\n【六】羊吃的草藥：「不可餵小羊」漏了「不可」。\n覺得怪：有。小羊自己不肯吃。\n\n【七】歌：第三行抄了兩遍。\n覺得怪：有。唱起來卡卡的。\n\n【八】洗毛衣：冷水抄成熱水。\n覺得怪：有。毛衣越洗越小。\n\n【九】親戚家的地址：南街抄成北街。\n覺得怪：沒有。信還沒有寄。\n\n我又問覺得怪的人，為什麼沒有回來說。每一個人的回答都差不多：「書庫的東西，不會錯吧。」「你們那麼忙，不好意思。」「我想，是我自己看不懂。」",
+      "questions": [
+        {
+          "id": "m5-nine-wrong-copies-p02-1",
+          "level": "retrieve",
+          "prompt": "九張錯的裡面，抄的人後來覺得怪怪的，有幾張？",
+          "choices": [
+            "七張",
+            "兩張",
+            "九張",
+            "五張"
+          ],
+          "answer": 0,
+          "explanation": "只有第四張和第九張寫「沒有」，其他七張都有人覺得怪。"
+        },
+        {
+          "id": "m5-nine-wrong-copies-p02-2",
+          "level": "infer",
+          "prompt": "六十一張錯了九張，照這個樣子抄一百張，大約會錯幾張？",
+          "choices": [
+            "大約九張",
+            "大約六張",
+            "大約十五張",
+            "大約三十張"
+          ],
+          "answer": 2,
+          "explanation": "九除以六十一，大約是零點一五，也就是一百張裡大約十五張。六十張錯九張，再多抄四十張，還會再錯大約六張。"
+        },
+        {
+          "id": "m5-nine-wrong-copies-p02-3",
+          "level": "interpret",
+          "prompt": "「書庫的東西，不會錯吧。」和「大書記不會錯。」這兩句話，一樣的地方是什麼？",
+          "choices": [
+            "說的人都是在稱讚書庫的字寫得漂亮",
+            "聽的人都把心裡覺得怪的事收了起來",
+            "都是賽勒斯自己寫下來，貼在牆上的",
+            "都是抄錯的人用來怪別人的話"
+          ],
+          "answer": 1,
+          "explanation": "芙莉收到「大書記不會錯」，就沒有再說第二次。這次的七個人想到「書庫的東西不會錯」，也沒有回來說。"
+        },
+        {
+          "id": "m5-nine-wrong-copies-p02-4",
+          "level": "evaluate",
+          "prompt": "想讓下一百張少錯幾張，檢查表裡哪一件事最有用？",
+          "choices": [
+            "知道抄錯最多的是藥方，還是湯",
+            "知道抄的人是男的多，還是女的多",
+            "知道六十一張裡，有五十二張是對的",
+            "知道七個人早就覺得怪，只是沒人問"
+          ],
+          "answer": 3,
+          "explanation": "錯的紙早就有人發現不對了，只是沒有說。要是有人問一聲，或是有第二個人一起看，七張都可能在出門以前就抓到。"
+        }
+      ],
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "賽勒斯把九張錯的放在一起，用鎮紙壓好。柯琳站在門邊，一直捏著圍裙，等著挨罵。他沒有罵，只是看著最上面那一張。",
+      "en": "Everyone thinks Cyrus will shout. He does not. He looks at the nine papers.",
+      "listen": "shout",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "這一次是醋。三百九十八年那一次，是三碗。",
+      "en": "This time it was vinegar. In 398, it was three bowls.",
+      "listen": "bowls",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "他走到大門口，把兩扇門一扇一扇推上，門閂放下來，很響的一聲。沒有人攔他。你本來想說，屋頂漏水那一次，就是因為門關著。可是你看看那張「放了再敷」，就說不出口了。",
+      "en": "He closes the big doors. You wanted to stop him, but now you can't.",
+      "listen": "closes",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你也覺得要關嗎？",
+      "en": "Do you want to close the door, too?",
+      "listen": "close",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你點點頭。（我那天很氣那張紙。它看起來乾乾淨淨的，一個字也沒有塗掉，我怎麼看都覺得它是對的。）柯琳的兒子坐在樓梯上，小聲跟你說，那碗醋其實不難喝，他可以再吐一次。",
+      "en": "You nod. Colleen's son says he can drink it again. He thinks it was funny.",
+      "listen": "funny",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "門關了三天。第三天，十五戶人家都來了，坐在臺階上，手上拿著自己抄的紙，賽勒斯都改好、還給他們了。諾拉把九張錯的念給大家聽，念到毛衣，有人笑，念到藥布，就沒有人笑了。",
+      "en": "After three days, fifteen families come to the door. Nora reads the nine mistakes.",
+      "listen": "families",
+      "next": "s01"
+    },
+    "s01": {
+      "type": "testify",
+      "speaker": "cyrus",
+      "prompt": "賽勒斯站在臺階上，說明為什麼要把門關起來。他說了四句，有兩句跟你們知道的對不起來。請拿出證據。",
+      "claims": [
+        {
+          "text": "開門十天，抄出去六十一張，錯了九張。"
+        },
+        {
+          "text": "抄錯的人自己都沒有發現，問他們也沒有用。",
+          "evidence": "seven",
+          "reply": "……七個人。原來有七個人，早就知道了。沒有人去問他們。"
+        },
+        {
+          "text": "原本還在書庫，所以這次對得出來。"
+        },
+        {
+          "text": "只要把門關上，就不會再有人出事。",
+          "evidence": "winter",
+          "reply": "……是。他咳了一個冬天，藥方就在樓上，沒有人知道。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "seven",
+          "title": "檢查表最底下",
+          "quote": "我又問覺得怪的人，為什麼沒有回來說。"
+        },
+        {
+          "id": "winter",
+          "title": "柯琳的話",
+          "quote": "他從冬天咳到現在，藥方就在樓上，門關著，我怎麼知道？"
+        },
+        {
+          "id": "sour",
+          "title": "藥方上的字",
+          "quote": "再放蜂蜜半匙、醋六匙，攪一攪。"
+        },
+        {
+          "id": "sweater",
+          "title": "檢查表第八張",
+          "quote": "冷水抄成熱水。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "colleen",
+      "text": "我抄錯了，是我不對。可是門要是關著，我連抄錯的機會都沒有，他就一直咳。",
+      "en": "I made a mistake. But with the door shut, he just coughs and coughs.",
+      "listen": "shut",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "賽勒斯沒有回答。風把臺階上的紙吹起來，柯琳的兒子伸腳踩住，踩了一個泥腳印。諾拉看著那個腳印，又看看手上的紙，忽然說：「要是每一張上面，都有兩個名字呢？」",
+      "en": "\"What if every copy has two names on it?\" says Nora.",
+      "listen": "names",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "抄的人簽一個，看的人簽一個。看的人要拿著原本，一行一行對。兩個都簽了，才可以出門。",
+      "en": "One person writes, and one person checks. They both sign it.",
+      "listen": "checks",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "大家你看我，我看你。這樣要多花一倍的時間。漢娜第一個舉手：「我贊成。我上次把派牌子寫錯，全村白跑一趟。」接著有人問了一個很難的問題：那第二個人，要找誰？",
+      "en": "\"It is slow, but I like it,\" says Hannah. Then who will be the second person?",
+      "listen": "second",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "十五戶人家都看著你。先試一個下午看看。你說，看的人應該找……",
+      "options": [
+        {
+          "text": "家裡的人。住在一起，最方便。",
+          "next": "c06",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "check-family"
+            }
+          ]
+        },
+        {
+          "text": "賽勒斯。他看得最準，全部都給他看。",
+          "next": "c07",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "check-cyrus"
+            }
+          ]
+        },
+        {
+          "text": "不是家人就好，誰剛好在旁邊，就請誰。",
+          "next": "c08",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "check-anyone"
+            }
+          ]
+        }
+      ]
+    },
+    "c06": {
+      "type": "narration",
+      "text": "試了一個下午，十張抄本，柯琳的先生看了兩張，兩張都簽得很快。「我太太抄的，一定對。」他說。諾拉拿過來一看，其中一張漏了一行。後來大家說好，看的人不可以是抄的人的家人。",
+      "en": "\"My wife is always right,\" says Colleen's husband. But one line is missing.",
+      "listen": "missing",
+      "next": "c09"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "試了一個下午，賽勒斯前面排了十四個人，桌上的紙越疊越高。到了傍晚，你只看得見他的筆在動，看不見他的臉。安瑟忽然站起來，大聲說：「不要排了！」大家都散開，請旁邊的人看。",
+      "en": "Soon the papers are so high that you cannot see his face. \"Stop!\" shouts Ansel.",
+      "listen": "face",
+      "next": "c09"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "試了一個下午，漢娜看鐵匠的，鐵匠看芬恩的。鐵匠認字慢，用手指一個字一個字點，點到第三行，說：「這裡怪怪的。」果然多了一個字。芬恩說，他寧願找慢的人看，不要找快的。",
+      "en": "The smith reads very slowly, one word at a time. He finds a mistake!",
+      "listen": "slowly",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "有人說好，有人嫌麻煩，吵到太陽下山，才一條一條舉手，寫成一張公約。柏恩寫字，貝絲數手。寫到最後一條，柯琳的兒子也把手舉起來，貝絲看了看他，把他也算進去。",
+      "en": "They vote on each rule and make a list. Colleen's son raises his hand, too.",
+      "listen": "vote",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "公約寫好了，大家想先演一次給新來的人看。一張紙從書庫抄到帶回家，要先做什麼，再做什麼？",
+      "items": [
+        "跟顧門的人說要抄哪一張",
+        "照著原本抄，抄完簽自己的名字",
+        "請一個不是家人的人，拿著原本一行一行對",
+        "對的人找到錯，改好，才簽第二個名字",
+        "原本放回架子，抄本帶回家",
+        "用的時候覺得怪怪的，馬上回來說"
+      ],
+      "hint": "兩個名字都簽了，才可以出門",
+      "explanation": "先說要抄哪一張，抄完簽名，再請別人對，對好了簽第二個名字，抄本才出門，原本留在架子上。出門以後覺得怪，還是要回來說，因為原本永遠在書庫，隨時都可以再對。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "半個月。先試半個月。",
+      "en": "Half a month. Let's try it for half a month.",
+      "listen": "half",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "他把門閂拿起來，靠在牆邊，沒有收走。大家都看見了，也都明白他的意思。那天晚上，第一戶來顧門的是漢娜家。大廳進門的地方多了一本新簿子，封面是柏恩寫的。",
+      "en": "Cyrus opens the doors again, but he keeps the bar near the wall.",
+      "listen": "opens",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "公約和看門簿",
+      "text": "【書庫公約】\n\n一、抄的人簽名，看的人也簽名。兩個名字都有，才可以出門。\n二、看的人，不可以是抄的人的家人。\n三、原本永遠留在書庫，誰都可以再來對。\n四、覺得怪怪的，就回來說。說錯了，不罰。\n五、十五戶輪流顧門，天亮換班。換的人到了，才可以走。\n\n【看門簿】\n\n第一天　顧門：漢娜家。無事。\n第二天　顧門：鐵匠家。無事，除了鵝。\n第三天　顧門：歐洛。鵝進來三次。第一次走進來，第二次跑進來，第三次，不知道牠從哪裡進來的。\n（一到三天，抄出去五張，出門以前抓到錯，兩張。）\n\n第四天　顧門：馬汀。鵝和羊吵架。羊輸了。\n第六天　顧門：柯琳家。我兒子不咳了。\n（四到六天，抄出去八張，抓到一張。）\n\n第七天　顧門：芬恩。鵝在門口坐了一天，要過的人都要先跟牠說好話。\n第九天　顧門：希達和雷蒙。兩個人說好了輪流，一個上午，一個下午，沒有吵架。吵了一下。\n（七到九天，抄出去十二張，抓到兩張。）\n\n第十一天　顧門：柏恩。有人半夜來敲門，說他昨天抄的那一張怪怪的。拿原本來對，是對的。他說不好意思。我說，下次再來。\n（十到十二天，抄出去九張，抓到一張。）\n\n第十五天　顧門：貝絲。無事。鵝今天沒有來。有一點想牠。\n（十三到十五天，抄出去十張，抓到一張。）",
+      "glossary": [
+        {
+          "word": "顧門",
+          "meaning": "看門；這是渡口那邊的說法，貝絲家裡也這樣說"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-nine-wrong-copies-p03-1",
+          "level": "retrieve",
+          "prompt": "半個月裡，一共抄出去幾張？出門以前抓到幾張錯？",
+          "choices": [
+            "三十四張，抓到五張",
+            "四十張，抓到七張",
+            "四十四張，抓到七張",
+            "四十四張，抓到九張"
+          ],
+          "answer": 2,
+          "explanation": "五加八加十二加九加十，是四十四張；兩張、一張、兩張、一張、一張，加起來是七張。"
+        },
+        {
+          "id": "m5-nine-wrong-copies-p03-2",
+          "level": "infer",
+          "prompt": "第十一天，那個人抄的明明是對的，柏恩為什麼說「下次再來」？",
+          "choices": [
+            "他希望那個人下次白天來，不要半夜敲門",
+            "他想讓大家覺得怪就來說，對了也沒關係",
+            "他覺得那個人抄得很好，請他多抄幾張",
+            "他沒有看清楚原本，想請他改天再對一次"
+          ],
+          "answer": 1,
+          "explanation": "公約第四條寫：「覺得怪怪的，就回來說。說錯了，不罰。」要是來說的人被笑，下次真的有錯，就沒有人敢來了。"
+        },
+        {
+          "id": "m5-nine-wrong-copies-p03-3",
+          "level": "evaluate",
+          "prompt": "要知道這個辦法有沒有用，除了看門簿上的數目，還要再查哪一件事？",
+          "choices": [
+            "出門以後的抄本裡，還有沒有沒抓到的錯",
+            "鵝一天到底從大門走進來了幾次",
+            "十五戶人家裡，哪一戶顧門顧得最久",
+            "抄出去的四十四張，哪一張字最漂亮"
+          ],
+          "answer": 0,
+          "explanation": "看門簿只記了出門以前抓到的錯。沒有抓到的，簿子上不會有。要把出門的四十四張全部再對一次，才知道漏了幾張。"
+        }
+      ],
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "半個月到了。賽勒斯把四十四張借回來，一張一張跟原本對。他對了整整兩天，沒有跟任何人說話。第二天傍晚，他把其中一張放在桌子中間，手指按在第四行。",
+      "en": "After half a month, Cyrus checks all the copies again. He puts one on the desk.",
+      "listen": "again",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "還是有一張。",
+      "en": "There is still one.",
+      "listen": "still",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "那是一張洗床單的辦法。原本寫「泡一夜」，紙上寫「泡一葉」。底下有兩個名字，一個是芬恩，他抄的。另一個是看的人，字你很熟，因為是你自己簽的。",
+      "en": "Finn wrote it. The second name is yours. You checked it and you missed it.",
+      "listen": "yours",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "第二個名字",
+      "text": "你記得那一天。第八天，太陽很大，鵝躺在門檻上，誰進來都要跨過去。\n\n下午人很多，你已經替別人看了五張，每一張都是對的，他們都說你看得好快。芬恩急著趕路，馬已經在外面踢地了。他把紙塞給你，說：「你幫我看，你看字最厲害了。」\n\n你聽了很高興。這樣的話，你一直很愛聽。你拿著原本，一行一行對。第一行對，第二行對，第三行也對。第四行，「泡一夜」，你的眼睛看到「泡一」，心裡就自己把後面念完了。你根本沒有看見那片葉子。\n\n你簽了名，還簽得特別大。\n\n現在，大廳裡很安靜，每一個人都在看那張紙。你的耳朵很燙。你想說，那天太吵了；你想說，芬恩一直催；你還想說，只是床單而已，又不是藥。這些都是真的。你張開嘴，看見桌子對面，諾拉正看著你。\n\n她沒有笑，也沒有皺眉頭。她的樣子，你見過，那天早上她拿著「今日送派請自己來」，也是這個樣子。\n\n你想起你說過的那句話。看仔細一點，不就好了嗎？\n\n「是我看的。」你說，「我沒有看出來。」\n\n說出來以後，耳朵還是很燙，可是肚子裡好像有一塊東西鬆開了。\n\n「我抄的！」芬恩在後面舉手，「我還想說，泡一片葉子，好像也滿香的。」\n\n有人笑了出來。貝絲問那一家怎麼樣了。去借紙的蓓卡說，他們真的到樹下撿了一片葉子，放進盆子裡，等了半天，不知道接下來要做什麼。床單沒有事，只是有一點綠。\n\n賽勒斯把那張紙拿起來，看看前面的名字，又看看後面的名字。\n\n「從前，」他慢慢地說，「我一個人看。看完一張，放到旁邊，晚上睡覺的時候，每一張都不放心。」他停了一下，「現在兩個人看，還是有一張。」\n\n「可是抓到七張。」諾拉說。\n\n「抓到七張。」他點點頭，「還是有一張。」\n\n「所以，」諾拉吸了一口氣，把看門簿翻到新的一頁，推到他面前，「您也要排一天。不是看門，是坐在這裡，當第二個人。」",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "大家都不敢呼吸。賽勒斯看著那一頁空白的格子，從第一格看到最後一格。他拿起筆，沾了墨，又放下，問這幾天會不會下雨。",
+      "en": "Nobody moves. Cyrus looks at the empty page. \"Will it rain soon?\" he asks.",
+      "listen": "empty",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "下雨天，排我。……下雨天沒有人來抄。",
+      "en": "Put me down for rainy days. Nobody comes to copy then.",
+      "listen": "rainy",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "諾拉真的寫了：「下雨天，賽勒斯。」他沒有說這個辦法好，也沒有說不好。可是那天晚上，靠在牆邊的門閂不見了。貝絲說，是他自己拿去放回儲藏室的。",
+      "en": "He does not say it is a good idea. But that night, he puts the bar away.",
+      "listen": "idea",
+      "next": "ch02"
+    },
+    "ch02": {
+      "type": "choice",
+      "prompt": "桌上還放著那一張「泡一葉」，上面有你的名字。你要怎麼做？",
+      "options": [
+        {
+          "text": "把改好的那一張，自己送到那一家去，跟他們說清楚。",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "told-them-myself"
+            }
+          ]
+        },
+        {
+          "text": "把這一張釘在抄寫桌前面的牆上，名字不要蓋掉。",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pinned-my-name"
+            }
+          ]
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "text": "你帶著新的那一張走去。開門的是一位很老的阿嬤，手上還拿著那片葉子。你把話說完，臉又紅了。她聽完，拍拍你的手：「我們還以為，是城裡的新辦法。」她請你吃了一塊米糕。",
+      "en": "An old lady opens the door. \"We thought it was a new way!\" she says.",
+      "listen": "lady",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "narration",
+      "text": "回來的路上，你把第四行念給幼龍聽，一個字一個字，用手指點著念，念到最後一個字，停一下，再念一次。從那天起，你幫人對抄本，每一行的最後一個字都念兩遍。",
+      "en": "From that day, you read the last word of every line two times.",
+      "listen": "line",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "ending",
+      "endingId": "told-them-myself",
+      "title": "我簽過名的那一張抄錯了，自己去說",
+      "entry": "柯琳把蜂蜜和醋抄反，賽勒斯連夜一家一家敲門，把六十一張抄本對了一遍，錯了九張，大門又關上。諾拉想出辦法，一張簽兩個名字。試了半個月，四十四張裡抓到七張，還是漏了一張，看的人是我。我自己送新的去，那一家的阿嬤請我吃米糕。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "proof-slip"
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "text": "你把紙釘在抄寫桌前面，自己站遠一點看。兩個名字都清清楚楚。第二天，旁邊多了另外八張，是那九張錯的裡面，抄的人自己拿來釘的。柯琳的那一張，釘得最高。",
+      "en": "You pin the paper on the wall. The next day, other people pin their mistakes, too.",
+      "listen": "pin",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "只有借據那一張沒有來，那個人說，他還在跟人算那八枚錢。賽勒斯經過，在牆前面站了一下。他的手伸到腰帶上，好像要拿什麼東西出來，後來又放下了。",
+      "en": "Cyrus stops at the wall. He wants to take something out, but he does not.",
+      "listen": "something",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "ending",
+      "endingId": "pinned-my-name",
+      "title": "抄錯的九張紙，釘在大家看得到的地方",
+      "entry": "柯琳的兒子喝到很酸的退咳湯，賽勒斯連夜去對六十一張抄本，錯了九張，大門又關上。諾拉想出一張簽兩個名字的辦法，試了半個月還是漏一張，看的人是我。我把那張紙釘在牆上，名字沒有蓋掉，後來別人也拿來釘。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "proof-slip"
+        }
+      ]
+    }
+  }
+}

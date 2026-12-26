@@ -12,7 +12,7 @@
   "giver": "芬恩",
   "note": "通鋪辦了一場廚藝比賽，芬恩當評審，用海語寫評語。有一盤灰灰的鹹餅特別難吃，沒有人說是自己做的。",
   "needs": [
-    "done:m5-count-together"
+    "done:m5-why-not-grab"
   ],
   "cast": {
     "innkeeper": "貝琪",

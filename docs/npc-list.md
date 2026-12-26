@@ -4139,6 +4139,36 @@
 - 姿態與脾氣：愛笑，手停不下來；聽不懂就直接問
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a cheerful medieval village girl of seventeen, squarish round face with a cold-red nose, dark brown loose braid, grey-green long coat, brick-red scarf wrapped three times, mittens on a string around her neck, a cloth bag of small wooden tags in her arms`
+
+## 五年級上學期主線的新人物（3 人）
+
+### 喬安 `joanna`
+〈司庫的空椅子〉。衡塔的書吏，一個人管一座空塔十六年。五十八歲，女，1.60 公尺。
+- 臉與髮：方臉，嘴角有兩道笑紋，灰黑頭髮盤成很緊的髮髻，插一枝削尖的鉛筆
+- 衣著：深灰色長裙，白領子，兩隻袖子套著黑布袖套；左肩看起來比右肩高一點
+- 隨身物：摺成四方形的抹布；一疊裁得一樣大的紙
+- 姿態與脾氣：站得很直，說話慢，每件事都照指示做；一緊張就摺抹布
+- 地圖：正面立牌一張（先借用 `clerk`）
+- 立繪：neutral、smile、surprised
+- 外觀：`a tidy tower clerk woman of fifty-eight, square face with smile lines, grey-black hair in a very tight bun with a sharpened pencil through it, dark grey long dress, white collar, black cloth sleeve covers, one shoulder slightly higher than the other, holding a cleaning cloth folded into a neat square`
+### 諾頓 `norton`
+〈紅繩後面的路〉。替路塔看守小路口的人。五十五歲，男，1.72 公尺。
+- 臉與髮：臉給風吹得又紅又粗，淡色眉毛，灰色短髮，鬍子上常有霜
+- 衣著：厚羊皮外套，領子拉到耳朵，胸前別一個圓圈形的銅章；自己沒有戴帽子
+- 隨身物：一箱刷乾淨的舊帽子；一把軟毛刷
+- 姿態與脾氣：話短，不兇，擋在路中間不讓；拿帽子的時候手很輕
+- 地圖：正面立牌一張（先借用 `shepherd`）
+- 立繪：neutral、sad、gentle
+- 外觀：`a weathered mountain path guard of fifty-five, wind-burned red face, pale eyebrows, short grey hair, frost in his beard, bareheaded, thick sheepskin coat with the collar pulled up to his ears, a round brass circle badge on his chest, a soft brush in one hand and an old child's red hat held gently in the other`
+### 路易 `louis`
+〈紅繩後面的路〉。看守北倉的年輕人，小時候帶著三個弟妹逃難到石磨鎮。二十六歲，男，1.92 公尺。
+- 臉與髮：瘦長臉，大鼻子，褐色亂髮，額頭上有一塊撞出來的紅印
+- 衣著：袖子短一截的藍色粗布衣，麻繩當腰帶，圍一條手織的格子圍巾
+- 隨身物：一枝粉筆；一封摺線磨破的信
+- 姿態與脾氣：個子太高，走路習慣低著頭；愛說笑，說到弟妹就認真
+- 地圖：正面立牌一張（先借用 `man`）
+- 立繪：neutral、sad、smile
+- 外觀：`a very tall lanky granary keeper of twenty-six, long face, big nose, messy brown hair, a small red bump on his forehead, blue rough shirt with sleeves too short, rope belt, hand-knitted checked scarf, a stick of chalk behind his ear, slightly stooped from low doorways, friendly grin`
 ### 補網的老婆婆 `net-granny`
 回頭礁主線第四幕，三燈港碼頭最外面那一間的漁婦。八十歲，女，1.46 公尺。
 - 臉與髮：曬得很深的圓臉，全是笑紋；白髮用一條舊魚線綁成小髻
@@ -4519,6 +4549,13 @@
 
 ## 國一主線的新人物（7 人）
 排幕表在 [`main-g7.md`](main-g7.md)。羅德、伊蓮、瑪芮、珂拉、爸爸、媽媽、露露前面已有設定，國一的地圖還缺他們的正面立牌，先借 `man`、`woman`、`girl`。
+
+### 戴帽子的人 `slip-hat`
+
+- 出場：封印書庫〈十七張天氣籤〉
+- 說明：帽簷壓得很低的旅人，說自己只是路過。鞋底印出來是圓圈。文字一直不說破他是誰，**不畫立繪**，地圖立牌只畫背影或側面。
+- 狀態：地圖立牌待畫
+- English: A tall traveller seen from behind, wide-brimmed hat pulled low, worn brown travelling cloak, sturdy patched boots. No face visible.
 
 ### 喝茶的人 `waiting-man`
 〈兩個人說得一樣〉起。白的中間擺一張矮桌喝茶，國一下才知道他是誰。看起來四十五歲，男，1.74 公尺。這一段和下面「等路的人」是同一個人，同一張圖。

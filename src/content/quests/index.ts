@@ -53,14 +53,23 @@ import m5HowLongDark from './m5-how-long-dark.json';
 import m5IsThereWind from './m5-is-there-wind.json';
 import m5LeftHandSun from './m5-left-hand-sun.json';
 import m5LooksFull from './m5-looks-full.json';
+import m5NineWrongCopies from './m5-nine-wrong-copies.json';
 import m5NotOneWrong from './m5-not-one-wrong.json';
+import m5OneMoreScoop from './m5-one-more-scoop.json';
 import m5OurOwnLamp from './m5-our-own-lamp.json';
+import m5RedRope from './m5-red-rope.json';
 import m5SameWinter from './m5-same-winter.json';
+import m5SeventeenSlips from './m5-seventeen-slips.json';
 import m5Snowbound from './m5-snowbound.json';
 import m5StillHolding from './m5-still-holding.json';
 import m5ThirtySevenLamps from './m5-thirty-seven-lamps.json';
 import m5ThirtySeventh from './m5-thirty-seventh.json';
+import m5ThreeHundred from './m5-three-hundred.json';
+import m5ThreeLetters from './m5-three-letters.json';
+import m5ThreeSpoons from './m5-three-spoons.json';
 import m5UnlitHill from './m5-unlit-hill.json';
+import m5WhyNotGrab from './m5-why-not-grab.json';
+import m5WindowRoom from './m5-window-room.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
@@ -305,14 +314,23 @@ export const files: readonly unknown[] = [
   m5IsThereWind,
   m5LeftHandSun,
   m5LooksFull,
+  m5NineWrongCopies,
   m5NotOneWrong,
+  m5OneMoreScoop,
   m5OurOwnLamp,
+  m5RedRope,
   m5SameWinter,
+  m5SeventeenSlips,
   m5Snowbound,
   m5StillHolding,
   m5ThirtySevenLamps,
   m5ThirtySeventh,
+  m5ThreeHundred,
+  m5ThreeLetters,
+  m5ThreeSpoons,
   m5UnlitHill,
+  m5WhyNotGrab,
+  m5WindowRoom,
   q3AfraidOfDark,
   q3AhoyDownstream,
   q3AlwaysEast,

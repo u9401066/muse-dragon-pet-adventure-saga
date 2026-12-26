@@ -671,6 +671,10 @@
             {
               "kind": "grade",
               "grade": 5
+            },
+            {
+              "kind": "flag",
+              "flag": "mountain-road"
             }
           ]
         }

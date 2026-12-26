@@ -119,6 +119,73 @@ const asking5: Loss = (r) => {
   return { whole: `${w} ${rest}`, broken: rest, zh, fix: front(w), bad: bad.split(',').map(front), why: `從「${zh}」知道要問什麼，句子開頭要有 ${w}` };
 };
 
+// ── 四年級 ────────────────────────────
+
+const ingLoss: Loss = (r) => {
+  const s = r.of(PEOPLE), a = r.of(SOME.filter((x) => x.ing === `${x.v}ing`)), be = BE[s.n];
+  return { whole: `${s.en} ${be} ${a.ing} ${a.rest} now.`, broken: `${s.en} ${be} ${a.v} ${a.rest} now.`, zh: `${s.zh}${`現在正在${a.zh}`.replace('在在', '在')}。`, fix: after(a.v, 'ing'), bad: [after(a.v, 's'), after(s.en, 'is'), after(be, 'not')], why: `${be} 和 now 都在，說的是現在正在做的事，${a.v} 後面要有 ing` };
+};
+const ROOMS = [['in the classroom', '教室裡'], ['on the table', '桌子上'], ['in the kitchen', '廚房裡'], ['under the bed', '床底下'], ['on the sofa', '沙發上']] as const;
+const STUFF = EASY.filter((n) => !['fox', 'pig', 'duck'].includes(n.en));
+const thereBe: Loss = (r) => {
+  const n = r.of(STUFF), k = r.n(3, 9), [en, zh] = r.of(ROOMS), whole = `There are ${say(k)} ${plural(n.en)} ${en}.`;
+  return { whole, broken: whole.replace(' are', ''), zh: `${zh}有 ${k} ${n.m}${n.zh}。`, fix: after('There', 'are'), bad: [after('There', 'have'), after('There', 'is'), after(plural(n.en), 'are')], why: `「哪裡有什麼」要說 There are，${n.zh}有 ${k} ${n.m}，不能用 is，也不能用 have` };
+};
+const thereMany: Loss = (r) => {
+  const n = r.of(STUFF), k = r.n(3, 9), [en, zh] = r.of(ROOMS), whole = `There are ${say(k)} ${plural(n.en)} ${en}.`;
+  return { whole, broken: whole.replace(plural(n.en), n.en), zh: `${zh}有 ${k} ${n.m}${n.zh}。`, fix: after(n.en, 's'), bad: [after(say(k), 's'), after(last(en), 's'), after('are', 'a')], why: `前面說了 ${say(k)}，不只一${n.m}，${n.en} 後面要有 s` };
+};
+
+// ── 六年級與國一：時態、比較、不定詞。whole 去掉一個字或字尾 ──────────────
+
+const TALL = [['tall', 'taller', 'tallest', '高'], ['strong', 'stronger', 'strongest', '強壯'], ['fast', 'faster', 'fastest', '快'], ['young', 'younger', 'youngest', '年輕'], ['old', 'older', 'oldest', '年長']] as const, LONG = [['careful', '小心'], ['famous', '有名'], ['polite', '有禮貌'], ['popular', '受歡迎']] as const;
+const NEXT = [['tomorrow', '明天'], ['next week', '下個星期'], ['next Sunday', '下個星期日']] as const, AGO = [['yesterday', '昨天'], ['last night', '昨天晚上'], ['last week', '上個星期'], ['two days ago', '兩天前']] as const;
+const willLoss: Loss = (r) => {
+  const s = r.of(PEOPLE), a = r.of(SOME), [t, z] = r.of(NEXT);
+  return { whole: `${s.en} will ${a.v} ${a.rest} ${t}.`, broken: `${s.en} ${a.v} ${a.rest} ${t}.`, zh: `${s.zh}${z}會${a.zh}。`, fix: after(s.en, 'will'), bad: [after(s.en, 'did'), after(a.v, 'ing'), after(s.en, BE[s.n])], why: `${t} 是還沒到的時間，動詞 ${a.v} 前面要有 will` };
+};
+const goingLoss: Loss = (r) => {
+  const s = r.of(PEOPLE), a = r.of(SOME), [t, z] = r.of(NEXT), be = BE[s.n];
+  return { whole: `${s.en} ${be} going to ${a.v} ${a.rest} ${t}.`, broken: `${s.en} ${be} going ${a.v} ${a.rest} ${t}.`, zh: `${s.zh}${z}要${a.zh}。`, fix: after('going', 'to'), bad: [after(be, 'to'), after(a.v, 'to'), after(a.v, 'ing')], why: `「打算要做」是 ${be} going to 加動詞原形，going 後面不能少了 to` };
+};
+const edLoss: Loss = (r) => {
+  const s = r.of(PEOPLE), a = r.of(SOME.filter((x) => x.past === `${x.v}ed`)), [t, z] = r.of(AGO);
+  return { whole: `${s.en} ${a.past} ${a.rest} ${t}.`, broken: `${s.en} ${a.v} ${a.rest} ${t}.`, zh: `${s.zh}${z}${a.zh}了。`, fix: after(a.v, 'ed'), bad: [after(a.v, 's'), after(a.v, 'ing'), after(s.en, 'will')], why: `${t} 是過去的時間，${a.v} 後面要有 ed` };
+};
+const thanLoss: Loss = (r) => {
+  const [x, y] = names(r.mix, 2) as [string, string], [, er, , z] = r.of(TALL);
+  return { whole: `${x} is ${er} than ${y}.`, broken: `${x} is ${er} ${y}.`, zh: `${x} 比 ${y} ${z}。`, fix: after(er, 'than'), bad: [after('is', 'than'), after(er, 'as'), after(y, 'than')], why: `兩個人相比，${er} 後面要用 than 接另一個人` };
+};
+const moreLoss: Loss = (r) => {
+  const [x, y] = names(r.mix, 2) as [string, string], [w, z] = r.of(LONG);
+  return { whole: `${x} is more ${w} than ${y}.`, broken: `${x} is ${w} than ${y}.`, zh: `${x} 比 ${y} ${z}。`, fix: after('is', 'more'), bad: [after('is', 'most'), after(w, 'er'), after('than', 'more')], why: `${w} 比較長，「更${z}」要在前面加 more，不加 er` };
+};
+const theLoss: Loss = (r) => {
+  const [x] = names(r.mix, 1) as [string], [, , est, z] = r.of(TALL), [g, gz] = r.of([['in the class', '班上'], ['in the village', '村子裡'], ['of the five', '五個人裡']] as const);
+  return { whole: `${x} is the ${est} ${g}.`, broken: `${x} is ${est} ${g}.`, zh: `${x} 是${gz}最${z}的。`, fix: after('is', 'the'), bad: [after('is', 'a'), after('is', 'more'), after(est, 'than')], why: `「最${z}的」只有一個，${est} 前面要有 the` };
+};
+const didLoss: Loss = (r) => {
+  const s = r.of(LED), a = r.of(SOME), [t, z] = r.of(AGO), rest = `${inside(s)} ${a.v} ${a.rest} ${t}?`;
+  return { whole: `Did ${rest}`, broken: rest, zh: `${you(s)}${z}有${a.zh}嗎？`, fix: front('Did'), bad: ['Does', 'Will', 'Is'].map(front), why: `問過去有沒有做，句子開頭要有 Did，後面的動詞用原形 ${a.v}` };
+};
+const WANT = [['want', 'wants', '想要'], ['need', 'needs', '需要'], ['hope', 'hopes', '希望能'], ['plan', 'plans', '打算']] as const, LOVE = [['enjoy', 'enjoys', '很喜歡'], ['practice', 'practices', '在練習']] as const;
+const toLoss: Loss = (r) => {
+  const s = r.of(PEOPLE), a = r.of(SOME), [p, t, z] = r.of(WANT), v = s.n === 's' ? t : p;
+  return { whole: `${s.en} ${v} to ${a.v} ${a.rest}.`, broken: `${s.en} ${v} ${a.v} ${a.rest}.`, zh: `${s.zh}${z}${a.zh}。`, fix: after(v, 'to'), bad: [after(s.en, 'to'), after(a.v, 'to'), after(a.v, 'ing')], why: `一句話有兩個動詞，${v} 後面要用 to 接 ${a.v}` };
+};
+const enjoyLoss: Loss = (r) => {
+  const s = r.of(PEOPLE), a = r.of(SOME.filter((x) => x.ing === `${x.v}ing`)), [p, t, z] = r.of(LOVE), v = s.n === 's' ? t : p;
+  return { whole: `${s.en} ${v} ${a.ing} ${a.rest}.`, broken: `${s.en} ${v} ${a.v} ${a.rest}.`, zh: `${s.zh}${z}${a.zh}。`, fix: after(a.v, 'ing'), bad: [after(v, 'to'), after(a.v, 'ed'), after(a.v, 's')], why: `${p} 後面的動詞要用 -ing 的樣子，不能用 to 加原形` };
+};
+const asLoss: Loss = (r) => {
+  const [x, y] = names(r.mix, 2) as [string, string], [w, z] = r.of([...TALL.map((t) => [t[0], t[3]] as const), ...LONG]);
+  return { whole: `${x} is as ${w} as ${y}.`, broken: `${x} is as ${w} ${y}.`, zh: `${x} 和 ${y} 一樣${z}。`, fix: after(w, 'as'), bad: [after(w, 'than'), after('is', 'more'), after(y, 'as')], why: `「一樣${z}」是 as ${w} as，兩個 as 要成對，不能只有前面那一個` };
+};
+const wasLoss: Loss = (r) => {
+  const s = r.of(PEOPLE), a = r.of(SOME), be = s.n === 'p' ? 'were' : 'was';
+  return { whole: `${s.en} ${be} ${a.ing} ${a.rest} at nine last night.`, broken: `${s.en} ${a.ing} ${a.rest} at nine last night.`, zh: `${s.zh}${`昨天晚上九點正在${a.zh}`.replace('在在', '在')}。`, fix: after(s.en, be), bad: [after(s.en, BE[s.n]), after(s.en, 'did'), after(s.en, 'will')], why: `昨天晚上九點正在做的事，-ing 前面要有過去的 be 動詞 ${be}` };
+};
+
 // ── 出題 ─────────────────────────────
 
 const single = (...losses: Loss[]): Make => (r) => {
@@ -137,4 +204,13 @@ export const LOST3: Makes = G([single(plurals, beVerb, capital)], [single(notBe,
 ])]);
 export const LOST5: Makes = G([single(thirdS, owner, capital5)], [single(not5, being, helper, comma, asking5)], [shared([
   { label: '動詞後面的 s', loss: thirdS }, { label: "表示「誰的」的 's", loss: owner }, { label: BIG, loss: capital5 }, { label: 'not', loss: not5 }, { label: 'am、is、are', loss: being }, { label: '問句開頭的 Do、Does、Did', loss: helper, not: [BIG, '動詞後面的 s'] }, { label: '逗號', loss: comma }, { label: 'What、Where 這類疑問詞', loss: asking5, not: [BIG] },
+])]);
+export const LOST4: Makes = G([single(ingLoss, being, article)], [single(thereBe, thereMany, owner, asking)], [shared([
+  { label: '動詞後面的 ing', loss: ingLoss }, { label: '表示很多個的 s', loss: thereMany }, { label: 'am、is、are', loss: being }, { label: 'a 和 an', loss: article }, { label: "表示「誰的」的 's", loss: owner }, { label: '句子最後的標點', loss: mark }, { label: 'What、Where 這類疑問詞', loss: asking },
+])]);
+export const LOST6: Makes = G([single(willLoss, edLoss, thanLoss)], [single(goingLoss, moreLoss, theLoss, didLoss)], [shared([
+  { label: 'will', loss: willLoss, not: ['動詞後面的 ed'] }, { label: 'going 後面的 to', loss: goingLoss }, { label: '動詞後面的 ed', loss: edLoss, not: ['will'] }, { label: 'than', loss: thanLoss }, { label: 'more', loss: moreLoss }, { label: '最高級前面的 the', loss: theLoss }, { label: '問句開頭的 Did', loss: didLoss },
+])]);
+export const LOST7: Makes = G([single(toLoss, asLoss, didLoss)], [single(enjoyLoss, wasLoss, theLoss, moreLoss)], [shared([
+  { label: '兩個動詞中間的 to', loss: toLoss }, { label: '動詞後面的 ing', loss: enjoyLoss }, { label: '第二個 as', loss: asLoss }, { label: 'was、were', loss: wasLoss }, { label: 'will', loss: willLoss }, { label: 'more', loss: moreLoss }, { label: '最高級前面的 the', loss: theLoss },
 ])]);
