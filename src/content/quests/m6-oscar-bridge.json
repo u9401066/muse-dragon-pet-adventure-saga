@@ -579,9 +579,9 @@
     },
     "d02d": {
       "type": "narration",
-      "text": "你問他，為什麼要把桌子搬上樓。他說，伊蓮大人來敲門的那個秋天，水淹到二樓的樓梯。他家只漂走一張桌子，那張桌子是他媽媽的。從此以後每年冬天都搬。小龍用頭頂著桌腳，一口氣頂上去了。",
-      "en": "You ask why he moves his table. The year Elaine knocked on the doors, the flood took his mother's table away. He has moved the new one upstairs every winter since then.",
-      "listen": "upstairs",
+      "text": "你問他為什麼要搬。他說，十七年前的冬天，暴風那一夜水淹進屋裡，從此每年冬天都搬。偏偏隔年的大水是秋天來的，桌子還在樓下，就漂走了，那是他媽媽的桌子。小龍用頭頂著桌腳，一口氣頂上去。",
+      "en": "You ask why. Water came in on a stormy winter night seventeen years ago, so he moves it every winter. But the next flood came in autumn, and it took his mother's old table away.",
+      "listen": "autumn",
       "next": "d03"
     },
     "d03": {

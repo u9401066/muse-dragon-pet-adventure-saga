@@ -70,6 +70,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-thirty-seven-lamps","zone":"turnback-reef","title":"三十七種打燈法"},
   {"id":"m5-thirty-seventh","zone":"sealed-library","title":"重抄那一夜的信"},
   {"id":"m5-unlit-hill","zone":"thunder-cliff","title":"沒有點火的北山頭"},
+  {"id":"m6-great-wind-chart","zone":"star-tower","title":"伊蓮讀到大風九日"},
   {"id":"m6-market-stone","zone":"star-tower","title":"站在市集石頭上喊"},
   {"id":"m6-oscar-bridge","zone":"star-tower","title":"斷了一隻手的奧斯卡"},
   {"id":"q3-afraid-of-dark","zone":"crossroads-inn"},
