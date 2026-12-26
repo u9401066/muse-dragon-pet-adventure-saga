@@ -75,7 +75,7 @@
     {
       "id": "ever-door",
       "kind": "clue",
-      "sprite": "gate",
+      "sprite": "tower-door",
       "name": "塔門",
       "at": [
         13,

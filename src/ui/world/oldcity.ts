@@ -33,6 +33,12 @@ export const OLD_CITY: Record<string, () => HTMLCanvasElement> = {
     for (const x of [66, 216]) hole(ink, x, 168, 18, 46); hole(ink, 132, 104, 36, 52);
     door(ink, 150, 294, 50, 84, 2); ivy(ink, 56, 294, 90); ink.poly([[106, 300], [112, 293], [188, 293], [194, 300]], '#c9bea6', 1.6);
   }, 4),
+  // 塔前廣場的大門：門板上有三個看不清的刻痕（docs/ending-program.md 第三節）
+  'tower-door': () => canvas(76, 92, 2, (ink) => {
+    masonry(ink, 2, 14, 72, 76, OLD, 11); door(ink, 38, 90, 52, 70, 2);
+    for (const y of [40, 50, 60]) ink.line([[50, y], [58, y + 2]], 1.4, '#e3cfa2', 0.7, 0.5);
+    ink.poly([[4, 92], [8, 86], [68, 86], [72, 92]], '#c9bea6', 1.4);
+  }, 5),
   'ruin-tower': () => canvas(136, 190, 2, (ink) => {
     broken(ink, 10, 186, [168, 152, 118, 84, 52, 34], 19); hole(ink, 28, 70, 14, 30); hole(ink, 52, 118, 14, 30);
     for (let i = 0; i < 6; i++) ink.poly([[46 + i * 13, 180 - i * 9], [60 + i * 13, 180 - i * 9], [60 + i * 13, 186 - i * 9], [46 + i * 13, 186 - i * 9]], '#c9bea6', 1.2);
