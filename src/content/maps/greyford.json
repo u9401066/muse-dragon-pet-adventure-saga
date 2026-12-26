@@ -87,7 +87,7 @@
     {"id": "blue-house", "kind": "building", "sprite": "house", "name": "藍色門的屋子", "at": [19, 5], "size": [3, 2], "talk": ["門是藍色的，漆得很用心，連門縫裡面也有塗。", "門前有一雙小鞋，鞋尖朝著外面。"], "door": {"at": [20, 6], "to": "blue-room", "label": "推開藍色的門"}},
     {"id": "roll-house", "kind": "building", "sprite": "house", "name": "名冊人家", "at": [18, 14], "size": [3, 2], "talk": ["門楣上刻著一枝筆。鎮上誰家生了孩子，都先到這裡報名字，再回家吃飯。"], "door": {"at": [19, 15], "to": "roll-room", "label": "走進名冊人家"}},
     {"id": "old-granary", "kind": "building", "sprite": "bin", "name": "空的糧倉", "at": [23, 14], "size": [3, 2], "talk": ["倉門朝南，門檻很高，怕水進來。門上刻著「開門就有」，後來被人劃掉了。", "從門縫看進去，地上掃得很乾淨，一粒麥子也沒有。"]},
-    {"id": "bell-tower7", "kind": "building", "sprite": "tower", "name": "鈴樓", "at": [18, 20], "size": [5, 3], "talk": ["上面掛鈴的橫木是空的，繩子還在，尾巴打了一個整齊的結。", "樓下鋪著乾草和毯子，一張挨著一張，全是孩子睡的大小。"]},
+    {"id": "bell-tower7", "kind": "building", "sprite": "tower", "name": "鈴樓", "at": [18, 20], "size": [5, 3], "talk": ["上面掛鈴的橫木是空的，繩子還在，尾巴打了一個整齊的結。", "二樓鋪著乾草和毯子，一張挨著一張，全是孩子睡的大小。"]},
     {"id": "lamp-tower", "kind": "building", "sprite": "tower", "name": "燈臺", "at": [24, 20], "size": [5, 3], "talk": ["矮矮的燈臺，樓梯十一級。踩到第四級，會嘎吱響一聲。"], "door": {"at": [26, 22], "to": "lamp-room7", "label": "走進燈臺"}},
     {"id": "bread-window", "kind": "clue", "sprite": "table-bread", "name": "麵包店的窗口", "at": [8, 17], "size": [2, 1], "talk": ["窗臺上排著五個麵包，還在冒煙。煙沒有往上飄，停在離麵包一根手指高的地方。"]},
     {"id": "bakery-door-book", "kind": "clue", "sprite": "noticeboard", "name": "寫滿字的門", "at": [12, 17], "talk": ["從門板的底下一直寫到比你還高的地方。每一段前面都有日期。", "最上面一行的墨水還是溼的：「十二日早上。麵包五個，給還沒有上船的人。」"]},
