@@ -3271,7 +3271,7 @@
 | `scenes/m4-one-spoon--t01.webp` | 四年級章回頁〈三顆石頭〉 | 1080×720 WebP | 115674 | `4ccf2cfa8efce1deb6caffce31a8f67e239cba2c1597a4f8803e95f674f4388a` | ImageGen 原創，ImageMagick 分切製版。依 m4-one-spoon 的 t01 劇情與人物設定繪製 |
 | `scenes/m4-read-aloud--t01.webp` | 四年級章回頁〈站上木箱〉 | 1080×720 WebP | 113930 | `d6ee43dda88a441ae01e6f6daa80beb30078926a5f9b260a3db6b7143b88e600` | ImageGen 原創，ImageMagick 分切製版。依 m4-read-aloud 的 t01 劇情與人物設定繪製 |
 | `scenes/m4-three-sacks--t01.webp` | 四年級章回頁〈看不見前車的轍〉 | 1080×720 WebP | 113930 | `386f59e3a72999a6551899e9800df878a6c9f9ae3723ab317fc2e3ed02fb7e09` | ImageGen 原創，ImageMagick 分切製版。依 m4-three-sacks 的 t01 劇情與人物設定繪製 |
-| `scenes/m4-month-of-water--t01.webp` | 四年級章回頁〈一天十桶〉 | 1080×720 WebP | 114120 | `c3c08c4c181eed6f3e0339e8ee1efeedeb4777b493803977431b6a4e0211e175` | ImageGen 原創，ImageMagick 製版。依 m4-month-of-water 的 t01 劇情與人物設定繪製 |
+| `scenes/m4-month-of-water--t01.webp` | 四年級章回頁〈一天十桶〉 | 1080×720 WebP | 114318 | `f27d1990cab33537fa037d20caa0be155ed30d323f3a1307a81921280801b083` | ImageGen 原創，ImageMagick 製版。依 m4-month-of-water 的 t01 劇情與人物設定繪製 |
 | `scenes/m3-eleventh-ring--c03.webp` | 主線轉折，石桌上攤開十五條捲捲的舊布條 | 1080×720 WebP | 205884 | `b97902f1f254ec7f1aee05146df0a97a6af86f7f8cfb148a7780b0cdf1b5ea72` | ImageGen 原創，ImageMagick 分切製版。依 m3-eleventh-ring 的 c03 劇情繪製，寫實中古奇幻手抄本，匿名主角不露臉 |
 | `scenes/m3-eleventh-ring--d02.webp` | 主線轉折，雨後亮得刺眼的草坡 | 1080×720 WebP | 209400 | `2cd9d64ac566bf340011b531803428e5910b32c36d1d90450aca8d3f005a0743` | ImageGen 原創，ImageMagick 分切製版。依 m3-eleventh-ring 的 d02 劇情繪製，寫實中古奇幻手抄本，匿名主角不露臉 |
 | `scenes/ch-g5-low-tide--b11.webp` | 主線轉折，矮矮的老婆婆一把抓住船長的後領 | 1080×720 WebP | 204830 | `0c662f4a51bf3c3de41b7f36b0b27768422d098cf7a11ca9113e859c86935b0b` | ImageGen 原創，ImageMagick 分切製版。依 ch-g5-low-tide 的 b11 劇情繪製，寫實中古奇幻手抄本，匿名主角不露臉 |
