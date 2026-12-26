@@ -421,7 +421,7 @@ export const roadTales: readonly { id: string; title: string; region: string; st
   {"id":"s3-second-wagon","title":"寄不到的信","region":"whisperwood","station":"flower-carts","grade":3,"note":"信使要送一封信，地址寫著「白花開的地方，第二輛車」。她跑到第三趟才看見車，累得坐在地上，要找收信的人問清楚。","gifts":["second-wagon-bell"]},
   {"id":"s3-stolen-weight","title":"柿子變輕了","region":"windcut","station":"persimmon-racks","grade":3,"note":"一百顆柿子送來的時候有二十公斤，晒了幾天，只剩七公斤。商人說，這裡一定有小偷。","gifts":["turned-pocket-belt"]},
   {"id":"s3-sweating-wall","title":"會流汗的牆","region":"silver-ridge","station":"thousand-steps","grade":3,"note":"山坡上有一面最漂亮的石牆，一滴水也不漏，還得了第一名。可是它下面的那塊田，卻乾得裂開了。","gifts":["mud-scraper-gloves"]},
-  {"id":"s3-ten-empty-shells","title":"十串空殼","region":"three-lamps","station":"oyster-racks","grade":3,"note":"葛倫花錢買了十串小蚵，打開籃子一看，全部都是空殼。","gifts":["little-dot-ring"]},
+  {"id":"s3-ten-empty-shells","title":"十串空殼","region":"three-lamps","station":"oyster-racks","grade":3,"note":"葛倫買了十串小蚵。掀開籃子，他連一隻小蚵都沒看見，氣得跑去找奧菲婆婆。","gifts":["little-dot-ring"]},
   {"id":"s3-three-wet-steps","title":"雨廊街的麵包店","region":"whisperwood","station":"covered-walk","grade":3,"note":"信差裘德送信十年，靠著一路的走廊，從來不用帶傘。今天全街的信都溼了，他想弄清楚是在哪裡淋到的。","gifts":["bread-tin-helm"]},
   {"id":"s3-tomorrows-flowers","title":"採花姊妹和畫家","region":"windcut","station":"gold-lily-slope","grade":3,"note":"畫家想畫滿山的花，拿出五枚銀幣，請採花的姊妹停一天不要採。瑪歌說，她們一天也不能停。","gifts":["tomorrow-bud-crest"]},
   {"id":"s3-two-hands","title":"我有兩隻手","region":"three-lamps","station":"long-net-beach","grade":3,"note":"沙灘上有人敲木梆，請大家來幫忙拉網。船長說，她需要十隻手。","gifts":["spare-hand-gloves"]},
