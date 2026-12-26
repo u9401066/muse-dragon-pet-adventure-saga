@@ -1,0 +1,204 @@
+{
+  "questId": "m4-three-sacks",
+  "title": "天沒亮有人搬走三袋",
+  "curriculum": [
+    "數 N-4-3",
+    "健 Ba-II-3"
+  ],
+  "grade": 4,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "seven-wells",
+  "giver": "希爾薇",
+  "note": "葛蘭大人沒有回答湯瑪的話。希爾薇決定自己走一趟衡塔，可是山上已經開始下雪了。",
+  "needs": [
+    "done:m4-read-aloud"
+  ],
+  "cast": {
+    "mori": "莫里",
+    "mira": "米菈",
+    "mira-mother": "米菈的媽媽",
+    "dirk": "達克",
+    "quinn": "昆恩",
+    "four-family": "六口人家的爸爸",
+    "granny": "艾文的阿嬤",
+    "evan": "艾文",
+    "hunt": "杭特",
+    "torben": "托本"
+  },
+  "beats": [
+    {
+      "object": "ws-sylvie",
+      "at": "a01",
+      "until": "b01",
+      "objective": "希爾薇想親自去衡塔問葛蘭大人。跟她一起準備上山"
+    },
+    {
+      "object": "ws-carts",
+      "at": "b01",
+      "until": "c01",
+      "objective": "十一月初十，天還沒亮，外面全是腳步聲。去廣場的糧車旁邊看看"
+    },
+    {
+      "object": "mira-mother",
+      "at": "c01",
+      "until": "d01",
+      "objective": "廣場空了。米菈和媽媽抬著半袋麥子回家。去坡上看看她們"
+    },
+    {
+      "object": "ws-horse",
+      "at": "d01",
+      "objective": "中午，一匹滿身是雪的馬走進廣場，一直繞圈子。去看看牠"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ws-sylvie",
+      "kind": "npc",
+      "sprite": "sylvie",
+      "name": "希爾薇",
+      "at": [
+        14,
+        17
+      ],
+      "when": "before",
+      "talk": [
+        "「毯子兩條，繩子一捆，乾糧六天。」希爾薇一樣一樣數，「你的襪子，再多帶一雙。」"
+      ]
+    },
+    {
+      "id": "ws-carts",
+      "kind": "clue",
+      "sprite": "cart",
+      "name": "空的糧車",
+      "at": [
+        18,
+        15
+      ],
+      "when": "before",
+      "talk": [
+        "四輛車都是空的，地上有一條一條拖過袋子的印子，往四面八方去了。"
+      ]
+    },
+    {
+      "id": "ws-horse",
+      "kind": "clue",
+      "sprite": "lost-courier-horse-blank",
+      "name": "滿身是雪的馬",
+      "at": [
+        10,
+        13
+      ],
+      "when": "before",
+      "talk": [
+        "牠一直繞圈子，鈴聲沒有停過。背上的信袋結了一層冰。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "four-family",
+      "talk": [
+        "你、你不要這樣看我。……最小的那個，昨天晚上沒有哭。"
+      ]
+    },
+    {
+      "object": "mira-mother",
+      "talk": [
+        "外面冷，早點回去。……麥子？我們夠吃，你不用擔心。"
+      ]
+    },
+    {
+      "object": "noticeboard",
+      "talk": [
+        "停收的信旁邊，多了一張皺皺的通知，是晒乾以後才貼上去的。沒有人在前面停下來。"
+      ]
+    },
+    {
+      "object": "hunt",
+      "talk": [
+        "我只搬了一袋。……可是我是用跑的。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "十月十五日，希爾薇把背袋放在井邊，一樣一樣往裡面放東西。她把湯瑪那張小紙條看了一次，又放回胸前的口袋裡。", "en": "It is October 15. Sylvie packs her bag by the well. She reads Thomas's little note again. She puts it back in her pocket.", "next": "a02"},
+    "a02": {"type": "line", "speaker": "sylvie", "text": "信寫了，沒有回。那就用走的去問。從這裡到衡塔，翻過一座山，五天。", "en": "I wrote a letter. He did not answer. So I will walk there and ask him. It is five days over the mountain.", "next": "a03"},
+    "a03": {"type": "line", "speaker": "dirk", "text": "這個時候上山？山頂昨天就白了。糧車走慣的人，十月以後都要看天色才敢走。", "en": "Now? The top of the mountain is white! Even the drivers look at the sky first.", "next": "a04"},
+    "a04": {"type": "narration", "text": "希爾薇從背袋最底下，拿出一張摺了又摺的紙，邊邊都磨毛了。那是你們出門第一天撿到的，教人家糧車怎麼上山。撿到的時候，你還不知道有什麼用。", "en": "Sylvie takes out an old paper. You found it on your first day on the road. It tells drivers how to go up a mountain.", "next": "p01"},
+    "p01": {"type": "passage", "title": "糧車上山須知", "text": "山路行車須知\n一、出門以前，先抬頭。看山，看天，再看輪子。別人說會放晴，也要自己看過。\n二、上坡，車停下來，馬上拿石頭頂住後輪。人可以喘，驢子可以喘，輪子不可以喘。\n三、彎道結冰，先撒沙，車再過。\n四、前車要等後車。若前車久久不見蹤影，後車應停在原地，搖鈴三次，等候回音，切勿獨自前去尋找。\n五、載糧的車，務必在天黑以前抵達石屋，不可夜行。進了石屋，先數人，再數車。\n（後面還有兩條，泥巴蓋住了，要慢慢看。左邊的紙角上，有人用鉛筆加了一行小字：看不見前車的轍，就掉頭，沒有人會笑你。）", "glossary": [{"word": "須知", "meaning": "做一件事以前，一定要先知道的事"}, {"word": "轍", "meaning": "車輪走過以後，在地上留下的印子"}, {"word": "切勿", "meaning": "千萬不要"}], "questions": [{"id": "m4-three-sacks-p01-1", "level": "retrieve", "prompt": "走在路上，前面的人很久都看不見了，第一件事要做什麼？", "choices": ["趕快跑過去找他", "停下來搖鈴三次", "往旁邊的小路走", "先走到石屋再說"], "answer": 1, "explanation": "第四條寫著：「後車應停在原地，搖鈴三次，等候回音，切勿獨自前去尋找。」"}, {"id": "m4-three-sacks-p01-2", "level": "infer", "prompt": "為什麼要在天黑以前到石屋？", "choices": ["石屋天黑以後會上鎖", "天黑以後麥子會變少", "晚上看不清楚山路", "石屋裡面有熱湯可以喝"], "answer": 2, "explanation": "山路又彎又滑，晚上看不見路，也看不見別人，所以第五條說「不可夜行」。"}, {"id": "m4-three-sacks-p01-3", "level": "interpret", "prompt": "鉛筆寫的那一行，為什麼要加上「沒有人會笑你」？", "choices": ["有人怕丟臉，不敢掉頭", "山上的人都不喜歡笑", "掉頭的車子看起來很好笑", "寫字的人想說一個笑話"], "answer": 0, "explanation": "明明該回頭，卻怕別人說他沒用，硬要往前走，這樣最危險。寫字的人知道有人會這樣想。"}], "next": "a05"},
+    "a05": {"type": "narration", "text": "你把須知念了兩遍。達克塞給你一袋沙子，大嬸塞給你六天的乾糧。你看看坡上，米菈家的窗戶關著。你本來想去說一聲，後來想，回來再說好了。", "en": "You read the paper two times. Dirk gives you a bag of sand. The cook gives you food. You look up at Mira's window. It is closed. \"I will tell her later,\" you think.", "next": "t01"},
+    "t01": {"type": "tale", "title": "看不見前車的轍", "text": "第一天，天很藍。你們照第一條，抬頭看山，看天，再看看腳上的鞋子。路上有兩條深深的車轍，是莫里的糧車走過的，跟著走就不會錯。\n\n上坡很長，你走在希爾薇後面，踩著她的腳印。幼龍走在最後面，負責撿掉下來的東西。牠撿到一個馬蹄鐵、半顆核桃，還有你的手套，你都不知道自己掉了手套。\n\n第二天，風變了。雲從山後面爬上來，一層一層的，顏色像洗過很多次的抹布。你們趕在天黑以前走進石屋，先數人。\n\n「一、二、三。」幼龍數，「沒有車。」\n\n牠數完，還是把牆角的一把破椅子算成車，心裡比較踏實。\n\n第三天早上，開始下雪。\n\n一開始是一點一點的，落在希爾薇的紅披風上，很漂亮。走了一個鐘頭，雪變大了，打在臉上會痛。再過一會兒，你低頭看，前面那兩條車轍，只剩下淺淺的兩道，像有人用手指輕輕畫的。\n\n又走了一百步，什麼都沒有了。\n\n前面是白的，後面也是白的。\n\n就在這時候，你聽見鈴聲。\n\n叮鈴，叮鈴。很細，從左邊的山谷傳過來，好像有一匹馬在走路。走一走，停一停，又走一走。\n\n「有人在那裡！」幼龍往左邊跑了兩步，雪馬上埋到牠的肚子。\n\n希爾薇一把抓住牠的尾巴。她把繩子的一頭綁在你的腰上，另一頭綁在自己手上，打了兩個結，然後從背袋拿出鈴鐺，舉高。\n\n搖一次，等。搖兩次，等。搖三次。\n\n沒有回答。那邊的鈴聲繞了一圈，好像又回到原來的地方，越來越小，最後只剩下風。\n\n希爾薇站在雪裡，一直看著北邊。衡塔就在山的那一頭，還有兩天的路。她答應過湯瑪的，她答應的事，從來沒有做不到過。\n\n雪落在她的睫毛上，她沒有擦。\n\n「你再念一次，」她說，「鉛筆寫的那一行。」\n\n「看不見前車的轍，」你念，牙齒冷得一直打架，「就掉頭，沒有人會笑你。」\n\n她把紙摺好，轉過身，走到你前面，用披風替你擋住風。\n\n「掉頭。」她說。", "glossary": [{"word": "踏實", "meaning": "心裡很穩，不會慌慌的"}], "next": "a06"},
+    "a06": {"type": "narration", "text": "回到石屋的那個晚上，風在外面叫了一整夜。希爾薇把爐火撥旺，把你的襪子掛起來烤，自己的靴子溼透了，她都沒有發現。", "en": "You go back to the stone house. The wind cries all night. Sylvie dries your socks by the fire. Her own boots are wet. She does not notice.", "next": "a07"},
+    "a07": {"type": "line", "speaker": "sylvie", "text": "我第一次答應別人的事，沒有做到。湯瑪還在等。", "en": "I made a promise. I did not keep it. Thomas is still waiting.", "next": "a08"},
+    "a08": {"type": "line", "speaker": "dragon", "text": "妳不是沒有做到，妳是還沒有做完。我喝湯喝到一半，也會先停下來呼吸。", "en": "You did not stop. You are just not done. I stop in the middle of my soup, too. I need to breathe.", "next": "a09"},
+    "a09": {"type": "narration", "text": "希爾薇笑了出來，笑完，用手背擦了一下眼睛。她把靴子脫下來，放到你的襪子旁邊。", "en": "Sylvie laughs. Then she rubs her eyes. She puts her boots next to your socks.", "next": "a10"},
+    "a10": {"type": "narration", "text": "你們走了四天才回到礦場，手指和腳趾都凍得紅紅的。伙房的大嬸不准你們說話，先用溫水泡腳，再喝薑湯。沒有一個人笑你們。", "en": "It takes you four days to get back. Your fingers and toes are red. The cook gives you warm water for your feet, and hot soup. Nobody laughs at you.", "next": "a11"},
+    "a11": {"type": "narration", "text": "希爾薇把須知攤開來晾乾。角落那行鉛筆字被雪水泡過，糊成一片灰灰的，再也看不出來了。她說沒關係，她已經背起來了。", "en": "Sylvie dries the old paper. The pencil words are gone. The snow washed them away. \"It is all right,\" she says. \"I know them now.\"", "next": "a12"},
+    "a12": {"type": "line", "speaker": "dragon", "expr": "sad", "text": "那個鈴聲，後來有人去接牠嗎？", "en": "That bell in the snow... did someone help it?", "next": "a13"},
+    "a13": {"type": "line", "speaker": "sylvie", "text": "我請達克託人往山裡找了。等雪小一點，我們再去問葛蘭。", "en": "Dirk sent some men to look. We will go again when the snow stops.", "next": "a14"},
+    "a14": {"type": "narration", "text": "雪一直沒有小。十月過完了，你忙著替大家算過冬的木柴。有一天，艾文站在你旁邊，等你算完一整頁，才敢開口。", "en": "The snow does not stop. October is over. You count wood for the winter. One day Evan stands next to you. He waits until you finish.", "next": "a15"},
+    "a15": {"type": "line", "speaker": "evan", "text": "我、我阿嬤又叫我來問。下個月初十，到底是誰來秤？她說要早一點講好，大家心裡才不會慌。", "en": "My grandma asks again. Who will weigh the grain? She wants us to talk about it now. Then people will not worry.", "next": "a16"},
+    "a16": {"type": "narration", "text": "「衡塔會安排的。」你說。為了讓大家放心，你畫了一張很漂亮的發糧表，四十八格，一格一戶，一戶一袋，貼在布告板上。最底下寫著：「照這張表，就不會錯。」", "en": "\"The Grain Tower will tell us,\" you say. You make a nice chart for the board. It has forty-eight boxes. One house, one sack. \"Follow this chart,\" it says.", "next": "a17"},
+    "a17": {"type": "narration", "text": "達克看了說好，昆恩看了也說好。表上什麼都有，只有一格你空著，因為你也不知道要填誰：看秤的人。", "en": "Dirk likes it. Quinn likes it, too. There is only one empty box. You do not know the name. \"The person at the scale,\" it says.", "next": "b01"},
+    "b01": {"type": "narration", "text": "十一月初十，天還沒亮，你被腳步聲吵醒。一雙、兩雙、好多雙，踩在凍硬的地上，都走得很快。沒有人說話，也沒有人敲鍋子。", "en": "It is November 10. It is still dark. You hear feet outside. Two feet, ten feet, so many feet. They walk fast. Nobody talks.", "next": "b02"},
+    "b02": {"type": "narration", "text": "你披上外套跑到廣場。四輛車停在老地方，莫里站在車子上，兩隻手一直搓。大秤不見了，只剩下一根光禿禿的木架。", "en": "You run to the square. There are four carts. Mori rubs his hands. The big scale is gone. Only the wood is left.", "next": "b03"},
+    "b03": {"type": "line", "speaker": "mori", "text": "好、好消息是，四十八袋都到了。壞消息是，秤拿去修了，書吏也沒有來。給我的單子就畫到這裡，後面怎麼發，沒有畫。", "en": "G-good news. All 48 sacks are here. Bad news. The scale is broken. The scribe did not come. Nobody told me what to do.", "next": "b04"},
+    "b04": {"type": "narration", "text": "「有沒有給我們的信？」你問。莫里把口袋一個一個翻出來，裡面有一截蠟燭、兩條繩子、一顆驢子不肯吃的梨子，就是沒有信。", "en": "\"Is there a letter for us?\" you ask. Mori looks in all his pockets. He has a candle, some rope, and a pear. There is no letter.", "next": "b05"},
+    "b05": {"type": "line", "speaker": "mori", "text": "布袋裡只有我的單子。大人的信，這幾天都是快馬在送，照理說，早就應該到了啊。", "en": "There was only my paper in the bag. A fast horse takes his letters now. It left long ago. It must be here by now.", "next": "b06"},
+    "b06": {"type": "narration", "text": "沒有人看見什麼快馬。山上的雪下了三個星期，連烏鴉都不飛過來了。", "en": "Nobody saw a horse. It snowed on the mountain for three weeks.", "next": "b07"},
+    "b07": {"type": "narration", "text": "莫里照時間把袋子卸在地上，一排一排，跟以前一樣。可是沒有人念名字，沒有人站在前面。兩百多個人圍成一圈，看著那些袋子。", "en": "He puts the sacks on the ground in lines. But nobody reads the names. People stand around the sacks and look at them.", "next": "b08"},
+    "b08": {"type": "line", "speaker": "quinn", "text": "停收的信上，有沒有說這個月的糧是多少？", "en": "Did the letter say how much we get this month?", "next": "b09"},
+    "b09": {"type": "line", "speaker": "hunt", "text": "沒有。會不會……這是最後一次了？我們說他偷，他生氣了，以後就不送了。", "en": "No. Maybe this is the last time. We called him a thief. Maybe he is angry.", "next": "b10"},
+    "b10": {"type": "narration", "text": "「不會的！」你想說話，可是你沒有看過哪一張紙上寫著「不會」。就在你張開嘴巴的時候，最前面有一個人彎下腰，扛起了一袋。", "en": "\"No!\" you want to say. But you do not know. You never saw it on paper. Then one man bends down. He takes a sack.", "next": "t02"},
+    "t02": {"type": "tale", "title": "四十八袋", "text": "那個人是六口人家的爸爸。\n\n他把第一袋放到大兒子的肩膀上，把第二袋交給太太，自己扛起第三袋。他沒有看旁邊的人。他的耳朵紅得發燙，在那麼冷的早上，一直冒著白煙。\n\n「一戶一袋啊！」後面有人喊。\n\n他停了一下，好像要回頭。這時候，他太太背上最小的那個孩子哭了起來。他就走了，越走越快。\n\n旁邊的三戶互相看了一眼。\n\n第二個人也扛了三袋。第三個、第四個也是。\n\n圍成一圈的人，不再是一圈了。大家一起往前擠，有人的帽子掉在地上，被踩扁了，也沒有人去撿。\n\n你站的地方，離他們只有十步。\n\n「照表！」你大喊，「照表啊！一戶一袋，剛剛好！四十八袋，四十八戶，我算過的！」\n\n沒有人停下來。\n\n你跑到布告板前面，把那張發糧表撕下來，舉得高高的，跑回去擋在袋子前面。昆恩從你左邊繞過去，扛了一袋。杭特從你右邊繞過去，扛了一袋。他們沒有推你，繞得很小心，好像你是一根柱子。\n\n「對不起，學徒，」杭特說，「我家也有三個小孩。」\n\n上個月，這些手還在上面托著你的背。\n\n希爾薇擋在你前面，張開手臂，不讓人撞到你。她一次可以擋住一個人，擋不住一百個。\n\n袋子越來越少，搬的人越來越急。後面有人喊：「還有多少？」前面有人喊：「快沒有了！」聽見這一句，本來在走路的人，也開始跑了。\n\n等到地上只剩八袋，後面還有十六戶。他們站在那裡，你看我，我看你。艾文走出來，臉白白的，說話結結巴巴，他說，那、那一袋分兩戶好不好？\n\n沒有人說好，也沒有人說不好。他們把袋子打開，用帽子量，一帽子給你，一帽子給我。\n\n天亮了。\n\n米菈家排在最後面。她們一直都排在最後面，因為前後都空著一格，誰都可以從那裡走進去。\n\n袋子到她們手上的時候，剩下半袋。", "glossary": [{"word": "結結巴巴", "meaning": "說話斷斷續續，不太順"}], "next": "b11"},
+    "b11": {"type": "narration", "text": "四輛車空了。地上有幾粒踩碎的麥子，還有一頂扁掉的帽子。你手裡還抓著那張發糧表，上面寫得好整齊：「照這張表，就不會錯。」", "en": "The carts are empty. There is a flat hat on the ground. The chart is still in your hand. \"Follow this chart, and it will be right.\"", "next": "b12"},
+    "b12": {"type": "line", "speaker": "sylvie", "text": "手給我看看。……沒有受傷。你坐下來，把剛才的事從頭想一次。", "en": "Show me your hands. Good, you are not hurt. Sit down. Think about it from the start.", "next": "b13"},
+    "b13": {"type": "order", "prompt": "天還沒亮的時候，發生了什麼事？照先後排好。", "items": ["四十八袋放在地上，沒有秤，也沒有人念名字", "六口人家的爸爸搬走三袋", "另外三戶看見了，也各搬三袋", "二十八戶怕沒有了，一戶搬走一袋", "剩下八袋，十六戶一戶分半袋"], "hint": "先有人多搬，後面的人才開始怕。", "explanation": "四戶各三袋，是 4×3＝12 袋。二十八戶各一袋，是 28 袋。48－12－28＝8，八袋分給十六戶，一戶只有半袋。", "next": "b14"},
+    "b14": {"type": "line", "speaker": "granny", "text": "我看不見，可是我聽得很清楚。第一個人走得很慢，他是想過的。後來那些人，是被腳步聲追著跑的。", "en": "I cannot see, but I can hear. The first man walked slowly. The others ran. They ran because they heard feet.", "next": "b15"},
+    "b15": {"type": "narration", "text": "艾文扶著阿嬤，手裡提著半袋麥子。阿嬤的手在你頭上放了一下，跟艾文一起慢慢走回去了。你坐在空空的車子旁邊，雪開始一點一點落下來。", "en": "Evan holds his grandma's arm. He has half a sack. She puts her hand on your head. Then they go home. It starts to snow.", "next": "c01"},
+    "c01": {"type": "narration", "text": "往坡上的路結了一層薄冰。米菈抬前面，她的媽媽抬後面，中間是軟軟的半袋麥子。你從後面跑上去，差一點滑倒。", "en": "There is ice on the road. Mira and her mother carry the half sack. You run after them. You almost fall.", "next": "c02"},
+    "c02": {"type": "narration", "text": "「我來幫妳們抬！」你伸出手。", "en": "\"Let me help you!\" You put out your hands.", "next": "c03"},
+    "c03": {"type": "line", "speaker": "mira-mother", "text": "不用，不重。", "en": "No, thank you. It is not heavy.", "next": "c04"},
+    "c04": {"type": "narration", "text": "她說得很客氣，沒有生氣。這句話是真的，半袋真的很輕。你的手停在半空中，不知道要放到哪裡。", "en": "She is not angry. And it is true. Half a sack is not heavy. Your hands stay in the air.", "next": "c05"},
+    "c05": {"type": "narration", "text": "米菈沒有看你。她抬著袋子，一步一步往上走，走得很穩。她平常跑起來都不看路，今天她一直看著腳下。", "en": "Mira does not look at you. She always runs. Today she walks slowly and looks at her feet.", "next": "c06"},
+    "c06": {"type": "line", "speaker": "dragon", "text": "托本呢？他不是很會抬東西嗎？", "en": "Where is Torben? He is so strong.", "next": "c07"},
+    "c07": {"type": "line", "speaker": "mira", "text": "……爸爸去坑裡了。木架沒有敲，大家不能下去。他說麥子少了，還是要先敲木架。", "en": "Dad is in the mine. He must knock on the wood first. If he does not, nobody can go down.", "next": "c08"},
+    "c08": {"type": "narration", "text": "路上有好幾扇窗戶，你們一走過去，窗簾就拉上了。你認得那些窗戶，上個月，他們還從裡面探出頭來喊你的名字。", "en": "You walk past many windows. The people inside close them. You know these windows. Last month, they called your name from there.", "next": "c09"},
+    "c09": {"type": "narration", "text": "門關上了，沒有很大聲。你站在外面，聽見裡面有人把麥子倒進桶子裡，沙沙的聲音，一下子就停了。那個桶子很大。", "en": "The door closes softly. You hear grain go into a bucket. The sound stops very soon. It is a big bucket.", "next": "c10"},
+    "c10": {"type": "choice", "prompt": "你站在雪裡。你想做一件事，什麼都好。你要先去哪裡？", "options": [{"text": "去找搬走三袋的那一家", "next": "c-chase"}, {"text": "把自己和希爾薇的麥子送來", "next": "c-give"}]},
+    "c-chase": {"type": "narration", "text": "六口人家的爸爸來開門，只開了一條縫。你把表舉給他看：「你多拿了兩袋。」他低頭看著那張表，一直摸他的後腦。", "en": "The dad opens the door a little. You show him the chart. \"You took two more sacks,\" you say. He looks at the chart. He rubs the back of his head.", "next": "c11"},
+    "c11": {"type": "line", "speaker": "four-family", "text": "表我看過，寫得很好。你的表上有沒有寫，下個月要是不送了，我家這六張嘴怎麼辦？", "en": "I know your chart. It is very good. But what if no grain comes next month? I have six mouths here. Does your chart tell me that?", "next": "c12"},
+    "c12": {"type": "narration", "text": "你張開嘴巴。表上沒有。門縫裡，有一個小女孩蹲在地上，把掉在地板上的麥子一粒一粒撿起來，放進碗裡。他把門關上了。", "en": "You open your mouth. It does not. Behind him, a little girl picks up grain from the floor. He closes the door.", "next": "c13"},
+    "c13": {"type": "narration", "text": "你慢慢走回長屋，把自己和希爾薇的那一小袋麥子扛出來，放在米菈家門口，敲敲門，趕快跑掉。那是你能想到的最後一件事。", "en": "You walk back. You take your own little sack of grain. You put it by Mira's door. You knock and run away.", "next": "c-back"},
+    "c-give": {"type": "narration", "text": "你跑回長屋，把自己和希爾薇的那一小袋麥子扛出來。希爾薇什麼也沒有說，幫你把袋口綁緊。你把袋子放在米菈家門口，敲敲門，趕快跑掉。", "en": "You run back. You take your own little sack. Sylvie ties it for you. You put it by Mira's door. You knock and run away.", "next": "c14"},
+    "c14": {"type": "narration", "text": "跑下坡的時候，你經過六口人家。門開著一條縫，裡面有一個小女孩蹲在地上，把麥子一粒一粒撿起來。那個爸爸看見你，摸摸後腦，把門關上了。", "en": "You go by the big family's house. A little girl picks up grain from the floor. Her dad sees you. He rubs his head and closes the door.", "next": "c-back"},
+    "c-back": {"type": "narration", "text": "你躲在水桶後面等。門開了，米菈的媽媽走出來，低頭看著那一小袋，看了好久，然後往你躲的地方看了一眼。她把袋子提進去了。你鬆了一口氣。", "en": "You hide behind a bucket. Mira's mother comes out. She looks at the sack for a long time. She takes it in. You feel better.", "next": "d01"},
+    "d01": {"type": "narration", "text": "中午，廣場上傳來鈴聲。叮鈴，叮鈴，走一走，停一停。你認得這個聲音。上一次聽見，是在大雪裡，左邊的山谷。", "en": "At noon, you hear a bell in the square. You know this sound. You heard it in the snow, on the mountain.", "next": "d02"},
+    "d02": {"type": "line", "speaker": "dragon", "expr": "surprised", "text": "是牠！牠自己走出來了！", "en": "It is that bell! It got out of the snow!", "next": "d03"},
+    "d03": {"type": "narration", "text": "一匹灰白色的馬在廣場中間繞圈子，鬃毛上掛滿小冰柱。牠走到布告板前面，停下來，好像快要想起什麼，又搖搖頭，再繞一圈。", "en": "A gray horse walks around and around. There is ice in its hair. It stops at the board. It almost knows something. Then it shakes its head and walks again.", "next": "d04"},
+    "d04": {"type": "narration", "text": "去年你救過一匹忘記路的信使馬，那匹是棕色的。這一匹比較老，額頭上有一塊白，背上的信袋印著衡塔的小秤。牠也是被白蝕咬掉了名字。", "en": "You helped a lost horse last year. That one was brown. This one is old and gray. Its bag has the mark of the Grain Tower. It lost its name, too.", "next": "d05"},
+    "d05": {"type": "line", "speaker": "sylvie", "text": "牠在山裡走了多久？蹄子都磨破了。……牠是替衡塔送信的，信還在背上。", "en": "How long did it walk in the mountains? Its feet are hurt. It has a letter from the Grain Tower!", "next": "d06"},
+    "d06": {"type": "narration", "text": "達克伸手去牽牠，牠嚇得站起來，前蹄差一點踢翻水桶。牠不認得這裡，也不認得人，只知道背上的東西很重要，誰都不可以拿。", "en": "Dirk puts out his hand. The horse kicks. It does not know this place. It only knows one thing. Nobody can take its bag.", "next": "d07"},
+    "d07": {"type": "line", "speaker": "sylvie", "expr": "determined", "text": "不要從後面靠近馬。你站到我旁邊來，牠脖子上的銅牌有字，你慢慢念給牠聽！", "en": "Never stand behind a horse. Come next to me. There are words on its neck. Read them slowly!", "next": "d08"},
+    "d08": {"type": "battle", "foe": "lost-courier-horse", "next": "d09"},
+    "d09": {"type": "narration", "text": "馬停下來了。牠用鼻子碰碰布告板，碰碰大秤的空架子，又碰碰你的手。然後牠跪下前腳，讓你把信袋拿下來，長長地吐了一口氣。", "en": "The horse stops. It touches the board with its nose. It touches your hand. Then it goes down on its knees. You can take the bag now.", "next": "d10"},
+    "d10": {"type": "narration", "text": "幼龍走過去，跟馬鼻子碰鼻子，嘰嘰咕咕說了一會兒。「牠說牠在雪裡聽見鈴聲，搖了三次。牠想走過來，可是忘了要先抬哪一隻腳。」", "en": "The dragon talks to the horse, nose to nose. \"It heard our bell in the snow,\" says the dragon. \"Three times. It wanted to come. But it did not know the way.\"", "next": "d11"},
+    "d11": {"type": "narration", "text": "你想起那天的山谷，那個鈴聲繞了一圈，又回到原來的地方。原來你們要找的回答，那時候就在十幾步外面，背在牠的背上。", "en": "You think of that day. The bell went around and around. The letter was there, so near to you. It was on the horse's back.", "next": "d12"},
+    "d12": {"type": "line", "speaker": "dirk", "text": "先給牠水，溫的！杭特，拿毯子來！……信上寫什麼？快念！", "en": "Warm water for the horse! Hunt, get a blanket! What does the letter say? Read it!", "next": "p02"},
+    "p02": {"type": "passage", "title": "晚了十二天的通知", "text": "十月二十九日\n七井礦場的各位：\n大秤送修，十一月來不及送回去。\n十一月初十，請你們自己推一個人看秤，先用礦場裡的小秤。\n麥子照舊，每戶一袋，以後每個月都會送。\n要是有不清楚的地方，請寫信來問。\n葛\n（信封外面寫著：急件，請在十一月以前送到。）", "glossary": [{"word": "急件", "meaning": "要趕快送到的信"}], "questions": [{"id": "m4-three-sacks-p02-1", "level": "retrieve", "prompt": "這封通知，本來應該在什麼時候送到？", "choices": ["十一月以前", "十一月初十中午", "十二月初十", "十月初十"], "answer": 0, "explanation": "信封外面寫著：「急件，請在十一月以前送到。」馬在雪裡迷路，到了十一月初十中午才走到。"}, {"id": "m4-three-sacks-p02-2", "level": "infer", "prompt": "哪一句話要是早一點知道，大家今天早上就不會那麼害怕？", "choices": ["「大秤送修，來不及送回去。」", "「先用礦場裡的小秤。」", "「以後每個月都會送。」", "「請寫信來問。」"], "answer": 2, "explanation": "大家搶，是因為怕這是最後一次。這一句說以後都會有，就不用怕了。"}, {"id": "m4-three-sacks-p02-3", "level": "evaluate", "prompt": "十月就有人問「下個月誰來秤」。那時候最好怎麼做？", "choices": ["等衡塔寫信來安排", "大家先坐下來商量好", "把領糧表抄得更大張", "請力氣大的人先搬"], "answer": 1, "explanation": "等別人安排，信可能會晚到。先一起商量好，就算信沒有來，大家也知道要怎麼做。"}], "next": "d13"},
+    "d13": {"type": "narration", "text": "你念完了。廣場上的人越來越多，沒有人歡呼，也沒有人說話。每個人都低著頭，好像在數自己的鞋帶有幾個洞。", "en": "You finish. There are many people now. Nobody shouts. Nobody talks. They all look at their shoes.", "next": "d14"},
+    "d14": {"type": "line", "speaker": "four-family", "text": "……每個月都會送。它要是早一天到就好了。我搬的時候，不知道後面不夠。我家六個人，我只想到這個。", "en": "It will come every month. Why did the letter not come one day sooner? I did not know. I only thought of my six.", "next": "d15"},
+    "d15": {"type": "narration", "text": "他說完，沒有人罵他，也沒有人說沒關係。大家一個一個走開了，走得很慢，跟早上不一樣。那張通知，沒有人伸手去貼。", "en": "Nobody shouts at him. Nobody says it is OK. They all walk away slowly. Nobody puts the letter on the board.", "next": "d16"},
+    "d16": {"type": "narration", "text": "你把通知貼上去，貼在「即日起停收」的旁邊。貼完，你站在那裡看。左邊的信是對的，你算的數目也是對的，每一個都對。", "en": "You put it up next to the first letter. You look at them. The letter was right. Your numbers were right, too. All of them.", "next": "d17"},
+    "d17": {"type": "narration", "text": "可是十六戶只有半袋。你翻遍手札，找不到哪一行寫錯了。", "en": "But sixteen houses have only half a sack. You look in your notebook. You cannot find the wrong line.", "next": "d18"},
+    "d18": {"type": "line", "speaker": "dragon", "expr": "sad", "text": "我們是不是要再繞廣場一圈，倒著繞，就會變回去？", "en": "Can we walk around the square again, the other way? Will it all go back?", "next": "d19"},
+    "d19": {"type": "narration", "text": "晚上，希爾薇替馬包好蹄子，坐到你旁邊。你問她，是不是你喊得不夠大聲。她說很大聲，她站在旁邊，耳朵到現在還在響。", "en": "That night, Sylvie sits next to you. \"Did I not shout loud enough?\" you ask. \"You were very loud,\" she says.", "next": "d20"},
+    "d20": {"type": "line", "speaker": "sylvie", "text": "你喊「照表」的時候，他們都聽見了。可是他們心裡在喊別的，喊得比你更大聲。", "en": "They heard you. But they heard something else, too. It was in their heads. It was louder than you.", "next": "d21"},
+    "d21": {"type": "narration", "text": "「喊什麼？」你問。希爾薇想了想，說她也不知道，你要去問他們。你沒有說話。你忽然發現，你在這裡住了兩個月，好像從來都是別人來問你。", "en": "\"What was it?\" you ask. \"I do not know,\" she says. \"Ask them.\" You think. For two months, people asked you things. You never asked them.", "next": "d22"},
+    "d22": {"type": "narration", "text": "睡覺以前，你又算了一件事。半袋是三十六瓢，米菈家有三個人，一天三瓢，可以吃十二天。下一次初十，還有三十天。", "en": "That night, you count again. Half a sack is thirty-six scoops. Three people eat three scoops a day. That is twelve days. The next grain comes in thirty days.", "next": "d23"},
+    "d23": {"type": "narration", "text": "第二天早上你打開門，門口放著一小袋麥子。是你送去的那一袋，繩子綁得好好的，尾巴往裡面塞，一粒也沒有少。", "en": "The next morning, you open your door. There is a little sack on the ground. It is yours. Mira's mother gave it all back.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "half-a-sack", "title": "最後一戶只剩半袋", "entry": "大秤送去修，沒有人看著，大家都怕這是最後一次。天還沒亮，有人搬走三袋，後面的人就跟著搶。我喊「照表」，沒有人停下來。排在最後面的米菈家只有半袋。通知中午才到，晚了十二天。我送去的麥子，第二天早上又回到我的門口。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "soup-jar"}]}
+  }
+}
