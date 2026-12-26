@@ -1,3 +1,5 @@
+import { gentleText } from './display.ts';
+import { scriptOf } from '../../src/ui/content.ts';
 import { expect, test } from 'bun:test';
 import '../../src/ui/packs-all.ts';
 import { SCENE } from '../../src/ui/art-list.ts';
@@ -59,5 +61,30 @@ test('安心抽題整題避讓，所有敵人、解咒和心石仍可抽題，�
     expect(practiceSet(bank)).toBe(bank);
     expect(available(image)).toBe(true);
     expect(JSON.stringify(image)).toBe(original);
+  } finally { setGentle(old); }
+});
+
+test('安心故事的替身與畫面相符，兩支槳的細絲、燈語和題目選項都還能判讀', async () => {
+  const old = gentle();
+  try {
+    setGentle(true);
+    for (const [id, key, word] of [['q3-crab-school','a01','竹籃'],['ch-g5-missing-word','c02','書刷']] as const) {
+      const node = scriptOf(id).nodes[key]!;
+      if (node.type !== 'narration') throw Error(id);
+      expect(gentleText(node.text)).toContain(word);
+    }
+    expect(gentleText('Where is the worm? We will go with you.')).toContain('Where is the brush?');
+    expect(gentleText('三長，兩短')).toBe('三長，兩短');
+    // 連同手札、提示和英文旁白檢查。若新增的篇章出現漏字，請逐句重看上下文。
+    for (const name of new Bun.Glob('**/*.json').scanSync('src/content')) {
+      const data = await Bun.file('src/content/' + name).json();
+      JSON.stringify(data, (key: string, v: unknown) => {
+        if (typeof v === 'string' && /蛛|spider|大書蟲|大蛾|補網蟹/i.test(v))
+          expect(gentleText(v),name).not.toMatch(/蛛|spider|大書蟲|大蛾|補網蟹/i);
+        if ((key === 'choices' || key === 'items') && Array.isArray(v) && v.every(x=>typeof x==='string'))
+          expect(new Set(v.map(gentleText)).size,name).toBe(new Set(v).size);
+        return v;
+      });
+    }
   } finally { setGentle(old); }
 });

@@ -1,3 +1,5 @@
+import { natureText } from './reading-nature.ts';
+import { shoreText } from './reading-shore.ts';
 import { trialLines } from './trials.ts';
 import { gentle } from './mode.ts';
 
@@ -11,6 +13,9 @@ export const familiar = new Set([
 ]);
 export function gentleBody(_id: string) { return 'chest-mimic-restored'; }
 const words: [string,string][] = [
+  ['住在舊書裡的蟲。蠹念ㄉㄨˋ','替舊書拂去灰塵的小刷子，有一根中空的刷柄。'],
+  ['蹲在屋簷或門樓上的怪獸石像','立在城門邊，替行人照路的小石塔。'],
+  ['「碰！」木門整扇飛了出來，一頭石頭做的大牛衝上大街。','木門嘎吱一響，一頭石頭做的大牛踏上了大街。'],
   ['錫杯怪','小錫杯'],['書要咬人時','大書快闔上時'],
   ['石牛衝得太快。擋住衝撞','石磨越轉越快。擋住石磨快轉'],
   ['騎士突刺時露出稻草','騎士揮旗時露出稻草'],
@@ -44,6 +49,7 @@ export function gentleText(text: string): string {
   if (!gentle()) return text;
   const line = trialLines.get(text);
   if (line) return line;
+  text = shoreText(natureText(text));
   for (const [from,to] of words) if (text.includes(from)) text = text.replaceAll(from,to);
   return text.replace(/蛛/g,'紡車');
 }

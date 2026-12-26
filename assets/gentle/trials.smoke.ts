@@ -33,7 +33,7 @@ test('安心試煉涵蓋五門十五層、八件解咒與禮甲。回到門前�
       expect(moves.heavy).not.toBe('彩線飛舞');
       expect(JSON.stringify(f)).toBe(original);
     }
-    for (const f of trials) expect(gentleUrl(foeSkin(f.id, 'tower-square'))).toBe(tokens.get('ink-wraith'));
+    for (const f of trials) expect(gentleUrl(foeSkin(f.id, 'tower-square'))).toBe(tokens.get('ink-wraith')!);
     setGentle(false);
     for (const f of [...echoes, ...trials]) {
       expect(gentleName(f.id, f.name)).toBe(f.name);
