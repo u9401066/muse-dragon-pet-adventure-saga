@@ -26,14 +26,14 @@ describe('先離開', () => {
     for (const type of ['ending', 'close'] as const) { const { s, id } = first(type); expect(page(s, id)).not.toContain('>先離開<'); }
   });
   test('會出題的檔案都用同一顆「先離開」；新增出題畫面要一起放', async () => {
-    // 戰鬥有自己的「離開・重來」；其餘三個是積木，由用它們的畫面負責離開
-    const own: Record<string, string> = { 'BattlePanel.tsx': '離開・重來', 'NameCall.tsx': '', 'Quiz.tsx': '', 'Hands.tsx': '', 'Coda.tsx': '' };
+    // 戰鬥有自己的「離開・重來」（battle/Leave.tsx）；其餘幾個是積木，由用它們的畫面負責離開
+    const own = ['battle/Question.tsx', 'NameCall.tsx', 'Quiz.tsx', 'Hands.tsx', 'Coda.tsx'], ui = `${import.meta.dir}/../src/ui`;
+    expect(await Bun.file(`${ui}/battle/Leave.tsx`).text()).toContain('離開・重來');
+    expect(await Bun.file(`${ui}/BattlePanel.tsx`).text() + await Bun.file(`${ui}/battle/Question.tsx`).text()).toMatch(/<Leave\b/);
     const missing: string[] = [];
-    for (const f of new Bun.Glob('**/*.tsx').scanSync(`${import.meta.dir}/../src/ui`)) {
-      const text = await Bun.file(`${import.meta.dir}/../src/ui/${f}`).text();
-      if (!/<(Choices|Hands|Reading)\b|className="tiles"/.test(text) || /<Leave\b/.test(text)) continue;
-      const name = f.split('/').at(-1)!, word = own[name];
-      if (word === undefined ? !/onLeave=/.test(text) : !text.includes(word)) missing.push(f);
+    for (const f of new Bun.Glob('**/*.tsx').scanSync(ui)) {
+      const text = await Bun.file(`${ui}/${f}`).text();
+      if (/<(Choices|Hands|Reading)\b|className="tiles"/.test(text) && !/<Leave\b|onLeave=/.test(text) && !own.includes(f)) missing.push(f);
     }
     expect(missing).toEqual([]);
   });
