@@ -3332,3 +3332,9 @@
 | `foes/leaning-wall-blank.webp` | 國一失名者，兩家中間那道牆（失名） | 768×640 WebP，透明背景 | 125532 | `e6e845400e6165b41d57430d42f024c328b1937d48aa8355c2e787b54479d580` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，石牆兩張臉都愁眉不展，薜荔攀上磚頭。 |
 | `foes/leaning-wall-charge.webp` | 國一失名者，兩家中間那道牆（蓄力） | 768×640 WebP，透明背景 | 126112 | `21eed81a6ed2dba24b6142b2d2d907c5873e58f5dd871cd8bd9dc4144857bfac` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，牆身歪斜，碎石滾下。 |
 | `foes/leaning-wall-restored.webp` | 國一失名者，兩家中間那道牆（復名） | 768×640 WebP，透明背景 | 136702 | `eca85ea8fe3a5c927ed83ae78436eab50470b76aa0bd4d8f2dc350cffe4c072a` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，磚石歸位，左右各添一把椅子。 |
+| `scenes/ch-g7-our-side-latch--t01.webp` | 國一章回頁，羅德的靴子先轉了彎，巴特的鍋裡坐著一隻青蛙 | 1080×720 WebP | 207840 | `5b717323649e5c43ffa52248f3aa7543ad67dc2099f2c71ab6527311dc391eb6` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
+| `scenes/m7-boot-circles--t01.webp` | 國一章回頁，關門前一圈靴印，哈根躲在石頭後面憋笑 | 1080×720 WebP | 208740 | `5f33b54d8f63151e015804f306cecb862ebd8400ae85f81952741aa07f63a41b` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
+| `scenes/m7-blank-slips--t01.webp` | 國一章回頁，山上石屋前，阿嬤隔空描著冊子上的字 | 1080×720 WebP | 215314 | `c6005d8a6424416fa71e5be1ad75194968763ff4679ced4f55c8d197948794bb` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
+| `scenes/m7-half-name--t01.webp` | 國一章回頁，關門只剩一道光，康拉裹著馬毯坐在石頭上 | 1080×720 WebP | 203764 | `c16c166321e6ce7b9cd9fabfeac9411c006ea8a9aa0d88b21087d56b4d0ba563` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
+| `scenes/ch-g7-sixth-chair--t01.webp` | 國一章回頁，老礦工舉起大鐵鎚，嘴裡塞了半條麵包 | 1080×720 WebP | 202516 | `a543ae7734f1286e3e06b649bccd4a541ddc8ef398c6457500d68f3caed0adfe` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
+| `scenes/ch-g7-wind-from-east--t01.webp` | 國一章回頁，燭匠街一盞一盞亮起來，連鴨子也上了車 | 1080×720 WebP | 215418 | `c15eaf1e9aab2a5515b62ca89c5ab82c440de0c762abc27d7cc6c6d4044a53db` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
