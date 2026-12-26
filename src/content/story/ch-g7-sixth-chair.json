@@ -1,0 +1,55 @@
+{
+  "chapterId": "ch-g7-sixth-chair",
+  "title": "五位塔主都來了",
+  "curriculum": [
+    "國 Ab-IV-3",
+    "社 公Ab-IV-1",
+    "綜 輔 Dc-IV-2"
+  ],
+  "status": "draft",
+  "gradeBand": [
+    7,
+    7
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "cast": {
+    "rose": "蘿絲"
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "二月一日，長明塔的門開了。大家從大街那一頭排到塔門口，都是來問事情的。葛蘭、伊蓮、瑪芮和羅德已經坐在裡面，還空著兩張椅子。",
+      "en": "On February 1, the tower door is open. People have come to ask questions. Four masters are inside. Two chairs are empty.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "抱歉，我來晚了。書很重，我自己背。……還有這一條紙，也是你們的。",
+      "en": "I am sorry I am late. The book is heavy, and I carried it myself. This strip of paper is for you, too.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "五條紙邊拼在一起，四邊都合得上。中間空著一塊，剛好是一頁的大小。大家看完那個洞，都轉過頭來看你。",
+      "en": "The five strips fit together. In the middle there is a hole, just as big as one page. Everyone looks at you.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "看他做什麼？先讓人家坐下。那張小凳子空著，坐那裡。",
+      "en": "Why are you all looking at him? Let him sit down first. That small stool is free.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "five-edges",
+      "title": "五條紙邊拼成一個洞",
+      "entry": "問塔日，五位塔主十六年來第一次坐在同一張桌子旁邊。賽勒斯把編年史背回來，也交出了最後一條紙邊。五條拼在一起，中間還是空的。我把灰渡五扇門上的字抄成五張紙，發給他們，一人一張。"
+    }
+  }
+}

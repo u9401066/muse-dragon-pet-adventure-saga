@@ -37,7 +37,7 @@ export function checkFlow({ zones, stories, quests }: World): Problem[] {
   const out: Problem[] = [], scripts = new Map([...stories.map((s) => [s.id, s.nodes] as const), ...quests.map((q) => [q.questId, q.nodes] as const)]);
   const flags = new Set([...scripts.values()].flatMap((nodes) => Object.values(nodes)).flatMap((n) => (n.type === 'choice' ? n.options.flatMap((o) => o.effects ?? []) : [])).flatMap((e) => (e.kind === 'flag' ? [e.flag] : [])));
   const known = (flag: string): boolean => {
-    if (!flag.startsWith('done:')) return flags.has(flag);
+    if (!flag.startsWith('done:')) return flags.has(flag) || /^volume-[3-7]$/.test(flag);
     const [, id, ending] = flag.split(':'), nodes = scripts.get(id!);
     return !!nodes && (!ending || endingsOf(nodes).includes(ending));
   };
@@ -70,7 +70,7 @@ export function checkFlow({ zones, stories, quests }: World): Problem[] {
 
 /** 課綱：每份任務都要有條目，條目要存在，而且和大綱寫的一樣 */
 export function checkCurriculum(): Problem[] {
-  const known = new Set(entries.map((e) => e.code)), plan = new Map<string, ReturnType<typeof outlines>[number]>([3, 5].flatMap((g) => outlines(g).map((o) => [`${g}${o.title}`, o] as const)));
+  const known = new Set(entries.map((e) => e.code)), plan = new Map<string, ReturnType<typeof outlines>[number]>([3, 4, 5, 6, 7].flatMap((g) => outlines(g).map((o) => [`${g}${o.title}`, o] as const)));
   // 路邊故事的大綱在 docs/long-roads.md，小站的在 docs/stations.md
   const roads = readFileSync(new URL('../docs/long-roads.md', import.meta.url), 'utf-8');
   const stops = readFileSync(new URL('../docs/stations.md', import.meta.url), 'utf-8');

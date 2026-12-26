@@ -44,7 +44,7 @@ export function Tasks({ save, here, onLead, reread, listen }: { save: SaveData; 
 
     <h3 className="head">有人想找你幫忙<small>{b.open.length} 件</small></h3>
     {b.open.length === 0 && <p className="soft">去過的地方，現在沒有人在等。</p>}
-    {b.open.map((t) => <div key={t.id} className="ask-for"><span><b>{t.giver}</b><small>{t.zone === here ? '就在這裡' : t.place}</small></span>{t.zone === here && t.object && <button type="button" className="quiet small" onClick={() => onLead(t, b.following ?? null)}>去問問看</button>}</div>)}
+    {b.open.map((t) => <div key={t.id} className="ask-for"><span><b>{t.giver ?? t.title}</b><small>{t.zone === here ? '就在這裡' : t.place}</small></span>{t.zone === here && t.object && <button type="button" className="quiet small" onClick={() => onLead(t, b.following ?? null)}>去問問看</button>}</div>)}
 
     {b.done.length > 0 && <details className="done"><summary><b>已經完成</b>　{b.done.reduce((n, z) => n + z.ids.length, 0)} 件</summary>
       {b.done.map((z) => <details key={z.zone}><summary>{z.name}　<small>委託 {z.side}／{z.all}</small></summary>

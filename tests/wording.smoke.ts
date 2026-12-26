@@ -60,7 +60,7 @@ const forThird = (f: string): boolean => {
   const [dir, name] = f.replace('src/content/', '').split('/') as [string, string?];
   if (f.startsWith('data/')) return false;
   if (dir === 'traces') return !FIVE_ZONES.some((z) => name === `${z}.json`);
-  return !/^(?:ch-g5|[mqwser]5-)/.test(name ?? '');
+  return !/^(?:ch-g[5-7]|[mqwser][5-7]-)/.test(name ?? '');
 };
 
 test('三年級讀得到的內容，都照十四年寫', () => {
