@@ -12,6 +12,7 @@ import m3ShipThatWaits from './m3-ship-that-waits.json';
 import m3SignGone from './m3-sign-gone.json';
 import m3SingingRoad from './m3-singing-road.json';
 import m3SixteenYearsLate from './m3-sixteen-years-late.json';
+import m3ThirtySteps from './m3-thirty-steps.json';
 import m3WalkingGriffin from './m3-walking-griffin.json';
 import m3WhatToWrite from './m3-what-to-write.json';
 import m5AiringDay from './m5-airing-day.json';
@@ -232,6 +233,7 @@ export const files: readonly unknown[] = [
   m3SignGone,
   m3SingingRoad,
   m3SixteenYearsLate,
+  m3ThirtySteps,
   m3WalkingGriffin,
   m3WhatToWrite,
   m5AiringDay,
