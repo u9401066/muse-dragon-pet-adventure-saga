@@ -1,6 +1,6 @@
 /** 天色只管光影，與答題限時、存檔、失名事件各自獨立。 */
 export const skies = [
-  ['auto', '跟著旅程變'], ['dawn', '清晨'], ['day', '白天'], ['dusk', '黃昏'], ['night', '夜晚'],
+  ['auto', '跟著旅程變'], ['dawn', '清晨'], ['day', '白天'], ['dusk', '黃昏'], ['night', '夜晚'], ['real', '跟著真正的時間'],
 ] as const;
 export type Sky = typeof skies[number][0];
 const hours = { dawn: 6.5, day: 12, dusk: 17.75, night: 23 };
@@ -12,11 +12,15 @@ const smooth = (n: number) => {
 
 export class Sun {
   mode: Sky = 'auto';
+  /** 最近一次算出的鐘點，右上角的小天空照這個畫 */
+  now: number = hours.dawn;
   private elapsed = 0;
   private reduced = false;
-  open(reduced: boolean) { this.elapsed = 0; this.reduced = reduced; }
+  open(reduced: boolean) { this.elapsed = 0; this.reduced = reduced; this.step(0, false, true); }
   /** 戶外前景每五分鐘走完一晝夜。切頁、停格都不補算。 */
-  step(ms: number, still: boolean, paused: boolean): number {
+  step(ms: number, still: boolean, paused: boolean): number { return (this.now = this.hour(ms, still, paused)); }
+  private hour(ms: number, still: boolean, paused: boolean): number {
+    if (this.mode === 'real') { const d = new Date(); return d.getHours() + d.getMinutes() / 60; }
     if (this.mode !== 'auto') return hours[this.mode];
     if (still || this.reduced) return hours.day;
     if (!paused && ms > 0) this.elapsed = (this.elapsed + Math.min(100, ms)) % (24 * hourMs);

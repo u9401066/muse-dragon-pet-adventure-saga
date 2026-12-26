@@ -192,8 +192,10 @@ export class Realm {
     const i = at(s); return { mouth: line[i]!, end: [line[i]![0], line[i]![1] + side * 6] };
   }
   /** 離水至少 margin 的陸地，不在白蝕裡 */
-  dryLand(x: number, y: number, margin = 0): boolean {
-    return this.land.has(x, y) && !this.tarn.has(x, y) && !this.coast.near(x, y, margin || 0.01) && !this.rivers.near(x, y, HALF.river + margin) && this.fade(x, y) < 0.02;
+  dryLand(x: number, y: number, margin = 0): boolean { return this.dryGround(x, y, margin) && this.fade(x, y) < 0.02; }
+  /** 是不是陸地，不管白霧蓋住了沒有 */
+  dryGround(x: number, y: number, margin = 0): boolean {
+    return this.land.has(x, y) && !this.tarn.has(x, y) && !this.coast.near(x, y, margin || 0.01) && !this.rivers.near(x, y, HALF.river + margin);
   }
   private crossings(): Bridge[] {
     const out: Bridge[] = [];

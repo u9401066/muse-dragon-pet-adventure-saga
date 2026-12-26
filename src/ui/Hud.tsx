@@ -4,6 +4,7 @@ import { bearing } from '../engine/map.ts';
 import { type Aims, wayTo } from './aims.ts';
 import { kingdom, zones } from './content.ts';
 import { stopOf } from './flow.ts';
+import { SkyDial } from './SkyDial.tsx';
 import { MiniMap } from './TownMap.tsx';
 import type { Play } from './usePlay.ts';
 import type { Travel } from './world/link.ts';
@@ -15,7 +16,7 @@ const wayFrom = (travel: Travel | null, aims: Aims | null) => (travel ? bearing(
 /** 大地圖上的下一步 */
 export const routeOf = (travel: Travel | null, aims: Aims | null) => (aims ? wayTo(aims, wayFrom(travel, aims)?.dir) : undefined);
 
-export function Hud({ play: { shelf, walk, trip, pages, aims } }: { play: Play }) {
+export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play: Play }) {
   const { book, save, refresh } = shelf, { world, where, zone, near, place, guiding, travel, fps } = walk, { explored, pins } = trip, { turn } = pages;
   const { aim, guide, heading, about } = aims ?? {}, way = wayFrom(travel, aims);
   const town = <>{about && <i className={about.side ? 'tag side' : 'tag'}>{about.side ? '委託' : '主線'}</i>}{aim?.objective ?? aims?.onward ?? ''}</>;
@@ -35,6 +36,7 @@ export function Hud({ play: { shelf, walk, trip, pages, aims } }: { play: Play }
       </div>
       {save && where === 'zone' && <MiniMap zone={trip.view(zone)} points={explored.current} pins={pins}
         onTrace={(p) => { explored.current = p; refresh(); }} onOpen={() => turn('town')} />}
+      <SkyDial onTell={notice.tell} />
       <div className="whisper">
         {where === 'kingdom' && travel &&
           <small>北緯 {degree(travel.lat)}　{travel.lon < 0 ? '西' : '東'}經 {degree(travel.lon)}　{travel.terrain}</small>}

@@ -17,6 +17,12 @@
 .mini { position: absolute; right: -54px; top: calc(100% + 6px); width: 92px; height: 92px; padding: 0; background: #ecdcb4; border: 2px solid var(--ink); border-radius: 6px; box-shadow: 0 2px 6px #0004; overflow: hidden; }
 .mini canvas { display: block; width: 100%; height: 100%; }
 .mini span { position: absolute; inset: auto 0 0; font: 700 12px/1.5 var(--sans); color: #fff6dc; background: #3a1c0db8; }
+/* 小天空：小地圖下面；大地圖沒有小地圖，就在齒輪下面 */
+.sky { position: absolute; right: -54px; top: calc(100% + 6px); display: grid; width: 92px; padding: 0; color: #fff6dc; background: #3a1c0d; border: 2px solid var(--ink); border-radius: 6px; box-shadow: 0 2px 6px #0004; overflow: hidden; } .mini + .sky { top: calc(100% + 104px); }
+.sky svg { display: block; width: 100%; background: linear-gradient(#5d9bd0, #cfe6ee); transition: background .6s; } .sky svg.dawn { background: linear-gradient(#7f9cc8, #f6c790); } .sky svg.dusk { background: linear-gradient(#6b5a94, #f0915a); } .sky svg.night { background: linear-gradient(#141c40, #39437a); }
+.sky .way { fill: none; stroke: #fff8; stroke-width: 1; stroke-dasharray: 2 3; } .sky .star { fill: #fff; opacity: .8; }
+.sky .sun circle { fill: #ffd34d; } .sky .sun circle:first-child { opacity: .4; } .sky .moon circle { fill: #2a3158; } .sky .moon path { fill: #fff6cf; } .sky .moon.pale { opacity: .6; } .sky .moon.pale circle { opacity: 0; }
+.sky time { font: 700 14px/1.55 var(--sans); font-variant-numeric: tabular-nums; }
 .phone :is(.toast.under, .sealed) { top: calc(var(--top) + 68px); }
 
 /* 底部列：左邊旅伴，右邊三到四顆按鈕。面板打開時仍在原位 */
@@ -65,6 +71,7 @@
 @media (max-height: 520px) and (min-width: 416px) {
   .phone .hud:has(.mini) { right: 130px; }
   .hud .mini { top: -2px; right: -68px; width: 62px; height: 62px; } .mini span { display: none; }
+  .hud .sky, .hud .mini + .sky { top: calc(100% + 6px); }
   .phone .act { max-width: 300px; min-height: 44px; }
   .phone .walk-tip { bottom: calc(var(--dock) + 56px); }
 }

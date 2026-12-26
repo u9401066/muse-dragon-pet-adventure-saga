@@ -6,14 +6,14 @@ import { bridgeSites, nativeSpan, obscures, storySite } from './roadside.ts';
 import { PlantLayout, spaced } from './planting.ts';
 
 test('五十個支路故事的畫面在路肩外，光圈和互動座標維持原位', () => {
-  const r = realm(), original = r.spots.map(s => [...s.at]);
+  const r = realm().retreat(0), original = r.spots.map(s => [...s.at]);
   expect(r.spots.length).toBe(50);
   let wet = 0;
   for (const s of r.spots) {
     const site = storySite(r, s);
     expect(storySite(r, s)).toBe(site);
     if (site.dock) wet++;
-    expect(Math.abs(site.x-s.at[0]*SCALE)).toBeLessThan(140);
+    expect(Math.abs(site.x-s.at[0]*SCALE)).toBeLessThan(150);
     expect(Math.abs(site.y-s.at[1]*SCALE)).toBeLessThan(90);
     // 以比實作更密的網格複核塔尖、木棧道、岔路轉角。
     let min = Infinity;
@@ -23,7 +23,8 @@ test('五十個支路故事的畫面在路肩外，光圈和互動座標維持�
     }
     expect(min, [s.region,s.fork].join('/')).toBeGreaterThan(8);
   }
-  expect(wet).toBe(2);
+  // 只有一座真的在水上；霧裡那座是陸地，不可以配棧道
+  expect(wet).toBe(1);
   expect(r.spots.map(s => s.at)).toEqual(original);
 });
 

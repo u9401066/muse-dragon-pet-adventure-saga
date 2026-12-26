@@ -5,16 +5,17 @@ import type { Growth } from '../../../src/ui/world/land.ts';
 export const nativeSpan = (requested: number, source: number) => Math.min(requested, source / 1.28);
 export const lowPlant = (key: string) => ['rock-a','rock-b','reed','fern','tea'].includes(key);
 
-/** 故事只移動圖，路尾的光圈與觸發點保持不動。以 12 像素網格核對完整圖幅。 */
+/** 故事只移動圖，路尾的光圈與觸發點保持不動。以 12 像素網格核對完整圖幅。
+ * 位置只算一次，所以看的是土地本身，不看白霧退到哪裡。 */
 const positions = new WeakMap<Realm, Map<Spot, ReturnType<typeof locate>>>();
 function locate(r: Realm, s: Spot) {
   const x = s.at[0] * SCALE, y = s.at[1] * SCALE;
-  const dry = r.dryLand(...s.at,.15);
+  const dry = r.dryGround(...s.at,.15);
   const width = dry ? 168 : 112;
   const offsets = [0,-24,24,-48,48,-72,72,-96,96,-112,112,-128,128,-144,144,-160,160];
   for (const dy of [-56,-72,-88,-40,-24,0,16,32,-104]) for (const dx of offsets) {
     const u = x + dx, v = y + dy;
-    if (dry && ![-66,0,66].every(a => r.dryLand((u+a)/SCALE,v/SCALE,.05))) continue;
+    if (dry && ![-66,0,66].every(a => r.dryGround((u+a)/SCALE,v/SCALE,.05))) continue;
     let clear = true;
     for (let i = 0; clear && i <= 14; i++) for (let j = 0; clear && j <= 12; j++)
       clear = r.verge((u+width*(i/14-.5))/SCALE, (v+4-j*width/14)/SCALE,1)*SCALE >= 14;

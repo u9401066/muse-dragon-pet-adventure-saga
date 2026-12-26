@@ -25,7 +25,7 @@ test('減少動態時可手選四種天色，選回隨旅程時仍為白天', ()
   const clock = new Sun();
   for (const reduced of [false,true]) {
     clock.open(reduced);
-    for (const [mode] of skies) {
+    for (const [mode] of skies.filter(([m]) => m !== 'real')) {
       clock.mode = mode;
       const t = clock.step(0, !reduced, false);
       expect(clock.step(100, !reduced, false)).toBe(t);
