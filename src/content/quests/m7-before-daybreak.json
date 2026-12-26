@@ -1,0 +1,631 @@
+{
+  "questId": "m7-before-daybreak",
+  "title": "碼頭上念一百二十一個名字",
+  "curriculum": [
+    "國 Cb-IV-1",
+    "社 公Bc-IV-1",
+    "藝 表 E-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 9,
+  "status": "published",
+  "zone": "greyford",
+  "giver": "汀娜",
+  "note": "碼頭上站著一百二十一盞燈。汀娜把名冊交給你，請你念。",
+  "needs": [
+    "done:m7-late-ferry"
+  ],
+  "cast": {
+    "granny-ink": "汀娜",
+    "edd": "埃德",
+    "bread-girl": "炘妮"
+  },
+  "beats": [
+    {
+      "object": "tina",
+      "at": "a01",
+      "until": "b01",
+      "objective": "汀娜坐在門檻上，膝蓋上有一本簿子。去找她"
+    },
+    {
+      "object": "quay-boat",
+      "at": "b01",
+      "until": "c01",
+      "objective": "帶著名冊去碼頭。一個一個念，念完一個要等一等"
+    },
+    {
+      "object": "ada7",
+      "at": "c01",
+      "until": "d01",
+      "objective": "還有兩盞燈沒有熄。去艾妲旁邊"
+    },
+    {
+      "object": "flag-pole",
+      "at": "d01",
+      "objective": "天亮了。去旗桿那裡看看大家"
+    }
+  ],
+  "changes": [
+    {
+      "object": "quay-boat",
+      "talk": [
+        "船舷上刻著十五道。最後一道是新的。",
+        "埃德在旁邊鋸木頭，要造一條新渡船。他說第三塊板子，這次要補正。"
+      ]
+    },
+    {
+      "object": "stopped-bucket",
+      "talk": [
+        "木板上寫著：「等滿一日一夜。」底下又添了一行：「滿了。可以打水，可以晒衣服了。赫姆看過，也問過簿子。」"
+      ]
+    },
+    {
+      "object": "bread-window",
+      "talk": [
+        "窗口的木板推上去了。紙條寫著：「今天四十三個。沒有帶錢，先記著。」"
+      ]
+    },
+    {
+      "object": "roll-desk",
+      "talk": [
+        "名冊攤在最後一頁。第三百一十二個寫著：小八，一月五日清早生。下面還有一個小圓圈。"
+      ]
+    },
+    {
+      "object": "ada7",
+      "talk": [
+        "「天光進前，逐家轉來。」她一邊刷木板一邊唱，唱完四句，從頭再唱。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "汀娜坐在名冊人家的門檻上，膝蓋上放著一本新縫的簿子，用的是跟晒衣繩借來的那截線。封面沒有字。她看見你，往旁邊坐過去一點，讓你也坐下。小龍擠在你們中間。",
+      "en": "Tina sat on her doorstep with a new book on her knees. She had sewn it herself with a bit of clothesline. There was nothing on the cover. She moved over so you could sit down, and the dragon squeezed in between.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "一百二十一張，一張一個人。從前只有左半邊，今天下午我把右半邊都補上了。",
+      "en": "One hundred and twenty-one slips, one for each person. I only ever had the left half of each name. This afternoon I wrote in the rest.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你翻開來。紙片大大小小，有的寫在菜單背面，有的寫在書塔的廢紙上。左半邊是舊的墨水，已經變成咖啡色，右半邊是黑的，還聞得到墨的味道。每一個名字，中間都有一條看得出來的縫。",
+      "en": "You opened it. The slips were all sizes. Some were written on old menus. The left half of every name was brown with age, and the right half was fresh and black. You could see where the two halves met.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "passage",
+      "title": "名冊的最後一頁",
+      "text": "（這一頁的人，名字旁邊都不一樣，汀娜把他們放在一起。）\n\n達里　　學堂。椅子都是他修的，沒有一張是平的。\n莫利　　看燈。\n哥頓、愛佳　　藍門隔壁。走不動，坐著替全坡的人剝豆子。\n曼達　　送牛奶。她的狗見到人就撲。\n利恩　　補鞋。\n多蘿　　種豆子。替她剝豆子的人，豆子都偷吃。\n帕拉　　養蜂。冬天把蜂箱搬進屋子，自己睡走廊。\n席德　　耳朵不好。你跟他講什麼，他都說好。\n尚恩　　鋸木頭。那棵柳樹是他鋸的，鋸完坐在樹樁上，坐到天黑。\n諾耶、卡蜜　　十二月才結婚。喜糖我還有一顆。\n布蕾　　養貓。貓叫什麼名字，她不肯說。\n薇妮　　嫁來的那天下大雨，自己撐船來的。\n賀伯\n\n（賀伯的旁邊沒有寫字。有一個墨點，暈開來，有一粒米那麼大。）",
+      "glossary": [
+        {
+          "word": "喜糖",
+          "meaning": "結婚的時候，請大家吃的糖"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-before-daybreak-a04-1",
+          "level": "retrieve",
+          "prompt": "哪一個人把蜂箱搬進屋子，自己睡走廊？",
+          "choices": [
+            "曼達",
+            "帕拉",
+            "多蘿",
+            "尚恩"
+          ],
+          "answer": 1,
+          "explanation": "「帕拉　　養蜂。冬天把蜂箱搬進屋子，自己睡走廊。」"
+        },
+        {
+          "id": "m7-before-daybreak-a04-2",
+          "level": "infer",
+          "prompt": "賀伯旁邊只有一個墨點。最可能是怎麼來的？",
+          "choices": [
+            "汀娜的筆壞了，墨水自己漏出來",
+            "汀娜不認識他，沒有事情可以寫",
+            "筆放在紙上停了很久，沒有寫下去",
+            "別人翻簿子的時候，不小心弄髒的"
+          ],
+          "answer": 2,
+          "explanation": "墨點會暈開到一粒米那麼大，要筆尖停在那裡一陣子。別人她都寫得出一句，輪到自己的兒子，她把筆放下去，又拿起來了。"
+        },
+        {
+          "id": "m7-before-daybreak-a04-3",
+          "level": "interpret",
+          "prompt": "汀娜把薇妮和賀伯放在最後兩行。依你看，哪一個說法最合理？",
+          "choices": [
+            "他們住得最高，名冊照房子的高低排",
+            "最後一趟船是他們划的，別人都先走了",
+            "她寫到最後才發現，忘了寫這兩個人",
+            "她希望大家快一點念完，不要念到他們"
+          ],
+          "answer": 1,
+          "explanation": "門上寫著，汀娜上船了，他們再去接隔壁的兩個。他們讓了四次位子，每次都說下一趟。汀娜照著他們自己排的次序寫。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "我在屋子裡練過了。我從頭念，念到洛姆就念不下去。那天他站起來說，阿嬤妳坐。……我就坐了。",
+      "en": "I tried it by myself, inside. I got as far as Lom and I could not go on. That day he stood up and said, \"Sit here, Granny.\" And I sat down.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "她把簿子放到你手上，自己的手壓在上面，壓了一下才拿開。「不用念得好聽，」汀娜說，「念對就好。念完一個，要等一等，人家在應你，你不要搶。」",
+      "en": "She laid the book in your hands and kept her own on top of it a moment longer. \"It does not have to sound nice,\" said Tina. \"It has to be right. After each one, wait. They are answering you. Do not hurry them.\"",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "tale",
+      "title": "碼頭上的一百二十一盞燈",
+      "text": "你捧著名冊走下石階。\n\n碼頭上站滿了人。燈從旗桿底下排起，繞過水井，一直排到水邊，每一盞都提在差不多一個人的手那麼高的地方。有的低一點，提的人大概彎著腰。有兩盞靠得很近，有三盞擠成一排，還有一盞老是晃來晃去，站不住。燈後面的人影淡淡的，看得見身體後面的石頭，看不清楚臉。\n\n有一條狗從影子中間跑過去，沒有聲音。\n\n小龍一步也沒有往後退。牠從三年級到現在，看過很多奇奇怪怪的東西，每一次都先躲到你背後，再探出頭來。這一次牠站在你前面，尾巴垂下來，抬著頭，一盞一盞看過去。\n\n「他們沒有要嚇人。」小龍說，「他們在排隊。」\n\n石階旁邊多了一條船。寬寬的，平平的，坐得下二十七個人，船頭繫繩子的木樁磨得發亮。河水停在它的四周，一點波紋也沒有。\n\n「我的船。」埃德說。他的帽子掉在地上，他沒有撿，「第三塊板子是我自己補的，補歪了。繩子斷了以後，我把它留在對岸。」\n\n「它不在對岸。」珂拉說，「我在那邊住了十八年，它早就不在了。」\n\n埃德走下兩級石階，伸手去摸船舷，手停在離木頭一根手指寬的地方，又收回來。\n\n來接他們的人站在另外一邊。三十個走路進來的，十幾個今天晚上坐船來的，誰也沒有提高聲音，兩邊的人隔著一條走道，你看我，我看你。巴特認出一盞燈，那盞燈把手旁邊纏著一圈白布，是他表哥的纏法。他舉起手，揮到一半，不知道該不該揮，就停在半空中。那盞燈也抬高了一點。\n\n你翻開第一頁，看見汀娜把一百二十一個名字分成四疊，跟她五年來每天夜裡寫的一模一樣。三點水的四十七張，木字邊的三十八張，火字邊的二十一張，剩下的十五張。\n\n你的嘴巴乾乾的。你想起二年級第一次上臺念課文，念錯一個字，全班都笑了。\n\n「我要是念錯呢？」你問小龍。\n\n「那就再念一次啊。」小龍說。牠走到碼頭的尾端，坐下來，仰起頭，吐出一小口火，含在嘴邊，照著你的簿子，「我不替他們背了。牠們……他們的名字，你們自己念。我負責亮。」",
+      "glossary": [
+        {
+          "word": "船舷",
+          "meaning": "船的兩邊"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "四疊名字，你要從哪一疊念起？",
+      "options": [
+        {
+          "text": "三點水的那一疊，水邊街的人最多。",
+          "next": "w1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pile-water"
+            }
+          ]
+        },
+        {
+          "text": "木字邊的那一疊，木匠巷的人最多。",
+          "next": "m1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pile-wood"
+            }
+          ]
+        },
+        {
+          "text": "火字邊的那一疊，窯火坊和麵包店。",
+          "next": "f1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pile-fire"
+            }
+          ]
+        },
+        {
+          "text": "最後那一疊，每個人都不一樣。",
+          "next": "h1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pile-hill"
+            }
+          ]
+        }
+      ]
+    },
+    "w1": {
+      "type": "order",
+      "prompt": "名冊上寫著：沐恩、浦恩、湘娜、洛姆、溫妮、溫德。照著念，念完一個，等一等，再念下一個。",
+      "items": [
+        "沐恩",
+        "浦恩",
+        "湘娜",
+        "洛姆",
+        "溫妮",
+        "溫德"
+      ],
+      "hint": "照名冊的次序，一個一個來",
+      "explanation": "念到一個，就有一盞燈上下動一動，熄了，船身往下沉一點點。溫妮和溫德一定要連著念，中間停久了，另外一盞會跳起來。",
+      "next": "w2"
+    },
+    "w2": {
+      "type": "narration",
+      "text": "念到浦恩和湘娜，珂拉往前走了一步。「餅我吃了，」她說，「我到家了，門可以關了。」兩盞燈靠在一起，過了好幾拍才熄。",
+      "en": "At \"Poole\" and \"Shana,\" Cora stepped forward. \"I ate the flatbread,\" she said. \"I am home now. You can close the door.\" The two lamps leaned together. It was some time before they went out.",
+      "next": "w3"
+    },
+    "w3": {
+      "type": "order",
+      "prompt": "名冊上寫著：潘恩、津妮、津特、漢默、洛倫、洛嘉。照著念，念完一個，等一等，再念下一個。",
+      "items": [
+        "潘恩",
+        "津妮",
+        "津特",
+        "漢默",
+        "洛倫",
+        "洛嘉"
+      ],
+      "hint": "不用快。看見燈熄了，再念下一個",
+      "explanation": "漢默的燈先往波莉那邊走，走錯了，又走回來。津特的燈等著津妮，兩盞一起熄的。",
+      "next": "w4"
+    },
+    "w4": {
+      "type": "narration",
+      "text": "念到洛嘉，赫姆把帽子拿下來。「板子我擦乾淨了。」他說，「明天早上我來量，妳睡晚一點。」最邊邊那盞燈站得直直的，點了一下頭。",
+      "en": "At \"Loga,\" Hemm took off his hat. \"I wiped the board clean,\" he said. \"I will read the water tomorrow. You sleep in.\" The lamp at the very end stood up straight and gave one nod.",
+      "next": "b03"
+    },
+    "m1": {
+      "type": "order",
+      "prompt": "名冊上寫著：楠娜、桂妮、格爾、樺娜、柏特、榛妮。照著念，念完一個，等一等，再念下一個。",
+      "items": [
+        "楠娜",
+        "桂妮",
+        "格爾",
+        "樺娜",
+        "柏特",
+        "榛妮"
+      ],
+      "hint": "照名冊的次序，一個一個來",
+      "explanation": "念到楠娜，這一邊有七個人舉起手來，說我是她接生的。念到格爾，你自己接了一句：「羊很好，安塞每天都有數。」",
+      "next": "m2"
+    },
+    "m2": {
+      "type": "narration",
+      "text": "念到樺娜，小蘆擠到最前面。「白線我買了！」她說，「買了一軸，我……我都拿去替人家補衣服了。」那盞燈在她面前停了一下，照照她的袖口，看縫得密不密。",
+      "en": "At \"Hannah,\" Little Reed pushed to the front. \"I bought the white thread!\" she said. \"But I used it all, mending clothes for people.\" The lamp stopped and shone on her cuff, as if to check the stitches.",
+      "next": "m3"
+    },
+    "m3": {
+      "type": "order",
+      "prompt": "名冊上寫著：松尼、松雅、柯森、柯蒂、柯曼、柏莎。照著念，念完一個，等一等，再念下一個。",
+      "items": [
+        "松尼",
+        "松雅",
+        "柯森",
+        "柯蒂",
+        "柯曼",
+        "柏莎"
+      ],
+      "hint": "不用快。看見燈熄了，再念下一個",
+      "explanation": "松尼的燈一高一低，少了一隻鞋的人走路就是這樣。約恩說，鞋撿到了，兩隻都放在你家門口。",
+      "next": "m4"
+    },
+    "m4": {
+      "type": "narration",
+      "text": "念到柯森、柯蒂和柯曼，柯爾在屋頂上喊：「水草我翻好了，另外一半也翻了！」他站得太高，三盞燈都抬起來看他，看了好一下，好像在叫他下來。",
+      "en": "At \"Corson,\" \"Cordy,\" and \"Colman,\" Cole shouted from the roof, \"I turned the river grass! The other half, too!\" All three lamps lifted to look at him, for quite a while. They seemed to want him down.",
+      "next": "b03"
+    },
+    "f1": {
+      "type": "order",
+      "prompt": "名冊上寫著：燁利、燁娜、燁安、炳恩、炳娜、炘達。照著念，念完一個，等一等，再念下一個。",
+      "items": [
+        "燁利",
+        "燁娜",
+        "燁安",
+        "炳恩",
+        "炳娜",
+        "炘達"
+      ],
+      "hint": "照名冊的次序，一個一個來",
+      "explanation": "燁利的燈上沾著白白的東西，是麵粉。燁娜把它往旁邊推了推，讓它亮一點。炳恩那盞燈有一邊高，提的人故意的。",
+      "next": "f2"
+    },
+    "f2": {
+      "type": "narration",
+      "text": "念到燁安，炘妮站在你旁邊，兩手插腰。「船上沒有老鼠！」她說，「我找了一個晚上！」那盞燈抖個不停，她看了一下，才看出來，他在笑。她罵不下去了。",
+      "en": "At \"Yan,\" Shinny put her hands on her hips. \"There were no mice on that boat!\" she said. \"I looked all night!\" The lamp shook and shook. Then she saw that he was laughing, and she could not go on being angry.",
+      "next": "f3"
+    },
+    "f3": {
+      "type": "order",
+      "prompt": "名冊上寫著：炯恩、炯特、煒恩、煒娜、燦德、燦莎。照著念，念完一個，等一等，再念下一個。",
+      "items": [
+        "炯恩",
+        "炯特",
+        "煒恩",
+        "煒娜",
+        "燦德",
+        "燦莎"
+      ],
+      "hint": "不用快。看見燈熄了，再念下一個",
+      "explanation": "窯火坊的人習慣排成一排傳東西，一盞熄了，下一盞才亮一亮，再熄，火光就這樣傳到船上去。",
+      "next": "f4"
+    },
+    "f4": {
+      "type": "narration",
+      "text": "念完燦德和燦莎，拉斯說，那年冬天他們每天送一車熱磚頭上坡，給老人家放在腳邊。他說完，去摸摸自己帶來的鍋子，看湯還熱不熱。",
+      "en": "After \"Chad\" and \"Chanda,\" Lars said they had sent a cart of hot bricks up the hill every day that winter, for the old people's feet. Then he went to see if the soup in his own pot was still warm.",
+      "next": "b03"
+    },
+    "h1": {
+      "type": "order",
+      "prompt": "名冊上寫著：達里、莫利、哥頓、愛佳、曼達、利恩。照著念，念完一個，等一等，再念下一個。",
+      "items": [
+        "達里",
+        "莫利",
+        "哥頓",
+        "愛佳",
+        "曼達",
+        "利恩"
+      ],
+      "hint": "照名冊的次序，一個一個來",
+      "explanation": "念到曼達，有一條黃狗從影子裡跑出來，在你腿上撲了一下，什麼也沒有碰到，只有一點涼。牠跑回去，跟著那盞燈上船了。",
+      "next": "h2"
+    },
+    "h2": {
+      "type": "narration",
+      "text": "念到達里，艾德溫舉手，像在學堂裡一樣，喊：「到！」念到莫利，尼可在燈臺上回答，喊得很大聲：「第四級還會響！我不修它！」",
+      "en": "At \"Darry,\" Edwin put up his hand, just as he used to in class, and called, \"Here!\" At \"Morley,\" Nico shouted down from the tower, \"The fourth step still creaks! I am not going to fix it!\"",
+      "next": "h3"
+    },
+    "h3": {
+      "type": "order",
+      "prompt": "名冊上寫著：多蘿、帕拉、席德、尚恩、諾耶、卡蜜。照著念，念完一個，等一等，再念下一個。",
+      "items": [
+        "多蘿",
+        "帕拉",
+        "席德",
+        "尚恩",
+        "諾耶",
+        "卡蜜"
+      ],
+      "hint": "不用快。看見燈熄了，再念下一個",
+      "explanation": "席德的燈動也不動。小龍想起來他耳朵不好，跑過去，用嘴型說了一次，那盞燈馬上點點頭，說好。",
+      "next": "h4"
+    },
+    "h4": {
+      "type": "narration",
+      "text": "念到諾耶和卡蜜，汀娜從口袋裡摸出一顆糖，紅紙包的，放在船頭。兩盞燈走過去，亮了亮，一起熄了。糖還在那裡，紙沒有動。",
+      "en": "At \"Noah\" and \"Cammie,\" Tina found a candy in her pocket, wrapped in red paper, and put it on the bow. The two lamps went past it, brightened, and went out together. The candy was still there.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "念完第十二個，你的嗓子啞了。下一個字已經到了嘴邊，出來的只有氣。你怕念錯，又怕他們等太久，兩隻手把簿子捏出了摺痕。有人從旁邊伸手過來，把簿子的另外一邊托住。",
+      "en": "After the twelfth name your voice was gone. You had the next one ready, but only air came out. You were afraid of getting it wrong, and afraid of keeping them waiting. Then someone reached over and took the other side of the book.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "換我。你去喝湯。……我會等他們應完，我數過一百九十一個人，我知道不能跳。",
+      "en": "My turn. Go and have some soup. I will wait for each of them. I counted one hundred and ninety-one people last year. I know you cannot skip.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "branch",
+      "if": {
+        "flag": "pile-water"
+      },
+      "then": "b07",
+      "else": "b06"
+    },
+    "b06": {
+      "type": "tale",
+      "title": "蒂莉念水邊街的人",
+      "text": "蒂莉念第一個的時候太大聲了，全碼頭都嚇了一跳。她縮縮脖子，把聲音改小。\n\n「沐恩。」\n\n最前面那盞燈上下動了一動。\n\n「今天沒有風，伯伯。」洛伊說，「哪裡都沒有來。」\n\n那盞燈好像想了想，熄了。船身往下沉了一點點，有人坐上去了。\n\n「浦恩。湘娜。」\n\n兩盞燈靠得好近。珂拉往前走了一步。「餅我吃了，」她說，「我到家了，門可以關了。」\n\n蒂莉念這兩個名字念得特別清楚。那是她外公和外婆，她今天才知道。\n\n「洛姆。」\n\n「船借你划，」埃德說，「歌就不要唱了。」\n\n「溫妮，溫德。」\n\n她一口氣連著念，中間停久了，另外一盞會跳起來。後面是潘恩，他每年春天都要把自己的船漆一次，漆到船比別人的重。津妮和津特是雙胞胎，津特的鞋帶到十九歲都還是津妮綁的，兩盞燈一起走，一起熄。\n\n「漢默。」\n\n這盞燈往波莉那邊走，走錯了，又走回來。這邊有人笑出聲音，趕快摀住嘴巴，後來就不摀了。\n\n「洛倫。洛嘉。」\n\n洛倫是洛嘉的哥哥，他提燈照著路，讓妹妹走前面。赫姆把帽子拿下來。\n\n「板子我擦乾淨了。」他對那盞燈說，「明天早上我來量，妳睡晚一點。」",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "tale",
+      "title": "三個把手的那一家",
+      "text": "「海莓，海頓，海雯。」蒂莉念。\n\n三盞燈排成一排，誰也不肯讓誰先走。珂拉說，她們在家也是這樣，門上三個把手，三個人一起轉，門就卡住了，要喊人去開。\n\n「波莉。波比。」波比最愛釣魚，釣到了都放掉，回家說今天沒有魚。「沙夏，沙林。」赫姆說這兩個人唱歌好聽，洗衣服的時候，隔壁會把窗戶打開。「沃頓，沃莉。」走石階一定要牽手，牽了五十年，後來是誰扶誰，已經看不出來了。\n\n「泊文，泊亞。」\n\n埃德低頭看看自己手上繩子的結。「這個結是泊文教我的。」他說，「他說，要綁得牢，也要讓人家解得開。」\n\n「汀恩。」汀娜聽到，哼了一聲。那是她堂哥，他一輩子都說，汀娜的名字是抄他的。「汐娜，汐亞。」她們撿貝殼，排在窗臺上，照大小排，不准人家動。「洋恩。」洋恩每年都說要去看海。划船到海邊只要半天，他每年都說，明年。\n\n「浦莎。浩爾。」\n\n念到浩爾，好幾個人一起說：「打呼的！」\n\n「涅拉，涅森。」就是耳朵不好，給排在打呼的旁邊睡的那兩個。「淇娜，淇安。」珮娜說，她欠她們兩條魚。「湘妮。」她把棉襖脫下來給人，還說自己怕熱。「溫拉。」她去坡上借過一次鹽，還了三次，因為她忘了自己還過。\n\n「源爾。」\n\n蒂莉念完，停下來等。\n\n碼頭上沒有聲音。洛伊看看赫姆，赫姆看看珂拉，珂拉把眉頭皺起來，搖搖頭。汀娜的手指在那兩個字下面，從左邊移到右邊，又移回來。\n\n水邊有一盞燈，自己點了一下，熄了。\n\n「漢斯。」蒂莉念，「漢莉。」\n\n漢斯會吹口哨叫雞，叫來的都是漢莉。「潘朵。」她把頭髮剪了，拿去塞門縫。「潔絲，潔蓮。」一個煮湯，一個嫌。「澤恩，澤拉。」半夜還在門口擺熱水，摸黑走路的人，手伸過去就有。「滿恩，滿妲。」他們家小，還是去坡上說，再來兩個沒有關係，我們睡桌子底下。\n\n「湯普，湯妮。」\n\n最後兩盞熄了。\n\n「四十七。」蒂莉說，把那一疊翻過去。她轉過頭，用袖子擦鼻子，擦了兩下。\n\n船離開石階，看不見是誰在划，只聽見槳推開水的聲音。珂拉的嘴巴跟著數，數到二十，停了。沒有多久，空的船又回到石階旁邊，船身浮得高高的。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "branch",
+      "if": {
+        "flag": "pile-wood"
+      },
+      "then": "b10",
+      "else": "b09"
+    },
+    "b09": {
+      "type": "tale",
+      "title": "埃德念木匠巷的人",
+      "text": "蒂莉把簿子交給埃德。埃德說他識字不多，慢慢念可不可以。沒有人說不可以。\n\n「楠娜。」\n\n這一邊，有七個人舉起手來。「我是她接生的。」七個人說的都是這一句，說得不整齊。\n\n「桂妮。」\n\n小龍本來含著火不能講話，牠把火吞下去，喊：「我們要寫信給班諾師傅！已經寫好了，明天就寄！」喊完咳了兩聲，冒出一點煙。那盞燈照著牠，照了一會兒，好像要把牠的樣子記住。\n\n「格爾。」\n\n埃德抬起頭來看你。你的嗓子還是啞的，你用力說：「羊很好。安塞每天都有數。」\n\n「樺娜。」\n\n小蘆擠到最前面。「白線我買了！」她說，「買了一軸，我……我都拿去替人家補衣服了。」那盞燈走到她面前，照照她的袖口，看縫得密不密，看完了左邊，再看右邊。\n\n「柏特，榛妮。松尼，松雅。」松尼的燈一高一低，少了一隻鞋的人走路就是這樣。約恩說，鞋撿到了，兩隻都放在你家門口。松雅的燈停在碼頭中間，在木板上踩了踩，那塊木板是她家的床。\n\n「柯森，柯蒂，柯曼。」\n\n柯爾蹲在屋頂上，對著底下喊：「水草我翻好了，另外一半也翻了！」三盞燈都抬起來看他，看了好久，他只好下來了。\n\n「柏莎。」埃德念完，拿袖子擦擦額頭，好像剛划了一趟船。她是柏特的妹妹，她不敢過橋，一輩子都坐他的船，每一次都付兩個人的錢，說另外一個是給膽子坐的。",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "tale",
+      "title": "哈維船長念名字以前先立正",
+      "text": "剩下的木字邊，哈維船長說，他想念。\n\n那年他的船停在外面，看得見岸上的燈，一個人的臉也看不見。他把帽子夾在手臂底下，兩隻腳跟併攏，才低頭去看第一個名字。他渡口話說得不好，有的字要想一下，芬恩站在旁邊，用很小的聲音先說一次給他聽。\n\n「柏文。」他念，念完立正。「桃恩。桂拉。」\n\n「桃恩種的桃子好酸，」尼可在燈臺上喊，「他還到處送！」\n\n「格倫，格蕾，格塔。」他們一家三口都怕黑，都不承認，都說燈是點給別人的。「梅蕾，梅森，梅朵。」每年冬天開窗戶，問隔壁有沒有聞到梅花，隔壁都說有，其實那是她們家醃的蘿蔔。\n\n船長念對了一長串，臉上有一點高興，馬上又站得更直。\n\n「楊恩，楊妲。樺恩。杉達，杉恩。」\n\n楊恩替人家搬家，只收一碗麵，楊妲在後面跟著，把他打破的一樣一樣記下來。樺恩背著他爸爸上坡，上去以後又下來，再背別人的爸爸。杉達和杉恩拆了自家的圍牆，給大家墊腳。這些事是約恩說的，他每一家的門都讀過了，他說門上沒有寫的，他就去問隔壁那扇門。\n\n「林恩，林達，林德。」\n\n汀娜說這三個人不是一家的，同一年生，都讓楠娜叫醜八怪，從小就坐在一起。\n\n「楓妮，楓恩。榕娜。檀恩，檀雅。」船長的聲音低下去了，「桐恩，桐妮。楠德。」\n\n「楠德是楠娜的兒子，」艾妲說，「他暈血。」\n\n大家笑起來，連船長也笑了，笑完用手背擦眼睛。榕娜的窗臺從前擺著一盆蔥，誰家煮湯都去拔一根，她每天早上出來數，說怪了，又長回來了，那是檀雅半夜替她補種的。\n\n「最後一個。」船長清一清喉嚨，「橋恩。」\n\n拉渡船的繩子換新的時候，每次都是橋恩去換。繩子斷掉那一天，他一個人在石階上搓繩子，搓到天亮，搓了十二步長。河寬二十槳。\n\n船長沒有馬上把簿子放下。\n\n“I came back.” 他對著船說。他想了一下，用渡口話又說一次，說得很慢，舌頭有一點打結：「我轉來矣。」",
+      "glossary": [
+        {
+          "word": "醃",
+          "meaning": "用鹽把菜泡起來，可以放很久"
+        }
+      ],
+      "next": "b11"
+    },
+    "b11": {
+      "type": "branch",
+      "if": {
+        "flag": "pile-fire"
+      },
+      "then": "b13",
+      "else": "b12"
+    },
+    "b12": {
+      "type": "tale",
+      "title": "羅德念火字邊的人",
+      "text": "船去了，又回來。有人從後面走過來，走得很重。\n\n羅德站到你面前，伸出手。他沒有說話，手上沒有戴手套，手掌黑黑的，今天下午他在渡口的柱子上貼了好久。你把簿子交給他。他翻到火字邊的那一疊，把簿子拿得很遠，他老花了，又不肯說。\n\n「燁利。燁娜。」\n\n麵包店的兩盞燈走出來，一盞沾著白白的東西，是麵粉，另一盞伸過去，替它拍了拍。\n\n「燁安。」\n\n炘妮兩手插腰。「船上沒有老鼠！」她說，「我找了一個晚上！」那盞燈抖個不停，她看了一下，才看出來，他在笑。她罵不下去了，用手背壓著嘴巴，壓了很久。\n\n「炳恩。炳娜。」炳恩那盞燈有一邊高，他是故意的。大家說他的兒子提諾還在，會寫信給他。「炘達。」炘達是燒窯的裡面唯一怕燙的，大家都笑他，叫他吹氣，他吹了三十年。\n\n「炯恩，炯特。煒恩，煒娜。燦德，燦莎。」\n\n羅德念名字，像在操場上點名，一個一個都很響。念完一個，他等，等到燈熄了才念下一個。每一個他都等。哈根從前跟過他二十年，說元帥點名從來不等人的。\n\n拉斯在旁邊說，燦德和燦莎那年冬天每天推一車熱磚頭上坡，給老人家放在腳邊。推到第五天，手推車的輪子掉了，他們就用抱的。",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "tale",
+      "title": "「這些人在等誰？」",
+      "text": "火字邊剩下九個。\n\n「煥倫。」羅德念，「煥妮。炬恩。」\n\n煥倫做的燈罩，全鎮每一家都有一個。今天晚上碼頭上的燈，差不多都是他做的，底下刻著一個很小的「倫」字。煥妮負責罵他做得太慢。炬恩夜裡提著火把，站在水淹過的轉角，站了四夜，讓走路的人知道這裡要轉彎。\n\n「炬蘭。煉達。」\n\n他停下來了。這一次燈早就熄了，他還是沒有念。他抬起頭，看著剩下的那些燈，它們排得很整齊，沒有一盞往前擠，也沒有一盞往回走。\n\n羅德這一輩子看過很多排隊的人。領糧的，上船的，站在門口等他下命令的。他看得出來哪一種在等什麼。\n\n「這些人在等誰？」他問。\n\n哈根站在他右邊後面一步。那年他也站在這個位置，在河的那一邊，雪下得很大，他們走了兩天，走到的時候，天已經亮了好一會兒了。\n\n「在等我們。」哈根說。\n\n羅德點點頭。他把簿子換到左手，用右手把領子拉平，扣上最上面那一顆扣子。\n\n「那我們到了。」他說。\n\n他沒有哭。他把聲音放低，不像點名了，像在門口跟人說話。\n\n「燧恩，燧妮。」\n\n這兩個人打火石打得最好，那幾天火柴都溼了，全鎮的爐子是他們一家一家去點起來的。\n\n「烽恩。」烽恩最高，站在水裡，讓小孩子從窗戶爬到他的肩膀上。\n\n「焙莉。」\n\n這盞燈很小，提得很低，走得很慢。焙莉八十六歲了，是燁利的師父，她做的麵包，邊邊從來不會焦。經過羅德的時候，燈停了一下，往上抬，照照他的臉，又照照他的手，好像看見一個餓著肚子來敲門的年輕人。\n\n羅德彎下腰，彎得很低，讓她照。\n\n「對不起，」他說，「來晚了。」",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "branch",
+      "if": {
+        "flag": "pile-hill"
+      },
+      "then": "b16",
+      "else": "b15"
+    },
+    "b15": {
+      "type": "tale",
+      "title": "佩格念坡上的人",
+      "text": "只剩下最薄的那一疊了。佩格說她來。她住坡上，這些人的門她每天經過。\n\n「達里老師。」\n\n「到！」艾德溫喊。他舉著手，手舉得很直，忘了放下來。\n\n「莫利。」\n\n「第四級還會響！」尼可從燈臺上探出半個身體，「我不修它！」\n\n「哥頓，愛佳。」兩盞燈都很低，坐著的人才會提那麼低。佩格走過去，側著身子，像推著一張看不見的椅子，把他們一個一個送到船邊。沒有人知道她手底下有沒有重量。她送完了，把手在圍裙上擦一擦。\n\n「曼達。」\n\n有一條黃狗從影子裡跑出來，在希爾薇的腿上撲了一下，什麼也沒有碰到，只有一點涼。希爾薇站著沒有動，讓牠聞夠了。牠跑回去，跟著那盞燈上船了。\n\n「利恩。多蘿。」多蘿的燈走到佩格旁邊，歪了一歪，佩格說：「有，豆子今年長得很好，我偷吃了一點。」「帕拉。」帕拉走過的地方，有一點蜂蜜的味道。\n\n「席德。」\n\n席德的燈動也不動。小龍想起來了，跑過去，把嘴巴張得大大的，用嘴型說了一次。那盞燈馬上點點頭。\n\n「尚恩。」希爾薇說，柳樹沒有關係，樹樁旁邊已經長了一根新的，這麼長。她伸出一根手指頭比給他看。\n\n「諾耶，卡蜜。」\n\n汀娜從口袋裡摸出一顆糖，紅紙包的，放在船頭。兩盞燈走過去，亮了亮，一起熄了。糖還在那裡，紙沒有動。",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "「布蕾。」佩格念。沒有燈熄掉。大家等著，有一盞燈貼著地上，左右晃，是她蹲在那裡找貓。叫了三聲，沒有人聽得見她叫什麼。後來一團灰灰的小影子跳上船，那盞燈跟著上去，熄了。",
+      "en": "\"Bray,\" read Peg. No lamp went out. One was moving about close to the ground. She was looking for her cat. She called it three times, and no one could hear the name. At last a small gray shadow jumped into the boat, and her lamp followed.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "佩格翻過最後一頁，手停住了。她把簿子合上，走過來，還給汀娜。碼頭上空空的，只剩下兩盞燈，一高一低，站在石階最底下。從一開始它們就站在那裡，讓別人先過。",
+      "en": "Peg turned to the last page, and her hand stopped. She closed the book and gave it back to Tina. The quay was empty now except for two lamps, one high and one low, at the foot of the steps. They had stood there all along and let the others go first.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "艾妲站在碼頭中間，手上拿著一截繩子，是埃德從前拉渡船剩下的。她沒有看你，她看著那兩盞燈。汀娜翻開最後一頁，看著，嘴唇動了一下，把簿子往左邊挪，讓希爾薇也看得見。",
+      "en": "Ada stood in the middle of the quay with a piece of the old ferry rope in her hands. She was watching the two lamps. Tina opened the book to the last page. Then she moved it to the left, so Sylvie could see it, too.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "tale",
+      "title": "薇妮和賀伯",
+      "text": "「我念一個，」汀娜說，「妳念一個。」\n\n希爾薇點點頭。她走到石階底下，離那兩盞燈只有三步，站得很直，像她每天早上在塔門口站崗那樣。她張開嘴，第一次沒有出來聲音。她吞了一口口水。\n\n「薇妮。」她念。\n\n高的那一盞沒有熄。\n\n它走過來了，一步，兩步，走到她面前停住。希爾薇比它高，那盞燈要往上抬才照得到她的臉。它照她的額頭，照她的眉毛，照她臉頰上還沒有擦乾淨的墨水。然後往旁邊移，移到她頭髮上的緞帶，停在那個結的前面。\n\n風早就停了。緞帶自己動了一下，好像有人把結拉緊了一點。\n\n「一天半。」希爾薇說。\n\n那盞燈晃了晃。\n\n「不是兩天，是一天半。」她說，聲音在抖，「妳跟每一個人都說錯。葛瑞我已經改過來了。」她又說，「九歲的鞋子我穿不下了。我現在穿很大。我有吃飯。他們每天都有吃飯，我每天都問。」她想了想，還有什麼沒有說到，「我沒有一個人。我從來沒有一個人。」\n\n她往後看了一眼，看你，看小龍。小龍本來含著火，這時候嘴巴張得太大，火熄了，牠趕快再點起來。\n\n汀娜走到她旁邊，把手放在簿子上那個墨點的旁邊。\n\n「賀伯。」她念。\n\n低的那一盞也沒有熄。\n\n「湯太鹹了。」汀娜說。她說得很兇，跟她在書塔裡罵人把墨水瓶打翻的時候一樣，「我喝完了，整碗都喝完了。」\n\n那盞燈低下去，低到她的膝蓋旁邊，像小孩子聽人家教訓。\n\n「名冊我抱好了。」汀娜說，「抱得很好。」\n\n兩盞燈往船邊走，走到船舷旁邊，站住了，沒有上去。船等在那裡，前面的人都上去了，槳也放好了。它們轉過來，對著碼頭，對著坡上，對著那些暗暗的屋子。\n\n「他們在等什麼？」小龍小聲問。\n\n希爾薇看著艾妲手上的繩子。\n\n「等歌。」她說，「開船的時候，要有人唱。」",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "ada",
+      "text": "我只會三句。第四句我想了十八年，每次想到「天亮以前，我們回」，回什麼，就沒有了。",
+      "en": "I only know three lines. For eighteen years I have tried to find the fourth. \"Before daybreak, we go...\" and then nothing.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "妳不是忘記。我跟妳說過，第四句要船靠了岸、人到了家才可以唱。妳那天沒有到。……現在到了。",
+      "en": "You did not forget it. I told you when you were small. We sing the last line when the boat is in and everyone is home. That day you never got home. Now you are.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "艾妲把繩子的一頭交給希爾薇。希爾薇接過去，手自己就握對了地方，前後兩隻手，中間隔一個拳頭。艾妲唱第一句，拉一把。她唱得很小聲，只有拉繩子的力氣那麼大。",
+      "en": "Ada gave one end of the rope to Sylvie, and Sylvie's hands took hold in just the right places. Ada sang the first line and pulled. She sang softly, with only as much voice as it takes to pull a rope.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "tale",
+      "title": "第四句",
+      "text": "「月亮下河，洗她的銀梳。」\n\n拉一把。小蘆在哼，珂拉在哼，芬恩也在哼。\n\n「蘆花點頭，替船引路。」\n\n再拉一把。碼頭上的人，有的只會調子，有的只會兩個字，都跟進來了。珂拉慢半拍，大家就等她半拍。你聽見汀娜的聲音，又低又沙，她從前一句一句寫過這首歌，寫了好幾次，每次寫到一半，就在紙上空一行。\n\n「撐船的人啊，燈不要吹熄。」\n\n艾妲的手舉起來，要拉第四把。你三年級的時候看過這雙手，在石磨鎮的河邊，舉到一半，停在空中，放回腿上。那時候小布坐在旁邊，拿著木匙，等著敲第四下。\n\n希爾薇在繩子的另一頭，已經吸好了氣。\n\n兩個人一起拉下去。\n\n「天光進前，逐家轉來。」\n\n那是渡口話。天亮以前，大家都回家。最後一個字往上走，沒有停在半路，一直走上去，走過旗桿，走過鈴樓空空的橫木，走到坡上那扇藍色的門前面。你聽芬恩哼過，聽希爾薇吸氣吸到一半停下來，聽過好多人唱到這裡就去喝湯，去補襪子，去說別的事。原來它是這樣的。它一點也不難，短短兩句，八個字，小孩子聽一次就會了。\n\n大家又唱了一次，這一次連哈維船長和羅德都會了。\n\n薇妮的燈先熄。\n\n另外一盞還亮著。它沒有上大船，它沿著石階往旁邊走，走到那條小漁船旁邊，蹲下去。你看不見那裡有什麼人。你聽見刀子刻木頭的聲音，喀，喀，停一下，用拇指把木屑抹掉，再一下，喀。\n\n那盞燈站起來，走回去，對著汀娜抬了一抬。\n\n熄了。\n\n埃德的船離開石階，這一次船吃水很深，走得很穩。沒有人數槳。它走到河中間，你還看得見一點木頭的顏色，再過去，就只有黑黑的水，水的那一邊，珂拉掛在柱子上的那盞燈，還亮著。\n\n汀娜站在原地，兩手抱著名冊。希爾薇的手還握著繩子，艾妲在另外一頭，也沒有放。繩子在兩個人中間，彎下來一點，又拉直了。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你們站在碼頭上，誰也沒有說要走。小龍的火越來越小，牠撐著，撐到打了一個好大的呵欠，火就熄了。奇怪的是，你還看得見牠的臉。你抬頭，東邊的山上有一條白白的線，比剛才寬了一點。",
+      "en": "You stood on the quay and no one said it was time to go. The dragon's flame grew smaller. At last it gave a great yawn, and the fire went out. But you could still see its face. Over the hills in the east there was a line of white, wider than before.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "tale",
+      "title": "水桶裡的水落下來",
+      "text": "第一個聲音，是水。\n\n嘩的一聲，從大街那邊傳過來。大家都轉過頭去。井邊那個停在半空的水桶，倒完了它的水，匡啷一聲掉在地上，滾了兩圈，撞到井欄才停。地上溼了一大片，水往低的地方流，流過你的鞋子旁邊，流下石階，流進河裡。\n\n河在動了。一道一道停住的波浪，往前推，拍在石頭上，退回去，再來。小漁船跟著晃，咚，咚，撞著木樁。\n\n晒衣繩上七件上衣的袖子垂下來了，滴滴答答在滴水。水車轉完了它的另外半圈。有人指著屋頂，麵包店的那一團煙，本來像一朵不會動的雲，現在變長，變細，往上飄，飄到天空裡，散開了。\n\n「冷掉了！」炘妮叫起來。\n\n她跑到麵包店的窗口。五個麵包不冒煙了，皮硬硬的，用手指敲，叩叩響。她站在那裡看了一下，把木板整個推上去，把五個麵包全部抱出來，抱到石階上，跟巴特借了刀。\n\n「給還沒有上船的人。」她說。\n\n五個麵包，四十幾個人。她切得很薄，一人一片，羅德元帥一片，小龍一片，哈維船長一片。切到最後，剩下邊邊，她自己吃了。你把你的那一片放進嘴裡。它放了一個晚上，硬硬的，鹹鹹的，越嚼越甜。你從來沒有吃過這麼好吃的麵包，你說不出來為什麼，你就跟炘妮說，好吃。\n\n「麵粉還有一把。」她說，「門上寫的，明天還有一把。今天就是明天了。」\n\n她捲起袖子，走回店裡去。爐子裡的火剝的一聲，跳了一下。\n\n赫姆提著水尺的木板，一個人蹲在第三級石階。他看了水，再看一次，站起來等，一直等到太陽離開山頂，照到他的膝蓋，才走到井邊，在木板上寫字。他寫：「零。今天先不要打水。等滿一日一夜。」寫完，他沒有走開，拿了一張凳子坐在井邊，誰提著水桶過來，他就請誰回去，一直坐到第二天早上。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你跑去看那條小漁船。船舷上本來有十四道，後面空著一塊平平的木頭。現在那裡多了一道，刻得很深，邊上還翹著一絲木屑。埃德用拇指摸了摸，沒有說話，舀了一瓢水，替船洗了洗臉。",
+      "en": "You ran to look at the fishing boat. There had been fourteen marks on its side and then a smooth, empty place. Now there was one more, cut deep, with a curl of fresh wood at the edge. Edd touched it with his thumb. Then he washed the boat's face with river water.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "tale",
+      "title": "第三百一十二個",
+      "text": "汀娜說過，等天亮。\n\n她把名冊搬到石階上，原來的那一本，記著全鎮三百一十二個人的。她從頭髮裡抽出一枝筆，在舌頭上沾一沾，對著晚鐘號上補帆的母女招招手。\n\n「妳是茉恩。」她說，「窯火坊後面，租我們家表弟的房子。妳生了一個女兒，我去看過，妳說名字還沒有想好，明天再告訴我。」\n\n那個媽媽手上抓著女兒的袖子，抓得好緊。她在大船上補了十八年的帆，人家問她是哪裡人，她都說，海上。她看著那一頁，看到最後一行，前面寫著三百一十二，後面空空的。\n\n「我那時候想了三個。」茉恩說，「挑不出來。我想，睡一覺再說。」\n\n「哪三個？」汀娜問。\n\n茉恩想了想，忽然笑了，笑得有一點不好意思。「我忘了。」她說，「真的忘了。都很好聽。」\n\n汀娜把筆放在紙上，抬頭看那個女孩。「那妳自己說。妳叫什麼？」\n\n「小八。」女孩說。她說話跟晚鐘號上的人一樣，很短，「大家都叫我小八。我是第八個拉上來的。」\n\n「好，小八。」汀娜寫。她寫得很慢，寫完吹兩口氣，又在旁邊寫一行小字，一邊寫一邊念，「一月五日清早生，頭髮很多，哭得很大聲。」\n\n「一月五日？」小八說，「不是八日？我的生日都在八日過。拉斯每年煮一條魚。」\n\n「五日。」汀娜說，「我去看妳的那天，妳三天都還沒有滿。我寫字慢，日子不會記錯。妳今天，十八歲又八天。」\n\n小龍把爪子舉起來，算了一遍，又算一遍。\n\n「真的是八！」牠大叫，「真的是小八！」\n\n小八蹲下來，看著紙上的那兩個字。墨還沒有乾，她不敢碰。她的下面有一個小小的圓圈，畫得很圓，等了十八年了。\n\n「這個是誰？」她問。\n\n「還沒有來。」汀娜說，把筆插回頭髮裡，「先畫好的。」",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "tale",
+      "title": "繞兩圈，最後往下拉",
+      "text": "旗桿底下排起了隊。\n\n鎮上的規矩，出門綁一條，回來自己解。赫姆解了，洛伊解了，貝琪的那一條打了死結，她用牙齒咬。海面上來的那些人，有的布條已經爛掉，一碰就剩下幾根線，他們把線收進手心裡，也算。莉絲解了自己的，又陪一個手抖的老人站著，站了好久，誰也沒有幫他。\n\n小蘆等到後面沒有人了，才走過去。灰藍色的布，邊上繡著一排蘆花。她把它解下來，摺好，念了一次布條尾巴上的字，念給自己聽：「蕾雅，過河三天，順便買線。」\n\n「回來了。」她說。\n\n最後旗桿下面剩下希爾薇。大家看見了，就一個一個有事去做，掃雪的去掃雪，煮湯的去煮湯。\n\n她站在那裡，手舉到頭髮旁邊。那條紅緞帶，你從三年級看到現在。她每天早上綁，綁的時候不看鏡子，繞兩圈，最後往下拉。它有點褪色了，邊上脫了線，她縫過三次。你問過她是誰給的，她說她不記得。\n\n哈維船長走過來。他手上也有一條紅布，更舊，洗得發白。那天夜裡有人從岸上丟到他船上來，他掛在旗桿上，掛了十八年。\n\n“She threw it to me.” 她丟給我的。他說，「她喊了好長一句。我聽不清楚前面，只聽見，回來。」\n\n他把紅布放到希爾薇手上。\n\n希爾薇看著它。那塊布的一邊是縫好的，另一邊是剪開的，剪得有一點斜。她忽然把頭低下來，摸著自己頭髮上那一條，摸到尾巴。那一邊也是剪開的，斜的。\n\n「剪剩的。」她說。葛瑞說過，那個囉嗦的媽媽手上纏著一塊紅布，她說是剪剩的。\n\n「你幫我看一下，」希爾薇對你說，「有沒有歪？」\n\n你說沒有歪。\n\n她就把手伸到結上面。她先拉左邊，再拉右邊，跟她幫比爾解大拇指的時候一樣，推一下，結就鬆了。十八年，每天早上綁，每天晚上解，綁了幾千次。可是你看得出來，這一次不一樣，因為解開以後，她沒有馬上收起來。她的頭髮散下來，蓋住了耳朵，看起來比平常小了好幾歲。\n\n她把兩條紅布放在手掌上，剪開的那兩邊靠在一起。織紋一條一條接上了，斜斜的，剛剛好。\n\n「她綁的時候，我在發燒。」希爾薇說，「她說，回來的時候自己解。我說好。」\n\n河上有風了。這是你們進來以後的第一陣風，從東邊來，涼涼的，帶著水的味道。旗桿上剩下的布條全部飄起來，劈里啪啦地響。希爾薇的頭髮飛起來，蓋住了臉，她也不去撥。\n\n小龍走過去，坐在她的靴子上。\n\n「妳回來了。」牠說。\n\n「嗯。」希爾薇說，「我轉來矣。」",
+      "glossary": [
+        {
+          "word": "死結",
+          "meaning": "解不開的結"
+        }
+      ],
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "那兩條紅布，她沒有丟，也沒有再綁回去。她摺成小小的一塊，放進湯勺旁邊的口袋裡。旗桿下面空出一塊地方，她伸手摸了摸那圈給布條磨亮的木頭，才跟你們去喝湯。",
+      "en": "She did not throw the two red strips away, and she did not tie them on again. She folded them small and put them in the pocket next to the soup spoon. She touched the pole where years of cloth had worn it smooth, and then she came for soup.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "中午，大家在碼頭上說好了誰留下來。埃德要造一條新渡船。艾妲也留下，等雪融了再去接小布。珂拉管燈，尼可說他要睡三天，睡醒了再教她停七下。炘妮已經在問，明天誰要麵包。",
+      "en": "At noon they decided who would stay. Edd would build a new ferry. Ada would stay, too, and bring Bram when the snow was gone. Cora would keep the lamp. Nico said he would sleep for three days and then teach her to count to seven. Shinny was already asking who wanted bread.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "bread-girl",
+      "text": "門我不擦。上面還有一塊地方，我寫小一點就好。……今天幾個？四十三個？",
+      "en": "I am not going to wash the door. There is still some room at the top if I write small. How many today? Forty-three?",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "汀娜不留下來。她說林妮幫她抄簿子，才抄了一頁，她要跟著你們回長明城，那裡離書塔近一點，她要自己去問，還要問多久。她把縫好的那本名冊，用油布包了兩層，放進你的背包。",
+      "en": "Tina would not stay. She was coming with you to the Everlight Tower. It was closer to the Book Tower, she said, and she had some questions to ask there. She wrapped the sewn book of names in two layers of oilcloth and put it in your pack.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "這是借你的，不是送你的。八月還我。不准寫「核對中」。",
+      "en": "I am lending it to you. It is not a present. I want it back in August. And do not write \"Still checking\" on it.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "走到界石旁邊，你回頭看。鎮上有八、九根煙囪在冒煙，坡上那扇藍色的門開著一條縫，門口有一雙小鞋。水邊有人在喊「渡船欲開矣」，是珂拉，她喊慢了半拍，船早就走了。",
+      "en": "At the town stone you looked back. Smoke was rising from eight or nine chimneys. The blue door stood open a little, with the small shoes in front of it. Down at the water Cora was calling that the ferry was about to leave. She was late. It had already gone.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那本書裡面，夾著一張空白的紙耶。是汀娜放錯的嗎？",
+      "en": "There is an empty page in that book. Did Tina put it in by mistake?",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "你把背包打開來看。名冊的最前面，薄薄的一張，什麼也沒有寫。左上角有一個小小的墨點，有人把筆放下去，又拿起來了。你把背包扣好，揹起來。雪地上有兩條推車的印子，往西邊去。",
+      "en": "You opened your pack to see. The first page of the book was blank. In the top corner was one small dot of ink, where someone had put down a pen and picked it up again. You closed the pack and put it on your back. Two wheel tracks led west across the snow.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "everyone-home",
+      "title": "天亮以前，大家都回家",
+      "entry": "碼頭上有一百二十一盞燈。我念了十二個名字，嗓子啞了，蒂莉、埃德、哈維船長、羅德和佩格接著念。念到一個，就有一盞燈點點頭，熄了，上船。艾妲唱了第四句：天光進前，逐家轉來。小漁船上多了一道刻痕。早上起風了，希爾薇自己把緞帶解下來。"
+    }
+  }
+}

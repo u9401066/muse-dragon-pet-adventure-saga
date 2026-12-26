@@ -19,7 +19,8 @@
   "cast": {
     "granny-ink": "汀娜",
     "hemm": "赫姆",
-    "linnie": "林妮"
+    "linnie": "林妮",
+    "cole-grey": "柯爾"
   },
   "beats": [
     {
@@ -431,6 +432,25 @@
       "speaker": "dragon",
       "text": "它回家了，灰塵都嚇一跳！",
       "en": "It came home, and even the dust jumped!",
+      "next": "d10a"
+    },
+    "d10a": {
+      "type": "narration",
+      "text": "簿子在架子上待不到一碗湯的時間。柯爾問，三百二十九年那次大水，有沒有寫到他們家。赫姆又把它抽出來，翻給他看。那一年的後面記著誰家先搬，誰家借出了什麼。柯爾用手指頭比著，找到了。",
+      "en": "The book did not stay on the shelf for long. Cole asked if it said anything about his family in the flood of 329. Hemm took it down again. That year had a list of who moved first and who lent what. Cole ran his finger down it and found them.",
+      "next": "d10b"
+    },
+    "d10b": {
+      "type": "line",
+      "speaker": "cole-grey",
+      "text": "「屋頂晒水草的那一家，借出繩子兩條，還回來一條。」……還有一條呢？",
+      "en": "\"The house with river grass on the roof lent two ropes. One came back.\" Then where is the other one?",
+      "next": "d10c"
+    },
+    "d10c": {
+      "type": "narration",
+      "text": "「在我們家豬圈。」珮娜說，「我阿嬤每次講到那年大水，都先講那條繩子，說要還，要還。」她擠過來找自己家。洛伊說不對，他聽到的是三條。兩個人吵了起來，後面的人伸長脖子，都要赫姆翻慢一點。",
+      "en": "\"In our pigpen,\" said Penna. \"When Grandma talked about that flood, she always began with the rope. She kept saying we must give it back.\" Loy had heard there were three ropes. They began to argue. Everyone else crowded in and told Hemm to turn the pages slowly.",
       "next": "d11"
     },
     "d11": {
