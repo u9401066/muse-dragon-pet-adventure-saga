@@ -1,0 +1,771 @@
+{
+  "questId": "m7-little-boats",
+  "title": "小船名冊對上了門",
+  "curriculum": [
+    "數 N-7-9",
+    "社 地Af-IV-1",
+    "英 Ac-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 4,
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "蒂莉",
+  "note": "蒂莉從海邊揹來一大袋魚腥味的簿子。字寫得歪歪扭扭，沾著魚湯，可是她說，上船的人一個也沒有少過。",
+  "needs": [
+    "done:m7-wrote-alone"
+  ],
+  "cast": {
+    "tilly": "蒂莉",
+    "pia": "皮亞",
+    "jacob": "雅各",
+    "opal": "歐珀",
+    "conrad": "康拉",
+    "rhodes": "羅德",
+    "bart": "巴特",
+    "finn": "芬恩"
+  },
+  "beats": [
+    {
+      "object": "tilly-pear",
+      "at": "a01",
+      "until": "b01",
+      "objective": "蒂莉從三燈港揹來一大袋簿子。去幫她卸下來"
+    },
+    {
+      "object": "street-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "把小船名冊和木板上的紙條排在一起，看看對不對得上"
+    },
+    {
+      "object": "jacob-pear",
+      "at": "c01",
+      "until": "d01",
+      "objective": "一家一家重新問。先從雅各的隔壁，織布的那一家開始"
+    },
+    {
+      "object": "inn-hearth7",
+      "at": "d01",
+      "objective": "只剩客棧。客棧的門問你是不是他們家的人，去回答它"
+    }
+  ],
+  "adds": [
+    {
+      "id": "tilly-pear",
+      "kind": "npc",
+      "sprite": "tilly",
+      "name": "蒂莉",
+      "at": [
+        13,
+        16
+      ],
+      "talk": [
+        "「你們吃梨子配什麼？只配湯？我帶了八條燻魚，你們完了，你們回不去了。」",
+        "「我媽媽說，記名字的時候要看著他的臉寫。不可以看他的行李寫。」"
+      ]
+    },
+    {
+      "id": "opal-boats",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "歐珀",
+      "at": [
+        9,
+        17
+      ],
+      "talk": [
+        "「諾爾說他現在不怕高了。我說你下來，我看了怕。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "jacob-pear",
+      "talk": [
+        "「隔壁五個人！五個人！」雅各很得意，「我從一開始就說五個。中間說四個的那幾次，不算。」"
+      ]
+    },
+    {
+      "object": "name-board",
+      "talk": [
+        "木板上的紙條用線一條一條連起來，連了十八個人。只有最底下一張，寫著「裴」，沒有線。"
+      ]
+    },
+    {
+      "object": "rhodes-pear",
+      "talk": [
+        "羅德的左手有十八顆石頭，右手有三顆。他看著坡下的屋子，沒有把石頭收起來。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月二十五日，石板路上傳來一陣魚的味道。味道先到，過了好一會兒，人才到。一個女孩彎著腰，揹著一個比她還寬的布袋，兩條辮子，一長一短。",
+      "en": "October twenty-fifth. A smell of fish comes along the stone road. Some time later a girl comes, too, bent under a bag wider than she is. One of her braids is longer than the other.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "誰來幫一下忙！不要站在那邊聞！袋子裡有八條燻魚，剩下的都是書！",
+      "en": "Will somebody help me? Don't just stand there and smell it! There are eight smoked fish in this bag. The rest is books!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你跑過去，抱住袋子的底。你上次在三燈港看見蒂莉，她才九歲，捧著五個木碗，說碗是她找到的，誰也不准拿。她現在十二歲，快跟你一樣高了。",
+      "en": "You run and take the bottom of the bag. When you first met Tilly she was nine, hugging five wooden bowls. Now she is twelve, and nearly as tall as you.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "你長高了。你眼睛下面黑黑的，沒有睡覺喔？……好啦，我不是來講你的。這些，是小船的名冊。",
+      "en": "You've grown. You've got dark rings under your eyes, too. Aren't you sleeping? All right, I didn't come to talk about that. These are the lists from the little boats.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "她把簿子一本一本拿出來。沒有兩本一樣大，有的是魚市場的帳本翻過來寫的，有的封面燒掉一半，還有一本中間夾著一片乾掉的海帶。",
+      "en": "She takes the books out one by one. No two are the same size. One was a fish seller's account book. One has a burned cover. There's a piece of dry seaweed inside another.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "從前晚梨村的人，每年秋天坐小船到我們港口賣梨。誰上船，船上的人就記一下。我媽媽寫，我哥哥寫，賣魚的阿姨也寫，誰會寫字誰就寫。",
+      "en": "People from this village used to come to our harbor by boat every fall to sell pears. Whoever was on board wrote down who got on. My mom did it, and my brother, and the fish lady.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "很難看，我知道。可是上船的人，一個也沒有少過。我媽媽說，寫得難看可以，少一個人不行。",
+      "en": "It's ugly, I know. But they never lost anybody. My mom says ugly is fine, but missing one person is not.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這本有魚湯的味道！……是紅燒的。十五年前紅燒的。",
+      "en": "This one smells of fish soup! With soy sauce. From fifteen years ago.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你把手放在封面上，沒有馬上翻開。從你寫錯名字那天起，你看見紙就會先想到那面白牆。康拉本來坐在路邊，這時候也站了起來，伸長脖子看。",
+      "en": "You put your hand on the cover, but you don't open it at once. Since that night, every piece of paper makes you think of the white wall. By the road, Conrad has stood up to look.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "先吃飯，吃完再看。我走了三天，我要坐下來，把上個月的事好好罵一遍給你們聽。",
+      "en": "Food first, books later. I've been walking for three days. I'm going to sit down and tell you what happened last month, and I'm going to shout about it.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "八條大船都擠到烤魚街",
+      "text": "你是蒂莉。你站在三燈港的堤防上，手裡拿一枝紅色的旗子，嘴巴裡還有半口飯，因為瑪芮塔主說中午十二點整開始，她說整，就是整。\n\n這是第一次試。\n\n夏天要是大風來了，全城的人都要從這裡上船。八條大船，每一條認一條街。一號船認書架街，二號船認鐘匠街，一直到八號。船在外海等，看見旗子就進來，停在自己那條街的前面，把那條街的人載走。這樣誰也不用擠，誰也不會少。\n\n瑪芮塔主把圖畫好了，畫了十一天，每一條船走哪一條線，用八種顏色，連浪大的時候要多繞幾步都寫了。你問她，要是船上的人看不懂圖怎麼辦，她說不會看不懂。她站在燈塔底下，手上拿著一個沙漏。\n\n「旗子。」她說。\n\n你把旗子舉起來。\n\n一開始很漂亮，真的。八條大船排成一排，帆都張開，爸爸在你旁邊，眼睛都紅了，他說他敲了一輩子的鐘，沒有看過這樣的東西。一號船往左，二號船跟著往左，三號船往右。\n\n然後起風了，風從市場那邊吹過來。\n\n你後來才知道，那天烤魚街的阿吉叔叔，因為聽說中午有好多水手會來，一口氣烤了兩百條竹莢魚。\n\n先轉彎的是五號船。五號船本來就是烤魚街的，它轉彎是對的。可是六號船的舵手把頭抬起來，聞了一下，也跟著轉了。七號船看見六號船轉，以為圖改了。二號船的人說他們沒有聞到什麼，他們只是想去看看發生什麼事。\n\n一刻鐘以後，八條大船，全部擠在烤魚街前面。\n\n碼頭只有兩條船那麼寬。你聽見木頭撞木頭，咚，咚，像有人在敲一面好大好大的鼓。三號船的帆勾到四號船的繩子，八號船在最外面一直搖鐘，搖得很生氣，其實它自己也是走錯的。有一個水手站在船邊，隔著水，伸長了手，跟阿吉叔叔買魚。\n\n別條街上，你們請來扮成要逃難的人，還站在那裡等。有的人假裝得很認真，棉被都揹出來了。書架街的老闆娘抱著她家的貓，等了一個鐘頭。她說她等到後來，真的害怕起來了，因為海面上一條船也沒有。\n\n瑪芮塔主沒有罵人。她把沙漏翻過來，放平，讓沙子不要再流。她看著那八條船，臉上白白的。你站得很近，你聽見她說：「要是真的那一天，這條街以外的人，就都沒有了。」\n\n她不罵，所以就你來罵。你站在堤防上，罵了一個下午，從一號船罵到八號船，罵到喉嚨都啞了，水手們排成一排，低著頭聽，有幾個嘴角還有魚刺。罵完，你也餓了。兩百條魚都涼了，你把它們分一分，請每個人坐下來吃。\n\n有一個很年輕的水手，一直不敢過來拿。你把最大的一條塞給他，跟他說，罵完了，罵完就是沒事了。\n\n吃魚的時候，賣魚的阿姨從圍裙裡拿出一本爛爛的簿子，問你：「你們那個圖，畫了船，畫了街，怎麼沒有畫人？」\n\n大家都看著她。\n\n「我們小船沒有圖。」她說，「我們從前去梨子那邊接人，一條小船記一條街。誰家住哪裡，誰會暈船，誰要坐奶奶腿上，寫在這裡。人都認得了，就算風裡面有一頭烤牛，也不會跑錯。」\n\n瑪芮塔主把簿子接過來，翻了一頁，又翻了一頁。她問：「這幾行怎麼是空的？」\n\n阿姨湊過去看，看了好久，自己也呆住了。\n\n「奇怪。」她說，「我記得這一頁，我寫得很滿啊。」",
+      "glossary": [
+        {
+          "word": "堤防",
+          "meaning": "海邊擋水用的長長的牆"
+        },
+        {
+          "word": "舵手",
+          "meaning": "在船上管方向的人"
+        }
+      ],
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "阿姨翻給我看，我也看是空的。後來布魯諾從你們這裡回去，說你看得見。瑪芮塔主就叫我揹來，她說，這一趟要派一個最會罵人的去。",
+      "en": "The fish lady showed me, and it looked empty to me, too. Then Bruno came home and said that you can see things. So Lord Maree sent me. She wanted someone good at shouting.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "你翻開最上面那一本。沒有空白。每一頁都寫得滿滿的，擠到邊邊，字跟字疊在一起。你翻到第三頁，看見了「歐珀」兩個字，旁邊有一個油印子。",
+      "en": "You open the first book. It isn't empty at all. Every page is full to the edges. On page three you see the word \"Opal,\" with a spot of oil beside it.",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "小船名冊第三頁",
+      "text": "（四百一十四年十月，賣梨的季節。寫的人有三個。）\n\n【字圓圓的】\n　梨街的船。一趟坐四個人，坐滿就開。\n　歐珀，梨子兩籃。諾爾坐她腿上，不算一個位子。\n　葛萊，大個子，笑起來少一顆牙。兒子瑞奇，自己趕過車了，很愛講。\n【字很大，歪歪的】\n　蓋文一上船就唱歌。莎莉說不認識他。\n　安妮跟安琪，合坐一個位子。在吵誰先出生。\n　馬丁，從染坊放假回來幫忙。會暈船，坐中間。\n　船滿了，剩雅各。下一趟來接。\n【沒有寫字，只有畫】\n　（一條魚，嘴巴張得很大，頭上綁一條頭巾。）\n【字圓圓的】\n　上面那條魚是客棧的瑪琪。阿姨不會寫琪。\n　做桶子的又來了，那顆牙還是沒有補。\n　今天最後一趟。十二天，一共載了九十六人次。沒有少。",
+      "glossary": [
+        {
+          "word": "人次",
+          "meaning": "同一個人來兩次，就算兩人次"
+        },
+        {
+          "word": "染坊",
+          "meaning": "把布染成各種顏色的店"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-little-boats-p1-1",
+          "level": "retrieve",
+          "prompt": "哪一行沒有寫名字，寫的卻是前面已經出現過的人？",
+          "choices": [
+            "「船滿了，剩雅各。下一趟來接。」",
+            "「馬丁，從染坊放假回來幫忙。」",
+            "「梨街的船。一趟坐四個人，坐滿就開。」",
+            "「做桶子的又來了，那顆牙還是沒有補。」"
+          ],
+          "answer": 3,
+          "explanation": "前面寫葛萊「大個子，笑起來少一顆牙」，兒子叫瑞奇。做桶子、少一顆牙，說的就是葛萊。"
+        },
+        {
+          "id": "m7-little-boats-p1-2",
+          "level": "infer",
+          "prompt": "賣梨的季節有十二天，載了九十六人次，每一趟都坐滿四個人。平均一天開幾趟船？",
+          "choices": [
+            "一趟",
+            "兩趟",
+            "四趟",
+            "八趟"
+          ],
+          "answer": 1,
+          "explanation": "九十六除以四，是二十四趟。二十四趟分給十二天，一天兩趟。也可以先算一天載八人次，八除以四，一樣是兩趟。"
+        },
+        {
+          "id": "m7-little-boats-p1-3",
+          "level": "interpret",
+          "prompt": "「船滿了，剩雅各。下一趟來接。」船已經要開了，為什麼還要多寫這一句？",
+          "choices": [
+            "要罰雅各，下次讓他坐在最後面的位子",
+            "要讓雅各知道，船上沒有他的位子了",
+            "還沒有上船的人也算在內，不可以忘了他",
+            "要記下這一趟少賺了一個人的船錢"
+          ],
+          "answer": 2,
+          "explanation": "船上坐滿四個，只記船上的人也可以。他們把站在岸上的那一個也寫下來，還寫了什麼時候去接，下一趟的人看見就知道了。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你念一行，皮亞就笑一次。念到頭上綁頭巾的魚，歐珀笑得要扶著桌子。念到「剩雅各」，雅各站起來，說他想起來了，那天好冷，他在岸上吃掉了三顆梨。",
+      "en": "Pia laughs at every line you read. At the fish in the headscarf, Opal has to hold on to the table. At \"Jacob is left,\" Jacob stands up. It was cold that day, and he ate three pears.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "excited",
+      "text": "後來船真的回來接我！船上的人說，我們有寫你！我那時候覺得，有人寫我，真好！",
+      "en": "And the boat really came back for me! \"We wrote you down!\" they said. I remember thinking how good it was that somebody had written me down!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你把名冊放中間，木板上的紙條排在兩邊。這一次你沒有自己寫。你念，大家聽，記得的人舉手，再說說看自己是怎麼記得的。",
+      "en": "You put the book in the middle and the notes on both sides. This time you don't write alone. You read, everyone listens, and people who remember raise their hands and say how they know.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "康拉在旁邊站了很久，從背包裡拿出那本乾淨的新書。「這裡面也有三燈港的人。」他說，「老師對過兩遍。我、我想拿來跟小船的比比看，可以嗎？」",
+      "en": "Conrad stands there a long time. Then he takes the clean new book from his bag. \"The harbor people are in here, too,\" he says. \"Could I compare it with the boat lists?\"",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "他們兩個並排坐著對。康拉念，字正腔圓，蒂莉翻，手指頭上都是油。對了兩百多個人，有五個地方不一樣。康拉把那五個地方夾上紙條，臉慢慢紅起來。",
+      "en": "They sit side by side. Conrad reads in his careful voice, and Tilly turns the pages with oily fingers. In two hundred names, five don't match. Conrad's face slowly turns red.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "五處。……不會的。新書沒有錯字，我們對過兩遍。一定是小船的寫錯，你看，他們連「琪」都不會寫。",
+      "en": "Five. That can't be right. The new book has no mistakes. We checked it twice. The boat people must be wrong. Look, they couldn't even write \"Maggie\"!",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "好啊，那就一個一個問。這五個人我都認得，有一個還欠我錢。你念。",
+      "en": "Fine. Then let's go through them one at a time. I know all five of these people. One of them owes me money. Go on, read.",
+      "next": "p3"
+    },
+    "p3": {
+      "type": "passage",
+      "title": "小船名冊，別的幾頁",
+      "text": "（四百三十年九月，三燈港。蒂莉的媽媽瑪莎說，大船要認街，小船也要重新寫一次。）\n\n【船頭掛的牌子。水手從好多地方來，用海語寫。】\n　BOAT 2　　CLOCK STREET\n　4 SEATS\n　FULL? NEXT BOAT: 3 P.M.\n　NO FISH ON THE SEATS!\n\n【第九頁】\n　烤魚街。阿吉，烤魚的。他太太說寫烤魚的，不要寫賣魚的，他會生氣。\n　小娜，街頭那個。小娜，街尾那個，會打呼。\n　布魯，賣魚。脾氣壞，三個籃子不准碰。\n\n【第十二頁】\n　鐘匠街。小貝。這個貝殼是她自己畫的，不要幫她改。\n　她搖頭是好，點頭是不要。跟別人相反，要記得。",
+      "glossary": [
+        {
+          "word": "CLOCK",
+          "meaning": "時鐘"
+        },
+        {
+          "word": "SEATS",
+          "meaning": "座位"
+        },
+        {
+          "word": "FULL",
+          "meaning": "滿了"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-little-boats-p3-1",
+          "level": "retrieve",
+          "prompt": "You are on Clock Street, but Boat 2 is full. What should you do?",
+          "choices": [
+            "Sit on a box of fish",
+            "Go to Fish Street",
+            "Take Boat 3 in the morning",
+            "Wait for the boat at 3 p.m."
+          ],
+          "answer": 3,
+          "explanation": "牌子上寫 FULL? NEXT BOAT: 3 P.M. 船滿了，下一班是下午三點。3 是時間，不是船的號碼。"
+        },
+        {
+          "id": "m7-little-boats-p3-2",
+          "level": "interpret",
+          "prompt": "「她搖頭是好，點頭是不要。」為什麼要把這種小事寫進名冊？",
+          "choices": [
+            "接她的人不知道的話，會以為她不想上船",
+            "她脾氣不好，寫下來可以提醒大家離她遠一點",
+            "寫的人覺得很好玩，想寫給後面的人笑",
+            "每個人都要寫滿三行，這一行是湊數的"
+          ],
+          "answer": 0,
+          "explanation": "船來接人的時候會問：「要不要上船？」她搖頭，不認得她的人就走了。寫下這一行，才不會把她留在岸上。"
+        }
+      ],
+      "next": "x1"
+    },
+    "x1": {
+      "type": "testify",
+      "speaker": "conrad",
+      "prompt": "康拉一處一處念出來。把小船名冊翻開來，一處一處對。哪幾句站不住？",
+      "claims": [
+        {
+          "text": "「第一處。新書寫『布魯諾，賣魚』，小船寫成『布魯』，少一個字。這個是小船錯。」"
+        },
+        {
+          "text": "「第二處。新書寫『阿吉，賣魚』。小船那邊寫烤魚，應該是寫的人餓了。」",
+          "evidence": "grill",
+          "reply": "他是烤魚的，賣魚的是另外一個人。……是我們抄的時候，覺得烤魚不像一個工作，就改了。改的人是我。"
+        },
+        {
+          "text": "「第三處。小船寫了兩個小娜，寫重複了。新書只留下一個，比較整齊。」",
+          "evidence": "nana",
+          "reply": "兩個都叫小娜，一個住街頭，一個住街尾。……那就是說，新書裡少了一個人。活著的人，少了一個。"
+        },
+        {
+          "text": "「第四處。小船把一位老船長寫成八十三歲，他今年八十四。這個也是小船錯，他夏天過生日了。」"
+        },
+        {
+          "text": "「第五處。小船多了一行，上面只有一個圖。圖不能算名字，新書就沒有寫。」",
+          "evidence": "mute",
+          "reply": "她不會說話，別人問她，她就畫貝殼給人家看。全港口都叫她小貝。……我們問她名字，她拿了一個貝殼給我們。我們以為她要賣東西。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "grill",
+          "title": "小船名冊，別的幾頁",
+          "quote": "他太太說寫烤魚的，不要寫賣魚的，他會生氣。"
+        },
+        {
+          "id": "nana",
+          "title": "小船名冊，別的幾頁",
+          "quote": "小娜，街頭那個。小娜，街尾那個，會打呼。"
+        },
+        {
+          "id": "mute",
+          "title": "小船名冊，別的幾頁",
+          "quote": "小貝。這個貝殼是她自己畫的，不要幫她改。"
+        }
+      ],
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "五處，三處是新書錯，兩處是小船錯。蒂莉馬上把小船錯的那兩處改掉，改得很大方，還在旁邊畫了一張吐舌頭的臉，寫：我哥哥寫錯的。",
+      "en": "Five places. The new book was wrong in three, and the boats in two. Tilly corrects hers at once. Beside them she draws a face with its tongue out, and writes, \"My brother's mistake.\"",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "康拉拿著筆，對著新書，半天沒有落下去。「書塔規定，新書不能塗改。」他說，「錯一個字，整頁要重抄。」",
+      "en": "Conrad holds his pen over the new book, but he can't do it. \"We aren't allowed to change anything,\" he says. \"If one word is wrong, we have to copy the whole page again.\"",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "蒂莉從袋子最底下抽出一封信。信封上有五個墨點，一看就知道是林妮。她是書塔的抄寫士，寫字慢，看見錯字手就會癢。",
+      "en": "Tilly takes a letter from the bottom of her bag. There are five ink spots on it, so you know who sent it. Linnie works at the book tower, and mistakes make her fingers itch.",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "林妮的信",
+      "text": "　　給你和小龍：\n\n　　聽說蒂莉要帶小船的名冊去找你們。請幫我一個忙。\n\n　　三燈港那一本是我抄的。抄到一個拿貝殼的阿姨，我問她叫什麼，後面排隊的人都笑了。我那時候沒有問他們在笑什麼，因為後面還有四十個人在等。我回來以後，每天晚上都想到那個笑。\n\n　　要是對出來哪裡不一樣，請不要告訴老師，先告訴我。我自己去改。我會去跟那個人說對不起，再問一次，問完還要念給他聽。\n\n　　還有一件事。哈根派人騎快馬送來你們的字條，上面只有一句：賣梨的，第二個孩子，叫諾爾，他很好，在修屋頂。老師拿著那張紙站在窗邊，站到天黑。那天晚上，他沒有核對兩百個名字。這是夏天到現在，他第一次休息。\n\n　　隔天早上我看見他的桌上有一張紙，寫滿了「諾爾」。寫得不太整齊。\n　　　　　　　　　　　　　　　　　　　　　　林妮\n\n　　又：信封上的墨點請不要介意，有一個是眼睛。",
+      "glossary": [
+        {
+          "word": "介意",
+          "meaning": "放在心上，覺得不高興"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-little-boats-p2-1",
+          "level": "retrieve",
+          "prompt": "林妮抄三燈港那一本的時候，為什麼沒有問大家在笑什麼？",
+          "choices": [
+            "後面還有四十個人在等她抄",
+            "她聽不見後面的人在笑",
+            "老師規定抄名字不可以聊天",
+            "她以為大家在笑她的頭髮"
+          ],
+          "answer": 0,
+          "explanation": "信裡寫：「我那時候沒有問他們在笑什麼，因為後面還有四十個人在等。」"
+        },
+        {
+          "id": "m7-little-boats-p2-2",
+          "level": "interpret",
+          "prompt": "林妮特別提到，賽勒斯寫滿「諾爾」的那張紙「寫得不太整齊」。這個人寫字一向最整齊，這一句讓你看見什麼？",
+          "choices": [
+            "他老了，手已經拿不穩筆，以後不能再抄書",
+            "他不喜歡這個名字，所以故意寫得很難看",
+            "他找了十五年的名字終於找到，心裡很激動",
+            "他在教林妮，名字要多練習才寫得好"
+          ],
+          "answer": 2,
+          "explanation": "前面說他每天晚上都要核對兩百個，那天卻休息了。他試了四千多個名字，現在知道是哪兩個字。他沒有說出來，手替他說了。"
+        }
+      ],
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你把信念完，沒有人說話。小龍很認真地找信封上的眼睛，找到了，是左邊數來第三個。康拉低下頭，把新書那三處用鉛筆畫了很小的圈。",
+      "en": "Nobody speaks when you have finished. The dragon looks for the eye on the envelope, and finds it. Conrad bends his head, and draws three tiny circles in the new book.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "小貝。……她那天一直把貝殼放回我手上。放了三次。",
+      "en": "Shelly. That day, she kept putting the shell back in my hand. Three times.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "隔天一早，大家先去陶匠家。歐珀抱著她家裝油的罐子，皮亞也想起自己有過一個，罐底都按著一個大大的拇指印。「路克按的。」兩個人說。門開了。",
+      "en": "The next morning you go to the potters first. Opal brings her oil pot, and Pia remembers one just like it, with a big thumbprint on the bottom. \"Luke made that,\" they both say. And the door opens.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "波莉第一個走出來，袖子捲得很高，兩手都是泥。她沒有問天亮了沒有，她看著你的鞋子，說：「是你！我拍的是這一雙！」",
+      "en": "Polly comes out first, with her sleeves rolled up and clay on her hands. She doesn't ask if it's morning. She looks at your shoes. \"It's you!\" she says. \"I patted these!\"",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "她爸爸路克跟在後面，瞇著眼睛看太陽，問：「天亮了嗎？窯火有沒有熄？」他鼻子上真的有泥。茉莉把溫的湯端給他，他先看碗，說這個不是我做的，太圓了。",
+      "en": "Luke comes after her. \"Is it morning?\" he asks. \"Did the fire go out?\" There really is clay on his nose. Molly gives him warm soup. He studies the bowl first. \"I didn't make this,\" he says. \"It's too round.\"",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "下午是木桶匠。小船名冊寫得很清楚，大個子，少一顆牙，兒子愛講話。雅各和皮亞說「葛萊」，說「瑞奇」，說得一模一樣，連敲門的聲音都停下來聽。",
+      "en": "In the afternoon it's the barrel makers. The boat list is clear: a big man with a missing tooth, and a son who loves to talk. Jacob and Pia say, \"Gray.\" They say, \"Ricky.\" Even the knocking stops to listen.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "瑞奇跑出來，十四歲，一口氣說了十幾句話，問天亮了嗎，問誰家的龍，問他能不能騎。他爸爸走在後面，笑起來，果然少一顆牙。",
+      "en": "Ricky is fourteen. He rushes out and asks a dozen questions at once. Is it morning? Whose dragon is that? Can he ride it? His father comes behind him, smiling. Yes, one tooth is missing.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "下一家，我隔壁。織布的，五個人。……還是四個？老大去染坊當學徒了。那天是一月，不是放假。所以是四個。我這次先說清楚，我不太確定。",
+      "en": "Next is my own neighbor, the weavers. Five people. Or was it four? The big brother was away learning to dye cloth. It was January. So, four. I'm telling you now, I'm not very sure.",
+      "next": "x2"
+    },
+    "x2": {
+      "type": "testify",
+      "speaker": "jacob",
+      "prompt": "隔壁到底有幾個人？雅各把他想到的都說出來，請你拿證物幫他挑。",
+      "claims": [
+        {
+          "text": "「賣梨的時候，每天有兩趟船。我都坐第二趟，因為第一趟太早。」"
+        },
+        {
+          "text": "「老大叫馬丁。他暈船，一上船就吐，所以他從來沒有坐過船。」",
+          "evidence": "seat",
+          "reply": "啊，坐中間！對，他坐中間，一邊一個妹妹拍他的背！他坐過，不但坐過，還吐在我鞋子上！"
+        },
+        {
+          "text": "「那家的爸爸不唱歌，唱歌的是客棧的人。」",
+          "evidence": "sing",
+          "reply": "是蓋文！莎莉說她不認識他！她每次都這樣說，說完自己也跟著唱！"
+        },
+        {
+          "text": "「門口有五張椅子。一月二十日那天晚上，我從門口走過，五張都有人坐過，椅子還沒有收。」"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "seat",
+          "title": "小船名冊第三頁",
+          "quote": "馬丁，從染坊放假回來幫忙。會暈船，坐中間。"
+        },
+        {
+          "id": "sing",
+          "title": "小船名冊第三頁",
+          "quote": "蓋文一上船就唱歌。莎莉說不認識他。"
+        },
+        {
+          "id": "left",
+          "title": "小船名冊第三頁",
+          "quote": "船滿了，剩雅各。下一趟來接。"
+        }
+      ],
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "excited",
+      "text": "五張都有人坐過！一月二十日，新年假還沒有收！他在家！我那天還跟他說，你鞋子上的藍色洗不掉囉！五個！是五個！",
+      "en": "All five chairs! January twentieth! The new year holiday wasn't over yet! He was home! I even told him, \"You'll never get that blue off your shoes!\" Five! It's five!",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "這一次他沒有拍額頭。他走到隔壁的門前面，自己先把帽子拿下來。皮亞站到他旁邊，歐珀也擠過來。他們從爸爸開始，一個一個說。",
+      "en": "This time he doesn't slap his forehead. He goes to his neighbor's door and takes off his hat. Pia and Opal stand beside him. They begin with the father, and say the names one by one.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "蓋文。莎莉。馬丁。說到雙胞胎，三個人停下來，互相看了一眼，然後雅各說：「安妮和安琪，你們自己吵！」門裡面同時有兩個聲音喊：「我是姊姊！」",
+      "en": "Gavin. Sally. Martin. At the twins, they stop and look at each other. \"Annie and Angie,\" says Jacob, \"you two can argue about it yourselves!\" \"I'm the older one!\" shout two voices inside.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "門是被撞開的。兩個九歲的女孩擠在門口，誰也不肯讓誰先出來。後面有人在唱歌，唱得真的很難聽，歐珀聽著聽著，用圍裙蓋住了臉。",
+      "en": "The door bursts open. Two nine-year-old girls are stuck in it, because neither will let the other go first. Behind them a man is singing, and he really is awful. Opal hides her face in her apron.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "學堂花了兩天。蘇晴老師自己想起了一半，因為有一個小孩在門後面說，老師，妳的名字就是今天的天氣。那天是晴天。奧利比羅比矮半個頭，他說他還會長。",
+      "en": "The school takes two days. The teacher remembers half of it herself. Then a child inside says, \"Teacher, your name is like today's weather!\" Ollie is shorter than Robby. He's still growing, he says.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "艾佛老先生走出來的時候，手裡還拿著一根牧羊的長棍子。大家告訴他，羊不在了。他說喔，在欄杆旁邊站了一會兒，搖了搖那六個鈴鐺。",
+      "en": "Old Ivor comes out with his long stick still in his hand. They tell him that the sheep are gone. \"Oh,\" he says. He stands by the fence for a while, and rings the six bells, one after another.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "白裡面有東西動了一下。一條黃狗跑出來，瘸著一條腿，跑得歪歪的，尾巴甩得整個屁股都在搖。小龍說，牠早就跟你們說過了，牠真的是用尾巴在敲門。",
+      "en": "Something moves in the white. A yellow dog runs out on three good legs, wagging so hard that he nearly falls over. The dragon told you so. He was knocking with his tail.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "四雙靴子走到元帥面前",
+      "text": "十月三十日，三個人從石板路那一頭走過來。\n\n最前面是一個紅鬍子的男人，推著一輛獨輪車，車上坐著一位老奶奶，抱著一隻靴子，靴口長出一叢黃色的小菊花。後面跟著一個年輕人，肩膀很寬，有一點胖，腰上掛著一把鐵鎚。\n\n皮亞從桌子旁邊跳起來，撞翻了墨水。\n\n「席格！海柔阿姨！諾爾！」她一邊跑一邊喊，「你們怎麼來了！」\n\n「妳寫信叫我們來的啊。」紅鬍子說，「妳寫了四張紙，最後忘了寫哪一天。」\n\n那個年輕人沒有跑。他走到村口就慢下來，看著第一間屋子。屋子前面有人在賣梨，綁著頭巾，低著頭，正在挑爛掉的。\n\n你忽然知道他是誰了。你把墨水扶起來，不敢動。\n\n歐珀抬起頭，看見有客人，擦擦手。「三顆一枚銅幣。」她說，「很硬，不要急著咬。」\n\n年輕人張開嘴巴。他說不出話，伸手到口袋裡拿錢，拿了好幾次都沒有拿出來。後來他終於把一枚銅幣放在木板上，很小聲地說：「放到天黑，就軟了。」\n\n歐珀的手停住了。\n\n她看他的臉，看他的肩膀，看他腰上那把鐵鎚。她把頭往左邊歪，又往右邊歪，好像在一件大人的衣服裡面，找一個很小的人。然後她伸出手，沒有摸他的臉，她把手掌放在他的胸口上，等了一下。\n\n「不咳了。」她說。\n\n「不咳了，奶奶。」諾爾說，「早就不咳了。」\n\n「你怎麼這麼高。」\n\n「我也不知道。」諾爾的鼻子紅了，「我有想要長慢一點。」\n\n歐珀拿起一顆梨，左手拿刀，開始削。她的手在抖，那條梨皮斷了，斷了三次。她也沒有管。她把梨塞到他手裡，說，十五年前就要給你吃的，快吃，要涼了。\n\n諾爾蹲在攤子後面吃，吃得滿臉都是。他比她高那麼多，蹲下來，剛好跟從前一樣高。\n\n那天傍晚，席格說，還有一件事。他們四個人站成一排，走到羅德面前。\n\n羅德坐在路邊，正在數石頭。他看見有人來了，就站起來，把石頭換到另一隻手。\n\n席格是第一個，四一六年冬天。海柔是第三個，諾爾是第二個，皮亞是最後一個。他們排了隊，照被帶出來的次序。席格本來準備了一段話，在路上練習了三天，站到元帥前面，一個字也想不起來了。他就彎下腰，把褲管拉高，給羅德看他腳上那雙靴子。\n\n很舊的靴子，底換過好幾次，鞋帶是新的。\n\n「我兒子說，今天這種日子，應該我來穿。」他說，「元帥，我們四個，都走到了。」\n\n羅德看著那雙靴子。他看了很久，又看看海柔抱著的那一隻，風一吹，菊花在靴口搖來搖去。諾爾腳上也是一雙舊的，皮亞也是。他看著他們的臉，一個一個看過去。你站在旁邊，心跳得好快，你想，他要想起來了，這一次一定會想起來。\n\n「你們走得穩。」羅德說，「很好。」\n\n他說得很溫和，像對四個剛認識的新兵說的。然後他把手伸出來，跟他們一個一個握手，問每一個人：「你叫什麼名字？」\n\n他們一個一個告訴他。皮亞說完，笑著轉過身去，走了好幾步，才把臉埋在海柔阿姨的肩膀上。\n\n天黑以後你經過羅德的帳篷。他坐在門口，脫下自己的靴子，正拿在手上看，翻過來，看看鞋底，又翻回去。\n\n「小朋友，」他問你，「這雙是新的。我舊的那幾雙呢？」\n\n你坐下來，把那幾雙靴子去了哪裡，從第一雙開始，說給他聽。",
+      "glossary": [
+        {
+          "word": "獨輪車",
+          "meaning": "只有一個輪子，用手推的車"
+        }
+      ],
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他明天早上會不會忘記？",
+      "en": "Will he forget it again tomorrow morning?",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "你說會。小龍想了想說，那明天早上再講一次。牠說這樣也不錯，元帥每天都可以聽到一個好消息，而且每次都是新的。",
+      "en": "Yes, you say, he will. Then we'll tell him again, says the dragon. It isn't so bad. Every morning the marshal gets a piece of good news, and it's always new.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "到了十一月三日，八扇門開了六扇。剩下坡下那面白牆，還有客棧。你推開客棧外面的木門，裡面是大廳，爐火停在半空中，九張椅子圍著長桌。",
+      "en": "By November third, six of the eight doors are open. Only the white wall and the inn are left. You push the outer door of the inn. There is a big room, a fire standing still, and nine chairs around a table.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "大廳最裡面還有一扇門，通到樓上。它沒有等你敲，自己先開口了，聲音啞啞的：「你是他們家的人嗎？」",
+      "en": "At the back of the room is another door that leads upstairs. It doesn't wait for you to knock. \"Do you belong to this family?\" it asks in a rough voice.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Is that door talking?” 那扇門在講話？……我們要怎麼回答？這是客棧，住這裡的人本來就不是一家的。",
+      "en": "Is that door talking? What do we say? It's an inn. The people who stay here aren't a family.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "你說不是。門縫一下子縮緊了。它說：「不是的話，就會走。每一個都說住一晚，住完就走。那天晚上，外面在叫名字，我好不容易留住了四個。」",
+      "en": "No, you say. The door shuts tighter. \"Then you'll leave. They all stay one night, and then they go. That night, with all the shouting outside, I managed to keep four.\"",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "……它把門守得很好。沒有人跟它說，可以放了。",
+      "en": "It has guarded this place well. But nobody ever told it that it could stop.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "門板鼓起來，門框往前踏了一步，連著牆壁一起，喀啦喀啦響。它的門把舉得高高的，像一隻握緊的拳頭。門後面有個女人喊：「外面有人嗎？我們的湯要乾了！」",
+      "en": "The door swells and takes a step toward you, with part of the wall behind it. Its handle goes up like a fist. \"Is anyone there?\" shouts a woman inside. \"Our soup's nearly gone!\"",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "你跟它說，不走也可以，走了再回來也可以。我旅行的時候最怕住那種門關得太緊的店，晚上連去看星星都不行。……燈要亮著，人才會想回來。",
+      "en": "Tell it people can stay, and people can go and come back. I never liked inns that locked you in at night. You leave a light on. That's what makes people come back.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "你看看那張長桌。有一張椅子的椅背上寫著「臨時來的」。四個人，桌子兩邊卻排了八個位子，還多放一張。從前開這家店的人，天天都在等還沒有來的人。",
+      "en": "You look at the long table. There are only four people here, but there are eight places, and one more chair. On its back it says, \"For whoever turns up.\" The owners were always ready for someone new.",
+      "next": "bt"
+    },
+    "bt": {
+      "type": "battle",
+      "foe": "door-keeper",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "門框退回牆壁裡，站好，門把慢慢放下來。過了一會兒，它很不好意思地問：「那你們……會再來嗎？」",
+      "en": "The door goes back into its wall and lets its handle down. After a moment it asks, rather shyly, \"Then... will you come again?\"",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "會啊。你們的湯是什麼口味？",
+      "en": "Of course we will. What kind of soup do you have?",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "雅各、歐珀和皮亞站到門前面。洛倫和瑪琪，大家都說得一樣。另外兩個客人，沒有人認識，是門裡面的瑪琪自己想起來的：「有寫啊！我請小船的人幫他們寫的！」",
+      "en": "Jacob, Opal and Pia stand in front of it. They all agree on Lorin and Maggie. Nobody knows the two guests. \"They're in the boat book!\" shouts Maggie from inside. \"I had them written down myself!\"",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "蒂莉馬上去翻最後一頁。四一五年一月，字圓圓的：「沃特、佩妮，剛結婚，新靴子，去晚梨村住三天。回程要記得接。」這一行後面，沒有打勾。",
+      "en": "Tilly turns to the last page. January, 415. \"Walt and Penny, just married, new boots, staying three days in Late Pear Village. Remember to pick them up.\" There is no check mark after it.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "沒有打勾就是還沒有接到。……沃特！佩妮！船來接你們了！對不起，晚了一點點！",
+      "en": "No check mark means nobody has picked them up yet. Walt! Penny! The boat's here for you! Sorry we're a little late!",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "瑪琪在門裡面跟著喊了一次，「沃特！佩妮！」兩個聲音一裡一外，說得一模一樣。門自己打開了，一點聲音也沒有。",
+      "en": "Behind the door Maggie calls it, too. \"Walt! Penny!\" One voice is inside and one is outside, and they say exactly the same thing. The door opens by itself, without a sound.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "四個人走下樓。那位先生的靴子還是新的，亮晶晶的，他問：「天亮了嗎？我們是不是睡過頭了？」他太太說她就說嘛，不應該喝那麼多梨子酒。",
+      "en": "Four people come down the stairs. The young man's boots still shine. \"Is it morning?\" he asks. \"Did we sleep too long?\" His wife says she told him not to drink so much pear wine.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "客棧老闆洛倫走在最後面。他看見大廳裡擠滿了人，立刻把袖子捲起來，問：「幾位？要住幾個晚上？……瑪琪，房間夠不夠？」",
+      "en": "Lorin, the owner, is last. He sees the crowd and rolls up his sleeves. \"How many are you? How many nights? Maggie, have we got enough rooms?\"",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "（把一顆石頭換到左手）十八。",
+      "en": "(moving a stone to his left hand) Eighteen.",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "那天晚上，客棧坐得滿滿的，九張椅子不夠，有人坐在樓梯上。兩百步外那張茶桌，也有人送了一碗湯過去。小龍跟門說，你看，走的人又回來了，還帶了鄰居。",
+      "en": "That night the inn is full. Nine chairs aren't enough, and people sit on the stairs. Somebody takes a bowl of soup out to the tea table. \"See?\" says the dragon to the door. \"They went out, and they came back, with their neighbors.\"",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "narration",
+      "text": "蒂莉要回去了，她把簿子裝回袋子裡，拿出一本，放在對名字的桌子上，是空白的，封面是用裝魚的紙做的。",
+      "en": "When Tilly packs her bag, she leaves one book on the long table. It's empty, and its cover is made of fish paper.",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "這本留給你們，以後自己記。誰來住，誰出門，誰幾點回來。寫難看一點沒有關係。……沒有回來的那一個，不要打勾。",
+      "en": "This one is for you. Write it yourselves from now on. Who comes, who goes out, who comes home. It doesn't have to look nice. But if somebody isn't back yet, don't put a check mark.",
+      "next": "d21"
+    },
+    "d21": {
+      "type": "narration",
+      "text": "第一頁是康拉寫的。大家請他寫，因為他的字最好。他把十八個名字寫完，寫到坡下那一家，筆停下來，把那一行留著，後面沒有打勾。",
+      "en": "They ask Conrad to write the first page, because his writing is the best. He puts down eighteen names. When he gets to the lowest house, he stops. He leaves that line open, with no check mark.",
+      "next": "d22"
+    },
+    "d22": {
+      "type": "narration",
+      "text": "你送蒂莉到村口，回來的時候經過坡下。那面白牆上，淡淡的窗臺又浮出來了，三雙襪子，兩大一小，旁邊空著一個夾子。有人在窗臺底下放了一排梨，一天一顆，放了十三顆。",
+      "en": "You walk back past the lowest house. On the white wall, the window has come back, very pale, with three pairs of socks and one empty clothespin. Under it is a row of pears, one for each day. There are thirteen.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "no-check-yet",
+      "title": "還沒有接到的，不打勾",
+      "entry": "小船的名冊有魚湯的味道，瑪琪那一行畫的是一條魚，可是人一個也沒有少。書塔的新書對出三處錯，都是抄的人沒有再多問一句。十天裡門一扇一扇開，走出來十七個人，加上歐珀是十八個。坡下那一家還沒有開，康拉把那一行留著，沒有打勾。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}
