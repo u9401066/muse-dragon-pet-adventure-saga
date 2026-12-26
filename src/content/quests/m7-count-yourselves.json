@@ -708,8 +708,8 @@
       "type": "line",
       "speaker": "jacob",
       "expr": "sad",
-      "text": "再過去往東，還有一段很長的路。我沒有走過。那個方向的車，都是他們過來，我們不用過去。",
-      "en": "There was a long road going east from there. I never walked it. People came to us from that side. We didn't go to them.",
+      "text": "再過去往東，還有一段很長的路。我說不出來。村子裡有人常常走，要等他們出來，才問得到。",
+      "en": "There's a long road farther east, but I can't tell you about it. Some people in the village used to walk it often. We'll have to get them out first, and ask them.",
       "next": "d07"
     },
     "d07": {

@@ -268,34 +268,37 @@
     "b03a": {
       "type": "line",
       "speaker": "bell-rider",
-      "text": "信上寫他的手沒有事，對不對？你不要相信。那個鐘急得一直往架子上撞，撞得木頭都裂了，還是沒有聲音。漢克怕牠撞壞，就把手墊在中間，墊了一整夜。",
-      "en": "Does it say his hand is fine? Don't believe it. That poor bell kept throwing itself against the frame, and still it made no sound. Hank was afraid it would crack, so he held his hand in between. All night.",
+      "text": "信上寫他的手沒有事，對不對？你不要相信。我那天晚上就站在他後面。",
+      "en": "Does it say that his hand is fine? Don't believe it. I was standing right behind him all night.",
+      "next": "t00"
+    },
+    "t00": {
+      "type": "tale",
+      "title": "漢克把手墊在鐘的旁邊",
+      "text": "你是漢克。你敲了三十年的鐘，你知道霧從哪裡來。\n\n先是海面上起一點煙，像有人在很遠的地方燒開水。陸地上的石頭冷得快，海水還是溫的，兩邊一碰，就起霧。它從兩個岬角中間進來，先吃掉燈柱，再吃掉棧橋，最後走到你的腳邊。每年十一月底都是這樣。住在海邊的人都看得懂，早上海鳥往陸地飛，晚上就不要出港。可是那天早上，天空藍得很漂亮，鳥也沒有飛。\n\n每年這時候，你走上鐘架，把手放在霧鐘上，說：「今天要麻煩你了。」\n\n牠就會響。你不用拉繩子，牠自己知道。\n\n那天你說了。牠沒有動。\n\n你以為牠睡著了，你又說一次，叫牠的名字。牠慢慢轉過來，銅的邊邊對著你。你看過很多船員在大浪裡撞到頭，醒來問你他是誰，牠就是那個樣子。\n\n然後棧橋那邊有人喊：「還有四條船沒有回來！」\n\n牠聽見了。船這個字，牠還認得。牠開始搖，搖得很用力，整個架子都在晃，可是一點聲音也沒有。牠更急了，往木架上撞，一下，兩下，撞得木屑掉在你的肩膀上。牠以為撞得大力一點，就會響。\n\n你怕牠把自己撞裂了。你把右手伸進去，墊在牠跟架子中間。\n\n很痛。你沒有喊。你喊了，牠會更急。\n\n「蒂莉，」你說，「去拿鍋子。」\n\n她跑得好快，一路跑一路敲門，罵人家怎麼睡得著。全鎮的人都來了，有人穿著睡衣，有人把還有湯的鍋子也端來了。剛開始亂敲，敲得像在趕野豬，霧裡面這裡響一聲，那裡響一聲，你想，這樣船會不知道港口在哪裡。瑪芮塔主也這樣想。她走進水裡，水淹到她的腰，她舉起手，放下，大家就敲三下，再舉起來，停一下。三下，停一下。那是霧鐘的敲法，每一條船都認得。\n\n海岸兩邊都是礁石，中間的水路只有六條船那麼寬。從海上看不見，只能用聽的，聲音在正前面，才可以往前開。\n\n九點，老奶奶號進來了。十二點半，大肚子號。鍋子敲破了就換一個，賣魚的阿姨把燻魚倒出來，拿她最好的那個銅鍋來敲。兩點半，海鷗號，船底刮掉了一層漆。\n\n還有一條。\n\n三點，四點。有人的手流血了，換左手。有個老奶奶站著睡著，手還在敲。霧鐘不撞了，牠靠在你的手上，跟著大家的節拍，輕輕地搖，三下，停一下。牠不知道自己在做什麼，可是牠沒有停。\n\n你想起潮水半夜會轉。潮水一轉，船就會往北邊的礁石漂過去，船上的人自己不會知道。這件事你沒有跟旁邊的人說，瑪芮塔主看了你一眼，她也沒有說。\n\n你在心裡數小辣椒號上的人。五個，兩個是小孩，大的八歲，小的六歲，他們第一次跟爸爸出海，吵了半個月才肯帶的，早上經過鐘架的時候，還伸手摸了霧鐘一下，說晚上見。\n\n六點十分，天亮了。霧變成白白的一層，一條小船從裡面慢慢走出來。船頭坐著兩個小的，一人拿一支湯匙，對著敲。\n\n他們說，他們聽到你們，就敲回來，敲了一整夜，你們怎麼都沒有聽到？\n\n全港口的人把鍋子放下來。好安靜。你想把手拿出來，拿不出來，手腫了，卡在那裡。\n\n霧鐘低下來看你的手。你跟牠說沒有事，叫牠今天先休息，晚上的事，晚上再說。\n\n然後你下去找蒂莉，跟她說，拿紙來。",
+      "glossary": [
+        {
+          "word": "岬角",
+          "meaning": "陸地伸進海裡，尖尖的地方"
+        },
+        {
+          "word": "礁石",
+          "meaning": "藏在水裡的大石頭"
+        }
+      ],
       "next": "b03b"
     },
     "b03b": {
-      "type": "narration",
-      "text": "露西把水喝完，講了那天晚上的事。講到一半，她把馬槽的水桶拿起來，倒扣著，用指節敲給你聽。三下，停一下。三下，停一下。",
-      "en": "Lucy finishes her water and tells you about that night. She turns the bucket over and knocks on it to show you. Three knocks, and a stop. Three knocks, and a stop.",
-      "next": "b03c"
-    },
-    "b03c": {
       "type": "line",
       "speaker": "bell-rider",
-      "text": "剛開始大家亂敲，敲得好像在趕野豬。瑪芮塔主站到水裡，水到這裡，她舉起手，我們才跟著她一起。到半夜，鍋子不夠，烤魚街連烤架都拿來了。",
-      "en": "At first we all banged away as if we were chasing pigs. Then Lord Maree walked into the water, up to here, and raised her hand, and we followed her. By midnight we were using fish grills.",
-      "next": "b03d"
-    },
-    "b03d": {
-      "type": "line",
-      "speaker": "bell-rider",
-      "text": "天亮的時候，小辣椒號進來了，兩個小的在船頭敲湯匙。他們說，聽到我們敲，他們就敲回來，敲了一整夜，我們怎麼都沒有聽見？",
-      "en": "At daybreak the last boat came in. Two little kids were in front, hitting spoons together. They'd been answering us all night, they said. Why didn't we hear them?",
+      "text": "那兩個小孩，後來在漢克家喝粥，喝到一半趴在桌上睡著了，手裡還抓著湯匙。……我來的時候，全鎮的人都在睡覺。",
+      "en": "Those two kids fell asleep over their porridge at Hank's house, still holding their spoons. When I rode out, the whole town was asleep.",
       "next": "b04"
     },
     "b04": {
       "type": "narration",
-      "text": "你把信念完，大家都在說，還好，還好都回來了。芬恩算給你聽，要是沒有人想到鍋子，那片海岸都是礁石，船會自己開上去。",
-      "en": "\"Thank goodness they all came home,\" everyone says. Finn tells you about that coast. It is full of rocks. If nobody had thought of the pots, the boats would have sailed right onto them.",
+      "text": "你把信念完，大家都在說，還好，還好都回來了。芬恩算給你聽，要是沒有人想到鍋子，水路那麼窄，四條船都會開到礁石上。",
+      "en": "\"Thank goodness they all came home,\" everyone says. The way in is so narrow, says Finn. If nobody had thought of the pots, all four boats would have hit the rocks.",
       "next": "b05"
     },
     "b05": {
@@ -307,8 +310,8 @@
     "b06": {
       "type": "line",
       "speaker": "bell-rider",
-      "text": "那條龍剛剛走掉了。我念到「牠轉過來看我，好像我在叫別人」，牠就走了。牠走路怎麼那麼慢？牠幾歲了？",
-      "en": "Your dragon just left. It went away at the part where the bell looked at Hank as if he were calling someone else. Why does it walk so slowly? How old is it?",
+      "text": "那條龍剛剛走掉了。你念到「好像我在叫別人」，牠就站起來了。你念到兩個小孩，牠就走了。牠走路怎麼那麼慢？牠幾歲了？",
+      "en": "Your dragon just left. It got up when you read about the bell. When you came to the two children, it walked away. Why does it walk so slowly? How old is it?",
       "next": "b07"
     },
     "b07": {

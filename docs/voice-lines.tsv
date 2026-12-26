@@ -4747,10 +4747,10 @@ m7-blank-slips/c06.mp3	waiting-man	That was a good thing to do. Now I'd like to 
 m7-blank-slips/c07.mp3	conrad	Those are the ones nobody could tell us. My teacher says there can't be one mistake in the new book. Half a name is a mistake.
 m7-blank-slips/c08.mp3	conrad	But I still think my teacher is right. If the book gives someone the wrong name, that person will turn out wrong. I have seen how much it frightens him.
 m7-blank-slips/c09.mp3	sylvie	So have I. He isn't a bad man, Conrad, and neither are you. But this morning, that door went white while you and Jacob were both being very polite.
-m7-blank-slips/c10.mp3	narrator	Conrad turns the papers over, and back again. There are forty-three. He remembers what each family ate that day, he says, because he always waited for them to finish.
-m7-blank-slips/c11.mp3	conrad	Number eleven had beans and rice. The old man asked me if anyone would come again after he signed. I said, "We won't trouble you again." And he said, "Oh." He even cleaned my pen for me.
-m7-blank-slips/c11a.mp3	dragon	Did he wait for you after that? Maybe he cleaned your pen because he wanted you to write something else.
-m7-blank-slips/c11b.mp3	conrad	I don't know. He stood at the door when I left. The old woman on the mountain stood at her door, too. I remember thinking how much alike they looked.
+m7-blank-slips/c10.mp3	narrator	Conrad turns the papers over, and back again. There are forty-three. He remembers, he says, what every family ate that day.
+m7-blank-slips/c11.mp3	conrad	Number eleven. They had beans and rice. I never told my teacher about that one.
+m7-blank-slips/c11a.mp3	dragon	What was the old man's name?
+m7-blank-slips/c11b.mp3	conrad	Dorn, of Willow Bend. I did write his name. And on the back of his form I wrote one line about his wife, very lightly, so that nobody would see it. "Cuts her radishes thick."
 m7-blank-slips/c12.mp3	narrator	Nobody speaks. The man throws out Conrad's cold tea and pours him a hot one. He isn't smiling now. For the first time, he looks very old to you.
 m7-blank-slips/c13.mp3	waiting-man	I once knew some people whose books had no mistakes at all. When they wanted to know who they were, they looked it up. Then one day the books were gone, and nobody could answer.
 m7-blank-slips/c14.mp3	conrad	Then what's the right way to do it?
@@ -4898,7 +4898,7 @@ m7-count-yourselves/d02.mp3	jacob	Go straight to the three tall trees. No, first
 m7-count-yourselves/d03.mp3	pia	After the bridge, the road goes down and down! The pear carts had to come up it, with two people pushing. Halfway, there was a stone to sit on.
 m7-count-yourselves/d04.mp3	narrator	There was a stone on the hill, and a well, and then a fence. Everyone knows only one small piece, and then looks at the next person.
 m7-count-yourselves/d05.mp3	narrator	You mark fifteen pieces on the paper. The line is eight squares long: eight kilometers. It stops at the first house. After that, nobody can say.
-m7-count-yourselves/d06.mp3	jacob	There was a long road going east from there. I never walked it. People came to us from that side. We didn't go to them.
+m7-count-yourselves/d06.mp3	jacob	There's a long road farther east, but I can't tell you about it. Some people in the village used to walk it often. We'll have to get them out first, and ask them.
 m7-count-yourselves/d07.mp3	pia	Then let's ask the people behind the doors. They must still remember. We can go soon, right? Marshal! We have the number, and we have the road!
 m7-count-yourselves/d08.mp3	rhodes	If there is a road, we can go. Eight people at a time. The others stay at the gate and call the names.
 m7-count-yourselves/d8a.mp3	hagen	Then I'll stay and call. But who will tell the marshal his name in the morning?
@@ -4930,13 +4930,11 @@ m7-fog-bell-silent/a15.mp3	narrator	It went to drink some water, you say. Sylvie
 m7-fog-bell-silent/b01.mp3	narrator	November thirtieth, noon. A horse gallops into the village with foam around its mouth. The rider slides off, and her legs won't hold her.
 m7-fog-bell-silent/b02.mp3	bell-rider	I'm Lucy, from Three Lamps Harbor. Hank told me to give this to you and your dragon. I've been riding for two days. Is there any water? For the horse first.
 m7-fog-bell-silent/b03.mp3	narrator	Her hands are too cold to open, so you take the letter from her coat. It's Tilly's writing, very fast, and in some places the words have run.
-m7-fog-bell-silent/b03a.mp3	bell-rider	Does it say his hand is fine? Don't believe it. That poor bell kept throwing itself against the frame, and still it made no sound. Hank was afraid it would crack, so he held his hand in between. All night.
-m7-fog-bell-silent/b03b.mp3	narrator	Lucy finishes her water and tells you about that night. She turns the bucket over and knocks on it to show you. Three knocks, and a stop. Three knocks, and a stop.
-m7-fog-bell-silent/b03c.mp3	bell-rider	At first we all banged away as if we were chasing pigs. Then Lord Maree walked into the water, up to here, and raised her hand, and we followed her. By midnight we were using fish grills.
-m7-fog-bell-silent/b03d.mp3	bell-rider	At daybreak the last boat came in. Two little kids were in front, hitting spoons together. They'd been answering us all night, they said. Why didn't we hear them?
-m7-fog-bell-silent/b04.mp3	narrator	"Thank goodness they all came home," everyone says. Finn tells you about that coast. It is full of rocks. If nobody had thought of the pots, the boats would have sailed right onto them.
+m7-fog-bell-silent/b03a.mp3	bell-rider	Does it say that his hand is fine? Don't believe it. I was standing right behind him all night.
+m7-fog-bell-silent/b03b.mp3	bell-rider	Those two kids fell asleep over their porridge at Hank's house, still holding their spoons. When I rode out, the whole town was asleep.
+m7-fog-bell-silent/b04.mp3	narrator	"Thank goodness they all came home," everyone says. The way in is so narrow, says Finn. If nobody had thought of the pots, all four boats would have hit the rocks.
 m7-fog-bell-silent/b05.mp3	narrator	You turn around to ask the dragon for the bell's name. You stop in the middle of the sentence. The dragon isn't there. It was beside you a moment ago.
-m7-fog-bell-silent/b06.mp3	bell-rider	Your dragon just left. It went away at the part where the bell looked at Hank as if he were calling someone else. Why does it walk so slowly? How old is it?
+m7-fog-bell-silent/b06.mp3	bell-rider	Your dragon just left. It got up when you read about the bell. When you came to the two children, it walked away. Why does it walk so slowly? How old is it?
 m7-fog-bell-silent/b07.mp3	narrator	You look in the tent, and at the barrel maker's house. No dragon. People are still waiting by the board. It told them to come back tomorrow, says Jacob. Something inside you begins to knock.
 m7-fog-bell-silent/b08.mp3	conrad	Last night it was standing outside our window. I thought it wanted Perle to come and play. But it was saying our four names, over and over. Then it went on to the next house.
 m7-fog-bell-silent/b09.mp3	narrator	Everyone has the same story. At the inn it was last week. Opal saw it long ago, at the end of October. She got up for some water, and a round shadow was sitting at her door, moving its mouth.
@@ -5258,7 +5256,8 @@ m7-wrote-alone/d08.mp3	narrator	The stamp drops, and it is only a block of wood.
 m7-wrote-alone/d09.mp3	narrator	You kneel down to pick them up. At the third one, you can't see very well. A drop falls on the paper, and then another. You sit down in the middle of the road and cry.
 m7-wrote-alone/d10.mp3	narrator	Nobody tells you to stop. The dragon comes and leans against you, hard. It looks at the papers, and then at you. It seems to be thinking about something very big. It doesn't say what.
 m7-wrote-alone/d11.mp3	narrator	A hat appears in front of you. It is full of papers that somebody has picked up. You look up, and it is Jacob, down on his noisy old knees.
-m7-wrote-alone/d12.mp3	jacob	I sat in the sheep pen until late last night. You weren't wrong. I do get things wrong. But if I don't say them out loud, the wrong ones just stay inside me. Nobody can pick them out.
+m7-wrote-alone/d12.mp3	jacob	I sat in the sheep pen until late last night. Would you like to hear what I was thinking? Then you can decide if I should stop talking.
+m7-wrote-alone/d12a.mp3	narrator	Jacob brushes the grass off his knees. You can't speak at once. You think of your beautiful page. Nowhere on it did you write that Jacob had kept these people alive, telling a wall about them every night for fifteen years.
 m7-wrote-alone/d13.mp3	jacob	Mm. It was rather loud. It made me jump. All right, I heard you. Now give me back my hat. My head's getting cold.
 m7-wrote-alone/d14.mp3	jacob	If you had, I'd have told you three different things. But then you'd have known that house had to wait. Next time, come and ask. I don't sleep much.
 m7-wrote-alone/d15.mp3	narrator	Pia doesn't shout at you. She gathers up the spoiled notes. For every one she can't read, she goes back to the person who wrote it, and asks them all over again.
