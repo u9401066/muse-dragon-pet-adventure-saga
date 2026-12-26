@@ -4077,7 +4077,7 @@
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a cheerful medieval village girl of seventeen, squarish round face with a cold-red nose, dark brown loose braid, grey-green long coat, brick-red scarf wrapped three times, mittens on a string around her neck, a cloth bag of small wooden tags in her arms`
 
-## 四年級主線的新人物（16 人）
+## 四年級主線的新人物（22 人）
 
 依據 [`main-g4.md`](main-g4.md)。年齡照四年級（427–428 年）寫。地圖現在都先借用通用小人。最先要畫的是 `old-penman`、`passing-woman`、`boot-soldier`、`las`：前三個孩子會遇見兩次，第二次才知道是誰。
 ### 赫姆 `hemm`
@@ -4176,6 +4176,42 @@
 - 姿態與脾氣：嗓門大，先給吃的再問話
 - 地圖：正面立牌一張（先借用 `woman`）
 - 外觀：`a warm medieval highland dairywoman of forty-eight, round face, wisps of wool in her hair, thick wool vest, a wooden pail of milk`
+### 數井的女孩 `well-girl`
+〈七井礦場〉。一直數井、每次數到七就停的孩子。七歲，女，1.18 公尺。
+- 臉與髮：圓臉，兩條短辮子，手指沾著紅土
+- 衣著：紅土色的舊外套，袖子太長
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`a curious medieval mining-village girl of seven, round face, two short braids, clay-red oversized coat, counting on her fingers`
+### 小學徒 `paper-boy`
+〈羊皮紙坊〉。最小的學徒，搬紙的。九歲，男，1.30 公尺。
+- 臉與髮：圓鼻子，頭髮上沾著紙屑，兩隻手白白的
+- 衣著：過長的皮圍裙
+- 地圖：正面立牌一張（先借用 `boy`）
+- 外觀：`a small medieval parchment apprentice boy of nine, round nose, paper scraps in brown hair, chalk-white hands, leather apron too long for him, carrying a stack of blank sheets`
+### 趕驢的人 `carter`
+〈羊皮紙坊〉。載舊紙來、載新紙走。五十一歲，男，1.70 公尺。
+- 臉與髮：瘦臉，八字鬍，帽子壓得低低的
+- 衣著：蓋著油布的旅行斗篷
+- 地圖：正面立牌一張（先借用 `shepherd`）
+- 外觀：`a lean medieval donkey carter of fifty-one, drooping moustache, low hat, oilcloth travel cape, holding a lead rope`
+### 牧場的男孩 `pasture-boy`
+〈雲上牧場〉。想學看羊的孩子。八歲，男，1.25 公尺。
+- 臉與髮：紅臉頰，門牙掉了一顆
+- 衣著：羊毛背心，褲子膝蓋都是草漬
+- 地圖：正面立牌一張（先借用 `boy`）
+- 外觀：`an eager medieval highland boy of eight, red cheeks, missing front tooth, wool vest, grass-stained knees, a small shepherd stick`
+### 撿羊毛的女孩 `pasture-girl`
+〈雲上牧場〉。撿草上羊毛的孩子。九歲，女，1.31 公尺。
+- 臉與髮：長辮子，鼻子上有雀斑
+- 衣著：灰藍裙子，腰上綁著裝羊毛的袋子
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`a patient medieval highland girl of nine, long braid, freckled nose, grey-blue dress, a pouch full of wool tufts at her waist`
+### 來玩的牧場孩子 `pasture-visitor`
+〈舊渡口〉。跟爸爸來撿河蚌殼。七歲，女，1.20 公尺。
+- 臉與髮：短髮，耳朵旁邊插一根草
+- 衣著：綠背心，口袋鼓鼓的都是殼
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`a cheerful medieval girl of seven, short hair with a blade of grass behind her ear, green vest with pockets full of river mussel shells`
 
 ### 塔主的路人裝（不可以和現有立繪同一套衣服）
 

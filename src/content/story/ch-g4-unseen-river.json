@@ -1,0 +1,17 @@
+{
+  "chapterId": "ch-g4-unseen-river",
+  "title": "羊走到看不見的河邊",
+  "curriculum": ["數 D-4-1", "國 Be-II-1", "國 Cb-II-2", "社 Bc-II-1", "數 R-4-4", "自 INf-II-3"],
+  "status": "draft",
+  "gradeBand": [3, 4],
+  "unlock": {"type": "always"},
+  "cast": {"barken": "巴肯"},
+  "startNode": "a01",
+  "nodes": {
+    "a01": {"type": "line", "speaker": "barken", "text": "……這隻最小的，叫渡口。……每年第一隻，都叫這個。……我爺爺那時候，就這樣叫了。", "next": "b01"},
+    "b01": {"type": "narration", "text": "巴肯家門口多放了一雙舊靴子，比他的腳小很多。你走完七戶，每一家都有一雙，擦得很乾淨，沒有人知道是給誰穿的。", "next": "c01"},
+    "c01": {"type": "narration", "text": "羊排成一排，走到一片圓石頭旁邊，低下頭，好像在喝水。那裡一滴水也沒有。過了一會兒，牠們一起抬頭，一起回家。", "next": "d01"},
+    "d01": {"type": "narration", "text": "牧舍的門框上有二十道水痕，一年一道。前面幾道到你的膝蓋，後來的忽然矮了一半，從此沒有再高起來。", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "nothing-to-drink", "title": "羊喝完了，一起回頭", "entry": "牧場沒有河，羊卻每天走到一片圓石頭旁邊，低頭喝看不見的水。每一家門口都多放一雙靴子，說是給過河的人。門框上有二十道水痕，從某一年開始，忽然矮了一半。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "star-berry"}]}
+  }
+}
