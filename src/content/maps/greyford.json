@@ -47,8 +47,35 @@
   "spawn": [2, 18],
   "lamp": [14, 17],
   "beats": [
-    {"object": "bread-window", "at": "a01", "until": "b01", "objective": "街上一個人也沒有，卻有麵包的香味。跟著香味，走到麵包店的窗口"},
-    {"object": "bakery-door-book", "at": "b01", "objective": "每一扇門都寫滿了字。先讀麵包店這一扇，看看最上面一行寫什麼"}
+    {
+      "object": "bread-window",
+      "at": "a01",
+      "until": "b00",
+      "objective": "街上一個人也沒有，卻有麵包的香味。跟著香味，走到麵包店的窗口"
+    },
+    {
+      "object": "stopped-bucket",
+      "at": "b00",
+      "until": "f01",
+      "objective": "鎮上到處是做到一半的事。去看看停在半空的水桶"
+    },
+    {
+      "object": "flag-pole",
+      "at": "f01",
+      "until": "g01",
+      "objective": "小蘆站在碼頭的旗桿底下，一條一條看布條。去陪她看"
+    },
+    {
+      "object": "smith-house",
+      "at": "g01",
+      "until": "b01",
+      "objective": "大街轉彎的地方有人學馬叫。到鐵匠家門口看看是誰"
+    },
+    {
+      "object": "bakery-door-book",
+      "at": "b01",
+      "objective": "每一扇門都寫滿了字。先讀麵包店這一扇，看看最上面一行寫什麼"
+    }
   ],
   "exits": [
     {"at": [0, 18], "dir": "west", "label": "往西，回晚梨村"}

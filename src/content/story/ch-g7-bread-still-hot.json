@@ -6,7 +6,7 @@
     "藝 表 E-IV-1",
     "英 Ac-IV-1"
   ],
-  "status": "draft",
+  "status": "published",
   "gradeBand": [
     7,
     7
@@ -14,39 +14,478 @@
   "unlock": {
     "type": "always"
   },
+  "cast": {
+    "bread-girl": "炘妮",
+    "ribbon-woman": "小蘆",
+    "rhodes": "羅德",
+    "hagen": "哈根",
+    "cairn-man": "洛伊"
+  },
   "startNode": "a01",
   "nodes": {
     "a01": {
-      "type": "narration",
-      "text": "一月十二日早上，你們走進灰渡。街上一個人也沒有，麵包店的窗臺上排著五個麵包，還在冒煙。那些煙停在半空中，沒有往上飄。",
-      "en": "On the morning of January 12, you walk into Greyford. The street is empty. Five loaves of bread are still hot, and the steam does not move.",
+      "type": "tale",
+      "title": "從界石到第一扇門，三百六十步",
+      "text": "從晚梨村的路樁到灰渡，二十三公里，你們走了兩天。\n\n三十個人，兩輛推車，一條走在最前面聞路的龍。路是大家一句一句念出來的，走在上面的時候，每個人都會認出自己那一句。雷夫走過白石頭，會用鞋尖碰一下。艾妲看見拉繩子的石樁，手指頭就自己彎起來。珮娜一路上都在找蘆花，找到第一叢，她停下來拍了拍它，像拍一匹馬。\n\n第一天，大家說了好多話。誰家的門是什麼顏色，哪一口井不要在颳風的時候打水，有一隻鵝會咬穿綠裙子的人。有人記得鵝，有人記得裙子，兩個人一對，才知道說的是同一天。\n\n夜裡你們睡在兩塊白石頭中間。巴特煮了一鍋湯，三十個碗在火邊圍成一圈。莉絲給最冷的人換位子，她從這一頭摸到那一頭，摸誰的手，誰就跟著她站起來，像小孩子一樣。她從前替全鎮帶孩子，鎮上的事她忘光了，摸手的事沒有忘。半夜你醒來，看見好幾個人都沒有睡，坐在那裡看東邊。東邊什麼也沒有，只有一塊比別的地方更黑的黑。\n\n「你想，」艾妲問埃德，「門會不會是關的？」\n\n「不會。」她爸爸說。他想了一下，又說：「我不知道我為什麼知道。」\n\n第二天早上，說話的人變少了。\n\n你走到界石前面，沒有人叫你停，你自己停了下來。那是一塊到你胸口高的石頭，「灰渡」兩個字又黑又清楚，刻得很深，凹下去的地方積了一點雪。五年級的時候，你念過這兩個字，沒有抄，一低頭它就白了。現在你伸出手，把字裡面的雪挖出來，先挖「灰」，再挖「渡」。石頭的最底下還有一行小字：「進來的人，都算我們的。」\n\n「三百六十步。」葛瑞在你後面說。\n\n他把磨刀石背在背上，兩隻眼睛望著沒有人的地方。葛瑞看不見。從前他每逢初五挑著擔子進鎮，從界石走到第一扇門，剛好三百六十步，他走了一輩子，沒有多過，也沒有少過。\n\n「你們看得見的走前面。」他說，「我數。」\n\n沒有人走前面。\n\n你以為大家會跑。你在晚梨村的時候想過好幾次，想他們看見屋頂會跑起來，會大叫，會有人跌倒，你還想好了要先扶誰。結果三十個人站在雪地上，沒有一個人的腳動。風把推車上的布吹起來，又放下去。\n\n你回頭看。艾妲抓著小布的帽子，那頂帽子是她出門以前，小布硬塞給她的，說可以保佑她。埃德扛著槳，看著河的方向。珮娜把圍裙拉平，又拉平一次。汀娜站在推車旁邊，手上的線繞了一圈又一圈。希爾薇在最後面，每次出門她都走你旁邊，今天她在最後面。\n\n他們找這個地方，找了十八年。有的人一直到去年秋天，才知道自己在找。\n\n羅德元帥本來站在隊伍中間。他看看左邊，看看右邊，問哈根：「為什麼不走？」\n\n「因為到了，元帥。」哈根說。\n\n元帥想了想這句話，點點頭，自己走到最前面去。\n\n葛瑞開始數。「一，二，三。」盲人的步子很小，也很穩，大家跟著他的步子走，誰也沒有超過他。數到一百，路邊出現一個馬槽，槽裡的水結了一半的冰。數到兩百，你聞到麥子的味道。數到兩百五十，小龍的鼻子抬起來，嘴巴張開，又自己閉上，牠轉頭看你，用很輕的聲音說：「是麵包。剛剛出爐的。」\n\n你抬頭，看見屋頂了。\n\n一個屋頂，兩個屋頂，再過去是一大片，一直斜到河邊。每一支煙囪都在冒煙。你心裡跳得好快，差一點喊出來：有人在家！\n\n然後你看出來哪裡不對。\n\n煙沒有在動。\n\n最近的那一支煙囪上面，停著一團灰白色的煙，下面細細的，上面胖胖的，歪向左邊，好像剛剛被風推了一下。你盯著它看，看到眼睛發酸，它還是歪向左邊，歪得一樣多。一隻麻雀停在煙的旁邊，翅膀張開，腳還沒有碰到屋頂。\n\n「三百五十八，」葛瑞說，「三百五十九，三百六十。」\n\n他停下來，伸出右手，手掌往前一放，剛好放在一塊門板上。\n\n「到了。」他說，「麵包店。今天怎麼沒有人罵我擋路？」",
+      "glossary": [
+        {
+          "word": "推車",
+          "meaning": "用手推的車子，放行李和吃的東西"
+        }
+      ],
       "next": "a02"
     },
     "a02": {
+      "type": "narration",
+      "text": "那扇門開著一條縫，沒有鎖。門的旁邊是一個大窗口，窗臺擦得很乾淨，上面排著五個圓麵包。麵包在冒煙，煙離麵包一根手指高，停在那裡，沒有再往上飄。",
+      "en": "The door was not locked. On the wide window sill sat five round loaves. Steam came off them, stopped one finger above the bread, and did not rise.",
+      "next": "a03"
+    },
+    "a03": {
       "type": "line",
       "speaker": "dragon",
       "text": "我聞得到，可是不敢咬。這是人家的早餐，他們還沒有吃。",
-      "en": "I can smell it, but I will not bite. It is their breakfast, and they have not eaten yet.",
+      "en": "I can smell it, but I will not bite. This is their breakfast, and they have not eaten it yet.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你把手放在麵包上面，沒有碰到，只隔著一點點距離。手心是熱的。十八年前的早上有人把它從爐子裡拿出來，它到現在還沒有涼。你把手收回來，不知道該放在哪裡。",
+      "en": "You held your hand just above the bread. It was warm. Someone took it out of the oven eighteen years ago, and it had never gone cold.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "是今天烤的。我是說，那個今天。底下那一面敲起來是空的，才算熟，你聽。……算了，我們不要敲。",
+      "en": "It was baked today. I mean, that today. You knock on the bottom to see if it is done. No, let us not knock.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "有一個人從隊伍裡走出來。她叫炘妮，二十六歲，在停石村賣麵包，是船家送她到晚梨村的。一路上她只說過一句話，說她也不知道自己是不是灰渡的人，只是別人都把麵包邊切掉，她會撿起來吃。",
+      "en": "A young baker named Shinny came forward. She was not sure she was from Greyford. She only knew that when others cut off the crusts, she always ate them.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "店裡面有一張揉麵的桌子，麵團攤在上面，按著兩個手印，一大一小。小的那個只印到一半，好像有人喊了一聲，手就拿開了。炘妮把自己的手放上去比。大的那個太大，小的那個太小。",
+      "en": "On the table lay some dough with two hand marks, one big, one small. Shinny held her hand over them. One was too big for her. The other was too small.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "bread-girl",
+      "text": "小的那個，大拇指是歪的。……我的也是。我小時候給門夾過。",
+      "en": "The thumb of the small one is bent. So is mine. A door closed on it when I was little.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "她沒有哭，她把那隻手翻過來，看了看掌心，又翻回去。巴特把爐子前面的小凳子拉開，用袖子擦過，請她坐。爐子裡的火一動也不動，她坐在前面，臉還是一點一點地紅了。",
+      "en": "She did not cry. She looked at her hand, front and back. Bart pulled out the small stool by the oven for her. The fire did not move, but her face grew warm.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "東西都不要搬，也不要收。今天先讓它們這樣。主人還在忙。",
+      "en": "Do not move anything. Do not tidy up. Leave it as it is today. The owners are still busy.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "大家都說好。你們在麵包店門口約定，今天整個鎮上的東西，一樣也不拿走，看完了就放回原來的位置，連椅子拉開多少也一樣。葛瑞把磨刀石放在地上，想一想，又背回背上，他說放在這裡會擋路。",
+      "en": "Everyone agreed. They would take nothing and put each thing back just as it was. Even old Gray lifted his stone again, so it would not be in the way.",
+      "next": "b00"
+    },
+    "b00": {
+      "type": "narration",
+      "text": "鎮上很安靜，可是不是空空的那種安靜。大街上到處都是做到一半的事。井繩的旁邊有一個水桶停在半空，水從桶口流出來，流到一半就不流了，像一條彎彎的玻璃。你伸手指去碰，水是冰的。",
+      "en": "The town was quiet, but it was full of things half done. A bucket hung in the air. The water had stopped on its way down, like a piece of bent glass.",
+      "next": "b00b"
+    },
+    "b00b": {
+      "type": "narration",
+      "text": "晒衣繩從井邊拉到麵包店，掛著七件上衣，袖子全都往同一邊伸直。門檻上有一根掃把斜斜地站著，沒有靠著東西。牆上有一本撕的日曆，今天那一張撕開了一個角，還連在上面，寫著十二日。",
+      "en": "Seven shirts on a line all held their sleeves out to one side. A broom stood by itself on a doorstep. A calendar on the wall said the twelfth, with one corner torn.",
+      "next": "b00c"
+    },
+    "b00c": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "這裡的人走得很急？",
+      "en": "Did the people here leave in a hurry?",
+      "next": "b00d"
+    },
+    "b00d": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "沒有走，元帥。您看那根掃把。要走的人，會先把掃把放下。",
+      "en": "They did not leave, sir. Look at the broom. People who are leaving put the broom down first.",
+      "next": "b00e"
+    },
+    "b00e": {
+      "type": "narration",
+      "text": "赫姆從前是七井礦場管水的，看東西喜歡先看順序。他說，這些事不會剛好在同一刻做完，可是一定有個先後。他把你拉到路中間，指給你看：煙、日曆、袖子、水桶，哪一樣最先開始，哪一樣最後？",
+      "en": "Hemm, who once kept the water records at the mine, liked to ask what came first. He pointed: the smoke, the calendar, the sleeves, the bucket. Which began first?",
+      "next": "b00f"
+    },
+    "b00f": {
+      "type": "order",
+      "prompt": "照開始的先後，把鎮上最後那個早上排出來。",
+      "items": [
+        "半夜，爐子生了火，煙囪開始冒煙",
+        "天亮，有人撕日曆，撕開一個角",
+        "洗好的衣服掛上繩子，風把袖子吹直",
+        "水桶提到井口，水剛剛流出來"
+      ],
+      "hint": "想一想，哪一件事要先做好，下一件才做得成",
+      "explanation": "麵包要烤一整個早上，爐火最早，所以煙囪上的煙已經那麼大一團。日曆是起床以後才撕的。衣服要先洗好才掛得上去。水桶裡的水才流到一半，它是最後一件事。那個早上，大家跟平常一樣，起床，洗衣服，打水。",
+      "next": "b00g"
+    },
+    "b00g": {
+      "type": "narration",
+      "text": "你排完了，站在那裡看水桶。你本來以為最後那個早上會很亂，會有很多東西掉在地上。沒有。他們在洗衣服，在打水。水圍了鎮子五天，第六天早上，有人覺得今天可以晒衣服了。",
+      "en": "You had thought the last morning would be a mess. It was not. They were washing clothes and getting water. After five days, someone thought it was a good day to dry shirts.",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "碼頭左邊立著一根旗桿，從哪一條街都看得見。桿子上沒有旗，從腳邊到你伸手摸不到的地方，全部綁滿了布條，紅的，藍的，有花的，洗到沒有顏色的。小蘆已經站在桿子下面了，她走得比誰都早。",
+      "en": "A flagpole stood to the left of the quay. It had no flag. Strips of cloth covered it from top to bottom, red, blue, flowered, or washed to no color at all.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "ribbon-woman",
+      "text": "這些布條，有一半是我綁的。你看那個結，繞兩圈，最後往下拉，是我的手。",
+      "en": "I tied half of these. Look at that knot. Two turns, then pull down. That is my hand.",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "三年級你就認識她了。她在東境哨站補衣服，每年冬天都把一個風鈴綁起來，怕它半夜叫她，她又不知道要往哪裡走。她的藍裙子，裙襬裡繡著兩個小字：小蘆。",
+      "en": "You had known her since third grade. She used to mend clothes at the east post, and every winter she tied up a wind chime, because it called her and she did not know where to go.",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "line",
+      "speaker": "ribbon-woman",
+      "text": "鎮上的規矩，要出門的人，走以前在這裡綁一條。等他回來，自己解。水來的那幾天，上船的人也都綁了。",
+      "en": "This was the rule of the town. Before you leave, you tie one here. When you come back, you untie it yourself. When the water came, everyone who got on a boat tied one, too.",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "那要是手受傷了呢？",
+      "en": "What if you hurt your hands?",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "line",
+      "speaker": "ribbon-woman",
+      "text": "那就叫別人陪你站著，等到你解開。我陪過一個人，陪到吃晚餐。",
+      "en": "Then someone stands with you until you can. I once stood with a man until dinner time.",
+      "next": "f07"
+    },
+    "f07": {
+      "type": "narration",
+      "text": "每一條布的尾巴都寫著名字。她從最底下一條一條往上看，嘴巴跟著動，沒有出聲。看到第三條，她的手停住了。那是一條灰藍色的布，邊上繡著一排小小的蘆花，左手繡的，每一針都往左邊倒。",
+      "en": "Each strip had a name at its end. She read them from the bottom, moving her lips. At the third one her hand stopped. It was blue-grey, with small reeds sewn along the edge.",
+      "next": "f08"
+    },
+    "f08": {
+      "type": "recall",
+      "prompt": "布條上的名字，有一個字給雨水沖淡了。她說得出這是她的手繡的，念不出上面的字，請你幫她把它找回來。",
+      "answer": "蕾雅",
+      "tiles": [
+        "蕾",
+        "雅",
+        "蘆",
+        "花",
+        "小",
+        "布",
+        "條",
+        "回",
+        "來"
+      ],
+      "notes": [
+        {
+          "title": "布條的尾巴，正面",
+          "quote": "……雅，過河三天，順便買線。"
+        },
+        {
+          "title": "布條的尾巴，背面",
+          "quote": "名字的上半截：草字頭，底下三個田。"
+        }
+      ],
+      "almost": [
+        {
+          "text": "小蘆",
+          "reply": "她說：「那是媽媽在家裡叫的。這一條，是我自己寫給全鎮的人看的。」"
+        }
+      ],
+      "miss": "還不對。她搖搖頭，請你再看一次布條的尾巴。",
+      "explanation": "「蕾」是還沒有打開的花苞，上面有草字頭。「雅」的右邊是一隻鳥。布條上寫著：蕾雅，過河三天，順便買線。",
+      "next": "f09"
+    },
+    "f09": {
+      "type": "line",
+      "speaker": "ribbon-woman",
+      "text": "蕾雅。……蕾雅，過河三天，順便買線。",
+      "en": "Leia. Leia, over the river for three days. Will buy thread on the way.",
+      "next": "f10"
+    },
+    "f10": {
+      "type": "narration",
+      "text": "她自己念了出來。那天是一月九日，渡船載她過河，她想，三天就回來了，順便買線。船開的時候，媽媽在岸上喊，要她多買一軸白的。白線她買了，後來不知道拿去補了誰的衣服。",
+      "en": "She read it out herself. It was January 9, and the ferry took her over the river. \"Three days,\" she thought. Her mother called from the bank, \"Get some white thread, too!\" She did buy it.",
+      "next": "f11"
+    },
+    "f11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "妳回來了，妳可以解開了！",
+      "en": "You are back! You can untie it now!",
+      "next": "f12"
+    },
+    "f12": {
+      "type": "narration",
+      "text": "蕾雅把手舉起來，碰到那個結，又放下了。「等一下，」她說，「我不要第一個。我先看看別人回來了沒有。」她說你們還是叫她小蘆就好，十八年都這樣叫，叫蕾雅，她會以為後面還有別人。",
+      "en": "She lifted her hand to the knot, then let it drop. \"Not first,\" she said. \"Let me see who else is back.\" She asked you to keep calling her Reed. She was used to it.",
+      "next": "f13"
+    },
+    "f13": {
+      "type": "narration",
+      "text": "希爾薇一直站在旗桿的另外一邊，沒有過來看布條。風早就停了，她頭髮上那條紅緞帶卻自己飄了一下。她伸手把它壓住，壓得很緊。",
+      "en": "Sylvie stood on the far side of the pole and did not come to look. There was no wind, but the red ribbon in her hair moved. She pressed it down hard.",
+      "next": "g01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "大街轉彎的地方，傳來一聲馬叫。鎮上不會有馬，大家都跑過去看。原來是洛伊自己學的，他站在鐵匠家門口，手放在空空的馬槽上，好像叫一聲，就會有馬走出來。",
+      "en": "A horse called from the corner of the street. Everyone ran. It was only Loy, standing by the trough in front of the smith's house. He had made the sound himself.",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "cairn-man",
+      "text": "這個彎，我每次都騎太快，撞過三次牆。那塊鐵牌是我爸爸打的，他要罵我，又不好意思寫我的名字。",
+      "en": "I always took this corner too fast. I hit the wall three times. My father made that sign for me, but he was too kind to put my name on it.",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "narration",
+      "text": "鐵牌上寫著：「轉彎慢行。馬看不見牆。」底下的門板有五行一樣的字，一天一行，用力得把木頭都劃出了溝：「馬槽加水了。洛伊還沒有到。」最上面那一行是十二日早上。",
+      "en": "The sign said, \"Slow down. The horse cannot see the wall.\" Below it were five lines, one for each day, all the same: \"Water in the trough. Loy is not back yet.\"",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "tale",
+      "title": "拉斯敲門，聽聽裡面有沒有回聲",
+      "text": "洛伊在那五行字前面站著，把每一行都念完，念到第五行，他做了一件事。他把自己的水壺解下來，打開蓋子，倒進馬槽裡。水壺很小，槽裡的水一點也沒有變高。他倒完了，拿袖子把槽邊擦乾。\n\n「我們說好什麼都不動的，」他問你，「加水算不算？」\n\n你說加水不算。\n\n「到了。」他對著門說，「晚了一點。」\n\n從這時候起，大家才真的走進鎮裡去。\n\n你本來以為他們會往自己家裡衝。沒有。每個人走到自己家門口，都先站住，把腳上的雪跺掉。貝琪跺了七、八下，跺得那麼用力，屋簷上的雪都掉了一塊，可是她還在跺。她到處替人收舊衣服，嗓門大得可以把老鼠嚇跑，這時候她問你一句話，聲音小得你要彎下腰才聽得見。\n\n「你看我這樣，像不像剛出去買東西的？」\n\n你說很像。她把大包袱往上推了一推，用肩膀頂開門，喊：「我回來了！」喊完她停住，歪著頭聽。\n\n柯爾沒有走門。他把披風解下來，兩手抓住屋簷，一下子就上了屋頂。從前這時候屋頂上晒著水草，他每天要翻三次。水草現在還在上面，凍得捲了起來，有一半翻過了，另一半沒有。他蹲在那裡看了半天，伸出手，忽然想起大家說好不可以動，手就停在那裡，跟水草一樣。\n\n珮娜家有一扇窗子朝下游開。她從外面繞過去，窗外的繩子上掛著白被單，一條，兩條，一共四條。那是告訴船夫，今天晚上有乾被子可以蓋。\n\n「都淹水了，還晒被子。」珮娜說。她站在被單的中間，兩邊都是白的，只看得見她的鞋。「我媽媽真是的。」\n\n她沒有出來，大家就在外面等。\n\n最忙的人是拉斯。拉斯是晚鐘號的廚子，他說他想起來，灰渡有一個聽門的辦法。敲一下，裡面有回聲，那是空船屋，沒有回聲，那就是有人在家，因為棉被啦，衣服啦，人啦，會把聲音吃掉。他沿著水邊街一扇一扇敲過去，把右邊的耳朵貼在門上。\n\n他敲了三扇。\n\n「怎麼樣？」巴特問。\n\n拉斯那一道有白疤的眉毛動了一下。他煮飯的時候吵得全船都要摀耳朵，不煮飯的時候，一句話也不說。現在他站在門口，手還舉著。\n\n「都沒有回聲。」他說，「三家都滿滿的。」\n\n他推開第三扇門，門沒有鎖。你從他的手臂底下看進去，看見一張桌子，桌上有兩碗湯，湯匙放在碗裡，碗上面停著一點點白氣。牆上掛滿漁網和雨衣，凳子上搭著一條圍裙。一屋子的東西，全都是有人用過、等一下還要再用的樣子。\n\n拉斯把門帶上，照原來的樣子留了一條縫。\n\n「人家在吃飯。」他說，「我們晚一點再來。」",
+      "glossary": [
+        {
+          "word": "回聲",
+          "meaning": "聲音碰到牆，又傳回來的聲音"
+        }
+      ],
+      "next": "g05"
+    },
+    "g05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "十二月你們念路的時候，拉斯念過這一句。原來真的有用。",
+      "en": "Las said this line when you were all saying the road. So it really works.",
+      "next": "g06"
+    },
+    "g06": {
+      "type": "narration",
+      "text": "鐵匠家旁邊的鐵砧上鋪著一條小毯子，有孩子把它當枕頭睡過，中間凹下去一塊。埃德走過去看了看，沒有進哪一扇門。他說他的家就是那條渡船，渡船不在碼頭上。",
+      "en": "A small blanket lay on the anvil by the smith's house. Some child had slept there. Edd looked at it and went into no house. His home was the ferry, he said, and the ferry was not at the quay.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "麵包店的門寫滿了字，從門檻一直寫到你頭頂上。最上面一行的墨水還是溼的：「十二日早上。麵包五個，給還沒有上船的人。」",
-      "en": "The door is full of words, from the bottom to the top. The ink on the top line is still wet.",
+      "text": "炘妮在麵包店門口叫你。那扇門寫滿了字，從門檻一直寫到比你頭頂還高的地方。最上面那一行的墨水還是溼的，你不敢用手去摸，只把臉湊過去看，看得見墨上面有一點亮光。",
+      "en": "Shinny called you to the bakery door. It was covered with words, from the step to far above your head. The ink on the top line was still wet and shining.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
+      "speaker": "bread-girl",
+      "text": "這是我爸爸的字。最上面這一行，他寫字喜歡把點點得很大，像撒芝麻。",
+      "en": "That top line is my father's writing. He always made big dots, like sesame seeds.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "「十二日早上。麵包五個，給還沒有上船的人。」你念了一遍，沒有懂。為什麼是五個？為什麼要寫在門上？你從這一行往下看，字越來越擠，日子越來越早。十一日，十日，九日。你跪了下來。",
+      "en": "\"Morning of the twelfth. Five loaves, for those not yet on a boat.\" You did not understand it. Below it the days went backward: the eleventh, the tenth, the ninth. You got down on your knees.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
       "speaker": "sylvie",
-      "text": "寫最上面這行的人比我高。可是最底下那幾行，要蹲著才寫得到，他們是從底下開始寫的。",
-      "en": "This writer was taller than me. But the first lines are near the floor. They began at the bottom.",
+      "text": "寫最上面的人比我高。可是最底下那幾行，要蹲著才寫得到，他們是從底下開始寫的。",
+      "en": "Whoever wrote the top line was taller than me. But the first lines are near the floor. They began at the bottom.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "tale",
+      "title": "麵包店的一家人輪流寫字",
+      "text": "門板的最底下，有一塊沒有寫字的地方，木頭給磨得發亮，是貓在那裡擦過背。第一行就從貓的上面開始。\n\n那是一月八日。字寫得很小，一筆一筆很整齊，寫的人還不知道後面要寫多少，可是她好像先替別人留了位子。炘妮說那是媽媽，媽媽記帳都這樣寫。她叫燁娜，麵粉袋上的補丁都是她縫的，縫好了會在角落繡一粒麥子。\n\n你蹲在那裡，照著字，想那一天。\n\n水是前一天半夜來的。天亮的時候，水邊街已經在水裡了，木匠巷也快了。船還沒有來。麵包店在大街上，門檻比較高，水只到臺階的第二級。照道理，那天不用開店，沒有人會踩著水來買麵包。\n\n可是麵包店的門開著。爸爸燁利半夜就生了火，烤了四十個，鎮上有四十戶。哥哥燁安十七歲，把褲管捲到大腿，用一個洗衣盆當船，把麵包放在盆子裡，一家一家推過去。每一家都問他多少錢，他每一家都說，先記著。\n\n後來有人問：「我怎麼知道我那一份送了沒有？」燁娜就拿了筆，在門板的最底下寫了一行字。\n\n後來也有別的事要寫。補鞋的人說他有多的皮可以包腳，不知道誰要。坡上的人說家裡還睡得下四個。燁娜聽見了，就順手替他們寫在旁邊，寫到旁邊寫不下，她說，你們家自己沒有門嗎？\n\n別的人家回去，就在自己的門上寫。有什麼，寫什麼，缺什麼，也寫什麼。到了那天晚上，全鎮的門都會說話了。\n\n有人字寫得不好，畫圖也可以。有人不會寫，就在門上蓋一個手印，路過的人看見手印，會敲門進去問。最不愛說話的那幾家，門上寫得最多。\n\n第二天換爸爸寫，第三天是哥哥。爸爸寫字以前，要先在圍裙上把手擦三遍，擦完了，字上面還是有麵粉。你把臉湊近九日那一行，真的看得見，筆劃裡有細細的白粉，十八年了，沒有掉下來。他們的字都不一樣，你看得出哪裡換了手。哥哥的字會往上飛，好像寫完就要跑出去。他那一行寫到最後，墨水滴了一滴，他在那一滴上面加了兩隻耳朵，畫成一隻老鼠。\n\n「那是畫給我的。」炘妮說。\n\n她也跪下來了，跪在你旁邊，手指頭停在老鼠的上面，沒有碰。那年她八歲，不想上船，躲在麵粉袋後面。媽媽說船上比較安全，她說，船上又沒有爐子。最後是哥哥進來找她，說船上有老鼠，問她要不要去看。\n\n「船上有老鼠嗎？」小龍問。\n\n「沒有。」她說，「我在船上找了好久，氣得要命，我想等他來了要罵他。後來他來了，他跟我坐同一趟，他把我放在對岸，又坐船回去了。他說他去幫爸爸看火。」\n\n她停下來，數了數上面還有幾行。\n\n「我一直在等著罵他。」她說。\n\n你們兩個人頭靠著頭，從底下開始讀。你念，她聽，有時候她會比你早一點說出下一個字。小龍趴在旁邊，把尾巴繞過來，擋住門口的冷風，雖然那裡已經沒有風了。",
+      "glossary": [
+        {
+          "word": "補丁",
+          "meaning": "縫在破洞上的一塊布"
+        }
+      ],
+      "next": "b06"
+    },
+    "b06": {
+      "type": "passage",
+      "title": "麵包店的門",
+      "text": "（從最底下的一行，往上讀。）\n\n【一月八日　燁娜寫】\n水到第八級。渡口的船先載小孩。\n今天烤四十個，一戶一個。錢先記著。\n記錯沒關係，不要餓著。\n\n【一月九日　燁利寫】\n三十四個。有客人的，拿兩個。\n坡上那家藍色的門，客人最多，拿三個。\n有人把麵包分成一半，又放回來，說家裡老的吃不多。我又送回去了。\n\n【一月十日　燁安寫】\n二十六個。麵粉剩兩袋。\n我妹妹上船了。她以為船上有老鼠。\n（這裡滴了一滴墨，畫成了老鼠。）\n\n【一月十一日　燁娜寫】\n十二個，先給孩子。\n孩子都上船了，那就給划船的。\n多的沒有。有熱水，自己進來倒，門沒有鎖。\n\n【一月十二日早上　燁利寫】\n五個，給還沒有上船的人。我們家吃邊邊。\n\n【最上面，貼著門框，有一行很淡的鉛筆字】\n明天還有一把麵粉。",
+      "glossary": [
+        {
+          "word": "門框",
+          "meaning": "門四周的木框"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g7-bread-still-hot-b06-1",
+          "level": "retrieve",
+          "prompt": "從哪一天開始，麵包已經不夠一戶一個了？",
+          "choices": [
+            "一月八日",
+            "一月九日",
+            "一月十日",
+            "一月十一日"
+          ],
+          "answer": 1,
+          "explanation": "鎮上有四十戶。八日烤了四十個，剛好一戶一個。九日只有三十四個，已經比四十少，還要讓有客人的人家多拿。"
+        },
+        {
+          "id": "ch-g7-bread-still-hot-b06-2",
+          "level": "infer",
+          "prompt": "「我們家吃邊邊」，說明了什麼事？",
+          "choices": [
+            "麵包店的人本來就愛吃邊邊",
+            "那五個麵包，他們沒有留給自己",
+            "邊邊比較香，他們捨不得分",
+            "麵包烤焦了，只剩邊邊可以吃"
+          ],
+          "answer": 1,
+          "explanation": "五個都要「給還沒有上船的人」，他們自己也還沒有上船，卻只吃切下來的邊。他們把自己算在「給」的那一邊，沒有算在「拿」的那一邊。"
+        },
+        {
+          "id": "ch-g7-bread-still-hot-b06-3",
+          "level": "interpret",
+          "prompt": "十一日先寫「先給孩子」，下一行又改成「給划船的」。為什麼改了？",
+          "choices": [
+            "孩子說不想吃，還給了麵包店",
+            "划船的人生氣了，要求多分一點",
+            "寫的人記錯了，後來劃掉重寫",
+            "孩子都離開了，換成最累的人先吃"
+          ],
+          "answer": 3,
+          "explanation": "原文說「孩子都上船了，那就給划船的」。他們一直在看，現在鎮上最需要的是誰。人換了，規矩也跟著換。"
+        },
+        {
+          "id": "ch-g7-bread-still-hot-b06-4",
+          "level": "evaluate",
+          "prompt": "麵包一天比一天少，每一行卻都寫「給」誰，沒有人寫「剩下」多少。你覺得哪一個說法最有道理？",
+          "choices": [
+            "他們沒有發現麵粉快用完了",
+            "他們怕別人知道店裡沒有東西",
+            "他們心裡先想的是要分給誰",
+            "他們覺得寫數目會惹人討厭"
+          ],
+          "answer": 2,
+          "explanation": "數目其實每天都寫了，麵粉剩兩袋也寫了，所以不是沒發現，也不是怕人知道。同樣一件事，他們選了「給」這個字來寫，看得出每天早上想的第一件事是什麼。"
+        }
+      ],
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你讀到最上面，才發現自己已經站起來了，膝蓋麻得像兩塊木頭。五天，五行字，從你的腳邊寫到你伸手摸不到的地方。你回頭看窗臺，那五個麵包還在冒煙。",
+      "en": "When you came to the top line you found you were standing. Your knees were numb. Five days had climbed from your feet to above your head. The five loaves were still steaming.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他們沒有寫自己肚子餓不餓。",
+      "en": "They did not write if they were hungry.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "bread-girl",
+      "text": "不用寫。我爸爸餓的時候會唱歌，隔壁都聽得見。",
+      "en": "They did not need to. When my father was hungry, he sang. The neighbors could all hear it.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "你站在街上往兩邊看。木匠家的門，補鞋的門，坡上的門，每一扇都從底下寫到上面，有的字大，有的字小，有一扇只有手印。你數了數，還有三十九扇。",
+      "en": "You looked up and down the street. Every door was written on from bottom to top. One had only hand marks. You counted them. There were thirty-nine more.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "choice",
+      "prompt": "五個麵包還擺在窗臺上。炘妮說，她想做一件事，問你好不好。她想……",
+      "options": [
+        {
+          "text": "把窗口的木板放下來一點，替麵包擋灰塵。",
+          "next": "b12a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "bread-shade"
+            }
+          ]
+        },
+        {
+          "text": "在麵包旁邊坐一會兒，等一下再去看別的門。",
+          "next": "b12b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "bread-sit"
+            }
+          ]
+        }
+      ]
+    },
+    "b12a": {
+      "type": "narration",
+      "text": "你幫她把木板放下來一半，留一條縫。木板的背面貼著一張小孩子畫的價錢表，一個麵包畫一個圈，兩個麵包畫兩個圈，再多就畫一隻老鼠，意思是去問哥哥。炘妮看著那隻老鼠，罵了一句很小聲的話。",
+      "en": "You let the board down halfway. On its back was a price list drawn by a child: one ring, two rings, and for any more, a mouse. That meant \"ask my brother.\"",
+      "next": "b13"
+    },
+    "b12b": {
+      "type": "narration",
+      "text": "她坐在窗臺下面，背靠著牆，你坐在她旁邊。牆是溫的，爐子就在後面。她說小時候冬天都坐這裡寫功課，寫錯了就把紙塞進牆縫。她伸手去摸，真的摸到一團紙。她看了一眼，又塞回去了。",
+      "en": "She sat below the sill with her back to the warm wall. As a child she did her homework here and pushed the bad pages into a crack. She felt inside. One was still there.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "大家在大街中間分好，一個人去讀幾扇門。汀娜說不要急，讀的時候要從底下讀起，不可以跳著看，跳著看的人會以為他們一開始就只有五個麵包。",
+      "en": "In the middle of the street you shared out the doors. Tina said to begin at the bottom and not to skip. \"If you skip,\" she said, \"you will think they only ever had five loaves.\"",
       "next": "e01"
     },
     "e01": {
       "type": "ending",
       "endingId": "from-the-bottom",
       "title": "門要從底下往上讀",
-      "entry": "我們走進灰渡，麵包還是熱的，水桶停在半空中，日子也停在一月十二日早上。每一扇門都寫滿了字。最上面一行的墨水還沒有乾，最底下的字要蹲下來才看得到。要知道這五天發生什麼事，得從底下開始讀。"
+      "entry": "我們走進灰渡，麵包還是熱的，水桶停在半空中，日子停在一月十二日早上。每一扇門都寫滿了字，最上面一行的墨水還沒有乾，最底下的字要蹲下來才看得到。麵包一天比一天少，每一行寫的都是要給誰。要知道這五天的事，得從底下讀起。"
     }
   }
 }

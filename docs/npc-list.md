@@ -4566,6 +4566,16 @@
 設定圖用前面的「綁布條的女人」。國一寒假在灰渡碼頭出場，本名在那一幕由她自己念出來。四十三歲。
 - 地圖：正面立牌一張（先借用 `woman`）
 
+### 炘妮 `bread-girl`
+〈麵包還是熱的〉起。灰渡麵包店的小女兒，那年八歲，一月十日上了船。在停石村賣麵包。二十六歲，女，1.61 公尺。
+- 臉與髮：圓臉，兩頰有雀斑，淺棕頭髮編成一條短辮，額頭常沾到麵粉
+- 衣著：米白圍裙，袖子捲到手肘，外面一件借來的水手藍外套
+- 隨身物：口袋裡一小包切下來的麵包邊；右手大拇指微微彎著，小時候給門夾過
+- 姿態與脾氣：話少，難過的時候會先罵人；記得哥哥答應過她的每一件事
+- 關係：爸爸燁利、媽媽燁娜、哥哥燁安，三個人都在一百二十一個名字裡
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a quiet young medieval baker woman of twenty-six, round freckled face, short light brown braid, flour on her forehead, off-white apron with rolled sleeves under a borrowed navy sailor coat, a slightly bent right thumb, holding a small cloth bundle of bread crusts`
+
 ### 老亨 `old-heng`
 
 雷痕崖從前的守鈴人，年輕時從南邊的河上來，守了四十年的鈴。410 年把鈴抱回家，那年冬天過後又活了兩年，已經過世，只在舊事裡出場。七十歲上下，男，1.60 公尺。
