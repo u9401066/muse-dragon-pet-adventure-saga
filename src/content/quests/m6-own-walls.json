@@ -229,8 +229,8 @@
     },
     "b06": {
       "type": "narration",
-      "text": "我前面跟你說過，這兩個人從來沒有見過面。那句話我寫錯了。我把它畫掉，沒有擦乾淨，留在那裡給你看。",
-      "en": "I told you before that these two men had never met. I was wrong. I crossed that line out, but I left it there for you to see.",
+      "text": "前面念過一句，說這兩個人從來沒有見過面。那句話寫錯了。書上把它畫掉，沒有擦乾淨，留在那裡給大家看。",
+      "en": "An earlier page said that these two men had never met. That was wrong. The line is crossed out now, but it is still there for you to see.",
       "next": "b07"
     },
     "b07": {

@@ -309,8 +309,8 @@
     },
     "d04a": {
       "type": "narration",
-      "text": "（十一個派！我那天聽完就在算，換成是我，三天可以吃四十個。可是全都是冷的，還有一個壞掉，我大概也吃不下。）",
-      "en": "Eleven cold pies in three days! I could eat forty. But not cold ones.",
+      "text": "（十一個派！幼龍聽完就在算，換成是牠，三天可以吃四十個。可是全都是冷的，還有一個壞掉，牠大概也吃不下。）",
+      "en": "Eleven cold pies in three days! The little dragon could eat forty. But not cold ones.",
       "listen": "cold",
       "next": "d04"
     },

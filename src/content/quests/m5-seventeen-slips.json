@@ -356,7 +356,7 @@
     },
     "c04": {
       "type": "narration",
-      "text": "（那隻鵝咬過我的尾巴，我一直沒有寫進別的地方，現在補上。）諾拉用一根胡蘿蔔把鵝請出來，抽出牠坐著的那疊紙，拍掉羽毛。一共三張，都是路塔的。",
+      "text": "（那隻鵝咬過小龍的尾巴。小龍說，這件事一定要寫進去。）諾拉用一根胡蘿蔔把鵝請出來，抽出牠坐著的那疊紙，拍掉羽毛。一共三張，都是路塔的。",
       "en": "Nora gives the goose a carrot. There are three old papers under it.",
       "listen": "carrot",
       "next": "p03"

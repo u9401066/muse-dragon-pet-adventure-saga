@@ -198,7 +198,7 @@
     },
     "az1b": {
       "type": "narration",
-      "text": "那時候他們心裡在想什麼，是我的主角後來花了一年，一張椅子一張椅子去問回來的。我把它們排在這裡，念給你們聽。這樣，比較像那天中午的樣子。",
+      "text": "那時候他們心裡在想什麼，當天誰也不知道，是後來一張椅子一張椅子去問，才問回來的。現在把它們排在這裡，念給你聽。這樣，比較像那天中午的樣子。",
       "next": "az2"
     },
     "az2": {
@@ -273,8 +273,8 @@
     },
     "e02": {
       "type": "narration",
-      "text": "我的主角問羅德這一段的時候，羅德想了整整一個下午。他後來記不得很多事情了，可是那行腳印，他還記得。",
-      "en": "When my hero asked Lord Rhodes about this, he needed a whole afternoon. He had forgotten many things, but he still remembered his footprints.",
+      "text": "後來去問羅德這一段的時候，羅德想了整整一個下午。他後來記不得很多事情了，可是那行腳印，他還記得。",
+      "en": "When someone asked Lord Rhodes about this later, he needed a whole afternoon. He had forgotten many things, but he still remembered his footprints.",
       "next": "e03"
     },
     "e03": {
