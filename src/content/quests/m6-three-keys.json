@@ -1,0 +1,727 @@
+{
+  "questId": "m6-three-keys",
+  "title": "三把鑰匙交給三個人",
+  "curriculum": [
+    "社 Ac-III-4",
+    "社 Ce-III-2",
+    "數 N-6-2"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 10,
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "葛蘭",
+  "note": "衡塔的鑰匙只有一把，掛在葛蘭的腰上。他想交出去，還沒有想好要給誰。",
+  "needs": [
+    "done:m6-bread-first"
+  ],
+  "cast": {
+    "glenn": "葛蘭",
+    "joanna": "喬安",
+    "peg": "佩格",
+    "dirk": "達克",
+    "joseph": "約瑟",
+    "ona": "奧娜",
+    "lorren-wife": "羅倫的太太",
+    "dana": "丹娜",
+    "thomas": "湯瑪",
+    "rose": "蘿絲",
+    "apprentice": "林妮",
+    "las": "拉斯",
+    "granny-wa": "瓦奶奶",
+    "man": "銅鍋鎮的老鐵匠"
+  },
+  "beats": [
+    {
+      "object": "key-board",
+      "at": "a01",
+      "until": "b01",
+      "objective": "塔的鑰匙只有一把。到塔底的鑰匙板，跟大家商量要交給誰"
+    },
+    {
+      "object": "seed-sacks",
+      "at": "b01",
+      "until": "c01",
+      "objective": "塔的最裡面找到一百二十袋沒有登記的麥子。去看看"
+    },
+    {
+      "object": "grain-cart",
+      "at": "c01",
+      "until": "d01",
+      "objective": "糧車要出發了。跟車下山，把糧倉還給各鎮"
+    },
+    {
+      "object": "glenn",
+      "at": "d01",
+      "objective": "十二月十七日。回衡塔跟葛蘭說一聲"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "key-board",
+      "talk": [
+        "十二根釘子，現在十二根都是空的。下面貼著一張紙：「三個人都到，門才開。」",
+        "釘子還是擦得很乾淨。喬安說她習慣了，每天早上不擦一下，手會癢。"
+      ]
+    },
+    {
+      "object": "seed-sacks",
+      "talk": [
+        "八十袋靠牆，四十袋已經磨掉了。袋子上多了一張紙：「種子。明年春天再開。奧娜。」"
+      ]
+    },
+    {
+      "object": "extra-pile",
+      "talk": [
+        "二千七百三十一袋，在三把鎖後面。木牌上的字改過了：「誰也不可以一個人動。」"
+      ]
+    },
+    {
+      "object": "stone-measure",
+      "talk": [
+        "石斗留在這裡，沒有上鎖。旁邊有一本借用簿：「銅鍋，借，還。松尾，借，還。松尾，又借。」"
+      ]
+    },
+    {
+      "object": "glenn",
+      "talk": [
+        "我後天出門，去石磨鎮，有一張凳子在等我。……門怎麼辦？門不用我了。",
+        "從前我一出門，走到路口就要回來看一次鎖。這次我想試試看，走過路口。"
+      ]
+    },
+    {
+      "object": "peg",
+      "talk": [
+        "八天來一次，剛剛好。走三天來，住兩晚，走三天回去。路上我都在想，要帶什麼給你們吃。"
+      ]
+    },
+    {
+      "object": "linnie",
+      "talk": [
+        "我抄了一份帶走，原本留在這裡。規矩上不是這樣寫的。……我把這一條也寫在紙上了，回去再跟老師說。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月二日早上，塔底的那塊鑰匙板前面圍滿了人。板子上有十二根釘子，十一根空著。葛蘭把腰上那把大鑰匙解下來，掛到第十二根釘子上，然後往後站，兩隻手不知道要放在哪裡。",
+      "en": "On October second, many people stand around the board for keys. It has twelve nails, but there is only one key. Glenn hangs it up and steps back.",
+      "listen": "key",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "這把鑰匙，我掛了二十五年。開門是我，關門是我，說夠的是我，說不夠的也是我。……明天我要是又看錯了，誰攔得住我？",
+      "en": "I wore this key for twenty-five years. I opened the door and I closed it. If I am wrong again tomorrow, who can stop me?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "大家你看我，我看你。有人說，那就給最聰明的人，好幾個人一起轉頭看林妮，林妮嚇得把紙捲抱到胸前。有人說，給力氣最大的，達克說不要看我，我連帽子都常常弄丟。",
+      "en": "\"Give it to the cleverest person,\" says one man, and everyone looks at Linnie. \"Give it to the strongest,\" says another, and everyone looks at Dirk.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "……給這孩子好了嘛。門是他叫人打開的，圈也是他畫的。",
+      "en": "Why not give it to this child? The child asked for the open door, and the child drew the circles.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "好多人點頭。鑰匙掛在釘子上，長長的，黑黑的，柄的地方磨得很亮。你承認你想了一下。你想到腰上掛著它走路，會有多重，會發出什麼聲音，大家看到你，會先讓開一條路。",
+      "en": "Many people agree. You look at the big black key. For a moment you think about it. It would hang from your belt, and everyone would step aside for you.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "「我不要。」你說。你說得很快，因為再慢一點，你怕自己會說好。你想起那本寫到九百四十行的簿子，字那麼漂亮，一格也沒有空，羅倫一家就在一百步外面。",
+      "en": "\"No,\" you say. You say it fast, because you are afraid you will say yes. You remember your beautiful book, and the family you forgot.",
+      "listen": "no",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "給我也不行。我會把它藏起來，藏得很好，然後忘記藏在哪裡。",
+      "en": "Do not give it to me either. I would hide it very well, and then I would forget the place.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我說一句。……鑰匙可以多打幾把，那沒有用，一人一把，誰都可以自己開。要多的，是鎖。",
+      "en": "Let me say something. If you make more keys, anyone can open the door alone. That is no good. What you need is more locks.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "說話的是銅鍋鎮的老鐵匠，就是跟女婿吵架又搬回來的那一位。他把舊鎖拆下來，用手掂了掂，說這麼好的鐵，可以改成三把，三把都鎖在同一扇門上，少開一把，門就不會動。",
+      "en": "He is the old smith who had a fight with his son-in-law. He takes down the big lock. \"I can make three locks from this,\" he says. \"If one stays closed, the door will not move.\"",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "三把鎖，就要三個人。……要三個什麼樣的人？",
+      "en": "Three locks need three people. What kind of people?",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "廣場上又吵起來了。你想，要怎麼挑，大家才會放心？",
+      "options": [
+        {
+          "text": "「先不要挑，先說清楚，怎麼樣的三個人不可以。」",
+          "next": "a11a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "g6-keys-by-rule"
+            }
+          ]
+        },
+        {
+          "text": "「請八十圈各推一個人，名字放進帽子裡抽。」",
+          "next": "a11b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "g6-keys-by-lot"
+            }
+          ]
+        }
+      ]
+    },
+    "a11a": {
+      "type": "narration",
+      "text": "大家一下子就說出好多條。三個人不可以是親戚，不可以是同一鎮的，不可以是好朋友，也不可以全部住在塔旁邊，那樣半夜約好了就來了。喬安一條一條寫，寫完，把合得上的人圈出來。",
+      "en": "Everyone has something to say. The three must not be family. They must not come from one town, and they must not all live near the tower.",
+      "next": "a12"
+    },
+    "a11b": {
+      "type": "narration",
+      "text": "達克把帽子拿出來。第一次抽，抽到兩個表兄弟，大家說不行。第二次抽，三個都是松尾鎮的，又說不行。抽了七次，不行的理由寫了滿滿一張紙，最後大家乾脆照那張紙來找人。",
+      "en": "Dirk gives you his hat. The first time, you get two cousins. The next time, all three are from one town. In the end you have a long list of reasons to say no, and you use the list.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "圈到最後，剩下三個名字。佩格，達克，約瑟。三個人從來沒有一起說過話，一個住在平地，一個住在礦場，一個住在西邊山上，連走路來衡塔要幾天，三個人都不一樣。",
+      "en": "Three names are left: Peg, Dirk and Joseph. They are not friends, and they live in three different places. They need different numbers of days to come here.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "peg",
+      "expr": "surprised",
+      "text": "我？……是不是寫錯了？後面還有人呀，先問後面的。",
+      "en": "Me? Is this a mistake? There are people behind me. Ask them first.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "「就是因為妳會先問後面的。」喬安說。她三十幾年沒有替誰說過話，說完自己也嚇了一跳。佩格把手在裙子上擦了擦，擦了好幾下，才伸出手。那把鑰匙還沒有打好，她先把手掌攤開來放著。",
+      "en": "\"That is why we want you,\" says Joanna. Peg dries her hands on her skirt. The new key is not made yet, but she already holds out her hand.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "joseph",
+      "text": "我六天來一次，換鹽。……三個人都到才開。那我來的時候，要是他們不在呢？",
+      "en": "I come here every six days to buy salt. The door needs all three of us. What if I am here and they are not?",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "佩格八天來一次，賣她縫的袋子。達克跟著糧車，十二天一趟。你蹲在地上，用石子排，六、十二、十八、二十四，八、十六、二十四。排到二十四，三排石子碰在一起了。",
+      "en": "Peg comes every eight days, and Dirk every twelve. You put small stones in three lines on the ground. At twenty-four, all three lines meet.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "三把鑰匙的規矩",
+      "text": "（釘在塔門上。老鐵匠口述，喬安寫，三個人都按了手印。）\n\n三個人都到，門才開。\n少一個，就等。\n誰都可以在旁邊看。\n\n【鑰匙在誰那裡】\n佩格，白樺，八天來一次。\n達克，七井，十二天來一次。\n約瑟，對門村，六天來一次。\n三個人十月六日一起從塔門口出發。\n\n【旁邊的人問的，喬安照記】\n問：有急事怎麼辦？要是那天只到兩個呢？\n約瑟答：等。\n問：要是等不得呢？有人餓肚子呢？\n佩格答：急著要吃的，在左邊，左邊那一堆不鎖。鎖的是全國的那一堆。\n問：要是有一個人死掉了呢？\n達克答：……你這個人講話真直。先寫好下一個是誰，再開始拿。寇爾教的。",
+      "glossary": [
+        {
+          "word": "口述",
+          "meaning": "用嘴巴說，請別人寫"
+        },
+        {
+          "word": "手印",
+          "meaning": "用手指沾墨，在紙上按出的印子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-three-keys-p01-1",
+          "level": "infer",
+          "prompt": "三個人十月六日一起出發，再過幾天，三個人才會又在同一天到？",
+          "choices": [
+            "十二天",
+            "十八天",
+            "二十四天",
+            "四十八天"
+          ],
+          "answer": 2,
+          "explanation": "六、八、十二的最小公倍數是二十四。24 可以給 6、8、12 都整除，前面沒有更小的數目做得到。"
+        },
+        {
+          "id": "m6-three-keys-p01-2",
+          "level": "infer",
+          "prompt": "照這樣算，下一次三把鎖都打得開，是哪一天？",
+          "choices": [
+            "十月三十日",
+            "十月二十四日",
+            "十月十八日",
+            "十一月六日"
+          ],
+          "answer": 0,
+          "explanation": "十月六日再過二十四天，就是十月三十日。以後每隔二十四天，三個人就會碰到一次。"
+        },
+        {
+          "id": "m6-three-keys-p01-3",
+          "level": "interpret",
+          "prompt": "「誰都可以在旁邊看」這一條，跟前面兩條有什麼不一樣？",
+          "choices": [
+            "它只是客氣話，沒有真的要人來看",
+            "它寫的是鎖壞掉的時候要怎麼處理",
+            "它是替住得遠的人寫的，近的不用管",
+            "前兩條管拿鑰匙的人，這條請大家管他們三個"
+          ],
+          "answer": 3,
+          "explanation": "三個人要是說好了一起做壞事，三把鎖也沒有用。讓旁邊的人看得見，拿鑰匙的人也有人看著。"
+        },
+        {
+          "id": "m6-three-keys-p01-4",
+          "level": "evaluate",
+          "prompt": "有人說：「等來等去太麻煩了，還是給一個可靠的人比較快。」照衡塔發生過的事，怎麼回答最好？",
+          "choices": [
+            "對，只要那個人比葛蘭大人還要可靠就好了",
+            "快是快，可是可靠的人也會看錯，沒有人攔得住",
+            "不對，因為世界上根本沒有一個可靠的人",
+            "對，麻煩的規矩過一陣子大家就會忘記"
+          ],
+          "answer": 1,
+          "explanation": "葛蘭數得很仔細，也很願意負責，還是把「夠」說錯了。慢一點，換來的是有人可以說「等一下」。"
+        }
+      ],
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "爐子在廣場上燒了三天。新鎖裝好的那天早上，葛蘭自己把門關起來，喀，喀，喀，三聲。他習慣地伸手去摸腰上，那裡空空的，他的手在那裡停了一下，改成去抓抓背。",
+      "en": "The smith works for three days. Then Glenn closes the door himself. Click, click, click. His hand goes to his belt, but there is no key. So he scratches his back.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "關門以前，還出了一件事。八十圈搬糧的時候，把塔底最裡面的角落也清出來了，在那裡找到一百二十袋麥子。簿子上沒有，左邊右邊都不算，連葛蘭也沒有數過它們。",
+      "en": "Before that, something else happened. In the darkest corner of the tower, people found one hundred and twenty sacks. They were not in any book.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "沒有數過？這裡？……不可能。",
+      "en": "I never counted them? In here? That cannot be true.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "瓦奶奶把袋口的繩子翻過來看，笑了。每一袋打的都是雙結，繩子裡面還夾著一小根晒乾的草。她說，這是留種的結，奶奶們打的，意思是：餓了也不可以吃，這是明年的。",
+      "en": "Granny Wa looks at the strings and smiles. They have double knots. \"Grandmothers make this knot,\" she says. \"It means, do not eat this, even when you are hungry. This is for next year.\"",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "……各鎮送糧來的時候，偷偷混在裡面的。她們怕我們全部發掉，一粒種子都不留。大人，我們兩個每天從旁邊走過去，走了二十幾年。",
+      "en": "They hid it inside the grain they sent us. They were afraid that we would use everything. Sir, we walked past it every day for more than twenty years.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "葛蘭蹲在那些袋子前面，用手指摸那個結。原來一直有人不相信他，也沒有跟他吵，只是安安靜靜地把種子藏在他的眼睛底下。他摸了一個，又摸一個，嘴角動了動，像是不知道該生氣，還是該鞠躬。",
+      "en": "Glenn touches one knot, and then another. All this time, some people did not trust him. They said nothing. They only hid the seeds right in front of him.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "可是這一百二十袋要怎麼用，大家馬上就吵起來了，吵得比鑰匙還兇。奧娜站到麻袋的左邊，羅倫的太太站到麻袋的右邊。兩個人平常都不大聲說話，今天兩個人的臉都是紅的。",
+      "en": "What should they do with the seeds? Ona stands on the left of the sacks, and Lorren's wife stands on the right. Both of them are quiet women, but not today.",
+      "listen": "sacks",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "ona",
+      "text": "種下去。我們村子的田荒了那麼久，前年長出七株，大家連碰都不敢碰。一袋種下去，明年收六袋。今年吃掉，就只有一袋。",
+      "en": "Plant it. One sack in the ground will be six sacks next year. If we eat it now, it is only one sack.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "lorren-wife",
+      "text": "明年？我們家等過十一天，十一天我就差一點沒有孩子了。冬天還沒有來，妳就跟我說明年。……我現在就要磨。",
+      "en": "Next year? I once waited for eleven days, and I almost lost my son. Winter is not even here yet. I want flour now.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "兩個人都有道理，你站在中間，頭轉過來，又轉過去。你想起葛蘭十五年前的那個晚上，一張桌子，一盞燈，一勺還是兩勺，他一個人想到天亮。今天這裡有兩千個人，還是一樣難。",
+      "en": "Both of them are right. You remember Glenn's long night fifteen years ago. He was alone then. Now there are two thousand people here, and it is still hard.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "一百二十袋，兩邊各寫一張",
+      "text": "【奧娜這一邊】\n全部種下去。一袋種子，收成普通的話，收六袋。\n一百二十袋，明年秋天就是七百二十袋。\n萬一明年天氣不好呢？那就更要多種。\n要是都吃掉，明年春天，十一個鎮都要跟別人買種子，沒有人有得賣。\n\n【羅倫的太太這一邊】\n全部磨掉。一百二十袋，一萬零八百瓢，分給兩千人，一個人五瓢多。\n五瓢聽起來很少。省一點吃，就是三天。\n冬糧九十天，剛剛好，一天也沒有多。車子晚三天到呢？\n我們家以前缸裡就只有二十四瓢。我知道三天是什麼。\n\n【湯瑪寫在兩張中間】\n兩張我都看了。兩張的算術都對。\n\n【有人在最下面用很小的字寫】\n可以各要一點嗎？　（沒有簽名）",
+      "glossary": [
+        {
+          "word": "收成",
+          "meaning": "田裡種的東西，最後收到多少"
+        },
+        {
+          "word": "算術",
+          "meaning": "加減乘除"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-three-keys-p02-1",
+          "level": "infer",
+          "prompt": "八十袋拿去種，四十袋拿去磨粉。明年大約收幾袋，現在一個人又可以多吃幾瓢？",
+          "choices": [
+            "收七百二十袋，多吃五瓢多",
+            "收四百八十袋，多吃不到兩瓢",
+            "收二百四十袋，多吃三瓢半",
+            "收四百八十袋，多吃四瓢"
+          ],
+          "answer": 1,
+          "explanation": "80 × 6＝480 袋。40 × 90＝3,600 瓢，3,600 ÷ 2,000＝1.8 瓢，大約一天的份，還不到兩瓢。"
+        },
+        {
+          "id": "m6-three-keys-p02-2",
+          "level": "infer",
+          "prompt": "羅倫的太太為什麼特別說「車子晚三天到呢」？",
+          "choices": [
+            "她家住得最遠，糧車每次都最後才到",
+            "她想請趕車的人把驢子換成快一點的馬",
+            "她算錯了，九十天的冬糧其實多了三天",
+            "冬糧剛好夠吃，只要晚一點就有人會餓"
+          ],
+          "answer": 3,
+          "explanation": "冬糧「剛剛好，一天也沒有多」。她家等過十一天，知道車子會晚到，所以她要留下可以撐三天的份。"
+        },
+        {
+          "id": "m6-three-keys-p02-3",
+          "level": "interpret",
+          "prompt": "湯瑪寫「兩張的算術都對」，是在提醒大家什麼？",
+          "choices": [
+            "他也算不出來，請別人再算一次",
+            "兩邊都有算錯的地方，要重新寫過",
+            "算對了還不夠，還要決定先顧哪一頭",
+            "誰寫的字比較漂亮，就聽誰的意見"
+          ],
+          "answer": 2,
+          "explanation": "兩邊的數目都沒有錯，結論卻相反。要顧今年冬天，還是明年秋天，算術不會替你決定，要大家自己商量。"
+        }
+      ],
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "八十圈都在看。奧娜和羅倫的太太都轉過頭，問你站哪一邊。",
+      "options": [
+        {
+          "text": "先走到種子那一邊，聽奧娜把話說完。",
+          "next": "b10a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "g6-stood-with-seeds"
+            }
+          ]
+        },
+        {
+          "text": "先走到麵粉那一邊，聽羅倫的太太說完。",
+          "next": "b10b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "g6-stood-with-flour"
+            }
+          ]
+        }
+      ]
+    },
+    "b10a": {
+      "type": "narration",
+      "text": "奧娜說，她等那七株麥子等了十四年，不是不知道餓。說完，她自己停下來，看著對面那位太太抱在手上的小栗，看了一會兒。「四十袋。」她說，「四十袋給你們磨，我可以少種一塊田。」",
+      "en": "Ona says she knows hunger too. Then she looks at the little boy on the other side. \"Take forty sacks for flour,\" she says. \"I can plant one field less.\"",
+      "next": "b11"
+    },
+    "b10b": {
+      "type": "narration",
+      "text": "羅倫的太太說，她不是不要明年，她是怕她家沒有明年。說完，她看見奧娜手上都是裂開的口子，那是翻硬土翻出來的，停了一會兒。「八十袋妳拿去種。」她說，「可是車子晚到，妳要來跟我一起等。」",
+      "en": "She says she wants next year too, but she is afraid. Then she sees Ona's hands. They are broken from hard ground. \"Take eighty sacks and plant them,\" she says.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "八十袋下種，四十袋磨粉。八十圈舉手，有六十一圈說好，十九圈說不好。說不好的那十九圈，喬安也一圈一圈寫下來了，連為什麼不好都寫了。葛蘭在旁邊看，看得很仔細。",
+      "en": "Eighty sacks for seed, and forty for flour. Sixty-one circles say yes, and nineteen say no. Joanna writes down the nineteen too, with all their reasons.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "寫下來好。明年秋天要是不好，再改嘛。……又不是刻在石頭上。刻在石頭上的，我也改過。",
+      "en": "It is good to write it down. If it goes wrong, change it next autumn. It is not cut in stone. And I have even changed things that were.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "十月七日，糧車要出發了。大路還封著，十六輛車繞小路，把四千袋冬糧和四十袋麵粉一趟一趟送回各鎮。葛蘭從帳房的抽屜裡拿出一個布包，打開來，裡面是十一把生鏽的小鑰匙。",
+      "en": "On October seventh, the first carts are ready to go. The big roads are still closed, so they will use small ones. Glenn opens a cloth bag. Inside are eleven small keys, all brown and old.",
+      "listen": "carts",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "各鎮糧倉的。四百零六年收上來，本來掛在那塊板子上，我每天看見，心裡就不太舒服，後來收到抽屜裡去了。……你替我還給他們。",
+      "en": "These are for the towns' own barns. I took them twenty-three years ago. They hung on that board, but I did not like to see them every day. Please give them back.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "林妮也在收東西。那本總帳攤在她面前，她的老師寫信來說過，核對好就要帶回書塔。她把繩子綁好，又解開，又綁好。最後她把自己抄的那一份放進紙捲裡，把原來的那一本推回喬安面前。",
+      "en": "Linnie is packing too. Her teacher wants the big book in the book tower. She looks at it for a long time. Then she takes her own copy and gives the real book back to Joanna.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "原本留在這裡，明年他們要寫，才有地方寫。……這樣不合規矩，我知道。我從來沒有這樣過，我的手好冰。",
+      "en": "The real one stays here, because they need to write in it next year. I know this breaks the rule. I never did this before, and my hands are cold.",
+      "next": "c04a"
+    },
+    "c04a": {
+      "type": "narration",
+      "text": "喬安沒有說謝謝。她從架子上拿了一副舊手套，拉過林妮的手，一根手指一根手指地替她戴好。戴完了，她才說，她年輕的時候也有一件事沒有照規矩辦，等林妮下次來，再告訴她是哪一件。",
+      "en": "Joanna does not say thank you. She takes an old pair of gloves and puts them on Linnie's hands, one finger at a time.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "las",
+      "text": "我那一千六百袋，就不用說了，對吧？……沒關係，我回去跟她說，我看到兩千個人怎麼坐下來的。這個她沒有看過，比麥子稀奇。",
+      "en": "I will not get my sixteen hundred sacks, will I? It is all right. I will tell her how two thousand people sat down together. She has never seen that.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "告訴她，門現在要三個人才開得了。她要是想商量，自己來，八十圈隨便她坐。……這一包鹽，還給你。你的湯需要鹽。",
+      "en": "Tell her the door needs three people now. If she wants to talk, she can come and sit in any circle. And here is your salt. Your soup needs it.",
+      "next": "c06a"
+    },
+    "c06a": {
+      "type": "narration",
+      "text": "廣場上的火一堆一堆熄了。二十五個人坐了半個月，現在要往不同的方向走，走幾步就回頭喊一句，喊的都是名字。約拿的三個空袋子裝滿了，他走過來，要再看一次你寫他的那一行。",
+      "en": "The fires go out one by one. People have to go different ways now, and they turn back and call each other's names. Yona wants to see his line in your book again.",
+      "next": "c06b"
+    },
+    "c06b": {
+      "type": "line",
+      "speaker": "granny-wa",
+      "text": "我要跟諾姆回山南了，路上順便教人打那個結。你自己要記得，數錯了，三個都寫。",
+      "en": "I am going home with Norm. On the way I will teach people that knot. And you, remember. If you count wrong, write all three.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "十一間荒掉的糧倉",
+      "text": "糧車走得很慢，一天大概走十公里，所以你把每一個鎮都看得很清楚。十一把小鑰匙掛在小龍的脖子上，走一步，響一下，還沒有到鎮口，鎮上的人就知道是誰來了。\n\n第一個是楊樹鎮。糧倉在鎮子後面，門上爬滿了藤，鑰匙插進去，轉不動，倒了半瓶油，三個人一起轉，喀啦一聲，門是開了，鑰匙也斷了。裡面黑黑的，先跑出來十幾隻老鼠，每一隻都很生氣。大家拿掃把進去掃，掃出一座山一樣高的灰。小孩從來不知道這間屋子是做什麼用的，他們一直以為裡面住著鬼，還互相打賭過誰敢去敲門。灰裡面有一把木頭梳子，少了兩根齒。\n\n有一位老奶奶把梳子拿過去，看了一眼，就插在頭髮上了。\n\n「找了二十三年。」她說，「我就說是掉在倉裡，我先生說我亂講。」她轉過頭，對著空空的倉庫大聲說：「你看！」她先生已經不在了，可是她還是等了一下，好像在等他認輸。\n\n楊樹鎮的人當天就把數目寫在牆上，一筆一筆，寫得很大。寫完，大家退後一步，覺得好得意。不到一個鐘頭，隔壁松尾鎮的人就跑來看了，看了一下，全部蹲在地上笑。\n\n「三十八戶，你們寫八十三戶！」\n\n楊樹鎮的人臉紅紅地去拿水來擦。有人說不要擦，要畫掉，畫掉就好，石磨鎮的規矩。隔天，你們的車到了松尾鎮，松尾鎮的人打開自己的糧倉，也寫了一面牆。楊樹鎮來了二十幾個人，走了一個早上的路，就為了來看有沒有寫錯。\n\n有。他們把自己鎮的名字寫成「松頭」。\n\n松尾鎮的倉裡，掃出來一隻小孩的鞋。只有一隻，左腳的，鞋底磨出一個洞。大家傳來傳去，問是誰的，問到最後，趕車的大叔把鞋接過去，看了很久。他今年三十歲，手比那隻鞋大三倍。他說他七歲那年在倉裡玩，聽見大人來了，跑得太快，掉了一隻，回家不敢說，從此穿一隻鞋子上學，大家笑他，他就說他喜歡這樣。\n\n「另外一隻我還留著。」他說。說完，自己也笑了，笑到一半，用鞋子遮住了臉。\n\n北倉最冷，倉頂破了一個大洞，抬頭看得見雲。鎮上的人說，沒有關係，先補屋頂，麥子在每一家的床底下分著放，一家放兩袋，貼一張紙，寫著放在誰的床底下。小龍說這樣好，半夜餓了，伸手就有。大家聽了都不說話，後來紙上多了一行：「不包括龍。」七井的倉門裡面，本來就掛著大家在井邊用的那把秤，現在旁邊又多了一支小的，是米菈家的。誰領了糧，都可以再秤一次。米菈說，借大家用可以，秤完要擦乾淨。\n\n長坡在最高的地方，你們到的那天已經十一月了，路上結了冰。你一眼就看見那根煙囪。羅倫的腿好了，走路還有一點歪，站在門口等車，丹娜站在旁邊，手上拿著那塊麵粉袋的布。你把簿子翻開來給她看，第十八戶，第十九戶，第二十戶，中間沒有空格。\n\n「你看完了嗎？」丹娜問，「那你再看後面。」\n\n你往後面翻。第二十一戶，從前寫的是「空屋」，現在有人用不同的筆，在旁邊加了一行：「冬天可以借人住。鑰匙在巴力家。」\n\n就這樣，十一個鎮，十一面牆，沒有一面是第一次就寫對的。葛蘭把石斗留在衡塔，誰的斗不準，誰就自己來借去對。你從前覺得，糧倉要數得清清楚楚，才算是還給人家了。後來你每到一個鎮，最喜歡看的，是隔壁鎮的人從路的那一頭跑過來，手上拿著一塊餅，一面吃，一面找哪裡寫錯。",
+      "glossary": [
+        {
+          "word": "藤",
+          "meaning": "會沿著牆往上爬的植物"
+        },
+        {
+          "word": "認輸",
+          "meaning": "承認自己輸了"
+        }
+      ],
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "只有銅鍋鎮的倉打不開。鑰匙沒有斷，門也沒有壞，是裡面有東西頂著。老鐵匠把耳朵貼在門板上聽，沙，沙，沙，像有人在吃很脆的餅乾。他說，他上次聽見這個聲音，是他孫子在偷吃。",
+      "en": "Only one barn will not open. Something inside is holding the door. The old smith puts his ear on the wood. It sounds like someone eating dry cookies.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "門縫裡爬出來一隻好大的書蠹，嘴巴上掛著半張紙。倉裡的架子上本來有銅鍋鎮自己的舊帳，一本一本，牠從第一頁吃到現在，一個字也沒有剩下。牠看見你手上的新簿子，眼睛就亮了。",
+      "en": "A very big book insect comes out with half a page in its mouth. It ate all the old books of this town. Now it sees the new book in your hands.",
+      "listen": "book",
+      "next": "b1"
+    },
+    "b1": {
+      "type": "battle",
+      "foe": "bookworm",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "書蠹打了一個嗝，肚子裡的字嘩啦啦地飛出來，飛回空白的紙上，有的飛錯了頁，擠在一起。老鐵匠隨便翻開一本，念了兩行，念不下去了。那是他爸爸寫的，記的是他出生那一天，鎮上每家送來一個蛋。",
+      "en": "The words fly out of its stomach and go back to the pages. The old smith opens a book and reads two lines. His father wrote them on the day he was born.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "man",
+      "text": "……四十六個蛋。我就說我媽媽怎麼一輩子不敢再吃蛋。",
+      "en": "Forty-six eggs! Now I know why my mother never wanted to eat eggs again.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "十二月十七日，你們回到衡塔。雪已經下了，八十堆火的地方，現在是八十個圓圓的白點。你在心裡算過日子，十月六日，十月三十日，十一月二十三日，再過二十四天，就是今天。",
+      "en": "On December seventeenth, you come back to the tower. Snow covers the square. You counted the days on the way, and you know that today is a special day.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "三個人都到了",
+      "text": "第一個到的是約瑟。他天還沒有亮就坐在塔門口的石階上，旁邊放著一袋鹽，對面放著一張空凳子。你走過去，他說：「對面好。」你就坐下來，陪他等。\n\n第二個是達克。他的帽子上積了一層雪，說路上有一座橋結冰，他趴著過來的。他從脖子上拉出一條繩子，繩子上綁著鑰匙，鑰匙外面還包了一塊布，布上縫了一行字，是米菈替他縫的，他不認得字，可是他知道上面寫什麼：「不要弄丟。」\n\n佩格還沒有來。\n\n等到喬安把石階上的雪掃了第三次，她還沒有來。旁邊開始有人站著看了，附近的人都知道今天是開門的日子，有人帶了椅子，有人帶了小孩。有一個從長明城來的先生不知道規矩，他說，兩把都到了，少一把，叫鐵匠撬開不就好了？門裡面又不是別人的東西。\n\n「等。」約瑟說。\n\n「要是她忘了呢？」\n\n「等。」達克也說。\n\n小龍說，牠可以飛過去看看。約瑟搖搖頭。「你飛過去，她看見了，就會用跑的。」他說，「雪地上跑，會跌倒。」\n\n你看了一眼葛蘭。他站在人群最後面，穿著一雙借來的鞋，兩隻手插在袖子裡，肩膀上都是雪。從前這扇門要開要關，看的都是他的臉，現在也有好幾個人回過頭看他。他沒有點頭，也沒有搖頭。他看著門上那三個鎖孔，像別人一樣，在等。\n\n你走過去，站在他旁邊。他沒有轉頭，只把下巴往前面抬了一下。\n\n「你看。」葛蘭說。\n\n你看過去。塔門前面有一百多個人，有的在跺腳，有的把手放在嘴巴前面吹氣，有兩個不認識的人共用一條毯子。一個小孩問媽媽什麼時候才可以進去，媽媽說，等人到齊。雪一直下，沒有人走開。\n\n中午，巴特端了湯來。湯喝完了，又過了好久。你的腳凍得沒有感覺了，你開始想，她那天說過「後面的人先」，會不會是把鑰匙讓給別人了？會不會是在路上跌倒了？希爾薇已經把斗篷綁好，說她往白樺那邊走一段去看看。\n\n她才走到路口，就停下來了。\n\n路的那一頭，慢慢走過來兩個人，雪很深，走得一腳高一腳低。瘦瘦高高的那個是佩格，她背上揹著東西。走近了，大家才看清楚，是一個老婆婆，抱著她的脖子，兩隻腳用空麻袋包著。\n\n「對不起，對不起。」佩格喘著氣，臉紅得像蘋果，「她坐在路邊，不知道要去哪裡。我說妳先，她又走不動，我就想，那就一起。……讓你們等這麼久，你們先開呀，怎麼不先開呢？」\n\n「開不了。」達克說，「少妳一個，開不了。」\n\n佩格愣住了。她站在雪裡，嘴巴張著，看看達克，看看約瑟，看看門口坐著的、站著的、抱著小孩的，一百多個人。全部的人都從早上等到現在，沒有一個人走。\n\n「……在等我呀？」她說。\n\n她把老婆婆交給希爾薇，手伸進衣服最裡面，摸了好久，摸出那把鑰匙。鑰匙是熱的，碰到冷空氣，冒出一點白氣。\n\n喀。約瑟的。\n\n喀。達克的。\n\n佩格的手抖得對不準鎖孔。沒有人去幫她，也沒有人催她。她對了三次。\n\n喀。\n\n門開了，麥子的味道跑出來。大家排好隊，照著粉筆線走進去看。二千七百三十一袋，喬安跟一個七歲的小男孩一起數，小男孩放石子。一袋也沒有少。看完，走出來，三個人又把門鎖上，前後大概只有吃一碗湯的時間。\n\n那位長明城來的先生從頭看到尾。他問你，等了一整天，就為了進去看一眼，什麼也沒有拿？\n\n你想了一下。你說，對啊。",
+      "glossary": [
+        {
+          "word": "撬",
+          "meaning": "把棍子插進縫裡，用力把東西扳開"
+        },
+        {
+          "word": "愣住",
+          "meaning": "太驚訝，停住不動"
+        }
+      ],
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那個老婆婆說她要找對門村。約瑟說，他就住在對門村！你看，要是佩格走快一點，就碰不到她了。",
+      "en": "That old woman was looking for Joseph's village! If Peg had walked faster, she would never have met her.",
+      "next": "d02a"
+    },
+    "d02a": {
+      "type": "narration",
+      "text": "佩格坐在巴特的爐子旁邊，手捧著一碗湯，還在跟每一個走過去的人說對不起。走過去的人都跟她說，下次早一點，或者晚一點也可以。說到第十幾次，她忽然停下來，問你一件奇怪的事。",
+      "en": "Peg sits by the fire with a bowl of soup. She says sorry to everyone who walks past. Then she stops and asks you a strange question.",
+      "next": "d02b"
+    },
+    "d02b": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "我走在雪裡面的時候，一直覺得，有人在等我。……我以前是不是住在一個，會有人等我的地方？",
+      "en": "When I walked through the snow, I felt that people were waiting for me. Did I once live in a place where people waited for me?",
+      "next": "d02c"
+    },
+    "d02c": {
+      "type": "narration",
+      "text": "你不知道要怎麼回答。希爾薇替她把空了的碗接過去，又盛滿，放回她的手裡。「二十四天以後，」希爾薇說，「這裡有人等妳。」佩格點點頭，把碗捧得很靠近臉，熱氣把她的眼睛都弄溼了。",
+      "en": "You do not know what to say. Sylvie fills her bowl again. \"In twenty-four days,\" Sylvie says, \"people will be waiting for you here.\"",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "傍晚，葛蘭帶你去看塔後面。那裡停著一輛車，木柴疊得比人還高，用三條繩子綁得很緊，每一根都一樣長。他檢查了一次繩子，又檢查一次，最後把手放在柴上，不肯拿開。",
+      "en": "In the evening Glenn takes you behind the tower. A cart is there, full of firewood. Every piece is the same length. He checks the ropes again and again.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "要去星塔。我每年都請人送一車，也每年叫他不要說是誰送的。……今年，想請你們跟著去。",
+      "en": "It is for the star tower. I send some every year, and I never say who it is from. This year I want you to go with it.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你問他，那九天的糧都存好了，門也有人看了，還差什麼呢？他看著山的那一邊，天已經暗了，那裡有一點很小很小的光，不知道是燈，還是星星。「我還是不知道是哪一天。」他說。",
+      "en": "\"The grain is ready, and the door is safe,\" you say. \"What else do you need?\" He looks at the far mountains. \"I still do not know the day,\" he says.",
+      "listen": "day",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "她那裡冷。她不會問我，你們幫我問她。",
+      "en": "It is cold up there. She will not ask me, so you ask her for me.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "……問她什麼？問是哪一天，還是問她冷不冷？",
+      "en": "Ask her what? What day it is, or whether she is cold?",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "葛蘭張開嘴，又闔上。他想了好久，雪落在他的頭髮上，也落在木柴上。後來他把自己的手套脫下來，塞進最上面那兩根木柴中間，塞得很深，不注意看就看不到。",
+      "en": "Glenn thinks for a long time, and snow falls on his hair. Then he takes off his gloves. He puts them deep between two pieces of wood.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "兩樣都問。……先問冷不冷。",
+      "en": "Ask her both. Ask first if she is cold.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "大人，路上的乾糧我包好了。您後天去石磨鎮的，也包好了。鑰匙……喔，沒有鑰匙了。",
+      "en": "Sir, I packed their food for the road. I packed yours too, for your trip to Millstone. And your key... oh, there is no key now.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "葛蘭笑了。你這次看清楚了，那真的是笑，左邊的嘴角比右邊高一點，跟他爸爸寫的「麥」字一樣，最後一筆拉得長長的。第二天天亮，你們跟著木柴車往北走，走到路口，你回頭看。",
+      "en": "Glenn smiles, and this time you are sure. The next morning you follow the cart to the north. At the crossroads you look back.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "衡塔頂上的帳房，窗戶是暗的。他還在睡覺。",
+      "en": "The window at the top of the tower is dark. He is still asleep.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "three-locks",
+      "title": "少一個，就等",
+      "entry": "塔的鑰匙變成三把，佩格八天來一次，達克十二天，約瑟六天，要二十四天才會碰在一起。十二月十七日，佩格來晚了，大家等到下午，門才打開。十一個鎮的糧倉都還了，每一面牆都有寫錯。葛蘭給我們一車木柴，要送去星塔，順便問那一天是哪一天。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 50
+        },
+        {
+          "kind": "item",
+          "id": "gate-wax"
+        }
+      ]
+    }
+  }
+}
