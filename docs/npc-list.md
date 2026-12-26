@@ -1293,7 +1293,7 @@
 - 地圖：石磨鎮東邊河岸，站著；藍白頭巾、青綠裙，和艾妲明顯分開
 - 外觀：`a sturdy cheerful washerwoman of forty-six, round sun-reddened face, dark brown hair wrapped in a blue-and-white checked kerchief with one wet lock escaping, faded teal long skirt pinned up at one corner, sleeves rolled to the elbows, strong forearms, a dozen wooden clothes pegs clipped along her belt, large wicker laundry basket`
 
-### 露薏奶奶 `luyi`
+### 露薏阿嬤 `luyi`
 
 石磨鎮的老人家。七十六歲，女，1.52 公尺。
 
@@ -3104,7 +3104,7 @@
 - 地圖：哨塔門口，站著，仰頭。輪廓是細長的一條，主色褪色藍，頭上兩撇白眉
 - 外觀：`a tall thin medieval watchtower keeper of sixty-five, man, long lean sun-browned face, deep crow's feet, pale grey eyes, very long white eyebrows sweeping outward, sparse short white hair, faded blue long cloth coat with mended cuffs, dark grey trousers patched at both knees, soft leather boots, a polishing cloth hanging from his belt, head tilted up to look at a flag, slow and dignified, dry humour, storybook style`
 
-### 守塔的老奶奶 `wind-granny`
+### 守塔的阿嬤（主線寫作「守塔的老奶奶」） `wind-granny`
 
 （借用 `elder`）在哨塔洗衣服的人，替每一種風取名字。灰渡的人，自己不知道。七十二歲，女，1.50 公尺。
 
