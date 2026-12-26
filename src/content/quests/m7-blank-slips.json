@@ -1,0 +1,879 @@
+{
+  "questId": "m7-blank-slips",
+  "title": "康拉送來從缺單",
+  "curriculum": [
+    "國 Bd-IV-3",
+    "綜 童 Ca-IV-2",
+    "社 歷Ba-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "康拉",
+  "note": "康拉從書塔走了五天，抱著一疊單子來請大家簽名。他走遍了全村，只有坡下那間屋子，他沒有去敲。",
+  "needs": [
+    "done:ch-g7-two-say-the-same"
+  ],
+  "cast": {
+    "conrad": "康拉",
+    "opal": "歐珀",
+    "pia": "皮亞",
+    "jacob": "雅各",
+    "rhodes": "羅德",
+    "bart": "巴特",
+    "finn": "芬恩",
+    "waiting-man": "喝茶的人"
+  },
+  "beats": [
+    {
+      "object": "conrad",
+      "at": "a01",
+      "until": "b01",
+      "objective": "康拉從書塔走了五天來送單子。去看看單子上寫什麼"
+    },
+    {
+      "object": "street-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "康拉把一張摺得很小的紙放在桌上。攤開來看"
+    },
+    {
+      "object": "tea-table",
+      "at": "c01",
+      "objective": "有人在問，書塔為什麼要抄名冊。去聽康拉怎麼說"
+    }
+  ],
+  "adds": [
+    {
+      "id": "opal-stand",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "歐珀",
+      "at": [
+        9,
+        17
+      ],
+      "when": "before",
+      "talk": [
+        "「三顆一枚銅幣。……你手上那顆不算，那顆是我掉的。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "conrad",
+      "talk": [
+        "「四十三張單子，我包好了，放在背包最底下。」康拉說，「我還沒有要回去。我、我鞋子還沒有乾。」"
+      ]
+    },
+    {
+      "object": "street-table",
+      "talk": [
+        "桌上那張二十五行的紙，用一顆梨壓著。有五行的後面，已經把名字補滿了。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "歐珀出來以後，過了五天，沒有第二扇門打開。大家每天早上去敲門，隔著門板跟裡面的人說話，下午坐在路邊對名字，對到吵架為止。",
+      "en": "Five days have passed, and no other door has opened. In the mornings you talk to the people behind the doors. In the afternoons you try to agree on their names.",
+      "next": "a01a"
+    },
+    "a01a": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "學堂的老師姓蘇，叫蘇什麼……蘇打。不對，蘇打是歐珀放在餅裡的。你們不要看我，看我我更想不起來！",
+      "en": "The teacher's name was Su something. Soda? No, that's what Opal puts in her cookies. Don't look at me like that! It only makes it worse!",
+      "next": "a01b"
+    },
+    "a01b": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "裡面的人自己也不知道，我問過了。她說，學生都叫她老師，她在門後面想了好多年，就只想到老師兩個字。",
+      "en": "She doesn't know it herself. I asked her. All the children called her \"Teacher,\" she said. That's the only word she can find in there.",
+      "next": "a01c"
+    },
+    "a01c": {
+      "type": "narration",
+      "text": "十月二十日早上，霧很濃，巴特正在分梨子湯，分到第六碗，石板路那一頭走出來一個人。",
+      "en": "On the morning of October twentieth, there is thick fog. Bart is giving out pear soup when a man comes walking along the stone road.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "他三十歲左右，灰外套，淡金色的頭髮剪到耳朵下面，抱著一疊紙。你沒有聽見他的腳步聲。他先打了一個噴嚏，才說早安。",
+      "en": "He is about thirty, in a grey coat, with short pale hair and a pile of papers in his arms. You didn't hear him coming. He sneezes, and then says good morning.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我認得你！你是在馬廄外面坐了一個晚上的人！因為木牌沒有標點！",
+      "en": "I know you! You sat outside a stable all night, because a sign had no comma!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "那塊牌子後來改了，現在有兩個標點。……我、我叫康拉。書塔派我來的，只要簽個名就好，不會打擾你們很久。",
+      "en": "They have fixed that sign. It has two marks now. I'm Conrad. The book tower sent me. I only need you to sign something. It won't take long.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "你先坐下來喝湯。你是怎麼走進來的？繩子呢？你一個人走八公里？",
+      "en": "Sit down and have some soup first. How did you get in? Where's your rope? Did you walk eight kilometers alone?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "關門口的板子寫，「出門先報名字」，沒有寫要報給誰。我就報給每一個走出來的人聽，報了十四次。後來有個叫哈根的人說，夠了，進去吧。",
+      "en": "The board at the gate says, \"Say your name before you go out.\" It doesn't say who to. So I told everyone who came by. Fourteen times. Then a man called Hagen said that was enough.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "他喝湯也喝得很整齊，一口湯，一口蘿蔔，喝完把碗轉回原來的方向。然後他擦乾淨手，抽出一張單子，用兩隻手拿給你。",
+      "en": "He even eats his soup in a tidy way. Then he wipes his fingers, takes a paper from the pile and gives it to you with both hands.",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "從缺單",
+      "text": "（單子是印好的，只有底線上的字用筆寫。）\n\n　　　　　　書塔　新名冊　附單\n\n　　茲有　晚梨　村　第　七　戶，\n　　本戶名冊不全，查無完整姓名，\n　　准予從缺。\n\n　　請簽名：＿＿＿＿＿＿＿\n\n　　　　　　　　　　長明曆四百三十年十月\n\n（背面，右下角，字很小。）\n　一、本單由本戶的人簽名；本戶無人，可由鄰居代簽。\n　二、簽名以後，本戶不列入新名冊，書塔不再派人詢問。\n　三、本單不收任何費用。",
+      "glossary": [
+        {
+          "word": "從缺",
+          "meaning": "這一格沒有東西可以填，就讓它空著"
+        },
+        {
+          "word": "查無",
+          "meaning": "查過了，沒有查到"
+        },
+        {
+          "word": "附單",
+          "meaning": "跟在一本冊子後面的單子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-blank-slips-p1-1",
+          "level": "retrieve",
+          "prompt": "一戶人家簽了這張單子以後，會怎麼樣？",
+          "choices": [
+            "書塔會再派一個人來，把名字問清楚",
+            "書塔會請鄰居把他們的名字慢慢補上",
+            "新名冊裡沒有這一戶，也不會再有人來問",
+            "新名冊會先留下一頁空白，等名字找到再寫"
+          ],
+          "answer": 2,
+          "explanation": "答案在背面第二條：「本戶不列入新名冊，書塔不再派人詢問」。沒有說要留空白，也沒有說會再來。"
+        },
+        {
+          "id": "m7-blank-slips-p1-2",
+          "level": "interpret",
+          "prompt": "正面寫「准予從缺」。「准予」是「可以，我答應你」的意思。用在這裡，為什麼有一點奇怪？",
+          "choices": [
+            "因為單子不收費用，不收費用就不必答應",
+            "因為沒有人要求過，它卻說得像在幫你的忙",
+            "因為晚梨村的人不識字，看不懂這兩個字",
+            "因為要先簽名才能從缺，次序寫反了"
+          ],
+          "answer": 1,
+          "explanation": "「准予」通常是有人先來拜託，另外一個人才點頭。晚梨村沒有人拜託過要空著，這兩個字卻把這件事說得像一份好意。"
+        },
+        {
+          "id": "m7-blank-slips-p1-3",
+          "level": "evaluate",
+          "prompt": "背面第二條才說簽了會怎麼樣，字又很小。要是由你來改這張單子，哪一個改法對簽名的人最公平？",
+          "choices": [
+            "把單子印在比較貴的紙上，看起來比較重要",
+            "把「請簽名」三個字寫大一點，簽起來比較快",
+            "把背面三條全部拿掉，單子看起來更乾淨",
+            "把第二條搬到正面，跟「從缺」寫在一起"
+          ],
+          "answer": 3,
+          "explanation": "第二條是這張單子上最要緊的一句話。簽名的人要先知道簽下去會少掉什麼，才能決定要不要簽。放在背面小小的，很多人根本不會翻過去看。"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你送了幾張了？",
+      "en": "How many of these have you delivered?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "四十三張。每一戶都簽了。我都等人家吃飽了才拿出來，也都唸給他們聽。沒有人罵過我。",
+      "en": "Forty-three. Every family signed. I always wait until they have finished eating, and I read it to them. Nobody has ever shouted at me.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "他說「沒有人罵過我」的時候，不像在高興，比較像在報告一件他也覺得怪怪的事。然後他站起來，拿著單子，去找第一戶。",
+      "en": "He doesn't sound proud of it. He sounds as if it puzzles him, too. Then he gets up with his papers and goes to the first house.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "第一戶是歐珀家。他把單子攤在梨攤上，還沒開口，歐珀就把它推回去，在圍裙上擦擦手。「我在家啊。」她說，「你寫我嘛。」",
+      "en": "The first house is Opal's. She pushes the paper back. \"But I'm home,\" she says. \"Why don't you write me down?\"",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "conrad",
+      "expr": "surprised",
+      "text": "您在家。……您在家！那、那就不用這一張。您等一下，我有帶另外一種！",
+      "en": "You're home. You're home! Then you don't need this one. Wait, please, I have another kind of paper!",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "他從背包最裡面拿出一本新的冊子，翻開，蘸了墨水，請歐珀把名字說一次。他寫得很慢，一筆一筆，寫完還吹乾，把冊子轉過去給她看。",
+      "en": "He takes out a clean new book, and asks her to say her name. He writes it slowly, blows on the ink, and turns the book around for her to see.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "晚梨村，歐珀，賣梨。……哎喲，我這輩子第一次被寫得這麼漂亮。你多吃一顆，不要告訴別人。",
+      "en": "\"Opal, of Late Pear Village, sells pears.\" Oh my! Nobody has ever written me down so beautifully. Have one more pear, and don't tell anyone.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "康拉捧著那顆梨，耳朵紅了。你忽然覺得這個人不壞，而且那一頁真的很漂亮。賽勒斯的新書裡要是每一頁都像這樣，你也會想翻開來看。",
+      "en": "Conrad holds the pear, and his ears turn red. You think he isn't a bad man. The page really is beautiful. You would like to read a book full of pages like that.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "可是從第二戶開始，他拿出來的就都是單子了。木桶匠家，門關著，他敲三下，門裡面也敲三下。他說不好意思，請問您的全名。裡面沒有回答。",
+      "en": "But at the second door, he takes out the other paper again. He knocks three times, and someone inside knocks three times. He asks for a name. There is no answer.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "他等了一刻鐘，站得很直。然後他轉過頭，很有禮貌地問雅各：「請問您是鄰居嗎？本戶無人的話，鄰居可以代簽。」",
+      "en": "He waits for a quarter of an hour. Then he turns to Jacob politely. \"Are you their neighbor? If nobody is home, a neighbor can sign for them.\"",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "有人啊，你沒聽見他在敲嗎？……不過你從那麼遠來的，讓你白跑一趟也不好意思。只要簽名就好嗎？",
+      "en": "But he is home. Can't you hear him? Still, you've come a long way, and I'd hate to waste your time. Do I just sign here?",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "雅各拿起筆。筆尖才碰到那條底線，還沒有寫出一個字，門板上「木桶」兩個影子似的字，就像被人用抹布擦過，不見了。敲門的聲音停了。",
+      "en": "Jacob takes the pen. It has only just touched the line when the pale words on the door go out, as if someone had wiped them off. The knocking stops.",
+      "next": "a19a"
+    },
+    "a19a": {
+      "type": "narration",
+      "text": "木桶匠家的窗子也淡了，接著是屋簷。最小的那個木桶本來放在門口，只裝得下一顆蛋，你眼睜睜看著它變成一圈白白的線，像用粉筆畫的。",
+      "en": "Then the window grows pale, and the edge of the roof. By the door there is a barrel so tiny that it could only hold an egg. It turns into a white circle, like chalk.",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "line",
+      "speaker": "pia",
+      "expr": "surprised",
+      "text": "雅各，不要寫！你把筆放下來！",
+      "en": "Jacob, don't! Put the pen down!",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "narration",
+      "text": "皮亞把單子抽走，撕成兩半，墨水甩到她自己臉上。大家對著門喊：「做桶子的！做桶子的！我們還在！」喊了好久，裡面才又很小聲地敲了一下。",
+      "en": "Pia pulls the paper away and tears it in two. Everyone shouts at the door, \"Barrel man! We're still here!\" After a long time, there is one small knock.",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "sad",
+      "text": "我只是想，不要讓人家不好意思。……他敲門敲得那麼用力，我差一點就說他不在家。",
+      "en": "I only wanted to be polite. He was knocking so hard, and I almost said that he wasn't home.",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "narration",
+      "text": "康拉蹲在地上，把撕破的單子撿起來，兩半對齊。他的臉很白。你想，前面那四十三張，他簽完就走了，沒有一次站在門口看到後來。",
+      "en": "Conrad picks up the two halves and puts them together. He has gone pale. Forty-three times he took the paper and left. He never stayed to see what happened next.",
+      "next": "a23a"
+    },
+    "a23a": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "每、每一次都會這樣嗎？",
+      "en": "Does it... does it happen every time?",
+      "next": "a23b"
+    },
+    "a23b": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "（把石頭從左手換到右手）裡面還有二十個。我剛剛數到十八。現在是二十了。",
+      "en": "(moving stones from one hand to the other) There are twenty inside. Just now I counted eighteen. Now it is twenty again.",
+      "next": "a23c"
+    },
+    "a23c": {
+      "type": "narration",
+      "text": "羅德不是在回答他。可是康拉聽見了，他把那疊單子翻到最底下，拿出一條繩子，把四十三張一起捆緊，打了兩個結。",
+      "en": "Rhodes isn't answering him. But Conrad hears it. He takes a string and ties his forty-three papers together, tightly, with two knots.",
+      "next": "a24"
+    },
+    "a24": {
+      "type": "narration",
+      "text": "他沒有再去敲別家的門。他沿著坡走下來，一間一間看過去，走到坡下那間屋子前面，停了。窗臺上晒著三雙襪子，旁邊空一個夾子。",
+      "en": "He doesn't knock on any more doors. He walks down the hill and stops at the lowest house. Three pairs of socks hang by the window, next to one empty clothespin.",
+      "next": "a25"
+    },
+    "a25": {
+      "type": "narration",
+      "text": "他低頭整理手上沒用過的單子。單子本來就很整齊，他還是整理，把四個角對了又對。他臉朝著路，兩隻鞋尖卻都朝著那扇門。",
+      "en": "He tidies his papers, though they are tidy already. His face is turned to the road. But both his shoes are pointing at that door.",
+      "next": "a26"
+    },
+    "a26": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他為什麼不去敲那一家？他每一家都敲了，連沒有羊的羊圈他也敲了。",
+      "en": "Why doesn't he knock on that one? He knocked everywhere. He even knocked at the sheep pen, and there aren't any sheep.",
+      "next": "c1"
+    },
+    "c1": {
+      "type": "choice",
+      "prompt": "康拉沒有發現你在看他。你要怎麼做？",
+      "options": [
+        {
+          "text": "走過去問他：「你認得這裡嗎？」",
+          "next": "a27",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-conrad"
+            }
+          ]
+        },
+        {
+          "text": "先不問，端一碗熱湯，放在他旁邊的石頭上",
+          "next": "a30",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "left-conrad"
+            }
+          ]
+        }
+      ]
+    },
+    "a27": {
+      "type": "line",
+      "speaker": "conrad",
+      "expr": "surprised",
+      "text": "我、我只是來送單子的。",
+      "en": "I'm... I'm only here to deliver papers.",
+      "next": "a28"
+    },
+    "a28": {
+      "type": "narration",
+      "text": "他說得很快。單子在他手裡抖了一下，最上面那張滑下來，飄到門檻前面。他看著那張紙，沒有去撿，好像那三步路比八公里還要遠。",
+      "en": "He says it very fast. The papers shake, and one of them falls near the door. It is only three steps away, but he doesn't go and get it.",
+      "next": "a29"
+    },
+    "a29": {
+      "type": "narration",
+      "text": "你替他撿回來。紙上「第八戶」三個字寫得很用力，後面的底線被手指摸過太多次，毛毛的。你把紙還給他，他說謝謝，沒有看你。",
+      "en": "You pick it up for him. It says, \"House Number Eight.\" Someone has touched the line at the bottom so often that the paper is worn. He thanks you without looking up.",
+      "next": "a33"
+    },
+    "a30": {
+      "type": "narration",
+      "text": "他說謝謝，坐下來喝，喝得沒有早上那麼整齊。喝到一半，他把湯碗裡的梨子都撈到旁邊，留到最後才吃。",
+      "en": "He thanks you and sits down to eat. He isn't so tidy this time. He pushes the pieces of pear to one side of the bowl and keeps them for last.",
+      "next": "a31"
+    },
+    "a31": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "（在你耳朵旁邊）我聞過了。他跟那間屋子，味道是一樣的。……外面有墨水的味道，可是裡面是一樣的。",
+      "en": "(in your ear) I smelled him. He and that house smell the same. There's ink on the outside, but underneath it's the same smell.",
+      "next": "a32"
+    },
+    "a32": {
+      "type": "narration",
+      "text": "你看看那間屋子，再看看他，差一點就要問了。希爾薇在路那邊對你搖搖頭，比了一個「等」的手勢。你就把空碗收走，什麼也沒說。",
+      "en": "You look at the house, then at him, and you almost ask. But Sylvie shakes her head at you. \"Wait,\" says her hand. So you take the empty bowl and say nothing.",
+      "next": "a33"
+    },
+    "a33": {
+      "type": "narration",
+      "text": "那天下午他哪裡也沒有去。太陽快下山的時候，他走到路中間那張桌子前面，把外套的釦子解開，從最裡面拿出一樣東西，放在梨子旁邊。",
+      "en": "He goes nowhere that afternoon. When the sun is low, he comes to the long table, opens his coat, and puts something down beside the pears.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "那是一張紙，摺得只有指甲那麼大。你認得。今年二月在書塔，賽勒斯從脖子上的小皮袋拿出來給你看過。你的手停在半空中。",
+      "en": "It is a paper, folded as small as a fingernail. You know it. In February Cyrus took it from the little bag around his neck and showed it to you.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "這是我偷來的。",
+      "en": "I stole it.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "surprised",
+      "text": "“You? You stole it?” 你？你連沒有標點的門都不敢進去！",
+      "en": "You? You stole it? You wouldn't even go through a door without a comma!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "老師每天晚上核對兩百個名字，對完以後，就把這張拿出來看。那天他看著看著睡著了，頭壓在手臂上，紙就在他手指旁邊。我去幫他蓋毯子，就、就拿走了。",
+      "en": "Every night, my teacher checks two hundred names. Then he takes this out and looks at it. One night he fell asleep over it. I came to put a blanket on him, and I... I took it.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "我有留借條。「借用一張，用完歸還。四百三十年十月十五日，康拉。」……沒有寫哪一天還。這是我寫過最不完整的一張單子。",
+      "en": "I left a note. \"Borrowed: one paper. Will return it. October fifteenth, 430. Conrad.\" I didn't write when. It's the worst form I have ever filled in.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "沒有人笑。皮亞在裙子上擦乾手，把那張紙一摺一摺打開。紙已經很軟了，摺痕都起了毛，她打開的時候，連呼吸都放得很輕。",
+      "en": "Nobody laughs. Pia dries her hands and opens the paper, fold by fold. It is so old and soft that she hardly dares to breathe.",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "賽勒斯的紙，二十五行",
+      "text": "賣梨的，老奶奶，歐　　　。左手拿刀。\n賣梨的，第二個孩子，　　　。\n客棧，老闆，　　　。\n客棧，老闆的妹妹，瑪　　　。\n做木桶的，　　　。\n做木桶的兒子，　　　。十四歲，或是十五歲。\n放羊的老先生，　　　。狗瘸了一條腿。\n學堂的老師，姓蘇，　　　。\n住在學堂的孩子，高的那個，　　　。\n住在學堂的孩子，矮的那個，　　　。\n雙胞胎，安　　　。\n雙胞胎，也是安　　　。\n雙胞胎的爸爸，織布的，　　　。灰布鞋。\n雙胞胎的媽媽，　　　。鞋帶是紅的。\n雙胞胎的哥哥，　　　。去當學徒，不知道有沒有回來。\n修車輪的，紅鬍子，席　　　。\n學堂煮飯的，海　　　。\n幫忙摘梨的，皮　　　。辮子很長，愛說話。\n陶匠，　　　。\n陶匠的女兒，　　　。手上都是泥。\n客棧，住店的客人，　　　。\n客棧，也是住店的，　　　。新靴子，還沒有沾到泥。\n坡下那一家，爸爸，　　　。\n坡下那一家，媽媽，　　　。\n裴　　　。\n\n　　　　　　　　　　　　　還有一刻鐘。",
+      "glossary": [
+        {
+          "word": "瘸",
+          "meaning": "腿受過傷，走路一高一低"
+        },
+        {
+          "word": "學徒",
+          "meaning": "跟著師傅學手藝的孩子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-blank-slips-p2-1",
+          "level": "retrieve",
+          "prompt": "哪一行，除了一個字，別的什麼也沒有寫？",
+          "choices": [
+            "最後一行，只有一個「裴」字",
+            "第一行，賣梨的老奶奶那一行",
+            "雙胞胎的那兩行，都只有「安」字",
+            "修車輪的那一行，只有「席」字"
+          ],
+          "answer": 0,
+          "explanation": "別的行至少寫了他做什麼、住哪裡，或是鞋子的樣子。只有「裴」，不知道是大人還是小孩，也不知道是哪一家的。"
+        },
+        {
+          "id": "m7-blank-slips-p2-2",
+          "level": "infer",
+          "prompt": "二十五行裡，名字不是斷在第二個字，就是整個空著，旁邊卻寫著鞋子、鬍子和狗。這些事，他大概是怎麼知道的？",
+          "choices": [
+            "他查過村子的名冊，名冊上會寫每個人穿什麼",
+            "他們寫過信給他，信上畫了自己的鞋子",
+            "他去過村子，親眼看過，可是沒有問清楚名字",
+            "他聽別人說的，從來沒有去過那個村子"
+          ],
+          "answer": 2,
+          "explanation": "灰布鞋、紅鞋帶、瘸了一條腿，都要站在旁邊看過才知道。看得到的他都記得，要開口問才知道的，他只剩一半，或是沒有。"
+        },
+        {
+          "id": "m7-blank-slips-p2-3",
+          "level": "interpret",
+          "prompt": "「還有一刻鐘」寫在紙角，字比別的都小。寫下這一句的時候，他最可能在做什麼？",
+          "choices": [
+            "剛從白裡面出來，躺下來休息一刻鐘",
+            "在等羅德把馬牽過來，好回都城去",
+            "事情過了很多年，一個人在房間裡回想",
+            "門快要關了，他趕著把還記得的寫下來"
+          ],
+          "answer": 3,
+          "explanation": "這一行沒有寫人，寫的是剩下的時間。字小，是因為紙快寫滿了；寫半個名字也要寫，是怕門一關上，連這一半都沒有了。"
+        }
+      ],
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "「皮，辮子很長，愛說話。」皮亞念出來，念到一半就停住了。她把那一行看了好久，伸手拉了一下自己的辮子，很小聲地說：「他記得我。」",
+      "en": "\"A girl who picks pears. Long braids. Talks a lot,\" Pia reads. She stops, and touches her own braid. \"He remembered me,\" she says softly.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "這四行可以劃掉。諾爾、席格、海柔、我。……不要劃，補起來好不好？補起來比較好看！",
+      "en": "We can cross out four lines. Noel, Sig, Hazel, me. No, don't cross them out! Let's finish them. It'll look much nicer!",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "她把筆拿過去，一個一個補上。諾爾、席格、海柔，寫到皮亞的「亞」，她寫得太大，擠到旁邊那一行去了。歐珀接過筆，補了一個「珀」。",
+      "en": "She fills them in, one by one. She writes the end of her own name so big that it runs into the next line. Then Opal takes the pen and finishes hers.",
+      "next": "b09a"
+    },
+    "b09a": {
+      "type": "narration",
+      "text": "有名字的五行，墨水還沒有乾，看起來亮亮的。別的二十行跟它們擺在一起，忽然變得很空，像一排人裡面，有二十個沒有臉。",
+      "en": "The five finished lines are still wet, and they shine. Next to them, the other twenty look very empty, like people without faces.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "二十五減四，減一。還有二十個。跟我們算的一樣。",
+      "en": "Twenty-five, minus four, minus one. Twenty left. That's what we counted, too.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "陶匠的女兒，叫……波、波什麼！我知道，她送過我一個歪的碗！你們等一下，明天早上，明天早上我一定想起來！",
+      "en": "The potter's daughter is called Pol... Pol-something! She gave me a crooked bowl once! Wait until tomorrow morning. I'll remember it by then!",
+      "next": "b11a"
+    },
+    "b11a": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "雙胞胎的爸爸，灰布鞋那個，早上一邊織布一邊唱歌，唱得好難聽。我每天都想去跟他說，你小聲一點……十五年沒有聽到了，現在我倒是想聽。",
+      "en": "The twins' father, the one in grey shoes, used to sing at his work every morning. He was awful! I always wanted to tell him to stop. Now I'd love to hear him.",
+      "next": "b11b"
+    },
+    "b11b": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "那隻瘸腿的狗，叫阿力！我不記得放羊的爺爺叫什麼，可是他一天到晚在喊：「阿力，回來！阿力，回來！」",
+      "en": "The dog with the bad leg was called Ali! I can't remember the shepherd's name, but he was always shouting, \"Ali, come back! Ali, come back!\"",
+      "next": "b11c"
+    },
+    "b11c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "狗的名字也寫上去。……要寫。說不定牠也在門後面敲門，可是牠只會用尾巴敲，你們沒有聽到。",
+      "en": "Put the dog's name down, too. Please. Maybe he's knocking on the door as well. But he's knocking with his tail, so you can't hear it.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "那張紙一攤開，桌子旁邊的人就多起來了。這個說狗是哪一條腿瘸，那個說灰布鞋的那位很會唱歌。大家講的事多了好多，名字還是沒有。",
+      "en": "Everybody comes to the table. One remembers which leg the dog hurt. Another says the man in grey shoes could sing. There are more and more stories, but still no names.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "康拉站在最外面，沒有擠進來。你把每個人說的話記在本子上，記到「坡下那一家」，抬起頭想問他，他已經轉過身，去幫巴特洗碗了。",
+      "en": "Conrad stands behind the others. You write down everything they say. When you come to the lowest house, you look up to ask him, but he has gone to wash the dishes.",
+      "next": "b13a"
+    },
+    "b13a": {
+      "type": "narration",
+      "text": "芬恩借了你的筆，在桌角算數。一個晚上兩百個，九千一百二十個，要對四十六個晚上。他算完吹了一聲口哨，說他爸爸的帳本，半年也對不完一頁。",
+      "en": "Finn borrows your pen and does the math. Two hundred names a night, nine thousand one hundred and twenty names. That's forty-six nights. He whistles.",
+      "next": "b13b"
+    },
+    "b13b": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Forty-six nights!” 那他的眼睛一定很痛。……我還是不喜歡他。不喜歡一個人，也可以覺得他眼睛很痛，對吧？",
+      "en": "Forty-six nights! His eyes must really hurt. I still don't like him. But I can dislike a man and feel sorry for his eyes, right?",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "（看著紙）……這個人的字，我認得。他寫字的時候，都把紙轉歪一點。",
+      "en": "(looking at the paper) I know this writing. When he writes, he always turns the paper a little to one side.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "哈根沒有來，沒有人告訴他那是誰。你在他旁邊說，那是賽勒斯，您的朋友。羅德聽了，把那張紙轉歪一點，照原來寫的方向放好。",
+      "en": "You tell him that it was Cyrus, his friend. Rhodes listens. Then he turns the paper a little to one side, the way it was when Cyrus wrote on it.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "廚房那邊，康拉把碗洗完，照大小排好，又照花紋排了一次。巴特說，你這樣我會找不到我要的那一個。康拉說，可是這樣比較對。",
+      "en": "By the kitchen, Conrad has washed the bowls and put them in order, first by size, then by pattern. Bart can't find the one he wants. \"But this way is right,\" says Conrad.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "那個缺一角的，是雅各的。藍邊的是歐珀從家裡拿出來的，她只用那一個。你照大小排，我就只剩下一排碗了。",
+      "en": "The chipped one is Jacob's. The one with the blue edge is Opal's, from home. If you put them in order of size, all I've got left is a row of bowls.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "康拉看著那排碗，想了一下。他沒有說巴特說得對，也沒有說不對。他把缺一角的那個拿起來，放回雅各坐的位子前面，缺口朝外，才不會刮到嘴。",
+      "en": "Conrad thinks about it for a long time. He doesn't say that Bart is right. But he takes the chipped bowl and puts it back at Jacob's place, with the broken side turned away.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "晚上，你們幾個去茶桌還毯子，康拉也跟來了。喝茶的人倒了茶，看看他抱著的那疊單子，問了一個大家都沒有問的問題。",
+      "en": "That night you visit the tea table, and Conrad comes, too. The man pours the tea, looks at his papers, and asks a question nobody else has asked.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "書塔為什麼要抄名冊？我不是在怪你。我以前也看過有人抄，抄得很認真。我想聽聽你們的理由。",
+      "en": "Why is the book tower writing down names? I'm not blaming you. I once saw other people do it, and they worked hard. I'd like to hear your reason.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "康拉想了一下，把背挺直，兩隻手放在膝蓋上。他說話本來會結巴，說這一段的時候，一次也沒有。",
+      "en": "Conrad sits up straight and puts his hands on his knees. He often trips over his words. But in the whole of this story, he doesn't trip once.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "山上的老奶奶寫進新書裡",
+      "text": "你是康拉。八月，老師把四十個人叫到抄寫廳，說從今天起，大家不抄書了。\n\n「書上有什麼，書就在那裡，不會跑。」他說，「人會。去把每一個活著的人，寫下來。」\n\n你被派到北邊的山裡。老師給你一本空的冊子、六枝筆，還有一張手畫的圖。圖上有一個小小的圓圈，旁邊寫著「好像還有一戶」。\n\n你走了三天，鞋底走破了一個洞，用樹皮墊著。沿路看到的房子都是空的，灶裡長了草，你在冊子上一間一間記：無人，無人，無人。你心裡想，那個圓圈大概也是畫錯的。第三天下午起霧，你以為走錯了，就聽見有人在罵雞。\n\n那裡真的有一戶。屋頂壓著石頭，門口三隻雞，一個老奶奶，背彎得很低，要歪著頭才看得到你的臉。她問你是不是收柴的。你說你是書塔來的，來抄名字。\n\n「抄誰的名字？」\n\n「您的。」\n\n她笑了，笑得一直咳嗽。她說她六十年沒有下過山了，抄她的名字要做什麼。你照老師教的回答：「新書裡，活著的人都要在。」\n\n她沒有說話，進屋去煮了一鍋芋頭。你坐在門檻上等，等她吃飽。她把最大的那顆挑給你，說你太瘦，書塔是不是不給人吃飯。吃完，你打開冊子，把墨磨好，問她：「請問您叫什麼名字？」\n\n老奶奶張開嘴，又閉上了。\n\n她想了很久。她說，丈夫在的時候，叫她「欸」。兒子叫她「媽」，兒子到平地去以後，就沒有人叫她了。雞不會叫。她說你等一下，走到後面去，你聽見她在翻箱子，翻了好久，拿出一件小孩子的肚兜，紅色都褪成粉的了。上面繡著三個字，是她媽媽繡的。\n\n她不識字。她把肚兜拿給你，手在抖，問你：「你幫我看看，上面寫什麼？」\n\n你念給她聽了。\n\n「芋蘭香。」\n\n「再念一次。」她抓著門框，怕自己站不穩。\n\n你念了。你念了三次，她才跟著念，念得很小聲，好像在試一雙放了很久的鞋子，不知道還穿不穿得下。後來她自己念了一次，又念一次，站在門口，對著霧，大聲地念。三隻雞都嚇跑了。\n\n然後她就哭了。你不知道該怎麼辦，你只會寫字，你就把那三個字寫下來，寫你這輩子最好的字，一筆也不敢歪。你把冊子轉過去給她看，雖然她看不懂。她伸出一根手指，隔著一點點距離，沿著每一筆慢慢地畫，沒有碰到，怕弄髒。\n\n「我在書裡面了？」她問。\n\n「您在書裡面了。」你說。\n\n下山的時候，她站在門口送你，送到你走進霧裡，還聽得見她在念。\n\n那天晚上你把這件事告訴老師。他本來在核對名字，他把筆放下來，聽完，站起來走到窗邊，站了好一會兒。他說：「康拉，就算這一整年，我們只抄到她一個人，也值得。」\n\n後來的每一天，都有人像你這樣回來。鞋子破的，被狗咬的，掉進河裡、把冊子舉在頭上走上岸的。三個月，你們抄了九千一百二十個人。老師一個人核對，一個晚上對兩百個，對到眼睛紅紅的。有一個名字，他覺得少了一點，就派人走兩天的路回去問。那個人真的走了兩天，回來說，是少了一點，那一家的人請他吃了一頓飯。\n\n老師對完最後一頁那天晚上，叫廚房煮了甜湯，四十個人一人一碗。他自己沒有喝，他把那九千一百二十個名字，從第一個開始，又小聲地念了一遍，念到天快亮。你端著湯站在門外聽，聽到「芋蘭香」，你就笑了。\n\n沒有一個錯字。你每次想到那本書，都覺得自己做的是一件很好的事。",
+      "glossary": [
+        {
+          "word": "肚兜",
+          "meaning": "小孩子穿的，蓋住胸口和肚子的衣服"
+        }
+      ],
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "茶都涼了，沒有人去喝。小龍的下巴放在桌子邊邊上，過了一會兒牠問：「那三隻雞叫什麼名字？」康拉很認真地說，他有問，沒有名字。",
+      "en": "The tea has gone cold. \"What were the chickens called?\" asks the dragon at last. Conrad did ask. They had no names, he says quite seriously.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你心裡有一點亂。你跟賽勒斯吵過一場，吵輸了，這半年一直在想要怎麼贏他。可是剛才那件事，換作是你，你也會那樣做，而且會很高興。",
+      "en": "You feel mixed up inside. You lost an argument with Cyrus, and ever since you have wanted to win. But if you had met that old woman, you'd have done the same.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "是好事。我聽了也想去山上看看她。……那剩下的呢？你手上那一疊。",
+      "en": "That was a good thing to do. Now I'd like to climb up and meet her. And the others? The ones in your hands?",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "剩下的，是問不到的。有的全家只剩一個人，他也想不起別人叫什麼。老師說，新書裡一個錯字也不能有。寫一半，就是寫錯。",
+      "en": "Those are the ones nobody could tell us. My teacher says there can't be one mistake in the new book. Half a name is a mistake.",
+      "next": "x1"
+    },
+    "x1": {
+      "type": "testify",
+      "speaker": "conrad",
+      "prompt": "康拉一件一件替老師說話。哪些話站不住？把證物拿給他看。",
+      "unmoved": true,
+      "claims": [
+        {
+          "text": "「三個月抄了九千一百二十個人，老師每一個都核對過。這是真的，我親眼看見的。」"
+        },
+        {
+          "text": "「簽單子的人家，沒有什麼損失。名字本來就不全，簽不簽都一樣。」",
+          "evidence": "gone",
+          "reply": "背面第二條……是，是我抄的，我抄了四十三次。不列入，不再派人去問。簽以前，書塔還會記得要去問他們。簽了以後，就不會了。"
+        },
+        {
+          "text": "「新書裡寫下來的字，全部都是對的。」"
+        },
+        {
+          "text": "「老師說，名字記不全，就當作沒有這一行。他自己也是這樣做的。」",
+          "evidence": "half",
+          "reply": "他寫了二十五行一半的。他一行也沒有劃掉，放在身上十五年。……我不知道。我沒有問過他，為什麼這一張不用簽從缺。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "gone",
+          "title": "從缺單",
+          "quote": "簽名以後，本戶不列入新名冊，書塔不再派人詢問。"
+        },
+        {
+          "id": "half",
+          "title": "賽勒斯的紙",
+          "quote": "雙胞胎，也是安　　　。"
+        },
+        {
+          "id": "free",
+          "title": "從缺單",
+          "quote": "本單不收任何費用。"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "……可是我還是覺得，老師是對的。書裡要是寫了一個錯的名字，那個人就會變成錯的。我看過他有多怕這件事。",
+      "en": "But I still think my teacher is right. If the book gives someone the wrong name, that person will turn out wrong. I have seen how much it frightens him.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我也看過。……他不是壞人，康拉。你也不是。可是今天早上，木桶匠家的門，是你跟雅各都很有禮貌的時候，變白的。",
+      "en": "So have I. He isn't a bad man, Conrad, and neither are you. But this morning, that door went white while you and Jacob were both being very polite.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "康拉把那捆單子的結解開，看看背面，又翻回去，看看正面。他數了一次，四十三張。他說他記得每一戶那天吃的是什麼，因為他都等他們吃完。",
+      "en": "Conrad turns the papers over, and back again. There are forty-three. He remembers what each family ate that day, he says, because he always waited for them to finish.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "第十一張，吃的是豆子飯。那位老伯伯問我，簽了以後，還有沒有人會來。我說，不會再打擾您了。他說，喔。……他還幫我把筆擦乾淨。",
+      "en": "Number eleven had beans and rice. The old man asked me if anyone would come again after he signed. I said, \"We won't trouble you again.\" And he said, \"Oh.\" He even cleaned my pen for me.",
+      "next": "c11a"
+    },
+    "c11a": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "那他後來有沒有等？他把筆擦乾淨，是不是想要你再寫一點別的？",
+      "en": "Did he wait for you after that? Maybe he cleaned your pen because he wanted you to write something else.",
+      "next": "c11b"
+    },
+    "c11b": {
+      "type": "line",
+      "speaker": "conrad",
+      "expr": "sad",
+      "text": "……我不知道。我走的時候，他站在門口。山上那位老奶奶也是站在門口。兩個人送客人的樣子，一模一樣。",
+      "en": "I don't know. He stood at the door when I left. The old woman on the mountain stood at her door, too. I remember thinking how much alike they looked.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "沒有人接話。喝茶的人把康拉那杯冷掉的茶倒掉，換了一杯熱的。他倒茶的手很穩，臉上的笑卻不見了，你第一次覺得他年紀很大。",
+      "en": "Nobody speaks. The man throws out Conrad's cold tea and pours him a hot one. He isn't smiling now. For the first time, he looks very old to you.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "我從前認識一些人，他們抄得比書塔還要整齊，一個錯字也沒有。後來呢，大家想知道自己是誰，就去翻那本書。書不在的那一天，沒有一個人答得出來。",
+      "en": "I once knew some people whose books had no mistakes at all. When they wanted to know who they were, they looked it up. Then one day the books were gone, and nobody could answer.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "那……要怎麼抄才對？",
+      "en": "Then what's the right way to do it?",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "expr": "smile",
+      "text": "我不知道。我要是知道，就不會一個人在這裡喝茶了。……你帶來的這一張，他寫錯了很多格，也空了很多格，可是今天晚上，全村都圍著它在講話。",
+      "en": "I don't know. If I did, I wouldn't be here drinking tea alone. But look at the one you brought. It's full of holes, and tonight the whole village sat around it and talked.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "回去的路上，康拉走在最後面。經過坡下那間屋子，他的腳步慢下來，你回頭，看見他把那顆歐珀給他的梨，放在窗臺上，放在空的夾子底下。",
+      "en": "On the way back, Conrad walks behind you. By the lowest house he slows down. When you look back, he is putting Opal's pear by the window, under the empty clothespin.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "branch",
+      "if": {
+        "flag": "asked-conrad"
+      },
+      "then": "c18",
+      "else": "c20"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "（沒有看你）你早上問我的那句話，我、我沒有回答。我不是沒有聽見。",
+      "en": "(not looking at you) You asked me something this morning, and I didn't answer. It's not that I didn't hear you.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "你說沒關係。他點點頭，走了幾步，又說：「可以過幾天再問我嗎？」你說好。你把這件事寫在本子的角落，還在旁邊畫了一個圈。",
+      "en": "You say it's all right. He nods. A few steps later he says, \"Could you ask me again in a few days?\" You say yes, and make a note of it in your book.",
+      "next": "c22"
+    },
+    "c20": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "（沒有看你）謝謝你的湯。……你們煮的梨子湯，不放糖。我以前喝的，也不放糖。",
+      "en": "(not looking at you) Thank you for the soup. You don't put sugar in it. The pear soup I used to have didn't have sugar in it, either.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "narration",
+      "text": "你等他說下去，他沒有再說。你想起希爾薇的手勢，把嘴巴邊的問題吞了回去。小龍倒是說：「放了糖會太甜。」他說對。",
+      "en": "You wait for more, but there isn't any. You remember Sylvie's hand, and you keep your question to yourself. \"Sugar makes it too sweet,\" says the dragon. \"It does,\" he says.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "那天晚上你睡不著。你一直在算。二十個名字，五天，一個也沒有補滿。康拉說，書塔三個月抄了九千一百二十個人，沒有一個錯字。",
+      "en": "You can't sleep that night. You keep counting. Twenty names. Five days. Not one of them finished. And the book tower wrote down nine thousand people in three months.",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "narration",
+      "text": "你翻個身，看見桌子那邊還亮著。那張紙攤在燈下，二十個空格，一格一格，好像在等人去填。你的手指頭，自己在毯子上寫起字來。",
+      "en": "You turn over. There is still a light on the long table. The paper lies under it with its twenty empty spaces. Your finger begins to write on the blanket, all by itself.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "twenty-lines-left",
+      "title": "康拉帶來二十五行半個名字",
+      "entry": "康拉送過四十三張從缺單，每一戶都簽了，因為他很有禮貌，會等人家吃完飯。雅各的筆才碰到紙，木桶匠的敲門聲就停了。康拉還帶來一張偷拿的紙，賽勒斯在上面寫了二十五行，每一行都只有一半，他一行也沒有劃掉。補上五個，還有二十個。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}
