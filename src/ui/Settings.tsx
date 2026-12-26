@@ -5,6 +5,7 @@ import type { GameAction } from '../save/actions.ts';
 import type { SaveData, Subtitle, TalkMode } from '../save/types.ts';
 import { PACING, SIZES } from './desk.ts';
 import { SoundChoice, TimeChoice } from './Title.tsx';
+import { GentleChoice } from '../../assets/gentle/Control.tsx';
 import { SkyChoice } from '../../assets/map/daylight/SkyChoice.tsx';
 import { voice } from './voice.ts';
 
@@ -33,6 +34,7 @@ export function Settings({ head, save, act }: { /** 面板的分頁列 */ head: 
           <label key={v}><input type="radio" name="pace" checked={settings.pace === v} onChange={() => act({ type: 'pace', pace: v })} />{t}</label>))}</fieldset>
         <p className="soft">一句一句：按一下，下一句接在同一頁下面。整段：先把這一段全部排出來，讀完再往下走。讀故事的時候也可以換。</p>
         <TimeChoice value={settings.time} onChange={(mode) => act({ type: 'time', mode })} />
+        <GentleChoice />
         <SkyChoice />
         <SoundChoice on={settings.sound} onChange={(on) => act({ type: 'sound', on })} />
         <fieldset><legend>英文配音</legend>{([[true, '開啟'], [false, '關閉']] as const).map(([v, t]) => (

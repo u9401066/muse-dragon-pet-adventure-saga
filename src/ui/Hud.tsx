@@ -1,3 +1,4 @@
+import { gentleText } from '../../assets/gentle/display.ts';
 /** 走路時上方那一列：現在該做的事、帶路、小地圖、存檔狀態 */
 import { SaveMark } from '../../assets/ui/kit.tsx';
 import { bearing } from '../engine/map.ts';
@@ -19,7 +20,7 @@ export const routeOf = (travel: Travel | null, aims: Aims | null) => (aims ? way
 export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play: Play }) {
   const { book, save, refresh } = shelf, { world, where, zone, near, place, guiding, travel, fps } = walk, { explored, pins } = trip, { turn } = pages;
   const { aim, guide, heading, about } = aims ?? {}, way = wayFrom(travel, aims);
-  const town = <>{about && <i className={about.side ? 'tag side' : 'tag'}>{about.side ? '委託' : '主線'}</i>}{aim?.objective ?? aims?.onward ?? ''}</>;
+  const town = <>{about && <i className={about.side ? 'tag side' : 'tag'}>{about.side ? '委託' : '主線'}</i>}{gentleText(aim?.objective ?? aims?.onward ?? '')}</>;
   const open = <>
     {routeOf(travel, aims) ?? (aims?.ended ? `第${aims.ended.id === 'one' ? '一' : '二'}部走完了，後面的故事還在寫` : '這一帶的墨線都長回來了')}
     {heading && way && <small> 約 {way.km} 公里</small>}</>;

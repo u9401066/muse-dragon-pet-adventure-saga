@@ -1,3 +1,5 @@
+import { gentleText } from '../../assets/gentle/display.ts';
+import { gentle } from '../../assets/gentle/mode.ts';
 /** 連讀頁：連著的旁白與對話排成一頁小說，讀過的留在上面，可以往上捲（docs/story-format.md） */
 import { useContext, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import type { Flow } from '../engine/retell.ts';
@@ -29,8 +31,8 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
   /** 「先聽再看」已經翻開的句子，和剛才念的那一句 */
   const [open, setOpen] = useState<readonly string[]>(lines.slice(0, -1)), [said, setSaid] = useState<string | null>(null);
   const shown = [...lines, ...rest], last = lines.at(-1)!, now = story.nodes[last] as Flow;
-  const spoken = (id: string): Spoken | null => { const n = story.nodes[id] as Flow, key = `${story.id}/${id}`; return n.en ? { key, en: n.en, speaker: n.type === 'line' ? n.speaker : 'narrator' } : null; };
-  const heard = (id: string) => { const s = silent(story.quest?.hush, story.nodes[id] as Flow) ? null : spoken(id); return on && s && voice.canSay(s.key) ? s : null; };
+  const spoken = (id: string): Spoken | null => { const n = story.nodes[id] as Flow, key = `${story.id}/${id}`; return n.en ? { key, en: gentleText(n.en), speaker: n.type === 'line' ? n.speaker : 'narrator' } : null; };
+  const heard = (id: string) => { const s = silent(story.quest?.hush, story.nodes[id] as Flow) ? null : spoken(id); return on && s && voice.reads(s) ? s : null; };
   const veiled = (id: string) => subtitle === 'listen' && !!heard(id) && !open.includes(id) && (whole || (id === last && !foot));
   const say = (id: string, slow = false) => { const s = heard(id); if (s) { voice.say(s, slow); setSaid(id); } };
 
@@ -76,7 +78,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
     else onNext();
   };
   const words = (id: string) => {
-    const n = story.nodes[id] as Flow, text = named(n.text, desk);
+    const n = story.nodes[id] as Flow, text = named(gentleText(n.text), desk);
     // 孩子的名字全書只印一次，那一格不再用海語印一遍
     const s = n.en?.includes('{name}') ? null : spoken(id);
     if (veiled(id)) return <button type="button" className="unheard" onClick={() => { if (!whole) return step(); setOpen([...open, id]); }}>先聽聽看。聽完點這裡，看看寫了什麼。</button>;
@@ -86,7 +88,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
   const band = !whole && !foot;
   return (
     <div className="novel">
-      {band && <div className="band">{now.type === 'line' && <Face key={now.speaker} large code={faceOf(now.speaker, story.cast)} name={nameOf(now.speaker, story.cast)} expr={now.expr} />}</div>}
+      {band && <div className="band">{now.type === 'line' && <Face key={now.speaker} large code={faceOf(now.speaker, story.cast)} name={gentleText(nameOf(now.speaker, story.cast))} expr={now.expr} />}</div>}
       <section className="sheet letter">
         <div className="tools">
           {onBack && <button type="button" className="quiet small" onClick={() => { voice.stop(); onBack(); }}>往回看</button>}

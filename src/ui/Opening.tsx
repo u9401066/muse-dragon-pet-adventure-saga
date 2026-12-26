@@ -1,3 +1,4 @@
+import { gentle } from '../../assets/gentle/mode.ts';
 /** 五幕各用一對同原點的遠、近景。字與旁白由程式呈現（docs/opening.md）。 */
 import { useEffect, useState, type CSSProperties } from 'react';
 import sky from '../../assets/opening/cover-sky.webp';
@@ -74,18 +75,18 @@ const vars = (s: Shot): CSSProperties => {
 
 /** onDone：看完或略過 */
 export function Opening({ onDone }: { onDone: () => void }) {
-  const [still] = useState(reduced);
+  const [still] = useState(reduced), calm = gentle();
   const [at, setAt] = useState(0), title = at >= SHOTS.length, shot = SHOTS[at];
   useEffect(() => {
     if (!shot) { sound.play('naming'); return; }
-    if (shot.id === 'egg' && still) sound.play('evolve');
+    if (shot.id === 'egg' && still && !calm) sound.play('evolve');
     else if (at > 0) sound.play('page');
     if (still) return;
-    const glow = shot.id === 'egg' ? setTimeout(() => sound.play('evolve'), 2400) : undefined;
+    const glow = shot.id === 'egg' && !calm ? setTimeout(() => sound.play('evolve'), 2400) : undefined;
     const t = setTimeout(() => setAt(at + 1), shot.secs * 1000);
     return () => { clearTimeout(glow); clearTimeout(t); };
-  }, [at, shot, still]);
-  return <section className="opening" data-shot={shot?.id ?? 'title'} role="dialog" aria-modal="true" aria-label="開場">
+  }, [at, shot, still, calm]);
+  return <section className="opening" data-calm={calm || undefined} data-shot={shot?.id ?? 'title'} role="dialog" aria-modal="true" aria-label="開場">
     {SHOTS.map((s, i) => (i === at || (!still && i === at - 1)) && <div key={s.id} data-scene={s.id} className={i === at ? 'shot' : 'shot out'} style={vars(s)} aria-hidden="true">
       <div className="reel">
         <Art src={s.image} layer="far" /><Art src={s.front} layer="near" />

@@ -1,3 +1,5 @@
+import { gentleName, gentleText } from '../../assets/gentle/display.ts';
+import { available } from '../../assets/gentle/quiz.ts';
 /** 正在讀的東西：一段故事、聽寫、一句對話、重讀。讀到哪裡由 useStory.ts 記 */
 import { echoes } from '../../assets/map/memory/echoes.ts';
 import type { ZoneObject } from '../content/schema.ts';
@@ -60,10 +62,10 @@ function Tale({ play, save, o }: Page<'story'>) {
       onBattle={(foe, next, turns, tune) => {
         if (!o.again) return battle.fight({ foe, ...(tune && { tune }), object: null, next, script: o.script, turns });
         // 再走一次不必重打，也不會再拿一次獎勵
-        keep(o.script, next, undefined, turns, true); tell(`${foeById(foe).name}還記得自己的名字，不用再打一次`); show(resume(o.script, next, true));
+        keep(o.script, next, undefined, turns, true); tell(`${gentleName(foe, foeById(foe).name)}還記得自己的名字，不用再打一次`); show(resume(o.script, next, true));
       }}
       onFlag={(flag) => act({ type: 'flag', flag, ...(o.again && { chapter: o.script }) })} onGrade={story.regrade} onStop={stop}
-      hear={save.settings.voice && heardIn(script).some((h) => voice.canSay(h.key))}
+      hear={save.settings.voice && heardIn(script).some((h) => available(h) && voice.canSay(h.key))}
       onShut={() => { if (progress().story[o.script]?.ending) keep(o.script, null); show(null); redress(); }} onEnding={end} /></Speech.Provider>;
 }
 
@@ -74,7 +76,7 @@ function Talk({ play, save, o }: Page<'talk'>) {
   // 先走完原有任務與對話，讀完新增的最後一句才留下足跡。
   const echo = echoes(zone, progress).find((e) => !e.read && e.object === o.o.id);
   const lines = [...words(o.o), ...(o.o.left ?? []).flatMap((t) => t.talk ?? []), ...(echo ? [echo.text] : [])];
-  return <Bubble key={o.line} who={o.o.name} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={lines[o.line]!}
+  return <Bubble key={o.line} who={gentleText(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
     onNext={() => {
       if (o.line + 1 < lines.length) return show({ ...o, line: o.line + 1 });
       if (echo) act({ type: 'flag', flag: echo.flag });

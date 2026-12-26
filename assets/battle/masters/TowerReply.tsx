@@ -1,3 +1,4 @@
+import { gentle } from '../../gentle/mode.ts';
 /** 五位塔主以對證交鋒。只讀已證實的句數，不推測答案，不接管按鈕。 */
 import { useId } from 'react';
 import './tower.css';
@@ -18,7 +19,7 @@ export function TowerReply({ speaker, solved, total }: { speaker: string; solved
   const ink = '#190f0e', gold = '#f7d48b', ivory = '#fff3c4';
   const brass = 'url(#' + key + '-brass)';
   const tilt = p * 12;
-  return <svg viewBox="0 0 360 78" className="tower-reply" aria-hidden="true" fill="none" stroke={gold} strokeLinecap="round" strokeLinejoin="round">
+  return <svg viewBox="0 0 360 78" className="tower-reply" data-still={gentle() || undefined} aria-hidden="true" fill="none" stroke={gold} strokeLinecap="round" strokeLinejoin="round">
     <defs>
       <radialGradient id={key + '-hall'} cx=".5" cy=".6" r=".58">
         <stop stopColor={light}/><stop offset=".73" stopColor={shade}/><stop offset="1" stopColor={ink}/>

@@ -1,3 +1,4 @@
+import { gentle } from '../../gentle/mode.ts';
 /** 五塔對證。圖案只落在新證實的證詞旁，人物不受擊。 */
 const seals = {
   glenn: <>
@@ -30,7 +31,7 @@ const seals = {
 
 export function ProofSeal({ speaker }: { speaker: string }) {
   if (!Object.hasOwn(seals, speaker)) return null;
-  return <svg className="proof-seal" aria-hidden="true" viewBox="0 0 64 64" width="52" height="52"
+  return <svg className="proof-seal" data-still={gentle() || undefined} aria-hidden="true" viewBox="0 0 64 64" width="52" height="52"
     fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="32" cy="32" r="31" fill="#422313" stroke="#643d1a"/>
     <circle cx="32" cy="32" r="29" fill={speaker === 'glenn' || speaker === 'cyrus' ? '#7a2e1d' : '#203944'}/>

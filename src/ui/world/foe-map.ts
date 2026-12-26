@@ -1,20 +1,35 @@
 /** 小地圖上的失名者：把戰鬥用的大圖縮小、裁掉透明邊，進到那一區才處理 */
 import { PER_METER } from '../../../assets/map/scale.ts';
 import type Phaser from 'phaser';
-import { FOES } from '../battle-art.ts';
+import { FOES, gentleUrl } from '../battle-art.ts';
 import { loadImage } from './figures.ts';
 
 export { PER_METER };
 const TALL = 200;
-const busy = new Map<string, Promise<string | null>>();
+const gentleKeys = new Map<string, string>();
+// 不同遊戲實例有各自的貼圖庫。舊存檔仍在下載的圖不可誤當成新實例已經載好。
+const pending = new WeakMap<Phaser.Textures.TextureManager, Map<string, Promise<string | null>>>();
 
 /** 回傳可用的圖名；沒有正式圖或讀取失敗時為 null，沿用墨線圖 */
 export function foeOnMap(textures: Phaser.Textures.TextureManager, id: string, pose: 'blank' | 'restored'): Promise<string | null> {
-  const key = `map-${id}-${pose}`, url = FOES[id]?.[pose];
-  if (textures.exists(key)) return Promise.resolve(key);
+  // 安心版兩種狀態共用同一張縮圖，鍵名與一般版分開。
+  const safe = id.startsWith('gentle-');
+  const url = safe ? gentleUrl(id) : FOES[id]?.[pose];
   if (!url) return Promise.resolve(null);
+  // 借同一張安心原畫的角色共用縮圖，各自的顯示高度仍依角色設定。
+  const key = safe ? gentleKeys.get(url) ?? 'map-' + id : `map-${id}-${pose}`;
+  if (safe) gentleKeys.set(url, key);
+  if (textures.exists(key)) return Promise.resolve(key);
+  let busy = pending.get(textures);
+  if (!busy) pending.set(textures, busy = new Map());
   let job = busy.get(key);
-  if (!job) busy.set(key, (job = loadImage(url).then((img) => { textures.addCanvas(key, shrink(img)); return key; }, () => null).finally(() => busy.delete(key))));
+  if (!job) {
+    job = loadImage(url).then(img => {
+      if (!textures.exists(key)) textures.addCanvas(key, shrink(img));
+      return key;
+    }).catch(() => null).finally(() => busy.delete(key));
+    busy.set(key, job);
+  }
   return job;
 }
 

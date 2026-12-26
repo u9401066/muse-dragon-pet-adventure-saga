@@ -21,6 +21,8 @@ import treantBlank from '../../assets/foes/old-treant-blank.webp';
 import page from '../../assets/foes/loose-page-restored.webp';
 import horseBlank from '../../assets/foes/lost-courier-horse-blank.webp';
 import wraithBlank from '../../assets/foes/ink-wraith-blank.webp';
+import { gentle } from '../../assets/gentle/mode.ts';
+import { gentleUrl } from './battle-art.ts';
 import { AVATARS } from './art-list.ts';
 
 /** 在地圖上變成可交談對象的失名者也沿用本來的樣子。 */
@@ -31,4 +33,10 @@ export const COMPANIONS: Readonly<Record<string, string>> = {
   'old-treant-restored': treant, 'stone-ox-restored': ox, 'parchment-wyvern-restored': wyvern, 'prow-siren-restored': siren, 'net-crab-restored': crab, 'half-thunderbird-restored': thunderbird,
   'lost-courier-horse-blank': horseBlank, 'ink-wraith-blank': wraithBlank,
 };
-export const avatarOf = (code: string): string | undefined => AVATARS[code] ?? COMPANIONS[code];
+export function avatarOf(code: string): string | undefined {
+  if (gentle()) {
+    const id = /^(.+)-(?:blank|restored)$/.exec(code)?.[1];
+    if (id) return gentleUrl(id);
+  }
+  return AVATARS[code] ?? COMPANIONS[code];
+}

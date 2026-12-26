@@ -48,9 +48,10 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
 
   /** 落敗後回鎮上：站在路砧旁邊，修裝備、補給都在附近（SPEC §2.13） */
   const rest = (z: Zone) => {
-    const anvil = z.objects.find((e) => e.forge);
-    goZone(z, anvil ? [(anvil.at[0] + 0.5) * TILE, (anvil.at[1] + 1.5) * TILE] : null);
-    flush();
+    const [c, r] = z.objects.find((e) => e.forge)?.at.map((v, i) => v + i) as [number, number] | undefined ?? z.spawn, at: [number, number] = [(c + 0.5) * TILE, (r + 0.5) * TILE];
+    goZone(z, at);
+    // 新的城鎮要等畫面換好才量得到位置，所以直接記下來，馬上關掉遊戲也會在鎮上
+    act({ type: 'move', zone: z.id, at }); void book.current!.flush();
     tell(`${book.current && absent('sylvie', book.current.save.progress) ? '你和龍慢慢走' : '希爾薇收劍，帶著龍和你'}回到${z.name}。先休息一下，東西一樣都沒少`);
   };
   /** 在路上落敗：回到最近一個去過的城鎮 */

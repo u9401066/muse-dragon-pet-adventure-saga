@@ -1,3 +1,5 @@
+import { gentleText } from '../../assets/gentle/display.ts';
+import { available, practiceSet } from '../../assets/gentle/quiz.ts';
 /** 旅人手札：任務與見聞。見聞收著撿到的文字（書庫短篇，docs/reading.md）、證物、世界的變化、木章與走過的大道 */
 import { StationAlbum } from '../../assets/maps/station-fit/Album.tsx';
 import { STATION, PORTRAIT } from './art-list.ts';
@@ -47,12 +49,12 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   const people = quests.flatMap((x) => (x.remembers && stateOf(x, progress) === 'done' ? [x.remembers] : []));
   const stamps = stations.filter((s) => save.progress.flags.includes(stampOf(s.id)));
   const roads = walked(progress.roads);
-  const listen = (id: string) => heardIn(scriptOf(id)).some((h) => voice.canSay(h.key)) && <button type="button" className="quiet small" onClick={() => onDictate(id)}>{memory.away ? '練聽寫' : '和希爾薇練聽寫'}</button>;
+  const listen = (id: string) => heardIn(scriptOf(id)).some((h) => available(h) && voice.canSay(h.key)) && <button type="button" className="quiet small" onClick={() => onDictate(id)}>{memory.away ? '練聽寫' : '和希爾薇練聽寫'}</button>;
   /** 已經讀過的部分，可以從頭再讀 */
   const reread = (id: string) => progress.story[id] && retell(scriptOf(id), progress.story[id]).length > 0 && <button type="button" className="quiet small" onClick={() => setAgain(id)}>從頭重讀</button>;
   const row = (r: Text) => (
     <button key={r.readingId} type="button" className="found" onClick={() => setOpen(r)}>
-      <span><b>{r.title}</b><small>{GENRE[r.genre]}{progress.marks[r.readingId] ? '　讀到一半' : finished(r, progress) && '　讀過了'}</small></span><span>{r.found}</span>
+      <span><b>{gentleText(r.title)}</b><small>{GENRE[r.genre]}{progress.marks[r.readingId] ? '　讀到一半' : finished(r, progress) && '　讀過了'}</small></span><span>{r.found}</span>
     </button>
   );
   if (tab === 'tasks') return <Leaf head={head}><Tasks save={save} here={here} onLead={onLead} reread={reread} listen={listen} onTable={onTable} onAgain={onAgain} /></Leaf>;
@@ -78,10 +80,10 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       <EchoBook progress={progress} zones={zones} here={here} onGo={onGo} />
       <HeardBook save={save} />
       {stamps.length > 0 && <><h3>旅行木章</h3><StationAlbum stamps={stamps} art={STATION} portraits={PORTRAIT} /><p className="soft">收了 {stamps.length} 枚。王國的大道旁，一共有 {stations.length} 個小站。</p>
-        {tales.filter((t) => t.station && progress.story[t.taleId]).map((t) => <p key={t.taleId}>〈{t.title}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</>}
+        {tales.filter((t) => t.station && progress.story[t.taleId]).map((t) => <p key={t.taleId}>〈{gentleText(t.title)}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</>}
       {roads.length > 0 && <h3>走過的大道</h3>}
       {roads.map((r) => <article key={r.id}><p><b>{r.name}</b></p><p className="soft">{r.end ? '從這頭走到了那頭' : `最遠走到${r.far}`}，路邊的小路看過 {r.forks} 條，一共有 10 條。</p>
-        {tales.filter((t) => t.region === r.id && t.stop && progress.story[t.taleId]).sort((a, b) => a.stop! - b.stop!).map((t) => <p key={t.taleId}>〈{t.title}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</article>)}
+        {tales.filter((t) => t.region === r.id && t.stop && progress.story[t.taleId]).sort((a, b) => a.stop! - b.stop!).map((t) => <p key={t.taleId}>〈{gentleText(t.title)}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</article>)}
       <WaysideBook flags={progress.flags} />
       {people.length > 0 && <h3>想起來的人</h3>}
       {people.map((p) => <article key={p.name}><p><b>{p.name}</b></p><p>{p.note}</p></article>)}
@@ -92,9 +94,9 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
 
 /** 接在「練習」下面：寫錯的題 */
 export function Missed({ save }: { save: SaveData }) {
-  const missed = missedIn(save.progress.wrongBook);
+  const missed = practiceSet(missedIn(save.progress.wrongBook));
   return <><h3 id="to-missed">寫錯的題{missed.length > 0 && <small>　{missed.length} 題</small>}</h3>
     {missed.length === 0 ? <p>第一頁寫著：「錯了，就寫下來。」後面的羊皮紙還是空白的。</p> : <>
       <p className="soft">再遇到同一題並答對，這一條就會劃掉。過幾天，它會換個樣子再來找你。</p>
-      {missed.map((q) => <article key={q.id}><p>{q.prompt}</p><p><b>{q.right}</b></p><p className="soft">{q.explanation}</p></article>)}</>}</>;
+      {missed.map((q) => <article key={q.id}><p>{gentleText(q.prompt)}</p><p><b>{gentleText(q.right)}</b></p><p className="soft">{gentleText(q.explanation)}</p></article>)}</>}</>;
 }

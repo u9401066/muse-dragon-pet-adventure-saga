@@ -1,3 +1,4 @@
+import { practiceSet } from '../../assets/gentle/quiz.ts';
 /** 學科練習：自己挑科目、年級與單元，不計時，一次十題（docs/practice.md）。封面進來的不留紀錄 */
 import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import curriculum from '../../data/curriculum.json';
@@ -39,16 +40,22 @@ export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手�
     needPacks([bankOf(grade)]).then(() => { if (live) setReady(grade); }, () => { if (live) setFailed(true); });
     return () => { live = false; };
   }, [grade, tries]);
-  const all = useMemo(() => (ready === grade && kind !== 'hand' ? practiceQuestions(subject, grade, null, kind, story) : []), [ready, subject, grade, kind, story]);
+  const all = useMemo(() => (ready === grade && kind !== 'hand' ? practiceSet(practiceQuestions(subject, grade, null, kind, story)) : []), [ready, subject, grade, kind, story]);
   const units = useMemo(() => { if (kind === 'hand') return handUnits(subject, grade).map((id) => [id, ROUND] as const); const n = new Map<string, number>(); for (const q of all) n.set(q.unitId, (n.get(q.unitId) ?? 0) + 1); return [...n]; }, [all, kind, subject, grade]);
   const picked = unit && units.some(([id]) => id === unit) ? unit : null, count = picked ? units.find(([id]) => id === picked)![1] : kind === 'hand' ? ROUND : all.length;
-  const start = () => setRound(kind === 'hand' ? handRound(subject, grade, picked, save?.progress.wrongBook ?? [], ROUND) : mix(practiceQuestions(subject, grade, picked, kind, story), Math.random).slice(0, ROUND));
-  if (round) return <Round key={round[0]!.id} questions={round} voice={!!save?.settings.voice} onAnswer={onAnswer} onAgain={start} onBack={() => setRound(null)} />;
+  const start = () => {
+    const next = kind === 'hand'
+      ? practiceSet(handRound(subject, grade, picked, save?.progress.wrongBook ?? [], ROUND))
+      : mix(practiceSet(practiceQuestions(subject, grade, picked, kind, story)), Math.random).slice(0, ROUND);
+    // 現場出的那一組若碰巧全被略過，可從這頁已備好的同單元題目開始。
+    setRound(next.length ? next : all.filter(q => !picked || q.unitId === picked).slice(0, ROUND));
+  };
+  if (round?.length) return <Round key={round[0]!.id} questions={round} voice={!!save?.settings.voice} onAnswer={onAnswer} onAgain={start} onBack={() => setRound(null)} />;
   const chips = <T extends string | number>(name: string, list: readonly (readonly [T, string])[], value: T, set: (v: T) => void) => <div className="pick" role="group" aria-label={name}><b>{name}</b><div>{list.map(([id, text]) => <button key={id} type="button" className="quiet" aria-pressed={id === value} onClick={() => set(id)}>{text}</button>)}</div></div>;
   return (
     <section className="sheet practice">
       {head ?? <h2>學科練習</h2>}
-      {head && <Jumps list={[['pick', '自己挑題目', 0], ['missed', '寫錯的題', save ? missedIn(save.progress.wrongBook).length : 0]]} />}
+      {head && <Jumps list={[['pick', '自己挑題目', 0], ['missed', '寫錯的題', save ? practiceSet(missedIn(save.progress.wrongBook)).length : 0]]} />}
       <div className="scroll">
         {head && <h3 id="to-pick">自己挑題目</h3>}
         <p className="soft">一次十題，不計時，答完馬上看解說。{save ? '練習不會得到經驗和金幣，答錯的題目會記進手札。' : '從封面進來的練習不會留下紀錄。'}</p>
@@ -60,6 +67,7 @@ export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手�
         {failed ? <p>題目沒有下載成功。<button type="button" className="quiet small" onClick={() => setTries(tries + 1)}>再試一次</button></p>
           : ready !== grade ? <p className="soft">正在準備題目……</p>
           : <p className="soft">{count === 0 ? '這一科這個年級，還沒有這種題目。換一種試試看。' : kind === 'heard' && !all.some((q) => heardRef(q.id)) ? '你還沒讀過這個年級的故事，先用現場出的題目練習。讀過以後，故事裡的海語就會來這裡找你。' : kind === 'hand' ? '不選答案，自己動手寫、點、排、配。每次出的題目都不一樣。' : kind === 'lost' || kind === 'made' || kind === 'heard' ? '每次出的題目都不一樣。' : `現在有 ${count} 題可以練。`}</p>}
+        {round && !round.length && <p role="status">這次沒有合適的題目。請換個單元再試一次。</p>}
         {below}
       </div>
       <div className="row">{onClose && <button type="button" className="quiet" onClick={onClose}>回去</button>}<button type="button" className="go" disabled={ready !== grade || count === 0} onClick={start}>{head ? '開始練習' : '開始'}</button></div>

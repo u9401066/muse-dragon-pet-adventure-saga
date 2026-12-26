@@ -1,3 +1,4 @@
+import { gentleText } from '../../assets/gentle/display.ts';
 /** 遊戲主畫面：現在顯示哪個畫面。書封 → 大地圖 → 各地區；接線在 usePlay.ts，進度由 src/save 結算與保存 */
 import { QuestBanner } from '../../assets/ui/kit.tsx';
 import { crestOf } from '../engine/crest.ts';
@@ -104,8 +105,8 @@ export function App({ backend }: { backend?: Backend | undefined }) {
       {save && world && <Overheard zone={where === 'zone' ? zone.id : null} open={!hush} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
       {free && save && <Nearby play={play} save={save} />}
       {toast && o?.kind !== 'battle' && o?.kind !== 'road' && (toast.quest
-        ? <div key={toast.id} className="sealed"><QuestBanner state={toast.quest} title={toast.text} /></div>
-        : <p key={toast.id} className={free ? 'toast under' : 'toast'} role="status">{toast.text}</p>)}
+        ? <div key={toast.id} className="sealed"><QuestBanner state={toast.quest} title={gentleText(toast.text)} /></div>
+        : <p key={toast.id} className={free ? 'toast under' : 'toast'} role="status">{gentleText(toast.text)}</p>)}
 
       {save && <Telling play={play} save={save} />}
       {save && <Fights play={play} save={save} />}

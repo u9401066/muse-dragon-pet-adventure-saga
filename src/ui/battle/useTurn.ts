@@ -1,4 +1,6 @@
 /** 一回合怎麼走：作答、換下一題、喊出真名、贏了領戰果 */
+import { gentle } from '../../../assets/gentle/mode.ts';
+import { battleCue } from '../../../assets/gentle/trials.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { Question } from '../../content/schema.ts';
 import { answer, callName, canCall, steady, tilesOf, type Duel } from '../../engine/duel.ts';
@@ -38,11 +40,11 @@ export function useTurn({ foe, rite, onAnswer, onWin }: BattleProps, questions: 
     const show = play(right && counter ? 1040 : 480);
     if (right) {
       scene.slash(r.dealt, () => show({ ...duel, foeHp: r.next.foeHp }));
-      sound.play('slash', 0.165);
+      sound.play(...battleCue(gentle(), 'slash', 0.165));
     }
     if (counter) {
       scene.strike(r.taken, r.blocked, intent === 'heavy', () => show(r.next), right ? 700 : 0);
-      sound.play(r.blocked ? 'guard' : 'hurt', right ? 0.84 : 0.14);
+      sound.play(...battleCue(gentle(), r.blocked ? 'guard' : 'hurt', right ? 0.84 : 0.14));
     }
     if (r.burnt) { scene.singe(r.burnt); if (!right) show(r.next); }
   };
@@ -64,8 +66,9 @@ export function useTurn({ foe, rite, onAnswer, onWin }: BattleProps, questions: 
     if (r.right) { round.setShown(r.next); setNamed(true); round.setOver('won'); return; }
     const show = play(520);
     scene.strike(r.taken, r.blocked, false, () => show(r.next));
-    sound.play(r.blocked ? 'guard' : 'hurt', 0.14);
-    round.setNote(r.blocked ? '那不是牠的名字！牠撲了過來，護盾替你們擋下這一擊。' : '那不是牠的名字！牠撲了過來。');
+    sound.play(...battleCue(gentle(), r.blocked ? 'guard' : 'hurt', 0.14));
+    if (gentle()) round.setNote(r.blocked ? '名字還差一點，護盾擋下了這一回。' : `名字還差一點，這回少了 ${r.taken} 點體力。`);
+    else round.setNote(r.blocked ? '那不是牠的名字！牠撲了過來，護盾替你們擋下這一擊。' : '那不是牠的名字！牠撲了過來。');
     if (r.next.hp <= 0) round.setOver('lost');
   };
 

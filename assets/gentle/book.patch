@@ -1,0 +1,143 @@
+diff --git a/src/ui/FoeBook.tsx b/src/ui/FoeBook.tsx
+index 648a52ce..2ba724f1 100644
+--- a/src/ui/FoeBook.tsx
++++ b/src/ui/FoeBook.tsx
+@@ -3,7 +3,9 @@ import { useState } from 'react';
+ import { BREATH, breathOf } from '../engine/breath.ts';
+ import { clueOf } from '../engine/duel.ts';
+ import type { SaveData } from '../save/types.ts';
+-import { FOES } from './battle-art.ts';
++import { gentle } from '../../assets/gentle/mode.ts';
++import { gentleName, gentleText } from '../../assets/gentle/display.ts';
++import { FOES, gentleUrl } from './battle-art.ts';
+ import { foes } from './content.ts';
+ import { Plate } from './Plate.tsx';
+
+@@ -12,16 +14,21 @@ export const metFoes = ({ restored, losses }: Pick<SaveData['progress'], 'restor
+
+ export function FoeBook({ progress }: { progress: SaveData['progress'] }) {
+   const [open, setOpen] = useState(''), met = metFoes(progress), named = met.filter((m) => m.named).length, rest = foes.length - met.length;
++  const calm = gentle(), text = (s: string) => calm ? gentleText(s) : s;
++  const empty = calm ? '遇過的失名者會記在這裡。叫回牠的真名，就能讀到後來的故事。' : '遇過的失名者會記在這裡。叫回牠的真名，就看得到牠原來的樣子。';
+   return <>
+-    <p className="soft">{met.length === 0 ? '遇過的失名者會記在這裡。叫回牠的真名，就看得到牠原來的樣子。' : `叫回真名的有 ${named} 種。${rest > 0 ? `王國裡還有 ${rest} 種沒有遇過。` : '王國裡的失名者，你全都遇過了。'}`}</p>
+-    {met.map(({ foe, named }) => { const air = BREATH[breathOf(foe.kind)], on = open === foe.id, clue = clueOf(foe.id); return <article key={foe.id}>
+-      <button type="button" className="found" aria-expanded={on} onClick={() => setOpen(on ? '' : foe.id)}><span><b>{named ? foe.friend ?? foe.name : foe.name}</b><small>{named ? '　已經叫回真名' : '　還叫不出真名'}</small></span><span>{on ? '收起' : '翻開'}</span></button>
++    <p className="soft">{met.length === 0 ? empty : `叫回真名的有 ${named} 種。${rest > 0 ? `王國裡還有 ${rest} 種沒有遇過。` : '王國裡的失名者，你全都遇過了。'}`}</p>
++    {met.map(({ foe, named }) => {
++      const air = BREATH[breathOf(foe.kind)], on = open === foe.id, clue = clueOf(foe.id);
++      const name = named ? foe.friend ?? foe.name : foe.name;
++      return <article key={foe.id}>
++      <button type="button" className="found" aria-expanded={on} onClick={() => setOpen(on ? '' : foe.id)}><span><b>{calm ? gentleName(foe.id, name) : name}</b><small>{named ? '　已經叫回真名' : '　還叫不出真名'}</small></span><span>{on ? '收起' : '翻開'}</span></button>
+       {on && <>
+-        {FOES[foe.id] && <div className="looking short"><Plate src={FOES[foe.id]![named ? 'restored' : 'blank']} /></div>}
+-        <p>{foe.intro}</p>
+-        {named && <><p>{foe.restored}</p>{foe.inscription && <blockquote>{foe.inscription}</blockquote>}</>}
++        {(calm || FOES[foe.id]) && <div className="looking short"><Plate key={String(calm)} src={calm ? gentleUrl(foe.id) : FOES[foe.id]![named ? 'restored' : 'blank']} /></div>}
++        <p>{text(foe.intro)}</p>
++        {named && <><p>{text(foe.restored)}</p>{foe.inscription && <blockquote>{text(foe.inscription)}</blockquote>}</>}
+         <p className="soft">牠是{air.wakes}，缺少的是<b style={{ color: air.color }}>{air.name}</b>。</p>
+-        {clue && <p className="soft">交手時記下的：{clue}</p>}
++        {clue && <p className="soft">交手時記下的：{text(clue)}</p>}
+       </>}</article>; })}
+   </>;
+ }
+diff --git a/src/ui/Retelling.tsx b/src/ui/Retelling.tsx
+index 91eee676..2400e01a 100644
+--- a/src/ui/Retelling.tsx
++++ b/src/ui/Retelling.tsx
+@@ -2,6 +2,8 @@
+ import { useContext, useLayoutEffect, useRef, type ReactNode } from 'react';
+ import type { StoryNode } from '../content/schema.ts';
+ import type { Flow, Told } from '../engine/retell.ts';
++import { gentle } from '../../assets/gentle/mode.ts';
++import { gentleName, gentleText } from '../../assets/gentle/display.ts';
+ import { faceOf, taleArt } from './art.ts';
+ import { foeById, nameOf, type Script } from './content.ts';
+ import { Plate } from './Plate.tsx';
+@@ -11,6 +13,8 @@ import { DragonNow } from './DragonFigure.tsx';
+ import { Entry } from './Entry.tsx';
+ import { Face } from './Face.tsx';
+
++// 只改閱讀時顯示的字，孩子取的名字、作答和劇情紀錄都照原樣保留。
++const display = (text: string) => gentle() ? gentleText(text) : text;
+ const paras = (text: string) => text.split('\n\n').map((p, i) => <p key={i} className={p.includes('\n') ? 'verse' : undefined}>{p}</p>);
+
+ /** 重演往事的標籤：哪些是我們試排的，哪些當年真的發生過 */
+@@ -20,27 +24,30 @@ export const Mark = ({ of, prev }: { of: StoryNode; prev?: StoryNode | undefined
+
+ /** 一格旁白或對話，排成小說的一段。同一個人接著說，不重複寫名字 */
+ export function Para({ story, id, node, prev, faces = false, children }: { story: Script; id: string; node: Flow; /** 前一格 */ prev?: StoryNode | undefined; /** 名字旁邊放小頭像 */ faces?: boolean; children?: ReactNode }) {
+-  const names = useContext(DeskContext), art = taleArt(story.id, id), who = node.type === 'line' && !(prev?.type === 'line' && prev.speaker === node.speaker) ? node.speaker : null, name = who && nameOf(who, story.cast);
++  const names = useContext(DeskContext), art = taleArt(story.id, id), who = node.type === 'line' && !(prev?.type === 'line' && prev.speaker === node.speaker) ? node.speaker : null, name = who && display(nameOf(who, story.cast));
+   const mark = markOf(node);
+   return <><Mark of={node} prev={prev} />{art && <Plate src={art} />}{node.type === 'narration' && node.show && <DragonNow />}
+     {who && <p className="speaker">{faces && <Face code={faceOf(who, story.cast)} name={name!} expr={node.type === 'line' ? node.expr : undefined} />}<b>{name}</b></p>}
+-    <p className={`${node.type === 'line' ? 'says' : 'tells'}${mark ? ` ${mark}` : ''}`}>{children ?? named(node.text, names)}</p></>;
++    <p className={`${node.type === 'line' ? 'says' : 'tells'}${mark ? ` ${mark}` : ''}`}>{children ?? named(display(node.text), names)}</p></>;
+ }
+
+ function One({ t: { id, node, chosen }, prev, story }: { t: Told; prev?: StoryNode | undefined; story: Script }) {
+   const art = taleArt(story.id, id);
+   switch (node.type) {
+     case 'narration': case 'line': return <Para story={story} id={id} node={node} prev={prev} />;
+-    case 'tale': case 'passage': return <article><h3>{node.title}</h3>{art && <Plate src={art} />}{paras(node.text)}</article>;
+-    case 'choice': return <><Mark of={node} prev={prev} /><p className="soft">{node.prompt}{chosen && <><br />你選了：{chosen}</>}</p></>;
+-    case 'testify': return <article><Mark of={node} prev={prev} /><p className="soft">{node.prompt}</p>{node.claims.map((c) => <p key={c.text}><b>{nameOf(node.speaker, story.cast)}</b>　{c.text}</p>)}</article>;
+-    case 'recall': return <article><p className="soft">{node.prompt}</p><p>{node.answer}</p></article>;
+-    case 'write': return <p className="soft">{node.prompt}</p>;
+-    case 'order': return <p className="soft">{node.prompt}</p>;
+-    case 'mend': return <p className="soft">{node.prompt}</p>;
+-    case 'battle': return <p className="soft">你在這裡遇上了{foeById(node.foe).name}。</p>;
+-    case 'close': return <><h3>{node.title}</h3><Entry text={node.entry} /></>;
+-    case 'ending': return <><h3>{node.title}</h3><Entry text={node.entry} /></>;
++    case 'tale': case 'passage': return <article><h3>{display(node.title)}</h3>{art && <Plate src={art} />}{paras(display(node.text))}</article>;
++    case 'choice': return <><Mark of={node} prev={prev} /><p className="soft">{display(node.prompt)}{chosen && <><br />你選了：{display(chosen)}</>}</p></>;
++    case 'testify': return <article><Mark of={node} prev={prev} /><p className="soft">{display(node.prompt)}</p>{node.claims.map((c) => <p key={c.text}><b>{display(nameOf(node.speaker, story.cast))}</b>　{display(c.text)}</p>)}</article>;
++    case 'recall': return <article><p className="soft">{display(node.prompt)}</p><p>{display(node.answer)}</p></article>;
++    case 'write': return <p className="soft">{display(node.prompt)}</p>;
++    case 'order': return <p className="soft">{display(node.prompt)}</p>;
++    case 'mend': return <p className="soft">{display(node.prompt)}</p>;
++    case 'battle': {
++      const foe = foeById(node.foe);
++      return <p className="soft">你在這裡遇上了{gentle() ? gentleName(foe.id, foe.name) : foe.name}。</p>;
++    }
++    case 'close': return <><h3>{display(node.title)}</h3><Entry text={display(node.entry)} /></>;
++    case 'ending': return <><h3>{display(node.title)}</h3><Entry text={display(node.entry)} /></>;
+     default: return null;
+   }
+ }
+@@ -51,7 +58,7 @@ export function Retelling({ story, told, latest, done, onClose }: { story: Scrip
+   useLayoutEffect(() => { if (latest && box.current) box.current.scrollTop = box.current.scrollHeight; }, []);
+   return (
+     <section className="sheet letter retell">
+-      <h2>{story.title}</h2>
++      <h2>{display(story.title)}</h2>
+       {latest && <p className="soft">往上捲，可以看更早說過的話。</p>}
+       <div className="scroll" ref={box} tabIndex={0}>
+         {told.map((t, i) => <div key={i} className={i > 0 && told[i - 1]!.beat !== t.beat ? 'told next' : 'told'}><One t={t} prev={told[i - 1]?.beat === t.beat ? told[i - 1]!.node : undefined} story={story} /></div>)}
+diff --git a/src/ui/avatars.ts b/src/ui/avatars.ts
+index 023c06ef..813c95a9 100644
+--- a/src/ui/avatars.ts
++++ b/src/ui/avatars.ts
+@@ -21,6 +21,8 @@ import treantBlank from '../../assets/foes/old-treant-blank.webp';
+ import page from '../../assets/foes/loose-page-restored.webp';
+ import horseBlank from '../../assets/foes/lost-courier-horse-blank.webp';
+ import wraithBlank from '../../assets/foes/ink-wraith-blank.webp';
++import { gentle } from '../../assets/gentle/mode.ts';
++import { gentleUrl } from './battle-art.ts';
+ import { AVATARS } from './art-list.ts';
+
+ /** 在地圖上變成可交談對象的失名者也沿用本來的樣子。 */
+@@ -31,4 +33,10 @@ export const COMPANIONS: Readonly<Record<string, string>> = {
+   'old-treant-restored': treant, 'stone-ox-restored': ox, 'parchment-wyvern-restored': wyvern, 'prow-siren-restored': siren, 'net-crab-restored': crab, 'half-thunderbird-restored': thunderbird,
+   'lost-courier-horse-blank': horseBlank, 'ink-wraith-blank': wraithBlank,
+ };
+-export const avatarOf = (code: string): string | undefined => AVATARS[code] ?? COMPANIONS[code];
++export function avatarOf(code: string): string | undefined {
++  if (gentle()) {
++    const id = /^(.+)-(?:blank|restored)$/.exec(code)?.[1];
++    if (id) return gentleUrl(id);
++  }
++  return AVATARS[code] ?? COMPANIONS[code];
++}

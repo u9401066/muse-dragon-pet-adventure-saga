@@ -1,3 +1,6 @@
+import { gentle } from '../../assets/gentle/mode.ts';
+import { familiar } from '../../assets/gentle/display.ts';
+import { tokens, wheel } from '../../assets/gentle/art.ts';
 /** 喚名戰的圖片登記。主角、對手與背景缺圖時沿用墨線小人。 */
 import { stageTextures } from '../../assets/dragon/battle.ts';
 import { dragonProfile } from '../../assets/dragon/growth.ts';
@@ -260,15 +263,38 @@ export const FOE_FRAMES: Readonly<Record<string, Frame>> = {
   'chained-tome': [1018, 793, 958, 397, 486],
   'lost-courier-horse': [1018, 938, 1000, 492, 492],
   'tankard-imp': [1018, 736, 998, 200, 221],
+  // 安心版只有一個姿勢。以 368px 原圖的實際著地點對齊地面，透明留白不算身高。
+  'gentle-gate-gargoyle': [352, 342, 342, 119, 119],
+  'gentle-old-treant': [355, 332, 332, 152, 152],
+  'gentle-ink-wraith': [355, 342, 342, 154, 154],
+  'gentle-net-crab': [357, 329, 329, 130, 130],
+  'gentle-bookworm': [356, 296, 296, 173, 173],
+  'gentle-lamp-moth': [353, 340, 340, 114, 114],
+  'gentle-river-serpent': [343, 321, 321, 109, 109],
+  'gentle-barnacle-knight': [344, 333, 333, 169, 169],
+  'gentle-wheel': [353, 340, 340, 168, 168],
 };
 
 /** 七井雪地出場的老馬換毛色。只切換圖片和量尺，招式、圖鑑與進度仍認原來的信使馬。 */
-export const foeSkin = (id: string, scene: string): string =>
-  id === 'lost-courier-horse' && scene === 'seven-wells' ? 'lost-courier-horse-grey' : id;
+export const foeSkin = (id: string, scene: string): string => {
+  const skin = id === 'lost-courier-horse' && scene === 'seven-wells' ? 'lost-courier-horse-grey' : id;
+  return gentle() ? 'gentle-' + skin : skin;
+};
+
+export function gentleUrl(skin: string): string {
+  const key = skin.replace(/^gentle-/, '');
+  return tokens.get(key) ?? (familiar.has(key) ? FOES[key]?.restored : undefined) ?? wheel;
+}
 
 /** 新圖和墨線備援以整張畫布計。正式圖的影子、落腳和受擊效果都以可見部分為準。 */
 export function foeMeasure(id: string, meters: number, width: number, height: number) {
-  const [foot, body, tallest, radius, widest] = FOE_FRAMES[id] ?? [height, height, height, width / 2, width / 2];
+  // 沿用復名圖時保留三姿共用的比例，未登記的對手用紡車的尺規。
+  let frame = FOE_FRAMES[id];
+  if (!frame && id.startsWith('gentle-')) {
+    const key = id.slice('gentle-'.length);
+    frame = familiar.has(key) && FOES[key]?.restored ? FOE_FRAMES[key] : FOE_FRAMES['gentle-wheel'];
+  }
+  const [foot, body, tallest, radius, widest] = frame ?? [height, height, height, width / 2, width / 2];
   const unit = meters / body;
   return { origin: foot / height, unit, height: tallest * unit, radius: radius * unit, widest: widest * unit };
 }

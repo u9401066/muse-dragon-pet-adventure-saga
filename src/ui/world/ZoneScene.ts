@@ -18,8 +18,9 @@ import { borrowedScale, stepPin } from '../../../assets/map/verge/sizing.ts';
 import { SIGHT } from '../../engine/chart.ts';
 import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
 import { foes } from '../content.ts';
-import { foeSkin } from '../battle-art.ts';
-import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
+import { mapBody, mapFigure, mapFacing } from '../../../assets/gentle/world.ts';
+import { gentleName } from '../../../assets/gentle/display.ts';
+import { gentle } from '../../../assets/gentle/mode.ts';
 import { isTooHard } from '../../engine/foe.ts';
 import { Halo } from './halo.ts';
 import { approach, atGate, nearest, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
@@ -35,7 +36,7 @@ import { artOf } from '../../engine/trace.ts';
 import { gestureFrame } from '../../../assets/map/gestures/index.ts';
 import { CYCLE as VISIT_CYCLE, errand, turnTo, type Turn } from '../../../assets/map/gestures/revisits.ts';
 import { frameAt } from './gait.ts';
-import { Blank, CYCLE, face, footShade, Pace, Party, stature } from './walker.ts';
+import { Blank, CYCLE, face as turnFigure, footShade, Pace, Party, stature } from './walker.ts';
 
 export interface ZoneInit {
   explored?: readonly [number, number][];
@@ -54,7 +55,9 @@ export interface Pin { id: string; kind: 'main' | 'taken' | 'open'; /** 要自�
 /** 主線是火漆印，支線是藍灰信紙；還沒接下的支線多一個問號 */
 const PIN = { main: ['！', '#8f2d1b', 'icon-pin-main'], taken: ['！', '#2f5d7c', 'icon-pin-quest'], open: ['？', '#2f5d7c', 'icon-pin-quest'] } as const;
 /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
-interface Actor { visit?: Turn; shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; /** 走過的距離，用來推進步伐 */ went?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
+interface Actor { setPose?: ReturnType<typeof mapFigure>; visit?: Turn; shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: { x: number; y: number }[]; leg: number; rest: number; /** 走過的距離，用來推進步伐 */ went?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
+// 借用失名者立牌的角色轉身時沿用當前貼圖，不能由走路畫格換回舊模樣。
+const face: typeof turnFigure = (img, who, dx, dy, frame) => turnFigure(img, mapFacing(img, who), dx, dy, frame);
 /** 人走到後面會變半透明的立牌 */
 interface Cover { img: Phaser.GameObjects.Image; l: number; r: number; t: number; b: number; hide: boolean; faded: number }
 
@@ -282,14 +285,16 @@ export class ZoneScene extends Phaser.Scene {
     // 站在路邊當線索的失名者（守彎道的石像鬼）：用戰鬥原圖，照牠真正的身高縮小
     const was = /^(.+)-(?:blank|restored)$/.exec(o.sprite), foe = was && foes.find((f) => f.id === was[1]);
     if (foe && !this.textures.exists(detailOf(o, this.d.completed) ?? '')) {
-      const img = this.stand(o.sprite, x, y - 3, 0.13, 0.95, 0);
-      void foeOnMap(this.textures, foeSkin(foe.id, this.d.zone.id), o.sprite.endsWith('blank') ? 'blank' : 'restored').then((key) => { if (key && img.active) img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(o.height ?? foe.height)); });
+      const pose = o.sprite.endsWith('blank') ? 'blank' : 'restored';
+      const img = this.stand(mapBody(this.textures, foe.id, pose), x, y - 3, 0.13, 0.95, 0);
+      mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, pose);
       return;
     }
     const facade = !this.d.room && o.kind === 'building' && towns[this.map.id]?.houses[o.id];
     const key = facade && this.textures.exists('town-'+facade) ? 'town-'+facade : o.kind === 'chest' && this.d.opened.includes(o.id) ? openedKey(o.id) : detailOf(o, this.d.completed) ?? spriteOf(o);
     const look = this.props.look(key.startsWith('detail-') && !this.textures.exists(key) ? o.sprite : key, o.wall), big = o.kind === 'building';
     const img = this.stand(look.key, x, y + (big ? 2 : -3), look.scale, look.foot, big ? 8 : 0), { windows, chimney, fire } = look.spots;
+    if (foe) mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, o.sprite.endsWith('blank') ? 'blank' : 'restored', true);
     if (!big && !this.d.room) this.sight.push(img);
     if (key === 'town-mill') this.motion?.mill(this, this.props, img);
     if (o.kind === 'chest') this.chests.set(o.id, img.setVisible(!this.underground(o)));
@@ -320,22 +325,28 @@ export class ZoneScene extends Phaser.Scene {
       const body = resting ? 'npc-king-dog-rest' : pose && this.textures.exists(pose) ? pose : bodyOf(o), drawn = !this.textures.exists(body) && isDrawn(body) ? this.props.look(body) : null, img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
       const borrowed = SHEETS[body] ? undefined : borrowedScale(o.name, body, img.height);
       img.setScale(borrowed ?? drawn?.scale ?? stature(img, body, 64)); this.tinted.push(img);
-      if (!o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-      const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) }, was = /^(.+)-(blank|restored)$/.exec(o.sprite);
+      const was = /^(.+)-(blank|restored)$/.exec(o.sprite), foe = was && foes.find(f => f.id === was[1]);
+      if (!(foe && gentle()) && !o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
+      const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) };
       // 以失名者模樣站在地圖上的角色（信使馬、酒杯小妖）用戰鬥的正式圖
-      const foe = was && foes.find((f) => f.id === was[1]); if (foe && !(body.startsWith('detail-') && this.textures.exists(body))) this.dressFoe(actor, foe, was[2] as 'blank' | 'restored', true);
+      if (foe) actor.setPose = mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height,
+        o.sprite.endsWith('blank') ? 'blank' : 'restored', body.startsWith('detail-') && this.textures.exists(body));
       if (SHEETS[body]) actor.shade = footShade(this, 22).setPosition(x, img.y).setDepth(img.depth - 1);
       this.sunShadows?.track(img, 'folk');
       this.actors.push(actor);
       return;
     }
     const foe = this.d.foes.find((f) => f.id === o.foe)!, calm = this.d.calmed.includes(o.id);
-    const img = this.add.image(x, y, `${foe.id}-${calm ? 'restored' : 'blank'}`).setOrigin(0.5, 0.95).setScale(0.13).setDepth(y), actor: Actor = { o, img, home: foot, goal: foot, stops, leg: 0, rest: 0 };
-    this.tinted.push(img); this.dressFoe(actor, foe, calm ? 'restored' : 'blank');
+    const pose = calm ? 'restored' : 'blank', hard = isTooHard(foe.level, this.d.childGrade);
+    const img = this.add.image(x, y, mapBody(this.textures, foe.id, pose)).setOrigin(0.5, 0.95).setScale(0.13).setDepth(y), actor: Actor = { o, img, home: foot, goal: foot, stops, leg: 0, rest: 0 };
+    this.tinted.push(img);
     if (!calm) {
-      const hard = isTooHard(foe.level, this.d.childGrade);
-      actor.tag = this.add.text(x, y - 62, hard ? '困難' : foe.name, { fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
+      actor.tag = this.add.text(x, y - 62, hard ? '困難' : gentleName(foe.id, foe.name), { fontFamily: 'sans-serif', fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000);
     }
+    actor.setPose = mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height, pose, false, rise => {
+      actor.rise = rise;
+      actor.tag?.setText(hard ? '困難' : gentleName(foe.id, foe.name)).setY(img.y - rise);
+    });
     this.actors.push(actor);
   }
 
@@ -517,18 +528,6 @@ export class ZoneScene extends Phaser.Scene {
     this.daylight?.lamp(this.lamp.x + dx, this.lamp.y - up, radius * .54);
   }
 
-  /** 墨線圖先頂著，正式圖縮好就換上；名牌跟著身高移動 */
-  private dressFoe(a: Actor, foe: Foe, pose: 'blank' | 'restored', always = false): void {
-    const { img } = a;
-    void foeOnMap(this.textures, foeSkin(foe.id, this.d.zone.id), pose).then((key) => {
-      if (!key || !img.active || (!always && this.d.calmed.includes(a.o.id) !== (pose === 'restored'))) return;
-      const tall = a.o.height ?? foe.height;
-      img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(tall));
-      a.rise = tall * PER_METER + 8;
-      a.tag?.setY(img.y - a.rise);
-    });
-  }
-
   openChest(id: string): void {
     this.d.opened.push(id);
     this.chests.get(id)?.setTexture(this.props.look(this.textures.exists(openedKey(id)) ? openedKey(id) : 'chest-open').key).setVisible(true);
@@ -539,10 +538,9 @@ export class ZoneScene extends Phaser.Scene {
     const a = this.actors.find((e) => e.o.id === id);
     if (!a) return;
     this.d.calmed.push(id);
-    a.img.setTexture(`${a.o.foe}-restored`).setScale(0.13);
-    this.dressFoe(a, this.d.foes.find((f) => f.id === a.o.foe)!, 'restored');
     a.tag?.destroy();
     delete a.tag;
+    a.setPose?.('restored');
   }
 
   /** 鎮民：玩家靠近就停下來轉身，走遠了再繼續走 */
@@ -551,7 +549,7 @@ export class ZoneScene extends Phaser.Scene {
     if (img.texture.key === 'npc-king-dog-rest') { img.setFlipX(dx < 0); return; }
     const near = Math.hypot(dx, dy) < (this.inspection.has(a.o.id) ? 82 : 70);
     const pose = !a.o.path && gestureFrame(a.o.id, near, time, this.d.still, this.d.completed);
-    if (pose && this.textures.exists(pose)) {
+    if (pose && !a.setPose && this.textures.exists(pose)) {
       if (img.texture.key !== pose) img.setTexture(pose);
       return;
     }
