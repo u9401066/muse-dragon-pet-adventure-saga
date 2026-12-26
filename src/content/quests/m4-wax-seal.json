@@ -1,0 +1,618 @@
+{
+  "questId": "m4-wax-seal",
+  "title": "門縫推出一本燈語表",
+  "curriculum": ["數 N-4-5", "數 N-4-7", "國 Ac-II-3", "英 Ab-II-2"],
+  "grade": 4,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "evening-bell",
+  "giver": "門後的女人",
+  "note": "再過幾天船就要開了。那半句話是你打的，這件事你還沒有告訴門後的人。",
+  "needs": ["done:m4-one-seat"],
+  "cast": {"cabin-boy": "小水手", "las": "拉斯", "nico": "尼可", "old-sailor": "老水手", "door-voice": "門後的女人", "hailey": "海莉"},
+  "beats": [
+    {"object": "lamp-door", "at": "a01", "until": "b01", "objective": "再過幾天就要走了。去燈室門口，跟門後的人說實話"},
+    {"object": "night-log", "at": "b01", "until": "c01", "objective": "晚鐘號的人決定，以後霧天自己看海。去船艙幫他們排班"},
+    {"object": "sylvie-packing", "at": "c01", "objective": "海莉的船來接你們了。拿那塊蠟去給希爾薇看"}
+  ],
+  "adds": [
+    {"id": "sylvie-packing", "kind": "npc", "sprite": "sylvie", "name": "希爾薇", "at": [9, 22], "when": "before", "talk": ["她把行李綁得很緊，綁好了，又拆開重綁一次。「你看，霧散了，看得到三燈港的山。」"]},
+    {"id": "fog-chairs", "kind": "clue", "sprite": "crate", "name": "看霧的兩張椅子", "at": [13, 18], "when": "after", "talk": ["兩張椅子朝著東邊擺，中間放一壺茶。椅背上寫著「看」和「聽」。", "坐「聽」那張的人，要把耳朵貼在欄杆上。木頭比空氣先聽見船來。"]}
+  ],
+  "changes": [
+    {"object": "night-log", "talk": ["最後一格，從前寫「南邊的回答」。旁邊多了一格新的：「東邊有誰」。每一行都有兩個名字。", "上面有一個貓腳印，日期寫對了。"]},
+    {"object": "nico", "talk": ["現在我打完一次，就回頭看一次東邊。脖子有一點痠，可是上個星期看到兩條船。", "今天也打了十五次。南邊那座塔黑黑的，沒有回答。"]},
+    {"object": "old-sailor", "talk": ["昨天起霧，漁夫問我怎麼辦。我說，今天輪到你看。", "從前有船從東邊的大河下來，載滿了紅石頭。碼頭叫什麼……我嘴巴張開了，字出不來。"]},
+    {"object": "lamp-door", "talk": ["門縫底下黑黑的。春天到了，住在裡面的人走了。石頭上放著一顆糖，用紙包著。"]}
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "二月二十日，風裡有一點暖了。欄杆上的冰滴滴答答化掉，老水手說，再過一個星期，船就可以開了。你聽了，心裡沉了一下。有一件事，你拖了半個月，還沒有做。",
+      "en": "On February twentieth, the wind was a little warm. The ice was gone. \"We can go home in a week,\" said the old sailor. But there was one thing you had to do.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你站在棧道前面，把要說的話在心裡念了三遍。第一遍太長，第二遍全部都在說你為什麼會那樣做，第三遍只剩下三句。你決定說第三遍。",
+      "en": "You stood on the wooden road. You said the words in your head three times. The first was too long. The second was only about you. The third was short. You took the third one.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我陪你。你要是哭了，我就假裝打噴嚏，她就聽不出來。",
+      "en": "I will go with you. If you cry, I will sneeze. Then she will not hear it.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "石頭上的舊墊子還在，有人把它拍乾淨了。你沒有坐下來。你敲兩下，裡面也敲了兩下，敲得很慢。你深深吸了一口氣。",
+      "en": "The old cushion was still on the stone. You did not sit down. You knocked two times. She knocked two times, too, but slowly.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "「那半句話，是我打的。妳說過，船上滿了就不能打，我有聽到。他們的線是十二個人，坐了十九個，我沒有先問。」你說完了。三句話，比你想的還要短，你的腿卻站得好痠。",
+      "en": "\"It was me,\" you said. \"You told me, not when the boat is full. I heard you. Their line was for twelve. There were nineteen. I did not ask.\" That was all. Your legs were so tired.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "裡面沒有聲音。海浪打上石頭，退下去，又打上來。小龍看看你的臉，準備好要打噴嚏了。你數著浪，數到第九個，門裡的人才開口。",
+      "en": "There was no sound. A wave came, and it went back. You counted nine waves. Then she spoke.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "你怎麼知道他們的線是十二個人？",
+      "en": "Their line was for twelve. How do you know that?",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你說是老水手看出來的，後來你自己也去數了，坐的木板有六條，一條坐兩個人。你還去量了線的高低，畫在手札裡，因為你想記住那條船長什麼樣子。",
+      "en": "\"The old sailor told me,\" you said. \"Then I looked at the boat. There were six seats. Two people can sit on each one. I drew it in my notebook.\"",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "她又不說話了。你等著她罵你，等了好久。你又想，說不定她會說沒關係。可是兩樣她都沒有說。你聽見抽屜拉開的聲音，還有紙在木板上滑過去的聲音。",
+      "en": "She was quiet again. Was she angry? Was it all right? She did not say. You heard a box open. You heard paper on the floor.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "門縫底下推出了一本簿子，薄薄的，深藍色的封面，畫著一盞燈。你蹲下去，用兩隻手接住。是燈語表。每一個字母，每一句話，都抄得整整齊齊。",
+      "en": "A thin blue book came out under the door. There was a lamp on it. You took it with two hands. It was the book of the light language!",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "你學過的都在裡面，沒學過的也在。這是後來重抄的，比我從前用的那一本薄。",
+      "en": "Everything is in it. Someone copied it again for me. It is thinner than my old one.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "你翻到最後一頁。最後一欄看不見，上面從頭到尾封著一條紅色的蠟，厚厚的，壓著一個圓圓的印。你用指甲碰了碰，好硬。",
+      "en": "You looked at the last page. You could not read the last part. There was hard red wax on it.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "這一欄，等你會了再打開。",
+      "en": "This part is for later. Open it when you know how.",
+      "listen": "open",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "會了什麼？",
+      "en": "When he knows what?",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "沒有人回答。你也問了一次，她只說，天要黑了，走棧道要扶繩子。她的聲音跟教你打 ship 的那一天一樣，不快也不慢，你聽不出來她是不是還在難過。",
+      "en": "No one answered. You asked her again. \"It is almost dark,\" she said. \"Hold the rope on your way back.\" Her voice was the same as on the first day.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "第一頁先讀。",
+      "en": "Read the first page first.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "燈語表的第一頁",
+      "text": "（這一頁的字跟後面不一樣。後面是抄書的人寫的，這一頁是她自己寫的，墨水還很新。）\n\n【給拿燈的人】\n\n燈亮著，別人才知道你在。\n\n問了就要等。\n\n船滿了要先說。\n\n不知道的時候，就說\n\n（後面沒有字。紙上留著一個筆尖點下去的小洞。）",
+      "questions": [
+        {
+          "id": "m4-wax-seal-p01-1",
+          "level": "retrieve",
+          "prompt": "哪一件事，這一頁有寫到？",
+          "choices": [
+            "燈油要去哪裡買",
+            "問了別人以後，要等他回答",
+            "每天晚上要打滿十五次",
+            "下雨天不可以點燈"
+          ],
+          "answer": 1,
+          "explanation": "第二句寫著：「問了就要等。」別的三件事，這一頁都沒有寫。"
+        },
+        {
+          "id": "m4-wax-seal-p01-2",
+          "level": "interpret",
+          "prompt": "二月四日那天晚上，十九個人坐在一條小船上。照這一頁，你那時候最應該先弄清楚什麼？",
+          "choices": [
+            "對方的船是不是已經滿了",
+            "晚鐘號的床夠不夠軟",
+            "漁船有沒有回答謝謝",
+            "燈照出去好不好看"
+          ],
+          "answer": 0,
+          "explanation": "第三句寫著「船滿了要先說」。你只看了晚鐘號滿了沒有，沒有問對方的船滿了沒有。"
+        },
+        {
+          "id": "m4-wax-seal-p01-3",
+          "level": "infer",
+          "prompt": "這一頁和後面的字不一樣，墨水又很新。這表示什麼？",
+          "choices": [
+            "她很早以前就寫好了，忘了拿出來",
+            "抄書的人換了一枝新的筆來寫",
+            "她最近才為了給你，自己寫上去的",
+            "簿子掉進海裡，後來又晒乾了"
+          ],
+          "answer": 2,
+          "explanation": "後面是抄書的人寫的，這一頁是她自己寫的，墨水還很新，題目又是「給拿燈的人」。她是最近才寫的。"
+        },
+        {
+          "id": "m4-wax-seal-p01-4",
+          "level": "evaluate",
+          "prompt": "「不知道的時候，就說」後面沒有字。哪一個猜法，最有根據？",
+          "choices": [
+            "她覺得這一句不重要，就不寫了",
+            "她的墨水剛好用完了",
+            "她要考考你會不會寫字",
+            "她想寫一個她很難說出口的字"
+          ],
+          "answer": 3,
+          "explanation": "墨水還很新，紙上有筆尖點下去的小洞，可見她停在那裡想過。每次教到 No，她也是在同樣的地方停下來。"
+        }
+      ],
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "你把簿子抱在懷裡，走到棧道一半，又跑回去，在門上敲了三長兩短。過了一會兒，裡面也敲了，三長，兩短。敲完，她加了一句很小聲的話。",
+      "en": "You held the book and walked home. Then you ran back. You knocked three long and two short. She knocked it back. Then she said something, very quietly.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "小女孩的鍋子，有沒有打翻？",
+      "en": "The little girl's pot. Is it all right?",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "你說沒有，一滴也沒有。她說，那就好。",
+      "en": "\"Yes,\" you said. \"Not one drop is gone.\" \"Good,\" she said.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "滿了要先說",
+      "text": "那天晚餐，你把燈語表的第一頁念給大家聽。\n\n「燈亮著，別人才知道你在。」尼可點點頭。\n\n「問了就要等。」老水手也點點頭，把貓從他的椅子上抱下來。那張椅子，他剛剛問過貓能不能讓他坐，已經等了半天。\n\n「船滿了要先說。」\n\n念到這裡，小龍打了一個嗝，嗝出一小片海帶。大家都看著牠。牠的肚子圓得像一個南瓜，面前還有半碗湯，那是拉斯剛剛又添的，已經是第四碗了。\n\n「你滿了嗎？」你問。\n\n「滿了。」小龍小聲說，「從第二碗就滿了。」\n\n「那你怎麼不說！」拉斯叫起來。\n\n「你又沒有問。」小龍說，「你每次都直接倒。我說我飽了，你說，小孩子哪裡會飽，然後就倒下來了。我怕你難過，就吃掉了。」\n\n飯桌上安靜了一下。小水手舉起手，說他也是。尼可咳了一聲，說他也是，八年了，他其實不太愛吃胡椒。\n\n拉斯拿著湯勺站在那裡，臉越來越紅。你以為他要罵人了。他把湯勺舉起來，指著尼可，指了好久，又慢慢放下來。\n\n「你們怎麼都不早說呢？」他說，「我還以為你們愛吃。」\n\n他坐下來，想了一會兒，又站起來，走到你旁邊，清了清喉嚨。\n\n「你，」他說，「還要不要湯？」\n\n他好像第一次說這句話，說得好用力。你正要回答，小龍用尾巴戳了你一下，叫你看。拉斯的手已經把湯勺伸進鍋子裡，舀了滿滿一勺，舉在半空中。他忍著，沒有倒。湯一滴一滴落回鍋子裡，他的手一直抖，眼睛盯著你的嘴巴。\n\n他在等。\n\n「半碗。」你說。\n\n拉斯倒了半碗，真的只有半碗。他把剩下的倒回去，倒得好捨不得，然後走到下一個人旁邊，又問了一次。\n\n「還有一句。」你把簿子轉過來給大家看，「不知道的時候，就說……後面沒有字了。」\n\n大家都把頭伸過來。老水手拿到燈底下，正面看一次，反面看一次。小水手猜是「不知道」，因為他不知道的時候都說不知道。小龍猜是「再來一碗」。尼可看了好久，沒有猜。他把簿子輕輕合上，還給你，叫你好好收著。\n\n那天的湯剩下好多。拉斯看著鍋子發愁。希爾薇說，留著明天早上喝就好了，拉斯說隔夜的湯怎麼可以給人喝。你說，要不要先問問看？\n\n第二天早上，拉斯繞著桌子問了一圈。每個人都說要。小龍說牠也要，要一碗，不要四碗。\n\n拉斯把那一碗端給牠，放下來以前，又問了一次：「一碗？」\n\n「一碗。」小龍說。牠把湯喝完，舔了舔碗，坐得好端正，等了好久，才小聲地加了一句：「那現在可以再問我一次嗎？」",
+      "glossary": [
+        {
+          "word": "湯勺",
+          "meaning": "舀湯用的大勺子"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "二十二日起了大霧，霧濃得連船頭的船首像都看不見。從前遇到這種天氣，大家就待在船艙裡喝茶。這次茶煮好了，卻沒有人去拿杯子。",
+      "en": "On the twenty-second, there was a thick fog. On days like this, people stayed inside and drank tea. This time, no one took a cup.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "從前一起霧，我們都說，潮塔會看。我說了十年，漁夫也說了十年。那天晚上，誰也沒有在看東邊。",
+      "en": "In the fog, we always said, \"The Tide Tower will look.\" I said it for ten years. But that night, no one looked east.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "nico",
+      "expr": "sad",
+      "text": "我每天都看南邊。八年，我一次也沒有回頭看過東邊。",
+      "en": "I looked to the south every day. For eight years, I never looked to the east.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "las",
+      "expr": "determined",
+      "text": "那就自己看啊。眼睛長在自己臉上，又不用跟誰借！",
+      "en": "Then we will look! We all have eyes!",
+      "next": "b04a"
+    },
+    "b04a": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "我的眼睛最好！我看得見船長躲在哪裡！……可是牠現在在哪裡？霧太大了。",
+      "en": "My eyes are the best! I always find the cat! But where is it now? There is too much fog.",
+      "next": "b04b"
+    },
+    "b04b": {
+      "type": "narration",
+      "text": "貓在他的頭上。沒有人告訴他，因為大家都忙著笑。這是二月四日以後，你第一次聽見整條船一起笑。",
+      "en": "The cat was on his head! Everyone laughed. You did not hear that for a long time.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "大家圍著飯桌，把簿子翻到新的一頁。你想起七井的秤，也想起蒂莉在三燈港排的班，都是大家一人出一個主意。你先問：「你們覺得，看霧最難的是什麼？」",
+      "en": "Everyone sat at the table. You opened the book. You did not tell them your plan. You asked, \"What is hard when there is fog?\"",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "尼可說，看久了眼睛會騙人，所以最多看兩個小時。老水手說，霧裡看不遠，可是聽得遠，所以要有一個人專門聽。小水手說，一個人會睡著，兩個人才會互相捏。",
+      "en": "\"Our eyes get tired,\" said Niko. \"So two hours is enough.\" \"We can hear far in the fog,\" said the old sailor. \"One person sleeps,\" said the cabin boy. \"Two people do not.\"",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "從晚上八點看到早上六點，兩小時換一班，一共五班。照每一班的人說的話，從第一班排到第五班。",
+      "items": [
+        "小水手和老水手：小水手十點以前要上床",
+        "漁夫兄弟：十二點要回去顧自己的船",
+        "希爾薇和老漁夫：剩下哪一班，我們就站哪一班",
+        "尼可和芬恩：尼可打完燈，一點二十分以後才有空",
+        "拉斯和他的幫手：天亮以前，本來就要起來揉麵"
+      ],
+      "hint": "先想想，誰一定要最早，誰一定要最晚。",
+      "explanation": "八點到十點是小水手，漁夫兄弟十二點要走，所以是十點到十二點。尼可一點二十分才有空，要排兩點那一班。拉斯天亮以前揉麵，排最後。剩下十二點那一班，就是希爾薇和老漁夫。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "看霧的班表",
+      "text": "【晚鐘號　看霧的班表】\n\n一、一班兩個人。一個人用眼睛看東邊，一個人閉著眼睛聽。\n\n二、兩個小時換一次。換班的時候，把看到的、聽到的說一遍，兩個人都在簿子上簽名。\n\n三、看到不清楚的東西，要說「不清楚」，不可以猜。\n\n四、有船來，先問他們坐了幾個人，水到線了沒有。問完要等。\n\n【燈油】\n平常一個晚上打兩個半小時的燈，用掉九分之一桶。\n看霧的晚上，燈要從八點亮到隔天六點，一共十個小時，用掉九分之四桶。\n\n【水深】\n礁石中間的路，漲潮時水深 2.35 公尺，退潮時 0.85 公尺。\n一般的漁船要 1.50 公尺以上才過得來。\n\n（最下面有一排名字，還有一個貓腳印。）",
+      "glossary": [
+        {
+          "word": "漲潮",
+          "meaning": "海水慢慢變高的時候"
+        },
+        {
+          "word": "退潮",
+          "meaning": "海水慢慢變低的時候"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m4-wax-seal-p02-1",
+          "level": "retrieve",
+          "prompt": "聽見一個聲音，可是不知道是什麼，照班表要怎麼做？",
+          "choices": [
+            "說「不清楚」，不可以猜",
+            "馬上打燈叫它過來",
+            "等天亮了再說",
+            "把聲音學給貓聽"
+          ],
+          "answer": 0,
+          "explanation": "第三條寫著：「看到不清楚的東西，要說『不清楚』，不可以猜。」聽到的也一樣。"
+        },
+        {
+          "id": "m4-wax-seal-p02-2",
+          "level": "infer",
+          "prompt": "連續三個晚上都有霧，每晚用掉九分之四桶燈油。一共要用掉多少？",
+          "choices": [
+            "九分之七桶",
+            "一又九分之三桶",
+            "三又九分之四桶",
+            "二十七分之十二桶"
+          ],
+          "answer": 1,
+          "explanation": "九分之四加三次，是九分之十二。九分之九是一桶，還多九分之三，所以是一又九分之三桶，要打開第二桶。"
+        },
+        {
+          "id": "m4-wax-seal-p02-3",
+          "level": "infer",
+          "prompt": "退潮的時候，一條一般的漁船想從礁石中間過來。可以嗎？",
+          "choices": [
+            "可以，0.85 比 1.50 大",
+            "可以，礁石會自己讓開",
+            "不可以，0.85 比 1.50 小",
+            "不可以，因為水太深了"
+          ],
+          "answer": 2,
+          "explanation": "退潮時水深 0.85 公尺，比 1.50 公尺淺，船底會碰到石頭。漲潮時 2.35 公尺才夠深。"
+        },
+        {
+          "id": "m4-wax-seal-p02-4",
+          "level": "interpret",
+          "prompt": "為什麼要兩個人都簽名？",
+          "choices": [
+            "這樣寫，簿子看起來比較好看",
+            "兩個人一起，才搬得動那本簿子",
+            "拉斯規定，先簽了名才可以吃飯",
+            "兩個人都看過、說過，漏掉的事比較少"
+          ],
+          "answer": 3,
+          "explanation": "第二條說，換班時要「把看到的、聽到的說一遍」，再一起簽名。一個人漏掉的，另一個人還可以補上。"
+        }
+      ],
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "霧裡自己看",
+      "text": "小水手吵著要你跟他一起當第一班。老水手把位子讓給你，自己搬了一張椅子，坐在後面三步遠的地方，說他是來晒月亮的。\n\n那天晚上根本沒有月亮。\n\n霧從海上滾過來，一團一團的，白得像羊毛。你伸出手，看不見自己的手指。小水手看東邊，你閉著眼睛聽。一開始什麼都聽不見，只有自己的呼吸。慢慢地，你聽見水拍船板，聽見繩子磨來磨去，聽見貓在舔腳。\n\n「你有看到什麼嗎？」你小聲問。\n\n「有好多。」小水手說，「都是霧。」\n\n小龍把耳朵貼在甲板上，忽然豎起一根爪子。你也趴下去，把耳朵貼著木頭。咕咚，咕咚，很遠，很慢，跟浪的拍子不一樣。站起來聽，就沒有了；趴下去，又有了。你想起第一次貼著燈室的門板，那個聲音也是這樣，從木頭裡面走過來。\n\n「是槳！」小水手跳起來，「有船！在東邊！我去打燈，叫他們過來！」\n\n你抓住他的手。\n\n「等一下。」你說。\n\n這三個字，你說得好快，好像已經在嘴巴裡放很久了。\n\n你回頭看老水手。他坐得很直，兩手放在膝蓋上，沒有要站起來的樣子，只對你點了點頭。你爬上燈架，把圓盤朝逆時針推了四分之一圈。擋板好冷。你一個字母一個字母地打：“How many people?” 你們有幾個人？\n\n然後你等。\n\n你在心裡數，一，二，三。數到二十，什麼也沒有。小水手急得一直踩腳。數到四十，你的手動了一下，很想再打點什麼，叫他們快一點，叫他們小心，什麼都好。你把手塞進腋下夾住。\n\n數到六十三，霧裡亮了一下。那個人打得好慢，四下短的，後面再加一下長的。你在燈語表裡看過，那是四。\n\n四個人。你又問，水到線了沒有。你又等。\n\n這次的回答很短，只有三個字母。你一個一個寫在手心上：D，R，Y。是 Dry，乾的！線還是乾的。\n\n「他們有四個人，水還沒有到線。」你對老水手說，「可是現在是退潮，中間那條路太淺，我不知道他們的船過不過得去。」\n\n「我知道。」老水手站起來了，「他們那種小船，過得去。叫他們靠右邊走。」\n\n你照他說的打。那條船搖搖晃晃地從霧裡鑽出來，是一對夫妻，帶著兩個孩子，去三燈港看外婆，被霧困住了。太太上船的第一句話是：「你們問得好清楚喔。」\n\n你在簿子上寫：二十一點四十分，一條船，四個人。字寫得有一點歪。小水手接過筆，也簽了名，簽得比你的還大。\n\n島上的門縫底下，光還亮著。你很想現在就跑過去，把這件事說給她聽。可是你坐回椅子上，閉上眼睛。這一班還沒有完。",
+      "glossary": [
+        {
+          "word": "腋下",
+          "meaning": "手臂和身體中間，夾得住東西的地方"
+        }
+      ],
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "那天晚上的茶，換班的人才來喝。拉斯把杯子一個一個擺好，每個杯子旁邊放一塊麵包。他嘴裡還在喊「湯會冷」，可是一次也沒有催誰快一點。",
+      "en": "That night, people drank tea after their two hours. Las put out the cups. \"The soup will get cold!\" he said. But he did not tell anyone to hurry.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "霧一共下了四天。簿子上多了二十個班，四十個名字，其中有兩個是貓的腳印，尼可說也算數。油桶換了一次，椅子壞了一張。四天裡來了兩條船，每一條都先問，每一條都等到了回答。",
+      "en": "The fog stayed for four days. There were forty names in the book. Two of them were from the cat. Two boats came. Each time, they asked first, and they waited for the answer.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "二月二十八日，天亮得很早。一條深藍帆的大船停在礁石外面，是海莉來接你們了。小水手趴在欄杆上數她帆上的補丁，數到二十，貓就叫他下來吃早餐。",
+      "en": "It was February twenty-eighth. A big ship was near the rocks. It had dark blue sails. Hailey came to take you to the harbor.",
+      "next": "c01a"
+    },
+    "c01a": {
+      "type": "narration",
+      "text": "你先去問她船上的水手，東邊的大河旁邊，有沒有一個載紅石頭的碼頭。三個人都說去過，還說那裡的井水好甜。可是碼頭叫什麼，三個人你看我，我看你，誰也說不出來。",
+      "en": "You asked her sailors about the pier in the east. \"We know it!\" said three of them. \"The water there is so sweet.\" But no one knew its name.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你最後一次走過棧道。你敲兩下，她也敲兩下。你說你們今天要走了，尼可他們會自己看霧，她晚上可以早一點睡。她說，她聽見了，每一班換人，她都聽見了。",
+      "en": "You went to the lamp house one more time. You knocked two times. \"We are going today,\" you said. \"The people on the ship will look at the sea now.\" \"I know,\" she said. \"I hear them.\"",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "背包要放在船的中間，不要放在邊邊。路上起霧，就停下來。",
+      "en": "Put your bag in the middle of the boat. If there is fog, stop and wait.",
+      "next": "c03a"
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "你說好。過了一會兒，門板輕輕響了起來。敲一下是短，敲一下再劃過去是長。她沒有先告訴你要打什麼，好像在考試。你蹲下來，把長短一個一個寫在手心。",
+      "en": "\"All right,\" you said. Then she knocked on the door. Short, long. Short, long. She did not tell you the words. It was a test!",
+      "next": "c03b"
+    },
+    "c03b": {
+      "type": "narration",
+      "text": "第一個字你一聽就會了：●●●　━　●━　━●━━，S、T、A、Y，stay，要一直這樣。中間停了三下，她又敲了第二個字。",
+      "en": "You knew the first word. S, T, A, Y. Stay! She waited. Then she knocked the second word.",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "她敲的第二個字是：\n\n●━━　　●━　　●━●　　━━\n\n這幾個字母你都學過。照順序，把它們找出來。\n\nA ●━　　M ━━　　N ━●\nR ●━●　W ●━━",
+      "title": "她敲的第二個字",
+      "cols": 2,
+      "pieces": [
+        "W",
+        "A",
+        "R",
+        "M"
+      ],
+      "explanation": "短長長是 W，短長是 A，短長短是 R，長長是 M。合起來是 warm，暖和。“Stay warm.” 要穿暖一點，不要著涼。",
+      "next": "c03c"
+    },
+    "c03c": {
+      "type": "narration",
+      "text": "Stay warm. 要穿暖。你站在門外面，把外套最上面那顆扣子扣好，扣完才想到，她又看不見。你就敲了兩個字母給她：O，K。敲完你才發現，K 是你自己從燈語表上學的。",
+      "en": "\"Stay warm.\" You closed the top button of your coat. But she could not see you! So you knocked two letters. O, K. You learned K from the book.",
+      "next": "c03d"
+    },
+    "c03d": {
+      "type": "line",
+      "speaker": "door-voice",
+      "expr": "gentle",
+      "text": "……K 打得不錯。",
+      "en": "Your K is good.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你等了一下，她沒有再說別的。你走到棧道的另一頭，回頭看，石頭上的舊墊子不見了。有人把它拿進去了。",
+      "en": "You waited, but that was all. At the end of the wooden road, you looked back. The old cushion was gone. Someone took it inside.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "希爾薇坐在甲板上綁行李，紅緞帶整整齊齊綁在頭髮上。你把燈語表翻到最後一頁，放在她的膝蓋上。她先看了看島上那扇門，才低頭看那塊蠟。",
+      "en": "Sylvie was on the deck with the bags. You showed her the last page. She looked at the door on the island first. Then she looked at the wax.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "印得很清楚。這是一張皮，四個角都拉開了，中間有一把彎彎的刀。不是潮塔的印。",
+      "en": "It is a skin, open and flat. There is a round knife in the middle. This is not from the Tide Tower.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "蠟的下面到底寫什麼啊？我用爪子挖一個小洞就好，很小很小。",
+      "en": "What is under the wax? I can make a very, very small hole.",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "等你會了再打開。可是她沒有說要會什麼。你想……",
+      "options": [
+        {
+          "text": "輕輕挑開一個角，看一眼就好",
+          "next": "c08a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "wax-cracked"
+            }
+          ]
+        },
+        {
+          "text": "留著。她說等會了才打開",
+          "next": "c08b"
+        }
+      ]
+    },
+    "c08a": {
+      "type": "narration",
+      "text": "你拿炭筆的尖頭去挑，才碰到蠟，小龍的鼻子就湊了過來。哈啾！蠟裂掉一個小角，飛進海裡。露出來的地方，只看得見一個小小的黑點，像螞蟻的眼睛。",
+      "en": "You touched the wax with your charcoal. The dragon came close. Achoo! A small piece of wax went into the sea. You saw only one little black dot.",
+      "next": "c09a"
+    },
+    "c09a": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "對不起。……一個點？她封得那麼緊，就是為了一個點？",
+      "en": "I am sorry. One dot? All this wax, for one dot?",
+      "next": "c10a"
+    },
+    "c10a": {
+      "type": "narration",
+      "text": "你趕快用手帕把那個角包起來，不再碰它。一個點能做什麼呢？你把它畫進手札，畫得跟紙上的一樣大。",
+      "en": "You put a cloth on it fast. What can one dot do? You drew it in your notebook. You made it just as small.",
+      "next": "c11"
+    },
+    "c08b": {
+      "type": "narration",
+      "text": "你把小龍的爪子拿開。你還不知道自己要會什麼，那就表示還沒有會。小龍嘆了一口氣，用鼻子聞了聞蠟，說至少可以先知道，它聞起來像松樹。",
+      "en": "You moved the dragon's hand away. You did not know what to learn. So it was not time yet. The dragon smelled the wax. \"It smells like a tree,\" it said.",
+      "next": "c10b"
+    },
+    "c10b": {
+      "type": "narration",
+      "text": "你用兩條毛巾把燈語表包好。包到一半，你又打開來，對著太陽照了照。蠟很厚，什麼也透不過來。你對自己笑了一下，重新包起來。",
+      "en": "You put two cloths around the book. Then you opened it again. You held it up to the sun. You saw nothing. You smiled and closed it.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "海莉的小船靠過來了。她站在船頭，白頭髮短短的，左耳的銅環閃了一下。她一眼就看見你手上那本簿子，伸出手，你把有印的那一面翻給她看。",
+      "en": "Hailey came in a small boat. Her hair was short and white. She saw your book. You showed her the wax.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "hailey",
+      "text": "“I know this mark. The parchment mill, in Whisper Wood.” 我認得這個印，低語林的羊皮紙坊。",
+      "en": "I know this mark. It is the parchment mill, in Whisper Wood.",
+      "next": "c12a"
+    },
+    "c12a": {
+      "type": "line",
+      "speaker": "hailey",
+      "text": "“All their paper leaves like this.” 他們送出來的紙，都這樣封。",
+      "en": "All their paper leaves like this.",
+      "listen": "paper",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "紙坊。你想起門後的人說，這一本是後來重抄的，比從前那一本薄。重抄的時候，少掉了什麼呢？從前那一本，說不定還放在紙坊裡，說不定沒有封蠟。",
+      "en": "A paper mill! \"Someone copied it,\" she told you. \"It is thinner than my old one.\" What was gone? Maybe the old book was still at the mill.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "低語林離三燈港，要走七、八天。你想去？",
+      "en": "It is seven or eight days from the harbor. Do you want to go?",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "你點點頭。這次你先轉過去問小龍腳會不會痛，再問希爾薇想不想先回家一趟。希爾薇愣了一下，笑著說她不急。",
+      "en": "You nodded. \"Do your feet hurt?\" you asked the dragon. \"Do you want to go home first?\" you asked Sylvie. She was surprised. Then she smiled. \"No, I am fine,\" she said.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那裡有沒有海帶？",
+      "en": "Is there any seaweed there?",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "hailey",
+      "text": "“No seaweed.” 沒有海帶。",
+      "en": "No seaweed.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "小龍高興得跳了起來。你也抬起頭，看著海莉。她說得好平常，沒有看風，也沒有換話題。原來那個字，就這樣說出來也可以。",
+      "en": "The dragon jumped up and down. But you looked at Hailey. She said \"no\". It was so easy for her. She did not talk about the wind.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "拉斯塞給你一袋硬餅，說趁還沒變成石頭快吃。老水手替小船看了看線，伸出一個手掌，點點頭。尼可站在燈架上，白天沒有點燈，他還是把擋板開了又關。",
+      "en": "Las gave you some hard cakes. The old sailor looked at the line, and he nodded. Niko stood by his lamp. It was day, but he opened it and closed it.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "長，長，長，短，短。大蛾趴在燈罩上睡覺，翅膀也跟著搧了五下。你坐在小船正中間，把背包抱好，一直揮手，揮到晚鐘號只剩下一點點鐘聲。",
+      "en": "Long, long, long, short, short. The moth was asleep, but its wings moved five times. You waved and waved. Then you could hear only the bell.",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "keep-it-sealed",
+      "title": "蠟還是封著",
+      "entry": "我告訴門後的人，那半句話是我打的，沒有先問過她。她沒有罵我，也沒有說沒關係，只從門縫推出一本燈語表，最後一欄用紅蠟封著。晚鐘號的人開始輪流看霧，先問，再等。蠟上的印是羊皮紙坊的，我們要去找從前的那一本。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}
