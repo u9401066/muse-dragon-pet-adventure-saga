@@ -35,6 +35,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | `pages-g6` | 六年級主線四章，缺 105 張 | `ch-g6`、`m6` 開頭 |
 | `pages-g7` | 國一主線四章，缺 143 張（暑假與尾聲的 25 張已加進清單） | `ch-g7`、`m7` 開頭 |
 | `pages-main-g5` | 五年級改寫後的新插圖，缺 53 張（含〈最冷的一夜〉預防線的 `t01s`、`t03s`、`k17`） | `ch-g5`、`m5` 開頭 |
+| `pages-g7-guest` | 第六題〈灰渡的客人〉四張插圖：`m7-beds-and-boats--r12`、`m7-before-daybreak--v40`、`m7-open-granary--x08`、`m7-last-shift--z02`；立牌一張 `rope-saro`（薩羅，現在借用 `sailor`） | 描述在 `scene-list.md`、`npc-list.md` |
 
 三年級主線的新插圖由 Muse 畫（`agent/muse/pages-main-g3`），不要重複。每一幕先畫 `t01`，讓每一幕至少有一張，再回頭補其他節點。
 

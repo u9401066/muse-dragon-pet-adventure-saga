@@ -19,7 +19,8 @@
   "cast": {
     "granny-ink": "汀娜",
     "edd": "埃德",
-    "bread-girl": "炘妮"
+    "bread-girl": "炘妮",
+    "grinder-grey": "葛瑞"
   },
   "beats": [
     {
@@ -44,6 +45,39 @@
       "object": "flag-pole",
       "at": "d01",
       "objective": "天亮了。去旗桿那裡看看大家"
+    }
+  ],
+  "adds": [
+    {
+      "id": "guest-post",
+      "kind": "clue",
+      "sprite": "detail-guest-board",
+      "name": "渡口的訪客板子",
+      "at": [
+        13,
+        24
+      ],
+      "when": "after",
+      "flag": "guest-board",
+      "talk": [
+        "第一行寫著：「葛瑞，每個月初五來，睡船屋。沒有來喝湯，請敲門。」",
+        "底下的名字，有的已經劃掉，旁邊寫著「平安到家」。"
+      ]
+    },
+    {
+      "id": "guest-lamps",
+      "kind": "clue",
+      "sprite": "detail-hanging-lamp",
+      "name": "敲門用的燈",
+      "at": [
+        17,
+        24
+      ],
+      "when": "after",
+      "flag": "guest-knock",
+      "talk": [
+        "燈旁邊掛著一張紙：「水漲了，兩個大人一起去，睡了客人的屋子都要敲。聽到有人回答，才可以走。」"
+      ]
     }
   ],
   "changes": [
@@ -693,6 +727,139 @@
           "explanation": "赫姆夾著水桶走進麵包店後門，出來時兩手空空，袖子上都是麵粉。炘妮幫他保密，可是特地叫人不要翻麵粉缸，反而說出來了。"
         }
       ],
+      "next": "d07k"
+    },
+    "d07k": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m7-late-ferry"
+      },
+      "then": "v01",
+      "else": "d08",
+      "late": true
+    },
+    "v01": {
+      "type": "narration",
+      "text": "四十三個碗在石階上排成一排，炘妮一個一個放麵包。放到伯恩那一碗，她停下來。昨天晚上他在界石外面站了一整夜，天亮了才有人看見。",
+      "en": "Forty-three bowls stood in a row on the steps, and Shinny put bread in each one. At Bern's bowl, she stopped. He had stood outside the boundary stone all night, and nobody knew until morning.",
+      "next": "v02"
+    },
+    "v02": {
+      "type": "line",
+      "speaker": "grinder-grey",
+      "text": "跟我那次一樣。我把船屋的門關起來，也沒有人知道我在裡面。",
+      "en": "\"It was the same with me,\" said Gray. \"I closed the boathouse door, and nobody knew that I was in there.\"",
+      "next": "v03"
+    },
+    "v03": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "名冊只寫住在這裡的人。來作客的，我都記在腦子裡。……我一忘，就沒有人知道他們來過。",
+      "en": "\"My book only has the people who live here,\" said Tina. \"I kept the visitors in my head. ... When I forgot, nobody knew they had been here.\"",
+      "next": "v04"
+    },
+    "v04": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "新船造好，每天都會載人來。水要是又漲了，誰來告訴我，岸上還有誰？",
+      "en": "\"The new ferry will bring people every day,\" said Edd. \"When the water rises again, who will tell me who is still here?\"",
+      "next": "v05"
+    },
+    "v05": {
+      "type": "narration",
+      "text": "大家想了一會兒。葛瑞用磨刀石敲敲你的鞋子，問你，要是渡口歸你管，你會怎麼做。",
+      "en": "Everyone thought about it. Gray tapped your shoe with his stone. \"If you were in charge of the ferry,\" he asked, \"what would you do?\"",
+      "next": "v06"
+    },
+    "v06": {
+      "type": "choice",
+      "prompt": "來作客的人，名冊上沒有。要怎麼樣才不會漏掉他們？",
+      "options": [
+        {
+          "text": "在渡口掛一塊板子。來的人寫下名字和今天晚上睡哪裡，要走了再劃掉。",
+          "next": "v10",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "greyford-guest-count"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-board"
+            }
+          ]
+        },
+        {
+          "text": "水一漲，就請兩個大人提燈，去每一間睡了客人的屋子敲門。",
+          "next": "v20",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "greyford-guest-count"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-knock"
+            }
+          ]
+        },
+        {
+          "text": "兩個都做。先寫板子，水漲了，再照著板子去敲門。",
+          "next": "v30",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "greyford-guest-count"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-board"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-knock"
+            }
+          ]
+        }
+      ]
+    },
+    "v10": {
+      "type": "narration",
+      "text": "埃德鋸了一塊舊船板，釘在渡口的柱子上。葛瑞說，炘妮寫：「葛瑞，每個月初五來，睡船屋。」伯恩寫在第二行。寫完，他問，可不可以多寫一匹馬。",
+      "en": "Edd cut a piece from an old boat and put it up at the ferry. Gray spoke, and Shinny wrote, \"Gray, on the fifth of every month, in the boathouse.\" Bern wrote the second line. Then he asked if he could add a horse.",
+      "next": "v11"
+    },
+    "v11": {
+      "type": "line",
+      "speaker": "grinder-grey",
+      "text": "再加一句。沒有來喝湯，請敲門。",
+      "en": "\"Add one more thing,\" said Gray. \"If I do not come for soup, please knock.\"",
+      "next": "v40"
+    },
+    "v20": {
+      "type": "narration",
+      "text": "他們馬上試了一次。埃德和珂拉提著燈，一間一間敲。敲到船屋，裡面沒有聲音。他們沒有走，又敲了兩下，葛瑞才在裡面說：「在。我要看看你們會不會就這樣走掉。」",
+      "en": "They tried it at once. Edd and Cora took a lamp and knocked on every door. At the boathouse, nobody answered. They stayed and knocked again. \"Here,\" said Gray from inside. \"I wanted to see if you would go away.\"",
+      "next": "v40"
+    },
+    "v30": {
+      "type": "narration",
+      "text": "埃德把一塊舊船板釘在渡口的柱子上，葛瑞和伯恩先寫。寫完，埃德和珂拉就提著燈去敲門。船屋裡沒有聲音，他們又敲了兩下。「在，」葛瑞在裡面說，「我要看看你們會不會走掉。」",
+      "en": "Edd put up an old board at the ferry. Gray and Bern were the first names on it. Then Edd and Cora took a lamp and knocked on the doors. At the boathouse, they had to knock twice. \"Here,\" said Gray. \"I wanted to see if you would go away.\"",
+      "next": "v40"
+    },
+    "v40": {
+      "type": "line",
+      "speaker": "bread-girl",
+      "text": "碗給我數。有一碗沒有人拿，我就叫人去找。去找的要兩個大人，要提燈，不可以一個人去。",
+      "en": "\"I will count the bowls,\" said Shinny. \"If nobody takes one, I will send someone. Two grown-ups, with a lamp. Nobody goes alone.\"",
+      "next": "v41"
+    },
+    "v41": {
+      "type": "line",
+      "speaker": "grinder-grey",
+      "text": "界石上寫，進來的人，都算我們的。這樣才真的有人在算。",
+      "en": "\"The stone says that everyone who comes in is one of ours,\" said Gray. \"Now someone is really counting.\"",
       "next": "d08"
     },
     "d08": {

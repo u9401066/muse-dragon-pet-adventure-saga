@@ -444,11 +444,345 @@
       "type": "narration",
       "text": "木板的邊邊還有一道題目，像是考後面來的人。「十日傍晚。碼頭上剩九個人，天黑以前只能再跑兩趟，一趟最多四個。怎麼辦？大家想想看。」底下三種筆跡，寫了三個辦法。",
       "en": "On the edge of the board was a question. \"Evening of the tenth. Nine people on the quay. Only two more trips before dark, four at most each time. What shall we do?\" Three hands had written three answers.",
-      "next": "c10"
+      "next": "c09k"
+    },
+    "c09k": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m7-read-doors"
+      },
+      "then": "r01",
+      "else": "c10",
+      "late": true
+    },
+    "r01": {
+      "type": "line",
+      "speaker": "hemm",
+      "text": "先不要看底下。看了就不會自己想了。你們先排排看，排完再來對。",
+      "en": "\"Don't look at the answers yet,\" said Hemm. \"Try it yourselves first. Then we will check.\"",
+      "next": "r02"
+    },
+    "r02": {
+      "type": "narration",
+      "text": "小龍撿了九顆石頭當碼頭上的人，兩片木屑當船。赫姆借牠一截粉筆，牠在石板上畫了一條長長的線，左邊寫「我們試排的」，右邊寫「木板上寫的」。牠說，兩邊不可以混在一起。",
+      "en": "The dragon found nine stones for the people and two chips of wood for the boats. It drew a chalk line. On the left it wrote, \"What we are trying.\" On the right it wrote, \"What the board says.\"",
+      "mark": "tried",
+      "next": "r03"
+    },
+    "r03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "名冊上的名字我會背。可是那天晚上誰站在哪裡，名冊沒有寫。",
+      "en": "\"I know every name in the book,\" said the dragon. \"But the book does not say who stood where that night.\"",
+      "mark": "tried",
+      "next": "r04"
+    },
+    "r04": {
+      "type": "narration",
+      "text": "那就看木板，再問坐過船的人。木板上寫，小漁船一趟坐四個。天黑以前還有兩趟。葛瑞坐過，埃德划過，不懂的可以問他們。九顆石頭在河邊排成一排，排得很直。",
+      "en": "So you used the board, and you asked the people who had been there. Four in a boat, two trips before dark. Nine stones stood in a straight line by the river.",
+      "mark": "tried",
+      "next": "r05"
+    },
+    "r05": {
+      "type": "choice",
+      "prompt": "河邊有九顆石頭。船還能跑兩趟，一趟最多坐四個。你要排哪一種？",
+      "mark": "tried",
+      "options": [
+        {
+          "text": "一趟擠五個，另一趟坐四個。",
+          "next": "r06a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "relive-squeeze"
+            }
+          ]
+        },
+        {
+          "text": "綁一個會浮的東西在船後面，給第九個人坐。",
+          "next": "r06b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "relive-tub"
+            }
+          ]
+        },
+        {
+          "text": "請走得動的人，沿著舊橋墩走過去。",
+          "next": "r06c",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "relive-piers"
+            }
+          ]
+        },
+        {
+          "text": "先載八個。第九個在高一點的地方等，再去問撐船的人。",
+          "next": "r07"
+        }
+      ]
+    },
+    "r06a": {
+      "type": "narration",
+      "text": "木屑上放了四顆石頭，水剛好到邊邊。第五顆一放上去，木屑翻過來，五顆全部滾進水溝裡。小龍伸手撈了好久，說：「多一個人，怎麼五個一起掉下去！」",
+      "en": "Four stones sat on the chip of wood, and the water came right up to its edge. You put on the fifth, and it turned over. All five fell in. \"One too many, and everyone is wet!\" said the dragon.",
+      "mark": "tried",
+      "next": "r05"
+    },
+    "r06b": {
+      "type": "narration",
+      "text": "小龍把半個核桃殼綁在木屑後面，第九顆石頭坐進去。才走到一半，殼子打橫，石頭就不見了。小龍看著水面說，換成真的人，要誰跳下去拉他？",
+      "en": "The dragon tied half a walnut shell behind the boat and put the ninth stone in it. Halfway across, the shell turned over, and the stone was gone. \"Who would jump in for a real person?\" it asked.",
+      "mark": "tried",
+      "next": "r05"
+    },
+    "r06c": {
+      "type": "narration",
+      "text": "你們在水溝裡放幾塊小木頭當橋墩。石頭跳了幾下，前面就沒有下一塊了。埃德遠遠看著，說那座橋的墩子本來就斷了好幾個，天一黑，連回頭的路都看不見。",
+      "en": "You put small blocks in the water for the old piers. The stone jumped a few times, and then there was no next block. \"In the dark,\" said Edd, \"you cannot even see the way back.\"",
+      "mark": "tried",
+      "next": "r05"
+    },
+    "r07": {
+      "type": "narration",
+      "text": "八顆石頭分兩趟過去，一顆也沒有掉。河邊剩下一顆。小龍用尾巴把它圈起來，問，它會不會以為大家忘記它了？",
+      "en": "Eight stones crossed in two trips, and not one fell in. One was left by the river. The dragon put its tail around it. \"Will it think that we forgot it?\"",
+      "mark": "tried",
+      "next": "r08"
+    },
+    "r08": {
+      "type": "line",
+      "speaker": "grinder-grey",
+      "text": "會。天黑了，旁邊又沒有人說話，就會這樣想。所以不能留他一個人。",
+      "en": "\"Yes,\" said Gray. \"When it is dark and nobody talks to you, that is what you think. So don't leave him alone.\"",
+      "mark": "tried",
+      "next": "r09"
+    },
+    "r09": {
+      "type": "choice",
+      "prompt": "下一趟要不要開，聽誰的？",
+      "mark": "tried",
+      "options": [
+        {
+          "text": "聽排在最前面的那個人的。",
+          "next": "r10a"
+        },
+        {
+          "text": "聽撐船的人的，他看得懂水。",
+          "next": "r11"
+        },
+        {
+          "text": "大家舉手，多的贏。",
+          "next": "r10b"
+        }
+      ]
+    },
+    "r10a": {
+      "type": "line",
+      "speaker": "grinder-grey",
+      "text": "排最前面的最想走。你問他，他一定說開。",
+      "en": "\"The first man in line wants to go most of all,\" said Gray. \"He will always say yes.\"",
+      "mark": "tried",
+      "next": "r11"
+    },
+    "r10b": {
+      "type": "line",
+      "speaker": "hemm",
+      "text": "水又不會看你們舉幾隻手。",
+      "en": "\"The river does not count your hands,\" said Hemm.",
+      "mark": "tried",
+      "next": "r11"
+    },
+    "r11": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "問撐船的人。他看過水，說可以才開。他說等，就等，等到天亮也要等。不要站在水邊等，去高的地方，有爐子的。",
+      "en": "\"Ask the boatman,\" said Edd. \"If he says wait, you wait, even until morning. And don't wait by the water. Wait up high, near a stove.\"",
+      "mark": "tried",
+      "next": "r12"
+    },
+    "r12": {
+      "type": "narration",
+      "text": "你把第九顆石頭搬到最高的那一級臺階。小龍找了一顆大石頭陪它，旁邊再放一小截蠟燭當爐子。「好了，」牠拍拍手上的沙，「一個都沒有少。」",
+      "en": "You moved the ninth stone to the highest step. The dragon put a big stone beside it and a bit of candle for a stove. \"Done,\" it said. \"Nobody is missing.\"",
+      "mark": "tried",
+      "next": "r13"
+    },
+    "r13": {
+      "type": "testify",
+      "speaker": "dragon",
+      "prompt": "小龍說排好了。拿今天看過的、聽到的來對一對，牠有沒有漏掉什麼？",
+      "mark": "tried",
+      "claims": [
+        {
+          "text": "小漁船一趟坐四個人，兩趟就是八個。"
+        },
+        {
+          "text": "要坐船的人都在河邊排隊，數這一排就夠了。",
+          "evidence": "hide",
+          "reply": "啊，葛瑞！他沒有來排隊，他躲在船屋裡！……那別的屋子裡還有沒有人？"
+        },
+        {
+          "text": "第九個人在高的地方等，有人陪他。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "seats",
+          "title": "船位表",
+          "quote": "渡船一趟坐二十七人，小漁船一趟坐四人。"
+        },
+        {
+          "id": "hide",
+          "title": "葛瑞說的話",
+          "quote": "他就找了一間船屋，把門關好，坐在工具中間，等別人先走。"
+        },
+        {
+          "id": "fifth",
+          "title": "船位表，十日",
+          "quote": "渡船　第五趟　✓　繩子斷了，船留在對岸，人都平安。"
+        }
+      ],
+      "next": "r14"
+    },
+    "r14": {
+      "type": "narration",
+      "text": "小龍又去撿了一顆石頭，放得離河邊好遠，上面蓋了一片破瓦。葛瑞伸手摸到那片瓦，用指頭敲了兩下。",
+      "en": "The dragon found one more stone. It put the stone far from the river and covered it with a broken tile. Gray felt the tile with his hand and knocked on it twice.",
+      "mark": "tried",
+      "next": "r15"
+    },
+    "r15": {
+      "type": "line",
+      "speaker": "grinder-grey",
+      "text": "門關著，我聽不到你們在數人。要來敲門，我才知道有我的份。",
+      "en": "\"When the door is closed, I can't hear you counting,\" he said. \"You have to knock. Then I know that you mean me, too.\"",
+      "mark": "tried",
+      "next": "r16"
+    },
+    "r16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那就一家一家敲。還要問煮湯的人，今天誰沒有來喝湯。",
+      "en": "\"Then we knock on every door,\" said the dragon. \"And we ask the cook who did not come for soup.\"",
+      "mark": "tried",
+      "next": "r17"
+    },
+    "r17": {
+      "type": "narration",
+      "text": "你從頭說了一次。先載八個，不擠。撐船的人看過水，才說下一趟開不開。等的人在高處，旁邊有人。然後去敲門，把沒來排隊的也找出來。這一次，沒有一顆石頭掉進水裡。",
+      "en": "You said it all again. Eight go first. The boatman looks at the water and decides. The others wait up high, together. Then you knock on the doors and look for the people who did not come.",
+      "mark": "tried",
+      "next": "r18"
+    },
+    "r18": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我們把這個拿去給那天晚上的人看，洛姆就不用一直划了。",
+      "en": "\"Let's show this to the people that night,\" said the dragon. \"Then Lom can stop rowing.\"",
+      "mark": "tried",
+      "next": "r19"
+    },
+    "r19": {
+      "type": "line",
+      "speaker": "hemm",
+      "text": "石頭可以重排，那天晚上不行。……過來這邊，看木板上怎麼寫。",
+      "en": "\"You can move the stones again,\" said Hemm. \"You can't move that night. ... Come to this side. Let's read the board.\"",
+      "next": "r21"
+    },
+    "r21": {
+      "type": "narration",
+      "text": "你們走到粉筆線的右邊，赫姆把手拿開。第一種筆跡寫著：「試過。洗衣盆，麵包店的，坐一個剛好，不可以打噴嚏。」後面有人加：「我打了。」再後面：「撈起來了。水不深。人在麵包店烤褲子。」",
+      "en": "You crossed the chalk line, and Hemm took his hand away. \"We tried. The bakery's wash tub holds one. Do not sneeze.\" Someone had added, \"I sneezed.\" And then, \"We got him out. He is drying by the oven.\"",
+      "mark": "record",
+      "next": "r22"
+    },
+    "r22": {
+      "type": "narration",
+      "text": "第二種筆跡：「試過。橋墩還有六個露在上面，跳到第六個，找不到第七個，又跳回來了，掉了一隻鞋。」底下畫著一隻鞋，寫著：「撿到請還松尼。」",
+      "en": "The second hand had written, \"We tried. Six old piers are still above the water. There is no seventh. They jumped back and lost one shoe.\" Below was a drawing of a shoe. \"If you find it, give it to Sonny.\"",
+      "mark": "record",
+      "next": "r23"
+    },
+    "r23": {
+      "type": "narration",
+      "text": "第三種筆跡：「試過，翻了，水不深，都撈起來了。」後面又補一句：「四個就是四個。」你想起潮塔那條白線，瑪芮說過，多一個人，就要拿掉一個人那麼重的東西。",
+      "en": "The third hand had written, \"We tried. It tipped over. The water was not deep, and we got everyone out.\" And then, \"Four means four.\" You thought of the white line on Maree's ships.",
+      "mark": "record",
+      "next": "r24"
+    },
+    "r24": {
+      "type": "line",
+      "speaker": "hemm",
+      "text": "水不深，是剛好還沒離開河灘。再出去一點，就撈不到人了。你們不要學。",
+      "en": "\"It was not deep because they were still near the bank,\" said Hemm. \"A little farther out, and nobody could reach them. Don't copy this.\"",
+      "next": "r25"
+    },
+    "r25": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他們還有空開玩笑。",
+      "en": "They still had time for jokes.",
+      "next": "r26"
+    },
+    "r26": {
+      "type": "line",
+      "speaker": "hemm",
+      "text": "不開玩笑，手會抖。手一抖，正字就刻歪了。",
+      "en": "If you do not joke, your hands shake. And if your hands shake, you cut the marks badly.",
+      "next": "r27"
+    },
+    "r27": {
+      "type": "narration",
+      "text": "三種筆跡的下面，還有一行，是後來補的：「最後還是等。天黑以後，又多跑了一趟。既然要跑，就坐滿。第九個人先上，再去把沒有來排隊的叫起來。」葛瑞拍拍自己的胸口。",
+      "en": "Below the three answers was one more line. \"In the end we waited, and made one more trip after dark. If we go, we go full. The ninth man got on first. Then we woke up those who had not come to line up.\" Gray patted his own chest.",
+      "mark": "record",
+      "next": "r28"
+    },
+    "r28": {
+      "type": "line",
+      "speaker": "grinder-grey",
+      "text": "沒有來排隊的，就是我。我還以為我藏得很好。",
+      "en": "That was me. I did not come to line up. I thought I had hidden so well.",
+      "mark": "record",
+      "next": "r29"
+    },
+    "r29": {
+      "type": "line",
+      "speaker": "grinder-grey",
+      "text": "船也不是人坐滿就走。唱歌的那個站在水邊聽，聽了好久，才說，走。",
+      "en": "\"And the boat did not leave at once,\" said Gray. \"The one who sang stood there and listened to the water. He listened for a long time. Then he said, go.\"",
+      "mark": "record",
+      "next": "r30"
+    },
+    "r30": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "平常水在漲，天又黑，我是不開的。那天晚上有人在前面看木頭，划船的還是磨破了手。換一天，就要等到天亮。",
+      "en": "\"In high water and in the dark, I do not go out,\" said Edd. \"That night someone watched for logs, and still his hands were torn. On any other night, you wait until morning.\"",
+      "mark": "record",
+      "next": "r31"
+    },
+    "r31": {
+      "type": "narration",
+      "text": "你算了一次。天黑以前兩趟，天黑以後一趟，十二個位子。排隊的九個都坐到了，還有三個位子，坐的是本來沒有來排隊的人。小龍排的時候只找到一個，那天晚上的人找到了三個。",
+      "en": "You did the sum. Two trips before dark and one after made twelve seats. Nine were for the people in line. The other three were for people who had not come. You found only one of them. That night, they found three.",
+      "mark": "record",
+      "next": "r32"
+    },
+    "r32": {
+      "type": "narration",
+      "text": "小龍把石頭一顆一顆放回河邊，再用尾巴把粉筆線擦掉。木板上的字一個也沒有變。你把木板靠回船裡面，放得好好的。",
+      "en": "The dragon put the stones back by the river, one by one, and wiped away the chalk line with its tail. Not one word on the board had changed. You put it back in the boat.",
+      "next": "d01"
     },
     "c10": {
       "type": "choice",
       "prompt": "兩趟最多坐八個，九個人坐不下。要是你在碼頭上，你會選哪一個辦法？",
+      "mark": "tried",
       "options": [
         {
           "text": "再找一樣會浮的東西，讓第九個人跟在船後面。",
@@ -479,6 +813,10 @@
               "flag": "plan-squeeze"
             }
           ]
+        },
+        {
+          "text": "先載八個。第九個在高一點的地方等，再去問撐船的人。",
+          "next": "c11d"
         }
       ]
     },
@@ -486,18 +824,28 @@
       "type": "narration",
       "text": "旁邊寫著：「試過。洗衣盆，麵包店的，坐一個剛好，不可以打噴嚏。」後面有另外一個人加：「我打了。」再後面寫：「撈起來了。水不深。人在麵包店烤褲子。」",
       "en": "Beside it was written, \"We tried. The bakery's wash tub holds one. Do not sneeze.\" Someone else had added, \"I sneezed.\" And then, \"We got him out. He is drying by the oven.\"",
+      "mark": "record",
       "next": "c12"
     },
     "c11b": {
       "type": "narration",
       "text": "旁邊寫著：「試過。橋墩還有六個露在上面，跳到第六個，找不到第七個，又跳回來了，掉了一隻鞋。」最底下畫著一隻鞋，寫著：「撿到請還松尼。」",
       "en": "Beside it was written, \"We tried. Six old piers are still above the water. There is no seventh. They jumped back and lost one shoe.\" Below was a drawing of a shoe. \"If you find it, give it to Sonny.\"",
+      "mark": "record",
       "next": "c12"
     },
     "c11c": {
       "type": "narration",
       "text": "旁邊寫著：「試過，翻了，水不深，都撈起來了。」後面又補一句：「四個就是四個。」你想起潮塔那條白線，瑪芮說過，多一個人，就要拿掉一個人那麼重的東西。",
       "en": "Beside it was written, \"We tried. It tipped over. The water was not deep, and we got everyone out.\" And then, \"Four means four.\" You thought of the white line on Maree's ships.",
+      "mark": "record",
+      "next": "c12"
+    },
+    "c11d": {
+      "type": "narration",
+      "text": "木板上那三個辦法都不一樣，也都試過。洗衣盆坐了一個人，他打了噴嚏。舊橋墩少了一個，有人掉了一隻鞋。小船擠五個，翻了。每一個後面都寫著，水不深，撈起來了。",
+      "en": "The three answers on the board were different, and they had tried them all. A man in a wash tub sneezed. The old piers ran out, and someone lost a shoe. Five in a boat, and it tipped over.",
+      "mark": "record",
       "next": "c12"
     },
     "c12": {
@@ -518,6 +866,7 @@
       "type": "narration",
       "text": "三種筆跡的下面，還有一行，是後來補的：「最後還是等。天黑以後，又多跑了一趟。既然要跑，就坐滿。第九個人先上，再去把沒有來排隊的叫起來。」葛瑞拍拍自己的胸口。",
       "en": "Below the three answers was one more line. \"In the end we waited, and made one more trip after dark. If we go, we go full. The ninth man got on first. Then we woke up those who had not come to line up.\" Gray patted his own chest.",
+      "mark": "record",
       "next": "c13c"
     },
     "c13c": {
@@ -525,6 +874,7 @@
       "speaker": "grinder-grey",
       "text": "沒有來排隊的，就是我。我還以為我藏得很好。",
       "en": "That was me. I did not come to line up. I thought I had hidden so well.",
+      "mark": "record",
       "next": "d01"
     },
     "d01": {
