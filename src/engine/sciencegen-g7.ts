@@ -15,6 +15,11 @@ const zoom: Make = (r) => {
   return r.n(0, 1) ? { q: `目鏡上寫著 ${eye} 倍，物鏡上寫著 ${lens} 倍。用這一組鏡頭，看到的影像一共放大幾倍？`, a, w: [eye + lens, a * 2, a / 2, lens, a * 10], u: '倍', s: `先由物鏡放大 ${lens} 倍，再由目鏡放大 ${eye} 倍，一共是 ${lens} × ${eye} = ${a}（倍）。兩個倍率要相乘，不是相加。` }
     : { q: `目鏡上寫著 ${eye} 倍。想把細胞一共放大 ${a} 倍來看，應該換上幾倍的物鏡？`, a: lens, w: [a - eye, lens * 2, lens / 2, lens + 5, lens + 10], u: '倍', s: `總倍率是目鏡乘以物鏡，${a} ÷ ${eye} = ${lens}（倍）。不是用總倍率減掉目鏡的倍率。` };
 };
+const strongest: Make = (r) => {
+  const who = r.people(4), eye = who.map(() => r.of([5, 10, 15, 20])), lens = who.map(() => r.of([4, 10, 20, 40, 60])), all = eye.map((e, i) => e * lens[i]!), most = r.n(0, 1) === 1, at = only(all, most), trap = only(lens, most) ?? only(eye, most);
+  if (at === null || trap === null || trap === at) return null;
+  return { q: `四個人用的鏡頭如表。誰看到的影像放大的倍數最${most ? '大' : '小'}？`, a: who[at]!, w: others(r, who, who[at]!, [who[trap]!]), figure: table([['', '目鏡', '物鏡'], ...who.map((n, i) => [n, `${eye[i]} 倍`, `${lens[i]} 倍`])]), s: `總倍率是目鏡乘以物鏡，依序是 ${all.join('、')} 倍，${who[at]}的最${most ? '大' : '小'}。只看其中一個鏡頭會選錯。` };
+};
 const SIDE: Readonly<Record<Dir, string>> = { 北: '上方', 東北: '右上方', 東: '右方', 東南: '右下方', 南: '下方', 西南: '左下方', 西: '左方', 西北: '左上方' };
 const flip = (d: Dir): Dir => DIRS[(DIRS.indexOf(d) + 4) % 8]!;
 const centreIt: Make = (r) => {
@@ -39,7 +44,7 @@ const soak: Make = (r) => {
 const thickest: Make = (r) => {
   const start = FOUR.map(() => r.n(16, 30)), d = r.mix([-5, -4, -3, -2, -1, 1, 2, 3, 4]).slice(0, 4), end = start.map((s, i) => s + d[i]!), high = r.n(0, 1) === 1, at = only(d, !high)!, trap = only(end, !high), rate = only(d.map((x, i) => x / start[i]!), !high), food = r.of(FOODS), names = FOUR.map((n) => `${n}杯`);
   if (trap === null || trap === at || rate !== at) return null;
-  return { q: `${OS}。同一條${food}切成四段，分別泡進濃度不同的糖水，半小時後重量如表。哪一杯的糖水最${high ? '濃' : '淡'}？`, a: names[at]!, w: others(r, names, names[at]!, [names[trap]!]), figure: table([['', '泡以前', '泡以後'], ...names.map((n, i) => [n, `${start[i]} 公克`, `${end[i]} 公克`])]), s: `糖水越${high ? '濃，跑出細胞的水越多，' : '淡，跑進細胞的水越多，'}${food}就${high ? '變輕' : '變重'}得越多。${names[at]}從 ${start[at]} 公克變成 ${end[at]} 公克，差最多。要看變了多少，不能只看最後多重。` };
+  return { q: `${OS}。同一條${food}切成四段，分別泡進濃度不同的糖水，半小時後重量如表。哪一杯的糖水最${high ? '濃' : '淡'}？`, a: names[at]!, w: others(r, names, names[at]!, [names[trap]!]), figure: table([['', '泡以前', '泡以後'], ...names.map((n, i) => [n, `${start[i]} 公克`, `${end[i]} 公克`])]), s: `糖水越${high ? '濃，跑出細胞的水越多，' : '淡，跑進細胞的水越多，'}${food}就變得越${high ? '輕' : '重'}。${names[at]}從 ${start[at]} 公克變成 ${end[at]} 公克，差最多。要看變了多少，不能只看最後多重。` };
 };
 const between: Make = (r) => {
   const step = r.of([2, 3, 4, 5]), from = r.of([0, 1, 2, 3]), conc = [0, 1, 2, 3, 4].map((i) => from + i * step), cut = r.n(0, 3), up = r.n(3, 6), d = conc.map((_, i) => (i <= cut ? (cut - i) * r.n(2, 3) + r.n(1, 2) : -((i - cut - 1) * r.n(2, 3) + r.n(1, 2)))), food = r.of(FOODS), say = (i: number) => `${conc[i]}% 到 ${conc[i + 1]}% 之間`;
@@ -50,14 +55,16 @@ const between: Make = (r) => {
 
 // ── 細胞的構造 ─────────────────────────────
 
-interface Cell { name: string; wall: boolean; green: boolean; core: boolean; why: string }
+interface Cell { name: string; kind: number; wall: boolean; green: boolean; core: boolean; why: string }
 const CELLS: readonly Cell[] = [
-  { name: '葉肉細胞', wall: true, green: true, core: true, why: '葉肉細胞是綠色的植物細胞，三樣都有' }, { name: '洋蔥鱗葉的表皮細胞', wall: true, green: false, core: true, why: '洋蔥鱗葉的表皮是植物細胞，有細胞壁和細胞核，但沒有葉綠體' },
-  { name: '人的口腔皮膜細胞', wall: false, green: false, core: true, why: '口腔皮膜是動物細胞，沒有細胞壁和葉綠體，但有細胞核' }, { name: '細菌', wall: true, green: false, core: false, why: '細菌有細胞壁，卻沒有細胞核' }];
+  { name: '葉肉細胞', kind: 0, wall: true, green: true, core: true, why: '葉肉細胞是綠色的植物細胞，三樣都有' }, { name: '洋蔥鱗葉的表皮細胞', kind: 1, wall: true, green: false, core: true, why: '洋蔥鱗葉的表皮是植物細胞，有細胞壁和細胞核，但沒有葉綠體' },
+  { name: '人的口腔皮膜細胞', kind: 2, wall: false, green: false, core: true, why: '口腔皮膜是動物細胞，沒有細胞壁和葉綠體，但有細胞核' }, { name: '細菌', kind: 3, wall: true, green: false, core: false, why: '細菌有細胞壁，卻沒有細胞核' },
+  { name: '葉子的保衛細胞', kind: 0, wall: true, green: true, core: true, why: '保衛細胞是植物細胞，而且有葉綠體，三樣都有' }, { name: '根的表皮細胞', kind: 1, wall: true, green: false, core: true, why: '根的表皮是植物細胞，有細胞壁和細胞核，但在土裡照不到光，沒有葉綠體' },
+  { name: '人的白血球', kind: 2, wall: false, green: false, core: true, why: '白血球是動物細胞，沒有細胞壁和葉綠體，但有細胞核' }, { name: '乳酸菌', kind: 3, wall: true, green: false, core: false, why: '乳酸菌是一種細菌，有細胞壁，卻沒有細胞核' }];
 const cellTable = (list: readonly Cell[]): string => table([['', '細胞壁', '葉綠體', '細胞核'], ...list.map((c, i) => [FOUR[i]!, have(c.wall), have(c.green), have(c.core)])]);
 const nameCell: Make = (r) => {
-  const list = r.mix(CELLS), at = r.n(0, 3), x = list[at]!, near = list.findIndex((c) => c !== x && [c.wall === x.wall, c.green === x.green, c.core === x.core].filter(Boolean).length === 2);
-  return { q: `用顯微鏡看四種細胞，看到的構造記在表裡。它們是葉肉細胞、洋蔥鱗葉的表皮細胞、人的口腔皮膜細胞和細菌，哪一個是${x.name}？`, a: FOUR[at]!, w: others(r, FOUR, FOUR[at]!, near < 0 ? [] : [FOUR[near]!]), figure: cellTable(list), s: `${x.why}，對到${FOUR[at]}。${near < 0 ? '' : `${FOUR[near]}和它只差一樣，是${list[near]!.name}。`}` };
+  const four = [0, 1, 2, 3].map((k) => r.of(CELLS.filter((c) => c.kind === k))), list = r.mix(four), at = r.n(0, 3), x = list[at]!, near = list.findIndex((c) => c !== x && [c.wall === x.wall, c.green === x.green, c.core === x.core].filter(Boolean).length === 2);
+  return { q: `用顯微鏡看四種細胞，看到的構造記在表裡。它們是${four.slice(0, 3).map((c) => c.name).join('、')}和${four[3]!.name}，哪一個是${x.name}？`, a: FOUR[at]!, w: others(r, FOUR, FOUR[at]!, near < 0 ? [] : [FOUR[near]!]), figure: cellTable(list), s: `${x.why}，對到${FOUR[at]}。${near < 0 ? '' : `${FOUR[near]}和它只差一樣，是${list[near]!.name}。`}` };
 };
 const PARTS = ['細胞壁', '葉綠體', '鞭毛', '大液胞'];
 const useKey: Make = (r) => {
@@ -78,7 +85,7 @@ const cellClaims: Make = (r) => {
 // ── 酵素 ─────────────────────────────────
 
 /** 溫度 10 到 80 度，每 10 度量一次：慢慢變快，過了最適溫度很快就停 */
-const curve = (r: Rng) => { const top = r.n(2, 5), peak = r.n(7, 11) * 10, up = Array.from({ length: top }, (_, i) => Math.round((peak * (i + 1)) / (top + 1) / 5) * 5), down = Array.from({ length: 7 - top }, (_, i) => Math.max(0, peak - (i + 1) * r.of([30, 40, 50]))); const v = [...up, peak, ...down]; return { top, v, t: v.map((_, i) => (i + 1) * 10) }; };
+const curve = (r: Rng) => { const top = r.n(2, 5), peak = r.n(7, 11) * 10, up = Array.from({ length: top }, (_, i) => Math.round((peak * (i + 1)) / (top + 1) / 5) * 5), down: number[] = []; for (let x = peak; down.length < 7 - top;) down.push((x = Math.max(0, x - r.of([20, 30, 40, 50])))); const v = [...up, peak, ...down]; return { top, v, t: v.map((_, i) => (i + 1) * 10) }; };
 const act = (v: readonly number[]): string => chart('line', v.map((_, i) => (i + 1) * 10), v, 20, '每分鐘分解幾毫克', '溫度（度）');
 const best: Make = (r) => {
   const c = curve(r), half = r.n(0, 1) === 1, from = c.t[c.top]!;
@@ -146,7 +153,7 @@ const leafClaims: Make = (r) => {
 };
 
 export const GRADE7A: readonly Skill[] = [
-  { id: 'scope', unitId: 'science-IV-cell', codes: ['Da-IV-1'], name: '顯微鏡的視野', make: levels([zoom], [centreIt], [fewer]) },
+  { id: 'scope', unitId: 'science-IV-cell', codes: ['Da-IV-1'], name: '顯微鏡的視野', make: levels([zoom, strongest], [centreIt], [fewer]) },
   { id: 'osmosis', unitId: 'science-IV-cell', codes: ['Da-IV-2'], name: '水進出細胞', make: levels([soak], [thickest], [between]) },
   { id: 'cellid', unitId: 'science-IV-cell', codes: ['Da-IV-1', 'Da-IV-2'], name: '由構造認細胞', make: levels([nameCell], [useKey], [cellClaims]) },
   { id: 'enzyme', unitId: 'science-IV-body', codes: ['Db-IV-1'], name: '酵素與溫度', make: levels([best], [tubes], [enzymeClaims]) },

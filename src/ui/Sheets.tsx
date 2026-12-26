@@ -4,6 +4,7 @@ import { levelOf } from '../engine/growth.ts';
 import type { SaveData } from '../save/types.ts';
 import type { Overlay } from './flow.ts';
 import { Choices } from './Quiz.tsx';
+import type { Wait } from './useNotice.ts';
 import type { Play } from './usePlay.ts';
 
 export function Survey({ play: { shelf: { act }, notice: { cheer }, show }, o }: { play: Play; o: Extract<Overlay, { kind: 'survey' }> }) {
@@ -25,9 +26,9 @@ export const Closed = ({ zone, onClose }: { zone: Zone; onClose: () => void }) =
     <blockquote>{zone.closed ?? '前面的路還沒有開。先把手邊的事做完，再回來看看。'}</blockquote>
     <button type="button" className="go" onClick={onClose}>往回走</button></section>;
 
-export const Waiting = ({ retry, onLater }: { /** 下載失敗了才有 */ retry: (() => void) | null; onLater: () => void }) =>
+export const Waiting = ({ wait: { retry, gone, why }, onLater }: { /** 下載失敗了才有 retry */ wait: Wait; onLater: () => void }) =>
   <section className="sheet low top" role="status">{retry
-    ? <><h2>這一頁還沒送到</h2><p>網路好像斷了。你的進度都還在。</p><div className="row"><button type="button" className="quiet" onClick={onLater}>等一下再說</button>
+    ? <><h2>這一頁還沒送到</h2><p>{gone ? '不是網路的問題，是遊戲少了一份檔案。你的進度都還在。請把這一頁拍下來，拿給大人看。' : '網路好像斷了。你的進度都還在。'}</p>{why && <small className="serial">{why}</small>}<div className="row"><button type="button" className="quiet" onClick={onLater}>等一下再說</button>
         <button type="button" className="go" onClick={retry}>再試一次</button></div></>
     : <p>翻到下一頁……</p>}</section>;
 

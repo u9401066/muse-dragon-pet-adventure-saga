@@ -15,7 +15,7 @@ const DATES = ['春分', '夏至', '秋分', '冬至'], TILT = [0, 23.4, 0, -23.
 /** 四個節氣的日出日落；中午的時刻每一天差一點點 */
 const year = (r: Rng) => { const lat = r.n(18, 46); return TILT.map((t) => { const long = daylight(lat, t), noon = 720 + r.n(-8, 8), rise = Math.round(noon - long / 2); return { rise, set: rise + long, long }; }); };
 const dayLong: Make = (r) => {
-  const y = year(r), k = r.n(0, 3), night = r.n(0, 1) === 1, { rise, set, long } = y[k]!, a = night ? 1440 - long : long;
+  const y = year(r), k = r.of([0, 1, 1, 1, 3, 3, 3]), night = r.n(0, 1) === 1, { rise, set, long } = y[k]!, a = night ? 1440 - long : long;
   return { q: `這是一座山城某一天的紀錄：太陽 ${clock(rise)} 升起，${clock(set)} 落下。這一天的${night ? '夜晚' : '白天'}一共有多長？`, a, w: [night ? long : 1440 - long, set - 720, a + 60, a - 60, a + 40], f: hm, s: `從 ${clock(rise)} 到 ${clock(set)}，白天是${hm(long)}。${night ? `一天有 24 小時，減掉白天，夜晚是${hm(a)}。` : ''}借 1 小時要當成 60 分，不是 100 分。` };
 };
 const whichDate: Make = (r) => {
@@ -25,7 +25,7 @@ const whichDate: Make = (r) => {
 /** 六月的紀錄看得出誰在比較北邊，再推到十二月 */
 const farNorth: Make = (r) => {
   const lats = r.mix([5, 11, 17, 23, 29, 35, 41, 47, 53].map((x) => x + r.n(0, 3))).slice(0, 4), names = r.mix(['石城', '霧港', '月鎮', '鐘堡', '白塔', '長橋']).slice(0, 4), june = lats.map((l) => daylight(l, 23.4)), most = r.n(0, 1) === 1, at = only(lats, !most)!, trap = only(lats, most)!, kind = r.n(0, 1);
-  return { q: `四個地方都在赤道以北。越往北，夏天的白天越長，冬天的白天越短。表是 6 月某一天的白天有多長，${kind ? `哪一個地方最${most ? '靠近赤道' : '北邊'}` : `到了 12 月，哪裡的白天最${most ? '長' : '短'}`}？`, a: names[at]!, w: others(r, names, names[at]!, [names[trap]!]), figure: table([['', ...names], ['白天', ...june.map((x) => clock(x))]], '6 月某一天的白天（時:分）'), s: `6 月時${names[at]}的白天最${most ? '短' : '長'}，表示它最${most ? '靠近赤道' : '北邊'}${kind ? '' : `，到了 12 月就反過來，白天最${most ? '長' : '短'}`}。${kind ? `白天越長，位置越北，不要看反` : `不能直接拿 6 月的長短當成 12 月的`}。` };
+  return { q: `四個地方都在赤道以北。越往北，夏天的白天越長，冬天的白天越短。表是 6 月某一天的白天有多長，${kind ? `哪一個地方${most ? '最靠近赤道' : '在最北邊'}` : `到了 12 月，哪裡的白天最${most ? '長' : '短'}`}？`, a: names[at]!, w: others(r, names, names[at]!, [names[trap]!]), figure: table([['', ...names], ['白天', ...june.map((x) => clock(x))]], '6 月某一天的白天（時:分）'), s: `6 月時${names[at]}的白天最${most ? '短' : '長'}，表示它${most ? '最靠近赤道' : '在最北邊'}${kind ? '' : `，到了 12 月就反過來，白天最${most ? '長' : '短'}`}。${kind ? `白天越長，位置越北，不要看反` : `不能直接拿 6 月的長短當成 12 月的`}。` };
 };
 
 // ── 月相 ─────────────────────────────────
@@ -41,7 +41,7 @@ const weeksOn: Make = (r) => {
   const p = r.n(0, 7), n = r.n(1, 3), end = (p + n * 2) % 8, sun = r.of(['left', 'right'] as const), name = r.of(FOUR);
   return { q: `${SKY}，大約 4 個星期轉一圈。月球今天在${name}的位置，大約再過 ${n} 個星期，會看到什麼樣的月亮？`, a: PHASES[end]!, w: [PHASES[(p - n * 2 + 8) % 8]!, PHASES[p]!, ...r.mix([(p + 4) % 8, (end + 4) % 8, (end + 2) % 8]).map((x) => PHASES[x]!)], figure: orbit(sun, [{ at: p, name }]), s: `今天看到的是「${PHASES[p]}」。1 個星期大約轉四分之一圈，${n} 個星期${n === 1 ? '逆時針轉四分之一圈' : `逆時針轉${n === 2 ? '半圈' : '四分之三圈'}`}，就會看到「${PHASES[end]}」。轉錯方向，左右就會相反。` };
 };
-const LOOK = ['看不見月亮', '只有右邊細細一彎亮', '剛好右半邊亮', '只有左邊細細一點暗', '整個圓圓的都亮', '只有右邊細細一點暗', '剛好左半邊亮', '只有左邊細細一彎亮'];
+const LOOK = ['完全看不見', '只有右邊細細一彎亮', '剛好右半邊亮', '只有左邊細細一點暗', '整個圓圓的都亮', '只有右邊細細一點暗', '剛好左半邊亮', '只有左邊細細一彎亮'];
 const whereMoon: Make = (r) => {
   const p = r.n(0, 7), mirror = (8 - p) % 8, spots = r.mix([p, ...[...new Set([mirror, (p + 4) % 8, ...r.mix([0, 1, 2, 3, 4, 5, 6, 7])])].filter((x) => x !== p).slice(0, 3)]), at = spots.indexOf(p), sun = r.of(['left', 'right'] as const);
   return { q: `${SKY}。有一天在北半球抬頭看，月亮${LOOK[p]}。這時候月球在圖上的哪一個位置？`, a: FOUR[at]!, w: others(r, FOUR, FOUR[at]!), figure: orbit(sun, spots.map((x, i) => ({ at: x, name: FOUR[i]! }))), s: p === 0 || p === 4 ? `${HINT[p]}，所以月球在${FOUR[at]}。另一邊的位置剛好相反。` : `從新月的位置起，逆時針轉半圈以前，亮的部分在右邊；過了滿月，亮的部分在左邊。${LOOK[p]}，對到${FOUR[at]}。` };
@@ -109,9 +109,9 @@ const fairCoil: Make = (r) => {
   return { q: `四個電磁鐵的做法如表。想知道「${want}」會不會影響磁力，應該比較哪兩個？`, a: duo(TWOS[at]!), w: others(r, TWOS.map(duo), duo(TWOS[at]!), [duo(trap)]), figure: coilTable(list), s: `只有${duo(TWOS[at]!)}除了${want}以外都相同。${duo(trap)}連${diff(list[trap[0]]!, list[trap[1]]!).filter((x) => x !== want).join('和')}也不一樣，就算結果不同，也說不出是哪一個造成的。` };
 };
 const guess: Make = (r) => {
-  const k = r.n(1, 5), t = r.of([20, 40]), c = r.n(1, 2), base = { turns: t, cells: c, core: '鐵釘' }, list: Coil[] = [base, { ...base, turns: t * 2 }, { ...base, cells: c * 2 }], n = r.of([3, 4]), more = r.n(0, 1) === 1, goal: Coil = more ? { ...base, turns: t * n, cells: c } : { ...base, turns: t * 2, cells: c * 2 }, a = lift(goal, k);
+  const m = r.n(2, 12), t = r.of([10, 20, 25, 30, 40, 50]), c = r.n(1, 2), base = { turns: t, cells: c, core: '鐵釘' }, list: Coil[] = [base, { ...base, turns: t * 2 }, { ...base, cells: c * 2 }], n = r.of([3, 4, 5]), more = r.n(0, 1) === 1, goal: Coil = more ? { ...base, turns: t * n, cells: c } : { ...base, turns: t * 2, cells: c * 2 }, a = more ? m * n : m * 4;
   if (a > 60) return null;
-  return { q: `三個電磁鐵中間都放鐵釘，結果如表。照這個規律，改成 ${goal.turns} 圈、${goal.cells} 個電池，大約能吸起幾個迴紋針？`, a, w: [lift(list[1]!, k), lift(base, k) + (more ? n : 4), a + k, a - k, a * 2], u: '個', figure: coilTable(list, list.map((x) => lift(x, k))), s: `圈數變 2 倍，吸起的也變 2 倍；電池變 2 倍也是。和甲比，${more ? `圈數是 ${n} 倍，${lift(base, k)} × ${n} = ${a}（個）` : `圈數和電池都變 2 倍，${lift(base, k)} × 2 × 2 = ${a}（個）`}。` };
+  return { q: `三個電磁鐵中間都放鐵釘，結果如表。照這個規律，改成 ${goal.turns} 圈、${goal.cells} 個電池，大約能吸起幾個迴紋針？`, a, w: [m * 2, m + (more ? n : 4), a + m, a - m, a * 2], u: '個', figure: coilTable(list, [m, m * 2, m * 2]), s: `圈數變 2 倍，吸起的也變 2 倍；電池變 2 倍也是。和甲比，${more ? `圈數是 ${n} 倍，${m} × ${n} = ${a}（個）` : `圈數和電池都變 2 倍，${m} × 2 × 2 = ${a}（個）`}。` };
 };
 const coilClaims: Make = (r) => {
   const list = coils(r), k = r.n(2, 4);
@@ -121,8 +121,8 @@ const coilClaims: Make = (r) => {
 };
 
 export const GRADE6A: readonly Skill[] = [
-  { id: 'season', unitId: 'science-III-earth', codes: ['INc-III-1'], name: '四季的晝夜長短', make: levels([dayLong], [whichDate], [farNorth]) },
-  { id: 'phase', unitId: 'science-III-earth', codes: ['INd-III-1'], name: '月相與月球的位置', make: levels([seeNow], [weeksOn], [whereMoon]) },
+  { id: 'season', unitId: 'science-III-earth', codes: ['INc-III-13'], name: '四季的晝夜長短', make: levels([dayLong], [whichDate], [farNorth]) },
+  { id: 'phase', unitId: 'science-III-earth', codes: ['INc-II-10'], name: '月相與月球的位置', make: levels([seeNow], [weeksOn], [whereMoon]) },
   { id: 'lever', unitId: 'science-6-machine', codes: ['INb-III-4'], name: '槓桿的平衡', make: levels([unknown], [whichWay], [twoLoads]) },
   { id: 'gear', unitId: 'science-6-machine', codes: ['INb-III-4'], name: '齒輪怎麼轉', make: levels([spin], [turns], [swapGear]) },
   { id: 'coil', unitId: 'science-6-magnet', codes: ['INe-III-10'], name: '電磁鐵的磁力', make: levels([fairCoil], [guess], [coilClaims]) },

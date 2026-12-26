@@ -9,10 +9,10 @@ import type { Make, Rng, Skill } from './mathgen-core.ts';
 const LAMPS = FOUR.map((n) => `${n}燈`);
 const ASIDE = '能量不會憑空消失，只是換成別的樣子';
 const lost: Make = (r) => {
-  const [name, use, rest] = r.of([['燈泡', '光', '熱'], ['電風扇', '轉動的動能', '熱和聲音'], ['火車頭', '前進的動能', '熱和聲音'], ['水車', '轉動的動能', '熱和聲音'], ['電鍋', '煮飯用的熱', '散到空氣裡的熱']] as const), all = r.n(4, 20) * 10, good = r.n(1, 9) * all / 10, a = all - good, ask = r.n(0, 1) === 1;
+  const [name, use, rest] = r.of([['一顆燈泡', '光', '熱'], ['一臺電風扇', '轉動的動能', '熱和聲音'], ['一列火車', '前進的動能', '熱和聲音'], ['一座水車', '轉動的動能', '熱和聲音'], ['一個電鍋', '煮飯用的熱', '散到空氣裡的熱']] as const), all = r.n(4, 20) * 10, good = r.n(1, 9) * all / 10, a = all - good, ask = r.n(0, 1) === 1;
   if (good === a) return null;
-  return ask ? { q: `一個${name}用掉 ${all} 份能量，其中 ${good} 份變成${use}，其他都變成${rest}。變成${rest}的有幾份？`, a, w: [good, all + good, all, a + 10, a - 10], u: '份', s: `${ASIDE}，變出來的合起來還是 ${all} 份：${all} − ${good} = ${a}（份）。沒有變成${use}的部分並沒有不見。` }
-    : { q: `一個${name}有 ${good} 份能量變成${use}，${a} 份變成${rest}，沒有變成別的。它一共用掉幾份能量？`, a: all, w: [Math.abs(good - a), good, a, all + 10, all - 10], u: '份', s: `${ASIDE}，用掉的就是變出來的合起來：${good} + ${a} = ${all}（份）。變成${rest}的也要算進去。` };
+  return ask ? { q: `${name}用掉 ${all} 份能量，其中 ${good} 份變成${use}，其他都變成${rest}。變成${rest}的有幾份？`, a, w: [good, all + good, all, a + 10, a - 10], u: '份', s: `${ASIDE}，變出來的合起來還是 ${all} 份：${all} − ${good} = ${a}（份）。沒有變成${use}的部分並沒有不見。` }
+    : { q: `${name}有 ${good} 份能量變成${use}，${a} 份變成${rest}，沒有變成別的。它一共用掉幾份能量？`, a: all, w: [Math.abs(good - a), good, a, all + 10, all - 10], u: '份', s: `${ASIDE}，用掉的就是變出來的合起來：${good} + ${a} = ${all}（份）。變成${rest}的也要算進去。` };
 };
 const lamps = (r: Rng) => { const use = FOUR.map(() => r.n(2, 12) * 5), pct = FOUR.map(() => r.n(1, 9) * 10), light = use.map((u, i) => (u * pct[i]!) / 100); return light.some((x) => x !== Math.floor(x)) ? null : { use, pct, light, heat: use.map((u, i) => u - light[i]!) }; };
 const brightest: Make = (r) => {
@@ -42,6 +42,13 @@ const blowing: Make = (r) => {
   if ((k === 1 && b.side < 0) || (k === 3 && b.side > 0)) return null;
   return { q: '圖的上方是北方。風大致由氣壓高的地方，吹向氣壓低的地方。看這張天氣圖，甲地的風大致怎麼吹？', a, w: others(r, BLOW, a, [BLOW[b.high ? k : (k + 2) % 4]!]), figure: rings(b.list, [{ name: '甲', x: p.x, y: p.y }], '百帕'), s: `最裡面的線是 ${b.list[4]!.h}，外面的線是 ${b.list[0]!.h}，中間的氣壓比較${b.high ? '高' : '低'}，風${b.high ? '往外' : '往裡'}吹。甲地在中心的${where}邊，所以${a}。` };
 };
+/** 反過來問：四個方位各放一個地方，哪裡吹的是這種風 */
+const blownAt: Make = (r) => {
+  const b = isobars(r), loose = b.side > 0 ? 3 : 1, order = r.mix([0, 1, 2, 3]), at = r.n(0, 3), k = order[at]!, a = BLOW[b.high ? (k + 2) % 4 : k]!;
+  // 數字寫在線比較疏的那一邊，那裡的點往上移一點，才不會疊在一起
+  const spots = order.map((x) => amid(b.list, 1, AROUND[x]![1] + (x === loose ? b.side * 0.35 : 0)));
+  return { q: `圖的上方是北方。風大致由氣壓高的地方，吹向氣壓低的地方。看這張天氣圖，哪一個地方的風大致${a}？`, a: `${FOUR[at]}地`, w: others(r, FOUR.map((n) => `${n}地`), `${FOUR[at]}地`, [`${FOUR[order.indexOf((k + 2) % 4)]}地`]), figure: rings(b.list, spots.map((s, i) => ({ name: FOUR[i]!, x: s.x, y: s.y })), '百帕'), s: `最裡面的線是 ${b.list[4]!.h}，外面的線是 ${b.list[0]!.h}，中間的氣壓比較${b.high ? '高' : '低'}，風${b.high ? '往外' : '往裡'}吹。${FOUR[at]}地在中心的${AROUND[k]![0]}邊，風大致${a}。` };
+};
 const windiest: Make = (r) => {
   const b = isobars(r), strong = r.n(0, 1) === 1, pick = uneven(r, b.list, strong);
   if (!pick) return null;
@@ -51,7 +58,7 @@ const windiest: Make = (r) => {
 
 // ── 多次測量 ──────────────────────────────
 
-const THINGS = [['桌子的長度', '公分', 90, 160], ['溪水流過木橋的時間', '秒', 20, 60], ['一袋豆子的重量', '公克', 200, 400], ['一瓶藥水的體積', '毫升', 100, 300]] as const;
+const THINGS = [['桌子的長度', '公分', 90, 160], ['紙船漂過木橋下的時間', '秒', 20, 60], ['一袋豆子的重量', '公克', 200, 400], ['一瓶藥水的體積', '毫升', 100, 300]] as const;
 const meanOf: Make = (r) => {
   const [what, unit, lo, hi] = r.of(THINGS), n = r.of([3, 5]), a = r.n(lo, hi), off = Array.from({ length: n }, () => r.n(-3, 3)), v = off.map((d) => a + d), sorted = [...v].sort((x, y) => x - y);
   if (sum(off) !== 0 || new Set(v).size < 3) return null;
@@ -60,7 +67,7 @@ const meanOf: Make = (r) => {
 const dropBad: Make = (r) => {
   const [what, unit, lo, hi] = r.of(THINGS), a = r.n(lo, hi), off = [0, 1, 2, 3].map(() => r.n(-2, 2)), slip = r.of([-1, 1]) * (r.n(2, 4) * 10), v = [...off.map((d) => a + d), a + slip], shown = r.mix(v), all = sum(v) / 5;
   if (a + slip < 5 || sum(off) !== 0 || new Set(off).size < 2 || all !== Math.floor(all)) return null;
-  return { q: `${r.who()}量${what} 5 次，得到 ${shown.join('、')} ${unit}，後來發現有一次把刻度看錯了。去掉那一次再平均，結果是幾${unit}？`, a, w: [all, a + slip, a + 1, a - 1, all + 1], u: unit, s: `${a + slip} 和其他四次差很多，是看錯的那一次。去掉以後，${v.slice(0, 4).join(' + ')} = ${a * 4}，${a * 4} ÷ 4 = ${a}（${unit}）。把看錯的也算進去，結果會偏${slip > 0 ? '大' : '小'}。` };
+  return { q: `${r.who()}量${what} 5 次，得到 ${shown.join('、')} ${unit}，後來發現有一次讀錯了數字。去掉那一次再平均，結果是幾${unit}？`, a, w: [all, a + slip, a + 1, a - 1, all + 1], u: unit, s: `${a + slip} 和其他四次差很多，是讀錯的那一次。去掉以後，${v.slice(0, 4).join(' + ')} = ${a * 4}，${a * 4} ÷ 4 = ${a}（${unit}）。把讀錯的也算進去，結果會偏${slip > 0 ? '大' : '小'}。` };
 };
 const steadiest: Make = (r) => {
   const real = r.n(150, 400), who = r.people(4), rows = who.map(() => { const off = r.n(-6, 6), wide = r.n(1, 8); return [0, 1, 2].map(() => real + off + r.n(-wide, wide)); }), span = rows.map((x) => Math.max(...x) - Math.min(...x)), mean = rows.map((x) => sum(x) / 3), far = mean.map((m) => Math.abs(m - real)), close = r.n(0, 1) === 1, at = only(close ? far : span, false), trap = only(close ? span : far, false);
@@ -76,7 +83,7 @@ const LEVEL = [['青草', '麥子', '橡實', '樹葉'], ['蚱蜢', '毛蟲', '�
 interface Net { nodes: string[]; links: [string, string][]; food: (n: string) => string[]; figure: string }
 /** 每一排由下往上：植物、吃植物的、吃蟲的、吃肉的 */
 const net = (r: Rng): Net | null => {
-  const animals: string[] = [...r.mix(LEVEL[1]).slice(0, 3), r.of(LEVEL[2]), ...r.mix(LEVEL[3]).slice(0, 2)], plants: string[] = LEVEL[0].filter((p) => animals.some((a) => EATS[a]!.includes(p))).slice(0, 3), rows = [plants, animals.slice(0, 3), animals.slice(3, 4), animals.slice(4)], nodes = [...plants, ...animals];
+  const animals: string[] = [...r.mix(LEVEL[1]).slice(0, 3), r.of(LEVEL[2]), ...r.mix(LEVEL[3]).slice(0, 2)], plants: string[] = r.mix(LEVEL[0]).filter((p) => animals.some((a) => EATS[a]!.includes(p))).slice(0, 3), rows = [plants, animals.slice(0, 3), animals.slice(3, 4), animals.slice(4)], nodes = [...plants, ...animals];
   const links = animals.flatMap((a) => EATS[a]!.filter((f) => nodes.includes(f)).map((f) => [f, a] as [string, string])), food = (n: string) => links.filter(([, a]) => a === n).map(([f]) => f);
   if (animals.some((a) => !food(a).length) || plants.length < 2) return null;
   const at = [rows[0]!.map((_, i) => 46 + (i * 180) / Math.max(1, rows[0]!.length - 1)), [50, 150, 250], [306], [100, 220]], y = [168, 114, 62, 20], spots = rows.flatMap((row, k) => row.map((name, i) => ({ name, x: at[k]![i]!, y: y[k]! })));
@@ -120,8 +127,10 @@ const bond: Make = (r) => {
   const k = r.n(0, 3), { alone, both } = pair(r, k), [x, y] = r.mix(LIFE) as [string, string], say = (i: number) => `${[x, y][i]}一起養時${both[i]! > alone[i]! ? '長得更多' : both[i]! < alone[i]! ? '長得更少' : '沒有差別'}`;
   return { q: `把${x}和${y}分開養，再放在一起養，一個月後各長大多少如表。照這個結果，牠們最可能是哪一種關係？`, a: BOND[k]!, w: others(r, BOND, BOND[k]!), figure: table([['', '分開養', '一起養'], [x, `${alone[0]} 公克`, `${both[0]} 公克`], [y, `${alone[1]} 公克`, `${both[1]} 公克`]]), s: `${say(0)}，${say(1)}。${MEAN[k]}，叫做${BOND[k]}。要把兩種生物都和自己分開養的時候比。` };
 };
+/** 寄生的那一組，讓大的受害、小的得到好處，才像真的寄生 */
+const hosted = (p: ReturnType<typeof pair>, k: number): ReturnType<typeof pair> => (k === 2 && p.both[0]! > p.alone[0]! ? { alone: [...p.alone].reverse(), both: [...p.both].reverse() } : p);
 const whichBond: Make = (r) => {
-  const ks = r.mix([0, 1, 2, 3]), at = r.n(0, 3), k = ks[at]!, sets = ks.map((x) => pair(r, x)), names = FOUR.map((n) => `${n}組`);
+  const ks = r.mix([0, 1, 2, 3]), at = r.n(0, 3), k = ks[at]!, sets = ks.map((x) => hosted(pair(r, x), x)), names = FOUR.map((n) => `${n}組`);
   return { q: `四組生物各有大小兩隻，表裡是一起養比分開養多長或少長幾公克。哪一組的關係最像${BOND[k]}？`, a: names[at]!, w: others(r, names, names[at]!), figure: table([['', '大的', '小的'], ...sets.map(({ alone, both }, i) => [names[i]!, ...both.map((b, j) => { const d = b - alone[j]!; return d ? `${d > 0 ? '多' : '少'} ${Math.abs(d)} 公克` : '一樣'; })])]), s: `${BOND[k]}是${MEAN[k]}，只有${names[at]}符合。${names[(at + 1) % 4]}是${BOND[ks[(at + 1) % 4]!]}，因為${MEAN[ks[(at + 1) % 4]!]}。` };
 };
 const apart: Make = (r) => {
@@ -133,7 +142,7 @@ const apart: Make = (r) => {
 
 export const GRADE6B: readonly Skill[] = [
   { id: 'energy', unitId: 'science-6-magnet', codes: ['INa-III-5'], name: '能量變成什麼', make: levels([lost], [brightest], [saver]) },
-  { id: 'isobar', unitId: 'science-6-weather', codes: ['INd-III-7'], name: '天氣圖上的線', make: levels([readBar], [blowing], [windiest]) },
+  { id: 'isobar', unitId: 'science-6-weather', codes: ['INd-III-7'], name: '天氣圖上的線', make: levels([readBar], [blowing, blownAt], [windiest]) },
   { id: 'measure', unitId: 'science-6-weather', codes: ['INc-III-1', 'INc-III-4'], name: '多量幾次', make: levels([meanOf], [dropBad], [steadiest]) },
   { id: 'foodweb', unitId: 'science-6-life', codes: ['INa-III-10'], name: '食物網少一種', make: levels([whatEats], [chainOf], [vanish]) },
   { id: 'partner', unitId: 'science-6-life', codes: ['INe-III-13'], name: '共生、寄生與競爭', make: levels([bond], [whichBond], [apart]) },
