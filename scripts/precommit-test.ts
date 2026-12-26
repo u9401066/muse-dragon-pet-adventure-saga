@@ -21,7 +21,7 @@ interface Rule {
 const RULES: Rule[] = [
   { pattern: /^(src\/ui\/[Oo]pening|assets\/opening\/|tests\/opening)/, label: '開場動畫', tests: ['./tests/opening.smoke.ts'] },
   { pattern: /^src\/engine\//, label: '引擎', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts', './tests/stats.smoke.ts', './tests/zone.smoke.ts', './tests/duel.smoke.ts', './tests/save.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },
-  { pattern: /^(src\/engine\/(mathgen|gen\.ts)|tests\/mathgen)/, label: '數學出題', tests: ['./tests/mathgen.smoke.ts'] },
+  { pattern: /^(src\/engine\/(mathgen|gen[.-])|tests\/(mathgen|figure-reader))/, label: '數學出題', tests: ['./tests/mathgen.smoke.ts'] },
   { pattern: /^(src\/engine\/(sciencegen|gen[.-])|tests\/(sciencegen|figure-reader))/, label: '自然出題', tests: ['./tests/sciencegen.smoke.ts'] },
   { pattern: /^(src\/engine\/(socialgen|gen[.-])|tests\/(socialgen|figure-reader))/, label: '社會出題', tests: ['./tests/socialgen.smoke.ts'] },
   { pattern: /^(src\/engine\/(chinesegen|gen[.-])|tests\/chinesegen)/, label: '國語出題', tests: ['./tests/chinesegen.smoke.ts'] },

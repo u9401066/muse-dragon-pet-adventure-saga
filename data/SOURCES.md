@@ -164,3 +164,20 @@
 | zetria-org/curriculum | https://github.com/zetria-org/curriculum | 國中各版本章節順序，用來估計國一的學期 | MIT（同第一節） |
 
 限制：計畫樣本裡，三年級與六年級數學沒有翰林版；部分南一版社會計畫沒有列代碼。遇到版本不一致，對照表寫「各版本不同」。
+
+## 十、四、六年級與國一出題程式的查證來源（2026-12-26）
+
+題目、句子和卡片都是自寫，下列來源只用來核對事實，沒有轉載文字。
+
+| 名稱 | 連結 | 核對什麼 |
+|---|---|---|
+| 教育部《重編國語辭典修訂本》（經萌典查詢） | https://www.moedict.tw/ | 國語題的詞目、注音、部首、成語 |
+| 原住民族委員會「原住民族 16 族簡介」 | https://www.cip.gov.tw/zh-tw/tribe/grid-list/index.html | 各族的祭典、居住地與文化 |
+| 交通部觀光署「原住民慶典」 | https://www.taiwan.net.tw/m1.aspx?sNo=0001023 | 戰祭、打耳祭、矮靈祭 |
+| 全國法規資料庫《中華民國憲法》 | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=A0000001 | 五院的職權 |
+| 監察院出版品 | https://www.cy.gov.tw/ | 彈劾、糾正、審計 |
+| 臺中市文化資產處考古資料 | https://www.tchac.taichung.gov.tw/ | 牛罵頭、營埔、番仔園文化 |
+| 國立自然科學博物館館訊 | https://libknowledge.nmns.edu.tw/ | 史前文化的分期 |
+| 世界衛生組織、聯合國體系介紹 | https://www.who.int/about 、https://www.un.org/about-us/un-system | 國際組織的總部 |
+| 無國界醫生 | https://msf.hk/en/about-us/who-we-are/history-milestones | 成立的年份 |
+| 行政院「國情簡介：土地」 | https://www.ey.gov.tw/state/4447F4A951A1EC45/52515c49-bcc0-45f5-bd5f-78c22c9d3f45 | 山脈與主峰 |
