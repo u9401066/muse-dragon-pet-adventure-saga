@@ -8,7 +8,7 @@ import { SHEET_SCALE } from '../scale.ts';
  * 遮罩只用半解析度，物件相疊不會重複染黑，不需要逐幀陰影。 */
 export function buildingShade(g: CanvasRenderingContext2D, zone: Zone, textures: Phaser.Textures.TextureManager) {
   const houses = towns[zone.id]?.houses;
-  if (!houses) return;
+  if (!houses || !Object.keys(houses).length) return;
   const width = zone.rows[0]!.length * TILE, height = zone.rows.length * TILE;
   const mask = document.createElement('canvas');
   mask.width = width / 2; mask.height = height / 2;

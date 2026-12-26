@@ -1,9 +1,9 @@
-import { DRIFT, onRoute, openings, PASS, ridgeWidth, RISE, traverse } from './foothills.ts';
+import { DRIFT, hillsOf, onRoute, openings, PASS, ridgeWidth, RISE, traverse } from './foothills.ts';
 import { expect, test } from 'bun:test';
 import { files } from '../../../src/content/maps/index.ts';
 import { zoneSchema } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
-import { sceneryKeys } from '../millstone/scenery.ts';
+import { sceneryKeys, towns } from '../millstone/scenery.ts';
 import { NORTH, SIDE, outcrop, outskirts } from './terrain.ts';
 import { vistas } from './vista.ts';
 
@@ -80,5 +80,47 @@ test('長明城北面岩溝和林帶交錯，坡腳都落在不可走的兩列',
     const row = [...zone.rows[r]!].map((_,c) => outcrop(zone,c,r)!);
     expect(new Set(row.map(shape => shape.id)).size).toBeGreaterThan(3);
     expect(row.every(s => s.y <= 2*TILE && s.y >= 0)).toBe(true);
+  }
+});
+
+test('每座城都有一幅長卷，晚鐘號保留開闊海面，陸地的山腳只用本地素材', () => {
+  const zones = files.map(file => zoneSchema.parse(file));
+  const names = zones.map(z => z.id).sort();
+  expect(Object.keys(towns).sort()).toEqual(names);
+  expect(Object.keys(vistas).sort()).toEqual(names);
+  expect(new Set(Object.values(vistas).map(([url]) => url)).size).toBe(11);
+  for (const zone of zones) {
+    const keys = new Set(sceneryKeys(zone.id));
+    if (zone.water === 'sea') expect(keys.has('town-tideline')).toBe(true);
+    if (!zone.water && zone.rows.some(row => row.includes('~'))) {
+      for (const bank of ['a', 'b', 'c']) expect(keys.has('town-bank-' + bank)).toBe(true);
+    }
+    if (zone.ground === 'snow') expect(keys.has('town-fir-snow')).toBe(true);
+    const ridge = hillsOf(zone);
+    if (zone.id === 'evening-bell') {
+      expect(ridge).toBeUndefined();
+      continue;
+    }
+    expect(ridge).toBeDefined();
+    expect(Math.ceil(ridgeWidth(zone)*1.5)).toBeLessThanOrEqual(4096);
+    for (const key of [...ridge!.roofs, ...ridge!.trees, ridge!.rocks]) {
+      if (key) expect(keys.has('town-' + key)).toBe(true);
+    }
+  }
+});
+
+test('全區主路兩側留出淨寬，路南的岩塊和矮灌木不蓋到路心', () => {
+  const lane = (t?: string) => t === '=' || t === ':' || t === 'B';
+  for (const zone of files.map(file => zoneSchema.parse(file))) {
+    for (const [r, row] of zone.rows.entries()) for (const [c,t] of [...row].entries()) {
+      if (t !== '#' && t !== 'T') continue;
+      const {x, y, width, id} = outcrop(zone, c, r)!;
+      if (lane(row[c-1])) expect(x - width/2).toBeGreaterThanOrEqual(c*TILE - 6);
+      if (lane(row[c+1])) expect(x + width/2).toBeLessThanOrEqual((c+1)*TILE + 6);
+      if (lane(zone.rows[r-1]?.[c])) {
+        const height = width * (towns[zone.id]!.ledges?.some(k => k === id) ? .56 : 1);
+        expect(y - height).toBeGreaterThanOrEqual(r*TILE);
+      }
+    }
   }
 });
