@@ -1,5 +1,5 @@
 /** 搬存檔：複製成一段文字，到別的手機或網址貼上。原來那一本不會消失 */
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { levelOf, STAGE_NAME } from '../engine/growth.ts';
 import { packSave, unpackSave } from '../save/carry.ts';
 import type { SaveData } from '../save/types.ts';
@@ -8,12 +8,12 @@ import type { Slot } from './Title.tsx';
 export function Carry({ slots, onTake, onBack }: { slots: readonly Slot[]; /** 放進空位；存不進去時回報 false */ onTake: ((slot: number, save: SaveData) => Promise<boolean>) | null; onBack: () => void }) {
   const [code, setCode] = useState<{ slot: number; text: string; copied: boolean } | null>(null), [paste, setPaste] = useState(''), [said, setSaid] = useState<{ good: boolean; text: string } | null>(null), [busy, setBusy] = useState(false);
   const box = useRef<HTMLTextAreaElement>(null), empty = slots.findIndex((s) => s === null);
+  useEffect(() => { if (code && !code.copied) { box.current?.focus(); box.current?.select(); } }, [code]);
   const copy = async (slot: number, save: SaveData) => {
     const text = await packSave(save);
     // 有些網頁不准程式直接複製，這時把整段反白，讓人自己按複製
     const copied = await (navigator.clipboard?.writeText(text) ?? Promise.reject(new Error('不能複製'))).then(() => true, () => false);
     setCode({ slot, text, copied }); setSaid(null);
-    if (!copied) requestAnimationFrame(() => { box.current?.focus(); box.current?.select(); });
   };
   const take = async () => {
     if (!onTake || empty < 0) return;
