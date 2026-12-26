@@ -1,7 +1,7 @@
 /** 現在該做什麼：目標、標記、線索與下一站。只從存檔推算，不碰畫面 */
 import type { Quest, Zone, ZoneObject } from '../content/schema.ts';
 import { objectsOf, present } from '../engine/map.ts';
-import { absent } from '../engine/company.ts';
+import { absent, apart } from '../engine/company.ts';
 import { TABLE, shutOn } from '../engine/closing.ts';
 import { activeTraces, leaveTraces, kingdomShare, shareOf, stageOf } from '../engine/trace.ts';
 import { questZones } from '../content/catalog.ts';
@@ -107,6 +107,8 @@ export function boardOf(save: SaveData, here: string) {
   return {
     /** 書闔上了，或整本讀完了：想回桌邊時才去 */
     table: shut || p.story[TABLE.quest]?.ending ? TABLE.quest : undefined, shut: !!shut,
+    /** 旅伴不在身邊，先收著的委託有幾件 */
+    resting: apart(p) ? side.filter((q) => { const s = p.story[q.questId]; return s && !s.ending && (s.beat > 0 || s.at); }).length : null,
     now: taken.find((t) => t.id === following) ?? main, main, following, taken: taken.filter((t) => t.id !== following), open,
     /** 走到一半、不是下一站的主線 */
     halfway: route.filter((z) => z.id !== heading?.id && begun(z) && !(shut && z.id === zoneOfTable())).flatMap((z) => { const t = actTask(z, p); return t ? [t] : []; }),

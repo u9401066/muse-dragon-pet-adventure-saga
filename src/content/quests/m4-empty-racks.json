@@ -80,6 +80,7 @@
       ]
     }
   ],
+  "leaves": ["apprentice", "old-penman"],
   "changes": [
     {
       "object": "drying-frame",

@@ -1,9 +1,9 @@
-/** Smoke／edge：四首曲子的樂譜資料，以及沒有聲音裝置時不丟錯（docs/audio.md） */
+/** Smoke／edge：六首曲子的樂譜資料，以及沒有聲音裝置時不丟錯（docs/audio.md） */
 import { describe, expect, test } from 'bun:test';
 import { sound, SFX_NAMES } from '../src/ui/audio.ts';
 import { barsOf, compile, pitchOf, SCORES, songBeats, spread, type SongName, type Voice } from '../src/ui/audio-songs.ts';
 
-const RANGE: Record<Exclude<Voice, 'drum'>, [string, string]> = { lute: ['G2', 'A5'], harp: ['G2', 'C6'], flute: ['G4', 'C6'], organ: ['G2', 'E4'] };
+const RANGE: Record<Exclude<Voice, 'drum'>, [string, string]> = { lute: ['G2', 'A5'], harp: ['G2', 'C6'], flute: ['G4', 'C6'], organ: ['G2', 'E4'], strings: ['G2', 'C6'], reed: ['G3', 'C6'], brass: ['G2', 'C6'] };
 
 describe('smoke：曲子', () => {
   for (const [name, song] of Object.entries(SCORES)) {

@@ -1,12 +1,13 @@
 /** Smoke：同一件事不會演兩次（docs/trigger.md）。整部作品每一段都走過，走完馬上再碰一次同一個地方 */
 import { describe, expect, test } from 'bun:test';
 import { objectsOf } from '../src/engine/map.ts';
-import { has } from '../src/engine/quest.ts';
+import { apart } from '../src/engine/company.ts';
+import { has, nextTale, stateOf, trackedOf } from '../src/engine/quest.ts';
 import { land, turnOf } from '../src/engine/retell.ts';
 import { calmedIn, mayEnd, mayMark, momentsOf, playable, scriptAt } from '../src/engine/trigger.ts';
 import { apply, type GameAction } from '../src/save/actions.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
-import { aimsOf, viewOf } from '../src/ui/aims.ts';
+import { aimsOf, boardOf, viewOf } from '../src/ui/aims.ts';
 import { content, quests, scriptOf, zones } from '../src/ui/content.ts';
 import '../src/ui/packs-all.ts';
 
@@ -100,4 +101,17 @@ test('進度只能停在這一段或往前一段；走完的不再從頭演', ()
   expect([1, 2, 3].map((b) => mayMark(at(2, 'x'), b))).toEqual([false, true, false]);
   expect([mayEnd(undefined), mayEnd(at(2)), mayEnd(at(2, 'x')), mayEnd({ ...at(2, 'x'), at: 'z01' }), mayEnd({ ...at(2, 'x'), again: {} })]).toEqual([true, true, false, true, true]);
   expect([playable(undefined), playable(at(2)), playable(at(2, 'x'))]).toEqual([true, true, false]);
+});
+
+test('旅伴不在身邊的那幾幕：委託和路邊故事先收著，進度不動，人回來了接著做', () => {
+  const s = defaultSave('測', 7, NOW), p = s.progress, side = quests.find((q) => q.thread !== 'main' && q.beats.length > 1)!, end = { beat: 9, at: null, ending: 'x', turns: [] };
+  for (const [after, until] of [['m6-fold-corner', 'm6-beside-the-gate'], ['m7-fog-bell-silent', 'm7-read-the-road'], ['m7-close-from-outside', 'm7-pick-up-the-pen']] as const) {
+    p.story = { [side.questId]: { beat: 1, at: null, ending: null, turns: [] } }; p.tracked = side.questId;
+    expect([apart(p), stateOf(side, p), boardOf(s, 'millstone').resting]).toEqual([false, 'taken', null]);
+    p.story[after] = end;
+    expect([apart(p), stateOf(side, p), trackedOf(quests, p), nextTale([{ id: 'w3-x' }], p), boardOf(s, 'millstone').resting]).toEqual([true, 'hidden', undefined, null, 1]);
+    expect(zones.flatMap((z) => momentsOf(quests, z, p, zones)).some((m) => quests.find((q) => q.questId === m.script)?.thread !== 'main' && !zones.some((z) => z.story === m.script))).toBe(false);
+    p.story[until] = end;
+    expect([stateOf(side, p), p.story[side.questId]!.beat]).toEqual(['taken', 1]);
+  }
 });

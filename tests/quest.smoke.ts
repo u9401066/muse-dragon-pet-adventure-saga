@@ -6,6 +6,7 @@ import { itemFileSchema, foeFileSchema, questSchema, storyChapterSchema, zoneSch
 import { isBlocked, objectsOf, present, reachable, roomZone, routeTo, safePosition, standTiles, step, TILE } from '../src/engine/map.ts';
 import { atEnd, clarity, loudness, printsAlong } from '../src/engine/trail.ts';
 import { passed, sealed, turnTo, unfinished, volumeOf, actOf, changedTalk, dress, evidenceOf, has, closedTo, nextStop, onOffer, partsDone, AT_ONCE, stateOf, trackedOf } from '../src/engine/quest.ts';
+import { apart } from '../src/engine/company.ts';
 import { scriptAt } from '../src/engine/trigger.ts';
 import { defaultSave } from '../src/save/types.ts';
 
@@ -61,6 +62,7 @@ for (const q of quests) describe(`smoke：支線 ${q.questId}`, () => {
     for (const b of q.beats) expect(ids).toContain(b.object);
     for (const c of q.changes) expect([...ids, ...(q.adds ?? []).map((a) => a.id)]).toContain(c.object);
     const ends = Object.values(q.nodes).flatMap((n) => (n.type === 'ending' ? [n.endingId] : []));
+    for (const id of q.leaves ?? []) expect([...ids, ...(q.adds ?? []).map((a) => a.id)]).toContain(id);
     for (const c of q.changes) if (c.ending) expect(ends).toContain(c.ending);
     for (const [i, b] of q.beats.entries()) { expect(b.until).toBe(q.beats[i + 1]?.at); expect(walk(q.nodes, b.at).has(b.until ?? b.at)).toBe(true); }
     // 新擺上去的東西不擋路，也都碰得到
@@ -187,6 +189,8 @@ test('同一個地方最多四條支線、一人一件事；出現過的不會�
   const open = () => onOffer(quests, p).filter((q) => q.thread !== 'main' && ['open', 'taken'].includes(stateOf(q, p)));
   const seen = new Set<string>(); let before: string[] = [];
   const look = (ended?: string) => {
+    // 旅伴不在身邊的時候全部收著；before 留到人回來再比，一件也不能少
+    if (apart(p)) return expect(open()).toEqual([]);
     const now = open(), ids = now.map((q) => q.questId);
     for (const z of new Set(now.map((q) => q.zone))) {
       const here = now.filter((q) => q.zone === z);
@@ -345,3 +349,13 @@ test('支線也可以有手札小註：有來源、讀完看得到，來源都�
   expect(noted.map((q) => q.questId)).toContain('q5-across-the-street');
   for (const q of noted) for (const u of q.remark!.sources) expect(`${q.questId} ${u.startsWith('https://')}`).toBe(`${q.questId} true`);
 });
+
+test('走了的人不再站在原地；補看以前的一幕還要找他時留著', () => {
+  const p = defaultSave('測', 4).progress, zone = zones.find((z) => z.id === 'parchment-mill')!, ids = () => objectsOf(dress(zone, quests, p)).map((o) => o.id), end = { beat: 9, at: null, ending: 'x', turns: [] };
+  expect(ids()).toContain('old-penman');
+  for (const q of quests) if (q.zone === zone.id) p.story[q.questId] = { ...end };
+  expect(ids().filter((id) => ['apprentice', 'old-penman'].includes(id))).toEqual([]);
+  p.story['m4-same-word'] = { beat: scriptBeat('m4-same-word', 'old-penman'), at: null, ending: null, turns: [] };
+  expect(ids()).toContain('old-penman');
+});
+const scriptBeat = (id: string, object: string) => quests.find((q) => q.questId === id)!.beats.findIndex((b) => b.object === object);

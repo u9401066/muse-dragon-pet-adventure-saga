@@ -24,7 +24,7 @@
     "linnie": "林妮",
     "waiting-man": "喝茶的人",
     "apprentice": "諾拉",
-    "dirk": "迪爾克",
+    "dierk": "迪爾克",
     "joyi": "喬依",
     "joyi-mother": "灰頭巾的太太",
     "gelo": "葛洛",
@@ -89,7 +89,7 @@
     },
     "a03": {
       "type": "line",
-      "speaker": "dirk",
+      "speaker": "dierk",
       "text": "「請先問隔壁。」……我走了兩天！兩天！我要是想問隔壁，我在家裡問就好了！",
       "en": "\"Please ask next door first.\" I've walked for two days! Two days! If I'd wanted to ask next door, I could have stayed at home!",
       "next": "a04"
@@ -102,7 +102,7 @@
     },
     "a05": {
       "type": "line",
-      "speaker": "dirk",
+      "speaker": "dierk",
       "text": "……三塊。麥子的葉子上長了黑點，一塊傳一塊。我爸爸說燒掉，我哥哥說澆水。你就跟我說哪一個對，我好回家。",
       "en": "Three. There are black spots on the wheat, and they're going from field to field. My father says burn it. My brother says water it. Just tell me which one is right, and I'll go home.",
       "next": "a06"

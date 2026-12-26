@@ -42,7 +42,8 @@ export function Tasks({ save, here, onLead, reread, listen, onTable, onAgain }: 
     {b.halfway.map((t) => <article key={t.id} className="task"><h3><Tag t={t} />{gentleText(t.title)}</h3><p className="soft">{where(t)}，走到一半</p><p>{t.next && gentleText(t.next)}</p>{reread(t.id)}</article>)}
 
     <h3 className="head">{b.following ? '其他答應過的事' : '答應過的事'}<small>{b.taken.length} 件</small></h3>
-    {b.taken.length === 0 && <p className="soft">{b.following ? '除了正在做的這件，沒有別的了。' : '還沒有答應過誰。頭上有藍色記號的人，正想找人幫忙。'}</p>}
+    {b.resting !== null && <p className="soft">這一段路，先把眼前這件事走完。{b.resting > 0 ? `答應過的 ${b.resting} 件事都收在手札裡，做到哪裡都記著` : '別人的事先記著'}，之後再接著做。</p>}
+    {b.resting === null && b.taken.length === 0 && <p className="soft">{b.following ? '除了正在做的這件，沒有別的了。' : '還沒有答應過誰。頭上有藍色記號的人，正想找人幫忙。'}</p>}
     {b.taken.map((t) => <article key={t.id} className="task"><h3><Tag t={t} />{gentleText(t.title)}</h3><p className="soft">{where(t)}</p>
       <p>{t.note && gentleText(t.note)}</p>{t.next && <p className="next"><b>下一步</b>{gentleText(t.next)}</p>}<Steps t={t} />
       <button type="button" className="quiet small" onClick={() => lead(t)}>先做這件事</button> {reread(t.id)}</article>)}

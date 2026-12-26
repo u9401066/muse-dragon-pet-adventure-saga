@@ -1,4 +1,5 @@
 /** 支線與劇情旗標：純函式，不碰畫面（docs/story-format.md） */
+import { apart } from './company.ts';
 import type { Quest, StoryNode, Zone, ZoneObject } from '../content/schema.ts';
 import type { SaveData } from '../save/types.ts';
 
@@ -13,13 +14,15 @@ export function has(p: Pick<Progress, 'flags' | 'story'>, flag: string): boolean
 
 /** 小站上輪到哪一則：還沒聽完、條件也到了的第一則。都聽完了是 null，就在這裡歇腳 */
 export const nextTale = <T extends { id: string; needs?: readonly string[] | undefined }>(list: readonly T[], p: Pick<Progress, 'flags' | 'story'>): T | null =>
-  list.find((t) => !p.story[t.id]?.ending && (t.needs ?? []).every((f) => has(p, f))) ?? null;
+  apart(p) ? null : list.find((t) => !p.story[t.id]?.ending && (t.needs ?? []).every((f) => has(p, f))) ?? null;
 
 export type QuestState = 'hidden' | 'open' | 'taken' | 'done';
 /** open：可以接下，手札還沒有記；taken：走過第一段 */
 export function stateOf(q: Quest, p: Progress): QuestState {
   const s = p.story[q.questId];
   if (s?.ending) return 'done';
+  // 旅伴不在身邊的那幾幕，委託先收著
+  if (q.thread !== 'main' && apart(p)) return 'hidden';
   if (s && (s.beat > 0 || s.at)) return 'taken';
   return (q.needs ?? []).every((f) => has(p, f)) ? 'open' : 'hidden';
 }
@@ -122,8 +125,11 @@ export function dress(zone: Zone, quests: readonly Quest[], p: Progress): Zone {
       if (room) rooms.set(room, [...(rooms.get(room) ?? []), plain]); else town.push(plain);
     }
   }
+  // 走了的人不再站在原地；補看舊的一幕還要找他時，先讓他留著
+  const here = quests.filter((q) => q.zone === zone.id), needed = new Set(here.flatMap((q) => (stateOf(q, p) === 'done' ? [] : [beatOf(q, p)?.object])));
+  const left = new Set(here.flatMap((q) => (stateOf(q, p) === 'done' ? q.leaves ?? [] : [])).filter((id) => !needed.has(id))), stays = (o: ZoneObject) => !left.has(o.id);
   const shut = ({ door, ...o }: ZoneObject): ZoneObject => (door && !(door.needs && !has(p, door.needs)) ? { ...o, door } : o);
-  return { ...zone, objects: [...zone.objects.map(shut), ...town], rooms: zone.rooms?.map((r) => ({ ...r, objects: [...r.objects, ...(rooms.get(r.id) ?? [])] })) };
+  return { ...zone, objects: [...zone.objects.map(shut), ...town].filter(stays), rooms: zone.rooms?.map((r) => ({ ...r, objects: [...r.objects.filter(stays), ...(rooms.get(r.id) ?? [])] })) };
 }
 
 /** 完成支線之後，這個人改說什麼；後完成的蓋過先完成的 */

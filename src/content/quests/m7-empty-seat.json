@@ -23,7 +23,7 @@
     "captain": "船長",
     "innkeeper": "瑪莎",
     "man": "安諾",
-    "gus": "葛斯",
+    "guss": "葛斯",
     "bitsy": "碧琪",
     "nico": "尼可"
   },
@@ -416,7 +416,7 @@
     },
     "b06": {
       "type": "line",
-      "speaker": "gus",
+      "speaker": "guss",
       "text": "等一下！我來了！……碧琪，妳先坐好！",
       "en": "Wait! I am coming! ... Bitsy, sit down first!",
       "next": "b07"

@@ -14,3 +14,5 @@ export const ABSENCES: readonly Absence[] = [
 ];
 export const absent = (who: Mate, p: Pick<SaveData['progress'], 'story'>, list: readonly Absence[] = ABSENCES): boolean =>
   list.some((a) => a.who === who && !!p.story[a.after]?.ending && !(a.until && p.story[a.until]?.ending));
+/** 有旅伴不在身邊：委託和路邊故事都是大家一起走的，先收起來，人回來了再接著做。進度不動 */
+export const apart = (p: Pick<SaveData['progress'], 'story'>): boolean => absent('sylvie', p) || absent('dragon', p);

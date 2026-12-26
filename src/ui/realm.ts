@@ -4,6 +4,7 @@ import stationsJson from '../content/maps/kingdom-stations.json';
 import marksJson from '../content/maps/kingdom-traces.json';
 import { type RoadTrace, roadTraceSchema, stationFileSchema, waysideFileSchema, type ZoneObject } from '../content/schema.ts';
 import waysidesJson from '../content/maps/kingdom-waysides.json';
+import { apart } from '../engine/company.ts';
 import { Realm, type Pt, type Shape } from '../engine/realm.ts';
 import { activeTraces, artOf } from '../engine/trace.ts';
 import type { RoadMark, SaveData } from '../save/types.ts';
@@ -30,7 +31,7 @@ export const markObject = (t: RoadTrace): ZoneObject => ({ id: t.id, kind: t.kin
 /** 收下的旅行木章，記在旗標裡 */
 export const stampOf = (id: string) => `stamp:${id}`;
 export const taleAt = (s: SpotMark) => talesOn(kingdom.regions[s.region]!.id)[s.fork];
-export const talesIn = (p: SaveData['progress']): Tale[] => kingdom.regions.flatMap((r, region) => talesOn(r.id).flatMap((t, fork) => (t ? [{ region, fork, title: t.title, done: !!p.story[t.id]?.ending }] : [])));
+export const talesIn = (p: SaveData['progress']): Tale[] => kingdom.regions.flatMap((r, region) => talesOn(r.id).flatMap((t, fork) => (t ? [{ region, fork, title: t.title, done: !!p.story[t.id]?.ending }] : []).filter((t) => t.done || !apart(p))));
 
 /** 舊版的長路存的是「走了多遠」；換成王國地圖上的同一段路 */
 export function placeOf(pos: { zone: string; at: [number, number] } | null | undefined): [number, number] | null {

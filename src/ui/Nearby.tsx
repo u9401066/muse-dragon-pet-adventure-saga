@@ -1,6 +1,7 @@
 import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 /** 走路時底下的行動按鈕：腳邊有什麼就做什麼。鎮上看手邊的物件，大地圖上依序是影子、路旁的東西、小站、城鎮、小路 */
 import type { Zone } from '../content/schema.ts';
+import { apart } from '../engine/company.ts';
 import { TILE } from '../engine/map.ts';
 import { closedTo, nextTale } from '../engine/quest.ts';
 import { surveyQuestion } from '../engine/survey.ts';
@@ -84,6 +85,8 @@ function OnRoad({ play, save }: { play: Play; save: SaveData }) {
   const { notice: { ready }, walk, trip, story: { resume }, show } = play, { guiding, wayside, place, beside, shadow } = walk;
   const camp = place && stations.find((s) => s.name === place.name), here = zoneNamed(place?.name);
   const tale = !wayside && !place && !guiding && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
+  // 旅伴不在身邊的時候，還沒讀完的路邊故事先不開口
+  const hush = !told?.ending && apart(save.progress);
   const reread = () => { trip.mark(); show(told?.ending ? { kind: 'again', script: tale!.id } : resume(tale!.id)); };
   return <>
     {shadow && <Act up onClick={() => { walk.meet(); show({ kind: 'road', encounter: shadow }); }}>看看{gentleName(shadow.foe.id, shadow.foe.name)}的影子</Act>}
@@ -95,7 +98,7 @@ function OnRoad({ play, save }: { play: Play; save: SaveData }) {
         : <Act onClick={() => trip.enter(here)}>走進{place.name}</Act>
       : <Act onClick={() => show({ kind: 'survey', place: place.name, picked: [], q: surveyQuestion(kingdom, home, place, save.player.grade, Math.random) })}>
           {save.progress.surveyed.includes(place.name) ? '再量一次' : `測繪${place.name}`}</Act>)}
-    {tale && <Act onClick={() => ready(() => needPacks(roadPacks(kingdom.regions[beside!.region]!.id)), reread)}>
+    {tale && !hush && <Act onClick={() => ready(() => needPacks(roadPacks(kingdom.regions[beside!.region]!.id)), reread)}>
       {told?.ending ? '再讀一次' : told?.at ? '接著往下看' : '過去看看'}</Act>}
   </>;
 }
