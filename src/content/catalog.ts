@@ -1,10 +1,12 @@
 /** 自動產生，請勿手改：bun run content */
 export const lamps: readonly { grade: number; zone: string; acts: { id: string; endings: string[] }[] }[] = [
   {"grade":3,"zone":"chime-watch","acts":[{"id":"ch-g3-eleventh-chime","endings":["tap-for-eleven","cup-and-note"]},{"id":"m3-walking-griffin","endings":["griffin-told","griffin-waited"]},{"id":"m3-eleventh-ring","endings":["ribbon-cut","ribbon-untied","ribbon-loosened"]}]},
+  {"grade":4,"zone":"cloud-pasture","acts":[{"id":"ch-g4-unseen-river","endings":["nothing-to-drink"]},{"id":"m4-sunny-tomorrow","endings":["one-umbrella-short"]},{"id":"m4-dry-the-lambs","endings":["three-lambs-up"]},{"id":"m4-extra-boots","endings":["boots-oiled"]}]},
   {"grade":3,"zone":"crossroads-inn","acts":[{"id":"ch-g3-missing-sign","endings":["sixth-sign","sign-by-window"]},{"id":"m3-sign-gone","endings":["harold-own-words","cup-on-table"]},{"id":"m3-singing-road","endings":["road-ribbons","road-sung"]},{"id":"m3-eighteen-letters","endings":["fourteen-cards","note-on-row-six"]},{"id":"m3-what-to-write","endings":["board-left-blank","board-with-river","someone-lives-there"]}]},
   {"grade":5,"zone":"east-bridge","acts":[{"id":"ch-g5-river-moved","endings":["ten-years-only","ask-the-riverside"]},{"id":"m5-still-holding","endings":["all-twelve-read","soup-first"]},{"id":"m5-same-winter","endings":["what-happened-next","one-more-bowl"]}]},
   {"grade":3,"zone":"east-post","acts":[{"id":"ch-g3-never-out","endings":["tea-first","griffin-first"]},{"id":"m3-four-small-things","endings":["edge-sign","edge-bell"]}]},
   {"grade":3,"zone":"millstone","acts":[{"id":"ch-g3-millstone-wall","endings":["seventy-six","fourth-count"]},{"id":"m3-line-46","endings":["read-aloud","mill-folk"]},{"id":"m3-black-white","endings":["white-grains","ask-first"]},{"id":"m3-growing-granary","endings":["cat-bucket","long-table"]},{"id":"m3-rider-north","endings":["question-north","empty-stool"]}]},
+  {"grade":4,"zone":"old-ferry","acts":[{"id":"ch-g4-grass-boat","endings":["twenty-strokes"]}]},
   {"grade":5,"zone":"sealed-library","acts":[{"id":"ch-g5-missing-word","endings":["held-lamp","waste-basket"]},{"id":"m5-give-back-my-words","endings":["slips-go-home","book-of-doubts"]},{"id":"m5-thirty-seventh","endings":["third-paper","her-own-reply"]},{"id":"m5-not-one-wrong","endings":["open-page","ladder-first"]},{"id":"m5-airing-day","endings":["two-doors-open","key-outside"]}]},
   {"grade":5,"zone":"silent-granary","acts":[{"id":"ch-g5-silent-granary","endings":["five-cuts","cold-soup"]},{"id":"m5-snowbound","endings":["knots","ladle"]},{"id":"m5-average-sixteen","endings":["forty-lines","two-lines"]},{"id":"m5-looks-full","endings":["said-it-himself","stepped-inside"]},{"id":"m5-count-together","endings":["a-line-for-kober","open-letter"]}]},
   {"grade":3,"zone":"three-lamps-harbor","acts":[{"id":"ch-g3-harbor-bowl","endings":["lamp-at-door","dinner-at-pier"]},{"id":"m3-ship-that-waits","endings":["seasick-note","one-word-reply"]},{"id":"m3-blank-column","endings":["tags-on-quay","tags-in-box"]},{"id":"m3-fourth-post","endings":["lamps-raised","lamps-lowered"]},{"id":"m3-sixteen-years-late","endings":["saved-bed","borrowed-lamp"]}]},
@@ -18,6 +20,7 @@ export const chapters: readonly { id: string; title: string }[] = [
   {"id":"ch-g3-millstone-wall","title":"糧倉牆上的數字"},
   {"id":"ch-g3-missing-sign","title":"找回第六支路標"},
   {"id":"ch-g3-never-out","title":"找綁布條的女人"},
+  {"id":"ch-g4-grass-boat","title":"舊渡口的船停在草地上"},
   {"id":"ch-g4-unseen-river","title":"羊走到看不見的河邊"},
   {"id":"ch-g5-cliff-line","title":"那天到底有沒有打雷"},
   {"id":"ch-g5-low-tide","title":"船長沒還的燈語簿"},
