@@ -1,0 +1,621 @@
+{
+  "questId": "m4-waiting-cabinet",
+  "title": "諾拉把一櫃紙排到最後",
+  "curriculum": [
+    "數 N-4-4",
+    "社 Cb-II-1",
+    "國 Ab-II-10"
+  ],
+  "grade": 4,
+  "thread": "main",
+  "act": 5,
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "諾拉",
+  "note": "倉庫最裡面有一個櫃子，每天都會自己往後退一點點。諾拉趁大家去吃飯，小聲叫你跟她去看。",
+  "needs": [
+    "done:m4-scraped-sheep"
+  ],
+  "cast": {
+    "mill-master": "紙坊師傅",
+    "apprentice": "諾拉",
+    "paper-boy": "小學徒",
+    "old-penman": "練字的老先生"
+  },
+  "beats": [
+    {
+      "object": "waiting-cabinet",
+      "at": "a01",
+      "until": "b01",
+      "objective": "諾拉帶你去看倉庫角落的櫃子。打開來看"
+    },
+    {
+      "object": "paper-stack",
+      "at": "b01",
+      "until": "c01",
+      "objective": "去紙堆旁邊坐下，問諾拉為什麼把這一櫃排到最後面"
+    },
+    {
+      "object": "mill-master",
+      "at": "c01",
+      "objective": "有一張公文寫「大約三百人」。拿去問師傅，大約是多少"
+    }
+  ],
+  "changes": [
+    {
+      "object": "waiting-cabinet",
+      "talk": [
+        "櫃子的背已經貼著牆，不能再推了。諾拉在旁邊放了一盆花，好像它本來就應該站在那裡。"
+      ]
+    },
+    {
+      "object": "store-cat",
+      "talk": [
+        "貓搬到櫃子頂上去睡了。牠睡得很沉，尾巴剛好蓋住那張單子上的章。"
+      ]
+    },
+    {
+      "object": "mill-master",
+      "talk": [
+        "那一櫃？……還沒有排到嘛。前面的都還沒有刮完，急什麼。",
+        "你問我大約是幾個？我以前沒有想過，大約是可以問的。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "諾拉走在前面，手上抱著一疊空白的紙。她說要是有人問，就說是來放紙的。沒有人問，因為大家都在喝湯。她還是對著貓說了一遍。",
+      "en": "Nora has some paper in her arms. She talks to the cat.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我是來放紙的。……我真的是來放紙的。",
+      "en": "I am here with some paper. ... Really.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "倉庫裡很暗，舊紙一捆一捆堆到屋頂，聞起來像很久沒有打開的抽屜。你跟著她轉了三個彎，轉到最裡面的角落。",
+      "en": "It is dark inside. You go to the last corner.",
+      "listen": "corner",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "那裡站著一個舊櫃子，比希爾薇還高。櫃子前面的地板上，有兩道長長的刮痕，從門口那邊一路畫過來，好像它是自己走到這裡的。",
+      "en": "There is a tall old cabinet. It has made long lines on the floor.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "櫃子會走路嗎？",
+      "en": "Can it walk?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "不會。……是我推的。",
+      "en": "No. ... I push it.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你以為自己聽錯了。諾拉？那個沒有人在的時候也要靠右邊走的諾拉？",
+      "en": "Nora did this? She always follows the rules!",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "它是二月送來的。路塔的車，下著雪，放下來就走了。你看，上面貼著單子。",
+      "en": "It came in February, in the snow. Look at this paper.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "櫃子上的單子",
+      "text": "移送單\n\n　　送件：路塔文書房\n　　收件：羊皮紙坊\n　　內容：待查文書一櫃，共十七張\n　　狀態：全部待查，尚未有人查過\n　　處理：逾十五年，照章刮除，紙張再用\n　　說明：文書送到以前，路上曾淋雪，外面的箱子有水痕，紙張完好。收到以後，請放在門口，依序處理，不要跟別的紙混在一起。\n\n　　（本單由章程自動寄發，不必回覆。）\n\n　　　　　　　　　　　　〔路塔文書房之章〕\n　　經手人：",
+      "glossary": [
+        {
+          "word": "待查",
+          "meaning": "還沒有查清楚，等人來查"
+        },
+        {
+          "word": "逾",
+          "meaning": "超過"
+        },
+        {
+          "word": "照章",
+          "meaning": "照規定"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m4-waiting-cabinet-p01-1",
+          "level": "retrieve",
+          "prompt": "這一櫃紙為什麼要刮掉？單子上怎麼說？",
+          "choices": [
+            "因為已經查過，都沒有用了",
+            "因為紙破了，字也看不清楚",
+            "因為放了超過十五年，照規定",
+            "因為紙坊的紙不夠學徒用了"
+          ],
+          "answer": 2,
+          "explanation": "單子上寫：「逾十五年，照章刮除。」狀態那一行卻寫著，還沒有人查過。"
+        },
+        {
+          "id": "m4-waiting-cabinet-p01-2",
+          "level": "infer",
+          "prompt": "是誰決定要刮掉這十七張紙的？從單子上找得到嗎？",
+          "choices": [
+            "找得到，是路塔的一位送貨員",
+            "找得到，是紙坊的師傅決定的",
+            "找得到，經手人簽了他的名字",
+            "找不到，只有章，沒有人簽名"
+          ],
+          "answer": 3,
+          "explanation": "「經手人」後面是空的，下面寫著「由章程自動寄發」。是很久以前定的規定叫它來的，沒有哪一個人說過要刮。"
+        },
+        {
+          "id": "m4-waiting-cabinet-p01-3",
+          "level": "interpret",
+          "prompt": "「待查」和「照章刮除」放在同一張單子上，奇怪在哪裡？",
+          "choices": [
+            "說好要查，卻還沒查就要刮掉",
+            "紙坊不會查字，所以不能送來",
+            "十七張太少，不需要用櫃子裝",
+            "章蓋得太大，把字都蓋住了"
+          ],
+          "answer": 0,
+          "explanation": "「待查」是說等著人來查。可是等了十五年都沒有人查，時間一到就要刮掉，以後想查也沒有得查了。"
+        }
+      ],
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "「等著查，」你說，「結果是等著刮？」諾拉用力點頭，點了兩下。她左看右看，從腰上拿出一把小鑰匙，打開櫃門。",
+      "en": "\"Wait, then scrape?\" you say. Nora opens the door.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "裡面空空的，只有薄薄一疊紙，放在中間那一格，用細繩綁著。每一張的角上都蓋著紅色的章：「待查」。你彎下腰，看見第一張的日期，四〇四年。",
+      "en": "There are only some papers inside. The first one is from 404.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "日期下面有字，淡淡的，你剛要念出來，櫃門就在你的鼻子前面關上了。",
+      "en": "You start to read. Nora closes the door.",
+      "listen": "door",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "對不起。……對不起。沒有查過的，我不想先猜。猜錯了，我就會一直以為是那樣。",
+      "en": "I am sorry. I do not want to guess.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "你有點失望，可是你懂她。她是寫錯一個字，會記好幾年的人。",
+      "en": "You are sad, but you understand her.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "可是背面可以看。背面只有日期章，沒有字。",
+      "en": "We can see the back. There is only the year.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "她把紙一張一張翻過去，背朝上，放在地板上。日期的順序都亂了，有的墨很深，有的快要看不見。看不見的那些，你一眼就看出來了。",
+      "en": "She puts them on the floor. The years are not in order.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "先挑六張，照年份排成一條線，最早的放前面。",
+      "items": [
+        "四〇四年的一張，章蓋得歪歪的",
+        "四〇五年的一張，沾到一滴油",
+        "四〇七年的一張，角角摺起來了",
+        "四〇九年的一張，有一個杯子印",
+        "四一一年的一張，蓋了兩次章",
+        "四一二年的一張，紙最白"
+      ],
+      "hint": "只看背面的日期章，從早排到晚",
+      "explanation": "四〇四年到四一一年，每一年都有兩張，一共十六張。最後一張是四一二年的，只有它一張。加起來，剛好十七張。",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "為什麼四一二年只有一張？",
+      "en": "Why is there only one from 412?",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "沒有人知道。諾拉扳著手指算了一下。四一二年，過了十五年，是四二七年。就是今年。",
+      "en": "412 and fifteen years is 427. That is this year.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "最後一張也滿十五年了，所以它們就一起來了。沒有人叫它們來。時間到了，它們自己就來了。",
+      "en": "The last one is fifteen years old now. So they all came.",
+      "listen": "fifteen",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你們坐在紙堆旁邊。諾拉把十七張紙照原來的樣子綁好，放回去，鎖起來，再拉一拉鎖，確定鎖好了。然後她又拉了一次。",
+      "en": "You sit by the old paper. Nora checks the lock two times.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你問她，為什麼要推櫃子？",
+      "en": "You ask, \"Why do you push it?\"",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "還沒有查，怎麼可以刮？……怎麼可以刮？",
+      "en": "Nobody checked them. How can we scrape them?",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "刮錯了，再也改不回來。我抄錯一個字，還可以再抄一張。這個不行。這個只有一張。",
+      "en": "If we are wrong, we cannot fix it. There is only one.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "一天推一格",
+      "text": "櫃子送來的那天，師傅看了看單子，說照規定辦，就叫諾拉把它排進去。紙坊刮紙是照位置排的，放在門口的先刮，放在裡面的後刮。櫃子來了，就放在門口。前面只有兩捆帳單，頂多三天就會輪到它。\n\n諾拉一整天都在想那張單子。她去掃地，想到「待查」。她去喝湯，想到「刮除」。晚上她躺在床上，把單子從頭到尾背了一遍，背到「經手人」，後面是空的，她就卡住了。\n\n她想去跟師傅說。她走到師傅的門口，手都舉起來了，又放下。要是師傅說「照規定」，那怎麼辦？她從來沒有跟一個大人說過「不」。\n\n她也想寫信問她的老師。信寫好了，抄了兩遍，兩張都放在抽屜裡。因為她的老師說過，沒有查過的字，不可以亂傳。他只是沒有說過，可不可以刮。\n\n第二天早上，她去倉庫，前面的兩捆帳單只剩下一捆。\n\n倉庫裡一個人也沒有。諾拉看著櫃子，櫃子看著她。她做了一件這輩子從來沒有做過的事。她把背貼在櫃子上，兩隻腳頂著地板，用力一推。\n\n嘎——\n\n好大聲！她嚇得蹲下來，抱著頭，等著有人衝進來罵她。等了好久，只有貓走過來，聞聞她的鞋子，又走了。\n\n櫃子往後退了一塊地板。後面有一捆新到的舊紙，剛好可以搬到它前面。\n\n倉庫的地板，一塊大約十公分寬，跟諾拉張開的手掌差不多。她本來想推兩塊，後來想，不行，一天推太多，別人會看出來。所以她每天推一塊，推完，用粉筆在地上畫一條短短的線，再搬一捆紙放到前面。推到第十天，她學會在櫃子的腳底下塗一點蠟燭油，櫃子就不會叫了。推到第二十天，她的手臂變得很有力氣，喝湯的時候把湯匙折彎了。她很怕被罵，就把湯匙扳回來，結果扳到另外一邊去。\n\n星期日也推。發燒那天，她也爬起來推，推完靠著櫃子睡著了，醒來的時候，貓睡在她的頭上。\n\n「有沒有人發現？」你問。\n\n「有，」諾拉說，「有一天小學徒說，奇怪，這個櫃子昨天是不是在那裡？」\n\n「妳怎麼說？」\n\n諾拉的耳朵紅了起來。\n\n「我說，『什麼櫃子？』」\n\n這是她這輩子說過的第一個謊。她說完，跑到後面吐了。\n\n你沒有笑她。你低頭看地上，粉筆線一條接著一條，直直地排過來，每一條的長短都一樣。你從門口開始數，數到最後一條，一共六十條。\n\n六十天。她每天把一件沒有人查過的事，往後推一個手掌。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "一天十公分，六十天就是六百公分，六公尺。你走過去量，從門口到這裡，你要走十二步。這麼重的櫃子，她一個人推了十二步。",
+      "en": "Sixty days! She moved it six meters all alone.",
+      "listen": "moved",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你問她，師傅真的都沒有看出來嗎？師傅可是一張皮上有一根毛都看得見的人。",
+      "en": "You ask, \"Does the master know?\"",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "他有一次站在這裡，看著粉筆線看了好久。後來他說，地板髒了，要記得……可是他沒有說要記得什麼，就走了。",
+      "en": "One day he looked at my lines. He did not say anything.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "櫃子和牆壁的中間，只剩下最後一塊地板。",
+      "en": "There is only one more floor board now.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "今天推完，就到牆邊了。……就到牆邊了。明天我就不知道要怎麼辦了。",
+      "en": "Today is the last push. I do not know what to do tomorrow.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "門口有腳步聲。大家喝完湯，快要回來了。諾拉的臉一下子白了。",
+      "en": "You hear feet outside. Lunch is over!",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "只剩一塊地板的距離，大家就要回來了。你要做什麼？",
+      "options": [
+        {
+          "text": "跟她一起推，兩個人比較快",
+          "next": "b11"
+        },
+        {
+          "text": "去門口擋住小學徒，讓她推完",
+          "next": "b13"
+        }
+      ]
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你把背貼上去，小龍用頭頂。一、二、三！嘎——櫃子的背碰到牆壁，咚。三個人一起坐在地上，手心都是汗。",
+      "en": "You push with her. One, two, three! It is done.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "兩個人推，好輕。……好輕喔。",
+      "en": "It is so light with two people.",
+      "next": "b15"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "你衝到門口，張開兩隻手，問小學徒今天的湯是什麼口味。他說蘿蔔。你問，那昨天呢？前天呢？問到上個星期二，裡面才咚的一聲。",
+      "en": "You talk to the boy about soup. Nora pushes.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "surprised",
+      "text": "你怎麼這麼愛喝湯？",
+      "en": "Why do you love soup so much?",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "諾拉用粉筆在地上畫了第六十一條線。她站起來，拍拍裙子，看著櫃子，好像看著一個終於送到家的人。",
+      "en": "Nora draws the last line on the floor.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "你不會跟別人說吧？……不會吧？",
+      "en": "You will not tell anyone, will you?",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "你說不會。你說得很快，一點都沒有想。你是真的不會。",
+      "en": "You say no. You mean it.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "櫃子不能再推了，明天怎麼辦？第二天早上，你還在想，小龍先想到了。牠說：「叫羊來。」",
+      "en": "What can you do now? The dragon says, \"Ask the sheep!\"",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "念給羊聽",
+      "text": "小龍的辦法是這樣的。羊現在最愛聽人家念字，不念給牠聽，牠就躺在門口不讓人過。那麼，每一捆舊紙刮掉以前，都先念給羊聽，不就好了嗎？\n\n「念完再刮，」諾拉慢慢地說，「一捆有五十張。櫃子前面還有六十捆。」\n\n她的眼睛愈張愈大。念得慢一點，一天念一捆，又可以六十天。\n\n這件事不能說謊，諾拉不想再吐一次。所以你們直接去問師傅。諾拉站在你旁邊，把話在心裡抄了兩遍，才說出來：「可不可以，刮以前，先念給羊聽？……先念給羊聽？」\n\n師傅看看你們，看看羊。羊把下巴放在他的鞋子上，抬起眼睛看他。\n\n「吃飯的時候念，」師傅說，「不可以耽誤工作。」\n\n那天中午，大家端著湯坐在草地上，圍成一圈，羊坐在中間。大學徒先念。她說她只念一張，念的是一個船長的帳單，念到「船長自己偷吃了七塊起司」，後面畫了一個大叉叉，有人在旁邊寫：「是八塊」。大家笑得把湯噴出來。大學徒擦擦嘴巴，說那她再念一張好了，念完又拿了一張，後來乾脆站起來念，兩隻手揮來揮去，連海瑟都從溪裡走上來聽。\n\n小學徒很多字都不認得，他跳著念，念出來變成：「親愛的，什麼什麼，我很什麼你。」羊急得一直踏腳，叫他去問清楚，到底是很什麼。他只好跑去問諾拉。諾拉看了看，小聲說：「是『想』。」\n\n那是小學徒學會的第一個不用抄在字帖上的字。\n\n諾拉也念。她念的是一張教人做蘋果派的紙，手抖得紙都在響。念到「烤到你聞見小時候的味道」，她停了一下。你等著她再念一遍，因為她什麼都要兩遍。可是她沒有，她把紙放下來，看著天上的雲，好像真的聞到了。\n\n後來每天中午都這樣。湯常常放到涼掉。有的紙很無聊，只有一排一排的數目，羊也聽得很認真。有的紙念到一半，念的人自己停下來，把臉轉過去，喝一口湯，再接著念。\n\n念過的紙，還是會刮掉。可是有一兩張，師傅看了看，說這張先放旁邊。旁邊的那一疊，一天比一天高。\n\n諾拉坐在羊的旁邊，靠著你，喝涼掉的湯。她今天忘了數碗。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "就是在這樣的一個中午，你從紙捆裡抽到一張燒焦的公文。別的地方都燒掉了，只剩下中間兩行。",
+      "en": "One day, you find a burned paper. Only two lines are left.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "上面沒有寫是哪裡，也看不出是誰寫的。你念出來：「該處居民，大約三百人。名冊未到。」",
+      "en": "It says, \"About three hundred people. We have no names.\"",
+      "listen": "hundred",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "名冊沒有到。……那後來呢？後來有沒有到？",
+      "en": "They had no names. Did the names come later?",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你想的是另外一件事。去年秋天，你在礦場數過領糧單。那裡的人說，沒有親手數過，不可以說出數目。大約三百，到底是幾個人？",
+      "en": "You think, \"How many people is that?\"",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "諾拉說她不敢問，她怕問錯。你說不要緊，你去。你拿著那張紙走進紙坊，找到師傅。",
+      "en": "You take the paper to the master.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "大約三百？就是差不多三百嘛。……你這樣問，我也不知道了。我們寫大約，都是看百位，後面四捨五入。",
+      "en": "About three hundred? We round it to the hundreds.",
+      "next": "ch02"
+    },
+    "ch02": {
+      "type": "choice",
+      "prompt": "用四捨五入，寫成「大約三百人」。那裡最少有幾個人，最多有幾個人？",
+      "options": [
+        {
+          "text": "最少兩百九十五人，最多三百零四人",
+          "next": "c08"
+        },
+        {
+          "text": "最少兩百五十人，最多三百四十九人",
+          "next": "c10"
+        },
+        {
+          "text": "最少兩百零一人，最多三百九十九人",
+          "next": "c09"
+        }
+      ]
+    },
+    "c08": {
+      "type": "narration",
+      "text": "師傅搖搖頭，說那是看到十位。看到百位的話，兩百五十人就會進上去，寫成三百；三百四十九人，後面的四十九就會不見了。",
+      "en": "No. It can be 250. It can be 349.",
+      "next": "c11"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "師傅搖搖頭。兩百零一人，四捨五入會寫成兩百。要到兩百五十人，才會進上去變成三百；到了三百五十人，就變成四百了。",
+      "en": "No. It can be 250. It can be 349.",
+      "next": "c11"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "師傅拿粉筆在桌上算了一次，點點頭。兩百五十人會進上去，寫成三百；三百四十九人，後面的四十九就不見了。",
+      "en": "Yes. It can be 250. It can be 349.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "差好多。有九十九個人，不知道有還是沒有。",
+      "en": "That is ninety-nine people. Are they there or not?",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "師傅手上的粉筆停在桌上。紙坊從師傅到小學徒，加上洗皮的、趕車的，也才十一個人。九十九，是九個紙坊。",
+      "en": "There are eleven people in the mill. Ninety-nine is nine mills.",
+      "listen": "eleven",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "我去問先生。他最懂這個，他一個字都不會放過。",
+      "en": "I will ask the old man. He knows best.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "大約就好",
+      "text": "師傅下樓梯，你跟在後面。小龍照樣停在最後一階。\n\n地窖裡很涼，燈已經點起來了。老先生正在收拾筆，看見師傅，站起來，兩個大人互相點了一下頭。你發現師傅在他面前，說話會變得很小聲，兩隻手也不知道要放在哪裡，跟諾拉一模一樣。\n\n「先生，這孩子找到一張舊公文，」師傅把紙遞過去，「問我大約三百人是幾個人。我說不上來。」\n\n老先生接過來，拿到燈下。\n\n你墊著腳尖等。這是他最會的事。第一百個錯字是什麼，他記得。那個女孩第六天才睜開眼睛，他記得。你想，他一定會皺起眉頭說，怎麼可以寫大約呢？要一個一個數，要把名冊找出來。說不定他會把箱子從床底下拉出來，說，走，我們去查。\n\n老先生看著那張紙。\n\n那只有兩行字，你剛才一下子就念完了。燈火在他的帽簷底下搖，你看不見他的眼睛，只看見他的大拇指，在燒焦的邊邊上慢慢地摸，摸過來，摸過去，手指黑了一塊，他也沒有去擦。他看了很久，久到師傅把重心從左腳換到右腳，又換回左腳。\n\n「大約就好。」老先生說。\n\n你以為後面還有，可是沒有了。他把紙對摺，再對摺，摺得很小，遞還給師傅。\n\n「可是，」你說，「差了九十九個人。」\n\n老先生轉過頭來。他沒有看你的眼睛，他看你的手。你的手指上有墨，因為早上幫他磨的墨還沒有洗乾淨。\n\n「今天的墨是你磨的？」他說，「磨得很勻。我用了一整個上午，一顆粒子都沒有。我認識的人裡面，能把墨磨成這樣的，沒有幾個。」\n\n你的臉熱了起來。真的嗎？你今天早上磨的時候，還在想會不會太稀了。原來沒有太稀。原來沒有幾個人磨得出來！你想問他是哪裡磨得好，是水放得對，還是圓圈畫得好。他真的一樣一樣告訴你，還拿你的手，讓你摸摸墨條磨過的那一面，平得像鏡子。\n\n後來你走上樓梯，嘴巴還在笑。走到最上面一階，太陽照在你臉上，你停了一下。\n\n剛才你要問他什麼？\n\n你回頭往下看。樓梯很暗，只看得見小龍的兩個眼睛，亮亮的，也在看你。你好像有一句話，掉在樓梯上了。可是墨磨得很勻這件事，你記得清清楚楚，一直到睡覺都還記得。",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "師傅把那張摺小的紙塞進圍裙的口袋。你沒有看見他後來拿去哪裡。",
+      "en": "The master puts the paper in his pocket.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "晚上，希爾薇和你坐在新挖的池邊。白粉都沉到水底了，上面的水清清的，映著一顆一顆星星。你把今天的事說給她聽。",
+      "en": "At night you sit by the new pond with Sylvie.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "他說大約就好？",
+      "en": "He said that?",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "你說對呀，然後說，他還誇我墨磨得很勻。希爾薇把一顆小石子丟進水裡，星星晃了一下。",
+      "en": "You say yes. Sylvie throws a small stone.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "寫「大約」的人，就是沒有去數的人。……你問得很好，不要忘記了。",
+      "en": "\"About\" means that nobody counted. Your question is good.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "你點點頭。遠遠的，有人提著一盞小燈走過來，靠著小路的右邊，走得很慢。是諾拉。她等希爾薇走了，才坐下來。",
+      "en": "Nora comes with a small lamp. She waits for Sylvie to go.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "你們看著水裡的星星。不知道為什麼，你跟她說起了米菈。去年秋天你想幫米菈家，把她們家少一勺的事當著大家念出來，你以為她一定會高興。",
+      "en": "You tell her about Mira. You wanted to help her.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "她有高興嗎？",
+      "en": "Was she happy?",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "你搖搖頭。你說，後來你挑了一個月的水，她媽媽才肯跟你說話。",
+      "en": "You shake your head. She was not happy.",
+      "listen": "happy",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "你有先問她嗎？",
+      "en": "Did you ask her first?",
+      "next": "c24"
+    },
+    "c24": {
+      "type": "narration",
+      "text": "「沒有。」你說。水裡的星星又晃了一下，這次沒有人丟石子，是小龍把尾巴放進去了。",
+      "en": "\"No,\" you say. The dragon puts its tail in the water.",
+      "next": "c25"
+    },
+    "c25": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "那你現在知道了。……你現在知道了。",
+      "en": "Now you know. ... Now you know.",
+      "next": "c26"
+    },
+    "c26": {
+      "type": "narration",
+      "text": "她說得很輕，不是在罵你。她是真的這樣想的，知道了，就不會再錯了。她自己就是這樣的人。",
+      "en": "She is not angry. She believes you.",
+      "next": "c27"
+    },
+    "c27": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "櫃子的事，你沒有說。我看得出來。……我看得出來。",
+      "en": "You did not tell. I can see it.",
+      "next": "c28"
+    },
+    "c28": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "還有一張。不在櫃子裡，誰都不知道。我只想給你看。",
+      "en": "There is one more paper. I only want to show you.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "pushed-to-the-wall",
+      "title": "櫃子已經靠到牆了",
+      "entry": "諾拉把一個櫃子推了六十天，推到牆邊，因為裡面的十七張紙還沒有人查過，就要被刮掉。她說謊說到吐，還是每天去推。我們現在刮紙以前，會先念給羊聽。我抽到一張「大約三百人」，拿去問老師，他說大約就好，還說我墨磨得很勻。我好像有一句話忘了問。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        },
+        {
+          "kind": "item",
+          "id": "two-sided-bookmark"
+        }
+      ]
+    }
+  }
+}
