@@ -52,7 +52,7 @@ describe('smoke：心石', () => {
       expect(guardOf(l, won).hp).toBeGreaterThan(guardOf(l - 1, won).hp);
       expect(Math.min(...levelsOf(l, won))).toBeGreaterThan(Math.min(...levelsOf(l - 1, won)));
     }
-    for (const g of [3, 5]) for (const b of BREATHS) for (const won of [0, 1]) for (let l = 0; l < LAYERS; l++) {
+    for (const g of [3, 4, 5, 6, 7]) for (const b of BREATHS) for (const won of [0, 1]) for (let l = 0; l < LAYERS; l++) {
       const qs = heartQuestions(b, l, won, g, {});
       expect(qs.length).toBeGreaterThan(20);
       expect(qs.every((q) => levelsOf(l, won).includes(q.difficulty))).toBe(true);
@@ -90,16 +90,16 @@ describe('edge：心石', () => {
 
 describe('主線點燈與五門', () => {
   const finish = (s: SaveData, a: { id: string; endings: string[] }, choice = 0) => {
-    const r = apply(s, { type: 'ending', chapter: a.id, ending: a.endings[choice]! }, T0, world);
+    const r = apply(s, { type: 'ending', chapter: a.id, ending: a.endings[choice] ?? a.endings[0]! }, T0, world);
     expect(r.refused).toBeNull();
     return r.save;
   };
-  test('每地五幕一盞，重玩另一結局不多算；五卷各算各的，取點亮最多的那一卷', () => {
+  test('每地一盞，幕數照劇本，重玩另一結局不多算；五卷各算各的，取點亮最多的那一卷', () => {
     let s = awake(...BREATHS);
     const own = lamps.filter(l => l.grade === 3), other = lamps.find(l => l.grade === 5)!;
     expect(own.map(l => l.zone)).toContain('millstone');
-    expect(own).toHaveLength(5); expect(lamps.filter((l) => l.grade === 5)).toHaveLength(5); // 每個年級五個地點，走完全部就是「全燈塔」
-    expect(new Set(own.flatMap((l) => l.acts.map((a) => a.id))).size).toBe(20);
+    for (const grade of [3, 5]) expect(lamps.filter((l) => l.grade === grade).length).toBeGreaterThanOrEqual(5); // 一卷至少五個地點，點亮五盞就是「全燈塔」；五年級多一個北倉鎮
+    expect(new Set(own.flatMap((l) => l.acts.map((a) => a.id))).size).toBe(own.reduce((n, l) => n + l.acts.length, 0));
     s = finish(s, { id: 'ch-g0-last-line', endings: ['first-page'] });
     const last = other.acts.at(-1)!;
     // 只交最後一幕，切到該級也沒有燈。

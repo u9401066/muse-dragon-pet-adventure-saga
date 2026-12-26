@@ -11,6 +11,7 @@ import chG4FlourBin from './ch-g4-flour-bin.json';
 import chG4GrassBoat from './ch-g4-grass-boat.json';
 import chG4UnseenRiver from './ch-g4-unseen-river.json';
 import chG5CliffLine from './ch-g5-cliff-line.json';
+import chG5EmptyChair from './ch-g5-empty-chair.json';
 import chG5LowTide from './ch-g5-low-tide.json';
 import chG5MissingWord from './ch-g5-missing-word.json';
 import chG5RiverMoved from './ch-g5-river-moved.json';
@@ -38,6 +39,7 @@ export const files: readonly unknown[] = [
   chG4GrassBoat,
   chG4UnseenRiver,
   chG5CliffLine,
+  chG5EmptyChair,
   chG5LowTide,
   chG5MissingWord,
   chG5RiverMoved,

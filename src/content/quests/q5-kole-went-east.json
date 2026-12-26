@@ -7,7 +7,7 @@
   "status": "published",
   "zone": "silent-granary",
   "giver": "巴特",
-  "note": "看門的寇爾十六年前往東邊走了。巴特說他一次也沒有回來過，爐子邊卻還替他留著一個碗，想找人打聽他的消息。",
+  "note": "看門的寇爾十六年前往東邊走了。下第一場雪那天他回來過，沒有喝湯就走了。巴特想不通，請你們幫忙打聽。",
   "needs": [
     "done:ch-g5-silent-granary"
   ],
@@ -22,13 +22,13 @@
       "object": "keeper-seat",
       "at": "b01",
       "until": "c01",
-      "objective": "寇爾從前看門的時候，都坐在門裡的石墩上。去看一看"
+      "objective": "寇爾從前看門的時候，都坐在門裡的石墩上。再去看一看，有沒有漏掉什麼"
     },
     {
       "object": "nameless-road",
       "at": "c01",
       "until": "d01",
-      "objective": "每年下第一場雪，都有個老爺爺來過。他的腳印往院子東邊的岩縫去了，跟過去"
+      "objective": "米菈說，寇爾以前也在第一場雪的晚上來過。他的腳印往院子東邊的岩縫去了，跟過去"
     },
     {
       "object": "guard",
@@ -159,27 +159,27 @@
     "a04": {
       "type": "line",
       "speaker": "bart",
-      "text": "沒有。十六年來，他一次也沒有回來過。我想，他大概還在生我的氣。",
-      "en": "No. He never came back in sixteen years. I think he is still angry with me.",
+      "text": "沒有。以前他一次也沒有回來過。今年總算回來了，在石墩上劃了一道，沒有喝湯又走了。我想，他還在生我的氣。",
+      "en": "No. He never came back before this year. Then he came, and he left without any soup. I think he is still angry with me.",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "bart",
-      "text": "每年下第一場雪，我都要下山搬鹽，路上遇到人就問，誰也沒見過他。你們眼睛好，幫我找找看。",
+      "text": "每年下第一場雪，我都要去搬鹽，路上遇到人就問，誰也沒見過他。你們眼睛好，再幫我找找看。",
       "en": "Every year, I go down for salt when the first snow falls. I ask everyone, but nobody has seen him.",
       "listen": "falls",
       "next": "a06"
     },
     "a06": {
       "type": "narration",
-      "text": "他用勺柄往門裡指了指。看門人坐的石墩還在老地方，靠著牆，中間都坐凹了一塊。巴特說，寇爾走了以後，十六年來沒有人坐過。",
+      "text": "他用勺柄往門裡指了指。看門人的石墩還在老地方，靠著牆，中間都坐凹了一塊。巴特說，寇爾走了以後，就沒有人坐了。側面那些刻痕，他還以為是葛蘭在數日子。",
       "en": "He pointed at an old stone seat inside the gate. He said that nobody had used it for sixteen years.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "奇怪，石墩上一點灰也沒有。石墩側面有一排用石子劃的記號，一共十六道。十五道已經發黑，最後一道還是白的，底下落著一點石粉，是剛劃不久的。",
+      "text": "你們又去看了一次石墩。墩子上一點灰也沒有。側面十六道刻痕，十五道已經發黑，最後一道還是白的，是第一場雪那天劃的。",
       "en": "There was no dust on the seat. Someone had made sixteen marks on its side. Fifteen were dark, but the last one was still white.",
       "listen": "marks",
       "next": "b02"
@@ -188,21 +188,21 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "有人來過！就是這幾天的事。",
-      "en": "Someone was here, and it was only a few days ago.",
+      "text": "前面十五道，有的深，有的淺，越早的越黑。這不是同一天劃的。他一年劃一道，每年都來過！",
+      "en": "Look, the old lines are darker. He did not make them all in one day. He made one every year!",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "mira",
-      "text": "是一個老爺爺劃的，我不知道他是誰。他都在下第一場雪的晚上來，我見過三次。我跟巴特爺爺說過，他說大概是來問路的。",
-      "en": "An old man made them, but I do not know his name. He comes on the night of the first snow.",
+      "text": "連今年，我一共見過他三次，都是下第一場雪的晚上。以前我不知道他是寇爾，跟巴特爺爺說有個老爺爺來過，他說大概是來問路的。",
+      "en": "I saw him three times, always on the night of the first snow. I did not know that he was Cole.",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "mira",
-      "text": "老爺爺問我：「換班的人來了沒有？」我說沒有。他就說：「那我再回去站一會兒。」",
+      "text": "他每次都問我同一句：「換班的人來了沒有？」前兩年我說沒有，他就說：「那我再回去站一會兒。」",
       "en": "He asked me, \"Is the next guard here?\" I said no. He said, \"Then I will stand a little longer.\"",
       "listen": "longer",
       "next": "b04b"
@@ -217,8 +217,8 @@
     "b05": {
       "type": "line",
       "speaker": "dragon",
-      "text": "巴特說他一次也沒有回來，妳說妳看過三次。你們兩個都沒有說謊，那是怎麼回事？",
-      "en": "Bart said never, but you saw him three times. And you are both telling the truth.",
+      "text": "巴特說他今年才回來，妳說妳看過三次。你們兩個都沒有說謊，那是怎麼回事？",
+      "en": "Bart said once, but you saw him three times. And you are both telling the truth.",
       "next": "b06"
     },
     "b06": {
@@ -371,8 +371,8 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "sad",
-      "text": "巴特說，寇爾一次也沒有回來過。可是這裡有十六張紙，一年一張。……他們兩個人，到底是哪裡弄錯了？",
-      "en": "Bart said he never came back. But here are sixteen notes, one for each year. What went wrong?",
+      "text": "巴特說，寇爾今年才回來過一次。可是這裡有十六張紙，一年一張。……他們兩個人，到底是哪裡弄錯了？",
+      "en": "Bart said he came back only once. But here are sixteen notes, one for each year. What went wrong?",
       "next": "d04"
     },
     "d04": {
@@ -397,9 +397,9 @@
           "text": "最後一袋麥出門那天，他把鑰匙放在我的砧板上，就往東邊去了。"
         },
         {
-          "text": "十六年來，他一次也沒有回來過。",
+          "text": "今年以前，他一次也沒有回來過。",
           "evidence": "second",
-          "reply": "他回來過？……第一場雪。每年的第一場雪，我都在山下。"
+          "reply": "他每年都回來？……第一場雪。每年的第一場雪，我都去搬鹽了。"
         },
         {
           "text": "他不來見我，是因為還在氣我。",
@@ -478,7 +478,7 @@
       "type": "ending",
       "endingId": "salty-enough",
       "title": "巴特把寇爾的碗翻過來等他",
-      "entry": "巴特說寇爾十六年沒回來過，米菈卻見過他三次，都在下第一場雪的晚上。稻草騎士的袖子裡塞著十六張紙，寇爾寫說爐子總是冷的，巴特大概不想見他。巴特聽完，拖出一桶鹽。寇爾嫌湯淡，他每年一下雪就下山去買。兩個人走的是同一場雪，一次也沒遇到。",
+      "entry": "巴特以為寇爾今年才回來過一次，米菈卻見過他三次，都在下第一場雪的晚上。稻草騎士的袖子裡塞著十六張紙，寇爾寫說爐子總是冷的，巴特大概不想見他。巴特聽完，拖出一桶鹽。寇爾嫌湯淡，他每年一下雪就下山去買。兩個人走的是同一場雪，一次也沒遇到。",
       "rewards": [
         {
           "kind": "coins",

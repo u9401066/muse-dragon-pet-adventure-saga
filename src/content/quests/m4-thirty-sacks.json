@@ -1,0 +1,206 @@
+{
+  "questId": "m4-thirty-sacks",
+  "title": "達克留著綁袋子的麻繩",
+  "curriculum": [
+    "數 N-4-3",
+    "數 R-4-1"
+  ],
+  "grade": 4,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "seven-wells",
+  "giver": "莫里",
+  "note": "初十到了，衡塔的糧車開進礦場。大家梳好鬍子、洗好帽子，等著見葛蘭大人。",
+  "needs": [
+    "done:ch-g4-eighth-well"
+  ],
+  "cast": {
+    "mori": "莫里",
+    "scribe": "書吏",
+    "mira": "米菈",
+    "mira-mother": "米菈的媽媽",
+    "dirk": "達克",
+    "cook": "伙房的大嬸",
+    "granny": "艾文的阿嬤",
+    "evan": "艾文",
+    "four-family": "六口人家的爸爸",
+    "hunt": "杭特"
+  },
+  "beats": [
+    {
+      "object": "ts-mori",
+      "at": "a01",
+      "until": "b01",
+      "objective": "衡塔的糧車到了。去井口廣場找趕車的莫里，問葛蘭大人在哪裡"
+    },
+    {
+      "object": "grain-scale",
+      "at": "b01",
+      "until": "c01",
+      "objective": "書吏開始發糧了。去大秤旁邊，看看麥子是怎麼發的"
+    },
+    {
+      "object": "rope-coil",
+      "at": "c01",
+      "until": "d01",
+      "objective": "達克家的牆上掛著一捆舊麻繩。去他家，請他說說是哪裡來的"
+    },
+    {
+      "object": "kitchen-table",
+      "at": "d01",
+      "objective": "回伙房吃午餐。大家正在說那三十袋糧怎麼分"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ts-mori",
+      "kind": "npc",
+      "sprite": "mori",
+      "name": "莫里",
+      "at": [
+        17,
+        15
+      ],
+      "when": "before",
+      "talk": [
+        "好消息是，驢子還在。壞消息是，牠剛剛吃掉你們布告板上的一個角。"
+      ]
+    },
+    {
+      "id": "ts-cart",
+      "kind": "clue",
+      "sprite": "cart",
+      "name": "衡塔的糧車",
+      "at": [
+        18,
+        15
+      ],
+      "when": "before",
+      "talk": [
+        "四輛車，一輛裝十二袋。麻袋口都用同一種結綁起來，繩子的尾巴往裡面塞，不會勾到手。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "rope-coil",
+      "talk": [
+        "三十個結，一個也沒有少。旁邊釘著芬恩代寫的那張紙，最下面那一行，達克還不知道。"
+      ]
+    },
+    {
+      "object": "dirk",
+      "talk": [
+        "那兩個字你記好了沒有？要寫大一點，我的聲音很大。"
+      ]
+    },
+    {
+      "object": "mira",
+      "talk": [
+        "我們家的袋子是我抬左邊，爸爸抬右邊。媽媽走在後面，都不說話。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "初十一大早，廣場上全是人。礦工把帽子洗過了，有幾頂還在滴水。達克的鬍子梳了兩遍，紅土不見了，看起來年輕了五歲。", "en": "It is the tenth day of the month. The square is full of people. Their hats are clean. Dirk's beard is clean, too!", "next": "a02"},
+    "a02": {"type": "narration", "text": "一個女孩從坡上跑下來，跑得太快，停不住，撞到你身上，手裡的空麻袋飛出去，蓋在小龍頭上。", "en": "A girl runs down the hill. She runs too fast. Bump! She hits you. Her empty sack flies away. It lands on the dragon's head.", "next": "a03"},
+    "a03": {"type": "line", "speaker": "mira", "expr": "excited", "text": "對不起！啊，你就是那個學徒！我叫米菈，我九歲。聽說你看得到別人看不到的字？聽說你會算糧食？聽說你去過牆外面？", "en": "Sorry! Oh, you are the apprentice! I am Mira. I am nine. Can you really see pale words? Can you count grain? Did you go past the wall?", "next": "a04"},
+    "a04": {"type": "line", "speaker": "dragon", "text": "聽說這裡面很黑！", "en": "It is very dark in here!", "next": "a05"},
+    "a05": {"type": "narration", "text": "米菈把麻袋拿起來，笑了好久。她問了你十二個問題，你才回答到第三個，遠遠的坡頂上就傳來驢子的鈴聲。", "en": "Mira takes the sack off. She laughs and laughs. She asks twelve questions. You answer three. Then you hear bells on the hill.", "next": "a06"},
+    "a06": {"type": "narration", "text": "四輛糧車一輛接一輛開進廣場。一輛車裝十二袋，四輛剛好四十八袋。達克喊了一聲，所有的人都把帽子拿下來，廣場安靜得聽得見驢子在嚼東西。", "en": "Four carts come in. Each cart has twelve sacks. Dirk calls out. Everyone takes off their hats. It is very quiet.", "next": "a07"},
+    "a07": {"type": "narration", "text": "大家都看著第一輛車。車上有一個趕車的人，還有一個抱著木箱的年輕人。後面三輛，也只有趕車的人。葛蘭大人沒有來。", "en": "They all look at the first cart. There is a driver. There is a young man with a box. But there is no Lord Glenn.", "next": "a08"},
+    "a08": {"type": "line", "speaker": "mori", "text": "呃，大家早。我先說好消息，驢子還在。", "en": "Um, good morning. I have good news. The donkey is still here.", "next": "a09"},
+    "a09": {"type": "line", "speaker": "dragon", "text": "那壞消息呢？", "en": "And the bad news?", "next": "a10"},
+    "a10": {"type": "narration", "text": "趕車的人叫莫里。他搓著兩隻手，眼睛看著驢子的耳朵。「壞消息就是，跟上個月一樣，大人沒有來。」他說得好小聲，「可是四十八袋，一袋也沒有少喔。」", "en": "The driver is Mori. He rubs his hands. \"The bad news is the same as last month,\" he says. \"He did not come. But I have all 48 sacks.\"", "next": "a11"},
+    "a11": {"type": "narration", "text": "沒有人罵他。大家把帽子戴回頭上，有人拍拍他的背，有人去牽驢子喝水。達克摸摸自己的鬍子，說沒關係，下個月再梳一次。", "en": "Nobody is angry with him. They put on their hats. Dirk touches his clean beard. \"I can clean it again next month,\" he says.", "next": "a12"},
+    "a12": {"type": "line", "speaker": "sylvie", "text": "莫里先生，葛蘭大人平常都在哪裡？我要去哪裡才見得到他？", "en": "Mr. Mori, where is Lord Glenn? How can I see him?", "next": "a13"},
+    "a13": {"type": "line", "speaker": "mori", "text": "妳問我，我也沒有看過。我替衡塔趕車十幾年了，連他高還是矮都不知道。塔門口掛著兩個布袋，一個收信，一個發單子。", "en": "I do not know. I never saw him. There are two bags on the door of the Grain Tower. One bag takes letters. One bag gives them.", "next": "a14"},
+    "a14": {"type": "line", "speaker": "mori", "text": "我不認得字，丟進去的信寫什麼，我都看不懂。可是大人知道我不認得，給我的單子都是用畫的。畫一口井，旁邊畫四十八個小袋子，我就知道要來這裡。", "en": "I cannot read. He knows that. So he draws pictures for me. He draws a well and 48 little sacks. Then I come here.", "next": "a15"},
+    "a15": {"type": "narration", "text": "希爾薇想了一下，走到車子旁邊，用車板當桌子，拿出湯瑪那張小紙條，照著寫了一封信。她寫得很慢，一個字也沒有改。", "en": "Sylvie thinks. She uses the cart as a table. She writes a letter. She uses Thomas's words. She does not change them.", "next": "a16"},
+    "a16": {"type": "narration", "text": "「葛蘭大人：石磨鎮的湯瑪託我問您，『請問您，為什麼沒有回信？』我本來要當面問。我在七井礦場等您回答。長明塔騎士　希爾薇」", "en": "\"Lord Glenn, Thomas asked me to ask you this. 'Why did you not write back?' I will wait for you at Seven Wells. Sylvie, Knight of Everlight.\"", "next": "a17"},
+    "a17": {"type": "choice", "prompt": "她把信遞給你看。你要不要加一句話？", "options": [{"text": "「湯瑪還說，他有一點急。這句也寫上去。」", "next": "a-add"}, {"text": "「不要加別的，湯瑪這樣說過。」", "next": "a-keep"}]},
+    "a-add": {"type": "line", "speaker": "sylvie", "text": "這句是他自己追上來說的，可以寫。", "en": "He ran after us to say that. So we can write it.", "next": "a18"},
+    "a18": {"type": "narration", "text": "她在最後面加了一行：「他說不急。後來他又追上來說，他有一點急。」你覺得這樣寫，葛蘭大人一定看得懂。", "en": "She writes one more line. \"He said he can wait. Then he ran back. He said he cannot wait too long.\"", "next": "a-go"},
+    "a-keep": {"type": "line", "speaker": "sylvie", "text": "對，他說這樣就好了。問題只有一個，他才不會只挑別的回答。", "en": "You are right. We ask only one question. Then he must answer that one.", "next": "a19"},
+    "a19": {"type": "narration", "text": "她把信吹乾。你從頭念了一次，一共兩個人的名字，一個問題。這麼短的一封信，走了五天的路才寫出來。", "en": "She waits for the ink to dry. There are two names and one question. It is a short letter. We walked five days to write it.", "next": "a-go"},
+    "a-go": {"type": "narration", "text": "小龍在信的角落按了一個腳印，說這樣比較像有三個人在等。莫里把信放進最裡面的口袋，還把扣子扣好。", "en": "The dragon puts its foot on the paper. Now there is a foot mark on the letter. Mori puts it in his pocket and closes the button.", "next": "a20"},
+    "a20": {"type": "line", "speaker": "mori", "text": "我一定丟進收信的布袋。回信什麼時候會有，我就不敢說了。快的話，下個月初十。", "en": "I will put it in the bag. Will he write back? I do not know. Maybe next month, on the tenth.", "next": "b01"},
+    "b01": {"type": "narration", "text": "抱木箱的年輕人跳下車，箱子裡裝著一疊單子和一瓶墨水。他是衡塔的書吏，專門來秤糧。他把第一袋麥子吊上大秤，瞇著一隻眼睛看秤桿。", "en": "The young man with the box is a scribe. He comes from the Grain Tower to weigh the grain. He puts the first sack on the big scale.", "next": "b02"},
+    "b02": {"type": "line", "speaker": "scribe", "text": "第一戶，達克家。一袋七十二瓢，一勺不差。", "en": "House one, Dirk. One sack is seventy-two scoops. It is right to the last spoon.", "next": "b03"},
+    "b03": {"type": "narration", "text": "秤桿平了，達克在單子上按一個手印，把袋子扛走。走了兩步，他停下來，朝北邊點了一下頭。衡塔在北邊，要翻過一座山。", "en": "Dirk puts his thumb on the paper. He takes the sack. Then he turns to the north and nods. The Grain Tower is over there, past the mountain.", "next": "b04"},
+    "b04": {"type": "narration", "text": "第二戶也這樣，第三戶也這樣。秤一袋，念一戶，按一個手印，朝北邊點一下頭。沒有人擠，也沒有人喊「他的比較多」。", "en": "The next house does the same. One sack, one name, one thumb, one nod. Nobody pushes. Nobody says, \"He has more than me.\"", "next": "b05"},
+    "b05": {"type": "narration", "text": "輪到艾文家，艾文牽著他的阿嬤走出來。阿嬤的眼睛看不見了，她把臉轉向大秤，側著耳朵等了半天。", "en": "Next is Evan's house. Evan comes with his grandma. She cannot see. She turns her ear to the scale and waits.", "next": "b06"},
+    "b06": {"type": "line", "speaker": "granny", "text": "秤好了？這麼快？我怎麼都沒有聽見。", "en": "Is it done? So fast? I did not hear a thing.", "next": "b07"},
+    "b07": {"type": "line", "speaker": "evan", "text": "阿、阿嬤，秤是用看的，沒有聲音。書吏說七十二瓢，沒有錯。", "en": "Grandma, a scale has no sound. We look at it. He says seventy-two scoops.", "next": "b08"},
+    "b08": {"type": "line", "speaker": "granny", "expr": "gentle", "text": "喔，是衡塔的人說的，那就好。你替我朝北邊點個頭，我分不清楚哪邊是北。", "en": "Oh, the Grain Tower man says so? Then it is good. Nod to the north for me. I do not know where it is.", "next": "b09"},
+    "b09": {"type": "narration", "text": "後面有一個嗓門很大的爸爸，肩膀上坐著一個，手裡抱著一個，腳邊還站著兩個。他先數自己家的人頭，再看看麻袋，嘆一口氣，又笑了。", "en": "Then comes a dad with a loud voice. He has a child on his back and a child in his arms. Two more stand by his legs. He counts them. Then he looks at the sack.", "next": "b10"},
+    "b10": {"type": "line", "speaker": "four-family", "text": "六張嘴！還好最小的只會喝奶。欸，不要爬到秤上去，你又不是麥子！", "en": "Six mouths! The little one only drinks milk. Hey, get off the scale! You are not grain!", "next": "b11"},
+    "b11": {"type": "line", "speaker": "mira", "text": "一瓢是四勺，一個人一天吃一瓢。這個我也會算！我們家三個人，一袋可以吃幾天？你算你的，我們一起說。", "en": "One scoop is four spoons. One person eats one scoop a day. We are three people. How many days is one sack? Let us say it together!", "next": "b12"},
+    "b12": {"type": "choice", "prompt": "一袋七十二瓢，一天三個人各吃一瓢。可以吃幾天？", "options": [{"text": "二十四天", "next": "b-r"}, {"text": "三十六天", "next": "b-w"}, {"text": "七十二天", "next": "b-w"}]},
+    "b-w": {"type": "line", "speaker": "mira", "text": "那是兩個人，或是一個人的。我們家有三個，媽媽、爸爸、我。七十二分成三份，一份是二十四。", "en": "No, that is for one or two people. We are three. Mom, Dad, and me. So it is twenty-four days.", "next": "b-go"},
+    "b-r": {"type": "line", "speaker": "mira", "expr": "excited", "text": "二十四天！我們說得一樣！", "en": "Twenty-four days! We said the same thing!", "next": "b-go"},
+    "b-go": {"type": "line", "speaker": "mira", "text": "所以後面那幾天，爸爸用工錢去買，再加一點南瓜。我不討厭南瓜，我只是不想連續吃六天。", "en": "So Dad buys more food with his pay. And we eat pumpkin. I like pumpkin. But not for six days!", "next": "b13"},
+    "b13": {"type": "narration", "text": "「第三十一戶，托本家。」米菈聽見爸爸的名字，馬上不說話了，跑回去牽媽媽的手。她的媽媽很瘦，圍裙的口袋鼓鼓的，好像裝著幾顆石頭。", "en": "\"House thirty-one, Torben.\" That is Mira's dad. She stops talking. She runs to her mother. Her mother is thin. There are little stones in her pocket.", "next": "b14"},
+    "b14": {"type": "line", "speaker": "scribe", "text": "一袋七十二瓢，一勺不差。", "en": "Seventy-two scoops. It is right to the last spoon.", "next": "b15"},
+    "b15": {"type": "narration", "text": "米菈的媽媽看著秤桿。別人看一眼就走，她看了好一會兒，看到書吏把袋子放下來。她點點頭，說了一聲「多謝」，跟托本一起把袋子抬走。", "en": "Mira's mother looks at the scale. She looks at it for a long time. Then she says thank you. She and Torben take the sack away.", "next": "b16"},
+    "b16": {"type": "narration", "text": "你站在旁邊，一戶一戶跟著數。四十八戶，一個早上就發完了，每一家都是一袋。最後一個袋子抬走以後，廣場上連一顆麥子也沒有掉。", "en": "You count all the houses. Forty-eight houses, forty-eight sacks. It is done before noon. There is not one grain on the ground.", "next": "b17"},
+    "b17": {"type": "narration", "text": "你想起昨天晚上，伙房為了誰洗碗吵了半個鐘頭。可是發糧這麼大的事，竟然沒有一個人吵。你在手札上寫：「每一家都一樣多，就不會吵。」", "en": "They fight about the bowls every night. But nobody fights about the grain. You write in your notebook. \"All the same. So nobody fights.\"", "next": "b18"},
+    "b18": {"type": "line", "speaker": "sylvie", "text": "你看得很認真。", "en": "You are looking very hard.", "next": "b19"},
+    "b19": {"type": "narration", "text": "「我也想做這種事。」你說，「算好，分好，大家都不用生氣。」希爾薇看著那把大秤，過了一會兒才說，石磨鎮的牆角，好像寫過一句話，教人家怎麼量。", "en": "\"I want to do that, too,\" you say. \"I want to make it fair.\" Sylvie looks at the scale. \"There were some words on the wall in Millstone,\" she says.", "next": "b20"},
+    "b20": {"type": "narration", "text": "你記得。那是葛蘭大人年輕的時候刻的：「覺得不對，就再量一次，不用不好意思。」你念給書吏聽，問他，這裡有沒有人請他再量一次。", "en": "You remember them. Lord Glenn wrote them long ago. \"Does it look wrong? Then weigh it again. Do not be shy.\" You ask the scribe, \"Does anyone ask you to weigh it again?\"", "next": "b21"},
+    "b21": {"type": "line", "speaker": "scribe", "text": "請我再量一次？我來了六年，從來沒有人這樣說過。大家都相信大人。", "en": "Weigh it again? I have come here for six years. Nobody ever said that. They all trust him.", "next": "b22"},
+    "b22": {"type": "narration", "text": "他說得很高興，好像這是一件很好的事。你也覺得很好。他把大秤擦乾淨，用布蓋起來，提著木箱去伙房喝湯了。", "en": "He looks happy about it. You think it is good, too. He cleans the scale. He puts a cloth over it. Then he goes to eat soup.", "next": "c01"},
+    "c01": {"type": "narration", "text": "發完糧，離午餐還有一點時間，達克招招手，要你們去他家坐。他住在坡上，門口排著一排靴子，從大到小。牆上沒有畫，也沒有鏡子，只掛著一大捆舊麻繩，上面打了好多結，用一根新釘子掛著。", "en": "Dirk lives up the hill. There are many boots by his door. There is no picture on the wall. There is only a big old rope with many knots.", "next": "c02"},
+    "c02": {"type": "line", "speaker": "dragon", "text": "一、二、三……二十八、二十九、三十。這條繩子打了三十個結，是要綁誰？", "en": "One, two, three... thirty! There are thirty knots. Who is it for?", "next": "c03"},
+    "c03": {"type": "line", "speaker": "dirk", "text": "不綁誰。那是綁袋子的繩子，一袋一條，我接起來了。我不識字，怕以後忘記，就打結。一個結，就是一袋。", "en": "Nobody. These ropes were on some sacks. I cannot read or write. So I made knots. One knot is one sack.", "next": "c04"},
+    "c04": {"type": "narration", "text": "他搬了三張凳子，自己坐最矮的那一張，兩隻大手放在膝蓋上。平常全礦場都聽得見他說話，現在他說得很小聲。", "en": "He brings three chairs. He sits on the smallest one. His voice is always loud. Now it is very soft.", "next": "c05"},
+    "c05": {"type": "line", "speaker": "dirk", "text": "六年前，四百二十一年，整個王國都歉收。這件事，我說給你聽。你閉上眼睛，把自己當成我。", "en": "It was six years ago. There was no grain in the kingdom. I will tell you. Close your eyes. Now you are me.", "next": "t01"},
+    "t01": {"type": "tale", "title": "半夜的公雞", "text": "你叫達克，四十一歲。礦場的人有事都來找你，好像你什麼都有辦法。\n\n這一次你沒有辦法。\n\n這一年是大歉收。夏天沒有下雨，秋天的麥子又矮又空。糧車每次來，袋子都比上次少一點。到了十二月，路上結冰，一戶只領到一把。\n\n伙房的爐子熄了，沒有人吵洗碗的事，因為沒有碗要洗。礦工還是每天下坑，可是走到一半就要坐下來休息，敲石頭的聲音一天比一天少。\n\n你家的麵粉桶，已經空了兩天。你把桶子翻過來拍，拍出一點白白的粉，用手指沾起來，全部給了隔壁的小孩。\n\n那天晚上，礦場的燈都熄了，你沒有睡。你坐在門口，把靴子穿好，又脫掉，又穿好。天亮以後大家會來問你，今天怎麼辦。你想了一整晚，連第一個字都想不出來。\n\n外面好冷，一點聲音也沒有。連平常愛叫的狗，也沒有力氣叫了。\n\n然後，你聽見車輪的聲音，很遠，從北邊的山路上來。輪子上一定包了布，因為聲音悶悶的，不像平常那樣喀啦喀啦響。車子走走停停，停在礦場外面的路邊。\n\n有東西放到地上。咚。過了一會兒，又一聲。咚。\n\n你開始數。數到十二，車子走了。過了好久，車輪聲又回來，你從十三接著數，數到二十四，車子又走了。第三次回來，咚、咚、咚，數到三十，就沒有了。同一輛車，來來回回跑了三趟。\n\n你還沒有想通那是什麼，路邊就有公雞叫了一聲：「咕咕咕──」\n\n全礦場的燈都亮了。我們這裡的人聽見公雞叫，就要起床下坑。門一扇一扇打開，有人在找襪子，有人扣錯釦子，三十幾個人提著燈，排成一排往外面走。\n\n只有你停了一下。你抬頭看天空，天還是黑的，星星都還在。\n\n半夜兩點，哪裡來的公雞？\n\n你跑到最前面，把燈舉高。路邊排著三十袋糧，排成一條直線，一袋靠著一袋，像有人用尺比過。\n\n車子旁邊有一個人。他用圍巾包著臉，抱著驢子的脖子，一直發抖，不知道是冷，還是怕。\n\n「誰叫你送來的？」你問。\n\n他搖搖頭。\n\n後面的人都停住了，燈光照在袋子上。沒有人敢先伸手，好像一碰，袋子就會不見。\n\n杭特把手放上去，摸到裡面一粒一粒的，硬硬的，真的是麥子。他摸了左邊那一袋，又摸右邊那一袋，然後蹲下去，把臉貼在袋子上，沒有起來。\n\n你提著燈站在那裡。你是礦場的頭，應該要說一句話才對。你張開嘴巴，一個字也沒有。\n\n風把一盞燈吹熄了，旁邊的人用自己的燈，替他再點起來。沒有人說話，也沒有人走開。", "glossary": [{"word": "歉收", "meaning": "田裡長出來的東西比平常少很多"}, {"word": "熄了", "meaning": "火沒有了，不再燒了"}], "next": "c06"},
+    "c06": {"type": "line", "speaker": "dirk", "text": "你現在是我。前面有一個不肯說話的人，路邊有三十袋糧，礦場裡有兩百個人餓著肚子。你先做哪一件？", "en": "Now you are me. There is a man, and he does not talk. There are thirty sacks. Two hundred people are hungry. What do you do first?", "next": "c07"},
+    "c07": {"type": "choice", "prompt": "你是六年前的達克。你先做哪一件事？", "options": [{"text": "再問他一次：「是誰叫你送來的？」", "next": "c-ask"}, {"text": "先叫大家把糧搬進伙房", "next": "c-carry"}]},
+    "c-ask": {"type": "line", "speaker": "dirk", "text": "對，我也是先問。我想知道要謝誰。我又問了他一次，他看著我，看了好久，張開嘴巴……又學了一聲公雞叫。", "en": "Yes, I did that. I wanted to thank someone. I asked him again. He looked at me. He opened his mouth. And he made the rooster sound again!", "next": "c08"},
+    "c08": {"type": "narration", "text": "「我還沒有想好要說什麼，他就跳上車，跑了。」達克說，「我們的人跟著車子追了一段路，跑不動。大家都兩天沒有吃東西了。」", "en": "\"Then he got on his cart and went away,\" says Dirk. \"We ran after him. But we were too hungry to run far.\"", "next": "c-order"},
+    "c-carry": {"type": "line", "speaker": "dirk", "text": "你比我聰明。我沒有先搬，我先問。我又問了他一次，他看著我，張開嘴巴……又學了一聲公雞叫，跳上車就跑了。", "en": "You are smarter than me. I asked him again. He opened his mouth. He made the rooster sound again! Then he went away on his cart.", "next": "c09"},
+    "c09": {"type": "narration", "text": "「要是先搬糧，再請他進來喝一碗熱的，他說不定就說了。」達克搓搓膝蓋，「我想了六年，每次都想到這裡。」", "en": "\"I did not give him any hot food,\" says Dirk. \"Maybe he was cold. I have thought about it for six years.\"", "next": "c-order"},
+    "c-order": {"type": "line", "speaker": "dirk", "text": "後來大家一直問我，怎麼知道那隻公雞是假的。你把那天晚上聽見的，照先後排排看，就知道了。", "en": "People ask me, \"How did you know it was not a real rooster?\" Put the sounds in order. Then you will see.", "next": "c10"},
+    "c10": {"type": "order", "prompt": "那天晚上，達克先聽見什麼，後聽見什麼？", "items": ["北邊的山路上，傳來悶悶的車輪聲", "袋子放到地上，咚、咚，一共三十下", "天還黑，路邊有一聲「咕咕咕」", "礦工打開門，提著燈跑出來", "車輪聲越來越遠，往北邊去了", "天亮了，礦場自己的公雞才叫"], "hint": "先有車子來，才有東西放下來。", "explanation": "真的公雞要到天快亮才叫。第一聲「咕咕咕」的時候，天還是黑的，旁邊還停著車，所以是人學的。", "next": "c11"},
+    "c11": {"type": "line", "speaker": "dirk", "text": "我請賣鍋子的芬恩把這件事寫下來，釘在繩子旁邊。他寫一張，收三條蘿蔔。你念給我聽，我看看他有沒有偷工減料。", "en": "Finn sells pots here. He wrote it down for me. I paid him three radishes. Read it to me. Is it all there?", "next": "p01"},
+    "p01": {"type": "passage", "title": "達克的麻繩", "text": "【達克說，芬恩寫。】\n四百二十一年冬天，有人半夜送來三十袋糧，放在路邊就走了。\n第二天一早，我們四十八戶坐下來分。每一戶先拿半袋。剩下六袋不分，放在伙房，誰生病了，就煮給誰吃。\n過完冬天，雪融了，名牌板上一個人也沒有少。\n袋子上沒有寫是誰送的。趕車的人也不肯說，只會學公雞叫。我不認得字，可是我認得結。綁袋子的結，尾巴往裡面塞，全王國只有衡塔這樣綁。\n後來書吏來發糧，我問他，這三十袋記在哪一本帳上。他把帳翻了兩遍，說沒有。\n帳上沒有，我的繩子上有。\n哪一天見到葛蘭大人，我要當面跟他說兩個字。是哪兩個字，我不讓芬恩寫。先寫出來，就不好意思說了。\n（是「多謝」。他自己說溜嘴的。芬恩偷偷寫在這裡，請念的人不要念出來。）", "glossary": [{"word": "名牌板", "meaning": "寫著每個人名字的木板"}, {"word": "說溜嘴", "meaning": "不小心把不想說的話說出來了"}], "questions": [{"id": "m4-thirty-sacks-p01-1", "level": "retrieve", "prompt": "三十袋糧，為什麼有六袋沒有分給每一戶？", "choices": ["要還給衡塔", "留給生病的人", "要賣掉換錢", "四十八戶分不平"], "answer": 1, "explanation": "紙上寫：「剩下六袋不分，放在伙房，誰生病了，就煮給誰吃。」"}, {"id": "m4-thirty-sacks-p01-2", "level": "infer", "prompt": "四十八戶，每戶先拿半袋。這樣一共用掉幾袋？", "choices": ["十八袋", "三十袋", "四十八袋", "二十四袋"], "answer": 3, "explanation": "兩戶合起來是一袋，四十八戶就是 48÷2＝24 袋。24＋6＝30，剛好三十袋。"}, {"id": "m4-thirty-sacks-p01-3", "level": "infer", "prompt": "車夫不肯說，達克是怎麼猜到糧是衡塔送的？", "choices": ["他認得綁袋子的結", "帳本上寫著衡塔", "車夫跟他說了名字", "書吏後來告訴他"], "answer": 0, "explanation": "「尾巴往裡面塞，全王國只有衡塔這樣綁。」達克不認得字，可是認得結。"}, {"id": "m4-thirty-sacks-p01-4", "level": "interpret", "prompt": "書吏翻了兩遍，帳上都沒有這三十袋。這表示什麼？", "choices": ["達克把袋數記錯了", "三十袋糧其實是別人偷來的", "送糧的人沒有要別人記得他", "書吏的帳本少了一頁"], "answer": 2, "explanation": "送了那麼多糧，連自己的帳上都不寫，也交代車夫不准說，可見他不想讓人知道。"}], "next": "c12"},
+    "c12": {"type": "narration", "text": "你念到最後那個括號，停了下來。達克抬起頭問：「沒有了？」你把紙轉過去一點，說：「沒有了。」小龍用力點頭，點得太用力了。", "en": "You stop at the last line. \"Is that all?\" asks Dirk. \"That is all,\" you say. The dragon nods and nods.", "next": "d01"},
+    "d01": {"type": "narration", "text": "回伙房的路上，一群孩子在玩遊戲。一個人蹲在路邊當公雞，其他人躺在地上裝睡，聽見雞叫就跳起來，看誰最快把鞋子穿好。", "en": "Some children are playing on the road. One child is the rooster. The others lie down and sleep. The rooster calls, and they jump up. Who can find their shoes first?", "next": "d02"},
+    "d02": {"type": "line", "speaker": "mira", "text": "這叫「半夜的公雞」！我們從小玩到大。小龍，換你當公雞！", "en": "This game is called Midnight Rooster! We always play it. Little dragon, you are the rooster now!", "next": "d03"},
+    "d03": {"type": "line", "speaker": "dragon", "expr": "determined", "text": "咕、咕……嗝！", "en": "Cock-a... hic!", "next": "d04"},
+    "d04": {"type": "narration", "text": "一點小小的火花從牠嘴裡跑出來。躺在地上的孩子笑成一團，沒有一個人穿得上鞋子。有人說這隻公雞壞掉了，要換一隻。", "en": "A little spark comes out of its mouth. The children laugh and laugh. Nobody can put on their shoes. \"This rooster is broken!\" they say.", "next": "d05"},
+    "d05": {"type": "narration", "text": "「你們知道那個人是誰嗎？」你問。孩子們說不知道，可是大人每次說到這件事，都會看北邊，所以一定是葛蘭大人。大人以為他們沒有發現。", "en": "\"Who was the man?\" you ask. \"We do not know,\" the children say. \"But our parents always look to the north. So it was from Lord Glenn!\"", "next": "d06"},
+    "d06": {"type": "narration", "text": "莫里牽著驢子走過來，站著看了一會兒。「不對，不對，」他說，「脖子要伸長，最後一聲要拉高。」他把手放在嘴邊：「咕咕咕──」", "en": "Mori walks by with his donkey. \"No, no,\" he says. \"Make your neck long. Go up at the end.\" He puts his hands to his mouth. \"Cock-a-doodle-doo!\"", "next": "d07"},
+    "d07": {"type": "narration", "text": "叫得好像。連坡上那隻真的公雞，都從籬笆後面回了他一聲。孩子全都張著嘴巴看他。", "en": "It is so good! A real rooster calls back from the hill. All the children look at Mori.", "next": "d08"},
+    "d08": {"type": "line", "speaker": "mira", "expr": "surprised", "text": "你怎麼叫得這麼像？", "en": "How did you do that?", "next": "d09"},
+    "d09": {"type": "line", "speaker": "mori", "expr": "surprised", "text": "我、我隨便叫的！趕車的人，路上很無聊嘛。……湯要冷了，我先走了！", "en": "I, um, I just did it! A driver gets bored on the road. The soup is getting cold. I must go!", "next": "d10"},
+    "d10": {"type": "narration", "text": "他走得好快，連驢子都忘了牽。驢子站在路上，看看你，又看看他的背影，自己慢慢跟過去。", "en": "He walks away very fast. He forgets his donkey. The donkey looks at you. Then it goes after him.", "next": "d11"},
+    "d11": {"type": "narration", "text": "伙房裡擠得坐不下。莫里坐在長桌最旁邊，吃第三碗湯，圍巾圍到鼻子底下。大嬸敲敲鍋子，叫大家不要只顧著說話，湯會冷。", "en": "The kitchen is full. Mori has his third bowl of soup. The cook hits her pot. \"Eat first! Talk later!\"", "next": "d12"},
+    "d12": {"type": "line", "speaker": "hunt", "text": "一戶半袋，我記得。我家六個人，那半袋我分成二十包，一天只准開一包。最小的那個，每天早上都來數還有幾包。", "en": "Half a sack for each house. We were six people. I made twenty little bags. We opened one bag a day. My little one counted them.", "next": "d13"},
+    "d13": {"type": "line", "speaker": "cook", "text": "六袋放在我這裡，我睡覺都壓在枕頭底下……好啦，壓不住，我睡在袋子上面。誰發燒，我就煮給誰。", "en": "I had the other six sacks. I slept on them! When someone was sick, I cooked for them.", "next": "d14"},
+    "d14": {"type": "line", "speaker": "mira", "text": "我那時候三歲。我也有吃嗎？我都不記得了。", "en": "I was three. Did I eat it, too? I do not remember.", "next": "d15"},
+    "d15": {"type": "line", "speaker": "cook", "text": "妳吃得才多呢！一碗不夠，還去舔鍋蓋！", "en": "You ate so much! One bowl was not enough. You licked the pot!", "next": "d16"},
+    "d16": {"type": "narration", "text": "大家都笑了，米菈也笑，笑得臉紅紅的。你跟著笑，轉頭看見米菈的媽媽。她兩手端著碗，沒有喝，也沒有說話，手指在碗邊慢慢擦了一圈。", "en": "Everyone laughs. Mira's face is red. You look at her mother. She holds her bowl. She does not eat. She does not say a word.", "next": "d17"},
+    "d17": {"type": "narration", "text": "「妳怎麼不吃？」大嬸問她。她抬起頭，笑了一下，說湯很燙。可是那碗湯，早就沒有在冒煙了。你想，她大概是累了。", "en": "\"Why do you not eat?\" asks the cook. \"It is hot,\" she says. But the soup is not hot now. You think, \"Maybe she is tired.\"", "next": "d18"},
+    "d18": {"type": "line", "speaker": "dirk", "text": "來，把碗拿起來！喝之前，朝北邊舉一下。沒有那三十袋，今天這張桌子要空掉一半。", "en": "Lift your bowls! Hold them up to the north. Without those thirty sacks, half of us are not here today.", "next": "d19"},
+    "d19": {"type": "narration", "text": "全部的碗都舉起來了，連小孩的也是。莫里也舉了，舉得好低，臉整個躲在碗後面。你看見他的耳朵紅得像蘿蔔。", "en": "All the bowls go up. Mori lifts his bowl, too. He hides his face behind it. His ears are as red as a radish.", "next": "d20"},
+    "d20": {"type": "line", "speaker": "dirk", "text": "趕車的，你在衡塔這麼多年，有沒有聽說過，那天晚上來的是誰？", "en": "Hey, driver. You work for the Grain Tower. Do you know that man? The man who came at night?", "next": "d21"},
+    "d21": {"type": "line", "speaker": "mori", "text": "沒、沒有。我怎麼會知道。我每天都很早睡。", "en": "N-no. How can I know? I go to bed very early.", "next": "d22"},
+    "d22": {"type": "narration", "text": "門口的驢子把頭伸進來，不看莫里，直直走到達克旁邊，用鼻子頂他的手，好像早就認識他了。莫里趕快跳起來，把牠牽出去，湯都灑在褲子上。", "en": "The donkey puts its head in the door. It goes to Dirk. It pushes his hand with its nose. Does it know him? Mori jumps up. He takes it outside.", "next": "d23"},
+    "d23": {"type": "line", "speaker": "dirk", "text": "這頭驢子跟我真有緣。", "en": "This donkey likes me a lot.", "next": "d24"},
+    "d24": {"type": "line", "speaker": "dragon", "text": "你們看，那個人一直在……", "en": "Look, that man is...", "next": "d25"},
+    "d25": {"type": "narration", "text": "小龍的話還沒說完，莫里在門外大聲咳嗽，咳了好久。希爾薇把一顆烤洋蔥放進小龍嘴裡，牠就沒有空說話了。", "en": "The dragon wants to say more. Outside, Mori coughs very loudly. Sylvie puts an onion in the dragon's mouth.", "next": "d26"},
+    "d26": {"type": "narration", "text": "吃完飯，大家都去做事了。達克沒有走。他把帽子拿在手上，轉過來，轉過去，最後看看左右，彎下腰來。", "en": "After lunch, the people go to work. Dirk does not go. He holds his hat. He looks left and right. Then he bends down to you.", "next": "d27"},
+    "d27": {"type": "line", "speaker": "dirk", "text": "你會寫字，幫我一個忙。那天晚上我只顧著問是誰，忘了說一句話。你先替我寫在本子上，我怕我見到大人，又忘了。", "en": "You can write. Please help me. That night I forgot to say something. Write it in your notebook for me. I may forget it again.", "next": "d28"},
+    "d28": {"type": "narration", "text": "你把手札翻到新的一頁，問他要寫哪兩個字。達克的臉慢慢紅了，比莫里的耳朵還紅。", "en": "You open to a new page. \"What are the words?\" you ask. Dirk's face goes red.", "next": "d29"},
+    "d29": {"type": "line", "speaker": "dirk", "expr": "gentle", "text": "……多謝。從前運礦的那些人都這樣講，跟「謝謝」一樣，可是要說慢一點，才算數。", "en": "To-siā. It means thank you. The men on the ore carts always said it. You must say it slowly.", "next": "d30"},
+    "d30": {"type": "narration", "text": "你把那兩個字寫得很大，一個字占了半頁。達克看不懂，可是他看了很久，還用手指頭跟著筆畫，描了一遍。", "en": "You write it very big. Dirk cannot read it. But he looks at it for a long time. His finger goes over the lines.", "next": "d31"},
+    "d31": {"type": "line", "speaker": "mori", "text": "我要走了！對了，好消息，我沒有掉東西。還有一件事，不知道算好還是壞。你們上次說，坑木這幾天會到？", "en": "I must go! Good news, I did not lose anything. And one more thing. You are waiting for new wood, right?", "next": "d32"},
+    "d32": {"type": "line", "speaker": "dirk", "text": "對啊，一百根。舊的梁撐太久了，早就該換了。", "en": "Yes, a hundred posts. Our old ones are too old.", "next": "d33"},
+    "d33": {"type": "line", "speaker": "mori", "text": "我從山上一路下來，沒有看見木頭往你們這邊走。倒是有好幾車，又粗又直，往海邊去了。", "en": "I saw no wood on this road. But I saw many carts with good, big wood. They were going to the sea.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "rooster-man", "title": "達克請你把多謝先記下來", "entry": "六年前大歉收，有人半夜送來三十袋糧，問他是誰，他只學公雞叫。達克把繩子留到現在，打了三十個結。他想對葛蘭大人說的「多謝」，我替他寫在手札裡，寫得很大。還有，莫里學公雞學得好像，我沒有告訴達克。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "star-berry"}]}
+  }
+}

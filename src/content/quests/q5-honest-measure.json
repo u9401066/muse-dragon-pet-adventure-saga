@@ -12,7 +12,7 @@
   "giver": "石斗",
   "note": "山口的第一個市集開張了。石斗從前專門替人量東西，牠想回去上工，請你們陪牠走一趟。牠不會說謊，嗓門又特別大。",
   "needs": [
-    "done:m5-count-together"
+    "done:m5-why-not-grab"
   ],
   "cast": {
     "grain-measure": "石斗",

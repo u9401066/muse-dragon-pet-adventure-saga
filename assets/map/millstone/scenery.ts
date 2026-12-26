@@ -166,7 +166,7 @@ const points: Partial<Record<Art, Partial<Sheet>>> = {
   mill: { foot:.943, chimney:[16,156], windows:[[-56,40],[8,40],[-15,109]] },
   rose: { foot:.942, chimney:[-37,136], windows:[[-37,43],[38,43],[3,89]] },
   vacant: { foot:.94 }, school: { foot:.938, windows:[[-39,37],[39,37]] },
-  beacon: { scale:.61, fire:[0,184,60] }, academy: { scale:.43 },
+  beacon: { scale:.88, fire:[0,265,80] }, academy: { scale:.43 },
   candles: { scale:.47, windows:[[-35,35],[0,89]], chimney:[-41,145] },
   herbs: { scale:.44, chimney:[43,127] }, fisher: { scale:.45 },
   shipyard: { scale:.44 }, quayinn: { scale:.4, windows:[[-46,27],[48,27]], chimney:[-28,114] },
