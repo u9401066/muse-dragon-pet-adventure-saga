@@ -4,6 +4,7 @@
   "grade": 6,
   "term": "winter",
   "story": "ch-g6-no-winter-road",
+  "after": "m6-three-keys",
   "epigraph": "她什麼都知道，一個字也不說。",
   "ground": "snow",
   "rows": [
