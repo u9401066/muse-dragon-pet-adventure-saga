@@ -51,8 +51,8 @@ if(await p.getByRole('button',{name:'翻開新的一本'}).count())await p.getBy
 await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'翻開第一頁'}).click();await p.getByRole('button',{name:'略過'}).click();await p.waitForTimeout(3000);
 // VOLUME=4：前面幾卷當作讀完，從這一卷開始（四、六年級與國一不能直接從新存檔開始）
 if(process.env.VOLUME){const v=+process.env.VOLUME,d=await save();for(const s of[...stories,...quests.filter(q=>q.thread==='main')]){const id=s.chapterId??s.questId,z=zones.find(z=>z.id===s.zone||z.story===id);if(!z||(z.home?/^m[4-7]-/.test(id)&&+id[1]>=v:z.grade>=v))continue;const e=Object.entries(s.nodes).find(([,n])=>n.type==='ending');if(e)d.progress.story[id]={beat:(s.beats??z.beats).length,at:null,ending:e[0],turns:[]}}
- // AFTER=m6-three-keys：這一卷裡，這一幕以前的主線也當作讀完
- const main=[...stories,...quests.filter(q=>q.thread==='main')],idOf=s=>s.chapterId??s.questId;for(let at=[process.env.AFTER].filter(Boolean);at.length;){const id=at.pop(),s=main.find(s=>idOf(s)===id);if(!s||d.progress.story[id]?.ending)continue;const z=zones.find(z=>z.id===s.zone||z.story===id),e=Object.entries(s.nodes).find(([,n])=>n.type==='ending');d.progress.story[id]={beat:(s.beats??z.beats).length,at:null,ending:e[0],turns:[]};for(const n of s.needs??[])if(n.startsWith('done:'))at.push(n.split(':')[1]);if(s.chapterId&&z.after)at.push(z.after)}
+ // AFTER=m6-three-keys：這一卷裡，這一幕以前的主線也當作讀完；可以用逗號寫好幾幕
+ const main=[...stories,...quests.filter(q=>q.thread==='main')],idOf=s=>s.chapterId??s.questId;for(let at=(process.env.AFTER??'').split(',').filter(Boolean);at.length;){const id=at.pop(),s=main.find(s=>idOf(s)===id);if(!s||d.progress.story[id]?.ending)continue;const z=zones.find(z=>z.id===s.zone||z.story===id),e=Object.entries(s.nodes).find(([,n])=>n.type==='ending');d.progress.story[id]={beat:(s.beats??z.beats).length,at:null,ending:e[0],turns:[]};for(const n of s.needs??[])if(n.startsWith('done:'))at.push(n.split(':')[1]);if(s.chapterId&&z.after)at.push(z.after)}
  for(const m of(process.env.PASSED??'').split(',').filter(Boolean))d.progress.flags.push(`part-${m}-read-${v}`);
  d.player.grade=v;for(let g=3;g<v;g++)for(const m of['one','two','three'])d.progress.flags.push(`part-${m}-read-${g}`);d.progress.flags.push('volume-'+v);await p.goto('about:blank');await p.goto(process.env.GAME);await p.evaluate(d=>localStorage.setItem('dragon-book-1',JSON.stringify(d)),d);await p.reload();await p.waitForTimeout(1500);await s()}
 const UNTIL='第'+['一','二','三'][+(process.env.PART||2)-1]+'部';
@@ -84,6 +84,6 @@ for(;steps<1200;steps++){
  if(!beat){console.log('✗ 沒有下一步，也沒有指引',hud);await s();break}
  const all=[...zone.objects,...quests.filter(x=>x.zone===zone.id).flatMap(x=>x.adds??[])],o=all.find(x=>x.id===beat.object);
  if(!beat.trail&&act&&!(o&&act.includes('挖'))){await p.locator('.act:not(.up)').click();await p.waitForTimeout(400);continue}
- let ok=false;for(const[dx,dy]of[[0,1],[0,-1],[-1,0],[1,0],[1,1],[-1,1]]){await reopen({zone:zone.id,at:[(o.at[0]+(dx>0?(o.size?.[0]??1)-1:0)+dx)*48+24,(o.at[1]+dy)*48+24]});const a=await T('.act:not(.up)');if(a.includes(o.name)||/挖|打開箱子/.test(a)){ok=true;break}}
+ let ok=false;for(const[dx,dy]of[[0,1],[0,-1],[-1,0],[1,0],[1,1],[-1,1]]){await reopen({zone:zone.id,at:[(o.at[0]+(dx>0?(o.size?.[0]??1)-1:0)+dx)*48+24,(o.at[1]+dy)*48+24]});let a='';for(let w=0;w<16;w++){a=await T('.act:not(.up)');if(a)break;await p.waitForTimeout(250)}if(a.includes(o.name)||/挖|打開箱子/.test(a)){ok=true;break}}
  console.log('  循線索',o.name,ok?'找到':'✗ 找不到');if(!ok){await s();break}await p.locator('.act:not(.up)').click();await p.waitForTimeout(400)}
 console.log(id,'✗ 停在',prev);await s();await b.close()})().catch(e=>{console.log(id,'✗',String(e.stack).slice(0,900));process.exit(1)})
