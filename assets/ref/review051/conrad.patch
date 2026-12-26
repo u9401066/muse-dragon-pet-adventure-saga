@@ -1,0 +1,15 @@
+diff --git a/src/content/quests/m7-blank-slips.json b/src/content/quests/m7-blank-slips.json
+index a33b46f0..b5c68a76 100644
+--- a/src/content/quests/m7-blank-slips.json
++++ b/src/content/quests/m7-blank-slips.json
+@@ -865,8 +865,8 @@
+     "c09": {
+       "type": "line",
+       "speaker": "sylvie",
+-      "text": "我也看過。……他不是壞人，康拉。你也不是。可是今天早上，木桶匠家的門，是你跟雅各都很有禮貌的時候，變白的。",
+-      "en": "So have I. He isn't a bad man, Conrad, and neither are you. But this morning, that door went white while you and Jacob were both being very polite.",
++      "text": "我也看過。康拉，你怕寫錯名字，雅各怕你白跑一趟。你們兩個都替對方著想。可是門裡那個人呢？雅各的筆一碰到紙，他就沒再敲了。",
++      "en": "So have I. Conrad, you were afraid of writing the wrong name. Jacob didn't want you to go home empty-handed. You were looking out for each other. But what about the man behind the door? The moment Jacob's pen touched the paper, he stopped knocking.",
+       "next": "c10"
+     },
+     "c10": {
