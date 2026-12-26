@@ -857,7 +857,7 @@ export const clueFileSchema = z.object({ threads: z.array(z.object({
   /** 孩子現在想知道的事 */
   ask: z.string().min(6).max(44),
   /** 一條至少兩塊。四年級各章分開上架，先放一塊的還沒湊齊，全部併好以後改回 min(2) */
-  pieces: z.array(clueSchema).min(1),
+  pieces: z.array(clueSchema).min(2),
   /** 解開了：走完這一篇就有答案。還沒有寫到的不填 */
   answer: clueSchema.optional(),
 }).strict()).min(1) }).strict();

@@ -582,8 +582,8 @@
     },
     "c15": {
       "type": "narration",
-      "text": "你在四張紙條上寫了名字：葛蘭、伊蓮、瑪芮、羅德。四個人都是塔主，一個管一件大家天天要用的東西。第五張，你只能寫「練字的老先生，不知道是誰」。",
-      "en": "You write four names on the notes: Glenn, Elaine, Maree, and Rhodes. They are all tower lords. On the last note, you can only write: the old man who writes.",
+      "text": "夏天的時候，你們三個就猜過一次，說好要等別人也對得出來才寫。現在你在四張紙條上寫下名字：葛蘭、伊蓮、瑪芮、羅德。四個人都是塔主，一個管一件大家天天要用的東西。第五張，你只能寫「練字的老先生，不知道是誰」。",
+      "en": "Now you can write four names on the notes: Glenn, Elaine, Maree, and Rhodes. They are all tower lords. On the last note, you can only write: the old man who writes.",
       "next": "c15b"
     },
     "c15b": {
@@ -678,8 +678,8 @@
     "d11": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "葛蘭大人。五個人裡面，只有他給我們寫過字。去年礦場有二十三個孩子，他一個一個都回了，你也有一張。",
-      "en": "Lord Glenn. He is the only one who wrote to us. Last year he wrote to every child at the mine, and to you.",
+      "text": "葛蘭大人。五個人裡面，只有他回答過我們問的話。去年礦場有二十三個孩子，他一個一個都回了，你也有一張。",
+      "en": "Lord Glenn. He is the only one who answered us. Last year he wrote to every child at the mine, and to you.",
       "next": "d12"
     },
     "d12": {

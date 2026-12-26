@@ -4423,6 +4423,12 @@
 - 衣著：灰藍裙子，腰上綁著裝羊毛的袋子
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a patient medieval highland girl of nine, long braid, freckled nose, grey-blue dress, a pouch full of wool tufts at her waist`
+### 紡羊毛的奶奶（說話時用 `elder`）
+〈雲上牧場〉。牧場最老的人，第一雙留給過河的人的靴子是從她家拿出去的。撿羊毛的女孩是她的孫女。七十八歲，女，1.46 公尺。
+- 臉與髮：白髮編成一條細辮子盤在頭上，眼皮垂垂的
+- 衣著：灰藍圍巾，圍裙上黏著羊毛
+- 地圖：不單獨放人物，只在 `m4-extra-boots` 說話
+- 外觀：`a tiny medieval highland grandmother of seventy-eight, thin white braid wound around her head, heavy eyelids, grey-blue shawl, apron dusted with wool tufts, a drop spindle in her hand`
 ### 來玩的牧場孩子 `pasture-visitor`
 〈舊渡口〉。跟爸爸來撿河蚌殼。七歲，女，1.20 公尺。
 - 臉與髮：短髮，耳朵旁邊插一根草
