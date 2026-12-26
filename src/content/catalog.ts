@@ -66,6 +66,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-unlit-hill","zone":"thunder-cliff","title":"沒有點火的北山頭"},
   {"id":"m6-broken-leg","zone":"scale-tower","title":"扛著麥子逃走的一家"},
   {"id":"m6-forty-sacks","zone":"scale-tower","title":"一夜少了四十袋"},
+  {"id":"m6-nine-days-grain","zone":"scale-tower","title":"葛蘭算出九天的糧"},
   {"id":"q3-afraid-of-dark","zone":"crossroads-inn"},
   {"id":"q3-ahoy-downstream","zone":"millstone"},
   {"id":"q3-always-east","zone":"crossroads-inn"},
