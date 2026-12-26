@@ -1,4 +1,4 @@
-import { headland, PASS, SPUR, openings, foothills, onRoute, ridgeWidth, RISE, traverse } from './foothills.ts';
+import { headland, PASS, SPUR, openings, foothills, hillsOf, ridgeWidth, RISE, traverse } from './foothills.ts';
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
@@ -22,16 +22,23 @@ export const vistas: Record<string, [string, number]> = {
   'thunder-cliff': [cliff,.38], everlight: [crown,.36], 'sealed-library': [library,.33],
   'crossroads-inn': [inn,.28], 'chime-watch': [chime,.32], 'east-post': [post,.30],
   'east-bridge': [bridge,.5], 'turnback-reef': [reef,.4],
+  // 同一幅畫換取景中心。原圖留在原地區圖包，後續章節讀取同一個網址。
+  'book-tower': [library,.17], 'parchment-mill': [library,.78],
+  'everlight-tower': [crown,.25], 'tower-square': [crown,.56],
+  'cloud-pasture': [chime,.68], 'late-pear': [inn,.72], 'pear-pass': [post,.64],
+  'old-ferry': [bridge,.68], 'road-tower': [inn,.46], 'scale-tower': [mill,.63],
+  'seven-wells': [post,.85], 'evening-bell': [port,.69], 'tide-tower': [reef,.82],
+  greyford: [snow,.72], 'north-store': [snow,.45], 'star-tower': [cliff,.63],
 };
 
 /** 霧帶順著林冠高低消散。只在進城時畫一次。 */
-function soften(img: HTMLImageElement, route: boolean) {
-  // 示範線的山峰緊貼畫面上緣，少量延展讓遠山維持岩脈的坡度。
-  const extra = route ? 44 : 134;
+function soften(img: HTMLImageElement) {
+  // 山腳現在另有一層林帶。保留山形的坡度，讓遠方屋脊從林冠上方露出。
+  const extra = 44;
   const el=document.createElement('canvas'), w=el.width=img.width, h=el.height=img.height+extra;
   const g=el.getContext('2d')!;
   // 任務欄後的天色從原畫上緣延展，底下的地標維持比例。
-  const sky = route ? 110 : 72;
+  const sky = 110;
   let y = 0;
   for (let i=0; i<sky; i++) {
     const next = i+1 + Math.round(extra*(1-(1-(i+1)/sky)**2));
@@ -59,16 +66,16 @@ export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: 
   const source = 'town-sky-' + zone.id;
   if (!scene.textures.exists(key)) {
     if (!scene.textures.exists(source)) return;
-    props.make(key,()=>soften(scene.textures.get(source).getSourceImage() as HTMLImageElement, onRoute(zone.id)));
+    props.make(key,()=>soften(scene.textures.get(source).getSourceImage() as HTMLImageElement));
   }
   if (scene.textures.exists(source)) scene.textures.remove(source);
   // 遠景只佔北側場外的五格。地板在 -10，山林、屋頂和所有人都在遠景之前。
   // 水平方向保留緩慢的視差，垂直方向交給相機，沿側邊或南門走時不會再浮上來。
   const height=NORTH*TILE;
   const img=scene.add.image(0,-height,key).setDepth(-9).setOrigin(0).setScrollFactor(0,1);
-  const route = onRoute(zone.id);
+  const land = hillsOf(zone);
   const still = (scene.sys.settings.data as { still?: boolean } | undefined)?.still ?? false;
-  const ridge = route ? scene.add.image(0, -RISE, props.make('ridge-' + zone.id, () => foothills(zone, scene.textures, dpr)))
+  const ridge = land ? scene.add.image(0, -RISE, props.make('ridge-' + zone.id, () => foothills(zone, scene.textures, dpr)))
     .setOrigin(0).setDepth(-8.9).setDisplaySize(ridgeWidth(zone), RISE) : undefined;
   if (zone.id === 'three-lamps-harbor' && scene.textures.exists(zone.id + '-ground')) {
     const gate = openings(zone.rows[0]!)[0];
@@ -81,7 +88,7 @@ export function mountVista(scene: Phaser.Scene, zone: Zone, dpr: number, props: 
   const update=()=>{
     const w=scene.scale.width/dpr;
     const span=Math.max(w+2,height*img.width/img.height);
-    const pos = route && still ? .5 : cam.worldView.centerX / width;
+    const pos = still ? .5 : cam.worldView.centerX / width;
     if (ridge) ridge.x = traverse(cam.worldView.centerX, width, still);
     const pan=Math.min(span-w,Math.max(0,span*focus-w*.39+(pos-.5)*Math.min(width*.39,span*.46)));
     img.setDisplaySize(span,height).setX((scene.scale.width-w)/2-pan);

@@ -1,5 +1,6 @@
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE as T } from '../../../src/engine/map.ts';
+import { vergeOf } from '../../maps/turns/shoulder.ts';
 import { towns } from '../millstone/scenery.ts';
 
 type Wash = (x: number, y: number, a: number, b: number, color: string) => void;
@@ -17,6 +18,7 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
   let seed = 183 + w * h;
   const rnd = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
   const pick = (ids: string[]) => ids[Math.floor(rnd()*ids.length)]!;
+  const limit = vergeOf(zone);
   const busy = new Set(zone.objects.map(o => o.at.join(',')));
   for (const {at} of zone.exits ?? []) busy.add(at.join(','));
   busy.add(zone.spawn.join(','));
@@ -35,6 +37,8 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
     if (t !== '.' && t !== '=') continue;
     if (rnd() < .25) wash(x, y, 68+rnd()*40, 25+rnd()*28, snowy?'#65749132':t==='.'?'#405a205e':'#7d482a36');
     if (t !== '.' || busy.has(c+','+r)) continue;
+    const cap = r < 0 || r >= h ? 40 : limit(c, r);
+    if (!cap) continue;
     const edge = Math.min(c,w-1-c,r,h-1-r);
     const rock = [at(c-1,r),at(c+1,r),at(c,r-1),at(c,r+1)].some(v=>v==='#'||v==='T');
     const shoulder = road(at(c-1,r)) ? -1 : road(at(c+1,r)) ? 1 : 0;
@@ -42,8 +46,8 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
     if (rnd() > (edge < 1 ? .88 : rock ? .62 : .29)) continue;
     const px = x + shoulder*7 + rnd()*10-5, py = y+9+rnd()*10;
     wash(px,py,38,18,snowy?'#4a598c47':'#2b3b19a6');
-    if (edges.length) stamp(pick(edges),px,py,17+rnd()*(snowy?8:19),.94,rnd()<.5);
-    if (!snowy && rock && edges.length) stamp(pick(edges),px+15,py+5,14+rnd()*10,.94,rnd()<.5);
+    if (edges.length) stamp(pick(edges),px,py,Math.min(cap,17+rnd()*(snowy?8:19)),.94,rnd()<.5);
+    if (cap > 17 && !snowy && rock && edges.length) stamp(pick(edges),px+15,py+5,14+rnd()*10,.94,rnd()<.5);
     for (let i=0; i<20; i++) {
       const u=px+rnd()*38-19, v=py+rnd()*16-7;
       g.fillStyle = snowy ? '#60708577' : '#3a3010a8';
