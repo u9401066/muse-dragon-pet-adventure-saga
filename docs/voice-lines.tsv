@@ -3,6 +3,7 @@ ch-g0-last-line/a01.mp3	narrator	The classroom is full, but nobody speaks. There
 ch-g0-last-line/a02.mp3	teacher	The books were fine yesterday. I wrote the first line on the board. What was it?
 ch-g0-last-line/a03.mp3	pip	Teacher, is this the wrong book? It is all white!
 ch-g0-last-line/a03b.mp3	teacher	Look at the other desks. All thirty books are white. You did not take the wrong one.
+ch-g0-last-line/a03c.mp3	narrator	The others stop. They know the page by heart. You do not, so you keep reading.
 ch-g0-last-line/a04.mp3	narrator	You look at your book. You can still see the words. But they are going away, one by one.
 ch-g0-last-line/a05.mp3	pip	What are you looking at? Your book is white, too.
 ch-g0-last-line/a07a.mp3	narrator	You read it out loud. The words stop for a moment. Then they go away again. Now there is only the last line.
@@ -14,21 +15,61 @@ ch-g0-last-line/b01.mp3	narrator	The tower door is open a little. A knight stand
 ch-g0-last-line/b02.mp3	sylvie	Do not run. Walk slowly. It is more afraid than you are.
 ch-g0-last-line/b03.mp3	narrator	A small head comes out from under the cape. It is a baby dragon! There is a piece of egg on its head. It runs to you.
 ch-g0-last-line/b04.mp3	dragon	It is you! You woke me up!
-ch-g0-last-line/b05.mp3	sylvie	I watch this tower every day. That egg never moved. May I see your book?
+ch-g0-last-line/b05.mp3	sylvie	I watch this door every day. I never knew there was an egg. May I see your book?
 ch-g0-last-line/b06.mp3	narrator	You show her the last line. She looks at it for a long time. Then she shakes her head.
-ch-g0-last-line/b07.mp3	sylvie	I only see white paper. Outside the city, the signs are empty, too. People forget the names of their own streets.
+ch-g0-last-line/b07.mp3	sylvie	I only see white paper. For years, the words outside the city have been going away. Last night, it came here. People forget the names of their own streets.
 ch-g0-last-line/b08.mp3	dragon	I can see the words, too. But I cannot read yet.
 ch-g0-last-line/b08b.mp3	sylvie	I see white paper. You two see words. So the words are still there. Most of us just cannot see them.
 ch-g0-last-line/b09.mp3	sylvie	Old books tell of people like you. They can read words that nobody else can see.
 ch-g0-last-line/b11a.mp3	sylvie	Then we will learn on the way. I will walk slowly.
 ch-g0-last-line/b11b.mp3	sylvie	When it shakes that egg off its head, we will go.
 ch-g0-last-line/b12.mp3	narrator	She cuts a piece from her cape and makes a small one for the dragon. Then she gives you a notebook.
-ch-g0-last-line/b13.mp3	sylvie	My name is Sylvie. I have stood at many doors. This time, I want to walk out with you.
+ch-g0-last-line/b13.mp3	sylvie	My name is Sylvie. I have stood at this door for six years. I want to go out, too. But first, we must ask your teacher and your family.
+ch-g0-last-line/d01.mp3	narrator	Your father stands in front of the candle shop. He comes here every day. Today he only looks up at the sign.
+ch-g0-last-line/d02.mp3	william	Can... can... I have come here for twelve years. Why can I not say it?
+ch-g0-last-line/d03.mp3	narrator	The sign is a white board to him. But you can still see the words on it.
+ch-g0-last-line/d05.mp3	narrator	You read it out loud. The words turn black, one after another. "Oh! That is our shop!" somebody calls.
+ch-g0-last-line/d05b.mp3	narrator	You read one word. He says it after you. Then the words on the sign turn black, one after another.
+ch-g0-last-line/d06.mp3	narrator	Your father looks down at you. He looks at the little dragon, and at Sylvie. Then he looks at you again.
+ch-g0-last-line/d07.mp3	william	I asked eight people at the well. All of them saw nothing. You can really see it?
+ch-g0-last-line/d08.mp3	dragon	Yes, he can! I can, too! But I cannot read. I was born today.
+ch-g0-last-line/d09.mp3	william	All right. I will go home and tell your mother. You should not tell her this alone.
+ch-g0-last-line/d10.mp3	narrator	He puts a hand on your head. Then he takes his long pole and goes. Most days, he says, "Tell her yourself."
+ch-g0-last-line/g01.mp3	narrator	The teacher sits with thirty white books. The dragon jumps on the desk and bites the chalk. It does not like it.
+ch-g0-last-line/g02.mp3	teacher	Nobody has seen a dragon for three hundred years. Somebody must go and ask about it. And somebody must read the words out there. You can do both.
+ch-g0-last-line/g03.mp3	narrator	The teacher writes a paper. Then, before signing it, the teacher gives it to you.
+ch-g0-last-line/g04.mp3	teacher	I cannot see my own words now. Please read it to me. Is it what I wanted to say?
+ch-g0-last-line/g06.mp3	teacher	Yes, that is right. Let me write the last line bigger.
+ch-g0-last-line/g07.mp3	dragon	Sylvie, who do you ask for a holiday? The king?
+ch-g0-last-line/g08.mp3	sylvie	I do not need to ask. We knights plan our own days. I only need somebody to take my place.
+ch-g0-last-line/g09.mp3	dragon	But where is the king?
+ch-g0-last-line/g10.mp3	sylvie	What king?
+ch-g0-last-line/g11.mp3	dragon	Is this not the Kingdom of Long? If there is no king, why is it a kingdom?
+ch-g0-last-line/g12.mp3	narrator	Sylvie looks at you. You look at the teacher. The teacher looks at the chalk. Nobody knows.
+ch-g0-last-line/h01.mp3	narrator	Old Bran is having breakfast. His old shield is his table. You ask him why this is a kingdom.
+ch-g0-last-line/h02.mp3	bran	We have always called it that. Is there anything else? My egg is getting cold.
+ch-g0-last-line/h03.mp3	narrator	That sounds right, so nobody asks again.
+ch-g0-last-line/h04.mp3	sylvie	Bran, can you watch the tower door for me? Just for one month.
+ch-g0-last-line/h05.mp3	bran	In six years, you never asked anyone. Who told you to go?
+ch-g0-last-line/h06.mp3	sylvie	The teacher wrote a paper. And I want to go, too.
+ch-g0-last-line/h07.mp3	narrator	She looks surprised at her own words. Bran picks up his plate and turns his shield over. His left knee is bad, so he walks slowly.
+ch-g0-last-line/h08.mp3	bran	Go. Be back before the gate closes.
+ch-g0-last-line/h09.mp3	sylvie	The gate on which day?
+ch-g0-last-line/h10.mp3	bran	The day you come back.
+ch-g0-last-line/k01.mp3	narrator	The kitchen is hot. The water is ready, but your mother puts nothing in it. Your little sister Lulu is under the table. She puts a piece of the egg in her pocket.
+ch-g0-last-line/k02.mp3	mona	No. He is nine. He takes off two socks and finds only one.
+ch-g0-last-line/k03.mp3	william	He read the sign of the shop. I saw it myself.
+ch-g0-last-line/k04.mp3	mona	I know he can read it. But what if he is hungry? What if he is sick?
+ch-g0-last-line/k05.mp3	narrator	The next morning, your mother ties your socks in pairs. Your father gives you six candles. There is a line on each one.
+ch-g0-last-line/k06.mp3	william	Do your homework by this light. When it burns down to the line, go to bed. If you do not, I will know.
 ch-g0-last-line/c01.mp3	narrator	She takes out two papers. One is short, and one is long.
 ch-g0-last-line/c02.mp3	sylvie	To me, both papers are white. How about you? Can you read them?
-ch-g0-last-line/c05.mp3	sylvie	Both places are waiting. Pick the one you can read well. We will start there.
+ch-g0-last-line/c05.mp3	sylvie	Both places are waiting. Pick the one you can read well. We will ask why the words are gone. Then we will come home.
 ch-g0-last-line/c07a.mp3	sylvie	Good. We will follow the river. I will keep the other paper for you.
 ch-g0-last-line/c07b.mp3	sylvie	Good. We will take the mountain road. I will keep the other paper for you.
+ch-g0-last-line/k07.mp3	narrator	You walk out of the city. After a long way, you look back. It is day now, but the last light is still on. Your father stands under it.
+ch-g0-last-line/k08.mp3	dragon	Your father forgot the light.
+ch-g0-last-line/k09.mp3	narrator	He has done it every day for twelve years. He has never forgotten.
 ch-g3-eleventh-chime/a03.mp3	sylvie	The tower man knows every road. Let's ask him about the southeast.
 ch-g3-eleventh-chime/a04.mp3	sylvie	The tower man watches the wind. He knows every road. Let's ask him.
 ch-g3-eleventh-chime/a07.mp3	man	Hello. It is a south wind. It gets stronger later.

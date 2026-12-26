@@ -126,6 +126,42 @@
 - 出場插圖：`ch-g3-harbor-bowl--t03`、`q3-sea-on-which-side--c08`
 - 外觀：`a cheerful sea-folk peddler of thirty, dark skin, curly black hair under a bright orange headscarf, one copper earring, indigo jacket, a wide wooden pack frame full of goods`
 
+### 爸爸 `william`
+
+主角的爸爸威廉，點街燈的燭匠。三十八歲，男，1.74 公尺。長明城東半邊的街燈歸他管，傍晚點，清晨吹。
+
+- 臉與髮：深棕短髮，鬍子沒有刮乾淨，眼睛因為常看火光而瞇著
+- 衣著：褐色厚呢短外套，肩膀上有乾掉的蠟滴，皮手套只戴一隻
+- 隨身物：一根很長的點燈桿，頂端有小鉤和銅罩
+- 姿態與脾氣：話少，用桿子指路；高興的時候把臉轉開
+- 關係：媽媽莫娜、妹妹露露
+- 立繪：neutral
+- 外觀：`a lean lamplighter in his late thirties, short dark brown hair, light stubble, squinting kind eyes, thick brown wool jacket with dried wax drops on the shoulders, one leather glove, holding a very long wooden lamplighter pole with a small brass snuffer`
+
+### 媽媽 `mona`
+
+主角的媽媽莫娜。三十六歲，女，1.62 公尺。白天替人洗衣服，半夜澆蠟燭。
+
+- 臉與髮：栗色頭髮用布巾包著，幾根掉在額頭上
+- 衣著：捲起袖子的米白襯衣、灰藍圍裙，手指上有乾掉的蠟
+- 隨身物：腰間一個針線包
+- 姿態與脾氣：先說不行，再問清楚；笑起來藏不住
+- 關係：爸爸威廉、妹妹露露
+- 立繪：neutral
+- 外觀：`a warm but tired woman of thirty-six, chestnut hair under a linen kerchief, cream blouse with rolled sleeves, grey-blue apron, dried candle wax on her fingers, a small sewing pouch at her belt`
+
+### 露露 `lulu`
+
+主角的妹妹。出門那年四歲，女。
+
+- 臉與髮：栗色短髮，兩邊翹起來
+- 衣著：過大的米色罩衫，前面一個鼓鼓的口袋，裡面是龍的蛋殼
+- 隨身物：一塊蛋殼
+- 姿態與脾氣：喜歡坐在桌子底下，什麼都撿
+- 關係：爸爸威廉、媽媽莫娜
+- 立繪：neutral
+- 外觀：`a cheerful four-year-old girl with short chestnut hair sticking out on both sides, oversized beige smock with a bulging front pocket, holding a pale curved piece of eggshell`
+
 ### 燭匠 `clerk`
 
 長明城燭火商鋪老闆。五十歲，女，1.58 公尺。
