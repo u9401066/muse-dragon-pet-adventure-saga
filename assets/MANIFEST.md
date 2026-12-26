@@ -489,6 +489,21 @@
 | `scenes/ch-g3-harbor-bowl--t01.webp` | 第五個碗・第一章〈往海邊走〉 | 1080×720 WebP，不透明 | 213106 | `ab181299d01c168275c847b4578fdb6ab79b41137d962dee6f80d71d54012f9b` | ImageGen、ImageMagick，黃昏三燈港，希爾薇護住孩子，幼龍從斗篷裡探鼻，兩燈照著潮水，遠處鐘架只剩斷繩，水彩墨線淡入羊皮紙 |
 | `foes/net-crab-charge.webp` | 補網蟹・收緊漁網與復名 | 1024x720 WebP | 132060 | `cfe2353a84f7bf00ac504cacf3cc88cc745b7b326ce0ef4a902f8ce64dbae6cc` | ImageGen 依失名原稿繪製、ImageMagick 分切與轉檔，透明底 |
 | `foes/net-crab-restored.webp` | 補網蟹・收緊漁網與復名 | 1024x720 WebP | 131194 | `bfca547418a6a11cac7cd994eedcbeb72b0da891beb4b7aa4d32549c7f3505b2` | ImageGen 依失名原稿繪製、ImageMagick 分切與轉檔，透明底 |
+| `foes/scale-sentinel-blank.webp` | 天平衛士・失名 | 608×928 WebP，透明背景 | 100096 | `0b58c1f5dac76d40afee8787c6de345dea55a54c218a6abbc68e1d768c3c8d51` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，石雕衛士與黃銅天平，空秤盤這邊褪為墨線。 |
+| `foes/scale-sentinel-charge.webp` | 天平衛士・蓄力 | 608×928 WebP，透明背景 | 99244 | `7663e1b2d71ff471d7f60621300682524e1db735dc7e71ae8795d2f1c2e3adaa` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，高舉兩臂和銅盤。 |
+| `foes/scale-sentinel-restored.webp` | 天平衛士・復名 | 608×928 WebP，透明背景 | 97184 | `043a86eb930fb0e59ea2e36304d817f9a41673eadbad840e466919bd8b3e7c0c` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，兩邊秤盤各坐著一隻麻雀。 |
+| `foes/star-hound-blank.webp` | 星犬・失名 | 576×736 WebP，透明背景 | 90430 | `03369a7beb68381232a339d1c8310dfc8f1dac98c215cb039fe59dc460773625` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，臺灣犬的立耳和捲尾，星線在後腿中斷。 |
+| `foes/star-hound-charge.webp` | 星犬・蓄力 | 576×736 WebP，透明背景 | 95446 | `216058b8aaf4addbc32b6e776fa4cd58e7226f8a5fba3d7549bc9cb54f2b1633` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，仰頭長嘯，星點亮起。 |
+| `foes/star-hound-restored.webp` | 星犬・復名 | 576×736 WebP，透明背景 | 73658 | `4c25b656643239a837f93cc0be4745a9618a24d2866b8c0139b6d31ecd4a4d30` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，坐在塔頂遙望獵犬星座。 |
+| `foes/quill-harpy-blank.webp` | 羽筆鷹女・失名 | 704×1024 WebP，透明背景 | 128280 | `34453cd61fe547d27d04acacd81fa81bcb857642d525f53aa8bcbd1cb5930b9a` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，高領墨藍長袍，羽筆一側褪為墨線。 |
+| `foes/quill-harpy-charge.webp` | 羽筆鷹女・蓄力 | 704×1024 WebP，透明背景 | 145406 | `4eec627733857a02fddb5b03f3b99289172b4227a2b8d665baac37fb4807acac` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，雙翼高張，筆尖懸墨。 |
+| `foes/quill-harpy-restored.webp` | 羽筆鷹女・復名 | 704×1024 WebP，透明背景 | 117830 | `380298b90ca899bfe8fdf0647b403148a48cd2d77430c4cde0bfa42091c06d94` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，收羽讀著自己寫下的一行字。 |
+| `foes/tide-choir-blank.webp` | 潮聲合唱・失名 | 736×704 WebP，透明背景 | 138388 | `35acd1bed70e07a1d95547950b8b7d75c0213ed72bef96432f6409b80647518c` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，三道深海水影和鳳螺，中間一道褪為墨線。 |
+| `foes/tide-choir-charge.webp` | 潮聲合唱・蓄力 | 736×704 WebP，透明背景 | 143894 | `3bdcea5fd49c5732761beaae9bd43bac55ad14aa18e41fe18c2e2a54ec864a2b` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，三張螺口同向前，海浪漲起。 |
+| `foes/tide-choir-restored.webp` | 潮聲合唱・復名 | 736×704 WebP，透明背景 | 143516 | `8cd9af1e833765d946254f0cdbb962f4fbe802814b7caeb57095cd82a4a7433b` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，三人靠攏，海面平靜。 |
+| `foes/last-footprint-blank.webp` | 沒有人的腳印・失名 | 704×736 WebP，透明背景 | 94100 | `87b4aa61e0d4921904d9df875472a7434612f5cccb1b8ea7f980b649f83846d1` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，舊皮軍靴上方留下淡墨斗篷。 |
+| `foes/last-footprint-charge.webp` | 沒有人的腳印・蓄力 | 704×736 WebP，透明背景 | 121760 | `823245c3357917f0b98f25e6f42a3da586af4991efc11fa165f59e855e1480bd` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，抬起一腳，地面迸出一串足跡。 |
+| `foes/last-footprint-restored.webp` | 沒有人的腳印・復名 | 704×736 WebP，透明背景 | 40630 | `537f1c031086d09087405395823d7b746cc6353dfca69197c706228b19d70da0` | ImageGen 原創、ImageMagick 製版。中古奇幻手抄本，半寫實全身朝左，草墊上一對綁好鞋帶的舊軍靴。 |
 | `foes/cairn-hound-blank.webp` | 石堆犬失名 | 1024×840 WebP，透明背景 | 143872 | `a37fba00d1862e8413d08d4eb8cb7c67ea73268ec5c578469ba877dd0479e924` | ImageGen、ImageMagick，中古奇幻圖鑑，石堆犬向左，後腿和尾巴褪成羊皮紙色，浮石以墨線相連，左上光、手繪墨線 |
 | `foes/cairn-hound-charge.webp` | 石堆犬蓄力 | 1024×840 WebP，透明背景 | 146546 | `400a7a9a53e3dabe5aeb1c2332be6007600d2edacf042b7d7697c49b5fc3cd2b` | ImageGen、ImageMagick，中古奇幻圖鑑，石堆犬向左，前腳壓低，背上石片豎起，左上光、手繪墨線 |
 | `foes/cairn-hound-restored.webp` | 石堆犬復名 | 1024×840 WebP，透明背景 | 93652 | `ebdf141c47780eb7e63f367241ff8f2ee99e7f2c491e06b9d66761fd3f3be919` | ImageGen、ImageMagick，中古奇幻圖鑑，石堆犬向左，石片歸位，端坐頂著一顆小石子，左上光、手繪墨線 |
