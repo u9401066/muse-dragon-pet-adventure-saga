@@ -918,7 +918,7 @@
       "type": "narration",
       "text": "莫里把掉在地上的帽子撿起來，拍掉灰，沒有戴，塞進懷裡。空盔甲跟在他後面，他走一步，牠也走一步。看來牠也想陪他去。",
       "next": "e02",
-      "en": "Mori picks up his hat and puts it in his coat. The armor walks behind him, step by step. I think it wants to go with him."
+      "en": "Mori picks up his hat and puts it in his coat. The armor walks behind him, step by step. Maybe it wants to go with him."
     },
     "e02": {
       "type": "branch",

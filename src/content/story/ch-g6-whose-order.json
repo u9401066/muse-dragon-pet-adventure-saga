@@ -628,8 +628,8 @@
     },
     "d15": {
       "type": "narration",
-      "text": "哈根說完，自己打了一下自己的嘴巴。他說這句話不算，叫你不要寫。你把手札合起來，沒有寫。這一段是很久以後，他自己叫你補上去的。",
-      "en": "Then Hagen hit his own mouth. \"Don't write that down,\" he said. You closed your book. Many years later, he asked you to add it.",
+      "text": "哈根說完，自己打了一下自己的嘴巴。他說這句話不算，叫你不要寫。你把手札合起來，沒有寫。這一段是後來他自己叫你補上去的。",
+      "en": "Then Hagen hit his own mouth. \"Don't write that down,\" he said. You closed your book. Later, he asked you to add it.",
       "listen": "add",
       "next": "e01"
     },
