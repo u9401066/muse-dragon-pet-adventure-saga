@@ -7,13 +7,13 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   // 小龍沒有跟著走的時候，就躺在鎮上
   小龍: 'dragon',
   // 小站的人（docs/stations.md）
-  老西奧: 'st-banyan-market', 朗納: 'st-melon-sandbar', 約拿: 'jonah', 莫伊拉: 'st-long-net-beach', 賣鍋人: 'pot-seller', 奧菲婆婆: 'st-oyster-racks', 葛倫: 'glen', 費南: 'st-spoonbill-marsh', 菈菈: 'lala', 麥斯: 'st-turtle-back-isle', 尼克: 'nick', 傑克: 'st-free-tea', 烤串奶奶: 'st-lantern-market', 凱西: 'casey',
+  老西奧: 'st-banyan-market', 朗納: 'st-melon-sandbar', 約拿: 'jonah', 莫伊拉: 'st-long-net-beach', 賣鍋人: 'pot-seller', 奧菲婆婆: 'st-oyster-racks', 葛倫: 'glen', 費南: 'st-spoonbill-marsh', 菈菈: 'lala', 麥斯: 'st-turtle-back-isle', 尼克: 'nick', 傑克: 'st-free-tea', 烤串阿嬤: 'st-lantern-market', 凱西: 'casey',
   // 小站的人（docs/stations.md）
-  賈斯伯: 'st-thousand-steps', 佐伊: 'st-swaying-bridge', 艾伯特: 'st-cloud-sea-hut', 梅爾文: 'st-flower-carts', 艾格妮婆婆: 'st-jelly-well', 裘德: 'st-covered-walk', 芭芭拉奶奶: 'st-persimmon-racks', 瑪歌: 'st-gold-lily-slope', 亨利: 'st-switchback', 庫伯: 'st-smoking-vale', 史坦: 'st-seashell-pass', 威瑪: 'st-green-bamboo', 凱特: 'st-oldest-tree', 達芙: 'st-walled-garden', 魯道: 'st-marble-gorge', 歐嘉: 'st-lights-out-hill', 崔佛: 'st-hundred-ponds', 寶拉: 'st-ox-sugar-mill', 喬治: 'st-moon-gullies', 溫斯頓: 'st-hanging-pencils', 克萊兒: 'st-dark-beach', 維吉爾: 'st-seven-storey-light',
+  賈斯伯: 'st-thousand-steps', 佐伊: 'st-swaying-bridge', 艾伯特: 'st-cloud-sea-hut', 梅爾文: 'st-flower-carts', 艾格妮婆婆: 'st-jelly-well', 裘德: 'st-covered-walk', 芭芭拉阿嬤: 'st-persimmon-racks', 瑪歌: 'st-gold-lily-slope', 亨利: 'st-switchback', 庫伯: 'st-smoking-vale', 史坦: 'st-seashell-pass', 威瑪: 'st-green-bamboo', 凱特: 'st-oldest-tree', 達芙: 'st-walled-garden', 魯道: 'st-marble-gorge', 歐嘉: 'st-lights-out-hill', 崔佛: 'st-hundred-ponds', 寶拉: 'st-ox-sugar-mill', 喬治: 'st-moon-gullies', 溫斯頓: 'st-hanging-pencils', 克萊兒: 'st-dark-beach', 維吉爾: 'st-seven-storey-light',
   // 三燈港的海民一家（docs/npc-list.md）
   瑪露: 'malu', 托比: 'toby', 不肯走的驢子: 'lost-courier-horse-restored', 比司吉: 'lost-courier-horse-restored',
   畢格: 'bigg', 珀兒: 'pearl', 泰德: 'ted', 布魯諾: 'bruno', 埃文: 'evan-carver', 圖莉: 'tully', 伊妲: 'ida', 老漁夫: 'old-fisher', 海莉: 'hailey', 托維: 'tovi', 庫諾: 'kuno', 伊沃: 'ivo', 梅格: 'meg', 培林: 'perrin', 烏拉婆婆: 'ulla', 洛克: 'locke', 石堆犬: 'cairn-hound-restored', 守臺階的空盔甲: 'hollow-armor-blank', 守山路的空盔甲: 'hollow-armor-restored', 溼溼的石頭: 'gate-gargoyle-blank', 小石像鬼: 'gate-gargoyle-restored', 麗莎: 'lisa', 里昂: 'leon', 泰德的女兒: 'ted-girl',
-  奧登: 'auden', 守塔的老奶奶: 'wind-granny', 守塔的阿嬤: 'wind-granny', 安塞: 'anse', 妮妲: 'nida', 哈根: 'hagen', 佛列: 'fred', 哥文: 'gowen', 尤安: 'euan', 尤安的母親: 'euan-mother', 多姆: 'dom', 補衣服的女人: 'ribbon-woman', 船長: 'captain', 朵兒: 'dorrie', 比爾: 'bill', 海菈: 'hella', 里歐: 'leo', 愛爾莎: 'elsa', 柯莉: 'corly', 擺渡人: 'ferryman', 哈爾: 'hal', 羅恩: 'ron', 席拉: 'sheila', 老狗: 'old-dog',
+  奧登: 'auden', 守塔的老阿嬤: 'wind-granny', 守塔的阿嬤: 'wind-granny', 安塞: 'anse', 妮妲: 'nida', 哈根: 'hagen', 佛列: 'fred', 哥文: 'gowen', 尤安: 'euan', 尤安的母親: 'euan-mother', 多姆: 'dom', 補衣服的女人: 'ribbon-woman', 船長: 'captain', 朵兒: 'dorrie', 比爾: 'bill', 海菈: 'hella', 里歐: 'leo', 愛爾莎: 'elsa', 柯莉: 'corly', 擺渡人: 'ferryman', 哈爾: 'hal', 羅恩: 'ron', 席拉: 'sheila', 老狗: 'old-dog',
   鹽販: 'salt-peddler', 亞倫: 'aaron', 巴洛: 'barlow', 黛絲: 'daisy', 威利: 'willy',
   湯瑪: 'thomas', 葛蘭: 'glenn', 巴特: 'bart', 芬恩: 'finn', 燭匠: 'clerk', 蘿絲: 'rose', 小布: 'boy', 米菈: 'mira',
   抱著書的女孩: 'book-girl', 坐窗邊的男孩: 'window-boy', 綁辮子的女孩: 'braid-girl',
@@ -24,7 +24,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   諾拉: 'apprentice', 賽勒斯: 'cyrus', 貝絲: 'bess', 墨婆婆: 'granny-ink', 奧提斯: 'otis', 蓓卡: 'becca', 柏恩: 'bern',
   哈洛: 'innkeeper', 老信使: 'old-courier', 多恩: 'dorn', 潔米: 'jamie', 佩拉: 'pella', 羅文: 'rowan', 老客人: 'benno', 瑪琳: 'marin',
   // 第二幕以後的人物；還沒畫好的先用墨線小人與姓名首字（docs/npc-list.md 第 7 節）
-  波頓: 'boton', 葛羅: 'garo', 黛恩: 'dayan', 柯提: 'cobbler', 莉芙: 'liv', 貝嬸: 'beth', 葛蕾塔: 'greta', 霍克: 'hawk', 奈德: 'ned', 伯爵夫人: 'goose', 莫里: 'mori', 奧娜: 'ona', 瓦奶奶: 'granny-wa', 諾姆: 'norm', 珊妮: 'sunny', 諾姆的妻子: 'norm-wife', 達克: 'dirk', 昆恩: 'quinn', 艾文: 'evan', 貝琪: 'becky', 柯爾: 'kole', 薇拉: 'vera', 布莉: 'brie', 古妮: 'gunni', 朵拉: 'dora', 杭特: 'hunt', 提爾: 'tir', 歐麗: 'ollie', 古斯: 'gus', 蒂爾達: 'tilda', 妮娜: 'nina', 佩姬: 'peggy', 胡戈: 'hugo', 巴提: 'barty', 巴尼: 'barney', 瑪姬: 'maggie', 歐格: 'ogg', 抄寫士: 'summer-scribe', 提諾: 'tino', 塔莎: 'tasha', 露薏阿嬤: 'luyi', 諾雅: 'noya', 尼爾: 'niall', 皮貨商人: 'trader',
+  波頓: 'boton', 葛羅: 'garo', 黛恩: 'dayan', 柯提: 'cobbler', 莉芙: 'liv', 貝嬸: 'beth', 葛蕾塔: 'greta', 霍克: 'hawk', 奈德: 'ned', 伯爵夫人: 'goose', 莫里: 'mori', 奧娜: 'ona', 瓦阿嬤: 'granny-wa', 諾姆: 'norm', 珊妮: 'sunny', 諾姆的妻子: 'norm-wife', 達克: 'dirk', 昆恩: 'quinn', 艾文: 'evan', 貝琪: 'becky', 柯爾: 'kole', 薇拉: 'vera', 布莉: 'brie', 古妮: 'gunni', 朵拉: 'dora', 杭特: 'hunt', 提爾: 'tir', 歐麗: 'ollie', 古斯: 'gus', 蒂爾達: 'tilda', 妮娜: 'nina', 佩姬: 'peggy', 胡戈: 'hugo', 巴提: 'barty', 巴尼: 'barney', 瑪姬: 'maggie', 歐格: 'ogg', 抄寫士: 'summer-scribe', 提諾: 'tino', 塔莎: 'tasha', 露薏阿嬤: 'luyi', 諾雅: 'noya', 尼爾: 'niall', 皮貨商人: 'trader',
   石斗: 'grain-measure-restored', 守風的石像鬼: 'gate-gargoyle-restored', 舉著木板的盔甲: 'hollow-armor-blank', 放下手的盔甲: 'hollow-armor-restored', 請假的稻草騎士: 'straw-guard-restored', 北坡的老樹人: 'old-treant-restored', 石牛: 'stone-ox-restored', 小飛龍: 'parchment-wyvern-restored', 船首像: 'prow-siren-restored',
   蘇娜: 'suna', 丹尼: 'danny', 妲雅: 'daya', 老漁夫的太太: 'fisher-wife', 丹尼的太太: 'danny-wife', 補網蟹: 'net-crab-restored', 不肯退房的補網蟹: 'net-crab-restored',
   守著蘆花的老樹人: 'old-treant-restored', 看家的老樹人: 'old-treant-restored',
@@ -38,7 +38,7 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   愛瑪: 'emma', 朵琳: 'doreen', 康拉: 'conrad', 喬恩: 'jorn', 裴利: 'perry', 海妲: 'haida', 魯伯: 'rupert', 米洛: 'milo', 康納: 'conner', 安芙: 'anfe', 奇普: 'chip', 瓊安: 'joan', 艾利: 'eli', 圖克: 'took', 西蒙: 'simon', 索恩: 'thorne', 帕克: 'parker', 華特: 'walter',
   抱著菜葉的老樹人: 'old-treant-blank', 蹲在水邊的老樹人: 'old-treant-blank', 老樹人: 'old-treant-restored', 空盔甲: 'hollow-armor-restored', 池邊的老樹人: 'old-treant-restored', 守著椅子的空盔甲: 'hollow-armor-blank', 習字帖的書頁: 'loose-page-restored', 印章盒: 'chest-mimic-restored',
   珮娜: 'pena', 甘特: 'gant', 梅寶: 'maybel', 歐德: 'oddo', 塔比: 'tabby', 布洛: 'brolo', 傑洛: 'jarro', 尤恩: 'ewan', 海蒂: 'heidi', 杜恩: 'duen', 芮塔: 'rita', 艾德溫: 'edwin', 珀西: 'percy', 赫伯: 'herbert', 諾曼: 'norman', 菲比: 'phoebe', 蘿達: 'rhoda', 柯琳: 'colleen',
-  樹林邊的老太太: 'rita', 樹林邊的老奶奶: 'rita', 掉了字的飛龍: 'parchment-wyvern-blank', 送信的飛龍: 'parchment-wyvern-restored', 蓋著紅布的獎盃: 'tankard-imp-blank', 獎盃小妖: 'tankard-imp-restored',
+  樹林邊的老太太: 'rita', 樹林邊的老阿嬤: 'rita', 掉了字的飛龍: 'parchment-wyvern-blank', 送信的飛龍: 'parchment-wyvern-restored', 蓋著紅布的獎盃: 'tankard-imp-blank', 獎盃小妖: 'tankard-imp-restored',
   蓋柏: 'gabor', 嘉黛: 'gada', 裘莎: 'jossa', 雅妮: 'yanni', 包曼: 'bauman',
   巴斯汀: 'bastin', 伊爾莎: 'ilsa', 歐登: 'odden', 塔維: 'tavi', 葛溫: 'gwen',
   荷塔: 'hetta', 阿爾多: 'aldo', 麥隆: 'myron', 埃米爾: 'emil', 瑟琳: 'serin', 雷米: 'remy', 碧翠: 'beatrix', 荷莉: 'holly', 哈康: 'haakon', 法比安: 'fabian',

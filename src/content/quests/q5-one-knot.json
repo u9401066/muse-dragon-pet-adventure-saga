@@ -202,13 +202,13 @@
     },
     "a08": {
       "type": "narration",
-      "text": "比爾抱著他的木板跑過來。昨天，他跟著奶奶去問過話，芬恩和洛可用海語回答，他聽不太懂意思，可是海語的字母他都會拼，就一個字一個字記下來，又把船桅上釘的規矩也抄了一份。",
+      "text": "比爾抱著他的木板跑過來。昨天，他跟著阿嬤去問過話，芬恩和洛可用海語回答，他聽不太懂意思，可是海語的字母他都會拼，就一個字一個字記下來，又把船桅上釘的規矩也抄了一份。",
       "next": "p01"
     },
     "p01": {
       "type": "passage",
       "title": "船上的規矩",
-      "text": "【RULES OF OUR BOAT】 Finn and Rocco\n1. Always tie the boat with two knots. One knot is never enough.\n2. We take turns. One man ties the boat and writes the night book. The next night, the other man does it.\n3. We usually sleep on the boat. We sometimes sleep on the beach when it is hot.\n4. We never row at night.\n5. Finn usually cooks. Rocco sometimes cooks, and then we are both sad.\n\n【HELLA ASKED THREE QUESTIONS】\n“Do you row at night?”\nFinn: “Never.”　Rocco: “Never!”\n“Do you sleep on the boat?”\nFinn: “Usually.”　Rocco: “Usually.”\n“Do you tie two knots?”\nFinn: “Always.”　Rocco: “Usually.”\n\n（奶奶問我，他們怎麼說。芬恩大叔幫忙翻譯，他說：「兩個人都說有。」　比爾）",
+      "text": "【RULES OF OUR BOAT】 Finn and Rocco\n1. Always tie the boat with two knots. One knot is never enough.\n2. We take turns. One man ties the boat and writes the night book. The next night, the other man does it.\n3. We usually sleep on the boat. We sometimes sleep on the beach when it is hot.\n4. We never row at night.\n5. Finn usually cooks. Rocco sometimes cooks, and then we are both sad.\n\n【HELLA ASKED THREE QUESTIONS】\n“Do you row at night?”\nFinn: “Never.”　Rocco: “Never!”\n“Do you sleep on the boat?”\nFinn: “Usually.”　Rocco: “Usually.”\n“Do you tie two knots?”\nFinn: “Always.”　Rocco: “Usually.”\n\n（阿嬤問我，他們怎麼說。芬恩大叔幫忙翻譯，他說：「兩個人都說有。」　比爾）",
       "glossary": [
         {
           "word": "tie",

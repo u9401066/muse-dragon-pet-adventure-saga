@@ -562,7 +562,7 @@
     "g02": {
       "type": "line",
       "speaker": "nisha",
-      "text": "這樣奶奶每天都要起來開好幾次門。我說太麻煩了，奶奶說，聽到鈴聲就開門，又不用先問是誰。",
+      "text": "這樣阿嬤每天都要起來開好幾次門。我說太麻煩了，阿嬤說，聽到鈴聲就開門，又不用先問是誰。",
       "en": "Grandma will open the door every time. She will not ask who it is first.",
       "listen": "ask",
       "next": "g03"

@@ -252,7 +252,7 @@
     },
     "b13": {
       "type": "narration",
-      "text": "她是比爾的奶奶海菈，看了六十年的潮水，村裡的人幾點下海都聽她的。她把你推到潮汐牌前面：「你來念。念大聲一點，後面那一位也要聽懂。」幼龍收好尾巴，坐直了。",
+      "text": "她是比爾的阿嬤海菈，看了六十年的潮水，村裡的人幾點下海都聽她的。她把你推到潮汐牌前面：「你來念。念大聲一點，後面那一位也要聽懂。」幼龍收好尾巴，坐直了。",
       "en": "She was Hella, Bill's grandmother. She had watched the tide for sixty years. \"Read this board out loud,\" she told you.",
       "next": "p01"
     },
@@ -313,7 +313,7 @@
         {
           "id": "ch-g5-low-tide-p01-4",
           "level": "evaluate",
-          "prompt": "比爾說：「十二點半水還很低，奶奶吹哨吹得太早了。」用牌子上的哪一點回答他，最有道理？",
+          "prompt": "比爾說：「十二點半水還很低，阿嬤吹哨吹得太早了。」用牌子上的哪一點回答他，最有道理？",
           "choices": [
             "海菈看了那麼多年，她吹的一定不會錯",
             "十一點就下礁石，十二點半已經玩夠了",
@@ -806,7 +806,7 @@
     "f05": {
       "type": "line",
       "speaker": "bill",
-      "text": "我以前都說奶奶哨子吹得太早。今天才知道……是剛剛好。",
+      "text": "我以前都說阿嬤哨子吹得太早。今天才知道……是剛剛好。",
       "en": "I always say Grandma blows it too early. Today it was just right.",
       "listen": "early",
       "next": "f05a"

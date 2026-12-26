@@ -84,7 +84,7 @@
 |---|---|---|
 | 簿子 | 汀娜 `granny-ink`（鎮上寫名冊的人，希爾薇的阿嬤）、葛蕾塔 `greta`（管麥船的箱子） | 名冊人家 |
 | 糧食 | 梅荻 `medi`（看鍋）、多姆 `dom`（用船槳攪湯） | 糧倉 |
-| 風和鈴 | 守塔的老奶奶 `wind-granny`（替每一種風取名字）、綁布條的女人 `ribbon-woman`（小蘆）、安塞 `anse` | 鈴樓 |
+| 風和鈴 | 守塔的老阿嬤 `wind-granny`（替每一種風取名字）、綁布條的女人 `ribbon-woman`（小蘆）、安塞 `anse` | 鈴樓 |
 | 燈和船 | 布魯諾 `bruno`、埃文 `evan-carver`、薇拉 `vera`、莎賓 `sabin`、尤蘭 `yolan`、莫利 `morley` | 燈手的門 |
 | 路和河 | 阿石（洛伊）`cairn-man`、萊諾 `laino`、魯伯 `rupert`、霍克 `hawk`、班諾 `benno` | 渡口的門柱 |
 
@@ -116,9 +116,9 @@
 
 | 聽哪一座塔 | 誰 | 哪裡看得見 |
 |---|---|---|
-| 衡塔的數目 | 波頓 `boton`、葛羅 `garo`、黛恩 `dayan`、巴尼 `barney`、杜根 `dugan`、柯提 `cobbler`、貝嬸 `beth`、奈德 `ned`、瑪姬 `maggie`、塔莎 `tasha`、露薏奶奶 `luyi`、諾雅 `noya`、諾亞 `noah`、莉芙 `liv`、蓋柏 `gabor`、巴提 `barty` | 三上說「交給衡塔就好」。後來每月初一自己開倉數。蓋柏只信自己的眼睛，是例外 |
+| 衡塔的數目 | 波頓 `boton`、葛羅 `garo`、黛恩 `dayan`、巴尼 `barney`、杜根 `dugan`、柯提 `cobbler`、貝嬸 `beth`、奈德 `ned`、瑪姬 `maggie`、塔莎 `tasha`、露薏阿嬤 `luyi`、諾雅 `noya`、諾亞 `noah`、莉芙 `liv`、蓋柏 `gabor`、巴提 `barty` | 三上說「交給衡塔就好」。後來每月初一自己開倉數。蓋柏只信自己的眼睛，是例外 |
 | 衡塔的糧車 | 昆恩 `quinn`、艾文 `evan`、布莉 `brie`、古妮 `gunni`、杭特 `hunt`、胡戈 `hugo`、歐格 `ogg`、露卡 `luca`、巴斯汀 `bastin`、庫伯 `st-smoking-vale` | 四上停收以後排隊領糧的人 |
-| 大雪裡一起數麥子 | 奧娜 `ona`、瓦奶奶 `granny-wa`、諾姆 `norm`、諾姆的妻子 `norm-wife`、尼爾 `niall`、珊妮 `sunny`、古斯 `gus`、蒂爾達 `tilda`、妮娜 `nina`、佩姬 `peggy`、奧弗 `oliver-north`、皮貨商人 `trader` | 五上。六上有幾位到衡塔當「圈長」 |
+| 大雪裡一起數麥子 | 奧娜 `ona`、瓦阿嬤 `granny-wa`、諾姆 `norm`、諾姆的妻子 `norm-wife`、尼爾 `niall`、珊妮 `sunny`、古斯 `gus`、蒂爾達 `tilda`、妮娜 `nina`、佩姬 `peggy`、奧弗 `oliver-north`、皮貨商人 `trader` | 五上。六上有幾位到衡塔當「圈長」 |
 | 星塔的籤 | 妮莎 `nisha`、魯本 `ruben`、艾克 `ike`、庫諾 `kuno`、伊沃 `ivo`、梅格 `meg`、培林 `perrin`、鹽販 `salt-peddler`、潘妮 `penny`、葛妲的丈夫 `gerda-husband`、威利 `willy`、菲比 `phoebe`、黛絲 `daisy`、丹尼 `danny`、丹尼的太太 `danny-wife`、泰德 `ted`、泰德的女兒 `ted-girl`、老漁夫 `old-fisher`、老漁夫的太太 `fisher-wife` | 三寒照籤出海；五寒加入燈約，六寒第二次點燈還是上山 |
 | 潮塔的燈 | 珀兒 `pearl`、大徒弟 `net-apprentice`、蘇娜 `suna`、桃樂 `dolly`、狄倫 `dylan`、桑德 `sander`、馬提 `matty`、麗莎 `lisa`、里昂 `leon`、溫蒂 `wendy`、山姆 `sam`、伊蒂 `edie`、杜克 `duke`、培里 `pelly`、瑪露 `malu`、托比 `toby`、安格斯 `angus`、艾德娜 `edna`、蒙提 `monty`、洛可 `rocco`、瑟芙 `seve` | 三寒站在岸上等；六暑各港自己寫名單。杜克和培里對「幾盞燈」的說法，正好讓蒂莉知道每條船都以為只有自己 |
 | 路塔的總表 | 佩拉 `pella`、潔米 `jamie`、喬恩 `jorn`、瑪琳 `marin`、米洛 `milo`、伯蘭 `berland`、漢娜 `hannah`、歐洛 `orlo`、馬汀 `martin`、希達 `hilda`、雷蒙 `raymond`、朵琳 `doreen`、愛瑪 `emma`、甘特 `gant`、梅寶 `maybel`、海妲 `haida`、賣碗的客人 `bowl-seller`、奇普 `chip`、諾曼 `norman`、蘿達 `rhoda`、裘莎 `jossa`、傑克 `st-free-tea` | 三下在旅店投票；六暑封路的命令一條一條撤掉，他們先走一遍 |
@@ -129,7 +129,7 @@
 
 他們走很多地方，消息靠他們傳。六年級以後替各地送「我們自己數過了」的單子，國一上幫忙一家一家問名字。
 
-巴洛 `barlow`、亞倫 `aaron`、提諾 `tino`、畢格 `bigg`、歐德 `oddo`、布洛 `brolo`、赫伯 `herbert`、阿爾文 `alvin`、法比安 `fabian`、洛蒂 `lottie`、茱恩 `june`、雷米 `remy`、摩頓 `morton`、米卡 `mika`、菲力 `philip`、吉諾 `gino`、維克 `vick`、巴納比 `barnaby`、約瑟 `joseph`、蘇菲 `sophie`、賈斯伯 `st-thousand-steps`、梅爾文 `st-flower-carts`、艾格妮婆婆 `st-jelly-well`、裘德 `st-covered-walk`、芭芭拉奶奶 `st-persimmon-racks`、瑪歌 `st-gold-lily-slope`、達芙 `st-walled-garden`、寶拉 `st-ox-sugar-mill`、喬治 `st-moon-gullies`、賣鍋人 `pot-seller`、奧菲婆婆 `st-oyster-racks`、葛倫 `glen`、尼克 `nick`、烤串奶奶 `st-lantern-market`、凱西 `casey`。
+巴洛 `barlow`、亞倫 `aaron`、提諾 `tino`、畢格 `bigg`、歐德 `oddo`、布洛 `brolo`、赫伯 `herbert`、阿爾文 `alvin`、法比安 `fabian`、洛蒂 `lottie`、茱恩 `june`、雷米 `remy`、摩頓 `morton`、米卡 `mika`、菲力 `philip`、吉諾 `gino`、維克 `vick`、巴納比 `barnaby`、約瑟 `joseph`、蘇菲 `sophie`、賈斯伯 `st-thousand-steps`、梅爾文 `st-flower-carts`、艾格妮婆婆 `st-jelly-well`、裘德 `st-covered-walk`、芭芭拉阿嬤 `st-persimmon-racks`、瑪歌 `st-gold-lily-slope`、達芙 `st-walled-garden`、寶拉 `st-ox-sugar-mill`、喬治 `st-moon-gullies`、賣鍋人 `pot-seller`、奧菲婆婆 `st-oyster-racks`、葛倫 `glen`、尼克 `nick`、烤串阿嬤 `st-lantern-market`、凱西 `casey`。
 
 - 約瑟和蘇菲從兩個對門村來，五年級一起吃過飯。六上他們帶同村的人坐進同一圈數麥子。
 - 橋上斷了一隻手的人原來也叫約瑟，為了不和這一位弄混，改叫奧斯卡。

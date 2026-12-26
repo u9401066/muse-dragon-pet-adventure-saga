@@ -129,7 +129,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-give-back-my-words","zone":"sealed-library","title":"幫舊紙找主人"},
   {"id":"m5-how-long-dark","zone":"turnback-reef","title":"岸上的燈說了什麼"},
   {"id":"m5-is-there-wind","zone":"thunder-cliff","title":"外面有風嗎"},
-  {"id":"m5-left-hand-sun","zone":"east-bridge","title":"伊達奶奶找不到門"},
+  {"id":"m5-left-hand-sun","zone":"east-bridge","title":"伊達阿嬤找不到門"},
   {"id":"m5-looks-full","zone":"silent-granary","title":"下層窖的麥袋牆"},
   {"id":"m5-nine-wrong-copies","zone":"sealed-library","title":"抄錯的退咳藥方"},
   {"id":"m5-not-one-wrong","zone":"sealed-library","title":"三百二十六張告示"},
