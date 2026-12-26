@@ -5,7 +5,7 @@ import { zoneById } from '../../../src/ui/content.ts';
 import { route, routeWeight } from '../../maps/route-land/route.ts';
 import { daylight } from '../daylight/sun.ts';
 import { pieces } from './dress.ts';
-import { cast } from './shadows.ts';
+import { cast, ShadowBudget } from './shadows.ts';
 import { Relief } from './relief.ts';
 
 const r = realm().retreat(4);
@@ -38,7 +38,7 @@ test('沿路走可由長明城到石磨鎮，折返後一路抵達三燈港，�
   }
 });
 
-test('圖塊接縫平順，路外與河岸不抬高', () => {
+test('圖塊接縫平順，路外與站口不抬高', () => {
   for (const line of route(r).lines) for (const [u, v] of line) {
     const x = Math.round(u * SCALE / 512) * 512, y = v * SCALE;
     expect(land.lift(x, Math.round(y / 512) * 512)).toBe(0);
@@ -69,4 +69,23 @@ test('三城 33 件小景不占用 NPC、寶箱與互動道具的格子', () => 
       }
     }
   }
+});
+
+test('持續掉幀時逐漸收起背景投影，30 fps 不閃爍，恢復後淡入', () => {
+  const budget = new ShadowBudget();
+  const advance = (frames: number, dt: number) => {
+    for (let i = 0; i < frames; i++) budget.tick(dt);
+  };
+  advance(150, 1000 / 30);
+  advance(1, 1200);
+  expect(budget.scenery).toBe(1);
+  advance(32, 50);
+  expect(budget.scenery).toBe(0);
+  advance(150, 1000 / 30);
+  expect(budget.scenery).toBe(0);
+  advance(130, 16);
+  expect(budget.scenery).toBeGreaterThan(0);
+  expect(budget.scenery).toBeLessThan(1);
+  advance(80, 16);
+  expect(budget.scenery).toBe(1);
 });

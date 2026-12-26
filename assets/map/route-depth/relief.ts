@@ -7,6 +7,7 @@ const mix = (a: number, b: number, t: number) => a + (b - a) * t;
 /** 只改投影。相鄰圖塊在東西兩側共用高度，南北兩邊平順回到原高。
  * 道路與人物共用分段直線，最大落差小於半格，橋、碼頭、城門前留平地。 */
 export class Relief {
+  private shade?: HTMLCanvasElement;
   private samples = new Map<number, number>();
   constructor(private realm: Realm, private tile: number, private weight: (r: Realm, x: number, y: number) => number) {}
 
@@ -66,6 +67,25 @@ export class Relief {
         }
       }
     }
-    return g?.canvas ?? source;
+    if (!g) return source;
+    // 一塊地只算九乘九的坡度。相鄰圖塊共用邊緣的取樣點，向光坡留暖色，背坡帶冷色。
+    const count = size / step + 1;
+    if (!this.shade) {
+      this.shade = document.createElement('canvas');
+      this.shade.width = this.shade.height = count;
+    }
+    const ink = this.shade.getContext('2d')!;
+    ink.clearRect(0, 0, count, count);
+    for (let j = 1; j < count - 1; j++) for (let i = 0; i < count; i++) {
+      const a = x + i * step, b = y + j * step;
+      if (!this.height(a, b)) continue;
+      const slope = this.height(a, b + step) - this.height(a, b - step)
+        + .36 * (this.height(a + step, b) - this.height(a - step, b));
+      ink.fillStyle = slope > 0 ? '#ffe3a6' : '#342331';
+      ink.globalAlpha = Math.min(.16, Math.abs(slope) * .009);
+      ink.fillRect(i, j, 1, 1);
+    }
+    g.drawImage(this.shade, pad - step/2, pad - step/2, count * step, count * step);
+    return g.canvas;
   }
 }

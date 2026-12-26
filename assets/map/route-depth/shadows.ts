@@ -40,6 +40,24 @@ function imprint(slot: Slot, body: Image, bend: number, reach: number, team: boo
   slot.pose = f; slot.bend = bend; slot.flip = body.flipX;
 }
 
+// 只在持續掉幀時收掉背景投影。換場卡一幀、30 fps 鎖幀都不會切換。
+export class ShadowBudget {
+  private slow = 0;
+  private fast = 0;
+  reduced = false;
+  scenery = 1;
+  tick(ms: number) {
+    const dt = Math.min(100, ms);
+    this.slow = Math.max(0, this.slow + (ms > 40 ? dt : -dt));
+    this.fast = Math.max(0, this.fast + (ms < 31 ? dt : -dt));
+    if (this.slow >= 800) { this.reduced = true; this.fast = 0; }
+    if (this.fast >= 2000) { this.reduced = false; this.slow = 0; }
+    this.slow = Math.min(800, this.slow);
+    this.fast = Math.min(2000, this.fast);
+    this.scenery = Math.max(0, Math.min(1, this.scenery + dt / (this.reduced ? -600 : 900)));
+  }
+}
+
 /** 陰影只做視窗內的，超出上限仍保有腳底的暗部。場景休眠由 Phaser 處理。 */
 export class Shadows {
   strength = 1;
@@ -49,6 +67,7 @@ export class Shadows {
   private active = new Map<Image, Slot>();
   private free: Slot[] = [];
   private next = 0;
+  private budget = new ShadowBudget();
   constructor(private scene: Phaser.Scene, private light: () => Light) {
     scene.events.on('postupdate', this.paint, this);
     scene.events.once('shutdown', () => {
@@ -89,12 +108,17 @@ export class Shadows {
     return slot;
   }
 
-  private paint(time: number) {
+  private paint(time: number, delta: number) {
+    if (!this.strength && !this.active.size) return;
+    this.budget.tick(delta);
     const view = this.scene.cameras.main.worldView, light = this.light();
     const scan = time >= this.next;
     if (scan) this.next = time + 120;
     this.pass(this.team, true, view, light);
-    if (scan) this.pass(this.subjects, false, view, light);
+    if (!scan) return;
+    if (!this.strength || !this.budget.scenery || light.night >= .99) {
+      for (const body of this.active.keys()) if (!this.team.has(body)) this.release(body);
+    } else this.pass(this.subjects, false, view, light);
   }
 
   private pass(group: Map<Image, Kind>, team: boolean, view: Phaser.Geom.Rectangle, light: Light) {
@@ -121,7 +145,7 @@ export class Shadows {
       }
       const foot = kind === 'team' ? body.y + (body.originY - PERSON_FOOT) * -body.displayHeight : body.y;
       slot.image.setPosition(body.x + (.5 - body.originX) * body.displayWidth, foot)
-        .setVisible(true).setAlpha(opacity * body.alpha * this.strength);
+        .setVisible(true).setAlpha(opacity * body.alpha * this.strength * (team ? 1 : this.budget.scenery));
     }
   }
 }
