@@ -5,7 +5,7 @@
     "社 公Aa-IV-2",
     "國 Be-IV-2"
   ],
-  "status": "draft",
+  "status": "published",
   "gradeBand": [
     7,
     7
@@ -15,41 +15,870 @@
   },
   "cast": {
     "waiting-man": "等路的人",
-    "rhodes": "羅德"
+    "rhodes": "羅德",
+    "elaine": "伊蓮",
+    "otto": "奧托",
+    "glenn": "葛蘭",
+    "maree": "瑪芮",
+    "cyrus": "賽勒斯",
+    "hagen": "哈根",
+    "mona": "媽媽",
+    "william": "爸爸",
+    "lulu": "露露",
+    "nora": "諾拉"
   },
   "startNode": "a01",
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "八月二十二日半夜，窗戶自己響了起來。塔門口貼著伊蓮剛寫好的籤：「東風，很大，會颳九天。明天還會不會更大，不知道。」",
-      "en": "In the middle of the night, the windows begin to shake. There is a new paper on the tower door. It says that the wind will blow for nine days.",
+      "text": "半夜，窗戶自己響了起來。喀，喀，喀，一聲接一聲，像有人在外面用指甲敲。你睜開眼睛，看見窗簾是平的，往屋子裡面伸得直直的。",
+      "en": "In the middle of the night, the window starts to shake. You open your eyes. The curtain is flying into the room like a flag.",
       "next": "a02"
     },
     "a02": {
       "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "誰啊？……跟他說，我們還沒開門。",
+      "en": "Who is it? Tell him we are not open yet.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你把手伸到窗縫前面。風是涼的，一點也不像夏天。它從東邊來，一直來，中間沒有停下來換氣。",
+      "en": "You put your hand near the window. The wind is cold, and it is coming from the east. It does not stop, not even for one second.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "是那個風？伊蓮說的那個？今天是幾號？",
+      "en": "Is it that wind? The one Elaine told us about? What day is it today?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "八月二十二日。日曆就掛在門後面，這一天從五月起就用紅筆圈著，你們每天經過都看得見。",
+      "en": "It is August twenty-second. Since May, there has been a red circle around this day on the calendar.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "走廊上有腳步聲。媽媽已經把頭髮綁好了，手上端著一盞燈，一間一間敲門。她的聲音跟平常叫你們起床的時候一樣。",
+      "en": "You hear steps in the hall. Mom is knocking on every door. Her voice is the same as on any other morning.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "老大，起來了。先穿鞋，再去看窗戶。露露，妳的鞋子在妳床底下，左邊那隻在右邊。",
+      "en": "Get up, my big one. Put on your shoes first. Lulu, your shoes are under your bed.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "lulu",
+      "expr": "excited",
+      "text": "我已經穿好了！我聽見第一聲就穿好了！我還幫小龍找到牠的斗篷！",
+      "en": "I am ready! I put on my shoes when I heard the first sound! I found the dragon's cape, too!",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你坐在床邊綁鞋帶。你等著聽見第一個人大叫。你記得四年級有一次，市場裡有人喊失火了，結果大家推來推去，最後什麼也沒有燒掉，倒是踩壞了三個攤子。",
+      "en": "You tie your shoes and wait for someone to scream. You remember a day in the market. Someone shouted “Fire!” and everybody pushed.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你等了又等。外面有開門的聲音，有水桶碰到井邊的聲音，還有人在咳嗽。沒有人大叫。",
+      "en": "You wait and wait. You hear doors, buckets, and someone's cough. Nobody screams.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第一件事，先燒一壺水",
+      "text": "最先亮起來的是隔壁。\n\n隔壁住的就是你爸爸的老闆，那位說話很慢的燭匠。她做什麼都慢，走路慢，算錢慢，連打噴嚏都要先想一下。可是那天晚上，整條燭匠街第一個把爐子點起來的人就是她。你從窗口看過去，看見她穿著睡衣，頭上包著一條毛巾，很認真地看著爐子上的水壺。\n\n「妳不收東西嗎？」對面的裁縫隔著街問她。\n\n「單子上寫的，」燭匠慢慢說，「第一件事，先燒一壺水。」\n\n裁縫想起來了。他家的單子貼在鏡子旁邊，他每天刮鬍子都看得見，看了三個月，結果風一來，他先去搬那臺縫衣服用的大桌子，把自己卡在門口。他走不出來，也退不回去，只好請他太太先燒水。他太太說好，不過要先笑完。後來是賣布的兩兄弟過去，一個抬桌腳，一個抬裁縫，才把門口空出來。\n\n「搬去哪裡？」兩兄弟問。\n\n裁縫看看桌子，看看單子，又看看桌子。這張桌子是他爸爸留給他的，桌面上有一百多條剪刀劃過的線。「搬回去好了。」他說，「靠牆放，桌腳朝上。」他把最好的那把剪刀放進口袋，別的都留在抽屜裡，還替抽屜上了鎖。鎖完，他把鑰匙掛在門口的釘子上，誰都拿得到。\n\n於是，街上的窗戶一格一格亮了。你家也亮了。媽媽把水壺放上去，爸爸去檢查門閂，露露負責把單子從牆上拿下來，雖然每一個人都會背了，她還是要大聲念一遍。\n\n「八月二十二日夜裡，第一件事，先燒一壺水。」\n\n「為什麼是燒水呢？」你問過伊蓮。那是五月的事，你們在塔頂寫這張單子，寫到手都黑了。你想，第一件事應該是「收好東西」，或是「往塔那邊走」。伊蓮把筆放在耳朵上，想了半天，說她小時候家裡放羊，半夜打雷，羊會亂跑，她爸爸從來不去追。他坐下來燒水。羊看見火，看見有人坐在那裡，就走回來了。\n\n「水燒開要多久？」你問。\n\n「一壺，大概念完兩遍單子。」伊蓮說，「夠一個人把鞋子穿好，也夠他想起來，他家有幾個人。」\n\n現在你知道她說得對不對了。\n\n水還沒有開，爸爸從門口走回來，說門閂好的，門板也好的，就是一直響。他把手在褲子上擦一擦，又走過去檢查一遍。他第三次要去的時候，媽媽把一個杯子放進他手裡，叫他坐下。\n\n「威廉，」她說，「門不會跑。」\n\n爸爸就坐下了。他坐得很直，兩隻手捧著空杯子，像露露在等生日蛋糕。後來他自己也發現了，低頭看看杯子，笑了一下。\n\n水開了。壺蓋跳起來，噗噗噗的，跟平常的早上一樣，只是外面還是黑的。媽媽泡了五杯茶，露露那杯加了蜂蜜，小龍那杯加了三匙，因為牠說牠比較害怕。牠的尾巴明明在桌子底下打拍子。\n\n你喝了一口，太燙了。\n\n露露趁大人沒有看她，從口袋裡拿出一張紙給你看。那是她要在第九天晚上寫的那一句話，已經改過七次了，上面塗得黑黑的，只看得出最後三個字是「有人補」。\n\n「不准告訴別人。」她說，「到那天才可以看。」\n\n「前面寫什麼？」\n\n「就說不准問嘛！」\n\n就在這時候，你聽見樓下有人唱歌。是送牛奶的那個叔叔，他平常天亮才來。他推著車，車上沒有牛奶，載著他家的奶奶、兩個孩子，還有一隻綁著繩子的鴨子。他一邊走一邊跟街上的人打招呼。\n\n「你們第幾格？」他抬頭問。\n\n「教室，第三排，第九格！」露露搶著回答，「你們呢？」\n\n「我們睡廣場，十一號棚子。鴨子算行李。」\n\n「鴨子也要寫名字喔！」露露喊。\n\n「寫了，」那個叔叔說，「叫星期五。」\n\n窗戶響得更厲害了。你家的櫃子上有一個小盤子，從架子這一頭，自己一點一點走到那一頭。媽媽伸手把它拿下來，擦一擦，放進箱子裡，剛好放在她留給它的那個位置。箱子裡每一樣東西旁邊都塞了布，那是她六月就塞好的。\n\n你忽然想起一件事。你九歲那年，招牌一夜之間全白了，也是這條街，也是這些人。那天早上，大家站在自己的店門口，張著嘴，誰也不敢先說話，因為每一個人都以為只有自己讀不出來。\n\n「媽，」你說，「妳怕不怕？」\n\n「怕啊。」媽媽把箱子蓋起來，坐在上面，好讓爸爸把繩子綁緊，「我怕你爸爸又忘記帶毛襪。威廉，你的毛襪？」\n\n爸爸站起來，又坐下，看看她，再看看你們。\n\n「我穿著呢。」他說。",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "narration",
+      "text": "你把那杯茶吹涼，喝完，把杯子洗好，倒扣在桌上。單子上第二件事是把家裡的人念一遍。媽媽念，念到誰，誰就說「在」。",
+      "en": "You drink your tea and wash the cup. The second thing on the paper is to read the family's names. Everyone answers, “Here.”",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "威廉。……露露。……老大。……小龍。……還有誰？",
+      "en": "William. Lulu. My big one. Little dragon. Who else?",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "line",
+      "speaker": "lulu",
+      "text": "還有妳啊！妳每次都忘記念妳自己！莫娜！",
+      "en": "You, Mom! You always forget your own name! Mona!",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "line",
+      "speaker": "mona",
+      "expr": "smile",
+      "text": "在。",
+      "en": "Here.",
+      "next": "a24"
+    },
+    "a24": {
+      "type": "line",
+      "speaker": "william",
+      "text": "希爾薇呢？她昨天睡在塔裡，說要教他們換班。我們等一下過去，先找到她，再找位子。",
+      "en": "What about Sylvie? She slept in the tower last night. We will find her first, and then our place.",
+      "next": "a25"
+    },
+    "a25": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我們先跑！你們帶箱子，會很慢。我跑得比較快，你跑得……還可以。",
+      "en": "We will run ahead! You have boxes, so you will be slow. I run fast, and you run... all right.",
+      "next": "a26"
+    },
+    "a26": {
+      "type": "narration",
+      "text": "從燭匠街走到塔門要四十分鐘。你和小龍頂著風尾跑，風在背後一直推，你的腳好幾次還沒決定要去哪裡，人就已經到了。",
+      "en": "It takes forty minutes to walk to the tower. Tonight the wind pushes you from behind, and you get there much faster.",
+      "next": "a27"
+    },
+    "a27": {
+      "type": "narration",
+      "text": "塔前廣場上已經有好多人。塔門口的布告板前面圍了兩圈，伊蓮站在小梯子上，正把一張天氣籤往上釘。她釘了三根釘子，風掀了三次。",
+      "en": "The square is full of people. Elaine is on a small ladder. She is putting up a new weather slip, and the wind keeps pulling it off.",
+      "next": "a28"
+    },
+    "a28": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "你來得正好。我的手被風吹得抖，你念給後面的人聽。慢一點，一行念完，停一下，再念下一行。",
+      "en": "You are just in time. Please read it to the people at the back. Read one line, stop, and then read the next one.",
+      "next": "a29"
+    },
+    "a29": {
+      "type": "narration",
+      "text": "你站到水桶上。你清一清喉嚨，念：「八月二十二日夜。東風，很大。會颳九天。明天還會不會更大，不知道。」",
+      "en": "You stand on a bucket and read. “August 22, night. East wind, very strong. It will blow for nine days. Will it be stronger tomorrow? I don't know.”",
+      "next": "a30"
+    },
+    "a30": {
+      "type": "narration",
+      "text": "後面有人問：「後面呢？」你低頭看，底下還有一行。「今天先做什麼：燒水。燒好的人，去看看隔壁有沒有燒。」",
+      "en": "“What else?” someone asks. There is one more line. “What to do first today: boil water. Then see if the people next door did it, too.”",
+      "next": "a31"
+    },
+    "a31": {
+      "type": "narration",
+      "text": "大家點點頭。有一個人說：「我燒了。」旁邊的人說：「我家隔壁沒有人住。」第三個人就說：「那你來看我家的。」說著說著，兩圈人散開了一圈。",
+      "en": "People nod. “I did it,” one man says. “Nobody lives next to me,” says another. “Then come and look at mine,” says a third.",
+      "next": "a32"
+    },
+    "a32": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "十六年前，我在橋頭市集也報過一次這陣風。我才說了一句，三十幾個人擠下了橋。我剛才站在這裡，一直在等有人尖叫。",
+      "en": "Sixteen years ago, I told people about this wind at the market. I said one sentence, and they all ran for the bridge. Tonight I was waiting for a scream.",
+      "next": "a33"
+    },
+    "a33": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "等到了嗎？",
+      "en": "Did you hear one?",
+      "next": "a34"
+    },
+    "a34": {
+      "type": "line",
+      "speaker": "elaine",
+      "expr": "smile",
+      "text": "等到一個。奧托在塔頂踢到水桶。",
+      "en": "Yes, one. Otto kicked a bucket at the top of the tower.",
+      "next": "a35"
+    },
+    "a35": {
+      "type": "line",
+      "speaker": "otto",
+      "text": "我聽見了！那個桶子以前不放在那裡的！",
+      "en": "I heard that! That bucket was not there before!",
+      "next": "a36"
+    },
+    "a36": {
+      "type": "narration",
+      "text": "布告板的另一邊，貼著伊蓮五月寫好的九天單子。全國四十幾個村子，一家一張，你和學徒庭的孩子抄了整整一個月。有人用手指著第一天，一個字一個字往下讀。",
+      "en": "Next to it is Elaine's nine-day list. In May, you and the students made a copy for every family in the kingdom.",
+      "next": "a37"
+    },
+    "a37": {
+      "type": "passage",
+      "title": "伊蓮的九天單子",
+      "text": "（每一天寫三行。第一行寫要做的，第二行寫會發生的，第三行寫不知道的。先看第一行，看完去做，做完再看下面。）\n\n第一天　八月二十三日\n要做的：先燒一壺水。把家裡的人念一遍。去看看隔壁。\n會發生的：風整天不停，門會自己響。\n不知道的：明天的風會不會更大。\n\n第三天　八月二十五日\n要做的：住在路邊的人家，一家舉一盞燈，站在岔口。\n會發生的：中午，白會到梨坡關。\n不知道的：走得最慢的那個人，走到哪裡了。\n\n第六天　八月二十八日\n要做的：船滿了就開。沒有坐上船的人留在原地，不要追。\n會發生的：海上會起霧。\n不知道的：霧有多厚。\n\n第九天　八月三十一日\n要做的：晚餐照樣吃，碗照樣洗。把手擦乾，排隊去寫字。\n會發生的：晚上，白會到長明塔。\n不知道的：寫不寫得完。\n\n第十天　九月一日\n要做的：起床。先燒一壺水。\n會發生的：",
+      "questions": [
+        {
+          "id": "ch-g7-wind-from-east-a37-1",
+          "level": "retrieve",
+          "prompt": "單子上規定，每一天應該先看哪一行，再去做事？",
+          "choices": [
+            "先看不知道的那一行，心裡有準備",
+            "先看會發生的那一行，再決定",
+            "先看要做的那一行，看完就去做",
+            "三行全部看完，背起來再去做"
+          ],
+          "answer": 2,
+          "explanation": "括號裡寫著：「先看第一行，看完去做，做完再看下面。」第一行寫的就是「要做的」。"
+        },
+        {
+          "id": "ch-g7-wind-from-east-a37-2",
+          "level": "infer",
+          "prompt": "第六天為什麼要特別寫「沒有坐上船的人留在原地，不要追」？",
+          "choices": [
+            "人一追，就會擠，也會找不到人",
+            "因為第六天以後，就不會再有船來了",
+            "因為沒有坐上船的人，做錯了事情",
+            "船開得很快，誰也不可能追得上"
+          ],
+          "answer": 0,
+          "explanation": "同一天會起霧。追船的人會推擠，也會離開原來的地方，回頭來接的船就找不到他。這要把「會起霧」和「留在原地」放在一起想。"
+        },
+        {
+          "id": "ch-g7-wind-from-east-a37-3",
+          "level": "interpret",
+          "prompt": "第十天只寫了「起床，先燒一壺水」，「會發生的」後面是空的。這樣寫最可能是什麼意思？",
+          "choices": [
+            "她寫到這裡，墨水剛好用完了，來不及補",
+            "她覺得第十天不重要，所以不用寫清楚",
+            "她已經知道第十天會怎麼樣，只是不肯說",
+            "她連會怎麼樣都不知道，還是先寫了要做的事"
+          ],
+          "answer": 3,
+          "explanation": "前面幾天，她知道的寫知道，不知道的寫不知道。到了第十天，兩行都寫不出來，她還是留了一件大家做得到的事。"
+        },
+        {
+          "id": "ch-g7-wind-from-east-a37-4",
+          "level": "evaluate",
+          "prompt": "有人說，這張單子應該把「會發生的」放在最前面，大家才會小心。伊蓮把它放在第二行，哪一個理由最站得住？",
+          "choices": [
+            "第一行的字比較大，放那裡比較好看",
+            "先知道手要做什麼，聽到壞消息才不會亂跑",
+            "會發生的事都不準，所以越晚看到越好",
+            "大家不識字，反正哪一行在前面都一樣"
+          ],
+          "answer": 1,
+          "explanation": "十六年前她先說「會有大風」，還沒說要做什麼，大家就跑了。手上有事情做的人，比較聽得進後面那一行。"
+        }
+      ],
+      "next": "a40"
+    },
+    "a40": {
+      "type": "narration",
+      "text": "你念完了，還站在水桶上。從那裡看得到整個廣場：有人排隊打水，有人搬桌子，有四十幾個人站成兩排，正在練習一件很奇怪的事。",
+      "en": "You can see the whole square from the bucket. About forty people are standing in two lines. They are practicing something strange.",
+      "next": "a41"
+    },
+    "a41": {
+      "type": "narration",
+      "text": "希爾薇站在兩排中間。她喊一聲，左邊的人就叫對面那個人的名字。對面的人回答：「在。」兩個人握一下手，換位子。",
+      "en": "Sylvie is in the middle. A man on the left calls a name. The person across from him says, “Here.” They shake hands and change places.",
+      "next": "a42"
+    },
+    "a42": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "再一次。先叫名字，聽到他回答，手交到他手上，你才可以走。少一樣都不行。",
+      "en": "Once more. Call the name, wait for the answer, and then give him your hand. After that, you can go.",
+      "next": "a43"
+    },
+    "a43": {
+      "type": "narration",
+      "text": "麵包師傅巴特做得太快，手已經伸出去了，才想起來還沒有叫名字。他對面的人是衡塔看門的寇爾，寇爾把手背到後面去，不肯給他握。",
+      "en": "Bart puts out his hand too soon. He forgot to call the name. Kober stands across from him and hides his hand behind his back.",
+      "next": "a44"
+    },
+    "a44": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "只是換個班，為什麼要弄得這麼麻煩？叫一聲「換人」不就好了？",
+      "en": "Why is it so difficult? Can't they just say, “Change”?",
+      "next": "a45"
+    },
+    "a45": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "半夜很睏的時候，你喊「換人」，十個人都會以為是在叫別人。你喊「寇爾」，只有一個人會醒。",
+      "en": "When people are tired at night, “change” can mean anyone. But if you call “Kober,” only one man wakes up.",
+      "next": "a46"
+    },
+    "a46": {
+      "type": "narration",
+      "text": "巴特喊：「寇爾！」寇爾說：「在。」他的手從背後伸出來。後面有人拍手，有人喊，下一組，下一組。你把這條規矩記在手札上，寫完才想到，她教這件事，一定教了整個夏天。",
+      "en": "“Kober!” “Here.” They shake hands, and people clap. You write the rule in your notebook.",
+      "next": "a50"
+    },
+    "a50": {
+      "type": "narration",
+      "text": "念完單子的人慢慢散開。廣場上最靠邊的地方，等路的人坐在自己的包袱上，仰著頭聽風。他的茶杯放在膝蓋上，茶面一直在晃。",
+      "en": "People go back to work. At the side of the square, the Waiting Man sits on his bag. He looks up and listens to the wind.",
+      "next": "a51"
+    },
+    "a51": {
+      "type": "line",
       "speaker": "waiting-man",
-      "text": "九天。跟上一次一樣。上一次，我是一個人聽的。",
-      "en": "Nine days. It is the same as last time. Last time, I listened to it alone.",
+      "text": "九天。跟上一次一樣。",
+      "en": "Nine days. It is the same as last time.",
+      "next": "a52"
+    },
+    "a52": {
+      "type": "narration",
+      "text": "你想問他上一次是什麼樣子。他看出來了，把杯子轉了半圈，先看看左邊，再看看右邊。左邊有人在分熱水，右邊有人在找一隻叫星期五的鴨子。",
+      "en": "You want to ask about last time. He looks left, and then right. On one side, people are sharing hot water. On the other, they are looking for a duck.",
+      "next": "a53"
+    },
+    "a53": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "上一次，我是一個人聽的。",
+      "en": "Last time, I listened to it alone.",
+      "next": "a54"
+    },
+    "a54": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那你這次要不要坐過來一點？那邊風大。我旁邊比較擋風，我最近長胖了。",
+      "en": "Then do you want to sit closer? It is windy there. I am good at stopping the wind. I got fat this year.",
+      "next": "a55"
+    },
+    "a55": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "expr": "smile",
+      "text": "好啊。……那我的杯子也要麻煩你擋一下。",
+      "en": "All right. Please stop the wind for my cup, too.",
+      "next": "a56"
+    },
+    "a56": {
+      "type": "narration",
+      "text": "塔門開了，希爾薇走出來。她教了一整晚的換班，聲音都啞了，看見你，先看你的鞋帶，再看你的臉。",
+      "en": "The tower door opens, and Sylvie comes out. Her voice is tired. She looks at your shoes first, and then at your face.",
+      "next": "a57"
+    },
+    "a57": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你媽媽他們呢？……在後面，好。你吃過東西沒有？",
+      "en": "Where is your family? Coming, good. Did you eat anything?",
+      "next": "a58"
+    },
+    "a58": {
+      "type": "narration",
+      "text": "你說喝了一杯茶。她從口袋裡拿出半塊麵包，好像早就知道你會這樣回答。然後她用下巴指一指柱子那邊。",
+      "en": "You say that you had some tea. She gives you half a piece of bread, as if she knew. Then she points to the big map.",
+      "next": "a59"
+    },
+    "a59": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "他們五個人都到了。你去聽一聽，要用到你的地方，自己記下來。",
+      "en": "All five of them are here. Go and listen. If they need you, remember it yourself.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "地圖攤在柱子旁邊。從灰渡到長明塔一百一十三公里，白一天走十二公里多，第九天晚上就會到。東邊的路上，還有四十幾個村子。",
-      "en": "The map is open by the wall. The white moves more than twelve kilometers a day. It will be here on the ninth night.",
+      "text": "大地圖掛在柱子上，四個角都用石頭繩子拉住。五位塔主圍在前面，沒有人坐下。羅德舉著燈，葛蘭在地上用粉筆寫數目。",
+      "en": "The big map hangs on the wall. The five tower lords stand in front of it. Nobody sits down. Glenn is writing numbers on the ground.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
-      "speaker": "rhodes",
-      "text": "我走前面。我不認得人，可是我認得路。要走的人，跟在我後面。",
-      "en": "I will go first. I do not know the people, but I know the road. If you are leaving, follow me.",
-      "next": "e01"
+      "speaker": "glenn",
+      "text": "灰渡到塔門，一百一十三公里。九天。一天十二又十分之六。",
+      "en": "It is one hundred and thirteen kilometers from Greyford to this door. Nine days. That makes 12.6 kilometers a day.",
+      "next": "b03"
     },
-    "e01": {
+    "b03": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "這是平均。它有時候走快，有時候停一下。我每個鐘頭報一次，報的時候會說它現在在哪裡，不說它等一下在哪裡。",
+      "en": "That is the average. Sometimes it goes faster, and sometimes it stops. Every hour, I will tell you where it is now.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "灰渡現在有沒有人？",
+      "en": "Is anyone still in Greyford?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "這句話是瑪芮問的。她問得很快，問完就低頭去看自己的手套。你知道為什麼。十九年前，她的船在半路上掉了頭。",
+      "en": "Maree asks this very fast. Then she looks down at her gloves. You know why. Nineteen years ago, her ships turned back.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你替她回答。灰渡住了三十一個人，兩天前就先走了，今天傍晚到了岔路旅店。燈語傳來的時候，是你抄的，那張紙還在你口袋裡。",
+      "en": "You answer her. Thirty-one people lived in Greyford, and they left two days ago. The message is still in your pocket.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "passage",
+      "title": "灰渡最後一個人走的時候",
+      "text": "八月二十日，早上。\n\n三十一個人，兩輛車，一隻羊。羊不肯走，後來是牠帶路。\n\n麵包店的爐子熄了，灰清乾淨了。老麵分成三份，三個人各帶一份，丟了一份還有兩份。\n\n梨樹苗澆過水，綁了竹子。六棵，都到膝蓋高。帶不走，就請它們自己站好。\n\n每一家的門都沒有鎖。門板上從前寫的字，我們一扇一扇念過一遍，念完才走。念得很慢，走的時候已經中午了。\n\n渡口的燈，油加滿了，燈芯剪過。照這樣，可以點四天。\n\n有人問我，都要走了，還點燈做什麼。\n\n我在門上寫了三個字：燈留著。\n\n　　　　　　　　　　　　　　　　　珂拉（最後一個上車）",
+      "questions": [
+        {
+          "id": "ch-g7-wind-from-east-b07-1",
+          "level": "retrieve",
+          "prompt": "他們為什麼把老麵分成三份，由三個人帶？",
+          "choices": [
+            "三個人都想學做麵包",
+            "一個人拿不動那麼重",
+            "三份要送給三個地方",
+            "丟了一份，還有兩份"
+          ],
+          "answer": 3,
+          "explanation": "信上寫「三個人各帶一份，丟了一份還有兩份」。重要的東西不放在同一個人身上。"
+        },
+        {
+          "id": "ch-g7-wind-from-east-b07-2",
+          "level": "infer",
+          "prompt": "「請它們自己站好」說的是哪一種心情？",
+          "choices": [
+            "覺得樹苗不聽話，罵了它一句",
+            "急著要走，不想再管那些樹",
+            "捨不得，又只能先放在那裡",
+            "相信樹苗會自己走到城裡來"
+          ],
+          "answer": 2,
+          "explanation": "她替樹苗澆了水，還綁上竹子，可見很在意。樹帶不走，只好像對孩子一樣，交代它一句話。"
+        },
+        {
+          "id": "ch-g7-wind-from-east-b07-3",
+          "level": "interpret",
+          "prompt": "燈只能點四天，風要颳九天。珂拉為什麼還是寫「燈留著」？",
+          "choices": [
+            "燈亮著，表示這裡的人還要回來",
+            "她算錯了，以為四天就會結束",
+            "她想把油用完，才不會浪費掉",
+            "她要替最後那一輛車照路"
+          ],
+          "answer": 0,
+          "explanation": "走以前，她清了爐子、顧好樹苗、門沒有鎖，每一件都是要回來的人才會做的事。燈也是。"
+        },
+        {
+          "id": "ch-g7-wind-from-east-b07-4",
+          "level": "evaluate",
+          "prompt": "有人說：「信上寫羊、寫老麵、寫樹苗，都不是大事，刪掉也可以。」哪一個理由最能說明不應該刪？",
+          "choices": [
+            "信太短會顯得沒有誠意，所以要湊長一點",
+            "少了這些，就看不出他們打算怎麼回來過日子",
+            "羊和樹苗也有名字，漏掉了對牠們不公平",
+            "這封信要給小孩子看，寫動物比較有趣"
+          ],
+          "answer": 1,
+          "explanation": "帶走的老麵、站好的樹苗、會帶路的羊，都是回來以後馬上用得到的東西。只留下「我們走了，燈留著」，就讀不出這些打算。"
+        }
+      ],
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "瑪芮把那張紙讀了兩遍，還給你。她沒有說什麼，只把帽子壓低，再把手套戴上。",
+      "en": "Maree reads the paper two times and gives it back. She says nothing. She pulls down her hat and puts on her gloves.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“Leave the light on.” 這句話，我們海上也這樣說。……八條船，明天天亮前出港。",
+      "en": "“Leave the light on.” We say that at sea, too. My eight ships will sail before sunrise.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "我走前面。東邊的路，我的腳認得。人，要請別人幫我認。",
+      "en": "I will go first. My feet know the roads in the east. But someone must help me with the people.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我認啊。我認得的人，比他忘掉的還多。",
+      "en": "I will help. I know more people than he forgot.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "羅德把燈放低，照著地圖東邊。插著小旗子的村子，一共四十三個。葛蘭已經照離灰渡的遠近，把它們分成五段。",
+      "en": "Rhodes holds the light near the east side of the map. There are forty-three villages there. Glenn puts them into five groups.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "路只有一條，不能四十三個村子同一天上路。哪一段先走，你來排。",
+      "en": "There is only one road. Forty-three villages cannot use it on the same day. You tell us who goes first.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "order",
+      "prompt": "白從灰渡往西，一天走十二公里多。越早被碰到的，要越早上路。把五段照出發的先後排好。",
+      "items": [
+        "離灰渡十公里，三個村子",
+        "離灰渡二十五公里，晚梨村那一帶六個村子",
+        "離灰渡四十公里，梨坡關外面十一個村子",
+        "離灰渡七十公里，路口旅店旁邊十三個村子",
+        "離灰渡一百公里，長明城東邊十個田莊"
+      ],
+      "hint": "一天十二公里多。十公里，明天晚上以前就到了；一百公里，還有將近八天。",
+      "explanation": "離灰渡越近，白越早到。十公里的地方不到一天，二十五公里大約兩天，四十公里三天多，七十公里五天多，一百公里將近八天。",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "你排好了，自己又從頭算一遍，一段都沒有錯。葛蘭看完，點了一下頭。羅德沒有點頭。他看著第三段中間的一面小旗子，搖搖頭。",
+      "en": "You put them in order and check it again. Every number is right. Glenn nods. But Rhodes is looking at one small flag, and he does not nod.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "這裡要早一天走。有個老奶奶，走得慢。",
+      "en": "This village must leave one day earlier. There is an old woman there. She walks slowly.",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你認得她？你想起來了？她叫什麼名字？",
+      "en": "Do you know her? Do you remember? What is her name?",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "不認得。",
+      "en": "No, I don't.",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "narration",
+      "text": "他低頭看看自己的靴子，自己也有一點奇怪。",
+      "en": "He looks down at his boots. He looks a little surprised, too.",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "走到那一段，我的腳會自己變慢。左腳等一下，右腳再等一下。它們以前一定在那裡等過誰。",
+      "en": "When I get there, my feet go slowly by themselves. They wait a little. I think they waited for someone there before.",
+      "next": "b23"
+    },
+    "b23": {
+      "type": "narration",
+      "text": "哈根背過身，在自己帽子裡找東西，找了好久。後來他說，那個老奶奶叫朵絲，今年八十八歲，以前元帥去巡路，都替她提水。",
+      "en": "Hagen turns around and looks for something in his hat. Then he says that her name is Doss. She is eighty-eight. The marshal used to carry water for her.",
+      "next": "b24"
+    },
+    "b24": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我算的是村子有多遠。人走多快，我沒有算。……改。",
+      "en": "I counted how far the village is. I did not count how fast the people walk. Change it.",
+      "next": "b25"
+    },
+    "b25": {
+      "type": "narration",
+      "text": "你把那面旗子拔起來，往前移一格。葛蘭又問，還有哪些地方有走得慢的人？圍在後面的人本來都沒有出聲，這時候一個一個舉手。",
+      "en": "You move the flag. “Where else do people walk slowly?” Glenn asks. The people at the back were quiet. Now they start to put up their hands.",
+      "next": "b26"
+    },
+    "b26": {
+      "type": "narration",
+      "text": "第七個村子有一位先生只剩一條腿。第二十個村子有七個還不會走的嬰兒。第三十一個村子的人都走得很快，可是他們有四百隻鵝。",
+      "en": "One village has a man with one leg. One has seven babies. One has people who walk fast, but they also have four hundred geese.",
+      "next": "b27"
+    },
+    "b27": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "四百隻！鵝有寫名字嗎？",
+      "en": "Four hundred! Do the geese have names?",
+      "next": "b28"
+    },
+    "b28": {
+      "type": "narration",
+      "text": "你移了九面旗子，忙到小旗子上全是你的指印。風把地圖吹得一鼓一鼓的，每個人都伸出一隻手，按住離自己最近的那個角。",
+      "en": "You move nine flags. The wind blows the map up like a sail, so everyone puts out one hand and holds a corner.",
+      "next": "b29"
+    },
+    "b29": {
+      "type": "narration",
+      "text": "地上的粉筆字也排好了。羅德走東邊的路，瑪芮走海上，葛蘭開倉，伊蓮報風，賽勒斯把塔頂那個房間收拾出來。你從頭看到尾，沒有看見你自己。",
+      "en": "The jobs are on the ground in chalk. Rhodes, the road. Maree, the sea. Glenn, the food. Elaine, the wind. Cyrus, the room in the tower. Your name is not there.",
+      "next": "b40"
+    },
+    "b40": {
+      "type": "choice",
+      "prompt": "五個人都有事情做，地上沒有寫你。你想怎麼問？",
+      "options": [
+        {
+          "text": "「那我呢？我做什麼？」",
+          "next": "b41"
+        },
+        {
+          "text": "不問，先把粉筆撿起來，在最底下寫上自己",
+          "next": "b43"
+        }
+      ]
+    },
+    "b41": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "有啊，在單子背面。你抄了四十三個村子的份，沒有翻過來看嗎？",
+      "en": "You have a job. It is on the back of the list. You made so many copies, and you never looked at the back?",
+      "next": "b45"
+    },
+    "b43": {
+      "type": "narration",
+      "text": "你蹲下來，在最後一行寫「我」，後面就不知道要寫什麼了。伊蓮彎下腰，把單子翻到背面，放在你的粉筆旁邊。",
+      "en": "You write “Me” on the last line, and then you stop. Elaine bends down and puts the back of the list next to your chalk.",
+      "next": "b45"
+    },
+    "b45": {
+      "type": "narration",
+      "text": "背面只有一行小字：「會讀字的人，三十一日晚上要一直念到天亮。所以前面八天，要睡飽。」",
+      "en": "On the back, there is one small line. “The one who can read must read all night on the thirty-first. So for the first eight days, get enough sleep.”",
+      "next": "b46"
+    },
+    "b46": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "睡飽！這個我會！我教你！",
+      "en": "Sleep! I am good at that! I can teach you!",
+      "next": "b47"
+    },
+    "b47": {
+      "type": "narration",
+      "text": "五個人都沒有笑。你把那一行再讀了一次。你想說你不睏，你也可以去東邊、去海上，去哪裡都可以。希爾薇站在你後面，一隻手放在你的肩膀上。",
+      "en": "The five of them do not laugh. You want to say that you are not tired. Sylvie stands behind you and puts a hand on your shoulder.",
+      "next": "b48"
+    },
+    "b48": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "白天，哪裡缺人你就去哪裡。晚上，我會來看你有沒有睡。",
+      "en": "In the day, you can help anywhere. At night, I will come and see if you are asleep.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "五個人分開走",
+      "text": "天快亮的時候，五個人要走了。\n\n你以為會有人說幾句話。以前在圓桌邊，賽勒斯很會說話，葛蘭話少，可是一開口就是數目。現在他們站在地圖前面，風把五件斗篷往同一個方向吹，大家都在找自己的東西。\n\n伊蓮最先走，她本來就遲到了。她抱著一疊空白的天氣籤，要爬四百多級樓梯回到塔頂，奧托在上面每隔一會兒就喊一聲，問她是不是忘記還有一個老人。她走了幾步，又走回來，走到葛蘭面前。\n\n「葛蘭。」她叫他。\n\n「嗯。」\n\n「沒有事。」伊蓮說，「我只是叫一下。」\n\n葛蘭愣在那裡。他這個人，別人叫他，總是有事情，要糧，要數目，要他簽字。他想了一下，好像在算這句話值多少。\n\n「伊蓮。」他也叫她。\n\n「在。」她說，然後就抱著紙跑上去了，樓梯上全是她的腳步聲。\n\n你想起一件事。十八年前，他們五個人在塔底立過誓，把那件事藏起來。後來好多年，他們寫信都寫「衡塔」「星塔」「潮塔」，不寫名字。你在書塔看過那些信，看得出誰的字是誰的，可是從頭到尾，沒有一封信裡有人叫過誰。\n\n瑪芮走的時候沒有揮手。她走到羅德旁邊，從自己腰上解下一條繩子，把他的背包帶子重新綁了一次，綁成一種船上用的結。\n\n「羅德，」她說，“This one holds.” 這種結不會鬆。」\n\n「謝謝妳。」羅德很有禮貌地說。他看著她的臉，看了好一會兒，「對不起，請問妳是？」\n\n瑪芮的手停在那個結上面。哈根張開嘴要說，她搖搖頭。\n\n「瑪芮。」她自己說。\n\n「瑪芮。」羅德跟著念了一遍，念得很小心，像端著一碗快要滿出來的湯，「瑪芮。好，我記到妳上船。」\n\n「夠了。」她說。她把帽子壓低，走進風裡。走到廣場邊，她忽然轉過身，對著他，用船上喊人的那種聲音喊：「羅德！」\n\n「瑪芮！」他馬上回答。你看見他好高興，因為他還記得。\n\n葛蘭也要去開倉了。他身上掛著三把鑰匙，走一步響一下，全廣場都知道他在哪裡。他把粉筆頭放回口袋，經過賽勒斯身邊，停下來，說：「你那邊，要多少燈油？」\n\n「四十斤。」賽勒斯說。\n\n「給你五十。」葛蘭說。\n\n賽勒斯看著他。從前要燈油，要寫一張單子，送到衡塔，等十二天，葛蘭還會退回來一次，說數目寫得不清楚。這一次連單子都沒有。\n\n「還有事？」賽勒斯問。他這樣問的時候，眼睛已經看到別的地方去了。\n\n「賽勒斯。」\n\n他慢慢把頭轉過來。沒有人這樣叫他了。學生叫他老師，外面的人叫他大書記，書塔的人叫他大人。他七十七歲了，這世界上會直接叫他名字的，就剩下這幾個人。\n\n「葛蘭。」他說，「你的鈕釦，扣錯一個。」\n\n葛蘭低頭一看，真的。他從半夜扣錯到現在，在四十三個村子的人面前站了一個晚上，沒有一個人敢告訴他。他把釦子解開，重新扣好，走了。走到倉門口，他想了想，又站住，回頭對那些排隊領熱水的人說：「下次我扣錯，跟我說。」\n\n沒有人敢回答。後來有個小孩子說：「好。」\n\n羅德是最後一個。哈根已經把兩個人的靴子都檢查過，鞋帶打了雙結，口袋裡裝滿豆子。東邊的路口黑黑的，看不見底，風就是從那裡來的，吹得人眼睛都睜不開。\n\n羅德站在路口，把燈舉起來，往前走了一步，又退回來。\n\n「我一個人的時候，」他問，「要是忘了我是誰，怎麼辦？」\n\n「你又不是一個人。」哈根說，「我在你後面。四十三個村子的人，都在我後面。你一回頭，隨便問哪一個。」\n\n「他們會知道？」\n\n「會。」哈根說，「你就問：我是誰？他們會說，你是走在前面的那個。」\n\n「要是他們問我，他們是誰呢？」\n\n哈根被問住了。他把帽子拿下來，抓了抓光光的頭。帽子裡面掉出一顆豆子，滾到羅德的靴子旁邊，羅德彎下腰，撿起來還給他。\n\n「那我就告訴你，」哈根說，「你再告訴他們。」\n\n羅德點點頭，覺得這樣可以。他轉過來，在人群裡找了一下，找到了賽勒斯，向他行了一個軍禮，手舉到額頭，舉得端端正正。\n\n「賽勒斯，」他說，「我記得你。你的字很好看。」\n\n賽勒斯沒有回答。過了一會兒，他也把手舉起來。他不會行軍禮，舉得歪歪的，手指沒有併好。\n\n然後那盞燈就往東走了。你一直看，看到它變得跟芝麻一樣小，看到你分不出哪一盞是它，哪一盞是天亮以前的星星。",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "narration",
+      "text": "風小了一下，又大起來。廣場上有人開始分早餐，有人把棚子的繩子再綁緊一圈。沒有人去看東邊，大家都有事情要做。",
+      "en": "The wind stops for a moment and then comes back. People share breakfast and tie the tents again. Nobody looks east. They all have work to do.",
+      "next": "t04"
+    },
+    "t04": {
+      "type": "narration",
+      "text": "四個人都走了，地圖前面只剩下賽勒斯。他蹲下來，把地上被踩花的粉筆字一行一行描清楚，連葛蘭那個寫得像麥袋的「倉」也描了。",
+      "en": "Four of them are gone. Only Cyrus is still here. He gets down and makes the chalk words clear again, line by line.",
+      "next": "t05"
+    },
+    "t05": {
+      "type": "narration",
+      "text": "描完，他站起來，拍掉手上的灰，從柱子後面拿出一個布包。你一看形狀就知道，那是一本很厚的書。",
+      "en": "When he finishes, he takes a cloth bag from behind the wall. You can tell from the shape that there is a thick book inside.",
+      "next": "t06"
+    },
+    "t06": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "三個月，書塔四十個人，我一個字一個字問過他們。這本書裡，沒有一個錯字。",
+      "en": "It took forty people three months. I asked them about every single word. There is not one mistake in this book.",
+      "next": "t07"
+    },
+    "t07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是大家說好，三十一日晚上要一起寫的啊。你帶這個上去做什麼？",
+      "en": "But we are all going to write together on the thirty-first. Why are you taking that up there?",
+      "next": "t08"
+    },
+    "t08": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我會幫你們把墨磨好，把椅子排好。你們寫。",
+      "en": "I will get the ink and the chairs ready for you. You will write.",
+      "next": "t09"
+    },
+    "t09": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "要是寫到天快亮，還沒有寫完……桌上總要有一本寫完的書。",
+      "en": "But if it is almost morning, and you are not finished, there should be one finished book on the table.",
+      "next": "t10"
+    },
+    "t10": {
+      "type": "narration",
+      "text": "你想起晚梨村那些變白的門，想起自己抄錯過的字。你想回答他，可是想不出一句站得住的話。他也沒有等你回答。他把布包抱在胸前，一級一級往上走，走幾級，就停下來喘一口氣。",
+      "en": "You want to answer him, but you cannot find the right words. He does not wait. He carries the book up the stairs and stops often to rest.",
+      "next": "t11"
+    },
+    "t11": {
+      "type": "narration",
+      "text": "諾拉站在樓梯口，手上抱著兩瓶墨。她讓老師先過，等腳步聲轉到第二層，才走到你旁邊。",
+      "en": "Nora is standing by the stairs with two bottles of ink. She waits until the steps are far above. Then she comes to you.",
+      "next": "t12"
+    },
+    "t12": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "他這三個月都睡在桌子上。上個星期抄完最後一頁，他把整本念了一遍，念了四天，一個字都沒有錯。",
+      "en": "For three months, he slept at his desk. Last week he read the whole book out loud. It took four days. There was not one wrong word.",
+      "next": "t13"
+    },
+    "t13": {
+      "type": "narration",
+      "text": "你問她，那本書寫得好不好。諾拉想了一下。她從來不說謊，所以她總是要想一下。",
+      "en": "You ask if the book is good. Nora thinks for a moment. She never lies, so she always has to think.",
+      "next": "t14"
+    },
+    "t14": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "好。我讀到石磨鎮那一頁，還聞得到麵粉的味道。……可是昨天我幫他排樓上的椅子，他叫我排十二張。我數了一下，坐得下寫字的人。他自己的那一張，他沒有說。",
+      "en": "Yes, it is good. But yesterday, he told me to put out twelve chairs. They are all for the people who write. He did not ask for one for himself.",
+      "next": "t15"
+    },
+    "t15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那他要坐哪裡？",
+      "en": "Then where will he sit?",
+      "next": "t16"
+    },
+    "t16": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "我問了。他說，他坐桌角就可以。",
+      "en": "I asked him. He said that the corner of the table is fine.",
+      "next": "t17"
+    },
+    "t17": {
+      "type": "narration",
+      "text": "樓上傳來搬椅子的聲音，拖一下，停一下。諾拉把墨抱緊，說她要上去了，不然他會自己把每一張都擦一遍。她走上樓梯，一次跨兩級。",
+      "en": "A chair moves upstairs, stops, and moves again. Nora says she must go, or he will clean every chair by himself.",
+      "next": "b60"
+    },
+    "b60": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "走吧，去接你媽媽他們。你爸爸一定把四十一盞燈都帶來了。",
+      "en": "Come on, let's meet your family. I am sure your dad brought all his street lamps.",
+      "next": "b61"
+    },
+    "b61": {
+      "type": "narration",
+      "text": "你們走到塔門口，奧托在上面喊：「東邊！看東邊！」你轉過頭。黑黑的山坡上亮起一點光，閃了幾下，停住。過一會兒，更遠的地方也亮了。",
+      "en": "“Look east!” Otto shouts from above. On the dark hills, one small light blinks and stops. Then there is another, farther away.",
+      "next": "b62"
+    },
+    "b62": {
+      "type": "narration",
+      "text": "那是燈語。瑪芮教了每個村子三句，他們今天第一次用。你張開嘴，一句一句念出來。“Water is hot.” 水開了。“All here.” 都在。",
+      "en": "It is the light language. Maree taught each village three lines. You read them out loud. “Water is hot.” “All here.”",
+      "next": "b63"
+    },
+    "b63": {
+      "type": "narration",
+      "text": "十九年前的冬天，瑪芮在海邊的塔上問了一整夜，東邊一直是黑的。今天晚上，你數到第三十八盞，第三十九盞停了好久才亮。",
+      "en": "Nineteen winters ago, Maree asked all night, and the east stayed dark. Tonight you count thirty-eight lights. The next one is very late.",
+      "next": "b64"
+    },
+    "b64": {
+      "type": "narration",
+      "text": "它閃得很慢，像一個不太會寫字的人。“Sorry. Geese.” 對不起，鵝。",
+      "en": "It blinks slowly, like someone who has just learned to write. “Sorry. Geese.”",
+      "next": "b65"
+    },
+    "b65": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "四百隻的那一家！他們趕上了！",
+      "en": "It is the village with four hundred geese! They made it!",
+      "next": "b66"
+    },
+    "b66": {
+      "type": "narration",
+      "text": "廣場上的人都笑了，笑得有一點太大聲。四十三盞都回了，一盞也沒有少。瑪芮沒有看見，她的船已經出港了，希爾薇說，等她回來再告訴她。",
+      "en": "Everyone laughs, a little too loudly. All forty-three lights answered. Maree has already sailed, so Sylvie says you must tell her later.",
+      "next": "b67"
+    },
+    "b67": {
+      "type": "narration",
+      "text": "天邊有一點點灰。伊蓮的第二張籤從塔頂丟下來，奧托用繩子綁著石頭，剛好落在布告板前面。上面寫：「清晨五點。白走了三公里。大家的水都開了。」",
+      "en": "The sky is a little gray. Elaine's second slip comes down on a rope. “Five in the morning. The white has moved three kilometers. Everyone's water is hot.”",
+      "next": "b68"
+    },
+    "b68": {
+      "type": "narration",
+      "text": "你們在大街口遇到媽媽他們。爸爸真的把燈都帶來了，用兩根竹竿挑著，走起來叮叮咚咚，像一棵會走路的鈴鐺樹。",
+      "en": "You meet your family on the main street. Dad is carrying all his lamps on two long poles. They ring at every step.",
+      "next": "b69"
+    },
+    "b69": {
+      "type": "line",
+      "speaker": "william",
+      "text": "老大，教室第三排第九格，先去睡。你一夜沒睡了。",
+      "en": "Go to sleep, my big one. Row three, number nine. You have been up all night.",
+      "next": "b70"
+    },
+    "b70": {
+      "type": "narration",
+      "text": "你說天都亮了，誰還睡得著。你躺下去，心想只是試試看。毯子有家裡的味道，外面的風像有人在很遠的地方掃地。",
+      "en": "You say that nobody can sleep in the morning. You lie down, just to try. The blanket smells like home.",
+      "next": "b71"
+    },
+    "b71": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "我們有沒有把燈吹掉？",
+      "en": "Did we put out the light?",
+      "next": "b72"
+    },
+    "b72": {
+      "type": "narration",
+      "text": "你想回答牠，可是已經沒有力氣張開嘴巴。你只記得有人走進來，把你的鞋子拿起來，擺好，鞋尖朝外。",
+      "en": "You want to answer, but you are too tired. Someone comes in, picks up your shoes, and puts them side by side.",
+      "next": "b73"
+    },
+    "b73": {
       "type": "ending",
       "endingId": "nine-days",
       "title": "九天，五位塔主各走一條路",
-      "entry": "八月二十二日半夜，大風從灰渡颳起來。照這樣的速度，九天剛好到長明塔。羅德去東邊帶路，瑪芮去開船，葛蘭清點糧倉，伊蓮每個鐘頭報一次風。賽勒斯沒有說他要去哪裡，他背起那本全對的書，上樓去了。"
+      "entry": "八月二十二日半夜，大風從灰渡颳起來，照這樣的速度，九天剛好到長明塔。我們先燒了一壺水。羅德去東邊帶路，瑪芮開船，葛蘭開倉，伊蓮每個鐘頭報一次風。分開以前，他們互相叫了名字。賽勒斯沒有說他要做什麼，他抱著一本寫完的書，上樓去了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
     }
   }
 }
