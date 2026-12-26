@@ -1,0 +1,17 @@
+{
+  "chapterId": "ch-g4-eighth-well",
+  "title": "第八口井的水最甜",
+  "curriculum": ["數 N-4-1", "數 N-4-2", "綜 Bb-II-2"],
+  "status": "draft",
+  "gradeBand": [3, 4],
+  "unlock": {"type": "always"},
+  "cast": {"dirk": "達克", "hemm": "赫姆"},
+  "startNode": "a01",
+  "nodes": {
+    "a01": {"type": "line", "speaker": "dirk", "text": "走五天了吧？先喝水！這是第八口井的水，全礦場最甜的就是它。", "next": "b01"},
+    "b01": {"type": "narration", "text": "領水單一共八行。前面七行都有井名，第八行只寫著「一百二十五桶」。你問大家那口井在哪裡，每個人都說喝過，誰也說不出來。", "next": "c01"},
+    "c01": {"type": "narration", "text": "你帶著小龍，從第一口井開始數，一口一口走過去。走完一圈，又走一圈，井蓋上的數字最大只到七。", "next": "d01"},
+    "d01": {"type": "line", "speaker": "hemm", "text": "我知道只有七口。每年換新單子，我都想把第八行劃掉。筆一放上去，又覺得對不起誰。", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "row-kept", "title": "第八行旁邊多了一個問號", "entry": "礦場的人都說第八口井的水最甜，可是井只有七口。領水單年年寫八行，加起來一千桶，真的打上來的只有八百七十五桶。赫姆不敢劃掉第八行，我們就在旁邊畫了一個問號。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "soup-jar"}]}
+  }
+}

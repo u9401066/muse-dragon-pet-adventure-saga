@@ -33,15 +33,17 @@ export const RULES: Partial<Record<DragonStage, { level: number; /** 要吃下�
   ancient: { level: STAGE_LEVEL.ancient, hearts: 5, air: 4, lights: 5, bond: 100 },
 };
 
-/** 每地一盞。依已完結的主線回推，不依賴當下是否已下載該地區。 */
-export function lightsOf({ player, progress }: SaveData): number {
-  const own = lamps.filter((l) => l.grade === player.grade);
-  const lit = own.filter((l) => l.acts.every(({ id, endings }) => {
-    const ending = progress.story[id]?.ending;
-    return !!ending && endings.includes(ending);
-  })).length;
-  const old = progress.lampBase;
-  return Math.min(5, Math.max(lit, old?.grade === player.grade ? old.count : 0));
+/**
+ * 每地一盞，五卷各算各的，取點亮最多的那一卷；翻到下一卷不會熄掉。依已完結的主線回推，不依賴當下是否已下載該地區。
+ * 前後都走過、只有中間後來補寫的幕沒看過，燈照亮。
+ */
+export function lightsOf({ progress }: SaveData): number {
+  const count = new Map<number, number>();
+  for (const { grade, acts } of lamps) {
+    const seen = acts.map(({ id, endings }) => endings.includes(progress.story[id]?.ending ?? ''));
+    if (seen[0] && seen.at(-1)) count.set(grade, (count.get(grade) ?? 0) + 1);
+  }
+  return Math.min(5, Math.max(0, progress.lampBase?.count ?? 0, ...count.values()));
 }
 
 /** 下一階段與每項條件的進度；已是古龍時為 null */

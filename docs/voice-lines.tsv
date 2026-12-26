@@ -109,7 +109,10 @@ ch-g3-eleventh-chime/d11.mp3	man	Don't untie it. Don't cut it.
 ch-g3-eleventh-chime/d12.mp3	dragon	Then let's find her! Where does she live?
 ch-g3-eleventh-chime/d13.mp3	man	I don't know. I don't know her name. I said I would not ask.
 ch-g3-eleventh-chime/d13b.mp3	sylvie	One bell is quiet. Is that hard for you?
-ch-g3-eleventh-chime/d13c.mp3	man	I still have eleven bells. She has only this one.
+ch-g3-eleventh-chime/d13c.mp3	man	A little. So I wrote to the Star Tower and asked.
+ch-g3-eleventh-chime/d13d.mp3	narrator	He lifts the teapot. Under it is a small note: "Bells do not count. Trust the slip."
+ch-g3-eleventh-chime/d13e.mp3	dragon	Bells can ring! Slips cannot! How can bells not count?
+ch-g3-eleventh-chime/d13f.mp3	man	They must know best. I still have eleven bells. She must need this one.
 ch-g3-eleventh-chime/d14.mp3	sylvie	How many years did she come? Do you know?
 ch-g3-eleventh-chime/d15.mp3	man	I write it all down. I write in my book every day.
 ch-g3-eleventh-chime/e02.mp3	man	Every night I go up. I look at the wind. Then I write one line.
@@ -323,7 +326,7 @@ ch-g3-never-out/a01c.mp3	sylvie	The baby griffin waits for bell eleven. It can't
 ch-g3-never-out/a01d.mp3	dragon	Look! The cloth and the flag are the same!
 ch-g3-never-out/a03.mp3	hagen	This bean is bad. It is too round.
 ch-g3-never-out/a04.mp3	dragon	It fell from your sleeve! I saw it!
-ch-g3-never-out/a05.mp3	hagen	My sleeve is bad, too. I am Hagen, the oldest soldier here. Ten men went home.
+ch-g3-never-out/a05.mp3	hagen	My sleeve is bad, too. I am Hagen, the oldest soldier here. The Marshal says it is not safe here. Ten men went home.
 ch-g3-never-out/a07.mp3	hagen	This is our cloth. Bad wind! Look at this hole.
 ch-g3-never-out/a08.mp3	sylvie	Can the maker fix it again, please?
 ch-g3-never-out/a09.mp3	hagen	Then you need the mending lady.
@@ -356,6 +359,9 @@ ch-g3-never-out/d03.mp3	sylvie	She came back in March. But she never came to the
 ch-g3-never-out/d04.mp3	fred	I was at the gate that day. I didn't read it.
 ch-g3-never-out/d07b.mp3	hagen	No, I counted Euan. He eats more than me.
 ch-g3-never-out/d07c.mp3	hagen	No, I counted Dom. Look, he is number three.
+ch-g3-never-out/d07d.mp3	narrator	Three short letters are on the wall too. They are from the Marshal. "Are the ten men home?" "All ten?" "Are they?"
+ch-g3-never-out/d07e.mp3	hagen	He never writes. This time he sent three letters. Each time I said, "Yes, ten. All home."
+ch-g3-never-out/d07f.mp3	narrator	He takes off his hat, then puts it on again. "But there was one more person here. I forgot to write that."
 ch-g3-never-out/d09.mp3	gowen	M-maybe the raven?
 ch-g3-never-out/d10.mp3	euan	The raven doesn't like soup.
 ch-g3-never-out/d11.mp3	euan-mother	I knocked. I heard nothing, so I left. I knocked only one time.
@@ -365,6 +371,11 @@ ch-g3-never-out/e04.mp3	mender	Do you need mending? Just leave it by the door.
 ch-g3-never-out/e05.mp3	hagen	No. We came to find you.
 ch-g3-never-out/e08.mp3	dragon	Will your foot get better?
 ch-g3-never-out/e09.mp3	mender	Yes, but I must rest. I just can't sit still.
+ch-g3-never-out/e09a.mp3	sylvie	What should we call you? What is your name?
+ch-g3-never-out/e09b.mp3	mender	My name... They call me the mender, so I answer. And you? What is your name?
+ch-g3-never-out/e09c.mp3	narrator	That is how river people ask your name. You say, "They call me the Page Mender."
+ch-g3-never-out/e09d.mp3	mender	That is what you do. I asked your name.
+ch-g3-never-out/e09e.mp3	narrator	You tell her your name. She says it slowly, two times. She wants to remember it well.
 ch-g3-never-out/f02.mp3	mender	He still didn't ask me why?
 ch-g3-never-out/f03.mp3	sylvie	No. He just said, "The water is always hot."
 ch-g3-never-out/f05.mp3	mender	It is still waiting? I didn't know. I really didn't know.
@@ -613,6 +624,108 @@ ch-g5-silent-granary/n09.mp3	glenn	Many years ago, a child asked me if the food 
 ch-g5-silent-granary/n09b.mp3	glenn	The soup is cold now. I will go and warm up another bowl.
 ch-g5-silent-granary/x08.mp3	narrator	Lord Glenn pushed both doors open. The ice fell, and you could read the last line. Bart dropped his spoon into the pot.
 ch-g5-silent-granary/x09.mp3	narrator	He really went to warm the soup. He pushed both doors open, and the ice fell down. Bart made room for him on the bench.
+ch-g6-eight-ships/t01.mp3	tilly	That is the tower! There are eight big ships inside.
+ch-g6-eight-ships/b01.mp3	narrator	Eight ships. One ship has one hundred and fifty seats.
+ch-g6-eight-ships/c01.mp3	maree	I keep the light. Please. Show me.
+ch-g6-no-winter-road/t01.mp3	narrator	The sign says no one can go up in winter.
+ch-g6-no-winter-road/b01.mp3	wood-man	We take the small road every year. Push here.
+ch-g6-no-winter-road/c01.mp3	elaine	I know. Now go and tell them.
+ch-g6-open-tower/t01.mp3	narrator	Two thousand people are waiting at the tower.
+ch-g6-open-tower/b01.mp3	las	We need food for the ships.
+ch-g6-open-tower/c01.mp3	glenn	I have the food. I do not know the day.
+ch-g6-whose-order/t01.mp3	narrator	The road is closed. No one knows why.
+ch-g6-whose-order/b01.mp3	rhodes	This is a clear order. Who gave it?
+ch-g6-whose-order/c01.mp3	hagen	You did, sir.
+ch-g6-whose-order/d01.mp3	narrator	Hagen reads fourteen names. "Again," says Rhodes.
+ch-g6-window-room/t01.mp3	narrator	The door opens. Cyrus is waiting for you.
+ch-g6-window-room/b01.mp3	cyrus	You walked a long way. Please sit down.
+ch-g6-window-room/c01.mp3	cyrus	You read. I write. Try it for ten days.
+ch-g7-bread-still-hot/a01.mp3	narrator	On the morning of January 12, you walk into Greyford. The street is empty. Five loaves of bread are still hot, and the steam does not move.
+ch-g7-bread-still-hot/a02.mp3	dragon	I can smell it, but I will not bite. It is their breakfast, and they have not eaten yet.
+ch-g7-bread-still-hot/b01.mp3	narrator	The door is full of words, from the bottom to the top. The ink on the top line is still wet.
+ch-g7-bread-still-hot/b02.mp3	sylvie	This writer was taller than me. But the first lines are near the floor. They began at the bottom.
+ch-g7-our-side-latch/a01.mp3	narrator	After seven days on the road, you come to a stone wall with a great door in it. One side of the old sign is empty.
+ch-g7-our-side-latch/a02.mp3	hagen	The key is in your left pocket, sir. You asked me this morning to remind you.
+ch-g7-our-side-latch/b01.mp3	narrator	He opens the lock and pushes. The door does not move. Then he sees the bar. It is on this side of the door, on our side.
+ch-g7-our-side-latch/b02.mp3	sylvie	Nobody could push it open from outside. For fifteen years, all they could do was knock.
+ch-g7-sixth-chair/a01.mp3	narrator	On February 1, the tower door is open. People have come to ask questions. Four masters are inside. Two chairs are empty.
+ch-g7-sixth-chair/a02.mp3	cyrus	I am sorry I am late. The book is heavy, and I carried it myself. This strip of paper is for you, too.
+ch-g7-sixth-chair/b01.mp3	narrator	The five strips fit together. In the middle there is a hole, just as big as one page. Everyone looks at you.
+ch-g7-sixth-chair/b02.mp3	rose	Why are you all looking at him? Let him sit down first. That small stool is free.
+ch-g7-two-say-the-same/a01.mp3	narrator	In the middle of the white, a man sits at a low table and drinks tea. The white goes around him.
+ch-g7-two-say-the-same/a02.mp3	waiting-man	Please sit down. I am waiting for the road. Did you see it come in behind you?
+ch-g7-two-say-the-same/b01.mp3	narrator	You knock. Someone behind the door asks, "Is anyone there? What is my name?" You say the name three times. The words turn dark, and then go away again.
+ch-g7-two-say-the-same/b02.mp3	pia	Opal! Opal, who sells pears! She always gave me one more, and told me not to tell!
+ch-g7-wind-from-east/a01.mp3	narrator	In the middle of the night, the windows begin to shake. There is a new paper on the tower door. It says that the wind will blow for nine days.
+ch-g7-wind-from-east/a02.mp3	waiting-man	Nine days. It is the same as last time. Last time, I listened to it alone.
+ch-g7-wind-from-east/b01.mp3	narrator	The map is open by the wall. The white moves more than twelve kilometers a day. It will be here on the ninth night.
+ch-g7-wind-from-east/b02.mp3	rhodes	I will go first. I do not know the people, but I know the road. If you are leaving, follow me.
+m3-banked-fire/a01.mp3	narrator	August 25. The morning wind is cool. A post horse runs to the gate, then back, then to the gate again.
+m3-banked-fire/a02.mp3	hagen	It is the Marshal's horse! My answer must be in that bag!
+m3-banked-fire/a03.mp3	narrator	The bag says August 19. It is three days by horse, but this took six. The horse took the short way, too near the big rock. It knew every road for thirty years. Now it knows none.
+m3-banked-fire/a04.mp3	sylvie	It may kick. Stand back! Page Mender, please call its name.
+m3-banked-fire/a05.mp3	narrator	You cannot speak. You have not read a name since that day. What if you forget again?
+m3-banked-fire/a06.mp3	dragon	I am right here. If you forget, I will call you. As many times as you need.
+m3-banked-fire/a07.mp3	narrator	Hagen, Fred and Gowen stand behind you. Sylvie's hand is on your shoulder. You look at the horse.
+m3-banked-fire/a09.mp3	narrator	The horse stops. It puts its head in your hand. Then it gives Hagen the bag. There is a big letter.
+m3-banked-fire/a09a.mp3	narrator	You read the whole name. Then you say your own name in your head. It is still there.
+m3-banked-fire/a10.mp3	narrator	Everyone comes to look. Hagen opens the letter. It is a very big paper. There are only two words on it.
+m3-banked-fire/a11.mp3	dragon	What does it mean?
+m3-banked-fire/a12.mp3	hagen	It means yes. I wrote three lines. He wrote two words. It is a good letter.
+m3-banked-fire/a13.mp3	narrator	Sylvie looks at the back. No words. But he pressed so hard that the pen made two holes.
+m3-banked-fire/a13a.mp3	dragon	The Marshal goes to the big rock alone every year. What if he forgets his name? Who will call him?
+m3-banked-fire/a13b.mp3	narrator	No one speaks. You think of step ten. You forgot why you came, and then your name. Someone had to call you.
+m3-banked-fire/a13c.mp3	dom	Every year he asks if I am the new cook. I thought it was a joke.
+m3-banked-fire/a13d.mp3	hagen	Last month he sent three letters. They all asked the same thing. I answered every one. Did he forget that he asked?
+m3-banked-fire/a13e.mp3	sylvie	We do not know. We must ask him. But when he comes this winter, the four of you will be here.
+m3-banked-fire/a13f.mp3	hagen	Good. If he says "I will go," I will tie a rope on him. He can shout at me. I will still do it.
+m3-banked-fire/a14.mp3	narrator	But not all of them should stay. Euan is only nine. At dinner, everyone sits down to talk.
+m3-banked-fire/a15.mp3	hagen	Four of us. One for the day, one for the night, one to mend, and one for bean tricks.
+m3-banked-fire/a16.mp3	euan	Grandpa Hagen, your trick never works.
+m3-banked-fire/a17.mp3	hagen	That is why I must stay and practice.
+m3-banked-fire/a18.mp3	narrator	Dom worries about the kitchen. Fred can cook, but he once put in a very big spoon of salt.
+m3-banked-fire/a20.mp3	dom	Right! And the spoon is tied to the salt jar. Do not get a bigger one.
+m3-banked-fire/a21.mp3	fred	And what if it goes wrong?
+m3-banked-fire/a22.mp3	dom	Then you all sit down and drink it together. That is not on the paper. Remember it.
+m3-banked-fire/a27a.mp3	hagen	He will say no. Then I will show him rule eight: "Find people to hold the rope." I wrote it, but it is on his paper!
+m3-banked-fire/a27b.mp3	hagen	Good. And I will tell him that Fred made it. He should be careful.
+m3-banked-fire/a28.mp3	narrator	The horse knows the road again. It eats two carrots, takes the letter, and runs west. It does not turn once.
+m3-banked-fire/a28a.mp3	hagen	Take the big road! Do not take the short way! It is all right to be late!
+m3-banked-fire/b01.mp3	narrator	Two days later, the smith makes her last nail. She looks at the forge for a long time.
+m3-banked-fire/b02.mp3	euan-mother	The forge is stone. We cannot take it. It must wait here for the next smith.
+m3-banked-fire/b03.mp3	narrator	She came here in the snow, before Euan was born. The forge was warm. The last smith had covered the fire for her.
+m3-banked-fire/b04.mp3	dragon	Under the ash? Will the fire not go out?
+m3-banked-fire/b05.mp3	euan-mother	Not if you do it well. You must look after it every morning. I leave on September 9. So we do it today, and you four can learn.
+m3-banked-fire/b05a.mp3	narrator	First they practice with cold ash. Fred is very slow. The mender is the best. Then Hagen tries, and the ash goes all over his face.
+m3-banked-fire/b05b.mp3	hagen	Bad ash. It is too light.
+m3-banked-fire/b05c.mp3	euan-mother	It must be light. Then no air can go in. Now we do the real one. It is hot, so stand behind the line and read the steps to me.
+m3-banked-fire/b06.mp3	narrator	The red is gone. You touch the wall. It is warm, like a big dog asleep.
+m3-banked-fire/b07.mp3	narrator	Then she takes a nail and a small hammer. She cuts new words into the wall, under the old ones.
+m3-banked-fire/b08.mp3	euan	Mom, your name is Hedda?
+m3-banked-fire/b09.mp3	euan-mother	You did not know? Well, everyone calls me the smith. And you call me Mom.
+m3-banked-fire/b10.mp3	narrator	Everyone feels a little bad. Hagen did not know it either. He takes his list and writes "Hedda."
+m3-banked-fire/b10a.mp3	mender	On my line, write "the mender" for now. When I remember, please change it.
+m3-banked-fire/b10b.mp3	hagen	Good. I will write it small, and leave a lot of space for you.
+m3-banked-fire/b12a.mp3	narrator	Euan puts the little horse in the hole. "It has no name yet," he says. "The next child can give it one."
+m3-banked-fire/b12b.mp3	narrator	Euan writes the three rules on the wall. Find everyone. No dinner before that. And call out loud!
+m3-banked-fire/b13.mp3	dragon	What if the next smith does not come for a long, long time?
+m3-banked-fire/b14.mp3	euan-mother	Then let him take his time. My words are in stone. They will wait.
+m3-banked-fire/b14a.mp3	narrator	"Will it be cold when we go?" Euan asks. No, says Hagen. The four will look after the fire every morning.
+m3-banked-fire/b14b.mp3	hagen	I have the first day. Fred wanted it too, but I am the old soldier here.
+m3-banked-fire/b14c.mp3	narrator	He draws four boxes on the wall, one for each of them. "And who is number five?" asks the little dragon. There is no number five. But he draws one more box, and leaves it empty.
+m3-banked-fire/c01.mp3	narrator	Then she stops. This year, even words in stone can go away. So she cuts each word a little deeper.
+m3-banked-fire/c02.mp3	narrator	The sun is low. Dom has washed his big pot. Everyone walks to the flag.
+m3-banked-fire/c03.mp3	narrator	Now everyone writes a line in the gate book. Euan writes, "Out. To Everlight. I will come back when I am big."
+m3-banked-fire/c04.mp3	fred	What about us? The book has only "in" and "out." What do we write?
+m3-banked-fire/c05.mp3	narrator	Hagen thinks for a long time. Then he writes one big word: "Here." The other three write it too.
+m3-banked-fire/c05h.mp3	narrator	The wyvern comes down too and puts its foot on the page. Its letter is not home yet. It will wait here.
+m3-banked-fire/c05a.mp3	dragon	Me too! Do I write "out" or "here"?
+m3-banked-fire/c05b.mp3	sylvie	We go tomorrow, so write "out." Then write where. So people know where to look for you.
+m3-banked-fire/c05c.mp3	narrator	You write, "Out. Home to Everlight. The three of us together." Then you make the last word darker.
+m3-banked-fire/c05d.mp3	narrator	Euan pulls your arm. He has a question. He has kept it for many days.
+m3-banked-fire/c05e.mp3	euan	Were you afraid, in the white place?
+m3-banked-fire/c05f.mp3	narrator	Not in there, you tell him. You were afraid later, in bed. You say your own name at night. You told no one before.
+m3-banked-fire/c05g.mp3	euan	Then I will remember it too. In Everlight, I will come and call you every morning.
 m3-black-white/a02.mp3	narrator	Everyone talks about that old winter night. Three old people shout in the street. They stand nose to nose. Rose is there, too. She is not happy.
 m3-black-white/a03.mp3	narrator	It is morning. Three old people shout in the street. They stand nose to nose. Rose is there, too. She is not happy.
 m3-black-white/a04.mp3	shipwright	The first white grain was from my family!
@@ -919,12 +1032,20 @@ m3-eleventh-ring/a03.mp3	mender	It is a south wind.
 m3-eleventh-ring/a04.mp3	man	It will get stronger tonight.
 m3-eleventh-ring/a05.mp3	mender	Yes.
 m3-eleventh-ring/a06.mp3	elder	Come in, you two! The hot water is waiting!
+m3-eleventh-ring/a07a.mp3	narrator	Today's slip from the Star Tower is by the door. "Clear tomorrow. Wind as usual." The little dragon looks at it, then at the sky.
+m3-eleventh-ring/a07b.mp3	dragon	It is wrong! That black cloud ran after us all day!
+m3-eleventh-ring/a07c.mp3	narrator	Auden looks at the clouds. Anse looks at the sheep. You look at your notebook. All three say the weather will turn.
+m3-eleventh-ring/a07d.mp3	man	I never told anyone what I saw. Today I will not wait for the slip. Anse, tell every shepherd! A big wind is coming!
 m3-eleventh-ring/a08.mp3	dragon	Let's go up now! We have the scissors! Then the griffin can fly!
 m3-eleventh-ring/a11b.mp3	man	The big wind is here. Everybody comes down. No, not even fast.
 m3-eleventh-ring/a11c.mp3	man	The rule says everybody. Me, too. Her, too.
 m3-eleventh-ring/a11a.mp3	man	Right. We wait one more day.
 m3-eleventh-ring/a12.mp3	sylvie	And the griffin? The wind is so strong.
 m3-eleventh-ring/a13.mp3	elder	Anse opened the sheep house. The sheep went in. It went in, too.
+m3-eleventh-ring/a14a.mp3	elder	The wind is strong outside! Come and sit near the fire.
+m3-eleventh-ring/a14b.mp3	narrator	The little dragon hides in Sylvie's cloak. She pats it and says some words you do not know.
+m3-eleventh-ring/a14c.mp3	elder	Oh, you can speak it too? It means: do not be afraid, I am here.
+m3-eleventh-ring/a14d.mp3	sylvie	What did I just say? I never learned those words.
 m3-eleventh-ring/b01.mp3	sylvie	You don't have to tell us.
 m3-eleventh-ring/b02.mp3	mender	I want to tell you. I am not sad. I just can't sleep.
 m3-eleventh-ring/b04.mp3	dragon	What does it want?
@@ -958,6 +1079,10 @@ m3-eleventh-ring/h05.mp3	mender	Maybe I still can't sleep in winter. Then I will
 m3-eleventh-ring/h05b.mp3	hagen	Then knock on my door first. We will walk in the snow together.
 m3-eleventh-ring/h06.mp3	man	The water will be hot.
 m3-eleventh-ring/h07.mp3	elder	And the sheet will have a hole!
+m3-eleventh-ring/h07a.mp3	narrator	Auden puts the wind book on the table. He teaches the granny and Anse how to look at the flag and the trees.
+m3-eleventh-ring/h07b.mp3	man	From today, the three of us take turns. We put our own page next to the slip.
+m3-eleventh-ring/h07c.mp3	shepherd	I do not write well. Can I draw sheep? Sheep close together means bad weather.
+m3-eleventh-ring/h07d.mp3	elder	Yes! I will go first. I will write: big wind last night. The slip said no wind.
 m3-eleventh-ring/h10.mp3	dragon	What did it see?
 m3-eleventh-ring/h12.mp3	hagen	We have a big stone table. Let's draw your line on my map. Do you have more lines?
 m3-four-small-things/a03.mp3	mender	Is this where the bell points? Do you want to draw it on the big map?
@@ -968,8 +1093,8 @@ m3-four-small-things/b03.mp3	euan	I can hold that corner.
 m3-four-small-things/b05.mp3	sylvie	Every page tells about the weather. Start with the first snow.
 m3-four-small-things/b07.mp3	hagen	Three roads here stop in the middle. I thought the map man was lazy.
 m3-four-small-things/b09.mp3	sylvie	There is no road from the tower. But we know where the bell points.
-m3-four-small-things/b12.mp3	sylvie	Not four things.
-m3-four-small-things/b13.mp3	dragon	It is one place!
+m3-four-small-things/b12.mp3	narrator	No one speaks. The little dragon smells the paper near the knot. Then it looks up.
+m3-four-small-things/b13.mp3	dragon	Why is there nothing here? Did the map maker forget?
 m3-four-small-things/b14.mp3	hagen	It is so near us. Only one square.
 m3-four-small-things/c02.mp3	euan	I really saw it! It sneezed. Then it jumped.
 m3-four-small-things/c03.mp3	gowen	That was the s-small one. The big one is in there. It eats words.
@@ -983,17 +1108,22 @@ m3-four-small-things/d03.mp3	euan	I made a sign. That road has no sign at all!
 m3-four-small-things/d04b.mp3	euan	How many people are hiding there? Nobody knows. That is bad.
 m3-four-small-things/d05.mp3	dragon	Take both! One on the left, one on the right!
 m3-four-small-things/d06.mp3	euan-mother	The rock has only one hole. Choose when you get there.
-m3-four-small-things/e00b.mp3	hagen	There was a river here. My father had a boat. I have boots.
+m3-four-small-things/e00b.mp3	hagen	There was a river here. I had a boat for over twenty years. One morning I woke up, and the river was gone.
 m3-four-small-things/e00c.mp3	gowen	The boat people changed their jobs.
 m3-four-small-things/e00d.mp3	dragon	Can a road change its job, too?
 m3-four-small-things/e00f.mp3	sylvie	Nobody used it. So nobody saw it go.
 m3-four-small-things/e03.mp3	sylvie	Give me your hand. Stay behind the rock, everybody.
 m3-four-small-things/e05.mp3	sylvie	Get back! It doesn't want to eat us. It is afraid!
 m3-four-small-things/e08.mp3	dragon	It is a mail dragon! It still has a letter!
+m3-four-small-things/e10a.mp3	narrator	It says there is something much, much bigger inside. And ten steps from the big rock there is a post. It hits that post every morning.
 m3-four-small-things/e11.mp3	gowen	This is not the one. The big one is still in there.
 m3-four-small-things/e14.mp3	dragon	I know this place. But I was never here.
 m3-four-small-things/f02.mp3	hagen	Good sign. Yes, I mean it.
 m3-four-small-things/f12.mp3	gowen	It must stay clean. Somebody may be listening.
+m3-four-small-things/g02.mp3	narrator	In bed, you put the four pages side by side. Then you see it. All four towns forgot the same place.
+m3-four-small-things/g03.mp3	narrator	You tell no one. You think about the post. Hagen forgot at step eleven. So ten steps may be fine?
+m3-four-small-things/g03a.mp3	dragon	What are you thinking about?
+m3-four-small-things/g03b.mp3	narrator	"Nothing," you say. You close the notebook.
 m3-four-small-things/g04.mp3	sylvie	No hurry. Now we know where to look.
 m3-fourth-post/a01.mp3	narrator	There are three places for boats. The boats tie up to this stone. Arno looks at the rope marks. He counts them.
 m3-fourth-post/a02.mp3	man	Three places. But four kinds of rope marks. I counted five times.
@@ -1186,6 +1316,81 @@ m3-growing-granary/h04.mp3	narrator	There is a new paper on the table. It only s
 m3-growing-granary/h04a.mp3	narrator	Mayor Boton looks at the two words. He wants to say something. Thomas looks up. "Ahem. Nice day," says Boton.
 m3-growing-granary/h05.mp3	thomas	We found the ghosts. The wheat woke up. But I still do not know one thing.
 m3-growing-granary/h06.mp3	thomas	My first letter to Lord Glenn. Where did it go?
+m3-home-lamps/a01.mp3	narrator	August 28. The cart is ready. Dom gives you a bag of beans, and then one more. Everyone comes to the gate.
+m3-home-lamps/a02.mp3	narrator	Hagen closes the button on your cloak. Then you see it. One of his own buttons is gone.
+m3-home-lamps/a03.mp3	dragon	Where is your button?
+m3-home-lamps/a04.mp3	hagen	I made it go away. Thirty years, and my trick works at last!
+m3-home-lamps/a05.mp3	narrator	The mender tries not to laugh. You look down. The new button on your cloak is big and yellow. You say nothing.
+m3-home-lamps/a06.mp3	mender	What is your name?
+m3-home-lamps/a07.mp3	narrator	You tell her. Then you ask, "And yours?" She stops. She looks to the southeast, then at you.
+m3-home-lamps/a08.mp3	mender	Not yet. Ask me again next time. I will practice.
+m3-home-lamps/a09.mp3	narrator	Fred and Gowen stand very straight. Then Gowen waves. The cart moves, and Hagen lifts his hand high.
+m3-home-lamps/a10.mp3	narrator	There is a red line on his hand. It makes you think of something. But the cart turns, and they are gone.
+m3-home-lamps/b01.mp3	narrator	The cart goes west, very slowly. Far to the north, the Chime Tower is as small as your finger. You open your notebook to read the whole year. Soon you are asleep.
+m3-home-lamps/b02.mp3	dragon	You have no king. So why is it a kingdom?
+m3-home-lamps/b03.mp3	narrator	It asked this last year. No one knew then. No one knows now. "We just say it," says the driver.
+m3-home-lamps/b05b.mp3	sylvie	You only took away day one. Take away day two as well.
+m3-home-lamps/b05c.mp3	sylvie	That is how far we came. Take it away from fifty-one.
+m3-home-lamps/b05a.mp3	sylvie	Sixteen more. We will be on the hill before dark.
+m3-home-lamps/b06.mp3	william	A little thin, too. Are you hungry?
+m3-home-lamps/b07.mp3	narrator	The kitchen is hot and small. Lulu is five now. She shows you a paper. She wrote your other name, and it is wrong again.
+m3-home-lamps/b07a.mp3	dragon	It is not wrong! I saw him mend words at night once.
+m3-home-lamps/b08.mp3	mona	And your socks? Let me see them.
+m3-home-lamps/b09.mp3	narrator	You empty your bag. Two pairs are still sewn together. Mom smells them and drops them in the water.
+m3-home-lamps/b10.mp3	narrator	Sylvie makes the soup. Mom tastes it and looks at her. It is the same soup she taught her last year.
+m3-home-lamps/b10a.mp3	mona	Did you really make this for him every day?
+m3-home-lamps/b10b.mp3	sylvie	Not every day. One day he cooked. After that we ate it for three days.
+m3-home-lamps/b11.mp3	narrator	Everyone laughs, but not you. All your letters home began, "I am fine." Now you look at your soup.
+m3-home-lamps/b13a.mp3	narrator	You tell them, very fast. The rock, the rope, step nine, step ten. Then your voice is very small.
+m3-home-lamps/b13b.mp3	mona	I will be angry if you do not tell me.
+m3-home-lamps/b13c.mp3	narrator	So you tell them. The rock, the rope, step nine, step ten. Mom does not stop you, not once.
+m3-home-lamps/b14.mp3	narrator	No one speaks. Mom gets up and washes a bowl. Then she washes it again. She says nothing all evening.
+m3-home-lamps/b15.mp3	william	You brought him home.
+m3-home-lamps/b16.mp3	sylvie	He let go of my hand. I did not hold on.
+m3-home-lamps/b17.mp3	william	I light lamps. When the wind takes one, I light it again. You reached for him again. That is the same.
+m3-home-lamps/b18.mp3	narrator	Sylvie does not answer. She drinks from her bowl. It is empty.
+m3-home-lamps/b19.mp3	mona	Give me your shirt too. Where is your home? I will put it on, so people can send it back.
+m3-home-lamps/b20.mp3	sylvie	Everlight.
+m3-home-lamps/b21.mp3	narrator	She says it fast. Then she stops, as if there were more. Mom waits with the needle. In the end she sews only the name.
+m3-home-lamps/b22.mp3	mona	Next year, do not just write "I am fine."
+m3-home-lamps/b23.mp3	narrator	"All right," you say. "I will write the bad days too."
+m3-home-lamps/b23a.mp3	narrator	That afternoon, you turn to August 11. There is only one small line at the top. You write the rest. Step eight, step ten, the post, and the three calls.
+m3-home-lamps/c01.mp3	narrator	September 1. The bell rings at seven. For the first time, you are the first one at school.
+m3-home-lamps/c02.mp3	narrator	LONG is cut in the stone at the door. It is the name of our country, but the end is gone. You open your notebook.
+m3-home-lamps/c03.mp3	narrator	On the lamp post in the harbor, it was LONG L. On the road stone, it was LONG LI.
+m3-home-lamps/c04.mp3	dragon	I know! It is a lion! A LONG LION! A very, very long lion!
+m3-home-lamps/c05.mp3	narrator	Each one has one more letter. Is it all one name? You write the three lines together and leave a space.
+m3-home-lamps/c06.mp3	pip	You are back! You said one month!
+m3-home-lamps/c07.mp3	narrator	He puts a blue marble on your desk. "I had it with me every day," he says. "I did not know when you would come."
+m3-home-lamps/c08.mp3	teacher	I still cannot see the words. Please read it to us, from page one. No other lessons today.
+m3-home-lamps/c09.mp3	narrator	You begin to read. They laugh at the little dragon's nose. A girl cries a little when you read about the fifth bowl.
+m3-home-lamps/c10.mp3	narrator	The noon bell rings, but no one gets up. The teacher cuts her bread into thirty small pieces.
+m3-home-lamps/c11.mp3	pip	Wait. Why do all this? We just learned things by heart before. It was fine.
+m3-home-lamps/c13.mp3	pip	So I learn it first. Then I go and check. Is that all right?
+m3-home-lamps/c14.mp3	teacher	Yes. And that is your homework for tomorrow.
+m3-home-lamps/c15.mp3	narrator	It is late now. You turn a page and stop. The words are very small. Everyone looks at you.
+m3-home-lamps/c17b.mp3	narrator	You turn to the next page and read. "Some days are missing," says the teacher. She waits. You turn back.
+m3-home-lamps/c17a.mp3	narrator	You take a breath and read what you wrote. You read slowly, and you do not leave out a word.
+m3-home-lamps/c17c.mp3	narrator	"Do not come. I will go," you read. The room is very quiet. Step eight. Step ten. Someone calls your name, three times.
+m3-home-lamps/c18.mp3	narrator	Old Bran sits by the door. He kept the tower door all year. Today he has listened to you all day.
+m3-home-lamps/c19.mp3	bran	The rope was tight, so she could reach you. Who was on the other end?
+m3-home-lamps/c20.mp3	narrator	You look at the page. The post is there. You are there. But not one word about the people with the rope.
+m3-home-lamps/c21.mp3	narrator	You turn back to the snow night. There are two pages about the Marshal. You did not write about the hands on that rope.
+m3-home-lamps/c22.mp3	bran	I held a rope once too. We always say it is nothing. Write it down anyway.
+m3-home-lamps/c23.mp3	narrator	You write six names. Hagen, Fred, Gowen and Carlo held the rope. Sylvie reached out. The little dragon called three times.
+m3-home-lamps/c24.mp3	narrator	It is almost dark when you finish. No one went home. The teacher speaks, Pip writes, and then you read it.
+m3-home-lamps/c25.mp3	narrator	You read about the letters. The Book Tower sent Linnie to get you last September. She came one day late. You met her at the inn. But you never met the man who sent her.
+m3-home-lamps/c26.mp3	dragon	What do they want with you?
+m3-home-lamps/c28a.mp3	teacher	Good. I will tell them your homework is not done yet.
+m3-home-lamps/c28b.mp3	teacher	Good. I will write that you are out, asking the way.
+m3-home-lamps/c29.mp3	sylvie	I promised Thomas. I will ask Lord Glenn why he never wrote back. His grain cart goes to the mine every month.
+m3-home-lamps/c30.mp3	pip	The mine? My uncle went there. It has only seven wells. But they all say well number eight has the best water!
+m3-home-lamps/c31.mp3	bran	I will keep your door again. This time, do not tell me how many months.
+m3-home-lamps/d01.mp3	narrator	Everyone goes home. You sit with one small candle and open your notebook. There are full pages and empty spaces.
+m3-home-lamps/d02.mp3	narrator	On the first page it still says, "If it is wrong, write it down." Tonight you write it again, on the last line.
+m3-home-lamps/d03.mp3	narrator	You keep Lulu's paper in the notebook. It always makes me laugh. But you did mend words at night, by a candle. Maybe she was right.
+m3-home-lamps/d04.mp3	dragon	Are you done? Say your name one time. Then we can go home.
+m3-home-lamps/d05.mp3	narrator	You say it. Outside, the lamps come on, one by one. Your dad is at the school gate with his long pole.
 m3-line-46/a02.mp3	narrator	It is still dark. Thomas sits by the grain house. There are many little circles on the wall. One circle is one day. They stop at seventy-six.
 m3-line-46/a03.mp3	narrator	It is still dark. Thomas sits by the grain house. There are many little circles on the wall. One circle is one day. They stop at seventy-six.
 m3-line-46/a04.mp3	thomas	Number seventy-six is January twenty-seventh. I lay in bed last night. I thought about the next circle.
@@ -1829,6 +2034,161 @@ m3-sixteen-years-late/k01.mp3	narrator	There is an old mark on the lamp. Finn di
 m3-sixteen-years-late/k02.mp3	finn	I must give it back in winter. I will not forget.
 m3-sixteen-years-late/k03.mp3	narrator	A man wants to buy the lamp. No, says Finn. Not for sale. It is my mother's.
 m3-sixteen-years-late/l01.mp3	narrator	Hank looks to the south. There is no light out there. They are fixing it, says the sign. For so many years?
+m3-ten-steps/a01.mp3	narrator	You cannot sleep. There is a post in the white place, ten steps from the rock. If it has a name on it, only you can read it.
+m3-ten-steps/a02.mp3	narrator	The mender wants to know that name. The wyvern needs it for the letter. One look, and you will know.
+m3-ten-steps/a03.mp3	narrator	You get up and light a candle. You write down your plan.
+m3-ten-steps/a04.mp3	dragon	What are you writing? It is so bright.
+m3-ten-steps/a05.mp3	narrator	"Nothing. Go to sleep," you say. It is the second time you say "nothing." The little dragon closes its eyes.
+m3-ten-steps/b01.mp3	narrator	It is still dark. You walk to the big rock alone. The lamps are far behind you.
+m3-ten-steps/b01a.mp3	narrator	Fred was at the gate. You waited until he turned around. You did not write "out" in the gate book, so no one knows you are here.
+m3-ten-steps/b03a.mp3	narrator	Your sign stands there. "This place had a name." Soon you can add the name, you think.
+m3-ten-steps/b03b.mp3	narrator	The little bell rings. You put your hand on it, so no one will hear.
+m3-ten-steps/b04.mp3	narrator	Then you hear feet. The little dragon runs first. Sylvie, Hagen, Fred, Gowen and Carlo are behind it.
+m3-ten-steps/b05.mp3	dragon	When you said "nothing," your ears were red. I did not sleep.
+m3-ten-steps/b05a.mp3	narrator	It ran and called everyone. Carlo looks at his feet. "I fix shoes," he says, "and mine are on the wrong feet." No one laughs.
+m3-ten-steps/b06.mp3	narrator	You hold out your arms. "Do not come. I will go," you say. "Only ten steps. And only I can read it."
+m3-ten-steps/b07.mp3	hagen	No! Not one step past the rock. Not for me, and not for you!
+m3-ten-steps/b08.mp3	narrator	Sylvie does not shout. She sits down, as low as you.
+m3-ten-steps/b08b.mp3	sylvie	Yes, I would say no. Then I would ask you why. You did not let me ask.
+m3-ten-steps/b08c.mp3	sylvie	And what about you? If you forget, who will be here to call you?
+m3-ten-steps/b08d.mp3	narrator	You have no answer, but you do not move. If she stops you today, you will come again tomorrow, all alone.
+m3-ten-steps/b09.mp3	sylvie	Hagen, please lend me the boat rope. I will take him. Only eight steps. Then we come back.
+m3-ten-steps/b10.mp3	narrator	Hagen thinks for a long time. The boat rope is on his back. He takes it off. "Only eight steps," he says. "Three less than I took."
+m3-ten-steps/b10a.mp3	narrator	He tries the rope on you first. It is thick and hard, and you are too small. It falls down to your knees.
+m3-ten-steps/b10b.mp3	sylvie	Then put it on me, and I will hold his hand. You can pull me, and I can pull him. We must not let go.
+m3-ten-steps/b10c.mp3	narrator	Fred ties one end to the rock. Gowen looks at the other end. They check every knot three times.
+m3-ten-steps/b11.mp3	sylvie	When the rope is tight, we stop. You must turn back with me. Promise me.
+m3-ten-steps/b12.mp3	narrator	"I promise," you say. The sky is getting light.
+m3-ten-steps/b15a.mp3	narrator	"The Page Mender," you say. Your voice is so small. But that is what you do. What is your name?
+m3-ten-steps/b15b.mp3	narrator	No one answers. So you say, "I am the Page Mender." Your voice is so small and far away.
+m3-ten-steps/b17b.mp3	narrator	The words are gone. You came to see something. What was it? You look at your hand. Did someone hold it?
+m3-ten-steps/b17a.mp3	narrator	The words are gone. You had a name. It was in your mouth. Now it is not there.
+m3-ten-steps/b18.mp3	narrator	Then you forget breakfast, and everything else. You are not even afraid. You just stand there, in the white.
+m3-ten-steps/b19.mp3	narrator	Hagen, Fred, Gowen and Carlo sit on the ground. Their hands are hurt from the rope. No one shouts at you.
+m3-ten-steps/b20.mp3	narrator	A wind comes out of the white. The grass does not move. Only Sylvie's red ribbon does. She looks at her open hand.
+m3-ten-steps/b21.mp3	sylvie	To reach out like that... I think I did it once before.
+m3-ten-steps/b22.mp3	narrator	But she cannot remember when, or for whom. Hagen stands up. "Back for soup," he says. "Quick."
+m3-ten-steps/c01.mp3	narrator	Dom brings you a bowl of soup. You drink it and say nothing. He brings one more. Everyone looks at you.
+m3-ten-steps/c02.mp3	euan	Does he... not know us?
+m3-ten-steps/c03.mp3	narrator	You finish the second bowl. Then you say, "Too salty."
+m3-ten-steps/c04.mp3	dom	He said it is too salty! Did you hear? My soup is too salty!
+m3-ten-steps/c05.mp3	narrator	Dom is so happy that he knocks over the pot. The little dragon cleans the floor with its tongue. "It is very salty," it says.
+m3-ten-steps/c05a.mp3	euan	Hide-and-seek, rule three! You must call out loud. The little dragon called three times. I heard it from the yard!
+m3-ten-steps/c05b.mp3	dragon	I practiced. But I did not think I would need it.
+m3-ten-steps/c06.mp3	hagen	It was the same for me. After two bowls, I knew my name again. Salt helps.
+m3-ten-steps/c06b.mp3	dragon	But why did he forget? He did not fall, and he did not hit his head.
+m3-ten-steps/c06c.mp3	hagen	In the white place, all the names are gone. If you walk in, you forget too. First why you came. Then your name.
+m3-ten-steps/c06d.mp3	hagen	Then you cannot find it by yourself. Someone who knows you must call and call.
+m3-ten-steps/c06a.mp3	narrator	He says it does not hurt to forget. It hurts the others. Olin cried so loudly that day.
+m3-ten-steps/c07.mp3	narrator	Everyone laughs. Then it is quiet again. You cannot look at Sylvie. She has not touched her soup.
+m3-ten-steps/c09.mp3	narrator	The mender puts clean cloth on their hands. You say sorry. It is too quiet, so you say it again. Then Fred stands up.
+m3-ten-steps/c09a.mp3	fred	I was wrong too. I was at the gate, and I did not see him go.
+m3-ten-steps/c09b.mp3	narrator	No, you say, it was not Fred. Euan brings the gate book. You write the line you left out this morning: "Out. To the big rock. I told no one."
+m3-ten-steps/c10.mp3	hagen	I was wrong too. I told you step eleven. But I was dizzy that day. I did not really count.
+m3-ten-steps/c11.mp3	gowen	Next time, call us first. We are strong enough.
+m3-ten-steps/c11a.mp3	narrator	Euan asks about the post. You say there are no words. There is only a smooth ring in the middle. Hagen looks up.
+m3-ten-steps/c11b.mp3	hagen	A ring? A boat rope made that! It is a post for boats. It never had words. You could have asked me!
+m3-ten-steps/c11c.mp3	dragon	For boats? But there is no water there!
+m3-ten-steps/c11d.mp3	narrator	Hagen stops too. A post like that must stand by the water. He wants to say something, but it is gone.
+m3-ten-steps/c11e.mp3	narrator	Hagen asks Fred for the Marshal's order. It has seven rules. He writes rule eight: "Before you go, find people to hold the rope."
+m3-ten-steps/c12.mp3	narrator	You do not dare to look at the white place now. Fred closes the east window, so you can eat your bread.
+m3-ten-steps/c12a.mp3	narrator	Only now does Sylvie drink. Her soup is cold. She looks at your left arm, and then at your right arm.
+m3-ten-steps/c12b.mp3	sylvie	Next time, tell me first. Even if you know that I will say no.
+m3-ten-steps/c12c.mp3	narrator	You nod. She still waits. Then you remember rule five. You must answer for yourself. "Yes," you say, and this time you say it loudly.
+m3-ten-steps/d01.mp3	narrator	At night you go to the laundry for your cloak. It was torn this morning. The mender is sewing. She does not look up.
+m3-ten-steps/d02.mp3	mender	What is your name?
+m3-ten-steps/d03.mp3	narrator	You say your name slowly. She gives you the cloak. "Right," she says. "Now you can take it."
+m3-ten-steps/d03a.mp3	mender	I still cannot remember mine. You have yours. Keep it well. I will ask you again tomorrow.
+m3-ten-steps/d04.mp3	narrator	Back in bed, the lamps are out. The little dragon lies next to your ear.
+m3-ten-steps/d05.mp3	dragon	Say your name again.
+m3-ten-steps/d06.mp3	narrator	You say it. Then it says, "Again." You say it again. It says it with you, very softly.
+m3-ten-steps/d07.mp3	dragon	Again. I am practicing.
+m3-ten-steps/d08.mp3	narrator	It does not say why. You think it is afraid that you will forget again. I always read this page a little more slowly.
+m3-ten-steps/d09.mp3	narrator	The little dragon sleeps, but you do not. There is a little candle left.
+m3-ten-steps/e01.mp3	narrator	You write, "There is nothing on the post." But you feel that you left out something more important.
+m3-ten-steps/e11.mp3	narrator	You write, "I let go of her hand." You write it very small. Then you can sleep.
+m3-ten-steps/f01.mp3	narrator	You do not know this. That night, Sylvie did not sleep. She sat by the door and looked at her right hand.
+m3-ten-steps/f02.mp3	narrator	In the post log, Hagen wrote one line. "August 11. One was lost. We got him back."
+m3-thirty-steps/a01.mp3	narrator	A few days later, a man comes to the guard house. He is Carlo, the shoe man. He puts old boot soles in a long line.
+m3-thirty-steps/a02.mp3	shipwright	Fourteen pairs, all from Marshal Rhode. Every winter he wears out one pair.
+m3-thirty-steps/a03p.mp3	narrator	You know these soles. Each has a round hole. He stood in one place and turned, again and again.
+m3-thirty-steps/a03q.mp3	narrator	You look at the soles. Each has a round hole. He stood in one place and turned, again and again.
+m3-thirty-steps/a03r.mp3	shipwright	Every year he asks one thing. "Can these still go far?" It is as if he meets me for the first time.
+m3-thirty-steps/a04.mp3	hagen	He walks to the big rock and turns there. He always says, "Do not come. I will go."
+m3-thirty-steps/a05.mp3	dragon	Measure my feet too! I want boots! I have four feet!
+m3-thirty-steps/a06.mp3	narrator	Carlo measures all four. One foot costs one bean. Hagen pays four beans.
+m3-thirty-steps/a07.mp3	hagen	Bad beans. They run out too fast.
+m3-thirty-steps/a07a.mp3	narrator	The Marshal's order is still on the wall. Rule five says, "He must answer for himself."
+m3-thirty-steps/a07b.mp3	dragon	But it is kind to answer for a friend. Why is it not all right?
+m3-thirty-steps/a09a.mp3	hagen	There is a reason. Thirty years ago, a man here said "Here!" for his friend.
+m3-thirty-steps/a09b.mp3	hagen	Always. Thirty years ago he took a lamp and went out. A man here had said "Here!" for his friend.
+m3-thirty-steps/a10.mp3	narrator	Someone coughs at the door. It is Fred. He takes off his hat.
+m3-thirty-steps/a11.mp3	fred	You can say my name. That man was me.
+m3-thirty-steps/a12.mp3	gowen	And... and the friend was me.
+m3-thirty-steps/a13.mp3	hagen	Come to the yard. We will act it out. You can be the Marshal.
+m3-thirty-steps/a14.mp3	narrator	Hagen puts his hat on your head. It is too big. A bean falls out.
+m3-thirty-steps/b01.mp3	narrator	There are twelve rings on the stones. Thirty years ago, they called names here too. Rhode was new then.
+m3-thirty-steps/b02.mp3	narrator	Fred and Gowen were young. The snow was deep. Euan wants to be the snow. He shakes an empty flour bag.
+m3-thirty-steps/b02a.mp3	hagen	I was here too. I was a boatman then. I came with flour, and the snow kept me here. I saw it all.
+m3-thirty-steps/b03.mp3	euan	Snow! Snow! So much snow!
+m3-thirty-steps/b04.mp3	narrator	White dust comes down. Everyone sneezes. Gowen goes outside, because he was not there that night. Fred stands in ring three.
+m3-thirty-steps/b05.mp3	fred	They called Gowen. No one spoke. So I said, "Here!"
+m3-thirty-steps/b06.mp3	narrator	Hagen opens an old book. "This is what the Marshal saw," he says. "Look. What is wrong?"
+m3-thirty-steps/b08.mp3	fred	I did not want him to get in trouble. But then no one would look for him.
+m3-thirty-steps/b08a.mp3	hagen	Fred's face was whiter than the snow. We all thought the Marshal would shout.
+m3-thirty-steps/b08b.mp3	fred	He did not shout. He only asked, "Which way did Gowen go?"
+m3-thirty-steps/b09.mp3	narrator	Gowen looks in. "Can I come back now?" You are the Marshal. You call his name.
+m3-thirty-steps/b10.mp3	gowen	Here!
+m3-thirty-steps/b10a.mp3	euan	Did the Marshal shout at you later?
+m3-thirty-steps/b10b.mp3	fred	The next day he said, "You did not want him to get in trouble. But it is worse if no one looks for him."
+m3-thirty-steps/b10f.mp3	fred	For years after that, when I said "Here!", he always asked, "Is that you, and only you?"
+m3-thirty-steps/b10c.mp3	gowen	I heard a voice. I thought it was the wind. The third time, I knew it was my name.
+m3-thirty-steps/b10d.mp3	dragon	Three times? Then I will practice. I will be louder than the wind!
+m3-thirty-steps/b10e.mp3	narrator	The little dragon calls every name in the yard. The mender looks out and says, "Here!" The raven flies away.
+m3-thirty-steps/b11.mp3	narrator	Now you know why Gowen looks at every lamp at night. A person outside can see the light and come home.
+m3-thirty-steps/b12.mp3	dragon	How far is thirty steps? Let us walk it!
+m3-thirty-steps/c01.mp3	narrator	You go out of the north gate. They once put a pile of stones there. Now the stones are gone.
+m3-thirty-steps/c02.mp3	hagen	Bad stones. They ran away. We can count.
+m3-thirty-steps/c03b.mp3	sylvie	Ten steps is eight meters. You need thirty steps.
+m3-thirty-steps/c03c.mp3	sylvie	You added them. One step is eighty. He took thirty steps, so multiply.
+m3-thirty-steps/c03a.mp3	narrator	Thirty steps of eighty is twenty-four meters. Your steps are small. You need forty-eight.
+m3-thirty-steps/c04.mp3	dragon	So near! I can hear Dom in the kitchen!
+m3-thirty-steps/c05.mp3	hagen	It is near by day. That night, you could not see your own hand.
+m3-thirty-steps/c05a.mp3	narrator	You close your eyes and walk. After seven steps, you walk into Gowen. You did not go straight at all.
+m3-thirty-steps/c05b.mp3	gowen	It was the same for me that night. I thought the gate was in front of me. It was behind me!
+m3-thirty-steps/c06.mp3	narrator	At forty-five, a stone rolls out. Then another. They stand up and make a stone dog. It barks at you.
+m3-thirty-steps/c07.mp3	sylvie	A cairn hound! It shows people the way. But it forgot where to stand.
+m3-thirty-steps/c08.mp3	sylvie	Page Mender, read its name! I will stand in front!
+m3-thirty-steps/c10.mp3	narrator	The dog smells the grass. It walks a little and sits down. You count again. It is forty-eight steps.
+m3-thirty-steps/c11.mp3	gowen	Here! I sat right here!
+m3-thirty-steps/c11a.mp3	gowen	In thirty years, I never came to look. It is so near.
+m3-thirty-steps/c11b.mp3	fred	I never came here either. I was afraid you would think of that night.
+m3-thirty-steps/c11c.mp3	narrator	They both laugh. Fred sits down too. Now there are three of them, one tall, one short, and a dog.
+m3-thirty-steps/c12.mp3	narrator	After a while, Gowen runs back and lights the lamp on the gate, even though it is day.
+m3-thirty-steps/c12a.mp3	gowen	The snow was on the gate lamp that night. With a light, I could walk home by myself.
+m3-thirty-steps/d01.mp3	narrator	Back inside, an old boat rope is on the wall. Hagen says he gave it to the Marshal that night.
+m3-thirty-steps/d02.mp3	narrator	You touch the rope. One end is thin. It was around the Marshal. But the middle is shiny too.
+m3-thirty-steps/d03.mp3	dragon	Hand marks! One, two, three, four... so many hands!
+m3-thirty-steps/d03a.mp3	dragon	But you said he went alone!
+m3-thirty-steps/d04.mp3	hagen	He did. We only stood at the gate and held the rope. The four of us. It is nothing.
+m3-thirty-steps/d04a.mp3	narrator	Hagen tells how it works. He walks one step, and they let out one step. One pull means "I am fine." Two pulls mean "Bring me back."
+m3-thirty-steps/d04b.mp3	hagen	We waited so long for two pulls. Our hands were so cold. We all pulled until both were inside.
+m3-thirty-steps/d04c.mp3	dragon	What if no one is there to hold the rope?
+m3-thirty-steps/d04d.mp3	hagen	Then it is very bad. In that snow, he could not see the gate. He might walk the wrong way, like Gowen.
+m3-thirty-steps/d05.mp3	narrator	He goes to look at the soup. Everyone heard him, but no one thought about it. You are still thinking of the lamp in the snow.
+m3-thirty-steps/e01.mp3	narrator	You close your eyes. Everyone says "Here!" You know every voice. The little dragon cannot trick you.
+m3-thirty-steps/e11.mp3	narrator	You take a lamp and walk with big steps. You look back and say, "Do not come. I will go." Euan stops at once.
+m3-thirty-steps/e20.mp3	narrator	At dinner, Carlo puts the soles in a box. He leaves one empty place for next winter.
+m3-thirty-steps/e21.mp3	dom	He always likes my soup. Then he asks, "Are you the new cook?" I have cooked here for years!
+m3-thirty-steps/e22.mp3	narrator	Everyone laughs. They think it is a joke. Sylvie does not laugh.
+m3-thirty-steps/f01.mp3	sylvie	He is so good at finding people. Why does he turn around at the rock every year?
+m3-thirty-steps/f02.mp3	hagen	I think he calls names. He turns and calls again. No one answers.
+m3-thirty-steps/f02a.mp3	hagen	He used to remember everything. Now he sees me every winter and asks, "How long have you been here?"
+m3-thirty-steps/f02b.mp3	dom	He has too many things to do. I forget things too. Did I put in the salt or not?
+m3-thirty-steps/f02c.mp3	narrator	Everyone says that must be why, and they go to bed. Sylvie looks back at the box of soles one more time.
+m3-thirty-steps/f03.mp3	narrator	At night you write two pages about the Marshal. His voice, his lamp, his thirty steps.
+m3-thirty-steps/f04.mp3	narrator	You forgot to write about the rope.
+m3-thirty-steps/f04a.mp3	narrator	In bed, you say it softly, two times. "Do not come. I will go." Sylvie turns over, but she says nothing.
 m3-walking-griffin/a03.mp3	shepherd	They are not mine.
 m3-walking-griffin/a04.mp3	sylvie	What is not yours?
 m3-walking-griffin/a05.mp3	shepherd	The sheep. Everybody asks. I only watch them for someone.
@@ -1885,6 +2245,11 @@ m3-walking-griffin/g04.mp3	sylvie	Where does this flag come from?
 m3-walking-griffin/g05.mp3	man	East Border Post. They make the cloth. They make the flags. Nobody else does.
 m3-walking-griffin/g07.mp3	man	I did not ask. She did not tell.
 m3-walking-griffin/g08.mp3	sylvie	You kept your promise. The flag told us.
+m3-walking-griffin/g09.mp3	narrator	The wind is small now. You help Auden raise an old flag. Far away, the sea shines under the moon.
+m3-walking-griffin/g09a.mp3	narrator	There is a small black dot on the sea. It is a ship with new sails. But it has no lights at all.
+m3-walking-griffin/g09b.mp3	dragon	A ship at night with no light? Will it not hit a rock?
+m3-walking-griffin/g09c.mp3	man	It comes every summer. It goes to the white place in the east, and comes back at night. I do not know whose it is.
+m3-walking-griffin/g09d.mp3	narrator	You write one line: "A ship with no light." Auden gives Sylvie the torn flag. Then he brings a small bag of tea.
 m3-walking-griffin/g10.mp3	man	Ask them to fix the flag. And if you see her, give her this tea. Say the water is hot.
 m3-walking-griffin/g11.mp3	elder	The post is south of here. The footprints in the snow went that way, too.
 m3-what-to-write/a01.mp3	narrator	Half a month goes by. It rains again. A young woman looks at the inn's menu. She has five ink bottles. They ring when she walks.
@@ -4843,7 +5208,7 @@ q3-who-goes-first/a10.mp3	sylvie	I think I know where the board is.
 q3-who-goes-first/b02.mp3	hagen	I put it there. Sorry!
 q3-who-goes-first/b03.mp3	dragon	How many years?
 q3-who-goes-first/b05.mp3	dragon	They want to work? But why?
-q3-who-goes-first/b06.mp3	hagen	I still do not know why.
+q3-who-goes-first/b06.mp3	hagen	The old sergeant changed it for many years. Then I did. I still do not know why.
 q3-who-goes-first/b08.mp3	hagen	No one comes. So they can never go!
 q3-who-goes-first/b09.mp3	sylvie	First, let us find out why.
 q3-who-goes-first/b09a.mp3	dragon	Why not just ask them?

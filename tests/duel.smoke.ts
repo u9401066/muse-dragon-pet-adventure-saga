@@ -10,7 +10,7 @@ import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
 import { answer, heal, equippedTime, hintChoice, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, shuffleChoices, spellPower, spellsOf, type Team, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
-import { bladeClip, ACTOR_ART, HEIGHT, FOES, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
+import { bladeClip, ACTOR_ART, HEIGHT, FOES, STAND_IN, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
 import { canLearn, earned, gateOf, learned, pointsLeft, TREE } from '../src/engine/skilltree.ts';
 import { files as goodsFiles } from '../src/content/goods/index.ts';
@@ -263,7 +263,7 @@ test('smoke：每件裝備都有對應的姿勢，對手有蓄力和復名圖', 
       continue;
     }
     for (const pose of poses) {
-      expect(FOES[id]?.[pose]).toEndWith(`/${id}-${pose}.webp`);
+      expect(FOES[id]?.[pose]).toEndWith(`/${ready ? id : STAND_IN[id] ?? id}-${pose}.webp`);
     }
   }
 });
@@ -441,7 +441,7 @@ test('數值表是最新的，而且每種對手普通孩子都打得贏', () =>
   const foes = foeFileSchema.parse(JSON.parse(readFileSync(`${import.meta.dir}/../src/content/foes.json`, 'utf8'))).foes;
   expect(readFileSync(`${import.meta.dir}/../docs/balance.md`, 'utf8')).toBe(table(foes));
   for (const f of foes) expect(measure(f, TEAMS[0]!.team, KIDS[1]).win).toBeGreaterThan(0.6);
-});
+}, 30_000);
 
 test('喚名戰：每個登場對手和製作總表上的可交戰對手都有主材與伴隨物', () => {
   const { foes } = foeFileSchema.parse(json('src/content/foes.json'));

@@ -1,0 +1,901 @@
+{
+  "questId": "m3-thirty-steps",
+  "title": "三十步外的雪堆",
+  "curriculum": [
+    "數 N-3-15",
+    "自 INc-II-2",
+    "國 Bc-II-1"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 6,
+  "status": "published",
+  "zone": "east-post",
+  "giver": "哈根",
+  "note": "元帥的命令說，點名的時候，別人替他答的不算。哈根說，這一條是三十年前一個下雪的晚上加上去的，他們要演給你看。",
+  "needs": [
+    "done:m3-four-small-things"
+  ],
+  "cast": {
+    "shipwright": "卡洛",
+    "hagen": "哈根",
+    "fred": "佛列",
+    "gowen": "哥文",
+    "euan": "尤安",
+    "dom": "多姆"
+  },
+  "beats": [
+    {
+      "object": "boot-ledger",
+      "at": "a01",
+      "until": "b01",
+      "objective": "哨兵屋來了一位客人，地上排滿了舊靴底。進去看看是誰的"
+    },
+    {
+      "object": "post-flag",
+      "at": "b01",
+      "until": "c01",
+      "objective": "戴上哈根的帽子，到旗桿底下，演一次三十年前的點名"
+    },
+    {
+      "object": "ts-cairn",
+      "at": "c01",
+      "until": "d01",
+      "objective": "三十步有多遠？走出北邊的大門，找找哥文坐過的地方"
+    },
+    {
+      "object": "ts-rope",
+      "at": "d01",
+      "objective": "回哨兵屋喝水。哈根的牆上掛著一條舊船繩，去看一看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ts-cairn",
+      "kind": "clue",
+      "sprite": "detail-cairn",
+      "name": "大門外的石堆",
+      "at": [
+        11,
+        3
+      ],
+      "talk": [
+        "草地上有幾顆石頭，好像從前疊在一起，後來散掉了。"
+      ]
+    },
+    {
+      "id": "ts-rope",
+      "kind": "clue",
+      "sprite": "detail-rope-ends",
+      "name": "舊船繩",
+      "at": [
+        7,
+        2
+      ],
+      "room": "guard-room",
+      "talk": [
+        "一條很粗的舊船繩，掛在牆上。哈根說，它從前拉過船，也拉過人。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "ts-cairn",
+      "talk": [
+        "石堆犬坐得好好的，臉朝著大門。從這裡走回去，大人三十步，你要走四十八步。",
+        "哥文每天傍晚都來摸摸牠的頭，再回去點燈。"
+      ]
+    },
+    {
+      "object": "ts-rope",
+      "talk": [
+        "繩子的中間磨得發亮，看得出來有好幾雙手拉過。哈根說，不算什麼。"
+      ]
+    },
+    {
+      "object": "fred",
+      "talk": [
+        "我現在點名，都先看靴子架。架子不會替人答「有」。",
+        "那件事過了三十年，我還是常常夢見。夢裡我都沒有答，我都跑出去找他。"
+      ]
+    },
+    {
+      "object": "gowen",
+      "talk": [
+        "門、門上的燈，我天天第一個點。外面要是有人，看見燈就會走了。",
+        "那雙襪子我還留著。有一隻破了，補衣服的幫我補好了。"
+      ]
+    },
+    {
+      "object": "boot-ledger",
+      "talk": [
+        "卡洛的帳本翻開著，最後一頁多了一行：「幼龍，四隻腳，四顆豆子。鞋子還沒有做，因為牠一直長大。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "從大石頭回來以後，過了幾天，哨兵屋來了一位客人。他是補鞋的卡洛，回來拿他寄放的帳本。他蹲在地上，把舊靴底一雙一雙排開，排了好長一排。",
+      "en": "A few days later, a man comes to the guard house. He is Carlo, the shoe man. He puts old boot soles in a long line.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "十四雙，全是羅德元帥的。他每年冬天來這裡，都要磨破一雙，我就幫他換一雙新的。",
+      "en": "Fourteen pairs, all from Marshal Rhode. Every winter he wears out one pair.",
+      "next": "a02b"
+    },
+    "a02b": {
+      "type": "branch",
+      "if": {
+        "flag": "done:q3-sixteen-soles"
+      },
+      "then": "a03p",
+      "else": "a03q"
+    },
+    "a03p": {
+      "type": "narration",
+      "text": "這些靴底，你看過。每一雙都在前腳掌磨破一個圓圈，那是站著轉來轉去磨出來的。圓圈裡面，還卡著乾河床的灰沙。",
+      "en": "You know these soles. Each has a round hole. He stood in one place and turned, again and again.",
+      "next": "a03r"
+    },
+    "a03q": {
+      "type": "narration",
+      "text": "你蹲下去看。每一雙都在前腳掌磨破一個圓圈。卡洛說，那是站著轉來轉去磨出來的，圓圈裡面還卡著乾河床的灰沙。",
+      "en": "You look at the soles. Each has a round hole. He stood in one place and turned, again and again.",
+      "next": "a03r"
+    },
+    "a03r": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "他每次來，都只問我一句話：「這雙，還能走很遠嗎？」問了十四年，一個字也沒有變，好像每年都是第一次見到我。",
+      "en": "Every year he asks one thing. \"Can these still go far?\" It is as if he meets me for the first time.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "他走到大石頭前面，就在那裡轉圈圈。我要陪他，他不准。他每年都是那一句：「你們不要去，我去就好。」",
+      "en": "He walks to the big rock and turns there. He always says, \"Do not come. I will go.\"",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我也要量腳底！我也要做靴子！我有四隻腳，四隻都要量！",
+      "en": "Measure my feet too! I want boots! I have four feet!",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "卡洛真的拿出皮尺，一隻一隻量。量一隻腳收一份錢，一份是一顆豆子。哈根替牠付了四顆，付到最後一顆，他很心疼。",
+      "en": "Carlo measures all four. One foot costs one bean. Hagen pays four beans.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "這豆子不好，越來越不夠用。",
+      "en": "Bad beans. They run out too fast.",
+      "next": "a07a"
+    },
+    "a07a": {
+      "type": "narration",
+      "text": "你抬起頭，看見元帥的命令還釘在牆上。第五條寫著：「點到了，要聽見他自己答。別人替他答的，不算。」上次點到補衣服的女人，大家就是照著這一條，等她自己答了「有」。",
+      "en": "The Marshal's order is still on the wall. Rule five says, \"He must answer for himself.\"",
+      "next": "a07b"
+    },
+    "a07b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "幫別人答一聲，不是好心嗎？為什麼不算？",
+      "en": "But it is kind to answer for a friend. Why is it not all right?",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "choice",
+      "prompt": "命令第五條寫著，別人替他答的，不算。你想問哈根什麼？",
+      "options": [
+        {
+          "text": "為什麼一定要聽見他自己答？",
+          "next": "a09a"
+        },
+        {
+          "text": "元帥從前就是一個人去的嗎？",
+          "next": "a09b"
+        }
+      ]
+    },
+    "a09a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "那一條是有原因的。三十年前，就在這個院子裡，有一個人替別人答了一聲「有」。",
+      "en": "There is a reason. Thirty years ago, a man here said \"Here!\" for his friend.",
+      "next": "a10"
+    },
+    "a09b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "從前就是這樣。三十年前，他第一年當元帥，也是自己提著燈就走出去，因為有一個人替別人答了「有」。",
+      "en": "Always. Thirty years ago he took a lamp and went out. A man here had said \"Here!\" for his friend.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "門口有人咳了一聲。佛列站在那裡，不知道聽了多久。他把帽子拿下來，在手上轉了一圈。",
+      "en": "Someone coughs at the door. It is Fred. He takes off his hat.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "不用說「有一個人」了。替人答的那個，就是我。",
+      "en": "You can say my name. That man was me.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "那、那他替的那個人，就是我。",
+      "en": "And... and the friend was me.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "好啦，都到院子裡來。這件事用說的說不清楚，我們演一次。佛列演佛列，哥文演哥文。元帥嘛……你來演。",
+      "en": "Come to the yard. We will act it out. You can be the Marshal.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "哈根把自己的帽子戴在你頭上。帽子太大了，蓋住你的眼睛，裡面還掉出一顆豆子。",
+      "en": "Hagen puts his hat on your head. It is too big. A bean falls out.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "旗桿底下的石板上，刻著十二個圈。三十年前的冬天，也是在這裡點名。那時候羅德三十四歲，剛當上元帥，第一次來這座哨站。",
+      "en": "There are twelve rings on the stones. Thirty years ago, they called names here too. Rhode was new then.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "佛列和哥文二十幾歲，剛當兵沒有多久。那天的雪下到膝蓋。尤安說，那他來演雪。他爬上木箱，拿起多姆的空麵粉袋，用力抖了又抖。",
+      "en": "Fred and Gowen were young. The snow was deep. Euan wants to be the snow. He shakes an empty flour bag.",
+      "next": "b02a"
+    },
+    "b02a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我也在。那時候我還是撐船的，送了一船麵粉來，碰到大雪回不去。那天晚上的事，我從頭到尾都看見了。",
+      "en": "I was here too. I was a boatman then. I came with flour, and the snow kept me here. I saw it all.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "euan",
+      "expr": "excited",
+      "text": "下雪了！下雪了！好大的雪！",
+      "en": "Snow! Snow! So much snow!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "白白的粉飄下來，大家都打了噴嚏。哥文走出院子，躲到木柵外面，因為那天晚上他就不在。佛列站進左邊第三個圈。",
+      "en": "White dust comes down. Everyone sneezes. Gowen goes outside, because he was not there that night. Fred stands in ring three.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "喊到哥文，沒有人答。我就……「有！」我就這樣替他答了。",
+      "en": "They called Gowen. No one spoke. So I said, \"Here!\"",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "哈根從懷裡拿出一本舊本子，翻到有水漬的那一頁，那是從前的老班長寫的。「元帥那天看見的，都在上面。」他說，「你自己看，哪裡不對。」",
+      "en": "Hagen opens an old book. \"This is what the Marshal saw,\" he says. \"Look. What is wrong?\"",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "雪夜的值班簿",
+      "text": "【傍晚】\n雪下大了。渡船的哈根送麵粉來，走不了，今天睡這裡。\n哥文出去收襪子。襪子晒在大門外面的欄杆上。他說馬上就回來。\n\n【天黑】\n雪下到膝蓋。關大門。\n\n【點名】\n元帥站在旗桿旁邊，自己喊。十二個人，十二聲「有」。\n喊到佛列，「有」。喊到哥文，也是「有」。\n兩聲都從左邊第三個圈傳來。\n\n【屋裡】\n靴子架。十二雙的位子，放了十一雙。\n爐子邊。晾襪子的繩子是空的。\n\n【元帥說的話】\n元帥走到左邊第三個圈前面，沒有生氣，只問了一句：\n「他的聲音，跟你怎麼一樣？」",
+      "glossary": [
+        {
+          "word": "點名",
+          "meaning": "一個一個喊名字，看看有沒有人不見"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-thirty-steps-p01-1",
+          "level": "retrieve",
+          "prompt": "那天傍晚，哥文為什麼走出大門？",
+          "choices": [
+            "去接送麵粉來的哈根",
+            "去收晒在外面的襪子",
+            "去看看雪下得多深了",
+            "去旗桿那裡等著點名"
+          ],
+          "answer": 1,
+          "explanation": "【傍晚】寫著：「哥文出去收襪子。襪子晒在大門外面的欄杆上。」"
+        },
+        {
+          "id": "m3-thirty-steps-p01-2",
+          "level": "infer",
+          "prompt": "從哪一件事看得出來，有一個人還在外面？",
+          "choices": [
+            "天一黑，大門就關起來了",
+            "雪下得很大，下到了膝蓋",
+            "靴子架上，少了一雙靴子",
+            "點名的時候，有十二聲「有」"
+          ],
+          "answer": 2,
+          "explanation": "人回來了，靴子就會放回架子上。十二雙的位子只放了十一雙，有一雙還穿在外面那個人的腳上。"
+        },
+        {
+          "id": "m3-thirty-steps-p01-3",
+          "level": "infer",
+          "prompt": "元帥怎麼知道，那一聲「有」是別人替他答的？",
+          "choices": [
+            "兩聲一樣，又從同一個圈傳來",
+            "有一個人偷偷跑去告訴了他",
+            "他看見哥文站在外面的雪裡",
+            "他早就認識哨站的每一個人"
+          ],
+          "answer": 0,
+          "explanation": "兩聲「有」都從左邊第三個圈傳來，元帥又聽出聲音一模一樣。一個人答了兩次，就有一個人沒有答。"
+        },
+        {
+          "id": "m3-thirty-steps-p01-4",
+          "level": "interpret",
+          "prompt": "元帥早就聽出來了，為什麼還要問佛列：「他的聲音，跟你怎麼一樣？」",
+          "choices": [
+            "他想看看佛列還會學誰的聲音",
+            "他沒有聽清楚，想再聽一次",
+            "他以為佛列和哥文是兄弟",
+            "他要讓佛列自己把實話說出來"
+          ],
+          "answer": 3,
+          "explanation": "兩聲都從左邊第三個圈傳來，元帥也走到那個圈前面，他已經知道是佛列。他「沒有生氣，只問了一句」，是在等佛列自己說。"
+        }
+      ],
+      "next": "b07"
+    },
+    "b07": {
+      "type": "testify",
+      "speaker": "fred",
+      "prompt": "佛列演三十年前的自己，站得直直的，還不肯承認。你是元帥。他說了四句話，哪幾句和值班簿對不上？",
+      "claims": [
+        {
+          "text": "報告元帥！哥文站在他自己的圈裡答的。",
+          "evidence": "voice",
+          "reply": "……左邊第三個圈，是我站的。對，那一聲是我答的。"
+        },
+        {
+          "text": "他早就回來了，靴子都脫好了。",
+          "evidence": "boots",
+          "reply": "少的那一雙，就是他的。我看見了，可是我不敢說。"
+        },
+        {
+          "text": "他只是出去收襪子。"
+        },
+        {
+          "text": "襪子也收好了，晾在爐子旁邊。",
+          "evidence": "socks",
+          "reply": "繩子上一隻襪子也沒有……我以為他馬上就會回來的。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "voice",
+          "title": "點名",
+          "quote": "兩聲都從左邊第三個圈傳來。"
+        },
+        {
+          "id": "boots",
+          "title": "靴子架",
+          "quote": "十二雙的位子，放了十一雙。"
+        },
+        {
+          "id": "socks",
+          "title": "爐子邊",
+          "quote": "晾襪子的繩子是空的。"
+        },
+        {
+          "id": "flour",
+          "title": "渡船的哈根",
+          "quote": "送麵粉來，走不了，今天睡這裡。"
+        }
+      ],
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "fred",
+      "expr": "sad",
+      "text": "我那時候想，替他答一聲，他就不會挨罵。我沒有想到，替他答了，就沒有人會去找他了。",
+      "en": "I did not want him to get in trouble. But then no one would look for him.",
+      "next": "b08a"
+    },
+    "b08a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "佛列的臉比雪還要白。我們都以為元帥要罵人了，連爐子旁邊的貓都躲起來。",
+      "en": "Fred's face was whiter than the snow. We all thought the Marshal would shout.",
+      "next": "b08b"
+    },
+    "b08b": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "他沒有罵我。他只問：「哥文往哪一邊走？」",
+      "en": "He did not shout. He only asked, \"Which way did Gowen go?\"",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "元帥提燈走進雪裡",
+      "text": "哈根接著說下去。那天他也在，全都看見了。\n\n元帥沒有罵佛列。他把名冊合起來，拿了一盞燈。\n\n「雪這麼大，」從前的老班長說，「等天亮再去吧。」\n\n「等到天亮，就太晚了。」元帥說，「他天黑以前就出去了，到現在才有人知道。我們已經晚了。」\n\n老班長沒有再勸他，轉身從牆上拿了一樣東西下來，綁在元帥的腰上。\n\n大家都站起來，要跟他一起去。他在門口回過頭。\n\n「你們不要去，我去就好。」\n\n門一打開，雪就灌進屋子裡。他的燈走進雪裡面，先是黃黃的一團，後來剩下一點點，再後來，就看不見了。\n\n大門開著，冷得要命，可是沒有人去關。爐子上的水滾了，也沒有人去管它。佛列咬著自己的手套，一句話也說不出來。\n\n元帥走一步，喊一聲哥文的名字，停下來聽一聽，再走一步。沒有人回答他，只有風的聲音。\n\n走到第三十步，他聽見了。\n\n很小的一聲，從一個雪堆後面傳出來。\n\n「有。」\n\n這一次，是哥文自己的聲音。\n\n哥文坐在雪堆旁邊，懷裡抱著襪子。雪把欄杆蓋住，把路也蓋住了，他找不到大門。其實大門就在三十步外面。他想坐下來休息一下，再慢慢找，眼睛都快要閉起來了。\n\n元帥把他背回來。他的兩隻腳凍得發白，老班長端溫水給他泡，泡了一整夜。十根腳趾頭，後來一根也沒有少。\n\n第二天早上，元帥又點了一次名。喊到哥文，他停下來等。哥文裹著三條毯子坐在爐子邊，牙齒一直打架，過了好久才答出來。\n\n元帥等他答完，拿起筆，在命令上多寫了一條。\n\n點到了，要聽見他自己答。別人替他答的，不算。",
+      "glossary": [
+        {
+          "word": "名冊",
+          "meaning": "把名字一個一個寫下來的本子"
+        }
+      ],
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "尤安忘了抖麵粉袋。大家轉過頭，哥文還站在木柵外面，探頭問：「我、我可以進來了嗎？」你想起自己是元帥，趕快大聲喊他的名字。",
+      "en": "Gowen looks in. \"Can I come back now?\" You are the Marshal. You call his name.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "有！",
+      "en": "Here!",
+      "next": "b10a"
+    },
+    "b10a": {
+      "type": "line",
+      "speaker": "euan",
+      "text": "佛列叔叔，元帥後來有沒有罵你？",
+      "en": "Did the Marshal shout at you later?",
+      "next": "b10b"
+    },
+    "b10b": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "第二天他叫我過去。他說：「你怕他挨罵，我知道。可是挨罵，總比沒有人去找他好。」說完，他就叫我去喝湯。",
+      "en": "The next day he said, \"You did not want him to get in trouble. But it is worse if no one looks for him.\"",
+      "next": "b10f"
+    },
+    "b10f": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "後來那幾年，他每次來點名，點到我，都會多問一句：「這一聲，是你自己的嗎？」",
+      "en": "For years after that, when I said \"Here!\", he always asked, \"Is that you, and only you?\"",
+      "next": "b10c"
+    },
+    "b10c": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "我、我那時候聽見有人在喊，還以為是風。喊到第三遍，我才聽出來，那是我的名字。",
+      "en": "I heard a voice. I thought it was the wind. The third time, I knew it was my name.",
+      "next": "b10d"
+    },
+    "b10d": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "要喊三遍喔？那我也要練習，我要喊得比風還大聲！",
+      "en": "Three times? Then I will practice. I will be louder than the wind!",
+      "next": "b10e"
+    },
+    "b10e": {
+      "type": "narration",
+      "text": "幼龍跑到院子中間，張大嘴巴，把每個人的名字都喊了一遍。喊到補衣服的，她從洗衣房探出頭來，答了一聲「有」。渡鴉嚇得飛走了。",
+      "en": "The little dragon calls every name in the yard. The mender looks out and says, \"Here!\" The raven flies away.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你這才明白，哥文晚上為什麼要把每一盞燈都看一遍。外面要是有人，看得見燈，就走得回來。",
+      "en": "Now you know why Gowen looks at every lamp at night. A person outside can see the light and come home.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你們說的三十步，到底有多遠？我們去走走看！",
+      "en": "How far is thirty steps? Let us walk it!",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你們走出北邊的大門。哥文說，他們後來在雪堆的地方疊了一堆石頭，當作記號。可是草地上空空的，那堆石頭不見了。",
+      "en": "You go out of the north gate. They once put a pile of stones there. Now the stones are gone.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "記號不好，自己會跑掉。那就用算的吧。",
+      "en": "Bad stones. They ran away. We can count.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "choice",
+      "prompt": "元帥走一步，大概八十公分。三十步是幾公尺？",
+      "options": [
+        {
+          "text": "八公尺",
+          "next": "c03b"
+        },
+        {
+          "text": "二十四公尺",
+          "next": "c03a"
+        },
+        {
+          "text": "一百一十公尺",
+          "next": "c03c"
+        }
+      ]
+    },
+    "c03b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "八十公分走十次，才是八公尺。三十步，還要再多走兩個十次。",
+      "en": "Ten steps is eight meters. You need thirty steps.",
+      "next": "c03a"
+    },
+    "c03c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那是把八十和三十加起來了。一步八十公分，要走三十次，是用乘的。",
+      "en": "You added them. One step is eighty. He took thirty steps, so multiply.",
+      "next": "c03a"
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "八十公分走三十次，是兩千四百公分，就是二十四公尺。你的步子小，一步五十公分，要走四十八步才會到。你從大門開始，大聲數。",
+      "en": "Thirty steps of eighty is twenty-four meters. Your steps are small. You need forty-eight.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這麼近！站在這裡，還聽得見多姆在切菜耶！",
+      "en": "So near! I can hear Dom in the kitchen!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "白天當然近。那天晚上，手伸出去，連自己的手指頭都看不見。",
+      "en": "It is near by day. That night, you could not see your own hand.",
+      "next": "c05a"
+    },
+    "c05a": {
+      "type": "narration",
+      "text": "你閉上眼睛，從大門往前走，想試試看不見的時候是什麼感覺。才走七步，你就撞到哥文的肚子。原來你早就走歪了，自己卻不知道。",
+      "en": "You close your eyes and walk. After seven steps, you walk into Gowen. You did not go straight at all.",
+      "next": "c05b"
+    },
+    "c05b": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "我、我那天晚上也是這樣。我以為大門在前面，一直走，其實我背對著大門，越走越遠。",
+      "en": "It was the same for me that night. I thought the gate was in front of me. It was behind me!",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你從頭數，這次張開眼睛。數到四十五，草叢裡忽然滾出一顆石頭，又滾出一顆。石頭一顆疊一顆，站了起來，變成一隻石頭狗，擋在你前面大聲叫。",
+      "en": "At forty-five, a stone rolls out. Then another. They stand up and make a stone dog. It barks at you.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "是石堆犬！石頭疊在一個地方替人指路，疊久了，就會變成狗。牠忘了自己該站在哪裡，才會到處跑。",
+      "en": "A cairn hound! It shows people the way. But it forgot where to stand.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "補頁人，請你念出牠的名字！我擋在前面！",
+      "en": "Page Mender, read its name! I will stand in front!",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "battle",
+      "foe": "cairn-hound",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "石頭一顆一顆變回青灰色。石堆犬聞聞草地，往右走三步，再往前走三步，坐下來，就不動了。你從大門重新數過去，剛好四十八步。",
+      "en": "The dog smells the grass. It walks a little and sits down. You count again. It is forty-eight steps.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "gowen",
+      "expr": "surprised",
+      "text": "就是這裡！我、我就是坐在這裡！",
+      "en": "Here! I sat right here!",
+      "next": "c11a"
+    },
+    "c11a": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "三十年了，我、我從來不敢走到這裡來看。原來這麼近。",
+      "en": "In thirty years, I never came to look. It is so near.",
+      "next": "c11b"
+    },
+    "c11b": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "我也沒有來過。我怕你看見我站在這裡，又會想起那天晚上。",
+      "en": "I never came here either. I was afraid you would think of that night.",
+      "next": "c11c"
+    },
+    "c11c": {
+      "type": "narration",
+      "text": "兩個人都笑了。佛列也坐下來，草地上有三個影子，一個高，一個矮，中間是一隻狗。",
+      "en": "They both laugh. Fred sits down too. Now there are three of them, one tall, one short, and a dog.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "坐了一會兒，哥文轉過頭去看大門。天還很亮，門上的燈沒有點。他站起來，跑回去，把燈點亮了。",
+      "en": "After a while, Gowen runs back and lights the lamp on the gate, even though it is day.",
+      "next": "c12a"
+    },
+    "c12a": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "那、那天晚上，門上的燈被雪蓋住了。要是看得見燈，我自己就走得回來。",
+      "en": "The snow was on the gate lamp that night. With a light, I could walk home by myself.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "哈根請大家回哨兵屋喝水。他的牆上掛著一條很粗的舊船繩。他說，三十年前他還在撐船，那天晚上借給元帥的，就是這一條。",
+      "en": "Back inside, an old boat rope is on the wall. Hagen says he gave it to the Marshal that night.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你拿下來摸。繩子有一頭磨得細細的，那是綁在元帥腰上的地方。奇怪的是，繩子中間也有好幾段，磨得發亮。",
+      "en": "You touch the rope. One end is thin. It was around the Marshal. But the middle is shiny too.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這裡有手的印子！一，二，三，四……好多隻手！",
+      "en": "Hand marks! One, two, three, four... so many hands!",
+      "next": "d03a"
+    },
+    "d03a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是你說元帥是一個人去的耶！",
+      "en": "But you said he went alone!",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "他是一個人去啊。我們又沒有走進雪裡，我們站在大門口拉繩子。我、佛列、老班長，還有從前的廚子。不算什麼啦。",
+      "en": "He did. We only stood at the gate and held the rope. The four of us. It is nothing.",
+      "next": "d04a"
+    },
+    "d04a": {
+      "type": "narration",
+      "text": "幼龍問他要怎麼拉。哈根說，外面的人不能亂拉，要跟著裡面的人走。他走一步，外面就放一步。繩子抖一下，是他說「我沒事」。繩子抖兩下，就是要大家拉他回來。",
+      "en": "Hagen tells how it works. He walks one step, and they let out one step. One pull means \"I am fine.\" Two pulls mean \"Bring me back.\"",
+      "next": "d04b"
+    },
+    "d04b": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "那天晚上我們等了好久，才等到兩下。大家的手都凍僵了，還是一起拉，拉到兩個人都進了門。",
+      "en": "We waited so long for two pulls. Our hands were so cold. We all pulled until both were inside.",
+      "next": "d04c"
+    },
+    "d04c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "要是外面沒有人拉繩子呢？",
+      "en": "What if no one is there to hold the rope?",
+      "next": "d04d"
+    },
+    "d04d": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "那就慘了。雪那麼大，他背著一個人，連大門在哪一邊都看不見。說不定會跟哥文一樣，越走越遠。",
+      "en": "Then it is very bad. In that snow, he could not see the gate. He might walk the wrong way, like Gowen.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "他把繩子掛回去，就去看湯煮好了沒有。他說不算什麼，大家也就沒有放在心上。你心裡想的，還是走進雪裡的那盞燈。",
+      "en": "He goes to look at the soup. Everyone heard him, but no one thought about it. You are still thinking of the lamp in the snow.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "order",
+      "prompt": "那天晚上的事，你寫了好幾張紙。照先後排好，才能抄進手札。",
+      "hint": "從哥文走出大門開始",
+      "items": [
+        "哥文出去收襪子，雪越下越大",
+        "佛列替他答了一聲「有」",
+        "元帥聽出聲音，提著燈走出去",
+        "走到第三十步，聽見哥文自己答",
+        "大家把繩子拉緊，兩個人都回來了"
+      ],
+      "explanation": "佛列先替他答，元帥才會聽出不對。聽見哥文自己的聲音，才知道人在哪裡。外面的人拉著繩子，兩個人才找得到回來的路。",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "choice",
+      "prompt": "整個下午，你都在學元帥。你最想學哪一樣？",
+      "options": [
+        {
+          "text": "學他的耳朵，聽得出誰沒有回來",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ts-listen"
+            }
+          ]
+        },
+        {
+          "text": "學他一個人提著燈，走在最前面",
+          "next": "e11",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ts-alone"
+            }
+          ]
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "text": "你閉上眼睛，請大家一個一個答「有」。佛列、哥文、多姆，你都猜對了。幼龍學尤安的聲音，你也聽得出來，因為尤安答「有」的時候不會流口水。",
+      "en": "You close your eyes. Everyone says \"Here!\" You know every voice. The little dragon cannot trick you.",
+      "next": "e20"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "你提著一盞燈，大步往前走，走一步，停下來聽一聽。尤安跟在後面，幼龍跟在尤安後面。你回過頭說：「你們不要去，我去就好。」尤安馬上站住，覺得你好像真的是元帥。",
+      "en": "You take a lamp and walk with big steps. You look back and say, \"Do not come. I will go.\" Euan stops at once.",
+      "next": "e20"
+    },
+    "e20": {
+      "type": "narration",
+      "text": "吃晚餐的時候，卡洛把十四雙靴底收進箱子，還留了一格空位。他說，冬天元帥再來，就要放第十五雙了。大家看著那一格，都不說話，只有多姆一直問，元帥喜歡喝什麼湯。",
+      "en": "At dinner, Carlo puts the soles in a box. He leaves one empty place for next winter.",
+      "next": "e21"
+    },
+    "e21": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "他每次喝完都說好喝。可是我問他要不要再來一碗，他就問我：「你是新來的廚子嗎？」我都煮了好多年了！",
+      "en": "He always likes my soup. Then he asks, \"Are you the new cook?\" I have cooked here for years!",
+      "next": "e22"
+    },
+    "e22": {
+      "type": "narration",
+      "text": "大家都笑了，說元帥真愛開玩笑。希爾薇沒有笑。",
+      "en": "Everyone laughs. They think it is a joke. Sylvie does not laugh.",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那麼會找人的元帥，為什麼每年都在大石頭前面轉圈圈呢？",
+      "en": "He is so good at finding people. Why does he turn around at the rock every year?",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我站得遠，聽不清楚。他好像在喊人。喊完了，轉一圈，又喊。沒有人答他。",
+      "en": "I think he calls names. He turns and calls again. No one answers.",
+      "next": "f02a"
+    },
+    "f02a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "從前他記得好清楚。第二年冬天，他一進門就問哥文，襪子有沒有先收進來。現在他連看到我，都要問：「老先生，你在這裡多久了？」",
+      "en": "He used to remember everything. Now he sees me every winter and asks, \"How long have you been here?\"",
+      "next": "f02b"
+    },
+    "f02b": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "元帥要管的事太多了嘛。我也常常忘記，鹽到底放過了沒有。",
+      "en": "He has too many things to do. I forget things too. Did I put in the salt or not?",
+      "next": "f02c"
+    },
+    "f02c": {
+      "type": "narration",
+      "text": "大家都說有道理，就各自去睡了。希爾薇走在最後面，又回頭看了一眼裝靴底的箱子。",
+      "en": "Everyone says that must be why, and they go to bed. Sylvie looks back at the box of soles one more time.",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "晚上，你把今天的事寫進手札。元帥的聲音，元帥的燈，元帥的三十步，寫了滿滿兩頁。蠟燭燒到爸爸劃的那條線，你就去睡了。",
+      "en": "At night you write two pages about the Marshal. His voice, his lamp, his thirty steps.",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "narration",
+      "text": "繩子的事，你忘了寫。",
+      "en": "You forgot to write about the rope.",
+      "next": "f04a"
+    },
+    "f04a": {
+      "type": "narration",
+      "text": "躺在床上，你很小聲地學元帥說：「你們不要去，我去就好。」說了兩遍，覺得很好聽。隔壁床的希爾薇翻了一個身，沒有說話。",
+      "en": "In bed, you say it softly, two times. \"Do not come. I will go.\" Sylvie turns over, but she says nothing.",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "branch",
+      "if": {
+        "flag": "ts-listen"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "ts-listen",
+      "title": "你學元帥，聽聽看是誰沒有回來",
+      "entry": "三十年前下大雪，哥文出去收襪子，佛列替他答了「有」。元帥聽出是同一個聲音，提著燈走了三十步，把哥文背回來。我們量過了，三十步是二十四公尺。我閉著眼睛聽大家答「有」，每一個都猜對了，連幼龍學尤安說話，也被我聽出來。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "proof-slip"
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "ts-alone",
+      "title": "你學元帥，一個人提燈走在前面",
+      "entry": "佛列說，三十年前替人答「有」的就是他，沒有回來的是哥文。元帥叫大家不要去，自己一個人提著燈走進雪裡，走了三十步，把哥文背回來。我跟哈根借了一盞燈，學元帥走路，學了一個下午。我也想跟他一樣。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "proof-slip"
+        }
+      ]
+    }
+  }
+}

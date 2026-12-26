@@ -2,10 +2,10 @@
 import { steady } from '../src/engine/steady.ts';
 import { describe, expect, test } from 'bun:test';
 import { readdirSync, readFileSync } from 'node:fs';
-import { itemFileSchema, foeFileSchema, questSchema, storyChapterSchema, zoneSchema, type Quest, type StoryNode } from '../src/content/schema.ts';
+import { itemFileSchema, foeFileSchema, questSchema, storyChapterSchema, zoneSchema, type Quest, type StoryNode, type Zone } from '../src/content/schema.ts';
 import { isBlocked, objectsOf, present, reachable, roomZone, routeTo, safePosition, standTiles, step, TILE } from '../src/engine/map.ts';
 import { atEnd, clarity, loudness, printsAlong } from '../src/engine/trail.ts';
-import { actOf, changedTalk, dress, evidenceOf, has, closedTo, nextStop, onOffer, partsDone, questAt, AT_ONCE, stateOf, trackedOf } from '../src/engine/quest.ts';
+import { passed, sealed, turnTo, unfinished, volumeOf, actOf, changedTalk, dress, evidenceOf, has, closedTo, nextStop, onOffer, partsDone, questAt, AT_ONCE, stateOf, trackedOf } from '../src/engine/quest.ts';
 import { defaultSave } from '../src/save/types.ts';
 
 const json = (p: string): unknown => JSON.parse(readFileSync(p, 'utf-8'));
@@ -222,15 +222,16 @@ describe('smoke：任務指引', () => {
   test('春天的地方，第一部走完才進得去；已經走過的存檔照常', () => {
     const inn = zones.find((z) => z.id === 'crossroads-inn')!, p = defaultSave().progress;
     expect(closedTo(inn, p)).toBe(true);
-    expect(closedTo(inn, { ...p, flags: ['part-one-read'] })).toBe(false);
+    expect(closedTo(inn, { ...p, flags: ['part-one-read-3'] })).toBe(false);
     p.story[inn.story] = { beat: 1, at: null, ending: null, turns: [] };
     expect(closedTo(inn, p)).toBe(false);
-    for (const z of zones) expect(!!z.closed).toBe(z.term === 'second' || z.term === 'summer');
+    // 國一的地點不用告示：還沒走到以前，大地圖上連名字也不會有
+    for (const z of zones.filter((x) => x.grade < 7)) expect(!!z.closed).toBe(z.term === 'second' || z.term === 'summer');
   });
   test('東橋接在回頭礁後面、東境哨站接在風鈴哨塔後面，沒走過就先不開', () => {
     for (const [id, before] of [['east-bridge', 'm5-how-long-dark'], ['east-post', 'm3-walking-griffin']] as const) {
       const z = zones.find((x) => x.id === id)!, p = structuredClone(defaultSave().progress);
-      p.flags.push('part-one-read', 'part-two-read');
+      p.flags.push(`part-one-read-${z.grade}`, `part-two-read-${z.grade}`);
       expect(z.after && quests.some((q) => q.questId === before) ? z.after : null).toBe(before);
       expect(closedTo(z, p)).toBe(true);
       p.story[before] = { beat: 9, at: null, ending: 'x', turns: [] };
@@ -243,7 +244,7 @@ describe('smoke：任務指引', () => {
     for (const q of quests) if (q.thread === 'main' && !zones.find((z) => z.id === q.zone)!.closed) p.story[q.questId] = { beat: 9, at: null, ending: 'x', turns: [] };
     expect(partsDone(route(3), quests, p, 3).map((x) => x.id)).toEqual(['one']);
     expect(nextStop(route(3), quests, p, 3)).toBeUndefined();
-    p.flags.push('part-one-read');
+    p.flags.push('part-one-read-3');
     expect(partsDone(route(3), quests, p, 3).map((x) => x.id)).toEqual(['one']);
     const next = nextStop(route(3), quests, p, 3)!;
     expect(next.id).toBe('crossroads-inn');
@@ -253,23 +254,24 @@ describe('smoke：任務指引', () => {
     expect(partsDone(route(3), quests, p, 3).map((x) => x.id)).toEqual(['one', 'two']);
     // 夏天的路，看過第二部的結尾頁才開
     const tower = zones.find((z) => z.id === 'chime-watch')!;
-    expect(closedTo(tower, p)).toBe(true); expect(nextStop(route(3), quests, p, 3)).toBeUndefined(); p.flags.push('part-two-read');
-    // 夏天五幕在兩個地方來回走：哨塔兩幕、哨站一幕、回哨塔、再回哨站。走完才是第三部結尾
-    const summer: string[] = [];
-    for (let i = 0; i < 5; i++) {
+    expect(closedTo(tower, p)).toBe(true); expect(nextStop(route(3), quests, p, 3)).toBeUndefined(); p.flags.push('part-two-read-3');
+    // 夏天九幕在兩個地方來回走：哨塔兩幕、哨站一幕、回哨塔、再回哨站走到底。走完才是第三部結尾
+    const LAST_POST = quests.filter((q) => q.thread === 'main' && q.zone === 'east-post'), summer: string[] = [];
+    for (let i = 0; i < 4 + LAST_POST.length; i++) {
       expect(partsDone(route(3), quests, p, 3)).toHaveLength(2);
       const z = nextStop(route(3), quests, p, 3)!; summer.push(z.id);
       p.story[p.story[z.story]?.ending ? actOf(quests, z.id, p)!.questId : z.story] = { beat: 9, at: null, ending: 'x', turns: [] };
     }
-    expect(summer).toEqual(['chime-watch', 'chime-watch', 'east-post', 'chime-watch', 'east-post']);
+    expect(summer).toEqual(['chime-watch', 'chime-watch', 'east-post', 'chime-watch', ...LAST_POST.map(() => 'east-post')]);
     expect(partsDone(route(3), quests, p, 3).map((x) => x.id)).toEqual(['one', 'two', 'three']);
-    delete p.story['ch-g3-millstone-wall'];
+    p.flags = []; delete p.story['ch-g3-millstone-wall'];
+    for (const q of quests) if (q.zone === 'millstone' && q.thread === 'main') delete p.story[q.questId];
     expect(partsDone(route(3), quests, p, 3)).toEqual([]);
   });
   test('五年級的夏天：回頭礁兩幕，再往東橋走三幕，才是第三部結尾', () => {
     const p = structuredClone(defaultSave().progress), done = (id: string) => { p.story[id] = { beat: 9, at: null, ending: 'x', turns: [] }; };
     for (const z of route(5).filter((x) => x.term !== 'summer')) { done(z.story); for (const q of quests.filter((x) => x.zone === z.id && x.thread === 'main')) done(q.questId); }
-    p.flags.push('part-one-read', 'part-two-read');
+    p.flags.push('part-one-read-5', 'part-two-read-5');
     const summer: string[] = [];
     for (let i = 0; i < 5; i++) {
       expect(partsDone(route(5), quests, p, 5)).toHaveLength(2);
@@ -278,6 +280,30 @@ describe('smoke：任務指引', () => {
     }
     expect(summer[0]).toBe('turnback-reef'); expect(summer[1]).toBe('turnback-reef'); expect(new Set(summer.slice(2)).size).toBe(1);
     expect(partsDone(route(5), quests, p, 5).map((x) => x.id)).toEqual(['one', 'two', 'three']);
+  });
+  test('後來補寫的幕：走過後面的舊存檔可以補看，不擋路、不叫人回頭；燈也不會熄', () => {
+    const acts = quests.filter((q) => q.zone === 'millstone' && q.thread === 'main').sort((a, b) => a.act! - b.act!), gap = acts[0]!, last = acts.at(-1)!, town = zones.find((z) => z.id === 'millstone')!;
+    const p = structuredClone(defaultSave('測', 3).progress);
+    for (const id of [town.story, ...acts.slice(1).map((q) => q.questId)]) p.story[id] = { beat: 9, at: null, ending: 'x', turns: [] };
+    expect(passed(gap.questId, quests, zones, p)).toBe(true);
+    expect(actOf(quests, 'millstone', p, zones)).toBeUndefined(); expect(unfinished(town, quests, p, zones)).toBe(false);
+    expect(nextStop(route(3), quests, p, 3)!.id).toBe('three-lamps-harbor');
+    expect(questAt(quests, 'millstone', gap.beats[0]!.object, p)!.questId).toBe(gap.questId); // 找到那個人，還是演得到
+    // 新的一幕接在最後面，就照常往下走
+    delete p.story[last.questId];
+    expect(actOf(quests, 'millstone', p, zones)!.questId).toBe(last.questId);
+  });
+  test('五卷接著讀：上一卷讀完才翻得到下一卷，設定改回來也不會漏看', () => {
+    const base = zones.find((z) => z.id === 'millstone')!, four = { ...base, id: 'four', grade: 4, story: 'ch-g4-x' } as Zone, seven = { ...base, id: 'seven', grade: 7, story: 'ch-g7-x' } as Zone;
+    const two = route(3).filter((z) => z.home || z.grade === 3 || z.grade === 5), all = [...two, four, seven], p = structuredClone(defaultSave('測', 3).progress);
+    expect(turnTo(all, p, 3)).toBe(3); p.flags.push('volume-3'); expect(turnTo(all, p, 3)).toBeUndefined();
+    expect([sealed(four, p), closedTo(four, p), sealed(seven, p)]).toEqual([true, true, true]);
+    p.flags.push('part-three-read-3');
+    expect(turnTo(all, p, 3)).toBe(4); expect([sealed(four, p), sealed(seven, p)]).toEqual([false, true]);
+    expect(turnTo(two, p, 3)).toBeUndefined(); // 下一卷還沒寫好，就留在這一卷
+    expect(volumeOf(two, 4)).toBe(3); expect(volumeOf(all, 4)).toBe(4);
+    // 從第三卷開始讀的人，往前讀第二卷要先把第三卷讀完
+    p.flags = ['volume-5', 'part-three-read-5']; expect([sealed(four, p), sealed(seven, p)]).toEqual([false, true]);
   });
   test('跟著的支線做完就放開', () => {
     const q = quests.find((x) => x.thread !== 'main' && x.beats.length > 1)!, p = { ...defaultSave().progress, tracked: q.questId };

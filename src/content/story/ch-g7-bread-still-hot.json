@@ -1,0 +1,52 @@
+{
+  "chapterId": "ch-g7-bread-still-hot",
+  "title": "麵包還是熱的",
+  "curriculum": [
+    "國 Ba-IV-1",
+    "藝 表 E-IV-1",
+    "英 Ac-IV-1"
+  ],
+  "status": "draft",
+  "gradeBand": [
+    7,
+    7
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一月十二日早上，你們走進灰渡。街上一個人也沒有，麵包店的窗臺上排著五個麵包，還在冒煙。那些煙停在半空中，沒有往上飄。",
+      "en": "On the morning of January 12, you walk into Greyford. The street is empty. Five loaves of bread are still hot, and the steam does not move.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我聞得到，可是不敢咬。這是人家的早餐，他們還沒有吃。",
+      "en": "I can smell it, but I will not bite. It is their breakfast, and they have not eaten yet.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "麵包店的門寫滿了字，從門檻一直寫到你頭頂上。最上面一行的墨水還是溼的：「十二日早上。麵包五個，給還沒有上船的人。」",
+      "en": "The door is full of words, from the bottom to the top. The ink on the top line is still wet.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "寫最上面這行的人比我高。可是最底下那幾行，要蹲著才寫得到，他們是從底下開始寫的。",
+      "en": "This writer was taller than me. But the first lines are near the floor. They began at the bottom.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "from-the-bottom",
+      "title": "門要從底下往上讀",
+      "entry": "我們走進灰渡，麵包還是熱的，水桶停在半空中，日子也停在一月十二日早上。每一扇門都寫滿了字。最上面一行的墨水還沒有乾，最底下的字要蹲下來才看得到。要知道這五天發生什麼事，得從底下開始讀。"
+    }
+  }
+}

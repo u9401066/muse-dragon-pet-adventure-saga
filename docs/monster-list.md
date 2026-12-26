@@ -400,3 +400,15 @@
 ## 種類的作用
 
 種類（`kind`）決定戰鬥時從哪裡抽題，也決定牠缺哪一種氣息（見 [`elements.md`](elements.md)）。畫面與臺詞都不說破，但**剪影要能分辨材質**，讓孩子玩久了自己看出規律。
+
+## 補充：0.4.0 新加的五隻
+
+真名、招式、數值都在 `src/content/foes.json`。圖還沒有以前，先借老朋友的圖上場（`src/ui/battle-art.ts` 的 `STAND_IN`），畫好登記進 `FOES` 就會自動換掉。三態檔名照舊：`-blank`、`-charge`、`-restored`。
+
+| 代號 | 失名 | 蓄力 | 復名 | 外觀 |
+|---|---|---|---|---|
+| `waiting-boots` | 一雙大靴子自己走路，鞋帶拖在地上，靴筒上方只有一點墨線 | 兩隻靴子輪流用力踏地 | 並排站在草墊上，鞋帶綁好 | `a pair of sturdy shepherd's winter boots walking by themselves, laces trailing, wool lining, a faint ink outline of legs above, 0.6 m tall` |
+| `pass-latch` | 粗木門閂站起來，兩端抓著一小段門框，一側鐵環只剩墨線 | 整根往後仰，鐵環全部繃緊 | 靠牆站好，鐵環垂下，身後的門縫透進光 | `a massive oak door bar covered in iron rings, its two ends like gripping hands holding broken bits of door frame, weathered wood grain face, 1.9 m tall` |
+| `absent-slip` | 一疊單子摺成的高個子，臉是一格空格，手上舉著大印 | 印舉過頭，單子一張張飛起 | 大印收進抽屜，手上拿著一枝筆 | `a tall thin figure folded from stacks of parchment forms, a blank square where the face should be, holding a huge wooden seal stamp, 2.0 m tall` |
+| `nodding-gavel` | 木槌長了兩隻短腳，槌頭有一張一直點頭的臉 | 整個跳起來，槌頭向後 | 躺在桌邊，安靜聽人說話 | `a small wooden meeting gavel with two stubby legs, brass band, an over-eager nodding face on the hammer head, 0.8 m tall` |
+| `leaning-wall` | 三塊磚歪掉的矮牆，左右兩面各有一張臉，都不高興 | 整面牆往一邊斜 | 站直，牆腳兩邊各放一張椅子 | `a low crooked garden wall of old stones with two grumpy faces, one on each side, three bricks out of place, moss and a creeping vine, 1.4 m tall` |
