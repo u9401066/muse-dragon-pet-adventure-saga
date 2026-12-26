@@ -95,6 +95,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-window-room","zone":"sealed-library","title":"書塔有窗的房間"},
   {"id":"m7-dragon-recites","zone":"everlight-tower","title":"小龍背出立誓那一夜"},
   {"id":"m7-pass-the-papers","zone":"everlight-tower","title":"五張紙在桌上傳一圈"},
+  {"id":"m7-three-days","zone":"everlight-tower","title":"圓桌吵了三天"},
   {"id":"q3-afraid-of-dark","zone":"crossroads-inn"},
   {"id":"q3-ahoy-downstream","zone":"millstone"},
   {"id":"q3-always-east","zone":"crossroads-inn","title":"老客人的椅子"},

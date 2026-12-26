@@ -66,6 +66,7 @@ import m5WhyNotGrab from './m5-why-not-grab.json';
 import m5WindowRoom from './m5-window-room.json';
 import m7DragonRecites from './m7-dragon-recites.json';
 import m7PassThePapers from './m7-pass-the-papers.json';
+import m7ThreeDays from './m7-three-days.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
@@ -323,6 +324,7 @@ export const files: readonly unknown[] = [
   m5WindowRoom,
   m7DragonRecites,
   m7PassThePapers,
+  m7ThreeDays,
   q3AfraidOfDark,
   q3AhoyDownstream,
   q3AlwaysEast,

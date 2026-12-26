@@ -351,8 +351,8 @@
     "b16": {
       "type": "line",
       "speaker": "dragon",
-      "text": "希爾薇，他們都沒有說妳們的名字。他們說「那個地方」，說了十七次。我有數。",
-      "en": "Sylvie, they never said the name of your town. They said \"that place.\" They said it seventeen times. I counted.",
+      "text": "希爾薇，他們都沒有說妳們的名字。他們說「那個地方」，說了十九次。我有數。",
+      "en": "Sylvie, they never said the name of your town. They said \"that place.\" They said it nineteen times. I counted.",
       "next": "b17"
     },
     "b17": {
