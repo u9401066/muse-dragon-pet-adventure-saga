@@ -139,7 +139,7 @@
 - 角色底圖包含原有服裝和劍。試穿的劍覆蓋原有劍刃，其他裝備是獨立透明圖層。新增姿勢時在 `src/ui/battle-art.ts` 登記圖片和各部位座標。座標依 1200 × 1024 的角色畫布量取，劍刃以劍鍔和劍尖決定角度與長度。Phaser 依角色的原點、縮放、轉角和位置逐幀對齊。
 - 戰場上的裝備圖從 `gear.json`、`goods/index.ts` 讀取有圖且已校準的部位。希爾薇有劍、盾、飾品，龍有披風及鈴。看守人的圍巾和羊毛小披風共用一格。換裝只替換同一格的外觀。
 
-- 開戰時穿的是存檔裡的裝備（`App.tsx` 的 `teamFor` 已傳入 `equipment`）。裝備圖由 `bun run content` 產生的 `src/ui/art-list.ts` 提供。新增刀劍時請在 `battle-art.ts` 的 `blades` 量好劍鍔和劍尖。
+- 開戰時穿的是存檔裡的裝備（`useBattle.ts` 的 `teamFor` 已傳入 `equipment`）。裝備圖由 `bun run content` 產生的 `src/ui/art-list.ts` 提供。新增刀劍時請在 `battle-art.ts` 的 `blades` 量好劍鍔和劍尖。
 
 **龍的成長與手機鏡頭**
 

@@ -1,0 +1,31 @@
+/** 一本打開的書怎麼接起來：存檔、提示、走路、進出地區、故事、戰鬥、面板。先接的不必知道後接的；畫面在 App.tsx */
+import { useState } from 'react';
+import type { Backend } from '../save/book.ts';
+import { aimsOf } from './aims.ts';
+import { coverOf } from './cover.ts';
+import type { Overlay } from './flow.ts';
+import { pagesOf } from './pages.ts';
+import { useAmbience } from './useAmbience.ts';
+import { useBattle } from './useBattle.ts';
+import { useNotice } from './useNotice.ts';
+import { useShelf } from './useShelf.ts';
+import { useStory } from './useStory.ts';
+import { useTravel } from './useTravel.ts';
+import { useWalk } from './useWalk.ts';
+
+/** given：由外層提供存檔位置（Muse space）；沒有就自動選帳號或瀏覽器 */
+export function usePlay(given: Backend | undefined) {
+  const shelf = useShelf(given), { book, save, act } = shelf;
+  /** 蓋在地圖上的那一張 */
+  const [overlay, show] = useState<Overlay | null>(null);
+  const notice = useNotice(), { tell, ready } = notice;
+  const walk = useWalk({ book, tell }), { world, stage, zone, at, road } = walk;
+  const aims = save ? aimsOf(save, zone) : null;
+  const trip = useTravel({ walk, shelf, notice, aims, overlay, show }), { mark, goZone, fetchZone } = trip;
+  const story = useStory({ shelf, notice, aims, free: trip.free, place: walk.place?.name, show }), { stand, resume } = story;
+  const battle = useBattle({ world, stage, book, zone, at, road, act, tell, mark, show, goZone, fetchZone, ready, stand, resume });
+  useAmbience({ walk, save, overlay, stand });
+  const cover = coverOf({ shelf, notice, walk, trip, resume, show }), pages = pagesOf({ shelf, walk, trip, overlay, show });
+  return { shelf, notice, walk, trip, story, battle, cover, pages, aims, overlay, show };
+}
+export type Play = ReturnType<typeof usePlay>;

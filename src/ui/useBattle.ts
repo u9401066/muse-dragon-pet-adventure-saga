@@ -10,13 +10,13 @@ import { visited } from '../engine/chart.ts';
 import type { Start, Team } from '../engine/duel.ts';
 import { forged, perksOf } from '../engine/gear.ts';
 import { levelOf } from '../engine/growth.ts';
-import { LAYERS, trialOf } from '../engine/hearts.ts';
+import { trialOf } from '../engine/hearts.ts';
 import { TILE } from '../engine/map.ts';
 import type { GameAction, Result } from '../save/actions.ts';
 import type { Book } from '../save/book.ts';
 import type { SaveData } from '../save/types.ts';
 import { content, foeById, heartOf, itemById, zones } from './content.ts';
-import { against, gateOf, rite, rival, START, stopOf, type Fight, type Overlay } from './flow.ts';
+import { against, billOf, gateOf, nextOf, prizeOf, rite, rival, type Close, type Fight, type Overlay } from './flow.ts';
 import { skillsOf } from '../engine/skilltree.ts';
 import { bankOf, nearGrades, needPacks } from './packs.ts';
 import type { World } from './world/index.ts';
@@ -74,35 +74,40 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
   };
   /** 走進心石試煉的下一層 */
   const descend = (b: Breath) => { const { layer, won } = trialOf(book.current!.save, b); fight({ foe: heartOf(b).layers[layer]!.foe, object: null, next: null, script: null, heart: { breath: b, layer, won } }); };
-  const leave = (f: Fight, won: boolean) => {
-    if (won && f.object) world!.zoneScene.calm(f.object);
-    // 劇情戰落敗：從開戰前再來一次，不必重讀殘卷
-    if (f.script && f.next && (won || stand(f.script).at)) return show(resume(f.script, won ? f.next : undefined));
-    show(f.heart ? { kind: 'hearts', at: f.heart.breath, won: won && f.heart.layer === LAYERS - 1 } : f.curse ? { kind: 'bag' } : null);
+  /** 收尾之後去哪裡由 flow.ts 的 nextOf 決定，這裡只管走過去 */
+  const go = (f: Fight, how: Close, missed: Question[] = []) => {
+    const next = nextOf(f, how, !!f.script && !!stand(f.script).at);
+    switch (next.to) {
+      case 'fight': return fight(f);
+      case 'camp': return show({ kind: 'camp', fight: f, missed });
+      case 'story': return show(resume(next.script, next.at));
+      case 'hearts': return show({ kind: 'hearts', at: next.at, won: next.won });
+      case 'bag': return show({ kind: 'bag' });
+      case 'town': return rest(zone);
+      case 'map': return show(null);
+    }
   };
   /** 贏的那一刻：先扣掉用過的東西，再記下戰果 */
   const win = (f: Fight) => {
     for (const item of reservations.current) act({ type: 'use', item });
     clearTools();
-    return act(f.heart ? { type: 'layer', breath: f.heart.breath } : f.curse ? { type: 'lift', item: f.curse } : { type: 'win', foe: f.foe, ...(f.tune?.part && { road: true }) }).gains;
+    return act(prizeOf(f)).gains;
   };
   const finish = (f: Fight, start: Start, won: boolean, back: number, missed: Question[]) => {
     world!.endBattle(); helper.current = null;
-    if (start.ember) act({ type: 'kindle' });
-    if (won) return leave(f, true);
-    if (rite(f) || !book.current!.save.progress.restored.includes(f.foe)) act({ type: 'lose', foe: against(f), back });
-    show({ kind: 'camp', fight: f, missed });
+    for (const a of billOf(f, won, { ember: start.ember, restored: book.current!.save.progress.restored, back })) act(a);
+    if (won && f.object) world!.zoneScene.calm(f.object);
+    go(f, won ? 'won' : 'lost', missed);
   };
   /** 打到一半不打了：不算輸，餘燼和幫手都還在，用掉的東西還回來 */
   const quit = (f: Fight, again: boolean) => {
-    if (again) return fight(f);
+    if (again) return go(f, 'again');
     world!.endBattle(); clearTools();
-    if (rite(f)) return leave(f, false);
-    show(null);
-    tell('先退開了。準備好再來，東西一樣都沒少');
+    go(f, 'left');
+    if (!rite(f)) tell('先退開了。準備好再來，東西一樣都沒少');
   };
   /** 離開營火：從戰鬥前重來，或回鎮上（解咒與試煉回到原處） */
-  const depart = (f: Fight, again: boolean) => (again ? (f.script ? leave(f, false) : fight(f)) : rite(f) ? leave(f, false) : rest(zone));
+  const depart = (f: Fight, again: boolean) => go(f, again ? 'retry' : 'rest');
 
   /** 行囊裡這種用品還剩哪些，已經用掉的不算 */
   const carried = (use: string) => (book.current?.save.inventory ?? []).filter((i) => { const d = itemById(i.item); return i.count > 0 && d?.kind === 'tool' && d.use === use; }).map((i) => ({ ...i, count: i.count - reservations.current.filter((x) => x === i.item).length })).filter((i) => i.count > 0);

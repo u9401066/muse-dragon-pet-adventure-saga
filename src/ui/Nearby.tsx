@@ -1,0 +1,104 @@
+/** 走路時底下的行動按鈕：腳邊有什麼就做什麼。鎮上看手邊的物件，大地圖上依序是影子、路旁的東西、小站、城鎮、小路 */
+import type { Zone } from '../content/schema.ts';
+import { TILE } from '../engine/map.ts';
+import { closedTo, nextTale, onOffer, questAt } from '../engine/quest.ts';
+import { surveyQuestion } from '../engine/survey.ts';
+import type { SaveData } from '../save/types.ts';
+import { sound } from './audio.ts';
+import { foundAt, kingdom, quests, talesAt, zoneById, zoneNamed } from './content.ts';
+import { home } from './flow.ts';
+import { needPacks, roadPacks } from './packs.ts';
+import { markObject, roadTraces, stampOf, stations, taleAt, waysides } from './realm.ts';
+import type { Play } from './usePlay.ts';
+import { attire, type Near } from './world/link.ts';
+
+const Act = ({ up, onClick, children }: { /** 疊在另一顆的上面 */ up?: boolean; onClick: () => void; children: React.ReactNode }) =>
+  <button type="button" className={up ? 'act up' : 'act'} onClick={onClick}>{children}</button>;
+
+const lidded = (o: Near, zone: Zone, save: SaveData) => o.kind === 'chest' && !save.progress.opened.includes(`${zone.id}/${o.id}`);
+const nameOf = (near: Near, zone: Zone, save: SaveData) =>
+  near.kind === 'gate' ? near.label
+    : near.kind === 'npc' ? `和${near.name}說話`
+    : near.kind === 'foe' ? `靠近${near.name}`
+    : lidded(near, zone, save) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${near.name}`;
+
+function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }) {
+  const { shelf: { act }, notice: { tell, cheer }, walk: { world, zone }, trip, story: { resume }, aims, show } = play;
+  const touch = () => {
+    if (near.kind === 'gate') {
+      const next = near.to === 'zone' ? zoneById(near.zone!) : null;
+      if (next) {
+        const back = trip.view(next).exits?.find((e) => e.to === zone.id && e.dir === 'north');
+        return trip.enter(next, back ? [(back.at[0] + 0.5) * TILE, (back.at[1] + 1.5) * TILE] : null);
+      }
+      return near.to === 'kingdom' ? trip.goKingdom() : world!.zoneScene.pass(near);
+    }
+    const shut = lidded(near, zone, save);
+    // 目標本身是箱子時，打開之後直接接著說故事
+    if (shut) {
+      if (near.buried) sound.play('dig');
+      cheer(act({ type: 'open', zone: zone.id, object: near.id }).gains);
+      world!.zoneScene.openChest(near.id);
+    }
+    if (aims?.goal && near.id === aims.goal.object) return show(resume(zone.story));
+    const task = questAt(onOffer(quests, save.progress), zone.id, near.id, save.progress);
+    if (task) return show(resume(task.questId));
+    if (near.kind === 'foe') return attire.resting ? tell('小龍還躺著，不能陪你喚名。先回晚梨村看看牠。') : show({ kind: 'ask', o: near });
+    // 第一次仔細看，可能會發現小東西
+    if (foundAt(zone.id, near.id) && !save.progress.opened.includes(`${zone.id}/${near.id}`))
+      cheer(act({ type: 'open', zone: zone.id, object: near.id }).gains);
+    if (!shut && (near.talk || near.left)) show({ kind: 'talk', o: near, line: 0 });
+  };
+  return <Act onClick={touch}>{nameOf(near, zone, save)}</Act>;
+}
+
+/** 路旁的觀察牌，或做過的事留下的痕跡 */
+function Roadside({ id, show }: { id: string; show: Play['show'] }) {
+  const sign = waysides.find((e) => e.id === id);
+  if (sign) return <Act onClick={() => { sound.play('page'); show({ kind: 'wayside', id: sign.id }); }}>看看{sign.name}</Act>;
+  const t = roadTraces.find((e) => e.id === id)!;
+  return <Act onClick={() => { sound.play('page'); show({ kind: 'talk', o: markObject(t), line: 0 }); }}>
+    {t.kind === 'npc' ? `和${t.name}說話` : `看看${t.name}`}</Act>;
+}
+
+/** 小站：有故事先聽故事，沒有就蓋木章、休息 */
+function AtCamp({ play, camp, save }: { play: Play; camp: (typeof stations)[number]; save: SaveData }) {
+  const { shelf: { act, book }, notice: { tell, ready }, trip, story: { heard, resume }, show } = play;
+  const tale = heard !== camp.name ? nextTale(talesAt(camp.id), save.progress) : null;
+  if (tale) return <Act onClick={() => ready(() => needPacks(roadPacks(camp.region)), () => { trip.mark(); show(resume(tale.id)); })}>
+    {save.progress.story[tale.id]?.at ? '接著往下看' : '過去看看'}</Act>;
+  const got = save.progress.flags.includes(stampOf(camp.id));
+  const rest = () => {
+    const all = stations.filter((s) => s.region === camp.region);
+    trip.mark(); if (!got) act({ type: 'flag', flag: stampOf(camp.id) }); act({ type: 'tick' }); void book.current!.saveNow();
+    const count = all.filter((s) => book.current!.save.progress.flags.includes(stampOf(s.id))).length;
+    tell(got ? `在${camp.name}休息了一下，進度存好了` : `手札上多了${camp.name}的木章。這一帶已經收了 ${count} 枚，一共 ${all.length} 枚`);
+  };
+  return <Act onClick={rest}>{got ? '休息一下' : '蓋木章'}</Act>;
+}
+
+function OnRoad({ play, save }: { play: Play; save: SaveData }) {
+  const { notice: { ready }, walk, trip, story: { resume }, show } = play, { guiding, wayside, place, beside, shadow } = walk;
+  const camp = place && stations.find((s) => s.name === place.name), here = zoneNamed(place?.name);
+  const tale = !wayside && !place && !guiding && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
+  const reread = () => { trip.mark(); show(told?.ending ? { kind: 'again', script: tale!.id } : resume(tale!.id)); };
+  return <>
+    {shadow && <Act up onClick={() => { walk.meet(); show({ kind: 'road', encounter: shadow }); }}>看看{shadow.foe.name}的影子</Act>}
+    {!guiding && wayside && <Roadside id={wayside} show={show} />}
+    {!(wayside && !guiding) && camp && <AtCamp play={play} camp={camp} save={save} />}
+    {!(wayside && !guiding) && place && !camp && (here
+      ? closedTo(here, save.progress)
+        ? <Act onClick={() => show({ kind: 'closed', zone: here })}>看看路口的木牌</Act>
+        : <Act onClick={() => trip.enter(here)}>走進{place.name}</Act>
+      : <Act onClick={() => show({ kind: 'survey', place: place.name, picked: [], q: surveyQuestion(kingdom, home, place, save.player.grade, Math.random) })}>
+          {save.progress.surveyed.includes(place.name) ? '再量一次' : `測繪${place.name}`}</Act>)}
+    {tale && <Act onClick={() => ready(() => needPacks(roadPacks(kingdom.regions[beside!.region]!.id)), reread)}>
+      {told?.ending ? '再讀一次' : told?.at ? '接著往下看' : '過去看看'}</Act>}
+  </>;
+}
+
+export function Nearby({ play, save }: { play: Play; save: SaveData }) {
+  const { where, near, guiding } = play.walk;
+  if (where === 'kingdom') return <OnRoad play={play} save={save} />;
+  return !guiding && near && <InTown play={play} near={near} save={save} />;
+}

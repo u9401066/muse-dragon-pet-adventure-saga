@@ -1,0 +1,52 @@
+/** 封面：打開一本、開新的一本、回到封面 */
+import { sun } from '../../assets/map/daylight/sun.ts';
+import { RoadWatch } from '../../assets/battle/encounters/road.ts';
+import { beenAway } from '../engine/chart.ts';
+import { defaultSave, type SaveData } from '../save/types.ts';
+import { sound } from './audio.ts';
+import { homeZone, zones } from './content.ts';
+import { gateOf, START, type Overlay } from './flow.ts';
+import { needPacks, savePacks, zonePacks } from './packs.ts';
+import { placeOf } from './realm.ts';
+import type { Notice } from './useNotice.ts';
+import type { Shelf } from './useShelf.ts';
+import type { Story } from './useStory.ts';
+import type { Travel } from './useTravel.ts';
+import type { Walk } from './useWalk.ts';
+
+type Desk = { shelf: Shelf; notice: Notice; walk: Walk; trip: Travel; resume: Story['resume']; show: (o: Overlay | null) => void };
+
+export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
+  const { act } = shelf, { at } = walk;
+  const open = (slot: number, data: SaveData, fresh: boolean) => {
+    shelf.open(slot, data);
+    walk.road.current = new RoadWatch();
+    sun.open(data.settings.reducedMotion);
+    walk.walked.current = data.progress.walked.map((p) => [...p]);
+    const pos = data.player.mapPos, road = placeOf(pos), stay = zones.find((z) => z.id === pos?.zone);
+    if (pos?.zone === 'kingdom') at.current = pos.at;
+    else if (road) at.current = road; // 舊版停在長路上的存檔
+    else if (stay) at.current = gateOf(stay);
+    else at.current = START;
+    if (fresh) act({ type: 'time', mode: data.settings.time }); else notice.cheer(act({ type: 'tick' }).gains);
+    if (sound.chosen !== null && sound.chosen !== data.settings.sound) act({ type: 'sound', on: sound.chosen });
+    if (pos && stay) trip.goZone(stay, pos.at);
+    else if (fresh) { trip.goZone(homeZone); show(resume(homeZone.story)); }
+    else trip.goKingdom();
+    if (!fresh && beenAway(data.sync.updatedAt, new Date()) && Object.values(data.progress.story).some((s) => s.ending)) show({ kind: 'recap' });
+  };
+  const openBook = (slot: number, data: SaveData, fresh = false) => notice.ready(async () => {
+    await needPacks(savePacks(data));
+    const z = fresh ? homeZone : zones.find((e) => e.id === data.player.mapPos?.zone);
+    if (fresh) await needPacks(zonePacks(homeZone.id));
+    if (z) await walk.world!.prepare(trip.spritesOf(z));
+    else await trip.fetchLand();
+  }, () => open(slot, data, fresh));
+  return {
+    openBook,
+    /** 所有人都從第一卷讀起；題目的深淺另外照各科程度 */
+    begin: (slot: number) => openBook(slot, defaultSave(), true),
+    backToTitle: () => { shelf.close(); show(null); walk.setWhere('title'); },
+  };
+}
+export type Cover = ReturnType<typeof coverOf>;
