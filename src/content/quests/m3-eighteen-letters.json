@@ -755,7 +755,7 @@
     "t02": {
       "type": "tale",
       "title": "追著馬跑的孩子",
-      "text": "「那年秋天，我每次到石磨鎮收信，」老信使說，「都有一個孩子追著我的馬跑。\n\n第一次，他把信舉得高高的，邊跑邊喊：『等一下！還沒有乾！』蠟是他媽媽幫他蓋的，印子歪到一邊去了。\n\n第二次，他一張開嘴，我就看見一個洞。他很得意，要我幫他數，一共掉了幾顆牙。\n\n第三次，他說話果然漏風。他說：『請、請交給他本人。』我聽了三遍才聽懂。\n\n第四次，他沒有跑。他站在橋頭，兩隻手藏在背後，問我：『他有沒有說什麼？』\n\n我說，路很遠，再等一等。\n\n其實我只送到這裡。我把信放進第六排，就轉身回去了，等那邊的人自己來拿。所以信有沒有人拿走，我從來都不知道。\n\n第五次，他把信交給我，什麼也沒有問。我上了馬，走出好遠，回頭一看，他還站在橋頭，朝我揮手。」\n\n老信使低著頭，把那五封信排得整整齊齊。\n\n「原來他的朋友，一封也沒有收到。」他說，「我記得他的臉，他的牙，那座橋。可是他的朋友住在什麼地方，我怎麼想都想不起來。」",
+      "text": "「那年秋天，我每次到石磨鎮收信，」老信使說，「都有一個孩子追著我的馬跑。\n\n第一次，他把信舉得高高的，邊跑邊喊：『等一下！還沒有乾！』蠟是他媽媽幫他蓋的，印子歪到一邊去了。\n\n第二次，他一張開嘴，我就看見一個洞。他很得意，要我幫他數，一共掉了幾顆牙。『我朋友也在換牙。』他說，『我們約好了，誰先掉，誰就先寫信。』\n\n第三次，他說話果然漏風。他說：『請、請交給他本人。』我聽了三遍才聽懂。他還塞給我一顆蘋果，說是請馬吃的，叫牠跑快一點。從那天起，馬一走到那座橋，不用我說，自己就停下來等他。\n\n第四次，他沒有跑。他站在橋頭，兩隻手藏在背後，問我：『他有沒有說什麼？』\n\n我說，路很遠，再等一等。\n\n其實我只送到這裡。我把信放進第六排，就轉身回去了，等那邊的人自己來拿。所以信有沒有人拿走，我從來都不知道。\n\n第五次，他把信交給我，什麼也沒有問。我上了馬，走出好遠，回頭一看，他還站在橋頭，朝我揮手。」\n\n老信使低著頭，把那五封信排得整整齊齊。\n\n「原來他的朋友，一封也沒有收到。」他說，「我記得他的臉，他的牙，那座橋。可是他的朋友住在什麼地方，我怎麼想都想不起來。」",
       "glossary": [
         {
           "word": "得意",
@@ -911,8 +911,8 @@
     },
     "e03": {
       "type": "narration",
-      "text": "信念完了，沒有人說話。旅店裡的人都不知道，自己每天睡的枕頭，是這個人做的。",
-      "en": "You finish the letter. Nobody talks. Someone's spoon falls on the floor. He does not pick it up.",
+      "text": "信念完了，沒有人說話。哈洛捏著那朵乾蘆花，輕輕一揉，白白的細毛飄了起來。他盯著細毛看，又抬頭看看樓上的客房。",
+      "en": "You finish the letter. Nobody talks. Harold holds the dry flower. Something soft and white flies up. He looks up at the bedrooms.",
       "next": "e04"
     },
     "e04": {
@@ -994,7 +994,7 @@
     "t01": {
       "type": "tale",
       "title": "大家都在看自己的枕頭",
-      "text": "那天晚上，旅店裡沒有人準時睡覺，大家都在看自己的枕頭。\n\n最先跑出來的是多恩。他光著腳，把枕頭舉得高高的。「我的有一隻鴨子！」\n\n原來縫枕頭的人，在每個枕頭套的裡面，都縫了一個小圖案。要把枕頭套翻過來，才看得見。多恩的鴨子只有拇指那麼大，線都褪色了。\n\n七號房的補鞋匠，枕頭上是一支湯匙。二號房的老奶奶，枕頭上是一頂帽子。九號房的客人找了半天，說他的什麼也沒有。後來大家才發現，他枕的是自己的外套。\n\n一扇一扇門都打開了。客人抱著枕頭，擠在走廊的燈底下比來比去。貓、梯子、蘿蔔、一把少了齒的梳子，沒有兩個是一樣的。\n\n「我睡了三年，」多恩說，「都不知道裡面有一隻鴨子。」\n\n哈洛最後一個走出來。他的枕頭最舊，補了四塊布。他把角落翻給你看，那裡縫著一大串鑰匙，每一把都不一樣長。\n\n「我腰上就掛著這麼一大串。」他說，「她認得我，知道我是誰。我卻想不起她。」\n\n走廊上擠滿了人，誰也不想先回房間，大家就在地板上坐了下來。\n\n佩拉端著湯走上樓，本來要罵他們太吵。她看了看，把湯放在地上，也坐了下來。\n\n「我的那個，」她說，「是一支湯勺，還滴了一滴湯。」",
+      "text": "那天晚上，旅店裡沒有人準時睡覺，大家都在看自己的枕頭。\n\n最先跑出來的是多恩。他光著腳，把枕頭舉得高高的。「我的有一隻鴨子！」\n\n原來縫枕頭的人，在每個枕頭套的裡面，都縫了一個小圖案。要把枕頭套翻過來，才看得見。多恩的鴨子只有拇指那麼大，線都褪色了。\n\n七號房的補鞋匠，枕頭上是一支湯匙。二號房的老奶奶，枕頭上是一頂帽子。九號房的客人找了半天，說他的什麼也沒有。後來大家才發現，他枕的是自己的外套。\n\n一扇一扇門都打開了。客人抱著枕頭，擠在走廊的燈底下比來比去。貓、梯子、蘿蔔、一把少了齒的梳子，沒有兩個是一樣的。老信使的是一個信袋，袋口還縫了扣子。潔米的是一匹馬，她把枕頭抱得緊緊的，只肯讓人看一眼。\n\n「我睡了三年，」多恩說，「都不知道裡面有一隻鴨子。」\n\n他想了想，又把枕頭套翻回去，讓鴨子待在裡面。他說，鴨子睡慣了，不要吵牠。\n\n哈洛最後一個走出來。他的枕頭最舊，補了四塊布。他把角落翻給你看，那裡縫著一大串鑰匙，每一把都不一樣長。\n\n「我腰上就掛著這麼一大串。」他說，「她認得我，知道我是誰。我卻想不起她。」\n\n走廊上擠滿了人，誰也不想先回房間，大家就在地板上坐了下來。\n\n佩拉端著湯走上樓，本來要罵他們太吵。她看了看，把湯放在地上，也坐了下來。\n\n「我的那個，」她說，「是一支湯勺，還滴了一滴湯。」",
       "glossary": [
         {
           "word": "褪色",
@@ -1219,7 +1219,7 @@
       "type": "line",
       "speaker": "old-courier",
       "text": "十四張卡片，要送到六個地方。先去石磨鎮吧。那個換牙的孩子寫了五封信，等最久了。",
-      "en": "Fourteen cards, six towns. Millstone is first. That child asked me again and again.",
+      "en": "Fourteen cards, six towns. Millstone is first. That child wrote five letters. He waited the longest.",
       "next": "y03"
     },
     "y03": {
@@ -1251,28 +1251,49 @@
     },
     "g01": {
       "type": "narration",
-      "text": "傍晚，哈洛走到路標底下，抬頭看那塊小牌：「還沒走通，請先進來問。」風一吹，小牌轉了半圈，又轉回來。",
-      "en": "It is evening. Harold looks up at the small sign. \"This road is not open yet. Come in and ask.\" The wind turns it around.",
+      "text": "傍晚，哈洛走到路標底下，看著東南邊。柱子上還是上個月寫的那幾個字，叫人先進旅店。他伸手把沾在上面的泥巴擦掉。",
+      "en": "In the evening, Harold stands under the signs. He looks at the sixth road. He cleans the words on the post.",
       "next": "g02"
     },
     "g02": {
       "type": "line",
       "speaker": "harold",
-      "text": "寫這塊牌子的時候，我們對那條路什麼都不知道。現在我知道了，那邊住著人，還給我寫過信，送過枕頭。",
-      "en": "We did not know that road then. So we wrote this. Now I know something. Someone there wrote to me.",
+      "text": "上個月寫這幾個字的時候，我什麼都不知道。現在我知道了，那邊住著人，還給我寫過信，送過枕頭。",
+      "en": "Last month, I knew nothing about that road. Now I know. People live there. They made our pillows.",
       "next": "g03"
     },
     "g03": {
       "type": "line",
       "speaker": "girl",
-      "text": "那小牌是不是該換了？要寫什麼字？",
-      "en": "So what do we write on the sign now?",
+      "text": "那以後要寫什麼？「往這邊走三天，有人會問你餓不餓」？",
+      "en": "So what can we write now? \"Walk three days. Someone will ask, are you hungry?\"",
       "next": "g04"
     },
     "g04": {
       "type": "narration",
-      "text": "哈洛抓抓鬍子，沒有馬上回答。那裡住著送枕頭的奶奶，還有等著收信的孩子。可是那個地方叫什麼名字，沒有人說得出來。沒有名字，牌子該怎麼寫呢？",
-      "en": "Harold does not answer yet. The pillow maker lived there. The child's friend lived there, too. But what is that place called? Nobody can say.",
+      "text": "哈洛笑了，笑完又抓抓鬍子。那裡住著送枕頭的奶奶，還有等著收信的孩子。可是那個地方叫什麼名字，沒有人說得出來。沒有名字，牌子該怎麼寫呢？",
+      "en": "Harold laughs. Then he stops. There is a grandma, and there are children. But the place has no name. What can he write?",
+      "next": "g04b"
+    },
+    "g04b": {
+      "type": "branch",
+      "if": {
+        "flag": "done:q3-always-east"
+      },
+      "then": "g05",
+      "else": "g04c"
+    },
+    "g04c": {
+      "type": "narration",
+      "text": "你們走回大廳。窗邊的老客人沒有喝湯，還在看自己的手。信上說，縫枕頭的人隔壁住著一位木匠，字刻在木頭上很好看，寫在紙上像蚯蚓。",
+      "en": "You go back in. The old guest looks at his hands. The letter talks about a neighbor. He is a carpenter. His letters on paper look like worms.",
+      "next": "g04d"
+    },
+    "g04d": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "（小聲）他昨天在客人簿上寫「湯好喝」，我看到了。真的很像蚯蚓。",
+      "en": "I saw his words in the guest book. They look like worms!",
       "next": "g05"
     },
     "g05": {

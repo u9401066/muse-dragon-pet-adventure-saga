@@ -11,7 +11,7 @@
   "giver": "湯瑪",
   "note": "湯瑪不用再描牆了，天沒亮卻還是會醒，醒了只能坐著發呆。他拿著一張紙，到處問人早上起來都做什麼。",
   "needs": [
-    "done:m3-line-46"
+    "done:m3-growing-granary"
   ],
   "cast": {
     "shipwright": "葛羅"

@@ -6,7 +6,7 @@
   "seq": 1,
   "story": "ch-g4-unseen-river",
   "closed": "羊還沒有上山。等夏天草長高了，巴肯才會打開往牧場的柵門。",
-  "after": "ch-g4-clean-paper",
+  "after": "m4-unscraped-sheet",
   "water": "mist",
   "epigraph": "每一家門口都多一雙靴子",
   "rows": [

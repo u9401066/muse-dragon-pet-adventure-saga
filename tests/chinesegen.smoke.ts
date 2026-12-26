@@ -5,9 +5,12 @@ import { questionSchema, type Question } from '../src/content/schema.ts';
 import { chineseBatch, chineseById, chineseQuestion, chineseSkills } from '../src/engine/chinesegen.ts';
 import * as W from '../src/engine/chinesegen-words.ts';
 import * as L from '../src/engine/chinesegen-lines.ts';
+import * as N from '../src/engine/chinesegen-lines467.ts';
+import * as V from '../src/engine/chinesegen-words467.ts';
+import { JUDGE467 } from './chinesegen-judge467.ts';
 
 const SEEDS = 300;
-const LIMIT: Record<number, number> = { 3: 60, 5: 100 };
+const LIMIT: Record<number, number> = { 3: 60, 4: 100, 5: 100, 6: 130, 7: 140 };
 /** 每種技能每個難度至少要有這麼多種考點（換人名、換選項不算） */
 const KINDS = 40;
 const spread = (i: number): number => (i * 3331 + 17) % 1_000_000;
@@ -19,10 +22,10 @@ const splitAt = (s: string, by: string): [string, string] => { const i = s.index
 const fill = (text: string, list: readonly string[]): string => { let i = 0; return text.replaceAll(HOLE, () => list[i++] ?? '？？'); };
 const glyphRows = (rows: readonly string[]) => rows.map((row) => row.split('|').map((g) => { const [c, w] = splitAt(g, '='); return { c, words: w.split(',') }; }));
 const wordSet = (rows: readonly string[]) => new Set(glyphRows(rows).flat().flatMap((g) => g.words));
-const GLYPHS: Record<number, Set<string>> = { 3: wordSet(W.GLYPH3), 5: wordSet(W.GLYPH5) };
+const GLYPHS: Record<number, Set<string>> = { 3: wordSet(W.GLYPH3), 5: wordSet(W.GLYPH5), 4: wordSet(V.GLYPH4), 6: wordSet(V.GLYPH6), 7: wordSet(V.GLYPH7) };
 /** 「字/詞」→ 讀音 */
 const soundMap = (rows: readonly string[]) => new Map(rows.flatMap((row) => row.slice(2).split('|').flatMap((g) => { const [z, w] = splitAt(g, '='); return w.split(',').map((x) => [`${row[0]}/${x}`, z] as const); })));
-const SOUNDS: Record<number, Map<string, string>> = { 3: soundMap(W.SOUND3), 5: soundMap(W.SOUND5) };
+const SOUNDS: Record<number, Map<string, string>> = { 3: soundMap(W.SOUND3), 5: soundMap(W.SOUND5), 4: soundMap(V.SOUND4), 6: soundMap(V.SOUND6), 7: soundMap(V.SOUND7) };
 const ROOT = new Map<string, string>([
   ...W.LOOKALIKE3.flatMap((row) => { const [part, rest] = splitAt(row, ':'), [own, odd] = splitAt(rest, '/'), o = [...odd]; return [...[...own].map((c) => [c, part] as const), ...o.flatMap((c, i) => (i % 2 ? [] : [[c, o[i + 1]!] as const]))]; }),
   ...W.RADICAL3.map((row) => [row[0]!, [...row][1]!] as const),
@@ -32,15 +35,15 @@ const MEASURES = new Map(W.MEASURE3.map((row) => { const [name, rest] = splitAt(
 /** 量詞對不對：對是 true，錯是 false；表裡沒有寫的搭配不可以出現 */
 const measured = (m: string, name: string): boolean => { const t = MEASURES.get(name)!; if (!t.ok.includes(m) && !t.no.includes(m)) throw new Error(`沒查過的搭配：${m}${name}`); return t.ok.includes(m); };
 const pairs = (rows: readonly string[], k: 1 | 2) => new Set(rows.map((row) => { const p = row.split('/'); return `${p[0]}、${p[k]}`; }));
-const ANTI: Record<number, Set<string>> = { 3: pairs(W.OPPOSITE3, 1), 5: pairs(W.OPPOSITE5, 1) }, NEAR: Record<number, Set<string>> = { 3: pairs(W.OPPOSITE3, 2), 5: pairs(W.OPPOSITE5, 2) };
+const ANTI: Record<number, Set<string>> = { 3: pairs(W.OPPOSITE3, 1), 5: pairs(W.OPPOSITE5, 1), 4: pairs(V.OPPOSITE4, 1), 6: pairs(V.OPPOSITE6, 1) }, NEAR: Record<number, Set<string>> = { 3: pairs(W.OPPOSITE3, 2), 5: pairs(W.OPPOSITE5, 2), 4: pairs(V.OPPOSITE4, 2), 6: pairs(V.OPPOSITE6, 2) };
 const typoRows = (rows: readonly string[]) => rows.map((row) => ({ good: row.replace(/\[(.)\|.\]/g, '$1'), marks: [...row.matchAll(/\[(.)\|(.)\]/g)].map((m) => [m[1]!, m[2]!] as const) }));
-const TYPOS: Record<number, ReturnType<typeof typoRows>> = { 3: typoRows(W.TYPO3), 5: typoRows(W.TYPO5) };
+const TYPOS: Record<number, ReturnType<typeof typoRows>> = { 3: typoRows(W.TYPO3), 5: typoRows(W.TYPO5), 4: typoRows(V.TYPO4), 6: typoRows(V.TYPO6), 7: typoRows(V.TYPO7) };
 /** 同樣長度的句子差幾個字 */
 const gap = (a: string, b: string) => { const x = [...a], y = [...b]; return x.length === y.length ? x.filter((c, i) => c !== y[i]).length : 99; };
 const nearest = (g: number, text: string) => [...TYPOS[g]!].sort((a, b) => gap(a.good, text) - gap(b.good, text))[0]!;
-const JOINS = new Map([...L.JOIN3, ...L.JOIN5].map((row) => { const [t, a, w] = row.split('|') as [string, string, string]; return [t.replaceAll('_', HOLE), { a, w: w.split(',') }]; }));
+const JOINS = new Map([...L.JOIN3, ...L.JOIN5, ...N.JOIN4, ...N.JOIN7].map((row) => { const [t, a, w] = row.split('|') as [string, string, string]; return [t.replaceAll('_', HOLE), { a, w: w.split(',') }]; }));
 const TURNS = new Map(L.TURN3.map((row) => { const [when, so, but] = row.split('|') as [string, string, string]; return [when, { so: so.split(','), but: but.split(',') }]; }));
-const IDIOMS = L.IDIOM5.map((row) => { const [name, hole, mean, scene, no] = row.split('|') as [string, string, string, string, string]; return { name, c: hole[0]!, slips: [...hole.slice(2)], mean, scene, no: no.split(',') }; });
+const IDIOMS = [...L.IDIOM5, ...N.IDIOM4, ...N.IDIOM6, ...N.IDIOM7].map((row) => { const [name, hole, mean, scene, no] = row.split('|') as [string, string, string, string, string]; return { name, c: hole[0]!, slips: [...hole.slice(2)], mean, scene, no: no.split(',') }; });
 const RHETORIC = new Map(Object.entries(L.RHETORIC5).flatMap(([k, list]) => list.map((t) => [t, k] as const)));
 const FACTS = new Set(L.FACT5.flatMap((x) => x.split('|')[0]!.split(','))), VIEWS = new Set(L.FACT5.flatMap((x) => x.split('|')[1]!.split(',')));
 const USES = L.MARK5.map((x) => x.split('|') as [string, string, string]);
@@ -214,7 +217,7 @@ function claim(t: ReturnType<typeof grid>, c: string): boolean | undefined {
 }
 
 function wrongs(g: number, skill: string, d: number, q: Question): string[] {
-  const judge = SHARED[`${skill}${d}`]?.(g) ?? (g === 3 ? G3 : G5)[`${skill}${d}`];
+  const judge = SHARED[`${skill}${d}`]?.(g) ?? JUDGE467[g]?.[`${skill}${d}`] ?? (g === 3 ? G3 : G5)[`${skill}${d}`];
   if (!judge) return [`沒有判斷方法：${g}/${skill}/${d}`];
   try {
     const right = q.choices!.flatMap((c, i) => (judge(q.prompt, c, q.choices!) ? [i] : []));
@@ -233,7 +236,7 @@ const point = (q: Question): string => { const seen: string[] = []; return `${q.
 /** 不合教育部標準字或臺灣用語的寫法，以及常見的簡體字 */
 const BAD = /[濕污裏爲麽羣着衆綫牀啓峯秘们这说为国书电车东见长门问间马鸟鱼龙飞饭头买卖实对导将带应开张强归录怀态恋报担择换据断旧时显机杀权条来极树样桥]|台灣|立馬|視頻|土豆|奶酪|早上好|小夥伴|塑料/;
 
-for (const grade of [3, 5]) {
+for (const grade of [3, 4, 5, 6, 7]) {
   describe(`smoke：${grade} 年級國語出題`, () => {
     test('技能夠多，單元與代碼都在課綱裡', () => {
       const skills = chineseSkills(grade);
@@ -275,13 +278,13 @@ describe('smoke：人工資料表', () => {
   const twice = (list: readonly string[]) => list.filter((x, i) => list.indexOf(x) !== i);
 
   test('選字：同一組裡換成別的字，就不是表裡的詞；一個詞不會寫出兩種正解', () => {
-    none([[W.GLYPH3, 3], [W.GLYPH5, 5]].flatMap(([rows, g]) => glyphRows(rows as readonly string[]).flatMap((group) => [
+    none([[W.GLYPH3, 3], [W.GLYPH5, 5], [V.GLYPH4, 4], [V.GLYPH6, 6], [V.GLYPH7, 7]].flatMap(([rows, g]) => glyphRows(rows as readonly string[]).flatMap((group) => [
       ...(group.length < 4 ? [`不到四個字：${group.map((x) => x.c).join('')}`] : []), ...twice(group.flatMap((x) => x.words)),
       ...group.flatMap((x) => x.words.flatMap((w) => [...(w.split(x.c).length === 2 ? [] : [`${w} 要剛好有一個${x.c}`]), ...group.filter((y) => y !== x && GLYPHS[g as number]!.has(w.replace(x.c, y.c))).map((y) => `${w} 換成 ${y.c} 也對`)])),
     ])));
   });
   test('多音字：一個詞只有一種讀音，詞裡都有那個字，注音寫法正確', () => {
-    none([...W.SOUND3, ...W.SOUND5].flatMap((row) => { const c = row[0]!, rs = row.slice(2).split('|').map((x) => splitAt(x, '=')); return [...twice(rs.map(([z]) => z)), ...twice(rs.flatMap(([, w]) => w.split(','))), ...rs.flatMap(([z, w]) => [...(/^[ㄅ-ㄩ]{1,3}[ˊˇˋ]?$/.test(z) ? [] : [`${c} ${z}`]), ...w.split(',').filter((x) => !x.includes(c)).map((x) => `${x} 沒有${c}`)])]; }));
+    none([...W.SOUND3, ...W.SOUND5, ...V.SOUND4, ...V.SOUND6, ...V.SOUND7].flatMap((row) => { const c = row[0]!, rs = row.slice(2).split('|').map((x) => splitAt(x, '=')); return [...twice(rs.map(([z]) => z)), ...twice(rs.flatMap(([, w]) => w.split(','))), ...rs.flatMap(([z, w]) => [...(/^[ㄅ-ㄩ]{1,3}[ˊˇˋ]?$/.test(z) ? [] : [`${c} ${z}`]), ...w.split(',').filter((x) => !x.includes(c)).map((x) => `${x} 沒有${c}`)])]; }));
   });
   test('部首：其他部件不是部首，筆畫加得起來，冒牌字的部首確實不同', () => {
     none([...W.RADICAL3.flatMap((row) => { const [c, root, ...parts] = [...row.split(':')[0]!], [rest, all] = nums(row.split(':')[1]!) as [number, number]; return parts.includes(root!) || new Set(parts).size !== 3 || rest >= all ? [`${c}`] : []; }),
@@ -292,10 +295,10 @@ describe('smoke：人工資料表', () => {
     none([...MEASURES].flatMap(([name, x]) => [...x.no.filter((m) => x.ok.includes(m)).map((m) => `${m}${name}`), ...x.no.filter((m) => !main.has(m)).map((m) => `${m} 沒有例子`), ...(x.no.length < 3 ? [name] : [])]));
   });
   test('相反詞：四個選項互不相同，沒有一組詞同時算相反又算相近', () => {
-    none([W.OPPOSITE3, W.OPPOSITE5].flatMap((rows) => [...twice(rows.map((x) => x.split('/')[0]!)), ...rows.filter((row) => new Set(row.split(/[/,]/)).size !== 5), ...[...pairs(rows, 1)].filter((x) => pairs(rows, 2).has(x) || pairs(rows, 2).has(x.split('、').reverse().join('、')))]));
+    none([W.OPPOSITE3, W.OPPOSITE5, V.OPPOSITE4, V.OPPOSITE6].flatMap((rows) => [...twice(rows.map((x) => x.split('/')[0]!)), ...rows.filter((row) => new Set(row.split(/[/,]/)).size !== 5), ...[...pairs(rows, 1)].filter((x) => pairs(rows, 2).has(x) || pairs(rows, 2).has(x.split('、').reverse().join('、')))]));
   });
   test('錯別字：每句四處，四處的字各不相同，錯字原本不在句子裡', () => {
-    none([...TYPOS[3]!, ...TYPOS[5]!].flatMap((x) => (x.marks.length === 4 && new Set(x.marks.flat()).size === 8 && x.marks.every(([ok, no]) => x.good.split(ok).length === 2 && !x.good.includes(no)) ? [] : [x.good])));
+    none(Object.values(TYPOS).flat().flatMap((x) => (x.marks.length === 4 && new Set(x.marks.flat()).size === 8 && x.marks.every(([ok, no]) => x.good.split(ok).length === 2 && !x.good.includes(no)) ? [] : [x.good])));
   });
   test('連接詞：錯的三組互不相同，不含正解；原因與轉折的句子不重複', () => {
     none([...[...JOINS].filter(([t, x]) => new Set([x.a, ...x.w]).size !== 4 || t.split(HOLE).length !== 3).map(([t]) => t), ...[...TURNS].flatMap(([when, t]) => (new Set([...t.so, ...t.but]).size === 6 && t.so.every((x) => !/還是|照樣|依然|卻/.test(x)) ? [] : [when]))]);
@@ -312,6 +315,12 @@ describe('smoke：人工資料表', () => {
     none([...L.ORDER3.filter((x) => new Set(x.split('|')).size !== 4), ...twice(L.ORDER3.flatMap((x) => x.split('|'))), ...L.VANISH3.filter((x) => ['m', 'v', 'c'].some((k) => x.split(`{${k}`).length !== 3)), ...L.VANISH5.filter((x) => ['m', 'n', 'p'].some((k) => x.split(`{${k}`).length < 3)),
       ...L.NOASK3.bare.filter((x) => ASKING.test(x)), ...L.NOASK3.asked.filter((x) => !ASKING.test(x)), ...L.VANISH5.filter((x) => /不/.test(x.replace(/\{.*?\}/g, ''))), ...L.QUANT5.filter((x) => new Set(x.split('|')).size !== 2)]);
   });
+  test('分類題：一個例子只屬於一類，每一類夠多；消失題的每一段都有量詞、否定、方位', () => {
+    const tables = [N.WORDS4, N.TWIN4, N.RHETORIC4, N.MARK4, N.LINK6, N.RHETORIC6, N.EXPLAIN6, N.ARGUE6, N.MAKE7, N.RHETORIC7, N.ARGUE7, N.RELATE7, N.TYPE7, N.MARK7, V.ROOT4] as Readonly<Record<string, readonly string[]>>[];
+    none(tables.flatMap((t) => [...twice(Object.values(t).flat()), ...Object.entries(t).filter(([, l]) => l.length < 6).map(([k]) => `${k} 太少`)]));
+    none([...N.VANISH4, ...N.VANISH6, ...N.VANISH7].filter((x) => ['m', 'n', 'p'].some((k) => x.split(`{${k}`).length < 3) || /[不沒]/.test(x.replace(/\{.*?\}/g, '')) || !/[，。]/.test(x)));
+    none([...N.OLD7.filter((x) => { const [t, w, mean, no] = x.split('|') as [string, string, string, string]; return !t.includes(w) || new Set([mean, ...no.split(',')]).size !== 4; }), ...N.TIME7.filter((x) => new Set(x.split('|')).size !== 5)]);
+  });
   test('消失題避開主線的情境', () => {
     const text = [...L.VANISH3, ...L.VANISH5, ...L.NOASK3.bare, ...L.NOASK3.asked, ...L.JOIN5, ...L.SPLIT5, ...W.RESIDUE3].join();
     expect(/橋|渡口|燈語|求救/.exec(text)?.[0]).toBeUndefined();
@@ -320,14 +329,14 @@ describe('smoke：人工資料表', () => {
 
 describe('edge：題號還原與不存在的題目', () => {
   test('同一個種子永遠同一題，由題號可以還原整題', () => {
-    for (const grade of [3, 5]) for (const s of chineseSkills(grade)) for (const d of s.difficulties) for (const seed of [0, 7, 999, 1000, 999_999]) {
+    for (const grade of [3, 4, 5, 6, 7]) for (const s of chineseSkills(grade)) for (const d of s.difficulties) for (const seed of [0, 7, 999, 1000, 999_999]) {
       const q = chineseQuestion(grade, s.id, d, seed);
       expect(chineseQuestion(grade, s.id, d, seed)).toEqual(q);
       expect(chineseById(q.id)).toEqual(q);
     }
   });
   test('別科的題號、沒有的難度與技能，都還原不出來', () => {
-    for (const id of ['math-g3-gen-glyph-1-007', 'chinese-g3-gen-glyph-4-007', 'chinese-g3-gen-none-1-007', 'chinese-g5-gen-fact-3-007', 'chinese-g4-gen-glyph-1-007', '']) expect(chineseById(id)).toBeUndefined();
+    for (const id of ['math-g3-gen-glyph-1-007', 'chinese-g3-gen-glyph-4-007', 'chinese-g3-gen-none-1-007', 'chinese-g5-gen-fact-3-007', 'chinese-g8-gen-glyph-1-007', '']) expect(chineseById(id)).toBeUndefined();
     expect(() => chineseQuestion(5, 'fact', 3, 1)).toThrow();
   });
   test('一次備好一疊，題號不重複，難度可以指定', () => {

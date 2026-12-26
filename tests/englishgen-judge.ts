@@ -4,8 +4,8 @@
  */
 import type { Question } from '../src/content/schema.ts';
 
-type Fits = (choice: string) => boolean;
-const table = (text: string): Record<string, string> => Object.fromEntries(text.split(',').map((s) => s.trim().split('=') as [string, string]));
+export type Fits = (choice: string) => boolean;
+export const table = (text: string): Record<string, string> => Object.fromEntries(text.split(',').map((s) => s.trim().split('=') as [string, string]));
 
 // ── 字典：英文 → 可以接受的中文（| 隔開）；同一個中文對到兩個英文時，題目就不能同時放 ─────
 
@@ -32,11 +32,11 @@ const BOOK: Record<string, string> = {
   身體不舒服的狀況: 'fever=發燒,headache=頭痛,toothache=牙痛,stomachache=肚子痛,sore throat=喉嚨痛,cough=咳嗽,runny nose=流鼻水,earache=耳朵痛,backache=背痛',
   運動: 'basketball=籃球,baseball=棒球,soccer=足球,tennis=網球,badminton=羽球,volleyball=排球,table tennis=桌球,dodgeball=躲避球,jogging=慢跑,surfing=衝浪,skating=溜冰,skiing=滑雪',
 };
-const DICT: Record<string, string[]> = {}, KIND: Record<string, Set<string>> = {};
+export const DICT: Record<string, string[]> = {}, KIND: Record<string, Set<string>> = {};
 for (const [kind, text] of Object.entries(BOOK)) for (const [en, zh] of Object.entries(table(text))) { DICT[en] = [...(DICT[en] ?? []), ...zh.split('|')]; (KIND[en] ??= new Set()).add(kind); }
 /** 一個字也可以算進別類 */
 for (const [en, more] of Object.entries(table('orange=顏色,fish=食物,chicken=動物,tomato=水果,cook=職業,fly=動物,watch=動作,plant=大自然,swim=運動,run=運動,dance=運動,wet=天氣,hot=天氣,cold=天氣,fall=動作,spring=大自然,cough=動作,farm=動作,farmer=人,student=人,crab=食物,jogging=動作,surfing=動作,skating=動作,skiing=動作,practice=名詞,mop=動作,pumpkin=食物,corn=食物,bean=食物'))) KIND[en]!.add(more);
-const means = (en: string, zh: string): boolean => (DICT[en] ?? []).some((x) => x === zh || `${x}的` === zh);
+export const means = (en: string, zh: string): boolean => (DICT[en] ?? []).some((x) => x === zh || `${x}的` === zh);
 const shared = (list: readonly string[]): string[] => [...(KIND[list[0]!] ?? [])].filter((k) => list.every((w) => KIND[w]?.has(k)));
 
 // ── 數字、時刻、日期 ───────────────────────
@@ -59,7 +59,7 @@ export const clock = (text: string): number => {
   const d = /^(\d+):(\d\d)$/.exec(text), o = /^(.+) o'clock$/.exec(text), w = /^(\w+) (?:oh )?(.+)$/.exec(text);
   return d ? (Number(d[1]) % 12) * 60 + Number(d[2]) : o ? (num(o[1]!) % 12) * 60 : w ? (num(w[1]!) % 12) * 60 + num(w[2]!) : NaN;
 };
-const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], WEEK = '日一二三四五六', MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+export const DAY = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'], WEEK = '日一二三四五六', MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** May 3rd、May third → 一年裡的第幾天（平年） */
 const DAYS = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const date = (text: string): number => { const [m, d] = text.split(' ') as [string, string], i = MONTH.indexOf(m), n = /^\d/.test(d) ? parseInt(d, 10) : ord(d), ends = /^\d*1\d(th)$|1st$|2nd$|3rd$|[04-9]th$/; return i < 0 || (/^\d/.test(d) && !ends.test(d)) || !(n >= 1 && n <= DAYS[i]!) ? NaN : DAYS.slice(0, i).reduce((a, b) => a + b, 0) + n; };
@@ -67,32 +67,32 @@ const date = (text: string): number => { const [m, d] = text.split(' ') as [stri
 // ── 名詞與動詞的變化 ─────────────────────────
 
 const PLURAL = table('mouse=mice,knife=knives,goose=geese,wolf=wolves,scarf=scarves,child=children,man=men,woman=women,shelf=shelves,sheep=sheep,fish=fish,deer=deer,tomato=tomatoes,potato=potatoes,mango=mangoes,foot=feet,tooth=teeth');
-const many = (w: string): string => PLURAL[w] ?? (/(s|x|ch|sh)$/.test(w) ? `${w}es` : /[bcdfghjklmnpqrstvwxz]y$/.test(w) ? w.replace(/y$/, 'ies') : `${w}s`);
+export const many = (w: string): string => PLURAL[w] ?? (/(s|x|ch|sh)$/.test(w) ? `${w}es` : /[bcdfghjklmnpqrstvwxz]y$/.test(w) ? w.replace(/y$/, 'ies') : `${w}s`);
 const MASS = new Set(['tea', 'water', 'milk', 'juice', 'rice', 'bread', 'soup']);
 const PAST = table('sing=sang,draw=drew,write=wrote,do=did,sweep=swept,make=made,eat=ate,drink=drank,go=went,ride=rode,take=took,feed=fed,buy=bought,swim=swam,run=ran,fly=flew,get=got,speak=spoke,tell=told,catch=caught,teach=taught');
-const third = (v: string): string => (/(s|x|ch|sh|o)$/.test(v) ? `${v}es` : /[^aeiou]y$/.test(v) ? v.replace(/y$/, 'ies') : `${v}s`);
-const ing = (v: string): string => (/[^aeiouy]e$/.test(v) ? v.replace(/e$/, 'ing') : /^(swim|run|mop|get)$/.test(v) ? `${v}${v.at(-1)}ing` : `${v}ing`);
-const past = (v: string): string => PAST[v] ?? (/e$/.test(v) ? `${v}d` : /[^aeiou]y$/.test(v) ? v.replace(/y$/, 'ied') : v === 'mop' ? 'mopped' : `${v}ed`);
-const DEEDS = table('play basketball=打籃球,play soccer=踢足球,play the piano=彈鋼琴,play chess=下棋,watch TV=看電視,watch birds=賞鳥,listen to music=聽音樂,sing songs=唱歌,dance in the park=在公園跳舞,draw pictures=畫圖,write letters=寫信,do housework=做家事,wash the dishes=洗碗,wash the car=洗車,clean the room=打掃房間,sweep the floor=掃地,mop the floor=拖地,cook dinner=煮晚餐,make cakes=做蛋糕,bake cookies=烤餅乾,eat noodles=吃麵,eat breakfast=吃早餐,drink milk=喝牛奶,drink tea=喝茶,go fishing=去釣魚,go swimming=去游泳,go jogging=去慢跑,go to the park=去公園,ride a bike=騎腳踏車,take a bus=搭公車,take pictures=拍照,walk the dog=遛狗,feed the cat=餵貓,study English=讀英語,study math=讀數學,practice the piano=練鋼琴,visit friends=拜訪朋友,plant flowers=種花,water the flowers=澆花,buy bread=買麵包,swim in the pool=在游泳池游泳,run in the park=在公園跑步,jump rope=跳繩,fly a kite=放風箏,use the computer=用電腦,get up early=早起,climb mountains=爬山,speak English=說英語,tell stories=說故事,catch bugs=抓蟲,fix bikes=修腳踏車,carry water=提水,teach English=教英語,brush the dog=幫狗刷毛,paint pictures=畫水彩畫');
-const ABLE = { ...DEEDS, ...table('swim=游泳,sing=唱歌,dance=跳舞,cook=煮飯,draw=畫畫,climb trees=爬樹,read English=讀英文,make a cake=做蛋糕') };
+export const third = (v: string): string => (/(s|x|ch|sh|o)$/.test(v) ? `${v}es` : /[^aeiou]y$/.test(v) ? v.replace(/y$/, 'ies') : `${v}s`);
+export const ing = (v: string): string => (/[^aeiouy]e$/.test(v) ? v.replace(/e$/, 'ing') : /^(swim|run|mop|get)$/.test(v) ? `${v}${v.at(-1)}ing` : `${v}ing`);
+export const past = (v: string): string => PAST[v] ?? (/e$/.test(v) ? `${v}d` : /[^aeiou]y$/.test(v) ? v.replace(/y$/, 'ied') : v === 'mop' ? 'mopped' : `${v}ed`);
+export const DEEDS = table('play basketball=打籃球,play soccer=踢足球,play the piano=彈鋼琴,play chess=下棋,watch TV=看電視,watch birds=賞鳥,listen to music=聽音樂,sing songs=唱歌,dance in the park=在公園跳舞,draw pictures=畫圖,write letters=寫信,do housework=做家事,wash the dishes=洗碗,wash the car=洗車,clean the room=打掃房間,sweep the floor=掃地,mop the floor=拖地,cook dinner=煮晚餐,make cakes=做蛋糕,bake cookies=烤餅乾,eat noodles=吃麵,eat breakfast=吃早餐,drink milk=喝牛奶,drink tea=喝茶,go fishing=去釣魚,go swimming=去游泳,go jogging=去慢跑,go to the park=去公園,ride a bike=騎腳踏車,take a bus=搭公車,take pictures=拍照,walk the dog=遛狗,feed the cat=餵貓,study English=讀英語,study math=讀數學,practice the piano=練鋼琴,visit friends=拜訪朋友,plant flowers=種花,water the flowers=澆花,buy bread=買麵包,swim in the pool=在游泳池游泳,run in the park=在公園跑步,jump rope=跳繩,fly a kite=放風箏,use the computer=用電腦,get up early=早起,climb mountains=爬山,speak English=說英語,tell stories=說故事,catch bugs=抓蟲,fix bikes=修腳踏車,carry water=提水,teach English=教英語,brush the dog=幫狗刷毛,paint pictures=畫水彩畫');
+export const ABLE = { ...DEEDS, ...table('swim=游泳,sing=唱歌,dance=跳舞,cook=煮飯,draw=畫畫,climb trees=爬樹,read English=讀英文,make a cake=做蛋糕') };
 type Form = 'base' | 'third' | 'ing' | 'past';
-const FORM: Record<Form, (v: string) => string> = { base: (v) => v, third, ing, past };
-const DID: Record<Form, Record<string, string>> = Object.fromEntries((Object.keys(FORM) as Form[]).map((f) => [f, Object.fromEntries(Object.entries(DEEDS).map(([p, zh]) => [p.replace(/^\w+/, FORM[f]), zh]))])) as Record<Form, Record<string, string>>;
+export const FORM: Record<Form, (v: string) => string> = { base: (v) => v, third, ing, past };
+export const DID: Record<Form, Record<string, string>> = Object.fromEntries((Object.keys(FORM) as Form[]).map((f) => [f, Object.fromEntries(Object.entries(DEEDS).map(([p, zh]) => [p.replace(/^\w+/, FORM[f]), zh]))])) as Record<Form, Record<string, string>>;
 
 // ── 讀英文句子，譯成中文；不合文法就是 null ─────────────────
 
-const NAME = ['Ben', 'Nina', 'Emma', 'Gavin', 'Allen', 'Hans', 'Joan', 'Kate', 'Peter', 'Helen'];
+export const NAME = ['Ben', 'Nina', 'Emma', 'Gavin', 'Allen', 'Hans', 'Joan', 'Kate', 'Peter', 'Helen'];
 type Num = 'I' | 's' | 'p';
-const PEOPLE: Record<string, [string, Num]> = { I: ['我', 'I'], you: ['你', 'p'], he: ['他', 's'], she: ['她', 's'], we: ['我們', 'p'], they: ['他們', 'p'], it: ['那', 's'], 'the boy': ['那男孩', 's'], 'the girl': ['那女孩', 's'], 'the students': ['那學生', 'p'] };
+export const PEOPLE: Record<string, [string, Num]> = { I: ['我', 'I'], you: ['你', 'p'], he: ['他', 's'], she: ['她', 's'], we: ['我們', 'p'], they: ['他們', 'p'], it: ['那', 's'], 'the boy': ['那男孩', 's'], 'the girl': ['那女孩', 's'], 'the students': ['那學生', 'p'] };
 for (const [en, zh] of Object.entries(table('brother=哥哥,sister=妹妹,father=爸爸,mother=媽媽,uncle=叔叔,aunt=阿姨,parents=爸媽,friends=朋友們'))) for (const [o, z] of [['my', '我'], ['your', '你']] as const) PEOPLE[`${o} ${en}`] = [`${z}${zh}`, /s$/.test(en) ? 'p' : 's'];
 const OWN = table('my=我,your=你,his=他,her=她,our=我們,their=他們,the=那');
-const things: Record<string, [string, Num]> = {};
+export const things: Record<string, [string, Num]> = {};
 for (const [en, zhs] of Object.entries(DICT)) if (/^[a-z]+$/.test(en)) { things[en] = [zhs[0]!, 's']; if (many(en) !== en) things[many(en)] = [zhs[0]!, 'p']; }
 Object.assign(things, { pen: ['原子筆', 's'], pens: ['原子筆', 'p'], glasses: ['玻璃杯', 'p'], watch: ['手錶', 's'], orange: ['柳橙', 's'] });
 const THIS = /^(this|that|these|those)$/;
-const uncap = (s: string): string => (/^I\b/.test(s) || NAME.some((n) => s.startsWith(n)) ? s : s[0]!.toLowerCase() + s.slice(1));
+export const uncap = (s: string): string => (/^I\b/.test(s) || NAME.some((n) => s.startsWith(n)) ? s : s[0]!.toLowerCase() + s.slice(1));
 /** 名詞片語：[中文, 單複數] */
-function phrase(text: string): [string, Num] | null {
+export function phrase(text: string): [string, Num] | null {
   if (PEOPLE[text]) return PEOPLE[text]!;
   if (NAME.includes(text)) return [text, 's'];
   const pair = /^(\w+) and (\w+)$/.exec(text);
@@ -102,11 +102,11 @@ function phrase(text: string): [string, Num] | null {
   const m = /^(\w+) (\w+)$/.exec(text), o = m && OWN[m[1]!], b = m && things[m[2]!];
   return o && b ? [o + b[0], b[1]] : null;
 }
-const ADJ = table('happy=開心,sad=難過,tired=累,hungry=餓,thirsty=口渴,angry=生氣,tall=高,black=黑色,white=白色,red=紅色,blue=藍色,big=大,small=小,new=新,old=舊,clean=乾淨,dirty=髒,busy=忙,sick=生病,excited=興奮,bored=無聊,worried=擔心,orange=橘色,yellow=黃色,green=綠色,brown=咖啡色,pink=粉紅色,purple=紫色');
+export const ADJ = table('happy=開心,sad=難過,tired=累,hungry=餓,thirsty=口渴,angry=生氣,tall=高,black=黑色,white=白色,red=紅色,blue=藍色,big=大,small=小,new=新,old=舊,clean=乾淨,dirty=髒,busy=忙,sick=生病,excited=興奮,bored=無聊,worried=擔心,orange=橘色,yellow=黃色,green=綠色,brown=咖啡色,pink=粉紅色,purple=紫色');
 const TIMES: Record<string, [string, 'habit' | 'past' | 'now']> = { 'every day': ['每天', 'habit'], 'every weekend': ['每個週末', 'habit'], yesterday: ['昨天', 'past'], 'last week': ['上個星期', 'past'], 'last month': ['上個月', 'past'], 'two days ago': ['兩天前', 'past'], 'last night': ['昨天晚上', 'past'], now: ['', 'now'], 'right now': ['', 'now'], tomorrow: ['明天', 'now'], 'next week': ['下個星期', 'now'], 'next Sunday': ['下個星期日', 'now'] };
 DAY.forEach((d, i) => { TIMES[`every ${d}`] = [`每個星期${WEEK[i]}`, 'habit']; TIMES[`last ${d}`] = [`上個星期${WEEK[i]}`, 'past']; TIMES[`on ${d}s`] = [`星期${WEEK[i]}`, 'habit']; });
 for (const t of ['tomorrow', 'next week', 'next Sunday']) TIMES[t] = [TIMES[t]![0], 'later' as 'now'];
-const OFTEN = table('always=總是,usually=通常,sometimes=有時候,never=從來不'), SITE = table('in the park=在公園,at school=在學校,at home=在家,in the garden=在花園'), SPOT = table('in=裡面,on=上面,under=下面,by=旁邊,next to=隔壁,across from=對面,behind=後面,in front of=前面');
+export const OFTEN = table('always=總是,usually=通常,sometimes=有時候,never=從來不'), SITE = table('in the park=在公園,at school=在學校,at home=在家,in the garden=在花園'), SPOT = table('in=裡面,on=上面,under=下面,by=旁邊,next to=隔壁,across from=對面,behind=後面,in front of=前面');
 const BE = { I: 'am', s: 'is', p: 'are' }, WAS = { I: 'was', s: 'was', p: 'were' };
 /** 去掉句尾的時間；讀不出時間時 kind 是空的 */
 const timed = (text: string): { rest: string; zh: string; kind: string } => { const t = Object.keys(TIMES).filter((x) => text.endsWith(` ${x}`)).sort((a, b) => b.length - a.length)[0]; return t ? { rest: text.slice(0, -t.length - 1), zh: TIMES[t]![0], kind: TIMES[t]![1] } : { rest: text, zh: '', kind: '' }; };
@@ -159,7 +159,7 @@ export function amount(text: string): string | null {
   const k = num(m[1]!);
   return k > 1 && (n[1] === 'p' || PLURAL[m[3]!] === m[3]) ? `${k}${adj}${n[0]}` : null;
 }
-const split = <R,>(text: string, use: (head: string, tail: string) => R | null): R | null => { const w = text.split(' '); for (let i = w.length - 1; i > 0; i--) { const r = use(w.slice(0, i).join(' '), w.slice(i).join(' ')); if (r !== null) return r; } return null; };
+export const split = <R,>(text: string, use: (head: string, tail: string) => R | null): R | null => { const w = text.split(' '); for (let i = w.length - 1; i > 0; i--) { const r = use(w.slice(0, i).join(' '), w.slice(i).join(' ')); if (r !== null) return r; } return null; };
 const ROOM = table('in the classroom=教室裡,on the table=桌子上,in the kitchen=廚房裡,under the bed=床底下,on the sofa=沙發上'), LESSON = table('music=音樂,art=美術,math=數學,science=自然'), SKY = table('sunny=出太陽,cloudy=雲很多,rainy=下雨,windy=風很大'), HEAT = table('hot=熱,warm=溫暖,cool=涼爽,cold=冷');
 const mine = (text: string): string | null => { const p = phrase(text), o = /^(my|your|his|her|our|their) /.test(text); return p && o ? p[0] : null; };
 /** 固定的幾種句子 */
@@ -199,13 +199,13 @@ const UNIT = '[顆個隻根片本枝支把張扇輛頂件棵朵臺封條面]';
 /** 中文句意去掉量詞、語氣和不影響意思的字，好和上面的譯文比較 */
 export const plain = (zh: string): string => zh.replace(/（[^（）]*）/g, '').replace(/[\s。？！，「」]/g, '').replace(new RegExp(`(那|這)(些|${UNIT})(?!$)`, 'g'), '$1').replace(new RegExp(`一(?=${UNIT})`, 'g'), '1').replace(/兩(?!天)/g, '2').replace(new RegExp(`(\\d+)${UNIT}`, 'g'), '$1')
   .replace(/的/g, '').replace(/那(?!是|不)/g, '').replace(/每天都/g, '每天').replace(/現在正在/g, '正在').replace(/在在/g, '在').replace(/平常/g, '').replace(/不是/g, '不').replace(/很/g, '是').replace(/原子筆/g, '筆');
-const says = (en: string, zh: string): boolean => { const x = read(en); return x !== null && plain(x) === plain(zh); };
-const fill = (text: string, c: string): string => c.split(' / ').reduce((t, x) => t.replace('___', x), text);
+export const says = (en: string, zh: string): boolean => { const x = read(en); return x !== null && plain(x) === plain(zh); };
+export const fill = (text: string, c: string): string => c.split(' / ').reduce((t, x) => t.replace('___', x), text);
 
 // ── 簡答、問答、情境 ────────────────────────
 
 /** 簡答：正反、代名詞、助動詞都要跟著問句 */
-function short(question: string, yes: boolean): Fits {
+export function short(question: string, yes: boolean): Fits {
   const [, aux, tail] = /^(\w+) (.+)\?$/.exec(question)!, low = aux!.toLowerCase();
   let who = 'it';
   if (/^there\b/.test(tail!)) who = 'there';
@@ -258,9 +258,9 @@ const TOLD: [RegExp, string][] = [[/\| Because/, 'Why'], [/\| .*dollars/, 'How m
 
 // ── 少了什麼：把選項說的東西補回去，看句子通不通 ─────────────
 
-const EDIT = /^(s|'s|ing|[.,?])$/;
+const EDIT = /^(s|'s|ing|ed|er|[.,?])$/;
 const insert = (words: string[], i: number, x: string): string => (EDIT.test(x) ? words.map((w, j) => (j === i ? w + x : w)).join(' ') : [...words.slice(0, i + 1), x, ...words.slice(i + 1)].join(' '));
-function repair(broken: string, c: string): string | null {
+export function repair(broken: string, c: string): string | null {
   const m = /^(.+) 後面補上 (.+)$/.exec(c), up = /^(\S+) 的開頭改成大寫$/.exec(c), front = /^句子最前面補上 (.+)$/.exec(c), tail = /^句子最後補上 (.)$/.exec(c), words = broken.split(' ');
   if (tail) return broken + tail[1];
   if (front) return `${front[1]} ${broken}`;
@@ -277,8 +277,8 @@ const mended = (text: string | null, zh: string): boolean => {
   return says(text, zh) || (text.startsWith(`${w.split(' ')[0]} `) && /^\S+ (old|much|many \w+|often|color|time|bag|shoes)? ?(is|are|do|does|did)\b.*\?$/.test(text));
 };
 /** 一種東西可以補的所有樣子 */
-const ADDS: Record<string, string[]> = { '表示很多個的 s': ['s'], '動詞後面的 s': ['s', 'es'], 'am、is、are': ['am', 'is', 'are'], '表示「不」的字': ['not', "don't", "doesn't"], not: ['not'], 'a 和 an': ['a', 'an'], '表示「誰的」的 \'s': ["'s"], 逗號: [','] };
-function cures(label: string, broken: string, zh: string): boolean {
+export const ADDS: Record<string, string[]> = { '表示很多個的 s': ['s'], '動詞後面的 s': ['s', 'es'], 'am、is、are': ['am', 'is', 'are'], '表示「不」的字': ['not', "don't", "doesn't"], not: ['not'], '動詞後面的 ing': ['ing'], 'a 和 an': ['a', 'an'], '表示「誰的」的 \'s': ["'s"], 逗號: [','] };
+export function cures(label: string, broken: string, zh: string): boolean {
   const words = broken.split(' '), body = broken.replace(/[.?]$/, '').split(' '), dot = /[.?]$/.exec(broken)?.[0] ?? '';
   if (label === '該大寫的字母') return words.some((_, i) => mended(words.map((w, j) => (j === i ? w[0]!.toUpperCase() + w.slice(1) : w)).join(' '), zh));
   if (label === '句子最後的標點') return ['.', '?'].some((x) => mended(broken + x, zh));
@@ -306,15 +306,15 @@ export function tidy(text: string): boolean {
 
 // ── 各種題目 ────────────────────────────
 
-type Rule = [RegExp, (m: string[], p: string) => Fits];
-const by = (re: RegExp, use: (m: string[], p: string) => Fits): Rule => [re, use];
-const isNum = (want: number, get: (c: string) => number = num): Fits => (c) => get(c) === want;
-const it = (c: string): number => clock(c.replace(/^(It's|At) /, '').replace(/\.$/, ''));
-const gloss = by(/^(.+)（([^（）]+。)）(?:\n哪一個寫法正確？)?$/, ([, en, zh]) => (c) => says(fill(en!, c), zh!));
-const translate = by(/^「(.+)」(?:（[^（）]+）)?(?:英文怎麼[說問]|哪一句的順序正確)？$/, ([, zh]) => (c) => says(c, zh!));
+export type Rule = [RegExp, (m: string[], p: string) => Fits];
+export const by = (re: RegExp, use: (m: string[], p: string) => Fits): Rule => [re, use];
+export const isNum = (want: number, get: (c: string) => number = num): Fits => (c) => get(c) === want;
+export const it = (c: string): number => clock(c.replace(/^(It's|At) /, '').replace(/\.$/, ''));
+export const gloss = by(/^(.+)（([^（）]+。)）(?:\n哪一個寫法正確？)?$/, ([, en, zh]) => (c) => says(fill(en!, c), zh!));
+export const translate = by(/^「(.+)」(?:（[^（）]+）)?(?:英文怎麼[說問]|哪一句的順序正確)？$/, ([, zh]) => (c) => says(c, zh!));
 const grammar = by(/___/, (_, p) => (c) => read(fill(p.split('\n')[0]!, c)) !== null);
-const lines = (p: string): [string, string][] => p.split('\n').map((x) => /^(\S+): (.+)$/.exec(x)).filter((x) => x !== null).map((m) => [m[1]!, m[2]!]);
-const sort = (w: string): string => [...w].sort().join('');
+export const lines = (p: string): [string, string][] => p.split('\n').map((x) => /^(\S+): (.+)$/.exec(x)).filter((x) => x !== null).map((m) => [m[1]!, m[2]!]);
+export const sort = (w: string): string => [...w].sort().join('');
 const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const mid = (w: string): string => w[1]!, tail = (w: string): string => w.slice(1);
 const sound = (w: string): string => { const s = w.replace(/ed$/, ''); return /[td]$/.test(s) ? 'id' : /^(clos|us)$/.test(s) ? 'd' : /(p|k|s|c|x|f|sh|ch|gh)$/.test(s) ? 't' : 'd'; };
@@ -323,16 +323,16 @@ const span = (t: string): number => { const h = /(\w+) hours?/.exec(t), m = /(?:
 const shift: Record<string, number> = { 明天: 1, 後天: 2, 昨天: -1, 前天: -2, 再過三天: 3, 再過四天: 4 };
 const next = (d: string, n: number): string => DAY[(DAY.indexOf(d) + n + 14) % 7]!;
 const spelled = (zh: string, make: (c: string) => string): Fits => (c) => means(make(c), zh);
-const lost: Rule[] = [
+export const lost: Rule[] = [
   by(/^有一樣東西從句子裡消失了：\n(.+?)（(.+)）\n/, ([, broken, zh]) => (c) => mended(repair(broken!, c), zh!)),
   by(/^有一樣東西消失了，兩句英文都怪怪的：\n(.+?)（(.+)）\n(.+?)（(.+)）\n/, ([, a, x, b, y]) => (c) => cures(c, a!, x!) && cures(c, b!, y!)),
 ];
-const word: Rule[] = [by(/^「(.+)」的英文是哪一個？$/, ([, zh]) => (c) => means(c, zh!)), by(/^(\w+) 是什麼意思？$/, ([, en]) => (c) => means(en!, c))];
-const group: Rule[] = [
+export const word: Rule[] = [by(/^「(.+)」的英文是哪一個？$/, ([, zh]) => (c) => means(c, zh!)), by(/^(\w+) 是什麼意思？$/, ([, en]) => (c) => means(en!, c))];
+export const group: Rule[] = [
   by(/^哪一個字屬於「(.+)」？$/, ([, k]) => (c) => KIND[c]!.has(k!)), by(/不」同類|哪一個不是/, () => (c) => c.includes('?')),
   by(/哪兩個字是同一類/, () => (c) => shared(c.split(' 和 ')).length > 0),
 ];
-const spell: Rule[] = [
+export const spell: Rule[] = [
   by(/^「(.+)」的英文是 (\S+)(_ _|_)(\S*)。/, ([, zh, a, , b]) => spelled(zh!, (c) => a! + c + b!)), by(/^「(.+)」的英文，哪一個拼法正確？$/, ([, zh]) => spelled(zh!, (c) => c)), by(/^把 (.+) 全部用上/, ([, l]) => (c) => sort(c) === sort(l!.replace(/、/g, ''))),
 ];
 const pairing: Rule[] = [by(/^A: (.+)\nB: ___$/, ([, q]) => (c) => pairs(q!, c)), by(/^A: ___\nB: (.+)$/, ([, a]) => (c) => pairs(c, a!))];
@@ -346,15 +346,15 @@ const SIGN: Record<string, [RegExp, RegExp?]> = {
   'Put Trash Here': [/垃圾/], 'Do Not Drink the Water': [/水不可以喝/, /喝.*水/], 'No Dogs': [/不.*狗/, /狗/], 'Watch Your Head': [/撞到頭/], 'Wet Floor': [/地板溼/], 'Turn Off the Lights': [/燈關/, /燈一直亮/], 'Line Up Here': [/排隊/, /不排隊/], 'No Climbing': [/不.*爬/, /爬/], 'Write Your Name Here': [/寫名字/],
 };
 /** 便條和短文裡的字；同一個字在不同句子裡的說法用 | 隔開 */
-const SAID = table('on the table=在桌子上,under the bed=在床底下,in the box=在箱子裡,by the door=在門旁邊,in the bag=在袋子裡,on the chair=在椅子上,red=紅色,blue=藍色,yellow=黃色,green=綠色,white=白色,black=黑色,brown=咖啡色,gray=灰色,rice=飯,bread=麵包,cake=蛋糕,fish=魚,park=公園,library=圖書館,farm=農場,shop=商店,beach=海邊,cups=杯子,plates=盤子,bowls=碗,spoons=湯匙,forks=叉子,apples=蘋果,bananas=香蕉,oranges=柳橙,in the kitchen=在廚房裡,in the pot=在鍋子裡,under the chair=在椅子底下,behind the box=在箱子後面,in the red bag=在紅色袋子裡,cookies=餅乾,peaches=桃子,mangoes=芒果,pencil=鉛筆,ruler=尺,notebook=筆記本,eraser=橡皮擦,book=書,hat=帽子,glove=手套,umbrella=雨傘,scarf=圍巾,watch=手錶,wallet=皮夾,sunny=出太陽,cloudy=陰陰的,rainy=下雨,windy=風很大,foggy=起霧,fish shop=魚店,post office=郵局,clock tower=鐘塔,hotel=旅館,shirt=襯衫,towel=毛巾,kite=風箏,corn=玉米,dumplings=水餃,noodles=麵,swim=游泳,cook=煮飯,sing=唱歌,draw=畫畫,dance=跳舞,skate=溜冰,guitar=吉他,violin=小提琴,flute=長笛,trumpet=小號,piano=鋼琴');
+export const SAID = table('on the table=在桌子上,under the bed=在床底下,in the box=在箱子裡,by the door=在門旁邊,in the bag=在袋子裡,on the chair=在椅子上,red=紅色,blue=藍色,yellow=黃色,green=綠色,white=白色,black=黑色,brown=咖啡色,gray=灰色,rice=飯,bread=麵包,cake=蛋糕,fish=魚,park=公園,library=圖書館,farm=農場,shop=商店,beach=海邊,cups=杯子,plates=盤子,bowls=碗,spoons=湯匙,forks=叉子,apples=蘋果,bananas=香蕉,oranges=柳橙,in the kitchen=在廚房裡,in the pot=在鍋子裡,under the chair=在椅子底下,behind the box=在箱子後面,in the red bag=在紅色袋子裡,cookies=餅乾,peaches=桃子,mangoes=芒果,pencil=鉛筆,ruler=尺,notebook=筆記本,eraser=橡皮擦,book=書,hat=帽子,glove=手套,umbrella=雨傘,scarf=圍巾,watch=手錶,wallet=皮夾,sunny=出太陽,cloudy=陰陰的,rainy=下雨,windy=風很大,foggy=起霧,fish shop=魚店,post office=郵局,clock tower=鐘塔,hotel=旅館,shirt=襯衫,towel=毛巾,kite=風箏,corn=玉米,dumplings=水餃,noodles=麵,swim=游泳,cook=煮飯,sing=唱歌,draw=畫畫,dance=跳舞,skate=溜冰,guitar=吉他,violin=小提琴,flute=長笛,trumpet=小號,piano=鋼琴');
 const HAN = '零一兩三四五六七八九十'; const han = (n: number): string => (n === 11 ? '十一' : HAN[n]!);
 /** 一個英文說法，在中文裡可以寫成什麼 */
-const spoken = (en: string): string[] => {
+export const spoken = (en: string): string[] => {
   const n = num(en), h = /^(\w+)( thirty| o'clock)?$/.exec(en), hour = h ? num(h[1]!) : NaN;
   return [SAID[en], DAY.includes(en) ? `星期${WEEK[DAY.indexOf(en)]}` : undefined, NAME.includes(en) ? en : undefined, ...(Number.isNaN(n) ? [] : [`${n}`, `${n} 隻`, `${han(n)}歲`]), ...(hour > 0 && hour < 12 ? [`${han(hour)}點${h![2] === ' thirty' ? '半' : ''}`] : [])].filter((x): x is string => !!x);
 };
 /** 文章的樣子（前兩個括號是兩件事）、問第一件事、問第二件事、把兩件事說成一句；推想題再加問題、答案、英文線索 */
-type Piece = [RegExp, RegExp, RegExp, RegExp, [RegExp, RegExp, RegExp]?];
+export type Piece = [RegExp, RegExp, RegExp, RegExp, [RegExp, RegExp, RegExp]?];
 const PIECES3: Piece[] = [
   [/Your hat is (.+?)\. My hat is (.+?)\./, /^Ben 的帽子在/, /^爸爸的帽子在/, /^Ben 的帽子(.+)，爸爸的帽子(.+)。$/], [/^The (\w+) boat is old\. .*Use the (\w+) boat/m, /^舊了/, /^Nina 要用/, /^(.+)的船不能用，要用(.+)的船。$/],
   [/^The (\w+) is hot\. .*Eat the (\w+) first/m, /很燙/, /先吃/, /^(.+)很燙，先吃(.+)。$/], [/to the boat at (\w+)\. We go home at (\w+)\./, /到船上/, /回家/, /^(.+)到船上，(.+)回家。$/],
@@ -373,8 +373,8 @@ const PIECES5: Piece[] = [
   [/always opens at (.+?)\. .+ opened at (.+?)\./, /平常/, /昨天幾點/, /^平常(.+)開門，昨天(.+)才開。$/, [/為什麼晚開門/, /時鐘停/, /My clock stopped/]], [/She can (\w+) very well, but she can't (\w+)\./, /很會做/, /不會做/, /^Kate 會(.+)，不會(.+)。$/, [/可能怎麼樣/, /好朋友/, /we walked home together/]],
   [/sailor played the (\w+), and a little girl played the (\w+)\./, /^水手/, /^小女孩/, /^水手演奏(.+)，小女孩演奏(.+)。$/, [/不想上船/, /玩得很開心/, /singing and laughing/]],
 ];
-const pieces = (list: Piece[]): Rule[] => list.map(([re, one, two, both, guess]) => by(/^([^]+)\n(.+？)$/, ([, text, ask]) => {
-  const m = re.exec(text!);
+export const pieces = (list: Piece[]): Rule[] => list.map(([re, one, two, both, guess]) => by(/^([^]+)\n(.+？)$/, ([, text, ask]) => {
+  const m = re.exec(text!)?.map((x) => (isNaN(num(x.toLowerCase())) ? x : x.toLowerCase()));
   if (!m) return null as never;
   if (/寫的一樣/.test(ask!)) return (c) => { const x = both.exec(c); return !!x && spoken(m[1]!).includes(x[1]!) && spoken(m[2]!).includes(x[2]!); };
   if (guess?.[0].test(ask!)) return (c) => guess[2].test(text!) && guess[1].test(c);
@@ -408,7 +408,7 @@ const FOLLOW: Rule[] = [
   by(/There are (\w+) pages\.\nA: Oh! I only did (\w+) pages?\./, ([, a, b]) => (c) => { const m = /^Then you have (\w+) pages? left/.exec(c); return !!m && num(m[1]!) === num(a!) - num(b!); }),
 ];
 
-const RULES: Record<string, Rule[]> = {
+export const RULES: Record<string, Rule[]> = {
   '3/sign': [by(/寫著：\n(.+)\n這塊/, ([, s]) => (c) => SIGN[s!]![0].test(c)), by(/告訴大家「(.+)」/, ([, zh]) => (c) => SIGN[c]![0].test(zh!)), by(/寫著：\n(.+)\n(?:看懂|哪一件事)/, ([, s]) => (c) => SIGN[s!]![1]!.test(c))],
   '3/note': pieces(PIECES3), '5/passage': pieces(PIECES5), '5/notice': NOTICES, '5/next': FOLLOW,
   '3/word': [...word, by(/^「一(.+)」是哪一個？$/, ([, zh]) => (c) => { const a = amount(c); return a !== null && plain(a) === plain(`一${zh}`); })],
@@ -488,7 +488,7 @@ const RULES: Record<string, Rule[]> = {
   '5/build': [by(/^把 (.+) 排成句子（(.+)），哪一個正確？$/, ([, l, zh]) => (c) => says(c, zh!) && sort(c.toLowerCase().replace(/[ .]/g, '')) === sort(l!.toLowerCase().replace(/[ /]/g, ''))), translate],
   '5/there': [by(/^(.+?)有：(.+)\nA: (.+)\nB: ___$/, ([, , l, q]) => { const x = things[/(?:any|an?) (\w+)/.exec(q!)![1]!]![0], has = l!.split(', ').some((w) => things[w.split(' ').at(-1)!]![0] === x); return short(q!, has); }), translate, gloss],
 };
-const cap = (s: string): string => s[0]!.toUpperCase() + s.slice(1);
+export const cap = (s: string): string => s[0]!.toUpperCase() + s.slice(1);
 
 /** 找出和獨立判斷不一致的地方 */
 export function wrongs(grade: number, skill: string, q: Question): string[] {

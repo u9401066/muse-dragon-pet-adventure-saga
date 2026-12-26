@@ -14,6 +14,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | 順序 | 分支 | 內容 | 清單在哪裡 |
 |---|---|---|---|
 | 0 | `duel-040` | 五、六年級的戰鬥要有真的要想的決定：關鍵時刻停下來問、首領破綻用讀過的證據、自選難題 | [`battle-depth.md`](battle-depth.md) |
+| 0 | `old-city-040` | **長明城整座翻新成舊城**：十二件城堡與遺跡、龍塔、空蕩大廳與王座、一張新插圖，之後換街屋、地面和遠景。遊戲已經用暫代圖接好，第一批畫完就看得到 | [`everlight-old-city.md`](everlight-old-city.md) 第四節 |
 | 1 | `lords-040` | 三位塔主還沒有立繪，先畫：`elaine`、`maree`、`rhodes` 各三張 `neutral`、`weary`、`exposed`，`maree` 加一張提燈點亮的 `lit`。`exposed` 是停下來想起一件事，不要畫成害怕或認罪：伊蓮舉著一隻手指，數到一半；羅德拿著一張紙，皺眉，真的想不起來 | [`npc-list.md`](npc-list.md) 三人的條目，伊蓮另看 `assets/ref/npc-elaine.webp` |
 | 1 | `prologue-040` | 序章新增主角的家人：`william`（爸爸，燭匠）、`mona`（媽媽）、`lulu`（妹妹，四歲），各一張 `neutral` 立繪和一張地圖立牌；爸爸另要一張舉著長桿吹街燈的地圖立牌。插圖一張 `ch-g0-last-line--t01`（騎士坐在小凳子上切洋蔥） | [`npc-list.md`](npc-list.md) 三人的條目，`scene-list.md` 序章那一段 |
 | 1 | `cast-035` | 還沒有立牌或立繪的人物，剩下的繼續畫，先畫支線多的 | [`scene-objects.md`](scene-objects.md)「要畫的人物」，外觀看 [`npc-list.md`](npc-list.md) |

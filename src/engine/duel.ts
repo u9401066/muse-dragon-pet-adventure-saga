@@ -9,7 +9,7 @@ import { adjustDifficulty, breathDamage, comboDamage, slashDamage, type Difficul
 /** HP 是希爾薇與龍共用的體力。孩子在場外念字、選技能。 */
 export const PLAYER_HP = 100;
 /** 心石與解咒另取題庫，不能沿用借來的怪物外觀所屬年級。 */
-export const trialGrade = (grade: number) => grade >= 5 ? 5 : 3;
+export const trialGrade = (grade: number) => Math.min(7, Math.max(3, grade));
 export const gradeLabel = (grade: number) => grade === 7 ? '國一題' : (['', '一', '二', '三', '四', '五', '六'][grade] ?? grade) + '年級題';
 export const difficultyLabel: Record<Difficulty, string> = { 1: '基礎', 2: '中等', 3: '進階' };
 

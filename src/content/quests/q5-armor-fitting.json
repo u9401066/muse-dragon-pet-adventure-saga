@@ -11,7 +11,7 @@
   "giver": "貝琪",
   "note": "下層窖的空盔甲不管聽到什麼都聳著肩膀，貝琪說牠是最沒禮貌的客人。她帶著布尺，要去替牠改一改。",
   "needs": [
-    "done:m5-count-together"
+    "done:m5-why-not-grab"
   ],
   "cast": {
     "becky": "貝琪",

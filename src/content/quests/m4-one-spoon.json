@@ -1,0 +1,172 @@
+{
+  "questId": "m4-one-spoon",
+  "title": "米菈家的秤少了一勺",
+  "curriculum": [
+    "數 N-4-2",
+    "數 R-4-1"
+  ],
+  "grade": 4,
+  "thread": "main",
+  "act": 5,
+  "status": "published",
+  "zone": "seven-wells",
+  "giver": "米菈",
+  "note": "初九晚上，米菈一個人站在工寮外面，手裡提著家裡的小秤，一直回頭看。",
+  "needs": [
+    "done:m4-easy-sums"
+  ],
+  "cast": {
+    "mira": "米菈",
+    "mira-mother": "米菈的媽媽",
+    "cook": "伙房的大嬸"
+  },
+  "beats": [
+    {
+      "object": "mira",
+      "at": "a01",
+      "until": "b01",
+      "objective": "米菈站在工寮外面，好像有話要說。去找她"
+    },
+    {
+      "object": "mira-scale",
+      "at": "b01",
+      "until": "c01",
+      "objective": "去坡上米菈家，跟她把這個月的麥子再秤一次"
+    },
+    {
+      "object": "old-slip-box",
+      "at": "c01",
+      "until": "d01",
+      "objective": "一家少一勺，也許是看錯。去伙房翻那個裝舊單子的箱子"
+    },
+    {
+      "object": "os-sylvie",
+      "at": "d01",
+      "objective": "舊單子都找到了。去飯桌旁邊，把數目算給希爾薇看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "os-sylvie",
+      "kind": "npc",
+      "sprite": "sylvie",
+      "name": "希爾薇",
+      "at": [
+        4,
+        7
+      ],
+      "room": "kitchen-room",
+      "when": "before",
+      "talk": [
+        "「還不睡嗎？」她問你。她自己也還沒睡，正在磨一把已經很亮的劍。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "old-slip-box",
+      "talk": [
+        "箱子把蓋子蓋得好好的，鑰匙掛在自己的鎖旁邊。你走過去，牠很有禮貌地打開一點點。"
+      ]
+    },
+    {
+      "object": "mira",
+      "talk": [
+        "你、你都算好了嗎？……沒有，沒事。我們家的秤，我已經拿回去了。"
+      ]
+    },
+    {
+      "object": "mira-scale",
+      "talk": [
+        "秤盤洗過了，三顆石頭放回原來的位置，從大排到小。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "明天就是初十。月亮照在紅土上，米菈站在工寮的牆邊，把一把小秤抱在懷裡，用外套蓋住。平常她都是用跑的，今天晚上她一步也沒有動。", "en": "Tomorrow is the tenth. Mira stands by the shed. She has a little scale under her coat. She always runs. Tonight she does not move.", "next": "a02"},
+    "a02": {"type": "line", "speaker": "dragon", "text": "米菈！妳躲在這裡做什麼？我們在玩捉迷藏嗎？", "en": "Mira! What are you doing here? Are we playing hide and seek?", "next": "a03"},
+    "a03": {"type": "line", "speaker": "mira", "text": "噓！……沒有。小聲一點。", "en": "Shh! No. Please be quiet.", "next": "a04"},
+    "a04": {"type": "narration", "text": "她看看左邊，看看右邊，又回頭看坡上自己家的窗戶。窗戶是亮的。她吸了一口氣，說得很快，好像怕自己會後悔。", "en": "She looks left and right. She looks back at her house. There is a light in the window. Then she talks very fast.", "next": "a05"},
+    "a05": {"type": "line", "speaker": "mira", "text": "我家的麥子，每個月都少一勺。", "en": "Every month, one spoon is missing from our grain.", "next": "a06"},
+    "a06": {"type": "narration", "text": "說完，她的臉就紅了，連脖子也紅了。她低頭看著自己的鞋子，好像做錯事的人是她。", "en": "Her face goes red. She looks at her shoes. She looks like she did something bad.", "next": "a07"},
+    "a07": {"type": "line", "speaker": "sylvie", "text": "少一勺？妳怎麼知道的？", "en": "One spoon? How do you know?", "next": "a08"},
+    "a08": {"type": "line", "speaker": "mira", "text": "我會用秤，是媽媽教我的。我從四月開始，每個月都偷偷秤。衡塔的袋子上寫七十二瓢，我秤出來都不夠。……會不會是我看錯了？", "en": "Mom showed me how to use a scale. I weigh our grain every month. The sack says seventy-two scoops. But it is never enough. Am I wrong?", "next": "a09"},
+    "a09": {"type": "narration", "text": "你想起她在伙房裡問你的話：「要是我有一題，也可以問你嗎？」原來就是這一題。你馬上把手札翻開，連問題都還沒有聽完，手就已經想開始寫了。", "en": "You remember her words. \"Can I ask you something, too?\" This is her question! You open your notebook at once.", "next": "a10"},
+    "a10": {"type": "line", "speaker": "mira", "text": "我還沒有問過我媽媽。你先……", "en": "I did not ask my mom about it yet. Please, first...", "next": "a11"},
+    "a11": {"type": "narration", "text": "坡上的門開了，傳來木桶碰在一起的聲音。米菈馬上閉上嘴巴，把秤往外套裡面塞。過了一會兒，門又關上了，她還是看著那邊。", "en": "A door opens on the hill. You hear a bucket. Mira stops talking. She hides the scale. Then the door closes. She still looks at it.", "next": "a12"},
+    "a12": {"type": "narration", "text": "你等了一下，她沒有往下說。你想，她要說的一定是「你先幫我算」。這個你最會了。", "en": "You wait. She does not finish. You think, \"She wants to say, please count it for me first.\" You are good at that!", "next": "a13"},
+    "a13": {"type": "choice", "prompt": "米菈看著你。你要先說什麼？", "options": [{"text": "「不用怕，我幫妳算清楚！」", "next": "a-count"}, {"text": "「妳很厲害，自己秤了半年。」", "next": "a-praise"}]},
+    "a-count": {"type": "line", "speaker": "mira", "text": "……好。你算什麼都對。", "en": "OK. You are always right.", "next": "a14"},
+    "a14": {"type": "narration", "text": "她說「好」的時候，聲音越來越小。你沒有注意到，因為你已經在想，七十二減掉一勺，要怎麼寫比較清楚。", "en": "Her voice is very small. You do not notice. You are already thinking about the numbers.", "next": "a-go"},
+    "a-praise": {"type": "narration", "text": "米菈抬起頭，眼睛亮了一下。「我秤了六次，」她說，「每次都換一個時間，早上秤，晚上也秤。」她把秤抱得比剛才鬆了一點。", "en": "Mira looks up. \"I did it six times,\" she says. \"In the morning, and at night, too.\" She does not hold the scale so tightly now.", "next": "a-go"},
+    "a-go": {"type": "line", "speaker": "sylvie", "text": "妳爸爸知道嗎？", "en": "Does your dad know?", "next": "a15"},
+    "a15": {"type": "line", "speaker": "mira", "text": "我問過他，衡塔的人會不會秤錯。爸爸說，大人算過的，不會錯，然後他就去修木架了。他說這句話的時候，朝北邊點了一下頭。", "en": "I asked him, \"Can the Grain Tower be wrong?\" He said, \"Never. Lord Glenn did the numbers.\" Then he nodded to the north.", "next": "a16"},
+    "a16": {"type": "line", "speaker": "sylvie", "text": "我們再秤一次。只有親眼看見的，才可以說。", "en": "Let us weigh it again. We must see it with our own eyes.", "next": "a17"},
+    "a17": {"type": "line", "speaker": "mira", "text": "我家這個月都在伙房吃南瓜糊，那一袋還沒有吃。我秤過一次，又照原來的樣子綁回去了。……走後面那條路，比較不會遇到人。", "en": "We ate at the kitchen this month. So our sack is still full. I weighed it and closed it again. Let us take the back road. Nobody will see us there.", "next": "a18"},
+    "a18": {"type": "narration", "text": "往坡上的路又窄又暗，米菈走在最前面，每到轉彎就停下來聽一聽。小龍覺得很好玩，也學她停下來聽，結果撞到你的腿，發出好大的聲音。", "en": "The road up the hill is dark. Mira stops at every corner and listens. The dragon does the same. Then it hits your leg. Bump!", "next": "a19"},
+    "a19": {"type": "narration", "text": "米菈嚇得蹲了下去。過了好一會兒，她才慢慢站起來，對小龍說沒關係，可是她抱著秤的手一直沒有放鬆。", "en": "Mira drops down. She waits. Then she stands up again. \"It is OK,\" she tells the dragon. But her hands are still tight on the scale.", "next": "b01"},
+    "b01": {"type": "narration", "text": "米菈家在坡上最高的地方，裡面很小，什麼都擺得整整齊齊。她的媽媽正要出門，手上提著兩個空桶子，看見你們，把桶子放了下來。", "en": "Mira's house is high on the hill. It is small and very clean. Her mother is going out with two buckets. She sees you and puts them down.", "next": "b02"},
+    "b02": {"type": "line", "speaker": "mira-mother", "text": "食飽未？", "en": "Tsia̍h-pá--buē?", "next": "b03"},
+    "b03": {"type": "narration", "text": "那是在問你吃飽了沒有。三燈港的人也這樣打招呼，沒想到在離海這麼遠的礦場，也有人會說。你趕快說吃飽了，她還是拿了一顆烤番薯，放在你手上。", "en": "It means, \"Did you eat?\" The people in the harbor say that, too. You say yes. But she still gives you a hot sweet potato.", "next": "b04"},
+    "b04": {"type": "narration", "text": "她把手擦乾，看見女兒外套底下露出來的秤桿，停了一下。她看看米菈，再看看你，好像在等誰先開口。", "en": "She sees the scale under Mira's coat. She looks at Mira. She looks at you. She is waiting for someone to talk.", "next": "b05"},
+    "b05": {"type": "narration", "text": "米菈沒有說話。你嘴巴裡塞滿了番薯，也沒有說話。", "en": "Mira says nothing. Your mouth is full of sweet potato. You say nothing, too.", "next": "b06"},
+    "b06": {"type": "line", "speaker": "mira-mother", "text": "……那把秤很舊了，用的時候，手要輕一點。我去提水，晚一點才回來。", "en": "That scale is old. Be soft with it. I am going to get water. I will be back late.", "next": "b07"},
+    "b07": {"type": "narration", "text": "門關上了，腳步聲往坡下走去。米菈站在那裡聽了好一會兒，才把秤拿出來，放在桌上。", "en": "The door closes. She walks down the hill. Mira listens for a long time. Then she puts the scale on the table.", "next": "t01"},
+    "t01": {"type": "tale", "title": "三顆石頭", "text": "「先看秤準不準。」米菈說。\n\n她一碰到秤，就不緊張了，連說話的聲音都變得不一樣。\n\n秤桿是木頭做的，上面刻著一條一條的線。長的線是一瓢，兩條長線中間有三條短的線，把一瓢分成四份。「一份就是一勺，」米菈說，「眼睛要跟它一樣高，從上面看會看歪。」\n\n你蹲下來，下巴靠在桌子上。小龍也把下巴靠上來。\n\n米菈拿出三顆洗得很乾淨的石頭，大的是十瓢重，中的五瓢，小的一瓢。她先放大的，秤砣剛好停在第十條線。再放中的，停在第五條。\n\n「這是媽媽從河邊撿的，」她說，「她磨了好久，磨到剛剛好，才放進口袋。她說石頭不會騙人，也不會變瘦。」\n\n小石頭也剛剛好。\n\n「換一種東西再試一次。」你說。這是你在石磨鎮學的，一種方法說對，不一定對；兩種方法都說對，就比較可以相信。\n\n米菈想了想，去門口提了半桶井水。一瓢水倒進秤盤，停在第一條線的旁邊，再倒一瓢，又往旁邊走一樣遠。每一次都一樣。秤沒有壞。\n\n然後你們去搬麥子。\n\n袋子靠在牆角，麻繩的尾巴往裡面塞，綁得跟衡塔的人綁的一樣。袋口縫著一張小布條，寫著「七十二瓢」。米菈把手放在繩子上，沒有拉。\n\n「要是這次剛好七十二呢？」她問。\n\n「那就是你們家的秤以前壞過，現在好了。」你說。\n\n「要是這樣就好了。」米菈說。\n\n她拉開了繩子。\n\n麥子一次秤十瓢，倒進盆子裡，再秤下一個十瓢。你在紙上畫一條線，再畫一條線。小龍負責看秤桿，牠看得太認真，鼻子碰到秤盤，秤桿晃了好久，只好重來一次。米菈叫牠把鼻子收好，牠就用兩隻前腳把自己的鼻子捏住。十、二十、三十。屋子裡只有麥子流下去的聲音，沙沙沙的，像下小雨。\n\n七十。袋子變得軟軟的，剩下最後一點點。\n\n米菈把袋子倒過來抖一抖，連一粒都沒有留下。她把最後那一點放上秤盤，你們三個人一起把下巴靠在桌子上，等秤桿停下來。", "glossary": [{"word": "秤砣", "meaning": "掛在秤桿上可以移動的重東西，用來看有多重"}], "next": "b08"},
+    "b08": {"type": "choice", "prompt": "秤桿停在第一條長線，再過去第三條短線。加上前面的七十瓢，一共多少？", "options": [{"text": "七十一瓢又三勺", "next": "b-r"}, {"text": "七十三瓢又一勺", "next": "b-w"}, {"text": "七十瓢又四勺", "next": "b-w"}]},
+    "b-w": {"type": "line", "speaker": "mira", "text": "不對。長的線是一瓢，短的線是一勺。它過了一條長的，三條短的。", "en": "No. A long line is one scoop. A short line is one spoon. It is one long line and three short lines.", "next": "b09"},
+    "b09": {"type": "narration", "text": "你重新看，下巴貼著桌子。七十瓢，加上一瓢，再加三勺。是七十一瓢又三勺。", "en": "You look again. Seventy, and one more scoop, and three spoons.", "next": "b-r"},
+    "b-r": {"type": "narration", "text": "七十一瓢又三勺。四勺才是一瓢，差一勺，就是七十二瓢了。你們把麥子全部倒回去，從頭再秤一次，還是一樣。", "en": "Seventy-one scoops and three spoons. Four spoons make one scoop. So one spoon is missing. You do it all again. It is the same.", "next": "b10"},
+    "b10": {"type": "narration", "text": "米菈走到床邊，從枕頭旁邊拿出一本小本子。那是用舊領糧單的背面訂起來的，她抱了一下，才打開給你看。", "en": "Mira goes to her bed. She takes out a little book. She holds it for a moment. Then she opens it for you.", "next": "p01"},
+    "p01": {"type": "passage", "title": "米菈家的秤本", "text": "米菈的秤本\n四月　七十一瓢又三勺。\n五月　七十一瓢又三勺。\n六月　七十一瓢又三勺。我秤了兩次。\n七月　七十一瓢又三勺。請爸爸幫我秤，他說他看不懂線，他幫我抬。\n八月　七十一瓢又三勺。有一隻螞蟻在上面，我把牠請下來，還是一樣。\n九月　七十一瓢又三勺。\n可能是我們的秤壞了。\n（最下面有一行字，用麵包屑擦掉了，擦得很輕，你還看得出來：先問媽媽。）", "questions": [{"id": "m4-one-spoon-p01-1", "level": "retrieve", "prompt": "六個月裡，米菈秤出來的麥子是多少？", "choices": ["每個月都不一樣", "每個月都差一勺", "越來越少", "只有四月不夠"], "answer": 1, "explanation": "四月到九月，每一行都是七十一瓢又三勺，每一次都比七十二瓢少一勺。"}, {"id": "m4-one-spoon-p01-2", "level": "infer", "prompt": "米菈寫的是「可能是我們的秤壞了」。她沒有寫的是什麼？", "choices": ["她每個月都秤了麥子", "爸爸幫她抬過袋子", "秤盤上爬過一隻螞蟻", "是衡塔的人秤得不對"], "answer": 3, "explanation": "她只說自己家的秤可能壞了，沒有說是別人的錯。"}, {"id": "m4-one-spoon-p01-3", "level": "interpret", "prompt": "米菈秤了六個月，為什麼不敢告訴大家？", "choices": ["她怕是自己弄錯了", "她忘記寫在哪一頁", "她覺得一勺很好玩", "她想自己留著麥子"], "answer": 0, "explanation": "她一次一次再秤，最後還寫「可能是我們的秤壞了」，可見她一直怕是自己不對。"}, {"id": "m4-one-spoon-p01-4", "level": "evaluate", "prompt": "擦掉的那一行，最能看出米菈心裡的什麼？", "choices": ["她不喜歡媽媽碰她的本子", "她寫錯字，就把它擦乾淨", "有一件事，她還沒有決定好", "她已經問過媽媽，問好了"], "answer": 2, "explanation": "寫了「先問媽媽」，又擦掉，表示她想過要問，可是還沒有問，也還不知道該怎麼辦。"}], "next": "b11"},
+    "b11": {"type": "narration", "text": "你看見了那一行字。你想，那大概是她從前寫的，擦掉了，就是不用了。你把「七十一瓢又三勺」抄進手札，在下面畫了兩條線。", "en": "You see the last line. \"She does not need it now,\" you think. You write the number in your notebook. You draw two lines under it.", "next": "b12"},
+    "b12": {"type": "line", "speaker": "dragon", "text": "只少一勺，也要算嗎？我每次吃飯，都掉一勺在地上。", "en": "It is only one spoon. Is it important? I drop one spoon every time I eat.", "next": "b13"},
+    "b13": {"type": "narration", "text": "米菈把麥子倒回袋子裡，連掉在桌縫的三粒也挑出來，放了回去。她照原來的樣子綁好繩子，尾巴往裡面塞，再把袋子靠回牆角，跟剛才一模一樣。", "en": "Mira puts all the grain back in the sack. She ties the rope the same way. She puts the sack back by the wall. Now it looks the same as before.", "next": "b14"},
+    "b14": {"type": "narration", "text": "「每一次都少一勺，就要算。」你說，「而且，用的是同一把大秤。要是你們家少一勺，別人家呢？」米菈抬起頭看你，她好像沒有想過這件事。", "en": "\"It is every time,\" you say. \"And they use one big scale for everyone. So what about the other houses?\" Mira looks up. She did not think of that.", "next": "b15"},
+    "b15": {"type": "line", "speaker": "mira", "text": "別人家……也會少嗎？", "en": "The other houses, too?", "next": "b16"},
+    "b16": {"type": "line", "speaker": "sylvie", "text": "伙房有一箱舊單子。去看看，就知道是從哪一天開始的。", "en": "There is a box of old papers in the kitchen. We can look there.", "next": "b17"},
+    "b17": {"type": "line", "speaker": "mira", "text": "我要在家裡等媽媽。……那個，學徒，這件事……", "en": "I must wait for Mom. Um, about this...", "next": "b18"},
+    "b18": {"type": "narration", "text": "「交給我就好！」你已經跑到門口了。跑下坡的時候，你回頭看，她還站在門邊，兩隻手抓著門框，影子細細長長的。", "en": "\"Leave it to me!\" you say. You are already at the door. You run down the hill. You look back. She is still standing there.", "next": "c01"},
+    "c01": {"type": "narration", "text": "你一路跑到伙房，肚子裡的番薯還是熱的。你在心裡把「七十一瓢又三勺」念了一遍又一遍，怕一停下來就忘記。路上有人跟你說晚安，你也回答他：「又三勺。」", "en": "You run to the kitchen. You say the numbers again and again. \"Good night,\" says a man. \"And three spoons!\" you say.", "next": "c02"},
+    "c02": {"type": "narration", "text": "伙房的爐子還有一點紅紅的火，大嬸坐在旁邊打瞌睡，湯勺抱在懷裡。舊箱子放在牆角，是從閣樓搬下來的，扁扁長長，少了一個角。", "en": "There is a small red fire in the kitchen. The cook is asleep with her spoon. The old box is in the corner. It is long and flat.", "next": "c03"},
+    "c03": {"type": "narration", "text": "你把手伸進去拿單子。才摸到第一張，蓋子「喀」的一聲合了起來，咬住了你的袖子。箱子底下伸出四隻短短的腳，往後拖。", "en": "You put your hand in the box. Snap! It bites your sleeve. It has four little legs. It pulls you.", "next": "c04"},
+    "c04": {"type": "line", "speaker": "dragon", "expr": "surprised", "text": "箱子咬人！我認得這種！去年也有一個！", "en": "The box bites! I know this one! We met one last year!", "next": "c05"},
+    "c05": {"type": "narration", "text": "去年那一個圓滾滾的，替主人看守寶貝。這一個瘦瘦的，身上貼滿了舊單子，貼得一層又一層，嘴巴裡發出「一戶一張、一戶一張」的聲音。", "en": "That one was round. This one is thin. It has old papers all over it. \"One house, one paper,\" it says. \"One house, one paper.\"", "next": "c06"},
+    "c06": {"type": "line", "speaker": "sylvie", "text": "牠是收單子的箱子。收了太多年，忘記是替誰收的，只記得不可以給別人拿走。", "en": "It keeps papers. It did that for too many years. Now it forgets who they are for. It will not give them to anyone.", "next": "c07"},
+    "c07": {"type": "narration", "text": "你看見鎖頭旁邊刻著一行字，淡得快要看不見了，被單子蓋住了一半。那就是牠的真名。你要念給牠聽，牠才會放開。", "en": "There are pale words by its lock. A paper hides half of them. That is its true name. You must read it.", "next": "c08"},
+    "c08": {"type": "line", "speaker": "sylvie", "expr": "determined", "text": "袖子不要硬拉，會破。我按住蓋子，你念！", "en": "Do not pull your sleeve. I will hold the lid. You read!", "next": "c09"},
+    "c09": {"type": "battle", "foe": "chest-mimic", "next": "c10"},
+    "c10": {"type": "narration", "text": "箱子鬆開了嘴巴，把你的袖子吐出來，還用舌頭舔平。牠愣了一下，伸出短短的腳，往自己的鎖旁邊摸，摸到一把小鑰匙。", "en": "The box lets go. It licks your sleeve flat. Then it feels its own lock. There is a little key there.", "next": "c11"},
+    "c11": {"type": "narration", "text": "「單子是替四十八戶收的，」牠說，聲音像紙張在摩擦，「誰要來對，都可以對。我等了好久，都沒有人來對。」", "en": "\"These papers are for the forty-eight houses,\" it says. \"Anyone can come and look. I waited and waited. Nobody came.\"", "next": "c12"},
+    "c12": {"type": "narration", "text": "然後牠張開嘴巴，把九年的單子，一疊一疊吐在地上，連摺角都壓平了。大嬸翻了一個身，說了一句「不要滴到湯」，又睡著了。", "en": "Then it opens its mouth. Nine years of papers come out. The cook turns in her sleep. \"Do not drip on the soup,\" she says.", "next": "c13"},
+    "c13": {"type": "line", "speaker": "cook", "expr": "sleepy", "text": "……還有誰沒有吃……", "en": "Who did not eat?", "next": "c14"},
+    "c14": {"type": "line", "speaker": "dragon", "text": "九年都沒有人來看過？一次也沒有？", "en": "Nobody came in nine years? Not one time?", "next": "c15"},
+    "c15": {"type": "narration", "text": "「有一個，」箱子想了想，「三年前，一個很瘦的女人，提著水桶來的。她看了三張，看完放回去，一句話也沒有說。」你正忙著點蠟燭，沒有聽清楚。", "en": "\"One came,\" says the box. \"Three years ago. A thin woman with a bucket. She looked at three papers. Then she put them back.\" You are busy with your candle. You do not hear it well.", "next": "c16"},
+    "c16": {"type": "narration", "text": "你坐在地上，把單子一張一張攤開。去年的、前年的、大歉收那一年的。最底下那幾張，紙都黃了，邊邊被蟲咬成波浪。", "en": "You sit on the floor. You put the papers on the floor. Last year. The year before. The oldest papers are yellow.", "next": "c17"},
+    "c17": {"type": "order", "prompt": "把這幾張領糧單，從最早的排到最近的。", "items": ["四一八年九月：秤，用舊秤", "四一八年十月：秤，換衡塔新秤", "四二一年十二月：有人在旁邊畫了一隻公雞", "四二四年六月：紙上有一個湯碗的印子", "四二七年九月：秤，用衡塔新秤"], "hint": "先看年，再看月。", "explanation": "四一八年九月還用舊秤，十月就換成衡塔的新秤，一直用到今年九月。", "next": "p02"},
+    "p02": {"type": "passage", "title": "兩張舊領糧單", "text": "【四百一十八年九月　領糧單】\n七井礦場，四十八戶。\n每戶一袋，一袋七十二瓢。\n秤：礦場的舊秤。\n領糧的人說：「麥子很乾，很好。」\n【四百一十八年十月　領糧單】\n七井礦場，四十八戶。\n每戶一袋，一袋七十二瓢。\n秤：衡塔送來的新秤。舊秤收回，不再使用。\n（後面每一個月的單子，都寫著「秤：衡塔送來的新秤」。）", "questions": [{"id": "m4-one-spoon-p02-1", "level": "retrieve", "prompt": "四百一十八年十月的單子，和九月的比，哪裡不一樣？", "choices": ["戶數變少了", "一袋變重了", "換了一把秤", "沒有寫年份"], "answer": 2, "explanation": "戶數和每袋的瓢數都一樣，只有秤不同：九月用礦場的舊秤，十月換成衡塔的新秤。"}, {"id": "m4-one-spoon-p02-2", "level": "infer", "prompt": "十月換秤的時候，還有哪一件事，讓礦場以後沒有東西可以自己對一對？", "choices": ["原來的那把秤被收走了", "一袋改成裝七十一瓢了", "舊的單子全部燒掉了", "領糧改成半夜發了"], "answer": 0, "explanation": "單子上寫「舊秤收回，不再使用」。只剩下一把秤，就沒有東西可以比，秤準不準，大家也不會知道。"}, {"id": "m4-one-spoon-p02-3", "level": "interpret", "prompt": "換了新秤以後，單子上還是寫「一袋七十二瓢」。你要相信，還要先做什麼？", "choices": ["問書吏一共寫了幾張", "看紙有沒有變成黃色", "數一數有幾戶人家", "用另一把秤自己秤秤看"], "answer": 3, "explanation": "單子上寫的，要跟真的東西對過才知道。米菈家就是用自己的秤，秤出少了一勺。"}], "next": "c18"},
+    "c18": {"type": "narration", "text": "牆邊有一袋杭特家寄放的麥子，還沒有拆。你跟大嬸的瞌睡說了一聲「借一下」，跑上坡去拿秤，再跑下來。七十一瓢又三勺。", "en": "There is a sack from Hunt's house by the wall. You run up the hill for the scale. You run back down. Seventy-one scoops and three spoons.", "next": "c19"},
+    "c19": {"type": "narration", "text": "不是只有米菈家。同一把大秤，量給四十八戶，一戶都沒有漏掉。從那張黃黃的單子開始，到現在，九年了。", "en": "It is not only Mira's house. One big scale weighs for everyone. It started with that yellow paper. That was nine years ago.", "next": "d01"},
+    "d01": {"type": "line", "speaker": "sylvie", "text": "找到什麼了？你的鼻子上都是灰。", "en": "What did you find? There is dust on your nose.", "next": "d02"},
+    "d02": {"type": "narration", "text": "你把單子一張一張排在飯桌上，越說越快，連手都在比。希爾薇放下劍，把凳子拉過來。她說，你明天要說給大家聽的話，先說給她聽。", "en": "You put the papers on the table. You talk faster and faster. Sylvie sits down. \"Tell me first,\" she says.", "next": "d03"},
+    "d03": {"type": "line", "speaker": "sylvie", "text": "我來當書吏。你站在那邊，我念他說的話，哪一句不對，你就拿證據給我看。", "en": "I will be the scribe. I will say his words. Which one is wrong? Show me why.", "next": "d04"},
+    "d04": {"type": "testify", "speaker": "sylvie", "prompt": "希爾薇站直，把聲音壓低，學書吏說話。哪一句和你看過的紙對不起來？", "claims": [{"text": "七井礦場一共四十八戶，每戶一袋。"}, {"text": "一袋七十二瓢，一勺不差。", "evidence": "book", "reply": "……好，這一句我說不下去了。書吏聽了，也會說不下去。"}, {"text": "從以前到現在，都是用同一把秤。", "evidence": "slip", "reply": "對，單子上寫得很清楚，舊的那一把被收走了。"}], "evidence": [{"id": "book", "title": "米菈家的秤本", "quote": "四月　七十一瓢又三勺。"}, {"id": "slip", "title": "四百一十八年十月的單子", "quote": "秤：衡塔送來的新秤。舊秤收回，不再使用。"}, {"id": "sheet", "title": "四百一十八年九月的單子", "quote": "領糧的人說：「麥子很乾，很好。」"}], "next": "d05"},
+    "d05": {"type": "narration", "text": "「從四百一十八年十月，到今年九月，」你說，「一共九年。一年十二個月，九年是一百零八個月。」你把蠟燭移近一點，開始算。", "en": "\"From October 418 to this September,\" you say. \"That is nine years. It is 108 months.\" You move the candle closer.", "next": "d06"},
+    "d06": {"type": "choice", "prompt": "一戶一個月少一勺，一百零八個月就是一百零八勺。四勺是一瓢，一戶一共少了幾瓢？", "options": [{"text": "二十四瓢", "next": "d-w"}, {"text": "二十七瓢", "next": "d-r"}, {"text": "三十六瓢", "next": "d-w"}]},
+    "d-w": {"type": "line", "speaker": "sylvie", "text": "再除一次。一百零八除以四，先除一百，再除八。", "en": "Try it again. First do 100. Then do 8.", "next": "d07"},
+    "d07": {"type": "narration", "text": "一百除以四是二十五，八除以四是二，加起來是二十七。你把答案圈起來。", "en": "100 in four parts is 25. 8 in four parts is 2. So it is 27. You draw a circle around it.", "next": "d-r"},
+    "d-r": {"type": "narration", "text": "二十七瓢，一個人一天一瓢，可以吃二十七天。那還只是一戶。你翻到新的一頁，寫下四十八，寫得很大。", "en": "One person can eat twenty-seven scoops for twenty-seven days. And that is only one house. There are forty-eight houses.", "next": "t02"},
+    "t02": {"type": "tale", "title": "一百零八個月", "text": "四十八乘一百零八。\n\n你先算四十八乘一百，四千八百。再算四十八乘八，三百八十四。加起來，五千一百八十四勺。\n\n五千多勺。你看著那個數字，覺得它好像會動。\n\n四勺一瓢，那就是一千兩百九十六瓢。一袋七十二瓢，你一袋一袋地減，減到第十八次，剛好減完，一瓢也不剩。\n\n十八袋。\n\n你又算了一遍，還是十八袋。你換一個方法，從後面算回來，也是十八袋。\n\n窗戶外面黑漆漆的，全礦場都睡了。他們排得那麼整齊，一戶一戶按手印，朝北邊點頭，說多謝。沒有人知道。書吏說「一勺不差」的時候，聲音那麼好聽，大家都相信他。\n\n你想到杭特，把半袋麥子分成二十包，一天只開一包。你想到米菈家，每個月最後六天都在吃南瓜。要是那一勺沒有少，他們就可以多吃好幾口。你又想到托本，他連問都沒有問，只說大人算過的，不會錯。\n\n你越想越生氣，臉都熱起來了。\n\n可是在生氣的下面，還有另外一種感覺，熱熱的，癢癢的，一直想往上跳。九年，一百零八張單子，那麼多大人，沒有一個人算出來。你算出來了。你好想去叫醒一個人，誰都可以，叫他起來看這個數字。可是你又捨不得，這種事，要等大家都在的時候說。\n\n你站起來，在伙房裡走過來，走過去。明天早上，四十八戶都會站在廣場上。書吏會說：「一袋七十二瓢，一勺不差。」然後你就走出去。你要站在哪裡呢？搬一個木箱好了，後面的人才看得見。\n\n你把要說的話寫在紙上，從第一句開始寫。寫好了，念一遍，把「好像」劃掉，改成「一定」。再念一遍，把「我們」劃掉，改成「我」。\n\n蠟燭燒完了一根，你又點了一根。\n\n小龍早就趴在舊箱子上睡著了。箱子沒有趕牠，把蓋子蓋得平平的，讓牠睡得舒服一點。\n\n念到第五遍，每一個字都很清楚，又大聲，又好聽。你想像大家張大了嘴巴，然後開始拍手。\n\n你忍不住笑了出來。", "glossary": [{"word": "一瓢也不剩", "meaning": "剛剛好用完，沒有多出來的"}], "next": "d08"},
+    "d08": {"type": "narration", "text": "「葛蘭大人偷了大家的麥子！」你對希爾薇說。她看著桌上的單子，沒有馬上點頭，用手指按住大歉收那一年的那一張。", "en": "\"Lord Glenn took everyone's grain!\" you say. Sylvie looks at the papers. She does not nod. She puts a finger on one from the bad year.", "next": "d09"},
+    "d09": {"type": "line", "speaker": "sylvie", "text": "那三十袋呢？那也是他送的。", "en": "What about the thirty sacks? He sent those, too.", "next": "d10"},
+    "d10": {"type": "narration", "text": "「那是另外一件事。」你說。你說得很快。希爾薇又看了一會兒，把單子還給你，問了另一個問題。", "en": "\"That is a different thing,\" you say quickly. Sylvie gives the papers back to you. Then she asks one more question.", "next": "d11"},
+    "d11": {"type": "line", "speaker": "sylvie", "text": "米菈知道你明天要念嗎？", "en": "Does Mira know about this? You are going to read it tomorrow.", "next": "d12"},
+    "d12": {"type": "choice", "prompt": "你想起米菈站在門邊的樣子。你怎麼回答？", "options": [{"text": "「她一定會高興。」", "next": "d-glad"}, {"text": "「她知道我在算。」", "next": "d-know"}]},
+    "d-glad": {"type": "narration", "text": "「她本來怕是自己看錯，」你說，「現在知道沒有看錯，一定會高興。」你說得很有把握，因為要是你，你就會很高興。", "en": "\"She was afraid she was wrong,\" you say. \"But she was right! She will be so happy.\" You are sure. You would be happy, too.", "next": "d-end"},
+    "d-know": {"type": "narration", "text": "「她知道我在算。」你說。希爾薇說，她問的不是這個。你低頭整理單子，把邊邊對齊。「她一定會高興的。」你又說。", "en": "\"She knows I am counting,\" you say. \"That was not my question,\" says Sylvie. You look down at the papers. \"She will be happy,\" you say.", "next": "d-end"},
+    "d-end": {"type": "narration", "text": "你吹熄蠟燭，抱著單子走出伙房。廣場上空空的，大秤蓋著布，靜靜地站在月光底下。你走過去，掀開布的一角，看了秤砣一眼，再把布蓋好。", "en": "You take the papers and go out. The square is empty. The big scale is under its cloth. You lift the cloth and look at it. Then you put the cloth back.", "next": "d13"},
+    "d13": {"type": "line", "speaker": "dragon", "expr": "sleepy", "text": "明天早上，叫我起來。我要坐在最前面，幫你拍手。", "en": "Wake me up in the morning. I will sit in front. I will clap for you.", "next": "d14"},
+    "d14": {"type": "narration", "text": "希爾薇沒有再問，只是停下腳步，往坡上看。你也跟著看了一下。別人家的燈都熄了，只有米菈家的還亮著，窗戶上有兩個影子，面對面坐著。", "en": "Sylvie does not ask again. She stops and looks up the hill. You look, too. Two people sit in the window. There is still a light in Mira's house.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "tell-them-tomorrow", "title": "明天是初十，我要念給大家聽", "entry": "米菈家自己秤過，領回來的麥子每個月都少一勺。我找出九年的領糧單，從換了新秤那個月開始，四十八戶都少，一共十八袋。明天發糧的時候，我要念給全部的人聽。希爾薇問我，米菈知不知道。我說，她一定會高興。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "star-berry"}]}
+  }
+}
