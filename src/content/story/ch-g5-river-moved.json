@@ -47,6 +47,12 @@
       "type": "narration",
       "text": "橋從這一岸伸出去，伸到一半就沒有了。對面那一岸，也伸出半截來，中間空了一大段。橋底下一滴水也沒有，只有石頭。這就是船長說的，那座斷掉的橋。",
       "en": "It went out from this side, and then it stopped in the air. There was no water under it, only stones.",
+      "next": "a02b"
+    },
+    "a02b": {
+      "type": "narration",
+      "text": "你想起書庫裡那些「待查」的紙，最後一張寫著：東橋的橋腳鬆了，請在冬天以前，派人來看。那是四百一十二年十月寫的。原來說的就是這座橋。後來，沒有人來看。",
+      "en": "You remembered an old paper in the library. \"East Bridge is not safe. Please send someone before winter.\" Nobody came.",
       "next": "a03"
     },
     "a03": {
@@ -116,7 +122,7 @@
     "a12": {
       "type": "narration",
       "text": "愛爾莎正在替燈加油。聽見這句話，她整個人愣住了，油滿出來，流了一地，她都沒有發現。過了好一會兒，她才把壺蓋旋緊。",
-      "en": "Elsa was putting oil in the lamp. When she heard this, she stopped, and the oil ran onto the ground.",
+      "en": "Elsa was putting oil in the lamp. She heard this and stopped. The oil ran onto the ground.",
       "next": "a13"
     },
     "a13": {
@@ -129,7 +135,7 @@
     "b01": {
       "type": "narration",
       "text": "客棧裡有一張很長的桌子，坐得下三十個人，今天卻只有你們。愛爾莎說，從前橋還在，一天有六十輛車從門口過。後來橋斷了，大家改走別的路，別的客棧也跟著搬走了。",
-      "en": "Thirty people could sit at the long table, but today there was only you. The other inns had moved away.",
+      "en": "The table was long enough for thirty people. Today there was only you. The other inns were gone.",
       "next": "b02"
     },
     "b02": {
@@ -312,8 +318,14 @@
     },
     "c01": {
       "type": "narration",
-      "text": "第二天是大晴天。愛爾莎看了上游的天，聽了聽風，才把麵包包好交給你們。她說，要找從前的渡口，就去問羅恩。他們家住在河邊好幾十年，每年都有記帳。",
+      "text": "第二天是大晴天。愛爾莎看了上游的天，聽了聽風，才把麵包包好交給你們。她說，要找從前的渡口，就去問羅恩。他們家住在河邊好幾十年，什麼都會記下來。",
       "en": "The next day was sunny. \"Ask Ron about the old ferry,\" said Elsa. \"His family writes everything down.\"",
+      "next": "c01b"
+    },
+    "c01b": {
+      "type": "narration",
+      "text": "你們正要出門，芬恩趕著貨車到了，海莉船長叫他送一簍魚乾來。愛爾莎看看他，又看看爐子上的鍋子，把湯勺放到他手裡。芬恩還沒坐下，就開始幫忙顧鍋子了。",
+      "en": "Then Finn came with his cart and a box of dry fish. Elsa put a big spoon in his hand. Now he had to watch the pot.",
       "next": "c02"
     },
     "c02": {
@@ -326,7 +338,7 @@
       "type": "line",
       "speaker": "ron",
       "text": "這是我們家的老門板。房子拆了三次，門都沒有丟。河離我們家有多遠，每年都刻在上面。",
-      "en": "We built our house again three times, but we always kept this old door. It tells you where the river was.",
+      "en": "This is our old door. We built the house again three times, but we kept the door. It tells you where the river was.",
       "next": "p02"
     },
     "p02": {
@@ -774,14 +786,14 @@
     "h01c": {
       "type": "narration",
       "text": "愛爾莎說，圖滿十年那一年，本來要重畫。可是每次派人去量山量河，都有人摔傷。元帥去看過那些受傷的人，回來就把十年改成二十年。他想，山又沒有動，少去一趟，就少傷幾個人。",
-      "en": "It was time for a new map. But people often got hurt in the mountains, so he waited ten more years.",
+      "en": "It was time for a new map. But people often got hurt in the mountains. So he waited ten more years.",
       "listen": "hurt",
       "next": "h01d"
     },
     "h01d": {
       "type": "narration",
-      "text": "「抵達以後，他派了十個人往東邊去找，沒有回來。」她說，「隔年又派四個人去找他們，也沒有回來。我寫過兩張紙，報告河搬到哪裡，路塔都收進『待查』的櫃子。他再也不讓別人往東走了。」",
-      "en": "\"He sent ten people to the east,\" said Elsa. \"They never came back. He sent four more to look for them. They never came back, too.\"",
+      "text": "「抵達以後，他派了十個人往東邊去找，沒有回來。」她說，「隔年又派四個人去找，也沒有回來。他就再也不讓人往東走了。我寫過兩張紙報告河搬到哪裡，也都進了『待查』的櫃子。」",
+      "en": "\"He sent ten people to the east,\" said Elsa. \"They never came back. The next year, he sent four more. They never came back.\"",
       "listen": "sent",
       "next": "h02"
     },

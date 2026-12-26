@@ -127,7 +127,7 @@
     "a01": {
       "type": "narration",
       "text": "八月二十三日傍晚，門口又停了一輛車。洛克從星塔來，諾拉從書庫來，兩個人在半路上碰見，一路上都在比誰的本子記得比較細。里歐帶著朵兒坐芬恩的車，也到了。",
-      "en": "That evening, more people came. Locke came from the Star Tower, Nora came from the library, and Dorrie came with her father.",
+      "en": "On the evening of August twenty-third, more people came. Locke and Nora met on the road. Dorrie came with her father.",
       "listen": "evening",
       "next": "a02"
     },
@@ -135,8 +135,8 @@
       "type": "line",
       "speaker": "dorrie",
       "expr": "excited",
-      "text": "我第一次坐車坐三天！我一路打燈給別的車看，有四輛車回我！",
-      "en": "It was my first long trip! I used my lamp, and four carts answered me!",
+      "text": "我第一次坐車坐三天！燈交給比爾看，他說他一定不會睡著。我一路打燈給別的車看，有四輛車回我！",
+      "en": "My first long trip! Bill is watching our lamp. I used my little one, and four carts answered me!",
       "next": "a02a"
     },
     "a02a": {
@@ -168,7 +168,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "昨天排好的五份紀錄還在桌上，一月五日到十二日，排成一排。洛克把五張舊紙放在上面那一排的空位，順序全是亂的。他請大家先不要動下面那一排。",
+      "text": "前幾天排好的五份紀錄還在桌上，一月五日到十二日，排成一排。洛克把五張舊紙放在上面那一排的空位，順序全是亂的。他請大家先不要動下面那一排。",
       "en": "The five papers were still in one line. Locke put five older papers above them, but they were not in order.",
       "next": "p01"
     },
@@ -399,13 +399,13 @@
     "d01": {
       "type": "narration",
       "text": "你走到路口，坐在燈底下。莫里正在站崗，看看你的臉，把自己的外套放在你旁邊，走到遠一點的地方去看路。河床裡的水已經乾了，蟲子叫得很大聲。",
-      "en": "You went out and sat under the lamp. Mori put his coat next to you, and then he went away to watch the road.",
+      "en": "You went out and sat under the lamp. Mori put his coat next to you. Then he left you alone.",
       "next": "d02"
     },
     "d02": {
       "type": "narration",
-      "text": "你想起一題考試。春天的時候，伊蓮託洛克問你：你要是看到一件事，說了會讓人難過，你會不會說？你一邊吃餅一邊說，當然馬上說。諾拉也說過，下次要替她決定以前，先問她。",
-      "en": "You remembered a question from spring. \"If the truth hurts someone, will you say it?\" You had said, \"Of course. At once!\"",
+      "text": "你想起伊蓮託洛克問你的那一題：你要是知道一件會讓人難過的事，會今天說，還是等一等？你連想都沒有想，就說，當然馬上說。諾拉也說過，下次要替她決定以前，先問她。",
+      "en": "You remembered Locke's question. \"The truth is sad. Do you say it today, or do you wait?\" You said, \"Today, of course!\"",
       "listen": "truth",
       "next": "d03"
     },
@@ -420,13 +420,13 @@
     "d04": {
       "type": "narration",
       "text": "你把手札拿出來，翻到空白的一頁。你從六月三十日寫起，一天寫一行，每一行都寫那一天你本來可以說的時候。寫到半夜，燈油添了一次，才寫完最後一行。",
-      "en": "You opened your notebook. For every day, you wrote one line: the moment when you could tell her.",
+      "en": "You opened your notebook. You wrote one line for every day. On every day, you had a time to tell her.",
       "next": "p02"
     },
     "p02": {
       "type": "passage",
       "title": "五十五行日期",
-      "text": "（學徒的手札。只抄其中幾行。）\n\n六月三十日　名單在我手上。她就在窗戶外面，離我二十步。\n七月一日　我煮了一鍋湯。煮湯比說話容易。\n七月二日　她又跟我說話了。我想，等明天。\n七月八日　下雨，大家都沒有出門。有一整天的時間。\n七月十二日　船長說，可以說的時候就告訴她。我跟她說，他叫我們路上小心。\n七月十四日　她笑到蹲在地上。我想，不要弄壞今天。\n七月十五日　她答應老婆婆會有位子。我張開嘴，又閉起來。\n七月二十八日　她教我認水鳥。旁邊一個人也沒有。\n八月二日　伊達奶奶說，水手去找過她，一個人也沒有。\n八月三日　我寫了五封信，請別人一張也不要漏。\n八月十三日　席拉問寇爾：「你怎麼不問我？」\n八月二十日　牆上那張紙寫著：我也看見了。\n八月二十三日　她問我，這兩個月到底怎麼了。我說，我不餓。\n\n數了一遍，五十五行。\n我每天都想，今天說會讓她難過。\n我沒有想過，她要是從別人那裡聽到，會怎麼樣。",
+      "text": "（學徒的手札。只抄其中幾行。）\n\n六月三十日　名單在我手上。她就在窗戶外面，離我二十步。\n七月一日　我煮了一鍋湯。煮湯比說話容易。\n七月二日　她又跟我說話了。我想，等明天。\n七月八日　下雨，大家都沒有出門。有一整天的時間。\n七月十二日　船長說，可以說的時候就告訴她。我跟她說，他叫我們路上小心。\n七月十四日　她笑到蹲在地上。我想，不要弄壞今天。\n七月十五日　她答應老婆婆會有位子。我正要開口，幼龍跑過來，我就沒有再說。\n七月二十八日　她教我認水鳥。旁邊一個人也沒有。\n八月三日　伊達奶奶說，水手去找過她。我知道是哪一本名單，沒有說。晚上我寫了五封信，請別人一張也不要漏。\n八月十七日　席拉問寇爾：「你怎麼不問我？」\n八月二十日　牆上那張紙寫著：我也看見了。\n八月二十三日　她問我，這兩個月到底怎麼了。我說，我不餓。\n\n數了一遍，五十五行。\n我每天都想，今天說會讓她難過。\n我沒有想過，她要是從別人那裡聽到，會怎麼樣。",
       "glossary": [
         {
           "word": "手札",
@@ -547,7 +547,7 @@
     "e07": {
       "type": "narration",
       "text": "伊達奶奶走以前，請朵兒把那半本名單再翻開一次。十一號那一行，名字的地方是白的。她自己拿筆，一筆一筆寫上「伊達」，又把「人不在」畫掉，在旁邊寫了一個很大的「在」。",
-      "en": "Ida opened the list again. She wrote her name in the empty space, and next to it, one big word: \"Here.\"",
+      "en": "Ida opened the list again. She wrote her name in the empty space. Next to it, she wrote one big word: \"Here.\"",
       "next": "e08"
     },
     "e08": {
@@ -562,7 +562,7 @@
       "type": "line",
       "speaker": "captain",
       "text": "“Ask first. Then write.” 先問，再寫。第八條船，我還沒有答應瑪芮。我會跟她說，要我當船長可以，名單要一個一個問過本人。",
-      "en": "Ask first, then write. I will tell Maree this: I can sail the ship, but we must ask everyone on the list.",
+      "en": "Ask first, then write. I will tell Maree, \"I can sail your ship. But first, we must ask everyone on the list.\"",
       "listen": "ask",
       "next": "f01"
     },
@@ -576,14 +576,14 @@
       "type": "line",
       "speaker": "locke",
       "text": "我也有一件事。……老師的窗框上，每天刻一道。我以為她在數過了幾天。後來我才發現，她是在數還剩幾天。我數過，我不敢說。",
-      "en": "My teacher cuts a small line on her window every day. I thought she counted the past. No. She is counting the days that are left.",
+      "en": "My teacher cuts a line on her window every day. She is not counting the old days. She is counting the days that are left.",
       "next": "f03"
     },
     "f03": {
       "type": "line",
       "speaker": "kober",
-      "text": "葛蘭大人算過一張糧食的單子，壓在秤底下。全國的人，只算了短短幾天份。我一直以為他算錯了。",
-      "en": "Glenn made a plan for food. It was for everyone in the kingdom, but only for a few days. Why so few?",
+      "text": "布莉跟我說，葛蘭大人有一張糧食的單子，壓在秤底下。全國的人，只算了短短幾天份。她問是不是算錯了，他說沒有錯。",
+      "en": "Brie saw Glenn's plan for food. It was for everyone in the kingdom, but only for a few days.",
       "listen": "plan",
       "next": "f04"
     },
@@ -656,8 +656,8 @@
       "type": "line",
       "speaker": "kober",
       "expr": "gentle",
-      "text": "先去問那五個人。問清楚他們在準備什麼。葛蘭大人秋天就要回衡塔了，他那裡最近。",
-      "en": "Ask those five people first. What are they getting ready for? Glenn will be back in the Scale Tower this autumn.",
+      "text": "先去問那五個人。問清楚他們在準備什麼。葛蘭大人最肯回信，秋天他就要回衡塔了，可以先找他。",
+      "en": "Ask those five people first. What are they getting ready for? Start with Glenn. He always answers letters.",
       "next": "ch02"
     },
     "ch02": {

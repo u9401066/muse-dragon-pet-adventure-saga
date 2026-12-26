@@ -153,7 +153,7 @@
     "a01": {
       "type": "narration",
       "text": "船長解開油布，把兩本燈語簿放在長桌上，旁邊就是愛爾莎的行軍手記。兩個人想知道的是同一件事：十六年前那場大暴風裡，他們到底是在哪裡弄錯的？",
-      "en": "The captain put his two books on the long table, next to Elsa's notebook. They both wanted to know the same thing.",
+      "en": "The captain put his two books next to Elsa's notebook. They both wanted to know the same thing. What went wrong?",
       "next": "a01b"
     },
     "a01b": {
@@ -196,7 +196,7 @@
     "a06": {
       "type": "narration",
       "text": "一個在海邊，一個在橋邊，中間就是你們走過來的那條大路，十六年來卻從來沒有見過面。愛爾莎倒了好幾杯茶，誰都沒有喝。幼龍看看左邊那一本，又看看右邊那一本。",
-      "en": "There was only one road between them, but they had never met in sixteen years. Elsa made tea, and nobody drank it.",
+      "en": "There was only one road between them. But they never met in sixteen years. Elsa made tea. Nobody drank it.",
       "next": "a07"
     },
     "a07": {
@@ -209,7 +209,7 @@
     "a08": {
       "type": "narration",
       "text": "「有。」希爾薇說得很慢，「你們還記得嗎？穀窖的葛蘭大人，沒有重數麥子就說夠。星塔的簿子，六日那一行被刮掉了。書塔的軍令，照著急信抄，卻少抄了一個『不』字。」",
-      "en": "\"There are more,\" said Sylvie slowly. \"Do you remember? The wheat was not enough. The wind stopped. One word was missing.\"",
+      "en": "\"There are more,\" said Sylvie slowly. \"Do you remember? There was not enough wheat. The wind stopped. One word was missing.\"",
       "next": "a08b"
     },
     "a08b": {
@@ -227,7 +227,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "「“Oh, that!” 那個喔！」賣貨的芬恩跳起來，從一堆鞋子底下拖出一個扁扁的大包裹。上面寫著：「請在一張夠大的桌子上打開。」他一直找不到夠大的桌子，就先拿來墊鞋子，後來忘了。",
+      "text": "「“Oh, that!” 那個喔！」芬恩跳起來，從一堆鞋子底下拖出一個扁扁的大包裹。上面寫著：「請在一張夠大的桌子上打開。」他一直找不到夠大的桌子，就先拿來墊鞋子，後來忘了。",
       "en": "\"Oh, that!\" Finn pulled a big flat packet out from under his shoes. \"Please open this on a big table,\" it said.",
       "next": "b02"
     },
@@ -262,7 +262,7 @@
     "b06": {
       "type": "narration",
       "text": "莫里冒著雨跑出去，又跑回來，從信袋裡掏出一捲紙，是葛蘭帳本第四十一頁的抄件。布莉也從背包裡拿出穀窖的倉門簿，那是寇爾從前天天寫的，她要親手還給他。",
-      "en": "Mori ran out into the rain and came back with a page from Glenn's book. Brie had Cole's old book, too.",
+      "en": "Mori ran out into the rain. He came back with a page from Glenn's book. Brie had Cole's old book, too.",
       "next": "b07"
     },
     "b07": {

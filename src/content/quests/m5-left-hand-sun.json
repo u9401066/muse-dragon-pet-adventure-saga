@@ -94,16 +94,28 @@
     {
       "object": "ron",
       "talk": [
-        "伊達奶奶說她家到井邊是十五步。我請她走給我看，真的是十五步！七十幾年了，步子一點也沒有變。"
+        "伊達奶奶說，客棧門口到井邊是二十六步。我自己去量，真的是二十六步！八十一歲了，她的腳比我的量繩還準。"
       ]
     }
   ],
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "第二天一早，你們正要去路口找那個舉燈的人，他自己先來了。他後面跟著一輛牛車，車上坐了十幾個人。他把人帶到客棧門口，說「他們在找家」，向你們點點頭，又回路口去了。",
-      "en": "The next morning, the man with the lamp brought a cart to the inn. \"They are looking for their home,\" he said.",
-      "listen": "cart",
+      "text": "第二天一早，你們跑到路口，燈還掛在架子上，鞋印裡卻沒有人。愛爾莎說，北邊那條新的路塌了一段，他喝完粥又趕回去幫忙攔車，要等路修好才會回來。",
+      "en": "The next morning, the man with the lamp was gone. The new road in the north was broken, and he went to help.",
+      "listen": "road",
+      "next": "a01b"
+    },
+    "a01b": {
+      "type": "narration",
+      "text": "你們就在客棧住下來等他。你幫席拉割麥子，幫愛爾莎重描地圖，希爾薇一有空就教你認水鳥。名單的事，你每天早上都想，今天要說。到了晚上，還是沒有說。",
+      "en": "So you waited at the inn. You helped Sheila and Elsa. Sylvie taught you about birds. Every day you wanted to tell her about the list.",
+      "next": "a01c"
+    },
+    "a01c": {
+      "type": "narration",
+      "text": "八月三日早上，他回來了一趟，後面跟著一輛牛車，車上坐了十幾個人。他把人帶到客棧門口，說「他們在找家」，向你們點點頭，又往北邊去了。",
+      "en": "On August third, he came back with a cart full of people. \"They are looking for their home,\" he said. Then he went north again.",
       "next": "a02"
     },
     "a02": {
@@ -385,7 +397,7 @@
     "c03d": {
       "type": "narration",
       "text": "你們走到第四個位置。門朝南，後面背著北風，左手邊是東，右手邊有一塊圓圓的石頭，那是隔壁阿春的家。",
-      "en": "You went to number four. The door was to the south, and there was a round stone on the right.",
+      "en": "You went to number four. The door was to the south. There was a round stone on the right.",
       "next": "c04"
     },
     "c04": {
@@ -406,7 +418,7 @@
     "c06": {
       "type": "narration",
       "text": "大家都笑了，有人一面笑一面擦眼睛。四個村子的人想不起從前的村名，卻都記得一句那時候常說的話。賣豆腐的伯伯說的是渡口話：「千金買厝，萬金買厝邊。」",
-      "en": "People laughed and cried. They could not remember the names of their villages, but they remembered some old words.",
+      "en": "People laughed and cried. They did not know the names of their villages now. But they still knew some old words.",
       "listen": "names",
       "next": "c07"
     },
@@ -503,13 +515,13 @@
       "speaker": "granny-ida",
       "expr": "gentle",
       "text": "元帥沒有搬錯。我姊姊那年就是走進去，沒有回來。……我沒有要回去。我只是想記得，門在哪裡。",
-      "en": "The marshal was not wrong. My sister went in there one day, and she never came back. I only want to remember my door.",
+      "en": "The marshal was not wrong. My sister went in there. She never came back. I only want to remember my door.",
       "next": "d07"
     },
     "d07": {
       "type": "narration",
       "text": "你本來準備了好多元帥的壞話，一句也沒有用上。走回去的路上，你把草撥開，讓雷尼走在中間。每走一段，你就問他一次幾歲。第五次的時候，他說：「八歲啦，你很煩耶。」",
-      "en": "On the way back, you asked him again and again, \"How old are you?\" The fifth time, he said, \"Eight! Stop asking me!\"",
+      "en": "On the way back, you asked him five times, \"How old are you?\" \"Eight!\" he said. \"Stop asking me!\"",
       "next": "d08"
     },
     "d08": {
@@ -563,7 +575,7 @@
     "e07": {
       "type": "narration",
       "text": "你說沒事。要告訴伊達奶奶，就得說出那本名單。說了名單，希爾薇就會問，上面還寫了什麼。她正坐在爐子邊，替磨破的膝蓋擦藥，幼龍替她吹氣。你把麵包撿起來，吃掉了。",
-      "en": "\"Nothing,\" you said. If you told Ida, you had to talk about the list. And Sylvie was right there.",
+      "en": "\"Nothing,\" you said. You told nobody about the list. Sylvie was right there.",
       "listen": "told",
       "next": "e07a"
     },
@@ -595,7 +607,7 @@
     },
     "e09": {
       "type": "narration",
-      "text": "這件事你做得到。你跟愛爾莎要了紙，第一次自己寫信請人來。一封給書庫，請諾拉和芙莉看，也請她們轉給船長。一封給星塔的席恩和洛克，一封給穀窖，一封給小燈臺，還有一封給三燈港的海莉船長。",
+      "text": "這件事你做得到。你跟愛爾莎要了紙，第一次寫信請人來。一封給書庫的諾拉和芙莉，請她們轉給船長。一封給高原上的席恩，請他轉給洛克。一封給穀窖，一封給小燈臺，一封給海莉船長。",
       "en": "You could do that. You wrote five letters. You had never asked people to come before.",
       "listen": "letters",
       "next": "e10"
@@ -603,13 +615,13 @@
     "e10": {
       "type": "narration",
       "text": "每一封的最後，你都寫了同樣的一行：「請把那幾天的紀錄帶來，一張也不要漏。」希爾薇念了一遍，說寫得很清楚。你看著「一張也不要漏」那幾個字，把筆放下，手心有一點溼。",
-      "en": "You wrote the same line in every letter: \"Please bring every paper from those days.\" Your hand was a little wet.",
+      "en": "Every letter had the same line. \"Please bring every paper from those days.\" Your hand was a little wet.",
       "next": "e11"
     },
     "e11": {
       "type": "narration",
-      "text": "後來你數了一下日子。從船長桌上看見那本名單，到今天，三十四天了。信寄出去，十幾天後大家就會來。到時候這麼多人在，你想，總有一個人會先說的。",
-      "en": "You counted the days. It was thirty-four days since you saw the list. \"Someone else will tell her,\" you thought.",
+      "text": "後來芬恩把五封信用油布包好，說他天一亮就出發。你數了一下，從看見那本名單到今天，三十四天了。再過十幾天，大家就會來。到時候人這麼多，你想，總有一個人會先說的。",
+      "en": "Finn took the letters. It was thirty-four days since you saw the list. \"Someone else will tell her,\" you thought.",
       "next": "ch02"
     },
     "ch02": {

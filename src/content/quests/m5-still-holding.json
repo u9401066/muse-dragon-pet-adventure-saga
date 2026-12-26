@@ -116,7 +116,7 @@
       "object": "sh-kober",
       "ending": "all-twelve-read",
       "talk": [
-        "我睡了一天一夜。醒來的時候，還想著要去路口站。後來才想起來，已經有人替我了。",
+        "我睡了三天。醒來的時候，還想著要去路口站。後來才想起來，已經有人替我了。",
         "他們三個站得很好。莫里喊得太大聲，馬會回頭，連後面村子的狗也回頭。",
         "「冷就說冷。」這一條，我現在會了。"
       ]
@@ -125,7 +125,7 @@
       "object": "sh-kober",
       "ending": "soup-first",
       "talk": [
-        "我睡了一天一夜。湯涼了，愛爾莎又熱了一次。她說沒有關係，她有一整鍋。",
+        "我睡了三天。湯涼了，愛爾莎熱了一次又一次。她說沒有關係，她有一整鍋。",
         "我每天去路口走一走，只是走一走。奧娜不讓我碰那盞燈，叫我好好休息。",
         "我想到第十三條了：「回頭看的時候，後面有人。」還沒有寫到木牌上去。"
       ]
@@ -177,8 +177,8 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "信寄出去以後，路口那個人又到北邊去幫忙，昨天晚上才走回來。天剛亮，你們就去找他。他很瘦，灰頭髮垂到肩膀。他左手握著粗繩，右手提著燈，兩隻腳剛好踩在地上那兩個深深的鞋印裡。",
-      "en": "The man with the lamp was back from the north. He was very thin, and he stood in his two old footprints.",
+      "text": "信寄出去兩個禮拜了。北邊的路修好了，路口那個人昨天晚上才走回來。天剛亮，你們就去找他。他很瘦，灰頭髮垂到肩膀。他左手握著粗繩，右手提著燈，兩隻腳剛好踩在地上那兩個深深的鞋印裡。",
+      "en": "Two weeks later, the man with the lamp was back. He was very thin. He stood in his two old footprints.",
       "next": "a02"
     },
     "a02": {
@@ -198,7 +198,7 @@
     "a04": {
       "type": "narration",
       "text": "他幫忙把車倒回去，自己走在危險的靠河那一邊，一直送到大路上。然後他回到鞋印上站好，看見你們還在，就把那句話又說了一遍，說得一樣慢，一樣清楚。",
-      "en": "He helped the cart turn around. Then he went back to his place and said the same words to you.",
+      "en": "He helped the cart turn around. Then he went back to his place. He said the same words to you.",
       "next": "a05"
     },
     "a05": {
@@ -231,7 +231,7 @@
     },
     "a06c": {
       "type": "narration",
-      "text": "粗繩從他手裡滑掉了一截，他趕快抓住。這裡沒有人知道他叫寇爾，他自己也很久沒有聽見這個名字了。他張開嘴，又閉上，過了好久，才問出一句話。",
+      "text": "粗繩從他手裡滑掉了一截，他趕快抓住。這裡沒有人知道他叫寇爾，他自己也很久沒有聽見這個名字了。他看著你們，過了好久，才問出一句話。",
       "en": "He almost dropped the rope. It was a very long time since he heard that name.",
       "next": "a07"
     },
@@ -301,7 +301,7 @@
     "a12b": {
       "type": "narration",
       "text": "沒有信。可是穀窖的巴特，託你帶過一句話：「湯夠鹹了。」他點點頭，嘴巴跟著念了一遍。看得出來，他還記得巴特，也記得他煮的湯。",
-      "en": "There was no letter, but Bart had some words for him: the soup is good. Cole said them again, very softly.",
+      "en": "There was no letter. But Bart had some words for him: \"The soup is good now.\" Cole said them again, very softly.",
       "next": "a13"
     },
     "a12c": {
@@ -450,7 +450,7 @@
     "b01a": {
       "type": "narration",
       "text": "第十三塊牌子說，他去山上一趟。他每年第一場雪都去，走十幾天，走到穀窖的石門外面，問有沒有人來換班。冬天的河床結了冰，沒有車來。等雪化了，他再走回這兩個鞋印裡。",
-      "en": "Every winter, he walked to the mountains. He stood at the granary door and asked, \"Is it my turn to sleep?\" Then he walked back in spring.",
+      "en": "Every winter, he walked to the mountains. He asked at the granary door, \"Is anyone here to take my place?\" In spring, he walked back.",
       "next": "b02"
     },
     "b02": {
@@ -532,7 +532,7 @@
     "b13": {
       "type": "narration",
       "text": "牠的聲音很低，低得腳底都會麻。沒有人接得下去。寇爾看著自己手裡的燈，忽然懂了。他不走，是因為石巨人還扛著橋，他不放心。石巨人不放下橋，是因為他還舉著燈，牠以為還有人要過橋。",
-      "en": "Now Cole understood. He stayed because of the giant, and the giant stayed because of his lamp.",
+      "en": "Now Cole understood. He stayed for the giant. And the giant stayed because of his lamp.",
       "next": "b14"
     },
     "b14": {
@@ -681,7 +681,7 @@
     },
     "c06": {
       "type": "narration",
-      "text": "字就刻在石巨人的背後，牠轉不過頭，所以十六年都沒有看見。最後的名字只有一個字：「席」。哈爾念出來，嚇了一跳。那不是在東岸種麥子的席拉嗎？你們才坐過她的凳子！",
+      "text": "字就刻在石巨人的背後，牠轉不過頭，所以十六年都沒有看見。最後的名字只有一個字：「席」。哈爾念出來，嚇了一跳。那不是在東岸種麥子的席拉嗎？你們還坐過她的凳子！",
       "en": "The words were behind the giant, so it never saw them. The last name was Sheila's!",
       "next": "c07"
     },
@@ -795,7 +795,7 @@
     "e01": {
       "type": "narration",
       "text": "寇爾又回到路口去了。兩隻腳踩著那兩個鞋印，左手握繩，右手提燈，背挺得跟早上一樣直。後面的人都在笑，他也聽得見，還微微笑了一下，可是臉仍然朝著大路。",
-      "en": "Cole was back on the road. He heard the others and smiled a little, but he still looked at the road.",
+      "en": "Cole was back on the road. He heard the others and smiled a little. But he still looked at the road.",
       "next": "e02"
     },
     "e02": {
@@ -975,7 +975,7 @@
     "h01": {
       "type": "narration",
       "text": "你拉著他的袖子，幼龍在後面推。他走三步就想起一條，回頭喊：「倒車的時候，走靠河那一邊！」奧娜在後面回答：「上面有寫！」再走三步，又喊：「叫擺渡的，要叫三次！」「上面也有寫！」",
-      "en": "You pulled him, and the dragon pushed. Every three steps he shouted a rule, and they shouted back, \"We can read!\"",
+      "en": "You pulled him, and the dragon pushed. Every three steps, he shouted a rule. \"We can read!\" they shouted back.",
       "next": "h02"
     },
     "h02": {
@@ -995,7 +995,7 @@
     "i01": {
       "type": "narration",
       "text": "客棧的長桌上，愛爾莎擺好了碗。寇爾走到桌子旁邊，卻只是站著。他站了十六年，好像忘了怎麼坐。幼龍跳上旁邊的椅子，坐好，拍拍椅面給他看，他才照著坐下來。",
-      "en": "There was a bowl for him on the long table, but he only stood there. The dragon showed him how to sit.",
+      "en": "There was a bowl for him on the table. He only stood there. The dragon showed him how to sit.",
       "next": "i02"
     },
     "i02": {
@@ -1044,7 +1044,7 @@
     "i06": {
       "type": "narration",
       "text": "沒有人回答她。湯才喝了兩口，寇爾就坐著睡著了，手上還握著湯匙。芬恩踮著腳過來，把湯匙輕輕抽走。幼龍想打呵欠，趕快把嘴巴摀起來。大家都不出聲，讓他好好睡。",
-      "en": "He had only a little soup, and then he was asleep in his chair. Finn took the spoon from his hand.",
+      "en": "He had a little soup. Then he was asleep in his chair. Finn took the spoon from his hand.",
       "next": "i07"
     },
     "i07": {
