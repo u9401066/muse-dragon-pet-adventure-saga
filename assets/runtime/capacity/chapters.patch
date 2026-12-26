@@ -1,0 +1,14 @@
+diff --git a/scripts/art-packs.ts b/scripts/art-packs.ts
+index 17863e6a..c6d47e0c 100644
+--- a/scripts/art-packs.ts
++++ b/scripts/art-packs.ts
+@@ -1,2 +1,3 @@
++import { groupChapters } from '../assets/runtime/capacity/chapters.ts';
+ import { addArtGroups } from '../assets/runtime/capacity/groups.ts';
+ import { blocks } from '../assets/maps/boroughs/streets.ts';
+@@ -103,4 +104,5 @@ export function artPacks(): Record<string, string[]> {
+   for (const w of waysides) put('wayside-' + w.region, resolve(WAYSIDE[w.id]!));
+   addArtGroups(put);
++  groupChapters(out);
+   // 長路：沒有被別的包收走的圖，只有一條路用的跟著那條路，其餘放一包
+   const packed = new Set(Object.values(out).flat()), treks = new Map<string, Set<string>>();

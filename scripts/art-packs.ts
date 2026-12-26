@@ -1,3 +1,4 @@
+import { groupChapters } from '../assets/runtime/capacity/chapters.ts';
 import { addArtGroups } from '../assets/runtime/capacity/groups.ts';
 import { blocks } from '../assets/maps/boroughs/streets.ts';
 import { pages } from '../assets/map/atlas/index.ts';
@@ -102,6 +103,7 @@ export function artPacks(): Record<string, string[]> {
   // 觀察牌：十張不大，跟著同一區的大道走，不必下載整區小站
   for (const w of waysides) put('wayside-' + w.region, resolve(WAYSIDE[w.id]!));
   addArtGroups(put);
+  groupChapters(out);
   // 長路：沒有被別的包收走的圖，只有一條路用的跟著那條路，其餘放一包
   const packed = new Set(Object.values(out).flat()), treks = new Map<string, Set<string>>();
   kingdom.regions.forEach((r, i) => { for (const key of roadKeys(i)) { const file = resolve(roadFile(key)); if (!packed.has(file) && !alone.has(file)) treks.set(file, (treks.get(file) ?? new Set()).add(r.id)); } });
