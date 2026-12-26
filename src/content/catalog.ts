@@ -54,6 +54,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-snowbound","zone":"silent-granary","title":"大雪封山"},
   {"id":"m5-still-holding","zone":"east-bridge","title":"斷橋下的石巨人"},
   {"id":"m5-thirty-seventh","zone":"sealed-library","title":"重抄那一夜的信"},
+  {"id":"m5-three-letters","zone":"everlight","title":"三封沒寄的信"},
   {"id":"m5-unlit-hill","zone":"thunder-cliff","title":"沒有點火的北山頭"},
   {"id":"q3-afraid-of-dark","zone":"crossroads-inn"},
   {"id":"q3-ahoy-downstream","zone":"millstone"},
