@@ -1497,6 +1497,8 @@ ch-g6-window-room/ch25.mp3	sylvie	I used to stand guard all day. Afterwards I co
 ch-g6-window-room/ch26.mp3	narrator	Everybody laughs, and so do you. The porridge is hot, with chestnuts in it.
 ch-g6-window-room/ch27.mp3	narrator	After dinner, Cyrus is putting a new feather on Nora's pen. You tell him that you will stay for ten days.
 ch-g6-window-room/ch28.mp3	cyrus	Good. Tomorrow, then, when the sun reaches the desk. And if the window rattles, don't just bear it.
+ch-g6-window-room/ch28b.mp3	dragon	It smells like many children under here. One cried a lot. One liked ginger cookies.
+ch-g6-window-room/ch28d.mp3	dragon	Wood does not miss home.
 ch-g6-window-room/ch29.mp3	narrator	You sleep well that night. Downstairs, the dragon cannot sleep. Under your bed, it smelled many people.
 ch-g7-bread-still-hot/a01.mp3	narrator	On the morning of January 12, you walk into Greyford. The street is empty. Five loaves of bread are still hot, and the steam does not move.
 ch-g7-bread-still-hot/a02.mp3	dragon	I can smell it, but I will not bite. It is their breakfast, and they have not eaten yet.
@@ -8251,6 +8253,8 @@ m6-burned-soup/a06.mp3	dragon	I like burned soup. Really. It smells better this 
 m6-burned-soup/a07.mp3	narrator	It licks all around the pot, very hard. Then it stops. There is something black in its mouth, and it can't swallow it.
 m6-burned-soup/a08.mp3	dragon	I can't finish it.
 m6-burned-soup/a09.mp3	narrator	You carry the pot to the well and scrub it all afternoon with sand and straw. The water is icy. The dragon brings you more, and spills half.
+m6-burned-soup/a09a.mp3	dragon	Was she very angry? Is that why she didn't wake us?
+m6-burned-soup/a09c.mp3	dragon	Then why didn't she wake me? I can walk by myself. I wouldn't say I was tired. Only once.
 m6-burned-soup/ax1.mp3	narrator	You cut the carrots, some big and some small. You add salt, look at the dragon, and then add a little more.
 m6-burned-soup/ax2.mp3	dragon	It's so salty. Give me one more bowl, please.
 m6-burned-soup/ay1.mp3	narrator	Veda listens to you. She doesn't say that it's all right. She takes the dumplings out of her own bowl and shares them with you.
@@ -8278,11 +8282,12 @@ m6-burned-soup/bx1.mp3	narrator	The flag says it after you: "Not back yet." It l
 m6-burned-soup/by1.mp3	narrator	The flag thinks. In all its years nobody has ever answered, "I don't know." It leaves her place open, and stands by the road, facing north.
 m6-burned-soup/bz1.mp3	dragon	It will wait for her here! So we don't have to. Right? We can go and do something else. Right?
 m6-burned-soup/bz2.mp3	narrator	You look down the long, wet road. "Right," you say. Then your stomach makes a noise, and so does the dragon's.
+m6-burned-soup/bz2c.mp3	dragon	Do you want to go up? I don't know if I do. He is kind. But we still don't know how to answer him.
 m6-burned-soup/c01.mp3	narrator	In the kitchen you put your bag on the table and open it. It has been there for a week, and you haven't touched it.
 m6-burned-soup/c02.mp3	narrator	There is water, rope, salt, and six dumplings as hard as wood. At the bottom you find a notebook. It is her duty book. She has left it behind.
 m6-burned-soup/c03.mp3	dragon	We made a promise about papers. She wrote this about herself. So are we allowed to look?
 m6-burned-soup/c04.mp3	narrator	One page has a folded corner. It opens there by itself. She must have left it that way for you. "Only this page," you say.
-m6-burned-soup/c06.mp3	narrator	You read the page three times. She wrote down every bowl that you ate. Upstairs you copied one hundred and forty-one pages, and not one was about her.
+m6-burned-soup/c06.mp3	narrator	You read the page three times. She wrote down every bowl that you ate. Upstairs you read one hundred and sixty-four pages aloud, and not one was about her.
 m6-burned-soup/c07.mp3	dragon	What does "myself" mean here?
 m6-burned-soup/c08.mp3	narrator	It means Sylvie, you say. She wanted to write how she was, and didn't know what to say. The dragon puts one claw on the empty space, and takes it away.
 m6-burned-soup/c09.mp3	narrator	Veda calls you from the door. There is a letter from the library. "To the one who is still waiting," it says. It is Nora's writing.
@@ -8295,9 +8300,11 @@ m6-burned-soup/d03.mp3	narrator	At the board you copy the eleven names once more
 m6-burned-soup/d04.mp3	narrator	When you lost to Cyrus, you brought out every paper that you had. But there was one thing that you never did. You never asked those eleven people.
 m6-burned-soup/d05.mp3	narrator	Someone is watching you. Cyrus stands at the big window with a pen in his hand. He comes slowly down to the front steps, and stops there.
 m6-burned-soup/d06.mp3	cyrus	Veda told me about the knight. I have written to every village in the east. If they see her, I asked them to give her something hot.
+m6-burned-soup/d06a.mp3	cyrus	I heard the door that morning. I thought it was the water cart. If I had looked out, I could have called her. But I was counting my words.
 m6-burned-soup/d07.mp3	narrator	You never thought that he would do that. You hold up your list for him to see. "I'm going to ask them," you say.
 m6-burned-soup/d08.mp3	narrator	He reads from the first name to the last. His lips move. You know that he is thinking of thunder, and chestnuts, and carrots.
 m6-burned-soup/d09.mp3	cyrus	Tammy is easily scared, so please knock softly. And when you have asked them, tell me. I want to know, whatever they say.
+m6-burned-soup/d09b.mp3	cyrus	For the road. If you meet Tammy and Norbert, share some with them. You don't have to say who sent them.
 m6-burned-soup/d10.mp3	narrator	"I will," you say. The dragon has already gone ahead. It turns around and stands in the middle of the road, a little crooked, waiting for you.
 m6-eighty-rings/a01.mp3	narrator	It is September twenty-third, and you slept well. You sit by the stone measure and eat a cake. Three good ideas, but something is still missing.
 m6-eighty-rings/a02.mp3	narrator	Across the square, two people begin to shout. You cannot see their faces. You only see many, many hats, all turning to look.
@@ -8385,6 +8392,7 @@ m6-eleven-names/b09.mp3	narrator	The dragon puts its paw on another name. Amy. S
 m6-eleven-names/b10.mp3	dragon	She could see the faded words? But she never told you.
 m6-eleven-names/b11.mp3	narrator	You remember her words. When she saw the mistake, she thought it was a word she didn't know.
 m6-eleven-names/b12.mp3	narrator	The candle shows an empty place at the top. It is just the right size for one more name.
+m6-eleven-names/b12b.mp3	dragon	And you? You have been here ten days. Is that long or short?
 m6-eleven-names/b15.mp3	narrator	You measure with your finger, and your name fits perfectly. Did the eleventh person measure too?
 m6-eleven-names/b18.mp3	narrator	You put the knife away and blow on your paper. But you keep looking at that empty place. You can see that your name would fit.
 m6-eleven-names/b20.mp3	narrator	The sun passed the desk long ago. You don't sit down. You put the names in your pocket and go downstairs.
@@ -8407,7 +8415,7 @@ m6-eleven-names/c18.mp3	veda	It's my grandpa! The man with the beard is my grand
 m6-eleven-names/c19.mp3	narrator	To her it is still a white page. She asks where the small line is, and you put her finger on it.
 m6-eleven-names/c20.mp3	narrator	She puts the bill in her pocket, not back in the tin. Then she looks up at your window, and her smile goes away.
 m6-eleven-names/c21.mp3	veda	I read thousands of pages up there. Maybe other people's grandpas were in them too. I read them all, and I don't know any of them.
-m6-eleven-names/c22.mp3	narrator	You think of your own one hundred and forty-one pages. You don't know anyone in them either.
+m6-eleven-names/c22.mp3	narrator	You think of your own one hundred and sixty-four pages. You don't know anyone in them either.
 m6-eleven-names/d01.mp3	narrator	The carpenter is eating bread on the steps. He holds up a clean new plate and asks you if the size is right.
 m6-eleven-names/d02.mp3	narrator	You say yes, and walk faster. Cyrus is asleep upstairs. Last night he sat up late, writing one name again and again.
 m6-eleven-names/d03.mp3	apprentice	You aren't at your desk today. What happened? Your face is so pale.
@@ -8415,11 +8423,15 @@ m6-eleven-names/d04.mp3	dragon	We found eleven people behind the bed! Veda is nu
 m6-eleven-names/d05.mp3	narrator	Nora doesn't understand. She looks at the dragon, and then at you.
 m6-eleven-names/d06.mp3	narrator	Nora reads every line slowly. At Amy's name she looks up at the first row. Then she gives the paper back.
 m6-eleven-names/d07.mp3	apprentice	I have wanted to ask since the sixth day. You were busy, so I waited. Today I am not going to wait.
+m6-eleven-names/d08b.mp3	amy	Our teacher ran down the stairs for you. So I thought you were different from us. I thought we were not good enough.
+m6-eleven-names/d08d.mp3	amy	Veda's name was just below mine. She was sixty-four steps away. I could have asked her. I was afraid that she felt bad too.
+m6-eleven-names/d08f.mp3	amy	If you stop seeing them one day, don't guess. Come downstairs first.
 m6-eleven-names/d09.mp3	narrator	Nora comes back to you with a white face. Her voice is small, but you hear every word.
 m6-eleven-names/d10.mp3	apprentice	Thirty-nine of them couldn't say. I used to sit there too. I would have said, "Six pages."
 m6-eleven-names/d11.mp3	narrator	You know someone else who said that. On the fifth evening, Sylvie asked what you wrote, and you said, "Twenty pages."
 m6-eleven-names/d12.mp3	narrator	Then you tell her about the word that you couldn't see at first. Neither of you moves. The dragon leans against your leg.
 m6-eleven-names/d13.mp3	apprentice	Let's go and ask him together. If you go alone, you'll think that he is right about everything. So would I.
+m6-eleven-names/d13b.mp3	apprentice	We saw the first three things. The last one is my guess. We can't start with a guess.
 m6-eleven-names/d14.mp3	narrator	The carpenter is still polishing the plate when you walk past him. You don't stop, and you don't tell him that you don't want it.
 m6-first-fire/a01.mp3	narrator	The quiet wakes you up. Every morning you hear the north bell, but on January fifth there is no sound at all. You can even hear the dragon's empty stomach.
 m6-first-fire/a02.mp3	narrator	Someone runs up to the tower. It is the woman with the striped shawl. She has a sheep stick in her hand and cannot catch her breath.
@@ -8483,8 +8495,8 @@ m6-first-fire/d10e.mp3	apprentice	Teacher, may I say something too? Last night I
 m6-first-fire/d11.mp3	narrator	Back in the tower, Cian adds a new line to the chart: "January fifth, 430. It did not come." He changes ten to eleven. He does not change the three.
 m6-first-fire/d12.mp3	dragon	Three out of eleven. That is a little less than yesterday. But everyone shouted at her. Will she ever light it again?
 m6-first-fire/d13.mp3	narrator	Nobody knows. You give the flint back to Elaine. It is cold now. She does not put it away in its box. She puts it on the windowsill, next to the eight small stones.
-m6-fold-corner/a01.mp3	narrator	You sleep for a day, and lie in bed for another. At noon on the third day, Nora is at the window table. The letter lies over a bowl of hot water.
-m6-fold-corner/a02.mp3	apprentice	I have wondered for a year how to open this. Amy's grandma told me that she uses steam. So I'm trying it.
+m6-fold-corner/a01.mp3	narrator	You sleep from noon to noon. When you get up, Nora is at the window table. The letter lies over a bowl of hot water.
+m6-fold-corner/a02.mp3	apprentice	I have wondered for a year how to open this. Yesterday Amy told me that her grandma uses steam. So I'm trying it.
 m6-fold-corner/a03.mp3	narrator	The wax is red and small. In the middle there is a tiny fingerprint. You can see every line in it.
 m6-fold-corner/a04.mp3	dragon	That is a child's finger! It's no bigger than Lulu's.
 m6-fold-corner/a05.mp3	apprentice	Last year I wondered whose child it was. Somebody was in such a hurry, and a child was playing with the wax. Now, hold this side for me.
@@ -8495,6 +8507,7 @@ m6-fold-corner/a11.mp3	narrator	Nora comes back and pushes the door with her sho
 m6-fold-corner/a12.mp3	narrator	You tell her that it is still wet, and that it could tear. Let's look tomorrow, you say. It comes out so easily that you scare yourself.
 m6-fold-corner/a13.mp3	apprentice	You're right. It has waited for seventeen years. One more day is nothing. What happened to your hand? Did the wax burn you?
 m6-fold-corner/a14.mp3	narrator	You say no. The dragon turns its head and looks at the wall.
+m6-fold-corner/a14a.mp3	apprentice	I keep thinking about that child. She must be grown up now. Does she know that someone wrote this line for her? If it were me, I would want to know.
 m6-fold-corner/b01.mp3	narrator	The pot is bubbling. Sylvie is cutting carrots into even pieces. She knows that it is you without turning around.
 m6-fold-corner/b02.mp3	sylvie	Are you awake? Are you hungry? Come and taste this for me. Does it need more salt?
 m6-fold-corner/b03.mp3	narrator	She blows on the spoon and holds it out. You can't taste anything at all. You say that it's good.
@@ -8502,7 +8515,7 @@ m6-fold-corner/b04.mp3	sylvie	What's wrong?
 m6-fold-corner/b05.mp3	narrator	"Nothing," you say. She puts down the knife and bends down to see your face. You look at the red ribbon by her shoulder.
 m6-fold-corner/bx1.mp3	sylvie	All right. Tomorrow. These days have been hard, haven't they? You don't have to tell me now.
 m6-fold-corner/by1.mp3	sylvie	All right, I'll eat quickly. These days have been hard, haven't they? You don't have to talk. Eat first.
-m6-fold-corner/bz1.mp3	narrator	She thinks that you mean Cyrus. You watch her turn back to the carrots. Your mouth opens, and closes.
+m6-fold-corner/bz1.mp3	narrator	She thinks that you mean Cyrus. You watch her turn back to the carrots. The words are ready, but you swallow them.
 m6-fold-corner/bz3.mp3	narrator	The last board goes up, too. The sun sets, and the hens walk home by themselves. Sylvie brushes the dust off her hands. "Dinner," she says.
 m6-fold-corner/bz5.mp3	narrator	That night you hear her get up twice. Once she stands at the window table for a long time. She doesn't touch Nora's box.
 m6-fold-corner/bz6.mp3	narrator	The dragon sleeps by your feet, with its back to you.
@@ -8510,6 +8523,7 @@ m6-fold-corner/c01.mp3	narrator	The next afternoon Nora is teaching Leah. You ta
 m6-fold-corner/c02.mp3	narrator	Sylvie is mending your sock. "There is a paper about you," you say. You push the letter across the table to her.
 m6-fold-corner/c04.mp3	dragon	I knew it, too. I kept my mouth shut. I shouldn't have.
 m6-fold-corner/c05.mp3	narrator	Sylvie bends down and touches the dragon's horn, as gently as ever. She doesn't touch your hair.
+m6-fold-corner/c05a.mp3	sylvie	My first year at the gate, I checked the notice board every night. If someone had lost me, I thought, they would put up a notice.
 m6-fold-corner/c06.mp3	sylvie	Go and call Nora. She has waited a year for that letter. She should know, too. I'll make soup.
 m6-fold-corner/c07.mp3	narrator	That night the soup is ready on time. She fills your bowl and gives you the biggest dumpling. Everyone eats quietly. You finish every drop.
 m6-fold-corner/c08.mp3	narrator	Nora reads the letter. She looks at the name, and then at Sylvie, and covers her mouth. "You opened it so well," Sylvie tells her. "Not one word is torn."
@@ -8710,6 +8724,8 @@ m6-hundred-copies/d03.mp3	cyrus	I wrote this. I was thinking of the next line. S
 m6-hundred-copies/d04.mp3	narrator	Everyone waits. You think that he will ask who should have seen it.
 m6-hundred-copies/d05.mp3	cyrus	You all copied it well. The mistake is mine. Rest early tonight, and I will ask Veda for more chestnuts.
 m6-hundred-copies/d06.mp3	narrator	Little Leah wrote only one, and it took all afternoon. Cyrus says that he will keep hers.
+m6-hundred-copies/d06b.mp3	amy	Sir, I saw it. It looked strange when I copied the first one. I did not say anything.
+m6-hundred-copies/d06c.mp3	cyrus	You did nothing wrong. I taught you to copy it as it is. Sit down. Come and get some cream for your hands tonight.
 m6-hundred-copies/d07.mp3	apprentice	Teacher, at the library two people sign each page. One copies, and one says what it means. Could we try that here?
 m6-hundred-copies/d08.mp3	cyrus	I know, and you did well. But your library sends out three pages a day. We send out three hundred. How many more eyes do we need?
 m6-hundred-copies/d09.mp3	narrator	Three hundred is a hundred times three. The library uses two people, so the tower would need two hundred.
@@ -8719,7 +8735,7 @@ m6-hundred-copies/d12.mp3	narrator	You tell him about the doctor, who saw the mi
 m6-hundred-copies/d13.mp3	narrator	Cyrus is pleased with the doctor's steady hand. Then he asks how the other four people read their notices.
 m6-hundred-copies/d14.mp3	cyrus	Out of five people, one fixed it. The other four did not. What if one of those had been about medicine?
 m6-hundred-copies/d15.mp3	narrator	You remember the boys who were looking for Old Enter on a map. It isn't so funny now.
-m6-hundred-copies/d16.mp3	cyrus	That is why I need you to read. I can't see my own mistakes, but you saw this one at once.
+m6-hundred-copies/d16.mp3	cyrus	That is why I need you to read. I can't see my own mistakes. The children are not sure of their own eyes. You saw it, and you said it.
 m6-hundred-copies/d17.mp3	narrator	He sounds right again. Your own idea seems small and weak next to his.
 m6-hundred-copies/d19.mp3	narrator	You check them too, and all one hundred are right. Amy is at the other end, with a finger on the fourth line.
 m6-hundred-copies/d20.mp3	amy	I couldn't sleep. I kept thinking about my grandma. I haven't written to her for three years.
@@ -8814,7 +8830,7 @@ m6-name-by-name/c06.mp3	apprentice	He doesn't dare to ask about his family. He o
 m6-name-by-name/c08.mp3	narrator	You read that line many times. You think of the room upstairs, with its door shut, and the little stones that the dragon left outside.
 m6-name-by-name/c09.mp3	narrator	You fold the letter. You don't put it in your notebook. You put it in the pocket over your heart, next to Sylvie's note.
 m6-name-by-name/d01.mp3	narrator	Nora has brought a roll of papers. She lays six of them on the big table. They are the words that you copied from old stones, over four years.
-m6-name-by-name/d02.mp3	apprentice	Our library says that it means "to live a long time." That never felt right to me. And look, there is an empty space after every one.
+m6-name-by-name/d02.mp3	apprentice	Finn says that someone is shouting this. It's a wish for a long, long life. We still don't know the second half. And look, there is an empty space after every one.
 m6-name-by-name/d03.mp3	narrator	Somebody has taken the ruler, so you measure with your hand. You measure, Nora writes, and the dragon says "Next."
 m6-name-by-name/d05.mp3	dragon	If they are all different, could they be names? Different people live in every place.
 m6-name-by-name/d06.mp3	narrator	You and Nora both look at it. Nora writes that down: "The dragon says so." Then she adds a question mark.
@@ -8947,11 +8963,11 @@ m6-no-answer/a04.mp3	narrator	The paper is on your knee, under your hand. There 
 m6-no-answer/ax1.mp3	cyrus	Let everyone remember. That innkeeper bought their pears in the morning. By evening he couldn't remember who sold them. He was not a bad man, or a lazy one.
 m6-no-answer/ax2.mp3	cyrus	The ones that I knew by heart are alive. What do you want me to trust? Do you want me to trust that everyone will remember?
 m6-no-answer/ax3.mp3	narrator	You tell him about Lord Glenn and Lord Elaine. They let everyone help, and it worked. You talk faster and faster.
-m6-no-answer/ay1.mp3	narrator	You tell him how Lord Glenn let the whole town count, and how Lord Elaine told people the day. He nods, and even laughs.
-m6-no-answer/ay2.mp3	cyrus	So Glenn let people see his books. I'm so glad. And Elaine stood up there, in front of everyone? She was always so afraid of that.
+m6-no-answer/ay1.mp3	narrator	You tell him how two thousand people did their own counting at the Scale Tower, and how three villages climbed the hill together. He nods, and even laughs.
+m6-no-answer/ay2.mp3	cyrus	So Glenn opened the door. I'm so glad. And Elaine stood up and told them? She was always so afraid of being looked at.
 m6-no-answer/ay3.mp3	narrator	He is really happy for them. He drinks, puts down his cup, and goes on slowly.
 m6-no-answer/az1.mp3	cyrus	If you lose nine sacks of wheat, you still have the rest. If you lose one name, that person is left outside the gate.
-m6-no-answer/az2.mp3	cyrus	Elaine's fire is right about three times in ten. People will move their tables again next year. But with names? Would you tell the other seven to come back next year?
+m6-no-answer/az2.mp3	cyrus	Elaine's fire is right about three times in ten. People climbed the hill seven times for nothing, and they would still go again. But with names? Would you tell the other seven to come back next year?
 m6-no-answer/az3.mp3	narrator	In the Star Tower, "three times in ten" sounded so brave. It is still brave. But it can't help the child with the missing tooth.
 m6-no-answer/az4.mp3	cyrus	Let's try something. You were all in this hall yesterday when Leah came to ask me a question. What was she wearing?
 m6-no-answer/az6.mp3	narrator	You look at the four sheets. You want to ask more people. But what if you got thirty-nine more answers, all different?
@@ -8975,10 +8991,12 @@ m6-no-answer/c08.mp3	narrator	You have questioned many people before. No one has
 m6-no-answer/c11.mp3	narrator	He looks at his own words for a long time. You almost think that he will say something else. But he doesn't.
 m6-no-answer/c12.mp3	cyrus	You were the one who checked that paper. I don't blame you. But if even you can miss a word, who should I trust with those twenty-one names?
 m6-no-answer/c13.mp3	narrator	You look down at your own name, written so large.
+m6-no-answer/c13a.mp3	cyrus	If everyone could learn this, that would be best. But we have only a year and a half. If ten thousand people write, whose door do I knock on first?
+m6-no-answer/c13b.mp3	narrator	You remember last spring. He went from door to door with a lamp until the sun came up. That was only sixty-one papers.
 m6-no-answer/c14.mp3	cyrus	There is one more thing. Five people read that false page. Five people signed it. You said yourself that this was the only true line.
 m6-no-answer/c15.mp3	cyrus	We have already tried doing it together. We tried your way once. That is how we lost the village.
 m6-no-answer/c16.mp3	narrator	The room is very quiet. The sunlight has moved a little, and it touches the broken pen. The dragon looks at him, then at you.
-m6-no-answer/c17.mp3	narrator	Nora opens her mouth. You wait. She holds her box for a long moment. Then she closes her mouth again.
+m6-no-answer/c17.mp3	narrator	Nora takes a deep breath. You wait. She holds her box so hard that her fingers turn white. Then she lets the breath out, and says nothing.
 m6-no-answer/c18.mp3	narrator	One line on your paper is still not crossed out. You read it again. You fold the paper twice and put it in your pocket.
 m6-no-answer/c19.mp3	narrator	Cyrus is waiting for you. He leans forward, and his eyes are bright.
 m6-no-answer/c20.mp3	narrator	"I don't know," you say.
@@ -9026,13 +9044,16 @@ m6-not-allowed/b17.mp3	narrator	Nobody answers her. The girl beside her offers a
 m6-not-allowed/br1.mp3	boy	But what if I ask, and they laugh again? Will Teacher be there? Will you be there?
 m6-not-allowed/br2.mp3	narrator	You say that you will. Then you remember that you have hardly come downstairs. Perry thanks you, and quietly looks at his pages again.
 m6-not-allowed/bs1.mp3	zoe	The sign was green, and there were three steps. Grandma said that our things smelled like rain. Is that enough?
-m6-not-allowed/bs2.mp3	narrator	You say that it is, and you write it on your hand. But was there a green sign in your one hundred and forty-one pages? You have no idea.
+m6-not-allowed/bs2.mp3	narrator	You say that it is, and you write it on your hand. But was there a green sign in your one hundred and sixty-four pages? You have no idea.
 m6-not-allowed/bt1.mp3	cyrus	Both children are telling the truth. But I can only make one rule for forty people. I chose the one that hurt fewer of them.
 m6-not-allowed/bt2.mp3	narrator	Nora turns around and takes two books from the shelf. Last night she sat here alone and read them.
 m6-not-allowed/bt4.mp3	narrator	Your finger stops at September, four years ago. One student can still read them, it says. That student was often late.
 m6-not-allowed/bt5.mp3	narrator	You look up at Cyrus. He sees where your finger is, and he nods. Yes, he has read that line many times.
 m6-not-allowed/bt6.mp3	apprentice	Teacher, the first name on the wall is from April, 416. The rule began in April, 416. I don't know if it means anything. I just saw it.
 m6-not-allowed/bt7.mp3	narrator	Cyrus puts the two books beside the list of names. All the apprentices are standing now.
+m6-not-allowed/bt7a.mp3	cyrus	I went to the school that month and cleaned the blood off the book myself. The three children did not lie. They had only heard different stories.
+m6-not-allowed/bt7c.mp3	cyrus	Someone asked me about salt. By the fifth house, my answer was wrong, and a whole street was ill.
+m6-not-allowed/bt7e.mp3	cyrus	I kept that window open for more than ten years. Then I closed it. When I wrote the red line, my hand was steady.
 m6-not-allowed/bt9.mp3	narrator	Nobody can say that the first one is wrong. It is true. Every child who lived there would say so.
 m6-not-allowed/bt10.mp3	narrator	He wrote that page eleven times, thinking about blankets and hot water. Now he reads its last line as if someone else had written it.
 m6-not-allowed/bt11.mp3	apprentice	So they never knew what they were looking at. They looked for two years, for three years, and they never knew.
@@ -9059,6 +9080,8 @@ m6-not-one-less/a02.mp3	cyrus	The page was about one town in one winter. After w
 m6-not-one-less/a03.mp3	narrator	Sylvie is by the door, playing with the end of her red ribbon. Her fingers stop.
 m6-not-one-less/a04.mp3	narrator	They thought that cutting out the bad page would save the book. But for two years, words faded everywhere.
 m6-not-one-less/a05.mp3	cyrus	So we agreed to write it back. Don't think that we went there to lie. That morning, all five of us wanted to do something right.
+m6-not-one-less/a05b.mp3	cyrus	I brought my best ink. We had not sat together for two years. Glenn said that his chair had become too small, and we all laughed.
+m6-not-one-less/a05c.mp3	dragon	So, did you get to eat the porridge?
 m6-not-one-less/a07.mp3	narrator	Cyrus stops to drink. Nora holds the flat wooden box against her chest and looks at him.
 m6-not-one-less/a08.mp3	apprentice	Teacher, you said that you left something out. What was the word?
 m6-not-one-less/a09.mp3	cyrus	I will show you tomorrow morning. Please bring that box, too. Let me finish this first, or I may not dare.
@@ -9068,10 +9091,10 @@ m6-not-one-less/ay1.mp3	cyrus	I didn't know either. Before I sat in that chair, 
 m6-not-one-less/ay2.mp3	narrator	He puts down his cup, and it leaves a ring in the dust. You take your fingers off the worn place on the chair.
 m6-not-one-less/az1.mp3	narrator	Cyrus could only tell his own part. My hero spent a year asking the other four. I put them here together, as it was that day.
 m6-not-one-less/d01.mp3	narrator	The lamp jumps and grows dim. You fetch the oil. There are two funnels beside it, and Cyrus tells you to use the small one.
-m6-not-one-less/d02.mp3	narrator	You pour the oil and think of Glenn. Fifteen years ago he already wanted to ask who had counted.
-m6-not-one-less/d03.mp3	sylvie	Each of them knew one thing. Glenn knew about the number, and Elaine knew about the weather. If two of them had spoken together...
+m6-not-one-less/d02.mp3	narrator	You pour the oil and think of Glenn. Fifteen years ago he opened his mouth once, and then he closed it.
+m6-not-one-less/d03.mp3	sylvie	Glenn opened his mouth. Elaine said half of it. It was such a small table. If only one of them had finished...
 m6-not-one-less/d04.mp3	apprentice	But they didn't know about each other. When I found a strange word, no one looked up. So I thought that I was the strange one.
-m6-not-one-less/d05.mp3	dragon	I was there too, in my egg beside the book. I heard five pens. I didn't hear anyone say no.
+m6-not-one-less/d05.mp3	dragon	I was there too, in my egg beside the book. I heard someone say "weather" in a tiny voice. Then I heard only writing, five times.
 m6-not-one-less/d07.mp3	narrator	The lamp is bright again. There are still two chairs left, grey with dust. You go back and sit down.
 m6-not-one-less/e02.mp3	narrator	When my hero asked Lord Rhodes about this, he needed a whole afternoon. He had forgotten many things, but he still remembered his footprints.
 m6-not-one-less/e03.mp3	narrator	Cyrus closes his eyes. The paper is gone, but he remembers every word. You write it down as he speaks.
@@ -9081,6 +9104,7 @@ m6-not-one-less/e09.mp3	narrator	You can't break the last line. All five of them
 m6-not-one-less/e10.mp3	narrator	You write that down as well, and it feels bad. You thought that the forty apprentices missed the mistake because they were young.
 m6-not-one-less/e11.mp3	apprentice	Did anyone from that place ever see this paper? Did someone come back and say, "No, many of us are gone"?
 m6-not-one-less/e12.mp3	cyrus	There was no time. The last name was still wet.
+m6-not-one-less/e12a.mp3	dragon	Why did nobody stop and say, "Wait, let's look again"?
 m6-not-one-less/e14.mp3	narrator	Cyrus is silent. The flame stands still. You have been holding your pen so tightly that there is a line on your finger.
 m6-not-one-less/e15.mp3	dragon	Did the white get out of the paper? Can it run?
 m6-not-one-less/e16.mp3	cyrus	It can. Most years it only walks a few steps. That day it ran. And the fifth sign said Late Pear Village.
@@ -9375,7 +9399,7 @@ m6-ten-days/cz3.mp3	narrator	You want to ask, but he says that the sun is alread
 m6-ten-days/cz4.mp3	narrator	That night you find a row of small things by your door. There is a note too. Nora wrote it down for the dragon.
 m6-ten-days/cz6.mp3	narrator	You count them. You held that stone once, and wondered where it came from. Tomorrow you will play with the dragon, you think.
 m6-ten-days/cz7.mp3	narrator	Before you sleep, you remember one small thing. In the afternoon you look three times before you can see a certain word. The candle must be too low, you think.
-m6-ten-days/d01.mp3	narrator	On the ninth evening you have mended one hundred and forty-one pages. Cyrus saves the bits of old candle in a tin box.
+m6-ten-days/d01.mp3	narrator	On the ninth evening you have mended one hundred and sixty-four pages. Cyrus saves the bits of old candle in a tin box.
 m6-ten-days/d02.mp3	cyrus	Your father lights the street lamps. I still remember his letter. He thought that you had paid someone to write for you!
 m6-ten-days/d03.mp3	narrator	You laugh. Then you ask what happened to his parents' writing stall.
 m6-ten-days/d05.mp3	narrator	You stand up. You have thought about this for three days, on the stairs and in your bed.
@@ -9412,6 +9436,9 @@ m6-thirty-nine/d01.mp3	narrator	The lamp is low again. Thin lines of light come 
 m6-thirty-nine/d02.mp3	narrator	From the string around his neck he takes a tiny leather bag. Inside is a paper, folded as small as a fingernail.
 m6-thirty-nine/d04.mp3	narrator	You read the whole page. The last line has only one word, pressed hard into the paper. You want to ask who that was, but you don't.
 m6-thirty-nine/d05.mp3	cyrus	After that, Lord Rhodes went in alone every winter for seven years. He brought back four. Each time, he forgot something of his own.
+m6-thirty-nine/d05b.mp3	cyrus	I went home and wrote the thirty-nine names a hundred times. If I had known all sixty-four, we would not have closed the gate. So I began to learn every name in the country.
+m6-thirty-nine/d05d.mp3	dragon	Did you learn my name too?
+m6-thirty-nine/d05e.mp3	cyrus	Yes. I wrote you down when you were still an egg. And the night you four came to my tower, I said all of your names.
 m6-thirty-nine/d06.mp3	cyrus	Twenty-one are still out there. But all the people in the city lived. You have sat in my chair all afternoon. Tell me, which of us did wrong?
 m6-thirty-nine/dx1.mp3	cyrus	Yes, that line was my fault, and I won't excuse it. But by midnight it was already written. You stand at the gate with a quarter of an hour. What do you do?
 m6-thirty-nine/dx2.mp3	narrator	You want to say, "Don't shut it." Then you think of your mother, in her shop on Candle Street. She was in the city that morning.
@@ -9423,6 +9450,8 @@ m6-thirty-nine/ea1.mp3	narrator	The dragon lifts its chin from your knee. It ask
 m6-thirty-nine/ea2.mp3	dragon	I want to ask about the twenty-five. When they were outside the gate, did they know that you were inside?
 m6-thirty-nine/ea3.mp3	narrator	Cyrus's lips move. He has had fifteen years to get ready for this question, and he is still not ready.
 m6-thirty-nine/ea4.mp3	cyrus	I ask that every day.
+m6-thirty-nine/ea4a.mp3	dragon	When you call their names at night, can they hear you?
+m6-thirty-nine/ea4b.mp3	cyrus	I call them very quietly. The children in the tower are asleep.
 m6-thirty-nine/ea5.mp3	narrator	He folds the paper back along its old lines and puts it away. When he stands up, his knee cracks. You reach out to help him, and he lets you.
 m6-thirty-nine/ea6.mp3	cyrus	That is why I don't want everyone to write. If you know a better way, tell me tomorrow morning. Now go and eat. There is hot chestnut soup today.
 m6-thirty-nine/ea7.mp3	narrator	Nora stops at the door and turns around.
@@ -9430,6 +9459,8 @@ m6-thirty-nine/ea8.mp3	apprentice	Teacher, what happened to the thirty-nine? Do 
 m6-thirty-nine/ea9.mp3	cyrus	I found them homes in other towns. The wife from the medicine shop cooked an extra pot of soup every day. She stood at her door and waited, but she didn't know for whom.
 m6-thirty-nine/ea10.mp3	cyrus	Old Jacob always leaves a space on the left side of his table. It is for the people next door, he says. Who are they? He can't tell me.
 m6-thirty-nine/ea11.mp3	narrator	You have seen many empty places like that since you were nine. There was always one more bowl, or one more pair of shoes.
+m6-thirty-nine/ea11a.mp3	sylvie	You remember every house in Late Pear. What about the place on the page you cut out? Did you ever call those people?
+m6-thirty-nine/ea11c.mp3	cyrus	Before we came in, you said there was something no one could tell you. Is it this?
 m6-thirty-nine/ea12.mp3	narrator	Outside, someone is laughing and chasing the hens. Nora walks beside you. At the well she finds that she is still holding your sleeve.
 m6-three-keys/a01.mp3	narrator	On October second, many people stand around the board for keys. It has twelve nails, but there is only one key. Glenn hangs it up and steps back.
 m6-three-keys/a02.mp3	glenn	I wore this key for twenty-five years. I opened the door and I closed it. If I am wrong again tomorrow, who can stop me?
