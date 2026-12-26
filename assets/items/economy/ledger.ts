@@ -46,7 +46,9 @@ export function stories() {
     if (new Set(pay).size !== 1) throw Error(chapter + ' 的各結局收入不同，請改列範圍');
     const action = { type: 'ending', chapter, ending: endings[0]! } as const;
     const first = act(start(), action);
-    if (act(first.save, action).gains.coins) throw Error(chapter + ' 重領獎勵');
+    // 重領只可能發生在「再走一次」；直接再按一次完成，存檔層就不收
+    const again = act(first.save, { type: 'story', chapter, beat: 0, at: null, again: true });
+    if (act(again.save, action).gains.coins) throw Error(chapter + ' 重領獎勵');
     return { group, action, coins: first.gains.coins };
   });
 }

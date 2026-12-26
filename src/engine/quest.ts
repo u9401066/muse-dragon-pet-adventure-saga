@@ -109,13 +109,6 @@ export const turnTo = (route: readonly Zone[], p: Pick<Progress, 'flags'>, grade
   return p.flags.includes(volumeFlag(grade)) ? undefined : grade;
 };
 
-/** 碰到這個物件時該說的事：主線最優先，再來是已接下的支線 */
-export function questAt(quests: readonly Quest[], zone: string, object: string, p: Progress): Quest | undefined {
-  const here = quests.filter((q) => q.zone === zone && beatOf(q, p)?.object === object), main = here.find((q) => q.thread === 'main' && ['open', 'taken'].includes(stateOf(q, p)));
-  if (main) return main;
-  return here.find((q) => stateOf(q, p) === 'taken') ?? here.find((q) => stateOf(q, p) === 'open');
-}
-
 /** 把支線的物件擺進地區。還沒出現的支線不擺；時候沒到的門先不開 */
 export function dress(zone: Zone, quests: readonly Quest[], p: Progress): Zone {
   const town: ZoneObject[] = [], rooms = new Map<string, ZoneObject[]>();

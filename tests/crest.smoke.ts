@@ -30,7 +30,7 @@ test('先認名或先成古龍都可以；換樣子、重讀、換名字都不�
   const named = at({ beat: 2, ending: 'margin' });
   for (const stage of ['hatchling', 'juvenile', 'young', 'adult'] as const) expect(crestOf(at({ beat: 1 }, stage))).toBe('part');
   expect([crestOf(at({ beat: 1 }, 'ancient')), crestOf(at({ at: 'n15' }, 'ancient'))]).toEqual(['full', 'none']);
-  const again = run(named, { type: 'story', chapter: NAMING.script, beat: 0, at: 'a01' }, { type: 'callDragon', name: '閃電' }, { type: 'look', look: 'silver' });
+  const again = run(named, { type: 'story', chapter: NAMING.script, beat: 2, at: 'a01' }, { type: 'callDragon', name: '閃電' }, { type: 'look', look: 'silver' });
   expect(again.progress.story[NAMING.script]!.at).toBe('a01');
   expect(crestOf(again)).toBe('part');
   expect(crestOf(parseSave(JSON.parse(JSON.stringify(again))))).toBe('part');

@@ -2,19 +2,20 @@ import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 /** 走路時底下的行動按鈕：腳邊有什麼就做什麼。鎮上看手邊的物件，大地圖上依序是影子、路旁的東西、小站、城鎮、小路 */
 import type { Zone } from '../content/schema.ts';
 import { TILE } from '../engine/map.ts';
-import { closedTo, nextTale, onOffer, questAt } from '../engine/quest.ts';
+import { closedTo, nextTale } from '../engine/quest.ts';
 import { surveyQuestion } from '../engine/survey.ts';
+import { scriptAt } from '../engine/trigger.ts';
 import type { SaveData } from '../save/types.ts';
 import { sound } from './audio.ts';
-import { foundAt, kingdom, quests, talesAt, zoneById, zoneNamed } from './content.ts';
+import { foundAt, kingdom, quests, talesAt, zoneById, zoneNamed, zones } from './content.ts';
 import { home } from './flow.ts';
 import { needPacks, roadPacks } from './packs.ts';
 import { markObject, roadTraces, stampOf, stations, taleAt, waysides } from './realm.ts';
 import type { Play } from './usePlay.ts';
 import { attire, type Near } from './world/link.ts';
 
-const Act = ({ up, onClick, children }: { /** 疊在另一顆的上面 */ up?: boolean; onClick: () => void; children: React.ReactNode }) =>
-  <button type="button" className={up ? 'act up' : 'act'} onClick={onClick}>{children}</button>;
+const Act = ({ up, story, onClick, children }: { /** 疊在另一顆的上面 */ up?: boolean; /** 按下去會讀的故事；沒有就只是聊天或看看 */ story?: string | undefined; onClick: () => void; children: React.ReactNode }) =>
+  <button type="button" className={up ? 'act up' : 'act'} data-story={story} onClick={onClick}>{children}</button>;
 
 const lidded = (o: Near, zone: Zone, save: SaveData) => o.kind === 'chest' && !save.progress.opened.includes(`${zone.id}/${o.id}`);
 const nameOf = (near: Near, zone: Zone, save: SaveData) =>
@@ -24,7 +25,10 @@ const nameOf = (near: Near, zone: Zone, save: SaveData) =>
     : lidded(near, zone, save) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${gentleText(near.name)}`;
 
 function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }) {
-  const { shelf: { act }, notice: { tell, cheer }, walk: { world, zone }, trip, story: { resume }, aims, show } = play;
+  const { shelf: { act }, notice: { tell, cheer }, walk: { world, zone }, trip, story: { resume }, show } = play;
+  /** 這一下會讀哪個故事：寫在按鈕上，才分得出是新的一段，還是做完以後的閒聊 */
+  const script = scriptAt(quests, zone, near.id, save.progress, zones), quest = quests.find((q) => q.questId === script);
+  const story = script && (quest ? `${quest.thread === 'main' ? '主線' : '委託'}〈${quest.title}〉` : '主線') + (save.progress.story[script] ? '接著讀' : '');
   const touch = () => {
     if (near.kind === 'gate') {
       const next = near.to === 'zone' ? zoneById(near.zone!) : null;
@@ -41,16 +45,14 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
       cheer(act({ type: 'open', zone: zone.id, object: near.id }).gains);
       world!.zoneScene.openChest(near.id);
     }
-    if (aims?.goal && near.id === aims.goal.object) return show(resume(zone.story));
-    const task = questAt(onOffer(quests, save.progress), zone.id, near.id, save.progress);
-    if (task) return show(resume(task.questId));
+    if (script) return show(resume(script));
     if (near.kind === 'foe') return attire.resting ? tell('小龍還躺著，不能陪你喚名。先回晚梨村看看牠。') : show({ kind: 'ask', o: near });
     // 第一次仔細看，可能會發現小東西
     if (foundAt(zone.id, near.id) && !save.progress.opened.includes(`${zone.id}/${near.id}`))
       cheer(act({ type: 'open', zone: zone.id, object: near.id }).gains);
     if (!shut && (near.talk || near.left)) show({ kind: 'talk', o: near, line: 0 });
   };
-  return <Act onClick={touch}>{nameOf(near, zone, save)}</Act>;
+  return <Act story={story} onClick={touch}>{nameOf(near, zone, save)}</Act>;
 }
 
 /** 路旁的觀察牌，或做過的事留下的痕跡 */

@@ -6,6 +6,7 @@ import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
 import type { Zone } from '../content/schema.ts';
 import { objectsOf } from '../engine/map.ts';
 import { artOf } from '../engine/trace.ts';
+import { calmedIn } from '../engine/trigger.ts';
 import { aheadOf } from './ahead.ts';
 import { completedOf, freshIn, grow, viewOf, type Aims } from './aims.ts';
 import { WAYSIDE } from './art-list.ts';
@@ -97,7 +98,8 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
 
   const view = (z: Zone) => remember(viewOf(z, book.current!.save.progress), book.current!.save.progress);
   const completed = () => completedOf(book.current!.save.progress);
-  const looks = (z: Zone) => objectsOf(view(z)).map((e) => `${e.id}${e.sprite}${e.at}${e.left?.map((t) => t.id) ?? ''}`).join() + '/' + completed().join();
+  const calmed = (z: Zone) => calmedIn(objectsOf(view(z)), book.current!.save.progress);
+  const looks = (z: Zone) => objectsOf(view(z)).map((e) => `${e.id}${e.sprite}${e.at}${e.left?.map((t) => t.id) ?? ''}`).join() + '/' + completed().join() + '/' + calmed(z).join();
   const shown = useRef('');
   /** 劇情走完一段後，把新出現或消失的東西換上 */
   const redress = () => {
@@ -105,16 +107,15 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     if (spot.current !== 'zone' || now === shown.current) return;
     shown.current = now;
     const v = view(inside.current);
-    world!.zoneScene.refresh(v, completed(), freshIn(v, book.current!.save.progress));
+    world!.zoneScene.refresh({ zone: v, completed: completed(), fresh: freshIn(v, book.current!.save.progress), calmed: calmed(inside.current) });
   };
   const goZone = (z: Zone, from: [number, number] | null = null) => {
     const { progress, player } = book.current!.save, solved = !!progress.story[z.story]?.ending;
-    const calmed = objectsOf(view(z)).flatMap((o) => (o.foe && progress.restored.includes(o.foe) ? [o.id] : []));
     const opened = objectsOf(view(z)).flatMap((o) => (progress.opened.includes(`${z.id}/${o.id}`) ? [o.id] : []));
     shown.current = looks(z);
     world!.zone({
       zone: view(z), explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade,
-      restored: solved || !!z.home, alone: early(z) || later(z), calmed, opened, at: from, big: big(),
+      restored: solved || !!z.home, alone: early(z) || later(z), calmed: calmed(z), opened, at: from, big: big(),
     });
     explored.current = [...progress.explored[z.id] ?? []];
     inside.current = z; walk.setZone(z); walk.setPlace(null); show(null); walk.setWhere('zone');

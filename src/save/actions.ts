@@ -4,6 +4,7 @@
  * 正式版由 server action 以同一個函式重算，不採信前端的數字（SPEC §5）。
  */
 import { REGALIA, regaliaState } from '../engine/regalia.ts';
+import { mayEnd, mayMark } from '../engine/trigger.ts';
 import type { Foe, GearSet, Haggle, Item, Shop } from '../content/schema.ts';
 import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
@@ -255,6 +256,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       break;
     case 'story': {
       const old = progress.story[action.chapter], { beat, at, turns = [] } = action;
+      if (!action.again && !mayMark(old, beat)) return refuse('unknown');
       if (!action.again) progress.story[action.chapter] = { ...old, beat, at, ending: old?.ending ?? null, turns: [...(old?.turns ?? []), ...turns] };
       // 再走一次：另外記，走完以前不動原來的結果
       else if (old?.ending) old.again = { beat, at, turns: [...(old.again?.turns ?? []), ...turns], flags: old.again?.flags ?? [] };
@@ -270,7 +272,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'track': progress.tracked = action.quest; break;
     case 'ending': {
       const reward = content.ending(action.chapter, action.ending);
-      if (!reward) return refuse('unknown');
+      if (!reward || !mayEnd(progress.story[action.chapter])) return refuse('unknown');
       const { again, ...last } = progress.story[action.chapter] ?? {}, { beat = 0, turns = [], ending = null } = { ...last, ...again };
       // 換結局以前，先留住原來的
       for (const e of [ending, action.ending]) if (e) add(progress.endings[action.chapter] ??= [], e);

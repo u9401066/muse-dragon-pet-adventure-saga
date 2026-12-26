@@ -90,6 +90,8 @@ describe('edge：心石', () => {
 
 describe('主線點燈與五門', () => {
   const finish = (s: SaveData, a: { id: string; endings: string[] }, choice = 0) => {
+    // 走完的要先「再走一次」，才有第二個結局
+    if (s.progress.story[a.id]?.ending) s = run(s, T0, { type: 'story', chapter: a.id, beat: 0, at: null, again: true });
     const r = apply(s, { type: 'ending', chapter: a.id, ending: a.endings[choice] ?? a.endings[0]! }, T0, world);
     expect(r.refused).toBeNull();
     return r.save;

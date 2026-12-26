@@ -1,5 +1,6 @@
 /** 故事讀到哪裡：記下進度、從上次停下的地方接著讀，一卷讀完就翻到下一卷。畫面在 Telling.tsx */
 import { useEffect, useState } from 'react';
+import { playable } from '../engine/trigger.ts';
 import type { Aims } from './aims.ts';
 import { quests, scriptOf } from './content.ts';
 import type { Overlay } from './flow.ts';
@@ -14,13 +15,14 @@ export function useStory({ shelf: { book, act, refresh }, notice: { ready, hush 
   /** 剛在哪一站聽完一則 */
   const [heard, setHeard] = useState<string | null>(null);
   /** again：走完以後再走的那一次，和現在的結果分開記 */
-  const stand = (id: string, again?: true) => { const s = book.current!.save.progress.story[id]; return (again ? s?.again : s) ?? { beat: 0, at: null }; };
+  const stand = (id: string, again?: true) => { const s = book.current!.save.progress.story[id]; return (again ? s?.again : s) ?? { beat: 0, at: null, ending: null }; };
   const keep = (id: string, next: string | null, beat?: number, turns?: readonly string[], again?: true) =>
     act({ type: 'story', chapter: id, beat: beat ?? stand(id, again).beat, at: next, turns, again });
-  /** 從上次停下的地方接著走這份劇本的目前一段 */
+  /** 從上次停下的地方接著走這份劇本的目前一段。走完的不會再演，除非指定要翻到哪一格 */
   const resume = (id: string, at?: string, again?: true): Overlay | null => {
     const s = stand(id, again), b = scriptOf(id).beats[s.beat];
-    return b ? { kind: 'story', script: id, at: at ?? s.at ?? b.at, until: b.until, again } : null;
+    if (!again && at === undefined && !playable(s as { beat: number; at: string | null; ending?: string | null })) return null;
+    return b ? { kind: 'story', script: id, beat: s.beat, at: at ?? s.at ?? b.at, until: b.until, again } : null;
   };
   /** 從手札再走一次：一段接一段讀下去，不必走回原來的地方 */
   const rerun = (id: string) => ready(() => needPacks(zonePacks(quests.find((q) => q.questId === id)!.zone)), () => {
