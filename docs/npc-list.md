@@ -4373,6 +4373,14 @@
 - 衣著：姊姊留下來的長外套，袖子捲了三圈
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a curious girl of seven, round face, two short pigtails, an oversized hand-me-down coat with sleeves rolled three times`
+### 戴草帽的老先生 `straw-hat-man`
+〈衡塔〉。排隊的人，把空袋子抱在胸前的那一位。七十歲，男，1.66 公尺。
+- 臉與髮：瘦臉，眼睛小小的，白眉毛很長，草帽破了一角
+- 衣著：洗到發白的灰上衣，褲腳捲到小腿
+- 隨身物：一個補過的空麻袋
+- 地圖：不上地圖，只有臺詞（先借用 `elder`）
+- 外觀：`a thin farmer of seventy, small eyes, long white eyebrows, torn straw hat, faded grey shirt, trousers rolled to the calves, hugging an empty patched sack to his chest`
+
 ### 煮湯的太太 `queue-cook`
 〈衡塔〉。在隊伍旁邊煮湯的人。五十歲，女，1.60 公尺。
 - 臉與髮：紅臉頰，頭髮用一根小木棒固定
