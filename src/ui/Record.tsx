@@ -6,6 +6,7 @@ import type { Backend, BookState } from '../save/book.ts';
 import { countOf } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
 import { chapterTitle, quests, readings, zones } from './content.ts';
+import { her } from './knight.ts';
 
 export interface Keeping { where: Backend['where']; slot: number; state: BookState; savedAt: string; onSave: () => Promise<boolean>; onLeave: () => void }
 const WHERE = { cloud: '你的帳號，換手機也能接著玩', device: '這臺裝置的瀏覽器', none: '這裡無法保存，關掉頁面就會重來' };
@@ -17,7 +18,7 @@ export function Record({ save, keep }: { save: SaveData; keep: Keeping }) {
   const ended = zones.filter((z) => p.story[z.story]?.ending), acts = quests.filter((q) => p.story[q.questId]?.ending);
   const right = Object.values(p.subjects).reduce((n, s) => n + s.correct, 0), all = Object.values(p.subjects).reduce((n, s) => n + s.answered, 0);
   const rows: [string, string][] = [
-    ['目前在', at], ['旅伴', `希爾薇 ${sylvie.level} 級、${dragon.name || '幼龍'}（${STAGE_NAME[dragon.stage]}）${levelOf(dragon.xp)} 級`],
+    ['目前在', at], ['旅伴', `${her()} ${sylvie.level} 級、${dragon.name || '幼龍'}（${STAGE_NAME[dragon.stage]}）${levelOf(dragon.xp)} 級`],
     ['讀完的章節', ended.length ? ended.map((z) => chapterTitle(z.story)).join('、') : '還沒有'],
     ['完成的故事', `主線 ${acts.filter((q) => q.thread === 'main').length} 幕、託付 ${acts.filter((q) => q.thread !== 'main').length} 件`],
     ['撿到的文字', `讀過 ${readings.filter((r) => finished(r, p)).length} 篇`], ['答過的題', `${all} 題，答對 ${right} 題`], ['金幣、星莓', `${save.player.coins} 枚、${countOf(save, 'star-berry')} 顆`],

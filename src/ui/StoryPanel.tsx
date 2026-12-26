@@ -324,7 +324,7 @@ export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer
       const tried = node.options.map((o) => (o.effects ?? []).some((e) => e.kind === 'flag' && holds(e.flag))), all = tried.every(Boolean);
       const ask = <><h2 className="ask">{node.prompt}</h2>
         <div className="choices">{steady(`${story.id}/${id}`, node.options.length).map((i) => ({ o: node.options[i]!, i })).map(({ o, i }) => (
-          <button key={o.text} type="button" className="choice" disabled={tried[i] && !all} onClick={() => { for (const e of o.effects ?? []) { if (e.kind === 'flag') onFlag(e.flag); if (e.kind === 'grade') onGrade(e.grade); } go(o.next, i); }}>{o.text}{tried[i] && !all && <b>試過了</b>}</button>
+          <button key={o.text} type="button" className="choice" disabled={tried[i] && !all} onClick={() => { for (const e of o.effects ?? []) { if (e.kind === 'flag') onFlag(e.flag); if (e.kind === 'grade') onGrade(e.grade); } go(o.next, i); }}>{o.text}{tried[i] && !all && <b>看過了</b>}</button>
         ))}</div></>;
       return lines.length ? novel(ask) : <section className="sheet low">{ask}{back}</section>;
     }

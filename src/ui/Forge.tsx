@@ -9,6 +9,7 @@ import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
 import { AnvilWork, ItemFrame } from '../../assets/ui/kit.tsx';
 import { urlNow } from './bundle.ts';
 import { SHEETS } from './world/props.ts';
+import { memory } from './knight.ts';
 
 /** 外框看得出做到哪一步：平常方框、打磨削角、刻銘盾尖 */
 const FINISH = ['plain', 'polished', 'engraved'] as const;
@@ -49,7 +50,7 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
       </div>
       <div className="row"><button type="button" className="quiet" onClick={back}>看別件</button>
         {need && !done ? <button type="button" className="go" disabled={tray.length < need.materials || save.player.coins < need.coins}
-          onClick={() => { if (act({ type: 'temper', item: one.id, with: tray }).refused) return; setTray([]); setDone(times === 0 ? '叮、叮、叮。希爾薇把它舉起來對著光看，亮得照出了你的臉。' : '希爾薇在不顯眼的地方刻下一個小小的記號。「這樣就算弄丟了，它也認得回家的路。」'); }}>開始{need.name}</button>
+          onClick={() => { if (act({ type: 'temper', item: one.id, with: tray }).refused) return; setTray([]); setDone(times === 0 ? memory.away ? '叮、叮、叮。你把它舉起來對著光看，亮得照出了你的臉。' : '叮、叮、叮。希爾薇把它舉起來對著光看，亮得照出了你的臉。' : memory.away ? '你在不顯眼的地方刻下一個小小的記號。這樣就算弄丟了，它也認得回家的路。' : '希爾薇在不顯眼的地方刻下一個小小的記號。「這樣就算弄丟了，它也認得回家的路。」'); }}>開始{need.name}</button>
           : <button type="button" className="go" onClick={onClose}>收工</button>}</div>
     </section>
   );

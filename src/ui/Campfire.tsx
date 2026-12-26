@@ -5,6 +5,7 @@ import type { TimeMode } from '../save/types.ts';
 import { portraitOf } from './art.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { dataUri } from './world/figures.ts';
+import { memory } from './knight.ts';
 
 const Fire = () => <svg className="fire" viewBox="0 0 120 90" aria-hidden="true">
   <path d="M60 6c6 16 24 24 22 44a22 22 0 0 1-44 0c0-10 6-14 9-22 3 5 5 7 8 8 1-12-1-20 5-30z" fill="#e8792b" stroke="#3a2412" strokeWidth="2.5" />
@@ -16,7 +17,7 @@ function Look({ q, onAnswer, onDone }: { q: Question; onAnswer: (choice: number)
   const s = useShuffled(q.id, q.choices ?? [], q.answer as number), [picked, setPicked] = useState<number[]>([]), done = picked.includes(s.answer);
   return <>
     <div className="scroll">
-      <p className="count">「剛才這一題沒答對，我們再看一次。」希爾薇說，「不用急。」</p>
+      <p className="count">{memory.away ? '剛才這一題沒答對。再看一次，不用急。' : '「剛才這一題沒答對，我們再看一次。」希爾薇說，「不用急。」'}</p>
       <p className="prompt">{q.prompt}</p>
       {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" />}
       <Choices choices={s.choices} answer={s.answer} picked={picked} done={done} onPick={(i) => { setPicked([...picked, i]); onAnswer(q.choices!.indexOf(s.choices[i]!)); }} />
@@ -43,8 +44,8 @@ export function Campfire({ solo = false, missed, times, hunger, ally, time, town
         <div className="scroll">
           {step === 'sit' ? (q
             ? <p>你們退到路邊生了火。{solo ? '小龍把頭靠在你腿上。你想著剛才答錯的那一題。' : '希爾薇說：「剛才有一題我也不太懂，要不要一起看？」'}</p>
-            : <p>你們退到路邊生了火。{solo ? '你每一題都答對了，是牠出手太快。你想起希爾薇教過的：留兩顆星，先擋一次。' : '希爾薇說：「你每一題都答對了，是牠出手太快。下次留兩顆星，先立盾。」'}</p>)
-            : <><p>{solo ? '你照希爾薇教的，從火堆裡撿了一塊還熱著的炭，用布包好帶在身上。' : '希爾薇從火堆裡撿了一塊還熱著的炭，用布包好交給你。「帶著吧，下一場用得上。」'}</p><p className="note">得到餘燼：下一場開場多 2 顆星，最多 5 顆。</p></>}
+            : <p>你們退到路邊生了火。{solo ? '你每一題都答對了，是牠出手太快。你翻翻手札，上面寫著：留兩顆星，先擋一次。' : '希爾薇說：「你每一題都答對了，是牠出手太快。下次留兩顆星，先立盾。」'}</p>)
+            : <><p>{solo ? '你從火堆裡撿了一塊還熱著的炭，用布包好帶在身上。' : '希爾薇從火堆裡撿了一塊還熱著的炭，用布包好交給你。「帶著吧，下一場用得上。」'}</p><p className="note">得到餘燼：下一場開場多 2 顆星，最多 5 顆。</p></>}
           {spent && <p className="soft">剛才用掉的湯和木籤都還在行囊裡。</p>}
           {times >= 3 && <div className="grow"><h3>換個方法</h3><p className="soft">{solo ? '換個做法試試看。' : '「我們換個做法試試看，」希爾薇說，「你來選。」'}</p>
             {hunger < 80 && <button type="button" className="quiet" onClick={onFeed}>先餵飽幼龍，龍息會更強</button>}

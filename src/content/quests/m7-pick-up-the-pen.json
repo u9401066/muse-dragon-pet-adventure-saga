@@ -42,9 +42,10 @@
     }
   ],
   "adds": [
+    { "id": "old-dragon", "kind": "building", "sprite": "old-dragon", "name": "一條很大的龍", "at": [5, 8], "size": [4, 2], "when": "before", "talk": ["牠睡著了。肚子一起一伏，鴿子也跟著一上一下。"] },
     {
       "id": "yard-book",
-      "kind": "clue",
+      "when": "before", "kind": "clue",
       "sprite": "ledger",
       "name": "龍爪子底下的書",
       "at": [

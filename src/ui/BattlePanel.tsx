@@ -322,7 +322,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
             {opened.ember && <p className="note">帶著營火的餘燼上場，開場多 2 顆星，最多 5 顆。</p>}
             {clue && <p className="foe-clue">{clue}</p>}
             {team.hunger < 50 && <p className="note">{pet}餓著肚子，龍息會變弱。先餵飽牠會比較好。</p>}
-            <p className="soft">{rite === 'heart' ? '每答對一題，石壁上的字就會亮起幾個。整句亮完，這一層就過了。' : rite ? '這裡只有難題。每答對一題，被刮掉的字就會浮現幾個。輸了也不會少掉任何東西，可以再試一次。' : '你答題，希爾薇和龍迎戰。答對能存星星，出招不占回合。'}</p></div>
+            <p className="soft">{rite === 'heart' ? '每答對一題，石壁上的字就會亮起幾個。整句亮完，這一層就過了。' : rite ? '這裡只有難題。每答對一題，被刮掉的字就會浮現幾個。輸了也不會少掉任何東西，可以再試一次。' : team.solo ? '你答題，龍迎戰。答對能存星星，出招不占回合。' : '你答題，希爾薇和龍迎戰。答對能存星星，出招不占回合。'}</p></div>
             <div className="partner-row">{toggle}<span>{assisted ? '夥伴會出招，你來答題。' : '連對三題，下一招會更強。'}</span></div>
             <div className="row outfit-row">
               {dress && racks(dress.save).length > 0 && <button type="button" className="quiet" onClick={() => setFitting(true)}>換裝備</button>}

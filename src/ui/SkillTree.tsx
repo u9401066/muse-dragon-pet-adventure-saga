@@ -9,6 +9,7 @@ import { SKILL_ART } from './art-list.ts';
 import { useUrls } from './Reward.tsx';
 import { sound } from './audio.ts';
 import { Face } from './Face.tsx';
+import { her } from './knight.ts';
 
 const skillIds = Object.keys(SKILL_ART), skillUrls = Object.values(SKILL_ART);
 const NEXT: Record<Who, string> = { sylvie: '每升一級，得到 1 點', dragon: '每升 4 級，得到 1 點' };
@@ -17,7 +18,7 @@ export function SkillTree({ head, save, alone, act }: { /** 面板的分頁列 *
   const icons = useUrls(skillUrls);
   const [who, setWho] = useState<Who>(alone || canLearn(save, 'sylvie') || !canLearn(save, 'dragon') ? 'sylvie' : 'dragon');
   const [pick, setPick] = useState<string | null>(null), [sure, setSure] = useState(false);
-  const name = { sylvie: '希爾薇', dragon: save.dragon.name || '幼龍' }, left = pointsLeft(save, who), have = skillsOf(save, who);
+  const name = { sylvie: her(), dragon: save.dragon.name || '幼龍' }, left = pointsLeft(save, who), have = skillsOf(save, who);
   const branches = TREE[who], open = branches.flatMap((b) => b.skills.map((s, i) => ({ s, b, i })));
   const now = open.find((o) => o.s.id === pick) ?? open.find((o) => gateOf(save, who, o.s.id) === 'ready') ?? open[0]!;
   const gate = gateOf(save, who, now.s.id);

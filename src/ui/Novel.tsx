@@ -8,6 +8,7 @@ import { DeskContext, named } from './desk.ts';
 import { Face } from './Face.tsx';
 import { Para } from './Retelling.tsx';
 import { Speech, voice, type Spoken } from './voice.ts';
+import { silent } from '../content/schema.ts';
 
 /** 句子上下留的空，免得貼著邊 */
 const PAD = 10;
@@ -28,7 +29,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
   const [open, setOpen] = useState<readonly string[]>(lines.slice(0, -1)), [said, setSaid] = useState<string | null>(null);
   const shown = [...lines, ...rest], last = lines.at(-1)!, now = story.nodes[last] as Flow;
   const spoken = (id: string): Spoken | null => { const n = story.nodes[id] as Flow, key = `${story.id}/${id}`; return n.en ? { key, en: n.en, speaker: n.type === 'line' ? n.speaker : 'narrator' } : null; };
-  const heard = (id: string) => { const s = spoken(id); return on && s && voice.canSay(s.key) ? s : null; };
+  const heard = (id: string) => { const s = silent(story.quest?.hush, story.nodes[id] as Flow) ? null : spoken(id); return on && s && voice.canSay(s.key) ? s : null; };
   const veiled = (id: string) => subtitle === 'listen' && !!heard(id) && !open.includes(id) && (whole || (id === last && !foot));
   const say = (id: string, slow = false) => { const s = heard(id); if (s) { voice.say(s, slow); setSaid(id); } };
 

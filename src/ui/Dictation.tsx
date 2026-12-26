@@ -5,6 +5,7 @@ import { sound } from './audio.ts';
 import { gap, heardIn, type Heard, type Script } from './content.ts';
 import { portraitOf } from './art.ts';
 import { voice } from './voice.ts';
+import { memory } from './knight.ts';
 
 const ROUND = 5;
 const mix = <T,>(list: readonly T[]): T[] => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k]!, a[i]!]; } return a; };
@@ -22,7 +23,7 @@ export function Dictation({ script, grade, seen, onAnswer, onDone }: { script: S
   const [right, setRight] = useState(0);
   if (n < 0) return (
     <section className="sheet low">
-      <h2>海語聽寫</h2><p>希爾薇說：「海港那邊的人都講海語。我念一句，你把漏掉的字拼給我聽。只有 {round.length} 句。」</p>
+      <h2>海語聽寫</h2><p>{memory.away ? `手札裡夾著幾句海語，有的字被水暈掉了。聽一聽，把漏掉的字拼回去。只有 ${round.length} 句。` : `希爾薇說：「海港那邊的人都講海語。我念一句，你把漏掉的字拼給我聽。只有 ${round.length} 句。」`}</p>
       <div className="row"><button type="button" className="quiet" onClick={onDone}>下次再說</button><button type="button" className="go" onClick={() => { setN(0); voice.say(round[0]!); }}>好，開始吧</button></div>
     </section>
   );
@@ -30,7 +31,7 @@ export function Dictation({ script, grade, seen, onAnswer, onDone }: { script: S
   if (!h) return (
     <section className="sheet low">
       <h2>{right === round.length ? '全部聽對了' : `聽對了 ${right} 句`}</h2>
-      <p>{right === round.length ? '「一句都沒漏！」希爾薇說，「比我當年厲害。」' : '「沒聽出來的，我記在你的手札裡了。」希爾薇說，「海語我也學了三年。」'}</p>
+      <p>{memory.away ? (right === round.length ? '一句都沒漏。' : '沒聽出來的，都記在你的手札裡了。') : right === round.length ? '「一句都沒漏！」希爾薇說，「比我當年厲害。」' : '「沒聽出來的，我記在你的手札裡了。」希爾薇說，「海語我也學了三年。」'}</p>
       <button type="button" className="go" onClick={onDone}>繼續走</button>
     </section>
   );

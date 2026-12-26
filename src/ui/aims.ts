@@ -1,6 +1,7 @@
 /** 現在該做什麼：目標、標記、線索與下一站。只從存檔推算，不碰畫面 */
 import type { Quest, Zone, ZoneObject } from '../content/schema.ts';
 import { objectsOf, present } from '../engine/map.ts';
+import { absent } from '../engine/company.ts';
 import { activeTraces, leaveTraces, kingdomShare, shareOf, stageOf } from '../engine/trace.ts';
 import { questZones } from '../content/catalog.ts';
 import { actOf, beatOf, closedTo, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, trackedOf } from '../engine/quest.ts';
@@ -14,8 +15,11 @@ export const viewOf = (z: Zone, p: Progress): Zone => {
   const offer = onOffer(quests, p), goal = z.beats[p.story[z.story]?.beat ?? 0];
   const busy = new Set([...(goal ? [goal.object] : []), ...offer.filter((q) => q.zone === z.id && stateOf(q, p) !== 'done').flatMap((q) => { const b = beatOf(q, p); return b ? [b.object] : []; })]);
   const shown = leaveTraces(dress(present(z, !!p.story[z.story]?.ending), offer, p), townOf(z, p)?.traces ?? [], busy);
+  // 希爾薇離開的那段日子，鎮上也找不到她；正要去找她的那一幕除外
+  const gone = absent('sylvie', p), here = (o: ZoneObject) => !(gone && o.name === '希爾薇' && !busy.has(o.id));
+  const left = gone ? { ...shown, objects: shown.objects.filter(here), rooms: shown.rooms?.map((r) => ({ ...r, objects: r.objects.filter(here) })) } : shown;
   // 通往別張圖的門，時候到了才看得到
-  return { ...shown, exits: shown.exits?.filter((e) => !e.to || zones.some((q) => q.id === e.to && !closedTo(q, p))) };
+  return { ...left, exits: left.exits?.filter((e) => !e.to || zones.some((q) => q.id === e.to && !closedTo(q, p))) };
 };
 const TOWN_QUESTS = questZones.map((q) => ({ questId: q.id, zone: q.zone, main: !!q.title }));
 /** 全王國的主線：每個地方的第一幕，加上後面的每一幕 */

@@ -13,6 +13,7 @@ import woodDoor from '../../assets/hearts/door-wood.webp';
 import iceDoor from '../../assets/hearts/door-ice.webp';
 import windDoor from '../../assets/hearts/door-wind.webp';
 import earthDoor from '../../assets/hearts/door-earth.webp';
+import { memory } from './knight.ts';
 
 const STONES = { fire: fireStone, wood: woodStone, ice: iceStone, wind: windStone, earth: earthStone } satisfies Record<Breath, string>;
 const DOORS = { fire: fireDoor, wood: woodDoor, ice: iceDoor, wind: windDoor, earth: earthDoor } satisfies Record<Breath, string>;
@@ -45,7 +46,7 @@ export function Hearts({ save, today, at, won, onAt, onEnter, onClose }: {
   }
   return <section className="sheet hearts">
     <div className="scroll"><h2>塔底的五道門</h2>
-      <p>長明塔底下，龍蛋睡過的地方，有五道門。每道門往下三層，最底下結著一顆心石。希爾薇說，以前的龍想長大，都得自己走下去拿。</p>
+      <p>長明塔底下，龍蛋睡過的地方，有五道門。每道門往下三層，最底下結著一顆心石。{memory.away ? '石壁上寫著' : '希爾薇說'}，以前的龍想長大，都得自己走下去拿。</p>
       <Purse hearts={save.dragon.hearts} />
       <ul className="doors">{BREATHS.map((b) => { const h = heartOf(b), { name, color, wakes } = BREATH[b], door = doorOf(save, b, today), t = trialOf(save, b);
         return <li key={b}><img className="gate" src={DOORS[b]} alt="" /><div><b style={{ color }}>{h.door}</b>

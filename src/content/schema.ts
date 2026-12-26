@@ -596,6 +596,8 @@ const remarkSchema = z.object({ title: z.string().min(1).max(16), text: z.string
 
 /** 一條一檔 JSON（src/content/quests/<questId>.json）；劇本節點與主線相同 */
 
+/** 不出聲的句子：靜音那一幕的旁白，以及要填進孩子名字的那一句 */
+export const silent = (hush: boolean | undefined, n: { type: string; en?: string | undefined }): boolean => (!!hush && n.type === 'narration') || !!n.en?.includes('{name}');
 export const questSchema = z
   .object({
     /** q＝支線；m＝主線第二幕以後，同一個地點的故事接著往下走。後來升成主線的支線，編號照舊是 q */
@@ -619,6 +621,8 @@ export const questSchema = z
     /** 要先有這些旗標才會出現；格式同 branch */
     needs: z.array(z.string().min(1)).optional(),
     cast: castSchema,
+    /** 這一幕的旁白只出現字，不念出聲（人物說的話照常） */
+    hush: z.literal(true).optional(),
     beats: z.array(beatSchema).min(1),
     /** 這條支線才有的物件；room 省略時擺在戶外，when 以這條支線是否完成為準 */
     adds: z.array(zoneObjectSchema.extend({ room: z.string().optional() })).optional(),

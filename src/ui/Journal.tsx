@@ -21,6 +21,7 @@ import { Page, Reading } from './StoryPanel.tsx';
 import { Jumps, Leaf } from './Ribbon.tsx';
 import { type Lead, Tasks } from './Tasks.tsx';
 import { voice } from './voice.ts';
+import { memory } from './knight.ts';
 
 const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信', record: '紀錄', guide: '須知', notice: '告示', ballad: '歌謠', bestiary: '生靈志', debate: '爭論' };
 
@@ -41,7 +42,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   const people = quests.flatMap((x) => (x.remembers && stateOf(x, progress) === 'done' ? [x.remembers] : []));
   const stamps = stations.filter((s) => save.progress.flags.includes(stampOf(s.id)));
   const roads = walked(progress.roads);
-  const listen = (id: string) => heardIn(scriptOf(id)).some((h) => voice.canSay(h.key)) && <button type="button" className="quiet small" onClick={() => onDictate(id)}>和希爾薇練聽寫</button>;
+  const listen = (id: string) => heardIn(scriptOf(id)).some((h) => voice.canSay(h.key)) && <button type="button" className="quiet small" onClick={() => onDictate(id)}>{memory.away ? '練聽寫' : '和希爾薇練聽寫'}</button>;
   /** 已經讀過的部分，可以從頭再讀 */
   const reread = (id: string) => progress.story[id] && retell(scriptOf(id), progress.story[id]).length > 0 && <button type="button" className="quiet small" onClick={() => setAgain(id)}>從頭重讀</button>;
   const row = (r: Text) => (
@@ -55,7 +56,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
     <div className="scroll">
       <Clues list={clues} />
       <h3 id="to-found">撿到的文字</h3>
-      <p className="soft">{fresh.length > 0 ? '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
+      <p className="soft">{fresh.length > 0 ? memory.away ? '路上撿到的紙頁，都夾在這裡。讀完一張，又會翻出一張。' : '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
       {fresh.map(row)}
       <h3>寫著海語的</h3>
       {sea ? sea.fresh.map(row) : <p className="soft">海民也會留下紙頁，寫的是海語。走到靠海的地方，就撿得到。</p>}

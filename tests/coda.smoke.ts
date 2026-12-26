@@ -1,10 +1,14 @@
 import { expect, test } from 'bun:test';
-import { storyChapterSchema } from '../src/content/schema.ts';
+import { silent, storyChapterSchema } from '../src/content/schema.ts';
 import { apply } from '../src/save/actions.ts';
 import { defaultSave } from '../src/save/types.ts';
-import { content, foeById } from '../src/ui/content.ts';
+import { content, foeById, scriptOf, zoneById } from '../src/ui/content.ts';
 import { named } from '../src/ui/desk.ts';
 import { rival, type Fight } from '../src/ui/flow.ts';
+import '../src/ui/packs-all.ts';
+import { objectsOf } from '../src/engine/map.ts';
+import { viewOf } from '../src/ui/aims.ts';
+import { BACK, BLANK, forgottenIn, her, memory, SHUT, veil } from '../src/ui/knight.ts';
 
 const end = { type: 'ending', endingId: 'e1', title: '完', entry: '字'.repeat(50) };
 const parse = (node: object) => storyChapterSchema.safeParse({ chapterId: 'x', title: 'x', status: 'draft', gradeBand: [7, 7], unlock: { type: 'always' }, startNode: 'a', nodes: { a: { ...node, next: 'z' }, z: end } });
@@ -31,4 +35,27 @@ test('只改這一場的對手：年級、長短與要喊的字；打贏過也�
   expect(now.hp).toBeLessThan(was.hp / 2);
   save.progress.restored.push(foe.id);
   expect(rival(f, save).hp).toBe(now.hp);
+});
+test('關門以後，選單與鎮上都找不到希爾薇；第十幕讀完才回來', () => {
+  const save = defaultSave(), done = (id: string) => { save.progress.story[id] = { beat: 9, at: null, ending: 'z', turns: [] }; };
+  const at = (id: string) => objectsOf(viewOf(zoneById(id), save.progress)).some((o) => o.name === '希爾薇');
+  done('ch-g0-last-line'); done('ch-g7-pear-pass');
+  expect([forgottenIn(save.progress), at('late-pear')]).toEqual([false, true]);
+  done(SHUT);
+  expect([forgottenIn(save.progress), at('late-pear')]).toEqual([true, false]);
+  done(BACK);
+  expect([forgottenIn(save.progress), at('late-pear')]).toEqual([false, true]);
+  try { memory.gone = true; expect([her(), veil('希爾薇會陪你')]).toEqual([BLANK, `${BLANK}會陪你`]); } finally { memory.gone = false; }
+});
+test('關門那一幕的旁白，和印著名字的那一句，都不念出聲', () => {
+  const door = scriptOf(SHUT), hush = door.quest?.hush, nodes = Object.values(door.nodes);
+  expect(hush).toBe(true);
+  for (const n of nodes) if (n.type === 'narration') expect(silent(hush, n)).toBe(true); else if (n.type === 'line') expect(silent(hush, n)).toBe(false);
+  const own = Object.values(scriptOf('m7-last-shift').nodes).filter((n) => 'en' in n && n.en?.includes('{name}'));
+  expect(own).toHaveLength(1);
+  expect(silent(undefined, own[0]!)).toBe(true);
+});
+test('尾聲重念的第一句，和序章的第一頁一字不差', () => {
+  const first = scriptOf('ch-g0-last-line').nodes.t00, again = scriptOf(BACK).nodes.d31;
+  expect(JSON.stringify(first)).toContain((again as { text: string }).text);
 });

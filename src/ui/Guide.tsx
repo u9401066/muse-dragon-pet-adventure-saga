@@ -11,6 +11,7 @@ import type { SaveData } from '../save/types.ts';
 import { PEOPLE, portraitOf } from './art.ts';
 import { Face } from './Face.tsx';
 import { homeZone, itemById, sets, zones } from './content.ts';
+import { her, memory, veil } from './knight.ts';
 
 const percent = (n: number) => `${n > 0 ? "+" : ""}${Math.round(n * 100)}%`;
 
@@ -29,7 +30,7 @@ export function Companions({ save }: { save: SaveData }) {
   const alone = aloneIn(save), arts = skillsOf(save, 'dragon').map((x) => x.id);
   const card = (code: string, name: string, lines: ReactNode) => { const art = portraitOf(code); return <article className="mate">{art && <img src={art} alt="" />}<div><p><b>{name}</b></p>{lines}</div></article>; };
   return <>
-    {card('sylvie', '希爾薇', absent('sylvie', save.progress) ? <p className="soft">不在身邊。她的劍和裝備都帶走了。</p> : <><p>騎士　{sylvie.level} 級</p><Gauge label="經驗" have={s.sylvie.have} want={s.sylvie.want} /><p className="soft">找回名字、走完故事，就會升級。</p></>)}
+    {card('sylvie', her(), absent('sylvie', save.progress) ? <p className="soft">{memory.gone ? '門關得好好的。' : '不在身邊。她的劍和裝備都帶走了。'}</p> : <><p>騎士　{sylvie.level} 級</p><Gauge label="經驗" have={s.sylvie.have} want={s.sylvie.want} /><p className="soft">找回名字、走完故事，就會升級。</p></>)}
     <ul className="powers">
       <li><span>體力（和{alone ? '你' : '幼龍'}共用）</span><b>{s.hp}</b></li>
       {([[1, '簡單'], [2, '普通'], [3, '困難']] as const).map(([d, name]) => <Row key={d} name={`劍技・答對${name}的題`} stat={s.slash[d]} />)}
@@ -45,7 +46,7 @@ export function Companions({ save }: { save: SaveData }) {
     </>}
     <article><p><b>你</b>　補頁人</p><p>讀得到別人看不見的字。你每答對一題，兩位旅伴就更強一點。</p></article>
     <h3>裝備和技能帶來的力量</h3>
-    {powers.length === 0 ? <p className="soft">還沒有穿戴裝備。打開行囊，就能替希爾薇和幼龍換上。</p> : <ul className="powers">{powers.map(([name, n, show]) => <li key={name}><span>{name}</span><b>{(show as (n: number) => string)(n)}</b></li>)}</ul>}
+    {powers.length === 0 ? <p className="soft">還沒有穿戴裝備。打開行囊，就能替{her()}和幼龍換上。</p> : <ul className="powers">{powers.map(([name, n, show]) => <li key={name}><span>{name}</span><b>{(show as (n: number) => string)(n)}</b></li>)}</ul>}
     {met.length > 0 && <h3>路上認識的人</h3>}
     {met.map(({ z, who }) => <article key={z.id}><p><b>{z.name}</b></p><div className="faces">{who.map(name => <figure key={name}><Face code={PEOPLE[name] ?? ''} name={name} /><figcaption>{name}</figcaption></figure>)}</div></article>)}
   </>;
@@ -67,4 +68,4 @@ const PAGES: readonly [string, readonly string[]][] = [
   ['看故事', ['按「繼續」，下一句會接在同一頁下面。往上捲，前面說過的話都還在。', '想一次看完再慢慢讀，按「整段展開」。想換回來，按「一句一句」。', '回答問題以前忘了前面說什麼，按「往回看」就能翻回去找。', '想從頭再讀一次，打開手札的「任務」，按「從頭重讀」。']],
   ['存檔', ['進度會自動存，每次戰鬥開始前也會先存一次。', '想自己存一次，或換另一本書，點右上角的齒輪，打開「存檔」。']],
 ];
-export const Guide = () => <>{PAGES.map(([title, lines]) => <section key={title} className="grow"><h3>{title}</h3><ul>{lines.map((l) => <li key={l}>{l}</li>)}</ul></section>)}</>;
+export const Guide = () => <>{PAGES.map(([title, lines]) => <section key={title} className="grow"><h3>{title}</h3><ul>{lines.map((l) => <li key={l}>{veil(l)}</li>)}</ul></section>)}</>;

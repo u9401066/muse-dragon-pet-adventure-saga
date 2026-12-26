@@ -84,6 +84,7 @@ import { NPC, TRACE } from '../art-list.ts';
 import { drawMaterial, type Material, type Tile, type Tiles } from './ground.ts';
 import { INDOORS } from './indoors.ts';
 import { OLD_CITY } from './oldcity.ts';
+import oldDragon from '../../../assets/battle/actors/ancient-idle.webp';
 import { drawBin, drawGranary, drawHouse, drawMill, drawProp, drawRock, drawTree, OUTDOORS, PROPS } from './town.ts';
 
 /** 立牌的附加點，單位為地圖像素；以腳底中央為原點，往上為正 */
@@ -123,6 +124,8 @@ export const SHEETS: Partial<Record<string, Sheet>> = {
   'juvenile': person(juvenile),
   'juvenile-side': person(juvenileSide),
   'juvenile-back': person(juvenileBack),
+  // 尾聲院子裡的大龍；等 Codex 的睡姿圖
+  'old-dragon': { url: oldDragon, scale: 0.2, foot: 0.969 },
   // 鎮民：圖放進 assets/map/npc-<代號>.webp 就會自動登記（bun run content）
   ...Object.fromEntries(Object.entries(NPC).map(([k, url]) => [`npc-${k}`, person(url)])),
 };
@@ -161,7 +164,7 @@ const PARTY = ['player', 'sylvie', 'dragon', 'juvenile'];
 export const partySheets = (): string[] => Object.keys(SHEETS).filter((k) => PARTY.includes(base(k)));
 export const suitSheets = (suit?: string): string[] => Object.keys(suits).filter((k) => !suit || k === suit).flatMap((k) => [k, `${k}-side`, `${k}-back`]);
 /** 進這個地區要用的圖：地面、樹石、房屋共用；人物只載入會出場的 */
-const RARE = ['ground-snow', 'tower', 'bell', 'school', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy'];
+const RARE = ['old-dragon', 'ground-snow', 'tower', 'bell', 'school', 'brazier', 'cart', 'gravestone', 'haystack', 'noticeboard', 'stall', 'smithy'];
 export function zoneSheets(sprites: readonly string[]): string[] {
   const here = new Set(sprites.map((s) => base(settle(s))));
   includeGestures(here);

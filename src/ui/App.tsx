@@ -75,6 +75,7 @@ import type { Art } from './world/land.ts';
 import { attire, boots, hold, on, type Near, type PlaceMark, type SpotMark, type Travel } from './world/link.ts';
 import { bodyOf, settle } from './world/props.ts';
 import { artOf } from '../engine/trace.ts';
+import { forgottenIn, memory } from './knight.ts';
 
 const WALLED: Record<string, string> = { '^': '山壁太陡，翻不過去。沿著大道找路口吧。', '~': '前面是水，走不過去。找一座橋，或到三燈港沿著航線走。', '?': '前面白茫茫的，什麼也沒有。幼龍咬住你的衣角，不讓你再往前。' };
 const regionName = (id: string | undefined) => kingdom.regions.find((r) => r.id === id)?.name;
@@ -179,6 +180,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
 
   const big = () => (book.current!.save.dragon.stage === 'hatchling' ? 1 : 1.4);
   /** 剛開始的早晨：還沒有遇見幼龍和希爾薇，也還不能出城 */
+  /** 尾聲：一百年後的院子，身後沒有人跟著 */
+  const later = (z: Zone) => { const s = book.current?.save.progress.story; return z.id === 'tower-square' && !!s?.['m7-last-shift']?.ending && !s['m7-pick-up-the-pen']?.ending; };
   const early = (z: Zone) => !!z.home && !book.current?.save.progress.story[z.story]?.ending;
   const goKingdom = () => {
     if (spot.current === 'zone' && early(inside.current)) { tell('先去長明塔下看看吧。那個聲音，好像在等你。'); return; }
@@ -200,7 +203,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     const calmed = objectsOf(view(z)).flatMap((o) => (o.foe && progress.restored.includes(o.foe) ? [o.id] : []));
     const opened = objectsOf(view(z)).flatMap((o) => (progress.opened.includes(`${z.id}/${o.id}`) ? [o.id] : []));
     shown.current = looks(z);
-    world!.zone({ zone: view(z), explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade, restored: solved || !!z.home, alone: early(z), calmed, opened, at: from, big: big() });
+    world!.zone({ zone: view(z), explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade, restored: solved || !!z.home, alone: early(z) || later(z), calmed, opened, at: from, big: big() });
     explored.current = [...progress.explored[z.id] ?? []];
     inside.current = z; setZone(z); setPlace(null); setOverlay(null); setWhere('zone');
   };
@@ -349,7 +352,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const suit = save ? suitOf(wornItems(save.equipment)) : 'sylvie';
   const away = !!save && absent('sylvie', save.progress);
   useEffect(() => { void world?.dress(suit); }, [world, suit]);
-  attire.away = away; attire.resting = !!save && absent('dragon', save.progress);
+  attire.away = away; memory.away = away; memory.gone = !!save && forgottenIn(save.progress); attire.resting = !!save && absent('dragon', save.progress);
   boots.pace = perks?.pace ?? 0; boots.sight = perks?.sight ?? 0;
   /** 大地圖上的下一步 */
   const route = aims ? wayTo(aims, way?.dir) : undefined;
@@ -481,7 +484,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           {o.tab === 'help' && <Leaf head={head}><Guide /></Leaf>}
           </>}
       </div>}
-      {save && heed && (free || o?.kind === 'bag' || o?.kind === 'panel') && <Dock open={o?.kind === 'bag' ? 'bag' : panel} leave={scene.town && !scene.early} missed={missed} onPress={press}>
+      {save && heed && (free || o?.kind === 'bag' || o?.kind === 'panel') && !(scene.town && later(zone)) && <Dock open={o?.kind === 'bag' ? 'bag' : panel} leave={scene.town && !scene.early} missed={missed} onPress={press}>
         <Status save={save} alone={scene.alone} heed={scene.early ? { ...heed, hungry: false, grow: false } : heed} open={panel === 'mates'} onOpen={() => openPanel('mates')} /></Dock>}
       {o?.kind === 'forge' && save && <Forge save={save} act={act} onClose={() => setOverlay(null)} />}
       {o?.kind === 'survey' && (
@@ -496,7 +499,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       )}
       {o?.kind === 'hearts' && save && <Hearts save={save} today={taipeiDate(new Date())} at={o.at} won={o.won} onAt={(at) => setOverlay({ kind: 'hearts', at, won: false })} onEnter={battle.descend} onClose={() => turn('nest')} />}
       {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} look={o.look} heart={o.heart} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); turn('nest'); }} />}
-      {o?.kind === 'part' && save && <PartEnd part={o.part} sequel={zones.some((z) => !z.home && z.grade === o.part.grade + 1)} next={nextStop(journey(save.player.grade), quests, { ...save.progress, flags: [...save.progress.flags, o.part.flag] }, save.player.grade)?.name} save={save} onClose={() => { act({ type: 'flag', flag: o.part.flag }); setOverlay(null); }} />}
+      {o?.kind === 'part' && save && <PartEnd part={o.part} sequel={zones.some((z) => !z.home && z.grade === o.part.grade + 1)} next={nextStop(journey(save.player.grade), quests, { ...save.progress, flags: [...save.progress.flags, o.part.flag] }, save.player.grade)?.name} save={save} onClose={(first) => { act({ type: 'flag', flag: o.part.flag }); setOverlay(null); if (first) ready(() => needPacks(zonePacks(homeZone.id)), () => setOverlay({ kind: 'again', script: homeZone.story })); }} />}
       {o?.kind === 'closed' && <section className="sheet low"><h2>{o.zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p><blockquote>{o.zone.closed ?? '前面的路還沒有開。先把手邊的事做完，再回來看看。'}</blockquote>
         <button type="button" className="go" onClick={() => setOverlay(null)}>往回走</button></section>}
       {o?.kind === 'again' && save && <Retelling story={scriptOf(o.script)} told={retell(scriptOf(o.script), save.progress.story[o.script])} done="走回小路" onClose={() => setOverlay(null)} />}

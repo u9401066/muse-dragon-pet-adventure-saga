@@ -24,6 +24,7 @@ import pocket from '../../assets/items/pack/art/pocket.webp';
 import red from '../../assets/items/pack/art/red.webp';
 import socket from '../../assets/items/pack/art/socket.webp';
 import stone from '../../assets/items/pack/art/stone.webp';
+import { her } from './knight.ts';
 
 export const SLOT_NAME: Record<Slot, string> = { weapon: '劍', shield: '盾', helm: '頭盔', armor: '鎧甲', gloves: '手套', boots: '靴子', belt: '腰帶', charm: '飾品', ring: '戒指', cape: '披風', bell: '鈴', crest: '額飾' };
 const TABS = [['gear', '裝備'], ['food', '食物'], ['tool', '用品'], ['decor', '擺設'], ['material', '材料'], ['keepsake', '見聞']] as const;
@@ -58,7 +59,7 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
   // 穿在身上的看上面的格子，下面只列收著的
   const list = own.filter(({ i }) => i.kind === tab && !(i.kind === 'gear' && worn(i.id)));
   const run = (a: GameAction, slot?: Slot) => { if (act(a).refused === null) { setPanel(null); if (slot) setWho(DRAGON_SLOTS.includes(slot) ? 'dragon' : 'sylvie'); } };
-  const swap = () => setWho(who === 'sylvie' ? 'dragon' : 'sylvie'), name = who === 'sylvie' ? '希爾薇' : dragon.name;
+  const swap = () => setWho(who === 'sylvie' ? 'dragon' : 'sylvie'), name = who === 'sylvie' ? her() : dragon.name;
   const state = regaliaState(save.progress), title = state === 'restored' ? TRUE_NAME : '失名的禮甲';
   const cell = (s: Slot) => {
     const g = wearing(s), base = s === 'armor' && !g, ready = s === 'armor' && state === 'ready';
@@ -94,7 +95,7 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
     const placed = save.nest.includes(i.id), fits = gear && on ? own.filter((o) => o.i.kind === 'gear' && o.i.slot === gear.slot && o.i.id !== i.id).length : 0;
     return <Practice key={i.id} item={i} grade={save.player.grade}>
       <div className="focus"><ItemIcon className={bound ? 'bound' : ''} item={i} alt="" /><div>
-        <small>{gear ? `${DRAGON_SLOTS.includes(gear.slot) ? dragon.name : '希爾薇'}的${SLOT_NAME[gear.slot]}${on ? '　穿戴中' : ''}${tempered[i.id] ? `　已${FORGE[tempered[i.id]! - 1]!.name}` : ''}` : `有 ${count} 個`}</small>
+        <small>{gear ? `${DRAGON_SLOTS.includes(gear.slot) ? dragon.name : her()}的${SLOT_NAME[gear.slot]}${on ? '　穿戴中' : ''}${tempered[i.id] ? `　已${FORGE[tempered[i.id]! - 1]!.name}` : ''}` : `有 ${count} 個`}</small>
         <h2>{titleOf(i, lifted)}</h2>{i.kind !== 'keepsake' && <strong>{food ? food.text : describe(i)}</strong>}</div></div>
       <p>{gear?.curse && !bound ? gear.curse.restored : i.text}</p>
       {i.kind === 'keepsake' && <p className="memo">{i.story}</p>}

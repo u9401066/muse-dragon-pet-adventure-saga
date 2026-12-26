@@ -17,6 +17,7 @@ import ropeFront from './art/quay-rope-front.webp';
 import crest from './art/crest.webp';
 import { SurfaceImage } from '../icons/SurfaceImage.tsx';
 import { ITEM, WORN } from '../../../src/ui/art-list.ts';
+import { her } from '../../../src/ui/knight.ts';
 
 const empty: Partial<Record<Slot,string>> = {
   helm, armor, gloves, boots, belt, ring, crest,
@@ -110,7 +111,7 @@ export function Dressing({ save, focus, select, names, onLift }: {
   })}</div>;
   return <div className="dressing">
     <div className="owners">
-      <button type="button" aria-pressed={!dragon} onClick={() => select('sylvie')}>希爾薇</button>
+      <button type="button" aria-pressed={!dragon} onClick={() => select('sylvie')}>{her()}</button>
       <button type="button" aria-pressed={dragon} onClick={() => select('dragon')}>{STAGE_NAME[save.dragon.stage]}</button>
     </div>
     <div className="hall">
