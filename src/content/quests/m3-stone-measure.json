@@ -1,0 +1,713 @@
+{
+  "questId": "m3-stone-measure",
+  "title": "市場角落的凹洞",
+  "curriculum": [
+    "社 Cc-II-1",
+    "國 Ac-II-4"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "millstone",
+  "giver": "葛羅",
+  "note": "沒有車隊，葛羅認了。可是他說葛蘭大人是真的好人，要拿一樣東西給你們看，就在磨坊外面的空地上。",
+  "needs": [
+    "done:m3-line-46"
+  ],
+  "cast": {
+    "shipwright": "葛羅"
+  },
+  "beats": [
+    {
+      "object": "garo",
+      "at": "a01",
+      "until": "a05",
+      "objective": "葛羅說要給你們看一樣東西，進磨坊找他"
+    },
+    {
+      "object": "measure-slab",
+      "at": "a05",
+      "until": "c01",
+      "objective": "走到磨坊外面的空地，看看那塊凹下去的石板"
+    },
+    {
+      "object": "rose-table",
+      "at": "c01",
+      "until": "c05",
+      "objective": "天黑了，回到借住的蘿絲家，再看一次那封信"
+    },
+    {
+      "object": "thomas",
+      "at": "c05",
+      "objective": "湯瑪的小窗還亮著，去找他，把那三個字念給他聽"
+    }
+  ],
+  "adds": [
+    {
+      "id": "measure-slab",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "凹下去的石板",
+      "at": [
+        0,
+        10
+      ],
+      "talk": [
+        "好大一塊石板，中間凹下去一塊，方方的，淺淺的。昨晚下的雨還積在裡面。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "measure-slab",
+      "talk": [
+        "石板邊的字擦乾淨了：「買的人、賣的人，都用這一個量。」凹洞裡放了三片葉子，是小布拿來當麥子量的。",
+        "貝嬸的鵝還是天天來喝水。葛羅說，沒關係，石斗以前也沒有趕過鵝。"
+      ]
+    },
+    {
+      "object": "garo",
+      "talk": [
+        "你們也很喜歡葛蘭大人了吧？我就說嘛。……那個石斗，以前就是我每天早上擦的。"
+      ]
+    },
+    {
+      "object": "rose-table",
+      "talk": [
+        "桌上有一小撮灰泥，是你從信角刮下來的。蘿絲沒有擦掉，她說留著，提醒大家小的字也要念。"
+      ]
+    }
+  ],
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "過了幾天，街上的人還在為那首歌爭論。你們走進磨坊，葛羅坐在大磨盤旁邊，兩手叉在胸前，鬍子翹得高高的。",
+      "en": "Some days go by. People still talk about the song. You go into the mill. Garo sits by the big stone. He is not happy.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "你們說沒有車隊，好，沒有就沒有。可是今天早上，有人說葛蘭大人從來不管我們。這句話，我不服氣！",
+      "en": "No carts. All right. But someone said, \"Lord Glenn never helped us.\" That is not true!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你見過葛蘭大人嗎？",
+      "en": "Did you ever meet him?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "見過！那時候大家還不叫他大人。他很年輕，背著一塊大石頭，從一個市場走到下一個市場。走，我帶你們去看一樣東西，就在磨坊外面。",
+      "en": "Yes! He was not a lord then. He was a young man with a stone on his back. Come. I will show you something.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "磨坊外面的空地，從前是市場。葛羅撥開地上的麥稈，露出一塊大石板。石板中間凹下去一塊，方方的，像一個很淺的盆子。小布也跑過來看。",
+      "en": "There was a market here. Garo moves the straw. There is a big flat stone. It has a square hole in the middle. Bram runs over.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我知道！這是給鵝喝水的。每次下過雨，貝嬸的鵝都在這裡排隊。",
+      "en": "I know! It is for the geese. They drink here after the rain.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "什麼鵝喝水！從前這裡放著一個石斗。全鎮買麥賣麥，都用它量，誰也騙不了誰。每天搬上搬下，石板就被它磨出這個洞。",
+      "en": "No, no! A stone box stood here. We used it to measure wheat. Nobody could cheat.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "石斗是什麼？可以吃嗎？",
+      "en": "A stone box? Can I eat it?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "不能吃！石斗是石頭做的方桶。麥子倒滿一桶，就叫一斗。大家都用同一個桶子量，買多少、賣多少，一看就知道。",
+      "en": "No! It is a box for measuring. You fill it with wheat. That is one box. Everyone uses the same box.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "石板邊上刻著幾行小字，被大家踩了好多年，淡得快看不見了。葛羅說他只背得出第一句。你蹲下來，把每一行都讀出來。",
+      "en": "There are small words on the stone. Many feet walked on them. Garo only knows the first line. You read them all.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "石板邊的字",
+      "text": "【給來做買賣的人】\n\n買的人、賣的人，都用這一個量。\n\n先把石斗放平，再倒麥子。倒滿了，拿木條刮平，才算一斗。沒有刮平的，不算。\n\n量的時候請大聲數，讓旁邊的人也聽得見。\n\n覺得不對，就再量一次，不用不好意思。你問了，別人下次才敢問。\n\n石斗天天用，也會磨掉一點點。每年秋天，請大家回頭看看它，還是不是原來那麼大。\n\n我只住三天，不能幫你們量一輩子。學會了，就請你教給下一個人。",
+      "glossary": [
+        {
+          "word": "買賣",
+          "meaning": "買東西和賣東西"
+        },
+        {
+          "word": "刮平",
+          "meaning": "拿直直的東西推過去，把多出來的推掉"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-stone-measure-p01-1",
+          "level": "retrieve",
+          "prompt": "覺得量出來的數目不對，石板上說可以怎麼做？",
+          "choices": [
+            "請寫字的人回來幫忙量",
+            "自己記在心裡，不要說",
+            "不用不好意思，再量一次",
+            "換一個比較大的石斗"
+          ],
+          "answer": 2,
+          "explanation": "石板上寫著：「覺得不對，就再量一次，不用不好意思。」"
+        },
+        {
+          "id": "m3-stone-measure-p01-2",
+          "level": "infer",
+          "prompt": "為什麼量的時候要大聲數？",
+          "choices": [
+            "旁邊的人一起聽，數錯了會發現",
+            "市場太吵，小聲數自己會忘記",
+            "大聲數，麥子會倒得比較快",
+            "好讓別的客人也想過來買"
+          ],
+          "answer": 0,
+          "explanation": "石板上寫：「讓旁邊的人也聽得見。」大家都聽見了，少數一斗或多數一斗，馬上有人知道，誰也騙不了誰。"
+        },
+        {
+          "id": "m3-stone-measure-p01-3",
+          "level": "interpret",
+          "prompt": "寫字的人只住三天。他最希望鎮上的人怎麼樣？",
+          "choices": [
+            "每年秋天請他回來住三天",
+            "把石斗收好，不要天天用",
+            "記得他的名字，謝謝他",
+            "自己會量，也教別人量"
+          ],
+          "answer": 3,
+          "explanation": "最後一行寫著：「我只住三天，不能幫你們量一輩子。學會了，就請你教給下一個人。」他希望自己走了以後，大家還是會量。"
+        }
+      ],
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他說不用不好意思耶。這個人好有禮貌。",
+      "en": "He says it is OK to ask. He is so nice.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "這就是葛蘭大人刻的！你把手放進那個洞裡看看。從前我們要買麥子，手都要先在石斗邊上摸一下。",
+      "en": "Lord Glenn cut these words! Put your hand in the hole. We all did that before we paid.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "narration",
+      "text": "你把手放進凹洞裡。石頭是涼的。旁邊忽然有人喊：「讓一讓！讓一讓！」你低頭一看，自己背著一個好重的石斗，肩膀都磨破了。",
+      "en": "You put your hand in. The stone is cold. Someone shouts, \"Move! Move!\" You look down. A heavy stone box is on your back.",
+      "next": "o02"
+    },
+    "o02": {
+      "type": "narration",
+      "text": "這裡是三十五年前的市場，旁邊有一條河。你十七歲，名字叫葛蘭。你爸爸在鎮上替人記帳，你從小跟著他，看看帳本，也看看袋子。",
+      "en": "This is a market by a river. It is thirty-five years ago. You are seventeen. Your name is Glenn. Your father writes numbers for the town.",
+      "next": "o03"
+    },
+    "o03": {
+      "type": "narration",
+      "text": "市場裡只有一個收麥子的商人。他帶著兩個木斗，看起來差不多大。最近，你發現爸爸的帳本有點奇怪，就坐下來，從頭再看一次。",
+      "en": "One man buys all the wheat here. He has two wooden boxes. They look the same. But your father's book looks strange. You read it again.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "爸爸的帳本",
+      "text": "【九月八日　早上】\n老農夫來賣麥子。他說在家量過，有十斗。商人拿木斗一量，說只有八斗。帳上寫八斗，錢也只給八斗的。\n\n【九月八日　下午】\n麵包店來買麥子。商人換了一個木斗，量給他十斗。帳上寫十斗，錢也收了十斗的。\n\n【九月九日】\n麵包店的人來說，回家再量一次，只有八斗。商人說：「一定是路上漏掉了。」\n\n【旁邊的小字，是爸爸寫的】\n買進來變少，賣出去變多，數目對不起來。可是我沒有親手量過，不敢說是誰錯了。\n\n【底下歪歪的字，是葛蘭寫的】\n那就做一個大家都看得見、誰也改不了的斗。",
+      "glossary": [
+        {
+          "word": "對不起來",
+          "meaning": "兩邊的數目不一樣"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-stone-measure-p02-1",
+          "level": "retrieve",
+          "prompt": "麵包店買回去的麥子，自己再量一次，有幾斗？",
+          "choices": [
+            "十斗",
+            "八斗",
+            "九斗",
+            "十二斗"
+          ],
+          "answer": 1,
+          "explanation": "九月九日寫著：「回家再量一次，只有八斗。」十斗是商人量的數目。"
+        },
+        {
+          "id": "m3-stone-measure-p02-2",
+          "level": "infer",
+          "prompt": "商人的兩個木斗，最可能有什麼祕密？",
+          "choices": [
+            "兩個一樣大，只是顏色不一樣",
+            "一個裝麥子，一個裝麵粉",
+            "兩個都有破洞，麥子會漏出來",
+            "買的時候用大的，賣的時候用小的"
+          ],
+          "answer": 3,
+          "explanation": "老農夫的十斗，用第一個一量變成八斗，表示那個斗比較大。賣給麵包店時換了一個，八斗的麥子量成十斗，表示這個斗比較小。"
+        },
+        {
+          "id": "m3-stone-measure-p02-3",
+          "level": "infer",
+          "prompt": "爸爸也覺得怪怪的，為什麼沒有說商人錯了？",
+          "choices": [
+            "他沒有親手量過，不敢隨便說",
+            "商人是他很好的朋友",
+            "他認為麥子是在路上漏掉的",
+            "他沒有看懂自己寫的帳"
+          ],
+          "answer": 0,
+          "explanation": "爸爸寫著：「可是我沒有親手量過，不敢說是誰錯了。」說麥子漏掉的是商人，不是爸爸。"
+        }
+      ],
+      "next": "o04"
+    },
+    "o04": {
+      "type": "narration",
+      "text": "爸爸只教過你一件事：「沒有親手數過的東西，不要說出數目。」你想了好多天，跑去找石頭，鑿了三個月，才鑿好背上這個石斗。",
+      "en": "Your father says, \"Count it with your own hands. Then say the number.\" You worked for three months. You made this stone box.",
+      "next": "o05"
+    },
+    "o05": {
+      "type": "narration",
+      "text": "你把石斗放在市場中間，大聲喊：「買的人、賣的人，都用這一個量！」一個老農夫第一個走過來，把麥子交給你。大家都圍過來看。",
+      "en": "You put it in the middle. \"Everyone, use this one!\" you shout. An old farmer comes first. He gives you his wheat.",
+      "next": "o06"
+    },
+    "o06": {
+      "type": "order",
+      "prompt": "要讓大家都看得清楚。一斗麥子，該怎麼量？",
+      "items": [
+        "把石斗放平，不讓它歪一邊",
+        "把麥子倒進去，倒到滿出來",
+        "拿木條把上面刮平",
+        "大聲數給大家聽：「一斗！」",
+        "把這一斗倒進買主的袋子"
+      ],
+      "hint": "照石板上寫的做法，一步一步排",
+      "explanation": "石斗歪了，量出來就不準，所以要先放平。倒滿以後要刮平，才算一斗。數完一斗再倒進袋子，旁邊的人才來得及看清楚。",
+      "next": "o07"
+    },
+    "o07": {
+      "type": "narration",
+      "text": "你數一斗，旁邊的人也跟著數一斗。數到第十斗，老農夫擦了擦眼睛。「我年年都說有十斗，」他說，「今天才有人相信我。」",
+      "en": "You count. The people count with you. Ten boxes! The old farmer dries his eyes. \"I always said ten. Now they believe me.\"",
+      "next": "o08"
+    },
+    "o08": {
+      "type": "narration",
+      "text": "商人的臉越來越紅。他罵你多管閒事，趁大家在看麥子，用力一推。撲通！石斗滾下河岸，掉進水裡了。",
+      "en": "The wheat man is angry. He pushes the stone box. Splash! It falls into the river.",
+      "next": "o09"
+    },
+    "o09": {
+      "type": "choice",
+      "prompt": "商人笑著走了。河水很冷，看不到底。你要……",
+      "options": [
+        {
+          "text": "脫了鞋，下去把石斗撈起來",
+          "next": "o11",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "stone-measure-dived"
+            }
+          ]
+        },
+        {
+          "text": "回家去，再鑿一個新的",
+          "next": "o10",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "stone-measure-turned"
+            }
+          ]
+        }
+      ]
+    },
+    "o10": {
+      "type": "narration",
+      "text": "你往回走了兩步，想起鑿這個石斗花了三個月。再鑿一個，又要三個月，這三個月大家還是會被騙。你站住，轉過身，把鞋子脫了。",
+      "en": "You walk two steps. A new box takes three months. For three months, he can cheat again. You turn around. You take off your shoes.",
+      "next": "o11"
+    },
+    "o11": {
+      "type": "narration",
+      "text": "水淹到胸口，冷得牙齒一直打架。你用腳在河底慢慢找，終於踩到一個硬硬的角。老農夫丟下一條繩子，岸上的人一個接一個過來幫忙拉。",
+      "en": "The water is so cold. You look with your feet. There! It has a corner. The farmer throws a rope. Many people come and pull.",
+      "next": "o11a"
+    },
+    "o11a": {
+      "type": "narration",
+      "text": "商人的兩個木斗還留在桌上。你把它們放到石斗旁邊，三個排成一排。大家彎下腰一看，大的那個，比小的高了兩根手指。",
+      "en": "His two wooden boxes are still on the table. You put them next to the stone box. Everyone looks. One is taller than the other!",
+      "next": "o11b"
+    },
+    "o11b": {
+      "type": "narration",
+      "text": "沒有人罵人，也沒有人說話。麵包店的老闆娘拿起自己的空袋子，走到石斗前面，說：「請幫我再量一次。」",
+      "en": "Nobody shouts. The bread woman brings her bag to the stone box. \"Please count again,\" she says.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "葛蘭背著石斗走了十二年",
+      "text": "石斗拉上來了，角上缺了一小塊。葛蘭把它擦乾，又背到肩膀上。\n\n第二天，他走到下一個市場。那裡的商人也罵他。他把石斗放平，請大家自己來量。第三個市場，沒有人理他，他就幫一個賣豆子的小女孩量豆子，量了一個下午。小女孩回家的時候，口袋裡第一次多了兩個銅板。\n\n下雨天，他用自己的斗篷蓋住石斗，自己淋得一身溼。冬天，石斗冷得像冰，貼在背上，他就走快一點。\n\n晚上找不到地方住，他就睡在人家的穀倉裡，頭靠著石斗。有一次半夜下雨，屋頂漏水，第二天早上，石斗裡積了半斗水，剛好拿來洗臉。\n\n爸爸寫信來，問他什麼時候回家。他回信說：「再走三個市場就回去。」第二年爸爸又問，他還是寫：「再走三個市場。」第三年，爸爸就不問了，只寄來一雙新鞋子，裡面塞著一張紙：「量完了，要刮平。」\n\n有個老闆勸他：「你量你的，我量我的，何必這麼辛苦？」\n\n葛蘭說：「你量你的，我量我的，我們就會吵架。用同一個，就不用吵了。」\n\n老闆想了一個晚上，隔天把自己的木斗拿去當花盆。\n\n他就這樣走了十二年。\n\n有一年秋天，他走到石磨鎮。第一天，全鎮的人站得遠遠的，看這個人為什麼要背一塊石頭。磨坊的葛羅說：「那不算斗，那是洗腳盆。」\n\n第二天，葛羅的媽媽提著一袋麥子來了。她用自己家的木斗量過，是五斗。放進石斗再量一次，還是五斗。她看了兒子一眼，說：「你去洗腳。」\n\n第三天，隊伍從石斗前面一直排到橋上。葛蘭不肯自己動手了。他叫每個人都量一次，量錯了也不罵人，只說：「再一次。」連六歲的孩子都學會了刮平。\n\n石匠照著他的石斗，替鎮上也鑿了一個，放在那塊石板上。\n\n那三個晚上，他住在磨坊。守倉人湯瑪拿帳本來請教他。兩個人對著一根蠟燭，一個寫，一個看，寫到蠟燭都燒完了。\n\n臨走的時候，有人問他：「你看，我們鎮上今年收了多少麥子？」\n\n「我不知道。」葛蘭說，「你們去數。」\n\n那個人有點不高興。葛蘭把石斗背好，回過頭來。\n\n「我爸爸教我的，」他說，「沒有親手數過的東西，不要說出數目。」\n\n很多年以後，全國的市場都用一樣大的斗，再也沒有人賣三斗、收四斗的錢。葛蘭搬進了衡塔，大家才叫他葛蘭大人。",
+      "glossary": [
+        {
+          "word": "請教",
+          "meaning": "很有禮貌地請別人教自己"
+        },
+        {
+          "word": "臨走",
+          "meaning": "快要離開的時候"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "補頁人！補頁人！你的手放在那裡好久了，是不是卡住了？",
+      "en": "Hey! Hey! Your hand is in there for a long time. Is it stuck?",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你又站在石板旁邊了。鞋子是乾的，肩膀卻還覺得重重的。你把看見的事說出來，葛羅越聽越高興，鬍子都快翹到眼睛了。",
+      "en": "You are back. Your shoes are dry. But your back still feels heavy. You tell them the story. Garo is so happy.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "對對對，就是這樣！……洗腳盆那一句可以不用講。",
+      "en": "Yes, yes! It was like that! But do not tell them about my feet.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "小布馬上要玩「扮葛蘭大人」。他把幼龍背在背上，喊著：「石斗來了！讓一讓！」才走三步，兩個人一起倒在地上。",
+      "en": "Bram wants to play Lord Glenn. The dragon is the stone box. \"Move! Move!\" he shouts. One, two, three steps. They both fall down.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我是石斗，石斗不會自己走路，你要背好啊！",
+      "en": "I am a stone box. I cannot walk. You must carry me!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "聽說衡塔裡真的那個石斗，會說話喔！",
+      "en": "People say the real stone box can talk!",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "沒有人相信他。葛羅說，石頭會說話，那他家的磨盤早就吵死了。大家笑完，小布低頭看著空空的石板，忽然不笑了。",
+      "en": "Nobody believes him. Everyone laughs. Then Bram looks at the empty stone. He stops laughing.",
+      "next": "b07a"
+    },
+    "b07a": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "葛蘭大人叫大家自己去數，對不對？",
+      "en": "Lord Glenn told people to count, right?",
+      "next": "b07b"
+    },
+    "b07b": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "對啊！我不是說了嗎，他是真的好。",
+      "en": "Right! I told you. He is a good man.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "那我們鎮上的麥子，今年是誰數的？",
+      "en": "Then who counted our wheat this year?",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "湯瑪提著墨桶站在旁邊，已經聽了好一會兒。大家都轉過頭去看他。",
+      "en": "Thomas is there with his ink. Everyone looks at him.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "衡塔每年秋天都會寄一張單子來，上面寫好了數目。我照著抄，抄了好多年。石斗沒有人用，後來就搬走了。",
+      "en": "Every fall, the Scale Tower sends us a paper. The number is on it. I just write it down. So nobody needs the stone box now.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那麼您自己一袋一袋數，最後一次是什麼時候？",
+      "en": "When did you last count the wheat yourself?",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "我想想……是十四年前的秋天。",
+      "en": "Let me think. It was fourteen years ago.",
+      "next": "b12a"
+    },
+    "b12a": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "那又怎麼樣？衡塔有全國最會算的人，哪裡會算錯？我們自己數，又慢又累。",
+      "en": "So what? They are the best at numbers. It is slow and hard to count by ourselves.",
+      "next": "b12b"
+    },
+    "b12b": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "可是衡塔那麼遠，他們看得到我們的糧倉嗎？",
+      "en": "But they are so far away. Can they see our grain house?",
+      "next": "b12c"
+    },
+    "b12c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我的餅都是我自己數。有一次請希爾薇幫我數，就少了一塊。",
+      "en": "I count my own bread. One day Sylvie counted it for me. One piece was gone!",
+      "next": "b12d"
+    },
+    "b12d": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "……那一塊是我吃掉的。對不起。",
+      "en": "I ate that one. Sorry.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "大家都笑了，只有葛羅沒有笑。他本來想說什麼，想了想，又把嘴巴閉上。湯瑪走到石板旁邊，用手指摸著邊上的字。",
+      "en": "Everyone laughs, but not Garo. He wants to speak. Then he closes his mouth. Thomas touches the words on the stone.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "thomas",
+      "expr": "gentle",
+      "text": "他還教過我寫「日」。他說，最後一橫不能急著收，要往外推一點點。你看，他自己每一個字，都是這樣收的。",
+      "en": "He taught me to write. He said, \"Do not stop too fast. Push the last line out a little.\" Look. All his words end like that.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "你把每個字的最後一筆都看了一遍，真的都往外推了一點點。湯瑪說完，就回去看他的牆了。你跟過去，請他把牆縫裡的那封信借你一晚。",
+      "en": "You look at the words again. It is true. Thomas goes back to his wall. You ask him for the letter. \"Just for one night,\" you say.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "那天晚上，你在蘿絲家睡不著。葛蘭大人說，沒有親手數過的東西，不要說出數目。你想起那封信。你也說過「都念完了」。",
+      "en": "That night, you cannot sleep. You think of Lord Glenn's words. Then you think of the letter. You said, \"I read it all.\"",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你坐到長桌旁邊，把信攤開。右上角的灰泥已經乾了。你用指甲輕輕刮，一點一點，底下露出三個小小的字。",
+      "en": "You open the letter on the table. The mud in the corner is dry now. You clean it, little by little. There are three small words.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你小聲念出來：「第二封。」",
+      "en": "You read them softly. \"The second letter.\"",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我就說那裡還有字嘛！……咦，第二封？那第一封呢？",
+      "en": "I told you! There were words! Wait. The second letter? Then where is the first one?",
+      "next": "c04a"
+    },
+    "c04a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "湯瑪師傅一直以為自己沒有寄信。他要是知道還有第一封，說不定會想起來。",
+      "en": "Thomas thinks he never sent a letter. But there was a first one. Maybe he can remember.",
+      "next": "c04b"
+    },
+    "c04b": {
+      "type": "choice",
+      "prompt": "外面很黑，湯瑪可能睡了。你漏念了三個字，這件事要怎麼跟他說？",
+      "options": [
+        {
+          "text": "現在就去敲湯瑪的門",
+          "next": "c05",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "small-three-now"
+            }
+          ]
+        },
+        {
+          "text": "等天亮再去說",
+          "next": "c04c",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "small-three-later"
+            }
+          ]
+        }
+      ]
+    },
+    "c04c": {
+      "type": "narration",
+      "text": "你躺回床上，閉上眼睛。翻了一次身，又翻了一次。幼龍說：「你一直動，我也睡不著啦。」你爬起來，把鞋子穿好。",
+      "en": "You go back to bed. You turn over. You turn over again. \"Stop moving!\" says the dragon. You get up and put on your shoes.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "糧倉的小窗還亮著。湯瑪來開門，手上拿著筆，桌上那張新的信只寫了「葛蘭大人」四個字。你把舊的信交給他。",
+      "en": "There is a light in his window. Thomas opens the door. He has a pen in his hand. You give him the old letter.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你說：「信角還有三個字。我那天就看見了，沒有念，還說都念完了。對不起。」",
+      "en": "\"There are three more words,\" you say. \"I saw them that day. I did not read them. I am sorry.\"",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "湯瑪把信拿到燈下。他看不見那三個字，就用手指慢慢摸。「第二封。」他跟著你念，「那……第一封呢？」",
+      "en": "Thomas holds the letter near the light. He cannot see the words. He feels them with his finger. \"Second. Then where is the first?\"",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "thomas",
+      "expr": "surprised",
+      "text": "我想起來了！第一封我交給一位趕路的信使，塞給他，就回去算帳了。後來路封了，第二封送不出去，我才塞進牆縫裡。",
+      "en": "I remember! I gave the first one to a rider. Then the snow came. So I hid the second one in the wall.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "thomas",
+      "expr": "excited",
+      "text": "我沒有忘記寄信！十四年前我就寄了！",
+      "en": "I did not forget! I sent it fourteen years ago!",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "他高興得在屋子裡走了兩圈。走到第三圈，他停下來，看著你。「可是，我難過了十七天。」他說。",
+      "en": "He is so happy. He walks around the room two times. Then he stops and looks at you. \"But I was sad for seventeen days,\" he says.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "你低下頭，不知道該說什麼。湯瑪從架子上拿了一塊餅，放在你手裡。「下次，小的字也要念。」他說。",
+      "en": "You look at your feet. You do not know what to say. Thomas gives you a piece of bread. \"Next time, read the small words, too.\"",
+      "next": "c11a"
+    },
+    "c11a": {
+      "type": "branch",
+      "if": {
+        "flag": "small-three-now"
+      },
+      "then": "c12",
+      "else": "c11b"
+    },
+    "c11b": {
+      "type": "line",
+      "speaker": "thomas",
+      "expr": "gentle",
+      "text": "你本來想等天亮吧？眼睛都紅了。幸好你來了，不然今天晚上，睡不著的就有兩個人。",
+      "en": "You wanted to wait for morning, right? I am glad you came. Now we can both sleep.",
+      "next": "c12a"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "thomas",
+      "expr": "gentle",
+      "text": "這麼暗，你還自己走過來跟我說。我晚一天知道，就多難過一天。謝謝你沒有等。",
+      "en": "It is so dark, and you still came. One more day is one more sad day for me. Thank you for not waiting.",
+      "next": "c12a"
+    },
+    "c12a": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "那天信使急著過橋，連湯都沒有喝。我只記得他的帽子很大，忘了問他叫什麼名字。",
+      "en": "That rider was in a hurry. He had a big hat. I did not ask his name.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那第一封信呢？葛蘭大人那麼好，收到信怎麼會不回？",
+      "en": "What about the first letter? Lord Glenn is so nice. Why did he not write back?",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我也覺得他不會不回。會不會是信在半路上弄丟了？等往北邊去的信使來了，我們再請他幫忙查。",
+      "en": "I think so, too. Maybe the letter got lost on the road. Let us ask the next rider.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "回去的路上，幼龍問你餅可不可以分牠一半。你分了一大半給牠，把剩下的包起來，放進《旅人手札》裡夾著。",
+      "en": "On the way back, the dragon wants half of your bread. You give it the big half. You keep the small one in your book.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "small-three",
+      "title": "我漏念了三個小字",
+      "entry": "葛羅帶我們去看放過石斗的石板。葛蘭大人年輕時，背著石斗教大家自己量。晚上我想起一件事：信角寫著「第二封」，我看見了，卻說都念完了。湯瑪以為自己忘了寄信，難過了十七天。原來第一封早就寄出去了。以後小的字也要念。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

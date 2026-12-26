@@ -21,7 +21,7 @@ export function stats(): string {
   const asked = (l: Loose[]) => sum(nodes(l).map((n) => n.questions?.length ?? 0)), typed = (l: Loose[], ...t: string[]) => nodes(l).filter((n) => t.includes(n.type)).length;
   const chars = (l: Loose[]) => sum(l.map((x) => zh(x))), all = volume();
   const of = (l: Loose[], g: number) => l.filter((x) => +(x.grade ?? /-g(\d)/.exec(x.file)?.[1] ?? 0) === g).length;
-  const part = (name: string, l: Loose[]) => [name, l.length, of(l, 3), of(l, 5), chars(l), asked(l), typed(l, 'order', 'testify', 'mend'), typed(l, 'ending')];
+  const part = (name: string, l: Loose[]) => [name, l.length, of(l, 3), of(l, 5), chars(l), asked(l), typed(l, 'order', 'testify', 'mend', 'recall'), typed(l, 'ending')];
   const level = {} as Record<string, number>;
   for (const q of [...nodes(scripts).flatMap((n) => n.questions ?? []), ...readings.flatMap((r) => r.questions)]) level[q.level] = (level[q.level] ?? 0) + 1;
   const bank = (g: number, s: string) => sum(banks.filter((b) => b.grade === g && b.subject === s).map((b) => b.questions.length));
@@ -41,7 +41,7 @@ ${version} 版的內容量。由 \`bun run stats\` 產生，請不要手改。�
 
 ## 任務與文本
 
-${table(['種類', '份數', '三年級', '五年級', '中文字數', '閱讀題', '推理關', '結局'], [part('主線章（每個地方的第一段）', story), part('主線幕（後續）', acts), part('支線', sides), part('路邊故事', tales), part('小站故事', stops), ['書庫短文', readings.length, readings.filter((x) => +x.grade === 3).length, readings.filter((x) => +x.grade === 5).length, chars(readings), sum(readings.map((r) => r.questions.length)), '—', '—'], ['**合計**', scripts.length + readings.length, of(scripts, 3) + of(readings, 3), of(scripts, 5) + of(readings, 5), chars(scripts) + chars(readings), asked(scripts) + sum(readings.map((r) => r.questions.length)), typed(scripts, 'order', 'testify', 'mend'), typed(scripts, 'ending')]])}
+${table(['種類', '份數', '三年級', '五年級', '中文字數', '閱讀題', '推理關', '結局'], [part('主線章（每個地方的第一段）', story), part('主線幕（後續）', acts), part('支線', sides), part('路邊故事', tales), part('小站故事', stops), ['書庫短文', readings.length, readings.filter((x) => +x.grade === 3).length, readings.filter((x) => +x.grade === 5).length, chars(readings), sum(readings.map((r) => r.questions.length)), '—', '—'], ['**合計**', scripts.length + readings.length, of(scripts, 3) + of(readings, 3), of(scripts, 5) + of(readings, 5), chars(scripts) + chars(readings), asked(scripts) + sum(readings.map((r) => r.questions.length)), typed(scripts, 'order', 'testify', 'mend', 'recall'), typed(scripts, 'ending')]])}
 
 序章三、五年級共用，不分年級。推理關是排順序、對證詞、拼紙片。地圖上的對話與說明另有 ${num(chars(load('src/content/maps')))} 字，沒算在上表。英文台詞 ${num(lines)} 句，海語讀物 ${sum(all.map((r) => r.sea))} 篇（英文 ${num(sum(all.map((r) => r.words)))} 字）。
 

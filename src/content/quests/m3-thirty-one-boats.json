@@ -1,0 +1,727 @@
+{
+  "questId": "m3-thirty-one-boats",
+  "title": "三十一條船和一張籤",
+  "curriculum": [
+    "自 INf-II-1",
+    "社 Ab-II-1",
+    "國 Ba-II-1"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "蒂莉",
+  "note": "天氣籤寫晴，外面卻起了大霧。蒂莉把籤撕了，歐文又把它黏回去。他說，這張小紙救過好多人。請你們去聽他說。",
+  "needs": [
+    "done:ch-g3-harbor-bowl"
+  ],
+  "cast": {
+    "girl": "蒂莉",
+    "shipwright": "歐文",
+    "sailor": "漢克"
+  },
+  "beats": [
+    {
+      "object": "m3slip-post",
+      "at": "a01",
+      "until": "b01",
+      "objective": "旅店門口有人在吵架，去看看柱子上那張天氣籤"
+    },
+    {
+      "object": "owen",
+      "at": "b01",
+      "until": "d01",
+      "objective": "到船匠棚，聽歐文說從前的事"
+    },
+    {
+      "object": "hank",
+      "at": "d01",
+      "until": "e01",
+      "objective": "到棧橋找漢克，看看他留下來的舊籤"
+    },
+    {
+      "object": "m3slip-post",
+      "at": "e01",
+      "objective": "回到旅店門口的柱子前面，幫漢克想辦法"
+    }
+  ],
+  "adds": [
+    {
+      "id": "m3slip-post",
+      "kind": "clue",
+      "sprite": "detail-forecast-board",
+      "name": "貼天氣籤的柱子",
+      "at": [
+        5,
+        14
+      ],
+      "talk": [
+        "柱子上貼著一張小紙：「明日晴，風如常。」紙是新的，漿糊的印子卻一層疊一層，好厚好厚。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "m3slip-post",
+      "ending": "board-by-slip",
+      "talk": [
+        "天氣籤：「明日晴，風如常。」旁邊的木板：「今早有薄霧，太陽出來就散了。漢克。」",
+        "木板下面多了一行小小的字：「昨天寫錯了，下午有雨。對不起，襪子溼了的人來找我。漢克。」",
+        "最底下還有一張：「明日吃飯，肚子如常。」"
+      ]
+    },
+    {
+      "object": "m3slip-post",
+      "ending": "ask-hank-first",
+      "talk": [
+        "天氣籤：「明日晴，風如常。」旁邊有人用炭筆畫了一枝箭頭，指著棧橋：「先去問漢克。」",
+        "最底下還有一張：「明日吃飯，肚子如常。」"
+      ]
+    },
+    {
+      "object": "owen",
+      "talk": [
+        "我爸爸寫的那兩行字，我也掛起來了。看不懂的報告，跟沒有寫是一樣的。",
+        "那個學徒的袖子，捲了三圈還是太長。這種小事，我倒是記得很清楚。"
+      ]
+    },
+    {
+      "object": "hank",
+      "talk": [
+        "看天氣要看南邊的雲，還要看旗子。我爺爺教過我，我差點忘光了。",
+        "塔送來的籤我還是照收，夾在簿子裡。一樣的話，一張也不能少。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "霧鐘回來以後，過了兩天，旅店外面吵吵鬧鬧的。蒂莉站在木箱上，把柱子上那張天氣籤撕了下來。籤上寫的還是同一句話：「明日晴，風如常。」",
+      "en": "Tilly stands on a box. She takes down the weather note. Sunny tomorrow, wind as usual.",
+      "listen": "weather",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "它騙人！前天籤上寫晴，結果起了那麼大的霧。三條船差一點回不來，爸爸敲鍋子敲到手都腫了。我不要再看到它！",
+      "en": "It is wrong! It said sunny. But there was fog. The boats were lost!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "老船匠歐文從船匠棚跑過來，圍裙上全是木屑。他把籤撿起來，吹掉沙子，抹上漿糊，又貼回柱子上。四個角都壓得平平的，比原來貼得還牢。",
+      "en": "Old Owen runs to her. He takes the note. He puts it back on the post.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "小孩子不要亂撕！這張小紙救過的人，比我補過的船還要多。",
+      "en": "Do not do that! This little note saved many people.",
+      "listen": "saved",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "可是它寫錯了啊，你也看見霧了。寫錯了，為什麼還要照著它出海？",
+      "en": "But it was wrong. Why do we still listen to it?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "歐文張開嘴，又閉上，好像一時答不出來。他用手指沿著籤的邊邊摸了一圈，才說：「妳沒有見過從前的樣子，才會這樣問。」",
+      "en": "Owen opens his mouth. Then he closes it. You did not see the old days, he says.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "歐文師傅，從前是什麼樣子？我們也沒有見過，請您說給我們聽。",
+      "en": "What were the old days like? Please tell us.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "外面冷，到棚子裡說。我爸爸留下一張紙，你們看了就懂。",
+      "en": "It is cold here. Come to my shed. I have an old paper.",
+      "listen": "paper",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "歐文從抽屜最底下拿出一張好大的紙，邊角被老鼠咬掉了一塊。他說，從前沒有天氣籤，星塔每個月寄一份報告給港口。字都白了，他請你念給大家聽。",
+      "en": "Owen opens a box. He takes out a very big paper. It is from the Star Tower. You read it.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "從前的天氣報告",
+      "text": "星塔天象報告　致各港口\n\n本月上旬，西北方高處雲層漸厚，夜間星光閃動，甚於往常。依過去三十年之紀錄，遇此情形，十次之中約有七次，其後二日內風力轉強。惟亦有三次未見變化。各船出航與否，宜斟酌情形，審慎決定。詳見附件第四頁。\n\n（下面的空白地方，有人用木炭寫了幾行。）\n\n第一個船夫：\n這一張在說什麼？我從頭看到尾，只認得「星光」。\n\n第二個船夫：\n星光閃動，那就是天氣很好。出海！\n\n第三個船夫：\n第四頁在哪裡？好像被老鼠吃了。\n\n（最底下還有兩行，字寫得很小。）\n\n今天刮大風。早上出去九條船，晚上回來六條。\n這份報告三天前就送到了。原來它早就說會刮風，只是我們沒有一個人看懂。",
+      "glossary": [
+        {
+          "word": "天象",
+          "meaning": "天上的雲、星星和風的樣子"
+        },
+        {
+          "word": "甚於往常",
+          "meaning": "比平常更厲害"
+        },
+        {
+          "word": "惟",
+          "meaning": "可是"
+        },
+        {
+          "word": "斟酌",
+          "meaning": "多想一想再決定"
+        },
+        {
+          "word": "附件",
+          "meaning": "跟在後面的另一份東西"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-thirty-one-boats-p01-1",
+          "level": "retrieve",
+          "prompt": "照這份報告說，遇到這種情形，十次裡大約有幾次會起大風？",
+          "choices": [
+            "三次",
+            "四次",
+            "七次",
+            "十次"
+          ],
+          "answer": 2,
+          "explanation": "報告寫著：「十次之中約有七次，其後二日內風力轉強。」三次是沒有變化的次數。"
+        },
+        {
+          "id": "m3-thirty-one-boats-p01-2",
+          "level": "infer",
+          "prompt": "第二個船夫為什麼決定出海？",
+          "choices": [
+            "他急著去找那三條沒回來的船",
+            "他把「星光閃動」想成好天氣",
+            "他看過附件第四頁，覺得可以去",
+            "他算過風要等兩天以後才會來"
+          ],
+          "answer": 1,
+          "explanation": "他寫著：「星光閃動，那就是天氣很好。」報告的意思剛好相反，星星閃得特別厲害，是快要起大風了。"
+        },
+        {
+          "id": "m3-thirty-one-boats-p01-3",
+          "level": "infer",
+          "prompt": "起大風的那一天，有幾條船沒有回來？",
+          "choices": [
+            "一條",
+            "兩條",
+            "六條",
+            "三條"
+          ],
+          "answer": 3,
+          "explanation": "「早上出去九條船，晚上回來六條。」九減六，還有三條沒有回來。"
+        },
+        {
+          "id": "m3-thirty-one-boats-p01-4",
+          "level": "interpret",
+          "prompt": "寫最後兩行的人，心裡最難過的是什麼？",
+          "choices": [
+            "報告說對了，卻沒有人看懂",
+            "報告太晚才送到港口來",
+            "別的船夫都不肯聽他的話",
+            "老鼠把最重要的附件咬壞了"
+          ],
+          "answer": 0,
+          "explanation": "他寫：「原來它早就說會刮風，只是我們沒有一個人看懂。」報告三天前就到了，來得及，也沒有說錯，可是等於沒有說。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我聽了兩遍，還是只聽懂「老鼠」。",
+      "en": "I hear it two times. I only know one word. Mouse!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "shipwright",
+      "expr": "sad",
+      "text": "大家都是這樣。最下面那兩行是我爸爸寫的，他那天有回來。可是光是那一年，這個港口就翻了三十一條船。",
+      "en": "My father wrote this. He came home. But that year, we lost thirty-one boats.",
+      "listen": "thirty-one",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "蒂莉低頭看著自己的手，剛才就是這隻手撕了籤。她把手藏到背後，小聲問：「三十一條……那後來呢？」歐文搬來一塊木頭坐下，慢慢說。",
+      "en": "Tilly looks at her hands. Then what? she asks. Owen sits down. He tells the story.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "在碼頭站了三天的學徒",
+      "text": "「第二年春天，船上下來一個女孩。」歐文說，「才十八歲，袍子太大，袖子捲了三圈。她說她是星塔的學徒，最小的那一個。\n\n我們都圍過去罵她，我罵得最大聲。你們寫的那是什麼東西？誰看得懂？去年翻的船，妳賠得起嗎？她站在中間，臉都白了，兩隻手緊緊抓著袖子。\n\n她沒有回嘴。她說，她在塔上抄過那份報告，抄了三遍，自己也沒有看懂。\n\n『我家裡是放羊的。』她說，『我爺爺不識字，可是要下雨的時候，他只要喊一句「羊進來」，全家都知道該做什麼。』\n\n說完，她從懷裡拿出一張小紙，只有手掌那麼大，請我爸爸念。\n\n我爸爸念：『明夜風急。』\n\n『您聽了，會怎麼做？』她問。\n\n『我會走快一點。』我爸爸說。\n\n『不可以出去啦！』她急得跺腳，可是馬上又說，『對不起，您沒有念錯，是我寫得不好。』她把那四個字畫掉，趴在木箱上重寫，再請下一個人念。\n\n她就這樣在碼頭站了三天，晚上睡在我們的船匠棚裡，蓋一塊破船帆。\n\n她寫『浪高』，有人問：『高到哪裡？膝蓋，還是屋頂？』她換掉了。她寫『風大，小心』，又有人說：『我每天都很小心啊，那就是可以出去囉？』她也換掉了。木箱旁邊的紙越堆越多。我本來還想再罵幾句，看她的手凍得握不住炭筆，就幫她生了一盆火。\n\n最難的是一個老船夫，他一個字也不認得。她念一遍，請他跟著說一遍。吃過午餐，她跑去問他記不記得。天黑了，她又去敲他家的門，再問一次。老船夫已經睡了，在被子裡大喊：『記得啦！大風，綁船，不要出去！』她站在門外，高興得跳起來，因為他記住的，比她寫的還要短。\n\n第三天，早上罵過她的人，下午都來排隊了。有人自己搬了椅子，有人帶了烤魚來，說念完要請她吃。有個小男孩念得最大聲，念完還跑去旗桿下面看看，回來跟她說：『風真的來了喔。』\n\n那天傍晚，下起雨來。她站在屋簷底下，手上的紙只剩下一句話。我爸爸念：『今晚大風，不要出海。』\n\n『您聽了，會怎麼做？』\n\n『回家睡覺啊。』\n\n她笑得好高興，用太長的袖子擦鼻子。」\n\n歐文摸了摸鬍子。\n\n「那天晚上真的刮大風，屋瓦都飛了好幾片。半夜我起來關窗，看見碼頭上有一盞燈走來走去。是她。她一條船一條船照過去，嘴裡一直數，數到最後一條，又從頭再數一遍。全港的船都綁得好好的，一條也沒有出去。\n\n我問她，妳怎麼還不去睡？她說：『數完了，我才睡得著。』」",
+      "glossary": [
+        {
+          "word": "學徒",
+          "meaning": "跟著師傅學本事的人"
+        },
+        {
+          "word": "風急",
+          "meaning": "風很大、吹得很快"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "choice",
+      "prompt": "換你試試看。明天早上會起大霧，你要在小紙上寫什麼，船夫一聽就知道該怎麼做？",
+      "options": [
+        {
+          "text": "明早能見度不佳",
+          "next": "c02a"
+        },
+        {
+          "text": "明早有大霧，先不要出海",
+          "next": "c02b"
+        },
+        {
+          "text": "明早像牛奶一樣白",
+          "next": "c02c"
+        }
+      ]
+    },
+    "c02a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "能見肚？能看見誰的肚子？……那個字我聽不懂，要出海還是不要出海？",
+      "en": "See whose tummy? I do not know this word. Do we go or not?",
+      "next": "c03"
+    },
+    "c02b": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "這個好！發生什麼事，要做什麼，兩樣都有，一聽就懂。",
+      "en": "That is good! What is coming? What do we do? Now I know.",
+      "next": "c03"
+    },
+    "c02c": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "牛奶！那我要早點起床，拿杯子去裝。……咦，這張是在說早餐嗎？",
+      "en": "Milk! I will bring my cup. Oh, is it not breakfast?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "那個學徒試了一大堆才成功。後來每一張籤都分成十格，一格管一天，十天送來一次。一格只有幾個字，不識字的人請別人念一遍，也記得住。",
+      "en": "She tried many, many times. The good notes are short. You can remember them.",
+      "listen": "short",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "從那以後，港口一年翻不到四條船。我爸爸又出海好多年，每一次都平安回來。所以我看見有人撕籤，心裡就急。",
+      "en": "After that, we lost only three boats a year. My father always came home.",
+      "listen": "father",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "蒂莉想把這件事記在筆記裡。替她照先後排好。",
+      "items": [
+        "星塔寄來又長又難的報告",
+        "一年裡翻了三十一條船",
+        "小學徒請船夫一個一個念給她聽",
+        "大家每次出海以前，都先看籤",
+        "港口一年翻不到四條船"
+      ],
+      "explanation": "大家先是看不懂報告，船才會翻。小學徒來了，把難懂的話換掉，大家才開始看籤，翻的船也就變少了。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "她好厲害！十八歲就救了那麼多人。那她現在在哪裡？",
+      "en": "She was only eighteen! Where is she now?",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "應該還在星塔吧。我們只知道籤一直都有送來，十天一次，從來沒有晚過。",
+      "en": "She is in the tower, I think. The notes always come.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你好佩服那個學徒，心裡想，要是能見到她就好了。蒂莉也不生氣了，只是皺著眉頭：「可是，她那麼怕別人聽不懂，怎麼會把起霧寫成晴呢？」",
+      "en": "You like this girl very much. But Tilly has a question. Why did she write sunny?",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "漢克每天寫鐘守簿，天氣也記在裡面。我們去問他，從前的籤是不是也常常寫錯。",
+      "en": "Hank writes in his book every day. Let us ask him.",
+      "listen": "book",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "漢克在棧橋上擦鐘。聽你們說完，他把抹布塞進口袋，翻開鐘守簿。簿子裡夾著一疊小紙，有的黃了，有的還很新。他說，每張籤用完，他都捨不得丟。",
+      "en": "Hank opens his book. He has many old weather notes. He keeps them all.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "後來那幾年，我還在旁邊記了一筆：說得準不準。好久沒有拿出來看了，你念念看。",
+      "en": "I wrote next to them. Right or wrong? Please read them.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "漢克留下來的天氣籤",
+      "text": "（漢克從一大疊籤裡挑出幾張，照日子貼在一頁紙上。上面是籤，下面是他寫的字。）\n\n四百零二年春　「今晚大風，不要出海。」\n說對了。大家在家補網。\n\n四百零五年夏　「午後有雨，早去早回。」\n說對了。只有我忘了收襪子。\n\n四百零七年秋　「今夜暴風，大家上山。」\n沒有來。全港的人在山上坐了一夜，下山以後，好多人很生氣，寫信去罵。\n\n四百一十七年夏　「可能有大水。」\n沒有來。有人說：「可能？那到底是有還是沒有？」\n\n四百一十九年夏　「可能有大水。」\n來了。這一次，沒有幾個人收東西。\n\n四百二十年春　「明日晴，風如常。」\n下了一點小雨，沒有人罵。\n\n四百二十年夏　「明日晴，風如常。」\n四百二十年秋　「明日晴，風如常。」\n（後面六年，每一張都是這一句。漢克就不再寫準不準了。）",
+      "glossary": [
+        {
+          "word": "罵",
+          "meaning": "生氣地說別人不對"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-thirty-one-boats-p02-1",
+          "level": "retrieve",
+          "prompt": "四百零五年夏天的籤，請大家怎麼做？",
+          "choices": [
+            "先留在家裡把漁網補好",
+            "早一點出去，早一點回來",
+            "到山上坐一夜，天亮再下來",
+            "把晒在外面的襪子收進屋裡"
+          ],
+          "answer": 1,
+          "explanation": "籤上寫著：「午後有雨，早去早回。」收襪子是漢克自己忘記做的事，籤上沒有寫。"
+        },
+        {
+          "id": "m3-thirty-one-boats-p02-2",
+          "level": "infer",
+          "prompt": "四百一十九年的籤說對了，為什麼「沒有幾個人收東西」？",
+          "choices": [
+            "那一張籤送來得太晚了，來不及收",
+            "那一張籤字太多，大家都看不懂",
+            "大家都跑到山上去了，不在家裡",
+            "前一次說可能有，結果沒有來"
+          ],
+          "answer": 3,
+          "explanation": "兩年前的籤也寫「可能有大水」，後來沒有來，還有人嫌它說不清楚。所以第二次看見一樣的話，大家就不太相信了。"
+        },
+        {
+          "id": "m3-thirty-one-boats-p02-3",
+          "level": "infer",
+          "prompt": "把這些籤從頭看到尾，哪一件事是從四百二十年開始的？",
+          "choices": [
+            "每一張籤都寫一樣的話",
+            "籤開始送得比較晚",
+            "籤上開始寫「不要出海」",
+            "漢克開始把籤留下來"
+          ],
+          "answer": 0,
+          "explanation": "四百二十年以前，有風、有雨、有大水。從那一年起，每一張都是「明日晴，風如常」。"
+        },
+        {
+          "id": "m3-thirty-one-boats-p02-4",
+          "level": "interpret",
+          "prompt": "四百二十年春天的籤說錯了，為什麼沒有人罵？",
+          "choices": [
+            "籤的最下面已經先說了對不起",
+            "那天剛好沒有人去看那張籤",
+            "只下一點小雨，沒有害到人",
+            "大家都知道籤是誰寫的，不敢罵"
+          ],
+          "answer": 2,
+          "explanation": "漢克寫：「下了一點小雨，沒有人罵。」四百零七年大家白白坐了一夜，就很生氣。說晴，結果只下小雨，誰也沒有吃虧。"
+        }
+      ],
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "蒂莉從這六年的籤裡，每個月挑一張，一張一張排在棧橋上，用小石頭壓住。排了好長一排，念起來全都一樣：明日晴，風如常。明日晴，風如常。羊要是在這裡，也學得會了。",
+      "en": "Tilly puts the new notes in a line. Sunny, sunny, sunny. They are all the same!",
+      "listen": "same",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是明明就會下雨啊。我們來的路上，籤也寫晴，結果下了一場大雨，我連尾巴都溼了！",
+      "en": "But it does rain! On the way here, the note said sunny. I was wet!",
+      "listen": "rain",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "sailor",
+      "expr": "surprised",
+      "text": "我每天記天氣，也每天看籤，怎麼沒有把兩個放在一起看？……從前那個學徒，會寫「不要出海」。現在為什麼都不寫了？",
+      "en": "I read the notes every day. I never saw this. Why does she not write \"stay home\" now?",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "沒有人答得出來。歐文拿起四百零二年那一張看了看，又看看最新的一張。「一樣的紙，一樣的墨水。」他說。他把舊的那張輕輕放回去，好像怕它破掉。",
+      "en": "Nobody knows. The same paper. The same ink. Owen puts the old note back.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "不知道為什麼，就先記下來。可是船明天還要出海，我們得先想，明天早上要怎麼辦。",
+      "en": "We do not know why. But the boats go out tomorrow. What can we do?",
+      "listen": "tomorrow",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "爸爸，你每天早上都站在這裡看海，有沒有霧，你一看就知道！你自己寫嘛！",
+      "en": "Dad, you look at the sea every morning. You can write it!",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "我？我又不是星塔的人。萬一寫錯了，大家罵我怎麼辦？",
+      "en": "Me? What if I am wrong?",
+      "listen": "wrong",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "寫錯了，我頂多笑你三天。那個學徒寫錯了那麼多張，還不是一張一張改？",
+      "en": "Then I will laugh for three days. She was wrong many times, too.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "好吧，那就先練習。我爺爺教過我，看天氣要看三樣東西：雲、旗子，還有海鳥。孩子，你也來看看。",
+      "en": "OK. Let us practice. Look at the clouds, the flags, and the birds.",
+      "listen": "clouds",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "你抬起頭。南邊的雲很低，黑黑的，正在往這裡走。碼頭的旗子剛才還垂著，現在啪啪地拍。海鳥一隻接一隻飛進船棚，擠在屋梁上，不肯出來。",
+      "en": "The clouds are low and dark. The flags are moving. The birds go into the boat shed.",
+      "next": "d12a"
+    },
+    "d12a": {
+      "type": "narration",
+      "text": "有個年輕的漁夫已經把繩子解開了。「籤上寫晴啊。」他說，「我今天要是不出去，晚上就沒有魚可以賣。」他看看漢克，又回頭看看旅店門口的籤，不知道該聽誰的。",
+      "en": "A young man is ready to go. The note says sunny, he says. No boat, no fish! He looks at Hank.",
+      "next": "d12b"
+    },
+    "d12b": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "你等我半天。要是沒有下雨，今天的魚我賠你一籃。可是你也要答應我，先抬頭看一看。",
+      "en": "Wait for me. No rain? Then I will give you a basket of fish. But look up first.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "choice",
+      "prompt": "照漢克爺爺的方法看，今天下午，漁船應該怎麼做？",
+      "options": [
+        {
+          "text": "放心出海，雲還在南邊",
+          "next": "d14b"
+        },
+        {
+          "text": "先留在港口，等一等再說",
+          "next": "d14a"
+        },
+        {
+          "text": "晚上再出去，那時候沒有海鳥",
+          "next": "d14b"
+        }
+      ]
+    },
+    "d14b": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "不行啦！雲往這裡走，風也變大了，連海鳥都知道要躲起來。你再看一次。",
+      "en": "No! The clouds are coming here. The birds are hiding. Look again.",
+      "next": "d14a"
+    },
+    "d14a": {
+      "type": "narration",
+      "text": "漢克叫大家把船綁好。才綁完最後一條，雨就嘩啦啦地倒下來，浪跳得比棧橋還高。籤在雨裡溼成一團，上面還是寫著晴。年輕的漁夫看看浪，又看看自己那條綁好的船，臉都白了。",
+      "en": "They tie up the boats. Then it rains very hard. The waves are big. The wet note says sunny. The young man looks at his boat. It is safe.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "sailor",
+      "expr": "excited",
+      "text": "我看對了……我真的還會看！這下子，那籃魚不用賠了。",
+      "en": "I was right! I can still do it! And I keep my fish.",
+      "next": "d15a"
+    },
+    "d15a": {
+      "type": "narration",
+      "text": "年輕的漁夫冒著雨跑回家，又跑回來，塞了一包魚乾給漢克。「昨天剩下的，請你吃。」他說，「明天早上，我還想再來問你。」",
+      "en": "The young man gives Hank some dried fish. Can I ask you again tomorrow? he says.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "雨停了，你們回到旅店門口。溼掉的籤還貼在柱子上，歐文用布把它壓乾，不准別人撕。漢克站在旁邊，拿著一枝炭筆，看看籤，又看看天，手心都是汗。",
+      "en": "The rain stops. You go back to the post. The note is wet, but it is still there. Hank has a pen. He looks up at the sky.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "choice",
+      "prompt": "要讓出海的人知道今天真正的天氣，你覺得怎麼做比較好？",
+      "options": [
+        {
+          "text": "在籤旁邊掛一塊木板，漢克每天早上寫",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "board-by-slip"
+            }
+          ]
+        },
+        {
+          "text": "請出海的人先到棧橋，當面問漢克一聲",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ask-hank-first"
+            }
+          ]
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "text": "安諾釘好木板。漢克想了好久，寫下第一行：「今晚還會下雨，明早會停。南邊有低低的雲，中午以前回來比較好。」寫完，他又加了兩個字：「漢克。」",
+      "en": "Arno makes a board. Hank writes on it. Rain tonight. No rain in the morning. Come back before lunch. Hank.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "你還寫名字？",
+      "en": "You wrote your name?",
+      "listen": "name",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "寫錯了，才知道要來找誰啊。",
+      "en": "Yes. If I am wrong, come and find me.",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "narration",
+      "text": "歐文背過身去，假裝在看海。「寫得還可以。」他說。他平常誇獎人的時候，都是這樣背著身子的。漢克聽得懂，耳朵都紅了。",
+      "en": "Owen looks at the sea. Not bad, he says. Hank is very happy.",
+      "next": "h01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "第二天天還沒亮，三個漁夫就到棧橋上找漢克。漢克指著南邊給他們看：「雲很低，風不大。中午以前回來比較好。」三個人都點點頭，跟著他一起抬頭看天。",
+      "en": "Three men come to Hank. Look at the south, he says. Low clouds. Come back before lunch.",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "昨天那個年輕的漁夫抬頭看了好久，不好意思地說：「我每天早上只看那張紙，好久沒有看天空了。原來雲會動得這麼快。」",
+      "en": "The young man looks up for a long time. I only read the note, he says. I forgot to look at the sky.",
+      "listen": "sky",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "看不準也沒關係，多看幾天就會了。有什麼不一樣，你回來也跟我說。",
+      "en": "That is fine. Look every day. Then tell me, too.",
+      "next": "h01"
+    },
+    "h01": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我也寫了一張籤！「明日吃飯，肚子如常。」請幫我貼上去！",
+      "en": "I have a note, too! Lunch tomorrow, tummy as usual. Put it up, please!",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "narration",
+      "text": "蒂莉真的替牠貼上去了，就貼在天氣籤的下面。到了吃飯的時候，全港的人都說，這張籤寫得最準，連一個字都不用改。",
+      "en": "Tilly puts it on the post. At lunch, everyone says, this note is always right!",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "narration",
+      "text": "你站在柱子前面，把兩張籤都抄進手札。那個學徒站了三天，就為了讓大家聽懂一句話。她要是還在寫籤，一定有她的原因。你想，總有一天要當面問問她。",
+      "en": "You write in your notebook. She stood here for three days. She must have a reason. One day, you will ask her.",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "branch",
+      "if": {
+        "flag": "board-by-slip"
+      },
+      "then": "end1",
+      "else": "end2"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "board-by-slip",
+      "title": "漢克在天氣籤旁邊寫下自己看見的天氣",
+      "entry": "蒂莉撕掉寫錯的天氣籤，歐文卻把它黏了回去。從前三燈港一年翻了三十一條船，是一個十八歲的學徒想出這張小籤，才變成不到四條。漢克翻出舊的籤，有風有雨。這六年的，每一張都一樣。現在籤的旁邊多了一塊木板，漢克每天早上寫，還簽名。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "ask-hank-first",
+      "title": "出海的人先到棧橋上，跟漢克一起看天空",
+      "entry": "蒂莉問，籤寫錯了，為什麼還要照著它出海？歐文說了三十一條船的事，我們才知道，那個學徒在碼頭站了三天，每個字都改到大家聽得懂。可是漢克留的籤排在一起，這六年全是同一句。現在漁夫出海以前，會先來問漢克，問完就一起抬頭看天。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    }
+  }
+}

@@ -24,7 +24,7 @@ export interface Landmark { id: string; name: string; kind: 'npc' | 'building' |
 export function landmarks(zone: Zone, points: readonly Tile[], sight = 0): Landmark[] {
   const mid = (o: ZoneObject) => [o.at[0] + (o.size?.[0] ?? 1) / 2, o.at[1] + (o.size?.[1] ?? 1) / 2] as const;
   const things = zone.objects.filter((o) => o.kind === 'npc' || (o.kind === 'building' && (o.door || o.talk))).map((o): Landmark => { const [c, r] = mid(o); return { id: o.id, name: o.name, kind: o.kind as 'npc' | 'building', c, r }; });
-  const exits = gatesOf(zone, null).filter((g) => g.to === 'kingdom').map((g): Landmark => ({ id: g.id, name: g.label, kind: 'exit', c: g.x / TILE, r: g.y / TILE }));
+  const exits = gatesOf(zone, null).filter((g) => g.to === 'kingdom' || g.to === 'zone').map((g): Landmark => ({ id: g.id, name: g.label, kind: 'exit', c: g.x / TILE, r: g.y / TILE }));
   return [...things, ...exits].filter((l) => charted(points, Math.floor(l.c), Math.floor(l.r), sight));
 }
 /** 目標在地圖上的位置；在屋裡就標在門口 */

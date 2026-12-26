@@ -1,0 +1,761 @@
+{
+  "questId": "m5-is-there-wind",
+  "title": "外面有風嗎",
+  "curriculum": [
+    "自 INc-III-13",
+    "自 INc-III-14",
+    "自 INc-III-15",
+    "綜 Ad-III-1"
+  ],
+  "grade": 5,
+  "thread": "main",
+  "act": 8,
+  "status": "published",
+  "zone": "thunder-cliff",
+  "giver": "洛克",
+  "note": "那一頁問題只剩一題。洛克要回星塔，你們跟他一起走。四十公里，要在山屋住一晚，第二天傍晚才到得了。",
+  "needs": [
+    "done:m5-our-own-lamp"
+  ],
+  "cast": {
+    "apprentice": "洛克",
+    "shepherd": "葛妲",
+    "copyist": "席恩",
+    "nisha": "妮莎"
+  },
+  "beats": [
+    {
+      "object": "cairn-north",
+      "at": "a01",
+      "until": "b01",
+      "objective": "洛克牽著騾子，在往北的石堆旁邊等你。跟他一起走去星塔"
+    },
+    {
+      "object": "star-stone",
+      "at": "b01",
+      "until": "d01",
+      "objective": "第二天傍晚，星塔就在前面了。從刻星星的石盤那條路走上去"
+    },
+    {
+      "object": "lamp-stand",
+      "at": "d01",
+      "until": "e01",
+      "objective": "你們走回雷痕崖了，葛妲家北邊的窗臺還亮著燈。先回去睡一覺"
+    },
+    {
+      "object": "forecast-board",
+      "at": "e01",
+      "objective": "洛克又送籤來了，這次十張都是白的。到路口的木板前面看看"
+    }
+  ],
+  "changes": [
+    {
+      "object": "forecast-board",
+      "talk": [
+        "九張籤寫得滿滿的，連誰家的雞不見了都有。最上面那張缺了一個角，是小灰咬的。",
+        "角落多釘了一張小紙：「雞找到了。在烏拉婆婆的床底下。」"
+      ]
+    },
+    {
+      "object": "lamp-stand",
+      "talk": [
+        "窗臺上的燈，每天晚上都會點。葛妲說，有一個人在數，不能讓她數錯。",
+        "燈的旁邊放著一罐擦膝蓋的藥膏，蓋子上寫著：「打五折。烏拉。」"
+      ]
+    },
+    {
+      "object": "star-stone",
+      "talk": [
+        "石盤上刻著冬天的星星。有一顆很亮的，你找了好久都找不到。洛克說，那一顆會搬家，刻了也沒有用。"
+      ]
+    },
+    {
+      "object": "gerda",
+      "talk": [
+        "妮莎教我寫了兩個字，日、頭。我寫在籤上，寫在門上，羊圈上也寫了一個。",
+        "你們往西走，看見下雨，記得想一下，我的鹽放在屋裡，是乾的。"
+      ]
+    },
+    {
+      "object": "cairn-north",
+      "talk": [
+        "這一堆石頭最上面多了一顆小石子，是洛克放的。他每走一趟就放一顆，說這樣才記得自己走過幾趟。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "二月二十四日，天剛亮。洛克在往北的石堆旁邊綁騾子的肚帶，已經綁了三次。昨天你問他，可不可以跟他一起回星塔，他整個晚上都沒有睡好。",
+      "en": "It is February 24, just after dawn. Locke is getting his mule ready. Yesterday you asked to go to the star tower with him. He did not sleep well.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "師父不見客。可是她也沒有說過，不准帶人回去。塔裡的規矩簿我會背，我昨天從頭背了一遍，沒有這一條。",
+      "en": "My teacher does not see visitors. But she never said I cannot bring any. I know the rule book by heart, and it is not there.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "沒有寫到的事，就是還沒有人想好！葛妲說的。",
+      "en": "If it is not in the rules, no one has thought about it yet! Greta told us that.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "branch",
+      "if": {
+        "flag": "cliff-copy-carried"
+      },
+      "then": "a05a",
+      "else": "a05b"
+    },
+    "a05a": {
+      "type": "narration",
+      "text": "席恩來送你們。他看了看你的背袋，抄本好好的包在裡面，三層蠟布，一層也沒有少。他說，那句話，就是鈴會響那一句，還是麻煩你幫他說。",
+      "en": "Sean comes to say goodbye. The copy of the star book is safe in your bag. He asks you again to tell her one thing. The bells could ring.",
+      "next": "a06"
+    },
+    "a05b": {
+      "type": "narration",
+      "text": "席恩來送你們，眼睛底下黑黑的。木板上那本抄本要留給大家看，他昨天連夜又抄了一本，叫你帶去給老師。六日那一行，他照樣畫了一個框。",
+      "en": "Sean comes to say goodbye. He looks tired. The first copy must stay on the board, so he made a new one last night. It is for his teacher.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "葛妲塞給你一包鹽，托維在北山頭把鐵鈴敲了一下。從這裡到星塔四十公里，要走兩天。那一頁問題在你口袋裡，只剩一題，你走幾步就念一次。",
+      "en": "Greta gives you salt. On the north hill, Tovi rings her bell once. The tower is forty kilometers away. It takes two days. You read your one question again and again.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "你念得那麼熟，見到她的時候，一定不會忘記。",
+      "en": "You know it so well now. You will not forget it when you see her.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "太陽下山的時候，你們走了二十公里，剛好到山屋。那是一間用大石頭砌的小房子，門不上鎖，誰走到這裡都可以住，走的時候要把柴補滿。",
+      "en": "At sunset, you have walked twenty kilometers. There is a small stone hut here. The door is never locked. Anyone can sleep here, but they must bring in new wood.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "山屋屋頂上的星星",
+      "text": "那天晚上沒有月亮。\n\n山屋裡有一張長桌，一個爐子，牆角堆著別人補滿的柴。桌面上刻著很多小字，都是住過的人留下來的。有人刻「腳好痛」，有人刻「湯好喝」，有個人什麼也沒說，只刻了一隻羊，羊的旁邊又有人刻了一把草。你們吃完葛妲給的乳酪和硬麵包，洛克去顧爐子燒水，你走出門外透透氣。\n\n你從小住在城裡，屋頂和屋頂中間只看得到一小條天。你抬起頭，差一點坐到地上。星星多得像有人打翻了一袋鹽。\n\n「來，我教你認。」小龍爬到屋頂上，尾巴垂下來，「那一排三顆，是麵包棍。那邊一團糊糊的，是麵包屑。那個彎彎的，是香腸。」\n\n「牠每一個都是吃的。」希爾薇說。\n\n「還有那個最大的，在東北邊，剛從山後面爬上來，看到沒有？那是大湯匙！」\n\n洛克聽到這裡，從門口探出頭來。「那個真的叫大湯匙。」他很認真地說，「師父的書上就是這樣寫的。湯匙前面兩顆連成一條線，往前走，會碰到北邊那顆不動的星。迷路的時候，就找它。」\n\n小龍好得意，在屋頂上走了三圈。\n\n洛克把熱水端出來，也抬起頭。他說他剛進塔的時候，十四歲，晚上會想家，躲在樓梯底下哭。師父沒有問他怎麼了，只叫他提燈，說今天要看很久。她指著南邊那三顆，說那是獵人的腰帶，冬天站在天空中間，等獵人躺下去，春天就要到了。她說，你家裡的人抬起頭，看到的也是這一個。\n\n「我後來就不哭了。」洛克說，「我每天晚上都看獵人躺下去一點。」\n\n你捧著杯子，沒有說話。這兩天，你在心裡把伊蓮想過很多遍。你想的她很高，很冷，坐在一張大椅子上，不管你問什麼，她都說「我不知道」。你想好了要怎麼生氣，連第一句話要多大聲都練過了。可是那個她，不會半夜陪一個想家的學徒看星星。\n\n「她會不會罵人？」你問。\n\n「不會。」洛克想了一下，「我打破過一個沙漏，她只叫我站遠一點，不要踩到玻璃。可是第二天早上，她自己把八個鈴全擦了一遍。她心裡有事的時候，就會去擦鈴。」\n\n你從口袋裡拿出奧托那張紙條，上面寫著「還有一顆」。長明城的奧托老先生教過三代學徒認星星，有一顆，他忘了名字，也忘了在哪裡。你跟小龍找了好久，東邊找，西邊找，每一顆看起來都像，每一顆又都不像。\n\n「那一顆好亮！」小龍忽然叫起來，「在兩兄弟星旁邊，上個月在崖頂看，沒有靠這麼近啊！」\n\n洛克把水杯放下，從懷裡掏出他那本包著蠟布的小簿子，翻了好幾頁。\n\n「你也看出來了？」他的聲音高興得有一點抖，「我以為全國只有我一個人在記它。」",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "洛克記的那顆亮星",
+      "text": "師父教我，看星星要找鄰居。不要記「在屋頂上面」，要記「在誰的旁邊」。我記的是同一顆亮星，它不太會閃。「兩兄弟」是兩顆靠在一起的星。每次都等兩兄弟升到塔頂上面，才開始量。\n\n【十一月二十日】在兩兄弟的東邊，隔著四根手指寬。\n\n【十二月十日】還在兩兄弟的東邊，隔著三根手指寬。我以為是我的手指長胖了。\n\n【十二月三十日】隔著兩根手指寬。請師父伸手量，她的手指比較細，前後兩次都由她量，也是少了一根。所以是星星在動，手指沒有變。\n\n【一月二十日】隔著一根手指寬。\n同一天，我也量了大湯匙，從第一顆到最後一顆，和去年畫的圖一模一樣。獵人的腰帶也一樣。整片天只有它一個在搬家。\n\n【二月十日】就在兩兄弟旁邊，快要貼在一起。\n\n【旁邊的小字，不是洛克的字，比較細】\n它不是跟大家一起的。別的星星像縫在同一塊布上，布轉到哪裡，就一起到哪裡。它自己走。從前的人叫它「走路的星」，這樣的星一共找到五顆。\n不要因為它亂走，就說它是錯的。把它走的路記下來，走久了，就看得出它要去哪裡。",
+      "questions": [
+        {
+          "id": "m5-is-there-wind-p01-1",
+          "level": "infer",
+          "prompt": "十二月三十日那天，為什麼要請師父「前後兩次都由她量」？",
+          "choices": [
+            "她的眼睛比較好，看得比較清楚",
+            "她是星塔的塔主，說的話才能算數",
+            "洛克手凍傷了，沒有辦法伸直來量",
+            "同一個人量，才知道變的是星星"
+          ],
+          "answer": 3,
+          "explanation": "每個人的手指寬不一樣。前後都由同一個人量，手指沒有變，隔的寬度卻少了一根，就知道是星星動了。洛克前一次還以為是自己的手指長胖了。"
+        },
+        {
+          "id": "m5-is-there-wind-p01-2",
+          "level": "infer",
+          "prompt": "要是它照這個樣子繼續走，到了三月初，它最可能在哪裡？",
+          "choices": [
+            "在兩兄弟的西邊，已經走過去了",
+            "回到兩兄弟東邊四根手指寬的地方",
+            "跑到大湯匙裡面，變成第八顆",
+            "停在兩兄弟旁邊，不會再動了"
+          ],
+          "answer": 0,
+          "explanation": "從四根、三根、兩根、一根，到快要貼在一起，每二十天左右往西靠近一根手指寬。照這個樣子走下去，下一次就會走到兩兄弟的西邊。"
+        },
+        {
+          "id": "m5-is-there-wind-p01-3",
+          "level": "retrieve",
+          "prompt": "哪一件事讓洛克知道，不是整片天空都在搬家？",
+          "choices": [
+            "那顆亮星自己不太會閃，很好認",
+            "大湯匙和獵人的腰帶，跟從前一樣",
+            "師父說從前的人給它取過名字",
+            "他每次都等兩兄弟升高了才看"
+          ],
+          "answer": 1,
+          "explanation": "一月二十日，他量了大湯匙，「和去年畫的圖一模一樣」，獵人的腰帶也一樣。別的星都沒有動，只有那一顆的位置變了。"
+        },
+        {
+          "id": "m5-is-there-wind-p01-4",
+          "level": "interpret",
+          "prompt": "旁邊的小字說：「把它走的路記下來，走久了，就看得出它要去哪裡。」寫字的人是什麼樣的人？",
+          "choices": [
+            "她很有把握，看一次就知道它要去哪裡",
+            "她怕學徒記錯，什麼事都要自己來做",
+            "她願意花很長的時間，一次一次地看",
+            "她相信從前的人，不必自己再看一遍"
+          ],
+          "answer": 2,
+          "explanation": "她沒有說那顆星錯了，也沒有急著下結論，只說要記下來，「走久了」就看得出來。能這樣教人的，自己一定也看了很多年。那是伊蓮的字。"
+        }
+      ],
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "所以它不是奧托那一顆。奧托說，那顆星他天天指得到，是不會搬家的。",
+      "en": "Then this is not Otto's star. Otto could always point to his. It did not move around.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你把簿子還給洛克。旁邊那些細細的小字，你認得，跟天氣籤背面一模一樣。你口袋裡那一題的口氣，好像又不太對了。",
+      "en": "You give the notebook back. You know the thin, small writing in it. It is Elaine's. You think of the question in your pocket. It does not sound right any more.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "小龍捨不得睡，你們輪流起來添柴，每次都抬頭看一眼。天亮以後，請你把看到的星星排好先後。",
+      "items": [
+        "剛天黑，獵人站在南邊，站得最高",
+        "睡覺以前，獵人往西邊歪了一大截",
+        "半夜，獵人躺下去，落到西邊山後",
+        "天快亮，夏天的蠍子從東南邊爬上來"
+      ],
+      "hint": "星星跟太陽一樣，從東邊往西邊走",
+      "explanation": "一整夜，星星都從東邊往西邊走。獵人天黑時在南邊最高的地方，往西邊落下去；半夜以後，本來要夏天晚上才看得到的蠍子，反而從東南邊上來了。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第二天走到傍晚，路越來越陡，連石堆都結了冰。轉過最後一個彎，你看見星塔了。從崖頂看，它只有一根針那麼細，現在你要把頭仰到最後面，才看得到頂。",
+      "en": "You walk all the next day. The road is steep and icy. Then you see the star tower. From the cliff it was as thin as a needle. Now it is so tall!",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "塔門沒有鎖，裡面很暗，有舊蠟燭和羊皮紙的味道。樓梯貼著牆，一圈一圈往上繞。最上面有一點光。洛克抱著木柴，要你們在底下等，他先上去說一聲。",
+      "en": "The door is not locked. It is dark inside, and it smells of candles. The stairs go round and round. There is a light at the top. Locke goes up first.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "等的時候，你拿燈照了照牆。一階一塊石頭，每一塊都刻著一顆星和一個人名。洛克說過，每一個在塔裡看天的人，一輩子可以刻一塊，刻他自己認出來的東西。",
+      "en": "You hold up your lamp and look at the wall. There is a star and a name on each stone. Everyone who worked here could cut one stone, Locke told you.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "「瑪格達，看出月亮的光是跟太陽借的。」「老貝倫，數清楚走路的星有五顆。」「安雅，發現塔影子最短那天，每年都一樣。」有男有女，一直刻到好幾百年前。",
+      "en": "\"Magda: the moon takes its light from the sun.\" \"Old Beren: there are five walking stars.\" \"Anya: the shortest shadow comes on the same day every year.\"",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "這裡有一塊是白的！有星星，沒有名字。你看，它的位置，在大湯匙的把手旁邊。",
+      "en": "This one is blank! It has a star, but no name. Look, it is next to the handle of the Big Spoon.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你摸了摸那塊石頭，有刻過的痕跡，可是怎麼念都念不出來。你想到奧托的紙條，把位置畫在紙條背面。最上面一塊寫著「伊蓮」，名字下面，還什麼都沒有刻。",
+      "en": "You touch the stone, but you cannot read it. You think of Otto and draw the place on his note. The top stone says \"Elaine\". There is nothing under her name yet.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "樓梯上的聲音",
+      "text": "洛克上去很久了。\n\n你聽得見他的靴子踩在石階上，一圈一圈，越來越高。中間有兩階會嘎的一聲，他每次都忘了要跨過去。最後，腳步停下來。有一扇門開了。然後是說話的聲音，嗡嗡的，隔著好幾層石頭，一個字也聽不清楚。小龍把耳朵貼在牆上，聽了一下，說牆在講「嗡嗡嗡」。\n\n希爾薇把你的圍巾解下來，抖掉上面的冰，又幫你圍好。「等一下慢慢說。」她說，「說錯了，重說一次就好。」\n\n你拿出那張紙，湊到燈底下，又看了一遍。五題劃掉四題，只剩一行：「那年一月七日，您看見雷了嗎？」最後那個驚嘆號塗成一團黑，旁邊改成了問號。紙被你一路抓著，邊角都軟了。\n\n你想，等一下走下來的會是誰？是站在桌子上，頭髮被風吹亂的那個人嗎？是提著錢袋，站在老亨面前，手不知道要放在哪裡的那個人嗎？還是坐在窗邊，一個人把糕餅吃完的那個人？你在舊紙裡當過她兩次，知道她的手會在哪裡發抖，知道糕餅是什麼味道，還是不知道她長什麼樣子。\n\n「你在發抖嗎？」小龍小聲問。\n\n「是冷。」你說。\n\n「我也是冷。」小龍說。牠是一條會吐火的龍，平常最不怕冷。\n\n燈光動了一下。\n\n有人走到樓梯口來了。你看不見她，樓梯繞著牆，只看得見牆上一個長長的影子，頭髮亂亂的，手裡舉著蠟燭。\n\n你趕快站直，把紙塞回口袋，手還按著它。那一題你已經念了兩天，閉著眼睛也不會念錯。你吸了一口氣，張開嘴。\n\n「外面有風嗎？」\n\n是一個女人的聲音，有一點啞，很有禮貌，好像在問一個過路的人。\n\n你愣住了。你準備好她會說「你是誰」，會說「回去吧」，連她說「我沒有看見」要怎麼回答，你都想過了。沒有想到她會問這一句。\n\n這句話你聽過。洛克說過，他問師父為什麼要刮掉真話，她也是這樣問他。小龍還說過，牠在蛋裡的時候，有個人一整夜都在問。\n\n你可以不回答。你可以說，是我先來問您的。\n\n她在等。蠟燭的火苗直直的，一點也沒有晃。塔裡的牆太厚了，站在裡面，什麼都聽不見。你忽然明白，她問這一句，沒有別的意思。她是真的想知道。\n\n你想起剛才走過來的路。風把你的圍巾吹得纏在臉上，希爾薇的披風啪啪響，你還嫌它吵。\n\n「有，」你說，「有風。跟平常一樣大。」\n\n影子的肩膀慢慢放下來，好像有人把一個很重的背袋接過去了。\n\n「謝謝你。」她說。\n\n然後蠟燭就熄了。你聽見腳步往回走，一扇門輕輕關上。\n\n樓梯又黑又靜。你的嘴還開著。等到腳步聲完全沒有了，你才想起來，口袋裡那隻手，還緊緊抓著那張紙。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "你沒有問她那一題。",
+      "en": "You did not ask her your question.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你說，你忘了。兩天，四十公里，念了幾百遍，一句話就忘了。你氣得想踢牆，又怕腳痛，只好坐在最下面一階，把臉埋在膝蓋上。",
+      "en": "You forgot, you say. Two days, forty kilometers, and you forgot! You want to kick the wall. You sit on the lowest step and hide your face.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "樓上傳來木頭的聲音，有人把窗板推開了。接著，那個有一點啞的聲音小聲數起來，數得很慢：「一，二，三，四……」",
+      "en": "There is a noise upstairs. Someone opens a window. Then you hear the voice again. It is counting, slowly and softly. \"One, two, three, four.\"",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她在數什麼，是星星嗎？怎麼從最低的地方開始數呢？",
+      "en": "What is she counting? Stars? She is starting from the low ones.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你走到門口，往南邊看。黑黑的高原上，有一點一點的光，崖頂一堆，北山頭一堆，再過去又一堆。原來她在數燈，每一家放在窗臺上的燈。",
+      "en": "You go to the door and look south. There are small lights on the dark highland. She is counting the lamps in people's windows!",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "伊蓮數完山上的燈",
+      "text": "「……三十六，三十七。」樓上的聲音停了一下，「西邊最晚睡的那一盞呢？喔，在那裡。三十八，都亮著。」\n\n「師父，」是洛克，「樓下的人，走了兩天來的。」\n\n「我知道。他們過第十二堆石頭的時候，我就看見燈籠了。」\n\n「您不見他們嗎？」\n\n樓上沒有回答。你們三個坐在樓梯底下，連呼吸都不敢太大聲。你聽見椅子拖過地板，有人坐了下來。窗板沒有關，冷風一陣一陣從樓上灌下來，把牆上的燈火吹得歪過去。\n\n「他口袋裡有一張紙。」伊蓮說，「他的手一直按著，怕它跑掉。他要問我那年一月七日的事。我說，我看見了。他就會問，那妳為什麼不說。我說了，他又會問，那妳後來為什麼還是不說。這樣一題一題問下去，最後就會問到，我現在不能說的那件事。」\n\n洛克沒有走開。他來塔裡三年，平常師父說到這裡，他就不問了。\n\n「是因為，說了會嚇到他們嗎？」\n\n「洛克，你剛才幫我數了幾盞？」\n\n「三十八盞。」\n\n「三十八家人，」她說，「今天晚上都睡得著。你跟我說過，有一家的孩子快要生了，有一家的兩兄弟才剛剛和好，有人明天一早要去賣羊毛。我下樓去說一句話，今天晚上就沒有一家睡得著。明天也睡不著，後天也睡不著。你告訴我，他們少睡那麼多個晚上，那件事會因為這樣，就不來嗎？」\n\n洛克沒有回答。\n\n「早一天說，就多怕一天。」她說，「我一個人怕，就夠了。」\n\n樓梯底下好冷。你看著希爾薇，希爾薇看著樓梯上面那一點光，手放在膝蓋上，握得很緊。你們誰也不知道，「那件事」是什麼事。你只聽得出來，她說到這三個字的時候，聲音特別小，好像怕吵醒什麼。\n\n「可是他們有燈約了。」洛克的聲音小小的，「第五條說，說錯了，誰也不准罵他。那個喊錯過的媽媽說，下次看見了，她還是要喊。」\n\n「她真的這樣說？」\n\n「真的。大家說要陪她走。」\n\n樓上靜了一下。\n\n「那一條寫得很好。我讀了好幾遍。十四年前要是有人先寫好這一條，不知道會怎麼樣。」她停了停，「可是第五條管得了腳痠，管不了橋。她喊的是雲，走錯了，腳上起幾個水泡。我那天喊的不是雲。橋還是那麼窄。」\n\n你想站起來。你想對著樓梯喊，說不對，說大家現在會自己看天了，會商量了。你連嘴巴都張開了。可是你想到綠帽子掉進河裡的那個人，想到梅格抓著圍裙的手。橋還是那麼窄。你不知道要怎麼接這一句。\n\n（我那時候也坐在那裡。我會背三百首歌，沒有一首用得上。）\n\n「樓下很冷。」最後她說，「他的鞋子是溼的，走路有聲音。你等他睡著了，拿上來烤。不要說是我說的。」\n\n「那您呢？」\n\n「我再數一次。」她說。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "choice",
+      "prompt": "樓上的門縫底下還有一點光。那張寫著一題的紙，在你手心裡皺成一團。你想……",
+      "options": [
+        {
+          "text": "爬上去，把紙從門縫推進去。",
+          "next": "c02a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "wind-under-door"
+            }
+          ]
+        },
+        {
+          "text": "把紙夾進抄本裡，放在最下面一階。",
+          "next": "c02b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "wind-in-the-book"
+            }
+          ]
+        }
+      ]
+    },
+    "c02a": {
+      "type": "narration",
+      "text": "你光著腳爬上去，數了一百零七階。門關著，你舉起手，沒有敲。你把那張紙推進門縫，推到一半，紙自己往裡面滑了進去。你嚇得一路跑下來。",
+      "en": "You go up one hundred and seven steps with no shoes on. You do not knock. You push the paper under the door. It moves by itself! You run all the way down.",
+      "next": "c03"
+    },
+    "c02b": {
+      "type": "narration",
+      "text": "你把抄本拿出來，翻到六日畫著框的那一頁，把那張紙夾進去。放好以後，你又打開來，在題目底下多寫了一行：「席恩說，那八個鈴會響。」",
+      "en": "You open the star book at January 6 and put your question inside. Then you take it out again and add a line. \"Sean says the bells could ring.\"",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "那一夜，你本來打算坐到天亮。後來你還是睡著了。醒來的時候，身上多了一條毯子，有蠟燭的味道。你的鞋子擺得整整齊齊，摸一摸，裡面還是熱的。",
+      "en": "You want to stay awake all night, but you fall asleep. When you wake up, there is a blanket over you. Your shoes are beside you. They are dry, and still warm inside.",
+      "listen": "warm",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "洛克在樓上睡得打呼。樓梯口沒有人，門也關著。你把抄本留在最下面一階，用一顆小石頭壓好，才走出塔門。",
+      "en": "Locke is still asleep upstairs. No one is on the stairs, and the door is closed. You leave the star book on the lowest step with a small stone on it. Then you go out.",
+      "next": "t04"
+    },
+    "t04": {
+      "type": "tale",
+      "title": "走回去的路上",
+      "text": "回去是下坡，走得比較快。沒有人說話。\n\n走到第二十堆石頭，你忽然哭了。不是很大聲那種，就是眼淚一直掉，擦掉又有。你覺得好丟臉。你走了四十公里來，結果只說了一句「有風」。席恩請你轉告的那句話，你也沒有親口說，只能靠最下面那一階的抄本了。\n\n你氣她。可是你也說不出來，到底氣她哪一句。你在心裡跟她吵了一路。你說，不可以騙人。她就會問你，今天有沒有人哭？你說，大家有權利知道。她就會問你，知道了以後呢？你答不出來，因為你連那是一件什麼事都不知道。每一次吵到最後，你都會走到那座橋上，橋很窄，前面的人不動，後面的人一直推。最後一次，你連她的那一份都替她說了，還是吵輸。\n\n更氣人的是，你的鞋子好暖和。\n\n希爾薇沒有叫你不要哭。她走到你的左邊，那邊是上風。她的披風被吹得啪啪響，你這邊一點風也沒有。\n\n又過了三堆石頭，她說：「我第一次站哨，也忘了該說什麼。有人半夜走過來，我應該問他是誰。結果我問他，你吃飽了嗎？」\n\n「他怎麼說？」\n\n「他說還沒有。我就分他半塊麵包。」希爾薇想了想，「後來才知道，他是來檢查我有沒有睡著的。」\n\n「他有罵妳嗎？」\n\n「他把麵包吃完了，叫我下次先問名字。」\n\n你笑了一下，鼻涕都跑出來了。希爾薇把自己的手帕給你，那條手帕上全是鹽和羊毛的味道。你把手帕還給她，她說留著吧，路還很長。\n\n「我覺得她不對。」你擤完鼻子說，「可是我說不出哪裡不對。」\n\n「那就先記著。」希爾薇說，「說不出來，也不用馬上假裝沒有這回事。」\n\n小龍一直走在後面，今天特別安靜，連石頭都沒有喊。\n\n「那個聲音，」牠終於開口，「我聽過。在蛋裡的時候。五個人說了一整夜的話，有一個人一直走去窗邊，問外面有風嗎。就是她。連停下來的地方都一樣。」\n\n希爾薇的手本來在幫你拉圍巾，拉到一半，不動了。\n\n「五個人裡面，有一個是伊蓮？」你問，「那另外四個呢？他們在說什麼？」\n\n小龍張開嘴，尾巴慢慢捲起來。\n\n「也可能是我記錯了。」牠說得很快，「蛋殼很厚。我那時候又還沒有出生。」\n\n牠說完就跑到最前面去，對著一塊石頭大喊：「石頭！」那塊石頭很小，根本不用喊。\n\n你回過頭，想再看星塔一眼。太陽已經升得很高，塔上最高的那扇窗，卻又點起了燈。\n\n大白天，點燈做什麼呢？你站在路中間想，希爾薇叫了你兩次，你才聽見。只有要看很小很小的字，才會這樣。你想起樓梯最下面一階的那本抄本。席恩在六日那一行上畫了一個方框，框邊的字，小得像螞蟻。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "二月二十七日傍晚，你們走回雷痕崖。葛妲家北邊的窗臺上，燈早就點好了。妮莎跑出來，看見你的臉，把想問的話吞了回去，只說：「湯還是熱的。」",
+      "en": "On the evening of February 27, you are back at the cliff. The lamp is in Greta's window. Nisha sees your face and does not ask. \"The soup is still hot,\" she says.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你把塔裡的事說給大家聽，說到「三十八盞」，葛妲放下湯匙，走到窗邊，把燈芯挑高了一點。說到「我一個人怕，就夠了」，屋子裡誰也沒有接話。",
+      "en": "You tell them everything. When you say \"thirty-eight lamps\", Greta gets up and makes her lamp brighter. When you say \"I will be afraid alone\", no one speaks.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "sad",
+      "text": "那年我一個人等雷，也不敢跟別人說我怕。越不說，就越怕。我才怕一個晚上，她怕了多少年？",
+      "en": "That year I waited for the storm alone. I was afraid, but I did not tell anyone, so I was even more afraid. That was one night. How many years has she been afraid?",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "copyist",
+      "expr": "gentle",
+      "text": "……她有沒有說，鞋子要離爐子遠一點，不然皮會裂？她以前都會說。",
+      "en": "Did she say to keep your shoes away from the fire? She always said that to us.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你低頭看看自己的鞋子，皮沒有裂。那天晚上，你睡得很沉，沒有聽見天快亮的時候，有一頭騾子喘著氣從北邊跑過路口，往西邊去了。",
+      "en": "You look at your shoes. They are fine. That night you sleep deeply. You do not hear a mule run past the crossroads from the north. It goes west.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "二月二十八日早上，石堆犬在岔路口一直叫。你們跑過去，看見洛克牽著騾子，從西坡走下來。騾子背上坐著一個人，裹著三條毯子，嘴巴一直沒有停。",
+      "en": "On the morning of February 28, the cairn hound is barking. Locke comes down the west hill with his mule. Someone sits on it in three blankets. She never stops talking.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "是烏拉婆婆。她的腳腫得像麵包，用木板綁著。大家都嚇了一跳。昨天晚上，誰也不知道她出了事。",
+      "en": "It is Granny Ulla. Her foot is as big as a loaf of bread. Everyone is surprised. Last night, no one knew that she was hurt.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "她昨天傍晚滑倒在自己家門口，爬不起來。我到的時候，天還沒有亮。她說她把會罵人的話都罵完一遍了。",
+      "en": "She fell at her own door last evening and could not get up. I found her before dawn. She told me she had used up all her angry words.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "nisha",
+      "expr": "surprised",
+      "text": "你怎麼知道她跌倒了？你不是在星塔嗎？那麼遠！",
+      "en": "How did you know? You were at the tower! It is so far away!",
+      "next": "t05"
+    },
+    "t05": {
+      "type": "tale",
+      "title": "三十八盞燈少了一盞",
+      "text": "「師父數燈，」洛克說，「數到三十七，就沒有了。」\n\n他的帽子上結著冰，說話的時候一直冒白煙。\n\n「她又數一遍，三十七。她叫我也數一遍。我說，會不會是有人早點睡？她說，那一家在西坡最邊邊，每天都比別人晚睡，因為要熬藥膏。前天也亮著，大前天也亮著。\n\n「她連是哪一家都知道。她不知道那家姓什麼，她叫它『西邊最晚睡的那一盞』。\n\n「她說，現在就去。我說外面好黑，她說騾子認得路。她把自己的手套脫下來給我，我戴了，太小，她就叫我把腳上的襪子脫下來套在手上。」他舉起兩隻手，手上真的套著襪子，「她把下一次的十張籤也塞給我，說反正要去，順便帶著。我走到樓下，她又追下來。她整個冬天都沒有走出過塔門，那天晚上，她站在門外面的雪裡，舉著燈，一直照到我轉彎。」\n\n四十公里，騾子跑跑走走，走了一整夜，快天亮才到。\n\n「我先看見門開著，裡面是黑的。」洛克說，「我喊有沒有人，地上就有一個聲音說，你踩到我的圍巾了。」\n\n他先把爐子生起來，把兩件披風都蓋在她身上，再拆下一塊架子的木板，幫她把腳固定好。等到她喝得下熱水，他才發現自己手上還套著襪子。\n\n「我去倒爐灰，門口結了冰，一腳就滑出去了。」烏拉婆婆說，「我喊了半天，風那麼大，喊出去的話全被它吃掉。我把會罵人的話都罵了，罵冰，罵爐灰，連我自己的膝蓋也罵了。我只好把門口晒藥草的麻布拉下來蓋著，一樣一樣背藥膏的配方，背錯了就重來，才沒有睡著。再晚一點，我就要變成冰棒了，口味是薄荷的。」\n\n她從圍裙口袋裡掏出一罐藥膏，塞給洛克：「不收錢。……不，打五折。下次她自己來拿，才不收錢。」\n\n大家都笑。只有庫諾沒有笑，他一直低頭看著自己的木鞋。他家離烏拉婆婆最近，走過去只要唱完一首歌的時間。\n\n「昨天晚上，我看見妳家沒有燈。」他說。他平常嗓門那麼大，這一次，後面的人都聽不清楚，「我還想，老太婆總算肯早點睡了。我就把窗子關起來了。」\n\n烏拉婆婆看了他一眼。「那你今天幫我熬藥膏。」她說，「攪拌的時候不准講乳酪。」\n\n你看著北邊。昨天晚上，全村的人都坐在自己家裡喝湯。有人看見了，沒有多想。馬上叫人出門的那個人，在四十公里外的窗口，連烏拉婆婆姓什麼都不知道。\n\n你前天還在生她的氣。現在你心裡想的卻是，還好有她在。\n\n「早上我本來想罵你們的，」烏拉婆婆說，「想一想，燈亮著的時候，我也沒有去看過誰家的燈。以後誰家的燈沒有亮，就去敲門。這一條，給我寫上去。」\n\n席恩馬上就把筆拿了出來。",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "燈約底下空白的那一半，又多了一條。寫完以後，洛克才想起皮袋裡的東西。他打開來，把新的籤排在木板前面，一張，兩張，一直排到第十張。",
+      "en": "Now there is one more rule under the lamp promise. Then Locke remembers his bag. He opens it and puts down ten new notes, one by one.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "十張都是白的。正面沒有字，背面也沒有字。妮莎一張一張拿起來對著太陽看，連一道刮過的痕跡都找不到。",
+      "en": "All ten are white. There are no words on the front, and none on the back. Nisha holds each one up to the sun. No one ever wrote on them.",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "copyist",
+      "expr": "surprised",
+      "text": "上次是一張，這次是十張。她連「晴」都不寫了。",
+      "en": "Last time there was one. This time there are ten. She does not even write \"sunny\" now.",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "師父說，她有的時候也不知道明天怎麼樣。她還說，你們那邊的人，自己會看。",
+      "en": "She said, sometimes she does not know about tomorrow. And she said, you people can look for yourselves.",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "葛妲抽走第一張，把妮莎拉到旁邊。她不認得字，這幾天卻一直叫妮莎教她。她握筆像握羊毛剪，寫了好久，寫得滿頭大汗，拿給大家看：「日頭」。",
+      "en": "Greta takes the first note. She cannot read, but Nisha has been teaching her. She holds the pen very hard and writes for a long time. It says, \"sun\".",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "smile",
+      "text": "我會寫的就這兩個字。剩下的，我說，妮莎寫。掛低一點，我們家的羊也要看。",
+      "en": "Those are my only words. I will say the rest, and Nisha will write. Hang it low. My sheep want to read it, too.",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "掛低了，果然出事。大家回去吃完早餐再來，小灰站在木板前面，嘴巴動來動去。葛妲那張籤被咬成好幾條，掉在雪地上，幸好都還在。",
+      "en": "That was a mistake. After breakfast, the gray sheep is standing at the board, and her mouth is moving. Greta's note is in pieces on the snow.",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "把小灰咬斷的籤接回去，看看葛妲寫了什麼。",
+      "title": "葛妲的第一張籤",
+      "cols": 1,
+      "pieces": [
+        "日頭還沒有照過石牆以前，霧不",
+        "會散。看得到人，再走。看不",
+        "到人，就在家裡多喝一碗湯。要",
+        "是聽見鈴，就跟著鈴的聲音走，不",
+        "要跟著羊走，羊只會走去吃",
+        "草的地方。"
+      ],
+      "explanation": "每一條都斷在一句話中間。「霧不」接「會散」，「看不」接「到人」，「要」接「是聽見鈴」，「不」接「要跟著羊走」，「走去吃」接「草的地方」。葛妲說，最後一句是她六十年的經驗。",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "narration",
+      "text": "籤重新夾好，這次夾得很高。洛克站在旁邊，手伸進懷裡，又拿出來，又伸進去。你問他怎麼了，他掏出一張摺得小小的紙。",
+      "en": "The note goes back up, high this time. Locke puts his hand in his coat and takes it out again. He does this twice. Then he shows you a small folded paper.",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "branch",
+      "if": {
+        "flag": "wind-under-door"
+      },
+      "then": "e14a",
+      "else": "e14b"
+    },
+    "e14a": {
+      "type": "narration",
+      "text": "「你那張紙，她撿起來了，一整個早上都拿在手裡。」洛克說，「她沒有回答那一題。她說，她要先問你一題。」",
+      "en": "\"She picked up your paper,\" says Locke. \"She held it all morning. She did not answer. She wants to ask you a question first.\"",
+      "next": "e15"
+    },
+    "e14b": {
+      "type": "narration",
+      "text": "「抄本她搬上樓了，大白天點著燈看，你那張紙還夾在裡面。」洛克說，「她沒有回答那一題。她說，她要先問你一題。」",
+      "en": "\"She took the book upstairs,\" says Locke. \"She read it with a lamp in the daytime. She did not answer your question. She wants to ask you one first.\"",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "narration",
+      "text": "洛克把紙打開，站得筆直，一個字一個字念，連停的地方都照著師父的樣子：「你要是知道一件會讓人難過的事，會今天說，還是等一等？」",
+      "en": "Locke stands up straight and reads. \"You know something, and it will make a person sad. Do you tell them today? Or do you wait?\"",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "洛克拿出筆，等著把你的回答抄下來。你想都沒有想，就說……",
+      "options": [
+        {
+          "text": "「當然馬上說！」",
+          "next": "f01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "wind-answer-at-once"
+            }
+          ]
+        },
+        {
+          "text": "「馬上說，然後陪著他。」",
+          "next": "f01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "wind-answer-and-stay"
+            }
+          ]
+        }
+      ]
+    },
+    "f01a": {
+      "type": "narration",
+      "text": "洛克照樣抄下來，連驚嘆號都抄了。他看了看，問你要不要再想一下。你說不用，這一題很簡單。",
+      "en": "Locke writes it down, just as you said it. He looks at it. Do you want to think again? No, you say. This one is easy.",
+      "next": "f02"
+    },
+    "f01b": {
+      "type": "narration",
+      "text": "洛克照樣抄下來，抄到「陪著他」，筆停了一下。他問，要是那個人不要你陪呢？你說不會的，這一題很簡單。",
+      "en": "Locke writes it down. He stops at \"stay with them\". What if they do not want you to stay, he asks. That will not happen, you say. This one is easy.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "她為什麼要問你這個？",
+      "en": "Why does she ask you this?",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我不知道。我只知道，她房間的窗框上，每天早上都會多劃掉一道。我來的那年就在劃了。",
+      "en": "I do not know. But every morning she makes a mark on her window. She crosses out one line. She did it before I came, too.",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她劃掉的是什麼？窗框上本來有幾道，現在還剩幾道？",
+      "en": "What does she cross out? How many lines were there? How many are left?",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "narration",
+      "text": "洛克張開嘴，又閉上。他低頭把那張紙摺好，摺得比原來更小。「我數過。」他說。然後他就去餵騾子了，餵了很久。騾子早就吃飽了。",
+      "en": "Locke opens his mouth and closes it again. \"I counted them,\" he says. Then he goes to feed his mule. He stays there a long time. The mule is not hungry.",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "narration",
+      "text": "剩下的九張白籤，由西山頭的年輕人帶著，一座山頭傳過一座山頭。兩天以後傳回來，除了最後一張，每一張都寫得滿滿的。席恩站在木板前面念，念到一半，笑得念不下去。",
+      "en": "The other nine notes go from hill to hill. Two days later, they come back. All but the last one are full of words. Sean reads them aloud at the board. He laughs so much that he has to stop.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "傳過三座山頭的十張白籤",
+      "text": "【第一張　崖頂　葛妲】\n日頭還沒有照過石牆以前，霧不會散。看得到人，再走。（缺一個角。小灰吃的。）\n\n【第三張　崖頂　梅格】\n西邊有雲。我看錯過兩次，這次也可能看錯。要不要收衣服，你們自己決定。我收了。\n　（底下另一個人的字：我也收了。後來真的下了。　魯本）\n\n【第四張　北山頭　托維】\n今天早上風小，中午變大。我多煮了一碗湯。\n\n【第六張　西山頭】\n我們家的雞不見了，黃色的，愛生氣。跟天氣沒有關係，可是還有空位。\n\n【第七張　西山頭　一位媽媽】\n溪邊的冰昨天還踩得住，今天踩下去有聲音。孩子不要過溪。\n\n【第九張　崖頂　烏拉】\n膝蓋痛，明天會變天。膝蓋不痛，也可能會變天。藥膏打五折。\n\n【第十張】\n（正面還是白的。大家說好，這一張留著，送回去給塔上的人寫。背面有一行很小的字，是洛克寫的。）\n師父，他們問您那邊冷不冷。\n\n【夾在最後面的一張，洛克抄的】\n問：你要是知道一件會讓人難過的事，會今天說，還是等一等？\n答的人沒有想，馬上就答了。我數過，不到一次呼吸。",
+      "questions": [
+        {
+          "id": "m5-is-there-wind-p02-1",
+          "level": "retrieve",
+          "prompt": "哪一張籤，提醒大家有個地方現在不能走過去？",
+          "choices": [
+            "第四張，北山頭的托維寫的",
+            "第七張，西山頭的媽媽寫的",
+            "第六張，西山頭丟了雞的人",
+            "第九張，崖頂的烏拉寫的"
+          ],
+          "answer": 1,
+          "explanation": "第七張說，溪邊的冰「今天踩下去有聲音」，表示冰變薄了，所以孩子不要過溪。"
+        },
+        {
+          "id": "m5-is-there-wind-p02-2",
+          "level": "infer",
+          "prompt": "梅格這張籤，跟她二月被罵的那次比起來，哪裡不一樣？",
+          "choices": [
+            "她先等別人說了，才跟著說",
+            "她把看見的雲說成沒有看見",
+            "她先問過葛妲，才敢寫下來",
+            "她說清楚可能會錯，讓人自己決定"
+          ],
+          "answer": 3,
+          "explanation": "她寫出看見什麼，也承認自己看錯過、這次也可能錯，再說自己怎麼做，要不要收衣服留給別人決定。這樣說，別人聽得懂，也不會一窩蜂跟著跑。"
+        },
+        {
+          "id": "m5-is-there-wind-p02-3",
+          "level": "interpret",
+          "prompt": "大家為什麼把第十張留白，送回去給塔上的人？",
+          "choices": [
+            "想請她也寫一點自己那邊的事",
+            "想告訴她，山上不需要她的籤了",
+            "紙用完了，沒有人想得到要寫什麼",
+            "怕她數錯，提醒她少了一張籤"
+          ],
+          "answer": 0,
+          "explanation": "背面寫著：「師父，他們問您那邊冷不冷。」從前都是她寫給別人看，這一次，大家把位子留給她，想聽她說她自己的事。"
+        },
+        {
+          "id": "m5-is-there-wind-p02-4",
+          "level": "evaluate",
+          "prompt": "洛克在最後寫：「不到一次呼吸。」他最可能覺得怎麼樣？",
+          "choices": [
+            "佩服，因為回答的人口才特別好",
+            "生氣，因為回答的人沒有禮貌",
+            "有點擔心，那個人好像沒有想清楚",
+            "很高興，因為可以早一點回去交差"
+          ],
+          "answer": 2,
+          "explanation": "這一題，他師父想了十幾年。他特地記下「沒有想」、「不到一次呼吸」，還問過要不要再想一下。他沒有說答案錯，可是他覺得答得太快了。"
+        }
+      ],
+      "next": "g01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "三月二日晚上，葛妲又去點燈。這一次，她點了兩盞，一盞放在自己家的窗臺，一盞朝著北邊，掛得最高。妮莎問，兩盞不是要下山嗎？",
+      "en": "On the evening of March 2, Greta lights two lamps. One is in her window. The other is higher and looks north. Nisha asks, \"Do two lamps not mean 'go down'?\"",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "gentle",
+      "text": "掛在一起才算兩盞。那一盞是給塔上那個人的。她數完我們，也要有人數她。",
+      "en": "Only when they hang together. That one is for the woman in the tower. She counts us. Someone should count her, too.",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "narration",
+      "text": "遠遠的星塔亮著一扇窗。「一盞。」葛妲數完了，「在。」",
+      "en": "Far away, there is a light in the tower. \"One,\" counts Greta. \"She is there.\"",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "你們接下來要去封印書庫吧？葛蘭大人說的那封借糧的信在那裡，那個月各地寄來的急信，也全鎖在那裡。",
+      "en": "You will go to the Sealed Library next, right? The letter about the grain is there. All the letters of that month are locked in there, too.",
+      "next": "g05"
+    },
+    "g05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "諾拉也在那裡！你背包裡還有寫給她的信，一封也沒有寄出去！",
+      "en": "Nora is there, too! You still have the letters for her in your bag. You never sent them!",
+      "next": "g06"
+    },
+    "g06": {
+      "type": "narration",
+      "text": "你說，明天一早就往西走。洛克說他也該回去了，籤要送，燈要數。他把那張抄著你回答的紙，收進最裡面的口袋，拍了兩下。",
+      "en": "You will go west in the morning, you say. Locke must go back, too. He puts the paper with your answer in his inside pocket.",
+      "next": "t06"
+    },
+    "t06": {
+      "type": "tale",
+      "title": "本子最後的一行",
+      "text": "那天晚上，你把背袋收好，裡面多了好多東西：葛妲的半包鹽，烏拉婆婆的一罐藥膏，還有庫諾硬要塞進來的乳酪，用布包了三層，味道還是跑得出來。妮莎剪了一段紅毛線，綁在背袋的扣子上。她說毛線走到哪裡，你們就走到哪裡，以後她釘在牆上，才知道該往哪邊釘。\n\n收完了，你坐在客人床上，把這幾天的事寫進手札。寫到星塔，你不知道該怎麼寫。\n\n第一次，你寫：「她是壞人。」看了看，劃掉。她在雪裡站著，照到洛克轉彎為止。\n\n第二次，你寫：「她是好人。」也劃掉。那年一月七日，她看見了雷，簿子上還是一個字也沒有。\n\n你把筆放下，去喝了一口水，又回來。最後只寫了幾行：\n\n「二月二十五日。星塔。準備了一題，沒有問到。\n她問我，外面有沒有風。\n我說有。」\n\n底下還有空位，你又想了一下，加上：\n\n「她數燈。三十八盞。少一盞她就知道。」\n「她說早一天說，就多怕一天。我覺得不對。我說不出來哪裡不對。」\n\n「她問你的那一題，你也要寫。」小龍提醒你，「還有你怎麼回答。」\n\n你就寫了。這一段最好寫，一下子就寫完了。「馬上說」三個字，你還特別描粗了一點。\n\n「你那時候答得好快，」希爾薇說，「洛克還沒有念完，你就開口了。是想到誰了嗎？」\n\n你說，想到諾拉。她把拓片拿給你一個人看，你卻拿去給別人看，害她被調走了。你早就該跟她說對不起，可是你每天都想，明天再說好了。拖到後來，信寫了一封又一封，全都還在背包裡。所以那一題一念完，你就知道答案。要是能重來一次，你一定馬上說。\n\n希爾薇點點頭。她正在幫你縫背袋的帶子，縫得歪歪的，她拆掉，又縫了一次。\n\n「那要是別人的事呢？」她問，「你知道了，他還不知道。」\n\n「一樣啊。」你說，「馬上說。他要是難過，那就難過完再想辦法。晚說了，他會更生氣。」\n\n她把線咬斷，沒有再問。\n\n妮莎早就睡著了，手裡還抓著毛線。小龍把下巴放在窗臺上，望著北邊那一點光。\n\n「她今天幾點會睡？」牠問。\n\n你把手札蓋起來，也趴到窗邊去看。坡下的燈一盞一盞熄了，今天沒有人出事，大家都是自己吹熄的。最遠的那一點還亮著，小得一隻手指就遮得住。你遮了一下，趕快又把手拿開。\n\n「等我們都睡了吧。」希爾薇說。\n\n小龍馬上閉上眼睛，閉得緊緊的，還故意打呼給她聽。\n\n這本手札，後來跟著你走了很多年，邊角都磨圓了。寫著星塔的這一頁，最底下有一行字，墨色跟上面不一樣，是你長大以後才補的。\n\n補的那一天，我就在旁邊。你把筆放下來，沒有解釋，我也沒有問。\n\n那一行寫的是：\n\n「我答得太快了。」",
+      "next": "g07"
+    },
+    "g07": {
+      "type": "branch",
+      "if": {
+        "flag": "wind-under-door"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "paper-under-door",
+      "title": "把問題推進星塔的門縫",
+      "entry": "我念了兩天的問題，見到伊蓮就忘了，因為她先問我外面有沒有風。我把紙推進門縫就跑下來，天亮時鞋子已經有人烤乾了。她每天晚上數山上的燈，少了一盞，馬上叫洛克連夜下山，救了烏拉婆婆。她也問了我一題，我想都沒有想就回答了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "tower-lamp"
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "question-in-the-book",
+      "title": "把問題夾在席恩的抄本裡",
+      "entry": "走了四十公里，我只跟伊蓮說了一句「有風」。我把問題夾在席恩的抄本裡，回頭看見塔上大白天點著燈，她在讀。她每天晚上數山上的燈，少了一盞，馬上叫洛克連夜下山，救了烏拉婆婆。她也問了我一題，我想都沒有想就回答了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "tower-lamp"
+        }
+      ]
+    }
+  }
+}

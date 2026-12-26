@@ -356,7 +356,7 @@ export class ZoneScene extends Phaser.Scene {
 
   /** 走進門或走出門：暗場之後換圖 */
   pass(g: Gate): void {
-    if (this.busy || g.to === 'kingdom') return;
+    if (this.busy || g.to === 'kingdom' || g.to === 'zone') return;
     this.busy = true;
     emit('near', (this.near = null));
     const room = g.to === 'room' ? g.id : null, [c, r] = room ? roomZone(this.d.zone, room).spawn : doorstep(this.d.zone, this.d.room!);
@@ -435,7 +435,7 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   private streetAir(lights: Lights, w: number, h: number) {
-    const key = JSON.stringify([lights, this.gates.filter(g => g.to === 'kingdom')]);
+    const key = JSON.stringify([lights, this.gates.filter(g => g.edge)]);
     if (this.clearAir && key === this.lighting) return;
     this.clearAir?.();
     this.lighting = key;
@@ -621,7 +621,7 @@ export class ZoneScene extends Phaser.Scene {
     }
     const steps = routeTo(this.map, this.party.x, this.party.y, goals);
     if (!steps.length) { this.inspection.clear(); return emit('hint', '這裡走不過去，換個地方再試試。'); }
-    if (gate && gate.to === 'kingdom' && way) steps.push(way.end);
+    if (gate && gate.edge && way) steps.push(way.end);
     this.walk = { target: gate ? gate.id : id, steps };
     emit('guiding', true);
   }

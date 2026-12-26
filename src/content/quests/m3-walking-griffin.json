@@ -1205,7 +1205,34 @@
     },
     "g09": {
       "type": "narration",
-      "text": "塔頂不能沒有旗子，奧登先把一面更舊的升上去。破的這一面，他用布包起來，交到希爾薇手上，要你們帶去東境哨站補。接著他又跑回屋裡，拿來一小包茶葉。",
+      "text": "塔頂不能沒有旗子。風已經小了，你們陪奧登上塔頂，幫他拉繩子，把一面更舊的旗子升上去。月亮出來了，很遠很遠的東邊，海亮亮的，像一條線。",
+      "next": "g09a",
+      "en": "The wind is small now. You help Auden raise an old flag. Far away, the sea shines under the moon."
+    },
+    "g09a": {
+      "type": "narration",
+      "text": "線上有一個小黑點，慢慢往岸邊回來。是一艘船，船帆還是新的，可是整艘船黑黑的，一盞燈也沒有點。",
+      "en": "There is a small black dot on the sea. It is a ship with new sails. But it has no lights at all.",
+      "next": "g09b"
+    },
+    "g09b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "晚上開船不點燈，不怕撞到石頭嗎？",
+      "en": "A ship at night with no light? Will it not hit a rock?",
+      "next": "g09c"
+    },
+    "g09c": {
+      "type": "line",
+      "speaker": "man",
+      "text": "每年夏天，它都會來一趟。早上往東邊那片白的地方去，晚上再回來。我也不知道是誰的船。",
+      "en": "It comes every summer. It goes to the white place in the east, and comes back at night. I do not know whose it is.",
+      "next": "g09d"
+    },
+    "g09d": {
+      "type": "narration",
+      "text": "你在手札上寫了一行：「有一條船，不點燈。」後面先空著。奧登把破的那面旗子包好，交到希爾薇手上，要你們帶去東境哨站補。接著他又拿來一小包茶葉。",
+      "en": "You write one line: \"A ship with no light.\" Auden gives Sylvie the torn flag. Then he brings a small bag of tea.",
       "next": "g10"
     },
     "g10": {

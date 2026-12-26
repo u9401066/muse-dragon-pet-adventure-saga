@@ -24,10 +24,11 @@ import { trialGrade } from '../engine/duel.ts';
 import { handBatch, handById, judge, written, type Hand } from '../engine/hands.ts';
 import { lostBatch, madeBatch, madeById, recallBatch, taleOf, SUBJECTS_MADE } from '../engine/made.ts';
 import { objectsOf } from '../engine/map.ts';
+import { closedTo } from '../engine/quest.ts';
 import { rng } from '../engine/mathgen-core.ts';
 import { mix } from '../engine/steady.ts';
 import type { Content } from '../save/actions.ts';
-import type { Subject } from '../save/types.ts';
+import type { SaveData, Subject } from '../save/types.ts';
 import type { PlaceMark } from './world/link.ts';
 
 const TERMS: readonly Zone['term'][] = ['first', 'winter', 'second', 'summer'];
@@ -251,6 +252,22 @@ export const content: Content = {
     return list[Math.floor(Date.parse(date) / 86_400_000) % list.length]!;
   },
 };
+
+/** 國一才走得到的地方，由西到東：白霧退到第幾步才露出來（realm.ts「retreat」） */
+export const FAR = [...(kingdom.later ?? []).filter((p) => !p.within), kingdom.finale].map((p, i) => ({ name: p.name, at: p.at, grade: p.grade, step: i + 1, after: p.after }));
+/** 大地圖上的一座城鎮在哪裡。長明塔和塔前廣場在長明城裡，從城門進去 */
+export const stopNamed = (name: string) => (kingdom.later?.find((p) => p.name === name)?.within ? kingdom.center : [kingdom.center, ...kingdom.regions.flatMap((r) => r.stops), ...FAR].find((s) => s.name === name))!;
+/** 走進另一座城裡才到得了 */
+export const inCastle = (z: Zone): boolean => !!kingdom.later?.find((p) => p.name === z.name)?.within;
+/** 白霧退到第幾步：國一開始露出梨坡關，之後一章退一步；大風那九天又推回來，天亮以後只剩天邊一小塊 */
+export const mistOf = (p: SaveData['progress']): number => {
+  const over = (id: string | undefined) => !!id && !!p.story[id]?.ending;
+  if (over('m7-close-from-outside')) return 4;
+  if (over('ch-g7-wind-from-east')) return 1;
+  return over(FAR[2]?.after) ? 3 : over(FAR[1]?.after) ? 2 : p.flags.some((f) => f === 'part-three-read-6' || f === 'volume-7') ? 1 : 0;
+};
+/** 還蓋在白霧裡，名字也不能先說出來 */
+export const inMist = (z: Zone, p: SaveData['progress']): boolean => (inCastle(z) ? closedTo(z, p) : (FAR.find((f) => f.name === z.name)?.step ?? 0) > mistOf(p));
 
 export const places: PlaceMark[] = [
   { ...kingdom.center, grade: 0 },

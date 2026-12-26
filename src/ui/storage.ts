@@ -58,3 +58,10 @@ export async function openBackend(): Promise<Backend> {
   }
   return device() ?? memory();
 }
+
+/** 書頁邊的那句話：只留在這臺裝置，不進存檔 */
+const MARGIN = 'dragon-book-margin';
+export const margin = {
+  read: (): string => { try { return localStorage.getItem(MARGIN) ?? ''; } catch { return ''; } },
+  write: (text: string): void => { try { if (text) localStorage.setItem(MARGIN, text); else localStorage.removeItem(MARGIN); } catch { /* 存不了就只留在心裡 */ } },
+};
