@@ -1,6 +1,6 @@
-// 五種戰鬥的進出：開打、先不打、切手動、繼續打、從頭再打、離開、輸到營火、贏。
-// node battle.cjs [種類…]，種類是 map story road curse heart；不寫就五種都走
-const {chromium} = require('playwright'), fs = require('fs'), path = require('path');
+// 五種戰鬥的進出：開打、先不打、切手動、繼續打、從頭再打、離開、輸到營火、贏。另有一種是五年級，一定要遇到動手題
+// node battle.cjs [種類…]，種類是 map story road curse heart hand；不寫就全部都走
+const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), hands = require('./hands.cjs');
 const R = path.resolve(__dirname, '../..') + '/', KEY = 'dragon-book-1', OPEN = /^(開始喚名|開始試煉|開始解開詛咒)$/;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const told = {beat: 9, at: null, ending: 'e1', turns: []};
@@ -70,6 +70,8 @@ const KINDS = {
     after: async k => /過關了/.test(await k.text('.hearts')),
   },
 };
+/** 同一個對手，換成五年級的存檔：每一場都有一題動手題 */
+KINDS.hand = {...KINDS.map, name: '五年級的動手題', hands: true, edit: d => { KINDS.map.edit(d); d.player.grade = 5; }};
 
 const marks = {ok: 0, bad: 0};
 async function play(browser, id) {
@@ -104,17 +106,24 @@ async function play(browser, id) {
     throw Error('讀不到這一題的答案');
   });
   const state = async () => (await p.locator('.words').getAttribute('aria-label')) + await p.locator('.status .c17-stars').getAttribute('aria-label');
+  /** 遇過的動手題，寫成「對：number」這樣 */
+  const wrote = [];
   const answer = async well => {
-    if (await p.locator('.hand-duel').count()) throw Error('遇到動手題，這個腳本只答選擇題');
+    if (await p.locator('.hand-duel').count()) {
+      await k.shot('hand'); wrote.push(`${well ? '對' : '錯'}：${await hands.solve(p, well)}`); await k.wait(500);
+      const said = await k.text('.hand-duel'); await check(`動手題（${wrote.at(-1)}）判得正確`, well ? /寫對了/.test(said) : /正確答案/.test(said)); return k.shot('hand-done');
+    }
     const want = await right(), live = p.locator('.choice:enabled'), names = await live.evaluateAll(e => e.map(b => b.firstChild.textContent));
     await live.nth(names.findIndex(n => (n === want) === well)).click(); await k.wait(500);
   };
-  const next = async () => { await p.locator('.battle .partner-row .go:enabled, .battle .skills .go:enabled').first().click(); await k.wait(350); };
+  const onward = p.locator('.battle .partner-row .go:enabled, .battle .skills .go:enabled').first();
+  const next = async () => { await onward.click(); await k.wait(350); };
   /** 結算頁的按鈕直接放在題目那一塊裡；題目底下的「繼續」是另一顆 */
   const finish = async (well, button) => {
     for (let i = 0; i < 80 && !await p.locator('.battle .desk > .go', {hasText: button}).count(); i++) {
-      if (await p.locator('.choice:enabled').count()) await answer(well);
-      else if (await p.locator('.battle .go:enabled').count()) await next(); else await k.wait(300);
+      // 動手題在「寫好了」還沒按下去以前才算沒作答；排先後的那一種也有 .choice
+      if (await p.locator('.choice:enabled').count() || await k.b('寫好了').count()) await answer(well);
+      else if (await onward.count()) await next(); else await k.wait(300);
     }
   };
   const quit = async name => { await k.b('離開・重來').click(); await k.b(name).click(); await k.wait(900); };
@@ -168,7 +177,7 @@ async function play(browser, id) {
       await check('帶著餘燼上場', /餘燼/.test(await k.text('.battle .after')));
       await begin(); await finish(false, '在火邊坐下'); await k.b('在火邊坐下').click(); await k.wait(400);
       await k.b(/^(回鎮上休息|今天先休息)$/).click(); await k.wait(1500); s = await save(); await k.shot('rest');
-      const town = id === 'map' || id === 'story';
+      const town = ['map', 'story', 'hand'].includes(id);
       await check(town ? '今天先休息，回到鎮上' : '今天先休息，回到原處', async () => town ? !!await p.locator('.hud').count() && s.player.mapPos.zone === 'millstone' : kind.back(k));
     }
 
@@ -178,6 +187,7 @@ async function play(browser, id) {
     await check('贏了，結果記下來', kind.done(s) && same(s.progress.losses, {}));
     await check(kind.road ? '影子不扣用品和餘燼' : '贏了才扣掉用過的木籤和餘燼', kind.road ? clean(s) : !s.progress.ember && s.inventory.find(i => i.item === 'proof-slip')?.count === 1);
     await check('贏了以後接到該去的地方', async () => !await fighting() && await kind.after(k));
+    if (kind.hands) await check(`答錯、答對都遇到動手題（${wrote.join('、')}）`, wrote.some(w => w[0] === '錯') && wrote.some(w => w[0] === '對'));
   } catch (e) { marks.bad++; console.log('  ✗', kind.name, '卡住', String(e).slice(0, 400)); await k.shot('stuck').catch(() => {}); }
   await c.close();
 }

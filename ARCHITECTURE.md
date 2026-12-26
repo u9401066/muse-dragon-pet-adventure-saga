@@ -50,6 +50,7 @@ tests/          # 規則與內容測試
 | 進出地區、帶路、記位置 | `useTravel.ts` | |
 | 故事讀到哪裡、接著讀、翻到下一卷 | `useStory.ts` | `Telling.tsx` |
 | 戰鬥前後（開戰前存檔、用品） | `useBattle.ts` | `Fights.tsx` |
+| 戰鬥本身（抽題、回合、沙漏、出招） | `battle/useBout.ts` 接起各塊 | `BattlePanel.tsx`、`battle/*.tsx`，對照表在 `docs/battle.md` |
 | 面板與分頁 | `pages.ts`、`panels.ts` | `Panels.tsx` |
 | 提示與等待 | `useNotice.ts` | `Sheets.tsx`（短紙條） |
 | 配樂、旅伴在地圖上的樣子 | `useAmbience.ts` | |

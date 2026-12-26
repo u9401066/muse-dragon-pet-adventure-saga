@@ -34,7 +34,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 |---|---|---|
 | ✅ `crest-041` | 小龍認名以後浮出來的紋路：已換成正式的圖（0.4.2） | [`dragon-lineage.md`](dragon-lineage.md) 9.1 |
 | ✅ `route-{land,town,water,depth}` | 長明城→石磨鎮→三燈港的 2.5D 戶外路線：已接線收下（0.4.3）。真機數據出來以前，先不要鋪到其他路線 | `assets/map/route-depth/README.md` |
-| `duel-040` | 五、六年級的戰鬥加強（上表第 3 列），做好就排進下一版。**開工前先拉最新 main**：`BattlePanel.tsx` 正要拆成幾個檔案（0.4.4） | [`battle-depth.md`](battle-depth.md) |
+| `duel-040` | 五、六年級的戰鬥加強（上表第 3 列），做好就排進下一版。**開工前先拉最新 main**：`BattlePanel.tsx` 已拆成幾個檔案，對照表在 [`battle.md`](battle.md)「要改什麼就去哪個檔」 | [`battle-depth.md`](battle-depth.md) |
 
 **容量快滿了**：試玩頁整份上限 256 MB，0.4.2 壓縮後約 204 MB，檔案還能再加幾十個。下面第二、三批近四百張放不下，請照常畫、分批推分支，**但一批先交 20 張以內，每張 webp 盡量壓在 120 KB 以下**；Claude 會先想好怎麼放，再開始大量收。
 

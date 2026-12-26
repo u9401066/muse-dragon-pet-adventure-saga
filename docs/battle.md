@@ -101,7 +101,7 @@
 
 `agent/codex/battle-impact` 以 `origin/main@5c59bee` 為基準，可與石磨鎮帶路及小圖分支 `agent/codex/path-start` 分開合併。請 Claude 一併更新試玩版。請 Muse 在手機檢查連斬後的劍與盾、格擋時的聲畫同步，以及系統「減少動態」設定。這輪沿用原有音效，沒有修改題目、傷害、技能消耗、回合長度或存檔。
 
-引擎先決定結果，`BattlePanel` 保留演出前的銘文與隊伍體力。`BattleScene` 在命中當下通知介面更新，同時顯示傷害。若答對後遭到反擊，銘文先變，隊伍體力等反擊命中才變。演出結束時一律以引擎結果為準，舊回合的通知失效。最後一擊用技能完成時，等演出結束才換成結算頁。
+引擎先決定結果，`useRound.ts` 的 `bars` 保留演出前的銘文與隊伍體力。`BattleScene` 在命中當下通知介面更新，同時顯示傷害。若答對後遭到反擊，銘文先變，隊伍體力等反擊命中才變。演出結束時一律以引擎結果為準，舊回合的通知失效。最後一擊用技能完成時，等演出結束才換成結算頁。
 
 | 動作 | 從出手到命中 | 畫面 |
 |---|---|---|
@@ -124,7 +124,7 @@
 
 | 接點 | 約定 |
 |---|---|
-| `BattlePanel` 的 props | `team`（進化階段、龍的等級、氣息力道、希爾薇等級）與 `seen` 由外面傳入；每題作答呼叫一次 `onAnswer(題目, 原始選項索引)`，勝利呼叫一次 `onWin()`，離開呼叫 `onEnd(是否勝利)` |
+| `BattlePanel` 的 props（`battle/props.ts`） | `team`（進化階段、龍的等級、氣息力道、希爾薇等級）與 `seen` 由外面傳入；每題作答呼叫一次 `onAnswer(題目, 原始選項索引)`，勝利呼叫一次 `onWin()`，離開呼叫 `onEnd(是否勝利)` |
 | 獎勵 | 經驗、金幣與星莓由 `src/save/actions.ts` 計算，戰鬥只顯示回傳的數字，不自己加 |
 | 養成要有感 | 餓肚子時龍息變弱、熟練度與進化階段提高龍息，這三項必須保留 |
 | `World.battle()`／`endBattle()` | 進出戰鬥的入口，戰鬥中地圖場景是睡著的 |
@@ -147,6 +147,30 @@
 - `assets/dragon/battle.ts` 按階段載入姿勢，缺任一張就整組回退到少年龍。青年以上以銀白三姿為底，依已選外觀繪製單科至五科的漸層鱗光。鱗光在開場產生，離場釋放，不改題目氣息。舊少年龍沿用原有專圖。
 - 新姿勢以 1200 × 1024 畫布的 (600,992) 為腳底。新增姿勢要同步校準 `muzzle` 龍口和 `battle-art.ts` 的 `neck` 鈴與披風掛點。蛋只在待機輕搖，減少動態時靜止。
 - Claude 可在專案根目錄執行 `git apply --check assets/dragon/nest.patch && git apply assets/dragon/nest.patch`，把龍巢、進化畫面與外觀選單接到同一批圖。青年以上龍巢共用待機姿勢，仍保留互動文字和跳動回應。
+
+### 要改什麼就去哪個檔
+
+`BattlePanel.tsx` 只決定現在顯示哪一塊，其餘都在 `src/ui/battle/`。`useBout.ts` 把各塊接起來，畫面用 `bout.round`、`bout.moves` 這樣拿自己要的那一塊。
+
+| 要改什麼 | 規則與狀態 | 畫面 |
+|---|---|---|
+| 對戰規則、傷害、星星、破綻 | `src/engine/duel.ts` | |
+| 夥伴怎麼選招、龍息預告 | `assets/battle/trials/partner.ts`、`forecast.ts` | |
+| 出招：代放、改成手動、選龍息、三個技能、下一題 | `useMoves.ts` | `Moves.tsx` |
+| 作答、換題、喊真名、贏了領戰果 | `useTurn.ts` | `NameCall.tsx`（在 `src/ui/`） |
+| 這一場抽哪些題、第幾題出動手題 | `useQuestions.ts`、`src/engine/duel-hand.ts` | |
+| 沙漏幾秒、什麼時候停、漏完了怎麼辦 | `useClock.ts` | `Question.tsx` 的 `Status` |
+| 題目、選項、動手題、解析 | `useFit.ts`（放不放得下） | `Question.tsx` |
+| 劃掉一個、喝熱湯 | `useTools.ts` | `Question.tsx` 的 `Kit` |
+| 體力、真名、對手的預告 | `useRound.ts`（演出時晚一點才改） | `Bars.tsx` |
+| 開場、換裝備 | | `Intro.tsx`、`Fitting.tsx`（在 `src/ui/`） |
+| 結算頁 | | `Ending.tsx` |
+| 「離開・重來」 | | `Leave.tsx` |
+| 預告與夥伴說的話、技能小字、這一題幾秒 | `words.ts`，由 `tests/battle-words.smoke.ts` 守住 | |
+| 立繪、特效、命中的時間 | `battle-art.ts`、`world/BattleScene.ts`（在 `src/ui/`） | |
+
+- 新的「停下來問一句」（`battle-depth.md` 的關鍵時刻）：什麼時候該停寫成純函式，狀態放一個新的 hook，在 `useBout.ts` 接在 `useMoves` 後面，畫面自成一個元件。停住時要讓 `useClock.ts` 的沙漏也停。
+- 這幾個 hook 先接的不引用後接的。需要互相影響時，把共用的狀態放進 `useRound.ts`。
 
 **目前已知待改善**
 

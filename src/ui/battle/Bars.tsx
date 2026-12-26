@@ -1,0 +1,29 @@
+/** 戰鬥上半：兩邊的體力與真名、對手的預告、這一場的年級。立繪與演出在 world/BattleScene.ts */
+import { VitalBar } from '../../../assets/ui/kit.tsx';
+import { gradeLabel, inscriptionOf, NAME_ROW, opening, PLAYER_HP, timeout } from '../../engine/duel.ts';
+import { gradeOf } from '../../engine/reach.ts';
+import type { Bout } from './useBout.ts';
+import { bonusText, warningText } from './words.ts';
+
+export function Bars({ bout: { props: { foe }, questions, round, turn: { nameable, openName }, was } }: { bout: Bout }) {
+  const { duel, bars, rules, intent, q, intro, over, playing } = round, { solo } = duel.team;
+  const text = inscriptionOf(foe.inscription, bars.foeHp, foe.hp);
+  const warning = warningText(duel, intent, foe.moves, timeout(duel, rules).taken), bonus = bonusText(opening(duel, rules), duel.hp);
+  return (
+    <>
+      <div className="bars">
+        <div className="bar"><span>{solo ? '你和龍' : '騎士與龍'}{bars.shield && <em>盾</em>}</span>
+          <VitalBar compact label={solo ? '你和龍的體力' : '希爾薇與龍的體力'} state={bars.hp > PLAYER_HP / 2 ? 'safe' : bars.hp > PLAYER_HP / 4 ? 'worn' : 'danger'} value={bars.hp} before={was.hp} max={PLAYER_HP} /></div>
+        <div className="bar foe"><span>{foe.name}</span>
+          <button type="button" className={text.length > NAME_ROW ? 'words two' : 'words'} disabled={!nameable} onClick={openName}
+            aria-label={`真名還差 ${text.filter((c) => !c.known).length} 個字${nameable ? '，點這裡喊出真名' : ''}`}>
+            {text.map((c, i) => <b key={i} className={c.known ? 'known' : ''}>{c.known ? c.char : ''}</b>)}{nameable && <em>點空格，喊出真名</em>}</button>
+          <VitalBar compact state="true" value={foe.hp - bars.foeHp} before={foe.hp - was.foeHp} max={foe.hp} /></div>
+      </div>
+      {!intro && !over && !playing && <p key={warning} className={intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{warning}{bonus && <small>{bonus}</small>}
+        {(bars.burn > 0 || bars.chill > 0) && <small className="lingering">
+          {[bars.burn ? '餘火 ' + bars.burn + ' 題' : '', bars.chill ? '冰霜減傷 ' + bars.chill + ' 次' : ''].filter(Boolean).join(' · ')}</small>}</p>}
+      {!over && <small className="exam">{gradeLabel(gradeOf(q.id) ?? questions.depth)}</small>}
+    </>
+  );
+}
