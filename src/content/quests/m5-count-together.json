@@ -200,6 +200,20 @@
         "莫里把袋子重新理過了。越是不好的消息，他就放得越上面，要先送。",
         "袋口綁著一張小紙條，畫了一張皺著眉頭的臉，和一個往上的箭頭。"
       ]
+    },
+    {
+      "object": "sign",
+      "talk": [
+        "「無聲穀窖。往南，七井礦場。」底下多掛了一塊木板，上山的人遠遠就看得見，還剩多少麥子，是誰數的，是誰對的。",
+        "木板最下面有一行字，是達克請米菈寫的：「投票以前，先問懂的人。」"
+      ]
+    },
+    {
+      "object": "day-board",
+      "talk": [
+        "木板搬到石門外面去了。牆上留著一塊方方的印子，比旁邊白一點。",
+        "有人在印子裡畫了一個箭頭，寫著：「要看數目，請往外走。」"
+      ]
     }
   ],
   "nodes": {
@@ -634,8 +648,8 @@
     "b23": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "有人把通風井蓋住了，我們去看看。你的頭現在還會不會痛？跟我說實話。",
-      "en": "Something is on the air hole. Let us go and see. Does your head still hurt? Tell me the truth.",
+      "text": "我們去把通風井打開。你會不會頭痛？跟我說實話。",
+      "en": "We must open the air hole. Does your head hurt? Tell me the truth.",
       "listen": "truth",
       "next": "b23b"
     },

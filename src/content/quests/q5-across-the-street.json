@@ -13,7 +13,7 @@
   "giver": "約瑟",
   "note": "山上來了一個老人，河邊來了一個女孩，都說要替對門村領麥子。全王國只有一個對門村，葛蘭得先查清楚，才好發麥子。",
   "needs": [
-    "done:m5-count-together"
+    "done:m5-why-not-grab"
   ],
   "cast": {
     "joseph": "約瑟",
