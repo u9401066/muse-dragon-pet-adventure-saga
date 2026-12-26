@@ -1,0 +1,768 @@
+{
+  "questId": "m4-twelve-years",
+  "title": "老先生背箱子走了十二年",
+  "curriculum": [
+    "國 Ab-II-2",
+    "國 Ab-II-6",
+    "國 Ab-II-7",
+    "國 Ad-II-1",
+    "國 Be-II-3"
+  ],
+  "grade": 4,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "練字的老先生",
+  "note": "老先生說他在桌子底下學會認字。他床底下有一個舊箱子，背帶磨得好薄，好像走過很遠的路。",
+  "needs": [
+    "done:m4-same-word"
+  ],
+  "cast": {
+    "paper-boy": "小學徒",
+    "old-penman": "練字的老先生",
+    "apprentice": "諾拉",
+    "man": "擺攤的爸爸",
+    "woman": "擺攤的媽媽",
+    "elder": "寄信的大嬸",
+    "shipwright": "左岸的村長",
+    "old-courier": "右岸的村長"
+  },
+  "beats": [
+    {
+      "object": "old-penman",
+      "at": "a01",
+      "until": "b01",
+      "objective": "今晚練完字，請老先生說從前的事"
+    },
+    {
+      "object": "old-case",
+      "at": "b01",
+      "until": "c01",
+      "objective": "他的舊箱子還在。打開來看看"
+    },
+    {
+      "object": "parcel-desk",
+      "at": "c01",
+      "objective": "爸爸回信了。上樓拿信"
+    }
+  ],
+  "changes": [
+    {
+      "object": "old-case",
+      "talk": [
+        "箱子又推回床底下了。背帶上多了一小塊新補的皮，縫得很密，是老先生自己縫的。"
+      ]
+    },
+    {
+      "object": "old-penman",
+      "talk": [
+        "你爸爸說得對，代筆是要收錢的。你那一枚，我收在箱子裡。",
+        "寬邊留了沒有？……好，寄吧。"
+      ]
+    },
+    {
+      "object": "parcel-desk",
+      "talk": [
+        "桌上多了一塊小木牌：「寄給燭匠家的信，請放這邊。」是小學徒做的，「燭」寫錯了一筆，他自己又改回來了。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "箱子就放在燈旁邊，還沒有打開。你一邊洗筆一邊看它，水都灑到桌上了。老先生拿布把水吸乾，說，要聽故事，先把筆洗好。",
+      "en": "The old case is by the lamp. You wash your pen first.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你三兩下洗好，搬了木箱坐在他旁邊。樓梯口的小龍也往下挪了一階。牠還是不肯過來，可是牠很愛聽故事。",
+      "en": "You sit down. The dragon wants to hear the story, too.",
+      "listen": "story",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "你把眼睛閉起來。你今天五歲，你坐在一張桌子底下。",
+      "en": "Close your eyes. You are five. You sit under a table.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你閉上眼睛。他的聲音很低，很慢，像有人在黑黑的地方幫你點起一盞燈。",
+      "en": "You close your eyes. You listen to his voice.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "代書攤的桌子底下",
+      "text": "你五歲，坐在桌子底下。\n\n桌子擺在城門邊，上面蓋一塊藍布，布垂下來，像一間小房子。爸爸坐左邊，媽媽坐右邊，你坐在他們的腳中間。這張桌子叫代書攤，城裡不會寫字的人，要寄信，要寫狀子，要記帳，都來這裡，請你爸爸媽媽幫他們寫。一封信收兩枚銅板。付不出來的，拿兩顆蛋也可以。\n\n你看不見客人的臉，只看得見鞋子。\n\n有一雙鞋沾滿泥巴，走到桌子前面，站了一下，又走開，走開又回來。你知道，這是有話不敢說的人。有一雙小小的紅鞋一直跳，這是要寫信給阿嬤討糖吃的。還有一雙鞋，鞋尖對著鞋尖，靠得緊緊的，有水一滴一滴掉在上面。那天沒有下雨。\n\n掉眼淚的鞋子來了，媽媽的聲音就會變得很輕。她先問：「你要跟他說什麼？」等客人說完，爸爸才開始寫。寫完了，爸爸一定從頭到尾念一遍，念給客人聽，然後問一句：「這樣寫，是不是你的意思？」\n\n客人說是，信才可以封起來。客人說不是，爸爸就重寫，不多收錢。\n\n你就是這樣學會認字的。太陽晒在桌子上，光從木板的縫漏下來，也從紙的背後透下來。你抬起頭，看見一個一個字，全部是反過來的。你一邊聽爸爸念，一邊用手指頭在地上跟著畫。所以你四歲會寫的第一個字是反的，寫了整整一年，才有人發現。\n\n有一次，那雙掉眼淚的鞋子又來了。房東說她家欠了半年的房租，要把他們一家七口趕出去。她說她每個月都付了，可是她不識字，不知道怎麼說才有人相信。\n\n爸爸請她把家裡有字的紙全部拿來。她抱來一個餅乾盒，裡面有藥單，有包糖的紙，最底下，壓著六張小小的收條。她一直以為那是房東送的月曆。\n\n爸爸寫了一封很短的信，把六張收條的日期一行一行抄上去，一個字都沒有寫錯。念給她聽，她說是。\n\n三天後，那雙鞋子又來了。這一次，鞋尖朝著外面，走路的時候是跳著來的。她在桌上放了一籃子蛋，放得太急，破了一顆，蛋黃從木板的縫裡流下來，剛好滴在你的鼻子上。\n\n「所以我從小就知道，」老先生的聲音說，「寫對一封信，可以留住一間房子。」",
+      "glossary": [
+        {
+          "word": "狀子",
+          "meaning": "告訴官府「事情是怎樣」的文件"
+        },
+        {
+          "word": "房東",
+          "meaning": "把房子租給別人住的人"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你摸摸自己的鼻子。乾的。可是你真的差一點聞到蛋的味道。",
+      "en": "You touch your nose. There is no egg on it.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "眼睛不要打開。桌子外面，又來了一個人。",
+      "en": "Keep your eyes closed. Someone is coming.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "是一雙布鞋，鞋面補了又補，鞋帶綁了兩個結。她站了很久，才把銅板放在桌上，叮、叮，兩聲。",
+      "en": "You see old shoes. She puts two coins on the table.",
+      "listen": "shoes",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "妳要寫給誰？",
+      "en": "Who is the letter for?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "寫給我兒子。他去山上搬石頭，兩年了。就寫……家裡的母雞下蛋了。",
+      "en": "For my son. Tell him, \"Our hen has some eggs.\"",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "還有呢？",
+      "en": "And what else?",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "沒有了。這樣就好。",
+      "en": "Nothing else.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "她嘴巴說沒有了，鞋子卻沒有要走。你在桌子底下急得要命。她明明是想他，為什麼不說？你拉拉爸爸的褲管，爸爸彎下腰來。",
+      "en": "She misses her son. But she does not say it.",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "你是五歲的他。你要跟爸爸說什麼？",
+      "options": [
+        {
+          "text": "幫她加一句「我好想你」，她不好意思說",
+          "next": "a13"
+        },
+        {
+          "text": "照她說的寫，旁邊多留一點白",
+          "next": "a15"
+        }
+      ]
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "man",
+      "text": "這句話是我們猜的，她沒有說。別人的信，我們不可以自己加，也不可以自己減。",
+      "en": "We only guess that. We cannot add words to her letter.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "爸爸把紙往旁邊挪了一點，邊上留了好寬好寬的一條。「她兒子要是看得懂母雞，」他說，「就會寫回來。」",
+      "en": "Dad leaves a wide white space on the side.",
+      "next": "a17"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我也這樣想。別人的信，不可以自己加，也不可以自己減。",
+      "en": "I think so, too. We cannot change her letter.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "爸爸在紙邊留了好寬好寬的一條白。「她兒子要是看得懂母雞，」他說，「就會寫回來。」",
+      "en": "Dad leaves a wide white space on the side.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "信寄出去了。過了一個多月，有一天，信真的回來了。可是送信的人在路上被狗追，信撕成了好幾片，裝在帽子裡。",
+      "en": "The answer comes back. But a dog has torn it.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "smile",
+      "text": "你手小，你來拼。",
+      "en": "Your hands are small. You can fix it.",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "左邊是媽媽的信，右邊的寬邊有兒子寫回來的字。照順序拼好，信才念得通。",
+      "title": "媽媽的信和兒子的回話",
+      "cols": 1,
+      "pieces": [
+        "兒子，家裡的母雞下蛋了，",
+        "一天一個，我都有留著。",
+        "（寬邊）阿母，留那麼多，",
+        "我要吃到什麼時候？過年",
+        "我回去幫妳吃。妳叫牠",
+        "慢慢下，等我。"
+      ],
+      "explanation": "媽媽從頭到尾只說母雞，兒子也只說蛋。可是他答應過年要回家，還要母雞等他。兩個人都沒有寫「我想你」，兩個人都看懂了。",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "你把信從頭念到尾，念給那雙布鞋聽。念完了，桌子外面好安靜。然後那雙鞋的鞋尖，一下子踮起來了。",
+      "en": "You read it to her. She stands on her toes.",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "smile",
+      "text": "他說他要回來！他說他要回來吃蛋！",
+      "en": "He is coming home! He will eat the eggs!",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "narration",
+      "text": "你睜開眼睛，還是在地窖裡。燈芯燒短了，老先生的手放在膝蓋上，一動也不動，好像他也剛剛從桌子底下爬出來。",
+      "en": "You open your eyes. You are in the cellar again.",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那隻母雞後來有沒有等他？",
+      "en": "Did the hen wait for him?",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "line",
+      "speaker": "old-penman",
+      "expr": "smile",
+      "text": "有。牠比誰都胖。",
+      "en": "Yes. It was very fat.",
+      "next": "a24"
+    },
+    "a24": {
+      "type": "narration",
+      "text": "這是小龍第一次跟老先生說話。說完，牠好像嚇到自己，又縮回去了。",
+      "en": "The dragon talks to him for the first time.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第二天晚上，你一下樓梯就去看那個箱子。老先生把扣子打開，卡、卡，蓋子掀起來，一股舊舊的味道跑出來，像很久沒有人住的房間。",
+      "en": "The next night, he opens the old case.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "裡面有一把尺，一把小刀，兩雙鞋。鞋底都磨穿了，從裡面看得到外面。你把手伸進去，手指頭從破洞裡跑出來，跟你打招呼。",
+      "en": "Inside there are two old shoes with big holes.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "蓋子的裡面，有一塊顏色比較淺，好像從前寫過名字，被磨掉了。你湊近去看，老先生的手剛好放在那裡，蓋住了。",
+      "en": "There was a name here before. His hand is on it now.",
+      "listen": "name",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "太久了，都磨掉了。……二十五歲那年，我背著它出門。你猜，我出去做什麼？",
+      "en": "I was twenty-five. I left home with this case. Guess why.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "去找母雞！",
+      "en": "To find the hen!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "去找錯字。",
+      "en": "To find wrong words.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "他說，爸爸媽媽一天寫二十封信，寫一輩子，也只能幫一座城門邊的人。可是全國每個村子都有帳簿、藥方、契約，抄來抄去，愈抄愈多錯。錯的字坐在那裡，沒有人去改。",
+      "en": "Every village had wrong words. Nobody fixed them.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "第一年冬天，我走到一個地方，兩個村子為了一條水圳，吵了五年。眼睛閉起來。這次你二十五歲，腳很痛。",
+      "en": "Two villages had a fight about water. Close your eyes again.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你的腳真的好像痛了起來。前面是一條乾乾的水圳，左岸站著一群人，右岸站著一群人，中間的水門上，掛了七把鎖。",
+      "en": "You stand by a dry water way. People are angry on both sides.",
+      "listen": "water",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "契約寫得清清楚楚，天旱的時候，水先給我們左岸！",
+      "en": "The paper says, water for the left side first!",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "胡說！我們的契約也清清楚楚，先給右岸！",
+      "en": "No! Our paper says, the right side first!",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "他們吵了五年。有人的田乾了，有人的倉庫半夜被燒了。兩個村長從小一起在圳裡抓青蛙，現在過橋的時候，一個看天，一個看地。",
+      "en": "They were friends once. Now they do not talk.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "你把兩張契約並排放好，看了又看。一樣的紙，一樣的條文，只差一個字。大家都等著你說誰對。",
+      "en": "The two papers are the same. Only one word is different.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "你沒有說。你背起箱子，去找當年寫契約的人。他已經過世了。他的孫女想了半天，說阿公有一張舊紙，拿去墊米缸，墊了三十年，米缸就不會晃了。",
+      "en": "You look for one more paper. It is under a rice jar.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "孫女說，阿公寫了一輩子契約，每次都寫三張，兩邊各一張，自己留一張。別人都笑他浪費紙。你聽了，心跳得好快。",
+      "en": "Her grandfather always wrote three. He kept one.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "你們兩個人一起推。米缸一歪，她用腳把紙勾出來，你趕快用背頂住。三粒米掉在你的脖子裡，涼涼的。",
+      "en": "You push the heavy jar. Some rice goes down your back.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "三份契約",
+      "text": "【左岸的一份】\n　　天旱的時候，水先放給左岸，放滿三天，再放給對岸。水門的鑰匙，兩村輪流保管，一年一換。\n　　（最後有一行小字：「原來那張契約給老鼠咬破了，照樣重抄。」）\n\n　　【右岸的一份】\n　　天旱的時候，水先放給右岸，放滿三天，再放給對岸。水門的鑰匙，兩村輪流保管，一年一換。\n　　（泡過水，日期和手印都糊掉了。）\n\n　　【米缸底下的一份】\n　　天旱的時候，水先放給右岸，放滿三天，再放給對岸。右岸的田高，水走得慢，所以讓它先走。水門的鑰匙，兩村輪流保管，一年一換。\n　　（最後有兩個手印，一大一小，旁邊寫著：「兩位村長都念過，說是。」）",
+      "glossary": [
+        {
+          "word": "契約",
+          "meaning": "兩邊說好以後寫下來的約定"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m4-twelve-years-p01-1",
+          "level": "retrieve",
+          "prompt": "三份契約裡，哪一份寫了「為什麼」要這樣放水？",
+          "choices": [
+            "左岸的一份，因為重抄過",
+            "右岸的一份，因為泡過水",
+            "米缸底下的一份，說田高水慢",
+            "三份都有寫，只是字很小"
+          ],
+          "answer": 2,
+          "explanation": "只有米缸底下那一份寫：「右岸的田高，水走得慢，所以讓它先走。」"
+        },
+        {
+          "id": "m4-twelve-years-p01-2",
+          "level": "infer",
+          "prompt": "左岸的契約為什麼會跟另外兩份不一樣？",
+          "choices": [
+            "左岸的村長半夜偷偷改過",
+            "右岸的人拿錯了別村的紙",
+            "寫契約的人一開始就寫錯",
+            "重抄的時候把右抄成了左"
+          ],
+          "answer": 3,
+          "explanation": "左岸那份有一行小字，說原來的被老鼠咬破，重新抄過。「左」和「右」長得很像，照著破掉的紙抄，很容易抄錯。"
+        },
+        {
+          "id": "m4-twelve-years-p01-3",
+          "level": "evaluate",
+          "prompt": "只看左岸和右岸這兩份，能不能知道誰對？",
+          "choices": [
+            "可以，看哪一份的紙比較乾淨就好",
+            "可以，右岸泡過水，所以比較舊",
+            "不行，兩份都可能有錯，要找別的證據",
+            "不行，因為契約上都沒有寫鑰匙給誰"
+          ],
+          "answer": 2,
+          "explanation": "兩份各說各話，一份重抄過，一份糊掉了，誰也不能證明自己沒有錯。所以他才要去找第三份。"
+        }
+      ],
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "你抱著那張紙跑回水圳。紙上還黏著三粒米。左岸的村長站在橋頭，兩隻手叉著腰。",
+      "en": "You run back with the third paper.",
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "shipwright",
+      "prompt": "左岸的村長說了三句話。哪一句站不住腳？拿一份契約給他看。",
+      "claims": [
+        {
+          "text": "這份契約是我爸爸留給我的，我一個字都沒有改過。"
+        },
+        {
+          "text": "從立約那天起，契約就寫水先放給左岸。",
+          "evidence": "third",
+          "reply": "這張比我的還舊……我爸爸的手印也在上面。那，是抄的時候抄錯了？五年，我們就為了一個抄錯的字？"
+        },
+        {
+          "text": "五年前大旱，我是照著契約去開水門的。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "left",
+          "title": "左岸的一份",
+          "quote": "水先放給左岸，放滿三天，再放給對岸。"
+        },
+        {
+          "id": "key",
+          "title": "鑰匙那一條",
+          "quote": "水門的鑰匙，兩村輪流保管，一年一換。"
+        },
+        {
+          "id": "third",
+          "title": "米缸底下的一份",
+          "quote": "右岸的田高，水走得慢，所以讓它先走。"
+        }
+      ],
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "橋上沒有人說話。你蹲下來，把左岸的契約鋪在膝蓋上，拿出小刀，刮掉「左」，寫上「右」。就這麼一個字。墨還沒有乾，兩個村長都來看。",
+      "en": "You fix one word. Both men come to look.",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "narration",
+      "text": "他們的頭快要碰到一起了，才發現對方就在旁邊。",
+      "en": "Then they see each other.",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "你的鬍子怎麼白了？",
+      "en": "Why is your beard white?",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "你害的。",
+      "en": "Because of you.",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "narration",
+      "text": "說完，兩個人都轉過去看水。七把鎖，一把一把打開了。水嘩啦啦往下衝，上面漂著一隻青蛙，誰也不知道牠在水門後面等了多久。",
+      "en": "They open the locks. The water runs. A frog comes, too.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "四千多個錯字",
+      "text": "老先生說，那天晚上兩個村子一起吃飯，桌子從左岸排到右岸，中間架在橋上。他坐在橋的正中間，左邊的人夾菜給他，右邊的人也夾菜給他，他吃到站不起來。\n\n他只改了一個字。一個字，就讓三百個人又坐在一起吃飯。\n\n「那天晚上我沒有睡，」他說，「我躺在別人家的稻草上想，全國還有多少個這樣的字，坐在那裡等人去改？」\n\n所以他沒有回家，背起箱子，繼續走。\n\n箱子裡有紙，有墨，有尺，裝滿了比小龍還重。第一年，背帶把他的肩膀磨破了，他就用袖子墊著。第二年不磨了，肩膀自己長出一層厚厚的皮。他一個村子一個村子走，到了就先問，有沒有舊的簿子？人家請他吃飯，他說等一下，先看簿子。有的人不高興，說外地來的，憑什麼說我們寫錯了？他也不吵，把箱子放下來，坐在門口，一直坐到人家把舊簿子拿出來，兩本放在一起，讓他們自己看。\n\n下大雪的時候，他把簿子包在自己的衣服裡，讓自己的背去淋雪。他說背溼了會乾，字溼了就沒有了。\n\n他走了十二年。\n\n一座橋的牌子，把能過三輛車寫成能過八輛車，他趕在秋收以前改掉了。一個孩子出生的那天，簿子上少寫了一筆，長到十歲還不能上學，他陪那個孩子去改，那個孩子一路牽著他的袖子。有一座燈塔的簿子，把潮水來的時間抄晚了一個鐘頭，他連夜划船過去，划到手掌都破了。\n\n最嚴重的是一個山腳下的鎮。那年冬天大家都咳嗽，藥方上寫，一天三匙。抄藥方的人累了，把「匙」抄成了「碗」。一天三碗。等他走到的時候，鎮上一半的人都躺在床上起不來。\n\n「他們好了嗎？」你問。你的聲音有一點抖。\n\n「好了。我們燒了六天的水，一個一個餵。」他說，「有一個跟你差不多大的女孩，一直到第六天才睜開眼睛，她說的第一句話是，藥好難喝。」\n\n從那天起，他定下一個規矩，叫「先核對，再抄，再用」。抄藥方以前，先找原來的那張來對；抄完了，再對一次；兩次都對，才可以拿去用。他一個鎮一個鎮去講，講到嗓子啞了，就用寫的。一直到今天，全國沒有人再因為抄錯藥方生病。\n\n你想起來了。你家巷口的藥鋪，牆上就貼著這三句話。你從小看到大，還以為它本來就在那裡，跟牆壁一樣。\n\n「那十二年，一共四千一百零六個字。」老先生說，「你隨便問，我都記得。」\n\n「第一百個。」\n\n「『鹽』。寫成了『監』。有個人因為這樣去坐了兩天牢。」\n\n「第兩千個！」\n\n「一個女孩的名字，叫小晴，晴天的晴。寫成了眼睛的睛。她說沒關係，我說有關係。」\n\n你問了十幾個，他全部答得出來，沒有想，也沒有停。你愈問愈小聲。你想起自己連昨天早餐吃什麼都忘了。\n\n小龍在樓梯口也問了一個：「有沒有把『龍』寫錯的？」\n\n「有兩個。」老先生說，「有一個寫成了『籠』。那家人嚇壞了，因為簿子上寫，山上飛來一個籠子。」\n\n小龍非常不高興，牠說牠一點都不像籠子。\n\n最後你問他，那四千多個字，每一個都改回來了嗎？\n\n老先生把鞋子放回去，尺放回去，蓋子蓋好，扣子扣起來，卡、卡。\n\n「差一個。」他說。",
+      "glossary": [
+        {
+          "word": "核對",
+          "meaning": "拿原來的那一份，一個字一個字比對"
+        }
+      ],
+      "next": "b23"
+    },
+    "b23": {
+      "type": "narration",
+      "text": "你還想問是哪一個，他已經把箱子推回床底下，說很晚了，叫你回去睡覺。樓梯口的小龍也睡著了，嘴巴開開的。",
+      "en": "You want to ask more. But it is very late.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "四月了，溪邊的樹長出新葉子。這天早上，小學徒在院子裡大喊，一路從門口喊到地窖。",
+      "en": "It is April. The small boy is shouting.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "excited",
+      "text": "信！你家的信！驢子沒有吃掉！",
+      "en": "A letter! It is from your home! The donkey did not eat it!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "收信的桌子上放著一個小布包。你一層一層打開，裡面有一枝新蠟燭，一張摺成四摺的畫，還有你自己寄出去的那封信。",
+      "en": "There is a candle, a picture, and your own letter.",
+      "listen": "candle",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "信被退回來了嗎？你的心往下沉。你趕快翻過來看，才看見你留的那條寬邊上，歪歪地寫了幾行字，還有一個沾到蠟的大拇指印。",
+      "en": "Your letter came back! But there are new words on the side.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "是爸爸的字。爸爸點街燈，很會做蠟燭，可是一年寫不到三次字，每個字都大得像在走路。他寫的是：",
+      "en": "It is from Dad. His words are very big.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "「老大，你請人代筆，要記得給人家錢。」",
+      "en": "\"Did you ask someone to write this? Please pay him.\"",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你看了三遍才看懂。爸爸以為這封信不是你寫的！他以為你花錢請了一位很會寫字的人！",
+      "en": "Dad thinks you did not write it!",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你抱著信在地上打滾，笑到小學徒以為你肚子痛，跑去找海瑟來。媽媽在下面接了一行小字：「我跟他說是你寫的，他不信。衣服夠不夠？」",
+      "en": "You laugh and laugh. Mom wrote, \"I told him. It is yours.\"",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "那張畫是露露畫的。一條小龍坐在桌子前面，嘴巴咬著一枝筆，桌上有一張紙，寫滿了「不不不不不」。你只在信上提過一次，她就記得了。",
+      "en": "Lulu drew a dragon with a pen.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "是我！我在寫字！我寫得好快！",
+      "en": "It is me! I am writing very fast!",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "希爾薇也來看。她看你那封信，看得比爸爸的回信還久，手指停在最旁邊的一個字上，沒有摸，只是停在那裡。",
+      "en": "Sylvie looks at your letter for a long time.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你的字真的變了好多。……那位先生，姓什麼？",
+      "en": "Your words are so good now. What is his name?",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "你張開嘴巴，才發現自己不知道。你們認識快一個月了，你從來沒有想到要問。",
+      "en": "You do not know. You never asked him.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "下次問問看，好嗎？",
+      "en": "Ask him next time, will you?",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "你說好。可是你手上抓著爸爸的信，腳已經往地窖跑了，跑到一半，就把這件事忘得乾乾淨淨。",
+      "en": "You say yes. But you run away and forget.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "你在院子裡撞到諾拉，紙飛了一地。你一邊幫她撿，一邊把這兩天聽到的故事全部倒出來，說到有個鎮，一天三匙的藥……",
+      "en": "You tell Nora the story. \"A town took medicine ...\"",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "抄成了三碗。……抄成了三碗。燒了六天的水。",
+      "en": "Three bowls. They boiled water for six days.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "你停下來。你還沒有說到六天。",
+      "en": "You did not tell her about the six days.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "surprised",
+      "text": "我、我聽人家說的。很多人都知道。走廊要靠右邊走！",
+      "en": "I ... I heard it before. Many people know it.",
+      "listen": "people",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "她抱著紙跑掉了。她自己跑在左邊。",
+      "en": "She runs away, on the left side.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "narration",
+      "text": "白天的地窖，老先生本來在睡覺。你站在床邊，忍了三分鐘，還是忍不住，把信伸到他的鼻子前面。",
+      "en": "He is sleeping. You cannot wait.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "他坐起來，把信拿遠一點看。看到「要記得給人家錢」，他愣了一下，然後笑了。他先是肩膀在笑，後來整張床都在笑，笑到咳嗽，笑到拿袖子擦眼睛。",
+      "en": "He reads it. He laughs until he cries.",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "line",
+      "speaker": "old-penman",
+      "expr": "smile",
+      "text": "你爸爸說得對。代筆，一封兩枚銅板。",
+      "en": "Your dad is right. One letter, two coins.",
+      "next": "c24"
+    },
+    "c24": {
+      "type": "narration",
+      "text": "你真的從口袋裡找出銅板，可是只剩一枚。他想了想，把那一枚收下，很慎重地放進箱子裡，說這是他好多年來，第一次賺到寫字的錢。",
+      "en": "You have only one coin. He takes it with a smile.",
+      "listen": "coin",
+      "next": "c25"
+    },
+    "c25": {
+      "type": "narration",
+      "text": "他笑完，把信又看了一遍，看的是中間的寬邊。看著看著，他用手指把紙角壓平，壓了好久。",
+      "en": "He looks at the white side again. He is quiet.",
+      "next": "c26"
+    },
+    "c26": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "有人回信，真好。",
+      "en": "It is good to get an answer.",
+      "next": "c27"
+    },
+    "c27": {
+      "type": "narration",
+      "text": "那天下午你寫了回信。你跟爸爸說，代筆的錢付了。你跟媽媽說，衣服夠。然後你想告訴他們，老師是什麼樣的人。",
+      "en": "You write back. You want to tell them about your teacher.",
+      "next": "ch02"
+    },
+    "ch02": {
+      "type": "choice",
+      "prompt": "有好多可以寫。你最想先告訴他們哪一件事？",
+      "options": [
+        {
+          "text": "他救過一個鎮，巷口藥鋪的規矩就是他定的",
+          "next": "c28"
+        },
+        {
+          "text": "他從來沒有笑過你，寫壞了也不罵你",
+          "next": "c29"
+        }
+      ]
+    },
+    "c28": {
+      "type": "narration",
+      "text": "你寫：媽媽，妳去買藥的時候，看看牆上那三句話，那是我的老師說的。寫到這裡，你自己先坐直了，好像他就在旁邊看。",
+      "en": "You write, \"My teacher made that rule on the wall.\"",
+      "next": "c30"
+    },
+    "c29": {
+      "type": "narration",
+      "text": "你寫：我寫壞了一百張，他也沒有罵我一次。他說我的手只是比我慢一天。寫到這裡，你停下來，把這句話又看了一遍。",
+      "en": "You write, \"I made mistakes. He was never angry.\"",
+      "next": "c30"
+    },
+    "c30": {
+      "type": "narration",
+      "text": "信的最後，你想了很久，把最好的一句話放在那裡。寫完，你念了一遍給小龍聽。小龍說，那你見過很多人嗎？你說，很多。",
+      "en": "You write the best line at the end.",
+      "next": "c31"
+    },
+    "c31": {
+      "type": "narration",
+      "text": "你還沒有把信封好，窗戶外面有人大叫。接著是第二個，第三個，學徒們從溪邊跑回來，圍裙飛得好高。",
+      "en": "Then someone shouts outside. The young workers are running!",
+      "next": "c32"
+    },
+    "c32": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "surprised",
+      "text": "碎皮堆！碎皮堆站起來了！它還會叫！",
+      "en": "The old skins! They are standing up! They can talk!",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "best-teacher",
+      "title": "你在信上寫：他是我見過最了不起的人",
+      "entry": "老師的爸媽以前擺代書攤，他從小坐在桌子底下，看人哭著來、笑著走。長大以後，他背著箱子走了十二年，改掉四千多個錯字，還救了一個鎮。爸爸看了我的信，以為是請人寫的，叫我要付錢。我把口袋裡的最後一枚銅板付給老師了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "plum-braid"
+        }
+      ]
+    }
+  }
+}

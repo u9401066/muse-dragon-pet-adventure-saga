@@ -42,6 +42,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m3-walking-griffin","zone":"chime-watch","title":"走路的獅鷲"},
   {"id":"m3-what-to-write","zone":"crossroads-inn","title":"路牌上該寫什麼"},
   {"id":"m4-same-word","zone":"parchment-mill","title":"地窖的老先生只寫一個字"},
+  {"id":"m4-twelve-years","zone":"parchment-mill","title":"老先生背箱子走了十二年"},
   {"id":"m5-airing-day","zone":"sealed-library","title":"搶救書庫的舊書"},
   {"id":"m5-average-sixteen","zone":"silent-granary","title":"平均十六袋"},
   {"id":"m5-back-of-the-slip","zone":"thunder-cliff","title":"天氣籤的背面"},
