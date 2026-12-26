@@ -8,6 +8,7 @@ import { sound } from './audio.ts';
 import { content } from './content.ts';
 import { openBackend, SLOTS } from './storage.ts';
 import type { Slot } from './Title.tsx';
+import { thoughts } from './thoughts.ts';
 import { voice } from './voice.ts';
 
 /** given：由外層提供存檔位置（Muse space）；沒有就自動選帳號或瀏覽器 */
@@ -36,7 +37,7 @@ export function useShelf(given: Backend | undefined) {
   return {
     backend, slots, error, book, save, refresh,
     list: () => void list(backend!),
-    remove: (slot: number) => void backend!.remove(slot).then(() => list(backend!), () => setError(true)),
+    remove: (slot: number) => { const s = slots?.[slot]; void backend!.remove(slot).then(() => { if (s && 'save' in s) thoughts.forget(s.save.sync.book); return list(backend!); }, () => setError(true)); },
     open: (slot: number, data: SaveData) => { book.current?.close(); book.current = new Book(backend!, slot, data, content, refresh); },
     close: () => { book.current?.close(); book.current = null; void list(backend!); },
     act: (a: GameAction): Result => { const r = book.current!.act(a); sound.cue(a.type, r); return r; },

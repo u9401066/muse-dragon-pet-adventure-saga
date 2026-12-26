@@ -266,3 +266,10 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .recall .name-grid { display: flex; justify-content: center; gap: 10px; margin: 10px 0 14px; } .recall .name-grid > * { width: 56px; height: 56px; font: 700 30px/52px var(--kai); color: var(--ink); background: #fffaea; border: 1.5px dashed #a47237; border-radius: 4px; padding: 0; } .recall .tiles { display: flex; margin-bottom: 14px; }
 .write input, .write textarea { width: 100%; padding: 8px 12px; font: 700 20px/1.7 var(--kai); color: var(--ink); background: #fffaea; border: 1.5px solid #79502b; border-radius: 6px; resize: none; }
 .sheet.part .slip { display: block; width: min(300px, 80%); margin: 14px auto; transform: rotate(-1.5deg); }
+
+/* 想一想 */
+.ponder p, .ponder blockquote { white-space: pre-line; } .ponder .sample { margin: 0 0 12px; line-height: 1.85; } .ponder .why b, .ponder .name, .mine small { display: block; } .ponder blockquote { margin: 8px 0 14px; } .ponder .name { color: var(--red); font-size: calc(17px * var(--t)); }
+.puzzled { display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 14px; padding: 12px; background: #fff8e4; border: 1.5px solid #a47237; border-radius: 8px; } .puzzled p { flex: 1; margin: 0; font: calc(19px * var(--t))/1.75 var(--kai); } .puzzled .face { width: 56px; height: 56px; }
+.ponder .row { margin-top: 8px; } .mine { overflow-wrap: anywhere; } .mine small { font: 14px var(--sans); color: var(--soft); }
+/* 小標籤到了六個，一排放不下，字會被拆成直的：改排兩列 */
+.jumps:has(:nth-child(6)) { display: grid; grid-template-columns: repeat(3, 1fr); }

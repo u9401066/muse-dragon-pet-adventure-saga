@@ -15,6 +15,8 @@ import { evidenceOf, stateOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
 import { heardIn, missedIn, quests, readings, scriptOf, scripts, tales, zones } from './content.ts';
 import { retell } from '../engine/retell.ts';
+import { dragonSpeaks, ponderings, type Pondering } from '../engine/ponder.ts';
+import { PonderPage, PonderShelf, ponders } from './Ponder.tsx';
 import { Retelling } from './Retelling.tsx';
 import { walked } from './road/walk.ts';
 import { Page, Reading } from './StoryPanel.tsx';
@@ -30,15 +32,17 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   const [proof, setProof] = useState<ReturnType<typeof evidenceOf>[number] | null>(null);
   const [open, setOpen] = useState<Text | null>(null);
   const [again, setAgain] = useState<string | null>(null);
+  const [think, setThink] = useState<Pondering | null>(null);
   const { progress } = save;
   if (open) return <Reading key={open.readingId} keep={open.readingId} node={open} found={open.found} translation={open.translation} known={finished(open, progress)} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => setOpen(null)} />;
 
   if (again) return <Retelling story={scriptOf(again)} told={retell(scriptOf(again), progress.story[again])} done="闔上這一篇" onClose={() => setAgain(null)} />;
+  if (think) return <PonderPage of={think} book={save.sync.book} speaks={dragonSpeaks(progress)} onClose={() => setThink(null)} />;
   if (proof) return <Page node={proof} done="夾回去" onDone={() => setProof(null)} />;
 
   const { fresh, read } = shelf(readings.filter((r) => !isSea(r)), save.player.grade, progress), sea = seaOpen(progress) ? shelf(readings.filter(isSea), save.player.grade, progress) : undefined;
   const done = [...read, ...(sea?.read ?? [])];
-  const proofs = tab === 'finds' ? evidenceOf(scripts, progress) : [], clues = tab === 'finds' ? cluesOf(progress) : [];
+  const proofs = tab === 'finds' ? evidenceOf(scripts, progress) : [], clues = tab === 'finds' ? cluesOf(progress) : [], thinks = tab === 'finds' ? ponderings(ponders, progress) : [];
   const people = quests.flatMap((x) => (x.remembers && stateOf(x, progress) === 'done' ? [x.remembers] : []));
   const stamps = stations.filter((s) => save.progress.flags.includes(stampOf(s.id)));
   const roads = walked(progress.roads);
@@ -52,7 +56,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   );
   if (tab === 'tasks') return <Leaf head={head}><Tasks save={save} here={here} onLead={onLead} reread={reread} listen={listen} /></Leaf>;
   return <section className="sheet">{head}
-    <Jumps list={[['clue', '線索', clues.filter((c) => !c.answer).length], ['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['proof', '證物', proofs.length], ['foes', '失名者', 0], ['road', '足跡', 0]]} />
+    <Jumps list={[['clue', '線索', clues.filter((c) => !c.answer).length], ['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['proof', '證物', proofs.length], ...(thinks.length ? [['think', '想一想', 0] as const] : []), ['foes', '失名者', 0], ['road', '足跡', 0]]} />
     <div className="scroll">
       <Clues list={clues} />
       <h3 id="to-found">撿到的文字</h3>
@@ -65,6 +69,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       <h3 id="to-proof">證物</h3>
       <p className="soft">{proofs.length > 0 ? '讀過的信、帳本和抄件都收在這裡。有人說的話和它對不上的時候，再拿出來看。' : '還沒有證物。讀過的信和帳本會收在這裡。'}</p>
       {proofs.map((n) => <button key={n.title} type="button" className="found" onClick={() => setProof(n)}><span><b>{n.title}</b></span><span>{n.text.replaceAll('\n', ' ').slice(0, 34)}……</span></button>)}
+      <PonderShelf list={thinks} onOpen={setThink} />
       <h3 id="to-foes">失名者圖鑑{metFoes(progress).length > 0 && <small>　{metFoes(progress).length} 種</small>}</h3>
       <FoeBook progress={progress} />
       <h3 id="to-road">走過的地方</h3>

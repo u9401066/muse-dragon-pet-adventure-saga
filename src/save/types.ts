@@ -215,7 +215,8 @@ export interface SaveData {
   };
   /** 對應 DB saves 列，寫入帶 baseRev 裁決（SPEC §2.17） */
   /** batches：最近結算過的動作批號，重送時用來避免重複給獎勵 */
-  sync: { rev: number; updatedAt: string; deviceId: string; batches: string[] };
+  /** book：這本書自己的代號，隨機產生。只存在這臺裝置的東西靠它認書；舊存檔打開時補上 */
+  sync: { rev: number; updatedAt: string; deviceId: string; batches: string[]; book: string };
 }
 
 /** 新手存檔預設值（dev-saves/newbie.json 與此對齊） */
@@ -272,6 +273,6 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
     workXpLog: [],
     daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false },
     settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', encounters: true, autoSkills: true, text: 'medium', pace: 'line' },
-    sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [] },
+    sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [], book: '' },
   };
 }

@@ -61,6 +61,7 @@
 - [docs/growth.md](docs/growth.md)：希爾薇與幼龍的升級、技能與數值
 - [docs/dragon-moments.md](docs/dragon-moments.md)：幼龍夥伴的時刻，首批文本與觸發條件（草稿，含劇情祕密）
 - [docs/dragon-lineage.md](docs/dragon-lineage.md)：冒險的龍與龍巢的龍怎麼分存檔、高年級跳卷盤點（提案，含劇情祕密）
+- [docs/reflect.md](docs/reflect.md)：手札「想一想」的資料格式，以及孩子寫的字存在哪裡、誰不可以讀（含劇情祕密）
 - [docs/clues.md](docs/clues.md)：手札的線索頁怎麼寫、支線什麼時候升成主線
 - [docs/style.md](docs/style.md) — **風格準則：中古世紀奇幻文學**，劇本、怪物、美術都以此為準
 - [docs/ui-kit.md](docs/ui-kit.md) — 經驗條等介面元件清單（給 Codex）
