@@ -4429,6 +4429,12 @@
 - 衣著：洗舊的城裡人長外套，扣子每一顆都不一樣，拿一根竹拐杖
 - 地圖：不上地圖，只有臺詞（先借用 `elder`）
 - 外觀：`a dignified old townsman in his seventies, broad face with heavy eyelids, neatly trimmed white beard, a well-worn long town coat with mismatched buttons, leaning on a bamboo cane`
+### 銅鍋鎮的老鐵匠 `kettle-smith`
+〈衡塔〉。跟女婿吵架又搬回來的老鐵匠，把一把鎖改成三把。七十二歲，男，1.68 公尺。
+- 臉與髮：四方臉，眉毛燒掉半邊，鬍子剪得很短
+- 衣著：舊皮圍裙，袖子捲到手肘，腰上掛一把小鎚子
+- 地圖：不上地圖，只有臺詞（先借用 `smith`）
+- 外觀：`a stubborn old coppersmith-blacksmith of seventy-two, square face, one eyebrow half singed off, short-cropped grey beard, worn leather apron, sleeves rolled to the elbows, a small hammer hanging at his belt`
 ### 煮湯的太太 `queue-cook`
 〈衡塔〉。在隊伍旁邊煮湯的人。五十歲，女，1.60 公尺。
 - 臉與髮：紅臉頰，頭髮用一根小木棒固定
