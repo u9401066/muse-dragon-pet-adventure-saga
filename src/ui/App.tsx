@@ -6,7 +6,7 @@ import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
 import { type Encounter, RoadWatch } from '../../assets/battle/encounters/road.ts';
 import { QuestBanner, SaveMark } from '../../assets/ui/kit.tsx';
 import { RoadEncounter } from '../../assets/battle/encounters/RoadEncounter.tsx';
-import { REGALIA } from '../../assets/battle/worn/regalia.ts';
+import { REGALIA } from '../engine/regalia.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { Question, Zone, ZoneObject } from '../content/schema.ts';
 import { absent } from '../engine/company.ts';

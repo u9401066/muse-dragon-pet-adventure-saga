@@ -3,7 +3,7 @@
  * 動作只說「做了什麼」，獎勵一律在這裡計算；試玩版在頁面執行，
  * 正式版由 server action 以同一個函式重算，不採信前端的數字（SPEC §5）。
  */
-import { REGALIA, regaliaState } from '../../assets/battle/worn/regalia.ts';
+import { REGALIA, regaliaState } from '../engine/regalia.ts';
 import type { Foe, GearSet, Haggle, Item, Shop } from '../content/schema.ts';
 import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';

@@ -1,5 +1,5 @@
 /** 裝備能力：把身上的裝備加總成一組數值（純函式，docs/items.md） */
-import { regaliaGuard } from '../../assets/battle/worn/regalia.ts';
+import { regaliaGuard } from './regalia.ts';
 import type { Curse, Gear, GearSet, Item, Perk } from '../content/schema.ts';
 import { SLOTS, type SaveData } from '../save/types.ts';
 import { sylvieSkills } from './skilltree.ts';

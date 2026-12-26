@@ -1,4 +1,4 @@
-import { aroundGate } from '../../assets/maps/castle-turn/avenue.ts';
+import { aroundGate } from './avenue.ts';
 /**
  * 能走進去的王國：由全圖的同一份地理（kingdom-shape.json）算出河岸、路面、山腳與森林。
  * 單位與全圖座標相同，存檔、任務與經緯度都照用；畫面把一單位放大成 SCALE 像素。

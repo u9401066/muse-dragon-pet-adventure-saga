@@ -1,5 +1,5 @@
 /** 內容載入：JSON 經 Zod 驗證後才進遊戲。地圖與物品一開始就在，劇本與題庫由 packs.ts 分包加入 */
-import { REGALIA, regaliaTrial } from '../../assets/battle/worn/regalia.ts';
+import { REGALIA, regaliaTrial } from '../engine/regalia.ts';
 import { chapters as listed, roadTales } from '../content/catalog.ts';
 import findJson from '../content/finds.json';
 import foeJson from '../content/foes.json';

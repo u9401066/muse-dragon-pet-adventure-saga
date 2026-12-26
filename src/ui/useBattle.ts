@@ -1,6 +1,6 @@
 /** 一場戰鬥的前後：開戰前存檔、旅途用品、落敗後去哪裡。戰鬥本身在 engine/duel.ts 與 BattlePanel.tsx */
 import { useRef, useState, type RefObject } from 'react';
-import { REGALIA, regaliaState } from '../../assets/battle/worn/regalia.ts';
+import { REGALIA, regaliaState } from '../engine/regalia.ts';
 import type { RoadWatch } from '../../assets/battle/encounters/road.ts';
 import type { Question, Zone } from '../content/schema.ts';
 import { attuned, breathOf, BREATHS, forceOf, vigor, type Breath } from '../engine/breath.ts';
