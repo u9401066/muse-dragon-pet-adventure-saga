@@ -4431,6 +4431,21 @@
 - 隨身物：一大串鑰匙，一枝描字的刷子
 - 地圖：不上地圖，只有臺詞（先借用 `man`）
 - 外觀：`an easygoing road guard of forty-one, long chin, cold-red ears, grey issued coat with a red cord around the cuffs and a spot of white paint, big ring of keys, small paint brush`
+### 賣蠟燭的老先生 `candle-man`
+〈星塔〉。在市集的橋上差一點翻過欄杆的人。說話和找錢都很慢。七十二歲，男，1.62 公尺。
+- 臉與髮：小小的臉，白鬍子修成短短一圈，手背有老人斑
+- 衣著：深綠厚羊毛長外套，灰兔毛帽，帽耳朵一邊翹、一邊垂（帽子後來掉進河裡）
+- 隨身物：一籃照高矮排好的蠟燭
+- 地圖：不上地圖，只有臺詞（先借用 `elder`）
+- 外觀：`a small slow-moving candle seller of seventy-two, short round white beard, age spots on his hands, long dark green wool coat, grey rabbit-fur hat with one ear flap up and one down, basket of candles sorted by height`
+### 戴皮帽的人 `fur-hat-man`
+〈星塔〉。北邊村子的獵戶，說話大聲，愛開玩笑。三十九歲，男，1.80 公尺。
+- 臉與髮：落腮鬍，左邊眉毛缺了一小段
+- 衣著：褐色皮外套，帽邊被小龍燒焦的皮帽
+- 地圖：不上地圖，只有臺詞（先借用 `man`）
+- 外觀：`a loud good-humored hunter of thirty-nine, full beard, a small gap in his left eyebrow, brown leather coat, fur hat with one singed edge, pipe in hand`
+### 毛線披肩太太 `shawl-woman`
+就是上面的「披著毛線披肩的太太」，劇本裡名字太長，寫短的。圖用同一張。
 ### 提水的小學徒 `water-apprentice`
 〈書塔〉。最小的學徒，怕黑。九歲，女，1.30 公尺。
 - 臉與髮：大眼睛，齊耳短髮

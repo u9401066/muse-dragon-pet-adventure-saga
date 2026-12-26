@@ -1,0 +1,640 @@
+{
+  "questId": "m6-market-stone",
+  "title": "站在市集石頭上喊",
+  "curriculum": [
+    "國 Bb-III-3",
+    "綜 Ca-III-1"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "star-tower",
+  "giver": "伊蓮",
+  "note": "伊蓮叫你自己去說。今天是一年最後一次市集，三個村子的人都會來。",
+  "needs": [
+    "done:ch-g6-no-winter-road"
+  ],
+  "cast": {
+    "apprentice": "洛克",
+    "market-girl": "賣熱栗子的女孩",
+    "yorn": "約恩",
+    "candle-man": "賣蠟燭的老先生",
+    "woman": "毛線披肩太太",
+    "man": "戴皮帽的人",
+    "molly": "茉莉"
+  },
+  "beats": [
+    {
+      "object": "market-stone",
+      "at": "t01",
+      "until": "b01",
+      "objective": "今天是一年最後一次市集，人最多。走到市集中間的石頭旁邊"
+    },
+    {
+      "object": "market-stone",
+      "at": "b01",
+      "until": "t02",
+      "objective": "人都到齊了。站到石頭上去，把事情告訴大家"
+    },
+    {
+      "object": "bridge-rail",
+      "at": "t02",
+      "until": "d01",
+      "objective": "大家都往橋上擠！快去橋邊"
+    },
+    {
+      "object": "molly",
+      "at": "d01",
+      "objective": "你的手指白白的，沒有感覺。去找茉莉"
+    }
+  ],
+  "adds": [
+    {
+      "id": "molly",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "茉莉",
+      "at": [
+        19,
+        15
+      ],
+      "talk": [
+        "我跟著柴車後面上來的，送三個村子冬天的藥。凍瘡膏帶了二十罐，本來以為太多。",
+        "手給我看。……好，今天不換布，明天再換。要癢就癢，不准抓。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "market-girl",
+      "talk": [
+        "我的栗子有一半掉到河裡了。沒關係，魚也要過年。……你的手還會痛嗎？",
+        "媽媽說那天不是你推的。可是我晚上睡覺，還是夢到大家一直跑。"
+      ]
+    },
+    {
+      "object": "yorn",
+      "talk": [
+        "我的膝蓋沒有事。我跑得慢，擠不到前面去，這就是跑得慢的好處。",
+        "那天我本來要去搬桌子。走到一半想起來，桌子早就在樓上了。"
+      ]
+    },
+    {
+      "object": "village-board",
+      "talk": [
+        "舊的那張和新的那張並排貼著，一張黃，一張白。新的那張，右上角被風掀起來了。",
+        "有人在旁邊釘了一塊木片：「撿到帽子，請掛在橋頭。」"
+      ]
+    },
+    {
+      "object": "bridge-rail",
+      "talk": [
+        "欄杆往外歪了一點。靠中間的地方，冰上有兩個很淺的印子，是手指留下的。"
+      ]
+    },
+    {
+      "object": "locke",
+      "talk": [
+        "那張紙是我貼的。我寫完，手一直抖，字才會那麼醜。你要是生氣，我站好讓你罵。",
+        "老師問我，有沒有人掉下去。我說沒有。她又問了一次。我又說了一次。"
+      ]
+    }
+  ],
+  "nodes": {
+    "t01": {
+      "type": "tale",
+      "title": "一年最後一次市集",
+      "text": "伊蓮叫你自己去說，你準備了一整天。\n\n你在塔後面對著八個銅鈴講了一遍，又對著一排木柴講了一遍。木柴聽得很安靜，你覺得自己講得很清楚。席恩拿著紙筆坐在旁邊，把你說的話記下來，記到第三張，他抬起頭問：「你說了十一次『所以』。他們聽完，知道要做什麼嗎？」你說，知道了自然就會去做啊。他低下頭，把那一句也記下來了。\n\n晚上你上樓去還燈。伊蓮在窗邊，沒有回頭，問你想好先說哪一句沒有。你說想好了。她點點頭，手指在窗臺的小石頭上一顆一顆摸過去，摸到第八顆才說：「橋上的冰，要到中午才會化。」你以為她在講天氣。\n\n十二月二十七日，天氣好得不像冬天。下山的路上，你一路小聲地念，洛克走在你旁邊，有三次吸了一口氣，好像要說什麼，三次都把氣吐掉了。\n\n「你要說什麼？」你問他。\n\n「你走慢一點。」洛克說，「路上有冰。」\n\n山腳下有三個村子，兩個在河的北邊，一個在南邊，中間只有一座橋。每個月的二十七日，三個村子的人都到橋頭這塊空地上來，把多的東西換成少的東西。明天起山路會更難走，所以這是今年最後一次，連平常不出門的人都出門了。\n\n你從來沒有在雪地裡看過這麼多顏色。有人賣整捆的羊毛，有人賣木湯匙，有人把一整塊乳酪放在雪上，插了一塊牌子，寫著「先嘗，再說不要」。一個十歲左右的女孩把攤子擺在橋頭最好的位置，用一個大鐵盤烤栗子，烤得劈里啪啦響。她教你怎麼拿才不會燙，左手，右手，左手，吹一下。你學會的時候，已經吃掉四顆了。\n\n「我第五顆還沒有學會。」小龍說。女孩笑得好大聲，又給了牠一把。\n\n栗子攤旁邊，有一位賣蠟燭的老先生，戴一頂灰兔毛的帽子，帽耳朵一邊翹起來，一邊垂下去。他把蠟燭從高排到低，希爾薇買了兩根，他找錢的時候一枚一枚放在她手心裡，放一枚，念一枚，念得很慢，後面的人也不催他。\n\n有個叫約恩的老人揹著一張凳子，見人就問要不要坐。他說他的膝蓋今天不痛，所以應該不會下雨。旁邊的太太說，你上個月也這樣講，結果我的被子全溼了。大家都笑，約恩也笑，說那一次不要算。\n\n你站在人群裡，一直在找機會開口。這些人今天來換了什麼，家裡缺了什麼，你都聽得到。有一家要用兩籃蘿蔔換一雙小孩的靴子。有一對年輕夫妻在挑湯碗，挑了六個，說明年春天會用得到，說完兩個人都臉紅了。\n\n你想，他們什麼都不知道。整本書會變白，九天沒有人能煮飯，他們還在挑湯碗。你越看越著急，心跳得很快。你覺得每多等一下，就是多騙他們一下。\n\n太陽爬到橋的正上方，人最多了。空地中間有一塊石頭，到大人的膝蓋那麼高，上面磨得很平。\n\n「要跟大家說事情的人，」洛克的聲音有一點乾，「都站在那裡。」",
+      "next": "a01"
+    },
+    "a01": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你想好怎麼說了嗎？昨天晚上我問你第一句話，你說想好了。你先說一次給我聽。",
+      "en": "Have you decided how to say it? You told me your first sentence was ready. Say it to me now.",
+      "listen": "decided",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你說，不用了，我對著木柴說過好多遍。你把手套脫下來塞進口袋，因為戴著手套翻不動筆記。風有一點冷，可是你全身都在發熱。",
+      "en": "\"No need,\" you say. \"I told it to the firewood many times.\" You take off your gloves, because you cannot turn the pages with them on.",
+      "listen": "gloves",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "木柴不會問你問題。",
+      "en": "Firewood does not ask questions.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "要是你忘記了，就看我這邊！我站在第一排，你忘記哪一句，我就把嘴巴張開。……我不會說出來，我只是張開。",
+      "en": "If you forget your words, look at me! I will stand in the front row and open my mouth.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "那個，我跟你說一件事。十五年前老師也是站在這裡說的。那天也是市集，天氣也很好。她也是一個人，準備了很多天。",
+      "en": "I have to tell you something. My teacher stood right here fifteen years ago. It was a market day too, and the weather was just as nice.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你點點頭，眼睛還看著筆記的第一行。洛克又說了幾句話，提到橋，提到桌子，你聽見了，可是沒有聽進去。後來你在手札上寫，那天早上有三個人想攔你，你一個也沒有發現。",
+      "en": "You nod, but your eyes stay on your notes. Later you write in your book that three people tried to stop you that morning. You did not notice any of them.",
+      "listen": "notice",
+      "next": "a06a"
+    },
+    "a06a": {
+      "type": "narration",
+      "text": "你問洛克，最後一排的人會不會聽不見。他嘆了一口氣，說不會，這塊石頭旁邊站著說話，風會替你送到河邊。你很高興，在筆記上打了一個勾。洛克看著那個勾，臉都皺起來了。",
+      "en": "You ask Locke if the people at the back will hear you. \"They will hear,\" he sighs. You are glad and make a check mark in your notes.",
+      "listen": "sighs",
+      "next": "a06b"
+    },
+    "a06b": {
+      "type": "line",
+      "speaker": "man",
+      "text": "是跟你們一起推柴車上來的那條龍嗎？牠真的會吐火？叫牠替我點一下菸斗好不好？唉呀，太多了，太多了！我的皮帽！",
+      "en": "Is this the dragon that pushed the cart? Can it light my pipe? Oh no, that is too much fire! My fur hat!",
+      "next": "a06c"
+    },
+    "a06c": {
+      "type": "narration",
+      "text": "大家笑成一團。戴皮帽的人把燒焦的帽邊拿給每個人看，說這頂帽子從今天起要賣貴一點。你也笑了。你想，這些人這麼好說話，一定會好好聽你說完。",
+      "en": "Everyone laughs. The man shows his burned hat to all his neighbors. You laugh too, and you think that such friendly people will surely listen to you.",
+      "listen": "friendly",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "yorn",
+      "text": "小騎士，要站上去啊？來，踩我的凳子，石頭有點滑。要賣什麼？大聲一點，後面的人耳朵不好。",
+      "en": "Are you going up there, little knight? Step on my stool. What are you selling? Speak loudly, because the people at the back cannot hear well.",
+      "listen": "stool",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你踩著約恩的凳子站上石頭。兩三百頂帽子，紅的，灰的，綠的，一頂一頂轉過來。講話的聲音慢慢小了，只剩下栗子在鐵盤上劈啪響。",
+      "en": "You climb onto the stone. Two or three hundred hats turn toward you, and the market becomes quiet. You can only hear the chestnuts cracking.",
+      "listen": "quiet",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "大家都在等你開口。你準備了很多句，先說哪一句？",
+      "options": [
+        {
+          "text": "「整本書會變成白的，一個字也不剩！」",
+          "next": "b03a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-said-blank"
+            }
+          ]
+        },
+        {
+          "text": "「要刮大風了，會連刮九天！」",
+          "next": "b03b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-said-wind"
+            }
+          ]
+        },
+        {
+          "text": "「大家快點回去準備糧食！」",
+          "next": "b03c",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-said-ready"
+            }
+          ]
+        }
+      ]
+    },
+    "b03a": {
+      "type": "narration",
+      "text": "下面的人你看我，我看你。戴皮帽的人問，什麼書？你說，記著全國名字和數目的那一本。字不見了，大家會忘記怎麼煮飯，忘記路，還會忘記人。後排有個小孩開始哭。",
+      "en": "People look at each other. \"What book?\" someone asks. You say it is the book with every name in the kingdom. Without it, people will forget the roads and even each other. A child begins to cry.",
+      "listen": "forget",
+      "next": "b04"
+    },
+    "b03b": {
+      "type": "narration",
+      "text": "所有的人一起抬頭看天。天是藍的，一點風也沒有。你說，現在沒有，可是一定會來，到時候整本書會變白。有人把手裡的湯碗抱緊了，有人已經在找自己的小孩。",
+      "en": "Everyone looks up. The sky is blue, and there is no wind. You say it will surely come, and then the whole book will turn white. Some people start to look for their children.",
+      "listen": "surely",
+      "next": "b04"
+    },
+    "b03c": {
+      "type": "narration",
+      "text": "下面嗡的一聲吵起來。準備多少？準備給誰吃？去年冬天才剛聽說衡塔的糧車沒有來，有人馬上回頭去搶攤子上的麵粉，一隻手抓住袋子的這邊，另一隻手抓住那邊。",
+      "en": "The crowd starts to buzz. How much food? For whom? Someone turns around and grabs a bag of flour, and another hand grabs the other side.",
+      "listen": "flour",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "man",
+      "text": "等一下，小騎士，你說清楚。什麼時候會來？明天？還是明年？",
+      "en": "Wait, child. Tell us clearly. When will it come? Tomorrow, or next year?",
+      "listen": "clearly",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你張開嘴。你有三個地方的鈴簿，有十七年的紀錄，準備了一整袋的「為什麼」，偏偏沒有準備這一個。你說，我不知道是哪一天。",
+      "en": "You open your mouth. You have a whole bag of reasons, but you have no answer to this. \"I don't know which day,\" you say.",
+      "listen": "reasons",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "不知道哪一天？那我們要躲到哪裡去？山上？還是城裡？你至少說一個地方啊！",
+      "en": "You don't know? Then where should we go, up the mountain or to the city? At least name one place!",
+      "listen": "least",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "這個你也沒有想過。第一排的小龍把嘴巴張得好大，可是牠也不知道。你的手心都是汗，筆記的字黏成一團。你越說越快，把書、大風、九天、那年冬天全部倒在一起。",
+      "en": "You never thought about that either. The dragon opens its mouth very wide, but it does not know. You talk faster and faster, and all your words get mixed up.",
+      "listen": "faster",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "有人在後面喊，是誰說的？你想，只要說出是誰說的，大家就會相信了。你大聲回答：「伊蓮！她算出來了，她知道是哪一天，可是她不肯說！」",
+      "en": "\"Who told you this?\" someone shouts. You think the name will help. \"Elaine! She knows the day, but she will not tell us!\" you shout back.",
+      "listen": "shouts",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "這一句每個字都是真的。你看見它從第一排走到最後一排，走到哪裡，哪裡的臉就變了顏色。",
+      "en": "Every word of that is true. You watch it travel from the first row to the last, and every face changes on the way.",
+      "listen": "travel",
+      "next": "b09a"
+    },
+    "b09a": {
+      "type": "line",
+      "speaker": "yorn",
+      "text": "等一等，大家先等一等！小騎士，你慢慢講，她是說了什麼，還是什麼都沒有說？",
+      "en": "Wait, everyone, wait! Slow down, little knight. Did she tell you something, or did she say nothing at all?",
+      "next": "b09b"
+    },
+    "b09b": {
+      "type": "narration",
+      "text": "約恩問得很好。可是他的聲音不大，只有前面三排聽得見。你還在想怎麼回答，後面的人已經自己把話接下去了。",
+      "en": "It is a good question, but Yorn's voice is not loud, and only three rows can hear him. You are still thinking when the people at the back finish the story by themselves.",
+      "listen": "rows",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "man",
+      "text": "她不肯說，那就是快到了！十五年前她也是這樣，話說到一半就不說了！",
+      "en": "She won't say it? Then it must be soon! Fifteen years ago, she stopped in the middle too!",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我婆婆還在家裡，她不會走路！橋！先過橋，上一次走得慢的都被擠在後面！",
+      "en": "My mother-in-law is at home, and she cannot walk! The bridge! Last time, the slow ones got stuck at the back!",
+      "listen": "stuck",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "有一個人開始跑。你沒有看清楚是誰，只看見一頂綠色的帽子一上一下地往南邊去。然後是兩個人，五個人，一整排。你站在石頭上喊，等一下，我還沒有說完。",
+      "en": "One person begins to run. Then two, then five, then a whole row. You stand on the stone and call, \"Wait! I have not finished!\"",
+      "listen": "finished",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "下來！不要喊了，他們聽不見。橋！跟我去橋那邊！",
+      "en": "Come down! Stop shouting, they can't hear you. The bridge! Come with me to the bridge!",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "橋只有三個人寬",
+      "text": "市集上的人要往南邊跑，趕回家去。已經過了橋的人聽見喊聲，又要跑回來找自己的小孩。兩群人同時衝上橋。\n\n橋只有三個人寬。\n\n第一排的人在橋中間撞在一起。後面的人看不見前面，照樣往前走。有一個籃子掉下來，雞蛋破了，橋面本來就結冰，現在更滑。一個太太跌倒了，旁邊的人停下來拉她，後面的人撞上來，又倒了兩個。\n\n有人喊：「不要推！」後面的人聽成：「快點推！」\n\n你從石頭上跳下來，往橋頭跑。希爾薇跑在你前面，用手臂把人分開，走三步被擠回來兩步。小龍在你後面。牠張開翅膀想要飛過去，一張開，旁邊的人就嚇得往兩邊倒，牠只好又把翅膀收起來。人越來越多，牠被卡在兩輛推車中間，前腳搆不到地。\n\n你個子小，彎下腰，從大人的手臂底下鑽。你鑽過一件羊毛外套、一個背簍、一雙靴子，抬起頭，已經在橋上了。\n\n賣蠟燭的老先生在欄杆旁邊。人群往外一擠，他的背靠到了欄杆上。人群又一擠。欄杆只到他的腰，他的上半身往後倒，兩隻腳離開了地面。他的右手還抱著那籃蠟燭。\n\n你撲過去，用右手抓住他的袖子。\n\n袖子是厚羊毛的，很滑。你把手指全部捲進布裡面。老先生比你重很多，你被他拖著往外滑，肚子撞上欄杆。你伸出左手，抓住欄杆外面那根橫木。橫木上結著一層冰，你沒有戴手套。\n\n冰黏住了你的手指。\n\n剛開始很痛，後來就不痛了。你聽見底下河水的聲音，聽見一根一根的蠟燭掉下去，掉在冰上，咚，咚，咚。老先生的灰兔毛帽子也掉下去了，轉了兩圈，翻過來，浮在水面上，像一個小小的鳥巢。他看著你，眼睛睜得很大，嘴巴動了動，沒有發出聲音。\n\n後面的人又推了一下。你的肩膀喀的一聲。你沒有放手。\n\n橋頭那邊，希爾薇看見了。她看見人群為什麼散不開。橋的北邊出口，剛好擺著栗子攤，一張桌子、一個鐵盤、一座炭爐，把路堵掉了一半。她衝過去，把站在攤子後面的女孩一把抱起來，放到旁邊的雪堆上，轉過身，用肩膀頂住桌子，往外推。\n\n桌子翻了。炭火滾進雪裡，嘶的一聲冒出好大的白煙。栗子滾得滿地都是。\n\n路空了。\n\n橋上的人從那個缺口流出去，像一個打開的水閘。壓在你背上的重量一點一點不見了。約恩丟掉他的凳子，從後面抱住老先生的腰。一個戴皮帽的人抓住他的皮帶。三個人一起往後坐，全部跌在橋面上，跌在雞蛋和蠟燭中間。\n\n老先生坐在那裡，用手摸自己的頭，摸了好幾下。\n\n「我的帽子呢？」他說。\n\n過了一下子，橋上沒有人在跑了。大家站在原來的地方喘氣。有人在喊名字，喊一個，應一個。你聽著，一個一個都有回答。\n\n你的左手還抓著那根橫木。你想放開，手指不聽你的話。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "是約恩發現的。他對著你的手指一直呵氣，呵了好久，冰才鬆開。橫木上留下兩個淺淺的印子。兩根手指從指尖白到中間，你摸一摸，像在摸別人的手。",
+      "en": "Yorn sees it first. He breathes on your fingers until the ice lets go. Two of your fingers are white, and they feel like somebody else's hand.",
+      "listen": "breathes",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "candle-man",
+      "text": "小朋友，是你抓住我的。要是沒有你，我現在就在河裡了。可是把我嚇得跑上橋的，也是你。我今天先不跟你說謝謝，等我想一想。",
+      "en": "You caught me, child. Without you I would be in the river. But you also scared me onto that bridge. I will not thank you today. Let me think about it first.",
+      "listen": "scared",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "沒有人掉下去。九個人擦傷了，有的擦到膝蓋，有的擦到手掌，那個跌倒的太太下巴上一片紅。大家互相扶著走開，走過你身邊的時候，講話的聲音都變小了。",
+      "en": "Nobody fell into the river. Nine people have cuts and scrapes. When they walk past you, their voices become very small.",
+      "listen": "scrapes",
+      "next": "c03a"
+    },
+    "c03a": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "這孩子幾歲？十二？他家的大人呢？是妳嗎，騎士大人？妳就站在旁邊，讓他一個人站上去講那種話？我婆婆聽見外面在喊，自己從床上爬下來，現在還坐在地上！",
+      "en": "How old is this child? Where is his grown-up? You, knight? You let him stand up there alone and say such things? My mother-in-law fell out of bed!",
+      "next": "c03b"
+    },
+    "c03b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "是我。我沒有先問清楚他要怎麼說。您婆婆在哪一家？我現在過去扶她。",
+      "en": "Yes, it was me. I did not ask him what he would say. Which house is yours? I will go and help her now.",
+      "next": "c03c"
+    },
+    "c03c": {
+      "type": "narration",
+      "text": "你想說不是，跟她沒有關係，是我說的。可是希爾薇已經跟著那位太太走了。她的披風破了一條長長的口子，肩膀上全是炭灰。過了一陣子她才回來，說老奶奶沒事，喝了熱水，已經在罵人了。",
+      "en": "You want to say it was all you, but Sylvie has already gone. Her cape is torn, and there is ash on her shoulders. When she comes back, she says the old lady is fine and already complaining.",
+      "listen": "torn",
+      "next": "c03d"
+    },
+    "c03d": {
+      "type": "narration",
+      "text": "挑湯碗的那對年輕夫妻，蹲在橋頭撿碎片。六個碗破了兩個。先生把還完整的四個疊起來，用圍巾包好。太太看見你，把臉轉開了。她沒有罵你，你倒希望她罵。",
+      "en": "The young couple who bought soup bowls are picking up pieces. Two of the six bowls are broken. The wife sees you and turns her face away. You wish she would shout at you instead.",
+      "listen": "pieces",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "橋面上、欄杆上、雪地上，到處都是帽子。你一頂一頂撿起來，拍掉雪，抱在懷裡，不知道哪一頂是誰的。撿到第七頂，你的左手拿不住，帽子又全部掉回地上。",
+      "en": "There are hats everywhere. You pick them up one by one, and you do not know whose they are. Then your left hand cannot hold them, and they all fall again.",
+      "listen": "hats",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "sad",
+      "text": "給我看你的手。……不要搓！不要碰雪。茉莉在火臺那邊的屋子，她昨天跟著送藥的車子來的。走，現在就去。",
+      "en": "Show me your hand. Don't rub it, and don't touch the snow! Molly came up yesterday with the medicine. Let's go to her now.",
+      "listen": "rub",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "line",
+      "speaker": "molly",
+      "text": "坐下。袖子捲起來。我先說，等一下會很痛，痛是好事，表示手指還是你的。不准搓，不准烤火，也不准把手抽出來。",
+      "en": "Sit down and roll up your sleeve. It will hurt soon, and that is good, because it means the fingers are still yours. Do not rub them.",
+      "listen": "sleeve",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "茉莉用手肘試了試盆子裡的水，加了一點冷的，又試一次，才把你的手放進去。水只有一點溫。過了一下，兩根手指開始刺，接著像有人拿針一直戳。你咬住圍巾，眼淚自己流下來。",
+      "en": "Molly tests the water with her elbow and puts your hand in. It is only a little warm. Soon it feels like a hundred needles. You bite your scarf, and the tears come by themselves.",
+      "listen": "needles",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "molly",
+      "text": "水太燙會燙熟，用搓的會搓破，火一烤就更糟，你沒有感覺，燒到了也不知道。慢慢來才救得回來。好了，有一點粉紅色了。會脫一層皮，兩個星期不能拿重的東西。",
+      "en": "Hot water would burn you, and rubbing would break the skin. We must go slowly. Good, I see some pink. You will lose some skin, but you will keep both fingers.",
+      "listen": "slowly",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "你一直在等茉莉問你為什麼，或是告訴你沒關係。她什麼也沒有說，用乾淨的布把你的手指一根一根分開包好。包完了，你自己開口。你說，我說的都是真的。",
+      "en": "You wait for Molly to say it is all right. She says nothing and wraps each finger. In the end you speak first. \"Everything I said was true,\" you say.",
+      "listen": "wraps",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "molly",
+      "text": "我知道，我相信。剛才有個太太來擦藥，她也相信，她就是因為相信才會跑。你先幫我想一想，是哪一段開始亂的？我要記下來，下一次才知道藥箱要放在橋的哪一邊。",
+      "en": "I believe you. The woman I just helped believed you too, and that is why she ran. Help me remember where it went wrong. Next time I need to know where to put my medicine box.",
+      "listen": "believed",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "茉莉拿出一張紙。橋上的事是怎麼一件接一件發生的？請你照先後排好。",
+      "items": [
+        "有一個人聽見「她不肯說」，開始往橋上跑",
+        "旁邊的人看見他在跑，也跟著一起跑",
+        "要往南邊和要回北邊的人，在橋中間撞上了",
+        "後面的人看不見前面，還是一直往前推",
+        "栗子攤推倒了，橋頭空出來，大家才散開"
+      ],
+      "hint": "第二個跑的人，是看見了什麼才跑的？",
+      "explanation": "跑第一個的人聽見了那句話，後面大部分的人，只是看見前面的人在跑。兩邊的人都想回家，在橋中間撞上，後面又一直推，才會擠住。橋頭一空，大家就散開了，沒有人需要再推誰。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "排到第二張的時候，你的手停住了。你跟茉莉說，後面那些人，根本沒有聽見我說什麼。茉莉在紙上畫了一座橋，在橋的兩頭各畫一個小箱子，沒有回答你。",
+      "en": "You stop at the second one. \"Most of them never heard what I said,\" you tell her. Molly draws a bridge and puts a small box at each end.",
+      "listen": "heard",
+      "next": "d06a"
+    },
+    "d06a": {
+      "type": "line",
+      "speaker": "molly",
+      "text": "賣栗子的那個女孩，手掌燙了一小塊，她沒有告訴別人，自己抓了一把雪敷著。你們兩個都一樣，一個不說，一個說太多。……好了，去吧，外面有人在貼東西。",
+      "en": "The chestnut girl burned her hand, and she told nobody. You two are the same, really. One says nothing, and one says too much. Go now. Someone is putting up a paper outside.",
+      "listen": "nobody",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "market-girl",
+      "text": "那個，我的攤子……騎士姊姊說她會賠我。她把錢都給我了，可是我的鐵盤凹了一個洞。我把它敲平，還是有一點凹。你要不要吃栗子？有二十三顆沒有掉進河裡。",
+      "en": "The knight paid me for my stall, but my pan has a hole in it now. Do you want some chestnuts? Twenty-three of them did not fall into the river.",
+      "listen": "chestnuts",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "你看見她手掌上紅紅的一塊，說不出話來。女孩等了一下，剝開一顆，放在你沒有包起來的那隻手上，又跑回去撿她的木炭。那顆栗子已經冷了。你握著它，走到布告板前面，那裡圍了一圈人。",
+      "en": "You see the red mark on her hand and cannot speak. The girl puts a peeled chestnut in your good hand and runs back to her coals. It is already cold. You walk to the notice board, where people are standing in a circle.",
+      "listen": "peeled",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "並排貼著的兩張紙",
+      "text": "（布告板的最上面，兩張紙貼在一起。）\n\n【舊的那一張，紙已經變黃了】\n昨日所言有誤。春天風大，是我看錯了。請大家安心。\n　　　　　　　星塔　伊蓮\n\n【舊紙的空白地方，有不同的人寫的字，墨色都不一樣】\n「看錯就好！我兩個晚上沒有睡了。」\n「我把三天份的麵包都烤好了，現在要請大家來吃。」\n「桌子可以搬下來了。」\n「塔主也會看錯，那我算錯兩枚銅幣，也不算什麼。」\n「今天湯煮得太鹹，是我看錯了。請大家安心。」\n「今天忘記餵羊，是我看錯了。請大家安心。」\n「我先生的手，也是看錯的嗎？」\n（這一句後面，沒有人再接著寫。）\n\n【新的那一張，今天剛貼上去，漿糊還是溼的】\n小孩子看錯了。大家回家吃飯。\n\n【圍在前面的人說的話】\n一個太太念完，把手放在胸口，說：「我就說嘛，天這麼藍。」\n一位老奶奶不識字，請旁邊的人念給她聽。念完，她問：「舊的那張，我記得也是這樣講的吧？」旁邊的人說：「對啊，結果後來什麼事也沒有。」\n一個爸爸把孩子放下來，跟他說：「沒事了，沒事了，那個孩子看錯了。」\n那對買湯碗的年輕夫妻也來了。先生說，那我們回去把另外兩個碗也買了吧。\n\n【新的那一張的背面。漿糊還沒有乾，右上角翹起來，看得見裡面有一行很小的字】\n寫這張的人知道他沒有看錯。可是橋上不能再有人跑了。　洛克",
+      "glossary": [
+        {
+          "word": "安心",
+          "meaning": "放下心來，不再擔心"
+        },
+        {
+          "word": "漿糊",
+          "meaning": "用麵粉和水煮成的，可以黏紙"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-market-stone-p01-1",
+          "level": "retrieve",
+          "prompt": "舊的那一張紙是誰貼的？她在上面說了什麼？",
+          "choices": [
+            "是洛克貼的，叫大家趕快回家去吃飯",
+            "是約恩貼的，說桌子可以搬下樓來了",
+            "是伊蓮貼的，說前一天的話是看錯了",
+            "是茉莉貼的，請受傷的人都過去擦藥"
+          ],
+          "answer": 2,
+          "explanation": "舊紙上寫著：「昨日所言有誤。春天風大，是我看錯了。請大家安心。」底下寫的是「星塔　伊蓮」。"
+        },
+        {
+          "id": "m6-market-stone-p01-2",
+          "level": "infer",
+          "prompt": "大家看完新的那一張，為什麼馬上鬆了一口氣？",
+          "choices": [
+            "因為看錯了，就不必再害怕",
+            "因為他們檢查過，天上真的沒有雲",
+            "因為洛克從來沒有寫過任何假的話",
+            "因為小孩子答應以後不再亂說"
+          ],
+          "answer": 0,
+          "explanation": "太太說「我就說嘛，天這麼藍」，年輕夫妻又去買碗。他們沒有去問真假，知道可以像平常一樣過日子，就安心了。"
+        },
+        {
+          "id": "m6-market-stone-p01-3",
+          "level": "interpret",
+          "prompt": "舊紙上有人寫「今天湯煮得太鹹，是我看錯了」，後來又有人寫「我先生的手，也是看錯的嗎？」。這兩句放在一起，看得出什麼？",
+          "choices": [
+            "大家都很生氣，所以每天寫字來罵伊蓮",
+            "寫字的人不識字，不懂得原來那張的意思",
+            "大家都原諒了，已經沒有人在意那件事",
+            "有人拿這件事開玩笑，有人到現在還在痛"
+          ],
+          "answer": 3,
+          "explanation": "前一句拿伊蓮的話來說笑，後一句提到有人的手受了傷。寫了這一句以後，就沒有人再接著寫笑話了。"
+        },
+        {
+          "id": "m6-market-stone-p01-4",
+          "level": "evaluate",
+          "prompt": "洛克知道你沒有看錯，還是貼出那張紙。哪一個看法有文中的句子可以支持？",
+          "choices": [
+            "他想討好伊蓮，好讓她收他當大徒弟",
+            "他怕再有人受傷，先讓大家停下來再說",
+            "他也相信大風不會來，所以叫大家吃飯",
+            "他想讓你丟臉，以後就不敢再站上石頭"
+          ],
+          "answer": 1,
+          "explanation": "背面寫著：「寫這張的人知道他沒有看錯。可是橋上不能再有人跑了。」他貼這張紙，是要先讓大家不再往橋上跑。至於這樣做好不好，可以再討論。"
+        }
+      ],
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "你把翹起來的那個角壓回去，壓得很平。你認得舊的那幾句話，去年在雷痕崖，你讀過一張一樣的。那時候你很生氣，心想她明明沒有看錯，為什麼要說謊。",
+      "en": "You press the corner flat again. You read a paper like this last year, and it made you angry. Back then you asked yourself why she lied.",
+      "listen": "corner",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "現在有人替你貼了一張。你站在那裡，手指一跳一跳地痛，心裡最先出現的念頭，竟然是還好。還好他們不跑了。你發現自己在想這個，嚇了一跳。",
+      "en": "Now someone has put up a paper like that for you. Your first thought is, \"Good, they stopped running.\" Then you hear your own thought, and it scares you.",
+      "listen": "thought",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "他們說你看錯了。你沒有看錯啊！我可以去跟他們說嗎？我可以很大聲……好，我不去。我坐你旁邊。",
+      "en": "They say you were wrong, but you were not! Can I go and tell them? I can be very loud. All right, I won't go. I will sit next to you.",
+      "listen": "loud",
+      "next": "d11a"
+    },
+    "d11a": {
+      "type": "narration",
+      "text": "洛克從布告板後面走出來，手指上還沾著漿糊。他的毛線帽不見了，頭髮亂翹，站在離你三步遠的地方，不敢再走近。",
+      "en": "Locke comes out from behind the board with paste on his fingers. He has lost his cap, and he stops three steps away from you.",
+      "listen": "paste",
+      "next": "d11b"
+    },
+    "d11b": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "sad",
+      "text": "是我貼的。我知道你沒有看錯。我早上應該講清楚的，我說「十五年前老師也站在這裡」，我應該接著說「然後有三十幾個人受傷」。我怕你聽了會害怕，就沒有接下去。",
+      "en": "I put up that paper. I should have told you the whole story this morning, about the people who got hurt. I was afraid to scare you, so I stopped halfway.",
+      "listen": "whole",
+      "next": "d11c"
+    },
+    "d11c": {
+      "type": "narration",
+      "text": "你想跟他生氣，又發現沒有什麼可以氣的。席恩在路上早就數給你聽過，三十幾個人受傷，你還跟自己說，那是十五年前的人。你問洛克，那今天早上，我為什麼沒有聽見你在說什麼？",
+      "en": "You want to be angry, but you cannot. Cian told you about those people two days ago, and you did not think it could happen to you.",
+      "listen": "angry",
+      "next": "d11d"
+    },
+    "d11d": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我也有錯。我問了你，你說不用，我就算了。我應該擋在石頭前面，叫你先說一遍給我聽。下一次，我會擋。",
+      "en": "It was my mistake too. I asked you once, and then I let it go. Next time I will stand in front of the stone until you tell me your plan.",
+      "listen": "mistake",
+      "next": "d11e"
+    },
+    "d11e": {
+      "type": "narration",
+      "text": "她說「下一次」。你低頭看著包起來的手，心想再也沒有下一次了，這輩子都不要再站上那塊石頭。你沒有說出口。你只問，那個跌倒的太太，下巴還在流血嗎？洛克說，不流了，茉莉給她貼了藥。",
+      "en": "She says \"next time.\" You think there will never be a next time, but you do not say it. You only ask about the woman who fell.",
+      "listen": "fell",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "太陽下山以前，市集就散了。往年最後一次市集，大家會留到很晚，一起唱歌。今年沒有人唱。你把撿回來的帽子排在橋頭的石墩上，一共十四頂，等人來拿。",
+      "en": "The market ends before sunset. Other years, people stay late and sing. This year nobody sings. You put fourteen hats on the stone by the bridge and wait.",
+      "listen": "sunset",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "frozen-hand",
+      "title": "我站在市集的石頭上喊",
+      "entry": "我在市集的石頭上說，整本書會變白，伊蓮知道哪一天，可是她不肯說。大家往橋上跑，橋只有三個人寬。賣蠟燭的老先生翻到欄杆外面，我抓住他，手黏在冰上，凍傷了兩根指頭。沒有人掉下去，九個人擦傷。洛克貼了一張紙，說是我看錯了。我說的每一句都是真的。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}
