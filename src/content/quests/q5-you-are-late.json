@@ -12,7 +12,7 @@
   "giver": "比爾",
   "note": "黑鳥黑衣只會說一句 “You are late.”，全村的人以為漲潮了，白跑了三天。比爾想查出牠是跟誰學的。",
   "needs": [
-    "done:m5-how-long-dark"
+    "done:m5-crossed-out-name"
   ],
   "cast": {
     "black-coat": "黑衣",
