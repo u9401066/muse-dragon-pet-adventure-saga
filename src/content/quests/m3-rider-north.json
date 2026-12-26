@@ -140,8 +140,8 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "你們又來到石磨鎮的糧倉前面。屋簷下的木桌上，七張羊皮紙排成一排，各用東西壓著：一塊麵包、一顆石頭、半根蠟燭、一個碗……湯瑪坐在矮凳上，咬著鵝毛筆，下巴沾了一塊墨。",
-      "en": "There are seven papers on the table. There is something on each one. Bread, a stone, a bowl. Thomas bites his pen. He has ink on his face.",
+      "text": "天氣一天比一天冷。這天早上，屋簷下的木桌上排著七張羊皮紙，各用東西壓著：一塊麵包、一顆石頭、半根蠟燭、一個碗……湯瑪坐在矮凳上，咬著鵝毛筆，下巴沾了一塊墨。",
+      "en": "It is colder every day. There are seven papers on the table. There is something on each one. Bread, a stone, a bowl. Thomas bites his pen. He has ink on his face.",
       "listen": "ink",
       "next": "a02"
     },
@@ -178,14 +178,14 @@
       "type": "line",
       "speaker": "thomas",
       "text": "以前我寫過兩封。第二封沒有寄出去，大雪封了路，它一直留在鎮上。第一封倒是交給信使了，可是葛蘭大人從來沒有回信。",
-      "en": "My second letter is in my pocket. The snow was too deep. It never left town.",
+      "en": "I wrote two letters before. The snow was deep, so the second one never left. I gave the first one to a rider. But Lord Glenn never wrote back.",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "dragon",
       "text": "七張紙看起來都一樣，都只有「葛蘭大人」。同樣的字，你怎麼寫了七次？",
-      "en": "All seven are the same.",
+      "en": "All seven are the same. They all say \"Lord Glenn.\" Why did you write it seven times?",
       "next": "a06"
     },
     "a06": {
@@ -281,8 +281,8 @@
     "a09": {
       "type": "line",
       "speaker": "thomas",
-      "text": "對，我就是卡在第二行。我不知道他有沒有收到第一封信。收到了，寫法是一種；沒收到，寫法又是另一種。",
-      "en": "Yes, line two. Line one is his name. In line three, I talk to him. But first I must know. Did he hear me?",
+      "text": "對，我就是卡在第二行。他收到了，寫法是一種。沒收到，寫法又是另一種。",
+      "en": "Yes, I am stuck at line two. Did he get my first letter? If yes, I write one thing. If no, I write another.",
       "next": "a10"
     },
     "a10": {
@@ -371,7 +371,7 @@
     "b03f": {
       "type": "narration",
       "text": "波頓替莉芙寫下村子的名字，連怎麼走都寫上去了。他沒有翻簿子，也沒有停下來想，寫得很快，好像早就背熟了。",
-      "en": "Boton writes the name of the village. He writes it very fast. He knows it well. Then they talk about Thomas's letter. Everyone talks at the same time!",
+      "en": "Boton writes the name of the village for Liv. He writes the way there, too. He does not look it up. He writes it very fast.",
       "next": "b03g"
     },
     "b03g": {
@@ -497,7 +497,7 @@
       "speaker": "sylvie",
       "expr": "determined",
       "text": "翅膀上的字快掉光了，牠一定是個失名者，連自己是誰都忘了。這樣飛不遠的。我們過橋，往西南邊找！",
-      "en": "It is losing its words. It cannot fly far. Go over the bridge. Then go southwest!",
+      "en": "It is losing its words. It forgot its name, so it cannot fly far. Go over the bridge. Then go southwest!",
       "next": "c01"
     },
     "c01": {
@@ -1083,13 +1083,13 @@
     "e02b": {
       "type": "narration",
       "text": "你們帶著信走出來。糧倉前面，蘿絲搬來自己家的桌子，杜根搬來打鐵的桌子，一張接著一張，一直接到橋頭。湯瑪說，寄信是大事，要請大家吃飽了再送。",
-      "en": "The bucket is still by the little hole. Rose brings her table. Every family brings one. The tables go all the way to the bridge. It is a big day!",
+      "en": "You come out with the letter. Rose brings her table. Every family brings one. The tables go all the way to the bridge. \"First we eat,\" says Thomas. \"Then we send it.\"",
       "next": "t02"
     },
     "t02": {
       "type": "tale",
       "title": "看著信使上馬",
-      "text": "第一片雪，落在湯瑪的碗裡。\n\n「開桶！」蘿絲喊。\n\n糧倉裡那桶醃蕪菁，要等第一場雪才准打開。杜根用力一掀，酸味衝出來，半條街的人都打了噴嚏，連「慢慢」也打了一個。\n\n今天的湯煮得很濃，湯匙插進去都站得住。葛羅坐在最邊邊，說他只是路過。波頓坐在湯瑪旁邊，替他添了兩次湯，一次也沒有提到天氣。\n\n湯瑪沒有喝湯。他站起來，走過整條長桌，把信放進莉芙手裡。放下去，又拿回來，吹一吹封蠟，再放下去。\n\n「往北，銀脊山，衡塔。」他說，「雪要是太深，就停下來等。信不急，人要緊。」\n\n「我記住了。」莉芙扣上信袋，踩著馬鐙，一翻身就坐上了馬。\n\n第一封信出門的那天，湯瑪轉身回去算帳了。後來他常常想，那時候要是多看一眼就好了。\n\n這一次，他從頭看到尾。他看著莉芙拉緊披肩，看著「慢慢」甩了甩尾巴，看著馬蹄踏上橋，咚，咚，咚，過了橋，在路標前面轉彎，沿著山腳，往北去了。\n\n等到連馬的影子都看不見了，他還站著。\n\n小布拉拉他的袖子：「湯冷掉了。」\n\n「再等一下。」湯瑪說，「我還聽得見馬蹄聲。」",
+      "text": "第一片雪，落在湯瑪的碗裡。\n\n「開桶！」蘿絲喊。\n\n糧倉裡那桶醃蕪菁，要等第一場雪才准打開。杜根用力一掀，酸味衝出來，半條街的人都打了噴嚏，連「慢慢」也打了一個。\n\n今天的湯煮得很濃，湯匙插進去都站得住。葛羅坐在最邊邊，說他只是路過。波頓坐在湯瑪旁邊，替他添了兩次湯，一次也沒有提到天氣。\n\n貝嬸挑了一塊最大的蕪菁請「慢慢」吃。「慢慢」嚼了一口，想了想，把剩下的吐在波頓的帽子裡。\n\n「當信使，最怕什麼？」小布問。\n\n「大家都以為是怕下雪。」莉芙說，「我最怕的，是把信交出去，收信的人翻過來看看背面，問我：『就這樣？沒有別的了嗎？』」\n\n湯瑪聽了，把信從懷裡拿出來，摸摸看夠不夠厚。\n\n「信使可以帶鵝嗎？」小布又問。\n\n「不可以。」\n\n「那可以帶龍嗎？」\n\n「也不可以。」\n\n幼龍鬆了一口氣，又夾了一塊蕪菁。\n\n從北邊來的那幾家人，端來一壺熱熱的蜂蜜水。他們說，老家的人送信使出門，都要喝這個。莉芙一口氣喝了三杯。艾妲唱起她那首歌，唱完三句就停了，大家用湯匙敲著碗，叮叮噹噹，替她把第四句的地方敲滿。\n\n湯瑪沒有喝湯。他站起來，走過整條長桌，把信放進莉芙手裡。放下去，又拿回來，吹一吹封蠟，再放下去。\n\n「往北，銀脊山，衡塔。」他說，「雪要是太深，就停下來等。信不急，人要緊。」\n\n「我記住了。」莉芙說。\n\n上馬以前，她把東西再點一次：信十一封，襪子一雙，馬蹄鐵一塊，口信三句。她把三句口信從頭背了一遍，背到「妳的貓很好，就是太胖」，貝嬸在旁邊用力點頭。「慢慢」在旁邊等得不耐煩，用頭頂了頂她的背，差一點把她頂進湯鍋裡。\n\n大家都放下碗，跟著走到橋邊。莉芙說，她當信使三年了，第一次有這麼多人來送一封信。\n\n她扣上信袋，踩著馬鐙，一翻身就坐上了馬。\n\n第一封信出門的那天，湯瑪轉身回去算帳了。後來他常常想，那時候要是多看一眼就好了。\n\n這一次，他從頭看到尾。他看著莉芙拉緊披肩，看著「慢慢」甩了甩尾巴，看著馬蹄踏上橋，咚，咚，咚，過了橋，在路標前面轉彎，沿著山腳，往北去了。\n\n等到連馬的影子都看不見了，他還站著。\n\n小布拉拉他的袖子：「湯冷掉了。」\n\n「再等一下。」湯瑪說，「我還聽得見馬蹄聲。」",
       "glossary": [
         {
           "word": "醃",
@@ -1132,8 +1132,8 @@
     "e07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "有一件事很奇怪。我本來以為葛蘭大人沒有回信，是因為信在路上丟了。現在才知道，他十四年前就收到了，卻一直沒有回。",
-      "en": "Your letter got there fourteen years ago. Lord Glenn did not write back. I thought the letter was lost.",
+      "text": "有一件事很奇怪。葛蘭大人十四年前就收到信了，卻一直沒有回。",
+      "en": "One thing is strange. Lord Glenn got your letter fourteen years ago. But he never wrote back.",
       "next": "e08"
     },
     "e08": {
@@ -1166,7 +1166,7 @@
     },
     "e08d": {
       "type": "narration",
-      "text": "湯瑪連聲說多謝，多謝。希爾薇點點頭，把這件事也寫進你的《旅人手札》。她寫得很用力，字都印到下一頁去了。",
+      "text": "湯瑪連聲說謝謝，謝謝。希爾薇點點頭，把這件事也寫進你的《旅人手札》。她寫得很用力，字都印到下一頁去了。",
       "en": "\"Thank you, thank you,\" says Thomas. Sylvie writes it in your book. She will not forget.",
       "next": "f01"
     },
@@ -1287,7 +1287,7 @@
     },
     "f16": {
       "type": "narration",
-      "text": "你翻開手札，畫下那根路標，在東側點了幾個小圓點，旁邊寫：「這裡掛過什麼？」上面還有一行，是你剛才寫的：「葛蘭大人收到了信，為什麼不回？」這兩個問題，現在都還沒有答案。",
+      "text": "你翻開手札，畫下那根路標，在東側點了幾個小圓點，旁邊寫：「這裡掛過什麼？」上面那一行，是你剛才寫的：「葛蘭大人收到了信，為什麼不回？」",
       "en": "You draw the post in your book. You put little dots on the east side. \"What was here?\" And over it, \"He got it. Why did he not write back?\"",
       "next": "f17"
     },

@@ -1008,6 +1008,9 @@ m3-empty-bowl/a04.mp3	boy	I saw it from my window last night. A lord's cart has 
 m3-empty-bowl/a05.mp3	sylvie	No lamps. No bells. Somebody did not want us to know.
 m3-empty-bowl/a06.mp3	narrator	There are footprints, too. Some have a lot of snow on them. Some have only a little. Some have no snow at all.
 m3-empty-bowl/a07.mp3	boy	So he walked to the grain house. He was there for a long time. Then he left.
+m3-empty-bowl/a07a.mp3	narrator	Bram brings Dugan, the blacksmith. Dugan looks at the lines. His black beard is full of snow. There are small square holes in the lines, too.
+m3-empty-bowl/a07b.mp3	narrator	"Those are from nails," says Dugan. "I make round ones for our carts. Square ones? I only see them on carts from the Towers."
+m3-empty-bowl/a07c.mp3	boy	A cart from the Towers! So why no lamps? They always want us to see them.
 m3-empty-bowl/a08.mp3	dragon	Look! A horse was here. It walks and turns. It walks and turns. Oh, my head!
 m3-empty-bowl/a09.mp3	narrator	You follow the horse. It is behind the trees. There is an old mail bag on its neck. It cannot stand still.
 m3-empty-bowl/a10.mp3	boy	Is this the horse with the cart?
@@ -1022,6 +1025,9 @@ m3-empty-bowl/b05.mp3	rose	Did he pay me for the soup? With one grain?
 m3-empty-bowl/b06.mp3	thomas	One grain is one grain. You must give him half a grain back.
 m3-empty-bowl/b07.mp3	narrator	They talk and talk. You go to the wall. There is a mark on it. Somebody's finger touched every word, from the first to the last.
 m3-empty-bowl/b08.mp3	dragon	He sat here. He read the wall. He ate the soup. Why did he not knock?
+m3-empty-bowl/b08a.mp3	narrator	You ask everyone. Nobody heard a knock. Beth's goose made one sound and went back to sleep. Boton's dog was quiet. But there is bread on its face!
+m3-empty-bowl/b08b.mp3	dragon	He gave the dog some bread. So it was quiet! I do not think he is a bad person.
+m3-empty-bowl/b08c.mp3	rose	It was so cold last night. One knock, and I would open the door. I would give him one more bowl.
 m3-empty-bowl/b09.mp3	narrator	Thomas does not speak. He puts his finger on the mark. It stops at the last line for a long time. "Anyone can measure again."
 m3-empty-bowl/b11.mp3	rose	Good. It can stay with ours.
 m3-empty-bowl/b12.mp3	thomas	Good. It can grow next to my three. I can count to four now.
@@ -1050,6 +1056,10 @@ m3-empty-bowl/d09.mp3	finn	There is a woman at Three Lamps Harbor. Every day, sh
 m3-empty-bowl/d10.mp3	narrator	Everyone looks at the stool. Sylvie puts your book in your bag. You were here for almost three months. It is time to go.
 m3-empty-bowl/d11.mp3	rose	The road to the sea is not so bad. Take this scarf. The wind there is hard, like my dad!
 m3-empty-bowl/d12.mp3	shipwright	Me? Hard? Hmm. Tie it two times. Then it will not fly away.
+m3-empty-bowl/d12a.mp3	narrator	Your bag gets heavier. Beth gives you six eggs. The cobbler fixed your boots. Miss Dayan takes a piece of chalk from her hair. "This is for you," she says.
+m3-empty-bowl/d12b.mp3	narrator	Bram gives you some of his rope. There are ten spaces on it. "Is something strange? Measure it," he says. "Measure it two times."
+m3-empty-bowl/d12c.mp3	narrator	Boton shakes your hand. He uses his right hand. His pocket is empty now. He wants to say something. "Nice day," he says. Then he laughs.
+m3-empty-bowl/d12d.mp3	thomas	You read my letter to me that day. Without you, I would still paint that wall. Please read for other people, too.
 m3-empty-bowl/d13.mp3	narrator	Everyone walks with you to the bridge. Bram stops at the sign. He does not say goodbye. "I will send you the numbers," he says.
 m3-empty-bowl/d14.mp3	narrator	You cross the bridge and look back. Rose puts a bowl of soup by the stool. "Did you eat?" she asks the stool.
 m3-four-small-things/a03.mp3	mender	Is this where the bell points? Do you want to draw it on the big map?
@@ -1395,16 +1405,16 @@ m3-line-46/g08.mp3	dragon	And what else?
 m3-line-46/g09.mp3	shipwright	Turnips. And then, more turnips.
 m3-line-46/g10.mp3	narrator	Thomas laughs. Then he stops. "But I could smell bread every morning. Why?" Garo looks down and cleans his shoes.
 m3-line-46/g10a.mp3	shipwright	Do not look at me! No carts. All right. But Lord Glenn is a good man. Come and see me one day. I will show you something.
-m3-rider-north/a01.mp3	narrator	There are seven papers on the table. There is something on each one. Bread, a stone, a bowl. Thomas bites his pen. He has ink on his face.
+m3-rider-north/a01.mp3	narrator	It is colder every day. There are seven papers on the table. There is something on each one. Bread, a stone, a bowl. Thomas bites his pen. He has ink on his face.
 m3-rider-north/a03y.mp3	thomas	I started my third letter that night. Now look! I still cannot write one line.
 m3-rider-north/a03n.mp3	thomas	Did he get my first letter? It is my question. I must write and ask him.
 m3-rider-north/a04.mp3	thomas	I tried seven times. I stopped seven times. It only says "Lord Glenn."
-m3-rider-north/a04b.mp3	thomas	My second letter is in my pocket. The snow was too deep. It never left town.
-m3-rider-north/a05.mp3	dragon	All seven are the same.
+m3-rider-north/a04b.mp3	thomas	I wrote two letters before. The snow was deep, so the second one never left. I gave the first one to a rider. But Lord Glenn never wrote back.
+m3-rider-north/a05.mp3	dragon	All seven are the same. They all say "Lord Glenn." Why did you write it seven times?
 m3-rider-north/a06.mp3	narrator	Other people see only two words. But you can see more. There were more words under them. He wrote them. Then he cut them out.
 m3-rider-north/a07.mp3	thomas	You can see them? Then please do not read them out loud. Read them by yourself. Then put them back.
 m3-rider-north/a08.mp3	narrator	You put the papers back. The bread goes on this one. The bowl goes on that one. Then you point at the last paper. The next line is empty.
-m3-rider-north/a09.mp3	thomas	Yes, line two. Line one is his name. In line three, I talk to him. But first I must know. Did he hear me?
+m3-rider-north/a09.mp3	thomas	Yes, I am stuck at line two. Did he get my first letter? If yes, I write one thing. If no, I write another.
 m3-rider-north/a10.mp3	sylvie	Who took your first letter?
 m3-rider-north/a11.mp3	thomas	A rider. I was very busy that day. I gave him the letter. Then I went back inside. I did not see him go.
 m3-rider-north/a12.mp3	narrator	You hear little bells from the bridge. The doors open. "The rider is here!" someone shouts. "The last trip north before the snow!"
@@ -1416,7 +1426,7 @@ m3-rider-north/b03b.mp3	narrator	Boton gives her a letter. There are four names 
 m3-rider-north/b03c.mp3	messenger	There is a question in it, right? Three Pines is not far. They can answer in a few days.
 m3-rider-north/b03d.mp3	narrator	Miss Dayan gives her a small bag. There are four white grains and four names. "Tell them this," she says. "The door is always open."
 m3-rider-north/b03e.mp3	messenger	Four grains. Four names. I will put them in their hands. Three Pines is not far.
-m3-rider-north/b03f.mp3	narrator	Boton writes the name of the village. He writes it very fast. He knows it well. Then they talk about Thomas's letter. Everyone talks at the same time!
+m3-rider-north/b03f.mp3	narrator	Boton writes the name of the village for Liv. He writes the way there, too. He does not look it up. He writes it very fast.
 m3-rider-north/b03g.mp3	dragon	You did not look it up! Do you go to that village a lot?
 m3-rider-north/b03h.mp3	ruben	Ahem. I never went there. They left a note when they went home. It told us the way. I read it a few times.
 m3-rider-north/b03i.mp3	dragon	You read it a few times, and you still know it? Fourteen years is a long time!
@@ -1434,7 +1444,7 @@ m3-rider-north/b13.mp3	narrator	Someone coughs. "Ahem." He coughs again. Thomas 
 m3-rider-north/b14.mp3	narrator	The sky turns dark. Two big paper wings! Words fall down like leaves. A paper dragon takes the bag. It flies over the bridge.
 m3-rider-north/b15.mp3	messenger	My bag! All your letters are in it!
 m3-rider-north/b16.mp3	dragon	It already had a paper in its foot.
-m3-rider-north/b17.mp3	sylvie	It is losing its words. It cannot fly far. Go over the bridge. Then go southwest!
+m3-rider-north/b17.mp3	sylvie	It is losing its words. It forgot its name, so it cannot fly far. Go over the bridge. Then go southwest!
 m3-rider-north/c01.mp3	narrator	The bag is on the grass. The paper dragon sits on it like a hen. It holds something in its left foot. You can see a little yellow paper.
 m3-rider-north/c02.mp3	narrator	Liv puts out her hand. Snap! There goes her glove. It bites everyone. But the letters are all fine.
 m3-rider-north/c03.mp3	messenger	Wait. Look at it. It keeps the wind away from the letters. Then it stops people. It brings letters, just like me.
@@ -1480,12 +1490,12 @@ m3-rider-north/z01.mp3	thomas	Yes. He rode away that day. He only saw the first 
 m3-rider-north/d20.mp3	narrator	Thomas folds the letter. He puts a red seal on it. He blows on it. He blows again. There are no old papers on the table now.
 m3-rider-north/d21.mp3	messenger	The snow is coming! Write faster! My cake is almost gone!
 m3-rider-north/e02a.mp3	narrator	The long table is already here. Today, every family brings one more. The tables go all the way to the bridge. "First we eat," says Thomas. "Then we send it."
-m3-rider-north/e02b.mp3	narrator	The bucket is still by the little hole. Rose brings her table. Every family brings one. The tables go all the way to the bridge. It is a big day!
+m3-rider-north/e02b.mp3	narrator	You come out with the letter. Rose brings her table. Every family brings one. The tables go all the way to the bridge. "First we eat," says Thomas. "Then we send it."
 m3-rider-north/e03.mp3	dragon	Will Lord Glenn write back?
 m3-rider-north/e04.mp3	thomas	I do not know. But a note will come. And someone will give it to me.
 m3-rider-north/e05.mp3	ruben	Right away! I will not wait one minute.
 m3-rider-north/e06.mp3	narrator	The paper dragon sits next to Thomas. Its feet are empty now. The boy gives it some cake. It holds the cake very softly.
-m3-rider-north/e07.mp3	sylvie	Your letter got there fourteen years ago. Lord Glenn did not write back. I thought the letter was lost.
+m3-rider-north/e07.mp3	sylvie	One thing is strange. Lord Glenn got your letter fourteen years ago. But he never wrote back.
 m3-rider-north/e08.mp3	thomas	Me, too. He is so kind to everyone. Why did he not write back? Let him tell us.
 m3-rider-north/e08a.mp3	boy	Does his mother call him "Lord," too?
 m3-rider-north/e08b.mp3	narrator	Everyone laughs. Then they stop. They all know Lord Glenn. But nobody knows about his mother.
@@ -1516,8 +1526,12 @@ m3-rope-count/a02.mp3	ruben	The paper from the Scale Tower is here! One word is 
 m3-rope-count/a03.mp3	ruben	The Scale Tower says "enough." So it is enough. I can sleep well this winter.
 m3-rope-count/a04.mp3	narrator	Everyone is happy. But Thomas does not smile. He reads the paper. He looks at the wall behind him.
 m3-rope-count/a05.mp3	boy	Did they come here and count? I did not see them.
-m3-rope-count/a06.mp3	ruben	Ahem. It is very far. They do not come. They just know.
-m3-rope-count/a07.mp3	thomas	The man with the stone cup said this to us. Count with your own hands first. I want to count it again.
+m3-rope-count/a06.mp3	ruben	It is very far. They do not come. They just know.
+m3-rope-count/a07.mp3	thomas	The man with the stone box taught us this. "Count it with your own hands. Then say the number." I want to count it again.
+m3-rope-count/a07a.mp3	ruben	No need, Thomas. It is so cold. Your knees are bad. The paper says "enough." Why count?
+m3-rope-count/a07b.mp3	narrator	Thomas takes out some old papers. Last year: three bags a day, enough. The year before: three bags a day, enough. They are all the same!
+m3-rope-count/a07c.mp3	dragon	It is just like the weather paper! They all say the same thing.
+m3-rope-count/a07d.mp3	thomas	Last time, I saw the number on the wall. I did not count. I was ten days late. This time, I want to count first.
 m3-rope-count/a08.mp3	narrator	Thomas goes up the ladder. One step. Two steps. "Crack!" says his knee. He sits down.
 m3-rope-count/a09.mp3	dragon	I can fly up and count! One, two, three. Oh. Did I count this one already?
 m3-rope-count/a10.mp3	boy	Do not count every bag. We can use a rope! Our teacher showed us. All seven of us can help!
@@ -1525,15 +1539,24 @@ m3-rope-count/b01.mp3	narrator	You go inside. The bags go up, up, up. The childr
 m3-rope-count/b02.mp3	narrator	Bram pulls the rope. The others count. "One, two, three." Snap! The rope breaks. Two children fall into some empty bags.
 m3-rope-count/b02a.mp3	dragon	My tail can be a rope, too! Look! From here to here is one tail!
 m3-rope-count/b02b.mp3	boy	No. Your tail moves. It was one tail. Now it is one and a half!
-m3-rope-count/b03.mp3	narrator	Sylvie takes the two ends. "Are you OK?" she asks the children. Her hands move two times. The rope is good again.
+m3-rope-count/b03.mp3	narrator	Sylvie takes the two ends. "Are you OK?" she asks the children. Her hands move two times. The rope is good again. Ada is here with some soup. She sees it.
 m3-rope-count/b04.mp3	woman	That is my knot. Where did you learn it?
 m3-rope-count/b05.mp3	sylvie	I do not know. My hands just did it.
-m3-rope-count/b06.mp3	narrator	Ada is here with some hot soup. She holds the knot. She looks at Sylvie, but she does not ask again. You draw the knot in your book.
+m3-rope-count/b06.mp3	narrator	Ada holds the knot. She looks at Sylvie, but she does not ask again. You draw the knot in your book.
+m3-rope-count/b06a.mp3	narrator	They eat the soup and start again. "Ten bags!" says Bram. "No, eleven!" says another boy. They get louder and louder.
+m3-rope-count/b06b.mp3	sylvie	Do not shout. Show each other. What did you count?
+m3-rope-count/b06c.mp3	narrator	The boy points at the knots. There are eleven. Bram points at the bags. There are ten. They look at each other.
+m3-rope-count/b06d.mp3	dragon	I see it! There is a knot at the start of the rope. Eleven knots, but only ten spaces!
+m3-rope-count/b06e.mp3	narrator	They were both right! Bram ties some yarn on the first knot. "Do not count this one," he says. "Start from the next one."
 m3-rope-count/b08.mp3	boy	Wait! Do not count those five piles. Greta keeps them for her friends.
 m3-rope-count/b09.mp3	narrator	You finish. Bram writes three numbers on a paper. Then he starts at the other end and does it again.
 m3-rope-count/b10.mp3	narrator	Seven children, seven papers. All the papers say the same thing. Eighty bags short. Nobody says a word.
+m3-rope-count/b10a.mp3	narrator	"Do we tell the grown-ups?" asks the smallest girl. "They were so happy this morning." "Maybe the snow will go early," says a boy.
+m3-rope-count/b10b.mp3	sylvie	And what if it does not?
+m3-rope-count/b10c.mp3	narrator	They look at the number. You can hear Beth outside. "We have enough wheat!" she says. "I will make more cakes!" Bram folds his paper. He opens it. He folds it again.
+m3-rope-count/b10d.mp3	boy	I will tell them. But stay with me. Nobody goes home first.
 m3-rope-count/c01.mp3	narrator	In the evening, the grown-ups come. Bram stands by the table. He holds up his paper. He reads the numbers.
-m3-rope-count/c02.mp3	boy	So we have food for one hundred days. But the snow stays for one hundred and twenty.
+m3-rope-count/c02.mp3	boy	So the food is for one hundred days. That is twenty days short. We need eighty more bags.
 m3-rope-count/c03.mp3	narrator	Nobody speaks. Boton looks at the paper from the Scale Tower. He looks again. It still says "enough."
 m3-rope-count/c04.mp3	shipwright	Children did this. It does not count!
 m3-rope-count/c06.mp3	boy	Here you are. Pull it straight, please. No jumping.
@@ -1547,15 +1570,26 @@ m3-rope-count/c09.mp3	dragon	I measured my food, too. I ate half a bag.
 m3-rope-count/c10.mp3	ruben	The paper said, "Do not count." So I did not count. I said, "Do not worry."
 m3-rope-count/c11.mp3	thomas	It is only November. We have time. Last time, we found out very late.
 m3-rope-count/c12.mp3	narrator	Boton looks up. He takes a pen. "We need eighty bags," he says. "Where can we get them? Let us all think."
+m3-rope-count/c12a.mp3	narrator	"We can eat less," says the cobbler. "We did that last time," says Beth. "Then everyone looked for a cat at night!" People laugh. But they do not want to do it again.
+m3-rope-count/c12b.mp3	rose	It was a good year. Every house has some wheat. Can each family give one bag?
+m3-rope-count/c12c.mp3	narrator	"We have two bags," says the hunter. "You can have one." The old man and woman by the bridge put up their hands. "One bag," they say. "This time, we talked about it first!"
+m3-rope-count/c12d.mp3	narrator	Boton writes every name. Next to his name, he writes "two." "No," says Bram. "One for each house. It is the same for everyone." So Boton changes it.
 m3-rope-count/d01.mp3	narrator	The next morning, there is a long line. Every family brings one bag. There are thirty-seven families. Nobody is missing.
+m3-rope-count/d01a.mp3	narrator	The children stand at the door. Bram measures each bag. Another boy measures it again. If the numbers are the same, the bag can go in. Dugan's bag is very fat. He is very proud.
 m3-rope-count/d02.mp3	rose	Last time, they came at night. "I want to find my cat." Now they come in the day!
 m3-rope-count/d03.mp3	shipwright	I do not want to find a cat today. I am here with wheat!
 m3-rope-count/d04.mp3	boy	Eighty take away thirty-seven. We still need forty-three.
 m3-rope-count/d05.mp3	ruben	The road is still open. Garo and I will go south today. We will buy forty-three bags.
+m3-rope-count/d05a.mp3	narrator	They need money for the wheat. Boton puts his hat on the steps. Everyone puts some coins in it. The children have nine coins. They put them all in.
+m3-rope-count/d05b.mp3	narrator	Beth gives Boton some goose eggs. "Do not eat them on the road!" she says. Garo counts the empty bags. At twenty-seven, the little dragon comes out of a bag. He has to start again.
 m3-rope-count/d06.mp3	narrator	Thomas gives you his brush. "Write it on the wall," he says. "Then everyone can see how we did it."
 m3-rope-count/d07.mp3	narrator	You finish the last line. Bram writes something, too. "November 15. Anyone can measure again."
 m3-rope-count/d08.mp3	thomas	That is good. If I forget again, tell me to look at the wall.
 m3-rope-count/d09.mp3	narrator	Boton puts the Tower's paper next to it. People stop. They look left. They look right. Then they count with their fingers.
+m3-rope-count/d09a.mp3	narrator	A man comes by with some cloth to sell. He stops at the wall. He takes out a paper, too. It has the same red mark. It says "enough," too.
+m3-rope-count/d09b.mp3	dragon	Is that from your village? Did you count?
+m3-rope-count/d09c.mp3	narrator	The man shakes his head. He looks at the wall for a long time. Then he asks Bram for some rope with knots. He puts it with his paper.
+m3-rope-count/d09d.mp3	boy	Pull it straight! And do not count the first knot!
 m3-rope-count/d10.mp3	narrator	The cart goes south. Thomas sits on the steps. He touches the old letter in his pocket. He has one more question.
 m3-ship-that-waits/a01.mp3	narrator	Tilly comes back. She has a sheep! It has a blue ribbon.
 m3-ship-that-waits/a02.mp3	girl	They want a sheep! I can hear it. Sheep!

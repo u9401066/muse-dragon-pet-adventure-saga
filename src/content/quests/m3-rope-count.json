@@ -73,7 +73,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "十一月十三日，天氣一下子變冷了，山頂已經白了一圈。糧倉前面，波頓拿著一張蓋了紅印的單子，笑得嘴巴都合不起來。",
+      "text": "十一月十五日，天氣一下子變冷了，山頂已經白了一圈。糧倉前面，波頓拿著一張蓋了紅印的單子，笑得嘴巴都合不起來。",
       "en": "It is November. It is cold now. There is snow on the mountain. Boton has a paper with a red mark. He is very happy.",
       "next": "a02"
     },
@@ -168,15 +168,43 @@
     "a06": {
       "type": "line",
       "speaker": "ruben",
-      "text": "咳。那麼遠，怎麼會來呢？衡塔不用來，也知道。",
-      "en": "Ahem. It is very far. They do not come. They just know.",
+      "text": "那麼遠，怎麼會來呢？衡塔不用來，也知道。",
+      "en": "It is very far. They do not come. They just know.",
       "next": "a07"
     },
     "a07": {
       "type": "line",
       "speaker": "thomas",
       "text": "那個扛石斗的人教過我們，沒有親手數過的東西，不要說出數目。我想自己再數一次。",
-      "en": "The man with the stone cup said this to us. Count with your own hands first. I want to count it again.",
+      "en": "The man with the stone box taught us this. \"Count it with your own hands. Then say the number.\" I want to count it again.",
+      "next": "a07a"
+    },
+    "a07a": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "不用啦，湯瑪。外面這麼冷，你的膝蓋又不好。單子上都寫了夠，還有什麼好數的？",
+      "en": "No need, Thomas. It is so cold. Your knees are bad. The paper says \"enough.\" Why count?",
+      "next": "a07b"
+    },
+    "a07b": {
+      "type": "narration",
+      "text": "湯瑪走進門裡，拿出一疊舊單子，在石階上一張一張排開。去年的寫著：一日三袋，一百二十日，夠。前年的也一樣。再前一年的，還是一樣。",
+      "en": "Thomas takes out some old papers. Last year: three bags a day, enough. The year before: three bags a day, enough. They are all the same!",
+      "next": "a07c"
+    },
+    "a07c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這跟天氣籤好像喔！每一張都寫一樣的字。",
+      "en": "It is just like the weather paper! They all say the same thing.",
+      "listen": "weather",
+      "next": "a07d"
+    },
+    "a07d": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "上一次，我看見牆上寫著一百二十，就沒有再算。等我發現不對，已經過了十天。這一次，我想先數，再放心。",
+      "en": "Last time, I saw the number on the wall. I did not count. I was ten days late. This time, I want to count first.",
       "next": "a08"
     },
     "a08": {
@@ -241,14 +269,14 @@
     },
     "b03": {
       "type": "narration",
-      "text": "希爾薇撿起斷掉的兩頭。她一邊問那兩個孩子有沒有受傷，一邊動了兩下手，繩子就接好了。她連看都沒有看。",
-      "en": "Sylvie takes the two ends. \"Are you OK?\" she asks the children. Her hands move two times. The rope is good again.",
+      "text": "希爾薇撿起斷掉的兩頭。她一邊問那兩個孩子有沒有受傷，一邊動了兩下手，連看都沒有看，繩子就接好了。小布的媽媽艾妲送熱湯來，剛好站在旁邊看見了。",
+      "en": "Sylvie takes the two ends. \"Are you OK?\" she asks the children. Her hands move two times. The rope is good again. Ada is here with some soup. She sees it.",
       "next": "b04"
     },
     "b04": {
       "type": "line",
       "speaker": "woman",
-      "text": "……這個結，跟我打的一模一樣。妳在哪裡學的？",
+      "text": "妳剛才打的這個結，跟我打的一模一樣。妳在哪裡學的？",
       "en": "That is my knot. Where did you learn it?",
       "next": "b05"
     },
@@ -261,8 +289,41 @@
     },
     "b06": {
       "type": "narration",
-      "text": "艾妲送熱湯來給孩子們喝，剛好站在旁邊。她把那個結握在手裡，看了看希爾薇，沒有再問。你把這個結畫進《旅人手札》。",
-      "en": "Ada is here with some hot soup. She holds the knot. She looks at Sylvie, but she does not ask again. You draw the knot in your book.",
+      "text": "艾妲把那個結握在手裡，看了看希爾薇，沒有再問。你把這個結的樣子，畫進《旅人手札》裡。",
+      "en": "Ada holds the knot. She looks at Sylvie, but she does not ask again. You draw the knot in your book.",
+      "next": "b06a"
+    },
+    "b06a": {
+      "type": "narration",
+      "text": "大家喝完湯，繼續量。小布說一排有十袋，圍著綠圍巾的男孩說是十一袋。兩個人都說自己數了兩次，越說越大聲，連屋頂上的麻雀都飛走了。",
+      "en": "They eat the soup and start again. \"Ten bags!\" says Bram. \"No, eleven!\" says another boy. They get louder and louder.",
+      "listen": "eleven",
+      "next": "b06b"
+    },
+    "b06b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "先不要吵。你們一個一個指給對方看，自己剛才數的是什麼。",
+      "en": "Do not shout. Show each other. What did you count?",
+      "next": "b06c"
+    },
+    "b06c": {
+      "type": "narration",
+      "text": "綠圍巾指著繩子上的結，從頭數到尾，真的有十一個。小布指著麥袋，一袋一袋數過去，也真的是十袋。兩個人都愣住了。",
+      "en": "The boy points at the knots. There are eleven. Bram points at the bags. There are ten. They look at each other.",
+      "next": "b06d"
+    },
+    "b06d": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我看出來了！繩子的頭也有一個結。結有十一個，結跟結的中間只有十格！",
+      "en": "I see it! There is a knot at the start of the rope. Eleven knots, but only ten spaces!",
+      "next": "b06e"
+    },
+    "b06e": {
+      "type": "narration",
+      "text": "原來兩個人都沒有數錯，只是一個數結，一個數格子。小布從帽子上拆下一截毛線，綁在第一個結上：「這個結不算，從下一個開始數。」綠圍巾替他拉緊。",
+      "en": "They were both right! Bram ties some yarn on the first knot. \"Do not count this one,\" he says. \"Start from the next one.\"",
       "next": "b07"
     },
     "b07": {
@@ -289,7 +350,7 @@
     "p02": {
       "type": "passage",
       "title": "小布的量麥單",
-      "text": "【十一月十四日，在糧倉裡量】\n\n一排：十袋。\n一層：五排。\n從地上疊到上面：八層。\n\n【從另一頭再量一次】\n\n一排：十袋。一層：五排。疊起來：八層。\n跟第一次一樣。\n\n【問磨坊的蘿絲姊姊】\n\n現在鎮上一天要磨幾袋麥子？\n她說：「四袋。北邊來的人，有幾家留下來了。小孩也長大了，比從前會吃。」\n\n【問湯瑪爺爺】\n\n還要幾天雪才會融？\n他說：「從明天算起，一百二十天。」\n\n【還沒算】\n\n一共有幾袋？可以吃幾天？",
+      "text": "【十一月十五日，在糧倉裡量】\n\n一排：十袋。\n一層：五排。\n從地上疊到上面：八層。\n\n【從另一頭再量一次】\n\n一排：十袋。一層：五排。疊起來：八層。\n跟第一次一樣。\n\n【問磨坊的蘿絲姊姊】\n\n現在鎮上一天要磨幾袋麥子？\n她說：「四袋。北邊來的人，有幾家留下來了。小孩也長大了，比從前會吃。」\n\n【問湯瑪爺爺】\n\n還要幾天雪才會融？\n他說：「從明天算起，一百二十天。」\n\n【還沒算】\n\n一共有幾袋？可以吃幾天？",
       "glossary": [
         {
           "word": "磨",
@@ -356,6 +417,33 @@
       "type": "narration",
       "text": "七個孩子各算各的，算完把紙攤在一起。七張紙上都寫著同一個數目：差八十袋。沒有人歡呼，大家忽然都安靜下來。",
       "en": "Seven children, seven papers. All the papers say the same thing. Eighty bags short. Nobody says a word.",
+      "next": "b10a"
+    },
+    "b10a": {
+      "type": "narration",
+      "text": "「要跟大人說嗎？」最小的女孩問，「他們今天早上那麼高興。」綠圍巾說，不然先不要講，說不定今年的雪會早一點融。",
+      "en": "\"Do we tell the grown-ups?\" asks the smallest girl. \"They were so happy this morning.\" \"Maybe the snow will go early,\" says a boy.",
+      "next": "b10b"
+    },
+    "b10b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "要是今年的雪，沒有早一點融呢？",
+      "en": "And what if it does not?",
+      "next": "b10c"
+    },
+    "b10c": {
+      "type": "narration",
+      "text": "大家低頭看著紙上的八十。外面有人在笑，是貝嬸在跟柯提說，衡塔的單子到了，今年可以多烤幾次餅。小布把紙摺好，又打開，又摺好。",
+      "en": "They look at the number. You can hear Beth outside. \"We have enough wheat!\" she says. \"I will make more cakes!\" Bram folds his paper. He opens it. He folds it again.",
+      "next": "b10d"
+    },
+    "b10d": {
+      "type": "line",
+      "speaker": "boy",
+      "expr": "sad",
+      "text": "我來說。可是你們都要站在我旁邊，一個都不可以先回家。",
+      "en": "I will tell them. But stay with me. Nobody goes home first.",
       "next": "c01"
     },
     "c01": {
@@ -368,7 +456,7 @@
       "type": "line",
       "speaker": "boy",
       "text": "所以……到雪融的時候，會少二十天。差八十袋。",
-      "en": "So we have food for one hundred days. But the snow stays for one hundred and twenty.",
+      "en": "So the food is for one hundred days. That is twenty days short. We need eighty more bags.",
       "next": "c03"
     },
     "c03": {
@@ -420,7 +508,7 @@
         {
           "id": "mill",
           "title": "磨坊的領麥簿",
-          "quote": "「十一月十二日，磨四袋。十一月十三日，磨四袋。葛羅。」"
+          "quote": "「十一月十三日，磨四袋。十一月十四日，磨四袋。葛羅。」"
         }
       ],
       "next": "c05"
@@ -468,7 +556,7 @@
     "t01": {
       "type": "tale",
       "title": "葛羅把麥子又量了一遍",
-      "text": "葛羅捲起袖子，把鬍子塞進衣領裡，免得被繩子纏住。\n\n蘿絲把燈掛高一點。大人都圍在旁邊看，連波頓也踮起腳尖。葛羅先檢查繩子上的結，一個一個跟麥袋比過去，想找出一個太寬的，或是太窄的。他找了好久，一個也沒有找到。\n\n「結還可以。」他說，「那是你們運氣好。」\n\n他把繩子拉直。\n\n「一排，十袋。」他大聲念，「哼，這個誰都會數。」\n\n他走到另一邊，彎下腰。\n\n「五排。」\n\n聲音小了一點。\n\n接著要量疊了幾層。葛羅不肯讓孩子爬，自己扶著梯子上去，把繩子從最高的那一袋垂下來，要小布在下面看結。繩子晃來晃去，晃到幼龍的鼻子上。幼龍打了一個噴嚏，麥灰飛得滿屋子都是。\n\n「八層。」小布說。\n\n「你再看一次。」\n\n「八層。」\n\n「換一個人看。」\n\n七個孩子輪流看，每個人都說八層。波頓也來看，看完咳了一聲，說是八層。最小的那個還不太會數，她先數成七層，自己又從頭數，數了三遍，抬起頭說：「八。」\n\n葛羅在梯子上坐了好一會兒。糧倉裡好安靜，只聽得到他嘴裡念著：「五十，一百，一百五十……」他每念一次，就扳下一根手指頭。扳到第八根，他停住了。\n\n他爬下來，把鬍子從衣領裡拉出來。兩撇鬍子都垂了下來。\n\n「怎麼樣？」蘿絲問。\n\n「算。」葛羅說。\n\n「你還要算什麼？」\n\n「我是說，他們量的，算。」\n\n他把繩子捲好，一圈一圈，捲得很整齊，然後兩隻手捧著，還給小布。\n\n「借我一段，好不好？」他小聲說，「我想帶回去量磨坊。」",
+      "text": "葛羅捲起袖子，把鬍子塞進衣領裡，免得被繩子纏住。\n\n蘿絲把燈掛高一點。大人都圍在旁邊看，連波頓也踮起腳尖。葛羅先檢查繩子上的結，一個一個跟麥袋比過去，想找出一個太寬的，或是太窄的。他找了好久，一個也沒有找到。\n\n他不甘心，抱出最胖的一袋來量，多了一根手指。又抱出最瘦的一袋，少了一根手指。\n\n「胖的多一點，瘦的少一點，加起來剛剛好。」黛恩老師說。\n\n「我知道！」葛羅說。\n\n「結還可以。」他說，「那是你們運氣好。」\n\n他把繩子拉直。\n\n「一排，十袋。」他大聲念，「哼，這個誰都會數。」\n\n他走到另一邊，彎下腰。\n\n「五排。」\n\n聲音小了一點。\n\n接著要量疊了幾層。葛羅不肯讓孩子爬，自己扶著梯子上去，把繩子從最高的那一袋垂下來，要小布在下面看結。繩子晃來晃去，晃到幼龍的鼻子上。幼龍打了一個噴嚏，麥灰飛得滿屋子都是。\n\n「等一下！」葛羅在上面喊，「說不定只有外面疊得漂亮，裡面是空的！」\n\n大家都愣住了。這件事，連孩子們也沒有想到。\n\n葛羅把手伸進麥袋的縫裡，一直伸到肩膀，臉都貼在麻袋上了。他摸了好久，摸到的還是麥袋。他換一邊，再伸進去摸，也是麥袋。\n\n「後面也有。」他說，好像有一點放心，又好像有一點失望。\n\n「八層。」小布在下面說。\n\n「你再看一次。」\n\n「八層。」\n\n「換一個人看。」\n\n七個孩子輪流看，每個人都說八層。波頓也來看，看完咳了一聲，說是八層。最小的那個還不太會數，她先數成七層，自己又從頭數，數了三遍，抬起頭說：「八。」\n\n葛羅在梯子上坐了好一會兒。杜根在下面扶著梯子，手都痠了，也沒有催他。糧倉裡好安靜，只聽得到他嘴裡念著：「五十，一百，一百五十……」他每念一次，就扳下一根手指頭。扳到第八根，他停住了。\n\n他慢慢爬下來，把鬍子從衣領裡拉出來。蘿絲把記好的紙遞給他，上面寫著十、五、八。他沒有接。兩撇鬍子都垂了下來。\n\n「怎麼樣？」蘿絲問。\n\n「算。」葛羅說。\n\n「你還要算什麼？」\n\n「我是說，他們量的，算。」\n\n他把繩子捲好，一圈一圈，捲得很整齊，然後兩隻手捧著，還給小布。\n\n「借我一段，好不好？」他小聲說，「我想帶回去量磨坊。」\n\n「可以啊。」小布說，「可是第一個結不算喔。」\n\n「我當然知道。」葛羅把繩子放進口袋，走到門口，又走了回來。\n\n「哪一頭是第一個？」",
       "glossary": [
         {
           "word": "纏住",
@@ -539,12 +627,43 @@
       "type": "narration",
       "text": "波頓抬起頭來。他把右手從口袋裡拿出來，拿起一支筆：「那麼，差的八十袋，我們要從哪裡來？大家一起想。」",
       "en": "Boton looks up. He takes a pen. \"We need eighty bags,\" he says. \"Where can we get them? Let us all think.\"",
+      "next": "c12a"
+    },
+    "c12a": {
+      "type": "narration",
+      "text": "「少吃一點，也撐得過去。」柯提說。「那年就是少吃一點，」貝嬸說，「少到全鎮的人半夜都在找貓。」大家笑了，又一起搖搖頭。",
+      "en": "\"We can eat less,\" says the cobbler. \"We did that last time,\" says Beth. \"Then everyone looked for a cat at night!\" People laugh. But they do not want to do it again.",
+      "next": "c12b"
+    },
+    "c12b": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "今年收得多，家家都有存糧。一戶補一袋，大家拿得出來嗎？",
+      "en": "It was a good year. Every house has some wheat. Can each family give one bag?",
+      "next": "c12c"
+    },
+    "c12c": {
+      "type": "narration",
+      "text": "沃恩說他家有兩袋，可以拿一袋。橋邊那對老夫妻也舉起手，說他們已經商量好了，這次一家只拿一袋，不會兩個人各拿一袋。",
+      "en": "\"We have two bags,\" says the hunter. \"You can have one.\" The old man and woman by the bridge put up their hands. \"One bag,\" they say. \"This time, we talked about it first!\"",
+      "next": "c12d"
+    },
+    "c12d": {
+      "type": "narration",
+      "text": "波頓一家一家寫下來。寫到自己，他寫了「二」。小布說不行，一戶一袋，大家都一樣。他就把「二」改成「一」，改得很不好意思。",
+      "en": "Boton writes every name. Next to his name, he writes \"two.\" \"No,\" says Bram. \"One for each house. It is the same for everyone.\" So Boton changes it.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "text": "十五日一早，糧倉門口排了一長條人。貝嬸扛著一袋，杜根一手提一袋，另一袋是替柯提拿的。三十七戶，一戶補一袋，一家也沒有少。",
+      "text": "第二天一早，糧倉門口排了一長條人。貝嬸扛著一袋，杜根一手提一袋，另一袋是替柯提拿的。三十七戶，一戶補一袋，一家也沒有少。",
       "en": "The next morning, there is a long line. Every family brings one bag. There are thirty-seven families. Nobody is missing.",
+      "next": "d01a"
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "孩子們在門口收麥袋。小布量一次，綠圍巾量一次，兩個人說的一樣，才准放進去。杜根的袋子特別胖，他很得意，結果被請到旁邊，等老師一起看。",
+      "en": "The children stand at the door. Bram measures each bag. Another boy measures it again. If the numbers are the same, the bag can go in. Dugan's bag is very fat. He is very proud.",
       "next": "d02"
     },
     "d02": {
@@ -564,7 +683,7 @@
     "d04": {
       "type": "line",
       "speaker": "boy",
-      "text": "八十減三十七……還差四十三袋。",
+      "text": "八十減三十七……還差四十三袋。這四十三袋，要去哪裡找？",
       "en": "Eighty take away thirty-seven. We still need forty-three.",
       "next": "d05"
     },
@@ -573,6 +692,19 @@
       "speaker": "ruben",
       "text": "路還沒有封。今天下午，我就和葛羅趕車到南邊的村子去買。四十三袋，一袋也不能少。",
       "en": "The road is still open. Garo and I will go south today. We will buy forty-three bags.",
+      "next": "d05a"
+    },
+    "d05a": {
+      "type": "narration",
+      "text": "要買麥子，就要有錢。波頓把帽子翻過來，放在石階上，大家一個一個走過來，叮叮噹噹放進銅板。七個孩子把撿麥穗賺來的錢也倒進去，一共九個。",
+      "en": "They need money for the wheat. Boton puts his hat on the steps. Everyone puts some coins in it. The children have nine coins. They put them all in.",
+      "listen": "coins",
+      "next": "d05b"
+    },
+    "d05b": {
+      "type": "narration",
+      "text": "貝嬸塞給波頓一籃鵝蛋，說錢要是不夠，就用鵝蛋換，路上不准偷吃。葛羅在車上數空麻袋，數到二十七，幼龍從麻袋裡探出頭來，他只好從頭再數。",
+      "en": "Beth gives Boton some goose eggs. \"Do not eat them on the road!\" she says. Garo counts the empty bags. At twenty-seven, the little dragon comes out of a bag. He has to start again.",
       "next": "d06"
     },
     "d06": {
@@ -612,11 +744,37 @@
       "type": "narration",
       "text": "波頓把衡塔的單子貼在旁邊，兩個並排。看見的人都會停下來，看看左邊，再看看右邊，然後伸出手指頭，自己算一遍。",
       "en": "Boton puts the Tower's paper next to it. People stop. They look left. They look right. Then they count with their fingers.",
+      "next": "d09a"
+    },
+    "d09a": {
+      "type": "narration",
+      "text": "有個賣布的人牽著騾子路過，也停下來看。他從懷裡拿出一張折好的紙，舉到牆邊比了比。那張紙上也蓋著紅印，也寫著一個大大的「夠」。",
+      "en": "A man comes by with some cloth to sell. He stops at the wall. He takes out a paper, too. It has the same red mark. It says \"enough,\" too.",
+      "next": "d09b"
+    },
+    "d09b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那是你們村子的單子嗎？你們有沒有自己數過？",
+      "en": "Is that from your village? Did you count?",
+      "next": "d09c"
+    },
+    "d09c": {
+      "type": "narration",
+      "text": "賣布的人搖搖頭，在牆前面站了好久。臨走的時候，他向小布要了一段打好結的繩子，很小心地收進懷裡，跟那張紙放在一起。",
+      "en": "The man shakes his head. He looks at the wall for a long time. Then he asks Bram for some rope with knots. He puts it with his paper.",
+      "next": "d09d"
+    },
+    "d09d": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "每一格都要拉直喔！還有，第一個結不算！",
+      "en": "Pull it straight! And do not count the first knot!",
       "next": "d10"
     },
     "d10": {
       "type": "narration",
-      "text": "車子往南邊走遠了。湯瑪還坐在石階上，手伸進胸前的口袋，摸摸那封舊信。數目算好了，他心裡還有一件事放不下來。",
+      "text": "車子往南邊走遠了，幼龍一路追著車子跑，追到路標那裡才回來。湯瑪還坐在石階上，手伸進胸前的口袋，摸摸那封舊信。數目算好了，他心裡還有一件事放不下來。",
       "en": "The cart goes south. Thomas sits on the steps. He touches the old letter in his pocket. He has one more question.",
       "next": "z01"
     },

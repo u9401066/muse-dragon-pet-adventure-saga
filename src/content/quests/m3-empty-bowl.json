@@ -163,6 +163,26 @@
       "speaker": "boy",
       "text": "所以他走到糧倉，在那裡待了好久，天亮以前才走！",
       "en": "So he walked to the grain house. He was there for a long time. Then he left.",
+      "next": "a07a"
+    },
+    "a07a": {
+      "type": "narration",
+      "text": "小布把鐵匠杜根也拉來了。杜根趴在雪地上看輪印，鬍子上全是雪。輪印裡面，每隔一個手掌，就有一個方方的小洞，排得整整齊齊。",
+      "en": "Bram brings Dugan, the blacksmith. Dugan looks at the lines. His black beard is full of snow. There are small square holes in the lines, too.",
+      "next": "a07b"
+    },
+    "a07b": {
+      "type": "narration",
+      "text": "「那是輪子上的鐵釘。」杜根說，「我們的車用圓頭釘，都是我打的，歪來歪去。這麼整齊的方頭釘，我只在塔裡派來的官車上看過。」",
+      "en": "\"Those are from nails,\" says Dugan. \"I make round ones for our carts. Square ones? I only see them on carts from the Towers.\"",
+      "listen": "nails",
+      "next": "a07c"
+    },
+    "a07c": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "是塔裡的官車！那他們為什麼不掛燈？官車最喜歡讓大家知道是官車了。",
+      "en": "A cart from the Towers! So why no lamps? They always want us to see them.",
       "next": "a08"
     },
     "a08": {
@@ -260,11 +280,33 @@
       "speaker": "dragon",
       "text": "他坐在這裡，看完牆上的字，喝完湯，就走了。他為什麼不敲門呢？",
       "en": "He sat here. He read the wall. He ate the soup. Why did he not knock?",
+      "next": "b08a"
+    },
+    "b08a": {
+      "type": "narration",
+      "text": "你們去問了一圈，沒有人聽見敲門的聲音。貝嬸說，她的鵝半夜叫了一聲，叫完又睡了。波頓的狗沒有叫，可是牠今天不肯吃早餐，鬍子上還沾著麵包屑。",
+      "en": "You ask everyone. Nobody heard a knock. Beth's goose made one sound and went back to sleep. Boton's dog was quiet. But there is bread on its face!",
+      "listen": "bread",
+      "next": "b08b"
+    },
+    "b08b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他請狗吃麵包，所以狗沒有叫！我覺得他不是壞人。",
+      "en": "He gave the dog some bread. So it was quiet! I do not think he is a bad person.",
+      "next": "b08c"
+    },
+    "b08c": {
+      "type": "line",
+      "speaker": "rose",
+      "expr": "sad",
+      "text": "昨天晚上那麼冷。他只要敲一下門，我就會請他進來烤火，再多盛一碗給他。",
+      "en": "It was so cold last night. One knock, and I would open the door. I would give him one more bowl.",
       "next": "b09"
     },
     "b09": {
       "type": "narration",
-      "text": "湯瑪沒有說話。他把手指頭放在那道指印上，跟著走了一遍。走到「誰都可以再量一次」，指印停得特別久，那裡的炭灰都糊了。",
+      "text": "湯瑪沒有說話。他把手指頭放在那道指印上，跟著走了一遍。走到「誰都可以再量一次」，指印停得特別久，那幾個字的墨都被摸淡了。",
       "en": "Thomas does not speak. He puts his finger on the mark. It stops at the last line for a long time. \"Anyone can measure again.\"",
       "next": "b10"
     },
@@ -493,7 +535,7 @@
     "t01": {
       "type": "tale",
       "title": "沒有布簾的投麥粒",
-      "text": "三十七戶，一戶一粒。學舍的七個孩子，一人一粒。黛恩老師先在牆上寫好：一共四十四粒。\n\n「這次數目要是又不對，」葛羅說，「先去看凳子底下。」\n\n大家都笑了，笑得最大聲的是貝嬸。\n\n大家排成一排，慢慢往前走。罐子放在燈下，誰拿了什麼顏色，每個人都看得到。輪到杜根，他捏著一粒黑的，站在罐子前面，臉脹得好紅。\n\n「我不是不要數。」他說，「我是說，一月的倉庫像冰窖。去年我進去搬麥子，手黏在鐵門把上，拔都拔不下來。每個月都要數，誰受得了？」\n\n從前沒有人這樣說過。大家都停下來想。\n\n「門口可以生一盆火。」蘿絲說。\n\n「可以輪流。」沃恩說，「一次去五個人，手冷了就換。」\n\n「我可以煮湯。」艾妲說。\n\n杜根想了想。他把黑麥粒投進去，說：「那我還是投黑的。你們說好要生火，我才來。」\n\n「好。」波頓拿筆記下來，「生火，輪流，煮湯。」\n\n輪到小布。他把白麥粒放進罐子裡，放得很輕，好像怕它會痛。後面最小的那個孩子搆不到罐口，希爾薇把她抱起來。她拿著一粒黑的，看了看大家。\n\n「我也怕冷。」她小聲說，「而且我只會數到二十。」\n\n「那妳數前面二十袋。」小布說，「後面的我來。」\n\n她想了想，還是把黑的投進去了。沒有人叫她換一粒。\n\n倒出來數，白的三十九粒，黑的五粒。小布數了一遍，老師數了一遍，葛羅路過，也數了一遍。\n\n一共四十四粒，剛剛好。\n\n「五粒黑的，都說了原因。」黛恩老師說，「有人怕冷，有人怕累，有人怕數錯。我們一個一個來解決。」\n\n那天晚上，大家很晚才回家。走的時候，沒有人把手藏在口袋裡。",
+      "text": "三十七戶，一戶一粒。學舍的七個孩子，一人一粒。黛恩老師先在牆上寫好：一共四十四粒。\n\n「這次數目要是又不對，」葛羅說，「先去看凳子底下。」\n\n大家都笑了，笑得最大聲的是貝嬸。\n\n大家排成一排，慢慢往前走。罐子放在燈下，誰拿了什麼顏色，每個人都看得到。\n\n第一個投的是貝嬸。她把白麥粒舉得高高的，轉了一圈，才放進去。\n\n「看清楚了沒有？」她回頭對葛羅和柯提說，「第一粒白的，是我家投的！」\n\n「這次讓妳。」葛羅說。\n\n做木桶的伯伯排在後面。十四年前的那天晚上，他剛從北邊逃來，在磨坊烤火，不知道大家為了他吵到半夜。他把麥粒在手心裡擦了又擦，才放進罐子。\n\n你和希爾薇不是鎮上的人，就坐在旁邊看。幼龍說牠要幫忙顧罐子，顧了一會兒，下巴靠著桌子，眼睛就閉上了。\n\n輪到杜根，他捏著一粒黑的，站在罐子前面，臉脹得好紅。\n\n「我不是不要數。」他說，「我是說，一月的倉庫像冰窖。去年我進去搬麥子，手黏在鐵門把上，拔都拔不下來。每個月都要數，誰受得了？」\n\n從前沒有人這樣說過。大家都停下來想。\n\n「門口可以生一盆火。」蘿絲說。\n\n「可以輪流。」沃恩說，「一次去五個人，手冷了就換。」\n\n「我可以煮湯。」艾妲說。\n\n杜根想了想。他把黑麥粒投進去，說：「那我還是投黑的。你們說好要生火，我才來。」\n\n「好。」波頓拿筆記下來，「生火，輪流，煮湯。」\n\n輪到小布。他把白麥粒放進罐子裡，放得很輕，好像怕它會痛。後面最小的那個孩子搆不到罐口，希爾薇把她抱起來。她拿著一粒黑的，看了看大家。\n\n「我也怕冷。」她小聲說，「而且我只會數到二十。」\n\n「那妳數前面二十袋。」小布說，「後面的我來。」\n\n她想了想，還是把黑的投進去了。沒有人叫她換一粒。\n\n湯瑪排在最後一個。他說，他守了一輩子的倉，每次都是一個人數，數到半夜，連說話的人也沒有。現在有這麼多人要陪他，他投完白的，還站在罐子旁邊笑，忘了要讓開。\n\n倒出來數，白的三十九粒，黑的五粒。小布數了一遍，老師數了一遍，葛羅路過，也數了一遍。\n\n一共四十四粒，剛剛好。\n\n「五粒黑的，都說了原因。」黛恩老師說，「有人怕冷，有人怕累，有人怕數錯。我們一個一個來解決。」\n\n那天晚上，大家很晚才回家。走的時候，沒有人把手藏在口袋裡。",
       "glossary": [
         {
           "word": "冰窖",
@@ -675,6 +717,32 @@
       "speaker": "shipwright",
       "text": "我的脾氣哪裡硬？……圍巾要打兩個結，才不會飛走。",
       "en": "Me? Hard? Hmm. Tie it two times. Then it will not fly away.",
+      "next": "d12a"
+    },
+    "d12a": {
+      "type": "narration",
+      "text": "你的背包越來越重。貝嬸塞進六個煮熟的鵝蛋，柯提替你的靴子換了新鞋底，黛恩老師從頭髮上抽出一支粉筆送給你，還是溫溫的。",
+      "en": "Your bag gets heavier. Beth gives you six eggs. The cobbler fixed your boots. Miss Dayan takes a piece of chalk from her hair. \"This is for you,\" she says.",
+      "next": "d12b"
+    },
+    "d12b": {
+      "type": "narration",
+      "text": "小布剪下一段打結的繩子給你，剛好十格，第一個結上也綁著一截毛線。「看到奇怪的東西，就量一量。」他說，「量兩次。」",
+      "en": "Bram gives you some of his rope. There are ten spaces on it. \"Is something strange? Measure it,\" he says. \"Measure it two times.\"",
+      "next": "d12c"
+    },
+    "d12c": {
+      "type": "narration",
+      "text": "波頓跟你握手，是用右手握的。他的手暖暖的，口袋扁扁的，裡面什麼也沒有了。他想說話，一開口，先說了天氣，說完自己笑了起來。",
+      "en": "Boton shakes your hand. He uses his right hand. His pocket is empty now. He wants to say something. \"Nice day,\" he says. Then he laughs.",
+      "next": "d12d"
+    },
+    "d12d": {
+      "type": "line",
+      "speaker": "thomas",
+      "expr": "gentle",
+      "text": "那天要不是你念信給我聽，我現在還在描牆。前面的路上要是有字，請你也替那裡的人念一念。",
+      "en": "You read my letter to me that day. Without you, I would still paint that wall. Please read for other people, too.",
       "next": "d13"
     },
     "d13": {
