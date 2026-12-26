@@ -3,21 +3,22 @@ import type { Zone } from '../content/schema.ts';
 import { levelOf } from '../engine/growth.ts';
 import type { SaveData } from '../save/types.ts';
 import type { Overlay } from './flow.ts';
+import { Leave } from './Leave.tsx';
 import { Choices } from './Quiz.tsx';
 import type { Wait } from './useNotice.ts';
 import type { Play } from './usePlay.ts';
 
 export function Survey({ play: { shelf: { act }, notice: { cheer }, show }, o }: { play: Play; o: Extract<Overlay, { kind: 'survey' }> }) {
   const { q, picked, place } = o, done = picked.includes(q.answer);
-  return (
+  return (<>
+    {!done && <Leave onLeave={() => show(null)} />}
     <section className="sheet low">
       <p className="count">測繪{place}　這裡的故事還沒有人寫下，先替地圖量一量</p>
       <h2 className="ask">{q.prompt}</h2>
       <Choices choices={q.choices} answer={q.answer} picked={picked} done={done} onPick={(i) => show({ ...o, picked: [...picked, i] })} />
       {done && <p className="why">{q.explanation}</p>}
-      <button type="button" className={done ? 'go' : 'quiet'} onClick={() => { if (done) cheer(act({ type: 'survey', place }).gains); show(null); }}>
-        {done ? '記在地圖上' : '先不要量'}</button>
-    </section>
+      {done && <button type="button" className="go" onClick={() => { cheer(act({ type: 'survey', place }).gains); show(null); }}>記在地圖上</button>}
+    </section></>
   );
 }
 

@@ -90,14 +90,20 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
   );
 }
 
+/** 吃下心石；叫法跟著牠現在多大 */
+export const swallowed = (heart: Breath, stage: DragonStage) => heartOf(heart).swallow.replaceAll('{dragon}', STAGE_NAME[stage]);
+/** 牠長大的那一刻，希爾薇說的話 */
+const GREW: Partial<Record<DragonStage, string>> = {
+  juvenile: '昨天過橋的時候，牠還要我抱著。', young: '你看，牠站起來跟我一樣高了。', adult: '以前我走在前面替牠擋風，現在換牠替我們擋。', ancient: '我認識牠的時候，牠頭上還頂著一片蛋殼。',
+};
 export function Evolve({ from, to, look, heart, crest, onDone }: { from: DragonStage; to: DragonStage; look: string; heart: Breath; /** 認名以後的紋路 */ crest: Crest; onDone: () => void }) {
   return (
     <section className="evolve">
       <div className="shift"><NestDragon stage={from} className="old" fallback={dragonImage(from, 'excited')} alt="" /><NestDragon stage={to} look={look} className="new" fallback={crest === 'none' ? dragonImage(to, 'neutral', look) : adventureIdle(to, look)} alt={STAGE_NAME[to]} /><Lines stage={to} crest={crest} /></div>
       <h2>{STAGE_NAME[to]}</h2>
-      <p>{heartOf(heart).swallow}</p>
+      <p>{swallowed(heart, from)}</p>
       {crest === 'full' && <p>牠脖子上的紋路一直往後長，連到了尾巴。</p>}
-      {!memory.away && <p><b>希爾薇</b>「昨天過橋的時候，牠還要我抱著。」</p>}
+      {!memory.away && <p><b>希爾薇</b>「{GREW[to]}」</p>}
       <button type="button" className="go" onClick={onDone}>走吧</button>
     </section>
   );

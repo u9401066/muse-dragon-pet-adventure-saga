@@ -2,6 +2,7 @@
 import { echoes } from '../../assets/map/memory/echoes.ts';
 import type { ZoneObject } from '../content/schema.ts';
 import { hasAgain, marksOf } from '../engine/paths.ts';
+import { objectsOf } from '../engine/map.ts';
 import { changedTalk, has } from '../engine/quest.ts';
 import { retell } from '../engine/retell.ts';
 import type { SaveData } from '../save/types.ts';
@@ -19,7 +20,7 @@ import { Speech, voice } from './voice.ts';
 type Page<K extends Overlay['kind']> = { play: Play; save: SaveData; o: Extract<Overlay, { kind: K }> };
 
 function Tale({ play, save, o }: Page<'story'>) {
-  const { shelf: { book, act }, notice: { tell, cheer }, walk: { world, zone }, trip: { redress }, story, battle, show } = play;
+  const { shelf: { book, act }, notice: { tell, cheer }, walk: { world, zone }, trip, story, battle, show } = play, { redress } = trip;
   const { stand, keep, resume } = story, script = scriptOf(o.script), { quest, tale } = script;
   const progress = () => book.current!.save.progress;
   /** 走完一段：先停下來，下一段在別的地方 */
@@ -44,8 +45,14 @@ function Tale({ play, save, o }: Page<'story'>) {
     else world!.zoneScene.restore(redress);
     show(test ? { kind: 'dictation', script: o.script } : null);
   };
+  /** 離開以後回來找誰接著讀 */
+  const finder = () => {
+    if (o.again) return '翻開手札，再按一次「再走一次」';
+    const object = script.beats[stand(o.script).beat]?.object, near = tale ? undefined : objectsOf(trip.view(zone)).find((e) => e.id === object);
+    return near ? `回來${near.kind === 'npc' ? '找' : '看'}「${near.name}」` : '再走回這裡';
+  };
   return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}>
-    <StoryPanel key={`${o.script}/${o.at}`} story={script} at={o.at} until={o.until} again={o.again}
+    <StoryPanel key={`${o.script}/${o.at}`} story={script} at={o.at} until={o.until} again={o.again} finder={finder()} onLeave={() => { show(null); redress(); }}
       holds={(flag) => (o.again ? hasAgain(progress(), o.script, marksOf(script.nodes), flag) : has(progress(), flag))}
       told={() => { const s = progress().story[o.script]; return retell(script, o.again ? s?.again && { ...s.again, ending: null } : s); }}
       onAt={(id, turns) => keep(o.script, id, undefined, turns, o.again)}

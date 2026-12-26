@@ -97,6 +97,7 @@
 - [docs/reading.md](docs/reading.md) — **書庫：閱讀測驗的產出準則與流程**
 - [docs/chapters.md](docs/chapters.md) — 章節規劃（每年級四章，含劇情祕密）
 - [docs/curriculum-map.md](docs/curriculum-map.md) — **課綱與劇情對照表**：每個學習重點藏在故事哪裡、還缺什麼（含劇情祕密）
+- [docs/leave.md](docs/leave.md) — 每個出題畫面怎麼先離開、怎麼接著讀
 - [docs/battle.md](docs/battle.md) — 喚名戰設計與接手說明（Codex 負責）
 - [docs/battle-depth.md](docs/battle-depth.md)：五、六年級戰鬥要加的決定
 - [docs/bestiary.md](docs/bestiary.md) — 失名者圖鑑：十二隻對手的來歷、真名、招式與外觀

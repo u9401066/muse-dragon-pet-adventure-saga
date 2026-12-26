@@ -6,6 +6,7 @@ import { gap, heardIn, type Heard, type Script } from './content.ts';
 import { portraitOf } from './art.ts';
 import { voice } from './voice.ts';
 import { memory } from './knight.ts';
+import { Leave } from './Leave.tsx';
 
 const ROUND = 5;
 const mix = <T,>(list: readonly T[]): T[] => { const a = [...list]; for (let i = a.length - 1; i > 0; i--) { const k = Math.floor(Math.random() * (i + 1)); [a[i], a[k]] = [a[k]!, a[i]!]; } return a; };
@@ -35,8 +36,8 @@ export function Dictation({ script, grade, seen, onAnswer, onDone }: { script: S
       <button type="button" className="go" onClick={onDone}>繼續走</button>
     </section>
   );
-  return <Ask key={h.id} h={h} count={`第 ${n + 1} 句，共 ${round.length} 句`} typed={grade >= 5} onAnswer={(text, ok) => { onAnswer(h.id, text); if (ok) setRight((r) => r + 1); }}
-    onNext={() => { const next = round[n + 1]; setN(n + 1); if (next) voice.say(next); else voice.stop(); }} />;
+  return <><Leave title="先不聽了嗎？" stay="繼續聽" onLeave={onDone} say={<p>聽寫過的句子都記下來了。想再聽的時候，翻開手札的「任務」，按「{memory.away ? '練聽寫' : '和希爾薇練聽寫'}」就好。</p>} /><Ask key={h.id} h={h} count={`第 ${n + 1} 句，共 ${round.length} 句`} typed={grade >= 5} onAnswer={(text, ok) => { onAnswer(h.id, text); if (ok) setRight((r) => r + 1); }}
+    onNext={() => { const next = round[n + 1]; setN(n + 1); if (next) voice.say(next); else voice.stop(); }} /></>;
 }
 
 function Ask({ h, count, typed, onAnswer, onNext }: { h: Heard; count: string; typed: boolean; onAnswer: (text: string, ok: boolean) => void; onNext: () => void }) {

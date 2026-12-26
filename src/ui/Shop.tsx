@@ -8,6 +8,7 @@ import { cursed, forged } from '../engine/gear.ts';
 import type { SaveData } from '../save/types.ts';
 import { describe, ItemCard } from './Bag.tsx';
 import { content, itemById, nameOf, sets } from './content.ts';
+import { Leave } from './Leave.tsx';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { Face } from './Face.tsx';
 
@@ -29,14 +30,15 @@ export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone:
   const against = (i: Item): string | null => { if (i.kind !== 'gear') return null; const id = save.equipment[i.slot]; if (id === i.id) return '已經穿在身上了。'; const w = id ? forged(itemById(id), tempered) : undefined; return w ? `現在用的是${w.kind === 'gear' && w.curse && !cursed(w, lifted) ? w.curse.trueName : w.name}：${describe(w)}` : '這個位置還空著。'; };
   const mine = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i?.price && count > 0 ? [{ i, count }] : []; });
   const run = (a: GameAction, done: string) => { const { refused } = act(a); setSay(refused ? NO[refused] ?? '現在還不能這樣做。' : done); };
-  if (deal) return (
+  if (deal) return (<>
+    {picked.length === 0 && <Leave onLeave={() => setDeal(false)} />}
     <section className="sheet">
       <p className="count">芬恩看著你，等你回話</p>
       <h2 className="ask" lang="en">“{q.says}”</h2><p>{q.prompt}</p>
       <Choices choices={s.choices} answer={s.answer} picked={picked} done={picked.length > 0} once onPick={(i) => { act({ type: 'haggle', choice: q.choices.indexOf(s.choices[i]!) }); setPicked([i]); }} />
       {picked.length > 0 && <p className="why">{q.explanation}</p>}
-      <button type="button" className={picked.length ? 'go' : 'quiet'} onClick={() => { if (picked.length) setSay(picked[0] === s.answer ? 'You got it! 今天全部算你九折。' : 'Not quite. 沒關係，明天再來聊。'); setDeal(false); }}>{picked.length ? '看看商品' : '先不聊'}</button>
-    </section>
+      {picked.length > 0 && <button type="button" className="go" onClick={() => { setSay(picked[0] === s.answer ? 'You got it! 今天全部算你九折。' : 'Not quite. 沒關係，明天再來聊。'); setDeal(false); }}>看看商品</button>}
+    </section></>
   );
   return (
     <section className="sheet bag">

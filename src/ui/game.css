@@ -275,3 +275,11 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .ponder .row { margin-top: 8px; } .mine { overflow-wrap: anywhere; } .mine small { font: 14px var(--sans); color: var(--soft); }
 /* 小標籤到了六個，一排放不下，字會被拆成直的：改排兩列 */
 .jumps:has(:nth-child(6)) { display: grid; grid-template-columns: repeat(3, 1fr); }
+
+/* 先離開（Leave.tsx）：每個出題的畫面都在左上角同一個位置，紙張往下讓 */
+.leave { position: absolute; left: 12px; top: calc(5px + env(safe-area-inset-top)); z-index: 5; min-height: 36px; padding: 2px 14px; font-size: 15px; font-weight: 700; color: var(--ink); background: #f5ead0f2; border: 1.5px solid var(--ink); border-radius: 5px; box-shadow: none; }
+.leave::after { content: ""; position: absolute; inset: -6px -8px; }
+.leave ~ .sheet:not(.low), .leave ~ .novel { top: calc(48px + env(safe-area-inset-top)); }
+.leave:has(~ .practice) { z-index: 41; }
+.leave-ask { position: absolute; inset: 0; z-index: 42; background: rgb(40 28 16 / .55); } .leave-ask .row button { flex: 1; }
+.phone:has(> .leave) .toast { left: calc(50% + 46px); max-width: calc(100% - 116px); }

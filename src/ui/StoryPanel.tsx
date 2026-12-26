@@ -18,6 +18,7 @@ import { Speech, voice } from './voice.ts';
 import { DeskContext, SIZES } from './desk.ts';
 import { Recall, Write } from './Coda.tsx';
 import { Face } from './Face.tsx';
+import { Leave } from './Leave.tsx';
 import { TowerReply } from '../../assets/battle/masters/TowerReply.tsx';
 import { ProofSeal } from '../../assets/battle/masters/ProofSeal.tsx';
 import glennStand from '../../assets/battle/masters/glenn-stand.webp';
@@ -71,7 +72,7 @@ function ReadAloud({ id, text }: { id: string; text: string }) {
 }
 
 /** 書籤與字的大小。keep：記住讀到哪一段的代號；q：正在答第幾題 */
-export function Page({ node, found, art, tale, sea, done, keep, q = 0, onDone, onLeave }: { keep?: string | undefined; q?: number; found?: string | undefined; onLeave?: (() => void) | undefined; node: { title: string; text: string; glossary?: Term[] | undefined }; art?: string | undefined; tale?: boolean; sea?: Sea | undefined; done: string; onDone: () => void }) {
+export function Page({ node, found, art, tale, sea, done, keep, q = 0, onDone }: { keep?: string | undefined; q?: number; found?: string | undefined; node: { title: string; text: string; glossary?: Term[] | undefined }; art?: string | undefined; tale?: boolean; sea?: Sea | undefined; done: string; onDone: () => void }) {
   const [beside, setBeside] = useState(!!sea?.open), zh = beside ? sea?.zh?.split('\n\n') : undefined;
   const [word, setWord] = useState<Term | null>(null);
   const desk = useContext(DeskContext), box = useRef<HTMLDivElement>(null), [from] = useState(() => (keep && desk.markOf(keep)?.y) || 0);
@@ -99,8 +100,7 @@ export function Page({ node, found, art, tale, sea, done, keep, q = 0, onDone, o
         <Prose text={node.text} terms={node.glossary ?? []} onWord={setWord} zh={zh} en={!!sea} />
       </div>
       {word && <p className="gloss" role="status"><b>{word.word}</b>　{word.meaning}</p>}
-      {onLeave ? <div className="row"><button type="button" className="quiet" onClick={onLeave}>先夾回去</button><button type="button" className="go" onClick={onDone}>{done}</button></div>
-        : <button type="button" className="go" onClick={onDone}>{done}</button>}
+      <button type="button" className="go" onClick={onDone}>{done}</button>
     </section>
   );
 }
@@ -117,9 +117,10 @@ export function Reading({ node, art, found, keep, translation, known, back, onDo
   const s = useShuffled(q.id, q.choices, q.answer);
   const sea = translation === undefined ? undefined : { key: `readings/${keep}`, zh: before || over ? translation : undefined };
   if (over) return <Page key="over" node={node} sea={{ ...sea!, open: true }} done="夾回手札" onDone={onDone} />;
-  if (letter) return <Page node={node} art={art} found={found} sea={sea} onLeave={onLeave} keep={keep} q={index + 1} done={index < 0 ? '我讀完了' : '回到題目'} onDone={() => { setLetter(false); if (index < 0) { setIndex(0); mark(1); } }} />;
+  const leave = onLeave && <Leave onLeave={onLeave} />;
+  if (letter) return <>{leave}<Page node={node} art={art} found={found} sea={sea} keep={keep} q={index + 1} done={index < 0 ? '我讀完了' : '回到題目'} onDone={() => { setLetter(false); if (index < 0) { setIndex(0); mark(1); } }} /></>;
   const done = picked.includes(s.answer);
-  return (
+  return (<>{leave}
     <section className="sheet">
       <p className="count">〈{node.title}〉第 {index + 1} 題，共 {node.questions.length} 題</p>
       <h2 className="ask">{q.prompt}</h2>
@@ -136,7 +137,7 @@ export function Reading({ node, art, found, keep, translation, known, back, onDo
           setIndex(index + 1); setPicked([]); mark(index + 2);
         }}>{index + 1 < node.questions.length ? '下一題' : sea ? '看中文對照' : '讀完了'}</button>}
       </div>
-    </section>
+    </section></>
   );
 }
 
@@ -261,8 +262,11 @@ export function Mend({ node, back, onDone }: { back?: React.ReactNode; node: Ext
 /** 這個結局會放進行囊的東西 */
 const gifts = (id: string, ending: string) => [...new Set(content.ending(id, ending)?.items ?? [])].flatMap((x) => itemById(x) ?? []);
 
-export function StoryPanel({ story, again, hear, at, until, holds, told, onAt, onAnswer, onBattle, onFlag, onGrade, onStop, onShut, onEnding }: {
-  story: Script; /** 走完以後再走一次：不再送東西 */ again?: boolean | undefined; /** 這一篇有海語可以聽寫 */ hear: boolean;
+/** 做到一半、離開後要從頭做起的節點；閱讀題有書籤，會留在同一題 */
+const REDO: ReadonlySet<StoryNode['type']> = new Set(['testify', 'order', 'mend', 'recall', 'write']);
+
+export function StoryPanel({ story, again, hear, onLeave, finder, at, until, holds, told, onAt, onAnswer, onBattle, onFlag, onGrade, onStop, onShut, onEnding }: {
+  story: Script; /** 走完以後再走一次：不再送東西 */ again?: boolean | undefined; /** 暫緩故事：停在這一頁，之後從這裡接著讀 */ onLeave: () => void; /** 回來時要找誰、要去哪裡 */ finder: string; /** 這一篇有海語可以聽寫 */ hear: boolean;
   at: string; until?: string | undefined;
   /** 旗標是否成立，分岔時查詢 */
   holds: (flag: string) => boolean;
@@ -301,9 +305,12 @@ export function StoryPanel({ story, again, hear, at, until, holds, told, onAt, o
   // 剛開口的第一句沒有前文可看
   const onBack = told().length > 1 ? () => { voice.stop(); setPast(told()); } : undefined;
   const back = onBack && <button type="button" className="quiet" onClick={onBack}>往回看</button>;
-  if (intro) return <section className="sheet low intro"><p className="count">前情提要</p><h2>{actTitle(story.id)}</h2><p>{intro}</p><button type="button" className="go" onClick={() => setIntro(undefined)}>開始</button></section>;
+  /** 結局與闔書那兩頁本來就有離開的按鈕 */
+  const leave = node.type !== 'ending' && node.type !== 'close' && node.type !== 'battle' && <Leave title="故事先停在這裡嗎？" stay="接著讀" onLeave={() => { voice.stop(); onLeave(); }}
+    say={<><p>讀過的都會留著。想接著讀，{finder}，就會從這一頁開始。</p>{REDO.has(node.type) && <p className="soft">這一題還沒做完，回來時要重新做。</p>}</>} />;
+  if (intro) return <>{leave}<section className="sheet low intro"><p className="count">前情提要</p><h2>{actTitle(story.id)}</h2><p>{intro}</p><button type="button" className="go" onClick={() => setIntro(undefined)}>開始</button></section></>;
   const page = show();
-  return <>{page}{past && <Retelling story={story} told={past} latest done="接著讀" onClose={() => setPast(null)} />}</>;
+  return <>{!past && leave}{page}{past && <Retelling story={story} told={past} latest done="接著讀" onClose={() => setPast(null)} />}</>;
   function novel(foot?: React.ReactNode) {
     const rest = desk.pace === 'whole' && !foot ? ahead(story.nodes, id, until, holds) : [];
     /** 整段展開時讀到 rest 的第幾格，經過的岔路一起記下 */

@@ -1,4 +1,5 @@
 /** 營火夜談：落敗之後，希爾薇陪你看懂一題（docs/play-ideas.md 第 1 節） */
+import { Leave } from './Leave.tsx';
 import { useState } from 'react';
 import type { Question } from '../content/schema.ts';
 import type { TimeMode } from '../save/types.ts';
@@ -36,7 +37,8 @@ export function Campfire({ solo = false, missed, times, ally, time, town, spent,
   const [q] = useState(() => missed.at(-1)), [step, setStep] = useState<'sit' | 'look' | 'ember'>('sit'), [help, setHelp] = useState('');
   const home = town ? '回鎮上休息' : '今天先休息';
   const face = portraitOf(solo ? 'dragon' : 'sylvie', solo ? 'neutral' : 'gentle'), warm = () => { onEmber(); setStep('ember'); };
-  return (
+  return (<>
+    {step === 'look' && <Leave onLeave={() => setStep('sit')} />}
     <section className="sheet camp">
       <div className="hearth">{face && <img src={face} alt="" />}<Fire /></div>
       <h2>營火夜談</h2>
@@ -56,6 +58,6 @@ export function Campfire({ solo = false, missed, times, ally, time, town, spent,
           ? <div className="row"><button type="button" className="quiet" onClick={() => onLeave(false)}>{home}</button><button type="button" className="go" onClick={() => (q ? setStep('look') : warm())}>{q ? '一起看看' : '記住了'}</button></div>
           : <div className="row"><button type="button" className="quiet" onClick={() => onLeave(false)}>{home}</button><button type="button" className="go" onClick={() => onLeave(true)}>從戰鬥前重來</button></div>}
       </>}
-    </section>
+    </section></>
   );
 }

@@ -7,6 +7,7 @@ import { judge, written, type Hand } from '../engine/hands-core.ts';
 import { handSkills } from '../engine/makers.ts';
 import { levelAt } from '../engine/reach.ts';
 import { mix } from '../engine/steady.ts';
+import { Leave } from './Leave.tsx';
 import type { SaveData, Subject } from '../save/types.ts';
 import { sound } from './audio.ts';
 import { handRound, handUnits, missedIn, practiceQuestions, type Source } from './content.ts';
@@ -87,7 +88,8 @@ function Do({ h, voice, at, of, onGive, onNext, onBack }: { h: Hand; voice: bool
   useEffect(() => { sound.hush(true); return () => sound.hush(false); }, []);
   useEffect(() => { if (done) why.current?.scrollIntoView({ block: 'nearest' }); }, [done]);
   const give = () => { const right = judge(h, text!); setOk(right); sound.play(right ? 'right' : 'wrong'); onGive(text!); };
-  return (
+  return (<>
+    <Leave onLeave={onBack} />
     <section className="sheet practice">
       <p className="count">第 {at + 1} 題，共 {of} 題　{UNIT.get(h.unitId)}</p>
       <div className="scroll">
@@ -96,8 +98,8 @@ function Do({ h, voice, at, of, onGive, onNext, onBack }: { h: Hand; voice: bool
         {done && <div className="why" ref={why} role="status"><p><b>{ok ? '答對了' : '這次沒有答對'}</b></p><p>正確答案：{h.shown.includes('\n') && <br />}<b>{h.shown}</b></p>{h.explanation}</div>}
         <small className="serial">題號 {h.id}</small>
       </div>
-      <div className="row"><button type="button" className="quiet" onClick={onBack}>先不練了</button>{done ? <button type="button" className="go" onClick={onNext}>{at + 1 === of ? '看結果' : '下一題'}</button> : <button type="button" className="go" disabled={text === null} onClick={give}>寫好了</button>}</div>
-    </section>
+      <div className="row">{done ? <button type="button" className="go" onClick={onNext}>{at + 1 === of ? '看結果' : '下一題'}</button> : <button type="button" className="go" disabled={text === null} onClick={give}>寫好了</button>}</div>
+    </section></>
   );
 }
 
@@ -105,7 +107,8 @@ function One({ q, voice, at, of, onPick, onNext, onBack }: { q: Question; voice:
   const [picked, setPicked] = useState<number | null>(null), why = useRef<HTMLDivElement>(null);
   const s = useShuffled(q.id, q.choices!, q.answer as number);
   useEffect(() => { if (picked !== null) why.current?.scrollIntoView({ block: 'nearest' }); }, [picked]);
-  return (
+  return (<>
+    <Leave onLeave={onBack} />
     <section className="sheet practice">
       <p className="count">第 {at + 1} 題，共 {of} 題　{UNIT.get(q.unitId)}</p>
       <div className="scroll">
@@ -116,7 +119,7 @@ function One({ q, voice, at, of, onPick, onNext, onBack }: { q: Question; voice:
         {picked !== null && <OddButton key={q.id} id={q.id} />}
         <small className="serial">題號 {q.id}</small>
       </div>
-      <div className="row"><button type="button" className="quiet" onClick={onBack}>先不練了</button><button type="button" className="go" disabled={picked === null} onClick={onNext}>{at + 1 === of ? '看結果' : '下一題'}</button></div>
-    </section>
+      <div className="row"><button type="button" className="go" disabled={picked === null} onClick={onNext}>{at + 1 === of ? '看結果' : '下一題'}</button></div>
+    </section></>
   );
 }

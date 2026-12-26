@@ -3,12 +3,12 @@ import { TABLE, tableAt } from '../engine/closing.ts';
 import type { GameAction } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
 import { Bag } from './Bag.tsx';
-import { foes, heartOf, zoneById } from './content.ts';
+import { foes, zoneById } from './content.ts';
 import { stopOf, type Overlay } from './flow.ts';
 import { Companions, Guide } from './Guide.tsx';
 import { Journal, Missed } from './Journal.tsx';
 import { Lineage } from './Lineage.tsx';
-import { Nest } from './Nest.tsx';
+import { Nest, swallowed } from './Nest.tsx';
 import { PANELS, tabsOf } from './panels.ts';
 import { Practice } from './Practice.tsx';
 import { RealmMap } from './RealmMap.tsx';
@@ -59,7 +59,7 @@ function Page(sheet: Sheet) {
     case 'nest': return <Home {...sheet} />;
     case 'skills': return <SkillTree head={head} save={save} alone={pages.scene.alone} act={act} />;
     case 'lineage': return <Leaf head={head}><Lineage save={save} onLook={(look) => act({ type: 'look', look })}
-      onReshape={(look, hearts) => { act({ type: 'reshape', look, hearts }); pages.turn('nest', heartOf(hearts[0]!).swallow); }} /></Leaf>;
+      onReshape={(look, hearts) => { act({ type: 'reshape', look, hearts }); pages.turn('nest', swallowed(hearts[0]!, save.dragon.stage)); }} /></Leaf>;
     case 'tasks': case 'finds': return <Notes {...sheet} tab={tab} />;
     case 'drill': return <Practice head={head} below={<Missed save={save} />} save={save}
       onAnswer={(id, given) => act(typeof given === 'string' ? { type: 'hand', id, text: given } : { type: 'answer', id, choice: given, drill: true })} />;
