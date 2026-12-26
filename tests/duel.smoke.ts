@@ -528,7 +528,7 @@ test('五種氣息各有一種餘威', () => {
   expect(use('wild').next.stars).toBe(1);
   expect(use('relic').next.shield).toBe(true);
   const cold = use('sea').next, hit = timeout(cold, { period: 3, power: 10 });
-  expect([cold.chill, hit.taken, hit.next.chill]).toEqual([true, 7, false]);
+  expect([cold.chill, hit.taken, hit.next.chill]).toEqual([1, 7, 0]);
 });
 
 test('技能樹：一格一格往上學，點數不夠或前一格沒學都不行，可以全部重點', () => {
@@ -558,7 +558,7 @@ test('技能樹學到的本事，戰鬥裡真的有用', () => {
   const slip = (arts: string[]) => { const d = answer({ ...newDuel(500, team(...arts)), streak: 4, answered: 4, correct: 4 }, false, q, foe, 0).next; return [d.streak, answer({ ...d, turn: 0 }, false, q, foe, 0).next.streak]; };
   expect([slip([]), slip(['try-again'])]).toEqual([[0, 0], [4, 0]]);
   const gift = (kind: Foe['kind'], ...arts: string[]) => cast({ ...newDuel(500, team(...arts)), hp: 50, stars: 3 }, 'breath', { period: 3, kind });
-  expect(gift('paper', 'wood-1', 'wood-2').next.hp).toBe(64);
+  expect(gift('paper', 'wood-1', 'wood-2').next.hp).toBe(71);
   expect(gift('wild', 'wind-1').next.streak).toBe(1);
   expect(gift('relic', 'earth-1').dealt).toBe(gift('relic').dealt + 4);
   expect(timeout(gift('sea', 'ice-1', 'ice-2').next, foe).taken).toBe(5);
@@ -571,7 +571,7 @@ describe('龍的法術', () => {
   test('沒學法術只吐得出牠缺的氣息；學會以後可以自己選，但牠缺的那種打得最重', () => {
     expect(cast(at({}), 'breath', ox, 'wood').next.stars).toBe(5);
     const d = at({ arts: ['wood-1'] }), heal = cast(d, 'breath', ox, 'wood'), born = cast(d, 'breath', ox);
-    expect([spellsOf(d.team, 'fire'), heal.next.hp, born.next.burn]).toEqual([['fire', 'wood'], 50, 2]);
+    expect([spellsOf(d.team, 'fire'), heal.next.hp, born.next.burn]).toEqual([['fire', 'wood'], 55, 2]);
     expect(born.dealt).toBeGreaterThan(heal.dealt);
   });
   test('每種氣息看自己的力道；冷門的氣息練得深，打得就重', () => {
@@ -674,4 +674,39 @@ test('試穿用側面帽沿和短披風，額飾隨龍的三個姿勢移動，�
       expect(new Set(points).size).toBe(3);
     }
   }
+});
+
+test('喚名戰中冰息、霜鎖和土盾各自結算，蓄力、擋住和同一題逾時都不多扣', () => {
+  const foe = { kind: 'sea' as const, period: 3, power: 10 };
+  const d = { ...newDuel(500, { ...NEW_TEAM, arts: ['ice-1'] }), stars: 3 };
+  const cold = cast(d, 'breath', foe).next;
+  expect(cold.chill).toBe(2);
+  expect(cast({ ...cold, stars: 3 }, 'breath', foe).next.chill).toBe(2);
+  expect(timeout({ ...cold, shield: true }, foe).next.chill).toBe(2);
+  const first = timeout(cold, foe);
+  expect([first.taken, first.next.chill]).toEqual([6, 1]);
+  const after = answer(first.next, false, { difficulty: 1 }, foe, 0).next;
+  expect(timeout(after, foe).next.chill).toBe(1);
+  const second = timeout({ ...after, turn: 2 }, foe);
+  expect([second.taken, second.next.chill]).toEqual([9, 0]);
+  expect(callName(second.next, '錯', '對', foe).taken).toBe(10);
+});
+
+test('回春在半血時救急，滿血不溢補，沒學會時仍是六點', () => {
+  const foe = { kind: 'paper' as const, period: 3 };
+  const use = (hp: number, arts: string[]) => cast({ ...newDuel(500, { ...NEW_TEAM, arts }), hp, stars: 3 }, 'breath', foe).next.hp;
+  expect([use(30, []), use(50, ['wood-1']), use(51, ['wood-1']), use(94, ['wood-1'])]).toEqual([36, 65, 61, 100]);
+  expect(use(30, ['wood-1', 'wood-2', 'wood-3'])).toBe(60);
+});
+
+test('龍息小額加成第一口就有感，同一場不會每一口都進位', () => {
+  const foe = { kind: 'stone' as const, period: 3 };
+  let d = newDuel(1000, { ...NEW_TEAM, perks: { ...NO_PERKS, breath: .02 } });
+  const points: number[] = [];
+  for (let i = 0; i < 5; i++) {
+    const r = cast({ ...d, stars: 3 }, 'breath', foe);
+    points.push(r.dealt);
+    d = r.next;
+  }
+  expect(points).toEqual([19, 18, 19, 18, 18]);
 });

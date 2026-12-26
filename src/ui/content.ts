@@ -21,8 +21,11 @@ import { guardOf, levelsOf } from '../engine/hearts.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
 import { alive, heardBatch, heardQuestion, heardRef, type Told } from '../engine/heardgen.ts';
 import { trialGrade } from '../engine/duel.ts';
+import { handBatch, handById, judge, written, type Hand } from '../engine/hands.ts';
 import { lostBatch, madeBatch, madeById, recallBatch, taleOf, SUBJECTS_MADE } from '../engine/made.ts';
 import { objectsOf } from '../engine/map.ts';
+import { rng } from '../engine/mathgen-core.ts';
+import { mix } from '../engine/steady.ts';
 import type { Content } from '../save/actions.ts';
 import type { Subject } from '../save/types.ts';
 import type { PlaceMark } from './world/link.ts';
@@ -110,7 +113,7 @@ export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, w
 };
 
 /** 學科練習的題目從哪裡來 */
-export type Source = 'all' | 'bank' | 'made' | 'lost' | 'heard';
+export type Source = 'all' | 'bank' | 'made' | 'lost' | 'heard' | 'hand';
 /** 學科練習：這一科這個年級的題，可再指定單元與來源。每次呼叫，現場出的題都不同。還沒讀過故事時，「聽過的海語」先用現場出的題代替 */
 export const practiceQuestions = (subject: Subject, grade: number, unit: string | null, source: Source, story: Read = {}): Question[] => {
   const bank = banks.filter((b) => b.subject === subject && b.grade === grade).flatMap((b) => b.questions).filter((q) => q.type === 'choice');
@@ -118,6 +121,19 @@ export const practiceQuestions = (subject: Subject, grade: number, unit: string 
   const made = source === 'bank' || heard.length > 0 && source === 'heard' ? [] : source === 'lost' ? lostBatch(subject, grade, 10, Math.random) : madeBatch(subject, grade, 3, Math.random);
   return [...(source === 'all' || source === 'bank' ? bank : []), ...made, ...heard].filter((q) => !unit || q.unitId === unit);
 };
+
+/** 一回動手題：不同的技能輪流來，寫錯過的最多放回三題。只有這裡會出動手題，戰鬥和劇情用的 questionsFor 等都不碰它 */
+export const handRound = (subject: Subject, grade: number, unit: string | null, wrong: readonly string[], size: number): Hand[] => {
+  const mine = (h: Hand) => !unit || h.unitId === unit, seen = new Set<string>();
+  const again = mix(wrong.flatMap((id) => { const m = handById(id); return m?.subject === subject && m.grade === grade && mine(m.hand) ? [m.hand] : []; }), Math.random).slice(0, 3);
+  // 同一句話、同一個字只出一次
+  const fresh = mix(handBatch(subject, grade, unit ? 150 : 8, Math.random).filter(mine), Math.random).filter((h) => !seen.has(h.shown) && !again.some((a) => a.shown === h.shown) && seen.add(h.shown));
+  const kinds = [...new Set(fresh.map((h) => h.id.split('-')[4]))].map((k) => fresh.filter((h) => h.id.split('-')[4] === k));
+  const turns = Array.from({ length: size }, (_, i) => kinds.flatMap((k) => k[i] ?? [])).flat().slice(0, size - again.length);
+  return mix([...again, ...turns], Math.random);
+};
+/** 有動手題的單元；四、六年級和國一是空的 */
+export const handUnits = (subject: Subject, grade: number): string[] => { const r = rng('units'); return [...new Set(handBatch(subject, grade, 60, () => r.n(0, 999) / 1000).map((h) => h.unitId))]; };
 
 /** 讀過的路邊故事，換一個樣子在戰鬥裡回來：和這個對手同科同年級的線索題；英語對手問的是聽過的海語 */
 export const recalled = (foe: Foe, story: Read): Question[] => KIND_SUBJECT[foe.kind] === 'english' ? heardQuestions(foe.level, story, 4) : recallBatch(KIND_SUBJECT[foe.kind], foe.level, (t) => !!story[t]?.ending, Math.random);
@@ -164,7 +180,7 @@ const NAMES: Record<string, string> = { thomas: '湯瑪', sylvie: '希爾薇', d
 /** 通用小人在每份劇本裡是不同的人，要帶那份劇本的 cast 才叫得對名字 */
 export const nameOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => cast?.[speaker] ?? NAMES[speaker] ?? speaker;
 
-interface Entry { subject: Subject; difficulty: Difficulty; answer: number; prompt: string; right: string; explanation: string; /** 閱讀題的層次 */ level?: ReadingLevel; /** 聽寫題的答案 */ word?: string }
+interface Entry { subject: Subject; difficulty: Difficulty; answer: number; prompt: string; right: string; explanation: string; /** 閱讀題的層次 */ level?: ReadingLevel; /** 聽寫題的答案 */ word?: string; /** 動手題判定對錯 */ judge?: (text: string) => boolean }
 const index = new Map<string, Entry>();
 const indexBank = (b: QuestionFile) => { for (const q of b.questions)
   if (q.choices && typeof q.answer === 'number') index.set(q.id, { subject: b.subject, difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation }); };
@@ -200,7 +216,9 @@ export function addPack(raw: Pack): void {
 export const readingLevels = (): readonly [string, ReadingLevel][] => [...index].flatMap(([id, e]) => (e.level ? [[id, e.level] as [string, ReadingLevel]] : []));
 /** 現出的題目與聽過的海語不在索引裡，由題號還原 */
 const madeEntry = (id: string): Entry | undefined => { const m = remade(id), q = m?.question; return q?.choices && typeof q.answer === 'number' ? { subject: m!.subject as Subject, difficulty: q.difficulty, answer: q.answer, prompt: q.prompt, right: q.choices[q.answer]!, explanation: q.explanation } : undefined; };
-export const lookup = (id: string): Entry | undefined => index.get(id) ?? madeEntry(id);
+/** 動手題：錯題本要看得到題目和答案 */
+const handEntry = (id: string): Entry | undefined => { const m = handById(id), h = m?.hand; return h && { subject: m!.subject, difficulty: h.difficulty, answer: -1, prompt: written(h), right: h.shown, explanation: h.explanation, judge: (text) => judge(h, text) }; };
+export const lookup = (id: string): Entry | undefined => index.get(id) ?? madeEntry(id) ?? handEntry(id);
 /** 寫錯的題裡，現在還找得到內容的。數字和清單都用它，才不會寫著 1 題、打開卻是空的 */
 export const missedIn = (ids: readonly string[]): (Entry & { id: string })[] => ids.flatMap((id) => { const q = lookup(id); return q ? [{ ...q, id }] : []; });
 
