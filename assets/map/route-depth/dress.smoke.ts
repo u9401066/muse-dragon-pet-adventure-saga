@@ -1,7 +1,7 @@
 import { expect, test } from 'bun:test';
 import { TILE, gatesOf } from '../../../src/engine/map.ts';
 import { zoneById } from '../../../src/ui/content.ts';
-import { pieces } from './dress.ts';
+import { pieces } from './banks.ts';
 
 test('示範路線的小景按整個底寬避開大路、橋、門和走動的人', () => {
   for (const [id, layout] of Object.entries(pieces)) {

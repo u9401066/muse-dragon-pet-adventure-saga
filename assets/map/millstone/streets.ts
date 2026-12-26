@@ -1,5 +1,8 @@
+import { craft } from '../town-life/craft.ts';
+import { layout } from '../town-life/layout.ts';
+import { sheet } from '../town-life/atlas.ts';
 import { bank, vergeOf } from '../../maps/turns/shoulder.ts';
-import { pieces } from '../route-depth/dress.ts';
+import { pieces } from '../route-depth/banks.ts';
 import { canopyShade } from '../horizon/foothills.ts';
 /** 城鎮地貌沿用原始格子。只在建立場景時繪一次，所有道路、門口及任務範圍仍由地圖決定。 */
 import type Phaser from 'phaser';
@@ -224,6 +227,8 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
     }
   }
   for (const [key,col,row,width] of marks[zone.id]??[]) stamp(key,col*T,row*T,width);
+  if (textures.exists(sheet)) for (const [kind,x,y,width] of layout[zone.id] ?? [])
+    craft(g,kind,x,y,width,x*83+y*239);
   if (zone.id==='everlight'||zone.id==='sealed-library') {
     const x=(zone.id==='everlight'?16.5:10)*T, y=(zone.id==='everlight'?24:13)*T;
     g.save();g.translate(x,y);g.scale(1,.69);g.strokeStyle='#78542d90';g.lineWidth=2;

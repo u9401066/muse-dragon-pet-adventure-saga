@@ -1,5 +1,8 @@
 import vergeAtlas from '../route-depth/verge.webp';
-import { atlas, pieces } from '../route-depth/dress.ts';
+import { atlas, pieces } from '../route-depth/banks.ts';
+import trades from '../town-life/trades.webp';
+import { sheet } from '../town-life/atlas.ts';
+import { layout } from '../town-life/layout.ts';
 import { vistas } from '../horizon/vista.ts';
 import { standKeys } from '../errands/stands.ts';
 import { cityFiles, cityPoints, cityClues } from '../old-city/sheets.ts';
@@ -192,6 +195,7 @@ export function sceneryKeys(id: string): string[] {
   const t = towns[id];
   const keys = t ? [...new Set([...Object.values(t.houses), ...t.trees, ...t.edges, ...(t.ledges ?? []), ...(t.extras ?? []), ...(t.rock ? [t.rock] : [])])].map(k => 'town-' + k) : [];
   if (pieces[id]) keys.push(atlas);
+  if (layout[id]) keys.push(sheet);
   if (vistas[id]) keys.push('town-sky-' + id);
   return id === 'sealed-library' ? [...keys, ...standKeys] : keys;
 }
@@ -211,5 +215,6 @@ export const scenerySheets: Record<string, Sheet> = Object.fromEntries(
   Object.entries(files).map(([id, url]) => ['town-' + id, { url, ...points[id as Art] }])
 );
 scenerySheets[atlas] = { url: vergeAtlas };
+scenerySheets[sheet] = { url: trades };
 Object.assign(scenerySheets, cityClues);
 for (const [id, [url]] of Object.entries(vistas)) scenerySheets['town-sky-' + id] = { url };

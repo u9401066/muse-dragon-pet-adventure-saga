@@ -4,7 +4,7 @@ import { realm } from '../../../src/ui/realm.ts';
 import { zoneById } from '../../../src/ui/content.ts';
 import { route, routeWeight } from '../../maps/route-land/route.ts';
 import { daylight } from '../daylight/sun.ts';
-import { pieces } from './dress.ts';
+import { pieces } from './banks.ts';
 import { cast, ShadowBudget } from './shadows.ts';
 import { Relief } from './relief.ts';
 
