@@ -48,7 +48,7 @@
     {
       "object": "inn-hearth7",
       "at": "d01",
-      "objective": "只剩客棧。客棧的門問你是不是他們家的人，去回答它"
+      "objective": "只剩客棧。客棧的門問你是不是他們家的人，去回答牠"
     }
   ],
   "adds": [
@@ -118,8 +118,8 @@
     },
     "a03": {
       "type": "narration",
-      "text": "你跑過去，抱住袋子的底。你上次在三燈港看見蒂莉，她才九歲，捧著五個木碗，說碗是她找到的，誰也不准拿。她現在十二歲，快跟你一樣高了。",
-      "en": "You run and take the bottom of the bag. When you first met Tilly she was nine, hugging five wooden bowls. Now she is twelve, and nearly as tall as you.",
+      "text": "你跑過去，抱住袋子的底。你第一次在三燈港看見蒂莉，她才九歲，捧著五個木碗，說碗是她找到的，誰也不准拿。今年夏天，你還跟她坐船去各個港口問過名字。她十三歲了，快跟你一樣高了。",
+      "en": "You run and take the bottom of the bag. When you first met Tilly she was nine, hugging five wooden bowls. Now she is thirteen, and nearly as tall as you.",
       "next": "a04"
     },
     "a04": {
@@ -657,7 +657,7 @@
     },
     "d02": {
       "type": "narration",
-      "text": "大廳最裡面還有一扇門，通到樓上。它沒有等你敲，自己先開口了，聲音啞啞的：「你是他們家的人嗎？」",
+      "text": "大廳最裡面還有一扇門，通到樓上。牠沒有等你敲，自己先開口了，聲音啞啞的：「你是他們家的人嗎？」",
       "en": "At the back of the room is another door that leads upstairs. It doesn't wait for you to knock. \"Do you belong to this family?\" it asks in a rough voice.",
       "next": "d03"
     },
@@ -670,27 +670,27 @@
     },
     "d04": {
       "type": "narration",
-      "text": "你說不是。門縫一下子縮緊了。它說：「不是的話，就會走。每一個都說住一晚，住完就走。那天晚上，外面在叫名字，我好不容易留住了四個。」",
+      "text": "你說不是。門縫一下子縮緊了。牠說：「不是的話，就會走。每一個都說住一晚，住完就走。那天晚上，外面在叫名字，我好不容易留住了四個。」",
       "en": "No, you say. The door shuts tighter. \"Then you'll leave. They all stay one night, and then they go. That night, with all the shouting outside, I managed to keep four.\"",
       "next": "d05"
     },
     "d05": {
       "type": "line",
       "speaker": "rhodes",
-      "text": "……它把門守得很好。沒有人跟它說，可以放了。",
+      "text": "……牠把門守得很好。沒有人跟牠說，可以放了。",
       "en": "It has guarded this place well. But nobody ever told it that it could stop.",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
-      "text": "門板鼓起來，門框往前踏了一步，連著牆壁一起，喀啦喀啦響。它的門把舉得高高的，像一隻握緊的拳頭。門後面有個女人喊：「外面有人嗎？我們的湯要乾了！」",
+      "text": "門板鼓起來，門框往前踏了一步，連著牆壁一起，喀啦喀啦響。牠的門把舉得高高的，像一隻握緊的拳頭。門後面有個女人喊：「外面有人嗎？我們的湯要乾了！」",
       "en": "The door swells and takes a step toward you, with part of the wall behind it. Its handle goes up like a fist. \"Is anyone there?\" shouts a woman inside. \"Our soup's nearly gone!\"",
       "next": "d07"
     },
     "d07": {
       "type": "line",
       "speaker": "bart",
-      "text": "你跟它說，不走也可以，走了再回來也可以。我旅行的時候最怕住那種門關得太緊的店，晚上連去看星星都不行。……燈要亮著，人才會想回來。",
+      "text": "你跟牠說，不走也可以，走了再回來也可以。我旅行的時候最怕住那種門關得太緊的店，晚上連去看星星都不行。……燈要亮著，人才會想回來。",
       "en": "Tell it people can stay, and people can go and come back. I never liked inns that locked you in at night. You leave a light on. That's what makes people come back.",
       "next": "d08"
     },
@@ -707,7 +707,7 @@
     },
     "d09": {
       "type": "narration",
-      "text": "門框退回牆壁裡，站好，門把慢慢放下來。過了一會兒，它很不好意思地問：「那你們……會再來嗎？」",
+      "text": "門框退回牆壁裡，站好，門把慢慢放下來。過了一會兒，牠很不好意思地問：「那你們……會再來嗎？」",
       "en": "The door goes back into its wall and lets its handle down. After a moment it asks, rather shyly, \"Then... will you come again?\"",
       "next": "d10"
     },

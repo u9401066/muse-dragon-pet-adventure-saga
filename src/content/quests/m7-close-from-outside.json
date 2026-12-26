@@ -247,6 +247,13 @@
       "speaker": "sylvie",
       "text": "我。",
       "en": "Me.",
+      "next": "a21b"
+    },
+    "a21b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "坐在裡面，旁邊的人看得見，就會叫。……我出去。站到外面，把門帶上。",
+      "en": "In here, somebody sees you, and somebody calls you. ... I'll go out. I'll stand outside and pull the door shut.",
       "next": "a22"
     },
     "a22": {
@@ -924,8 +931,8 @@
     },
     "c10": {
       "type": "narration",
-      "text": "廣場對面有一塊招牌。昨天傍晚，它跟整條街一起不見的。小布站在它前面，睡衣外面套著爸爸的外套，仰著頭。",
-      "en": "Across the square, there is a sign. Last evening, it disappeared with the whole street. Bram is standing in front of it in his pajamas and his father's coat.",
+      "text": "廣場對面有一塊招牌。昨天半夜，白爬上廣場的時候，它就不見了。小布站在它前面，睡衣外面套著爸爸的外套，仰著頭。",
+      "en": "Across the square, there is a sign. It disappeared last night, when the white came into the square. Bram is standing in front of it in his pajamas and his father's coat.",
       "next": "c11"
     },
     "c11": {
