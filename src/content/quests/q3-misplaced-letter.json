@@ -368,7 +368,7 @@
     },
     "c06": {
       "type": "narration",
-      "text": "羅文緊張得一直擦手。他看看信，又看看廚房的煙囪，想了好久。「給她吧。」他終於說，聲音小得快要聽不見。",
+      "text": "羅文緊張得一直擦手，越擦越黑。他看看信，又看看廚房的煙囪，怕佩拉已經聽見了。「給、給她吧。」他說，聲音小得快要聽不見。",
       "en": "He looks at the letter. He looks at the kitchen. \"Please give it to her,\" he says. His voice is very small.",
       "listen": "small",
       "next": "c07"
@@ -451,7 +451,7 @@
     },
     "d06": {
       "type": "narration",
-      "text": "佩拉把信拿到窗邊，自己又讀了一遍。讀到「多給他半勺湯」，她噗哧一聲笑出來，把麵粉吹得滿臉都是。她沒有生氣，她很高興。",
+      "text": "佩拉把信拿到窗邊，自己又讀了一遍。讀到「多給他半勺湯」，她噗哧一聲笑出來，把麵粉吹得滿臉都是。她一邊擦臉一邊笑，忘了自己剛才還在生氣。",
       "en": "Pella reads it again by the window. Then she laughs! There is flour on her face.",
       "next": "d07"
     },
@@ -486,7 +486,7 @@
     },
     "d11": {
       "type": "narration",
-      "text": "傍晚，廚房的窗臺上亮起一盞燈，就像信上請她放的那樣。羅文看見了，手上的鐵鎚停了一下，又叮叮噹噹響起來，比平常輕快得多，像在敲一首歌。",
+      "text": "傍晚，廚房的窗臺上亮起一盞燈，就像信上請她放的那樣。羅文看見了，手上的鐵鎚停了一下，又叮叮噹噹響起來，像在敲一首歌。這一次，他敲出來的真的是蹄鐵，不是餅。",
       "en": "It is evening. There is a lamp in the kitchen window. The hammer stops. Then it sings.",
       "next": "e01"
     },
