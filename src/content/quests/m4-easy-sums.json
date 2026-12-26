@@ -1,0 +1,177 @@
+{
+  "questId": "m4-easy-sums",
+  "title": "伙房把帳交給學徒算",
+  "curriculum": [
+    "數 N-4-3",
+    "數 R-4-1",
+    "數 R-4-2",
+    "自 INg-II-1",
+    "自 INf-II-5",
+    "社 Ab-II-2",
+    "健 Ca-II-2"
+  ],
+  "grade": 4,
+  "thread": "main",
+  "act": 4,
+  "status": "published",
+  "zone": "seven-wells",
+  "giver": "伙房的大嬸",
+  "note": "麵粉只剩十袋，要撐二十天。伙房每天晚上都在吵，誰可以多吃一碗。",
+  "needs": [
+    "done:m4-walking-beam"
+  ],
+  "cast": {
+    "cook": "伙房的大嬸",
+    "quinn": "昆恩",
+    "hunt": "杭特",
+    "hemm": "赫姆",
+    "dirk": "達克",
+    "mira": "米菈",
+    "granny": "艾文的阿嬤",
+    "four-family": "六口人家的爸爸",
+    "well-girl": "數井的女孩"
+  },
+  "beats": [
+    {
+      "object": "kitchen-table",
+      "at": "a01",
+      "until": "b01",
+      "objective": "伙房為了誰多吃一碗吵起來了。進去看看能不能幫忙"
+    },
+    {
+      "object": "water-sheet",
+      "at": "b01",
+      "until": "c01",
+      "objective": "赫姆說，領水也常常吵。去看牆上的領水單，替他排一張表"
+    },
+    {
+      "object": "third-well",
+      "at": "c01",
+      "until": "d01",
+      "objective": "杭特肚子痛，他家都喝第三口井的水。去第三口井看看"
+    },
+    {
+      "object": "hemm",
+      "at": "d01",
+      "objective": "赫姆兩天沒有去量水了。去第一口井旁邊找他"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "third-well",
+      "talk": [
+        "井蓋上多寫了一行字：「洗礦用，不要喝。」字是你寫的，旁邊有人畫了一個吐舌頭的臉。"
+      ]
+    },
+    {
+      "object": "water-sheet",
+      "talk": [
+        "你排的領水表貼在最中間，舊的領水單被擠到旁邊去了。表的角落，有一個歪歪的小嘴巴。"
+      ]
+    },
+    {
+      "object": "cook",
+      "talk": [
+        "今天是四十一號南瓜！畫著一隻貓，看起來像豬的那一個。"
+      ]
+    },
+    {
+      "object": "hunt",
+      "talk": [
+        "肚子好了。我家最小的那個說，苦的水要叫學徒來看，不可以自己喝。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "你還沒有走到伙房，就聽見湯勺敲鍋子的聲音，敲得又急又響。推開門，裡面分成兩邊，一邊站著做工的人，一邊站著抱小孩的人，中間空出一條路。", "en": "You hear a spoon on a pot. Bang, bang, bang! You open the door. The workers stand on one side. The parents stand on the other side.", "next": "a02"},
+    "a02": {"type": "line", "speaker": "quinn", "text": "我們一天敲八個鐘頭的石頭！沒有吃飽，鎚子都舉不起來。當然是做工的先吃！", "en": "We break rocks for eight hours a day! We are hungry. We cannot lift our hammers. Workers eat first!", "next": "a03"},
+    "a03": {"type": "line", "speaker": "four-family", "text": "小孩在長高！你長高過沒有？長高也很累！當然是小孩先吃！", "en": "Children are growing! Growing is hard work, too! Children eat first!", "next": "a04"},
+    "a04": {"type": "line", "speaker": "cook", "text": "通通不准吃！我每天煮四十八瓢，現在麵粉只剩十袋。十袋吃完，你們就來啃我的鍋子！", "en": "Nobody eats! I cook forty-eight scoops a day. Now I have only ten sacks. After that, you can eat my pot!", "next": "a05"},
+    "a05": {"type": "narration", "text": "大家一起回頭看鍋子。鍋子是鐵做的，用了三十年。沒有人想啃。", "en": "They all look at the pot. It is iron. It is thirty years old. Nobody wants to eat it.", "next": "a06"},
+    "a06": {"type": "line", "speaker": "dragon", "text": "我可以先舔舔看。", "en": "I can lick it first.", "next": "a07"},
+    "a07": {"type": "narration", "text": "你拿著手札，擠到桌子前面。你有一點緊張，可是這個問題你見過。石磨鎮有一年冬天，全鎮的人也是這樣，看著糧倉，不知道還能吃幾天。", "en": "You go to the table with your notebook. You are a little nervous. But you know this problem. Millstone had it, too.", "next": "a08"},
+    "a08": {"type": "narration", "text": "「還有十袋，」你說，「要撐到什麼時候？」大嬸扳著手指頭算，下一批糧下個月初十才會來，連今天算進去，還有二十天。", "en": "\"You have ten sacks,\" you say. \"How many days must they last?\" The cook counts on her fingers. \"Twenty days.\"", "next": "a09"},
+    "a09": {"type": "choice", "prompt": "一袋七十二瓢，十袋要吃二十天。一天可以煮幾瓢？", "options": [{"text": "三十六瓢", "next": "a-ok"}, {"text": "四十八瓢", "next": "a-more"}, {"text": "七十二瓢", "next": "a-more"}]},
+    "a-more": {"type": "line", "speaker": "cook", "text": "那樣煮，還不到二十天，我的桶子就見底了。", "en": "Then my flour is gone before the twenty days are over.", "next": "a10"},
+    "a10": {"type": "narration", "text": "你重新算。十袋是七百二十瓢，分成二十天，一天是三十六瓢。你寫得很大，讓後面的人也看得見。", "en": "You count again. Ten sacks are 720 scoops. In twenty days, that is 36 scoops a day. You write it very big.", "next": "a-ok"},
+    "a-ok": {"type": "line", "speaker": "quinn", "text": "三十六？平常煮四十八，都有人說不夠了！", "en": "Thirty-six? We cook forty-eight now. And people still want more!", "next": "a11"},
+    "a11": {"type": "narration", "text": "「所以少了十二瓢。」你說，「一天只要再找到十二瓢別的東西，大家就跟平常吃得一樣多。」伙房裡沒有人說話了，每個人都在想，十二瓢什麼東西。", "en": "\"So we need twelve more scoops of something,\" you say. \"Then you can eat the same as before.\" Everyone thinks. Twelve scoops of what?", "next": "a12"},
+    "a12": {"type": "line", "speaker": "mira", "expr": "excited", "text": "南瓜！我家床底下有七個！", "en": "Pumpkins! We have seven under my bed!", "next": "a13"},
+    "a13": {"type": "line", "speaker": "hunt", "text": "我家屋頂上也有。還有兩袋乾豆子，本來要留到過年。", "en": "There are some on my roof. I have two bags of beans, too.", "next": "a14"},
+    "a14": {"type": "narration", "text": "話一說開，就停不下來了。有人家裡有五個，有人家裡有十個，托本說他有一個特別大的，要兩個人抬。大嬸拿炭筆在牆上畫，一個圈就是一個南瓜，畫到牆都不夠用。", "en": "Now everyone talks. Five pumpkins here. Ten there. Torben has a very big one. The cook draws a circle for each one. Soon there is no more wall!", "next": "a15"},
+    "a15": {"type": "line", "speaker": "cook", "text": "停！一家先拿一個來，四十八戶就是四十八個。二十天，一天煮兩個多，再加豆子，夠了！我怎麼沒有想到？", "en": "Stop! One pumpkin from each house. That is forty-eight. We cook two or three a day. With the beans, it is enough!", "next": "a16"},
+    "a16": {"type": "narration", "text": "她說完，用湯勺指著你，叫大家看好。「這孩子站在這裡還不到一刻鐘。你們吵了三個晚上！」", "en": "She points her spoon at you. \"This child needed ten minutes,\" she says. \"You were fighting for three nights!\"", "next": "a17"},
+    "a17": {"type": "narration", "text": "「那麼，誰先吃？」昆恩又問了一次。你想了一下，把碗在桌上排成一排，一樣大的碗，排得整整齊齊。", "en": "\"So who eats first?\" Quinn asks again. You think. Then you put the bowls in a line. They are all the same size.", "next": "a18"},
+    "a18": {"type": "narration", "text": "「大家一起吃。」你說，「每個人一碗，都一樣滿。昆恩一碗，艾文一碗，小孩也一碗。用同一支勺子盛，盛的時候大聲數，讓旁邊的人也聽得見。」", "en": "\"We all eat together,\" you say. \"One bowl for everyone. We use the same spoon. We count out loud. Then everybody can hear.\"", "next": "a19"},
+    "a19": {"type": "line", "speaker": "sylvie", "text": "「讓旁邊的人也聽得見」……這句話，也是石磨鎮牆角那塊石頭上的。", "en": "\"Then everybody can hear.\" That was on the stone in Millstone, too.", "next": "t01"},
+    "t01": {"type": "tale", "title": "四十八個南瓜", "text": "第二天早上，南瓜從四面八方來了。\n\n有的用推車推，有的抱在懷裡，有的從坡上自己滾下來，後面跟著三個追它的小孩。托本家那個最大，他和米菈的媽媽用扁擔抬，走兩步休息一下，到了門口，門太窄，進不去。\n\n「切開不就進得去了？」小龍說。\n\n大家看著那個南瓜，誰也捨不得先切。托本把帽子轉了兩圈，最後說，那就先切他家的，反正它最占地方。\n\n大嬸說這樣不行，她記不住哪一個是誰家的。於是每一家在自己的南瓜上畫一個記號。達克家畫了一頂帽子，杭特家畫了一條船，艾文的阿嬤看不見，她說她要畫自己，摸了半天，畫出一顆馬鈴薯。\n\n米菈在他們家的南瓜上，畫了一把小小的秤。\n\n「你們家為什麼畫秤？」你問她。\n\n「因為媽媽會用。」米菈說。她本來還要說什麼，轉頭看見媽媽站在後面，就跑去滾下一個南瓜了。\n\n那天晚上，伙房煮了第一鍋南瓜豆子糊。三十六瓢麵粉，十二瓢豆子和南瓜，煮起來黃黃的，整條路都聞得到甜味。\n\n大嬸拿著勺子站在鍋子前面。你站在她旁邊，大聲數。\n\n「一碗！」\n\n「兩碗！」\n\n昆恩拿到一碗。抱小孩的媽媽拿到一碗。最小的小孩也拿到一碗，兩隻手抱著，走得搖搖晃晃的，一滴也沒有灑出來。六口人家的爸爸先數桌上的碗，再數自己家的人頭，兩邊都是六，他才肯坐下。達克拿到的那一碗，跟大家一樣滿，他看了看左邊，再看了看右邊，點點頭，坐下來。\n\n輪到小龍，牠把牠的碗推過來。\n\n那是一個洗臉盆。\n\n「一樣大的碗。」你說。\n\n牠嘆了一口氣，換了一個。\n\n沒有人吵架，也沒有人偷看別人的碗。湯匙碰到碗，叮叮噹噹的，像下雨。過了一會兒，不知道是誰先舔碗，接著每一個人都舔了。\n\n「明天，」昆恩放下碗，有一點不好意思，「明天是誰家的南瓜？」\n\n大嬸背對著大家洗鍋子，洗了很久。她後來說，那是洋蔥薰的。可是那天晚上的湯，沒有放洋蔥。", "glossary": [{"word": "扁擔", "meaning": "挑東西用的長木棍，兩頭各掛一樣東西"}], "next": "b01"},
+    "b01": {"type": "narration", "text": "伙房安靜了三天。第四天，赫姆站在領水單前面，手放在口袋裡，看看單子，又看看你。你問他是不是有事，他說沒有，過了一會兒又說有。", "en": "The kitchen is quiet for three days. Then Hemm comes. He looks at the water sheet. He looks at you. \"Nothing,\" he says. Then he says, \"Well, something.\"", "next": "b02"},
+    "b02": {"type": "line", "speaker": "hemm", "text": "水也會吵。洗礦的人說他們的水不夠，洗衣服的人說桶子都被拿走了。你、你要是有空……", "en": "They fight about water, too. The washers want more. They all want the buckets. If you have time...", "next": "b03"},
+    "b03": {"type": "narration", "text": "你馬上坐下來。這次你先問清楚：四十八戶，一戶一天十桶；伙房一天九十五桶；洗礦池一天三百桶。赫姆說一個，你寫一個。", "en": "You sit down. You ask first. Forty-eight houses need ten buckets each. The kitchen needs 95. The wash pool needs 300.", "next": "b04"},
+    "b04": {"type": "order", "prompt": "把領水表的算式，一步一步排好。", "items": ["先算人家的：48×10＝480 桶", "加上伙房的：480＋95＝575 桶", "再加洗礦池：575＋300＝875 桶", "算七口井：7×125＝875 桶", "兩邊一樣多，水剛好夠用"], "hint": "先把要用的水加起來，再算井裡有多少。", "explanation": "寫成一個算式，就是 48×10＋95＋300＝875。先算乘的，再從左邊加到右邊。要用的水和打上來的水剛好一樣多。", "next": "b05"},
+    "b05": {"type": "line", "speaker": "hemm", "text": "剛好？一桶也沒有少？", "en": "It is the same? We need no more?", "next": "b06"},
+    "b06": {"type": "narration", "text": "「一桶也不少，只是大家都在同一個時間去打水。」你說。你替每一戶排好時間和井，誰早上去，誰下午去，哪一口井給誰用，寫成一張大大的表。", "en": "\"You have enough water,\" you say. \"But you all go at the same time.\" You make a big chart. Who goes to which well? Who goes in the morning?", "next": "b07"},
+    "b07": {"type": "narration", "text": "第二天，洗礦的人拿著桶子來，洗衣服的人剛好走。兩邊的人在井邊點了一下頭。赫姆說他管水二十年，沒有看過他們對彼此點頭。", "en": "The next day, the washers come with their buckets. The laundry women are just leaving. They nod to each other. Hemm never saw that before.", "next": "b08"},
+    "b08": {"type": "line", "speaker": "well-girl", "text": "表上面有我家！我家是第七口，下午。我會看時間，太陽照到那棵樹的時候就去。", "en": "My house is on the chart! Well Seven, in the afternoon. I can tell the time. The sun must be on that tree.", "next": "b09"},
+    "b09": {"type": "narration", "text": "晚上，昆恩端著空碗走到你面前，左右看了看，壓低聲音。他今天替生病的人多敲了四個鐘頭的石頭，手都起水泡了。", "en": "That night, Quinn comes with an empty bowl. He talks softly. He did extra work today for a sick man. There are blisters on his hands.", "next": "b10"},
+    "b10": {"type": "line", "speaker": "quinn", "text": "表上是一人一碗，我知道。可是我今天真的好餓。可不可以多一碗？", "en": "I know. It is one bowl for each of us. But I am so hungry today. Can I have one more?", "next": "b11"},
+    "b11": {"type": "choice", "prompt": "昆恩等著你回答。你要怎麼做？", "options": [{"text": "「照表，每個人都是一碗。」", "next": "b-chart"}, {"text": "「我們問問大家，好不好？」", "next": "b-ask"}]},
+    "b-chart": {"type": "line", "speaker": "quinn", "text": "……也對。照表就照表。你算過的，不會錯。", "en": "All right. We follow the chart. You did the numbers. It must be right.", "next": "b12"},
+    "b12": {"type": "narration", "text": "他拿著空碗走回去坐下。過了一會兒，小龍把自己那碗推過去，剩下三口。昆恩吃了兩口，留一口還給牠。表上沒有寫這種事，可是也沒有寫不可以。", "en": "He sits down with his empty bowl. The dragon gives him the last of its soup. That is not on the chart. But it is OK.", "next": "b-go"},
+    "b-ask": {"type": "narration", "text": "這一問，問了半個鐘頭。有人說應該給，有人說給了他，明天就換別人要。最後大家說好，代工的那一天可以多半碗。湯都冷了，昆恩那半碗倒是吃得很香。", "en": "You ask everyone. They talk for half an hour. In the end, extra work gets half a bowl more. The soup is cold now. But Quinn likes his half bowl.", "next": "b13"},
+    "b13": {"type": "line", "speaker": "dirk", "text": "問大家很好，就是肚子會餓。下次你決定就好，你決定得比較快！", "en": "It is good to ask. But we got very hungry! Next time, you can just tell us. You are faster!", "next": "b-go"},
+    "b-go": {"type": "narration", "text": "你把這件事也寫進手札。寫到最後，你停了一下，不知道該寫「對」還是「錯」，因為它好像不是用算的。你先空著，去吃豆子了。", "en": "You write this in your notebook, too. Was it right? Was it wrong? You do not know. You leave a blank there.", "next": "b14"},
+    "b14": {"type": "narration", "text": "從那天起，來找你的人越來越多。第一個是修推車的叔叔，他抱著一個木盒，裡面全是釘子，一走路就嘩啦嘩啦響。", "en": "After that, more people come to you. The first one fixes the carts. He has a big box of nails.", "next": "b15"},
+    "b15": {"type": "line", "speaker": "quinn", "text": "他想問，盒子裡有三百六十根釘子，一天用二十四根，可以用幾天？他不好意思自己問，叫我來問。", "en": "He has 360 nails. He uses 24 nails a day. How many days is that? He is shy. So I am asking for him.", "next": "b16"},
+    "b16": {"type": "choice", "prompt": "三百六十根釘子，一天用二十四根。可以用幾天？", "options": [{"text": "十二天", "next": "b-nail-no"}, {"text": "十五天", "next": "b-nail"}, {"text": "二十天", "next": "b-nail-no"}]},
+    "b-nail-no": {"type": "narration", "text": "你在心裡用乘法檢查一次。二十四乘十是二百四十，還剩一百二十根，又可以用五天。你把答案改成十五天，才念出來。", "en": "You check it. Ten days is 240 nails. Then 120 nails are left. That is five more days. So the answer is fifteen.", "next": "b-nail"},
+    "b-nail": {"type": "narration", "text": "「十五天。」你說。修推車的叔叔眼睛都亮了，他數釘子數了三年，每次數到一半就忘記，只好重新開始。他回家以後，叫他弟弟也來問。", "en": "\"Fifteen days,\" you say. The man is so happy. He goes home. Then he sends his brother to ask you, too.", "next": "b17"},
+    "b17": {"type": "line", "speaker": "granny", "text": "學徒，我不是來問問題的，我來送東西。艾文說你的手指頭都是墨，這個給你擦。用熱水泡一下，就乾淨了。", "en": "I have no question. I have a gift. Evan says there is ink on your fingers. Use this cloth and hot water.", "next": "b18"},
+    "b18": {"type": "narration", "text": "艾文的阿嬤把一條布巾放在你手上，摸摸你的手指頭，一根一根摸過去。「好小的手，」她說，「大家給你好多事情做啊。」", "en": "Evan's grandma puts a cloth in your hand. She feels your fingers. \"Such small hands,\" she says. \"They give you so much work.\"", "next": "b19"},
+    "b19": {"type": "narration", "text": "「我不累！」你說。這句話是真的。你把每一題都算好，寫在紙上，貼到牆上。過了幾天，伙房的牆快要看不見了。", "en": "\"I am not tired!\" you say. That is true. You write every answer on paper. Soon you cannot see the kitchen wall.", "next": "b20"},
+    "b20": {"type": "line", "speaker": "mira", "text": "你算什麼都會對嗎？有沒有算錯過？", "en": "Are you always right? Did you ever make a mistake?", "next": "b21"},
+    "b21": {"type": "narration", "text": "「有，」你老實說，「去年算錯十七件，我都寫下來了。」米菈想了想，問你最近呢。你翻了翻手札，這兩個星期，一件也沒有。", "en": "\"Yes,\" you say. \"I made seventeen last year. I wrote them all down.\" \"And now?\" asks Mira. You look in your notebook. There are none.", "next": "b22"},
+    "b22": {"type": "line", "speaker": "mira", "text": "那……要是我有一題，也可以問你嗎？", "en": "Then can I ask you something, too?", "next": "b23"},
+    "b23": {"type": "narration", "text": "「可以啊，妳問。」你拿起炭筆。米菈看看四周，伙房裡坐滿了人，她搖搖頭，說她先回家想一想，然後就跑走了，連南瓜糊都沒有吃完。", "en": "\"Sure! What is it?\" you say. Mira looks around. The kitchen is full of people. She shakes her head. She runs home. She does not finish her soup.", "next": "b24"},
+    "b24": {"type": "line", "speaker": "sylvie", "text": "她好像想好了才來的，怎麼又說要回家想？", "en": "I think she already had a question. Why did she go home?", "next": "c01"},
+    "c01": {"type": "narration", "text": "十月三日早上，杭特沒有來吃早餐。他的大兒子跑來找你，說爸爸抱著肚子蹲在床邊，臉色跟牆壁一樣白。住在他隔壁的兩個人也是。", "en": "On October 3, Hunt does not come to breakfast. His son runs to you. \"Dad's stomach hurts,\" he says. Two people next door are sick, too.", "next": "c02"},
+    "c02": {"type": "line", "speaker": "sylvie", "text": "先讓他們躺下來休息，喝煮開過的水。生病的人先照顧好，再去找原因。", "en": "Let them lie down. Give them boiled water. First we help them. Then we find out why.", "next": "c03"},
+    "c03": {"type": "narration", "text": "杭特的太太去燒水，你去找毯子，小龍負責握著杭特的手。牠握得太用力，杭特說，他的手比肚子還痛。", "en": "Hunt's wife boils water. You get a blanket. The dragon holds Hunt's hand. \"Now my hand hurts more,\" says Hunt.", "next": "c04"},
+    "c04": {"type": "narration", "text": "你們把三個人都安頓好，才走到第三口井。你想，三個人一起肚子痛，一定有一樣東西是他們都吃過，別人沒有吃過的。", "en": "You help them first. Then you go to Well Three. Three people are sick at the same time. They all ate or drank one thing. What is it?", "next": "c05"},
+    "c05": {"type": "choice", "prompt": "要找出原因，先問他們三個人什麼事？", "options": [{"text": "「你們昨天吃了什麼？」", "next": "c-eat"}, {"text": "「你們喝哪一口井的水？」", "next": "c-water"}]},
+    "c-eat": {"type": "narration", "text": "三個人吃的都是伙房的南瓜糊，跟全礦場的人一樣。大家都吃了，別人沒有事，那就不是南瓜的錯。你把「南瓜」劃掉，再問第二題。", "en": "They all ate pumpkin soup. But everyone ate it, and the others are fine. So it is not the pumpkin. You ask the next question.", "next": "c-water"},
+    "c-water": {"type": "line", "speaker": "hunt", "text": "水？我們這邊三戶，都是喝第三口井，你表上排的啊。……這兩天的水，有一點苦。", "en": "The water? We three drink from Well Three. It is on your chart. It was a little bitter this week.", "next": "c06"},
+    "c06": {"type": "narration", "text": "你打起一桶水，倒進白色的碗裡。水看起來清清的，可是放了一會兒，碗底下積了一層薄薄的紅粉。你抬起頭，往旁邊看。", "en": "You put some water in a white bowl. It looks clean. You wait. Then you see red dust at the bottom. You look up.", "next": "c07"},
+    "c07": {"type": "narration", "text": "洗礦池就在十步以外。池子裡的水紅得像番茄湯，池邊的泥土也是溼的，一直溼到井欄旁邊。前幾天下過一場大雨，池子的水滿了出來。", "en": "The wash pool is only ten steps away. Its water is as red as soup. The ground is wet, all the way to the well. It rained a lot last week.", "next": "c08"},
+    "c08": {"type": "line", "speaker": "dragon", "expr": "surprised", "text": "髒水從土裡面，偷偷走過去了！", "en": "The dirty water walked under the ground!", "next": "c09"},
+    "c09": {"type": "narration", "text": "就是這樣。水會往低的地方流，也會鑽進土裡。洗礦池的髒水滲到地底下，流進了第三口井。眼睛看不出來，肚子先知道了。", "en": "That is right. Water goes down into the ground. The dirty water went into Well Three. You cannot see it. But Hunt's stomach knew.", "next": "c10"},
+    "c10": {"type": "line", "speaker": "sylvie", "text": "那這口井不能喝了。這三戶的水怎麼辦？", "en": "Then nobody can drink from this well. What about these three houses?", "next": "c11"},
+    "c11": {"type": "narration", "text": "你坐在井邊重算。第三口井一百二十五桶，全部拿去洗礦，洗礦池還差一百七十五桶。另外六口井一共七百五十桶，四百八十加九十五，再加一百七十五，剛好。", "en": "You count again. All of Well Three goes to the wash pool. That is 125 buckets. The other six wells give 750. 480 and 95 and 175 is 750. It works!", "next": "c12"},
+    "c12": {"type": "line", "speaker": "dragon", "expr": "excited", "text": "又剛好！你好厲害！水都聽你的話！", "en": "It works again! You are so good! The water listens to you!", "next": "c13"},
+    "c13": {"type": "narration", "text": "你在井蓋上寫：「洗礦用，不要喝。」再把領水表改好，把那三戶排到第五口井去。從發現到改完，不到一個早上。中午，三個人都喝得下稀飯了。", "en": "You write on the lid, \"For washing. Do not drink.\" Then you change your chart. It takes one morning. At noon, the three sick people can eat.", "next": "c14"},
+    "c14": {"type": "line", "speaker": "evan", "text": "那、那個池子怎麼辦？下次下雨，它還是會滿出來。", "en": "What about the pool? It will rain again. The water will come out again.", "next": "c15"},
+    "c15": {"type": "narration", "text": "艾文說得對。大家拿來鏟子，在池子和井中間挖了一條淺淺的溝，溝底鋪上黏黏的紅泥，用腳踩平。以後水滿出來，會先流進溝裡，流到坡下去。", "en": "Evan is right. They dig a long, low hole between the pool and the well. They put red mud in it. The dirty water will go down the hill now.", "next": "c16"},
+    "c16": {"type": "narration", "text": "小龍踩泥巴踩得最認真。牠踩完，四隻腳都變成紅色的，在你剛寫好的領水表上走過去，留下一排腳印，剛好蓋住「第二口井」。", "en": "The dragon steps in the mud, too. Then it walks on your new chart. There are red feet all over Well Two.", "next": "c17"},
+    "c17": {"type": "line", "speaker": "hunt", "expr": "gentle", "text": "我家最小的說，要是沒有你，我們還在喝那個。多謝你啊，學徒。", "en": "My little one says, \"Without the apprentice, we are still drinking that.\" Thank you.", "next": "c18"},
+    "c18": {"type": "narration", "text": "你走回去的路上，腳步輕輕的，快要跳起來了。你一邊走一邊想，還有哪裡可以改？晾衣服的繩子、排靴子的架子，好像都可以排一張表。", "en": "You feel so happy. You almost jump. What can you fix next? The clothes lines? The boot racks? Maybe they need a chart, too.", "next": "c19"},
+    "c19": {"type": "line", "speaker": "sylvie", "text": "奇怪，管水的赫姆，今天怎麼沒有看到人？他每天都要量七口井的。", "en": "That is strange. Where is Hemm today? He looks at all seven wells every day.", "next": "d01"},
+    "d01": {"type": "narration", "text": "你先去工寮找。門沒有關，牆上用粉筆畫著一條一條的橫線，每一條都是一次大雨淹水的高度，旁邊寫著日子。桌上放著一個白碗，碗裡還有半碗水。", "en": "You look in his shed first. There are chalk lines on the wall. They show how high the water came. There is a white bowl on the table.", "next": "d02"},
+    "d02": {"type": "narration", "text": "你聞了一下，沒有什麼味道，就沒有多想。走出門，才看見他在井邊。", "en": "You smell the water. You do not think about it. Then you go out, and there he is.", "next": "d03"},
+    "d03": {"type": "narration", "text": "赫姆坐在第一口井旁邊，量水的繩子一圈一圈放在腳邊，是乾的。他兩天沒有去量水了。看見你過來，他想站起來，又坐了回去。", "en": "Hemm sits by Well One. His rope is dry. He did not go to the wells for two days. He sees you. He stands up. Then he sits down again.", "next": "d04"},
+    "d04": {"type": "line", "speaker": "hemm", "text": "第三口井的事，我聽說了。你改得很好。", "en": "I heard about Well Three. You did a good job.", "next": "d05"},
+    "d05": {"type": "narration", "text": "他從懷裡拿出一張紙，是你排的第一張領水表，舊的那一張。角落多了一個用炭筆畫的東西，歪歪的，像一個小小的嘴巴，嘴角往下彎。", "en": "He takes out a paper. It is your old water chart. There is a little drawing on it. It is a mouth. It is not a happy mouth.", "next": "p01"},
+    "p01": {"type": "passage", "title": "學徒的領水表", "text": "每日領水表（九月二十五日，學徒排）\n四十八戶，每戶每天十桶。\n第一口井　伙房，廣場邊三戶　可以喝\n第二口井　北邊長屋十二戶　可以喝\n第三口井　洗礦池，坑口邊三戶　可以喝\n第四口井　坡上十二戶　可以喝\n第五口井　洗礦池，東邊三戶　可以喝\n第六口井　洗礦池，西邊三戶　可以喝\n第七口井　南邊十二戶　可以喝\n時間到了，照自己那一行去打水，不用問，也不用排隊。\n照這張表，就不會錯。\n（第三行的旁邊，有人用炭筆畫了一個小嘴巴，嘴角往下彎。）", "questions": [{"id": "m4-easy-sums-p01-1", "level": "retrieve", "prompt": "這張表寫第三口井的水怎麼樣？", "choices": ["可以喝", "不能喝", "有點苦", "要煮過"], "answer": 0, "explanation": "第三行最後寫著「可以喝」。七口井，每一行都是這樣寫。"}, {"id": "m4-easy-sums-p01-2", "level": "infer", "prompt": "哪一件事，這張表上沒有寫？", "choices": ["每一戶一天有幾桶水", "第幾口井給哪些人用", "這張表是誰排出來的", "每一口井現在的味道"], "answer": 3, "explanation": "表上寫了桶數、哪一口井、誰家用，沒有寫水嘗起來怎麼樣，也沒有寫是誰嘗過的。"}, {"id": "m4-easy-sums-p01-3", "level": "interpret", "prompt": "第三行旁邊的小嘴巴，畫的人想說什麼？", "choices": ["這口井的人最愛說話", "他嘗過，味道不對勁", "表上的字寫得太小了", "這口井的水特別好喝"], "answer": 1, "explanation": "嘴角往下彎，是嘗到不好的味道。他沒有寫字，只畫了一個小嘴巴。"}, {"id": "m4-easy-sums-p01-4", "level": "evaluate", "prompt": "哪一句話，最容易讓嘗到苦味的人不敢說？", "choices": ["「四十八戶，每戶每天十桶。」", "「照自己那一行去打水。」", "「照這張表，就不會錯。」", "「坑口邊三戶。」"], "answer": 2, "explanation": "表上說照著做就不會錯。嘗到苦味的人會想，那大概是我錯了。"}], "next": "d06"},
+    "d06": {"type": "narration", "text": "「這是你畫的？」你問。赫姆點點頭，把紙摺起來，又打開，手指按著那個小嘴巴，好像要把它按進紙裡面。", "en": "\"Did you draw this?\" you ask. Hemm nods. He puts his finger on the little mouth.", "next": "d07"},
+    "d07": {"type": "line", "speaker": "hemm", "text": "前天早上，我就喝到苦味了。我每天都先喝一口，再量水，喝了二十年。", "en": "I tasted it two days ago. I always drink a little first. Then I look at the water. I did it for twenty years.", "next": "d08"},
+    "d08": {"type": "line", "speaker": "dragon", "expr": "surprised", "text": "前天？那你怎麼沒有說？", "en": "Two days ago? Why did you not tell us?", "next": "d09"},
+    "d09": {"type": "line", "speaker": "hemm", "text": "他的表上寫，可以喝。我想，學徒算過了，算得那麼清楚，一定是我的舌頭老了。……我就沒有說。", "en": "The chart says we can drink it. You did all the numbers. So I thought, my tongue is old. I did not say it.", "next": "d10"},
+    "d10": {"type": "narration", "text": "你愣住了。你排表的時候，算了桶數，算了時間，把四十八戶都排了進去。你在每一行寫上「可以喝」，可是你沒有去嘗，一口也沒有。", "en": "You stop. You did the numbers and the times. You wrote \"good to drink\" on every line. But you did not taste the water. Not one time.", "next": "d11"},
+    "d11": {"type": "narration", "text": "杭特的臉，白得像牆壁一樣。你張開嘴巴，想問赫姆一件事。你已經想到那句話的頭了，就在這時候，一隻大手拍在你的肩膀上。", "en": "You think of Hunt's white face. You want to ask Hemm something. You have the first word. Then a big hand hits your back.", "next": "d12"},
+    "d12": {"type": "line", "speaker": "dirk", "expr": "excited", "text": "學徒！原來你在這裡！第三口井的事，我都聽說了，一個早上就弄好！以後這種事，交給你就好！", "en": "There you are! I heard about Well Three. You fixed it in one morning! From now on, we leave it all to you!", "next": "d13"},
+    "d13": {"type": "narration", "text": "後面還跟著四個人，每個人手裡都拿著一張紙，要問你事情。你轉頭看赫姆，他已經站起來，把乾乾的繩子收好，笑著對你點點頭，走開了。", "en": "There are four people behind him. They all have questions for you. You look back. Hemm smiles and nods. He takes his dry rope and walks away.", "next": "t02"},
+    "t02": {"type": "tale", "title": "交給你就好", "text": "後來的那幾天，是你來礦場以後最快樂的日子。\n\n早上你一起床，門口就有人在等。\n\n「學徒，我們家的棉被有三條，人有四個，怎麼蓋？」\n\n「學徒，靴子一左一右，誰先修？」\n\n「學徒，下一個孩子要叫什麼名字？」\n\n最後這一題你算不出來，可是你還是很認真地想了一個早上。\n\n你走到哪裡，哪裡就有人讓出一張凳子。大嬸看見你，會把鍋底最香的那一塊鍋巴留給你。數井的女孩每天跟在你後面，學你把炭筆夾在耳朵上。連伙房洗碗，都是照你排的表，今天輪到誰，名字寫得清清楚楚，再也沒有人說肚子痛。\n\n星期三，有人編了一首歌，邊敲石頭邊唱：「一加一，問學徒；左或右，問學徒；今天下不下雨，問學徒。」你從坑口走過去，他們就唱得更大聲。你裝作沒有聽見，可是走得很慢。\n\n星期五，達克把他的椅子搬給你。那是伙房裡唯一一張有靠背的椅子，他坐了十幾年，椅背上還有他的帽子磨出來的印子。你坐上去，腳碰不到地。\n\n「剛剛好！」大家說。\n\n有一天傍晚，兩個礦工在廣場上下棋，下到一半，兩個人都不動了，一起抬起頭找你。\n\n「學徒，」一個說，「下一步該怎麼走？」\n\n「不行，」希爾薇在旁邊說，「這個要你們自己想。」\n\n兩個礦工看看她，再看看你，等著。你看了一下棋盤，伸手指了一格。\n\n那個人照著走，贏了。輸的人也很高興，說原來是這樣。\n\n晚上，你躺在床上翻手札。最前面幾頁，畫了好多問號：第八口井在哪裡？誰在造船？後面這幾頁，一個問號也沒有，全部是答案，寫得整整齊齊。\n\n「你最近都沒有問問題了。」小龍趴在你的腳上說。\n\n「因為我都算出來了。」\n\n小龍想了想，覺得很有道理，打了一個哈欠。\n\n你又想起一件事，是跟赫姆有關的，你有一句話要問他。可是你好睏，明天又有九個人在等你。你把手札合起來，吹熄蠟燭。\n\n窗戶外面，有人在笑，有人在唱歌。全礦場沒有一個地方在吵架。", "glossary": [{"word": "棋盤", "meaning": "下棋用的板子，上面畫著一格一格"}, {"word": "鍋巴", "meaning": "黏在鍋子底下，煮得脆脆香香的那一層"}], "next": "d14"},
+    "d14": {"type": "narration", "text": "十月九日晚上，月亮很圓。你從伙房出來，看見赫姆的工寮旁邊有一個小小的影子。她一直往後面看，手裡提著一把舊舊的小秤。", "en": "It is the night of October 9. The moon is big. You see someone small by Hemm's shed. She looks behind her. She has an old scale in her hand.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "everyone-asks-you", "title": "連下棋都有人來問你", "entry": "麵粉只剩十袋，我算出一天三十六瓢，不夠的用南瓜和豆子補，每個人都一樣一碗。我又排了領水表，換掉變苦的第三口井。兩個星期，礦場沒有人吵架，大家說交給我就好。赫姆早就嘗到苦味，看見我寫「可以喝」，就沒有說。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "mill-loaf"}]}
+  }
+}

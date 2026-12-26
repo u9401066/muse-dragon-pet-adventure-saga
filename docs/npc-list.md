@@ -4235,6 +4235,33 @@
 - 姿態與脾氣：一邊罵人一邊多舀一勺給他
 - 地圖：正面立牌一張（先借用 `innkeeper`）
 - 外觀：`a stout cheerful medieval mine cook of fifty, round face, grey bun, clay-stained apron, holding a large ladle`
+### 艾文的阿嬤 `evan-granny`
+〈七井礦場〉。眼睛看不見，用耳朵認人。七十四歲，女，1.5 公尺。
+- 臉與髮：花白頭髮紮成小圓髻，眼睛閉著，臉常常轉向聲音來的地方
+- 衣著：暗綠圍巾（和艾文那一條同一團毛線織的），深灰長裙
+- 隨身物：一根磨亮的木杖
+- 姿態與脾氣：側著耳朵聽人說話，愛開玩笑，牽著艾文的手走路
+- 地圖：不用立牌，只在主線對話出現
+- 外觀：`a small blind medieval grandmother of seventy-four, grey hair in a small bun, eyes gently closed, head tilted to listen, dark green knitted scarf, dark grey long dress, holding a smooth wooden cane`
+
+### 書吏 `grain-scribe`
+〈七井礦場〉。衡塔派來秤糧的年輕人，每個月初十跟著糧車來。二十四歲，男，1.72 公尺。
+- 臉與髮：瘦臉，淺棕短髮梳得很整齊，看秤的時候瞇一隻眼
+- 衣著：衡塔的鐵灰短外套，袖口沾了墨
+- 隨身物：抱在胸前的木箱，裝單子和墨水
+- 姿態與脾氣：站得很直，很相信大人說的話；第一次發現秤不準，臉都白了
+- 地圖：不用立牌，只在主線對話出現
+- 外觀：`a thin neat young medieval scribe of twenty-four, short combed light brown hair, iron-grey short jacket with ink-stained cuffs, hugging a flat wooden document box to his chest, one eye squinted`
+
+### 運木頭的車伕 `wood-driver`
+〈七井礦場〉。替礦場運坑木的人，只在〈舊梁站起來走掉了〉出場。四十五歲，男，1.68 公尺。
+- 臉與髮：圓臉，晒紅的鼻子，頭頂禿了一塊
+- 衣著：灰綠短外套，領子上夾著一張摺好的紙
+- 隨身物：趕馬的短鞭子，裝錢的布袋
+- 姿態與脾氣：老實，一直鞠躬，很怕別人以為是他弄丟的
+- 地圖：不用立牌，只在主線對話出現
+- 外觀：`a round-faced honest medieval timber carter of forty-five, sunburnt nose, balding crown, grey-green short jacket with a folded paper pinned to the collar, clutching a small cloth money bag`
+
 ### 拉斯 `las`
 〈晚鐘號〉。燈船廚子。從海裡被救上來的人（Q4-3）。六十五歲，男，1.74 公尺。
 - 臉與髮：灰白的短鬍子，右邊眉毛有一道白疤，手很大

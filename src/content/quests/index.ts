@@ -33,6 +33,14 @@ import m3TownBook from './m3-town-book.json';
 import m3TwoLongPlanks from './m3-two-long-planks.json';
 import m3WalkingGriffin from './m3-walking-griffin.json';
 import m3WhatToWrite from './m3-what-to-write.json';
+import m4EasySums from './m4-easy-sums.json';
+import m4MonthOfWater from './m4-month-of-water.json';
+import m4OneSpoon from './m4-one-spoon.json';
+import m4ReadAloud from './m4-read-aloud.json';
+import m4ThirtySacks from './m4-thirty-sacks.json';
+import m4ThreeSacks from './m4-three-sacks.json';
+import m4Thumbprints from './m4-thumbprints.json';
+import m4WalkingBeam from './m4-walking-beam.json';
 import m5AiringDay from './m5-airing-day.json';
 import m5AverageSixteen from './m5-average-sixteen.json';
 import m5BackOfTheSlip from './m5-back-of-the-slip.json';
@@ -288,6 +296,14 @@ export const files: readonly unknown[] = [
   m3TwoLongPlanks,
   m3WalkingGriffin,
   m3WhatToWrite,
+  m4EasySums,
+  m4MonthOfWater,
+  m4OneSpoon,
+  m4ReadAloud,
+  m4ThirtySacks,
+  m4ThreeSacks,
+  m4Thumbprints,
+  m4WalkingBeam,
   m5AiringDay,
   m5AverageSixteen,
   m5BackOfTheSlip,
