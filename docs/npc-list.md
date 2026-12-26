@@ -4850,6 +4850,42 @@
 - 地圖：正面立牌一張（先借用 `woman`）
 - 外觀：`a lively medieval village woman of thirty-four, small round freckled face, thick chestnut braid with a stubborn cowlick, mustard yellow short jacket, dark green skirt with two mismatched knee patches, resoled old boots, holding a bundle of paper slips on a red string`
 
+### 歐珀 `opal`
+〈兩個人說得一樣〉起。晚梨村賣梨的老奶奶，第一個從門裡走出來。孫子諾爾（賽勒斯記的「賣梨的，第二個孩子」）418 年由羅德帶出來。停在六十二歲，女，1.54 公尺。
+- 臉與髮：圓臉，臉頰紅紅的，眼角都是笑紋，灰白頭髮包在梨花圖案的頭巾裡
+- 衣著：苔綠長裙，米色圍裙，圍裙口袋插一把小刀
+- 隨身物：左手拿小刀，右手一顆削到一半的梨，皮垂成一長條
+- 姿態與脾氣：手一直有事做；每個人都多給一顆，再叫他不要告訴別人
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a cheerful medieval pear seller, old woman of sixty-two, round rosy face, grey-white hair under a pear-blossom patterned headscarf, moss green long dress, cream apron, holding a small knife in her LEFT hand and a half-peeled pear with one long unbroken curl of peel in her right hand`
+
+### 席格 `sig`、諾爾 `noel`、海柔 `hazel-boots`
+羅德元帥從白裡帶出來的前三個人（416、418、420 年）。席格五十四歲，修車輪的，紅鬍子；諾爾十九歲（415 年七歲，418 年出來），歐珀的孫子，修屋頂的，有一點胖，靴子等了八年才穿得下；海柔六十八歲，學堂煮飯的，用羅德給她的那隻靴子種菊花。地圖不放立牌，只在〈小船名冊對上了門〉的小說頁和插圖出現。
+
+### 晚梨村的八戶（〈小船名冊對上了門〉出門的十七人）
+地圖不放立牌，年紀都停在 415 年一月。陶匠路克和女兒波莉（十一歲，袖子捲很高，兩手泥）；木桶匠葛萊（大個子，少一顆牙）和兒子瑞奇（十四歲，話多）；牧羊的艾佛老先生和瘸腿黃狗阿力；學堂蘇晴老師、奧利（九歲，矮）、羅比（十歲，高）；織布的蓋文（愛唱歌、唱得難聽）、莎莉、馬丁（十五歲，染坊學徒，鞋子有藍印子）、雙胞胎安妮和安琪（九歲，兩個都說自己是姊姊）；客棧老闆洛倫、妹妹瑪琪、客人沃特和佩妮（剛結婚，新靴子）。
+
+### 裴兒 `perle`
+康拉的妹妹。停在八歲，女，1.24 公尺。415 年一月到 430 年十一月都在門裡，手心一直握著哥哥外套上的一顆木釦子。
+- 臉與髮：淡金色短髮亂得像鳥窩，圓臉，鼻子跟哥哥一樣容易紅
+- 衣著：洗舊的淺藍睡衣，外面套一件太大的背心，常常光腳
+- 隨身物：一枝紅蠟筆；布縫的梨子，一隻眼睛縫歪了
+- 姿態與脾氣：什麼都要跟；挑一顆梨要先捏三顆；睡覺會踢人
+- 地圖：先借用 `girl`
+- 外觀：`an eight-year-old medieval village girl, messy short pale blond hair like a bird nest, round face with a pink nose, faded light blue nightshirt with an oversized vest, barefoot, a red crayon in her left hand, the right hand closed around a small wooden button`
+
+### 康拉的媽媽 `conrad-mother`（蓮娜）、康拉的爸爸 `conrad-father`（羅伊）
+康拉和裴兒的爸媽。蓮娜停在三十六歲，淡金色長辮子盤起來，圍裙上別著針線，煮梨子湯不放糖，說話很少；羅伊三十八歲，編木桶的繩圈，手上永遠纏著麻繩。地圖上蓮娜先借用 `woman`，羅伊不放立牌。
+
+### 露西 `bell-rider`
+三燈港跑腿的騎手，〈霧鐘那天沒有響〉騎了兩天的馬來送信。十九歲，女，1.63 公尺。馬叫麵粉。
+- 臉與髮：曬黑的瘦臉，黑色短髮用布條往後綁，嘴唇凍裂
+- 衣著：深藍水手短外套，磨白的皮褲，長靴沾滿泥
+- 隨身物：馬鞭插在腰帶後面，懷裡一封皺掉的信
+- 姿態與脾氣：先顧馬再顧自己；講話快，愛拿東西敲給人聽
+- 地圖：先借用 `sailor`
+- 外觀：`a nineteen-year-old medieval harbor messenger girl, lean tanned face, short black hair tied back with a cloth strip, dark blue sailor jacket, worn leather riding trousers, muddy tall boots, a crumpled letter in her hand`
+
 ### 雅各 `jacob`
 〈兩個人說得一樣〉起。晚梨村的老先生，賽勒斯那一夜叫出來的三十九個人之一。七十二歲，男，1.66 公尺。
 - 臉與髮：乾瘦的臉，大耳朵，白色長眉毛，頭上戴扁帽

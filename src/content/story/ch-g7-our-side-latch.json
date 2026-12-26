@@ -6,7 +6,7 @@
     "社 地Aa-IV-1",
     "國 Ad-IV-1"
   ],
-  "status": "draft",
+  "status": "published",
   "gradeBand": [
     7,
     7
@@ -16,41 +16,789 @@
   },
   "cast": {
     "hagen": "哈根",
-    "rhodes": "羅德"
+    "rhodes": "羅德",
+    "bart": "巴特",
+    "finn": "芬恩",
+    "tovi": "托維"
   },
   "startNode": "a01",
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "九月二十日，你們跟著羅德走了七天，走到一道石牆前面。牆中間有一扇大門。門邊的舊木牌朝西那一面，一個字也沒有。",
-      "en": "After seven days on the road, you come to a stone wall with a great door in it. One side of the old sign is empty.",
+      "text": "九月十三日，你們從長明城的東門出發。走到路的盡頭，已經是九月二十日了。小龍的腳底磨掉一層皮，牠每一步都走在草上。",
+      "en": "You left the east gate of Everlight on September thirteenth. Now it is the twentieth, and the road has come to an end.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "腳先轉彎的人",
+      "text": "出發那天，天還沒有全亮，東門底下已經站著一個人。\n\n你本來準備了一段話要勸他。鑰匙是羅德交出來的，「我不贊成」也是他說的，大家都以為他會留在路塔。結果他第一個到。背包打得方方正正，靴子換過底，看見你們走過來，點一點頭，就轉過去等哈根開口。\n\n哈根每天早上都要跟他說同一段話，那天說得特別長。「您叫羅德，是東境的元帥。今天是四百三十年九月十三日。我們要去梨坡關。這一趟，是您自己說要走的。」\n\n羅德聽完，想了一下。「我贊成嗎？」\n\n「您不贊成。」\n\n「那我走前面。」他說，然後就走了。\n\n跟著他走的有七個。希爾薇走最後，巴特揹著鍋子，遠遠看去像一隻站起來走路的烏龜。芬恩把船留在河邊，說他要替船去看看，路到底長什麼樣子。星塔的托維揹著一綑削尖的木樁，問她要做什麼，她只說：「量東西。」再加上哈根、你，還有小龍。\n\n到岔路旅店走了兩天。從旅店往東南，以前坐馬車要三天，第三天還趕得上午餐。現在馬車過不去，有兩座橋只剩下橋墩，車轍裡長出跟你一樣高的草。你們用走的，走了五天。\n\n路上每遇到一個岔口，你就會看見一件怪事。羅德的腳先停下來，等一下，往左或往右轉過去；膝蓋跟著轉，再來是腰，最後才輪到臉。他的臉每次都有一點吃驚，像是到了那個時候才知道，自己要往這邊走。\n\n你問他怎麼認得路。他很客氣地回答：「我不認得。」\n\n第三天，你就因為這句話，不肯相信他的腳。那個岔口有兩條路，右邊那條窄得像兔子走的。你把書塔重抄過的新地圖打開，上面畫得清清楚楚，左邊才是大路，還標了寬度。你把地圖舉起來給大家看，說我們照圖走吧，新的總比舊的準。沒有人反對，連哈根也沒有。\n\n左邊那條路走了六百步，就變成一片爛泥。芬恩的左腳先陷下去，再來是右腳，拔出來的時候，兩隻腳都在，鞋子只剩一隻。巴特的鍋子裡進了半鍋泥水和一隻青蛙。小龍覺得那隻青蛙可以留下來。\n\n你們走回岔口，羅德還站在右邊那條小路上，站的地方一步也沒有動。他沒有說「我早就知道」，他是真的不知道。他把回來的人從頭數到尾，數完，說：「都在。」又轉過身，走進那條兔子路。走了不到一百步，草底下就踩到石板，一塊接著一塊，平平整整，一直鋪到前面去。\n\n那天晚上，你在火堆旁邊把新地圖摺起來，收到背包最底下。\n\n芬恩看見了，說不要怪地圖，他教你一個在海上找地方的辦法。海上沒有路牌，也沒有石板。他伸直手臂，握起拳頭，對著北邊那顆整夜不動的星，從地平線往上疊，量它有幾個拳頭高。越往南走，它就越低。「這樣就知道南北。」他說，「東西比較麻煩，要有人記得走了多遠。」\n\n大家都看羅德。羅德看看自己的靴子，說：「從旅店算起，今天是第七十四公里。」\n\n你把舊地圖拿出來，就是愛爾莎畫的、羅德夏天交給你的那一張。托維把它攤在膝蓋上。那張圖的四個邊上畫著一格一格的小線，新圖沒有。她在旁邊那一條找到芬恩量出來的高度，橫著畫過去，再從底下那一條找到羅德說的里數，直著畫上來，兩條線交叉的地方，點一個點。「你們在這裡。」她說。\n\n從那天起，每天晚上都要點一次。前兩天住過的地方，羅德也報得出里數，托維就一起補點上去。一個點只要兩個數目，上面不用寫地名，也不用記得誰住在那裡。你把同樣的兩個數目拿到新地圖上去找，前三天都有畫東西：一座山，一條溪，一間磨坊。第四天的那個點，落在空白的地方。新圖上的那一塊什麼也沒有，連「空地」兩個字都沒寫。\n\n你盯著那個點看。你們明明就坐在那裡，火燒得很旺，巴特在刷鍋子，青蛙在叫。\n\n第五天中午，樹林忽然到了盡頭。草地上有一座關樓，兩邊接著灰色的石牆，牆中間一扇大門，關得緊緊的。\n\n從長明城到這裡，羅德一步都沒有讓別人走到他前面。那天他在草地邊上停下來，等了一會兒，他的腳沒有再往前。後來是你們一個一個從他旁邊走過去，他一個一個數。",
+      "glossary": [
+        {
+          "word": "橋墩",
+          "meaning": "立在水裡，把橋撐起來的大石座"
+        },
+        {
+          "word": "車轍",
+          "meaning": "車輪壓出來的兩條溝"
+        }
+      ],
       "next": "a02"
     },
     "a02": {
+      "type": "narration",
+      "text": "門邊有一塊舊木牌，釘得很牢。朝東的那一面寫著「進關請下馬」，朝西的這一面，一個字也沒有。",
+      "en": "An old wooden sign stands by the gate. The side facing east still has words on it. The side facing you is empty.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "好奇怪，同一塊木牌，怎麼只有一面的字不見了？是不是寫字的人，只寫了一面就去吃飯？",
+      "en": "How strange! It is one sign. Why did the words go away on only one side? Did the writer stop for lunch?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你走到木牌後面，再走回來。空的這一面有兩行淡淡的凹痕，手指摸得出一橫一豎，就是接不成字。",
+      "en": "You walk around the sign. On the empty side your fingers can feel some lines, but you can't make them into words.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "東邊那一面，是寫給從外面進來的人看的，只叫他們下馬，沒有提到地名。我們這一面，寫的是「往東到哪裡」。",
+      "en": "The east side is for people coming in. It only tells them to get off their horses. Our side told us where the road went.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "所以寫地名的那一面沒有了，寫下馬的那一面還在。那匹馬真幸運。",
+      "en": "So the side with the place name is gone, and the side about horses is still here. Lucky horses.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "晚梨村。這三個字你在書塔聽賽勒斯說過，現在你看著木牌，在心裡念了一次。凹痕動也沒有動。",
+      "en": "Late Pear Village. You heard that name from Cyrus. You say it to yourself, looking at the sign, but nothing on it changes.",
+      "next": "a08"
+    },
+    "a08": {
       "type": "line",
       "speaker": "hagen",
-      "text": "元帥，鑰匙在您左邊的口袋裡。您早上自己說，怕忘了，叫我提醒您。",
-      "en": "The key is in your left pocket, sir. You asked me this morning to remind you.",
+      "text": "等一下，都不要動！關樓的門沒有鎖，我上去看過了。你們看，守關的人把簿子留在桌上。",
+      "en": "Wait, nobody move! The gate tower was not locked, so I went up. Look, the guard left his book on the table.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "smile",
+      "text": "順便跟你們說，我本來想從帽子裡把它變出來。它太厚，卡住了。",
+      "en": "I was going to pull it out of my hat, by the way. It was too thick. It got stuck.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "簿子的封面寫著：「梨坡關　出入　四一五年一月」。守關的人在每一頁中間畫了一條直線，線就是門。",
+      "en": "The cover says: Pear Pass, in and out, January 415. On every page there is one line down the middle. The line is the gate.",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "守關的簿子",
+      "text": "記法：中間這條線是門。往東出去的人，寫在右邊；往西進來的人，寫在左邊。右邊一個，門外多一個人；左邊一個，門外少一個人。\n\n一月十八日　晴，冷。\n左五人，右六人，共十一人。\n賣梨的車進來兩輛。老奶奶那輛的車軸又響了，我幫她上了油，她給我三顆梨，說放到天黑再吃。我只等到下午，牙齒痛。\n雅各老爺爺出去，忘了拿手杖，回來拿，又出去。算一趟。\n\n一月十九日　陰，有風。\n左四人，右三人，共七人。\n賣梨的車進來兩輛。雙胞胎姊妹跟著爸爸進來買線，在門檻上比賽跳遠，兩個都說自己贏，要我寫下來。我寫：一樣遠。\n傍晚有一個人出去，走得很急，沒有說名字。我寫了他的帽子：灰的，缺一角。\n\n一月二十日　\n早，賣梨的車進來一輛。無事。\n夜裡關門。",
+      "glossary": [
+        {
+          "word": "車軸",
+          "meaning": "車子兩個輪子中間的那根橫木"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g7-our-side-latch-p1-1",
+          "level": "retrieve",
+          "prompt": "照他的記法，一月十八日一整天下來，門外的人比早上多了幾個，還是少了幾個？",
+          "choices": [
+            "少了一個",
+            "多了十一個",
+            "多了一個",
+            "少了五個"
+          ],
+          "answer": 2,
+          "explanation": "往東出去六個，門外多六個；往西進來五個，門外少五個。六減五，門外比早上多一個。十一是進出的總人次，不是多出來的人數。"
+        },
+        {
+          "id": "ch-g7-our-side-latch-p1-2",
+          "level": "infer",
+          "prompt": "把十八日和十九日合在一起算，門外的人數，跟十八日早上比起來怎麼樣？",
+          "choices": [
+            "一樣多，兩天剛好抵銷",
+            "多兩個，兩天都有人出去",
+            "少兩個，第二天進來的多",
+            "看不出來，因為有梨車"
+          ],
+          "answer": 0,
+          "explanation": "十八日多一個，寫成正一；十九日出去三個、進來四個，少一個，寫成負一。正一加負一等於零，門外的人數跟原來一樣。梨車兩天有四輛，趕車的人已經算在人數裡了。"
+        },
+        {
+          "id": "ch-g7-our-side-latch-p1-3",
+          "level": "interpret",
+          "prompt": "哪一句話，最不像這個守關人平常的寫法？",
+          "choices": [
+            "「算一趟。」因為他很少算人數",
+            "「無事。」因為他天天都有事寫",
+            "「一樣遠。」因為他不愛管小孩",
+            "「夜裡關門。」因為沒有寫是誰"
+          ],
+          "answer": 3,
+          "explanation": "他連不說名字的人，都會寫下帽子的樣子，車軸響、牙齒痛也都寫。只有「夜裡關門」這一句，沒有寫是誰關的，也沒有寫為什麼。"
+        },
+        {
+          "id": "ch-g7-our-side-latch-p1-4",
+          "level": "evaluate",
+          "prompt": "賽勒斯說過，二十日那天夜裡，有三十九個人從門外走進來。為什麼簿子的左邊沒有記？哪一個想法最站得住？",
+          "choices": [
+            "三十九太多了，左邊的格子寫不下",
+            "那天夜裡，管這本簿子的人沒有照平常記",
+            "三十九個人是翻牆進來的，沒有走大門",
+            "守關的人不會寫「三十九」這個數目"
+          ],
+          "answer": 1,
+          "explanation": "平常一個人進出，他都記。那天夜裡來了三十九個人，左邊卻是空的，可見當時沒有人像平常一樣坐在桌子前面記。是走了、忙著，還是不敢寫，簿子沒有說，我們也不能替他說。"
+        }
+      ],
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你把最後一行看了又看。前面的字小小的，往右邊斜；「夜裡關門」四個字很大，一筆一筆壓得很深，紙都破了一點。",
+      "en": "You look at the last line again. The other words are small. These are big, and the pen pressed so hard that it cut the paper.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "這一行，是另外一個人寫的。",
+      "en": "Someone else wrote this line.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "哈根把臉湊過去看，看完就把簿子合起來，抱在胸前。他認得那個筆跡。他每天早上都在看那個人寫字。",
+      "en": "Hagen looks closely, then shuts the book and holds it to his chest. He knows that writing. He sees it every morning.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "寫這一行的人，手很冷。……門就在前面，為什麼大家都站在這裡？",
+      "en": "The person who wrote this had cold hands. The gate is just over there. Why is everyone standing here?",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "您說得對。鑰匙在這孩子身上，他會交給您。我們過去吧，元帥。",
+      "en": "You are right, sir. The child has the key and will give it to you. Let's go over there.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "羅德打開鎖，伸手去推門。門沒有動。他低頭看了好一會兒，才看見那根門閂。它橫在門的這一面，在你們這一邊。",
-      "en": "He opens the lock and pushes. The door does not move. Then he sees the bar. It is on this side of the door, on our side.",
+      "text": "你把鑰匙從脖子上拿下來，放到羅德手裡。他把鑰匙插進鎖孔，轉了一圈，很順，像上個月才有人來上過油。",
+      "en": "You take the key from your neck and give it to Rhodes. It turns easily, as if someone put oil in the lock last month.",
       "next": "b02"
     },
     "b02": {
+      "type": "narration",
+      "text": "鎖掉下來了。羅德伸手推門，門沒有動。他換一邊肩膀再推。小龍也過去推，推到四隻腳在石板上往後滑。",
+      "en": "The lock falls off. Rhodes pushes, but the gate does not move. The dragon helps, and all four of its feet slide backwards.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "它不喜歡我們！是不是有人在外面頂著？喂，外面的，我們要開門囉！",
+      "en": "It doesn't like us! Is somebody holding it from outside? Hey, you out there, we are opening the gate!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "希爾薇沒有推。她蹲下來，把門前的枯藤撥開。底下有一根比你的手臂還粗的木頭，橫在兩扇門的中間，兩頭套在鐵環裡。",
+      "en": "Sylvie does not push. She pulls away the dry vines. Behind them is a thick wooden bar, lying across both doors.",
+      "next": "b05"
+    },
+    "b05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "從外面推不開的。這十五年，裡面的人就算走到門口，也只能敲門。",
-      "en": "Nobody could push it open from outside. For fifteen years, all they could do was knock.",
+      "text": "是門閂。它在我們這一邊。",
+      "en": "It's the bar. It is on our side.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "賽勒斯說過，門是從這一邊閂上的。你在書塔後面那間小屋裡聽見的時候，它只是一句話。現在它有三道鐵環，摸起來冰冰的。",
+      "en": "Cyrus told you this in the little house behind his tower. It was only a sentence then. Now it is wood and iron, and it is cold to touch.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那外面的人要是想進來呢？他們有沒有這一根？",
+      "en": "What if the people outside wanted to come in? Did they have one of these, too?",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "從你站的這一邊往東走，會依序碰到五樣東西。把它們排好，看看每一樣是哪一邊的人才碰得到。",
+      "items": [
+        "空了一面的舊木牌",
+        "羅德剛剛打開的鎖",
+        "橫在門板上的門閂",
+        "兩扇大門的門板",
+        "門外面的那一道門檻"
+      ],
+      "hint": "鎖要先打開，門閂才抬得起來。門檻在門板外面。",
+      "explanation": "木牌、鎖、門閂，全都在我們這一邊。站在門外的人，伸手只碰得到門板和門檻。就算鎖沒有鎖，他們也打不開，只能敲門，等這一邊有人聽見。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "這種門閂，要放下去，一個人就夠了。要抬起來，尤其是放了十五年的，沒有五個人不行。",
+      "en": "One strong person can put a bar like this down. But to lift it, after fifteen years, you need five.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "羅德看著門閂。「放下去的時候，」他說，「沒有這麼重。」說完，他自己先站到最重的那一頭。",
+      "en": "Rhodes looks at the bar. \"It was not so heavy,\" he says, \"when it went down.\" Then he goes to the heaviest end.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "羅德、哈根、希爾薇、巴特，再加上你，一人站一個位置。托維去拉門環，小龍負責喊加油，芬恩在旁邊數拍子。",
+      "en": "Rhodes, Hagen, Sylvie, Bart and you each take a place. Tovi holds the door ring. The dragon will cheer, and Finn will count.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "聽我的！搬桅杆就是這樣搬。“One, two, three, lift!” 數到三再用力，巴特，不要現在就憋氣！",
+      "en": "Listen to me! This is how we lift a mast. One, two, three, lift! Bart, don't hold your breath yet!",
+      "listen": "lift",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "門閂離開鐵環的時候，發出很長的一聲，像很老的人從椅子上站起來。你們把它抱到牆邊靠好，每個人的手心都印著木頭的紋路。",
+      "en": "The bar comes out with a long, tired sound, like an old man getting up. You put it against the wall. It has left marks on your hands.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "十五年沒有人搬，還是這麼重。……好啦，門現在推得開了。誰要推？",
+      "en": "Nobody moved it for fifteen years, and it is still so heavy. Well, the gate will open now. Who wants to push?",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "大家都看你。鑰匙是交給你的。你把兩隻手放在門板上，木頭涼涼的，門縫裡有風吹出來，吹在你的手指上。",
+      "en": "Everyone looks at you, because the key was given to you. You put both hands on the wood. A little wind comes through the crack.",
+      "next": "c1"
+    },
+    "c1": {
+      "type": "choice",
+      "prompt": "門後面是白，還是人，誰也不知道。你要怎麼開？",
+      "options": [
+        {
+          "text": "先開一條縫，把耳朵貼上去聽",
+          "next": "c01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "heard-first"
+            }
+          ]
+        },
+        {
+          "text": "叫大家站好，把整扇門推開",
+          "next": "d01"
+        }
+      ]
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你把門推開一根手指寬，耳朵貼上去。一開始只有風。你叫大家不要動，連巴特的鍋子都用手按住，不讓它響。",
+      "en": "You open the gate one finger wide and put your ear to it. At first there is only wind. You ask everyone to keep still.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "然後你聽見了。很遠，像從井底下傳上來，是一個女人的聲音，問得很有禮貌：「外面有人嗎？」",
+      "en": "Then you hear it. It is far away, as if it comes from a well. It is a woman's voice, and very polite. \"Is anyone out there?\"",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "「有！」你對著門縫大喊，「我們在！我們在門口！」你把名字也喊了出去，等了又等，那個聲音沒有再問第二次。",
+      "en": "\"Yes!\" you shout through the crack. \"We are here, at the gate!\" You shout your name, too. But the voice does not ask again.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你聽見了，對不對？我沒有聽見，可是我相信你。把門打開吧，不要讓她等。",
+      "en": "You heard someone, didn't you? I didn't, but I believe you. Let's open it. We shouldn't keep her waiting.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你們一起把門推開。那一根手指寬的縫越來越大，最後兩扇門都靠到牆上，門外沒有人站著。",
+      "en": "You all push together. The crack grows and grows, until both doors are open. Nobody is standing outside.",
+      "next": "e01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你請大家退後三步，自己站在中間，把兩扇門一起推到底。風一下子灌進來，把哈根的帽子掀翻在地上。",
+      "en": "You ask everyone to step back, and you push both doors open. The wind rushes in and knocks Hagen's hat to the ground.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "豆子撒了滿地，大家都低頭去撿。哈根先撿的是一張摺得很小的紙，趕快塞回帽子裡。小龍抬起頭，說風裡有人在問話。",
+      "en": "Beans roll everywhere, and everyone picks them up. Hagen first grabs a small folded paper. Then the dragon hears somebody asking something in the wind.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那句話好短，我只聽到最後一個字，是「嗎」。你們剛剛都在撿豆子！現在沒有了。",
+      "en": "It was very short. I only heard the end, and it was a question. But you were all picking up beans! Now it's gone.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那表示有人在問。下一次，我們先聽，再開門。",
+      "en": "That means someone was asking. Next time, we will listen first, and then open.",
       "next": "e01"
     },
     "e01": {
+      "type": "narration",
+      "text": "門檻外面一步，就是白。沒有霧那麼溼，也沒有雪那麼冷。石板路走到那裡就沒有了，像畫到一半，有人把紙拿走。",
+      "en": "One step past the gate, there is only white. It is not wet like fog or cold like snow. The road just stops there.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "門板朝外的那一面乾乾淨淨，沒有手印，也沒有刮痕。十五年來，沒有人走到這裡敲過門。你不知道該放心，還是該難過。",
+      "en": "The outside of the gate is clean. No one ever came here and knocked. You don't know if that is good or very sad.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "你們有沒有聞到？梨子的味道。九月底了，樹上那些晚熟的梨，差不多就是這個時候可以吃。",
+      "en": "Can you smell that? Pears! It is the end of September. The late ones are just about ready now.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "希爾薇把一條長繩綁在腰上，繩子的另一頭交給羅德。她跨過門檻，走出去一步，轉過身，把半扇門拉回來，用肩膀去推。",
+      "en": "Sylvie ties a rope around her waist and gives the other end to Rhodes. She takes one step out, turns, and pushes the gate from there.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "你聽見她在門板另一邊用力，門慢慢合起來，卡進門框，咚的一聲。你們在這一邊，一個人也沒有碰它。",
+      "en": "You hear her pushing on the other side. The gate closes slowly, with a deep sound. No one on your side has touched it.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "希爾薇！妳把自己關在外面了！快點開門，快點！元帥，繩子有沒有拉好？",
+      "en": "Sylvie! You shut yourself out! Open it, quick! Marshal, are you holding the rope?",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "門又開了。希爾薇走進來，袖子上沾了一點白粉，她拍掉。她的臉色很平常，像剛剛去試了一張新椅子穩不穩。",
+      "en": "The gate opens again and Sylvie walks in. She looks calm, as if she has just tested a new chair.",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "外面也推得上。只要有人站在外面，把門帶上，裡面不用門閂，它也關得住。",
+      "en": "You can shut it from outside, too. If someone stands out there and pulls it closed, it holds. You don't even need the bar.",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是那樣，站在外面的那個人，要怎麼進來？",
+      "en": "But then how does the person outside get back in?",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "等天亮，請裡面的人開門啊。所以裡面的人，不可以睡過頭。",
+      "en": "He waits for the morning and asks the people inside to open it. So the people inside must not sleep late.",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "小龍覺得有道理，馬上說牠負責叫大家起床。你也笑了。你們都沒有發現，希爾薇還在看那扇門。",
+      "en": "The dragon thinks that makes sense and offers to wake everyone. You laugh, too. Nobody notices that Sylvie is still looking at the gate.",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "元帥，我想請問您。關門的那天夜裡，還有人在門外面。您記不記得，是幾個人？",
+      "en": "Marshal, may I ask you something? On the night the gate was shut, there were people outside. Do you remember how many?",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "narration",
+      "text": "這個數目你們在書塔都聽過。她想知道的是他還記不記得。哈根朝她搖手，元帥早上連自己叫什麼名字，都要別人告訴他。",
+      "en": "You all heard the number from Cyrus. She wants to know if Rhodes still has it. Hagen waves his hand to stop her. The marshal needs help to remember his own name.",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "有二十五個。",
+      "en": "There were twenty-five.",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "narration",
+      "text": "他說得很快，沒有想，跟說「從旅店算起第幾公里」的口氣一樣。說完，他自己愣住了，低頭去看手上的繩子。",
+      "en": "He says it at once, in the same voice he uses for counting miles. Then he seems surprised, and looks down at the rope in his hand.",
+      "next": "e16"
+    },
+    "e16": {
+      "type": "narration",
+      "text": "賽勒斯也是說這個數目。可是在這扇門前面，這是第一次有人把它說出口，說的還是親手把門閂放下去的人。巴特把帽子拿下來了。",
+      "en": "Cyrus gave you the same number. But no one has ever said it here, in front of this gate, and this is the man who put the bar down. Bart takes off his hat.",
+      "next": "e17"
+    },
+    "e17": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "……我說錯了嗎？",
+      "en": "Did I say something wrong?",
+      "next": "e18"
+    },
+    "e18": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "sad",
+      "text": "沒有，元帥。後來您帶回來四個。裡面還有二十一個。",
+      "en": "No, sir. Later you brought four of them back. There are still twenty-one in there.",
+      "next": "e19"
+    },
+    "e19": {
+      "type": "narration",
+      "text": "羅德點點頭。他把繩子一圈一圈收好，然後看著你們，開始數。數到八，停了一下，又從第一個重新數起。",
+      "en": "Rhodes nods. He winds up the rope, looks at all of you, and starts to count. He gets to eight, stops, and starts again.",
+      "next": "e20"
+    },
+    "e20": {
+      "type": "narration",
+      "text": "你想起他把鑰匙放到你手裡的那一天。「我不贊成。去的人，要回來。」你帶著這句話走了七天，一直以為重要的是前面那一句。",
+      "en": "You remember the day he gave you the key. \"I do not agree. Those who go must come back.\" You carried those words for seven days, and you always thought the first part mattered more.",
+      "next": "e21"
+    },
+    "e21": {
+      "type": "narration",
+      "text": "你把背包揹好，問什麼時候出發。村子只有八公里，走快一點，天黑以前就可以敲到第一扇門。",
+      "en": "You put on your bag and ask when we are leaving. The village is only eight kilometers away. If we hurry, we can knock on the first door before dark.",
+      "next": "e22"
+    },
+    "e22": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "今天不進去。",
+      "en": "We are not going in today.",
+      "next": "e23"
+    },
+    "e23": {
+      "type": "narration",
+      "text": "你以為自己聽錯了。你們走了七天，裡面有二十一個人，剛剛還有人在問話，門也開了，現在卻要坐在門口喝湯？",
+      "en": "You can't believe it. You walked for seven days. There are twenty-one people in there, and somebody was asking for us. And now we sit down and have soup?",
+      "next": "e24"
+    },
+    "e24": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "裡面沒有路。沒有路，進去的人就會少。",
+      "en": "There is no road in there. When there is no road, fewer people come back than went in.",
+      "next": "e25"
+    },
+    "e25": {
+      "type": "narration",
+      "text": "你說你只走十步，綁著繩子，走給他看。羅德看了你一會兒。他沒有說可以，也沒有放開繩子，只把繩頭在自己的手上多繞了兩圈。",
+      "en": "You say you will take only ten steps, with the rope on. He does not say yes. But he winds the rope around his hand two more times.",
+      "next": "e26"
+    },
+    "e26": {
+      "type": "narration",
+      "text": "第一步還踩得到石板。第二步，腳底下軟軟的，像踩在床上。你看不見自己的鞋子，也看不見旁邊的小龍，只聽見牠一直在數你的步子。",
+      "en": "Your first step is on stone. The second feels like walking on a bed. You can't see your own shoes. You can only hear the dragon counting.",
+      "next": "e27"
+    },
+    "e27": {
+      "type": "narration",
+      "text": "你把手伸在前面，直直地走。七，八，九。你很確定自己一次也沒有轉彎。第十步，你的手碰到了木頭，是一扇門！",
+      "en": "You hold out your hands and walk straight. Seven, eight, nine. You are sure you never turned. At ten, you touch wood. It is a door!",
+      "next": "e28"
+    },
+    "e28": {
+      "type": "narration",
+      "text": "「找到了！我找到晚梨村的門了！」你高興得一直敲。門開了一點，從旁邊探出一張臉，手上還拿著削到一半的蘿蔔。",
+      "en": "\"I found it! I found a door in Late Pear Village!\" You knock and knock. The door opens a little. A face looks out, and a hand with half a carrot.",
+      "next": "e29"
+    },
+    "e29": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "……你要不要先進來？湯快好了。",
+      "en": "Would you like to come in? The soup is nearly ready.",
+      "next": "e30"
+    },
+    "e30": {
+      "type": "narration",
+      "text": "你敲的是梨坡關的門。十步路，你自己繞了一個圈，走回原來的地方。小龍笑到趴在地上，笑完，又跑過來把你的褲腳咬住。",
+      "en": "It is the same gate. In ten steps you have walked in a circle. The dragon laughs until it falls over. Then it holds on to your trouser leg.",
+      "next": "e31"
+    },
+    "e31": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "沒有路，就會繞回來。繞得回來的，還算運氣好。",
+      "en": "With no road, you go around in a circle. If the circle brings you back here, you are lucky.",
+      "next": "e31a"
+    },
+    "e31a": {
+      "type": "narration",
+      "text": "你不服氣，把舊地圖拿出來。圖上明明有路，細細一條，從關口往東，八公里的地方畫了一顆小梨子。你舉著圖，站在門檻上對。",
+      "en": "You will not give up. You take out the old map. There is a road on it, a thin line going east, and a small pear eight kilometers away.",
+      "next": "e31b"
+    },
+    "e31b": {
+      "type": "narration",
+      "text": "圖上的東邊是一條線。你面前的東邊，連地面都沒有。你把圖轉來轉去，哪一邊都對不起來，因為白裡面沒有一樣東西可以拿來對。",
+      "en": "On the map, east is a line. In front of you, east has no ground at all. You turn the map around and around, but there is nothing in the white to match it with.",
+      "next": "e31c"
+    },
+    "e31c": {
+      "type": "line",
+      "speaker": "rhodes",
+      "expr": "sad",
+      "text": "圖沒有畫錯。……那年派出去的人，手上也有圖。",
+      "en": "The map is not wrong. The men I sent that year had a map, too.",
+      "next": "e31d"
+    },
+    "e31d": {
+      "type": "narration",
+      "text": "他說的是那十四個人。你把舊地圖照原來的摺痕摺好。你開始懂了，夏天他說「我不贊成」的時候，眼睛看的是哪裡。",
+      "en": "He means the fourteen. You fold the old map along its lines. Now you begin to see what he was looking at last summer, when he said he did not agree.",
+      "next": "e32"
+    },
+    "e32": {
+      "type": "narration",
+      "text": "他自己走進去過很多次。哈根低著頭，把手放在帽子上，像在按住什麼東西，不讓它飛走。你把背包放了下來。",
+      "en": "He has gone in there many times. Hagen looks at the ground and holds his hat, as if something in it might fly away. You take off your bag.",
+      "next": "e33"
+    },
+    "e33": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "木牌上的字不見了，可是走過這條路的人還在。賽勒斯叫出來的三十九個人，現在住在各個鎮上，每個人總會記得一段。",
+      "en": "The words are gone from the sign, but the people who walked this road are not. Cyrus called out thirty-nine of them. Each one must remember a piece.",
+      "next": "e34"
+    },
+    "e34": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "那就叫他們來！一個人說一段，接起來就是一條路，跟唱歌一樣！",
+      "en": "Then let's call them! Everyone tells one piece, and we put the pieces together. It's like singing a song!",
+      "next": "e35"
+    },
+    "e35": {
+      "type": "narration",
+      "text": "元帥的腳會認得岔口，可是村子裡第一間是誰的屋子，門口有幾級石階，那是只有住過的人才知道的事。要等他們來。",
+      "en": "The marshal's feet know the turns. But who lived in the first house, and how many steps it had, only the villagers know. We must wait for them.",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "天快黑了，我先把木樁釘好，然後去打燈。從門檻算起，往外一步一根，往裡面也一步一根。",
+      "en": "It will be dark soon. I'll put in my stakes, then send the light message. One stake for every step, outside the gate and inside it, too.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "往裡面也要釘？白又不會進來。……會嗎？",
+      "en": "Inside, too? But the white won't come in. Will it?",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "托維沒有回答。她把門檻當作零，往外釘了一、二、三、四，往裡面釘了負一、負二、負三。她把負三敲得特別牢。",
+      "en": "Tovi doesn't answer. The doorstep is zero. Outside she puts one, two, three, four. Inside she puts minus one, minus two, minus three.",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "門開著，晚上就要有人守。輪到誰守，誰就要開得了鎖。鑰匙不能只放在一個人身上。",
+      "en": "If the gate is open, someone must guard it at night. Whoever is on guard must be able to use the key. It can't stay with one person.",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "narration",
+      "text": "你看看手上的鑰匙。羅德戴了它十五年，你從八月戴到現在，才一個多月，皮繩已經把脖子磨紅一圈。你去跟巴特借了一根釘子。",
+      "en": "You look at the key. Rhodes wore it for fifteen years. You have worn it for just over a month, and your neck is red. You ask Bart for a nail.",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "narration",
+      "text": "釘子釘在門邊，不高也不矮，露露那麼高的孩子踮起腳也拿得到。鑰匙掛上去，叮的一聲，晃了幾下，不晃了。",
+      "en": "You put the nail beside the gate, low enough for a small child to reach. The key hangs there, swings a little, and stops.",
+      "next": "f07"
+    },
+    "f07": {
+      "type": "line",
+      "speaker": "rhodes",
+      "expr": "neutral",
+      "text": "這樣很好。誰都看得見它在不在。……這是哪裡的鑰匙？",
+      "en": "That is good. Now everyone can see if it is there. Which door is it for?",
+      "next": "f08"
+    },
+    "f08": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "smile",
+      "text": "就是這一扇，元帥。我們今天把它打開了。",
+      "en": "This one, sir. We opened it today.",
+      "next": "f09"
+    },
+    "f09": {
+      "type": "narration",
+      "text": "石屋裡有一張長桌，桌面刻滿了字，都是從前在這裡等天亮的人留下來的。湯還沒有好，你趴在桌上，一個一個念過去。",
+      "en": "The table in the stone house is covered with old carvings. People made them while they waited for morning. You read them, one by one.",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "石屋的桌面",
+      "text": "四〇三年九月\n天黑了才走到，門已經關了。守關的人從窗戶丟一條毯子給我，叫我不要客氣。毯子有梨子味。\n\n四〇七年六月\n帶雙胞胎去給外公看。兩個一起哭，到天亮都沒有停。同屋的客人說沒關係，他本來就不想睡。他的眼睛很紅。\n\n四〇九年二月\n雪太大，等了兩天。我跟一個賣鹽的把會唱的歌都唱完了，第三天從頭再唱一遍。他唱得比我好，走的時候忘了問他名字。\n\n四一四年十月\n編桶繩的兒子。等爸爸。妹妹睡著了還一直踢我。明年我十五歲，要自己趕車，不要帶她。\n\n四一四年十二月\n賣梨的。這幾天路上都沒有人。剩下的梨放在窗臺上，誰來，誰吃。",
+      "glossary": [
+        {
+          "word": "桶繩",
+          "meaning": "綁在木桶外面，讓桶子不會散開的粗繩圈"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g7-our-side-latch-p2-1",
+          "level": "retrieve",
+          "prompt": "哪一個人在石屋裡等得最久？",
+          "choices": [
+            "四〇三年拿到毯子的那個人",
+            "四〇九年和賣鹽的唱歌的人",
+            "四一四年等爸爸的那個兒子",
+            "四一四年把梨留下來的人"
+          ],
+          "answer": 1,
+          "explanation": "四〇九年二月那個人寫「等了兩天」，第三天還在唱。其他人都只過了一夜，或者沒有寫等多久。"
+        },
+        {
+          "id": "ch-g7-our-side-latch-p2-2",
+          "level": "infer",
+          "prompt": "帶雙胞胎的那一格寫：「同屋的客人說沒關係，他本來就不想睡。」那位客人真正的情形是什麼？",
+          "choices": [
+            "他白天睡飽了，晚上一點也不睏",
+            "他生氣了，所以整夜不跟人說話",
+            "他也有兩個孩子，早就聽習慣了",
+            "他其實被吵得沒有睡，只是不想讓人為難"
+          ],
+          "answer": 3,
+          "explanation": "下一句寫「他的眼睛很紅」，可見他整夜沒有睡好。他說「本來就不想睡」，是為了不讓帶孩子的人覺得不好意思。"
+        },
+        {
+          "id": "ch-g7-our-side-latch-p2-3",
+          "level": "infer",
+          "prompt": "「編桶繩的兒子」刻字的時候幾歲？隔年一月那一夜，他大概幾歲？",
+          "choices": [
+            "刻字時十四歲，隔年一月十四或十五歲",
+            "刻字時十五歲，隔年一月剛好十六歲",
+            "刻字時十三歲，隔年一月十四或十五歲",
+            "刻字時十四歲，隔年一月剛好十七歲"
+          ],
+          "answer": 0,
+          "explanation": "他寫「明年我十五歲」，所以刻字那年是十四歲。隔年一月，生日過了就是十五，還沒有過就是十四。"
+        }
+      ],
+      "next": "f10"
+    },
+    "f10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "編桶繩的兒子後來有沒有自己趕車？他一定還是帶妹妹去了。說「不要帶她」的人，最後都會帶。",
+      "en": "Did the boy drive the cart by himself? I'm sure he took his sister. People who say they won't always do.",
+      "next": "f11"
+    },
+    "f11": {
+      "type": "narration",
+      "text": "隔年一月，就是關門的那個月。你把手放在那一格上，沒有回答。編桶繩的是哪一家，現在還不知道。",
+      "en": "The next January was when the gate was shut. You put your hand on those words and say nothing. You don't know where that family lived.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "二十一個碗",
+      "text": "門邊有一間歇腳的石屋，屋頂還在，爐子也還能用。巴特走進去，沒有先看爐子，先去看碗架。\n\n碗倒扣著，一排七個，一共三排。十五年沒有人住的屋子，桌子上的灰可以寫字，那三排碗卻乾乾淨淨。巴特拿起一個，用拇指在碗底抹了一下，舉起來給你看，沒有灰。\n\n「誰洗的？」他問。\n\n沒有人知道。哈根站在門口，看了看羅德的背影，說：「元帥每年冬天出去巡路，回來的時候，手上都裂開一道一道的口子。我以為是凍的。」他沒有再說下去。\n\n巴特把碗一個一個放回去。那天晚上，你們用自己帶來的碗喝湯。湯裡有蘿蔔、豆子和五天前剩下的一點鹹肉，沒有青蛙，青蛙在第四天早上自己走了，小龍為了這件事難過了半天。\n\n天一黑，托維就爬上關樓的屋頂。她帶著一盞燈和一塊木板，對著北邊最近的山頭，亮一下，遮一下。你在下面替她念稿子，稿子是大家一起想的，改了四次，因為托維說太長了，燈語打一個字，手就要舉起來一次。最後只剩下這樣：「梨坡關開了。記得晚梨村的人，記得多少都可以，請來。」\n\n打完以後，她把燈放下，站在屋頂上等。你數到一百二十，北邊的山頭亮了。那個守火的人把你們的話照著打了一遍，一個字也沒有漏，再往下一座山傳過去。小龍看著那一點光越跳越遠，問說，要是有人在睡覺，沒有看到怎麼辦。\n\n「會有人去敲他的門。」托維說，「這次有寫『請』。」\n\n然後大家坐在門口等。\n\n說是守夜，其實誰都不想睡。門開著呢。十五年了，門第一次開著。你一直覺得，過一下就會有人從那片白裡走出來，頭髮亂亂的，揉著眼睛，問你們借一杯水。小龍把鼻子伸到門檻上，不敢再往前。芬恩吹了一段口哨，說這樣他們比較好找。巴特一直回去看爐子，把剩下的湯再熱一次。\n\n長桿燈也點起來了，只點一盞。這是羅德說的，問他為什麼，他說不知道，就是只能點一盞。後來希爾薇替他想出來了：要是點了好幾盞，走在白裡的人回頭看，會分不出哪一盞是門口。\n\n等到月亮爬到關樓上面，白還是白，一個人也沒有。\n\n芬恩先睡著了，睡著了還在吹氣，像在吹口哨。然後是巴特，然後是哈根，他的頭一點一點的，每點一下，就從袖子裡掉出一顆豆子。\n\n你也躺下來，可是睡不著。小龍貼著你的背，肚子暖暖的，睡得很熟，尾巴的尖端有時候會抽一下。你聽見有人在走路，走六步，停下來，再走六步。\n\n是羅德。今天晚上沒有排他守夜，他自己起來了。你披著毯子過去，坐在門檻旁邊。\n\n「你是哪一站的孩子？」他低下頭問你，跟夏天在路塔第一次見面的時候一模一樣，「走很遠嗎？」\n\n「很遠。」你說，「您在數什麼？」\n\n「人。」他說，「八個。數到八，就可以去睡了。」\n\n「要是只數到七呢？」\n\n「那就是我數錯了，再數一次。」\n\n「再數一次，還是七呢？」\n\n他沒有馬上回答，把靴子往門檻外面伸，伸到一半，又收回來，擺正。月光照在他臉上那道舊疤上。你想，他自己大概也不知道，他為什麼要這樣做。\n\n「那就要去找。」他說，「可是去找的人，也要數。」\n\n你們兩個坐在那裡，一直坐到燈油剩下一半。他沒有再問你是誰，你也沒有跟他說。你在心裡把石屋裡的碗，跟門外的人一個一個對起來。二十一個碗，二十一個人。\n\n有一件事你想不通。他忘了自己下過的令，忘了那十四個人的名字，連這扇門叫什麼都忘了，為什麼會記得要洗碗？\n\n天快亮的時候，門外吹來一陣風，梨子的味道變濃了。羅德站起來，走到睡著的人旁邊，彎下腰，從第一個開始數。",
+      "next": "g01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "天亮了，還是沒有人走出來。木牌空著的那一面，有人用炭筆補了一行字：「往東，晚梨村，八公里。」",
+      "en": "Morning comes, and still nobody has walked out. On the empty side of the sign, someone has written: East, Late Pear Village, 8 km.",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "底下還有小字：「羅德說的，他說不一定對。」是誰寫的啊？……你手上怎麼黑黑的？",
+      "en": "There are small words, too. \"Rhodes said so, but he says he may be wrong.\" Who wrote this? Hey, why are your hands black?",
+      "next": "end"
+    },
+    "end": {
       "type": "ending",
       "endingId": "latch-lifted",
       "title": "五個人一起抬起門閂",
-      "entry": "羅德用鑰匙打開了梨坡關的鎖，門還是推不動。原來門閂一直橫在我們這一邊。十五年來，沒有人想過可以打開它。五個人一起把門閂抬起來，門外是一片白。羅德說，裡面還有二十一個人。"
+      "entry": "羅德用鑰匙開了鎖，門還是推不動，因為門閂橫在我們這一邊。五個人一起抬，才把它抬下來。門外一步就是白。希爾薇問那天夜裡門外有沒有人，元帥想都沒想就說，有二十五個。後來回來四個，還有二十一個。鑰匙從今天起掛在門邊的釘子上，誰都拿得到。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
     }
   }
 }

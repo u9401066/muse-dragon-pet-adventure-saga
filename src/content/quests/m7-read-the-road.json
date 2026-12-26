@@ -1,0 +1,810 @@
+{
+  "questId": "m7-read-the-road",
+  "title": "五百個名字寫到天亮",
+  "curriculum": [
+    "數 N-7-5",
+    "國 Ad-IV-2",
+    "社 地Aa-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "小龍",
+  "note": "小龍趴在你旁邊，連眼睛都懶得睜開。你把桌子搬到牠身邊，削好六枝筆，請牠念，你來寫。",
+  "needs": [
+    "done:m7-fog-bell-silent"
+  ],
+  "cast": {
+    "pia": "皮亞",
+    "jacob": "雅各",
+    "opal": "歐珀",
+    "bart": "巴特",
+    "conrad": "康拉",
+    "finn": "芬恩",
+    "rhodes": "羅德",
+    "waiting-man": "喝茶的人",
+    "bell-rider": "露西"
+  },
+  "beats": [
+    {
+      "object": "street-table",
+      "at": "a01",
+      "until": "b01",
+      "objective": "拿一疊紙，坐到小龍旁邊。牠念一個，你寫一個"
+    },
+    {
+      "object": "village-stone",
+      "at": "b01",
+      "until": "c01",
+      "objective": "天亮了。把名字一張一張送回每一家"
+    },
+    {
+      "object": "half-milepost",
+      "at": "c01",
+      "objective": "大家排在路樁前面，一個人說一句路。輪到你的時候，把地名念出來"
+    }
+  ],
+  "adds": [
+    {
+      "id": "bell-rider-road",
+      "kind": "npc",
+      "sprite": "sailor",
+      "name": "露西",
+      "at": [
+        14,
+        14
+      ],
+      "when": "after",
+      "talk": [
+        "「霧鐘現在每天都響，沒有霧也響。」露西說，「漢克說牠高興，先讓牠響幾天。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "half-milepost",
+      "talk": [
+        "路樁朝東的那一面，寫著兩個字：灰渡。黑黑的，誰都看得見。"
+      ]
+    },
+    {
+      "object": "waiting-man",
+      "talk": [
+        "桌子還在，人不在。他往東邊散步去了，杯子洗好倒扣著，底下壓一張紙條：「馬上回來。」"
+      ]
+    },
+    {
+      "object": "orchard-tree",
+      "talk": [
+        "樹根旁邊的兩片葉子，現在是四片。枝條上綁著二十幾條布，是大家替它過生日那天綁的。"
+      ]
+    },
+    {
+      "object": "street-table",
+      "talk": [
+        "桌上有一個墨水印，圓圓的，是你那天晚上趴著睡著的地方。歐珀說不用擦。"
+      ]
+    },
+    {
+      "object": "rhodes-pear",
+      "talk": [
+        "羅德口袋裡有一張小紙條，寫著「羅德」。他每天早上打開來念一次，再摺好放回去。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十二月一日，傍晚。你把對名字的長桌搬到小龍旁邊，一頭請葛萊抬，一頭你自己抬。棉被鋪在地上，牠躺在上面，眼睛只睜開一條縫。",
+      "en": "December first, evening. You and Gray carry the long table to where the dragon is lying on its quilts. It opens its eyes only a crack.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "康拉把四十三張空白的單子裁成小張，一張裁十二張，邊邊對得很齊。皮亞削了六枝筆，排成一排，自己先試寫，寫完發現把筆尖都磨鈍了，又重削一次。",
+      "en": "Conrad cuts forty-three blank sheets into twelve pieces each, with very straight edges. Pia sharpens six pens. She tries them all, and has to sharpen them again.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "一共五百一十六張。你要寫五百一十二張。……多四張。寫壞四張沒有關係。",
+      "en": "That makes five hundred and sixteen. You need five hundred and twelve. So there are four extra. You can spoil four, and it won't matter.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "（探頭）分開寫不行嗎？我們這裡會寫字的，有二十幾個。一個人寫二十張，吃個點心就寫完了。",
+      "en": "(looking in) Can't we share it? There are over twenty of us who can write. Twenty names each, and we'd be done before supper.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你們試了。葛萊坐在小龍面前，請牠念一個給他。小龍張開嘴，張了很久，什麼也沒有出來。牠急得爪子一直抓棉被。",
+      "en": "You try it. Gray sits down in front of the dragon and asks it for a name. The dragon opens its mouth, but nothing comes. It claws at the quilt.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "卡住了。……我是為了你背的。我看著別人，它們就不肯出來。",
+      "en": "They're stuck. I learned them because of you. When I look at somebody else, they won't come out.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "大家都看著你。你坐下來，拿起筆。筆尖離紙只有一點點，你的手停在那裡。你又看見那張漂亮的大紙，一個劃掉的地方也沒有。",
+      "en": "Everyone looks at you. You sit down and take a pen. Your hand stops just above the paper. You see that beautiful big page again, with not one word crossed out.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "你要怎麼拿？……我肚子裡好滿，你伸手進來，會不會掉出來一堆？",
+      "en": "How are you going to get them? I'm very full in there. If you reach in, won't they all fall out at once?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你說，你念給我聽。一次一個，不用急。我寫下來，寫好你看一眼，對了，你就可以放掉。",
+      "en": "\"Say them to me,\" you tell it. \"One at a time. I'll write it down, and you look at it. If it's right, you can let go.\"",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "放掉的話，他們會不會不見？",
+      "en": "If I let go, will they disappear?",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "不會。明天早上，我們拿去還給他們自己。每一張底下留一格空的，你寫錯了，他們自己改。",
+      "en": "No. Tomorrow morning we'll give them all back to their owners. There'll be a space on every one. If something's wrong, they can fix it themselves.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "你看看康拉，他說「你寫錯了」的時候，說得好平常，像在說明天會有太陽。你的手忽然就沒有那麼緊了。",
+      "en": "You look at Conrad. He said \"if something's wrong\" quite calmly, as if he were talking about the weather. Your hand isn't so tight any more.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "蠟燭點起來了，兩根，一根在你左邊，一根在你右邊。客棧的鐘敲了八下。小龍想了想，要從哪一個開始。",
+      "en": "Two candles are lit, one on your left and one on your right. The clock at the inn strikes eight. The dragon wonders which one should be first.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……雅各。他的「各」，下面是一個嘴巴。他說他嘴巴大，很好記。",
+      "en": "Jacob. He says his name's easy to remember, because he's got a big mouth.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "寫到天亮",
+      "text": "你寫了：雅各。\n\n你把紙轉過去給小龍看。牠看了看，點點頭，閉上眼睛。你看見牠的背，靠近脖子的地方，有一片鱗動了一下，像有人把一顆小石頭從上面拿走了。\n\n牠吐了一口氣。\n\n「皮亞。」牠說。\n\n你寫了。\n\n剛開始你很慢。寫完一張，要等墨水乾，要拿給牠看，再放到右手邊的籃子裡。芬恩替你算過，一個名字七十秒，五百一十二個，差不多要十個鐘頭，寫完就天亮了。他說這是在一路順風的時候。\n\n寫到第三十個，你寫錯了一筆。你的心跳得好大聲。你以為小龍會嚇到，牠只是說：「少一點。」你就在旁邊補上去，補得有一點擠。牠看一看，說：「對了，是這個。」紙沒有白掉。沒有一扇門不見。你把那一張放進籃子裡，跟別的放在一起。\n\n後來你又寫錯了十幾次。\n\n寫了好幾十張，你才看懂牠在等什麼。墨水乾了，鱗片不會動。要等你自己把那個名字念一遍，點過頭，把紙放進籃子裡，牠的背才會輕一點。牠要看見有人接過去了，才肯放手。\n\n村子裡的人睡了，又醒來，又去睡。有人在你旁邊放了一碗湯，你轉頭的時候已經涼了，再轉頭，又變成熱的。裴兒穿著睡衣跑來看，康拉說看五分鐘就要回去，她看了半個鐘頭，在你的腳邊睡著了。\n\n寫到二百，營地的、海邊來幫忙的、村子裡的，都寫完了。你的手指開始不聽話，中指跟大拇指黏在一起，要用另一隻手才扳得開。\n\n希爾薇坐到你旁邊。她把你的手拿過去，放在她的膝蓋上，從手腕開始揉，一根一根手指往外拉。她的手很粗，很熱。\n\n「我想幫你寫。」她說。然後她看看小龍，又說，「可是牠念的時候，都看著你。」\n\n你點點頭。她揉完，把筆放回你手裡，沒有走。\n\n二百個以後，你寫的就都是你沒有見過的人了。阿本。桂兒。大牛，他還有一個弟弟叫二牛，也在。小滿。這些人那年冬天從水裡爬上來，被陌生的船救走，忘了自己從哪裡來。你寫得很小心。你想，他們現在睡在不知道哪一個港口的床上，不知道有一條龍，坐在梨樹下，把他們的名字念了一個月。\n\n你本來以為寫到後來會不耐煩。有一陣子真的有，那是半夜兩點，你的眼皮一直掉下來，你把「大」寫成了「太」，小龍說大牛沒有那一點，那一點掉到他的腳邊了。你們兩個就笑起來，笑到停不住，笑完又寫了四十個。\n\n小龍的聲音慢慢變了。剛開始牠是趴著念的，像說夢話。後來牠把下巴抬起來了。再後來，你抬頭拿紙的時候，發現牠坐著。背一節一節地高起來，像一塊被壓扁的麵團，每拿走一個人，就鼓回來一點點。\n\n「我肚子叫了。」牠說。\n\n是真的，好大一聲。巴特從棉被裡跳起來，以為打雷了。\n\n汀娜的那一百二十一個，你們留到最後。小龍念這一段，念得特別清楚，念一個，看你寫完，等你放好，才念下一個。你也沒有急。這些紙，沒有門可以貼。你把它們放在另外一個籃子裡，底下墊了歐珀的圍裙。\n\n寫到一半，你的筆停了一次，你也不知道為什麼，只是那個名字旁邊，小龍多念了一句：「椅子都是他修的。」\n\n希爾薇把手放在你的背上。「天欲光矣，」她說，「免驚。」\n\n東邊的黑變薄了。蠟燭換過三次，第四次的那兩根也快要沒有了。六枝筆，五枝寫到沒有尖。\n\n「薇妮。」小龍說。\n\n你寫了：薇妮。\n\n「賀伯。」\n\n你寫了：賀伯。兩張疊在一起，放進籃子裡。你等著，手還舉在那裡。\n\n牠沒有再說。\n\n你數了數剩下的空白紙。四張。那就是全部了，五百一十二張，一張也沒有寫壞，只是有十幾張補得擠擠的。\n\n「還有沒有？」你問。\n\n小龍低頭看看自己的胸口，看得很認真，像在看一個剛搬空的房間。\n\n「還有兩個。」牠說，「那兩個我自己要留。」\n\n你想問是哪兩個。牠的樣子很安靜，你就沒有問。\n\n天快要亮了。小龍看著籃子，看了好一會兒，然後很小聲地說：\n\n「我記不住整個世界。」\n\n蠟燭燒到底，自己熄了。希爾薇把外套脫下來，蓋在你們兩個身上。",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "早上六點，客棧的鐘響了。你的臉貼在桌上，臉頰有一塊墨水。有什麼東西在你耳朵旁邊喀滋喀滋響，是小龍，牠抱著一整盤焦麵包邊。",
+      "en": "The inn clock strikes six. Your cheek is on the table, with ink on it. Something is crunching beside your ear. It's the dragon, with a whole plate of burned crusts.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "三片了！我吃三片了！這一片特別焦！……你要不要？我可以分你一半。一半的一半。",
+      "en": "Three! I've eaten three! This one's really burned! Do you want some? You can have half. Well, half of a half.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "（兩隻手都是麵粉，笑得嘴巴合不起來）我四點就起來烤了，每一片都故意烤過頭。我當廚子到現在，沒有這麼高興燒焦過。",
+      "en": "(flour up to his elbows, grinning) I got up at four and burned every one of them on purpose. I've never been so happy to ruin a loaf of bread.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "牠把盤子舔乾淨，站起來，抖了抖。翅膀「啪」的一聲打開，把桌上四張空白的紙都吹到地上。牠自己也嚇了一跳，轉過頭去看，左邊看完看右邊。",
+      "en": "It licks the plate, gets up and shakes itself. Its wings snap open, and the four blank papers fly off the table. The dragon jumps. It looks at one wing, and then at the other.",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "然後牠不動了，嘴巴開著，像有一樣掉在櫃子後面很久的東西，自己滾了出來。牠一個字一個字，慢慢地念。",
+      "en": "Then it stands quite still, with its mouth open, as if something lost behind a cupboard had just come rolling out. Slowly, one word at a time, it begins to speak.",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "「霧起三響，引船歸港。潮聲雖遠，鐘鳴不絕。」……是牠！是霧鐘！我找到了！",
+      "en": "\"Three rings in the fog, to bring the ships home. Far though the tide may be, the bell sings on.\" It's the bell! I've found it!",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "narration",
+      "text": "牠朝著南邊，深深吸了一口氣，把那十六個字喊出去。喊得好大聲，全村的門都開了，瑪琪拿著鍋子跑出來，問是不是又起霧了。",
+      "en": "It turns to the south, takes a deep breath, and shouts all of it again. Every door in the village opens. Maggie runs out with a pot in her hand and asks if there's fog.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "太陽出來了。你抱著籃子，從村口的界石開始，一家一家送。第一張是歐珀的。她在圍裙上擦了三次手，才把紙接過去。",
+      "en": "The sun is up. You carry the basket from house to house, beginning at the village stone. The first is Opal's. She wipes her hands three times before she takes it.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "「歐珀。賣梨。左手拿刀。皮亞說，雅各說。」……底下這一格是空的，要寫什麼？",
+      "en": "\"Opal. Sells pears. Left-handed. Pia said so. Jacob said so.\" There's an empty space at the bottom. What goes in there?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你說，寫妳自己想寫的，或是哪裡不對。她想了想，寫了四個字，貼到自己家門後面。你沒有偷看，小龍看了，牠說她寫的是「梨子很甜」。",
+      "en": "Whatever you like, you tell her, or anything that's wrong. She thinks, writes a few words, and sticks it up behind her own door. You don't look. The dragon does. \"The pears are sweet,\" it says.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "雅各拿到自己的，大聲念了一遍，摺好，放進帽子裡。然後他伸出手：「還有我孫子的。那一張，我自己寫。」他跟你借了筆，寫得很慢，沒有來問龍。",
+      "en": "Jacob reads his out loud, folds it, and puts it in his hat. Then he holds out his hand. \"I'll write my grandson's myself.\" He borrows your pen. He is very slow, but he doesn't ask the dragon.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "安妮跟安琪一人一張。安琪把「妹妹」劃掉，安妮也把「妹妹」劃掉。兩張紙上，現在各有一個姊姊。你想了一下，把兩張都還給她們。",
+      "en": "Annie and Angie get one each. Angie crosses out \"younger sister.\" So does Annie. Now there are two older sisters. You think about it, and let them both keep their papers.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "到了木桶匠家，瑞奇把紙翻過來翻過去。「好麻煩喔。」他說，「龍本來就記得牢，問牠一下不是比較快嗎？我還要自己收，自己找，掉了怎麼辦？」",
+      "en": "At the barrel makers', Ricky turns his paper over and over. \"What a bother,\" he says. \"The dragon's got a good memory. Isn't it quicker to ask? Now I have to look after this myself. What if I lose it?\"",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "沒有人罵他。你自己前幾天也說過，問龍比較快。小龍在你旁邊坐下來，把翅膀打開，又收起來，打開，又收起來，給瑞奇看。",
+      "en": "Nobody scolds him. You said the same thing yourself, only days ago. The dragon sits down and opens its wings for Ricky to see. It shuts them, and opens them again.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "上個星期，它不會動。……你的名字不重。你爸爸的也不重。是全部加起來。你自己收一張，我就少收一張。",
+      "en": "Last week they didn't move. Your name isn't heavy. Your father's isn't, either. It's all of them together. If you keep one, I have one less.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "瑞奇看了好久，抓抓頭。他沒有說對不起，他跑進屋裡，搬出那個只裝得下一顆蛋的小木桶，把紙條捲起來，塞進去，剛剛好。他說這樣就不會掉了。",
+      "en": "Ricky looks for a long time and scratches his head. He runs inside and comes back with the tiny barrel that can only hold an egg. He rolls up his paper and pushes it in. It fits. \"Now I won't lose it,\" he says.",
+      "next": "b09a"
+    },
+    "b09a": {
+      "type": "narration",
+      "text": "雅各跟皮亞借了筆，在名字木板最底下加了一條：「可以請龍幫忙想，不可以請龍幫忙收。」寫完，他問小龍，這樣行不行。",
+      "en": "Jacob borrows Pia's pen and adds a rule at the bottom of the board: \"You may ask the dragon to help you think. Don't ask it to keep things for you.\" Is that all right, he asks.",
+      "next": "b09b"
+    },
+    "b09b": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "text": "行。……可是山跟河還是我的喔。鐘也是。那些不重，那些我從小就會。",
+      "en": "Yes. But the mountains and rivers are still mine, and the bells, too. Those aren't heavy. I was born knowing how.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "走到學堂，蘇晴老師已經把門打開了，桌子擦過，黑板上寫著今天的日期。她說她看你們寫了一個晚上，想通一件事，今天就要開始上課。",
+      "en": "At the school the teacher has opened the doors and washed the tables. Today's date is on the board. She watched you write all night, she says, and she has made up her mind. Lessons start today.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "第一課，每個人寫自己的名字。第二課，寫坐在隔壁那個人的名字，寫之前要先問他。來上課的有七個小孩，後面還坐了一排大人，羅伊坐得最直。",
+      "en": "Lesson one: everyone writes their own name. Lesson two: write the name of the person next to you, but ask them first. There are seven children, and a row of grown-ups at the back. Roy sits up straightest of all.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "裴兒坐在康拉旁邊。她把「康拉」寫完，在旁邊畫了一雙襪子。康拉寫「裴兒」，寫好以後，自己也畫了一顆梨，畫得比她的難看很多。",
+      "en": "Perle sits next to Conrad. She writes his name and draws a pair of socks beside it. Conrad writes hers. Then he draws a pear, too. It isn't nearly as good as the ones she does.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "走到羅德的帳篷，他正在穿靴子。你把紙拿給他。上面寫著：羅德。走路的。每天早上數大家，一個也不少。他看了很久。",
+      "en": "Rhodes is putting on his boots. You give him his paper. \"Rhodes,\" it says. \"He walks. He counts us every morning, and never loses one.\" He looks at it for a long time.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "羅德。……這個人，聽起來不錯。",
+      "en": "Rhodes. He sounds like a good man.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "你跟他說，那是您。他「喔」了一聲，把紙摺成小小的一塊，放進胸前的口袋，拍了兩下，確定它不會掉出來。",
+      "en": "That's you, you tell him. \"Oh,\" he says. He folds it very small, puts it into his breast pocket, and pats it twice to make sure that it's there.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "從水裡活下來的一百九十一張，分成八包，等芬恩送去各個港口。另外一百二十一張，沒有拆開。希爾薇抱著那個籃子，走在你旁邊，走了整個早上。",
+      "en": "The papers for the hundred and ninety-one go into eight bundles. Finn will take them to the harbors. The other hundred and twenty-one stay in their basket. Sylvie carries it beside you all morning.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "這一籃，我來拿。等找到他們家的門，再還。",
+      "en": "I'll carry this one, until we find their doors.",
+      "next": "c1"
+    },
+    "c1": {
+      "type": "choice",
+      "prompt": "桌上還剩四張空白的紙。你抽出一張，要拿給誰？",
+      "options": [
+        {
+          "text": "拿去茶桌，壓在喝茶的人的杯子底下",
+          "next": "b18"
+        },
+        {
+          "text": "還有一個人沒有拿到自己的，就是你",
+          "next": "b20"
+        }
+      ]
+    },
+    "b18": {
+      "type": "narration",
+      "text": "他把杯子拿起來，看見底下那張空白的紙，看了正面，又看背面。你說，等您想起來，自己寫。",
+      "en": "He lifts his cup and finds a blank paper under it. He looks at the front, and then at the back. \"For when you remember,\" you say. \"You can write it yourself.\"",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "……好久沒有人給我紙了。你知道嗎，別人都叫我不用寫，他們說，大家都知道您是誰。",
+      "en": "It's a long time since anyone gave me paper. People used to tell me that I needn't write it down. \"Everybody knows who you are,\" they said.",
+      "next": "b21a"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "你在上面寫了自己的名字。寫完覺得有點奇怪，五年來你寫了那麼多人，自己的反而寫得最不熟。你把下面那一格留著，還沒有想到要寫什麼。",
+      "en": "You write your own name on it. It feels strange. You have written so many names in five years, and your hand knows this one least of all. You leave the space empty. You can't think what to put.",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "text": "我幫你看過了，對的。一筆也沒有少。……這一個不用寫，我也會念。",
+      "en": "I checked it for you. It's right. Nothing's missing. I could have told you that one without any paper.",
+      "next": "b21a"
+    },
+    "b21a": {
+      "type": "narration",
+      "text": "芬恩那天下午就出發了，八包紙分開放在八個防水的油布袋裡，一個港一個顏色。他跟你說，到了每一個港，他不會一站到碼頭上就開始念。",
+      "en": "Finn leaves that afternoon with eight bundles in eight oilcloth bags, a different color for every harbor. When he gets there, he tells you, he won't just stand on the dock and start reading.",
+      "next": "b21b"
+    },
+    "b21b": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "我要先請他們喝湯，問他們從哪裡來。“Who are you? Where is your home?” 他們說得出來的，我就補在那一格。說不出來的，我再把紙拿出來。",
+      "en": "I'll give them soup first, and ask. Who are you? Where is your home? If they can tell me, I'll write it in the space. If they can't, then I'll take out the paper.",
+      "next": "b21c"
+    },
+    "b21c": {
+      "type": "narration",
+      "text": "你想起他那篇日記，“Who told you that?” 他把那一句寫在每一個油布袋的外面，用很粗的筆寫的，給自己看。",
+      "en": "You think of his diary. \"Who told you that?\" He has written it on the outside of every bag, in thick black letters, to remind himself.",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "narration",
+      "text": "兩天以後，中午，露西又騎馬來了。這一次她沒有用滑的，她是跳下來的，一邊跑一邊喊，喊得整條路都聽見了。",
+      "en": "Two days later, at noon, Lucy comes riding in again. This time she doesn't slide off her horse. She jumps, and she is shouting before her feet touch the ground.",
+      "next": "b23"
+    },
+    "b23": {
+      "type": "line",
+      "speaker": "bell-rider",
+      "text": "響了！前天早上六點多，我還在路上，隔著一座山就聽見了！沒有霧，也沒有人碰牠！我趕到港口，漢克鞋子也沒有穿，抱著鐘在哭，鐘還在響！",
+      "en": "It rang! Two days ago, just after six, I was still on the road, and I heard it from behind a hill! No fog, and nobody touched it! Hank had no shoes on. He was hugging the bell and crying!",
+      "next": "b24"
+    },
+    "b24": {
+      "type": "narration",
+      "text": "從這裡到三燈港，七十六公里。康拉本來要說聲音傳不了那麼遠，他張開嘴巴，看看小龍，決定不說了。小龍的胸口挺得好高。",
+      "en": "It's seventy-six kilometers from here to Three Lamps Harbor. Conrad is about to say that no voice can carry that far. Then he looks at the dragon, and decides not to.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "往東邊的那根路樁，立在茶桌再過去一點。朝東那一面寫著「三日路」，底下是空的。白就停在木樁後面，像一堵牆，村子的門一扇一扇打開那幾天，它在那裡，現在還是在那裡。",
+      "en": "The milepost stands a little beyond the tea table. On its east side it says \"Three Days' Road,\" and under that there is nothing. Behind it the white stands like a wall.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "十二月十八日，吃過早餐，皮亞把椅子搬到路樁旁邊，紙和筆都準備好了。她說，現在換這一邊了。有誰，從前往東邊走過？",
+      "en": "On December eighteenth, Pia puts her chair next to the milepost, with paper and a pen. \"Now for the other side,\" she says. \"Who has ever gone east from here?\"",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "好多人舉手。舉得很高，舉到一半又放下來，互相看。去是去過的，每個月都去，去做什麼呢，去哪裡呢，那個地方叫什麼呢，沒有人說得出來。",
+      "en": "Many hands go up, and then come slowly down again. Yes, they had gone there, every month. But what for? And where was it? What was the place called? Nobody can say.",
+      "next": "c03a"
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "你知道叫什麼。夏天在路塔，羅德的手指沿著舊地圖走進那一格空白，念了兩個字，你當場寫下來，到現在還在你的手札裡，沒有不見。",
+      "en": "You know the name. Last summer Rhodes moved his finger into an empty square on the old map and said it. You wrote it down at once, and it is still in your notebook.",
+      "next": "c03b"
+    },
+    "c03b": {
+      "type": "narration",
+      "text": "前幾天你跟皮亞說過。她跟著你念了一遍，很用力地點頭，走去倒了一杯水，回來問你：「你剛才說那個地方叫什麼？」你又說一次，她又忘了一次。",
+      "en": "A few days ago you told Pia. She said it after you and nodded hard. Then she went to get some water, came back, and asked, \"What did you say it was called?\"",
+      "next": "c03c"
+    },
+    "c03c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你告訴我的時候，我也忘了三次。……羅德記得住，是因為他的手先走過那條河。先讓他們把路想起來吧，名字才有地方可以站。",
+      "en": "I forgot it three times, too. Rhodes could keep it because his finger walked along the river first. Let them find the road. Then the name will have a place to stand.",
+      "next": "c03d"
+    },
+    "c03d": {
+      "type": "narration",
+      "text": "你就把手札闔上，沒有說。你不說，不是要考大家。你在歐珀家門口學過一次，替別人念出來的字，黑一下就淡掉了。",
+      "en": "So you close your notebook. You learned this at Opal's door: when you say a word for other people, it turns black for a moment, and then it fades.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "我那一籃最好的梨，都是留給那邊的。那邊的人會還我一籃……一籃熱的。熱的什麼？我想得起來那個味道，焦焦的，想得我肚子都餓了。",
+      "en": "I always kept my best pears for the people over there. They gave me a basket back, full of something hot. What was it? I can still smell it, a bit burned. It's making me hungry.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "葛萊說，他有一年冬天去送桶子，雪大，回不來，有一家人把床讓給他睡，自己睡地板。他記得那家的棉被很重，記得有人半夜起來幫他加柴。他不記得那是誰家。",
+      "en": "Gray once took some barrels there in winter, and the snow was too deep to come back. A family gave him their bed and slept on the floor. Someone got up in the night to feed the fire. He can't remember who.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "每個人都想起一點。想起來的，都是有人給了他什麼。說著說著，路樁後面的白，往前擠了一步，大家都住嘴了，你看我，我看你。",
+      "en": "Everyone remembers something, and it is always something they were given. While they are talking, the white behind the post pushes forward a step. They all go quiet.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "不急，不急！先想路！人等一下再想！路想起來了，我們自己走過去問他們！",
+      "en": "Slow down, slow down! The road first, and the people later! When we've got the road, we can walk over there and ask them!",
+      "next": "c07a"
+    },
+    "c07a": {
+      "type": "narration",
+      "text": "瑪琪舉手，說出了村子先往北，好像是往北。莎莉沒有想起來，可是她看瑪琪說得那麼有把握，就在旁邊點頭說，嗯，往北。",
+      "en": "Maggie puts up her hand. You go north out of the village, she says, or she thinks so. Sally doesn't remember. But Maggie sounds so sure that she nods, and says, \"Yes, north.\"",
+      "next": "c07b"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "路樁後面長出兩塊石板，歪歪的，朝著北邊。第三塊還沒有出來，前面兩塊就碎了。白湧過來，吃掉了茶桌旁邊的半圈青草，喝茶的人把腳縮起來。",
+      "en": "Two stones come up behind the post, crooked, pointing north. Before there is a third, they break. The white pours in and swallows half the grass around the tea table. The man pulls in his feet.",
+      "next": "c07c"
+    },
+    "c07c": {
+      "type": "narration",
+      "text": "皮亞沒有罵人。她在紙上寫：「瑪琪說，好像往北。莎莉說，她跟著瑪琪說。」兩句都留著，後面打了一個問號。莎莉的臉紅了，她說，那我不要點頭了，我再想想。",
+      "en": "Pia doesn't scold them. She writes, \"Maggie thinks it's north. Sally said so because Maggie did.\" She keeps them both, with a question mark. Sally goes red. \"Then I'll stop nodding,\" she says, \"and think.\"",
+      "next": "c07d"
+    },
+    "c07d": {
+      "type": "narration",
+      "text": "有人不知不覺就轉過頭去，看著小龍。雅各的嘴巴都張開了：「你說那個地方叫……」他自己把嘴巴摀住，另一隻手擺了擺，意思是沒事，沒事。",
+      "en": "Without thinking, people begin to look at the dragon. Jacob has already opened his mouth. \"What's that place called...\" Then he claps a hand over it, and waves the other one. Never mind, never mind.",
+      "next": "c07e"
+    },
+    "c07e": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "名字我有啊，我說過好幾次，你們一轉頭就忘了。路我就真的不知道，我背的是人，沒有背路。……而且人我都還給他們了。",
+      "en": "I know the name. I told you, and you forgot. But I don't know the road. I learned people, not roads. And I gave all the people back!",
+      "next": "c07f"
+    },
+    "c07f": {
+      "type": "narration",
+      "text": "牠說這句話的時候很高興，在草地上滾了一圈。你好久沒有看見牠滾了。滾完牠坐起來，跟大家一起想，雖然牠根本沒有去過。",
+      "en": "It says this very happily, and rolls over in the grass. You haven't seen it roll for a long time. Then it sits up and thinks hard with everyone else, though it has never been there at all.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "我爸爸說，出了村子，先經過一排矮柳樹。……我沒有去過。我只有聽他說。所以我不算。",
+      "en": "My dad says that first you come to a row of small willow trees. But I've never been there. I only heard it from him. So I don't count.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "葛萊去過，他也說柳樹。艾佛老先生說，羊走到一個地方會自己停下來，那裡有泉水。一個人說，一個人點頭，石板從路樁後面往東長出去，一塊，一塊。",
+      "en": "Gray has been there, and he says willows, too. Old Ivor says there's a place where the sheep always stop, because there's a spring. One speaks, another nods, and the stones run out to the east.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "這樣說了兩天，得到六句。你把它們跟前面那十五句抄在一起，一句一行。沒有人想要寫得好聽，可是念起來，它自己有一種走路的聲音。",
+      "en": "It takes two days, and they get six sentences. You copy them under the other fifteen, one to a line. Nobody tried to make it pretty. But when you read it, it sounds like walking.",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "二十一句路",
+      "text": "（從梨坡關到晚梨村，十五句。）\n出了大門直走，看見三棵柏樹。\n在柏樹下等，讓橋上的人先過。\n橋是石頭的，上面鋪木板。\n過了橋一路下坡。\n推車的人，嘴巴不要停。\n坡的一半，有石頭可以坐。\n坐一下就好，不要睡著。\n再下去，風從左邊來。\n坡底有一口淺井。\n井繩要自己收好。\n沿著晒被子的竹籬笆走。\n藍色那一條，可以摸一下。\n籬笆很長，唱兩首歌。\n看見梨筐，就慢下來。\n第一間屋子，有人在賣梨。\n\n（從晚梨村往東，六句。）\n出了村子，一排矮柳樹。\n羊自己停下來的地方，有泉水。\n看見蘆花就轉彎，往有水聲的那一邊。\n踢到白石頭就對了。\n拉渡繩的石樁，一樁十步。\n數到第七樁，抬頭，有一根旗桿。",
+      "glossary": [
+        {
+          "word": "蘆花",
+          "meaning": "長在水邊的草，秋天開白白的花"
+        },
+        {
+          "word": "渡繩",
+          "meaning": "綁在兩岸，讓渡船沿著走的粗繩子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-read-the-road-p1-1",
+          "level": "retrieve",
+          "prompt": "從第一根石樁，走到看得見旗桿的地方，大約要走幾步？",
+          "choices": [
+            "十步",
+            "三十五步",
+            "七十步",
+            "一百步"
+          ],
+          "answer": 2,
+          "explanation": "「一樁十步」「數到第七樁」，七個十步是七十步。"
+        },
+        {
+          "id": "m7-read-the-road-p1-2",
+          "level": "interpret",
+          "prompt": "「羊自己停下來的地方，有泉水。」這一句沒有說往左還是往右，為什麼還是有用？",
+          "choices": [
+            "它提醒走路的人，出門一定要帶一隻羊",
+            "走到那裡喝得到水，就知道沒有走錯",
+            "它在說這條路太長，連羊都走不動了",
+            "它比別句好聽，念的時候可以休息一下"
+          ],
+          "answer": 1,
+          "explanation": "它沒有指方向，說的是到了那裡會遇到什麼。看見泉水，就知道前面走對了。認路的時候，兩種句子都要有。"
+        },
+        {
+          "id": "m7-read-the-road-p1-3",
+          "level": "evaluate",
+          "prompt": "有人說這二十一句像一首詩。哪一個理由，最能從這些句子裡找到證據？",
+          "choices": [
+            "每一句的字數一樣多，最後一個字念起來也很像",
+            "每一句都用了比喻，把路說成別的東西",
+            "寫的人事先約好，要一起寫一首讚美梨子的詩",
+            "一句一行，都很短，念著念著就像跟著人在走路"
+          ],
+          "answer": 3,
+          "explanation": "這些句子長短不一，也沒有押韻，說的都是真的東西。可是分成一行一行，柏樹、小橋、藍被子一樣一樣出現，念的人就像自己走過去一遍。"
+        }
+      ],
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "東邊這六句，是六家人分開說的。請你照著走過去的次序，把它們排好，念一次。",
+      "items": [
+        "葛萊說：出了村子，一排矮柳樹",
+        "艾佛說：羊自己停下來的地方，有泉水",
+        "莎莉說：看見蘆花就轉彎，往有水聲的那一邊",
+        "安妮和安琪說：踢到白石頭就對了",
+        "羅伊說：拉渡繩的石樁，一樁十步",
+        "沃特說：數到第七樁，抬頭，有一根旗桿"
+      ],
+      "hint": "轉了彎，才會走到水邊。石樁在水邊，旗桿最遠。",
+      "explanation": "說錯一句，石板就退回去一段，重說就好，沒有人催。踢到白石頭那一句，雙胞胎爭了好久，要用左腳踢還是右腳踢，最後兩個人一起踢。",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "方格紙上的幾個點",
+      "text": "（一格一公里。橫的先寫，往東是正；直的後寫，往北是正。梨坡關的大門是原點。）\n\n　梨坡關的大門　　（0，0）\n　坡中間的石頭　　（4，0）\n　晚梨村的界石　　（8，0）\n　茶桌　　　　　　（8，－0.2）\n　矮柳樹　　　　　（11，0）\n　泉水　　　　　　（16，1）\n　蘆花轉彎的地方　（22，1）\n　第七根石樁　　　（31，0）\n\n（茶桌那一點旁邊，畫著一個小茶杯。最右邊那一點，還沒有名字。）",
+      "glossary": [
+        {
+          "word": "原點",
+          "meaning": "開始量的那一點，兩個方向都是零"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-read-the-road-p2-1",
+          "level": "retrieve",
+          "prompt": "從晚梨村的界石，到第七根石樁，相差多少公里？",
+          "choices": [
+            "二十三公里",
+            "三十一公里",
+            "三十九公里",
+            "八公里"
+          ],
+          "answer": 0,
+          "explanation": "兩個點直的都是 0，在同一條橫線上。三十一減八，是二十三。"
+        },
+        {
+          "id": "m7-read-the-road-p2-2",
+          "level": "infer",
+          "prompt": "有人把泉水寫成（1，16）。照這樣去找，會怎麼樣？",
+          "choices": [
+            "會走到同一個地方，次序不同沒有關係",
+            "會走到泉水的南邊，要再往北走一點",
+            "會走到大門北邊很遠的地方，找不到泉水",
+            "會走到茶桌旁邊，因為數字很接近"
+          ],
+          "answer": 2,
+          "explanation": "橫的先寫，直的後寫。（1，16）是往東一公里、往北十六公里。兩個數字交換，就是另外一個地方了。"
+        }
+      ],
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "十二月二十日，全村的人都到路樁旁邊來了，加上營地的、海邊的，有一百多個。喝茶的人也站起來，把椅子靠好，站在最後面。",
+      "en": "On December twentieth everyone comes to the milepost, more than a hundred people from the village, the camp and the sea. The man from the tea table is there, too, at the very back.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "一個人說一句路",
+      "text": "皮亞第一個。她站到路樁前面，把手放在木頭上，大聲說：\n\n「出了大門直走，看見三棵柏樹。」\n\n第二個是雅各。他把帽子拿下來，說：「在柏樹下等，讓橋上的人先過。」他說完沒有走開，他看看後面的人，怕有人沒有聽清楚。\n\n一個接一個。海柔坐在獨輪車上說籬笆。諾爾說梨筐，說到一半看了他奶奶一眼。歐珀站在自己那一句前面，兩手在圍裙上擦了又擦，說：「第一間屋子，有人在賣梨。」她想了想，又補一句：「就是我。」\n\n大家都笑了。白也在動，一點一點，從路樁後面往旁邊讓。\n\n十五句說完，換東邊的六句。\n\n葛萊說柳樹。遠遠的地方，浮出來一排綠綠的影子。\n\n艾佛老先生說羊。他說「羊自己停下來的地方」，聲音沒有了。他站在那裡，手抓著長棍子。六隻羊，十五年前那個晚上在山坡上，牠們沒有名字寫在哪一張紙上，也沒有人想到要叫。阿力走過去，靠著他的腿坐下來。沒有人催他。過了一會兒，艾佛把那句話從頭說了一遍，說完了，自己又加上六個名字，一個一個，都是羊的。\n\n遠遠的柳樹後面，響了一聲很小的鈴。只有一聲。誰也不敢說那是什麼。\n\n莎莉說蘆花。她一說，你聞到水的味道。\n\n雙胞胎說白石頭，一個說前半句，一個說後半句，剛剛好，沒有搶。\n\n羅伊說渡繩。他是編繩子的，他說那條繩子是他爸爸編的，冬天會結冰，要戴手套拉。他說那邊的人每年秋天託人送錢來，錢都包在一塊布裡，布裡面一定還有一塊餅，給編繩子的人的小孩吃。康拉聽著，嘴巴動了一下，他想起來那塊餅的味道了。\n\n最後是沃特。他只去過一次，去看朋友，穿著舊靴子，回來就說要買新的，下次帶佩妮一起去。他說：「數到第七樁，抬頭，有一根旗桿。」\n\n石板一直往前鋪，過了柳樹，過了泉水，彎了一個彎，不見了。風從那一頭吹過來，涼涼的，溼的，裡面有一點焦焦的香味。小龍的鼻子抬得好高。歐珀叫了一聲：「就是那個！」\n\n然後就沒有句子了。\n\n大家轉過頭來看你。\n\n路樁朝東的那一面，「三日路」底下，還是空的。你走過去，蹲下來。木頭上有好幾條裂縫，縫裡塞著十幾年的灰塵，你用袖子擦了擦。\n\n有兩個字。很淡，淡得像有人用溼的手指寫過，快要乾了。\n\n這兩個字你認得。五年來，你在碗底下看過，在裁破的地圖邊邊看過，在別人說到一半就停下來的地方聽過。今年夏天，羅德在一張舊圖上念了出來，你終於把它寫進手札，沒有讓它再不見。可是手札闔起來，它就只有你一個人看得見。你跟皮亞說過，跟葛萊說過，他們聽了，過一會兒就忘了。\n\n那時候他們還沒有想起柳樹，也沒有想起餅的味道。\n\n你回頭看希爾薇。她站在人群最前面，手裡抱著那個籃子，抱得很緊。她頭髮上綁著紅緞帶，風把它吹得一直動。\n\n你把手放在木頭上。\n\n「灰渡。」你說。\n\n什麼也沒有發生。你的手心出汗了。你又想起第一天，自己站在歐珀家的門口，把一個對的名字念了三次。\n\n然後你聽見後面有人說了一次。\n\n「灰渡。」是希爾薇。她說得很輕，像在叫一個睡著的人。\n\n「灰渡。」歐珀說，「對，對！灰渡的麵包！」\n\n「灰渡。」「灰渡啊。」「我禮拜三都去灰渡！」一個接一個，有人在笑，有人把手摀在嘴巴上。一百多個人，每個人說一次，聲音有高有低，說的都是那兩個字。\n\n你的手心底下，木頭熱了一下。\n\n你把手拿開。那兩個字黑黑的，刻得很深，筆畫裡一點灰塵也沒有，像昨天才有人拿刀子刻上去。裴兒從大人的腿中間擠進來，伸出一根手指，一筆一筆照著描。\n\n「灰、渡。」她念。蘇晴老師還沒有教到這兩個字。",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "（低頭看著籃子）……逐家攏佇遮。再等一下，就快要到了。",
+      "en": "(looking down at the basket) Everyone is here. Just a little longer. We're nearly there.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "她把籃子放低，讓最上面的那一張紙，也看得到路樁上的字。小龍走過去，跟她站在一起，把尾巴圍在她的腳邊。",
+      "en": "She lowers the basket a little, so that the paper on top can see the words on the milepost. The dragon goes and stands beside her, with its tail around her feet.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "人慢慢散了，喝茶的人還在。他站在路樁旁邊，朝著東邊看，看石板鋪過去的地方，看得很遠，比灰渡還要遠。他手裡還拿著茶杯。",
+      "en": "People begin to go home, but the man from the tea table stays. He looks east along the stones, a very long way, farther than the town. The teacup is still in his hand.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "再過去呢？",
+      "en": "And after that?",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "沒有人知道。你攤開地圖，新的那張，畫到這裡就停了；舊的那張，灰渡是一格空白，再過去連紙都沒有了。你說，我也不知道，沒有人去過。",
+      "en": "Nobody knows. You open your maps. The new one stops here. On the old one, this place is an empty square, and then there is no more paper. \"I don't know, either,\" you say.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "expr": "smile",
+      "text": "有人來過。",
+      "en": "Somebody once came from there.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "他說完，把杯子裡的茶喝完，用袖子擦乾淨，收進懷裡。然後他往前走了一步，走到石板上，低頭看看自己的腳，他很久沒有看見它們走路了。",
+      "en": "He finishes his tea, wipes the cup with his sleeve, and puts it inside his coat. Then he steps onto the stones and looks down at his feet. It is a long time since he has seen them walk.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你的桌子怎麼辦？",
+      "en": "What about your table?",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "它會等我。它比我會等。",
+      "en": "It'll wait for me. It's better at waiting than I am.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "narration",
+      "text": "他陪你們走到柳樹那邊，才跟大家一起往回走。一路上他沒有說什麼，只是碰到每一棵樹，都用手摸一下。柳樹是真的，樹皮刮得手會痛。",
+      "en": "He walks with you as far as the willows, and then turns back with everyone else. He doesn't say much. But he touches every tree he passes. They're real trees. The bark is rough.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "那天晚上，大家替老梨樹過生日。它滿一百歲了。照規矩，今天的梨誰都不准賣，全部自己吃。歐珀把窖裡十二筐都搬出來，雅各唱歌，蓋文也唱，誰也沒有叫他們小聲。",
+      "en": "That night the village gives the old pear tree its birthday party. It is one hundred years old. No one may sell a pear today, so Opal brings out all twelve baskets. Jacob sings. So does Gavin. Nobody asks them to stop.",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "（十八天跑了八個港，前一天晚上才趕回來）“Happy birthday, tree!” 我從早上就把這顆放著，等到天黑了。……軟了！真的軟了！歐珀沒有騙人！",
+      "en": "(back only last night, after eighteen days and eight harbors) Happy birthday, tree! I put this pear down this morning, and I waited until dark. It's soft! It's really soft! Opal was right!",
+      "next": "c24"
+    },
+    "c24": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "提奧，三月七日，不吃蔥。",
+      "en": "Theo. March seventh. No onions.",
+      "next": "c25"
+    },
+    "c25": {
+      "type": "narration",
+      "text": "他沒有在跟誰說話。他坐在樹底下，對著自己的杯子念，念完，很滿意地喝了一口。小龍躺在你旁邊，肚子圓圓的，這一次裡面全部都是梨子。",
+      "en": "He isn't talking to anyone. He sits under the tree and says it to his cup, and then he takes a drink, very pleased. The dragon lies beside you with a round stomach. This time it's all pears.",
+      "next": "c26"
+    },
+    "c26": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "明天我們要出發了嗎？去灰渡。",
+      "en": "Are we leaving tomorrow? For the town?",
+      "next": "c27"
+    },
+    "c27": {
+      "type": "narration",
+      "text": "還沒有。你說，要等到一月。希爾薇在對面聽見了，沒有問為什麼。她伸手摸摸頭上的紅緞帶，摸到那個結，確定它還綁得好好的。",
+      "en": "Not yet, you say. In January. Sylvie hears it from across the table, and doesn't ask why. She puts up a hand and touches the knot in her red ribbon, to make sure that it still holds.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "two-to-keep",
+      "title": "路樁上寫著灰渡",
+      "entry": "小龍念一個，我寫一個，從晚上八點寫到早上六點，一共五百一十二張，還給每一家自己收著。牠說還有兩個，牠要自己留。牠吃了三片焦麵包邊，七十六公里外的霧鐘就響了。一百多個人站在路樁前面，一個人說一句，最後那兩個字，大家都看得見：灰渡。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

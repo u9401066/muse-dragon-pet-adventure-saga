@@ -1,0 +1,843 @@
+{
+  "questId": "m7-count-yourselves",
+  "title": "葛蘭叫大家自己數",
+  "curriculum": [
+    "數 N-7-3",
+    "數 N-7-9",
+    "社 地Ac-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "pear-pass",
+  "giver": "葛蘭",
+  "note": "衡塔的糧車到了，單子上寫：「實際幾人，自己數。」你數了三遍，三遍都不一樣，葛蘭在旁邊看，一句話也不說。",
+  "needs": [
+    "done:m7-boot-circles"
+  ],
+  "cast": {
+    "glenn": "葛蘭",
+    "tovi": "托維",
+    "bruno": "布魯諾",
+    "bart": "巴特",
+    "finn": "芬恩",
+    "rhodes": "羅德",
+    "pia": "皮亞",
+    "jacob": "雅各",
+    "hagen": "哈根"
+  },
+  "beats": [
+    {
+      "object": "gap-crate",
+      "at": "a01",
+      "until": "b01",
+      "objective": "衡塔的糧車到了，單子上卻沒有寫幾個人。去看看葛蘭寫了什麼"
+    },
+    {
+      "object": "white-stakes",
+      "at": "b01",
+      "until": "c01",
+      "objective": "托維在量白停在哪裡。過去幫她拉繩子"
+    },
+    {
+      "object": "bruno-pass",
+      "at": "c01",
+      "until": "d01",
+      "objective": "三燈港賣魚的布魯諾一路罵著走進營地。去聽聽他在氣什麼"
+    },
+    {
+      "object": "camp-list",
+      "at": "d01",
+      "objective": "把每個人記得的那一段路，標在同一張方格紙上"
+    }
+  ],
+  "adds": [
+    {
+      "id": "glenn-pass",
+      "kind": "npc",
+      "sprite": "glenn",
+      "name": "葛蘭",
+      "at": [
+        13,
+        21
+      ],
+      "when": "before",
+      "talk": [
+        "葛蘭坐在箱子旁邊，兩隻手壓在膝蓋底下。「不要問我。」他說，「我今天沒有來。」"
+      ]
+    },
+    {
+      "id": "tovi-pass",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "托維",
+      "at": [
+        18,
+        11
+      ],
+      "when": "before",
+      "talk": [
+        "「踩到樁子要說。」托維說，「歪一根，數目就歪一步。」"
+      ]
+    },
+    {
+      "id": "bruno-pass",
+      "kind": "npc",
+      "sprite": "ruben",
+      "name": "布魯諾",
+      "at": [
+        10,
+        14
+      ],
+      "when": "before",
+      "talk": [
+        "他把三個空魚籃放在地上，排成一排，看了一眼，又排得更直一點。"
+      ]
+    },
+    {
+      "id": "jacob-pass",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "雅各",
+      "at": [
+        11,
+        18
+      ],
+      "when": "before",
+      "talk": [
+        "「我叫雅各，晚梨村的。我記得的事情很多，就是次序不太對。」他拍了一下額頭，「不對，是次序很多，事情不太對。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "gap-crate",
+      "talk": [
+        "箱子空了一半。葛蘭的單子底下，那片空白寫滿了：七十四個人，七十四種筆跡，還有一個爪印。"
+      ]
+    },
+    {
+      "object": "white-stakes",
+      "talk": [
+        "營地的小孩輪流看樁子，早上看完，在板子上畫一個數。今天的「五」是倒著寫的，大家都看得懂。"
+      ]
+    },
+    {
+      "object": "camp-list",
+      "talk": [
+        "十五句路抄成一張，貼在名冊旁邊。最後一句底下留著一行空白，寫著：「再過去，問門裡的人。」"
+      ]
+    },
+    {
+      "object": "bart-pass",
+      "talk": [
+        "「葛蘭大人走以前跟我說，湯可以再稀一點點。」巴特攪了攪鍋子，「我跟他說不可以。他說，那好。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月一日。燈語傳出去才十天，草地上已經搭滿了帳篷。有晚梨村的人，有來幫忙的人，還有兩個說自己走錯路，卻一直沒有走。",
+      "en": "It is October first. Only ten days have passed since the light message, and the grass is full of tents. More people come every day.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "中午，衡塔的糧車到了。車上有麵粉九袋，豆子四袋，一小包碎麥，綁得緊緊的，上面寫著「三十瓢」。最後從車上爬下來的，是葛蘭自己。",
+      "en": "At noon a wagon comes from the scale tower. There is flour, there are beans, and one small bag. The last thing to climb down is Glenn himself.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "葛蘭！你怎麼出來了？你不是都不出門的嗎？你的塔誰在看？",
+      "en": "Glenn! You came out! You never leave your tower! Who is looking after it now?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "有三把鑰匙，三個人。我現在連自己家的門都開不了。……單子在箱子上。你們看完，箱子就是你們的。",
+      "en": "Three keys, three people. I can't even open my own door now. The paper is on the box. Read it, and the box is yours.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "箱子上貼著他的字，方方正正：「照六十人、每人每天兩瓢、十天送。實際幾人，自己數。」底下空了一大片，連格子都沒有畫。",
+      "en": "The paper says: \"For sixty people, two scoops a day, ten days. How many are you really? Count yourselves.\" Under that there is only an empty space.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "就這樣？以前他連湯匙有幾支都寫。……葛蘭，你忘記寫了啦，下面都是空的。",
+      "en": "That's all? He used to count even the spoons. Glenn, you forgot to finish. The rest is empty.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "沒有忘。……你們數。我坐在這裡，我不說話。",
+      "en": "I didn't forget. You count. I'll sit here, and I won't say a word.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "葛蘭忍了一個上午",
+      "text": "你想，數人有什麼難的。這五年，你數過麥袋，數過風鈴，也數過海上的船燈，一樣都沒有弄丟，人總不會比較難。\n\n第一次，你站在營地中間，一個帳篷一個帳篷用手指點過去。點到一半，巴特喊湯好了，所有的人都站起來，像把一盒棋子倒在地上。你只好猜剩下的一半，寫下：七十一。\n\n第二次，你學聰明了，趁大家排隊領湯的時候數。一個，兩個，三個，數得很順。數到尾巴，你發現排在最後面的芬恩很眼熟。他說這鍋湯太好喝了，他只是再來一次，而且他不是唯一的一個。七十六。\n\n第三次，小龍說牠來。牠飛到關樓上面，從上往下看，誰也躲不掉。牠數得很大聲，還替大家分組。數完，牠很得意地飛下來說，八十一。你問牠怎麼會多出這麼多，牠說牠把自己也算進去了，算四個，因為牠有四隻腳，而且很會吃。\n\n三個數目擺在一起，沒有一個一樣。\n\n葛蘭坐在箱子旁邊，從頭看到尾。\n\n一開始他坐得很好，兩隻手放在膝蓋上。你寫下七十一的時候，他的右手抬起來了，食指伸出去，伸到一半，被左手抓回來。你寫下七十六的時候，他把兩隻手一起壓到大腿底下，坐在上面。到了小龍說八十一，他站起來，走到馬車旁邊，很仔細地看那匹馬的牙齒。\n\n希爾薇走過去問他還好嗎。\n\n「三十六顆。」葛蘭說，「母馬。沒有錯，我只是看一看。」\n\n「您看得出來有幾個人，對不對？」\n\n葛蘭沒有回答。他看著那匹馬，馬也看著他。後來他說，他今年五十六歲，從七歲開始數東西，看見一堆麥子，眼睛自己就會報一個數目給他。有人在他面前數錯，他就覺得像鞋子裡有一顆小石頭。\n\n「現在有三顆。」他說。\n\n「那您為什麼不說呢？」\n\n「我說了，你們今天就會有一個對的數目。」葛蘭說，「明天又有人來，又有人走，你們就會派人到衡塔來問我。」\n\n他說得很慢，額頭上都是汗。那天並不熱。\n\n你在草地上坐了一會兒，把三張紙排在膝蓋上，看來看去。你發現三次數錯，錯的地方不一樣，原因倒是同一個：每一次都是一個人在數，其他人在走動、在喝湯，根本不知道有人在數他們。\n\n你想起衡塔門口那兩千個人。那時候大家圍成一圈一圈，誰也沒有去數別人。\n\n「不要數了。」你跟小龍說，「叫他們自己來。」\n\n你把營地的名冊搬到長桌上，翻到新的一頁，旁邊放一枝筆。你請大家排隊，走到桌子前面，自己寫下自己的名字，寫完的站到右邊去。不會寫字的，畫一樣東西也可以，只要你自己認得出來那是你。寫過的人不能再寫，芬恩。\n\n這樣比較慢。有一位阿姨不會寫字，畫了一把剪刀，因為她是剪羊毛的；後面那個人也畫剪刀，他是裁縫，兩個人商量了半天，裁縫只好在剪刀旁邊再加一顆釦子。雅各老爺爺寫錯了一次，擦掉，又寫錯一次，最後想起來自己左手寫得比較好。有一個小弟弟不肯寫，因為他要當第一名，前面已經有四十幾個人了，巴特只好把紙倒過來，讓他寫在最底下，說從這一邊看就是第一。小龍把前腳按進墨水裡，蓋了一個爪印，然後一整個下午，桌子、湯鍋和葛蘭的背上，都有那個爪印。\n\n最後一個人站到右邊去的時候，草地左邊空空的，連一隻鞋子也沒有剩下。\n\n你從第一行數到最後一行，再請皮亞從最後一行數回來。七十四，七十四。\n\n葛蘭從馬車那邊走過來。他把那張紙拿起來，看了很久，看得比馬的牙齒還仔細。他沒有說對，也沒有說錯。他把紙放回去的時候，肩膀終於掉下來了，像有人從他的鞋子裡，一次倒出三顆小石頭。\n\n「這個數目，」他說，「可以。」",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "七十四！所以他送六十個人的份，多了十四個人。那怎麼辦？要不要請多的人先不要餓？",
+      "en": "Seventy-four! But he sent food for sixty. There are fourteen more of us. Could the extra people not be hungry for a while?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你拿炭筆算。六十個人，一天兩瓢，十天，一共一千兩百瓢。七十四個人，一天就要一百四十八瓢。你除了兩遍，八天，還剩十六瓢。",
+      "en": "You do the math. Sixty people, two scoops, ten days: 1,200 scoops. But seventy-four people eat 148 a day. The food will last only eight days.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "葛蘭在旁邊看你算。他看見你把「一百四十八」的八寫得很像三，眼皮跳了一下，把頭轉過去了。",
+      "en": "Glenn watches you write. Your 8 looks a little like a 3. His eye jumps, and he looks the other way.",
+      "next": "c1"
+    },
+    "c1": {
+      "type": "choice",
+      "prompt": "糧食只夠八天，可是你們至少要在這裡等十天，等到路接起來。怎麼辦？",
+      "options": [
+        {
+          "text": "用燈語請衡塔照七十四人再送一車，路上要三天",
+          "next": "a11"
+        },
+        {
+          "text": "不等了，從明天起每一瓢只裝八分滿",
+          "next": "a15",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "short-scoop"
+            }
+          ]
+        }
+      ]
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你把七十四個人、一天幾瓢、還差幾瓢，全部寫清楚，才去找葛蘭。他看完，在最底下簽了名，托維當天晚上就打燈傳出去。",
+      "en": "You write down everything, how many people and how many scoops you need, before you go to Glenn. He signs it. Tovi sends it that night.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "數得出來，才能跟人家要。……不夠要說，不要等到餓了才說。這句是我爸爸教的，我後來忘了二十年。",
+      "en": "You can ask for more only if you can count. And say it before you are hungry. My father taught me that. I forgot it for twenty years.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "三天以後才會有車。這三天，大家還是照兩瓢吃，吃得有一點提心吊膽，每個人領完湯，都會往箱子裡多看一眼。",
+      "en": "The next wagon will take three days. Everyone still gets two full scoops, but they all look into the box a little longer than before.",
+      "next": "a19"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "八分滿的一瓢，七十四個人一天吃一百一十八瓢多一點，一千兩百瓢就能撐到第十天。你在紙上算得很漂亮。",
+      "en": "If each scoop is only eighty percent full, the food will last ten days. On paper, it looks beautiful.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "sad",
+      "text": "算得很漂亮。可是我的肚子不識字。……“Excuse me, my friend.” 你可以幫我跟它解釋一下嗎？",
+      "en": "It looks beautiful on paper. But my stomach can't read. Excuse me, my friend. Could you explain it?",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "芬恩帶頭唱了一首很難聽的歌，歌名叫〈八分滿〉，第二天全營地都會唱。唱歸唱，沒有人多拿。小龍把自己那碗倒回去一點點，又舔了一口。",
+      "en": "Finn makes up a terrible song called \"Not Quite Full,\" and soon the whole camp sings it. They complain, but nobody takes more.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "會唱歌，就是還撐得住。沒有聲音的時候，才要擔心。……我年輕的時候，少裝了，沒有告訴人家。你有說，這樣就好。",
+      "en": "If they are singing, they are all right. Worry when they stop. When I was young, I gave people less and didn't tell them. You told them.",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "那天晚上，為了明天好算糧，大家說好每天早上在門口點名。從第一個開始，自己大聲喊自己的名字，喊完的人再往右邊站。",
+      "en": "That night you all agree on one more thing. Every morning, everyone will stand by the gate and call out their own name.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "托維每天天一亮就去量白。她把繩子的一頭綁在門檻的鐵釘上，另一頭交給你，叫你往外走，走到看不見自己的鞋尖就停。",
+      "en": "Tovi measures the white every morning. She ties a rope to the doorstep and gives you the other end. You walk until you can't see your shoes.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "門檻是零。你踩到哪裡，我就寫到哪裡。往外寫正的，往裡面寫負的。希望負的那邊，一輩子都不用寫。",
+      "en": "The doorstep is zero. Outside is plus, inside is minus. I hope I will never have to write a minus.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "十月二日，正六。白一個晚上退了五步，露出一段石板，路邊有一張小板凳，凳子上放著一盞燈。燈是亮的。",
+      "en": "October second: plus six. The white has gone back five steps. There is an old road, a small bench, and a lamp on it. The lamp is still burning.",
+      "next": "b3a"
+    },
+    "b3a": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "那是賣梨的老奶奶點的！她在關門外面擺一個小攤子，天黑就點燈，讓晚回家的人看得見路。……她等一下就會來收。",
+      "en": "The old pear seller lit that! She had a little stand out here. Every night she lit a lamp for people who came home late.",
+      "next": "b3b"
+    },
+    "b3b": {
+      "type": "narration",
+      "text": "關門的那天夜裡，那盞燈就亮著。賽勒斯說過，那是他們看見的最後一樣東西。你看看燈座，十五年了，油只少了一點點。沒有人敢去動它。",
+      "en": "It was burning on the night they shut the gate. Fifteen years have passed, but only a little oil is gone. Nobody dares to touch it.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "十月三日，正二。它又回來了四步。沒有人知道做錯了什麼。托維說星塔的簿子裡沒有寫過這種東西，她也不知道。",
+      "en": "October third: plus two. The white has come closer again. Nobody knows why. Tovi says there is nothing about it in her books.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "白進來的那天早上",
+      "text": "十月三日的晚上，營地吵架了。\n\n吵的是湯。有人說隔壁帳篷的湯比較稠，有人說那是因為他們排得比較後面，沉在底下的豆子都被他們撈走了。來幫忙的人說，他們是來幫忙的，怎麼可以喝得比較稀；晚梨村的人說，他們等了十五年，喝稠一點也不過分。話說到這裡，就不是在說湯了。有一個人說：「你們至少跑出來了。」\n\n沒有人接話。那天晚上，大家很早就把燈吹熄，各自躺下，誰也沒有跟誰說晚安。\n\n十月四日早上，應該要點名的。你醒來的時候，外面沒有聲音，你以為自己起得太早，翻個身又睡了。其實大家都醒著，都躺在帳篷裡，等別人先出去。誰也不想當第一個喊名字的人，喊了，好像就是認輸。\n\n小龍是被冷醒的。牠說那種冷跟冬天不一樣，比較像被窩破了一個洞，風從你看不見的地方進來。牠把頭伸到帳篷外面，看見大門，看見門檻，然後它看見門檻不見了。\n\n白進來了。\n\n它沒有聲音，也不快，像水從溼毯子裡滲出來。負一的木樁已經看不見了，負二只剩下頂端一小截。它碰到巴特晾抹布的繩子，繩子就短了一截；碰到石屋的牆角，牆角的石頭就變得很淡，淡得像有人畫了又擦掉。離門最近的帳篷裡睡著芬恩，他正在打呼，打到一半，停了。\n\n芬恩坐起來，看著自己的手。\n\n「奇怪。」他說，「我叫什麼？」\n\n小龍後來告訴你，牠這輩子沒有這麼怕過。牠想去叫托維，想去叫希爾薇，可是牠一張開嘴巴，跑出來的是別的東西。\n\n「芬恩！」牠大喊，「你叫芬恩！你欠我一塊乳酪！」\n\n芬恩眨了眨眼睛。「對。」他說，「可是那塊乳酪，是你欠我的。」\n\n白停了一下。\n\n希爾薇已經站在門口了。她一手抓著繩子，一手扶著門框，白淹到她的膝蓋，她沒有退。「再喊！」她回頭說，「牠聽得見！不要停！」\n\n你就是那時候衝出來的，鞋子只穿了一隻。你看見白停在芬恩的腳前面，不進也不退，像在聽。你沒有時間想清楚，你站到草地中間，用最大的力氣喊了自己的名字。\n\n「葛蘭！」葛蘭從馬車那邊喊，他只穿著襪子，頭髮豎起來。\n「希爾薇！」\n「哈根！元帥，換您，您叫羅德！」\n「羅德。」\n\n帳篷一個一個打開。有人頭上還蓋著毯子，有人抱著小孩，一邊跑一邊喊，喊得亂七八糟，根本沒有照次序。昨天晚上吵得最兇的那兩個人，站得最近，一個叫達奇，是釘桶子的；一個叫芙洛，八十一歲了，來這裡是要等她的外孫。她說不出外孫叫什麼名字，只記得他那年住在村裡的學堂，愛吃麥芽糖，睡覺會踢被子。她的口袋裡一直放著一塊糖，每天晚上換一張乾淨的紙包。達奇喊完自己的，看了隔壁一眼，隔壁那位老奶奶沒有牙齒，喊不清楚，他就替她又喊了一次：\n\n「她叫芙洛！芙蓉花的芙！」\n\n喊聲越來越大，也越來越好笑。有人喊完自己的，又喊他家的狗；有人被踩到腳，喊的是「好痛」。那個要當第一名的小弟弟喊了三次，一次比一次大聲。皮亞跑來跑去，看見誰的嘴巴沒有動，就把臉湊過去問：「你呢？你叫什麼？」\n\n負三的木樁本來已經白了一半。它晃了一下，慢慢變回木頭的顏色。然後是負二，然後是負一。你看著它一步一步往後退，退過門檻，退到外面去，像一個聽見屋子裡有人在家，就不好意思再推門的客人。\n\n七十四個人站在草地上喘氣，沒有人穿戴整齊。天亮了。\n\n托維一直站在樁子旁邊，手上拿著她的板子，一步也沒有離開。她在十月四日那一格寫上：負三。寫完，她把炭筆放下來，兩隻手握在一起，握了好一下，才不抖了。\n\n「湯呢？」羅德問。\n\n大家都看他。他的臉很認真，他是真的不記得昨天吵過什麼。說到湯的那幾個人，臉都紅了。\n\n「喔，湯。」巴特說，「在鍋子裡。誰要來幫我攪？從底下往上攪，這樣每一碗都一樣稠。」\n\n達奇說他來。芙洛奶奶說，他一個人攪不動，她也來。",
+      "glossary": [
+        {
+          "word": "滲",
+          "meaning": "水從細小的縫裡慢慢跑出來"
+        }
+      ],
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "昨天晚上到今天早上，誰也沒有叫誰的名字，它就進來了。大家一喊，它又出去。托維，前兩天呢？那時候是怎麼點名的？",
+      "en": "Yesterday nobody called their name, and it came in. We called, and it went out. Tovi, what did we do on the other mornings?",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "托維的板子",
+      "text": "（門檻是零，往外是正，往裡面是負。每天天剛亮量一次，量完才點名。）\n\n十月二日　＋6　前一天大家第一次自己寫名字，寫了一個下午。\n十月三日　＋2　前一天早上點名，趕時間，只喊號碼：「一、二、三……」沒有人喊名字。\n十月四日　－3　前一天晚上吵架，沒有點名。\n十月五日　＋1　前一天七十四個人都喊了名字，喊得很亂。退到這裡就不退了，為什麼？不知道。\n十月六日　＋4　前一天早上照次序喊。喊完，每個人又說了隔壁的人叫什麼。\n\n（底下的小字）昨天傍晚起風，白沒有動。所以跟風沒有關係。這件事我知道。",
+      "questions": [
+        {
+          "id": "m7-count-yourselves-p1-1",
+          "level": "retrieve",
+          "prompt": "從哪一天到哪一天，白移動得最多？",
+          "choices": [
+            "二日到三日，移動了四步",
+            "四日到五日，移動了四步",
+            "五日到六日，移動了三步",
+            "三日到四日，移動了五步"
+          ],
+          "answer": 3,
+          "explanation": "從正二走到負三，要先走兩步到門檻，再走三步進來，一共五步。負三到正一是四步，正六到正二也是四步。"
+        },
+        {
+          "id": "m7-count-yourselves-p1-2",
+          "level": "infer",
+          "prompt": "十月二日早上點了名，隔天白卻靠近了四步。跟哪一件事最有關係？",
+          "choices": [
+            "那天早上點名的人太少了",
+            "那天只喊號碼，沒有喊名字",
+            "那天晚上起了一陣大風",
+            "那天有七十四個人，太擠了"
+          ],
+          "answer": 1,
+          "explanation": "板子上寫「只喊號碼，沒有人喊名字」。號碼誰都可以是，喊「三」的那個人，明天可能是別人。托維也寫了，白跟風沒有關係。"
+        },
+        {
+          "id": "m7-count-yourselves-p1-3",
+          "level": "interpret",
+          "prompt": "「所以跟風沒有關係。這件事我知道。」托維為什麼要加上後面那一句？",
+          "choices": [
+            "前面寫了「不知道」，這件有查過，要分清楚",
+            "她怕別人不相信星塔，所以說得很兇",
+            "她其實沒有查過，只是想讓大家放心",
+            "她寫錯了一行，想用這一句把它蓋掉"
+          ],
+          "answer": 0,
+          "explanation": "她在十月五日寫「為什麼？不知道」，在底下寫「這件事我知道」，因為起風的時候她真的去看過，白沒有動。知道的寫知道，不知道的寫不知道。"
+        }
+      ],
+      "next": "b5a"
+    },
+    "b5a": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "難怪從前煮飯，一定要站在門口喊人回來吃。我媽媽一個一個喊，連狗都喊到。我還以為她只是嗓門大。",
+      "en": "So that's why my mother stood at the door and called us all to dinner, one by one. She called the dog, too. I thought she just had a loud voice.",
+      "next": "b5b"
+    },
+    "b5b": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我算了湯，算了麵粉，算了一個人要喝多少水。我沒有算到他們會吵架。……這個要放在哪一格？",
+      "en": "I counted the soup, the flour, and the water. I did not count the fighting. Which box does that go in?",
+      "next": "b5c"
+    },
+    "b5c": {
+      "type": "narration",
+      "text": "你說，放在「水」的旁邊，因為每天都會有。葛蘭沒有笑，他真的拿出本子，在水的旁邊畫了一格，寫上：「吵架，每天。要有人先道早安。」",
+      "en": "You say, \"Put it next to the water. There is some every day.\" Glenn doesn't laugh. He really writes it down: \"Fighting, daily. Someone must say good morning first.\"",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "所以要喊名字，而且要有別人也記得。號碼不行，生氣不理人也不行。它好挑喔。",
+      "en": "So we must say our names, and other people must know them, too. Numbers don't work. Not talking to each other doesn't work.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "我只有五天的數目，不敢說一定。……再量十天。你們幫我看，一人一天。",
+      "en": "I only have five days of numbers. I'm not sure yet. Let's measure ten more days. You can all help me, one person each day.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "那天以後，營地的小孩輪流去看木樁。第一個輪到的，就是要當第一名的那個小弟弟。他把板子抱在胸前，走得比羅德還直。",
+      "en": "After that, the children of the camp take turns. The first is the little boy who always wants to be number one. He holds the board to his chest.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "十月六日下午，有人一路罵著走進營地。罵人的是布魯諾，三燈港賣魚的。你認識他四年，沒有聽過他大聲說話。",
+      "en": "On October sixth, a man walks into the camp, shouting. It is Bruno, who sells fish. You have known him for four years, and he never shouts.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "哪一位是星塔的？……是妳嗎？妳來看，妳看我的籃子！三個，都是空的！我走了三天，揹三個空籃子來！",
+      "en": "Who is from the star tower? Is it you? Look at my baskets! All three are empty! I walked three days with empty baskets!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "……你的魚呢？",
+      "en": "Where are your fish?",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "在海裡！妳們的籤說，可能有風，大不大，不知道！船一艘也不敢出去，我三天沒有魚賣。結果呢？太陽大得可以晒被子！",
+      "en": "In the sea! Your slip said, maybe wind, we don't know how much. No boat went out for three days. And then? It was sunny every day!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "他把一把紙拍在桌上，是星塔的天氣籤。最上面那一張，邊邊燒焦了。他說別的港把籤拿去點火，還說，以前天天寫晴，至少不會害人餓肚子。",
+      "en": "He puts some weather slips on the table. One of them is burned. Other harbors make fires with them, he says. The old ones at least let people eat.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "托維站得很直。她等了十六年才等到塔上說真話。她一句也沒有反駁，因為他說的每一句都是真的。她把手上的板子抱緊了一點。",
+      "en": "Tovi stands very straight. She waited sixteen years for the tower to tell the truth. But every word he says is true, too, and she has no answer.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "bruno",
+      "expr": "sad",
+      "text": "我跟大家說，營地有好幾十個人，我帶一船的鯖魚去。我說好了的。……我這輩子沒有說話不算話過。",
+      "en": "I told everybody I would bring fish for the whole camp. I promised. I have never broken a promise before.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "原來你是在氣這個。……沒關係啦，我可以先聞籃子，聞起來還是有魚。",
+      "en": "So that's why you are angry. It's all right. I can smell the baskets. They still smell like fish.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "剛好這時候，送信的人騎著馬到了，手上有一個銅筒子，封口是星塔的蠟。布魯諾一看見那顆星，抽出信就撕，撕成六片，丟在桌上。",
+      "en": "Just then a rider comes with a letter from the star tower. Bruno sees the star on it. He takes out the letter and tears it into six pieces.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "撕完，他自己也嚇了一跳，看著自己的兩隻手。最靠近他的那一片，上面剛好寫著「他罵得對」。他低下頭，把那片又看了一次。",
+      "en": "Then he stares at his own hands, shocked at what he did. The piece closest to him says, \"He is right to be angry.\" He reads it again.",
+      "next": "m1"
+    },
+    "m1": {
+      "type": "mend",
+      "prompt": "六片碎紙攤在桌上，布魯諾不好意思碰，請你來拼。照順序排好，看看伊蓮說了什麼。",
+      "title": "伊蓮寫給托維的信",
+      "cols": 1,
+      "pieces": [
+        "托維：三燈港有人寫信來罵我，",
+        "說我只會寫「不知道」。他罵得對。",
+        "我說完不知道，就以為說完了。",
+        "可是他還站在岸上，要不要出海，",
+        "今天就要決定。風我管不了，",
+        "我只能把話說得更有用一點。"
+      ],
+      "explanation": "第一片有收信的人，是開頭。「就以為說完了」後面接「可是」，才知道還有誰沒有說到。「風我管不了」後面，才輪到「我只能」。",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "bruno",
+      "expr": "surprised",
+      "text": "……她在說我？那封信我只簽了一條魚。我寫的時候很生氣，「浪」字還寫錯了。",
+      "en": "Is she talking about me? I only drew a fish at the bottom of that letter. I was so angry that I even spelled a word wrong.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "筒子裡還有一張小的，是新的天氣籤。托維把它和布魯諾帶來的那幾張放在一起，由舊到新，排成一排，請他自己看。",
+      "en": "There is a small paper in the tube as well. It is a new weather slip. Tovi puts it next to the old ones and lets him read them all.",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "三張天氣籤",
+      "text": "【去年的籤】\n明日晴，風如常。\n\n【上個月的籤，布魯諾帶來的】\n明日可能有風。大不大，不知道。\n\n【今天送到的籤】\n明日可能有風，十次裡六次。\n大不大，不知道。\n近海可以去，不要過燈柱。帶兩天的水。\n看見西邊的雲變成一條一條，就回來。\n\n（最底下留了一格，格子裡是空的，旁邊寫著：）\n這一格給當地的人寫。海邊的事，海邊的人比我清楚。\n　　　　　　　　　　　　　　　　伊蓮",
+      "glossary": [
+        {
+          "word": "籤",
+          "meaning": "寫著消息的小紙條"
+        },
+        {
+          "word": "如常",
+          "meaning": "跟平常一樣"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-count-yourselves-p2-1",
+          "level": "interpret",
+          "prompt": "去年的籤和今天的籤，最大的不同是什麼？",
+          "choices": [
+            "去年的比較準，今天的比較不準",
+            "去年寫給漁夫看，今天寫給農夫看",
+            "去年聽起來很確定，今天把不確定也寫出來",
+            "去年是好天氣，今天一定是壞天氣"
+          ],
+          "answer": 2,
+          "explanation": "去年那張天天都寫「晴，風如常」，讀的人不知道它有時候是猜的。今天那張寫「十次裡六次」「不知道」，把有把握和沒有把握的分開了。"
+        },
+        {
+          "id": "m7-count-yourselves-p2-2",
+          "level": "infer",
+          "prompt": "「十次裡六次」的意思，最接近哪一個？",
+          "choices": [
+            "看起來一樣的十天，大約有六天會起風",
+            "明天會吹六陣風，其他時候都沒有風",
+            "十個港口裡面，有六個港口會起風",
+            "風會在六點開始，吹到十點才停下來"
+          ],
+          "answer": 0,
+          "explanation": "這是說從前看過很多次相同的情形，每十次大約有六次起了風。明天到底有沒有，還是不一定，所以寫「可能」。"
+        },
+        {
+          "id": "m7-count-yourselves-p2-3",
+          "level": "evaluate",
+          "prompt": "跟上個月那張比，今天這張多了哪一件最有用的事？",
+          "choices": [
+            "多寫了伊蓮的名字，知道是誰寫的",
+            "多了一格空白，可以拿來記買魚的錢",
+            "多寫了風有多大，不必再自己看天空",
+            "多寫了可以做什麼，做到哪裡要停下來"
+          ],
+          "answer": 3,
+          "explanation": "兩張都說「大不大，不知道」。今天這張接著告訴人近海可以去、哪裡不要過、帶多少水、看見什麼就回來。不知道的事還在，可是站在岸上的人知道可以怎麼做了。"
+        }
+      ],
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "布魯諾看了三遍。最後那一格空著，他跟你借筆，蹲在籃子旁邊寫：「西邊的雲一條一條，還有半天。海鷗都站在屋頂上，就只剩一個鐘頭。」",
+      "en": "Bruno reads it three times. Then he borrows your pen and fills in the empty box. \"Lines in the clouds: half a day. Gulls on the roof: one hour.\"",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "這個她在山上看不到。……海鷗我從小看到大，從來沒有人問過我。",
+      "en": "She can't see this from her mountain. I have watched the gulls all my life, but nobody ever asked me.",
+      "next": "c14a"
+    },
+    "c14a": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "我們的簿子一天記一行，只管明天跟後天。你記的是什麼？",
+      "en": "Our books have one line for every day. We think about tomorrow and the day after. What do you remember?",
+      "next": "c14b"
+    },
+    "c14b": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "我記的是每年。九月吹北風，十一月底的霧最濃，看不見燈，要聽鐘才可以進港。哪一天有，我不敢說，可是每年都差不多這樣。",
+      "en": "I remember years. North wind in September. The thickest fog at the end of November, when you need the bell to get home. Not the day, but the season.",
+      "next": "c14c"
+    },
+    "c14c": {
+      "type": "narration",
+      "text": "你把兩個人的話抄在同一頁，一個說的是明天，一個說的是每年的這個時候。兩個人都對，只是別人問的時候，要先聽清楚他在問哪一種。",
+      "en": "You write both down on one page. One is about tomorrow. The other is about this time every year. Both are right. They answer different questions.",
+      "next": "c14d"
+    },
+    "c14d": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我要問的是第三種。你下次什麼時候會帶魚來？",
+      "en": "I have a third kind of question. When will you bring us fish?",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "我抄一張給塔上。原來的你帶回去，貼在港口。……對不起，讓你少賣三天的魚。",
+      "en": "I'll copy it for the tower. Take this one home for the harbor. I'm sorry you lost three days of fish.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "布魯諾把籤摺好，收進胸前的口袋，按了按。他沒有說沒關係。他說他反正來了，有什麼要搬的，叫他。那天晚上，營地名冊多了一條魚。",
+      "en": "Bruno puts the slip in his pocket. He doesn't say it's all right. He says he is here now, so what can he carry? That night there is a fish in the camp book.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "太陽快下山的時候，布魯諾走到打開的門口，對著門外喊：「過河囉！」這是他每天收攤都要喊的話，喊完，要數到二十，才肯回家。",
+      "en": "When the sun goes down, Bruno walks to the open gate and shouts, \"Cross the river!\" He does this every evening at home. Then he counts to twenty.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "在三燈港，他都是朝上坡的路喊，喊給沒有人的地方聽。今天他一站到門口，腳自己轉了一點，轉到東南邊，跟草地上那九個鞋印同一個方向。",
+      "en": "At home he shouts at an empty road. Here, his feet turn a little by themselves. Now he faces southeast, the same way as nine of the boot marks.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "bruno",
+      "text": "……十八，十九，二十。奇怪，我在這裡喊，比較不像在喊給自己聽。我明天可不可以再來喊一次？",
+      "en": "Eighteen, nineteen, twenty. That's strange. Here, it doesn't feel as if I'm only calling to myself. May I come back and call again tomorrow?",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "可以。……喊完要停一下，讓人家回答。",
+      "en": "You may. After you call, wait a little, so that they can answer.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "十月七日晚上，名冊旁邊攤著一張方格紙，一格一公里。走過這條路的人都來了，一個人說一段。你先畫上梨坡關的大門，在最左邊。",
+      "en": "On the evening of October seventh, you put a big piece of paper on the table. Everyone who walked the road tells you the part they remember.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "出了門先直走，看到三棵柏樹。……不對，是先過小橋，再看到柏樹。不對，柏樹在橋的這一邊。我想起來了，我每次都在樹下等橋上的人先過！",
+      "en": "Go straight to the three tall trees. No, first the small bridge, then the trees. No, wait! I always stood under the trees to let people cross first!",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "橋過去就是一個好長的下坡！賣梨的車從底下上來，要兩個人推，一個人拉，推到一半一定要停下來喘氣，那裡有一塊石頭給人坐。",
+      "en": "After the bridge, the road goes down and down! The pear carts had to come up it, with two people pushing. Halfway, there was a stone to sit on.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "坡中間有石頭，石頭再下去有一口淺井，井過去是一排竹籬笆。每個人都只說得出一小段，說完就看著下一個人，像在等人把球傳回來。",
+      "en": "There was a stone on the hill, and a well, and then a fence. Everyone knows only one small piece, and then looks at the next person.",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "把大家說的六段路接起來，從梨坡關的大門開始，一路往東走。",
+      "items": [
+        "出了大門直走，看見三棵柏樹",
+        "在柏樹下等，讓橋上的人先過小橋",
+        "過了橋一路下坡，梨車上來要兩個人推",
+        "坡的一半，有一塊給人喘氣的石頭",
+        "坡底有一口淺井，沿著竹籬笆走",
+        "籬笆到底，就是村口第一間屋子"
+      ],
+      "hint": "雅各說，他每次都在樹下等橋上的人。石頭在坡的一半。",
+      "explanation": "柏樹在橋的這一邊，橋過去是下坡，坡的一半有石頭，坡底是井，沿著籬笆走到底就是村口。每一句只有一點點，可是上一句的尾巴，剛好碰到下一句的頭。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "十五句全部標上去，線從左邊畫到右邊，八格，剛好八公里。畫到第一間屋子的門口，就停住了。再過去，每個人都搖頭。",
+      "en": "You mark fifteen pieces on the paper. The line is eight squares long: eight kilometers. It stops at the first house. After that, nobody can say.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "sad",
+      "text": "再過去往東，還有一段很長的路。我說不出來。村子裡有人常常走，要等他們出來，才問得到。",
+      "en": "There's a long road farther east, but I can't tell you about it. Some people in the village used to walk it often. We'll have to get them out first, and ask them.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "那就去問門裡面的人。他們沒有出來過，他們一定還記得。……明天就可以走了吧？元帥！人數有了，路也有了！",
+      "en": "Then let's ask the people behind the doors. They must still remember. We can go tomorrow, right? Marshal! We have the number, and we have the road!",
+      "next": "d07a"
+    },
+    "d07a": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "還不行。你們走進去，回來的路靠什麼撐著？靠門口的人喊名字。這裡要是又吵架，像四號早上那樣，你們就回不來了。",
+      "en": "Not yet. When you go in, what will hold the road open behind you? The people calling names here. If they fight again, like that morning, you won't get back.",
+      "next": "d07b"
+    },
+    "d07b": {
+      "type": "narration",
+      "text": "皮亞本來要說什麼，看看那排木樁，又閉上了。四號早上，白停在芬恩的腳前面。那時候要是有八個人在外面，誰去喊他們？",
+      "en": "Pia opens her mouth, looks at the stakes, and closes it again. What if eight people had been out there that morning? Who would have called them?",
+      "next": "d07c"
+    },
+    "d07c": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "從明天算起，連續七個早上，一個人也不漏，白也沒有往回走，我就敢說它跟喊名字真的有關係。那時候你們再走。",
+      "en": "Seven mornings in a row, starting tomorrow. If nobody is missed and the white never comes back, then I will be sure. Then you can go.",
+      "next": "d07d"
+    },
+    "d07d": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "七個早上！……要是第六天有人睡過頭呢？",
+      "en": "Seven mornings! What if somebody sleeps late on day six?",
+      "next": "d07e"
+    },
+    "d07e": {
+      "type": "line",
+      "speaker": "tovi",
+      "text": "那就從頭再數。我在山上等了十六年，等到一句真話。我可以再等七天，你也可以。",
+      "en": "Then we start again from one. I waited sixteen years on that mountain for one true word. I can wait seven more days, and so can you.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "她說得對。……門口喊得穩，我們再走。一次去八個，排成一排，我回頭還看得到最後一個。剩下的人留在門口。",
+      "en": "She is right. We go when the calling is steady. Eight at a time, in one line, so I can look back and still see the last one. The others stay at the gate.",
+      "next": "d8a"
+    },
+    "d8a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "那我留下來喊。……可是元帥早上醒來，誰來告訴他，他是誰？",
+      "en": "Then I'll stay and call. But who will tell the marshal his name in the morning?",
+      "next": "d8b"
+    },
+    "d8b": {
+      "type": "narration",
+      "text": "哈根把那一段話教給你。第一次你念得太快，第二次太大聲。他說，不要像在念課本，要像在跟他說早安。",
+      "en": "Hagen teaches you the words. First you say them too fast, and then too loud. \"Don't read it like a lesson,\" he says. \"Say it like good morning.\"",
+      "next": "d8c"
+    },
+    "d8c": {
+      "type": "narration",
+      "text": "第三次，你說：「您叫羅德，是東境的元帥。今天是哪一天，我們要去哪裡，我來告訴您。」哈根聽完，把臉轉過去，在口袋裡找豆子。",
+      "en": "The third time, you say, \"You are Rhodes, the Marshal of the East. I'll tell you what day it is.\" Hagen turns away and looks for a bean in his pocket.",
+      "next": "d8d"
+    },
+    "d8d": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "smile",
+      "text": "好了，這樣就可以。他要是問你是誰，你就老實說。他每次聽了都很高興，每次都像第一次。",
+      "en": "That's it. If he asks who you are, just tell him. He is always glad to hear it, and it's always the first time.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "散會以後，長桌上只剩下一盞燈。葛蘭還坐在那裡。他明天要跟空車回去了，你以為他在等你把筆還給他。",
+      "en": "When everybody has gone to bed, one lamp is still on. Glenn is sitting there. He goes home tomorrow. You think he is waiting for his pen.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "借我一張紙。……你們這裡，七十四個人，一天的湯、一天的吵架、一天要挖幾個廁所，我都看到了。我從前只算麥子。",
+      "en": "May I have a piece of paper? I watched you for a week. Seventy-four people need soup, and toilets, and they fight. I only ever counted grain.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "他在紙上寫了「全城」兩個字，在下面畫一條線，寫：「都擠在一個地方。九天。」然後開始寫數目。他寫得很快，你看不懂，只看見零越來越多。",
+      "en": "He writes \"The whole city, all in one place, for nine days.\" Then he starts to write numbers. There are more and more zeros.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "葛蘭，那九天，是從哪一天開始？",
+      "en": "Glenn, those nine days. When do they start?",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "……我知道是哪一天結束。你去睡，這個很長，我要算到天亮。還有，你下午在我背上蓋的那個印子，洗不掉。",
+      "en": "I know when they end. Go to sleep. This will take me all night. And that paw mark you put on my back won't wash off.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "你幫他添了燈油，又放了一碗湯，用盤子蓋著。走了幾步，你回頭看，他正把那碗湯端起來，聞了聞，用湯匙從底下往上，攪了三次。",
+      "en": "You leave him more oil for the lamp and a bowl of soup. When you look back, he is mixing it with his spoon, from the bottom up.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "counted-ourselves",
+      "title": "七十四個名字，七十四種筆跡",
+      "entry": "葛蘭送來六十人份的糧，請我們自己數。我數了三遍都不對，後來請大家自己寫名字，才數出七十四個人。沒有喊名字的那天早上，白進來三步；大家一喊，它就退出去。伊蓮的籤，多了一格給當地的人寫。路接了八公里，接到第一間屋子的門口。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

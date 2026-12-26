@@ -147,6 +147,12 @@ export const routes: Rule[] = [
     'he-will-wait':['light','從石頭上看過去，最上面那扇窗開著一條縫。去年他說，窗子會一直開著。'],
     'said-i-wanted-to':['letters','石頭底下壓著一張紙，字很整齊，是賽勒斯寫的。「從這裡看窗子，看得最清楚。」'],
   }},
+  { id:'one-more-place', from:'m6-beside-the-gate', to:'pear-pass', object:'cook-pot', endings:{
+    'beside-the-gate':['soup','長桌邊多擺了一個新碗，碗底有一條很小的紅線。媽媽託補給車送來的，指名要給希爾薇。'],
+  }},
+  { id:'left-side', from:'m6-thirty-nine', to:'late-pear', object:'pear-stand', endings:{
+    'thirty-nine':['boots','攤子左邊空著一塊。雅各說，他擺桌子都這樣擺，要讓隔壁過路。他看看隔壁那扇門，又把桌子挪開一點。'],
+  }},
 ];
 
 export type Echo = { flag: string; object: string; icon: Icon; text: string; read: boolean };

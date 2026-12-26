@@ -125,6 +125,14 @@ import m6ThreeKeys from './m6-three-keys.json';
 import m6TwelveYears from './m6-twelve-years.json';
 import m6TwoFewer from './m6-two-fewer.json';
 import m6WhoCried from './m6-who-cried.json';
+import m7BlankSlips from './m7-blank-slips.json';
+import m7BootCircles from './m7-boot-circles.json';
+import m7CountYourselves from './m7-count-yourselves.json';
+import m7FogBellSilent from './m7-fog-bell-silent.json';
+import m7HalfName from './m7-half-name.json';
+import m7LittleBoats from './m7-little-boats.json';
+import m7ReadTheRoad from './m7-read-the-road.json';
+import m7WroteAlone from './m7-wrote-alone.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
@@ -441,6 +449,14 @@ export const files: readonly unknown[] = [
   m6TwelveYears,
   m6TwoFewer,
   m6WhoCried,
+  m7BlankSlips,
+  m7BootCircles,
+  m7CountYourselves,
+  m7FogBellSilent,
+  m7HalfName,
+  m7LittleBoats,
+  m7ReadTheRoad,
+  m7WroteAlone,
   q3AfraidOfDark,
   q3AhoyDownstream,
   q3AlwaysEast,
