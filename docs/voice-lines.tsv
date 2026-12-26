@@ -658,7 +658,7 @@ m3-black-white/a03.mp3	narrator	It is morning. Three old people shout in the str
 m3-black-white/a04.mp3	shipwright	The first white grain was from my family!
 m3-black-white/a05.mp3	elder	Garo, you cannot remember your lunch yesterday. It was my family!
 m3-black-white/a06.mp3	old-courier	That is funny. I remember my family. I still had my needle in my hand.
-m3-black-white/a07.mp3	dragon	One first. But three people.
+m3-black-white/a07.mp3	dragon	Rose, why are they shouting? Is it a race?
 m3-black-white/a08.mp3	rose	That night, many cold people came from the north. We all met at the school. We asked, do we open the door for them?
 m3-black-white/a09.mp3	rose	A white grain says yes. A black grain says no. Now everyone says, "Mine was white."
 m3-black-white/a10.mp3	sylvie	So who put in the black ones?
@@ -4588,26 +4588,65 @@ q3-three-lines/a02.mp3	boy	My mom sang a little more yesterday. Then she stopped
 q3-three-lines/a03.mp3	dragon	Go back where?
 q3-three-lines/a04.mp3	boy	She does not know. I asked her, where did you learn it? She said, maybe in the north.
 q3-three-lines/a05.mp3	boy	Many people came from the north that winter. Some are still here. But they do not know this song.
+q3-three-lines/a05a.mp3	narrator	Bram takes a paper out of his hat. There are three houses on it. Each house has a big X.
+q3-three-lines/a05b.mp3	boy	One man sang a song about sheep. I fell asleep at number forty. I woke up at number seventy-five.
+q3-three-lines/a05c.mp3	dragon	Your mom's song has a boat. Do their songs have boats?
+q3-three-lines/a05d.mp3	boy	I asked! He laughed. "A boat on a mountain?" he said. He never saw a river before he came here.
+q3-three-lines/a05e.mp3	narrator	"That is important," says Sylvie. "Write it down." Bram draws a boat by the first house. Then he puts an X on the boat.
 q3-three-lines/a06.mp3	boy	She is in Rose's house now. Go and listen. Her hands move when she sings.
 q3-three-lines/b01.mp3	narrator	This is Ada, Bram's mother. There are strange knots on her yarn. She sings one line. Then her hands pull, left and right. But there is no rope.
 q3-three-lines/b02.mp3	narrator	Line one, pull. Line two, pull. Line three, pull. Her hands go up again. Then they stop.
 q3-three-lines/b03.mp3	woman	My hands? Are they moving? I think everyone sings like this.
+q3-three-lines/b03a.mp3	narrator	Bram tries it, too. He sings and pulls. He pulls too hard and falls over! Ada laughs and helps him up. Then she makes a knot in the yarn.
 q3-three-lines/b04.mp3	dragon	I know that knot. There is one by the river, too.
 q3-three-lines/b05.mp3	woman	This? It is just a knot. Everyone can make it.
 q3-three-lines/b06.mp3	sylvie	The people here say nobody can make it.
 q3-three-lines/b07.mp3	woman	Rose's grandmother took care of me. She wrote about us in a book. It is in the granary.
+q3-three-lines/b08.mp3	narrator	Ada goes back to work. But now the yarn is thick, then thin. Then it breaks. She looks at it.
+q3-three-lines/b09.mp3	woman	I am a little afraid. People say I am from the north. I say yes. Then I do not have to think about it.
+q3-three-lines/b10.mp3	boy	Mom, do you not want to know?
+q3-three-lines/b11.mp3	woman	I do. But it was fourteen years ago. What if I find my home, and nobody is waiting for me?
+q3-three-lines/b12.mp3	narrator	Bram thinks. He picks up the yarn. He ties the two ends together. It is not a very good knot. He puts it back in her hand.
+q3-three-lines/b13.mp3	boy	Then we will go and look. And then we will come back here for dinner.
+q3-three-lines/b14.mp3	narrator	Ada smiles. She gives Bram some hot bread. "Take them to the grain house," she says. "Do not run." "OK!" says Bram. Then he runs.
 q3-three-lines/c01.mp3	narrator	The book is very old. The words are big and round. Grandmother wrote them fourteen years ago.
+q3-three-lines/c01a.mp3	narrator	The book is very thick. One man stayed three days and broke two bowls. Another man said, "Only one night." He stayed for a month!
+q3-three-lines/c01b.mp3	boy	Look! There is a donkey in the book, too. "It eats more than the man," it says.
+q3-three-lines/c01c.mp3	narrator	At last, you find that winter. The pages are full. Some people have no names here. But she wrote what they needed. Blankets. Hot water. Socks.
+q3-three-lines/c01d.mp3	sylvie	So many people came that day. She did not have time for names. Ada must be near the end. Keep looking.
 q3-three-lines/c02.mp3	dragon	She had four lines. She lost the last one here.
-q3-three-lines/c03.mp3	sylvie	Gray mud, a river, and a rope. Let us go to the stone by the river.
-q3-three-lines/d01.mp3	narrator	Ada and Bram are by the river. She touches the knot. It opens in her hand.
+q3-three-lines/c02a.mp3	narrator	Thomas is cleaning the floor. He comes to listen. "Gray mud?" he says. "Please read that line again."
+q3-three-lines/c02b.mp3	thomas	I walk by this river every day. My boots never have gray mud on them.
+q3-three-lines/c02c.mp3	boy	We have some! My mom's old shoes are at home. I keep my stones in them.
+q3-three-lines/c02d.mp3	dragon	Did you wash them?
+q3-three-lines/c02e.mp3	boy	No. Mom told me to wash them, many times. I always forget.
+q3-three-lines/c02f.mp3	narrator	"I am glad you forgot," says Sylvie. Bram is so happy. He puts all the bread in his mouth and runs home.
+q3-three-lines/c03.mp3	sylvie	There are no boats on the mountain. But Ada has a boat in her song. She has river mud on her shoes, and a rope. Let us go to the stone by the river.
+q3-three-lines/d01.mp3	narrator	Bram and Ada are by the river. He has two old shoes in his hand. They are very small. Ada wore them when she first came here.
+q3-three-lines/d01a.mp3	narrator	Bram takes out his stones. There is dry mud in the old shoes. It is gray. You touch it. It feels like flour.
+q3-three-lines/d01b.mp3	narrator	The little dragon digs by the river. It brings back some mud. You touch it. This one is not soft. It is all sand.
+q3-three-lines/d01c.mp3	narrator	The man from the north is here, too. He takes off one boot. There is a little red mud under it. It is from his old home. He never cleans it.
+q3-three-lines/d01d.mp3	dragon	One is red. One is sand. One is like flour. They are all different!
+q3-three-lines/d01e.mp3	sylvie	This river is fast. It takes the soft mud away. Only a big, slow river can keep mud like this.
+q3-three-lines/d01f.mp3	boy	Mom, your home is not on the mountain. It is not here. It is by a big, slow river!
+q3-three-lines/d01g.mp3	narrator	Ada looks at the stone by the river. For fourteen years, nobody could open that knot. She touches it. It opens in her hand.
 q3-three-lines/d02.mp3	boy	It is a boat song! Four lines, and the boat is there!
+q3-three-lines/d02a.mp3	narrator	Bram puts the old shoes on the bridge. It looks like a little girl on a boat. Ada looks at them. She moves the two shoes a little closer.
 q3-three-lines/d03.mp3	woman	Yes! I still need line four. But today I remember my father.
 q3-three-lines/d03a.mp3	woman	Thank you.
-q3-three-lines/d03b.mp3	boy	That is ferry talk! She only says it like that when she is very happy.
+q3-three-lines/d03b.mp3	boy	She said it again! Other people do not say thank you like that. My mom only says it when she is very happy. She said, "We all talked like this at home."
 q3-three-lines/d03c.mp3	dragon	Thank you, thank you! I am happy, too. I can smell bread!
 q3-three-lines/d04.mp3	dragon	Sylvie, you pulled four times, too. Who taught you?
 q3-three-lines/d05.mp3	narrator	"Nobody taught me," says Sylvie. She looks at her hands. "I want to know, too."
+q3-three-lines/d05a.mp3	narrator	You all walk back slowly. Ada remembers one more little thing. Her father always had a hot nut in his pocket. After every trip, he gave her half.
+q3-three-lines/d05b.mp3	narrator	The man from the north sings his sheep song. At number twelve, the little dragon is sleepy. At number fifteen, Sylvie is sleepy, too.
+q3-three-lines/d05c.mp3	boy	Thomas! Do you know a big, slow river?
+q3-three-lines/d05d.mp3	thomas	I never saw one. But some people came by, a long time ago. They said there is a very big river in the east.
+q3-three-lines/d05e.mp3	narrator	Bram runs to get a board. "Wash those shoes first," says Ada. Bram holds the old shoes tight. "No," he says. "This time, I did not forget."
 q3-three-lines/d06.mp3	narrator	Bram puts a new board on the sign. He does not know the name. So he paints a river and a boat.
+q3-three-lines/d07.mp3	narrator	It is dark now. Rose calls everyone to dinner. Bram pulls out a chair for his mom. "See?" he says. "We went to look. Now we are back for dinner."
+q3-three-lines/d08.mp3	narrator	Ada sings softly at the table. After line three, all the spoons stop. Everyone waits. Ada shakes her head and smiles. "Not yet," she says. "Maybe tomorrow."
+q3-three-lines/d09.mp3	narrator	Everyone eats again. But you saw something. Under the table, Sylvie's hand pulled, too.
 q3-three-sheep/a03.mp3	elder	Forty-eight sheep! So much wool! And you are all wet!
 q3-three-sheep/a04.mp3	shepherd	The wool is not mine.
 q3-three-sheep/a06.mp3	finn	A warm cloak! Only sixty-five coins!
