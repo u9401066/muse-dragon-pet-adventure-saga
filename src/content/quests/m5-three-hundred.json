@@ -1,0 +1,720 @@
+{
+  "questId": "m5-three-hundred",
+  "title": "桌上的三百封信",
+  "curriculum": [
+    "國 Ad-III-3",
+    "數 N-5-2"
+  ],
+  "grade": 5,
+  "thread": "main",
+  "act": 5,
+  "status": "published",
+  "zone": "sealed-library",
+  "giver": "賽勒斯",
+  "note": "賽勒斯看見牆上那張舊回條，坐了下來，說要講一個抄寫的人。這一次，他想把故事講完。",
+  "needs": [
+    "done:m5-thirty-seventh"
+  ],
+  "cast": {
+    "woman": "貝絲",
+    "apprentice": "諾拉",
+    "cyrus": "賽勒斯",
+    "ansel": "安瑟",
+    "flory": "芙莉"
+  },
+  "beats": [
+    {
+      "object": "cyrus-stays",
+      "at": "a01",
+      "until": "b01",
+      "objective": "賽勒斯從隔壁鎮回來了，在水井邊換鞋子。去跟他打聲招呼"
+    },
+    {
+      "object": "hd-frame",
+      "at": "b01",
+      "until": "c01",
+      "objective": "賽勒斯走進大廳了。跟過去，看看他站在哪裡"
+    },
+    {
+      "object": "ts-desks-joined",
+      "at": "c01",
+      "until": "e01",
+      "objective": "到抄寫室，兩張舊桌子併在一起的地方，聽賽勒斯講故事"
+    },
+    {
+      "object": "gw-ansel-reading",
+      "at": "e01",
+      "until": "f01",
+      "objective": "安瑟有一張紙要給你們看。到大廳的讀書架找他"
+    },
+    {
+      "object": "cyrus-stays",
+      "at": "f01",
+      "objective": "賽勒斯又回到水井邊了。去陪他坐一下"
+    }
+  ],
+  "adds": [
+    {
+      "id": "hd-frame",
+      "kind": "clue",
+      "sprite": "sign",
+      "name": "掛起來的舊回條",
+      "at": [
+        7,
+        1
+      ],
+      "room": "library-hall",
+      "talk": [
+        "木框裡是一張舊回條：「大書記不會錯。學徒專心撒沙。」底下是芙莉的字：「看見了，請再說一次。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "cyrus-stays",
+      "talk": [
+        "漢娜最近送派，都用厚毛巾包著。我跟她說不用這麼麻煩，她說她高興。",
+        "鵝毛筆要常常削。放著不用，筆尖也會壞。"
+      ]
+    },
+    {
+      "object": "gw-ansel-reading",
+      "talk": [
+        "我問過他了。他說，那天早上他有叫我，叫了一次，聲音很小。他說他捨不得叫第二次。",
+        "孫子問我，那三個暗暝，爺爺怕不怕。我說怕，怕他把湯放涼。"
+      ]
+    },
+    {
+      "object": "hd-frame",
+      "talk": [
+        "框底下多了好幾行，都是不一樣的字。「廁所的門閂壞了，我說過一次。」「第三級樓梯會響，我說過兩次。」最後一行寫著：「都修好了。貝絲。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "賽勒斯從隔壁鎮回來了，靴子上全是泥。他抱著一籃雞蛋，是那邊的人送的。他說十二張藥方都對過，每一張都對。說完，他把雞蛋一顆一顆拿出來數，數到二十，才放心交給貝絲。",
+      "en": "Cyrus is back. He has a basket of eggs. He counts them twice.",
+      "listen": "eggs",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "老師，您先去換鞋子。大廳我早上才擦過。",
+      "en": "Please change your boots first. I cleaned the hall this morning.",
+      "listen": "boots",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "……老師，我們這幾天，照著那一夜抄過一次。九支蠟燭，三十七封。",
+      "en": "Teacher, we copied all the letters from that night. Thirty-seven of them.",
+      "listen": "letters",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "賽勒斯正在解鞋帶，手停住了。他沒有問是哪一夜。「抄完了嗎？」他只問這一句。諾拉說，抄完了，最後一封她漏了一個字。他把鞋帶解開，又綁回去，綁成了一個死結。",
+      "en": "His hands stop. \"Did you finish?\" he asks. Nora says yes.",
+      "listen": "finish",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "漏了哪一個字？",
+      "en": "Which word did you miss?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "「不」。",
+      "en": "The word \"not.\"",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "他點點頭，沒有再問。他穿著一雙綁成死結的泥靴子，慢慢走進大廳。貝絲抱著雞蛋站在旁邊，看著地上一個一個泥腳印，這一次，她一句話也沒有說。",
+      "en": "He walks into the clean hall in his dirty boots. Bess says nothing.",
+      "listen": "dirty",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "大廳的牆上掛著那張舊回條，木框是奧提斯新做的。賽勒斯走到前面，站住了。「大書記不會錯。學徒專心撒沙。」底下有芙莉寫的一行：「看見了，請再說一次。」他從頭讀到尾，又讀了一遍。",
+      "en": "The old reply is on the wall. Cyrus reads it two times.",
+      "listen": "wall",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "他伸出手，把木框往左邊推了一點點，讓它掛正。推完，他的手還留在框上，沒有拿下來。芙莉抱著一疊書站在門邊，忘了要把書放下。她和賽勒斯互相看著，誰也沒有先開口。",
+      "en": "He makes the frame straight. Flory watches him from the door.",
+      "listen": "straight",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你要坐下來嗎？你的腳在抖。",
+      "en": "Do you want to sit down? Your legs are shaking.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "……好。那兩張桌子，還在不在？",
+      "en": "Yes. Are the two old desks still here?",
+      "listen": "desks",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "抄寫室裡，兩張舊桌子併在一起，中間有九個圓圓的蠟圈。賽勒斯沒有坐他從前的位子。他拉開旁邊的矮椅子坐下，把從前的位子指給你：「你坐。我講一個故事，你來當那個抄寫的人。」",
+      "en": "\"You take that chair,\" says Cyrus. \"In this story, you are the writer.\"",
+      "listen": "chair",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "他說：「有一個抄寫的人。」諾拉馬上把筆拿起來，又放下去。這句話，他在井邊也說過一次。那一次他說到一半，就說故事沒有了。安瑟搬了凳子，坐在門邊聽。",
+      "en": "He started this story once before. That time, he did not finish it.",
+      "listen": "story",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "有一個抄寫的人",
+      "text": "那年冬天，北邊的山崩了，雪把路蓋住。全國的壞消息，都往都城送。\n\n你是那個抄寫的人。你的規矩很好，信要先核對，再抄，再用，十幾年來沒有出過事。所以每一封信，不管是藥方、名冊，還是軍令，都要先經過你這張桌子。\n\n一月五日早上，桌上已經有一百五十封。\n\n八個人坐下來抄。你坐在靠門的位子，誰寫完一封，你就拿過來，跟原來的信放在一起點一遍，點完才准送出去。大家寫得很快，你點得也很快。有人小聲哼歌，有人把腳伸到桌子底下烤火盆。大家都以為，抄到晚上就可以抄完。中午你站起來看，那一疊信不但沒有變矮，還比早上高了一個手掌。\n\n到了晚上，三個人發燒，臉紅得像爐子。你叫他們回家躺著。其中一個不肯走，說他只是有一點冷，你把他的筆拿走，他才站起來。剩下五個人，又抄了二十封。第二天早上你一數，桌上變成兩百四十封。抄得沒有來得快。\n\n「那就多找一些人來幫忙嘛。」幼龍說。\n\n「他找過。」賽勒斯說，「他叫學徒來代抄。學徒們很高興，寫得很用力。他拿來一看，有一張把『三斗』寫成『三升』，有一張漏了日期。他沒有罵人，只是每一張都自己重寫一遍。算下來，比他一個人抄還要慢。他就叫學徒去撒沙，去看門，去睡覺。」\n\n「那他自己有沒有睡覺？」\n\n賽勒斯沒有回答，繼續往下說。\n\n一月六日，城門口擠滿了避雪的人。名字要有人寫，沒有名字，就發不了棉被。來借人的士兵鬍子上都結了冰，他說不用多，兩個就好。你讓兩個人跟他去了。那天晚上，三個人抄了二十七封。你算過，每個人九封，一封也沒有出錯。可是門口又搬進來兩大籃。搬信的人走路很小聲，把籃子放下就走，好像怕你看見他。\n\n「那個人吃飯了沒有？」幼龍又問。\n\n「信很高。」賽勒斯說，「到了那天晚上，桌上一共三百封。坐著的時候，看不見對面的人，只看得見他的筆在動。」\n\n「我問的是，他吃飯了沒有。」\n\n賽勒斯好像沒有聽見。他伸出手，在桌面上比了一個高度，比到自己的下巴。諾拉看著那隻手，把自己的下巴也抬高了一點。\n\n坐在那裡，她只看得見賽勒斯的頭髮。",
+      "glossary": [
+        {
+          "word": "名冊",
+          "meaning": "寫著很多人名字的簿子"
+        },
+        {
+          "word": "代抄",
+          "meaning": "替別人抄"
+        },
+        {
+          "word": "三斗",
+          "meaning": "斗和升都是量米的單位，一斗是十升"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "賽勒斯從桌上拿了三張空白的紙，摺一摺，在你面前排成一排。",
+      "en": "He puts three papers in front of you. They are three letters.",
+      "listen": "three",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "這是第三天晚上，同時送來的三封。他只有一雙手。你先抄哪一封？",
+      "en": "These three came at the same time. Which one do you copy first?",
+      "listen": "copy",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "第一封，北門藥鋪問退燒的藥方，十七個人在等。第二封，城門口的名冊，三百一十二個名字，沒有核對，就不能發床位。第三封，軍令，糧車今晚要改走南門。你先抄……",
+      "options": [
+        {
+          "text": "退燒的藥方。十七個人還在發燒。",
+          "next": "d11",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "first-medicine"
+            }
+          ]
+        },
+        {
+          "text": "城門口的名冊。天這麼冷，三百多人沒有地方睡。",
+          "next": "d12",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "first-names"
+            }
+          ]
+        },
+        {
+          "text": "糧車的軍令。車子已經要出發了。",
+          "next": "d13",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "first-order"
+            }
+          ]
+        }
+      ]
+    },
+    "d11": {
+      "type": "narration",
+      "text": "你抄好藥方，才過一刻鐘。這時候有人來敲門，是城門口的人，肩膀上都是雪，問名冊好了沒有。後面又有人敲門，說糧車等不到軍令，已經照原來的路走了。你手上的墨還沒有乾。",
+      "en": "The medicine is ready. But people outside are still cold, and the wagons are gone.",
+      "listen": "medicine",
+      "next": "d02"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "三百一十二個名字，你抄了大半夜。抄到一百多個的時候，有人來敲門，說北門又多了四個發燒的。後面又有人敲門，說糧車等不到軍令，已經照原來的路走了。你手上的墨還沒有乾。",
+      "en": "The names take half the night. More people get sick, and the wagons are gone.",
+      "listen": "names",
+      "next": "d02"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "軍令很短，一下子就抄好了，糧車改走南門。這時候有人來敲門，是藥鋪的學徒，邊哭邊問藥方好了沒有。後面還有一個，肩膀上都是雪，問名冊好了沒有。你手上的墨還沒有乾。",
+      "en": "The order is short and quick. But two people are crying at your door.",
+      "listen": "crying",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "這樣不公平！先抄哪一封，都有人在等。",
+      "en": "That is not fair! Somebody always has to wait.",
+      "listen": "wait",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "對。三天裡，每一次都是這樣。後來他不選了，拿到哪一封，就抄哪一封。",
+      "en": "Yes. So he stopped choosing. He just took the next letter.",
+      "listen": "choosing",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "第三天晚上的雨",
+      "text": "一月七日，下起大雨。\n\n有一個人送信出去，路斷了，回不來。桌子邊只剩下兩支筆，你的，還有你旁邊那個人的。他的筆尖開叉了，寫一筆就沙沙地響。你聽著那個聲音，知道他還醒著，你也就不敢睡。\n\n你抄一封，門外的人就遞進來一封。你抄得再快，桌上永遠是三百封，一封也沒有少。後來你不去看那一疊了，只看手上這一張。\n\n有一封信，是一個母親寫的，問她的兒子在不在避雪的名冊上。你把她兒子的名字記住了，後來抄到名冊，就一直在找。一頁二十個名字，十六頁，有幾個字被雪水弄糊了，你就把紙拿到蠟燭旁邊，一筆一筆地認。你沒有找到。你又從頭找了一遍，還是沒有。下一封，是問棉被的。再下一封，是問棺材的。\n\n從那以後，每拆開一封，你都先吸一口氣。\n\n半夜，藥鋪送來一壺熱湯，放在桌角，白煙一直往上冒。你說，抄完這一封就喝。抄完這一封，你又說，再一封。等你想起來，壺已經涼了，上面結了一層油。\n\n你的手指頭凍成紫色的，筆握久了，放不開。你就讓它握著，反正等一下還要用。\n\n外面的雨打在屋頂上，聲音很大。你旁邊的人忽然說：「這個月的紙，比上個月滑。」你說：「是。」整個晚上，你們只說了這兩句話，還有很多次「再一封」。\n\n「他到底吃飯了沒有？」\n\n這是幼龍第三次問了。賽勒斯終於停下來，很認真地想。\n\n「吃了。」他說，「廚房每一餐都送派來。他一邊抄，一邊吃，吃的時候都冷了。三天，一共十一個。」他自己好像也有點驚訝，「洋蔥的。第七個，餡是壞的，他也吃下去了。」\n\n漢娜剛好提著派站在門口。她低頭看看手上那一籃，轉身走出去，把派拿回爐子上，重新熱過。",
+      "glossary": [
+        {
+          "word": "避雪",
+          "meaning": "躲開大雪，找安全的地方住"
+        }
+      ],
+      "next": "d04a"
+    },
+    "d04a": {
+      "type": "narration",
+      "text": "（十一個派！我那天聽完就在算，換成是我，三天可以吃四十個。可是全都是冷的，還有一個壞掉，我大概也吃不下。）",
+      "en": "Eleven cold pies in three days! I could eat forty. But not cold ones.",
+      "listen": "cold",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那他為什麼不多找幾個人抄？",
+      "en": "Why didn't he ask more people to copy?",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "這個問題，賽勒斯想了很久。窗子外面，漢娜在重新熱派，蓓卡在井邊洗筆。水滴下來的聲音，聽得一清二楚。",
+      "en": "Cyrus thinks for a long time. The room is very quiet.",
+      "listen": "quiet",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "……別人會抄錯。",
+      "en": "Other people make mistakes.",
+      "next": "d06b"
+    },
+    "d06b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你剛才說，學徒寫錯了兩張。那他們寫對了幾張？",
+      "en": "Two papers were wrong. How many papers were right?",
+      "listen": "right",
+      "next": "d06c"
+    },
+    "d06c": {
+      "type": "narration",
+      "text": "賽勒斯張開嘴，又閉上了。他把兩隻手翻過來，看著手心，好像答案寫在那裡。「我不知道。」他說，「那個人……沒有數。他只記得錯的那兩張。」",
+      "en": "\"I don't know,\" he says. \"He only remembers the two wrong ones.\"",
+      "listen": "remembers",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "他說完，自己先不說話了。諾拉低著頭，看著桌上的蠟圈。安瑟坐在門邊，兩隻手疊在一起，還是抖。屋子裡的人都聽見了這句話，沒有一個人接下去。",
+      "en": "Nobody answers him. Nora looks down at the desk.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "諾拉把聽到的記在紙上，順序有一點亂。請你幫她排好，那三天桌子旁邊的人是怎麼變少的。",
+      "items": [
+        "八個人坐下來抄，桌上有一百五十封",
+        "三個人發燒，回家躺著",
+        "兩個人去城門口，替避雪的人寫名字",
+        "送信出去的人，路斷了，回不來",
+        "桌子旁邊只剩下兩支筆",
+        "第四天早上，又送來一封信，只有九個字"
+      ],
+      "explanation": "第一夜三個人發燒，八個剩五個；第二夜兩個人去城門口，剩三個；第三夜送信的人回不來，剩兩個。最後那封九個字的信，是第四天天亮才到的。人一直變少，信一直變多。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "第四天早上，又來了一封，九個字。那個人抄完，數了一遍，就趴在桌上睡著了。……故事講完了。",
+      "en": "Then one more letter came. He copied it, and he fell asleep. The end.",
+      "listen": "asleep",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "branch",
+      "if": {
+        "flag": "letter-with-cyrus"
+      },
+      "then": "d10a",
+      "else": "d10b"
+    },
+    "d10a": {
+      "type": "narration",
+      "text": "他從袍子裡拿出一個布包，放在膝蓋上，兩隻手環著它。你認得那塊布，包的是那封急信的原件。他抱著它的樣子，好像抱著一個睡著的人，怕走太快會把他吵醒。",
+      "en": "He holds a small bundle on his knees. The old letter is inside.",
+      "listen": "holds",
+      "next": "e01"
+    },
+    "d10b": {
+      "type": "narration",
+      "text": "他請諾拉把那封急信拿來，讓他看一會兒。諾拉用布包好，交給他。他沒有打開，放在膝蓋上，兩隻手環著它，好像抱著一個睡著的人，怕走太快會把他吵醒。",
+      "en": "He asks for the old letter. He holds it on his knees.",
+      "listen": "holds",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "安瑟一直沒有說話。等賽勒斯去換靴子，他把你和諾拉叫到讀書架旁邊，從懷裡摸出一張紙。字歪歪扭扭的，寫了一個早上。「那幾個暗暝，我也在。」他說，「我寫的是我記得的。你們放在一起看看。」",
+      "en": "\"I was there too,\" says Ansel. \"I wrote down what I remember.\"",
+      "listen": "remember",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "同一夜，兩個人說",
+      "text": "【左邊：賽勒斯講的，諾拉記】\n\n有一個抄寫的人。他桌上最多的時候，有三百封信。\n三夜，一共抄出去八十三封。第四天早上，又一封。\n那個人自己，抄了三十二封。\n最後一夜，下大雨。那時候還有四個人。\n換蠟燭的時候，有人說，手會冷，要不要烤一烤。那個人說不用。\n撒沙的人站得很好，不擋光。\n夜裡有湯。湯涼了。\n天亮以後的事，他只記得自己很高興，因為信很短。\n\n【右邊：安瑟寫的，字很歪，諾拉重抄】\n\n我是葉子。我坐在鵝毛筆旁邊。\n桌上最多的時候，三百封，跟他說的一樣。\n最後一夜，下大雨。那時候只剩兩個人。\n我抄了十八封，他也抄了十八封。我的比他的醜。\n換蠟燭的時候，我說，手會冷，要不要烤一烤。他說不用，他不冷。其實他的手指頭都紫了。\n夜裡，藥鋪送來一壺熱湯。我想喝，他說，抄完這一封。每一封抄完，他都這樣說。\n第三十六封抄完，蠟燭滅了，我趴下去，心裡想，我只睡一下子。\n他有沒有叫我，我不知道。\n要是他叫了，我又沒有起來，請你們告訴我。\n\n【最底下，諾拉寫的一行】\n\n兩張紙放在一起，差一件事：一個人說四個，一個人說兩個。",
+      "questions": [
+        {
+          "id": "m5-three-hundred-p01-1",
+          "level": "retrieve",
+          "prompt": "最後一夜，安瑟和賽勒斯各抄了幾封？",
+          "choices": [
+            "賽勒斯三十二封，安瑟十八封",
+            "兩個人合起來抄了三十二封",
+            "兩個人各抄了十八封",
+            "賽勒斯抄得比安瑟多四封"
+          ],
+          "answer": 2,
+          "explanation": "安瑟寫：「我抄了十八封，他也抄了十八封。」三十二封是那個人三夜加上第四天早上的總數，不是一夜的。"
+        },
+        {
+          "id": "m5-three-hundred-p01-2",
+          "level": "infer",
+          "prompt": "為什麼一個人說「四個」，一個人說「兩個」？最有可能的是……",
+          "choices": [
+            "安瑟只算抄信的，他把撒沙和看門的也算進去",
+            "賽勒斯太累了，把安瑟一個人看成了三個",
+            "安瑟趴著睡著了，沒有看到後來進來的人",
+            "賽勒斯不想讓人知道，那一夜只剩兩個人"
+          ],
+          "answer": 0,
+          "explanation": "左邊特別提到「撒沙的人站得很好，不擋光」。桌子旁邊拿筆的只有兩個，再加上撒沙的學徒和在門口數字數的學徒，就是四個。兩個人都沒有說錯，只是算的人不一樣。"
+        },
+        {
+          "id": "m5-three-hundred-p01-3",
+          "level": "interpret",
+          "prompt": "安瑟最後寫：「要是他叫了，我又沒有起來，請你們告訴我。」他心裡最在意什麼？",
+          "choices": [
+            "他想知道那壺熱湯後來是誰喝掉的",
+            "他怕自己那時候沒有醒來，沒有幫到忙",
+            "他覺得賽勒斯不該讓他睡在桌子上",
+            "他想證明自己抄得比賽勒斯還要多"
+          ],
+          "answer": 1,
+          "explanation": "他寫「我只睡一下子」，又寫「他有沒有叫我，我不知道」。急信就是在他睡著以後送到的。十六年了，他一直在想，那時候要是他醒著，會不會不一樣。"
+        },
+        {
+          "id": "m5-three-hundred-p01-4",
+          "level": "evaluate",
+          "prompt": "想知道那一夜到底發生了什麼事，最好怎麼用這兩張紙？",
+          "choices": [
+            "只看左邊，因為他是大書記，記得最準",
+            "只看右邊，因為安瑟連自己寫得醜都說",
+            "兩張都不要，因為他們說的人數不一樣",
+            "兩張放在一起，再拿值夜表和蠟燭帳來對"
+          ],
+          "answer": 3,
+          "explanation": "兩張各有對方沒有寫的事：左邊記得撒沙的人，右邊記得手指凍紫。人數不一樣，反而讓我們想清楚各自算了誰。再拿當年的簿子來對，才知道哪些事是確定的。"
+        }
+      ],
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "芙莉是最後一個看完的。她用手指摸著「站得很好，不擋光」那一行。「他記得我。」她說，「我一直以為，他沒有看見有人站在那裡。」她把紙摺好，過了一會兒又打開，還給諾拉。",
+      "en": "\"He remembers me,\" says Flory. \"I thought he never saw me.\"",
+      "listen": "remembers",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "還有一件事我想不通。軍令是要給軍隊的，為什麼要先送到書塔來抄？",
+      "en": "Why did the army's orders go to our tower first?",
+      "listen": "tower",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "安瑟指指第二個書架。蓋章簿的封面裡面，那張公文背後，還黏著第二頁。上次你們急著看信，沒有翻過來。你把它念出來。",
+      "en": "There is one more page at the back. Read it to us.",
+      "listen": "page",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "公文的第二頁",
+      "text": "四百零五年八月　書塔發給各處\n\n各處來往的文書，以後全部先送書塔核對。\n一、藥方。照舊。\n二、契約。照舊。\n三、各地自己寫的簿子。送來核對，核對完畢，即刻奉還。\n四、路名。照路塔的總表抄寫，不得自己加寫。\n五、軍令。原來由各營自己抄寫，今年春天，南營把「守北門」抄成「守此門」，兩百人守錯了門，站了一整夜。自今日起，所有軍令先送書塔，由書塔抄寫，再發出去。\n\n以上五項，錯一字，由書塔負責。\n大書記　賽勒斯\n\n（第五項旁邊，有人用很細的筆寫了一行小字，是南營隊長的字。）\n多謝大書記。弟兄們的腳都凍傷了三個。這樣很好，以後我們不用自己抄了。\n\n（再旁邊，另一種墨，日子是四百一十二年十二月。）\n軍令今天等了六個時辰。可不可以先送一份給我們，再送書塔？\n\n（沒有回條。）",
+      "glossary": [
+        {
+          "word": "各營",
+          "meaning": "軍隊駐紮的各個地方"
+        },
+        {
+          "word": "不得",
+          "meaning": "不可以"
+        },
+        {
+          "word": "弟兄",
+          "meaning": "軍隊裡的同伴"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-three-hundred-p02-1",
+          "level": "retrieve",
+          "prompt": "四百零五年以前，軍令是誰抄的？",
+          "choices": [
+            "路塔的人",
+            "各營自己抄",
+            "書塔的學徒",
+            "送信的信使"
+          ],
+          "answer": 1,
+          "explanation": "第五項寫著：「原來由各營自己抄寫。」是因為南營抄錯了門，才改成全部先送書塔。"
+        },
+        {
+          "id": "m5-three-hundred-p02-2",
+          "level": "interpret",
+          "prompt": "南營隊長在旁邊寫了「多謝大書記」。他為什麼要謝他？",
+          "choices": [
+            "有書塔核對，他的人不會再守錯門",
+            "書塔送了新鞋子給腳凍傷的弟兄",
+            "大書記替他們守了一整夜的北門",
+            "他的人都不識字，本來就不會抄"
+          ],
+          "answer": 0,
+          "explanation": "南營把「守北門」抄成「守此門」，兩百人白站一夜，三個人凍傷了腳。以後由書塔抄，就不會再出這種錯，所以他說「這樣很好」。"
+        },
+        {
+          "id": "m5-three-hundred-p02-3",
+          "level": "evaluate",
+          "prompt": "把前後兩行小字放在一起看，這條規矩怎麼樣？",
+          "choices": [
+            "一開始就不該訂，因為軍隊本來抄得很好",
+            "一直都很好，因為書塔從來沒有抄慢過",
+            "平常幫了忙，信一多，就全部卡在一張桌子上",
+            "到底好不好，要看南營隊長那天的心情"
+          ],
+          "answer": 2,
+          "explanation": "四百零五年，規矩讓人不再守錯門。四百一十二年冬天，信太多了，軍令一等就是六個時辰，隊長才問可不可以「先送一份給我們」。同一條規矩，平常幫忙，忙不過來的時候就變慢。"
+        }
+      ],
+      "next": "e04b"
+    },
+    "e04b": {
+      "type": "narration",
+      "text": "念到南營守錯門那一段，幼龍笑了出來，兩百個人站在一扇沒有人要進來的門前面，站了一整夜。念到最後一行小字，牠不笑了。「六個時辰，」牠說，「太陽都從這邊走到那邊了。」",
+      "en": "Two hundred men stood at the wrong door all night. Dragon laughs. Then he stops.",
+      "listen": "wrong",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那要是那封急信可以直接送給軍隊，就不會經過那張桌子了？",
+      "en": "What if that letter went to the army first?",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "沒有人說話。諾拉把公文黏回去，黏了兩次才黏平。她在點書紙上寫：「四百零五年，加了軍令。」只寫了這一行。她說，剩下的是她自己想的，想的事不可以寫進去。",
+      "en": "Nora writes only one line. The rest is only what she thinks.",
+      "listen": "line",
+      "next": "s01"
+    },
+    "s01": {
+      "type": "testify",
+      "speaker": "cyrus",
+      "prompt": "賽勒斯換好鞋子回來，聽見你們在說那個抄寫的人。他說了四句話，有兩句跟你們讀到的對不起來。請拿出證據。",
+      "claims": [
+        {
+          "text": "那三天，桌上最多的時候，有三百封信。"
+        },
+        {
+          "text": "那個人一個人就夠了，本來也用不著別人。",
+          "evidence": "leaf",
+          "reply": "……十八封。是，一半是他抄的。那一夜要是沒有他，天亮的時候還抄不完。"
+        },
+        {
+          "text": "軍令一向都是書塔抄的，從來就是這樣。",
+          "evidence": "army",
+          "reply": "四百零五年。……是，那一條，是後來才加的。"
+        },
+        {
+          "text": "最後那一封信很短，只有九個字。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "leaf",
+          "title": "安瑟寫的那一張",
+          "quote": "我抄了十八封，他也抄了十八封。"
+        },
+        {
+          "id": "soup",
+          "title": "安瑟寫的那一張，中間",
+          "quote": "夜裡，藥鋪送來一壺熱湯。"
+        },
+        {
+          "id": "army",
+          "title": "公文的第五項",
+          "quote": "原來由各營自己抄寫，今年春天，南營把「守北門」抄成「守此門」"
+        },
+        {
+          "id": "long",
+          "title": "公文邊上的小字",
+          "quote": "軍令今天等了六個時辰。"
+        }
+      ],
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "那天傍晚，賽勒斯又坐到井邊去了。那個布包還在他的膝蓋上。你走過去，有一句話已經到了嘴邊：那個抄寫的人，就是您。",
+      "en": "You want to say it. That man in the story is you.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "narration",
+      "text": "他抬頭看你，兩隻手把布包圈緊了一點。你忽然想起去年，自己也講過一次「有一個人」的故事，也很怕有人說：那個人就是你。你把那句話吞了回去。",
+      "en": "He looks up at you. You close your mouth. You do not say it.",
+      "listen": "close",
+      "next": "ch02"
+    },
+    "ch02": {
+      "type": "choice",
+      "prompt": "你在井邊坐下來。你要跟他說什麼？",
+      "options": [
+        {
+          "text": "「那個人後來，有沒有好好睡一覺？」",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "did-he-sleep"
+            }
+          ]
+        },
+        {
+          "text": "什麼也不說，把漢娜熱好的派分他一半。",
+          "next": "h01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "half-a-pie"
+            }
+          ]
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "text": "賽勒斯沒有想到你會問這個。「沒有。」過了很久他才說，「他每年春天都到一個地方坐一夜，坐到蠟燭燒完。十六年了，都沒有睡著。」他看看抄寫室的窗子，諾拉正在裡面收椅子。",
+      "en": "\"No,\" says Cyrus. \"He sits by a candle every spring. He cannot sleep.\"",
+      "listen": "candle",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "「不過昨天夜裡，」他又說，「他在馬車上睡著了。睡了三個時辰。」幼龍很高興，說那就好，睡著了就不會餓。那天晚上，貝絲經過樓上那間小房間，聽見裡面有打呼的聲音，趕快把腳步放輕。",
+      "en": "\"But last night he slept in the wagon,\" he says. That is good news.",
+      "listen": "slept",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "ending",
+      "endingId": "did-he-sleep",
+      "title": "故事裡的那個人，睡著了三個時辰",
+      "entry": "賽勒斯看見掛在牆上的舊回條，自己坐下來，講了一個抄寫的人。桌上三百封信，八個人剩兩個，那個人不讓別人抄，因為別人會抄錯。安瑟也寫了一張，兩個人只差一件事，一個說四個人，一個說兩個人。我本來想說那個人就是您，看他抱著那個布包，就沒有說。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    },
+    "h01": {
+      "type": "narration",
+      "text": "派還燙手。賽勒斯接過去，先吹了吹，才咬一口。咬完，他低頭看著那半個派，看了好久。「第十二個。」他說。你沒有聽懂，他也沒有解釋。後來你算了一下，那三天，他們送來的是十一個。",
+      "en": "The pie is hot. \"Number twelve,\" says Cyrus. You do not understand.",
+      "listen": "twelve",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "narration",
+      "text": "他把那半個吃完了，連掉在布上的碎屑都撿起來吃。幼龍問他好不好吃，他說：「是熱的。」第二天，漢娜送派來的時候，多包了一條厚毛巾，從籃子底下包到上面，一路上都沒有涼掉。",
+      "en": "\"It is hot,\" he says. He eats every bit of it.",
+      "listen": "hot",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "ending",
+      "endingId": "half-a-pie",
+      "title": "賽勒斯吃到一個熱的派",
+      "entry": "那年冬天，桌上堆了三百封信，八個人剩兩個。賽勒斯說那個抄寫的人不敢讓別人抄，三天吃了十一個冷掉的派。安瑟也寫了一張，兩張放在一起，才知道撒沙的芙莉他一直記得。我本來想說那個人就是您，後來沒有說，把漢娜剛熱好的派分他一半。他說，是第十二個。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}
