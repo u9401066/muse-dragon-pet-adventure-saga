@@ -1,0 +1,61 @@
+{
+  "chapterId": "ch-g6-whose-order",
+  "title": "羅德問是誰下的令",
+  "curriculum": [
+    "數 N-6-7",
+    "國 Ca-III-2"
+  ],
+  "status": "draft",
+  "gradeBand": [
+    6,
+    7
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "cast": {
+    "rhodes": "羅德",
+    "hagen": "哈根"
+  },
+  "startNode": "t01",
+  "nodes": {
+    "t01": {
+      "type": "narration",
+      "text": "木欄上綁著紅繩，牌子寫著：「前方封閉。」日期是十年前，繩子卻是新的。守路的人說，他也不知道為什麼，每年春天都會收到一張一樣的命令。",
+      "en": "The road is closed. No one knows why.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "寫得很清楚。站名、日期、要帶走的東西，一樣也沒有漏。……這是誰下的令？",
+      "en": "This is a clear order. Who gave it?",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "是您。",
+      "en": "You did, sir.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "牆邊排著十四雙靴子，鞋帶都繫好了。哈根站直，把十四個名字念了一遍。羅德也站得很直，聽到最後一個，說：「再念一次。」",
+      "en": "Hagen reads fourteen names. \"Again,\" says Rhodes.",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "say-it-again",
+      "title": "羅德請哈根再念一次",
+      "entry": "我把撤哨令拿給羅德看，他問我，這是誰下的令。哈根說，是您。他一點也想不起來。我準備了好多話要問他，一句也用不上。哈根念了十四個沒有回來的名字，他說，再念一次。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

@@ -294,13 +294,13 @@ describe('smoke：任務指引', () => {
   });
   test('五卷接著讀：上一卷讀完才翻得到下一卷，設定改回來也不會漏看', () => {
     const base = zones.find((z) => z.id === 'millstone')!, four = { ...base, id: 'four', grade: 4, story: 'ch-g4-x' } as Zone, seven = { ...base, id: 'seven', grade: 7, story: 'ch-g7-x' } as Zone;
-    const all = [...route(3), four, seven], p = structuredClone(defaultSave('測', 3).progress);
+    const two = route(3).filter((z) => z.home || z.grade === 3 || z.grade === 5), all = [...two, four, seven], p = structuredClone(defaultSave('測', 3).progress);
     expect(turnTo(all, p, 3)).toBe(3); p.flags.push('volume-3'); expect(turnTo(all, p, 3)).toBeUndefined();
     expect([sealed(four, p), closedTo(four, p), sealed(seven, p)]).toEqual([true, true, true]);
     p.flags.push('part-three-read-3');
     expect(turnTo(all, p, 3)).toBe(4); expect([sealed(four, p), sealed(seven, p)]).toEqual([false, true]);
-    expect(turnTo(route(3), p, 3)).toBeUndefined(); // 下一卷還沒寫好，就留在這一卷
-    expect(volumeOf(route(3), 4)).toBe(3); expect(volumeOf(all, 4)).toBe(4);
+    expect(turnTo(two, p, 3)).toBeUndefined(); // 下一卷還沒寫好，就留在這一卷
+    expect(volumeOf(two, 4)).toBe(3); expect(volumeOf(all, 4)).toBe(4);
     // 從第三卷開始讀的人，往前讀第二卷要先把第三卷讀完
     p.flags = ['volume-5', 'part-three-read-5']; expect([sealed(four, p), sealed(seven, p)]).toEqual([false, true]);
   });
