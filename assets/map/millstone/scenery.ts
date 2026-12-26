@@ -1,9 +1,6 @@
 import { vistas } from '../horizon/vista.ts';
 import { standKeys } from '../errands/stands.ts';
-import academy from './academy.webp';
-import candles from './candles.webp';
-import herbs from './herbs.webp';
-import beacon from './beacon.webp';
+import { cityFiles, cityPoints, cityClues } from '../old-city/sheets.ts';
 import fisher from './fisher.webp';
 import shipyard from './shipyard.webp';
 import quayinn from './quayinn.webp';
@@ -51,10 +48,7 @@ import roots from './roots.webp';
 import type { Sheet } from '../../../src/ui/world/props.ts';
 
 const files = {
-  academy,
-  candles,
-  herbs,
-  beacon,
+  ...cityFiles,
   fisher,
   shipyard,
   quayinn,
@@ -129,8 +123,20 @@ export const towns: Record<string, Town> = {
     edges: ['lily', 'fern', 'tea', 'reed'], extras: [...banks, 'bridge', 'leopard-cat', 'night-heron', 'grain', 'logs'],
   },
   everlight: {
-    houses: { tower: 'beacon', school: 'academy', 'shop-house': 'candles', 'herb-house': 'herbs' },
-    trees: ['cypress', 'camphor', 'rain-tree'], rock: 'crag', ledges: ['marble'], edges: ['tea', 'lily'], extras: ['pots'],
+    houses: {
+      tower: 'beacon', palace: 'palace', 'round-ruin': 'round', roofless: 'roofless', 'twin-castle': 'twin',
+      'ivy-castle': 'ivy', 'bone-wall': 'wall', pillars: 'columns', school: 'academy', 'shop-house': 'candles',
+      'my-house': 'home', bakery: 'bakery', 'herb-house': 'herbs',
+    },
+    trees: ['cypress', 'camphor', 'rain-tree'], rock: 'crag', ledges: ['marble'], edges: ['tea', 'lily'], extras: ['pots', 'hall', 'paving'],
+  },
+  'everlight-tower': {
+    houses: { 'palace-7': 'palace', 'ever-tower': 'beacon', 'court-school': 'academy', 'candle-shop7': 'candles', 'bread-shop7': 'bakery' },
+    trees: ['cypress', 'camphor'], edges: ['tea', 'lily'], extras: ['paving'],
+  },
+  'tower-square': {
+    houses: { 'palace-7': 'palace', 'last-tower': 'beacon', 'last-school': 'academy', 'last-candle-shop': 'candles', 'last-bread-shop': 'bakery' },
+    trees: ['cypress', 'camphor'], edges: ['tea', 'lily'], extras: ['paving'],
   },
   'three-lamps-harbor': {
     houses: { 'net-house': 'fisher', 'boat-shed': 'shipyard', inn: 'quayinn' },
@@ -166,9 +172,8 @@ const points: Partial<Record<Art, Partial<Sheet>>> = {
   mill: { foot:.943, chimney:[16,156], windows:[[-56,40],[8,40],[-15,109]] },
   rose: { foot:.942, chimney:[-37,136], windows:[[-37,43],[38,43],[3,89]] },
   vacant: { foot:.94 }, school: { foot:.938, windows:[[-39,37],[39,37]] },
-  beacon: { scale:.88, fire:[0,265,80] }, academy: { scale:.43 },
-  candles: { scale:.47, windows:[[-35,35],[0,89]], chimney:[-41,145] },
-  herbs: { scale:.44, chimney:[43,127] }, fisher: { scale:.45 },
+  ...cityPoints,
+  fisher: { scale:.45 },
   shipyard: { scale:.44 }, quayinn: { scale:.4, windows:[[-46,27],[48,27]], chimney:[-28,114] },
   cottage: { scale:.46, windows:[[-35,35]] }, dome: { scale:.45,windows:[[-44,30]] },
   stores: { scale:.39 }, binder: { scale:.51,windows:[[-38,41]] },
@@ -177,4 +182,5 @@ const points: Partial<Record<Art, Partial<Sheet>>> = {
 export const scenerySheets: Record<string, Sheet> = Object.fromEntries(
   Object.entries(files).map(([id, url]) => ['town-' + id, { url, ...points[id as Art] }])
 );
+Object.assign(scenerySheets, cityClues);
 for (const [id, [url]] of Object.entries(vistas)) scenerySheets['town-sky-' + id] = { url };
