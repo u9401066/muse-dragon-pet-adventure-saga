@@ -201,3 +201,31 @@
 | 全國法規資料庫《消費者保護法》第 43、44 條 | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0170001 | 先向店家申訴，再找消保官，最後申請調解 |
 | 全國法規資料庫《兒童權利公約》 | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=Y0000062 | 兒童的權利 |
 | 經濟部地質調查及礦業管理中心「地方特色地質網：離島」 | https://twgeoref.gsmma.gov.tw/GeoWeb/cp.do?kt=2748 | 各離島的位置與成因 |
+
+### 知識卡
+
+四、六年級與國一的自然、社會各加了一到兩類「特徵卡」。每一類的 `source` 欄也寫了出處；來源沒講、或說法不一的特徵一律填「不確定」，不會拿來出題。
+
+| 名稱 | 連結 | 核對什麼 |
+|---|---|---|
+| 農業知識入口網「水生植物主題館」 | https://kmweb.moa.gov.tw/subject/subject.php?id=16865 、https://kmweb.moa.gov.tw/subject/subject.php?id=16866 | 挺水、浮葉、沉水、漂浮的分法；荷花、睡蓮、布袋蓮、大萍是外來種 |
+| 農業知識入口網〈臺灣水生植物〉 | https://kmweb.moa.gov.tw/theme_data.php?theme=news&sub_theme=variety&id=54306 | 臺灣萍蓬草、青萍、槐葉蘋的生活方式 |
+| 林業試驗所〈臺灣的原生種：臺灣萍蓬草〉、臺北植物園「芡」 | https://www.tfri.gov.tw/News_Content.aspx?n=7747&s=1902 、https://tpbg.tfri.gov.tw/mobile/plant.php?rid=666 | 萍蓬草是原生種（不再寫特有種）、芡實的葉與花 |
+| 國立自然科學博物館館訊第 289 期、臺南區農業改良場〈菱角栽培〉 | https://libknowledge.nmns.edu.tw/nmns/lib/PDF/100/289/a-2.pdf 、https://book.tndais.gov.tw/Brochure/tech79.htm | 漂浮的蕨類、菱角葉柄的氣囊 |
+| 國立自然科學博物館昆蟲展示與學習手冊、農業知識入口網 | http://web2.nmns.edu.tw/Exhibits/88/Bug/bugcolor1-2.html 、https://dobug.nmns.edu.tw/repos/4/data/files/C02-008.pdf 、https://kmweb.moa.gov.tw/subject/subject.php?id=7719 、https://kmweb.moa.gov.tw/subject/subject.php?id=65701 | 昆蟲的口器、有沒有蛹 |
+| 科技大觀園〈動物的變態〉 | https://scitechvista.nat.gov.tw/Article/C000009/detail?ID=8f06be38-ab83-41f7-964f-23041238f1be | 昆蟲與兩生類的變態 |
+| 農業部《陸域保育類野生動物名錄》修正對照表 | https://www.moa.gov.tw/redirect_files.php?id=25681 | 哪些動物是保育類 |
+| 臺北市立動物園動物圖鑑、林業及自然保育署保育專題與山林悠遊網 | https://www.zoo.gov.taipei/ 、https://conservation.forest.gov.tw/File.aspx?fno=61732 、https://conservation.forest.gov.tw/File.aspx?fno=61736 、https://recreation.forest.gov.tw/Forest/RA?typ_id=0200002 | 特有種（攀蜥、樹蛙、藍鵲、帝雉、獼猴） |
+| 臺北市生物多樣性資料庫「外來種」 | https://biodiv.gov.taipei/BiodivIntro/ExoticSpecies | 外來動物 |
+| 中央氣象署數位科普網 | https://edu.cwa.gov.tw/PopularScience/wt/wt_7.html 、https://edu.cwa.gov.tw/PopularScience/wt/wt_37.html | 雨量筒、風速計、風向計（箭頭指向風吹來的方向） |
+| 國立科學工藝博物館「生命科學概念」、臺大科學教育發展中心〈棘皮動物門〉 | https://biotech.nstm.gov.tw/LifeScienceConcept/BeginningC/Beginning04.htm 、https://highscope.ch.ntu.edu.tw/wordpress/?p=59299 | 動物的分門與特徵 |
+| 雪霸國家公園「臺灣櫻花鉤吻鮭」、水產試驗所、科技大觀園〈探索海洋生物〉 | https://salmon.spnp.gov.tw/fish-fishfile-intro04.html 、https://www.tfrin.gov.tw/theme_data.php?theme=epaper_data&sub_theme=G&id=418 、https://scitechvista.nat.gov.tw/Article/C000003/detail?ID=8e8a59c9-a4fa-4af9-9ca4-2e7b218d86d8 | 魚和海膽的體外受精與變態 |
+| 海洋委員會《海龜保育計畫》、教育百科「鴨嘴獸」 | https://www.oca.gov.tw/userfiles/A47020000A/files/1130524%E6%B5%B7%E9%BE%9C%E4%BF%9D%E8%82%B2%E8%A8%88%E7%95%AB(%E6%A0%B8%E5%AE%9A%E7%89%88).pdf 、https://pedia.cloud.edu.tw/Entry/Detail/?title=鴨嘴獸 | 綠蠵龜上岸產卵、鴨嘴獸卵生又哺乳 |
+| 交通部觀光署景點介紹 | https://www.taiwan.net.tw/ | 二沙灣砲臺、安平古堡、艋舺與鹿港龍山寺、彰化與臺南孔子廟的位置與年代 |
+| 國家文化記憶庫、國家文化資產網 | https://tcmb.culture.tw/ 、https://nchdb.boch.gov.tw/ | 紅毛城、北門、朝天宮、霧峰林家、臺中火車站等的年代與用途 |
+| 臺南市、桃園市、高雄市、澎湖縣的文化局資料 | https://historic.tainan.gov.tw/ 、https://culture.tycg.gov.tw/ 、https://www.penghu.gov.tw/ebook/07/files/basic-html/page14.html | 億載金城、赤嵌樓、李騰芳古宅、鳳山縣舊城、澎湖天后宮、西嶼西臺 |
+| 外交部「國家與地區」 | https://www.mofa.gov.tw/CountryAreaInfo.aspx?casn=5&n=5&sms=33 | 二十八國的位置、語言與人口（2026-12-26 查閱） |
+| 經濟部地質調查及礦業管理中心「地方特色地質網：離島」與地質新聞 | https://twgeoref.gsmma.gov.tw/GeoWeb/cp.do?kt=2748 、https://twgeoref.gsmma.gov.tw/GipOpenWeb/wSite/ct?xItem=148205&ctNode=1407&mp=6 | 離島的成因、龜山島是活火山 |
+| 蘭陽博物館〈龜山社島社區〉 | https://www.lym.gov.tw/ch/education/learning-source/Community-Tour-Guide/ | 龜山島居民遷到本島 |
+| 交通部《交通年鑑》112 年民用航空篇 | https://www.motc.gov.tw/ch/app/yearbook/doc?id=21&year=112&module=directory&detailNo=2&serno=10031&type=s | 哪些離島有載客的機場 |
+| 水利署「中央管及跨省市河川基本資料」、「讓我們看河去」 | https://www.wra.gov.tw/cp.aspx?n=3164 、https://www.wra.gov.tw/cp.aspx?n=3291 | 十四條河的長度、流域面積、發源地與出海口 |
