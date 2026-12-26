@@ -4576,6 +4576,15 @@
 - 地圖：正面立牌一張（先借用 `woman`）
 - 外觀：`a quiet young medieval baker woman of twenty-six, round freckled face, short light brown braid, flour on her forehead, off-white apron with rolled sleeves under a borrowed navy sailor coat, a slightly bent right thumb, holding a small cloth bundle of bread crusts`
 
+### 莉絲 `sitter-liss`
+〈門上寫了五天的事〉起。灰渡的保母，那五天在鈴樓帶四十六個孩子。後來在書塔打掃，夜裡替書蓋毯子。五十歲，女，1.58 公尺。
+- 臉與髮：圓圓的臉，眼角往下彎，灰棕頭髮用一條舊毛巾包著
+- 衣著：洗淡的淺紫布裙，大圍裙有四個口袋，厚毛襪
+- 隨身物：圍裙裡一支空奶瓶，一條摺得很小的毯子
+- 姿態與脾氣：進屋先脫鞋，走路用腳尖；會照手的冷熱給人換位子
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a gentle plump medieval nursemaid of fifty, round face with downturned smiling eyes, grey-brown hair wrapped in an old towel, faded lilac dress, large apron with four pockets, thick wool socks and no shoes, holding a small folded blanket`
+
 ### 老亨 `old-heng`
 
 雷痕崖從前的守鈴人，年輕時從南邊的河上來，守了四十年的鈴。410 年把鈴抱回家，那年冬天過後又活了兩年，已經過世，只在舊事裡出場。七十歲上下，男，1.60 公尺。
