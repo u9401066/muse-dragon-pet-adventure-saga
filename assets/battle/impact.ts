@@ -46,7 +46,8 @@ export const HIT_MATERIALS: Readonly<Partial<Record<string, Pair>>> = {
   'beam-giant': ['slate', 'wood'], 'lamp-moth': ['star', 'feather'], 'scraped-sheep': ['paper', 'straw'],
   'river-serpent': ['water', 'star'], 'scale-sentinel': ['bronze', 'stone'], 'star-hound': ['star', 'bolt'],
   'quill-harpy': ['ink', 'feather'], 'tide-choir': ['water', 'shell'], 'last-footprint': ['ink', 'slate'],
-  'door-keeper': ['wood', 'bronze'],
+  'door-keeper': ['wood', 'bronze'], 'waiting-boots': ['cloth', 'moss'], 'pass-latch': ['wood', 'steel'],
+  'absent-slip': ['paper', 'ink'], 'nodding-gavel': ['wood', 'bronze'], 'leaning-wall': ['slate', 'grain'],
 };
 const byKind: Record<Foe['kind'], Pair> = {
   stone: ['stone', 'slate'], paper: ['paper', 'ink'], sea: ['water', 'bronze'],

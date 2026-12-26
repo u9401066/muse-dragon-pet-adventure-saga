@@ -1,0 +1,56 @@
+{
+  "chapterId": "ch-g7-our-side-latch",
+  "title": "門閂在我們這一邊",
+  "curriculum": [
+    "數 N-7-3",
+    "社 地Aa-IV-1",
+    "國 Ad-IV-1"
+  ],
+  "status": "draft",
+  "gradeBand": [
+    7,
+    7
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "cast": {
+    "hagen": "哈根",
+    "rhodes": "羅德"
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月二十日，你們跟著羅德走了七天，走到一道石牆前面。牆中間有一扇大門。門邊的舊木牌朝西那一面，一個字也沒有。",
+      "en": "After seven days on the road, you come to a stone wall with a great door in it. One side of the old sign is empty.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "元帥，鑰匙在您左邊的口袋裡。您早上自己說，怕忘了，叫我提醒您。",
+      "en": "The key is in your left pocket, sir. You asked me this morning to remind you.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "羅德打開鎖，伸手去推門。門沒有動。他低頭看了好一會兒，才看見那根門閂。它橫在門的這一面，在你們這一邊。",
+      "en": "He opens the lock and pushes. The door does not move. Then he sees the bar. It is on this side of the door, on our side.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "從外面推不開的。這十五年，裡面的人就算走到門口，也只能敲門。",
+      "en": "Nobody could push it open from outside. For fifteen years, all they could do was knock.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "latch-lifted",
+      "title": "五個人一起抬起門閂",
+      "entry": "羅德用鑰匙打開了梨坡關的鎖，門還是推不動。原來門閂一直橫在我們這一邊。十五年來，沒有人想過可以打開它。五個人一起把門閂抬起來，門外是一片白。羅德說，裡面還有二十一個人。"
+    }
+  }
+}

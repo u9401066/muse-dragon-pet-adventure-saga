@@ -1,0 +1,17 @@
+{
+  "chapterId": "ch-g4-clean-paper",
+  "title": "紙坊把舊紙刮得雪白",
+  "curriculum": ["數 N-4-6", "國 Ab-II-11", "自 INb-II-1", "自 INg-II-3", "社 Ae-II-1", "藝 視 E-II-2", "綜 Cd-II-1"],
+  "status": "draft",
+  "gradeBand": [3, 4],
+  "unlock": {"type": "always"},
+  "cast": {"mill-master": "紙坊師傅", "apprentice": "諾拉"},
+  "startNode": "a01",
+  "nodes": {
+    "a01": {"type": "battle", "foe": "chest-mimic", "next": "b01"},
+    "b01": {"type": "line", "speaker": "mill-master", "text": "這是我們的蠟。那本燈語表是三年前重抄的，抄完，原來的那一本就刮掉了。", "next": "c01"},
+    "c01": {"type": "narration", "text": "一張舊紙繃在木架上，師傅拿彎刀一下一下刮。字變淡了，不見了，紙又變得雪白。全國的孩子寫字，都要用這樣的紙。", "next": "d01"},
+    "d01": {"type": "line", "speaker": "apprentice", "text": "刮得再乾淨，拿到窗邊側著看，還有一點點。你看這裡……我說兩次，怕你沒聽清楚。你看這裡。", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "too-late-by-three-years", "title": "樣本三年前就刮掉了", "entry": "我們來紙坊找燈語表原來的那一本，晚了三年，早就刮掉了。師傅說重抄完就刮，一直都是這樣。諾拉教我把刮過的紙拿到窗邊，側面對著光，還看得到一點點從前的字。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "proof-slip"}]}
+  }
+}

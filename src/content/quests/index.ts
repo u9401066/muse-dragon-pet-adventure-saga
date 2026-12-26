@@ -1,4 +1,5 @@
 /** 自動產生，請勿手改：bun run content */
+import m3BankedFire from './m3-banked-fire.json';
 import m3BlackWhite from './m3-black-white.json';
 import m3BlankColumn from './m3-blank-column.json';
 import m3EighteenLetters from './m3-eighteen-letters.json';
@@ -6,21 +7,27 @@ import m3EleventhRing from './m3-eleventh-ring.json';
 import m3FourSmallThings from './m3-four-small-things.json';
 import m3FourthPost from './m3-fourth-post.json';
 import m3GrowingGranary from './m3-growing-granary.json';
+import m3HomeLamps from './m3-home-lamps.json';
 import m3Line46 from './m3-line-46.json';
 import m3RiderNorth from './m3-rider-north.json';
 import m3ShipThatWaits from './m3-ship-that-waits.json';
 import m3SignGone from './m3-sign-gone.json';
 import m3SingingRoad from './m3-singing-road.json';
 import m3SixteenYearsLate from './m3-sixteen-years-late.json';
+import m3TenSteps from './m3-ten-steps.json';
+import m3ThirtySteps from './m3-thirty-steps.json';
 import m3WalkingGriffin from './m3-walking-griffin.json';
 import m3WhatToWrite from './m3-what-to-write.json';
 import m5AiringDay from './m5-airing-day.json';
 import m5AverageSixteen from './m5-average-sixteen.json';
 import m5BackOfTheSlip from './m5-back-of-the-slip.json';
 import m5CountTogether from './m5-count-together.json';
+import m5CrossedOutName from './m5-crossed-out-name.json';
 import m5EightBells from './m5-eight-bells.json';
+import m5FiftyFiveDays from './m5-fifty-five-days.json';
 import m5GiveBackMyWords from './m5-give-back-my-words.json';
 import m5HowLongDark from './m5-how-long-dark.json';
+import m5LeftHandSun from './m5-left-hand-sun.json';
 import m5LooksFull from './m5-looks-full.json';
 import m5NotOneWrong from './m5-not-one-wrong.json';
 import m5OneMoreScoop from './m5-one-more-scoop.json';
@@ -29,6 +36,7 @@ import m5RedRope from './m5-red-rope.json';
 import m5SameWinter from './m5-same-winter.json';
 import m5Snowbound from './m5-snowbound.json';
 import m5StillHolding from './m5-still-holding.json';
+import m5ThirtySevenLamps from './m5-thirty-seven-lamps.json';
 import m5ThirtySeventh from './m5-thirty-seventh.json';
 import m5ThreeLetters from './m5-three-letters.json';
 import m5UnlitHill from './m5-unlit-hill.json';
@@ -223,6 +231,7 @@ import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
 export const files: readonly unknown[] = [
+  m3BankedFire,
   m3BlackWhite,
   m3BlankColumn,
   m3EighteenLetters,
@@ -230,21 +239,27 @@ export const files: readonly unknown[] = [
   m3FourSmallThings,
   m3FourthPost,
   m3GrowingGranary,
+  m3HomeLamps,
   m3Line46,
   m3RiderNorth,
   m3ShipThatWaits,
   m3SignGone,
   m3SingingRoad,
   m3SixteenYearsLate,
+  m3TenSteps,
+  m3ThirtySteps,
   m3WalkingGriffin,
   m3WhatToWrite,
   m5AiringDay,
   m5AverageSixteen,
   m5BackOfTheSlip,
   m5CountTogether,
+  m5CrossedOutName,
   m5EightBells,
+  m5FiftyFiveDays,
   m5GiveBackMyWords,
   m5HowLongDark,
+  m5LeftHandSun,
   m5LooksFull,
   m5NotOneWrong,
   m5OneMoreScoop,
@@ -253,6 +268,7 @@ export const files: readonly unknown[] = [
   m5SameWinter,
   m5Snowbound,
   m5StillHolding,
+  m5ThirtySevenLamps,
   m5ThirtySeventh,
   m5ThreeLetters,
   m5UnlitHill,

@@ -13,6 +13,7 @@ import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } 
 import { deepEnough, doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
 import { cursed, FORGE, forgeable, perksOf } from '../engine/gear.ts';
 import { NAME_ROW } from '../engine/duel.ts';
+import { volumeFlag } from '../engine/quest.ts';
 import { AIR_XP, airOf, levelOf, lightsOf, nextStage } from '../engine/growth.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
 import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type Subject, type Subtitle, type TextSize, type TimeMode } from './types.ts';
@@ -71,7 +72,7 @@ export type GameAction =
   | { type: 'work'; source: string; events: WorkEvent[] }
   | { type: 'time'; mode: TimeMode }
   /** 讀的篇幅：短一點（3）或長一點（5）。決定先走哪條路、哪些對手標「困難」 */
-  | { type: 'grade'; grade: 3 | 5 }
+  | { type: 'grade'; /** 讀到第幾卷；三年級到國一 */ grade: 3 | 4 | 5 | 6 | 7 }
   | { type: 'sound'; on: boolean }
   | { type: 'voice'; on: boolean }
   | { type: 'encounters'; on: boolean }
@@ -425,7 +426,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       break;
     }
     case 'time': save.settings.time = action.mode; break;
-    case 'grade': save.player.grade = action.grade; progress.lighthouses = lightsOf(save); break;
+    case 'grade': save.player.grade = action.grade; add(progress.flags, volumeFlag(action.grade)); progress.lighthouses = lightsOf(save); break;
     case 'voice': save.settings.voice = action.on; break;
     case 'autoSkills': save.settings.autoSkills = action.on; break;
     case 'encounters': save.settings.encounters = action.on; break;

@@ -3,7 +3,9 @@ import { describe, expect, test } from 'bun:test';
 import '../src/ui/packs-all.ts';
 import { existsSync } from 'node:fs';
 import { paceOf, SCALE, STROLL, length } from '../src/engine/realm.ts';
-import { kingdom, places } from '../src/ui/content.ts';
+import type { Zone } from '../src/content/schema.ts';
+import { defaultSave } from '../src/save/types.ts';
+import { FAR, inMist, kingdom, mistOf, places } from '../src/ui/content.ts';
 import { placeOf, realm, roadsAt, stations, taleAt } from '../src/ui/realm.ts';
 import { roadFile } from '../src/ui/road/art.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
@@ -58,4 +60,32 @@ describe('故事與舊存檔', () => {
   });
   test('地面與樹石的圖都在', () => { for (const k of LAND_ART) expect(existsSync(roadFile(k)), k).toBe(true); });
   test('海岸大道連得回來', () => { expect(length(r.roads.lines[r.shore]!)).toBeGreaterThan(300); });
+});
+
+test('smoke：白霧一步一步退，露出來的城鎮都有路走得到；路邊故事的位置不跟著變', () => {
+  const r = realm(), spots = JSON.stringify(r.spots), from = kingdom.center.at as [number, number];
+  const seen = [0, 1, 2, 3, 4].map((step) => {
+    r.retreat(step);
+    for (const f of FAR.filter((e) => e.step <= step)) {
+      const way = r.route(from, f.at as [number, number]), end = way.at(-1)!;
+      expect(Math.hypot(end[0] - f.at[0], end[1] - f.at[1]), f.name).toBeLessThan(2);
+      for (const [x, y] of way) expect('?~^', `${f.name} ${x},${y}`).not.toContain(r.ground(x, y));
+    }
+    return r.stops.filter((s) => FAR.some((f) => f.name === s.name)).length;
+  });
+  expect(seen).toEqual([0, 1, 2, 3, 3]);
+  expect(JSON.stringify(r.spots)).toBe(spots);
+  expect(r.retreat(0).ground(...(FAR[2]!.at as [number, number]))).toBe('?');
+});
+
+test('edge：白霧跟著國一的故事走，沒讀到以前不洩漏地名', () => {
+  const p = (flags: string[], ...done: string[]) => ({ ...defaultSave().progress, flags, story: Object.fromEntries(done.map((id) => [id, { beat: 9, at: null, ending: 'e', turns: [] }])) });
+  expect(mistOf(p([]))).toBe(0);
+  expect(mistOf(p(['volume-7']))).toBe(1);
+  expect(mistOf(p(['volume-7'], 'm7-count-yourselves'))).toBe(2);
+  expect(mistOf(p(['volume-7'], 'm7-count-yourselves', 'm7-read-the-road'))).toBe(3);
+  expect(mistOf(p(['volume-7'], 'm7-read-the-road', 'ch-g7-wind-from-east'))).toBe(1);
+  expect(mistOf(p(['volume-7'], 'm7-read-the-road', 'ch-g7-wind-from-east', 'm7-close-from-outside'))).toBe(4);
+  expect(inMist({ name: '灰渡' } as Zone, p([]))).toBe(true);
+  expect(inMist({ name: '石磨鎮' } as Zone, p([]))).toBe(false);
 });

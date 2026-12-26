@@ -580,8 +580,28 @@
     "d13c": {
       "type": "line",
       "speaker": "man",
-      "text": "沒關係，還有十一個會響，我看風夠用了。她一定很需要這一個，才會年年走那麼遠的路來。",
-      "en": "I still have eleven bells. She has only this one.",
+      "text": "有一點。所以我寫過信，問星塔的人：少了一個鈴，看風還準不準？他們專門看天氣，每天送籤來，應該最懂。",
+      "en": "A little. So I wrote to the Star Tower and asked.",
+      "next": "d13d"
+    },
+    "d13d": {
+      "type": "narration",
+      "text": "他拿起大茶壺。壺底下壓著一張小紙條，印了一圈一圈的茶漬。那是星塔的回信，上面只有八個字：「鈴不算數，以籤為準。」",
+      "en": "He lifts the teapot. Under it is a small note: \"Bells do not count. Trust the slip.\"",
+      "next": "d13e"
+    },
+    "d13e": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "風鈴會響，籤又不會響！鈴怎麼會不算數？",
+      "en": "Bells can ring! Slips cannot! How can bells not count?",
+      "next": "d13f"
+    },
+    "d13f": {
+      "type": "line",
+      "speaker": "man",
+      "text": "他們說的一定有道理。沒關係，還有十一個會響，我自己看風夠用了。她一定很需要這一個，才會年年走那麼遠的路來。",
+      "en": "They must know best. I still have eleven bells. She must need this one.",
       "next": "d14"
     },
     "d14": {

@@ -372,7 +372,10 @@ export const kingdomSchema = z
     geo: z.object({ kmPerUnit: z.number().positive(), latHalf: z.number().positive(), lonHalf: z.number().positive(), centerLat: z.number(), cell: z.number().positive(), pxPerUnit: z.number().positive() }),
     center: placeSchema,
     practice: placeSchema.extend({ grade: gradeSchema }),
-    finale: placeSchema.extend({ grade: gradeSchema, hidden: z.literal(true) }),
+    /** after：走完哪一幕，大地圖上才出現名字；在那以前只有一片白 */
+    finale: placeSchema.extend({ grade: gradeSchema, hidden: z.literal(true), after: z.string().min(1).optional() }),
+    /** 故事走到那裡才出現的地點，不算在五區的四站裡。within：疊在哪個地點裡面，從那裡走進去 */
+    later: z.array(placeSchema.extend({ grade: gradeSchema, after: z.string().min(1).optional(), within: z.string().min(1).optional() })).optional(),
     regions: z.array(
       z.object({
         id: z.string().min(1),
@@ -387,7 +390,7 @@ export const kingdomSchema = z
     villages: z.array(placeSchema),
   })
   .superRefine((k, ctx) => {
-    const places = [k.center, k.practice, k.finale, ...k.villages, ...k.regions.flatMap((r) => r.stops)];
+    const places = [k.center, k.practice, k.finale, ...(k.later ?? []), ...k.villages, ...k.regions.flatMap((r) => r.stops)];
     for (const p of places) {
       if (p.at[0] < 0 || p.at[1] < 0 || p.at[0] > k.size[0] || p.at[1] > k.size[1]) {
         ctx.addIssue({ code: 'custom', message: `${p.name} 的座標超出地圖` });
@@ -536,8 +539,8 @@ export const zoneSchema = z
     lamp: pointSchema,
     objects: z.array(zoneObjectSchema),
     rooms: z.array(roomSchema).optional(),
-    /** 地圖邊緣的出口；at 是最靠邊的一格，目前都通往大地圖 */
-    exits: z.array(z.object({ at: pointSchema, dir: z.enum(['north', 'south', 'east', 'west']), label: z.string().min(1) })).optional(),
+    /** 出口。at 是最靠邊的一格，通往大地圖；寫了 to 就直接走進那一張圖，門也可以開在城裡（例如長明城的塔門） */
+    exits: z.array(z.object({ at: pointSchema, dir: z.enum(['north', 'south', 'east', 'west']), label: z.string().min(1), to: z.string().min(1).optional() })).optional(),
     /** 主線節拍：在哪個物件觸發哪一段劇本 */
     beats: z.array(beatSchema),
   })

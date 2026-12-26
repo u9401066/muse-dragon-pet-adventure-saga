@@ -12,7 +12,7 @@ import type { Question, Zone, ZoneObject } from '../content/schema.ts';
 import { isTooHard } from '../engine/foe.ts';
 import { nextStage, levelOf } from '../engine/growth.ts';
 import { beenAway } from '../engine/chart.ts';
-import { bearing, objectsOf } from '../engine/map.ts';
+import { bearing, objectsOf, TILE } from '../engine/map.ts';
 import { signature, travellers } from '../../assets/map/party/appearance.ts';
 import { suitOf, wornItems } from './battle-art.ts';
 import { retell } from '../engine/retell.ts';
@@ -28,7 +28,7 @@ import { sound } from './audio.ts';
 import { Bag } from './Bag.tsx';
 import { Campfire } from './Campfire.tsx';
 import { BattlePanel } from './BattlePanel.tsx';
-import { heartOf, missedIn, zoneById, talesAt, content, foeById, foundAt, hardQuestions, heartQuestions, foes, homeZone, heardIn, journey, kingdom, places, quests, scriptOf, traceFiles, zoneNamed, zones } from './content.ts';
+import { heartOf, missedIn, zoneById, talesAt, content, foeById, foundAt, hardQuestions, heartQuestions, foes, homeZone, heardIn, journey, kingdom, places, quests, scriptOf, traceFiles, zoneNamed, FAR, mistOf, zones } from './content.ts';
 import { DeskContext, type Desk } from './desk.ts';
 import { Dictation } from './Dictation.tsx';
 import { journeyHome } from '../../assets/items/checks/consumables.ts';
@@ -78,7 +78,7 @@ import { artOf } from '../engine/trace.ts';
 const WALLED: Record<string, string> = { '^': '山壁太陡，翻不過去。沿著大道找路口吧。', '~': '前面是水，走不過去。找一座橋，或到三燈港沿著航線走。', '?': '前面白茫茫的，什麼也沒有。幼龍咬住你的衣角，不讓你再往前。' };
 const regionName = (id: string | undefined) => kingdom.regions.find((r) => r.id === id)?.name;
 /** 走到旁邊會停下來的地方：城鎮、村子與小站 */
-const stops: PlaceMark[] = [...places, ...realm().stations.map((s) => ({ name: s.name, at: s.at, grade: s.grade, isle: s.isle }))];
+const TOWNS: PlaceMark[] = [...places, ...realm().stations.map((s) => ({ name: s.name, at: s.at, grade: s.grade, isle: s.isle }))];
 /** 大道旁的觀察牌：圖擺在路外，走在路上就讀得到 */
 const views: Mark[] = waysides.map((w) => ({ id: w.id, at: w.at, view: { url: WAYSIDE[w.id]!, at: w.art, tall: w.tall } }));
 const SAVING = { saving: '存檔中…', failed: '還沒存好，會自動再試', conflict: '別臺裝置有新的進度' } as const;
@@ -124,6 +124,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   /** 在全圖上點的地方：地圖收起來就沿路走過去 */
   const bound = useRef<readonly [number, number] | null>(null);
   useEffect(() => watchMedia(fps), [fps]);
+  /** 大地圖上走得到的城鎮與小站；白霧退了會多幾座 */
+  const stops = useRef<PlaceMark[]>(TOWNS);
   const spot = useRef<'title' | 'kingdom' | 'zone'>('title');
   spot.current = where;
   const inside = useRef(zone);
@@ -138,7 +140,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       on('travel', (t) => {
         setTravel(t); at.current = t.at;
         if (spot.current === 'kingdom' && !hold.on && !document.hidden && book.current?.save.settings.encounters) {
-          const encounter = road.current?.advance(t.at, realm().ground(...t.at), stops, book.current.save, foes, performance.now());
+          const encounter = road.current?.advance(t.at, realm().ground(...t.at), stops.current, book.current.save, foes, performance.now());
           // 只在路旁冒出按鈕，不打斷走路；不理牠，再走一小段就不見了
           if (encounter) { shadowAt.current = t.at; setShadow(encounter); tell(encounter.lead); }
           else if (shadowAt.current && Math.hypot(t.at[0] - shadowAt.current[0], t.at[1] - shadowAt.current[1]) > 16) { shadowAt.current = null; setShadow(null); }
@@ -182,7 +184,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     if (!land.current) return ready(async () => { land.current = await landArt(); }, goKingdom);
     if (spot.current === 'zone') marker.current();
     road.current?.arrive(at.current);
-    world!.kingdom({ realm: realm(), art: land.current, at: at.current, walked: walked.current, places: stops, tales: () => talesIn(book.current!.save.progress), marks: [...marksIn(book.current!.save.progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views], big: big() });
+    const step = mistOf(book.current!.save.progress);
+    stops.current = [...TOWNS, ...FAR.filter((f) => f.step <= step)];
+    world!.kingdom({ realm: realm().retreat(step), art: land.current, at: at.current, walked: walked.current, places: stops.current, tales: () => talesIn(book.current!.save.progress), marks: [...marksIn(book.current!.save.progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views], big: big() });
     setNear(null); setBeside(null); setWayside(null); setShadow(null); setPlace(null); setOverlay(null); setWhere('kingdom');
   };
   const view = (z: Zone) => remember(viewOf(z, book.current!.save.progress), book.current!.save.progress), completed = () => completedOf(book.current!.save.progress);
@@ -259,7 +263,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   /** 讀的篇幅在序章裡選，之後在設定改；這裡只先開一本新的 */
   const begin = (slot: number) => openBook(slot, defaultSave(), true);
   /** 換篇幅：先把那一份題庫與書庫拿來，慢了也不擋故事 */
-  const regrade = (g: 3 | 5) => { act({ type: 'grade', grade: g }); void needPacks([bankOf(g)]).then(shelf.refresh, (e: unknown) => console.warn('題庫稍後再下載', e)); };
+  const regrade = (g: 3 | 4 | 5 | 6 | 7) => { act({ type: 'grade', grade: g }); void needPacks([bankOf(g)]).then(shelf.refresh, (e: unknown) => console.warn('題庫稍後再下載', e)); };
   const backToTitle = () => { shelf.close(); setOverlay(null); setWhere('title'); };
 
   const aims = save ? aimsOf(save, zone) : null, { goal, aim, guide, heading, following } = aims ?? {}, restored = !!aims?.restored, pins = aims?.pins ?? [], trail = aims?.trail ?? null, onward = aims?.onward ?? '';
@@ -273,7 +277,11 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const battle = useBattle({ world, stage, book, zone, at, road, act, tell, mark: () => marker.current(), show: setOverlay, goZone, fetchZone, ready, stand, resume }), { fight } = battle;
   const touch = () => {
     if (!near) return;
-    if (near.kind === 'gate') return near.to === 'kingdom' ? goKingdom() : world!.zoneScene.pass(near);
+    if (near.kind === 'gate') {
+      const next = near.to === 'zone' ? zoneById(near.zone!) : null;
+      if (next) { const back = view(next).exits?.find((e) => e.to === zone.id && e.dir === 'north'); return enter(next, back ? [(back.at[0] + 0.5) * TILE, (back.at[1] + 1.5) * TILE] : null); }
+      return near.to === 'kingdom' ? goKingdom() : world!.zoneScene.pass(near);
+    }
     const shut = near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`);
     // 目標本身是箱子時，打開之後直接接著說故事
     if (shut) {
@@ -299,7 +307,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   useEffect(() => { const to = bound.current; if (free && to && where === 'kingdom') { bound.current = null; walkTo(to); } }, [free, where]);
   useEffect(() => { const id = errand.current; if (free && id) { errand.current = null; world!.zoneScene.guideTo(id, true); } }, [free]);
   const desk: Desk = { size: save?.settings.text ?? 'medium', resize: (size) => act({ type: 'text', size }), pace: save?.settings.pace ?? 'line', repace: (pace) => act({ type: 'pace', pace }), markOf: (key) => book.current!.save.progress.marks[key], mark: (key, mark) => act({ type: 'bookmark', key, mark }) };
-  const unread = aims?.unread;
+  const unread = aims?.unread, turnPage = aims?.turn;
+  // 一卷讀完，翻到下一卷：對手和文章都跟著難一點。設定裡隨時改得回來
+  useEffect(() => { if (free && !unread && turnPage) regrade(turnPage as 3 | 4 | 5 | 6 | 7); }, [free, unread, turnPage]);
   useEffect(() => { if (free && unread) setOverlay({ kind: 'part', part: unread }); }, [free, unread]);
   const way = travel ? bearing(kingdom.geo, travel.at, stopOf(heading ?? zones[0]!).at) : null;
   const here = zoneNamed(place?.name), camp = place && stations.find((s) => s.name === place.name), campTale = camp && save && heard !== camp.name ? nextTale(talesAt(camp.id), save.progress) : null;
@@ -356,7 +366,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
               : <>{route ?? (aims?.ended ? `第${aims.ended.id === 'one' ? '一' : '二'}部走完了，後面的故事還在寫` : '這一帶的墨線都長回來了')}{heading && way && <small> 約 {way.km} 公里</small>}</>}</span></button>
             {where === 'kingdom'
               ? heading && (guiding || place?.name !== heading.name) && <button type="button" className="guide-walk" onClick={() => (guiding ? world!.kingdomScene.halt() : walkTo(stopOf(heading).at))}>{guiding ? '停下' : '沿路走'}</button>
-              : (guiding || (guide && near?.id !== guide)) && <button type="button" className="guide-walk" onClick={() => (guiding ? world?.zoneScene.stopWalk() : world?.zoneScene.guideTo(guide!))}>{guiding ? '停下' : '帶路'}</button>}
+              : (guiding || (guide && near?.id !== guide)) && <button type="button" className="guide-walk" onClick={() => (guiding ? world?.zoneScene.stopWalk() : world?.zoneScene.guideTo(guide!, guide!.startsWith('exit-')))}>{guiding ? '停下' : '帶路'}</button>}
           </div>
           {save && where === 'zone' && <MiniMap zone={view(zone)} points={explored.current} pins={pins} onTrace={(p) => { explored.current = p; refresh(); }} onOpen={() => turn('town')} />}
           <div className="whisper">{where === 'kingdom' && travel && <small>北緯 {degree(travel.lat)}　{travel.lon < 0 ? '西' : '東'}經 {degree(travel.lon)}　{travel.terrain}</small>}
@@ -483,8 +493,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       )}
       {o?.kind === 'hearts' && save && <Hearts save={save} today={taipeiDate(new Date())} at={o.at} won={o.won} onAt={(at) => setOverlay({ kind: 'hearts', at, won: false })} onEnter={battle.descend} onClose={() => turn('nest')} />}
       {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} look={o.look} heart={o.heart} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); turn('nest'); }} />}
-      {o?.kind === 'part' && save && <PartEnd part={o.part} next={nextStop(journey(save.player.grade), quests, { ...save.progress, flags: [...save.progress.flags, o.part.flag] }, save.player.grade)?.name} save={save} onClose={() => { act({ type: 'flag', flag: o.part.flag }); setOverlay(null); }} />}
-      {o?.kind === 'closed' && <section className="sheet low"><h2>{o.zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p><blockquote>{o.zone.closed}</blockquote>
+      {o?.kind === 'part' && save && <PartEnd part={o.part} sequel={zones.some((z) => !z.home && z.grade === o.part.grade + 1)} next={nextStop(journey(save.player.grade), quests, { ...save.progress, flags: [...save.progress.flags, o.part.flag] }, save.player.grade)?.name} save={save} onClose={() => { act({ type: 'flag', flag: o.part.flag }); setOverlay(null); }} />}
+      {o?.kind === 'closed' && <section className="sheet low"><h2>{o.zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p><blockquote>{o.zone.closed ?? '前面的路還沒有開。先把手邊的事做完，再回來看看。'}</blockquote>
         <button type="button" className="go" onClick={() => setOverlay(null)}>往回走</button></section>}
       {o?.kind === 'again' && save && <Retelling story={scriptOf(o.script)} told={retell(scriptOf(o.script), save.progress.story[o.script])} done="走回小路" onClose={() => setOverlay(null)} />}
       {o?.kind === 'practice' && <Practice save={null} onAnswer={() => { /* 從封面進來的不留紀錄 */ }} onClose={() => setOverlay(null)} />}

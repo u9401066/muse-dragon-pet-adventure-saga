@@ -62,6 +62,10 @@ export const routes: Rule[] = [
     'five-cuts':['grain','穀窖送上山的糧袋，封口別著一片木頭。摸得到五道刀痕。'],
     'cold-soup':['soup','送糧人把湯盅裹了三層羊毛。這一次，爬到崖上還冒著熱氣。'],
   }},
+  { id:'store', from:'ch-g5-silent-granary', to:'north-store', object:'measure-stand', endings:{
+    'five-cuts':['grain','量糧的斗旁邊多了一根木棍，刻著五道刀痕。送空糧袋下山的人說，照山上那張椅子刻的。'],
+    'cold-soup':['soup','有人把山上帶下來的湯放在石臺上。底下壓著一張紙：「涼了也要喝。」'],
+  }},
   { id:'slip', from:'ch-g5-cliff-line', to:'silent-granary', object:'door-book', endings:{
     'empty-box':['book','崖上的天氣抄進了倉門簿。看不準的那一天，框還空著。'],
     'eleventh-slip':['letters','從雷痕崖寄下來的第十一張紙，夾在今天的糧單裡。'],

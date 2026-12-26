@@ -17,7 +17,10 @@ const PAGE: Record<Part['id'], { title: string; text: string[]; meanwhile: strin
     '「這裡、這裡，還有這裡，」她說，「少掉的都是同一個地方的名字。我們還沒有找到它。」'] },
 };
 
-export function PartEnd({ part, next, save, onClose }: { part: Part; next: string | undefined; save: SaveData; onClose: () => void }) {
+/** 每一卷的書名（docs/outline-full.md） */
+const VOLUME: Record<number, string> = { 3: '地圖上的空白', 4: '好心的大人', 5: '桌上的五份紀錄', 6: '對證', 7: '寫回那一頁' };
+
+export function PartEnd({ part, next, sequel, save, onClose }: { part: Part; /** 下一卷寫好了 */ sequel: boolean; next: string | undefined; save: SaveData; onClose: () => void }) {
   const page = PAGE[part.id], { progress: p, dragon } = save, done = (main: boolean) => quests.filter((q) => (q.thread === 'main') === main && stateOf(q, p) === 'done').length;
   const rows: [string, string][] = [
     ['走過的故事', `${zones.filter((z) => p.story[z.story]?.ending).length + done(true)} 幕`],
@@ -29,6 +32,7 @@ export function PartEnd({ part, next, save, onClose }: { part: Part; next: strin
   return (
     <section className="sheet part">
       <h2>{page.title}</h2>
+      <p className="soft">〈{VOLUME[part.grade]}〉</p>
       <div className="scroll">
         {page.text.map((x) => <p key={x}>{x}</p>)}
         <ul className="powers">{rows.map(([name, n]) => <li key={name}><span>{name}</span><b>{n}</b></li>)}</ul>
@@ -38,6 +42,7 @@ export function PartEnd({ part, next, save, onClose }: { part: Part; next: strin
           <li>長明塔底的五道門，每一次進去，都會更難一點。</li>
           <li>手札的「見聞」裡，還夾著沒有讀完的紙頁。</li>
         </ul>
+        {part.id === 'three' && sequel && <p>下一本是〈{VOLUME[part.grade + 1]}〉。字會多一點，對手也會難一點。</p>}
         <p className="soft">{next ? `${page.onward}${next}。` : '後面的故事還在寫。寫好以後，從這本書接著往下走，你的進度都會留著。'}</p>
       </div>
       <button type="button" className="go" onClick={onClose}>把書闔上</button>

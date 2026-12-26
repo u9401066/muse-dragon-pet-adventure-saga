@@ -19,8 +19,15 @@
     "name": "灰渡",
     "grade": 7,
     "at": [1000, 1010],
-    "hidden": true
+    "hidden": true,
+    "after": "m7-read-the-road"
   },
+  "later": [
+    { "id": "pear-pass", "name": "梨坡關", "grade": 7, "at": [876, 1000] },
+    { "id": "late-pear", "name": "晚梨村", "grade": 7, "at": [908, 1000], "after": "m7-count-yourselves" },
+    { "id": "everlight-tower", "name": "長明塔", "grade": 7, "at": [600, 800], "within": "castle", "after": "m7-before-daybreak" },
+    { "id": "tower-square", "name": "塔前廣場", "grade": 7, "at": [600, 800], "within": "castle", "after": "m7-old-pen" }
+  ],
   "regions": [
     {
       "id": "silver-ridge",
