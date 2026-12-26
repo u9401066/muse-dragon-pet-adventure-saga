@@ -31,7 +31,7 @@ export const zonePacks = (id: string): string[] => { const z = zones.find((e) =>
 /** 翻開一本存檔前要有的：自己年級、走過的地區、錯題本裡的題目 */
 export function savePacks({ player, progress }: SaveData): string[] {
   const been = [...zones.filter((z) => progress.story[z.story]).map((z) => z.id), ...questZones.filter((q) => progress.story[q.id]).map((q) => q.zone), ...(player.mapPos ? [player.mapPos.zone] : [])];
-  const grades = [player.grade, ...nearGrades(progress), ...progress.wrongBook.flatMap((id) => { const g = /(?:-g|^r|^e|^read-[res])(\d)-/.exec(id)?.[1]; return g ? [Number(g)] : []; })];
+  const grades = [player.grade, ...nearGrades(progress), ...[...progress.wrongBook, ...Object.keys(progress.review)].flatMap((id) => { const g = /(?:-g|^r|^e|^read-[res])(\d)-/.exec(id)?.[1]; return g ? [Number(g)] : []; })];
   const roads = roadTales.filter((t) => progress.story[t.id]).map((t) => roadPack(t.region));
   return [...new Set([...grades.map(bankOf), ...been.flatMap(zonePacks), ...roads])];
 }
