@@ -4399,6 +4399,17 @@
 - 立繪：neutral（沒有立繪前用 `boy`）
 - 外觀：`a polite thin scribe apprentice boy of eleven, sandy curly hair, tired blinking eyes, neat grey robe, ink on his right forefinger`
 
+### 柔伊 `zoe`
+
+書塔的學徒，家裡的店忘了自己賣什麼。十二歲，女，1.48 公尺。
+
+- 臉與髮：鵝蛋臉，深色皮膚，黑髮包在一條藍頭巾裡
+- 衣著：灰色學徒袍，領口別著一顆綠色的舊鈕釦（招牌的顏色）
+- 姿態與脾氣：安靜，坐在柱子旁邊；想問的事會先在心裡放很久
+- 關係：每天抄十張，都在找有沒有一張寫到她家
+- 立繪：neutral、sad（沒有立繪前用 `girl`）
+- 外觀：`a quiet scribe apprentice girl of twelve, oval face, dark skin, black hair wrapped in a blue headscarf, neat grey robe with one old green button pinned at the collar`
+
 ### 約恩 `yorn`
 〈星塔〉。每年冬天都把桌子搬上二樓的老人。六十八歲，男，1.68 公尺。
 - 臉與髮：寬額頭，鼻子凍得紅紅的，白髮剪得很短
