@@ -571,7 +571,7 @@
 - 立繪：neutral
 - 外觀：`a sturdy library doorkeeper of fifty, chestnut hair under a linen kerchief, rolled sleeves, grey-blue dress and white apron, ring of iron keys, a dry towel over her arm`
 
-### 墨婆婆（汀娜） `granny-ink`
+### 汀娜（墨婆婆） `granny-ink`
 
 老抄寫士。六十八歲，女，1.52 公尺。
 
@@ -4838,7 +4838,7 @@
 - 衣著：深褐粗布上衣捲到手肘，舊皮圍裙，褲管塞進防水靴
 - 隨身物：一枝握把磨亮的長槳，走到哪裡都帶著
 - 姿態與脾氣：站著也會前後輕輕晃，像在船上；話少，喜歡數數
-- 地圖：正面立牌一張（先借用 `ferryman`）
+- 地圖：正面立牌一張（先借用 `ruben`）
 - 外觀：`a sturdy medieval river ferryman of sixty-one, broad sunburnt face with a round chin, bushy eyebrows, short grey-white hair, dark brown rough shirt with rolled sleeves, old leather apron, waterproof boots, holding a long oar with a worn shiny grip`
 
 ### 皮亞 `pia`
@@ -4907,6 +4907,44 @@
 ### 小蘆（就是綁布條的女人）`ribbon-woman`
 設定圖用前面的「綁布條的女人」。國一寒假在灰渡碼頭出場，本名在那一幕由她自己念出來。四十三歲。
 - 地圖：正面立牌一張（先借用 `woman`）
+
+### 炘妮 `bread-girl`
+〈麵包還是熱的〉起。灰渡麵包店的小女兒，那年八歲，一月十日上了船。在停石村賣麵包。二十六歲，女，1.61 公尺。
+- 臉與髮：圓臉，兩頰有雀斑，淺棕頭髮編成一條短辮，額頭常沾到麵粉
+- 衣著：米白圍裙，袖子捲到手肘，外面一件借來的水手藍外套
+- 隨身物：口袋裡一小包切下來的麵包邊；右手大拇指微微彎著，小時候給門夾過
+- 姿態與脾氣：話少，難過的時候會先罵人；記得哥哥答應過她的每一件事
+- 關係：爸爸燁利、媽媽燁娜、哥哥燁安，三個人都在一百二十一個名字裡
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a quiet young medieval baker woman of twenty-six, round freckled face, short light brown braid, flour on her forehead, off-white apron with rolled sleeves under a borrowed navy sailor coat, a slightly bent right thumb, holding a small cloth bundle of bread crusts`
+
+### 莉絲 `sitter-liss`
+〈門上寫了五天的事〉起。灰渡的保母，那五天在鈴樓帶四十六個孩子。後來在書塔打掃，夜裡替書蓋毯子。五十歲，女，1.58 公尺。
+- 臉與髮：圓圓的臉，眼角往下彎，灰棕頭髮用一條舊毛巾包著
+- 衣著：洗淡的淺紫布裙，大圍裙有四個口袋，厚毛襪
+- 隨身物：圍裙裡一支空奶瓶，一條摺得很小的毯子
+- 姿態與脾氣：進屋先脫鞋，走路用腳尖；會照手的冷熱給人換位子
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a gentle plump medieval nursemaid of fifty, round face with downturned smiling eyes, grey-brown hair wrapped in an old towel, faded lilac dress, large apron with four pockets, thick wool socks and no shoes, holding a small folded blanket`
+
+### 葛瑞 `grinder-grey`
+〈三百一十二人的床位〉起。看不見的磨刀匠，從前每月初五到灰渡磨刀，從界石走到第一扇門是三百六十步。那年坐第九趟小漁船過河。六十六歲，男，1.67 公尺。
+- 臉與髮：瘦臉，眼睛半閉，灰白短鬍子，左耳夾著一根草
+- 衣著：灰褐短外套，皮圍裙，綁腿打得很整齊
+- 隨身物：背在背上的圓磨刀石，一根探路的竹杖
+- 姿態與脾氣：走路數步子；別人問他的事，他就問要不要磨刀
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a lean blind medieval knife-grinder of sixty-six, half-closed eyes, short grey beard, a straw behind his left ear, grey-brown jacket, leather apron, neat leg wraps, round whetstone strapped on his back, bamboo walking cane, calm listening pose`
+
+### 小八 `little-eight`
+〈芬恩去對岸接珂拉〉起。灰渡名冊上第三百一十二個，生下來三天就上了船，是晚鐘號那天夜裡拉上船的第八個人。在晚鐘號補帆。十八歲，女，1.66 公尺。
+- 臉與髮：晒黑的方圓臉，粗黑短髮，左邊眉毛有一道曬不黑的小疤
+- 衣著：帆布背心，褲腳捲到小腿，腰上一捲補帆的粗線
+- 隨身物：一根很粗的骨針，別在領子上
+- 姿態與脾氣：站在甲板上很穩，站在陸地上會晃；緊張的時候去抓媽媽的手
+- 關係：媽媽茉恩（四十多歲，借 `woman`）也在船上補帆，兩個人都不知道她是在哪裡生的，一直把一月八日當生日；真正的生日是一月五日，汀娜在〈碼頭上念一百二十一個名字〉替她把名字補進名冊
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`a sturdy sun-tanned sailmaker girl of eighteen, square-round face, thick short black hair, a tiny pale scar through her left eyebrow, canvas vest, trousers rolled to the calf, a coil of heavy sail thread at her belt, a large bone needle pinned to her collar`
 
 ### 老亨 `old-heng`
 

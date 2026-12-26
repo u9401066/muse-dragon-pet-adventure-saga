@@ -1,0 +1,645 @@
+{
+  "questId": "m7-read-doors",
+  "title": "門上寫了五天的事",
+  "curriculum": [
+    "國 Ba-IV-1",
+    "國 Ad-IV-2",
+    "社 公Bc-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "greyford",
+  "giver": "汀娜",
+  "note": "四十扇門，大家分著讀。你分到水井、磨坊和鈴樓。",
+  "needs": [
+    "done:ch-g7-bread-still-hot"
+  ],
+  "cast": {
+    "hemm": "赫姆",
+    "yorn": "約恩",
+    "liss": "莉絲",
+    "edwin": "艾德溫",
+    "edd": "埃德",
+    "cairn-man": "洛伊",
+    "rhodes": "羅德"
+  },
+  "beats": [
+    {
+      "object": "eighth-well",
+      "at": "a01",
+      "until": "b01",
+      "objective": "碼頭邊有一口井，井欄上刻著一行字。過去讀讀看"
+    },
+    {
+      "object": "first-mill",
+      "at": "b01",
+      "until": "c01",
+      "objective": "磨坊的門上有兩種筆跡在吵架。去看他們吵什麼"
+    },
+    {
+      "object": "bell-tower7",
+      "at": "c01",
+      "until": "d01",
+      "objective": "鈴樓的二樓睡過鎮上的孩子。去讀那扇門"
+    },
+    {
+      "object": "bakery-list",
+      "at": "d01",
+      "objective": "三扇門都讀完了。回麵包店，把五天的事排成一張表"
+    }
+  ],
+  "adds": [
+    {
+      "id": "miller-yorn",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "約恩",
+      "at": [
+        12,
+        12
+      ],
+      "talk": [
+        "「這是我家的磨坊。水車停在半圈，你不要去推它，它會自己走完。」"
+      ]
+    },
+    {
+      "id": "sitter-liss",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "莉絲",
+      "at": [
+        17,
+        23
+      ],
+      "talk": [
+        "「進去要脫鞋，走路用腳尖。裡面沒有人，我知道。還是用腳尖。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "first-mill",
+      "talk": [
+        "約恩在門上多寫了一行，用手遮著不給人看。小龍看過，牠說那行字不是在吵架。"
+      ]
+    },
+    {
+      "object": "bakery-list",
+      "talk": [
+        "旁邊多了一張五天的表。最底下有兩個字寫到一半，是羅德元帥寫的，他說等他想起來。"
+      ]
+    },
+    {
+      "object": "miller-yorn",
+      "talk": [
+        "「你們說，山上怎麼會有水！我搬了十八年的桌子。」"
+      ]
+    },
+    {
+      "object": "sitter-liss",
+      "talk": [
+        "「那三行我抄了四十份。拿一份回去，寫在你家門上。寫歪沒關係。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "四十扇門，三十個人，汀娜拿著炭筆站在大街中間分。看得懂字的一人兩扇，看不懂的跟著別人聽。你分到三扇：碼頭的水井，坡上的磨坊，河邊的鈴樓。水井不是門，可是大家都說井邊寫的字最多。",
+      "en": "Forty doors, thirty people. Tina stood in the street and shared them out. You got three: the well on the quay, the mill on the hill, and the bell house by the river.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "分到最後，汀娜念到希爾薇的名字。希爾薇把提燈換到另一隻手，說她先幫大家提燈好了，有的門在屋簷下面，太暗，看不清楚。那時候是早上，太陽剛好照在街上。",
+      "en": "When Tina read Sylvie's name, Sylvie moved her lamp to the other hand. She said she would hold the light for everyone. Some doors were dark. But the morning sun was on the street.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我也可以照亮，我有火。你為什麼一扇也不要？",
+      "en": "I can make light, too. I have fire. Why do you not want a door?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我怕我讀太快。先讓別人讀，好不好？",
+      "en": "I am afraid I will read too fast. Let the others go first, all right?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "她說話的時候看著你，說完了，眼睛就往坡上去了。坡上有十九戶，從這裡看得見屋頂和半扇藍色的門。你想跟著看，汀娜已經在趕人了，要你們趁太陽還在，快去讀。",
+      "en": "She looked at you while she spoke. Then her eyes went up the hill, where you could see nineteen roofs and half of a blue door. Tina was already telling you all to hurry.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "碼頭邊的水井有一個木頭屋頂，井欄給繩子磨出了一道一道的溝，深得可以放進一根手指。赫姆走得比你還急，他把手伸到井欄外面那一圈摸，摸到一行字，就停下來念。",
+      "en": "The well had a small wooden roof. Ropes had cut deep lines into its stone edge. Hemm hurried ahead and felt along the outside of the ring until he found some words.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "hemm",
+      "text": "「七井礦工敬贈。」……第八口！達克找了那麼多年的第八口，在這裡！",
+      "en": "\"A gift from the miners of Seven Wells.\" The eighth one! Dirk looked for it for so many years, and it is here!",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "四年級的秋天，你在七井礦場數過井，只有七口，大家卻都說第八口最甜。領水的單子年年寫八行，最後一行寫著「運礦隊用」。礦石從這個碼頭上船，礦工就在船邊替灰渡挖了一口井。",
+      "en": "In fourth grade you counted the wells at the mine. There were only seven, but everyone said the eighth was the sweetest. The miners had dug it here, beside the boats that carried their stone.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "下面還有一行小的，刻得比較新：「河搬了家，井搬不走。舊的那口蓋好了，水還是甜的。這是再挖的一口。」你想起四年級暑假，草地上那塊大石板，小龍說底下有甜味。那裡從前也是碼頭。",
+      "en": "Below was a newer line: \"The river moved house, but a well cannot move. We covered the old one. This one we dug again.\" You remembered a big flat stone in a field, and a sweet smell under it.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我就說有甜味！你們都說我肚子餓！",
+      "en": "I told you it smelled sweet! You all said I was just hungry!",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "赫姆笑了一聲，笑到一半用手去擦鼻子。他是這個鎮上看水尺的人，年輕時跟著礦船去七井做工，一直以為自己是礦場的人。他把帽子脫下來，對著井鞠了一個躬，動作很快，怕人家看見。",
+      "en": "Hemm laughed and then rubbed his nose. He used to read the water marks in this town. He took off his hat and made a quick bow to the well, hoping no one saw.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "井的屋頂底下釘著一塊木板，寫滿了粉筆字，擦掉又寫，寫了又擦。大家來打水，就在這裡交換消息。最上面那一塊還沒有擦：「十二日清早。水退了三級！可以打水，可以晒衣服了。」",
+      "en": "Under the roof was a board full of chalk words. People traded news here when they came for water. The last note said, \"Early on the twelfth. The water is down three steps! You can wash your clothes.\"",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "hemm",
+      "text": "退三級，那就對了。難怪他們今天早上在晒衣服。他們以為……嗯，要是我，我也會洗。",
+      "en": "Down three steps. So that is why they washed their shirts this morning. They thought... well, I would have washed mine, too.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "他說完就看著河。水尺在石階那一邊，他一整個早上都沒有走過去。你把木板上看得見的字抄下來，最多的是「有」。「有熱水。」「我家有兩張床。」「有人會接生嗎？」底下回：「有。楠娜。」",
+      "en": "He said no more and looked at the river. You copied the words you could still read. The one you saw most was \"have.\" \"We have hot water.\" \"We have two beds.\" \"Can anyone help a baby come?\" \"Yes. Nanna can.\"",
+      "next": "a14p"
+    },
+    "a14p": {
+      "type": "passage",
+      "title": "井邊的木板",
+      "text": "（粉筆字，一層蓋一層。你把還看得出來的抄下來。有人問，就有人在底下回。）\n\n「有熱水。窯火坊後面。自己帶桶子。」\n\n「我家空兩張床，一張短。」\n　　「短的給我。我也短。」\n\n「要會算數的人，兩個。算全鎮夠不夠睡。」\n　　「算好了。夠。擠一點。」\n\n「有人會接生嗎？快來木匠巷！」\n　　「有。楠娜。」\n　　「來過了。沒有要生。是蘿蔔吃太多。」\n\n「誰看見一隻鵝？牠會咬人。」\n　　「看見了。牠咬了我。」\n　　「那就是牠。謝謝。」\n\n「熱磚頭不要再送來我家了，我家有六塊。」\n　　「你傳給隔壁啊。」\n　　「隔壁有八塊。」\n　　「那就送去鈴樓。莉絲那裡有四十六雙腳。」",
+      "glossary": [
+        {
+          "word": "接生",
+          "meaning": "幫忙媽媽把小孩生下來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-read-doors-a14p-1",
+          "level": "retrieve",
+          "prompt": "那些用不完的熱磚頭，最後要送去哪裡？",
+          "choices": [
+            "送回窯火坊後面",
+            "送去鈴樓給孩子",
+            "送給隔壁那一家",
+            "送到木匠巷去"
+          ],
+          "answer": 1,
+          "explanation": "自己家六塊，隔壁家八塊，都太多了。最後一個人寫「那就送去鈴樓。莉絲那裡有四十六雙腳」，那是鎮上的孩子睡覺的地方。"
+        },
+        {
+          "id": "m7-read-doors-a14p-2",
+          "level": "interpret",
+          "prompt": "「算好了。夠。擠一點。」三句話合起來，是在說什麼？",
+          "choices": [
+            "床的數目剛剛好，一人可以睡一張",
+            "床已經太擠了，請大家不要再來",
+            "床其實不夠，大家讓一讓就睡得下",
+            "算的人不想再算了，隨便寫一個答案"
+          ],
+          "answer": 2,
+          "explanation": "要是床剛好，就不用擠。「擠一點」說出真正的情形是不夠，前面那個「夠」，是大家願意擠出來的。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "往坡上走，第一間就是磨坊。水車停在半圈，水珠掛在木板底下，一顆也沒有掉。約恩已經在門口了，他是這間磨坊的主人，六十八歲，兩邊膝蓋綁著厚布。他背對著門，不肯轉過來。",
+      "en": "The mill was the first house up the hill. Its wheel had stopped halfway. Yorn, who owned the mill, was sixty-eight. He stood with his back to the door and would not turn around.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "yorn",
+      "text": "門上寫的是我的字，我寫了什麼我大概猜得到。我那個人，吵架很大聲。你們念，念小聲一點。",
+      "en": "The words are mine, and I can guess what I wrote. I was loud when I argued. You read it, but read it softly, please.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "passage",
+      "title": "磨坊的門",
+      "text": "（從最底下往上讀。粗的字是約恩，細的字是燈手莫利。中間有別人插進來的話。）\n\n【一月六日中午】\n約恩：風停了不是好事。搬到坡上才安全。\n莫利：信上說船會來，叫我們等。沒有燈，船找不到碼頭。\n約恩：等洛伊問了風回來，再決定。\n\n【一月八日早上】\n約恩：不等了。水都到第八級了，搬到坡上才安全。\n莫利：燈熄了，外面的船找不到我們。\n約恩：那你留著，孩子先上坡。\n莫利：好。\n\n【一月九日　約恩】\n誰家冷，去誰家。\n（底下有人用燒過的木棒補：）記得敲門。\n（再底下，另一個人補：）敲了，沒有人在，還是進去。\n（最底下，小小的字：）進去了記得關門，貓會跑。\n\n【一月十日】\n莫利：我的燈油夠點九夜。你家的呢？\n約恩：我們坡上睡得早，不用點。\n（門邊放過一個油桶，地上還有一圈油印子。）\n\n【一月十一日】\n莫利：油收到了。你家那幾個小的，怕不怕黑？\n約恩：怕。可是他們看得見你的燈。",
+      "glossary": [
+        {
+          "word": "燈油",
+          "meaning": "點燈用的油"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-read-doors-b03-1",
+          "level": "retrieve",
+          "prompt": "一月八日早上，約恩本來想等什麼，後來說不等了？",
+          "choices": [
+            "等渡船從對岸回來",
+            "等洛伊問了風回來",
+            "等莫利把燈熄掉",
+            "等水退到第八級"
+          ],
+          "answer": 1,
+          "explanation": "六日中午約恩寫「等洛伊問了風回來，再決定」。八日水已經到第八級，他就寫「不等了」。"
+        },
+        {
+          "id": "m7-read-doors-b03-2",
+          "level": "infer",
+          "prompt": "吵到後來，兩個人各退了哪一步？",
+          "choices": [
+            "莫利把燈搬到坡上，約恩留在河邊",
+            "兩個人都上坡，把燈臺留給別人看",
+            "莫利先載孩子過河，再回來點燈",
+            "約恩讓莫利留下，莫利讓孩子上坡"
+          ],
+          "answer": 3,
+          "explanation": "約恩說「那你留著，孩子先上坡」，不再要燈手離開。莫利說「好」，也不再要孩子留在河邊等船。兩件都做，誰也沒有認輸。"
+        },
+        {
+          "id": "m7-read-doors-b03-3",
+          "level": "interpret",
+          "prompt": "十日約恩說「我們坡上睡得早，不用點」，門邊卻有一圈油印子。他真正做了什麼？",
+          "choices": [
+            "把家裡的燈油送給莫利了",
+            "不小心把一桶油打翻了",
+            "跟莫利借了油卻不承認",
+            "偷偷把莫利的油藏起來"
+          ],
+          "answer": 0,
+          "explanation": "隔天莫利寫「油收到了」。約恩嘴上只說自己用不到，沒有說要送他。他怕莫利不肯收，也怕別人知道他先低頭。"
+        },
+        {
+          "id": "m7-read-doors-b03-4",
+          "level": "evaluate",
+          "prompt": "「敲了，沒有人在，還是進去。」換成平常的日子，這句話會惹人生氣。這幾天為什麼可以？",
+          "choices": [
+            "因為鎮上本來就沒有人有鎖",
+            "因為有約恩答應，出了事他負責",
+            "因為屋主也知道，別人可能比他更需要",
+            "因為大家都很累，沒有力氣計較了"
+          ],
+          "answer": 2,
+          "explanation": "寫這幾句的人自己家也有門。他們寫在別人看得見的地方，等於是說，我家也一樣，你冷就進來。規矩要大家都願意，才算數。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你念完了。洛伊站在路邊，手裡拿著馬鞭，他的馬十八年前就跑丟了。他聽見自己的名字寫在門上，問你那一句是哪一天寫的。你說六日，後面八日又寫了一句，說不等了。",
+      "en": "You finished. Loy stood by the road with his riding whip. He asked which day they wrote that they would wait for him. \"The sixth,\" you said. \"On the eighth, they stopped waiting.\"",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "cairn-man",
+      "text": "不等了。……好，那就好。我在路上一直想，他們要是還在等我怎麼辦。",
+      "en": "They stopped waiting. Good. That is good. All the way home I kept thinking, what if they are still waiting for me?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "tale",
+      "title": "約恩轉過來，看自己寫的字",
+      "text": "約恩終於轉過來了。\n\n他先看最上面，再看中間，最後彎下腰去看最底下那幾行。他的膝蓋不好，彎下去的時候骨頭響了一聲。看到「搬到坡上才安全」，他用手指頭在那幾個字上面敲了兩下。\n\n「我寫得這麼用力。」他說，「筆都斷了，你看這裡，有一截炭還卡在木頭裡面。」\n\n那一截炭真的還在，像一顆黑色的痣。\n\n「莫利比我大二十幾歲。」約恩說，「我小時候，他就在點燈了。他這個人，你罵他，他不回嘴，他就去做他的事。我最氣這個，你跟他吵架，好像跟一根柱子吵。八號那天早上，我站在水裡，水到這裡，」他比了一下大腿，「我跟他說，你那盞燈要緊，還是人要緊？」\n\n「他說什麼？」你問。\n\n「他說，都要緊。」\n\n「可是你六日就知道要搬了，」小龍說，「為什麼等到八日？」\n\n約恩沒有馬上回答。他把膝蓋上的厚布解開，又綁回去。\n\n「因為丟臉。」他說，「六日中午，太陽好得很，一點風也沒有，大家都在晒棉被。我站在大街上喊，水要來了，搬到坡上去！有人就笑，說約恩啊，你家在坡上，你當然叫我們搬。我本來想再喊的。我又想，喊了，水沒有來，我這張臉要放哪裡？我就回家了。回家越想越氣，才跑去燈臺找莫利吵。其實我不是要跟他吵，我是要他說一句，對，你說得對。」\n\n「他有說嗎？」\n\n「他說，等洛伊回來再說。」約恩哼了一聲，「全鎮都在等別人先講。」\n\n七日半夜，橋斷的聲音把他叫醒。他從窗子看下去，水邊街的燈一盞一盞滅了。天一亮，他推著磨坊的推車下坡。第一趟，他想先救自己放在碼頭倉庫的一袋麥子，推到半路，看見一位老奶奶坐在門檻上，兩隻腳泡在水裡，手上還在摘菜，看到他就問，今天磨坊開不開門。約恩把那袋麥子卸在路邊，把她抱上車，連菜一起。\n\n「那袋麥子呢？」\n\n「漂走了。」約恩說，「我心疼到現在。她一路上都在跟我講價，說推車錢要用菜抵。」\n\n約恩停下來，用袖子去擦門板，擦了兩下，發現擦的是自己的字，趕快停手。\n\n「我那時候在想，你這個老石頭。可是他說完，就把他徒弟推過來給我，說這一個也算孩子，帶上去。那個孩子不肯走，抱著燈臺的柱子。莫利跟他說，你去坡上，你看得見我的燈，你每天晚上告訴約恩，燈有沒有歪。」\n\n你想起尼可。尼可一早就不見了，沒有人看見他去哪裡。\n\n「所以那幾天晚上，」約恩說，「我家樓上擠了二十幾個人，那個孩子就坐在窗戶旁邊，隔一陣子就說一次：沒有歪。大家就睡得著了。有一個太太說，比搖籃還好用。」\n\n他說到這裡笑了，露出缺掉的牙。然後他的臉又收起來。\n\n「你知道我後來每年冬天做什麼嗎？」他問你，「我在白牙山底下住了十八年。每年一月，我就把桌子搬上二樓，一張桌子，兩張椅子，還有米缸。鄰居問我做什麼，我說我怕水。山上哪裡來的水！我自己也覺得我瘋了，可是不搬，我就睡不著。」\n\n小龍想了一下。「搬上去以後呢？」\n\n「搬上去以後，我就坐在窗戶旁邊看。」約恩說，「看什麼，我也不知道。外面黑黑的。我總覺得，應該有一盞燈才對。」\n\n他蹲下來，把門邊那一圈油印子看了很久。圈圈很圓，中間的木板比旁邊乾淨。那是一個油桶放過的地方，桶子不在了。\n\n「我把油送去，放下就跑。」他說，「我不想讓他看見是我。結果那個孩子從樓上喊：『約恩爺爺，你跑什麼？』全坡都聽見了。」\n\n路邊有人笑出聲音。是雷夫，那個在路上鋪白石頭的人，他站在那裡聽，一邊笑，一邊把鼻子擦了又擦，擦得紅紅的。",
+      "glossary": [
+        {
+          "word": "痣",
+          "meaning": "皮膚上的小黑點"
+        }
+      ],
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "所以你們兩個，誰贏了？",
+      "en": "So who won, you or him?",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "yorn",
+      "text": "沒有人贏。孩子上坡，燈照點。這樣的架我一輩子吵過一次，再叫我吵，我還要跟他吵。",
+      "en": "No one won. The children went up the hill, and the light stayed on. I only ever had one argument like that. I would have it again.",
+      "next": "b08t"
+    },
+    "b08t": {
+      "type": "tale",
+      "title": "等了十八年的一句話",
+      "text": "「那我講一句。」洛伊說。\n\n他站在路邊很久了，手上的馬鞭捲起來，又放開。大家都看他，他就把馬鞭插進腰帶，走到門前面，蹲下來，去看最底下那一段。「等洛伊問了風回來，再決定。」他用手指頭照著筆畫慢慢點過去。\n\n「我六日中午出發的。」他說，「七日傍晚到了高原，身上全溼，去敲一家人的門。那個放羊的大姐讓我烤火，給我喝羊奶，我問她，我們那邊的風忽然停了，是什麼意思？她連想都沒有想，她說，鈴很久不響，先趕羊，再關門。」\n\n小龍啊了一聲。這句話牠知道，五年級的時候，葛妲坐在長桌旁邊說給大家聽，牠還幫忙按住了紙。\n\n「我那時候嫌她囉嗦。」洛伊說，「我說，我不問羊，我是替一整個鎮來問的，我要去問星塔。天還沒亮，我就走了。答案我前一天晚上就聽到了，我把它放在人家的桌上，自己往山上跑。」\n\n「後來呢？」\n\n「後來下大雪，馬跑丟了，我自己也丟了。」他抓抓頭，「我在那個大姐家附近疊了十幾年的石頭，天天看見她，還欠她一碗羊奶，就是想不起來我問過她什麼。」\n\n他跟你借炭筆。約恩那一句的下面，還有一塊手掌大的空白，他把字寫得很擠，剛好塞進去：\n\n「問到了。先趕羊，再關門。洛伊。」\n\n寫完他站起來，膝蓋上都是雪。約恩彎著腰，把那一行看了兩遍。\n\n「先趕羊，」約恩說，「再關門。那就是要先搬人。」\n\n「對。」洛伊說。\n\n「搬到高的地方。」\n\n「對。」洛伊說，「約恩伯伯，你六日說的，都對。」\n\n約恩的嘴巴閉得很緊，兩邊的鬍渣一直動。他想把手插進口袋，插了兩次都沒有插進去。\n\n「你這個小鬼，」他說，「十八年才回來講這一句。」\n\n「馬跑了嘛。」洛伊說。",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "約恩向你借炭筆。他在門上找，找到一塊空白的地方，寫了幾個字，寫完用身體擋住，不給大家看。小龍從他的腋下鑽過去看見了，牠看完，很有禮貌地沒有念出來，只說約恩爺爺的字變細了。",
+      "en": "Yorn borrowed your charcoal and wrote something in an empty space, hiding it with his body. The dragon looked under his arm. It did not read the words out. It only said his writing had grown thinner.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "鈴樓在碼頭旁邊，三層高，頂上掛鈴的橫木是空的，只剩一條繩子，尾巴打了一個結。一樓沒有東西，牆上有水痕。二樓鋪著乾草和毯子，一床挨一床，都是孩子睡的大小。",
+      "en": "The bell tower stood by the quay, three floors high, but the bells were gone. The ground floor was bare, with a water line on the wall. Upstairs lay straw and blankets, bed beside bed, all of a child's size.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "liss",
+      "text": "不要踩到靠牆那一排。那一排都是會踢被子的。",
+      "en": "Mind the row along the wall. Those are the ones who kick off their blankets.",
+      "next": "c02b"
+    },
+    "c02b": {
+      "type": "narration",
+      "text": "八日早上，孩子先去了坡上。可是船說來就來，來不及一個一個抱下坡，莉絲就把還沒有上船的孩子搬到這裡睡。水進了一樓，到樓梯第四級就停住了。",
+      "en": "At first the children had gone up the hill. But a boat could come at any time, and it took too long to carry them down. So Liss moved them here. The water filled the ground floor and stopped at the fourth step.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "莉絲說完，自己用手摀住嘴，這句話是嘴巴先說的。她在書塔打掃了十幾年，每天夜裡替歸還的書蓋毯子，最矮的那一層還多留一盞小燈。諾拉問她為什麼，她說，矮的比較怕黑。",
+      "en": "She put her hand over her mouth. The words had come out by themselves. At the Book Tower she used to cover the books with blankets at night and leave a small lamp for the lowest shelf.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "門板的裡面貼著一張紙，給煙燻黃了。希爾薇把燈舉高，光在紙上晃了一晃。莉絲說她的眼睛不行了，請你念，念的時候不要太大聲，她說完看看那些空空的毯子，又說，沒關係，你照平常的聲音念。",
+      "en": "On the inside of the door was a paper, brown with smoke. Sylvie lifted the lamp, and the light shook a little. \"Do not read too loudly,\" said Liss. Then she looked at the empty blankets. \"No, it is all right.\"",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "passage",
+      "title": "鈴樓二樓的床位表",
+      "text": "孩子四十六個，都在這裡。大人要找小孩，先敲門，再看表，不要用喊的。\n\n【靠牆一排】會踢被子的。十一個。\n【中間兩排】睡相好的。二十二個。\n【靠門】要上廁所的。八個。腳邊放鞋。\n【樓梯口】還不會走路的，五個。奶瓶在莉絲圍裙裡。\n\n【要記得的】\n艾德溫怕打雷。打雷的時候讓他抱著鞋子，他就不哭。\n雙胞胎不要拆開。拆開兩邊都哭。\n炘妮會跑回家看爐子，睡覺前要數她兩次。\n松果是男生，不要再幫他綁辮子。\n艾薇的枕頭借來了，上面有字，不要洗掉。她回來要還。\n\n【誰先上船】\n八日，還不會走路的，跟他們的媽媽。\n九日，靠門那一排和會踢被子的。\n十日，睡相好的。\n（後面補了一行，墨很淡）都走了。毯子不要收，說不定船又載回來。\n\n【睡不著的時候，跟他們一起念】\n一個挨一個，像豆子睡在豆莢裡。\n靠牆的不要踢，踢了牆會痛。\n聽見水聲，就數隔壁的呼吸，\n數到十個，天會亮一點點。",
+      "glossary": [
+        {
+          "word": "豆莢",
+          "meaning": "包著豆子的長條外殼"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-read-doors-c05-1",
+          "level": "retrieve",
+          "prompt": "莉絲要怎麼安排怕打雷的艾德溫？",
+          "choices": [
+            "讓他睡在靠門的地方",
+            "讓他抱著自己的鞋子",
+            "請他幫忙照顧雙胞胎",
+            "叫他數隔壁的呼吸"
+          ],
+          "answer": 1,
+          "explanation": "「艾德溫怕打雷。打雷的時候讓他抱著鞋子，他就不哭。」每一個孩子都有自己的辦法。"
+        },
+        {
+          "id": "m7-read-doors-c05-2",
+          "level": "infer",
+          "prompt": "從「誰先上船」這一段，看得出他們照什麼來排先後？",
+          "choices": [
+            "誰家裡離碼頭比較近",
+            "誰先把名字登記上去",
+            "誰最需要別人幫忙",
+            "誰睡覺的時候最安靜"
+          ],
+          "answer": 2,
+          "explanation": "第一天是還不會走路的和媽媽，再來是晚上需要人照顧的，睡相好、不用人幫的排最後。沒有人用抽籤，也沒有人比誰家重要。"
+        },
+        {
+          "id": "m7-read-doors-c05-3",
+          "level": "interpret",
+          "prompt": "孩子都走了，為什麼還寫「毯子不要收，說不定船又載回來」？",
+          "choices": [
+            "她怕收了毯子，會給人偷走",
+            "她太累了，沒有力氣再摺毯子",
+            "她希望晚一點有別的客人來睡",
+            "她捨不得，怕孩子回來沒有地方睡"
+          ],
+          "answer": 3,
+          "explanation": "她知道船是把孩子送去安全的地方，可是心裡沒有準備好讓床空著。這張表從頭到尾都在替別人想，最後一句才露出她自己。"
+        },
+        {
+          "id": "m7-read-doors-c05-4",
+          "level": "interpret",
+          "prompt": "那四行詩要孩子「數隔壁的呼吸」。這樣做有什麼用處？",
+          "choices": [
+            "讓孩子知道旁邊有人，慢慢就不怕了",
+            "讓孩子練習數數，功課不會退步",
+            "讓大人知道有沒有少掉一個人",
+            "讓孩子忘記外面在下雨"
+          ],
+          "answer": 0,
+          "explanation": "要數別人的呼吸，自己就得安靜下來，還要靠得很近。數到十個，就知道這個黑黑的房間裡有十個人陪著。"
+        }
+      ],
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你念到艾薇那一行，牆上的光忽然跳了一下。你回頭看，希爾薇已經把燈放在地上了，蹲著在調燈芯。那根燈芯好好的，沒有什麼要調。你把紙上剩下的字念完，念得比剛才慢。",
+      "en": "When you read the line about Ivy, the light jumped. You turned around. Sylvie had put the lamp on the floor and was fixing the wick. There was nothing wrong with the wick. You read on, more slowly.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "edwin",
+      "text": "我在上面。……莉絲阿姨，我現在打雷還是會抱鞋子。",
+      "en": "I am on the list. Liss, I still hold my shoes when it thunders.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "tale",
+      "title": "樓梯響到第七級",
+      "text": "艾德溫二十八歲了，在書塔的書庫當抄寫士，走路斯斯文文的，跟人說話以前會先說對不起。現在他一個人走下樓去，站在樓梯底下，抬起頭，把鞋子脫了下來。\n\n「我可以上去嗎？」他問。\n\n「踩旁邊，不要踩中間。」莉絲在二樓說。\n\n他踩了中間。\n\n第一級沒有聲音。第二級，咚。第三級，咚，咚。木頭空空的，每一級的聲音都不一樣，越往上越高。小龍跟著他數，數到第七級，艾德溫站住了。\n\n「就是這裡。」他說。\n\n五年級的時候，他告訴過你，他記得一道會響的樓梯，七級，有人在第七級把鞋子塞給他。他想不起那是誰。那幾年一下大雨，雨水打在空空的木頭上，他就會把鞋子脫下來，抱在懷裡，站在外面，要好久才放得開。\n\n他轉過來，坐在第七級上，鞋子放在膝蓋上。\n\n「那天晚上，樓下已經有水了。」他說，「我們二十二個排成一排，從樓上走下來，要去坐船。大人站在樓梯兩邊，一個接一個，把我們往下傳，好像在傳水桶。我排最後一個，因為我一直回頭看。前面的人都下去了，我不敢下去，水是黑的，看不到底。有一個大人站在這裡，就是我現在坐的這裡。他也光著腳，他把我的鞋子撿起來，放到我手上，叫我抱好。」\n\n「他說什麼？」你問。\n\n「他說，抱好，到乾的地方再穿。」艾德溫說，「然後他就把我整個人抱起來。我沒有碰到水，一滴也沒有。他的褲子溼到這裡，他在發抖，我聽見他的牙齒在響，可是他一直在跟我講話。他說我的鞋子很漂亮，問我是誰買的。」\n\n「船呢？」小龍問，「船上會不會晃？」\n\n「好晃。」艾德溫說。他的手在膝蓋上慢慢地一左一右，「船是拉著繩子走的，繩子結了冰，每拉一下，就有碎冰掉下來，掉在脖子裡。有人開始哭，一個哭，旁邊的就跟著哭。那個大人站在船中間，沒有叫我們不要哭。他說，上課。他說，七七？」\n\n「四十九。」小龍馬上說。牠最近剛背到這裡。\n\n「我們就喊四十九。整條船都在喊，喊得比水還大聲。然後繩子斷了。」艾德溫說，「砰的一聲，船就轉了半圈，燈也掉到水裡去了，什麼都看不見。沒有人來得及叫，因為他馬上又問，七八？」\n\n站在樓下的埃德抬起頭來。他一直在聽。\n\n「五十六。」埃德說，「二十二個小孩一起喊，五十六。我那時候抓著竹篙，把船往岸邊撐，手都沒有力氣了，我聽到五十六，我想，那我再撐一下好了。撐到九九八十一，船就到了。」\n\n莉絲坐在樓梯最上面，手裡摺著一條毯子，摺了又打開。\n\n「學堂的達里老師。」她說。\n\n艾德溫抬起頭。\n\n「你寫字左手寫，他也不罵你。」莉絲說，「他自己也是左撇子。他把你們二十二個送到對岸，本來就不用回來了，那邊有火，有熱湯。他自己找了一條小漁船，又坐回來了。我說你回來做什麼，學生都走了！他說，點名簿忘了拿。」\n\n「他有拿嗎？」\n\n莉絲想了很久。「我沒有看見他拿。」她說，「我只看見他在幫忙搬沙包。」\n\n艾德溫低下頭穿鞋。他把鞋帶繫得很慢，左邊繫好了，拆開，又繫一次。這一次你沒有假裝看別的地方，你走下樓梯，從他旁邊擠過去，坐在第六級，小龍坐在第五級，第五級響得最厲害。\n\n「達里老師。」艾德溫說。他又說了一次，像在回答點名，「達里老師，我到乾的地方了。」",
+      "glossary": [
+        {
+          "word": "左撇子",
+          "meaning": "習慣用左手做事的人"
+        },
+        {
+          "word": "點名簿",
+          "meaning": "老師用來記學生有沒有到的簿子"
+        }
+      ],
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "莉絲把毯子鋪回原來的地方，拍平了，連靠牆那一塊踢皺的樣子都照原來的弄回去。她站起來，跟你要了一張紙，把「誰家冷，去誰家」那三行抄了下來，摺好，放進圍裙口袋。",
+      "en": "Liss put the blanket back, even the part a child had kicked. Then she asked for some paper and copied the three lines from the mill door: \"If you are cold, go to any house.\"",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "liss",
+      "text": "晚一點我要請大家抄一份帶回去，寫在自己家的門上。不用說是哪裡來的。",
+      "en": "Later I will ask everyone to take a copy home and write it on their own door. They need not say where it came from.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "中午以前，大家陸續回到麵包店。分麵包的單子旁邊有一塊空白的牆，炘妮說可以借大家用。每個人把讀到的門說一遍，你負責寫。你帶出去的是一枝新炭筆，寫到後來，只剩下指甲那麼短。",
+      "en": "By noon everyone was back at the bakery. There was a clear space on the wall beside the bread list. Each person told about the doors they had read, and you wrote. Your charcoal wore down to a stub.",
+      "next": "d01t"
+    },
+    "d01t": {
+      "type": "tale",
+      "title": "三個人說自己讀到的門",
+      "text": "珮娜先說。她讀的是水邊街轉角第二家，門開著，屋裡有一張躺椅，椅子上的墊子坐出了一個屁股的形狀。\n\n「那是沐恩老伯的。」赫姆說，「他九十一歲，全鎮最老。他每天坐在那裡，看見誰都要問一句，今天風從哪裡來。」\n\n「門上就寫這個。」珮娜說，「他寫，六日那天風停了。他活到九十一歲，風停只見過一次，那一次是他七歲，他爺爺叫他把鍋子和雞都搬上屋頂。底下寫，這次我沒有雞了，誰來幫我搬椅子？」\n\n「有人去搬嗎？」\n\n「有。後面連著五個名字。」珮娜說，「搬了五次。他每次搬上去，就說樓上看不到人，又要人家把他搬下來。」\n\n大家都笑了。炘妮笑得最大聲，她說那個老伯買麵包，從來不肯付整數，一定要少一文，說這樣明天才有理由再來。\n\n埃德讀的是水邊街第五家，那是漢默的家。門上只有一段，寫的人火氣很大。\n\n「『十日。對面的波莉不肯上船，她說她的雞沒有人餵。我說我餵。她說我餵過，餵死兩隻。那好，大家都不要走。』」埃德照著念，念完把臉轉開，嘴角一直在動，「底下有波莉寫的，她寫，是三隻。」\n\n「他們兩個，後來有沒有上船？」你問。\n\n埃德搖搖頭。「他天天站在石階上，替我扶人上船。」他說，「我說這趟還有位子，你也上來。他說等一下。他站的那個地方，看得見她餵雞。」\n\n輪到小蘆，她站起來，又坐下去，才說她讀的是她自己家。\n\n「我媽媽叫樺娜。」她說。早上她還不知道，她是跟著繡蘆花的針腳，一路從旗桿找到木匠巷去的，那扇門的門簾上也有一排蘆花，每一針都往左邊倒。「她寫，『九日，小蘆過河買線，三天就回來。我走了，誰替她開門？』隔壁的人在底下寫，『門又沒有鎖。』我媽媽又寫一句。」\n\n她停下來。\n\n「『那湯誰熱？』」\n\n沒有人說話。巴特把他的椅子往她那邊挪了一點，咳了一聲，說換他。\n\n巴特讀的門也在木匠巷。那一家的窗簾是藍色的，窗子朝西，窗邊放著一張凳子，凳子前面的地板磨得比別的地方亮。桌上擺了兩副碗筷，其中一副是乾淨的。\n\n「門上寫什麼？」你問。\n\n「寫她哪裡也不去。」巴特說。他翻開手掌，他怕記錯，把字抄在手心裡，「『十日。我家空一張床，誰要睡就來睡。右邊那張是我先生的工作檯，不要動他的刨子。他坐渡船去幫忙抱孩子上岸，說天黑以前回來。船位給別人，我在這裡等，他眼睛不好，要看得見窗戶。』」\n\n巴特把手掌合起來。\n\n「她叫桂妮。」他說，「門板最底下刻了一扇小窗子，窗子裡有一盞燈。那個刻法，我們見過。」\n\n你見過。三年級，岔路旅店，那位每年春天都坐在同一張椅子上的老客人。他在路標上刻過一模一樣的窗子，他叫班諾，是木匠，他說有人在窗邊等他，他說得出她的圍裙是什麼顏色，說不出她的名字。\n\n小龍的尾巴在地上拍了一下。「她叫桂妮！」牠說，「我們要寫信！現在就寫！」\n\n你在紙上寫下「桂妮」，旁邊寫「班諾」，畫一條線把兩個名字連起來。你的手有一點抖，那條線畫歪了。汀娜看了一眼，說歪的也算連到了。\n\n第三個說的是雷夫。他鼻子紅紅的，話很短。\n\n「我那扇門，沒有字。」他說，「只有手印。大的，小的，最小的這麼一點點。」他伸出大拇指比了一下，「最小的那個是人家抓著他的手按上去的，旁邊寫，生下來第三天。」\n\n屋裡靜了一下。莉絲問：「男的女的？」\n\n「沒有寫。」雷夫說。他拿袖子擦鼻子，擦了又擦，「寫著，『還沒有取名字，先上船。』」\n\n珮娜這時候想起來，她還帶了一樣東西。她從圍裙底下拿出一團溼溼的紙，攤在桌上，紙一碰就分成好幾條。那是在沐恩老伯的門檻底下找到的。",
+      "glossary": [
+        {
+          "word": "刨子",
+          "meaning": "把木頭磨平的工具"
+        }
+      ],
+      "next": "d01u"
+    },
+    "d01u": {
+      "type": "narration",
+      "text": "你寫到後來，在紙的右邊多畫了一欄。前面寫的是誰家，哪一天，多出來的這一欄，寫的是他們說為什麼不走。等人開門。餵雞。看窗戶。樓上看不到人。你看了看，沒有一個人寫「害怕」。",
+      "en": "As you wrote, you drew one more column. It said why each of them did not leave. To open the door for someone. To feed the hens. To keep a window lit. No one had written \"I am afraid.\"",
+      "next": "d01v"
+    },
+    "d01v": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我也會這樣。我不敢去上廁所的時候，都說我在看家。",
+      "en": "I do that, too. When I am scared to go out in the dark, I say I am guarding the house.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "mend",
+      "prompt": "把泡過水的紙一條一條攤平，拼回原來的樣子",
+      "title": "門檻底下的紙",
+      "cols": 1,
+      "pieces": [
+        "十日，渡船第五趟。開到對",
+        "岸，繩子斷了。埃德在那邊",
+        "喊，人都沒事，他也沒事，船",
+        "回不來了。剩下的人改坐小",
+        "漁船，一趟四個。誰先坐，看",
+        "船位表，大家輪流寫，不要用",
+        "搶的。喊的人記得回他一聲。"
+      ],
+      "explanation": "「對」接「岸」，「那邊」接「喊」，「船」接「回不來了」，「小」接「漁船」，「看」接「船位表」，「不要用」接「搶的」。渡船要拉著一條繩子才過得了河，繩子斷在第五趟，埃德和船都留在對岸。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "我喊了一整夜。我說，我想辦法回去！……對面有人回我。水聲那麼大，我聽不清楚他說什麼。",
+      "en": "I called all night. I said I would find a way back! Someone answered me from this side. The water was so loud. I could not hear what he said.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "沒有人知道那個人回了什麼。艾妲把手放在她爸爸的手上，他的手還握著槳。你在那張紙的最後一行底下，看見一個小小的勾，是別人用另一枝筆打的。有人照做了，回過他了，打了一個勾。",
+      "en": "No one knew what the voice had said. Ada put her hand on her father's. Under the last line of the sheet was a small check mark, made with a different pen. Someone had answered him, and marked it done.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "order",
+      "prompt": "把五天的事，照先後排成一張表。",
+      "items": [
+        "八日，水到第八級，麵包一戶一個，還不會走路的孩子先上船",
+        "九日，麵包少了六個，約恩在門上寫：誰家冷，去誰家",
+        "十日，渡船的繩子斷在對岸，剩下的人改坐小漁船",
+        "十一日，孩子都走了，麵包改給划船的人",
+        "十二日清早，水退了三級，有人打水，有人晒衣服"
+      ],
+      "hint": "門上的日期、麵包的數目、水的級數，都可以幫你",
+      "explanation": "麵包店的門、磨坊的門、床位表和井邊的粉筆字，每一份都只記了一點，合起來才是五天。九日的麵包是三十四個，比四十少六個。渡船那張紙寫著十日，所以改坐小漁船在十日以後。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "你把表寫完，從頭看到尾，覺得好像少了一樣東西，又說不出來。巴特看了一會兒，替你說了。四十扇門，寫了五天，沒有一扇寫著「救命」。寫的都是還有幾條毯子，誰家有熱水，哪一個孩子會怕黑。",
+      "en": "You read the list from end to end. Something was missing. Bart said it for you. Forty doors, five days, and not one of them said \"Help.\" They told of blankets, hot water, and who was afraid of the dark.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "為什麼不寫？",
+      "en": "Why did they not write it?",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "choice",
+      "prompt": "羅德元帥看著你，等你回答。你說……",
+      "options": [
+        {
+          "text": "「寫在門上，外面的人又看不見。寫給鄰居看的，是鄰居幫得上的事。」",
+          "next": "d09a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "help-outside"
+            }
+          ]
+        },
+        {
+          "text": "「有寫。寫『我家有兩張床』，就是在說，我來幫你。」",
+          "next": "d09b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "help-inside"
+            }
+          ]
+        }
+      ]
+    },
+    "d09a": {
+      "type": "narration",
+      "text": "元帥點點頭。「外面的人看不見。」他重複了一次，轉頭去問哈根，那外面的人當時在做什麼。哈根把手上的錫杯放下，說：「在路上，元帥。」他沒有說走的是哪一條路。元帥也沒有再問。",
+      "en": "The marshal nodded. \"The people outside could not see it.\" He asked Hagen what the people outside were doing then. \"They were on the road, sir,\" said Hagen. He did not say which road.",
+      "next": "d10"
+    },
+    "d09b": {
+      "type": "narration",
+      "text": "元帥點點頭。「寫給鄰居的，不用喊。」他說完，拿起桌上的炭筆，想把這句話寫在表的最底下，寫了兩個字就忘記後面要寫什麼。他把筆還給你，說先留著，等他想起來。",
+      "en": "The marshal nodded. \"To a neighbor, you need not shout.\" He took the charcoal to write that down, but after two words he forgot the rest. \"Leave it,\" he said. \"I will remember.\"",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "大家圍著那張表說話的時候，你去找希爾薇，想把燈還給她。她站在窗邊，臉朝著外面。從那個窗口看出去，看不到河，看不到碼頭，只看得到坡上。她把燈接過去，說了一聲謝謝，眼睛沒有轉回來。",
+      "en": "While they talked, you took the lamp back to Sylvie. She was at the window. From there you could not see the river or the quay. You could only see the hill. She thanked you, but did not turn around.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "no-word-help",
+      "title": "門上沒有一扇寫救命",
+      "entry": "我讀完了井邊的粉筆字、磨坊的門和鈴樓的床位表。約恩和燈手莫利吵了兩天，最後孩子上坡，燈照點。四十扇門寫了五天，沒有一扇寫著救命，寫的都是誰家有熱水、哪個孩子怕黑。莉絲把「誰家冷，去誰家」抄下來帶走了。希爾薇一扇門也不肯讀。"
+    }
+  }
+}
