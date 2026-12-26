@@ -4611,6 +4611,30 @@
 書塔最小的學徒，外觀照六年級下學期〈書塔〉的條目，這裡只有說話，沒有站在地圖上。七歲，女。
 - 外觀：`a tiny scribe apprentice girl, round face, short dark brown bob, missing front teeth, oversized grey robe with sleeves tied by cloth ribbons`
 
+### 葛洛 `gelo`
+〈大家什麼都來問他〉。長明城井邊做鞋子的，和隔壁共用一道牆。五十二歲，男，1.72 公尺。只有說話，沒有站在地圖上。
+- 臉與髮：方下巴，灰褐色短髮，嘴裡常常咬著兩根小釘子
+- 衣著：皮圍裙，袖子捲到手肘
+- 外觀：`a square-jawed shoemaker of fifty-two, short grey-brown hair, leather apron, small nails held between his lips, sleeves rolled up`
+
+### 蘇拉 `sura`
+〈大家什麼都來問他〉。長明城井邊做米糕的，和葛洛共用一道牆，貓都從她家跳過去。五十歲，女，1.56 公尺。只有說話，沒有站在地圖上。
+- 臉與髮：圓臉，黑髮盤起來，用白布包著
+- 衣著：靛藍短衫，白圍裙，手上常常拿著竹盤
+- 外觀：`a round-faced rice cake maker of fifty, black hair wrapped in white cloth, indigo short jacket, white apron, holding a bamboo tray`
+
+### 灰頭巾的太太 `joyi-mother`
+〈大家什麼都來問他〉〈搬小凳子去問人家〉。喬依的媽媽，燙衣服的。四十四歲，女，1.60 公尺。只有說話，沒有站在地圖上。
+- 臉與髮：瘦臉，灰頭巾包得很緊，額頭上有一條皺紋
+- 衣著：乾淨筆挺的灰裙子
+- 外觀：`a thin laundress of forty-four, tight grey headscarf, neat pressed grey dress, worried brow`
+
+### 喬依 `joyi`
+〈大家什麼都來問他〉只站著，〈搬小凳子去問人家〉才說話。想學打鐵的姊姊。十八歲，女，1.68 公尺。
+- 臉與髮：濃眉毛，褐色長辮子塞在領子裡
+- 衣著：藍裙子，木底鞋；兩隻手很大，指頭上有燙過的小疤
+- 外觀：`a strong young woman of eighteen with thick eyebrows, a long brown braid tucked into her collar, blue skirt, wooden-soled shoes, large hands with small burn scars`
+
 ### 哈莫 `miner-hammo`
 〈五位塔主都來了〉起。七井礦場的老礦工，問塔日扛著鐵鎚來砸門。太太在礦場煮飯，前年冬天過世，留下一張他讀不懂的紙條。七十四歲，男，1.68 公尺。
 - 臉與髮：四方臉，白鬍子剪得短短的，指甲縫裡有洗不掉的黑
