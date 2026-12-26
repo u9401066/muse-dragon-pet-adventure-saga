@@ -4145,6 +4145,26 @@
 - 姿態與脾氣：什麼都想學，跑來跑去
 - 地圖：正面立牌一張（先借用 `boy`）
 - 外觀：`a lively medieval cabin boy of twelve, short curly hair, peeling sunburnt nose, oversized sailor shirt tied with rope, a grey cat on his shoulder`
+### 漁村的阿嬤 `village-gran`
+〈晚鐘號〉第 5、6 幕。東邊小漁村三戶人家裡年紀最大的，背著孫子上船。不取名字。六十九歲，女，1.52 公尺。
+- 臉與髮：圓臉，灰白頭髮盤成一個小髻，被海風吹散了幾綹
+- 衣著：深褐粗布衣裙，背嬰兒的長布巾
+- 隨身物：睡著的嬰兒，只有她抱才不哭
+- 姿態與脾氣：說話慢，先把小的安排好才坐下來
+- 地圖：不上地圖（只在對話與插圖出現）
+- 外觀：`a kind weathered medieval fishing-village grandmother of sixty-nine, round face, grey-white hair in a small loose bun, dark brown homespun dress, a sleeping baby wrapped on her back in a long cloth, a borrowed ship blanket over her shoulders`
+### 抱鍋子的女孩 `pot-girl`
+〈晚鐘號〉第 5、6 幕。鍋子裡裝著家裡那口井的最後一鍋水，吃飯睡覺都抱著。不取名字。七歲，女，1.18 公尺。
+- 臉與髮：尖下巴，兩條溼溼的細辮子，一條鬆掉了
+- 衣著：太大的毛線衣，袖子蓋住手，光腳穿著別人的大襪子
+- 隨身物：一個有蓋子的黑鐵鍋
+- 姿態與脾氣：不太說話，說了就很認真；負責喊水有沒有碰到線
+- 地圖：不上地圖（只在對話與插圖出現）
+- 外觀：`a serious medieval fishing-village girl of seven, pointed chin, two thin damp braids, one coming undone, an oversized knitted jumper with sleeves over her hands, borrowed big socks, hugging a small lidded black iron pot`
+### 划船的女人 `rower`
+〈晚鐘號〉第 6 幕，老水手說的往事裡，大風暴那天划小船救人的女人。就是年輕時的瑪芮，四年級不可以說破，臉用雨和帽簷遮住。
+- 地圖：不上地圖；沒有立繪也可以，用雨中的背影就好
+- 外觀：`a strong woman rowing a small rescue boat in a night storm, seen from behind or with her face hidden by rain and a dripping hood, one hand reaching out over the side, a shuttered lamp at the bow`
 ### 紙坊師傅 `mill-master`
 〈羊皮紙坊〉。老先生從白裡叫回來的人。五十六歲，男，1.72 公尺。
 - 臉與髮：長臉，灰髮往後梳，手指被石灰水泡得發白

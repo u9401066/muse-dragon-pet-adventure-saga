@@ -17,6 +17,7 @@ import m3WhatToWrite from './m3-what-to-write.json';
 import m4BehindDoor from './m4-behind-door.json';
 import m4HalfSentence from './m4-half-sentence.json';
 import m4MothLamp from './m4-moth-lamp.json';
+import m4OneSeat from './m4-one-seat.json';
 import m4WhiteLine from './m4-white-line.json';
 import m5AiringDay from './m5-airing-day.json';
 import m5AverageSixteen from './m5-average-sixteen.json';
@@ -241,6 +242,7 @@ export const files: readonly unknown[] = [
   m4BehindDoor,
   m4HalfSentence,
   m4MothLamp,
+  m4OneSeat,
   m4WhiteLine,
   m5AiringDay,
   m5AverageSixteen,

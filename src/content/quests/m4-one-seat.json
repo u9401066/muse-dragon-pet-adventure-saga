@@ -1,0 +1,619 @@
+{
+  "questId": "m4-one-seat",
+  "title": "拉斯的船還剩一個位子",
+  "curriculum": ["綜 Cb-II-1", "國 Bb-II-4", "國 Bb-II-6"],
+  "grade": 4,
+  "thread": "main",
+  "act": 6,
+  "status": "published",
+  "zone": "evening-bell",
+  "giver": "拉斯",
+  "note": "十九個人擠在廚房裡發抖，他們還謝謝你打燈。先去幫拉斯煮湯，再想辦法送他們去三燈港。",
+  "needs": ["done:m4-half-sentence"],
+  "cast": {"las": "拉斯", "old-sailor": "老水手", "door-voice": "門後的女人", "village-gran": "漁村的阿嬤", "pot-girl": "抱鍋子的女孩", "rower": "划船的女人"},
+  "beats": [
+    {"object": "las", "at": "a01", "until": "b01", "objective": "十九個人都凍壞了。去廚房幫拉斯煮湯"},
+    {"object": "weigh-board", "at": "b01", "until": "c01", "objective": "要送他們去三燈港。小船一趟只能坐八個人，誰先走？"},
+    {"object": "las", "at": "c01", "until": "d01", "objective": "拉斯一個人坐在空桶子上。去問他為什麼沒有吃"},
+    {"object": "lamp-door", "at": "d01", "objective": "去門口告訴她，十九個人都平安了。希爾薇陪你去"}
+  ],
+  "adds": [
+    {"id": "pot-on-deck", "kind": "clue", "sprite": "barrel", "name": "放井水的小桶子", "at": [7, 3], "room": "galley", "when": "after", "talk": ["小女孩走以前，從鍋子裡倒了一點井水給拉斯。拉斯裝進小桶子，蓋子壓得緊緊的，誰也不准碰。"]}
+  ],
+  "changes": [
+    {"object": "las", "talk": ["杯子我自己會洗。……你們兩個，以後要是問得出來那個人叫什麼，記得告訴我。", "吃完記得把碗掛起來。船會晃，碗放在桌上，會自己走掉。"]},
+    {"object": "old-sailor", "talk": ["說出來以後，昨天晚上我睡得比較好。你刷的那一段線，歪歪的，我沒有改。", "從前有船從東邊的大河下來，載滿了紅石頭。碼頭叫什麼……我嘴巴張開了，字出不來。"]},
+    {"object": "weigh-board", "talk": ["木板上還留著三個名字，旁邊有一堆炭筆點的黑點。後面的字是漁村的人自己寫的。"]},
+    {"object": "lamp-door", "talk": ["裡面很安靜。你敲了兩下，過了好久，才聽見一下。"]}
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "二月五日，天還沒有亮，廚房就擠滿了人。十九個人坐在地上、床上、桌子底下，每個人身上都包著一條毯子。拉斯把剩下的麵粉全部搬出來，一袋也沒有留。",
+      "en": "It was February fifth. The sun was not up. Nineteen people sat in the kitchen with blankets. Las took out all of his flour.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "las",
+      "text": "會揉麵的過來揉麵！不會的去燒水！手沒有洗的不准碰我的鍋子！",
+      "en": "Can you make bread? Come here! If not, boil the water! Wash your hands first!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你揉麵揉得特別用力。昨天晚上你沒有睡，一閉上眼睛，就看見那道線在水裡面。小龍蹲在你旁邊，把掉在地上的麵粉一點一點掃成一堆，沒有偷吃。",
+      "en": "You worked very hard. You did not sleep last night. You closed your eyes, and you saw the line under the water. The dragon cleaned the floor. It did not eat anything.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "一個小女孩抱著鍋子坐在爐子邊。從上船到現在，她吃東西也抱著，睡覺也抱著。小龍問她鍋子裡是不是有湯，她搖搖頭，把蓋子打開一條縫。",
+      "en": "A little girl sat by the fire with her pot. She had it all night. \"Is it soup?\" asked the dragon. She opened it a little.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "pot-girl",
+      "expr": "sad",
+      "text": "是我們家的井水。昨天井不見了，我就只剩下這一鍋。蓋子不可以一直開，會跑掉。",
+      "en": "It is water from our well. We cannot find our well now. This is all I have. Do not open it for long.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "老阿嬤替她把話說完。他們住在東邊的一個小漁村。上個月，村口的牌子白了。接著大家出門，回來就找不到自己的門。前天早上，井也找不到了。",
+      "en": "The old woman told you more. They came from a small village in the east. First, the sign was white. Then people could not find their doors. Then the well was gone.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "village-gran",
+      "text": "沒有水喝，三戶人家就一起上了船。村子叫什麼，我們在船上想了一路，沒有一個人想得起來。",
+      "en": "We had no water. So three families got in one boat. We could not remember our village's name.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "那條船畫的是十二個人的線。他們也看見水過線了，可是沒有人肯叫誰下船。船上的人都是鄰居，每一個都看著他長大的，要叫誰等下一趟？根本沒有下一趟。",
+      "en": "The line was for twelve. They saw the water. But they did not say, \"Get off.\" They were all neighbours. And there was no next boat.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "village-gran",
+      "expr": "gentle",
+      "text": "我們在海上繞了兩天，一盞燈也沒看到。後來就看見你的燈，叫我們過去。孩子，謝謝你叫我們來。",
+      "en": "We were at sea for two days. There was no light. Then we saw your light. It said, \"Come.\" Thank you, child.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "她握住你的手，你的手上都是麵粉。你想說不要謝我，你想說我差一點害你們撞上石頭。你張開嘴，一個字也說不出來，只好低下頭，再去揉那團已經揉好的麵。",
+      "en": "She held your hand. You wanted to say, \"Do not thank me.\" But no words came out. You looked down. You made the bread again. It was ready before.",
+      "next": "a10a"
+    },
+    "a10a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "麵可以了，放著讓它睡一下。你也去睡一下，這裡有我。",
+      "en": "The bread needs a rest now. You need a rest, too. I am here.",
+      "next": "a10b"
+    },
+    "a10b": {
+      "type": "narration",
+      "text": "你搖搖頭，說你不想睡。你把小女孩的溼襪子拿過來，跟大家的一起掛在爐子邊，一雙一雙把腳跟對齊。只要手上有事做，那道線就會慢一點跑出來。",
+      "en": "You did not want to sleep. You put the wet socks near the fire, one by one. When your hands worked, you did not see the line so much.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你的眼淚掉進麵裡了。沒關係，拉斯說麵包本來就要加鹽。",
+      "en": "There is water from your eyes in the bread. It is all right. Bread needs salt.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "二月六日，風小了。大漁船答應載他們去三燈港，港裡的人會幫忙找地方住。跟上次一樣，大船停在礁石外面，得用小船一趟一趟送過去。一趟最多坐八個人。",
+      "en": "On February sixth, the wind was small. A big fishing boat came. It could take them to Three Lamps Harbor. But the small boat took only eight people.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "老水手把排船的木板搬出來，把炭筆遞給你。你是學徒，字寫得最快，寫名單的事，當然找你。大家圍過來，十九個人都看著你手上的筆。",
+      "en": "The old sailor gave you the board and some charcoal. You wrote fast. Nineteen people looked at your hand.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你先寫背著嬰兒的老阿嬤。再寫抱鍋子的小女孩。再寫她哥哥。三個名字，寫得很順。這時候，有人拉了拉你的袖子。",
+      "en": "First you wrote the old woman's name. Then you wrote the little girl's name. Then her brother's name. Then someone pulled your sleeve.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "pot-girl",
+      "text": "我爸爸呢？你會寫我爸爸嗎？",
+      "en": "What about my father? Will you write his name?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "她爸爸站在最後面，對你笑了笑，好像在說沒有關係。你的筆停在木板上。還有五個位子，十六個人。寫了這一個，就要跳過另一個。你憑什麼？",
+      "en": "Her father stood at the back. He smiled at you. You stopped. There were five seats and sixteen people. Who was next? How could you choose?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "炭筆在木板上點了一下，又點了一下，點出一堆黑點。前天你也沒有問他們，就替他們決定了。你把筆放下來，放到老阿嬤的手裡。",
+      "en": "You made only black dots on the board. Last time, you did not ask them. You put the charcoal in the old woman's hand.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "你們想怎麼排？你們比我們清楚誰跟誰要在一起。",
+      "en": "How do you want to go? You know your people best.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "他們自己排",
+      "text": "十九個人在甲板上圍成一圈，坐不下的就站在後面。\n\n「小的先走。」老阿嬤說。沒有人反對。\n\n「那我最後走。」一個叔叔馬上舉手。他前天晚上爬上船的時候扭到了腳，腳踝腫得像一顆麵包，他把它藏在毯子底下，還以為沒有人看到。\n\n「你坐中間那一趟。」他太太說，「你的腳一碰水就叫，叫了一個晚上，大家都不用睡。」\n\n所有的人都笑了，叔叔也笑，笑得有一點不好意思。\n\n你坐在圈圈外面，拿著筆，聽他們一件一件說。你本來想好了三個名字，現在一聽，才發現你漏掉了好多事。你不知道嬰兒只有阿嬤抱著才不哭，抱給別人，全船都會很吵。你不知道誰的耳朵聽不清楚，得有人坐在旁邊幫忙看。你也不知道，那個看起來最強壯的哥哥其實很怕水，要讓他坐在會唱歌的阿姨旁邊。\n\n「我爸爸要划船。」抱鍋子的小女孩說。\n\n「對，會划船的要分開。」拿槳的老人點點頭，「不可以全部坐在同一條船上。前天我們就是這樣，會划的都擠在後面，誰的手也伸不開。」\n\n說到前天，大家安靜了一下。\n\n「前天，我應該說水過線了。」老人看著自己的手，「我看見了。我沒有說。」\n\n「我也看見了。」扭到腳的叔叔說。\n\n「我也是。」後面又有一個人說。\n\n風吹過來，那面補了又補的窗簾從毯子堆裡飛起來，小水手跳起來去抓。沒有人接著說下去，可是你看見好幾個人坐得更近了一點。\n\n「這次我們先說好。」老阿嬤把嬰兒換到另一隻手上，「誰看見水碰到線，誰就喊。小孩也可以喊。喊了，大家就停，不可以罵人。」\n\n「我來喊！」小女孩把鍋子舉得高高的。\n\n「妳的鍋子先蓋好。」她哥哥說。\n\n他們又講了好一會兒，講完了，才想起來旁邊還有你。拿槳的老人對你招招手，你就挪過去。他說一句，你寫一句，寫完再從頭念給大家聽。念到一半，有兩個人說要換位子，你就把名字擦掉，再寫一次。\n\n這張名單寫了好久，比你自己一個人寫要久得多。可是寫完以後，沒有一個人拉你的袖子。",
+      "glossary": [
+        {
+          "word": "腳踝",
+          "meaning": "腳和小腿中間，可以轉動的地方"
+        }
+      ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "漁村的人自己說好了三件事：\n一、抱著小孩的人最先走。\n二、每一趟最多八個人，都要有兩個會划船的。\n三、最會看浪的老人和他的兩個兒子，最後走。\n\n照他們的意思，把三趟排好。",
+      "items": [
+        "老阿嬤和嬰兒、一個媽媽、三個小孩、兩個會划船的",
+        "扭到腳的叔叔、兩個阿姨、三個大孩子、兩個會划船的",
+        "拿槳的老人和他的兩個兒子"
+      ],
+      "hint": "從第一趟排到第三趟。",
+      "explanation": "第一趟八個，第二趟八個，第三趟三個。八加八再加三，剛好十九個人，一個也沒有少。",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "小船跑了三趟，漁夫再把空船划回來。前兩趟出發以前，都有一個孩子趴在船邊看線，看完大聲喊：「沒有碰到！」第三趟沒有小孩，換你來喊。",
+      "en": "The boat made three trips. Before each trip, a child looked at the line. \"It is dry!\" they shouted. The last trip had no children. So you did it.",
+      "next": "b09a"
+    },
+    "b09a": {
+      "type": "narration",
+      "text": "每一趟平安送到，大漁船上的人就用槳敲船板，敲得很大聲：三長，兩短。晚鐘號這邊，拉斯拿鍋子回敲。敲完第三趟，他手上的鍋子凹了一塊，他說不要緊。",
+      "en": "Each time, they knocked on the big boat. Three long, two short. They were safe! Las knocked back with his pot. After the last trip, his pot was not round.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "第三趟只坐三個人，船浮得高高的。你跟老水手站在甲板上看。他手裡拿著刷子，沒有在刷。看著看著，他忽然開口了。",
+      "en": "There were only three people on the last trip. You stood with the old sailor. He had his brush, but he did not paint. Then he spoke.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "上次跟你說到大風暴。我沒有說完。……你要是不嫌我囉唆，我現在說給你聽。",
+      "en": "I did not finish my story about the big storm. Do you want to hear it now?",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "他說，你把眼睛閉起來，才知道那天有多黑。你照做了。風聲變大了，腳底下的甲板好像不見了。你不是學徒了。你四十五歲，是一個水手，你的漁船剛剛翻掉。",
+      "en": "\"Close your eyes,\" he said. So you closed them. The wind was loud now. You were not a child. You were a sailor. Your boat was gone.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "水冰得像有針在刺。你抱著一塊木板，看見一盞燈。一個女人划著一條救人的小船過來，船上已經坐滿了人，每一個你都認識，都是同一個港的。",
+      "en": "The water was so cold. You held a piece of wood. Then you saw a light. A woman came in a boat. It was full of people, and you knew all of them.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "rower",
+      "text": "手給我！“There is room for one more!” 還有位子！",
+      "en": "Give me your hand! There is room for one more!",
+      "listen": "hand",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "你看見水已經快要爬進船裡了。她也看見了。她把手伸得長長的，臉上都是雨水，手一點也沒有抖。",
+      "en": "The water was almost in the boat. You saw it. She saw it, too. But she held out her hand.",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "你抱著木板，在水裡一上一下。你要……",
+      "options": [
+        {
+          "text": "抓住她的手",
+          "next": "b16a"
+        },
+        {
+          "text": "大喊：「滿了！你們先走！」",
+          "next": "b16b"
+        }
+      ]
+    },
+    "b16a": {
+      "type": "narration",
+      "text": "你抓住了。她的手好有力氣，一下就把你拉了上去。大家擠一擠，真的擠出了一個位子。有人拍你的背，有人把帽子給你戴。你心裡想，得救了。",
+      "en": "You took her hand. She pulled you up. The others moved, and there was a seat for you. \"I am safe,\" you thought.",
+      "next": "b17"
+    },
+    "b16b": {
+      "type": "narration",
+      "text": "「我一個也不丟下！」她喊得比風還大聲，抓住你的領子，把你整個人拉了上去。大家擠一擠，真的擠出了一個位子。有人拍你的背，有人把帽子給你戴。",
+      "en": "\"I will not leave anyone!\" she shouted. She pulled you up by your shirt. The others moved, and there was a seat for you.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "她划，你也幫忙划。岸上的燈已經看得到了。這時候來了一個浪，一點也不大，平常連睡著的人都不會醒。船輕輕地歪了一下，水就進來了。",
+      "en": "The boat went to the shore. You could see the lights. Then a wave came. It was not big at all. The boat moved to one side, and the water came in.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "你張開眼睛。你又是學徒了。老水手還站在你旁邊，看著第三趟的小船慢慢靠上大漁船，三個人都站了起來，對你們揮手。",
+      "en": "You opened your eyes. You were a child again. The old sailor was next to you. The small boat was at the big boat now. All three people waved to you.",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "expr": "sad",
+      "text": "七個人沒有回來。我是最後一個被拉上去的。",
+      "en": "Seven people did not come back. I was the last one in the boat.",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "你想起那個木盒子，想起七盞紙船燈，還有他小聲叫的七個名字。你把他手上的刷子拿過來，蹲下去，沾了白漆，替他把晚鐘號的線又刷了一遍。",
+      "en": "You remembered his seven paper boats and the seven names. You took his brush. You painted the white line for him.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "漁村的人都走了，廚房空得好奇怪。地上掃得乾乾淨淨，十九個碗洗好了，掛成一排。桌上只有你和小龍的兩個碗，拉斯那一碗，還在爐子上，一口也沒有動。",
+      "en": "The kitchen was empty now. Nineteen clean bowls were in a line. Las did not eat his soup.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "他坐在空的麵粉桶上，手放在膝蓋上，一句話也沒有說。你從來沒有看過他這樣。你把他的碗端過去，放在他旁邊，告訴他：「湯會冷。」",
+      "en": "He sat on the empty flour bin. He was very quiet. You put his bowl next to him. \"The soup will get cold,\" you said.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "還剩一個位子",
+      "text": "拉斯看著那碗湯，好像在看很遠的地方。\n\n「你們兩個過來坐。」他說，「小聲一點，不要吵到鍋子。」\n\n他把掛在腰上的那個錫杯解下來，放在你的手心。你每天都看見它，還以為那是他試湯用的。杯子舊舊的，底下凹了一塊，裡面擦得好亮。\n\n「這不是我的。」拉斯說。\n\n他說，十五年前的冬天，他的船在霧裡撞壞了。他抱到一塊門板，門板的另一頭，也抱著一個人。那個人比他年輕，腰上掛著這個杯子。兩個人都凍得說不出話，就這樣一人一邊，在霧裡漂。\n\n「漂了兩天。」拉斯說，「下雨的時候，他把杯子舉起來接水。接滿了，他喝一口，再給我喝一口。每次都是我喝最後一口，因為他說他不渴。怎麼可能不渴？我那時候應該跟他說，你騙人。」\n\n「他叫什麼名字？」小龍問。\n\n拉斯搖搖頭。\n\n「我想，等上了岸再問。那時候說一個字，都覺得好累。」\n\n第三天早上，霧裡來了一條船，是潮塔的。船邊有一道白線。拉斯看見燈，拚命揮手，嗓子早就啞了，喊不出聲音。手揮不動了，就用頭去撞那塊門板，撞出聲音來。船靠過來，一條繩子落在他面前。他抓住了。\n\n「你們知道抓到繩子是什麼感覺嗎？」他說，「我什麼都沒有想，只想抓緊。等我坐到船上，有人替我包好毯子，我才發現，這個杯子勾在我的手指上。他在最後面，把杯子塞給我了。」\n\n「那他呢？」你問。\n\n「還在水裡。」\n\n爐子裡的炭裂開，響了一聲。\n\n「我旁邊有一個位子。」拉斯用手比了比，比出一個人那麼寬，「空的。我看得好清楚，木頭是溼的，上面有一個釘子。我想說，那裡還可以坐一個人。可是我的嘴巴凍住了，張不開。船就划走了。」\n\n他說完，把杯子拿回去，用圍裙擦了擦，其實它已經很亮了。\n\n你想起前天，你也看見一條船。船上的人擠得滿滿的，沒有一個人肯叫誰下去，結果差一點全部都掉進水裡。拉斯坐的那一條，有一個人沒有上來，船平安回到了岸上。你把這兩條船放在心裡比來比去，比不出哪一條是對的。\n\n「是誰說要走的？」小龍問得很小聲。\n\n「我沒有問。」拉斯說，「他們救了我的命，煮熱湯給我喝，還替我找了工作。每年冬天，我都在想，今年要去問一問。那時候船上水到線了沒有？是誰看的線？為什麼是我，不是他？」\n\n他把杯子掛回腰上。\n\n「十五年了，我到現在還不敢問。」\n\n你忽然想起那扇門，想起門裡的人喝了一口湯，就說：「是拉斯煮的吧。」你沒有把這件事說出來，因為你自己也不知道，為什麼會在這個時候想到她。",
+      "glossary": [
+        {
+          "word": "錫杯",
+          "meaning": "用一種銀白色的金屬做的杯子"
+        },
+        {
+          "word": "門板",
+          "meaning": "門上那一大片木板"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "拉斯站起來，從櫃子最裡面拿出一張摺得好小的紙。他說他不太會寫字，這是他上船那年寫的，從來沒有給別人看過。",
+      "en": "Las stood up. He took out a small old paper. \"I am not good at writing,\" he said. \"No one read this before.\"",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "拉斯的紙",
+      "text": "【撈人的簿子，我自己那一頁】\n\n第一天。霧。\n門板上兩個人。\n\n第二天。霧，下雨。\n他喝一口，我喝一口。\n\n第三天。早上有船來。船邊有白線。\n上船的人：一個。\n\n還有一個位子。\n\n（這一行寫得最大，寫了兩次，第二次疊在第一次上面。下面空了很多行，最底下才又有字。）\n\n（這幾行是冬天寫的。）\n今天放空船燈。\n我不知道他的名字，就畫了杯子。\n我很想他。我只認識他兩天。",
+      "glossary": [
+        {
+          "word": "撈人",
+          "meaning": "把掉進水裡的人救上來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m4-one-seat-p01-1",
+          "level": "retrieve",
+          "prompt": "拉斯的空船燈上，為什麼畫一個杯子？",
+          "choices": [
+            "他想要一個新杯子",
+            "他不知道那個人的名字",
+            "他不會畫別的東西",
+            "杯子比較容易浮起來"
+          ],
+          "answer": 1,
+          "explanation": "紙上寫著：「我不知道他的名字，就畫了杯子。」"
+        },
+        {
+          "id": "m4-one-seat-p01-2",
+          "level": "interpret",
+          "prompt": "「還有一個位子」寫得最大，還寫了兩次。這表示什麼？",
+          "choices": [
+            "他怕別人看不懂他的字",
+            "他那天剛好買了新的筆",
+            "他一直忘不了這件事",
+            "他想請朋友來船上玩"
+          ],
+          "answer": 2,
+          "explanation": "同樣一句話，疊在上面再寫一次，又寫得最大，可見他心裡一直想著那個空著的位子。"
+        },
+        {
+          "id": "m4-one-seat-p01-3",
+          "level": "interpret",
+          "prompt": "這張紙一直都在寫霧、水和位子。拉斯在哪一句直接說出自己的心情？",
+          "choices": [
+            "第一天。霧。",
+            "上船的人：一個。",
+            "今天放空船燈。",
+            "我很想他。"
+          ],
+          "answer": 3,
+          "explanation": "別的句子都在寫看到的、做過的事，只有「我很想他」直接說出了心裡的感覺。"
+        },
+        {
+          "id": "m4-one-seat-p01-4",
+          "level": "evaluate",
+          "prompt": "有人說，拉斯寫這張紙是在怪救他的人。看紙上的字，怎麼說比較對？",
+          "choices": [
+            "對，他寫了救人的人很壞",
+            "對，他把他們的名字都記下來了",
+            "紙上沒有怪誰，只記下還有一個位子",
+            "紙上說全部都是那個人自己的錯"
+          ],
+          "answer": 2,
+          "explanation": "紙上沒有寫誰做錯了，也沒有寫名字，只寫「上船的人：一個」和「還有一個位子」。他有事情想問，可是還沒有問。"
+        }
+      ],
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "las",
+      "text": "好了，不說了。……你把那碗湯拿來。冷了也要喝，今天的麵粉可貴了。",
+      "en": "All right. That is all. Give me my soup. It is cold, but it is good soup.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "他喝得一滴也不剩。你和小龍陪他把鍋子洗好。小龍洗到一半，忽然跑去抱住拉斯的腿，抱了好久，圍裙上印了一個溼溼的龍臉。",
+      "en": "He ate all of it. You washed the pots together. The dragon held his leg for a long time.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "二月九日，三燈港傳來消息，十九個人都有地方住了。你想去告訴門後的人。可是從那天晚上起，你還沒有去過。你走到棧道前面，停住了。",
+      "en": "On February ninth, there was good news. All nineteen people had a place to stay. You wanted to tell her. But you were afraid.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "我陪你去。你不用一次把話都說完，先說他們平安就好。",
+      "en": "I will go with you. You do not have to say everything. Just tell her that they are safe.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "你敲了兩下。等了好久，裡面才有聲音，椅子拖過地板，慢慢地。你說，十九個人都送到了，分三趟，每一趟都沒有碰到線，是他們自己排的。",
+      "en": "You knocked two times. You waited for a long time. Then you heard a chair. \"All nineteen people are safe,\" you said. \"There were three trips. They made the plan.\"",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "嬰兒呢？",
+      "en": "And the baby?",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你說嬰兒在船上睡著了，還抓著船長的墊子不放。門裡很輕地「嗯」了一聲。她的聲音比從前更啞，好像這幾天都沒有睡好。",
+      "en": "\"The baby slept on the boat,\" you said. \"It has the cat's cushion now.\" She made a small sound. Her voice was tired.",
+      "next": "b1"
+    },
+    "b1": {
+      "type": "branch",
+      "if": {
+        "flag": "knocked-first"
+      },
+      "then": "d06a",
+      "else": "d06b"
+    },
+    "d06a": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "那天晚上，我夢見有人敲門，敲得好輕。等我醒過來，已經聽見鐘聲了。……下次敲大聲一點。",
+      "en": "That night I had a dream. Someone knocked, very softly. Then I heard the bell. Next time, knock loudly.",
+      "next": "d07"
+    },
+    "d06b": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "下次要打什麼，先來敲門。我睡著了，也要把我敲醒。",
+      "en": "Next time, knock on my door first. Wake me up.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "你的臉燙了起來。那句話是我打的，你想這樣說。話已經到了嘴邊，希爾薇剛好往前走了一步，要扶你起來。海風吹過來，她綁頭髮的紅緞帶啪啪響了兩聲。",
+      "en": "Your face was hot. \"It was me,\" you wanted to say. Then Sylvie took one step. The wind moved the red ribbon in her hair. Flap, flap.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "門裡的椅子倒了，砰的一聲。她好像一下子站到了門的後面，靠得好近，連呼吸聲都聽得見。",
+      "en": "A chair fell down behind the door. She was very close now. You could hear her.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "誰？外面還有誰？",
+      "en": "Who is it? Who is there with you?",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "是希爾薇啊。",
+      "en": "It is Sylvie.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "妳頭上是不是綁著布條？",
+      "en": "Is there a cloth in your hair?",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "希爾薇的手舉起來，按住了那條緞帶。你從下面看她，她的臉白白的，嘴巴動了動，沒有聲音。她是最勇敢的人，她不怕大浪，也不怕失名者。",
+      "en": "Sylvie put her hand on the ribbon. Her face was white. Her mouth moved, but she said nothing. Sylvie was never afraid. But now she was.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "過了一會兒，門裡的人輕輕地說，沒事，她聽錯了。椅子被扶了起來。希爾薇牽住你的手，說我們該回去了。她的手好冰，把你握得有點痛。",
+      "en": "\"I am sorry,\" said the woman. \"It was nothing.\" Sylvie took your hand. \"Let us go back,\" she said. Her hand was so cold.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "晚餐的時候，她說她不餓。她一個人站在甲板上，面對著那座小島，站了好久。月亮從這一邊，走到了那一邊。",
+      "en": "Sylvie did not eat dinner. She stood on the deck alone. She looked at the island for a long time.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "我不要出去。那個聲音，我好像聽過。很久很久以前，我還很小的時候。",
+      "en": "I do not want to go out. I know that voice. I heard it long ago. I was very small.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "牠躲在棉被裡，只露出一點尾巴尖。你說你現在就很小啊。牠想了一下，聲音悶悶的：「比現在還要小。」",
+      "en": "The dragon was under the blanket. \"But you are small now,\" you said. \"Smaller than now,\" it said.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "你爬起來，拿著毯子走上甲板。希爾薇聽見你的腳步，轉過來對你笑了一下。那個笑有一點晚，你看得出來。她說：「風景很好，我多看一會兒。」",
+      "en": "You took a blanket and went up. Sylvie smiled at you, but the smile was slow. \"It is a nice view,\" she said. \"I want to look a little longer.\"",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "今天沒有星星，也沒有風景。她沒有跟你說實話，這是第一次。",
+      "en": "But it was dark. There was no view. She did not tell you the truth. That was the first time.",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "你把毯子遞給她。你想……",
+      "options": [
+        {
+          "text": "問她：「那個人為什麼知道妳綁著緞帶？」",
+          "next": "e01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-sylvie-ribbon"
+            }
+          ]
+        },
+        {
+          "text": "不問。陪她站一會兒，等她自己說",
+          "next": "e01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "waited-for-sylvie"
+            }
+          ]
+        }
+      ]
+    },
+    "e01a": {
+      "type": "narration",
+      "text": "你問了。希爾薇看著海，好一會兒才開口。她說她不知道，她說的是真的，你看得出來。「有一件事，我自己也還沒有弄懂。」",
+      "en": "You asked her. She looked at the sea. \"I do not know,\" she said. \"There is something. I do not understand it yet.\"",
+      "next": "e02a"
+    },
+    "e02a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "等我想清楚，我就告訴你。我答應你。",
+      "en": "Give me some time. Then I will tell you. I promise.",
+      "next": "x02"
+    },
+    "e01b": {
+      "type": "narration",
+      "text": "你把毯子圍在她身上，圍不到肩膀，只圍到了手肘。你在她旁邊站好，跟她看同一個方向。你們誰也沒有說話，尼可的燈在你們後面，一亮，一暗。",
+      "en": "You put the blanket around her. You stood next to her. You looked at the same dark sea. No one spoke. Niko's lamp went on and off behind you.",
+      "next": "e02b"
+    },
+    "e02b": {
+      "type": "narration",
+      "text": "站到腳都麻了，她把毯子拉開一半，分給你，還把你往她那邊拉近一點。她還是沒有說。可是你覺得，她知道你有看出來。",
+      "en": "Then she opened the blanket. She gave you half. She did not tell you. But she knew that you knew.",
+      "next": "x01"
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "asked-her",
+      "title": "她說，等我想清楚",
+      "entry": "十九個人分三趟送走，順序是他們自己排的，我只負責寫。拉斯告訴我們，撈他的船還剩一個位子，另一個人沒有上來。門後的人聽見希爾薇的緞帶，問了一句奇怪的話。我問希爾薇是怎麼回事，她答應我，等她想清楚就告訴我。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "waited-for-her",
+      "title": "你沒有問她",
+      "entry": "拉斯的錫杯是別人的，那個人把杯子給了他，自己沒有上船。老水手也把大風暴的事說完了。漁村的人走了以後，門後的人聽見希爾薇的緞帶在響，問她頭上是不是綁著布條。希爾薇在甲板上站了好久，我帶了毯子去，沒有問她。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    }
+  }
+}
