@@ -289,8 +289,8 @@
     },
     "b03": {
       "type": "narration",
-      "text": "（這裡有一個數目，先空著。寫這本書的人後來會念到，你等一等。）",
-      "en": "There is a number here, but I will leave it empty for now. You will hear it later in this book. Please wait a little.",
+      "text": "（這裡有一個數目，先空著。後面會念到，你等一等。）",
+      "en": "There is a number here, but the page leaves it empty for now. You will hear it later. Please wait a little.",
       "listen": "empty",
       "next": "b04"
     },

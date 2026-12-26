@@ -674,8 +674,8 @@
       "type": "line",
       "speaker": "maree",
       "expr": "sad",
-      "text": "“Our ships were empty.” 我們的船是空的。只要有一條回頭，就有六十個。……可是我掉頭了，那裡後來就沒有別人去了。",
-      "en": "Our ships were empty. If only one ship had gone back! But I turned them around, and after that, no one else went there.",
+      "text": "“Our ships were empty.” 我們的船是空的。只要有一條回頭，就有六十個。……可是船都掉頭了，那裡後來就沒有別人去了。",
+      "en": "Our ships were empty. If only one ship had gone back! But they all turned around, and after that, no one else went there.",
       "listen": "empty",
       "next": "d14"
     },

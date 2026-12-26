@@ -33,14 +33,14 @@
     "a02a": {
       "type": "narration",
       "text": "你們離開封印書庫，往海邊走了九天，要找借走燈語簿的老船長。燈語簿是教人用燈光說話的書，他借了十六年都沒有還。那時候是六月，風越來越鹹，幼龍忽然停下來，把鼻子抬得高高的。",
-      "en": "We walked to the sea for nine days to find the old captain. Today the wind is salty.",
+      "en": "You walked to the sea for nine days to find the old captain. Today the wind is salty.",
       "listen": "salty",
       "next": "a03"
     },
     "a02b": {
       "type": "narration",
       "text": "你們往海邊走了好幾天。封印書庫有一本燈語簿，教人用燈光說話，被一位運書船的船長借走，十六年都沒有還。他就住在回頭礁旁邊。風越來越鹹，幼龍忽然停下來，把鼻子抬得高高的。",
-      "en": "A captain borrowed a book sixteen years ago. We came to the sea to find him.",
+      "en": "A captain borrowed a book sixteen years ago. You came to the sea to find him.",
       "next": "a03"
     },
     "a03": {
