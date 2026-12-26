@@ -1,3 +1,4 @@
+import { gentleName } from '../../assets/gentle/display.ts';
 /** 龍巢：餵食、陪伴、成長條件、和復名的夥伴練習（SPEC §2.1、§2.2） */
 import { meal } from '../../assets/items/checks/consumables.ts';
 import { NestDragon } from '../../assets/dragon/NestDragon.tsx';
@@ -80,11 +81,11 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
         <div className="grow"><h3>牠的五種氣息</h3>
           <ul className="airs">{BREATHS.map((b) => { const { name, color, wakes } = BREATH[b], v = vigor(save, b), n = dragon.essence[b] ?? 0, to = AIR_AT[v];
             return <li key={b}><b style={{ color }}>{name}</b><span>喚醒{wakes}</span><i role="meter" aria-label={`${name}等級`} aria-valuenow={v} aria-valuemin={0} aria-valuemax={5} style={{ color }}>{[1, 2, 3, 4, 5].map((n) => <u key={n} className={n <= v ? 'on' : ''} />)}</i><small>{to ? `${n}／${to}` : '練滿了'}</small></li>; })}</ul>
-          <p className="soft">打贏哪一種失名者，就練到哪一種氣息。{awake.length ? `牠已經記住了${awake.map((b) => BREATH[b].name).join('、')}。` : '練到 1 級，牠就會記住，塔底的門也會打開。'}{mate && `牠好久沒用${BREATH[breathOf(mate.kind)].name}了，找${mate.friend}練一場，會多得 1 顆星莓。`}</p>
+          <p className="soft">打贏哪一種失名者，就練到哪一種氣息。{awake.length ? `牠已經記住了${awake.map((b) => BREATH[b].name).join('、')}。` : '練到 1 級，牠就會記住，塔底的門也會打開。'}{mate && `牠好久沒用${BREATH[breathOf(mate.kind)].name}了，找${gentleName(mate.id, mate.friend)}練一場，會多得 1 顆星莓。`}</p>
           {looks.length > 1 && <div className="friends">{looks.map((l) => <button key={l.id} type="button" className="quiet" aria-pressed={l.id === dragon.look} onClick={() => act({ type: 'look', look: l.id })}>{l.name}</button>)}</div>}</div>
         {friends.length > 0 && <div className="grow"><h3>找夥伴練習</h3>
           <p className="soft">每位夥伴每天第一次練習贏了，會送你 1 顆星莓。</p>
-          <div className="friends">{friends.map((f) => <button key={f.id} type="button" className="quiet" onClick={() => onPractice(f)}>{f.friend}{save.daily.practiced.includes(f.id) && <small>今天練過了</small>}</button>)}</div></div>}
+          <div className="friends">{friends.map((f) => <button key={f.id} type="button" className="quiet" onClick={() => onPractice(f)}>{gentleName(f.id, f.friend)}{save.daily.practiced.includes(f.id) && <small>今天練過了</small>}</button>)}</div></div>}
       </div>
     </section>
   );

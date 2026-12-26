@@ -1,3 +1,5 @@
+import { gentleText } from '../../assets/gentle/display.ts';
+import { gentle } from '../../assets/gentle/mode.ts';
 /** 劇情：旁白、對話、殘卷與閱讀題、選擇。逐節點走完一段劇本 */
 import { actNote, actTitle } from './saga.ts';
 import { steady } from '../engine/steady.ts';
@@ -28,7 +30,7 @@ import glennYield from '../../assets/battle/masters/glenn-yield.webp';
 const STANCE: Record<string, { stand: string; yield: string } | undefined> = { glenn: { stand: glennStand, yield: glennYield } };
 
 /** 手札小註：讀完之後，用現在的話說出故事在臺灣的真實原型（docs/taiwan.md） */
-export const Remark = ({ of }: { of: { title: string; text: string } }) => <aside className="remark"><b>手札小註・{of.title}</b><p>{of.text}</p></aside>;
+export const Remark = ({ of }: { of: { title: string; text: string } }) => <aside className="remark"><b>手札小註・{of.title}</b><p>{gentleText(of.text)}</p></aside>;
 type Passage = Extract<StoryNode, { type: 'passage' }>;
 
 /** 走在路上和人閒聊、看東西：一次一句 */
@@ -56,7 +58,7 @@ function Prose({ text, terms, zh, en, onWord }: { text: string; terms: readonly 
     <Fragment key={i}><p lang={en ? 'en' : undefined} className={p.includes('\n') ? 'verse' : undefined}>{split ? p.split(split).map((s, k) => {
       const g = terms.find((t) => t.word.toLowerCase() === s.toLowerCase());
       return g ? <button key={k} type="button" className="term" onClick={() => onWord(g)}>{s}</button> : s;
-    }) : p}</p>{zh?.[i] && <p className="zh">{zh[i]}</p>}</Fragment>
+    }) : p}</p>{zh?.[i] && <p className="zh">{gentleText(zh[i])}</p>}</Fragment>
   ))}</>;
 }
 
@@ -66,8 +68,8 @@ export interface Sea { key: string; zh?: string | undefined; /** 一打開就把
 function ReadAloud({ id, text }: { id: string; text: string }) {
   const { on } = useContext(Speech);
   useEffect(() => () => voice.stop(), []);
-  if (!on || !voice.canSay(id)) return null;
   const line = { key: id, en: text, speaker: 'narrator' };
+  if (!on || !(gentle() ? voice.reads(line) : voice.canSay(id))) return null;
   return <><button type="button" className="quiet small" onClick={() => voice.say(line)}>念給我聽</button><button type="button" className="quiet small" onClick={() => voice.say(line, true)}>慢慢念</button><button type="button" className="quiet small" onClick={() => voice.stop()}>停</button></>;
 }
 
@@ -91,13 +93,13 @@ export function Page({ node, found, art, tale, sea, done, keep, q = 0, onDone }:
   };
   return (
     <section className={`sheet letter${tale ? ' tale' : ''}${sea ? ' sea' : ''}`}>
-      <div className="heading"><h2>{node.title}</h2><button type="button" className="size" aria-label={`字的大小：${SIZES.find(([s]) => s === desk.size)![1]}。按一下換一種`} onClick={() => desk.resize(SIZES[(SIZES.findIndex(([s]) => s === desk.size) + 1) % SIZES.length]![0])}>字<small>{SIZES.find(([s]) => s === desk.size)![1]}</small></button></div>
+      <div className="heading"><h2>{gentleText(node.title)}</h2><button type="button" className="size" aria-label={`字的大小：${SIZES.find(([s]) => s === desk.size)![1]}。按一下換一種`} onClick={() => desk.resize(SIZES[(SIZES.findIndex(([s]) => s === desk.size) + 1) % SIZES.length]![0])}>字<small>{SIZES.find(([s]) => s === desk.size)![1]}</small></button></div>
       {from > 0 && <p className="soft">接著上次讀到的地方。往上捲，可以從頭看。</p>}
       {found && <p className="soft">{found}</p>}
-      {sea && <div className="aids"><ReadAloud id={sea.key} text={node.text} />{sea.zh && <button type="button" className={beside ? 'quiet small on' : 'quiet small'} aria-pressed={beside} onClick={() => setBeside(!beside)}>中文對照</button>}</div>}
+      {sea && <div className="aids"><ReadAloud id={sea.key} text={gentleText(node.text)} />{sea.zh && <button type="button" className={beside ? 'quiet small on' : 'quiet small'} aria-pressed={beside} onClick={() => setBeside(!beside)}>中文對照</button>}</div>}
       <div className="scroll" ref={box} onScroll={note} onLoadCapture={back} onPointerDown={() => { touched.current = true; }} onWheel={() => { touched.current = true; }}>
         {art && <Plate src={art} />}
-        <Prose text={node.text} terms={node.glossary ?? []} onWord={setWord} zh={zh} en={!!sea} />
+        <Prose text={gentleText(node.text)} terms={(node.glossary ?? []).map(({word,meaning}) => ({word: gentleText(word), meaning: gentleText(meaning)}))} onWord={setWord} zh={zh} en={!!sea} />
       </div>
       {word && <p className="gloss" role="status"><b>{word.word}</b>　{word.meaning}</p>}
       <button type="button" className="go" onClick={onDone}>{done}</button>
@@ -122,14 +124,14 @@ export function Reading({ node, art, found, keep, translation, known, back, onDo
   const done = picked.includes(s.answer);
   return (<>{leave}
     <section className="sheet">
-      <p className="count">〈{node.title}〉第 {index + 1} 題，共 {node.questions.length} 題</p>
-      <h2 className="ask">{q.prompt}</h2>
-      <Choices choices={s.choices} answer={s.answer} picked={picked} done={done} onPick={(i) => {
+      <p className="count">〈{gentleText(node.title)}〉第 {index + 1} 題，共 {node.questions.length} 題</p>
+      <h2 className="ask">{gentleText(q.prompt)}</h2>
+      <Choices choices={s.choices.map(gentleText)} answer={s.answer} picked={picked} done={done} onPick={(i) => {
         // 只有第一次作答列入學習紀錄，之後可以一直試到對
         if (picked.length === 0) onAnswer(q.id, q.choices.indexOf(s.choices[i]!));
         setPicked((p) => [...p, i]);
       }} />
-      {done && <p className="why">{q.explanation}</p>}
+      {done && <p className="why">{gentleText(q.explanation)}</p>}
       <div className="row">
         {!done && back}<button type="button" className="quiet again" onClick={() => setLetter(true)}>再讀一次文章</button>
         {done && <button type="button" className="go" onClick={() => {
@@ -167,7 +169,7 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node: 
       <div className="scroll"><div ref={top} />
         {!node.unmoved && <TowerReply speaker={node.speaker} solved={solved.length} total={all} />}
         {stance && <img className="stance" src={left === 0 && !node.unmoved ? stance.yield : stance.stand} alt="" />}
-        <Mark of={node} /><h2 className="ask">{node.prompt}</h2>
+        <Mark of={node} /><h2 className="ask">{gentleText(node.prompt)}</h2>
         <h3><i>1</i>{node.unmoved ? '點一句你想問他的話' : '點一句你覺得說錯的話'}</h3>
         <div className="choices claims">{node.claims.map((c, i) => { const ok = solved.includes(i), no = fine.includes(i); return (
           <button key={i} type="button" className={`choice${ok ? ' right' : no ? ' struck' : i === claim ? ' on' : ''}`} aria-pressed={i === claim} disabled={left === 0 || ok || no} onClick={() => pick(i)}>「{c.text}」{ok && <b>{node.unmoved ? '問過了' : '說錯了，已經找到'}</b>}{no && <b>沒有說錯</b>}</button>); })}</div>
@@ -194,10 +196,10 @@ function Order({ node, back, onDone }: { back: React.ReactNode; node: Extract<St
   const good = picked.findIndex((x, i) => x !== node.items[i]), done = checked && good < 0;
   return (
     <section className="sheet">
-      <h2 className="ask">{node.prompt}</h2><p className="soft">{node.hint ?? '依照發生的先後點選，再點一次可以取消。'}</p>
+      <h2 className="ask">{gentleText(node.prompt)}</h2><p className="soft">{node.hint ?? '依照發生的先後點選，再點一次可以取消。'}</p>
       <div className="scroll choices">{items.map((x) => { const n = picked.indexOf(x); return (
-        <button key={x} type="button" className={`choice ranked ${done ? 'right' : ''}`} disabled={done} onClick={() => { setChecked(false); setPicked((p) => (n < 0 ? [...p, x] : p.filter((y) => y !== x))); }}><i>{n < 0 ? '' : n + 1}</i>{x}</button>); })}</div>
-      {checked && <p className="why" role="status">{done ? node.explanation : good === 0 ? '第一件就排錯了。想想看，哪一件事沒有發生，後面的事就都不會發生？' : `前 ${good} 件排對了，從第 ${good + 1} 件開始再想想。`}</p>}
+        <button key={x} type="button" className={`choice ranked ${done ? 'right' : ''}`} disabled={done} onClick={() => { setChecked(false); setPicked((p) => (n < 0 ? [...p, x] : p.filter((y) => y !== x))); }}><i>{n < 0 ? '' : n + 1}</i>{gentleText(x)}</button>); })}</div>
+      {checked && <p className="why" role="status">{done ? gentleText(node.explanation) : good === 0 ? '第一件就排錯了。想想看，哪一件事沒有發生，後面的事就都不會發生？' : `前 ${good} 件排對了，從第 ${good + 1} 件開始再想想。`}</p>}
       {!done && back}
       {done ? <button type="button" className="go" onClick={onDone}>就是這樣</button>
         : <button type="button" className="go" disabled={picked.length < items.length} onClick={() => setChecked(true)}>這樣排</button>}
@@ -244,10 +246,10 @@ export function Mend({ node, back, onDone }: { back?: React.ReactNode; node: Ext
   const scrap = (i: number) => <span className="scrap" style={{ clipPath: tornEdge(i, cols, pieces.length) }}>{pieces[i]}</span>;
   return (
     <section className="sheet mend">
-      <h2 className="ask">{node.prompt}</h2>
+      <h2 className="ask">{gentleText(node.prompt)}</h2>
       {!done && <p className="soft">點一片碎紙，再點它該放的位置。</p>}
       <div className="scroll">
-        <div className={`slots two-${cols === 2}${done ? ' whole' : ''}`} aria-label={node.title}>{placed.map((v, i) => (
+        <div className={`slots two-${cols === 2}${done ? ' whole' : ''}`} aria-label={gentleText(node.title)}>{placed.map((v, i) => (
           <button key={i} type="button" disabled={fixed.includes(i)} className={fixed.includes(i) ? 'slot set' : 'slot'} onClick={() => put(i)} aria-label={v === null ? `第 ${i + 1} 個位置，空的` : `第 ${i + 1} 個位置：${pieces[v]}`}>{v === null ? <i>{i + 1}</i> : scrap(v)}</button>))}</div>
         {loose.length > 0 && <div className="loose">{loose.map((i) => (
           <button key={i} type="button" className={held === i ? 'held' : undefined} aria-pressed={held === i} onClick={() => { setSays(null); setHeld(held === i ? null : i); }}>{scrap(i)}</button>))}</div>}
@@ -332,23 +334,23 @@ export function StoryPanel({ story, again, hear, onLeave, finder, at, until, hol
     case 'choice': {
       // 「三個辦法都試試」這類會回來的選擇：試過的打勾；全部試過就都能再選，不會卡住
       const tried = node.options.map((o) => (o.effects ?? []).some((e) => e.kind === 'flag' && holds(e.flag))), all = tried.every(Boolean);
-      const ask = <><Mark of={node} prev={lines.length ? story.nodes[lines.at(-1)!] : undefined} /><h2 className="ask">{node.prompt}</h2>
+      const ask = <><Mark of={node} prev={lines.length ? story.nodes[lines.at(-1)!] : undefined} /><h2 className="ask">{gentleText(node.prompt)}</h2>
         <div className="choices">{(node.table ? node.options.map((_, i) => i) : steady(`${story.id}/${id}`, node.options.length)).map((i) => ({ o: node.options[i]!, i })).map(({ o, i }) => (
-          <button key={o.text} type="button" className="choice" disabled={tried[i] && !all && !node.table} onClick={() => { for (const e of o.effects ?? []) { if (e.kind === 'flag') onFlag(e.flag); if (e.kind === 'grade') onGrade(e.grade); } go(o.next, i); }}>{o.text}{tried[i] && (!all || node.table) && <b>看過了</b>}</button>
+          <button key={o.text} type="button" className="choice" disabled={tried[i] && !all && !node.table} onClick={() => { for (const e of o.effects ?? []) { if (e.kind === 'flag') onFlag(e.flag); if (e.kind === 'grade') onGrade(e.grade); } go(o.next, i); }}>{gentleText(o.text)}{tried[i] && (!all || node.table) && <b>看過了</b>}</button>
         ))}</div></>;
       return lines.length ? novel(ask) : <section className="sheet low">{ask}{back}</section>;
     }
     case 'close': {
       const art = taleArt(story.id, node.page ?? id);
-      return <section className="sheet letter close"><p className="count">全書完</p><h2><Phrases text={node.title} /></h2>
+      return <section className="sheet letter close"><p className="count">全書完</p><h2><Phrases text={gentleText(node.title)} /></h2>
         <div className="scroll">{art && <Plate src={art} />}<Entry text={node.entry} /></div>
         <button type="button" className="go" onClick={onShut}>把書闔上</button><button type="button" className="quiet" onClick={() => go(node.next)}>翻回桌邊</button></section>;
     }
     case 'ending': return (
-      <section className="sheet low ending"><p className="count">{story.quest || story.tale ? story.title : `${story.title}　完`}</p><h2><Phrases text={node.title} /></h2>
+      <section className="sheet low ending"><p className="count">{story.quest || story.tale ? gentleText(story.title) : `${gentleText(story.title)}　完`}</p><h2><Phrases text={gentleText(node.title)} /></h2>
         <Entry text={node.entry} />
         {remark && <Remark of={remark} />}
-        {story.quest?.remembers && <p><b>想起來的人：{story.quest.remembers.name}</b><br />{story.quest.remembers.note}</p>}
+        {story.quest?.remembers && <p><b>想起來的人：{gentleText(story.quest.remembers.name)}</b><br />{gentleText(story.quest.remembers.note)}</p>}
         {!again && gifts(story.id, node.endingId).map((i) => <div key={i.id} className="gift"><ItemIcon item={i} alt="" /><p><b>得到{i.name}</b>{i.text}</p></div>)}
         {act && <p className="still"><b>還要再查</b>{act.still}</p>}
         {!again && cluesFrom(story.id).map((c) => <p key={c.id} className="soft">手札「線索」多了一條：{c.title}</p>)}

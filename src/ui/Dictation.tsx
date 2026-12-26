@@ -1,3 +1,4 @@
+import { available } from '../../assets/gentle/quiz.ts';
 /** 章末聽寫：希爾薇念一句，孩子把漏掉的字拼出來（docs/english-voice.md） */
 import { useMemo, useState } from 'react';
 import { spelled } from '../save/actions.ts';
@@ -19,7 +20,7 @@ function tiles(word: string): string[] {
 
 export function Dictation({ script, grade, seen, onAnswer, onDone }: { script: Script; grade: number; seen: Readonly<Record<string, number>>; onAnswer: (id: string, text: string) => void; onDone: () => void }) {
   // 先考沒答對過的
-  const round = useMemo(() => { const all = mix(heardIn(script).filter((h) => voice.canSay(h.key))); return [...all.filter((h) => !seen[h.id]), ...all.filter((h) => seen[h.id])].slice(0, ROUND); }, [script.id]);
+  const round = useMemo(() => { const all = mix(heardIn(script).filter((h) => available(h) && voice.canSay(h.key))); return [...all.filter((h) => !seen[h.id]), ...all.filter((h) => seen[h.id])].slice(0, ROUND); }, [script.id]);
   const [n, setN] = useState(-1);
   const [right, setRight] = useState(0);
   if (n < 0) return (

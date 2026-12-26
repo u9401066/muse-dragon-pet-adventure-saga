@@ -1,3 +1,4 @@
+import { gentleText } from '../../assets/gentle/display.ts';
 /** 上次說到……：隔了一段時間再打開，先用幾句話接上故事（docs/small-map.md） */
 import { lastRead, lastWords } from '../engine/chart.ts';
 import { boardOf } from './aims.ts';
@@ -15,10 +16,10 @@ export function Recap({ save, place, next, onClose }: { save: SaveData; /** 你�
       <h2>前情提要</h2>
       <div className="scroll">
         <p>你們停在{place}。</p>
-        {script && <p>{state!.ending ? `上次完成了〈${script.title}〉${end?.type === 'ending' ? `：${end.title}` : ''}。` : `〈${script.title}〉做到一半。`}</p>}
-        {words && <blockquote>{words.who && <b>{nameOf(words.who, script!.cast)}　</b>}{words.text}</blockquote>}
-        {why && <p className="why">{why}</p>}
-        <p><b>接下來：</b>{next}</p>
+        {script && <p>{state!.ending ? `上次完成了〈${gentleText(script.title)}〉${end?.type === 'ending' ? `：${gentleText(end.title)}` : ''}。` : `〈${gentleText(script.title)}〉做到一半。`}</p>}
+        {words && <blockquote>{words.who && <b>{gentleText(nameOf(words.who, script!.cast))}　</b>}{gentleText(words.text)}</blockquote>}
+        {why && <p className="why">{gentleText(why)}</p>}
+        <p><b>接下來：</b>{gentleText(next)}</p>
       </div>
       <button type="button" className="go" onClick={onClose}>接著走</button>
     </section>

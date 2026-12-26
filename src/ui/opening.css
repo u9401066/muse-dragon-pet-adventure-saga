@@ -13,7 +13,7 @@
 .opening [data-scene='gone'] .near { animation: sign-move var(--secs) ease-in-out both; }
 .opening [data-scene='still'] .near { animation: focus-hand 1.4s ease-out both; }
 .opening [data-scene='still'] .far { animation: school-dim 2s ease-out both; }
-.opening [data-scene='egg'] .far { animation: egg-glow var(--secs) ease-in-out both; }
+.opening:not([data-calm]) [data-scene='egg'] .far { animation: egg-glow var(--secs) ease-in-out both; }
 .opening [data-scene='egg'] .near { animation: drift var(--secs) ease-in-out both; }
 .opening .word {
   position: absolute; z-index: 1; white-space: nowrap;

@@ -1,4 +1,6 @@
 /** 出招：夥伴代放或自己指揮、守護・龍息・合擊、答完以後往下走 */
+import { gentle } from '../../../assets/gentle/mode.ts';
+import { battleCue } from '../../../assets/gentle/trials.ts';
 import { useRef, useState } from 'react';
 import { forecast } from '../../../assets/battle/trials/forecast.ts';
 import { partnerTurn } from '../../../assets/battle/trials/partner.ts';
@@ -31,7 +33,7 @@ export function useMoves({ foe, command, growth: { name: pet } }: BattleProps, r
     if (picked !== null) round.setOrdered(true);
     const show = play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460,
       byPartner && r.next.foeHp > 0 ? () => { if (auto.current) advance(r.next); } : undefined);
-    round.setDuel(r.next); sound.play(skill);
+    round.setDuel(r.next); sound.play(...battleCue(gentle(), skill));
     const hit = () => {
       show(r.next);
       const recovered = r.next.hp - duel.hp;
@@ -51,7 +53,7 @@ export function useMoves({ foe, command, growth: { name: pet } }: BattleProps, r
       case 'combo': {
         const airs = team.attuned ?? [];
         scene.combo(r.dealt, hit, airs, enhanced);
-        round.setNote(`${team.solo ? `你喊一聲，和${pet}一起衝過去，` : `希爾薇和${pet}使出${enhanced ? '加強' : ''}合擊，`}打了 ${r.dealt} 點！` + (airs.length ? airs.map((b) => BREATH[b].name).join('、') + '一起發動。' : ''));
+        round.setNote(`${team.solo ? (gentle() ? `你喊一聲，${pet}使出合擊，` : `你喊一聲，和${pet}一起衝過去，`) : `希爾薇和${pet}使出${enhanced ? '加強' : ''}合擊，`}打了 ${r.dealt} 點！` + (airs.length ? airs.map((b) => BREATH[b].name).join('、') + '一起發動。' : ''));
       }
     }
     if (r.next.foeHp <= 0) round.setOver('won');

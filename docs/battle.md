@@ -167,6 +167,7 @@
 | 結算頁 | | `Ending.tsx` |
 | 「離開・重來」 | | `Leave.tsx` |
 | 預告與夥伴說的話、技能小字、這一題幾秒 | `words.ts`，由 `tests/battle-words.smoke.ts` 守住 | |
+| 安心顯示的替身、名字、招式名、聲音（預設關閉） | `assets/gentle/`，說明在 `assets/gentle/audit.md` | 封面與設定的 `assets/gentle/Control.tsx` |
 | 立繪、特效、命中的時間 | `battle-art.ts`、`world/BattleScene.ts`（在 `src/ui/`） | |
 
 - 新的「停下來問一句」（`battle-depth.md` 的關鍵時刻）：什麼時候該停寫成純函式，狀態放一個新的 hook，在 `useBout.ts` 接在 `useMoves` 後面，畫面自成一個元件。停住時要讓 `useClock.ts` 的沙漏也停。

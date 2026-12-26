@@ -1,3 +1,4 @@
+import { practiceSet } from '../../assets/gentle/quiz.ts';
 /** 面板與分頁：現在看得到哪些、該提醒什麼、翻到哪一頁。分頁的名單在 panels.ts */
 import { absent } from '../engine/company.ts';
 import { nextStage } from '../engine/growth.ts';
@@ -21,7 +22,7 @@ export function pagesOf({ shelf: { save, act }, walk: { where, zone }, trip, ove
   };
   const scene = { alone: !save || aloneIn(save), early: where === 'zone' && trip.early(zone), town: where === 'zone' };
   const learn = !!heed && (heed.sylvie || (!scene.alone && heed.dragon)), care = !!heed && !scene.alone && !scene.early && (heed.hungry || heed.grow);
-  const missed = save ? missedIn(save.progress.wrongBook).length : 0;
+  const missed = save ? practiceSet(missedIn(save.progress.wrongBook)).length : 0;
   const panel = o?.kind === 'panel' ? panelOf(o.tab) : null;
   /** 打開面板的一頁。面板開著時也用它換頁 */
   const turn = (tab: Tab, say?: string) => {

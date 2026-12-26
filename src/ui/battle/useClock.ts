@@ -1,4 +1,6 @@
 /** 沙漏：這一題有幾秒、什麼時候停、漏完了對手搶先出手 */
+import { gentle } from '../../../assets/gentle/mode.ts';
+import { battleCue } from '../../../assets/gentle/trials.ts';
 import { useEffect, useState } from 'react';
 import { timeout } from '../../engine/duel.ts';
 import { sound } from '../audio.ts';
@@ -30,7 +32,7 @@ export function useClock({ grade, time, team }: BattleProps, round: Round) {
     if (r.taken || r.blocked) {
       const show = play(520);
       scene.strike(r.taken, r.blocked, intent === 'heavy', () => show(r.next));
-      sound.play(r.blocked ? 'guard' : 'hurt', 0.14);
+      sound.play(...battleCue(gentle(), r.blocked ? 'guard' : 'hurt', 0.14));
     }
     round.setDuel(r.next);
     round.setNote(intent === 'charge' ? '沙漏漏完了，牠還在蓄力。題目還在，慢慢想。' : '沙漏漏完了，牠搶先出手。題目還在，慢慢想。');

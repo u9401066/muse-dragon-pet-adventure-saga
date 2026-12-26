@@ -3377,6 +3377,15 @@
 | `foes/leaning-wall-blank.webp` | 國一失名者，兩家中間那道牆（失名） | 768×640 WebP，透明背景 | 125532 | `e6e845400e6165b41d57430d42f024c328b1937d48aa8355c2e787b54479d580` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，石牆兩張臉都愁眉不展，薜荔攀上磚頭。 |
 | `foes/leaning-wall-charge.webp` | 國一失名者，兩家中間那道牆（蓄力） | 768×640 WebP，透明背景 | 126112 | `21eed81a6ed2dba24b6142b2d2d907c5873e58f5dd871cd8bd9dc4144857bfac` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，牆身歪斜，碎石滾下。 |
 | `foes/leaning-wall-restored.webp` | 國一失名者，兩家中間那道牆（復名） | 768×640 WebP，透明背景 | 136702 | `eca85ea8fe3a5c927ed83ae78436eab50470b76aa0bd4d8f2dc350cffe4c072a` | ImageGen 原創，ImageMagick 與 sharp 製版。中古奇幻寫實手繪，磚石歸位，左右各添一把椅子。 |
+| `foes/gentle-books.webp` | 安心顯示的替身，把字掃走的書刷（書蠹） | 368×368 WebP，透明背景 | 39970 | `42c5c37a86604d8858a2c4de79650999259145da9eef76f97f2ffe84bbf6330d` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-carp.webp` | 安心顯示的替身，找不到河的河鯉（河蛇） | 368×368 WebP，透明背景 | 31138 | `806b0c02983fd4b7ac69ba1019cd89f342ca1d361544a7f914337894b28a2fe7` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-gate.webp` | 安心顯示的替身，找不到城門的守門石塔（石像鬼） | 368×368 WebP，透明背景 | 32926 | `668da361d523bc1c35b93c19e5a02f77c0522d882d19b1b949139dbeb9d31ab9` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-ink.webp` | 安心顯示的替身，墨水瓶（墨漬鬼影、解咒與禮甲共用） | 368×368 WebP，透明背景 | 33204 | `8b7fe8842cc6be07950c9b2af0ff8113f9b109e25d87ea3b957b73972cc0fdda` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-lamp.webp` | 安心顯示的替身，忘了燈語的船燈（船燈蛾） | 368×368 WebP，透明背景 | 32854 | `9e712710d18d1d39223c69b35bd1ee707bc217ad359578b3e0a29c456ec9528f` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-net.webp` | 安心顯示的替身，解不開結的補網籃（補網蟹） | 368×368 WebP，透明背景 | 36640 | `ca75e926bacab7f8cf1c951150366a476118a609916fa560b29377a31ec14ce9` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-shield.webp` | 安心顯示的替身，潮汐騎士的盾甲（藤壺騎士） | 368×368 WebP，透明背景 | 35570 | `d585b644b775c5fb201b793093c1568902c4b5c533f324ade85aec87d69f9aaf` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-tree.webp` | 安心顯示的替身，冒新葉的老樹樁（老樹人） | 368×368 WebP，透明背景 | 51486 | `3ca0622039c5d47d639436a5886b98044f864654ff1396a4701f4d85e0551f15` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
+| `foes/gentle-wheel.webp` | 安心顯示的替身，紡車（還沒登記的新對手） | 368×368 WebP，透明背景 | 56632 | `0086dc4f6a48eb173bd4adf075a5e8aa8ef6b841bfe4f9e4b8be92837771c896` | Codex 製作（PR #134），原檔未附製圖紀錄，待 Codex 補上。戰鬥、地圖立牌與圖鑑共用一張。 |
 | `scenes/ch-g7-our-side-latch--t01.webp` | 國一章回頁，羅德的靴子先轉了彎，巴特的鍋裡坐著一隻青蛙 | 1080×720 WebP | 113870 | `6f3783016afe238d153d7d8d4ae4c127987eb1ec39485dfe333d9527e48aac7f` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
 | `scenes/m7-boot-circles--t01.webp` | 國一章回頁，關門前一圈靴印，哈根躲在石頭後面憋笑 | 1080×720 WebP | 110474 | `866ff77d386d5600c133572d7ac358b10017c4ff546f416b0d8081c7b03c72b0` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |
 | `scenes/m7-count-yourselves--t01.webp` | 國一章回頁，營地的人排隊簽名，幼龍舉起沾了墨的爪子 | 1080×720 WebP | 117744 | `8352d409a7971fa306288bc1f2904db842d8fbcfe8eabf4baf44f1026700c970` | ImageGen 原創，ImageMagick 製版。依主線劇本、人物設定及場景畫風繪製。 |

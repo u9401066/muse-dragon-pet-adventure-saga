@@ -2,6 +2,8 @@
 import { useContext, useLayoutEffect, useRef, type ReactNode } from 'react';
 import type { StoryNode } from '../content/schema.ts';
 import type { Flow, Told } from '../engine/retell.ts';
+import { gentle } from '../../assets/gentle/mode.ts';
+import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 import { faceOf, taleArt } from './art.ts';
 import { foeById, nameOf, type Script } from './content.ts';
 import { Plate } from './Plate.tsx';
@@ -11,6 +13,8 @@ import { DragonNow } from './DragonFigure.tsx';
 import { Entry } from './Entry.tsx';
 import { Face } from './Face.tsx';
 
+// 只改閱讀時顯示的字，孩子取的名字、作答和劇情紀錄都照原樣保留。
+const display = (text: string) => gentle() ? gentleText(text) : text;
 const paras = (text: string) => text.split('\n\n').map((p, i) => <p key={i} className={p.includes('\n') ? 'verse' : undefined}>{p}</p>);
 
 /** 重演往事的標籤：哪些是我們試排的，哪些當年真的發生過 */
@@ -20,27 +24,30 @@ export const Mark = ({ of, prev }: { of: StoryNode; prev?: StoryNode | undefined
 
 /** 一格旁白或對話，排成小說的一段。同一個人接著說，不重複寫名字 */
 export function Para({ story, id, node, prev, faces = false, children }: { story: Script; id: string; node: Flow; /** 前一格 */ prev?: StoryNode | undefined; /** 名字旁邊放小頭像 */ faces?: boolean; children?: ReactNode }) {
-  const names = useContext(DeskContext), art = taleArt(story.id, id), who = node.type === 'line' && !(prev?.type === 'line' && prev.speaker === node.speaker) ? node.speaker : null, name = who && nameOf(who, story.cast);
+  const names = useContext(DeskContext), art = taleArt(story.id, id), who = node.type === 'line' && !(prev?.type === 'line' && prev.speaker === node.speaker) ? node.speaker : null, name = who && display(nameOf(who, story.cast));
   const mark = markOf(node);
   return <><Mark of={node} prev={prev} />{art && <Plate src={art} />}{node.type === 'narration' && node.show && <DragonNow />}
     {who && <p className="speaker">{faces && <Face code={faceOf(who, story.cast)} name={name!} expr={node.type === 'line' ? node.expr : undefined} />}<b>{name}</b></p>}
-    <p className={`${node.type === 'line' ? 'says' : 'tells'}${mark ? ` ${mark}` : ''}`}>{children ?? named(node.text, names)}</p></>;
+    <p className={`${node.type === 'line' ? 'says' : 'tells'}${mark ? ` ${mark}` : ''}`}>{children ?? named(display(node.text), names)}</p></>;
 }
 
 function One({ t: { id, node, chosen }, prev, story }: { t: Told; prev?: StoryNode | undefined; story: Script }) {
   const art = taleArt(story.id, id);
   switch (node.type) {
     case 'narration': case 'line': return <Para story={story} id={id} node={node} prev={prev} />;
-    case 'tale': case 'passage': return <article><h3>{node.title}</h3>{art && <Plate src={art} />}{paras(node.text)}</article>;
-    case 'choice': return <><Mark of={node} prev={prev} /><p className="soft">{node.prompt}{chosen && <><br />你選了：{chosen}</>}</p></>;
-    case 'testify': return <article><Mark of={node} prev={prev} /><p className="soft">{node.prompt}</p>{node.claims.map((c) => <p key={c.text}><b>{nameOf(node.speaker, story.cast)}</b>　{c.text}</p>)}</article>;
-    case 'recall': return <article><p className="soft">{node.prompt}</p><p>{node.answer}</p></article>;
-    case 'write': return <p className="soft">{node.prompt}</p>;
-    case 'order': return <p className="soft">{node.prompt}</p>;
-    case 'mend': return <p className="soft">{node.prompt}</p>;
-    case 'battle': return <p className="soft">你在這裡遇上了{foeById(node.foe).name}。</p>;
-    case 'close': return <><h3>{node.title}</h3><Entry text={node.entry} /></>;
-    case 'ending': return <><h3>{node.title}</h3><Entry text={node.entry} /></>;
+    case 'tale': case 'passage': return <article><h3>{display(node.title)}</h3>{art && <Plate src={art} />}{paras(display(node.text))}</article>;
+    case 'choice': return <><Mark of={node} prev={prev} /><p className="soft">{display(node.prompt)}{chosen && <><br />你選了：{display(chosen)}</>}</p></>;
+    case 'testify': return <article><Mark of={node} prev={prev} /><p className="soft">{display(node.prompt)}</p>{node.claims.map((c) => <p key={c.text}><b>{display(nameOf(node.speaker, story.cast))}</b>　{display(c.text)}</p>)}</article>;
+    case 'recall': return <article><p className="soft">{display(node.prompt)}</p><p>{display(node.answer)}</p></article>;
+    case 'write': return <p className="soft">{display(node.prompt)}</p>;
+    case 'order': return <p className="soft">{display(node.prompt)}</p>;
+    case 'mend': return <p className="soft">{display(node.prompt)}</p>;
+    case 'battle': {
+      const foe = foeById(node.foe);
+      return <p className="soft">你在這裡遇上了{gentle() ? gentleName(foe.id, foe.name) : foe.name}。</p>;
+    }
+    case 'close': return <><h3>{display(node.title)}</h3><Entry text={display(node.entry)} /></>;
+    case 'ending': return <><h3>{display(node.title)}</h3><Entry text={display(node.entry)} /></>;
     default: return null;
   }
 }
@@ -51,7 +58,7 @@ export function Retelling({ story, told, latest, done, onClose }: { story: Scrip
   useLayoutEffect(() => { if (latest && box.current) box.current.scrollTop = box.current.scrollHeight; }, []);
   return (
     <section className="sheet letter retell">
-      <h2>{story.title}</h2>
+      <h2>{display(story.title)}</h2>
       {latest && <p className="soft">往上捲，可以看更早說過的話。</p>}
       <div className="scroll" ref={box} tabIndex={0}>
         {told.map((t, i) => <div key={i} className={i > 0 && told[i - 1]!.beat !== t.beat ? 'told next' : 'told'}><One t={t} prev={told[i - 1]?.beat === t.beat ? told[i - 1]!.node : undefined} story={story} /></div>)}

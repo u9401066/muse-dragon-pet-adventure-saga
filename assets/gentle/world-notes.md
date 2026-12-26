@@ -1,6 +1,6 @@
 # 安心顯示的場景交接
 
-以 `bf493265` 為準。在已接妥 `battle-art.ts` 的版本執行 `git apply --check assets/gentle/world.patch`，再套用同一份補丁。只動 `src/ui/world/ZoneScene.ts` 與 `src/ui/world/foe-map.ts`。請一起保留 `assets/gentle/world.ts`。
+`world.patch` 已在 2026-12-26 套用到 `src/ui/world/ZoneScene.ts` 與 `src/ui/world/foe-map.ts`，不要再套一次。
 
 ## 交給 Claude 的驗收路線
 

@@ -1,3 +1,4 @@
+import { sceneFor } from '../../assets/gentle/scenes.ts';
 /** 對話立繪與小說頁插圖。圖放進資料夾後執行 bun run content 就會登記；沒有半身立繪的人物改用專屬小圖 */
 export { avatarOf } from './avatars.ts';
 import { PORTRAIT, SCENE } from './art-list.ts';
@@ -88,5 +89,6 @@ const shared: Record<string, string> = {
 };
 export const taleArt = (chapter: string, node: string): string | undefined => {
   const key = `${chapter}--${node}`, other = shared[key];
-  return SCENE[key] ?? (other ? SCENE[other] : undefined);
+  const actual = SCENE[key] || !other ? key : other;
+  return sceneFor(actual, SCENE[actual]);
 };

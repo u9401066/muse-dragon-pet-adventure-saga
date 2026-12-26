@@ -1,3 +1,4 @@
+import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 /** 和失名者有關的畫面：要不要靠近、路上的影子、戰鬥、營火。打完去哪裡在 useBattle.ts */
 import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
 import { RoadEncounter } from '../../assets/battle/encounters/RoadEncounter.tsx';
@@ -25,7 +26,7 @@ function Ask({ play: { battle, show }, save, o }: Page<'ask'>) {
   const foe = foeById(o.o.foe!), hard = isTooHard(foe.level, save.player.grade);
   return (
     <section className="sheet low">
-      <h2>{foe.name}</h2><Challenge foe={foe} hard={hard} /><p>{foe.intro}</p>
+      <h2>{gentleName(foe.id, foe.name)}</h2><Challenge foe={foe} hard={hard} /><p>{gentleText(foe.intro)}</p>
       {hard && <p className="note">這裡的題目比較深。{absent('sylvie', save.progress)
         ? '龍會迎戰，你在旁邊幫忙念字。'
         : '希爾薇和龍會迎戰，你可以在後方幫忙念字。'}</p>}

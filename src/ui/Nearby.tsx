@@ -1,3 +1,4 @@
+import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 /** 走路時底下的行動按鈕：腳邊有什麼就做什麼。鎮上看手邊的物件，大地圖上依序是影子、路旁的東西、小站、城鎮、小路 */
 import type { Zone } from '../content/schema.ts';
 import { TILE } from '../engine/map.ts';
@@ -18,9 +19,9 @@ const Act = ({ up, onClick, children }: { /** 疊在另一顆的上面 */ up?: b
 const lidded = (o: Near, zone: Zone, save: SaveData) => o.kind === 'chest' && !save.progress.opened.includes(`${zone.id}/${o.id}`);
 const nameOf = (near: Near, zone: Zone, save: SaveData) =>
   near.kind === 'gate' ? near.label
-    : near.kind === 'npc' ? `和${near.name}說話`
-    : near.kind === 'foe' ? `靠近${near.name}`
-    : lidded(near, zone, save) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${near.name}`;
+    : near.kind === 'npc' ? `和${gentleText(near.name)}說話`
+    : near.kind === 'foe' ? `靠近${gentleName(near.foe ?? near.id, near.name)}`
+    : lidded(near, zone, save) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${gentleText(near.name)}`;
 
 function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }) {
   const { shelf: { act }, notice: { tell, cheer }, walk: { world, zone }, trip, story: { resume }, aims, show } = play;
@@ -83,7 +84,7 @@ function OnRoad({ play, save }: { play: Play; save: SaveData }) {
   const tale = !wayside && !place && !guiding && beside ? taleAt(beside) : undefined, told = tale && save.progress.story[tale.id];
   const reread = () => { trip.mark(); show(told?.ending ? { kind: 'again', script: tale!.id } : resume(tale!.id)); };
   return <>
-    {shadow && <Act up onClick={() => { walk.meet(); show({ kind: 'road', encounter: shadow }); }}>看看{shadow.foe.name}的影子</Act>}
+    {shadow && <Act up onClick={() => { walk.meet(); show({ kind: 'road', encounter: shadow }); }}>看看{gentleName(shadow.foe.id, shadow.foe.name)}的影子</Act>}
     {!guiding && wayside && <Roadside id={wayside} show={show} />}
     {!(wayside && !guiding) && camp && <AtCamp play={play} camp={camp} save={save} />}
     {!(wayside && !guiding) && place && !camp && (here

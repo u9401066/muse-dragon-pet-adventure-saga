@@ -1,3 +1,4 @@
+import { GentleChoice } from '../../assets/gentle/Control.tsx';
 /** 書封：選一本存檔繼續，或翻開新的一本 */
 import { useState } from 'react';
 import { levelOf, STAGE_NAME } from '../engine/growth.ts';
@@ -80,6 +81,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
         {(failed || error || !slots || used) && replay}
         {!moving && <div className="row"><button type="button" className="quiet" onClick={onPractice}>學科練習</button>
           {slots && !error && <button type="button" className="quiet" onClick={() => setMoving(true)}>搬存檔</button>}</div>}
+        <GentleChoice />
         <SoundChoice on={loud} onChange={(on) => { sound.enable(on); setLoud(on); }} />
         <p className="soft">試玩版：石磨鎮、三燈港、岔路旅店、無聲穀窖、雷痕崖、封印書庫、風鈴哨塔、回頭礁、東橋遺址{slots && !error && <><br />{KEPT[where]}</>}<br /><b>{STAMP}</b></p>
       </div>

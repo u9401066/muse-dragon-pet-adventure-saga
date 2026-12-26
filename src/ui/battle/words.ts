@@ -1,4 +1,5 @@
 /** 戰鬥裡不碰畫面的判斷：規則借用、這一題的秒數、預告與夥伴說的話。純函式，由 tests/battle-words.smoke.ts 守住 */
+import { gentleName } from '../../../assets/gentle/display.ts';
 import type { Foe, Question } from '../../content/schema.ts';
 import { canUse, cast, costOf, equippedTime, PLAYER_HP, type Duel, type Intent, type opening, type Skill } from '../../engine/duel.ts';
 import { HAND } from '../../engine/duel-hand.ts';
@@ -10,6 +11,9 @@ import type { TimeMode } from '../../save/types.ts';
 export type Rules = Pick<Foe, 'period' | 'power' | 'kind'> & Partial<Pick<Foe, 'id'>>;
 /** 解咒與試煉只借用對手的外觀，不套用牠的破綻 */
 export const rulesOf = (foe: Foe, rite: 'curse' | 'heart' | undefined): Rules => rite ? { period: foe.period, power: foe.power, kind: foe.kind } : foe;
+
+/** 復名後的稱呼，安心顯示時跟著畫面上的模樣換 */
+export const companionOf = (foe: Pick<Foe, 'id' | 'friend'>) => foe.friend && gentleName(foe.id, foe.friend);
 
 /** 這一題有幾秒；不限時是 null */
 export function limitOf(q: Question, byHand: boolean, grade: number, time: TimeMode, rate: number): number | null {

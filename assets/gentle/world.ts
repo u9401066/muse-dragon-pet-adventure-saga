@@ -9,7 +9,7 @@ type Pose = 'blank' | 'restored';
 type Picture = Phaser.GameObjects.Image;
 const managed = new WeakSet<Picture>();
 export function mapFacing(img: Picture, who: string): string {
-  return managed.has(img) ? img.texture.key : who;
+  return gentle() && managed.has(img) ? img.texture.key : who;
 }
 
 /** 正式圖下載前就決定替身。部分後期失名者沒有墨線圖，不能拿不存在的貼圖當備援。 */
@@ -34,15 +34,18 @@ export function mapFigure(img: Picture, id: string, zone: string, height: number
       img.setTexture(base.key).setOrigin(.5, base.foot).setScale(base.scale);
       return;
     }
-    const tall = height * PER_METER;
+    const tall = height * PER_METER, calm = gentle();
     img.setTexture(mapBody(textures, id, pose)).setOrigin(.5, .95);
-    img.setScale(tall / Math.max(1, img.height));
-    label?.(tall + 8);
+    // 一般顯示照原來的做法：墨線圖維持進場時的大小，正式圖好了才定身高和名牌。
+    img.setScale(calm ? tall / Math.max(1, img.height) : base.scale);
+    if (calm) img.scene.tweens?.killTweensOf(img);
+    if (calm || turn > 1) label?.(tall + 8);
     const skin = foeSkin(id, zone);
-    if (gentle() && !skin.startsWith('gentle-')) return;
+    if (calm && !skin.startsWith('gentle-')) return;
     void foeOnMap(textures, skin, pose).then(key => {
       if (key && turn === ticket && img.active && textures.exists(key)) {
         img.setTexture(key).setOrigin(.5, .97).setScale(scaleOf(height));
+        label?.(tall + 8);
       }
     });
   }

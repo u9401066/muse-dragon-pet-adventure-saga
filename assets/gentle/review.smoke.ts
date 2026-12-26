@@ -15,11 +15,15 @@ test('安心版逐張核對劇情圖、地區預載及一般版還原，尚未�
   const old = gentle(), changed = new Set([...main, ...side]);
   try {
     setGentle(true);
-    expect([...reviewed].sort()).toEqual(Object.keys(SCENE).sort());
+    // 清單裡的圖都還在。新插圖不擋提交，沒看過以前安心顯示只放文字，這裡提醒一聲
+    for (const key of reviewed) expect(SCENE[key], key).toBeTruthy();
+    const waiting = Object.keys(SCENE).filter((key) => !reviewed.has(key));
+    if (waiting.length) console.warn(`安心顯示還沒看過 ${waiting.length} 張新插圖：${waiting.join('、')}`);
     expect(changed.size).toBe(main.size + side.size);
     for (const key of changed) expect(SCENE[key]).toBeTruthy();
     for (const [key, url] of Object.entries(SCENE)) {
       const safe = sceneFor(key, url);
+      if (!reviewed.has(key)) { expect(safe).toBeUndefined(); continue; }
       expect(safe).toBeTruthy();
       expect(safe === url).toBe(!changed.has(key));
       expect(mayWarm('img/scenes/' + key + '.webp?v=test')).toBe(!changed.has(key));

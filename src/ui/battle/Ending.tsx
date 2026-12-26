@@ -1,9 +1,11 @@
 /** 結算：贏了念出整句真名、寫下得到什麼；輸了回營火邊。路上的影子另有一頁短的 */
+import { gentleText } from '../../../assets/gentle/display.ts';
 import { BERRY } from '../../save/actions.ts';
 import { rowsOf } from '../../engine/duel.ts';
 import { airText } from '../flow.ts';
 import { DragonXP, Grown, Loot } from '../Reward.tsx';
 import type { Bout } from './useBout.ts';
+import { companionOf } from './words.ts';
 
 const Whole = ({ name }: { name: string }) => <p className="whole">{rowsOf(name).map((r) => <span key={r}>{r}</span>)}</p>;
 
@@ -31,7 +33,7 @@ export function Ending({ bout: { props, round: { duel, over, known }, turn: { go
     <>
       <div className="after"><h2>{title}</h2>
         {won && <Whole name={foe.inscription} />}
-        <p>{won ? (known ? `${foe.friend}高興地繞著你走了一圈。` : part ?? foe.restored)
+        <p>{won ? (known ? `${companionOf(foe)}高興地繞著你走了一圈。` : gentleText(part ?? foe.restored))
           : duel.team.solo ? `你拉著${pet}退開，喘了好幾口氣。${stays}，下次再來。你的東西一樣都沒有少。`
           : `希爾薇收劍，帶著龍回到你身邊。「先休息一下，${stays}。」你的東西一樣都沒有少。`}</p>
         {named && <p className="note">你想出了剩下的字，大聲喊出牠的真名，牠立刻停了下來。</p>}
