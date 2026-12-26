@@ -518,7 +518,7 @@
       "type": "line",
       "speaker": "linnie",
       "text": "等一下。……編年史的最後一頁，立國那個約定的底下，有人簽名，寫的是「洛恩」。那是立國的人簽的，我們一直都是這樣教的。",
-      "en": "Wait a moment. On the last page of the great book, under the promise from the first day, there is a name. It says Lorne. We have always taught people that the founder signed it.",
+      "en": "Wait a moment. On the last page of the great book, under the promise from the first day, there is a name. It says Long. We have always taught people that the founder signed it.",
       "next": "p2b"
     },
     "p2b": {
@@ -896,8 +896,8 @@
     },
     "c14b": {
       "type": "narration",
-      "text": "你想起來了，就是早上那張摺來摺去的紙。你問過他那是什麼，他說沒有什麼。他說，你那時候那麼高興，我就又摺回去了。",
-      "en": "So that was the paper he kept folding this morning. You asked him what it was, and he said it was nothing. \"You looked so happy,\" he says now. \"So I put it away again.\"",
+      "text": "你想起來了，昨天他來找你，手上摺來摺去的就是這張紙。你問過他那是什麼，他說沒有什麼。他說，你答應來上課，那麼高興，我就又摺回去了。",
+      "en": "Now you remember. He was folding and unfolding this paper yesterday, when he came to find you. You asked him what it was, and he said it was nothing. \"You were so happy to come and teach,\" he says. \"So I put it away again.\"",
       "next": "c15"
     },
     "c15": {

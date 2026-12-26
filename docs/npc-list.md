@@ -1293,7 +1293,7 @@
 - 地圖：石磨鎮東邊河岸，站著；藍白頭巾、青綠裙，和艾妲明顯分開
 - 外觀：`a sturdy cheerful washerwoman of forty-six, round sun-reddened face, dark brown hair wrapped in a blue-and-white checked kerchief with one wet lock escaping, faded teal long skirt pinned up at one corner, sleeves rolled to the elbows, strong forearms, a dozen wooden clothes pegs clipped along her belt, large wicker laundry basket`
 
-### 露薏奶奶 `luyi`
+### 露薏阿嬤 `luyi`
 
 石磨鎮的老人家。七十六歲，女，1.52 公尺。
 
@@ -3104,7 +3104,7 @@
 - 地圖：哨塔門口，站著，仰頭。輪廓是細長的一條，主色褪色藍，頭上兩撇白眉
 - 外觀：`a tall thin medieval watchtower keeper of sixty-five, man, long lean sun-browned face, deep crow's feet, pale grey eyes, very long white eyebrows sweeping outward, sparse short white hair, faded blue long cloth coat with mended cuffs, dark grey trousers patched at both knees, soft leather boots, a polishing cloth hanging from his belt, head tilted up to look at a flag, slow and dignified, dry humour, storybook style`
 
-### 守塔的老奶奶 `wind-granny`
+### 守塔的阿嬤（主線寫作「守塔的老奶奶」） `wind-granny`
 
 （借用 `elder`）在哨塔洗衣服的人，替每一種風取名字。灰渡的人，自己不知道。七十二歲，女，1.50 公尺。
 
@@ -4839,7 +4839,7 @@
 - 衣著：深褐粗布上衣捲到手肘，舊皮圍裙，褲管塞進防水靴
 - 隨身物：一枝握把磨亮的長槳，走到哪裡都帶著
 - 姿態與脾氣：站著也會前後輕輕晃，像在船上；話少，喜歡數數
-- 地圖：正面立牌一張（先借用 `ferryman`）
+- 地圖：正面立牌一張（先借用 `ruben`）
 - 外觀：`a sturdy medieval river ferryman of sixty-one, broad sunburnt face with a round chin, bushy eyebrows, short grey-white hair, dark brown rough shirt with rolled sleeves, old leather apron, waterproof boots, holding a long oar with a worn shiny grip`
 
 ### 皮亞 `pia`
@@ -4850,6 +4850,42 @@
 - 姿態與脾氣：坐不住，想起什麼就馬上說；問別人名字的時候會先說自己的
 - 地圖：正面立牌一張（先借用 `woman`）
 - 外觀：`a lively medieval village woman of thirty-four, small round freckled face, thick chestnut braid with a stubborn cowlick, mustard yellow short jacket, dark green skirt with two mismatched knee patches, resoled old boots, holding a bundle of paper slips on a red string`
+
+### 歐珀 `opal`
+〈兩個人說得一樣〉起。晚梨村賣梨的老奶奶，第一個從門裡走出來。孫子諾爾（賽勒斯記的「賣梨的，第二個孩子」）418 年由羅德帶出來。停在六十二歲，女，1.54 公尺。
+- 臉與髮：圓臉，臉頰紅紅的，眼角都是笑紋，灰白頭髮包在梨花圖案的頭巾裡
+- 衣著：苔綠長裙，米色圍裙，圍裙口袋插一把小刀
+- 隨身物：左手拿小刀，右手一顆削到一半的梨，皮垂成一長條
+- 姿態與脾氣：手一直有事做；每個人都多給一顆，再叫他不要告訴別人
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a cheerful medieval pear seller, old woman of sixty-two, round rosy face, grey-white hair under a pear-blossom patterned headscarf, moss green long dress, cream apron, holding a small knife in her LEFT hand and a half-peeled pear with one long unbroken curl of peel in her right hand`
+
+### 席格 `sig`、諾爾 `noel`、海柔 `hazel-boots`
+羅德元帥從白裡帶出來的前三個人（416、418、420 年）。席格五十四歲，修車輪的，紅鬍子；諾爾十九歲（415 年七歲，418 年出來），歐珀的孫子，修屋頂的，有一點胖，靴子等了八年才穿得下；海柔六十八歲，學堂煮飯的，用羅德給她的那隻靴子種菊花。地圖不放立牌，只在〈小船名冊對上了門〉的小說頁和插圖出現。
+
+### 晚梨村的八戶（〈小船名冊對上了門〉出門的十七人）
+地圖不放立牌，年紀都停在 415 年一月。陶匠路克和女兒波莉（十一歲，袖子捲很高，兩手泥）；木桶匠葛萊（大個子，少一顆牙）和兒子瑞奇（十四歲，話多）；牧羊的艾佛老先生和瘸腿黃狗阿力；學堂蘇晴老師、奧利（九歲，矮）、羅比（十歲，高）；織布的蓋文（愛唱歌、唱得難聽）、莎莉、馬丁（十五歲，染坊學徒，鞋子有藍印子）、雙胞胎安妮和安琪（九歲，兩個都說自己是姊姊）；客棧老闆洛倫、妹妹瑪琪、客人沃特和佩妮（剛結婚，新靴子）。
+
+### 裴兒 `perle`
+康拉的妹妹。停在八歲，女，1.24 公尺。415 年一月到 430 年十一月都在門裡，手心一直握著哥哥外套上的一顆木釦子。
+- 臉與髮：淡金色短髮亂得像鳥窩，圓臉，鼻子跟哥哥一樣容易紅
+- 衣著：洗舊的淺藍睡衣，外面套一件太大的背心，常常光腳
+- 隨身物：一枝紅蠟筆；布縫的梨子，一隻眼睛縫歪了
+- 姿態與脾氣：什麼都要跟；挑一顆梨要先捏三顆；睡覺會踢人
+- 地圖：先借用 `girl`
+- 外觀：`an eight-year-old medieval village girl, messy short pale blond hair like a bird nest, round face with a pink nose, faded light blue nightshirt with an oversized vest, barefoot, a red crayon in her left hand, the right hand closed around a small wooden button`
+
+### 康拉的媽媽 `conrad-mother`（蓮娜）、康拉的爸爸 `conrad-father`（羅伊）
+康拉和裴兒的爸媽。蓮娜停在三十六歲，淡金色長辮子盤起來，圍裙上別著針線，煮梨子湯不放糖，說話很少；羅伊三十八歲，編木桶的繩圈，手上永遠纏著麻繩。地圖上蓮娜先借用 `woman`，羅伊不放立牌。
+
+### 露西 `bell-rider`
+三燈港跑腿的騎手，〈霧鐘那天沒有響〉騎了兩天的馬來送信。十九歲，女，1.63 公尺。馬叫麵粉。
+- 臉與髮：曬黑的瘦臉，黑色短髮用布條往後綁，嘴唇凍裂
+- 衣著：深藍水手短外套，磨白的皮褲，長靴沾滿泥
+- 隨身物：馬鞭插在腰帶後面，懷裡一封皺掉的信
+- 姿態與脾氣：先顧馬再顧自己；講話快，愛拿東西敲給人聽
+- 地圖：先借用 `sailor`
+- 外觀：`a nineteen-year-old medieval harbor messenger girl, lean tanned face, short black hair tied back with a cloth strip, dark blue sailor jacket, worn leather riding trousers, muddy tall boots, a crumpled letter in her hand`
 
 ### 雅各 `jacob`
 〈兩個人說得一樣〉起。晚梨村的老先生，賽勒斯那一夜叫出來的三十九個人之一。七十二歲，男，1.66 公尺。
@@ -4936,6 +4972,44 @@
 ### 小蘆（就是綁布條的女人）`ribbon-woman`
 設定圖用前面的「綁布條的女人」。國一寒假在灰渡碼頭出場，本名在那一幕由她自己念出來。四十三歲。
 - 地圖：正面立牌一張（先借用 `woman`）
+
+### 炘妮 `bread-girl`
+〈麵包還是熱的〉起。灰渡麵包店的小女兒，那年八歲，一月十日上了船。在停石村賣麵包。二十六歲，女，1.61 公尺。
+- 臉與髮：圓臉，兩頰有雀斑，淺棕頭髮編成一條短辮，額頭常沾到麵粉
+- 衣著：米白圍裙，袖子捲到手肘，外面一件借來的水手藍外套
+- 隨身物：口袋裡一小包切下來的麵包邊；右手大拇指微微彎著，小時候給門夾過
+- 姿態與脾氣：話少，難過的時候會先罵人；記得哥哥答應過她的每一件事
+- 關係：爸爸燁利、媽媽燁娜、哥哥燁安，三個人都在一百二十一個名字裡
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a quiet young medieval baker woman of twenty-six, round freckled face, short light brown braid, flour on her forehead, off-white apron with rolled sleeves under a borrowed navy sailor coat, a slightly bent right thumb, holding a small cloth bundle of bread crusts`
+
+### 莉絲 `sitter-liss`
+〈門上寫了五天的事〉起。灰渡的保母，那五天在鈴樓帶四十六個孩子。後來在書塔打掃，夜裡替書蓋毯子。五十歲，女，1.58 公尺。
+- 臉與髮：圓圓的臉，眼角往下彎，灰棕頭髮用一條舊毛巾包著
+- 衣著：洗淡的淺紫布裙，大圍裙有四個口袋，厚毛襪
+- 隨身物：圍裙裡一支空奶瓶，一條摺得很小的毯子
+- 姿態與脾氣：進屋先脫鞋，走路用腳尖；會照手的冷熱給人換位子
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a gentle plump medieval nursemaid of fifty, round face with downturned smiling eyes, grey-brown hair wrapped in an old towel, faded lilac dress, large apron with four pockets, thick wool socks and no shoes, holding a small folded blanket`
+
+### 葛瑞 `grinder-grey`
+〈三百一十二人的床位〉起。看不見的磨刀匠，從前每月初五到灰渡磨刀，從界石走到第一扇門是三百六十步。那年坐第九趟小漁船過河。六十六歲，男，1.67 公尺。
+- 臉與髮：瘦臉，眼睛半閉，灰白短鬍子，左耳夾著一根草
+- 衣著：灰褐短外套，皮圍裙，綁腿打得很整齊
+- 隨身物：背在背上的圓磨刀石，一根探路的竹杖
+- 姿態與脾氣：走路數步子；別人問他的事，他就問要不要磨刀
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a lean blind medieval knife-grinder of sixty-six, half-closed eyes, short grey beard, a straw behind his left ear, grey-brown jacket, leather apron, neat leg wraps, round whetstone strapped on his back, bamboo walking cane, calm listening pose`
+
+### 小八 `little-eight`
+〈芬恩去對岸接珂拉〉起。灰渡名冊上第三百一十二個，生下來三天就上了船，是晚鐘號那天夜裡拉上船的第八個人。在晚鐘號補帆。十八歲，女，1.66 公尺。
+- 臉與髮：晒黑的方圓臉，粗黑短髮，左邊眉毛有一道曬不黑的小疤
+- 衣著：帆布背心，褲腳捲到小腿，腰上一捲補帆的粗線
+- 隨身物：一根很粗的骨針，別在領子上
+- 姿態與脾氣：站在甲板上很穩，站在陸地上會晃；緊張的時候去抓媽媽的手
+- 關係：媽媽茉恩（四十多歲，借 `woman`）也在船上補帆，兩個人都不知道她是在哪裡生的，一直把一月八日當生日；真正的生日是一月五日，汀娜在〈碼頭上念一百二十一個名字〉替她把名字補進名冊
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`a sturdy sun-tanned sailmaker girl of eighteen, square-round face, thick short black hair, a tiny pale scar through her left eyebrow, canvas vest, trousers rolled to the calf, a coil of heavy sail thread at her belt, a large bone needle pinned to her collar`
 
 ### 老亨 `old-heng`
 

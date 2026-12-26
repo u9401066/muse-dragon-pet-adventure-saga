@@ -140,7 +140,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       on('blocked', (g) => tell(WALLED[g] ?? WALLED['^']!)),
       on('travel', (t) => {
         setTravel(t); at.current = t.at;
-        if (spot.current === 'kingdom' && !hold.on && !document.hidden && book.current?.save.settings.encounters) {
+        if (spot.current === 'kingdom' && !hold.on && !document.hidden && book.current?.save.settings.encounters && !attire.resting) {
           const encounter = road.current?.advance(t.at, realm().ground(...t.at), stops.current, book.current.save, foes, performance.now());
           // 只在路旁冒出按鈕，不打斷走路；不理牠，再走一小段就不見了
           if (encounter) { shadowAt.current = t.at; setShadow(encounter); tell(encounter.lead); }
@@ -293,7 +293,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     if (goal && near.id === goal.object) return setOverlay(resume(zone.story));
     const task = questAt(onOffer(quests, save!.progress), zone.id, near.id, save!.progress);
     if (task) return setOverlay(resume(task.questId));
-    if (near.kind === 'foe') return setOverlay({ kind: 'ask', o: near });
+    if (near.kind === 'foe') return attire.resting ? tell('小龍還躺著，不能陪你喚名。先回晚梨村看看牠。') : setOverlay({ kind: 'ask', o: near });
     // 第一次仔細看，可能會發現小東西
     if (foundAt(zone.id, near.id) && !save!.progress.opened.includes(`${zone.id}/${near.id}`)) cheer(act({ type: 'open', zone: zone.id, object: near.id }).gains);
     if (!shut && (near.talk || near.left)) setOverlay({ kind: 'talk', o: near, line: 0 });
@@ -349,7 +349,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const suit = save ? suitOf(wornItems(save.equipment)) : 'sylvie';
   const away = !!save && absent('sylvie', save.progress);
   useEffect(() => { void world?.dress(suit); }, [world, suit]);
-  attire.away = away;
+  attire.away = away; attire.resting = !!save && absent('dragon', save.progress);
   boots.pace = perks?.pace ?? 0; boots.sight = perks?.sight ?? 0;
   /** 大地圖上的下一步 */
   const route = aims ? wayTo(aims, way?.dir) : undefined;

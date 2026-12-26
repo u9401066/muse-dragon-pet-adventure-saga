@@ -11,7 +11,7 @@ for (const [, id, height] of list.matchAll(/^### .+? `([a-z-]+)`\r?\n(?:\r?\n)*(
 }
 // 柯提坐著補鞋，納入矮凳。伯爵夫人的高度從木盆底算到頭頂。
 heights['npc-cobbler'] = 1.20;
-// 露薏奶奶在蘿絲家坐矮凳，依坐姿實高核對。
+// 露薏阿嬤在蘿絲家坐矮凳，依坐姿實高核對。
 heights['npc-luyi'] = 1.12;
 heights['npc-ida'] = 1.12;
 heights['npc-goose'] = 0.85;

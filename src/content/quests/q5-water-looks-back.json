@@ -12,7 +12,7 @@
   "giver": "幼龍",
   "note": "幼龍說牠不怕水，只是不喜歡水看牠，一步也不肯靠近海。船長沒有勸牠，只拿著凳子坐到海邊去削木頭。",
   "needs": [
-    "done:ch-g5-low-tide"
+    "done:m5-crossed-out-name"
   ],
   "cast": {
     "captain": "船長",

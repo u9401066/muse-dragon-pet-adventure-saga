@@ -126,14 +126,30 @@ import m6TwelveYears from './m6-twelve-years.json';
 import m6TwoFewer from './m6-two-fewer.json';
 import m6WhoCried from './m6-who-cried.json';
 import m7AskEverything from './m7-ask-everything.json';
+import m7BedsAndBoats from './m7-beds-and-boats.json';
+import m7BeforeDaybreak from './m7-before-daybreak.json';
+import m7BlankSlips from './m7-blank-slips.json';
+import m7BlueDoor from './m7-blue-door.json';
+import m7BootCircles from './m7-boot-circles.json';
+import m7CountYourselves from './m7-count-yourselves.json';
 import m7DragonRecites from './m7-dragon-recites.json';
+import m7FiveDoors from './m7-five-doors.json';
+import m7FogBellSilent from './m7-fog-bell-silent.json';
+import m7HalfName from './m7-half-name.json';
 import m7HighChair from './m7-high-chair.json';
 import m7HouseToHouse from './m7-house-to-house.json';
+import m7LampLog from './m7-lamp-log.json';
+import m7LateFerry from './m7-late-ferry.json';
+import m7LittleBoats from './m7-little-boats.json';
 import m7OldPen from './m7-old-pen.json';
 import m7PassThePapers from './m7-pass-the-papers.json';
+import m7ReadDoors from './m7-read-doors.json';
+import m7ReadTheRoad from './m7-read-the-road.json';
+import m7RiverRegister from './m7-river-register.json';
 import m7ThreeDays from './m7-three-days.json';
 import m7TwoSheets from './m7-two-sheets.json';
 import m7WrongWord from './m7-wrong-word.json';
+import m7WroteAlone from './m7-wrote-alone.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
@@ -451,14 +467,30 @@ export const files: readonly unknown[] = [
   m6TwoFewer,
   m6WhoCried,
   m7AskEverything,
+  m7BedsAndBoats,
+  m7BeforeDaybreak,
+  m7BlankSlips,
+  m7BlueDoor,
+  m7BootCircles,
+  m7CountYourselves,
   m7DragonRecites,
+  m7FiveDoors,
+  m7FogBellSilent,
+  m7HalfName,
   m7HighChair,
   m7HouseToHouse,
+  m7LampLog,
+  m7LateFerry,
+  m7LittleBoats,
   m7OldPen,
   m7PassThePapers,
+  m7ReadDoors,
+  m7ReadTheRoad,
+  m7RiverRegister,
   m7ThreeDays,
   m7TwoSheets,
   m7WrongWord,
+  m7WroteAlone,
   q3AfraidOfDark,
   q3AhoyDownstream,
   q3AlwaysEast,

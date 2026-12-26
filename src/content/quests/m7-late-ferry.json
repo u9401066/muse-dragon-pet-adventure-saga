@@ -1,0 +1,494 @@
+{
+  "questId": "m7-late-ferry",
+  "title": "芬恩去對岸接珂拉",
+  "curriculum": [
+    "英 Ae-IV-6",
+    "英 Ac-IV-1",
+    "社 地Ad-IV-3"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 8,
+  "status": "published",
+  "zone": "greyford",
+  "giver": "芬恩",
+  "note": "灰河對岸有一盞燈。去的人要坐船，芬恩最怕坐船。",
+  "needs": [
+    "done:m7-blue-door"
+  ],
+  "cast": {
+    "edd": "埃德",
+    "cora": "珂拉",
+    "granny-ink": "汀娜"
+  },
+  "beats": [
+    {
+      "object": "finn-grey",
+      "at": "a01",
+      "until": "b01",
+      "objective": "對岸有一盞燈。芬恩在渡口看了好久，去找他"
+    },
+    {
+      "object": "quay-boat",
+      "at": "b01",
+      "until": "c01",
+      "objective": "小漁船補好了。陪芬恩划過河去"
+    },
+    {
+      "object": "cora-grey",
+      "at": "c01",
+      "until": "d01",
+      "objective": "船靠岸了，碼頭尾端坐著一個人。把提燈舉高一點"
+    },
+    {
+      "object": "ferry-post",
+      "at": "d01",
+      "objective": "珂拉記得每一扇門是什麼顏色。陪她在鎮上走一圈"
+    }
+  ],
+  "adds": [
+    {
+      "id": "cora-grey",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "珂拉",
+      "at": [
+        23,
+        27
+      ],
+      "talk": [
+        "她提著一盞燈，一邊等，一邊哼歌，比別人慢半拍。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "cora-grey",
+      "talk": [
+        "「我每天都睡得很晚。燈我來點，你們去睡。」",
+        "「停七下，我現在會數了。尼可教我用吃餅的方法數，咬一口算一下。」"
+      ]
+    },
+    {
+      "object": "finn-grey",
+      "talk": [
+        "“Twenty there. Twenty back.” 去二十槳，回來二十槳。我只吐了兩次！……要是有人問，你就說一次。"
+      ]
+    },
+    {
+      "object": "ferry-post",
+      "talk": [
+        "柱子旁邊掛著一盒信。盒蓋上寫著：「四十封。給瑪莎。芬恩送。不准遲到。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "天完全黑了以後，對岸有一盞燈亮起來。小小的，黃黃的，就在水面上方一點點。你以為是尼可在試他的燈，可是尼可在這一邊。芬恩站在渡口的石階上，看著那盞燈，已經看了好久。",
+      "en": "When it was quite dark, a lamp came on across the river. It was small and yellow, low over the water. It was not Nico's. Finn stood on the quay steps. He had been watching it for a long time.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“She is there.” 她在那裡。我問過好多人，北邊問到南邊，沒有一個人見過她。原來她沒有走遠，她就在河的旁邊。",
+      "en": "She is there. I asked everyone, from north to south, and nobody had seen her. She never went far. She was right beside the river.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "tale",
+      "title": "芬恩和那盞燈",
+      "text": "芬恩今年三十二歲。他的眼睛沒有離開那盞燈，把十八年前的事又跟你說了一遍，你三年級聽過，可是他這一次說得不一樣。\n\n那年他十四歲。一月八日夜裡，海上起了大霧，三燈港的鐘敲不響，沒有一艘船敢進港。有一艘小船跟他們的船綁在一起等天亮。小船上有個女孩，綁兩條辮子，一直在唱歌，唱得很慢，別人都唱完了，她還剩半句。她帶了一大包東西要給姊姊，有蘆花，有一塊船牌，還有一個罐子，裡面是燒焦的糖。她把每一樣都拿出來給芬恩看，說個不停。\n\n天快亮的時候，又有一艘船從東邊來，喊說灰河淹水了。\n\n「她就不唱了。」芬恩說，「臉一下子變得好白。她把東西全部塞回包包，跳到那艘船上，要人家載她回去。跳過去以後，才想到她姊姊還在等她，就請我母親寫信。」\n\n信寫在一塊帆布上，一共四句，你都會背了。I am safe. Father needs me at home. Save my bowl. I will be late. 我很平安。爸爸需要我，我要回家。幫我留著碗。我會遲到。\n\n「還有一句沒有寫上去，我沒有跟你們說過。」芬恩說，「船都開了，她還對我喊，你叫什麼名字？我說芬恩。她說：『芬恩，你要送到喔！』我說好。母親說我可以下船去送，我高興得要命，那是我這輩子接的第一件差事。」\n\n他把橘紅色的頭巾解下來，又綁回去。\n\n信送到的時候，已經過了十四年。瑪莎的那個碗留住了，珂拉沒有來。芬恩說他要去找她，全王國沒有人比他更會敲門。他敲了四年，敲過多少扇門，他自己也記不清楚了。\n\n「第一年往北。」他說，「我揹著貨架，手套賣到剩一雙，每一扇門都敲三下，問，有沒有見過一個很會講話的女孩？有一家的老先生說有，把他太太叫出來給我看。第二年往西，第三年往南。每天晚上我都把問過的地方畫掉。」他從懷裡拿出一張地圖，攤在膝蓋上給你看。北邊、西邊、南邊，密密麻麻都是小叉叉，只有右邊這一條，乾乾淨淨的，一個叉叉也沒有。\n\n「東邊呢？」小龍問。\n\n芬恩把地圖摺起來。\n\n「兩年前，有一個鹽販跟我說過。灰河的東岸有一間小屋，有個女人住在那裡，每天晚上點燈，教他小孩寫字，話很多。」他說，「我說，不會是她。那個人說，你怎麼知道？我說，她姊姊在三燈港等她，要是她，早就回去了。我講了好多理由，每一條都很有道理，講完還送他一雙手套。」\n\n他笑了一下，笑得很快，很快又收起來。\n\n「其實我一聽就知道了。話很多，那還有誰？」\n\n「那你為什麼不去？」\n\n「你三年級的時候，我跟你們說過，我會暈船。」芬恩說，「那是騙人的。我在船上長大的，我划得比誰都直。我那時候是不敢去見我母親。你記不記得，我划到一半，會怎麼樣？」\n\n你記得。那天他划到水中間，忽然不划了，小船在水上轉圈子。後來瑪莎把一罐熱湯塞進他懷裡，他的手空不出來，才沒有辦法往回划。\n\n「我這個人就是這樣，到一半會折回來。」他說，「我母親那裡，我折了十四年。這裡我連一半都還沒有划到，走到東橋就折回來了，走了三次。信我遲了十四年才送到。她要是問我，你怎麼這麼慢，我不知道要說什麼。」\n\n小漁船就繫在石階旁邊，補過的地方還白白的。河面黑漆漆的，波浪停在半路，一道一道，像翻過的田。芬恩伸手摸摸船舷，手縮回來，在褲子上擦了擦，又伸過去。\n\n「你陪我去好不好？」他對你說，「我不是要你幫我划，我要自己划。你坐在前面，臉朝著我。要是我把船頭轉過來，你不要理我，也不要跟我講道理，我講道理很厲害。」\n\n「那要怎麼辦？」\n\n芬恩想了很久。\n\n「你就問我，那個碗洗好了沒有。」他說。",
+      "glossary": [
+        {
+          "word": "差事",
+          "meaning": "要去做完的一件事"
+        }
+      ],
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "河寬二十槳。先看對岸，不要看水。數出聲音來，忘了就從頭數，沒有人笑你。",
+      "en": "The river is twenty strokes wide. Look at the far bank, not at the water. Count out loud. If you forget, start again. No one will laugh.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "船上坐了三個，芬恩、你，還有小龍。小龍坐在船頭，肚子裡含著一口小小的火，把牙齒縫照得紅紅的，牠說牠是船頭燈。埃德把船推離石階。船底擦過停住的波浪，喀啦喀啦，像走在碎石子路上。",
+      "en": "There were three in the boat, Finn, you, and the dragon. The dragon sat in front with a little fire in its mouth and said it was the bow lamp. Edd pushed you off. The boat scraped over the still waves like a cart on stones.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“One.” ……“Two.” ……我覺得不太好。“Three.”",
+      "en": "One. Two. I do not feel very well. Three.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "第四槳，他吐了。他把頭伸到船外面，吐完用袖子擦擦嘴，說：「這一次沒有騙人。」然後說：“Four.” 船沒有晃，是他在抖。前一槳划開的水沒有合起來，在船後面留下一個一個黑黑的小坑，像一排腳印。",
+      "en": "On the fourth stroke he threw up. He wiped his mouth. \"This time I am not lying,\" he said, and then, \"Four.\" The boat was not shaking. He was. Behind the boat, the water did not close. The oar marks stayed there, like a row of footprints.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "划到河中間，兩岸看起來一樣遠。芬恩的手慢下來，船頭一點一點轉過去，轉向你們來的那一邊。你看著他的臉。你沒有跟他講道理。「那個碗，」你問，「洗好了沒有？」",
+      "en": "In the middle of the river, both banks looked the same distance away. Finn's hands slowed down. Little by little, the boat turned back the way you had come. You looked at him. You did not argue. \"That bowl,\" you asked, \"is it washed?\"",
+      "next": "b04a"
+    },
+    "b04a": {
+      "type": "narration",
+      "text": "芬恩愣了一下。「洗好了。」他說，「瑪莎每天都洗。」他把船頭轉回來，轉得太用力，差一點轉了一整圈。他問你他數到幾了，你也忘了。這時候，對岸傳來一點聲音。",
+      "en": "Finn stopped. \"It is washed,\" he said. \"Martha washes it every day.\" He turned the boat around again, so hard that it almost went in a circle. He asked what number he was on. You had forgotten too. Then a small sound came from the other bank.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "有人在唱歌。是艾妲那首歌，你從三年級聽到現在，每一句都熟。唱的人慢了半拍，唱到第三句就停住，再從第一句唱起。芬恩把頭抬起來，十四歲那年，他聽這個聲音唱了一整夜。",
+      "en": "Someone was singing. It was Ada's song. The voice was half a beat late. It stopped after the third line and started again from the first. Finn lifted his head. When he was fourteen, he had listened to that voice all night long.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "choice",
+      "prompt": "數到幾，兩個人都忘了。那首歌一句一句傳過來。你說……",
+      "options": [
+        {
+          "text": "「不要數了。她唱一句，你划一槳。」",
+          "next": "b07a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "row-song"
+            }
+          ]
+        },
+        {
+          "text": "「從一開始數。我跟你一起數出聲音。」",
+          "next": "b07b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "row-count"
+            }
+          ]
+        }
+      ]
+    },
+    "b07a": {
+      "type": "narration",
+      "text": "她唱得慢，他就划得慢，一句一槳，槳長長地伸出去，長長地拉回來，船反而走得很直。艾妲的爸爸從前也是這樣拉繩子的，唱一句，拉一把。第二次想吐的時候，芬恩吞了回去，因為歌還沒有唱完。",
+      "en": "She sang slowly, so he rowed slowly, one stroke for each line, and the boat went straight. That was how Edd used to pull the ferry rope. When Finn felt sick again he swallowed hard, because the song was not over.",
+      "next": "b08"
+    },
+    "b07b": {
+      "type": "narration",
+      "text": "“One. Two. Three.” 你們一起數，小龍嘴裡含著火，數出來都是「嗚、嗚」。數到第七，芬恩又吐了一次，吐完接著說第八，一個數字也沒有少。你們多數了十下，誰也沒有說。",
+      "en": "\"One. Two. Three.\" You counted together. The dragon still had fire in its mouth, so it could only hum. At seven Finn was sick again, and went right on to eight. You had counted ten strokes too many. Nobody said so.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "船頭咚的一聲，碰到木頭了。那是一座短短的小碼頭，歪歪的，用撿來的木板搭的。碼頭尾端坐著一個人，兩隻腳掛在水面上，手裡提著燈。她先看見一條龍，嚇了一跳，才看見後面的人。",
+      "en": "The bow hit wood. It was a short, crooked pier, made of old boards. Someone sat at the end with her feet above the water and a lamp in her hand. She saw a dragon first, and jumped. Then she saw the man behind it.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "她三十三歲了，深棕色的頭髮剪得很短，用一根蘆草綁在後面。她的眼睛跟瑪莎一樣，嘴巴也跟瑪莎一樣，閉不太起來，好像隨時有話要說。她把燈舉到芬恩的臉旁邊，照那條橘紅色的頭巾，照了很久。",
+      "en": "She was thirty-three. Her dark brown hair was short, tied back with a piece of reed. She had Martha's eyes, and Martha's mouth, always about to say something. She held her lamp up to Finn's orange scarf.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "cora",
+      "text": "“You are late.”",
+      "en": "You are late.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Yes. Eighteen years.”",
+      "en": "Yes. Eighteen years.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "她沒有哭，也沒有站起來抱他。她往旁邊挪了一挪，讓出半塊木板，拍了拍。芬恩爬上去，坐在她旁邊，兩個人的腳都掛在水上面。過了一會兒她問：「碗呢？」",
+      "en": "She did not cry or put her arms around him. She moved over and patted the board beside her. Finn climbed up and sat down. After a while she asked, \"What about my bowl?\"",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“She saved it.” 留著，靠門的那個。湯每天都盛，盛得很滿，因為妳吃得慢。",
+      "en": "She saved it. It is the one by the door. She fills it every day, right to the top, because you eat so slowly.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "珂拉這時候才低下頭。她把燈放在膝蓋中間，用兩隻手圍著，好像怕風吹熄它，這裡連一點風也沒有。小龍從船上探出頭，小聲說：「烤焦的餅也有留。」她笑出來，笑到一半打了一個嗝。",
+      "en": "Then she looked down. She put her hands around the lamp, as if to keep off the wind. There was no wind. \"They save you the burned flatbread, too,\" the dragon said softly. She laughed, and then she hiccuped.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "tale",
+      "title": "河東岸的小屋",
+      "text": "小屋只有一個房間，一張床，一張桌子，一個爐子。牆是用撿來的船板釘的，有的是藍的，有的是紅的，靠著河的那一面開了一扇很大的窗，大得不像話，冬天一定很冷。\n\n「總要看得見啊。」珂拉說。\n\n她一說起話來，就停不住了。她說那天船送她到東岸，是九日，太陽已經偏西了。水好大，渡船在對面，正要開。她看見渡船夫在船上，她一直揮手，一直喊。後來水聲太大，她就想，等一下，下一班就過來了。她坐在岸邊等，等到渡船過來了，下來了一船的人，船上的人叫她幫忙扶老人家，她就幫忙。扶完，船又回去接人了。她想，下一趟我再過去。\n\n「我每一趟都說，下一趟。」珂拉說。\n\n你跟芬恩互相看了一眼，沒有說話。\n\n「我扶了好多人。」她說，「有一個老奶奶，兩隻手抱著人家的小孩，不讓我扶，說妳這個小孩那麼瘦，先去吃飯。還有一個跟我差不多大的，手上抱一隻雞，問他雞是誰的，他說，不知道，有人塞給他的。」\n\n第一天晚上她沒有走。她看對岸的燈，坡上一大片，水邊只剩下幾盞。水邊街最尾端，有一盞提得高高的，左右搖，搖三下，停一停，又搖三下。\n\n「那是我爸爸。」珂拉說，「我小時候都跑到蘆葦那邊去玩，叫也聽不見，他就站在門口搖燈。三下，就是吃飯了。」\n\n「他知道妳回來了？」\n\n「不知道！他不知道我在哪裡，他連我有沒有上船都不知道，我那封信是寫給姊姊的。」珂拉說，「他就是每天晚上到了吃飯的時候，出來搖一搖。我就在這邊跳，喊，我在這裡啦！我沒有遲到！我到了！我手上連一盞燈都沒有。」\n\n「九日搖了，十日也搖了。十日那天繩子斷了，渡船夫站在水裡喊人，我也幫忙喊，喊到燈臺上有人打燈給我們看，說，知道了，去高的地方，不要站在水邊。」她把爐子裡的火撥了一撥，「十一日晚上，水都淹到街上了，那盞燈是從屋頂上搖的。還是三下。」\n\n爐子裡啪的一聲。你想起早上拉斯推開的那扇門，桌上的兩碗湯，凳子上搭著一條圍裙。\n\n第二天早上，她說她也不知道是怎麼回事，她一抬頭，對面白白的，像起了大霧，霧裡面什麼聲音也沒有。旁邊的人站起來，拍拍身上的泥，互相問，我們站在這裡做什麼？問完，就一個一個走掉了。\n\n「我也忘了。」珂拉說，「我忘了那裡叫什麼名字，忘了我爸爸長什麼樣子。可是我一直記得，有人叫我回家吃飯，我還沒有到。」\n\n她就蓋了這間小屋。她抓魚，補網，拿魚去跟鹽販換米，每天天一黑就點燈，把燈提到水邊，搖三下，再放回窗臺上。為什麼是三下，她說不出來，手自己會搖。頭幾年，搖完還會喊一聲。後來聲音啞了，就改成唱歌。\n\n「今天下午，」珂拉抓住你的袖子，「那邊的燈亮了，亮了又暗，暗了又亮。十八年了，第一次！我看不懂它說什麼，我從前就學不會，停幾下都數錯。它說什麼？」\n\n你告訴她，那是尼可在跟坡上的人說話，更早的時候，他在回答他師父。他說，看得見，很亮，沒有歪。\n\n「喔。」珂拉說。她轉頭去看那扇大窗，窗臺給燈燒黑了一塊，油漬一圈疊著一圈，數也數不清。「我還以為是在說我。」\n\n「也可以是說妳啊。」小龍說，「妳的也很亮，也沒有歪。我們剛剛就是看著它過來的。」",
+      "glossary": [
+        {
+          "word": "船板",
+          "meaning": "做船用的木板"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "床底下有一個餅乾盒，裡面疊著四十封信，都寫給瑪莎。頭兩年寫得多，後來一年寫兩封，夏天一封，冬天一封。沒有船來收，她就放著。她把最上面那一封打開，請你看看海語有沒有寫錯。",
+      "en": "Under the bed was a biscuit box with forty letters in it, all to Martha. No boat ever came to take them. Cora opened the top one and asked you to check her sea words.",
+      "next": "c08p"
+    },
+    "c08p": {
+      "type": "passage",
+      "title": "珂拉的第一封信",
+      "text": "（紙泡過水，皺皺的。四百一十三年一月，日子她沒有寫。）\n\nDear Martha,\n\nI am OK. I am on the east bank of a big river.\n我很好。我在一條大河的東岸。\n\nI do not know why I am here. My shoes are wet.\n我不知道我來這裡做什麼。鞋子溼溼的。\nThere is a lot of white on the other side. No houses. No people.\n對面好白，沒有房子，也沒有人。\n\nI think someone called me home for dinner.\n好像有人叫我回家吃飯。\nI looked for the way. I walked up and down the bank all day.\n我找路，沿著水邊走來走去，走了一整天。\n\nCan you tell me? Where is our home?\n妳可不可以告訴我？我們家在哪裡？\n\nI will wait here. A boat may come.\n我先在這裡等。說不定有船會來。\n\n　　　　　　　　　Cora 珂拉",
+      "questions": [
+        {
+          "id": "m7-late-ferry-c08p-1",
+          "level": "retrieve",
+          "prompt": "What does Cora ask Martha to tell her?",
+          "choices": [
+            "Where their home is.",
+            "When the next boat will come.",
+            "Who made the river white.",
+            "How to dry her wet shoes."
+          ],
+          "answer": 0,
+          "explanation": "“Can you tell me? Where is our home?” 妳可不可以告訴我，我們家在哪裡？她連自己家在哪裡都想不起來了，只記得有人叫她回去吃飯。"
+        },
+        {
+          "id": "m7-late-ferry-c08p-2",
+          "level": "infer",
+          "prompt": "這封信裡，她最記得的是哪一件事？",
+          "choices": [
+            "她搭哪一艘船過來的",
+            "她家的大門是什麼顏色",
+            "有人叫她回家吃飯",
+            "姊姊住在哪一個港口"
+          ],
+          "answer": 2,
+          "explanation": "地方、路、為什麼來，她都寫「不知道」。只有一件她寫得出來：「好像有人叫我回家吃飯。」她爸爸每天晚上搖三下燈，說的就是這一句。"
+        }
+      ],
+      "next": "c09"
+    },
+    "c09": {
+      "type": "passage",
+      "title": "第四十封信",
+      "text": "親愛的姊姊：\n\nIt is cold today. 我把你織的那條藍圍巾拿出來想了一想。對不起，圍巾不在我這裡，我是在腦子裡拿出來的。\nI can still see your blue scarf. 你去三燈港那天圍著它，站在船尾，越來越小，後來只剩下一點藍的。\n\n今天吃魚。I ate fish. I burned it a little. I like it that way.\n燕子的窩還在屋簷底下，空的。They will come back in spring. 牠們每年都回來，從來不用寫信先說。\n\n我教鹽販的小孩寫字。He can write “boat” now.\n他問我，對面有什麼？我說，有人。He asked, “How do you know?”\n我說，因為我每天都跟他們說晚安。\n\nI am not lost. 我知道我在哪裡，我在河的旁邊。\n要是有人來找我，請他坐船。\n\n我還沒有到家。I am only late.\n\n　　　　　　　　珂拉　　冬天",
+      "glossary": [
+        {
+          "word": "鹽販",
+          "meaning": "賣鹽的人"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-late-ferry-c09-1",
+          "level": "retrieve",
+          "prompt": "What does Cora do with her food?",
+          "choices": [
+            "She gives it to the birds.",
+            "She burns it a little, and likes it.",
+            "She sells it to buy a new scarf.",
+            "She saves half of it for Finn."
+          ],
+          "answer": 1,
+          "explanation": "“I burned it a little. I like it that way.” 我把它燒焦了一點，我喜歡這樣。瑪莎家每年都留一塊烤焦的餅給她。"
+        },
+        {
+          "id": "m7-late-ferry-c09-2",
+          "level": "infer",
+          "prompt": "信上寫了河、對面、鹽販的小孩，就是沒有寫地名。最可能的原因是什麼？",
+          "choices": [
+            "她怕信給別人撿到，跑來找她",
+            "她覺得姊姊一定知道，不用寫",
+            "她寫的時候發現，那個名字想不起來",
+            "她不會寫那兩個字的海語"
+          ],
+          "answer": 2,
+          "explanation": "她自己說過，十二日以後，就忘了那裡叫什麼名字。她只好寫自己看得見的東西，寫「河的旁邊」。瑪莎那一頭，也一樣說不出來。"
+        },
+        {
+          "id": "m7-late-ferry-c09-3",
+          "level": "interpret",
+          "prompt": "“I am not lost. … I am only late.” 她為什麼要分得這麼清楚？",
+          "choices": [
+            "迷路的人不知道要去哪裡，她一直知道要回家",
+            "遲到比較丟臉，所以她先跟姊姊道歉",
+            "她想讓姊姊教她這兩個字的分別",
+            "她怕姊姊生氣，不敢說自己迷路了"
+          ],
+          "answer": 0,
+          "explanation": "lost 是迷路，late 是遲到。她說不出地名，可是方向一天也沒有忘記。遲到的人，還是會到的。"
+        },
+        {
+          "id": "m7-late-ferry-c09-4",
+          "level": "interpret",
+          "prompt": "跟第一封信比一比，第四十封信裡的珂拉，有什麼地方不一樣了？",
+          "choices": [
+            "她終於想起家在哪裡，準備要走了",
+            "她還是在等，可是已經把日子過起來了",
+            "她不想等了，打算搬去跟鹽販一起住",
+            "她很生氣，覺得沒有人要來找她"
+          ],
+          "answer": 1,
+          "explanation": "第一封信裡，她不知道自己為什麼在這裡，一直在問。第四十封，她吃魚、教小孩寫字、看燕子，還是在等，可是她說得出來：「我知道我在哪裡，我在河的旁邊。」"
+        }
+      ],
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "cora",
+      "text": "四十封，都給你。“Give them to my sister.” 這些給我姊姊。這次不准遲到。",
+      "en": "Here are all forty. Give them to my sister. This time, do not be late.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "芬恩把餅乾盒抱在胸口，說 Yes，說了三次。他真的沒有遲到。後來瑪莎不肯開門，他就把信一封一封從門縫底下塞進去，塞到第三十一封，門開了。那是二月的事，這裡先不說。",
+      "en": "Finn held the box to his chest and said \"Yes\" three times. And he was not late. Martha would not open the door at first, so he pushed the letters under it, one by one. At the thirty-first, the door opened. But that was in February.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "珂拉熄了爐子，把床鋪好，碗洗好，窗戶關上。走到門口，她看著手上的燈，不知道該不該吹熄。她想了想，把燈掛在碼頭的柱子上，讓它繼續亮著。「說不定還有別人比我更晚。」她說。",
+      "en": "Cora put out the stove, made the bed, and closed the window. At the door she looked at her lamp. In the end she hung it on the post at the end of the pier, still burning. \"Someone may be even later than I am,\" she said.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "tale",
+      "title": "每一扇門是什麼顏色",
+      "text": "回程也是二十槳。芬恩划，珂拉數，她數得慢半拍，芬恩就划得慢半拍，他一次也沒有吐。\n\n划到一半，芬恩把一枝槳遞給她。「妳划。」他說，「我的手空出來，就不會往回划了。」他從懷裡拿出那張地圖，就著船頭的火，在右邊那塊空白的地方，畫了一個圈。\n\n船靠岸了。埃德伸手去拉她，拉到一半，他認出來了，那是那天在對岸幫忙扶老人家的那個女孩。他不說話，拿帽子蓋住臉。\n\n「我有買票喔。」珂拉對他說，「那天沒有坐到。」\n\n碼頭上只點著幾盞燈，街是黑的。珂拉站在石階上，看了一會兒，說：「怎麼這麼暗？沐恩伯伯家的門是灰的，本來是白的，他說他老了，門也要跟著老。」\n\n街上第二間，有一塊灰色亮了一下。\n\n那不是燈。你揉揉眼睛再看，那扇門真的比別的地方亮，灰灰的，看得見木頭的紋路，連門把都看得見。\n\n「再說一家！」小龍跳起來。\n\n「旁邊是溫妮和溫德的雜貨鋪。」珂拉說，「門一半綠，一半黃。他們吵了一個夏天，誰也不讓誰，就一人漆一半。」\n\n一半綠，一半黃，在黑夜裡亮了起來。林妮「啊」了一聲。\n\n珂拉走下石階，沿著水邊街走。她走一家說一家，大家提著燈跟在她後面，她說一家，那一家的門就亮一點。\n\n「這一家紅的，漢默叔叔，他說紅的，起大霧才找得到。這一家也是紅的，後來漆的，因為漢默叔叔一直走錯，波莉阿姨乾脆也漆紅的，讓他走錯了也有水喝。這一家咖啡色，海莓她們家，三姊妹，門上有三個把手，一人一個，都不准別人摸。」\n\n轉到木匠巷。「楠娜婆婆的門是粉紅色的。她說小孩子生出來，第一個看見的門，要好看。這一家沒有漆，松尼做門最好，做給別人都漆得漂漂亮亮，自己家的他說，等有空。這一家藍的窗簾，門是木頭的，班諾師傅刻了一扇小窗子。」\n\n「窯火坊的門都是磚頭色，燙的，不要摸。炳恩叔叔家那扇有一個洞，是他兒子提諾用頭撞的，他要看看是門硬，還是頭硬。」\n\n「誰贏了？」芬恩問。\n\n「門破了，頭沒有破，所以是頭贏。」\n\n大家笑了。洛伊笑得最大聲，他說他記得那一天，那個洞後來給貓當門用了。\n\n走到麵包店，她說：「白的。」炘妮說不對，我們家的門是咖啡色，從來沒有漆過。珂拉說，明明是白的。兩個人站在黑黑的門前面，誰也不讓誰。炘妮伸手一摸，摸到一手細細的粉。\n\n「是麵粉。」炘妮看著自己的手，「我爸爸一開門，麵粉就飛出來，一年飛到頭。我媽媽擦了又擦，後來她說，不擦了，就當作是漆的。」\n\n門就亮了，白的，白白的底下透著一點咖啡色。她們兩個都對。\n\n磨坊那扇也吵了一下。珂拉說黃的，約恩說咖啡色，他住了六十年他會不知道？珂拉說，那是髒掉的黃色。約恩哼了一聲，用袖子去擦門板，擦了十幾下，擦出巴掌那麼大一塊，黃得像蛋黃。約恩看著那一塊，看了好久。\n\n「我太太漆的。」他說，「我都忘了，是她挑的顏色。」\n\n也有人想起來自己的門，等不及珂拉說，先跑過去站在前面喊。貝琪喊，我們家是綠的！喊完那扇門沒有亮。她歪著頭想，小聲說，是隔壁才是綠的，我每天看見的都是隔壁。珂拉說，妳們家是紅的，妳自己看不到，因為妳都從裡面往外看。門就亮了，紅的。\n\n這樣一家一家說過去，黑黑的街上，灰的，紅的，綠的，黃的，一塊一塊亮起來，有人叫得出來，它就在那裡。坡上最高的地方，那一扇藍的早就亮著了。\n\n她說了三十九家。走回水邊街，她在一扇門前面停下來。\n\n那扇門黑黑的，沒有亮。大家都在等她說。\n\n「這一家沒有漆。」珂拉說，她的聲音忽然變得很小，「我爸爸說，明年再漆，說了八年。媽媽問我要什麼顏色，我每年都換一個，我們就一直沒有漆。」\n\n門上慢慢亮起一點木頭的顏色，溼溼的，深深的。門開著一條縫，早上拉斯推開過。你記得裡面有兩碗湯，凳子上搭著一條圍裙。你那時候沒有看見門板底下有一行字。\n\n「珂拉還沒有回來。門不要關。燈我拿到屋頂上去了。」",
+      "glossary": [
+        {
+          "word": "雜貨鋪",
+          "meaning": "什麼日用品都賣的小店"
+        }
+      ],
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "她推開門走進去。你們在街上等。過了一會兒，裡面傳來碗碰到桌子的聲音，還有她說話的聲音，說得很快，一直說一直說。後來聲音停了，屋頂上亮起一盞燈，左右搖了三下，停一停，又搖三下。",
+      "en": "She pushed the door open and went in. You all waited in the street. You heard bowls on a table, and her voice, talking fast, on and on. Then it was quiet. A lamp came up on the roof. It swung three times, stopped, and swung three times again.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "她出來的時候，手上拿著一塊餅，用乾淨的布包著，邊邊烤得黑黑的。「桌上有三個盤子。」她說，「我的那一塊有特別烤焦。」她咬了一小口，嚼了好久，剩下的包起來，放進口袋。",
+      "en": "When she came out she held a flatbread in a clean cloth. Its edges were burned black. \"There were three plates on the table,\" she said. \"They burned mine for me.\" She took one small bite and put the rest in her pocket.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "cora",
+      "text": "我不走了。燈臺晚上要有人點燈，尼可說他想睡覺了。我睡得晚，我來。",
+      "en": "I am staying. Someone must light the tower lamp at night, and Nico says he would like some sleep. I go to bed late anyway. I will do it.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "尼可正好從燈臺上探出頭，大喊：「海上有船！」大家跑到碼頭邊。河口外面有一盞大燈，一亮，一暗，停一下，一亮，一暗。芬恩不用等人翻譯，一個字母一個字母念了出來。",
+      "en": "Just then Nico leaned out of the tower. \"There is a ship!\" he shouted. Everyone ran to the quay. Outside the river mouth a big lamp was blinking. Finn read it out, letter by letter.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Can we land?” ……停七下。那是哈維船長的船。他停得好準。",
+      "en": "Can we land? Then a stop, one to seven. That is Captain Harvey's ship. He counts it perfectly.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "跟十八年前一樣的一句話。燈臺上沒有馬上回答。你看得見尼可的影子站在燈後面，手放在把手上。水底下的木樁還在，大船還是不能進來。他不打 No，他已經十八年沒有打過 No 了。",
+      "en": "It was the same question as eighteen years ago. The tower did not answer at once. You could see Nico behind the lamp with his hand on the handle. The old wood was still under the water. A big ship still could not come in.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "order",
+      "prompt": "尼可朝著樓下喊，問你們該怎麼回答，才不會又讓人家誤會。幫他把話排好。",
+      "items": [
+        "“No.”（大船不行。）停七下",
+        "“Small boats, yes.”（小船可以。）停七下",
+        "“Come in.”（進來吧。）停七下"
+      ],
+      "hint": "一句話說完要停七下，No 要先說清楚",
+      "explanation": "先說不行，停七下。再說什麼可以，停七下。最後請他們進來。那年莫利也是這個意思，他手邊只有 No 和 Help 可以用，而海上的人沒有等到第七下。",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "No。尼可打了。燈暗下來，全碼頭的人一起數，一，二，三，四，五，六，七。海上的船沒有掉頭，大燈等在那裡，也在數。燈又亮了。沒有多久，大船旁邊放下兩條小船，燈搖搖晃晃地過來了。",
+      "en": "\"No.\" Nico sent it. The light went out, and everyone on the quay counted. One, two, three, four, five, six, seven. The ship did not turn. It was counting, too. The light came back. Soon two small boats came toward you, lamps swinging.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "你們看得見我嗎？我帶了好多人！還有鹹蛋！……哈維船長，你怎麼又哭了啦！",
+      "en": "Can you see me? I brought so many people! And salted eggs! ...Captain Harvey, are you crying again?",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "蒂莉第一個跳上來，看見珂拉，愣住了。珂拉也愣住了。兩個人都是深棕色的頭髮，都張著嘴巴，都站在那裡搶著要先說話，結果誰也沒說成。蒂莉把手上那顆鹹蛋塞給她，喊了一聲：「阿姨！」",
+      "en": "Tilly jumped out first and saw Cora. They both stopped. They had the same dark hair and the same open mouth, and both tried to speak first. In the end Tilly just pushed a salted egg into her hand and cried, \"Auntie!\"",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "船上還有十幾個人，都是那四十七條小船的人。他們帶了毯子，帶了圍巾，說從前撈起來的人忘在他們船上，現在拿來還。最後一個下船的是一個女孩，十八歲，晒得黑黑的，緊緊抓著她媽媽的手。",
+      "en": "There were more than ten others, people from the forty-seven small boats. They brought back blankets and scarves that had been left with them. The last one was a tall girl of eighteen, holding on to her mother's hand.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "她在晚鐘號上補帆，大家都叫她小八，因為她是那天夜裡第八個拉上船的，那時候才三天大。汀娜聽見「三天大」，慢慢轉過頭來。她什麼也沒說，伸手到頭髮裡，抽出一枝筆，又插回去。",
+      "en": "They called her Little Eight. She mended sails on the Evening Bell. She was the eighth person they had pulled aboard that night, and she was three days old then. When Tina heard \"three days old,\" she turned her head. She pulled a pen from her hair, then put it back.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "等天亮。天亮我才看得清楚字。……孩子，妳先去喝湯，不要跑遠。",
+      "en": "Wait until it is light. I need light to write. Child, go and have some soup, and do not go far.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "哈維船長最後才走上石階。他把帽子夾在手臂底下，手上拿著一條紅布。他正要說話，忽然停下來，看著你們後面。小龍的背一下子拱起來，又慢慢放下去。整條碼頭安靜了。",
+      "en": "Captain Harvey came up the steps last. He held his hat under one arm and a strip of red cloth in his hand. He was about to speak, but he stopped and looked past you. The dragon arched its back, and then slowly let it down. The quay went still.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "碼頭上多了燈。剛才只有七、八盞，現在從石階一直排到旗桿，再排到鈴樓底下，一盞，一盞，都提在差不多一個人的手那麼高的地方。燈的後面，有淡淡的影子。",
+      "en": "There were more lamps on the quay. A moment ago there had been seven or eight. Now they stood in a line from the steps to the flagpole and on to the bell house. Each one hung at the height of a person's hand. Behind each lamp was a pale shadow.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "only-late",
+      "title": "芬恩划了四十槳",
+      "entry": "芬恩找了四年，北、西、南都問過，只有東邊不敢去。這一次他沒有折回來，划了四十槳，把珂拉接回家。珂拉說你遲到了，芬恩說對，十八年。她記得每一家的門是什麼顏色，說一家就亮一家。海上來了船，尼可打了 No，停滿七下，再請小船進來。這一次沒有人掉頭。"
+    }
+  }
+}

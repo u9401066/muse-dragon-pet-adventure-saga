@@ -146,7 +146,7 @@ export class ZoneScene extends Phaser.Scene {
       return { x: (o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, y: (o.at[1] + .5) * TILE };
     };
     this.party.look(room ? -1 : 1);
-    this.party.dragon.setVisible(!data.alone); this.party.together = !data.alone; this.party.guide.setVisible(!data.alone && !attire.away);
+    this.party.dragon.setVisible(!data.alone && !attire.resting); this.party.together = !data.alone; this.party.guide.setVisible(!data.alone && !attire.away);
     if (room) this.dusk(room, W, H, lights);
     else {
       const resume = this.textures.exists(blankKey);

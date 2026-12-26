@@ -1,0 +1,609 @@
+{
+  "questId": "m7-five-doors",
+  "title": "五扇門最底下的字",
+  "curriculum": [
+    "國 Ba-IV-1",
+    "社 公Bc-IV-1",
+    "英 Ae-IV-6"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 5,
+  "status": "published",
+  "zone": "greyford",
+  "giver": "羅德",
+  "note": "每一扇門的最底下，草蓋住的地方，還有更早以前寫的字。",
+  "needs": [
+    "done:m7-lamp-log"
+  ],
+  "cast": {
+    "granny-ink": "汀娜",
+    "hagen": "哈根",
+    "peg": "佩格",
+    "cairn-man": "洛伊"
+  },
+  "beats": [
+    {
+      "object": "ferry-post",
+      "at": "a01",
+      "until": "b01",
+      "objective": "門柱上刻著十七道，日期比那年冬天早很多。去看看最早那一道"
+    },
+    {
+      "object": "roll-house",
+      "at": "b01",
+      "until": "c01",
+      "objective": "名冊人家門上最底下寫的是哪一年？蹲下來讀"
+    },
+    {
+      "object": "old-granary",
+      "at": "c01",
+      "until": "d01",
+      "objective": "佩格抱著空麻袋站在糧倉門口。過去讀糧倉的門"
+    },
+    {
+      "object": "bell-tower7",
+      "at": "d01",
+      "objective": "還有燈臺和鈴樓兩扇。讀完，把五扇門排在一起"
+    }
+  ],
+  "adds": [
+    {
+      "id": "rhodes-grey",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "羅德",
+      "at": [
+        15,
+        23
+      ],
+      "talk": [
+        "他把手掌貼在柱子上，一道一道往上數。數到十七，又從頭開始。"
+      ]
+    },
+    {
+      "id": "hagen-grey",
+      "kind": "npc",
+      "sprite": "sailor",
+      "name": "哈根",
+      "at": [
+        16,
+        24
+      ],
+      "talk": [
+        "「他站著，我也站著。我的腿比他的老，不過我不會先坐下。」"
+      ]
+    },
+    {
+      "id": "peg-grey",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "佩格",
+      "at": [
+        25,
+        18
+      ],
+      "talk": [
+        "「你先，你先。」她抱著空麻袋讓到旁邊，讓完了才想到，後面沒有人在排隊。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "ferry-post",
+      "talk": [
+        "柱子旁邊放著一盞燈，是哈根替元帥點的。第十七道上面，木頭給手掌焐熱了。"
+      ]
+    },
+    {
+      "object": "old-granary",
+      "talk": [
+        "三百個空麻袋擺在第一格裡，擺得很正。門檻上的木板，佩格說先不要拿走，還有人要進來。"
+      ]
+    },
+    {
+      "object": "rhodes-grey",
+      "talk": [
+        "「哈根，明天早上，先跟我說河，再跟我說我是誰。」"
+      ]
+    },
+    {
+      "object": "peg-grey",
+      "talk": [
+        "「門開著就好。我坐在這裡，看得到誰回來。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "你去還炭筆的時候，貓在麵包店門口擦背。就是汀娜家那隻貓，牠把背貼在門板最底下，從左邊擦到右邊，草給牠壓倒了，露出後面一塊木板。木板上還有字。",
+      "en": "You went to give the charcoal back. The town cat was rubbing its back along the bottom of a door. It pushed the grass down, and behind the grass there was more writing.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你一直以為，每一扇門最底下就是一月八日。你跪下去把草撥開。墨水的顏色變淺了，字也小了，寫的是買麵粉、修屋頂、誰家生了雙胞胎。一行一行往下，是去年，是前年，是更早的年。",
+      "en": "You had thought January 8 was the bottom line on every door. It was not. Under the grass the ink was paler. It told of flour and roofs and twins, last year, the year before, and years before that.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他們一直都在寫！水還沒有來就在寫了！",
+      "en": "They always wrote on their doors! Even before the water came!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "汀娜說，對，她想起來了，每年都寫一兩行，寫滿了就刨掉一層再寫。鎮上的事，門都知道。你站起來看著整條街，心裡想，要是每一扇都有，那渡口也有，糧倉也有，燈臺也有。你先往碼頭跑。",
+      "en": "\"Yes,\" said Tina. \"A line or two every year.\" You looked down the street. If every door had them, then the ferry post had them, and the granary, and the lamp tower. You ran to the quay first.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "渡口沒有門，只有一根很粗的門柱。柱子上刻著十七道，從你的膝蓋一直刻到你頭頂上面。羅德元帥已經站在那裡了。他戴著手套，又把手套脫下來，用手掌貼著柱子，一道一道往上摸。",
+      "en": "The ferry had no door, only a thick post with seventeen marks, from your knee to above your head. Marshal Rhodes was already there. He took off his glove and laid his hand on the marks, one by one.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "passage",
+      "title": "渡口門柱上的十七道",
+      "text": "（埃德刻的。刀痕旁邊的字很小，一年比一年深。）\n\n第一道　四百零三年冬天。河往東搬了兩步，舊樁露在泥裡了。派人去路塔說，回條寫「待查」。他們的地圖大，他們會改的。\n\n第三道　換我去。走了九天。櫃臺的人很客氣，倒了一杯茶給我。他查了總表，說表上沒有這條河的事，先記「待查」。茶很燙。\n\n第六道　河又搬了五步。畫了一張圖，請人帶去。回條：「待查」。\n\n第九道　路塔的人說，上次的圖收到了，畫得很好。待查。\n\n第十二道　碼頭往前接了一段。接碼頭的木頭是大家出的，松尼把他家的床板拆下來了。\n\n第十四道　艾妲說，爸爸，不要去了。我說，再去一次。\n\n第十六道　東橋的橋腳鬆了，也一起說了。\n\n第十七道　四百一十二年秋天。河在搬家。已經去說了。",
+      "glossary": [
+        {
+          "word": "待查",
+          "meaning": "等以後再查清楚"
+        },
+        {
+          "word": "總表",
+          "meaning": "把所有的路都寫上去的一張大表"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-five-doors-a06-1",
+          "level": "retrieve",
+          "prompt": "第三道那一次，路塔的人怎麼對待埃德？",
+          "choices": [
+            "罵他走錯了地方，把他趕走",
+            "很客氣，可是只記了「待查」",
+            "答應他明年春天就來看河",
+            "收下他的圖，馬上改了總表"
+          ],
+          "answer": 1,
+          "explanation": "櫃臺的人倒了茶給他，查了總表，表上沒有，就記「待查」。沒有人對他不好，也沒有人去看那條河。"
+        },
+        {
+          "id": "m7-five-doors-a06-2",
+          "level": "infer",
+          "prompt": "從第一道到第十七道，字越刻越深。最可能的原因是什麼？",
+          "choices": [
+            "他換了一把比較利的刀",
+            "柱子泡了水，變得比較軟",
+            "他越來越怕這件事沒有人聽見",
+            "他想把柱子刻斷，再換新的"
+          ],
+          "answer": 2,
+          "explanation": "第一次他說「他們會改的」，後來女兒叫他不要去了，他還說再去一次。說了十幾次都一樣，他只能刻得更用力。"
+        },
+        {
+          "id": "m7-five-doors-a06-3",
+          "level": "interpret",
+          "prompt": "第一道寫著「他們的地圖大，他們會改的」。這句話讓後來的事更讓人難過，是因為什麼？",
+          "choices": [
+            "他相信他們，相信了十年",
+            "地圖畫得太大，沒有人看得懂",
+            "改地圖要花很多錢，他們不知道",
+            "他早就猜到他們不會改"
+          ],
+          "answer": 0,
+          "explanation": "他沒有在罵人。他覺得地圖大的人知道得比較多，所以願意等，一等就等了十七次。"
+        },
+        {
+          "id": "m7-five-doors-a06-4",
+          "level": "evaluate",
+          "prompt": "路塔的人沒有罵他，還倒了茶。照門柱上寫的，他們少做了哪一件事？",
+          "choices": [
+            "應該多送他一點路費和乾糧",
+            "應該叫他把字寫得好看一點",
+            "應該請他去見別的塔的塔主",
+            "應該派一個人去看看那條河"
+          ],
+          "answer": 3,
+          "explanation": "他們收下圖，說畫得很好，還是寫「待查」。「查」這件事，十七次都沒有開始，因為沒有人走那九天，去河邊看一眼。"
+        }
+      ],
+      "next": "a07"
+    },
+    "a07": {
+      "type": "tale",
+      "title": "十七道的旁邊",
+      "text": "羅德元帥摸到第十七道，手停住了。\n\n他今天早上起床的時候，不知道自己是誰。每天都這樣，要哈根告訴他一遍，他聽完了點點頭，說，好，我知道了。然後他一整天都記得，一直記到睡著。他是東境元帥，路塔的塔主，全國的路從前都要他點頭才算路。這些你知道，他今天也知道。\n\n「誰去說的？」他問，「說給誰聽？」\n\n碼頭上本來有人在鋸木頭，鋸子停了。\n\n哈根站在他後面一步遠的地方。他跟在元帥身邊二十年，不管元帥問什麼，他都馬上回答，這是第一次，你看見他先把嘴閉緊，才打開。\n\n「說給您聽，元帥。」\n\n羅德點點頭，像是聽見一個數目。他又回去看柱子。他從最底下重新摸，摸一道，嘴裡數一道。數到十七，他問：「我怎麼說的？」\n\n「您沒有看到。」哈根說，「櫃臺收了，放在抽屜裡。抽屜上貼著『待查』，滿了就換一個抽屜。這是您定的規矩，表上有的才算路，表上沒有的，查過再說。」\n\n「為什麼要定這個規矩？」\n\n「以前有人抄近路，困在山裡四天。您一個一個背出來的。」\n\n「背出來幾個？」\n\n「全部。」哈根說，「連新娘子的箱子都背出來了。」\n\n羅德又點點頭。你站得很近，看得見他的喉嚨動了一下。\n\n約恩走過來了，走得很快，他膝蓋不好，走快了就一拐一拐的。他的臉漲得通紅。\n\n「十七次！」他說，「你知不知道走一趟要幾天？九天！來回十八天！埃德的鞋子是我補的，一年補兩雙！我那時候就說，不要去了，去跟他們拍桌子！他說，不要緊，他們會改的，他們人很好。你們人很好！」\n\n沒有人攔他。羅德站得直直的，兩隻手放在身體旁邊，看著約恩的眼睛聽。約恩罵到一半，罵不下去了，因為對方一直在聽。\n\n「你明天就忘了！」約恩說，「我現在罵你，明天早上起來，你又什麼都不知道！我罵你有什麼用！」\n\n「我會記得。」哈根說，「我每天早上告訴他他是誰。明天起，我把這一段也講進去。」\n\n約恩看看哈根，看看元帥，把臉轉開，用力吐了一口氣。\n\n埃德一直沒有過來。他坐在船邊綁繩子，結打好了，又拆掉重打。羅德走到他面前，要說話，又停下來，好像在找一個很久沒有用過的東西。\n\n「茶，」羅德說，「燙嗎？」\n\n埃德抬起頭。他想了很久，久到繩子從他手上滑掉。\n\n「很燙。」他說，「我喝得太快，舌頭破了一個洞。回來的路上，吃什麼都沒有味道。」\n\n羅德說：「對不起。」\n\n「不要緊。」埃德說完，自己愣了一下。他把繩子撿起來，看著上面的結，改口說，「要緊的。」\n\n「要緊的。」羅德說。他把手套脫下來，塞給哈根，兩隻腳併攏，站得像在點名，「你再說一次。你說，我在聽。」\n\n埃德看看四周，好像這裡應該有一個櫃臺。他把帽子拿下來，兩隻手抓著。\n\n「我是灰渡擺渡的，叫埃德。」他說，「我走了九天來的。是這樣，我們那邊的河，在搬家。」\n\n「往哪裡搬？」\n\n「往東。每年都搬一點。」\n\n「搬了多少？」\n\n埃德張著嘴。過了一會兒他說：「你們的人，沒有問過這個。」\n\n他帶著羅德沿著河岸往西走，走到一排爛掉的木頭旁邊。木頭只露出半截，黑黑的，上面結著冰。他說，這是我阿公那時候的碼頭。羅德從那排木頭開始走，一步一步走回現在的水邊，走得很直，看到泥坑也沒有繞開，兩隻靴子都踩進去了。哈根在旁邊數。\n\n「三十一步。」哈根說。\n\n「三十一步。」羅德說，「大船照舊的圖開進來，會怎麼樣？」\n\n「撞在這些木頭上。」埃德說，「所以那天晚上，只有小船進得來。」\n\n羅德站在水邊，水面硬得像一塊黑玻璃，他的靴子上都是泥。他把埃德說的話從頭背了一遍，河往東搬，每年一點，三十一步，舊樁會撞船。一個字也沒有錯。\n\n「我說對了嗎？」\n\n「對了。」埃德說，聲音啞啞的。他把帽子戴回去，拉得好低，「我說完了。就是這件事，沒有別的了。」\n\n哈根在手心上寫三十一，寫完又把羅德的手拉過來，在他的手心上也寫了一個。羅德看著那個數目，走回柱子旁邊，把另外一隻手掌貼在第十七道上面，就不走了。",
+      "glossary": [
+        {
+          "word": "抄近路",
+          "meaning": "不走大路，走比較短的小路"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "你們先去忙。他要站，我陪他站。……天黑以前，我叫得動他。",
+      "en": "You go on. If he wants to stand here, I will stand with him. I can get him to come in before dark.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "名冊人家的門板，汀娜自己蹲下去看。她看了一行，不肯念，把位置讓給你。寫的是四百零五年秋天，字跡跟名冊上的一模一樣，連逗點的尾巴都是往左邊勾。",
+      "en": "At the roll house Tina knelt to read the bottom of her own door. After one line she stopped and gave you her place. It was dated autumn, 405, in the same hand as the town roll.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "借書的人很年輕，鞋子都走破了，我還給他一雙襪子。我記得襪子，不記得我把什麼借給他了。",
+      "en": "The man who came to borrow it was very young. His shoes had holes, so I gave him socks. I remember the socks. I had forgotten the book.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "「四百零五年秋天。書塔來借《渡口簿》，說核對完就還，一個月。」後面是隔年補的：「問了三次，都說『核對中』。不急，寫得慢才寫得對。」你抄到「不急」，筆尖壓斷了。",
+      "en": "\"Autumn, 405. The Book Tower borrowed our River Book. They say one month.\" In newer ink: \"We asked three times. Each time they said, still checking. No hurry. Slow writing is good writing.\"",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那本簿子後來在哪裡？架子上那一格還是空的。",
+      "en": "Where did the book go? Its place on the shelf is still empty.",
+      "next": "b04t"
+    },
+    "b04t": {
+      "type": "tale",
+      "title": "借走一個月",
+      "text": "汀娜把架子上那一格的灰塵擦掉。那一格特別高，別的格子放三本，它只放一本。\n\n「大概有這麼大，」她用兩隻手比了比，比一個枕頭的長度，「外面包著牛皮，邊邊給老鼠咬過。那年輕人抱起來的時候，下巴剛好放在上面。」\n\n「他有說要借去做什麼嗎？」\n\n「說每一個地方的簿子都要核對，核對完，全國的人都讀得到。」汀娜說，「我好高興，我們這裡的簿子，從來沒有出過遠門。我叫他等一下，我去煮兩個蛋給他帶著。」她說完，自己也停了一下，把手放在額頭上，「有，有這兩個蛋。我剛剛才想到的。」\n\n她記得的事是這樣的，不是一整件回來，是先有一雙襪子，再有兩個蛋。\n\n第一個月過去了，她把那一格擦乾淨，等著。第二個月，她想，那麼厚，總要給人家時間。過了年，她請伯恩順路去問。伯恩回來說，櫃臺的小姐很有禮貌，說核對中。秋天又問一次，也是核對中。第三次是她自己去的，走了好多天，書塔的階梯多得要命，她爬到一半，坐在一張小椅子上休息，有一個老先生從樓上走下來，看見她，問她是不是走錯地方了。\n\n「我說沒有，我來看我的書。」汀娜說，「他說，您的書在上面，很安全。我就想，安全就好。我又走下去了。」\n\n小龍說：「妳都走到那裡了！」\n\n「對啊，」汀娜說，「再爬十幾級就到了。」\n\n她把手伸進那一格空的地方，一直伸到底，摸了摸牆壁。你站在旁邊，想著書庫裡那些藍線夾著的書，一本挨著一本，每一本都蓋著章。你在那裡走過好多次，你還幫忙擦過灰塵，也許擦過它。\n\n「別的簿子，我都多抄一份放在坡上，怕淹水。」汀娜說，手還放在裡面，「就是這一本太厚了。我想，等有空再抄，等它回來一起抄。」\n\n屋子裡很安靜。你想跟她說，不是妳的錯。這句話你對好多人說過，你知道說了沒有什麼用，就去把水壺提過來，倒了一杯熱水，放在她旁邊。\n\n「現在還在那裡嗎？」她問。\n\n你說，書塔的書，一本都沒有丟過。\n\n「那就好。」汀娜把水喝完了，「那它也算是出門。等它回來，我要先看看老鼠咬的那一角還在不在。」",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你想起諾拉五年級說過的話。書庫裡蓋著「核對中」的東西，有一張蓋了二十四年，還在核對。你那時候忙著排年份，沒有問那是什麼書。現在你把抄好的紙吹乾，很想問她。",
+      "en": "You remembered something Nora said in Grade 5. One paper in the library had been marked \"Checking\" for twenty-four years. You had been busy with the dates and never asked what book it was. Now you dried your copy and wished you could ask her.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "糧倉的門很厚，門檻高到你的膝蓋，是用來擋水的。佩格站在門口。她抱著那一疊空麻袋，從衡塔一路抱到晚梨村，再從晚梨村抱到這裡，三百個，誰要幫她拿，她都說不重，空的。",
+      "en": "The granary had a thick door and a high step to keep the water out. Peg stood in front with her empty sacks. She had carried three hundred of them all the way. \"They are not heavy,\" she always said. \"They are empty.\"",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "門是開的。我出門的時候明明關好了，鑰匙還在我這裡。",
+      "en": "The door is open. I locked it before I left. I still have the key.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "門軸旁邊有一行字，日期是一月十日。「佩格應該快到了。倉門不要關，她背著麥子，手沒有空，不好開門。」底下另一個人補：「門檻幫她墊一塊木板。」門檻上真的墊著一塊。",
+      "en": "By the hinge was a line dated January 10. \"Peg should be here soon. Leave the door open. She will be carrying grain and will not have a free hand.\" Another hand added, \"Put a board over the step for her.\" There was a board.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "佩格是十二月二十日出門的。衡塔答應給三百袋麥子，她在那裡等，天天去問，問到大雪封山，問到自己忘了是替誰來問的。她把每一個空袋子都洗乾淨，洗了十八年。",
+      "en": "Peg had left on December 20. The Scale Tower promised three hundred sacks of grain. She waited and asked every day, until the snow closed the roads, until she forgot who she was asking for. For eighteen years she kept the sacks clean.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "佩格抱著空麻袋，站在那塊木板前面，沒有踩上去。你……",
+      "options": [
+        {
+          "text": "走過去，接一半的袋子過來抱，跟她一起走進去。",
+          "next": "c06a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "sacks-half"
+            }
+          ]
+        },
+        {
+          "text": "先走進去，站在裡面對她說：「門開著，妳進來。」",
+          "next": "c06b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "sacks-inside"
+            }
+          ]
+        }
+      ]
+    },
+    "c06a": {
+      "type": "narration",
+      "text": "一百五十個空袋子比你想的重。你跟她並排踩上木板，木板彎了一下，沒有斷。她說，本來應該要背三百趟的，從車上到這裡，背三百趟。她算過，三十個人一起搬，中午以前搬得完。",
+      "en": "One hundred and fifty empty sacks were heavier than you expected. You stepped onto the board side by side. She had once worked it out, she said. With thirty people, they could have carried in all the grain before noon.",
+      "next": "c07"
+    },
+    "c06b": {
+      "type": "narration",
+      "text": "她看著你，看了看腳下的木板，踩了上去。木板彎了一下，沒有斷。她走到倉庫中間，地上掃得很乾淨，畫著一格一格的白線，每一格寫著「十袋」，一共三十格。位子都替她留好了。",
+      "en": "She looked at you, then stepped onto the board. It bent but did not break. Inside, the floor was swept clean and marked with thirty white squares. Each one said \"ten sacks.\" They had kept the places ready for her.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "她把空麻袋放在第一格裡，擺正，用手拍了拍。拍起來一點聲音也沒有。她說：「我回來了。沒有要到。」說完她在那一格旁邊坐了下來，要你去讀門板最底下的字，讀大聲一點，她也想聽。",
+      "en": "She set the empty sacks in the first square and patted them straight. \"I am back,\" she said. \"I did not get it.\" Then she sat down and asked you to read the bottom of the door out loud.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "「四百零六年夏天。麥子併到衡塔的大倉去了，以後缺了再跟他們借。他們的秤比較準，也好。」門中間本來刻著「開門就有」四個字，有人拿尺在上面畫了一條橫線，畫得很直。",
+      "en": "\"Summer, 406. Our grain went to the big store at the Scale Tower. If we run short, we will borrow. Their scales are better than ours. That is fine.\" Higher up, the old words \"Open and there is food\" had been crossed out with a ruler.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "那一條是我畫的。……不可以寫沒有的事。我那時候覺得，這樣才老實。",
+      "en": "I drew that line. You must not write what is not true. I thought I was being honest.",
+      "next": "c09t"
+    },
+    "c09t": {
+      "type": "tale",
+      "title": "三十格的人",
+      "text": "小龍在白線中間走來走去，走到第五格，牠趴下來，把鼻子貼在地上。\n\n「這裡有名字。」\n\n每一格的角落都用炭筆寫著小小的字，要蹲下來才看得到。佩格蹲不下去，她的膝蓋麻了，你就念給她聽。牆上還釘著一張紙，寫的是一月九日。\n\n「佩格要到了。三百袋，三十個人，一個人十袋，中午以前搬得完。誰搬哪一格，自己來寫名字，不要到時候擠在門口。」\n\n「三十個人。」佩格說，「那是我出門以前算的。我跟帕拉說過一次，在她家的走廊上，她在趕蜜蜂，我以為她沒有聽見。」\n\n你念第一格：「松尼。我走得慢，給我靠門的。」\n\n第二格：「松雅。我走得快，跟他隔壁，我幫他。」\n\n第四格寫著帕拉。第五格是哥頓跟愛佳，兩個人的名字寫在一起，底下是別人的字：「他們兩個走不動，坐在門口數就好，不可以數錯。」第八格寫得又大又斜：「約恩。膝蓋不好。我負責講話。」\n\n外面有人咳嗽。約恩不知道什麼時候站在門口的，他在那邊聽多久了，你不知道。他一拐一拐地走進來，低著頭找，找到第八格，看了看自己的字，就站進去了。\n\n「是我的。」他說。\n\n後來別的人也進來了。雷夫在第十一格，柯爾在第十二格，珮娜在第二十格，她那格旁邊還寫著：「搬完來我家洗手，水是熱的。」大家走得很慢，低著頭，像在找掉在地上的鈕扣。找到的人就站進去，也不說話，把手放在身體旁邊。三十格裡面，站了十一個人。\n\n你繼續念。念到中間，有些名字上畫著一條線，旁邊補了新的。「柯爾十日上船了，這一格換我。燒窯的炳恩。」「珮娜也上船了。楠娜。我七十一歲，搬得動。」「楠娜不要搬。洛姆。」底下又是第一個人的字，很用力：「楠娜要搬。」\n\n有人笑了，笑了一聲就停住了。\n\n最後補的那一行，日期是一月十一日，寫在三十格的外面，靠牆那邊，字比前面的都整齊。\n\n「還沒有來。沒有關係，路上有雪。剩下的人一起搬，慢慢搬，一定搬得完。」\n\n佩格坐在第一格旁邊，看著那十一個人，又看著那些沒有人站的格子。她張開嘴，你知道她要說什麼，她這幾天對每一個人都說過，說對不起，我沒有要到。\n\n「佩格，」約恩先說了，他站在格子裡，膝蓋彎彎的，聲音還是很大，「妳去了多久？」\n\n「……到大雪封山。後來我就忘了。」\n\n「妳一個人，走那麼遠的路，在人家門口，天天問？」\n\n佩格點點頭。\n\n「那就是有去。」約恩說，「我的是第八格，我站好了。妳看看我，我們都在等妳回來，沒有人在等麥子。」\n\n佩格用圍裙蓋住臉，蓋了好久。約恩站得膝蓋發抖，也不肯坐下。小龍跑到第五格，在哥頓和愛佳的名字旁邊坐好，牠說，這一格是坐著的，牠可以幫忙數。\n\n牠真的數了。三百個，一個也沒有少。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "燈臺的門，尼可替你讀了。「四百零七年冬天。新的燈語簿來了，圓點都拿掉了，說是怕大家數錯。手冷的時候是會數錯。我照老的打。」他念完，把手套往上拉了拉，說師父寫什麼都不生氣。",
+      "en": "Nico read the lamp tower door for you. \"Winter, 407. The new code book has no dots. They say people count wrong. When your hands are cold, you do. I will send it the old way.\" He pulled up his gloves. \"He was never angry,\" he said.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "五張紙，你已經抄了四張。太陽低了，手指頭凍得握不住筆，你把手塞到小龍的翅膀底下，等它有感覺了再拿出來。最後一扇是鈴樓。早上你只讀了門板裡面的床位表，這一次，你蹲到外面去看。",
+      "en": "You had four papers now. The sun was low, and your fingers could not hold the pen. You warmed them under the dragon's wing. The last one was the bell house. This time you read the outside of the door.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "passage",
+      "title": "鈴樓的門板外面",
+      "text": "（最底下，墨水已經變成茶色。）\n四百一十年春天。\n星塔說，以後看籤，不用守鈴了。格爾把鈴抱回家，拿三年的工錢買了三隻羊。\n以後他可以睡到天亮了。\n\n（往上一點，字很大，寫的人不太會寫。）\n四百一十年夏天。\n天沒有亮我就醒了。沒有事做。去看羊。羊在睡覺。　格爾\n\n（再往上，每隔幾天就有一行。）\n羊吃了楠娜家的襪子，只吃一隻。我牽羊去道歉。她問我今天有沒有風。我說，有，傍晚。傍晚真的有。　格爾\n羊吃了炳恩的襪子。他也問我風。　格爾\n\n（再往上。）\n四百一十二年十二月。\n羊不肯吃草，一直看山。我想去跟人家說。籤上寫晴。想想就算了。　格爾\n\n（最上面，墨色還很黑。）\n一月六日。風停了。很久不響，要關門。鈴在我床底下。\n我掛回去過，掛了一個下午。風不來，它也不會響。\n\n一月七日中午。趁橋還在，把羊趕到坡外去，交給看羊的安塞。\n我跟他說，馬上，下午就回來。鎮上還有人要扶上坡。\n\n一月七日下午。我回來了。羊明天再去牽。　格爾",
+      "glossary": [
+        {
+          "word": "籤",
+          "meaning": "寫著天氣的小木片或紙條"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-five-doors-d03-1",
+          "level": "retrieve",
+          "prompt": "格爾把工錢拿去做了什麼？",
+          "choices": [
+            "蓋了一間睡覺的屋子",
+            "買了三隻羊",
+            "把鈴重新磨亮",
+            "交給鎮上買麥子"
+          ],
+          "answer": 1,
+          "explanation": "「拿三年的工錢買了三隻羊。」星塔的人以為他以後可以好好睡覺，他卻每天天沒有亮就醒了。"
+        },
+        {
+          "id": "m7-five-doors-d03-2",
+          "level": "infer",
+          "prompt": "十二月的時候，格爾為什麼把話吞回去，沒有說？",
+          "choices": [
+            "他怕羊給人家牽走",
+            "他睡過頭了，忘了要說",
+            "籤上寫的跟羊說的不一樣，他想籤比較對",
+            "他跟鎮上的人吵架，不想理他們"
+          ],
+          "answer": 2,
+          "explanation": "「羊不肯吃草，一直看山」，他覺得不對勁，可是「籤上寫晴。想想就算了」。大家都說以後看籤，他就不敢相信自己看見的。"
+        },
+        {
+          "id": "m7-five-doors-d03-3",
+          "level": "interpret",
+          "prompt": "「馬上，下午就回來。」他真的回來了，回到哪裡？",
+          "choices": [
+            "回到坡外，把羊牽走了",
+            "回到鎮上，去扶別人上坡",
+            "回到星塔，把工錢還掉",
+            "回到橋上，等安塞來找他"
+          ],
+          "answer": 1,
+          "explanation": "他對安塞說下午回來，後面卻寫著「我回來了。羊明天再去牽」。他先回鎮上幫忙，那天夜裡橋就斷了，安塞一直等在坡外。"
+        },
+        {
+          "id": "m7-five-doors-d03-4",
+          "level": "infer",
+          "prompt": "從四百一十年到一月七日，格爾的心情是怎麼變的？",
+          "choices": [
+            "一開始閒得難過，後來不敢說，最後先去幫人",
+            "一開始很生氣，後來就不想管風的事",
+            "一開始很高興，後來因為羊太多覺得累",
+            "一開始想回去守鈴，後來跟大家吵了一架"
+          ],
+          "answer": 0,
+          "explanation": "他醒來「沒有事做」，十二月察覺不對又「想想就算了」。一月六日風停，他自己去把鈴掛回去，七日先回鎮上扶人，把羊放到明天。"
+        }
+      ],
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "安塞！三隻羊！「等一下」、「馬上」、「下午」！",
+      "en": "Ansel! The three sheep! \"Wait,\" \"Soon,\" and \"Afternoon\"!",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "tale",
+      "title": "四十八隻羊的主人",
+      "text": "你坐在鈴樓的臺階上，把手札翻到三年級。\n\n你找到了。守鈴塔的坡上，看羊的安塞，一件破斗篷穿了十幾年。有一個人把三隻羊交給他，說馬上，下午就回來，他就一直等。他怕忘了那個人說的話，就把三隻羊叫作「等一下」「馬上」「下午」。十四年，三隻羊生了小羊，小羊又生小羊，變成四十八隻。賣羊毛的錢，他一枚也沒有用，裝了一整個鐵盒子。他說那不是他的，那個人回來會想看帳。\n\n羊的左耳上剪著一條繩子。哨站的簿子說，左耳是羊主人的記號，名字那一格空著。\n\n你抬頭看。鈴樓上掛鈴的橫木空空的，底下垂著一條繩子，尾巴打了一個整齊的結。\n\n「一條繩子。」你說。\n\n「拉鈴的繩子。」哈根說。他是來找火柴的，元帥還站在柱子旁邊，天要暗了，他想替元帥點一盞燈。他聽見你念，就走過來，站在你後面看，「耳記簿上那一行，是我的字。我想那個人想了三年。每年春天都來，請我吃乾餅，硬得要命，我牙齒就是那樣掉的。」\n\n他說著，從口袋裡摸出一枝短短的鉛筆，在手心上寫「格爾」，寫完把手握起來，怕字跑掉。\n\n「他是個怎麼樣的人？」你問。\n\n「話很多。」哈根說。他想一想，搖搖頭，「不對，看羊的話少，養羊的話多。他們兩個一起來，一個一直講，一個一直點頭。養羊的說，他以前每天天沒亮就要起來聽風，現在不用聽了，他還是天沒亮就醒，躺在床上不知道要做什麼。我說，那你就起來養羊啊。他說，羊也在睡。」\n\n你想起伊蓮大人說過，她把三年的工錢一家一家送去，送了四十一家。每一家她都親自去敲門，她怕人家沒有錢過冬。有一個老船工問她，那他早上起來要做什麼？她把這句話寫在領錢的簿子上，寫了，就翻到下一頁去了。\n\n「『他早上起來要做什麼』，」你把這句話說出來，「他早上起來，牽羊去道歉。」\n\n「道什麼歉？」哈根問。\n\n小龍搶著說襪子的事，牠說得比門上寫的多很多，還學羊嚼襪子的樣子。哈根聽到一半就把臉轉開，肩膀一抖一抖的。他說難怪，那個人每次來，襪子都是一隻黑的一隻灰的，他還以為這裡的人都這樣穿。\n\n「大家是故意把襪子掛在外面的。」你翻著剛才抄的那幾行，忽然看懂了，「每一家都問他風。他們想聽他說。」\n\n星塔的人說不用守鈴了，沒有人跟鎮上的人說，不可以問格爾。他抱著羊，從第一家走到最後一家，把那天的風說了一家又一家，自己都不知道他還在上班。\n\n「可是十二月那一天，他沒有說。」小龍說。\n\n「那一天沒有羊吃襪子。」你說。\n\n哈根不笑了。他看著上面那根空空的橫木，過了一會兒，問你要不要先去吃點東西。你搖搖頭。\n\n「要寫信給安塞。」小龍說，「跟他說，那個人下午有回來。真的有回來，只是回到這裡。」\n\n你撕了一張紙，寫了第一句，停下來。\n\n安塞算過一個算式，三減一減一減一，後面寫不下去。後來他寫，加四十八。你該怎麼告訴他，羊的主人找到了，叫做格爾，天沒有亮就會醒，可是明天早上沒有辦法去牽羊？\n\n你想了很久，最後在紙上寫：「羊的主人叫格爾。他回家以後，在門上寫，羊明天再去牽。他一直記得你在等。」\n\n哈根看了一遍，說可以，字寫大一點，安塞認得的字不多。他幫你在旁邊畫了一條繩子，又畫了一艘小船，船的左邊翹得高一點。\n\n「一隻羊，兩個人的名字。」哈根說，「走丟了，才不會互相怪來怪去。」",
+      "glossary": [
+        {
+          "word": "耳記簿",
+          "meaning": "記下羊耳朵上的記號是誰的簿子"
+        }
+      ],
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "五張紙都抄好了。你把它們帶回碼頭，排在埃德補好的船上，用石頭壓著。大家圍過來看。紙很薄，每一張都只有兩三句話，沒有一句在罵人。",
+      "en": "You had copied all five papers. You laid them on the boat Edd had mended and put a stone on each. Everyone gathered to look. Each paper held only a few lines, and not one of them was angry.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "order",
+      "prompt": "把五扇門的事，照年份排好。",
+      "items": [
+        "渡口：河往東搬了兩步，回條寫「待查」",
+        "名冊人家：《渡口簿》借去核對",
+        "糧倉：麥子併到衡塔的大倉",
+        "燈臺：燈語簿的圓點拿掉了",
+        "鈴樓：以後看籤，不用守鈴了"
+      ],
+      "hint": "紙上都寫著年份",
+      "explanation": "四百零三年、四百零五年、四百零六年、四百零七年、四百一十年。每隔一兩年，少一樣。因為隔得久，每一次大家都覺得只是一件小事，很快就習慣了。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "testify",
+      "speaker": "cairn-man",
+      "prompt": "洛伊看著五張紙，他想替那年冬天找一個理由。用你抄來的門，陪他一句一句對。",
+      "claims": [
+        {
+          "text": "河是那年冬天忽然搬家的，誰也料不到。",
+          "evidence": "ferry",
+          "reply": "……十年前就在搬了。我每次騎馬過去，都看見那幾根露出來的舊樁。我還跳過去，覺得很好玩。"
+        },
+        {
+          "text": "水會漲到多高，本來就沒有人知道。",
+          "evidence": "book",
+          "reply": "有人知道，寫在簿子裡，簿子不在。約恩和莫利吵了兩天，就是在猜這個。"
+        },
+        {
+          "text": "寫這些字的人，沒有一個在生氣。"
+        },
+        {
+          "text": "鎮上那年收成不好，所以倉裡沒有麥子。",
+          "evidence": "grain",
+          "reply": "對，是併過去了。我載過最後一車，我那天還說，這下子倉庫好乾淨，可以打球。"
+        },
+        {
+          "text": "風停了，沒有一個人覺得不對。",
+          "evidence": "bell",
+          "reply": "格爾覺得不對。羊也覺得不對。……要是那一天有人問他一句就好了。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ferry",
+          "title": "渡口門柱　第一道",
+          "quote": "四百零三年冬天。河往東搬了兩步，舊樁露在泥裡了。"
+        },
+        {
+          "id": "book",
+          "title": "名冊人家的門",
+          "quote": "書塔來借《渡口簿》，說核對完就還，一個月。"
+        },
+        {
+          "id": "grain",
+          "title": "糧倉的門",
+          "quote": "麥子併到衡塔的大倉去了，以後缺了再跟他們借。"
+        },
+        {
+          "id": "bell",
+          "title": "鈴樓的門　十二月",
+          "quote": "羊不肯吃草，一直看山。我想去跟人家說。"
+        },
+        {
+          "id": "lamp",
+          "title": "燈臺的門",
+          "quote": "新的燈語簿來了，圓點都拿掉了，說是怕大家數錯。"
+        }
+      ],
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "洛伊把五張紙又看了一遍。他說，一樣一樣看，每一樣他都會點頭。有大地圖，有人幫忙核對，有大倉，不會數錯，可以睡到天亮，換成他是塔主，他也會這樣做。他把紙還給你，手在褲子上擦了又擦。",
+      "en": "Loy read them again. \"One at a time, I would say yes to every one,\" he said. \"A big map. A bigger store. No more wrong counts. If I had been a tower lord, I would have done the same.\" He wiped his hands on his trousers.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "五樣剛好都不在的時候，水就來了。……這五張紙，要拿給該看的人看。",
+      "en": "When the water came, all five were gone. These papers must go to the people who need to read them.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "她替你把五張紙疊好，用自己的手帕包起來。你想了一下，把手帕又打開，拿出渡口那一張，走到柱子旁邊。天快要黑了，羅德元帥還站在那裡，哈根替他點了一盞燈，放在腳邊。",
+      "en": "She wrapped the five papers in her own handkerchief. You thought for a moment, opened it again, and took out the ferry paper. It was almost dark. Marshal Rhodes still stood by the post, with a lamp at his feet.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "choice",
+      "prompt": "羅德沒有回頭。你把紙拿在手上，想……",
+      "options": [
+        {
+          "text": "現在就給他看。這一張本來就是寫給他的。",
+          "next": "d13a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "rhodes-now"
+            }
+          ]
+        },
+        {
+          "text": "先不給。等五個人都坐在一起，再一起看。",
+          "next": "d13b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "rhodes-later"
+            }
+          ]
+        }
+      ]
+    },
+    "d13a": {
+      "type": "narration",
+      "text": "他接過去，就著燈看完了，把紙還給你。「你替我收著。」他說，「放在我這裡，明天早上我不知道它是什麼，會拿去包東西。」他說得很認真。哈根轉過頭去，用力擤鼻子。",
+      "en": "He read it by the lamp and gave it back. \"Keep it for me,\" he said. \"Tomorrow morning I will not know what it is. I might wrap something in it.\" He meant it. Hagen turned away and blew his nose.",
+      "next": "d14"
+    },
+    "d13b": {
+      "type": "narration",
+      "text": "你把紙收回手帕裡。他聽見紙的聲音，問你手上是什麼。你說是一封信，二月再給您。「好。」他說，「你叫哈根提醒我。跟他說，不管我那天早上問什麼，都要叫我去。」",
+      "en": "You put it back. He heard the paper and asked what it was. \"A letter,\" you said. \"I will give it to you in February.\" \"Good,\" he said. \"Tell Hagen to remind me. Whatever I say that morning, make me go.\"",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "他的手一直沒有離開第十七道。手掌那麼大，把那一道整個蓋住了，拿開的時候，掌心壓出一條深深的印子。他看著那條印子，把手握起來，握得很緊，好像裡面有東西。",
+      "en": "His hand had not left the seventeenth mark. When he took it away at last, there was a deep line pressed into his palm. He looked at it and closed his fingers over it, tight.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "five-papers",
+      "title": "五扇門抄成五張紙",
+      "entry": "門板最底下還有字，寫的是好多年前的事。河報了十七次，簿子借走，糧倉搬空，燈語改了，鈴拿下來，每一件都隔一兩年，那年冬天剛好五樣都不在。羅德元帥問說給誰聽，哈根說，說給您聽。我還找到了三隻羊的主人，他叫格爾，要寫信告訴安塞。"
+    }
+  }
+}

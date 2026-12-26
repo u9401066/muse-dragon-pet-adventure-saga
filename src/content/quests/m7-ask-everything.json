@@ -611,8 +611,8 @@
     },
     "c16b": {
       "type": "narration",
-      "text": "那天的最後一位是哈莫。他沒有回七井，他說這座塔的牆他還沒有摸完，先在城裡住下來了。他坐到凳子上，把鐵鎚靠在腿邊，看了你一會兒。",
-      "en": "The last one that day is Hammo. He never went home to Seven Wells. He sits down on the other stool with his great hammer by his leg, and he looks at you for a while.",
+      "text": "那天的最後一位是哈莫。他沒有回七井，他說這座塔的牆他還沒有摸完，先在城裡住下來了。鐵鎚還寄放在布蘭那裡，他兩隻手空空的，坐到凳子上，看了你一會兒。",
+      "en": "The last one that day is Hammo. He never went home to Seven Wells. Bran is still keeping his hammer for him. He sits down on the other stool with nothing in his hands, and he looks at you for a while.",
       "next": "c16c"
     },
     "c16c": {

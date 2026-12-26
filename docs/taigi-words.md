@@ -5,7 +5,7 @@
 
 **來源**：漢字、臺羅拼音與詞目網址依據[教育部《臺灣台語常用詞辭典》](https://sutian.moe.edu.tw/)，2026-12-26 用該站「[相關資源](https://sutian.moe.edu.tw/zh-hant/siongkuantsuguan/)」提供下載的文字資料（`kautian.ods`）逐詞核對。辭典文字採[創用CC 姓名標示－禁止改作 3.0 臺灣](https://sutian.moe.edu.tw/zh-hant/piantsip/pankhuan-singbing/)，著作權屬教育部。這裡只記詞目、讀音與網址；**華語意思、場面、短句都是自己寫的，沒有抄辭典的釋義與例句**。
 
-共 120 個詞語、40 句短句（9 句待母語者確認）、12 句諺語。
+共 121 個詞語、41 句短句（9 句待母語者確認）、12 句諺語。
 
 ## 怎麼用
 
@@ -74,6 +74,7 @@
 | 月娘 | gue̍h-niû | 月亮 | 腔調差異：ge̍h-niû | 夜路、想念遠方的人 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/1012/) |
 | 暗暝 | àm-mê | 晚上、夜裡 | 腔調差異：àm-mî | 守夜、點燈 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/9620/) |
 | 天光 | thinn-kng | 天亮 | — | 熬過一夜、結局 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/887/) |
+| 進前 | tsìn-tsîng | 以前、之前 | — | 在什麼時候以前 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/9117/) |
 | 明仔載 | bîn-á-tsài | 明天 | 又唸：miâ-á-tsài | 約定、睡前說的話 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/4208/) |
 
 ### 河與船
@@ -213,6 +214,7 @@
 | 伊會轉來。 | I ē tńg--lâi. | 他會回來的。 | [伊](https://sutian.moe.edu.tw/zh-hant/su/2047/)、[會](https://sutian.moe.edu.tw/zh-hant/su/9565/)、[轉來](https://sutian.moe.edu.tw/zh-hant/su/12630/) | 安慰等的人 | — |
 | 門莫關。 | Mn̂g mài kuainn. | 門不要關。 | [門](https://sutian.moe.edu.tw/zh-hant/su/4495/)、[莫](https://sutian.moe.edu.tw/zh-hant/su/7813/)、[關](https://sutian.moe.edu.tw/zh-hant/su/12900/) | 替晚歸的人留門 | — |
 | 逐家攏佇遮。 | Ta̍k-ke lóng tī tsia. | 大家都在這裡。 | [逐家](https://sutian.moe.edu.tw/zh-hant/su/7947/)、[攏](https://sutian.moe.edu.tw/zh-hant/su/12772/)、[佇](https://sutian.moe.edu.tw/zh-hant/su/2858/)、[遮](https://sutian.moe.edu.tw/zh-hant/su/11480/) | 清點人數、團圓 | — |
+| 天光進前，逐家轉來。 | Thinn-kng tsìn-tsîng, ta̍k-ke tńg--lâi. | 天亮以前，大家回家。 | [天光](https://sutian.moe.edu.tw/zh-hant/su/887/)、[進前](https://sutian.moe.edu.tw/zh-hant/su/9117/)、[逐家](https://sutian.moe.edu.tw/zh-hant/su/7947/)、[轉來](https://sutian.moe.edu.tw/zh-hant/su/12630/) | 渡船歌第四句 | — |
 | 來食飯。 | Lâi tsia̍h-pn̄g. | 來吃飯。 | [來](https://sutian.moe.edu.tw/zh-hant/su/3529/)、[食](https://sutian.moe.edu.tw/zh-hant/su/5570/)、[飯](https://sutian.moe.edu.tw/zh-hant/su/9222/) | 叫孩子、招呼客人 | — |
 | 外口落雨矣。 | Guā-kháu lo̍h-hōo--ah. | 外面下雨了。 | [外口](https://sutian.moe.edu.tw/zh-hant/su/1424/)、[落雨](https://sutian.moe.edu.tw/zh-hant/su/9920/)、[矣](https://sutian.moe.edu.tw/zh-hant/su/3336/) | 留客人下來 | — |
 | 外口風真透。 | Guā-kháu hong tsin thàu. | 外面風很大。 | [外口](https://sutian.moe.edu.tw/zh-hant/su/1424/)、[風](https://sutian.moe.edu.tw/zh-hant/su/5567/)、[真](https://sutian.moe.edu.tw/zh-hant/su/6374/)、[透](https://sutian.moe.edu.tw/zh-hant/su/7894/) | 渡船停開 | — |

@@ -1,0 +1,607 @@
+{
+  "questId": "m7-beds-and-boats",
+  "title": "三百一十二人的床位",
+  "curriculum": [
+    "數 A-7-7",
+    "社 地Ad-IV-1",
+    "社 公Ba-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "greyford",
+  "giver": "汀娜",
+  "note": "床怎麼夠睡，船怎麼坐得下？去名冊人家查一查人數。",
+  "needs": [
+    "done:m7-read-doors"
+  ],
+  "cast": {
+    "granny-ink": "汀娜",
+    "hemm": "赫姆",
+    "grinder-grey": "葛瑞",
+    "edd": "埃德"
+  },
+  "beats": [
+    {
+      "object": "roll-desk",
+      "at": "a01",
+      "until": "b01",
+      "objective": "去水邊街轉角的名冊人家，看看鎮上一共有幾個人"
+    },
+    {
+      "object": "blue-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "坡上藍色門的屋子，碗洗好了倒扣著。去數一數有幾個"
+    },
+    {
+      "object": "quay-boat",
+      "at": "c01",
+      "until": "d01",
+      "objective": "碼頭上的小漁船刻著正字。算算看它來回了幾趟"
+    },
+    {
+      "object": "ed7",
+      "at": "d01",
+      "objective": "去問渡船夫埃德，第十五趟為什麼沒有刻"
+    }
+  ],
+  "adds": [
+    {
+      "id": "grinder-grey",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "葛瑞",
+      "at": [
+        10,
+        28
+      ],
+      "talk": [
+        "「你走路右腳比較重。我聽得出來。刀子要磨嗎？」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "quay-boat",
+      "talk": [
+        "船底的洞補好了，補了一塊柯爾家的屋頂板。船舷上還是十四道，後面留著一塊平平的木頭。"
+      ]
+    },
+    {
+      "object": "roll-desk",
+      "talk": [
+        "名冊攤在最後一頁。第三百一十二個沒有名字，下面畫著一個小圓圈。",
+        "「哪一隻是二，他自己也分不清。」"
+      ]
+    },
+    {
+      "object": "grinder-grey",
+      "talk": [
+        "「我說她囉嗦。唉。你要是碰到那位姑娘，幫我跟她說，一天半，我記住了。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "名冊人家在水邊街的轉角，門楣上刻著一枝筆。汀娜走在你們前面。過門檻的時候，她把頭往左邊偏了一下，後面的羅德元帥沒有偏，額頭就撞在一根矮矮的橫木上，咚的一聲。",
+      "en": "The roll house stood at the corner of Water Street, with a pen cut above its door. Tina went in first. She tipped her head to the left. Marshal Rhodes did not, and hit his head on a low beam.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "那裡有一根橫木，每個新來的都會撞到。……我怎麼會知道？",
+      "en": "There is a beam there. Every new visitor hits it. ...How did I know that?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "tale",
+      "title": "第三百一十二個，還沒有名字",
+      "text": "客廳的地上鋪著十一個鋪位，一個挨著一個，中間留了一條剛好放得下一隻腳的路。每個鋪位旁邊都貼著名字，怕半夜起來上廁所的人回來睡錯。有一張寫著「打呼的，睡窗邊」，隔壁那一張寫著「耳朵不好的，睡打呼的旁邊」。安排的人想得很周到。靠門那一張最長，寫著「腳會伸出來的」，靠爐子那一張寫著「說他不冷的」。有一個鋪位小小的，只有一塊毛巾，旁邊寫著「貓」。\n\n汀娜踮著腳，從那條路走過去，走得很準，一次也沒有踩到毯子。她走到窗邊的桌子前面，停下來看那張椅子。\n\n那是一張很普通的椅子，左邊的扶手磨得比右邊亮，坐墊上有一塊補過的地方。她繞著椅子走了半圈，然後坐下去，把手放在桌上。墨水瓶在右手邊，筆在墨水瓶旁邊，紙往左斜。她要的東西，每一樣都在手伸出去就碰得到的地方。\n\n「高度也對。」她說。\n\n她拉開右手邊的抽屜，沒有看，手就伸進最裡面，摸出一塊磨墨的石頭。石頭底下壓著十幾張小紙條，全是那五天的人寫給她的。「汀娜，我睡到妳家來了，妳去睡我家。」「汀娜，貓不見了。」「汀娜，貓在坡上，牠自己走上去的。」最底下那張只有兩個字：「吃飯！」後面那個驚嘆號戳破了紙。\n\n「這個是誰寫的？」小龍問。\n\n「叫人吃飯叫成這個樣子的，」汀娜說，「總是自己家裡的人。」她把那一張抽出來，沒有放回抽屜，夾進了名冊裡。\n\n她今年七十五歲，頭髮用幾枝沒有水的筆插著，手指頭全是墨。從五年級開始，你就看著這雙手每天夜裡抄名字。你從來沒有想過，這雙手本來就是做這件事的。\n\n桌上攤著一本大簿子，是鎮上的名冊。她把簿子推給你，說她的眼睛還花著，你先看。可是她的眼睛明明看得很清楚，她正看著對面。\n\n對面靠牆，有一張小桌子。桌腳下面墊著木塊，墊了兩次，第一次的木塊舊，第二次的新，有人長高了，桌子就跟著長高。桌面上壓著一疊紙，最上面那張寫滿了同一個字，一排一排，前面幾排歪得厲害，後來就站得穩了。每一個字的最後一筆都收不住，往外飛出去，有一筆飛到了桌子上。\n\n「有一個小孩在這裡練字。」汀娜說。\n\n小龍看看你。你看看門口。\n\n希爾薇沒有進來。她站在門檻外面，拿著提燈，一隻手扶著門框。她扶的那個地方很低，要彎一點腰才扶得到，那裡的漆已經給小小的手摸掉了。\n\n「妳進來坐啊。」汀娜對她說。\n\n「我在這裡就好。」希爾薇說，「裡面都是床，我靴子髒。」\n\n汀娜點點頭。她把手伸到圍裙口袋裡掏，掏出一顆糖，走過那條窄窄的路，拿到門口去給她。那顆糖在口袋裡放得太久，糖紙黏住了，希爾薇剝了好幾次才剝開。\n\n「妳幾歲了？」汀娜問。\n\n「二十七。」\n\n「喔。」汀娜說，「那妳比我想的大。」她自己也不知道這句話是什麼意思，站在那裡想了一下，又踮著腳走回去了。\n\n你低頭看名冊。每一個人一行，名字後面留了一點空白，她就用很小的字，在空白的地方寫上她想到的事。你翻到最後一頁，最後一行的前面寫著「三百一十二」。\n\n名字的那一格是空的。後面寫著：「一月五日生，三天大了，哭得很響。他媽媽說，讓她想一想，明天再告訴我。」\n\n再下面一行，她畫了一個小小的圓圈。\n\n「那是做什麼的？」小龍問。\n\n「等下一個啊。」汀娜說。她看著空白的那一格，用沒有沾墨的筆在上面點了點，「這個媽媽也真是的，三天了還沒有想好。她上船了沒有？孩子今年要是還在，十八歲了。十八歲的人，總要有個名字吧。」\n\n你說，下面那個圓圈是做什麼的，你還是不懂。\n\n「先畫好的啊。」她把手放在那個圓圈上，「有人來了，就不用等我磨墨。」",
+      "glossary": [
+        {
+          "word": "鋪位",
+          "meaning": "睡覺的位置"
+        }
+      ],
+      "next": "a04"
+    },
+    "a04": {
+      "type": "passage",
+      "title": "名冊裡的幾行",
+      "text": "（名字和街名寫得很端正。後面的小字，是寫的人後來加的。）\n\n【水邊街】\n沐恩　　九十一歲。跟人家說八十。\n溫妮、溫德　　姊弟，開雜貨鋪。兩個人都算錯帳，剛好一多一少。\n洛姆　　二十歲。最會划船，最不會唱歌。\n\n【木匠巷】\n楠娜　　全鎮有一半的人是她接生的。她看到誰都說，你小時候好醜。\n格爾　　以前守鈴。現在養三隻羊，叫一、二、三。哪一隻是二，他自己也分不清。\n\n【窯火坊】\n燁利、燁娜　　麵包店。欠我一筆三十個麵包的稿費，每天還一個，還完又欠。\n炳恩　　燒窯。他的窯燒出來的碗都有一邊高，他說那是給左撇子用的。\n\n【坡上】\n達里　　學堂老師。點名點到不來的，他會去家裡敲門，手上帶一顆蛋。\n莫利　　看燈的。不要說他的燈矮。\n\n【最後一頁】\n全鎮四十戶，三百一十二人。\n今天在外面的有四個：佩格去請糧，洛伊去問風，伯恩去送急信，艾薇跟著伯恩去長明城。\n出門的，還是算在裡面。他們要回來的。",
+      "glossary": [
+        {
+          "word": "稿費",
+          "meaning": "替人寫字，人家給的錢"
+        },
+        {
+          "word": "急信",
+          "meaning": "有急事，要趕快送到的信"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-beds-and-boats-a04-1",
+          "level": "retrieve",
+          "prompt": "寫名冊的人把出門的四個人也算進去，理由是什麼？",
+          "choices": [
+            "他們出門以前交過錢",
+            "他們的家人都還在鎮上",
+            "他們總有一天要回來",
+            "他們的名字來不及擦掉"
+          ],
+          "answer": 2,
+          "explanation": "最後兩句說「出門的，還是算在裡面。他們要回來的」。所以那幾天真的在鎮上的是三百零八個人。"
+        },
+        {
+          "id": "m7-beds-and-boats-a04-2",
+          "level": "infer",
+          "prompt": "溫妮和溫德「一多一少」，結果怎麼樣？",
+          "choices": [
+            "加起來，帳剛好是對的",
+            "兩個人天天為了錢吵架",
+            "店裡的錢一天比一天少",
+            "客人都不敢去那裡買東西"
+          ],
+          "answer": 0,
+          "explanation": "一個多算，一個少算，合起來就抵掉了。寫的人覺得這件事很好笑，才特別記下來。"
+        },
+        {
+          "id": "m7-beds-and-boats-a04-3",
+          "level": "interpret",
+          "prompt": "名冊只要寫名字和地址就夠了。她為什麼還要加小字？",
+          "choices": [
+            "怕名冊太薄，看起來不像樣",
+            "想讓大家看了不好意思，改掉壞習慣",
+            "墨水用不完，倒掉可惜",
+            "看見名字，就想起那個人的樣子"
+          ],
+          "answer": 3,
+          "explanation": "分不清哪一隻羊是二、碗有一邊高、手上帶一顆蛋，這些都跟管理一個鎮沒有關係。可是有了這幾個字，名字才像一個你認得的人。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "「我寫的？」汀娜把簿子拿過去看，看到哪一隻羊是二，她笑出來，笑到咳嗽。看到最後一頁那四個名字，她的手指停在第四個上面，指甲沿著那兩個字描了一遍，描到最後一筆，往外滑了出去。",
+      "en": "\"Did I write this?\" Tina read about the three sheep and laughed until she coughed. Then her finger stopped on the last of the four names. She traced it slowly.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "名冊先放這裡。我還有一點事沒有想起來，等我一下。……你們去做你們的。",
+      "en": "Leave the book here. There is something I have not remembered yet. Give me a moment. You go on.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你走出來的時候，希爾薇已經不在門口了。提燈掛在門邊的釘子上，火還點著。糖紙摺成了一條小小的船，放在釘子下面。坡上的路很空，看得見藍色的門開著一條縫。",
+      "en": "When you came out, Sylvie was gone. Her lamp hung on a nail by the door, still lit. Below it was the candy paper, folded into a tiny boat. Up the hill, the blue door stood open a crack.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你是替汀娜去數碗的。她說坡上每一戶收了幾個人，她要對一對。藍色門的屋子不大，桌子卻拉得好長，兩頭各加了一塊拆下來的門板。桌上倒扣著碗，洗得乾乾淨淨，排成四排。",
+      "en": "Tina had sent you to count bowls. She wanted to check how many people each house took in. The blue house was small, but its table was long. Two old doors had been added to the ends.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你數了一遍，三十一個。小龍數了一遍，三十二個，牠把糖罐也算進去了。碗的大小、花樣都不一樣，有一個底下刻著船，有一個缺了一角，是大家從自己家裡帶來的。沒有兩個是一套。",
+      "en": "You counted thirty-one. The dragon got thirty-two, because it had counted the sugar pot. No two bowls matched. People had brought them from their own homes.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這一家的人呢？他們自己的碗在哪裡？",
+      "en": "What about the people who live here? Where are their own bowls?",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你打開櫥櫃。最上面一層有四個一樣的碗，白底藍邊，疊在一起，碗上面有一層灰。他們把自己的收起來，讓客人的擺在桌上。爐子上有一個鍋子，蓋著蓋子，摸起來是溫的，你沒有打開。",
+      "en": "You opened the cupboard. On the top shelf sat four bowls that matched, white with blue rims, dusty. The family had put their own away. On the stove was a pot, still warm. You did not lift the lid.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "櫥櫃門的裡面用炭筆算了一道算式，擦過好幾次。「坡上住著六十四個。坡下八日走了五十四個，還要上來一百九十個。我們有十九戶。」下面寫到一半，後面給人蹭糊了。",
+      "en": "Inside the cupboard door someone had done a sum in charcoal. \"Sixty-four live up here. Fifty-four left on the eighth. One hundred and ninety more must come up. We have nineteen houses.\" The rest was smudged.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "choice",
+      "prompt": "一百九十個人，分到十九戶人家去睡。替他們把後面算完，平均一戶要多住幾個人？",
+      "options": [
+        {
+          "text": "九個。零頭大家擠一擠就過去了。",
+          "next": "b07a"
+        },
+        {
+          "text": "十個。剛好分完，一個也不會睡在外面。",
+          "next": "b07b"
+        },
+        {
+          "text": "十九個。一戶配一個數目，比較好記。",
+          "next": "b07c"
+        }
+      ]
+    },
+    "b07a": {
+      "type": "narration",
+      "text": "你在紙上乘了一次，十九戶，一戶九個，是一百七十一。還有十九個人站在門外，那就是每一戶都再開一次門。你把九改成十。",
+      "en": "You worked it out: nineteen times nine is one hundred and seventy-one. Nineteen people would still be outside. Every house must open its door once more. You changed the nine to ten.",
+      "next": "b07t"
+    },
+    "b07b": {
+      "type": "narration",
+      "text": "十九乘以十，一百九十，一個也不剩。可是人不會照算式住。有的屋子只多睡了六個，因為屋裡有生病的人，這一戶收得最多，多了三十一個。",
+      "en": "Nineteen times ten is one hundred and ninety, with no one left over. But people do not live by sums. One house took only six, because someone there was sick. This one took thirty-one.",
+      "next": "b07t"
+    },
+    "b07c": {
+      "type": "narration",
+      "text": "十九乘以十九，三百六十一，比全鎮的人還多。小龍說，那要把貓也算進去，還不夠。你擦掉重算，一百九十除以十九，是十個。",
+      "en": "Nineteen times nineteen is three hundred and sixty-one, more than the whole town. \"Even with all the cats,\" said the dragon. You tried again. One hundred and ninety over nineteen is ten.",
+      "next": "b07t"
+    },
+    "b07t": {
+      "type": "tale",
+      "title": "貝琪鑽到桌子底下",
+      "text": "貝琪不知道什麼時候跟進來了。她把大包袱放在門外，說她只是來看看這個桌子有多長，走到桌子旁邊，就不走了。她蹲下去看桌子底下。\n\n「我睡過這裡。」她說。\n\n桌子底下鋪著一塊舊帆布，中間凹下去一塊。貝琪把裙子一攏，鑽了進去，肩膀剛好塞在兩隻桌腳中間，上面的碗喀啦喀啦響了一聲。\n\n「九日晚上十四個，十日三十一個。」她在底下說，她嗓門大，隔著桌板還是很清楚，「床給老的跟小的。我會說夢話，還會罵人，大家叫我睡桌子底下，有桌子擋著。桌子兩頭那兩塊門板，也是我去拆的。他們家房間那幾天都沒有門。」\n\n「他們自己睡哪裡？」你問。\n\n「樓梯。」一隻手從桌子底下伸出來，指著後面那道窄窄的樓梯，「先生坐第三級，太太坐第二級，背靠著他的膝蓋。說是在睡，我每次睜開眼睛，總有一個是醒的。有人要喝水，有人要上廁所。有個小孩半夜哭，說他有一隻腳不見了，那個太太就摸黑下來，幫他找腳。」\n\n「有找到嗎？」小龍很緊張。\n\n「在隔壁的人的毯子裡。」\n\n小龍鬆了一口氣，看看自己的四隻腳。\n\n貝琪爬出來，頭髮上黏著一片乾掉的蔥。她看著打開的櫥櫃，看著最上面那四個碗，嗓門忽然變小了。\n\n「第三天碗不夠，我本來要拿那幾個去洗。那個太太走過來，把櫥櫃門關上。她說，那是我們家的，等人到齊了再拿。我問還差誰，她說差一個，出門去了。我說，那很快就回來了嘛。」\n\n她把那片蔥從頭髮上拿下來，看了看，放進口袋。\n\n「我那時候很會講話。」貝琪說。\n\n她在桌邊繞了半圈，停在第二排右邊那一個碗前面，把碗轉過來。碗底有人用釘子刻了一個歪歪的「貝」字。她照原來的樣子把碗扣好。\n\n「湯是那個先生煮的，好鹹。他撒了一次鹽，講兩句話，忘記了，又撒一次。大家都不敢說，一直喝水。」她走到門口，揹起包袱，揹到一半停下來，「毯子是太太給的。她手上抱一大疊，一條一條丟過來，頭也不回，說，拿去，不要謝來謝去，謝到天亮我還要不要睡。」\n\n你在穀窖看過貝琪發毯子。她也是這樣丟的，也是頭也不回。\n\n「奇怪了，」貝琪說，「我是跟誰學的？」",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你走出藍色的門，在門口差一點踢到東西。那是一雙很小的鞋子，鞋尖朝著外面。你想把鞋子扶正，才發現它本來就擺得很正。門板最底下有字，你沒有看，你覺得那不是寫給你的。",
+      "en": "At the door you almost kicked something. It was a pair of very small shoes with the toes pointing out. You did not read the words at the bottom of the door. Somehow you felt they were not for you.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "碼頭上倒扣著一條小漁船，船身短短的，只坐得下四個客人，船底破了一個洞。船舷上刻著正字。葛瑞蹲在旁邊，手掌貼著船舷慢慢摸過去，嘴巴在數。",
+      "en": "A small fishing boat lay upside down on the quay. It could carry only four people, and there was a hole in the bottom. Marks were cut along its side. Blind Gray ran his hand over them, counting.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "grinder-grey",
+      "text": "五，十，十四。沒有了，到十四就沒有了。",
+      "en": "Five, ten, fourteen. That is all. It stops at fourteen.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "tale",
+      "title": "葛瑞坐的是第九趟",
+      "text": "葛瑞又從頭摸了一次。他磨了一輩子的刀，手指頭比別人的眼睛還靈，刀上有一根頭髮那麼細的缺口，他一摸就知道。他說船舷上的刻痕，每一道的深淺都不一樣，刻的人不只一個。\n\n「前三道是同一個人刻的。」他說，「力氣大，收刀收得很乾淨，常常撐船的人。第四道就換人了，這一個急，刻得歪歪的。第五道又換回來。他們兩個輪流划。」\n\n他的手停在第九道上面。\n\n「這一趟是我。」\n\n你們都圍過來。葛瑞平常不說自己的事，問他，他就問你要不要磨刀。今天他沒有問。他在船邊坐下來，把磨刀石放在兩隻腳中間。\n\n「我不是灰渡的人。」他說，「我每個月初五來，磨完刀，在碼頭喝一碗湯就走。那個月我來得不巧，來了就走不掉了。水圍上來的時候，我想，我一個外地人，又看不見，要是有人算人數，一定會算漏我，那也沒關係，我不占人家的位子。」\n\n他就找了一間船屋，把門關好，坐在工具中間，等別人先走。他有半個餅，算一算可以吃兩天。水從門縫進來的時候，他把磨刀石墊在屁股底下。\n\n「結果第二天早上，有人來敲門，說，葛瑞，你昨天晚上沒有來喝湯。我說我不餓。外面的人說，誰問你餓不餓，湯有你的一碗，放到冷掉，大家都睡不著。」他說到這裡，用大拇指在磨刀石上抹了一下，「他們把我算進去了。我一個月才來一天，他們也算。」\n\n赫姆小聲問：「那你算在三百一十二裡面嗎？」\n\n「你去看界石。」葛瑞說。\n\n界石的最底下寫著，進來的人，都算我們的。你在三百六十步的那一頭，自己把那一行字裡面的雪挖出來過。\n\n「十號天黑以後，有人把我叫醒，說輪到我了。我說我不要，讓給年輕的。那個人就笑，說年輕的都比你會游泳。是一個女人。」葛瑞說，「她牽我的手下臺階，臺階上都是水。我的手指碰到她手上纏著一段布，溼的，我問她是不是受傷了。她說不是，那是紅的，剪剩的，她捨不得丟。她說她女兒頭上也綁了一條，一樣的。」\n\n沒有人轉頭去看希爾薇。她什麼時候來的，你沒有聽見，她就站在水井的旁邊，手已經放在頭髮上了。\n\n「我問她女兒多大了。」葛瑞還在說，他看不見，「她說九歲，脾氣很硬，發燒了，藥也不肯吃。我說小孩子都是這樣。她說，這個孩子自己拉得動渡船的繩子，拉到對岸要六十下，她拉過一次，拉完睡了兩天。她一直講，一直講，從臺階講到船上，把我安頓好了，還在講。我那時候想，這個媽媽真囉嗦。」\n\n風沒有動，旗桿上的布條也沒有動。\n\n「船要開了，我說妳也上來啊，還有位子。」葛瑞的手還放在第九道上，「她說：『我坐下一趟。』\n\n「然後船就走了。河上好多聲音，水聲，槳聲，有人在前面喊，左邊有木頭，左邊有木頭。划船的是個年輕人，一邊划一邊唱歌，難聽得要命，我一輩子沒有聽過那麼難聽的歌，可是他一唱，船上的人就不發抖了，都在忙著忍耐。到了沙洲，有人伸手來接我，那個人一直說歹勢，歹勢，我的船太小。他身上都是魚的味道。我連他叫什麼名字也沒有問。」\n\n艾妲走過去，站到希爾薇旁邊，跟她一起看著河。兩個人都沒有講話。葛瑞聽見腳步聲，抬起頭，朝著那個方向問：「怎麼了？我說錯什麼了嗎？」\n\n「沒有。」希爾薇說。她把聲音放得跟平常一樣，只有你聽得出來，她停了一下才接得下去，「她說的都對。只是沒有睡兩天，是一天半。」\n\n葛瑞的嘴巴動了動，沒有出聲。他把帽子脫下來，拿在手上，用摸刀子的手，把帽邊摸了一圈又一圈。",
+      "glossary": [
+        {
+          "word": "船舷",
+          "meaning": "船兩邊的邊緣"
+        }
+      ],
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "船裡面還塞著一塊木板，正反兩面寫滿了字，是那幾天的船位表。寫的人一直換，每坐完一趟，就在後面打一個勾。劃掉的名字旁邊都有三個一樣的字，水泡過，墨糊掉了。",
+      "en": "Inside the boat was a board covered with writing, the list of seats for each trip. After every trip someone made a check mark. Beside each name crossed out were the same three words, blurred by water.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "recall",
+      "prompt": "每一個劃掉的名字，旁邊都寫著同樣三個字。葛瑞剛剛也說過有人這樣回答他。把那三個字找回來。",
+      "answer": "下一趟",
+      "tiles": [
+        "下",
+        "一",
+        "趟",
+        "我",
+        "先",
+        "坐",
+        "讓",
+        "給",
+        "你",
+        "等"
+      ],
+      "notes": [
+        {
+          "title": "船位表，渡船第二趟",
+          "quote": "坡上藍門，大人一位（劃掉）。旁邊的字開頭是「下」。"
+        },
+        {
+          "title": "葛瑞說的話",
+          "quote": "「船要開了，我說妳也上來啊，還有位子。」"
+        }
+      ],
+      "almost": [
+        {
+          "text": "讓給你",
+          "reply": "葛瑞說：「要是她這樣講，我就不上船了。她很聰明，沒有這樣講。」"
+        }
+      ],
+      "miss": "還不對。葛瑞說，你再想想，她在船邊是怎麼回答我的。",
+      "explanation": "「我坐下一趟。」說的人都是真的想坐下一趟，沒有一個人寫「我不坐」。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "passage",
+      "title": "船位表",
+      "text": "（渡船一趟坐二十七人，小漁船一趟坐四人。到了的，打勾。）\n\n【八日】渡船　第一趟、第二趟　✓✓\n坡上藍門，大人一位（劃掉）下一趟。讓給抱嬰兒的太太。\n\n【九日】渡船　第三趟、第四趟　✓✓\n坡上藍門，小孩一位（劃掉）她已經在長明城了。位子給窯火坊的弟弟。\n坡上藍門，阿嬤一位（劃掉）下一趟。她說名冊還沒有寫完。\n小漁船　第一趟到第三趟　✓✓✓\n\n【十日】渡船　第五趟　✓　繩子斷了，船留在對岸，人都平安。\n小漁船　第四趟到第九趟　✓✓✓✓✓✓\n坡上藍門，大人一位（劃掉）下一趟。讓給磨刀的葛瑞。\n\n【十一日】小漁船　第十趟到第十四趟　✓✓✓✓✓\n坡上藍門，大人一位（劃掉）下一趟。讓給腳受傷的車夫。\n坡上藍門，阿嬤一位。這次有上船。抱著一包紙。\n\n第十五趟\n\n（木板的背面）\n坐過去，又坐回來的：木匠巷楠娜，水邊街洛姆，麵包店燁安，學堂達里。\n四個都罵過了，不聽。",
+      "glossary": [
+        {
+          "word": "劃掉",
+          "meaning": "在字上畫一條線，表示不算了"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-beds-and-boats-c06-1",
+          "level": "retrieve",
+          "prompt": "哪一家把位子讓出去最多次？",
+          "choices": [
+            "窯火坊的一家",
+            "木匠巷的楠娜家",
+            "坡上藍色門的一家",
+            "麵包店的一家"
+          ],
+          "answer": 2,
+          "explanation": "坡上藍門讓過四次：抱嬰兒的太太、阿嬤說名冊還沒有寫完、磨刀的葛瑞、腳受傷的車夫。小孩那一次不是讓位，她已經不在鎮上了。"
+        },
+        {
+          "id": "m7-beds-and-boats-c06-2",
+          "level": "infer",
+          "prompt": "渡船坐滿五趟，小漁船坐滿十四趟，位子一共一百九十一個。為什麼蒂莉只問到一百八十七個人？",
+          "choices": [
+            "有四個人掉進水裡，沒有救起來",
+            "有四個人坐過去，又坐回來了",
+            "有四個位子一直都是空的",
+            "有四個人不肯告訴她"
+          ],
+          "answer": 1,
+          "explanation": "二十七乘以五是一百三十五，四乘以十四是五十六，加起來一百九十一個位子。木板背面寫了四個名字，他們到了對岸，又回到鎮上來。"
+        },
+        {
+          "id": "m7-beds-and-boats-c06-3",
+          "level": "interpret",
+          "prompt": "「下一趟」是一句很平常的話。讀到十一日以後，這三個字為什麼變重了？",
+          "choices": [
+            "因為後面寫的字越來越小了",
+            "因為下一趟的位子變得比較貴",
+            "因為寫的人故意寫得比較大",
+            "因為第十五趟後面，什麼也沒有"
+          ],
+          "answer": 3,
+          "explanation": "前面每一次說下一趟，後面都真的有下一趟，還打了勾。寫到第十五趟，沒有名字，也沒有勾。"
+        },
+        {
+          "id": "m7-beds-and-boats-c06-4",
+          "level": "evaluate",
+          "prompt": "「四個都罵過了，不聽。」你覺得寫這句話的人，心裡是怎麼想的？",
+          "choices": [
+            "又生氣，又替他們擔心，也知道勸不動",
+            "覺得很丟臉，不想給別的鎮知道",
+            "覺得他們太笨，以後不要跟他們說話",
+            "只是把事情記下來，沒有什麼感覺"
+          ],
+          "answer": 0,
+          "explanation": "要是真的討厭他們，不會把名字一個一個寫清楚。會罵，是因為好不容易送出去了。會寫下來，是因為有人記得他們回來過。"
+        },
+        {
+          "id": "m7-beds-and-boats-c06-5",
+          "level": "infer",
+          "prompt": "木板上的位子是一百九十一個，活下來的人也是一百九十一個。關於這兩個數目，哪一個說法是對的？",
+          "choices": [
+            "兩個是同一件事，只是換了一個說法",
+            "有四個人沒有坐船，本來就在鎮外面",
+            "有四個人坐了兩個位子，所以要扣掉",
+            "名冊算錯了，剛好少寫了四個人"
+          ],
+          "answer": 1,
+          "explanation": "船送走的是一百八十七人。活下來的人裡，還有佩格、洛伊、伯恩、艾薇四個，那幾天不在鎮上，沒有坐船。一百八十七加四，才是一百九十一人。坐過去又回來的，是另外四個。"
+        }
+      ],
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你從手札裡翻出六年級暑假抄的那張紙。四十七條小船，一百八十七個人，再加上本來就在外面的四個。現在你又多出四個位子。你重新算一次，三百一十二，減四，減一百八十七。",
+      "en": "You found the page you copied last summer: forty-seven small boats, one hundred and eighty-seven people. Now you did the sum once more. Three hundred and twelve, minus four away, minus one hundred and eighty-seven.",
+      "next": "c07b"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "小龍說：「位子是一百九十一個，活下來的也是一百九十一個，不是一樣嗎？」你搖搖頭，在紙上分成兩邊寫。左邊寫位子，右邊寫人。數目一樣，算法不一樣。",
+      "en": "\"One hundred and ninety-one seats, and one hundred and ninety-one people alive. Is it not the same thing?\" asked the dragon. You shook your head and drew two columns: seats on the left, people on the right.",
+      "next": "c07c"
+    },
+    "c07c": {
+      "type": "narration",
+      "text": "左邊：一百九十一個位子，有四個人坐過去又坐回來，真正送走的是一百八十七人。右邊：送走的一百八十七人，加上本來就在外面的四個，是一百九十一人。兩邊會一樣，只是碰巧。",
+      "en": "Left: 191 seats, but four people crossed and came back, so the boats saved 187. Right: those 187, and the four who were already away, make 191 people. The two numbers were the same only by chance.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "一百二十一。你早就知道會算出這個數目，還是算了兩遍。洛姆，最會划船，最不會唱歌。楠娜看到誰都說，你小時候好醜。他們本來在一百八十七那一邊，自己走到了這一邊來。",
+      "en": "One hundred and twenty-one. You knew the answer, but you did the sum twice. Lom, best at rowing and worst at singing. Nanna, who told everyone they were ugly babies. They had been safe, and they came back.",
+      "next": "c08t"
+    },
+    "c08t": {
+      "type": "tale",
+      "title": "四個都罵過了，不聽",
+      "text": "小漁船邊圍了好幾個人，那四個名字一念出來，大家就不走了。\n\n「這個字是誰寫的？」洛伊指著木板背面，「四個都罵過了，不聽。」\n\n「那是妳的聲音。」葛瑞忽然說。他把臉轉向名冊人家的方向，「那天晚上我在底下等船，有一個太太站在碼頭上罵人，罵得好清楚。我剛才聽妳叫人拿糖，我就覺得耳熟。」\n\n汀娜走過來了。她把木板接過去，拿得遠遠地看，又拿近了看。「是我的字。」她說。她自己也嚇了一跳，「我罵誰了？」\n\n大家就一個一個幫她想。\n\n楠娜是八日坐渡船過去的，抱著一個還不會走路的，陪著人家的媽媽。她那年七十一歲，誰都說她不用回來了。她把孩子交給岸上的人，自己又爬上船，坐在埃德的腳邊。「我問她回去做什麼。」埃德說，「她說，那邊的人，我一個也沒有接生過，都不認識，坐在那裡多無聊。這邊還有兩百多個，有一半是我拉出來的，我去看著。」\n\n燁安送妹妹上岸，回來幫爸爸看火。達里老師回來拿點名簿。這兩個，早上你們已經聽過了。\n\n「洛姆呢？」你問。\n\n埃德沒有馬上說話。他坐在碼頭邊，把槳在膝蓋上轉了半圈。\n\n「第五趟，繩子斷了，我的船在對岸回不來。」他說，「小漁船那幾趟，都是別人在划，洛姆划最多。十日半夜，他送葛瑞那一船過來，臉白得跟紙一樣，手都破了，掌心都磨掉了一層皮。我就站到水裡去，拉住他的船，說，下來，換我。」\n\n「他不要？」\n\n「他說，『你有艾妲。』」埃德說。艾妲靠在他的旁邊，那年她在對岸，睡在一堆漁網上，什麼也不知道。「他說，『你去看著她。我一個人，划得比較快。』我說，你那個歌聲，會把對岸的人嚇跑。他就笑，把我的手扳開，一根手指頭一根手指頭扳，然後就划走了，一邊划一邊唱，故意唱得更大聲。」\n\n河面上靜靜的。葛瑞把帽子拿在胸前。\n\n「我罵他的時候，」汀娜慢慢地說，她的手指停在那兩個字上，「他嬉皮笑臉的。我說你給我留在對岸，不要再讓我看到你。他說，阿嬤，那妳閉上眼睛嘛。」\n\n她真的把眼睛閉起來了一下，才把木板還給你。\n\n「好好一個孩子，」汀娜說，「就是不會唱歌。」",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "木板的邊邊還有一道題目，像是考後面來的人。「十日傍晚。碼頭上剩九個人，天黑以前只能再跑兩趟，一趟最多四個。怎麼辦？大家想想看。」底下三種筆跡，寫了三個辦法。",
+      "en": "On the edge of the board was a question. \"Evening of the tenth. Nine people on the quay. Only two more trips before dark, four at most each time. What shall we do?\" Three hands had written three answers.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "choice",
+      "prompt": "兩趟最多坐八個，九個人坐不下。要是你在碼頭上，你會選哪一個辦法？",
+      "options": [
+        {
+          "text": "再找一樣會浮的東西，讓第九個人跟在船後面。",
+          "next": "c11a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "plan-tub"
+            }
+          ]
+        },
+        {
+          "text": "請兩個走得動的大人，沿著舊橋墩走過去。",
+          "next": "c11b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "plan-piers"
+            }
+          ]
+        },
+        {
+          "text": "大家擠一擠，一趟坐五個，另一趟坐四個。",
+          "next": "c11c",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "plan-squeeze"
+            }
+          ]
+        }
+      ]
+    },
+    "c11a": {
+      "type": "narration",
+      "text": "旁邊寫著：「試過。洗衣盆，麵包店的，坐一個剛好，不可以打噴嚏。」後面有另外一個人加：「我打了。」再後面寫：「撈起來了。水不深。人在麵包店烤褲子。」",
+      "en": "Beside it was written, \"We tried. The bakery's wash tub holds one. Do not sneeze.\" Someone else had added, \"I sneezed.\" And then, \"We got him out. He is drying by the oven.\"",
+      "next": "c12"
+    },
+    "c11b": {
+      "type": "narration",
+      "text": "旁邊寫著：「試過。橋墩還有六個露在上面，跳到第六個，找不到第七個，又跳回來了，掉了一隻鞋。」最底下畫著一隻鞋，寫著：「撿到請還松尼。」",
+      "en": "Beside it was written, \"We tried. Six old piers are still above the water. There is no seventh. They jumped back and lost one shoe.\" Below was a drawing of a shoe. \"If you find it, give it to Sonny.\"",
+      "next": "c12"
+    },
+    "c11c": {
+      "type": "narration",
+      "text": "旁邊寫著：「試過，翻了，水不深，都撈起來了。」後面又補一句：「四個就是四個。」你想起潮塔那條白線，瑪芮說過，多一個人，就要拿掉一個人那麼重的東西。",
+      "en": "Beside it was written, \"We tried. It tipped over. The water was not deep, and we got everyone out.\" And then, \"Four means four.\" You thought of the white line on Maree's ships.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他們還有空開玩笑。",
+      "en": "They still had time for jokes.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "hemm",
+      "text": "不開玩笑，手會抖。手一抖，正字就刻歪了。",
+      "en": "If you do not joke, your hands shake. And if your hands shake, you cut the marks badly.",
+      "next": "c13b"
+    },
+    "c13b": {
+      "type": "narration",
+      "text": "三種筆跡的下面，還有一行，是後來補的：「最後還是等。天黑以後，又多跑了一趟。既然要跑，就坐滿。第九個人先上，再去把沒有來排隊的叫起來。」葛瑞拍拍自己的胸口。",
+      "en": "Below the three answers was one more line. \"In the end we waited, and made one more trip after dark. If we go, we go full. The ninth man got on first. Then we woke up those who had not come to line up.\" Gray patted his own chest.",
+      "next": "c13c"
+    },
+    "c13c": {
+      "type": "line",
+      "speaker": "grinder-grey",
+      "text": "沒有來排隊的，就是我。我還以為我藏得很好。",
+      "en": "That was me. I did not come to line up. I thought I had hidden so well.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "船舷上只有十四道，木板上卻寫了第十五趟。埃德沒有過來看。他坐在碼頭邊，兩隻腳掛在水面上，槳橫放在膝蓋上，那是他一直沒有離手的一枝，另外那一枝在十八年前就沉下去了。",
+      "en": "There were fourteen marks on the boat, but the board said \"fifteenth trip.\" Edd had not come to look. He sat on the edge of the quay with his one oar across his knees.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "不是忘了刻。規矩是回來才刻。去的時候刻，那是吹牛。",
+      "en": "They did not forget. The rule is, you cut the mark when you come back. If you cut it when you leave, that is just bragging.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "「那這條船怎麼會在這裡？」小龍問。埃德說，你去看船底。你爬到船底下面，仰著頭看，木板的裡側有人用粉筆寫了兩行字，寫得很匆忙。",
+      "en": "\"Then why is the boat here?\" asked the dragon. \"Look underneath,\" said Edd. You crawled below it. On the inside of the wood were two lines of chalk, written in a hurry.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "「船自己漂回來了，卡在木樁中間。先翻過來晾乾，洞等一下補。」第二行換了一個人寫：「第十五道不要替他們刻，等他們回來自己刻。」日期是十二日，天還沒有亮。",
+      "en": "\"The boat drifted back alone. We will dry it and mend the hole later.\" The second line was in another hand. \"Do not cut the fifteenth mark for them. They will do it when they get back.\" It was dated the twelfth, before light.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你在船底下躺了一會兒才爬出來。背上都是沙，艾妲幫你拍掉。大家看著你，等你把那兩行字念出來。你念了。念完以後，埃德把槳立起來，撐著它站了起來。",
+      "en": "You lay there for a while before you crawled out. Ada brushed the sand off your back. Everyone waited, and you read the two lines to them. When you finished, Edd stood up with his oar.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "洞我來補。補到一半的事，不能就這樣放著。……有沒有人有鐵釘？",
+      "en": "I will mend the hole. You cannot leave a job half done. Does anyone have some nails?",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "這時候大家才想起來，早上約好什麼都不搬動的。巴特看看汀娜，汀娜站在名冊人家的門口，手上還拿著那枝筆。她想了一下，說，等一下補，現在就是等一下了。",
+      "en": "Only then did everyone remember the promise not to move anything. Tina stood at the door of the roll house. \"It says 'later,'\" she said. \"Well, this is later.\"",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "拉斯去找釘子，柯爾去拆自己家的一塊木板，珮娜拿來破布塞縫。埃德趴在船底，嘴裡咬著三根釘子，一根一根釘進去。鐵錘的聲音在水面上傳得很遠，對岸也聽得見。",
+      "en": "Las found nails, Cole took a board from his own house, and Pena brought rags for the cracks. Edd worked with three nails between his teeth. The sound of the hammer went far over the water.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "補好了，六個人把船翻過來，推下水。船晃了兩下，浮起來了。希爾薇走到船邊蹲下來，伸手去摸船舷，從第一道摸到第十四道，摸到後面那塊平平的木頭，手指在上面停著。",
+      "en": "When it was done, six of them turned the boat over and pushed it into the water. It rocked twice and floated. Sylvie knelt and touched the marks, from the first to the fourteenth, and then the smooth wood after them.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "要不要刻？你有劍。",
+      "en": "Will you cut one? You have a sword.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "不行。要自己刻，才算回來。",
+      "en": "No. It only counts if they cut it themselves.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "fourteen-trips",
+      "title": "小漁船上刻了十四道",
+      "entry": "灰渡三百一十二人，渡船五趟，小漁船十四趟，剛好一百九十一個位子。有四個人坐過去，又坐回來幫忙。坡上藍色門的那一家讓位讓了四次，每次都說下一趟。船舷上沒有第十五道，因為回來的人才可以刻。埃德把船底的洞補好，船又浮起來了。"
+    }
+  }
+}

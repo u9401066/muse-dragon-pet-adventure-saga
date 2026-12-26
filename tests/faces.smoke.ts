@@ -57,8 +57,8 @@ test('主支線的鎮民、說話者和證人都有對應圖像，進地區時�
       if (o.kind !== 'npc') continue;
       check(PEOPLE[o.name] ?? '', o.name);
       const key = bodyOf(o);
-      // 希爾薇在開場預載，會說話的失名者沿用戰鬥原圖。
-      if (key === 'sylvie' || /-(blank|restored)$/.test(key)) continue;
+      // 希爾薇和小龍在開場預載，會說話的失名者沿用戰鬥原圖。
+      if (key === 'sylvie' || key === 'dragon' || /-(blank|restored)$/.test(key)) continue;
       if (!SHEETS[key] || !zoneSheets([key]).includes(key)) missing.add(o.name + '的地圖立牌');
     }
   }
