@@ -5,7 +5,8 @@ import type { Flow, Told } from '../engine/retell.ts';
 import { faceOf, taleArt } from './art.ts';
 import { foeById, nameOf, type Script } from './content.ts';
 import { Plate } from './Plate.tsx';
-import { DeskContext, named } from './desk.ts';
+import { named } from '../engine/names.ts';
+import { DeskContext } from './desk.ts';
 import { Entry } from './Entry.tsx';
 import { Face } from './Face.tsx';
 
@@ -13,10 +14,10 @@ const paras = (text: string) => text.split('\n\n').map((p, i) => <p key={i} clas
 
 /** 一格旁白或對話，排成小說的一段。同一個人接著說，不重複寫名字 */
 export function Para({ story, id, node, prev, faces = false, children }: { story: Script; id: string; node: Flow; /** 前一格 */ prev?: StoryNode | undefined; /** 名字旁邊放小頭像 */ faces?: boolean; children?: ReactNode }) {
-  const { name: signed } = useContext(DeskContext), art = taleArt(story.id, id), who = node.type === 'line' && !(prev?.type === 'line' && prev.speaker === node.speaker) ? node.speaker : null, name = who && nameOf(who, story.cast);
+  const names = useContext(DeskContext), art = taleArt(story.id, id), who = node.type === 'line' && !(prev?.type === 'line' && prev.speaker === node.speaker) ? node.speaker : null, name = who && nameOf(who, story.cast);
   return <>{art && <Plate src={art} />}
     {who && <p className="speaker">{faces && <Face code={faceOf(who, story.cast)} name={name!} expr={node.type === 'line' ? node.expr : undefined} />}<b>{name}</b></p>}
-    <p className={node.type === 'line' ? 'says' : 'tells'}>{children ?? named(node.text, signed)}</p></>;
+    <p className={node.type === 'line' ? 'says' : 'tells'}>{children ?? named(node.text, names)}</p></>;
 }
 
 function One({ t: { id, node, chosen }, prev, story }: { t: Told; prev?: StoryNode | undefined; story: Script }) {

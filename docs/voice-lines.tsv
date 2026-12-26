@@ -9,6 +9,8 @@ ch-g0-last-line/a05.mp3	pip	What are you looking at? Your book is white, too.
 ch-g0-last-line/a07a.mp3	narrator	You read it out loud. The words stop for a moment. Then they go away again. Now there is only the last line.
 ch-g0-last-line/a07b.mp3	narrator	You read it out loud. The fire gets a little bigger. Nothing else happens. Now there is only the last line.
 ch-g0-last-line/a08.mp3	narrator	You read the last line. The words turn black and bright. Then, from deep under the ground, you hear it: crack!
+ch-g0-last-line/a08b.mp3	narrator	Then you hear a very small voice. It comes from under the floor, and nobody else can hear it. “Who is reading?” it asks. “What is your name?”
+ch-g0-last-line/a08d.mp3	narrator	You get down under your desk, put your face on the cold floor, and tell it very softly. For a moment, nothing happens. Then you hear it again, and this time it is louder: crack!
 ch-g0-last-line/a09.mp3	pip	What was that? It sounds like an egg.
 ch-g0-last-line/a10.mp3	teacher	It came from the tower. What did you read, child? I cannot see any words on that page.
 ch-g0-last-line/b00.mp3	narrator	The tower door is open, but the knight is gone. There is a piece of white eggshell on the ground. Then another, and another. They go into the empty castle.
@@ -23,6 +25,7 @@ ch-g0-last-line/b01h.mp3	narrator	You read the whole page. It does not say. Mayb
 ch-g0-last-line/b01i.mp3	narrator	Crack, crack, crack. Nobody is on the chair. But something is under it! The knight steps in front of you.
 ch-g0-last-line/b02.mp3	sylvie	That is what I ran after. It came from under the tower. Stay behind me. Do not run.
 ch-g0-last-line/b03.mp3	narrator	It runs out and hides under her red cape. Then a small head comes out. It is a baby dragon! There is a piece of egg on its head. It runs to you.
+ch-g0-last-line/b03b.mp3	narrator	It looks up, opens its mouth, and says your name. It is right! You only said it once, very softly, under your desk.
 ch-g0-last-line/b04.mp3	dragon	It is you! You woke me up!
 ch-g0-last-line/b05.mp3	sylvie	I stand at that door every day. I never knew there was an egg. May I see your book?
 ch-g0-last-line/b06.mp3	narrator	You show her the last line. She looks at it for a long time. Then she shakes her head.
@@ -32,6 +35,10 @@ ch-g0-last-line/b08b.mp3	sylvie	I see white paper. You two see words. So the wor
 ch-g0-last-line/b09.mp3	sylvie	Old books tell of people like you. They can read words that nobody else can see.
 ch-g0-last-line/b11a.mp3	sylvie	Then we will learn on the way. I will walk slowly.
 ch-g0-last-line/b11b.mp3	sylvie	When it shakes that egg off its head, we will go.
+ch-g0-last-line/b11c.mp3	narrator	The dragon shakes its head, and the egg flies off. It runs after it, behind the tall chair, and you cannot see it any more. You can only hear small feet, far away.
+ch-g0-last-line/b11d.mp3	sylvie	Oh, no. How do I call it back? You woke it up, so you should give it a name.
+ch-g0-last-line/b11g.mp3	narrator	The feet stop. A small head looks out from behind the chair. The dragon runs back to you, falls over its own tail, gets up, and runs again. Bump! It is at your knee.
+ch-g0-last-line/b11h.mp3	dragon	Is that me? Did you call me? Say it again!
 ch-g0-last-line/b12.mp3	narrator	She cuts a piece from her cape and makes a small one for the dragon. Then she gives you a notebook.
 ch-g0-last-line/b13.mp3	sylvie	My name is Sylvie. I want to go out, too. Maybe somebody knows who I bow to. But first, we must ask your teacher and your family.
 ch-g0-last-line/d01.mp3	narrator	Your father stands in front of the candle shop. He comes here every day. Today he only looks up at the sign.
@@ -12226,6 +12233,21 @@ m7-nine-oclock/a22.mp3	narrator	Nobody speaks. He moves the strip until it fits.
 m7-nine-oclock/a23.mp3	narrator	Cyrus is the last. His cut is perfectly straight. He stands there with it until the clock strikes a quarter to nine. Then he puts it down, corner to corner.
 m7-nine-oclock/a24.mp3	cyrus	It is the best cut I ever made.
 m7-nine-oclock/a25.mp3	narrator	He puts his hands back into his sleeves. Five strips lie around one white page. You look at it, and you feel that it is looking at you.
+m7-nine-oclock/n01.mp3	narrator	It is not nine yet. Nora takes out a small piece of paper and writes down the name of everyone in the room. “If you forget who you are,” she says, “somebody can read it and call you.”
+m7-nine-oclock/n02.mp3	narrator	She goes all around the room. At the east window, she stops. The dragon has put its head in, with its chin on the sill. It is waiting for her to ask.
+m7-nine-oclock/n03.mp3	nora	You, too. ... What was the old dragon called? You were in the egg that it left behind. Did it leave you its name?
+m7-nine-oclock/n04.mp3	waiting-man	I read that stone from end to end. There are only two lines. It did not write its own name.
+m7-nine-oclock/n05.mp3	dragon	Then I can't borrow it. ... People on the road call me “little dragon,” or “that dragon there.” I always turn around.
+m7-nine-oclock/n07.mp3	dragon	In Millstone, they call me Circles. I drew one on the street at every house we asked.
+m7-nine-oclock/n09.mp3	dragon	In Three Lamps Harbor, I am Three Fish. ... I only did it once, and they have called me that for four years.
+m7-nine-oclock/n11.mp3	dragon	At the Silent Granary, I am Little Voice. I once asked something important, too softly, and nobody heard. Now, when I open my mouth, they all stop and listen.
+m7-nine-oclock/n12.mp3	narrator	Nora's pen is waiting. “So which one do I write?” The dragon does not answer her. It turns its head to you, and you feel its warm breath on your hand.
+m7-nine-oclock/n13.mp3	dragon	Call me.
+m7-nine-oclock/n14.mp3	narrator	So you call it, not loudly, just the way you do when dinner is ready. Both its ears go up. Outside, its tail hits the wall of the tower. Bump!
+m7-nine-oclock/n15.mp3	dragon	See? It is that one. On the day I came out of the egg, I was behind a big chair, and nobody could find me. Then I was called, and I ran. I fell over, too.
+m7-nine-oclock/n17.mp3	narrator	Nora writes it down and turns the paper around. The dragon looks at it for a long time, with its nose almost in the ink. Everyone in the room reads the name softly, even Cyrus.
+m7-nine-oclock/n18.mp3	dragon	The wind will be strong tonight. If you call and I don't turn around, call again. Three times. That is what it took me, that day with you.
+m7-nine-oclock/n19.mp3	dragon	The wind will be strong tonight. If you want me, call loudly, all right?
 m7-nine-oclock/b01.mp3	narrator	The wind comes in everywhere, and the pages keep turning. There is a circle of people around the table. The dragon has put its head through the window.
 m7-nine-oclock/b02.mp3	narrator	There are three things on the table. On the left is a new book, very thick. In the middle is an open box with a paper knife in it. On the right is the page with wide margins.
 m7-nine-oclock/b05.mp3	cyrus	I have copied books all my life, and this is the best one. ... You are all tired. If we finish it tonight, nobody will feel any pain tomorrow.

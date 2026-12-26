@@ -13,6 +13,7 @@ import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } 
 import { deepEnough, doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
 import { cursed, FORGE, forgeable, perksOf } from '../engine/gear.ts';
 import { NAME_ROW } from '../engine/duel.ts';
+import { ownName, tidy, UNNAMED } from '../engine/names.ts';
 import { volumeFlag } from '../engine/quest.ts';
 import { AIR_XP, airOf, levelOf, lightsOf, nextStage } from '../engine/growth.ts';
 import { gradeOf, reachAfter } from '../engine/reach.ts';
@@ -74,8 +75,10 @@ export type GameAction =
   | { type: 'time'; mode: TimeMode }
   /** 讀到第幾卷。讀完一卷自動往下；決定下一站和哪些對手標「困難」，與題目深淺無關 */
   | { type: 'grade'; /** 讀到第幾卷；三年級到國一 */ grade: 3 | 4 | 5 | 6 | 7 }
-  /** 把自己的名字簽在書上 */
-  | { type: 'sign'; name: string }
+  /** 把自己的名字簽在書上；first 是第一次報名字，已經有自己的名字就不改 */
+  | { type: 'sign'; name: string; first?: true | undefined }
+  /** 替冒險裡的龍取名字，或換一個 */
+  | { type: 'callDragon'; name: string }
   | { type: 'sound'; on: boolean }
   | { type: 'voice'; on: boolean }
   | { type: 'encounters'; on: boolean }
@@ -439,7 +442,8 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     }
     case 'time': save.settings.time = action.mode; break;
     case 'grade': save.player.grade = action.grade; add(progress.flags, volumeFlag(action.grade)); progress.lighthouses = lightsOf(save); break;
-    case 'sign': { const name = action.name.trim().slice(0, 12); if (name) save.player.name = name; break; }
+    case 'sign': { const name = tidy(action.name); if (name && !(action.first && ownName(save.player.name, UNNAMED.player))) save.player.name = name; break; }
+    case 'callDragon': { const name = tidy(action.name); if (name) save.dragon.name = name; break; }
     case 'voice': save.settings.voice = action.on; break;
     case 'autoSkills': save.settings.autoSkills = action.on; break;
     case 'encounters': save.settings.encounters = action.on; break;

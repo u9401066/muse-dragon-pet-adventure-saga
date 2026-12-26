@@ -115,6 +115,26 @@
       "type": "narration",
       "text": "「還有人讀到這裡，就請把我叫醒。」你才剛念完，那一行字忽然變得又黑又亮。桌上的墨水瓶晃了晃，地底下很深的地方傳來「喀」的一聲。",
       "en": "You read the last line. The words turn black and bright. Then, from deep under the ground, you hear it: crack!",
+      "next": "a08b"
+    },
+    "a08b": {
+      "type": "narration",
+      "text": "你還沒抬起頭，就聽見一個很小很小的聲音，隔著地板，悶悶的，像有人躲在棉被裡說話。同學都在看墨水瓶，沒有一個人轉頭。它問：「是誰在念？你叫什麼名字？」",
+      "en": "Then you hear a very small voice. It comes from under the floor, and nobody else can hear it. “Who is reading?” it asks. “What is your name?”",
+      "next": "a08c"
+    },
+    "a08c": {
+      "type": "write",
+      "prompt": "那個聲音在等你。你要告訴它，你叫什麼名字？",
+      "hint": "寫綽號也可以，不用寫真正的名字。",
+      "keep": "name",
+      "first": true,
+      "next": "a08d"
+    },
+    "a08d": {
+      "type": "narration",
+      "text": "你假裝撿筆，蹲到桌子底下，臉貼著地板，小聲說了。地板涼涼的，過了一下，底下又「喀」了一聲，這次更大聲，連板子上的粉筆都跳了起來。",
+      "en": "You get down under your desk, put your face on the cold floor, and tell it very softly. For a moment, nothing happens. Then you hear it again, and this time it is louder: crack!",
       "next": "a09"
     },
     "a09": {
@@ -221,6 +241,12 @@
       "type": "narration",
       "text": "椅子底下的東西衝了出來，一頭鑽進騎士的披風，又從披風底下探出一顆小小的頭。是一隻小龍！鱗片還是溼的，頭頂黏著一片蛋殼。牠看看騎士，又看看你，忽然跌跌撞撞地跑過來，撞在你的膝蓋上。",
       "en": "It runs out and hides under her red cape. Then a small head comes out. It is a baby dragon! There is a piece of egg on its head. It runs to you.",
+      "next": "b03b"
+    },
+    "b03b": {
+      "type": "narration",
+      "text": "牠抬起頭，張開嘴，第一個叫的就是你的名字。牠叫對了。你嚇了一跳，那個名字，你只在桌子底下說過一次，還說得那麼小聲。",
+      "en": "It looks up, opens its mouth, and says your name. It is right! You only said it once, very softly, under your desk.",
       "next": "b04"
     },
     "b04": {
@@ -293,7 +319,7 @@
       "expr": "gentle",
       "text": "沒關係，我們可以一邊走，一邊認字。遇到不認得的字就停下來，我會等你。",
       "en": "Then we will learn on the way. I will walk slowly.",
-      "next": "b12"
+      "next": "b11c"
     },
     "b11b": {
       "type": "line",
@@ -301,6 +327,46 @@
       "expr": "gentle",
       "text": "等這個小傢伙把頭上的蛋殼弄掉，我們就出發。",
       "en": "When it shakes that egg off its head, we will go.",
+      "next": "b11c"
+    },
+    "b11c": {
+      "type": "narration",
+      "text": "小龍聽見了，用力甩了甩頭，蛋殼飛出去，在地板上一直滾。牠高興得追過去，追到那張很高的椅子後面，就看不見了。大廳好大，只聽得見小小的腳步聲，愈跑愈遠。",
+      "en": "The dragon shakes its head, and the egg flies off. It runs after it, behind the tall chair, and you cannot see it any more. You can only hear small feet, far away.",
+      "next": "b11d"
+    },
+    "b11d": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "糟糕，我不知道要怎麼叫牠回來。牠是你叫醒的，你來替牠取個名字吧。",
+      "en": "Oh, no. How do I call it back? You woke it up, so you should give it a name.",
+      "next": "b11e"
+    },
+    "b11e": {
+      "type": "write",
+      "prompt": "你要叫牠什麼名字？",
+      "hint": "還沒想到，可以先叫牠小傢伙，以後再換。",
+      "keep": "dragon",
+      "next": "b11f"
+    },
+    "b11f": {
+      "type": "narration",
+      "text": "你對著椅子後面大聲喊：「{dragon}！」",
+      "en": "“{dragon}!” you call.",
+      "next": "b11g"
+    },
+    "b11g": {
+      "type": "narration",
+      "text": "腳步聲停了。椅子後面探出一顆小小的頭，牠看見你，馬上跑回來，跑得太快，踩到自己的尾巴，跌了一跤，爬起來又跑，咚的一聲，又撞在你的膝蓋上。",
+      "en": "The feet stop. A small head looks out from behind the chair. The dragon runs back to you, falls over its own tail, gets up, and runs again. Bump! It is at your knee.",
+      "next": "b11h"
+    },
+    "b11h": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "剛剛那個是在叫我嗎？你再叫一次！",
+      "en": "Is that me? Did you call me? Say it again!",
       "next": "b12"
     },
     "b12": {

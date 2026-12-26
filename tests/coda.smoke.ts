@@ -3,7 +3,7 @@ import { silent, storyChapterSchema } from '../src/content/schema.ts';
 import { apply } from '../src/save/actions.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { content, foeById, scriptOf, zoneById } from '../src/ui/content.ts';
-import { named } from '../src/ui/desk.ts';
+import { named } from '../src/engine/names.ts';
 import { rival, type Fight } from '../src/ui/flow.ts';
 import '../src/ui/packs-all.ts';
 import { objectsOf } from '../src/engine/map.ts';
@@ -23,7 +23,7 @@ test('填回名字：字卡一定湊得出答案', () => {
 test('簽名只印在旁白和台詞裡', () => {
   expect(parse({ type: 'narration', text: '牠叫了一聲：「{name}。」' }).success).toBe(true);
   expect(parse({ type: 'order', prompt: '{name}先做什麼？', items: ['一', '二', '三'], explanation: '好' }).success).toBe(false);
-  expect(named('牠叫了一聲：「{name}。」', '小魚')).toBe('牠叫了一聲：「小魚。」');
+  expect(named('牠叫了一聲：「{name}。」', { name: '小魚', dragon: '' })).toBe('牠叫了一聲：「小魚。」');
   const { save } = apply(defaultSave(), { type: 'sign', name: '  小魚 ' }, new Date(), content);
   expect(save.player.name).toBe('小魚');
   expect(apply(save, { type: 'sign', name: '  ' }, new Date(), content).save.player.name).toBe('小魚');

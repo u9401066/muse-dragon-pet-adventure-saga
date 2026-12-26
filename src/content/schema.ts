@@ -222,8 +222,11 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     explanation: z.string().min(1),
     next: z.string().min(1),
   }),
-  /** 自己寫：keep 為 name 是簽名（文本裡的 {name} 會換成它），margin 是寫在書頁邊的一句話，只留在這臺裝置 */
-  z.object({ type: z.literal('write'), prompt: z.string().min(1), hint: z.string().min(1).max(60).optional(), keep: z.enum(['name', 'margin']), next: z.string().min(1) }),
+  /**
+   * 自己寫：keep 為 name 是孩子的名字（文本裡的 {name} 會換成它），dragon 是他給龍取的名字（{dragon}），margin 是寫在書頁邊的一句話，只留在這臺裝置。
+   * first 是第一次報名字，已經有自己的名字就不改
+   */
+  z.object({ type: z.literal('write'), prompt: z.string().min(1), hint: z.string().min(1).max(60).optional(), keep: z.enum(['name', 'dragon', 'margin']), first: z.literal(true).optional(), next: z.string().min(1) }),
   /** 分岔：flag 可用劇情旗標，或「done:<章節或支線 id>」「done:<id>:<結局 id>」 */
   z.object({
     type: z.literal('branch'),
@@ -255,6 +258,9 @@ const storyNodeSchema = z.discriminatedUnion('type', [
 
 export type StoryNode = z.infer<typeof storyNodeSchema>;
 
+/** 要填進名字的地方 */
+const BLANKS = /\{(name|dragon)\}/;
+
 /** 節點參照完整性：next／選項指向不存在的節點就是錯誤（SPEC §2.21） */
 function checkNodes(ch: { nodes: Record<string, StoryNode>; startNode?: string | undefined }, ctx: z.RefinementCtx): void {
   const ids = new Set(Object.keys(ch.nodes)), bad = (message: string, ...path: (string | number)[]) => ctx.addIssue({ code: 'custom', path, message });
@@ -273,7 +279,7 @@ function checkNodes(ch: { nodes: Record<string, StoryNode>; startNode?: string |
       for (const c of wrong) { if (!known.has(c.evidence!)) bad(`找不到證物 ${c.evidence}`, 'nodes', id, 'claims'); if (!c.reply) bad('被指出的那句話需要 reply', 'nodes', id, 'claims'); }
     }
     if (node.type === 'order' && new Set(node.items).size !== node.items.length) bad('排序的項目不可重複', 'nodes', id, 'items');
-    if (node.type !== 'narration' && node.type !== 'line' && JSON.stringify(node).includes('{name}')) bad('{name} 只能寫在旁白和台詞裡', 'nodes', id);
+    if (node.type !== 'narration' && node.type !== 'line' && BLANKS.test(JSON.stringify(node))) bad('{name}、{dragon} 只能寫在旁白和台詞裡', 'nodes', id);
     if (node.type === 'recall') {
       const spare = [...node.tiles], fits = [...node.answer].every((c) => { const i = spare.indexOf(c); if (i >= 0) spare.splice(i, 1); return i >= 0; });
       if (!fits) bad('字卡湊不出答案', 'nodes', id, 'tiles');
@@ -610,8 +616,8 @@ const remarkSchema = z.object({ title: z.string().min(1).max(16), text: z.string
 
 /** 一條一檔 JSON（src/content/quests/<questId>.json）；劇本節點與主線相同 */
 
-/** 不出聲的句子：靜音那一幕的旁白，以及要填進孩子名字的那一句 */
-export const silent = (hush: boolean | undefined, n: { type: string; en?: string | undefined }): boolean => (!!hush && n.type === 'narration') || !!n.en?.includes('{name}');
+/** 不出聲的句子：靜音那一幕的旁白，以及要填進名字的那一句 */
+export const silent = (hush: boolean | undefined, n: { type: string; en?: string | undefined }): boolean => (!!hush && n.type === 'narration') || BLANKS.test(n.en ?? '');
 export const questSchema = z
   .object({
     /** q＝支線；m＝主線第二幕以後，同一個地點的故事接著往下走。後來升成主線的支線，編號照舊是 q */

@@ -376,6 +376,17 @@
             { "who": "dragon", "text": "他刮一次，她也刮一次，兩個人都看得見。" }
           ],
           "note": "同一個碗，裝得尖尖的和刮平的，會差多少？要怎麼做，兩個人量出來才會一樣多？"
+        },
+        {
+          "id": "millstone/called/2",
+          "visit": 2,
+          "spot": "石磨鎮的街上",
+          "area": [5, 7, 4, 3],
+          "needs": ["done:m3-growing-granary"],
+          "lines": [
+            { "who": "road", "text": "掃街的人掃到一個圓圈，繞過去，抬起頭來喊：「圈圈，你回來啦！」" },
+            { "who": "dragon", "text": "下過那麼多次雨，他們還照著描了一遍。" }
+          ]
         }
       ]
     },
@@ -554,6 +565,17 @@
             { "who": "road", "text": "一個孩子在學盛湯，大人的手包著他的手。盛到第三碗，大人鬆開了一根手指。" },
             { "who": "dragon", "text": "我看見了，還有四根沒有放。" }
           ]
+        },
+        {
+          "id": "silent-granary/called/2",
+          "visit": 2,
+          "spot": "大廳裡",
+          "area": [6, 7, 4, 4],
+          "needs": ["done:m5-count-together"],
+          "lines": [
+            { "who": "road", "text": "有人說：「小小聲要講話了。」大廳裡的碗一個一個放下來。" },
+            { "who": "dragon", "text": "我只是要問，湯還有沒有。" }
+          ]
         }
       ]
     },
@@ -719,6 +741,17 @@
           "lines": [
             { "who": "sylvie", "text": "昨天擦燈的人手上包著布，今天有人幫他擦。" },
             { "who": "dragon", "text": "他的木夾子還夾在繩子上。大家說，那個位子是他的。" }
+          ]
+        },
+        {
+          "id": "three-lamps-harbor/called/2",
+          "visit": 2,
+          "spot": "晒魚架旁",
+          "area": [12, 9, 4, 2],
+          "needs": ["done:m3-lamps-by-turns"],
+          "lines": [
+            { "who": "road", "text": "賣魚的人看見小龍，先把籃子抱起來，才喊：「三條魚，吃飽了沒有？」" },
+            { "who": "dragon", "text": "我那次只是找地方坐。魚剛好也在籃子裡。" }
           ]
         }
       ]

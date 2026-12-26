@@ -1,6 +1,7 @@
-/** 最後一卷的兩件事：把缺的名字填回去，還有自己寫一句（docs/main-g7.md） */
+/** 孩子自己動手寫的幾格：填回缺的名字、報名字、替龍取名字，還有在頁邊寫一句（docs/main-g7.md） */
 import { useContext, useState, type ReactNode } from 'react';
 import type { StoryNode } from '../content/schema.ts';
+import { NAME_MAX, ownName, UNNAMED } from '../engine/names.ts';
 import { DeskContext } from './desk.ts';
 import { margin } from './storage.ts';
 
@@ -30,18 +31,50 @@ export function Recall({ node, back, onDone }: { node: Node<'recall'>; back?: Re
   );
 }
 
-/** 簽名，或在書頁邊寫一句話。那句話不進存檔，也不會傳出去 */
-export function Write({ node, back, onDone }: { node: Node<'write'>; back?: ReactNode; onDone: () => void }) {
-  const { sign } = useContext(DeskContext), name = node.keep === 'name', [text, setText] = useState(() => (name ? '' : margin.read()));
-  const done = () => { if (name) sign(text); else margin.write(text.trim()); onDone(); };
+type Writing = { node: Node<'write'>; back?: ReactNode; onDone: () => void };
+export const Write = (p: Writing) => (p.node.keep === 'name' ? <Sign {...p} /> : p.node.keep === 'dragon' ? <Christen {...p} /> : <Margin {...p} />);
+
+export const NameLine = ({ label, text, onText, empty }: { label: string; text: string; onText: (text: string) => void; empty: string }) => <input value={text} maxLength={NAME_MAX} autoComplete="off" aria-label={label} placeholder={empty} onChange={(e) => onText(e.target.value)} />;
+
+/** 孩子的名字。第一次是小聲告訴蛋裡的聲音，後來是親手簽在輪值表上；簽的時候不替他填 */
+function Sign({ node, back, onDone }: Writing) {
+  const { name, sign } = useContext(DeskContext), [text, setText] = useState(''), known = !!node.first && !!ownName(name, UNNAMED.player);
+  if (known) return <section className="sheet write"><h2 className="ask">{node.prompt}</h2><p className="soft">你從前說過了，它還記得。</p><div className="row">{back}<button type="button" className="go" onClick={onDone}>繼續</button></div></section>;
   return (
     <section className="sheet write">
       <h2 className="ask">{node.prompt}</h2>
       {node.hint && <p className="soft">{node.hint}</p>}
-      {name ? <input value={text} maxLength={12} autoComplete="off" aria-label="你的名字" placeholder="綽號也可以" onChange={(e) => setText(e.target.value)} />
-        : <textarea value={text} maxLength={120} rows={4} aria-label="寫在頁邊的話" onChange={(e) => setText(e.target.value)} />}
-      <p className="soft">{name ? '名字只會印在這本書裡。' : '這句話只留在這臺裝置上，不會傳給別人。'}</p>
-      <div className="row">{back}<button type="button" className="go" disabled={name && !text.trim()} onClick={done}>{name || text.trim() ? '寫好了' : '先空著'}</button></div>
+      <NameLine label="你的名字" text={text} onText={setText} empty={node.first ? '你想讓它怎麼叫你' : '綽號也可以'} />
+      <p className="soft">名字只會留在這本書裡。</p>
+      <div className="row">{back}<button type="button" className="go" disabled={!text.trim()} onClick={() => { sign(text, node.first); onDone(); }}>{node.first ? '小聲說' : '寫好了'}</button></div>
+    </section>
+  );
+}
+
+/** 替龍取名字。取過的先放在格子裡，可以照舊，也可以改 */
+function Christen({ node, back, onDone }: Writing) {
+  const { dragon, callDragon } = useContext(DeskContext), had = ownName(dragon, UNNAMED.dragon), [text, setText] = useState(had);
+  return (
+    <section className="sheet write">
+      <h2 className="ask">{node.prompt}</h2>
+      {node.hint && <p className="soft">{node.hint}</p>}
+      <NameLine label="龍的名字" text={text} onText={setText} empty="你想怎麼叫牠" />
+      {!had && <p><button type="button" className="quiet" onClick={onDone}>先叫{UNNAMED.dragon}</button></p>}
+      <div className="row">{back}<button type="button" className="go" disabled={!text.trim()} onClick={() => { if (text.trim() !== dragon) callDragon(text); onDone(); }}>就叫這個</button></div>
+    </section>
+  );
+}
+
+/** 在書頁邊寫一句話。不進存檔，也不會傳出去 */
+function Margin({ node, back, onDone }: Writing) {
+  const [text, setText] = useState(() => margin.read());
+  return (
+    <section className="sheet write">
+      <h2 className="ask">{node.prompt}</h2>
+      {node.hint && <p className="soft">{node.hint}</p>}
+      <textarea value={text} maxLength={120} rows={4} aria-label="寫在頁邊的話" onChange={(e) => setText(e.target.value)} />
+      <p className="soft">這句話只留在這臺裝置上，不會傳給別人。</p>
+      <div className="row">{back}<button type="button" className="go" onClick={() => { margin.write(text.trim()); onDone(); }}>{text.trim() ? '寫好了' : '先空著'}</button></div>
     </section>
   );
 }

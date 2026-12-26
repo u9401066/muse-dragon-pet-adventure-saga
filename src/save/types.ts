@@ -6,6 +6,7 @@
  * version 遞增必附遷移函數與 smoke test，舊存檔不得遺失。
  */
 
+import { UNNAMED } from '../engine/names.ts';
 import { reachFrom } from '../engine/reach.ts';
 import type { Breath } from '../engine/breath.ts';
 
@@ -139,6 +140,8 @@ export interface SaveData {
     lastAction: string; // 最近行為台詞
     actionCount: number;
   };
+  /** 龍巢那一隻。名字和冒險裡的龍分開；空的就是還沒取（docs/dragon-lineage.md 第 8 節） */
+  pet: { name: string };
   /** 希爾薇成長（工作線加成，SPEC §2.6） */
   sylvie: { knightXp: number; battleXp: number; level: number; skills: string[] };
   progress: {
@@ -227,7 +230,7 @@ export interface SaveData {
 }
 
 /** 新手存檔預設值（dev-saves/newbie.json 與此對齊） */
-export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date = new Date()): SaveData {
+export function defaultSave(playerName: string = UNNAMED.player, grade: Grade = 3, at: Date = new Date()): SaveData {
   const subjects = Object.fromEntries(
     SUBJECTS.map((s) => [s, { answered: 0, correct: 0, mastery: 0, reach: reachFrom(grade, { answered: 0, correct: 0 }), unitsDone: [] }]),
   ) as unknown as Record<Subject, SubjectProgress>;
@@ -236,7 +239,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
     version: 3,
     player: { name: playerName, grade, coins: 50, mapPos: null },
     dragon: {
-      name: '小傢伙',
+      name: UNNAMED.dragon,
       stage: 'hatchling',
       look: 'silver',
       breaths: [], essence: {}, hearts: {}, forms: [], arts: [],
@@ -250,6 +253,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       lastAction: '剛醒來，眨了眨眼',
       actionCount: 0,
     },
+    pet: { name: '' },
     sylvie: { knightXp: 0, battleXp: 0, level: 1, skills: [] },
     progress: {
       subjects,

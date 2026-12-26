@@ -315,7 +315,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const walkTo = (to: readonly [number, number]) => { if (!world!.kingdomScene.walkTo(to)) tell('這裡沒有路通往那邊'); };
   useEffect(() => { const to = bound.current; if (free && to && where === 'kingdom') { bound.current = null; walkTo(to); } }, [free, where]);
   useEffect(() => { const id = errand.current; if (free && id) { errand.current = null; world!.zoneScene.guideTo(id, true); } }, [free]);
-  const desk: Desk = { size: save?.settings.text ?? 'medium', resize: (size) => act({ type: 'text', size }), pace: save?.settings.pace ?? 'line', repace: (pace) => act({ type: 'pace', pace }), name: save?.player.name ?? '', sign: (name) => act({ type: 'sign', name }), markOf: (key) => book.current!.save.progress.marks[key], mark: (key, mark) => act({ type: 'bookmark', key, mark }) };
+  const desk: Desk = { size: save?.settings.text ?? 'medium', resize: (size) => act({ type: 'text', size }), pace: save?.settings.pace ?? 'line', repace: (pace) => act({ type: 'pace', pace }), name: save?.player.name ?? '', sign: (name, first) => act({ type: 'sign', name, ...(first && { first }) }), dragon: save?.dragon.name ?? '', callDragon: (name) => act({ type: 'callDragon', name }), markOf: (key) => book.current!.save.progress.marks[key], mark: (key, mark) => act({ type: 'bookmark', key, mark }) };
   const unread = aims?.unread, turnPage = aims?.turn;
   // 一卷讀完，翻到下一卷：對手和文章都跟著難一點。設定裡隨時改得回來
   useEffect(() => { if (free && !unread && turnPage) regrade(turnPage as 3 | 4 | 5 | 6 | 7); }, [free, unread, turnPage]);
