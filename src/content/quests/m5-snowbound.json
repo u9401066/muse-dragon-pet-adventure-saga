@@ -910,8 +910,8 @@
     "d08": {
       "type": "line",
       "speaker": "bart",
-      "text": "入來坐！站在那裡做什麼，快進來烤火。……你們從下面來，知不知道路什麼時候會通？",
-      "en": "Come in and sit down! Come and get warm. Now tell me, when will the road be open?",
+      "text": "入來坐！站在那裡做什麼？快進來烤火。……你們從下面來，知不知道路什麼時候會通？",
+      "en": "Come in and sit down! Why are you standing there? Get warm by the fire. Now tell me, when will the road be open?",
       "next": "d09"
     },
     "d09": {

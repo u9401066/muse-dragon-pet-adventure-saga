@@ -2713,7 +2713,7 @@ m5-snowbound/d05.mp3	smith	We are all fine. But our legs do not want to know us 
 m5-snowbound/d05b.mp3	smith	Oh, it is you! You stayed at our mine last fall and washed our dishes. You are taller now!
 m5-snowbound/d06.mp3	narrator	Mira's father works at the mine, too. She runs over with her lamp and looks at every face. He is not there. Dirk sits down in front of her.
 m5-snowbound/d07.mp3	smith	Your father did not come this way. He is safe.
-m5-snowbound/d08.mp3	bart	Come in and sit down! Come and get warm. Now tell me, when will the road be open?
+m5-snowbound/d08.mp3	bart	Come in and sit down! Why are you standing there? Get warm by the fire. Now tell me, when will the road be open?
 m5-snowbound/d09.mp3	smith	The men below are digging their way up. They can clear two turns a day, and there are twelve more turns.
 m5-snowbound/d10.mp3	narrator	Six days! Becky counts the six new people. Then she turns and looks at the board on the wall. It says "four days."
 m5-snowbound/d11.mp3	innkeeper	He wrote four days! First he said five, then four, and now we have to wait six! He is lying to us!
@@ -5105,15 +5105,15 @@ q5-hound-finds-home/d07.mp3	cairn-man	Every hill with a road has my stones. Only
 q5-kole-went-east/a01.mp3	narrator	Bart put three bowls by the fire. The third one was upside down, and it was covered with dust. He cleaned it and put it back.
 q5-kole-went-east/a02.mp3	bart	That is Cole's bowl. He guarded this door for nine years. When the last bag left, he went east.
 q5-kole-went-east/a03.mp3	sylvie	Did you hear from him after that?
-q5-kole-went-east/a04.mp3	bart	No. He never came back in sixteen years. I think he is still angry with me.
+q5-kole-went-east/a04.mp3	bart	No. He never came back before this year. Then he came, and he left without any soup. I think he is still angry with me.
 q5-kole-went-east/a05.mp3	bart	Every year, I go down for salt when the first snow falls. I ask everyone, but nobody has seen him.
 q5-kole-went-east/a06.mp3	narrator	He pointed at an old stone seat inside the gate. He said that nobody had used it for sixteen years.
 q5-kole-went-east/b01.mp3	narrator	There was no dust on the seat. Someone had made sixteen marks on its side. Fifteen were dark, but the last one was still white.
-q5-kole-went-east/b02.mp3	sylvie	Someone was here, and it was only a few days ago.
-q5-kole-went-east/b03.mp3	mira	An old man made them, but I do not know his name. He comes on the night of the first snow.
+q5-kole-went-east/b02.mp3	sylvie	Look, the old lines are darker. He did not make them all in one day. He made one every year!
+q5-kole-went-east/b03.mp3	mira	I saw him three times, always on the night of the first snow. I did not know that he was Cole.
 q5-kole-went-east/b04.mp3	mira	He asked me, "Is the next guard here?" I said no. He said, "Then I will stand a little longer."
 q5-kole-went-east/b04b.mp3	mira	I did not go near him. Lord Glenn was inside with his lamp, and he could hear me.
-q5-kole-went-east/b05.mp3	dragon	Bart said never, but you saw him three times. And you are both telling the truth.
+q5-kole-went-east/b05.mp3	dragon	Bart said once, but you saw him three times. And you are both telling the truth.
 q5-kole-went-east/b06.mp3	mira	Bart always goes down for salt on that day. Look, the footprints are still in the ice. They go east.
 q5-kole-went-east/c01.mp3	narrator	The footprints stopped at a narrow road. The wind was so strong that no snow stayed there. The sign had no words on it.
 q5-kole-went-east/c02.mp3	sylvie	This road is not on any map. Nobody gave it a name.
@@ -5122,29 +5122,30 @@ q5-kole-went-east/c04.mp3	dragon	Whose sleeve?
 q5-kole-went-east/c05.mp3	sylvie	Only one guard has stood here for him. Let's go back inside.
 q5-kole-went-east/d01.mp3	narrator	The straw knight slowly lifted his left arm. Inside the sleeve, there were sixteen notes. Cole had written one every year.
 q5-kole-went-east/d02.mp3	dragon	He remembers now. One night every year, two cold hands touched his sleeve.
-q5-kole-went-east/d03.mp3	sylvie	Bart said he never came back. But here are sixteen notes, one for each year. What went wrong?
+q5-kole-went-east/d03.mp3	sylvie	Bart said he came back only once. But here are sixteen notes, one for each year. What went wrong?
 q5-kole-went-east/d04.mp3	sylvie	Let's take the notes to the fire. We will read them to Bart and hear his side.
 q5-kole-went-east/e01.mp3	narrator	Bart saw the notes in your hands, but he did not take them. "Wait," he said. "Let me remember that winter first."
 q5-kole-went-east/e03.mp3	bart	If you meet him in the east, please tell him this for me. The soup is salty enough now.
 q5-kole-went-east/e04.mp3	sylvie	I will tell him. I will also tell him that someone is at the door tonight.
 q5-kole-went-east/e05.mp3	narrator	In the morning, Bart cut some words into the empty sign. "Cole, the fire is hot. Eat first, and then change the guard."
 q5-miras-lamp/a01.mp3	narrator	Mira broke a piece of straw into two, and then into four. Her little lamp was clean, but it was not lit.
-q5-miras-lamp/a02.mp3	mira	My father works in a mine, so I stay with Bart every winter. A donkey cart carries our basket.
+q5-miras-lamp/a02.mp3	mira	I only came here in winter before. This year, Lord Glenn asked me to stay and learn to cook. A donkey cart carries our basket.
 q5-miras-lamp/a03.mp3	mira	I put five letters in the basket. It always came back, but he never wrote to me.
+q5-miras-lamp/a03b.mp3	narrator	You knew that her father could not read. Mira did not seem to know. He should tell her himself, so you said nothing.
 q5-miras-lamp/a04.mp3	sylvie	Was the basket empty when it came back?
 q5-miras-lamp/a05.mp3	mira	Sometimes there were stones in it. I left them over there. Last time, I sent the basket back with nothing inside.
 q5-miras-lamp/b01.mp3	narrator	There were four things on a box. There were two stones, a new wick, and a wooden bowl. One place was empty.
 q5-miras-lamp/b02.mp3	sylvie	She said she did not care, but there is no dust on them.
 q5-miras-lamp/b03.mp3	narrator	The bowl was not straight, but the inside was very smooth. Someone had worked on it for a long time.
 q5-miras-lamp/b04.mp3	dragon	There is a man near the road sign. His boots smell like this bowl.
-q5-miras-lamp/c01.mp3	narrator	A tall man stood by the sign with an empty basket. He took three steps up the road, and then he went back two.
-q5-miras-lamp/c02.mp3	man	Did you come from the top? Tell me something. Do these words say that there is a ghost?
+q5-miras-lamp/c01.mp3	narrator	A tall man stood by the sign with an empty basket. He took three steps, and then he went back two. It was Mira's father!
+q5-miras-lamp/c02.mp3	man	It is you! Thank you for the red socks. Tell me something. Do these words say that there is a ghost?
 q5-miras-lamp/c03.mp3	dragon	They say, "Someone is here. Please knock."
 q5-miras-lamp/c04.mp3	narrator	His ears turned red. Then he took five letters out of his coat. They looked old because he had opened them many times.
-q5-miras-lamp/c05.mp3	man	I am Torben, and my daughter wrote these. The basket came back empty, so I walked here. I think she is angry with me.
-q5-miras-lamp/c06.mp3	man	I know she asked me five times. But I do not know what she asked. Please read them to me, and read quietly.
+q5-miras-lamp/c05.mp3	man	Mira wrote all of these. The last basket came back empty, so I walked here. I think she is angry with me.
+q5-miras-lamp/c06.mp3	man	I know she asked me five times. I told her that I would read them myself, but I cannot. Please read them to me, and read quietly.
 q5-miras-lamp/c07.mp3	narrator	Torben touched the bowl in the picture. There were three lines over it. "So that is steam," he said. "I thought it was a mistake."
-q5-miras-lamp/c08.mp3	man	She asked when I was coming home. I gave her an empty bowl. Please listen first. I will answer her again.
+q5-miras-lamp/c08.mp3	man	She asked when I would come and eat with her. I gave her an empty bowl. Please listen first. I will answer her again.
 q5-miras-lamp/c10a.mp3	narrator	He talked, and you wrote until two pages were full. Then he took the pen and drew a bowl of hot soup.
 q5-miras-lamp/c10b.mp3	narrator	You showed him one word, and he copied it slowly. Then he drew a star, a lamp, a leaf, and a bowl.
 q5-miras-lamp/c11.mp3	man	Please take it to her first. I will wait here. If she is still angry, I will leave the basket and go.
