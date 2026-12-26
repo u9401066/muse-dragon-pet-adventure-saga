@@ -146,6 +146,9 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node: 
   const [claim, setClaim] = useState<number | null>(null), [solved, setSolved] = useState<number[]>([]), [fine, setFine] = useState<number[]>([]);
   const [says, setSays] = useState<{ text: string; hit: boolean } | null>(null), misses = useRef(0), records = useRef<HTMLHeadingElement>(null), top = useRef<HTMLDivElement>(null);
   const all = node.claims.filter((c) => c.evidence).length, left = all - solved.length, name = nameOf(node.speaker, cast), stance = STANCE[node.speaker];
+  const code = faceOf(node.speaker, cast);
+  const thinking = (code === 'maree' || code === 'rhodes') && !node.unmoved && solved.length > 0;
+  const expression = thinking ? (left === 0 ? 'exposed' : 'weary') : 'neutral';
   const pick = (i: number) => { setSays(null); setClaim(i === claim ? null : i); if (i !== claim) requestAnimationFrame(() => records.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
   const show = (id: string) => {
     if (claim === null) { setSays({ hit: false, text: `先從上面點一句${name}說的話，再拿這張紀錄來比。` }); return; }
@@ -159,7 +162,7 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node: 
   };
   return (
     <section className="sheet testify">
-      <div className="witness">{!stance && <Face code={faceOf(node.speaker, cast)} name={name} />}<p className="count">{name}說的話　{node.unmoved ? (left > 0 ? `能問他的有 ${all} 句，問了 ${solved.length} 句` : '你想問的都問完了') : left > 0 ? `說錯 ${all} 句，找到 ${solved.length} 句` : '說錯的都找到了'}</p></div>
+      <div className="witness">{!stance && <Face code={code} name={name} expr={expression} />}<p className="count">{name}說的話　{node.unmoved ? (left > 0 ? `能問他的有 ${all} 句，問了 ${solved.length} 句` : '你想問的都問完了') : left > 0 ? `說錯 ${all} 句，找到 ${solved.length} 句` : '說錯的都找到了'}</p></div>
       <div className="scroll"><div ref={top} />
         {!node.unmoved && <TowerReply speaker={node.speaker} solved={solved.length} total={all} />}
         {stance && <img className="stance" src={left === 0 && !node.unmoved ? stance.yield : stance.stand} alt="" />}

@@ -352,6 +352,25 @@
 | `portraits/hank-neutral.webp` | 漢克（平常） | 870×1024 WebP，透明背景 | 129846 | `a5c1f23a0f40f4c7e18cbb4a7db625ab67022c124c74c0da79b40c282524319e` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十五歲掌鐘人，短灰鬍、厚呢帽與深綠油布外衣，手提防風燈，平常 |
 | `portraits/hank-sad.webp` | 漢克（難過） | 870×1024 WebP，透明背景 | 130008 | `cd7446c899ca4cdb0028e393fde03b5bcba2a2b57dc26f3b9ca764735e207072` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十五歲掌鐘人，短灰鬍、厚呢帽與深綠油布外衣，手提防風燈，難過 |
 | `portraits/hank-surprised.webp` | 漢克（吃驚） | 870×1024 WebP，透明背景 | 132574 | `0ce30f5a034a864a6748905265c0050d38889ac6de3ed222650ccc8aee5a469a` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十五歲掌鐘人，短灰鬍、厚呢帽與深綠油布外衣，手提防風燈，吃驚 |
+| `portraits/elaine-neutral.webp` | 伊蓮對話立繪（平常） | 442×607 WebP，透明背景 | 102264 | `5e180a17128bdd2da38bff89f2a577a350d58b2df5f65982ca86798f5249427c` | 原創，ImageGen、ImageMagick，黃銅星盤、褪色的星圖刺繡與深藍長袍 |
+| `portraits/elaine-weary.webp` | 伊蓮對話立繪（疲倦） | 442×607 WebP，透明背景 | 104988 | `a2753f5c10033c19b18382bad95770a4d8698535b4997f3de697e0359210235f` | 原創，ImageGen、ImageMagick，黃銅星盤、褪色的星圖刺繡與深藍長袍 |
+| `portraits/elaine-exposed.webp` | 伊蓮對話立繪（數到一半，舉著食指） | 442×607 WebP，透明背景 | 104672 | `baf0e536d97b79ee7d43a4df83a0d3a9f3f6702fc5221aa8b53b0c3212352729` | 原創，ImageGen、ImageMagick，黃銅星盤、褪色的星圖刺繡與深藍長袍 |
+| `map/npc-elaine.webp` | 伊蓮地圖立牌（正面） | 512×768 WebP，透明背景 | 11192 | `f56a09e1b92daaeecad13e77ab12a81bba980a05561a233cc0c24003705b485f` | 原創，ImageGen、ImageMagick，黃銅星盤、褪色的星圖刺繡與深藍長袍，1.72 公尺，腳底對齊第 722 像素 |
+| `map/npc-elaine-side.webp` | 伊蓮地圖立牌（右側面） | 512×768 WebP，透明背景 | 9624 | `bb2eaadd0497ef0fa573e636450f18fa87f21b3b8e9268d036b7e68fe5c2f556` | 原創，ImageGen、ImageMagick，黃銅星盤、褪色的星圖刺繡與深藍長袍，1.72 公尺，腳底對齊第 722 像素 |
+| `map/npc-elaine-back.webp` | 伊蓮地圖立牌（背面） | 512×768 WebP，透明背景 | 10296 | `2e8c8547c58400b5bd5c483d2f885eb8d790933b48ae05cd06687b262d85729c` | 原創，ImageGen、ImageMagick，黃銅星盤、褪色的星圖刺繡與深藍長袍，1.72 公尺，腳底對齊第 722 像素 |
+| `portraits/maree-neutral.webp` | 瑪芮對話立繪（平常） | 442×609 WebP，透明背景 | 125540 | `651675e586272c59860d3ed1d45070b373b4276e36fb599ec617b998e3dfa995` | 原創，ImageGen、ImageMagick，海風吹舊的披風、繩結貝扣與鐵提燈 |
+| `portraits/maree-weary.webp` | 瑪芮對話立繪（疲倦） | 442×609 WebP，透明背景 | 124014 | `53aca74b1e030f082d0cb270fee86b3c9d18e081f02eb3f83ca5da4b03f4249d` | 原創，ImageGen、ImageMagick，海風吹舊的披風、繩結貝扣與鐵提燈 |
+| `portraits/maree-exposed.webp` | 瑪芮對話立繪（側耳想起一個聲音） | 442×609 WebP，透明背景 | 121656 | `c23fa17e964a3efe90db9730eeeada90a72c7d93dbb0b8dfc06e90248ed89d28` | 原創，ImageGen、ImageMagick，海風吹舊的披風、繩結貝扣與鐵提燈 |
+| `portraits/maree-lit.webp` | 瑪芮對話立繪（提燈點亮） | 442×609 WebP，透明背景 | 115478 | `f4cbb1afe445ac93e292e510c150e41672c273cc2ab94ac7e3cc3364937f1acf` | 原創，ImageGen、ImageMagick，海風吹舊的披風、繩結貝扣與鐵提燈 |
+| `map/npc-maree.webp` | 瑪芮地圖立牌（正面） | 512×768 WebP，透明背景 | 11816 | `b8cd13d6854cdd2cce8b605563da1698f04349b7c6618d59fae17da59c78a9e1` | 原創，ImageGen、ImageMagick，海風吹舊的披風、繩結貝扣與鐵提燈，1.70 公尺，腳底對齊第 722 像素 |
+| `map/npc-maree-side.webp` | 瑪芮地圖立牌（右側面） | 512×768 WebP，透明背景 | 10026 | `2f8097df43279d732968ab9cce3a6e9304036b28007cd8117843e98a8c4de64f` | 原創，ImageGen、ImageMagick，海風吹舊的披風、繩結貝扣與鐵提燈，1.70 公尺，腳底對齊第 722 像素 |
+| `map/npc-maree-back.webp` | 瑪芮地圖立牌（背面） | 512×768 WebP，透明背景 | 10922 | `61e340e7afc963b53a6b27da2ed0efe66a0968264639fb7cf995dd8b75cc1432` | 原創，ImageGen、ImageMagick，海風吹舊的披風、繩結貝扣與鐵提燈，1.70 公尺，腳底對齊第 722 像素 |
+| `portraits/rhodes-neutral.webp` | 羅德對話立繪（平常） | 442×605 WebP，透明背景 | 95874 | `5fd0828f0d60f0035b51ce04d69cfbe5e2df3b74827851df3ef707639e281e80` | 原創，ImageGen、ImageMagick，左頰舊疤、補過的緋紅披風與舊地圖 |
+| `portraits/rhodes-weary.webp` | 羅德對話立繪（疲倦） | 442×605 WebP，透明背景 | 94978 | `36abf7b8de318ab04e84c05d09a905e6619ea9365723e4781f3b4a5bf68d0bf1` | 原創，ImageGen、ImageMagick，左頰舊疤、補過的緋紅披風與舊地圖 |
+| `portraits/rhodes-exposed.webp` | 羅德對話立繪（看著手上的紙皺起眉頭） | 442×605 WebP，透明背景 | 97254 | `733a222588d6acd25c910f4a16e504a965c722c26c1626c7f5cf93672a6b2e47` | 原創，ImageGen、ImageMagick，左頰舊疤、補過的緋紅披風與舊地圖 |
+| `map/npc-rhodes.webp` | 羅德地圖立牌（正面） | 512×768 WebP，透明背景 | 14166 | `c4df7a062e9ad2176bbe1725f26e590105d4b096918552281d1d64846801dafa` | 原創，ImageGen、ImageMagick，左頰舊疤、補過的緋紅披風與舊地圖，1.88 公尺，腳底對齊第 722 像素 |
+| `map/npc-rhodes-side.webp` | 羅德地圖立牌（右側面） | 512×768 WebP，透明背景 | 10962 | `1ee1ea92e018cef87b3cfe705b8e17f862d98ab07cc1ae8420d041537f96dd8a` | 原創，ImageGen、ImageMagick，左頰舊疤、補過的緋紅披風與舊地圖，1.88 公尺，腳底對齊第 722 像素 |
+| `map/npc-rhodes-back.webp` | 羅德地圖立牌（背面） | 512×768 WebP，透明背景 | 12090 | `244cee2263dbd5f8fb9982e95e6706b56d0e9514da62a42e76a0b1194dbe09f4` | 原創，ImageGen、ImageMagick，左頰舊疤、補過的緋紅披風與舊地圖，1.88 公尺，腳底對齊第 722 像素 |
 | `portraits/glenn-neutral.webp` | 葛蘭（平常） | 893×1024 WebP，透明背景 | 122404 | `ce5e20021732a0ce23f6c7ed5a6099c7606eec9815ac5b445219cf92354f7b7d` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十餘歲的司庫，寬肩、灰鬢、深藍羊毛斗篷、舊鑰匙，雙手捧木碗熱湯，平常 |
 | `portraits/glenn-weary.webp` | 葛蘭（疲倦） | 893×1024 WebP，透明背景 | 123674 | `67dcb6847b156488d06ccd2af311c16fd44e56826bf9d4b0614baa3a1a087aeb` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十餘歲的司庫，寬肩、灰鬢、深藍羊毛斗篷、舊鑰匙，雙手捧木碗熱湯，疲倦 |
 | `portraits/glenn-exposed.webp` | 葛蘭（被問倒） | 893×1024 WebP，透明背景 | 122944 | `03fadc1db93cc2631192101ad9b79bfaaea5f0c06d3bb07a0355bfda3044fc94` | ImageGen、ImageMagick，中古奇幻半身立繪，左上暖色輪廓光，五十餘歲的司庫，寬肩、灰鬢、深藍羊毛斗篷、舊鑰匙，雙手捧木碗熱湯，被問倒 |

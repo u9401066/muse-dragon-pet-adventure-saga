@@ -1,0 +1,47 @@
+diff --git a/src/content/quests/m6-first-hello.json b/src/content/quests/m6-first-hello.json
+index 57c6e718..0910fa90 100644
+--- a/src/content/quests/m6-first-hello.json
++++ b/src/content/quests/m6-first-hello.json
+@@ -781,2 +781,3 @@
+       "speaker": "maree",
++      "expr": "lit",
+       "text": "……要是有人問我呢？",
+diff --git a/src/content/quests/m6-great-wind-chart.json b/src/content/quests/m6-great-wind-chart.json
+index 72b4301f..65735125 100644
+--- a/src/content/quests/m6-great-wind-chart.json
++++ b/src/content/quests/m6-great-wind-chart.json
+@@ -419,2 +419,3 @@
+       "speaker": "elaine",
++      "expr": "exposed",
+       "text": "我知道。我站在樹下，數你們的燈，數到每一盞都進了屋子才走。我想過要喊。我怕我一喊，大家會在黑黑的山坡上跑起來。",
+diff --git a/src/content/quests/m6-who-cried.json b/src/content/quests/m6-who-cried.json
+index f9a69bba..de4965b8 100644
+--- a/src/content/quests/m6-who-cried.json
++++ b/src/content/quests/m6-who-cried.json
+@@ -584,2 +584,3 @@
+       "speaker": "elaine",
++      "expr": "weary",
+       "text": "你看，你告訴我。我晚上要睡覺。",
+diff --git a/src/content/schema.ts b/src/content/schema.ts
+index 73f703d3..f9bd7841 100644
+--- a/src/content/schema.ts
++++ b/src/content/schema.ts
+@@ -93,2 +93,3 @@ export function publishedQuestions(file: QuestionFile): Question[] {
+ export const exprSchema = z.enum([
++  'weary', 'exposed', 'lit',
+   'neutral', 'smile', 'gentle', 'surprised', 'sad', 'determined', 'sleepy', 'hungry', 'excited',
+diff --git a/src/ui/StoryPanel.tsx b/src/ui/StoryPanel.tsx
+index 6c7ad679..05fb858c 100644
+--- a/src/ui/StoryPanel.tsx
++++ b/src/ui/StoryPanel.tsx
+@@ -148,2 +148,5 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node:
+   const all = node.claims.filter((c) => c.evidence).length, left = all - solved.length, name = nameOf(node.speaker, cast), stance = STANCE[node.speaker];
++  const code = faceOf(node.speaker, cast);
++  const thinking = (code === 'maree' || code === 'rhodes') && !node.unmoved && solved.length > 0;
++  const expression = thinking ? (left === 0 ? 'exposed' : 'weary') : 'neutral';
+   const pick = (i: number) => { setSays(null); setClaim(i === claim ? null : i); if (i !== claim) requestAnimationFrame(() => records.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
+@@ -161,3 +164,3 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node:
+     <section className="sheet testify">
+-      <div className="witness">{!stance && <Face code={faceOf(node.speaker, cast)} name={name} />}<p className="count">{name}說的話　{node.unmoved ? (left > 0 ? `能問他的有 ${all} 句，問了 ${solved.length} 句` : '你想問的都問完了') : left > 0 ? `說錯 ${all} 句，找到 ${solved.length} 句` : '說錯的都找到了'}</p></div>
++      <div className="witness">{!stance && <Face code={code} name={name} expr={expression} />}<p className="count">{name}說的話　{node.unmoved ? (left > 0 ? `能問他的有 ${all} 句，問了 ${solved.length} 句` : '你想問的都問完了') : left > 0 ? `說錯 ${all} 句，找到 ${solved.length} 句` : '說錯的都找到了'}</p></div>
+       <div className="scroll"><div ref={top} />

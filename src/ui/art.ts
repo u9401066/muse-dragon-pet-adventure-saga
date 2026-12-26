@@ -6,6 +6,7 @@ import { PORTRAIT, SCENE } from './art-list.ts';
 export const PEOPLE: Readonly<Record<string, string>> = {
   // 小龍沒有跟著走的時候，就躺在鎮上
   小龍: 'dragon',
+  伊蓮: 'elaine', 瑪芮: 'maree',
   // 小站的人（docs/stations.md）
   老西奧: 'st-banyan-market', 朗納: 'st-melon-sandbar', 約拿: 'jonah', 莫伊拉: 'st-long-net-beach', 賣鍋人: 'pot-seller', 奧菲婆婆: 'st-oyster-racks', 葛倫: 'glen', 費南: 'st-spoonbill-marsh', 菈菈: 'lala', 麥斯: 'st-turtle-back-isle', 尼克: 'nick', 傑克: 'st-free-tea', 烤串阿嬤: 'st-lantern-market', 凱西: 'casey',
   // 小站的人（docs/stations.md）

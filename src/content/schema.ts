@@ -91,6 +91,7 @@ export function publishedQuestions(file: QuestionFile): Question[] {
 // ── 電子小說劇本（SPEC §2.21）─────────────────────────────
 
 export const exprSchema = z.enum([
+  'weary', 'exposed', 'lit',
   'neutral', 'smile', 'gentle', 'surprised', 'sad', 'determined', 'sleepy', 'hungry', 'excited',
 ]);
 
