@@ -434,8 +434,8 @@
     },
     "c04": {
       "type": "narration",
-      "text": "希爾薇蹲下來，從背袋最底下拿出一張摺了兩年的紙，紙上沾著乾掉的泥。那是你們第一天出門的時候撿到的。她把紙遞給莫里，莫里的嘴巴張開了。",
-      "en": "Sylvie takes out an old paper with dry mud on it. You found it on your very first day. When Mori sees it, his mouth falls open.",
+      "text": "希爾薇從背袋最底下拿出一張摺了兩年的紙，那是你們第一天出門撿到的。最後兩條本來蓋在泥巴底下，現在泥乾了，一剝就掉，也看得見了。她遞給莫里，莫里的嘴巴張開了。",
+      "en": "Sylvie takes out an old paper. You found it on your very first day. The mud on it is dry now, so you can read the last two rules, too. When Mori sees it, his mouth falls open.",
       "next": "c05"
     },
     "c05": {
