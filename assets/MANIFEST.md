@@ -469,6 +469,11 @@
 | `map/rock-b.webp` | 岩石乙 | 280×232 WebP，透明背景 | 9676 | `91496e6aab09cfa5e2d0b76975e12bbb4a3629ede8ea594cf3ee18ce3efbba41` | ImageGen、ImageMagick，中古歐洲奇幻，稜角岩塊與一線白色石英，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `map/cliff.webp` | 山壁 | 316×268 WebP，透明背景 | 15584 | `3253ee3287011b7f7a98d10e3e7e9f11fbdda73c0bef8e758e55264267e647b6` | ImageGen、ImageMagick，中古歐洲奇幻，直立陡峭灰色岩層，崖頂草皮，大色塊明暗、深色輪廓，光從左上來，無地面投影 |
 | `battle/three-lamps-harbor.webp` | 三燈港戰鬥背景 | 1600×900 WebP | 279148 | `391003984a840c3a2c58451f77500a07bc381387432c4ec3f72a42f194de8d85` | ImageGen、ImageMagick，霧中的黃昏石棧橋，兩燈亮、一燈熄，漁網與木箱置於邊緣，中央留空 |
+| `battle/seven-wells.webp` | 七井礦場，雪中井架與層層山城 | 1600×900 WebP | 315214 | `1068482d42b4d3bde4619f043625a6b0c9be49283305349a9897ef198287ccf9` | ImageGen 原創、ImageMagick 製版，四年級戰鬥背景。 |
+| `battle/evening-bell.webp` | 晚鐘號，夜海藍光和甲板信號燈 | 1600×900 WebP | 306018 | `4a9ffbab790714710d253ebcbd94cb292a4dd041247bd466ee83476f3e425c8a` | ImageGen 原創、ImageMagick 製版，四年級戰鬥背景。 |
+| `battle/parchment-mill.webp` | 羊皮紙坊，溪谷水輪與透光紙架 | 1600×900 WebP | 313532 | `725a0e608f49e328167117c764b14cca6704134905aade034c6e723b65a1e127` | ImageGen 原創、ImageMagick 製版，四年級戰鬥背景。 |
+| `battle/cloud-pasture.webp` | 雲上牧場，高山草坡與雲海 | 1600×900 WebP | 342764 | `3f34b1ae4960a05a3dd02e761321600f5eb32b0066478a617bc5f748b0f566fe` | ImageGen 原創、ImageMagick 製版，四年級戰鬥背景。 |
+| `battle/old-ferry.webp` | 舊渡口，枯水河床與斷纜 | 1600×900 WebP | 311280 | `ead47ede5a7fa39f70f56eb34145fa47fdb99626728b6488487aa14d80c2cf8a` | ImageGen 原創、ImageMagick 製版，四年級戰鬥背景。 |
 | `battle/thunder-cliff.webp` | 雷痕崖戰鬥背景 | 1600×900 WebP | 325792 | `5c6844bbadd852f4dfd1985e589a5632691cd85c483a98fb51b4260b44a7cec0` | ImageGen、ImageMagick，暴風前的高原，東歪的樹與石堆路標，遠方雲下閃過一道細光 |
 | `map/prop-bin.webp` | 穀窖的空倉格 | 576×516 WebP，透明背景 | 73748 | `ff78fa575f12c5c7247e935f6e6674768cce3803fab96723327e459da9a0a2b5` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，圓木空倉與石檻，正中有鐵環活板 |
 | `map/prop-stone-wall.webp` | 兩兄弟的石牆 | 384×152 WebP，透明背景 | 20306 | `7204e0f14536c52e86ba4d27159dc49b54f451ef27c3df952f5c500d9ff8908a` | ImageGen、ImageMagick，小地圖戶外立牌，略俯視、左上光、無地面投影，交錯乾砌的石塊，頂端用扁石壓平 |
