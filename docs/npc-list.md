@@ -4571,6 +4571,15 @@
 ### 康拉的媽媽 `conrad-mother`（蓮娜）、康拉的爸爸 `conrad-father`（羅伊）
 康拉和裴兒的爸媽。蓮娜停在三十六歲，淡金色長辮子盤起來，圍裙上別著針線，煮梨子湯不放糖，說話很少；羅伊三十八歲，編木桶的繩圈，手上永遠纏著麻繩。地圖上蓮娜先借用 `woman`，羅伊不放立牌。
 
+### 露西 `bell-rider`
+三燈港跑腿的騎手，〈霧鐘那天沒有響〉騎了兩天的馬來送信。十九歲，女，1.63 公尺。馬叫麵粉。
+- 臉與髮：曬黑的瘦臉，黑色短髮用布條往後綁，嘴唇凍裂
+- 衣著：深藍水手短外套，磨白的皮褲，長靴沾滿泥
+- 隨身物：馬鞭插在腰帶後面，懷裡一封皺掉的信
+- 姿態與脾氣：先顧馬再顧自己；講話快，愛拿東西敲給人聽
+- 地圖：先借用 `sailor`
+- 外觀：`a nineteen-year-old medieval harbor messenger girl, lean tanned face, short black hair tied back with a cloth strip, dark blue sailor jacket, worn leather riding trousers, muddy tall boots, a crumpled letter in her hand`
+
 ### 雅各 `jacob`
 〈兩個人說得一樣〉起。晚梨村的老先生，賽勒斯那一夜叫出來的三十九個人之一。七十二歲，男，1.66 公尺。
 - 臉與髮：乾瘦的臉，大耳朵，白色長眉毛，頭上戴扁帽

@@ -58,6 +58,7 @@ import m5UnlitHill from './m5-unlit-hill.json';
 import m7BlankSlips from './m7-blank-slips.json';
 import m7BootCircles from './m7-boot-circles.json';
 import m7CountYourselves from './m7-count-yourselves.json';
+import m7FogBellSilent from './m7-fog-bell-silent.json';
 import m7HalfName from './m7-half-name.json';
 import m7LittleBoats from './m7-little-boats.json';
 import m7WroteAlone from './m7-wrote-alone.json';
@@ -310,6 +311,7 @@ export const files: readonly unknown[] = [
   m7BlankSlips,
   m7BootCircles,
   m7CountYourselves,
+  m7FogBellSilent,
   m7HalfName,
   m7LittleBoats,
   m7WroteAlone,

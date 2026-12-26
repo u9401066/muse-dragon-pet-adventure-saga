@@ -1,0 +1,755 @@
+{
+  "questId": "m7-fog-bell-silent",
+  "title": "霧鐘那天沒有響",
+  "curriculum": [
+    "英 Ae-IV-6",
+    "自 La-IV-1",
+    "社 地Ab-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 6,
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "小龍",
+  "note": "大家都說龍記得牢，排著隊請小龍幫忙記名字。牠每一個都說好。這幾天，牠碗裡的焦麵包邊都沒有吃。",
+  "needs": [
+    "done:m7-half-name"
+  ],
+  "cast": {
+    "bell-rider": "露西",
+    "pia": "皮亞",
+    "jacob": "雅各",
+    "opal": "歐珀",
+    "molly": "茉莉",
+    "bart": "巴特",
+    "conrad": "康拉",
+    "waiting-man": "喝茶的人",
+    "rhodes": "羅德"
+  },
+  "beats": [
+    {
+      "object": "name-board",
+      "at": "a01",
+      "until": "b01",
+      "objective": "好多人排在小龍前面，請牠記名字。去看看是怎麼回事"
+    },
+    {
+      "object": "bell-rider-pear",
+      "at": "b01",
+      "until": "c01",
+      "objective": "三燈港來了一個騎馬的人，馬都站不穩了。去問她出了什麼事"
+    },
+    {
+      "object": "orchard-tree",
+      "at": "c01",
+      "until": "d01",
+      "objective": "半夜，小龍不在被窩裡。去老梨樹下找牠"
+    },
+    {
+      "object": "waiting-man",
+      "at": "d01",
+      "objective": "茉莉說她治不了。去問那個什麼地方都去過的人"
+    }
+  ],
+  "adds": [
+    {
+      "id": "bell-rider-pear",
+      "kind": "npc",
+      "sprite": "sailor",
+      "name": "露西",
+      "at": [
+        14,
+        14
+      ],
+      "when": "before",
+      "talk": [
+        "「馬在喝水，我也在喝水。」露西說，「等一下，我的腿還在騎馬。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "waiting-man",
+      "talk": [
+        "桌上多了第三個杯子，很大，是喝湯的碗。「給牠的。」他說，「我想牠醒來會渴。」"
+      ]
+    },
+    {
+      "object": "name-board",
+      "talk": [
+        "釘子上空空的，託小龍記的紙條，大家都拿回去了。只有木板上還留著一排爪子印，是牠每天站在這裡踩出來的。"
+      ]
+    },
+    {
+      "object": "molly-pear",
+      "talk": [
+        "「我會治咳嗽、扭到腳和吃壞肚子。」茉莉說，「牠不是生病。背太重的，要先放下來，吃藥沒有用。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月二十八日下午，名字木板前面排了一條隊伍，從木板一路排到水井。隊伍的最前面坐著小龍，坐得很正，胸口挺得高高的。",
+      "en": "November twenty-eighth. There is a line of people from the name board all the way to the well. At the front sits the dragon, very straight, with its chest out.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "你記得牢，我放心。我孫子叫提奧，三月七日生的，不吃蔥。……你再念一次給我聽？",
+      "en": "You've got a good memory, so I feel safe. My grandson is Theo. Born on March seventh. Won't eat onions. Would you say it back to me?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "提奧，三月七日，不吃蔥。好了。下一個。",
+      "en": "Theo, March seventh, no onions. Got it. Next!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "雅各高高興興地走了，走路都輕了一點。下一個是瑞奇，他要小龍幫他記，他跟安妮借了一枝筆。再下一個是歐珀，拿著一大疊紙條，全部是客人賒的帳。",
+      "en": "Jacob walks away looking much lighter. Next comes Ricky, who has borrowed a pen from Annie and wants the dragon to remember it. Then comes Opal, with a pile of notes about who still owes her for pears.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "反正你都記得了，這些我就不用收著啦。收在抽屜裡，要用的時候又找不到。你比抽屜好。",
+      "en": "If you've got it all, I don't need to keep these. I put them in a drawer, and then I can never find them. You're better than a drawer.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "（點頭，點得很用力）好。我比抽屜好。",
+      "en": "(nodding hard) All right. I'm better than a drawer.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你站在旁邊看，覺得有一點驕傲。二十一個人都出來以後，名字木板已經沒有人吵架了。忘記什麼，去問龍就好，牠一次也沒有答錯過。",
+      "en": "You watch, and feel rather proud. Since the last door opened, nobody has argued at the name board. If you forget something, you just ask the dragon. It has never been wrong.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "你有沒有覺得，這幾天寫紙條的人變少了？昨天只有三張。我問波莉她媽媽叫什麼，她說，等一下，我去問龍。",
+      "en": "Have you noticed that hardly anyone writes notes these days? There were only three yesterday. I asked Polly her own mother's name, and she said, \"Wait, I'll go and ask the dragon.\"",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你說這樣比較快。你說完，看見小龍的碗放在木板底下，裡面有四片焦麵包邊，排得好好的，一口也沒有咬。",
+      "en": "It's faster that way, you say. Then you see the dragon's bowl under the board. There are four burned crusts in it, in a neat row, and not one of them has been touched.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "焦麵包邊是牠最喜歡的東西。五年來，牠沒有剩過一片。有一次掉進爐灰裡，牠連爐灰一起吃了。",
+      "en": "Burned crusts are its favorite thing in the world. In five years it has never left one. Once it dropped a piece in the ashes, and it ate the ashes, too.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我不餓。我等一下吃。……我中午好像吃過了。",
+      "en": "I'm not hungry. I'll eat them later. I think I had something for lunch.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "牠中午沒有來。我以為牠去跟你吃了。",
+      "en": "It didn't come for lunch. I thought it was eating with you.",
+      "next": "a12a"
+    },
+    "a12a": {
+      "type": "narration",
+      "text": "排在後面的安琪拉拉你的袖子，問你今天是星期幾。你正要想，她已經轉過頭去了：「算了，我問龍，牠比較快。」",
+      "en": "Angie pulls at your sleeve and asks what day it is. You are still thinking when she turns away. \"Never mind,\" she says. \"I'll ask the dragon. It's faster.\"",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "隊伍又往前走了一格。小龍站起來，換一隻腳撐著。牠走路的時候，尾巴拖在地上，在泥土上畫了一條長長的線。牠自己不知道。",
+      "en": "The line moves up. The dragon stands, and leans on another foot. When it walks, its tail drags behind it and draws a long line in the dirt. It doesn't know.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你昨天晚上有沒有聽到牠出去？",
+      "en": "Did you hear it go out last night?",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "你說牠去喝水。希爾薇沒有說話，她看著那條線。那天傍晚起了霧，很濃，連兩百步外的茶桌都看不見。你早早就睡了。",
+      "en": "It went to drink some water, you say. Sylvie doesn't answer. She is looking at the line in the dirt. That evening the fog comes down so thick that you can't see the tea table. You go to bed early.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "十一月三十日，中午，石板路那邊傳來馬蹄聲。一匹馬衝進村子，嘴邊都是白沫，馬上的人是滑下來的，她的腿站不直了。",
+      "en": "November thirtieth, noon. A horse gallops into the village with foam around its mouth. The rider slides off, and her legs won't hold her.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "bell-rider",
+      "text": "我叫露西，三燈港來的。漢克叫我把這個，交給你，還有你的龍。我騎了兩天。……有沒有水？先給馬。",
+      "en": "I'm Lucy, from Three Lamps Harbor. Hank told me to give this to you and your dragon. I've been riding for two days. Is there any water? For the horse first.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "她的手凍得打不開，信是你幫她從外套裡拿出來的。信封皺成一團，字是蒂莉的，寫得很快，有好幾個地方讓水弄糊了。",
+      "en": "Her hands are too cold to open, so you take the letter from her coat. It's Tilly's writing, very fast, and in some places the words have run.",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "漢克的信",
+      "text": "（漢克說，蒂莉寫。）\n\n　　十一月二十八日，傍晚五點起霧。六點，站在碼頭看不見燈塔。海邊每年這時候都有霧，陸地冷得快，海還是溫的。\n\n　　霧鐘沒有響。\n\n　　我去搖牠，牠也跟著我搖，一點聲音也沒有。我叫牠的名字，牠轉過來看我，好像我在叫別人。\n\n　　（爸爸說到這裡就不說了，我等了好久。蒂莉）\n\n　　外海有四條船還沒有回來。全港口的人都把鍋子拿出來，敲三下，停一下，跟霧鐘一樣。\n\n　　The bell did not ring. We hit the pots all night. All four boats came home.\n\n　　老奶奶號九點到，船長說他是聞到魚湯。大肚子號比它晚三個半鐘頭。海鷗號又比大肚子號晚兩個鐘頭。小辣椒號最後，早上六點十分，天都亮了。小辣椒號上有兩個小孩。\n\n　　一百零七個鍋子，敲破十九個。我的手沒有事。\n\n　　霧鐘是你們兩個叫醒的，牠的名字，你們比我熟。請問你的龍，牠還記不記得？\n　　　　　　　　　　　　　　　　　　　　　　漢克",
+      "glossary": [
+        {
+          "word": "燈塔",
+          "meaning": "海邊很高的塔，晚上點燈給船看"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-fog-bell-silent-p1-1",
+          "level": "infer",
+          "prompt": "海鷗號是幾點進港的？",
+          "choices": [
+            "晚上十一點",
+            "半夜十二點半",
+            "半夜兩點半",
+            "早上六點十分"
+          ],
+          "answer": 2,
+          "explanation": "老奶奶號九點，加三個半鐘頭，大肚子號是半夜十二點半。再加兩個鐘頭，海鷗號是半夜兩點半。"
+        },
+        {
+          "id": "m7-fog-bell-silent-p1-2",
+          "level": "interpret",
+          "prompt": "What happened at the harbor that night?",
+          "choices": [
+            "The bell was silent, so people hit pots to guide the boats home",
+            "The bell rang all night, but nobody in the harbor could hear it",
+            "The boats stayed in the harbor because of the fog",
+            "People made soup in one hundred pots for the sailors"
+          ],
+          "answer": 0,
+          "explanation": "The bell did not ring 是鐘沒有響；We hit the pots all night 是大家整夜敲鍋子；All four boats came home 是四條船都回來了。"
+        },
+        {
+          "id": "m7-fog-bell-silent-p1-3",
+          "level": "infer",
+          "prompt": "漢克為什麼特別寫「小辣椒號上有兩個小孩」？",
+          "choices": [
+            "小孩太吵，敲鍋子的聲音船上的人聽不見",
+            "他想問你認不認識那兩個小孩的家人",
+            "他怪船長不應該在晚上帶小孩出海抓魚",
+            "船都回來了，他還是一想到就害怕"
+          ],
+          "answer": 3,
+          "explanation": "前面都在講幾點到。最後一條船等到天亮才回來，他加上這一句，沒有說他害怕，可是你讀得到那一整夜他在想什麼。"
+        }
+      ],
+      "next": "b03a"
+    },
+    "b03a": {
+      "type": "line",
+      "speaker": "bell-rider",
+      "text": "信上寫他的手沒有事，對不對？你不要相信。那個鐘急得一直往架子上撞，撞得木頭都裂了，還是沒有聲音。漢克怕牠撞壞，就把手墊在中間，墊了一整夜。",
+      "en": "Does it say his hand is fine? Don't believe it. That poor bell kept throwing itself against the frame, and still it made no sound. Hank was afraid it would crack, so he held his hand in between. All night.",
+      "next": "b03b"
+    },
+    "b03b": {
+      "type": "narration",
+      "text": "露西把水喝完，講了那天晚上的事。講到一半，她把馬槽的水桶拿起來，倒扣著，用指節敲給你聽。三下，停一下。三下，停一下。",
+      "en": "Lucy finishes her water and tells you about that night. She turns the bucket over and knocks on it to show you. Three knocks, and a stop. Three knocks, and a stop.",
+      "next": "b03c"
+    },
+    "b03c": {
+      "type": "line",
+      "speaker": "bell-rider",
+      "text": "剛開始大家亂敲，敲得好像在趕野豬。瑪芮塔主站到水裡，水到這裡，她舉起手，我們才跟著她一起。到半夜，鍋子不夠，烤魚街連烤架都拿來了。",
+      "en": "At first we all banged away as if we were chasing pigs. Then Lord Maree walked into the water, up to here, and raised her hand, and we followed her. By midnight we were using fish grills.",
+      "next": "b03d"
+    },
+    "b03d": {
+      "type": "line",
+      "speaker": "bell-rider",
+      "text": "天亮的時候，小辣椒號進來了，兩個小的在船頭敲湯匙。他們說，聽到我們敲，他們就敲回來，敲了一整夜，我們怎麼都沒有聽見？",
+      "en": "At daybreak the last boat came in. Two little kids were in front, hitting spoons together. They'd been answering us all night, they said. Why didn't we hear them?",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你把信念完，大家都在說，還好，還好都回來了。芬恩算給你聽，要是沒有人想到鍋子，那片海岸都是礁石，船會自己開上去。",
+      "en": "\"Thank goodness they all came home,\" everyone says. Finn tells you about that coast. It is full of rocks. If nobody had thought of the pots, the boats would have sailed right onto them.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你轉過頭去問小龍，霧鐘的名字，你唸給漢克……你的話停在一半。小龍不在你旁邊。牠剛才明明在的。",
+      "en": "You turn around to ask the dragon for the bell's name. You stop in the middle of the sentence. The dragon isn't there. It was beside you a moment ago.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "bell-rider",
+      "text": "那條龍剛剛走掉了。我念到「牠轉過來看我，好像我在叫別人」，牠就走了。牠走路怎麼那麼慢？牠幾歲了？",
+      "en": "Your dragon just left. It went away at the part where the bell looked at Hank as if he were calling someone else. Why does it walk so slowly? How old is it?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你去帳篷找，沒有。木桶匠家，沒有。隊伍還在木板前面等，雅各說龍叫大家明天再來。你心裡有一個地方，開始一下一下地敲。",
+      "en": "You look in the tent, and at the barrel maker's house. No dragon. People are still waiting by the board. It told them to come back tomorrow, says Jacob. Something inside you begins to knock.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "牠昨天晚上，站在我家窗戶外面。我以為牠在等裴兒玩。……牠在念我們家四個人的名字，念了三遍，念完就走到下一家去了。",
+      "en": "Last night it was standing outside our window. I thought it wanted Perle to come and play. But it was saying our four names, over and over. Then it went on to the next house.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "每一家都這樣說。陶匠家說是前天，客棧說是上個星期，歐珀說好早以前了，十月底，她起來喝水，看見一個圓圓的影子坐在她門口，嘴巴一直動。",
+      "en": "Everyone has the same story. At the inn it was last week. Opal saw it long ago, at the end of October. She got up for some water, and a round shadow was sitting at her door, moving its mouth.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "半夜你醒過來，伸手去摸旁邊。被窩是空的，也是冷的。你穿上外套走出去，月亮很亮，地上有一條長長的線，尾巴拖出來的，往西邊的老梨樹去。",
+      "en": "You wake at midnight and reach out beside you. The bed is empty and cold. You go outside. In the moonlight there is a long line on the ground, made by a tail. It leads to the old pear tree.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "小龍在梨樹下念名字",
+      "text": "牠坐在樹根旁邊，背對著你。\n\n梨樹的枝條白白的，樹根旁邊有兩片很小的綠葉子。小龍把尾巴圍在葉子外面，擋住風。牠在說話，說得很快，很小聲，沒有停。\n\n「羅比，奧利，蘇晴老師。洛倫，瑪琪，沃特，佩妮。露西，新的，今天來的，露西的馬叫麵粉。達奇，芙洛奶奶。葛萊，瑞奇，瑞奇欠安妮一枝筆……」\n\n你沒有叫牠。你站在那裡聽。\n\n一開始都是你認得的人。後來牠念的你就不認得了，牠念阿本、桂兒、大牛、小滿，一個接一個，口音跟這裡的人不一樣。你聽了好久才想起來，六年級的夏天，蒂莉問遍了每一個港，寫下那年冬天從水裡活下來的人，一百九十一個。那張名單，小龍只在你旁邊看過一遍。\n\n再後來牠念得更慢了，每念一個，就停一下，好像要先把那個人扶好，才放得下手。那是汀娜寄來的。沒有回來的人，一百二十一個。\n\n牠念到中間，停住了。\n\n牠的背縮了起來，肚子一起一伏。那種重不在背上。背上什麼也沒有，摸起來跟平常一樣。那種重在胸口下面一點的地方，像吞了一肚子河裡的圓石頭，每一顆都溫溫的，每一顆都不可以吐出來。坐著的時候，它們就往下壓；躺下去的時候，它們就滾到喉嚨旁邊。肚子其實好餓，可是麵包放進嘴巴，就會想，要是吞下去，會不會把哪一個人擠掉？\n\n牠張開嘴巴，又閉起來。牠找不到下一個。牠的爪子在土裡抓了兩下，抓出四條溝，然後牠退回去，把剛才念過的，從頭再念了一次，像走丟的人走回上一個路口。\n\n「小龍。」你叫牠。\n\n牠嚇了一大跳，想要站起來，站了兩次才站好。\n\n「我沒有在幹嘛。」牠說，「我在跟葉子說晚安。」\n\n你走過去，在牠旁邊坐下來。樹根很冰。「幾個了？」你問。\n\n牠看著地上，用爪子撥一撥土，把剛才抓出來的溝填平。\n\n「五百一十二。」牠說。\n\n你算了一下，算得出來。村子裡裡外外，六十四個。關口的營地，還有三個港來幫忙的人，一百三十六個。水裡救起來的，一百九十一個。汀娜的，一百二十一個。加起來就是這麼多，一個也沒有多，一個也沒有少。\n\n「為什麼？」\n\n小龍沒有馬上回答。霧從坡下慢慢上來，上到樹根旁邊，停在牠的尾巴外面。\n\n「那天你坐在路上哭。」牠說，「你寫錯了，康拉家的門就不見了。你說你以後不敢寫了。我就想，要是我全部記住，你就不用寫。你不用寫，就不會寫錯，你就不會哭。」\n\n牠說得好小聲。\n\n「我記得牢。大家都說我記得牢。我每天晚上去一家，在門口聽他們說話，把名字念熟。一個不會重。十個也不會。到一百個的時候，我想，還可以。到三百個的時候，麵包就不好吃了。」\n\n牠把翅膀打開給你看。\n\n只打開了一點點，像一把卡住的傘。牠用力，翅膀邊邊抖個不停，還是只有那麼一點點。上個月牠還從客棧的屋頂滑下來，嚇得雙胞胎一直叫，滑過整條路，停在歐珀的梨筐裡。\n\n「牠的名字，」小龍說，「本來在這裡。」牠用爪子碰碰自己的胸口，「霧鐘的。我找了一個下午，找不到。我知道牠是銅的，牠的邊邊缺一塊，牠響三聲。可是我叫不出來。我把牠擠掉了。」\n\n牠抬起頭看你，眼睛裡面都是月亮。\n\n「船上有兩個小孩。」牠說。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你把外套打開，把牠包進來。牠比三年前大了好多，外套只包得住一個頭，跟一隻前腳。牠很燙，抖得很厲害。",
+      "en": "You open your coat and pull the dragon in. It has grown so much that you can only cover its head and one front foot. It is hot, and shaking hard.",
+      "next": "c1"
+    },
+    "c1": {
+      "type": "choice",
+      "prompt": "你現在就想把那些名字從牠身上拿下來。你先試哪一個辦法？",
+      "options": [
+        {
+          "text": "跑去拿焦麵包邊，一小塊一小塊餵牠",
+          "next": "c03"
+        },
+        {
+          "text": "揹著牠去找茉莉，她什麼都會治",
+          "next": "c05"
+        },
+        {
+          "text": "叫牠忘掉。全部忘掉，一個也不要留",
+          "next": "c07"
+        }
+      ]
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你跑回去，把那四片麵包邊拿來，掰得很小，放在手心。牠聞一聞，張開嘴，含了一塊，含了好久，又吐回你手上，還是整塊的。",
+      "en": "You run back for the four crusts, break them up small, and hold them out. The dragon takes a piece in its mouth. It holds it there for a long time. Then it puts it back in your hand, still whole.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "很好吃。真的。……可是沒有地方放了。",
+      "en": "It's really good. It is. But there isn't any room.",
+      "next": "c09"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你蹲下來，叫牠趴到你背上。以前你揹得動牠。你站起來一半，兩個人一起坐到地上，梨樹抖下來一點白白的粉。",
+      "en": "You kneel and tell it to climb onto your back. You used to be able to carry it. You get halfway up, and then you both sit down on the ground, hard.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "不要揹。你揹了我，你也會變重。兩個都走不動，就沒有人去叫茉莉了。",
+      "en": "Don't carry me. Then you'll be heavy, too. If neither of us can walk, who'll go and get Molly?",
+      "next": "c09"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "「忘掉。」你說，「你把他們都忘掉就好了，沒有人會怪你。」小龍看著你，看了好一會兒。牠很認真地閉上眼睛，皺著臉，試了。",
+      "en": "\"Forget them,\" you say. \"Just forget them all. Nobody will be angry.\" The dragon looks at you. Then it shuts its eyes tight, screws up its face, and really tries.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "我不會忘。你教我。",
+      "en": "I don't know how to forget. Teach me.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "你沒有辦法了。你把茉莉搖醒，希爾薇也跑過來，提著燈。茉莉聽了牠的胸口，看了舌頭和眼睛，把手放在牠的肚子上，放了好久。",
+      "en": "You have run out of ideas. You wake Molly, and Sylvie comes running with a lamp. Molly listens to its chest and looks at its tongue. She keeps her hand on its stomach for a long time.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "molly",
+      "expr": "sad",
+      "text": "我治不了。牠沒有發炎，沒有吃壞，骨頭也好好的。我沒有看過這種的。……牠兩天沒有吃，不能再拖了。",
+      "en": "I can't cure this. It isn't sick, and nothing is broken. I've never seen anything like it. It hasn't eaten for two days. We can't wait much longer.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "天還沒有亮，消息就傳開了。第一個來的是雅各，頭髮是亂的。他走到名字木板前面，把釘子上託龍記的那疊紙條拿下來，翻了好久，找到自己的。",
+      "en": "The news goes around before dawn. Jacob comes first, with his hair standing up. He goes to the board, takes down the pile of notes for the dragon, and looks until he finds his own.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "sad",
+      "text": "提奧，三月七日，不吃蔥。……我自己的孫子。這才幾個字，我拿去給一個小孩子扛。",
+      "en": "Theo. March seventh. No onions. He's my own grandson. It's only a few words, and I gave them to a child to carry.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "後面的人一個接一個，把自己的紙條拿回去。歐珀拿的最多，她把賒帳的那一疊抱在懷裡，走到小龍旁邊，想說什麼，後來只把圍裙脫下來，蓋在牠背上。",
+      "en": "One by one, they take back their notes. Opal has the most. She stands beside the dragon, holding them, and wants to say something. In the end she just takes off her apron and lays it over its back.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "抽屜就抽屜嘛。找不到，我就多找一下。",
+      "en": "A drawer is good enough. If I can't find something, I'll just have to look a bit longer.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "釘子上空了。可是小龍還是一樣重。紙條拿得回去，牠記住的那些，沒有人知道要怎麼拿。",
+      "en": "The nail is empty now, but the dragon is as heavy as before. You can take back a piece of paper. Nobody knows how to take back what it has already learned.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那個喝茶的人，他說過他認識一些人，書不在了以後，就答不出自己是誰。……我一直在想他說的那些人。走，我們去問他。",
+      "en": "The man who drinks tea. He said he once knew people who couldn't say who they were, after their books were gone. I keep thinking about them. Come on, let's ask him.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "十二月一日，天剛亮。葛萊推了一輛獨輪車來，鋪了三條棉被，你們把小龍抱上去，推了兩百步。茶桌邊的人遠遠看見，已經站起來了。",
+      "en": "December first, just after dawn. Gray brings a wheelbarrow with three quilts in it. You lift the dragon in and push it the two hundred steps. The man sees you coming, and he is already on his feet.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你第一次看見他站著。他比你想的高，也比你想的瘦。他沒有請你們坐，他走過來，蹲在車子旁邊，把手背放在小龍的額頭上。",
+      "en": "You have never seen him stand before. He is taller than you thought, and thinner. He doesn't ask you to sit. He kneels by the wheelbarrow and puts the back of his hand on the dragon's head.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "expr": "sad",
+      "text": "幾個？",
+      "en": "How many?",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "五百一十二。……你不要叫我背你的。我背不下了。",
+      "en": "Five hundred and twelve. Please don't ask me to carry yours. There's no more room.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "我沒有，你忘了嗎？……你放心。我這裡最輕了。",
+      "en": "I haven't got one, remember? Don't you worry. I'm the lightest person here.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "小龍把頭靠在他的手上。牠不躲了。第一次來喝茶的時候，牠聽見這個聲音，縮到你後面去，到現在你還是不知道為什麼。",
+      "en": "The dragon leans its head on his hand. It isn't hiding any more. The first time it heard this voice, it ran behind your legs, and you still don't know why.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "我從前去過一個塔底下。很深，要拿著燈下去。那裡有一塊石頭，上面有兩行字，刻得歪歪的，不是人刻的。",
+      "en": "Once I went down under a tower. It was very deep, and I had to carry a lamp. There was a stone with two crooked lines on it. No person had cut them.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "他把第二行念給你聽：「還有人讀到這裡，就請把我叫醒。」你的背一下子涼了。編年史的最後一行，就是這一句，全王國的學徒都會背。你念出來的那一天，小龍醒了。",
+      "en": "He tells you the second line. \"If anyone is still reading, please wake me up.\" A chill runs down your back. Those are the last words of the Chronicle. You read them out loud one day, and the dragon woke.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "那是第二行。第一行，我也讀了。我讀得懂，可是我沒有告訴別人，我以為那不重要。……我那時候以為，老龍只是在嘆氣。",
+      "en": "That's the second line. I read the first one, too. I understood the words, but I never told anybody. I didn't think it mattered. I thought an old dragon was only sighing.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "他把桌上的杯子移開，用手指沾了茶，在木頭上寫。他寫得很慢，寫的是舊字，你看得懂。茶水一邊寫，一邊乾。",
+      "en": "He moves the cups away, dips his finger in the tea, and writes on the wood. The letters are old, but you can read them. The tea dries as he writes.",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "石頭上的兩行字",
+      "text": "人的名字，我背不動了。\n還有人讀到這裡，就請把我叫醒。",
+      "questions": [
+        {
+          "id": "m7-fog-bell-silent-p2-1",
+          "level": "interpret",
+          "prompt": "第一行的「我」，是一條很老的龍。「背不動」在這裡說的是什麼？",
+          "choices": [
+            "牠學得太慢，把名字背誦了很多遍還是不熟",
+            "牠替太多人記著名字，重得受不了了",
+            "牠身上揹著很多人，載不動他們飛了",
+            "牠不喜歡人，不想再聽見他們的名字"
+          ],
+          "answer": 1,
+          "explanation": "「背」可以是背誦，也可以是揹在身上。牠記得牢，不會背不熟。看看車子上的小龍就知道，記在牠身體裡的名字，是真的有重量的。"
+        },
+        {
+          "id": "m7-fog-bell-silent-p2-2",
+          "level": "infer",
+          "prompt": "為什麼一直到現在，都沒有人知道第一行寫了什麼？",
+          "choices": [
+            "第一行的字太小，拿著燈也看不清楚",
+            "刻字的龍後來把第一行自己磨掉了",
+            "讀過的人怕被罵，故意把石頭藏起來",
+            "讀過的人以為不要緊，只告訴別人第二行"
+          ],
+          "answer": 3,
+          "explanation": "他說：「我讀得懂，可是我沒有告訴別人，我以為那不重要。」後來大家背的，就只有第二行。"
+        }
+      ],
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "後來我一個人在這裡喝茶，有很多時間，才慢慢把聽過的事接起來。你們要聽嗎？有一點長。牠也聽，躺著聽就好。",
+      "en": "Since then I've had a lot of time to drink tea and think, and I've put the pieces together. Would you like to hear it? It's rather long. The dragon can listen, too, lying down.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "很久以前的人把名字都交給龍",
+      "text": "那是很久以前了，比長明城還要早，比你們知道的每一座橋都早。\n\n山坡上住著一條龍，山坡下住著人。龍管山和河的名字，管風的、動物的、石頭的。人管自己的。每天早上，山坡下好熱鬧，媽媽叫小孩起床，賣魚的叫賣菜的讓一讓，每一個名字，一天都要用上好多次。\n\n有一年秋天，管倉庫的人上山來。他說，今年收成好，帳本寫了三大本，算得頭都昏了。你記得牢，幫我們記一下好不好？只記今年。\n\n龍說好。帳本一點也不重，都是數字。\n\n第二年他又來了。他說，反正你都記得，我們就不寫了。\n\n過了幾年，教書的人上山來。他說小孩子學寫字，學得一直哭。以前的事好多，誰跟誰打過仗，誰蓋了哪一道牆，寫都寫不完。你記得牢，你來記，好不好？要是有人想知道，就上山來問你。\n\n龍說好。牠那時候還會飛，一下子就飛到山下去，小孩子抓著牠的尾巴玩，問牠從前的事，牠講得很高興。\n\n學堂就關起來了。教書的人去種田，他說這樣也不錯。\n\n山下的日子真的比較好過。不用抄，不用背，也不用吵誰記錯了。有人吵架，就上山問龍，龍說誰對，就是誰對。牠一次也沒有說錯過。\n\n這樣過了好多年。山坡下的小孩長大了，生了自己的小孩，那些小孩沒有看過書長什麼樣子。有人在屋子裡翻到一本，拿來墊桌腳，剛剛好。\n\n後來，連名字也有人拿上去了。\n\n剛開始是一個老人家，他說我老是把孫子的名字叫錯，你幫我記著吧。龍說好。後來是生了七個孩子的媽媽。後來是新來的鄰居。後來是每一家。媽媽早上要叫小孩起床，先站到門口，朝山上喊一聲：「我老三叫什麼？」\n\n龍就告訴她。牠還會多說一句，說老三昨天踢被子，今天要多穿一件。牠每一個都記得那麼清楚，牠是真的喜歡他們。\n\n一年一年，龍下山的次數變少了。大家有一點奇怪，不過也沒有人去問。牠說牠不餓。牠說牠想趴一下。有人帶了好吃的上山去看牠，烤得香香的，牠聞一聞，說等一下再吃。隔天去看，還放在那裡。有一天小孩子發現，牠的翅膀打不開了。再後來，牠要到河邊喝水，走三步，就要停下來歇一次。\n\n有沒有人看見？\n\n有。我想一定有人看見。可是每個人只交給牠幾個名字。管倉庫的想，我那一點點，算什麼。媽媽想，我才七個。大家都看見牠走不動，每一個人都想，一定是別人的太重了。\n\n有一天早上，山下有個媽媽站在門口，朝山上喊：「我老三叫什麼？」\n\n山上沒有聲音。\n\n她又喊了一次。旁邊的門也打開了，有人出來喊，再旁邊的也出來喊。整個山坡下都是人，每一個都抬著頭，問自己家裡的人叫什麼。\n\n他們就站在彼此的對面。\n\n後來呢，沒有人知道。沒有人寫過，也沒有人教過下一個人要怎麼寫。山坡下的房子，現在連一塊磚頭也找不到了。\n\n我只知道，牠走進山底下去躺下來以前，拿爪子刻了兩行字。龍不愛寫字，爪子太大了，刻一筆要刻好久。牠背了那麼多，走三步就要歇一次，牠還是把那兩行刻完了。\n\n第二行是請人家叫醒牠肚子旁邊那顆蛋的。\n\n第一行，就是剛才寫在桌上的那一句。我拿著燈照過，最後那個字刻得特別淺，大概是沒有力氣了。",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "他說完，把茶拿起來喝。杯子碰到牙齒，喀的一聲。你看見他的手在抖，茶灑了一點在袖子上，他沒有去擦。",
+      "en": "He picks up his tea. The cup knocks against his teeth. His hand is shaking, and some of the tea runs down his sleeve. He doesn't wipe it off.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "要是我那時候把第一行也說給別人聽。……你們今天就不會用車子推牠過來了。",
+      "en": "If only I had told somebody about the first line, too. Then you wouldn't have had to bring it here in a wheelbarrow today.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "您去過的那個塔底下，是哪一座塔？",
+      "en": "That place you went to, under the tower. Which tower was it?",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "他看了看希爾薇，好像要說，後來還是沒有說。他把棉被拉高，蓋到小龍的下巴。你心裡閃過一個念頭，可是小龍動了一下，你就低頭去看牠了。",
+      "en": "He looks at Sylvie. He seems about to tell her, and then he doesn't. He pulls the quilt up to the dragon's chin. A thought goes through your mind. But then the dragon moves, and you look down.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……那條老龍，後來有沒有人跟牠說謝謝？",
+      "en": "That old dragon. Did anybody ever thank it?",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "我不知道。我想，他們大概連牠的名字都沒有問。",
+      "en": "I don't know. I don't think they even asked its name.",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "小龍沒有再說話。牠把頭從棉被底下伸出來，找到你外套打開的地方，一點一點鑽進去，把整張臉埋起來。你的肚子那裡，很快就溼了一塊。",
+      "en": "The dragon says nothing more. It pushes its head out of the quilts, finds the opening in your coat, and crawls in until its whole face is hidden. Soon there is a wet patch on your shirt.",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "narration",
+      "text": "你抱著牠的脖子。你想到山坡下那個媽媽，想到「我才七個」。這一個月，你也站在旁邊，看大家一個一個排隊，還覺得很驕傲。",
+      "en": "You hold it around the neck. You think of the mother at the bottom of the hill. \"I only have seven.\" All this month you stood by and watched the line, and you were proud.",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "（不知道什麼時候也來了，站在車子後面）……太重的時候，要分著拿。行軍的時候，我們都是這樣。一個人的鍋子，一個人的水。",
+      "en": "(standing behind the wheelbarrow) When it's too heavy, you share it out. We did that when we marched. One man takes the pot, and another takes the water.",
+      "next": "d21"
+    },
+    "d21": {
+      "type": "narration",
+      "text": "分著拿。你看看自己的手。右手中指上，有一塊握筆磨出來的繭。從十月二十二日那天起，你就沒有自己寫過一張完整的紙了，都是別人說，你記一兩句。",
+      "en": "Share it out. You look at your hands. There's a hard place on your finger, from holding a pen. Since the twenty-second of October you haven't written a whole page by yourself.",
+      "next": "d22"
+    },
+    "d22": {
+      "type": "narration",
+      "text": "你怕寫錯。你到現在還是怕。可是牠把五百一十二個人吞進肚子裡，就是因為你怕。",
+      "en": "You were afraid of making a mistake. You're still afraid. But the dragon has swallowed five hundred and twelve people, because you were afraid.",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "你蹲在車子旁邊，把這件事從頭想一次。哪一步先，哪一步後，想清楚了，才知道要從哪裡開始拿。",
+      "items": [
+        "我寫錯了康拉家，坐在路上哭",
+        "小龍想，牠全部記住，我就不用再寫",
+        "牠每天晚上到一家門口，把名字聽熟",
+        "大家看牠都答得出來，也排隊拿名字給牠",
+        "牠吃不下麵包，霧鐘的名字被擠掉了",
+        "起霧那天鐘沒有響，漢克他們敲鍋子"
+      ],
+      "hint": "從最早的那一天開始。先有牠的念頭，才有後面排隊的人。",
+      "explanation": "你倒過來看，從最後一句往前看，看到第一句。大家的紙條可以拿回去。可是最前面的那一件，要你自己去拿回來。",
+      "next": "d22a"
+    },
+    "d22a": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "牠背的時候，有沒有教過誰？",
+      "en": "While it was learning all those names, did it ever teach them to anyone?",
+      "next": "d22b"
+    },
+    "d22b": {
+      "type": "narration",
+      "text": "你搖搖頭。大家都是來拿答案的，拿了就走。喝茶的人看著他自己的杯子，說：「那條老龍也是。沒有一個人留下來，問牠要怎麼記。」",
+      "en": "You shake your head. People came for an answer, and then they left. The man looks into his cup. \"It was the same with the old dragon,\" he says. \"Nobody ever stayed to learn.\"",
+      "next": "d23"
+    },
+    "d23": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "（悶在外套裡）我是不是做錯了？",
+      "en": "(from inside your coat) Did I do it wrong?",
+      "next": "d24"
+    },
+    "d24": {
+      "type": "narration",
+      "text": "你說沒有。你說，你跟我做了一樣的事，我寫了二十一個，你比我厲害，你背了五百一十二個。小龍在裡面吸鼻子，想了想，說那牠是第一名。",
+      "en": "No, you say. You did just what I did. I wrote twenty-one, and you learned five hundred and twelve. You're much better at it. There is a sniff inside the coat. \"Then I'm in first place,\" it says.",
+      "next": "d24a"
+    },
+    "d24a": {
+      "type": "narration",
+      "text": "露西也走過來了，她換了一匹馬，馬鞭插好了。「我要回去了，」她說，「漢克在等回信。你要我怎麼跟他說？」",
+      "en": "Lucy comes over, too, with a fresh horse. \"I have to go back,\" she says. \"Hank is waiting for an answer. What shall I tell him?\"",
+      "next": "d24b"
+    },
+    "d24b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……你不要寫我忘記了。",
+      "en": "Please don't write that I forgot.",
+      "next": "d24c"
+    },
+    "d24c": {
+      "type": "narration",
+      "text": "你拿著筆，停在紙上。過了一會兒，外套裡面又傳出聲音，這一次大聲了一點：「好啦，你寫。寫我忘記了。不然他會以為是鐘壞掉，會拿去修。」",
+      "en": "Your pen stops. After a while the voice comes again, a little louder. \"All right, write it. Say that I forgot. Or he'll think the bell is broken, and they'll take it apart.\"",
+      "next": "d24d"
+    },
+    "d24d": {
+      "type": "narration",
+      "text": "你就照牠說的寫。寫完，牠要你再加一句：「請跟鐘說對不起，叫牠再等一下，我在找。」你念給牠聽，牠說「再等一下」要寫大一點。",
+      "en": "So you write it. Then it wants one more line. \"Please tell the bell that I'm sorry. Ask it to wait a little. I'm looking.\" You read it back. \"Make 'wait a little' bigger,\" it says.",
+      "next": "d24e"
+    },
+    "d24e": {
+      "type": "line",
+      "speaker": "bell-rider",
+      "text": "我會念給牠聽。漢克每天晚上都去摸摸牠，跟牠說今天幾條船出去，幾條回來。牠聽不懂自己是誰，可是牠會聽。",
+      "en": "I'll read it to the bell. Every night Hank pats it and tells it how many boats went out and how many came home. It doesn't know who it is, but it listens.",
+      "next": "d24f"
+    },
+    "d24f": {
+      "type": "narration",
+      "text": "露西騎上馬，走了幾步，又回過頭：「鍋子我們還有八十八個，沒有破的。」她拍拍馬脖子，「你們慢慢來，不要弄壞自己。」",
+      "en": "Lucy gets on her horse. After a few steps she looks back. \"We've still got eighty-eight good pots,\" she says. \"Take your time. Don't break yourselves.\"",
+      "next": "d25"
+    },
+    "d25": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "（跟在後面跑過來，手上抱著一大疊紙）康拉說他還有四十幾張！兩面都是空的！不夠的話，我去跟每一家要！你要不要？",
+      "en": "(running up with a pile of paper in her arms) Conrad has more than forty blank sheets! Both sides are empty! If that's not enough, I'll ask at every house. Do you want them?",
+      "next": "d26"
+    },
+    "d26": {
+      "type": "narration",
+      "text": "你看著那疊紙。你還沒有想好要怎麼做，手已經伸出去，把它接過來了。紙比你想的要重一點。",
+      "en": "You look at the paper. You haven't worked out what to do yet. But your hands have already reached out and taken it. It is a little heavier than you expected.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "better-than-a-drawer",
+      "title": "小龍背了五百一十二個名字",
+      "entry": "大家都說龍記得牢，排隊把名字交給牠。牠說好，牠比抽屜好。背到五百一十二個，牠吃不下焦麵包邊，翅膀也打不開，還把霧鐘的名字擠掉了。塔底的石頭上，原來還有一行字：人的名字，我背不動了。雅各把孫子的紙條拿回去，說才幾個字，他自己記。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}
