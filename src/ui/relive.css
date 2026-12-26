@@ -1,0 +1,9 @@
+/* 重演往事：我們試排的（虛線、粉筆白）和當年真的發生過的（實線、墨色）一眼就分得開（docs/story-format.md「重演」） */
+.mark { display: inline-block; margin: 6px 0; padding: 2px 10px; border: 1.5px solid var(--ink); border-radius: 4px; font: 700 15px/1.6 var(--sans); text-indent: 0; }
+.mark.tried { border-style: dashed; border-color: var(--green); color: #42501f; background: #fffdf4; }
+.mark.record { background: var(--ink); color: #fbf4dc; }
+.told p.tried, .told p.record { padding-left: 12px; text-indent: 0; }
+.told p.tried:not(.mark) { border-left: 3px dashed var(--green); }
+.told p.record:not(.mark) { border-left: 3px solid var(--ink); }
+.told p.mark { padding: 2px 10px; margin: 6px 0; line-height: 1.6; }
+.novel .told p.mark:last-child { margin: 6px 0; line-height: 1.6; }

@@ -5061,3 +5061,14 @@
 - 姿態與脾氣：踮著腳往前看，聽得很認真
 - 立繪：地圖立牌即可；先借 `woman`
 - 外觀(英文)：`a tired but hopeful medieval traveler woman of forty, round sun-tanned face, dark brown hair under a headscarf, faded teal long dress, grey travel shawl, worn shoes with a hole at the toe, small cloth bundle, standing on tiptoe`
+
+### 薩羅 `rope-saro`
+
+國一暑假 `m7-open-granary`，賣繩子的海民，牽著一頭驢子四處走，看不懂這裡的字，只會說海上的話。三十五歲，男，1.86 公尺。
+
+- 臉與髮：晒得很黑的長臉，短短的黑鬍子，頭髮用一截細繩綁在後面
+- 衣著：洗白的藍布長衫，袖子捲到手肘，腰上繞著三圈繩子
+- 隨身物：一頭灰驢子，背上一捆一捆都是繩子
+- 姿態與脾氣：聽不懂就笑，笑完遞東西給人家
+- 地圖：正面立牌一張（先借用 `sailor`）
+- 外觀：`a very tall medieval travelling rope seller of thirty-five, long sun-dark face, short black beard, dark hair tied back with a bit of cord, faded blue long shirt with rolled sleeves, three loops of rope around his waist, leading a small grey donkey loaded with coils of rope, puzzled friendly smile`

@@ -10,7 +10,7 @@ import type { StoryNode } from '../content/schema.ts';
 import { faceOf, taleArt } from './art.ts';
 import { content, itemById, nameOf, type Script } from './content.ts';
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
-import { Retelling } from './Retelling.tsx';
+import { Mark, Retelling } from './Retelling.tsx';
 import { Novel } from './Novel.tsx';
 import { ahead, type Flow, flows, land, stretchOf, type Told, turnOf } from '../engine/retell.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
@@ -163,7 +163,7 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node: 
       <div className="scroll"><div ref={top} />
         {!node.unmoved && <TowerReply speaker={node.speaker} solved={solved.length} total={all} />}
         {stance && <img className="stance" src={left === 0 && !node.unmoved ? stance.yield : stance.stand} alt="" />}
-        <h2 className="ask">{node.prompt}</h2>
+        <Mark of={node} /><h2 className="ask">{node.prompt}</h2>
         <h3><i>1</i>{node.unmoved ? '點一句你想問他的話' : '點一句你覺得說錯的話'}</h3>
         <div className="choices claims">{node.claims.map((c, i) => { const ok = solved.includes(i), no = fine.includes(i); return (
           <button key={i} type="button" className={`choice${ok ? ' right' : no ? ' struck' : i === claim ? ' on' : ''}`} aria-pressed={i === claim} disabled={left === 0 || ok || no} onClick={() => pick(i)}>「{c.text}」{ok && <b>{node.unmoved ? '問過了' : '說錯了，已經找到'}</b>}{no && <b>沒有說錯</b>}</button>); })}</div>
@@ -322,7 +322,7 @@ export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer
     case 'choice': {
       // 「三個辦法都試試」這類會回來的選擇：試過的打勾；全部試過就都能再選，不會卡住
       const tried = node.options.map((o) => (o.effects ?? []).some((e) => e.kind === 'flag' && holds(e.flag))), all = tried.every(Boolean);
-      const ask = <><h2 className="ask">{node.prompt}</h2>
+      const ask = <><Mark of={node} prev={lines.length ? story.nodes[lines.at(-1)!] : undefined} /><h2 className="ask">{node.prompt}</h2>
         <div className="choices">{steady(`${story.id}/${id}`, node.options.length).map((i) => ({ o: node.options[i]!, i })).map(({ o, i }) => (
           <button key={o.text} type="button" className="choice" disabled={tried[i] && !all} onClick={() => { for (const e of o.effects ?? []) { if (e.kind === 'flag') onFlag(e.flag); if (e.kind === 'grade') onGrade(e.grade); } go(o.next, i); }}>{o.text}{tried[i] && !all && <b>看過了</b>}</button>
         ))}</div></>;

@@ -10,6 +10,7 @@ import './opening.css';
 import './battle.css';
 import '../../assets/ui/kit.css';
 import './walk.css';
+import './relive.css';
 
 /** 放在 iframe 裡時，外層網頁可先設定 iframe.gameBackend（Muse space，見 docs/playtest.md） */
 function hostBackend(): Backend | undefined {

@@ -42,6 +42,7 @@ export function checkFlow({ zones, stories, quests }: World): Problem[] {
     return !!nodes && (!ending || endingsOf(nodes).includes(ending));
   };
   for (const [id, nodes] of scripts) for (const [k, n] of Object.entries(nodes)) if (n.type === 'branch' && !known(n.if.flag)) out.push({ where: id, what: `節點 ${k} 查的條件 ${n.if.flag} 永遠不會成立` });
+  for (const q of quests) for (const o of q.adds ?? []) if (o.flag && !known(o.flag)) out.push({ where: q.questId, quest: q.questId, object: o.id, what: `「${o.name}」要等的條件 ${o.flag} 永遠不會成立` });
   for (const q of quests) for (const f of q.needs ?? []) if (!known(f)) out.push({ where: q.questId, quest: q.questId, what: `前置條件 ${f} 永遠不會成立` });
   // 一輪一輪往後推，推不到的就是繞圈
   const done = new Set(stories.map((s) => s.id));
@@ -95,6 +96,8 @@ function sceneOf(zone: Zone, quests: readonly Quest[], done: ReadonlySet<string>
   // 指定結局與旗標的前置條件，一律當成有走過那一邊，才不會漏看
   for (const q of quests) for (const f of q.needs ?? []) { const [, id, ending] = f.split(':'); if (!f.startsWith('done:')) p.flags.push(f); else if (ending && done.has(id!)) p.story[id!]!.ending = ending; }
   const here = quests.filter((q) => q.zone === zone.id);
+  // 做過某件事才擺上去的東西，也一律擺上去檢查
+  p.flags.push(...here.flatMap((q) => q.adds ?? []).flatMap((o) => o.flag ?? []));
   const active = here.filter((q) => ['open', 'taken'].includes(stateOf(q, p))), town = dress(present(zone, done.has(zone.story)), here, p);
   if (!file) return { zone: town, active, missing: [] };
   const wanted = activeTraces(file, p, stageOf(file, shareOf(zone, quests, p))), after = leaveTraces(town, wanted, new Set(active.flatMap((q) => q.beats.map((b) => b.object))));

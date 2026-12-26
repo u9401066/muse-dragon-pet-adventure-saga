@@ -122,7 +122,8 @@ export function dress(zone: Zone, quests: readonly Quest[], p: Progress): Zone {
   for (const q of quests) {
     const state = stateOf(q, p);
     if (q.zone !== zone.id || state === 'hidden') continue;
-    for (const { room, ...o } of q.adds ?? []) {
+    for (const { room, flag, ...o } of q.adds ?? []) {
+      if (flag && !has(p, flag)) continue;
       if (o.when && (o.when === 'after') !== (state === 'done')) continue;
       const { when: _, ...plain } = o;
       if (room) rooms.set(room, [...(rooms.get(room) ?? []), plain]); else town.push(plain);
