@@ -4544,6 +4544,35 @@
 - 衣著：淺灰洋裝，圍裙口袋裝著幾顆豆子
 - 地圖：正面立牌一張（先借用 `woman`）
 - 外觀：`a gentle kitchen girl of sixteen, round face, brown hair under a cloth, water-reddened hands, pale grey dress, apron pocket with a few beans`
+### 羅倫的太太 `lorren-wife`
+〈衡塔〉。走了兩天去衡塔要糧的媽媽。三十六歲，女，1.50 公尺。
+- 臉與髮：小個子，寬額頭，深棕色頭髮緊緊紮成一把，眼睛下面有陰影
+- 衣著：深褐色裙子，裙襬總是溼的；肩膀披著麻布
+- 隨身物：一塊寫了炭筆字的麵粉袋布，後來交給女兒收著
+- 姿態與脾氣：說話直，說錯了會停下來改；眼睛一直跟著四個孩子
+- 關係：羅倫的太太，丹娜、小栗的媽媽
+- 立繪：neutral、sad
+- 地圖：第八幕上地圖（先借用 `woman`）
+- 外觀：`a small resolute village mother of thirty-six, wide forehead, dark brown hair tied tightly back, shadows under her eyes, dark brown dress with a damp hem, a piece of sackcloth over her shoulders`
+
+### 丹娜 `dana`
+〈衡塔〉。羅倫家最大的女兒。十歲，女，1.32 公尺。
+- 臉與髮：瘦臉，深棕色短辮子，一邊的辮子鬆了
+- 衣著：改小的灰外套，光著一隻腳，另一隻腳穿著太大的鞋
+- 隨身物：一根撿來的樹枝
+- 姿態與脾氣：站在弟弟妹妹前面；不相信別人說的「等一下」
+- 關係：羅倫的女兒，小栗的姊姊
+- 立繪：neutral
+- 外觀：`a thin guarded girl of ten, dark brown short braids, one coming loose, grey cut-down coat, one bare foot, one oversized shoe, holding a stick`
+
+### 長坡來的鄰居 `neighbor-bali`
+〈衡塔〉。羅倫的隔壁，嗓門很大的巴力。四十五歲，男，1.72 公尺。
+- 臉與髮：方臉，耳朵大，鬍子剃得很乾淨
+- 衣著：灰色厚外套，脖子圍一條藍布巾
+- 姿態與脾氣：先開口再想；想通了會把布巾解下來擦臉
+- 地圖：不上地圖，只有臺詞（先借用 `man`）
+- 外觀：`a loud square-faced farmer of forty-five, large ears, clean-shaven, thick grey coat, a blue cloth scarf around his neck`
+
 ### 扛空袋子的叔叔 `queue-man`
 〈衡塔〉。替全鎮來排隊的人。四十歲，男，1.76 公尺。
 - 臉與髮：長腿，瘦臉，鬍子好幾天沒刮
@@ -4556,6 +4585,39 @@
 - 衣著：姊姊留下來的長外套，袖子捲了三圈
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a curious girl of seven, round face, two short pigtails, an oversized hand-me-down coat with sleeves rolled three times`
+### 戴草帽的老先生 `straw-hat-man`
+〈衡塔〉。排隊的人，把空袋子抱在胸前的那一位。七十歲，男，1.66 公尺。
+- 臉與髮：瘦臉，眼睛小小的，白眉毛很長，草帽破了一角
+- 衣著：洗到發白的灰上衣，褲腳捲到小腿
+- 隨身物：一個補過的空麻袋
+- 地圖：不上地圖，只有臺詞（先借用 `elder`）
+- 外觀：`a thin farmer of seventy, small eyes, long white eyebrows, torn straw hat, faded grey shirt, trousers rolled to the calves, hugging an empty patched sack to his chest`
+
+### 有三個弟弟的男孩 `queue-boy`
+〈衡塔〉。替還沒出生的弟弟先排隊的男孩，楊樹鎮來的。七歲，男，1.16 公尺。
+- 臉與髮：圓鼻子，頭髮亂得像鳥窩，掉了一顆門牙
+- 衣著：爸爸的背心當外套穿，下襬蓋到膝蓋
+- 地圖：不上地圖，只有臺詞（先借用 `boy`）
+- 外觀：`a scruffy boy of seven, round nose, hair like a bird's nest, one missing front tooth, wearing his father's vest as a coat down to his knees`
+### 圈長們 `ring-leaders`
+〈衡塔〉。帶大家分圈數麥子的人：瓦奶奶、諾姆、尼爾，站在一起。三個人的長相照各自的條目。
+- 地圖：先借用 `elder`。希望改畫一張三個人的合照立牌：瓦奶奶在中間，諾姆在後面，尼爾站在木箱上
+- 外觀：`a tiny grandmother in plum-red wool with a very long grey scarf, her round-faced son in a faded brick-red coat behind her, and a serious nine-year-old boy standing on a wooden crate with a sheet of paper stuck to his hat`
+### 天平衛士 `scale-sentinel`
+〈衡塔〉。喚回名字以後留在塔底的石衛士，不必另畫：用 `monster-list.md` 批次六 `scale-sentinel` 的復名圖。
+- 地圖：先借用 `stone`，復名圖到了改成 `scale-sentinel-restored`
+### 從長明城來的爺爺 `city-grandpa`
+〈衡塔〉。四一二年冬天在長明城吃過那些麥子的人。七十多歲，男，1.66 公尺。
+- 臉與髮：寬臉，眼皮很厚，鬍子剪得整齊
+- 衣著：洗舊的城裡人長外套，扣子每一顆都不一樣，拿一根竹拐杖
+- 地圖：不上地圖，只有臺詞（先借用 `elder`）
+- 外觀：`a dignified old townsman in his seventies, broad face with heavy eyelids, neatly trimmed white beard, a well-worn long town coat with mismatched buttons, leaning on a bamboo cane`
+### 銅鍋鎮的老鐵匠 `kettle-smith`
+〈衡塔〉。跟女婿吵架又搬回來的老鐵匠，把一把鎖改成三把。七十二歲，男，1.68 公尺。
+- 臉與髮：四方臉，眉毛燒掉半邊，鬍子剪得很短
+- 衣著：舊皮圍裙，袖子捲到手肘，腰上掛一把小鎚子
+- 地圖：不上地圖，只有臺詞（先借用 `smith`）
+- 外觀：`a stubborn old coppersmith-blacksmith of seventy-two, square face, one eyebrow half singed off, short-cropped grey beard, worn leather apron, sleeves rolled to the elbows, a small hammer hanging at his belt`
 ### 煮湯的太太 `queue-cook`
 〈衡塔〉。在隊伍旁邊煮湯的人。五十歲，女，1.60 公尺。
 - 臉與髮：紅臉頰，頭髮用一根小木棒固定

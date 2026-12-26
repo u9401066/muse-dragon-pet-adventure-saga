@@ -127,6 +127,10 @@ export const routes: Rule[] = [
     'what-happened-next':['book','你問後來呢？這本簿子每天都多一行。今天這行，留給你。'],
     'one-more-bowl':['soup','長桌邊多擺一只碗，是那年冬天學來的。你看，今天又有人坐下了。'],
   }},
+  { id:'stand', from:'m5-why-not-grab', to:'scale-tower', object:'queue-rope', endings:{
+    'where-to-stand':['letters','繩子上夾著穀窖寄來的紙：兩千個人，要站在哪裡看？底下留了一大塊空白，等人來寫。'],
+    'not-the-keys':['grain','穀窖把帳本抄了一份，掛在繩子上。最後一行寫著：鑰匙還在他身上，記得問他。'],
+  }},
 ];
 
 export type Echo = { flag: string; object: string; icon: Icon; text: string; read: boolean };

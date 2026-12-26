@@ -92,6 +92,15 @@ import m5ThreeSpoons from './m5-three-spoons.json';
 import m5UnlitHill from './m5-unlit-hill.json';
 import m5WhyNotGrab from './m5-why-not-grab.json';
 import m5WindowRoom from './m5-window-room.json';
+import m6BreadFirst from './m6-bread-first.json';
+import m6BrokenLeg from './m6-broken-leg.json';
+import m6EightyRings from './m6-eighty-rings.json';
+import m6FortySacks from './m6-forty-sacks.json';
+import m6NineDaysGrain from './m6-nine-days-grain.json';
+import m6NineShort from './m6-nine-short.json';
+import m6OneList from './m6-one-list.json';
+import m6OwnWalls from './m6-own-walls.json';
+import m6ThreeKeys from './m6-three-keys.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
@@ -375,6 +384,15 @@ export const files: readonly unknown[] = [
   m5UnlitHill,
   m5WhyNotGrab,
   m5WindowRoom,
+  m6BreadFirst,
+  m6BrokenLeg,
+  m6EightyRings,
+  m6FortySacks,
+  m6NineDaysGrain,
+  m6NineShort,
+  m6OneList,
+  m6OwnWalls,
+  m6ThreeKeys,
   q3AfraidOfDark,
   q3AhoyDownstream,
   q3AlwaysEast,
