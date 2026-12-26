@@ -31,6 +31,7 @@ function One({ t: { id, node, chosen }, prev, story }: { t: Told; prev?: StoryNo
     case 'order': return <p className="soft">{node.prompt}</p>;
     case 'mend': return <p className="soft">{node.prompt}</p>;
     case 'battle': return <p className="soft">你在這裡遇上了{foeById(node.foe).name}。</p>;
+    case 'close': return <><h3>{node.title}</h3><Entry text={node.entry} /></>;
     case 'ending': return <><h3>{node.title}</h3><Entry text={node.entry} /></>;
     default: return null;
   }

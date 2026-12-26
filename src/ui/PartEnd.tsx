@@ -1,4 +1,5 @@
 /** 一部的結尾：自己程度的那幾章主線都走完時，各出現一次（docs/release-0.1.md、docs/release-0.2.md） */
+import { closings } from '../engine/closing.ts';
 import { finished } from '../engine/library.ts';
 import { type Part, evidenceOf, stateOf } from '../engine/quest.ts';
 import { STAGE_NAME } from '../engine/growth.ts';
@@ -24,7 +25,6 @@ const OWN: Readonly<Record<string, readonly string[]>> = {
   'three-7': ['最後一頁寫完了，旁邊還留著很寬的空白。', '想回去哪一段，就翻到哪一段。走過的地方都還在，沒幫完的忙，也還有人在等你。'],
 };
 /** 桌上三樣東西都看過的人，書裡會夾著一張小紙。沒看過的人什麼也不提示（docs/ending-program.md 第 9 項） */
-const THREE = ['saw-recopy', 'saw-unbind', 'end-margin'];
 const slip = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 110" fill="none" stroke="#4a3a28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 296 3l-3 103L7 107z" fill="#f3e6c6" stroke="#b79f72"/><path d="M30 34c14-6 26-4 34 3 8-7 20-9 34-3v44c-14-6-26-4-34 3-8-7-20-9-34-3zM64 37v44"/><path d="M122 78l44-44c6-3 12 2 10 8l-40 42zM136 84l-14-6"/><path d="M206 30h62v54h-62zM222 42h30M222 50h30M222 58h30M222 66h20"/></svg>')}`;
 /** 每一卷的書名（docs/outline-full.md） */
 const VOLUME: Record<number, string> = { 3: '地圖上的空白', 4: '好心的大人', 5: '桌上的五份紀錄', 6: '對證', 7: '寫回那一頁' };
@@ -44,7 +44,7 @@ export function PartEnd({ part, next, sequel, save, onClose }: { part: Part; /**
       <p className="soft">〈{VOLUME[part.grade]}〉</p>
       <div className="scroll">
         {(OWN[`${part.id}-${part.grade}`] ?? page.text).map((x) => <p key={x}>{x}</p>)}
-        {part.grade === 7 && THREE.every((f) => p.flags.includes(f)) && <img className="slip" src={slip} alt="一張小紙，畫著一本書、一把裁紙刀、一張寬邊的紙，一樣大" />}
+        {part.grade === 7 && closings(p).read.length === 3 && <img className="slip" src={slip} alt="一張小紙，畫著一本書、一把裁紙刀、一張寬邊的紙，一樣大" />}
         <ul className="powers">{rows.map(([name, n]) => <li key={name}><span>{name}</span><b>{n}</b></li>)}</ul>
         <h3>{page.meanwhile}</h3>
         <ul>

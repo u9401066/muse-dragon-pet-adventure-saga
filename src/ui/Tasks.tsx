@@ -11,7 +11,7 @@ const titleOf = (id: string) => quests.find((q) => q.questId === id)?.title ?? c
 const Steps = ({ t }: { t: Task }) => <p className="steps" aria-label={`第 ${t.step + 1} 步，共 ${t.steps} 步`}>{Array.from({ length: t.steps }, (_, i) => <i key={i} className={i < t.step ? 'past' : i === t.step ? 'now' : ''} />)}<span>第 {t.step + 1} 步，共 {t.steps} 步</span></p>;
 const Tag = ({ t }: { t: Task }) => <span className={t.giver ? 'tag side' : 'tag'}>{t.giver ? '委託' : '主線'}</span>;
 
-export function Tasks({ save, here, onLead, reread, listen }: { save: SaveData; here: string; onLead: Lead; reread: (id: string) => ReactNode; listen: (id: string) => ReactNode }) {
+export function Tasks({ save, here, onLead, reread, listen, onTable }: { save: SaveData; here: string; onLead: Lead; reread: (id: string) => ReactNode; listen: (id: string) => ReactNode; /** 回桌邊再選一樣 */ onTable: () => void }) {
   const b = boardOf(save, here), { now, main } = b, past = told(save.progress);
   const lead = (t: Task) => onLead(t, t.giver ? t.id : null);
   const where = (t: Task) => `${t.zone === here ? '就在這裡' : t.place}${t.giver ? `，${t.giver}` : ''}`;
@@ -26,7 +26,8 @@ export function Tasks({ save, here, onLead, reread, listen }: { save: SaveData; 
       <div className="row"><button type="button" className="go small" onClick={() => lead(now)}>{now.zone !== here ? `往${now.place}走` : now.object ? '帶我去' : '自己去找'}</button></div>
       {now.zone === here && !now.object && <p className="soft">這一步要靠自己找線索，地圖上不會標出來。</p>}
       {reread(now.id)}
-    </article> : <p>適合你程度的主線都走完了。下面還有人在等你。</p>}
+    </article> : <p>{b.shut ? '這本書闔上了。下面還有人在等你。' : '適合你程度的主線都走完了。下面還有人在等你。'}</p>}
+    {b.table && <article className="task"><h3>{titleOf(b.table)}</h3><p className="soft">想再看看，桌上的三樣東西都還在。</p><button type="button" className="quiet small" onClick={onTable}>回到桌邊</button> {b.shut && reread(b.table)}</article>}
 
     {past.length > 0 && <details className="done saga"><summary><b>主線回顧</b>　{past.length} 幕</summary>
       {past.map((a) => <article key={a.id}><h3>{actTitle(a.id)}</h3><p>{a.after}</p></article>)}

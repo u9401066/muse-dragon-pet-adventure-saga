@@ -26,7 +26,7 @@ import { memory } from './knight.ts';
 const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信', record: '紀錄', guide: '須知', notice: '告示', ballad: '歌謠', bestiary: '生靈志', debate: '爭論' };
 
 /** 手札的前兩頁：任務、見聞。第三頁「練習」在 Practice.tsx，寫錯的題接在它下面 */
-export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDictate }: { /** 面板的分頁列 */ head: ReactNode; tab: 'tasks' | 'finds'; here: string; onGo: (id: string) => void; onLead: Lead; save: SaveData; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void }) {
+export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDictate, onTable }: { /** 面板的分頁列 */ head: ReactNode; tab: 'tasks' | 'finds'; here: string; onGo: (id: string) => void; onLead: Lead; save: SaveData; onAnswer: (id: string, choice: number) => void; onDictate: (script: string) => void; onTable: () => void }) {
   const [proof, setProof] = useState<ReturnType<typeof evidenceOf>[number] | null>(null);
   const [open, setOpen] = useState<Text | null>(null);
   const [again, setAgain] = useState<string | null>(null);
@@ -50,7 +50,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       <span><b>{r.title}</b><small>{GENRE[r.genre]}{progress.marks[r.readingId] ? '　讀到一半' : finished(r, progress) && '　讀過了'}</small></span><span>{r.found}</span>
     </button>
   );
-  if (tab === 'tasks') return <Leaf head={head}><Tasks save={save} here={here} onLead={onLead} reread={reread} listen={listen} /></Leaf>;
+  if (tab === 'tasks') return <Leaf head={head}><Tasks save={save} here={here} onLead={onLead} reread={reread} listen={listen} onTable={onTable} /></Leaf>;
   return <section className="sheet">{head}
     <Jumps list={[['clue', '線索', clues.filter((c) => !c.answer).length], ['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['proof', '證物', proofs.length], ['foes', '失名者', 0], ['road', '足跡', 0]]} />
     <div className="scroll">

@@ -14,9 +14,9 @@ import { zh } from './volume.ts';
 /** 一段的字數：低於 low 就被打斷太早，高於 high 就太久沒有事做。中間的 goal 是寫新稿的目標 */
 export const RANGE = { low: 100, goal: [300, 800], high: 1200 } as const;
 type Stop = Exclude<StoryNode['type'], 'narration' | 'line' | 'branch'> | 'walk';
-const STOP: Record<Stop, string> = { choice: '選擇', passage: '殘卷與題目', testify: '對證', order: '排順序', mend: '拼信', recall: '填回名字', write: '自己寫一句', battle: '戰鬥', tale: '小說頁', ending: '結局', walk: '走去下一個地方' };
+const STOP: Record<Stop, string> = { choice: '選擇', passage: '殘卷與題目', testify: '對證', order: '排順序', mend: '拼信', recall: '填回名字', write: '自己寫一句', battle: '戰鬥', tale: '小說頁', ending: '結局', close: '闔書', walk: '走去下一個地方' };
 /** 小說頁和結局也是在讀，不算打斷 */
-const reads = (s: Stop) => s === 'tale' || s === 'ending';
+const reads = (s: Stop) => s === 'tale' || s === 'ending' || s === 'close';
 
 export interface Stretch { ids: string[]; chars: number; stop: Stop }
 /** 分岔的兩邊都走。同一段從不同的地方接進來，只算一次 */

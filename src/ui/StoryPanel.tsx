@@ -258,7 +258,7 @@ export function Mend({ node, back, onDone }: { back?: React.ReactNode; node: Ext
 /** 這個結局會放進行囊的東西 */
 const gifts = (id: string, ending: string) => [...new Set(content.ending(id, ending)?.items ?? [])].flatMap((x) => itemById(x) ?? []);
 
-export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer, onBattle, onFlag, onGrade, onStop, onEnding }: {
+export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer, onBattle, onFlag, onGrade, onStop, onShut, onEnding }: {
   story: Script; /** 這一篇有海語可以聽寫 */ hear: boolean;
   at: string; until?: string | undefined;
   /** 旗標是否成立，分岔時查詢 */
@@ -267,7 +267,7 @@ export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer
   told: () => Told[];
   /** 走到新的節點，供存檔記住位置；turns 是這一步經過的岔路 */
   onAt: (id: string, turns: readonly string[]) => void; onAnswer: (id: string, choice: number) => void;
-  onBattle: (foe: string, next: string, turns: readonly string[], tune: Extract<StoryNode, { type: 'battle' }>['tune']) => void; onFlag: (flag: string) => void; onGrade: (grade: 3 | 5) => void; onStop: (turns: readonly string[]) => void; onEnding: (id: string, dictate: boolean) => void;
+  onBattle: (foe: string, next: string, turns: readonly string[], tune: Extract<StoryNode, { type: 'battle' }>['tune']) => void; onFlag: (flag: string) => void; onGrade: (grade: 3 | 5) => void; onStop: (turns: readonly string[]) => void; /** 在 close 那一頁把書闔上 */ onShut: () => void; onEnding: (id: string, dictate: boolean) => void;
 }) {
   /** 主線每一幕開始前的前情，只在第一次開始時出現 */
   const act = actNote(story.id), [intro, setIntro] = useState(() => (told().length === 0 ? act?.before : undefined));
@@ -323,10 +323,16 @@ export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer
       // 「三個辦法都試試」這類會回來的選擇：試過的打勾；全部試過就都能再選，不會卡住
       const tried = node.options.map((o) => (o.effects ?? []).some((e) => e.kind === 'flag' && holds(e.flag))), all = tried.every(Boolean);
       const ask = <><h2 className="ask">{node.prompt}</h2>
-        <div className="choices">{steady(`${story.id}/${id}`, node.options.length).map((i) => ({ o: node.options[i]!, i })).map(({ o, i }) => (
-          <button key={o.text} type="button" className="choice" disabled={tried[i] && !all} onClick={() => { for (const e of o.effects ?? []) { if (e.kind === 'flag') onFlag(e.flag); if (e.kind === 'grade') onGrade(e.grade); } go(o.next, i); }}>{o.text}{tried[i] && !all && <b>看過了</b>}</button>
+        <div className="choices">{(node.table ? node.options.map((_, i) => i) : steady(`${story.id}/${id}`, node.options.length)).map((i) => ({ o: node.options[i]!, i })).map(({ o, i }) => (
+          <button key={o.text} type="button" className="choice" disabled={tried[i] && !all && !node.table} onClick={() => { for (const e of o.effects ?? []) { if (e.kind === 'flag') onFlag(e.flag); if (e.kind === 'grade') onGrade(e.grade); } go(o.next, i); }}>{o.text}{tried[i] && (!all || node.table) && <b>看過了</b>}</button>
         ))}</div></>;
       return lines.length ? novel(ask) : <section className="sheet low">{ask}{back}</section>;
+    }
+    case 'close': {
+      const art = taleArt(story.id, node.page ?? id);
+      return <section className="sheet letter close"><p className="count">全書完</p><h2><Phrases text={node.title} /></h2>
+        <div className="scroll">{art && <Plate src={art} />}<Entry text={node.entry} /></div>
+        <button type="button" className="go" onClick={onShut}>把書闔上</button><button type="button" className="quiet" onClick={() => go(node.next)}>翻回桌邊</button></section>;
     }
     case 'ending': return (
       <section className="sheet low ending"><p className="count">{story.quest || story.tale ? story.title : `${story.title}　完`}</p><h2><Phrases text={node.title} /></h2>

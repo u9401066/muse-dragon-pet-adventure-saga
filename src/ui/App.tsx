@@ -17,6 +17,7 @@ import { bearing, objectsOf, TILE } from '../engine/map.ts';
 import { signature, travellers } from '../../assets/map/party/appearance.ts';
 import { suitOf, wornItems } from './battle-art.ts';
 import { retell } from '../engine/retell.ts';
+import { TABLE, tableAt } from '../engine/closing.ts';
 import { BREATH } from '../engine/breath.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
 import { levelAt } from '../engine/reach.ts';
@@ -416,6 +417,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           onBattle={(f, next, turns, tune) => fight({ foe: f, ...(tune && { tune }), object: null, next, script: o.script, turns })} onFlag={(flag) => act({ type: 'flag', flag })} onGrade={regrade}
           onStop={(turns) => { const { quest } = scriptOf(o.script); if (quest) tell(quest.title, stand(o.script).beat === 0 ? 'accepted' : 'progress'); keep(o.script, null, stand(o.script).beat + 1, turns); if (quest && quest.thread !== 'main') act({ type: 'track', quest: o.script }); setOverlay(null); redress(); }}
           hear={save.settings.voice && heardIn(scriptOf(o.script)).some((h) => voice.canSay(h.key))}
+          onShut={() => { if (book.current!.save.progress.story[o.script]?.ending) keep(o.script, null); setOverlay(null); redress(); }}
           onEnding={(ending, test) => {
             const script = scriptOf(o.script);
             const before = townOf(zone, save.progress), { gains } = act({ type: 'ending', chapter: o.script, ending }), after = townOf(zone, book.current!.save.progress);
@@ -476,7 +478,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             onEvolve={(hearts) => { const from = save.dragon.stage, { gains, save: now } = act({ type: 'evolve', hearts }); if (gains.stage) setOverlay({ kind: 'evolve', from, to: gains.stage, look: now.dragon.look, heart: hearts[0]! }); }} />}
           {o.tab === 'skills' && <SkillTree head={head} save={save} alone={scene.alone} act={act} />}
           {o.tab === 'lineage' && <Leaf head={head}><Lineage save={save} onLook={(look) => act({ type: 'look', look })} onReshape={(look, hearts) => { act({ type: 'reshape', look, hearts }); turn('nest', heartOf(hearts[0]!).swallow); }} /></Leaf>}
-          {(o.tab === 'tasks' || o.tab === 'finds') && <Speech.Provider key={o.tab} value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}><Journal head={head} tab={o.tab} save={save} here={where === 'zone' ? zone.id : ''} onGo={(id) => { errand.current = id; setOverlay(null); }}
+          {(o.tab === 'tasks' || o.tab === 'finds') && <Speech.Provider key={o.tab} value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}><Journal head={head} tab={o.tab} save={save} here={where === 'zone' ? zone.id : ''} onTable={() => setOverlay({ kind: 'story', script: TABLE.quest, at: tableAt(save.progress) })} onGo={(id) => { errand.current = id; setOverlay(null); }}
             onLead={(t, quest) => { act({ type: 'track', quest }); if (where === 'kingdom') bound.current = stopOf(zoneById(t.zone)).at; else if (t.zone === zone.id) errand.current = t.object ?? null; else tell(`按「離開」走上大道，往${t.place}走`); setOverlay(null); }}
             onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script, back: 'tasks' })} /></Speech.Provider>}
           {o.tab === 'drill' && <Practice head={head} below={<Missed save={save} />} save={save} onAnswer={(id, given) => act(typeof given === 'string' ? { type: 'hand', id, text: given } : { type: 'answer', id, choice: given, drill: true })} />}

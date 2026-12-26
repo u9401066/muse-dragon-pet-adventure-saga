@@ -172,6 +172,8 @@ const storyNodeSchema = z.discriminatedUnion('type', [
         }),
       )
       .min(2),
+    /** 桌上的東西：次序不變，看過的還能再看 */
+    table: z.boolean().optional(),
   }),
   /** 對證：對方說一段話，從證物裡選出與它矛盾的那一份（docs/story-format.md） */
   z.object({
@@ -230,6 +232,16 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     else: z.string().min(1),
     /** 出版以後才加的分岔。舊存檔沒有記，往回看時走 else，所以 else 要接從前就有的內容 */
     late: z.boolean().optional(),
+  }),
+  /** 可以在這裡把書闔上，也可以接著往 next 翻（docs/ending-program.md 第 4 項）。不是 ending：故事沒有往下一幕走 */
+  z.object({
+    type: z.literal('close'),
+    road: z.string().min(1),
+    title: z.string().min(1),
+    entry: z.string().min(40).max(150),
+    /** 用哪一頁的插圖 */
+    page: z.string().min(1).optional(),
+    next: z.string().min(1),
   }),
   z.object({
     type: z.literal('ending'),
