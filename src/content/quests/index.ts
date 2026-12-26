@@ -58,6 +58,7 @@ import m5UnlitHill from './m5-unlit-hill.json';
 import m7BlankSlips from './m7-blank-slips.json';
 import m7BootCircles from './m7-boot-circles.json';
 import m7CountYourselves from './m7-count-yourselves.json';
+import m7WroteAlone from './m7-wrote-alone.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
@@ -307,6 +308,7 @@ export const files: readonly unknown[] = [
   m7BlankSlips,
   m7BootCircles,
   m7CountYourselves,
+  m7WroteAlone,
   q3AfraidOfDark,
   q3AhoyDownstream,
   q3AlwaysEast,
