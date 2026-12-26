@@ -108,14 +108,15 @@ export class Shadows {
     return slot;
   }
 
-  private paint(time: number, delta: number) {
+  private paint(time: number) {
     if (!this.strength && !this.active.size) return;
-    this.budget.tick(delta);
+    // Phaser 的動畫時間會把慢幀抹平，降載要看兩次畫面之間真正經過的時間。
+    this.budget.tick(this.scene.game.loop.rawDelta);
     const view = this.scene.cameras.main.worldView, light = this.light();
     const scan = time >= this.next;
     if (scan) this.next = time + 120;
     this.pass(this.team, true, view, light);
-    if (!scan) return;
+    if (!scan && this.budget.scenery > 0) return;
     if (!this.strength || !this.budget.scenery || light.night >= .99) {
       for (const body of this.active.keys()) if (!this.team.has(body)) this.release(body);
     } else this.pass(this.subjects, false, view, light);
