@@ -1,0 +1,685 @@
+{
+  "questId": "m7-dragon-recites",
+  "title": "小龍背出立誓那一夜",
+  "curriculum": [
+    "國 Ad-IV-1",
+    "英 Ae-IV-7",
+    "社 公Bc-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "小龍",
+  "note": "五個人各說了一遍十八年前的那一夜，說到同一個地方都停住。小龍說牠記得後面，牠那時候就在旁邊。",
+  "needs": [
+    "done:m7-pass-the-papers"
+  ],
+  "cast": {
+    "cyrus": "賽勒斯",
+    "glenn": "葛蘭",
+    "elaine": "伊蓮",
+    "maree": "瑪芮",
+    "rhodes": "羅德",
+    "hagen": "哈根",
+    "rose": "蘿絲"
+  },
+  "beats": [
+    {
+      "object": "round-table",
+      "at": "a01",
+      "until": "b01",
+      "objective": "天黑了，五張椅子還坐著人。請五個人各說一遍，那一夜發生了什麼"
+    },
+    {
+      "object": "tower-lamp7",
+      "at": "b01",
+      "until": "c01",
+      "objective": "小龍把頭從窗子伸進來，擋住了塔頂的燈。過去聽牠說"
+    },
+    {
+      "object": "rhodes7",
+      "at": "c01",
+      "objective": "大家都在看羅德。坐到他旁邊去"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "round-table",
+      "talk": [
+        "桌上點過的蠟燭留下五圈蠟油，一圈疊著一圈。沒有人去刮掉它。"
+      ]
+    },
+    {
+      "object": "rhodes7",
+      "talk": [
+        "「昨天晚上有人坐在我旁邊。」他說，「我不知道為什麼，今天早上肩膀比較輕。你是哪一位？」"
+      ]
+    },
+    {
+      "object": "elaine7",
+      "talk": [
+        "她的椅子沒有搬回原來的位子，現在放在羅德旁邊。「這裡看窗戶比較清楚。」她說。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "天黑以後，塔主們沒有回去。林妮把樓下的門關上，蘿絲洗好碗，也坐下來了。桌上只點一根蠟燭，五張紙釘在牆邊的木板上，風從窗縫進來，紙角一掀一掀的。",
+      "en": "It is dark, but the tower masters have not gone home. Rose has washed the bowls, and Linnie has closed the door downstairs. There is one candle on the table, and the five papers move a little in the wind.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "小龍不在屋子裡。牠中午吃了三條麵包的邊，肚子圓圓的，下樓的時候卡在第二個轉角，哈根和巴特推了半天才推出去。牠說牠今天晚上睡塔頂的平臺就好，比較寬。",
+      "en": "The dragon is not in the room. It ate too much at lunch and got stuck on the stairs, and it took two men to push it out. Tonight it will sleep on the roof.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你坐在小凳子上，想起下午那五張紙。它們說的是四百零三年，四百零五年，四百一十年。還有一天沒有人提，就是他們裁掉那一頁的那天晚上。",
+      "en": "You sit on the stool and think about the five papers. They tell about 403, 405 and 410. But nobody has said a word about one night, the night they cut the page out.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我想問一件事。立誓的那一天，是幾月幾日？",
+      "en": "I would like to ask something. The night you made your promise, what day was it?",
+      "next": "a04b"
+    },
+    "a04b": {
+      "type": "narration",
+      "text": "有一會兒，只聽見爐子裡的木頭在響。這個日子，你在那五條紙邊的背面看過，在星塔也看過。他們五個人從來沒有當著別人的面說出來。",
+      "en": "For a moment there is only the sound of the fire. You have seen the date on old papers. But the five of them have never said it out loud in front of other people.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "四百一十三年，一月二十日。下午還坐在這張桌子旁邊，樓梯上有人走動，我們怕被聽見，天黑以後就把書搬到塔底下，最下面的那一間。",
+      "en": "January twentieth, 413. In the afternoon we sat at this table. But people were on the stairs, and we were afraid they would hear. So after dark we carried the book down to the lowest room.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那天晚上我也在這座城裡。我發燒剛退，睡在北坡一戶人家的廚房，走路到這裡，大概一刻鐘。",
+      "en": "I was in this city that night, too. My fever was just gone, and I was asleep in a kitchen on North Hill. It is fifteen minutes from here.",
+      "listen": "kitchen",
+      "next": "a06b"
+    },
+    "a06b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "喔！所以那天晚上，我們兩個離得好近！",
+      "en": "Oh! So you and I were really close to each other that night!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "五個人都看著她。她說得很平常，跟說湯好了一樣。她九歲，十二天以前騎著一匹馬進城，懷裡有一封信。這座城裡只有她一個人可以告訴他們，那個地方是什麼樣子，沒有人去問她。",
+      "en": "They all look at her. She says it very simply. She was nine years old, and she was the one person in the city who could tell them about that place. Nobody went and asked her.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我們不知道有妳。",
+      "en": "We didn't know about you.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我知道，所以我現在來聽。請你們說給我聽，那天晚上是怎麼過的。一個一個說，不用說得很好。",
+      "en": "I know. That is why I am here now. Please tell me about that night, one at a time. You don't have to tell it well.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "五個人說同一個晚上",
+      "text": "賽勒斯先說。他說得最有次序，幾點，幾個人，誰坐在哪裡。那天晚上八點，五個人在下面到齊，《王國編年史》攤在地上，因為那一間沒有桌子。那間屋子冷得很，只有角落一塊大石頭是溫的，大家的手都凍僵了，就輪流過去靠一靠。書上那一頁寫著一月的事，是他自己寫的，寫到一半，停在十二日。他們要決定後面怎麼寫。\n\n「我問大家，怎麼寫。」他說，「有人說，照實寫。大家都說好。然後……」他想了一會兒，「談到很晚。後來就決定了。」\n\n葛蘭說，他記得蠟燭。一根蠟燭燒兩個鐘頭，他帶了五根去，多帶的，本來以為兩根就夠了。他在旁邊算糧，算給自己看，沒有給別人看。他說他說過一句話，說糧的事他來補。說完以後，他就一直數蠟油滴了幾滴，數到四百多。\n\n「再來呢？」希爾薇問。\n\n「再來就天亮了。」葛蘭說。\n\n伊蓮說她一直走來走去。從樓梯口走到最裡面，十一步，再走回來。那一間沒有窗戶，她走到樓梯口，是想聽外面有沒有風。她那年三十歲，是第一次五位塔主一起開會，本來想好要說兩件事，寫在手心上，後來手心出汗，看不清楚了。她說了一件。\n\n「另外一件呢？」\n\n伊蓮的手指在桌面上，沿著木紋畫過去。「另外一件不是我的事。」她說，「是我聽見的。」她沒有再說下去。\n\n瑪芮說得最短。她說他們講得太快。\n\n「洛恩話，我那時候學了二十年。」她說，「可是他們小聲講，又快，兩個人一起講，我就聽不懂了。我聽懂 page，聽懂 cut，還有 nobody will know。我想問，這句是什麼意思？可是大家都很累了，我不好意思。」她停了一下，「I signed it. 有一行，我到現在還不知道是什麼意思。」\n\n賽勒斯看著她，臉色都變了。「妳應該叫我停下來的。」他說。\n\n「對。」瑪芮說，「You should have asked.」\n\n「還有一個字，」瑪芮又說，「我那天晚上學會的，慌。你們說了好多次，大家會慌。我問賽勒斯，慌是什麼。他用手比給我看。」她把兩隻手舉起來，十根手指頭在空中亂抖，「我那時候想，喔，就是我們現在這樣。」\n\n沒有人笑。賽勒斯看著自己的手。\n\n輪到羅德。哈根彎下腰，小聲跟他說，元帥，他們在說十八年前一月二十日的晚上，您也在。羅德很用力地想。他把兩隻手翻過來看，看手掌，又看手背。\n\n「那天我的靴子是溼的。」他說，「從水邊走回來，走了八天，都沒有乾過。有人叫我把靴子脫掉，去烤一烤。我說不用。」\n\n「是我叫您的，元帥。」哈根說，「在樓梯口。您說，還有人的靴子比我的更溼。」\n\n「是嗎？」羅德說，「他們在哪裡？」\n\n哈根沒有回答，把他椅背上的披風往上拉了一點。\n\n「再來呢？」\n\n「再來……」羅德說，「再來就沒有了。」\n\n五個人都說完了。你把他們說的話在腦子裡排在一起，排成一條，從八點排到天亮。八點，九點，十點，都有。蠟燭換過一次，有。蠟燭換過第二次，第三次，有人走路，有人滴蠟油，有人聽不懂。\n\n然後中間就空了一段。不管從哪一個人的椅子上往那裡看，看到的都是同一個地方，他們都走到那裡，停下來，從旁邊繞過去，再接著說天亮了。\n\n你看過這個樣子。桌上那五條紙邊圍住的，也是這樣的一塊。\n\n「中間呢？」小布問。他不知道什麼時候跑上來的，坐在樓梯口啃麵包，「蠟燭換了四次，你們只說了前面兩根。」\n\n葛蘭張開嘴，好像要回答，又去看伊蓮。伊蓮看瑪芮，瑪芮看賽勒斯。賽勒斯看著桌上的編年史，好像那上面會寫。\n\n「你們沒有說謊。」希爾薇說。\n\n「沒有。」賽勒斯說。\n\n「可是你們每一個人都知道，自己跳過去了一段。」\n\n「知道。」伊蓮說，「有時候半夜睡不著，會想到那裡。快要想到的時候，我就起來看天氣。」\n\n蠟燭燒到底了，火晃了兩下。蘿絲站起來，去櫃子裡找新的。沒有人回答她。",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "屋子裡暗了一下，又亮起來。新的蠟燭點好了，你看著葛蘭的手，他的手指又在桌子底下動。你想起小龍替你記著的那件事，有一題，已經問到第二次了。",
+      "en": "The room goes dark for a moment, and then Rose lights a new candle. Glenn's fingers are moving under the table again. You remember a question. You have asked him two times, and the dragon has been counting.",
+      "listen": "candle",
+      "next": "c1"
+    },
+    "c1": {
+      "type": "choice",
+      "prompt": "五個人都停在那裡。你要先跟誰說話？",
+      "options": [
+        {
+          "text": "問葛蘭：「你說那一頁後來有寫回去，然後呢？」",
+          "next": "c1a"
+        },
+        {
+          "text": "問瑪芮：「妳不懂的是哪一行？我念給妳聽。」",
+          "next": "c1b"
+        }
+      ]
+    },
+    "c1a": {
+      "type": "narration",
+      "text": "他抬頭看你，手指停下來了。他深深吸一口氣，這一次沒有流汗，也沒有去找碗。",
+      "en": "He looks up at you, and his fingers stop. He takes a deep breath. This time he does not look around for a bowl.",
+      "next": "c1a2"
+    },
+    "c1a2": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "第三次了。……然後，晚梨村就不見了。六十四個人。紙上寫「一個也沒有少」，我覺得怪怪的，我還是簽了。就是這樣。",
+      "en": "This is the third time. Well, then Late Pear Village was gone. Sixty-four people. The paper said \"not one was missing.\" It felt wrong to me, and I still signed it. That's all.",
+      "next": "a11"
+    },
+    "c1b": {
+      "type": "narration",
+      "text": "瑪芮說，第四行。賽勒斯把手伸到編年史的封底，從夾層裡拿出一張摺成四摺的紙。原來他也帶來了。他沒有打開，放在桌子中間，用手掌壓著。",
+      "en": "\"Line four,\" says Maree. Cyrus puts his hand inside the back cover of the big book and takes out a folded paper. He puts it on the table, but he does not open it yet.",
+      "next": "c1b2"
+    },
+    "c1b2": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "等一下我自己念，一個字一個字念，念到妳懂為止。這一行是我寫的，我那時候應該看一看妳的臉。",
+      "en": "I will read it to you myself, word by word, until you understand. I wrote that line. I should have looked at your face that night.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "就在這個時候，塔頂的燈暗了。燈沒有熄，是有一個很大的東西把它擋住。東邊的窗戶被推開來，一顆頭伸進來，鼻子上還有一點沒舔乾淨的奶油。",
+      "en": "Just then the big lamp goes dark. It has not gone out. Something large is standing in front of it. The east window opens, and a head comes in, with butter on its nose.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我都聽見了。……後面那一段，我有。",
+      "en": "I heard all of it. The missing part, I have it.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "小龍的肩膀卡在窗框外面，只有脖子進得來，燈就在牠的耳朵旁邊，把牠的鱗片照得一片一片都是金的。葛蘭把兩張椅子往後挪，讓牠的下巴有地方放。",
+      "en": "The dragon's shoulders will not fit through the window, so only its head and neck are inside. The lamp by its ear turns its scales to gold. Glenn moves two chairs to make room for its chin.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "去年在星塔我背過一次，只背一半。後面我也有聲音，可是那時候我聽不懂，不知道要怎麼背。",
+      "en": "I said some of it last year at Star Tower, but only half. I had the sounds of the rest, but I didn't understand them, so I didn't know how to say it.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我現在比較大了，聽得懂了。聽懂以後，我有一點不想背。",
+      "en": "I'm bigger now, and I understand. And now that I understand it, I don't really want to say it.",
+      "listen": "understand",
+      "next": "b03b"
+    },
+    "b03b": {
+      "type": "narration",
+      "text": "你問牠為什麼。小龍看了看屋子裡的人，把聲音壓低，可是牠現在長這麼大了，壓低的聲音連樓梯口的小布都聽得見。",
+      "en": "You ask it why. The dragon looks around and tries to whisper. But it is so big now that even Bu, by the stairs, can hear its whisper.",
+      "next": "b03c"
+    },
+    "b03c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "裡面有人說了不好的話。羅德陪我玩過鞋子，瑪芮給過我魚。我背完以後，你們會不會就不喜歡他們了？",
+      "en": "Somebody says bad things in it. Rhodes let me play with his boots, and Maree gave me fish. When you have heard it, will you all stop liking them?",
+      "next": "b03d"
+    },
+    "b03d": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我不知道。……可是你一個人知道，肚子會一直脹。說出來，我們一起想要不要喜歡。",
+      "en": "I don't know. But if you are the only one who knows, your stomach will go on hurting. Tell us, and then we can all think about it together.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "牠看著你。你知道牠在問什麼。牠不是怕忘記，牠從來不會忘記。你想起牠肚子圓圓地趴在地上，背著五百多個名字的那個冬天，就把椅子拉過去，坐到牠的下巴旁邊。",
+      "en": "It looks at you, and you know what it is asking. You remember last winter, when it was carrying more than five hundred names and could not get up. So you pull your stool over and sit next to its chin.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "等一等。那個房間沒有別人。門是我自己鎖的。",
+      "en": "Wait. There was nobody else in that room. I locked the door myself.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "有我啊。你們不是一直來靠著我嗎？你的手最冰，伊蓮的手比較小，葛蘭靠一下就走，一直說對不起，好像踩到人家的腳。",
+      "en": "I was there! You all kept leaning on me. Your hands were the coldest. Elaine's were smaller. Glenn never stayed long, and he said \"sorry\" every time, as if he had stepped on my foot.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "那塊溫溫的石頭。五個人的臉，你一張一張看過去，每一張都是一樣的表情。十八年來他們以為沒有人知道，原來那天晚上，他們一直把手放在知道的那個人身上。",
+      "en": "The warm stone! You look from one face to the next, and they are all the same. For eighteen years they thought nobody knew. But all that night, their hands were on somebody who was listening.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "那麼你冷不冷？我們一直把冰的手放上去。",
+      "en": "Weren't you cold? We kept putting our icy hands on you.",
+      "listen": "hands",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "還好啦，蛋殼很厚。……好，我要背了。我照次序背，蠟燭換一次，我就說一次。你們不要插嘴，我怕我停下來就不想接了。",
+      "en": "It was all right. The shell was thick. Well, I'm going to begin. I'll tell you each time the candle was changed. Please don't stop me. If I stop, I may not want to go on.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "蛋裡聽見的那一夜",
+      "text": "蛋裡面沒有光。外面有什麼，要用聽的。\n\n門關上，鎖轉了一圈。五雙鞋子。有一雙是溼的，走一步，擠出一點水，走一步，擠出一點水。書放到地上，聲音很沉，灰塵飛起來，有人打了一個噴嚏，說抱歉。\n\n「怎麼寫？」\n\n這是第一次。說話的人手上有筆，筆尖碰到瓶口，叮，叮，在等別人說。\n\n「照實寫。」那雙溼靴子說，聲音很大，很直，「死了多少人，寫多少人。」\n\n「不知道有多少人。」\n\n「那就寫不知道。」\n\n大家都說好。有人開始磨墨，磨得很快。你要是那時候開門進去，會以為他們再一下子就寫完了。\n\n「外面的人怎麼辦？」有一個快快的聲音說，「城裡擠滿了逃難的人，每天只喝一碗湯。明天告訴他們，那個地方沒有了，他們會去搶糧倉。」\n\n「摸黑跑，會有人受傷。」一個比較年輕的聲音說，「四百零七年，我喊過一次。全高原的人跑了一整夜，那次運氣好。」\n\n「我也怕大家慌。」\n\n「怕大家慌。」\n\n「那先不要寫，」他們說，「等雪融了再寫。」他們每一個人都說怕大家慌，說的都是真的。\n\n蠟燭換了一根。第一次。\n\n「怎麼寫？」\n\n這一次問得比較慢。磨好的墨沒有用，乾掉了，又加水再磨。\n\n「不能空著。」有人說，「空著，人家會問。」\n\n「寫河水很大就好。」\n\n「照錯的圖走，會走錯路。照錯的書走，也會。」那雙溼靴子說，「錯的圖要燒掉。這一頁，裁掉吧，就不會有人再照著錯的走。」\n\n沒有人說好，也沒有人說不好。快快的那個聲音說：「糧我來補，不要寫出來。」他說得字都黏在一起。年輕的那個聲音走過來，走過去，走到第三趟，停下來說：「那一行，是我刮的。」她說完，等了一會兒，好像在等有人問她是哪一行。沒有人問。她又開始走。\n\n蠟燭換了一根。第二次。\n\n「怎麼寫？」\n\n“I wrote it wrong.” 有一個人說。她只說一次，說得很清楚，沒有人接她的話。過了一下，拿筆的人才說：「什麼？」她說：“Never mind.”\n\n然後很久沒有人說話。你聽見水從溼靴子裡滴出來，滴在石頭地上，一滴，一滴。\n\n「十個人還沒有回來。」\n\n這個聲音還是很直，可是變小了。它本來在屋子中間，後來走到牆角來，靠在蛋上。一個很重的背靠上來，蛋往旁邊歪了一點點。\n\n「我派出去的。」他說，沒有對誰說，「我叫他們去看看還有沒有人。最小的那個，鞋帶會掉。我忘了叫他打兩個結。」\n\n再來，蛋殼開始震。\n\n震得很輕，一下，一下，中間隔得不一樣長。聲音幾乎沒有，外面的人要很注意才聽得見。蛋裡面的人整個都在裡面，跟著一起晃。那時候的蛋還不知道那叫什麼，只覺得外面有一個東西很冷，想把它弄熱，弄了半天也弄不熱。\n\n有人聽見了。走來走去的那雙腳停了下來，停在三步遠的地方。蛋等著它走過來。它往前走了一步。\n\n然後它轉過身，走回去，開始翻書。書頁好大一張，嘩啦，嘩啦，翻得很大聲，翻得一點也沒有在看。她翻一頁，停一下，聽一聽，還在哭，她就再翻一頁。\n\n蠟燭換了一根。第三次。\n\n「怎麼寫？」\n\n這是第四次問。問的人已經不等別人回答了。\n\n「要是大家知道是我們，」他說，「明天誰還敢照著藥方煮藥？」\n\n「誰還敢來領糧？」\n\n「誰還看籤？」\n\n「大家不能知道。」\n\n剛剛他們說的是，怕大家慌。現在沒有人說那一句了。現在每個人說的，都是怕大家知道。這兩句話聽起來好像，他們自己沒有發現換過了。\n\n蠟燭換了一根。第四次，最後一根。\n\n刀子的聲音。第一刀好直。第二刀走走停停。第三刀很輕，像在切豆腐。第四刀一下去，就歪了，停住，那隻手抖得刀子碰到石頭，喀喀喀地響，他又切，又歪了。第五刀從頭到尾一口氣，切得好用力。\n\n然後是筆的聲音，五次。\n\n再來鎖就開了。鞋子一雙一雙走上去。最後一雙是溼的那一雙，走到門口，又走回來，把手放在蛋上，放了一下。\n\n「這塊石頭是溫的。」他說，「真好。」\n\n後來就沒有人來了。",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "小龍背完了。牠不學別人的聲音了，把下巴放在葛蘭挪出來的那塊地方，閉上眼睛。你用袖子把牠鼻子上的奶油擦掉。",
+      "en": "The dragon has finished. It puts its chin down in the place that Glenn made and shuts its eyes. You wipe the butter off its nose with your sleeve.",
+      "listen": "sleeve",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你沒有去看任何人的臉。你先把聽到的話在心裡排一遍，哪一句在前，哪一句在後。小龍給了你一個很好用的東西：蠟燭。",
+      "en": "You don't look at anybody's face. First you put the words in order in your mind. The dragon gave you something useful for that, the candles.",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "那一夜蠟燭換了四次。照小龍說的次序，把五件事排回去。",
+      "items": [
+        "有人說「照實寫」，大家都說好",
+        "第一次換蠟燭以後，有人說「裁掉吧」",
+        "第二次換蠟燭以後，有人靠在蛋上哭",
+        "第三次換蠟燭以後，大家改口說「不能知道」",
+        "換上最後一根蠟燭，刀子開始響"
+      ],
+      "hint": "想一想，每一件事的前後，蠟燭換到第幾根。",
+      "explanation": "八點的時候，他們真的想照實寫。「裁掉」在第一次換蠟燭以後，哭的聲音在第二次以後，「怕大家慌」在第三次以後換成了「怕大家知道」，刀子最後才響。",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "八點的時候，你們是要照實寫的。",
+      "en": "At eight o'clock, you were going to write the truth.",
+      "listen": "truth",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "是。墨都磨好了。……我一直以為，我們是一進門就決定的。我把「照實寫」忘了。我什麼都背得出來，這一句我忘了。",
+      "en": "Yes. The ink was ready. I always thought we decided as soon as we came in. I forgot that we said that. I can remember almost anything, and I forgot that one line.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "還有 “Never mind”。 你問我 what，我說算了。那天我要是再說一次，一次就好。",
+      "en": "And I said, \"Never mind.\" You asked me what I said, and I didn't say it again. If I had only said it one more time.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "她說的是真的。你把那一夜從頭想過去，好多地方只差一句話。伊蓮說「那一行是我刮的」，要是有人問，哪一行？瑪芮說 “I wrote it wrong.”，要是她肯再說一遍。",
+      "en": "She is right. You think through that night again. In so many places, only one sentence was missing. If only somebody had asked Elaine, \"Which line?\" Every door was open a little, once.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "希爾薇，他們都沒有說妳們的名字。他們說「那個地方」，說了十七次。我有數。",
+      "en": "Sylvie, they never said the name of your town. They said \"that place.\" They said it seventeen times. I counted.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "希爾薇點點頭。她從口袋裡拿出那條緞帶，在手指上繞了一圈，又解下來，收回去。她什麼也沒有說。過了一下，她站起來，去把窗子推開一點，讓小龍的脖子不要夾得那麼緊。",
+      "en": "Sylvie nods. She takes the ribbon out of her pocket, winds it around one finger, and puts it away again. Then she gets up and opens the window a little wider, so that it won't hurt the dragon's neck.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "屋子裡沒有人說話，可是你發現大家都看著同一個方向。那雙溼靴子是誰的，「十個人」是誰派出去的，每個人都知道了。只有一個人不知道。",
+      "en": "Nobody is speaking, but everyone is looking the same way. The wet boots, the ten men. They all know now whose voice it was. Only one person doesn't know.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "你們為什麼都看我？……哭的那個人，是誰？",
+      "en": "Why are you all looking at me? The man who was crying, who was he?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "哈根的嘴巴動了一下。他每天早上都告訴元帥他叫什麼，今天是幾號，靴子放在哪裡。這件事他沒有說過，因為連他也是今天晚上才知道的。",
+      "en": "Hagen's mouth moves. Every morning he tells the marshal his name, the date, and where his boots are. He has never told him this, because he did not know it himself until tonight.",
+      "next": "c4"
+    },
+    "c4": {
+      "type": "choice",
+      "prompt": "羅德在等。他的臉很乾淨，像在問明天會不會下雨。你要怎麼做？",
+      "options": [
+        {
+          "text": "搬著小凳子過去，坐到他旁邊，先不說話",
+          "next": "c4a"
+        },
+        {
+          "text": "看著他，告訴他：「是你。」",
+          "next": "c4b"
+        }
+      ]
+    },
+    "c4a": {
+      "type": "narration",
+      "text": "你把小凳子搬過去，挨著他坐下。他低頭看看你，你也看他。過了一會兒，他自己把眼睛轉回小龍那裡，看著牠鼻子前面的那雙靴子。是他的靴子，這兩天下過雪，還是溼的。",
+      "en": "You move your stool next to him and sit down. He looks at you, and you look at him. Then his eyes go to the boots by the dragon's nose. They are his, and they are wet from the snow.",
+      "next": "c4a2"
+    },
+    "c4a2": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "……是我的靴子。",
+      "en": "Those are my boots.",
+      "next": "c05"
+    },
+    "c4b": {
+      "type": "narration",
+      "text": "你說得很小聲，可是屋子裡每個人都聽見了。羅德沒有嚇一跳，他很認真地想，像在地圖上找一個地方，找了半天，那裡沒有字。",
+      "en": "You say it softly, but everyone hears. He is not shocked. He thinks about it very hard, like a man looking for a place on a map. He looks and looks, and there is no name there.",
+      "next": "c4b2"
+    },
+    "c4b2": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "我想不起來。……可是你不會騙我。你的臉不是那種臉。",
+      "en": "I can't remember it. But you wouldn't lie to me. You don't have that kind of face.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "喔。",
+      "en": "Oh.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "他只說了這一個字。他把兩隻手放在桌上，看著它們，好像它們是別人寄放在這裡的東西。然後他問了一句話，問得很有禮貌，跟他每天問別人名字的時候一樣。",
+      "en": "That is all he says. He puts his hands on the table and looks at them, as if someone left them there for him to keep. Then he asks a question, very politely.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "那個人，後來有沒有人陪他？",
+      "en": "Did anybody stay with him afterwards?",
+      "listen": "anybody",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "這句話你聽過。去年二月在星塔的火爐旁邊，小龍問過一模一樣的話，那時候伊蓮把臉轉過去，看著窗外，看到爐火都變小了。你忍不住去看她。",
+      "en": "You have heard this question before. Last February, by the fire at Star Tower, the dragon asked the very same thing. Elaine turned her face to the window and did not answer. Now you look at her.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "她今天沒有轉過去。她的手從袖子裡伸出來，放在桌子上，手指有一點抖。她的嘴巴動了動，你看得出她在數，你在心裡陪她數，一，二，三，四。她數到四就說了。",
+      "en": "This time she does not turn away. Her hands come out of her sleeves and lie on the table, shaking a little. She is counting. One, two, three, four. At four, she speaks.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "沒有。……我聽見了。我走過去一步，又走回來。我去翻書，翻得很大聲，這樣別人就聽不見你，你也不知道我聽見了。",
+      "en": "No. I heard you. I took one step, and then I went back. I turned the pages as loudly as I could, so that nobody would hear you, and you wouldn't know that I did.",
+      "listen": "loudly",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我那時候想，元帥一定不想給人看見。我替你想了一個理由。其實是我不知道要說什麼。",
+      "en": "I told myself, the marshal won't want anybody to see this. I made up that reason for you. The truth is, I didn't know what to say.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "不用說什麼啊。",
+      "en": "You don't have to say anything.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "伊蓮站起來。她搬著自己那張椅子，很重，椅腳在地上拖出一條長長的聲音，誰都沒有過去幫忙，因為她看起來不想要人家幫。她把椅子放在羅德旁邊，放得很近，坐下來。",
+      "en": "Elaine stands up. She takes her own heavy chair and pulls it across the floor. No one helps, because they can see that she doesn't want help. She puts it close to Rhodes and sits down.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "她沒有說話。羅德也沒有說話。他們兩個一起看著桌上那根蠟燭，後來羅德的肩膀慢慢低下來一點，像背了一個很重的東西走了很遠，有人在後面替他托著底。",
+      "en": "She says nothing, and neither does he. They look at the candle together. After a while his shoulders come down a little, as if he has carried something very far, and now someone is holding it up from below.",
+      "next": "c14b"
+    },
+    "c14b": {
+      "type": "narration",
+      "text": "小布從樓梯口走過來。他本來是上來拿麵包籃的，麵包早就涼了，他還抱著籃子。他把最後一條麵包切成兩半，放在那兩個人面前，切得一樣大。",
+      "en": "Bu comes over from the stairs. He only came up to get the bread basket. He cuts the last loaf into two halves, the same size, and puts them in front of Elaine and Rhodes.",
+      "next": "c14c"
+    },
+    "c14c": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我媽媽說，陪人家坐的時候，要有東西吃，不然會很尷尬。",
+      "en": "My mum says that when you sit with somebody, you need something to eat. If you don't, you never know where to look.",
+      "listen": "somebody",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "賽勒斯拿著那張摺成四摺的紙走過來。他把紙打開，照他答應過的，一個字一個字念出來，念給瑪芮聽，也念給你聽。",
+      "en": "Cyrus unfolds the paper. He keeps his promise and reads it aloud, word by word, to Maree and to you.",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "緘默之誓",
+      "text": "四百一十三年一月二十日夜，長明塔下。五人同立。\n\n一、此事說出，眾人必慌，慌則有人受傷。我們怕大家慌，故暫且不說。\n二、裁下之頁，每人各收一條，不可拼合。\n三、各人回去，把自己的那一件做到最好，便不會再有下一次。\n四、有人問起，只答「那年雪大」。我們怕人知道是誰。\n五、等到能說的那一天，由我們五個人自己說。\n\n　　　賽勒斯　葛蘭　伊蓮　瑪芮　羅德\n\n（「羅德」兩個字的墨，被水暈開了一點。）",
+      "glossary": [
+        {
+          "word": "同立",
+          "meaning": "一起說好，定下來"
+        },
+        {
+          "word": "暫且",
+          "meaning": "先這樣，以後再改"
+        },
+        {
+          "word": "拼合",
+          "meaning": "把分開的拼在一起"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-dragon-recites-p1-1",
+          "level": "interpret",
+          "prompt": "第一行寫「我們怕大家慌」，第四行寫「我們怕人知道是誰」。這兩個「怕」差在哪裡？",
+          "choices": [
+            "第一個怕現在的事，第四個怕很久以前的事",
+            "第一個是真心話，第四個是說來騙人的假話",
+            "第一個是葛蘭怕的，第四個是賽勒斯一個人怕的",
+            "第一個替別人擔心，第四個替自己擔心"
+          ],
+          "answer": 3,
+          "explanation": "第一行接著說「慌則有人受傷」，想的是城裡的人。第四行接著說「是誰」，想的是自己。兩個怕都是真的，那一夜蠟燭換到第三次的時候，前面那個悄悄換成了後面那個。"
+        },
+        {
+          "id": "m7-dragon-recites-p1-2",
+          "level": "infer",
+          "prompt": "立誓以後兩年，第幾行最先被證明是錯的？",
+          "choices": [
+            "第一行。說出來以後，城裡果然有人受傷",
+            "第三行。四百一十五年，晚梨村就不見了",
+            "第二行。五條紙邊隔天就被人拼起來了",
+            "第四行。大家都說那一年根本沒有下雪"
+          ],
+          "answer": 1,
+          "explanation": "第三行說各人把自己那一件做到最好，「便不會再有下一次」。兩年以後，五個人照樣各做各的，誰也沒有說出覺得怪怪的那一句，晚梨村就不見了。"
+        },
+        {
+          "id": "m7-dragon-recites-p1-3",
+          "level": "evaluate",
+          "prompt": "今天晚上以後，要照第五行去做，他們最先該想清楚哪一件事？",
+          "choices": [
+            "要先說給誰聽，那些人最想知道什麼",
+            "五個人的名字，要照年紀還是照高矮來寫",
+            "要用哪一種紙，才能放得跟石頭一樣久",
+            "怎麼樣說，聽的人才不會知道有哪幾個人"
+          ],
+          "answer": 0,
+          "explanation": "第五行說「由我們五個人自己說」，沒有寫要說給誰聽。希爾薇那天晚上就睡在一刻鐘外的地方，沒有人想到她。最該聽見的人是誰，紙上空著。"
+        }
+      ],
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "第四行。原來是這個意思。……「那年雪大」。每年冬天我的船員都問我，我就是這樣回答的。I thought it was about the weather.",
+      "en": "Line four. So that is what it means. \"It snowed a lot that year.\" My sailors asked me every winter, and that was my answer. I thought it was about the weather.",
+      "listen": "weather",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "是我的錯。我寫得太文雅了，妳沒有問，我也沒有發現妳沒有問。",
+      "en": "That was my fault. I used difficult words. You didn't ask, and I didn't notice that you didn't ask.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "他把紙釘在木板上，釘在五張紙的旁邊。紙的邊角翹起來，他用手掌壓平，壓了好久。樓下的門響了一聲，是蘿絲去把明天早上要用的麵團端進來。",
+      "en": "He pins the paper to the board, next to the five others. One corner turns up, and he holds it down with his hand for a long time.",
+      "next": "c18b"
+    },
+    "c18b": {
+      "type": "narration",
+      "text": "你把最後一行又看了一遍。「由我們五個人自己說。」要說給誰聽，紙上沒有寫。你抬起頭，發現希爾薇也在看同一行。",
+      "en": "You read the last line again. \"The five of us will tell it ourselves.\" It does not say who they must tell. When you look up, Sylvie is reading the same line.",
+      "next": "c18c"
+    },
+    "c18c": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "希爾薇。……照這一行，我們應該先去找妳。妳自己走上來了，我們還坐在這裡。",
+      "en": "Sylvie, we should have gone to find you first. You walked up here by yourself, and we were still sitting down.",
+      "next": "c18d"
+    },
+    "c18d": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我聽見了，謝謝你們說。可是我一個人聽，不算說完。那個鎮上有三百一十二個人，現在還有好多人活著。汀娜阿嬤下個星期就搬到北坡來，出門左轉，走一刻鐘。",
+      "en": "I heard you, and thank you for telling me. But I am only one person. There were 312 people in that town, and many of them are still alive. Next week Tina is moving to North Hill, fifteen minutes from this door.",
+      "next": "c18e"
+    },
+    "c18e": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "要怎麼開口？「你好，我是葛蘭」……再來要說什麼？",
+      "en": "How do we begin? \"Hello, I'm Glenn.\" And what do we say after that?",
+      "next": "c18f"
+    },
+    "c18f": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "先問人家吃飽了沒有。我每次都這樣開始，後面就會有話了。",
+      "en": "First ask them if they have eaten. I always start like that, and then the words come.",
+      "listen": "start",
+      "next": "c18g"
+    },
+    "c18g": {
+      "type": "narration",
+      "text": "葛蘭看著他，真的拿出一張小紙記下來。你把頭低下去，因為你差一點笑出來，又覺得今天晚上不應該笑。蘿絲沒有忍，她說，這是她這輩子聽塔主說過最有用的一句話。",
+      "en": "Glenn looks at him and really writes it down. You look at the floor, because you almost laughed, and it doesn't feel right tonight. Rose does laugh. \"That's the most useful thing I ever heard a tower master say,\" she says.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "我現在可以睡覺了嗎？背完以後，肚子好像比較不脹了。",
+      "en": "Can I go to sleep now? My stomach feels better since I said it all.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "牠還沒有把頭縮回去就睡著了。窗戶關不起來，冷風一直往裡面吹。哈根去樓下抱了三條毯子上來，一條給小龍的鼻子，一條給羅德，一條給伊蓮。",
+      "en": "It falls asleep before it can pull its head out, so the window will not close. Hagen brings three blankets, one for the dragon's nose, one for Rhodes, and one for Elaine.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我跟著他二十幾年。……我每天告訴他一件他忘記的事，今天換我聽見一件我不知道的。明天早上，我要不要跟他說？",
+      "en": "I have been with him for more than twenty years. Every day I tell him the things he forgot. Today I heard something I never knew. Tomorrow morning, should I tell him this?",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "你也不知道。你說，問他自己好不好？哈根想了想，把帽子戴上，說這個辦法好，他從來沒有想到可以用問的。",
+      "en": "You don't know, either. \"Could we ask him?\" you say. Hagen puts on his hat. \"That's a good idea,\" he says. \"In all these years, I never thought of asking.\"",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "narration",
+      "text": "你在樓梯口裹著斗篷睡了一會兒。半夜醒來一次，從那裡看得見圓桌。蠟燭換過了。兩張椅子並排放著，伊蓮坐得直直的，眼睛睜著。羅德的頭歪到旁邊，靠在她的肩膀上，睡得很熟。",
+      "en": "You sleep a little at the top of the stairs. Once you wake up and look at the round table. There is a new candle. Elaine is sitting very straight, with her eyes open. Rhodes is asleep, and his head is on her shoulder.",
+      "next": "c24"
+    },
+    "c24": {
+      "type": "narration",
+      "text": "她看見你醒了，用嘴巴做出兩個字，沒有出聲：沒風。你點點頭，又睡著了。",
+      "en": "She sees that you are awake. Without a sound, she makes two words with her mouth: \"No wind.\" You nod and go back to sleep.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "five-voices",
+      "title": "換了四次的蠟燭",
+      "entry": "五個人說那一夜，說到同一個地方都跳過去了。小龍那時候在蛋裡，牠把跳過去的那一段背了出來。一開始他們說要照實寫，蠟燭換到第三次，怕大家慌變成了怕大家知道。靠在蛋上哭的人是羅德，他忘了。伊蓮把椅子搬過去，陪他坐到天亮。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

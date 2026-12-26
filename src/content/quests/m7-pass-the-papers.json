@@ -1,0 +1,706 @@
+{
+  "questId": "m7-pass-the-papers",
+  "title": "五張紙在桌上傳一圈",
+  "curriculum": [
+    "國 Ac-IV-3",
+    "英 D-IV-3",
+    "社 公Bc-IV-3"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "五位塔主",
+  "note": "五扇門最底下的字，交到五個人手上了。他們低著頭看自己的那一張，沒有人先開口。",
+  "needs": [
+    "done:ch-g7-sixth-chair"
+  ],
+  "cast": {
+    "cyrus": "賽勒斯",
+    "glenn": "葛蘭",
+    "elaine": "伊蓮",
+    "maree": "瑪芮",
+    "rhodes": "羅德",
+    "hagen": "哈根",
+    "rose": "蘿絲",
+    "linnie": "林妮",
+    "waiting-man": "喝茶的人"
+  },
+  "beats": [
+    {
+      "object": "round-table",
+      "at": "a01",
+      "until": "b01",
+      "objective": "五個人都在看自己的那張紙。坐回圓桌旁邊，看看誰先說話"
+    },
+    {
+      "object": "edge-frame",
+      "at": "b01",
+      "until": "c01",
+      "objective": "把五張紙釘到木板上，再用線跟五份紀錄連起來"
+    },
+    {
+      "object": "glenn7",
+      "at": "c01",
+      "objective": "葛蘭站在羅德那一張紙前面，站了好久。去問他看見什麼"
+    }
+  ],
+  "adds": [
+    {
+      "id": "waiting-man-tower",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "喝茶的人",
+      "at": [
+        12,
+        6
+      ],
+      "room": "round-room",
+      "talk": [
+        "他坐在牆角，離那塊灰布很近。茶杯放在地上，兩個，一個是他的，一個是空的。「給來坐的人。」他說。"
+      ]
+    },
+    {
+      "id": "hagen-tower",
+      "kind": "npc",
+      "sprite": "hagen",
+      "name": "哈根",
+      "at": [
+        12,
+        8
+      ],
+      "room": "round-room",
+      "talk": [
+        "「早上我跟元帥說，今天要坐很久。他說好，坐久了會不會有人來跟他說話？我說會。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "edge-frame",
+      "talk": [
+        "五條紙邊圍成一圈，旁邊釘著灰渡的五張紙。每一張都可以翻過來，背面有另外一個人寫的字。誰都可以上來讀。"
+      ]
+    },
+    {
+      "object": "glenn7",
+      "talk": [
+        "「十天。」他說。說完，他把桌上的麵包數了一遍，推了一個到你面前。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "沒有人先說話。五個人低著頭，各看各的。你數著他們翻紙的聲音，可是每個人都只有一張，翻過來是空的，他們翻過去，又從頭再看一遍。",
+      "en": "Nobody speaks. Five heads are bent over five papers. Each paper has only one page. They turn it over, find nothing on the back, and read it from the top again.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你想過他們會怎麼樣。你想過葛蘭會站起來走掉，想過伊蓮會把手縮進袖子，也想過賽勒斯會說出很好的理由。你準備好了要跟他們吵。",
+      "en": "You have thought about this moment. Maybe Glenn would walk out. Maybe Cyrus would have a very good reason. You were ready for a fight.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他們怎麼都不生氣？門上又沒有寫壞話，為什麼他們的臉看起來像被罵了？",
+      "en": "Why aren't they angry? Nobody wrote anything bad on those doors. So why do they look like that?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "要是被罵，反而比較好受。被罵的時候，至少還可以回嘴。",
+      "en": "It would be easier if someone shouted at them. Then they could shout back.",
+      "listen": "easier",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "賽勒斯是第一個動的。他看完了，沒有把紙還給你。他把紙轉了半圈，字朝著葛蘭，放在桌上，用兩根手指慢慢推過去。葛蘭看了他一眼，把自己的那一張，推給了下一個人。",
+      "en": "Cyrus moves first. He does not give his paper back to you. He turns it around and pushes it slowly across the table to Glenn. Glenn looks at him, and then pushes his own to the next person.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "紙傳了一圈",
+      "text": "紙走得很慢。\n\n桌子那麼小，手一伸就碰得到隔壁，可是每一張紙都要停很久，才肯再往前走。你坐在小凳子上，看得見每一個人的臉。你忽然想到，灰渡的人寫這些字的時候，也不知道這幾張紙會走到這裡來。\n\n葛蘭拿到名冊人家的那一張。\n\n「《渡口簿》。」他念出聲音來，「書塔借去了？借多久？」\n\n「二十五年。」林妮在門邊說。她的簿子還攤在膝蓋上，可是筆停了。「今年一月才還。是我遞出來的。每年盤點，我都寫『核對中』，寫了六年。」\n\n賽勒斯的眼睛沒有看她，看著桌子。「那年秋天，各地送來三百二十本。」他說，「每一本都有錯。有一本把十一級寫成一級，照那樣走，會淹死人的。我改了四千多處，每一處我都改對了。」\n\n這是真的，你見過那些改過的字。你等著他說「可是」，他沒有說。他說：「那一本，我不記得了。」\n\n他說得很慢。你想，他記得四千多處錯，記得每一個學徒喜歡吃什麼，記得三十九個人的名字。這一本，他只是一直沒有空。\n\n紙又往前走了一格。\n\n瑪芮拿到了糧倉的那一張。她用手指點著字，一個一個念過去，念到「併到大倉去了」，停下來，抬頭看葛蘭。\n\n「你搬走的？」\n\n「老鼠。」葛蘭說，「那幾年，小地方的倉，一百袋要被老鼠吃掉三十袋。搬到大倉，一百袋剩九十八袋。隔年收成不好，全國沒有一個村子斷糧。」他說數目的時候說得很快，說完，聲音忽然沒有了力氣，「我沒有做錯。那一年，沒有做錯。」\n\n「我的船，那天載了麥子。」瑪芮說，「我想，他們有糧倉。每一個鎮都有糧倉。No help，不用幫忙，喔，因為他們有。」她把紙放下，兩隻手壓在上面，「沒有人告訴我，那裡面是空的。」\n\n葛蘭張開嘴，又閉上。你看得出來，他在想有沒有告訴過她。\n\n伊蓮在讀燈臺的那一張，讀得很專心，連嘴唇都在動。她問什麼叫停一下。瑪芮在桌上敲給她聽：叩，停，叩叩叩。「No，停，help。」她又敲了一次，中間沒有停，「No help。」只差一根手指頭放在桌上多久。\n\n「我只拿掉三個記號。」瑪芮說，「三個停頓。印起來比較省紙。以前三十七家，三十七種打法，每年都撞船，都有人死掉。改成一種以後，就不撞了。I was so proud.」\n\n「我也只請一個人回家。」伊蓮說。\n\n她說的是鈴樓那一張，那一張現在在賽勒斯手上。她伸長脖子，好像想把它看得更清楚一點。\n\n「每一座山說的話都不一樣，有人說風要『翻身』，有人說風『肚子餓』。漁船的人聽不懂，聽錯了就回不來。改看籤以後，一年少翻二十七條船。所以我請他們回家，工錢算了三個月。」她說完，想了一下，「我不知道他拿去買羊。」\n\n「那頭羊會吃襪子。」希爾薇說。\n\n大家都轉過頭去。她靠在門邊，沒有坐。\n\n「掛在繩子上的襪子，牠都只吃一隻。」她說，「全鎮的襪子都是單隻的。阿伯每天牽著牠，一家一家去道歉。我們好喜歡他來，他一來，就有人問，今天有沒有風，他就把耳朵朝著東邊聽一聽，說，有，傍晚。」她說到這裡，自己也有一點驚訝，好像是現在才想起來的，「後來那一年的冬天，他已經很老了，躺在床上。我媽媽去看他。他說，外面怎麼這麼安靜。」\n\n伊蓮沒有說話。她把袖子拉起來，拉到手肘上，手就沒有地方可以躲了。\n\n最後一張走到羅德面前。他自己那一張早就看完了，看得很快，因為上面的事情他一件也不記得。他看的是別人的，看得很仔細，看完一張，問一句，問的都是一樣的話。\n\n「這個人是誰？」\n\n「是賽勒斯，元帥。」\n\n「這個呢？」\n\n「是伊蓮。」\n\n「他們都只做了一點點啊。」羅德說。\n\n桌子旁邊的五個人，沒有人接話。你在心裡數過了。只借一本簿子，只搬一座糧倉，只拿掉三個記號，只請一個人回家，只是待查。從剛剛到現在，每個人都說了一次「只」，沒有一個人在說謊。\n\n賽勒斯把傳回來的五張紙疊在一起，把邊角對齊，壓平。他壓了很久，手一直沒有拿開。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我以為，看完會有人說對不起。",
+      "en": "I thought somebody would say sorry after reading them.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你也以為。你等了一下，沒有等到。伊蓮好像想說，可是她看看左邊，看看右邊，好像不知道應該先跟誰說。那張紙上寫的人，沒有一個坐在這張桌子旁邊。",
+      "en": "So did you. You wait a little longer. Elaine seems to want to, but she looks left and right as if she doesn't know who to say it to. None of the people who wrote those words is sitting at this table.",
+      "next": "a07b"
+    },
+    "a07b": {
+      "type": "narration",
+      "text": "蘿絲提著水壺，本來要倒水，走到一半停在那裡，水壺歪著，水一直滴到地板上。她認識的塔主，是會在公文上蓋章，說這件事不歸他管的那種人。",
+      "en": "Rose has a jug of water in her hand. She was going to fill the cups, but she stops halfway, and the water drips on the floor. The tower masters she knows put stamps on papers and say, \"That is not my job.\"",
+      "next": "a07c"
+    },
+    "a07c": {
+      "type": "narration",
+      "text": "你把五張紙攤開，照年份排好，從頭再讀一次。在灰渡的時候，你是蹲在門口，一扇一扇抄的，抄完一扇，手都凍僵了。現在它們排在一起，你讀到的東西跟那時候不一樣。",
+      "en": "You put the papers in order, year by year, and read them again. In Greyferry you copied them one door at a time, with freezing hands. Now they lie side by side, and you see something new.",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "灰渡的五張紙",
+      "text": "（照門上的字抄的，一個字也沒有改。）\n\n【渡口的門柱】\n四百零三年，春。河在搬家，往南挪了三步。我去跟修路的大人說了。回條：待查。\n（底下還有十六道，每一道旁邊都刻著：已經去說了。）\n\n【名冊人家】\n四百零五年，秋。書塔來借《渡口簿》，說核對完就還。我們去問過三次，回條都是：核對中。\n\n【糧倉】\n四百零六年。麥子併到大倉去了，以後跟衡塔借。他們的秤比較準，也好。\n四百一十二年十二月二十日，去借三百袋。沒有到。\n\n【燈臺】\n四百零七年，冬。新的燈語簿到了，裡面沒有「停一下」。我問，要停的時候怎麼辦？They said, “You will not need it.”\n\n【鈴樓】\n四百一十年。守鈴的阿伯回家了，以後看籤。阿伯領了三個月工錢，買了一頭羊。",
+      "glossary": [
+        {
+          "word": "待查",
+          "meaning": "先放著，等以後再查"
+        },
+        {
+          "word": "核對",
+          "meaning": "拿兩份東西比一比，看有沒有錯"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-pass-the-papers-p1-1",
+          "level": "retrieve",
+          "prompt": "從河第一次來報，到守鈴的阿伯回家，中間隔了幾年？",
+          "choices": [
+            "七年",
+            "四年",
+            "九年",
+            "十年"
+          ],
+          "answer": 0,
+          "explanation": "渡口是四百零三年，鈴樓是四百一十年，410－403＝7。十年是算到四百一十三年，那已經是水來的時候了。"
+        },
+        {
+          "id": "m7-pass-the-papers-p1-2",
+          "level": "interpret",
+          "prompt": "糧倉那一張寫著「他們的秤比較準，也好」。寫的人那時候是什麼心情？",
+          "choices": [
+            "心裡很生氣，故意寫反話來罵衡塔",
+            "覺得這樣做有道理，放心地交了出去",
+            "知道以後會出事，先留下一個證據",
+            "不知道麥子被搬走，以為只是借去秤一秤"
+          ],
+          "answer": 1,
+          "explanation": "「也好」是同意的話，前面又替衡塔說了一個理由。他們沒有被騙，也沒有被搶，是自己點頭的。隔了六年，才有「沒有到」那一行。"
+        },
+        {
+          "id": "m7-pass-the-papers-p1-3",
+          "level": "infer",
+          "prompt": "五張紙放在一起看，才看得出哪一件事？",
+          "choices": [
+            "五樣東西一年一年交出去，水來的那年剛好都不在",
+            "五位塔主早就約好了，一起把東西拿走",
+            "灰渡的人很懶，什麼事都想請別人替他們做",
+            "五張紙是同一個人寫的，他每年換一扇門寫"
+          ],
+          "answer": 0,
+          "explanation": "單獨看，每一張都是小事，也都有理由。照年份排在一起，才看見路的消息、簿子、糧倉、停一下和守鈴的人，在四百一十年以前就一樣一樣不在手上了。"
+        },
+        {
+          "id": "m7-pass-the-papers-p1-4",
+          "level": "evaluate",
+          "prompt": "瑪芮說，改成一種燈語以後，船就不相撞了。這個理由，可以拿來說她「什麼都沒有做錯」嗎？",
+          "choices": [
+            "可以。少撞那麼多船，看錯一次不能算數",
+            "不行。船少撞是真的，那一夜看錯燈也是真的",
+            "不行。改燈語只是想省紙，根本沒有救到人",
+            "可以。燈臺的人自己沒有問清楚，不能怪她"
+          ],
+          "answer": 1,
+          "explanation": "她說的好處有三十七家的人可以作證，燈臺的人也真的問過「要停的時候怎麼辦」，回答是 “You will not need it.”。兩件事都是真的，一件不能把另一件蓋掉。"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我念五句話。這五句，我們五個人說了十八年，說到自己都相信了。……你手上有紙，你來對。",
+      "en": "I'm going to read five sentences. We have been saying them for eighteen years, and by now we believe them. You have the papers. Please check me.",
+      "listen": "papers",
+      "next": "x1"
+    },
+    "x1": {
+      "type": "testify",
+      "speaker": "cyrus",
+      "prompt": "賽勒斯念的五句話，每一句都有一張紙對不上。你把紙一張一張拿給他看。",
+      "claims": [
+        {
+          "text": "沒有人告訴過我們，河會搬家。",
+          "evidence": "ferry",
+          "reply": "十七次。……是有人來說的。說了七年，我們寫了十七張回條。"
+        },
+        {
+          "text": "那個鎮沒有水漲多高的紀錄，誰也算不到。",
+          "evidence": "roll",
+          "reply": "有紀錄，寫了兩百年。那本簿子在我的架子上，離我的椅子，只有二十步。"
+        },
+        {
+          "text": "他們自己也應該存一點糧。",
+          "evidence": "grain",
+          "reply": "存了。六年以前，我們替他們搬走的。他們還說，也好。"
+        },
+        {
+          "text": "燈手打錯了，他沒有把兩句話分開。",
+          "evidence": "lamp",
+          "reply": "他分開了，是新的簿子裡沒有地方可以寫。他還先問過了。"
+        },
+        {
+          "text": "鈴停的時候，鎮上沒有人聽得懂那是什麼意思。",
+          "evidence": "bell",
+          "reply": "有一個人聽得懂。我們請他回家了，工錢算得很清楚。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ferry",
+          "title": "渡口的門柱",
+          "quote": "河在搬家，往南挪了三步。我去跟修路的大人說了。回條：待查。"
+        },
+        {
+          "id": "roll",
+          "title": "名冊人家",
+          "quote": "書塔來借《渡口簿》，說核對完就還。我們去問過三次，回條都是：核對中。"
+        },
+        {
+          "id": "grain",
+          "title": "糧倉",
+          "quote": "麥子併到大倉去了，以後跟衡塔借。他們的秤比較準，也好。"
+        },
+        {
+          "id": "lamp",
+          "title": "燈臺",
+          "quote": "新的燈語簿到了，裡面沒有「停一下」。我問，要停的時候怎麼辦？"
+        },
+        {
+          "id": "bell",
+          "title": "鈴樓",
+          "quote": "守鈴的阿伯回家了，以後看籤。阿伯領了三個月工錢，買了一頭羊。"
+        }
+      ],
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "五句都對完了。你本來以為對贏了會很痛快。上一次在書塔，你一句也對不贏他，回來哭了一場。這一次你每一句都對，他每一句都點頭，你卻一點也不想笑。",
+      "en": "All five are done. Last year you could not win even one argument with him, and you cried about it. Today you were right five times, and he nodded five times. But you don't feel like smiling at all.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "喝水。每個人都給我喝一口水。……我在石磨鎮罵你們罵了十年，現在你們自己罵自己，我都不知道要說什麼了。",
+      "en": "Drink some water, all of you. I have shouted about you people for ten years back home. Now you are doing it yourselves, and I don't know what to say.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "哈根把茶一杯一杯端過去。他站到元帥後面，看著「軍隊」兩個字，看了一會兒。那年他也在隊伍裡，跟著走到水邊，站在一個應該有渡口的地方，前面什麼也沒有。",
+      "en": "Hagen puts a cup of tea by each hand. Then he stands behind the marshal and reads the paper about the ferry. He was in that army, too. He stood at the water where the ferry should have been, and there was nothing there.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "元帥那時候把圖轉過來，又轉過去，轉了四次。他說，一定是我看錯了。……十八年，他都說是他看錯了。",
+      "en": "The marshal turned the map around, and around again, four times. \"I must be reading it wrong,\" he said. For eighteen years, he has said that he read it wrong.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "哪一張圖？拿來我看看，我看圖很快。",
+      "en": "Which map? Bring it here. I'm quick with maps.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "哈根說，等一下拿給您。他沒有真的去拿。他把紙上「待查」那兩個字用手指蓋住，隔了一會兒，又把手指移開了。",
+      "en": "\"In a minute, sir,\" says Hagen. But he doesn't go for it. He puts one finger over the words \"to be checked,\" and then, after a while, he takes it away again.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "林妮拿來一塊新的木板。你把五條紙邊照早上的樣子釘好，中間空著，再把五張紙釘在旁邊。賽勒斯說，等一下，這樣還少了一半。他請諾拉把箱子裡的五份舊紀錄拿出來。",
+      "en": "Linnie brings the new board. You pin up the five strips, with the hole in the middle, and then the five papers. \"Wait,\" says Cyrus. \"This is only half of it.\" He asks Nora for five old records.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "羅德的行軍手記，賽勒斯抄的急信，葛蘭的帳本，瑪芮的燈語簿，伊蓮的鈴簿。這五本你都認識。五年級一整年，你在五個地方，一本一本把它們找出來，那時候你以為它們說的是五件事。",
+      "en": "There is the marshal's notebook, the letter that Cyrus copied, Glenn's account book, Maree's lamp book, and Elaine's bell book. You know them all. You found them in five places when you were eleven, and you thought they were five different stories.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "紙是門上的，簿子是塔裡的。我用線把它們連起來好不好？一張紙連一本簿子。",
+      "en": "The papers come from the doors, and the books come from the towers. Shall I join them with thread? One paper to one book.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "希爾薇從口袋裡拿出一捲紅線，是她補披風用的。林妮釘一根釘子，她繞一圈，再拉到下一根。五條線從五張紙出發，橫過那塊空白，拉到對面的簿子上，每一條都經過同一個星期。",
+      "en": "Sylvie takes a roll of red thread from her pocket. Linnie puts in the pins, and Sylvie winds the thread around them. Five lines cross the empty space, and every one of them goes through the same week.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "一月六日到一月十二日。你照著日子，把那個星期發生的事寫在小紙片上，準備釘到線上去。",
+      "en": "January sixth to January twelfth. You write what happened that week on little cards, to pin along the thread.",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "照先後，把那個星期的六件事釘到線上。",
+      "items": [
+        "一月六日，八個鈴一夜全停，塔上刮掉了「零」",
+        "一月七日夜裡，大風來了，河搬家，橋斷了",
+        "一月八日天亮，急信送到長明城，抄漏一個字",
+        "一月八日夜裡，船隊看見 No help，掉頭回去",
+        "一月九日，軍隊照著舊地圖走到水邊，找不到渡口",
+        "一月十二日，軍隊繞路到了，鎮上已經沒有人"
+      ],
+      "hint": "前一件事沒有發生，後一件就不會變成那樣。",
+      "explanation": "鈴停了沒有人說，風來的時候大家都在睡覺。橋斷了，才會有急信。信抄漏了，軍隊才走錯。船掉頭是同一天的晚上。六件事一件推著一件，像排成一排的骨牌。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "釘完最後一張，你往後退了三步。五條線本來是分開的，走到一月六日，全部彎過來，擠在一起，再各自彎出去。最擠的那個地方，剛好就是那塊空白。",
+      "en": "You put in the last pin and take three steps back. The five lines begin far apart. At January sixth they all bend and run close together, and then they go apart again. The place where they are closest is the hole.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "我一直以為是我。……只要我那天晚上靠岸，就好了。I thought it was only me.",
+      "en": "I always thought it was me. If only I had landed that night. I thought it was only me.",
+      "listen": "landed",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我也以為是我。三百袋。",
+      "en": "I thought it was me, too. Three hundred sacks.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我也是。",
+      "en": "So did I.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "賽勒斯沒有說，可是你知道他也是。去年他把那個「不」字放在桌上給你看。十八年，五個人都以為自己是那一塊推倒別人的骨牌，都不敢告訴別人。沒有一個人知道旁邊還有四塊。",
+      "en": "Cyrus says nothing, but you know that he thought so too. For eighteen years each of the five believed that he or she was the one who did it, and was afraid to tell the others. None of them knew that there were four more.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那這樣，是比較好，還是比較不好？",
+      "en": "So is that better, or is it worse?",
+      "next": "c1"
+    },
+    "c1": {
+      "type": "choice",
+      "prompt": "小龍問的是你。五個人裡面，不是只有一個人錯，這件事是比較好，還是比較不好？",
+      "options": [
+        {
+          "text": "「比較好。他們不用一個人背了。」",
+          "next": "c1a"
+        },
+        {
+          "text": "「比較不好。五個人都有機會攔住，沒有一個攔住。」",
+          "next": "c1b"
+        }
+      ]
+    },
+    "c1a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "嗯，不用一個人背。……可是東西還是那麼重，沒有變少，只是現在有五個人看得見它有多重。",
+      "en": "Yes, nobody has to carry it alone. But it is as heavy as it was before. Now five people can see how heavy it is.",
+      "next": "b12"
+    },
+    "c1b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我站在門口的時候，也在想這個。只要有一樣還在就好。簿子，或是糧，或是一個聽得懂鈴的人。一樣就好。",
+      "en": "I was thinking about that, too, by the door. If only one thing had been left there. The book, or the grain, or a man who understood the bells. Just one.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "她說完，走過去，把紅線的尾巴打一個結，剪掉。她剪得很小心，把剪下來的那一小段也收回口袋裡。喝茶的人坐在牆角，把茶杯放在膝蓋上，看著她的手。",
+      "en": "When she has said this, she ties a knot in the red thread and cuts it. She puts the little piece that is left back in her pocket. The tea man sits in the corner and watches her hands.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "這樣釘起來很好。從前就是這樣想的，一個人只守一樣，守完了要坐下來對一對。對一對，才知道誰守的那一樣破了洞。",
+      "en": "It is good to see it all on one board. That was the idea in the beginning. Each person looks after one thing. Then they sit down together, and they find out which one has a hole in it.",
+      "next": "b13b"
+    },
+    "b13b": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "這是哪一本書上寫的？我管書庫管了六年，沒有看過這一句。",
+      "en": "Which book is that in? I have looked after the Book Tower for six years, and I have never seen it.",
+      "next": "b13c"
+    },
+    "b13c": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "沒有寫。那時候覺得，這種事大家都知道，不用寫。",
+      "en": "It was never written down. At the time, it seemed that everybody knew it.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "林妮的筆停在半空中，不知道該不該記。你覺得這句話好耳熟，希爾薇也抬起頭來，看了他一眼。可是小龍在拉你的袖子，要你去看葛蘭。",
+      "en": "Linnie doesn't know if she should write it down. You feel that you have heard those words before. Sylvie looks up at him, too. But the dragon is pulling at your sleeve. It wants you to look at Glenn.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "葛蘭站在木板前面，他沒有看自己的那一張。他看的是羅德的，渡口的門柱，「河在搬家，往南挪了三步」。他右手的手指又在動了，動得很快，敲在自己的大腿上。",
+      "en": "Glenn is standing at the board, but he is not looking at his own paper. He is reading the one from the ferry post. His fingers are moving fast against his leg.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你走過去，站在他旁邊。你認識他三年了，知道他這個樣子的時候不要說話。他在算。你等他算完。",
+      "en": "You go and stand next to him. You know him well now. When he looks like this, he is counting, and you should not talk. You wait until he has finished.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "葛蘭算出來的十天",
+      "text": "「十二月二十日。」葛蘭說。他沒有轉頭，好像是在跟那張紙說話。「他們的信，十二月二十日到我桌上。借三百袋。我翻開帳本，帳上還有八百七十六袋，我就回信說，一月會送去。」\n\n這件事你知道，三年前你在穀窖的帳本上讀過。你也知道他後來在一月四日下去，親手數了一次，只剩下三百六十袋。那時候城門口每天有幾千個人在等湯。那三百袋，一袋也沒有出門。\n\n「我一直在想那個八百七十六。」他說，「我想，我那時候要是下去數，就會知道不夠，就會老實跟他們說，沒有，你們去跟別人借。十八年，我都是這樣想的。我錯在沒有下去數。」\n\n「不是嗎？」你問。\n\n「是。」葛蘭說，「可是你看這裡。」\n\n他的手指放在「河在搬家」四個字上。\n\n「我為什麼寫『一月會送去』？」他問你，「十二月二十日，麥子在，車子也在，我為什麼不當天就送？」\n\n你不知道。帳本上沒有寫。\n\n「因為路。」葛蘭說，「那時候圖上畫的，去那裡最近的路要過一座橋，橋在修，一月才修得好。圖上還寫，北岸那條路沒有渡口，車子過不去。我是數麥子的，路的事我不懂，我就照圖上寫的，等橋修好。」\n\n他轉過去，看著後面的羅德。羅德坐在椅子上，正在把麵包屑一粒一粒推成一條直線。\n\n「要是我知道，河已經搬了七年的家。」葛蘭說，「要是有人跟我說，那張圖是舊的，橋的那一邊以後會變成河底，北岸反而是乾的。那我當天就會叫車子出門，走北岸。重車，一天走二十里，十天。」\n\n他說到這裡停住了，嘴巴沒有動，手指在動。你也在心裡跟著他算。十二月二十日，再加十天。\n\n「十二月三十日。」你說。\n\n「十二月三十日。」葛蘭說。\n\n河是一月七日夜裡搬家的。水圍住灰渡，是一月八日。\n\n三百袋會在水來的八天以前，就堆在那個空空的糧倉裡。那時候窖裡的數目，還夠搬出三百袋，不用等到一月四日，才知道已經來不及。他們會有得吃。那五天，那些輪流讓船位的人，不用一邊餓肚子，一邊讓。\n\n「就算我沒有下去數，」葛蘭說，「就算我一樣糊塗，只要多知道這一件，他們還是吃得到。」\n\n他的聲音很平。你抬頭看他，他眼睛底下有一條溼溼的，流到鬍子裡，他沒有去擦，大概自己不知道。\n\n「十七次。」他說，「有人去說了十七次。我跟他，」他用下巴指一指羅德，「那幾年，每年二月一日坐在同一張桌子旁邊。隔著一個人。我從來沒有問過他，最近路上有什麼事。他也沒有問過我，今年的糧怎麼走。我們說，你好，今年冬天真冷。」\n\n你也站在那裡，兩隻手不知道要放哪裡。你想說那也不能全怪你，又覺得這句話沒有用。他要是早一年聽見，大概會很高興。今天聽見，他只會再算一遍，算出來還是十天。\n\n「好奇怪，」他過了一會兒又說，「我一直記得那天晚上的八百七十六袋。我連信紙的顏色都記得，黃黃的，摺得很小。上面有一句，『來回的車子我們自己出』。我那時候還覺得，他們好客氣。」\n\n「他們本來就客氣。」希爾薇在後面說。\n\n後面傳來椅子的聲音。羅德站起來了，他走過來，看看木板，又看看葛蘭的臉。\n\n「這個人在難過。」他對哈根說。\n\n「是的，元帥。」\n\n羅德想了想。他從口袋裡掏出一條手帕，摺得整整齊齊的，遞過去。葛蘭愣了一下，接過來，擤了一次鼻涕，擤得很大聲。\n\n「你要去哪裡送糧？」羅德問，「你告訴我，我陪你走。我認得路。」\n\n葛蘭拿著那條手帕，一句話也說不出來。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你沒有想到要說什麼。後來是葛蘭自己走到桌邊，拿起筆，把木板上羅德的那張紙拿下來，翻到背面，寫了一行字。他寫完，把筆放在桌子中間，沒有放回自己這邊。",
+      "en": "You can't think of anything to say. Then Glenn goes to the table, takes a pen, turns the marshal's paper over, and writes one line on the back. He puts the pen down in the middle of the table.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "那枝筆在桌上放了一會兒。瑪芮先拿起來，再來是伊蓮，再來是賽勒斯。羅德最後，他先問哈根，今天是幾年幾月，才寫得下去。每個人寫的，都是別人的那一張。",
+      "en": "The pen lies there for a while. Then Maree picks it up, and then Elaine, and then Cyrus. Rhodes is the last. Each of them writes on the back of somebody else's paper.",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "五張紙的背面",
+      "text": "【渡口的門柱　背面】\n要是我知道，十二月二十日當天出門，走北岸，十天。十二月三十日就到了。　　葛蘭\n\n【名冊人家　背面】\n我的兵到了水邊，第一件事是看圖。要是這本簿子在，他們會先看水。以後去一個地方，先去敲這一家的門。　　羅德（哈根說今天是四三一年二月一日）\n\n【糧倉　背面】\nMy ships had wheat that night. I thought your granary was full. I did not ask.　　Maree\n\n【燈臺　背面】\n六日鈴停了，我知道要起風。她的船在海上。我手上有火，我沒有打燈告訴她。　　伊蓮\n\n【鈴樓　背面】\n各地聽鈴的記法，本來寫在簿子的第三頁。四百零五年，我把那一頁刪掉了，說它「不合規格」。這件事，今天以前沒有人知道，也沒有人問。　　賽勒斯",
+      "questions": [
+        {
+          "id": "m7-pass-the-papers-p2-1",
+          "level": "infer",
+          "prompt": "五個人都寫在別人的紙背面。這樣寫，最能看出什麼？",
+          "choices": [
+            "自己那一件，壓在別人那一件的上面",
+            "別人的錯比自己的大，應該先說別人的",
+            "正面已經沒有空位，只好借別人的背面寫",
+            "他們還是不肯承認，想把事情推給別人"
+          ],
+          "answer": 0,
+          "explanation": "每一行寫的都是「我」：我會走北岸、我沒有問、我沒有打燈、我刪掉了。寫在別人的紙背面，是因為看了那一張，才知道自己那一件會連到那裡去。"
+        },
+        {
+          "id": "m7-pass-the-papers-p2-2",
+          "level": "interpret",
+          "prompt": "瑪芮寫的最後一句是 “I did not ask.”，五行裡面，哪一行跟她說的最接近？",
+          "choices": [
+            "葛蘭的「十天」",
+            "羅德的「先看水」",
+            "伊蓮的「我手上有火」",
+            "賽勒斯的「也沒有人問」"
+          ],
+          "answer": 3,
+          "explanation": "瑪芮沒有問糧倉是不是滿的。賽勒斯把一頁刪掉，也沒有人問。葛蘭剛才也說，他和羅德每年坐在一起，誰也沒有問過誰。"
+        }
+      ],
+      "next": "c04b"
+    },
+    "c04b": {
+      "type": "narration",
+      "text": "瑪芮把燈臺那一張翻過去。她讀國字讀得很慢，一個字一個字用手指點。點到「我手上有火」，手指停住了，又從頭再點一次。",
+      "en": "Maree turns over the paper from the lamp house. She reads slowly, with one finger under each word. At \"I had a fire in my hand,\" the finger stops. Then she goes back and reads it all again.",
+      "listen": "finger",
+      "next": "c04c"
+    },
+    "c04c": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "妳知道。六日就知道。……我抱著桅杆，浪比屋頂高。我想，伊蓮說天晴，那麼這個風等一下就會停。Any minute now, I said. I said it all night.",
+      "en": "You knew. On the sixth, you already knew! I was holding on to the mast, and the waves were higher than a house. I thought, Elaine says good weather, so this will stop. Any minute now, I said. I said it all night.",
+      "next": "c04d"
+    },
+    "c04d": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我知道。我在籤上寫，明日晴，風如常。我寫的時候，手上那盞燈還沒有熄。",
+      "en": "Yes, I knew. And I wrote, \"Sunny tomorrow, wind as usual.\" The lamp was still burning in my hand when I wrote it.",
+      "next": "c04e"
+    },
+    "c04e": {
+      "type": "narration",
+      "text": "瑪芮站起來，椅子往後倒，砰的一聲。她開始說洛恩話，說得好快，你只抓得到 cold，還有 wheat，還有 my boys。小龍把耳朵貼平了。伊蓮沒有往窗戶那邊看，她站著，讓瑪芮說。",
+      "en": "Maree gets up so fast that her chair falls over. She is speaking her own language now, much too fast. You catch \"cold,\" and \"wheat,\" and \"my boys.\" Elaine does not look at the window. She stands there and lets her speak.",
+      "next": "c04f"
+    },
+    "c04f": {
+      "type": "narration",
+      "text": "說到後來，瑪芮沒有聲音了，只剩下喘氣。蘿絲想過去，希爾薇拉住了她的圍裙。",
+      "en": "In the end Maree has no voice left. Rose wants to go to her, but Sylvie holds on to her apron.",
+      "next": "c04g"
+    },
+    "c04g": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "I'm still angry. 我明天也會生氣，可能後天也會。",
+      "en": "I'm still angry. I'll be angry tomorrow, too, and maybe the day after.",
+      "next": "c04h"
+    },
+    "c04h": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "好。我明天也在這裡。",
+      "en": "All right. I'll be here tomorrow, too.",
+      "next": "c04i"
+    },
+    "c04i": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "……那妳告訴我，明天海上有沒有風。我有三條船要出去。",
+      "en": "Then tell me this. Will there be wind at sea tomorrow? I have three ships going out.",
+      "next": "c04j"
+    },
+    "c04j": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "早上沒有。下午，我不知道。妳叫他們中午以前回來。",
+      "en": "Not in the morning. In the afternoon, I don't know. Tell them to be back by noon.",
+      "next": "c04k"
+    },
+    "c04k": {
+      "type": "narration",
+      "text": "瑪芮自己把椅子扶起來，坐回去，坐得離伊蓮遠了一點。她把「下午不知道」寫在手心上，寫了兩遍，怕洗手的時候洗掉。",
+      "en": "Maree picks up the chair herself and sits down, a little farther from Elaine than before. She writes \"afternoon, don't know\" on her hand. She writes it twice, in case she washes one of them off.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "羅德把筆還給葛蘭。葛蘭不知道要做什麼，看見桌上還剩一條麵包，就拿起來，推到羅德面前。羅德看著麵包，又看看他，很有禮貌地點點頭。",
+      "en": "Rhodes gives the pen back. Glenn doesn't know what to do with his hands, so he pushes the last loaf of bread across to him. Rhodes looks at the bread, and then at Glenn, and nods politely.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "謝謝。你是哪一位？",
+      "en": "Thank you. And who are you?",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "葛蘭的鼻子還是紅的，手上還拿著人家的手帕。先笑出來的是賽勒斯，他用袖子去擋，沒有擋住。再來是伊蓮。瑪芮本來把臉轉開，肩膀也抖了一下。葛蘭自己最後也笑了，笑得很短，像打噴嚏。",
+      "en": "Glenn's nose is still red, and he is still holding the man's handkerchief. Cyrus laughs first, behind his sleeve. Then Elaine. Maree has turned her face away, but her shoulders shake. Glenn is the last. It is very short, like a sneeze.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我叫葛蘭。我是數麥子的。……我以前坐在你隔壁的隔壁。",
+      "en": "I'm Glenn. I count wheat. I used to sit two chairs away from you.",
+      "listen": "count",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "那你坐過來一點。",
+      "en": "Then come and sit a little closer.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "樓下有人在問，門要不要關了。你走到窗邊往下看，天已經快黑了，隊伍還在。早上沒有輪到的人都沒有走，有人點起燈來，一盞一盞，從塔門口排到大街上。",
+      "en": "Somebody downstairs asks if they should close the door. You go to the window. It is almost dark, but the line is still there. The people who had no turn today did not go home. They are lighting their lamps.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "門不用關。……我去跟他們說，樓上釘了五張紙，誰想看，都可以上來看。看完請下去，讓後面的人上來。",
+      "en": "Leave it open. I'll go and tell them that there are five papers on the wall up here. Anybody who wants to can come and read them. Then they should go down and let the next person come up.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "第一個上來的是哈莫。他不識字，就站在旁邊聽別人念。聽到「買了一頭羊」，他笑了一聲。聽到「沒有到」，他把帽子拿了下來。",
+      "en": "Hammo is the first to come up. He can't read, so he listens to someone else. At \"bought a goat\" he laughs. At \"it did not come\" he takes off his hat.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "上來的人越來越多，大家放輕腳步，繞著木板走一圈，從另外一邊下去。有些人看完正面，把紙翻過來，看背面，看完會回頭看一眼桌子旁邊的五個人。",
+      "en": "More and more people come. They walk around the board with quiet feet and go down again on the other side. Some of them turn the papers over and read the backs. Then they look at the five people sitting at the table.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "你以為會有人罵。有一個人罵了，他說，你們怎麼可以這樣。五個人都沒有回嘴。他站在那裡等，等不到有人回他，後來他把釘歪掉的那張紙扶正，下樓去了。",
+      "en": "You are waiting for somebody to shout, and one man does. \"How could you?\" he says. None of the five answers. He stands there and waits. In the end he puts one crooked paper straight and goes downstairs.",
+      "listen": "crooked",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "今天有五個人寫了字，沒有人說對不起。……可是我覺得，今天比說對不起還要久。",
+      "en": "Five people wrote something today, and nobody said sorry. But I think this took longer than saying sorry.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "你想了想牠說的「久」是什麼意思，沒有想出來。希爾薇還站在木板前面，站在鈴樓的那一張前面。她用手指頭，很輕地碰了一下那個「羊」字。",
+      "en": "You think about what it means by \"longer,\" and you can't work it out. Sylvie is still at the board, in front of the paper from the bell house. With one finger, very lightly, she touches the word \"goat.\"",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "passed-around",
+      "title": "背面多了一行字",
+      "entry": "五張紙在圓桌上傳了一圈。每個人都說自己「只」做了一點點，傳完才看見，自己那一件壓在別人的上面。葛蘭算出來，要是有人告訴他河在搬家，麥子會在水來的八天以前送到。他們在紙的背面各寫一行，釘在牆上，讓排隊的人都上來讀。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}
