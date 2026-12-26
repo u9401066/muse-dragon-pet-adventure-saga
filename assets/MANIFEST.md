@@ -810,6 +810,14 @@
 | `maps/life/smoke.webp` | 炊煙 | 128×192 WebP，透明背景 | 5064 | `4955804eebcda4cb7d67bfce0ae98e16d3905d4955975bd1af92acdee6df325d` | ImageGen、ImageMagick，中古手繪地圖，一縷灰白炊煙彎曲向上消散 |
 | `maps/life/beam.webp` | 燈塔光束 | 512×256 WebP，透明背景 | 26338 | `03c5adf15eeeac9aa5fb5cefb26093aa5b0ab2323f445eff6ab8fa15f7789c14` | ImageGen、ImageMagick，中古手繪地圖，金黃的扇形燈光，左端聚光，向右漸淡 |
 | `map/npc-martha.webp` | 三燈港地圖立牌，瑪莎，正面站姿 | 512x768 WebP | 8392 | `40a440d8ea73d83e46c156e214199f00ea434f1e12685221fc0ce77497469475` | ImageGen、ImageMagick，依 npc-martha 設定稿，中古寫實，灰棕低髻、深藍長裙、白圍裙，手擦木碗，正面站姿，墨線輪廓、透明底、無投影 |
+| `map/npc-lulu-grown.webp` | 長大的露露，正面 | 512×768 WebP，透明背景 | 6894 | `3d65de7d4fc0da2ca867b8aec801a988f1508acecd8fb3b3ff7ab8da1d29d1e1` | ImageGen 原創，ImageMagick 製版。栗髮留長，接近肩膀，紅繩辮與手中的紙呼應立繪。 |
+| `map/npc-lulu-grown-side.webp` | 長大的露露，向右走 | 512×768 WebP，透明背景 | 7106 | `bf6ea5fd1b07de79e3ea054a682e44e0210a8994b2462f78a0e9ef2267a51329` | ImageGen 原創，ImageMagick 製版。罩衫下露出磚紅裙襬，循序章臉型重繪。 |
+| `map/npc-lulu-grown-back.webp` | 長大的露露，背面 | 512×768 WebP，透明背景 | 6302 | `cfce2cbb7d17b14aa80de0552af050fc9fc91de2a7b3729845bcc67a5c24883b` | ImageGen 原創，ImageMagick 製版。沿用紅繩與編髮，和正面同高。 |
+| `map/npc-rope-saro-side.webp` | 薩羅牽灰驢，向右走 | 512×768 WebP，透明背景 | 24630 | `c4dcb4befacd5619248566daca8610694001e4d081fc97ad1092a7ef66b51dc6` | ImageGen 原創，ImageMagick 製版。延續藍布長衫與三圈繩索。 |
+| `map/npc-rope-saro-back.webp` | 薩羅牽灰驢，背面 | 512×768 WebP，透明背景 | 20190 | `1e250f1c5d1170653b02bc7d3407a19d22a044fbdfafc2915465d003f12fba0a` | ImageGen 原創，ImageMagick 製版。驢子馱著繩索，手裡還牽著韁繩。 |
+| `portraits/rope-saro-neutral.webp` | 薩羅，對話立繪 | 936×1024 WebP，透明背景 | 155618 | `e4137cdf552ca4ea1c6b3b254bde53addc9cf87b3f6b1b62c81c15c922f0c8da` | ImageGen 原創，ImageMagick 製版。依灰渡插圖重繪，攤開掌心給人看繩結。 |
+| `portraits/lulu-grown-neutral.webp` | 長大的露露，對話立繪 | 776×1024 WebP，透明背景 | 151066 | `a9a843fb3bc8ca1ed80571cbe67820d660929da534bd087b56e29248e3caabe2` | ImageGen 原創，ImageMagick 製版。沿用栗色翹髮、米色罩衫與雀斑，手持折紙，朝外一面無字。 |
+| `portraits/lulu-old-neutral.webp` | 尾聲，對話立繪 | 782×1024 WebP，透明背景 | 182684 | `22666aeb857433c52efa5c8bc81604e49859e8e2f5ce47c75568034c6894d730` | ImageGen 原創，ImageMagick 製版。沿用髮繩與罩衫。 |
 | `map/npc-martha-side.webp` | 三燈港地圖立牌，瑪莎，向右走 | 512x768 WebP | 8670 | `55e98d2f6f5af3c93e1a42201fea73493250833d42872a94b941cbc6b764755a` | ImageGen、ImageMagick，依 npc-martha 設定稿，中古寫實，灰棕低髻、深藍長裙、白圍裙，手擦木碗，向右走，墨線輪廓、透明底、無投影 |
 | `map/npc-martha-back.webp` | 三燈港地圖立牌，瑪莎，背面站姿 | 512x768 WebP | 7154 | `22216558f571dfa57945c19708d80dd69bd6d30307f4e90e28eb66a706b47582` | ImageGen、ImageMagick，依 npc-martha 設定稿，中古寫實，灰棕低髻、深藍長裙、白圍裙，手擦木碗，背面站姿，墨線輪廓、透明底、無投影 |
 | `map/npc-tilly.webp` | 三燈港地圖立牌，蒂莉，正面站姿 | 512x768 WebP | 7170 | `b5bb5731104c9cc7b1a49f8f5084765043d4e91271277cbb91c95d890a2face3` | ImageGen、ImageMagick，依 npc-tilly 設定稿，中古寫實，九歲雙辮紅髮帶、苔綠裙、寬圍裙、條紋襪，捧五只碗，正面站姿，墨線輪廓、透明底、無投影 |
