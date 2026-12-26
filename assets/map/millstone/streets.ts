@@ -1,3 +1,4 @@
+import { canopyShade } from '../horizon/foothills.ts';
 /** 城鎮地貌沿用原始格子。只在建立場景時繪一次，所有道路、門口及任務範圍仍由地圖決定。 */
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
@@ -141,11 +142,22 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
   }
   softenJoins(g, zone);
   buildingShade(g, zone, textures);
+  canopyShade(g, zone, textures);
   for (const o of zone.objects) {
     if (o.kind!=='building'||!o.size) continue;
     const [a,b]=o.size, x=(o.at[0]+a*.5)*T, y=(o.at[1]+b)*T;
     wash(x+9,y,a*T*.63,19,'#30221bc9');
     if (!snow) for (const edge of [-1,1]) stamp(art.edges[0]!,x+edge*(a*T*.48),y+5,22,.95,edge===1);
+  }
+  if (zone.id === 'millstone' || zone.id === 'everlight') {
+    // 在峭壁底下留下陰溼的土坡。幾叢臺灣百合和林下灌木順著坡腳長。
+    for (let c=0; c<w; c++) {
+      if (at(c,1)!=='#' || at(c,2)!=='.') continue;
+      const x=(c+.5)*T;
+      wash(x,2*T-5,66,27,'#26321cea');
+      stamp('tea',x+11,2*T+8,24+(c*11)%19,.94,c%2===0);
+      if (c%3===2) stamp('lily',x-9,2*T+4,19,.94,true);
+    }
   }
   if(zone.id==='millstone') {
     // 延伸屋後坡地到林下，遮住糧倉後方露出的矩形地基。只處理不可走的格子。

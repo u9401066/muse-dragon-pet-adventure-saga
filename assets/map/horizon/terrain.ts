@@ -30,6 +30,15 @@ export function outcrop(zone: Zone, c: number, r: number) {
     zone.rows[r]![c-1], zone.rows[r]![c+1]].includes('~')) {
     return { id: 'basalt', width: 66 + hash % 22, x: (c+.5)*TILE, y: (r+1)*TILE-4, flip: !!(hash & 64) };
   }
+  // 北面的石灰岩沿著長明城舊城基往下切，山溝裡長著樟樹與欒樹。
+  if (zone.id === 'everlight' && rock && r < 2) {
+    const hollow = Math.sin(.69 * c + .6 * r) + Math.cos(1.59 * c + r) > .41;
+    const id = hollow ? art.trees[(hash >>> 12) % art.trees.length]!
+      : r === 0 && c % 4 === 0 ? 'crag' : 'marble';
+    return { id, width: (hollow ? 72 : 90) + hash % 27,
+      x: (c + .5) * TILE + (hash >>> 8) % 17 - 8,
+      y: (r + 1) * TILE - 2 - (hash >>> 20) % 20, flip: !!(hash & 64) };
+  }
   // 石磨鎮的河谷緊貼糧倉。探索霧退去後，屋後是樹籬與零星岩塊，
   // 北面留出低矮的缺口看水車和橋，東面不再整列堆放同一塊大理石。
   if (rock && zone.id === 'millstone') {
