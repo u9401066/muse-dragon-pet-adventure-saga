@@ -56,6 +56,7 @@
 - [docs/first-principles.md](docs/first-principles.md)　第一性原理：故事為什麼存在、怎樣把思維演出來、內部審查表
 - [docs/tw-usage.md](docs/tw-usage.md)　臺灣用語與語氣：哪些詞不用、改成什麼，嚴格審查的標準
 - [docs/taigi.md](docs/taigi.md)　臺語在故事裡怎麼出現、用字與查證
+- [docs/taigi-words.md](docs/taigi-words.md)　臺語詞表：查過辭典的詞語、短句、諺語，與容易寫錯的字
 - [docs/dialogue.md](docs/dialogue.md)：台詞要看得懂的十條規則與改寫前後
 - [docs/growth.md](docs/growth.md)：希爾薇與幼龍的升級、技能與數值
 - [docs/style.md](docs/style.md) — **風格準則：中古世紀奇幻文學**，劇本、怪物、美術都以此為準
