@@ -14,7 +14,7 @@ export type Skills = Readonly<Record<number, readonly Skill[]>>;
 export interface MadeSkill { id: string; unitId: string; codes: string[]; difficulties: Level[]; name: string }
 
 /** 中文和數字之間空一格，「又」與標點旁邊不空，和題庫一致 */
-const neat = (text: string): string => text.replace(/([\u4e00-\u9fff])(?=\d)/g, (c) => (c === '又' ? c : `${c} `)).replace(/(\d)(?=[\u4e00-\u9fff])(?!又)/g, '$1 ').replace(/([\u4e00-\u9fff]) +(?=[\u4e00-\u9fff])/g, '$1').replace(/(?<!=) +(?=[，。、；：？）])/g, '');
+export const neat = (text: string): string => text.replace(/([\u4e00-\u9fff])(?=\d)/g, (c) => (c === '又' ? c : `${c} `)).replace(/(\d)(?=[\u4e00-\u9fff])(?!又)/g, '$1 ').replace(/([\u4e00-\u9fff]) +(?=[\u4e00-\u9fff])/g, '$1').replace(/(?<!=) +(?=[，。、；：？）])/g, '');
 
 export function maker(subject: Subject, all: Skills, author: string) {
   /** 這個年級能出的技能；還沒有句型的年級是空的 */
