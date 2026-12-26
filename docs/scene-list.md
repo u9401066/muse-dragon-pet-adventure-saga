@@ -642,6 +642,10 @@
 | `m3-banked-fire--t01` | 章回頁 | 傍晚的哨站院子，一面補過的紅軍旗彎下旗角，指著一個孩子的背影；高瘦的哨兵用兩隻手蓋住自己的嘴巴，其他人都屏住氣看著 | `torn-banner`（復名）、`player`（背影）、`fred`、`gowen`、`hagen`、`euan-mother`、`euan`、`ribbon-woman`、`dom`、`sylvie`、`dragon` |
 | `m3-banked-fire--a10` | 轉折 | 老兵兩手捧著一張好大的紙，紙中間只有兩團濃濃的墨跡（不可讀），信使馬從他肩膀後面探頭看 | `hagen`、信使馬 `lost-courier-horse-restored` |
 | `m3-banked-fire--b07` | 轉折 | 女鐵匠蹲在爐子前面，用小鎚子和釘子在石頭上刻字，爐門縫裡一點紅光，孩子們站在地上的線外面看 | `euan-mother`、`euan`、`player`、`dragon` |
+| `m3-home-lamps--t01` | 章回頁 | 夜裡的山坡上往下看，黑漆漆的城有一排暖黃的街燈從塔邊排到東門；近處東門的燈下，一個男人手放在額頭上往外看，長桿子歪倒在牆邊，孩子背著書包往他跑過去 | `william`、`player`（背影）、`sylvie`、`dragon`（遠影） |
+| `m3-home-lamps--t02` | 章回頁 | 清晨的小廚房，桌上堆著一大疊衣服，女人把一件小小的紅斗篷領子翻開，給把頭放在桌上的幼龍看（字不可讀），蠟燭快燒完了，桌子底下露出一雙小孩的腳 | `mona`、`dragon`、`player`、`lulu`（只有腳） |
+| `m3-home-lamps--a05` | 轉折 | 特寫：老兵的外套胸前少了一顆銅扣，只剩線頭；孩子斗篷領口有一顆比較大、黃亮亮的銅扣 | `hagen`、`player`（都不露全臉） |
+| `m3-home-lamps--c23` | 轉折 | 傍晚的教室，孩子站在最前面低頭寫字，全班趴在桌上看著他，門口坐著一位抱著舊盾牌的老騎士 | `player`、`teacher`、`pip`、`bran` |
 
 ### 五年級下學期主線第二、三幕：8 張
 
