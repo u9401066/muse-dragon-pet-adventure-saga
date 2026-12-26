@@ -3413,3 +3413,7 @@
 | `map/town048/villager-indigo.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 10956 | `2733bd8611d200de5326d287dc190c7c5aee6cf3e6d7569b53c3a8e836a35c73` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
 | `map/town048/villager-indigo-back.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 10834 | `f9d93fc6abd7f37f3bbde403053875a50c9a62f1ffbf912b91c267c0478ef3b5` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
 | `map/town048/villager-apron-side.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 8484 | `2b9071f82357556d1d9db82d9fe882da858833ade7095e054bd6bc3316bebba5` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/craft049/coast.webp` | 城鎮工坊與生活器具九件 | 480×480 WebP，透明背景 | 101944 | `7e97a2acf4b773fd2988d9d0dbba55ac4ed00ee35e24f198ae9ab35a3e015e8b` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，分切與轉檔 |
+| `map/craft049/hills.webp` | 城鎮工坊與生活器具九件 | 480×480 WebP，透明背景 | 103112 | `b68e09d65c65fa010d95868d58987dc05cbf9b05f942ae618a41a9c2cf7f120e` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，分切與轉檔 |
+| `map/craft049/peaks.webp` | 城鎮工坊與生活器具九件 | 480×480 WebP，透明背景 | 92334 | `2fcf20772088cf1208534d9c95b1001f636145eab339743b73b862bcc51ab39e` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，分切與轉檔 |
+| `map/living049/exit.jpg` | 長明城進出比較，僅供驗收 | 880×472 JPEG | 114255 | `765a930acdad81aa21efe4896185b3bee86172594bf2e77393fc448f68c6884c` | Codex 擷取本專案的 Phaser 實景，未納入遊戲載入清單 |

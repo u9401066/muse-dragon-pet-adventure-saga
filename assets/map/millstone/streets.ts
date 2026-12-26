@@ -1,7 +1,7 @@
 import { craft } from '../town-life/craft.ts';
 import { layout } from '../town-life/layout.ts';
 import { sheet } from '../town-life/atlas.ts';
-import { bank, vergeOf } from '../../maps/turns/shoulder.ts';
+import { vergeOf } from '../../maps/turns/shoulder.ts';
 import { pieces } from '../route-depth/banks.ts';
 import { canopyShade } from '../horizon/foothills.ts';
 /** 城鎮地貌沿用原始格子。只在建立場景時繪一次，所有道路、門口及任務範圍仍由地圖決定。 */
@@ -106,23 +106,14 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
   }
   fringe(g, zone, north, Math.round(el.height / (scale*T)) - north - h, wash, stamp, side);
 
-  // 讓巷道顏色隨地景變化。在泥路兩側加上細碎的礫石與淺溝，保留車轍。
+  // 巷道底色隨地景變化。碎石與淺溝已沿泥路外緣繪製。
   const snow=zone.ground==='snow', sea=zone.water==='sea';
   const limit = vergeOf(zone);
   const blocked = new Set(zone.objects.map(o=>o.at.join(',')));
   for (let r=0;r<h;r++) for(let c=0;c<w;c++) {
     const tile=at(c,r), x=c*T, y=r*T;
     if (tile==='=') {
-      for (const [i,dc,dr] of [[0,1,0],[1,0,1],[2,-1,0],[3,0,-1]] as const)
-        if (at(c+dc,r+dr)==='.' && limit(c+dc,r+dr)) bank(g,c,r,i,snow);
       wash(x+22,y+24,61,39,snow?'#6153474a':sea?'#e0b06248':'#a36c333d');
-      for (const edge of [-1,1]) if (at(c+edge,r)==='.') {
-        for(let i=0;i<19;i++) {
-          const u=x+24+edge*(15+rand()*10), v=y+rand()*48, size=.4+rand()*2.2;
-          g.fillStyle='#49372648'; g.beginPath(); g.ellipse(u,v,size,size*.67,0,0,Math.PI*2);g.fill();
-          g.fillStyle='#fff4ca85'; g.fillRect(u-size*.7,v-size*.68,size,.65);
-        }
-      }
     }
     if (tile===':' && (c*17+r*19)%4===1) wash(x+21,y+21,32,20,'#62503c2e');
     if (tile==='.' && !blocked.has(c+','+r)) {

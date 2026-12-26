@@ -1,3 +1,4 @@
+import { workshopFrame } from '../craft049/workshop.ts';
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
@@ -31,10 +32,17 @@ export function dressBanks(scene: Phaser.Scene, zone: Zone) {
   const tex = scene.textures.get(sheet);
   if (!tex.has(keys[0])) keys.forEach((name, i) =>
     tex.add(name, 0, (i%4)*frame, Math.floor(i/4)*frame, frame, frame));
+  let local = workshopFrame(scene, zone.id);
   for (const [kind,x,y,width] of settings) {
     // 與樹根同格時貼在前緣。行人經過物件前方，依然照腳下前後排序。
     const ground = zone.rows[Math.floor(y/TILE)]?.[Math.floor(x/TILE)];
     const depth = ground === 'T' || ground === '#' ? y+1 : y-2;
+    if (local?.trade === kind) {
+      images.push(scene.add.image(x,y,local.key,zone.id).setDisplaySize(width,width)
+        .setOrigin(.5,local.foot).setDepth(depth));
+      local = undefined;
+      continue;
+    }
     images.push(scene.add.image(x,y,sheet,kind).setDisplaySize(width,width)
       .setOrigin(.5,foot).setFlipX((x+y)%5 < 2).setDepth(depth));
   }
