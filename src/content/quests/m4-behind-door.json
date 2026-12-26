@@ -589,6 +589,12 @@
       "type": "narration",
       "text": "你點點頭，想到她看不見，又說了一聲「好」。你在心裡又打了一遍，怕自己忘記。",
       "en": "You nodded. But she could not see you. \"All right,\" you said. You did it again in your head. You did not want to forget it.",
+      "next": "d11a"
+    },
+    "d11a": {
+      "type": "narration",
+      "text": "你問她，要怎麼樣才知道船上滿了沒有？她說，看線，看床，看鍋子裡的湯夠不夠分。她說得很快，好像這三件事，她每天晚上都要數一遍。小龍說牠可以負責看湯。",
+      "en": "How do you know a boat is full? \"Look at the line,\" she said. \"Look at the beds. Look at the soup.\" She said it fast.",
       "next": "d12a"
     },
     "d12a": {
@@ -653,7 +659,7 @@
     },
     "d19": {
       "type": "narration",
-      "text": "那天晚上，你躺在床上，用手指在棉被上一下一下地敲。先敲完前面那一句，再敲後面那半句。棉被軟軟的，誰也聽不見。",
+      "text": "那天晚上，你躺在床上，用手指在棉被上一下一下地敲。先敲完前面那一句，再敲後面那半句。棉被軟軟的，誰也聽不見。敲到最後一個字母，你就睡著了。",
       "en": "That night, you were in bed. Your finger knocked on the blanket. First the question. Then the other part. No one could hear it.",
       "next": "x01"
     },
