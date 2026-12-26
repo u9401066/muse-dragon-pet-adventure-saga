@@ -4600,7 +4600,7 @@
 - 衣著：帆布背心，褲腳捲到小腿，腰上一捲補帆的粗線
 - 隨身物：一根很粗的骨針，別在領子上
 - 姿態與脾氣：站在甲板上很穩，站在陸地上會晃；緊張的時候去抓媽媽的手
-- 關係：媽媽也在船上補帆，兩個人都不知道她是在哪裡生的，一直把一月八日當生日
+- 關係：媽媽茉恩（四十多歲，借 `woman`）也在船上補帆，兩個人都不知道她是在哪裡生的，一直把一月八日當生日；真正的生日是一月五日，汀娜在〈碼頭上念一百二十一個名字〉替她把名字補進名冊
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a sturdy sun-tanned sailmaker girl of eighteen, square-round face, thick short black hair, a tiny pale scar through her left eyebrow, canvas vest, trousers rolled to the calf, a coil of heavy sail thread at her belt, a large bone needle pinned to her collar`
 
