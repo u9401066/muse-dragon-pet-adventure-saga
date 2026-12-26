@@ -98,7 +98,7 @@
     "a10": {
       "type": "narration",
       "text": "說話的男孩叫比爾，十歲，從晒魚架後面探出頭來，嘴裡還咬著半條魚乾。幼龍盯著那些石頭，盯了好久，怕有哪一塊會趁牠眨眼的時候偷跑。",
-      "en": "The boy was called Bill. The dragon watched the rocks for a long time, because one of them might run away.",
+      "en": "The boy was called Bill. The dragon watched the rocks for a long time. Maybe one of them would run away!",
       "next": "a10b"
     },
     "a10b": {
@@ -140,7 +140,7 @@
     },
     "a12b": {
       "type": "narration",
-      "text": "沙灘上扣著一排小船，每一條的船邊都畫著一條白線。水碰到那條線，就不可以再上人。你問是誰畫的，她搖搖頭：「從前潮塔的人畫的。那座塔很遠，爸爸每天晚上打燈問它好不好，它都不回答。」",
+      "text": "沙灘上扣著一排小船，每一條的船邊都畫著一條白線。水碰到那條線，就不可以再上人。你問是誰畫的，朵兒說：「從前潮塔的人來畫的。那座塔很遠，爸爸每天晚上打燈問它好不好，它都不回答。」",
       "en": "Every boat had a white line. \"Someone from the Tide Tower painted it,\" said Dorrie. \"The tower never answers us now.\"",
       "listen": "painted",
       "next": "a13"
@@ -414,7 +414,7 @@
     "d01": {
       "type": "narration",
       "text": "船倒向一邊，船艙裡的東西全是斜的，桌子是斜的，架子也是斜的。五個錫杯還掛在鉤子上，那是當年船上的人用的。",
-      "en": "The ship lay on one side, so the table and the shelves were not flat. Five cups still hung on the wall.",
+      "en": "The ship lay on one side. Nothing inside was flat. Five cups still hung on the wall.",
       "next": "d01a"
     },
     "d01a": {
@@ -613,7 +613,7 @@
     "d13": {
       "type": "narration",
       "text": "你把第三頁拿到窗邊，對著光看。No 和 Help 中間那塊水漬裡，好像有幾個小黑點，糊在一起，數不出來。「紙還太溼，再翻就破了。」希爾薇說，「晾乾了再數。」",
-      "en": "You held page three up to the window. There were some small dots between \"No\" and \"Help,\" but the paper was too wet.",
+      "en": "You held page three up to the light. There were small dots between \"No\" and \"Help.\" But the paper was too wet.",
       "next": "d14"
     },
     "d14": {
@@ -640,7 +640,7 @@
     "e01": {
       "type": "narration",
       "text": "你們跑出去看。正午剛過，水退到了最低的地方，隔著一道潮溝，露出一排你們沒見過的黑石頭。船長站在繩梯旁邊，外面沒有別人。",
-      "en": "You ran out to look. The sea was very low, and there were black rocks you did not know.",
+      "en": "You ran out to look. The sea was very low now. You saw some new black rocks.",
       "next": "e02"
     },
     "e02": {
@@ -668,7 +668,7 @@
     "e05": {
       "type": "narration",
       "text": "你也這樣想，十幾步就到了。這時候，潮溝裡站起來一副盔甲，水從縫裡往下流，身上長滿了藤壺，頭盔裡沒有臉。牠舉起生鏽的劍，擋在你和海的中間。",
-      "en": "You wanted to go, too. Then a suit of armor stood up from the water and held out its old sword.",
+      "en": "You wanted to go, too. Then a suit of armor stood up in the water. It held out its old sword.",
       "next": "e06"
     },
     "e06": {
@@ -820,7 +820,7 @@
     "f06": {
       "type": "narration",
       "text": "傍晚，船長走到旗桿旁邊，把頂端那一小條布慢慢放下來。朵兒說，他每天都這樣，放下來拍掉鹽，再升回去。「那是我們村的旗子，」她說，「只是小了一點。」",
-      "en": "In the evening, the captain took down the little piece of cloth from the pole. He did this every day.",
+      "en": "In the evening, the captain took the little flag down. He did this every day.",
       "next": "t03"
     },
     "t03": {
@@ -838,7 +838,7 @@
     "f07": {
       "type": "narration",
       "text": "船長把緞帶升回旗桿頂端，綁緊，才走到你面前。燈手的那本簿子，還包在布裡，抱在你懷中。他看著它，沒有伸手來拿，也沒有開口要。",
-      "en": "He put the ribbon back up. Then he looked at the book in your arms, but he did not ask for it.",
+      "en": "He put the ribbon back up. He looked at the book in your arms. He did not ask for it.",
       "next": "ch01"
     },
     "ch01": {
@@ -884,7 +884,7 @@
     "g03": {
       "type": "narration",
       "text": "第二天早上，他煮了一鍋粥，請你們到他家去。簿子在窗邊晾了一夜，紙的邊角捲了起來。有一張捲得特別高，露出底下一排小小的黑點，昨天還看不清楚的。",
-      "en": "The next morning, he cooked for you. The paper was almost dry, and you could see a line of small dots.",
+      "en": "The next morning, he cooked for you. The paper was almost dry. Now you could see a line of small dots.",
       "next": "end-a"
     },
     "end-a": {
@@ -926,7 +926,7 @@
     "h04": {
       "type": "narration",
       "text": "他走的時候，把手上的燈留在窗邊，正好照著那一頁。紙乾了一點，邊角慢慢捲起來。No 的旁邊，露出一排小小的黑點，昨天還看不清楚的。",
-      "en": "He left his lamp by the window. The paper got dry, and there was a line of small dots next to \"No.\"",
+      "en": "He left his lamp by the window. The paper got dry. Next to \"No,\" there was a line of small dots.",
       "next": "end-b"
     },
     "end-b": {

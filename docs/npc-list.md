@@ -1527,7 +1527,7 @@
 - 衣著：褪成灰藍的厚羊毛船長外衣，袖口補過很多次；深色寬褲、軟底短靴；左耳一個銅環，和芬恩的是一對
 - 隨身物：一支鵝毛筆；一本翻得很厚的航海簿
 - 姿態與脾氣：站得穩，手腳很少動；話極短，看人看很久才開口；不哭也不大笑
-- 關係：兒子芬恩；等了十六個冬天
+- 關係：兒子芬恩；等了十四個冬天
 - 立繪：neutral、gentle
 - 地圖：不上地圖（只在船艙的對話與插圖出現）
 - 外觀：`a lean sea-folk ship captain woman of sixty, dark skin, very short cropped white hair, long thin face with fine wind lines around calm steady eyes, one copper earring in her left ear, faded grey-blue heavy wool captain's coat with much-mended cuffs, dark wide trousers, soft short boots, holding a quill pen, a thick worn logbook under her arm`

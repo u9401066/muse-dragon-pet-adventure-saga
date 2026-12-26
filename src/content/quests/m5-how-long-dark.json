@@ -202,7 +202,7 @@
     "a04": {
       "type": "narration",
       "text": "他打開桌上的鐵盒，裡面躺著一本乾乾淨淨的簿子，封面畫著一道小小的浪花，那是潮塔的記號。書庫等了十六年的燈語簿，就是它。",
-      "en": "He opened an iron box. There was a clean book inside, with a small wave on it. It was the lamp book!",
+      "en": "He opened an iron box. There was a clean book inside. It had a small wave on it. It was the lamp book!",
       "next": "a05"
     },
     "a05": {
@@ -489,7 +489,7 @@
     "b05": {
       "type": "narration",
       "text": "你讀完規則，忽然想到村口的木牌。「Stop 後面要是停七下，」你小聲說，「就是『停船，這裡有礁石』！」朵兒的嘴巴張得圓圓的。原來「停石」這個名字，大家念錯了好多年。",
-      "en": "\"Stop,\" you said. \"Then seven. Then rocks.\" It meant \"Stop! There are rocks here!\" People had read the name wrong for years.",
+      "en": "\"Stop,\" you said. \"Then seven. Then rocks.\" It meant \"Stop! There are rocks here!\" For years, people read the name wrong.",
       "next": "b06"
     },
     "b06": {
@@ -676,13 +676,13 @@
     "c09": {
       "type": "narration",
       "text": "沒有人回答得出來。朵兒的手還握著擋板的把手，一開，一關，太陽光在牆上一下亮，一下暗。船長看著那塊光，看了很久。",
-      "en": "Nobody knew the answer. Dorrie opened and closed the little door, and the captain looked at the light on the wall.",
+      "en": "Nobody knew the answer. Dorrie opened and closed the little door. The captain watched the light on the wall.",
       "next": "c09a"
     },
     "c09a": {
       "type": "line",
       "speaker": "leo",
-      "text": "四百零七年，潮塔換過一次簿子。從那以後，新的簿子都不記小黑點了。我們家用的還是舊規則，我一直以為是他們忘了印。",
+      "text": "四百零七年，潮塔換過一次簿子。從那以後，新的簿子都不記小黑點了。我們家用的還是舊規則，我一直以為是抄的人忘了寫。",
       "en": "The Tide Tower made a new book in the year 407. There are no dots in the new book.",
       "next": "c10"
     },
@@ -776,7 +776,7 @@
       "type": "line",
       "speaker": "dragon",
       "text": "要是中間沒有停，這兩張就會黏在一起，變成同一句話了！",
-      "en": "If the lamp does not stop here, these two will stick together and say one thing!",
+      "en": "No long dark here? Then these two become one message!",
       "next": "d09"
     },
     "d09": {
@@ -920,7 +920,7 @@
     },
     "g01": {
       "type": "narration",
-      "text": "船長的手一直抖，寫壞兩張才寫好：“I saw the long dark. I counted seven. I am saying it now.” 最底下，他簽了名字，寫得很慢。",
+      "text": "船長的手一直抖，寫壞兩張才寫好：“I saw the long dark. I counted seven. I am saying it now.” 最底下，他慢慢簽了名字。",
       "en": "His hand shook. \"I saw the long dark. I counted seven. I am saying it now.\" Then he wrote his name.",
       "next": "g02"
     },
@@ -984,8 +984,8 @@
       "type": "line",
       "speaker": "captain",
       "text": "“Wait for Finn's boat.” 等芬恩的船吧，他七月會來。記住，走乾掉的河，只要下雨就馬上上岸，不管雨下在哪裡。水會突然沖下來。",
-      "en": "Wait for Finn's boat. And when you walk in the dry river, get out if it rains. Do not wait at the bridge.",
-      "listen": "bridge",
+      "en": "Wait for Finn's boat. And remember, if it rains, get out of the dry river. The water comes very fast.",
+      "listen": "river",
       "next": "k06"
     },
     "k06": {
