@@ -428,7 +428,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是想試試看' : '替牠喚名'}</button></div>
         </section>
       )}
-      {o?.kind === 'battle' && world && save && <BattlePanel dress={{ save, act }} growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight, save)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
+      {o?.kind === 'battle' && world && save && <BattlePanel
+        command={{ auto: save.settings.autoSkills, change: on => act({ type: 'autoSkills', on }) }}
+        dress={{ save, act }} growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight, save)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
         team={teamFor(save, o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} story={save.progress.story} voice={save.settings.voice} friend={!rite(o.fight) && save.progress.restored.includes(o.fight.foe)}
         onAnswer={(q: Question, choice) => act({ type: 'answer', id: q.id, choice }).gains}
         onWin={() => { const gains = battle.win(o.fight); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next, undefined, o.fight.turns); return gains; }}

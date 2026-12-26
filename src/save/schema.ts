@@ -55,6 +55,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
   workXpLog: z.array(z.object({ date: z.string(), source: z.string(), xp: z.number() })),
   daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()), haggled: z.enum(['won', 'lost']).nullable(), rested: z.boolean().default(false) }),
   settings: z.object({
+    autoSkills: z.boolean().default(true),
     encounters: z.boolean().default(true), text: z.enum(TEXT_SIZES).default('medium'), pace: z.enum(PACES).default('line'),
     sound: z.boolean(), reducedMotion: z.boolean(), zhuyin: z.boolean(), time: z.enum(['standard', 'relaxed', 'off']),
     // 後來才加的設定：舊存檔沒有時補上預設值，不必升版

@@ -204,6 +204,8 @@ export interface SaveData {
     };
     /** 大地圖上會不會遇見失名者的影子（SPEC §2.11） */
     encounters: boolean;
+    /** 換題時由希爾薇和龍選招，依存檔記住上次的選擇。 */
+    autoSkills: boolean;
     /** 閱讀文字的大小 */
     text: TextSize;
     pace: Pace;
@@ -266,7 +268,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
     visitorLog: [],
     workXpLog: [],
     daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false },
-    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', encounters: true, text: 'medium', pace: 'line' },
+    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', encounters: true, autoSkills: true, text: 'medium', pace: 'line' },
     sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [] },
   };
 }

@@ -1,6 +1,7 @@
 /** bun assets/battle/trials/paired.ts。固定同一份試卷、速度和對錯，只改一件事。 */
 import { packsOf } from '../../../scripts/list-content.ts';
 import { partner } from './partner.ts';
+import { partner as previousPartner } from './partner-035.fixture.ts';
 import { KIDS } from '../../../scripts/balance.ts';
 import { foes, itemById, sets } from '../../../src/ui/content.ts';
 import { GROWN } from '../../../src/ui/flow.ts';
@@ -13,13 +14,13 @@ import { DRAGON, SYLVIE, learned } from '../../../src/engine/skilltree.ts';
 import type { Foe, Question } from '../../../src/content/schema.ts';
 
 type Turn = { q: Question; right: boolean; late: boolean; speed: number };
-type Plan = { previous?: boolean; gear?: string; skills?: string[]; spell?: Breath; soup?: boolean; situational?: boolean; tactic?: 'guard' | 'mixed' | 'partner' | 'combo' | 'wait' };
-type Pair = { foe: Foe; turns: Turn[]; stage: 'hatchling' | 'juvenile' };
+type Plan = { policy?: typeof partner; previous?: boolean; gear?: string; skills?: string[]; spell?: Breath; soup?: boolean; situational?: boolean; tactic?: 'guard' | 'mixed' | 'partner' | 'combo' | 'wait' };
+type Pair = { profile: number; foe: Foe; turns: Turn[]; stage: 'hatchling' | 'juvenile' };
 const packs = packsOf(), samples: Pair[] = [];
 for (const [i, f] of foes.entries()) {
   const pool = packs['grade-' + f.level]!.banks.filter(b => b.subject === KIND_SUBJECT[f.kind]).flatMap(b => b.questions);
   for (const [j, kid] of KIDS.entries()) for (let seed = 0; seed < 24; seed++) {
-    const rand = steady(((i + 1) * 10000 + j * 100 + seed + 1) / 310003);
+    const rand = steady(((i + 1) * 10000 + j * 100 + seed + 1 + (process.argv.includes('--fresh') ? 40 : 0)) / 310003);
     const used = new Set<string>(), turns: Turn[] = [];
     // 先用無裝備的答題歷程選題，再固定題目，避免疾風改變出題難度而混淆對照。
     let guide = newDuel(9999);
@@ -32,7 +33,7 @@ for (const [i, f] of foes.entries()) {
       guide = answer(guide, right, q, { period: 3, power: 0 }, 0).next;
     }
     for (const stage of ['hatchling', 'juvenile'] as const) {
-      samples.push({ turns, stage, foe: { ...f, hp: Math.round(f.hp * GROWN[stage][1]) } });
+      samples.push({ profile: j, turns, stage, foe: { ...f, hp: Math.round(f.hp * GROWN[stage][1]) } });
     }
   }
 }
@@ -48,7 +49,7 @@ function run({ foe, turns, stage }: Pair, p: Plan) {
   for (const { q, right, late, speed } of turns) {
     if (p.soup && !used && d.hp <= 60) { d = heal(d); used = true; }
     if (p.previous) d = { ...d, chain: 0 };
-    const plan = p.tactic === 'partner' ? partner(d, foe) : undefined;
+    const plan = p.tactic === 'partner' ? (p.policy ?? partner)(d, foe) : undefined;
     const skill = p.tactic === 'partner' ? plan?.skill : p.tactic === 'mixed' && intentOf(d.turn, foe.period) === 'heavy' && canUse(d, 'guard') ? 'guard'
       : p.tactic === 'guard' ? (intentOf(d.turn, foe.period) === 'heavy' ? 'guard' : null)
       : p.tactic === 'combo' ? 'combo' : p.tactic === 'wait' ? null : 'breath';
@@ -81,7 +82,7 @@ function run({ foe, turns, stage }: Pair, p: Plan) {
 }
 
 function compare(title: string, a: Plan, b: Plan, pool = samples) {
-  let win = 0, lose = 0, both = 0, faster = 0, slower = 0, safer = 0, healthier = 0, used = 0, before = 0;
+  let questions = 0, hits = 0, extraHits = 0, win = 0, lose = 0, both = 0, faster = 0, slower = 0, safer = 0, healthier = 0, used = 0, before = 0;
   for (const s of pool) {
     const x = run(s, a), y = run(s, b);
     if (x.won) before++;
@@ -90,13 +91,33 @@ function compare(title: string, a: Plan, b: Plan, pool = samples) {
     if (x.won && !y.won) lose++;
     if (x.won && y.won) {
       both++;
+      questions += y.asked - x.asked; hits += y.hits - x.hits;
+      if (y.hits > x.hits) extraHits++;
       if (y.asked < x.asked) faster++;
       if (y.asked > x.asked) slower++;
       if (y.hits < x.hits) safer++;
       if (y.hp > x.hp) healthier++;
     }
   }
+  if (process.argv.includes('--partner')) {
+    console.log('|', [title, pool.length, before, before + win - lose, win, lose, both, faster, slower, questions, safer, extraHits, hits].join(' | '), '|');
+    return;
+  }
   console.log('|', [title, pool.length, before, win, lose, both, faster, slower, safer, healthier, used].join(' | '), '|');
+}
+if (process.argv.includes('--partner')) {
+  console.log('| 同場換策略 | 場數 | 舊勝 | 新勝 | 轉勝 | 轉敗 | 皆勝 | 少答 | 多答 | 題數差 | 少挨 | 多挨 | 受擊數差 |');
+  console.log('|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|');
+  const check = (label: string, skills: string[], pool = samples) => {
+    const plan: Plan = { tactic: 'partner', skills };
+    compare(label, { ...plan, policy: previousPartner }, plan, pool);
+  };
+  check('天生氣息', []);
+  KIDS.forEach((kid, i) => check(kid.name, [], samples.filter(s => s.profile === i)));
+  check('山壁與回春', ['earth-1', 'wood-1']);
+  check('燎原與霜鎖', ['fire-1', 'ice-1']);
+  check('疾風與乘風', ['wind-1', 'wind-2']);
+  process.exit(0);
 }
 console.log('| 對照 | 場數 | 原勝 | 轉勝 | 轉敗 | 皆勝 | 少答 | 多答 | 少挨打 | 多留體力 | 新組有出招（熱湯列為喝湯） |');
 console.log('|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|');
@@ -106,9 +127,9 @@ if (process.argv.includes('--chain')) {
     ['大招前守護', { tactic: 'guard' }], ['滿三星放龍息，帶木盾', { gear: 'door-shield' }],
     ['滿三星放龍息，帶熱湯', { soup: true }],
   ] as [string, Plan][]) compare(title, { ...plan, previous: true }, plan);
-  compare('滿三星放龍息 → 夥伴出招', {}, { tactic: 'partner' });
-  compare('大招前守護，平時用龍息 → 夥伴出招', { tactic: 'mixed' }, { tactic: 'partner' });
-  compare('學會山壁與回春，滿三星放龍息 → 夥伴出招', { skills: ['earth-1', 'wood-1'] }, { tactic: 'partner', skills: ['earth-1', 'wood-1'] });
+  compare('滿三星放龍息 → 夥伴出招', {}, { policy: previousPartner, tactic: 'partner' });
+  compare('大招前守護，平時用龍息 → 夥伴出招', { tactic: 'mixed' }, { policy: previousPartner, tactic: 'partner' });
+  compare('學會山壁與回春，滿三星放龍息 → 夥伴出招', { skills: ['earth-1', 'wood-1'] }, { policy: previousPartner, tactic: 'partner', skills: ['earth-1', 'wood-1'] });
   process.exit(0);
 }
 for (const id of ['mill-blade', 'door-shield', 'wool-cape', 'ship-bell']) compare(itemById(id)!.name, {}, { gear: id });

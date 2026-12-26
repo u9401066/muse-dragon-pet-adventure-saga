@@ -75,6 +75,7 @@ export type GameAction =
   | { type: 'sound'; on: boolean }
   | { type: 'voice'; on: boolean }
   | { type: 'encounters'; on: boolean }
+  | { type: 'autoSkills'; on: boolean }
   | { type: 'text'; size: TextSize }
   | { type: 'pace'; pace: Pace }
   /** 長文的書籤；mark 為 null 是讀完了，拿掉 */
@@ -426,6 +427,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'time': save.settings.time = action.mode; break;
     case 'grade': save.player.grade = action.grade; progress.lighthouses = lightsOf(save); break;
     case 'voice': save.settings.voice = action.on; break;
+    case 'autoSkills': save.settings.autoSkills = action.on; break;
     case 'encounters': save.settings.encounters = action.on; break;
     case 'text': save.settings.text = action.size; break;
     case 'pace': save.settings.pace = action.pace; break;
