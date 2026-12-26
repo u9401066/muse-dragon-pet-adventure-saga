@@ -62,7 +62,7 @@
     {
       "object": "window-guest",
       "talk": [
-        "叫我班諾吧。十六年沒有聽人這樣叫我了，多叫幾聲沒關係。",
+        "叫我班諾吧。十四年沒有聽人這樣叫我了，多叫幾聲沒關係。",
         "我吃飯前還是要轉椅子。不過現在我知道了，我是在看家裡的人。",
         "等我想起家鄉的名字，就把木牌補好，照著它走回家。"
       ]
@@ -305,8 +305,8 @@
       "type": "line",
       "speaker": "harold",
       "expr": "sad",
-      "text": "信上說，我記性很好，不會忘記你要來。可是我忘了，一忘就忘了十六年。",
-      "en": "I said I never forget. But I forgot you. For sixteen years.",
+      "text": "信上說，我記性很好，不會忘記你要來。可是我忘了，一忘就忘了十四年。",
+      "en": "I said I never forget. But I forgot you. For fourteen years.",
       "next": "d02"
     },
     "d02": {

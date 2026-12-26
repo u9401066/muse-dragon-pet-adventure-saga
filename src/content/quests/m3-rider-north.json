@@ -392,8 +392,8 @@
     "b03i": {
       "type": "line",
       "speaker": "dragon",
-      "text": "才看過幾次，就可以記十六年喔？我昨天認的字，今天就忘了。",
-      "en": "You read it a few times, and you still know it? Sixteen years is a long time!",
+      "text": "才看過幾次，就可以記十四年喔？我昨天認的字，今天就忘了。",
+      "en": "You read it a few times, and you still know it? Fourteen years is a long time!",
       "next": "b03k"
     },
     "b03k": {
@@ -661,7 +661,7 @@
     "c11": {
       "type": "line",
       "speaker": "messenger",
-      "text": "是真的回條，十六年前開的！湯瑪師傅的第一封信，早就送到衡塔了。",
+      "text": "是真的回條，十四年前開的！湯瑪師傅的第一封信，早就送到衡塔了。",
       "en": "This is a real note. Your first letter got there.",
       "next": "c12"
     },
@@ -689,8 +689,8 @@
     "c15": {
       "type": "line",
       "speaker": "messenger",
-      "text": "可是，怎麼一張回條要送十六年？上面明明寫著，要讓寄信的人親手接過去。飛龍，你為什麼一直沒有交給湯瑪？",
-      "en": "One note took sixteen years? It says, \"Give it to the writer.\" It says so right here!",
+      "text": "可是，怎麼一張回條要送十四年？上面明明寫著，要讓寄信的人親手接過去。飛龍，你為什麼一直沒有交給湯瑪？",
+      "en": "One note took fourteen years? It says, \"Give it to the writer.\" It says so right here!",
       "next": "c16"
     },
     "c16": {
@@ -714,8 +714,8 @@
     "d02": {
       "type": "line",
       "speaker": "ruben",
-      "text": "咳。你們沒有聽錯，那句話是我說的。回條十六年前就送到鎮上了，是我叫飛龍不要交給湯瑪。",
-      "en": "Ahem. It was me. The note came here sixteen years ago.",
+      "text": "咳。你們沒有聽錯，那句話是我說的。回條十四年前就送到鎮上了，是我叫飛龍不要交給湯瑪。",
+      "en": "Ahem. It was me. The note came here fourteen years ago.",
       "next": "d03"
     },
     "d03": {
@@ -746,16 +746,16 @@
     "d05": {
       "type": "line",
       "speaker": "ruben",
-      "text": "我怕你看了會難過一個晚上，結果害你難過了十六年。湯瑪，對不起。",
-      "en": "I was afraid of one sad night for you. But I gave you sixteen sad years. I am sorry.",
+      "text": "我怕你看了會難過一個晚上，結果害你難過了十四年。湯瑪，對不起。",
+      "en": "I was afraid of one sad night for you. But I gave you fourteen sad years. I am sorry.",
       "listen": "sorry",
       "next": "d06"
     },
     "d06": {
       "type": "line",
       "speaker": "thomas",
-      "text": "你這個人啊……我也有話要問你。這十六年，你瞞著這件事，晚上睡得好嗎？",
-      "en": "Oh, you. These sixteen years, did you sleep well?",
+      "text": "你這個人啊……我也有話要問你。這十四年，你瞞著這件事，晚上睡得好嗎？",
+      "en": "Oh, you. These fourteen years, did you sleep well?",
       "next": "d07"
     },
     "d07": {
@@ -842,14 +842,14 @@
     "y01": {
       "type": "line",
       "speaker": "thomas",
-      "text": "對，應該問他。這句話放在我心裡十六年了，再不問，我就要變得跟波頓一樣，一天到晚咳嗽了。",
-      "en": "Yes, I will ask him. I had this question for sixteen years. I must ask now. Or I will start to cough, too!",
+      "text": "對，應該問他。這句話放在我心裡十四年了，再不問，我就要變得跟波頓一樣，一天到晚咳嗽了。",
+      "en": "Yes, I will ask him. I had this question for fourteen years. I must ask now. Or I will start to cough, too!",
       "next": "p02a"
     },
     "p02a": {
       "type": "passage",
       "title": "第三封信",
-      "text": "葛蘭大人：\n\n我知道您收到了。\n\n請問您，為什麼沒有回信？\n\n衡塔的回條，今天才到我手上。它在路上耽擱了十六年，這不怪您，也不怪送信的。\n\n這十六年，我替您想過很多理由。也許您太忙，也許您不知道怎麼說。小布說，也許您也寫了七遍，七遍都停在「湯瑪師傅」。我自己剛停過七遍，所以我最相信這一個。\n\n從前我不敢問，怕您以為我在怪您。今天有一位老朋友，把放在心裡十六年的話說出來了。他說完，我們兩個都鬆了一口氣。所以今天，換我開口。\n\n有一件事，您聽了一定會覺得奇怪。那年冬天，全鎮的人每天半夜都出門找貓，貓卻一直睡在我的腳上。想知道是怎麼一回事，就請您回信來問。\n\n您的信不用長。您要是也卡在第二行，就先把第一行寄來。\n\n石磨鎮守倉人　湯瑪\n第一場雪以前",
+      "text": "葛蘭大人：\n\n我知道您收到了。\n\n請問您，為什麼沒有回信？\n\n衡塔的回條，今天才到我手上。它在路上耽擱了十四年，這不怪您，也不怪送信的。\n\n這十四年，我替您想過很多理由。也許您太忙，也許您不知道怎麼說。小布說，也許您也寫了七遍，七遍都停在「湯瑪師傅」。我自己剛停過七遍，所以我最相信這一個。\n\n從前我不敢問，怕您以為我在怪您。今天有一位老朋友，把放在心裡十四年的話說出來了。他說完，我們兩個都鬆了一口氣。所以今天，換我開口。\n\n有一件事，您聽了一定會覺得奇怪。那年冬天，全鎮的人每天半夜都出門找貓，貓卻一直睡在我的腳上。想知道是怎麼一回事，就請您回信來問。\n\n您的信不用長。您要是也卡在第二行，就先把第一行寄來。\n\n石磨鎮守倉人　湯瑪\n第一場雪以前",
       "glossary": [
         {
           "word": "耽擱",
@@ -894,11 +894,11 @@
           "choices": [
             "有心事，最好寫成一封長信",
             "老朋友之間，不必說對不起",
-            "過了十六年，就不必再問了",
+            "過了十四年，就不必再問了",
             "把話說開，兩邊都會輕鬆些"
           ],
           "answer": 3,
-          "explanation": "信上寫老朋友「把放在心裡十六年的話說出來了」，「我們兩個都鬆了一口氣」，接著又說「所以今天，換我開口」。看見話說開了有多輕鬆，他才敢把問題寫出來。"
+          "explanation": "信上寫老朋友「把放在心裡十四年的話說出來了」，「我們兩個都鬆了一口氣」，接著又說「所以今天，換我開口」。看見話說開了有多輕鬆，他才敢把問題寫出來。"
         },
         {
           "id": "m3-rider-north-p02a-4",
@@ -1066,15 +1066,15 @@
     },
     "e06": {
       "type": "narration",
-      "text": "飛龍蹲在湯瑪旁邊的凳子上。牠抓了十六年的紙，現在兩隻爪子空空的，一會兒張開，一會兒握起來，好像還不太習慣。小布給牠半塊餅，牠很小心地接過去。",
+      "text": "飛龍蹲在湯瑪旁邊的凳子上。牠抓了十四年的紙，現在兩隻爪子空空的，一會兒張開，一會兒握起來，好像還不太習慣。小布給牠半塊餅，牠很小心地接過去。",
       "en": "The paper dragon sits next to Thomas. Its feet are empty now. The boy gives it some cake. It holds the cake very softly.",
       "next": "e07"
     },
     "e07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "有一件事很奇怪。我本來以為葛蘭大人沒有回信，是因為信在路上丟了。現在才知道，他十六年前就收到了，卻一直沒有回。",
-      "en": "Your letter got there sixteen years ago. Lord Glenn did not write back. I thought the letter was lost.",
+      "text": "有一件事很奇怪。我本來以為葛蘭大人沒有回信，是因為信在路上丟了。現在才知道，他十四年前就收到了，卻一直沒有回。",
+      "en": "Your letter got there fourteen years ago. Lord Glenn did not write back. I thought the letter was lost.",
       "next": "e08"
     },
     "e08": {
@@ -1216,7 +1216,7 @@
     },
     "g01": {
       "type": "narration",
-      "text": "馬鈴聲早就聽不見了。北邊的山路上，雪一片一片落在莉芙的信袋上。湯瑪的信就在袋子裡。他想問了十六年的問題，現在終於上路了。",
+      "text": "馬鈴聲早就聽不見了。北邊的山路上，雪一片一片落在莉芙的信袋上。湯瑪的信就在袋子裡。他想問了十四年的問題，現在終於上路了。",
       "en": "You cannot hear the bells now. Snow falls on the rider's bag. There is a letter in it. There is a question in the letter. Now it is on its way.",
       "next": "end1"
     },
@@ -1260,7 +1260,7 @@
       "type": "ending",
       "endingId": "empty-stool",
       "title": "湯瑪寫信請葛蘭來坐一坐",
-      "entry": "羊皮飛龍叼走信袋，誰伸手就咬誰。我們以為牠要偷信，可是牠用翅膀替信袋擋風，一封也沒有弄皺。牠也是信使，抓著湯瑪的回條，等了十六年。湯瑪沒有生氣，他在信裡說，不必回信，路過就來坐坐。那張凳子，他自己把雪擦乾淨了。",
+      "entry": "羊皮飛龍叼走信袋，誰伸手就咬誰。我們以為牠要偷信，可是牠用翅膀替信袋擋風，一封也沒有弄皺。牠也是信使，抓著湯瑪的回條，等了十四年。湯瑪沒有生氣，他在信裡說，不必回信，路過就來坐坐。那張凳子，他自己把雪擦乾淨了。",
       "rewards": [
         {
           "kind": "coins",

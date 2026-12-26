@@ -150,8 +150,8 @@
     },
     "a05": {
       "type": "narration",
-      "text": "漢克說得很小聲，怕鐘聽見。這口鐘以前啞過，一啞就是十六年，今年冬天才又響起來。漢克怕牠再啞一次，伸手把圍巾拉緊了一點。",
-      "en": "Hank talks very softly. The bell lost its voice for sixteen years. He does not want that again.",
+      "text": "漢克說得很小聲，怕鐘聽見。這口鐘以前啞過，一啞就是十四年，今年冬天才又響起來。漢克怕牠再啞一次，伸手把圍巾拉緊了一點。",
+      "en": "Hank talks very softly. The bell lost its voice for fourteen years. He does not want that again.",
       "listen": "voice",
       "next": "a06"
     },
@@ -660,7 +660,7 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "gentle",
-      "text": "牠啞了十六年，今年冬天好不容易才又能響。沒想到，牠第一個想幫的是這些鳥。",
+      "text": "牠啞了十四年，今年冬天好不容易才又能響。沒想到，牠第一個想幫的是這些鳥。",
       "en": "It has its voice again this winter. And it speaks for the birds.",
       "listen": "winter",
       "next": "c17"
