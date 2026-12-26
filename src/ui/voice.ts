@@ -2,9 +2,15 @@
  * 英文配音（docs/english-voice.md）：有錄音就播錄音，沒有就用裝置內建的英文語音。
  * 裝置沒有英文語音時 ready 為 false，字幕會自動補上文字，聽寫也不會出現。
  */
+import { createContext } from 'react';
+import type { Subtitle } from '../save/types.ts';
 import { sound } from './audio.ts';
 import { urlNow, urlOf } from './bundle.ts';
 import { clips } from '../../assets/voice/clips.ts';
+
+/** 配音與字幕設定，由 App 提供 */
+export const Speech = createContext<{ on: boolean; subtitle: Subtitle }>({ on: false, subtitle: 'zh' });
+export interface Spoken { key: string; en: string; speaker: string }
 
 /** 沒有錄音時，用高低和快慢分出每個人的聲音 */
 const TONE: Record<string, [pitch: number, rate: number]> = { narrator: [1, 0.92], sylvie: [1.15, 0.95], dragon: [1.7, 1], thomas: [0.65, 0.82], bart: [0.7, 0.88], glenn: [0.8, 0.88], elder: [0.85, 0.82], boy: [1.45, 0.95], girl: [1.5, 0.95], rose: [1.2, 0.95], mira: [1.1, 0.95], finn: [0.95, 1] };
@@ -26,9 +32,9 @@ class Voice {
   canSay(key: string): boolean { return (typeof Audio !== 'undefined' && Object.hasOwn(clips, key)) || !!this.english; }
 
   /** 剛好這一句念得出來：有同一句的錄音，或裝置有英文語音。錄音是整格一起錄的，只取其中一句時不能拿來播 */
-  reads(line: { key: string; en: string; speaker: string }): boolean { const c = clips[line.key]; return (typeof Audio !== 'undefined' && c?.en === line.en && c.speaker === line.speaker) || !!this.english; }
+  reads(line: Spoken): boolean { const c = clips[line.key]; return (typeof Audio !== 'undefined' && c?.en === line.en && c.speaker === line.speaker) || !!this.english; }
 
-  say(line: { key: string; en: string; speaker: string }, slow = false): void {
+  say(line: Spoken, slow = false): void {
     this.stop();
     const mine = ++this.turn, done = () => { if (mine === this.turn) sound.hush(false); }, recording = clips[line.key];
     if (typeof Audio !== 'undefined' && recording?.en === line.en && recording.speaker === line.speaker) {

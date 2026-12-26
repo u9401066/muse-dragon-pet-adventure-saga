@@ -15,7 +15,7 @@ import { cursed, FORGE, forgeable, perksOf } from '../engine/gear.ts';
 import { NAME_ROW } from '../engine/duel.ts';
 import { AIR_XP, airOf, levelOf, lightsOf, nextStage } from '../engine/growth.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
-import { ROOMS, type DragonStage, type RoomSlug, type SaveData, type Subject, type Subtitle, type TextSize, type TimeMode } from './types.ts';
+import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type Subject, type Subtitle, type TextSize, type TimeMode } from './types.ts';
 
 export type GameAction =
   /** choice 為題庫原始的選項索引 */
@@ -74,6 +74,7 @@ export type GameAction =
   | { type: 'voice'; on: boolean }
   | { type: 'encounters'; on: boolean }
   | { type: 'text'; size: TextSize }
+  | { type: 'pace'; pace: Pace }
   /** 長文的書籤；mark 為 null 是讀完了，拿掉 */
   | { type: 'bookmark'; key: string; mark: { q: number; y: number } | null }
   | { type: 'subtitle'; mode: Subtitle }
@@ -424,6 +425,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'voice': save.settings.voice = action.on; break;
     case 'encounters': save.settings.encounters = action.on; break;
     case 'text': save.settings.text = action.size; break;
+    case 'pace': save.settings.pace = action.pace; break;
     case 'bookmark': if (action.mark) progress.marks[action.key] = action.mark; else delete progress.marks[action.key]; break;
     case 'subtitle': save.settings.subtitle = action.mode; break;
     case 'sound': save.settings.sound = action.on; break;
