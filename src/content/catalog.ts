@@ -41,6 +41,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m3-sixteen-years-late","zone":"three-lamps-harbor","title":"陪芬恩上大船"},
   {"id":"m3-walking-griffin","zone":"chime-watch","title":"走路的獅鷲"},
   {"id":"m3-what-to-write","zone":"crossroads-inn","title":"路牌上該寫什麼"},
+  {"id":"m4-easy-sums","zone":"seven-wells","title":"伙房把帳交給學徒算"},
   {"id":"m4-thirty-sacks","zone":"seven-wells","title":"達克留著綁袋子的麻繩"},
   {"id":"m4-walking-beam","zone":"seven-wells","title":"舊梁站起來走掉了"},
   {"id":"m5-airing-day","zone":"sealed-library","title":"搶救書庫的舊書"},
