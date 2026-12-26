@@ -1,6 +1,6 @@
 /** 畫面之間怎麼接：目前蓋在地圖上的是哪一張面板，以及一場戰鬥的來歷 */
 import type { Encounter } from '../../assets/battle/encounters/road.ts';
-import type { Question, Zone, ZoneObject } from '../content/schema.ts';
+import type { Question, StoryNode, Zone, ZoneObject } from '../content/schema.ts';
 import { BREATH, type Breath } from '../engine/breath.ts';
 import type { Start } from '../engine/duel.ts';
 import type { Part } from '../engine/quest.ts';
@@ -10,8 +10,9 @@ import type { DragonStage, SaveData } from '../save/types.ts';
 import { curseFoe, foeById, heartFoe, itemById, kingdom, stopNamed } from './content.ts';
 import type { Tab } from './panels.ts';
 
+export type Tune = Extract<StoryNode, { type: 'battle' }>['tune'];
 /** object：鎮上的對手；next：劇情戰勝利後的節點；script：正在走的主線或支線 */
-export type Fight = { /** 開戰前走過、還沒存的岔路；贏了才記 */ turns?: readonly string[]; foe: string; object: string | null; next: string | null; script: string | null; /** 正在解咒的物品 */ curse?: string; /** 心石試煉的哪一層；開戰時就定下來 */ heart?: { breath: Breath; layer: number; won: number } };
+export type Fight = { /** 開戰前走過、還沒存的岔路；贏了才記 */ turns?: readonly string[]; foe: string; /** 劇本只替這一場改的條件 */ tune?: Tune; object: string | null; next: string | null; script: string | null; /** 正在解咒的物品 */ curse?: string; /** 心石試煉的哪一層；開戰時就定下來 */ heart?: { breath: Breath; layer: number; won: number } };
 export type Overlay =
   | { kind: 'story'; script: string; at: string; until?: string | undefined }
   | { kind: 'talk'; o: ZoneObject; line: number }
@@ -31,7 +32,8 @@ export const rival = (f: Fight, save: SaveData) => {
   if (f.heart) return heartFoe(f.heart.breath, f.heart.layer, f.heart.won);
   if (f.curse) return curseFoe(f.curse);
   const foe = foeById(f.foe);
-  return { ...foe, hp: Math.round(foe.hp * GROWN[save.dragon.stage][save.progress.restored.includes(f.foe) ? 1 : 0]) };
+  const { level, share, verse } = f.tune ?? {};
+  return { ...foe, level: level ?? foe.level, inscription: verse ?? foe.inscription, hp: Math.max(1, Math.round((share ?? 1) * foe.hp * GROWN[save.dragon.stage][!f.tune && save.progress.restored.includes(f.foe) ? 1 : 0])) };
 };
 /** 解咒與試煉：借用失名者的樣子，不算在圖鑑裡 */
 export const rite = (f: Fight) => (f.heart ? 'heart' as const : f.curse ? 'curse' as const : undefined);
