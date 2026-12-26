@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { isLost } from '../engine/made.ts';
 import type { Foe, Question } from '../content/schema.ts';
 import { BREATH, breathOf, type Breath } from '../engine/breath.ts';
-import { partner } from '../../assets/battle/trials/partner.ts';
+import { partnerTurn } from '../../assets/battle/trials/partner.ts';
 import { forecast } from '../../assets/battle/trials/forecast.ts';
 import { SKILL_ART } from './art-list.ts';
 import { airText } from './flow.ts';
@@ -206,7 +206,8 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
     setLeft(limit ?? 0); setPicked(null); setStruck([]); setNote(''); setCasting(false); setOrdered(false); setQ(next(d));
   };
   const enhanced = charged(duel);
-  const plan = assisted && !ordered && picked !== null ? partner(duel, rules) : undefined;
+  const turn = assisted && !ordered && picked !== null ? partnerTurn(duel, rules) : undefined;
+  const plan = typeof turn === 'string' ? undefined : turn;
   const forward = () => {
     if (playing) return;
     if (duel.foeHp <= 0) return setOver('won');
@@ -273,7 +274,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
   const planned = plan?.skill === 'breath' ? forecast(duel, rules, plan.air).name : plan?.skill === 'guard' ? '守護' : '合擊';
   const finishing = plan && cast(duel, plan.skill, rules, plan.skill === 'breath' ? plan.air : undefined).next.foeHp <= 0;
   const advice = ended ? '戰鬥結束' : ordered ? (playing ? '夥伴出招中' : '這回已出招')
-    : plan ? (finishing ? '用' + planned + '收尾' : '換題時用' + planned) + (enhanced ? '（加強）' : '') : '這回先存星星';
+    : plan ? (finishing ? '用' + planned + '收尾' : '換題時用' + planned) + (enhanced ? '（加強）' : '') : typeof turn === 'string' ? turn : '這回先存星星';
   const nameable = !choosing && !casting && !rite && live && !playing && canCall(duel, foe.hp);
   // 混進去的字整場不變，重開幾次也比對不出來
   const openName = () => setCalling(tilesOf(foe.inscription, duel.foeHp, foe.hp, foes.filter((f) => f.id !== foe.id).map((f) => f.inscription), steady(luck)));
