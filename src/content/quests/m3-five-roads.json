@@ -107,8 +107,8 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "你們在旅店住了四天，天天幫忙。這天早上，哈洛搬了椅子，站在掛鑰匙的牆邊擦一張地圖。圖上已經沒有灰塵了，他還是從左擦到右，再從右擦到左。",
-      "en": "You are at the inn. It is morning. Harold is cleaning a big map on the wall. It is very clean now, but he does not stop.",
+      "text": "你們在旅店住了一個星期，天天幫忙，等著看有沒有人認得第六支木牌。這天早上，哈洛搬了椅子，站在掛鑰匙的牆邊擦一張地圖。圖上已經沒有灰塵了，他還是從左擦到右，再從右擦到左。",
+      "en": "You are at the inn for a week now. It is morning. Harold is cleaning a big map on the wall. It is very clean now, but he does not stop.",
       "next": "a02"
     },
     "a02": {
@@ -254,7 +254,7 @@
     },
     "b10b": {
       "type": "narration",
-      "text": "韋德爬上梯子，一支一支看過去。他在本子上寫：「六支都刻著三道水波，刻法一樣。」他抓抓頭說：「同一個人刻的，表上卻少一支，真奇怪。」",
+      "text": "韋德一支一支看過去，連沒有字的那一支也看了。他在本子上寫：「六支都刻著三道水波，刻法一樣。」他抓抓頭說：「同一個人刻的，表上卻少一支，真奇怪。」",
       "en": "Wade looks at every sign. He writes, \"Six signs. The same little waves.\" Then he says, \"One person made them all. How strange.\"",
       "next": "b11"
     },
