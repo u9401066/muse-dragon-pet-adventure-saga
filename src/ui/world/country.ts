@@ -1,3 +1,5 @@
+import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
+import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
 import { atGate } from '../../../assets/map/living049/gate.ts';
 import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
 import { PlantLayout } from '../../../assets/maps/turns/planting.ts';
@@ -36,11 +38,12 @@ export interface Tale { region: number; fork: number; title: string; done: boole
 /** 大道旁走近就能讀的東西。痕跡用 sprite（立牌）；觀察牌用 view，圖擺在路外，at 仍是路上讀得到的位置 */
 export interface Mark { id: string; at: readonly [number, number]; sprite?: string; view?: { url: string; at: readonly [number, number]; tall: number | null } }
 interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌：幾公尺高，null 是裱在木牌上。前面的樹要讓開 */ tall?: number | null }
-interface Landmark { parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number }
+interface Landmark { court?: ReturnType<typeof terrace>; parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number }
 
 // 在長明城先解碼城門。首次使用或換鎮即放手，沿用地標原有的貼圖回收。
 let outside: { image?: HTMLImageElement; pending: Promise<HTMLImageElement | null> } | undefined;
 export function cityGate(home: boolean) {
+  prepareTerrace(home, loadImage);
   if (!home) { outside = undefined; return; }
   if (outside) return;
   const pending = loadImage(RELIEF.castle!).catch(() => null);
@@ -237,6 +240,8 @@ export class Country {
       const nearby = this.fixtures.filter(f => Math.abs(f.x-(i+.5)*TILE) < TILE/2 + 540 && Math.abs(f.y-(j+.5)*TILE) < TILE/2 + 330);
       return this.ground.scatter(i, j).filter(g => {
         if (nearby.some(f => obscures(g,f))) return false;
+        // 避免遠方的樹根貼在塔尖。城牆左右已經有原畫的樟樹。
+        if (Math.abs(g.x - this.realm.k.center.at[0]*S) < 226 && Math.abs(g.y - this.realm.k.center.at[1]*S + 458) < 165) return false;
         // 路肩小草在配置時即已檢查整株淨空。
         return lowPlant(g.key) || roomyWithoutRoad(this.realm, g.x, g.y, g.w * .86, g.h * .92);
       });
@@ -300,6 +305,27 @@ export class Country {
       item.parts.push(item.name);
     }
   }
+  private async terraceFor(f: Fixture, item: Landmark) {
+    const { scene } = this;
+    const active = () => !this.gone && this.built.get(f) === item && item.img.active;
+    let late = false;
+    if (!scene.textures.exists(watchSheet)) {
+      const art = takeTerrace(loadImage);
+      late = art instanceof Promise;
+      const img = art instanceof Promise ? await art : art;
+      if (!img || !active()) return;
+      if (!scene.textures.exists(watchSheet)) {
+        scene.textures.addImage(watchSheet,img);
+        this.own(watchSheet,true);
+      }
+    }
+    if (!active()) return;
+    const court = terrace(scene,item.img,this.shadows,footShade,this.still,late);
+    item.court = court;
+    item.parts.push(...court.parts);
+    const release = this.local.use(watchSheet);
+    if (release) court.parts.at(-1)!.once('destroy',release);
+  }
   private async raise(f: Fixture): Promise<void> {
     const { scene } = this, id = f.key.startsWith('relief-') ? f.key : `land-${f.key}`;
     this.pending.add(f);
@@ -339,6 +365,7 @@ export class Country {
         this.shadows.track(img, f.resident ? 'folk' : img.displayHeight > 112 ? 'house' : 'verge');
       this.write(f, item);
       this.built.set(f, item);
+      if (f.key === 'relief-castle') void this.terraceFor(f,item).catch(e=>console.warn('外城沿用原景',e));
     } catch (e) { console.warn('地標稍後再畫', f.key, e); } finally { if (this.built.has(f) || !this.wanted.has(f)) this.pending.delete(f); else setTimeout(() => this.pending.delete(f), 5000); }
   }
   /** 樹梢隨風輕擺；遮擋只淡化在人物輪廓內 */
@@ -350,6 +377,7 @@ export class Country {
         item.rise = Math.min(1, item.rise + Math.min(50, this.scene.game.loop.delta) / 280);
         img.setAlpha(smooth(item.rise)); item.shade?.setAlpha(img.alpha);
       }
+      item.court?.update(this.sight);
       if (!name?.visible) continue;
       if (f.main) {
         name.setScale(Math.max(1, 0.75 / (cam.zoom / this.density)));
