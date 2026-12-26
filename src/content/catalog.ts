@@ -18,6 +18,7 @@ export const chapters: readonly { id: string; title: string }[] = [
   {"id":"ch-g3-millstone-wall","title":"糧倉牆上的數字"},
   {"id":"ch-g3-missing-sign","title":"找回第六支路標"},
   {"id":"ch-g3-never-out","title":"找綁布條的女人"},
+  {"id":"ch-g4-flour-bin","title":"燈船的麵粉桶是空的"},
   {"id":"ch-g5-cliff-line","title":"那天到底有沒有打雷"},
   {"id":"ch-g5-low-tide","title":"船長沒還的燈語簿"},
   {"id":"ch-g5-missing-word","title":"書庫裡的急信"},
