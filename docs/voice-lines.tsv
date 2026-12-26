@@ -1832,13 +1832,16 @@ m3-singing-road/i01.mp3	narrator	It is very late. There is still a light under H
 m3-singing-road/i02.mp3	harold	It was such a good road. The roof broke. Why did nobody come to fix it?
 m3-sixteen-years-late/a01.mp3	narrator	Finn folds the same gloves again and again. There is white salt on his pants.
 m3-sixteen-years-late/a02y.mp3	finn	Thank you for the lamps. I saw them.
-m3-sixteen-years-late/a02n.mp3	dragon	You said tomorrow. Now it is tomorrow!
+m3-sixteen-years-late/a02n.mp3	dragon	You said tomorrow. That was four days ago!
 m3-sixteen-years-late/a02m.mp3	finn	So you were there. Thank you for the soup.
-m3-sixteen-years-late/a02s.mp3	finn	I went out alone. I did not tell you. Sorry. I told Hank this morning.
+m3-sixteen-years-late/a02s.mp3	finn	I went out alone. I did not tell you. Sorry. I told Hank the next day.
 m3-sixteen-years-late/a03.mp3	narrator	Finn smiles. Then the smile is gone. He sits down. His shop is closed today.
+m3-sixteen-years-late/a03a.mp3	narrator	You sit down. You did not tell anyone about his ship. It is his story.
+m3-sixteen-years-late/a03c.mp3	narrator	His hand stops. He does not answer. You ask again. Do you want to say it? I can help you.
+m3-sixteen-years-late/a03d.mp3	finn	I will say it. You stay here.
 m3-sixteen-years-late/a04.mp3	finn	Boats do not make me sick. I can row very well.
-m3-sixteen-years-late/a04s.mp3	finn	She wrote, look far away. I did. I looked at her ship for three days.
-m3-sixteen-years-late/a04h.mp3	finn	She wrote one word. Good. I looked at it for three days.
+m3-sixteen-years-late/a04s.mp3	finn	She wrote, look far away. I did. I looked at her ship every day.
+m3-sixteen-years-late/a04h.mp3	finn	She wrote one word. Good. I looked at it for days.
 m3-sixteen-years-late/a05.mp3	finn	Captain Hailey. She is my mother.
 m3-sixteen-years-late/a06.mp3	finn	I row at night. I stop at the post. I sit there. Then I come back.
 m3-sixteen-years-late/a06b.mp3	dragon	There is a crab there. It says, you never say hello.
@@ -1849,6 +1852,7 @@ m3-sixteen-years-late/a08.mp3	finn	Next winter, I say. Next winter, I will see h
 m3-sixteen-years-late/a09.mp3	sylvie	Martha waited for fourteen years, too. Go and ask her.
 m3-sixteen-years-late/b01.mp3	narrator	Finn cleans his shoes again and again. Martha opens the door for him.
 m3-sixteen-years-late/b02.mp3	innkeeper	You eat here every day. But not today. Sit down.
+m3-sixteen-years-late/b02a.mp3	innkeeper	It is January the eighth. This is Cora’s day. I make a big pot of soup.
 m3-sixteen-years-late/b03.mp3	finn	What if Cora comes back today? Will you be angry?
 m3-sixteen-years-late/b04.mp3	innkeeper	No. I will ask, are you hungry?
 m3-sixteen-years-late/b05.mp3	finn	And then?
@@ -1929,6 +1933,20 @@ m3-sixteen-years-late/y06.mp3	narrator	It is not a present. He must give it back
 m3-sixteen-years-late/h01.mp3	finn	In spring, I go north. In winter, I wait here. Under the bell.
 m3-sixteen-years-late/h02.mp3	narrator	He will look for Cora. And every winter, he will wait for the ship. He says it all by himself.
 m3-sixteen-years-late/h03.mp3	elder	Do not be late.
+m3-sixteen-years-late/m01.mp3	innkeeper	Wait! There is no wind in the harbor. Why not come in?
+m3-sixteen-years-late/m02.mp3	elder	The tower did not say, come in.
+m3-sixteen-years-late/m03.mp3	sailor	I waited for that light, too. All night. What if it is dark again next year?
+m3-sixteen-years-late/m04.mp3	narrator	Hailey looks at Hank. She takes the lamp. Short, short, long.
+m3-sixteen-years-late/m05.mp3	elder	One night, I saw this. Was it you?
+m3-sixteen-years-late/m06.mp3	sailor	It was me! It is my grandpa’s light! You can read it?
+m3-sixteen-years-late/m07.mp3	woman	But look at the book. Only the tower says it.
+m3-sixteen-years-late/m08.mp3	narrator	Tully is right. The rule is there for a reason. The boats must be safe. What can they do?
+m3-sixteen-years-late/m09b.mp3	sylvie	No. What is the rule for? What if there is one more boat?
+m3-sixteen-years-late/m09c.mp3	dragon	Then they all crash!
+m3-sixteen-years-late/m10.mp3	sailor	Yes! We look north. We look south. Only one ship! Then we say it with three lamps.
+m3-sixteen-years-late/m11.mp3	elder	Three lamps. Then I will come.
+m3-sixteen-years-late/m12.mp3	narrator	The water is too low at one. At four, it is OK. The wind comes at dawn. There is time!
+m3-sixteen-years-late/m13.mp3	finn	See you at four!
 m3-sixteen-years-late/h04.mp3	narrator	The old sailor runs to Finn. He has a small sock. It is Finn's sock! He was five.
 m3-sixteen-years-late/h04a.mp3	narrator	Hank looks at the steps. The waves are small. He sits in front with a lamp. He looks for the rocks.
 m3-sixteen-years-late/h05.mp3	narrator	Finn rows home. He does not stop at the post. Hello! he says. The crab says hello, too.
@@ -1940,14 +1958,23 @@ m3-sixteen-years-late/i04.mp3	girl	Our neighbors are gone. Why did nobody knock?
 m3-sixteen-years-late/i05.mp3	narrator	Nobody can answer. Hank looks in his book. He finds an empty place. Then he finds another one.
 m3-sixteen-years-late/i06.mp3	sailor	We did not say no. We forgot there was a door.
 m3-sixteen-years-late/i07.mp3	narrator	You write in your notebook. Where did the boat come from? Why does nobody know the name? Hank says, "Try the big signpost in spring."
-m3-sixteen-years-late/i08.mp3	dragon	It is morning. Let's say goodbye to the ship.
-m3-sixteen-years-late/j01.mp3	narrator	The dragon can see far. There is something orange on the lamp!
-m3-sixteen-years-late/j02.mp3	finn	That is for my bed! She is waving it at me.
+m3-sixteen-years-late/i08.mp3	dragon	Hank is back. Five old people are here. One is in his pajamas!
+m3-sixteen-years-late/r01.mp3	narrator	Only five old people know this light. Owen and Ida are here, too.
+m3-sixteen-years-late/r02.mp3	narrator	They all do it. But they are not the same! Hank is worried. It is three o’clock.
+m3-sixteen-years-late/r03.mp3	girl	Walk it! Left foot, right foot, one big step!
+m3-sixteen-years-late/r04.mp3	narrator	Tilly walks. The five old people walk behind her. Left, right, one big step. Now they are the same!
+m3-sixteen-years-late/r05.mp3	narrator	They look north. They look south. There is only one ship. Good!
+m3-sixteen-years-late/s01.mp3	sailor	I am so sorry! I forgot the post!
+m3-sixteen-years-late/s02.mp3	elder	I waited fourteen years. A hole is small.
+m3-sixteen-years-late/s03.mp3	narrator	Martha takes Hailey’s hand. They walk to the inn. Finn runs to the door. He opens it for them.
+m3-sixteen-years-late/s04.mp3	narrator	Come in! says Finn. Now he says it to his mother. She cleans her shoes again and again.
+m3-sixteen-years-late/j01.mp3	narrator	Look at the big ship. There is something orange on the lamp!
+m3-sixteen-years-late/j02.mp3	finn	That is for my bed! She put it on the lamp.
 m3-sixteen-years-late/j03.mp3	narrator	Finn takes a new orange scarf from his shop. Five coins. He writes in his book. Finn must pay Finn.
 m3-sixteen-years-late/k01.mp3	narrator	There is an old mark on the lamp. Finn did that when he was six. She kept it.
 m3-sixteen-years-late/k02.mp3	finn	I must give it back in winter. I will not forget.
 m3-sixteen-years-late/k03.mp3	narrator	A man wants to buy the lamp. No, says Finn. Not for sale. It is my mother's.
-m3-sixteen-years-late/l01.mp3	narrator	Hank looks to the south. There is no light out there. They are fixing it, says the sign. For so many years?
+m3-sixteen-years-late/l01.mp3	narrator	It is morning. The wind is strong out there. But the harbor is quiet. The tower light is still dark. Why?
 m3-thirty-one-boats/a01.mp3	narrator	Tilly stands on a box. She takes down the weather note. Sunny tomorrow, wind as usual.
 m3-thirty-one-boats/a02.mp3	girl	It is wrong! It said sunny. But there was fog. The boats were lost!
 m3-thirty-one-boats/a03.mp3	narrator	Old Owen runs to her. He takes the note. He puts it back on the post.
