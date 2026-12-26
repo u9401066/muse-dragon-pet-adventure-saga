@@ -229,3 +229,6 @@
 | 蘭陽博物館〈龜山社島社區〉 | https://www.lym.gov.tw/ch/education/learning-source/Community-Tour-Guide/ | 龜山島居民遷到本島 |
 | 交通部《交通年鑑》112 年民用航空篇 | https://www.motc.gov.tw/ch/app/yearbook/doc?id=21&year=112&module=directory&detailNo=2&serno=10031&type=s | 哪些離島有載客的機場 |
 | 水利署「中央管及跨省市河川基本資料」、「讓我們看河去」 | https://www.wra.gov.tw/cp.aspx?n=3164 、https://www.wra.gov.tw/cp.aspx?n=3291 | 十四條河的長度、流域面積、發源地與出海口 |
+| 國立自然科學博物館館訊（蠶的一生） | https://libknowledge.nmns.edu.tw/nmns/upload/lib/000005740/209000c/2.pdf | 蠶蛾有蛹的時期（12-26 補查，搜尋摘要核對） |
+| 新北市輔導團教案（昆蟲的成長） | https://lgt.ntpc.edu.tw/TeachPlanFile_Upload/2022/plan/470_plan.pdf | 螞蟻、蜜蜂都經過卵、幼蟲、蛹、成蟲（12-26 補查，搜尋摘要核對） |
+| FAO AGRIS：疣尾蝎虎雌性儲存精子的研究 | https://agris.fao.org/search/zh/records/65de3c4e4c5aef494fdb1fe9 | 壁虎體內受精、產卵，一次一到兩顆（12-26 補查，搜尋摘要核對） |
