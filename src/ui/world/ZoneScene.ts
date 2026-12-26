@@ -1,3 +1,4 @@
+import { besideChest, cornerStep } from '../../../assets/maps/turns/step.ts';
 import { dressBanks, pieces } from '../../../assets/map/route-depth/dress.ts';
 import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
 /** 地區地圖與室內：小鎮、礦場、森林、推門走進的房間。內容全由 src/content/maps/<地區>.json 決定 */
@@ -548,7 +549,7 @@ export class ZoneScene extends Phaser.Scene {
   private stroll(a: Actor, dt: number, time: number): void {
     const { img } = a, dx = this.party.x - img.x, dy = this.party.y - (img.y - 20);
     if (img.texture.key === 'npc-king-dog-rest') { img.setFlipX(dx < 0); return; }
-    const near = Math.hypot(dx, dy) < 70;
+    const near = Math.hypot(dx, dy) < (this.inspection.has(a.o.id) ? 82 : 70);
     const pose = !a.o.path && gestureFrame(a.o.id, near, time, this.d.still, this.d.completed);
     if (pose && this.textures.exists(pose)) {
       if (img.texture.key !== pose) img.setTexture(pose);
@@ -571,7 +572,7 @@ export class ZoneScene extends Phaser.Scene {
     }
     if (a.visit) { delete a.visit; img.setRotation(0); face(img, bodyOf(a.o), 0, 1); }
     if (near) { face(img, bodyOf(a.o), dx, dy); if (a.o.path) img.setRotation(0); return; }
-    if (!a.o.path || this.targets.has(a.o.id)) return;
+    if (!a.o.path || this.targets.has(a.o.id) || this.walk?.target === a.o.id) return;
     if (a.rest > 0) { a.rest -= dt; return; }
     const to = a.stops[a.leg]!, cx = img.x, cy = img.y - 20, ex = to.x - cx, ey = to.y - cy, d = Math.hypot(ex, ey);
     if (d < 3) { a.leg = (a.leg + 1) % a.stops.length; a.rest = 1800 + ((a.leg * 977 + time) % 2600); img.setRotation(0); face(img, bodyOf(a.o), 0, 1); return; }
@@ -625,7 +626,8 @@ export class ZoneScene extends Phaser.Scene {
     // 人在屋裡、要去的地方在外面：先出門再走
     if (any && gate && this.d.room) { this.wanted = id; return this.pass(gate); }
     if (!object && !gate) { this.wanted = id; return emit('hint', '墨線還在慢慢長回來，等一下就能出發。'); }
-    if (any && object && !gate && (object.kind === 'clue' || object.kind === 'npc')) this.inspection.add(id);
+    if (any && object && !gate && (object.kind === 'clue' || object.kind === 'npc' ||
+        (object.kind === 'chest' && !this.underground(object) && !this.d.opened.includes(id)))) this.inspection.add(id);
     const goals: [number, number][] = [];
     const way = gate && approach(this.map, gate);
     if (way) goals.push(way.tile);
@@ -679,11 +681,12 @@ export class ZoneScene extends Phaser.Scene {
   override update(time: number, delta: number): void {
     const dt = Math.min(delta, 50), { map, party } = this, held = hold.on || this.busy, v = held ? 0 : (136 * (1 + boots.pace) * dt) / 1000;
     const [dx, dy] = this.movement(v, held, dt);
-    const p = step(map, party.x, party.y, dx, dy);
-    // 鎮民見人就停下來，剛好站在窄路上會永遠擋著：先試著貼身繞過，推半秒就讓路
+    const move = this.walk || held ? step : cornerStep;
+    const p = move(map, party.x, party.y, dx, dy);
+    // 鎮民見人就停下來，剛好站在窄路上會永遠擋著：先試著貼身繞過，持續往前就讓路
     if ((dx || dy) && this.crowded(p.x, p.y)) {
       this.nudge += dt;
-      if (this.nudge < 500) {
+      if (this.nudge < (this.walk ? 120 : 240)) {
         if (!this.crowded(p.x, party.y)) p.y = party.y;
         else if (!this.crowded(party.x, p.y)) p.x = party.x;
         else { p.x = party.x; p.y = party.y; }
@@ -718,10 +721,11 @@ export class ZoneScene extends Phaser.Scene {
     for (const c of this.covers) {
       const covers = (who: Phaser.GameObjects.Image) => who.visible && who.y < c.b &&
         who.y > c.t - (this.d.room ? 0 : 12) && who.x + 12 > c.l && who.x - 12 < c.r &&
-        (!this.sunShadows || overlaps(c.img, who));
+        (!!this.d.room || overlaps(c.img, who));
       c.hide = covers(party.hero) || covers(party.dragon) || covers(party.guide);
       // 畫面外的房屋與樹不必送去繪製；留一點邊，走路時不會突然冒出來
-      c.img.visible = c.r > view.x - 70 && c.l < view.right + 70 && c.b > view.y - 60 && c.t < view.bottom + 60;
+      const pad = Math.max(80, c.img.displayHeight * .35);
+      c.img.visible = c.r > view.x - pad && c.l < view.right + pad && c.b > view.y - pad && c.t < view.bottom + pad;
       if (!this.d.room && !c.hide && c.img.visible) c.hide = sheltered(c, party, this.actors, this.sight);
     }
     this.clues.look(p.x, p.y); this.smell(p.x, p.y);
@@ -743,8 +747,10 @@ export class ZoneScene extends Phaser.Scene {
 
   /** 手邊最近、可以互動的東西；站在門口時門優先。安撫過的失名者平常不必理，但任務要找牠時仍要能互動 */
   private closest(x: number, y: number): Near | null {
-    return nearest(this.map.objects, this.gates, x, y, this.inspection.size ? this.inspection : this.targets,
+    const priority = this.inspection.size ? this.inspection : this.targets;
+    const best = nearest(this.map.objects, this.gates, x, y, priority,
       (o) => (o.kind === 'foe' && this.d.calmed.includes(o.id) && !this.targets.has(o.id)) || (this.underground(o) && o !== this.scent?.o),
       (o) => { const a = this.actors.find((e) => e.o === o); return a && { x: a.img.x, y: a.img.y - 20 }; });
+    return besideChest(best, this.map, x, y, priority, this.d.opened);
   }
 }

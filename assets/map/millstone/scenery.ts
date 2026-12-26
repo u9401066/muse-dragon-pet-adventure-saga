@@ -1,5 +1,8 @@
 import vergeAtlas from '../route-depth/verge.webp';
-import { atlas, pieces } from '../route-depth/dress.ts';
+import { atlas, pieces } from '../route-depth/banks.ts';
+import trades from '../town-life/trades.webp';
+import { sheet } from '../town-life/atlas.ts';
+import { layout } from '../town-life/layout.ts';
 import { vistas } from '../horizon/vista.ts';
 import { standKeys } from '../errands/stands.ts';
 import { cityFiles, cityPoints, cityClues } from '../old-city/sheets.ts';
@@ -104,7 +107,32 @@ type Town = {
 };
 
 const banks: Art[] = ['bank-a', 'bank-b', 'bank-c'];
+// 海蝕臺、雪線和雲霧帶共用原畫。每地只載入會畫到的樹石與岸線。
+const snow: Town = {
+  houses: {}, trees: ['fir-snow'], rock: 'snow-rock', ledges: ['shale', 'pine'], edges: ['reed'],
+};
+const headland: Town = {
+  houses: {}, trees: ['fern-tree', 'camphor'], rock: 'basalt', ledges: ['basalt', 'marble'],
+  edges: ['reed', 'fern'], extras: ['tideline'],
+};
+const heights: Town = {
+  houses: {}, trees: ['taiwania', 'cypress'], rock: 'crag', ledges: ['marble'], edges: ['fern', 'tea'],
+};
 export const towns: Record<string, Town> = {
+  'book-tower': { ...heights, trees: ['cypress', 'camphor', 'taiwania'], edges: ['fern', 'lily'] },
+  'cloud-pasture': { ...heights, ledges: ['marble', 'pine'], edges: ['reed', 'fern'] },
+  'evening-bell': { ...headland, trees: ['fern-tree'], ledges: ['basalt'] },
+  greyford: { ...snow, extras: banks },
+  'late-pear': { ...heights, trees: ['rain-tree', 'cypress', 'camphor'], edges: ['tea', 'lily'] },
+  'north-store': snow,
+  'old-ferry': { ...heights, trees: ['camphor', 'cypress'], edges: ['reed', 'fern'] },
+  'parchment-mill': { ...heights, trees: ['camphor', 'fern-tree', 'cypress'], edges: ['fern', 'reed'], extras: banks },
+  'pear-pass': { ...heights, trees: ['taiwania', 'rain-tree'], ledges: ['marble', 'pine'] },
+  'road-tower': { ...heights, trees: ['camphor', 'rain-tree', 'cypress'] },
+  'scale-tower': { ...heights, trees: ['cypress', 'camphor'], edges: ['tea', 'reed'] },
+  'seven-wells': { ...heights, trees: ['taiwania'], ledges: ['marble', 'pine'], edges: ['fern', 'reed'] },
+  'star-tower': { ...snow, trees: ['fir-snow', 'taiwania'], extras: banks },
+  'tide-tower': headland,
   'east-bridge': {
     houses: {}, trees: ['cypress', 'camphor', 'rain-tree'], rock: 'crag', ledges: ['marble'],
     edges: ['fern', 'tea', 'reed'], extras: banks,
@@ -134,11 +162,11 @@ export const towns: Record<string, Town> = {
   },
   'everlight-tower': {
     houses: { 'palace-7': 'palace', 'ever-tower': 'beacon', 'court-school': 'academy', 'candle-shop7': 'candles', 'bread-shop7': 'bakery' },
-    trees: ['cypress', 'camphor'], edges: ['tea', 'lily'], extras: ['paving'],
+    trees: ['cypress', 'camphor'], rock: 'crag', ledges: ['marble'], edges: ['tea', 'lily'], extras: ['paving'],
   },
   'tower-square': {
     houses: { 'palace-7': 'palace', 'last-tower': 'beacon', 'last-school': 'academy', 'last-candle-shop': 'candles', 'last-bread-shop': 'bakery' },
-    trees: ['cypress', 'camphor'], edges: ['tea', 'lily'], extras: ['paving'],
+    trees: ['cypress', 'camphor'], rock: 'crag', ledges: ['marble'], edges: ['tea', 'lily'], extras: ['paving'],
   },
   'three-lamps-harbor': {
     houses: { 'net-house': 'fisher', 'boat-shed': 'shipyard', inn: 'quayinn' },
@@ -167,6 +195,7 @@ export function sceneryKeys(id: string): string[] {
   const t = towns[id];
   const keys = t ? [...new Set([...Object.values(t.houses), ...t.trees, ...t.edges, ...(t.ledges ?? []), ...(t.extras ?? []), ...(t.rock ? [t.rock] : [])])].map(k => 'town-' + k) : [];
   if (pieces[id]) keys.push(atlas);
+  if (layout[id]) keys.push(sheet);
   if (vistas[id]) keys.push('town-sky-' + id);
   return id === 'sealed-library' ? [...keys, ...standKeys] : keys;
 }
@@ -186,5 +215,6 @@ export const scenerySheets: Record<string, Sheet> = Object.fromEntries(
   Object.entries(files).map(([id, url]) => ['town-' + id, { url, ...points[id as Art] }])
 );
 scenerySheets[atlas] = { url: vergeAtlas };
+scenerySheets[sheet] = { url: trades };
 Object.assign(scenerySheets, cityClues);
 for (const [id, [url]] of Object.entries(vistas)) scenerySheets['town-sky-' + id] = { url };

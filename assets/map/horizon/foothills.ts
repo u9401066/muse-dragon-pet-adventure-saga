@@ -1,7 +1,9 @@
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
-import { outcrop, SIDE } from './terrain.ts';
+import { outcrop } from './terrain.ts';
+import { towns } from '../millstone/scenery.ts';
+import { SIDE } from './bounds.ts';
 
 /** 中景的視差以地圖中央為基準。北側出口左右留一段固定的空隙，
  * 即使在鏡頭最左或最右的位置，樹冠仍然不會跨過出城的路。 */
@@ -32,6 +34,16 @@ const landscapes = {
 
 export const onRoute = (id: string): id is keyof typeof landscapes => Object.hasOwn(landscapes, id);
 
+/** 以本地物種接到遠山。雪線下露出岩層，海岬透出潮霧，山腰混著臺灣杉與闊葉林。 */
+export function hillsOf(zone: Zone) {
+  const art = towns[zone.id];
+  if (!art || !/[T#]/.test(zone.rows[0]!)) return;
+  if (onRoute(zone.id)) return landscapes[zone.id];
+  const fog = zone.ground === 'snow' ? '#d6e4f2' : zone.water === 'sea' ? '#bcdbdf'
+    : zone.water === 'mist' ? '#d2dbe8' : '#eddfb8';
+  return { trees: art.trees, rocks: art.ledges?.[0] ?? art.rock, fog, villages: [], roofs: [] };
+}
+
 function picture(textures: Phaser.Textures.TextureManager, id: string) {
   const key = 'town-' + id;
   if (textures.exists(key)) return textures.get(key).getSourceImage() as HTMLImageElement;
@@ -48,9 +60,11 @@ export function foothills(zone: Zone, textures: Phaser.Textures.TextureManager, 
   const g = canvas.getContext('2d')!;
   g.scale(scale, scale);
   g.imageSmoothingQuality = 'high';
-  if (!onRoute(zone.id)) return canvas;
-  const palette = landscapes[zone.id], roofs = palette.roofs;
+  const palette = hillsOf(zone);
+  if (!palette) return canvas;
+  const roofs = palette.roofs;
   let seed = 731;
+  if (!onRoute(zone.id)) for (const ch of zone.id) seed = Math.imul(seed, 31) + ch.charCodeAt(0);
   const rnd = () => (seed = Math.imul(seed, 16807) >>> 0) / 4294967296;
   const at = (x: number) => 68 + 12 * Math.sin(x / 82) + 7 * Math.cos(x / 47);
   function draw(id: string, x: number, y: number, w: number, flip = false) {
@@ -79,7 +93,7 @@ export function foothills(zone: Zone, textures: Phaser.Textures.TextureManager, 
   g.fillRect(0, 0, width, RISE);
   g.globalCompositeOperation = 'source-over';
   for (let x = 0; x < width + 36; x += 22 + rnd() * 14) {
-    draw(palette.rocks, x, at(x) + 31, 57 + rnd() * 28, rnd() < .5);
+    if (palette.rocks) draw(palette.rocks, x, at(x) + 31, 57 + rnd() * 28, rnd() < .5);
     draw(trees[Math.floor(rnd() * trees.length)]!, x - 13, at(x) + 26, 28 + rnd() * 25, rnd() > .5);
   }
   g.globalCompositeOperation = 'source-atop';
@@ -118,7 +132,8 @@ export function openings(row: string) {
 /** 午後斜光和屋脊投影同向。用四分之一解析度合併枝葉輪廓，
  * 林緣疏密跟著原本的樹形走，兩株樹的陰影相疊也不會變成黑塊。 */
 export function canopyShade(g: CanvasRenderingContext2D, zone: Zone, textures: Phaser.Textures.TextureManager) {
-  if (!onRoute(zone.id)) return;
+  const art = towns[zone.id];
+  if (!art || !zone.rows.some(row => /[T#]/.test(row))) return;
   const w = zone.rows[0]!.length * TILE, h = zone.rows.length * TILE;
   const mask = document.createElement('canvas');
   mask.width = w / 4;
@@ -129,7 +144,7 @@ export function canopyShade(g: CanvasRenderingContext2D, zone: Zone, textures: P
     for (let c = 0; c < row.length; c++) {
       if (row[c] !== '#' && row[c] !== 'T') continue;
       const tree = outcrop(zone, c, r);
-      if (!tree || !['cypress', 'rain-tree', 'camphor', 'fern-tree'].includes(tree.id)) continue;
+      if (!tree || !art.trees.some(id => id === tree.id)) continue;
       const src = picture(textures, tree.id);
       if (!src) continue;
       const height = tree.width * src.height / src.width;

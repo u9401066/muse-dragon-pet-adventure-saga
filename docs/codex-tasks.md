@@ -34,9 +34,9 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 |---|---|---|
 | ✅ `crest-041` | 小龍認名以後浮出來的紋路：已換成正式的圖（0.4.2） | [`dragon-lineage.md`](dragon-lineage.md) 9.1 |
 | ✅ `route-{land,town,water,depth}` | 長明城→石磨鎮→三燈港的 2.5D 戶外路線：已接線收下（0.4.3）。真機數據出來以前，先不要鋪到其他路線 | `assets/map/route-depth/README.md` |
-| `duel-040` | 五、六年級的戰鬥加強（上表第 3 列），做好就排進下一版。**開工前先拉最新 main**：`BattlePanel.tsx` 正要拆成幾個檔案（0.4.4） | [`battle-depth.md`](battle-depth.md) |
+| `duel-040` | 五、六年級的戰鬥加強（上表第 3 列），做好就排進下一版。**開工前先拉最新 main**：`BattlePanel.tsx` 正在拆成幾個檔案（分支 `wip/split06`，完成後 `docs/battle.md` 會有對照表） | [`battle-depth.md`](battle-depth.md) |
 
-**容量快滿了**：試玩頁整份上限 256 MB，0.4.2 壓縮後約 204 MB，檔案還能再加幾十個。下面第二、三批近四百張放不下，請照常畫、分批推分支，**但一批先交 20 張以內，每張 webp 盡量壓在 120 KB 以下**；Claude 會先想好怎麼放，再開始大量收。
+**圖不必再壓小了**（2026-12-26 主人：「維持高品質」）。原圖版改放 GitHub Pages（<https://u9401066.github.io/muse-dragon-pet-adventure-saga/>），每張圖都直接用 repo 裡的原檔，走到才下載。請照原來的品質交圖，不要為了 120 KB 而降尺寸或降畫質；劇情插圖一張 150～300 KB 都可以，一批 20 到 40 張。整站上限 1 GB，現在約 305 MB。claude.ai 試玩頁仍有 256 MB 的上限，縮圖由打包程式自己處理，不用替它準備小檔。
 
 ### 第二批：主線插圖，畫多少收多少
 

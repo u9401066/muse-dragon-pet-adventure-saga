@@ -2,8 +2,8 @@ import { TILE } from '../../../src/engine/map.ts';
 import type { Zone } from '../../../src/content/schema.ts';
 import { towns } from '../millstone/scenery.ts';
 
-export const SIDE = 2;
-export const NORTH = 5;
+import { SIDE, NORTH } from './bounds.ts';
+export { SIDE, NORTH };
 
 /** 場外地面只給畫筆讀。人物、出口、尋路和存檔都用原圖。 */
 export function outskirts(zone: Zone, south: number) {
@@ -19,7 +19,7 @@ export function outskirts(zone: Zone, south: number) {
 }
 
 /** 迎風岩脊有高低、裂縫和背風的小片樹叢，避免逐格重複同一座尖峰。 */
-export function outcrop(zone: Zone, c: number, r: number) {
+function formation(zone: Zone, c: number, r: number) {
   const art = towns[zone.id];
   if (!art) return;
   const rock = zone.rows[r]![c] === '#';
@@ -60,4 +60,26 @@ export function outcrop(zone: Zone, c: number, r: number) {
   const width = (low ? 99 : stone ? 78 : id === 'fern-tree' ? 80 : 89) + hash % (low ? 36 : 29);
   return { id, width, x: (c+.5)*TILE + (hash >>> 8)%19-9,
     y: (r+1)*TILE - 9 + (hash >>> 20)%15, flip: !!(hash & 64) };
+}
+
+const lane = (t?: string) => t === '=' || t === ':' || t === 'B';
+
+/** 山徑內彎留出視線。路下的高樹換成低灌木，岩坡換成同一地區的矮岩。
+ * 路旁的樹冠至多探進六個像素，立牌和樹蔭共用這個落點。 */
+export function outcrop(zone: Zone, c: number, r: number) {
+  const shape = formation(zone, c, r);
+  if (!shape) return;
+  const row = zone.rows[r]!, art = towns[zone.id]!;
+  if (lane(zone.rows[r-1]?.[c])) {
+    const ledge = row[c] === '#' && art.ledges?.[0];
+    shape.id = ledge || art.edges.find(id => id !== 'lily') || art.edges[0]!;
+    shape.width = ledge ? 65 + c % 8 : 37 + c % 6;
+    shape.y = (r+1)*TILE - 3;
+  }
+  const left = lane(row[c-1]), right = lane(row[c+1]);
+  if (left || right) {
+    shape.width = Math.min(shape.width, TILE + 8 + (r+c) % 5);
+    shape.x = (c+.5)*TILE + (Number(left)-Number(right))*4;
+  }
+  return shape;
 }
