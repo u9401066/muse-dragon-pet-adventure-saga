@@ -591,6 +591,157 @@
       "speaker": "man",
       "text": "……四十六個蛋。我就說我媽媽怎麼一輩子不敢再吃蛋。",
       "en": "Forty-six eggs! Now I know why my mother never wanted to eat eggs again.",
+      "next": "v00"
+    },
+    "v00": {
+      "type": "branch",
+      "if": {
+        "flag": "song-both"
+      },
+      "then": "w01",
+      "else": "v00a"
+    },
+    "v00a": {
+      "type": "branch",
+      "if": {
+        "flag": "song-reed"
+      },
+      "then": "r01",
+      "else": "v00b"
+    },
+    "v00b": {
+      "type": "branch",
+      "if": {
+        "flag": "song-bell"
+      },
+      "then": "n01",
+      "else": "u01"
+    },
+    "r01": {
+      "type": "narration",
+      "text": "回衡塔的路上，糧車在石磨鎮過夜。天快黑了，橋上有人在提水。「蘆花點頭，替船引路。」唱歌的女孩在教她弟弟，唱到「點頭」，兩個人的頭一起點下去。",
+      "en": "On the way back, the carts stop in Millstone for the night. A girl is on the bridge with her little brother. They sing about the reeds and pull up a bucket. At the word \"nod\", they both nod.",
+      "next": "r02"
+    },
+    "r02": {
+      "type": "narration",
+      "text": "「什麼是蘆花？」弟弟問。女孩說，是長在河邊的白花，拉船的人看見它點頭，就知道快到岸了。兩年前你在這座橋上說這句話的時候，她還在吸手指頭。",
+      "en": "\"What are reeds?\" asks her brother. \"White flowers by a river,\" she says. \"When they nod, the boat is almost there.\" You told her that two years ago. She was very small then.",
+      "next": "v01"
+    },
+    "n01": {
+      "type": "narration",
+      "text": "回衡塔的路上，糧車在石磨鎮過夜。天快黑了，橋上有人在提水。「銅鐘點頭，替船引路。」唱歌的女孩在教她弟弟。弟弟負責喊「噹」，每一次都喊得太早。",
+      "en": "On the way back, the carts stop in Millstone for the night. A girl is on the bridge with her little brother. They sing about the bell and pull up a bucket. He shouts \"Ding!\", but always too early.",
+      "next": "n02"
+    },
+    "n02": {
+      "type": "narration",
+      "text": "「鐘為什麼要點頭？」弟弟問。女孩說，有人坐小船，在大霧裡找不到港口，盼望鐘聲替她帶路。兩年前你在這座橋上說這句話的時候，她還在吸手指頭。",
+      "en": "\"Why does the bell nod?\" asks her brother. \"Someone was lost in the fog,\" she says. \"She wanted the bell to show her the way.\" You told her that two years ago. She was very small then.",
+      "next": "v01"
+    },
+    "w01": {
+      "type": "narration",
+      "text": "回衡塔的路上，糧車在石磨鎮過夜。天快黑了，橋上有人在提水。一個女孩唱「蘆花點頭——」，旁邊的男孩接「銅鐘點頭——」，兩個人再一起唱：「替船引路！」",
+      "en": "On the way back, the carts stop in Millstone for the night. Two children are on the bridge with a bucket. The girl sings about the reeds. The boy sings about the bell. Then they finish the line together.",
+      "next": "w02"
+    },
+    "w02": {
+      "type": "narration",
+      "text": "女孩的弟弟站在中間，頭轉過來，又轉過去。「到底是蘆花，還是銅鐘？」女孩說，蘆花在河邊，銅鐘在海上，兩個都有船在等。兩年前你教這首歌的時候，她還在吸手指頭。",
+      "en": "Her little brother looks left and right. \"Is it reeds or a bell?\" he asks. \"Reeds by the river, and a bell by the sea,\" she says. \"Boats need both.\" Two years ago you taught them this song. She was very small then.",
+      "next": "v01"
+    },
+    "v01": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我只教了他們三個，他們回家又去教弟弟妹妹。現在我媽媽在廚房裡，一聽見橋上在唱，兩隻手就會自己拉起來。",
+      "en": "I only taught those three. Then they went home and taught the little ones. When my mom hears it in the kitchen, her hands start to pull.",
+      "next": "v02"
+    },
+    "u01": {
+      "type": "narration",
+      "text": "回衡塔的路上，糧車在石磨鎮過夜。天快黑了，小布在橋上帶著幾個小孩提水。他們喊一、二、三，喊得不整齊，水桶撞到橋，水又灑光了。",
+      "en": "On the way back, the carts stop in Millstone for the night. Bram and some small children are on the bridge. \"One, two, three!\" But they do not pull together. The bucket hits the bridge, and the water is gone.",
+      "next": "u02"
+    },
+    "u02": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我想教他們唱歌提水。媽媽唱「蘆花點頭」，芬恩來賣手套，唱的是「銅鐘點頭」。你去過好多地方，第二句你來教，好不好？",
+      "en": "I want to teach them the rope song. My mom sings about reeds, but Finn sings about a bell. You have been to many places. Can you teach line two?",
+      "next": "u03"
+    },
+    "u03": {
+      "type": "choice",
+      "prompt": "第二句，你要教他們怎麼唱？",
+      "options": [
+        {
+          "text": "「蘆花點頭，替船引路。」",
+          "next": "u04r",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "song-reed"
+            }
+          ]
+        },
+        {
+          "text": "「銅鐘點頭，替船引路。」",
+          "next": "u04n",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "song-bell"
+            }
+          ]
+        },
+        {
+          "text": "「兩種都教你們。」",
+          "next": "u04w",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "song-both"
+            }
+          ]
+        },
+        {
+          "text": "「先喊一、二、三吧，我還沒有想好。」",
+          "next": "u05"
+        }
+      ]
+    },
+    "u04r": {
+      "type": "narration",
+      "text": "你唱蘆花。你說，艾妲小時候在渡船上，看見岸邊的蘆花點頭，就知道快到岸了。一個七歲的女孩學會了，馬上轉過去教她弟弟，唱到「點頭」，兩個人一起點。",
+      "en": "You sing about the reeds. When Ada was small, she saw them nod by the river, and the boat was almost there. A girl learns the line and teaches it to her little brother. They both nod.",
+      "next": "v02"
+    },
+    "u04n": {
+      "type": "narration",
+      "text": "你唱銅鐘。你說，芬恩聽過一個女孩在大霧裡這樣唱，她盼望岸上的鐘替她的船帶路。一個七歲的女孩學會了，馬上轉過去教她弟弟，弟弟唱完就喊：「噹！」",
+      "en": "You sing about the bell. Finn heard a girl sing it in the fog. She wanted the bell to show her the way. A girl learns the line and teaches it to her little brother. \"Ding!\" he shouts.",
+      "next": "v02"
+    },
+    "u04w": {
+      "type": "narration",
+      "text": "你兩種都唱，也說了是誰唱的：蘆花是渡船上的艾妲，銅鐘是大霧裡坐小船的女孩。一個七歲的女孩唱「蘆花點頭」，叫她弟弟接「銅鐘點頭」，接到第五次才接上。",
+      "en": "You sing both. Ada sang about the reeds on a river boat. A girl in the fog sang about the bell. One child sings the first, and her little brother sings the second. They get it right on the fifth try.",
+      "next": "v02"
+    },
+    "u05": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "好，那就先喊一、二、三。你想好了，再寫信告訴我喔。我每天都在這裡提水。",
+      "en": "OK. We will just count one, two, three. Write to me when you know. I am here every day.",
+      "next": "d01"
+    },
+    "v02": {
+      "type": "narration",
+      "text": "第四句還空著。唱完三句，橋上的小孩就一起拉第四把，大喊一聲「嘿」。那個弟弟喊得最大聲，喊完才發現自己忘了拉，水桶又掉回河裡去了。",
+      "en": "Line four is still empty. After three lines, the children pull again and shout, \"Hey!\" The little brother shouts the loudest, but he forgets to pull. The bucket falls back into the river.",
       "next": "d01"
     },
     "d01": {
