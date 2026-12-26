@@ -1118,25 +1118,29 @@ import backdrop3 from '../../assets/battle/crossroads-inn.webp';
 import backdrop4 from '../../assets/battle/east-bridge.webp';
 import backdrop5 from '../../assets/battle/east-post.webp';
 import backdrop6 from '../../assets/battle/evening-bell.webp';
-import backdrop7 from '../../assets/battle/goose-relay.webp';
-import backdrop8 from '../../assets/battle/millstone-dawn.webp';
-import backdrop9 from '../../assets/battle/north-store.webp';
-import backdrop10 from '../../assets/battle/old-ferry.webp';
-import backdrop11 from '../../assets/battle/open-road.webp';
-import backdrop12 from '../../assets/battle/parchment-mill.webp';
-import backdrop13 from '../../assets/battle/road-tower.webp';
-import backdrop14 from '../../assets/battle/scale-tower.webp';
-import backdrop15 from '../../assets/battle/sealed-library.webp';
-import backdrop16 from '../../assets/battle/seven-wells.webp';
-import backdrop17 from '../../assets/battle/silent-granary.webp';
-import backdrop18 from '../../assets/battle/star-tower.webp';
-import backdrop19 from '../../assets/battle/three-lamps-harbor.webp';
-import backdrop20 from '../../assets/battle/thunder-cliff.webp';
-import backdrop21 from '../../assets/battle/tide-tower.webp';
-import backdrop22 from '../../assets/battle/tower-deep.webp';
-import backdrop23 from '../../assets/battle/tower-scales.webp';
-import backdrop24 from '../../assets/battle/turnback-reef.webp';
-import backdrop25 from '../../assets/battle/whisperwood.webp';
+import backdrop7 from '../../assets/battle/everlight-tower.webp';
+import backdrop8 from '../../assets/battle/goose-relay.webp';
+import backdrop9 from '../../assets/battle/late-pear.webp';
+import backdrop10 from '../../assets/battle/millstone-dawn.webp';
+import backdrop11 from '../../assets/battle/north-store.webp';
+import backdrop12 from '../../assets/battle/old-ferry.webp';
+import backdrop13 from '../../assets/battle/open-road.webp';
+import backdrop14 from '../../assets/battle/parchment-mill.webp';
+import backdrop15 from '../../assets/battle/pear-pass.webp';
+import backdrop16 from '../../assets/battle/road-tower.webp';
+import backdrop17 from '../../assets/battle/scale-tower.webp';
+import backdrop18 from '../../assets/battle/sealed-library.webp';
+import backdrop19 from '../../assets/battle/seven-wells.webp';
+import backdrop20 from '../../assets/battle/silent-granary.webp';
+import backdrop21 from '../../assets/battle/star-tower.webp';
+import backdrop22 from '../../assets/battle/three-lamps-harbor.webp';
+import backdrop23 from '../../assets/battle/thunder-cliff.webp';
+import backdrop24 from '../../assets/battle/tide-tower.webp';
+import backdrop25 from '../../assets/battle/tower-deep.webp';
+import backdrop26 from '../../assets/battle/tower-scales.webp';
+import backdrop27 from '../../assets/battle/tower-square.webp';
+import backdrop28 from '../../assets/battle/turnback-reef.webp';
+import backdrop29 from '../../assets/battle/whisperwood.webp';
 import scene0 from '../../assets/scenes/ch-g0-last-line--a08.webp';
 import scene1 from '../../assets/scenes/ch-g0-last-line--b01.webp';
 import scene2 from '../../assets/scenes/ch-g0-last-line--b03.webp';
@@ -3658,25 +3662,29 @@ export const BACKDROP: Readonly<Record<string, string>> = {
   'east-bridge': backdrop4,
   'east-post': backdrop5,
   'evening-bell': backdrop6,
-  'goose-relay': backdrop7,
-  'millstone-dawn': backdrop8,
-  'north-store': backdrop9,
-  'old-ferry': backdrop10,
-  'open-road': backdrop11,
-  'parchment-mill': backdrop12,
-  'road-tower': backdrop13,
-  'scale-tower': backdrop14,
-  'sealed-library': backdrop15,
-  'seven-wells': backdrop16,
-  'silent-granary': backdrop17,
-  'star-tower': backdrop18,
-  'three-lamps-harbor': backdrop19,
-  'thunder-cliff': backdrop20,
-  'tide-tower': backdrop21,
-  'tower-deep': backdrop22,
-  'tower-scales': backdrop23,
-  'turnback-reef': backdrop24,
-  'whisperwood': backdrop25,
+  'everlight-tower': backdrop7,
+  'goose-relay': backdrop8,
+  'late-pear': backdrop9,
+  'millstone-dawn': backdrop10,
+  'north-store': backdrop11,
+  'old-ferry': backdrop12,
+  'open-road': backdrop13,
+  'parchment-mill': backdrop14,
+  'pear-pass': backdrop15,
+  'road-tower': backdrop16,
+  'scale-tower': backdrop17,
+  'sealed-library': backdrop18,
+  'seven-wells': backdrop19,
+  'silent-granary': backdrop20,
+  'star-tower': backdrop21,
+  'three-lamps-harbor': backdrop22,
+  'thunder-cliff': backdrop23,
+  'tide-tower': backdrop24,
+  'tower-deep': backdrop25,
+  'tower-scales': backdrop26,
+  'tower-square': backdrop27,
+  'turnback-reef': backdrop28,
+  'whisperwood': backdrop29,
 };
 export const SCENE: Readonly<Record<string, string>> = {
   'ch-g0-last-line--a08': scene0,

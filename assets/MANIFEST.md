@@ -243,6 +243,10 @@
 | `foes/lost-courier-horse-grey-restored.webp` | 灰白老信使馬復名 | 1024×1024 WebP，透明背景 | 129348 | `58b6cc81c1e954532fc65326d49f2215808d646d4560e961cda9b7bf6f886e9c` | ImageGen 原創、ImageMagick 製版。沿用信使馬的空白路牌、舊皮鞍和信袋，另繪灰白鬃毛與斑點毛色。 |
 | `foes/stone-ox-blank.webp` | 石牛失名 | 1024×850 WebP，透明背景 | 75816 | `b1ff1fc44c12f74fd71a79a63390995552e788caa05e86dcc9005971240db643` | ImageGen、ImageMagick，歐洲中古失名者，石牛失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/stone-ox-restored.webp` | 石牛復名 | 1024×850 WebP，透明背景 | 79558 | `bda7564e79ec56325c1ba6940d972530534da13fc380afeb548a9f353b5c8177` | ImageGen、ImageMagick，歐洲中古失名者，石牛復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `battle/pear-pass.webp` | 梨坡關戰鬥背景 | 1600×900 WebP，不透明 | 346790 | `5f5570ca66d34c86e60c6b21cccd4ee9e1d70e4e8509670861b8b0da78ed48b4` | ImageGen 原創，sharp 製版。中古奇幻寫實手繪，西面門閂、無字路牌、鐵杉與過山白霧，下方留出交戰空地。 |
+| `battle/late-pear.webp` | 晚梨村戰鬥背景 | 1600×900 WebP，不透明 | 349410 | `99721a1cfc00490f3c3f2f3c82598a50a6186cae0c43d7dbb2592e8d80f82aaa` | ImageGen 原創，sharp 製版。中古奇幻寫實手繪，老梨樹下的黃梨與竹籃，石板街通往山稜，下方留出交戰空地。 |
+| `battle/everlight-tower.webp` | 長明塔戰鬥背景 | 1600×900 WebP，不透明 | 342152 | `aa4b40951e266c48c376cfbb48fb21141437a1024c9dad18d021e90794b5cacf` | ImageGen 原創，sharp 製版。中古奇幻寫實手繪，塔頂議事廳、圓桌、五把高背椅與矮凳，下方留出交戰空地。 |
+| `battle/tower-square.webp` | 塔前廣場戰鬥背景 | 1600×900 WebP，不透明 | 328838 | `bc29bb2c80de10577e6b996cc9ab95a0273f46a398ad5becd20ad63e6bc76554` | ImageGen 原創，sharp 製版。中古奇幻寫實手繪，半夜的粥鍋和布棚，東門外一片白，下方留出交戰空地。 |
 | `battle/millstone-dawn.webp` | 石磨鎮戰鬥背景 | 1600x900 WebP | 380784 | `b272062a436f3378428812b54b2b4267a6c03129278c3fb312b105e6db88783d` | ImageGen、ImageMagick，晨光下的水磨、麥田、糧倉與空曠石板廣場 |
 | `battle/open-road.webp` | 野外大道戰鬥背景 | 1600×900 WebP | 345428 | `c4078a23e6a6f229b839b76a7123698a269c17061820e8b2e488917d6d73a951` | ImageGen、ImageMagick，秋日遠山、零星樹叢與石里程碑，土路上的兩道車轍貫穿前景 |
 | `battle/whisperwood.webp` | 低語林戰鬥背景 | 1600×900 WebP | 325520 | `cc390e0d86eb4c53b6fe03d302dbf8d1be550ade4eca9df1f113d80e152e13e9` | ImageGen、ImageMagick，巨木間斜射的陽光落在林地，苔石旁的樹皮像空白的羊皮紙 |
