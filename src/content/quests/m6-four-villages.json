@@ -1,0 +1,971 @@
+{
+  "questId": "m6-four-villages",
+  "title": "四個村子一戶一戶問",
+  "curriculum": [
+    "社 Ca-III-2",
+    "數 N-6-7",
+    "綜 Cc-III-4"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "road-tower",
+  "giver": "哈根",
+  "note": "命令架上夾著十二條命令，每一條都蓋了十次章。哈根把架子的扣子打開，說要撤就得一戶一戶問，問你們誰要一起走。",
+  "needs": [
+    "done:ch-g6-whose-order"
+  ],
+  "cast": {
+    "rhodes": "羅德",
+    "hagen": "哈根",
+    "elsa": "愛爾莎",
+    "moved-woman": "洗衣服的太太",
+    "renny": "雷尼",
+    "granny-ida": "伊達奶奶",
+    "odette": "歐黛",
+    "road-keeper": "守路的人",
+    "bridge-colossus": "石橋巨人"
+  },
+  "beats": [
+    {
+      "object": "order-rack",
+      "at": "a01",
+      "until": "b01",
+      "objective": "要撤的命令一共十二條。到地圖室的命令架，幫哈根把它們拿下來"
+    },
+    {
+      "object": "village-post",
+      "at": "b01",
+      "until": "c01",
+      "objective": "四個村子，一戶一戶問。先從木牌上寫的第一個村子開始"
+    },
+    {
+      "object": "mended-door",
+      "at": "c01",
+      "until": "d01",
+      "objective": "第三個村子的門都有人修過。去看看是誰修的"
+    },
+    {
+      "object": "odette",
+      "at": "d01",
+      "until": "e01",
+      "objective": "最後一個村子要走舊河床。月亮出來了，去找提燈的守路人"
+    },
+    {
+      "object": "order-rack",
+      "at": "e01",
+      "objective": "每一戶都問完了。把簽好的紙拿回命令架"
+    }
+  ],
+  "adds": [
+    {
+      "id": "mended-door",
+      "kind": "clue",
+      "sprite": "detail-door-bench",
+      "name": "修過的門",
+      "at": [
+        23,
+        12
+      ],
+      "talk": [
+        "門軸上過油，一推就開，沒有聲音。門後面有一行小小的字，寫著一個方向。"
+      ]
+    },
+    {
+      "id": "odette",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "歐黛",
+      "at": [
+        26,
+        14
+      ],
+      "talk": [
+        "小聲一點，草裡面有東西在睡覺。……我的燈只照地上，這樣牠們才不會怕。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "order-rack",
+      "talk": [
+        "架子空了一大半，只剩一條新的命令，字的最後一橫往上翹：「想回去的，白天可以走這條路。」",
+        "最下面夾著一疊簽名，一百八十八戶，一戶一張，沒有一張是代簽的。"
+      ]
+    },
+    {
+      "object": "road-block",
+      "talk": [
+        "木欄拆下來了，疊在旁邊，有人在上面晒棉被。牌子換了一塊新的：「往東，請先寫名字，綁好繩子。」"
+      ]
+    },
+    {
+      "object": "rope-guard",
+      "talk": [
+        "現在我不攔人了，我教人綁繩子。昨天有一位老先生，我教了他六次，他說他是來找我聊天的。"
+      ]
+    },
+    {
+      "object": "road-widow",
+      "talk": [
+        "我現在每天早上坐在路口寫名字。出去寫一次，回來寫一次。昨天出去六個，回來六個。",
+        "我自己還沒有去。等寫滿一本，我再去看我那扇門。"
+      ]
+    },
+    {
+      "object": "mail-man",
+      "talk": [
+        "下一趟的信袋好輕。我不太習慣，走路一直往右邊歪。"
+      ]
+    },
+    {
+      "object": "red-cord",
+      "talk": [
+        "紅繩剪成一段一段的，綁在新的名牌上，給要出門的人掛在腰上。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "命令架上夾著十二張紙。封路的五張，撤哨的三張，搬村的四張。哈根把扣子一個一個打開，紙拿下來，架子上留下十二個比較白的方塊，跟旁邊的木頭顏色不一樣。",
+      "en": "There were twelve orders on the shelf. Five closed the roads, three closed the posts, and four moved the villages. Hagen took them all down.",
+      "listen": "twelve",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "第九條說，一戶一簽。這十二條都跟那四個村子有關係，所以每一戶都要問。第一村六十二戶，第二村四十，第三村五十五，第四村三十一。",
+      "en": "Rule nine says, \"Every house must sign.\" So we must ask every house in the four villages. Sixty-two, forty, fifty-five, and thirty-one.",
+      "listen": "house",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "一百八十八戶！我的爪子不夠數！",
+      "en": "That's one hundred and eighty-eight! I don't have enough toes!",
+      "listen": "toes",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你在心裡算，照規矩走，要走掉大半個夏天。希爾薇在東邊，一天一天走遠，你卻要去敲一百八十八扇門。你正想問有沒有快一點的辦法，門口傳來跺腳的聲音。",
+      "en": "You did the maths. It would take most of the summer. Sylvie was somewhere in the east, and you had to knock on one hundred and eighty-eight doors.",
+      "listen": "summer",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "要去哪裡？",
+      "en": "Where are we going?",
+      "listen": "going",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "羅德站在那裡，靴子穿好了，披風扣好了，背上揹著一口鍋子。沒有人跟他說過要出門。哈根把繩子拿過來，一頭綁在他腰上，他低頭看了看，問：「這個好，誰想的？」",
+      "en": "Rhodes stood at the door. His boots were on, and there was a pot on his back. Hagen tied a rope to him. \"That's a good idea,\" he said. \"Who thought of it?\"",
+      "listen": "idea",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "走出塔門，樹下坐著一個人，兩隻手放在膝蓋上，旁邊有一個布包。是愛爾莎。她從東橋走過來，在那棵樹下坐了兩天，一直沒有進去。她看見羅德，站了起來。",
+      "en": "A woman was sitting under a tree. It was Elsa from the East Bridge. She had been there for two days, but she had not gone in. She saw Rhodes and stood up.",
+      "listen": "tree",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "rhodes",
+      "expr": "gentle",
+      "text": "妳是哪一站的？走很遠嗎？",
+      "en": "Which post are you from? Did you walk far?",
+      "listen": "far",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "elsa",
+      "text": "……第三斥候隊，元帥。十七年前的。有一天晚上，我到您的帳篷裡，報告過河的事。",
+      "en": "The Third Scouts, sir. From seventeen years ago. One night, I came to your tent and told you about the river.",
+      "listen": "tent",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "河怎麼了？",
+      "en": "What about the river?",
+      "listen": "about",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "愛爾莎的嘴唇動了一下。那天晚上，他問的是「圖上怎麼畫」。十七年了，她在客棧裡擦桌子的時候，還會想，要是他問的是這一句就好了。她走到羅德的左邊，跟他站在一起。",
+      "en": "That night, he had only asked, \"What does the map say?\" Elsa had waited seventeen years for this other question. She walked over and stood at his left side.",
+      "listen": "question",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "elsa",
+      "text": "搬家了，元帥。我邊走邊說給您聽。先往右邊，左邊那條已經沒有路了。",
+      "en": "It moved, sir. I will tell you as we walk. Go right first. The left road is gone now.",
+      "listen": "moved",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "他走得比誰都快。六十八歲的人，步子又長又穩，繩子一下子就拉直了，哈根在後面小跑步。每走一段，他會停下來回頭數人，一、二、三、四、五，數完再走。小龍也算一個。",
+      "en": "He was sixty-eight, but he walked faster than anyone. Now and then he stopped, turned around, and counted to five. The dragon was number five.",
+      "listen": "counted",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第一個村子的房子排得整整齊齊，門全部朝著大路。你想到一個省時間的辦法。你請村長敲鐘，把大家叫到井邊，自己站到石頭上，問：「想住下來的人，請舉手！」",
+      "en": "In the first village, you had an idea to save time. You rang the bell, stood on a stone, and asked, \"Who wants to stay here? Hands up!\"",
+      "listen": "time",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "手一下子全部舉起來了。六十二戶，一戶也沒有少。你高興得跳下來，跟哈根說，一個早上就問完了，剩下三個村子，五天就好。哈根沒有笑，他只是把繩子又繞了一圈。",
+      "en": "Every hand went up. \"We finished in one morning!\" you said. \"Five more days, and it is all done!\" Hagen did not smile.",
+      "listen": "morning",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "那天半夜，有人敲你們的窗子。是一位老先生，白天就站在第一排，手舉得最高。他手裡拿著帽子，先往後面看了看，才小聲說：「我舉錯了。」",
+      "en": "That night, someone knocked on your window. It was an old man. He had stood in the front that morning. \"I put up my hand,\" he said quietly. \"It was wrong.\"",
+      "listen": "window",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "他站在窗子外面，不敢進來。你想問他……",
+      "options": [
+        {
+          "text": "那你早上為什麼要舉手？",
+          "next": "b05a"
+        },
+        {
+          "text": "你想回去看什麼？",
+          "next": "b05b"
+        }
+      ]
+    },
+    "b05a": {
+      "type": "narration",
+      "text": "「大家都舉了啊。」他說，「元帥就站在那裡，我隔壁的也站在那裡。他們對我很好。我要是不舉，好像在說他們給我的房子不好。」他捏著帽子，又說了一次，房子真的很好。",
+      "en": "\"Everyone put up a hand,\" he said. \"The marshal was there, and so was my neighbour. They are good to me. How could I say no?\"",
+      "listen": "neighbour",
+      "next": "b06"
+    },
+    "b05b": {
+      "type": "narration",
+      "text": "「我想去看看門。」他說，「看一眼就好，不用進去。我老婆從前每天坐在那裡等我。……我白天不敢說，大家會以為我嫌這裡不好。」他捏著帽子，說這裡真的很好。",
+      "en": "\"I want to see my old door, just once,\" he said. \"My wife used to sit there. I could not say it today. People would think I don't like it here.\"",
+      "listen": "once",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你把那張寫著「全部同意」的紙拿起來，看了看，撕掉了。小龍把碎片撿起來，問你為什麼。你說，一百隻手一起舉起來的時候，你只看見手，沒有看見是誰舉得很慢。",
+      "en": "You tore up the paper that said, \"Everyone agrees.\" When all the hands went up together, you had only seen the hands.",
+      "listen": "hands",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "所以他才寫「不可代答」嘛。……這個人啊，什麼都想到了，就是沒有想到自己會忘記。",
+      "en": "That is why he wrote, \"No one may answer for another.\" He thought of everything. He just never thought he would forget.",
+      "listen": "everything",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "第二天，你們從第一扇門開始敲。你心裡其實還準備著別的東西。你想，總會有人罵元帥吧，搬走人家的村子，連門都不讓人看。你把筆削尖，等著寫下來。",
+      "en": "The next day, you started at the first door. In your heart, you were waiting for someone to say bad things about the marshal. Your pencil was ready.",
+      "listen": "pencil",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "moved-woman",
+      "text": "這裡很好。從前住在那邊，冬天的霧會走進屋子裡來，我兒子的腳每年都凍傷。搬來以後，他的腳沒有再凍過。……你要寫嗎？寫「很好」。",
+      "en": "It is good here. Over there, my son's feet were hurt by the cold every winter. That never happens now. Are you writing? Write \"good.\"",
+      "listen": "feet",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "你寫了「很好」。第二戶是昨天夜裡那位老先生。第三戶說，還沒有想好，可不可以明年再問。你一戶一戶寫，寫到第十九戶，有一扇門在你們面前砰的一聲關上了。",
+      "en": "You wrote \"good.\" The second house wanted to see a door. The third house was not sure. At the nineteenth house, the door was shut in your face.",
+      "listen": "shut",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第十九戶",
+      "text": "門關上以後，又打開了。\n\n出來的是一個很壯的男人，手上都是麵粉。他沒有看你，直接看著羅德。\n\n「我記得你。」他說，「那天早上你就站在井邊。我跟你說，再等兩天，我弟弟去山上砍柴，還沒有回來。你說車子今天走。」\n\n你停下筆。終於來了，你想。你偷偷看羅德。你等著看他生氣，或是等他說，那是為了大家好。\n\n羅德沒有說話，他很專心地聽，連頭都沒有動。\n\n「我弟弟後來自己找來的。」男人說，「走了三天，差一點走不到。他好好的，現在住在後面那一間。可是我那三天，每天晚上都在路口等。你知不知道，我最氣什麼？氣你說得對。那天下午，白就漲到我們家後院了。要是等兩天，一車人都沒有了。」\n\n他說到這裡，聲音忽然變大。「你說得對，所以我連罵都沒有辦法罵！我忍了十四年！」\n\n屋子裡有小孩哭起來。隔壁的人把頭伸出來，又縮回去。\n\n羅德開口了。\n\n「你弟弟叫什麼名字？」他問。\n\n男人愣了一下。「……安柏。」\n\n「那三天，他睡在哪裡？」\n\n「樹上。他說他睡在樹上。」\n\n「有沒有凍到？」\n\n「耳朵凍到一點。」\n\n羅德轉過頭，對哈根說：「寫下來。搬村以前，要先點名。有人在外面沒有回來，留一輛車，兩個人，一堆火，等他。」他想了想，又加了一句：「那天早上的事，我不記得了。可是聽起來，是我沒有想到。你罵吧，我站在這裡。」\n\n他真的站好了，兩隻手貼著褲縫，像在等人點名。\n\n男人看著他。他的臉紅了，又白了，拳頭握起來，又鬆開，麵粉一直往下掉。你從來沒有看過一個人那麼想罵人，又那麼找不到地方可以罵。你認得那個樣子。你的手札最後一頁，也夾著十二句。\n\n「……你真的不記得了？」後來他問。\n\n「真的。」\n\n「一點也不記得？」\n\n「我記得要數人。」羅德說。\n\n男人站了好久。他用手背擦了一下臉，擦得滿臉都是麵粉，轉身走進屋子裡。你以為門又要關上了。他端著一盤剛出爐的麵包出來，重重地放在你手上，麵包很燙，你差一點拿不住。\n\n「第十九戶。」他說，「住下來。你就這樣寫。……那盤是給他的，不是給你的。他今天早上，在井邊沒有吃東西。」",
+      "glossary": [
+        {
+          "word": "褲縫",
+          "meaning": "褲子兩邊縫起來的那條線"
+        }
+      ],
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你把「住下來」三個字寫好，旁邊空著很大一塊。你想把他忍了十四年的事也寫進去，可是格子只有那麼小，你就寫在紙的背面。從那一戶起，你每一張都翻過來寫。",
+      "en": "You wrote \"stay\" in the small box. Then you turned the paper over and wrote the rest on the back. After that, you used the back of every page.",
+      "listen": "rest",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "第三天傍晚，那位老先生又來找你。他把名字簽好了，簽在「想回去看門」那一格。簽完，他不走，摸著帽子，問你：「你覺得，我該回去嗎？」",
+      "en": "On the third evening, the old man signed his name. Then he asked you, \"Do you think I should go back?\"",
+      "listen": "evening",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "你的嘴巴已經張開了，忽然覺得手掌好燙。去年夏天你站在大石頭上，說想回去的人現在就可以回去。後來雷尼抱著一顆石頭跑過白線，忘了自己幾歲。你把嘴巴閉起來，重新想。",
+      "en": "You opened your mouth and then stopped. Last summer, you said, \"You can go now!\" And Renny ran over the white line. You thought again.",
+      "listen": "again",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "choice",
+      "prompt": "他在等你。你想說……",
+      "options": [
+        {
+          "text": "我陪你去看一次。等路開了，我們綁著繩子去。",
+          "next": "b15a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "walk-with-him"
+            }
+          ]
+        },
+        {
+          "text": "你想好再告訴我。這一格，明年還可以改。",
+          "next": "b15b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ask-next-year"
+            }
+          ]
+        }
+      ]
+    },
+    "b15a": {
+      "type": "narration",
+      "text": "他點點頭，問要帶多長的繩子，又問可不可以帶一張小椅子，他想在門口坐一下。你都寫下來了。他走的時候，把帽子戴起來了，你才發現他剛才一直捏在手裡。",
+      "en": "He nodded. \"Can I take a small chair?\" he asked. \"I want to sit by the door.\" You wrote that down. Then he put his hat back on.",
+      "listen": "chair",
+      "next": "b16"
+    },
+    "b15b": {
+      "type": "narration",
+      "text": "他鬆了一口氣，說：「可以改啊？我還以為簽了就是一輩子。」他把那張紙拿回去，想了一會兒，又放下來，說先這樣。他走的時候把帽子戴起來了，你才發現他剛才一直捏在手裡。",
+      "en": "\"I can change it?\" he said. \"I thought it was forever.\" He looked at the paper again and left it there. Then he put his hat back on.",
+      "listen": "change",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "第二個村子只有四十戶，也問了五天，因為羅德每到一家，都要先看門口的鞋子。鞋底薄了，他就坐下來補，補完才輪到你問。後來小孩子一看見他，就把全家的鞋子抱出來排隊。",
+      "en": "The second village took five days, too. At every house, Rhodes looked at the shoes by the door. If they were thin, he sat down and fixed them.",
+      "listen": "fixed",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "學徒，他們都不怕他耶。他們知道他是誰嗎？",
+      "en": "They are not afraid of him. Do they know who he is?",
+      "listen": "afraid",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "你去問一個抱著鞋子的女孩。她說，知道啊，他是補鞋的爺爺。她媽媽在後面拉了一下她的衣服，小聲告訴你，她認出來了，搬村那年，她家的車輪壞在半路，就是這個人在雨裡扛了一段路。",
+      "en": "\"He's the grandpa who fixes shoes,\" said a girl. But her mother knew him. \"When we moved, our cart broke,\" she said quietly. \"That man carried it in the rain.\"",
+      "listen": "carried",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "narration",
+      "text": "那天夜裡，愛爾莎坐在火堆旁邊寫本子。她說，她在客棧裡氣了他十七年，氣到客人問路，她都不提路塔兩個字。現在天天走在他左邊，她每講一次河，他就謝她一次。",
+      "en": "That night, Elsa sat by the fire. \"I was angry with him for seventeen years,\" she said. \"Now I tell him about the river every day, and every day he thanks me.\"",
+      "listen": "thanks",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "line",
+      "speaker": "elsa",
+      "text": "昨天我試了一下。我說，元帥，您畫的圖錯了。你猜他怎麼說？他說，那要趕快跟大家講，不要等到明天。",
+      "en": "Yesterday I tried it. I said, \"Sir, your map was wrong.\" Do you know what he said? \"Then tell everyone. Don't wait until tomorrow.\"",
+      "listen": "tomorrow",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "narration",
+      "text": "她說完就低頭寫字，寫了很久，火都小了。你往火裡加了一根柴。你想起衡塔，想起星塔，那些人要說出這一句話，花了十幾年。他一下子就說了，因為他不知道那張圖是誰畫的。",
+      "en": "She wrote for a long time. You thought of the other towers. It took those people years to say such a thing. He said it at once, because he did not know whose map it was.",
+      "listen": "whose",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "八月一日，你們走到第三個村子。有個男孩在井邊晒毛巾，看見你們，愣了一下，趕快從口袋裡掏出一本小簿子來翻。",
+      "en": "On August 1st, you came to the third village. A boy was hanging a towel by the well. He saw you and took out a little book.",
+      "listen": "towel",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "renny",
+      "expr": "smile",
+      "text": "……有了，去年八月。補頁人！七間房子的龍！你叫我「八歲啦」，叫了一百次。我現在九歲，這個我寫在手上了。",
+      "en": "Here it is, last August. The page mender! And the dragon with seven houses! You called me \"eight\" a hundred times. I am nine now.",
+      "listen": "nine",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m5-left-hand-sun:street-on-the-map"
+      },
+      "then": "c03a",
+      "else": "c03b"
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "井邊掛著一張大圖，跟門板一樣大，邊邊都摸黑了。那是去年愛爾莎畫的四條老街。愛爾莎走過去看，有人在圖上多畫了好幾樣東西，一條狗，一張長凳，還有一棵柿子樹。",
+      "en": "By the well there was a big map. It was Elsa's map of the old streets. Someone had added a dog, a bench, and a tree.",
+      "listen": "added",
+      "next": "c03c"
+    },
+    "c03b": {
+      "type": "narration",
+      "text": "每一家的門旁邊都放著一塊扁石頭，跟新的牆不太配，可是擦得很乾淨。那是去年從河床上搬走的。愛爾莎一塊一塊看過去，用腳尖把其中一塊擺正，讓它對著南邊。",
+      "en": "Next to every door, there was a flat stone. People had carried them home from the riverbed last year. They were all very clean.",
+      "listen": "stone",
+      "next": "c03c"
+    },
+    "c03c": {
+      "type": "narration",
+      "text": "雷尼把手心給你看，一個「九」，旁邊一扇小小的門。他帶你們去看村子，推開第一家的門，門一點聲音也沒有。第二家也是。每一家的門軸都上過油，亮亮的。",
+      "en": "Renny showed you the \"nine\" on his hand. Then he pushed open the first door in the village. It made no sound. All the doors were like that.",
+      "listen": "sound",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "……這是誰修的？學徒，你聞。這個味道是蘋果，還有靴子油。",
+      "en": "Who fixed this door? Smell it! Apples, and boot oil!",
+      "listen": "Apples",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "renny",
+      "text": "一個騎士姊姊啊，頭髮上綁著紅布。她住在井邊那間放農具的屋子，住了好幾天。她早上挑水，下午修門，每修一家，就問人家同一句話。",
+      "en": "A knight with a red ribbon in her hair. She carried water in the morning and fixed doors in the afternoon. At every house she asked the same question.",
+      "listen": "ribbon",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你的喉嚨好像卡住了一塊餅乾。小龍已經把鼻子貼到門板上去了，從上面聞到下面，又從下面聞到上面。你走到門後面，那裡有一行字，寫得小小的，每一筆都收得很乾淨。",
+      "en": "The dragon put its nose on the door and did not move. You looked behind the door. There was one line of small, neat words.",
+      "listen": "neat",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "你從前的門，朝哪一邊",
+      "text": "「南。太陽在左手邊。阿春在右邊。」\n\n那是伊達奶奶家的門。你用手指去摸，字是用炭筆寫的，上面塗了一層薄薄的蠟，雨打進來也不會糊掉。你認得這個寫法。二年級的時候，你把字寫得太用力，紙都破了，她在旁邊教你，手指頭鬆一點，寫字又不是在跟紙打架。\n\n「她問我，伊達奶奶，妳從前的門，朝哪一邊？」伊達奶奶坐在門口的長凳上，八十二歲了，還是那個坐法。「我說妳去年不是在場嗎？她說在場，可是她想聽我自己再說一次，她要寫在這裡。這樣我半夜起來走錯了，點個燈，看一下門後面，就知道自己在哪一邊了。」\n\n「有用嗎？」你問。\n\n「我上個月只走錯一次。」她很得意，「還是因為隔壁在煮魚。」\n\n第二家的門後面寫：「東。開門就看見柿子樹。」第三家寫：「不記得了。只記得門檻很高，每天都踢到腳。」第四家的門後面沒有字，只畫了一個圈。雷尼說，那家的伯伯沒有回答，坐著哭，她就陪他坐著，坐到天黑，畫了一個圈，跟他說，想到了再填。\n\n你們一家一家看過去。五十五扇門，五十五行字，有的朝東，有的朝北，後面的話沒有兩句是一樣的。可是從外面看，每一扇都朝著大路，一模一樣。\n\n小龍沒有再說話。牠每走到一家，就把鼻子放在寫字的地方，放一會兒，再走。你沒有催牠。你也想這樣做，只是你不好意思。\n\n最後一扇，是井邊放農具的屋子。\n\n門軸也上了油。你推開門，裡面掃得很乾淨，草蓆捲好了，用繩子綁著，打的是她教過你的那種結，一拉就開。你把門關上，看它的後面。\n\n「東。打開的時候要小心，門跤口有兩個小孩在睡覺。」\n\n你讀了一次，又讀了一次。你沒有看懂。\n\n小龍懂了。「是我們啦，」牠說，聲音怪怪的，「是我們兩個。她每次早上出去打水，都要從我們身上跨過去。」\n\n她每到一個地方，都睡在離門最近的那一邊，因為怕你們半夜跑出去。她每天第一個起來。每天早上開門，她都開得那麼小聲。這些你本來都知道，只是從來沒有想過，要是有人問她，妳的門朝哪一邊，她會怎麼說。\n\n「她什麼時候走的？」你問。你的聲音也怪怪的。\n\n雷尼把他的簿子翻開。他現在每天都會畫一條線，寫一句話，怕自己又忘掉。他用手指從今天開始往回數，一條，兩條，三條。\n\n「八條。」他說，「她走了八天。她說前面還有一個村子的門要修。」",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "八天的路，照羅德的走法，五天就追得上。你把這句話說出來，羅德聽見了，馬上拿起鍋子。哈根沒有動，他看著你手上那疊紙。這個村子五十五戶，你們一戶也還沒有問。",
+      "en": "Eight days. If you ran now, you could catch her. Rhodes picked up his pot at once. But you had fifty-five houses to ask, and you had not asked one.",
+      "listen": "catch",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "choice",
+      "prompt": "往東的路就在井的那一邊。你想……",
+      "options": [
+        {
+          "text": "把紙放下，看著那條路，數到十。",
+          "next": "c09a"
+        },
+        {
+          "text": "問雷尼：她走的時候，有沒有說為什麼不等我們？",
+          "next": "c09b"
+        }
+      ]
+    },
+    "c09a": {
+      "type": "narration",
+      "text": "你數到十，又數了一次。然後你把紙拿起來，走到伊達奶奶家門口，敲了三下。她就坐在旁邊的長凳上看你，可是她等你敲完，才站起來，很正式地替你開門。",
+      "en": "You counted to ten, twice. Then you went to Ida's door and knocked. She was sitting next to it, but she got up and opened it for you.",
+      "listen": "knocked",
+      "next": "c10"
+    },
+    "c09b": {
+      "type": "narration",
+      "text": "雷尼查了簿子。「有寫。」他說，「我問她，妳要不要等他們。她說，他們有自己的事要做，做完就會到了。她說她也是。」他把那一頁轉過來給你看，是真的，他還畫了蘋果。",
+      "en": "Renny looked in his book. \"I asked her, 'Don't you want to wait?' She said, 'They have their own work to finish. And I have mine.'\"",
+      "listen": "finish",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "granny-ida",
+      "text": "我啊，還是那句話，住下來。……不過你幫我寫清楚一點。我住下來，跟我會想那扇門，是兩件事。你那個格子，寫得下兩件事嗎？",
+      "en": "I will stay here. But write it clearly. Staying here is one thing. Missing my old door is another. Is your box big enough for two things?",
+      "listen": "another",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "寫不下，你就再畫一格。那一天晚上，你把前面一百零二張全部拿出來，每一張都多畫了一格，旁邊寫：「住下來，也會想。」畫完已經快天亮了，羅德坐在旁邊，替你削了一整晚的筆。",
+      "en": "It was not, so you drew another box. That night, you added a new box to every page: \"I will stay, and I miss it, too.\" Rhodes cut your pencils all night.",
+      "listen": "added",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "愛爾莎的本子　晚了三天",
+      "text": "（她一路上走在羅德旁邊，走到哪裡，寫到哪裡。這一頁她寫完，撕下來給你看。）\n\n那一年的一月，元帥帶著全隊去救人。\n\n北岸的新路　四十八里　沒有人走　算起來兩天\n舊圖上的路　一百二十里　我們走了五天\n\n大家都說，元帥走慢了。我也這樣說過。我說了十七年。\n\n這半個月我跟他走了二百多里，每天都量。他今年六十八歲，揹著一口鍋子，一天走三十里。那一年他五十歲，帶著一整隊人，下雪，一天走二十四里，沒有一個人的腳凍壞。\n\n我想改一個字。不是走「慢」了，是走「遠」了。\n\n河的事，他只要多問一句。可是我也只報告了一次。他說「圖無誤」，我就退出帳篷。後來兩個晚上，我都還聽見水聲在右邊，我沒有再進去。我怕他。這一句也是真的。",
+      "questions": [
+        {
+          "id": "m6-four-villages-p01-1",
+          "level": "interpret",
+          "prompt": "走北岸和走舊圖上的路，一天各走幾里？",
+          "choices": [
+            "北岸一天二十四里，舊路一天三十里",
+            "北岸一天二十四里，舊路也一樣",
+            "北岸一天四十八里，舊路二十四里",
+            "北岸一天三十里，舊路一天也一樣"
+          ],
+          "answer": 1,
+          "explanation": "48 ÷ 2 = 24，120 ÷ 5 = 24。每天走的一樣多，所以他沒有走慢。多出來的三天，是因為路多了七十二里。"
+        },
+        {
+          "id": "m6-four-villages-p01-2",
+          "level": "infer",
+          "prompt": "愛爾莎想把「慢」改成「遠」。改了這個字，差在哪裡？",
+          "choices": [
+            "「遠」聽起來比較客氣，元帥不會生氣",
+            "「遠」表示那一年下的雪特別大",
+            "「慢」是在怪人，「遠」說出錯的是路",
+            "「慢」和「遠」意思一樣，她寫錯字了"
+          ],
+          "answer": 2,
+          "explanation": "說他走慢，大家就會去怪他的腳，怪他不夠急。說走遠了，才會有人去問：為什麼會走到遠的那條路上？"
+        },
+        {
+          "id": "m6-four-villages-p01-3",
+          "level": "evaluate",
+          "prompt": "最後她寫「我怕他。這一句也是真的。」為什麼要寫？",
+          "choices": [
+            "晚了三天，也有她沒有再說的那一份",
+            "她想讓別人知道，元帥從前常常罵人",
+            "她想說明自己跑得很快，一點也不累",
+            "她要讓大家相信，十七年前沒有下雪"
+          ],
+          "answer": 0,
+          "explanation": "她沒有把事情全部推給羅德，也沒有全部攬到自己身上。圖太舊、他沒有多問、她不敢再說，幾件事疊在一起，才變成三天。"
+        }
+      ],
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "第四個村子在舊河床的另一邊。白天看過去，河床上全是灰灰的草和石頭，看不出哪裡能走，愛爾莎說，要等月亮。八月五日，月亮圓了，河床上的白石頭一顆一顆亮起來。",
+      "en": "The fourth village was across the old riverbed. In the daytime, you could not see the way. On August 5th, the moon was full, and the white stones began to shine.",
+      "listen": "moon",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "odette",
+      "text": "小聲，踩白的，不要踩黑的。……你長高了。",
+      "en": "Quiet. Step on the white stones, not the black ones. You are taller now.",
+      "listen": "taller",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "是歐黛，守路的歐黛，提著那盞只照地上的燈。她向羅德站直，叫了一聲元帥，羅德往後面看了看。她等了一下，改口說：「老先生，這邊走。」他就跟著她走了。",
+      "en": "It was Odette, with her low lamp. \"Marshal,\" she said to Rhodes. He looked behind him. So she said, \"This way, sir,\" and he followed her.",
+      "listen": "followed",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "妳有沒有看見希爾薇？她一定從這裡走過去！我聞到了！",
+      "en": "Did you see Sylvie? She came this way! I can smell her!",
+      "listen": "smell",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "odette",
+      "expr": "gentle",
+      "text": "有人叫我不要說她在哪裡。……她只叫我問你們一句話。你們有沒有吃飯？",
+      "en": "Someone told me not to say where she is. She only wanted me to ask you one thing. Have you eaten?",
+      "listen": "eaten",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "choice",
+      "prompt": "小龍抬起頭看你。你想回答……",
+      "options": [
+        {
+          "text": "有。今天吃了麵包，還有伊達奶奶的豆子湯。",
+          "next": "d07a"
+        },
+        {
+          "text": "有是有。可是每天都多擺了一個碗。",
+          "next": "d07b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "extra-bowl"
+            }
+          ]
+        }
+      ]
+    },
+    "d07a": {
+      "type": "narration",
+      "text": "歐黛從口袋裡拿出簿子，蹲在燈旁邊寫：「八月五日。有。麵包，豆子湯。」她寫得很仔細，寫完念給你聽，問有沒有漏。她說那個人還會再來問，她得答得出來。",
+      "en": "Odette wrote in her book, \"August 5th. Yes. Bread and bean soup.\" She read it back to you. \"She will come and ask me,\" she said.",
+      "listen": "read",
+      "next": "d08"
+    },
+    "d07b": {
+      "type": "narration",
+      "text": "歐黛的筆停了一下。她在簿子上寫：「八月五日。有。」過了一會兒，又寫：「多一個碗。」她沒有念出來，把簿子收進口袋，拍了拍，走到前面替你們照路去了。",
+      "en": "Odette stopped writing for a moment. \"August 5th. Yes,\" she wrote. Then she added, \"One more bowl.\" She put the book away and walked on.",
+      "listen": "bowl",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "走到河床中間，前面的石頭站起來了。是守橋的石巨人！去年夏天牠坐在河邊歇息，現在牠的脖子上綁著紅繩，胸口掛著一塊牌子：「前方封閉。」牠兩手張開，擋住了整片河床。",
+      "en": "In the middle, a stone giant stood up. It was the giant from the East Bridge! But now it had a red rope and a sign around its neck: \"Closed.\"",
+      "listen": "sign",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "elsa",
+      "text": "是今年春天。送命令的人照著單子綁，單子上寫「東橋」，他就綁在牠身上了。……牠一輩子只會做一件事，就是讓人過去。你們看牠的手，在抖。",
+      "en": "The rider tied it on this spring, because \"East Bridge\" was on his list. All its life, it only knew how to let people pass. Look, its hands are shaking.",
+      "listen": "shaking",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "哈根去解繩子，解不開，繩子已經卡進石頭縫裡去了。巨人把一塊大石頭舉過頭頂，臉上的字一條一條淡掉。羅德忽然往前走，走到牠腳邊，抬起頭，敬了一個禮。",
+      "en": "The rope would not come off. The giant lifted a great rock over its head. Then Rhodes walked up to its feet, looked up, and saluted.",
+      "listen": "lifted",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "是我的字。……對不起，寫錯地方了。我這裡有五個人和一隻龍，要過橋。",
+      "en": "That is my writing. I am sorry. It is in the wrong place. I have five people and a dragon here. We need to cross.",
+      "listen": "cross",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "battle",
+      "foe": "bridge-colossus",
+      "tune": {
+        "level": 6
+      },
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "紅繩斷了，牌子掉下來，在石頭上摔成兩半。巨人看看自己空空的胸口，又看看你們，跪下來，把兩隻手掌一前一後放在河床最深的那條溝上，搭成一座小小的橋。",
+      "en": "The rope broke, and the sign fell. The giant knelt down and put its two hands over the deepest place. They made a small bridge.",
+      "listen": "hands",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "bridge-colossus",
+      "text": "……可以過了？可以了？請。慢慢走。人先過，車後過。",
+      "en": "Can they cross now? Really? Then please. Go slowly. People first, and then the carts.",
+      "listen": "slowly",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "你們從牠的手上走過去。羅德走在最後，走到中間停下來，蹲下去看牠的指頭縫，把卡在裡面的一小截紅繩挑了出來。他把繩子捲好，放進口袋裡，拍了拍那根石頭指頭。",
+      "en": "You walked across its hands. Rhodes went last. In the middle, he stopped, took out one last bit of red rope, and put it in his pocket.",
+      "listen": "rope",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "第四個村子是從山上搬下來的，他們有自己的話。帶頭的阿姨不要你寫，她教你念村子從前的名字，念了十一次你才念對。她說，等你會念了，才可以寫。你就寫了。",
+      "en": "The people of the fourth village had their own language. You had to say their village's old name eleven times. \"Now you can write it,\" the leader said.",
+      "listen": "language",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "第三十一戶的門後面，也有一行小小的字，炭筆的粉還沒有掉。你站在那扇門前面，沒有問人她往哪裡走了。你從口袋裡拿出一塊餅乾，放在門檻上，用葉子蓋好，再走。",
+      "en": "Behind the last door, there was one more line of small words. You did not ask where she had gone. You left a cookie by the door, under a leaf.",
+      "listen": "leaf",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "八月十二日，你們回到路塔。你把一百八十八張紙攤在地上，從地圖室的門口一直排到窗子底下。小龍在中間走，尾巴收得緊緊的，一張也沒有掃到。",
+      "en": "On August 12th, you came back to the tower. You put one hundred and eighty-eight papers on the floor. The dragon walked between them very carefully.",
+      "listen": "floor",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "一百八十八戶",
+      "text": "（哈根照著每一張紙數的。數了三次。）\n\n【村子】　【戶數】　【想住下來】　【想回去看門】　【還沒有想好】\n第一村　六十二　四十八　九　五\n第二村　四十　三十一　五　四\n第三村　五十五　三十五　十五　五\n第四村　三十一　十五　十二　四\n合起來　一百八十八　一百二十九　四十一　十八\n\n「住下來，也會想」那一格，打勾的：一百一十七戶。\n\n【哈根寫在最底下】\n沒有一戶說，搬錯了。\n也沒有一戶說，不想知道門還在不在。",
+      "questions": [
+        {
+          "id": "m6-four-villages-p02-1",
+          "level": "retrieve",
+          "prompt": "想回去看門的，哪一個村子最多戶？",
+          "choices": [
+            "第一村",
+            "第二村",
+            "第三村",
+            "第四村"
+          ],
+          "answer": 2,
+          "explanation": "第三村有十五戶，最多。那就是雷尼和伊達奶奶住的村子。"
+        },
+        {
+          "id": "m6-four-villages-p02-2",
+          "level": "interpret",
+          "prompt": "第四村想回去看門的有十二戶，比第三村少。可是有人說：「第四村的人最想回去。」他是怎麼算的？",
+          "choices": [
+            "他把十二戶和四戶加起來算",
+            "他算的是十二戶占全村的多少",
+            "他算的是哪一個村子搬得最晚",
+            "他把住下來的十五戶也算進去"
+          ],
+          "answer": 1,
+          "explanation": "12 ÷ 31 大約是十分之四，15 ÷ 55 不到十分之三。戶數不一樣多的時候，要看占全村的多少，才比得出來。"
+        },
+        {
+          "id": "m6-four-villages-p02-3",
+          "level": "evaluate",
+          "prompt": "有人看了表說：「一百二十九戶想住下來，超過一半，那就不用開路了。」用這張表，怎麼回答他最好？",
+          "choices": [
+            "這張表數了三次，數目不會錯，所以不用再問",
+            "一百二十九戶裡面，明年也可能有人想要搬走",
+            "第四村想住下來的不到一半，只替他們開路就好",
+            "開了路也能住下來，那四十一戶才看得到門"
+          ],
+          "answer": 3,
+          "explanation": "一條路開著，不會害想住下來的人搬走。可是路封著，那四十一戶就連看一眼都沒有辦法。這兩件事不用比哪一邊人多。"
+        }
+      ],
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "封路的五條，每一戶都簽了，撤。撤哨的三條，人都走完了，撤。剩下搬村的四條。……有一戶後來又跑來，說要改。是洗衣服的那位太太。",
+      "en": "Five road orders, gone. Three post orders, gone. Four are left. But one woman came back. She wants to change her answer. It is the one who washes clothes.",
+      "listen": "change",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "moved-woman",
+      "expr": "sad",
+      "text": "不要開。你們說白天可以走，人家聽到的只有「可以走」。……我先生就是這樣走進去的。我每天早上都往東邊看，我最想回去了。所以我才知道，不可以開。",
+      "en": "Don't open it. You say \"in the daytime,\" but people only hear \"you can go.\" That is how my husband walked in. I look to the east every morning. I want to go more than anyone.",
+      "listen": "husband",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "大家都不說話了。你看著她的手，洗衣服洗得又紅又粗，手心裡捏著一根舊釘子。照第九條，少一戶，就不能撤。你也不能說她不對。你去年就是只說了「可以回去」。",
+      "en": "No one spoke. In her hand, there was an old nail from her door. One house was enough to stop everything. And you could not say she was wrong.",
+      "listen": "nail",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "choice",
+      "prompt": "羅德拉了一張椅子給她坐。大家都看著你。你想……",
+      "options": [
+        {
+          "text": "問她：要怎麼開，妳才會放心？",
+          "next": "e06"
+        },
+        {
+          "text": "把去年那條白線的事告訴她，說：我也怕。所以我想請妳來寫規矩。",
+          "next": "e06",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-widow"
+            }
+          ]
+        }
+      ]
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "moved-woman",
+      "text": "……要有人在路口寫名字，出去寫，回來也寫。一個人不准走，要兩個。腰上綁繩子，長到剛好看得見門，不可以再長。天黑以前少了一個，就去找，不可以等到天亮。",
+      "en": "Someone must write down every name, going out and coming back. No one goes alone. Everyone wears a rope. If they are not back by dark, go and find them.",
+      "listen": "alone",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "哈根低頭寫，寫著寫著，筆停了。你也發現了。「不准一個人走」，「出去寫，回來也寫」，「去找」。她從來沒有看過那張撤哨令，可是她說的，跟十年前那個人寫的，幾乎一樣。",
+      "en": "Hagen stopped writing. You saw it, too. She had never read the old order. But she was saying almost the same words.",
+      "listen": "almost",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "很好的規矩。最後一條是誰想的？「不可以等到天亮。」……這個人，一定等過誰。",
+      "en": "These are good rules. \"Do not wait until morning.\" Who thought of that? That person must have waited for someone.",
+      "listen": "must",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "她看著羅德，看了好久，把釘子放進圍裙口袋，拿起筆，簽了名字。她簽得很慢。簽完，她說：「我可以當寫名字的那個人嗎？我每天反正都在那裡看。」",
+      "en": "She looked at Rhodes for a long time. Then she signed. \"Can I be the one who writes the names?\" she asked. \"I am there every morning.\"",
+      "listen": "signed",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "新的命令要怎麼寫？照出門的人會遇到的先後，把五句排好。",
+      "hint": "從還沒有出門的時候開始想",
+      "items": [
+        "想回去看的，白天到路口寫名字。",
+        "兩個人一起走，腰上綁好繩子。",
+        "繩子拉直了，就看到這裡，轉身回來。",
+        "回到路口，再寫一次名字。",
+        "天黑以前少了一個，不要等天亮，去找。"
+      ],
+      "explanation": "先寫名字，再綁繩子，看完轉身，回來再寫一次。最後一句是給留在路口的人的。寫規矩的時候，要連等的人也一起想進去。",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "narration",
+      "text": "羅德照著念，一個字一個字寫。寫到最後一橫，筆自己往上翹。他忘了那麼多事，字還是十年前那個人的字，擔心的也還是同樣的事。他寫完，把筆放在硯臺旁邊，擺正。",
+      "en": "Rhodes wrote it all down, one word at a time. He had forgotten so much. But his writing was the same, and he was worried about the same things.",
+      "listen": "worried",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "報告元帥，照第九條，還差一戶。路塔也有人住，路塔也算一戶。您想住下來，想回去，還是還沒有想好？",
+      "en": "Sir, there is one more house to ask. People live in this tower, too. Do you want to stay, do you want to go, or are you not sure?",
+      "listen": "sure",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "narration",
+      "text": "羅德拿著筆，很認真地想。他看看窗外，又看看自己的靴子，看了一會兒，在「想回去」那一格打了勾。哈根問他要回去看哪裡。他張開嘴，等著，好像那個地方自己會走出來。",
+      "en": "Rhodes thought very hard. Then he put a mark next to \"I want to go back.\" \"Go back where?\" asked Hagen. Rhodes opened his mouth and waited.",
+      "listen": "mark",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "……有一個地方，我好像答應過要去。寫不出來。先空著，可以嗎？",
+      "en": "There is a place. I think I promised to go there. I can't write it. Can I leave it empty for now?",
+      "listen": "promised",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "line",
+      "speaker": "road-keeper",
+      "text": "報告！塔前面那條繩子，我可以解了嗎？……那我明年春天，要做什麼？",
+      "en": "Sir! Can I take down the rope now? But then what do I do next spring?",
+      "listen": "rope",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "narration",
+      "text": "沒有人想過這個。你看看洗衣服的太太，她看看守路的人。後來她說，繩子不要丟，剪成一段一段的，剛好可以綁腰，她一個人綁不來。守路的人高興得把帽子都戴反了。",
+      "en": "No one had thought of that. \"Don't throw away the ropes,\" said the woman. \"People will need them. I can't tie them all by myself.\" The guard was so happy.",
+      "listen": "throw",
+      "next": "e16"
+    },
+    "e16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "十二條命令都撤完了，沒有人跟我們吵架。……學徒，你手札後面那十二句，還要不要留？",
+      "en": "Twelve orders, all gone, and no one had a fight with us. Do you still want to keep your twelve questions?",
+      "listen": "keep",
+      "next": "e17"
+    },
+    "e17": {
+      "type": "narration",
+      "text": "你翻到最後一頁看了看，把第十二句圈起來。「你知不知道別人要多走一天半？」你把它拿給守路的人。他看完，說他現在知道了，就拿著剪刀，去剪第一條紅繩。",
+      "en": "You looked at the last one. \"Do you know that people have to walk a day and a half more?\" You gave it to the guard. \"I know now,\" he said, and he cut the first rope.",
+      "listen": "cut",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "sixty-doors",
+      "title": "一百八十八戶，沒有一戶是代簽的",
+      "entry": "我們走過四個村子，一戶一戶問。一百二十九戶想住下來，四十一戶想回去看從前的門，十八戶還沒有想好。第三個村子的門都有人修過，門後面是希爾薇的字，她早我們八天。十二條命令撤掉了，羅德重新寫了一條：「想回去的，白天可以走這條路。」路塔也算一戶，他勾了「想回去」，可是想不起來是哪裡。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}
