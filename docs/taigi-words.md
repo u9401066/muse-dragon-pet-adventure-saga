@@ -149,7 +149,7 @@
 | 漢字 | 臺羅 | 華語意思 | 另一種說法 | 適合的場面 | 辭典 |
 |---|---|---|---|---|---|
 | 阿公 | a-kong | 爺爺或外公；也稱呼年紀大的男性 | — | 說舊事的人 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/4508/) |
-| 阿媽 | a-má | 奶奶或外婆；也稱呼年紀大的女性 | — | 留著老話的人、廚房 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/4621/) |
+| 阿嬤 | a-má | 奶奶或外婆；也稱呼年紀大的女性 | 主人定寫「阿嬤」；辭典詞目作「阿媽」 | 留著老話的人、廚房 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/4621/) |
 | 阿爸 | a-pah | 爸爸 | 又唸：a-pa、a-pâ | 家書、等人 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/4558/) |
 | 阿母 | a-bú | 媽媽 | 又唸：a-bó | 家書、叫人回家 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/4524/) |
 | 阿兄 | a-hiann | 哥哥 | — | 兄弟姊妹一起出門 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/4520/) |
@@ -266,7 +266,6 @@
 | 嘴 | **喙** | tshuì | 「目睭、喙、跤」（眼睛、嘴巴、腳）常常用到，可以一起記 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/8174/) |
 | 腳 | **跤** | kha | 門口寫「門跤口」，廚房寫「灶跤」 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/10059/) |
 | 囝仔 | **囡仔** | gín-á | 「囡」是小孩；「囝」（kiánn）是自己的兒女，兩個字不同 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/2142/) |
-| 阿嬤 | **阿媽** | a-má | 辭典收「阿媽」，把「阿嬤」列為異用字；很多人習慣寫「阿嬤」，故事裡統一寫「阿媽」，小字注明就好 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/4621/) |
 | 蝦米、啥咪 | **啥物** | siánn-mih | 照聲音寫的「蝦米」不要用 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/7101/) |
 | 叨位 | **佗位** | tó-uī | — | [詞目](https://sutian.moe.edu.tw/zh-hant/su/2894/) |
 | 安怎 | **按怎** | án-tsuánn | 「怎麼」的意思 | [詞目](https://sutian.moe.edu.tw/zh-hant/su/5022/) |
