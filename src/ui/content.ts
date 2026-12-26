@@ -4,6 +4,7 @@ import { chapters as listed, roadTales } from '../content/catalog.ts';
 import findJson from '../content/finds.json';
 import foeJson from '../content/foes.json';
 import overheardJson from '../content/overheard.json';
+import habitJson from '../content/habits.json';
 import { overheardFileSchema } from '../content/overheard.ts';
 import { knownTalk } from '../engine/overheard.ts';
 import gearJson from '../content/gear.json';
@@ -15,7 +16,7 @@ import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
 import type { Pack } from '../content/pack.ts';
-import { findFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
+import { findFileSchema, habitFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
 import setJson from '../content/sets.json';
 import shopJson from '../content/shops.json';
 import type { Difficulty } from '../engine/battle.ts';
@@ -30,6 +31,7 @@ import { handBatch, handById, judge, written, type Hand } from '../engine/hands.
 import { lostBatch, madeBatch, madeById, recallBatch, taleOf, SUBJECTS_MADE } from '../engine/made.ts';
 import { objectsOf } from '../engine/map.ts';
 import { closedTo } from '../engine/quest.ts';
+import { marksOf } from '../engine/paths.ts';
 import { rng } from '../engine/mathgen-core.ts';
 import { mix } from '../engine/steady.ts';
 import type { Content } from '../save/actions.ts';
@@ -248,6 +250,8 @@ export const missedIn = (ids: readonly string[]): (Entry & { id: string })[] => 
 
 /** 路上聽見的話（src/engine/overheard.ts） */
 export const overheard = overheardFileSchema.parse(overheardJson);
+/** 冒險裡的龍學到的習慣（src/engine/paths.ts） */
+export const { habits } = habitFileSchema.parse(habitJson);
 
 /** 結算時查詢的內容（src/save/actions.ts） */
 export const content: Content = {
@@ -262,6 +266,7 @@ export const content: Content = {
     got.items.push(...(finds.endings[chapter] ?? []));
     return got;
   },
+  marks: (chapter) => marksOf(scriptOf(chapter).nodes),
   item: itemById,
   owed: (done) => done.flatMap((id) => [...(finds.endings[id] ?? []), ...(roadTales.find((t) => t.id === id)?.gifts ?? [])]).filter((id) => { const i = itemById(id); return i?.kind === 'gear' && i.price === null; }),
   sets,

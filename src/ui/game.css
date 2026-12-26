@@ -202,6 +202,7 @@ img.stone { object-fit: contain; }
 .steps { display: flex; align-items: center; gap: 5px; margin: 6px 0; } .steps i { width: 11px; height: 11px; border: 1.5px solid #6b4a26; border-radius: 50%; } .steps i.past { background: #6b4a26; } .steps i.now { background: var(--red); border-color: var(--red); box-shadow: 0 0 0 2px #fff8e4, 0 0 0 3.5px var(--red); } .steps span { margin-left: 6px; font-size: 14px; opacity: .8; }
 .sheet h3.head { display: flex; justify-content: space-between; align-items: baseline; margin-top: 20px; } h3.head small { font: 600 15px var(--kai); color: #5b4425; }
 .ask-for { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-height: 52px; border-bottom: 1px dotted rgba(75,52,22,.4); } .ask-for small { margin-left: 10px; opacity: .8; }
+.paths { margin: 10px 0 4px; } .paths section { margin: 8px 0; padding-left: 12px; border-left: 3px solid #b99a68; } .paths section.now { border-color: var(--red); } .paths small { margin-left: 8px; color: var(--red); font: 700 14px var(--kai); }
 details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-height: 44px; padding: .55em 0; } details.done details { margin-left: 12px; }
 
 /* 學科練習 */

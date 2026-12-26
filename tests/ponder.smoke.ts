@@ -43,7 +43,7 @@ test('沒讀完對應的故事，手札裡什麼也看不到；兩段都要讀�
   expect(pages([SONG[0]!])).toEqual([]);
   expect(ponderings(ponders, { story: { [COAL]: { ...ended, ending: null, at: 'e06' } }, flags: ['coal-stopped'] })).toEqual([]);
   expect(pages(SONG).map((p) => p.title)).toEqual(['第二句唱蘆花，還是唱銅鐘']);
-  const shown = (ids: string[]) => { const s = defaultSave(); s.progress.story = read(ids).story; return renderToStaticMarkup(createElement(Journal, { head: null, tab: 'finds', here: '', save: s, onGo: () => {}, onLead: () => {}, onAnswer: () => {}, onDictate: () => {}, onTable: () => {} })); };
+  const shown = (ids: string[]) => { const s = defaultSave(); s.progress.story = read(ids).story; return renderToStaticMarkup(createElement(Journal, { head: null, tab: 'finds', here: '', save: s, onGo: () => {}, onLead: () => {}, onAnswer: () => {}, onDictate: () => {}, onTable: () => {}, onAgain: () => {} })); };
   expect(shown([])).not.toContain('想一想');
   expect(shown(SONG)).toContain('想一想');
 });

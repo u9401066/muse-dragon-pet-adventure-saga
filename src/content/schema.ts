@@ -925,3 +925,13 @@ export const ponderFileSchema = z.object({ ponders: z.array(z.object({
 }).strict().refine((p) => p.pages.every((x, i) => !x.if === (i === p.pages.length - 1)), '只有最後一頁可以不寫 if')).min(1) }).strict();
 export type Ponder = z.infer<typeof ponderFileSchema>['ponders'][number];
 export type PonderPage = Ponder['pages'][number];
+
+/** 冒險裡的龍做過一件事以後學到的習慣（src/engine/paths.ts）。只寫牠現在怎麼做，不替孩子下評語 */
+export const habitFileSchema = z.object({ habits: z.array(z.object({
+  quest: z.string().min(1),
+  /** 走過哪一種結局，寫哪一句 */
+  after: z.record(z.string().min(1), z.string().min(1).max(60)),
+  /** 每一種都走過以後的那一句；不可以說兩件互斥的事都發生過 */
+  all: z.string().min(1).max(60),
+}).strict()).min(1) }).strict();
+export type Habit = z.infer<typeof habitFileSchema>['habits'][number];

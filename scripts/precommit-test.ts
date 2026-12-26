@@ -50,6 +50,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/content\/(narration|story|quests|schema)|src\/ui\/(saga|Tasks|StoryPanel)|tests\/saga)/, label: '主線旁白', tests: ['./tests/saga.smoke.ts'] },
   { pattern: /^(src\/content\/(story|quests|roads|schema|remark)|src\/ui\/(Entry|Retelling)|tests\/titles)/, label: '標題與日記', tests: ['./tests/titles.smoke.ts', './tests/wording.smoke.ts'] },
   { pattern: /^(src\/(content\/(ponder|schema)|engine\/(ponder|company)|save\/(book|schema|server|types)|ui\/(Ponder|thoughts|Journal|useShelf))|tests\/ponder)/, label: '想一想', tests: ['./tests/ponder.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(paths|quest|retell|ponder)|save\/|content\/(habits|schema|quests\/q)|ui\/(Paths|Tasks|StoryPanel|content))|tests\/paths)/, label: '同一件事走過的路', tests: ['./tests/paths.smoke.ts'] },
   { pattern: /^(src\/content\/|tests\/wording)/, label: '用詞與年份', tests: ['./tests/wording.smoke.ts'] },
   { pattern: /^(src\/content|assets)\//, label: '內容', tests: ['./tests/content.smoke.ts', './tests/objects.smoke.ts', './tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },

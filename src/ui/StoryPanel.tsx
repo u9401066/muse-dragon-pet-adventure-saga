@@ -261,8 +261,8 @@ export function Mend({ node, back, onDone }: { back?: React.ReactNode; node: Ext
 /** 這個結局會放進行囊的東西 */
 const gifts = (id: string, ending: string) => [...new Set(content.ending(id, ending)?.items ?? [])].flatMap((x) => itemById(x) ?? []);
 
-export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer, onBattle, onFlag, onGrade, onStop, onShut, onEnding }: {
-  story: Script; /** 這一篇有海語可以聽寫 */ hear: boolean;
+export function StoryPanel({ story, again, hear, at, until, holds, told, onAt, onAnswer, onBattle, onFlag, onGrade, onStop, onShut, onEnding }: {
+  story: Script; /** 走完以後再走一次：不再送東西 */ again?: boolean | undefined; /** 這一篇有海語可以聽寫 */ hear: boolean;
   at: string; until?: string | undefined;
   /** 旗標是否成立，分岔時查詢 */
   holds: (flag: string) => boolean;
@@ -342,9 +342,9 @@ export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer
         <Entry text={node.entry} />
         {remark && <Remark of={remark} />}
         {story.quest?.remembers && <p><b>想起來的人：{story.quest.remembers.name}</b><br />{story.quest.remembers.note}</p>}
-        {gifts(story.id, node.endingId).map((i) => <div key={i.id} className="gift"><ItemIcon item={i} alt="" /><p><b>得到{i.name}</b>{i.text}</p></div>)}
+        {!again && gifts(story.id, node.endingId).map((i) => <div key={i.id} className="gift"><ItemIcon item={i} alt="" /><p><b>得到{i.name}</b>{i.text}</p></div>)}
         {act && <p className="still"><b>還要再查</b>{act.still}</p>}
-        {cluesFrom(story.id).map((c) => <p key={c.id} className="soft">手札「線索」多了一條：{c.title}</p>)}
+        {!again && cluesFrom(story.id).map((c) => <p key={c.id} className="soft">手札「線索」多了一條：{c.title}</p>)}
         {hear && <button type="button" className="quiet" onClick={() => onEnding(node.endingId, true)}>先聽寫幾句海語</button>}
         <button type="button" className="go" onClick={() => onEnding(node.endingId, false)}>{story.quest || story.tale ? '完成' : '繼續'}</button></section>
     );

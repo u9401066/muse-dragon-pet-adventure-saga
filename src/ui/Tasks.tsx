@@ -4,6 +4,7 @@ import type { SaveData } from '../save/types.ts';
 import { boardOf, type Task } from './aims.ts';
 import { actNote, actTitle, told } from './saga.ts';
 import { chapterTitle, quests } from './content.ts';
+import { Paths } from './Paths.tsx';
 
 /** 帶路：side 是要跟著的委託，null 表示回到主線 */
 export type Lead = (task: Task, side: string | null) => void;
@@ -11,9 +12,11 @@ const titleOf = (id: string) => quests.find((q) => q.questId === id)?.title ?? c
 const Steps = ({ t }: { t: Task }) => <p className="steps" aria-label={`第 ${t.step + 1} 步，共 ${t.steps} 步`}>{Array.from({ length: t.steps }, (_, i) => <i key={i} className={i < t.step ? 'past' : i === t.step ? 'now' : ''} />)}<span>第 {t.step + 1} 步，共 {t.steps} 步</span></p>;
 const Tag = ({ t }: { t: Task }) => <span className={t.giver ? 'tag side' : 'tag'}>{t.giver ? '委託' : '主線'}</span>;
 
-export function Tasks({ save, here, onLead, reread, listen, onTable }: { save: SaveData; here: string; onLead: Lead; reread: (id: string) => ReactNode; listen: (id: string) => ReactNode; /** 回桌邊再選一樣 */ onTable: () => void }) {
+export function Tasks({ save, here, onLead, reread, listen, onTable, onAgain }: { save: SaveData; here: string; onLead: Lead; reread: (id: string) => ReactNode; listen: (id: string) => ReactNode; /** 回桌邊再選一樣 */ onTable: () => void; onAgain: (id: string) => void }) {
   const b = boardOf(save, here), { now, main } = b, past = told(save.progress);
   const lead = (t: Task) => onLead(t, t.giver ? t.id : null);
+  /** 委託可以再走一次，走完才換上新的結果。主線一幕接一幕，只能重讀 */
+  const again = (id: string) => quests.some((q) => q.questId === id && q.thread !== 'main') && <button type="button" className="quiet small" onClick={() => onAgain(id)}>{save.progress.story[id]?.again ? '接著走' : '再走一次'}</button>;
   const where = (t: Task) => `${t.zone === here ? '就在這裡' : t.place}${t.giver ? `，${t.giver}` : ''}`;
   return <>
     {now ? <article className="task following">
@@ -49,7 +52,7 @@ export function Tasks({ save, here, onLead, reread, listen, onTable }: { save: S
 
     {b.done.length > 0 && <details className="done"><summary><b>已經完成</b>　{b.done.reduce((n, z) => n + z.ids.length, 0)} 件</summary>
       {b.done.map((z) => <details key={z.zone}><summary>{z.name}　<small>委託 {z.side}／{z.all}</small></summary>
-        {z.ids.map((id) => <article key={id}><p><b>{titleOf(id)}</b></p>{reread(id)} {listen(id)}</article>)}</details>)}
+        {z.ids.map((id) => <article key={id}><p><b>{titleOf(id)}</b></p>{reread(id)} {again(id)} {listen(id)}<Paths id={id} progress={save.progress} /></article>)}</details>)}
     </details>}
     {b.ahead.length > 0 && <details className="done"><summary><b>還沒去的地方</b>　{b.ahead.length} 處</summary>
       {b.ahead.map((z) => <p key={z.id}>{z.name}{z.shut && <small className="soft">　{z.shut}</small>}</p>)}</details>}

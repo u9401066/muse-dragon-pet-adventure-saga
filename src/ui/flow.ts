@@ -14,7 +14,7 @@ export type Tune = Extract<StoryNode, { type: 'battle' }>['tune'];
 /** object：鎮上的對手；next：劇情戰勝利後的節點；script：正在走的主線或支線 */
 export type Fight = { /** 開戰前走過、還沒存的岔路；贏了才記 */ turns?: readonly string[]; foe: string; /** 劇本只替這一場改的條件 */ tune?: Tune; object: string | null; next: string | null; script: string | null; /** 正在解咒的物品 */ curse?: string; /** 心石試煉的哪一層；開戰時就定下來 */ heart?: { breath: Breath; layer: number; won: number } };
 export type Overlay =
-  | { kind: 'story'; script: string; at: string; until?: string | undefined }
+  | { kind: 'story'; script: string; at: string; until?: string | undefined; /** 走完以後再走一次：走完以前世界照舊 */ again?: true | undefined }
   | { kind: 'talk'; o: ZoneObject; line: number }
   | { kind: 'ask'; o: ZoneObject }
   | { kind: 'battle'; fight: Fight; start: Start; /** 第幾次開打，重來時整個畫面換新的 */ run: number }
