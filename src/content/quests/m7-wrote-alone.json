@@ -1,0 +1,949 @@
+{
+  "questId": "m7-wrote-alone",
+  "title": "一夜寫完二十一個名字",
+  "curriculum": [
+    "國 Ac-IV-3",
+    "英 Ae-IV-7"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "late-pear",
+  "giver": "皮亞",
+  "note": "大家為了雙胞胎誰是姊姊，吵了一個下午。你想到一個快很多的辦法：坐下來，自己寫。",
+  "needs": [
+    "done:m7-blank-slips"
+  ],
+  "cast": {
+    "pia": "皮亞",
+    "jacob": "雅各",
+    "opal": "歐珀",
+    "conrad": "康拉",
+    "molly": "茉莉",
+    "finn": "芬恩",
+    "rhodes": "羅德",
+    "bart": "巴特"
+  },
+  "beats": [
+    {
+      "object": "name-board",
+      "at": "a01",
+      "until": "b01",
+      "objective": "大家為了雙胞胎誰是姊姊吵了一個下午。去聽聽看"
+    },
+    {
+      "object": "street-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "你有一個比較快的辦法。晚上坐到桌子前面，自己寫"
+    },
+    {
+      "object": "conrad-house",
+      "at": "c01",
+      "until": "d01",
+      "objective": "天亮了，拿著你寫好的名字，去念給每一扇門聽"
+    },
+    {
+      "object": "street-table",
+      "at": "d01",
+      "objective": "桌上的單子自己站起來了。去把它攔下來"
+    }
+  ],
+  "adds": [
+    {
+      "id": "molly-pear",
+      "kind": "npc",
+      "sprite": "molly",
+      "name": "茉莉",
+      "at": [
+        14,
+        17
+      ],
+      "talk": [
+        "「從門裡出來的人，先喝溫的，不要喝燙的。他們的肚子還停在十五年前的晚上。」",
+        "「藥方抄錯一個字，會吃壞人。所以我抄完，都請病人念給我聽。」"
+      ]
+    },
+    {
+      "id": "opal-board",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "歐珀",
+      "at": [
+        9,
+        17
+      ],
+      "when": "before",
+      "talk": [
+        "「吵架可以，不要坐在我的梨子上面吵。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "pia",
+      "talk": [
+        "「椅子還是溫的。」皮亞說，「你坐了一整個晚上，對不對？現在換你站在旁邊，幫我記誰說了什麼。」"
+      ]
+    },
+    {
+      "object": "jacob-pear",
+      "talk": [
+        "「我今天早上說錯兩次。」雅各說，「你在本子上記了兩次『雅各說』，後面都沒有打叉。我看到了，謝謝你。」"
+      ]
+    },
+    {
+      "object": "street-table",
+      "talk": [
+        "桌上有二十張分開的小紙條。每一張只寫一個人，底下寫著是誰說的，留了好大一塊空白。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月二十一日，吃完午餐，皮亞說今天先挑一家最簡單的，織布的那一家。那家人每天一大早就唱歌，大家都認得，兩個小的又是雙胞胎，一次可以對兩個。",
+      "en": "On October twenty-first, Pia picks the easiest family, the weavers. Everybody knew them. And they have twins, so you could get two names at once.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "到了太陽下山，你們還在對這兩個。名字倒是有了，一個叫安妮，一個叫安琪，三個人說的都一樣。吵的是，哪一個是姊姊。",
+      "en": "The sun is going down, and you are still talking about those two. Everyone agrees on the names, Annie and Angie. But which one is the older sister?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "安妮是姊姊。安妮拿梨子，都會先挑一顆給安琪。姊姊才會這樣。",
+      "en": "Annie is the older one. When Annie picked a pear, she always gave the first one to Angie. That's what a big sister does.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "那是因為安琪會哭！安琪才是姊姊，她自己跟我說的，她說她早一刻鐘出來，早一刻鐘也是姊姊！",
+      "en": "That's because Angie cried! Angie is the older one. She told me so herself. She was born fifteen minutes earlier, and she never let you forget it!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "等一下，我想起來了，她們是同一天生的。",
+      "en": "Wait, now I remember. They were born on the same day.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "沒有人說話。過了一下，歐珀說：「雅各，雙胞胎本來就是同一天生的。」雅各拍了一下額頭，說那他想的應該是另外一家。",
+      "en": "Nobody speaks. \"Jacob,\" says Opal, \"twins usually are.\" Jacob slaps his forehead. Then it must have been some other family, he says.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "門板上，「安妮」和「安琪」已經浮出來了，深灰色的，邊邊還有一點糊。這幾天大家每天都講，六扇門上的字，一天比一天黑。只差最後那一點點。",
+      "en": "On the weavers' door you can see the two names. They are dark grey now, and a little soft at the edges. Six doors are like that. They need just a little more.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "molly",
+      "text": "（把藥箱放下）我從早上聽到現在。你們不要急，傷口長肉的時候，也是最癢的時候。",
+      "en": "(putting down her medicine box) I've been listening since this morning. Don't rush. When a cut is getting better, that's when it itches most.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "茉莉是昨天晚上跟著補給走進來的，藥箱比小龍還重。她替歐珀看過手腕，說沒事，只是十五年的梨子削得太久。",
+      "en": "Molly came in last night with a medicine box heavier than the dragon. She has looked at Opal's hand. It's fine, she says. It has only been peeling one pear for fifteen years.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "我想好了！這次不會錯。姊姊是安妮。……不對，安妮左邊有酒窩，左邊有酒窩的是妹妹。不對，那是我從對面看的，所以是右邊……",
+      "en": "I've got it this time! Annie is the older one. No, wait. Annie has a dimple on the left, and that's the younger one. But I was facing her, so it's the right...",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "門上的字跟著他的話，黑一點，淡一點，黑一點，又淡一點。你的眼睛也跟著它，看得頭都痛了。你聽見自己的聲音跑出來，比你想的還要大聲。",
+      "en": "The letters on the door go darker, then lighter, then darker, as he talks. Your head hurts from watching. Then you hear your own voice, much louder than you meant.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "「雅各，你到底記不記得？不記得就不要說！」",
+      "en": "\"Jacob, do you remember or not? If you don't, then stop talking!\"",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "路邊一下子安靜下來。雅各的嘴巴還開著。他把嘴巴閉上，把帽子拿起來，戴好，又拿下來拍了拍灰塵，才又戴好。",
+      "en": "Everything goes quiet. Jacob's mouth is still open. He shuts it. He puts on his hat, takes it off to brush away some dust, and puts it on again.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "sad",
+      "text": "……對。你說得對。我去看看羊圈的門有沒有關。",
+      "en": "Yes. You're quite right. I'll go and see if the sheep pen is shut.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "羊圈裡沒有羊。大家都知道，沒有人說。皮亞看了你一眼，把筆放下來，說今天就到這裡吧。",
+      "en": "There are no sheep. Everybody knows it, and nobody says it. Pia looks at you and puts down her pen. \"That's enough for today,\" she says.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "（小聲）木板上那張紙寫的，最底下那一條，是不是就是這個？",
+      "en": "(quietly) The paper on the board. The last rule at the bottom. Wasn't it about this?",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "那一條是雅各請你寫上去的，說錯了，不可以罵人。你說你沒有罵，你只是問他。小龍說喔。牠的「喔」拖得有一點長。",
+      "en": "Jacob was the one who asked you to write that rule. \"I didn't shout,\" you say. \"I only asked.\" The dragon says, \"Oh.\" It is rather a long \"oh.\"",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "晚上大家都睡了。你躺在毯子裡，把今天算了一遍：一個下午，六個人，兩個名字，連誰先誰後都還沒有對完。照這樣下去，二十個人要對到明年春天。",
+      "en": "At night, everyone is asleep. You lie there and do the math. One afternoon, six people, two names, and you didn't even finish. Twenty people will take until spring.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你又想到書塔那間有窗的房間。那時候你念一個字，賽勒斯抄一個字，一天可以抄好幾頁，沒有人吵架，也沒有人改口。你坐起來，穿上鞋子。",
+      "en": "Then you think of the room with the window, in the book tower. You read, and Cyrus wrote. You did pages in a day, and nobody argued. You sit up and put on your shoes.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "桌子上什麼都有。賽勒斯那張二十五行的紙，皮亞收在盒子裡的紙條，一共九十七張，還有你自己的本子。你點了一根蠟燭，把椅子拉近。",
+      "en": "Everything is on the table: Cyrus's twenty-five lines, ninety-seven notes in Pia's box, and your own notebook. You light a candle and pull up the chair.",
+      "next": "b03a"
+    },
+    "b03a": {
+      "type": "narration",
+      "text": "你先挑出三件大家吵最久的事。反正怎麼吵都沒有結果，不如現在就決定，決定了，後面就快了。",
+      "en": "First you pick the three things they argued about the longest. They'll never agree, you think. You'll just decide now, and then the rest will go fast.",
+      "next": "k1"
+    },
+    "k1": {
+      "type": "choice",
+      "prompt": "織布的那家，安妮跟安琪，誰是姊姊？",
+      "options": [
+        {
+          "text": "寫安妮。先把梨子分給人的，像姊姊",
+          "next": "k1n"
+        },
+        {
+          "text": "寫安琪。早一刻鐘出來，也是姊姊",
+          "next": "k1n"
+        }
+      ]
+    },
+    "k1n": {
+      "type": "narration",
+      "text": "你寫下去了。一個下午吵不完的事，寫字只用了三秒鐘。你把那一疊紙條推到旁邊，不用再看了。",
+      "en": "You write it. They argued all afternoon, and it takes you three seconds. You push that pile of notes away. You won't need to look at it again.",
+      "next": "k2"
+    },
+    "k2": {
+      "type": "choice",
+      "prompt": "住在學堂的兩個孩子，一個叫奧利，一個叫羅比。哪一個比較高？",
+      "options": [
+        {
+          "text": "奧利。這個名字念起來，嘴巴張得比較大",
+          "next": "k2n"
+        },
+        {
+          "text": "羅比。叫這個名字的人，好像都比較高",
+          "next": "k2n"
+        }
+      ]
+    },
+    "k2n": {
+      "type": "narration",
+      "text": "沒有一張紙條提過這件事。可是賽勒斯的單子分成高的和矮的，總要有一個人寫在前面。你替他們排好了，排得很有把握。",
+      "en": "Not one of the notes says anything about it. But on the list there is a tall one and a short one, so somebody has to go first. You choose, and you feel quite sure.",
+      "next": "k3"
+    },
+    "k3": {
+      "type": "choice",
+      "prompt": "客棧的客人，登記簿上只看得到一個「華」字的上半邊。他叫什麼？",
+      "options": [
+        {
+          "text": "華特。跟客棧的人比較配",
+          "next": "k3n"
+        },
+        {
+          "text": "華倫。聽起來走過很遠的路",
+          "next": "k3n"
+        }
+      ]
+    },
+    "k3n": {
+      "type": "narration",
+      "text": "你把這個名字念了兩遍，越念越覺得他本來就叫這個。你連他的樣子都想好了，留著鬍子，靴子是新的，說話很慢。",
+      "en": "You say the name twice. The more you say it, the more it sounds like him. You can even see him now, with a beard and new boots, talking slowly.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "兩個半小時",
+      "text": "決定完那三件，後面真的就快了。\n\n你本來只是想整理一下。\n\n你把紙條一家一家分開。陶匠家的放這裡，木桶匠家的放那裡，客棧的最多，疊起來有一根手指那麼高。你拿了一張乾淨的大紙，在最上面寫：晚梨村。字寫得很好，比平常好，大概是因為晚上很安靜，沒有人在旁邊推你的手肘。\n\n陶匠。紙條上寫著路克，四張都寫路克，你就寫路克。\n\n陶匠的女兒。有兩張寫波莉，一張寫波利，一張寫「波什麼，對不起」。你寫波莉。\n\n寫下去的時候，筆尖滑過紙，發出沙沙的聲音，那個名字就好好地待在那裡了。沒有人說不對。你往後坐一點，看了看，心裡有一塊地方鬆開了，像把一隻卡住的抽屜推了進去。\n\n你又寫了一個。\n\n木桶匠，葛萊。兒子，瑞克，也有人說瑞奇。你想了想，爸爸叫葛萊，兩個字念起來短短的，兒子叫瑞克比較像一家人。你寫瑞克。\n\n學堂的老師，蘇晴，也有人說蘇琴。晴天的晴，你喜歡這個。你自己點點頭。\n\n原來這麼簡單。\n\n你越寫越快。遇到兩種說法，你就在嘴巴裡念一念，挑順的那一個。放羊的老先生，艾佛、艾文，艾文好聽。客棧老闆的妹妹，瑪琪、瑪麗，十個人裡面有八個叫瑪麗。住店的另外一個客人，登記簿上只剩下一撇，你就從那一撇，猜出一個很像樣的名字來。\n\n蠟燭短了一半。你聽見遠遠的地方有人在敲門，三下，停一下，三下。你想，再等一下，我就快要寫到你了。\n\n寫到客棧那一家，你自己笑了一下。洛倫，瑪麗，加上兩位客人，四個名字排在一起，看起來真的很像四個人圍著一張桌子坐。你甚至聽得見他們在說話。你還在旁邊畫了一個小小的酒杯，後來覺得不夠整齊，用小刀刮掉了，刮得一點痕跡也沒有。\n\n中間小龍醒過來一次，走到桌子旁邊，把下巴放在你的腿上，看你寫。你跟牠說，再八個就好了。你跟牠說，明天早上大家起床，會嚇一跳。小龍看著那張紙。牠認得的字不多，牠看得出來那些字很漂亮。\n\n「雅各今天有沒有吃晚餐？」牠問。\n\n「有吧。」你說。你沒有抬頭。\n\n「我沒有看到他。」\n\n「再六個就好了。」\n\n牠就沒有再問了，趴在你的腳上睡著了。牠很重，也很暖，你的腳麻了，可是你沒有動，因為你正好寫到最難的那一家。\n\n坡下那一家。爸爸，沒有名字。媽媽，沒有名字。再下面是孤零零的一個「裴」字。\n\n沒有半張紙條是寫這一家的。你翻了兩遍，真的沒有。歐珀只說過那家有個小女孩，愛挑軟的梨，後來有人岔開話，就沒有說下去了。\n\n換作平常，你就會停下來了。可是你前面寫了那麼多，每一個都那麼順，你覺得這一家也應該會順。你閉上眼睛，想那間屋子的樣子。窗臺，繩子，三雙襪子，兩大一小，旁邊空著一個夾子。\n\n四個夾子！\n\n你一下子坐直了，椅子往後退，刮得好大聲。小龍的耳朵動了一下。\n\n那家有四個人。賽勒斯的單子上只有三個，他漏掉了一個，連他自己都不知道。爸爸，媽媽，一個小女孩，還有一個沒有寫到的。紙上全是「裴」，那另外一個應該也是女孩，姊妹兩個，名字的第一個字一樣，跟雙胞胎的「安」一樣。這樣就全部說得通了。\n\n你把那一家寫下來。爸爸、媽媽、兩個女兒，四個人，四個名字，整整齊齊。你還替她們排了大小。\n\n二十行，再加你自己找出來的一行。一個劃掉的地方也沒有。\n\n你吹吹墨水，看看蠟燭，才燒掉三段。茉莉教過你，這種蠟燭，一段是五十分鐘。\n\n兩個半小時。你心裡想，那個人每天晚上坐在燈下面的時候，大概就是這種感覺。你從來沒有這麼懂過他。\n\n你帶著這個念頭去睡覺，睡得很好。",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "我寫的二十一個人",
+      "text": "（大紙一張，字很整齊，沒有一個劃掉的地方。右邊的小字是第二天早上，皮亞用炭筆補的，寫著每一行是聽誰說的。）\n\n　【陶匠】路克、波莉　　　　　　路克四張，波莉兩張\n　【木桶匠】葛萊、瑞克　　　　　葛萊五張，瑞奇三張，瑞克一張\n　【放羊】艾文　　　　　　　　　艾佛兩張，艾文一張\n　【學堂】蘇晴、奧利、羅比　　　蘇晴兩張，蘇琴一張。\n　　　　　　　　　　　　　　　　誰高誰矮，沒有人說過\n　【客棧】洛倫、瑪麗，客人兩位　洛倫六張，瑪琪四張，瑪麗一張。\n　　　　　　　　　　　　　　　　兩個客人，只有登記簿\n　【織布】蓋文、莎莉、馬丁、\n　　　　　安妮、安琪　　　　　　都有三張以上。誰是姊姊，還在吵\n　【坡下】爸爸羅文、媽媽蓮達，\n　　　　　大女兒裴雅、小女兒裴琳　沒有。一張也沒有",
+      "questions": [
+        {
+          "id": "m7-wrote-alone-p1-1",
+          "level": "retrieve",
+          "prompt": "哪一家的名字，連一張紙條都沒有，全部是寫的人自己想出來的？",
+          "choices": [
+            "陶匠那一家",
+            "放羊的老先生",
+            "住在客棧的客人",
+            "坡下的那一家"
+          ],
+          "answer": 3,
+          "explanation": "坡下那一家的右邊寫著「沒有。一張也沒有」。兩個客人還有登記簿可以看，坡下的那一家，什麼來源也沒有。"
+        },
+        {
+          "id": "m7-wrote-alone-p1-2",
+          "level": "infer",
+          "prompt": "哪一個地方，最看得出寫的人沒有回頭去問別人？",
+          "choices": [
+            "瑞奇有三張，他卻挑了只有一張的瑞克",
+            "路克有四張紙條，他就照著寫了路克",
+            "他在最上面先寫了「晚梨村」三個字",
+            "他把同一家的人都放在同一行裡面"
+          ],
+          "answer": 0,
+          "explanation": "要是問了，三個人都會告訴他是瑞奇。他挑了比較順的那一個，連自己手上的紙條都沒有聽。"
+        },
+        {
+          "id": "m7-wrote-alone-p1-3",
+          "level": "evaluate",
+          "prompt": "「窗臺上有四個夾子，所以這家有四個人。這家有四個人，所以是兩個女兒。」這兩句話，哪一個評語最準？",
+          "choices": [
+            "兩句都有道理，四個人一定就是兩個女兒",
+            "前一句有東西可以看，後一句是自己加上去的",
+            "前一句是亂猜的，因為夾子不能拿來數人",
+            "兩句都沒有道理，因為襪子根本只有三雙"
+          ],
+          "answer": 1,
+          "explanation": "襪子和夾子看得到，猜四個人說得過去。可是第四個是誰，是男是女，夾子沒有說。中間少了一步，寫的人沒有發現，因為讀起來很順。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "天剛亮，你聽見桌子那邊有人叫了一聲。是茉莉。你從毯子裡爬起來，頭髮還翹著，嘴角已經先笑了。",
+      "en": "At dawn you hear Molly cry out by the table. You crawl out of your blanket with your hair standing up. You are already smiling.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "molly",
+      "expr": "surprised",
+      "text": "這是你昨天晚上寫的？全部？比我抄藥方還快！這字真好看。",
+      "en": "You wrote all this last night? You're faster than I am with my medicine notes! And your writing is lovely.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "（吹口哨）“Twenty-one names in one night!” 你昨天晚上是不是跟書塔的人換了手？",
+      "en": "(whistling) Twenty-one names in one night! Did you borrow a hand from the book tower?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "瑞克……是瑞克嗎？我怎麼記得……算了，寫得這麼漂亮，應該是我記錯。",
+      "en": "Rick? Was it Rick? I thought it was... Never mind. It looks so good on paper. I must be wrong.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你聽見了。你後來想起這一句，想了很多次。可是那天早上你只覺得高興，因為連歐珀都說，應該是她記錯。",
+      "en": "You heard her. Later, you will think about those words many times. But that morning you were only happy. Even Opal thought that she was the one who was wrong.",
+      "next": "b08a"
+    },
+    "b08a": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "（看著大紙）……好整齊。一個人寫的？",
+      "en": "(looking at the paper) Very neat. Did one person write all this?",
+      "next": "b08b"
+    },
+    "b08b": {
+      "type": "narration",
+      "text": "你說對，一個人寫的。羅德點點頭，把手伸進口袋裡摸他的石頭。他摸了一會兒，像是有一句話想不起來，後來就沒有說了。",
+      "en": "Yes, you say, one person. Rhodes nods and feels for the stones in his pocket. There seems to be something he wants to say, but he can't find it, and he lets it go.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "小龍坐在桌子底下，沒有說話。你問牠好不好看，牠說好看。你問牠怎麼了，牠說牠在等雅各，雅各的碗還在那裡。",
+      "en": "The dragon is sitting under the table, saying nothing. \"Doesn't it look good?\" you ask. It does, it says. It is waiting for Jacob. His bowl is still there.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你拿著大紙，走在最前面，後面跟了十幾個人。第一家是陶匠。你站在門口，清清楚楚地念：「路克，波莉。」",
+      "en": "You walk in front with the big paper, and a dozen people follow. The potters are first. You stand at the door and read, clearly, \"Luke. Polly.\"",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "字變黑了一點，門板動了一下，只開了一條線那麼細的縫，就停住了。門裡面有個女孩說：「嗯……是吧？你再說一次好不好？好像不太對。」",
+      "en": "The letters go darker. The door moves, and opens by the width of a thread. \"Yes... I think so,\" says a girl inside. \"Could you say it again? Something isn't quite right.\"",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你又念了一次。她說的還是那句話，好像不太對。你想，她在門裡面待太久了，自己也記不清楚。你跟大家說，等一下再回來，先去下一家。",
+      "en": "You read it again, and she says the same thing. She has been in there too long, you think. She can't remember it herself. \"We'll come back later,\" you tell everyone.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "第二家是木桶匠。你念：「葛萊，瑞克。」裡面的敲門聲停了一下，又敲了兩下，敲得很猶豫，像有人被叫錯了，不好意思說。",
+      "en": "The barrel makers are next. \"Gray. Rick,\" you read. The knocking stops. Then there are two more knocks, very unsure, as if somebody had been called the wrong name and was too polite to say so.",
+      "next": "c04a"
+    },
+    "c04a": {
+      "type": "narration",
+      "text": "第三家是學堂。你念完三個名字，還念了誰高誰矮。門後面的小孩問你：「你又沒有看過我們，你怎麼知道？」他沒有生氣，他是真的很想知道。",
+      "en": "The school is third. You read three names, and say who is tall and who is short. \"But you've never seen us,\" says a child inside. \"How do you know?\" He isn't angry. He really wants to know.",
+      "next": "c04b"
+    },
+    "c04b": {
+      "type": "narration",
+      "text": "你沒有回答。後面有人小聲問，要不要停一下，你說，先全部念完，再一起改。你的腳走得很快，好像慢下來就會聽見什麼。",
+      "en": "You don't answer. \"Shall we stop for a bit?\" someone asks. \"Let's read them all first,\" you say. Your feet are going very fast.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "等一下。剛才那個瑞克，是誰跟你說的？",
+      "en": "Wait. That name, Rick. Who told you that one?",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你說紙條上有。皮亞張開嘴，又閉起來。你已經往坡下走了。你想先念那一家，那一家是你自己找出來的，你最想念給大家聽。",
+      "en": "It was in the notes, you say. Pia opens her mouth and shuts it again. You are already walking down the hill. You want to read the last house now. You found that one all by yourself.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "康拉站在那間屋子旁邊。他每天早上都站在那裡。他看見你手上的大紙，往前走了一步，臉上的樣子，你從來沒有在他臉上看過。他在盼望。",
+      "en": "Conrad is standing near the house, as he does every morning. When he sees your paper, he takes a step forward. You have never seen his face like that. He is hoping.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你站好，念得比前面兩家都大聲：「爸爸羅文，媽媽蓮達，大女兒裴雅，小女兒裴琳。」",
+      "en": "You stand up straight and read, louder than before. \"Father, Rowan. Mother, Linda. Older daughter, Paya. Younger daughter, Perlin.\"",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "門沒有動。門上那個很淡的「裴」字先不見了。接著是門把，門框，窗臺上的襪子，一雙，兩雙，三雙。空著的夾子也沒有了。整面牆白得像一張紙。",
+      "en": "The door doesn't move. First the pale word on it goes out. Then the handle, and the frame, and the socks, one pair after another. The whole wall turns as white as paper.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "門後面本來有腳步聲，很輕，是小孩子光腳跑來跑去的聲音。你到這時候才知道自己一直聽得見它，因為它停了。",
+      "en": "There had been a sound inside, very light, a child running about without any shoes on. You notice it now, because it has stopped.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "surprised",
+      "text": "（從坡上跑下來）上面的門也退了！放羊的、客棧的、學堂的，全部都退回去了！字快要看不見了！",
+      "en": "(running down the hill) The other doors are fading, too! The shepherd's, the inn, the school, all of them! You can hardly see the letters!",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "你手裡還拿著那張紙。它很漂亮，一個劃掉的地方也沒有。你一行一行看下去，你不知道是哪裡錯了。",
+      "en": "The paper is still in your hand. It is beautiful, and not one word is crossed out. You go down it line by line. You don't know which line is wrong.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "「哪裡寫錯了？」你問，「是哪一個？你們跟我說，我馬上改。」皮亞搖頭，她不知道。歐珀也不知道。沒有人知道那一家到底有誰。",
+      "en": "\"Which one is it?\" you ask. \"Tell me, and I'll change it.\" Pia shakes her head. Opal doesn't know, either. Nobody knows who really lived there.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "你轉過頭去看康拉。他整個人都白了，嘴唇在動，沒有聲音。他看著那面沒有門的牆，看了一會兒，低下頭，從大家中間走開了。",
+      "en": "You turn to Conrad. His face is white. His lips are moving, but nothing comes out. He looks at the wall where the door was. Then he looks down, and walks away through the crowd.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "branch",
+      "if": {
+        "flag": "asked-conrad"
+      },
+      "then": "c16",
+      "else": "c17"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "你想起來了。他問過你，可不可以過幾天再問他一次，你說好，還在本子上畫了一個圈。昨天晚上，那個本子就放在你手邊，你沒有翻到那一頁。",
+      "en": "Then you remember. \"Could you ask me again in a few days?\" he said, and you made a note of it. That book was right beside your hand last night. You never turned to that page.",
+      "next": "c18"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "你想起來了。他說過，他以前喝的梨子湯不放糖。小龍說過，他跟那間屋子是一樣的味道。你全部都聽見了，昨天晚上，你一個也沒有想起來。",
+      "en": "Then you remember. He told you about the pear soup without sugar. The dragon told you he smelled like that house. You heard it all, and last night you didn't think of any of it.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "你看桌子！桌子上的紙站起來了！",
+      "en": "Look at the table! The papers are getting up!",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "康拉捆好的那疊單子，從桌上立了起來。兩個結自己鬆開，紙一張接一張貼上去，貼成一個比房子還高的東西，手上拿著一顆大印。",
+      "en": "Conrad's papers are standing up by themselves. The knots come undone. Page sticks to page until something taller than a house is there, with a huge stamp in its hand.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "牠先看見你的大紙，看了看，好像很滿意。然後牠看見桌上皮亞的紙條，九十七張，每一張都有空白。牠舉起大印，一張一張蓋過去：從缺，從缺，從缺。",
+      "en": "It looks at your big paper and seems pleased. Then it sees Pia's ninety-seven notes, all full of empty spaces. Down comes the stamp. \"None. None. None.\"",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "那些還沒有寫完！我們還在問！你不可以蓋！",
+      "en": "Those aren't finished! We're still asking people! You can't stamp them!",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "蓋到的紙條，字一沾到印泥就淡了。你撲過去壓住剩下的，壓在肚子底下。大印停在你的頭上面，牠在找你身上有沒有空的格子。",
+      "en": "Wherever the stamp comes down, the words fade. You throw yourself on top of the rest of the notes. The stamp stops above your head, looking for an empty space on you.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "（擋在你前面）牠看不得空格！你昨天晚上也看不得。你想想看，你坐在那裡的時候，要有人跟你說哪一句話，你才會停下來？",
+      "en": "(stepping in front of you) It can't bear an empty space! Last night, neither could you. Think! What would have made you stop writing?",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "你想到坡下那一家，那兩行空著的底線。要是昨天晚上有人把手放在那上面，說這一格不是你的，說它在等一個人回來，自己寫。",
+      "en": "You think of the lowest house, and those empty lines. What if someone had put a hand there and said, \"This one isn't yours. It's waiting for somebody to come home and fill it in.\"",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "那句話從你心裡很慢地浮上來。你握緊心石，抬起頭，對著那顆大印站了起來。",
+      "en": "The words come up slowly inside you. You hold your heart stone tight. You stand up and face the stamp.",
+      "next": "bt"
+    },
+    "bt": {
+      "type": "battle",
+      "foe": "absent-slip",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "大印掉在地上，變成一塊普通的木頭。貼在一起的紙散開來，飄得滿地都是，正面的字全都褪掉了，兩面都是空白的。",
+      "en": "The stamp drops, and it is only a block of wood. The papers come apart and float down all over the road. Their printed words are gone. Both sides are blank.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "你跪在地上撿。撿到第三張，你看不清楚了，紙上掉了一滴水，又一滴。你用袖子去擦，越擦越溼，你就不擦了，坐在路中間哭。",
+      "en": "You kneel down to pick them up. At the third one, you can't see very well. A drop falls on the paper, and then another. You sit down in the middle of the road and cry.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "沒有人叫你不要哭。小龍走過來，把整個身體靠在你旁邊，靠得很緊。牠看著地上的紙，再看看你，好像在想一件很大的事。牠沒有告訴你那是什麼。",
+      "en": "Nobody tells you to stop. The dragon comes and leans against you, hard. It looks at the papers, and then at you. It seems to be thinking about something very big. It doesn't say what.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "有一頂帽子伸到你面前，裡面裝了十幾張撿好的紙。你抬起頭，是雅各。他蹲在那裡，膝蓋喀喀響。",
+      "en": "A hat appears in front of you. It is full of papers that somebody has picked up. You look up, and it is Jacob, down on his noisy old knees.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "我昨天晚上在羊圈裡坐到很晚。……你要不要聽？聽完再決定，我是不是應該不要說話。",
+      "en": "I sat in the sheep pen until late last night. Would you like to hear what I was thinking? Then you can decide if I should stop talking.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "雅各每天晚上念隔壁的名字",
+      "text": "你是雅各。天亮的那天早上，你坐在梨坡關裡面的地上，手裡還拿著一根鋸子。\n\n你家九個人，都在旁邊。阿公在，曾孫也在，一個也沒有少。有人來問你有沒有受傷，你說沒有，你說我好得很，你還去拍拍石頭上一個瘦瘦的男孩，跟他說不要急，你們家的人等一下就來了。\n\n等到太陽很高了，你才想到一件事。\n\n你想問隔壁的來了沒有。你家隔壁，織布的，那個一大早就唱歌的，你跟他為了一棵梨樹吵過三年，吵到後來一起去書塔蓋手印。那棵樹後來長得很好，你們兩家一人摘一半，連掉在路中間的也要對半切。你要問他來了沒有，你張開嘴巴，叫不出來。\n\n他叫什麼？\n\n你前一天還隔著籬笆罵過他。你昨天罵他的時候，明明有叫名字。\n\n你站起來，走到大門那裡。門關著，五個大人靠在門上，誰也沒有說話，其中一個手裡握著一枝斷掉的筆。你想請他們把門打開，你不知道要怎麼跟他們說，你要找的是誰。\n\n後來你們一家搬到都城南邊。別人問你從哪裡來，你說東邊。東邊哪裡？你說，有梨子的地方。人家就點點頭，走開了。\n\n你發現它一天少一點。先是名字。再來是他們有幾個小孩。再來是他們的門朝哪一邊開。你的兒子說，爸，不要想了，頭會痛。\n\n你有一次真的試過不要想。那三天你睡得很好，吃得也多。第四天早上，你太太問你院子裡那棵樹是什麼樹，你看了半天，說不出是梨樹。\n\n你也試過寫下來。你寫了滿滿一張，摺好，壓在枕頭底下，心想這樣就不會丟了。過了一個冬天拿出來看，紙上只剩下一個「梨」字。全城只有你一個人記得的事，紙也留不住。\n\n你沒有跟他們說，你想了一個辦法。\n\n每天晚上，你等大家都睡了，走到外面，對著牆壁，把記得的說一遍。隔壁的，織布，會唱歌。再過去，做碗的，鼻子有泥。坡上，養羊，狗瘸了一條腿，左邊，還是右邊？你就都說。左邊。右邊。先說出來再講。你怕的是，有一天晚上你走到外面，站在牆壁前面，一句話也沒有。\n\n說錯了怎麼辦？你有想過。說錯了，明天再說一次就好，說不定明天就對了。可是要是因為怕錯，今天不說，明天就連錯的也沒有了。\n\n十五年，每天晚上，對著那面牆壁說。牆壁從來沒有跟你說過，雅各，這個不對。你自己也聽得出來，每一年都有幾句跟去年不一樣，可是哪一年的才對，你沒有人可以問。\n\n上個月有人說，梨坡關開了，記得晚梨村的人請過去。你走了六天，一進營地，就聽見皮亞在講梨車的事，你站在帳篷中間哭起來，把人家晾的衣服都拉下來了。\n\n到這裡以後，你每天下午跟大家坐在路邊，你說左邊，歐珀說右邊，你說不對，是左邊，皮亞說你們兩個都錯了，是後面那條腿。你高興得要命，你十五年沒有這麼高興過。終於有人跟你說，雅各，不對。\n\n昨天晚上你坐在羊圈裡，把欄杆上的鈴鐺數了一遍，六個。你想，那個孩子說得也對，我說錯那麼多，會害門上的字變淡。那我以後就不要說了吧。\n\n你坐了很久。月亮從棚子的破洞照進來，照在空空的乾草上。你想，不說也好，不說就可以早一點睡，你這個年紀，也應該早一點睡。\n\n然後你習慣了，就小聲地說起來。隔壁的，織布，會唱歌……\n\n旁邊有人咳了一聲。是羅德元帥，他睡不著，在數屋子。他在你旁邊坐下，聽你說，聽了半個晚上。他手上拿著幾顆石頭，你每說一個人，他就摸一顆。你說完了，他說，請你再講一次，我剛才忘了。\n\n你就又講了一次。",
+      "next": "d12a"
+    },
+    "d12a": {
+      "type": "narration",
+      "text": "雅各講完了，自己拍拍膝蓋上的草。你沒有馬上說話。你想到那張漂亮的大紙，上面有二十一個人，沒有一個地方寫著，這是雅各對著牆壁說了十五年，才留下來的。",
+      "en": "Jacob brushes the grass off his knees. You can't speak at once. You think of your beautiful page. Nowhere on it did you write that Jacob had kept these people alive, telling a wall about them every night for fifteen years.",
+      "next": "c2"
+    },
+    "c2": {
+      "type": "choice",
+      "prompt": "你有好多話想說，都擠在喉嚨裡。你先說哪一句？",
+      "options": [
+        {
+          "text": "「對不起，我罵了你。」",
+          "next": "d13"
+        },
+        {
+          "text": "「我昨天晚上，應該要來問你的。」",
+          "next": "d14"
+        }
+      ]
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "smile",
+      "text": "嗯。……你罵得滿大聲的，我嚇了一跳。好了，我聽到了。你把帽子還我，頭會冷。",
+      "en": "Mm. It was rather loud. It made me jump. All right, I heard you. Now give me back my hat. My head's getting cold.",
+      "next": "d15"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "smile",
+      "text": "你要是來問，我會告訴你三個不一樣的，說不定四個。……可是你就會知道，那一家要等一下再寫。下次來問我。我睡得很少。",
+      "en": "If you had, I'd have told you three different things. But then you'd have known that house had to wait. Next time, come and ask. I don't sleep much.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "皮亞沒有罵你。她把蓋壞的紙條一張一張撿回來，看不清楚的那些，她去找當初寫的人，一個一個，從頭再問一次。",
+      "en": "Pia doesn't shout at you. She gathers up the spoiled notes. For every one she can't read, she goes back to the person who wrote it, and asks them all over again.",
+      "next": "p2"
+    },
+    "p2": {
+      "type": "passage",
+      "title": "Finn's Log（芬恩的航海日記）",
+      "text": "（芬恩每天都寫日記，用海語寫。他說這一頁可以給你看。）\n\nOct. 22. Wind: none. White: very close.\n\nMy friend wrote twenty-one names last night, all alone. I whistled. \"Great!\" I said.\n\nI read the paper before breakfast. I saw \"Rick.\" I know the boy is Ricky. Pia told me three times. But the page was so clean, and my friend looked so happy. So I said nothing.\n\nNow six doors are white again.\n\nMy friend thinks, \"It was my mistake.\" Yes, it was. But a ship has more than one pair of eyes. Mine were open, and my mouth was shut.\n\nTomorrow I will not whistle. I will ask, \"Who told you that?\"",
+      "glossary": [
+        {
+          "word": "whistled",
+          "meaning": "吹了口哨"
+        },
+        {
+          "word": "breakfast",
+          "meaning": "早餐"
+        },
+        {
+          "word": "mistake",
+          "meaning": "錯誤，做錯的事"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-wrote-alone-p2-1",
+          "level": "retrieve",
+          "prompt": "What did Finn see on the paper before breakfast?",
+          "choices": [
+            "Pia's drawing of a ship",
+            "\"Rick,\" but the boy's name is Ricky",
+            "His own name in the wrong place",
+            "A page with many words crossed out"
+          ],
+          "answer": 1,
+          "explanation": "他寫 I saw \"Rick.\" I know the boy is Ricky. 他那時候就看出來了。"
+        },
+        {
+          "id": "m7-wrote-alone-p2-2",
+          "level": "infer",
+          "prompt": "Why did Finn say nothing about it?",
+          "choices": [
+            "He could not read the names on the page",
+            "He was angry because nobody asked for his help",
+            "He wanted the doors to turn white again",
+            "The page looked clean, and his friend was happy"
+          ],
+          "answer": 3,
+          "explanation": "句子裡用 so 接起來：the page was so clean, and my friend looked so happy. So I said nothing. 他不想掃朋友的興。"
+        },
+        {
+          "id": "m7-wrote-alone-p2-3",
+          "level": "interpret",
+          "prompt": "How does Finn feel when he writes this page?",
+          "choices": [
+            "He is proud that he can whistle so well",
+            "He thinks it is only his friend's fault",
+            "He thinks part of the mistake is his, too",
+            "He does not care about the six doors"
+          ],
+          "answer": 2,
+          "explanation": "他寫 Mine were open, and my mouth was shut. 眼睛看見了，嘴巴沒有說。他沒有把錯全部推給你，也算了自己一份。"
+        }
+      ],
+      "next": "p3"
+    },
+    "p3": {
+      "type": "narration",
+      "text": "英文那一頁，你看了兩次。你本來以為，整個村子只有你一個人覺得難過。原來芬恩從早上就開始難過了，比你還早。",
+      "en": "You read the page twice. You thought you were the only one in the village who felt bad. But Finn has felt bad since before breakfast.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "你把日記還給芬恩。你們兩個坐在路邊，誰也沒有說話，後來他遞給你半顆梨。他說這一顆他昨天放到天黑，已經不硬了。",
+      "en": "You give the book back to Finn. You sit by the road together and say nothing. After a while he hands you half a pear. He left it until dark last night, so it isn't hard now.",
+      "next": "d16a"
+    },
+    "d16a": {
+      "type": "line",
+      "speaker": "molly",
+      "text": "我早上說你抄得比我快，我自己說完也覺得怪怪的。我抄藥方很慢，抄完還要念給病人聽。",
+      "en": "This morning I said you were faster than me. Afterwards I felt strange about it. I copy my notes very slowly. Then I read them aloud to the patient.",
+      "next": "d16b"
+    },
+    "d16b": {
+      "type": "line",
+      "speaker": "molly",
+      "text": "有一次我寫「一天兩次」，那個病人說，可是妳上次跟我說三次。我那時候好累，差一點就回他，照紙上寫的吃。……結果是我寫錯了。",
+      "en": "Once I wrote \"twice a day,\" and the patient said, \"But you told me three times.\" I was so tired. I almost told him to do what the paper said. The paper was wrong.",
+      "next": "d16c"
+    },
+    "d16c": {
+      "type": "narration",
+      "text": "茉莉沒有說沒關係。她把你被蠟燭油燙到的手指拉過去，擦了藥，擦得有一點用力。你這才知道自己昨天晚上燙到了。",
+      "en": "Molly doesn't tell you it's all right. She takes your finger and puts something on it, not very gently. You didn't know until then that the candle had burned you.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "昨天晚上我巡到這裡，看見你的蠟燭。我站在那邊看了一會兒，我想，他在用功，不要吵他。……我也應該走過來問一句的。",
+      "en": "I passed by last night and saw your candle. I stood over there and watched. \"He's working hard,\" I thought. \"I won't bother him.\" I should have come over and asked.",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "你跟她說，寫到最後的時候，你很快樂，一個人，一枝筆，誰也不會說不對。你說你忽然知道賽勒斯為什麼一直坐在那裡，不起來。",
+      "en": "You tell her the truth. At the end you were happy. There was only you and the pen, and nobody to say no. Now you know why Cyrus stays in that chair.",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "嗯。……那你比他多做了一件事。你站起來了。",
+      "en": "Mm. Then you've done one thing that he hasn't. You got up.",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "（把石頭從一隻手換到另一隻手）還有二十個。……慢慢數，不要緊。數錯了，就再數。",
+      "en": "(moving stones from one hand to the other) Still twenty. Count slowly. It doesn't matter if you get it wrong. You just count again.",
+      "next": "d20f"
+    },
+    "d20f": {
+      "type": "narration",
+      "text": "下午，你跟皮亞一家一家走回去。你站在陶匠的門口，不知道要怎麼開始。你說：「對不起，昨天的名字，是我自己寫的。我沒有問過妳。」",
+      "en": "In the afternoon you and Pia go back to every door. At the potters' you don't know how to begin. \"I'm sorry,\" you say. \"I made those names up from the notes. I never asked you.\"",
+      "next": "d20g"
+    },
+    "d20g": {
+      "type": "narration",
+      "text": "門後面安靜了一下。那個女孩說：「那你現在問啊。」",
+      "en": "It is quiet behind the door for a moment. \"Well, ask me now,\" says the girl.",
+      "next": "d20h"
+    },
+    "d20h": {
+      "type": "narration",
+      "text": "她記得的事好多。她說她爸爸捏碗的時候會哼一聲，鼻子上永遠有泥，客人都叫他「老路」。她說她自己最討厭洗筆，還有，有一個人每次來買碗，都故意挑最歪的那一個。",
+      "en": "She remembers so much. Her father grunts when he makes a bowl. He always has clay on his nose. She hates washing brushes. And there was somebody who always picked the most crooked bowl on purpose.",
+      "next": "d20i"
+    },
+    "d20i": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "excited",
+      "text": "那是我！是我！我家到現在還有七個！妳是波莉！妳把第一個歪碗送給我的時候，說這個不要錢，因為它會滾！",
+      "en": "That was me! I've still got seven of them! You're Polly! You gave me the first one for nothing, because it wouldn't stop rolling away!",
+      "next": "d20j"
+    },
+    "d20j": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "波莉！對，波莉，袖子捲到這裡的波莉！",
+      "en": "Polly! Yes, Polly, with your sleeves rolled up to here!",
+      "next": "d20k"
+    },
+    "d20k": {
+      "type": "narration",
+      "text": "門板上，「波莉」兩個字黑了，黑得很慢，這一次沒有再淡。門還沒有開，她爸爸的名字還差一個人說。可是門縫底下伸出一隻沾滿泥巴的手，拍了拍你的鞋子。",
+      "en": "The word on the door turns black, very slowly, and this time it stays. The door isn't open yet. Her father's name still needs one more voice. But a muddy hand comes out under the door and pats your shoe.",
+      "next": "d20l"
+    },
+    "d20l": {
+      "type": "narration",
+      "text": "你在本子上寫：波莉。底下寫，雅各說，皮亞說。再底下，你留了一塊空白，等她出來，自己看看對不對。",
+      "en": "In your notebook you write \"Polly.\" Under it you write, \"Jacob said so. Pia said so.\" And under that you leave a space, so that she can come out and check it herself.",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "你重新拿一張紙，把今天早上的事從頭排一次，釘在木板上。哪一步走錯了，要讓後面的人看得見。",
+      "items": [
+        "大家吵不出結果，我嫌太慢，罵了雅各",
+        "晚上我一個人坐下來，把紙條分成八堆",
+        "有兩種說法的，我挑念起來比較順的",
+        "坡下那一家沒有紙條，我自己想了四個",
+        "早上歐珀覺得怪怪的，我沒有停下來問",
+        "我念給門聽，坡下的門白了，別的也退了"
+      ],
+      "hint": "先是吵架，才有晚上的事。早上的事，也有先後。",
+      "explanation": "你本來想在「罵了雅各」後面畫一個圈，後來六句都畫了。這張紙釘在大紙的旁邊，走過去的人都會停下來看。歐珀看完，回去把「瑞奇」兩個字寫得很大，貼在上面。",
+      "next": "d20a"
+    },
+    "d20a": {
+      "type": "narration",
+      "text": "巴特煮好湯，把碗照每個人坐的位子排好。輪到雅各，缺一角的那個碗，他裝得特別滿，還多放一塊沒有煮爛的梨。",
+      "en": "Bart has made soup. He puts each bowl at its own place. Jacob's is the chipped one. Bart fills it to the top, and adds an extra piece of pear.",
+      "next": "d20b"
+    },
+    "d20b": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "（小聲跟你說）昨天晚上我也看見他沒來吃。我想，他大概不餓。……下次我們兩個，誰先看見，誰就去叫他，好不好？",
+      "en": "(quietly, to you) I saw that he didn't come to dinner last night. I thought he wasn't hungry. Next time, whoever sees it first goes to get him. All right?",
+      "next": "d20c"
+    },
+    "d20c": {
+      "type": "narration",
+      "text": "你端著那碗湯，走到羊圈去。雅各正在擦欄杆上的鈴鐺，一個一個擦。他說，等羊回來的時候，看見鈴鐺亮亮的，會知道有人在等。",
+      "en": "You carry the bowl to the sheep pen. Jacob is cleaning the bells on the fence, one by one. When the sheep come home and see them shining, he says, they'll know that someone waited.",
+      "next": "d20d"
+    },
+    "d20d": {
+      "type": "narration",
+      "text": "第三個鈴鐺的背面，有人用釘子刻過東西，看是看不見了。雅各閉上眼睛，用大拇指去摸那幾道凹痕，摸了兩遍，說：「艾、佛。」他自己嚇了一跳。",
+      "en": "Somebody once scratched something on the back of the third bell. You can't see it any more. Jacob shuts his eyes and feels it with his thumb, twice. \"I... vor,\" he says, and he jumps at his own voice.",
+      "next": "d20e"
+    },
+    "d20e": {
+      "type": "line",
+      "speaker": "jacob",
+      "expr": "excited",
+      "text": "艾佛！是艾佛！不是艾文！……你快記下來。不要寫雅各說的，要寫鈴鐺說的，鈴鐺比我可靠！",
+      "en": "Ivor! It's Ivor, not Ivan! Quick, write it down! But don't write that Jacob said it. Write that the bell said it. The bell remembers better than I do!",
+      "next": "d21"
+    },
+    "d21": {
+      "type": "narration",
+      "text": "太陽下山，大家又坐到桌子旁邊。你走到你的椅子前面，把它拉出來，轉過去，對著皮亞。",
+      "en": "The sun is going down, and people gather at the table again. You pull out your chair and turn it around, toward Pia.",
+      "next": "d22"
+    },
+    "d22": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "給我坐？可是你的字比較好看！我寫字會擠到隔壁去！",
+      "en": "For me? But your writing is much better! Mine always runs into the next line!",
+      "next": "d23"
+    },
+    "d23": {
+      "type": "narration",
+      "text": "你說就是要會擠到隔壁去的。她大笑起來，一屁股坐下去，椅子叫了一聲。你站到她旁邊，拿出本子，在每一句話前面，先寫下是誰說的。",
+      "en": "That's just what we need, you say. She laughs and sits down so hard that the chair squeaks. You stand beside her. Before every sentence you write down who said it.",
+      "next": "d24"
+    },
+    "d24": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "（舉手）那個，雙胞胎。我今天沒有想起來誰是姊姊。我只想起來，她們兩個自己也常常吵這個。……這樣算不算有說？",
+      "en": "(raising his hand) About the twins. I still can't remember which one is older. But I do remember that they used to argue about it all the time. Does that count?",
+      "next": "d25"
+    },
+    "d25": {
+      "type": "narration",
+      "text": "皮亞說算。你在鈴鐺那一句底下寫：「雅各說，她們自己也在吵。」織布那家的門上，剛剛退掉的兩個名字，從很淺的灰裡，又浮起來一點點。",
+      "en": "\"It counts,\" says Pia. You write it down: \"Jacob says they argued about it, too.\" On the weavers' door, out of the palest grey, two names come up again, just a little.",
+      "next": "d26"
+    },
+    "d26": {
+      "type": "narration",
+      "text": "只有坡下的那一面牆，還是白的。天黑以後你走過去，看見康拉坐在路邊，手上拿著一張空白的單子，正面翻到背面，背面又翻到正面。",
+      "en": "Only the wall at the bottom of the hill is still white. After dark you walk down there. Conrad is sitting by the road, turning a blank paper over and over in his hands.",
+      "next": "d26a"
+    },
+    "d26a": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "四十三張，我都撿回來了。上面的簽名，也全部褪掉了。……我、我記得每一戶住在哪裡。",
+      "en": "I picked up all forty-three papers. The names they signed are gone, too. But I remember where every one of those houses is.",
+      "next": "d26b"
+    },
+    "d26b": {
+      "type": "narration",
+      "text": "你以為他在難過。可是他把那張紙翻過來，又翻過去，說得很慢，像在算一題他沒有算過的題目。",
+      "en": "You think he is sad. But he turns the paper over and over, and talks slowly, as if he is doing a sum he has never tried before.",
+      "next": "d26c"
+    },
+    "d26c": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "沒有簽名，就是還沒有簽。還沒有簽，書塔就應該再去問一次。……這是老師自己定的規矩。",
+      "en": "If there is no name on it, then nobody has signed. And if nobody has signed, we have to go and ask again. That is my teacher's own rule.",
+      "next": "d27"
+    },
+    "d27": {
+      "type": "narration",
+      "text": "你在他旁邊坐了一下。你想跟他說對不起，可是你還不知道，你對不起他的是什麼。他也沒有告訴你。兩個人就看著那面牆，看到露水下來。",
+      "en": "You sit down beside him. You want to say you are sorry. But you don't yet know what for, and he doesn't tell you. The two of you look at the wall until the grass is wet.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "chair-for-pia",
+      "title": "椅子讓給皮亞坐",
+      "entry": "我一個晚上寫了二十一個名字，沒有一個劃掉。坡下那一家，窗臺上有四個夾子，我就寫成爸爸、媽媽和兩個女兒。那扇門整面白了，別的六扇也退回去。歐珀明明覺得怪怪的，芬恩也看見了，可是我的字太漂亮，沒有人敢說。椅子我讓給皮亞坐。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}

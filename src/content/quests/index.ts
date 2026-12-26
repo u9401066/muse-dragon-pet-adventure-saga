@@ -125,15 +125,31 @@ import m6ThreeKeys from './m6-three-keys.json';
 import m6TwelveYears from './m6-twelve-years.json';
 import m6TwoFewer from './m6-two-fewer.json';
 import m6WhoCried from './m6-who-cried.json';
+import m7BedsAndBoats from './m7-beds-and-boats.json';
+import m7BeforeDaybreak from './m7-before-daybreak.json';
+import m7BlankSlips from './m7-blank-slips.json';
+import m7BlueDoor from './m7-blue-door.json';
+import m7BootCircles from './m7-boot-circles.json';
 import m7CloseFromOutside from './m7-close-from-outside.json';
+import m7CountYourselves from './m7-count-yourselves.json';
 import m7EmptySeat from './m7-empty-seat.json';
+import m7FiveDoors from './m7-five-doors.json';
+import m7FogBellSilent from './m7-fog-bell-silent.json';
+import m7HalfName from './m7-half-name.json';
+import m7LampLog from './m7-lamp-log.json';
 import m7LastShift from './m7-last-shift.json';
+import m7LateFerry from './m7-late-ferry.json';
+import m7LittleBoats from './m7-little-boats.json';
 import m7NamesOnDoor from './m7-names-on-door.json';
 import m7NineOclock from './m7-nine-oclock.json';
 import m7OpenGranary from './m7-open-granary.json';
 import m7PickUpThePen from './m7-pick-up-the-pen.json';
+import m7ReadDoors from './m7-read-doors.json';
+import m7ReadTheRoad from './m7-read-the-road.json';
+import m7RiverRegister from './m7-river-register.json';
 import m7RoadSignsBack from './m7-road-signs-back.json';
 import m7WhoMissedIt from './m7-who-missed-it.json';
+import m7WroteAlone from './m7-wrote-alone.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
@@ -450,15 +466,31 @@ export const files: readonly unknown[] = [
   m6TwelveYears,
   m6TwoFewer,
   m6WhoCried,
+  m7BedsAndBoats,
+  m7BeforeDaybreak,
+  m7BlankSlips,
+  m7BlueDoor,
+  m7BootCircles,
   m7CloseFromOutside,
+  m7CountYourselves,
   m7EmptySeat,
+  m7FiveDoors,
+  m7FogBellSilent,
+  m7HalfName,
+  m7LampLog,
   m7LastShift,
+  m7LateFerry,
+  m7LittleBoats,
   m7NamesOnDoor,
   m7NineOclock,
   m7OpenGranary,
   m7PickUpThePen,
+  m7ReadDoors,
+  m7ReadTheRoad,
+  m7RiverRegister,
   m7RoadSignsBack,
   m7WhoMissedIt,
+  m7WroteAlone,
   q3AfraidOfDark,
   q3AhoyDownstream,
   q3AlwaysEast,

@@ -49,6 +49,9 @@ if(await p.getByRole('button',{name:'翻開新的一本'}).count())await p.getBy
 await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'翻開第一頁'}).click();await p.getByRole('button',{name:'略過'}).click();await p.waitForTimeout(3000);
 // VOLUME=4：前面幾卷當作讀完，從這一卷開始（四、六年級與國一不能直接從新存檔開始）
 if(process.env.VOLUME){const v=+process.env.VOLUME,d=await save();for(const s of[...stories,...quests.filter(q=>q.thread==='main')]){const id=s.chapterId??s.questId,z=zones.find(z=>z.id===s.zone||z.story===id);if(!z||(z.home?/^m[4-7]-/.test(id)&&+id[1]>=v:z.grade>=v))continue;const e=Object.entries(s.nodes).find(([,n])=>n.type==='ending');if(e)d.progress.story[id]={beat:(s.beats??z.beats).length,at:null,ending:e[0],turns:[]}}
+ // AFTER=m6-three-keys：這一卷裡，這一幕以前的主線也當作讀完
+ const main=[...stories,...quests.filter(q=>q.thread==='main')],idOf=s=>s.chapterId??s.questId;for(let at=[process.env.AFTER].filter(Boolean);at.length;){const id=at.pop(),s=main.find(s=>idOf(s)===id);if(!s||d.progress.story[id]?.ending)continue;const z=zones.find(z=>z.id===s.zone||z.story===id),e=Object.entries(s.nodes).find(([,n])=>n.type==='ending');d.progress.story[id]={beat:(s.beats??z.beats).length,at:null,ending:e[0],turns:[]};for(const n of s.needs??[])if(n.startsWith('done:'))at.push(n.split(':')[1]);if(s.chapterId&&z.after)at.push(z.after)}
+ for(const m of(process.env.PASSED??'').split(',').filter(Boolean))d.progress.flags.push(`part-${m}-read-${v}`);
  d.player.grade=v;for(let g=3;g<v;g++)for(const m of['one','two','three'])d.progress.flags.push(`part-${m}-read-${g}`);d.progress.flags.push('volume-'+v);await p.goto('about:blank');await p.goto(process.env.GAME);await p.evaluate(d=>localStorage.setItem('dragon-book-1',JSON.stringify(d)),d);await p.reload();await p.waitForTimeout(1500);await s()}
 const UNTIL='第'+['一','二','三'][+(process.env.PART||2)-1]+'部';
 let steps=0,follow=0,stuck=0,prev='',t0=Date.now();
@@ -68,7 +71,7 @@ for(;steps<1200;steps++){
   await p.getByRole('button',{name:/手札/}).click();await p.waitForTimeout(400);const rr=p.getByRole('button',{name:'從頭重讀'}),many=await rr.count();let sum=0;for(let i=0;i<many;i++){await rr.nth(i).click();await p.waitForTimeout(150);sum+=(await T('.retell')).length;await p.locator('.retell .go').click();await p.waitForTimeout(100)}await s();console.log('  手札可重讀',many,'篇，共',sum,'字');await p.getByRole('button',{name:'闔上',exact:true}).click();await p.waitForTimeout(300);
   await p.getByRole('button',{name:'離開'}).click();await p.waitForTimeout(2500);continue}
  const g=p.getByRole('button',{name:'帶路'});
- if(await g.count()){await g.click();for(let w=0;w<90;w++){await p.waitForTimeout(250);if(!(await p.getByRole('button',{name:'停下'}).count()))break}await p.waitForTimeout(250);
+ if(await g.count()){if(!await g.click({timeout:4000}).then(()=>1,()=>0)){console.log('  帶路按不到，再試一次');await s();continue}for(let w=0;w<90;w++){await p.waitForTimeout(250);if(!(await p.getByRole('button',{name:'停下'}).count()))break}await p.waitForTimeout(250);
   const a=await T('.act:not(.up)');if(!a){console.log('帶路後沒有按鈕');await s();continue}
   await p.locator('.act:not(.up)').click();await p.waitForTimeout(/說話|查看|打開|靠近/.test(a)?350:1500);follow++;
   if(await p.locator('.sheet.low, .bubble.compact').count()&&!(await p.locator('.hud').count())&&/靠近/.test(a)){console.log('帶路帶到失名者',a)}

@@ -143,6 +143,10 @@ export const routes: Rule[] = [
     'paper-under-door':['letters','你去年沒有投進木箱，直接把紙推進了門縫。她撿起來了，現在拿它當書籤。'],
     'question-in-the-book':['book','你去年的問題沒有投進木箱，是夾在席恩的抄本裡。她讀到了，現在拿它當書籤。'],
   }},
+  { id:'long-dark', from:'m5-how-long-dark', to:'greyford', object:'lamp-tower', endings:{
+    'signed-his-name':['light','燈臺門邊釘著哈維船長寫的紙：「I counted seven.」我數到七。下面有一行新的字：「我在岸上，也數到七。尼可。」'],
+    'count-it-yourself':['light','回頭礁那張紙抄了一份，釘在燈臺門邊。No 的後面有七個點，每一個都被人用手指按過。'],
+   }},
   { id:'high-window', from:'m5-window-room', to:'book-tower', object:'oak-gap', endings:{
     'he-will-wait':['light','從石頭上看過去，最上面那扇窗開著一條縫。去年他說，窗子會一直開著。'],
     'said-i-wanted-to':['letters','石頭底下壓著一張紙，字很整齊，是賽勒斯寫的。「從這裡看窗子，看得最清楚。」'],
@@ -150,6 +154,12 @@ export const routes: Rule[] = [
   { id:'last-soup', from:'q5-three-ladles', to:'tower-square', object:'soup-line', endings:{
     'fifteen-lines':['soup','鍋子旁邊貼著胡戈那十五行規矩。今天人多，前面十四行都來不及看，蘿絲用炭筆圈了最後一行：「看他還回來的碗。」'],
     'ask-first':['soup','十個拿湯勺的人，都先問一句：「今天餓不餓？」這一句是胡戈教的，從穀窖一路傳到塔門口。'],
+  }},
+  { id:'one-more-place', from:'m6-beside-the-gate', to:'pear-pass', object:'cook-pot', endings:{
+    'beside-the-gate':['soup','長桌邊多擺了一個新碗，碗底有一條很小的紅線。媽媽託補給車送來的，指名要給希爾薇。'],
+  }},
+  { id:'left-side', from:'m6-thirty-nine', to:'late-pear', object:'pear-stand', endings:{
+    'thirty-nine':['boots','攤子左邊空著一塊。雅各說，他擺桌子都這樣擺，要讓隔壁過路。他看看隔壁那扇門，又把桌子挪開一點。'],
   }},
 ];
 

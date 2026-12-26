@@ -9,7 +9,7 @@
   "giver": "稻草騎士",
   "note": "稻草騎士替穀窖站崗十六年，第一次請假，說要去看麥田。可是現在是冬天，外面只有雪，大家都不忍心告訴牠。",
   "needs": [
-    "done:q5-already-paid"
+    "done:m5-count-together"
   ],
   "cast": {
     "woman": "奧娜"
@@ -66,19 +66,8 @@
       "talk": [
         "牠脫下了罩袍，看起來小了一號，像一捆忘了收進屋裡的麥稈。"
       ]
-    },
-    {
-      "id": "ona-seed",
-      "kind": "npc",
-      "sprite": "woman",
-      "name": "奧娜",
-      "at": [8, 18],
-      "when": "before",
-      "talk": [
-        "山口的雪再清兩天，路就通了。我不急著走，我的麥種也還沒睡醒。"
-      ]
     }
-  ],
+    ],
   "changes": [
     {
       "object": "guard",

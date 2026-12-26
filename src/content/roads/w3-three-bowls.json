@@ -1,6 +1,6 @@
 {
   "taleId": "w3-three-bowls",
-  "title": "艾德娜奶奶的三個碗",
+  "title": "艾德娜阿嬤的三個碗",
   "grade": 3,
   "region": "three-lamps",
   "stop": 3,
@@ -10,7 +10,7 @@
     "健 Ea-II-1"
   ],
   "status": "published",
-  "note": "路邊的老奶奶請大家坐下來吃飯，可是客人有四個，她說什麼都只肯擺三個大碗。大家讓來讓去，沒有人敢開動。",
+  "note": "路邊的阿嬤請大家坐下來吃飯，可是客人有四個，她說什麼都只肯擺三個大碗。大家讓來讓去，沒有人敢開動。",
   "cast": {
     "edna": "艾德娜"
   },
@@ -27,7 +27,7 @@
     },
     "a02": {
       "type": "narration",
-      "text": "說話的老奶奶好矮，桌子都到她的胸口了。她在路邊擺了一張舊木桌，招呼你們坐下來吃飯。桌上有一鍋熱湯，旁邊疊著大大小小的木碗，還有一圈黃黃的東西。",
+      "text": "說話的阿嬤好矮，桌子都到她的胸口了。她在路邊擺了一張舊木桌，招呼你們坐下來吃飯。桌上有一鍋熱湯，旁邊疊著大大小小的木碗，還有一圈黃黃的東西。",
       "en": "A small, old woman smiles at you. There is hot soup on the table. There are many bowls.",
       "listen": "soup",
       "next": "a03"
@@ -84,19 +84,19 @@
     },
     "x1": {
       "type": "narration",
-      "text": "艾德娜奶奶看看碗，搖搖頭，又豎起三根手指頭。“Three.” 她要三個，你只拿了兩個。你趕快再拿一個大的。",
+      "text": "艾德娜阿嬤看看碗，搖搖頭，又豎起三根手指頭。“Three.” 她要三個，你只拿了兩個。你趕快再拿一個大的。",
       "en": "Not two, says Edna. Three, please! You get one more bowl.",
       "next": "b01"
     },
     "x2": {
       "type": "narration",
-      "text": "艾德娜奶奶笑了。她又張開兩隻手，這一次張得更大。“Big ones.” 她要大的。你把三個小的換成三個大的。",
+      "text": "艾德娜阿嬤笑了。她又張開兩隻手，這一次張得更大。“Big ones.” 她要大的。你把三個小的換成三個大的。",
       "en": "These are small. Big ones, please, says Edna. You get three big bowls.",
       "next": "b01"
     },
     "x3": {
       "type": "narration",
-      "text": "你把最大的三個抱過來。碗好大，幼龍的頭可以整個伸進去。“Good!” 艾德娜奶奶高興地說。",
+      "text": "你把最大的三個抱過來。碗好大，幼龍的頭可以整個伸進去。“Good!” 艾德娜阿嬤高興地說。",
       "en": "You get three big bowls. Good! says Edna.",
       "next": "b01"
     },
@@ -141,7 +141,7 @@
     },
     "b06": {
       "type": "narration",
-      "text": "她把三個碗全部收回去，在桌子正中間排成一排，大家都看不懂她要做什麼。她拿出一本舊舊的小簿子，塞給漁夫。漁夫讀過一點海語，就念給大家聽。原來老奶奶以前在船上煮飯。",
+      "text": "她把三個碗全部收回去，在桌子正中間排成一排，大家都看不懂她要做什麼。她拿出一本舊舊的小簿子，塞給漁夫。漁夫讀過一點海語，就念給大家聽。原來阿嬤以前在船上煮飯。",
       "en": "She puts the bowls in a line. She gives the fisherman an old book. He can read it to you.",
       "listen": "read",
       "next": "p01"
@@ -249,20 +249,20 @@
     },
     "x5": {
       "type": "narration",
-      "text": "你的小湯匙才伸出去，就被艾德娜奶奶的湯勺擋住了。「小湯匙放進過嘴巴，就不可以再放進大碗，」漁夫小聲說，「不然一個人生病，整船的人都會跟著生病。」你換成大湯匙。",
+      "text": "你的小湯匙才伸出去，就被艾德娜阿嬤的湯勺擋住了。「小湯匙放進過嘴巴，就不可以再放進大碗，」漁夫小聲說，「不然一個人生病，整船的人都會跟著生病。」你換成大湯匙。",
       "en": "No, no! That is your spoon. The big spoon, please, says Edna.",
       "next": "b10"
     },
     "b10": {
       "type": "narration",
-      "text": "還不能開動，魚丸子要先分好。艾德娜奶奶把魚丸子舀到長木板上，一排五顆，排了四排。",
+      "text": "還不能開動，魚丸子要先分好。艾德娜阿嬤把魚丸子舀到長木板上，一排五顆，排了四排。",
       "en": "Look at the fish balls! Five, ten, fifteen, twenty!",
       "listen": "twenty",
       "next": "b10a"
     },
     "b10a": {
       "type": "narration",
-      "text": "“Twenty fish balls. The same for everyone, please!” 漁夫說，奶奶要每個人都分到一樣多，請你來分。",
+      "text": "“Twenty fish balls. The same for everyone, please!” 漁夫說，阿嬤要每個人都分到一樣多，請你來分。",
       "en": "Twenty fish balls. The same for everyone, please!",
       "listen": "same",
       "next": "c03"
@@ -287,42 +287,42 @@
     },
     "x6": {
       "type": "narration",
-      "text": "你發給每個人三顆，也沒有忘記艾德娜奶奶。木板上還剩五顆，桌邊剛好有五個人，你再發一輪，一人一顆。現在，每個盤子都有四顆，全分完了。",
+      "text": "你發給每個人三顆，也沒有忘記艾德娜阿嬤。木板上還剩五顆，桌邊剛好有五個人，你再發一輪，一人一顆。現在，每個盤子都有四顆，全分完了。",
       "en": "Three for everyone. There are five more! One more for everyone. Now everyone has four.",
       "listen": "more",
       "next": "e01"
     },
     "x7": {
       "type": "narration",
-      "text": "四個客人，加上艾德娜奶奶，是五個人。五個盤子，每盤四顆，剛剛好。艾德娜奶奶把自己盤子裡的魚丸子數了兩遍，真的有四顆！她高興得哼起歌來，把剛剛才擦過的鍋子，又擦了一遍。",
+      "text": "四個客人，加上艾德娜阿嬤，是五個人。五個盤子，每盤四顆，剛剛好。艾德娜阿嬤把自己盤子裡的魚丸子數了兩遍，真的有四顆！她高興得哼起歌來，把剛剛才擦過的鍋子，又擦了一遍。",
       "en": "Four for you. Four for Edna, too! She looks at her plate. Then she cleans the pot again.",
       "listen": "plate",
       "next": "e01"
     },
     "x8": {
       "type": "narration",
-      "text": "四個客人，每人五顆，全分完了。大家正要開動，艾德娜奶奶看看自己的盤子，是空的，你忘了算她！她伸出五根手指頭：“Five times!” 以前在船上有四次，這是第五次了！",
+      "text": "四個客人，每人五顆，全分完了。大家正要開動，艾德娜阿嬤看看自己的盤子，是空的，你忘了算她！她伸出五根手指頭：“Five times!” 以前在船上有四次，這是第五次了！",
       "en": "Five for every guest. But Edna has no fish balls! Five times! she says.",
       "listen": "times",
       "next": "x8a"
     },
     "x8a": {
       "type": "narration",
-      "text": "還好，大家都還沒有吃。你趕快拿起大湯匙，從每個客人那裡舀回一顆，放進奶奶的盤子。現在，每個人都有四顆了。",
+      "text": "還好，大家都還沒有吃。你趕快拿起大湯匙，從每個客人那裡舀回一顆，放進阿嬤的盤子。現在，每個人都有四顆了。",
       "en": "You take one from every guest. You give them to Edna. Now everyone has four.",
       "listen": "four",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
-      "text": "三個大碗都吃空了，艾德娜奶奶又把它們裝得滿滿的。路上走來一個人，背著一個大包袱。他看見桌上只有三個碗，以為沒有自己的份，就停下來不敢過來。",
+      "text": "三個大碗都吃空了，艾德娜阿嬤又把它們裝得滿滿的。路上走來一個人，背著一個大包袱。他看見桌上只有三個碗，以為沒有自己的份，就停下來不敢過來。",
       "en": "Edna puts more food in the three bowls. One more person comes. He sees three bowls. He stops.",
       "listen": "person",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
-      "text": "幼龍馬上跳下椅子，跑到艾德娜奶奶前面。牠已經知道，不用再多拿一個大碗了。牠站得直直的，大聲說了一句海語。",
+      "text": "幼龍馬上跳下椅子，跑到艾德娜阿嬤前面。牠已經知道，不用再多拿一個大碗了。牠站得直直的，大聲說了一句海語。",
       "en": "The dragon jumps down. It runs to Edna. It stands up very tall.",
       "listen": "tall",
       "next": "e03"
@@ -340,7 +340,7 @@
       "type": "ending",
       "endingId": "one-small-spoon",
       "title": "三個大碗擺中間，大家一起吃",
-      "entry": "四個客人，三個碗，希爾薇說她早上吃得很飽，肚子卻叫得好大聲。幼龍把碗推給別人，眼睛閉得緊緊的。艾德娜奶奶連說三次 No，把碗收回去，排在桌子中間。她以前在船上煮飯，十二個人也用三個大碗。又來了一個客人，幼龍跑去幫他要一支小湯匙。",
+      "entry": "四個客人，三個碗，希爾薇說她早上吃得很飽，肚子卻叫得好大聲。幼龍把碗推給別人，眼睛閉得緊緊的。艾德娜阿嬤連說三次 No，把碗收回去，排在桌子中間。她以前在船上煮飯，十二個人也用三個大碗。又來了一個客人，幼龍跑去幫他要一支小湯匙。",
       "rewards": [
         {
           "kind": "coins",
@@ -351,7 +351,7 @@
   },
   "remark": {
     "title": "公筷母匙",
-    "text": "把菜放在桌子中間，大家一起吃，在臺灣很常見。疾病管制署提醒，和別人一起吃飯，要用公筷母匙，就像故事裡的大湯匙，只管舀，不進嘴巴。水手牙齦流血也是真的：從前的船一出海就是好幾個月，很久吃不到新鮮的蔬菜和水果，缺少維生素C，就會得「壞血病」。艾德娜奶奶只有三個碗，國民健康署把食物分得更細，一共六類：全穀雜糧類、豆魚蛋肉類、蔬菜類、水果類、乳品類，還有油脂與堅果種子類。想一想，今天一整天你吃到了哪幾類，還缺哪一類？",
+    "text": "把菜放在桌子中間，大家一起吃，在臺灣很常見。疾病管制署提醒，和別人一起吃飯，要用公筷母匙，就像故事裡的大湯匙，只管舀，不進嘴巴。水手牙齦流血也是真的：從前的船一出海就是好幾個月，很久吃不到新鮮的蔬菜和水果，缺少維生素C，就會得「壞血病」。艾德娜阿嬤只有三個碗，國民健康署把食物分得更細，一共六類：全穀雜糧類、豆魚蛋肉類、蔬菜類、水果類、乳品類，還有油脂與堅果種子類。想一想，今天一整天你吃到了哪幾類，還缺哪一類？",
     "sources": [
       "https://www.mohw.gov.tw/fp-3790-39408-1.html",
       "https://www.mohw.gov.tw/fp-3792-40152-1.html",

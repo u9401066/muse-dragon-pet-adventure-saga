@@ -61,8 +61,8 @@ export const BEHAVIORS: readonly Behavior[] = [
     lines: ['在火把長廊巡了一圈，像個小衛兵', '站在隘口方向豎起耳朵聽了聽', '一扇一扇檢查門閂有沒有落好', '端坐在圓桌的空席上，像在聽騎士議事'],
     effects: { energy: -4, bond: 1 } },
   { name: '想你', weight: 8, modifier: 'bond_high',
-    lines: ['坐在門口望著，好像在等誰回來', '輕輕叫了一聲，又安靜下來', '抱著你的舊斗篷睡著了', '望著書房的方向發呆'],
-    effects: { mood: -2 } },
+    lines: ['把你的舊斗篷拖到窩裡，墊在肚子底下', '叼來一顆亮亮的石頭，放在你的椅子上', '抱著你的舊斗篷睡著了', '翻開你看到一半的書，用尾巴壓著那一頁'],
+    effects: { energy: -1, mood: 2 } },
 ] as const;
 
 function modifierValue(needs: DragonNeeds, key: ModifierKey): number {
