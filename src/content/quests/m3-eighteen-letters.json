@@ -1251,28 +1251,49 @@
     },
     "g01": {
       "type": "narration",
-      "text": "傍晚，哈洛走到路標底下，抬頭看那塊小牌：「還沒走通，請先進來問。」風一吹，小牌轉了半圈，又轉回來。",
-      "en": "It is evening. Harold looks up at the small sign. \"This road is not open yet. Come in and ask.\" The wind turns it around.",
+      "text": "傍晚，哈洛走到路標底下，看著東南邊。柱子上還是上個月寫的那幾個字，叫人先進旅店。他伸手把沾在上面的泥巴擦掉。",
+      "en": "In the evening, Harold stands under the signs. He looks at the sixth road. He cleans the words on the post.",
       "next": "g02"
     },
     "g02": {
       "type": "line",
       "speaker": "harold",
-      "text": "寫這塊牌子的時候，我們對那條路什麼都不知道。現在我知道了，那邊住著人，還給我寫過信，送過枕頭。",
-      "en": "We did not know that road then. So we wrote this. Now I know something. Someone there wrote to me.",
+      "text": "上個月寫這幾個字的時候，我什麼都不知道。現在我知道了，那邊住著人，還給我寫過信，送過枕頭。",
+      "en": "Last month, I knew nothing about that road. Now I know. People live there. They made our pillows.",
       "next": "g03"
     },
     "g03": {
       "type": "line",
       "speaker": "girl",
-      "text": "那小牌是不是該換了？要寫什麼字？",
-      "en": "So what do we write on the sign now?",
+      "text": "那以後要寫什麼？「往這邊走三天，有人會問你餓不餓」？",
+      "en": "So what can we write now? \"Walk three days. Someone will ask, are you hungry?\"",
       "next": "g04"
     },
     "g04": {
       "type": "narration",
-      "text": "哈洛抓抓鬍子，沒有馬上回答。那裡住著送枕頭的奶奶，還有等著收信的孩子。可是那個地方叫什麼名字，沒有人說得出來。沒有名字，牌子該怎麼寫呢？",
-      "en": "Harold does not answer yet. The pillow maker lived there. The child's friend lived there, too. But what is that place called? Nobody can say.",
+      "text": "哈洛笑了，笑完又抓抓鬍子。那裡住著送枕頭的奶奶，還有等著收信的孩子。可是那個地方叫什麼名字，沒有人說得出來。沒有名字，牌子該怎麼寫呢？",
+      "en": "Harold laughs. Then he stops. There is a grandma, and there are children. But the place has no name. What can he write?",
+      "next": "g04b"
+    },
+    "g04b": {
+      "type": "branch",
+      "if": {
+        "flag": "done:q3-always-east"
+      },
+      "then": "g05",
+      "else": "g04c"
+    },
+    "g04c": {
+      "type": "narration",
+      "text": "你們走回大廳。窗邊的老客人沒有喝湯，還在看自己的手。信上說，縫枕頭的人隔壁住著一位木匠，字刻在木頭上很好看，寫在紙上像蚯蚓。",
+      "en": "You go back in. The old guest looks at his hands. The letter talks about a neighbor. He is a carpenter. His letters on paper look like worms.",
+      "next": "g04d"
+    },
+    "g04d": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "（小聲）他昨天在客人簿上寫「湯好喝」，我看到了。真的很像蚯蚓。",
+      "en": "I saw his words in the guest book. They look like worms!",
       "next": "g05"
     },
     "g05": {

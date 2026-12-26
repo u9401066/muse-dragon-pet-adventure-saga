@@ -27,7 +27,7 @@
   },
   "beats": [
     {
-      "object": "m3road-map",
+      "object": "harold",
       "at": "a01",
       "until": "b01",
       "objective": "路塔的人今天要來數路標。哈洛一直在大廳擦一張舊地圖，去問他在緊張什麼"
@@ -51,26 +51,12 @@
       "objective": "老信使說，多恩的爸爸是羅德大人背下山的。去停車的地方問多恩"
     },
     {
-      "object": "m3road-map",
+      "object": "hall-counter",
       "at": "e01",
       "objective": "圖角有兩行很小的字。回大廳去，把它念出來"
     }
   ],
   "adds": [
-    {
-      "id": "m3road-map",
-      "kind": "clue",
-      "sprite": "noticeboard",
-      "name": "牆上的行軍圖",
-      "at": [
-        5,
-        2
-      ],
-      "room": "inn-hall",
-      "talk": [
-        "一張好大的羊皮地圖，五條大路畫得清清楚楚。圖角有兩行字，寫得很小。"
-      ]
-    },
     {
       "id": "m3road-wade",
       "kind": "npc",
@@ -89,10 +75,11 @@
   ],
   "changes": [
     {
-      "object": "m3road-map",
+      "object": "hall-keys",
       "talk": [
-        "圖角寫著：「最多用十年。河邊的事，問河邊的人。」底下寫的年份是三百九十三年，算一算，已經三十四年了。",
-        "東南邊那一塊，墨色比別的地方淡。哈洛每天早上都會站在這裡看一下。"
+        "每一把鑰匙底下都釘著號碼，從一到十二，再來就是十四。十三號房到哪裡去了？",
+        "鑰匙旁邊掛著羅德畫的行軍圖。圖角寫著：「最多用十年。河邊的事，問河邊的人。」底下的年份是三百九十三年，算一算，已經三十四年了。",
+        "圖上東南邊那一塊，墨色比別的地方淡。哈洛每天早上都會站在這裡看一下。"
       ]
     },
     {
@@ -120,7 +107,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "你們在旅店住了四天，天天幫忙。這天早上，哈洛搬了椅子，站在大廳的牆邊擦一張地圖。圖上已經沒有灰塵了，他還是從左擦到右，再從右擦到左。",
+      "text": "你們在旅店住了四天，天天幫忙。這天早上，哈洛搬了椅子，站在掛鑰匙的牆邊擦一張地圖。圖上已經沒有灰塵了，他還是從左擦到右，再從右擦到左。",
       "en": "You are at the inn. It is morning. Harold is cleaning a big map on the wall. It is very clean now, but he does not stop.",
       "next": "a02"
     },
@@ -547,7 +534,7 @@
     },
     "d10": {
       "type": "narration",
-      "text": "佩拉站在門口喊大家喝湯。你想起大廳那張圖，那是羅德大人親手畫的，圖角上還有兩行小字，你早上沒有看清楚。",
+      "text": "佩拉站在門口喊大家喝湯。你想起牆上那張圖，那是羅德大人親手畫的，圖角上還有兩行小字，你早上沒有看清楚。",
       "en": "Pella calls you for soup. You think of the big map. Rhodes made it. There are small words in one corner.",
       "next": "e01"
     },

@@ -1,1 +1,1 @@
-$ bun run scripts/check-lines.ts "src/content/quests/m3-singing-road.json"
+$ bun run scripts/check-lines.ts "src/content/quests/m3-eighteen-letters.json"

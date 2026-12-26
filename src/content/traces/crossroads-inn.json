@@ -1,13 +1,14 @@
 {
  "zone": "crossroads-inn",
  "stages": [
-  {"share": 0, "text": "雨一直下，路標又少了一支。旅人停在路口，不知道該走哪一條，只好先進旅店躲雨。", "see": ["路口的泥地上全是繞圈的腳印", "旅店門前拴著兩輛走不成的車", "馬廄的門從裡面閂著", "只有一扇窗亮著"]},
+  {"share": 0, "text": "春天的雨下下停停。旅人停在路口，看看路標，還是不太放心，只好先進旅店躲雨。", "see": ["路口的泥地上全是繞圈的腳印", "旅店門前拴著兩輛走不成的車", "馬廄的門從裡面閂著", "只有一扇窗亮著"]},
   {"share": 0.34, "text": "天晴了。客人出門以前，會先跟哈洛說自己要去哪裡，萬一走錯，才有人去找。", "see": ["旅店門口有新灑的木屑", "後門邊晾著被單", "孩子坐在欄杆上數車輪", "廚房飄出蘋果的味道"]},
   {"share": 0.67, "text": "旅店越來越熱鬧。傍晚的時候，鑰匙、杯子、鐵鎚和馬鈴，叮叮噹噹響成一片。", "see": ["路邊草地拉起一條晒枕頭的繩子", "馬從門的上半截探出頭來", "旅人圍在一起教別人唱走路的歌", "孩子趴在池邊看鴨子", "兩扇窗亮到半夜"]},
   {"share": 1, "text": "每一條路都有人來。哈洛會送客人到門口，客人走遠了，還會回過頭來跟他揮手。", "see": ["每一扇窗都亮著，三角形的那一扇也亮著", "路口停著五輛車，沒有一輛走錯", "門口的帽子掛了整整一排", "孩子站在路標底下，搶著告訴別人怎麼走", "天黑以後，遠遠就聽得見笑聲"]}
  ],
  "traces": [
   {"id": "tr-going-tags", "from": "done:ch-g3-missing-sign", "kind": "prop", "sprite": "detail-boat-tag", "name": "鑰匙底下的木片", "at": [6, 2], "size": [1, 1], "room": "inn-hall", "on": "hall-keys", "talk": ["每把鑰匙底下都掛著一塊小木片，寫著客人要去的地方。要是很久沒有消息，哈洛就知道該去哪裡找他。", "有一塊寫著「還沒想好」，字比誰都大。"], "art": null},
+  {"id": "tr-wade-line", "from": "done:m3-five-roads", "kind": "prop", "sprite": "detail-notice-new", "name": "地圖旁邊的紙條", "at": [6, 2], "size": [1, 1], "room": "inn-hall", "on": "hall-keys", "talk": ["掛鑰匙的牆上也掛著羅德畫的舊地圖。韋德走以前，在旁邊貼了一張紙條：「本圖三百九十三年畫，最多用十年。請問：什麼時候換新的？」", "底下留了一大塊空白，等人回答。"], "art": null},
   {"id": "tr-boss-bowl", "from": "done:m3-sign-gone", "ending": "harold-own-words", "kind": "prop", "sprite": "detail-soup-table", "name": "老闆的那碗湯", "at": [5, 5], "size": [1, 1], "room": "inn-hall", "on": "hall-counter", "talk": ["哈洛忙起來就忘記吃飯，所以佩拉先盛一碗給他。碗底壓著紙條：「老闆先吃。說的就是你！　佩拉」"], "art": "warm-bowl：一個冒煙的木碗，碗底壓著一張摺起的字條（1×1 格）"},
   {"id": "tr-turned-cup", "from": "done:m3-sign-gone", "ending": "cup-on-table", "kind": "prop", "sprite": "detail-vote-jar", "name": "翻得過來的杯子", "at": [5, 5], "size": [1, 1], "room": "inn-hall", "on": "hall-counter", "talk": ["杯子旁邊有一張哈洛寫的紙條：「心裡難過，又不知道怎麼說，就把杯子翻過來。我看見了，就過去陪你坐。」", "今天還沒有人翻杯子。哈洛還是先把旁邊的椅子拉開，要是有人需要，隨時可以坐。"], "art": null},
   {"id": "tr-ribbon-way", "from": "done:m3-singing-road", "ending": "road-ribbons", "kind": "prop", "sprite": "detail-relay-ropes", "name": "綁紅布條的石頭羊", "at": [16, 15], "size": [1, 1], "on": "m3sing-sheep", "talk": ["這塊石頭長得像一隻羊，角上綁著紅布條，意思是要在這裡轉彎。跟著一條一條的紅布條走，就不會迷路。"], "art": null},
