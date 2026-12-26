@@ -36,7 +36,7 @@ test('地圖只列出走過的地方；走遍之後，每個人、每棟房子�
     for (const l of all) {
       const o = z.objects.find((e) => e.id === l.id), gate = gates.find((g) => g.id === (o?.door?.to ?? l.id));
       const way = gate && approach(z, gate), goals = way ? [way.tile] : standTiles(o!).filter(([c, r]) => !isBlocked(z, c, r));
-      if (way) expect(atGate(gate, ...(gate.to === 'kingdom' ? way.end : [(way.tile[0] + 0.5) * TILE, (way.tile[1] + 0.5) * TILE] as const)), `${z.name} 碰不到 ${l.name}`).toBe(true);
+      if (way) expect(atGate(gate, ...(gate.edge ? way.end : [(way.tile[0] + 0.5) * TILE, (way.tile[1] + 0.5) * TILE] as const)), `${z.name} 碰不到 ${l.name}`).toBe(true);
       expect(routeTo(z, ...from, goals).length, `${z.name} 走不到 ${l.name}`).toBeGreaterThan(0);
     }
   }

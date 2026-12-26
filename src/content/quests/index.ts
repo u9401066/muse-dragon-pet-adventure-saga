@@ -22,9 +22,12 @@ import m5AiringDay from './m5-airing-day.json';
 import m5AverageSixteen from './m5-average-sixteen.json';
 import m5BackOfTheSlip from './m5-back-of-the-slip.json';
 import m5CountTogether from './m5-count-together.json';
+import m5CrossedOutName from './m5-crossed-out-name.json';
 import m5EightBells from './m5-eight-bells.json';
+import m5FiftyFiveDays from './m5-fifty-five-days.json';
 import m5GiveBackMyWords from './m5-give-back-my-words.json';
 import m5HowLongDark from './m5-how-long-dark.json';
+import m5LeftHandSun from './m5-left-hand-sun.json';
 import m5LooksFull from './m5-looks-full.json';
 import m5NineWrongCopies from './m5-nine-wrong-copies.json';
 import m5NotOneWrong from './m5-not-one-wrong.json';
@@ -33,6 +36,7 @@ import m5SameWinter from './m5-same-winter.json';
 import m5SeventeenSlips from './m5-seventeen-slips.json';
 import m5Snowbound from './m5-snowbound.json';
 import m5StillHolding from './m5-still-holding.json';
+import m5ThirtySevenLamps from './m5-thirty-seven-lamps.json';
 import m5ThirtySeventh from './m5-thirty-seventh.json';
 import m5ThreeHundred from './m5-three-hundred.json';
 import m5ThreeSpoons from './m5-three-spoons.json';
@@ -251,9 +255,12 @@ export const files: readonly unknown[] = [
   m5AverageSixteen,
   m5BackOfTheSlip,
   m5CountTogether,
+  m5CrossedOutName,
   m5EightBells,
+  m5FiftyFiveDays,
   m5GiveBackMyWords,
   m5HowLongDark,
+  m5LeftHandSun,
   m5LooksFull,
   m5NineWrongCopies,
   m5NotOneWrong,
@@ -262,6 +269,7 @@ export const files: readonly unknown[] = [
   m5SeventeenSlips,
   m5Snowbound,
   m5StillHolding,
+  m5ThirtySevenLamps,
   m5ThirtySeventh,
   m5ThreeHundred,
   m5ThreeSpoons,

@@ -3,7 +3,7 @@
   "name": "長明塔",
   "grade": 7,
   "term": "second",
-  "story": "ch-g7-sixth-chair",
+  "story": "ch-g7-sixth-chair", "after": "m7-before-daybreak",
   "epigraph": "坐下來，慢慢對",
   "rows": [
     "##########################",
@@ -42,7 +42,7 @@
     {"object": "small-stool", "at": "b01", "objective": "走進塔裡。圓桌邊有六張椅子，第六張還沒有人坐"}
   ],
   "exits": [
-    {"at": [12, 27], "dir": "south", "label": "往南，走回大街"}
+    {"at": [12, 27], "dir": "south", "label": "往南，走回大街", "to": "everlight"}
   ],
   "objects": [
     {"id": "ever-tower", "kind": "building", "sprite": "tower", "name": "長明塔", "at": [10, 3], "size": [5, 3], "talk": ["塔門開著。門板很厚，外面這一面磨得發亮，是三百年來守門的人背靠出來的。"], "door": {"at": [12, 5], "to": "round-room", "label": "走進塔裡"}},
