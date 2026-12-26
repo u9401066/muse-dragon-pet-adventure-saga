@@ -11,7 +11,7 @@
   "giver": "芬恩",
   "note": "芬恩的貨架有十二格，只有最底下那一格不賣。皮貨商人出到十二枚銀幣，他還是搖搖頭，說 Not today。",
   "needs": [
-    "done:m5-average-sixteen",
+    "done:m5-why-not-grab",
     "done:q5-that-salt"
   ],
   "cast": {

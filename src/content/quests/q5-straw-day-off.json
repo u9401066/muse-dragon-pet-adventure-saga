@@ -9,7 +9,7 @@
   "giver": "稻草騎士",
   "note": "稻草騎士替穀窖站崗十六年，第一次請假，說要去看麥田。可是現在是冬天，外面只有雪，大家都不忍心告訴牠。",
   "needs": [
-    "done:q5-already-paid"
+    "done:m5-count-together"
   ],
   "cast": {
     "woman": "奧娜"
