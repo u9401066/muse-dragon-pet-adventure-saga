@@ -548,155 +548,161 @@
     },
     "c04": {
       "type": "narration",
-      "text": "信被退回來了嗎？你的心往下沉。你趕快翻過來看，才看見你留的那條寬邊上，歪歪地寫了幾行字，還有一個沾到蠟的大拇指印。",
-      "en": "Your letter came back! But there are new words on the side.",
+      "text": "蠟燭的中間畫了一條紅線。這是你們家的規矩，燒到這條線，就要吹熄去睡覺。爸爸還是怕你太晚睡。",
+      "en": "There is a red line on the candle. It means, \"Go to bed!\"",
       "next": "c05"
     },
     "c05": {
       "type": "narration",
-      "text": "是爸爸的字。爸爸點街燈，很會做蠟燭，可是一年寫不到三次字，每個字都大得像在走路。他寫的是：",
-      "en": "It is from Dad. His words are very big.",
+      "text": "信被退回來了嗎？你的心往下沉。你趕快翻過來看，才看見你留的那條寬邊上，歪歪地寫了幾行字，還有一個沾到蠟的大拇指印。",
+      "en": "Your letter came back! But there are new words on the side.",
       "next": "c06"
     },
     "c06": {
       "type": "narration",
-      "text": "「老大，你請人代筆，要記得給人家錢。」",
-      "en": "\"Did you ask someone to write this? Please pay him.\"",
+      "text": "是爸爸的字。爸爸點街燈，很會做蠟燭，可是一年寫不到三次字，每個字都大得像在走路。他寫的是：",
+      "en": "It is from Dad. His words are very big.",
       "next": "c07"
     },
     "c07": {
       "type": "narration",
-      "text": "你看了三遍才看懂。爸爸以為這封信不是你寫的！他以為你花錢請了一位很會寫字的人！",
-      "en": "Dad thinks you did not write it!",
+      "text": "「老大，你請人代筆，要記得給人家錢。」",
+      "en": "\"Did you ask someone to write this? Please pay him.\"",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
-      "text": "你抱著信在地上打滾，笑到小學徒以為你肚子痛，跑去找海瑟來。媽媽在下面接了一行小字：「我跟他說是你寫的，他不信。衣服夠不夠？」",
-      "en": "You laugh and laugh. Mom wrote, \"I told him. It is yours.\"",
+      "text": "你看了三遍才看懂。爸爸以為這封信不是你寫的！他以為你花錢請了一位很會寫字的人！",
+      "en": "Dad thinks you did not write it!",
       "next": "c09"
     },
     "c09": {
       "type": "narration",
-      "text": "那張畫是露露畫的。一條小龍坐在桌子前面，嘴巴咬著一枝筆，桌上有一張紙，寫滿了「不不不不不」。你只在信上提過一次，她就記得了。",
-      "en": "Lulu drew a dragon with a pen.",
+      "text": "你抱著信在地上打滾，笑到小學徒以為你肚子痛，跑去找海瑟來。媽媽在下面接了一行小字：「我跟他說是你寫的，他不信。衣服夠不夠？」",
+      "en": "You laugh and laugh. Mom wrote, \"I told him. It is yours.\"",
       "next": "c10"
     },
     "c10": {
+      "type": "narration",
+      "text": "那張畫是露露畫的。一條小龍坐在桌子前面，嘴巴咬著一枝筆，桌上有一張紙，寫滿了「不不不不不」。你只在信上提過一次，她就記得了。",
+      "en": "Lulu drew a dragon with a pen.",
+      "next": "c11"
+    },
+    "c11": {
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
       "text": "是我！我在寫字！我寫得好快！",
       "en": "It is me! I am writing very fast!",
-      "next": "c11"
-    },
-    "c11": {
-      "type": "narration",
-      "text": "希爾薇也來看。她看你那封信，看得比爸爸的回信還久，手指停在最旁邊的一個字上，沒有摸，只是停在那裡。",
-      "en": "Sylvie looks at your letter for a long time.",
       "next": "c12"
     },
     "c12": {
+      "type": "narration",
+      "text": "希爾薇也來看。她看你那封信，看得比爸爸的回信還久，手指停在最旁邊的一個字上，沒有摸，只是停在那裡。",
+      "en": "Sylvie looks at your letter for a long time.",
+      "next": "c13"
+    },
+    "c13": {
       "type": "line",
       "speaker": "sylvie",
       "text": "你的字真的變了好多。……那位先生，姓什麼？",
       "en": "Your words are so good now. What is his name?",
-      "next": "c13"
-    },
-    "c13": {
-      "type": "narration",
-      "text": "你張開嘴巴，才發現自己不知道。你們認識快一個月了，你從來沒有想到要問。",
-      "en": "You do not know. You never asked him.",
       "next": "c14"
     },
     "c14": {
+      "type": "narration",
+      "text": "你張開嘴巴，才發現自己不知道。你們認識快一個月了，你從來沒有想到要問。",
+      "en": "You do not know. You never asked him.",
+      "next": "c15"
+    },
+    "c15": {
       "type": "line",
       "speaker": "sylvie",
       "text": "下次問問看，好嗎？",
       "en": "Ask him next time, will you?",
-      "next": "c15"
-    },
-    "c15": {
-      "type": "narration",
-      "text": "你說好。可是你手上抓著爸爸的信，腳已經往地窖跑了，跑到一半，就把這件事忘得乾乾淨淨。",
-      "en": "You say yes. But you run away and forget.",
       "next": "c16"
     },
     "c16": {
       "type": "narration",
-      "text": "你在院子裡撞到諾拉，紙飛了一地。你一邊幫她撿，一邊把這兩天聽到的故事全部倒出來，說到有個鎮，一天三匙的藥……",
-      "en": "You tell Nora the story. \"A town took medicine ...\"",
+      "text": "你說好。可是你手上抓著爸爸的信，腳已經往地窖跑了，跑到一半，就把這件事忘得乾乾淨淨。",
+      "en": "You say yes. But you run away and forget.",
       "next": "c17"
     },
     "c17": {
+      "type": "narration",
+      "text": "你在院子裡撞到諾拉，紙飛了一地。你一邊幫她撿，一邊把這兩天聽到的故事全部倒出來，說到有個鎮，一天三匙的藥……",
+      "en": "You tell Nora the story. \"A town took medicine ...\"",
+      "next": "c18"
+    },
+    "c18": {
       "type": "line",
       "speaker": "apprentice",
       "text": "抄成了三碗。……抄成了三碗。燒了六天的水。",
       "en": "Three bowls. They boiled water for six days.",
-      "next": "c18"
-    },
-    "c18": {
-      "type": "narration",
-      "text": "你停下來。你還沒有說到六天。",
-      "en": "You did not tell her about the six days.",
       "next": "c19"
     },
     "c19": {
+      "type": "narration",
+      "text": "你停下來。你還沒有說到六天。",
+      "en": "You did not tell her about the six days.",
+      "next": "c20"
+    },
+    "c20": {
       "type": "line",
       "speaker": "apprentice",
       "expr": "surprised",
       "text": "我、我聽人家說的。很多人都知道。走廊要靠右邊走！",
       "en": "I ... I heard it before. Many people know it.",
       "listen": "people",
-      "next": "c20"
-    },
-    "c20": {
-      "type": "narration",
-      "text": "她抱著紙跑掉了。她自己跑在左邊。",
-      "en": "She runs away, on the left side.",
       "next": "c21"
     },
     "c21": {
       "type": "narration",
-      "text": "白天的地窖，老先生本來在睡覺。你站在床邊，忍了三分鐘，還是忍不住，把信伸到他的鼻子前面。",
-      "en": "He is sleeping. You cannot wait.",
+      "text": "她抱著紙跑掉了。她自己跑在左邊。",
+      "en": "She runs away, on the left side.",
       "next": "c22"
     },
     "c22": {
       "type": "narration",
-      "text": "他坐起來，把信拿遠一點看。看到「要記得給人家錢」，他愣了一下，然後笑了。他先是肩膀在笑，後來整張床都在笑，笑到咳嗽，笑到拿袖子擦眼睛。",
-      "en": "He reads it. He laughs until he cries.",
+      "text": "白天的地窖，老先生本來在睡覺。你站在床邊，忍了三分鐘，還是忍不住，把信伸到他的鼻子前面。",
+      "en": "He is sleeping. You cannot wait.",
       "next": "c23"
     },
     "c23": {
+      "type": "narration",
+      "text": "他坐起來，把信拿遠一點看。看到「要記得給人家錢」，他愣了一下，然後笑了。他先是肩膀在笑，後來整張床都在笑，笑到咳嗽，笑到拿袖子擦眼睛。",
+      "en": "He reads it. He laughs until he cries.",
+      "next": "c24"
+    },
+    "c24": {
       "type": "line",
       "speaker": "old-penman",
       "expr": "smile",
       "text": "你爸爸說得對。代筆，一封兩枚銅板。",
       "en": "Your dad is right. One letter, two coins.",
-      "next": "c24"
-    },
-    "c24": {
-      "type": "narration",
-      "text": "你真的從口袋裡找出銅板，可是只剩一枚。他想了想，把那一枚收下，很慎重地放進箱子裡，說這是他好多年來，第一次賺到寫字的錢。",
-      "en": "You have only one coin. He takes it with a smile.",
-      "listen": "coin",
       "next": "c25"
     },
     "c25": {
       "type": "narration",
-      "text": "他笑完，把信又看了一遍，看的是中間的寬邊。看著看著，他用手指把紙角壓平，壓了好久。",
-      "en": "He looks at the white side again. He is quiet.",
+      "text": "你真的從口袋裡找出銅板，可是只剩一枚。他想了想，把那一枚收下，很慎重地放進箱子裡，說這是他好多年來，第一次賺到寫字的錢。",
+      "en": "You have only one coin. He takes it with a smile.",
+      "listen": "coin",
       "next": "c26"
     },
     "c26": {
+      "type": "narration",
+      "text": "他笑完，把信又看了一遍，看的是中間的寬邊。看著看著，他用手指把紙角壓平，壓了好久。",
+      "en": "He looks at the white side again. He is quiet.",
+      "next": "c27"
+    },
+    "c27": {
       "type": "line",
       "speaker": "old-penman",
       "text": "有人回信，真好。",
       "en": "It is good to get an answer.",
-      "next": "c27"
+      "next": "c28"
     },
-    "c27": {
+    "c28": {
       "type": "narration",
       "text": "那天下午你寫了回信。你跟爸爸說，代筆的錢付了。你跟媽媽說，衣服夠。然後你想告訴他們，老師是什麼樣的人。",
       "en": "You write back. You want to tell them about your teacher.",
@@ -708,39 +714,39 @@
       "options": [
         {
           "text": "他救過一個鎮，巷口藥鋪的規矩就是他定的",
-          "next": "c28"
+          "next": "c29"
         },
         {
           "text": "他從來沒有笑過你，寫壞了也不罵你",
-          "next": "c29"
+          "next": "c30"
         }
       ]
     },
-    "c28": {
+    "c29": {
       "type": "narration",
       "text": "你寫：媽媽，妳去買藥的時候，看看牆上那三句話，那是我的老師說的。寫到這裡，你自己先坐直了，好像他就在旁邊看。",
       "en": "You write, \"My teacher made that rule on the wall.\"",
-      "next": "c30"
-    },
-    "c29": {
-      "type": "narration",
-      "text": "你寫：我寫壞了一百張，他也沒有罵我一次。他說我的手只是比我慢一天。寫到這裡，你停下來，把這句話又看了一遍。",
-      "en": "You write, \"I made mistakes. He was never angry.\"",
-      "next": "c30"
+      "next": "c31"
     },
     "c30": {
       "type": "narration",
-      "text": "信的最後，你想了很久，把最好的一句話放在那裡。寫完，你念了一遍給小龍聽。小龍說，那你見過很多人嗎？你說，很多。",
-      "en": "You write the best line at the end.",
+      "text": "你寫：我寫壞了一百張，他也沒有罵我一次。他說我的手只是比我慢一天。寫到這裡，你停下來，把這句話又看了一遍。",
+      "en": "You write, \"I made mistakes. He was never angry.\"",
       "next": "c31"
     },
     "c31": {
       "type": "narration",
-      "text": "你還沒有把信封好，窗戶外面有人大叫。接著是第二個，第三個，學徒們從溪邊跑回來，圍裙飛得好高。",
-      "en": "Then someone shouts outside. The young workers are running!",
+      "text": "信的最後，你想了很久，把最好的一句話放在那裡。寫完，你念了一遍給小龍聽。小龍說，那你見過很多人嗎？你說，很多。",
+      "en": "You write the best line at the end.",
       "next": "c32"
     },
     "c32": {
+      "type": "narration",
+      "text": "你還沒有把信封好，窗戶外面有人大叫。接著是第二個，第三個，學徒們從溪邊跑回來，圍裙飛得好高。",
+      "en": "Then someone shouts outside. The young workers are running!",
+      "next": "c33"
+    },
+    "c33": {
       "type": "line",
       "speaker": "paper-boy",
       "expr": "surprised",

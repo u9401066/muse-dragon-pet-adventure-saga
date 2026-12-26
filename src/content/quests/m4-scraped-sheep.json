@@ -218,6 +218,12 @@
     },
     "a08": {
       "type": "narration",
+      "text": "大學徒說，她在這裡工作五年，每天倒一次碎皮，從來沒有想過它們會記仇。小學徒趕快對著那個洞鞠躬，說他每次都有輕輕放。",
+      "en": "The boy bows to the hole. \"I was always nice!\" he says.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
       "text": "紙坊裡傳來一聲大叫，然後是桌子倒下來的聲音，然後是很多人一起說「不要過來」。",
       "en": "Someone shouts in the mill. A table falls down.",
       "next": "t01"
@@ -226,17 +232,17 @@
       "type": "tale",
       "title": "刮這裡",
       "text": "那隻羊是倒著進門的。\n\n大家先看見一個圓圓的屁股，上面東一塊西一塊，有黃的皮，有白的皮，有一塊還留著半條紅線。針腳歪歪的，像是牠自己用嘴巴縫的。然後是背，然後是兩隻耳朵。牠一直退，退到小學徒前面，停下來，把背拱得高高的。\n\n「刮這裡！」羊說，「刮乾淨！」\n\n小學徒爬到桌子上去了。\n\n羊等了一下，沒有人刮牠。牠有點失望，退到大學徒前面。「刮這裡！左邊一點！刮完我就很白了！」\n\n大學徒躲到門後面。羊把她的掃把撞倒了，以為掃把要刮牠，高興地在上面磨了兩下，磨完回頭看，身上還是黃的，牠嘆了一口好長的氣。\n\n載紙的驢子站在窗戶外面吃草，羊也把背轉給牠看。驢子舔了一口，嚼了嚼，覺得味道不錯，又舔了一口。羊說不可以用舔的，要用刮的。\n\n賣魚乾的芬恩剛好走進來送貨。羊把屁股對著他。芬恩看了看羊，看了看魚，說：「No, thank you.」就把門關起來了。\n\n最後羊退到師傅面前。師傅這輩子刮過幾千張皮，沒有一張是自己走過來的。他的手比他的頭腦快，彎刀已經舉起來了。\n\n「來了來了！」羊閉緊眼睛，腳在地上踩來踩去，「要刮乾淨喔！乾淨才會有人要！」\n\n師傅的刀停住了。小學徒說，那是他第一次看見師傅的刀停在半空中，從前就算地震，他也會先把那一刀刮完。\n\n牠說的這句話，是他自己說的。他每天都說，對著每一張紙說。刮乾淨一點，乾淨才會有人要。學徒聽了十幾年，牆壁聽了十幾年，原來門外那一堆沒有人要的碎皮，也聽了十幾年。\n\n「你……」師傅把刀放低，「你已經很好了，不用刮。」\n\n這句話說壞了。羊睜開眼睛，看看牆上那些雪白的紙，再看看自己。牠身上有墨漬，有油漬，有一塊寫過藥單，還有一塊寫到一半就停了。\n\n「你騙人，」羊說，「你們都不要我。」\n\n牠的聲音變得好小，小到桌子上的小學徒都探出頭來。\n\n「那我自己去，」牠說，「我自己去泡。泡完就乾淨了。」\n\n牠轉過身，這一次是頭在前面，砰的一聲撞開後門，往泡皮的大木桶跑去了。",
-      "next": "a09"
+      "next": "a10"
     },
-    "a09": {
+    "a10": {
       "type": "line",
       "speaker": "mill-master",
       "expr": "surprised",
       "text": "那是石灰水！牠一泡下去，身上的字就全部沒有了！",
       "en": "That is lime water! All its words will go away!",
-      "next": "a10"
+      "next": "a11"
     },
-    "a10": {
+    "a11": {
       "type": "narration",
       "text": "你們追出去的時候，羊已經不見了。只有地上留著一個一個圓圓的印子，沾著白粉，彎彎曲曲地往外走。",
       "en": "The sheep is gone. But there are round white marks on the ground.",
@@ -346,18 +352,24 @@
     },
     "b16": {
       "type": "narration",
-      "text": "諾拉蹲下來，小心地把羊扶起來，幫牠把一隻翻過去的耳朵翻回來。羊的肩膀旁邊破了一個洞，裡面的碎皮一直掉，牠走一步，就掉一片。",
-      "en": "The sheep has a hole. Small skins fall out.",
+      "text": "師傅和學徒們也追到了，全部站在一條線外面喘氣。師傅看見羊身上的字，趕快把手上的彎刀藏到背後去。",
+      "en": "The master comes, too. He hides his knife.",
       "next": "b17"
     },
     "b17": {
+      "type": "narration",
+      "text": "諾拉蹲下來，小心地把羊扶起來，幫牠把一隻翻過去的耳朵翻回來。羊的肩膀旁邊破了一個洞，裡面的碎皮一直掉，牠走一步，就掉一片。",
+      "en": "The sheep has a hole. Small skins fall out.",
+      "next": "b18"
+    },
+    "b18": {
       "type": "line",
       "speaker": "apprentice",
       "text": "要先補起來。不補好，字都掉光了。你們幫我找，找一片跟這個洞一樣的。",
       "en": "We must fix the hole first. Help me find a piece.",
-      "next": "b18"
+      "next": "b19"
     },
-    "b18": {
+    "b19": {
       "type": "narration",
       "text": "你們在草地上翻找，找出三片都是三角形的碎皮。洞也是三角形，三個邊，一邊三公分，一邊四公分，一邊五公分。",
       "en": "The hole has three sides. You find three small pieces.",
@@ -369,37 +381,37 @@
       "options": [
         {
           "text": "形狀很像，可是每一邊都長一倍的那一片",
-          "next": "b19"
+          "next": "b20"
         },
         {
           "text": "邊長一樣是三、四、五公分，只是翻了面的那一片",
-          "next": "b21"
+          "next": "b22"
         },
         {
           "text": "有兩邊一樣長，第三邊短一公分的那一片",
-          "next": "b20"
+          "next": "b21"
         }
       ]
     },
-    "b19": {
+    "b20": {
       "type": "narration",
       "text": "你把它蓋上去，把整個洞都蓋住了，連羊的脖子也蓋住了。羊說，前面黑黑的。形狀像沒有用，大小也要一樣才行。",
       "en": "It is too big. The sheep cannot see.",
-      "next": "b22"
-    },
-    "b20": {
-      "type": "narration",
-      "text": "你蓋上去，兩邊都對齊了，第三邊卻露出一條縫，羊說有風跑進來。要三個邊都一樣長，才蓋得剛剛好。",
-      "en": "It is too short. The wind comes in.",
-      "next": "b22"
+      "next": "b23"
     },
     "b21": {
       "type": "narration",
-      "text": "你把那片皮翻個面，轉一轉，放上去。角對角，邊對邊，剛剛好，連一根頭髮都塞不進去。",
-      "en": "You turn it over. It is just right!",
-      "next": "b22"
+      "text": "你蓋上去，兩邊都對齊了，第三邊卻露出一條縫，羊說有風跑進來。要三個邊都一樣長，才蓋得剛剛好。",
+      "en": "It is too short. The wind comes in.",
+      "next": "b23"
     },
     "b22": {
+      "type": "narration",
+      "text": "你把那片皮翻個面，轉一轉，放上去。角對角，邊對邊，剛剛好，連一根頭髮都塞不進去。",
+      "en": "You turn it over. It is just right!",
+      "next": "b23"
+    },
+    "b23": {
       "type": "narration",
       "text": "諾拉穿好針，把那片三、四、五公分的皮縫上去。她縫一針，看一眼，再縫一針。羊叫了一聲，說好癢，可是牠站得很穩，一步也沒有動。",
       "en": "Nora closes the hole. The sheep stands very still.",
@@ -462,7 +474,7 @@
     "p01": {
       "type": "passage",
       "title": "羊身上讀到的三件事",
-      "text": "【肩膀上的一塊，聞起來有藥味】\n　　咳嗽。蜂蜜兩匙，薑三片，熱水一碗，早晚各喝一次。孩子不肯喝，就說是糖水。三天沒有好，再來找我，半夜也可以敲門。\n\n　　【背上的一塊，邊邊很軟，好像常常有人摸】\n　　睡吧，睡吧，小船靠了岸，\n　　月亮幫你看著帆。\n　　（下面裁掉了，沒有了。）\n\n　　【屁股上的一塊，有一個釘子洞】\n　　南門外，第三棵柳樹，綠色的門。敲大聲一點，阿公耳朵不好。",
+      "text": "【肩膀上的一塊，聞起來有藥味】\n　　咳嗽。蜂蜜兩匙，薑三片，熱水一碗，早晚各喝一次。喝完蓋好被子，讓他流一點汗。孩子不肯喝，就說是糖水，不要捏他的鼻子。三天沒有好，再來找我，半夜也可以敲門，我睡得很淺。\n\n　　【背上的一塊，邊邊很軟，好像常常有人摸】\n　　睡吧，睡吧，小船靠了岸，\n　　月亮幫你看著帆。\n　　（旁邊畫著一艘小船，船上坐著一個比船還大的人。下面裁掉了，沒有了。）\n\n　　【屁股上的一塊，有一個釘子洞】\n　　南門外，第三棵柳樹，綠色的門。敲大聲一點，阿公耳朵不好。他要是問你是誰，就說是來下棋的，他馬上就會開。",
       "questions": [
         {
           "id": "m4-scraped-sheep-p01-1",
@@ -508,24 +520,30 @@
     },
     "c09": {
       "type": "narration",
-      "text": "羊跳了三次，凳子坐垮了三張。小龍很佩服，牠一張也沒有坐垮過。",
-      "en": "The sheep jumps three times. All the chairs are broken.",
+      "text": "念到下棋的時候，羊問，誰贏了？你和諾拉都說不知道。羊想了一下，說那阿公一定還在等人去下。",
+      "en": "\"Who won the game?\" the sheep asks. You do not know.",
       "next": "c10"
     },
     "c10": {
+      "type": "narration",
+      "text": "羊跳了三次，凳子坐垮了三張。小龍很佩服，牠一張也沒有坐垮過。",
+      "en": "The sheep jumps three times. All the chairs are broken.",
+      "next": "c11"
+    },
+    "c11": {
       "type": "line",
       "speaker": "sheep",
       "text": "那首歌，後面呢？",
       "en": "What comes next in the song?",
-      "next": "c11"
-    },
-    "c11": {
-      "type": "narration",
-      "text": "你和諾拉找了又找。歌的下面裁得很直，是紙坊的刀裁的。剩下的那一半，應該也丟在碎皮堆裡，不是在牠的左腿，就是在牠的右腿。",
-      "en": "The song is cut. The other part must be here, too.",
       "next": "c12"
     },
     "c12": {
+      "type": "narration",
+      "text": "你和諾拉找了又找。歌的下面裁得很直，是紙坊的刀裁的。剩下的那一半，應該也丟在碎皮堆裡，不是在牠的左腿，就是在牠的右腿。",
+      "en": "The song is cut. The other part must be here, too.",
+      "next": "c13"
+    },
+    "c13": {
       "type": "narration",
       "text": "羊乖乖把四條腿都伸出來。你們找到六片邊邊很軟的皮，切口可以對得起來。",
       "en": "You find six soft pieces.",
@@ -545,22 +563,22 @@
         "去遠方的人，就到家了。"
       ],
       "explanation": "先說船和月亮，再請風和狗安靜，最後天亮了，人也到家了。唱歌的人一面哄孩子睡，一面也在等一個人回來。",
-      "next": "c13"
-    },
-    "c13": {
-      "type": "narration",
-      "text": "諾拉不會唱歌，她用念的，念得很輕。念到「就到家了」，羊的眼睛已經閉起來，鼻子發出咻、咻的聲音。小龍也睡著了，頭枕在羊的肚子上。",
-      "en": "Nora reads the song. The sheep and the dragon go to sleep.",
-      "listen": "song",
       "next": "c14"
     },
     "c14": {
       "type": "narration",
-      "text": "「不知道他有沒有到家。」諾拉說。",
-      "en": "\"Did he come home?\" says Nora.",
+      "text": "諾拉不會唱歌，她用念的，念得很輕。念到「就到家了」，羊的眼睛已經閉起來，鼻子發出咻、咻的聲音。小龍也睡著了，頭枕在羊的肚子上。",
+      "en": "Nora reads the song. The sheep and the dragon go to sleep.",
+      "listen": "song",
       "next": "c15"
     },
     "c15": {
+      "type": "narration",
+      "text": "「不知道他有沒有到家。」諾拉說。",
+      "en": "\"Did he come home?\" says Nora.",
+      "next": "c16"
+    },
+    "c16": {
       "type": "narration",
       "text": "你沒有回答。寫這首歌的人，那個等的人，還有那個孩子，現在在哪裡？這張皮後來寫過別的，又刮掉，又寫。你從來沒有想過，一張白紙上面有這麼多人。",
       "en": "So many people were on this paper before.",
@@ -570,15 +588,15 @@
       "type": "tale",
       "title": "羊的左邊有一封信",
       "text": "羊睡著了，翻了個身，左邊朝上。你和諾拉就繼續念左邊。\n\n左邊的字最亂。有一塊寫著：「你再不還我雨傘，我就」，後面沒有了。你和諾拉猜了好久，他到底要怎樣？諾拉猜他要去告訴老師，你猜他要去借走對方的帽子。有一塊寫著：「鹽、線、兩顆鈕扣，不要買糖」，「不要買糖」底下畫了三條線，旁邊有另外一個人的字，小小的：「買一顆就好」。還有一塊，從頭到尾只有「大小多少、大小多少」，寫到第四行，變成了一隻貓。\n\n你們笑得肚子都痛了，又要忍住，怕把羊吵醒。\n\n「這個人現在幾歲了？」你指著貓問。\n\n諾拉摸摸那塊皮的厚薄，說這種皮是二十年前做的。所以畫貓的孩子，現在是大人了，說不定也有孩子了，說不定他的孩子寫字寫到第四行，也會畫貓。\n\n太陽愈來愈低，筆痕愈來愈清楚。諾拉用手指跟著下一塊走，念得很慢。\n\n「老……師……好。我現在在鎮上，替人寫信。弟弟和妹妹，都有鞋子穿了。」\n\n她停下來找後面的字。棚子外面，也有人停了下來。\n\n「從前我把自己的名字寫錯，」諾拉念，「您說不要緊，再寫一次。那張紙好白，我捨不得寫太大。謝謝您幫我們買紙。」\n\n「還有呢？」有人問。\n\n是師傅。他站在棚子的柱子旁邊，不知道站了多久，圍裙上都是粉，手上沒有拿刀。\n\n諾拉嚇得站起來，以為自己做錯事了。師傅搖搖手，叫她坐下。他走過來，膝蓋喀的一聲，跪在草地上，把臉湊到羊的身邊看。他伸出一根手指，跟著那條溝走，走得比你和諾拉都慢。\n\n「還有兩個字，」師傅說，「是他的名字。」\n\n你想起來了。那天在木架前面，你問他那封信呢，他說大概也刮掉了吧，紙很好的。\n\n他把那兩個字摸了一遍，又摸了一遍。他沒有說話，只是把羊身上翹起來的線頭塞回去，塞得很仔細，好像在幫誰拉好衣領。\n\n後來他站起來，拍掉膝蓋上的草，看著那堆剩下的碎皮。\n\n「我刮了四十年，」他說，「一次也沒有回頭看過。」",
-      "next": "c16"
-    },
-    "c16": {
-      "type": "narration",
-      "text": "師傅清一清喉嚨，說剩下的碎皮不要丟了，找個箱子裝起來。大學徒馬上去倉庫搬了一個木箱，拿尺量了量。",
-      "en": "\"Keep the small skins,\" the master says. They bring a box.",
       "next": "c17"
     },
     "c17": {
+      "type": "narration",
+      "text": "師傅清一清喉嚨，說剩下的碎皮不要丟了，找個箱子裝起來。大學徒馬上去倉庫搬了一個木箱，拿尺量了量。",
+      "en": "\"Keep the small skins,\" the master says. They bring a box.",
+      "next": "c18"
+    },
+    "c18": {
       "type": "line",
       "speaker": "girl",
       "text": "裡面長三十公分，寬二十公分，高十公分。碎皮要壓成一塊一塊才好放，一塊長寬高都是十公分。這裡裝得下幾塊？",
@@ -591,44 +609,44 @@
       "options": [
         {
           "text": "三塊，因為長的那邊可以排三塊",
-          "next": "c18"
-        },
-        {
-          "text": "六塊，一排三塊，可以排兩排",
           "next": "c19"
         },
         {
-          "text": "六十塊，因為三十加二十再加十",
+          "text": "六塊，一排三塊，可以排兩排",
           "next": "c20"
+        },
+        {
+          "text": "六十塊，因為三十加二十再加十",
+          "next": "c21"
         }
       ]
     },
-    "c18": {
+    "c19": {
       "type": "narration",
       "text": "小學徒放了三塊進去，旁邊還空著一排。他又放了三塊，剛好滿了，蓋子一蓋就合起來。",
       "en": "Three go in. Then three more go in. The box is full.",
-      "next": "c21"
-    },
-    "c19": {
-      "type": "narration",
-      "text": "小學徒照你說的放，一排三塊，放了兩排，剛好滿了，蓋子一蓋就合起來。",
-      "en": "You are right. Six blocks go in. The box is full.",
-      "next": "c21"
+      "next": "c22"
     },
     "c20": {
       "type": "narration",
-      "text": "小學徒放到第六塊就滿了，剩下的五十四塊，他抱在懷裡，不知道要放哪裡。大學徒叫他先放下來，再數一遍。",
-      "en": "Six blocks go in. The box is full.",
-      "next": "c21"
+      "text": "小學徒照你說的放，一排三塊，放了兩排，剛好滿了，蓋子一蓋就合起來。",
+      "en": "You are right. Six blocks go in. The box is full.",
+      "next": "c22"
     },
     "c21": {
+      "type": "narration",
+      "text": "小學徒放到第六塊就滿了，剩下的五十四塊，他抱在懷裡，不知道要放哪裡。大學徒叫他先放下來，再數一遍。",
+      "en": "Six blocks go in. The box is full.",
+      "next": "c22"
+    },
+    "c22": {
       "type": "line",
       "speaker": "girl",
       "text": "一塊一千立方公分，六塊，六千立方公分。剛好！",
       "en": "Six blocks. It is just right!",
-      "next": "c22"
+      "next": "c23"
     },
-    "c22": {
+    "c23": {
       "type": "narration",
       "text": "羊聽見「剛好」，在夢裡踢了一下腿。",
       "en": "The sheep moves its leg in a dream.",
@@ -636,11 +654,17 @@
     },
     "d01": {
       "type": "narration",
-      "text": "你跑下地窖，一口氣把羊的事說完。老先生本來在磨墨，聽到「身上都是字」，墨條停了。他戴好帽子，說要上去看看。你從來沒有看過他在天黑以前走出地窖。",
-      "en": "You tell the old man. He wants to see the sheep.",
+      "text": "羊睡醒了，師傅拿掃把進來掃地，看見牠又把背轉過來，手上的掃把舉也不是，放也不是。羊說，不是要刮，是那裡還沒有念。",
+      "en": "The sheep turns its back to the master. \"Read here!\" it says.",
       "next": "d02"
     },
     "d02": {
+      "type": "narration",
+      "text": "你跑下地窖，一口氣把羊的事說完。老先生本來在磨墨，聽到「身上都是字」，墨條停了。他戴好帽子，說要上去看看。你從來沒有看過他在天黑以前走出地窖。",
+      "en": "You tell the old man. He wants to see the sheep.",
+      "next": "d03"
+    },
+    "d03": {
       "type": "narration",
       "text": "諾拉正在幫羊梳耳朵。她一看見老先生，馬上站直，領子拉正，鞋跟靠攏，梳子藏在背後。",
       "en": "Nora sees him. She stands very straight.",
@@ -650,60 +674,60 @@
       "type": "tale",
       "title": "會說「不」的羊",
       "text": "老先生走得很慢，一直走到羊的旁邊。太陽快要下山了，光線又低又斜，把羊身上的字照得一清二楚，連草都看起來比較暗。\n\n他彎下腰看。看肩膀，看背，看屁股上的門牌。他看字的時候，跟平常一樣專心，嘴唇一動一動的，好像在心裡跟著念。你站在旁邊等，很想聽他說一句「讀得很好」。你和諾拉花了一整天，才讀出這麼多。\n\n他直起腰。\n\n「刮得不夠乾淨。」他說。\n\n你的心咚地掉了一下。你不知道他是什麼意思。是師傅刮得不好？還是你們不應該念？\n\n諾拉兩隻手貼在裙子上，看著自己的鞋尖。你知道她很怕他，雖然你不懂為什麼要怕。她的嘴巴打開，又閉起來。你以為她不會說話了。\n\n「牠比較喜歡這樣。」諾拉說。\n\n她只說了一遍。\n\n老先生看著她。風把棚子上的皮吹得啪啪響。平常你說什麼，他都接得住，你說錯了，他也會幫你找到一個對的地方。這一次，他沒有接話。\n\n小學徒從柱子後面探出頭來，看看諾拉，又看看先生，趕快把頭縮回去。他後來跟你說，那時候他數到十七，才聽見有人呼吸。\n\n這時候羊醒了，聞到陌生人的味道，搖搖晃晃站起來。老先生伸出手，好像想摸一摸牠脖子下面那一片皮。那是新的皮，白得很，不像別的那麼黃，是這幾年才丟出來的，一小塊一小塊，縫了好多片。\n\n「這裡我們還沒有念，」你趕快說，「這裡都是短短的。」\n\n諾拉歪著頭看，嘴唇動了動。「不，」她念，「不。不。不。這裡也是，『不』。」\n\n全部都是同一個字。一片一片，從脖子一直排到胸口。你一看就認出來了，橫，撇，豎，還有離開一點點的那一點。你高興得跳起來。「是先生寫的！」你說，「是你寫壞的那些！」\n\n羊低頭看看自己的胸口。\n\n「不？」羊說。\n\n牠覺得這個字很好用，又試了一次。「不！」牠把頭抬高，對著師傅的刮刀說：「不！」對著大木桶說：「不！不！」牠跳過三張壞掉的凳子，一路喊到溪邊去：「不要刮！不要刮！」\n\n學徒們笑得站不住，小龍也跟在後面喊。\n\n老先生沒有笑，也沒有生氣。他站在那裡，手還伸在半空中，看著那隻羊愈跑愈遠。\n\n「……牠會用。」他說。聲音很小，你不知道他在跟誰說。",
-      "next": "d03"
-    },
-    "d03": {
-      "type": "narration",
-      "text": "羊跑了一圈回來，喘著氣，站在諾拉旁邊。老先生的袖子隨風動了一下，羊的鼻子皺起來，往後退了一步，躲到諾拉後面去。",
-      "en": "The sheep smells his sleeve. It hides behind Nora.",
-      "listen": "behind",
       "next": "d04"
     },
     "d04": {
       "type": "narration",
-      "text": "小龍看看羊，又看看你。牠沒有說「你看吧」。你假裝沒有看見。",
-      "en": "The dragon looks at you. You look away.",
+      "text": "羊跑了一圈回來，喘著氣，站在諾拉旁邊。老先生的袖子隨風動了一下，羊的鼻子皺起來，往後退了一步，躲到諾拉後面去。",
+      "en": "The sheep smells his sleeve. It hides behind Nora.",
+      "listen": "behind",
       "next": "d05"
     },
     "d05": {
       "type": "narration",
-      "text": "老先生下地窖以前，問諾拉用的是什麼筆。諾拉把那枝比小指頭還短的筆拿出來，兩隻手捧著。他看了看，還給她，什麼也沒有說。",
-      "en": "He asks to see Nora's pen. It is very short.",
+      "text": "小龍看看羊，又看看你。牠沒有說「你看吧」。你假裝沒有看見。",
+      "en": "The dragon looks at you. You look away.",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
-      "text": "第二天早上，諾拉的桌子上放著一枝新筆。筆桿又直又滑，毛一根也沒有岔開。她不敢碰，先去洗了兩次手。",
-      "en": "The next day, there is a new pen on Nora's desk.",
+      "text": "老先生下地窖以前，問諾拉用的是什麼筆。諾拉把那枝比小指頭還短的筆拿出來，兩隻手捧著。他看了看，還給她，什麼也沒有說。",
+      "en": "He asks to see Nora's pen. It is very short.",
       "next": "d07"
     },
     "d07": {
+      "type": "narration",
+      "text": "第二天早上，諾拉的桌子上放著一枝新筆。筆桿又直又滑，毛一根也沒有岔開。她不敢碰，先去洗了兩次手。",
+      "en": "The next day, there is a new pen on Nora's desk.",
+      "next": "d08"
+    },
+    "d08": {
       "type": "line",
       "speaker": "apprentice",
       "text": "先生給我的。……是給我的嗎？會不會放錯桌子？",
       "en": "It is from him. Is it for me?",
-      "next": "d08"
-    },
-    "d08": {
-      "type": "narration",
-      "text": "你說，一定是給妳的。你也替她高興，真的。只是有一點點，很小很小的一點點，你在想，他還沒有送過筆給你。",
-      "en": "You are happy for her. But he never gave you a pen.",
       "next": "d09"
     },
     "d09": {
       "type": "narration",
-      "text": "這個念頭跑得很快，你還來不及看清楚，諾拉已經把你拉到倉庫的牆邊，左右看了兩次。",
-      "en": "Nora takes you behind the wall. She looks around.",
+      "text": "你說，一定是給妳的。你也替她高興，真的。只是有一點點，很小很小的一點點，你在想，他還沒有送過筆給你。",
+      "en": "You are happy for her. But he never gave you a pen.",
       "next": "d10"
     },
     "d10": {
+      "type": "narration",
+      "text": "這個念頭跑得很快，你還來不及看清楚，諾拉已經把你拉到倉庫的牆邊，左右看了兩次。",
+      "en": "Nora takes you behind the wall. She looks around.",
+      "next": "d11"
+    },
+    "d11": {
       "type": "line",
       "speaker": "apprentice",
       "text": "你昨天念的時候，沒有問我「這個有什麼用」。別人都會問。",
       "en": "You did not ask, \"Why do we read this?\"",
-      "next": "d11"
+      "next": "d12"
     },
-    "d11": {
+    "d12": {
       "type": "line",
       "speaker": "apprentice",
       "text": "我知道一整個櫃子的紙，比羊還奇怪。……比羊還奇怪。等大家去吃飯，我帶你去看。",

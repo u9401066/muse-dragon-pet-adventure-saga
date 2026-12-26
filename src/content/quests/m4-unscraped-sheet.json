@@ -377,11 +377,17 @@
     },
     "b05": {
       "type": "narration",
-      "text": "他把布摺好，又攤開。你以為他不會再說了。",
-      "en": "He stops for a while.",
+      "text": "你把「恕不奉告」四個字抄在小紙條上，跟別的地方抄來的那幾張夾在一起。每一張都寫得很客氣，每一張都是叫人不要再問。",
+      "en": "You copy the polite words. They all say, \"Do not ask.\"",
       "next": "b06"
     },
     "b06": {
+      "type": "narration",
+      "text": "他把布摺好，又攤開。你以為他不會再說了。",
+      "en": "He stops for a while.",
+      "next": "b07"
+    },
+    "b07": {
       "type": "line",
       "speaker": "mill-master",
       "text": "你問先生是誰。我不能說，我答應過他。可是我可以跟你說一件我自己的事。",
@@ -392,22 +398,22 @@
       "type": "tale",
       "title": "叫了一整天的名字",
       "text": "「有一年冬天，我送紙出去，回來的路上，起了白。」師傅說。\n\n那不是雪，也不是霧。雪會冷，霧會溼，那個什麼都沒有。一開始，是前面的路看不見了。後來驢子看不見了，他手上還抓著繩子，繩子的另外一頭是白的。他叫驢子的名字，叫到一半，想不起來牠叫什麼。\n\n他想，沒關係，我往前走就會到家。然後他想不起來家在前面還是後面。\n\n再後來，他站在那裡，不知道自己為什麼要站著。他看見自己的手，白白的，他想，這雙手是做什麼的？他一點也不害怕。他說，最可怕的就是這個，那時候他一點也不害怕，心裡乾乾淨淨的，好像一張刮好的紙。\n\n「然後，我聽見有人在叫。」\n\n聲音好遠，像從水底下傳來的。有人在叫一個名字。叫一次，停一下，再叫一次。他聽了很久，心想，這個人真可憐，他要找的人怎麼都不回答他？\n\n那個聲音沒有停。\n\n一直叫，一直叫。叫到後來，聲音啞了，破了，中間會咳嗽，咳完了，又從頭叫起。那個名字有兩個字，每一個字都念得清清楚楚，一點也沒有含糊過去。\n\n「不知道聽到第幾百次，」師傅說，「我忽然覺得，這個名字好耳熟。」\n\n他試著跟著念了一次。念出來，舌頭剛好放得進去，像腳伸進自己的鞋子。\n\n那是他的名字。\n\n他轉過身，朝著聲音走。走著走著，手上又有了繩子，繩子的那一頭又有了驢子。白的外面站著一個人，頭髮上、肩膀上都是雪，手伸進白裡面，伸得直直的。他抓住了那隻手，才發現天已經黑了。那個人從早上站到晚上，站在風裡，叫了他一整天的名字。\n\n「他只在我們的帳簿上，看過我的名字一次，」師傅說，「他就記得了。那天走丟的不只我一個人，他一個一個叫。我走的時候回頭看，他還站在那裡，叫下一個。他已經沒有聲音了，只有嘴巴在動。」\n\n師傅把手翻過來。那雙手又白又皺，泡了四十年的石灰水。\n\n「我有四十年的手藝，有這間紙坊，有名字可以給人家叫。都是那天他還給我的。後來他每年春天來借地窖，他說，不要告訴別人他是誰。我就沒有說。」\n\n「他交代過的事，我從來沒有問過為什麼，」師傅說，「我欠他的。」",
-      "next": "b07"
-    },
-    "b07": {
-      "type": "narration",
-      "text": "你把手上的布捏得好緊。你準備了很多生氣的話，現在每一句都卡住了。",
-      "en": "You wanted to be angry. Now it is hard.",
       "next": "b08"
     },
     "b08": {
+      "type": "narration",
+      "text": "你把手上的布捏得好緊。你準備了很多生氣的話，現在每一句都卡住了。",
+      "en": "You wanted to be angry. Now it is hard.",
+      "next": "b09"
+    },
+    "b09": {
       "type": "line",
       "speaker": "mill-master",
       "text": "我活到五十六歲，沒有見過比他更好的人。",
       "en": "I never met a better man than him.",
-      "next": "b09"
+      "next": "b10"
     },
-    "b09": {
+    "b10": {
       "type": "narration",
       "text": "你想說不是。你打開背包，翻來翻去，要找一樣東西，可以證明師傅說錯了。",
       "en": "You want to say, \"No!\" You look in your bag.",
@@ -419,77 +425,77 @@
       "options": [
         {
           "text": "書塔的公文，把諾拉調走的那一張",
-          "next": "b10"
-        },
-        {
-          "text": "他留給你的那枝筆",
           "next": "b11"
         },
         {
-          "text": "沒有，這句話我找不到破綻",
+          "text": "他留給你的那枝筆",
           "next": "b12"
+        },
+        {
+          "text": "沒有，這句話我找不到破綻",
+          "next": "b13"
         }
       ]
     },
-    "b10": {
+    "b11": {
       "type": "narration",
       "text": "你把公文念了一遍。上面說謝謝，說請，說諾拉很細心，連她的名字都寫得一筆不差。每一句都是真的。你找不到哪一個字可以指給師傅看。",
       "en": "The letter is polite. Every word is true.",
       "next": "ch02"
     },
-    "b11": {
+    "b12": {
       "type": "narration",
       "text": "你把筆拿出來。三個凹槽，剛好放進你的三根手指。一個不好的人，會花好幾個晚上刻這個嗎？你把筆又收回去了。",
       "en": "The pen fits your hand. A bad man would not make this.",
       "next": "ch02"
     },
-    "b12": {
+    "b13": {
       "type": "narration",
       "text": "你把背包合起來。他救過師傅，這是真的。他救過一個鎮，這是真的。他把諾拉送走了，這也是真的。三件事是同一個人做的，每一件都沒有破綻。",
       "en": "He saved people. He sent Nora away. All of this is true.",
-      "next": "b13"
+      "next": "b14"
     },
-    "b13": {
+    "b14": {
       "type": "narration",
       "text": "你從來沒有碰過這種題目。以前你只要找到那句假話，事情就解開了。",
       "en": "Before, you only had to find the lie. There is no lie here.",
       "listen": "lie",
-      "next": "b14"
+      "next": "b15"
     },
-    "b14": {
+    "b15": {
       "type": "line",
       "speaker": "mill-master",
       "text": "那天早上，車子來的時候，我想起他叫我名字的聲音，嘴巴就張不開了。……我對不起諾拉。她的名字，我一次也沒有叫。",
       "en": "That morning I could not say no. I am sorry for Nora.",
-      "next": "b15"
-    },
-    "b15": {
-      "type": "narration",
-      "text": "你說，你也是。你把拓片的事從頭說了一遍，說是你拿給老先生看的。這是你第二次說，還是一樣難說。",
-      "en": "\"Me, too,\" you say. You tell him what you did.",
       "next": "b16"
     },
     "b16": {
+      "type": "narration",
+      "text": "你說，你也是。你把拓片的事從頭說了一遍，說是你拿給老先生看的。這是你第二次說，還是一樣難說。",
+      "en": "\"Me, too,\" you say. You tell him what you did.",
+      "next": "b17"
+    },
+    "b17": {
       "type": "line",
       "speaker": "mill-master",
       "text": "我知道。那個早上，你的背包開著。……你那幾天走路都用跳的，我以前沒有看過你那麼高興，我也沒有問你為什麼。",
       "en": "I know. You were so happy those days. I did not ask why.",
-      "next": "b17"
-    },
-    "b17": {
-      "type": "narration",
-      "text": "他好像每一件事都看見了，粉筆線，跳著走路的你，地窖的燈。他每一次都沒有問。",
-      "en": "He saw everything. But he did not ask.",
       "next": "b18"
     },
     "b18": {
+      "type": "narration",
+      "text": "他好像每一件事都看見了，粉筆線，跳著走路的你，地窖的燈。他每一次都沒有問。",
+      "en": "He saw everything. But he did not ask.",
+      "next": "b19"
+    },
+    "b19": {
       "type": "line",
       "speaker": "mill-master",
       "text": "我應該要問的。",
       "en": "I should ask.",
-      "next": "b19"
+      "next": "b20"
     },
-    "b19": {
+    "b20": {
       "type": "narration",
       "text": "兩個人把剩下的架子擦完了，誰也沒有再說話。擦到最後一根，師傅把布摺好，放在你手上，好像交給你一樣很重要的東西。",
       "en": "You clean the racks together to the last one.",
@@ -564,6 +570,12 @@
     },
     "c11": {
       "type": "narration",
+      "text": "你低頭看那個補上去的「不」。你想起地窖裡的話：這個字只有四筆，太簡單了，寫的人很容易就把它漏掉。",
+      "en": "You remember the old man. \"People can forget it easily.\"",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
       "text": "沒有人接話。過了一會兒，大學徒站起來，去拿了一張新紙，貼在牆上，叫小學徒坐下來一起寫。他們吵了一個下午，才寫完四行。",
       "en": "They write something new together. They put it on the wall.",
       "next": "p01"
@@ -571,7 +583,7 @@
     "p01": {
       "type": "passage",
       "title": "學徒的新規矩",
-      "text": "（貼在〈一張好紙〉的旁邊，字有大有小，有兩種筆跡）\n\n　　一、抄以前先念一遍。大聲念，羊也要聽得到。\n\n　　二、看不懂要問。問了還是不懂，就寫「不懂」，不可以假裝懂。\n\n　　三、寫錯了劃一條線，旁邊再寫。不要刮掉，這樣才知道是哪裡錯的。\n\n　　四、抄完要抄第二便（劃掉）遍，兩張放在一起對。這一條是諾拉的。",
+      "text": "（貼在〈一張好紙〉的旁邊，字有大有小，有兩種筆跡）\n\n　　一、抄以前先念一遍。大聲念，羊也要聽得到。念到好笑的可以笑，笑完要接著念。\n\n　　二、看不懂要問。問了還是不懂，就寫「不懂」，不可以假裝懂。一個人不懂是一個人，兩個人不懂就去問師傅。\n\n　　三、寫錯了劃一條線，旁邊再寫。不要刮掉，這樣才知道是哪裡錯的。錯很多次的字，寫在牆上，給大家小心。\n\n　　四、抄完要抄第二便（劃掉）遍，兩張放在一起對。這一條是諾拉的。",
       "questions": [
         {
           "id": "m4-unscraped-sheet-p01-1",
@@ -613,53 +625,53 @@
           "explanation": "諾拉什麼都抄兩遍。她不在紙坊了，大學徒和小學徒把她的習慣變成大家的規矩，也記得是誰教他們的。"
         }
       ],
-      "next": "c12"
-    },
-    "c12": {
-      "type": "narration",
-      "text": "你想起書塔的公文。上面寫著，往後的舊紙，仍請照常收取，刮淨再用。這樣可以嗎？",
-      "en": "But the tower's letter said, \"Scrape the paper.\"",
       "next": "c13"
     },
     "c13": {
+      "type": "narration",
+      "text": "你想起書塔的公文。上面寫著，往後的舊紙，仍請照常收取，刮淨再用。這樣可以嗎？",
+      "en": "But the tower's letter said, \"Scrape the paper.\"",
+      "next": "c14"
+    },
+    "c14": {
       "type": "line",
       "speaker": "girl",
       "text": "它說要刮乾淨，又沒有說不可以先念。我看了三遍，真的沒有寫。",
       "en": "It did not say, \"Do not read it first.\" I checked.",
-      "next": "c14"
-    },
-    "c14": {
-      "type": "narration",
-      "text": "她看了三遍。以前的大學徒，連鞋子有沒有穿反都不看的。",
-      "en": "She checked it three times! She is like Nora now.",
       "next": "c15"
     },
     "c15": {
       "type": "narration",
-      "text": "師傅把那張紙看了一遍，又看了一遍。他皺著眉頭，兩個學徒縮起脖子，等著挨罵。這樣抄，一天抄不到從前的一半。",
-      "en": "The master reads it. The two workers are afraid.",
+      "text": "她看了三遍。以前的大學徒，連鞋子有沒有穿反都不看的。",
+      "en": "She checked it three times! She is like Nora now.",
       "next": "c16"
     },
     "c16": {
       "type": "narration",
-      "text": "師傅伸出手，從木架上拿下一張還沒有刮的舊紙，今天早上才送來的，走到大學徒前面。",
-      "en": "He takes an old paper from the rack.",
+      "text": "師傅把那張紙看了一遍，又看了一遍。他皺著眉頭，兩個學徒縮起脖子，等著挨罵。這樣抄，一天抄不到從前的一半。",
+      "en": "The master reads it. The two workers are afraid.",
       "next": "c17"
     },
     "c17": {
+      "type": "narration",
+      "text": "師傅伸出手，從木架上拿下一張還沒有刮的舊紙，今天早上才送來的，走到大學徒前面。",
+      "en": "He takes an old paper from the rack.",
+      "next": "c18"
+    },
+    "c18": {
       "type": "line",
       "speaker": "mill-master",
       "text": "……這上面寫什麼？",
       "en": "... What does this say?",
-      "next": "c18"
-    },
-    "c18": {
-      "type": "narration",
-      "text": "小學徒的嘴巴張得好大。羊從門口擠進來，大聲說了一個沒有人教過牠的字。",
-      "en": "The sheep comes in. It has a new word.",
       "next": "c19"
     },
     "c19": {
+      "type": "narration",
+      "text": "小學徒的嘴巴張得好大。羊從門口擠進來，大聲說了一個沒有人教過牠的字。",
+      "en": "The sheep comes in. It has a new word.",
+      "next": "c20"
+    },
+    "c20": {
       "type": "line",
       "speaker": "sheep",
       "expr": "excited",
@@ -735,30 +747,54 @@
     "t02": {
       "type": "tale",
       "title": "沒有寫過別的紙",
-      "text": "師傅把棉布打開。\n\n裡面是一張紙。你在紙坊住了快三個月，看過幾百張、幾千張白紙，可是這一張不一樣。它不是那種雪白的白，它帶一點點黃，像剛擠出來的牛奶，像清晨還沒有亮起來的天空。邊邊沒有裁過，彎彎的，摸得出來是羊肚子的形狀。\n\n「你拿側面看看。」師傅說。\n\n你把它舉到燈旁邊，慢慢地轉。諾拉教過你的，深的地方是筆壓下去的，細的地方是筆要離開的。你轉了一圈，又轉了一圈，用手指從左邊摸到右邊。\n\n一條溝也沒有。沒有藥單，沒有搖籃曲，沒有誰欠誰的蘿蔔。這是你第一次摸到一張什麼人都還沒有來過的紙。\n\n「這張沒有寫過別的，」師傅說，「這是新的。去年秋天，有一隻老羊，在山坡上睡著了，沒有再醒來。牧場的人把皮送給我。我泡的，我晾的，沒有刮過一刀。我做了四十年的紙，自己只留了這一張。」\n\n「為什麼要給我？」你說。你覺得自己最不應該拿這種東西。你把手縮到背後去。\n\n「我答應過別人一件事，」你說，「我沒有做到。這麼好的紙，我會把它弄壞。」\n\n師傅沒有把紙收回去。他想了一會兒，他這個人不太會講話，每一句都要先在心裡刮一刮，才拿得出來。\n\n「刮過的紙，寫錯了，刮掉就好。我教人這樣教了一輩子，」他說，「這張不一樣。你在上面寫一個字，它就一直是那個字。所以你寫以前，會想很久。」\n\n他把紙捲起來，用棉布包好，放在你的手上。\n\n「現在的你，會想很久。」他說，「所以給你。」\n\n你抱著那捲紙。奇怪，它有一點溫溫的，好像有人剛剛才抱過。小龍把臉貼上去，閉上眼睛，說裡面有草的味道，有太陽的味道，沒有別的味道。\n\n「要寫什麼？」你問。\n\n「我怎麼知道，」師傅說，「留到最要緊的時候。」\n\n「最要緊的時候，是什麼時候？」\n\n師傅拿起圍裙，擦了擦手。他的手已經很乾淨了，他還是擦了很久。\n\n「我那天早上，就是，」他說，「可是我沒有認出來。」",
+      "text": "師傅把棉布打開。\n\n裡面是一張紙。你在紙坊住了快三個月，看過幾百張、幾千張白紙，可是這一張不一樣。別的紙白得像雪，它帶一點點黃，像剛擠出來的牛奶，像清晨還沒有亮起來的天空。邊邊沒有裁過，彎彎的，摸得出來是羊肚子的形狀。\n\n「你拿側面看看。」師傅說。\n\n你把它舉到燈旁邊，慢慢地轉。諾拉教過你的，深的地方是筆壓下去的，細的地方是筆要離開的。你轉了一圈，又轉了一圈，用手指從左邊摸到右邊。\n\n一條溝也沒有。沒有藥單，沒有搖籃曲，沒有誰欠誰的蘿蔔。這是你第一次摸到一張什麼人都還沒有來過的紙。\n\n「這張沒有寫過別的，」師傅說，「這是新的。去年秋天，有一隻老羊，在山坡上睡著了，沒有再醒來。牧場的人把皮送給我。我泡的，我晾的，沒有刮過一刀。我做了四十年的紙，自己只留了這一張。」\n\n「為什麼要給我？」你說。你覺得自己最不應該拿這種東西。你把手縮到背後去。\n\n「我答應過別人一件事，」你說，「我沒有做到。這麼好的紙，我會把它弄壞。」\n\n師傅沒有把紙收回去。他想了一會兒，他這個人不太會講話，每一句都要先在心裡刮一刮，才拿得出來。\n\n「刮過的紙，寫錯了，刮掉就好。我教人這樣教了一輩子，」他說，「這張不一樣。你在上面寫一個字，它就一直是那個字。所以你寫以前，會想很久。」\n\n他把紙捲起來，用棉布包好，放在你的手上。\n\n「現在的你，會想很久。」他說，「所以給你。」\n\n你抱著那捲紙。奇怪，它有一點溫溫的，好像有人剛剛才抱過。小龍把臉貼上去，閉上眼睛，說裡面有草的味道，有太陽的味道，沒有別的味道。\n\n「要寫什麼？」你問。\n\n「我怎麼知道，」師傅說，「留到最要緊的時候。」\n\n「最要緊的時候，是什麼時候？」\n\n師傅拿起圍裙，擦了擦手。他的手已經很乾淨了，他還是擦了很久。\n\n「我那天早上，就是，」他說，「可是我沒有認出來。」",
       "next": "d09"
     },
     "d09": {
       "type": "narration",
-      "text": "第二天早上，你們要走了。你站在門口，回頭看那些晾架。上面夾著三張新的皮，風一吹，啪，啪，聲音還很少。",
-      "en": "The next morning, you leave. Three new skins are on the racks.",
+      "text": "天亮以前，你一個人下了地窖。桌子還是那麼乾淨。你把那枝新筆拿出來，在桌子前面坐了一會兒，寫了一個「不」。",
+      "en": "Before the sun is up, you go to the cellar and write \"no\".",
       "next": "d10"
     },
     "d10": {
       "type": "narration",
-      "text": "你把那張拓片的樣子又想了一遍。紙沒有了，可是你還記得。冬，三格看不見的，左邊都是三點，然後是口。三點，是水。",
-      "en": "You remember the three words. They are about water.",
-      "listen": "remember",
+      "text": "那一點，離開一點點。它還是站得好好的。他教你的每一件事都是對的，你的手全部記得，你坐在那裡，又高興，又難過，兩樣混在一起，分不開。",
+      "en": "The dot still stands well. Your hand remembers him.",
       "next": "d11"
     },
     "d11": {
+      "type": "narration",
+      "text": "小龍在樓梯上等你。你把那張紙摺好，沒有刮掉，也沒有帶走，放在抽屜裡，把燈吹熄。",
+      "en": "You put the paper in the drawer. You put out the lamp.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "太陽出來，你們要走了。你站在門口，回頭看那些晾架。上面夾著三張新的皮，風一吹，啪，啪，聲音還很少。",
+      "en": "The next morning, you leave. Three new skins are on the racks.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "你把那張拓片的樣子又想了一遍。紙沒有了，可是你還記得。冬，三格看不見的，左邊都是三點，然後是口。三點，是水。",
+      "en": "You remember the three words. They are about water.",
+      "listen": "remember",
+      "next": "d14"
+    },
+    "d14": {
       "type": "line",
       "speaker": "mill-master",
       "text": "東邊的高坡上，有個牧場。送羊皮來的人說，他們的羊每年都走到同一條河邊喝水。……他說，那裡沒有河。",
       "en": "Some sheep in the east go to a river. But there is no river there.",
-      "next": "d12"
+      "next": "d15"
     },
-    "d12": {
+    "d15": {
+      "type": "narration",
+      "text": "羊送你們到路口。牠知道不可以再往前了，就坐下來，把肩膀那一塊湊到你面前。你念給牠聽：蜂蜜兩匙，薑三片。",
+      "en": "The sheep walks with you. You read its words one more time.",
+      "next": "d16"
+    },
+    "d16": {
       "type": "narration",
       "text": "希爾薇看看你，你看看小龍。你把背包背好，走上往東邊的那條路。走了幾步，你發現自己靠著右邊走。",
       "en": "You take the road to the east. You walk on the right side.",

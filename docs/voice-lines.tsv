@@ -2106,8 +2106,10 @@ m4-empty-racks/a13.mp3	narrator	The paper falls off. A man puts it back with car
 m4-empty-racks/a14.mp3	narrator	Nora! She does not know! You must find her.
 m4-empty-racks/b01.mp3	narrator	She knows. She stands by the last cart with a small box.
 m4-empty-racks/b02.mp3	narrator	A man in grey talks to her. His voice is kind.
-m4-empty-racks/b03.mp3	narrator	You run to the cart. "Nora, I ..."
-m4-empty-racks/b04.mp3	narrator	The cart starts to go. You cannot hold it.
+m4-empty-racks/b03.mp3	narrator	You see his list. The words are small and clear.
+m4-empty-racks/b04.mp3	narrator	Two rubbings? The letter did not say that. How can they know?
+m4-empty-racks/b05.mp3	narrator	You run to the cart. "Nora, I ..."
+m4-empty-racks/b06.mp3	narrator	The cart starts to go. You cannot hold it.
 m4-empty-racks/c01.mp3	narrator	The big paper wyvern flies down.
 m4-empty-racks/c02.mp3	wyvern	Do not throw them away! They have words!
 m4-empty-racks/c03.mp3	narrator	It stands in the road. It thinks the paper is rubbish.
@@ -2174,15 +2176,18 @@ m4-half-rubbing/a20.mp3	narrator	You are nervous, too. The cellar light is still
 m4-half-rubbing/b01.mp3	narrator	Nora holds the paper. The dragon tries not to breathe.
 m4-half-rubbing/b02.mp3	narrator	The wind takes the paper! The dragon bites it. It breaks!
 m4-half-rubbing/b03.mp3	dragon	I did not eat it.
-m4-half-rubbing/b04.mp3	narrator	Nora is not angry. "We can fix it," she says.
-m4-half-rubbing/b05.mp3	narrator	Nora writes some notes by the side.
-m4-half-rubbing/b06.mp3	narrator	"Four question marks," says the dragon. "Are they waiting, too?"
-m4-half-rubbing/b07.mp3	narrator	Outside, the sheep shouts, "No!"
-m4-half-rubbing/b08.mp3	narrator	Nora puts out the lamp. Someone is walking outside.
-m4-half-rubbing/b09.mp3	old-penman	It is you. ... Are you still awake?
-m4-half-rubbing/b10.mp3	sheep	No! No!
-m4-half-rubbing/b11.mp3	narrator	You want to say hello. But Nora shakes her head.
-m4-half-rubbing/b12.mp3	narrator	He goes back to the cellar. The sheep did a good job.
+m4-half-rubbing/b04.mp3	narrator	Nora looks at the paper. You pull the dragon back.
+m4-half-rubbing/b05.mp3	narrator	Nora is not angry. "We can fix it," she says.
+m4-half-rubbing/b06.mp3	narrator	Nora writes some notes by the side.
+m4-half-rubbing/b07.mp3	narrator	She writes the day. She does not know the place.
+m4-half-rubbing/b08.mp3	narrator	"Only a guess," she writes. The next person must know that.
+m4-half-rubbing/b09.mp3	narrator	"Four question marks," says the dragon. "Are they waiting, too?"
+m4-half-rubbing/b10.mp3	narrator	Outside, the sheep shouts, "No!"
+m4-half-rubbing/b11.mp3	narrator	Nora puts out the lamp. Someone is walking outside.
+m4-half-rubbing/b12.mp3	old-penman	It is you. ... Are you still awake?
+m4-half-rubbing/b13.mp3	sheep	No! No!
+m4-half-rubbing/b14.mp3	narrator	You want to say hello. But Nora shakes her head.
+m4-half-rubbing/b15.mp3	narrator	He goes back to the cellar. The sheep did a good job.
 m4-half-rubbing/c01.mp3	narrator	You ask the master, "Where were you fifteen winters ago?"
 m4-half-rubbing/c02.mp3	narrator	"It snowed a lot," he says. Then he goes away.
 m4-half-rubbing/c03.mp3	narrator	Every adult does this. They do not talk about that winter.
@@ -2212,11 +2217,12 @@ m4-half-rubbing/c26.mp3	apprentice	He will change my words. Not now, please.
 m4-half-rubbing/c27.mp3	narrator	You do not understand. But you say, "OK. I will wait."
 m4-half-rubbing/c28.mp3	apprentice	Do you not want to know now?
 m4-half-rubbing/c29.mp3	narrator	You want to know very much. But you say, "I will wait."
-m4-half-rubbing/c30.mp3	narrator	You walk back in a line, on the right side.
-m4-half-rubbing/c31.mp3	narrator	The small window opens. You hear the old man's voice.
-m4-half-rubbing/c32.mp3	old-penman	Is that you? Can you help me tomorrow night?
-m4-half-rubbing/c33.mp3	narrator	He never asked you before. "Yes!" you say.
-m4-half-rubbing/c34.mp3	narrator	Nora stands very straight on the road.
+m4-half-rubbing/c30.mp3	narrator	The paper is very light. But you feel it on your back.
+m4-half-rubbing/c31.mp3	narrator	You walk back in a line, on the right side.
+m4-half-rubbing/c32.mp3	narrator	The small window opens. You hear the old man's voice.
+m4-half-rubbing/c33.mp3	old-penman	Is that you? Can you help me tomorrow night?
+m4-half-rubbing/c34.mp3	narrator	He never asked you before. "Yes!" you say.
+m4-half-rubbing/c35.mp3	narrator	Nora stands very straight on the road.
 m4-read-to-him/a01.mp3	narrator	There is one old yellow paper under the lamp.
 m4-read-to-him/a02.mp3	narrator	You sit down. Now your feet touch the floor.
 m4-read-to-him/a03.mp3	old-penman	I kept this for many years. I cannot see some words.
@@ -2246,14 +2252,15 @@ m4-read-to-him/a26.mp3	narrator	You are surprised. He puts his hand on your shou
 m4-read-to-him/a27.mp3	old-penman	You are the best student I ever had.
 m4-read-to-him/b01.mp3	narrator	You run up and light Dad's candle. You want to write home.
 m4-read-to-him/b02.mp3	narrator	The next day you help everyone. You feel so happy.
-m4-read-to-him/b03.mp3	narrator	The small boy writes a word on the ground.
-m4-read-to-him/b04.mp3	narrator	You find the good line. He writes ten more words.
-m4-read-to-him/b05.mp3	narrator	"Good," you say, and walk away. He looks at his word again.
-m4-read-to-him/b06.mp3	paper-boy	Will people call you "sir" one day?
-m4-read-to-him/b07.mp3	narrator	You laugh. But you think about it all afternoon.
-m4-read-to-him/b08.mp3	narrator	On the sixth day, Nora runs to you.
-m4-read-to-him/b09.mp3	apprentice	I can make the second copy tonight! We can check it tomorrow!
-m4-read-to-him/b10.mp3	narrator	You say yes. She smiles. It is only one more night.
+m4-read-to-him/b03.mp3	narrator	"The letter said they will come." You feel bad for them.
+m4-read-to-him/b04.mp3	narrator	The small boy writes a word on the ground.
+m4-read-to-him/b05.mp3	narrator	You find the good line. He writes ten more words.
+m4-read-to-him/b06.mp3	narrator	"Good," you say, and walk away. He looks at his word again.
+m4-read-to-him/b07.mp3	paper-boy	Will people call you "sir" one day?
+m4-read-to-him/b08.mp3	narrator	You laugh. But you think about it all afternoon.
+m4-read-to-him/b09.mp3	narrator	On the sixth day, Nora runs to you.
+m4-read-to-him/b10.mp3	apprentice	I can make the second copy tonight! We can check it tomorrow!
+m4-read-to-him/b11.mp3	narrator	You say yes. She smiles. It is only one more night.
 m4-read-to-him/c01.mp3	narrator	Sylvie is at the stream tonight. You go down to the cellar.
 m4-read-to-him/c02.mp3	narrator	The yellow paper is not there. He is washing his pens.
 m4-read-to-him/c03.mp3	narrator	You ask, "What can I read today?"
@@ -2276,7 +2283,7 @@ m4-read-to-him/c19.mp3	narrator	His hands stop. He turns around.
 m4-read-to-him/c20.mp3	old-penman	I must see the paper. One wrong word is very bad.
 m4-read-to-him/c21.mp3	narrator	He is right. He is always right. Your hand is in your bag.
 m4-read-to-him/c22.mp3	narrator	"I have a paper," you say. He turns around.
-m4-read-to-him/c23.mp3	narrator	One small blue scale is on the step. You keep it.
+m4-read-to-him/c23.mp3	narrator	One small bright scale is on the step. You keep it.
 m4-read-to-him/c24.mp3	narrator	You go up. The moon is round and bright.
 m4-read-to-him/c25.mp3	narrator	He did not say you are the best today.
 m4-read-to-him/c26.mp3	narrator	He will give it back tomorrow, you tell yourself.
@@ -2377,9 +2384,10 @@ m4-scraped-sheep/a04.mp3	paper-boy	Only one eye!
 m4-scraped-sheep/a05.mp3	narrator	The dragon smells the hole. It is happy.
 m4-scraped-sheep/a06.mp3	dragon	I smell ginger, medicine and children! So many people!
 m4-scraped-sheep/a07.mp3	narrator	You find a small skin with half a word on it.
-m4-scraped-sheep/a08.mp3	narrator	Someone shouts in the mill. A table falls down.
-m4-scraped-sheep/a09.mp3	mill-master	That is lime water! All its words will go away!
-m4-scraped-sheep/a10.mp3	narrator	The sheep is gone. But there are round white marks on the ground.
+m4-scraped-sheep/a08.mp3	narrator	The boy bows to the hole. "I was always nice!" he says.
+m4-scraped-sheep/a09.mp3	narrator	Someone shouts in the mill. A table falls down.
+m4-scraped-sheep/a10.mp3	mill-master	That is lime water! All its words will go away!
+m4-scraped-sheep/a11.mp3	narrator	The sheep is gone. But there are round white marks on the ground.
 m4-scraped-sheep/b01.mp3	narrator	Nora stands in front of the sheep. Her arms are open.
 m4-scraped-sheep/b02.mp3	apprentice	No. ... No!
 m4-scraped-sheep/b03.mp3	narrator	Nora is afraid. But she does not move.
@@ -2394,13 +2402,14 @@ m4-scraped-sheep/b12.mp3	narrator	The sheep looks at itself for a long time.
 m4-scraped-sheep/b13.mp3	sheep	There is something here.
 m4-scraped-sheep/b14.mp3	apprentice	Yes. It was always here.
 m4-scraped-sheep/b15.mp3	dragon	It is a sheep with words! It is bigger than a book!
-m4-scraped-sheep/b16.mp3	narrator	The sheep has a hole. Small skins fall out.
-m4-scraped-sheep/b17.mp3	apprentice	We must fix the hole first. Help me find a piece.
-m4-scraped-sheep/b18.mp3	narrator	The hole has three sides. You find three small pieces.
-m4-scraped-sheep/b19.mp3	narrator	It is too big. The sheep cannot see.
-m4-scraped-sheep/b20.mp3	narrator	It is too short. The wind comes in.
-m4-scraped-sheep/b21.mp3	narrator	You turn it over. It is just right!
-m4-scraped-sheep/b22.mp3	narrator	Nora closes the hole. The sheep stands very still.
+m4-scraped-sheep/b16.mp3	narrator	The master comes, too. He hides his knife.
+m4-scraped-sheep/b17.mp3	narrator	The sheep has a hole. Small skins fall out.
+m4-scraped-sheep/b18.mp3	apprentice	We must fix the hole first. Help me find a piece.
+m4-scraped-sheep/b19.mp3	narrator	The hole has three sides. You find three small pieces.
+m4-scraped-sheep/b20.mp3	narrator	It is too big. The sheep cannot see.
+m4-scraped-sheep/b21.mp3	narrator	It is too short. The wind comes in.
+m4-scraped-sheep/b22.mp3	narrator	You turn it over. It is just right!
+m4-scraped-sheep/b23.mp3	narrator	Nora closes the hole. The sheep stands very still.
 m4-scraped-sheep/c01.mp3	narrator	Nora takes the sheep into the sun. You all sit down.
 m4-scraped-sheep/c02.mp3	apprentice	Do not hurry. First, use your finger.
 m4-scraped-sheep/c03.mp3	narrator	Your finger goes along the line. You learn slowly.
@@ -2409,31 +2418,33 @@ m4-scraped-sheep/c05.mp3	sheep	Honey! I have honey!
 m4-scraped-sheep/c06.mp3	narrator	The sheep jumps very high. Then it lies down again.
 m4-scraped-sheep/c07.mp3	sheep	Here! Read here!
 m4-scraped-sheep/c08.mp3	narrator	It does not say "clean" now. It says "read". Nora smiles.
-m4-scraped-sheep/c09.mp3	narrator	The sheep jumps three times. All the chairs are broken.
-m4-scraped-sheep/c10.mp3	sheep	What comes next in the song?
-m4-scraped-sheep/c11.mp3	narrator	The song is cut. The other part must be here, too.
-m4-scraped-sheep/c12.mp3	narrator	You find six soft pieces.
-m4-scraped-sheep/c13.mp3	narrator	Nora reads the song. The sheep and the dragon go to sleep.
-m4-scraped-sheep/c14.mp3	narrator	"Did he come home?" says Nora.
-m4-scraped-sheep/c15.mp3	narrator	So many people were on this paper before.
-m4-scraped-sheep/c16.mp3	narrator	"Keep the small skins," the master says. They bring a box.
-m4-scraped-sheep/c17.mp3	girl	How many skin blocks can go in this box?
-m4-scraped-sheep/c18.mp3	narrator	Three go in. Then three more go in. The box is full.
-m4-scraped-sheep/c19.mp3	narrator	You are right. Six blocks go in. The box is full.
-m4-scraped-sheep/c20.mp3	narrator	Six blocks go in. The box is full.
-m4-scraped-sheep/c21.mp3	girl	Six blocks. It is just right!
-m4-scraped-sheep/c22.mp3	narrator	The sheep moves its leg in a dream.
-m4-scraped-sheep/d01.mp3	narrator	You tell the old man. He wants to see the sheep.
-m4-scraped-sheep/d02.mp3	narrator	Nora sees him. She stands very straight.
-m4-scraped-sheep/d03.mp3	narrator	The sheep smells his sleeve. It hides behind Nora.
-m4-scraped-sheep/d04.mp3	narrator	The dragon looks at you. You look away.
-m4-scraped-sheep/d05.mp3	narrator	He asks to see Nora's pen. It is very short.
-m4-scraped-sheep/d06.mp3	narrator	The next day, there is a new pen on Nora's desk.
-m4-scraped-sheep/d07.mp3	apprentice	It is from him. Is it for me?
-m4-scraped-sheep/d08.mp3	narrator	You are happy for her. But he never gave you a pen.
-m4-scraped-sheep/d09.mp3	narrator	Nora takes you behind the wall. She looks around.
-m4-scraped-sheep/d10.mp3	apprentice	You did not ask, "Why do we read this?"
-m4-scraped-sheep/d11.mp3	apprentice	I know some papers. They are very strange. I will show you.
+m4-scraped-sheep/c09.mp3	narrator	"Who won the game?" the sheep asks. You do not know.
+m4-scraped-sheep/c10.mp3	narrator	The sheep jumps three times. All the chairs are broken.
+m4-scraped-sheep/c11.mp3	sheep	What comes next in the song?
+m4-scraped-sheep/c12.mp3	narrator	The song is cut. The other part must be here, too.
+m4-scraped-sheep/c13.mp3	narrator	You find six soft pieces.
+m4-scraped-sheep/c14.mp3	narrator	Nora reads the song. The sheep and the dragon go to sleep.
+m4-scraped-sheep/c15.mp3	narrator	"Did he come home?" says Nora.
+m4-scraped-sheep/c16.mp3	narrator	So many people were on this paper before.
+m4-scraped-sheep/c17.mp3	narrator	"Keep the small skins," the master says. They bring a box.
+m4-scraped-sheep/c18.mp3	girl	How many skin blocks can go in this box?
+m4-scraped-sheep/c19.mp3	narrator	Three go in. Then three more go in. The box is full.
+m4-scraped-sheep/c20.mp3	narrator	You are right. Six blocks go in. The box is full.
+m4-scraped-sheep/c21.mp3	narrator	Six blocks go in. The box is full.
+m4-scraped-sheep/c22.mp3	girl	Six blocks. It is just right!
+m4-scraped-sheep/c23.mp3	narrator	The sheep moves its leg in a dream.
+m4-scraped-sheep/d01.mp3	narrator	The sheep turns its back to the master. "Read here!" it says.
+m4-scraped-sheep/d02.mp3	narrator	You tell the old man. He wants to see the sheep.
+m4-scraped-sheep/d03.mp3	narrator	Nora sees him. She stands very straight.
+m4-scraped-sheep/d04.mp3	narrator	The sheep smells his sleeve. It hides behind Nora.
+m4-scraped-sheep/d05.mp3	narrator	The dragon looks at you. You look away.
+m4-scraped-sheep/d06.mp3	narrator	He asks to see Nora's pen. It is very short.
+m4-scraped-sheep/d07.mp3	narrator	The next day, there is a new pen on Nora's desk.
+m4-scraped-sheep/d08.mp3	apprentice	It is from him. Is it for me?
+m4-scraped-sheep/d09.mp3	narrator	You are happy for her. But he never gave you a pen.
+m4-scraped-sheep/d10.mp3	narrator	Nora takes you behind the wall. She looks around.
+m4-scraped-sheep/d11.mp3	apprentice	You did not ask, "Why do we read this?"
+m4-scraped-sheep/d12.mp3	apprentice	I know some papers. They are very strange. I will show you.
 m4-twelve-years/a01.mp3	narrator	The old case is by the lamp. You wash your pen first.
 m4-twelve-years/a02.mp3	narrator	You sit down. The dragon wants to hear the story, too.
 m4-twelve-years/a03.mp3	old-penman	Close your eyes. You are five. You sit under a table.
@@ -2484,35 +2495,36 @@ m4-twelve-years/b23.mp3	narrator	You want to ask more. But it is very late.
 m4-twelve-years/c01.mp3	narrator	It is April. The small boy is shouting.
 m4-twelve-years/c02.mp3	paper-boy	A letter! It is from your home! The donkey did not eat it!
 m4-twelve-years/c03.mp3	narrator	There is a candle, a picture, and your own letter.
-m4-twelve-years/c04.mp3	narrator	Your letter came back! But there are new words on the side.
-m4-twelve-years/c05.mp3	narrator	It is from Dad. His words are very big.
-m4-twelve-years/c06.mp3	narrator	"Did you ask someone to write this? Please pay him."
-m4-twelve-years/c07.mp3	narrator	Dad thinks you did not write it!
-m4-twelve-years/c08.mp3	narrator	You laugh and laugh. Mom wrote, "I told him. It is yours."
-m4-twelve-years/c09.mp3	narrator	Lulu drew a dragon with a pen.
-m4-twelve-years/c10.mp3	dragon	It is me! I am writing very fast!
-m4-twelve-years/c11.mp3	narrator	Sylvie looks at your letter for a long time.
-m4-twelve-years/c12.mp3	sylvie	Your words are so good now. What is his name?
-m4-twelve-years/c13.mp3	narrator	You do not know. You never asked him.
-m4-twelve-years/c14.mp3	sylvie	Ask him next time, will you?
-m4-twelve-years/c15.mp3	narrator	You say yes. But you run away and forget.
-m4-twelve-years/c16.mp3	narrator	You tell Nora the story. "A town took medicine ..."
-m4-twelve-years/c17.mp3	apprentice	Three bowls. They boiled water for six days.
-m4-twelve-years/c18.mp3	narrator	You did not tell her about the six days.
-m4-twelve-years/c19.mp3	apprentice	I ... I heard it before. Many people know it.
-m4-twelve-years/c20.mp3	narrator	She runs away, on the left side.
-m4-twelve-years/c21.mp3	narrator	He is sleeping. You cannot wait.
-m4-twelve-years/c22.mp3	narrator	He reads it. He laughs until he cries.
-m4-twelve-years/c23.mp3	old-penman	Your dad is right. One letter, two coins.
-m4-twelve-years/c24.mp3	narrator	You have only one coin. He takes it with a smile.
-m4-twelve-years/c25.mp3	narrator	He looks at the white side again. He is quiet.
-m4-twelve-years/c26.mp3	old-penman	It is good to get an answer.
-m4-twelve-years/c27.mp3	narrator	You write back. You want to tell them about your teacher.
-m4-twelve-years/c28.mp3	narrator	You write, "My teacher made that rule on the wall."
-m4-twelve-years/c29.mp3	narrator	You write, "I made mistakes. He was never angry."
-m4-twelve-years/c30.mp3	narrator	You write the best line at the end.
-m4-twelve-years/c31.mp3	narrator	Then someone shouts outside. The young workers are running!
-m4-twelve-years/c32.mp3	paper-boy	The old skins! They are standing up! They can talk!
+m4-twelve-years/c04.mp3	narrator	There is a red line on the candle. It means, "Go to bed!"
+m4-twelve-years/c05.mp3	narrator	Your letter came back! But there are new words on the side.
+m4-twelve-years/c06.mp3	narrator	It is from Dad. His words are very big.
+m4-twelve-years/c07.mp3	narrator	"Did you ask someone to write this? Please pay him."
+m4-twelve-years/c08.mp3	narrator	Dad thinks you did not write it!
+m4-twelve-years/c09.mp3	narrator	You laugh and laugh. Mom wrote, "I told him. It is yours."
+m4-twelve-years/c10.mp3	narrator	Lulu drew a dragon with a pen.
+m4-twelve-years/c11.mp3	dragon	It is me! I am writing very fast!
+m4-twelve-years/c12.mp3	narrator	Sylvie looks at your letter for a long time.
+m4-twelve-years/c13.mp3	sylvie	Your words are so good now. What is his name?
+m4-twelve-years/c14.mp3	narrator	You do not know. You never asked him.
+m4-twelve-years/c15.mp3	sylvie	Ask him next time, will you?
+m4-twelve-years/c16.mp3	narrator	You say yes. But you run away and forget.
+m4-twelve-years/c17.mp3	narrator	You tell Nora the story. "A town took medicine ..."
+m4-twelve-years/c18.mp3	apprentice	Three bowls. They boiled water for six days.
+m4-twelve-years/c19.mp3	narrator	You did not tell her about the six days.
+m4-twelve-years/c20.mp3	apprentice	I ... I heard it before. Many people know it.
+m4-twelve-years/c21.mp3	narrator	She runs away, on the left side.
+m4-twelve-years/c22.mp3	narrator	He is sleeping. You cannot wait.
+m4-twelve-years/c23.mp3	narrator	He reads it. He laughs until he cries.
+m4-twelve-years/c24.mp3	old-penman	Your dad is right. One letter, two coins.
+m4-twelve-years/c25.mp3	narrator	You have only one coin. He takes it with a smile.
+m4-twelve-years/c26.mp3	narrator	He looks at the white side again. He is quiet.
+m4-twelve-years/c27.mp3	old-penman	It is good to get an answer.
+m4-twelve-years/c28.mp3	narrator	You write back. You want to tell them about your teacher.
+m4-twelve-years/c29.mp3	narrator	You write, "My teacher made that rule on the wall."
+m4-twelve-years/c30.mp3	narrator	You write, "I made mistakes. He was never angry."
+m4-twelve-years/c31.mp3	narrator	You write the best line at the end.
+m4-twelve-years/c32.mp3	narrator	Then someone shouts outside. The young workers are running!
+m4-twelve-years/c33.mp3	paper-boy	The old skins! They are standing up! They can talk!
 m4-unscraped-sheet/a01.mp3	narrator	You sit by Sylvie. You have three letters.
 m4-unscraped-sheet/a02.mp3	narrator	You wanted to say many things. Now you forget them all.
 m4-unscraped-sheet/a03.mp3	narrator	You say it. It is short. Now you can breathe.
@@ -2549,21 +2561,22 @@ m4-unscraped-sheet/b01.mp3	narrator	The master cleans the empty racks again and 
 m4-unscraped-sheet/b02.mp3	narrator	You help him. Then you ask, "Who is he?"
 m4-unscraped-sheet/b03.mp3	narrator	"Your letter came back," he says first.
 m4-unscraped-sheet/b04.mp3	mill-master	They did not open it. They will not tell us.
-m4-unscraped-sheet/b05.mp3	narrator	He stops for a while.
-m4-unscraped-sheet/b06.mp3	mill-master	I cannot tell you his name. But I can tell you my story.
-m4-unscraped-sheet/b07.mp3	narrator	You wanted to be angry. Now it is hard.
-m4-unscraped-sheet/b08.mp3	mill-master	I never met a better man than him.
-m4-unscraped-sheet/b09.mp3	narrator	You want to say, "No!" You look in your bag.
-m4-unscraped-sheet/b10.mp3	narrator	The letter is polite. Every word is true.
-m4-unscraped-sheet/b11.mp3	narrator	The pen fits your hand. A bad man would not make this.
-m4-unscraped-sheet/b12.mp3	narrator	He saved people. He sent Nora away. All of this is true.
-m4-unscraped-sheet/b13.mp3	narrator	Before, you only had to find the lie. There is no lie here.
-m4-unscraped-sheet/b14.mp3	mill-master	That morning I could not say no. I am sorry for Nora.
-m4-unscraped-sheet/b15.mp3	narrator	"Me, too," you say. You tell him what you did.
-m4-unscraped-sheet/b16.mp3	mill-master	I know. You were so happy those days. I did not ask why.
-m4-unscraped-sheet/b17.mp3	narrator	He saw everything. But he did not ask.
-m4-unscraped-sheet/b18.mp3	mill-master	I should ask.
-m4-unscraped-sheet/b19.mp3	narrator	You clean the racks together to the last one.
+m4-unscraped-sheet/b05.mp3	narrator	You copy the polite words. They all say, "Do not ask."
+m4-unscraped-sheet/b06.mp3	narrator	He stops for a while.
+m4-unscraped-sheet/b07.mp3	mill-master	I cannot tell you his name. But I can tell you my story.
+m4-unscraped-sheet/b08.mp3	narrator	You wanted to be angry. Now it is hard.
+m4-unscraped-sheet/b09.mp3	mill-master	I never met a better man than him.
+m4-unscraped-sheet/b10.mp3	narrator	You want to say, "No!" You look in your bag.
+m4-unscraped-sheet/b11.mp3	narrator	The letter is polite. Every word is true.
+m4-unscraped-sheet/b12.mp3	narrator	The pen fits your hand. A bad man would not make this.
+m4-unscraped-sheet/b13.mp3	narrator	He saved people. He sent Nora away. All of this is true.
+m4-unscraped-sheet/b14.mp3	narrator	Before, you only had to find the lie. There is no lie here.
+m4-unscraped-sheet/b15.mp3	mill-master	That morning I could not say no. I am sorry for Nora.
+m4-unscraped-sheet/b16.mp3	narrator	"Me, too," you say. You tell him what you did.
+m4-unscraped-sheet/b17.mp3	mill-master	I know. You were so happy those days. I did not ask why.
+m4-unscraped-sheet/b18.mp3	narrator	He saw everything. But he did not ask.
+m4-unscraped-sheet/b19.mp3	mill-master	I should ask.
+m4-unscraped-sheet/b20.mp3	narrator	You clean the racks together to the last one.
 m4-unscraped-sheet/c01.mp3	narrator	The two young workers have a fight again.
 m4-unscraped-sheet/c02.mp3	girl	Give it to me! Do not talk so much!
 m4-unscraped-sheet/c03.mp3	paper-boy	No! I do not know what it says!
@@ -2574,15 +2587,16 @@ m4-unscraped-sheet/c07.mp3	narrator	"Wait!" says the boy. "You lost the word 'no
 m4-unscraped-sheet/c08.mp3	narrator	It is true. One small word is not there.
 m4-unscraped-sheet/c09.mp3	narrator	She does not scrape it. She writes the word at the side.
 m4-unscraped-sheet/c10.mp3	paper-boy	Nora would find it on her second copy.
-m4-unscraped-sheet/c11.mp3	narrator	They write something new together. They put it on the wall.
-m4-unscraped-sheet/c12.mp3	narrator	But the tower's letter said, "Scrape the paper."
-m4-unscraped-sheet/c13.mp3	girl	It did not say, "Do not read it first." I checked.
-m4-unscraped-sheet/c14.mp3	narrator	She checked it three times! She is like Nora now.
-m4-unscraped-sheet/c15.mp3	narrator	The master reads it. The two workers are afraid.
-m4-unscraped-sheet/c16.mp3	narrator	He takes an old paper from the rack.
-m4-unscraped-sheet/c17.mp3	mill-master	... What does this say?
-m4-unscraped-sheet/c18.mp3	narrator	The sheep comes in. It has a new word.
-m4-unscraped-sheet/c19.mp3	sheep	Read!
+m4-unscraped-sheet/c11.mp3	narrator	You remember the old man. "People can forget it easily."
+m4-unscraped-sheet/c12.mp3	narrator	They write something new together. They put it on the wall.
+m4-unscraped-sheet/c13.mp3	narrator	But the tower's letter said, "Scrape the paper."
+m4-unscraped-sheet/c14.mp3	girl	It did not say, "Do not read it first." I checked.
+m4-unscraped-sheet/c15.mp3	narrator	She checked it three times! She is like Nora now.
+m4-unscraped-sheet/c16.mp3	narrator	The master reads it. The two workers are afraid.
+m4-unscraped-sheet/c17.mp3	narrator	He takes an old paper from the rack.
+m4-unscraped-sheet/c18.mp3	mill-master	... What does this say?
+m4-unscraped-sheet/c19.mp3	narrator	The sheep comes in. It has a new word.
+m4-unscraped-sheet/c20.mp3	sheep	Read!
 m4-unscraped-sheet/d01.mp3	narrator	It is your last night. The small boy sits by you.
 m4-unscraped-sheet/d02.mp3	narrator	He shows you his word. You look at it for a long time.
 m4-unscraped-sheet/d03.mp3	narrator	"Look here," you say. "Your line is good now."
@@ -2591,28 +2605,33 @@ m4-unscraped-sheet/d05.mp3	mill-master	I sent her shoes there. They came back. T
 m4-unscraped-sheet/d06.mp3	narrator	Her shoes are by the door. You put the letters back.
 m4-unscraped-sheet/d07.mp3	mill-master	Good. They take no letters. I sent her shoes, and they came back.
 m4-unscraped-sheet/d08.mp3	narrator	Her shoes are by the door. You close your bag and check it again.
-m4-unscraped-sheet/d09.mp3	narrator	The next morning, you leave. Three new skins are on the racks.
-m4-unscraped-sheet/d10.mp3	narrator	You remember the three words. They are about water.
-m4-unscraped-sheet/d11.mp3	mill-master	Some sheep in the east go to a river. But there is no river there.
-m4-unscraped-sheet/d12.mp3	narrator	You take the road to the east. You walk on the right side.
+m4-unscraped-sheet/d09.mp3	narrator	Before the sun is up, you go to the cellar and write "no".
+m4-unscraped-sheet/d10.mp3	narrator	The dot still stands well. Your hand remembers him.
+m4-unscraped-sheet/d11.mp3	narrator	You put the paper in the drawer. You put out the lamp.
+m4-unscraped-sheet/d12.mp3	narrator	The next morning, you leave. Three new skins are on the racks.
+m4-unscraped-sheet/d13.mp3	narrator	You remember the three words. They are about water.
+m4-unscraped-sheet/d14.mp3	mill-master	Some sheep in the east go to a river. But there is no river there.
+m4-unscraped-sheet/d15.mp3	narrator	The sheep walks with you. You read its words one more time.
+m4-unscraped-sheet/d16.mp3	narrator	You take the road to the east. You walk on the right side.
 m4-waiting-cabinet/a01.mp3	narrator	Nora has some paper in her arms. She talks to the cat.
 m4-waiting-cabinet/a02.mp3	apprentice	I am here with some paper. ... Really.
-m4-waiting-cabinet/a03.mp3	narrator	It is dark inside. You go to the last corner.
-m4-waiting-cabinet/a04.mp3	narrator	There is a tall old cabinet. It has made long lines on the floor.
-m4-waiting-cabinet/a05.mp3	dragon	Can it walk?
-m4-waiting-cabinet/a06.mp3	apprentice	No. ... I push it.
-m4-waiting-cabinet/a07.mp3	narrator	Nora did this? She always follows the rules!
-m4-waiting-cabinet/a08.mp3	apprentice	It came in February, in the snow. Look at this paper.
-m4-waiting-cabinet/a09.mp3	narrator	"Wait, then scrape?" you say. Nora opens the door.
-m4-waiting-cabinet/a10.mp3	narrator	There are only some papers inside. The first one is from 404.
-m4-waiting-cabinet/a11.mp3	narrator	You start to read. Nora closes the door.
-m4-waiting-cabinet/a12.mp3	apprentice	I am sorry. I do not want to guess.
-m4-waiting-cabinet/a13.mp3	narrator	You are sad, but you understand her.
-m4-waiting-cabinet/a14.mp3	apprentice	We can see the back. There is only the year.
-m4-waiting-cabinet/a15.mp3	narrator	She puts them on the floor. The years are not in order.
-m4-waiting-cabinet/a16.mp3	dragon	Why is there only one from 412?
-m4-waiting-cabinet/a17.mp3	narrator	412 and fifteen years is 427. That is this year.
-m4-waiting-cabinet/a18.mp3	apprentice	The last one is fifteen years old now. So they all came.
+m4-waiting-cabinet/a03.mp3	narrator	Nora has two old cloths on her shoes. She makes no sound.
+m4-waiting-cabinet/a04.mp3	narrator	It is dark inside. You go to the last corner.
+m4-waiting-cabinet/a05.mp3	narrator	There is a tall old cabinet. It has made long lines on the floor.
+m4-waiting-cabinet/a06.mp3	dragon	Can it walk?
+m4-waiting-cabinet/a07.mp3	apprentice	No. ... I push it.
+m4-waiting-cabinet/a08.mp3	narrator	Nora did this? She always follows the rules!
+m4-waiting-cabinet/a09.mp3	apprentice	It came in February, in the snow. Look at this paper.
+m4-waiting-cabinet/a10.mp3	narrator	"Wait, then scrape?" you say. Nora opens the door.
+m4-waiting-cabinet/a11.mp3	narrator	There are only some papers inside. The first one is from 404.
+m4-waiting-cabinet/a12.mp3	narrator	You start to read. Nora closes the door.
+m4-waiting-cabinet/a13.mp3	apprentice	I am sorry. I do not want to guess.
+m4-waiting-cabinet/a14.mp3	narrator	You are sad, but you understand her.
+m4-waiting-cabinet/a15.mp3	apprentice	We can see the back. There is only the year.
+m4-waiting-cabinet/a16.mp3	narrator	She puts them on the floor. The years are not in order.
+m4-waiting-cabinet/a17.mp3	dragon	Why is there only one from 412?
+m4-waiting-cabinet/a18.mp3	narrator	412 and fifteen years is 427. That is this year.
+m4-waiting-cabinet/a19.mp3	apprentice	The last one is fifteen years old now. So they all came.
 m4-waiting-cabinet/b01.mp3	narrator	You sit by the old paper. Nora checks the lock two times.
 m4-waiting-cabinet/b02.mp3	narrator	You ask, "Why do you push it?"
 m4-waiting-cabinet/b03.mp3	apprentice	Nobody checked them. How can we scrape them?
@@ -2643,21 +2662,26 @@ m4-waiting-cabinet/c10.mp3	narrator	Yes. It can be 250. It can be 349.
 m4-waiting-cabinet/c11.mp3	dragon	That is ninety-nine people. Are they there or not?
 m4-waiting-cabinet/c12.mp3	narrator	There are eleven people in the mill. Ninety-nine is nine mills.
 m4-waiting-cabinet/c13.mp3	mill-master	I will ask the old man. He knows best.
-m4-waiting-cabinet/c14.mp3	narrator	The master puts the paper in his pocket.
-m4-waiting-cabinet/c15.mp3	narrator	At night you sit by the new pond with Sylvie.
-m4-waiting-cabinet/c16.mp3	sylvie	He said that?
-m4-waiting-cabinet/c17.mp3	narrator	You say yes. Sylvie throws a small stone.
-m4-waiting-cabinet/c18.mp3	sylvie	"About" means that nobody counted. Your question is good.
-m4-waiting-cabinet/c19.mp3	narrator	Nora comes with a small lamp. She waits for Sylvie to go.
-m4-waiting-cabinet/c20.mp3	narrator	You tell her about Mira. You wanted to help her.
-m4-waiting-cabinet/c21.mp3	apprentice	Was she happy?
-m4-waiting-cabinet/c22.mp3	narrator	You shake your head. She was not happy.
-m4-waiting-cabinet/c23.mp3	apprentice	Did you ask her first?
-m4-waiting-cabinet/c24.mp3	narrator	"No," you say. The dragon puts its tail in the water.
-m4-waiting-cabinet/c25.mp3	apprentice	Now you know. ... Now you know.
-m4-waiting-cabinet/c26.mp3	narrator	She is not angry. She believes you.
-m4-waiting-cabinet/c27.mp3	apprentice	You did not tell. I can see it.
-m4-waiting-cabinet/c28.mp3	apprentice	There is one more paper. I only want to show you.
+m4-waiting-cabinet/c14.mp3	narrator	The master takes the paper. But you have a copy in your notebook.
+m4-waiting-cabinet/c15.mp3	narrator	Nora waits for you outside. "What did he say?"
+m4-waiting-cabinet/c16.mp3	narrator	You tell her. She looks surprised.
+m4-waiting-cabinet/c17.mp3	apprentice	He said "about"? ... Did you hear him well?
+m4-waiting-cabinet/c18.mp3	narrator	She knows a man like him. He never says "about".
+m4-waiting-cabinet/c19.mp3	narrator	"Who?" you want to ask. But she counts her paper again.
+m4-waiting-cabinet/c20.mp3	narrator	At night you sit by the new pond with Sylvie.
+m4-waiting-cabinet/c21.mp3	sylvie	He said that?
+m4-waiting-cabinet/c22.mp3	narrator	You say yes. Sylvie throws a small stone.
+m4-waiting-cabinet/c23.mp3	sylvie	"About" means that nobody counted. Your question is good.
+m4-waiting-cabinet/c24.mp3	narrator	Nora comes with a small lamp. She waits for Sylvie to go.
+m4-waiting-cabinet/c25.mp3	narrator	You tell her about Mira. You wanted to help her.
+m4-waiting-cabinet/c26.mp3	apprentice	Was she happy?
+m4-waiting-cabinet/c27.mp3	narrator	You shake your head. She was not happy.
+m4-waiting-cabinet/c28.mp3	apprentice	Did you ask her first?
+m4-waiting-cabinet/c29.mp3	narrator	"No," you say. The dragon puts its tail in the water.
+m4-waiting-cabinet/c30.mp3	apprentice	Now you know. ... Now you know.
+m4-waiting-cabinet/c31.mp3	narrator	She is not angry. She believes you.
+m4-waiting-cabinet/c32.mp3	apprentice	You did not tell. I can see it.
+m4-waiting-cabinet/c33.mp3	apprentice	There is one more paper. I only want to show you.
 m5-airing-day/a04.mp3	dragon	I can smell ink. The words from the books are in this water!
 m5-airing-day/a08.mp3	cyrus	Otis, tell us how to move the books. I can carry one corner.
 m5-airing-day/b04.mp3	man	Take off the chains first! Rust will bite the paper, and it will never leave.

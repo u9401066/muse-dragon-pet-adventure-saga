@@ -78,38 +78,44 @@
     },
     "a03": {
       "type": "narration",
-      "text": "倉庫裡很暗，舊紙一捆一捆堆到屋頂，聞起來像很久沒有打開的抽屜。你跟著她轉了三個彎，轉到最裡面的角落。",
-      "en": "It is dark inside. You go to the last corner.",
-      "listen": "corner",
+      "text": "平常走路，諾拉的鞋子會輕輕響兩聲，一聲左腳，一聲右腳。今天一聲也沒有，因為她在鞋底綁了兩塊抹布。",
+      "en": "Nora has two old cloths on her shoes. She makes no sound.",
       "next": "a04"
     },
     "a04": {
       "type": "narration",
-      "text": "那裡站著一個舊櫃子，比希爾薇還高。櫃子前面的地板上，有兩道長長的刮痕，從門口那邊一路畫過來，好像它是自己走到這裡的。",
-      "en": "There is a tall old cabinet. It has made long lines on the floor.",
+      "text": "倉庫裡很暗，舊紙一捆一捆堆到屋頂，聞起來像很久沒有打開的抽屜。你跟著她轉了三個彎，轉到最裡面的角落。",
+      "en": "It is dark inside. You go to the last corner.",
+      "listen": "corner",
       "next": "a05"
     },
     "a05": {
-      "type": "line",
-      "speaker": "dragon",
-      "text": "櫃子會走路嗎？",
-      "en": "Can it walk?",
+      "type": "narration",
+      "text": "那裡站著一個舊櫃子，比希爾薇還高。櫃子前面的地板上，有兩道長長的刮痕，從門口那邊一路畫過來，好像它是自己走到這裡的。",
+      "en": "There is a tall old cabinet. It has made long lines on the floor.",
       "next": "a06"
     },
     "a06": {
       "type": "line",
-      "speaker": "apprentice",
-      "text": "不會。……是我推的。",
-      "en": "No. ... I push it.",
+      "speaker": "dragon",
+      "text": "櫃子會走路嗎？",
+      "en": "Can it walk?",
       "next": "a07"
     },
     "a07": {
-      "type": "narration",
-      "text": "你以為自己聽錯了。諾拉？那個沒有人在的時候也要靠右邊走的諾拉？",
-      "en": "Nora did this? She always follows the rules!",
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "不會。……是我推的。",
+      "en": "No. ... I push it.",
       "next": "a08"
     },
     "a08": {
+      "type": "narration",
+      "text": "你以為自己聽錯了。諾拉？那個沒有人在的時候也要靠右邊走的諾拉？",
+      "en": "Nora did this? She always follows the rules!",
+      "next": "a09"
+    },
+    "a09": {
       "type": "line",
       "speaker": "apprentice",
       "text": "它是二月送來的。路塔的車，下著雪，放下來就走了。你看，上面貼著單子。",
@@ -175,48 +181,48 @@
           "explanation": "「待查」是說等著人來查。可是等了十五年都沒有人查，時間一到就要刮掉，以後想查也沒有得查了。"
         }
       ],
-      "next": "a09"
-    },
-    "a09": {
-      "type": "narration",
-      "text": "「等著查，」你說，「結果是等著刮？」諾拉用力點頭，點了兩下。她左看右看，從腰上拿出一把小鑰匙，打開櫃門。",
-      "en": "\"Wait, then scrape?\" you say. Nora opens the door.",
       "next": "a10"
     },
     "a10": {
       "type": "narration",
-      "text": "裡面空空的，只有薄薄一疊紙，放在中間那一格，用細繩綁著。每一張的角上都蓋著紅色的章：「待查」。你彎下腰，看見第一張的日期，四〇四年。",
-      "en": "There are only some papers inside. The first one is from 404.",
+      "text": "「等著查，」你說，「結果是等著刮？」諾拉用力點頭，點了兩下。她左看右看，從腰上拿出一把小鑰匙，打開櫃門。",
+      "en": "\"Wait, then scrape?\" you say. Nora opens the door.",
       "next": "a11"
     },
     "a11": {
       "type": "narration",
-      "text": "日期下面有字，淡淡的，你剛要念出來，櫃門就在你的鼻子前面關上了。",
-      "en": "You start to read. Nora closes the door.",
-      "listen": "door",
+      "text": "裡面空空的，只有薄薄一疊紙，放在中間那一格，用細繩綁著。每一張的角上都蓋著紅色的章：「待查」。你彎下腰，看見第一張的日期，四〇四年。",
+      "en": "There are only some papers inside. The first one is from 404.",
       "next": "a12"
     },
     "a12": {
+      "type": "narration",
+      "text": "日期下面有字，淡淡的，你剛要念出來，櫃門就在你的鼻子前面關上了。",
+      "en": "You start to read. Nora closes the door.",
+      "listen": "door",
+      "next": "a13"
+    },
+    "a13": {
       "type": "line",
       "speaker": "apprentice",
       "text": "對不起。……對不起。沒有查過的，我不想先猜。猜錯了，我就會一直以為是那樣。",
       "en": "I am sorry. I do not want to guess.",
-      "next": "a13"
-    },
-    "a13": {
-      "type": "narration",
-      "text": "你有點失望，可是你懂她。她是寫錯一個字，會記好幾年的人。",
-      "en": "You are sad, but you understand her.",
       "next": "a14"
     },
     "a14": {
+      "type": "narration",
+      "text": "你有點失望，可是你懂她。她是寫錯一個字，會記好幾年的人。",
+      "en": "You are sad, but you understand her.",
+      "next": "a15"
+    },
+    "a15": {
       "type": "line",
       "speaker": "apprentice",
       "text": "可是背面可以看。背面只有日期章，沒有字。",
       "en": "We can see the back. There is only the year.",
-      "next": "a15"
+      "next": "a16"
     },
-    "a15": {
+    "a16": {
       "type": "narration",
       "text": "她把紙一張一張翻過去，背朝上，放在地板上。日期的順序都亂了，有的墨很深，有的快要看不見。看不見的那些，你一眼就看出來了。",
       "en": "She puts them on the floor. The years are not in order.",
@@ -235,22 +241,22 @@
       ],
       "hint": "只看背面的日期章，從早排到晚",
       "explanation": "四〇四年到四一一年，每一年都有兩張，一共十六張。最後一張是四一二年的，只有它一張。加起來，剛好十七張。",
-      "next": "a16"
+      "next": "a17"
     },
-    "a16": {
+    "a17": {
       "type": "line",
       "speaker": "dragon",
       "text": "為什麼四一二年只有一張？",
       "en": "Why is there only one from 412?",
-      "next": "a17"
-    },
-    "a17": {
-      "type": "narration",
-      "text": "沒有人知道。諾拉扳著手指算了一下。四一二年，過了十五年，是四二七年。就是今年。",
-      "en": "412 and fifteen years is 427. That is this year.",
       "next": "a18"
     },
     "a18": {
+      "type": "narration",
+      "text": "沒有人知道。諾拉扳著手指算了一下。四一二年，過了十五年，是四二七年。就是今年。",
+      "en": "412 and fifteen years is 427. That is this year.",
+      "next": "a19"
+    },
+    "a19": {
       "type": "line",
       "speaker": "apprentice",
       "text": "最後一張也滿十五年了，所以它們就一起來了。沒有人叫它們來。時間到了，它們自己就來了。",
@@ -372,7 +378,7 @@
     },
     "b15": {
       "type": "narration",
-      "text": "諾拉用粉筆在地上畫了第六十一條線。她站起來，拍拍裙子，看著櫃子，好像看著一個終於送到家的人。",
+      "text": "諾拉用粉筆在地上畫了第六十一條線。她站起來，拍拍裙子，把櫃子的門又拉了一次，確定鎖好了，才肯走。",
       "en": "Nora draws the last line on the floor.",
       "next": "b16"
     },
@@ -385,7 +391,7 @@
     },
     "b17": {
       "type": "narration",
-      "text": "你說不會。你說得很快，一點都沒有想。你是真的不會。",
+      "text": "你說不會。你說得很快，一點都沒有想。你是真的不會。小龍也說牠不會，牠還說，牠連自己藏餅乾的地方都沒有說過。",
       "en": "You say no. You mean it.",
       "next": "c01"
     },
@@ -423,7 +429,7 @@
     },
     "c05": {
       "type": "narration",
-      "text": "你想的是另外一件事。去年秋天，你在礦場數過領糧單。那裡的人說，沒有親手數過，不可以說出數目。大約三百，到底是幾個人？",
+      "text": "你想的是另外一件事。去年秋天，你在礦場把九年的領糧單加起來，每一戶少一勺，也要算得清清楚楚。大約三百，到底是幾個人？",
       "en": "You think, \"How many people is that?\"",
       "next": "c06"
     },
@@ -500,101 +506,133 @@
     "t03": {
       "type": "tale",
       "title": "大約就好",
-      "text": "師傅下樓梯，你跟在後面。小龍照樣停在最後一階。\n\n地窖裡很涼，燈已經點起來了。老先生正在收拾筆，看見師傅，站起來，兩個大人互相點了一下頭。你發現師傅在他面前，說話會變得很小聲，兩隻手也不知道要放在哪裡，跟諾拉一模一樣。\n\n「先生，這孩子找到一張舊公文，」師傅把紙遞過去，「問我大約三百人是幾個人。我說不上來。」\n\n老先生接過來，拿到燈下。\n\n你墊著腳尖等。這是他最會的事。第一百個錯字是什麼，他記得。那個女孩第六天才睜開眼睛，他記得。你想，他一定會皺起眉頭說，怎麼可以寫大約呢？要一個一個數，要把名冊找出來。說不定他會把箱子從床底下拉出來，說，走，我們去查。\n\n老先生看著那張紙。\n\n那只有兩行字，你剛才一下子就念完了。燈火在他的帽簷底下搖，你看不見他的眼睛，只看見他的大拇指，在燒焦的邊邊上慢慢地摸，摸過來，摸過去，手指黑了一塊，他也沒有去擦。他看了很久，久到師傅把重心從左腳換到右腳，又換回左腳。\n\n「大約就好。」老先生說。\n\n你以為後面還有，可是沒有了。他把紙對摺，再對摺，摺得很小，遞還給師傅。\n\n「可是，」你說，「差了九十九個人。」\n\n老先生轉過頭來。他沒有看你的眼睛，他看你的手。你的手指上有墨，因為早上幫他磨的墨還沒有洗乾淨。\n\n「今天的墨是你磨的？」他說，「磨得很勻。我用了一整個上午，一顆粒子都沒有。我認識的人裡面，能把墨磨成這樣的，沒有幾個。」\n\n你的臉熱了起來。真的嗎？你今天早上磨的時候，還在想會不會太稀了。原來沒有太稀。原來沒有幾個人磨得出來！你想問他是哪裡磨得好，是水放得對，還是圓圈畫得好。他真的一樣一樣告訴你，還拿你的手，讓你摸摸墨條磨過的那一面，平得像鏡子。\n\n後來你走上樓梯，嘴巴還在笑。走到最上面一階，太陽照在你臉上，你停了一下。\n\n剛才你要問他什麼？\n\n你回頭往下看。樓梯很暗，只看得見小龍的兩個眼睛，亮亮的，也在看你。你好像有一句話，掉在樓梯上了。可是墨磨得很勻這件事，你記得清清楚楚，一直到睡覺都還記得。",
+      "text": "師傅下樓梯，你跟在後面。小龍照樣停在最後一階。\n\n地窖裡很涼，燈已經點起來了。老先生正在收拾筆，看見師傅，站起來，兩個大人互相點了一下頭。你發現師傅在他面前，說話會變得很小聲，兩隻手也不知道要放在哪裡，跟諾拉一模一樣。\n\n「先生，這孩子找到一張舊公文，」師傅把紙遞過去，「問我大約三百人是幾個人。我說不上來。」\n\n老先生接過來，拿到燈下。\n\n你踮著腳尖等。這是他最會的事。第一百個錯字是什麼，他記得。那個女孩第六天才睜開眼睛，他記得。你想，他一定會皺起眉頭說，怎麼可以寫大約呢？要一個一個數，要把名冊找出來。說不定他會把箱子從床底下拉出來，說，走，我們去查。\n\n老先生看著那張紙。\n\n那只有兩行字，你剛才一下子就念完了。燈火在他的帽簷底下搖，你看不見他的眼睛，只看見他的大拇指，在燒焦的邊邊上慢慢地摸，摸過來，摸過去，手指黑了一塊，他也沒有去擦。他看了很久，久到師傅把重心從左腳換到右腳，又換回左腳。\n\n「大約就好。」老先生說。\n\n你以為後面還有，可是沒有了。他把紙對摺，再對摺，摺得很小，遞還給師傅。\n\n「可是，」你說，「差了九十九個人。」\n\n老先生轉過頭來。他沒有看你的眼睛，他看你的手。你的手指上有墨，因為早上幫他磨的墨還沒有洗乾淨。\n\n「今天的墨是你磨的？」他說，「磨得很勻。我用了一整個上午，一顆粒子都沒有。我認識的人裡面，能把墨磨成這樣的，沒有幾個。」\n\n你的臉熱了起來。真的嗎？你今天早上磨的時候，還在想會不會太稀了。原來沒有太稀。原來沒有幾個人磨得出來！你想問他是哪裡磨得好，是水放得對，還是圓圈畫得好。他真的一樣一樣告訴你，還拿你的手，讓你摸摸墨條磨過的那一面，平得像鏡子。\n\n後來你走上樓梯，嘴巴還在笑。走到最上面一階，太陽照在你臉上，你停了一下。\n\n剛才你要問他什麼？\n\n你回頭往下看。樓梯很暗，只看得見小龍的兩個眼睛，亮亮的，也在看你。你好像有一句話，掉在樓梯上了。可是墨磨得很勻這件事，你記得清清楚楚，一直到睡覺都還記得。",
       "next": "c14"
     },
     "c14": {
       "type": "narration",
-      "text": "師傅把那張摺小的紙塞進圍裙的口袋。你沒有看見他後來拿去哪裡。",
-      "en": "The master puts the paper in his pocket.",
+      "text": "師傅把那張摺小的紙塞進圍裙的口袋。還好，那兩行字你早就抄在小紙條上了，跟礦場和燈船抄來的那幾張夾在一起。",
+      "en": "The master takes the paper. But you have a copy in your notebook.",
       "next": "c15"
     },
     "c15": {
       "type": "narration",
-      "text": "晚上，希爾薇和你坐在新挖的池邊。白粉都沉到水底了，上面的水清清的，映著一顆一顆星星。你把今天的事說給她聽。",
-      "en": "At night you sit by the new pond with Sylvie.",
+      "text": "諾拉在樓梯口等你。她沒有進地窖，只站在太陽底下，把領子拉得好正，等你走近了，才小聲問：先生怎麼說？",
+      "en": "Nora waits for you outside. \"What did he say?\"",
       "next": "c16"
     },
     "c16": {
-      "type": "line",
-      "speaker": "sylvie",
-      "text": "他說大約就好？",
-      "en": "He said that?",
+      "type": "narration",
+      "text": "你說，他說大約就好。諾拉的眉毛皺起來，跟她看見錯字的時候一模一樣。",
+      "en": "You tell her. She looks surprised.",
       "next": "c17"
     },
     "c17": {
-      "type": "narration",
-      "text": "你說對呀，然後說，他還誇我墨磨得很勻。希爾薇把一顆小石子丟進水裡，星星晃了一下。",
-      "en": "You say yes. Sylvie throws a small stone.",
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "surprised",
+      "text": "他說大約？……他說大約？你有沒有聽錯？",
+      "en": "He said \"about\"? ... Did you hear him well?",
       "next": "c18"
     },
     "c18": {
-      "type": "line",
-      "speaker": "sylvie",
-      "text": "寫「大約」的人，就是沒有去數的人。……你問得很好，不要忘記了。",
-      "en": "\"About\" means that nobody counted. Your question is good.",
+      "type": "narration",
+      "text": "你說沒有聽錯，師傅也在。諾拉低著頭走了幾步，又走回來。她說她認識一個人，連喝茶都要數幾口，她從來沒有聽過他說大約。",
+      "en": "She knows a man like him. He never says \"about\".",
       "next": "c19"
     },
     "c19": {
       "type": "narration",
-      "text": "你點點頭。遠遠的，有人提著一盞小燈走過來，靠著小路的右邊，走得很慢。是諾拉。她等希爾薇走了，才坐下來。",
-      "en": "Nora comes with a small lamp. She waits for Sylvie to go.",
+      "text": "你想問那是誰，她已經轉過去數紙了，數得好快，數到四十又從頭開始。",
+      "en": "\"Who?\" you want to ask. But she counts her paper again.",
       "next": "c20"
     },
     "c20": {
       "type": "narration",
-      "text": "你們看著水裡的星星。不知道為什麼，你跟她說起了米菈。去年秋天你想幫米菈家，把她們家少一勺的事當著大家念出來，你以為她一定會高興。",
-      "en": "You tell her about Mira. You wanted to help her.",
+      "text": "晚上，希爾薇和你坐在新挖的池邊。白粉都沉到水底了，上面的水清清的，映著一顆一顆星星。你把今天的事說給她聽。",
+      "en": "At night you sit by the new pond with Sylvie.",
       "next": "c21"
     },
     "c21": {
       "type": "line",
-      "speaker": "apprentice",
-      "text": "她有高興嗎？",
-      "en": "Was she happy?",
+      "speaker": "sylvie",
+      "text": "他說大約就好？",
+      "en": "He said that?",
       "next": "c22"
     },
     "c22": {
       "type": "narration",
-      "text": "你搖搖頭。你說，後來你挑了一個月的水，她媽媽才肯跟你說話。",
-      "en": "You shake your head. She was not happy.",
-      "listen": "happy",
+      "text": "你說對呀，然後說，他還誇我墨磨得很勻。希爾薇把一顆小石子丟進水裡，星星晃了一下。",
+      "en": "You say yes. Sylvie throws a small stone.",
       "next": "c23"
     },
     "c23": {
       "type": "line",
-      "speaker": "apprentice",
-      "text": "你有先問她嗎？",
-      "en": "Did you ask her first?",
+      "speaker": "sylvie",
+      "text": "寫「大約」的人，就是沒有去數的人。……你問得很好，不要忘記了。",
+      "en": "\"About\" means that nobody counted. Your question is good.",
       "next": "c24"
     },
     "c24": {
       "type": "narration",
-      "text": "「沒有。」你說。水裡的星星又晃了一下，這次沒有人丟石子，是小龍把尾巴放進去了。",
-      "en": "\"No,\" you say. The dragon puts its tail in the water.",
+      "text": "你點點頭。遠遠的，有人提著一盞小燈走過來，靠著小路的右邊，走得很慢。是諾拉。她等希爾薇走了，才坐下來。",
+      "en": "Nora comes with a small lamp. She waits for Sylvie to go.",
       "next": "c25"
     },
     "c25": {
+      "type": "narration",
+      "text": "你們看著水裡的星星。不知道為什麼，你跟她說起了米菈。去年秋天你想幫米菈家，把她們家少一勺的事當著大家念出來，你以為她一定會高興。",
+      "en": "You tell her about Mira. You wanted to help her.",
+      "next": "c26"
+    },
+    "c26": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "她有高興嗎？",
+      "en": "Was she happy?",
+      "next": "c27"
+    },
+    "c27": {
+      "type": "narration",
+      "text": "你搖搖頭。你說，後來你挑了一個月的水，她媽媽才肯跟你說話。",
+      "en": "You shake your head. She was not happy.",
+      "listen": "happy",
+      "next": "c28"
+    },
+    "c28": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "你有先問她嗎？",
+      "en": "Did you ask her first?",
+      "next": "c29"
+    },
+    "c29": {
+      "type": "narration",
+      "text": "「沒有。」你說。水裡的星星又晃了一下，這次沒有人丟石子，是小龍把尾巴放進去了。",
+      "en": "\"No,\" you say. The dragon puts its tail in the water.",
+      "next": "c30"
+    },
+    "c30": {
       "type": "line",
       "speaker": "apprentice",
       "text": "那你現在知道了。……你現在知道了。",
       "en": "Now you know. ... Now you know.",
-      "next": "c26"
+      "next": "c31"
     },
-    "c26": {
+    "c31": {
       "type": "narration",
       "text": "她說得很輕，不是在罵你。她是真的這樣想的，知道了，就不會再錯了。她自己就是這樣的人。",
       "en": "She is not angry. She believes you.",
-      "next": "c27"
+      "next": "c32"
     },
-    "c27": {
+    "c32": {
       "type": "line",
       "speaker": "apprentice",
       "text": "櫃子的事，你沒有說。我看得出來。……我看得出來。",
       "en": "You did not tell. I can see it.",
-      "next": "c28"
+      "next": "c33"
     },
-    "c28": {
+    "c33": {
       "type": "line",
       "speaker": "apprentice",
       "text": "還有一張。不在櫃子裡，誰都不知道。我只想給你看。",

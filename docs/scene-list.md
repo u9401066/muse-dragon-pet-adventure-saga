@@ -1323,7 +1323,7 @@
 | `m4-scraped-sheep--t03` | 章回頁 | 傍晚的地窖口，戴布帽的老先生站在木梯上（臉被帽簷的影子遮住），手停在半空；草地上的羊往後退一步，躲到綠袍女孩的身後 | `old-penman`、`scraped-sheep`、`apprentice` |
 | `m4-waiting-cabinet--t01` | 章回頁 | 傍晚的倉庫裡，綠袍女孩用整個背頂著一個高大的舊櫃子往後推，臉都漲紅了；地上有一長排粉筆畫的短線，一隻貓坐在櫃子頂上低頭看她 | `apprentice` |
 | `m4-waiting-cabinet--t02` | 章回頁 | 倉庫前的草地，碎皮縫的羊坐在正中間，四周圍了一圈學徒，每個人手上拿著一張舊紙；高個子的學徒女孩站著念，念得揮手，羊的耳朵豎得直直的 | `scraped-sheep`、`apprentice`、`paper-boy`、`big-apprentice`、`dragon` |
-| `m4-waiting-cabinet--t03` | 章回頁 | 地窖裡，師傅站在一旁搓著手，老先生把一張燒焦的小紙拿到燈下，臉在帽簷的影子裡；孩子墊著腳尖等在旁邊 | `old-penman`、`mill-master`、`player` |
+| `m4-waiting-cabinet--t03` | 章回頁 | 地窖裡，師傅站在一旁搓著手，老先生把一張燒焦的小紙拿到燈下，臉在帽簷的影子裡；孩子踮著腳尖等在旁邊 | `old-penman`、`mill-master`、`player` |
 | `m4-half-rubbing--t01` | 章回頁 | 深夜的晾皮棚，一盞小燈放在地上，兩個孩子跪在一張羊皮前面，薄紙上浮出淡淡的灰色痕跡（看不出是什麼字）；四周掛滿白皮，羊守在外面 | `apprentice`、`player`、`dragon`、`scraped-sheep` |
 | `m4-half-rubbing--t02` | 章回頁 | 月光下的草地，兩個孩子伸出小指勾在一起，下面還有一隻小小的龍爪伸上來；遠處貼著地面的小窗亮著燈 | `apprentice`、`player`、`dragon` |
 | `m4-read-to-him--t01` | 章回頁 | 深夜的收信桌，孩子趴在桌上寫信，腳邊好幾團揉掉的紙；窗外月亮很圓，幼龍在桌子底下抱著一團紙球睡覺 | `player`、`dragon` |
