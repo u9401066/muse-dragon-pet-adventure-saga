@@ -1,0 +1,447 @@
+{
+  "questId": "m7-blue-door",
+  "title": "藍門口有一雙小鞋",
+  "curriculum": [
+    "國 Ad-IV-2",
+    "社 公Ba-IV-1",
+    "藝 表 E-IV-1"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "greyford",
+  "giver": "希爾薇",
+  "note": "希爾薇提著燈往坡上走。坡上有一扇藍色的門。",
+  "needs": [
+    "done:m7-river-register"
+  ],
+  "cast": {
+    "granny-ink": "汀娜",
+    "edd": "埃德"
+  },
+  "beats": [
+    {
+      "object": "sylvie-grey",
+      "at": "a01",
+      "until": "b01",
+      "objective": "希爾薇一個人往坡上走。跟上去"
+    },
+    {
+      "object": "blue-house",
+      "at": "b01",
+      "until": "c01",
+      "objective": "藍色的門前有一雙小鞋。蹲下來，從最底下讀起"
+    },
+    {
+      "object": "blue-table",
+      "at": "c01",
+      "until": "d01",
+      "objective": "門沒有鎖。跟她一起進去"
+    },
+    {
+      "object": "blue-lamp",
+      "at": "d01",
+      "objective": "汀娜叫你們也坐下。留在窗邊，陪她們把湯喝完"
+    }
+  ],
+  "adds": [
+    {
+      "id": "tina",
+      "kind": "npc",
+      "sprite": "granny-ink",
+      "name": "墨婆婆",
+      "at": [
+        19,
+        17
+      ],
+      "talk": [
+        "「我叫汀娜，水邊街轉角那一家。你要報名字嗎？先坐，我找筆。」她頭上插著四枝筆。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "blue-house",
+      "talk": [
+        "小鞋還在門口，兩隻的鞋帶都繫好了，鞋尖朝著外面。"
+      ]
+    },
+    {
+      "object": "blue-lamp",
+      "talk": [
+        "燈點著。窗邊有兩張椅子，桌上有兩碗湯，用乾淨的布蓋著。"
+      ]
+    },
+    {
+      "object": "blue-table",
+      "talk": [
+        "三十一個碗倒扣著，旁邊多了兩個洗乾淨的，白底藍邊。"
+      ]
+    },
+    {
+      "object": "tina",
+      "talk": [
+        "「我們家艾薇，會自己拉渡船。拉到對岸。睡了一天半。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "汀娜把最後一顆糖放在你手心裡，叫你拿去給那個姑娘。你走出名冊人家，提燈不在釘子上了，坡上有一點光，走得很慢。你握著糖跟了上去，小龍跟在你旁邊，這一次牠沒有跑到前面。",
+      "en": "Tina put the last candy in your hand and asked you to take it to the young woman. The lamp was gone from its nail. A small light was moving slowly up the hill. You followed, and the dragon stayed at your side.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "tale",
+      "title": "往坡上去的四個轉角",
+      "text": "希爾薇聽見你的腳步，沒有回頭，把提燈往旁邊挪了一點，讓光照得到你前面的路。\n\n你把糖給她。她剝開吃了，糖紙摺好，放進口袋。\n\n坡不長，一共有四個轉角。走到第一個轉角，她停下來，站在牆邊，等了一下，才走過去。\n\n「等什麼？」你問。\n\n「這裡有一隻狗。」希爾薇說，「很大，黃色的，見到人就撲上來舔。媽媽走前面，先讓牠舔夠了，我才過去。」她把燈舉起來照了照，牆邊放著一個狗碗，裡面還有半碗水，「我剛剛腳自己停下來了，我才想到那隻狗。」\n\n第二個轉角有一截樹樁，跟你的膝蓋一樣高。她伸手在空中撥了一下，手撥過去，什麼也沒有碰到。那是柳樹。冬天的時候砍掉了，斷面還是新的，上面留著鋸子的紋路。樹樁旁邊有一塊木牌：「柳樹拿去撐沙包了。對不起。明年再種。」\n\n「那天在書庫，我說要撥開柳條才走得過去。」希爾薇說，「我還以為是我亂講的。」\n\n第三個轉角，她停得比較久。牆上有一個洞，剛好在小孩子伸手摸得到的高度，裡面塞著東西。她把手指伸進去，掏出來一顆光滑的小石頭，看一看，又放回去，再掏出一顆，又放回去，一共五顆。她沒有說那是什麼，你也沒有問。她把五顆石頭照原來的次序塞好，用手掌在洞口蓋了一下。\n\n從前走路，她都走你旁邊。過橋她會停一下，過馬路她走外面，進到陌生的屋子，她先進去看一圈才叫你。你一直以為那是因為她是騎士。\n\n你現在才想到，她也許是在學一個人。\n\n「她每次都走前面。」希爾薇說。她沒有說是誰，「過了轉角，會回頭說一句，免驚，我佇遮。」\n\n小龍的耳朵豎起來。那句話牠聽過好幾百次了。打雷的時候，走夜路的時候，牠做惡夢掉下床的時候，都是希爾薇這樣跟牠說的。牠看看希爾薇，又看看前面黑黑的路，自己走到最前面去。過了第四個轉角，牠停下來，轉過頭。\n\n「免驚，」小龍說，「我佇遮。」\n\n希爾薇的腳步停了一停。\n\n「好。」她說。\n\n轉過去，就看見那扇門了。天快黑了，別的顏色都看不清楚，只有那一片藍，還亮亮的。",
+      "glossary": [
+        {
+          "word": "斷面",
+          "meaning": "東西切開以後的那一面"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "希爾薇把提燈放在地上。門口有一雙小鞋，鞋尖朝著外面，右腳那一隻的鞋帶是繫好的，左腳那一隻沒有。燈光把鞋子的影子拉得很長，一直拉到門板上去。",
+      "en": "Sylvie put her lamp on the ground. The small shoes stood by the door, toes pointing out. The lace of the right shoe was tied. The left one was not. The lamplight made their shadows long.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "她看著鞋子，沒有蹲下來。小龍正要開口，你把手放在牠背上。坡下有人說話的聲音，埃德、艾妲、巴特，好幾個人提著燈走上來，他們走到第三個轉角，看見你們，就都站住了。",
+      "en": "She looked at the shoes and did not kneel. The dragon was about to speak, so you laid a hand on its back. Down the road came Edd, Ada, Bart, and others with lamps. When they saw you, they stopped.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "choice",
+      "prompt": "希爾薇站在門口，沒有說要你留下，也沒有說要你走。你……",
+      "options": [
+        {
+          "text": "留在她旁邊，什麼也不說，等她蹲下來。",
+          "next": "b04a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "stood-with-sylvie"
+            }
+          ]
+        },
+        {
+          "text": "把大家帶遠一點，留一段路給她。",
+          "next": "b04b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "gave-her-room"
+            }
+          ]
+        }
+      ]
+    },
+    "b04a": {
+      "type": "narration",
+      "text": "你站到她旁邊。她沒有看你，把手伸過來，在你的帽子上放了一下。你們一起站著，久到燈芯燒出一個小小的黑花。後來她蹲了下來，你也蹲了下來，肩膀靠著她的肩膀。「謝謝你。」她說。",
+      "en": "You stood beside her. She did not look at you, but she put her hand on your hat for a moment. You stood there until the wick grew black. Then she knelt, and you knelt, too, your shoulder against hers. \"Thank you,\" she said.",
+      "next": "b05"
+    },
+    "b04b": {
+      "type": "narration",
+      "text": "你走下去，請大家到樹樁那裡等，艾妲把小龍也抱走了。從那裡只看得見一點光，光一直沒有動。後來她喊你，聲音啞啞的：「你來。我一個人念不完。」等你走近了，她說：「謝謝你。」",
+      "en": "You led the others back to the willow stump. No one asked why. For a long time you saw only her light, and it did not move. Then she called your name. \"Come here,\" she said. \"I cannot read it all alone.\" And when you came, \"Thank you.\"",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "passage",
+      "title": "藍色的門",
+      "text": "（從最底下，往上讀。）\n\n【四百一十二年夏天】\n艾薇今天自己拉渡船，拉到對岸，六十下。回來睡了兩天。　薇妮\n（底下是小孩子的字，每一個字的最後一筆都往外飛：）一天半。\n\n【一月七日夜】\n她上馬了。燈留著。　薇妮\n\n【一月九日】\n今天來了十四個人，床給小的睡。賀伯划了三趟。\n有人問我女兒幾歲，我講了一個晚上。　薇妮\n\n【一月十日】\n來了三十一個。艾薇的床睡了四個，她知道了一定很得意。\n碗不夠，大家自己帶。我們家的先收起來，等她回來再拿。　薇妮\n\n【一月十一日】\n汀娜上船了。\n隔壁還有兩個走不動的。我們去接。\n鍋裡有湯。　賀伯\n\n（再往上，門板是空的。）",
+      "glossary": [
+        {
+          "word": "得意",
+          "meaning": "覺得自己很棒，心裡很高興"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-blue-door-b05-1",
+          "level": "retrieve",
+          "prompt": "一月十日，他們為什麼把自己家的碗收起來？",
+          "choices": [
+            "怕客人不小心打破",
+            "客人比較喜歡用自己的碗",
+            "要等艾薇回來再拿出來用",
+            "碗太舊了，拿出來不好意思"
+          ],
+          "answer": 2,
+          "explanation": "「我們家的先收起來，等她回來再拿。」你在櫥櫃最上面看過，四個白底藍邊的碗，疊在一起。"
+        },
+        {
+          "id": "m7-blue-door-b05-2",
+          "level": "infer",
+          "prompt": "從這扇門，看得出薇妮心裡一直在想什麼？",
+          "choices": [
+            "每一天寫的事，都會繞回女兒身上",
+            "她後悔讓女兒一個人騎馬出門",
+            "她覺得家裡的客人來得太多了",
+            "她很想跟女兒一起離開灰渡"
+          ],
+          "answer": 0,
+          "explanation": "寫客人，寫到「我講了一個晚上」。寫床，寫到「她知道了一定很得意」。寫碗，寫到「等她回來再拿」。她沒有寫想念兩個字。"
+        },
+        {
+          "id": "m7-blue-door-b05-3",
+          "level": "interpret",
+          "prompt": "十一日換賀伯寫，字很大，只有幾句。最後一句是「鍋裡有湯」。放在這裡，有什麼作用？",
+          "choices": [
+            "告訴小偷，屋子裡沒有錢",
+            "他怕薇妮忘了自己煮過湯",
+            "提醒汀娜回家以前要先煮湯",
+            "讓回來的人知道，進門就有得吃"
+          ],
+          "answer": 3,
+          "explanation": "他們要出門了，不知道誰會先回來。也許是艾薇，也許是鄰居，也許是他們自己。不管是誰，一進門就會冷，會餓。"
+        }
+      ],
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "最下面那一段是夏天，她九歲，在門上改了媽媽的字。她用手指碰了碰「一天半」，那三個字的尾巴一筆一筆飛出去，飛到門板的邊緣，差一點要飛走了。",
+      "en": "The lowest lines were from the summer when she was nine. She had corrected her mother's words. Sylvie touched them. \"One day and a half.\" Every last stroke flew off to the side, as if it were about to leave the door.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "她跟大家都說兩天。我氣得要命。……我就拿筆去改了。",
+      "en": "She told everybody it was two days. I was so angry. So I took a pen and fixed it.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "她往上讀。七日夜，她讀得很快，像是早就知道。九日，她笑了一聲。十日，她讀到「她知道了一定很得意」，手扶著門，把額頭靠上去，靠在藍色的漆上面，就不動了。",
+      "en": "She read on. The seventh she read quickly, as if she knew it. At the ninth she laughed once. At the tenth she came to \"she will be so proud,\" and she leaned her forehead on the blue paint and stayed there.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "她哭了，沒有轉過去，也沒有用手擋。眼淚從下巴掉下來，掉在靴子上，又掉在小鞋的旁邊。你認識她七年了。你趕快把手帕拿出來，才想到那是她的手帕，裡面包著五張紙。",
+      "en": "She cried, and she did not turn away or cover her face. You had known her for seven years. You took out a handkerchief and then remembered. It was hers, and it was wrapped around the five papers.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "她讀完了賀伯的那幾行，抬起頭，看上面空空的門板。她看了好幾遍，好像多看幾遍，上面就會多出一行。後來她站起來，轉向路上那些燈。",
+      "en": "She read her father's lines. Then she looked up at the empty wood above them. She looked again and again, as if one more line might come. At last she stood and turned toward the lamps on the road.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "埃德。他們知道船會翻嗎？",
+      "en": "Edd. Did they know the boat could turn over?",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "埃德從燈的後面走出來。他撐了三十年的船，槳從來不離手，這時候他把槳交給艾妲，兩隻手空空的，走到她面前。他沒有馬上回答，先看了看那條通往河邊的路。",
+      "en": "Edd came out from behind the lamps. In thirty years he had never put down his oar. Now he gave it to Ada and came to her with empty hands. Before he answered, he looked down the road to the river.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "知道。出去的人每一趟都知道。",
+      "en": "Yes. Everyone who goes out knows it, every time.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "希爾薇點點頭。她彎下腰，把那雙小鞋拿起來，放在自己的靴子旁邊比，只有一半長。比完了，她把左腳那一隻的鞋帶也繫好，照著原來的樣子放回去，鞋尖朝外。",
+      "en": "Sylvie nodded. She set the little shoes beside her own boots. They were only half as long. She tied the lace of the left one. Then she put them back just as they had been, toes pointing out.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那天我發燒，走不動。她抱我上馬，鞋子來不及穿，她說，不要緊，馬會走。",
+      "en": "I had a fever that night and could not walk. She lifted me onto the horse. There was no time for shoes. \"It is all right,\" she said. \"The horse will do the walking.\"",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "門沒有鎖，一推就開了。屋裡黑黑的，她提著燈走進去，走三步，彎腰，繞過一張看不見的凳子。你跟在後面，膝蓋就撞在那張凳子上。希爾薇在黑暗裡說：「對不起，忘了跟你說。」",
+      "en": "The door was not locked. She went in with the lamp, took three steps, and turned to go around something in the dark. You came behind her and hit your knee on a stool. \"Sorry,\" said Sylvie. \"I forgot to tell you.\"",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "門邊的木架上掛著兩件大人的蓑衣，下面有一根釘得比較低的釘子，掛著一件小斗篷，深紅色的。她把自己的披風解下來，看了看，兩件大的旁邊還有一個空位。她把披風掛上去，掛好了，退後一步看。",
+      "en": "By the door hung two grown-up rain capes, and on a lower nail, a small dark red cloak. Sylvie took off her own cape. There was one free place beside the big ones. She hung it there and stepped back to look.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "小床的枕頭邊有一張字條，早上你沒有看見。「這是艾薇的床。她去長明城，很快回來。你先睡。」被子是疊好的，疊得很整齊，四個角都對齊了，床底下排著四雙別人家小孩忘了帶走的襪子。",
+      "en": "By the pillow of the little bed was a note. \"This is Ivy's bed. She has gone to Everlight and will be back soon. You can sleep here for now.\" The blanket was neatly folded. Under the bed lay four pairs of socks left behind by other children.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "希爾薇在床邊坐下來，床太短了，她的膝蓋頂到了下巴。她請你把手札拿出來。她說，她只有門上那幾行，中間還缺了好多，她想知道那五天，他們每天在做什麼。",
+      "en": "Sylvie sat down on the bed. It was too short, and her knees came up to her chin. She asked you to take out your notebook. The door told her only a little, she said. She wanted to know what they did, every day.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "order",
+      "prompt": "你翻開手札。葛瑞說的話，船位表，藍色的門，還有櫥櫃裡的算式，合在一起，就是薇妮和賀伯的五天。照先後念給她聽。",
+      "items": [
+        "七日夜裡，把發燒的女兒抱上馬，把燈點著",
+        "八日，把自己的位子讓給抱嬰兒的太太",
+        "九日，賀伯划了三趟，家裡來了十四個人",
+        "十日天黑，牽葛瑞下臺階，在船邊跟他說女兒的事",
+        "十一日，送汀娜上船，再划去接隔壁走不動的兩個人"
+      ],
+      "hint": "船位表和門上都有日期",
+      "explanation": "每一個人只看見他們一下下，葛瑞記得一段紅布，船位表記得一個劃掉的名字。你走了一整天，把這些一點一點撿起來，才能從頭念給她聽。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你念，她聽。念到讓位子的時候，她問那位抱嬰兒的太太有沒有平安到對岸，你說有，打了勾。念到葛瑞，她問他的手冷不冷。她問的都是別人。念完了，她說：「再念一次。」你就再念一次。",
+      "en": "You read, and she listened. When you came to the baby, she asked if it had crossed safely. \"Yes,\" you said. \"There was a check mark.\" She asked about everyone else. When you finished she said, \"Again.\" So you read it again.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "tale",
+      "title": "四個白底藍邊的碗",
+      "text": "念到第二遍，門外有腳步聲，拖拖拉拉的，走幾步停一下。\n\n汀娜走上來了。她七十五歲，爬這個坡要歇三次，手上還抱著一疊紙。大家讓出路來，誰也沒有說話。她走到藍色的門口，沒有進來，低著頭看地上。\n\n她看見那雙鞋了。\n\n你從屋裡看出去，汀娜背後的燈一盞一盞，把她的頭髮照得亮亮的，那些插在頭髮上的筆，影子落在門板上，像一排草。她看著鞋子，看了好久，嘴唇動了動，又停了，又動了一動。\n\n她認識希爾薇兩年多了。她們第一次見面是在書塔的地下，一個在抄夢裡的名字，一個來借書。她們說過好多次話，說柳樹，說茶要不要加糖。今天早上她還問人家幾歲。\n\n「艾薇。」汀娜說。\n\n屋裡的床響了一聲。\n\n「艾薇，」汀娜抬起頭，對著黑黑的屋子說，好像在叫一個在裡面玩、忘了時間的小孩，「妳的字，最後一筆還是飛出去。」\n\n她把手上那疊紙舉起來。那是小桌子上練字的紙，寫滿了同一個字。她從坡下一路抱上來，走到這裡，把紙跟門板上的「一天半」放在一起比。\n\n「我跟妳講過多少次。」汀娜說，「寫到最後要收，要停一下。妳都不聽，妳急著要去玩。」\n\n希爾薇從屋裡走出來，走到門檻裡面，站住了。她長得很高，汀娜要仰著頭才看得到她的臉。\n\n「阿嬤。」希爾薇說。\n\n汀娜把那疊紙放到地上，放在鞋子旁邊。她伸出手，摸摸希爾薇的手，又去摸她的臉，手指上的墨沾到她的臉頰。摸到額頭，她把手背貼在上面，貼了好一會兒，很認真，好像在量什麼。\n\n「退燒了。」汀娜說。\n\n希爾薇再也站不住了。她蹲下去，抱住汀娜的腰，把臉埋在那條沾滿墨水的圍裙裡，哭出聲音來，哭得肩膀一抖一抖的。汀娜被她撞得往後退了一步，站穩了，一隻手拍她的背，另一隻手去摸她的頭髮，摸到那條緞帶，手指在結上面停了一下，沒有去解。\n\n「好了，好了，」汀娜說，「食飽未？」\n\n希爾薇在圍裙裡面搖頭。\n\n「我就知道。」\n\n「入來坐。」希爾薇悶著聲音說。她站起來，用手背擦臉，把墨水擦得到處都是。她牽著汀娜跨過門檻，走三步，繞過那張凳子。\n\n她搬了椅子，從櫥櫃最上面把那四個碗拿下來。碗上有一層灰，她舀水洗過，一個一個擦乾，擺在桌子的四邊。桌子已經拉得很長，她把三十一個客人的碗往旁邊挪一點，留出原來那張小桌子的大小。\n\n然後她掀開鍋蓋。\n\n湯是熱的。蘿蔔，豆子，一點點魚乾，切得一樣大小。她拿起鍋邊那支木頭湯勺，湯勺的柄很長，中間磨細了，她握上去，手指剛好落在凹下去的地方。她先舀給汀娜，再舀給自己，然後把另外兩個碗也舀滿了。\n\n四碗湯，四股白白的熱氣，停在碗的上面，沒有散開。\n\n「太鹹。」汀娜喝了一口說。\n\n「爸爸煮的。」希爾薇說，「媽媽煮的話沒有味道。」\n\n兩個人都笑了，笑著笑著，又都低下頭去喝湯。",
+      "glossary": [
+        {
+          "word": "歇",
+          "meaning": "休息"
+        }
+      ],
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "汀娜喝完了，用袖子擦擦嘴，才看見你和小龍還站在門邊。她招招手，叫你們也坐。希爾薇拿了兩個客人的碗，一個底下刻著船，一個缺了一角，把鍋裡剩下的湯分給你們。真的有一點鹹。",
+      "en": "Tina finished her soup and saw you and the dragon still standing by the door. She waved you in. Sylvie took two of the guests' bowls and gave you what was left in the pot. It really was a little salty.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "賀伯小時候也是，鹽抓了就放，不嚐的。我講他也講不聽。……我兒子。",
+      "en": "Herb was like that as a boy. He took a handful of salt and threw it in, and never tasted it. He never listened to me. ...He was my son.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "她把「我兒子」說得很慢，說完自己聽了一遍。那兩碗沒有人喝的湯還在桌上。汀娜伸手，把其中一碗往旁邊推了一點，讓它離窗戶近一些，說他每次都坐那裡，要一邊吃一邊看河。",
+      "en": "She said \"my son\" slowly, as if she were listening to it. Two bowls were still full on the table. Tina moved one a little closer to the window. \"He always sits there,\" she said, \"so he can watch the river while he eats.\"",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "十一號那天晚上，他們送我上船。船小，坐滿了，我說我等下一趟。他把我抱起來就放上去了，那麼大的人了，還跟我大聲。",
+      "en": "On the evening of the eleventh they took me to the boat. It was full. I said I would wait for the next one. He just picked me up and put me in. A grown man, and he shouted at his own mother.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "他把妳放上船的時候，說了什麼？",
+      "en": "What did he say when he put you in the boat?",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "granny-ink",
+      "text": "他說，媽，名冊的底稿妳抱好。妳不去，以後誰記得我們住在哪裡？",
+      "en": "He said, \"Mother, hold on to these names. If you do not go, who will remember where we lived?\"",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "她從來沒有抱好。上了岸，她懷裡是一包溼掉的紙，不知道是做什麼用的，也不知道自己是誰。後來她每天夜裡做夢抄名字，抄了一百二十一個，早上醒來，只剩下半個字。",
+      "en": "She had not been able to hold on. On the far bank she had a bundle of wet paper and did not know what it was, or who she was. Later she dreamed of names every night. She wrote down one hundred and twenty-one. By morning only half of each was left.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "妳記得。只是抄得比較慢。……寫得慢，才寫得對。",
+      "en": "You did remember. It only took you a while to write it down. \"Slow writing is good writing.\"",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "汀娜瞪了她一眼，說這句話是我說的。瞪完，她把自己碗底的一塊蘿蔔撥到希爾薇碗裡。希爾薇二十七歲，是長明塔的騎士，看著那塊蘿蔔，乖乖吃掉了。",
+      "en": "Tina gave her a look. \"That is my line,\" she said. Then she pushed the last piece of radish from her own bowl into Sylvie's. Sylvie was twenty-seven years old and a knight of the Everlight Tower. She ate it without a word.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "外面全黑了。巴特在門口咳了一聲，問要不要幫忙洗碗。大家才一個一個走進來，把腳上的雪跺在門外。屋子裡又坐滿了人，有人坐床邊，有人坐門檻，窗邊那兩張椅子一直空著。",
+      "en": "It was dark now. Bart coughed at the door and asked if he could help wash up. One by one the others came in and stamped the snow off their boots. The house was full of people again. The two chairs by the window stayed empty.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "希爾薇把碗洗好，兩碗沒有動的湯，她用乾淨的布蓋起來。她在屋裡走了一圈，摸摸桌角，摸摸窗臺上那行「燈留著」，把提燈裡的油倒了一點到窗邊的燈裡，把它點亮了。",
+      "en": "Sylvie washed the bowls. She covered the two full ones with a clean cloth. She walked once around the room, touching the table and the words on the window sill, \"The lamp stays lit.\" Then she put some of her own oil in the lamp there and lit it.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "妳要帶什麼走？鞋子呢？那件小斗篷呢？",
+      "en": "What will you take with you? The shoes? The little cloak?",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "她想了一下，從鍋邊拿起那支木頭湯勺，用袖子擦乾，插在腰帶後面，就是平常插備用短劍的地方。鞋子她沒有拿，走出門的時候，還繞了一小步，怕踢到。",
+      "en": "She thought about it. She took the wooden soup spoon, wiped it dry, and put it through the back of her belt, where she usually kept her short knife. She left the shoes. On her way out she stepped around them with care.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "鞋子留著。人家走過去，就知道這裡有小孩，會走慢一點。",
+      "en": "The shoes stay. When people pass, they will know a child lives here, and they will slow down.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "你們一起走下坡。汀娜走中間，希爾薇走在她旁邊，靠外面的那一邊。走到第三個轉角，希爾薇停了一下，把手伸進牆洞裡，拿了一顆石頭出來，放進汀娜的口袋，跟糖紙放在一起。",
+      "en": "You all went down the hill together. Tina walked in the middle, with Sylvie on the outer side. At the third corner Sylvie reached into the hole in the wall, took out one small stone, and put it in Tina's pocket with the candy papers.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "汀娜沒有問那是什麼。她隔著口袋摸了摸，說：「第六顆呢？妳那時候說要湊六顆，家裡四個人，貓一顆，黃狗一顆。」希爾薇愣了一下，笑了，說黃狗的還沒有找到，春天再找。",
+      "en": "Tina felt it through the cloth. \"Where is the sixth?\" she asked. \"You wanted six. Four for us, one for the cat, and one for the yellow dog.\" Sylvie stared at her and laughed. She still had to find the dog's, she said. She would look in spring.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "走到坡底，你看見她又伸手去摸頭髮上的緞帶。碼頭邊那根旗桿黑黑地立著，綁滿了布條。她看了旗桿一眼，把手放下來，扶著汀娜的手肘，下最後那兩級臺階。",
+      "en": "At the bottom you saw her reach for the ribbon in her hair again. The flagpole stood dark by the quay, covered in strips of cloth. She looked at it once. Then she took Tina's elbow and helped her down the last two steps.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "lamp-stays-lit",
+      "title": "藍門口的小鞋留在原地",
+      "entry": "坡上藍色門的那一家，媽媽叫薇妮，爸爸叫賀伯。門上寫著，她上馬了，燈留著。後來四天，他們一趟一趟去接別人，最後一趟是去接隔壁走不動的兩個人，鍋裡還有湯。汀娜看見小鞋，叫了一聲艾薇。希爾薇把鞋子留在門口，只帶走一支湯勺。"
+    }
+  }
+}
