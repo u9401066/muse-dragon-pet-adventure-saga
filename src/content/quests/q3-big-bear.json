@@ -230,7 +230,7 @@
     },
     "b04b": {
       "type": "narration",
-      "text": "瑪莎這一問，大家都安靜下來。丹尼搔搔鍋蓋，因為他搔不到頭。他說：「也許我們看錯了，cuts 是別的意思。」蒂莉翻開筆記，搖搖頭。cuts 真的就是切。",
+      "text": "瑪莎這一問，沒有人答得出來。丹尼想搔搔頭，卻搔到了鍋蓋。他說：「也許我們看錯了，cuts 是別的意思。」蒂莉翻開筆記，搖搖頭。cuts 真的就是切。",
       "en": "Maybe cut is a different word. Tilly looks in her book. No, cut is right.",
       "listen": "cut",
       "next": "b05"
@@ -293,7 +293,7 @@
     },
     "c05": {
       "type": "narration",
-      "text": "蒂莉沒有動。她把托比的紙條拿出來再看一次。風一吹，紙條飛起來，卡在水桶邊上。桶子裡的水面照出一排倒過來的字。蒂莉低頭一看，忽然不說話了。",
+      "text": "蒂莉沒有動。她把托比的紙條拿出來再看一次。風一吹，紙條飛起來，卡在水桶邊上。桶子裡的水面照出一排倒過來的字。蒂莉本來要伸手去拿，一看見水裡的字，就趕快叫大家過來。",
       "en": "Tilly looks at the note again. The wind takes it! It stops on a bucket. She sees the words in the water.",
       "listen": "water",
       "next": "c06"
@@ -383,7 +383,7 @@
     },
     "c13": {
       "type": "narration",
-      "text": "漢克笑到坐在地上，瑪莎笑到擦眼淚。托比看看大家頭上的鍋蓋，又看看自己寫的紙條，臉慢慢紅了。他把紙條拿回去，不想給人看。",
+      "text": "漢克笑到坐在地上，瑪莎笑到擦眼淚。托比看看大家頭上的鍋蓋，又看看自己寫的紙條，這才知道他們在怕什麼。他趕快把紙條搶回去，藏到背後，不想再給人看。",
       "en": "Hank laughs and laughs. Toby looks at his note. His face is red.",
       "listen": "red",
       "next": "c14"
