@@ -1,8 +1,8 @@
 diff --git a/src/ui/art.ts b/src/ui/art.ts
-index d30ade14..5ccfcd54 100644
+index d30ade14..d6957257 100644
 --- a/src/ui/art.ts
 +++ b/src/ui/art.ts
-@@ -8,2 +8,3 @@ export const PEOPLE: Readonly<Record<string, string>> = {
-   小龍: 'dragon',
+@@ -57,2 +57,3 @@ export const PEOPLE: Readonly<Record<string, string>> = {
+   // 灰渡的人（docs/npc-list.md）；阿石就是洛伊、哈維就是船長，同一個人用同一張臉
 +  薩羅: 'rope-saro',
-   // 小站的人（docs/stations.md）
+   汀娜: 'granny-ink', 赫姆: 'hemm', 尼可: 'nico', 珂拉: 'cora', 埃德: 'edd', 佩格: 'peg', 羅德: 'rhodes', 約恩: 'yorn', 炘妮: 'bread-girl', 莉絲: 'sitter-liss', 葛瑞: 'grinder-grey', 小蘆: 'ribbon-woman', 小八: 'little-eight', 哈維: 'captain',
