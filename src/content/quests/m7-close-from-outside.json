@@ -247,6 +247,13 @@
       "speaker": "sylvie",
       "text": "我。",
       "en": "Me.",
+      "next": "a21b"
+    },
+    "a21b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "坐在裡面，旁邊的人看得見，就會叫。……我出去。站到外面，把門帶上。",
+      "en": "In here, somebody sees you, and somebody calls you. ... I'll go out. I'll stand outside and pull the door shut.",
       "next": "a22"
     },
     "a22": {
@@ -333,7 +340,7 @@
     "a34": {
       "type": "narration",
       "text": "她說的時候，看著你和小龍。小龍的頭從小門那裡擠進來，下巴貼著地板。你們兩個離她只有五步。",
-      "en": "She looks at you and the dragon when she says it. He has pushed his head in through the small door. You are only five steps away.",
+      "en": "She looks at you and the dragon when she says it. It has pushed its head in through the small door. You are only five steps away.",
       "next": "a35"
     },
     "a35": {
@@ -462,7 +469,7 @@
     "b93": {
       "type": "narration",
       "text": "她把手放在牠兩隻角的中間，抓了抓。再放到你的頭上，放了一下，跟每一次過完馬路的時候一樣長。",
-      "en": "She puts her hand between his horns. Then she puts it on your head, for as long as she does every time you have crossed a street.",
+      "en": "She puts her hand between the dragon's horns. Then she puts it on your head, for as long as she does every time you have crossed a street.",
       "next": "b94"
     },
     "b94": {
@@ -562,13 +569,13 @@
     "b07": {
       "type": "narration",
       "text": "你往前走了一步。你的嘴巴已經張開了。小龍咬住你的袖子。",
-      "en": "You take one step. Your mouth is already open. The dragon catches your sleeve with his teeth.",
+      "en": "You take one step. Your mouth is already open. The dragon catches your sleeve with its teeth.",
       "next": "b08"
     },
     "b08": {
       "type": "narration",
       "text": "牠咬得很緊，一句話也沒有說，眼睛閉著。袖子上溼了一塊，愈來愈大。",
-      "en": "He holds on tight. He does not say a word, and his eyes are closed. There is a wet spot on your sleeve, and it gets bigger.",
+      "en": "The dragon holds on tight. It does not say a word, and its eyes are closed. There is a wet spot on your sleeve, and it gets bigger.",
       "next": "b09"
     },
     "b09": {
@@ -606,7 +613,7 @@
     "b24": {
       "type": "narration",
       "text": "你張開嘴，又閉上。小龍從窗戶把頭伸進來，下巴放在窗臺上，看著你搖了一下頭，很小一下。",
-      "en": "You open your mouth, and then you close it again. The dragon's head is in the window. He shakes it, just a little.",
+      "en": "You open your mouth, and then you close it again. The dragon is looking in at the window. It shakes its head, just a little.",
       "next": "b25"
     },
     "b25": {
@@ -924,8 +931,8 @@
     },
     "c10": {
       "type": "narration",
-      "text": "廣場對面有一塊招牌。昨天傍晚，它跟整條街一起不見的。小布站在它前面，睡衣外面套著爸爸的外套，仰著頭。",
-      "en": "Across the square, there is a sign. Last evening, it disappeared with the whole street. Bram is standing in front of it in his pajamas and his father's coat.",
+      "text": "廣場對面有一塊招牌。昨天半夜，白爬上廣場的時候，它就不見了。小布站在它前面，睡衣外面套著爸爸的外套，仰著頭。",
+      "en": "Across the square, there is a sign. It disappeared last night, when the white came into the square. Bram is standing in front of it in his pajamas and his father's coat.",
       "next": "c11"
     },
     "c11": {
@@ -1078,7 +1085,7 @@
     "c33": {
       "type": "narration",
       "text": "小龍趴在你的腳邊。桌上那一碗，牠用嘴咬著碗邊，一路端過來，沒有灑出來。牠把碗放在門檻前面。",
-      "en": "The dragon lies down at your feet. He has carried the bowl here with his teeth, and he has not lost a drop. He puts it down in front of the door.",
+      "en": "The dragon lies down at your feet. It has carried the bowl here with its teeth, and it has not lost a drop. It puts the bowl down in front of the door.",
       "next": "c34"
     },
     "c34": {

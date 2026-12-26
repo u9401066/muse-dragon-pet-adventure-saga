@@ -1,6 +1,6 @@
 {
   "questId": "m7-lamp-log",
-  "title": "燈手最後一行英文",
+  "title": "燈手最後一行海語",
   "curriculum": [
     "英 Ac-IV-1",
     "英 Ae-IV-6",
@@ -219,8 +219,8 @@
     },
     "b08": {
       "type": "narration",
-      "text": "六，七。他把木板放下來，燈又亮了，Help，Help，Help。去年夏天瑪芮自己說過，那一夜她在船上，照新的簿子看，沒有去數那七下，把兩句話看成了一句，船隊就掉頭了。",
-      "en": "Six, seven. The light came back: Help, Help, Help. You remembered what Maree told you last summer. On her ship she read by the new book, and two sentences became one. The ships had turned around.",
+      "text": "六，七。他把木板放下來，燈又亮了，Help，Help，Help。去年夏天瑪芮自己說過，那一夜她在碼頭等。船上的人照她新發的簿子看，沒有去數那七下，把兩句話看成了一句，船隊就掉頭了。",
+      "en": "Six, seven. The light came back: Help, Help, Help. You remembered what Maree told you last summer. The sailors read by her new book, and two sentences became one. The ships had turned around.",
       "next": "b08t"
     },
     "b08t": {

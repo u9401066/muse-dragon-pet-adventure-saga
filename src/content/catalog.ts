@@ -198,7 +198,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m7-half-name","zone":"late-pear","title":"康拉寫下半個名字"},
   {"id":"m7-high-chair","zone":"everlight-tower","title":"喝茶的人坐過高椅子"},
   {"id":"m7-house-to-house","zone":"everlight-tower","title":"搬小凳子去問人家"},
-  {"id":"m7-lamp-log","zone":"greyford","title":"燈手最後一行英文"},
+  {"id":"m7-lamp-log","zone":"greyford","title":"燈手最後一行海語"},
   {"id":"m7-last-shift","zone":"tower-square","title":"輪值表上空一格"},
   {"id":"m7-late-ferry","zone":"greyford","title":"芬恩去對岸接珂拉"},
   {"id":"m7-little-boats","zone":"late-pear","title":"小船名冊對上了門"},

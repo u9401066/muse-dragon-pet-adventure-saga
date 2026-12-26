@@ -430,13 +430,13 @@
     "b02": {
       "type": "narration",
       "text": "牠的肩膀已經比桌子還高，披著那件紅斗篷，斗篷現在只夠蓋住脖子。風把沙子吹到牠臉上，牠瞇著眼睛，一步也沒有退。",
-      "en": "His shoulders are higher than a table now. The little red cloak only covers his neck. The wind blows sand in his face, but he does not move.",
+      "en": "The dragon's shoulders are higher than a table now. The little red cloak only covers its neck. The wind blows sand in its face, but it does not move.",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
       "text": "牠在喊名字。喊一個，黑黑的地方就有人回答一聲。今天晚上，字從所有的東西上面往下掉，石頭做的朋友最怕這個，名字一掉，牠們就站不住了。",
-      "en": "He is calling names. After each name, someone answers from the dark. The stone friends are in danger tonight. When their names fall off, they cannot stand up.",
+      "en": "The dragon is calling names. After each name, someone answers from the dark. The stone friends are in danger tonight. When their names fall off, they cannot stand up.",
       "next": "b04"
     },
     "b04": {
@@ -472,7 +472,7 @@
     "b08": {
       "type": "narration",
       "text": "你從塔裡跑出來，站到小龍旁邊。你也想幫忙喊，才吸一口氣，牠就用尾巴把你往後面推了半步。",
-      "en": "You run out and stand next to him. You want to help, but he pushes you back a little with his tail.",
+      "en": "You run out and stand next to the dragon. You want to help, but it pushes you back a little with its tail.",
       "next": "b09"
     },
     "b09": {
@@ -485,7 +485,7 @@
     "b10": {
       "type": "narration",
       "text": "你就站在那裡。風大的時候，你抓著斗篷的邊邊。牠喊到霧鐘，漢克在塔樓下面敲了三響。牠喊到路砧，叮。牠喊到石斗，鍋子那邊有個聲音說，不要吵，我在數。",
-      "en": "So you stay. You hold his cloak when the wind is strong. The fog bell answers with three rings. The road anvil answers with one. The stone measure says, “Quiet, I am counting.”",
+      "en": "So you stay. You hold the dragon's cloak when the wind is strong. The fog bell answers with three rings. The road anvil answers with one. The stone measure says, “Quiet, I am counting.”",
       "next": "b11"
     },
     "b11": {
@@ -605,7 +605,7 @@
     "b25": {
       "type": "narration",
       "text": "牠把肩膀靠回那扇小門上。風撞過來，撞在一座橋上，只好繞到別的地方去。小龍咳了兩聲，用沙沙的聲音，從第一個開始，又喊一遍。",
-      "en": "He puts his shoulder back against the gate. The wind hits him and has to go another way. The dragon coughs twice, and then he starts again with the first name.",
+      "en": "He puts his shoulder back against the gate. The wind hits him and has to go another way. The dragon coughs twice, and then it starts again with the first name.",
       "next": "b26"
     },
     "b26": {
@@ -632,7 +632,7 @@
     "b29": {
       "type": "narration",
       "text": "牠喊得很小聲了，可是黑黑的地方，每一次都有人回答。你把自己的圍巾解下來，繞在牠的脖子上，繞了一圈就不夠長。牠用下巴碰一碰你的頭，叫你回去寫字。",
-      "en": "His voice is small now, but someone always answers. You put your scarf around his neck. It only goes around once. He touches your head with his chin and tells you to go back and write.",
+      "en": "The dragon's voice is small now, but someone always answers. You put your scarf around its neck. The scarf only goes around once. The dragon touches your head with its chin and tells you to go back and write.",
       "next": "c01"
     },
     "c01": {

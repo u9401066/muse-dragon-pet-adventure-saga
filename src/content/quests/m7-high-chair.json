@@ -563,7 +563,7 @@
     "p2h": {
       "type": "narration",
       "text": "小龍的耳朵豎起來了，先豎一隻，再豎另外一隻。牠走到賽勒斯前面，把胸口挺得很高，因為這件事，牠去年冬天就知道了。",
-      "en": "The little dragon's ears go up, first one, and then the other. He walks up to Cyrus with his chest out. He has known this since last winter.",
+      "en": "The little dragon's ears go up, first one, and then the other. It walks up to Cyrus with its chest out. It has known this since last winter.",
       "next": "p2i"
     },
     "p2i": {
@@ -576,7 +576,7 @@
     "p2j": {
       "type": "narration",
       "text": "賽勒斯真的對牠行了一個禮，小龍高興得不知道要把尾巴放在哪裡。喝茶的人看著他們兩個，笑了一下，把杯子轉了半圈。",
-      "en": "Cyrus bows to him, a real bow, and the dragon is so happy that he doesn't know where to put his tail. The man with the tea watches them and smiles, and turns his cup halfway round.",
+      "en": "Cyrus bows to him, a real bow, and the dragon is so happy that it doesn't know where to put its tail. The man with the tea watches them and smiles, and turns his cup halfway round.",
       "next": "p2k"
     },
     "p2k": {
@@ -877,8 +877,8 @@
     "c13": {
       "type": "line",
       "speaker": "teacher",
-      "text": "我也看見了。我在等他們舉手。教了三十年，我跟他們說，看見錯就要舉手。……我等他們，他們一直看我。後來我才想到，他們在等我。",
-      "en": "I saw it as well. I was waiting for them to put up their hands. For thirty years I've told them to put up their hands. So I waited for them. And they kept looking at me. It was only afterwards that I understood. They were waiting for me.",
+      "text": "我也看見了。我在等他們舉手。教了二十年，我跟他們說，看見錯就要舉手。……我等他們，他們一直看我。後來我才想到，他們在等我。",
+      "en": "I saw it as well. I was waiting for them to put up their hands. For twenty years I've told them to put up their hands. So I waited for them. And they kept looking at me. It was only afterwards that I understood. They were waiting for me.",
       "next": "c14"
     },
     "c14": {
