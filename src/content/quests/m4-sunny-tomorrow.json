@@ -25,7 +25,8 @@
     {"object": "weather-post", "talk": ["木板上的籤溼透了，黏在一起，撕不開。最上面那張還看得見：「明日晴，風如常。」", "小龍看著籤，把鼻子轉開。牠說這張紙有一股想睡覺的味道。"]},
     {"object": "rain-slope", "talk": ["草全部倒向同一邊，泥地上都是蹄印，深的淺的混在一起。遠一點的地方，那棵大樹站在那裡，樹下沒有人。"]},
     {"object": "pasture-people", "talk": ["剪羊毛的事啊？羊全是溼的，剪不了，要等牠們乾。沒有人怪你啦，手也是我自己舉的。……你把這碗奶喝完再走。"]},
-    {"object": "pasture-boy", "talk": ["我以後看羊，要連天空一起看。……可是天空好大，要從哪裡開始看？"]}
+    {"object": "pasture-boy", "talk": ["我以後看羊，要連天空一起看。……可是天空好大，要從哪裡開始看？"]},
+    {"object": "barken", "talk": ["……我那五隻，還在屋子裡。有一隻睡在床上，叫不下來。……沒關係，牠是乾的。", "乾的布，在架子上。用過的……掛在門後面。你的鞋子，也先脫下來烤。"]}
   ],
   "nodes": {
     "a01": {"type": "narration", "text": "來到牧場快兩個星期了。明天要剪羊毛，全牧場忙了一整天，磨剪刀，搬木板，洗袋子。小龍負責把袋子一個一個撐開，每撐開一個，就要進去檢查一次。", "en": "You have been here for almost two weeks. Tomorrow they will cut the wool. Everyone is busy all day.", "listen": "busy", "next": "a02"},
