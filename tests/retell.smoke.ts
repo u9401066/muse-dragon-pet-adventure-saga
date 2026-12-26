@@ -95,6 +95,13 @@ describe('smoke：連讀頁', () => {
       expect({ id, missed: Object.entries(script.nodes).filter(([k, n]) => flows(n) && !measured.has(k)).map(([k]) => k) }).toEqual({ id, missed: [] });
     }
   });
+  test('出版以後才加的分岔：舊存檔往回看，走的是從前讀過的那一邊', () => {
+    const script = scriptOf('m5-count-together'), s = { beat: script.beats.length, at: null, ending: 'end1', turns: ['a06e/1', 'e07/0', 'f03'] };
+    const ids = retell(script, s).map((t) => t.id);
+    expect([ids.includes('b01'), ids.includes('s01'), ids.at(-1)]).toEqual([true, false, 'end1']);
+    const late = [...quests, ...zones.map((z) => scriptOf(z.story))].flatMap((q) => Object.values(q.nodes).filter((n) => n.type === 'branch' && n.late));
+    expect(late.length).toBeGreaterThan(10);
+  });
   test('舊存檔沒有這個設定，從一句一句開始；換成整段也存得進伺服器', () => {
     const old = JSON.parse(JSON.stringify(defaultSave('測', 3)));
     delete old.settings.pace;

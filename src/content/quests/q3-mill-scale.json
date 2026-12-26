@@ -368,6 +368,7 @@
     },
     "d07": {
       "type": "branch",
+      "late": true,
       "if": {
         "flag": "done:m3-stone-measure"
       },

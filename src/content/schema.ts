@@ -228,6 +228,8 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     if: z.object({ flag: z.string().min(1) }),
     then: z.string().min(1),
     else: z.string().min(1),
+    /** 出版以後才加的分岔。舊存檔沒有記，往回看時走 else，所以 else 要接從前就有的內容 */
+    late: z.boolean().optional(),
   }),
   z.object({
     type: z.literal('ending'),

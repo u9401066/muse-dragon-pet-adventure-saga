@@ -167,6 +167,7 @@
     },
     "s04": {
       "type": "branch",
+      "late": true,
       "if": {
         "flag": "lulu-drew"
       },
@@ -924,6 +925,7 @@
     },
     "y06": {
       "type": "branch",
+      "late": true,
       "if": {
         "flag": "letter-with-cyrus"
       },

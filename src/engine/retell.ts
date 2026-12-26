@@ -18,7 +18,8 @@ export function retell(script: { nodes: Readonly<Record<string, StoryNode>>; bea
     for (let step = 0; id && id !== until && step < 600; step++) {
       const node: StoryNode | undefined = script.nodes[id];
       if (!node) break;
-      if (node.type === 'branch') { id = turns[0] === node.then || turns[0] === node.else ? turns.shift() : undefined; continue; }
+      // 出版以後才加的分岔，舊存檔不會有紀錄：從前讀的就是 else 那一邊
+      if (node.type === 'branch') { id = turns[0] === node.then || turns[0] === node.else ? turns.shift() : !node.late ? undefined : s.ending === node.then ? node.then : node.else; continue; }
       const told: Told = { id, node, beat };
       part.push(told);
       if (beat === s.beat && id === s.at && turns.length === 0) break;

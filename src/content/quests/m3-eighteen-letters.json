@@ -1277,6 +1277,7 @@
     },
     "g04b": {
       "type": "branch",
+      "late": true,
       "if": {
         "flag": "done:q3-always-east"
       },

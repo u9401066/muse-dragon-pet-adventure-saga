@@ -24,7 +24,7 @@
 | `passage` | 殘卷與 3–5 題閱讀題 | `title`、`text`、`glossary?`、`questions`、`next` |
 | `battle` | 劇情戰 | `foe`、`next` |
 | `choice` | 選擇；`effects` 可以立旗標 `{ "kind": "flag", "flag": "…" }`；`{ "kind": "grade", "grade": 3 }` 改讀到第幾卷，舊序章用過，現在沒有劇本用 | `prompt`、`options`（`text`、`next`、`effects?`） |
-| `branch` | 分岔 | `if: { flag }`、`then`、`else` |
+| `branch` | 分岔；出版以後才加的寫 `late: true`，舊存檔往回看時走 `else` | `if: { flag }`、`then`、`else`、`late?` |
 | `testify` | 對證：從證物選出與某句話矛盾的一份 | `speaker`、`prompt`、`claims`、`evidence`、`next` |
 | `order` | 把事情排出先後；`items` 照正確順序寫，畫面會打亂。`hint` 可換掉「依照發生的先後點選」那句，例如照圖紙的步驟修東西 | `prompt`、`items`（3–6 項）、`hint?`、`explanation`、`next` |
 | `mend` | 把撕碎的信拼回去；`pieces` 照正確位置寫（由左到右、由上到下），畫面會打散 | `prompt`、`title`、`cols`（1 或 2）、`pieces`（3–8 片，每片 28 字內）、`explanation`、`next` |
