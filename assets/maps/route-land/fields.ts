@@ -30,7 +30,20 @@ function farmland(realm: Realm): Plot[] {
           || realm.stations.some(q => hypot(a - q.at[0], b - q.at[1]) < margin + 5)
           || realm.spots.some(q => hypot(a - q.at[0], b - q.at[1]) < margin + 3)) continue;
         const kind = b > city + 192 ? 'coast' : b < city - 63 || t(6) < .27 ? 'tea' : 'rice';
-        all.push({ x: a * SCALE, y: b * SCALE, rx, ry, seed: seed * s, kind });
+        // 手機在路心時看得見第一排田埂。試著往路肩靠，彎道或支路太近就退回原來的位置。
+        let center = a;
+        for (let gap = 1.48 + t(8) * .45; gap < abs(a - u) - rx / SCALE; gap += .48) {
+          const c = u + s * (rx / SCALE + gap);
+          if (!realm.dryLand(c, b, margin) || realm.massif(c, b) > .22 ||
+              realm.stops.some(q => hypot(c - q.at[0], b - q.at[1]) < margin + 7) ||
+              realm.stations.some(q => hypot(c - q.at[0], b - q.at[1]) < margin + 5) ||
+              realm.spots.some(q => hypot(c - q.at[0], b - q.at[1]) < margin + 3)) continue;
+          let clear = true;
+          for (let dy = -ry - 35; clear && dy < ry + 47; dy += 12)
+            if (realm.verge(c, b + dy / SCALE, 6) <= (rx + 20) / SCALE) clear = false;
+          if (clear) { center = c; break; }
+        }
+        all.push({ x: center * SCALE, y: b * SCALE, rx, ry, seed: seed * s, kind });
       }
     }
   }
@@ -155,7 +168,7 @@ export function terraces(ground: Brush, layer: HTMLCanvasElement, fields: Plot[]
     g.scale(rx, ry + 12);
     g.globalCompositeOperation = 'destination-in';
     const veil = g.createRadialGradient(0, 0, .3, 0, 0, 1);
-    veil.addColorStop(0, '#000'); veil.addColorStop(.52, '#000000ec'); veil.addColorStop(1, '#0000');
+    veil.addColorStop(0, '#000'); veil.addColorStop(.7, '#000000f5'); veil.addColorStop(1, '#0000');
     g.fillStyle = veil;
     g.fillRect(-2.4, -2.6, 4.8, 5.2);
     g.restore();

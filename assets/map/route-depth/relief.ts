@@ -1,0 +1,71 @@
+import { SCALE, type Realm } from '../../../src/engine/realm.ts';
+
+const step = 64;
+const smooth = (x: number) => x * x * (3 - 2 * x);
+const mix = (a: number, b: number, t: number) => a + (b - a) * t;
+
+/** 只改投影。相鄰圖塊在東西兩側共用高度，南北兩邊平順回到原高。
+ * 道路與人物共用分段直線，最大落差小於半格，橋、碼頭、城門前留平地。 */
+export class Relief {
+  private samples = new Map<number, number>();
+  constructor(private realm: Realm, private tile: number, private weight: (r: Realm, x: number, y: number) => number) {}
+
+  private height(x: number, y: number) {
+    if (y % this.tile === 0) return 0;
+    const key = x + y * 131072;
+    const old = this.samples.get(key);
+    if (old !== undefined) return old;
+    const r = this.realm, a = x / SCALE, b = y / SCALE;
+    let factor = this.weight(r, x, y);
+    // 水岸、聚落和地標的腳底必須和互動點齊平。
+    if (factor && (!r.dryLand(a, b, 2) ||
+        r.stops.some(s => Math.abs(a - s.at[0]) < 10 && Math.abs(b - s.at[1]) < 8) ||
+        r.stations.some(s => Math.abs(a - s.at[0]) < 7 && Math.abs(b - s.at[1]) < 6) ||
+        r.spots.some(s => Math.abs(a - s.at[0]) < 4 && Math.abs(b - s.at[1]) < 4))) factor = 0;
+    const ridge = Math.sin(y * Math.PI / this.tile) ** 2;
+    const h = factor * ridge * (13 + 5 * Math.sin(x / 154 + y / 227) + 3 * Math.cos(x / 101 - y / 198));
+    if (this.samples.size >= 4096) this.samples.clear();
+    this.samples.set(key, h);
+    return h;
+  }
+  private row(x: number, y: number) {
+    const left = Math.floor(x / step) * step;
+    return mix(this.height(left, y), this.height(left + step, y), smooth((x - left) / step));
+  }
+  lift = (x: number, y: number) => {
+    const top = Math.floor(y / step) * step;
+    return mix(this.row(x, top), this.row(x, top + step), (y - top) / step);
+  };
+
+  /** 建立圖塊時按高度一次製版。合併投影相同的直條，無起伏時沿用原底圖。 */
+  project(source: HTMLCanvasElement, i: number, j: number) {
+    const size = this.tile, pad = (source.width - size) / 2;
+    const x = i * size, y = j * size;
+    // 路彎有時只擦過圖塊邊緣，中心和四角都在範圍外。
+    let flat = true;
+    for (let v = step; flat && v < size; v += step)
+      for (let u = 0; u <= size; u += step) if (this.height(x + u, y + v)) { flat = false; break; }
+    if (flat) return source;
+    let g: CanvasRenderingContext2D | undefined;
+    for (let v = 0; v < size; v += step) {
+      let start = 0, top = 0, bottom = 0;
+      for (let u = 0; u <= size; u += 4) {
+        const a = Math.round(this.row(x + u + 2, y + v)), b = Math.round(this.row(x + u + 2, y + v + step));
+        if (!u || a !== top || b !== bottom || u === size) {
+          if ((top || bottom) && u > start) {
+            if (!g) {
+              const el = document.createElement('canvas');
+              el.width = source.width; el.height = source.height;
+              g = el.getContext('2d', { alpha: false })!;
+              g.drawImage(source, 0, 0);
+            }
+            const left = start ? start + pad : 0, width = (u === size ? source.width : u + pad) - left;
+            g.drawImage(source, left, v + pad, width, step, left, v + pad - top, width, step + top - bottom);
+          }
+          start = u; top = a; bottom = b;
+        }
+      }
+    }
+    return g?.canvas ?? source;
+  }
+}
