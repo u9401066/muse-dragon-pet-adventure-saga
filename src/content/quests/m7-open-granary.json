@@ -135,8 +135,8 @@
     },
     "a04": {
       "type": "narration",
-      "text": "可是還沒有人在盛。所有的人都看著同一個地方，看糧倉的門。葛蘭站在門前面，把三把鑰匙從腰上解下來，一把一把放在手心。",
-      "en": "But nobody is eating yet. Everyone is looking at the granary door. Glenn stands there with three keys in his hand.",
+      "text": "可是還沒有人在盛。前六天，每天早上都是葛蘭一個人開倉，搬出兩百袋，一半送去路上，一半下鍋。今天他把三把鑰匙從腰上解下來，放在手心。",
+      "en": "But nobody is eating yet. For six days, Glenn opened the granary alone and carried out two hundred bags each morning. Today he takes the three keys from his belt.",
       "next": "a05"
     },
     "a05": {
@@ -182,20 +182,20 @@
     },
     "a11": {
       "type": "narration",
-      "text": "倉門打開了。三個人一起推，推得歪歪的，誰也沒有開過這扇門。裡面是一堆一堆的麥子，從地上堆到屋頂，一直堆到看不見的地方。",
-      "en": "The door opens. Inside, there are bags of wheat from the floor to the roof, all the way back into the dark.",
+      "text": "倉門打開了。三個人一起推，推得歪歪的，誰也沒有開過這扇門。前面半間已經搬空了，後面半間的麥子，還是從地上堆到屋頂。",
+      "en": "The door opens. The front half is empty now. In the back half, there are still bags of wheat from the floor to the roof.",
       "next": "a12"
     },
     "a12": {
       "type": "narration",
-      "text": "沒有人說話。你認得那些麥子。四年級的時候，你站在領糧的隊伍裡，當著大家的面喊出來：每一戶，每一次，都少了一勺。那一勺一勺，全部在這裡。",
-      "en": "Nobody speaks. You know this wheat. In fourth grade, you told everyone that one ladle was missing from each family, every time. Here are all the ladles.",
+      "text": "沒有人說話。你認得那些麥子。四年級的時候，你站在領糧的隊伍裡，當著大家的面喊出來：每一戶，每一次，都少了一勺。這間屋子，就是那一勺一勺裝滿的。",
+      "en": "Nobody speaks. You know this wheat. In fourth grade, you told everyone that one ladle was missing from each family, every time. Those ladles filled this room.",
       "next": "a13"
     },
     "a13": {
       "type": "narration",
-      "text": "喬安搬來一塊黑板。大家一起把數目算出來，寫上去：一共一千九百三十五袋。一萬兩千人，一天吃兩百袋，九天要一千八百袋。",
-      "en": "Joanna brings a blackboard. There are 1,935 bags. Twelve thousand people eat two hundred bags a day. For nine days, that is 1,800 bags.",
+      "text": "喬安把帳寫在黑板上：本來一千九百三十五袋，六天搬走一千兩百，剩下七百三十五。一萬兩千人，一天兩百袋，再吃三天，要六百袋。",
+      "en": "Joanna writes on a blackboard. There were 1,935 bags. Six days took 1,200, so 735 are left. Twelve thousand people eat two hundred bags a day. Three more days need 600.",
       "next": "a14"
     },
     "a14": {
@@ -530,8 +530,8 @@
     },
     "b03": {
       "type": "narration",
-      "text": "你跟著人群走到東門。六點了，最後一批搬東西的人剛走進來，寇爾舉著燈站在門邊。他從早上就站在那裡，背挺得直直的，像門的一部分。",
-      "en": "You go to the east gate. It is six o'clock. Kober is still standing there with his lamp. He has been there since morning, as straight as the gate itself.",
+      "text": "你跟著人群走到東門。快六點了，最後一批搬東西的人剛走進來，寇爾舉著燈站在門邊。他從早上就站在那裡，背挺得直直的，像門的一部分。",
+      "en": "You go to the east gate. It is almost six o'clock. Kober is still standing there with his lamp. He has been there since morning, as straight as the gate itself.",
       "next": "b04"
     },
     "b04": {
@@ -550,15 +550,15 @@
     },
     "b06": {
       "type": "narration",
-      "text": "牆上貼著換班的表。你找到他的名字，後面寫著托本，時間是六點五分。現在六點整。白就在門外一百步的地方，路燈的光照過去，照到那裡就沒有了。",
-      "en": "The list is on the wall. After Kober's name, it says “Torben, 6:05.” It is six now. The white is one hundred steps away. The light of the lamp just stops there.",
+      "text": "牆上貼著換班的表。你找到他的名字，後面寫著托本，時間是六點五分。現在還差一點點六點。白就在門外一百步的地方，路燈的光照過去，照到那裡就沒有了。",
+      "en": "The list is on the wall. After Kober's name, it says “Torben, 6:05.” It is not six yet. The white is one hundred steps away. The light of the lamp just stops there.",
       "next": "b07"
     },
     "b07": {
       "type": "line",
       "speaker": "kober",
-      "text": "十九年前，我站在糧倉門口，站了三天三夜。換班的人沒有來。後來我才知道，他們以為有人來換過了。大家都以為。",
-      "en": "Nineteen years ago, I stood at the granary for three days and nights. Nobody came. Later, I learned that they all thought someone else had come.",
+      "text": "十八年前，他們叫我去看一扇糧倉的門，說好三天就換班。三天，十天，一年。……後來我才知道，大家都以為有人去換過了。",
+      "en": "Eighteen years ago, they sent me to guard a granary. They said it was for three days. Ten days passed, then a year. Later, I learned that they all thought someone else had gone to change with me.",
       "next": "b08"
     },
     "b08": {

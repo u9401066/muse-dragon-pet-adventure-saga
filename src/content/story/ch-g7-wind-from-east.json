@@ -184,8 +184,8 @@
     "a32": {
       "type": "line",
       "speaker": "elaine",
-      "text": "十六年前，我在橋頭市集也報過一次這陣風。我才說了一句，三十幾個人擠下了橋。我剛才站在這裡，一直在等有人尖叫。",
-      "en": "Sixteen years ago, I told people about this wind at the market. I said one sentence, and they all ran for the bridge. Tonight I was waiting for a scream.",
+      "text": "十六年前，我在橋頭市集也報過一次這陣風。我才說了一句，大家搶著過橋，擠傷了三十幾個人。我剛才站在這裡，一直在等有人尖叫。",
+      "en": "Sixteen years ago, I told people about this wind at the market. I said one sentence, and they all ran for the bridge. Over thirty were hurt. Tonight I was waiting for a scream.",
       "next": "a33"
     },
     "a33": {
@@ -297,7 +297,7 @@
     },
     "a43": {
       "type": "narration",
-      "text": "麵包師傅巴特做得太快，手已經伸出去了，才想起來還沒有叫名字。他對面的人是衡塔看門的寇爾，寇爾把手背到後面去，不肯給他握。",
+      "text": "煮湯的巴特做得太快，手已經伸出去了，才想起來還沒有叫名字。他對面的人是看門的寇爾，寇爾把手背到後面去，不肯給他握。",
       "en": "Bart puts out his hand too soon. He forgot to call the name. Kober stands across from him and hides his hand behind his back.",
       "next": "a44"
     },
@@ -417,14 +417,14 @@
     },
     "b05": {
       "type": "narration",
-      "text": "這句話是瑪芮問的。她問得很快，問完就低頭去看自己的手套。你知道為什麼。十九年前，她的船在半路上掉了頭。",
-      "en": "Maree asks this very fast. Then she looks down at her gloves. You know why. Nineteen years ago, her ships turned back.",
+      "text": "這句話是瑪芮問的。她問得很快，問完就低頭去看自己的手套。你知道為什麼。十八年前，她的船在半路上掉了頭。",
+      "en": "Maree asks this very fast. Then she looks down at her gloves. You know why. Eighteen years ago, her ships turned back.",
       "next": "b06"
     },
     "b06": {
       "type": "narration",
-      "text": "你替她回答。灰渡住了三十一個人，兩天前就先走了，今天傍晚到了岔路旅店。燈語傳來的時候，是你抄的，那張紙還在你口袋裡。",
-      "en": "You answer her. Thirty-one people lived in Greyford, and they left two days ago. The message is still in your pocket.",
+      "text": "你替她回答。灰渡住了三十一個人，兩天前就先走了，燈語說，今天傍晚過了梨坡關。珂拉臨走寫的那張紙，是快馬帶來的，還在你口袋裡。",
+      "en": "You answer her. Thirty-one people lived in Greyford. They left two days ago, and tonight they are past Pear Pass. A rider brought Cora's note. It is still in your pocket.",
       "next": "b07"
     },
     "b07": {
@@ -533,8 +533,8 @@
       "items": [
         "離灰渡十公里，三個村子",
         "離灰渡二十五公里，晚梨村那一帶六個村子",
-        "離灰渡四十公里，梨坡關外面十一個村子",
-        "離灰渡七十公里，路口旅店旁邊十三個村子",
+        "離灰渡四十公里，過了梨坡關往西十一個村子",
+        "離灰渡七十公里，大路轉彎那裡十三個村子",
         "離灰渡一百公里，長明城東邊十個田莊"
       ],
       "hint": "一天十二公里多。十公里，明天晚上以前就到了；一百公里，還有將近八天。",
@@ -805,8 +805,8 @@
     },
     "c04": {
       "type": "narration",
-      "text": "十九年前的冬天，瑪芮在海邊的塔上問了一整夜，東邊一直是黑的。今天晚上，你數到第三十八盞，第三十九盞停了好久才亮。",
-      "en": "Nineteen winters ago, Maree asked all night, and the east stayed dark. Tonight you count thirty-eight lights. The next one is very late.",
+      "text": "十八年前的冬天，瑪芮在海邊的塔上問了一整夜，東邊一直是黑的。今天晚上，你數到第三十八盞，第三十九盞停了好久才亮。",
+      "en": "Eighteen winters ago, Maree asked all night, and the east stayed dark. Tonight you count thirty-eight lights. The next one is very late.",
       "next": "c05"
     },
     "c05": {
@@ -825,8 +825,8 @@
     },
     "c07": {
       "type": "narration",
-      "text": "廣場上的人都笑了，笑得有一點太大聲。四十三盞都回了，一盞也沒有少。瑪芮沒有看見，她的船已經出港了，希爾薇說，等她回來再告訴她。",
-      "en": "Everyone laughs, a little too loudly. All forty-three lights answered. Maree has already sailed, so Sylvie says you must tell her later.",
+      "text": "廣場上的人都笑了，笑得有一點太大聲。四十三盞都回了，一盞也沒有少。瑪芮沒有看見，她已經往河口去了，希爾薇說，等她回來再告訴她。",
+      "en": "Everyone laughs, a little too loudly. All forty-three lights answered. Maree has already left for the river mouth, so Sylvie says you must tell her later.",
       "next": "c08"
     },
     "c08": {

@@ -311,8 +311,8 @@
     "b09": {
       "type": "line",
       "speaker": "doss",
-      "text": "朵絲。四個字母，寫得下。……這個揹我的人，你幫他寫好一點，他每年都幫我提水，從來不進來喝茶。",
-      "en": "Doss. Only four letters. And please write this man's name nicely. He brings me water every year, and he never comes in for tea.",
+      "text": "朵絲。兩個字，寫得下。……這個揹我的人，你幫他寫好一點，他每年都幫我提水，從來不進來喝茶。",
+      "en": "Doss. It is a short name. And please write this man's name nicely. He brings me water every year, and he never comes in for tea.",
       "next": "b10"
     },
     "b10": {
@@ -540,7 +540,7 @@
     "c05": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "信袋裡有信。他背上要是空的，他就不跑了。背上有信，他就一直跑，跑到有人把信拿走。",
+      "text": "信袋裡有信。牠背上要是空的，牠就不跑了。背上有信，牠就一直跑，跑到有人把信拿走。",
       "en": "There is a letter in his bag. When the bag is empty, he rests. When there is a letter, he runs until someone takes it.",
       "next": "c06"
     },
@@ -850,8 +850,8 @@
     },
     "d01": {
       "type": "narration",
-      "text": "晚上，教室裡很擠。康拉的媽媽坐在毯子上，等他洗好臉，把他的領子翻好，看看他的手。她今年三十七歲，兒子三十一歲，走在路上，別人都以為他們是姊弟。",
-      "en": "That night, the classroom is full. Conrad's mother is thirty-seven, and he is thirty-one. People often think that she is his sister. She fixes his collar and looks at his hands.",
+      "text": "晚上，教室裡很擠。康拉的媽媽坐在毯子上，等他洗好臉，把他的領子翻好，看看他的手。她今年三十七歲，兒子三十二歲，走在路上，別人都以為他們是姊弟。",
+      "en": "That night, the classroom is full. Conrad's mother is thirty-seven, and he is thirty-two. People often think that she is his sister. She fixes his collar and looks at his hands.",
       "next": "d02"
     },
     "d02": {

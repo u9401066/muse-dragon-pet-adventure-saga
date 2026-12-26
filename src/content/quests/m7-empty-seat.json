@@ -379,8 +379,8 @@
     "a52": {
       "type": "line",
       "speaker": "captain",
-      "text": "十三年前，我把一張名單翻到海裡去。這一次，我自己去敲門。……都敲過了。沒有人。可以走了。",
-      "en": "Thirteen years ago, I turned over a table, and the list was lost. This time I knocked on every door myself. Nobody is left. We can go.",
+      "text": "十四年前，我把一張名單翻到海裡去。這一次，我自己去敲門。……都敲過了。沒有人。可以走了。",
+      "en": "Fourteen years ago, I turned over a table, and the list was lost. This time I knocked on every door myself. Nobody is left. We can go.",
       "next": "b01"
     },
     "b01": {
@@ -473,7 +473,7 @@
     },
     "b32": {
       "type": "narration",
-      "text": "他說得很快，說完就把臉轉開。你知道他不是在罵你。十三年來，這種話他說過一次，說完以後，就一直睡不好。",
+      "text": "他說得很快，說完就把臉轉開。你知道他不是在罵你。從前他也跟別人說過一次這種話，說完以後，就一直睡不好。",
       "en": "He says it very fast and then turns away. You know that he is not angry with you. He had to say this once before, and he has not slept well since.",
       "next": "b40"
     },
@@ -519,8 +519,8 @@
     "b43": {
       "type": "line",
       "speaker": "maree",
-      "text": "十九年。",
-      "en": "Nineteen years.",
+      "text": "十八年。",
+      "en": "Eighteen years.",
       "next": "b44"
     },
     "b44": {
@@ -786,7 +786,7 @@
             "因為他沒想到，在霧裡的人是瑪芮"
           ],
           "answer": 3,
-          "explanation": "弄掉火種的時候，大船剛閃完 “Maree.” 她是他們的塔主，十九年沒有划過船。"
+          "explanation": "弄掉火種的時候，大船剛閃完 “Maree.” 她是他們的塔主，十八年沒有划過船。"
         },
         {
           "id": "m7-empty-seat-c46-3",
@@ -879,8 +879,8 @@
     "c61": {
       "type": "line",
       "speaker": "captain",
-      "text": "十九年前我們回來的時候，碼頭上有三大桶熱水，是妳叫人燒的。我最晚進港，摸了一下，已經冷了。……我一直沒有跟妳說。",
-      "en": "Nineteen years ago, you had hot water ready for us on the dock. I was the last one back, and it was cold by then. I never told you.",
+      "text": "十八年前我們回來的時候，碼頭上有三大桶熱水，是妳叫人燒的。我最晚進港，摸了一下，已經冷了。……我一直沒有跟妳說。",
+      "en": "Eighteen years ago, you had hot water ready for us on the dock. I was the last one back, and it was cold by then. I never told you.",
       "next": "c62"
     },
     "c62": {
