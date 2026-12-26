@@ -18,7 +18,7 @@ const KEY = 'dragon-sound';
 /** 一個 AudioContext 上的混音臺與音色快取 */
 export interface Desk {
   ctx: BaseAudioContext; music: GainNode; sfx: GainNode;
-  cache: Map<string, AudioBuffer>; waves: Record<'flute' | 'organ', PeriodicWave>;
+  cache: Map<string, AudioBuffer>; waves: Record<'flute' | 'organ' | 'strings' | 'reed' | 'brass', PeriodicWave>;
   /** 正在發聲的音源；結束就移除 */
   live: Set<AudioScheduledSourceNode>;
 }
@@ -88,7 +88,9 @@ export function openDesk(ctx: BaseAudioContext): Desk {
   music.connect(gain(0.34, echo)); sfx.connect(gain(0.25, echo));
   return {
     ctx, music, sfx, cache: new Map(), live: new Set(),
-    waves: { flute: wave([1, 0.16, 0.12, 0.03, 0.02]), organ: wave([1, 0.55, 0.3, 0.28, 0.06, 0.12, 0, 0.05]) },
+    waves: { flute: wave([1, 0.16, 0.12, 0.03, 0.02]), organ: wave([1, 0.55, 0.3, 0.28, 0.06, 0.12, 0, 0.05]),
+      // 弦樂群：鋸齒泛音衰減；簧管：奇次泛音；銅管：中泛音飽滿
+      strings: wave([1, 0.5, 0.33, 0.25, 0.2, 0.16, 0.13, 0.1]), reed: wave([1, 0.1, 0.45, 0.08, 0.25, 0.05, 0.12]), brass: wave([1, 0.7, 0.5, 0.35, 0.2, 0.1]) },
   };
 }
 
@@ -102,12 +104,16 @@ function run(d: Desk, src: AudioScheduledSourceNode, at: number, until: number, 
 function sing(d: Desk, out: AudioNode, voice: Voice, pitch: number, at: number, len: number, vol: number): void {
   const { ctx } = d, g = ctx.createGain(), chain: AudioNode[] = [g];
   g.connect(out);
-  if (voice === 'flute' || voice === 'organ') {
-    const o = ctx.createOscillator(), flute = voice === 'flute', rise = flute ? 0.07 : 0.3, fall = flute ? 0.12 : 0.5, hold = Math.max(rise, len - (flute ? 0.05 : 0.1)), loud = vol * (flute ? 0.17 : 0.2);
+  if (voice !== 'lute' && voice !== 'harp' && voice !== 'drum') {
+    const o = ctx.createOscillator(), flute = voice === 'flute',
+      rise = { flute: 0.07, organ: 0.3, strings: 0.12, reed: 0.05, brass: 0.09 }[voice],
+      fall = { flute: 0.12, organ: 0.5, strings: 0.25, reed: 0.15, brass: 0.2 }[voice],
+      hold = Math.max(rise, len - (flute ? 0.05 : 0.1)),
+      loud = vol * { flute: 0.17, organ: 0.2, strings: 0.11, reed: 0.13, brass: 0.12 }[voice];
     o.setPeriodicWave(d.waves[voice]); o.frequency.value = hz(pitch);
     g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(loud, at + rise); g.gain.linearRampToValueAtTime(loud * 0.8, at + hold); g.gain.linearRampToValueAtTime(0, at + hold + fall);
     o.connect(g);
-    if (flute && len > 0.6) {
+    if ((flute || voice === 'strings' || voice === 'reed') && len > 0.6) {
       // 長音後半才加入抖音
       const lfo = ctx.createOscillator(), deep = ctx.createGain();
       lfo.frequency.value = 4.8; deep.gain.setValueAtTime(0, at + 0.3); deep.gain.linearRampToValueAtTime(hz(pitch) * 0.004, at + 0.7);
@@ -117,7 +123,7 @@ function sing(d: Desk, out: AudioNode, voice: Voice, pitch: number, at: number, 
     return run(d, o, at, at + hold + fall + 0.02, chain);
   }
   const src = ctx.createBufferSource(), stop = at + len + 0.35;
-  src.buffer = voice === 'drum' ? drumOf(d) : string(d, voice, pitch);
+  src.buffer = voice === 'drum' ? drumOf(d) : string(d, voice as 'lute' | 'harp', pitch);
   g.gain.setValueAtTime(vol * 0.7, at); g.gain.setValueAtTime(vol * 0.7, at + len + 0.05); g.gain.linearRampToValueAtTime(0, stop);
   src.connect(g); run(d, src, at, stop + 0.02, chain);
 }
