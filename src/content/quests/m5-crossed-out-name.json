@@ -1,0 +1,738 @@
+{
+  "questId": "m5-crossed-out-name",
+  "title": "名單上畫掉的一行",
+  "curriculum": [
+    "自 INe-III-7",
+    "英 B-III-2",
+    "國 Bb-III-1"
+  ],
+  "grade": 5,
+  "thread": "main",
+  "act": 4,
+  "status": "published",
+  "zone": "turnback-reef",
+  "giver": "船長",
+  "note": "船長的旗桿上綁著一條舊緞帶，跟希爾薇頭上那條一模一樣。你問了她一句話，她出去了。接著，你在船長桌上看見一本名單。",
+  "needs": [
+    "done:m5-thirty-seven-lamps"
+  ],
+  "cast": {
+    "captain": "船長",
+    "dorrie": "朵兒",
+    "bill": "比爾",
+    "hella": "海菈",
+    "leo": "里歐",
+    "finn": "芬恩",
+    "hailey": "海莉",
+    "prow-siren": "塞壬像",
+    "net-granny": "補網的老婆婆"
+  },
+  "beats": [
+    {
+      "object": "flagpole",
+      "at": "a01",
+      "until": "b01",
+      "objective": "風停了，船長要把旗桿上那條布拿下來洗。到旗桿下面幫忙"
+    },
+    {
+      "object": "captain-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "船長下礁石去了，請你幫忙整理桌子。去他家靠窗的那張桌子"
+    },
+    {
+      "object": "lamp-desk",
+      "at": "c01",
+      "until": "d01",
+      "objective": "晚上輪到你陪里歐擦燈。上小燈臺，到書桌那邊去"
+    },
+    {
+      "object": "cn-boat",
+      "at": "d01",
+      "objective": "芬恩的船來了。沿海的小路封著，要坐他的船去三燈港。到水邊上船"
+    }
+  ],
+  "adds": [
+    {
+      "id": "cn-boat",
+      "kind": "clue",
+      "sprite": "boat-hull",
+      "name": "芬恩借來的船",
+      "at": [
+        21,
+        17
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "when": "before",
+      "talk": [
+        "一條借來的小船，船頭綁著一個水桶。芬恩說，那個桶子不是用來裝水的。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "flagpole",
+      "talk": [
+        "旗桿上綁著一張紙，用油布包了邊：“Gone to the library.” 去書庫了。那一小條紅布洗過了，綁在紙的旁邊，被風吹得直直的。"
+      ]
+    },
+    {
+      "object": "captain-table",
+      "talk": [
+        "桌子擦得很乾淨。鐵盒不見了，下面那半本名單也不見了。船長出門的時候，兩樣都帶走了。"
+      ]
+    },
+    {
+      "object": "hella",
+      "talk": [
+        "船長坐運鹽的車去還書了。他走以前，把後門的鑰匙給我，說哪裡漏水就去接一下。",
+        "那兩個孩子出門那天，我一直站在這裡，站到看不見船為止。沒什麼，我在數浪。"
+      ]
+    },
+    {
+      "object": "bill",
+      "talk": [
+        "我的手指沒事了！那個結真的很厲害，左邊壓右邊，越拉越緊。",
+        "幼龍教我，補船縫要用湯。……你不要跟奶奶說，她今天在找那鍋湯。"
+      ]
+    },
+    {
+      "object": "leo",
+      "talk": [
+        "那天晚上，燈的鏡子歪了一點點。我隔天才看見，自己把它轉正了。有心事的人看東西，都會歪一點。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "六月二十八日，風停了，旗桿上那條褪色的緞帶垂了下來。船長說它掛了十六年，趁今天沒有風，要好好洗一洗。海菈端來一盆淡水，朵兒拿了肥皂，比爾什麼也沒拿，搶著要解那個結。",
+      "en": "There was no wind that day. \"Let's wash the ribbon,\" said the captain. Bill wanted to open the knot.",
+      "listen": "wash",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "bill",
+      "expr": "determined",
+      "text": "這種結我三歲就會解了。左邊這一頭先拉出來，右邊再繞過去……奇怪，我的手指怎麼拿不出來了？",
+      "en": "It is only a knot. I pull the left one first, and then... Why can't I move my fingers?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "他解了半個鐘頭，把兩根大拇指都綁了進去。海菈怕把緞帶剪壞，只好讓他坐著等，午餐由朵兒一口一口餵他。他嘴裡塞滿了魚，還在說：「我快解開了。」",
+      "en": "After half an hour, both his thumbs were in the knot. Dorrie had to give him his lunch.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“Someone threw it onto my ship.” 那天夜裡，我們離岸最近的時候，岸上有人把它丟到我船上。我聽不清楚她喊什麼，只聽見兩個字：回來。",
+      "en": "Someone threw it onto my ship that night. She called out to me. I heard two words: come back.",
+      "listen": "threw",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "船長說的那天夜裡，就是十六年前，岸上打燈求救的那一夜。所以這條緞帶，是從那個地方來的。你心裡跳了一下。這個織紋你每天都看得到。",
+      "en": "It was the night of the long dark. So the ribbon came from that place, the one with no name.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "解結的事，最後是希爾薇做的。她走過去，拉住左邊那一頭，輕輕一推，結就鬆了，比爾的大拇指掉了出來。她連看都沒有看。那是她每天早上綁頭髮的打法。",
+      "en": "Sylvie pulled one end, and the knot opened. She did not even look. She makes the same knot every morning.",
+      "listen": "pulled",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "妳怎麼會？它咬了比爾半個鐘頭！",
+      "en": "How did you do that? It had Bill for half an hour!",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你沒有多想，話就從嘴裡出來了。「希爾薇，」你說，「妳是不是從那裡來的？」木板上忽然沒有人說話。船長、朵兒、比爾和海菈都轉過頭，看著她。連在旁邊刮藤壺的騎士，也停了下來。",
+      "en": "The words came out of your mouth. \"Sylvie, do you come from that place?\" Everyone turned and looked at her.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "不要現在。",
+      "en": "Not now.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "她說得很小聲，手摸著頭髮上那條紅緞帶。你說：「可是大家都在，正好可以一起想啊。」她把洗好的緞帶放進盆子裡，把手擦乾，沿著沙灘走出去了。",
+      "en": "\"But everyone is here,\" you said. \"We can think together.\" She dried her hands, and she walked away.",
+      "listen": "walked",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "幼龍看看她的背影，又看看你。你想……",
+      "options": [
+        {
+          "text": "追上去，跟她說我只是想幫忙。",
+          "next": "a11a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ribbon-followed"
+            }
+          ]
+        },
+        {
+          "text": "先留下來洗緞帶，等她自己回來。",
+          "next": "a11b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ribbon-waited"
+            }
+          ]
+        }
+      ]
+    },
+    "a11a": {
+      "type": "narration",
+      "text": "你跑到她旁邊，說你只是想幫忙。她點點頭，說「我知道」，腳步沒有停。你們就這樣一前一後走到沙灘的盡頭，又一前一後走回來，中間隔著五步。",
+      "en": "You ran after her. \"I only wanted to help,\" you said. \"I know,\" she said, and she kept walking.",
+      "next": "a11c"
+    },
+    "a11b": {
+      "type": "narration",
+      "text": "你把緞帶洗了三遍，洗到船長說布要破了。太陽偏西，她才回來，腳上都是沙。她把碗擺好，問大家要幾碗湯。問到你的時候，她把碗放下，沒有問。",
+      "en": "You washed the ribbon three times. She came back in the evening. She asked everyone about soup, but not you.",
+      "next": "a11c"
+    },
+    "a11c": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "你們兩個今天為什麼都不說話？我跑來跑去傳話，腳好痠。她說湯好了，你就只回一聲「喔」。",
+      "en": "Why don't you two talk today? I ran and ran with your words, and my legs hurt.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "那天晚上你們沒有說話。幼龍睡在你們兩個中間，把尾巴捲在肚子底下，縮得很小。隔天早上，希爾薇的勤務紀錄攤在桌上，只寫了「六月二十九日」，後面是空的。",
+      "en": "That night, nobody talked. The dragon slept between you. The next day, there was only a date in Sylvie's notebook.",
+      "listen": "date",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第三天，船長跟海菈下礁石去了，請你把他的桌子整理一下。桌上有兩本燈語簿、三個碗、一團麻繩，還有一顆不知道放了多久的鹹蛋。你想做一件對的事，就整理得特別用心。",
+      "en": "Two days later, the captain asked you to clean his table. You wanted to do one thing right.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你把鐵盒抬起來擦底下的灰。鐵盒下面壓著半本簿子，封面沒有字，角上畫著一道小浪花。那是潮塔的記號。你翻開來，想看看該放在哪一疊。",
+      "en": "There was half a notebook under the iron box. It had a small wave on it, from the Tide Tower.",
+      "listen": "under",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "第八條船的名單，前半本",
+      "text": "第八條船　船長：（還沒有答應）\n一百五十個位子，照坐的地方寫。這是前半本，七十五個。\n請記熟。上船那一天會很亂，不要拿著本子找人。\n在那之前，不要給別人看。\n\n【第二排　靠門，走幾步就到】\n十一　（名字白掉了）　八十一歲，膝蓋不好，會打呼。　問過，人不在。\n十二　（名字白掉了）　她隔壁的，會織布。　問過，人不在。\n十三　（名字白掉了）　養兩隻羊。羊不能上船，要先跟他說。　問過，人不在。\n十四　停石的海菈。　會數人頭，讓她坐在門口。\n\n【第六排　靠船邊，要看顧旁邊的人】\n五十一　（這裡寫的是你的名字）　識字，會游一點點。講話很快，叫他慢慢說。\n五十二　幼龍，一隻。　不占位子，睡在五十一號的腳上。\n五十三　希爾薇　（這一行畫了一條線，把名字畫掉了）　會讓給別人。\n五十三　停石的比爾。　叫他坐下。\n\n【第七排】\n六十　朵兒，八歲。　看燈很準，坐靠窗。\n六十一　里歐。　他會說燈不能沒有人看。告訴他，朵兒在六十號。\n（後面還有）",
+      "glossary": [
+        {
+          "word": "識字",
+          "meaning": "看得懂字"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-crossed-out-name-p01-1",
+          "level": "retrieve",
+          "prompt": "這本名單是照什麼排的？",
+          "choices": [
+            "照年紀，最大的排前面",
+            "照住的村子，一村一排",
+            "照坐在船上的什麼地方",
+            "照誰先答應要坐船來排"
+          ],
+          "answer": 2,
+          "explanation": "開頭寫著：「一百五十個位子，照坐的地方寫。」所以膝蓋不好的人排在靠門那一排，能照顧別人的排在船邊。"
+        },
+        {
+          "id": "m5-crossed-out-name-p01-2",
+          "level": "infer",
+          "prompt": "從旁邊寫的字來看，寫名單的人是怎麼寫的？",
+          "choices": [
+            "一個一個去打聽過，才寫下來",
+            "照著三個船長的舊名單抄一遍",
+            "抽籤抽到誰，就寫誰的名字",
+            "只寫自己家裡的人和好朋友"
+          ],
+          "answer": 0,
+          "explanation": "她知道十一號會打呼，十三號養兩隻羊，還知道里歐會放心不下燈。要去問過、看過，才寫得出這些。"
+        },
+        {
+          "id": "m5-crossed-out-name-p01-3",
+          "level": "interpret",
+          "prompt": "五十三號寫了兩次，第一次畫掉，旁邊寫「會讓給別人」。寫的人是怎麼想的？",
+          "choices": [
+            "她弄錯了號碼，所以重寫一次",
+            "希爾薇自己說她不想要坐大船",
+            "比爾年紀比較小，要先讓他坐",
+            "給了她也會讓出去，不如先不給"
+          ],
+          "answer": 3,
+          "explanation": "旁邊的字寫的是理由。寫名單的人認為，希爾薇就算有位子，看見別人沒有，也會把位子讓出去，所以乾脆先寫上別人。"
+        }
+      ],
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "學徒把名單壓回鐵盒底下",
+      "text": "你先看見的，是自己的名字。\n\n八條大船裡的第八條，第六排，靠船邊。你把那一行讀了兩遍，還用手指比了一下，五十一號旁邊就是船舷，看得到海。有人知道你會讀字，知道你會游一點點，還知道你講話很快。你從來沒有見過瑪芮大人的臉，她怎麼會知道這麼多？你的耳朵熱了起來。下一行是「幼龍，一隻」，你差一點就喊出聲音，想叫牠快來看，牠有位子，牠的位子就是你的腳。\n\n你開始想像坐船的樣子。你坐這裡，幼龍睡在你的腳上，希爾薇一定坐在旁邊，因為下雨的時候，她都坐在有風的那一邊。\n\n然後你看見第三行。\n\n那三個字上面畫了一條線，直直的，是用尺畫的。底下的字還看得清清楚楚。旁邊寫著：「會讓給別人。」字寫得很整齊，一點也不像在生氣。\n\n你看著那條線，看了很久。\n\n你先想，是不是弄錯了。會不會是同名的人？會不會別的船上另外有她的位子？外面有海鳥在叫。你用手指遮住那條線，字就好好的；手指拿開，線又在那裡。你把前面翻過一遍，又把後面翻過一遍。一直翻到最後一頁，她的名字沒有寫在別的地方。\n\n寫的人甚至不是在罵她。看過的人都會說，對，希爾薇就是這樣。你想起在路上，最後一塊餅總是在你手裡。想起下雨那天，她說她不冷。想起昨天晚上，湯分到最後，她的碗裡只有湯。她一定會讓的。你忽然很生氣，可是你不知道應該氣誰。\n\n她就在外面，離你不到二十步，正在幫海菈晒海帶。你聽得見她把海帶抖開的聲音，啪，啪，一下一下的。\n\n應該告訴她。\n\n你已經站起來了。可是你想到前天，大家都轉過頭來看著她，她的手放在緞帶上，說：「不要現在。」\n\n那一次，你沒有聽。\n\n她兩天沒有笑了。要是你現在跑過去，說：「有一條大船，上面有我，有幼龍，沒有妳。」她會怎麼樣？你先想她哭了的樣子，可是你沒有看過她哭。你又想她說「沒關係，本來就應該給別人」的樣子，這一種你想得很清楚，連聲音都聽得見。你覺得這一種更糟。這一次應該聽她的話才對。先不要說，等她高興一點，等到剛好的時候。又不是不說。只是晚幾天。\n\n春天的時候，洛克的老師託他問過你一題。那位老師是星塔的伊蓮，她問的是：你要是看到一件事，說了會讓人難過，你會不會說？你那時候一邊吃餅一邊回答，回答得好快。你說，當然馬上說。\n\n那一題跟這個不一樣，你想。那是考試，這是希爾薇。\n\n門外有腳步聲。你趕快把簿子合起來，手指還夾在那一頁裡。",
+      "glossary": [
+        {
+          "word": "船舷",
+          "meaning": "船的兩邊"
+        }
+      ],
+      "next": "ch02"
+    },
+    "ch02": {
+      "type": "choice",
+      "prompt": "是希爾薇，她提著一桶水從窗外走過去。你手上還拿著那半本名單。你想……",
+      "options": [
+        {
+          "text": "壓回鐵盒底下。等她心情好一點，我再告訴她。",
+          "next": "b03a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-put-back"
+            }
+          ]
+        },
+        {
+          "text": "拿出去給她看。這是她的事，應該讓她知道。",
+          "next": "b03b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-almost-told"
+            }
+          ]
+        }
+      ]
+    },
+    "b03a": {
+      "type": "narration",
+      "text": "你把名單壓回去，鐵盒對準原來那一圈灰，一點也看不出來有人動過。希爾薇在門口探頭進來，看見桌子擦得發亮，說：「你整理得真好。」這是兩天來，她對你說的第一句話。",
+      "en": "You put the list back under the box. Sylvie looked in. \"You did a good job,\" she said.",
+      "next": "b04"
+    },
+    "b03b": {
+      "type": "narration",
+      "text": "你拿著名單走出去。幼龍正好從水桶裡抬起頭，鼻子上夾著一隻螃蟹。希爾薇笑了出來，笑到要扶著牆壁。這是兩天來的第一次。你把手放到背後，慢慢退回屋子裡，把名單壓了回去。",
+      "en": "You went out with the list. There was a crab on the dragon's nose, and Sylvie laughed. You put the list behind you.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "船長回來，看見桌子這麼乾淨，臉色變了一下。他抬起鐵盒，又放下，看看你。你正在很用力地擦一個已經擦過的碗。他張開嘴，又閉上，把鐵盒往牆邊推進去一點。",
+      "en": "The captain looked under the box, and then he looked at you. You were cleaning a clean bowl. He said nothing.",
+      "listen": "bowl",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "晚上，朵兒要早睡，由你陪里歐擦燈。小燈臺的燈後面有一面彎彎的銅鏡，火只有一點點，鏡子把往後跑的光全部收起來，送到海上去。你扶著鏡子，里歐用軟布一圈一圈地擦。",
+      "en": "That evening, you helped Leo with the lamp. There was a mirror behind the fire. It sent the light to the sea.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "leo",
+      "text": "鏡子要放正。這裡歪一粒米，光走到海上，就差了一整條船那麼遠。船看不到燈，就會開到石頭上。",
+      "en": "The mirror must be straight. If it moves a little here, the light moves a lot out there.",
+      "next": "c02a"
+    },
+    "c02a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那燈怎麼知道自己有沒有照對？它又看不到自己。",
+      "en": "But the lamp can't see its own light. How does it know?",
+      "next": "c02b"
+    },
+    "c02b": {
+      "type": "line",
+      "speaker": "leo",
+      "expr": "smile",
+      "text": "所以才要兩個人一起擦。一個人扶著，一個人站遠一點，幫他看。我爸爸站在那裡看了我二十年，現在換朵兒。",
+      "en": "That is why we need two people. One holds the mirror, and the other one looks.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "窗外的海是黑的，光照過去，亮一塊，亮的那一塊上什麼也沒有。你想著那條用尺畫的線，手一直扶著鏡子。里歐退後兩步，瞇起眼睛，問你：「有沒有歪？」",
+      "en": "You held the mirror, but you were thinking about the line. \"Is it straight?\" asked Leo.",
+      "listen": "thinking",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你說沒有。說完你才看見，光是照在石頭上的，沒有照到水路。里歐相信你，已經下樓去洗布了。你想叫他回來，又覺得現在說，好像很奇怪。你自己推了一下，也不知道推對了沒有。",
+      "en": "\"Yes,\" you said. But the light was on the rocks. Leo was already gone, so you moved it by yourself.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "隔天早上，你決定對希爾薇特別好。你比誰都早起，煮她那一鍋湯。海帶放了三倍，麥粉也放了三倍，火一直沒有關。等到大家起床，湯匙插在鍋子裡，不會倒。",
+      "en": "The next morning, you made soup for Sylvie. It was so thick that the spoon stood up in it.",
+      "listen": "spoon",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "我吃了一口，現在嘴巴打不開。唔唔唔。",
+      "en": "I took one bite, and now I can't open my mouth. Mmm, mmm.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "幼龍把剩下的叼去沙灘，塗在停石號漏水的船縫上。太陽一晒，硬得跟石頭一樣，一滴水也進不來。希爾薇蹲在船邊敲了兩下，說：「這是我喝過最牢的湯。」然後她轉過頭，看著你笑了。",
+      "en": "The dragon put the soup on Bill's old boat, and the boat stopped leaking. Sylvie looked at you and smiled.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "她又跟你說話了，跟從前一樣。你也跟從前一樣，只有一個地方不一樣。每次她說「這個給你」，你都說：「妳先吃。」說得太快，她看了你一眼。",
+      "en": "She talked to you again, as before. But every time she gave you food, you said, \"You first.\"",
+      "listen": "first",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "那幾天她玩得比誰都高興，跟比爾比賽打水花，還坐在藤壺騎士的肩膀上看夕陽。你每天早上都想，今天要說。到了晚上又想，今天這麼好，明天再說好了。",
+      "en": "Sylvie played every day. Every morning you thought, \"I will tell her today.\" Every night you thought, \"Not today. Today was so good.\"",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "七月十日，芬恩來了。沿海的小路還拉著紅繩，他只好借了一條船，自己划過來。他怕船怕了十六年，下船的時候臉是綠的，橘色頭巾也歪了，第一句話還是：“Hello, my friend!”",
+      "en": "Finn came in a small boat. He was afraid of boats, and his face was green. \"Hello, my friend!\" he said.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "hella",
+      "expr": "sad",
+      "text": "毋甘呢。……沒什麼，我是說，今天的風有點大。",
+      "en": "I will miss you. No, no. I only said the wind is strong today.",
+      "listen": "miss",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "出發那天，海菈看著海說了那兩個字，把臉轉過去，把一包魚乾塞進希爾薇懷裡。「毋甘」是渡口話。你問朵兒是什麼意思，她說，就是捨不得，可是奶奶不會承認的。你把它記在手札裡。",
+      "en": "\"What did she say?\" you asked. \"It means she does not want you to go,\" said Dorrie.",
+      "next": "d03a"
+    },
+    "d03a": {
+      "type": "narration",
+      "text": "比爾平常最多話，那天什麼也沒有說，只在你的手上塞了一樣東西，然後跑掉了。是一小截麻繩，打了一個左邊壓右邊的結。他練了十二天，終於不會綁到自己了。",
+      "en": "Bill put something in your hand and ran away. It was a small rope with a knot. He made it by himself!",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "船長也要出門了。運鹽的車在路口等他，他抱著鐵盒坐在鹽袋上，要去書庫還書，還要擦四十二級樓梯。他跟你握手，握了很久，最後說：“Tell her when you can.”",
+      "en": "The captain was going to the library with his iron box. He held your hand. \"Tell her when you can,\" he said.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你一下子站住了。原來他知道你看過了。車子動了，他沒有再說什麼。希爾薇在船上喊你，問他說了什麼。你說：「他說，路上小心。」",
+      "en": "He knew! Sylvie called from the boat, \"What did he say?\" You said, \"He said, be careful.\"",
+      "listen": "careful",
+      "next": "d05a"
+    },
+    "d05a": {
+      "type": "narration",
+      "text": "海莉船長教過芬恩，划船的人要面向後面坐，才使得上力。所以芬恩一路看著停石村越來越小，你們坐在他對面，看著前面。希爾薇在船邊的白線上放了一片海草，每過一會兒就看一眼，水有沒有碰到它。",
+      "en": "Finn sat with his back to the front of the boat. Sylvie watched the white line. The water did not touch it.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "sad",
+      "text": "“I am fine. I am fine. I am not fine.” 我很好，我很好……我不好。快點把那個桶子給我！",
+      "en": "I am fine. I am fine. I am not fine! Give me the bucket!",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "芬恩一路划，一路吐。他說唱歌比較不會吐，就自己編了一首，吐完一次，擦擦嘴，說「再來一段」。唱到後來，五句歌詞的先後全亂了，他請大家幫忙想，到底哪一句先。",
+      "en": "Finn made a song because it helped. But he was sick again and again, and he forgot the order.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "芬恩的船歌，唱的是一天裡的事。照先後，把五句海語排好。",
+      "hint": "找一找 morning 和 evening 在哪裡",
+      "items": [
+        "Good morning, sea. My boat is small.",
+        "At ten, the wind gets up. The waves get tall.",
+        "At noon, my lunch jumps out. I lose it all!",
+        "The harbour bell! I hear it call.",
+        "Good evening, Mother. I am home. That's all."
+      ],
+      "explanation": "早上（morning）出海，十點（ten）起風，中午（noon）把午餐吐掉，接著聽見港口的鐘聲（bell），晚上（evening）到家見到媽媽。small、tall、all、call 的尾巴聲音一樣，唱起來就順了。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "第三句最好聽！中間那個「噁」的聲音，也一定要留著。",
+      "en": "Line three is the best! Please keep the funny sound, too!",
+      "listen": "funny",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "第二天下午起了霧。霧裡也有人在唱歌，聲音又低又長：“The bell is on the left…” 鐘在左邊。芬恩聽了就往左划。可是幼龍的耳朵豎起來了，鐘聲明明在右邊。",
+      "en": "There was fog. Someone sang, \"The bell is on the left.\" But the dragon could hear the bell on the right!",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "芬恩，停！左邊的浪是白的，底下有礁石！唱歌的是一座船首像。",
+      "en": "Finn, stop! There are rocks on the left! The singer is an old wooden lady from a ship.",
+      "listen": "singer",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "battle",
+      "foe": "prow-siren",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "船首像想起了名字，把那一句重新唱過：“The bell is on the right.” 船轉到水深的地方去了。她跟芬恩學了船歌，天天在港口外面唱：“I lose it all!”",
+      "en": "She sang it again: \"The bell is on the right.\" Then she asked Finn to teach her his song.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "三燈港的鐘下面，站著一個很瘦的老奶奶，頭髮剪得短短的。那是芬恩的媽媽海莉船長。她從前在這口鐘下面，等過他十六個冬天。這次他還沒有上岸，她就先把手伸過來了。",
+      "en": "An old captain was standing under the bell. She was Hailey, Finn's mother, and she held out her hand.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "hailey",
+      "text": "“Only one day early.” 這次我只早來一天。……你唱的那首歌，我從昨天就聽見了。",
+      "en": "I only came one day early this time. I heard your song yesterday.",
+      "listen": "early",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "三燈港晒魚乾的那幾天",
+      "text": "你們在三燈港住了三天。後來你常常想起那三天，每次都覺得有三十天那麼長。\n\n第一天，漁船要量白線。人家拿水桶一桶一桶放下去，看船沉多少，你看了就說：「我會！」量完，船員往水裡一跳，涼快涼快，幼龍也跟著跳。牠游了一圈上來，全身發癢，在碼頭的柱子上磨來磨去，忽然掉下一片東西，圓圓的，亮亮的，像一塊薄薄的湯匙。\n\n「我破掉了！」幼龍大叫。\n\n希爾薇把牠翻過來看。「你沒有破掉，」她說，「你長大了。」舊的鱗片一片一片掉下來，底下是新的，顏色深一點。全港口的孩子都跑來撿，拿去打水漂，最遠的一片跳了十一下。有一個小女孩捨不得丟，把鱗片用線串起來，說要送給她外婆當門鈴。幼龍一下子難過，一下子又很得意，跟在孩子們後面跑來跑去，喊：「那是我的背！那是我的屁股！」\n\n早上，海莉船長和芬恩坐在同一張長凳上，兩個人都不說話，喝粥的時候同時把頭歪向左邊。你和希爾薇看見了，對看一眼，都低下頭去喝粥，免得笑出來。海莉船長慢慢地說：“I saw that.” 我看見了。她自己也笑了。\n\n第二天，瑪莎教你們晒魚。瑪莎是麵包師，一年總有幾天要到碼頭幫忙。魚要剖開，攤平，頭朝同一邊，翻面的時候要快。希爾薇學得很認真，學會三種魚的海語名字，每學會一個，就去跟那一種魚說一遍。翻到第四十條，她的鼻子上黏了一片魚皮，沒有人告訴她，她就那樣走了一個下午，還去買了一把蔥。賣蔥的人看了看她的鼻子，多送她兩根。\n\n晚上她教你煮湯。水先滾，海帶放一把就好，麥粉要先用冷水調開。「你上次是不是全部一起丟下去？」她問。你說是。她又問：「火是不是沒有關？」你說是。她笑得蹲在地上，手上的勺子都掉了。\n\n你也笑了。後來她睡著了，你發現她忘了把燈轉小。她以前從來不會忘的，她都要等你和幼龍睡了，才去睡。她睡得很熟，一隻手垂在床邊，手心裡還握著一片幼龍的鱗片。你替她把燈轉小，站在門口想，明天再說。\n\n第三天傍晚，大家坐在碼頭上補網。遠遠的海面上，有一條小船，白色的帆只有一點點大，朝東南邊那片霧去了。旁邊的人說，那是瑪芮大人，她每年夏天自己去量，看那片白又近了多少。\n\n「今年近了多少？」有人問。\n\n沒有人回答。補網的老婆婆把針停了下來。\n\n那位老婆婆八十歲了，手指頭彎彎的，補網卻比誰都快，一面補，一面跟海鳥吵架，因為海鳥偷過她的魚。她一個人住在碼頭最外面那一間，門一打開就是海。她看著那點帆，看到看不見了，才開口。",
+      "glossary": [
+        {
+          "word": "打水漂",
+          "meaning": "把扁扁的東西貼著水面丟出去，讓它一跳一跳"
+        },
+        {
+          "word": "剖開",
+          "meaning": "用刀從中間切開"
+        }
+      ],
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "net-granny",
+      "text": "要是那片白真的來了，我這種走不快的，要怎麼辦？那時候有人喊「渡船欲開矣」，我一定是最後一個聽見的。",
+      "en": "What can I do if the white comes here? I walk so slowly. I will be the last one to hear the call.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "「渡船欲開矣」是渡口話，催人趕快上船的時候喊的。沒有人接話。希爾薇放下手上的網，走過去，蹲在老婆婆前面。你忽然知道她要說什麼了。",
+      "en": "Nobody answered. Sylvie put down her net, and she sat in front of the old woman.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "潮塔造了八條大船，可以坐一千兩百個人。會有妳的位子，我答應妳。",
+      "en": "There are eight big ships for twelve hundred people. There will be a seat for you. I promise.",
+      "listen": "seat",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "line",
+      "speaker": "net-granny",
+      "expr": "smile",
+      "text": "妳答應我，那我就放心了。歡喜，真歡喜。妳這條網補錯了，過來一點，我教妳。",
+      "en": "You promise? Then I am happy. Now, come here. Your net is wrong. Let me show you.",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "narration",
+      "text": "「歡喜」就是高興。她高興得把針都拿反了。你看過那半本名單，前半本沒有哪一行是碼頭最外面這一間。後半本有沒有，你不知道。你張開嘴，幼龍正好跑過來喊：「最後一片掉了！在尾巴上！」",
+      "en": "You had seen the list. She was not on it. You opened your mouth, but the dragon ran up to you. \"My last scale came off!\"",
+      "listen": "last",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "希爾薇的勤務紀錄，七月",
+      "text": "（她平常一天只寫一行。這十四天，每天都多一行。）\n\n七月二日　晴。學徒又煮湯。\n　　　　　這次可以喝。我喝了兩碗。\n七月三日　晴。修鞋一雙。\n　　　　　幼龍問，海是誰放的鹽。\n七月五日　陰。教比爾寫自己的名字。\n　　　　　他寫得比誰都大。\n七月八日　雨。沒有出門。\n　　　　　聽雨。很久沒有這樣聽了。\n七月十日　晴。芬恩到。\n　　　　　他吐完還會說謝謝。\n七月十二日　晴。離開停石村。\n　　　　　回頭看了四次。\n七月十三日　霧。喚回船首像一座。\n　　　　　她學會的第一首歌，是芬恩的。\n七月十四日　晴。學會三種魚的叫法。\n　　　　　鼻子上有魚皮，沒有人跟我說。\n七月十五日　晴。補網。答應一位老婆婆一件事。\n　　　　　會不會說得太快？應該不會。有一千兩百個位子。\n\n（七月十五日的最底下，還有很小的一行。）\n　　　　　學徒這幾天，什麼都要我先吃。為什麼？",
+      "glossary": [
+        {
+          "word": "喚回",
+          "meaning": "念出名字，讓忘了自己的人想起來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-crossed-out-name-p02-1",
+          "level": "retrieve",
+          "prompt": "七月十三日那一天，發生了什麼事？",
+          "choices": [
+            "他們離開了停石村",
+            "芬恩划著船來找他們",
+            "霧裡喚回一座船首像",
+            "希爾薇學會了補漁網"
+          ],
+          "answer": 2,
+          "explanation": "七月十三日寫著：「霧。喚回船首像一座。」離開停石村是十二日，芬恩來是十日，補網是十五日。"
+        },
+        {
+          "id": "m5-crossed-out-name-p02-2",
+          "level": "interpret",
+          "prompt": "這十四天每天都「多一行」。多出來的那一行，跟平常寫的有什麼不一樣？",
+          "choices": [
+            "平常寫做了的事，多的寫她的心情",
+            "平常寫自己的事，多的寫學徒的事",
+            "平常寫天氣好壞，多的寫走了多遠",
+            "平常寫得很長，多的寫得特別簡單"
+          ],
+          "answer": 0,
+          "explanation": "第一行都是天氣和工作，第二行是「喝了兩碗」「很久沒有這樣聽了」「回頭看了四次」這樣的話，看得出她那天覺得怎麼樣。"
+        },
+        {
+          "id": "m5-crossed-out-name-p02-3",
+          "level": "evaluate",
+          "prompt": "希爾薇寫「有一千兩百個位子」，所以覺得自己沒有說得太快。她少算了哪一件事？",
+          "choices": [
+            "船是不是真的已經造好了",
+            "位子早就一個一個寫了人",
+            "一千兩百是不是乘錯了",
+            "老婆婆想不想離開家裡"
+          ],
+          "answer": 1,
+          "explanation": "她只聽船長說過有幾條船、幾個位子，沒有看過名單。每個位子旁邊都已經寫了是誰的，看過的人是你。"
+        }
+      ],
+      "next": "d20"
+    },
+    "d20": {
+      "type": "narration",
+      "text": "希爾薇寫完紀錄，把本子攤在窗臺上晾墨水，你就看見了。明天要沿著大路走，往東邊的那座斷橋去。她在隔壁房間哼芬恩的歌，哼到第三句，還學他「噁」了一聲。",
+      "en": "Sylvie's notebook was open by the window. She was singing Finn's song in the next room.",
+      "next": "ch03"
+    },
+    "ch03": {
+      "type": "choice",
+      "prompt": "幼龍已經睡著了，肚子上的新鱗片亮亮的。名單的事，你想……",
+      "options": [
+        {
+          "text": "現在就去敲她的門。",
+          "next": "e01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-knocked"
+            }
+          ]
+        },
+        {
+          "text": "等到了東橋，安頓好再說。",
+          "next": "e01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-later"
+            }
+          ]
+        }
+      ]
+    },
+    "e01a": {
+      "type": "narration",
+      "text": "你敲了門。她把門打開，頭髮剛洗過，紅緞帶拿在手上，眼睛笑得彎彎的。「今天真是很好的一天，對不對？」她說。你站在那裡，說：「對。」又說：「晚安。」",
+      "en": "You knocked. She opened the door and smiled. \"Today was a very good day, right?\" You said, \"Right. Good night.\"",
+      "next": "end-a"
+    },
+    "e01b": {
+      "type": "narration",
+      "text": "你躺下來，把被子拉到下巴。隔壁的歌唱完了，燈也熄了。你算了一下，從看見名單那天到現在，十五天。你想，到了東橋一定說。這樣想完，你就睡著了。",
+      "en": "You went to bed. It was fifteen days since you saw the list. \"I will tell her at East Bridge,\" you thought.",
+      "listen": "fifteen",
+      "next": "end-b"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "said-good-night",
+      "title": "敲了門，只說了晚安",
+      "entry": "船長桌上有半本名單，第八條大船，五十一號是我，五十二號是幼龍。希爾薇的名字畫掉了，旁邊寫「會讓給別人」。她在三燈港答應補網的老婆婆會有位子。我敲了她的門，她說今天真是很好的一天。我就說了晚安。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    },
+    "end-b": {
+      "type": "ending",
+      "endingId": "wait-for-east-bridge",
+      "title": "名單的事，到東橋再說",
+      "entry": "幼龍也有大船的位子，在我的腳上，名單上就是這樣寫的。下一行是希爾薇，被畫掉了，旁邊寫「會讓給別人」。她在三燈港答應補網的老婆婆會有位子，還教我煮湯。這幾天每天都很好。我想等到了東橋，再告訴她。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

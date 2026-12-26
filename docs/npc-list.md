@@ -4076,3 +4076,13 @@
 - 姿態與脾氣：愛笑，手停不下來；聽不懂就直接問
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a cheerful medieval village girl of seventeen, squarish round face with a cold-red nose, dark brown loose braid, grey-green long coat, brick-red scarf wrapped three times, mittens on a string around her neck, a cloth bag of small wooden tags in her arms`
+### 補網的老婆婆 `net-granny`
+回頭礁主線第四幕，三燈港碼頭最外面那一間的漁婦。八十歲，女，1.46 公尺。
+- 臉與髮：曬得很深的圓臉，全是笑紋；白髮用一條舊魚線綁成小髻
+- 衣著：褪色的深綠粗布衫，外面套一件補過很多次的油布圍裙，赤腳穿木鞋
+- 隨身物：一根骨頭磨的網針；膝蓋上永遠有一張補到一半的網
+- 姿態與脾氣：走路慢，手很快；一面補網一面跟海鳥吵架
+- 關係：希爾薇答應過她「會有妳的位子」
+- 立繪：需要，兩種表情（平常、高興）
+- 地圖：不上地圖（只在對話與插圖出現）
+- 外觀：`a tiny medieval fisher grandmother of eighty, deeply tanned round face full of laugh lines, white hair tied in a small bun with old fishing line, faded dark green rough shirt, much-patched oilcloth apron, bare feet in wooden clogs, bent fingers holding a bone netting needle, a half-mended net across her knees`

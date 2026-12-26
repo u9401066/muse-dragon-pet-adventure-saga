@@ -117,40 +117,40 @@
       "object": "flagpole",
       "ending": "signed-his-name",
       "talk": [
-        "旗桿上綁著一張紙，用油布包了邊：“Gone to the library.” 去書庫了。底下簽著船長的名字，寫得好大，怕人看不見。"
+        "一根很高的旗桿，立在棧橋旁邊。底下的木板釘著一張新的紙，用油布包了邊：“My name is Harvey.” 字寫得好大，怕人看不見。"
       ]
     },
     {
       "object": "flagpole",
       "ending": "count-it-yourself",
       "talk": [
-        "旗桿上綁著一張紙，用油布包了邊：“Gone to the library.” 去書庫了。底下點著七個黑點，離得一樣遠。"
+        "一根很高的旗桿，立在棧橋旁邊。底下的木板釘著一張新的紙，用油布包了邊：一個 No，七個黑點，三個 Help。最底下寫著：「請自己數。」"
       ]
     },
     {
       "object": "captain-table",
       "talk": [
-        "船長去還書了。桌上留著一張單子：「往書庫，要帶：刷子、水桶、抹布兩條、膽子。」"
+        "借了十六年的燈語簿用油布包好，放在桌子正中間。旁邊壓著一張單子：「往書庫，要帶：刷子、水桶、抹布兩條、膽子。」"
       ]
     },
     {
       "object": "west-lamp",
       "talk": [
-        "舊燈架上又掛著一盞燈了。晚上，它會用燈光跟東邊的小燈臺說話，說的多半是「吃飽了沒有」。船長不在，輪到比爾打。"
+        "舊燈架上又掛著一盞燈了。晚上，它會用燈光跟東邊的小燈臺說話，說的多半是「吃飽了沒有」。船長打，比爾在旁邊學。"
       ]
     },
     {
       "object": "leo",
       "talk": [
         "我現在打完燈，也會數到七才走開。沒有數，總覺得話還沒有說完。",
-        "船長出門還書以前，上來坐了一會兒。他把擋板擦了一遍才走。",
+        "船長昨天晚上上來坐了一會兒。他沒有說話，把擋板擦了一遍才走。",
         "朵兒寫的第八條，我用油漆描過一遍了。粉筆會掉，油漆不會。"
       ]
     },
     {
       "object": "dorrie",
       "talk": [
-        "船長出門的前一晚，我打了 “Good night.” 給西岸，他回我 “Good night, Dorrie.” 他多打了我的名字！",
+        "昨天晚上，我打了 “Good night.” 給西岸，他回我 “Good night, Dorrie.” 他多打了我的名字！",
         "老狗停石還不知道，牠的名字其實是兩句話。我想等牠老一點再告訴牠。……牠已經很老了。",
         "我以後要是看不清楚，就打 AGAIN，請對方再說一次。打一百次也沒關係。"
       ]
@@ -167,7 +167,7 @@
       "talk": [
         "那天晚上起了浪，我把繩子往後拉了三次。聽故事的人都忘了要往後退，浪沒有忘。",
         "今天的粉筆字改過了。先看牌子，再去玩。",
-        "船長去還書了。他大衣上那顆扣子找到了，是我縫回去的。綁繩子他很會，縫扣子就不會了。"
+        "他大衣上那顆扣子找到了，是我縫回去的。綁繩子他很會，縫扣子就不會了。"
       ]
     }
   ],
@@ -183,11 +183,13 @@
     "a02a": {
       "type": "narration",
       "text": "你們坐在船長家裡喝粥。他只有三個碗，全讓給你們，自己拿鍋蓋吃。從沉船拿回來的簿子攤在窗邊，紙已經乾了一半，掀起來會沙沙響。",
+      "en": "You ate breakfast at the captain's house. He had only three bowls, so he used the lid of a pot.",
       "next": "a03"
     },
     "a02b": {
       "type": "narration",
       "text": "你們到船長家裡喝粥，把從沉船拿回來的簿子放在窗邊晾。船長昨晚沒有睡好，眼睛紅紅的，可是大衣扣得整整齊齊。少了扣子的地方，用一截細繩綁著。",
+      "en": "You took the wet book to the captain's house. His eyes were red, but his coat was very neat.",
       "next": "a03"
     },
     "a03": {
@@ -200,6 +202,7 @@
     "a04": {
       "type": "narration",
       "text": "他打開桌上的鐵盒，裡面躺著一本乾乾淨淨的簿子，封面畫著一道小小的浪花，那是潮塔的記號。書庫等了十六年的燈語簿，就是它。",
+      "en": "He opened an iron box. There was a clean book inside, with a small wave on it. It was the lamp book!",
       "next": "a05"
     },
     "a05": {
@@ -220,6 +223,7 @@
     "a07": {
       "type": "narration",
       "text": "他翻到夾著一根羽毛的那一頁。這一頁的字很工整，可是紙邊被手指摸得又黃又薄，別的頁都還很新。",
+      "en": "He opened the book at one page. The other pages were new, but this one was thin and yellow.",
       "next": "p01"
     },
     "p01": {
@@ -318,6 +322,7 @@
     "a09a": {
       "type": "narration",
       "text": "他一邊說，一邊用手指在桌面上敲，又短又快，敲得碗裡的粥都晃了。敲完，他自己也嚇了一跳，趕快把手收到桌子底下。",
+      "en": "He hit the table with his fingers, very fast. The bowls moved. Then he put his hands under the table.",
       "next": "a10"
     },
     "a10": {
@@ -331,11 +336,13 @@
     "a11": {
       "type": "narration",
       "text": "船長搖搖頭。他說，那一夜有很多條船，看燈是燈手的事，要不要靠岸由潮塔決定。「船長只要照著命令做，」他小聲說，「所以我沒有說。」",
+      "en": "The captain shook his head. \"I only followed the order,\" he said. \"So I said nothing.\"",
       "next": "a12"
     },
     "a12": {
       "type": "narration",
       "text": "你把兩本簿子放在一起。潮塔的很工整，沉船的歪歪扭扭，記的是同一夜，同一盞燈。可是有一樣東西，沉船那本每一頁都有，潮塔這一本，卻一個也找不到。",
+      "en": "You put the two books together. It was the same night and the same lamp. But one thing was missing.",
       "next": "a13"
     },
     "a13": {
@@ -359,6 +366,7 @@
     "b01": {
       "type": "narration",
       "text": "小燈臺裡又窄又圓，十一級樓梯貼著牆往上轉。守燈的里歐是朵兒的爸爸。聽你們問起小黑點，他把你們領到牆邊，提起燈一照，整面牆都漆著字。",
+      "en": "Leo was Dorrie's father, and he looked after the lamp. He held up a light. There were words all over the wall.",
       "next": "b02"
     },
     "b02": {
@@ -378,11 +386,13 @@
     "b04": {
       "type": "narration",
       "text": "朵兒搬來一塊擋板，上面有一扇小門，拉一下就開，放手就關。「燈在裡面一直亮著，」她說，「門開了，遠的地方才看得見。火是爸爸點的，我只管開門關門。」",
+      "en": "Dorrie had a board with a small door. Open it, and people far away can see the light.",
       "next": "b04a"
     },
     "b04a": {
       "type": "narration",
       "text": "幼龍也想試。牠用鼻子去推小門，推得太用力，卡住了，燈光一直亮著。朵兒笑了：「這是一個好長好長的『長』，沒有人知道你要說什麼。」",
+      "en": "The dragon pushed the little door too hard, and it could not close. \"That is a very long 'long,'\" said Dorrie.",
       "next": "b04b"
     },
     "b04b": {
@@ -479,6 +489,7 @@
     "b05": {
       "type": "narration",
       "text": "你讀完規則，忽然想到村口的木牌。「Stop 後面要是停七下，」你小聲說，「就是『停船，這裡有礁石』！」朵兒的嘴巴張得圓圓的。原來「停石」這個名字，大家念錯了好多年。",
+      "en": "\"Stop,\" you said. \"Then seven. Then rocks.\" It meant \"Stop! There are rocks here!\" People had read the name wrong for years.",
       "next": "b06"
     },
     "b06": {
@@ -491,11 +502,13 @@
     "b07": {
       "type": "narration",
       "text": "門外傳來腳步聲，走幾步，停一下。船長來了，把兩本簿子抱在懷裡，外面包著自己的大衣。海風那麼大，他身上只剩一件舊毛衣，卻說一點也不冷。",
+      "en": "The captain came in with the two books. His coat was around them, so he had only an old sweater.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
       "text": "里歐把書桌清出來，讓兩本簿子並排攤開。沉船那一本全乾了，昨天看不清楚的地方，露出一個一個小黑點。船長站得遠遠的，不敢靠過來。",
+      "en": "Leo put the two books on his desk. Now you could see the small dots in the old one.",
       "next": "c02"
     },
     "c02": {
@@ -510,6 +523,7 @@
     "c03": {
       "type": "narration",
       "text": "你數了一遍，希爾薇和朵兒也各數了一遍，三個人都一樣。只有幼龍說是八。朵兒湊過去，輕輕吹了一口氣，有一個黑點長出六隻腳，走掉了。",
+      "en": "You counted seven. Sylvie and Dorrie counted seven. The dragon counted eight, but one dot had legs and walked away.",
       "next": "c04"
     },
     "c04": {
@@ -593,6 +607,7 @@
     "c05": {
       "type": "narration",
       "text": "你把岸上的回答照規則念出來。“No.” 你在心裡數到七，表示這句話說完了。然後才是第二句。“Help, help, help!” 你念完，手心都是汗。",
+      "en": "\"No.\" You counted to seven, so that was the end. Then came the next words. \"Help, help, help!\"",
       "next": "c06"
     },
     "c06": {
@@ -661,6 +676,14 @@
     "c09": {
       "type": "narration",
       "text": "沒有人回答得出來。朵兒的手還握著擋板的把手，一開，一關，太陽光在牆上一下亮，一下暗。船長看著那塊光，看了很久。",
+      "en": "Nobody knew the answer. Dorrie opened and closed the little door, and the captain looked at the light on the wall.",
+      "next": "c09a"
+    },
+    "c09a": {
+      "type": "line",
+      "speaker": "leo",
+      "text": "四百零七年，潮塔換過一次簿子。從那以後，新的簿子都不記小黑點了。我們家用的還是舊規則，我一直以為是他們忘了印。",
+      "en": "The Tide Tower made a new book in the year 407. There are no dots in the new book.",
       "next": "c10"
     },
     "c10": {
@@ -683,11 +706,13 @@
     "d01": {
       "type": "narration",
       "text": "傍晚，船長把西岸的舊燈架擦乾淨，掛上燈。擋板十六年沒有用過，卻一推就開。朵兒小聲告訴你，每個月都有人來替它上油，她一直以為是爸爸。原來是船長。",
+      "en": "In the evening, the captain cleaned the old lamp in the west. Someone had put oil on it every month. It was him.",
       "next": "d02"
     },
     "d02": {
       "type": "narration",
       "text": "全村的人都來看燈。天黑以後會漲潮，海菈就在沙灘高的地方拉起一條長繩子。「看燈的人，站到繩子後面。」她說，「你在看燈的時候，海水也在往前走。」",
+      "en": "The whole village came. Hella put a long rope on the sand. \"Stay behind it,\" she said.",
       "next": "d02a"
     },
     "d02a": {
@@ -707,6 +732,7 @@
     "d04": {
       "type": "narration",
       "text": "他一口氣念完，臉都漲紅了。朵兒說：「你都沒有停！」他說有，他停在心裡。換朵兒念，每個停頓都數得很準，也很慢。還沒念完，比爾就靠著老狗睡著了。",
+      "en": "Bill read it very fast and did not stop once. Dorrie read it slowly. Before she finished, Bill was asleep.",
       "next": "d05"
     },
     "d05": {
@@ -729,6 +755,7 @@
     "d07": {
       "type": "narration",
       "text": "朵兒把那一夜的燈寫成五張紙條，怕念錯。一陣風來，紙條全飛了，比爾拔腿就往水邊追。海菈的哨子一響，他馬上站住。最後，是老狗伸出一隻腳，踩住了最遠的那一張。",
+      "en": "Dorrie wrote the message on five pieces of paper. The wind took them all, but the old dog caught the last one.",
       "next": "o01"
     },
     "o01": {
@@ -755,6 +782,7 @@
     "d09": {
       "type": "narration",
       "text": "朵兒用晒魚的夾子，把五張紙條照順序夾在繩子上。夾到第二張和第三張的中間，她故意空了好大一段。「這裡要停七下，」她說，「所以也要留位子。」",
+      "en": "Dorrie put the five papers on the rope. She left a big space after \"No.\" \"Seven needs a place, too,\" she said.",
       "next": "e01"
     },
     "e01": {
@@ -772,6 +800,7 @@
     "e02": {
       "type": "narration",
       "text": "照紙條，接下來西邊的燈要打出 GO HOME，可是船長沒有打。過了好一會兒，他從黑暗裡走過來，帽子拿在手上，在繩子旁邊停住了。",
+      "en": "Next, the lamp in the west should say \"Go home.\" But it stayed dark. The captain came out of the night.",
       "next": "e03"
     },
     "e03": {
@@ -806,6 +835,7 @@
     "e05": {
       "type": "narration",
       "text": "船長張開嘴，又閉上。他把腋下那兩本航海簿夾緊了一點。「那是另外兩本簿子上的事。」他說，「今天晚上，先說完這一件。」海菈看了那兩本簿子一眼，沒有再問。",
+      "en": "The captain held his other two books. \"That is a different story,\" he said. \"Let me finish this one tonight.\"",
       "next": "e06"
     },
     "e06": {
@@ -819,16 +849,19 @@
     "e07": {
       "type": "narration",
       "text": "船長想回答，嘴巴張開了，聲音卻出不來。他忘了。朵兒把兩本簿子都湊到燈底下看，停船的地方，兩本都是一片空白，剛好缺了兩個字。那個名字也被白蝕吃掉了。",
+      "en": "The captain opened his mouth, but he could not say the name. In both books, there were two empty spaces.",
       "next": "e08"
     },
     "e08": {
       "type": "narration",
       "text": "那天晚上，沒有人急著回家。里歐沒有打字，只是讓東邊的燈一直亮著。朵兒問他為什麼不關燈。他想了想，說：「萬一還有人想問什麼呢。」",
+      "en": "Nobody went home early that night. Leo left the lamp on. \"Maybe someone wants to ask something,\" he said.",
       "next": "f01"
     },
     "f01": {
       "type": "narration",
       "text": "第二天早上，船長站在旗桿旁邊等你們。潮塔那本燈語簿放在木箱上，藤壺騎士坐在旁邊，伸出一根鐵手指替他壓著，免得被風翻過去。",
+      "en": "The next morning, the lamp book was on a box by the pole. The Barnacle Knight held it with one finger.",
       "next": "f02"
     },
     "f02": {
@@ -856,6 +889,7 @@
     "f05": {
       "type": "narration",
       "text": "里歐拿來一張最好的紙，只有巴掌大，剛好夾進簿子裡，寫不下太多話。大家圍著那張紙想了半天，最後都轉過來看你。",
+      "en": "Leo brought his best paper. It was very small. Everyone thought for a long time, and then they looked at you.",
       "next": "ch01"
     },
     "ch01": {
@@ -886,33 +920,36 @@
     },
     "g01": {
       "type": "narration",
-      "text": "船長的手一直抖，寫壞了兩張才寫好。他寫的是：“I saw the long dark. I counted seven. I am saying it now.” 最底下，他簽了自己的名字，一筆一筆，寫得很慢。",
+      "text": "船長的手一直抖，寫壞兩張才寫好：“I saw the long dark. I counted seven. I am saying it now.” 最底下，他簽了名字，寫得很慢。",
+      "en": "His hand shook. \"I saw the long dark. I counted seven. I am saying it now.\" Then he wrote his name.",
       "next": "g02"
     },
     "g02": {
       "type": "line",
       "speaker": "captain",
-      "text": "“Now they can ask me.” 從前借書，我只敢畫一個船錨。現在有了名字，他們就知道該來問誰。",
-      "en": "My name is on the paper. Now they can come and ask me.",
+      "text": "“My name is Harvey.” 我叫哈維。從前借書，我只敢畫一個船錨。現在紙上有了名字，他們就知道該來問誰。",
+      "en": "My name is Harvey. Now my name is on the paper, and they can ask me.",
       "listen": "paper",
       "next": "k01"
     },
     "h01": {
       "type": "narration",
       "text": "大家輪流動手。朵兒寫 No，你點那七個點，一個一個，離得一樣遠。Help 要寫三次，最後一次船長自己來寫，寫得很用力。最底下寫著：「請自己數。」",
+      "en": "Everyone helped. Dorrie wrote \"No,\" you made seven dots, and the captain wrote the last \"Help.\"",
       "next": "h02"
     },
     "h02": {
       "type": "line",
       "speaker": "captain",
-      "text": "“They can count.” 這樣，就算有人不相信我說的話，也可以自己數一數。",
-      "en": "They do not have to believe me. They can count it.",
+      "text": "“They can count.” 就算有人不相信我說的話，也可以自己數。……不過還是寫一下好了。“My name is Harvey.” 我叫哈維，有事可以來問我。",
+      "en": "They can count, so they do not have to believe me. My name is Harvey. They can ask me.",
       "listen": "believe",
       "next": "k01"
     },
     "k01": {
       "type": "narration",
       "text": "你把兩本簿子疊在一起，用諾拉給的油布包好。船長搖一搖空了的鐵盒，底下掉出一顆銅扣子，上面有個小小的船錨。那就是他大衣上少的那一顆，他找了好多年！",
+      "en": "You put the two books together. Something fell out of the box. It was the button from his coat!",
       "next": "k02"
     },
     "k02": {
@@ -922,36 +959,45 @@
       "text": "“I will wash the stairs.” 書，我要自己送回去。聽說晚還的人要擦四十二級樓梯。我擦兩遍。",
       "en": "I will take the book back. And I will wash the stairs. All of them, two times.",
       "listen": "stairs",
+      "next": "k02a"
+    },
+    "k02a": {
+      "type": "narration",
+      "text": "哈維。村裡的人叫了他十六年船長，沒有人問過他叫什麼名字。朵兒馬上站到門口，把這兩個字朝沙灘喊出去。過了一會兒，海菈的哨子響了一聲，表示她聽見了。",
+      "en": "For sixteen years, nobody asked his name. Dorrie ran to the door and shouted, \"His name is Harvey!\"",
       "next": "k03"
     },
     "k03": {
       "type": "line",
       "speaker": "sylvie",
       "text": "我們想去看看那年打燈求救的地方，弄清楚後來怎麼了。該往哪裡走？",
-      "en": "We want to see that shore. Which way should we go?",
+      "en": "We want to see the place that asked for help. Which way should we go?",
       "next": "k04"
     },
     "k04": {
       "type": "narration",
-      "text": "船長轉過身，指著陸地。「從前那裡有一條大河，船可以一直開進去。」他說，「那年以後，河乾掉了。你們往東，沿著乾掉的河走，走到一座斷掉的橋，就快到了。」",
+      "text": "船長指著東邊。「從前那裡有一條大河，那年以後乾掉了。沿著乾掉的河走，走到一座斷掉的橋，就快到了。」他說完，又搖搖頭，「可是現在還不能去。沿海的小路上個月拉了紅繩子。」",
+      "en": "\"Go east, along the dry river, to a broken bridge,\" he said. \"But there is a red rope across the small road now.\"",
       "next": "k05"
     },
     "k05": {
       "type": "line",
       "speaker": "captain",
-      "text": "“If it rains, get out of the river.” 只要下雨，不管是這裡還是山上，都要馬上離開河床，不要等。水會突然沖下來。",
-      "en": "Follow the dry river to the broken bridge. If it rains, get out of the river. The water comes fast.",
+      "text": "“Wait for Finn's boat.” 等芬恩的船吧，他七月會來。記住，走乾掉的河，只要下雨就馬上上岸，不管雨下在哪裡。水會突然沖下來。",
+      "en": "Wait for Finn's boat. And when you walk in the dry river, get out if it rains. Do not wait at the bridge.",
       "listen": "bridge",
       "next": "k06"
     },
     "k06": {
       "type": "narration",
-      "text": "你們往東邊出發，走到路口，天已經暗了。小燈臺亮了起來，一下，又一下，是朵兒在用燈光跟你們說話。你站在寫著 “Stop Rocks” 的木牌旁邊，一個字母一個字母地認。",
+      "text": "所以你們留了下來。晚上，三個人照樣睡在小燈臺的樓下，希爾薇睡靠門的那一邊。燈從窗戶照進來，亮一下，又一下。樓上還沒有睡的是朵兒，她在用燈光跟你們說話。",
+      "en": "So you stayed. That night, a light came through the window. Dorrie was upstairs, and she was talking to you with the lamp.",
       "next": "k07"
     },
     "k07": {
       "type": "narration",
-      "text": "“Good” 黑了三下。“Night.” 是「晚安」。幼龍已經要往前走了，你拉住牠的尾巴。話還沒有完。一，二，三，四，五，六，七。你數完了，才向著那盞燈，用力揮了揮手。",
+      "text": "“Good” 黑了三下。“Night.” 是「晚安」。幼龍翻個身就要睡了，你拉住牠的尾巴。話還沒有完。一，二，三，四，五，六，七。你數完了，才向著樓上用力揮了揮手。",
+      "en": "\"Good night.\" The dragon closed its eyes, but you held its tail. You counted to seven. Then you waved.",
       "next": "k08"
     },
     "k08": {

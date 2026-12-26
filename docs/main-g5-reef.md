@@ -18,7 +18,7 @@
 | 8 | `m5-same-winter` | 桌上的五份紀錄 | `east-bridge` | 3 → 4 | 不變 | 65 | 增修 |
 | 9 | `m5-fifty-five-days` | 朵兒念出畫掉的名字 | `east-bridge` | 5 | `done:m5-same-winter` | 65 上排年表、66 | 新增，整卷結尾 |
 
-沒有支線需要升主線。`q5-across-the-street`、`q5-armor-goes-home`、`q5-one-small-dot` 留支線，四個村子不和對門村重複。`q5-two-logbooks` 的船長已經不在家，開放時間改到第 9 幕之後。
+沒有支線需要升主線。`q5-across-the-street`、`q5-armor-goes-home`、`q5-one-small-dot` 留支線，四個村子不和對門村重複。`q5-two-logbooks` 開頭寫「船長到書庫還書去了」，他從第 4 幕結尾出門，到整章走完都還沒回家，needs 不用改。
 
 喚名戰三場：藤壺騎士（1）、船首像（4，三燈港外的另一座，見第五節）、守橋石巨人（7）。
 

@@ -32,7 +32,7 @@
     },
     "a02a": {
       "type": "narration",
-      "text": "你們離開封印書庫，往海邊走了九天，要找借走燈語簿的老船長。燈語簿是教人用燈光說話的書，他借了十六年都沒有還。風越來越鹹，幼龍忽然停下來，把鼻子抬得高高的。",
+      "text": "你們離開封印書庫，往海邊走了九天，要找借走燈語簿的老船長。燈語簿是教人用燈光說話的書，他借了十六年都沒有還。那時候是六月，風越來越鹹，幼龍忽然停下來，把鼻子抬得高高的。",
       "en": "We walked to the sea for nine days to find the old captain. Today the wind is salty.",
       "listen": "salty",
       "next": "a03"
@@ -63,6 +63,7 @@
     "a05": {
       "type": "narration",
       "text": "路口立著一塊木牌，寫著兩個海語的字：“Stop Rocks”。後面是個小村子，到處晒著魚和漁網。一個綁著歪辮子的女孩坐在木牌底下，一看見你們就跳起來。",
+      "en": "A wooden sign said \"Stop Rocks.\" Behind it was a small village with fish and nets. A girl jumped up when she saw you.",
       "next": "a06"
     },
     "a06": {
@@ -76,6 +77,7 @@
     "a07": {
       "type": "narration",
       "text": "女孩叫朵兒，今年八歲。她帶著你們一路走，一路指：這艘船叫停石號，那鍋湯叫停石湯。水邊坐著一隻老狗，她喊一聲「停石」，牠也搖了搖尾巴。",
+      "en": "Her name was Dorrie, and she was eight. Even the old dog was called Stop Rocks.",
       "next": "a08"
     },
     "a08": {
@@ -96,6 +98,30 @@
     "a10": {
       "type": "narration",
       "text": "說話的男孩叫比爾，十歲，從晒魚架後面探出頭來，嘴裡還咬著半條魚乾。幼龍盯著那些石頭，盯了好久，怕有哪一塊會趁牠眨眼的時候偷跑。",
+      "en": "The boy was called Bill. The dragon watched the rocks for a long time, because one of them might run away.",
+      "next": "a10b"
+    },
+    "a10b": {
+      "type": "line",
+      "speaker": "bill",
+      "expr": "excited",
+      "text": "來海邊就要會說海語！我先教你最簡單的。“My name is Bill.” 好，換你！",
+      "en": "At the sea, you must speak the sea language! \"My name is Bill.\" Now you try!",
+      "listen": "language",
+      "next": "a10c"
+    },
+    "a10c": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "“My name is Bread.”",
+      "en": "My name is Bread.",
+      "next": "a10d"
+    },
+    "a10d": {
+      "type": "narration",
+      "text": "幼龍剛才一直在想，魚乾要是夾在麵包裡會有多好吃，一張嘴就說成了麵包。比爾很高興地跟牠握了爪子。從那天起，他每天早上都喊：“Good morning, Bread!”",
+      "en": "The little dragon was thinking about bread. After that, Bill said, \"Good morning, Bread!\" every day.",
       "next": "a11"
     },
     "a11": {
@@ -110,11 +136,19 @@
       "speaker": "dorrie",
       "text": "船長每次念這塊牌子，中間也會停一下。Stop……Rocks。我們都以為他是年紀大了，要喘口氣。",
       "en": "The captain always stops in the middle. We think he is just tired.",
+      "next": "a12b"
+    },
+    "a12b": {
+      "type": "narration",
+      "text": "沙灘上扣著一排小船，每一條的船邊都畫著一條白線。水碰到那條線，就不可以再上人。你問是誰畫的，她搖搖頭：「從前潮塔的人畫的。那座塔很遠，爸爸每天晚上打燈問它好不好，它都不回答。」",
+      "en": "Every boat had a white line. \"Someone from the Tide Tower painted it,\" said Dorrie. \"The tower never answers us now.\"",
+      "listen": "painted",
       "next": "a13"
     },
     "a13": {
       "type": "narration",
       "text": "「哪一位船長？」希爾薇趕快問。朵兒伸手一指。海邊有一根很高的旗桿，底下站著一位老人。他站在平地上，兩隻腳卻分得開開的，好像還站在搖晃的船上。",
+      "en": "\"Which captain?\" asked Sylvie. Dorrie pointed at an old man under a tall pole.",
       "next": "a14"
     },
     "a14": {
@@ -127,7 +161,8 @@
     },
     "b01": {
       "type": "narration",
-      "text": "老人轉過頭來。他的頭髮灰白，舊大衣上少了一顆銅扣子，腋下夾著兩本厚厚的航海簿。他先看希爾薇，再看你，最後看見幼龍，還按了按帽沿，跟牠打招呼。",
+      "text": "老人轉過頭來。他的頭髮灰白，舊大衣上少了一顆銅扣子，腋下夾著兩本厚厚的航海簿。他先看希爾薇，再看你，最後看見幼龍，還按了按帽沿，跟牠打招呼。村裡的人都叫他船長。",
+      "en": "The old man had grey hair and an old coat. One button was missing. He said hello to the dragon, too.",
       "next": "b02"
     },
     "b02": {
@@ -148,11 +183,13 @@
     "b04a": {
       "type": "narration",
       "text": "你把諾拉給的油布拿出來，攤在手上。「封印書庫請我們來找您，」你說，「是為了那本燈語簿。」船長看著油布角落那隻慢慢走的蝸牛，好一會兒沒有說話。",
+      "en": "You showed him Nora's cloth. \"We came for the lamp book,\" you said. He looked at the little snail on the cloth.",
       "next": "b05"
     },
     "b04b": {
       "type": "narration",
       "text": "「書庫有一本燈語簿被借走了，」你說，「借書條上沒有寫名字，只畫了一個小小的船錨。」船長低下頭，看著自己大衣上的扣子。每一顆扣子上，都有一個小小的船錨。",
+      "en": "\"Someone took a lamp book from the library,\" you said. \"He drew a small anchor.\" There was an anchor on every button of his coat.",
       "next": "b05"
     },
     "b05": {
@@ -181,6 +218,7 @@
     "b08": {
       "type": "narration",
       "text": "水退下去了，露出一大片灰色的石頭平臺，盡頭斜斜插著半截破船。「那是我的船，」他指著說，「那本簿子是船上管燈的燈手寫的，一直放在抽屜裡，十六年沒有人拿出來過。」",
+      "en": "The water went out, and you saw a broken ship. \"That is my ship,\" he said. \"The other book is still in a drawer.\"",
       "next": "b09"
     },
     "b09": {
@@ -202,6 +240,7 @@
     "b11": {
       "type": "narration",
       "text": "他說著，就往礁石上走。一隻手從旁邊伸過來，一把抓住他的後領。抓住他的是一位矮矮的老婆婆，脖子上掛著銅哨子，另一隻手拿著粉筆。",
+      "en": "He started to walk onto the rocks. A small old woman caught him by the back of his coat.",
       "next": "b12"
     },
     "b12": {
@@ -214,6 +253,7 @@
     "b13": {
       "type": "narration",
       "text": "她是比爾的奶奶海菈，看了六十年的潮水，村裡的人幾點下海都聽她的。她把你推到潮汐牌前面：「你來念。念大聲一點，後面那一位也要聽懂。」幼龍收好尾巴，坐直了。",
+      "en": "She was Hella, Bill's grandmother. She had watched the tide for sixty years. \"Read this board out loud,\" she told you.",
       "next": "p01"
     },
     "p01": {
@@ -310,6 +350,7 @@
     "b15": {
       "type": "narration",
       "text": "你答應了，希爾薇答應了，幼龍也舉起一隻爪子說好。船長答應得最慢。海菈抓著他的領子等，一直等到他說出 “I promise.”，才把手放開。",
+      "en": "You promised, and Sylvie promised, and the dragon promised. The captain was the last one. \"I promise,\" he said.",
       "next": "b16"
     },
     "b16": {
@@ -339,6 +380,7 @@
     "c02": {
       "type": "narration",
       "text": "快到正午了。船邊靠著一道繩梯，木條很舊，繩子卻是新的。你回頭看，海菈坐在旗桿底下，手裡握著哨子，一直看著你們。",
+      "en": "It was almost noon. A rope ladder hung on the ship. The wood was old, but the rope was new.",
       "next": "c03"
     },
     "c03": {
@@ -366,16 +408,19 @@
     "c06": {
       "type": "narration",
       "text": "船長拉緊繩子，試試牢不牢，沒有回答。你們爬上繩梯，跨過船邊。船艙的門歪了，要低著頭，側著身子，才走得進去。",
+      "en": "The captain did not answer. You climbed up the ladder and went in through a low door.",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
       "text": "船倒向一邊，船艙裡的東西全是斜的，桌子是斜的，架子也是斜的。五個錫杯還掛在鉤子上，那是當年船上的人用的。",
+      "en": "The ship lay on one side, so the table and the shelves were not flat. Five cups still hung on the wall.",
       "next": "d01a"
     },
     "d01a": {
       "type": "narration",
       "text": "船長的帽子差一點碰到橫梁，可是他不用抬頭看，自己就先彎了腰。這裡的每個地方，他都還記得。架子底下有一本食譜，字早就泡掉了，只剩下一張魚的畫。",
+      "en": "The captain put his head down before he came to the beam. He still remembered every part of his ship.",
       "next": "d02"
     },
     "d02": {
@@ -395,6 +440,7 @@
     "d04": {
       "type": "narration",
       "text": "船長走到最裡面。靠牆有一張釘在地上的小桌子，抽屜外面橫著一根木閂。就是這裡了。他把手放在木閂上，卻停住不動了。",
+      "en": "A small table stood by the wall. This was the right drawer. He put his hand on it, and then he stopped.",
       "next": "d05"
     },
     "d05": {
@@ -409,6 +455,7 @@
     "d06": {
       "type": "narration",
       "text": "你們等他說下去，可是他沒有再說。他把手從木閂上收回來，戴上帽子，把帽沿拉低了一點，不讓你們看見他的眼睛。",
+      "en": "You waited, but he said no more. He put on his hat, so you could not see his eyes.",
       "next": "d07"
     },
     "d07": {
@@ -422,11 +469,13 @@
     "d08": {
       "type": "narration",
       "text": "他走出去了。其實潮水有海菈在看，用不著他。希爾薇知道他是不敢看，就沒有喊住他。她把木閂推開，檢查過抽屜邊上沒有釘子，才讓你來拉。",
+      "en": "He went out. Sylvie knew that he was afraid to look. She checked the drawer for nails, and then you opened it.",
       "next": "d09"
     },
     "d09": {
       "type": "narration",
       "text": "抽屜裡躺著一本泡過水的簿子，又厚又軟。你把它捧到桌上，輕輕翻開。只有前面幾頁寫了字，後面全是白的。其中一頁裂成好幾片，黏在一起。",
+      "en": "There was a thick wet book inside. Only the first pages had words. One page was in pieces.",
       "next": "d10"
     },
     "d10": {
@@ -466,6 +515,7 @@
     "d12": {
       "type": "narration",
       "text": "「念出來看看。」希爾薇說，「少了一個字母，讀音還猜得出來。」你小聲地念，念到缺口的地方，自然就知道是哪個音。你把剩下的幾頁也攤平，從封面開始讀。",
+      "en": "\"Read it out loud,\" said Sylvie. You read slowly, and you could guess the missing letters.",
       "next": "p02"
     },
     "p02": {
@@ -557,11 +607,13 @@
     "d12b": {
       "type": "narration",
       "text": "真的。前面幾頁的字寫得很整齊，一個小黑點也不馬虎。到了第三頁，字越來越歪，越來越大。寫的人一定是一邊寫，一邊盯著岸上的燈看，沒有空看紙。",
+      "en": "It was true. The first pages were very neat. On page three, the letters got bigger and bigger.",
       "next": "d13"
     },
     "d13": {
       "type": "narration",
       "text": "你把第三頁拿到窗邊，對著光看。No 和 Help 中間那塊水漬裡，好像有幾個小黑點，糊在一起，數不出來。「紙還太溼，再翻就破了。」希爾薇說，「晾乾了再數。」",
+      "en": "You held page three up to the window. There were some small dots between \"No\" and \"Help,\" but the paper was too wet.",
       "next": "d14"
     },
     "d14": {
@@ -582,16 +634,19 @@
     "d16": {
       "type": "narration",
       "text": "就在這時候，船外面傳來奇怪的聲音。咚。嘩啦。咚。嘩啦。那是很重的鐵靴踩進水裡的聲音，船長穿的是皮靴，不會這樣響。那會是誰？",
+      "en": "Then you heard a strange sound outside. Clank. Splash. Clank. Splash. Who was wearing iron boots?",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
       "text": "你們跑出去看。正午剛過，水退到了最低的地方，隔著一道潮溝，露出一排你們沒見過的黑石頭。船長站在繩梯旁邊，外面沒有別人。",
+      "en": "You ran out to look. The sea was very low, and there were black rocks you did not know.",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
       "text": "忽然一陣風，把簿子裡一張鬆掉的紙捲走了。紙滑過潮溝，停在那排黑石頭上。那只是一張空白頁，可是你還是忍不住想跑過去撿。",
+      "en": "The wind took a page from the book. It was only an empty page, but you wanted to run after it.",
       "next": "e03"
     },
     "e03": {
@@ -613,6 +668,7 @@
     "e05": {
       "type": "narration",
       "text": "你也這樣想，十幾步就到了。這時候，潮溝裡站起來一副盔甲，水從縫裡往下流，身上長滿了藤壺，頭盔裡沒有臉。牠舉起生鏽的劍，擋在你和海的中間。",
+      "en": "You wanted to go, too. Then a suit of armor stood up from the water and held out its old sword.",
       "next": "e06"
     },
     "e06": {
@@ -626,6 +682,7 @@
     "e07": {
       "type": "narration",
       "text": "盔甲往前走一步，你們只好往後退一步。你往左，牠也往左；你往右，牠也往右。可是牠的劍一直橫著，沒有要刺誰的樣子。",
+      "en": "It took one step, and you took one step back. But it never pointed the sword at you.",
       "next": "e08"
     },
     "e08": {
@@ -653,11 +710,13 @@
     "e11": {
       "type": "narration",
       "text": "真名念完了，盔甲放下了劍，海水嘩啦啦流了一地。過了一會兒，牠抬起一隻鐵手套，指著你的腳下，要你看。",
+      "en": "You read its true name, and it put down the sword. Then it pointed at your feet.",
       "next": "e12"
     },
     "e12": {
       "type": "narration",
       "text": "你低頭一看，剛才還是乾的石頭，現在蓋著一層薄薄的水。漲潮了！你再往外看，那排黑石頭不見了，紙也不見了。海水來的時候，一點聲音也沒有。",
+      "en": "The rock was dry before. Now there was water on it. The sea was coming back, and it made no sound.",
       "next": "e13"
     },
     "e13": {
@@ -679,6 +738,7 @@
     "e15": {
       "type": "narration",
       "text": "你抱緊簿子，轉身就走。才走了兩步，岸上就傳來長長的哨子聲，十二點半了。今天的水，來得比哨子還要早一點點。",
+      "en": "You held the book and started to walk. Then you heard the whistle. It was half past twelve.",
       "next": "f01"
     },
     "f01": {
@@ -700,6 +760,7 @@
     "f02": {
       "type": "narration",
       "text": "盔甲終於上岸了，坐在旗桿旁邊的木箱上。村裡的人叫牠藤壺騎士。牠的胸甲內側縫著一小截線，結滿了鹽，看不清楚是字還是花。海菈拿來乾毛巾，替牠擦肩膀。",
+      "en": "The knight came to the shore at last. People here call it the Barnacle Knight. Hella dried its shoulders.",
       "next": "f03"
     },
     "f03": {
@@ -712,6 +773,7 @@
     "f04": {
       "type": "narration",
       "text": "「什麼也沒有。」你說，「是一張白紙。」海菈點點頭。「出事的人，常常就是為了去撿一件不重要的東西。」她說。",
+      "en": "\"Nothing,\" you said. \"It was an empty page.\" Hella said, \"People often get hurt for things like that.\"",
       "next": "f04a"
     },
     "f04a": {
@@ -724,6 +786,7 @@
     "f04b": {
       "type": "narration",
       "text": "她拿起粉筆，把牌子上的「三個人，一條龍」擦掉，重新寫上：「三個人，一條龍，一副盔甲。都回來了。」她寫得很用力，寫到最後一個字，粉筆斷了，她的眼睛也紅了。",
+      "en": "She wrote on the board: \"Three people, one dragon, one suit of armor. All back.\" Her eyes were red.",
       "next": "f04c"
     },
     "f04c": {
@@ -751,11 +814,13 @@
     "f05a": {
       "type": "narration",
       "text": "比爾把魚乾分了一半給幼龍，另外一半放在盔甲的鐵手套裡，謝謝牠攔住大家。盔甲低頭看了好一會兒，才把手指收起來，小心地握住。",
+      "en": "Bill gave half of his fish to the dragon. He put the other half in the knight's iron hand.",
       "next": "f06"
     },
     "f06": {
       "type": "narration",
       "text": "傍晚，船長走到旗桿旁邊，把頂端那一小條布慢慢放下來。朵兒說，他每天都這樣，放下來拍掉鹽，再升回去。「那是我們村的旗子，」她說，「只是小了一點。」",
+      "en": "In the evening, the captain took down the little piece of cloth from the pole. He did this every day.",
       "next": "t03"
     },
     "t03": {
@@ -773,6 +838,7 @@
     "f07": {
       "type": "narration",
       "text": "船長把緞帶升回旗桿頂端，綁緊，才走到你面前。燈手的那本簿子，還包在布裡，抱在你懷中。他看著它，沒有伸手來拿，也沒有開口要。",
+      "en": "He put the ribbon back up. Then he looked at the book in your arms, but he did not ask for it.",
       "next": "ch01"
     },
     "ch01": {
@@ -804,6 +870,7 @@
     "g01": {
       "type": "narration",
       "text": "船長用兩隻手接住，抱得很小心。他沒有打開，把它帶回家了。那天晚上，你們睡在小燈臺裡，看見他家的燈亮了一整夜，他就坐在桌子前面，對著那本簿子。",
+      "en": "He took the book home in both hands. His light was on all night, and he sat in front of it.",
       "next": "g02"
     },
     "g02": {
@@ -817,6 +884,7 @@
     "g03": {
       "type": "narration",
       "text": "第二天早上，他煮了一鍋粥，請你們到他家去。簿子在窗邊晾了一夜，紙的邊角捲了起來。有一張捲得特別高，露出底下一排小小的黑點，昨天還看不清楚的。",
+      "en": "The next morning, he cooked for you. The paper was almost dry, and you could see a line of small dots.",
       "next": "end-a"
     },
     "end-a": {
@@ -838,6 +906,7 @@
     "h01": {
       "type": "narration",
       "text": "船長點點頭，好像鬆了一口氣，走回家了。那天晚上，你們睡在小燈臺裡，把簿子攤在窗邊晾。半夜，有人輕輕敲門，叩，叩。是船長。",
+      "en": "The captain nodded and went home. In the middle of the night, someone knocked on your door. It was him.",
       "next": "h02"
     },
     "h02": {
@@ -851,11 +920,13 @@
     "h03": {
       "type": "narration",
       "text": "你坐在窗邊，從第一頁念起，船長閉著眼睛聽。念到第三頁的 “Can we land?”，他把手抬起來。「先到這裡就好。」他說，「剩下的，明天到我家來再念。」",
+      "en": "You read, and he listened with his eyes closed. \"Stop here,\" he said. \"Read me the rest tomorrow.\"",
       "next": "h04"
     },
     "h04": {
       "type": "narration",
       "text": "他走的時候，把手上的燈留在窗邊，正好照著那一頁。紙乾了一點，邊角慢慢捲起來。No 的旁邊，露出一排小小的黑點，昨天還看不清楚的。",
+      "en": "He left his lamp by the window. The paper got dry, and there was a line of small dots next to \"No.\"",
       "next": "end-b"
     },
     "end-b": {
