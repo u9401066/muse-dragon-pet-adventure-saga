@@ -476,24 +476,23 @@
       "next": "b12"
     },
     "b12": {
-      "type": "line",
-      "speaker": "sylvie",
-      "text": "牌子、船牌、路標、風鈴的歌。原來我們遇到的，不是四件不一樣的怪事。",
-      "en": "Not four things.",
+      "type": "narration",
+      "text": "沒有人說話。幼龍把鼻子湊過去，在那個結的旁邊聞了聞，又抬起頭來看大家。",
+      "en": "No one speaks. The little dragon smells the paper near the knot. Then it looks up.",
       "next": "b13"
     },
     "b13": {
       "type": "line",
       "speaker": "dragon",
       "expr": "surprised",
-      "text": "少掉的，都是同一個地方！大家都把同一個地方忘記了！",
-      "en": "It is one place!",
+      "text": "這裡怎麼什麼都沒有畫？是畫圖的人忘記了嗎？",
+      "en": "Why is there nothing here? Did the map maker forget?",
       "next": "b14"
     },
     "b14": {
       "type": "line",
       "speaker": "hagen",
-      "text": "那個地方，離我們哨站……只有一格！我守在這裡這麼多年，竟然不知道。",
+      "text": "這個地方，離我們哨站……只有一格！我守在這裡這麼多年，竟然不知道。",
       "en": "It is so near us. Only one square.",
       "next": "b15"
     },
@@ -717,9 +716,9 @@
     "e00b": {
       "type": "line",
       "speaker": "hagen",
-      "text": "從前這裡有一條河。我爺爺撐船，我爸爸也撐船。輪到我的時候，河已經不見了，我只好用走的。",
-      "en": "There was a river here. My father had a boat. I have boots.",
-      "listen": "boots",
+      "text": "從前這裡有一條河。我爺爺撐船，我爸爸撐船，我也撐了二十幾年。有一天早上起來，河不見了，我只好去當兵。",
+      "en": "There was a river here. I had a boat for over twenty years. One morning I woke up, and the river was gone.",
+      "listen": "river",
       "next": "e00c"
     },
     "e00c": {
@@ -811,6 +810,12 @@
     "e10": {
       "type": "narration",
       "text": "羊皮飛龍說，牠每天早上都飛進那片白的裡面，找收信的人。可是一進去，牠就忘了要找誰，也忘了自己是誰，只好再走出來。第二天早上，又飛進去找。",
+      "next": "e10a"
+    },
+    "e10a": {
+      "type": "narration",
+      "text": "牠還說，裡面有一隻東西，比牠大好多好多，牠都躲著飛。還有，離大石頭十步遠的地方站著一根木樁，牠每天早上都撞到。",
+      "en": "It says there is something much, much bigger inside. And ten steps from the big rock there is a post. It hits that post every morning.",
       "next": "e11"
     },
     "e11": {
@@ -921,12 +926,28 @@
     },
     "g02": {
       "type": "narration",
-      "text": "睡覺以前，你又翻開手札。這一年你們走過四個地方，每個地方都有一件怪事，也都有人跟你說，沒關係，只是一件小事。現在你知道了，四件小事，說的是同一個地方。",
-      "next": "g03"
+      "text": "睡覺以前，你又翻開手札，把那四頁排在被子上。少一塊牌子，少一行字，路標上沒有字，風鈴上沒有圖。你看著看著，忽然看懂了：四個地方忘記的，是同一個地方。",
+      "next": "g03",
+      "en": "In bed, you put the four pages side by side. Then you see it. All four towns forgot the same place."
     },
     "g03": {
       "type": "narration",
-      "text": "可是還有三件事，你不知道答案。是誰把那裡的名字拿走了？那隻大的白獸還在裡面嗎？裡面還有沒有人？你把三個問題都寫了下來。",
+      "text": "你沒有跟別人說。你想起飛龍講的那根木樁。木樁上要是刻著地名，只有你念得出來。哈根走到第十一步才忘了自己是誰，那麼，走十步應該沒關係吧？",
+      "next": "g03a",
+      "en": "You tell no one. You think about the post. Hagen forgot at step eleven. So ten steps may be fine?"
+    },
+    "g03a": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "你在想什麼？",
+      "en": "What are you thinking about?",
+      "next": "g03b"
+    },
+    "g03b": {
+      "type": "narration",
+      "text": "「沒有啊。」你說，把手札合了起來。",
+      "en": "\"Nothing,\" you say. You close the notebook.",
       "next": "g04"
     },
     "g04": {
