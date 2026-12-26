@@ -109,7 +109,7 @@ export const SHEETS = { 'house-2': { url: houseA, chimney: [52, 184] } };
 
 在城鎮裡自由走動，經過合適的地方，左上角（任務列下方、小地圖左邊）會淡出一兩句旅伴的話，不停下腳步、不用按，手指按在上面照樣能走。
 
-- **資料**：`src/content/overheard.json`，格式在 `src/content/overheard.ts`。四地各五個主題，每個主題有初訪、事後、重遊三段，共 60 段。原稿與試讀頁留在 `assets/map/travel-talk/`，正式遊戲不引用它。
+- **資料**：`src/content/overheard.json`，格式在 `src/content/overheard.ts`。四地各五個主題，每個主題有初訪、事後、重遊三段，共 60 段；石磨鎮、三燈港、無聲穀窖重遊時各多一段鎮上人對小龍的稱呼（`called`），一共 63 段。原稿與試讀頁留在 `assets/map/travel-talk/`，正式遊戲不引用它。
   - `gates`：這個地方三次造訪各從哪一幕走完開始。前面的關卡沒走過，就停在前一次，不假定讀過。
   - `area`：[欄, 列, 寬, 高]，走進這幾格才會說。`needs` 都成立才說；`until` 任一成立就過期，不補播。寫法同 `story-format.md` 的旗標與 `done:<幕>:<結局>`。
   - `versions`：照孩子選過的路換說法，由上往下取第一個成立的；沒有旗標就用上面的中性版。

@@ -30,7 +30,7 @@
 | `order` | 把事情排出先後；`items` 照正確順序寫，畫面會打亂。`hint` 可換掉「依照發生的先後點選」那句，例如照圖紙的步驟修東西 | `prompt`、`items`（3–6 項）、`hint?`、`explanation`、`next` |
 | `mend` | 把撕碎的信拼回去；`pieces` 照正確位置寫（由左到右、由上到下），畫面會打散 | `prompt`、`title`、`cols`（1 或 2）、`pieces`（3–8 片，每片 28 字內）、`explanation`、`next` |
 | `recall` | 把缺的名字填回去：點字卡填進空格，填錯沒有懲罰。`almost` 是另一個說得通的答案，填了有人回話，再填一次 | `prompt`、`answer`（2–6 字）、`tiles`（4–14 張單字卡，要湊得出答案和 `almost`）、`notes?`（旁邊看的紀錄：`title`、`quote`）、`almost?`（`text`、`reply`）、`miss`（填別的字時說的話）、`explanation`、`next` |
-| `write` | 自己寫。`keep: "name"` 是簽名，之後旁白和台詞裡的 `{name}` 會換成它；`keep: "margin"` 是寫在書頁邊的一句話，只留在這臺裝置，可以空著 | `prompt`、`hint?`、`keep`、`next` |
+| `write` | 自己寫。`keep: "name"` 是孩子的名字，之後旁白和台詞裡的 `{name}` 會換成它，**全書只准用在尾聲那一格**；加 `first: true` 是第一次報名字，已經有自己的名字就不改。`keep: "dragon"` 是他給龍取的名字，換掉 `{dragon}`，沒取就是「小傢伙」，所以句子要什麼名字都讀得通。寫了 `{name}`、`{dragon}` 的格子不配音。旁白加 `show: "dragon"`，文字上面會放冒險的龍現在的樣子，帶著認名的紋路；現在只有認名那一格用。`keep: "margin"` 是寫在書頁邊的一句話，只留在這臺裝置，可以空著 | `prompt`、`hint?`、`keep`、`first?`、`next` |
 | `ending` | 結局，至少一個 | `endingId`、`title`、`rewards?` |
 
 - 旗標還可以寫 `done:<章節或支線 id>`、`done:<id>:<endingId>`，代表那一段已經完成（或以哪個結局完成）。

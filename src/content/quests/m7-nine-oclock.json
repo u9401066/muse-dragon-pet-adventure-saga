@@ -293,11 +293,168 @@
       "type": "narration",
       "text": "他說完，把手收回袖子裡。五條紙邊圍成一圈，圍著中間那張空白的紙。你看著它，覺得它在看你。",
       "en": "He puts his hands back into his sleeves. Five strips lie around one white page. You look at it, and you feel that it is looking at you.",
+      "next": "n01"
+    },
+    "n01": {
+      "type": "narration",
+      "text": "離九點還有一會兒。諾拉拿出一張小紙，問每個人叫什麼，一個一個寫下來。她說，先寫好，等一下要是有人忘記自己是誰，旁邊的人就照著喊他。",
+      "en": "It is not nine yet. Nora takes out a small piece of paper and writes down the name of everyone in the room. “If you forget who you are,” she says, “somebody can read it and call you.”",
+      "next": "n02"
+    },
+    "n02": {
+      "type": "narration",
+      "text": "她繞著屋子寫了一圈，寫到東邊的窗戶，停住了。小龍剛從外面把頭伸進來，下巴放在窗臺上，正在等她問。",
+      "en": "She goes all around the room. At the east window, she stops. The dragon has put its head in, with its chin on the sill. It is waiting for her to ask.",
+      "next": "n03"
+    },
+    "n03": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "你也要寫。……從前那條大龍叫什麼？你是牠留下來的蛋，牠有沒有把名字傳給你？",
+      "en": "You, too. ... What was the old dragon called? You were in the egg that it left behind. Did it leave you its name?",
+      "next": "n04"
+    },
+    "n04": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "塔底那塊石頭，我從頭到尾讀過。牠只刻了兩行字，沒有寫自己叫什麼。",
+      "en": "I read that stone from end to end. There are only two lines. It did not write its own name.",
+      "next": "n05"
+    },
+    "n05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我就不能借牠的。……路上的人都喊我小龍，喊那隻龍，我聽到都會回頭。",
+      "en": "Then I can't borrow it. ... People on the road call me “little dragon,” or “that dragon there.” I always turn around.",
+      "next": "n06"
+    },
+    "n06": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m3-growing-granary"
+      },
+      "then": "n07",
+      "else": "n08",
+      "late": true
+    },
+    "n07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "石磨鎮的人叫我圈圈，因為我每問一家，就在他們門口畫一個圈。",
+      "en": "In Millstone, they call me Circles. I drew one on the street at every house we asked.",
+      "next": "n08"
+    },
+    "n08": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m3-lamps-by-turns"
+      },
+      "then": "n09",
+      "else": "n10",
+      "late": true
+    },
+    "n09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "三燈港的人叫我三條魚。……就吃過那麼一次，他們叫了四年。",
+      "en": "In Three Lamps Harbor, I am Three Fish. ... I only did it once, and they have called me that for four years.",
+      "next": "n10"
+    },
+    "n10": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m5-count-together"
+      },
+      "then": "n11",
+      "else": "n12",
+      "late": true
+    },
+    "n11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "無聲穀窖的人叫我小小聲。有一次我問了很重要的事，可是太小聲，沒有人聽到。現在我一開口，他們就先安靜下來。",
+      "en": "At the Silent Granary, I am Little Voice. I once asked something important, too softly, and nobody heard. Now, when I open my mouth, they all stop and listen.",
+      "next": "n12"
+    },
+    "n12": {
+      "type": "narration",
+      "text": "諾拉的筆等在紙上，問牠到底要寫哪一個。小龍沒有回答她。牠把頭轉過來對著你，鼻子裡的熱氣吹在你的手上。",
+      "en": "Nora's pen is waiting. “So which one do I write?” The dragon does not answer her. It turns its head to you, and you feel its warm breath on your hand.",
+      "next": "n13"
+    },
+    "n13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你叫我一次。",
+      "en": "Call me.",
+      "next": "n14"
+    },
+    "n14": {
+      "type": "narration",
+      "text": "你就叫了，沒有特別大聲，跟平常叫牠吃飯一樣。牠急著要過來，往窗戶裡又擠進一截，腳在外面滑了一下，咚的一聲，鼻子撞在你的膝蓋上。",
+      "en": "So you call it, not loudly, just the way you do when dinner is ready. It wants to come to you, and it pushes farther in. Outside, its foot slips. Bump! Its nose hits your knee.",
+      "next": "n15"
+    },
+    "n15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你們看，是這一個。我剛從蛋裡出來那天，躲在椅子後面，誰也找不到我。他一叫，我就跑出來了，也是這樣跌了一跤。",
+      "en": "See? It is that one. On the day I came out of the egg, I was behind a big chair, and nobody could find me. Then I was called, and I ran. I fell over that day, too.",
+      "next": "n16"
+    },
+    "n16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "別的名字我也喜歡，他們可以一直叫。可是要寫下來的話，請寫這一個。我叫{dragon}。",
+      "en": "I like the other names, too, and people can keep them. But if you write it down, write this one. My name is {dragon}.",
+      "next": "n16b"
+    },
+    "n16b": {
+      "type": "narration",
+      "text": "牠一說完，脖子上亮了起來。幾道細細的紋路從鱗片底下浮出來，等了一會兒也沒有不見。諾拉湊過去看。鱗片還是原來的顏色，那幾道紋路是從前沒有的。",
+      "en": "Its neck begins to shine. Thin lines come up from under the scales, and they do not go away. Nora takes a close look. The scales are the same color as before. The lines are new.",
+      "show": "dragon",
+      "next": "n16c"
+    },
+    "n16c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "有一點癢。",
+      "en": "It tickles a little.",
+      "next": "n17"
+    },
+    "n17": {
+      "type": "narration",
+      "text": "諾拉一筆一筆寫好，把紙轉過去給牠看。小龍看了很久，鼻子都快碰到墨水了。屋子裡的人小聲跟著念了一遍，連賽勒斯也念了。",
+      "en": "Nora writes it down and turns the paper around. The dragon looks at it for a long time, with its nose almost in the ink. Everyone in the room reads the name softly, even Cyrus.",
+      "next": "n17b"
+    },
+    "n17b": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m3-ten-steps"
+      },
+      "then": "n18",
+      "else": "n19",
+      "late": true
+    },
+    "n18": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "等一下風會很大。你叫我，要是我沒有回頭，你就再叫，叫三遍。我那次也是叫到第三遍，你才聽到的。",
+      "en": "The wind will be strong tonight. If you call and I don't turn around, call again. Three times. That is what it took me, that day with you.",
+      "next": "b01"
+    },
+    "n19": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "等一下風會很大。你要叫我，就叫大聲一點喔。",
+      "en": "The wind will be strong tonight. If you want me, call loudly, all right?",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "風從每一條縫鑽進來，書頁一直掀，嘩、嘩、嘩。桌子旁邊站了一圈人，沒有人叫他們來，他們自己就站在那裡了。小龍的頭從東邊的窗戶伸進來，下巴放在窗臺上。",
+      "text": "風從每一條縫鑽進來，書頁一直掀，嘩、嘩、嘩。桌子旁邊站了一圈人，沒有人叫他們來，他們自己就站在那裡了。小龍的頭還伸在東邊的窗戶裡，沒有縮回去。",
       "en": "The wind comes in everywhere, and the pages keep turning. There is a circle of people around the table. The dragon has put its head through the window.",
       "next": "b02"
     },

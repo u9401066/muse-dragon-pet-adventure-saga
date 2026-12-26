@@ -6,6 +6,7 @@ import { BREATHS } from '../engine/breath.ts';
 import { z } from 'zod';
 import type { WorkEvent } from '../engine/mastery.ts';
 import { reflex } from '../engine/dragon.ts';
+import { NAME_MAX, UNNAMED } from '../engine/names.ts';
 import { apply, SERVER_ONLY, type Content, type GameAction, type Refusal } from './actions.ts';
 import { parseSave } from './schema.ts';
 import { defaultSave, PACES, ROOMS, TALK_MODES, TEXT_SIZES, type RoomSlug, type SaveData } from './types.ts';
@@ -32,7 +33,8 @@ const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('found'), room: z.enum(ROOMS as [RoomSlug, ...RoomSlug[]]) }),
   z.object({ type: z.literal('grade'), grade: z.union([z.literal(3), z.literal(4), z.literal(5), z.literal(6), z.literal(7)]) }),
   z.object({ type: z.literal('time'), mode: z.enum(['standard', 'relaxed', 'off']) }),
-  z.object({ type: z.literal('sign'), name: z.string().min(1).max(12) }),
+  z.object({ type: z.literal('sign'), name: z.string().min(1).max(NAME_MAX), first: z.literal(true).optional() }),
+  z.object({ type: z.literal('callDragon'), name: z.string().min(1).max(NAME_MAX) }),
   z.object({ type: z.literal('sound'), on: z.boolean() }),
   z.object({ type: z.literal('feed'), item: text.optional() }),
   z.object({ type: z.literal('buy'), shop: text, item: text }), z.object({ type: z.literal('sell'), item: text }), z.object({ type: z.literal('haggle'), choice: z.number().int().min(0).max(9) }),
@@ -43,7 +45,7 @@ const actionSchema = z.discriminatedUnion('type', [
 /** id 每批唯一：網路逾時後重送同一批，不會重複給獎勵。fresh：這個位置還沒有存檔時用來開新檔 */
 export const batchSchema = z.object({
   id: text, actions: z.array(actionSchema).max(200),
-  fresh: z.object({ name: z.string().min(1).max(12), grade: z.number().int().min(2).max(7) }).optional(),
+  fresh: z.object({ name: z.string().min(1).max(NAME_MAX), grade: z.number().int().min(2).max(7) }).optional(),
 });
 export interface Batch { id: string; actions: GameAction[]; fresh?: { name: string; grade: SaveData['player']['grade'] } | undefined }
 
@@ -86,14 +88,14 @@ export function roamTick(raw: unknown, now: Date, content: Content, rng: () => n
 export const workTick = (raw: unknown, source: string, events: WorkEvent[], now: Date, content: Content): SaveData =>
   bump(apply(parseSave(raw), { type: 'work', source, events }, now, content).save, now);
 
-/** 龍巢原型（space 現有資料）搬進新存檔：只搬名字、需求與互動次數，等級從新規則重新累積 */
+/** 龍巢原型（space 現有資料）搬進新存檔：只搬名字、需求與互動次數，等級從新規則重新累積。名字放在 pet，不改孩子給冒險龍取的名字 */
 export function adoptPet(save: SaveData, old: unknown): SaveData {
   const n = z.number().min(0).max(100).catch(70);
-  const pet = z.object({ name: z.string().min(1).max(12).catch(save.dragon.name),    hunger: n, energy: n, mood: n, bond: n, actionCount: z.number().int().min(0).catch(0) }).parse(old);
-  return { ...save, dragon: { ...save.dragon, name: pet.name, actionCount: pet.actionCount, needs: { hunger: pet.hunger, energy: pet.energy, mood: pet.mood, bond: pet.bond } } };
+  const pet = z.object({ name: z.string().min(1).max(NAME_MAX).catch(save.pet.name), hunger: n, energy: n, mood: n, bond: n, actionCount: z.number().int().min(0).catch(0) }).parse(old);
+  return { ...save, pet: { ...save.pet, name: pet.name }, dragon: { ...save.dragon, actionCount: pet.actionCount, needs: { hunger: pet.hunger, energy: pet.energy, mood: pet.mood, bond: pet.bond } } };
 }
 
 /** 各房間查詢：只回答「在不在這裡」，不透露去向 */
 export const dragonIn = (save: SaveData, room: RoomSlug) => save.dragon.location === room
-  ? { here: true as const, stage: save.dragon.stage, name: save.dragon.name, line: save.dragon.lastAction, sleeping: save.dragon.sleeping, reward: save.dragon.foundSince !== save.dragon.locationSince }
+  ? { here: true as const, stage: save.dragon.stage, name: save.pet.name || UNNAMED.dragon, line: save.dragon.lastAction, sleeping: save.dragon.sleeping, reward: save.dragon.foundSince !== save.dragon.locationSince }
   : { here: false as const };

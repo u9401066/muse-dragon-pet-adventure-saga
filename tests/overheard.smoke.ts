@@ -29,9 +29,9 @@ const ids = (zone: string, p: SaveData['progress']) => tellable(file, zone, p).m
 const byId = (zone: string, p: SaveData['progress'], id: string) => tellable(file, zone, p).find((t) => t.id === id);
 const middle = (t: Talk): [number, number] => [(t.area[0] + t.area[2] / 2) * TILE, (t.area[1] + t.area[3] / 2) * TILE];
 
-test('四地六十段：代號不重複，條件寫的幕與結局都存在，說話的地方走得到', () => {
-  expect(all.length).toBe(60);
-  expect(new Set(all.map((t) => t.id)).size).toBe(60);
+test('四地六十三段：代號不重複，條件寫的幕與結局都存在，說話的地方走得到', () => {
+  expect(all.length).toBe(63);
+  expect(new Set(all.map((t) => t.id)).size).toBe(63);
   const endings = new Map(scripts.map((s) => [s.id, s.endings]));
   for (const f of [file.hush.from, file.hush.until, ...all.flatMap((t) => [...t.gates.map((g) => `done:${g}`), ...(t.needs ?? []), ...(t.until ?? []), ...(t.versions ?? []).map((v) => v.if)])]) {
     if (!f.startsWith('done:')) { expect(scripts.some((s) => s.flags.includes(f)), f).toBe(true); continue; }

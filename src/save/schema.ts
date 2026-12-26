@@ -4,6 +4,7 @@ import met from '../content/foes.json' with { type: 'json' };
 import { AIR_AT, AIR_XP, lightsOf } from '../engine/growth.ts';
 import { BREATH, breathOf, BREATHS, looksFor } from '../engine/breath.ts';
 import type { Foe } from '../content/schema.ts';
+import { NAME_MAX, tidy } from '../engine/names.ts';
 import { reachFrom } from '../engine/reach.ts';
 import { volumeFlag } from '../engine/quest.ts';
 import { defaultSave, SLOTS, SUBJECTS, PACES, TALK_MODES, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
@@ -32,6 +33,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     lastAction: z.string(),
     actionCount: count,
   }),
+  pet: z.object({ name: z.string().max(NAME_MAX) }).default({ name: '' }),
   sylvie: z.object({ knightXp: count, battleXp: count, level: z.number().int().min(1), skills: z.array(z.string()) }),
   progress: z.object({
     subjects: z.object(Object.fromEntries(SUBJECTS.map((s) => [s, subject])) as unknown as Record<Subject, z.ZodType<SubjectProgress>>),
@@ -118,6 +120,8 @@ export function parseSave(raw: unknown): SaveData {
       if (n) save.dragon.essence[b] = n;
     }
   }
+  // 名字分開以前的存檔：龍巢那一隻照舊叫原來的名字
+  if (!('pet' in data)) save.pet.name = tidy(save.dragon.name);
   // 心石之前的存檔：當時記住氣息就能換的樣子，全部留給孩子
   if (!('forms' in obj(data.dragon))) save.dragon.forms = looksFor(save).flatMap((l) => (l.id === 'silver' ? [] : [l.id]));
   return save;

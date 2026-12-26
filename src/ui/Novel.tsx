@@ -4,7 +4,8 @@ import type { Flow } from '../engine/retell.ts';
 import type { Subtitle } from '../save/types.ts';
 import { faceOf } from './art.ts';
 import { nameOf, type Script } from './content.ts';
-import { DeskContext, named } from './desk.ts';
+import { named } from '../engine/names.ts';
+import { DeskContext } from './desk.ts';
 import { Face } from './Face.tsx';
 import { Para } from './Retelling.tsx';
 import { Speech, voice, type Spoken } from './voice.ts';
@@ -21,7 +22,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
   /** 整段展開時，往下看到 rest 的第幾格 */ onReach: (i: number) => void;
   onNext: () => void; onBack?: (() => void) | undefined;
 }) {
-  const { on, subtitle } = useContext(Speech), { pace, repace, name } = useContext(DeskContext), whole = pace === 'whole';
+  const { on, subtitle } = useContext(Speech), desk = useContext(DeskContext), { pace, repace } = desk, whole = pace === 'whole';
   const box = useRef<HTMLDivElement>(null), born = useRef(0), touched = useRef(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   /** 看得到最後一句的尾巴 */
   const [low, setLow] = useState(true);
@@ -75,10 +76,12 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
     else onNext();
   };
   const words = (id: string) => {
-    const s = spoken(id), text = named((story.nodes[id] as Flow).text, name);
+    const n = story.nodes[id] as Flow, text = named(n.text, desk);
+    // 孩子的名字全書只印一次，那一格不再用海語印一遍
+    const s = n.en?.includes('{name}') ? null : spoken(id);
     if (veiled(id)) return <button type="button" className="unheard" onClick={() => { if (!whole) return step(); setOpen([...open, id]); }}>先聽聽看。聽完點這裡，看看寫了什麼。</button>;
     const mode: Subtitle = !s ? 'zh' : subtitle === 'listen' ? 'both' : subtitle;
-    return <>{mode !== 'zh' && <span lang="en" className={mode === 'en' ? 'en only' : 'en'}>{s!.en}</span>}{mode !== 'en' && text}</>;
+    return <>{mode !== 'zh' && <span lang="en" className={mode === 'en' ? 'en only' : 'en'}>{named(s!.en, desk)}</span>}{mode !== 'en' && text}</>;
   };
   const band = !whole && !foot;
   return (

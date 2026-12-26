@@ -34,6 +34,7 @@ import { Bag } from './Bag.tsx';
 import { Campfire } from './Campfire.tsx';
 import { BattlePanel } from './BattlePanel.tsx';
 import { heartOf, missedIn, zoneById, talesAt, content, foeById, foundAt, hardQuestions, heartQuestions, foes, homeZone, heardIn, journey, kingdom, places, quests, scriptOf, traceFiles, zoneNamed, FAR, mistOf, zones } from './content.ts';
+import { crestOf } from '../engine/crest.ts';
 import { DeskContext, type Desk } from './desk.ts';
 import { Dictation } from './Dictation.tsx';
 import { journeyHome } from '../../assets/items/checks/consumables.ts';
@@ -315,7 +316,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const walkTo = (to: readonly [number, number]) => { if (!world!.kingdomScene.walkTo(to)) tell('這裡沒有路通往那邊'); };
   useEffect(() => { const to = bound.current; if (free && to && where === 'kingdom') { bound.current = null; walkTo(to); } }, [free, where]);
   useEffect(() => { const id = errand.current; if (free && id) { errand.current = null; world!.zoneScene.guideTo(id, true); } }, [free]);
-  const desk: Desk = { size: save?.settings.text ?? 'medium', resize: (size) => act({ type: 'text', size }), pace: save?.settings.pace ?? 'line', repace: (pace) => act({ type: 'pace', pace }), name: save?.player.name ?? '', sign: (name) => act({ type: 'sign', name }), markOf: (key) => book.current!.save.progress.marks[key], mark: (key, mark) => act({ type: 'bookmark', key, mark }) };
+  const desk: Desk = { size: save?.settings.text ?? 'medium', resize: (size) => act({ type: 'text', size }), pace: save?.settings.pace ?? 'line', repace: (pace) => act({ type: 'pace', pace }), name: save?.player.name ?? '', sign: (name, first) => act({ type: 'sign', name, ...(first && { first }) }), dragon: save?.dragon.name ?? '', figure: save?.dragon, callDragon: (name) => act({ type: 'callDragon', name }), markOf: (key) => book.current!.save.progress.marks[key], mark: (key, mark) => act({ type: 'bookmark', key, mark }) };
   const unread = aims?.unread, turnPage = aims?.turn;
   // 一卷讀完，翻到下一卷：對手和文章都跟著難一點。設定裡隨時改得回來
   useEffect(() => { if (free && !unread && turnPage) regrade(turnPage as 3 | 4 | 5 | 6 | 7); }, [free, unread, turnPage]);
@@ -506,7 +507,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         </section>
       )}
       {o?.kind === 'hearts' && save && <Hearts save={save} today={taipeiDate(new Date())} at={o.at} won={o.won} onAt={(at) => setOverlay({ kind: 'hearts', at, won: false })} onEnter={battle.descend} onClose={() => turn('nest')} />}
-      {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} look={o.look} heart={o.heart} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); turn('nest'); }} />}
+      {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} look={o.look} heart={o.heart} crest={save ? crestOf(save) : 'none'} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); turn('nest'); }} />}
       {o?.kind === 'part' && save && <PartEnd part={o.part} sequel={zones.some((z) => !z.home && z.grade === o.part.grade + 1)} next={nextStop(journey(save.player.grade), quests, { ...save.progress, flags: [...save.progress.flags, o.part.flag] }, save.player.grade)?.name} save={save} onClose={(first) => { act({ type: 'flag', flag: o.part.flag }); setOverlay(null); if (first) ready(() => needPacks(zonePacks(homeZone.id)), () => setOverlay({ kind: 'again', script: homeZone.story })); }} />}
       {o?.kind === 'closed' && <section className="sheet low"><h2>{o.zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p><blockquote>{o.zone.closed ?? '前面的路還沒有開。先把手邊的事做完，再回來看看。'}</blockquote>
         <button type="button" className="go" onClick={() => setOverlay(null)}>往回走</button></section>}
