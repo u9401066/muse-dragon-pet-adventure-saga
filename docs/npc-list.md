@@ -4227,6 +4227,11 @@
 - 衣著：草編的寬帽，綠背心
 - 地圖：只在劇情裡說話（先借用 `old-courier`）
 - 外觀：`a loud medieval village head of fifty-eight, long face, bald, thick dark eyebrows, wide straw hat, green vest`
+### 碎皮縫的羊 `scraped-sheep`
+〈羊皮紙坊〉。失名者，碎皮堆站起來變成的；戰鬥圖照圖鑑，說話時要一張頭像。肩高 0.9 公尺。
+- 樣子：胖胖的羊，全身用大小、顏色都不一樣的碎羊皮縫成，針腳歪歪的；復名後皮上浮出淡淡的筆痕，脖子到胸口有一排新的小白皮
+- 脾氣：先是一直把背轉過來叫人刮，後來學會大聲說「不」
+- 外觀：`a plump patchwork sheep sewn from mismatched scraps of old parchment, crooked stitches, faint pen grooves showing across its back, a row of small whiter scraps down its chest, hopeful round eyes`
 ### 趕驢的人 `carter`
 〈羊皮紙坊〉。載舊紙來、載新紙走。五十一歲，男，1.70 公尺。
 - 臉與髮：瘦臉，八字鬍，帽子壓得低低的

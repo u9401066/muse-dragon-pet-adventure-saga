@@ -15,6 +15,7 @@ import m3SixteenYearsLate from './m3-sixteen-years-late.json';
 import m3WalkingGriffin from './m3-walking-griffin.json';
 import m3WhatToWrite from './m3-what-to-write.json';
 import m4SameWord from './m4-same-word.json';
+import m4ScrapedSheep from './m4-scraped-sheep.json';
 import m4TwelveYears from './m4-twelve-years.json';
 import m5AiringDay from './m5-airing-day.json';
 import m5AverageSixteen from './m5-average-sixteen.json';
@@ -237,6 +238,7 @@ export const files: readonly unknown[] = [
   m3WalkingGriffin,
   m3WhatToWrite,
   m4SameWord,
+  m4ScrapedSheep,
   m4TwelveYears,
   m5AiringDay,
   m5AverageSixteen,
