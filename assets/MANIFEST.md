@@ -223,6 +223,24 @@
 | `portraits/sylvie-neutral.webp` | 希爾薇・平靜 | 780x1024 WebP | 287498 | `b9b19b48ec0914d45ee6703e90765e5e1253389fcbc4c97cc64071aefcdaa5f1` | ImageGen、ImageMagick，以 sylvie-ref.jpg 為參考，銀髮藍眼、銀甲緋紅披風、正面半身、透明背景 |
 | `foes/gate-lion-blank.webp` | 石磨鎮戰鬥對手 | 1024x932 WebP | 197070 | `616b440e4bdea674008ff842fa24c5d9f3ef996ffeada7b708f0a239e35e7a01` | ImageGen、ImageMagick，石牛失名與復名、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
 | `foes/paper-kite-blank.webp` | 石磨鎮戰鬥對手 | 1024x1002 WebP | 170064 | `dae826f462c46653b29728bd8788859ab3777a7d9e71c8db2b4c0d7b3d520357` | ImageGen、ImageMagick，石牛失名與復名、門獅與紙鳶，石雕與舊紙墨線交錯、透明背景 |
+| `foes/beam-giant-blank.webp` | 梁柱石巨人失名 | 1024×840 WebP，透明背景 | 100304 | `85e102644d7ddfa5c458a6b228945720797d4c0ab82a0e4af646dcc1bb25c0d2` | ImageGen 原創、ImageMagick 製版。臺灣山區板岩層、礦燈、煤粉與斷梁，復名時肩上的礦燈重亮。 |
+| `foes/beam-giant-charge.webp` | 梁柱石巨人蓄力 | 1024×840 WebP，透明背景 | 105070 | `47cd4dc0e78715f2d45ba667ef935569d6158e04d4f6b831b253a4990e425fc2` | ImageGen 原創、ImageMagick 製版。臺灣山區板岩層、礦燈、煤粉與斷梁，復名時肩上的礦燈重亮。 |
+| `foes/beam-giant-restored.webp` | 梁柱石巨人復名 | 1024×840 WebP，透明背景 | 98292 | `670f5c3d6ff9cb79a00ff702742497b4c8c16151e406411dc67fdb9b3ba31d8a` | ImageGen 原創、ImageMagick 製版。臺灣山區板岩層、礦燈、煤粉與斷梁，復名時肩上的礦燈重亮。 |
+| `foes/lamp-moth-blank.webp` | 船燈蛾失名 | 1024×840 WebP，透明背景 | 125148 | `2b209087e4827e3cdfc3b75be2ca4d7166be2cfdb18f25b7629dda461a0ada9e` | ImageGen 原創、ImageMagick 製版。以臺灣皇蛾的翼形和羽狀觸角為靈感，雙翼有船燈的明暗格紋。 |
+| `foes/lamp-moth-charge.webp` | 船燈蛾蓄力 | 1024×840 WebP，透明背景 | 143474 | `d44d3bf6a5b695a5ea5d22fec9fe52d0a32e75f4d90ca5e52873866d04261646` | ImageGen 原創、ImageMagick 製版。以臺灣皇蛾的翼形和羽狀觸角為靈感，雙翼有船燈的明暗格紋。 |
+| `foes/lamp-moth-restored.webp` | 船燈蛾復名 | 1024×840 WebP，透明背景 | 86402 | `a68cc4eb14941b63b8ee167b4b0c40d93e7e5208b3f3e5236d1cb48074512cbf` | ImageGen 原創、ImageMagick 製版。以臺灣皇蛾的翼形和羽狀觸角為靈感，雙翼有船燈的明暗格紋。 |
+| `foes/scraped-sheep-blank.webp` | 羊皮羊失名 | 1024×840 WebP，透明背景 | 112758 | `dda3b8e9a5aa735ac7fa8b1bb7090fe10292da4b13af8bec36c621306bcf2b7a` | ImageGen 原創、ImageMagick 製版。羊皮紙捲成毛，麻線縫合，復名時耳邊有一朵淡粉小花。 |
+| `foes/scraped-sheep-charge.webp` | 羊皮羊蓄力 | 1024×840 WebP，透明背景 | 109452 | `b14b1cd5ae6019af32c1e6bd50daddba5e9f3ae4d7c885ebc1b2eca6ce3da87a` | ImageGen 原創、ImageMagick 製版。羊皮紙捲成毛，麻線縫合，復名時耳邊有一朵淡粉小花。 |
+| `foes/scraped-sheep-restored.webp` | 羊皮羊復名 | 1024×840 WebP，透明背景 | 106008 | `86c8c242ce6bbea8a959773fee22b2faebb3abf61171c1cea6bd195de076f9f7` | ImageGen 原創、ImageMagick 製版。羊皮紙捲成毛，麻線縫合，復名時耳邊有一朵淡粉小花。 |
+| `foes/river-serpent-blank.webp` | 水蛇失名 | 1024×840 WebP，透明背景 | 85742 | `bb4e03ccbf04b495fcd77534b61859467644fd00459b2ecbc12a47f74d03129e` | ImageGen 原創、ImageMagick 製版。溪魚鱗片的青銅與灰藍水光，蛇身帶著漂流的細沙與卵石。 |
+| `foes/river-serpent-charge.webp` | 水蛇蓄力 | 1024×840 WebP，透明背景 | 92666 | `2df8b03f1fd620337e132d09409bcc79d333d11eae74589feb1c141a09fef65f` | ImageGen 原創、ImageMagick 製版。溪魚鱗片的青銅與灰藍水光，蛇身帶著漂流的細沙與卵石。 |
+| `foes/river-serpent-restored.webp` | 水蛇復名 | 1024×840 WebP，透明背景 | 38864 | `d019cfd85193a30b877e50ed66f41619520599935d4f709e061bc21d6d172a7b` | ImageGen 原創、ImageMagick 製版。溪魚鱗片的青銅與灰藍水光，蛇身帶著漂流的細沙與卵石。 |
+| `foes/waiting-boots-blank.webp` | 牧羊靴失名 | 1024×840 WebP，透明背景 | 91478 | `5eed6a7ae0515d2a8723e3d0008ee349f6ca8b531e0bf116616d6a20975f9c98` | ImageGen 原創、ImageMagick 製版。羊毛翻邊與草繩鞋帶，復名時兩靴並排在編織草墊上。 |
+| `foes/waiting-boots-charge.webp` | 牧羊靴蓄力 | 1024×840 WebP，透明背景 | 95234 | `0968c26be2dc922134aabc89a4ec622487f6b730828f07b5fb9793b0895e303a` | ImageGen 原創、ImageMagick 製版。羊毛翻邊與草繩鞋帶，復名時兩靴並排在編織草墊上。 |
+| `foes/waiting-boots-restored.webp` | 牧羊靴復名 | 1024×840 WebP，透明背景 | 97552 | `58c4638a7b512b1c98950ab81f3243c51e5dc711f3cadad702ac1f35d5cb1ba6` | ImageGen 原創、ImageMagick 製版。羊毛翻邊與草繩鞋帶，復名時兩靴並排在編織草墊上。 |
+| `foes/lost-courier-horse-grey-blank.webp` | 灰白老信使馬失名 | 1024×1024 WebP，透明背景 | 138014 | `12c30d883d6e7aafe5fd0b98646c49488a8f76c6d845e298007743d253d8c7e9` | ImageGen 原創、ImageMagick 製版。沿用信使馬的空白路牌、舊皮鞍和信袋，另繪灰白鬃毛與斑點毛色。 |
+| `foes/lost-courier-horse-grey-charge.webp` | 灰白老信使馬蓄力 | 1024×1024 WebP，透明背景 | 137956 | `76e785e3edfbebe2ead3eb744760b5fcebda5fa51487cf3e362dd9bf95d87521` | ImageGen 原創、ImageMagick 製版。沿用信使馬的空白路牌、舊皮鞍和信袋，另繪灰白鬃毛與斑點毛色。 |
+| `foes/lost-courier-horse-grey-restored.webp` | 灰白老信使馬復名 | 1024×1024 WebP，透明背景 | 129348 | `58b6cc81c1e954532fc65326d49f2215808d646d4560e961cda9b7bf6f886e9c` | ImageGen 原創、ImageMagick 製版。沿用信使馬的空白路牌、舊皮鞍和信袋，另繪灰白鬃毛與斑點毛色。 |
 | `foes/stone-ox-blank.webp` | 石牛失名 | 1024×850 WebP，透明背景 | 75816 | `b1ff1fc44c12f74fd71a79a63390995552e788caa05e86dcc9005971240db643` | ImageGen、ImageMagick，歐洲中古失名者，石牛失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/stone-ox-restored.webp` | 石牛復名 | 1024×850 WebP，透明背景 | 79558 | `bda7564e79ec56325c1ba6940d972530534da13fc380afeb548a9f353b5c8177` | ImageGen、ImageMagick，歐洲中古失名者，石牛復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `battle/millstone-dawn.webp` | 石磨鎮戰鬥背景 | 1600x900 WebP | 380784 | `b272062a436f3378428812b54b2b4267a6c03129278c3fb312b105e6db88783d` | ImageGen、ImageMagick，晨光下的水磨、麥田、糧倉與空曠石板廣場 |
