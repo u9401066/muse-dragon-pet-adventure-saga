@@ -24,7 +24,7 @@ export type GameAction =
   /** 聽寫：id 為「listen:<劇本>/<節點>」 */
   | { type: 'dictate'; id: string; text: string }
   /** 動手題（docs/practice.md）：text 是把作答寫成的文字。只有學科練習會送，一律不給經驗和金幣 */
-  | { type: 'hand'; id: string; text: string }
+  | { type: 'hand'; id: string; text: string; /** 在戰鬥裡作答，和平常的題目一樣有經驗 */ duel?: boolean | undefined }
   | { type: 'win'; foe: string; /** 路上的影子：只長氣息，不算找回名字 */ road?: true | undefined }
   /** 落敗；back 為這一場念回的真名比例，保留三分之一 */
   | { type: 'lose'; foe: string; back: number }
@@ -193,7 +193,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
         // 現出的數學題每次都不同，記下來只會讓存檔一直變大
         if (!action.id.includes('-gen-')) progress.seen[action.id] = times + 1;
         if (times === 0) { if (action.type === 'dictate') gains.berries = 1; else gains.coins = REWARD.answerCoins; }
-        if (action.type === 'hand' || action.type === 'answer' && action.drill) { gains.xp = 0; gains.coins = 0; }
+        if (action.type === 'hand' && !action.duel || action.type === 'answer' && action.drill) { gains.xp = 0; gains.coins = 0; }
         if (missed >= 0) progress.wrongBook.splice(missed, 1);
       } else if (missed < 0) progress.wrongBook.push(action.id);
       break;

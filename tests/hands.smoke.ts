@@ -141,6 +141,8 @@ test('錯題本：答錯會記、看得到題目和答案、下一回會再出�
     expect(parseSave(JSON.parse(JSON.stringify(bad.save))).progress.wrongBook).toEqual([h.id]);
     expect(handRound(m.subject, m.grade, null, bad.save.progress.wrongBook, 10).map((x) => x.id)).toContain(h.id);
     const good = act(bad.save, { type: 'hand', id: h.id, text: h.accept[0]! });
+    // 在戰鬥裡答對，和平常的題目一樣有經驗
+    expect(act(bad.save, { type: 'hand', id: h.id, text: h.accept[0]!, duel: true }).gains.xp).toBeGreaterThan(0);
     expect([good.save.progress.wrongBook, good.save.progress.seen, good.gains.xp, good.gains.coins, good.gains.berries]).toEqual([[], {}, 0, 0, 0]);
     // 動手題不能當選擇題或聽寫送，選擇題也不能當動手題送
     for (const a of [{ type: 'answer', id: h.id, choice: -1 }, { type: 'dictate', id: h.id, text: h.accept[0]! }] as const) expect(act(s, a).save.progress).toEqual(s.progress);

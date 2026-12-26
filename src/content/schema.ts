@@ -447,6 +447,12 @@ export const foeFileSchema = z.object({
       moves: z.object({ attack: z.string().min(1), charge: z.string().min(1), heavy: z.string().min(1) }),
       intro: z.string().min(1),
       restored: z.string().min(1),
+      /** 首領擺出守勢時，要拿讀過的東西給牠看（docs/battle-depth.md）。item 是證據或文件的代號 */
+      proofs: z.array(z.object({
+        stance: z.string().min(1), ask: z.string().min(1),
+        options: z.array(z.object({ item: z.string().min(1), right: z.boolean(), reply: z.string().min(1).max(90) })).length(3)
+          .refine((o) => o.filter((x) => x.right).length === 1, '三樣證據要剛好一樣是對的'),
+      })).max(3).optional(),
     }),
   ),
 });
