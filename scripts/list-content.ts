@@ -33,7 +33,7 @@ export const catalogIndex = (): string => {
     if (!first || z.home) return [];
     return [{ z, acts: [first, ...live.filter((q) => q.zone === z.id && q.thread === 'main').sort((a, b) => a.act! - b.act!)] }];
   });
-  const lamps = towns.filter(({ z }) => towns.filter((o) => o.z.grade === z.grade && o.z.term === z.term).reduce((n, o) => n + o.acts.length, 0) === ACTS)
+  const lamps = towns.filter(({ z }) => towns.filter((o) => o.z.grade === z.grade && o.z.term === z.term).reduce((n, o) => n + o.acts.length, 0) >= ACTS)
     .map(({ z, acts }) => row({ grade: z.grade, zone: z.id, acts: acts.map((a) => ({ id: a.chapterId ?? a.questId, endings: Object.values(a.nodes ?? {}).filter((n) => n.type === 'ending').map((n) => n.endingId) })) })).join('');
   const chapters = stories.map((s) => row({ id: s.chapterId, title: s.title })).join('');
   const quests = live.map((q) => row({ id: q.questId, zone: q.zone, ...(q.thread === 'main' ? { title: q.title } : {}) })).join('');

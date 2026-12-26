@@ -11,14 +11,18 @@
   },
   "cast": {
     "teacher": "老師",
-    "pip": "皮普"
+    "pip": "皮普",
+    "bran": "布蘭",
+    "william": "爸爸",
+    "mona": "媽媽",
+    "lulu": "露露"
   },
   "startNode": "t00",
   "nodes": {
     "t00": {
       "type": "tale",
       "title": "早課",
-      "text": "長明城的早上，是被鐘聲叫醒的。\n\n鐘敲七下，燭匠把街燈一盞一盞吹熄。麵包店推開窗子，香味跑得比風還快。學徒庭的孩子抱著書，踩過溼溼的石板路，一路跑，一路喊：「等等我！」\n\n你也在跑。昨天那一頁還沒有背熟，老師一定會點到你。\n\n每天早上，全城的學徒都要念同一本書。那本書叫做《王國編年史》，真正的那一本收在長明塔裡，比桌子還大，你們念的是抄本。書裡寫著山的名字、河的名字，還有每一座橋是誰蓋的。\n\n老師常說：「有人記得它的名字，它就會好好地在那裡。」\n\n你從來沒有想過，要是名字不見了，會怎麼樣。\n\n鐘聲停了。\n\n平常這個時候，學徒庭裡早就傳出一大群孩子念書的聲音，連塔頂的鴿子都會被吵飛。\n\n今天，一點聲音也沒有。",
+      "text": "這本書是一位大學士寫的。他每寫好一張，就先念給我聽。現在換我念給你聽。書裡寫「我」的地方，我都念成「你」，這樣你才知道要往哪裡走。\n\n長明曆四百二十六年九月一日，早上七點，鐘響了。\n\n你還在被窩裡。你家在東門邊，走到學徒庭要四十分鐘，爸爸媽媽天還沒亮就出門工作，沒有人叫你起床。所以你搬到學徒庭對街的閣樓睡，走下樓梯，過一條街就到了。全班你住得最近，也最常遲到。\n\n你抱著書衝下樓，踩過溼溼的石板路。街的另一頭，有個人舉著長桿子，把街燈一盞一盞吹熄。那是你爸爸。他沒有叫你，只把桿子往學徒庭那邊指了指，意思是：快跑。\n\n那天風很大。跑在你前面的孩子，帽子飛起來，翻過了圍牆。學徒庭門口釘著一張天氣籤，是星塔昨天才送來的：「明日晴，風如常。」\n\n「籤上說風跟平常一樣啊。」那個孩子站在牆底下，很不服氣，「那就是等一下會停。」\n\n他就站在那裡等風停。你沒有空等。昨天要背的那一頁，你只背了一半。\n\n每天早上，全城的學徒都念同一本書，叫做《王國編年史》。真正的那一本收在長明塔裡，比桌子還大，你們念的是抄本，裡面寫著每一座山、每一條河的名字，還有每一座橋是誰蓋的。上個星期，皮普問老師：「背這個要做什麼？」老師拿著粉筆想了半天，最後說：「先背起來再說。」\n\n平常這個時候，三十個人一起念書，聲音大得可以把塔頂的鴿子吵飛。\n\n今天，一點聲音也沒有。",
       "next": "a01",
       "glossary": [
         {
@@ -56,6 +60,12 @@
       "speaker": "teacher",
       "text": "你看看隔壁，再看看後面。三十本全都是白的，不可能每個人都拿錯書。",
       "en": "Look at the other desks. All thirty books are white. You did not take the wrong one.",
+      "next": "a03c"
+    },
+    "a03c": {
+      "type": "narration",
+      "text": "同學們看到書上沒有字，都停下來了。昨天那一頁，他們早就背熟了。只有你還沒背完，所以你還在一個字一個字往下讀。",
+      "en": "The others stop. They know the page by heart. You do not, so you keep reading.",
       "next": "a04"
     },
     "a04": {
@@ -153,8 +163,8 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "我守著這座塔很多年，那顆蛋從來沒有動過。今天早上，牠聽見你念的那句話，就自己把蛋敲開了。你念的是哪一本書？可以讓我看看嗎？",
-      "en": "I watch this tower every day. That egg never moved. May I see your book?",
+      "text": "我守這扇門六年了，從來不知道底下有一顆蛋。今天早上，牠聽見你念的那句話，就自己把蛋敲開了。你念的是哪一本書？可以讓我看看嗎？",
+      "en": "I watch this door every day. I never knew there was an egg. May I see your book?",
       "next": "b06"
     },
     "b06": {
@@ -166,8 +176,8 @@
     "b07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "我只看見白紙。昨天晚上，城外也有人來報信，說路標和招牌上的字都不見了。字不見以後，人也跟著忘記，有人站在自己家門口，卻想不起那條街叫什麼名字。",
-      "en": "I only see white paper. Outside the city, the signs are empty, too. People forget the names of their own streets.",
+      "text": "我只看見白紙。城外的字，這十幾年一直在變淡。路標、招牌、墓碑，一年比一年少。昨天晚上，輪到城裡了。字不見以後，人也跟著忘記。今天早上，有人站在自己家門口，問別人這條街叫什麼。",
+      "en": "I only see white paper. For years, the words outside the city have been going away. Last night, it came here. People forget the names of their own streets.",
       "next": "b08"
     },
     "b08": {
@@ -230,8 +240,312 @@
     "b13": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "對了，我還沒告訴你我的名字，我叫希爾薇。我當騎士這些年，一直都在守門。這一次，我想離開這扇門，陪你走出去。",
-      "en": "My name is Sylvie. I have stood at many doors. This time, I want to walk out with you.",
+      "text": "我叫希爾薇。我當騎士這些年，一直都在守門。這一次，我也想走出去看看。不過要出城，得先問過你的老師，也要問過你家裡的人。",
+      "en": "My name is Sylvie. I have stood at this door for six years. I want to go out, too. But first, we must ask your teacher and your family.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "燭火商鋪門口，爸爸把長桿子靠在牆邊，仰著頭看招牌。他每天吹完街燈，都來這裡領明天的蠟燭。",
+      "en": "Your father stands in front of the candle shop. He comes here every day. Today he only looks up at the sign.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "william",
+      "text": "燭……燭……奇怪，我在這裡進進出出十二年了，後面是什麼，我怎麼會想不起來？",
+      "en": "Can... can... I have come here for twelve years. Why can I not say it?",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "招牌上什麼也沒有，是一塊白白的木板。可是你看得見，上面還有四個很淡很淡的字。",
+      "en": "The sign is a white board to him. But you can still see the words on it.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "choice",
+      "prompt": "爸爸還仰著頭在想。你要怎麼做？",
+      "options": [
+        {
+          "text": "大聲念給他聽：「燭火商鋪！」",
+          "next": "d05"
+        },
+        {
+          "text": "拉拉他的袖子，一個字一個字教他念。",
+          "next": "d05b"
+        }
+      ]
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你才念完，那塊木板就從左邊開始，一筆一筆黑了起來。店裡傳來一聲：「哎呀，是我們的店！」",
+      "en": "You read it out loud. The words turn black, one after another. \"Oh! That is our shop!\" somebody calls.",
+      "next": "d06"
+    },
+    "d05b": {
+      "type": "narration",
+      "text": "你念一個字，爸爸跟著念一個字。念到「鋪」，那塊木板就從左邊開始，一筆一筆黑了起來。",
+      "en": "You read one word. He says it after you. Then the words on the sign turn black, one after another.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "爸爸低下頭看你。他看了看小龍頭上的蛋殼，又看了看希爾薇，最後還是回來看你。",
+      "en": "Your father looks down at you. He looks at the little dragon, and at Sylvie. Then he looks at you again.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "william",
+      "text": "今天早上，我在水井邊問了八個人，八個都說看不到。……你真的看得到？",
+      "en": "I asked eight people at the well. All of them saw nothing. You can really see it?",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "他看得到！我也看得到！可是我不會念，我今天才出生。",
+      "en": "Yes, he can! I can, too! But I cannot read. I was born today.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "william",
+      "text": "好。我先回家跟你媽媽講一聲。這種事，不能讓你自己跟她講。",
+      "en": "All right. I will go home and tell your mother. You should not tell her this alone.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "爸爸把手放在你頭上，放了一下，拿起長桿子走了。平常他都說：「你自己跟她講。」",
+      "en": "He puts a hand on your head. Then he takes his long pole and goes. Most days, he says, \"Tell her yourself.\"",
+      "next": "g01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "老師還坐在三十本白紙前面。小龍跳上講桌，咬了一口粉筆，又吐出來。",
+      "en": "The teacher sits with thirty white books. The dragon jumps on the desk and bites the chalk. It does not like it.",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "三百年沒有人見過龍了。牠吃什麼，該住哪裡，我一樣都不知道，總要有人帶牠出去問清楚。外面的字，也要有人去念。這兩件事，剛好可以一起做。",
+      "en": "Nobody has seen a dragon for three hundred years. Somebody must go and ask about it. And somebody must read the words out there. You can do both.",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "narration",
+      "text": "老師拿出一張派遣單。寫的時候，老師的手有一點抖，寫完也不敢簽名，先拿給你。",
+      "en": "The teacher writes a paper. Then, before signing it, the teacher gives it to you.",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "我自己寫的字，一放下筆就看不清楚了。你念一遍，看看我寫的是不是我想的。",
+      "en": "I cannot see my own words now. Please read it to me. Is it what I wanted to say?",
+      "next": "g05"
+    },
+    "g05": {
+      "type": "passage",
+      "title": "派遣單",
+      "text": "派騎士一名，護送幼龍。\n\n派學徒一名，出門認字。\n\n每天寫功課一頁，寫今天看見什麼、弄錯什麼。\n\n回來要檢查。\n\n長明曆四百二十六年九月一日\n學徒庭",
+      "questions": [
+        {
+          "id": "read-g0-order-001",
+          "level": "retrieve",
+          "prompt": "老師要你每天在功課上寫什麼？",
+          "choices": [
+            "今天看見什麼，還有弄錯什麼。",
+            "今天走了多遠，還有花了多少錢。",
+            "今天打敗了什麼，還有吃了什麼。",
+            "今天背了哪一頁，還有考了幾分。"
+          ],
+          "answer": 0,
+          "explanation": "派遣單上寫著：「每天寫功課一頁，寫今天看見什麼、弄錯什麼。」連弄錯的事也要寫下來。"
+        },
+        {
+          "id": "read-g0-order-002",
+          "level": "infer",
+          "prompt": "這張單子派了誰去做什麼？",
+          "choices": [
+            "騎士護送幼龍，學徒去認字。",
+            "騎士去認字，學徒護送幼龍。",
+            "騎士和學徒都去檢查功課。",
+            "騎士去找國王，學徒留在學徒庭。"
+          ],
+          "answer": 0,
+          "explanation": "第一行派騎士護送幼龍，第二行派學徒出門認字，兩個人的事不一樣。"
+        }
+      ],
+      "next": "g06"
+    },
+    "g06": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "對，就是這樣。最後一句，我再寫大一點。",
+      "en": "Yes, that is right. Let me write the last line bigger.",
+      "next": "g07"
+    },
+    "g07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "希爾薇，妳要去跟誰請假？跟國王嗎？",
+      "en": "Sylvie, who do you ask for a holiday? The king?",
+      "next": "g08"
+    },
+    "g08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "不用請假。騎士的班表都是自己排的，找得到人接班，就可以走。",
+      "en": "I do not need to ask. We knights plan our own days. I only need somebody to take my place.",
+      "next": "g09"
+    },
+    "g09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那國王呢？",
+      "en": "But where is the king?",
+      "next": "g10"
+    },
+    "g10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "什麼國王？",
+      "en": "What king?",
+      "next": "g11"
+    },
+    "g11": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "這裡不是洛恩王國嗎？沒有國王，為什麼叫王國？",
+      "en": "Is this not the Kingdom of Long? If there is no king, why is it a kingdom?",
+      "next": "g12"
+    },
+    "g12": {
+      "type": "narration",
+      "text": "希爾薇看你。你看老師。老師看著手上那支被咬過的粉筆。《王國編年史》你背了三年，沒有背到這一題。",
+      "en": "Sylvie looks at you. You look at the teacher. The teacher looks at the chalk. Nobody knows.",
+      "next": "h01"
+    },
+    "h01": {
+      "type": "narration",
+      "text": "老騎士布蘭坐在路邊吃早餐，把舊盾牌擺平，拿來當桌子。你們問他，這裡為什麼叫做王國。",
+      "en": "Old Bran is having breakfast. His old shield is his table. You ask him why this is a kingdom.",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "一直都這樣叫。……你們還有別的事嗎？蛋要涼了。",
+      "en": "We have always called it that. Is there anything else? My egg is getting cold.",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "narration",
+      "text": "你們都覺得很有道理，就沒有再問。",
+      "en": "That sounds right, so nobody asks again.",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "布蘭，長明塔那扇門，可以請你幫我看著嗎？一個月就好。",
+      "en": "Bran, can you watch the tower door for me? Just for one month.",
+      "next": "h05"
+    },
+    "h05": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "妳守了六年，一天也沒有請人代過班。誰叫妳出門的？",
+      "en": "In six years, you never asked anyone. Who told you to go?",
+      "next": "h06"
+    },
+    "h06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "老師寫了派遣單。……我自己也想去。",
+      "en": "The teacher wrote a paper. And I want to go, too.",
+      "next": "h07"
+    },
+    "h07": {
+      "type": "narration",
+      "text": "她說完，自己也有一點驚訝。布蘭收起盤子，把盾牌翻過來，往塔門的方向走。他左邊的膝蓋不太能彎，走得很慢。",
+      "en": "She looks surprised at her own words. Bran picks up his plate and turns his shield over. His left knee is bad, so he walks slowly.",
+      "next": "h08"
+    },
+    "h08": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "去吧。城門關上以前回來。",
+      "en": "Go. Be back before the gate closes.",
+      "next": "h09"
+    },
+    "h09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "哪一天的城門？",
+      "en": "The gate on which day?",
+      "next": "h10"
+    },
+    "h10": {
+      "type": "line",
+      "speaker": "bran",
+      "expr": "smile",
+      "text": "妳回來的那一天。",
+      "en": "The day you come back.",
+      "next": "k01"
+    },
+    "k01": {
+      "type": "narration",
+      "text": "廚房裡很熱，鍋子的水早就滾了。媽媽背對著你們，沒有放東西進去。妹妹露露坐在桌子底下，正把小龍掉下來的蛋殼藏進口袋。",
+      "en": "The kitchen is hot. The water is ready, but your mother puts nothing in it. Your little sister Lulu is under the table. She puts a piece of the egg in her pocket.",
+      "next": "k02"
+    },
+    "k02": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "不行。他才九歲，襪子脫下來還會自己走掉一隻。",
+      "en": "No. He is nine. He takes off two socks and finds only one.",
+      "next": "k03"
+    },
+    "k03": {
+      "type": "line",
+      "speaker": "william",
+      "text": "他念出了店裡的招牌，我親眼看見的。",
+      "en": "He read the sign of the shop. I saw it myself.",
+      "next": "k04"
+    },
+    "k04": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "我知道他念得出來。我是問，他餓了怎麼辦？他發燒了怎麼辦？",
+      "en": "I know he can read it. But what if he is hungry? What if he is sick?",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "希爾薇會做的事",
+      "text": "沒有人答得出來。\n\n希爾薇一直站在門邊。她的鎧甲太大，廚房太小，她怕碰到東西，兩隻手都貼著身體。\n\n「我可以說我會做的事。」她說，「您聽聽看，夠不夠。」\n\n媽媽沒有回頭，也沒有說不要。\n\n希爾薇就一樣一樣說。她會守夜，可以三天不睡。她會看腳印，會綁傷口，會過河。她認得十一種不能吃的果子。她背過一個大人走過一座橋。下雨的時候，她走在外面那一邊。要是只剩一條毯子，她用不到毯子。她沒有弄丟過任何人。\n\n她每說完一樣，就停下來，等媽媽問。媽媽一樣也沒有問。蠟燭燒掉了一截，露露在桌子底下睡著了。\n\n希爾薇把會的都說完了，站在那裡想，還有沒有漏掉。\n\n「還有一件事，我要先告訴您。」最後她說，「我不會煮飯。」\n\n媽媽回過頭來。\n\n「一樣都不會？」\n\n「我會把東西放進水裡。」希爾薇說，「後來會怎麼樣，每一次都不一定。」\n\n爸爸趕快把臉轉過去看窗戶。媽媽看著她，看著看著，自己先笑出來。她拿了一張小凳子給希爾薇，又拿給她一把菜刀。\n\n「過來。」媽媽說，「我教妳一鍋。會一鍋，就餓不死。」\n\n那天晚上，全長明城最會守門的騎士，坐在你家廚房的小凳子上切洋蔥。蘿蔔切厚一點，馬鈴薯切薄一點，這樣才會一起熟。鹽最後放。希爾薇一邊流眼淚，一邊很認真地問：「最後，是第幾分鐘？」\n\n那鍋湯，你後來又喝了好多年，每一次都是同一鍋。",
+      "next": "k05"
+    },
+    "k05": {
+      "type": "narration",
+      "text": "第二天，天還沒亮，媽媽把你的襪子一雙一雙縫在一起，叫你要穿的時候再剪開。爸爸給你六枝蠟燭，每一枝都用指甲劃了一道線。",
+      "en": "The next morning, your mother ties your socks in pairs. Your father gives you six candles. There is a line on each one.",
+      "next": "k06"
+    },
+    "k06": {
+      "type": "line",
+      "speaker": "william",
+      "text": "晚上寫功課，燒到這條線，就要去睡覺。燒過頭了，我會知道。",
+      "en": "Do your homework by this light. When it burns down to the line, go to bed. If you do not, I will know.",
       "next": "c01"
     },
     "c01": {
@@ -260,8 +574,8 @@
     "c05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "寫這兩張紙的人，一定也遇到了麻煩，兩個地方我們都會去。你先挑讀起來比較順的那一張，我們就從那裡開始。",
-      "en": "Both places are waiting. Pick the one you can read well. We will start there.",
+      "text": "寫這兩張紙的人，一定也遇到了麻煩，兩個地方我們都會去。你先挑讀起來比較順的那一張，我們去問清楚字為什麼會不見，問完就回家。",
+      "en": "Both places are waiting. Pick the one you can read well. We will ask why the words are gone. Then we will come home.",
       "next": "c06"
     },
     "c06": {
@@ -295,20 +609,39 @@
       "speaker": "sylvie",
       "text": "好，那我們就往河邊走。另一張我幫你收著，哪天想換一條路，再跟我說。",
       "en": "Good. We will follow the river. I will keep the other paper for you.",
-      "next": "e01"
+      "next": "k07"
     },
     "c07b": {
       "type": "line",
       "speaker": "sylvie",
       "text": "好，那我們就往山上走。另一張我幫你收著，哪天想換一條路，再跟我說。",
       "en": "Good. We will take the mountain road. I will keep the other paper for you.",
+      "next": "k07"
+    },
+    "k07": {
+      "type": "narration",
+      "text": "你們走出東門，走了好遠，你回頭看。天已經亮了，東門的最後一盞街燈還沒有吹熄，爸爸拿著長桿子站在底下。",
+      "en": "You walk out of the city. After a long way, you look back. It is day now, but the last light is still on. Your father stands under it.",
+      "next": "k08"
+    },
+    "k08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你爸爸忘記吹燈了。",
+      "en": "Your father forgot the light.",
+      "next": "k09"
+    },
+    "k09": {
+      "type": "narration",
+      "text": "他每天吹燈，吹了十二年，從來沒有忘記過。",
+      "en": "He has done it every day for twelve years. He has never forgotten.",
       "next": "e01"
     },
     "e01": {
       "type": "ending",
       "endingId": "first-page",
       "title": "你和希爾薇、小龍一起出門了",
-      "entry": "早課的時候，全班的書都變成白紙，只有我這一本還有字。皮普說，會不會是大家都拿錯書了？我把最後一行念出來，那一行變得又黑又亮。希爾薇把我的書拿近又拿遠，她看到的也是白紙。字都還在書上，要有人念才行。所以我們帶著小龍出門了。",
+      "entry": "早課的時候，全班的書都變成白紙。別人都背熟了，只有我還在念，念到最後一行，就念醒了一條龍。老師派我出門認字，希爾薇找布蘭幫她看門，只說好一個月。媽媽本來不答應，希爾薇說她不會煮飯，媽媽就笑了，還教她煮湯。小龍問國王在哪裡，沒有一個人答得出來。",
       "rewards": [
         {
           "kind": "coins",
