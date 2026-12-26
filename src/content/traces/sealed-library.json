@@ -58,6 +58,7 @@
   {"id": "tr-slow-door", "from": "done:q5-sleepy-joe", "ending": "soft-doors", "kind": "prop", "sprite": "detail-notice-new", "name": "慢慢關門的紙", "at": [6, 2], "size": [1, 1], "on": "library", "talk": ["大門上貼著一張紙：“PLEASE CLOSE THE DOOR SLOWLY.” 四個角各有一個紫色的手指印。"], "art": "paper-pinned：一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字（1×1 格）"},
   {"id": "tr-second-lamp", "from": "done:q5-sleepy-joe", "ending": "two-lamps-at-night", "kind": "prop", "sprite": "detail-lamp-stand", "name": "第二盞提燈", "at": [3, 8], "size": [1, 1], "room": "library-hall", "on": "visitor-book", "talk": ["簿子旁邊放著兩盞提燈，一盞很舊，一盞很小。小的那盞，提把上沾著紫色。"], "art": null},
   {"id": "tr-one-spoon", "from": "done:m5-three-spoons", "kind": "prop", "sprite": "detail-ladle-board", "name": "一匙有多少", "at": [9, 8], "size": [1, 1], "room": "library-hall", "on": "wash-basin", "talk": ["洗手盆旁邊掛著一塊板子，畫著一個湯匙、一個碗，底下寫著：「抄藥方以前，先看一看。」小孩子最喜歡拿湯匙把碗裡的水舀光，數數看要舀幾次。"], "art": null},
-  {"id": "tr-warm-pie", "from": "done:m5-three-hundred", "kind": "prop", "sprite": "detail-basket", "name": "包著毛巾的派籃", "at": [14, 11], "size": [1, 1], "on": "well", "talk": ["井邊放著一個籃子，用厚毛巾包得緊緊的，裡面是漢娜剛烤好的派。籃子上綁著一張紙條：「先吃，再抄。」"], "art": null}
+  {"id": "tr-warm-pie", "from": "done:m5-three-hundred", "kind": "prop", "sprite": "detail-basket", "name": "包著毛巾的派籃", "at": [14, 11], "size": [1, 1], "on": "well", "talk": ["井邊放著一個籃子，用厚毛巾包得緊緊的，裡面是漢娜剛烤好的派。籃子上綁著一張紙條：「先吃，再抄。」"], "art": null},
+  {"id": "tr-monthly-look", "from": "done:m5-seventeen-slips", "kind": "prop", "sprite": "detail-notice", "name": "每個月打開一次", "at": [2, 1], "size": [1, 1], "room": "scriptorium", "talk": ["牆上釘著一張新的小紙：「待查的櫃子，每個月一號打開來看。看的人簽名。」第一格簽的是諾拉，第二格是康納，第三格是一個鵝掌印。"], "art": null}
  ]
 }
