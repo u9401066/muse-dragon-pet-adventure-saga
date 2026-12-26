@@ -232,7 +232,7 @@
           ]
         },
         {
-          "text": "「大家等到九月底，好不好？還有五天。」",
+          "text": "「大家等到九月底，好不好？還有四天。」",
           "next": "b08b",
           "effects": [
             {
@@ -251,8 +251,8 @@
     },
     "b08b": {
       "type": "narration",
-      "text": "有人說五天太久，有人問，要是過了五天還是沒有回來呢？你也不知道。你說，那就再想。巴力嘆了一口氣，說你跟葛蘭大人越來越像了，什麼都要等。羅倫看著你，眼睛亮了一下。",
-      "en": "Some say five days is too long. \"And if it does not come back?\" they ask. You do not know. Lorren looks at you, and his eyes are brighter.",
+      "text": "有人說四天太久，有人問，要是過了四天還是沒有回來呢？你也不知道。你說，那就再想。巴力嘆了一口氣，說你跟葛蘭大人越來越像了，什麼都要等。羅倫看著你，眼睛亮了一下。",
+      "en": "Some say four days is too long. \"And if it does not come back?\" they ask. You do not know. Lorren looks at you, and his eyes are brighter.",
       "next": "b09"
     },
     "b09": {
