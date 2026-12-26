@@ -3,7 +3,7 @@ import type { Quest, Zone, ZoneObject } from '../content/schema.ts';
 import { objectsOf, present } from '../engine/map.ts';
 import { activeTraces, leaveTraces, kingdomShare, shareOf, stageOf } from '../engine/trace.ts';
 import { questZones } from '../content/catalog.ts';
-import { actOf, beatOf, closedTo, tooEarly, dress, nextStop, onOffer, partsDone, stateOf, trackedOf } from '../engine/quest.ts';
+import { actOf, beatOf, closedTo, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, trackedOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
 import { chapterTitle, journey, quests, traceFiles, zoneById, zones } from './content.ts';
 import type { Pin } from './world/ZoneScene.ts';
@@ -31,20 +31,22 @@ export const townOf = (z: Zone, p: Progress) => {
   const stage = stageOf(file, file.by === 'kingdom' ? kingdomShare(MAIN(), p) : shareOf(z, TOWN_QUESTS, p));
   return { stage, text: file.stages[stage]!.text, traces: activeTraces(file, p, stage) };
 };
+/** 後來補寫、不擋路的主線：當成可以補看的一件事 */
+const late = (q: Quest, p: Progress): boolean => q.thread === 'main' && passed(q.questId, quests, zones, p);
 export const completedOf = (p: Progress) => Object.keys(p.story).filter((id) => p.story[id]?.ending);
 
 export function aimsOf(save: SaveData, zone: Zone) {
   const { progress: p, player: { grade } } = save;
   const told = p.story[zone.story] ?? { beat: 0, at: null, ending: null }, goal = zone.beats[told.beat];
   // 第一幕走完之後，接著演的那一幕
-  const act2 = goal ? undefined : actOf(quests, zone.id, p), scene = act2 && beatOf(act2, p);
+  const act2 = goal ? undefined : actOf(quests, zone.id, p, zones), scene = act2 && beatOf(act2, p);
   const local = onOffer(quests, p).filter((q) => q.zone === zone.id).map((q) => ({ q, state: stateOf(q, p), beat: beatOf(q, p) }));
   /** 還埋在地下的目標不標出來，讓幼龍去聞 */
   const hidden = (id: string) => !p.opened.includes(`${zone.id}/${id}`) && objectsOf(viewOf(zone, p)).some((e) => e.id === id && e.buried);
   const pins: Pin[] = [
     ...(goal ? [{ id: goal.object, kind: 'main' as const, shy: !!goal.trail || hidden(goal.object) }] : []),
     ...local.flatMap(({ q, state, beat }): Pin[] => (beat && (state === 'taken' || state === 'open')
-      ? [{ id: beat.object, kind: q.thread === 'main' ? 'main' : state, shy: (state === 'taken' || q.thread === 'main') && (!!beat.trail || hidden(beat.object)) }] : []))];
+      ? [{ id: beat.object, kind: q.thread === 'main' && !late(q, p) ? 'main' : state, shy: (state === 'taken' || q.thread === 'main') && (!!beat.trail || hidden(beat.object)) }] : []))];
   const following = trackedOf(quests, p), followed = following?.zone === zone.id ? beatOf(following, p) : undefined;
   /** 正在循的線索：跟著的任務優先 */
   const trail = followed?.trail ?? goal?.trail ?? scene?.trail ?? local.find((l) => l.state === 'taken' && l.beat?.trail)?.beat?.trail ?? null;
@@ -58,6 +60,8 @@ export function aimsOf(save: SaveData, zone: Zone) {
     /** 這裡沒有要做的事時，說清楚下一站 */
     onward: following ? `〈${following.title}〉還在${zoneById(following.zone).name}等你` : heading && heading.id !== zone.id ? `接下來去${heading.name}，按「離開」上路` : waiting ? `還有 ${waiting} 個人想找你幫忙` : '可以四處走走，或回到大地圖',
     /** 走完的最後一部，以及還沒看過的結尾頁 */
+    /** 該翻到第幾卷；不用動就沒有 */
+    turn: turnTo(journey(grade), p, grade),
     ended: parts.at(-1), unread: parts.find((x) => !p.flags.includes(x.flag)),
   };
 }
@@ -69,27 +73,27 @@ export const wayTo = (a: Aims, dir: string | undefined) => a.heading && `往${di
 export interface Task { id: string; title: string; zone: string; place: string; /** 委託人；主線沒有 */ giver?: string; note?: string; /** 接下來要做什麼 */ next?: string; step: number; steps: number; /** 可以直接帶過去的物件；要自己找的不給 */ object?: string }
 const taskOf = (q: Quest, p: Progress): Task => {
   const b = beatOf(q, p), z = zoneById(q.zone), buried = b && objectsOf(viewOf(z, p)).some((o) => o.id === b.object && o.buried && !p.opened.includes(`${z.id}/${o.id}`));
-  return { id: q.questId, title: q.title, zone: z.id, place: z.name, ...(q.thread === 'main' ? {} : { giver: q.giver }), note: q.note, ...(b ? { next: b.objective } : {}), step: p.story[q.questId]?.beat ?? 0, steps: q.beats.length, ...(b && !b.trail && !buried ? { object: b.object } : {}) };
+  return { id: q.questId, title: late(q, p) ? `補看：${q.title}` : q.title, zone: z.id, place: z.name, ...(q.thread === 'main' ? {} : { giver: q.giver }), note: q.note, ...(b ? { next: b.objective } : {}), step: p.story[q.questId]?.beat ?? 0, steps: q.beats.length, ...(b && !b.trail && !buried ? { object: b.object } : {}) };
 };
 const actTask = (z: Zone, p: Progress): Task | undefined => {
   const s = p.story[z.story];
-  if (s?.ending) { const q = actOf(quests, z.id, p); return q && taskOf(q, p); }
+  if (s?.ending) { const q = actOf(quests, z.id, p, zones); return q && taskOf(q, p); }
   const step = s?.beat ?? 0, b = z.beats[step];
   return { id: z.story, title: chapterTitle(z.story), zone: z.id, place: z.name, ...(b ? { next: b.objective } : {}), step, steps: z.beats.length, ...(b && !b.trail ? { object: b.object } : {}) };
 };
 /** 手札「任務」頁：跟著哪一件、主線、答應過的、可以接的、做完的，各自分開 */
 export function boardOf(save: SaveData, here: string) {
-  const { progress: p, player: { grade } } = save, route = journey(grade), side = quests.filter((q) => q.thread !== 'main');
+  const { progress: p, player: { grade } } = save, route = journey(grade), side = quests.filter((q) => q.thread !== 'main' || late(q, p));
   const near = <T extends { zone: string }>(list: T[]) => [...list.filter((t) => t.zone === here), ...list.filter((t) => t.zone !== here)];
   const heading = nextStop(route, quests, p, grade), main = heading && actTask(heading, p), begun = (z: Zone) => !!p.story[z.story];
   const taken = near(side.filter((q) => stateOf(q, p) === 'taken').map((q) => taskOf(q, p))), following = trackedOf(quests, p)?.questId;
   // 只列去過的地方；還沒接的事不說內容，留給那個人自己開口
-  const open = near(onOffer(quests, p).filter((q) => q.thread !== 'main' && stateOf(q, p) === 'open' && (q.zone === here || begun(zoneById(q.zone)))).map((q) => taskOf(q, p)));
+  const open = near(onOffer(quests, p).filter((q) => (q.thread !== 'main' || late(q, p)) && stateOf(q, p) === 'open' && (q.zone === here || begun(zoneById(q.zone)))).map((q) => taskOf(q, p)));
   return {
     now: taken.find((t) => t.id === following) ?? main, main, following, taken: taken.filter((t) => t.id !== following), open,
     /** 走到一半、不是下一站的主線 */
     halfway: route.filter((z) => z.id !== heading?.id && begun(z)).flatMap((z) => { const t = actTask(z, p); return t ? [t] : []; }),
-    ahead: route.filter((z) => z.id !== heading?.id && !begun(z)).map((z) => ({ id: z.id, name: z.name, shut: closedTo(z, p) ? (!tooEarly(z, p) ? '還要先去別的地方' : z.term === 'summer' ? '夏天才走得到' : '雪融化了才走得到') : '' })),
+    ahead: route.filter((z) => z.id !== heading?.id && !begun(z) && !sealed(z, p)).map((z) => ({ id: z.id, name: z.name, shut: closedTo(z, p) ? (!tooEarly(z, p) ? '還要先去別的地方' : z.term === 'summer' ? '夏天才走得到' : '雪融化了才走得到') : '' })),
     done: zones.flatMap((z) => {
       const ids = [...(p.story[z.story]?.ending ? [z.story] : []), ...quests.filter((q) => q.zone === z.id && stateOf(q, p) === 'done').sort((a, b) => Number(b.thread === 'main') - Number(a.thread === 'main')).map((q) => q.questId)];
       return ids.length ? [{ zone: z.id, name: z.name, ids, side: TOWN_QUESTS.filter((q) => !q.main && ids.includes(q.questId)).length, all: TOWN_QUESTS.filter((q) => q.zone === z.id && !q.main).length }] : [];

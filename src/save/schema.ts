@@ -97,7 +97,9 @@ export function parseSave(raw: unknown): SaveData {
   if (data.version === 1) data = toV2(data);
   if (data.version === 2) data = toV3(data);
   const save = saveSchema.parse(data);
-  // 舊檔只有累計盞數，不可在切換年級後把同一批燈再送一次。
+  // 結尾頁從前不分卷：記成讀的那一卷
+  save.progress.flags = [...new Set(save.progress.flags.map((f) => (/^part-(one|two|three)-read$/.test(f) ? `${f}-${save.player.grade >= 5 ? 5 : 3}` : f)))];
+  // 舊檔只有累計盞數
   if (!('lampBase' in obj(data.progress)) && save.progress.lighthouses > 0)
     save.progress.lampBase = { grade: save.player.grade, count: Math.min(5, save.progress.lighthouses) };
   save.progress.lighthouses = lightsOf(save);

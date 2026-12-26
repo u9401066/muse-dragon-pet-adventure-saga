@@ -459,6 +459,306 @@
         "heavy": "斷橋橫掃"
       },
       "friend": "守橋石巨人"
+    },
+    {
+      "id": "beam-giant",
+      "name": "忘了自己是梁的石巨人",
+      "kind": "stone",
+      "level": 4,
+      "hp": 145,
+      "power": 18,
+      "intro": "牠是礦坑裡最老的一根石柱，撐了幾百年，從來沒看過外面。有一天牠忘了自己是柱子，站起來就走，頭頂的山跟著往下沉。",
+      "restored": "石巨人走回坑道，慢慢把肩膀頂上去，頭頂不再掉沙子了。牠肩上那盞礦燈亮了起來。",
+      "height": 2.8,
+      "lift": 0,
+      "inscription": "撐住這裡燈就不滅",
+      "period": 4,
+      "moves": {
+        "attack": "石拳敲地",
+        "charge": "頂住坑頂",
+        "heavy": "落石如雨"
+      },
+      "friend": "石柱巨人"
+    },
+    {
+      "id": "lamp-moth",
+      "name": "追著舊燈的船燈蛾",
+      "kind": "sea",
+      "level": 4,
+      "hp": 120,
+      "power": 19,
+      "intro": "牠的翅膀一格亮、一格暗，記得每一種燈語，只忘了哪一種是「平安」。牠想靠近一點看清楚，結果把燈光擋掉了一半。",
+      "restored": "大蛾停在燈座旁邊，翅膀上的格子一格一格亮起來，三長，兩短。遠遠的海上，有一盞燈照樣回了牠。",
+      "height": 1.3,
+      "lift": 1.4,
+      "inscription": "三長兩短平安入港",
+      "period": 3,
+      "moves": {
+        "attack": "鱗粉拂面",
+        "charge": "翅紋閃爍",
+        "heavy": "撲燈狂舞"
+      },
+      "friend": "船燈蛾"
+    },
+    {
+      "id": "scraped-sheep",
+      "name": "被刮乾淨的羊皮羊",
+      "kind": "paper",
+      "level": 4,
+      "hp": 130,
+      "power": 16,
+      "intro": "牠是用刮過的羊皮紙縫起來的，每被刮一次就忘掉一件事。牠一直把背湊過來，請人再刮一次，因為牠記得刮完大家都說牠好白。",
+      "restored": "羊的背上浮出淡淡的舊筆痕，一層疊著一層。牠轉頭看了很久，這次沒有再叫人來刮。",
+      "height": 0.9,
+      "lift": 0,
+      "inscription": "刮去舊字還留筆痕",
+      "period": 4,
+      "moves": {
+        "attack": "軟綿頂撞",
+        "charge": "氣鼓鼓",
+        "heavy": "滾成一團"
+      },
+      "friend": "羊皮羊"
+    },
+    {
+      "id": "river-serpent",
+      "name": "找不到河的水蛇",
+      "kind": "wild",
+      "level": 4,
+      "hp": 150,
+      "power": 17,
+      "intro": "河搬了家，沒有人告訴牠。牠還在乾掉的河床上來回游，游得很有禮貌，看見誰就問：「請問，水在哪裡？」",
+      "restored": "水蛇順著石頭底下的水聲，找到了新的河道。牠潛進水裡，只露出頭，向你們點了一下。",
+      "height": 2.4,
+      "lift": 0.3,
+      "inscription": "河往哪走我往哪游",
+      "period": 5,
+      "moves": {
+        "attack": "水尾掃擊",
+        "charge": "盤身蓄流",
+        "heavy": "乾河起浪"
+      },
+      "friend": "水蛇"
+    },
+    {
+      "id": "waiting-boots",
+      "name": "等人來穿的一雙靴子",
+      "kind": "relic",
+      "level": 4,
+      "hp": 118,
+      "power": 17,
+      "intro": "牧場門口總是多放一雙靴子，給走散的人穿。等了十五年沒有人來，靴子急了，自己出門去找腳。",
+      "restored": "靴子並排站回門口的草墊上，鞋帶綁得好好的。誰要過河，隨時可以穿走。",
+      "height": 0.6,
+      "lift": 0,
+      "inscription": "留一雙給過河的人",
+      "period": 3,
+      "moves": {
+        "attack": "靴尖踢擊",
+        "charge": "原地踏步",
+        "heavy": "急急趕路"
+      },
+      "friend": "門口的靴子"
+    },
+    {
+      "id": "scale-sentinel",
+      "name": "兩邊都不肯放的天平衛士",
+      "kind": "stone",
+      "level": 6,
+      "hp": 155,
+      "power": 19,
+      "intro": "牠量過全國每一袋麥子，從來沒有算錯。可是今天有人把一個孩子放上秤盤，牠不知道另一邊要放什麼，兩隻手都不敢放下來。",
+      "restored": "衛士把兩個秤盤都放到地上。一隻麻雀飛下來，坐進左邊那一盤，牠一動也不動，怕把牠嚇走。",
+      "height": 2.2,
+      "lift": 0,
+      "inscription": "輕重分明先問人命",
+      "period": 4,
+      "moves": {
+        "attack": "秤盤揮擊",
+        "charge": "兩盤齊沉",
+        "heavy": "千斤一落"
+      },
+      "friend": "天平衛士"
+    },
+    {
+      "id": "star-hound",
+      "name": "走錯星座的星犬",
+      "kind": "wild",
+      "level": 6,
+      "hp": 140,
+      "power": 20,
+      "intro": "夜空裡有一條連線斷了，這隻獵犬就掉了下來。牠每天晚上抬頭找自己空出來的位置，找得太急，把山上的路都踩亂了。",
+      "restored": "斷掉的那條線接了起來。星犬坐在塔頂，頭上的天空剛好多了一個星座。",
+      "height": 1.5,
+      "lift": 0,
+      "inscription": "守在北方從不移位",
+      "period": 3,
+      "moves": {
+        "attack": "星牙撲咬",
+        "charge": "仰頭無聲",
+        "heavy": "流星奔躍"
+      },
+      "friend": "星犬"
+    },
+    {
+      "id": "quill-harpy",
+      "name": "只會抄寫的羽筆鷹女",
+      "kind": "paper",
+      "level": 6,
+      "hp": 145,
+      "power": 20,
+      "intro": "她抄過一萬頁，沒有一句是自己寫的。你問她叫什麼名字，她就說：「你叫什麼名字？」你說不對，她也說不對。",
+      "restored": "她收起翅膀，拿出一張乾淨的紙，想了很久，寫下一行。那一行是她今天早上看到的事。",
+      "height": 1.7,
+      "lift": 0.4,
+      "inscription": "我寫我見不只照抄",
+      "period": 3,
+      "moves": {
+        "attack": "羽筆疾刺",
+        "charge": "蘸滿濃墨",
+        "heavy": "萬筆齊落"
+      },
+      "friend": "羽筆鷹女"
+    },
+    {
+      "id": "tide-choir",
+      "name": "錯一拍的潮聲合唱",
+      "kind": "sea",
+      "level": 6,
+      "hp": 155,
+      "power": 19,
+      "intro": "三個人影本來唱同一首歌，有一個慢了半拍，另外兩個不肯等，慢的那個也不肯停。歌越唱越大聲，潮水就一直漲。",
+      "restored": "三個人影圍成一圈，先安靜了一下，再一起開口。這次同一拍，海面跟著平了。",
+      "height": 1.8,
+      "lift": 0,
+      "inscription": "三聲相和潮水自退",
+      "period": 4,
+      "moves": {
+        "attack": "浪聲拍岸",
+        "charge": "三口同吸",
+        "heavy": "滿潮和聲"
+      },
+      "friend": "潮聲合唱"
+    },
+    {
+      "id": "last-footprint",
+      "name": "沒有人的腳印",
+      "kind": "relic",
+      "level": 6,
+      "hp": 140,
+      "power": 20,
+      "intro": "一雙舊軍靴自己在走路，走到路的盡頭就轉身。牠替主人走完了每一步，只剩最後一步，一直不敢踏下去。",
+      "restored": "靴子踏出最後一步，走進了門，並排停在草墊上。從第一個腳印到這裡，一步也沒有少。",
+      "height": 1.7,
+      "lift": 0,
+      "inscription": "走過的路總有人記",
+      "period": 3,
+      "moves": {
+        "attack": "靴尖踢擊",
+        "charge": "來回踱步",
+        "heavy": "急行千里"
+      },
+      "friend": "舊軍靴"
+    },
+    {
+      "id": "pass-latch",
+      "name": "不肯鬆手的門閂",
+      "kind": "relic",
+      "level": 7,
+      "hp": 150,
+      "power": 20,
+      "intro": "有人叫牠擋好，天亮再開。後來沒有人來叫牠開門，牠不知道天亮了沒有，兩頭緊緊抓著門框，抓了十五年。",
+      "restored": "粗木頭上的鐵環一個一個鬆開。牠滑到地上，靠著牆，門第一次從這一邊打開了。",
+      "height": 1.9,
+      "lift": 0,
+      "inscription": "天亮以後請開門吧",
+      "period": 4,
+      "moves": {
+        "attack": "鐵環橫掃",
+        "charge": "兩頭抓緊",
+        "heavy": "整根壓下"
+      },
+      "friend": "梨坡關的門閂"
+    },
+    {
+      "id": "absent-slip",
+      "name": "寫滿從缺的單子",
+      "kind": "paper",
+      "level": 7,
+      "hp": 145,
+      "power": 20,
+      "intro": "看到空格就蓋上「從缺」，是牠每天的工作。蓋到後來，人還站在面前，牠也照蓋不誤，因為格子是空的。",
+      "restored": "牠把大印收進抽屜，留下一格沒有蓋。那一格旁邊放著一枝筆，誰回來了，誰自己寫。",
+      "height": 2.0,
+      "lift": 0,
+      "inscription": "這一格等他自己寫",
+      "period": 3,
+      "moves": {
+        "attack": "單角割風",
+        "charge": "舉起大印",
+        "heavy": "滿天從缺"
+      },
+      "friend": "從缺單子"
+    },
+    {
+      "id": "door-keeper",
+      "name": "不知道自己守著誰的門",
+      "kind": "relic",
+      "level": 7,
+      "hp": 155,
+      "power": 19,
+      "intro": "房子不見了，只剩一扇門站在白裡。牠記得要有人在家才可以開，可是牠想不起來，家裡本來住著誰。",
+      "restored": "門輕輕開了，裡面透出一點燈光。牠想起來了：不管是誰，先請人家進來坐。",
+      "height": 2.2,
+      "lift": 0,
+      "inscription": "燈還亮著請進來坐",
+      "period": 5,
+      "moves": {
+        "attack": "門板拍擊",
+        "charge": "門縫透光",
+        "heavy": "大門敞開"
+      },
+      "friend": "亮著燈的門"
+    },
+    {
+      "id": "nodding-gavel",
+      "name": "只會點頭的木槌",
+      "kind": "relic",
+      "level": 7,
+      "hp": 135,
+      "power": 21,
+      "intro": "誰開口，牠就敲一下，說：「好，通過。」牠怕大家吵架，所以每一句話都不讓人說完。",
+      "restored": "木槌安靜下來，自己躺到桌邊。有人說了很久，牠一次也沒有敲。",
+      "height": 0.8,
+      "lift": 0,
+      "inscription": "有話請你慢慢說完",
+      "period": 3,
+      "moves": {
+        "attack": "連敲三下",
+        "charge": "高高舉起",
+        "heavy": "一槌定案"
+      },
+      "friend": "會議木槌"
+    },
+    {
+      "id": "leaning-wall",
+      "name": "兩家中間那道牆",
+      "kind": "stone",
+      "level": 7,
+      "hp": 160,
+      "power": 18,
+      "intro": "左邊那家說牆歪向右邊，右邊那家說牆歪向左邊。牆聽了三十年，不知道該往哪裡站，乾脆誰走近就往誰身上倒。",
+      "restored": "牆自己挪了三塊磚，站直了。傍晚的時候，兩家人各搬一張椅子，靠在兩邊吹風。",
+      "height": 1.4,
+      "lift": 0,
+      "inscription": "兩家都可以靠著歇",
+      "period": 5,
+      "moves": {
+        "attack": "磚角碰撞",
+        "charge": "越靠越斜",
+        "heavy": "整面倒下"
+      },
+      "friend": "兩家的牆"
     }
   ]
 }
