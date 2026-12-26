@@ -83,6 +83,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-thirty-seventh","zone":"sealed-library","title":"重抄那一夜的信"},
   {"id":"m5-unlit-hill","zone":"thunder-cliff","title":"沒有點火的北山頭"},
   {"id":"m7-beds-and-boats","zone":"greyford","title":"三百一十二人的床位"},
+  {"id":"m7-lamp-log","zone":"greyford","title":"燈手最後一行英文"},
   {"id":"m7-read-doors","zone":"greyford","title":"門上寫了五天的事"},
   {"id":"q3-afraid-of-dark","zone":"crossroads-inn"},
   {"id":"q3-ahoy-downstream","zone":"millstone"},
