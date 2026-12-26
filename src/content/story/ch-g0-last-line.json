@@ -129,26 +129,98 @@
       "speaker": "teacher",
       "text": "聲音是從長明塔底下傳來的，那裡已經三百年沒有人進去過了。孩子，你剛才念了什麼？你那一頁，我怎麼看都是一張白紙，你怎麼還讀得出字來？",
       "en": "It came from the tower. What did you read, child? I cannot see any words on that page.",
+      "next": "b00"
+    },
+    "b00": {
+      "type": "narration",
+      "text": "你一路跑到長明塔。塔門開了一條縫，門前卻沒有人。這扇門不管白天晚上，都有騎士守著，今天騎士不見了。地上有一片銀白色的蛋殼，前面又有一片。蛋殼一路排過去，排進隔壁那座空城堡的大門。",
+      "en": "The tower door is open, but the knight is gone. There is a piece of white eggshell on the ground. Then another, and another. They go into the empty castle.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "你一路跑到長明塔。塔門開了一條縫，門前站著一位騎士，穿著銀色的鎧甲和緋紅的披風，頭髮上繫著一條舊紅緞帶。她一手按著劍，低頭看著自己的腳邊，好像那裡躲著什麼。",
-      "en": "The tower door is open a little. A knight stands there. She has a red cape and an old red ribbon. She is looking down at her feet.",
+      "text": "城堡的大廳很大很大，沒有桌子，沒有地毯，連自己的腳步聲都聽得見。裡面只放了一張很高的椅子。椅子前面站著一位騎士，穿著銀色的鎧甲和緋紅的披風，頭髮上繫著一條舊紅緞帶。她正在對著椅子鞠躬。",
+      "en": "The hall is very big. You can hear your own feet. There is only one thing in it: a very tall chair. A knight with a red cape and an old red ribbon stands there. She bows to the chair. Nobody is on it.",
+      "next": "b01a"
+    },
+    "b01a": {
+      "type": "choice",
+      "prompt": "椅子上沒有人。你要怎麼做？",
+      "options": [
+        {
+          "text": "問她：「妳在向誰鞠躬？」",
+          "next": "b01b"
+        },
+        {
+          "text": "放輕腳步，走近一點看。",
+          "next": "b01c"
+        }
+      ]
+    },
+    "b01b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "……我不知道。我在追一個東西，追到這裡，一看到這張椅子，腰就自己彎下去了。",
+      "en": "I do not know. I ran in here, I saw this chair, and I bowed.",
+      "next": "b01d"
+    },
+    "b01c": {
+      "type": "narration",
+      "text": "騎士聽見你的腳步聲，回過頭來。她看看你，又看看那張空椅子，好像剛剛才發現自己彎著腰。",
+      "en": "The knight hears you and turns around. She looks at the empty chair. She did not know that she was bowing.",
+      "next": "b01d"
+    },
+    "b01d": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "守塔門的騎士，每天早上都要來這裡行禮。我來了六年，一天也沒有少。是向誰行禮，我從來沒有想過。規矩都寫在這本小冊子裡，我找給你看……",
+      "en": "I bow here every morning. I did it for six years. I never asked why. Wait. It is in my little book.",
+      "next": "b01e"
+    },
+    "b01e": {
+      "type": "narration",
+      "text": "她翻開小冊子，手停在半空中。上面的字正在變淡，一行接著一行，快要不見了。她用手掌去蓋，蓋不住。",
+      "en": "She opens the book. The words are going away, line after line. She puts her hand on them. It does not help.",
+      "next": "b01f"
+    },
+    "b01f": {
+      "type": "narration",
+      "text": "你湊過去，搶著念出還看得見的那一行：「第一條，天亮以後，先到大廳行禮。」你一念完，那一行字就黑了回來。",
+      "en": "You read the first line out loud, fast: \"One. In the morning, go to the hall and bow.\" The line turns black again.",
+      "next": "b01g"
+    },
+    "b01g": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "你看得見？……那後面呢？後面有沒有寫，是向誰行禮？",
+      "en": "You can see it? And after that? Does it say who I bow to?",
+      "next": "b01h"
+    },
+    "b01h": {
+      "type": "narration",
+      "text": "你把那一頁從頭看到尾，沒有寫。寫規矩的人大概覺得，這種事大家都知道，不用寫。",
+      "en": "You read the whole page. It does not say. Maybe they thought that everybody knew.",
+      "next": "b01i"
+    },
+    "b01i": {
+      "type": "narration",
+      "text": "「喀、喀、喀。」大廳裡忽然有聲音。椅子上沒有人，椅子底下有東西在動。騎士一步跨到你前面，手按住了劍。",
+      "en": "Crack, crack, crack. Nobody is on the chair. But something is under it! The knight steps in front of you.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "sylvie",
-      "expr": "gentle",
-      "text": "不要用跑的，慢慢走過來。我腳邊有一隻剛出生的小龍，牠很怕生，你會嚇到牠。",
-      "en": "Do not run. Walk slowly. It is more afraid than you are.",
+      "text": "那就是我在追的東西。牠從塔底下衝出來，跑得很快，我沒看清楚。你站在我後面，不要用跑的。",
+      "en": "That is what I ran after. It came from under the tower. Stay behind me. Do not run.",
       "next": "b03"
     },
     "b03": {
       "type": "narration",
-      "text": "披風底下探出一顆小小的頭。小龍身上的鱗片還是溼的，頭頂黏著一片蛋殼。牠看看騎士，又看看你，忽然跌跌撞撞地跑過來，一頭撞在你的膝蓋上。",
-      "en": "A small head comes out from under the cape. It is a baby dragon! There is a piece of egg on its head. It runs to you.",
+      "text": "椅子底下的東西衝了出來，一頭鑽進騎士的披風，又從披風底下探出一顆小小的頭。是一隻小龍！鱗片還是溼的，頭頂黏著一片蛋殼。牠看看騎士，又看看你，忽然跌跌撞撞地跑過來，撞在你的膝蓋上。",
+      "en": "It runs out and hides under her red cape. Then a small head comes out. It is a baby dragon! There is a piece of egg on its head. It runs to you.",
       "next": "b04"
     },
     "b04": {
@@ -163,8 +235,8 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "我守這扇門六年了，從來不知道底下有一顆蛋。今天早上，牠聽見你念的那句話，就自己把蛋敲開了。你念的是哪一本書？可以讓我看看嗎？",
-      "en": "I watch this door every day. I never knew there was an egg. May I see your book?",
+      "text": "我守塔門守了六年，從來不知道底下有一顆蛋。你念的是哪一本書？可以讓我看看嗎？",
+      "en": "I stand at that door every day. I never knew there was an egg. May I see your book?",
       "next": "b06"
     },
     "b06": {
@@ -233,15 +305,15 @@
     },
     "b12": {
       "type": "narration",
-      "text": "希爾薇從自己的披風剪下一角，縫成一件小斗篷，給小龍披上。她又從塔裡拿出一本空白的《旅人手札》送給你，讓你把路上的事記下來。第一頁上已經有人寫了一句話：「錯了，就寫下來。」",
+      "text": "希爾薇從自己的披風剪下一角，縫成一件小斗篷，給小龍披上。她又送你一本空白的《旅人手札》，讓你把路上的事記下來。第一頁上已經有人寫了一句話：「錯了，就寫下來。」",
       "en": "She cuts a piece from her cape and makes a small one for the dragon. Then she gives you a notebook.",
       "next": "b13"
     },
     "b13": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "我叫希爾薇。我當騎士這些年，一直都在守門。這一次，我也想走出去看看。不過要出城，得先問過你的老師，也要問過你家裡的人。",
-      "en": "My name is Sylvie. I have stood at this door for six years. I want to go out, too. But first, we must ask your teacher and your family.",
+      "text": "我叫希爾薇。我一直守在門口，沒有出過城。這一次，我也想走出去看看，問問看有沒有人知道，我每天是在向誰行禮。不過要出城，得先問過你的老師，也要問過你家裡的人。",
+      "en": "My name is Sylvie. I want to go out, too. Maybe somebody knows who I bow to. But first, we must ask your teacher and your family.",
       "next": "d01"
     },
     "d01": {
@@ -423,7 +495,7 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "surprised",
-      "text": "這裡不是洛恩王國嗎？沒有國王，為什麼叫王國？",
+      "text": "這裡不是洛恩王國嗎？大廳裡還有一張那麼高的椅子。沒有國王，為什麼叫王國？",
       "en": "Is this not the Kingdom of Long? If there is no king, why is it a kingdom?",
       "next": "g12"
     },

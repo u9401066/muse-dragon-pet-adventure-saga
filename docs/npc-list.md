@@ -176,13 +176,13 @@
 
 ### 艾妲 `ada`
 
-小布的母親。三十歲，女，1.63 公尺。
+小布的母親。二十八歲，女，1.63 公尺。
 
 - 臉與髮：淺棕長髮編成一條鬆辮，眼神常落在遠處
 - 衣著：灰藍披肩、舊裙，手指上繞著灰毛線
 - 隨身物：紡錘
 - 姿態與脾氣：哼歌哼到一半會停；手會自己做拉繩子的動作
-- 關係：小布；灰渡的倖存者（十六年前十四歲）
+- 關係：小布；灰渡的倖存者（十四年前十四歲）
 - 立繪：neutral、gentle
 - 出場插圖：`q3-three-lines--t01`
 - 外觀：`a soft-spoken spinner woman of thirty, light brown loose braid, grey-blue shawl, grey yarn wound around her fingers, a faraway look`

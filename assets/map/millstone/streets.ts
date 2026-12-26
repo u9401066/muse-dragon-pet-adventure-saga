@@ -16,7 +16,7 @@ const marks: Record<string, Mark[]> = {
     ['grain', 5.68, 21.7, 43], ['grain', 5.08, 21.93, 31], ['grain', 13.5, 5.03, 39],
     ['logs', 1.6, 10.12, 42], ['lily', 9.64, 18.32, 27], ['reed', 10.2, 16.47, 39],
   ],
-  everlight: [['pots', 11.88, 14.1, 36], ['pots', 14.93, 9.34, 33], ['tea', 6.36, 12.74, 42]],
+  everlight: [['pots', 19.88, 28.1, 36], ['pots', 22.93, 23.34, 33], ['tea', 14.36, 26.74, 42]],
   'three-lamps-harbor': [['rope', 10.73, 4.04, 36], ['rope', 16.14, 17.81, 35], ['otter', 13.55, 19.53, 43]],
   'thunder-cliff': [['logs', 7.37, 12.08, 38], ['logs', 4.9, 4.12, 31]],
   'silent-granary': [['roots', 6.59, 17.49, 41], ['logs', 10.68, 19.65, 48]],
@@ -166,7 +166,7 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
   }
   for (const [key,col,row,width] of marks[zone.id]??[]) stamp(key,col*T,row*T,width);
   if (zone.id==='everlight'||zone.id==='sealed-library') {
-    const x=(zone.id==='everlight'?8.5:10)*T, y=(zone.id==='everlight'?10:13)*T;
+    const x=(zone.id==='everlight'?16.5:10)*T, y=(zone.id==='everlight'?24:13)*T;
     g.save();g.translate(x,y);g.scale(1,.69);g.strokeStyle='#78542d90';g.lineWidth=2;
     for(const r of [59,54,43]) {g.beginPath();g.arc(0,0,r,0,Math.PI*2);g.stroke();}
     for(let j=0;j<8;j++) {

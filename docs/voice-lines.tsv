@@ -11,11 +11,20 @@ ch-g0-last-line/a07b.mp3	narrator	You read it out loud. The fire gets a little b
 ch-g0-last-line/a08.mp3	narrator	You read the last line. The words turn black and bright. Then, from deep under the ground, you hear it: crack!
 ch-g0-last-line/a09.mp3	pip	What was that? It sounds like an egg.
 ch-g0-last-line/a10.mp3	teacher	It came from the tower. What did you read, child? I cannot see any words on that page.
-ch-g0-last-line/b01.mp3	narrator	The tower door is open a little. A knight stands there. She has a red cape and an old red ribbon. She is looking down at her feet.
-ch-g0-last-line/b02.mp3	sylvie	Do not run. Walk slowly. It is more afraid than you are.
-ch-g0-last-line/b03.mp3	narrator	A small head comes out from under the cape. It is a baby dragon! There is a piece of egg on its head. It runs to you.
+ch-g0-last-line/b00.mp3	narrator	The tower door is open, but the knight is gone. There is a piece of white eggshell on the ground. Then another, and another. They go into the empty castle.
+ch-g0-last-line/b01.mp3	narrator	The hall is very big. You can hear your own feet. There is only one thing in it: a very tall chair. A knight with a red cape and an old red ribbon stands there. She bows to the chair. Nobody is on it.
+ch-g0-last-line/b01b.mp3	sylvie	I do not know. I ran in here, I saw this chair, and I bowed.
+ch-g0-last-line/b01c.mp3	narrator	The knight hears you and turns around. She looks at the empty chair. She did not know that she was bowing.
+ch-g0-last-line/b01d.mp3	sylvie	I bow here every morning. I did it for six years. I never asked why. Wait. It is in my little book.
+ch-g0-last-line/b01e.mp3	narrator	She opens the book. The words are going away, line after line. She puts her hand on them. It does not help.
+ch-g0-last-line/b01f.mp3	narrator	You read the first line out loud, fast: "One. In the morning, go to the hall and bow." The line turns black again.
+ch-g0-last-line/b01g.mp3	sylvie	You can see it? And after that? Does it say who I bow to?
+ch-g0-last-line/b01h.mp3	narrator	You read the whole page. It does not say. Maybe they thought that everybody knew.
+ch-g0-last-line/b01i.mp3	narrator	Crack, crack, crack. Nobody is on the chair. But something is under it! The knight steps in front of you.
+ch-g0-last-line/b02.mp3	sylvie	That is what I ran after. It came from under the tower. Stay behind me. Do not run.
+ch-g0-last-line/b03.mp3	narrator	It runs out and hides under her red cape. Then a small head comes out. It is a baby dragon! There is a piece of egg on its head. It runs to you.
 ch-g0-last-line/b04.mp3	dragon	It is you! You woke me up!
-ch-g0-last-line/b05.mp3	sylvie	I watch this door every day. I never knew there was an egg. May I see your book?
+ch-g0-last-line/b05.mp3	sylvie	I stand at that door every day. I never knew there was an egg. May I see your book?
 ch-g0-last-line/b06.mp3	narrator	You show her the last line. She looks at it for a long time. Then she shakes her head.
 ch-g0-last-line/b07.mp3	sylvie	I only see white paper. For years, the words outside the city have been going away. Last night, it came here. People forget the names of their own streets.
 ch-g0-last-line/b08.mp3	dragon	I can see the words, too. But I cannot read yet.
@@ -24,7 +33,7 @@ ch-g0-last-line/b09.mp3	sylvie	Old books tell of people like you. They can read 
 ch-g0-last-line/b11a.mp3	sylvie	Then we will learn on the way. I will walk slowly.
 ch-g0-last-line/b11b.mp3	sylvie	When it shakes that egg off its head, we will go.
 ch-g0-last-line/b12.mp3	narrator	She cuts a piece from her cape and makes a small one for the dragon. Then she gives you a notebook.
-ch-g0-last-line/b13.mp3	sylvie	My name is Sylvie. I have stood at this door for six years. I want to go out, too. But first, we must ask your teacher and your family.
+ch-g0-last-line/b13.mp3	sylvie	My name is Sylvie. I want to go out, too. Maybe somebody knows who I bow to. But first, we must ask your teacher and your family.
 ch-g0-last-line/d01.mp3	narrator	Your father stands in front of the candle shop. He comes here every day. Today he only looks up at the sign.
 ch-g0-last-line/d02.mp3	william	Can... can... I have come here for twelve years. Why can I not say it?
 ch-g0-last-line/d03.mp3	narrator	The sign is a white board to him. But you can still see the words on it.
