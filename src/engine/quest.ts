@@ -23,7 +23,9 @@ export function stateOf(q: Quest, p: Progress): QuestState {
   if (s && (s.beat > 0 || s.at)) return 'taken';
   return (q.needs ?? []).every((f) => has(p, f)) ? 'open' : 'hidden';
 }
-export const beatOf = (q: Quest, p: Progress) => q.beats[p.story[q.questId]?.beat ?? 0];
+export const beatOf = (q: Quest, p: Progress) => stepOf(q.questId, q.beats, p);
+/** 現在走到哪一步；走完的沒有下一步。改版後步數可能變多，舊存檔只記得當時的步數 */
+export function stepOf<T>(id: string, beats: readonly T[], p: Pick<Progress, 'story'>): T | undefined { const s = p.story[id]; return s?.ending ? undefined : beats[s?.beat ?? 0]; }
 
 /** 一個地方同時進行（等人接或已接下）的支線上限。再多，孩子就不知道該先找誰 */
 export const AT_ONCE = 4;

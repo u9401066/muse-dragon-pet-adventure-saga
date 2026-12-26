@@ -4,7 +4,7 @@ import { objectsOf, present } from '../engine/map.ts';
 import { absent } from '../engine/company.ts';
 import { activeTraces, leaveTraces, kingdomShare, shareOf, stageOf } from '../engine/trace.ts';
 import { questZones } from '../content/catalog.ts';
-import { actOf, beatOf, closedTo, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, trackedOf } from '../engine/quest.ts';
+import { actOf, beatOf, closedTo, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, stepOf, trackedOf } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
 import { chapterTitle, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
 import type { Pin } from './world/ZoneScene.ts';
@@ -12,7 +12,7 @@ import type { Pin } from './world/ZoneScene.ts';
 type Progress = SaveData['progress'];
 /** 這個地區現在該擺出來的東西：主線解開前後不同，支線也會添上人和物件 */
 export const viewOf = (z: Zone, p: Progress): Zone => {
-  const offer = onOffer(quests, p), goal = z.beats[p.story[z.story]?.beat ?? 0];
+  const offer = onOffer(quests, p), goal = stepOf(z.story, z.beats, p);
   const busy = new Set([...(goal ? [goal.object] : []), ...offer.filter((q) => q.zone === z.id && stateOf(q, p) !== 'done').flatMap((q) => { const b = beatOf(q, p); return b ? [b.object] : []; })]);
   const shown = leaveTraces(dress(present(z, !!p.story[z.story]?.ending), offer, p), townOf(z, p)?.traces ?? [], busy);
   // 希爾薇離開的那段日子，鎮上也找不到她；正要去找她的那一幕除外
@@ -43,7 +43,7 @@ export const completedOf = (p: Progress) => Object.keys(p.story).filter((id) => 
 
 export function aimsOf(save: SaveData, zone: Zone) {
   const { progress: p, player: { grade } } = save;
-  const told = p.story[zone.story] ?? { beat: 0, at: null, ending: null }, goal = zone.beats[told.beat];
+  const told = p.story[zone.story] ?? { beat: 0, at: null, ending: null }, goal = stepOf(zone.story, zone.beats, p);
   // 第一幕走完之後，接著演的那一幕
   const act2 = goal ? undefined : actOf(quests, zone.id, p, zones), scene = act2 && beatOf(act2, p);
   const local = onOffer(quests, p).filter((q) => q.zone === zone.id).map((q) => ({ q, state: stateOf(q, p), beat: beatOf(q, p) }));

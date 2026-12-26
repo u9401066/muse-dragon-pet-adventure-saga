@@ -3,6 +3,7 @@ import { expect, test } from 'bun:test';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { aimsOf, boardOf } from '../src/ui/aims.ts';
 import { quests, zones } from '../src/ui/content.ts';
+import { beatOf } from '../src/engine/quest.ts';
 import '../src/ui/packs-all.ts';
 
 const at = (beat: number, ending: string | null = null) => ({ beat, at: null, ending, turns: [] });
@@ -32,4 +33,14 @@ test('做完的依地點分，寫得出這裡有幾件委託', () => {
   expect(here.ids).toEqual([town.story, trap.questId]);
   expect(here.side).toBe(1);
   expect(here.all).toBeGreaterThan(here.side);
+});
+test('改版後多了幾步的故事，舊存檔走完的不會又被叫回去做', () => {
+  for (const z of zones) {
+    const save = defaultSave();
+    save.progress.story[z.story] = { beat: 1, at: null, ending: 'z', turns: [] };
+    expect([z.id, aimsOf(save, z).goal]).toEqual([z.id, undefined]);
+  }
+  const long = quests.find((q) => q.beats.length > 2 && !q.needs)!, save = defaultSave();
+  save.progress.story[long.questId] = { beat: 1, at: null, ending: 'z', turns: [] };
+  expect(beatOf(long, save.progress)).toBeUndefined();
 });
