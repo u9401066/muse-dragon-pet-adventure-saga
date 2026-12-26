@@ -1,0 +1,683 @@
+{
+  "questId": "m7-two-sheets",
+  "title": "兩張紙放過一夜",
+  "curriculum": [
+    "國 Ad-IV-1",
+    "國 Bd-IV-1",
+    "英 D-IV-4"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 5,
+  "status": "published",
+  "zone": "everlight-tower",
+  "giver": "賽勒斯",
+  "note": "吵了三天，賽勒斯說不如試一次。他把兩張紙並排放在抄寫房的長桌上，用同一塊石頭壓住。",
+  "needs": [
+    "done:m7-three-days"
+  ],
+  "cast": {
+    "cyrus": "賽勒斯",
+    "linnie": "林妮",
+    "apprentice": "諾拉",
+    "copy-boy": "佩里",
+    "lia": "莉亞",
+    "rose": "蘿絲"
+  },
+  "beats": [
+    {
+      "object": "copy-desk",
+      "at": "a01",
+      "until": "b01",
+      "objective": "抄寫房的長桌上放著兩張紙。看看哪一張寫得比較好"
+    },
+    {
+      "object": "cyrus7",
+      "at": "b01",
+      "until": "c01",
+      "objective": "天亮了。上樓找賽勒斯，跟他一起去把石頭搬開"
+    },
+    {
+      "object": "nora7",
+      "at": "c01",
+      "objective": "賽勒斯把兩張紙都帶走了，他的燈亮了一整夜。去問諾拉他在做什麼"
+    }
+  ],
+  "adds": [
+    {
+      "id": "perry-tower",
+      "kind": "npc",
+      "sprite": "copyist",
+      "name": "佩里",
+      "at": [
+        7,
+        5
+      ],
+      "room": "copy-room",
+      "talk": [
+        "「我抄得很慢。」他說，很高興的樣子，「今天只抄了四行。每一行你都可以問我。」"
+      ],
+      "when": "after"
+    }
+  ],
+  "changes": [
+    {
+      "object": "copy-desk",
+      "talk": [
+        "長桌上並排放著兩個格子，一個寫「聽得懂的」，一個寫「還沒問的」。第二個格子每天早上都滿出來。"
+      ]
+    },
+    {
+      "object": "cyrus7",
+      "talk": [
+        "「四百年的書，慢三個月不算慢。」他說，手上那枝筆沒有停，「你的寬邊，我還是不贊成。你明天再來吵。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "隔天一早，賽勒斯來敲你的門。他說，三天都用嘴巴吵，吵到最後，誰的聲音大就算誰對。不如拿紙來試一次，紙不會大聲。",
+      "en": "Early the next morning Cyrus knocks on your door. \"We have been fighting with our mouths for three days,\" he says. \"Let's try it with paper. Paper can't shout.\"",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "抄寫房在塔的旁邊。賽勒斯二月來的時候，從書塔帶了六個學徒，借了這間屋子，天天在這裡抄他那本新書。他們抄字的聲音沙沙沙的，你們在樓上吵得最兇的時候，也沒有停過。",
+      "en": "The copy room is next to the tower. Cyrus has brought six pupils from the Book Tower, and they work here on his new book every day. Even when you were all shouting upstairs, their pens never stopped.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "長桌子收得乾乾淨淨，上面並排放著兩張紙。兩張一樣大，賽勒斯說，是從同一張大紙上裁下來的，用的是同一瓶墨，早上同一個時候寫完。寫的也是同一件事，石磨鎮冬天數麥子。",
+      "en": "Two papers lie side by side on the long table. They were cut from the same sheet. The ink came from the same bottle. They were written at the same hour, and they tell about the same thing, how Stone Mill Town counts its wheat in winter.",
+      "listen": "bottle",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "左邊這張，是佩里照著我的稿子抄的。右邊這張，是小布寫的。今天晚上，兩張放在一起，用同一塊石頭壓著，明天早上再來看。",
+      "en": "Perry copied the one on the left from my own text. Bu wrote the one on the right. Tonight they'll lie here together, under the same stone. In the morning, we'll look.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你先看左邊那張。字又直又勻，每一個格子的留白都一樣寬，連逗點都胖瘦相同。佩里站在旁邊洗筆，洗得很仔細，眼睛一直偷偷看你。你認得他，去年春天他說，他喜歡書塔，因為這裡不用問。",
+      "en": "You look at the left one first. Every letter is straight and even. Perry is washing his brush, and he keeps looking at you. You remember him. Last spring he said he liked the Book Tower, because nobody had to ask questions there.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "上面寫的是：「四百二十六年冬，石磨鎮民自點倉糧，袋袋過手，與塔籤相驗，得其虛耗之數。」一共三十個字，你對了兩遍，一點也沒有錯。",
+      "en": "The paper is one long sentence in very old and beautiful words. You check it against the text two times. There isn't one mistake in it.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你問佩里，這一句在寫什麼。佩里很有禮貌地想了一下，把筆上的水甩乾，又想了一下。",
+      "en": "You ask Perry what it says. He thinks about it politely. He shakes the water off his brush, and he thinks again.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "text": "我不知道。……可是我抄對了，你可以對。",
+      "en": "I don't know. But I copied it right. You can check.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "他沒有不好意思，他說得很放心。賽勒斯拍了拍他的肩膀，那雙手很輕，你看見佩里站得更直了一點。",
+      "en": "He isn't ashamed of it at all. Cyrus puts a hand on his shoulder, very lightly, and Perry stands a little straighter.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "再來是右邊。小布的那一張不用找，一看就知道。字有大有小，寫到後來愈來愈擠，最後一行往上爬，像要爬到桌子外面去。你趴下來念。",
+      "en": "Then you look at the right one. You would know Bu's writing anywhere. Some of it is big and some is small, and the last line climbs up as if it wanted to get off the table. You put your chin on your arms and read.",
+      "next": "p1"
+    },
+    "p1": {
+      "type": "passage",
+      "title": "小布寫的那一張",
+      "text": "石磨鎮冬天為什麼要自己數麥子。\n\n因為有一年，帳上有三百袋。大家很高興，湯瑪叔叔還念給全鎮聽。我那時候八歲。我去拍袋子，有十五袋的聲音不對，悶悶的。打開來，都黴掉了。帳上有寫，可是不能吃。\n\n所以我們每年十二月初一都自己數。不是用看的，要用手去拍。好的會「叩」，壞的會「噗」。我數的時候，米拉會站在旁邊，再數一次。她數的跟我不一樣，我們就在數一次。\n\n（這一句劃掉了：數完就可以回家。）數完要寫在牆上，寫大一點，讓不會算的人也能來問。寫錯了，旁邊再寫一個對的，不可以擦掉。擦掉的話，別人會以為我們一開始就知道。\n\n我以前以為數麥子是大人的事。大人以為是衡塔的事。衡塔以為我們會說。後來都沒有人說。\n\n今年數出來是四百一十二袋，壞的有三袋。壞的給豬吃了。豬說很好吃。\n\n　　　　　　　　　　　小布，十三歲",
+      "glossary": [
+        {
+          "word": "悶悶的",
+          "meaning": "聲音低低的，像被布包住"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m7-two-sheets-p1-1",
+          "level": "retrieve",
+          "prompt": "小布怎麼知道有十五袋麥子不能吃？",
+          "choices": [
+            "看帳本，發現上面少寫了十五袋",
+            "用手拍袋子，聽出聲音不一樣",
+            "打開每一袋，一袋一袋看顏色",
+            "請衡塔的人來，用秤秤出重量"
+          ],
+          "answer": 1,
+          "explanation": "他寫「我去拍袋子，有十五袋的聲音不對，悶悶的」，再打開來看，才知道壞掉了。帳本上那十五袋是有寫的。"
+        },
+        {
+          "id": "m7-two-sheets-p1-2",
+          "level": "interpret",
+          "prompt": "小布說寫錯不可以擦掉，「擦掉的話，別人會以為我們一開始就知道」。他的理由是什麼？",
+          "choices": [
+            "擦掉會把牆壁弄髒，看起來更不清楚",
+            "寫錯的人應該受罰，不可以把證據弄丟",
+            "讓後來的人看得見，他們是怎麼弄對的",
+            "他的字本來就很醜，擦不擦都是一樣的"
+          ],
+          "answer": 2,
+          "explanation": "一開始不知道、後來才弄對，中間錯過的地方留在旁邊，後面的人才知道哪裡容易出錯。"
+        },
+        {
+          "id": "m7-two-sheets-p1-3",
+          "level": "evaluate",
+          "prompt": "要是你要教別的鎮怎麼數麥子，這張紙上哪一句最用得到？",
+          "choices": [
+            "我那時候八歲",
+            "豬說很好吃",
+            "湯瑪叔叔還念給全鎮聽",
+            "好的會「叩」，壞的會「噗」"
+          ],
+          "answer": 3,
+          "explanation": "其他三句說的是那一年的人和事，換一個地方就不一樣了。好壞的聲音，到哪一個鎮的糧倉都能照著聽。"
+        }
+      ],
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "有兩個字寫錯了。米菈的「菈」，他寫成「拉」。「再」數一次，他寫成「在」數一次。還有一句整個劃掉。你抬起頭，小布站在門口，兩隻手背在後面，耳朵紅紅的。",
+      "en": "Two words are spelled wrong, and one line is crossed out. You look up. Bu is standing in the door with his hands behind his back, and his ears are red.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我劃掉那一句，是因為我寫完才想到，數完不可以馬上回家。上次我先回家，第二天每個人來問我，我都忘記是幾袋了。",
+      "en": "I crossed that out because it's wrong. You can't just go home when you finish. Once I went straight home, and the next day everybody asked me, and I had forgotten how many.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "你問他為什麼豬說很好吃。小布說，因為豬吃完了，又回頭來看他，看了很久。他一面說一面學豬的臉。林妮笑出來，連佩里都笑了，笑完趕快看了賽勒斯一眼。",
+      "en": "You ask him why the pig said it was good. \"It ate everything, and then it looked at me for a long, long time,\" says Bu, and he makes the pig's face. Linnie laughs. Even Perry laughs, and then he looks quickly at Cyrus.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "賽勒斯沒有生氣。他拿起右邊那張紙，看了一遍，再看一遍。他的手伸到桌上去摸筆，又縮回來。你看得出來，那兩個錯字，他忍得好辛苦。",
+      "en": "Cyrus isn't angry. He reads Bu's paper, and then he reads it again. His hand goes to a pen on the table and comes back. You can see how hard it is for him to leave those two mistakes alone.",
+      "listen": "mistakes",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "寫得很有意思。可是十年以後，沒有見過你的人來看，會以為米拉是另一個人。……字差一點，人就換了一個。",
+      "en": "It's very interesting. But in ten years, somebody who never met your friend will read this, and will think she is another person. One small stroke, and she's gone.",
+      "next": "c1"
+    },
+    "c1": {
+      "type": "choice",
+      "prompt": "石頭還沒有壓上去。賽勒斯問你，明天早上，哪一張會留下來？",
+      "options": [
+        {
+          "text": "「左邊那張。一個字也沒有錯。」",
+          "next": "c1a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "bet-clean"
+            }
+          ]
+        },
+        {
+          "text": "「右邊那張。他知道自己在寫什麼。」",
+          "next": "c1b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "bet-messy"
+            }
+          ]
+        }
+      ]
+    },
+    "c1a": {
+      "type": "narration",
+      "text": "你說的是心裡話。你希望小布贏，可是你看過太多寫錯的字，一夜就白掉。賽勒斯看了你一下，他大概沒有想到，你會跟他站在同一邊。",
+      "en": "It's what you really think. You want Bu to win, but you have seen what happens to a page with mistakes in it. Cyrus looks at you. He didn't expect you to be on his side.",
+      "next": "c1a2"
+    },
+    "c1a2": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我也是。……你為什麼不說你希望的那一張？……好，不用回答。你說老實話，這樣試才有用。",
+      "en": "So do I. And you didn't tell me the one you hoped for. Good. You were honest, and that is the only way a test is worth doing.",
+      "next": "a16"
+    },
+    "c1b": {
+      "type": "narration",
+      "text": "賽勒斯問你，為什麼。你說，你在晚梨村看過，抄得最漂亮的那張紙，門不認得。小船名冊寫得歪歪扭扭，門就開了。",
+      "en": "Cyrus asks you why. You tell him what you saw in Late Pear. The most beautiful page did not open the door. The little boat book, with its ugly writing, did.",
+      "next": "c1b2"
+    },
+    "c1b2": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "那是門，這是紙。一次算不得數。……可是你有理由，我記下來。我自己選左邊。",
+      "en": "That was a door, and this is paper. And once doesn't prove anything. But you have a reason, and I'll write it down. I choose the left one.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "他把兩張紙的邊對齊，請你從外面搬一塊石頭進來，不要太重，也不要太輕。那是墊門用的扁石頭，剛好壓住兩張紙的上面，字都露在外面。",
+      "en": "He puts the two papers edge to edge and asks you to bring in a stone, not too heavy and not too light. You find the flat one that holds the door open. It lies across the top of both sheets, and all the words can be seen.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "還有一件事。要是半夜你看見哪一張開始淡，請你不要念出來。你一念，它就黑回來，我就不知道它為什麼淡了。",
+      "en": "One more thing. If you see one of them begin to fade tonight, please don't read it aloud. If you read it, it will come back, and I'll never know why it faded.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "你想了一下，答應他。你發現他把自己可能會輸的那條路也留著，沒有堵起來。小龍說牠今天晚上睡在院子裡，頭放在窗臺上，誰也不准動。",
+      "en": "You think about it, and you promise. He could lose this, and he isn't trying to stop it. The dragon says it will sleep in the yard with its head on the window, so that nobody can touch a thing.",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "半夜你醒過來，睡不著，披了衣服走到院子裡。小龍的頭真的在窗臺上，一隻眼睛睜著。你從牠旁邊往屋子裡看，月光照在長桌子上，兩張紙都還在。",
+      "en": "You wake up in the middle of the night, put on a coat, and go out to the yard. The dragon's head really is on the window, with one eye open. You look past it. The moon is shining on the long table, and both papers are there.",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "narration",
+      "text": "左邊那張的第一個字，已經有一點黃了。你看見了，張開嘴巴，又趕快用手把嘴巴蓋起來。小龍用鼻子頂了你一下，意思是，你答應人家的。",
+      "en": "The first word on the left one has begun to turn yellow. You see it, and your mouth opens. Quickly you put your hand over it. The dragon pushes you with its nose. You promised, it means.",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "narration",
+      "text": "牆邊有人。佩里抱著膝蓋坐在那裡，穿著睡覺的衣服，鞋子也沒有穿。他說他來看一下，一下就好。他看不到裡面，他看得到的是你的臉。",
+      "en": "Somebody is sitting by the wall. It is Perry, in his night clothes, with no shoes on. He only wanted to have a look, he says. He can't see the paper from there. But he can see your face.",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "text": "我的還在嗎？",
+      "en": "Is mine still there?",
+      "next": "c2"
+    },
+    "c2": {
+      "type": "choice",
+      "prompt": "他很有禮貌地等你回答。",
+      "options": [
+        {
+          "text": "「天還沒有亮，現在說不準。」",
+          "next": "a23a"
+        },
+        {
+          "text": "「我答應老師，不可以說。」",
+          "next": "a23b"
+        }
+      ]
+    },
+    "a23a": {
+      "type": "narration",
+      "text": "佩里說，也對。他說他抄的時候一筆也沒有歪，應該不會有事。他說得很小聲，好像在跟那張紙說話。",
+      "en": "\"That's true,\" says Perry. \"I didn't make one mistake, so it should be all right.\" He says it very softly, as if he were talking to the paper.",
+      "next": "a24"
+    },
+    "a23b": {
+      "type": "narration",
+      "text": "佩里想了想，說，那就是不在了。他沒有哭，只把腳縮進衣服底下。過了一下他又說，也可能是在，你是很守規矩的人，兩種你都不會說。",
+      "en": "Perry thinks. \"Then it's not,\" he says. He doesn't cry. He only pulls his feet up under his shirt. \"Or maybe it is,\" he says after a while. \"You keep the rules. You wouldn't tell me, either way.\"",
+      "next": "a24"
+    },
+    "a24": {
+      "type": "narration",
+      "text": "你把自己的襪子脫下來給他穿。你們三個一起坐在牆邊，誰也沒有再提那張紙。佩里說他妹妹今年九歲，學會騎驢了，他沒有看到，是媽媽寫信來說的。",
+      "en": "You take off your socks and give them to him. The three of you sit by the wall, and nobody speaks about the paper again. Perry tells you that his sister is nine and can ride a donkey now. He hasn't seen it. His mother wrote to him.",
+      "next": "a25"
+    },
+    "a25": {
+      "type": "narration",
+      "text": "你問他，那封信他也抄過嗎？他覺得你問得很奇怪，他說，沒有啊，那是寫給我的，我看一次就記得了。",
+      "en": "\"Did you copy that letter, too?\" you ask. He looks at you as if it were a strange question. \"No,\" he says. \"It was for me. I read it once and I knew it.\"",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你後來睡得很不好。天剛有一點亮，你就爬起來了。賽勒斯坐在樓上圓桌旁邊等你，外袍穿得整整齊齊，好像他也早就醒了，只是覺得應該等你一起去。",
+      "en": "You sleep very badly. As soon as there is some light, you get up. Cyrus is waiting at the round table, already dressed. He has been awake for a long time, but he thought he should wait for you.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "石頭底下的兩張紙",
+      "text": "抄寫房的門口已經站了好幾個人。\n\n小布蹲在最前面，他一定是跑來的，兩隻鞋子穿反了。諾拉和林妮站在一起，諾拉在咬手指頭。佩里站在最旁邊，手上拿著洗好的筆。小龍的頭還在窗臺上，睜著眼睛，牠用很小的聲音跟你說，沒有人進來過，只有一隻蜘蛛，牠叫牠走開了。\n\n賽勒斯沒有馬上過去。他站在門口，先把手在衣服上擦乾，才走到桌子旁邊。\n\n你比他先看見。\n\n右邊那張，小布的字還在。黑黑的，擠擠的，最後一行往上爬。米菈的名字還是錯的，「在數一次」也還是錯的，那隻豬還是說很好吃。\n\n左邊那張，從第一個字開始，淡了。\n\n還沒有全白，像茶水那種顏色，一個一個還看得出筆畫，又直又勻。中間的「相驗」兩個字，只剩下一點影子。你看得見每一個字，它們就在那裡，你只要張開嘴巴念，它們就會回來。你把嘴巴閉得很緊，牙齒咬著嘴唇。\n\n賽勒斯看著那張紙。他看不見淡掉的字，在他的眼睛裡，那大概已經是一張白紙了。\n\n「你看得見，是不是？」他問你。\n\n你點點頭。\n\n「先不要念。」他說，「謝謝你。」\n\n他把石頭搬開，拿起左邊那一張，對著窗戶照。他用指頭搓一搓紙角，又把紙湊到鼻子前面聞墨水的味道。然後他拿起右邊那一張，也做了一樣的事，搓一搓，聞一聞。他做得很慢，一樣也沒有漏掉。\n\n「一張紙，算不得數。」他說。\n\n沒有人回答他。小布本來要歡呼的，手都舉起來了，看見賽勒斯的臉，又把手放下去，去抓自己的頭髮。\n\n這時候，旁邊有人說話了。\n\n「對不起。」是佩里。他的臉白得跟那張紙一樣，「老師，對不起。我昨天很專心，我真的很專心，我不知道哪裡弄壞了。我可以再抄一張。」\n\n賽勒斯的手停在半空中。\n\n「你一個字也沒有弄錯。」林妮說，「我對過了。」\n\n「那為什麼？」佩里問。他問完，自己嚇了一跳。\n\n你看過賽勒斯在圓桌上拍桌子，看過他一個人背著書走過整條大街，也看過他嘴裡含著一片梨乾，說不出話來。可是你沒有看過他現在這個樣子。他看著佩里，又好像沒有在看佩里，他看的是更遠的地方，那裡還站著另外一個孩子。\n\n你知道是誰。書塔最高的那間房間，牆上刻著十一個名字，其中有一個叫塔米。塔米後來看不見字了，去跟老師說對不起，說了好多次。\n\n「塔米也是這樣說的。」賽勒斯說，聲音很小，「他跟我說，老師，對不起，我不知道哪裡弄壞了。我那時候叫他不要哭，給他換了一間比較溫暖的房間。」\n\n諾拉不咬手指頭了。\n\n「你昨天寫的時候，」賽勒斯問佩里，「在想什麼？」\n\n「想筆畫。」佩里說，「第一筆，第二筆，第三筆。我想，要抄得跟您的一樣。」\n\n「那句話在說什麼，你有沒有想？」\n\n佩里搖搖頭。他忽然想起什麼，眼睛睜得很大，好像怕被罵，「老師，那個……以前不可以問。」\n\n屋子裡一點聲音也沒有。小龍把頭從窗臺上縮回去一點點。\n\n賽勒斯把兩張紙疊起來，淡的在下面，黑的在上面，夾進自己的本子裡。他走到門口，又走回來，把佩里手上的筆拿走，換了一枝新的給他。\n\n「你沒有做錯什麼。」他說，「晚上吃飽一點，到我那裡來。我們再抄幾次。」\n\n「抄幾次？」佩里問。\n\n「抄到我弄懂為止。」賽勒斯說。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "他走了以後，小布小聲地喊了一聲「贏了」，喊得一點也不像贏了。他走到桌子旁邊，看著空空的桌面，把石頭推過去又推回來。",
+      "en": "When he has gone, Bu says \"I won,\" in a very small voice. It doesn't sound like winning. He goes to the empty table and pushes the stone away and back again.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "那個人抄得那麼好看，都沒有人告訴他裡面有豬。",
+      "en": "He copied it so well. And nobody ever told him there was a pig in it.",
+      "listen": "pig",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "那天下午，你走過賽勒斯的窗子好幾次。窗子關著，簾子也拉上了。蘿絲送湯上去，湯碗放在門口，出來的時候還是滿的。到了晚上，簾子後面的燈亮了，一直沒有熄。",
+      "en": "That afternoon you walk past Cyrus's window again and again. It is shut. Rose leaves a bowl of soup at his door, and later it's still full. When night comes, there is a light behind the curtain, and it does not go out.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你跟小龍坐在院子的大石頭上數。打更的人走過去三次，你們數了三次，燈還是亮的。你問小龍，牠聽得見裡面在說什麼嗎？小龍把耳朵豎起來，聽了一下。",
+      "en": "You and the dragon sit on the big stone in the yard. The night watch goes by three times, and the light is still on. You ask the dragon if it can hear anything.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "有人在問，這一句在說什麼？有人說，我不知道。……問了好多次。後來好像有人在笑。",
+      "en": "Somebody asks, \"What does this line say?\" And somebody says, \"I don't know.\" They have done that a lot of times. And now I think somebody is laughing.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第二天早上，賽勒斯的門還關著。你去抄寫房找諾拉。她坐在桌子前面，下巴撐在手上，眼睛底下黑黑的，嘴角卻是翹起來的。她昨天晚上也在裡面，負責換蠟燭。",
+      "en": "The next morning his door is still closed. You go to find Nora in the copy room. She has dark rings under her eyes, but she's smiling. She was in there all night, too. It was her job to change the candles.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我跟你說，你不要跟老師說是我說的。……其實說了也沒有關係。他自己等一下就要說了。",
+      "en": "I'll tell you, but don't say it came from me. Well, it doesn't really matter. He is going to tell everyone himself.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "諾拉說那天夜裡的事",
+      "text": "老師很會做這種事，諾拉說。他從前走遍全國去對簿子，兩本對不起來，他從來不猜，他一樣一樣換，換到找出來為止。\n\n第一次，他換紙。佩里坐在他旁邊，用另外一種紙，又抄了一張。抄完放在窗臺上，兩個人坐著等。書塔的字本來淡得很慢，可是二月以後，外面的風愈來愈靠近，像這樣三十個字，兩個鐘頭就看得出來。兩個鐘頭以後，諾拉把蠟燭湊過去，第一個字開始發黃了。\n\n老師在本子上寫：紙，沒有關係。\n\n第二次，他換墨，從柴灰做的換成松煙做的，很貴的那一種。佩里又抄一張，兩個鐘頭，又黃了。\n\n老師寫：墨，沒有關係。\n\n第三次，他把佩里換掉。他自己抄。\n\n「老師自己抄的，總不會淡吧？」你說。\n\n諾拉看著自己的手。\n\n「他抄得好漂亮。」她說，「三十個字，連呼吸都沒有。佩里在旁邊看，眼睛都不眨。抄完，老師把筆放下，跟我說，諾拉，妳來看著，我眼睛花了。我就看著。」\n\n她停了一下。\n\n「淡得比較慢。」諾拉說，「可是也淡了。」\n\n老師那時候沒有說話，坐了好久。諾拉以為他睡著了，想去拿毯子。他忽然說，我寫第三個字的時候，在想第四個字怎麼起筆。諾拉說，老師寫字一直都是這樣的啊。他說，對，一直都是這樣。\n\n他又寫了一行在本子上，寫什麼，他用手蓋著，沒有給她看。\n\n那時候已經半夜了。佩里在打瞌睡，頭一點一點的。老師把那句話放在他面前，拿一根筷子，指著第一個字，問他：「四百二十六年冬。這是在說什麼時候？」\n\n佩里嚇醒了。他說，我不知道。\n\n「你幾歲？」\n\n「十二歲。」\n\n「現在四百三十一年。那一年你幾歲？」\n\n佩里扳著手指頭算，算了一下說，七歲。喔，那年冬天很冷！我們家的水缸都結冰了，我妹妹把舌頭黏在上面！\n\n「你妹妹的舌頭後來怎麼樣？」老師問。諾拉說，她發誓，老師真的這樣問。\n\n佩里就說倒溫水，倒了三碗。說完他低頭看紙，忽然叫了一聲。「四百二十六年冬」，那七個字，在他眼前黑回來了，黑得跟剛寫的一樣。\n\n老師把筷子移到下一句。\n\n石磨鎮民，自點倉糧。「自點」是什麼？佩里說，不知道。老師本來要告訴他，嘴巴都張開了，又閉起來。他把小布的那張紙拿出來，推過去。佩里看了，看到叩，看到噗，看到那隻豬，笑得趴在桌上。「就是自己數！」他說，「一袋一袋拍！」\n\n「袋袋過手。」老師說。\n\n「就是要用手拍！」\n\n黑了。一句一句，都黑了。問到「相驗」，佩里說，就是我數一次，旁邊的人再數一次，數不一樣，就再數一次。問到最後一句「得其虛耗之數」，他想了好久，說，就是知道壞掉幾袋。他抬起頭來，臉紅紅的，跟老師說：「老師，這一句寫得好難喔。為什麼不寫壞掉幾袋就好？」\n\n諾拉說到這裡，用手把嘴巴蓋起來。\n\n「你不知道，」她說，「我在書塔這麼多年，沒有人敢跟老師說過這句話。我蠟燭都快拿不住了。」\n\n「老師怎麼說？」\n\n「他把那張紙拿過去，看了很久。」諾拉說，「他說，因為我寫的時候，想的是要寫得好看。」\n\n後來佩里在椅子上睡著了，手裡還抓著那張紙，抓得皺皺的，三十個字全部是黑的。老師把自己的外袍蓋在他身上，叫諾拉也去睡。諾拉說她不睏。她去拿新蠟燭回來的時候，老師不在裡面，他蹲在走廊上，把那本新書攤在地板上，一頁一頁拿燈照。\n\n「他剛才用手蓋住的那一行，我看到了。」諾拉說，「本子就放在桌上，沒有合起來。前面兩行是，紙，沒有關係。墨，沒有關係。」\n\n「第三行呢？」\n\n「人，有關係。」諾拉說。",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "諾拉把那天夜裡的事寫在小紙片上，風一吹，全亂了。幫她照先後排回去。",
+      "items": [
+        "換一種紙，請佩里重抄，字還是淡了",
+        "換一種墨，請佩里重抄，字還是淡了",
+        "換一個人，賽勒斯自己抄，淡得慢一點",
+        "拿筷子指著字，一句一句問佩里在說什麼",
+        "佩里說懂一句，那一句就黑回來一句"
+      ],
+      "hint": "賽勒斯一次只換一樣，換完再看。",
+      "explanation": "一次只換一樣，才看得出來是哪一樣有關係。紙沒有關係，墨也沒有關係，換了人只慢一點，最後才輪到「懂不懂」。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "樓上的門開了。賽勒斯走下來，手上抱著那本新抄的書，紙從兩邊伸出來，插滿了小紙條。他一夜沒有睡，鬍子上有蠟油，走路卻走得很快。",
+      "en": "A door opens upstairs, and Cyrus comes down with the new book in his arms. It is full of little paper markers. He hasn't slept, and there is candle wax in his beard, but he is walking fast.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我把抄好的三百九十八年，從頭照著燈看了一遍。……有十一頁，已經開始淡了。我本來以為是墨太薄。",
+      "en": "I went through my new book by the light of the lamp, all three hundred and ninety-eight years. Eleven pages have begun to fade. I had thought it was the ink.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "他把書放下，拿起一枝粉筆。抄寫房的牆上有一塊木牌，是跟著他從書塔搬來的，上面寫著「只准抄，不准問」。他看著那六個字，看了一會兒，那是他自己的字，寫得又直又勻。",
+      "en": "He puts the book down. On the wall hangs a board that came with him from the Book Tower. \"Copy only. Ask nothing,\" it says. He looks at the words for a while. They are in his own beautiful hand.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "他沒有把它擦掉。他把木牌轉過去，在背面重新寫，寫完掛回牆上。六個學徒都站起來了，佩里站在最前面，念得最大聲：「抄的人要聽得懂。不懂，先來問。賽勒斯。」",
+      "en": "He doesn't rub it out. He turns the board around, writes on the back, and hangs it up again. The pupils stand to read it, and Perry reads the loudest: \"Know what you are copying. If you don't, come and ask first. Cyrus.\"",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "他又寫了一張一樣的，請人送回書塔去，貼在大廳的牆上。然後他拉過一張椅子坐下，叫第一個學徒過來，拿起筷子，指著他早上抄的那一行。",
+      "en": "He writes another one just like it, to be sent to the great hall of the Book Tower. Then he sits down, calls the first pupil over, and touches a line with his chopstick.",
+      "listen": "touches",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "你抄的這一句，在說什麼？",
+      "en": "This line that you copied. What does it say?",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "整個早上，抄寫房裡都是這個聲音。有人答得出來，有人答不出來，有人答錯了，大家笑成一團，連答錯的人都笑。最小的莉亞自己排了兩次隊。",
+      "en": "All morning, that is the sound in the copy room. Some of them know, and some don't. Some are so wrong that everybody laughs, even the one who said it. Little Lia stands in line two times.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "lia",
+      "text": "老師！這個字像一個人在洗澡！",
+      "en": "Sir! This word looks like a man in a bath!",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "……那是「溫」。妳猜得不遠。",
+      "en": "That is the word for \"warm.\" You were not far off.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "你站在旁邊看，心裡輕飄飄的。你想，好了，他懂了，現在他會說，那就照你的寬邊吧。你等到他喝水的時候，走過去問他，那新書還要抄嗎？",
+      "en": "You stand and watch, and you feel as light as air. Now he sees it, you think. Now he'll say yes to the wide margin. When he stops to drink some water, you ask him if he still wants to write the new book.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "要。從第一頁重新來過，會慢三個月。……抄的人聽得懂，字就留得住。那麼四十個人都懂了，整本書就都留得住。你替我找到最後一塊磚。",
+      "en": "Yes. We'll start again from page one, and it will take three months more. If the copier understands, the words stay. So if all forty of them understand, the whole book will stay. You found me the last brick.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "你站在那裡，嘴巴開開的。你本來想說「可是」，後面接不上去。他說得有道理，比三天以前更有道理了。他的書會比從前好，是你們幫他弄好的。",
+      "en": "You stand there with your mouth open. You want to say \"but,\" and nothing comes after it. He is right, even more than he was three days ago. His book will be better now, and you helped him make it better.",
+      "next": "c14b"
+    },
+    "c14b": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "你的書裡面，有寫那隻豬嗎？",
+      "en": "Is the pig in your book?",
+      "next": "c14c"
+    },
+    "c14c": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "沒有。王國一年有幾千件事，一本書放不下每一隻豬。放得下的那本書，沒有人搬得動，也沒有人讀得完。",
+      "en": "No. A thousand things happen in this kingdom every year, and a book can't have every pig in it. If it did, nobody could lift it, and nobody would ever finish it.",
+      "listen": "lift",
+      "next": "c14d"
+    },
+    "c14d": {
+      "type": "narration",
+      "text": "小布想了想，說那倒是。他幫那本書量過，光是現在這樣，就跟他一樣重了。可是他又說，那誰來決定哪一隻放得進去？",
+      "en": "Bu thinks about it. That's true, he says. The book is as heavy as he is already. \"But who decides which pig gets in?\" he asks.",
+      "next": "c14e"
+    },
+    "c14e": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我。……所以我不能錯。",
+      "en": "I do. That is why I must not be wrong.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "text": "老師，要是我懂錯了呢？我以為我懂，可是是錯的？",
+      "en": "Sir, what if I understand it wrong? What if I think I know, and I don't?",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "那就來問我。",
+      "en": "Then you come and ask me.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "佩里說好，很放心地回去坐下。小布本來在幫忙收紙，他抬起頭，看看賽勒斯，又看看你。他沒有說話，可是他的眉毛皺起來，像在拍一個聲音不太對的袋子。",
+      "en": "\"All right,\" says Perry, and he sits down, quite happy. Bu has been picking up paper from the floor. He looks at Cyrus, and then at you. He says nothing, but he has the face he makes when he taps a sack and it sounds wrong.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "你正要說話，有人從你旁邊走過去了。是林妮。她把頭髮上的筆拿下來，放在桌上，一雙手貼著袍子，站得很直。學徒們都安靜下來，連筷子也停了。",
+      "en": "You are about to speak, but someone walks past you. It is Linnie. She takes the pen out of her hair and puts it on the table, and she stands very straight. The pupils go quiet.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "老師，我還是您的學生，所以這件事我要當面說。《渡口簿》是我拿走的。您還在核對，我沒有問您，就從廚房的窗子遞出去了。",
+      "en": "Sir, I'm still your pupil, so I must say this to your face. I took the River Book. You were still checking it. I didn't ask. I put it out of the kitchen window.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "我想，您錯了。那本簿子裡最要緊的一句，您在旁邊夾了紅紙條，說還沒有查清楚。灰渡的人不用查，他們的牆上有刻線，走過去看就知道了。",
+      "en": "I think you were wrong. There was one line you couldn't be sure of, so you marked it in red and kept the book. The people there didn't need to check. The mark was on their own wall. They only had to walk over and look.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "narration",
+      "text": "你知道她練習過。她的聲音沒有抖，可是她的手指把袍子捏出了一排摺子。賽勒斯看著她。你想起他一個人坐在那裡，對了三個晚上，對到眼睛都看不清楚，第四天早上，架子上空了一格。",
+      "en": "You can tell that she has practised this. Her voice is steady, but her fingers are holding on to her robe. Cyrus looks at her. You think of him sitting up for three nights with that book, and then, on the fourth morning, finding an empty place on the shelf.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "他早就知道了。你從他的臉上看得出來。從二月一日到今天，他每天都看見她，每天都跟她說早安，一次也沒有問。",
+      "en": "He has known all along. You can see it in his face. Every day since the first of February he has said good morning to her, and he has never asked.",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "封面的線，補好了沒有？",
+      "en": "The thread in the cover. Has it been mended?",
+      "listen": "thread",
+      "next": "c24"
+    },
+    "c24": {
+      "type": "narration",
+      "text": "林妮的嘴巴張開，又閉上。她準備了好多話，他會罵她什麼，她要怎麼回答，每一句都想好了。這一句沒有。",
+      "en": "Linnie opens her mouth and closes it. She has an answer ready for every angry thing he could say. She has no answer ready for this.",
+      "next": "c25"
+    },
+    "c25": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "補好了。……在碼頭的石階上，大家一起縫的。汀娜現在每天念，我抄。她說，念出來才記得住。",
+      "en": "Yes. We did it together, on the steps by the water. Tina reads it aloud every day now, and I write it down. She says that when you say it, it stays.",
+      "next": "c26"
+    },
+    "c26": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "縫幾針？",
+      "en": "How many stitches?",
+      "next": "c27"
+    },
+    "c27": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "七針。",
+      "en": "Seven.",
+      "next": "c28"
+    },
+    "c28": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "七針可以。五針會鬆。",
+      "en": "Seven is good. With five it comes loose.",
+      "next": "c29"
+    },
+    "c29": {
+      "type": "narration",
+      "text": "他轉回去，拿起筷子，叫下一個學徒過來。林妮站在原地沒有動，眼淚流下來，她也不擦，流到下巴，滴在那枝筆上。賽勒斯沒有回頭，只把桌上的一塊乾布往她那邊推了推。",
+      "en": "He turns back, takes up his chopstick, and calls the next pupil. Linnie doesn't move. She is crying, and she doesn't wipe her face. Cyrus doesn't turn around, but he pushes a dry cloth a little way across the table, toward her.",
+      "next": "c30"
+    },
+    "c30": {
+      "type": "narration",
+      "text": "他沒有說她做得對，也沒有說自己錯了。後來你數過，那天早上，他問林妮的那三句話，每一句都不到十個字。",
+      "en": "He didn't say that she was right. He didn't say that he was wrong.",
+      "next": "c31"
+    },
+    "c31": {
+      "type": "narration",
+      "text": "中午吃飯的時候，佩里端著碗，跑來坐在你旁邊。他把粥吞下去，才很有禮貌地開口。",
+      "en": "At lunch Perry brings his bowl and sits down next to you. He swallows his food first, and then he speaks, very politely.",
+      "next": "c32"
+    },
+    "c32": {
+      "type": "line",
+      "speaker": "copy-boy",
+      "text": "你要不要問我今天抄了什麼？……隨便哪一句都可以。",
+      "en": "Would you like to ask me what I copied today? You can pick any line.",
+      "next": "c33"
+    },
+    "c33": {
+      "type": "narration",
+      "text": "你問了他三句，他三句都答得出來。第三句他講得太長，講到一條河為什麼要叫那個名字，粥都涼了。你忘了告訴他你還在想賽勒斯那本書，還在想小布皺起來的眉毛。",
+      "en": "You ask him about three lines, and he knows all three. The last one takes so long that his food goes cold. You forget to tell him that you're still thinking about that book, and about the look on Bu's face.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "two-sheets",
+      "title": "縫了七針",
+      "entry": "抄得最整齊的那張淡了，小布寫錯兩個字的那張還在。賽勒斯換了紙，換了墨，換了人，最後拿一根筷子，問佩里這一句在說什麼。他把木牌翻過來重寫。可是他還是要抄那本沒有錯的書，會慢三個月，也會比從前好。他問林妮，封面的線補好了沒有。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

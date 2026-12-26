@@ -4599,6 +4599,18 @@
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a curious medieval village girl of eight, narrow bright eyes, light brown ear-length bob, one missing front tooth, pale blue smock with a crooked embroidered pear at the collar, one sock up and one sock down, hugging a hand-sewn cloth pear`
 
+### 佩里 `copy-boy`
+〈兩張紙放過一夜〉。書塔的學徒，六年級下學期〈書塔〉已經出場，那邊的條目寫 `perry`；`perry` 這個代號已經是裴利的，請統一改用 `copy-boy`。這時十二歲，男，1.45 公尺。
+- 臉與髮：瘦臉，沙色捲髮，常常眨眼睛
+- 衣著：灰色學徒袍，袖口乾淨
+- 姿態與脾氣：很有禮貌，先把粥吞下去才說話
+- 地圖：正面立牌一張（先借用 `copyist`）
+- 外觀：`a polite thin scribe apprentice boy of twelve, sandy curly hair, blinking eyes, neat grey robe, ink on his right forefinger`
+
+### 莉亞 `lia`
+書塔最小的學徒，外觀照六年級下學期〈書塔〉的條目，這裡只有說話，沒有站在地圖上。七歲，女。
+- 外觀：`a tiny scribe apprentice girl, round face, short dark brown bob, missing front teeth, oversized grey robe with sleeves tied by cloth ribbons`
+
 ### 哈莫 `miner-hammo`
 〈五位塔主都來了〉起。七井礦場的老礦工，問塔日扛著鐵鎚來砸門。太太在礦場煮飯，前年冬天過世，留下一張他讀不懂的紙條。七十四歲，男，1.68 公尺。
 - 臉與髮：四方臉，白鬍子剪得短短的，指甲縫裡有洗不掉的黑
