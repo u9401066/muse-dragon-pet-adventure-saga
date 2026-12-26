@@ -16,6 +16,10 @@ import { Novel } from '../src/ui/Novel.tsx';
 import { bodyOf, isDrawn, SHEETS, zoneSheets } from '../src/ui/world/props.ts';
 import { FIGURES } from '../src/ui/world/figures.ts';
 import { foes } from '../src/content/foes.json';
+import { volumeFlag } from '../src/engine/quest.ts';
+import { defaultSave } from '../src/save/types.ts';
+import { viewOf } from '../src/ui/aims.ts';
+import { zones } from '../src/ui/content.ts';
 
 test('石磨鎮閒聊共用小布的立繪，劇本保留表情，皮普不借小布的臉', () => {
   const boy = objectsOf(zoneSchema.parse(millstone)).find(o => o.id === 'bram')!;
@@ -86,4 +90,16 @@ test('每一位鎮民在地圖上都畫得出來，不會變成黑色方框', ()
 
 test('升級橫幅與旅伴頁用得到幼龍和希爾薇的臉', () => {
   for (const [who, expr] of [['dragon', 'excited'], ['sylvie', 'neutral'], ['sylvie', 'gentle']] as const) expect(portraitOf(who, expr)).toContain(who);
+});
+
+test('露露讀到六年級以後換成大一點的樣子；載入圖時不需要先翻開哪一本書', () => {
+  const app = readFileSync('src/ui/App.tsx', 'utf-8'), list = /const spritesOf = .*/.exec(app)![0];
+  expect(list).toContain('grow(o)');
+  expect(list).not.toContain('book.current');
+  expect(list).not.toContain('view(');
+  const z = zones.find((x) => x.id === 'everlight')!, s = defaultSave('試', 3, new Date());
+  const lulu = () => objectsOf(viewOf(z, s.progress)).filter((o) => o.name === '露露').map(bodyOf);
+  expect(lulu()).toEqual(['npc-lulu']);
+  s.progress.flags.push(volumeFlag(6));
+  expect(lulu()).toEqual(['npc-lulu-grown']);
 });

@@ -13,7 +13,7 @@ import type { Pin } from './world/ZoneScene.ts';
 type Progress = SaveData['progress'];
 /** 這個地區現在該擺出來的東西：主線解開前後不同，支線也會添上人和物件 */
 /** 家裡的妹妹會長大：讀到六年級以後，鎮上站著的是大一點的她 */
-const grow = (o: ZoneObject): ZoneObject => (o.id === 'lulu' ? { ...o, sprite: 'npc-lulu-grown|girl' } : o);
+export const grow = (o: ZoneObject): ZoneObject => (o.id === 'lulu' ? { ...o, sprite: 'npc-lulu-grown|girl' } : o);
 const older = (z: Zone, p: Progress): Zone => p.flags.some((f) => f === volumeFlag(6) || f === volumeFlag(7))
   ? { ...z, objects: z.objects.map(grow), rooms: z.rooms?.map((r) => ({ ...r, objects: r.objects.map(grow) })) } : z;
 export const viewOf = (raw: Zone, p: Progress): Zone => {
