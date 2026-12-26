@@ -72,7 +72,7 @@
     },
     "a07": {
       "type": "narration",
-      "text": "你把手伸進背包。燈語表在最裡面，用兩條毛巾包著。最後一欄封著蠟，蠟上的印是一張攤開的皮，中間一把彎刀。路口的木牌上，刻著一模一樣的印。",
+      "text": "你把手伸進背包。燈語表在最裡面，用兩條毛巾包著。最後一欄封著紅色的蠟，印是一張攤開的皮，中間一把彎刀。海莉沒有說錯，路口的木牌上，刻著一模一樣的印。",
       "en": "The lamp book is in your bag. The wax mark is on the sign, too.",
       "next": "a08"
     },
@@ -165,7 +165,7 @@
     },
     "a21": {
       "type": "narration",
-      "text": "箱子愣了一會兒，喀啦喀啦，先吐出一頂郵差的帽子，再吐出一條毛巾，最後才捨不得地把燈語表放在你手上。封面有點溼，蠟好好的。",
+      "text": "箱子愣了一會兒，喀啦喀啦，先吐出一頂郵差的帽子，再吐出一條毛巾，最後才捨不得地把燈語表放在你手上。封面有點溼，紅蠟還在，沒有多裂一條縫。",
       "en": "The box gives back the hat, the towel and the book.",
       "next": "a22"
     },
@@ -226,98 +226,104 @@
     },
     "b06": {
       "type": "narration",
-      "text": "你問他，那原來的那一本在哪裡？你已經準備好了。他要是說在倉庫，你就去倉庫找。他要是說在屋頂，你也爬得上去。",
-      "en": "You ask, \"Where is the old book?\"",
+      "text": "他又打開燈語表，翻到第一頁，停了一下，說這一頁不是紙坊抄的，字不一樣，墨也還很新。你說，那是門後的人自己寫的。",
+      "en": "The first page is new. The person behind the door wrote it.",
       "next": "b07"
     },
     "b07": {
+      "type": "narration",
+      "text": "你問他，那原來的那一本在哪裡？你已經準備好了。他要是說在倉庫，你就去倉庫找。他要是說在屋頂，你也爬得上去。",
+      "en": "You ask, \"Where is the old book?\"",
+      "next": "b08"
+    },
+    "b08": {
       "type": "line",
       "speaker": "mill-master",
       "text": "刮掉了呀。",
       "en": "We scraped it clean.",
-      "next": "b08"
-    },
-    "b08": {
-      "type": "narration",
-      "text": "你以為自己聽錯了，又問了一遍。",
-      "en": "You ask him again.",
       "next": "b09"
     },
     "b09": {
+      "type": "narration",
+      "text": "你以為自己聽錯了，又問了一遍。",
+      "en": "You ask him again.",
+      "next": "b10"
+    },
+    "b10": {
       "type": "line",
       "speaker": "mill-master",
       "text": "重抄好，對過一遍沒有錯，舊的那本就刮掉，讓下一個人寫。我們的規矩一直都是這樣。你們要是早三年來，它就放在這張桌子上。",
       "en": "The old one is gone. You are three years late.",
-      "next": "b10"
-    },
-    "b10": {
-      "type": "narration",
-      "text": "早三年？你算了一下。三年前你才剛進學徒庭，「燈語表」三個字，一個都還不會寫。",
-      "en": "Three years ago, you could not write yet.",
       "next": "b11"
     },
     "b11": {
-      "type": "line",
-      "speaker": "sylvie",
-      "text": "師傅，最後那一欄寫的是什麼，抄的人還記得嗎？",
-      "en": "Does anyone remember the last part?",
+      "type": "narration",
+      "text": "早三年？你算了一下。三年前你才剛進學徒庭，「燈語表」三個字，一個都還不會寫。",
+      "en": "Three years ago, you could not write yet.",
       "next": "b12"
     },
     "b12": {
       "type": "line",
-      "speaker": "mill-master",
-      "text": "記得？……沒有人問過我這個。抄的人忙著抄，封的人忙著封，抄完了，下一本就來了。",
-      "en": "Nobody asked me that before. We are always busy.",
+      "speaker": "sylvie",
+      "text": "師傅，最後那一欄寫的是什麼，抄的人還記得嗎？",
+      "en": "Does anyone remember the last part?",
       "next": "b13"
     },
     "b13": {
-      "type": "narration",
-      "text": "你問他，那時候有沒有想過，為什麼好好的一張表，要把最後一欄蓋起來。",
-      "en": "You ask, \"Why did they hide the last part?\"",
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "記得？……沒有人問過我這個。抄的人忙著抄，封的人忙著封，抄完了，下一本就來了。",
+      "en": "Nobody asked me that before. We are always busy.",
       "next": "b14"
     },
     "b14": {
+      "type": "narration",
+      "text": "你問他，那時候有沒有想過，為什麼好好的一張表，要把最後一欄蓋起來。",
+      "en": "You ask, \"Why did they hide the last part?\"",
+      "next": "b15"
+    },
+    "b15": {
       "type": "line",
       "speaker": "mill-master",
       "text": "客人這樣交代，我就這樣做。字是人家的，我不多問。我把紙做好，就對得起人家了。",
       "en": "They told me to. I do not ask questions.",
-      "next": "b15"
-    },
-    "b15": {
-      "type": "narration",
-      "text": "他說得很誠懇，還用袖子把蠟上的灰擦掉，擦得很輕。你站在那裡，很想生氣，可是找不到可以生氣的人。",
-      "en": "He is a kind man. You cannot be angry with him.",
       "next": "b16"
     },
     "b16": {
       "type": "narration",
-      "text": "原來的那一本，有一整欄沒有封蠟的字。它被刮乾淨，裁成小張，送去學校了。說不定有個孩子已經在那上面，練習寫過「大小多少」。",
-      "en": "The old book is clean paper now. Some child wrote on it.",
+      "text": "他說得很誠懇，還用袖子把蠟上的灰擦掉，擦得很輕。你站在那裡，很想生氣，可是找不到可以生氣的人。",
+      "en": "He is a kind man. You cannot be angry with him.",
       "next": "b17"
     },
     "b17": {
+      "type": "narration",
+      "text": "原來的那一本，有一整欄沒有封蠟的字。它被刮乾淨，裁成小張，送去學校了。說不定有個孩子已經在那上面，練習寫過「大小多少」。",
+      "en": "The old book is clean paper now. Some child wrote on it.",
+      "next": "b18"
+    },
+    "b18": {
       "type": "line",
       "speaker": "dragon",
       "text": "那我們打開這個蠟嘛。我可以打一個很準的噴嚏。",
       "en": "Let us open the wax. I can sneeze on it.",
-      "next": "b18"
+      "next": "b19"
     },
-    "b18": {
+    "b19": {
       "type": "line",
       "speaker": "sylvie",
       "expr": "smile",
       "text": "不可以。答應過的事，不能靠噴嚏。",
       "en": "No. We made a promise.",
       "listen": "promise",
-      "next": "b19"
-    },
-    "b19": {
-      "type": "narration",
-      "text": "你把燈語表用乾的那條毛巾包好，慢慢塞回背包。師傅看看你，又看看你鞋子上的泥，好像覺得過意不去。",
-      "en": "You put the book back. The master looks at your dirty shoes.",
       "next": "b20"
     },
     "b20": {
+      "type": "narration",
+      "text": "你把燈語表用乾的那條毛巾包好，慢慢塞回背包。師傅看看你，又看看你鞋子上的泥，好像覺得過意不去。",
+      "en": "You put the book back. The master looks at your dirty shoes.",
+      "next": "b21"
+    },
+    "b21": {
       "type": "line",
       "speaker": "mill-master",
       "text": "走了八天來的，是吧？來，我讓你看看舊紙怎麼變新的。看過的人，都不會說可惜了。",
