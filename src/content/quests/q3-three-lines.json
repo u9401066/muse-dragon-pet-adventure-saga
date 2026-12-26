@@ -3,13 +3,14 @@
   "title": "艾妲的歌少一句",
   "curriculum": ["藝 音 E-II-1"],
   "grade": 3,
-  "thread": "greywater",
+  "thread": "main",
+  "act": 5,
   "status": "published",
   "zone": "millstone",
   "giver": "小布",
   "note": "小布的媽媽艾妲唱歌，唱完三句就停，後面怎麼也想不起來。小布想知道，她是在哪裡學會這首歌的。",
   "needs": [
-    "done:ch-g3-millstone-wall"
+    "done:m3-black-white"
   ],
   "cast": {
     "woman": "艾妲"
@@ -121,8 +122,8 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "小布站在路中間等你們。他把一截毛線繞在手指上，繞緊，又鬆開，看起來有心事。一看見你們，他就跑了過來。",
-      "en": "Bram stands in the road. He plays with some yarn. He sees you. He has a question.",
+      "text": "過了兩天，小布站在路中間等你們。他把一截毛線繞在手指上，繞緊，又鬆開，看起來有心事。一看見你們，他就跑了過來。",
+      "en": "Two days go by. Bram stands in the road. He plays with some yarn. He sees you. He has a question.",
       "next": "a02"
     },
     "a02": {
@@ -280,6 +281,19 @@
           "explanation": "三月五日還有四句，三月九日她卻說：「這首歌一直都是三句啊。」可見她不但忘了一句，還以為從來沒有那一句。那天「水桶還差一把才到橋上」，所以不是少拉一把就夠。"
         }
       ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "艾妲來到石磨鎮以後發生了什麼事？照名冊上的日子排一排。",
+      "items": [
+        "北邊雪崩，好多紅土腳印走進磨坊",
+        "艾妲一個人來，鞋底沾著灰色的泥",
+        "艾妲陪阿嬤提水，唱了四句",
+        "艾妲只唱三句，說歌本來就是三句",
+        "艾妲把帶來的繩子繫在河邊的石頭上"
+      ],
+      "explanation": "雪崩是十一月二十三日，艾妲三月四日才來，中間差了三個多月。三月五日她還會唱四句，三月九日就只剩三句。隔天，她把繩子繫在河邊。",
       "next": "c02"
     },
     "c02": {
@@ -334,12 +348,34 @@
       "expr": "gentle",
       "text": "對。等我想起第四句，也許就能想起我的家在哪裡了。不過沒關係，今天我已經想起我爸爸了。",
       "en": "Yes! I still need line four. But today I remember my father.",
+      "next": "d03a"
+    },
+    "d03a": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "gentle",
+      "text": "多謝。",
+      "en": "Thank you.",
+      "next": "d03b"
+    },
+    "d03b": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "那是渡口話的「謝謝」。我媽媽只有很高興的時候，才會這樣說話！",
+      "en": "That is ferry talk! She only says it like that when she is very happy.",
+      "next": "d03c"
+    },
+    "d03c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "多謝，多謝！我也很高興，因為我聞到有人在烤餅。",
+      "en": "Thank you, thank you! I am happy, too. I can smell bread!",
       "next": "d04"
     },
     "d04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "希爾薇，妳剛才也拉了第四把。是誰教妳的？",
+      "text": "對了，希爾薇，妳剛才也拉了第四把。是誰教妳的？",
       "en": "Sylvie, you pulled four times, too. Who taught you?",
       "next": "d05"
     },

@@ -3,16 +3,18 @@
   "title": "口袋裡的黑麥粒",
   "grade": 3,
   "curriculum": [
-    "社 Ac-II-1"
+    "社 Ac-II-1",
+    "國 Ba-II-2",
+    "綜 Ba-II-3"
   ],
-  "thread": "daily",
+  "thread": "main",
+  "act": 6,
   "status": "published",
   "zone": "millstone",
   "giver": "波頓",
   "note": "今天晚上，全鎮要開會決定學舍關不關。鎮長波頓在學舍裡練習講話，怎麼練都不滿意，右手還一直插在口袋裡。",
   "needs": [
-    "done:q3-sill-guest",
-    "done:q3-oiled-boots"
+    "done:q3-three-lines"
   ],
   "cast": {
     "ruben": "波頓",
@@ -69,56 +71,66 @@
       "type": "line",
       "speaker": "ruben",
       "text": "咳。各位，請安靜！……不對，這樣說太像在罵人了。",
+      "en": "Ahem. Everyone, be quiet! No, no. That is not nice.",
       "next": "a02"
     },
     "a02": {
       "type": "narration",
       "text": "你們走進學舍。鎮長波頓站在爐子前面，對著一排一排的空凳子，正在練習講話。只有第一排坐了一位客人，是他的狗。",
+      "en": "You go into the school. Mayor Boton is talking to empty chairs. Only his dog is listening.",
       "next": "a03"
     },
     "a03": {
       "type": "line",
       "speaker": "ruben",
       "text": "咳。今天晚上請大家來，是為了……咳咳。也不對，也不對。",
+      "en": "Ahem. Tonight, I ask you to come. Ahem, ahem. No, that is not good.",
       "next": "a04"
     },
     "a04": {
       "type": "narration",
       "text": "狗打了一個呵欠。波頓的右手一直插在口袋裡，手指頭動來動去，好像在捏一樣很小的東西。他每說一句，就捏一下。",
+      "en": "The dog is sleepy. Boton has his right hand in his pocket. He is holding something small.",
       "next": "a05"
     },
     "a05": {
       "type": "line",
       "speaker": "dragon",
       "text": "波頓，你一直在捏口袋裡的東西。那是糖果嗎？還是你太緊張了，手停不下來？",
+      "en": "Boton, what is in your pocket? Is it candy?",
       "next": "a06"
     },
     "a06": {
       "type": "line",
       "speaker": "ruben",
       "text": "咳！沒有糖果，我也沒有緊張。啊，今天天氣真不錯。",
+      "en": "Ahem! No candy. I am fine. Oh, what a nice day.",
       "next": "a07"
     },
     "a07": {
       "type": "narration",
       "text": "外面明明下著大雨，水從屋簷上嘩啦嘩啦倒下來。波頓看看窗子，知道騙不了你們，肩膀垂了下去。他指了指門邊的告示。",
+      "en": "But it is raining hard outside. Boton looks at the window. He points to a paper by the door.",
       "next": "a08"
     },
     "a08": {
       "type": "line",
       "speaker": "ruben",
       "text": "今天晚上，全鎮要開會投麥粒，決定一件大事。冬天磨坊的人手不夠，有人說要把學舍關掉，叫孩子們都去搬麥子。",
+      "en": "We will vote tonight. The mill needs more hands this winter. Some people want to close the school. The children will carry wheat.",
       "next": "a09"
     },
     "a09": {
       "type": "line",
       "speaker": "sylvie",
       "text": "這是孩子們的學舍。您有沒有問過孩子們，他們怎麼想？",
+      "en": "This is the children's school. Did you ask them?",
       "next": "a10"
     },
     "a10": {
       "type": "narration",
       "text": "波頓答不出來。告示的最後一行寫著：「一戶一粒，大人到場。」孩子根本不能來。就在這時候，有人從門縫底下塞進來一張紙。外面有很多隻腳，踩著水啪答啪答地跑掉了。",
+      "en": "He does not answer. The paper says, \"Grown-ups only.\" Then a letter comes in under the door. Small feet run away in the rain.",
       "next": "p01"
     },
     "p01": {
@@ -171,24 +183,35 @@
     "a11": {
       "type": "narration",
       "text": "你把信念完，波頓又自己從頭看了一遍。「難怪昨天窗戶底下有人打噴嚏。」他說。然後他走到靠門的長凳旁邊，用左手拍了拍凳子，說起以前的事。",
+      "en": "You read the letter. Boton reads it again. He walks to the bench by the door. He starts to talk about the old days.",
       "next": "a12"
     },
     "a12": {
       "type": "line",
       "speaker": "ruben",
       "text": "十四年前雪崩的那天晚上，我們也在這裡投麥粒，決定要不要開門讓北邊的人進來。那時候，也有孩子坐在那條長凳上。",
+      "en": "Fourteen years ago, we voted here, too. The snow came down. Should we open the door? Some children sat on that bench.",
       "next": "a13"
     },
     "a13": {
       "type": "line",
       "speaker": "ruben",
       "text": "可是沒有人問他們怎麼想，我也沒有問。",
+      "en": "But nobody asked them. I did not ask them.",
       "next": "a13b"
     },
     "a13b": {
       "type": "line",
       "speaker": "ruben",
-      "text": "你們已經知道了，那天我投的是黑麥粒，就是「不要開門」。這件事，我一直不敢跟大家說。今天晚上，我想說出來。",
+      "text": "那天晚上，黛恩老師說我不必回答。今天我想回答。我投的是黑的，就是「不要開門」。這件事，我一直不敢跟大家說。",
+      "en": "You asked me about my color. Today I want to answer. Mine was black. It means \"do not open the door.\" I never told anyone.",
+      "next": "a13c"
+    },
+    "a13c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "所以你口袋裡，一直都不是糖果。",
+      "en": "So it was never candy in your pocket.",
       "next": "a14"
     },
     "a14": {
@@ -221,17 +244,20 @@
       "type": "line",
       "speaker": "ruben",
       "text": "好，讓孩子們先講。要是大人先講完，他們就只會跟著點頭，不敢說自己的想法了。",
+      "en": "Good. The children go first. If we talk first, they will just say yes.",
       "next": "b01"
     },
     "a15b": {
       "type": "line",
       "speaker": "ruben",
       "text": "也好。最難開口的話，該讓年紀大的人先說。我說了，孩子們就不會怕了。",
+      "en": "All right. The hard words are for the old people. I will go first. Then the children will not be afraid.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
       "text": "到了晚上，學舍擠滿了人，七個孩子也來了，坐在靠門的長凳上。桌上擺著兩盤麥粒，每一戶投一粒。投白的，表示學舍繼續開。投黑的，表示把學舍關掉。",
+      "en": "It is night. The school is full. Seven children sit on the bench by the door. White wheat means open. Black wheat means close.",
       "next": "b02"
     },
     "b02": {
@@ -245,22 +271,26 @@
     "k01": {
       "type": "narration",
       "text": "小布先站起來念信。第一行他念得好小聲，念到「請誰來看」，連爐子邊的人都聽見了。念到「一粒就好」，有一個人笑了出來，可是別人都很認真在聽，他就趕快閉上嘴巴。",
+      "en": "Bram reads the letter first. His voice is small. Then it gets bigger. Everyone listens.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
       "text": "輪到波頓說話了，他走到桌子前面。大家都坐好了，等他清喉嚨。全鎮都知道，鎮長講話以前一定要先咳一聲。",
+      "en": "Now it is Boton's turn. He walks to the table. Everyone waits for his \"ahem.\"",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
       "text": "這一次他沒有咳。他把右手從口袋裡抽出來，放在桌上，張開給大家看。手心裡有一粒黑色的麥子，亮得像一顆小釦子。他在口袋裡捏了十四年的，就是它。",
+      "en": "But he does not say \"ahem.\" He takes his right hand out of his pocket. He opens it. There is one black grain of wheat.",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "ruben",
       "text": "十四年前投麥粒的那天晚上，我做錯了一件事。今天我要說給大家聽。",
+      "en": "Fourteen years ago, I did something wrong. I want to tell you today.",
       "next": "t01"
     },
     "t01": {
@@ -272,28 +302,33 @@
     "c04": {
       "type": "narration",
       "text": "大家你看我，我看你。沒有人罵波頓，可是也沒有人知道該說什麼。最後，養鵝的貝嬸把帽子往膝蓋上一放，先開口了。她說話跟平常趕鵝一樣大聲。",
+      "en": "Nobody is angry. Nobody knows what to say. Then Beth puts down her hat. She has a big voice.",
       "next": "c05"
     },
     "c05": {
       "type": "line",
       "speaker": "elder",
       "text": "那天晚上，黑麥粒一共有十三粒！又不是只有你一個人投黑的，你不要全都算在自己頭上！",
+      "en": "There were thirteen black ones that night! It was not only you!",
       "next": "c06"
     },
     "c06": {
       "type": "narration",
       "text": "「我家也是黑的。」後面有人說。「我家也是。」又有一個人說。大家都沒有回頭去看是誰。葛羅很想說「我家投的是白的」，剛說了「我家」兩個字，就被旁邊的人踩了一腳。",
+      "en": "\"My house, too,\" says someone. \"And my house,\" says another. Garo wants to talk. Someone steps on his foot.",
       "next": "c07"
     },
     "c07": {
       "type": "line",
       "speaker": "dragon",
       "text": "波頓，你今天說話的時候，一次也沒有咳耶！",
+      "en": "Boton, you did not say \"ahem\" today. Not one time!",
       "next": "c08"
     },
     "c08": {
       "type": "narration",
       "text": "「真的嗎？」波頓摸摸自己的喉嚨，他自己都沒有發現。他的狗睡醒了，走過來用鼻子頂了頂他的右手。那隻手剛好沒有地方放，他就拿來摸狗的頭。",
+      "en": "\"Really?\" says Boton. His dog comes to him. His right hand is empty now. So he pats the dog.",
       "next": "c09"
     },
     "c09": {
@@ -307,44 +342,172 @@
     "k04": {
       "type": "narration",
       "text": "靠門的長凳嘎吱一聲，小布又站了起來。他對波頓說：「今天是您先讓我們說話的。謝謝鎮長。」",
+      "en": "Bram stands up again. \"You let us talk first,\" he says. \"Thank you, Mayor.\"",
       "next": "k03"
     },
     "k02": {
       "type": "narration",
       "text": "接著，換小布站起來念信。第一行他念得好小聲，念到後面，連爐子邊的人都聽見了。念完，他把信摺好，對波頓說：「我們說完了。謝謝您讓我們說。謝謝鎮長。」",
+      "en": "Now Bram reads the letter. His voice is small. Then it gets bigger. \"Thank you for listening,\" he says. \"Thank you, Mayor.\"",
       "next": "k03"
     },
     "k03": {
       "type": "narration",
       "text": "又有一個孩子跟他說「謝謝鎮長」。這一次，波頓沒有說今天天氣不錯。他說：「不、不用謝。」說完，他低下頭一直摸狗，狗的耳朵都被他摸得翻過來了。",
+      "en": "A child says \"Thank you, Mayor\" again. This time, Boton says, \"You, you are welcome.\" He pats the dog and pats the dog.",
+      "next": "k03a"
+    },
+    "k03a": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "波頓，你還有沒有別的事，沒有跟大家說？",
+      "en": "Boton, is there anything more? Did you tell us everything?",
+      "next": "k03b"
+    },
+    "k03b": {
+      "type": "narration",
+      "text": "「咳。」波頓說，「沒有。」這是他今天晚上第一次咳嗽。湯瑪看了他一眼，沒有再問。狗也抬起頭來看他。",
+      "en": "\"Ahem,\" says Boton. \"No.\" It is his first \"ahem\" tonight. Thomas looks at him. The dog looks at him, too.",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
       "text": "麥粒投完了，白的比黑的多，學舍不關了！黛恩老師數了兩遍，罐子裡比全鎮的戶數多了一粒。她沒有問是誰多投的。七個孩子坐得直直的，一起看著天花板，假裝不知道。",
-      "next": "e02"
+      "en": "More white than black! The school stays open! There is one more grain than houses. The seven children look up at the roof.",
+      "next": "e04"
     },
     "e02": {
       "type": "narration",
-      "text": "第二天，牆上貼了新的單子：早上念書，下午做事，整袋的麥子由大人來搬。孩子們排隊去看自己分到什麼工作。小布看完，臉都垮了下來。",
+      "text": "第二天早上，牆上貼了新的單子：早上念書，下午做事，整袋的麥子由大人來搬。孩子們排隊去看自己分到什麼工作。小布看完，臉都垮了下來。",
+      "en": "The next day, there is a new paper on the wall. School in the morning. Work in the afternoon. Bram reads it. He is not happy.",
       "next": "e03"
     },
     "e03": {
       "type": "line",
       "speaker": "boy",
       "text": "我分到掃地……。早知道，我寫信的時候就不要把掃地寫在第一個！",
-      "next": "e04"
+      "en": "I have to clean the floor. Why did I write that first?",
+      "next": "e03a"
+    },
+    "e03a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我分到什麼？……「小龍，負責不要咬掃帚。」這個工作好難喔。",
+      "en": "What is my job? \"Dragon: do not bite the broom.\" That is so hard!",
+      "next": "g01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "隔天，芬恩從南邊回來，背上多了一個布包。「你媽媽託人帶來的，」他說，「好重！」裡面有一封信和十一枝蠟燭。",
+      "en": "The next day, Finn comes back from the south. \"This is from your mom,\" he says. \"So heavy!\" There is a letter and eleven candles.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "媽媽的信",
+      "text": "你可以晚一點回來。先把這句放在前面，免得你擔心。\n\n昨天，城裡又有兩條街的招牌白了，是你們老師來家裡說的。她請你繼續走，看見什麼就記下來，每個月寫一封信回家。明年九月一日以前，回來交功課。\n\n你們出門的第二天，書塔派了一位年輕的抄寫士來。她說要接你去書塔住，房間都準備好了，有一扇窗。布蘭坐在塔門口，跟她說：「走了，昨天走的。」她在雨裡站了一會兒，才回去。\n\n爸爸說六枝蠟燭不夠用，再寄十一枝，一個月一枝。線都劃好了，不要燒過頭。\n\n露露問，那隻狗有沒有乖。我跟她說那是龍，她說，好，那隻狗龍有沒有乖。\n\n襪子破了就先用另一隻，不要自己縫，你會把腳也縫進去。\n\n希爾薇，湯還是要嘗。\n\n媽媽　莫娜\n十月二日",
+      "glossary": [
+        {
+          "word": "免得",
+          "meaning": "這樣就不會"
+        },
+        {
+          "word": "抄寫士",
+          "meaning": "替人把字抄下來的人"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-black-grain-p02-1",
+          "level": "infer",
+          "prompt": "媽媽為什麼把「你可以晚一點回來」寫在最前面？",
+          "choices": [
+            "因為她很忙，想快點寫完",
+            "怕你急著回家，先讓你放心",
+            "因為老師規定要這樣寫",
+            "希望你在外面多買一點東西"
+          ],
+          "answer": 1,
+          "explanation": "信上接著寫：「先把這句放在前面，免得你擔心。」本來說好一個月就回家，她怕你趕著回去，所以先說。"
+        },
+        {
+          "id": "q3-black-grain-p02-2",
+          "level": "infer",
+          "prompt": "你們九月二日出門。書塔的抄寫士是哪一天來的？",
+          "choices": [
+            "九月一日",
+            "九月二日",
+            "九月三日",
+            "十月二日"
+          ],
+          "answer": 2,
+          "explanation": "信上說：「你們出門的第二天，書塔派了一位年輕的抄寫士來。」九月二日出門，第二天就是九月三日。十月二日是媽媽寫信的日子。"
+        },
+        {
+          "id": "q3-black-grain-p02-3",
+          "level": "retrieve",
+          "prompt": "媽媽寄來的蠟燭，要怎麼用？",
+          "choices": [
+            "一個月用一枝",
+            "一個星期用一枝",
+            "一個晚上用一枝",
+            "等到明年再用"
+          ],
+          "answer": 0,
+          "explanation": "信上寫著：「再寄十一枝，一個月一枝。」從這個月用到明年八月，剛好十一個月。"
+        }
+      ],
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "你把信念給大家聽。念到「湯還是要嘗」，希爾薇紅著臉站起來，跑去看鍋子。昨天那一鍋，她真的忘了嘗。",
+      "en": "You read the letter to them. \"Sylvie, taste the soup!\" Sylvie's face is red. She runs to the pot. She forgot again.",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "書塔的人要接你去住？還有自己的房間？你好厲害！……狗龍是什麼？",
+      "en": "The Book Tower wants you? You get your own room? Wow! Wait. What is a dog dragon?",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "narration",
+      "text": "你高興了一整天，連掃帚都看起來特別可愛。晚上躺在床上，你又想，要是晚一天出門就好了。",
+      "en": "You are happy all day. That night, you think in bed. \"We left one day too early.\"",
+      "next": "g05"
+    },
+    "g05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你九月一日才念出那一行，三日他們就來接人了。是誰告訴他們的？怎麼這麼急？",
+      "en": "You read that line on September first. They came on the third. Who told them? Why so fast?",
+      "next": "g06"
+    },
+    "g06": {
+      "type": "narration",
+      "text": "沒有人答得出來。你拿起一枝蠟燭，上面有爸爸用指甲劃的線。燒到那裡，就該去睡覺了。你點上火，開始寫今天的功課。",
+      "en": "Nobody knows. You take one candle. There is Dad's line on it. You light the candle. You write today's page.",
+      "next": "g07"
+    },
+    "g07": {
+      "type": "narration",
+      "text": "你寫了學舍，寫了波頓的手，也寫了狗龍。小龍靠過來看，叫你把「狗」字擦掉。你說，用墨水寫的，擦不掉。",
+      "en": "You write about the school. You write about Boton's hand. You write \"dog dragon,\" too. The dragon wants you to clean it. \"It is ink,\" you say.",
+      "next": "end"
     },
     "e04": {
       "type": "narration",
-      "text": "投麥粒那天晚上，波頓最後一個離開。他把那粒捏了十四年的黑麥放進陶罐裡，叮。學舍的門很重，他兩隻手一起推，才關得緊。外面還在下大雨，他牽著狗，跟狗說：「今天天氣真不錯。」",
-      "next": "end"
+      "text": "大家都回家了，波頓最後一個離開。他把那粒捏了十四年的黑麥放進陶罐裡，叮。學舍的門很重，他兩隻手一起推，才關得緊。外面還在下大雨，他牽著狗，跟狗說：「今天天氣真不錯。」",
+      "en": "Boton is the last one to go. He puts the black grain in the jar. Ding. It is still raining. \"What a nice day,\" he tells his dog.",
+      "next": "e02"
     },
     "end": {
       "type": "ending",
       "endingId": "both-hands-out",
       "title": "學舍不關了，波頓也說了實話",
-      "entry": "鎮長波頓練習講話，一直捏口袋裡的東西。幼龍問是不是糖果，他說天氣真不錯，外面明明下著大雨。晚上開會，他把手張開，是一粒黑麥。十四年前雪崩，他投了不要開門，也沒問孩子怎麼想。這一次，他聽完了孩子的信。散會以後，他把黑麥放進陶罐，叮。",
+      "entry": "鎮長波頓練習講話，一直捏口袋裡的東西。幼龍問是不是糖果，他說天氣真不錯，外面明明下著大雨。晚上開會，他把手張開，是一粒黑麥。十四年前雪崩，他投了不要開門，也沒問孩子怎麼想。這一次，他聽完了孩子的信。散會以後，他把黑麥放進陶罐，叮。媽媽的信也到了。",
       "rewards": [
         {
           "kind": "coins",
