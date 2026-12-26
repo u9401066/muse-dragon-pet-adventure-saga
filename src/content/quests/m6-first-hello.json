@@ -618,6 +618,23 @@
       "text": "看見了。我還想，這孩子今天怎麼打得像一隻羊。……我很想問你，有沒有喝熱水。",
       "en": "I did. I thought, \"Tonight he sends like a sheep.\" I wanted to ask if you had some hot water.",
       "listen": "sheep",
+      "next": "c03c"
+    },
+    "c03c": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "……那妳為什麼不打 No 給我？我們船上沒有人打那個字。我從小學的是，看不見就不回答，別人等不到，就知道了。",
+      "en": "Then why didn't you send \"No\"? On our ship, no one uses that word. I was taught, \"Don't answer. If they wait long enough, they will know.\"",
+      "listen": "taught",
+      "next": "c03d"
+    },
+    "c03d": {
+      "type": "line",
+      "speaker": "maree",
+      "expr": "sad",
+      "text": "是我教的。那年以後，送出去的燈語表，那一欄我都叫人封起來。……不回答，人家不會知道。人家會一直等。你就等了這麼多年。",
+      "en": "I taught that. After that winter, I closed that part of every code book. But if you don't answer, people don't know. They just wait. You waited for years.",
+      "listen": "winter",
       "next": "c04"
     },
     "c04": {
@@ -826,11 +843,77 @@
       "text": "我就說嘛！我第一天就說了！那片帆是給妳的！",
       "en": "I told you! I told you on the first day! That sail was for you!",
       "listen": "told",
+      "next": "d03a"
+    },
+    "d03a": {
+      "type": "narration",
+      "text": "瑪芮看了小龍一眼，沒有回嘴。你從背包最裡面拿出一本深藍色的薄簿子，翻到最後一頁。是四年級那本燈語表，最後一欄還封著紅蠟。那時候她說，等你會了再打開。",
+      "en": "You took a thin blue book out of your bag. It was the code book from fourth grade. The last part was still closed with red wax. \"Open it when you are ready,\" she had said.",
+      "listen": "wax",
+      "next": "d03b"
+    },
+    "d03b": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "……你還留著。那時候你問我，會了什麼。我沒有回答，是因為我自己還不會。你開吧。",
+      "en": "You kept it. You asked me then, \"Ready for what?\" I didn't answer, because I was not ready myself. Go on, open it.",
+      "listen": "myself",
+      "next": "d03c"
+    },
+    "d03c": {
+      "type": "narration",
+      "text": "小龍很輕很輕地對蠟哈了一口氣。蠟軟了，整塊掀起來，底下只有一個字和一個小黑點：“No.” 旁邊的小字寫著：「打完，停七下。讓人家聽清楚，再說別的。」",
+      "en": "The dragon breathed on the wax, and it came off. Under it there was one word and one small dot. \"No. Then count to seven.\"",
+      "listen": "dot",
+      "next": "d03d"
+    },
+    "d03d": {
+      "type": "narration",
+      "text": "她把簿子拿過去，翻到第一頁。那一頁是她自己寫的，最後一句沒有寫完：「不知道的時候，就說」。後面有一個筆尖點出來的小洞。她在小洞上面，加了一個圓圓的句點。",
+      "en": "She turned to the first page. One line there had no end: \"When you don't know, say so\". She put a round dot after it. Now it was finished.",
+      "listen": "finished",
+      "next": "d03e"
+    },
+    "d03e": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "不知道的時候，就說。……喔！原來後面本來就沒有字了！我想了兩年半，還以為是什麼很長的咒語！",
+      "en": "\"When you don't know, say so.\" Oh! There was nothing more! I thought about it for two and a half years!",
+      "listen": "nothing",
+      "next": "d03f"
+    },
+    "d03f": {
+      "type": "choice",
+      "prompt": "「打一次給我看。」瑪芮說。你在桌上敲了 No，心裡數到七。後面你想接……",
+      "options": [
+        {
+          "text": "“I don't know.” 我不知道。",
+          "next": "d03g"
+        },
+        {
+          "text": "“Please help me.” 請幫幫我。",
+          "next": "d03h"
+        }
+      ]
+    },
+    "d03g": {
+      "type": "narration",
+      "text": "敲完，你的臉熱熱的，好像把一件丟臉的事說給全屋子聽。瑪芮聽完，點點頭，敲回來兩個字：“Me too.” 我也是。她說，這樣兩個人就可以一起去問別人了。",
+      "en": "\"I don't know,\" you knocked, and your face went hot. Maree knocked two words back. \"Me too.\"",
+      "listen": "words",
+      "next": "d04"
+    },
+    "d03h": {
+      "type": "narration",
+      "text": "敲完，你自己愣了一下。你好像很久沒有說過這一句了，連對小龍也沒有說。瑪芮聽完，沒有敲回來。她伸出手，把你翹起來的衣領翻好，翻得平平的。",
+      "en": "\"Please help me,\" you knocked. You had not said that for a long time. Maree did not knock back. She put your collar straight.",
+      "listen": "collar",
       "next": "d04"
     },
     "d04": {
       "type": "narration",
-      "text": "瑪芮看了小龍一眼，沒有回嘴。你從手札裡拿出一疊拓印，是四年來在舊石頭上抄的。每一塊後面都磨掉了，字最多的那一塊，看得出 LONG LIVE。你想，海語的事要問她。",
+      "text": "她把簿子還給你，叫你收好，這一本不用再重抄了。你又從手札裡拿出一疊拓印，是四年來在舊石頭上抄的。每一塊後面都磨掉了，字最多的那一塊，看得出 LONG LIVE。你想，海語的事要問她。",
       "en": "You took some papers from your notebook. For four years, you had copied words from old stones. The ends were all gone. \"What does this say?\" you asked.",
       "listen": "copied",
       "next": "d05"

@@ -140,16 +140,16 @@
     },
     "a07c": {
       "type": "narration",
-      "text": "你翻到第十一本，四百二十八年，第八條船，第六排。那一行的字擠在最邊邊，看得出來是臨時加進去的：「一月十九日。名字問到了。不太會游泳。今天帶了湯來。」",
-      "en": "You opened the eleventh book. \"January 19th,\" it said. \"I know the child's name now. Cannot swim well. Brought me soup today.\"",
+      "text": "你翻到第十一本，四百二十八年，第八條船，第六排。那一行的字擠在最邊邊，看得出來是臨時加進去的：「一月二十日。名字問到了。不太會游泳。今天帶了湯來。」",
+      "en": "You opened the eleventh book. \"January 20th,\" it said. \"I know the child's name now. Cannot swim well. Brought me soup today.\"",
       "listen": "soup",
       "next": "a07d"
     },
     "a07d": {
       "type": "narration",
-      "text": "那一天你記得。你把湯從門縫底下推進去，等了好久，裡面只說了一聲謝謝。你還以為她不喜歡。原來那碗湯在這裡，在一本怕人看見的簿子裡，寫了兩年多。",
-      "en": "You remembered that day. You had pushed the soup under the door. She only said, \"Thank you.\" You thought she didn't like it.",
-      "listen": "thought",
+      "text": "那一天你記得。她叫你轉過去看海，你只看見一個影子彎下腰，拿走了杯子。她喝了一口，說胡椒放太多了。原來那杯湯在這裡，在一本怕人看見的簿子裡，寫了兩年多。",
+      "en": "You remembered that day. \"Look at the sea,\" she had said, and you only saw her shadow. \"Too much pepper,\" she told you. But she wrote it down here.",
+      "listen": "shadow",
       "next": "a07e"
     },
     "a07e": {
@@ -550,9 +550,9 @@
       "type": "line",
       "speaker": "maree",
       "expr": "sad",
-      "text": "每次都停在這裡。後面那個字，我敲不下去。……我怕再聽見一次。",
-      "en": "I always stop here. I cannot knock the next word. I am afraid to hear it again.",
-      "listen": "afraid",
+      "text": "每次都停在這裡。後面那個字，我敲不下去。……你四年級問過我，No 要怎麼打。我說風大，那天連旗子都沒有動。",
+      "en": "I always stop here. I can't knock the next word. You asked me once how to send \"No.\" I said it was too windy. There was no wind that day.",
+      "listen": "windy",
       "next": "d05"
     },
     "d05": {
