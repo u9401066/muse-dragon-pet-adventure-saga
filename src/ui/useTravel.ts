@@ -1,0 +1,165 @@
+/** 進出地區與大地圖、帶路、記下走到哪裡。走路時的狀態在 useWalk.ts */
+import { useEffect, useRef } from 'react';
+import { journeyHome } from '../../assets/items/checks/consumables.ts';
+import { remember } from '../../assets/map/memory/echoes.ts';
+import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
+import type { Zone } from '../content/schema.ts';
+import { objectsOf } from '../engine/map.ts';
+import { artOf } from '../engine/trace.ts';
+import { aheadOf } from './ahead.ts';
+import { completedOf, freshIn, grow, viewOf, type Aims } from './aims.ts';
+import { WAYSIDE } from './art-list.ts';
+import { FAR, foes, mistOf, quests, traceFiles } from './content.ts';
+import { gateOf, home, START, type Overlay } from './flow.ts';
+import { needPacks, zonePacks } from './packs.ts';
+import { markObject, marksIn, realm, roadsAt, talesIn, waysides } from './realm.ts';
+import type { Notice } from './useNotice.ts';
+import type { Shelf } from './useShelf.ts';
+import { TOWNS, type Walk } from './useWalk.ts';
+import { landArt, type Mark } from './world/country.ts';
+import type { Art } from './world/land.ts';
+import { hold } from './world/link.ts';
+import { bodyOf, settle } from './world/props.ts';
+
+/** 大道旁的觀察牌：圖擺在路外，走在路上就讀得到 */
+const views: Mark[] = waysides.map((w) => ({ id: w.id, at: w.at, view: { url: WAYSIDE[w.id]!, at: w.art, tall: w.tall } }));
+/** 走進一個地區以前要先備好的圖 */
+const spritesOf = (z: Zone) => [
+  ...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []),
+  ...[...objectsOf(z).flatMap((o) => [o, grow(o)]), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o)),
+  ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).flatMap((t) => (t.sprite ? [settle(artOf(t))] : [])),
+];
+
+type Trip = { walk: Walk; shelf: Shelf; notice: Notice; aims: Aims | null; overlay: Overlay | null; show: (o: Overlay | null) => void };
+
+export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, wait }, aims, overlay, show }: Trip) {
+  const { world, where, zone, at, walked, road, stops, spot, inside } = walk;
+  /** 回城物品只允許從原本打開的行囊扣除。 */
+  const openBag = useRef(overlay);
+  openBag.current = overlay;
+  /** 目前這個地區走過的格子 */
+  const explored = useRef<[number, number][]>([]);
+  /** 在城鎮地圖上點的地方：地圖收起來就帶路過去 */
+  const errand = useRef<string | null>(null);
+  /** 在全圖上點的地方：地圖收起來就沿路走過去 */
+  const bound = useRef<readonly [number, number] | null>(null);
+  /** 王國的地面與樹石；第一次走出城時下載 */
+  const land = useRef<Art | null>(null);
+  /** 走上大地圖以前：地面樹石，還有走在路上的三個夥伴 */
+  const fetchLand = async () => { const [art] = await Promise.all([landArt(), world!.prepare([])]); land.current = art; };
+  useEffect(() => { hold.on = overlay !== null || wait !== null || where === 'title'; }, [overlay, wait, where]);
+
+  /** 走動時每 6 秒記一次位置；離開頁面時立刻寫入 */
+  const mark = () => {
+    const b = book.current;
+    if (!b || spot.current === 'title') return;
+    const town = spot.current === 'zone', id = town ? inside.current.id : 'kingdom', old = b.save.player.mapPos;
+    const now = town ? world!.zoneScene.where : at.current.map((n) => Math.round(n * 10) / 10) as [number, number];
+    if (old?.zone === id && Math.hypot(old.at[0] - now[0], old.at[1] - now[1]) < (town ? 4 : 0.5)) return;
+    b.act({
+      type: 'move', zone: id, at: now, walked: [...walked.current],
+      ...(id === 'kingdom' ? { road: roadsAt(now, b.save.progress.roads) ?? undefined } : { explored: [...explored.current] }),
+    });
+  };
+  const marker = useRef(mark);
+  marker.current = mark;
+  useEffect(() => {
+    const t = setInterval(() => { if (!document.hidden) marker.current(); }, 6000);
+    const leave = () => { if (document.hidden) { marker.current(); void book.current?.flush(); } };
+    // 手機直接滑掉分頁時，有的瀏覽器只送 pagehide
+    const gone = () => { marker.current(); void book.current?.flush(); };
+    document.addEventListener('visibilitychange', leave); window.addEventListener('pagehide', gone);
+    return () => { clearInterval(t); document.removeEventListener('visibilitychange', leave); window.removeEventListener('pagehide', gone); };
+  }, []);
+
+  const big = () => (book.current!.save.dragon.stage === 'hatchling' ? 1 : 1.4);
+  /** 尾聲：一百年後的院子，身後沒有人跟著 */
+  const later = (z: Zone) => {
+    const s = book.current?.save.progress.story;
+    return z.id === 'tower-square' && !!s?.['m7-last-shift']?.ending && !s['m7-pick-up-the-pen']?.ending;
+  };
+  /** 剛開始的早晨：還沒有遇見幼龍和希爾薇，也還不能出城 */
+  const early = (z: Zone) => !!z.home && !book.current?.save.progress.story[z.story]?.ending;
+  const goKingdom = () => {
+    if (spot.current === 'zone' && early(inside.current)) { tell('先去長明塔下看看吧。那個聲音，好像在等你。'); return; }
+    if (!land.current) return ready(fetchLand, goKingdom);
+    if (spot.current === 'zone') marker.current();
+    road.current?.arrive(at.current);
+    const { progress } = book.current!.save, step = mistOf(progress);
+    stops.current = [...TOWNS, ...FAR.filter((f) => f.step <= step)];
+    world!.kingdom({
+      realm: realm().retreat(step), art: land.current, at: at.current, walked: walked.current, places: stops.current,
+      tales: () => talesIn(book.current!.save.progress),
+      marks: [...marksIn(progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views], big: big(),
+    });
+    walk.clear(); show(null); walk.setWhere('kingdom');
+  };
+
+  const view = (z: Zone) => remember(viewOf(z, book.current!.save.progress), book.current!.save.progress);
+  const completed = () => completedOf(book.current!.save.progress);
+  const looks = (z: Zone) => objectsOf(view(z)).map((e) => `${e.id}${e.sprite}${e.at}${e.left?.map((t) => t.id) ?? ''}`).join() + '/' + completed().join();
+  const shown = useRef('');
+  /** 劇情走完一段後，把新出現或消失的東西換上 */
+  const redress = () => {
+    const now = looks(inside.current);
+    if (spot.current !== 'zone' || now === shown.current) return;
+    shown.current = now;
+    const v = view(inside.current);
+    world!.zoneScene.refresh(v, completed(), freshIn(v, book.current!.save.progress));
+  };
+  const goZone = (z: Zone, from: [number, number] | null = null) => {
+    const { progress, player } = book.current!.save, solved = !!progress.story[z.story]?.ending;
+    const calmed = objectsOf(view(z)).flatMap((o) => (o.foe && progress.restored.includes(o.foe) ? [o.id] : []));
+    const opened = objectsOf(view(z)).flatMap((o) => (progress.opened.includes(`${z.id}/${o.id}`) ? [o.id] : []));
+    shown.current = looks(z);
+    world!.zone({
+      zone: view(z), explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade,
+      restored: solved || !!z.home, alone: early(z) || later(z), calmed, opened, at: from, big: big(),
+    });
+    explored.current = [...progress.explored[z.id] ?? []];
+    inside.current = z; walk.setZone(z); walk.setPlace(null); show(null); walk.setWhere('zone');
+  };
+  const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); void aheadOf(z.id); };
+  const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
+  /** 搭驛馬到去過的地方 */
+  const ride = (z: Zone) => {
+    marker.current();
+    at.current = gateOf(z);
+    road.current?.arrive(at.current);
+    ready(() => fetchZone(z), () => { goZone(z); tell(`驛馬把你們送到了${z.name}`); });
+  };
+
+  const homeNearby = where === 'zone' ? !!zone.home : walk.place?.name === home.name || Math.hypot(at.current[0] - START[0], at.current[1] - START[1]) < .5;
+  const returnHome = (item: string) => {
+    const current = book.current;
+    journeyHome(
+      () => !!current && current === book.current && !homeNearby && overlay?.kind === 'bag' && overlay === openBag.current,
+      (arrive) => (land.current ? arrive() : ready(fetchLand, arrive)),
+      () => { marker.current(); return !act({ type: 'use', item }).refused; },
+      () => {
+        openBag.current = null;
+        bound.current = null;
+        at.current = [...START];
+        spot.current = 'kingdom';
+        goKingdom();
+        marker.current();
+        void current!.flush();
+      },
+    );
+  };
+
+  const pins = aims?.pins ?? [], trail = aims?.trail ?? null, free = overlay === null && where !== 'title';
+  useEffect(() => { if (world && where === 'zone') world.zoneScene.point(pins); }, [world, where, zone, JSON.stringify(pins)]);
+  useEffect(() => { if (world && where === 'zone') world.zoneScene.follow(trail); }, [world, where, zone, trail]);
+  useEffect(() => () => world?.zoneScene.stopWalk(), [world, where, aims?.guide, overlay]);
+  /** 沿著大道自動走過去；搖桿一推就停 */
+  const walkTo = (to: readonly [number, number]) => { if (!world!.kingdomScene.walkTo(to)) tell('這裡沒有路通往那邊'); };
+  useEffect(() => { const to = bound.current; if (free && to && where === 'kingdom') { bound.current = null; walkTo(to); } }, [free, where]);
+  useEffect(() => { const id = errand.current; if (free && id) { errand.current = null; world!.zoneScene.guideTo(id, true); } }, [free]);
+
+  return {
+    /** 沒有蓋著任何東西，可以走路 */ free, pins, explored, errand, bound, homeNearby, returnHome,
+    mark: () => marker.current(), later, early, view, redress, goKingdom, goZone, fetchZone, fetchLand, spritesOf, enter, ride, walkTo,
+  };
+}
+export type Travel = ReturnType<typeof useTravel>;
