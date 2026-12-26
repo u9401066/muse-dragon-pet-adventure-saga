@@ -8,7 +8,7 @@
   ],
   "grade": 5,
   "thread": "main",
-  "act": 3,
+  "act": 4,
   "status": "published",
   "zone": "thunder-cliff",
   "giver": "托維",
@@ -224,7 +224,7 @@
       "type": "line",
       "speaker": "nisha",
       "text": "托維！昨天晚上打那麼大的雷，妳一個人在這裡，有沒有受傷？",
-      "en": "Tovi! Are you all right? Did you get hurt last night?",
+      "en": "Tovi! There was so much thunder last night, and you were here alone. Are you hurt?",
       "next": "a05"
     },
     "a05": {
@@ -479,8 +479,8 @@
     "b10": {
       "type": "line",
       "speaker": "woman",
-      "text": "星塔那麼高，又有人整夜不睡看著天。塔上沒有點火，一定有他們的道理。……我一直是這麼想的，所以我也不點。",
-      "en": "The tower is so high, and someone is awake there all night. If there is no fire, there must be a reason. That is what I always thought.",
+      "text": "星塔那麼高，又有人整夜不睡看著天。他們沒有點火，一定有他們的道理。我一直是這麼想的，所以我們山頭的燈火，從來不敢比塔先亮。",
+      "en": "The tower is so high, and someone is awake there all night. If there is no fire, there must be a reason. That is what I always thought. So our fire never came first.",
       "listen": "reason",
       "next": "c01"
     },
@@ -504,8 +504,8 @@
     "c04": {
       "type": "line",
       "speaker": "copyist",
-      "text": "字我認得。可是寫字的人讀完這些信，心裡在想什麼，紙上沒有寫，我不能替她亂猜。",
-      "en": "I know the handwriting. But the paper does not say what the writer was thinking.",
+      "text": "認得，跟天氣籤上的字一樣，是我老師寫的。可是她讀完這些信，心裡在想什麼，紙上沒有寫，我不能替她亂猜。",
+      "en": "Yes. It is the same hand as on the weather notes. My teacher wrote it. But the paper does not say how she felt.",
       "next": "p02"
     },
     "p02": {
@@ -598,7 +598,7 @@
     "t01": {
       "type": "tale",
       "title": "沒有署名的第十一封信",
-      "text": "庫諾搶著要再念一遍自己的那一封。\n\n他清了清喉嚨，站得很直，把「照價賠償」四個字念得又慢又響，念完還點點頭，覺得二十一年前的自己文筆不錯。妮莎笑了，幼龍也笑了。培林母親的雞，兩兄弟難得相同的意見，烏拉婆婆的七個水泡，一封比一封好笑。托維背對著大家切麵包，肩膀也一抖一抖的。\n\n笑到後來，桌上只剩下最後那一張。\n\n那張紙比別的都小，摺得很整齊，底下沒有名字，只按了一個手印。剛才你念的時候，笑聲還沒有停，沒有幾個人聽清楚。席恩把它拿起來，看了看手印，又看了看葛妲。\n\n「再念一次。」葛妲說。\n\n「這是……」\n\n「我不認得字，可是我認得自己的手。」她伸出大拇指，和紙上的印子並排放著。指頭旁邊有一道彎彎的疤，紙上也有。「我說的，他寫的。我說了什麼，念給我聽。」\n\n這第十一封，是葛妲的。席恩念了，念得很小聲。念完「下次看見火，誰還肯走」，連幼龍的尾巴都不動了。\n\n葛妲坐著沒有動。\n\n十六年來，她跟每個路過的人說，那年冬天，她站在門口等北邊的火，火沒有來。她說過很多次，說得比誰都清楚。\n\n「原來我說過這種話。」她說，「是我先說，看見火也不想走的。」\n\n「可是妳說的又沒有錯！」妮莎急了，「大家就是會這樣啊！而且妳又不知道後來……」\n\n「我沒有說我錯了。」葛妲把帽子拿下來，放在膝蓋上，用手把帽簷撫平。她一放手，它又歪回去了。「我是說，我說過。我忘了。」\n\n庫諾不笑了。他把自己那封信拿過去，從頭到尾看了一遍，再翻到背面。背面什麼也沒有。\n\n「最後那一句，我沒有寫。」他說。\n\n沒有人問他是哪一句。聽完過那個故事的人都知道。那天早上的谷地，踩扁的乳酪，一人一塊，全高原的人坐在石頭上。他寫了乳酪熟了三年，寫了一共兩塊，寫了照價賠償，就是沒有寫，那是他做過最好吃的一塊。\n\n「我以為他們知道。」庫諾說。\n\n托維把麵包放到桌上，一人面前一片。\n\n「寫來的，我們收著。」她說，「沒寫來的，就沒有人知道了。」\n\n麵包是昨天的，有一點硬。大家都低著頭吃，吃了很久。",
+      "text": "庫諾搶著要再念一遍自己的那一封。\n\n他清了清喉嚨，站得很直，把「照價賠償」四個字念得又慢又響，念完還點點頭，覺得二十一年前的自己文筆不錯。妮莎笑了，小龍也笑了。培林母親的雞，兩兄弟難得相同的意見，烏拉婆婆的七個水泡，一封比一封好笑。托維背對著大家切麵包，肩膀也一抖一抖的。\n\n笑到後來，桌上只剩下最後那一張。\n\n那張紙比別的都小，摺得很整齊，底下沒有名字，只按了一個手印。剛才你念的時候，笑聲還沒有停，沒有幾個人聽清楚。席恩把它拿起來，看了看手印，又看了看葛妲。\n\n「再念一次。」葛妲說。\n\n「這是……」\n\n「我不認得字，可是我認得自己的手。」她伸出大拇指，和紙上的印子並排放著。指頭旁邊有一道彎彎的疤，紙上也有。「我說的，他寫的。我說了什麼，念給我聽。」\n\n這第十一封，是葛妲的。席恩念了，念得很小聲。念完「下次看見火，誰還肯走」，連小龍的尾巴都不動了。\n\n葛妲坐著沒有動。\n\n十六年來，她跟每個路過的人說，那年冬天，她站在門口等北邊的火，火沒有來。她說過很多次，說得比誰都清楚。\n\n「原來我說過這種話。」她說，「是我先說，看見火也不想走的。」\n\n「可是妳說的又沒有錯！」妮莎急了，「大家就是會這樣啊！而且妳又不知道後來……」\n\n「我沒有說我錯了。」葛妲把帽子拿下來，放在膝蓋上，用手把帽簷撫平。她一放手，它又歪回去了。「我是說，我說過。我忘了。」\n\n庫諾不笑了。他把自己那封信拿過去，從頭到尾看了一遍，再翻到背面。背面什麼也沒有。\n\n「最後那一句，我沒有寫。」他說。\n\n沒有人問他是哪一句。聽完過那個故事的人都知道。那天早上的谷地，踩扁的乳酪，一人一塊，全高原的人坐在石頭上。他寫了乳酪熟了三年，寫了一共兩塊，寫了照價賠償，就是沒有寫，那是他做過最好吃的一塊。\n\n「我以為他們知道。」庫諾說。\n\n托維把麵包放到桌上，一人面前一片。\n\n「寫來的，我們收著。」她說，「沒寫來的，就沒有人知道了。」\n\n麵包是昨天的，有一點硬。大家都低著頭吃，吃了很久。",
       "glossary": [
         {
           "word": "文筆",
@@ -749,7 +749,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "sad",
-      "text": "看見火，他們就會知道暴風要來，先把船拉上岸……再去叫醒隔壁的人。",
+      "text": "看見火，他們就知道暴風要來，會先把船拉上岸，再去叫醒隔壁的人。",
       "en": "When they see the fire, they will pull their boats up first. Then they will wake up the people next door.",
       "listen": "boats",
       "next": "d10"
@@ -931,6 +931,12 @@
     "g03": {
       "type": "narration",
       "text": "隔天早上，托維打開門，門階上放著兩塊乳酪，用乾淨的布包著。底下壓著一張紙：「不必照價。庫諾。」托維數了數，兩塊，一塊也沒有少。",
+      "next": "g03b"
+    },
+    "g03b": {
+      "type": "narration",
+      "text": "也有兩家不高興。一家把信搶過去，說：「我當年罵得沒錯，白走就是白走！」另一家連門都沒有開。妮莎站了一會兒，才把信塞進門縫。托維聽完，只說：「這樣也好，總算有人告訴我了。」",
+      "en": "Two families were not happy. One man said, \"I was right to be angry!\" The other family did not open the door. \"Well, now I know,\" said Tovi.",
       "next": "h01"
     },
     "g04": {
@@ -948,6 +954,12 @@
     "g06": {
       "type": "narration",
       "text": "庫諾帶來一塊扁扁的乳酪，跟那天早上一樣掰開，一人分一塊，大家坐在石階上吃。他把信翻過來，寫了很久：那天大家坐在一起吃的，是他做過最好吃的乳酪。整個背面都寫滿了。",
+      "next": "g06b"
+    },
+    "g06b": {
+      "type": "narration",
+      "text": "也有兩家不肯來。妮莎下山去請，一家隔著門喊：「我當年罵得沒錯，白走就是白走！」另一家連門都沒有開。托維把那兩封信放回最上面。「好話壞話，都不可丟。」她說。",
+      "en": "Two families did not come. One man said, \"I was right to be angry!\" The other family did not open the door. Tovi kept their letters, too.",
       "next": "h01"
     },
     "h01": {
@@ -958,8 +970,8 @@
     "h02": {
       "type": "line",
       "speaker": "copyist",
-      "text": "糟了。星塔的天氣籤十天送一次，照日子算，送籤的人今天傍晚就會走到這裡。他還在路上。",
-      "en": "New weather notes come every ten days. The man with the notes should be here this evening.",
+      "text": "糟了！星塔的天氣籤十天送一次，照日子算，送籤的人今天傍晚就會走到這裡。他現在一定還在路上。",
+      "en": "Oh no! New weather notes come every ten days. The man with the notes should be here this evening. He must be on the road now.",
       "next": "h03"
     },
     "h03": {

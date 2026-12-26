@@ -4539,3 +4539,16 @@
 ### 小蘆（就是綁布條的女人）`ribbon-woman`
 設定圖用前面的「綁布條的女人」。國一寒假在灰渡碼頭出場，本名在那一幕由她自己念出來。四十三歲。
 - 地圖：正面立牌一張（先借用 `woman`）
+
+### 老亨 `old-heng`
+
+雷痕崖從前的守鈴人，年輕時從南邊的河上來，守了四十年的鈴。410 年把鈴抱回家，那年冬天過後又活了兩年，已經過世，只在舊事裡出場。七十歲上下，男，1.60 公尺。
+
+- 臉與髮：瘦小，臉晒得像皺皮的梨子，白頭髮剪得很短，兩隻耳朵特別大
+- 衣著：褪色的橘褐厚背心，打補丁的羊毛長褲，腰上掛著一塊擦鈴的布
+- 隨身物：一個銅鈴，比他的頭還大，兩隻手抱著
+- 姿態與脾氣：說話很慢，愛說笑，先替別人找臺階下；聽人說話時，耳朵會轉向有風的那一邊
+- 關係：教伊蓮和托維的父親聽鈴；葛妲的鄰居
+- 立繪：neutral（目前借用 `elder`）
+- 地圖：不在地圖上
+- 外觀：`a small thin medieval bell keeper man of seventy, sun-browned wrinkled face, very large ears, short white hair, faded orange-brown padded vest, patched wool trousers, a polishing cloth on his belt, hugging a big bronze bell in both arms, gentle teasing smile`
