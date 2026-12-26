@@ -41,6 +41,7 @@
 
 /* 行動按鈕：在底部列正上方，寬而不高 */
 .phone .act { position: absolute; z-index: 2; left: 12px; right: 12px; bottom: calc(var(--dock) + 8px); max-width: 340px; min-height: 48px; margin: 0 auto; padding: 5px 16px; border: 2px solid #5a1a0e; border-radius: 6px; font-weight: 700; line-height: 1.35; text-wrap: balance; }
+.phone .act[data-story]::after { content: attr(data-story); display: block; overflow: hidden; font-size: 13px; font-weight: 400; line-height: 1.35; opacity: .92; text-overflow: ellipsis; white-space: nowrap; }
 
 /* 浮動搖桿：整片地圖都按得到，壓在所有按鈕下面 */
 .reach { position: absolute; z-index: 1; inset: 0 0 var(--dock); touch-action: none; }

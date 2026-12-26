@@ -38,6 +38,8 @@ import { CYCLE as VISIT_CYCLE, errand, turnTo, type Turn } from '../../../assets
 import { frameAt } from './gait.ts';
 import { Blank, CYCLE, face as turnFigure, footShade, Pace, Party, stature } from './walker.ts';
 
+/** 鎮上現在的樣子；劇情走完一段、對手復名以後換上 */
+export interface Town { zone: Zone; completed: string[]; /** 還沒走近看過的痕跡 */ fresh: string[]; /** 已經復名的對手 */ calmed: readonly string[] }
 export interface ZoneInit {
   explored?: readonly [number, number][];
   zone: Zone; completed?: string[]; foes: Foe[]; childGrade: number; restored: boolean; calmed: string[]; /** 已打開的箱子 */ opened: string[]; /** 還沒有幼龍 */ alone: boolean; at: [number, number] | null; big: number; dpr: number; still: boolean;
@@ -113,6 +115,8 @@ export class ZoneScene extends Phaser.Scene {
   private pace = new Pace();
   /** 開門的暗場進行中 */
   private busy = false;
+  /** 換場時收到、還沒換上的樣子 */
+  private owed: Town | null = null;
   private passing = false;
   constructor() { super('zone'); }
 
@@ -205,6 +209,8 @@ export class ZoneScene extends Phaser.Scene {
     this.point(this.pins);
     this.follow(this.trail);
     emit('near', null);
+    // 重新走進來時帶的就是最新的樣子；只有進出房間才可能還欠著
+    if (!data.back) this.owed = null;
     const { wanted } = this;
     this.wanted = null;
     if (wanted) this.time.delayedCall(80, () => this.guideTo(wanted, this.any));
@@ -474,11 +480,14 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   /** 街上交任務只替換有變化的物件，保留鏡頭、隊伍、行走中的鎮民與探索霧。 */
-  refresh(zone: Zone, completed = this.d.completed ?? [], fresh: string[] = []): void {
-    if (!this.ready || this.busy || zone.id !== this.d.zone.id) return;
+  refresh(now: Town): void {
+    if (now.zone.id !== this.d.zone.id) return;
+    // 正在開門或換場：先記著，畫面好了再換，不能丟掉
+    if (!this.ready || this.busy) { this.owed = now; return; }
+    const { zone, completed, fresh, calmed } = now;
     if (this.d.room) {
       this.passing = true;
-      this.scene.restart({ ...this.d, zone, completed, fresh, back: true, quiet: true, at: [this.party.x, this.party.y] } satisfies ZoneInit);
+      this.scene.restart({ ...this.d, zone, completed, fresh, calmed: [...calmed], back: true, quiet: true, at: [this.party.x, this.party.y] } satisfies ZoneInit);
       return;
     }
     this.stopWalk();
@@ -492,6 +501,7 @@ export class ZoneScene extends Phaser.Scene {
       if (fire) lights.fires.push([this.lamp.x + fire[0], this.lamp.y - fire[1], fire[2]]);
     }
     this.streetObjects(lights);
+    for (const id of calmed) this.calm(id);
     this.streetAir(lights, zone.rows[0]!.length * TILE, zone.rows.length * TILE);
     this.daylight?.relight(lights);
     this.tone(this.d.restored ? 1 : 0);
@@ -536,7 +546,7 @@ export class ZoneScene extends Phaser.Scene {
 
   calm(id: string): void {
     const a = this.actors.find((e) => e.o.id === id);
-    if (!a) return;
+    if (!a || this.d.calmed.includes(id)) return;
     this.d.calmed.push(id);
     a.tag?.destroy();
     delete a.tag;
@@ -711,6 +721,7 @@ export class ZoneScene extends Phaser.Scene {
     this.air.update(time, dt, this.daylight?.update(delta, party, held));
     this.motion?.update(time, dt, p.x, p.y, this.d.restored);
     if (this.busy) return;
+    if (this.owed) { const now = this.owed; this.owed = null; return this.refresh(now); }
     // 走到房間門口的最外緣，直接走出去
     if (this.d.room && !held && stick.y > 0.3 && atGate(this.gates[0]!, p.x, p.y) && p.y > this.gates[0]!.y + 6) return this.pass(this.gates[0]!);
     if ((this.tick += dt) < 100) return;

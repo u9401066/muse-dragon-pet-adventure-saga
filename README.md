@@ -97,6 +97,7 @@
 - [docs/reading.md](docs/reading.md) — **書庫：閱讀測驗的產出準則與流程**
 - [docs/chapters.md](docs/chapters.md) — 章節規劃（每年級四章，含劇情祕密）
 - [docs/curriculum-map.md](docs/curriculum-map.md) — **課綱與劇情對照表**：每個學習重點藏在故事哪裡、還缺什麼（含劇情祕密）
+- [docs/trigger.md](docs/trigger.md) — 觸發規則：同一件事只演一次
 - [docs/sky.md](docs/sky.md) — 日夜、太陽、月相與真正的時間
 - [docs/leave.md](docs/leave.md) — 每個出題畫面怎麼先離開、怎麼接著讀
 - [docs/battle.md](docs/battle.md) — 喚名戰設計與接手說明（Codex 負責）

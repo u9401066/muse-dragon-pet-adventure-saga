@@ -5,7 +5,8 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { itemFileSchema, foeFileSchema, questSchema, storyChapterSchema, zoneSchema, type Quest, type StoryNode, type Zone } from '../src/content/schema.ts';
 import { isBlocked, objectsOf, present, reachable, roomZone, routeTo, safePosition, standTiles, step, TILE } from '../src/engine/map.ts';
 import { atEnd, clarity, loudness, printsAlong } from '../src/engine/trail.ts';
-import { passed, sealed, turnTo, unfinished, volumeOf, actOf, changedTalk, dress, evidenceOf, has, closedTo, nextStop, onOffer, partsDone, questAt, AT_ONCE, stateOf, trackedOf } from '../src/engine/quest.ts';
+import { passed, sealed, turnTo, unfinished, volumeOf, actOf, changedTalk, dress, evidenceOf, has, closedTo, nextStop, onOffer, partsDone, AT_ONCE, stateOf, trackedOf } from '../src/engine/quest.ts';
+import { scriptAt } from '../src/engine/trigger.ts';
 import { defaultSave } from '../src/save/types.ts';
 
 const json = (p: string): unknown => JSON.parse(readFileSync(p, 'utf-8'));
@@ -99,6 +100,8 @@ describe('smoke：跟著線索走', () => {
 });
 
 describe('smoke：支線進度', () => {
+  /** 只有一章、章也走完了的小鎮 */
+  const spot = { id: 'millstone', story: 'ch', beats: [], objects: [] } as unknown as Zone;
   const end: StoryNode = { type: 'ending', endingId: 'kept', title: '收好了', entry: '測試用的日記：我們把東西收回原來的地方，門關好，燈也熄了，隔天早上再來看一次，一樣也沒有少，大家才放心回家。' };
   const quest = { questId: 'q3-demo', zone: 'millstone', needs: ['done:ch:good'], beats: [{ object: 'a', at: 'n1', until: 'n2', objective: '一' }, { object: 'b', at: 'n2', objective: '二' }], adds: [{ id: 'cup', kind: 'clue', sprite: 'stone', name: '杯子', at: [1, 1] }, { id: 'gone', kind: 'clue', sprite: 'stone', name: '灰', at: [2, 1], when: 'after' }], changes: [{ object: 'a', talk: ['謝謝'] }], nodes: { n1: { type: 'narration', text: '一', next: 'n2' }, n2: end } } as unknown as Quest;
   const bare = { id: 'millstone', objects: [], rooms: undefined } as unknown as Parameters<typeof dress>[0];
@@ -109,10 +112,10 @@ describe('smoke：支線進度', () => {
     expect([has(p, 'done:ch'), has(p, 'done:ch:good'), stateOf(quest, p)]).toEqual([true, false, 'hidden']);
     p.story.ch = { beat: 1, at: null, ending: 'good', turns: [] };
     expect(stateOf(quest, p)).toBe('open');
-    expect(questAt([quest], 'millstone', 'a', p)?.questId).toBe('q3-demo');
+    expect(scriptAt([quest], spot, 'a', p, [])).toBe('q3-demo');
     expect(dress(bare, [quest], p).objects.map((o) => o.id)).toEqual(['cup']);
     p.story['q3-demo'] = { beat: 1, at: null, ending: null, turns: [] };
-    expect([stateOf(quest, p), questAt([quest], 'millstone', 'a', p), questAt([quest], 'millstone', 'b', p)?.questId]).toEqual(['taken', undefined, 'q3-demo']);
+    expect([stateOf(quest, p), scriptAt([quest], spot, 'a', p, []), scriptAt([quest], spot, 'b', p, [])]).toEqual(['taken', undefined, 'q3-demo']);
     expect(changedTalk([quest], 'millstone', 'a', p)).toBeUndefined();
     p.story['q3-demo'] = { beat: 2, at: null, ending: 'kept', turns: [] };
     expect([stateOf(quest, p), changedTalk([quest], 'millstone', 'a', p)]).toEqual(['done', ['謝謝']]);
@@ -133,7 +136,7 @@ describe('smoke：支線進度', () => {
     const list = [{ ...quest, questId: 'q3-side', needs: [] } as unknown as Quest, act(3, 'done:m3-2'), act(2, 'done:ch')];
     expect(actOf(list, 'millstone', p)).toBeUndefined();
     p.story.ch = { beat: 1, at: null, ending: 'x', turns: [] }; p.story['q3-side'] = { beat: 0, at: 'n1', ending: null, turns: [] };
-    expect([actOf(list, 'millstone', p)?.questId, questAt(list, 'millstone', 'a', p)?.questId]).toEqual(['m3-2', 'm3-2']);
+    expect([actOf(list, 'millstone', p)?.questId, scriptAt(list, spot, 'a', p, [])]).toEqual(['m3-2', 'm3-2']);
     p.story['m3-2'] = { beat: 2, at: null, ending: 'x', turns: [] };
     expect(actOf(list, 'millstone', p)?.questId).toBe('m3-3');
   });
@@ -292,7 +295,7 @@ describe('smoke：任務指引', () => {
     expect(passed(gap.questId, quests, zones, p)).toBe(true);
     expect(actOf(quests, 'millstone', p, zones)).toBeUndefined(); expect(unfinished(town, quests, p, zones)).toBe(false);
     expect(nextStop(route(3), quests, p, 3)!.id).toBe('three-lamps-harbor');
-    expect(questAt(quests, 'millstone', gap.beats[0]!.object, p)!.questId).toBe(gap.questId); // 找到那個人，還是演得到
+    expect(scriptAt(quests, town, gap.beats[0]!.object, p, zones)).toBe(gap.questId); // 找到那個人，還是演得到
     // 新的一幕接在最後面，就照常往下走
     delete p.story[last.questId];
     expect(actOf(quests, 'millstone', p, zones)!.questId).toBe(last.questId);
