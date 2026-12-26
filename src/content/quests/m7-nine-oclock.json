@@ -1,0 +1,763 @@
+{
+  "questId": "m7-nine-oclock",
+  "title": "九點，桌上三樣東西",
+  "curriculum": [
+    "國 Be-IV-1",
+    "社 公Cc-IV-2"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 5,
+  "status": "published",
+  "zone": "tower-square",
+  "giver": "林妮",
+  "note": "鐘敲九下。桌上有一本全對的書、一把裁紙刀、一張留了寬邊的紙。大家都把手收回去，看著你。",
+  "needs": [
+    "done:m7-open-granary"
+  ],
+  "cast": {
+    "elaine": "伊蓮",
+    "otto": "奧托",
+    "glenn": "葛蘭",
+    "maree": "瑪芮",
+    "rhodes": "羅德",
+    "cyrus": "賽勒斯",
+    "nora": "諾拉",
+    "linnie": "林妮",
+    "waiting-man": "等路的人",
+    "bart": "巴特"
+  },
+  "beats": [
+    {
+      "object": "page-stairs",
+      "at": "a01",
+      "until": "b01",
+      "objective": "天上還剩十一顆星。上樓，把五條紙邊放回去"
+    },
+    {
+      "object": "nine-table",
+      "at": "b01",
+      "objective": "桌上放著三樣東西。大家都看著你"
+    }
+  ],
+  "adds": [
+    {
+      "id": "otto-roof",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "奧托",
+      "room": "page-room",
+      "at": [
+        2,
+        5
+      ],
+      "talk": [
+        "奧托把身上的紙條一張一張翻過來找。「我記得有一顆，每天都最晚走。」他拍拍口袋，先笑了，「叫什麼呢？」"
+      ]
+    },
+    {
+      "id": "linnie-stairs",
+      "kind": "npc",
+      "sprite": "linnie",
+      "name": "林妮",
+      "room": "page-room",
+      "at": [
+        3,
+        7
+      ],
+      "when": "after",
+      "talk": [
+        "「一個一個來。手上有句子的，先在嘴裡念一遍。」林妮在樓梯口發號碼牌，她自己拿的是最後一號。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "cyrus-book",
+      "talk": [
+        "那本書移到桌角了，離燈很近，離墨水瓶很遠。封面一點灰塵也沒有。"
+      ]
+    },
+    {
+      "object": "paper-knife",
+      "talk": [
+        "裁紙刀躺在盒子裡，刀柄上纏著一段舊布。蓋子沒有關緊。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "晚上八點。塔裡每一盞燈都點亮了。你爬上往塔頂的梯子，風從四面八方灌進來，把你的頭髮吹得站起來。伊蓮趴在欄杆上，正在數星星。",
+      "en": "It is eight o'clock at night. Every lamp in the tower is on. You climb to the roof. The wind makes your hair stand up. Elaine is counting the stars.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "十一。……昨天這個時候，還有四十幾顆。看得到的更多，可是叫不出名字的，我不敢數。",
+      "en": "Eleven. ... Last night, there were more than forty. I can see others, but I don't count a star if nobody knows its name.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "奧托坐在她旁邊，裹著三條毯子，八十歲了，兩條腿掛在欄杆外面晃。他全身貼滿了提醒自己的紙條，風一吹，像一棵長滿葉子的樹。",
+      "en": "Otto sits next to her in three blankets. He is eighty. There are little notes all over him, and in the wind he looks like a tree full of leaves.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "otto",
+      "text": "妳報，我寫。寫了就跑不掉。……剛剛那一顆叫什麼？",
+      "en": "You say it, and I will write it. Then it can't run away. ... What was that last one called?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "井口。",
+      "en": "The Well.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "otto",
+      "text": "對，井口。我教妳的。",
+      "en": "Right, the Well. I taught you that one.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "passage",
+      "title": "奧托的紙條",
+      "text": "今天晚上還叫得出名字的星星：\n\n犁頭。春天在東邊。\n鵝頸。彎的那三顆算一顆。\n燭芯。會抖。\n老船夫。瑪芮說海上叫 the Old Man。\n鐵砧。\n井口。\n牧羊狗。跟在老船夫後面跑。\n補鞋針。很細，要瞇眼睛。\n早起的人。\n空碗。\n小妹妹。旁邊沒有別的星，可是很亮。\n\n一共十一顆。\n\n還有一顆，低低的，在西邊。每天都最晚走。我小時候問過我媽媽，她跟我說了。叫什麼呢？\n（想起來再補。留一格。）",
+      "questions": [
+        {
+          "id": "m7-nine-oclock-a07-1",
+          "level": "retrieve",
+          "prompt": "哪一顆星星，瑪芮和海上的人有另外一個叫法？",
+          "choices": [
+            "早起的人",
+            "牧羊狗",
+            "老船夫",
+            "小妹妹"
+          ],
+          "answer": 2,
+          "explanation": "紙條上寫：「老船夫。瑪芮說海上叫 the Old Man。」"
+        },
+        {
+          "id": "m7-nine-oclock-a07-2",
+          "level": "infer",
+          "prompt": "西邊低低的那一顆，奧托看得見它，為什麼沒有把它算進十一顆裡？",
+          "choices": [
+            "他想不起它的名字",
+            "它太低了，不算在天上",
+            "它不夠亮，他不確定是不是星星",
+            "他要留給伊蓮去數"
+          ],
+          "answer": 0,
+          "explanation": "標題寫的是「還叫得出名字的星星」。那一顆他記得位置，記得它最晚走，只有名字沒有想起來。"
+        },
+        {
+          "id": "m7-nine-oclock-a07-3",
+          "level": "interpret",
+          "prompt": "想不起名字，奧托還是寫了一大段，又留了一格。這樣寫有什麼用？",
+          "choices": [
+            "讓看的人知道他年紀大，要幫他的忙",
+            "紙條比較長，風才不會把它吹走",
+            "他想讓那顆星星排在最前面",
+            "知道多少先寫下來，以後接得下去"
+          ],
+          "answer": 3,
+          "explanation": "在哪裡、什麼時候走、誰告訴他的，都寫了。留下那一格，等他自己想起來，或是別人來補。"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "白離塔門還有兩條街。明天早上會不會停，不知道。……你下去吧，他們在等你。樓梯第七階會響，不是壞掉。",
+      "en": "The white is two streets away. Will it stop tomorrow morning? I don't know. ... Go down now. They are waiting for you. The seventh step makes a noise, but it is not broken.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你走下來。房間中間，編年史攤開在桌上，大得像一張床。書脊的地方空了一道縫，十八年前，有一頁從那裡被裁下來。",
+      "en": "You go down. The Chronicle is open on the table. It is as big as a bed. There is a thin gap in the middle, where a page was cut out eighteen years ago.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "諾拉抱著一張新紙走過來。四邊都留了三根手指寬，是瑪芮請紙坊做的。紙坊的人趕了一個夏天，做壞了十六張，這是第十七張。",
+      "en": "Nora brings a new sheet of paper with wide margins. Maree asked the paper mill to make it. Sixteen sheets were not good enough. This is number seventeen.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "我不敢碰。……好啦，我碰。你幫我看，我手有沒有在抖。",
+      "en": "I am afraid to touch it. ... All right, I will touch it. Please watch my hands for me.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "order",
+      "prompt": "要把新的一頁縫進舊書裡。替諾拉想好先後，縫錯了，紙會破。",
+      "items": [
+        "把書壓平，看清楚書脊上有幾個舊針孔",
+        "新紙夾進去，中間的摺線對準書脊",
+        "照著舊的針孔，在新紙上扎一樣多的洞",
+        "從最中間那個洞下針，往兩邊縫",
+        "拉緊，打結，把線頭剪短"
+      ],
+      "hint": "先看，再放，再扎洞。針要有洞才走得過去，結要最後打。",
+      "explanation": "書上本來就有五個針孔，新紙照著它扎，線才會走回原來的路。諾拉打結的時候咬著嘴唇，打了兩次。",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "新紙站在那裡了，白白的，四邊空空的。諾拉吐了一口好長的氣。然後她退開，把位子讓給後面的五個人。",
+      "en": "The new page is in its place. It is white and empty. Nora breathes out at last. Then she steps back and makes room for the five people behind her.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "五個人裁那一頁的時候，一人一刀，一人留了一條紙邊。二月的時候，五條紙邊在圓桌上拼起來過，那次是你拼的。今天晚上，要他們自己放。",
+      "en": "Eighteen years ago, each of the five made one cut, and each kept one strip of paper. In February, you put the strips together. Tonight, they must do it themselves.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "葛蘭先來。他的圍裙還沒有脫，手上都是麵粉。他那一刀最淺，淺得像沒有割下去。他把紙邊放好，用大拇指壓了一下，留下一個白白的指印。",
+      "en": "Glenn is first. He is still wearing his apron. His cut was the lightest. He puts down his strip, and his thumb leaves a white mark.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "那天我想，割淺一點，也許不算。……放好了。鍋子還在火上，我先下去。",
+      "en": "That day I thought, if I cut only a little, it may not count. ... There. The pots are on the fire. I must go down.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "伊蓮從梯子上跑下來，頭髮裡都是風。她放得很快，好像怕自己會停住，放完了，她把食指放在邊邊上，等它不翹了才拿開。她又跑上去了。",
+      "en": "Elaine runs down with the wind in her hair. She puts her strip down fast. She holds it with one finger until it lies flat. Then she runs back up.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "瑪芮剛從河口回來，鞋子裡還有水，走一步響一聲。她把紙邊拿出來，包得很仔細，外面是油布，裡面是手帕。她把它轉了一下，又轉回來。",
+      "en": "Maree has just come from the river. Her shoes are full of water. Her strip is in oilcloth and a handkerchief. She turns it once, and then turns it back.",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "十八年。It never got wet. 我一次都沒有讓它碰到水。",
+      "en": "Eighteen years. It never got wet. I never let any water touch it.",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "narration",
+      "text": "羅德站在桌子前面，看著自己手上的紙，很有禮貌地問，這是誰的。哈根說，是您的，元帥。羅德低頭看，那一刀歪了，歪了兩次。",
+      "en": "Rhodes looks at the paper in his hand and asks politely whose it is. “It is yours, Marshal,” says Hagen. Rhodes looks down. The cut is not straight.",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "切這一刀的人，不想切。",
+      "en": "The person who cut this did not want to.",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "narration",
+      "text": "沒有人說話。他把紙邊放下去，找了一會兒，歪的地方對上歪的地方，剛好。他滿意地點點頭，問葛蘭留下來的那個麵粉指印，可不可以吃。",
+      "en": "Nobody speaks. He moves the strip until it fits. Then he smiles and looks at the flour on Glenn's strip. “Can I eat this?” he asks.",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "narration",
+      "text": "最後是賽勒斯。他那一條最齊，像用尺畫的。他拿著它站了很久，久到樓下的鐘敲了八點三刻。放下去的時候，角對角，邊對邊，一次就好。",
+      "en": "Cyrus is the last. His cut is perfectly straight. He stands there with it until the clock strikes a quarter to nine. Then he puts it down, corner to corner.",
+      "next": "a24"
+    },
+    "a24": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "這是我切得最好的一刀。",
+      "en": "It is the best cut I ever made.",
+      "next": "a25"
+    },
+    "a25": {
+      "type": "narration",
+      "text": "他說完，把手收回袖子裡。五條紙邊圍成一圈，圍著中間那張空白的紙。你看著它，覺得它在看你。",
+      "en": "He puts his hands back into his sleeves. Five strips lie around one white page. You look at it, and you feel that it is looking at you.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "風從每一條縫鑽進來，書頁一直掀，嘩、嘩、嘩。桌子旁邊站了一圈人，沒有人叫他們來，他們自己就站在那裡了。小龍的頭從東邊的窗戶伸進來，下巴放在窗臺上。",
+      "en": "The wind comes in everywhere, and the pages keep turning. There is a circle of people around the table. The dragon has put his head through the window.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "桌上放著三樣東西。左邊是一本新書，厚得要兩隻手才抱得動。中間是一個木盒，盒子開著，裡面是一把裁紙刀。右邊是那張留了寬邊的紙。",
+      "en": "There are three things on the table. On the left is a new book, very thick. In the middle is an open box with a paper knife in it. On the right is the page with wide margins.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "passage",
+      "title": "木板上的三張紙",
+      "text": "（貼在樓梯口，誰都可以讀。）\n\n第一張　賽勒斯的字\n做法：用新抄的書換掉舊書。每一個字核對過三遍。\n要幾個人：四十個抄寫的人，都在樓上。樓下不用留人。\n今天晚上寫完，明天早上誰也不會痛。\n查不到的，沒有寫。\n\n第二張　等路的人的字\n做法：把裝訂的線剪開。\n要幾個人：一個。一刻鐘就好。\n以後沒有這本書，也就不必再有人坐在這裡。\n招牌上的字會不會回來：不會。\n\n第三張　林妮的字\n做法：中間寫那幾天，邊上讓大家寫。寫錯了不擦，旁邊再補一句。\n要幾個人：愈多愈好。樓下還要有人頂著門，寫多久，頂多久。\n會很慢，也會寫錯。明年、後年，都要有人來改。\n天亮以前寫不寫得完：不知道。",
+      "questions": [
+        {
+          "id": "m7-nine-oclock-b03-1",
+          "level": "retrieve",
+          "prompt": "哪一個做法，需要樓下有人頂著門？",
+          "choices": [
+            "換上新抄的書",
+            "把裝訂的線剪開",
+            "留寬邊讓大家寫",
+            "三個做法都需要"
+          ],
+          "answer": 2,
+          "explanation": "第三張寫著：「樓下還要有人頂著門，寫多久，頂多久。」第一張寫樓下不用留人，第二張只要一個人。"
+        },
+        {
+          "id": "m7-nine-oclock-b03-2",
+          "level": "infer",
+          "prompt": "三張紙都寫了一件對自己不利的事。賽勒斯那一張，是哪一句？",
+          "choices": [
+            "每一個字核對過三遍",
+            "樓下不用留人",
+            "明天早上誰也不會痛",
+            "查不到的，沒有寫"
+          ],
+          "answer": 3,
+          "explanation": "別的句子都在說這個辦法的好處。「查不到的，沒有寫」是他自己把缺的地方講出來，沒有藏。"
+        },
+        {
+          "id": "m7-nine-oclock-b03-3",
+          "level": "evaluate",
+          "prompt": "有人想知道：「哪一個辦法，之後每年都還要有人做事？」他該看哪一句？",
+          "choices": [
+            "今天晚上寫完，明天早上誰也不會痛",
+            "明年、後年，都要有人來改",
+            "要幾個人：一個。一刻鐘就好",
+            "四十個抄寫的人，都在樓上"
+          ],
+          "answer": 1,
+          "explanation": "只有第三張講到明年和後年。它好不好是另外一件事，要先看清楚它要多少人、做多久。"
+        },
+        {
+          "id": "m7-nine-oclock-b03-4",
+          "level": "interpret",
+          "prompt": "三張紙的格式差不多，都寫做法、要幾個人、會怎麼樣。這樣寫對讀的人有什麼好處？",
+          "choices": [
+            "一條一條對著看，自己比較",
+            "字比較少，很快就能讀完",
+            "看得出來是同一個人寫的",
+            "不用讀完，就知道選哪一張"
+          ],
+          "answer": 0,
+          "explanation": "問一樣的問題，才比得出不一樣的地方。看完要選哪一張，由讀的人自己決定。"
+        }
+      ],
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我抄了一輩子，沒有抄過這麼好的一本。……你們都累了。今天晚上寫完，明天早上誰也不會痛。",
+      "en": "I have copied books all my life, and this is the best one. ... You are all tired. If we finish it tonight, nobody will feel any pain tomorrow.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "他把手放在封面上，沒有推過來。他說得很小聲，好像旁邊有人在睡覺。你想起他在圓桌上講過的那句話：你可以在家裡睡覺。",
+      "en": "He puts his hand on the book, but he does not push it to you. You remember what he told you in February. “You can be at home in your bed.”",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "我坐過那張椅子，十一年。……剪開它，就不必再有人坐在這裡。你不必，後面的人也不必。",
+      "en": "I sat in that chair for eleven years. ... Cut it open, and nobody will have to sit here again. Not you, and not anyone after you.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "他把木盒轉了一下，讓刀柄朝著你。刀柄上纏的布已經洗得沒有顏色了，打結的地方卻是新的，他今天重新綁過。",
+      "en": "He turns the box so that the handle is on your side. The old cloth around it has no color now, but the knot is new.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "branch",
+      "if": {
+        "flag": "asked-afraid"
+      },
+      "then": "b20",
+      "else": "b30"
+    },
+    "b20": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "你問過我，那時候怕不怕。……我說不怕。後來我回去洗杯子，手抖得把杯子掉進水裡。我想，還是跟你說一聲。",
+      "en": "You asked me once if I was afraid. I said no. Later, when I washed my cup, my hand shook so much that I dropped it. I thought I should tell you.",
+      "next": "b30"
+    },
+    "b30": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "那我說這一張。會很慢，也會寫錯。明年、後年，都要有人來改。……我沒有別的好話可以說了。樓梯上有人在排隊，他們自己來的。",
+      "en": "Then I will speak for this one. It will be slow, and there will be mistakes. People will have to fix it next year, and the year after that. ... There are people waiting on the stairs. Nobody asked them to come.",
+      "next": "b31"
+    },
+    "b31": {
+      "type": "narration",
+      "text": "說完了。三個人都把手收回去。屋子裡只剩下風，和書頁翻動的聲音。燈一直晃，有人往前走了一步，替你把燈拿穩。",
+      "en": "They have finished. All three take their hands away. You hear only the wind and the pages. The light is shaking, so someone steps forward and holds the lamp for you.",
+      "next": "b32"
+    },
+    "b32": {
+      "type": "branch",
+      "if": {
+        "flag": "heard-glenn"
+      },
+      "then": "b50",
+      "else": "b40"
+    },
+    "b40": {
+      "type": "branch",
+      "if": {
+        "flag": "heard-elaine"
+      },
+      "then": "b52",
+      "else": "b41"
+    },
+    "b41": {
+      "type": "branch",
+      "if": {
+        "flag": "heard-maree"
+      },
+      "then": "b54",
+      "else": "b56"
+    },
+    "b50": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "鍋子有人看著。……我不說話。我就拿燈。",
+      "en": "Someone is watching the pots. ... I won't say anything. I will just hold the lamp.",
+      "next": "b60"
+    },
+    "b52": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "你不要問我明天會怎麼樣。……燈，我可以拿。這個我知道。",
+      "en": "Don't ask me about tomorrow. ... But I can hold a lamp. That, I know how to do.",
+      "next": "b60"
+    },
+    "b54": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "Take your time. 我手很穩，拿到天亮也可以。",
+      "en": "Take your time. My hand is steady. I can hold this until morning.",
+      "next": "b60"
+    },
+    "b56": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "我不知道他們在等什麼。不過你看起來需要一盞燈。",
+      "en": "I don't know what they are waiting for. But you look like you need a light.",
+      "next": "b60"
+    },
+    "b60": {
+      "type": "narration",
+      "text": "樓下的鐘響了。一下，兩下，你跟著數，數到九。媽媽站在門邊，手放在露露的肩膀上。希爾薇站在樓梯口，兩隻手背在後面。大家都看著你。",
+      "en": "The clock strikes. You count with it, up to nine. Mom is at the door with her hands on Lulu's shoulders. Sylvie is by the stairs. Everyone is looking at you.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "choice",
+      "prompt": "桌上有三樣東西。",
+      "options": [
+        {
+          "text": "拿起那本全對的書",
+          "next": "r01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "saw-recopy"
+            }
+          ]
+        },
+        {
+          "text": "拿起裁紙刀",
+          "next": "u01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "saw-unbind"
+            }
+          ]
+        },
+        {
+          "text": "拿起留了寬邊的紙",
+          "next": "w01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "end-margin"
+            }
+          ]
+        }
+      ]
+    },
+    "r01": {
+      "type": "narration",
+      "text": "你抱起那本書。賽勒斯趕快伸手托住另外一頭，兩個人一起把它放到桌子中間。他的手是暖的。諾拉把舊書和那張新紙搬到旁邊去，蓋上布。",
+      "en": "You pick up the book, and Cyrus quickly takes the other end. Together, you put it in the middle of the table. Nora moves the old book away and covers it.",
+      "next": "r02"
+    },
+    "r02": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "謝謝你。……字今天晚上還是會淡。我從頭背一遍，他們一個字一個字描黑。你坐我旁邊，哪個字沒有了，你念給我聽。",
+      "en": "Thank you. ... The words will still try to fade tonight. I will say the whole book, and they will write over every word. Sit next to me. If a word goes away, read it to me.",
+      "next": "r03"
+    },
+    "r03": {
+      "type": "narration",
+      "text": "等路的人把刀盒蓋起來，問，那我可以幫忙倒茶嗎？林妮下樓去，跟排隊的人說，不用寫了，可以回去睡覺。沒有人抱怨，大家真的累了。",
+      "en": "The Waiting Man closes his box. “Can I make tea?” he asks. Linnie goes down and tells everyone that they can sleep. Nobody complains. They are really tired.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "第一頁到第九百頁",
+      "text": "賽勒斯沒有看書。他閉著眼睛，從立國那一年開始背。\n\n他的聲音很好聽，不快也不慢，像有人在很平的路上走。四十個抄寫的人坐成四排，他背一句，四十枝筆一起動，沙沙沙，好像下雨。你坐在他旁邊，翻著那本新書，看哪一個字變淡了，就念出來。他們跟著描。描過的字又黑又穩，一動也不動。\n\n樓下的門沒有人頂。\n\n寇爾本來還站在那裡，託人帶了一張紙條上來，問要不要換班。賽勒斯睜開眼睛，寫了兩個字，請人拿下去。你偷偷看，他寫的是：「去睡。」\n\n十一點，風小了。\n\n你走到窗邊去看。白已經到廣場了，走得很慢，一點聲音也沒有。它從棚子底下流過去，像牛奶倒在石板上。睡在那裡的人翻了一個身，把毯子拉高一點，又睡著了。巴特的鍋子還溫溫的，白繞著鍋子走一圈，鍋子還在。媽媽帶著露露躺在教室裡，第三排第九格，露露把被子踢掉了，媽媽眼睛沒有張開，手伸過去，又蓋上。\n\n沒有人叫。沒有人哭。沒有人站在門口，問換班的人什麼時候來。\n\n「你要不要也去睡一下？」諾拉小聲問你。\n\n你說不用。你真的不睏。你已經很久沒有做過一件這麼順的事了。念一個字，黑一個字，一頁翻過去，下一頁又是整整齊齊的。你從小寫字就歪，黑板上寫錯過，帳本上寫錯過，連自己的作業都寫錯過。今天晚上，你從九點坐到半夜，一個字也沒有錯。\n\n等路的人端著茶盤，一排一排走。他倒茶的聲音比筆還輕。走到你旁邊的時候，他看了看桌上那一頁，那一頁寫的是一百三十一年。\n\n「寫得真好。」他說。\n\n那一年只有一行：「秋，大風。無事。」\n\n賽勒斯背到一座橋。背到一場大雨，雨下了四十天，淹了哪幾塊田，後來誰來修。背到葛蘭第一次當上司庫，那一年他三十歲，數錯了一個零頭，賽勒斯連那個零頭都改對了。他背到伊蓮報的第一張籤。他背到瑪芮畫的第一張海圖。他背他們的事，用的是一樣的聲音，沒有一個人比較大聲，也沒有一個人比較小聲。\n\n一點鐘，他背到四百一十一年的最後一天。他停下來，喝了一口茶。\n\n四十枝筆也停下來，等他。\n\n你先翻到下一頁。\n\n那一頁是空的。紙很白，左上角有賽勒斯用鉛筆寫的一個小字，很小，小到不湊近就看不見：「缺。」\n\n你的手自己伸出去，拿起了筆。\n\n你知道這一頁有什麼。你去過那裡。你知道第一扇門是什麼顏色，知道船老大家的狗叫什麼名字，知道有個人每年冬天都把燈擦得很亮。你知道的這些，加起來，用一頁紙一定寫得完。筆尖上掛著一滴墨，愈掛愈大，愈掛愈大。\n\n「這一頁，」賽勒斯說，「跳過。」\n\n他沒有看你。他看著自己的茶杯。\n\n你也知道他為什麼這樣說。你知道的那些事，沒有一件有人證，沒有一件核對過三遍。船老大的狗，三個人說了三個名字。你要是寫上去，這本書就有一個地方是歪的。從那個歪的地方，風會進來，會掀開第一頁，再掀第二頁。樓下的人都睡著了。露露又踢被子了，也說不定。\n\n屋子裡靜得聽得見墨水。\n\n你把筆放下來，在硯臺邊邊刮了一下，那滴墨就回去了。\n\n你翻到下一頁。",
+      "next": "r04"
+    },
+    "r04": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "……四百一十三年，春，晴。",
+      "en": "... The year 413. Spring. The weather was fine.",
+      "next": "r05"
+    },
+    "r05": {
+      "type": "narration",
+      "text": "四十枝筆又動起來了。沙沙沙，沙沙沙。你念了一個字，又念了一個字，每一個都是對的。",
+      "en": "Forty pens start to move again. You read one word, and then another. Every one of them is right.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "我在第幾頁",
+      "text": "三點鐘，希爾薇走上樓來。\n\n她是從樓下一層一層看上來的，看窗戶有沒有關好，看燈油還夠不夠。她走進房間，看見大家在寫字，就把腳步放輕，貼著牆走。走到你旁邊，她把一條毯子披在你背上。\n\n下面的人都睡熟了，她替三個小孩撿了鞋子，替巴特把鍋蓋蓋好。白已經流到一樓的地板，繞著她的靴子走，她跨過去，像跨過一攤水。\n\n那時候賽勒斯正背到四百二十六年。那年秋天，城裡的書都白了，有個孩子還讀得出字來。書上寫著那孩子的名字。寫著他走了多遠，叫醒過哪些東西，連在哪一間旅店住了幾個晚上都寫了。你念著念著，有一點不好意思。\n\n希爾薇站在你後面聽。聽了一會兒，她彎下腰來。\n\n「我在第幾頁？」她問。\n\n她問得很平常，跟問今天晚上喝什麼湯一樣。\n\n賽勒斯停下來了。他往前翻了幾頁，沒有。他請諾拉把另外一本拿過來，那是名單，全國的人都在上面，照筆畫排，一個人一行，都核對過三遍。他找長明塔的騎士，一個一個看下去，寇爾，布蘭，漢克，那一欄有三十二個人。他找了兩次。\n\n「她是哪裡人？」他問你。\n\n你張開嘴，又停住了。\n\n她是從哪裡來的，那個地方，在剛才跳過去的那一頁。\n\n「什麼時候受的騎士？誰替她作證？」賽勒斯問，問得很客氣，手指還按在名單上，「有沒有一張紙，隨便哪一張都可以。」\n\n她想了想，說沒有。她說，她來塔裡的那一年，門房叫她自己填，她填了名字，後面那一格不知道要寫什麼，就空著。後來那一張，大概收起來了。\n\n諾拉放下筆，說，大人，我可以作證，我看過她。賽勒斯點點頭，問她，看過她做什麼？哪一年，哪一月？諾拉想了很久，臉慢慢紅了，說，她每次都站在門邊。\n\n「那我就不能寫。」賽勒斯說。他說得很難過，是真的難過。他拿起筆，又放下，他把那本名單推過來，讓她自己看，好像這樣比較有禮貌。\n\n希爾薇低下頭看了。她看得很仔細，看見漢克的名字，還笑了一下。\n\n「漢克的漢，原來這樣寫。」她說。\n\n然後她把名單合起來，還給他，兩隻手拿著，拿得很端正。\n\n「沒有關係。」她說，「那我先下去看看門。」\n\n「門沒有人頂了，」你說，「不用看。」\n\n「我知道。」她說，「我習慣了，睡覺以前都要看一次。」\n\n她把你背上的毯子拉好，拉到脖子那裡，不讓風進去。小龍的頭還靠在窗臺上，沒有睡著，她經過的時候，在牠兩隻角中間抓了抓。\n\n她走到樓梯口，回過頭來。\n\n「你的鞋帶。」她說。\n\n你低頭看，真的又鬆了。你蹲下去綁，綁一個圈，再繞過去，拉緊，照她教的那樣。綁好了，你抬起頭來，要給她看。\n\n樓梯口有一盞燈，照著空空的牆。樓梯第七階響了一聲。\n\n「下一句是什麼？」一個抄寫的人問。\n\n你把頭轉回來，找到剛才的地方，用手指按著。你忘了自己為什麼蹲在地上。\n\n「『那孩子走了很遠的路。』」你念，「『他一個人走的。』」\n\n四十枝筆，把這一句描黑了。",
+      "next": "r06"
+    },
+    "r06": {
+      "type": "narration",
+      "text": "天快要亮的時候，寫完了。賽勒斯把書推到你前面，請你檢查。你從第一頁翻到最後一頁，每一個字都清清楚楚，沒有一處是歪的。",
+      "en": "Just before morning, the book is finished. Cyrus pushes it over to you. You check every page. Every word is clear, and not one is crooked.",
+      "next": "r20"
+    },
+    "r20": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "都對嗎？",
+      "en": "Is it all right?",
+      "next": "r21"
+    },
+    "r21": {
+      "type": "narration",
+      "text": "都對。你又翻了一次，翻到塔主那一頁，看見四個名字。你抬起頭，不太記得桌子對面這位老先生是誰。他的手指上都是墨。",
+      "en": "It is all right. You look at the page about the lords and see four names. You look up at the old man with ink on his fingers. You cannot quite remember who he is.",
+      "next": "r22"
+    },
+    "r22": {
+      "type": "narration",
+      "text": "老先生一點也沒有生氣。他把筆洗乾淨，擦乾，照長短排好，慢慢走下樓去。經過的人側過身，讓他先走，沒有人問他要去哪裡。他看起來很滿意。",
+      "en": "The old man is not angry at all. He washes his pens, dries them, and puts them in a row. Then he walks slowly down the stairs. He looks happy with his work.",
+      "next": "r23"
+    },
+    "r23": {
+      "type": "narration",
+      "text": "風停了。白早就流過去了，流過田，流過山，流到看不見的地方。窗戶外面，天亮了，很藍，一朵雲也沒有。",
+      "en": "The wind has stopped. The white has gone away, over the fields and over the hills. Outside the window, the sky is blue.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "九月一日，晴",
+      "text": "長明曆四百三十一年九月一日，早上七點，鐘響了。\n\n你已經坐在位子上了。\n\n老師走進來，看見你，看了看鐘，又看了看你。全班都轉過頭來。你從一年級遲到到現在，今天是第一次，鐘還沒有響，你就在這裡了。\n\n「今天這麼早？」老師說。\n\n「昨天很早就睡了。」你說。真的，你睡得好好，一個夢也沒有做。爸爸說，昨天晚上全城都睡得很好，他早上去熄燈，走了四十一盞，一個人也沒有碰到。街上乾乾淨淨。東門開著，門外是一大片草原，草長得到膝蓋，風吹過去，一波一波的。爸爸說真好看，他以前怎麼沒有注意過。\n\n教室門口貼著星塔送來的天氣籤：「今日，晴。」\n\n你們往窗外看，真的是晴。\n\n「念書。」老師說。\n\n三十本書打開，每一本都有字，又黑又清楚。小布站起來念第一段，一個字也沒有錯，一次也沒有停。他念完，坐下。沒有人笑，因為沒有好笑的地方。老師點點頭，在黑板上寫下一句，小布也馬上念出來了，念得又快又對。\n\n那是很好的一天。\n\n中午蘿絲送麵包來，每個人都有，還有多的。衡塔的倉是滿的，葛蘭大人叫人在門口貼了一張數目，一袋不多，一袋不少，誰都可以去數，去數的人回來都說對。米菈的爸爸說，他記得有一年好像不太夠，想了想，又說，沒有，每年都夠。瑪芮的船昨天到了三燈港，一條也沒有少。羅德元帥在院子裡晒太陽，教幾個小孩擦靴子。他從前冬天常常要出門一趟，今年他太太問他還去不去，他說，去哪裡？\n\n他們四個人，有時候會往東邊看。看一看，不知道自己在看什麼，就回去做事了。\n\n下午第二堂課，有一條龍飛過來，停在教室外面的窗臺上。\n\n大家都跑過去看。牠跟一匹小馬一樣大，鱗片是銀白色的，脖子上圍著一塊紅紅的布，舊了，縫線有一點歪。牠把下巴放在窗臺上，不怕人。小布說牠好乖喔。皮普說牠是不是餓了。\n\n牠看著你。\n\n你走過去，牠的眼睛就跟著你走。你把中午剩下的麵包邊拿出來，那一片烤得有點焦，牠低下頭，從你手心裡吃掉了，吃得很仔細，沒有掉一點屑。\n\n「牠好像認識你。」皮普說。\n\n「沒有啊，」你說，「我第一次看到牠。」\n\n牠聽到這一句，抬起頭來。老師說，好了，回來坐好，把最後一段念完。小布又站起來了。那一段是整本書的最後一句，三十個人跟著他一起念：\n\n「還有人讀到這裡，就請把我叫醒。」\n\n窗臺上的龍張開了嘴。\n\n牠張了一下，沒有出聲，又閉上了。牠把下巴放回窗臺上，尾巴在牆外面慢慢擺，一直待到放學，哪裡也沒有去。\n\n放學的時候，太陽還很高。你背著書包，往東門走，一路踢著一顆小石頭。露露說好今天要在門口等你，媽媽說好今天煮湯，桌上會有四個碗。你走得很快，石頭踢到轉角那裡，差一點撞到人。\n\n是一個銀色頭髮的女人。她揹著一個小布包，像是要走遠路。她往旁邊側過身，讓你先走。\n\n「謝謝。」你說。\n\n「你的鞋帶鬆了。」她說。\n\n你低下頭，真的，鬆了。你蹲下來把它綁好，綁一個圈，繞過去，拉緊。這個綁法很牢，你不記得是誰教你的了。\n\n你站起來，往家裡跑。",
+      "next": "z08"
+    },
+    "z08": {
+      "type": "narration",
+      "text": "我把這一頁翻回去。桌上還是三樣東西。",
+      "en": "I turn the page back. There are still three things on the table.",
+      "next": "z01"
+    },
+    "u01": {
+      "type": "narration",
+      "text": "你拿起裁紙刀。它比你想的還要輕。等路的人看著你的手，然後很慢很慢地，把手伸過來。",
+      "en": "You pick up the paper knife. It is lighter than you thought. The Waiting Man looks at your hand, and then slowly holds out his own.",
+      "next": "u02"
+    },
+    "u02": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "我來吧。線是我那時候穿的。……十一年，再加三百年，也該輪到我把它拆掉。",
+      "en": "Let me do it. I put that thread in. ... It has been a long time. It is my turn to take it out.",
+      "next": "u03"
+    },
+    "u03": {
+      "type": "narration",
+      "text": "賽勒斯看著那本全對的書，看了好一會兒，把它抱起來，放到椅子上。他走到舊書旁邊，用兩隻手壓住書脊。等路的人有一點驚訝。",
+      "en": "Cyrus looks at his perfect book for a while. He takes it off the table. Then he goes to the old Chronicle and holds it down with both hands. The Waiting Man is surprised.",
+      "next": "u04"
+    },
+    "u04": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "從第三個洞開始。那裡的線比較鬆，紙不會破。",
+      "en": "Start at the third hole. The thread is looser there, and you won't hurt the paper.",
+      "next": "t04"
+    },
+    "t04": {
+      "type": "tale",
+      "title": "第一頁的兩個字",
+      "text": "等路的人把書翻到最前面。\n\n他要從第一頁開始剪。他說，縫的時候最後才縫第一頁，拆的時候就要倒過來。他把刀尖伸到線底下，刀很薄，線也很細，只要往上一挑就斷了。\n\n他沒有挑。\n\n他看見第一頁上的字了。\n\n第一頁上只有兩個字，寫得很大，墨很濃，三百年了，還是黑的。你從小就認得那兩個字。全國每一個孩子，第一天上學，學的就是那兩個字。鐵匠打在鋤頭上，船長漆在船尾，露露還不會寫自己的名字，就會寫那兩個字了，還把右邊那一半寫到左邊去。\n\n洛恩。\n\n「這是我寫的。」他說。\n\n他說得很小聲。站在後面的人都往前靠了一點，才聽得見。\n\n他說那是第九個晚上，差不多也是這個時候。他桌上的蠟燭只剩下一截手指那麼長。國家叫什麼名字，全國沒有一個人想得起來了，他也想不起來。他在屋子裡走來走去，從東邊走到西邊，再從西邊走到東邊。後來他把窗戶打開，聽見外面有人在唱歌。是一個婦人，在哄孩子睡覺。她把歌詞忘了大半，就哼，哼到最後那兩個音，她唱得很清楚，洛，恩。她自己不知道那是什麼意思，只知道唱到那裡，孩子就會閉上眼睛。\n\n「我就趕快寫下來。」他說，「寫得太急，恩字底下的心，少了一點。後來我再補的。你看，這一點比較胖。」\n\n你湊過去看。真的，有一點比較胖。\n\n你看過這個字幾千次了。你從來不知道那一點是後來才補的。\n\n刀尖還在線底下。他的手開始抖。先是手指，再來是手腕，後來整條袖子都在抖。他用左手去扶右手，左手也抖起來了。他笑了一下，很不好意思，跟旁邊的人說，對不起，等我一下，一下就好。\n\n大家就等他。\n\n葛蘭從樓下跑上來，說鍋子好了，要不要先吃，看見屋子裡的樣子，就把後半句吞回去了。羅德不知道發生什麼事，他看見有人手在抖，就走過去，站在旁邊，把自己的手借給他。兩隻老老的手疊在一起，還是抖。\n\n「我寫的時候都沒有這樣。」等路的人說。\n\n他又試了一次。刀尖碰到線，線陷下去一點點，還沒有斷，他就停住了，抬起眼睛，把那兩個字又看了一遍。他說，那天早上，那個婦人的孩子醒了，趴在窗戶上，對著外面喊，洛恩，洛恩，喊得整條街都聽見。過了一會兒，隔壁的窗戶也有人喊。他站在門口聽，聽到太陽晒到他的腳。沒有人看到他站在那裡。\n\n外面的風推了一下窗戶。樓下有人喊，白到廣場了。\n\n他把刀從線底下抽出來。他把刀轉了一個方向，刀柄朝外，遞給你。\n\n「你來好不好？」他說，「你看著它的時候，看到的是一本書。」\n\n你接過來了。刀柄上的布是熱的，溼溼的，都是他的汗。你把刀伸進第三個洞旁邊，那裡的線真的比較鬆，賽勒斯的手壓得很穩。\n\n你回頭看了他一眼。\n\n他已經走到窗邊去了，背對著大家，兩隻手抓著窗臺。他看著外面，肩膀抬得很高，像小時候打針，叫別人好了再跟他說。\n\n「好了嗎？」他問。\n\n「還沒。」你說。\n\n你往上一挑。\n\n那條線斷掉的時候，聲音很小，跟蠟燭芯啪的一聲差不多。",
+      "next": "u10"
+    },
+    "u10": {
+      "type": "narration",
+      "text": "一根，兩根，三根。你一直剪，剪到十二點，剪斷了最後一根。整本書鬆開來，像一個坐了很久的人，終於把腰伸直。",
+      "en": "One thread, two, three. You go on until midnight. When you cut the last one, the book opens and lies flat, like someone who can lie down at last.",
+      "next": "u11"
+    },
+    "u11": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "……好了嗎？",
+      "en": "... Is it done?",
+      "next": "u12"
+    },
+    "u12": {
+      "type": "narration",
+      "text": "好了，你說。他的肩膀放下來了。他沒有回頭，伸手把窗戶推開。風進來了，第一次，沒有人去擋。",
+      "en": "“It is done,” you say. His shoulders come down. He does not look back, but he opens the window. The wind comes in, and for the first time, nobody tries to stop it.",
+      "next": "t05"
+    },
+    "t05": {
+      "type": "tale",
+      "title": "每一張紙回到它寫的地方",
+      "text": "第一張飛起來的，是第一頁。\n\n它在桌子上翻了一個身，從賽勒斯的手邊滑過去，從窗戶出去了。然後是第二頁，第三頁。再來就數不清了，一整本書，一千多張紙，嘩啦嘩啦從窗戶飛出去，像一大群鳥。\n\n樓下頂著門的人覺得手上一輕，差一點跌出去。風不推門了，風追著紙走了。\n\n「開門！」布蘭喊，「出來看！」\n\n大家都跑到廣場上。你也跑下去，小龍把你頂到背上。滿天都是紙，白白的，在月亮底下翻來翻去，誰都沒有看過這麼好看的東西。露露舉著兩隻手跳，要抓一張，抓不到。\n\n白停在廣場中間，好像也在看。\n\n有一張紙飄下來了，慢慢的，左一下，右一下，落在水井邊上。一個老奶奶撿起來，把紙拿到燈下面，念給大家聽：「長明城北水井，立國十二年掘，深七丈。」大家都低頭看那口井。紙上的字，念完就沒有了，像水乾掉一樣，乾乾淨淨。老奶奶還拿著那張紙，她說：「七丈喔？難怪我的桶子撈不到。」\n\n第二張落在橋上。第三張落在北門的門檻上。你才看懂，它們不是亂飛的。每一張紙，都落在自己寫的那個地方。寫橋的落在橋上，寫磨坊的往西邊去了，寫燈塔的那一疊飛得最高，往海那邊飛，愈來愈小，後來跟星星分不出來了。\n\n「它們都認得路。」羅德說。他仰著頭看，看了好久，帽子掉在地上。\n\n還有一張往東飛。\n\n那一張跟別的不一樣，窄窄長長的，是五條紙邊，圍著一張新紙。上面一個字也沒有。它飛過東門，飛過白的上面，飛得很低，小龍帶著你在後面追。牠飛得很快，風把你的眼淚都吹出來了。你們追了整整一個鐘頭，追過梨樹，追過路樁，追到一條河的旁邊。\n\n紙落在河口，水把它托起來，轉了一圈。可是地上也有一張，落在坡上那一排房子的中間，那個從前有四十戶人家的地方。你揉揉眼睛。是一張，還是兩張，你跟小龍後來說的不一樣。小龍說兩張，你說水裡那一張是月亮。\n\n等你們回到廣場，誰也沒有去睡覺。大家點了好幾堆火，坐在一起，講自己記得的事。沒有紙，就用講的。先是蘿絲講她外婆怎麼跟人家吵架，吵了一條街。然後漢克講他怎麼跟他太太求婚，他太太在旁邊說不對，是我先講的。巴特講他失手把一整包鹽倒進鍋裡那一次。有人講到一半，忘了，旁邊的人就接下去。有人兩個人一起講，講的不一樣，吵到第三堆火那邊的人都來聽。\n\n汀娜抱著伊索德的手臂，說她有一個孫女，五歲的時候把漁網當裙子穿。伊索德說，那孩子十歲修屋頂下不來。希爾薇坐在她們兩個中間，臉紅紅的，笑得把頭埋在膝蓋上。\n\n等路的人沒有坐在角落。有個小女孩拉著他的袖子，問他有沒有什麼可以講。他想了想，說，他有一個妹妹。\n\n「她叫什麼？」\n\n「忘了。」他說，「可是她睡覺的時候會磨牙。」\n\n那一圈的人都笑了，叫他再講一個。\n\n講到後來，大家的聲音愈來愈小，一個一個睡著了，頭靠著頭，手拉著手。火還在燒。你最後聽見的一句話，是媽媽說的，她不知道在跟誰講：\n\n「……那個孩子，三歲的時候，自己走到燭火商鋪去買蠟燭，買回來一根，頭是咬掉的。」",
+      "next": "u13"
+    },
+    "u13": {
+      "type": "narration",
+      "text": "天亮的時候，白退了。沒有人看見它是什麼時候走的，大家都還在睡。第一個醒來的是巴特，他坐起來，看著旁邊的太太，想了一想，很有禮貌地自我介紹。",
+      "en": "In the morning, the white is gone. Nobody saw it leave. They were all asleep. Bart is the first to wake up. He looks at his wife, thinks for a moment, and politely tells her his name.",
+      "next": "u14"
+    },
+    "u14": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "我叫巴特。我煮湯的。……妳呢？",
+      "en": "I am Bart. I make soup. ... And you?",
+      "next": "u15"
+    },
+    "u15": {
+      "type": "narration",
+      "text": "太太笑著把毯子丟到他臉上，說，你昨天晚上打呼。廣場上到處都有人在說自己叫什麼，嘰嘰喳喳，像樹上來了一大群麻雀。",
+      "en": "His wife laughs and throws a blanket at him. “You snore,” she says. All over the square, people are telling each other their names. It sounds like a tree full of birds.",
+      "next": "t06"
+    },
+    "t06": {
+      "type": "tale",
+      "title": "你好，你叫什麼名字",
+      "text": "招牌上沒有字了。\n\n麵包店的招牌是一塊木頭。燭火商鋪的招牌也是一塊木頭。學徒庭裡，三十本書都是白的，老師坐在講桌後面想了一下，把書疊起來，搬到牆角去，墊在那張會搖的桌子底下。\n\n「那今天要做什麼？」皮普問。\n\n「你去跟你外公學一件事，明天來教我們。」老師說。\n\n皮普跑得好快，連帽子都沒有拿。\n\n從那一天起，不用守門了。書沒有了，夜裡的風走到塔門口，沒有東西可以翻，轉一圈就走了。寇爾睡到自然醒。布蘭把盾牌翻過來，晒蘿蔔乾。塔也空了，小孩在樓梯上跑上跑下，數到第七階就用力跳一下，讓它叫。\n\n葛蘭在蘿絲的店裡賣麵包。他還是會數，可是數目沒有地方寫，他就數出聲音來，一、二、三，小孩子跟著他數，數到二十，他會故意停住，問，再來呢？伊蓮去放羊了。奧斯卡問她明天會不會下雨，她說不知道，你帶傘好了。瑪芮要了一條小船，在河口載人，坐得下就載，坐不下就再划一趟。羅德在走路。有人看見他在北邊，有人看見他在西邊，不管在哪裡，後面總有兩、三個迷路的人跟著他走。\n\n賽勒斯把桌子搬到市場，擺在他爸媽從前擺攤的地方，替人家說信。你要跟遠方的表哥說什麼，先說給他聽。他把話記在心裡，走到表哥家，再一個字一個字說出來。他記性很好，一個字也不會錯。有時候表哥聽完了，要回話，說著說著哭了，賽勒斯就坐著等。走回來的路上，他會想，那一段哭的，要怎麼說。\n\n等路的人第一天睡到中午。\n\n他在草堆裡睜開眼睛，太陽在頭頂上，旁邊有一隻雞。沒有人來問他事情。他躺在那裡，看著天上的雲，後來翻一個身，又睡著了。過幾天，他跟著一隊駱駝往東邊走了，走的時候，每個人都跟他說，路上小心，他也跟每個人都說了。\n\n名字留不住了。說的時候在，睡一覺就淡了。所以每天早上，家家戶戶第一件事，就是互相說一遍。媽媽先醒，她搖醒爸爸，說，你叫威廉。爸爸說，妳叫莫娜。露露自己跳下床，說她叫公主。全家都說不是，她就很生氣。小龍從窗戶把頭伸進來，牠什麼都記得，可是牠說，那是你們的，你們自己說。牠只管兩個名字。\n\n一個是你的。\n\n另外一個，要走到學徒庭對街去說。\n\n那天早上你去的時候，希爾薇已經起來了，坐在門口的石階上，頭髮還沒有綁。她手上有一條紅色的舊緞帶，正在看那是做什麼用的。她看見你，把旁邊的位子拍一拍。\n\n「你好，」她說，「你叫什麼名字？」\n\n你跟她說了。\n\n「好好聽。」她說，「那我呢？你知不知道我叫什麼？」\n\n小龍把頭靠在她膝蓋上，說：「妳叫希爾薇。」\n\n她把那三個字在嘴巴裡念了一遍，又念一遍。\n\n「好好聽。」她說，「是誰取的？」\n\n你坐在她旁邊，從頭講給她聽。講了一個早上，講到那條緞帶是誰的，講到貓叫梨核，講到她怎麼把你的鞋帶綁起來。她一直聽，聽到好笑的地方就笑，聽到不好笑的地方，她伸手過來，摸摸你的頭，好像那是你的事。\n\n後來屋子裡飄出湯的味道。是她煮的，她只會煮那一鍋，忘了自己叫什麼，也沒有忘記要放多少鹽。\n\n「先吃吧。」她說，「吃完再講。」\n\n第二天早上，你去的時候，她坐在石階上，頭髮還沒有綁。她看見你，拍拍旁邊的位子。\n\n「你好，你叫什麼名字？」",
+      "next": "z18"
+    },
+    "z18": {
+      "type": "narration",
+      "text": "我把這一頁翻回去。桌上還是三樣東西。",
+      "en": "I turn the page back. There are still three things on the table.",
+      "next": "z01"
+    },
+    "w01": {
+      "type": "narration",
+      "text": "你拿起那張留了寬邊的紙。它縫在書裡，你只能掀起一個角，指頭按在寬邊上，剛好三根。紙很厚，摸起來毛毛的。",
+      "en": "You take the page with wide margins. It is part of the book now, so you can only lift one corner. Three fingers fit in the margin.",
+      "next": "w02"
+    },
+    "w02": {
+      "type": "narration",
+      "text": "賽勒斯點點頭。他沒有說什麼，把自己那本書抱起來，移到桌子的角落，離燈近一點，離墨水遠一點。他在那個角落坐下來。",
+      "en": "Cyrus nods. He moves his own book to the corner of the table, near the lamp and away from the ink. Then he sits down there.",
+      "next": "w03"
+    },
+    "w03": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我放在這裡。寫不成的話，再用它。……你先寫。",
+      "en": "I will keep it here. If this does not work, we can use mine. ... You go first.",
+      "next": "w04"
+    },
+    "w04": {
+      "type": "narration",
+      "text": "等路的人把刀放回盒子裡，蓋上蓋子。他把舊的硯臺洗了一洗，倒進一點墨。墨是湯瑪從磨坊抱來的那一桶，他一路抱在懷裡，沒有灑掉。",
+      "en": "The Waiting Man puts the knife back in its box. He washes an old dish and puts some ink in it. Thomas has carried that ink all the way from his mill.",
+      "next": "w05"
+    },
+    "w05": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "我那時候，都要自己倒。……還會倒太多。",
+      "en": "In my time, I had to do this myself. ... And I always put in too much.",
+      "next": "t07"
+    },
+    "t07": {
+      "type": "tale",
+      "title": "正中間的兩行字",
+      "text": "你拿出那枝舊筆。筆桿上刻著一個東方的字，是等路的人的妹妹刻的。\n\n大家都往前靠了一點。你聽得見後面的人在呼吸。你蘸了墨，在硯臺邊邊刮一下，把筆尖放到紙的正中間。\n\n這一頁你想了好多個月。你在圓桌旁邊想，在小凳子上想，在四十一戶人家的門口想。你走路的時候想過第一個字要寫什麼，睡覺以前也想過。現在紙就在你的筆底下。\n\n你寫了一行：\n\n「四百一十三年一月六日，灰渡，大風。」\n\n紙很厚，字一落上去就喝進去了，黑黑的，沒有淡。小龍在窗臺上替你念出來，念得很大聲，念完還用鼻子噴了一口氣。大家都鬆了一口氣，有人在後面拍了兩下手，又趕快停住。\n\n再來呢？\n\n再來是第二行。你知道再來發生了什麼。你讀過五扇門，讀過渡口簿，看過船位表，看過櫥櫃裡面的算式。你想寫賀伯划了三趟船，寫薇妮把床讓給十四個人睡，還有那天晚上有人唱歌。你寫：\n\n「一月八日，渡船先載走了」\n\n寫到這裡，你停住了。\n\n先載走了誰？船位表上，名字是一個一個寫的，每一趟都打了勾。你記得有一個抱嬰兒的太太。她是第一趟，還是第二趟？你抬頭想。你記得埃德講過這一段，他講的時候，用手比了那個嬰兒有多大，比得像一條麵包。你還記得那天風很大，記得有人踩到你的腳，記得艾妲笑了，偏偏就不記得是第一趟，還是第二趟。\n\n一滴墨掉下來，掉在「了」的旁邊，變成一個小黑點。\n\n「我寫錯了怎麼辦？」你小聲說。\n\n「旁邊有三根手指。」諾拉也小聲說。\n\n你的手開始痠。中指上纏著希爾薇給你纏的那圈布，布的底下一跳一跳地痛。天亮還有八個鐘頭，灰渡有五天，五天裡面有四十戶，四十戶裡面有好多好多人。你才寫了一行半。\n\n外面的風推了一下窗戶。樓下有人喊，換手，換手，這邊換兩個人。\n\n你聽見樓梯那裡有聲音。\n\n很小聲，嗡嗡嗡的，像夏天的樹裡面有蜜蜂。你一直以為那是風。你把頭轉過去，仔細聽，是好多人在念。每個人嘴裡都含著一句話，怕忘了，一直念，一直念。你聽出來有一個人在念：「蛋要涼了，蛋要涼了。」還有一個人在念：「先把我的鋤頭還來。」有一個聲音很老，很啞，他念的是：\n\n「第二趟，抱嬰兒的太太。那個孩子，還沒有取名字。」\n\n那是埃德。他站在第七階，手上抓著帽子，一遍一遍念給自己聽。\n\n是第二趟。你想起來了，不對，你沒有想起來，是他還記得。\n\n你把筆從紙上拿起來。寫到一半的那一行，後面空著一大截。你看看筆，再看看樓梯。等路的人倒墨的手停下來了，他看著你，等你要做什麼。從前那九個晚上，這張桌子旁邊沒有別人，他寫到哪裡停住了，就只好停在那裡。\n\n你把筆轉了一個方向，筆桿朝外，跟剛才他把刀柄轉向你的時候一樣。\n\n「誰先？」你問。",
+      "next": "w06"
+    },
+    "w06": {
+      "type": "narration",
+      "text": "沒有人動。過了一下，樓梯上有椅子拖過去的聲音，有腳步聲，第七階響了，第七階又響了，第七階一直響。有人在後面喊，不要推，我手上的字會糊掉。",
+      "en": "Nobody moves. Then you hear chairs and feet on the stairs. The seventh step makes its noise, again and again. “Don't push!” someone calls. “My words will get wet!”",
+      "next": "w07"
+    },
+    "w07": {
+      "type": "line",
+      "speaker": "linnie",
+      "text": "一個一個來！前面的先坐下！……手上有紙的拿紙，沒有紙的，用背的！",
+      "en": "One at a time! The first one, sit down! ... If you have your line on paper, hold it. If not, say it in your head!",
+      "next": "w08"
+    },
+    "w08": {
+      "type": "narration",
+      "text": "有人把椅子搬到你旁邊，放好，拍一拍灰塵。隊伍最前面那個人，兩隻手捏著帽子，看著那枝筆，臉都白了。他問，那我要寫哪一句？",
+      "en": "Someone puts a chair next to you. The first person in line holds a hat with both hands and looks at the pen. “Which line should I write?” they ask.",
+      "next": "w09"
+    },
+    "w09": {
+      "type": "ending",
+      "endingId": "margin",
+      "title": "我拿起留了寬邊的紙",
+      "entry": "桌上有三樣東西，我拿了右邊那一張紙。賽勒斯把他的書移到桌角，等路的人蓋上刀盒，替我倒墨。五條紙邊圍在四周，是裁它的人自己放回去的。我寫了一行半，手就痠了，把筆轉過去問誰要接。樓梯上的第七階一直在響。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}
