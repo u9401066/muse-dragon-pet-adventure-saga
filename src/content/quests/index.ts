@@ -47,6 +47,7 @@ import m6BurnedSoup from './m6-burned-soup.json';
 import m6ElevenNames from './m6-eleven-names.json';
 import m6FoldCorner from './m6-fold-corner.json';
 import m6HundredCopies from './m6-hundred-copies.json';
+import m6NameByName from './m6-name-by-name.json';
 import m6NoAnswer from './m6-no-answer.json';
 import m6NotAllowed from './m6-not-allowed.json';
 import m6NotOneLess from './m6-not-one-less.json';
@@ -290,6 +291,7 @@ export const files: readonly unknown[] = [
   m6ElevenNames,
   m6FoldCorner,
   m6HundredCopies,
+  m6NameByName,
   m6NoAnswer,
   m6NotAllowed,
   m6NotOneLess,

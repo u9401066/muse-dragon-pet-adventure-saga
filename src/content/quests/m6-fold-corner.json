@@ -42,7 +42,7 @@
       "id": "sylvie",
       "kind": "npc",
       "name": "希爾薇",
-      "interior": "guest-room",
+      "room": "guest-room",
       "at": [
         4,
         3
