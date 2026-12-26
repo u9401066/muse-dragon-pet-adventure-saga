@@ -1,0 +1,171 @@
+{
+  "questId": "m4-read-aloud",
+  "title": "學徒當眾念出領糧單",
+  "curriculum": [
+    "數 N-4-1",
+    "數 N-4-2",
+    "綜 Bb-II-2"
+  ],
+  "grade": 4,
+  "thread": "main",
+  "act": 6,
+  "status": "published",
+  "zone": "seven-wells",
+  "giver": "達克",
+  "note": "初十早上，四十八戶都在廣場上排隊。你把九年的單子捲好，準備念給大家聽。",
+  "needs": [
+    "done:m4-one-spoon"
+  ],
+  "cast": {
+    "scribe": "書吏",
+    "mira": "米菈",
+    "mira-mother": "米菈的媽媽",
+    "torben": "托本",
+    "dirk": "達克",
+    "hunt": "杭特",
+    "quinn": "昆恩",
+    "cook": "伙房的大嬸",
+    "granny": "艾文的阿嬤",
+    "evan": "艾文",
+    "order-rider": "送命令的騎士"
+  },
+  "beats": [
+    {
+      "object": "grain-scale",
+      "at": "a01",
+      "until": "b01",
+      "objective": "書吏正要開始秤第一袋。走到大秤前面，把單子念出來"
+    },
+    {
+      "object": "mira-mother",
+      "at": "b01",
+      "until": "c01",
+      "objective": "有人在廣場上罵米菈的媽媽，她們回家了。去坡上米菈家看看"
+    },
+    {
+      "object": "noticeboard",
+      "at": "c01",
+      "objective": "第三天，衡塔的信到了。去布告板前面，念給大家聽"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "noticeboard",
+      "talk": [
+        "「即日起停收。葛」信貼在最中間，釘了四根釘子。旁邊有人用炭筆畫了一個站在木箱上的小人。"
+      ]
+    },
+    {
+      "object": "grain-scale",
+      "talk": [
+        "大秤用布蓋著，還綁了繩子。有人在旁邊放了一塊牌子：「不准。」不知道是不准用，還是秤得不準。"
+      ]
+    },
+    {
+      "object": "dirk",
+      "talk": [
+        "我想了三天。他要是老實說一聲，我會多給兩勺。……他為什麼不說？"
+      ]
+    },
+    {
+      "object": "mira",
+      "talk": [
+        "米菈看見你，說她要回家幫忙，提著空桶子走了。井在另外一邊。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "初十早上，天氣很好。四輛糧車停在廣場上，四十八袋麥子排成四排。大家洗了帽子，梳了鬍子，看見趕車的只有莫里，又把帽子戴了回去。", "en": "It is the morning of the tenth. The sun is out. There are four carts and forty-eight sacks. Everyone's hat is clean.", "next": "a02"},
+    "a02": {"type": "line", "speaker": "dragon", "expr": "excited", "text": "我坐在最前面！我手都準備好了！", "en": "I am sitting in front! My hands are ready to clap!", "next": "a03"},
+    "a03": {"type": "line", "speaker": "scribe", "expr": "smile", "text": "早！聽說你幫伙房算帳，算得好極了。我跟塔裡的人說起你，他們叫我帶這個給你。", "en": "Good morning! I hear you are very good with numbers. I told my friends in the tower. This is for you.", "next": "a04"},
+    "a04": {"type": "narration", "text": "書吏從箱子裡拿出一枝新的筆，筆桿上刻著衡塔的小秤。你說了謝謝，把筆放進口袋，手碰到口袋裡的單子，趕快又拿出來。", "en": "He gives you a new pen. There is a little scale on it. You say thank you. You put it in your pocket, next to your paper.", "next": "a05"},
+    "a05": {"type": "line", "speaker": "scribe", "text": "等你長大，也來考書吏吧。量東西、寫數目，每一家都一樣多，沒有比這個更好的工作了。", "en": "You can be a scribe one day. We weigh and we write. Everyone gets the same. It is the best job.", "next": "a06"},
+    "a06": {"type": "narration", "text": "他說這句話的時候，跟你上個月想的一模一樣。你沒有告訴他你等一下要做什麼。你想，他聽了一定也會很佩服。", "en": "You thought the same thing last month. You do not tell him about your plan. \"He will like it, too,\" you think.", "next": "a07"},
+    "a07": {"type": "narration", "text": "你搬來一個裝釘子的空木箱，放在大秤旁邊。單子捲成一捲，握在手裡，紙都有一點溼了。你的心跳得很快，一半是緊張，一半是高興。", "en": "You put an empty box by the scale. You hold your paper. It is a little wet from your hand. Your heart goes fast.", "next": "a08"},
+    "a08": {"type": "narration", "text": "隊伍的另一頭，米菈踮著腳，兩隻手舉得高高的，一直對你揮。人太多，你聽不見她在喊什麼。你也舉起手，用力對她揮了兩下。", "en": "Mira is far away in the line. She waves both hands at you. You cannot hear her. You wave back.", "next": "a09"},
+    "a09": {"type": "narration", "text": "她又把兩隻手交叉起來，放在胸前，再打開，再交叉。你沒有看過這種加油的手勢，覺得很特別，也學著比了一次。", "en": "She makes an X with her arms. You never saw that before. \"Is that good luck?\" you think. You make an X, too.", "next": "a10"},
+    "a10": {"type": "narration", "text": "她揮得更急了。她的媽媽站在後面，把手放在她的肩膀上。你想，她們一定是在替你加油。", "en": "She waves faster. Her mother puts a hand on her shoulder. You think, \"They want me to do well!\"", "next": "a11"},
+    "a11": {"type": "line", "speaker": "scribe", "text": "第一戶，達克家。一袋七十二瓢，一勺不差。", "en": "House one, Dirk. One sack is seventy-two scoops. It is right to the last spoon.", "next": "a12"},
+    "a12": {"type": "line", "speaker": "sylvie", "text": "……你還可以先去問她。她就在那裡。", "en": "You can still go and ask her. She is right there.", "next": "a13"},
+    "a13": {"type": "narration", "text": "「等一下就來不及了。」你說。書吏已經要把第一袋放下來了。你一腳踩上木箱，全部的人都轉過頭來。", "en": "\"There is no time,\" you say. The scribe is taking the sack down. You step up on the box. Everyone turns to look.", "next": "a14"},
+    "a14": {"type": "order", "prompt": "要讓後面的人也聽得懂，先念哪一句，再念哪一句？", "items": ["領糧單上寫，一戶一袋，一袋七十二瓢。", "用小秤量出來，只有七十一瓢又三勺。", "從四一八年十月到上個月，每個月少一勺，一共一百零八個月。", "一戶少了一百零八勺，就是二十七瓢。", "四十八戶合起來，一千兩百九十六瓢，剛好十八袋。"], "hint": "先說應該有多少，再說真的有多少。", "explanation": "先說單子上寫的，再說量到的，接著從一個月算到九年，從一戶算到四十八戶，大家就跟得上了。", "next": "t01"},
+    "t01": {"type": "tale", "title": "站上木箱", "text": "你念得很好。\n\n我把這句話寫在最前面，因為這是真的。那天早上，你一個字也沒有念錯，聲音又清楚又穩，連站在最後面、耳朵不好的老礦工，都聽見了。\n\n「四十八戶合起來，一千兩百九十六瓢，剛好十八袋。」\n\n你念完了。你等著。\n\n沒有人拍手。幼龍拍了兩下，看看旁邊，把手放下來。\n\n達克的那一袋還吊在秤上，慢慢地轉。書吏張著嘴巴，看看你，又看看秤。\n\n「不會的，」他說，「大人算過的。」\n\n他打開木箱，拿出一把小小的手秤。那是衡塔發給每一個書吏的，他來了六年，從來沒有用過，外面的紙都還沒有拆。他拆開紙，把麥子一瓢一瓢倒出來量。\n\n全廣場的人都看著他的手。\n\n他量得很慢。量到後來，手抖得連瓢子都拿不穩，麥子灑了幾粒在地上。\n\n「七十一瓢，」他說，聲音小得像在跟自己說話，「又三勺。」\n\n你站在木箱上，剛好看得見他的頭頂。他早上梳得很整齊的頭髮，現在被汗水黏在額頭上。你口袋裡的那枝筆，好像變重了一點。\n\n他的臉一下子白了，比伙房的牆還白。\n\n「我不知道，」他抬起頭，看著四十八戶人家，「我真的不知道。我每個月都跟你們說，一勺不差。我以為是真的。」\n\n有人蹲下去，把那幾粒麥子撿起來，放在手心看。\n\n「十八袋，」杭特說，「大歉收那年，我把半袋分成二十包。」他沒有再說下去。\n\n然後，聲音從四面八方冒了出來。\n\n「他拿去做什麼？」「拿了九年！」「衡塔的帳會不會寫錯了？」「大人不會做這種事！」「單子都念給你聽了，你還說不會！」\n\n大家越說越大聲，有人哭了，有人把帽子摔在地上，又撿起來，拍一拍，不知道該不該戴回去。\n\n莫里站在他的驢子旁邊，兩隻手一直搓。他說他只管趕車，他真的只管趕車。沒有人問他，他還是說了三遍。\n\n你站在木箱上，紙還舉在胸前。這跟你昨天晚上想的，好像有一點不一樣。", "glossary": [{"word": "四面八方", "meaning": "前後左右，每一個方向"}], "next": "a15"},
+    "a15": {"type": "line", "speaker": "quinn", "text": "等一下！是誰量的？總要有一個人先量出來吧？", "en": "Wait! Who did this? Someone had to weigh it first. Who was it?", "next": "a16"},
+    "a16": {"type": "narration", "text": "廣場一下子又安靜了。幾百隻眼睛看著你。你站得那麼高，每個人的臉都看得很清楚。", "en": "The square is quiet again. They all look at you. You are up on the box. You can see every face.", "next": "a17"},
+    "a17": {"type": "choice", "prompt": "「是誰量的？」大家等著你回答。", "options": [{"text": "「米菈家量的！」", "next": "a-name", "effects": [{"kind": "flag", "flag": "named-mira"}]}, {"text": "「單子上就看得出來。」", "next": "a-sheet"}]},
+    "a-name": {"type": "narration", "text": "你回答得很快，也很大聲，因為你想讓大家知道米菈有多厲害。所有的頭一起轉過去。米菈的手還舉在半空中，一動也不動。", "en": "You say it fast and loud. You want everyone to know how good Mira is. All the heads turn. Mira's hand is still in the air. It does not move.", "next": "a18"},
+    "a18": {"type": "narration", "text": "她前面的人往前站了一步，她後面的人往後退了一步。托本把帽子拿下來，握在手裡，走到女兒前面站著，把她擋住了。", "en": "The people in front of her step away. The people behind her step back. Torben takes off his hat. He stands in front of his girl.", "next": "a-go"},
+    "a-sheet": {"type": "line", "speaker": "quinn", "text": "單子上寫的是七十二，看得出來才奇怪！到底是誰家的秤？", "en": "The papers all say seventy-two! You cannot see it there. Whose scale was it?", "next": "a19"},
+    "a19": {"type": "narration", "text": "你還沒有想好要怎麼說，隊伍裡就有人走了出來。是托本。他把帽子拿在手上，沒有轉，握得很緊。", "en": "You do not know what to say. Then a man walks out of the line. It is Torben. He holds his hat tightly.", "next": "a20"},
+    "a20": {"type": "line", "speaker": "torben", "text": "是我家。", "en": "It was my house.", "next": "a21"},
+    "a21": {"type": "narration", "text": "平常他說話，十步以外就聽不見了，這一次全廣場都聽見了。大家看著他，再看看他後面的米菈和她媽媽。旁邊的人，慢慢往兩邊讓開。", "en": "He is always so quiet. This time everyone hears him. They look at Mira and her mother. The people next to them move away.", "next": "a-go"},
+    "a-go": {"type": "line", "speaker": "granny", "text": "所以我每個月都說，怎麼沒有聽見聲音。……你們說那麼多，現在是要怎麼辦？", "en": "I said it every month. I did not hear a thing. So, what do we do now?", "next": "a22"},
+    "a22": {"type": "line", "speaker": "hunt", "text": "他送過我們三十袋，後來又拿走十八袋。這樣算起來，還是他送得多啊。", "en": "He gave us thirty sacks. He took eighteen. So he still gave us more.", "next": "a23"},
+    "a23": {"type": "line", "speaker": "cook", "text": "哪有這樣算的！我給你一碗湯，就可以偷你的湯匙嗎？", "en": "You cannot count like that! I give you a bowl of soup. Can I take your spoon, then?", "next": "a24"},
+    "a24": {"type": "line", "speaker": "hunt", "text": "可是那年要是沒有那碗湯，我連拿湯匙的手都沒有了。", "en": "But without that soup, I am not here today.", "next": "a25"},
+    "a25": {"type": "narration", "text": "兩個人都說得有道理，誰也說不過誰。大家看看你，好像在等你算出來。你翻了翻手札，這一題，你不知道要用加的，還是用減的。", "en": "They are both right. Everyone looks at you. They want an answer. You look in your notebook. Do you add? Do you take away? You do not know.", "next": "a26"},
+    "a26": {"type": "line", "speaker": "dirk", "text": "全部重秤！用這把小的，一袋一袋來。少的一勺，從最後一袋補。沒有秤完，誰也不要走！", "en": "We weigh them all again, with the little one! We add the missing spoon to each sack. Nobody goes home before we finish!", "next": "a27"},
+    "a27": {"type": "line", "speaker": "scribe", "text": "好，好。我一瓢一瓢量，量到天黑也沒有關係。……我、我今天晚上就趕回衡塔，把這件事報告給大人。", "en": "Yes. I will do every scoop. Then I will ride back tonight. I must tell Lord Glenn.", "next": "b01"},
+    "b01": {"type": "narration", "text": "重秤秤得很慢。到了下午，還有二十幾戶在等。太陽很大，大家都沒有吃午餐，說話一個比一個大聲。你聽見後面有人在罵人。", "en": "It is very slow. In the afternoon, twenty houses still wait. The sun is hot. They did not have lunch. Then you hear someone shout.", "next": "b02"},
+    "b02": {"type": "narration", "text": "「大歉收那年，妳家吃的是誰送的麥子？」一個人對米菈的媽媽說，「人家救了妳們一家三口！一勺也要跟他計較！」", "en": "\"Who gave you grain in the bad year?\" a man shouts at Mira's mother. \"He saved all three of you! And now you fight over one spoon!\"", "next": "b03"},
+    "b03": {"type": "narration", "text": "旁邊有人說「少說兩句」，也有人說「他說得也沒有錯」。米菈的媽媽一句話也沒有回。她把剛秤好的麥子交給托本，牽起米菈的手，往坡上走。", "en": "\"Stop it,\" says one man. \"But he is right,\" says another. Mira's mother does not say a word. She takes Mira's hand. They walk up the hill.", "next": "b04"},
+    "b04": {"type": "narration", "text": "你從木箱上跳下來，跑過去追，一直追到她們家門口。門沒有關，你在外面喘了好幾口氣，臉紅紅的，還是很興奮。", "en": "You jump down. You run after them, all the way to their house. The door is open. Your face is red. You are still excited.", "next": "b05"},
+    "b05": {"type": "narration", "text": "「米菈！我們做對了！」你說，「妳的秤沒有壞！書吏自己量，也是七十一瓢又三勺！」", "en": "\"Mira! We were right!\" you say. \"Your scale is good! The scribe got the same number!\"", "next": "b06"},
+    "b06": {"type": "narration", "text": "她家很安靜。外面那麼熱鬧，到了這裡，只聽得見水桶裡的水一滴一滴往下掉。托本蹲在牆角，把剛領回來的麥子靠牆放好，然後又去推推看，靠穩了沒有。", "en": "It is quiet in here. You can hear water drip from a bucket. Torben puts the sack by the wall. He pushes it again and again.", "next": "b07"},
+    "b07": {"type": "narration", "text": "米菈坐在小床上，看著地上。小秤已經放回架子旁邊了，上面蓋著一塊布。她點了一下頭，沒有抬起來。", "en": "Mira sits on her bed. She looks at the floor. The little scale has a cloth over it now. She nods. She does not look up.", "next": "b08"},
+    "b08": {"type": "line", "speaker": "dragon", "text": "妳不高興嗎？妳贏了耶。", "en": "Are you not happy? You won!", "next": "b09"},
+    "b09": {"type": "line", "speaker": "mira", "text": "……我有跟你揮手。", "en": "I waved at you.", "next": "b10"},
+    "b10": {"type": "narration", "text": "「我看到了！我也有跟妳揮啊！」你說。米菈抬起頭，看了你一下。她的眼睛紅紅的，像是要說什麼，可是最後她只說：「喔。」", "en": "\"I saw you! I waved, too!\" you say. Mira looks at you. Her eyes are red. She wants to say something. But she only says, \"Oh.\"", "next": "b11"},
+    "b11": {"type": "branch", "if": {"flag": "named-mira"}, "then": "b-said", "else": "b-stood"},
+    "b-said": {"type": "line", "speaker": "mira", "text": "你說是我們家的時候，大家都轉過來了。我不知道手要放在哪裡。", "en": "You said it was us. Then everyone looked at me. I did not know what to do with my hands.", "next": "b12"},
+    "b12": {"type": "narration", "text": "「因為妳很厲害啊！」你說，「我想讓大家知道！」米菈看著自己的手，把它們放到膝蓋底下，壓住。", "en": "\"Because you are so good!\" you say. \"I wanted them to know!\" Mira looks at her hands. She sits on them.", "next": "b-home"},
+    "b-stood": {"type": "line", "speaker": "mira", "text": "爸爸說「是我家」的時候，聲音好大。他從來沒有那麼大聲過。", "en": "Dad said, \"It was my house.\" He was so loud. He is never loud.", "next": "b13"},
+    "b13": {"type": "narration", "text": "「他很勇敢！」你說。米菈轉頭看爸爸，托本背對著你們，還在推那個早就靠穩的袋子。", "en": "\"He was so brave!\" you say. Mira looks at her dad. He has his back to you. He is still pushing the sack.", "next": "b-home"},
+    "b-home": {"type": "line", "speaker": "mira-mother", "text": "天快黑了，你還沒有吃東西吧？那邊有烤番薯，你帶一個回去。", "en": "It is almost dark. You did not eat, did you? There is a sweet potato. Take it with you.", "next": "b14"},
+    "b14": {"type": "narration", "text": "她把番薯包好，放在你手上，還是熱的。昨天她問你「食飽未」，今天沒有問。你說了謝謝，她點點頭，把門輕輕關上了。", "en": "She gives you a hot sweet potato. Yesterday she asked, \"Did you eat?\" Today she does not ask it that way. She closes the door softly.", "next": "b15"},
+    "b15": {"type": "choice", "prompt": "你站在門外，手裡的番薯很燙。你心裡在想什麼？", "options": [{"text": "米菈大概是太累了，明天就好了", "next": "b-tired"}, {"text": "那個人罵錯了，我要去跟他說清楚", "next": "b-tell"}]},
+    "b-tired": {"type": "narration", "text": "你替她想了一個理由，這樣走下坡就輕鬆多了。你想，等衡塔回信，大家知道真相，就不會有人罵她們了。到時候她一定會笑。", "en": "You think of a reason. \"She is tired,\" you think. \"The letter will come. Then nobody will be angry with them. Then she will smile.\"", "next": "b-go"},
+    "b-tell": {"type": "narration", "text": "你找到那個罵人的，把算式從頭講給他聽，一勺也沒有少講。他聽完，抓抓頭，說：「你算的我都懂。我氣的又不是算的。」", "en": "You find the man. You show him all the numbers again. He listens. \"I understand your numbers,\" he says. \"I am not angry about the numbers.\"", "next": "b-go"},
+    "b-go": {"type": "narration", "text": "四十八戶全部秤完，天已經黑了。伙房前面生了一堆火，達克叫你過去坐。坐在最旺的那一邊，這個位子平常是他的。", "en": "They finish at last. It is dark. There is a big fire by the kitchen. Dirk calls you. He gives you his own warm seat.", "next": "b16"},
+    "b16": {"type": "line", "speaker": "quinn", "text": "九年！我們這麼多大人，都沒有看出來！你一來就算出來了！", "en": "Nine years! We never saw it. You came here, and you found it!", "next": "b17"},
+    "b17": {"type": "line", "speaker": "cook", "text": "來，這碗給你，今天不照表！你念得真好，我在鍋子旁邊都聽見了！", "en": "Here, a full bowl for you! No chart today! You read so well. I heard you from my kitchen!", "next": "b18"},
+    "b18": {"type": "narration", "text": "大家要你把那幾句再念一次。你站起來念，火光照在你臉上。念到「剛好十八袋」，好幾個人跟著你一起念，連音調都一樣。", "en": "They want to hear it again. You stand up and read. The fire is on your face. Now some of them say the words with you.", "next": "b19"},
+    "b19": {"type": "narration", "text": "念到一半，你往井邊看了一眼。那裡站著好多人，都是來提水的，本來有在說話，忽然都不說了。人群中間好像有兩個人走過去，一個高，一個矮。", "en": "You look over at the well. Many people are there to get water. They were talking. Then they stop. Two people walk between them. One is tall. One is small.", "next": "b20"},
+    "b20": {"type": "narration", "text": "火太亮，那邊太暗，你看不清楚是誰。昆恩問你，第三句怎麼念的？你轉回來，念給他聽。", "en": "The fire is bright, and the well is dark. You cannot see who they are. \"How does line three go?\" asks Quinn. You turn back and tell him.", "next": "b21"},
+    "b21": {"type": "narration", "text": "書吏沒有來烤火。他把大秤的秤砣拆下來，用布包好，抱在懷裡，坐上莫里的車。車子要走了，他才轉頭看你。", "en": "The scribe does not come to the fire. He takes the weight from the big scale. He holds it and sits on Mori's cart. Then he looks at you.", "next": "b22"},
+    "b22": {"type": "line", "speaker": "scribe", "expr": "sad", "text": "你念的時候，我一直在想，我對艾文的阿嬤說過多少次「一勺不差」。她每次都說，衡塔的人說的，那就好。", "en": "I said \"right to the last spoon\" to Evan's grandma so many times. She always said, \"The Grain Tower says so. Then it is good.\"", "next": "b23"},
+    "b23": {"type": "narration", "text": "車子往北邊走了。你想說一句什麼，可是想不出來，手放在口袋裡，摸著那枝筆。過了一會兒，有人喊你回去念第四遍。", "en": "The cart goes north. You want to say something. You touch the pen in your pocket. Then they call you. They want to hear it again.", "next": "b24"},
+    "b24": {"type": "narration", "text": "回去睡覺的路上，希爾薇走得很慢。幼龍已經趴在她肩膀上睡著了，肚子裡有四個人請牠吃的四種東西。", "en": "You walk back to bed. Sylvie walks slowly. The dragon is asleep on her shoulder. Its belly is very full.", "next": "b25"},
+    "b25": {"type": "line", "speaker": "sylvie", "text": "米菈揮手的時候，手是這樣的。", "en": "Mira's hand did this.", "next": "b26"},
+    "b26": {"type": "narration", "text": "她學給你看。手心朝外，左邊，右邊，左邊，右邊，很快。你說那是加油，希爾薇看著自己的手，沒有說是，也沒有說不是。", "en": "She shows you. Left, right, left, right, very fast. \"She was happy for me,\" you say. Sylvie looks at her hand. She does not say yes or no.", "next": "c01"},
+    "c01": {"type": "narration", "text": "後來兩天，大家走路都抬著頭，好像在等什麼。洗礦的時候說那一勺，吃飯的時候也說那一勺。說到最後，總會有人壓低聲音，說到坡上那一家。", "en": "For two days, everyone talks about the spoon. They talk at work. They talk at lunch. In the end, they talk about the house on the hill.", "next": "c02"},
+    "c02": {"type": "narration", "text": "小孩子們有了新遊戲，叫「站上木箱」。一個人站上去，其他人在底下問「是誰量的」，答得最快的就贏。數井的女孩站得最久，說她長大要當學徒。", "en": "The children have a new game. One child stands on a box. \"Who weighed it?\" the others shout. The girl who counts wells wins every time.", "next": "c03"},
+    "c03": {"type": "narration", "text": "你去坑口找托本，想告訴他，大家都說他很勇敢。托本正在敲木架，敲了三下，貼上去聽。你等他聽完，把話說了，說得很快。", "en": "You go to see Torben at the mine. He knocks on the wood and listens. \"Everyone says you are brave,\" you tell him.", "next": "c04"},
+    "c04": {"type": "line", "speaker": "torben", "text": "……你念得很清楚。", "en": "You read very clearly.", "next": "c05"},
+    "c05": {"type": "narration", "text": "他說完，把帽子戴好，又往下一根走過去。以前他敲完會讓你也聽一聽，今天他忘了。你站在木架底下，自己敲了三下。", "en": "Then he walks to the next post. He always lets you listen, too. Today he forgets. You knock three times by yourself.", "next": "c06"},
+    "c06": {"type": "narration", "text": "聲音是脆的，木頭沒有壞。你不知道自己在擔心什麼，就走回去了。", "en": "The sound is good. The wood is fine. You do not know why you are worried. You walk back.", "next": "c07"},
+    "c07": {"type": "line", "speaker": "cook", "text": "米菈這兩天怎麼都沒有來吃飯？我留了一碗給她，都冷掉了。", "en": "Mira did not come to eat. I kept a bowl for her. It is cold now.", "next": "c08"},
+    "c08": {"type": "narration", "text": "伙房的長桌擠得滿滿的，只有米菈家平常坐的那三個位子，沒有人去坐。你以為大家是留給她們的，還覺得礦場的人真好。", "en": "The long table is full. But nobody sits in Mira's three seats. \"They are keeping them for her,\" you think. \"How nice.\"", "next": "c09"},
+    "c09": {"type": "line", "speaker": "evan", "text": "我、我阿嬤叫我來問，下個月初十，是誰來秤？大秤不能用了，書吏也走了。", "en": "My grandma has a question. Who will weigh the grain next month? The big scale is bad, and the scribe is gone.", "next": "c10"},
+    "c10": {"type": "narration", "text": "「衡塔會寫信來說的。」你說。你把自己抄好的大張單子貼上布告板，最後面加了兩個問題，寫得很大，讓送信的人一看就看得見。", "en": "\"The Grain Tower will tell us,\" you say. You put your big paper on the board. You write two questions at the end.", "next": "c11"},
+    "c11": {"type": "narration", "text": "第三天中午，一匹快馬跑進廣場，鈴聲一路響過來。騎馬的人沒有下馬，直接從懷裡拿出一封信，交給達克，說：「大人說，貼出來，念給每一個人聽。」", "en": "On the third day, a fast horse comes. The rider does not get down. He gives Dirk a letter. \"Put it up,\" he says. \"Read it to everyone.\"", "next": "c12"},
+    "c12": {"type": "line", "speaker": "order-rider", "text": "大人看完書吏的報告，沒有問別的，馬上就寫了。墨還沒有乾，我就出發了。", "en": "Lord Glenn read the report. He asked nothing. He wrote this at once. The ink was still wet when I left.", "next": "c13"},
+    "c13": {"type": "line", "speaker": "sylvie", "text": "還有別的信嗎？上個月，我託莫里帶過一封去，問石磨鎮湯瑪的事。", "en": "Is there another letter? I sent one last month. It was about Thomas in Millstone.", "next": "c14"},
+    "c14": {"type": "line", "speaker": "order-rider", "text": "只有這一張。妳那一封，大人一定看到了，布袋裡的信他每一封都看。沒有回，就是還沒有想好怎麼回吧。", "en": "Only this one. But he saw your letter. He reads every letter in the bag. Maybe he does not know what to say.", "next": "c15"},
+    "c15": {"type": "narration", "text": "希爾薇說了謝謝，把手放在胸前的口袋上。那張寫著湯瑪那句話的小紙條，還放在裡面。湯瑪等了十四年，現在是第十五年了。", "en": "Sylvie says thank you. She touches her pocket. Thomas's question is still in there. He has waited so long.", "next": "c16"},
+    "c16": {"type": "narration", "text": "達克把信拆開，左看右看，遞給你。紙那麼大一張，上面的字卻那麼少，你還以為後面還有，翻過來看，後面是空的。", "en": "Dirk opens it. He gives it to you. The paper is big, but there are only a few words. You look at the back. It is empty.", "next": "p01"},
+    "p01": {"type": "passage", "title": "停收的信", "text": "【布告板上，貼著兩張紙。】\n左邊這一張，是衡塔寄來的：\n即日起停收。\n葛\n右邊這一張，是學徒寫的：\n七井礦場，四十八戶。\n從四百一十八年十月，到四百二十七年九月，一共一百零八個月。\n每一戶，每一個月，少一勺。\n合起來是十八袋。\n請問：為什麼要收？收去哪裡了？\n（紙的下面，大家用炭筆加了幾行字。）\n太好了！\n停了就好，不要再問了。\n那下個月呢？", "glossary": [{"word": "即日起", "meaning": "從今天開始"}], "questions": [{"id": "m4-read-aloud-p01-1", "level": "retrieve", "prompt": "衡塔的信上，寫了哪一件事？", "choices": ["十八袋麥子放在哪裡", "九年前為什麼要換新秤", "從今天開始不再多收了", "下個月由誰來秤麥子"], "answer": 2, "explanation": "「即日起停收」，就是從今天開始不收了。別的事，信上都沒有寫。"}, {"id": "m4-read-aloud-p01-2", "level": "infer", "prompt": "葛蘭大人沒有說學徒算錯，馬上就停收。這表示什麼？", "choices": ["他知道多收一勺是真的", "他不認得這個學徒是誰", "他還沒有看到那份報告", "他以為只有一戶少一勺"], "answer": 0, "explanation": "要是沒有這件事，他會說「沒有」。他寫的是「停收」，就是承認從前收過。"}, {"id": "m4-read-aloud-p01-3", "level": "interpret", "prompt": "學徒的紙上最後有兩個問題。衡塔的信回答了嗎？", "choices": ["兩個都回答得很清楚", "只回答了收去哪裡", "只回答了為什麼要收", "兩個都沒有回答"], "answer": 3, "explanation": "信上只有「停收」，沒有寫原因，也沒有寫那些麥子到哪裡去了。"}, {"id": "m4-read-aloud-p01-4", "level": "evaluate", "prompt": "礦場的人聽完這封信，最應該再問什麼？", "choices": ["送信的馬跑了幾天才到", "下個月，誰來秤、怎麼秤", "信紙為什麼用這麼大一張", "葛蘭大人的字好不好看"], "answer": 1, "explanation": "停收是好事。可是舊的秤不能用了，書吏也走了，下個月怎麼發糧，信上沒有說。"}], "next": "c17"},
+    "c17": {"type": "narration", "text": "你站在布告板前面，大聲念出來。連名字算進去，只有六個字。你還沒有放下手，後面就爆出一聲歡呼，震得布告板都在抖。", "en": "You read it out loud. \"From today, I will take no more. Glenn.\" Behind you, everyone shouts with joy. The board shakes.", "next": "c18"},
+    "c18": {"type": "line", "speaker": "dirk", "expr": "surprised", "text": "停了？他真的……他連一句「沒有這回事」都沒有說？", "en": "He stopped? He did not even say, \"I did not do it\"?", "next": "c19"},
+    "c19": {"type": "narration", "text": "達克把信拿回去，翻過來又翻過去。他不認得字，還是看了很久。歡呼聲那麼大，他說的話，只有你和希爾薇聽見。", "en": "Dirk takes the letter. He cannot read it. He looks at it for a long time. Only you and Sylvie hear him.", "next": "c20"},
+    "c20": {"type": "line", "speaker": "dirk", "expr": "sad", "text": "我還欠他一句話呢。這樣……我是要先謝他，還是先罵他？", "en": "I still want to thank him. But now... do I thank him first? Or do I shout at him?", "next": "c21"},
+    "c21": {"type": "line", "speaker": "sylvie", "text": "也許兩樣都要。", "en": "Maybe you must do both.", "next": "c22"},
+    "c22": {"type": "narration", "text": "希爾薇看著那個「葛」字。最後一橫的尾巴，往外面推出去一點點。湯瑪說過，那是他從前教的寫法。你還沒有仔細看，就被人抱了起來。", "en": "Sylvie looks at the name. The last line goes out a little. Thomas showed him that, long ago. You want to look, too. But someone picks you up!", "next": "t02"},
+    "t02": {"type": "tale", "title": "繞廣場一圈", "text": "「一、二、三！」\n\n你飛起來了。\n\n昆恩抬左邊，艾文抬右邊，後面還有好幾雙手托著你的背。你坐在他們的肩膀上，比大秤還高，比布告板還高，伸手就可以摸到伙房的屋簷。\n\n「學徒！學徒！學徒！」\n\n大家一邊喊一邊走，敲鍋子的敲鍋子，敲水桶的敲水桶。芬恩把他賣的湯鍋一個一個拿出來發，每個人都有東西可以敲。幼龍跑在最前面，尾巴翹得直直的，好像停收的信是牠寫的。\n\n繞過第一口井，繞過大秤，繞過木料堆。每走幾步，就有人伸手拍拍你的鞋子。艾文的阿嬤坐在門口，問艾文現在是什麼聲音，艾文說，是大家很高興的聲音。\n\n赫姆站在井邊，也拍了幾下手。他拍完，低頭去看他的繩子。\n\n「以後都沒有人敢騙我們了！」有人說。\n\n「衡塔都聽你的話！」有人說。\n\n你笑得合不起嘴巴。你想，要是媽媽看得到就好了，要是老師看得到就好了。你想要這條路長一點，繞兩圈，繞三圈。\n\n我那時候太小，跑在前面，只聽見好多人在笑。後來你跟我說，那是你第一次被人抬起來，你記得每一個人的手有多燙。\n\n從上面看下去，什麼都看得很清楚。\n\n你看見伙房門口有人在排隊，等著領今天的麵包。隊伍很長，一個挨著一個，只有中間有一段是空的。\n\n空的那一段，前面空一格，後面空一格，中間站著一個很瘦的人，提著籃子，低著頭。\n\n是米菈的媽媽。\n\n你對她揮手。她沒有看見。你又找米菈，找了一會兒，才在坡上的窗戶裡找到她。她的臉很小，貼在窗戶後面。\n\n「米菈！」你大喊，「停收了！停收了！」\n\n好多人跟著你一起喊：「停收了！」聲音那麼大，連山都應了一聲。\n\n窗戶後面的臉不見了。\n\n「她一定是跑下來了，」你對幼龍說，「我們等她。」\n\n可是你們繞完了一整圈，她都沒有來。", "glossary": [{"word": "屋簷", "meaning": "屋頂伸出來、可以遮雨的邊邊"}], "next": "c23"},
+    "c23": {"type": "line", "speaker": "dragon", "text": "她是不是跑錯路了？", "en": "Did she go the wrong way?", "next": "c24"},
+    "c24": {"type": "narration", "text": "沒有人回答牠。昆恩把你放下來，拍拍你的背，大家又笑又叫，往伙房走去，要把今天當成節日。你也走了進去，你跟自己說，等一下再去找她。", "en": "Nobody answers. Quinn puts you down. Everyone goes to the kitchen to have a party. You go with them. \"I will find her later,\" you tell yourself.", "next": "c25"},
+    "c25": {"type": "narration", "text": "那天晚上，你高興得睡不著，在手札上寫了滿滿兩頁。寫完了，你問希爾薇，下個月初十，是誰來秤麥子？她說，信上沒有寫。", "en": "You are too happy to sleep. You write two pages in your notebook. \"Who will weigh the grain next month?\" you ask. \"The letter does not say,\" says Sylvie.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "carried-around", "title": "大家把你抬起來繞了一圈", "entry": "我站在木箱上，把那一勺念給全部的人聽。三天以後，衡塔回信說「即日起停收」，大家把我抬起來，繞著廣場走了一圈。我從上面看見米菈的媽媽在排隊，前面空一格，後面也空一格。我對米菈揮手，她的臉就不見了。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "mill-loaf"}]}
+  }
+}
