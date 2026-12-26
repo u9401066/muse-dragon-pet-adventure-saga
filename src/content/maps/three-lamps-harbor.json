@@ -522,7 +522,7 @@
   "beats": [
     {
       "object": "martha",
-      "at": "t01",
+      "at": "t00",
       "until": "d01",
       "objective": "碼頭邊的旅店還亮著燈，進去跟老闆娘說說話"
     },
@@ -542,7 +542,7 @@
       "object": "hank",
       "at": "h01",
       "until": "f01",
-      "objective": "到棧橋找管鐘的漢克，問問一月八日那天發生了什麼事"
+      "objective": "起霧了。到棧橋找管鐘的漢克，看看外面出了什麼事，再問他一月八日那一天"
     },
     {
       "object": "finn",
