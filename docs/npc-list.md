@@ -4424,6 +4424,13 @@
 - 衣著：自己織的條紋大披肩
 - 地圖：正面立牌一張（先借用 `woman`）
 - 外觀：`a mountain shepherd woman of fifty-five, many smile lines, grey braid wound around her head, large striped hand-knitted shawl`
+### 守牌子的人 `sign-man`
+〈星塔〉。替路塔看守封路牌子的人，自己每天也走後面的小路回家。四十一歲，男，1.73 公尺。
+- 臉與髮：長下巴，耳朵凍得紅紅的，圍巾沾著饅頭屑
+- 衣著：路塔發的灰外套，袖口有一圈紅繩，沾著一點白漆
+- 隨身物：一大串鑰匙，一枝描字的刷子
+- 地圖：不上地圖，只有臺詞（先借用 `man`）
+- 外觀：`an easygoing road guard of forty-one, long chin, cold-red ears, grey issued coat with a red cord around the cuffs and a spot of white paint, big ring of keys, small paint brush`
 ### 提水的小學徒 `water-apprentice`
 〈書塔〉。最小的學徒，怕黑。九歲，女，1.30 公尺。
 - 臉與髮：大眼睛，齊耳短髮

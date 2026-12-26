@@ -23,6 +23,7 @@ export const chapters: readonly { id: string; title: string }[] = [
   {"id":"ch-g5-missing-word","title":"書庫裡的急信"},
   {"id":"ch-g5-river-moved","title":"河搬走了"},
   {"id":"ch-g5-silent-granary","title":"葛蘭大人的帳本"},
+  {"id":"ch-g6-no-winter-road","title":"冬天不准上星塔"},
 ];
 export const questZones: readonly { id: string; zone: string; /** 只有主線 */ title?: string }[] = [
   {"id":"m3-banked-fire","zone":"east-post","title":"封好的爐火"},
