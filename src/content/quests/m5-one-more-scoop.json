@@ -99,7 +99,7 @@
     "a02": {
       "type": "line",
       "speaker": "becky",
-      "text": "我姊姊家有五個人。你少給她一勺，她就少煮一勺。別跟我算數目，我只問你為什麼不說。",
+      "text": "我姊姊家有五個人。你少給她一勺，她到了月底就少煮一勺。你不要跟我算數目，我只問你為什麼不說。",
       "en": "My sister has five people at home. You took one scoop, so she cooked one scoop less. Just tell me why you hid it.",
       "next": "a03"
     },
@@ -440,27 +440,39 @@
       "type": "narration",
       "text": "有人笑出來。貝琪沒有笑，她把那張紙還給葛蘭，兩隻手抱著膝蓋。「所以你隔年就改了秤。」她說，「這次沒有問，也沒有貼。」",
       "en": "Someone laughs, but Becky does not. She gives the paper back. \"So the next year you changed the scales,\" she says. \"You did not ask, and you did not tell.\"",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "磨了一個冬天",
+      "text": "葛蘭沒有馬上回答。他從木盒最底下拿出一個東西，放在手心裡給大家看。是一個鐵的秤砣，跟雞蛋差不多大，底下有一塊磨得特別亮。\n\n「全國一百多座倉，就有一百多個秤砣。」他說，「四一八年一月，三個鎮的麥子退回去了。那天晚上我想了又想。不存，哪一年收成不好，就有人要餓肚子。存了貼出來，他們會吵。存了不貼，我又答應過人家要貼。」\n\n「所以你乾脆不說。」貝琪說。\n\n「對。」葛蘭把秤砣翻過來，「每一個都磨掉指甲那麼一點點。秤砣輕了，發出去的麥子就少一勺。我不敢請鐵匠磨，鐵匠會問我為什麼。」\n\n「您自己磨的？」巴特站在鍋子旁邊，抹布掉到地上，也沒有去撿，「那年冬天，每天半夜，裡面都有聲音，沙，沙，沙。我在門外聽了兩個月，還以為您在刮信。」\n\n「有幾天是在刮信。」\n\n「我怕您眼睛壞掉，每天多煮一顆蛋。」\n\n「我知道。」葛蘭說，「我吃了蛋，再繼續磨。」\n\n莫里的臉色慢慢變了。「等一下。」他說，「那年春天，大人叫我送小木盒，一座倉送一個，說是新的秤砣。我每到一個地方都說，恭喜恭喜，新的比較準！」他抓住自己的帽子，「那是我送的？我還送到我自己家那個鎮去！」\n\n「你不知道裡面磨過。」葛蘭說。\n\n「我媽媽領完糧回來，說怎麼好像少了一點。我說妳不要亂講，這是大人的秤！」莫里一屁股坐到柴堆上，「我跟她吵了一架，三天沒有講話。」\n\n沒有人笑他。\n\n米菈坐在你旁邊，一直看著那個秤砣。她家那支小秤上掛的，也是這麼小的一個。\n\n「大人，您自己領的糧，」她問，「有沒有少一勺？」\n\n「有。山上用的也是一樣的秤砣。」\n\n「那就公平了啊。」小龍說。\n\n「不公平。」米菈搖搖頭，「大人知道少了一勺，我們不知道。我以為是我把媽媽的秤弄壞了。我每個月都重新秤，秤完也不敢跟她說。」\n\n葛蘭看著她。\n\n「妳秤了多久？」他問。\n\n「半年。」米菈說，「後來在井邊碰到補頁人，我才敢說給別人聽。」\n\n那個秤砣那麼小，葛蘭把它放回木盒的時候，用了兩隻手。",
+      "glossary": [
+        {
+          "word": "秤砣",
+          "meaning": "掛在秤桿上、用來量重量的小鐵塊"
+        }
+      ],
       "next": "b15"
     },
     "b15": {
       "type": "line",
       "speaker": "glenn",
-      "text": "對。每一戶都一樣多，沒有哪個鎮多，沒有哪個鎮少。那九年，沒有人吵過架。",
-      "en": "Yes. Every family gave the same. No town gave more or less. For nine years, nobody had a fight about it.",
+      "text": "可是每一戶都一樣多，沒有哪個鎮多，沒有哪個鎮少。那九年，沒有人為了這件事吵過架。",
+      "en": "But every family gave the same. No town gave more or less. For nine years, nobody had a fight about it.",
       "next": "b16"
     },
     "b16": {
       "type": "line",
       "speaker": "becky",
-      "text": "那是因為沒有人知道！我姊姊那幾年煮湯，都要多加一碗水。你知不知道？",
-      "en": "Because nobody knew! In those years, my sister had to put more water in her soup. Did you know that?",
+      "text": "那是因為沒有人知道！我姊姊那幾年，每次等到要領糧的前一天，煮湯都要多加一碗水。你知不知道？",
+      "en": "Because nobody knew! In those years, my sister put more water in her soup at the end of every month. Did you know that?",
       "next": "b17"
     },
     "b17": {
       "type": "line",
       "speaker": "glenn",
-      "text": "……不知道。我只知道一百份裡，少了五份。",
-      "en": "No. I only knew the number. Five parts in every hundred.",
+      "text": "……不知道。我只算過，一戶一個月少一勺，四個月才少一瓢。我以為，這樣不會有人餓到。",
+      "en": "No. I only knew the number. One spoon a month is one scoop in four months. I thought it was too small to hurt anyone.",
       "next": "b18"
     },
     "b18": {
@@ -655,14 +667,14 @@
     "c10": {
       "type": "line",
       "speaker": "glenn",
-      "text": "那一年，全國缺了十五天的糧。",
-      "en": "That winter, we needed wheat for fifteen more days.",
+      "text": "是。那一年，全國缺了四天半的糧。",
+      "en": "Yes. That winter, we needed wheat for four and a half more days.",
       "next": "c11"
     },
     "c11": {
       "type": "narration",
-      "text": "你翻開手札。一年多收的，夠全國吃十八天。四一八、四一九、四二〇，三年就存了五十四天。缺十五天，補完還剩下好多。他為什麼一直收到去年？",
-      "en": "You open your book. One year of scoops is food for eighteen days. After three years, he had fifty-four days. He needed only fifteen. So why did he go on until last year?",
+      "text": "你翻開手札。一年存一天半，三年存四天半，那個冬天全部送出去了。可是歉收過去以後，他又悄悄收了六年，又存了九天的糧。這九天，是要留給哪一個冬天的？",
+      "en": "You open your book. One year of spoons is food for one and a half days. In three years, he had four and a half days, and he gave it all away. But then he went on for six more years. That is nine more days. What are they for?",
       "next": "c12"
     },
     "c12": {
@@ -683,6 +695,19 @@
       "type": "narration",
       "text": "葛蘭又添了一根。他把木盒的蓋子蓋上，說夜深了，明天早上還要數麥子。他走出去以後，莫里小聲說：「我也問過。每次一問，他就去添柴。」",
       "en": "Glenn adds one more. He closes the box and says it is late. When he is gone, Mori whispers, \"I asked him, too. He always does that.\"",
+      "next": "c14a"
+    },
+    "c14a": {
+      "type": "narration",
+      "text": "達克從鍋底刮出半碗麵糊，那是他自己留到明天早上的份。他走過去，把碗放在莫里前面。「這一碗，七年前就該給你了。」他說，「那天你跑掉了。」",
+      "en": "Dirk takes half a bowl of food from the pot. He was going to eat it in the morning. He gives it to Mori. \"This is yours,\" he says. \"You ran away before we could give it to you.\"",
+      "next": "c14b"
+    },
+    "c14b": {
+      "type": "line",
+      "speaker": "mori",
+      "text": "……涼的也沒關係。我那天真的好餓，餓到想吃驢子的乾草。",
+      "en": "It is cold, but I do not mind. I was so hungry that night. I almost ate the donkey's hay.",
       "next": "c15"
     },
     "c15": {

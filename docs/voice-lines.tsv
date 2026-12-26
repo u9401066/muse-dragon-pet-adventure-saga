@@ -750,7 +750,7 @@ ch-g5-silent-granary/n04d.mp3	glenn	I heard a bell, so Mori is at the twelfth tu
 ch-g5-silent-granary/n04e.mp3	dragon	May we eat first, and leave after that?
 ch-g5-silent-granary/n04f.mp3	narrator	The note is ready: "One knight, one child, one dragon. Early tomorrow." He puts it on the table. Nobody touches it.
 ch-g5-silent-granary/w01.mp3	narrator	You open your notebook and stand up. You read the first question loudly. "Why did you secretly take one more scoop from every home?"
-ch-g5-silent-granary/w02.mp3	glenn	It was one spoon a month from each home. In nine years, that made food for the whole country for thirteen days. In the bad year, seven places had nothing to eat. I sent them this wheat.
+ch-g5-silent-granary/w02.mp3	glenn	It was one spoon a month from each home. In one year, that made food for the whole country for a day and a half. In the bad year, some places had nothing to eat. I sent them this wheat.
 ch-g5-silent-granary/w03.mp3	glenn	You read it out, so I stopped. You were right. At the next wheat day, four homes took three bags each. Sixteen homes got only half a bag.
 ch-g5-silent-granary/w04.mp3	narrator	Your face feels hot. You ask about the iron tags, and the child who lost one. He asks for the child's name and writes it down.
 ch-g5-silent-granary/w05.mp3	glenn	He will get his wheat tonight. After the first month, we missed nobody but him. When someone tells me, I can fix it. But there are over a hundred granaries. You can stand at only one.
@@ -3190,9 +3190,9 @@ m5-one-more-scoop/b11.mp3	narrator	Becky looks at the words from Millstone Town,
 m5-one-more-scoop/b12.mp3	mori	See? Let me tell it again, from the beginning. This time I will get it right.
 m5-one-more-scoop/b13.mp3	glenn	Four towns did not answer. You always said four. Tonight is the first time you said five.
 m5-one-more-scoop/b14.mp3	narrator	Someone laughs, but Becky does not. She gives the paper back. "So the next year you changed the scales," she says. "You did not ask, and you did not tell."
-m5-one-more-scoop/b15.mp3	glenn	Yes. Every family gave the same. No town gave more or less. For nine years, nobody had a fight about it.
-m5-one-more-scoop/b16.mp3	becky	Because nobody knew! In those years, my sister had to put more water in her soup. Did you know that?
-m5-one-more-scoop/b17.mp3	glenn	No. I only knew the number. Five parts in every hundred.
+m5-one-more-scoop/b15.mp3	glenn	But every family gave the same. No town gave more or less. For nine years, nobody had a fight about it.
+m5-one-more-scoop/b16.mp3	becky	Because nobody knew! In those years, my sister put more water in her soup at the end of every month. Did you know that?
+m5-one-more-scoop/b17.mp3	glenn	No. I only knew the number. One spoon a month is one scoop in four months. I thought it was too small to hurt anyone.
 m5-one-more-scoop/b18.mp3	narrator	Nobody speaks. The dragon puts its head on your foot. Then someone stands up by the fire. His shadow covers half the wall. It is Dirk.
 m5-one-more-scoop/c01.mp3	narrator	Dirk always speaks in a loud voice. But tonight he takes off his hat and holds it for a long time before he speaks.
 m5-one-more-scoop/c02.mp3	smith	Seven Wells did not write back. But we did get the letter.
@@ -3204,11 +3204,13 @@ m5-one-more-scoop/c07b.mp3	becky	Of course I will! But now I do not know which p
 m5-one-more-scoop/c07c.mp3	smith	Thank you. You cannot find any words, right? I had seven years, and I only found two.
 m5-one-more-scoop/c08.mp3	mira	I ate from those bags, too. I was three. But my family also lost one scoop every time. So did we win or lose?
 m5-one-more-scoop/c09.mp3	sylvie	First you asked. When that did not work, you stopped asking. But, my lord, you wrote "in case." Was it for the hungry winter?
-m5-one-more-scoop/c10.mp3	glenn	That winter, we needed wheat for fifteen more days.
-m5-one-more-scoop/c11.mp3	narrator	You open your book. One year of scoops is food for eighteen days. After three years, he had fifty-four days. He needed only fifteen. So why did he go on until last year?
+m5-one-more-scoop/c10.mp3	glenn	Yes. That winter, we needed wheat for four and a half more days.
+m5-one-more-scoop/c11.mp3	narrator	You open your book. One year of spoons is food for one and a half days. In three years, he had four and a half days, and he gave it all away. But then he went on for six more years. That is nine more days. What are they for?
 m5-one-more-scoop/c12.mp3	narrator	You ask him. He looks at you for such a long time that you think he will answer. But he stands up and puts a piece of wood on the fire.
 m5-one-more-scoop/c13.mp3	dragon	That is the third one. I am too hot now.
 m5-one-more-scoop/c14.mp3	narrator	Glenn adds one more. He closes the box and says it is late. When he is gone, Mori whispers, "I asked him, too. He always does that."
+m5-one-more-scoop/c14a.mp3	narrator	Dirk takes half a bowl of food from the pot. He was going to eat it in the morning. He gives it to Mori. "This is yours," he says. "You ran away before we could give it to you."
+m5-one-more-scoop/c14b.mp3	mori	It is cold, but I do not mind. I was so hungry that night. I almost ate the donkey's hay.
 m5-one-more-scoop/c15.mp3	narrator	The lamp is out. You hear Becky sit up in the dark. "How old is your child now?" she asks. "Twelve," says Dirk. "He eats a lot." "Oh," says Becky, and she lies down again.
 m5-our-own-lamp/a03.mp3	shepherd	It stopped before sunrise. Put out your hand and feel it.
 m5-our-own-lamp/a05.mp3	nisha	Sixteen years ago, the storm came after a day and a half. Last month, it was a day and a half, too! It is all on my wall!
@@ -3365,6 +3367,7 @@ m5-snowbound/a03.mp3	man	I came around the twelfth turn. Then the road behind me
 m5-snowbound/a04.mp3	sylvie	Is anyone still behind you?
 m5-snowbound/a05.mp3	man	No. I counted. Three carts came up, and all three are here.
 m5-snowbound/a05b.mp3	man	I read the weather slip first! It said sunny, and it was sunny. I looked at the sky three times!
+m5-snowbound/a05b2.mp3	narrator	Finn comes over with his box of warm things. You know him from the harbor. He came up to sell them, and he wanted to go down tomorrow.
 m5-snowbound/a05c.mp3	finn	What about the small path around the mountain? Can we go down that way?
 m5-snowbound/a05d.mp3	man	It was closed last year. Nobody has walked there for a whole year. That snow is even more dangerous.
 m5-snowbound/a06.mp3	dragon	When you counted, did you count yourself?
@@ -3413,7 +3416,7 @@ m5-snowbound/d02.mp3	narrator	Bart puts the big pot on the fire to make breakfas
 m5-snowbound/d03.mp3	narrator	Six people stand outside with small lamps. They are white from their hats to their boots. The big man in front says, "Sorry to trouble you."
 m5-snowbound/d04.mp3	smith	I am Dirk, from the Seven Wells mine. These are my five men. More snow came down yesterday, so we walked all night.
 m5-snowbound/d05.mp3	smith	We are all fine. But our legs do not want to know us now.
-m5-snowbound/d05b.mp3	smith	Oh, it is you! You stayed at our mine last fall and washed our dishes. You are taller now!
+m5-snowbound/d05b.mp3	smith	Oh, it is you! You were at our well in September. Why are you all the way up here?
 m5-snowbound/d06.mp3	narrator	Mira's father works at the mine, too. She runs over with her lamp and looks at every face. He is not there. Dirk sits down in front of her.
 m5-snowbound/d07.mp3	smith	Your father did not come this way. He is safe.
 m5-snowbound/d08.mp3	bart	Come in and sit down! Why are you standing there? Get warm by the fire. Now tell me, when will the road be open?

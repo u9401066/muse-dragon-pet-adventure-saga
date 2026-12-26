@@ -407,8 +407,8 @@
     "w02": {
       "type": "line",
       "speaker": "glenn",
-      "text": "一戶一個月一勺，四戶合起來才一瓢。可是全國的一勺放在一起，存九年，夠全國的人吃十三天。大歉收那年，有七個地方斷糧，補給他們的就是這一勺。",
-      "en": "It was one spoon a month from each home. In nine years, that made food for the whole country for thirteen days. In the bad year, seven places had nothing to eat. I sent them this wheat.",
+      "text": "一戶一個月一勺，四戶合起來才一瓢。可是全國的一勺放在一起，存一年，就夠全國的人吃一天半。大歉收那年，有些地方斷了糧，補給他們的就是這一勺。",
+      "en": "It was one spoon a month from each home. In one year, that made food for the whole country for a day and a half. In the bad year, some places had nothing to eat. I sent them this wheat.",
       "next": "w03"
     },
     "w03": {
