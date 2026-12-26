@@ -1,0 +1,707 @@
+{
+  "questId": "m5-one-more-scoop",
+  "title": "每戶多交一勺",
+  "curriculum": ["社 Db-III-1", "社 Aa-III-3", "國 Be-III-1", "數 N-5-2"],
+  "grade": 5,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "silent-granary",
+  "giver": "莫里",
+  "note": "貝琪問葛蘭，悄悄多收大家一勺糧，為什麼不老實說。葛蘭還沒有開口，趕驢車的莫里先跳了起來。",
+  "needs": [
+    "done:m5-snowbound"
+  ],
+  "cast": {
+    "mori": "莫里",
+    "becky": "貝琪",
+    "smith": "達克"
+  },
+  "beats": [
+    {
+      "object": "mori-hearth",
+      "at": "a01",
+      "until": "b01",
+      "objective": "貝琪問葛蘭的話，莫里搶著回答。到通鋪的壁爐邊聽他說"
+    },
+    {
+      "object": "letter-box",
+      "at": "b01",
+      "until": "c01",
+      "objective": "葛蘭拿出一個舊木盒，要你也寫一次那封信。到通鋪的木盒旁邊坐下"
+    },
+    {
+      "object": "dak",
+      "at": "c01",
+      "objective": "礦工達克站起來了，好像有話要說。去壁爐旁邊聽他說"
+    }
+  ],
+  "adds": [
+    {
+      "id": "mori-hearth",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "莫里",
+      "at": [
+        4,
+        3
+      ],
+      "room": "bunk-hall",
+      "when": "before",
+      "talk": [
+        "我講到哪裡了？喔，公雞。不對，還沒有講到公雞。"
+      ]
+    },
+    {
+      "id": "letter-box",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "葛蘭的信盒",
+      "at": [
+        10,
+        4
+      ],
+      "room": "bunk-hall",
+      "talk": [
+        "扁扁的舊木盒。蓋子裡面有四個空格，每一格都用小字寫著「未回」。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "letter-box",
+      "talk": [
+        "七井那一格不再是空的了。達克請米菈替他寫了一張小紙：「收到。多謝。七井。」遲了十一年。"
+      ]
+    },
+    {
+      "object": "dak",
+      "talk": [
+        "我請米菈替我寫了回信。只有六個字，我想了一個早上。",
+        "半夜聽到公雞叫，我現在還是會先跳起來找鞋子。"
+      ]
+    },
+    {
+      "object": "becky",
+      "talk": [
+        "我姊姊從來沒有說過那句話是她寫的。等路通了，我要去問她。",
+        "那個大個子的孩子十二歲了，說很會吃。……很會吃，很好啊。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "爐火劈劈啪啪響。貝琪問完，就坐在葛蘭對面不動了：你在秤上動手腳，悄悄多收一勺，為什麼不老實說？二十四個人都醒著，沒有一個人打呼。",
+      "en": "The fire cracks. Becky sits in front of Glenn and waits. \"You took one more scoop from every family,\" she says. \"Why did you not tell us?\"",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "我姊姊家有五個人。你少給她一勺，她就少煮一勺。別跟我算數目，我只問你為什麼不說。",
+      "en": "My sister has five people at home. You took one scoop, so she cooked one scoop less. Just tell me why you hid it.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "葛蘭把兩隻手放在膝蓋上，張開嘴。可是先出聲的不是他。爐子另一邊，莫里跳了起來，把一整堆柴都踢倒了。",
+      "en": "Glenn opens his mouth. But someone else speaks first. Mori jumps up and kicks over all the firewood.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "mori",
+      "text": "大人說過！他老老實實說過！信就是我送的！",
+      "en": "He did tell people! He wrote letters, and I was the one who took them!",
+      "listen": "letters",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "你又不認得字，你怎麼知道信上寫什麼？",
+      "en": "You cannot read. How do you know what the letters said?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "mori",
+      "text": "十個鎮，我就站在旁邊，聽人家念了十次！",
+      "en": "There were ten towns. I stood there and heard it ten times!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那你背給我們聽。",
+      "en": "Then say it for us.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "mori",
+      "text": "「請每戶每次領糧……」後面那個，呃，我從第四個鎮開始就打瞌睡了。",
+      "en": "\"Every family, please...\" And then, well... After the third town, I always fell asleep.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "第五個鎮。",
+      "en": "After the fourth.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "大家都轉頭看葛蘭。他說完這一句，又把嘴閉上了。莫里抓抓頭，重新坐下來，把柴一根一根撿回去，從十一年前的秋天說起。",
+      "en": "Everyone looks at Glenn, but he says no more. Mori sits down again, picks up the wood, and tells his story. It began eleven years ago.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "莫里送了十封信",
+      "text": "「那是四一七年，我的驢子還年輕。」莫里說，「大人交給我十封信。十封都是他自己寫的，寫得一模一樣，連墨點都差不多大。我說，請人刻一塊板子，印一印不就好了？他說，這是要拜託人家的事，要自己寫。」\n\n「收信的人都很客氣。看見是衡塔的信，先擦手，再請我坐，還給我倒水。然後找一個認得字的人，站到椅子上念。念完了，大家都不說話。\n\n「第一個鎮，有個老奶奶先開口。她說：『一勺嘛，我炒菜掉在地上的都不只一勺。』大家就笑了，說好。我好高興，一路唱歌唱到第二個鎮。」\n\n「第二個鎮也說好。」葛蘭說。\n\n「對，第三個也好！那個鎮有個老先生，耳朵不太好，聽成每戶多交一『頭』，嚇得把他的牛藏到床底下，牛的屁股還露在外面。後來有人對著他的耳朵喊：『是勺！不是牛！』他馬上說，好好好，那我交兩勺。我想，這件事太容易了，大人何必寫得那麼辛苦。」莫里把一根柴放進爐子裡，「後來我才知道，信上還有一條。大人答應人家，收了多少，每個月都要貼出來。所以下一個月，我又跑一趟，去貼單子。一張單子上，十個鎮都寫在一起。\n\n「我貼到石磨鎮，還沒有走出鎮口，就聽見後面有人喊：『隔壁那麼大一個鎮，怎麼交得比我們少？』我趕到隔壁，單子才剛釘上去，那邊的人也在喊：『他們那麼小，怎麼可能交那麼多，一定是亂寫的！』\n\n「本來兩個鎮的人是一起趕集的，買魚還會替對方多帶一條。過了三天，他們連路都要分兩邊走。再過三天，連兩個鎮的狗見了面都不叫了。」\n\n「狗不叫，不是比較好嗎？」珊妮問。\n\n「不好。」莫里說，「牠們是不理對方。」\n\n貝琪哼了一聲，可是聽得很仔細。\n\n「那兩個鎮一吵，別的鎮也聽說了。有的鎮，門也不給我開了，叫我把單子塞進門縫。有的鎮，椅子還在，水沒有了。我那時候才知道，送信也會送到讓人討厭。」莫里看了葛蘭一眼，「跑完一圈，我回來跟大人說，大人，您不要貼了，不貼就沒有人吵。他坐在書桌前面，把那張單子從頭看到尾。他說：『我答應過要貼的。』\n\n「那個冬天，他又貼了兩個月。每次都是我去釘的。釘子越釘越小聲，釘完就跑。」",
+      "glossary": [
+        {
+          "word": "趕集",
+          "meaning": "到市集去買賣東西"
+        }
+      ],
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "……後來呢？十個鎮，到底有幾個說好？",
+      "en": "And then? How many towns said yes?",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "mori",
+      "text": "三個說好，兩個吵架，一個說要自己賣，五個沒有回。",
+      "en": "Three said yes. Two had a fight. One wanted to sell its own wheat. And five did not answer.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "「十一個鎮了。」尼爾扳著手指說。莫里愣住，自己也扳了一遍。葛蘭站起來，拿了一盞燈，一句話也沒有說，就走出通鋪去了。",
+      "en": "\"That makes eleven,\" says Niall. Mori counts on his fingers, too. Glenn stands up, takes a lamp, and walks out without a word.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "葛蘭回來的時候，手上抱著一個扁木盒，盒蓋上都是灰。他把一張空白的紙放到你面前，又把筆轉過來，筆桿朝著你。",
+      "en": "Glenn comes back with a flat wooden box. He puts a clean piece of paper in front of you and gives you his pen.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "那封信我改了七次。你來寫一次，就知道難在哪裡。你是那一年的我。",
+      "en": "I wrote that letter seven times. You try it. Tonight, you are me, eleven years ago.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "那我當收信的人！你寫一句，我就回一句。我不會客氣。",
+      "en": "And I will be the town! You write, and I will answer. I will not be nice.",
+      "listen": "answer",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "第一句葛蘭已經替你寫好了：「請每戶每次領糧，多交一勺。」接下來，要不要寫這些糧要用在哪裡？",
+      "options": [
+        {
+          "text": "寫：「存在公倉，收成不好的那一年，拿出來給大家吃。」",
+          "next": "b05a"
+        },
+        {
+          "text": "先不寫，看他們會不會問。",
+          "next": "b05b"
+        }
+      ]
+    },
+    "b05a": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "收成好不好，誰說了算？是你說了算，對不對？那我怎麼知道你不會說話不算話？",
+      "en": "Who says if a year is good or bad? You do! So why should I believe you?",
+      "next": "b06"
+    },
+    "b05b": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "要我多交，又不說拿去做什麼？我看你是要留著自己吃！",
+      "en": "You want my wheat, but you do not say why? I think you want to eat it yourself!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "choice",
+      "prompt": "你的筆停了一下。旁邊的人都湊過來看。第二句，要不要寫清楚，這些糧要存多久？",
+      "options": [
+        {
+          "text": "寫：「不知道要存幾年。」",
+          "next": "b07a"
+        },
+        {
+          "text": "先不寫，免得大家擔心。",
+          "next": "b07b"
+        }
+      ]
+    },
+    "b07a": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "不知道幾年？那不就是一輩子！我的孫子也要交嗎？我連孩子都還沒有呢！",
+      "en": "You do not know? So it is forever! Will my grandchildren pay, too? I do not even have children yet!",
+      "next": "b08"
+    },
+    "b07b": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "你沒有寫要交多久。你是忘了寫，還是不敢寫？我看是不敢寫！",
+      "en": "You did not say for how long. Did you forget, or were you afraid? I think you were afraid!",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "choice",
+      "prompt": "貝琪越來越會當「收信的人」，大家都替你緊張。最後一句是「以防萬一」。要不要寫明白，萬一是什麼？",
+      "options": [
+        {
+          "text": "寫明白。既然要大家多交，就要講清楚。",
+          "next": "b09a"
+        },
+        {
+          "text": "只寫「以防萬一」，不要嚇到大家。",
+          "next": "b09b"
+        }
+      ]
+    },
+    "b09a": {
+      "type": "narration",
+      "text": "你寫了「萬一」兩個字，抬起頭問葛蘭，後面要寫什麼。葛蘭看著那張紙，過了一會兒才說：「我也停在這裡。寫出來，他們會怕。」",
+      "en": "You write \"in case,\" and then you stop. In case of what? You look at Glenn. \"I stopped there, too,\" he says. \"If I write it, they will be afraid.\"",
+      "next": "b10"
+    },
+    "b09b": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "萬一什麼？話不要講一半！你不寫，我晚上躺在床上，就會自己想一個最可怕的！",
+      "en": "In case of what? Do not tell me only half! I will lie in bed and think of something terrible!",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "你把筆放下。三句話，每一句寫了有人吵，不寫也有人吵。貝琪自己也坐直了，好像沒有想到會這樣。葛蘭打開木盒，把真的那封信拿出來。",
+      "en": "You put down the pen. If you write it, people are angry. If you do not write it, they are angry, too. Then Glenn opens the box and takes out the real letter.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "葛蘭的信和十個鎮的回信",
+      "text": "（四一七年九月，葛蘭留的底稿。背面是他抄下來的回信。）\n\n【信】\n請每戶每次領糧，多交一勺，存在公倉，以防萬一。\n收來的數目，每月貼在門口，大家都可以看。\n若有不便，請回信告訴我。\n葛\n\n【回信】\n北倉：好。\n松尾：好。一勺而已。\n楊樹：好。只問一句，萬一是什麼？\n石磨：我們交了四十二勺。貼出來一看，隔壁的榆林只交三十勺。榆林的人比我們多。請問這是什麼道理？\n榆林：石磨那麼小，四十二勺一定是亂寫的。他們先說清楚，我們再交。\n銅鍋：與其給您存，不如我們自己賣。\n七井：未回。\n白樺：未回。\n長坡：未回。\n雙橋：未回。\n\n【最後一行，日期是四一八年一月】\n一個鎮不肯，兩個鎮在吵，四個鎮沒有消息。剩下三個鎮問我：「為什麼只有我們交？」\n我答不出來。三個月收的，今天全部退回去，一勺也沒有留。",
+      "glossary": [
+        {
+          "word": "底稿",
+          "meaning": "寄出去以前，自己留下來的一份"
+        },
+        {
+          "word": "若有不便",
+          "meaning": "如果覺得有困難"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-one-more-scoop-p01-1",
+          "level": "retrieve",
+          "prompt": "三個說「好」的鎮，後來怎麼了？",
+          "choices": [
+            "他們每個月繼續多交，一直交了九年",
+            "他們多交的麥子，全部退還給他們",
+            "他們和石磨鎮吵架，不肯再趕集",
+            "他們沒有收到信，所以不知道要交"
+          ],
+          "answer": 1,
+          "explanation": "最後一行寫：「三個月收的，今天全部退回去，一勺也沒有留。」"
+        },
+        {
+          "id": "m5-one-more-scoop-p01-2",
+          "level": "infer",
+          "prompt": "石磨和榆林為什麼會吵起來？",
+          "choices": [
+            "兩個鎮都說自己沒有收到葛蘭的信",
+            "兩個鎮都想把麥子拿到市集去賣",
+            "葛蘭把兩個鎮的麥子記錯了地方",
+            "數目貼出來，兩邊都覺得對方不公平"
+          ],
+          "answer": 3,
+          "explanation": "石磨看到榆林交得比較少，榆林不相信石磨真的交了那麼多。他們都是看了貼出來的數目才吵的。"
+        },
+        {
+          "id": "m5-one-more-scoop-p01-3",
+          "level": "infer",
+          "prompt": "楊樹鎮的回信和別的「好」有什麼不同？",
+          "choices": [
+            "他們答應了，還是想知道原因",
+            "他們答應了，可是要先收錢",
+            "他們答應了，可是只交一次",
+            "他們答應了，還願意多交兩勺"
+          ],
+          "answer": 0,
+          "explanation": "楊樹寫：「好。只問一句，萬一是什麼？」他們願意交，也想弄清楚為什麼要交。"
+        },
+        {
+          "id": "m5-one-more-scoop-p01-4",
+          "level": "evaluate",
+          "prompt": "葛蘭寫了「若有不便，請回信告訴我」。從回信看，這一句有沒有用？",
+          "choices": [
+            "沒有用，因為十個鎮全都不肯回信",
+            "沒有用，因為他一封回信也沒有看",
+            "有用，至少有六個鎮說出了自己的想法",
+            "有用，因為十個鎮最後都說了「好」"
+          ],
+          "answer": 2,
+          "explanation": "十個鎮裡，六個鎮回了信，有答應的，有抱怨的，也有說不要的。另外四個沒有回。他把每一封都抄了下來。"
+        }
+      ],
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "貝琪把紙拿過去，看到石磨那一行，臉忽然紅了。「四十二勺……」她小聲說，「這句話是我姊姊寫的。她那時候替鎮上的人寫信，這件事她從來沒有告訴我。」",
+      "en": "Becky looks at the words from Millstone Town, and her face turns red. \"My sister wrote this,\" she says softly. \"She wrote letters for the town. She never told me.\"",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "mori",
+      "text": "我就說嘛！我從頭再說一遍，這次一定不會錯。",
+      "en": "See? Let me tell it again, from the beginning. This time I will get it right.",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "testify",
+      "speaker": "mori",
+      "prompt": "莫里把十封信的事又說了一遍，說得比剛才還大聲。有兩句話和底稿對不起來。先挑出一句，再拿出證物。",
+      "claims": [
+        {
+          "text": "大人請大家每次領糧多交一勺，存在公倉裡。"
+        },
+        {
+          "text": "收來多少，大人藏在心裡，誰也沒有告訴。",
+          "evidence": "post",
+          "reply": "啊，對，貼了！就是我去貼的！我還貼歪了一張。"
+        },
+        {
+          "text": "石磨和榆林兩個鎮，看了數目就吵起來了。"
+        },
+        {
+          "text": "十個鎮裡面，有五個鎮一個字也沒有回。",
+          "evidence": "none",
+          "reply": "七井、白樺、長坡、雙橋……四個。大人，這十一年我都說成五個，您怎麼不早點告訴我！"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "post",
+          "title": "葛蘭的信",
+          "quote": "收來的數目，每月貼在門口，大家都可以看。"
+        },
+        {
+          "id": "none",
+          "title": "葛蘭最後寫的一行",
+          "quote": "一個鎮不肯，兩個鎮在吵，四個鎮沒有消息。"
+        },
+        {
+          "id": "sell",
+          "title": "銅鍋鎮的回信",
+          "quote": "與其給您存，不如我們自己賣。"
+        },
+        {
+          "id": "back",
+          "title": "葛蘭最後寫的一行",
+          "quote": "三個月收的，今天全部退回去，一勺也沒有留。"
+        }
+      ],
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "沒有回的是四個。你今天晚上才說錯的，以前都說四個。",
+      "en": "Four towns did not answer. You always said four. Tonight is the first time you said five.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "有人笑出來。貝琪沒有笑，她把那張紙還給葛蘭，兩隻手抱著膝蓋。「所以你隔年就改了秤。」她說，「這次沒有問，也沒有貼。」",
+      "en": "Someone laughs, but Becky does not. She gives the paper back. \"So the next year you changed the scales,\" she says. \"You did not ask, and you did not tell.\"",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "對。每一戶都一樣多，沒有哪個鎮多，沒有哪個鎮少。那九年，沒有人吵過架。",
+      "en": "Yes. Every family gave the same. No town gave more or less. For nine years, nobody had a fight about it.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "那是因為沒有人知道！我姊姊那幾年煮湯，都要多加一碗水。你知不知道？",
+      "en": "Because nobody knew! In those years, my sister had to put more water in her soup. Did you know that?",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "……不知道。我只知道一百份裡，少了五份。",
+      "en": "No. I only knew the number. Five parts in every hundred.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "兩個人都不說話了。小龍看看貝琪，又看看葛蘭，把下巴放在你的腳上。就在這時候，壁爐旁邊有人站了起來，影子大得蓋住半面牆。是達克。",
+      "en": "Nobody speaks. The dragon puts its head on your foot. Then someone stands up by the fire. His shadow covers half the wall. It is Dirk.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "達克是七井礦場的工頭，說話從來不會小聲。可是他今天晚上站起來以後，先把帽子拿下來，揉了好一會兒，才開口。",
+      "en": "Dirk always speaks in a loud voice. But tonight he takes off his hat and holds it for a long time before he speaks.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "smith",
+      "text": "七井沒有回信。那封信，我們收到了。",
+      "en": "Seven Wells did not write back. But we did get the letter.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "smith",
+      "text": "念完以後，沒有人想說好，也沒有人敢對衡塔說不好。大家就說，明天再回。明天說了十一年。",
+      "en": "Nobody wanted to say yes, and nobody dared to say no. So we said, \"Let us answer tomorrow.\" That was eleven years ago.",
+      "listen": "tomorrow",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "他轉過去看著莫里。「四二一年大歉收，有一天半夜，來我們礦場送糧的人是你吧？」他說，「學公雞叫的那個。」莫里的臉一下子紅到耳朵。",
+      "en": "He looks at Mori. \"In the hungry winter of 421, someone came at night,\" he says. \"He made a noise like a rooster. It was you, right?\" Mori's ears turn red.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "莫里的送糧單",
+      "text": "（四二一年冬天。莫里不認得字，這張單子是葛蘭畫給他的。畫旁邊的字，是米菈今天晚上補上去的。）\n\n【第一格】畫著一口井，旁邊三十個小袋子。\n字：七井礦場，三十袋。\n\n【第二格】畫著六間房子，每一間旁邊都有十個小袋子。\n字：山腳六個村，一村十袋。這六個村的糧倉，前幾年都搬到大倉去了，村裡一粒存糧也沒有。\n\n【第三格】畫著一輛車，車上十五個小袋子。\n字：一車最多裝十五袋。\n\n【第四格】畫著一個月亮，沒有太陽。\n字：天黑了才進村，天亮以前要離開。白天送，沒有分到的人會跟著車子跑。\n\n【第五格】畫著一張嘴，上面打了一個叉。\n字：有人問是誰送的，不要說。說了，明年大家就會等，不去種田了。\n\n【第六格】畫著一隻貓頭鷹。\n字：歉收的冬天，守夜的人都拿著棍子。到了先學貓頭鷹叫三聲，不要嚇到他。\n\n【背面，畫得歪歪扭扭的，是莫里自己加的】\n一隻貓頭鷹，打了一個叉。旁邊一隻公雞，畫了一個圈。\n字：我不會學貓頭鷹。",
+      "glossary": [
+        {
+          "word": "歉收",
+          "meaning": "田裡的收成不好"
+        },
+        {
+          "word": "存糧",
+          "meaning": "留下來沒有吃掉的糧食"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-one-more-scoop-p02-1",
+          "level": "retrieve",
+          "prompt": "葛蘭為什麼要莫里半夜送糧？",
+          "choices": [
+            "半夜的路上沒有雪，車子走得快",
+            "怕沒有分到糧的人跟著車子跑",
+            "白天莫里還要替石磨鎮送信",
+            "半夜才有人在井邊排隊領糧"
+          ],
+          "answer": 1,
+          "explanation": "第四格寫：「白天送，沒有分到的人會跟著車子跑。」"
+        },
+        {
+          "id": "m5-one-more-scoop-p02-2",
+          "level": "infer",
+          "prompt": "把單子上的糧全部送完，莫里要跑幾趟？",
+          "choices": [
+            "二趟",
+            "四趟",
+            "六趟",
+            "九趟"
+          ],
+          "answer": 2,
+          "explanation": "七井三十袋，六個村一共六十袋，合起來九十袋。一車裝十五袋，九十除以十五，要跑六趟。"
+        },
+        {
+          "id": "m5-one-more-scoop-p02-3",
+          "level": "infer",
+          "prompt": "為什麼這六個村比別的地方更需要這些糧？",
+          "choices": [
+            "他們住得離七井礦場最遠",
+            "他們比別的村子多交一勺",
+            "他們寫信拜託過葛蘭大人",
+            "他們自己的糧倉已經搬走了"
+          ],
+          "answer": 3,
+          "explanation": "第二格寫，六個村的糧倉前幾年都搬到大倉去了，村裡一粒存糧也沒有。"
+        },
+        {
+          "id": "m5-one-more-scoop-p02-4",
+          "level": "evaluate",
+          "prompt": "葛蘭說不能講出是誰送的。這樣做，有什麼壞處？",
+          "choices": [
+            "收到糧的人，不知道該去問誰、謝誰",
+            "趕車的莫里，不知道該把車開到哪裡",
+            "守夜的人，不知道有車子開進村子來",
+            "種田的人，會等人送糧，就不去種田"
+          ],
+          "answer": 0,
+          "explanation": "他不說，是怕大家等著別人送糧。可是收到的人也不知道糧從哪裡來，明年還會不會有。"
+        }
+      ],
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "半夜學公雞叫的人",
+      "text": "「我真的不會學貓頭鷹。」莫里說，「我在車上練了三天。練到後來，驢子都不肯走了。」\n\n「你叫得很像公雞。」達克說，「就是太早了。半夜兩點。」\n\n「我怎麼知道你們礦場的人聽到公雞叫，就要起床！」\n\n原來那天晚上，七井礦場的人一聽見公雞叫，全都從床上跳起來，找鞋子，點燈，扣釦子，排隊去下井。四十八戶人家，亮了三十幾盞燈。莫里躲在車子後面，看見一長排的燈往他這邊走過來，嚇得抱住驢子的脖子。\n\n「我想，完了，大人叫我不要讓人看見，現在全部的人都來看我了。」\n\n滿屋子的人都笑了。艾文那年十歲，他說他記得，那天他把兩隻腳穿進同一隻褲管裡。連葛蘭的嘴角也動了一下。\n\n等大家笑完，達克還站著。\n\n「我那天也起來了。」他說，「我起來，是因為我本來就沒有睡。」\n\n他把帽子翻過來，看著裡面。\n\n「那年冬天，領糧領到後來，一戶只剩一把。那天晚上我家的麵粉桶已經空了兩天。我太太把鍋子放在爐子上，裡面只有水。她蓋著鍋蓋煮，煮得噗噗響。孩子問，好了沒有？她說，快好了。水燒乾了，她就再加。孩子聽著那個聲音，等著等著，就睡著了。」\n\n爐子裡有一根柴斷了，掉下來。沒有人去撿。\n\n「我坐在門口，心裡在想，天亮以後他們醒了，我太太還能說什麼。」達克說，「然後公雞就叫了。\n\n「我走出去，看見三十袋糧排在路邊，排成一直線。有一個人，抱著驢子的脖子發抖。我問他，是誰叫你送來的？他搖頭。我又問一次。他看著我，」達克停了一下，「他又學了一聲公雞叫。」\n\n這一次，沒有人笑。\n\n「後來我猜到了。綁袋子的麻繩，打的是衡塔的結。可是衡塔的帳上沒有這三十袋，來發糧的書吏也說沒有。我連要去跟誰說都不知道。」\n\n「那天早上，我太太把第一鍋麵糊煮好，先盛了一碗，放在門口，說要留給那個抱著驢子的人。放到中午都沒有人來，才讓孩子喝掉。」\n\n「我那時候已經在第三個村子了。」莫里小聲說，「我肚子好餓。」\n\n達克把帽子放在椅子上，走過去，站到葛蘭面前。他那麼高，葛蘭坐在那裡，要把頭抬得很高才看得見他的臉。\n\n「大人，」達克說，「多謝。」\n\n你記得這兩個字。去年秋天你住在礦場的時候，達克拜託過你，先替他把這兩個字記下來。你寫在手札裡，寫了，也不知道要交給誰。\n\n葛蘭的手抬起來，好像想去拿什麼東西，可是他旁邊什麼也沒有。他又把手放回膝蓋上。\n\n「三十袋，」他說，「一袋不少？」\n\n「一袋不少。」",
+      "glossary": [
+        {
+          "word": "書吏",
+          "meaning": "替衡塔抄寫、記帳的人"
+        }
+      ],
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "沒有人接話。貝琪瞪著自己的手，好像很想再罵一句，又罵不出來。大家不知道為什麼，一個一個都轉過頭來看你。",
+      "en": "Nobody speaks. Becky looks at her hands. She wants to be angry, but she cannot find the words. Then, one by one, everyone looks at you.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "prompt": "多收的那一勺，害貝琪的姊姊多加了一碗水，也讓達克的孩子早上醒來，有一碗麵糊可以喝。你要說什麼？",
+      "options": [
+        {
+          "text": "對葛蘭說：「那你更應該講出來。」",
+          "next": "c07a"
+        },
+        {
+          "text": "對貝琪說：「妳可以繼續生氣。」",
+          "next": "c07b"
+        },
+        {
+          "text": "什麼也不說，去替達克倒一碗熱水。",
+          "next": "c07c"
+        }
+      ]
+    },
+    "c07a": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "講過一次。你剛才也寫過了。",
+      "en": "I did tell them once. And tonight, you tried to write it, too.",
+      "next": "c08"
+    },
+    "c07b": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "我當然要！……可是我現在不知道，要氣他哪一件。",
+      "en": "Of course I will! But now I do not know which part to be angry about.",
+      "next": "c08"
+    },
+    "c07c": {
+      "type": "line",
+      "speaker": "smith",
+      "text": "多謝。……你也想不出話，對不對？我想了七年，也只想出那兩個字。",
+      "en": "Thank you. You cannot find any words, right? I had seven years, and I only found two.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "mira",
+      "text": "我也吃過那三十袋。我那時候三歲。可是我們家後來每次領糧，也少一勺。我這樣算，到底是賺到還是賠到？",
+      "en": "I ate from those bags, too. I was three. But my family also lost one scoop every time. So did we win or lose?",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "米菈算不出來，希爾薇請你先把這十一年的事從頭排好，讓大家看清楚哪件事在前，哪件事在後。",
+      "items": [
+        "葛蘭寫信，請十個鎮每次領糧多交一勺",
+        "數目貼出來，石磨和榆林兩個鎮吵架了",
+        "葛蘭把三個月收來的麥子全部退回去",
+        "葛蘭改了秤，悄悄向每一戶多收一勺",
+        "莫里半夜把三十袋糧送到七井礦場",
+        "達克當著大家的面，對葛蘭說多謝"
+      ],
+      "hint": "先看信上的年月，再想大歉收是哪一年。",
+      "explanation": "四一七年寫信，四一八年一月退糧，同一年改了秤。四二一年大歉收，糧才送到七井。達克到今天才知道該向誰說多謝。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "先問，問不成，才改成不問。可是大人，您說「以防萬一」。那個萬一，就是四二一年的大歉收嗎？",
+      "en": "First you asked. When that did not work, you stopped asking. But, my lord, you wrote \"in case.\" Was it for the hungry winter?",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "那一年，全國缺了十五天的糧。",
+      "en": "That winter, we needed wheat for fifteen more days.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "你翻開手札。一年多收的，夠全國吃十八天。四一八、四一九、四二〇，三年就存了五十四天。缺十五天，補完還剩下好多。他為什麼一直收到去年？",
+      "en": "You open your book. One year of scoops is food for eighteen days. After three years, he had fifty-four days. He needed only fifteen. So why did he go on until last year?",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "你把這個問題問出來。葛蘭看了你很久，久到你以為他要回答了。結果他站起來，彎下腰，往爐子裡添了一根柴。",
+      "en": "You ask him. He looks at you for such a long time that you think he will answer. But he stands up and puts a piece of wood on the fire.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你已經添三根了。我好熱。",
+      "en": "That is the third one. I am too hot now.",
+      "listen": "third",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "葛蘭又添了一根。他把木盒的蓋子蓋上，說夜深了，明天早上還要數麥子。他走出去以後，莫里小聲說：「我也問過。每次一問，他就去添柴。」",
+      "en": "Glenn adds one more. He closes the box and says it is late. When he is gone, Mori whispers, \"I asked him, too. He always does that.\"",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "燈熄了。你躺在黑暗裡，聽見貝琪翻過來，翻過去，最後坐起來說：「喂，挖礦的。你家孩子現在幾歲了？」達克說：「十二。很會吃。」貝琪說：「喔。」就躺下去了。",
+      "en": "The lamp is out. You hear Becky sit up in the dark. \"How old is your child now?\" she asks. \"Twelve,\" says Dirk. \"He eats a lot.\" \"Oh,\" says Becky, and she lies down again.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "who-to-thank",
+      "title": "達克等了七年，終於說了多謝",
+      "entry": "葛蘭寫過十封信，請十個鎮多交一勺糧。三個鎮說好，兩個鎮看了數目就吵架，四個鎮沒有回。隔年他改了秤，不問也不說。大歉收那年，莫里半夜學公雞叫，把三十袋糧送到七井，達克今天才對他說多謝。我替葛蘭寫了一次那封信，寫到「萬一」兩個字，也停住了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

@@ -810,7 +810,7 @@
     "c14": {
       "type": "narration",
       "text": "大家都盯著柯爾，柯爾低頭看著自己的手，沒有替自己說話。你那句話只說了一半，他看起來就更可疑了。角落裡，諾姆正用一根稻草替尼爾綁左腳的靴子，一直不敢抬頭。",
-      "en": "Everybody looks at Cole. He says nothing. You told only half, and now he looks worse. In the corner, Norm is tying his son's left boot with a piece of straw.",
+      "en": "Everybody looks at the roof man by the door. He says nothing. You told only half, and now he looks worse. In the corner, Norm is tying his son's left boot with a piece of straw.",
       "next": "c15"
     },
     "c15": {
@@ -830,7 +830,7 @@
     "c16": {
       "type": "narration",
       "text": "你在柯爾的鋪位上坐下來，讓大家知道你相信他。幼龍也跟過來，把下巴放在他的靴子上。柯爾往旁邊挪了挪，替你們騰出位子。「這是第四句。」他低聲說，「多謝。」",
-      "en": "You sit down on Cole's bed. The dragon puts its head on his boot. Cole moves over to make room for you. \"This is number four,\" he says softly. \"Thank you.\"",
+      "en": "You sit down on the roof man's bed. The dragon puts its head on his boot. He moves over to make room for you. \"This is number four,\" he says softly. \"Thank you.\"",
       "next": "c17b"
     },
     "c17": {
@@ -842,7 +842,7 @@
     "c17b": {
       "type": "narration",
       "text": "你把剛才沒有說的那一半說完：線斷了，麥子倒出來又倒回去，腳步停在奧娜床邊，最後替睡在門邊的人蓋好毯子。睡在門邊的就是柯爾，他不會起來替自己蓋毯子。",
-      "en": "You tell the other half. Someone put the wheat back. Then he put a blanket on the man by the door. That man was Cole. He did not get up to cover himself.",
+      "en": "You tell the other half. Someone put the wheat back. Then he put a blanket on the man by the door. It was the roof man himself. He did not get up to cover himself.",
       "next": "c18"
     },
     "c18": {
@@ -885,6 +885,13 @@
       "text": "大家都沒有受傷，只是走得太久，兩條腿都不聽話了。",
       "en": "We are all fine. But our legs do not want to know us now.",
       "listen": "legs",
+      "next": "d05b"
+    },
+    "d05b": {
+      "type": "line",
+      "speaker": "smith",
+      "text": "咦，是你！去年秋天住在我們礦場，幫忙洗過碗的那個！你長高了。",
+      "en": "Oh, it is you! You stayed at our mine last fall and washed our dishes. You are taller now!",
       "next": "d06"
     },
     "d06": {
@@ -1176,7 +1183,7 @@
       "type": "narration",
       "text": "貝琪這才知道，自己冤枉了柯爾。她轉過頭去，嘴巴張開又閉上，閉上又張開。最後她扠著腰站起來，聲音大得把雞嚇了一跳。",
       "next": "d30",
-      "en": "Now Becky knows she was wrong about Cole. She opens her mouth and closes it again. At last she stands up and shouts so loudly that the hen jumps."
+      "en": "Now Becky knows she was wrong about the roof man. She opens her mouth and closes it again. At last she stands up and shouts so loudly that the hen jumps."
     },
     "d30": {
       "type": "line",
@@ -1197,7 +1204,7 @@
       "type": "narration",
       "text": "貝琪說不出話來，抓起自己最厚的那條毯子，往柯爾頭上一扔，頭也不回地走開了。過了一會兒，毯子底下傳出一個悶悶的聲音：「謝謝。」",
       "next": "e01",
-      "en": "Becky cannot speak. She throws her thickest blanket over Cole's head and walks away. A small voice comes from under the blanket. \"Thank you.\""
+      "en": "Becky cannot speak. She throws her thickest blanket over the roof man's head and walks away. A small voice comes from under the blanket. \"Thank you.\""
     },
     "e01": {
       "type": "narration",
@@ -1263,7 +1270,7 @@
       "type": "narration",
       "text": "大家都同意不動麥種。柯爾第一個走過來，用麻繩在袋口打了一個結。接著是達克、薇拉、瓦奶奶……二十四個人，二十四個結，袋口像掛了一串葡萄。",
       "next": "f02",
-      "en": "Everyone says yes. Cole is the first to tie a knot on the bag. Then come Dirk, Vera, and Granny Wa. Twenty-four people make twenty-four knots."
+      "en": "Everyone says yes. The roof man is the first to tie a knot on the bag. Then come Dirk, Vera, and Granny Wa. Twenty-four people make twenty-four knots."
     },
     "f02": {
       "type": "line",
@@ -1303,7 +1310,7 @@
     "t04": {
       "type": "tale",
       "title": "明天早上再數一次",
-      "text": "那天晚上的湯很稀，稀得照得見屋樑。\n\n巴特站在鍋子旁邊替大家盛湯，盛一碗，說一遍：「今天的湯，我加了水。」說到第七遍，他的聲音才不抖了。有個礦工一口氣喝完，把碗翻過來給他看，說這算什麼，他在礦坑裡喝過更稀的，喝到一半，還發現裡面有一塊石頭。\n\n小龍問，牠算不算一個人。大家表決，結果是牠跟你合算一份。牠很生氣，要你拿木炭在碗中間畫一條線。你畫了，牠量了三次，說牠那一半比較小。\n\n葛蘭把木板擦乾淨，重新寫。這一次他寫得很長，擠成了三行：\n\n六日。二十四個人，每人每日一瓢。\n十二月八日早上，大家一起數的。\n明天早上再數一次。\n\n寫到日期的時候，他的手停了一下。\n\n「怎麼了？」你問。\n\n「十六年前的今天，」他說，「有一個人站在外面那面牆前，用木炭畫線。他數了三遍。」他沒有再往下說，把最後一行寫完了。\n\n舊的那塊木片，寫著「四日」，畫著一條橫線，他也沒有丟。他把它靠在新的旁邊。\n\n屋子那一頭，礦工正在教孩子們用石子打彈珠，笑成一團。奧娜替尼爾把另外一條鞋帶也換成紅的，這樣兩隻腳才一樣。柯爾在修雞籠，修好了，珊妮跟他說謝謝，他想了想，說不客氣，然後扳著手指，好像在算這是第幾句。\n\n貝琪沒有過去。她把毯子披在肩膀上，坐到葛蘭對面，坐得很近，看著他。\n\n「我問你一件事。」她說，「我姊姊住在石磨鎮。去年我們才知道，你在秤上動手腳，每一戶每個月多收一勺，收了九年。」\n\n打彈珠的聲音停了。\n\n「你今天敢說你不知道。」貝琪說，「那一件事，你為什麼不老實說？」",
+      "text": "那天晚上的湯很稀，稀得照得見屋樑。\n\n巴特站在鍋子旁邊替大家盛湯，盛一碗，說一遍：「今天的湯，我加了水。」說到第七遍，他的聲音才不抖了。有個礦工一口氣喝完，把碗翻過來給他看，說這算什麼，他在礦坑裡喝過更稀的，喝到一半，還發現裡面有一塊石頭。\n\n小龍問，牠算不算一個人。大家表決，結果是牠跟你合算一份。牠很生氣，要你拿木炭在碗中間畫一條線。你畫了，牠量了三次，說牠那一半比較小。\n\n葛蘭把木板擦乾淨，重新寫。這一次他寫得很長，擠成了三行：\n\n六日。二十四個人，每人每日一瓢。\n十二月八日早上，大家一起數的。\n明天早上再數一次。\n\n寫到日期的時候，他的手停了一下。\n\n「怎麼了？」你問。\n\n「十六年前的今天，」他說，「有一個人站在外面那面牆前，用木炭畫線。他數了三遍。」他沒有再往下說，把最後一行寫完了。\n\n舊的那塊木片，寫著「四日」，畫著一條橫線，他也沒有丟。他把它靠在新的旁邊。\n\n屋子那一頭，礦工正在教孩子們用石子打彈珠，笑成一團。奧娜替尼爾把另外一條鞋帶也換成紅的，這樣兩隻腳才一樣。柯爾在修雞籠，修好了，珊妮跟他說謝謝，他想了想，說不客氣，然後扳著手指，好像在算這是第幾句。\n\n貝琪沒有過去。她把毯子披在肩膀上，坐到葛蘭對面，坐得很近，看著他。\n\n「我問你一件事。」她說，「我姊姊住在石磨鎮。去年我們才知道，你在秤上動手腳，每一戶每次領糧都多收一勺，收了九年。」\n\n打彈珠的聲音停了。\n\n「你今天敢說你不知道。」貝琪說，「那一件事，你為什麼不老實說？」",
       "next": "e90"
     },
     "e90": {
