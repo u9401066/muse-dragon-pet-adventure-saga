@@ -146,7 +146,7 @@
     },
     "i02": {
       "type": "narration",
-      "text": "你隔著矮牆往兩邊看，兩邊都有掉下來的石頭。只是兄弟兩個站在自己那一邊，都只看得見自己腳邊的。艾克順著你的手指看過去，嚇了一跳。",
+      "text": "你隔著矮牆往兩邊看，兩邊都有掉下來的石頭。只是兄弟兩個站在自己那一邊，都只看得見自己腳邊的。艾克順著你的手指看過去，嚇了一跳：「原來我哥那邊也有啊！」",
       "en": "You looked at both sides. There were stones on both sides, but each brother saw only his own.",
       "next": "i03"
     },

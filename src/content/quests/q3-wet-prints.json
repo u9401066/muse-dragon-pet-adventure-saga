@@ -311,7 +311,7 @@
     },
     "b04": {
       "type": "narration",
-      "text": "花貓上次掉進水桶，全身溼透，也才擰出一百五十毫升。蒂莉用手指頭算了好久，眼睛發亮：「所以不是牠！要這麼多水，牠要掉進水桶十次才夠！」圍裙底下的花貓，聽得抖了一下。",
+      "text": "花貓上次掉進水桶，全身溼透，也才擰出一百五十毫升。蒂莉用手指頭算了好久，算出來就大叫：「所以不是牠！要這麼多水，牠要掉進水桶十次才夠！」圍裙底下的花貓，聽得抖了一下。",
       "en": "The cat was never so wet. It must fall in the water ten times! The cat does not like that.",
       "next": "b05"
     },
@@ -495,7 +495,7 @@
     },
     "d04": {
       "type": "narration",
-      "text": "大家慢慢轉過頭，看著花貓。花貓坐在架子上洗臉，鬍子上黏著一小片亮晶晶的魚鱗。蒂莉張大了嘴巴，一句話也說不出來。",
+      "text": "大家慢慢轉過頭，看著花貓。花貓坐在架子上洗臉，鬍子上黏著一小片亮晶晶的魚鱗。蒂莉走過去，把那片魚鱗拿下來，舉到牠的眼睛前面。",
       "en": "We all look at the cat. It is washing its face. There is fish on its face!",
       "listen": "washing",
       "next": "d05"
@@ -530,7 +530,7 @@
     },
     "d09": {
       "type": "narration",
-      "text": "瑪莎張開嘴，又閉起來，因為這句話她真的天天說。漢克趕快轉頭去看天空，假裝沒聽見。蒂莉把她那封信翻到背面，拿起炭筆：「以前沒有寫清楚，現在寫清楚就好了。」",
+      "text": "「我說的是人，不是……」瑪莎說到一半就說不下去了，因為這句話她真的天天說。漢克趕快轉頭去看天空，假裝沒聽見。蒂莉把她那封信翻到背面，拿起炭筆：「以前沒有寫清楚，現在寫清楚就好了。」",
       "en": "Martha cannot say no. Hank looks at the sky. Tilly takes her pen. Now we write it down, she says.",
       "next": "d10"
     },

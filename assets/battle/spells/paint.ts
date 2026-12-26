@@ -28,7 +28,7 @@ export function warmSpells(scene: Phaser.Scene, current: () => boolean): void {
 type Point = { x: number; y: number };
 export const frameAt = (t: number) => t >= 0 && t < 1 ? Math.floor(t * 6) : -1;
 
-/** 合擊只放主氣息一張，五色粒子照舊。木息跟著騎士，風息繞對手，其餘落在地面。 */
+/** 合擊放主氣息，附帶木息時再畫我方，五色粒子照舊。木息跟著騎士，風息繞對手，其餘落在地面。 */
 export function spell(scene: Phaser.Scene, air: Breath, m: number, width: number, floor: number, caster: Point, enemy: Point) {
   const id = key(air);
   if (!scene.textures.exists(id)) return;

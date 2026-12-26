@@ -34,3 +34,36 @@ export function retell(script: { nodes: Readonly<Record<string, StoryNode>>; bea
   }
   return out;
 }
+
+type Nodes = Readonly<Record<string, StoryNode>>;
+/** 一路讀下去的格子：旁白與對話。其他的都要停下來想、停下來做 */
+export type Flow = Extract<StoryNode, { type: 'narration' | 'line' }>;
+export const flows = (n: StoryNode | undefined): n is Flow => n?.type === 'narration' || n?.type === 'line';
+
+/** 現在讀的這一段：上一個停下來的地方之後，連著的旁白與對話。停在選擇或題目時，是它前面那一段 */
+export function stretchOf(told: readonly Told[]): string[] {
+  const last = told.at(-1);
+  if (!last) return [];
+  const end = flows(last.node) ? told.length : told.length - 1;
+  let from = end;
+  while (from > 0 && flows(told[from - 1]!.node) && told[from - 1]!.beat === last.beat) from--;
+  return told.slice(from, end).map((t) => t.id);
+}
+
+export interface Step { id: string; /** 走到這一格要記下的岔路 */ turns: string[] }
+/** 分岔不會停留，直接走到成立的那一邊 */
+export function land(nodes: Nodes, to: string, until: string | undefined, holds: (flag: string) => boolean): Step {
+  const turns: string[] = [];
+  for (let n = nodes[to]; to !== until && n?.type === 'branch'; n = nodes[to]) { to = holds(n.if.flag) ? n.then : n.else; turns.push(turnOf(to)); }
+  return { id: to, turns };
+}
+/** 同一段裡，這一格後面還有哪些 */
+export function ahead(nodes: Nodes, from: string, until: string | undefined, holds: (flag: string) => boolean): Step[] {
+  const out: Step[] = [];
+  for (let node = nodes[from]; flows(node) && out.length < 400;) {
+    const next = land(nodes, node.next, until, holds);
+    if (next.id === until || !flows(nodes[next.id])) break;
+    out.push(next); node = nodes[next.id];
+  }
+  return out;
+}

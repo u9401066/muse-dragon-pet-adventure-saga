@@ -4,7 +4,7 @@ import met from '../content/foes.json' with { type: 'json' };
 import { AIR_AT, AIR_XP, lightsOf } from '../engine/growth.ts';
 import { BREATH, breathOf, BREATHS, looksFor } from '../engine/breath.ts';
 import type { Foe } from '../content/schema.ts';
-import { defaultSave, SLOTS, SUBJECTS, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
+import { defaultSave, SLOTS, SUBJECTS, PACES, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
 
 const count = z.number().int().nonnegative();
 const worn = z.string().nullable();
@@ -55,7 +55,8 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
   workXpLog: z.array(z.object({ date: z.string(), source: z.string(), xp: z.number() })),
   daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()), haggled: z.enum(['won', 'lost']).nullable(), rested: z.boolean().default(false) }),
   settings: z.object({
-    encounters: z.boolean().default(true), text: z.enum(TEXT_SIZES).default('medium'),
+    autoSkills: z.boolean().default(true),
+    encounters: z.boolean().default(true), text: z.enum(TEXT_SIZES).default('medium'), pace: z.enum(PACES).default('line'),
     sound: z.boolean(), reducedMotion: z.boolean(), zhuyin: z.boolean(), time: z.enum(['standard', 'relaxed', 'off']),
     // 後來才加的設定：舊存檔沒有時補上預設值，不必升版
     voice: z.boolean().default(true), subtitle: z.enum(['zh', 'both', 'en', 'listen']).default('zh'),

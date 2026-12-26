@@ -5,7 +5,7 @@ import type { ReadingLevel } from '../content/schema.ts';
 import type { GameAction } from '../save/actions.ts';
 import type { SaveData, Subject, Subtitle } from '../save/types.ts';
 import { readingLevels } from './content.ts';
-import { SIZES } from './desk.ts';
+import { PACING, SIZES } from './desk.ts';
 import { SoundChoice, TimeChoice } from './Title.tsx';
 import { SkyChoice } from '../../assets/map/daylight/SkyChoice.tsx';
 import { voice } from './voice.ts';
@@ -38,6 +38,9 @@ export function Settings({ head, save, act, onGrade }: { /** 面板的分頁列 
         <fieldset><legend>字的大小</legend>{SIZES.map(([v, t]) => (
           <label key={v}><input type="radio" name="text" checked={settings.text === v} onChange={() => act({ type: 'text', size: v })} />{t}</label>))}</fieldset>
         <p className="sample">信和故事的字，會是這個大小。</p>
+        <fieldset><legend>讀對話的方式</legend>{PACING.map(([v, t]) => (
+          <label key={v}><input type="radio" name="pace" checked={settings.pace === v} onChange={() => act({ type: 'pace', pace: v })} />{t}</label>))}</fieldset>
+        <p className="soft">一句一句：按一下，下一句接在同一頁下面。整段：先把這一段全部排出來，讀完再往下走。讀故事的時候也可以換。</p>
         <fieldset><legend>讀的篇幅</legend>{([[3, '短一點'], [5, '長一點']] as const).map(([v, t]) => (
           <label key={v}><input type="radio" name="length" checked={(save.player.grade < 5 ? 3 : 5) === v} onChange={() => onGrade(v)} />{t}</label>))}</fieldset>
         <p className="soft">短一點約是國小三、四年級的份量，長一點約是五年級以上。改了以後，手札會先指向適合的地方；走過的路和學會的東西都留著。</p>

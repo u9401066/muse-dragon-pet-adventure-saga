@@ -44,7 +44,7 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
               <div className="do"><button type="button" className="quiet" aria-label={`放上${i.name}`} disabled={used >= count || tray.length >= need.materials} onClick={() => setTray([...tray, i.id])}>放上{used > 0 && ` ×${used}`}</button>
                 {used > 0 && <button type="button" className="quiet" aria-label={`拿回${i.name}`} onClick={() => { const n = tray.lastIndexOf(i.id); setTray(tray.filter((_, k) => k !== n)); }}>拿回</button>}</div></article>); })}
           {total < need.materials && <p className="note">材料還不夠。想起名字的對手會留下一份，每天第一次找牠練習，也會再給一份。</p>}
-          {save.player.coins < need.coins && <p className="note">金幣還不夠 {need.coins} 枚。</p>}
+          {save.player.coins < need.coins && <p className="note">還差 {need.coins - save.player.coins} 枚金幣。</p>}
         </>}
       </div>
       <div className="row"><button type="button" className="quiet" onClick={back}>看別件</button>

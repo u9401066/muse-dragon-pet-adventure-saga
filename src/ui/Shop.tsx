@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import type { Item, Shop as ShopData } from '../content/schema.ts';
 import { countOf, priceFor, resale, stockOf, taipeiDate, type GameAction, type Refusal, type Result } from '../save/actions.ts';
+import { example, purse } from '../../assets/items/economy/advice.ts';
 import { compareGear } from '../../assets/items/checks/compare.ts';
 import { cursed, forged } from '../engine/gear.ts';
 import type { SaveData } from '../save/types.ts';
@@ -41,7 +42,7 @@ export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone:
     <section className="sheet bag">
       <div className="top"><h2>{shop.name}</h2><span className="coins">{save.player.coins} 金幣</span></div>
       <div className="keeper"><Face code={shop.keeper} name={nameOf(shop.keeper)} /><p role="status">{say}</p></div>
-      {shop.haggle && (haggled === 'won' ? <p className="note good">今天打九折</p>
+      {shop.haggle && (haggled === 'won' ? <p className="note good">今天打九折，算完有零頭就進一枚。</p>
         : haggled === null && <button type="button" className="quiet" onClick={() => setDeal(true)}>跟芬恩殺價（聽懂他的話，今天打九折）</button>)}
       <div className="tabs" role="tablist">{([['buy', '買'], ['sell', '賣']] as const).map(([k, t]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => setTab(k)}>{t}</button>)}</div>
       {tab === 'buy' && kinds.length > 2 && <div className="picks" role="group" aria-label="只看一種">{kinds.map(([k, t]) => <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>{t}</button>)}</div>}
@@ -49,7 +50,7 @@ export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone:
         {tab === 'buy' ? stock.filter((i) => kind === 'all' || i.kind === kind).map((i) => {
           const cost = priceFor(save, shop, i, now), have = countOf(save, i.id), sold = i.kind === 'gear' && have > 0;
           const cloth = i.kind === 'gear' && sold && save.equipment[i.slot] !== i.id;
-          return <ItemCard key={i.id} item={forged(i, tempered)} note={sold ? undefined : have > 0 ? `有 ${have} 個` : undefined} tag={local.includes(i.id) ? '當地才有' : undefined} against={i.kind === 'gear' ? [against(i), compareGear(save, i, itemById, sets)].join(' ') : null}>
+          return <ItemCard key={i.id} item={forged(i, tempered)} note={sold ? undefined : purse(save.player.coins, cost, have)} tag={local.includes(i.id) ? '當地才有' : undefined} against={i.kind === 'gear' ? [against(i), compareGear(save, i, itemById, sets), example(save, i)].filter(Boolean).join(' ') : null}>
             {cloth ? <button type="button" className="quiet" aria-label={`穿上${i.name}`} onClick={() => run({ type: 'equip', item: i.id }, `${i.name}，看起來很合適。`)}>穿上</button>
               : <button type="button" className="quiet" disabled={sold} aria-label={sold ? `已經有${i.name}` : `買${i.name}，${cost} 金幣`} onClick={() => run({ type: 'buy', shop: shop.id, item: i.id }, shop.thanks)}>{sold ? '已擁有' : <><b className={save.player.coins < cost ? 'short' : ''}>{cost}</b> 金幣</>}</button>}
           </ItemCard>;

@@ -229,8 +229,8 @@
     "a04": {
       "type": "line",
       "speaker": "thomas",
-      "text": "我在抓鬼！鬼要是走過來，就會留下腳印。十六年前的冬天，這座糧倉鬧過鬼。別人家的鬼會偷東西，我這裡的鬼卻每天晚上送麵粉來，越送越多。",
-      "en": "I want to catch a ghost. We had one sixteen years ago. Other ghosts take things. My ghost gives me more!",
+      "text": "我在抓鬼！鬼要是走過來，就會留下腳印。十四年前的冬天，這座糧倉鬧過鬼。別人家的鬼會偷東西，我這裡的鬼卻每天晚上送麵粉來，越送越多。",
+      "en": "I want to catch a ghost. We had one fourteen years ago. Other ghosts take things. My ghost gives me more!",
       "listen": "ghost",
       "next": "a05"
     },
@@ -338,7 +338,7 @@
     "a08a": {
       "type": "line",
       "speaker": "thomas",
-      "text": "原來一天兩袋的事，我自己早就寫下來了！十六年來，我只記得七十六天這個數字，別的事全忘光了。",
+      "text": "原來一天兩袋的事，我自己早就寫下來了！十四年來，我只記得七十六天這個數字，別的事全忘光了。",
       "en": "Two bags a day? I wrote that? I only remembered seventy-six. I forgot the rest.",
       "expr": "surprised",
       "next": "a09"
@@ -427,8 +427,8 @@
     "b07": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "昨天的事先不談。那麼十六年前的冬天，半夜送麵粉到糧倉去的，又是誰呢？",
-      "en": "Then what about that winter, sixteen years ago?",
+      "text": "昨天的事先不談。那麼十四年前的冬天，半夜送麵粉到糧倉去的，又是誰呢？",
+      "en": "Then what about that winter, fourteen years ago?",
       "next": "b08"
     },
     "b08": {
@@ -946,8 +946,8 @@
     },
     "c13": {
       "type": "narration",
-      "text": "湯瑪沒有回答。他扳著手指頭數，從那年春天數到現在，兩隻手都不夠用，還要借幼龍的爪子來數。已經過了十六個春天，他一次也沒有去拿。",
-      "en": "Thomas does not answer. He counts the years on his fingers. He needs the dragon's fingers, too. Sixteen springs. Nobody went.",
+      "text": "湯瑪沒有回答。他扳著手指頭數，從那年春天數到現在，兩隻手都不夠用，還要借幼龍的爪子來數。已經過了十四個春天，他一次也沒有去拿。",
+      "en": "Thomas does not answer. He counts the years on his fingers. He needs the dragon's fingers, too. Fourteen springs. Nobody went.",
       "next": "c14"
     },
     "c14": {
@@ -981,7 +981,7 @@
     "d02": {
       "type": "line",
       "speaker": "thomas",
-      "text": "就是那個甕！那個繩結是我打的，連老鼠也解不開。十六年了，牠真的還替我抱著。",
+      "text": "就是那個甕！那個繩結是我打的，連老鼠也解不開。十四年了，牠真的還替我抱著。",
       "en": "I made that knot. A mouse cannot open it!",
       "next": "d03"
     },
@@ -1008,7 +1008,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "對。可是牠忘了自己的名字，也不知道春天已經來過十六次了。補頁人，請你把牠的名字念出來。我用盾牌擋住樹枝，大家退到路邊去。",
+      "text": "對。可是牠忘了自己的名字，也不知道春天已經來過十四次了。補頁人，請你把牠的名字念出來。我用盾牌擋住樹枝，大家退到路邊去。",
       "en": "It does a good job. But it forgot about spring. Everyone, step back. You read. I will stand by you.",
       "listen": "spring",
       "next": "d07"
@@ -1028,8 +1028,8 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "gentle",
-      "text": "這不是雪，是我老了。對不起，我說好春天來拿，結果晚了十六個春天。",
-      "en": "I am old now. I said, \"I will come in spring.\" I am sixteen springs late.",
+      "text": "這不是雪，是我老了。對不起，我說好春天來拿，結果晚了十四個春天。",
+      "en": "I am old now. I said, \"I will come in spring.\" I am fourteen springs late.",
       "next": "d10"
     },
     "d10": {
@@ -1073,8 +1073,8 @@
     },
     "e01": {
       "type": "narration",
-      "text": "回到糧倉，湯瑪打開陶甕，把麥子撒進一個大陶盆，蓋上一層土。他說，麥子放了十六年，不知道還會不會發芽，一整盆只要有一粒活著，就很了不起了。",
-      "en": "Thomas opens the jar. He puts the wheat in a pot of earth. \"It is sixteen years old,\" he says. \"One green one will be wonderful.\"",
+      "text": "回到糧倉，湯瑪打開陶甕，把麥子撒進一個大陶盆，蓋上一層土。他說，麥子放了十四年，不知道還會不會發芽，一整盆只要有一粒活著，就很了不起了。",
+      "en": "Thomas opens the jar. He puts the wheat in a pot of earth. \"It is fourteen years old,\" he says. \"One green one will be wonderful.\"",
       "next": "t02"
     },
     "t02": {
@@ -1204,15 +1204,15 @@
     "h02": {
       "type": "line",
       "speaker": "thomas",
-      "text": "三根！你們快來看，真的是三根！放了十六年的麥子，還活著！",
+      "text": "三根！你們快來看，真的是三根！放了十四年的麥子，還活著！",
       "en": "Three. Three!",
       "next": "h03"
     },
     "h03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "它們睡了十六年才起床。早安呀，麥子！",
-      "en": "They slept for sixteen years. Good morning!",
+      "text": "它們睡了十四年才起床。早安呀，麥子！",
+      "en": "They slept for fourteen years. Good morning!",
       "next": "h04"
     },
     "h04": {
@@ -1238,7 +1238,7 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "sad",
-      "text": "十六年前，我寄給葛蘭大人的第一封信，到底送到了沒有？要是送到了，他為什麼不回信給我？",
+      "text": "十四年前，我寄給葛蘭大人的第一封信，到底送到了沒有？要是送到了，他為什麼不回信給我？",
       "en": "My first letter to Lord Glenn. Where did it go?",
       "next": "h07"
     },

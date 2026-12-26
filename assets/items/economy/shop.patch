@@ -1,0 +1,40 @@
+diff --git a/src/ui/Bag.tsx b/src/ui/Bag.tsx
+index 782bf658..db265561 100644
+--- a/src/ui/Bag.tsx
++++ b/src/ui/Bag.tsx
+@@ -3,2 +3,3 @@ import { useRef, useState, type CSSProperties } from 'react';
+ import type { Item } from '../content/schema.ts';
++import { HEAL } from '../engine/duel.ts';
+ import { compareGear } from '../../assets/items/checks/compare.ts';
+@@ -28,3 +29,3 @@ export const SLOT_NAME: Record<Slot, string> = { weapon: '劍', shield: '盾', h
+ const TABS = [['gear', '裝備'], ['food', '食物'], ['tool', '用品'], ['decor', '擺設'], ['material', '材料'], ['keepsake', '見聞']] as const;
+-const USE = { hint: '喚名時使用，劃掉一個錯誤選項。', heal: '喚名時使用，恢復 40 點體力。', home: '回到長明城門外，用完就沒了。' } as const;
++const USE = { hint: '至少有三個選項才能劃掉一個錯的，每題限用一次。喚名成功才扣。', heal: `喚名時最多恢復 ${HEAL} 點體力，成功才扣。`, home: '回到長明城門外，用完就沒了。' } as const;
+ const EMPTY = { gear: '沒有收著的裝備。商店、箱子和幫助過的人，都可能給你一件。', tool: '行囊裡沒有旅途用品。', food: '乾糧袋是空的。', decor: '還沒有擺設。擺出來的東西會出現在龍巢裡。', material: '還沒有材料。想起名字的對手，會留下一點東西給你。', keepsake: '還沒有撿到什麼。在路上多找一找、多看一看。' } as const;
+diff --git a/src/ui/Forge.tsx b/src/ui/Forge.tsx
+index 0bcbe164..10ba4c0f 100644
+--- a/src/ui/Forge.tsx
++++ b/src/ui/Forge.tsx
+@@ -46,3 +46,3 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
+           {total < need.materials && <p className="note">材料還不夠。想起名字的對手會留下一份，每天第一次找牠練習，也會再給一份。</p>}
+-          {save.player.coins < need.coins && <p className="note">金幣還不夠 {need.coins} 枚。</p>}
++          {save.player.coins < need.coins && <p className="note">還差 {need.coins - save.player.coins} 枚金幣。</p>}
+         </>}
+diff --git a/src/ui/Shop.tsx b/src/ui/Shop.tsx
+index c1d9147f..e63f7422 100644
+--- a/src/ui/Shop.tsx
++++ b/src/ui/Shop.tsx
+@@ -4,2 +4,3 @@ import type { Item, Shop as ShopData } from '../content/schema.ts';
+ import { countOf, priceFor, resale, stockOf, taipeiDate, type GameAction, type Refusal, type Result } from '../save/actions.ts';
++import { example, purse } from '../../assets/items/economy/advice.ts';
+ import { compareGear } from '../../assets/items/checks/compare.ts';
+@@ -43,3 +44,3 @@ export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone:
+       <div className="keeper"><Face code={shop.keeper} name={nameOf(shop.keeper)} /><p role="status">{say}</p></div>
+-      {shop.haggle && (haggled === 'won' ? <p className="note good">今天打九折</p>
++      {shop.haggle && (haggled === 'won' ? <p className="note good">今天打九折，算完有零頭就進一枚。</p>
+         : haggled === null && <button type="button" className="quiet" onClick={() => setDeal(true)}>跟芬恩殺價（聽懂他的話，今天打九折）</button>)}
+@@ -51,3 +52,3 @@ export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone:
+           const cloth = i.kind === 'gear' && sold && save.equipment[i.slot] !== i.id;
+-          return <ItemCard key={i.id} item={forged(i, tempered)} note={sold ? undefined : have > 0 ? `有 ${have} 個` : undefined} tag={local.includes(i.id) ? '當地才有' : undefined} against={i.kind === 'gear' ? [against(i), compareGear(save, i, itemById, sets)].join(' ') : null}>
++          return <ItemCard key={i.id} item={forged(i, tempered)} note={sold ? undefined : purse(save.player.coins, cost, have)} tag={local.includes(i.id) ? '當地才有' : undefined} against={i.kind === 'gear' ? [against(i), compareGear(save, i, itemById, sets), example(save, i)].filter(Boolean).join(' ') : null}>
+             {cloth ? <button type="button" className="quiet" aria-label={`穿上${i.name}`} onClick={() => run({ type: 'equip', item: i.id }, `${i.name}，看起來很合適。`)}>穿上</button>

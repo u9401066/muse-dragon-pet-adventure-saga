@@ -450,7 +450,7 @@
     },
     "c02": {
       "type": "narration",
-      "text": "第一個浪打上來，沖走了蒂莉的三座圓頂。第二個浪又沖走了三座。蒂莉的城一下子就沒了。她咬著嘴唇，有一點難過。",
+      "text": "第一個浪打上來，沖走了蒂莉的三座圓頂。第二個浪又沖走了三座。蒂莉的城一下子就沒了。「才兩個浪耶！」蒂莉氣得跺腳，「我蓋了那麼久！」",
       "en": "One wave comes. Three round towers are gone. Two waves. Three more!",
       "listen": "wave",
       "next": "c03"

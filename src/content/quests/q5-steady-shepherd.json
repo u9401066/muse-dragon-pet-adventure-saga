@@ -267,7 +267,7 @@
     },
     "k06": {
       "type": "narration",
-      "text": "你把那張紙上的話，一句一句念給他聽。念到「欠主人一雙鞋墊、一碗羊奶」，他本來要放石頭，手卻停在半空中。他認得這句話。",
+      "text": "你把那張紙上的話，一句一句念給他聽。念到「欠主人一雙鞋墊、一碗羊奶」，他本來要放石頭，手卻停在半空中。「等一下，」他說，「這一句，你再念一次。」",
       "en": "You read the note to him. At the bowl of milk, his hand stopped in the air.",
       "next": "k07"
     },

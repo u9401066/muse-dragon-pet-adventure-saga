@@ -1,7 +1,7 @@
 {
  "zone": "thunder-cliff",
  "stages": [
-  {"share": 0, "text": "崖上的人為了十六年前那場雷雨吵架。每個人都說自己沒有記錯，誰也不想聽別人說。", "see": ["山坡上三戶人家的窗各亮各的", "路口的木板上，十張天氣籤都寫著晴", "羊圈的門關著，沒有人在數羊", "石牆倒了一段"]},
+  {"share": 0, "text": "崖上的人為了好多年前那場雷雨吵架。每個人都說自己沒有記錯，誰也不想聽別人說。", "see": ["山坡上三戶人家的窗各亮各的", "路口的木板上，十張天氣籤都寫著晴", "羊圈的門關著，沒有人在數羊", "石牆倒了一段"]},
   {"share": 0.34, "text": "現在大家會互相問了：「昨天晚上，你家那邊風停了嗎？是什麼時候停的？」", "see": ["羊圈的竿子上刻了線", "路口的木板前常常站著兩三個人", "石屋的門上掛出了紅線", "孩子趴在雪地上量腳印"]},
   {"share": 0.67, "text": "兩個人看到的不一樣，就兩張紙都釘在板子上。還是會吵架，可是吵完了，會坐在一起喝湯。", "see": ["兄弟兩個之間開了一道門", "石屋的桌邊多了椅子", "岩壁上的短線有人接著往下畫", "孩子聽見雷，就一起開口數"]},
   {"share": 1, "text": "三座山頭的人說好了要互相照顧。晚上有一家點燈，別家看見了，也會點燈回答他。", "see": ["北邊的山頭有燈", "羊鈴一整天都響著", "石牆上晾著補好的襪子", "孩子替每一堆石頭都取了名字", "有人走錯路，就有人喊他回來"]}
@@ -26,7 +26,7 @@
   {"id": "tr-little-hic", "from": "done:q5-hiccup-thunder", "kind": "prop", "sprite": "npc-hawk", "name": "練習的小嗝", "at": [16, 5], "size": [1, 1], "on": "hic-bird", "talk": ["小嗝是雷鳥的孩子，以前打嗝都先打雷、後閃光，順序全亂了。牠躲在石頭後面練習：先亮一下，等一下，……嗝。這次對了！"], "art": "thunder-chick：巴掌大的小雷鳥，羽毛蓬蓬的，嘴邊冒一點淡黃色的小閃光（1×1 格）"},
   {"id": "tr-dog-arrow", "from": "done:q5-hound-finds-home", "kind": "prop", "sprite": "detail-charcoal-marks", "name": "指著山頭的箭頭", "at": [14, 10], "size": [1, 1], "on": "scorched-ground", "talk": ["箭頭指著石堆犬的家。牠是一隻石頭做的狗，以前找不到家，到處亂跑。順著箭頭看過去，有一堆石頭正在搖尾巴。"], "art": null},
   {"id": "tr-black-rule", "from": "done:q5-king-retires", "ending": "rule-crossed", "kind": "prop", "sprite": "detail-notice-new", "name": "塗黑的第三條", "at": [4, 1], "size": [1, 1], "room": "stone-home", "talk": ["第三條守則本來寫著「累了也不說」。妮莎把它塗黑了，因為累了就應該說出來。葛妲每次經過，都會看看還看不看得見那幾個字。"], "art": "paper-pinned：一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字（1×1 格）"},
-  {"id": "tr-worn-rule", "from": "done:q5-king-retires", "ending": "rule-answered", "kind": "prop", "sprite": "detail-notice-new", "name": "多一行的守則", "at": [4, 1], "size": [1, 1], "room": "stone-home", "talk": ["第三條守則寫著「累了也不說」，妮莎在旁邊加了一行「我也會看」。就算不說，家人也看得出來。葛妲常常摸那一行字，都快摸掉了。"], "art": "paper-pinned：一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字（1×1 格）"},
+  {"id": "tr-worn-rule", "from": "done:q5-king-retires", "ending": "rule-answered", "kind": "prop", "sprite": "detail-notice-new", "name": "多一行的守則", "at": [4, 1], "size": [1, 1], "room": "stone-home", "talk": ["第三條守則寫著「累了也不說」，妮莎在旁邊加了一行「我也會看」。葛妲才打一個呵欠，妮莎就把凳子搬來，叫奶奶坐下。"], "art": "paper-pinned：一張邊角捲起的羊皮紙，用木釘釘住；紙上只畫墨線，不寫字（1×1 格）"},
   {"id": "tr-day-lamp", "from": "done:q5-lamp-on-the-cairn", "kind": "prop", "sprite": "lamp", "name": "白天的燈", "at": [9, 26], "size": [1, 1], "on": "last-cairn", "talk": ["洛伊每天傍晚都在這裡點一盞低低的燈，照河邊的習慣，跟大家說「今晚不起風，安心睡」。白天，他就把玻璃擦乾淨。"], "art": null},
   {"id": "tr-weather-bill", "from": "done:q5-missing-wool", "kind": "prop", "sprite": "detail-note-stack", "name": "兩張一樣的單子", "at": [16, 20], "size": [1, 1], "on": "wall-east", "talk": ["羊毛溼的時候比較重，乾的時候比較輕。上次兩個人為了這件事吵架，所以現在買賣羊毛要寫兩張一樣的單子，先寫當天的天氣。"], "art": null},
   {"id": "tr-two-way-sign", "from": "done:q5-near-and-fast", "kind": "swap", "sprite": "detail-post-hung", "name": "近路和快路", "at": [12, 17], "size": [1, 1], "replaces": "cairn-road", "talk": ["「近路」比較短，可是風很大，走一步退一步。「快路」比較長，風比較小，反而早到。大家站在牌子前面，都要想好久。"], "art": "two-way-sign：石堆旁立著木牌，兩支箭頭指向不同方向（字由程式排），牌腳堆著小石頭（1×1 格）"},

@@ -60,12 +60,12 @@ import { lookedAt, markObject, marksIn, placeOf, realm, roadsAt, roadTraces, sta
 import { aloneIn, Companions, Guide } from './Guide.tsx';
 import { Status } from './Status.tsx';
 import { Stick } from './Stick.tsx';
-import { Bubble, Speech, StoryPanel } from './StoryPanel.tsx';
+import { Bubble, StoryPanel } from './StoryPanel.tsx';
 import { Title, type Slot } from './Title.tsx';
 import { MiniMap, TownMap } from './TownMap.tsx';
 import { perksIn, teamFor, useBattle } from './useBattle.ts';
 import { useShelf } from './useShelf.ts';
-import { voice } from './voice.ts';
+import { Speech, voice } from './voice.ts';
 import { Lookout } from './Wayside.tsx';
 import { World } from './world/index.ts';
 import { WAYSIDE } from './art-list.ts';
@@ -298,7 +298,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const walkTo = (to: readonly [number, number]) => { if (!world!.kingdomScene.walkTo(to)) tell('這裡沒有路通往那邊'); };
   useEffect(() => { const to = bound.current; if (free && to && where === 'kingdom') { bound.current = null; walkTo(to); } }, [free, where]);
   useEffect(() => { const id = errand.current; if (free && id) { errand.current = null; world!.zoneScene.guideTo(id, true); } }, [free]);
-  const desk: Desk = { size: save?.settings.text ?? 'medium', resize: (size) => act({ type: 'text', size }), markOf: (key) => book.current!.save.progress.marks[key], mark: (key, mark) => act({ type: 'bookmark', key, mark }) };
+  const desk: Desk = { size: save?.settings.text ?? 'medium', resize: (size) => act({ type: 'text', size }), pace: save?.settings.pace ?? 'line', repace: (pace) => act({ type: 'pace', pace }), markOf: (key) => book.current!.save.progress.marks[key], mark: (key, mark) => act({ type: 'bookmark', key, mark }) };
   const unread = aims?.unread;
   useEffect(() => { if (free && unread) setOverlay({ kind: 'part', part: unread }); }, [free, unread]);
   const way = travel ? bearing(kingdom.geo, travel.at, stopOf(heading ?? zones[0]!).at) : null;
@@ -342,7 +342,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const route = aims ? wayTo(aims, way?.dir) : undefined;
 
   return (<DeskContext.Provider value={desk}>
-    <main className="phone" data-text={desk.size} onClick={(e) => { sound.unlock(); const b = (e.target as Element).closest('button, label'); if (b) sound.play(b.matches('.bubble, .book .go, .letter .go') ? 'page' : 'tap'); }}>
+    <main className="phone" data-text={desk.size} onClick={(e) => { sound.unlock(); const b = (e.target as Element).closest('button, label, .novel .tap'); if (b) sound.play(b.matches('.bubble, .book .go, .letter .go, .tap') ? 'page' : 'tap'); }}>
       <div ref={stage} className="stage" />
       {where === 'title' && <Title slots={shelf.slots} where={shelf.backend?.where ?? 'none'} ready={!!world} failed={failed} error={shelf.error}
         onOpen={(i) => { const s = shelf.slots![i]; if (s && 'save' in s) openBook(i, s.save); }} onNew={begin} onPractice={() => setOverlay({ kind: 'practice' })} onRetry={shelf.list}
@@ -409,7 +409,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             setOverlay(test ? { kind: 'dictation', script: o.script } : null);
           }} /></Speech.Provider>}
       {o?.kind === 'dictation' && save && <Dictation script={scriptOf(o.script)} grade={grade} seen={save.progress.seen} onAnswer={(id, text) => cheer(act({ type: 'dictate', id, text }).gains)} onDone={() => { voice.stop(); if (o.back) turn(o.back); else setOverlay(null); }} />}
-      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} compact face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={lines[o.line]!}
+      {o?.kind === 'talk' && <Bubble key={o.line} who={o.o.name} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={lines[o.line]!}
         onNext={() => {
           if (o.line + 1 < lines.length) return setOverlay({ ...o, line: o.line + 1 });
           if (echo) act({ type: 'flag', flag: echo.flag });
@@ -428,7 +428,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是想試試看' : '替牠喚名'}</button></div>
         </section>
       )}
-      {o?.kind === 'battle' && world && save && <BattlePanel dress={{ save, act }} growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight, save)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
+      {o?.kind === 'battle' && world && save && <BattlePanel
+        command={{ auto: save.settings.autoSkills, change: on => act({ type: 'autoSkills', on }) }}
+        dress={{ save, act }} growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight, save)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
         team={teamFor(save, o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} story={save.progress.story} voice={save.settings.voice} friend={!rite(o.fight) && save.progress.restored.includes(o.fight.foe)}
         onAnswer={(q: Question, choice) => act({ type: 'answer', id: q.id, choice }).gains}
         onWin={() => { const gains = battle.win(o.fight); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next, undefined, o.fight.turns); return gains; }}
@@ -458,7 +460,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           {(o.tab === 'tasks' || o.tab === 'finds') && <Speech.Provider key={o.tab} value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}><Journal head={head} tab={o.tab} save={save} here={where === 'zone' ? zone.id : ''} onGo={(id) => { errand.current = id; setOverlay(null); }}
             onLead={(t, quest) => { act({ type: 'track', quest }); if (where === 'kingdom') bound.current = stopOf(zoneById(t.zone)).at; else if (t.zone === zone.id) errand.current = t.object ?? null; else tell(`按「離開」走上大道，往${t.place}走`); setOverlay(null); }}
             onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script, back: 'tasks' })} /></Speech.Provider>}
-          {o.tab === 'drill' && <Practice head={head} below={<Missed save={save} />} save={save} onAnswer={(id, choice) => act({ type: 'answer', id, choice, drill: true })} />}
+          {o.tab === 'drill' && <Practice head={head} below={<Missed save={save} />} save={save} onAnswer={(id, given) => act(typeof given === 'string' ? { type: 'hand', id, text: given } : { type: 'answer', id, choice: given, drill: true })} />}
           {o.tab === 'map' && <RealmMap head={head} save={save} at={at.current} zone={where === 'zone' ? zone : null} target={heading} onRide={ride} onWalk={where === 'kingdom' ? (z) => { bound.current = stopOf(z).at; setOverlay(null); } : undefined} />}
           {o.tab === 'town' && world && <TownMap head={head} zone={view(zone)} points={explored.current} pins={pins} here={world.zoneScene.where} onGo={(id) => { errand.current = id; setOverlay(null); }} />}
           {o.tab === 'record' && <Leaf head={head}><Record save={save} keep={{ where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} /></Leaf>}
