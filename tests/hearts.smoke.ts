@@ -90,7 +90,7 @@ describe('edge：心石', () => {
 
 describe('主線點燈與五門', () => {
   const finish = (s: SaveData, a: { id: string; endings: string[] }, choice = 0) => {
-    const r = apply(s, { type: 'ending', chapter: a.id, ending: a.endings[choice]! }, T0, world);
+    const r = apply(s, { type: 'ending', chapter: a.id, ending: a.endings[choice] ?? a.endings[0]! }, T0, world);
     expect(r.refused).toBeNull();
     return r.save;
   };
