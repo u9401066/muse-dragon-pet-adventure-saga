@@ -4,7 +4,7 @@
   "curriculum": ["數 N-3-3", "國 Ad-II-2", "健 Ea-II-1"],
   "grade": 3,
   "thread": "main",
-  "act": 4,
+  "act": 9,
   "status": "published",
   "zone": "millstone",
   "giver": "湯瑪",
@@ -194,7 +194,7 @@
     {
       "object": "rose",
       "talk": [
-        "奶奶那兩張食譜，我還是釘在原來的地方。現在我知道，她為什麼兩張都留著。",
+        "阿嬤那兩張食譜，我還是釘在原來的地方。現在我知道，她為什麼兩張都留著。",
         "我爸爸到現在還說他在找貓。貓明明就坐在他的腿上。"
       ]
     },
@@ -652,7 +652,7 @@
     "k10": {
       "type": "line",
       "speaker": "woman",
-      "text": "這個我就不知道了。你們去問蘿絲吧。她奶奶那年寫的食譜，還釘在她家的壁爐上面。",
+      "text": "這個我就不知道了。你們去問蘿絲吧。她阿嬤那年寫的食譜，還釘在她家的壁爐上面。",
       "en": "I do not know that. Go and ask Rose. Her grandmother's soup paper is still on her wall.",
       "next": "c01"
     },
@@ -665,7 +665,7 @@
     "c02": {
       "type": "line",
       "speaker": "rose",
-      "text": "這是我奶奶的字，又大又圓。兩張都寫著「薄湯」，就是很稀的湯。我一直以為她寫了兩遍，忘了丟掉一張。",
+      "text": "這是我阿嬤的字，又大又圓。兩張都寫著「薄湯」，就是很稀的湯。我一直以為她寫了兩遍，忘了丟掉一張。",
       "en": "My grandmother wrote those. Big and round. They both say \"Thin Soup.\" I thought they were the same.",
       "listen": "grandmother",
       "next": "c03"
@@ -781,7 +781,7 @@
     },
     "c06": {
       "type": "narration",
-      "text": "蘿絲愣了一下，懂了。奶奶說的「給貓」，就是給糧倉那個桶子。她把兩張食譜又從頭讀了一遍，眼睛慢慢溼了。",
+      "text": "蘿絲愣了一下，懂了。阿嬤說的「給貓」，就是給糧倉那個桶子。她把兩張食譜又從頭讀了一遍，眼睛慢慢溼了。",
       "en": "Rose reads the two papers again. She does not make a sound. She opens the pot. She closes it. Her eyes are wet.",
       "next": "c07"
     },
@@ -789,13 +789,13 @@
       "type": "line",
       "speaker": "rose",
       "expr": "gentle",
-      "text": "家裡的湯那麼稀，原來是因為奶奶把麵粉送給了別人。我那時候還罵她小氣，她也不生氣，只是坐下來講故事給我聽。",
+      "text": "家裡的湯那麼稀，原來是因為阿嬤把麵粉送給了別人。我那時候還罵她小氣，她也不生氣，只是坐下來講故事給我聽。",
       "en": "I got angry about the soup. She did not get angry. She sat down and told us stories. I still remember them all.",
       "next": "c07a"
     },
     "c07a": {
       "type": "narration",
-      "text": "蘿絲捲起袖子，說她想喝喝看，奶奶那時候的湯到底是什麼味道。她照著兩張食譜煮了兩小鍋，一鍋插一根湯匙。左邊那根站得直直的。右邊那根晃了一下，倒了下去。",
+      "text": "蘿絲捲起袖子，說她想喝喝看，阿嬤那時候的湯到底是什麼味道。她照著兩張食譜煮了兩小鍋，一鍋插一根湯匙。左邊那根站得直直的。右邊那根晃了一下，倒了下去。",
       "en": "Rose makes the two soups. She puts a spoon in each pot. The left spoon stands up. The right spoon falls down.",
       "listen": "spoon",
       "next": "c07b"
@@ -809,7 +809,7 @@
     },
     "c07c": {
       "type": "narration",
-      "text": "你們照奶奶寫的，慢慢喝，多嚼幾下。蕪菁真的有一點甜。喝完右邊那碗，蘿絲沒有急著收碗。她學奶奶那樣坐下來，說：「從前，有一隻胖貓……」",
+      "text": "你們照阿嬤寫的，慢慢喝，多嚼幾下。蕪菁真的有一點甜。喝完右邊那碗，蘿絲沒有急著收碗。她學阿嬤那樣坐下來，說：「從前，有一隻胖貓……」",
       "en": "You eat slowly, like Grandmother said. It is a little sweet. Rose looks at the fire. \"Once, there was a fat cat,\" she says.",
       "next": "c08"
     },

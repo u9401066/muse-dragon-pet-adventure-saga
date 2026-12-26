@@ -4,7 +4,7 @@
   "curriculum": ["國 Be-II-2", "國 Ac-II-4", "國 Bb-II-1"],
   "grade": 3,
   "thread": "main",
-  "act": 5,
+  "act": 11,
   "status": "published",
   "zone": "millstone",
   "giver": "湯瑪",
@@ -344,8 +344,8 @@
     },
     "b03b": {
       "type": "narration",
-      "text": "波頓也交給她一封信，就是你們寫給北邊那四個孩子的。信封上有四個名字：尼爾、蒂絲、歐本、小豆。「小豆」寫得特別大，因為那年他還不會寫自己的名字。",
-      "en": "Boton gives her a letter. There are four names on it. Niall, Tess, Oben, and Bean. \"Bean\" is very big. That year, he could not write his name.",
+      "text": "波頓也交給她一封信，就是你們寫給北邊那四個孩子的。信封上有四個名字：路易、蒂絲、歐本、小豆。「小豆」寫得特別大，因為那年他還不會寫自己的名字。",
+      "en": "Boton gives her a letter. There are four names on it. Louis, Tess, Oben, and Bean. \"Bean\" is very big. That year, he could not write his name.",
       "next": "b03c"
     },
     "b03c": {
@@ -358,7 +358,7 @@
     },
     "b03d": {
       "type": "narration",
-      "text": "黛恩老師交給她一個小布袋，要送給北邊那四個孩子。裡面有四粒白麥子，還有四個名字：尼爾、蒂絲、歐本、小豆。老師說：「請告訴他們，我們的門一直開著。」",
+      "text": "黛恩老師交給她一個小布袋，要送給北邊那四個孩子。裡面有四粒白麥子，還有四個名字：路易、蒂絲、歐本、小豆。老師說：「請告訴他們，我們的門一直開著。」",
       "en": "Miss Dayan gives her a small bag. There are four white grains and four names. \"Tell them this,\" she says. \"The door is always open.\"",
       "next": "b03e"
     },
