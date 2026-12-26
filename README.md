@@ -93,6 +93,7 @@
 - [docs/chapters.md](docs/chapters.md) — 章節規劃（每年級四章，含劇情祕密）
 - [docs/curriculum-map.md](docs/curriculum-map.md) — **課綱與劇情對照表**：每個學習重點藏在故事哪裡、還缺什麼（含劇情祕密）
 - [docs/battle.md](docs/battle.md) — 喚名戰設計與接手說明（Codex 負責）
+- [docs/battle-depth.md](docs/battle-depth.md)：五、六年級戰鬥要加的決定
 - [docs/bestiary.md](docs/bestiary.md) — 失名者圖鑑：十二隻對手的來歷、真名、招式與外觀
 - [docs/scene-list.md](docs/scene-list.md)：場景與劇情插圖清單，逐張的畫面與出場人物
 - [docs/npc-list.md](docs/npc-list.md)：人物設定清單，長相、衣著、身高與關係
