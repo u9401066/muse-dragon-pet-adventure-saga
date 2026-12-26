@@ -3,7 +3,8 @@
  * 只要資料還在進來，慢也不會被中斷；找不到檔案（404）再試也沒有用，直接回報。
  */
 export const patience = { tries: 4, stall: 12_000, wait: 500 };
-class Gone extends Error {}
+/** 檔案不在網站上，再試也沒有用 */
+export class Gone extends Error {}
 const rest = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
 
 async function once(url: string): Promise<Blob> {
@@ -28,9 +29,11 @@ async function once(url: string): Promise<Blob> {
   } finally { clearTimeout(timer); }
 }
 
-export async function steady(url: string): Promise<Blob> {
+export const steady = (url: string): Promise<Blob> => again(() => once(url));
+/** 失敗就隔一下再試，次數照 patience */
+export async function again<T>(job: () => Promise<T>): Promise<T> {
   for (let n = 1; ; n++) {
-    try { return await once(url); } catch (e) {
+    try { return await job(); } catch (e) {
       if (e instanceof Gone || n >= patience.tries) throw e;
       await rest(patience.wait * 2 ** (n - 1));
     }

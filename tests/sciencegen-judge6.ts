@@ -17,7 +17,7 @@ function turned(f: Figure, name: string): number {
   return (((a - sun) % 360) + 360) % 360;
 }
 /** 上北下南、逆時針公轉時，轉了 0 到 180 度亮右邊；比例是 (1 − cos) ÷ 2 */
-const LOOK: Record<string, number> = { 新月: 0, 看不見月亮: 0, 右邊細細一彎: 45, 只有右邊細細一彎亮: 45, 上弦月: 90, 剛好右半邊亮: 90, 右邊亮了大半: 135, 只有左邊細細一點暗: 135, 滿月: 180, 整個圓圓的都亮: 180, 左邊亮了大半: 225, 只有右邊細細一點暗: 225, 下弦月: 270, 剛好左半邊亮: 270, 左邊細細一彎: 315, 只有左邊細細一彎亮: 315 };
+const LOOK: Record<string, number> = { 新月: 0, 完全看不見: 0, 右邊細細一彎: 45, 只有右邊細細一彎亮: 45, 上弦月: 90, 剛好右半邊亮: 90, 右邊亮了大半: 135, 只有左邊細細一點暗: 135, 滿月: 180, 整個圓圓的都亮: 180, 左邊亮了大半: 225, 只有右邊細細一點暗: 225, 下弦月: 270, 剛好左半邊亮: 270, 左邊細細一彎: 315, 只有左邊細細一彎亮: 315 };
 const phase = (deg: number) => (c: string): boolean => { if (!(c in LOOK)) throw new Error(`沒有這種月相：${c}`); return Math.abs(LOOK[c]! - Math.round(deg) % 360) < 2; };
 
 // ── 齒輪、槓桿、電磁鐵 ──
@@ -41,11 +41,13 @@ const same = (a: string, b: readonly string[]): boolean => a.split('和').sort()
 const bond = (a: number, b: number): string => { const k = [a, b].map(Math.sign).sort().join(); const w = { '1,1': '互利共生', '0,1': '片利共生', '-1,1': '寄生', '-1,-1': '競爭' }[k]; if (!w) throw new Error(`沒有這種關係：${k}`); return w; };
 const cell = (s: string): number => (s === '一樣' ? 0 : Number(/\d+/.exec(s)![0]) * (s.startsWith('多') ? 1 : -1));
 const lampNums = (f: Figure) => { const t = grid(f); return t.rows.map((n) => ({ n, light: (t.num(n, '用掉的能量') * t.num(n, '變成光')) / 100, heat: (t.num(n, '用掉的能量') * (100 - t.num(n, '變成光'))) / 100 })); };
+/** 氣壓高的一邊吹向低的一邊；在中心的哪一邊，看偏左右多還是偏上下多 */
+const wind = (f: Figure, name: string): string => { const l = loops(f), p = spot(f, name), out = l.filter((e) => inside(e, p) < 1).pop()!, inn = l.find((e) => inside(e, p) > 1)!, dx = p.x - (out.x + inn.x) / 2, dy = p.y - inn.y, side = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? '東' : '西') : dy > 0 ? '南' : '北', back = { 東: '西', 西: '東', 南: '北', 北: '南' }[side]!; return inn.h > out.h ? `由${back}往${side}吹` : `由${side}往${back}吹`; };
 export const SCIENCE6: Record<string, Rule[]> = {
   season: [
     [/太陽 (\S+) 升起，(\S+) 落下。這一天的(夜晚|白天)一共有多長/, (m) => (c) => { const d = clock(m[2]!) - clock(m[1]!); return span(c) === (m[3] === '白天' ? d : 1440 - d); }],
     [/哪一天是(夏至|冬至)/, (m, f) => { const [, ...rows] = table(f); return rows[best(rows.map((r) => clock(r[2]!) - clock(r[1]!)), m[1] === '夏至')]![0]!; }],
-    [/四個地方都在赤道以北.+白天有多長，(哪一個地方最(?:靠近赤道|北邊)|到了 12 月，哪裡的白天最(?:長|短))/, (m, f) => { const [head, row] = table(f) as [string[], string[]]; return head[best(row.slice(1).map(clock), /北邊|短/.test(m[1]!)) + 1]!; }],
+    [/四個地方都在赤道以北.+白天有多長，(哪一個地方(?:最靠近赤道|在最北邊)|到了 12 月，哪裡的白天最(?:長|短))/, (m, f) => { const [head, row] = table(f) as [string[], string[]]; return head[best(row.slice(1).map(clock), /北邊|短/.test(m[1]!)) + 1]!; }],
   ],
   phase: [
     [/月球在(.)的位置時，在地球上看到的是什麼月相/, (m, f) => phase(turned(f, m[1]!))],
@@ -74,12 +76,12 @@ export const SCIENCE6: Record<string, Rule[]> = {
   ],
   isobar: [
     [/甲地的氣壓是多少百帕/, (_, f) => one(loops(f), (e) => Math.abs(inside(e, spot(f, '甲')) - 1) < 0.01).h],
-    [/甲地的風大致怎麼吹/, (_, f) => { const l = loops(f), p = spot(f, '甲'), out = l.filter((e) => inside(e, p) < 1).pop()!, inn = l.find((e) => inside(e, p) > 1)!, dx = p.x - (out.x + inn.x) / 2, dy = p.y - inn.y, side = Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? '東' : '西') : dy > 0 ? '南' : '北', back = { 東: '西', 西: '東', 南: '北', 北: '南' }[side]!; return inn.h > out.h ? `由${back}往${side}吹` : `由${side}往${back}吹`; }],
+    [/甲地的風大致怎麼吹/, (_, f) => wind(f, '甲')], [/哪一個地方的風大致(由.往.吹)/, (m, f) => `${one(FOUR, (n) => wind(f, n) === m[1])}地`],
     [/哪裡的風最(大|小)/, (m, f) => `${FOUR[best(FOUR.map((n) => width(f, n)), m[1] === '小')]}地`],
   ],
   measure: [
     [/一共量了 (\d) 次，得到 (.+?) (?:公分|秒|公克|毫升)。用平均/, (m) => { const v = m[2]!.split('、').map(Number); if (v.length !== Number(m[1])) throw new Error('次數不對'); return total(v) / v.length; }],
-    [/5 次，得到 (.+?) (?:公分|秒|公克|毫升)，後來發現有一次把刻度看錯/, (m) => { const v = m[1]!.split('、').map(Number).sort((a, b) => a - b), odd = v[1]! - v[0]! > v[4]! - v[3]! ? v[0]! : v[4]!, rest = v.filter((x) => x !== odd); if (rest.length !== 4 || Math.max(...rest) - Math.min(...rest) > 6) throw new Error('看不出哪一次看錯'); return total(rest) / 4; }],
+    [/5 次，得到 (.+?) (?:公分|秒|公克|毫升)，後來發現有一次讀錯/, (m) => { const v = m[1]!.split('、').map(Number).sort((a, b) => a - b), odd = v[1]! - v[0]! > v[4]! - v[3]! ? v[0]! : v[4]!, rest = v.filter((x) => x !== odd); if (rest.length !== 4 || Math.max(...rest) - Math.min(...rest) > 6) throw new Error('看不出哪一次看錯'); return total(rest) / 4; }],
     [/標準砝碼是 (\d+) 公克.+誰的(平均最接近標準|三次結果最一致)/, (m, f) => { const [, ...rows] = table(f), v = rows.map((r) => r.slice(1).map(Number)); return rows[best(v.map((x) => (m[2]!.startsWith('平均') ? Math.abs(total(x) / 3 - Number(m[1])) : Math.max(...x) - Math.min(...x))), false)]![0]!; }],
   ],
   foodweb: [

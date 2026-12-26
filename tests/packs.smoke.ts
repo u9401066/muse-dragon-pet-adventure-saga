@@ -11,7 +11,7 @@ import { artPacks } from '../scripts/art-packs.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
 import { urlNow, urlOf } from '../src/ui/bundle.ts';
 import { needPacks, packsFrom, savePacks, zonePacks } from '../src/ui/packs.ts';
-import { questZones } from '../src/content/catalog.ts';
+import { questZones, roadTales } from '../src/content/catalog.ts';
 
 const packs = packsOf();
 describe('分包下載', () => {
@@ -31,6 +31,15 @@ describe('分包下載', () => {
     save.progress.story['q5-miras-lamp'] = { beat: 1, at: null, ending: null, turns: [] };
     save.progress.wrongBook = ['math-g4-teb-001'];
     expect(savePacks(save).sort()).toEqual(['grade-3', 'grade-4', 'grade-5', 'silent-granary']);
+  });
+  test('不管哪一題答錯、讀過哪一份故事，開書時要抓的包都真的存在', () => {
+    // 0.4.5 以前：序章的題號 read-g0- 被當成「零年級」，答錯的孩子再也打不開那一本
+    const ids = new Set<string>(), walk = (o: unknown): void => { if (Array.isArray(o)) o.forEach(walk); else if (o && typeof o === 'object') { const { questions } = o as { questions?: { id?: string }[] }; if (Array.isArray(questions)) for (const q of questions) if (q?.id) ids.add(q.id); Object.values(o).forEach(walk); } };
+    walk(packs); expect(ids.size).toBeGreaterThan(8000); expect([...ids].some((id) => id.startsWith('read-g0-'))).toBe(true);
+    const save = defaultSave('小騎士', 3);
+    save.progress.wrongBook = [...ids]; save.progress.review = Object.fromEntries([...ids].map((id) => [id, { step: 0, due: '2026-12-26' }])) as typeof save.progress.review;
+    for (const id of [...zones.map((z) => z.story), ...questZones.map((q) => q.id), ...roadTales.map((t) => t.id)]) save.progress.story[id] = { beat: 1, at: null, ending: null, turns: [] };
+    expect(savePacks(save).filter((id) => !packs[id])).toEqual([]);
   });
   test('同一包只下載一次；失敗後可以再試，重複加入不會變兩份', async () => {
     let calls = 0; const before = scripts.length;

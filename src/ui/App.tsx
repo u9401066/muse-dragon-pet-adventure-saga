@@ -117,7 +117,7 @@ export function App({ backend }: { backend?: Backend | undefined }) {
             onOpen={() => pages.openPanel('mates')} /></Dock>}
       {save && <Overlays play={play} save={save} />}
       {o?.kind === 'practice' && <Practice save={null} onAnswer={() => { /* 從封面進來的不留紀錄 */ }} onClose={() => show(null)} />}
-      {wait && <Waiting retry={wait.retry} onLater={notice.later} />}
+      {wait && <Waiting wait={wait} onLater={notice.later} />}
       {where !== 'title' && book.current?.state === 'conflict' &&
         <Conflict mine={save!} other={book.current.other!} onMine={() => void book.current!.keepMine()} onOther={cover.backToTitle} />}
       <small className="stamp" aria-hidden="true">{VERSION}・{BUILD}</small>

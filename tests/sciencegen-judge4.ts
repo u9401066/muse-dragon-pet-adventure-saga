@@ -59,7 +59,7 @@ export const SCIENCE4: Record<string, Rule[]> = {
     [/^圖裡的三盞燈本來都亮。(.)燈的燈絲燒斷/, (m, f) => { if (glowing(f, [], '').length !== 3) throw new Error('本來沒有都亮'); return shine(f, [], m[1]); }],
   ],
   conduct: [
-    [/電線斷了一小段/, (_, f) => one(table(f).slice(1), (r) => r[1] === '亮')[0]!], [/想包住電線/, (_, f) => one(table(f).slice(1), (r) => r[1] === '不亮')[0]!],
+    [/電線斷了一小段/, (_, f) => one(table(f).slice(1), (r) => r[1] === '亮')[0]!], [/不讓電通過/, (_, f) => one(table(f).slice(1), (r) => r[1] === '不亮')[0]!],
     [/「(並排|頭尾相接)」.+哪一組燈泡(不會亮|會亮)/, (m, f) => (c) => { const on = c.split('和').map((n) => grid(f).at(n, '燈泡') === '亮'); return (m[1] === '並排' ? on.some(Boolean) : on.every(Boolean)) === (m[2] === '會亮'); }],
     [/四個密封的盒子/, (_, f) => { const tests = table(f).slice(1).map(([p, v]) => ({ p: p!.split('和').map((n) => '甲乙丙丁'.indexOf(n)), v: v === '亮' })), all = Array.from({ length: 16 }, (_x, k) => [0, 1, 2, 3].map((i) => ((k >> i) & 1) === 1)).filter((v) => tests.every((t) => t.p.every((i) => v[i]) === t.v)); return `${pick(['甲', '乙', '丙', '丁'], (i) => all.every((v) => !v[i]))}盒`; }],
   ],
@@ -91,7 +91,7 @@ export const SCIENCE4: Record<string, Rule[]> = {
   insect: [
     [/哪一隻是昆蟲/, (_, f) => { const t = grid(f); return one(t.rows, (n) => t.num(n, '腳（隻）') === 6 && t.num(n, '身體（部分）') === 3); }],
     [/到了第 (\d+) 天，牠最可能是什麼樣子/, (m, f) => { const t = grid(f), v = t.row('天數'); let left = Number(m[1]); for (const [i, n] of v.entries()) { if (left <= n) return t.cols[i]!; left -= n; } return '成蟲'; }],
-    [/看三種昆蟲每個時期的天數/, (_, f) => { const rows = table(f).slice(1), all = rows.map((r) => total(r.slice(1).map((x) => (x === '沒有' ? 0 : Number(x))))), at = (n: string) => rows.findIndex((r) => r[0] === n); return truth([[/^(.+蟲)會變成蛹，再變成蟲$/, (x) => rows[at(x[1]!)]![3] !== '沒有'], [/^(.+蟲)最快變成成蟲$/, (x) => best(all, false) === at(x[1]!)], [/^(.+蟲)從卵到成蟲要 (\d+) 天$/, (x) => all[at(x[1]!)] === Number(x[2])]]); }],
+    [/看三種昆蟲每個時期的天數/, (_, f) => { const rows = table(f).slice(1), all = rows.map((r) => total(r.slice(1).map((x) => (x === '沒有' ? 0 : Number(x))))), at = (n: string) => rows.findIndex((r) => r[0] === n); return truth([[/^(.+蟲)會先變成蛹，再變成成蟲$/, (x) => rows[at(x[1]!)]![3] !== '沒有'], [/^(.+蟲)最快變成成蟲$/, (x) => best(all, false) === at(x[1]!)], [/^(.+蟲)從卵到成蟲要 (\d+) 天$/, (x) => all[at(x[1]!)] === Number(x[2])]]); }],
   ],
   habitat: [
     [/只能住在水溫 (\d+) 到 (\d+) 度的地方/, (m, f) => { const t = grid(f); return one(t.rows, (n) => t.num(n, '水溫') >= Number(m[1]) && t.num(n, '水溫') <= Number(m[2])); }],

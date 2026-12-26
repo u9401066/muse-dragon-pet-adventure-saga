@@ -40,7 +40,7 @@ const nameRain: Make = (r) => {
   return { q: `${r.of(VILLAGES)}從昨天早上 8 時到今天早上 8 時，一共下了 ${mm} 毫米的雨。照表上的標準，這場雨叫做什麼？`, a: RAINS[k]![0], w: others(r, RAINS.map((x) => x[0]), RAINS[k]![0]), figure: RULES, s: `${mm} 毫米已經到了 ${RAINS[k]![1]} 毫米${k < 3 ? `，還不到 ${RAINS[k + 1]![1]} 毫米` : ''}，所以叫做${RAINS[k]![0]}。要找出它到達的最高一級。` };
 };
 const addUp: Make = (r) => {
-  const v = [0, 1, 2, 3].map(() => r.n(3, 190)), all = v.reduce((a, b) => a + b, 0), top = Math.max(...v), k = rank(all);
+  const most = r.of([75, 150, 190, 260]), v = [0, 1, 2, 3].map(() => r.n(3, most)), all = v.reduce((a, b) => a + b, 0), top = Math.max(...v), k = rank(all);
   if (k < 0 || near(all) || k === rank(top) || v.slice(0, 3).reduce((a, b) => a + b, 0) >= RAINS[k]![1]) return null;
   return { q: `測站每 6 小時記一次雨量，這一天的四次是 ${v.join('、')} 毫米。照表上的標準，這一天的雨叫做什麼？`, a: RAINS[k]![0], w: others(r, RAINS.map((x) => x[0]), RAINS[k]![0]), figure: RULES, s: `標準說的是 24 小時的雨量，要把四次加起來：${v.join(' + ')} = ${all}（毫米），到了 ${RAINS[k]![1]} 毫米，叫做${RAINS[k]![0]}。只看其中一次會分錯級。` };
 };

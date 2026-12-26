@@ -9,7 +9,7 @@ const back = (s: string): string => SIDES[(SIDES.indexOf(s) + 4) % 8]!;
 
 const yes = (f: Figure, n: string, c: string): boolean => grid(f).at(n, c) === '有';
 /** 表裡的細胞可能是哪一種 */
-const kind = (f: Figure, n: string): string => (!yes(f, n, '細胞核') ? '細菌' : !yes(f, n, '細胞壁') ? '人的口腔皮膜細胞' : yes(f, n, '葉綠體') ? '葉肉細胞' : '洋蔥鱗葉的表皮細胞');
+const kind = (f: Figure, n: string): string[] => (!yes(f, n, '細胞核') ? ['細菌', '乳酸菌'] : !yes(f, n, '細胞壁') ? ['人的口腔皮膜細胞', '人的白血球'] : yes(f, n, '葉綠體') ? ['葉肉細胞', '葉子的保衛細胞'] : ['洋蔥鱗葉的表皮細胞', '根的表皮細胞']);
 const curve = (f: Figure) => { const c = chart(f), fine = f.polylines[0]!.map(([, y]) => y); return c.map((p, i) => ({ t: Number(p.name), y: -fine[i]! })); };
 const organ = (d: readonly number[]): string => { const [air, , food, waste] = d as [number, number, number, number]; if (air > 0) return '肺'; if (waste < 0) return '腎臟'; return food > 0 ? '小腸' : '腿的肌肉'; };
 const change = (s: string): number => (s === '不變' ? 0 : Number(/\d+/.exec(s)![0]) * (s.startsWith('多') ? 1 : -1));
@@ -30,6 +30,7 @@ const kids = (a: string, b: string): string[] => ['A', 'B', 'AB', 'O'].filter((t
 export const SCIENCE7: Record<string, Rule[]> = {
   scope: [
     [/目鏡上寫著 (\d+) 倍，物鏡上寫著 (\d+) 倍/, (m) => Number(m[1]) * Number(m[2])], [/目鏡上寫著 (\d+) 倍。想把細胞一共放大 (\d+) 倍/, (m) => Number(m[2]) / Number(m[1])],
+    [/放大的倍數最(大|小)/, (m, f) => { const t = grid(f); return t.rows[best(t.rows.map((n) => t.num(n, '目鏡') * t.num(n, '物鏡')), m[1] === '大')]!; }],
     [/看起來往(.+)游。牠實際上往哪裡游/, (m) => `往${back(m[1]!)}游`], [/想把細胞移到正中央，玻片應該往哪裡移/, (_, f) => `往${SIDES[cellAt(f)]}移`], [/這個細胞在玻片上，其實在視野中心的哪一邊/, (_, f) => `在${back(SIDES[cellAt(f)]!)}`],
     [/和 (\d+) 倍的物鏡，(整個視野裡平均分布著|視野的直徑上剛好排了) (\d+) 個細胞.+換成 (\d+) 倍的物鏡/, (m) => { const k = Number(m[4]) / Number(m[1]); return Number(m[3]) / (m[2]!.startsWith('整個') ? k * k : k); }],
   ],
@@ -39,7 +40,7 @@ export const SCIENCE7: Record<string, Rule[]> = {
     [/細胞裡的濃度最可能是多少/, (_, f) => { const [head, row] = table(f) as [string[], string[]], c = head.slice(1).map((x) => nums(x)[0]!), d = row.slice(1).map(change); if (d.some((x, i) => i > 0 && x >= d[i - 1]!)) throw new Error('越濃沒有越輕'); const i = d.findIndex((x) => x < 0); return `${c[i - 1]}% 到 ${c[i]}% 之間`; }],
   ],
   cellid: [
-    [/它們是葉肉細胞.+哪一個是(.+)？/, (m, f) => one(FOUR, (n) => kind(f, n) === m[1])],
+    [/看到的構造記在表裡。它們是.+，哪一個是(.+)？/, (m, f) => one(FOUR, (n) => kind(f, n).includes(m[1]!))],
     [/有一種生物有(.+?)，沒有(.+?)。照著圖走/, (m, f) => {
       const has = new Set(m[1]!.split('、')), no = new Set(m[2]!.split('、')), top = Math.min(...f.rects.filter((r) => r.w > 40).map((r) => r.y));
       let node = one(f.rects, (r) => r.y === top && r.w > 40);
@@ -52,7 +53,7 @@ export const SCIENCE7: Record<string, Rule[]> = {
       }
       throw new Error('檢索圖走不完');
     }],
-    [/哪一個推論合理/, (_, f) => truth([[/^(.)可能是動物的細胞$/, (x) => kind(f, x[1]!) === '人的口腔皮膜細胞'], [/^(.)能用葉綠體製造養分$/, (x) => yes(f, x[1]!, '葉綠體')], [/^(.)可能是植物的細胞$/, (x) => yes(f, x[1]!, '細胞壁') && yes(f, x[1]!, '細胞核')], [/^(.)最可能是一種細菌$/, (x) => !yes(f, x[1]!, '細胞核')]])],
+    [/哪一個推論合理/, (_, f) => truth([[/^(.)可能是動物的細胞$/, (x) => kind(f, x[1]!).includes('人的口腔皮膜細胞')], [/^(.)能用葉綠體製造養分$/, (x) => yes(f, x[1]!, '葉綠體')], [/^(.)可能是植物的細胞$/, (x) => yes(f, x[1]!, '細胞壁') && yes(f, x[1]!, '細胞核')], [/^(.)最可能是一種細菌$/, (x) => !yes(f, x[1]!, '細胞核')]])],
   ],
   enzyme: [
     [/在幾度的時候作用最快/, (_, f) => { const c = curve(f); return c[best(c.map((p) => p.y), true)]!.t; }],
@@ -74,7 +75,7 @@ export const SCIENCE7: Record<string, Rule[]> = {
     [/「？」應該是哪一種/, (_, f, p) => { const [head, ...rows] = table(f) as string[][], t = trait(p); let out = ''; for (const r of rows) r.slice(1).forEach((c, i) => { const g = [r[0]!, head![i + 1]!].sort().join(''); if (c === '？') out = `${g}，${t.shows(g)}`; else if (c !== g) throw new Error('方格填錯了'); }); return out; }],
     [/基因 (\w+) 和 (\w+) 的豌豆互相授粉，得到 (\d+) 株子代。照機率算，(.+?)的大約有幾株/, (m, _f, p) => { const t = trait(p), all = mixAll(m[1]!, m[2]!); return (all.filter((g) => t.shows(g) === m[4]).length / all.length) * Number(m[3]); }],
     // 親代的樣子要對，而且算出來的比例要最接近
-    [/一株(.+?)和一株(.+?)的豌豆互相授粉，子代有 (\d+) 株.+?(?:、(\d+) 株.+?|，沒有.+?)。親代的基因/, (m, _f, p) => (c) => { const t = trait(p), [a, b] = c.split(' 和 ') as [string, string], many = Number(m[3]), few = Number(m[4] ?? 0), sure = mixAll(a, b).filter((g) => !big(g)).length / 4; const looks = (t.shows(a) === m[1] && t.shows(b) === m[2]) || (t.shows(b) === m[1] && t.shows(a) === m[2]); return looks && Math.abs(few / (many + few) - sure) < 0.12; }],
+    [/(?:一株(.+?)和一株(.+?)|兩株都是(.+?))的豌豆互相授粉，子代有 (\d+) 株.+?(?:、(\d+) 株.+?|，沒有.+?)。親代的基因/, (m, _f, p) => (c) => { const t = trait(p), [a, b] = c.split(' 和 ') as [string, string], one = m[1] ?? m[3], two = m[2] ?? m[3], many = Number(m[4]), few = Number(m[5] ?? 0), sure = mixAll(a, b).filter((g) => !big(g)).length / 4; const looks = (t.shows(a) === one && t.shows(b) === two) || (t.shows(b) === one && t.shows(a) === two); return looks && Math.abs(few / (many + few) - sure) < 0.12; }],
   ],
   blood: [
     [/爸爸的基因是 (\w+)，媽媽的基因是 (\w+)，孩子可能是哪些血型/, (m) => { const k = kids(m[1]!, m[2]!); return k.length === 4 ? '四種血型都有可能' : `只可能是 ${k.join('、')} 型`; }],

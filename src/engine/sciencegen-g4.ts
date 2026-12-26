@@ -16,12 +16,13 @@ const shine = (on: readonly string[], all: number): string => (on.length === all
 const subsets = (all: number): string[] => Array.from({ length: 2 ** all }, (_, k) => shine(FOUR.slice(0, all).filter((_n, i) => (k >> i) & 1), all));
 const LOOP = '電要能從電池的一端，沿著電線繞回另一端，路上的燈才會亮';
 const KEYS = ['①', '②', '③'];
-/** 兩路並排，各有一盞燈；開關可能在共用的那一段，也可能在其中一路 */
-const twoWays: Make = (r) => {
-  const names = r.mix(['甲', '乙']), where = r.mix([0, 1, 2]).slice(0, r.n(1, 3)).sort(), state = where.map(() => r.of(['on', 'off'] as const));
+/** 兩路或三路並排，各有一盞燈；開關可能在共用的那一段，也可能在其中一路 */
+const sideBySide: Make = (r) => {
+  const n = r.n(2, 3), names = r.mix(FOUR.slice(0, n)), where = r.mix([0, 1, 2, 3].slice(0, n + 1)).slice(0, r.n(1, 3)).sort(), state = where.map(() => r.of(['on', 'off'] as const));
   if (!state.includes('off')) return null;
-  const at = (k: number): Part[] => { const i = where.indexOf(k); return i < 0 ? [] : [{ kind: state[i]!, name: KEYS[i]! }]; }, main = at(0), branches = [[...at(1), bulb(names[0]!)], [...at(2), bulb(names[1]!)]], on = lit(main, branches), a = shine(on, 2);
-  return { q: '看電路圖，斜斜翹起來的開關是斷開的。現在哪些燈會亮？', a, w: others(r, subsets(2), a), figure: circuit(main, branches), s: `${LOOP}。${main.some((p) => p.kind === 'off') ? '斷開的開關在兩路共用的地方，兩邊的電都過不去' : `斷開的開關只擋住自己那一路，另一路照樣通電`}，所以${a}。` };
+  const at = (k: number): Part[] => { const i = where.indexOf(k); return i < 0 ? [] : [{ kind: state[i]!, name: KEYS[i]! }]; }, main = at(0), branches = names.map((x, i) => [...at(i + 1), bulb(x)]), on = lit(main, branches), a = shine(on, n);
+  if (!on.length && r.n(0, 2)) return null;
+  return { q: '看電路圖，斜斜翹起來的開關是斷開的。現在哪些燈會亮？', a, w: others(r, subsets(n), a), figure: circuit(main, branches), s: `${LOOP}。${main.some((p) => p.kind === 'off') ? '斷開的開關在每一路都要經過的地方，所有的電都過不去' : on.length ? '斷開的開關只擋住自己那一路，沒有斷開的路照樣通電' : '每一路都有斷開的開關，電都過不去'}，所以${a}。` };
 };
 interface Wires { main: Part[]; branches: Part[][]; keys: number }
 /** 三盞燈：有的串在同一路，有的在共用的那一段 */
@@ -50,7 +51,7 @@ const glow = (on: boolean): string => (on ? '亮' : '不亮');
 const tested = (r: Rng, yes: number, no: number) => { const list = r.mix([...r.mix(CARRY).slice(0, yes).map((n) => ({ n, on: true })), ...r.mix(BLOCK).slice(0, no).map((n) => ({ n, on: false }))]); return { list, figure: table([['夾上去的東西', '燈泡'], ...list.map(({ n, on }) => [n, glow(on)])]) }; };
 const mend: Make = (r) => {
   const want = r.n(0, 1) === 1, { list, figure } = tested(r, want ? 1 : 3, want ? 3 : 1), a = list.find((x) => x.on === want)!.n;
-  return { q: `${r.who()}把東西一樣一樣夾在電路的缺口，燈泡的樣子如表。${want ? '電線斷了一小段，用哪一樣補上去，燈會亮' : '想包住電線，不讓電跑到手上，用哪一樣最合適'}？`, a, w: r.mix(list.filter((x) => x.on !== want).map((x) => x.n)), figure, s: `夾上去以後燈泡會亮，表示電能通過。${want ? `只有${a}能讓燈泡亮，才可以接在斷掉的地方` : `只有${a}讓燈泡不亮，電過不去，才可以包在外面`}。` };
+  return { q: `${r.who()}把東西一樣一樣夾在電路的缺口，燈泡的樣子如表。${want ? '電線斷了一小段，用哪一樣補上去，燈會亮' : '想在兩條電線中間隔一樣東西，不讓電通過，應該用哪一樣'}？`, a, w: r.mix(list.filter((x) => x.on !== want).map((x) => x.n)), figure, s: `夾上去以後燈泡會亮，表示電能通過。${want ? `只有${a}能讓燈泡亮，才可以接在斷掉的地方` : `只有${a}讓燈泡不亮，電過不去，才可以隔在中間`}。` };
 };
 const chain: Make = (r) => {
   const { list, figure } = tested(r, 3, 2), pair = r.mix(list).slice(0, 5), all = pair.flatMap((x, i) => pair.slice(i + 1).map((y) => ({ x, y }))), side = r.n(0, 1) === 1, ok = ({ x, y }: { x: { on: boolean }; y: { on: boolean } }) => (side ? !x.on && !y.on : x.on && y.on), yes = r.of(all.filter(ok)), no = r.mix(all.filter((p) => !ok(p))).slice(0, 3), say = (p: typeof yes) => `${p.x.n}和${p.y.n}`;
@@ -140,7 +141,8 @@ const leftOver: Make = (r) => {
 };
 const twoSteps: Make = (r) => {
   const list = [trait(r), trait(r), trait(r), trait(r)], at = r.n(0, 3), pairs = [[0, 1], [0, 2], [0, 3], [1, 2], [1, 3], [2, 3]] as const, works = (p: readonly [number, number]) => list.every((t, i) => (out(t)[p[0]]! || out(t)[p[1]]!) !== (i === at)), k = single(pairs, works), one = [0, 1, 2, 3].some((w) => list.every((t, i) => out(t)[w] !== (i === at)));
-  if (k === null || one) return null;
+  // 只用一個方法就能把它單獨拿出來的，也不能算
+  if (k === null || one || [0, 1, 2, 3].some((w) => list.every((t, i) => out(t)[w] === (i === at)))) return null;
   const SHORT = ['磁鐵', '撈浮物', '溶解過濾', '篩網'], say = (p: readonly [number, number]) => `${SHORT[p[0]]}和${SHORT[p[1]]}`, { names, figure } = stuffs(r, list), [x, y] = pairs[k]!, gone = (w: number) => names.filter((_, i) => out(list[i]!)[w]).join('、');
   return { q: `四種粉混在一起，性質如表。想只留下${names[at]}，把其他三種都拿走，要用哪兩個方法（用篩網時，拿走穿不過的）？`, a: say(pairs[k]!), w: r.mix(pairs.filter((_, i) => i !== k)).slice(0, 3).map(say), figure, s: `${SHORT[x]}可以拿走${gone(x)}，${SHORT[y]}可以拿走${gone(y)}，剩下的就只有${names[at]}。換成別的兩個方法，不是漏掉一種，就是連${names[at]}也拿走了。` };
 };
@@ -210,7 +212,7 @@ const stageOn: Make = (r) => {
 const lifeClaims: Make = (r) => {
   const names = r.mix(BUGS).slice(0, 3), rows = names.map((_, i) => { const [a, b, c] = life(r); return [a, b, i === 0 ? 0 : c] as const; }), order = r.mix([0, 1, 2]), all = (i: number) => rows[i]!.reduce((s, x) => s + x, 0), fast = only([0, 1, 2].map(all), false), [i, j] = r.mix([1, 2]) as [number, number], list: Claim[] = [];
   if (fast === null) return null;
-  for (const k of [0, i]) list.push({ t: `${names[k]}蟲會變成蛹，再變成蟲`, ok: k !== 0, why: `${names[k]}蟲${k ? `的蛹期有 ${rows[k]![2]} 天` : '沒有蛹這個時期，幼蟲直接變成蟲'}` });
+  for (const k of [0, i]) list.push({ t: `${names[k]}蟲會先變成蛹，再變成成蟲`, ok: k !== 0, why: `${names[k]}蟲${k ? `的蛹期有 ${rows[k]![2]} 天` : '沒有蛹這個時期，幼蟲直接變成成蟲'}` });
   for (const k of [fast, (fast + 1) % 3]) list.push({ t: `${names[k]}蟲最快變成成蟲`, ok: k === fast, why: `從卵到成蟲，三種依序要 ${order.map(all).join('、')} 天` });
   for (const n of [all(j), rows[j]![0] + rows[j]![1]]) list.push({ t: `${names[j]}蟲從卵到成蟲要 ${n} 天`, ok: n === all(j), why: `${names[j]}蟲是 ${rows[j]!.join(' + ')} = ${all(j)}（天）` });
   return oneTrue(r, '看三種昆蟲每個時期的天數，哪一個說法正確？', list, { figure: table([['', '卵', '幼蟲', '蛹'], ...order.map((k) => [`${names[k]}蟲`, rows[k]![0], rows[k]![1], rows[k]![2] || '沒有'])], '每個時期的天數') });
@@ -234,7 +236,7 @@ const warmUp: Make = (r) => {
 };
 
 export const GRADE4: readonly Skill[] = [
-  { id: 'circuit', unitId: 'science-II-magnet-circuit', codes: ['INe-II-8', 'INe-II-9'], name: '燈會不會亮', make: levels([twoWays], [press], [burnt]) },
+  { id: 'circuit', unitId: 'science-II-magnet-circuit', codes: ['INe-II-8', 'INe-II-9'], name: '燈會不會亮', make: levels([sideBySide], [press], [burnt]) },
   { id: 'conduct', unitId: 'science-II-magnet-circuit', codes: ['INe-II-8'], name: '電能不能通過', make: levels([mend], [chain], [sealed]) },
   { id: 'mirror', unitId: 'science-4-light', codes: ['INe-II-6'], name: '鏡子讓光轉彎', make: levels([beam(1)], [beam(3)], [takeOut]) },
   { id: 'levels', unitId: 'science-4-water', codes: ['INb-II-3'], name: '水位與連通管', make: levels([joined], [siphon], [settle, hose]) },

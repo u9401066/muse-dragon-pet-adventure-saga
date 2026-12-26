@@ -26,7 +26,7 @@ const howMany: Make = (r) => {
 };
 const parents: Make = (r) => {
   const t = r.of(TRAITS), [HH, Hh, hh] = three(t) as [string, string, string], k = r.n(0, 2), n = r.n(15, 60), near = (x: number) => x + r.n(-2, 2), [big, small] = k === 0 ? [near(n * 3), near(n)] : k === 1 ? [near(n), near(n)] : [n * 2, 0], pair = [[Hh, Hh], [Hh, hh], [HH, hh]][k]!, say = (p: readonly string[]) => p.join(' 和 '), look = pair.map((g) => looks(t, g));
-  return { q: `${rule(t)}。一株${look[0]}和一株${look[1]}的豌豆互相授粉，子代有 ${big} 株${t[1]}${small ? `、${small} 株${t[2]}` : `，沒有${t[2]}`}。親代的基因最可能是哪一組？`, a: say(pair), w: r.mix([[HH, Hh], [Hh, Hh], [Hh, hh], [HH, hh], [HH, HH], [hh, hh]].map(say).filter((p) => p !== say(pair))), s: k === 0 ? `有${t[2]}（${hh}）的子代，兩個親代都要各給一個 ${low(t[0])}，而親代都是${t[1]}，所以都是 ${Hh}。${big} 比 ${small} 也接近 3 比 1。` : k === 1 ? `${t[2]}一定是 ${hh}。子代出現${t[2]}，表示${t[1]}的那一株也能給 ${low(t[0])}，是 ${Hh}。兩種各約一半也對得上。` : `${t[2]}一定是 ${hh}。如果${t[1]}的那一株是 ${Hh}，子代應該約有一半是${t[2]}；一株也沒有，所以是 ${HH}。` };
+  return { q: `${rule(t)}。${look[0] === look[1] ? `兩株都是${look[0]}的豌豆` : `一株${look[0]}和一株${look[1]}的豌豆`}互相授粉，子代有 ${big} 株${t[1]}${small ? `、${small} 株${t[2]}` : `，沒有${t[2]}`}。親代的基因最可能是哪一組？`, a: say(pair), w: r.mix([[HH, Hh], [Hh, Hh], [Hh, hh], [HH, hh], [HH, HH], [hh, hh]].map(say).filter((p) => p !== say(pair))), s: k === 0 ? `有${t[2]}（${hh}）的子代，兩個親代都要各給一個 ${low(t[0])}，而親代都是${t[1]}，所以都是 ${Hh}。${big} 比 ${small} 也接近 3 比 1。` : k === 1 ? `${t[2]}一定是 ${hh}。子代出現${t[2]}，表示${t[1]}的那一株也能給 ${low(t[0])}，是 ${Hh}。兩種各約一半也對得上。` : `${t[2]}一定是 ${hh}。如果${t[1]}的那一株是 ${Hh}，子代應該約有一半是${t[2]}；一株也沒有，所以是 ${HH}。` };
 };
 
 // ── 血型 ─────────────────────────────────

@@ -122,7 +122,7 @@ const whoIs: Make = (r) => {
 };
 const callHer: Make = (r) => {
   const k = kin(r), dadSide = r.n(0, 1) === 1, who = r.of([k.I, k.sb]), a = dadSide ? (k.auMan ? '伯父' : '姑姑') : k.buMan ? '舅舅' : '阿姨', x = dadSide ? k.au : k.bu, pa = dadSide ? k.dad : k.mom;
-  return { q: `看族譜。${KEY}${who}應該叫${x}什麼？`, a, w: others(r, ['伯父', '姑姑', '舅舅', '阿姨'], a), figure: k.figure, s: `${x}和${pa}是${dadSide ? k.gf : k.hf}的孩子，也就是${who}的${dadSide ? '爸爸' : '媽媽'}${pa}的${dadSide ? (k.auMan ? '哥哥' : '姊姊') : k.buMan ? '弟弟' : '妹妹'}，要叫${a}。爸爸的手足是伯、叔、姑，媽媽的手足是舅、姨。` };
+  return { q: `看族譜。${KEY}${who}應該叫${x}什麼？`, a, w: others(r, ['伯父', '姑姑', '舅舅', '阿姨'], a), figure: k.figure, s: `${x}和${pa}是${dadSide ? k.gf : k.hf}的孩子，${pa}是${who}的${dadSide ? '爸爸' : '媽媽'}，所以${x}是${dadSide ? '爸爸' : '媽媽'}的${dadSide ? (k.auMan ? '哥哥' : '姊姊') : k.buMan ? '弟弟' : '妹妹'}，要叫${a}。爸爸的手足是伯、叔、姑，媽媽的手足是舅、姨。` };
 };
 const cousin: Make = (r) => {
   const k = kin(r), dadSide = r.n(0, 1) === 1, x = dadSide ? k.ca : k.cb, man = dadSide ? k.caMan : k.cbMan, pa = dadSide ? k.au : k.bu, line = dadSide && k.auMan ? '堂' : '表', who = r.of([k.I, k.sb]), old = r.n(0, 1) === 1, say = (l: string, m: boolean, o: boolean) => `${l}${m ? (o ? '哥' : '弟') : o ? '姊' : '妹'}`;

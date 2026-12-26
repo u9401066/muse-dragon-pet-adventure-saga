@@ -47,8 +47,11 @@ const slope: Make = (r) => {
 const RAINS = ['夏天多雨，冬天乾燥', '冬天多雨，夏天乾燥', '每個月都多雨', '每個月都很乾燥'];
 /** 氣溫照四季起伏，south 是南半球；kind 是雨下在什麼時候 */
 const weather = (r: Rng, kind: number, south: boolean) => { const mid = r.n(16, 24), swing = r.n(5, 11), t = Array.from({ length: 12 }, (_, m) => Math.round(mid - swing * Math.cos((m * Math.PI) / 6)) + (m === 6 ? 2 : m === 0 ? -2 : 0)), wave = Array.from({ length: 12 }, (_, m) => (1 - Math.cos((m * Math.PI) / 6)) / 2), rain = wave.map((w) => Math.round([20 + w * 300, 20 + (1 - w) * 260, 200 + r.n(-3, 5) * 10, 10 + r.n(0, 3) * 5][kind]! / 10) * 10 + (kind < 2 ? r.n(0, 2) * 10 : 0)), turn = <T>(l: T[]) => (south ? [...l.slice(6), ...l.slice(0, 6)] : l); return { rain: turn(rain), temp: turn(t) }; };
+/** 往後移 n 個月 */
+const later = <T>(l: readonly T[], n: number): T[] => l.map((_, i) => l[(i - n + 12) % 12]!);
 const readClimate: Make = (r) => {
-  const c = weather(r, r.n(0, 1), r.n(0, 1) === 1), k = r.n(0, 2), v = k ? c.temp : c.rain, most = k !== 2, at = only(v, most), other = only(k ? c.rain : c.temp, most), word = ['雨量最多', '氣溫最高', '氣溫最低'][k]!, ok = at !== null && [...v].sort((a, b) => (most ? b - a : a - b))[1]!;
+  // 最高的月份不要每次都是 1 月或 7 月
+  const w = weather(r, r.n(0, 1), r.n(0, 1) === 1), c = { rain: later(w.rain, r.n(-2, 2)), temp: later(w.temp, r.n(0, 1)) }, k = r.n(0, 2), v = k ? c.temp : c.rain, most = k !== 2, at = only(v, most), other = only(k ? c.rain : c.temp, most), word = ['雨量最多', '氣溫最高', '氣溫最低'][k]!, ok = at !== null && [...v].sort((a, b) => (most ? b - a : a - b))[1]!;
   if (at === null || ok === false || Math.abs(ok - v[at]!) < (k ? 2 : 20)) return null;
   const say = (m: number) => `${m + 1} 月`;
   return { q: `這是某地的雨溫圖，長條是每月雨量，折線是每月平均氣溫。這裡哪一個月${word}？`, a: say(at), w: others(r, [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11], at, [(at + 6) % 12, ...(other === null ? [] : [other])]).map(say), figure: climate(c.rain, c.temp), s: `${k ? '氣溫要看折線' : '雨量要看長條'}，${most ? '最高' : '最低'}的地方在 ${at + 1} 月。${k ? '長條是雨量，刻度在左邊' : '折線是氣溫，刻度在右邊'}，不要看錯。` };
@@ -105,15 +108,16 @@ const eras: Make = (r) => {
 
 // ── 史料 ─────────────────────────────────
 
-const PAPERS = ['船長的日記', '老師編的課本', '港口的稅單', '孫子寫的家史', '後人演的戲', '守兵的家書', '學者的論文', '官府的公告', '旅人的遊記', '水手的名冊'];
+const PAPERS = ['船長的日記', '學校的課本', '港口的稅單', '後人的家史', '後人演的戲', '守兵的家書', '學者的論文', '官府的公告', '旅人的遊記', '水手的名冊'];
+/** 當時的人自己寫下的 */
+const THEN = ['船長的日記', '港口的稅單', '守兵的家書', '官府的公告', '旅人的遊記', '水手的名冊'];
 const firstHand: Make = (r) => {
   const year = r.n(1610, 1780), list = r.mix(PAPERS).slice(0, 4), live = r.n(0, 1) === 1, at = r.n(0, 3), hot = (i: number) => (i === at) === live, made = list.map((_, i) => (hot(i) ? year + r.n(0, 2) : year + r.n(60, 230))), who = list.map((_, i) => (hot(i) ? '人在現場' : '沒看過'));
-  const OK = ['船長的日記', '港口的稅單', '守兵的家書', '官府的公告', '旅人的遊記', '水手的名冊'];
-  if (list.some((n, i) => OK.includes(n) !== hot(i))) return null;
+  if (list.some((n, i) => THEN.includes(n) !== hot(i))) return null;
   return { q: `要研究 ${year} 年的港口大火，找到四份資料，如表。當時的人留下的叫一手史料，後人整理的叫二手史料。哪一份是${live ? '一手' : '二手'}史料？`, a: list[at]!, w: others(r, list, list[at]!), figure: table([['', '寫成的年份', '寫的人'], ...list.map((n, i) => [n, `${made[i]} 年`, who[i]!])]), s: `${list[at]}寫成於 ${made[at]} 年，${live ? '寫的人就在現場，是一手史料。其他三份都是幾十年以後的人寫的。' : `離大火已經 ${made[at]! - year} 年，寫的人沒有看過，是二手史料。其他三份都是當時的人留下的。`}` };
 };
 const support: Make = (r) => {
-  const names = r.mix(PAPERS.slice(0, 1).concat(PAPERS.slice(2, 4), PAPERS.slice(5, 6), PAPERS.slice(7))).slice(0, 4), n = r.n(20, 60), k = r.mix([0, 1, 2, 3]), odd = n + r.of([-1, 1]) * r.n(8, 15), say = (a: number, b: number) => [a, b].sort((x, y) => x - y).map((i) => FOUR[i]).join('和'), [src, copy, free, off] = k as [number, number, number, number];
+  const names = r.mix(THEN).slice(0, 4), n = r.n(20, 60), k = r.mix([0, 1, 2, 3]), odd = n + r.of([-1, 1]) * r.n(8, 15), say = (a: number, b: number) => [a, b].sort((x, y) => x - y).map((i) => FOUR[i]).join('和'), [src, copy, free, off] = k as [number, number, number, number];
   const from = FOUR.map((_, i) => (i === copy ? `抄${FOUR[src]}的` : '自己數的')), count = FOUR.map((_, i) => (i === off ? odd : n)), right = say(src, free);
   return { q: '四份資料都記了某年沉船的數目，如表。兩份資料要各自寫成、說法又相同，才能互相證明。哪兩份最能互相證明？', a: right, w: [say(src, copy), say(src, off), say(copy, off), say(free, off)], figure: table([['', '資料', '數目的來源', '沉船'], ...FOUR.map((f, i) => [f, names[i]!, from[i]!, `${count[i]} 艘`])]), s: `${right}都說 ${n} 艘，又是各自數的，可以互相證明。${FOUR[copy]}是抄${FOUR[src]}的，兩份其實只算一份；${FOUR[off]}說 ${odd} 艘，和別人不合。` };
 };

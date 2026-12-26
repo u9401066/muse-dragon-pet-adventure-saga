@@ -3,6 +3,7 @@ import { questZones, roadTales } from '../content/catalog.ts';
 import type { Pack } from '../content/pack.ts';
 import type { SaveData } from '../save/types.ts';
 import { levelAt, shares } from '../engine/reach.ts';
+import { again } from '../../assets/runtime/steady.ts';
 import { addPack, zones } from './content.ts';
 
 type Source = (id: string) => Promise<Pack>;
@@ -11,7 +12,7 @@ let source: Source | null = null;
 export const packsFrom = (s: Source | null, tools: (() => Promise<void>) | null = null): void => { source = s; kit = tools; ready = null; jobs.clear(); };
 /** 出題程式另外一包，有題庫的時候才需要 */
 let kit: (() => Promise<void>) | null = null, ready: Promise<void> | null = null;
-const makers = (): Promise<void> => (ready ??= kit!().catch((e: unknown) => { ready = null; throw e; }));
+const makers = (): Promise<void> => (ready ??= again(kit!).catch((e: unknown) => { ready = null; throw e; }));
 
 const jobs = new Map<string, Promise<void>>();
 const one = (id: string): Promise<void> => {
@@ -34,7 +35,7 @@ export const zonePacks = (id: string): string[] => { const z = zones.find((e) =>
 /** 翻開一本存檔前要有的：自己年級、走過的地區、錯題本裡的題目 */
 export function savePacks({ player, progress }: SaveData): string[] {
   const been = [...zones.filter((z) => progress.story[z.story]).map((z) => z.id), ...questZones.filter((q) => progress.story[q.id]).map((q) => q.zone), ...(player.mapPos ? [player.mapPos.zone] : [])];
-  const grades = [player.grade, ...nearGrades(progress), ...[...progress.wrongBook, ...Object.keys(progress.review)].flatMap((id) => { const g = /(?:-g|^r|^e|^read-[res])(\d)-/.exec(id)?.[1]; return g ? [Number(g)] : []; })];
+  const grades = [player.grade, ...nearGrades(progress), ...[...progress.wrongBook, ...Object.keys(progress.review)].flatMap((id) => { const g = /(?:-g|^r|^e|^read-[res])([3-7])-/.exec(id)?.[1]; return g ? [Number(g)] : []; })]; // 序章的題是 g0，隨長明城下載，沒有自己的題庫
   const roads = roadTales.filter((t) => progress.story[t.id]).map((t) => roadPack(t.region));
   return [...new Set([...grades.map(bankOf), ...been.flatMap(zonePacks), ...roads])];
 }

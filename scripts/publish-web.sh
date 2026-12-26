@@ -9,6 +9,11 @@ version=$(sed -n 's/.*"version": "\(.*\)".*/\1/p' package.json); from=$(git rev-
 git fetch -q origin gh-pages 2>/dev/null && parent=$(git rev-parse FETCH_HEAD) || parent=''
 index=$(mktemp -u); export GIT_INDEX_FILE="$index"
 git --work-tree=dist/web add -A -f .
+# 上一版的程式檔多留一版：網頁還開著的人，才拿得到還沒下載的那一半
+if [ -n "$parent" ]; then
+  last=$(git show "$parent:index.html" | grep -oE '(game|part)-[a-z0-9]+\.(js|css)' || true); parts=$(git show "$parent:game-$(echo "$last" | sed -n 's/^game-\(.*\.js\)$/\1/p' | head -1)" | grep -oE 'part-[a-z0-9]+\.js' | sort -u || true)
+  for f in $last $parts; do blob=$(git rev-parse -q --verify "$parent:$f") && git update-index --add --cacheinfo "100644,$blob,$f" || true; done
+fi
 tree=$(git write-tree); rm -f "$index"; unset GIT_INDEX_FILE
 commit=$(printf '網站版：%s（來自 %s）\n\n%s\n' "$version" "$from" "${TRAILER:-}" | git commit-tree "$tree" ${parent:+-p "$parent"})
 git push origin "$commit:refs/heads/gh-pages"
