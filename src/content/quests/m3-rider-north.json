@@ -10,7 +10,7 @@
   "giver": "湯瑪",
   "note": "湯瑪想再寫信給葛蘭大人，寫了七遍都停在第一行。信使今天就要出發，他想請你們快去橋頭，請信使等一等。",
   "needs": [
-    "done:m3-growing-granary"
+    "done:m3-rope-count"
   ],
   "cast": {
     "messenger": "莉芙",
