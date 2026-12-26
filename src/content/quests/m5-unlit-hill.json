@@ -224,7 +224,7 @@
       "type": "line",
       "speaker": "nisha",
       "text": "托維！昨天晚上打那麼大的雷，妳一個人在這裡，有沒有受傷？",
-      "en": "Tovi! Are you all right? Did you get hurt last night?",
+      "en": "Tovi! There was so much thunder last night, and you were here alone. Are you hurt?",
       "next": "a05"
     },
     "a05": {
@@ -479,8 +479,8 @@
     "b10": {
       "type": "line",
       "speaker": "woman",
-      "text": "星塔那麼高，又有人整夜不睡看著天。塔頂的燈火沒有亮，一定有他們的道理。……我一直是這麼想的，所以我也不點。",
-      "en": "The tower is so high, and someone is awake there all night. If there is no fire, there must be a reason. That is what I always thought.",
+      "text": "星塔那麼高，又有人整夜不睡看著天。他們沒有點火，一定有他們的道理。我一直是這麼想的，所以我們山頭的燈火，從來不敢比塔先亮。",
+      "en": "The tower is so high, and someone is awake there all night. If there is no fire, there must be a reason. That is what I always thought. So our fire never came first.",
       "listen": "reason",
       "next": "c01"
     },
@@ -749,7 +749,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "sad",
-      "text": "看見火，他們就會知道暴風要來，先把船拉上岸……再去叫醒隔壁的人。",
+      "text": "看見火，他們就知道暴風要來，會先把船拉上岸，再去叫醒隔壁的人。",
       "en": "When they see the fire, they will pull their boats up first. Then they will wake up the people next door.",
       "listen": "boats",
       "next": "d10"
@@ -970,8 +970,8 @@
     "h02": {
       "type": "line",
       "speaker": "copyist",
-      "text": "糟了。星塔的天氣籤十天送一次，照日子算，送籤的人今天傍晚就會走到這裡。他還在路上。",
-      "en": "New weather notes come every ten days. The man with the notes should be here this evening.",
+      "text": "糟了！星塔的天氣籤十天送一次，照日子算，送籤的人今天傍晚就會走到這裡。他現在一定還在路上。",
+      "en": "Oh no! New weather notes come every ten days. The man with the notes should be here this evening. He must be on the road now.",
       "next": "h03"
     },
     "h03": {
