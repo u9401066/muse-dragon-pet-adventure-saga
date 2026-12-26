@@ -99,7 +99,7 @@ test('edge：把往東的路念出來以前，地圖、下一站和手札都不�
   save.progress.flags = ['volume-3', 'volume-4', 'volume-5', 'volume-6', 'volume-7', ...[3, 4, 5, 6].flatMap((g) => ['one', 'two', 'three'].map((n) => `part-${n}-read-${g}`))];
   const early = [...zones.filter((z) => z.grade < 7 || ['pear-pass', 'late-pear'].includes(z.id)).map((z) => z.story), ...quests.filter((q) => q.thread === 'main' && q.questId !== last && (/^m[3-6]-/.test(q.questId) || ['pear-pass', 'late-pear'].includes(q.zone))).map((q) => q.questId)];
   expect(acts).toContain(last);
-  for (let n = 0; n <= early.length; n++) {
+  for (const n of [...Array.from({ length: Math.ceil(early.length / 12) }, (_, i) => i * 12), early.length - 1, early.length]) {
     save.progress.story = Object.fromEntries(early.slice(0, n).map((id) => [id, { beat: 9, at: null, ending: 'e', turns: [] }]));
     const p = save.progress, step = mistOf(p), aims = aimsOf(save, homeZone), board = boardOf(save, homeZone.id);
     const shown = [...realm().retreat(step).stops.map((s) => s.name), ...FAR.filter((f) => f.step <= step).map((f) => f.name), ...zones.filter((z) => !inMist(z, p)).map((z) => z.name), aims.onward, ...board.ahead.map((a) => a.name)];

@@ -85,7 +85,7 @@
       "objects": [
         {"id": "gate-book", "kind": "clue", "sprite": "ledger", "name": "守關的簿子", "at": [2, 2], "talk": ["最後一頁寫著四一五年一月二十日。前面每天都有人進出，那天只寫了「早，無事」和「夜裡關門」，沒有寫是誰關的。", "翻到下一頁，全是空白。守關的人第二天就不用再寫了。"]},
         {"id": "key-hooks", "kind": "clue", "sprite": "shelf", "name": "掛鑰匙的木架", "at": [8, 2], "talk": ["架上有五個釘子，四個是空的。剩下那個掛著一條舊皮繩，和羅德鑰匙上那一條一樣。"]},
-        {"id": "gate-window", "kind": "clue", "sprite": "stone-wall", "name": "朝東的窗臺", "at": [5, 2], "size": [2, 1], "talk": ["窗臺上有五個手肘磨出來的凹痕，一個高，四個矮。高的那個磨得最深。"]},
+        {"id": "gate-window", "kind": "clue", "sprite": "stone-wall", "name": "朝東的窗臺", "at": [5, 2], "size": [2, 1], "talk": ["窗臺上有五個手肘磨出來的凹痕，一個高，四個矮。高的那個磨得最深。", "窗臺邊上有一道滑滑的溝，是繩子磨出來的。從這裡垂下去，就是門外的石板路。"]},
         {"id": "gate-bed", "kind": "clue", "sprite": "bed", "name": "守關人的床", "at": [1, 4], "size": [1, 2], "talk": ["毯子疊得方方正正，壓在上面的灰塵也方方正正。"]},
         {"id": "gate-candle", "kind": "clue", "sprite": "candles", "name": "燭臺", "at": [9, 4], "talk": ["蠟燭只燒了一小截。那天晚上，好像沒有人記得要點它。"]}
       ]

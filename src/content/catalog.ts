@@ -184,7 +184,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m7-half-name","zone":"late-pear","title":"康拉寫下半個名字"},
   {"id":"m7-little-boats","zone":"late-pear","title":"小船名冊對上了門"},
   {"id":"m7-read-the-road","zone":"late-pear","title":"五百個名字寫到天亮"},
-  {"id":"m7-wrote-alone","zone":"late-pear","title":"一夜寫完二十個名字"},
+  {"id":"m7-wrote-alone","zone":"late-pear","title":"一夜寫完二十一個名字"},
   {"id":"q3-afraid-of-dark","zone":"crossroads-inn"},
   {"id":"q3-ahoy-downstream","zone":"millstone"},
   {"id":"q3-always-east","zone":"crossroads-inn","title":"老客人的椅子"},

@@ -121,6 +121,46 @@
       "speaker": "conrad",
       "text": "那塊牌子後來改了，現在有兩個標點。……我、我叫康拉。書塔派我來的，只要簽個名就好，不會打擾你們很久。",
       "en": "They have fixed that sign. It has two marks now. I'm Conrad. The book tower sent me. I only need you to sign something. It won't take long.",
+      "next": "a04a"
+    },
+    "a04a": {
+      "type": "narration",
+      "text": "康拉。有窗的那間房間，牆上最早的那個名字，就是康拉。春天你一扇門一扇門去敲，十一個人找到了十個，在岔路旅店只跟他差兩天。",
+      "en": "Conrad. That is the oldest of the eleven names on the wall. Last spring you knocked on ten doors and found ten people. You missed him by two days.",
+      "next": "a04b"
+    },
+    "a04b": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "第十一個！是你！我們什麼都問完了，就只剩你！",
+      "en": "Number eleven! It's you! We asked everybody else, and you were the only one left!",
+      "next": "a04c"
+    },
+    "a04c": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "哈洛先生跟我說過。……你們問別人什麼，就問我什麼，沒關係。",
+      "en": "Mr. Harlow told me about that. Ask me what you asked the others. I don't mind.",
+      "next": "a04d"
+    },
+    "a04d": {
+      "type": "narration",
+      "text": "你就問了：你是哪一天開始看不見淡掉的字？他想了想，把手帕摺成四方形，說他不知道是哪一天，只知道比別人早。",
+      "en": "So you ask him: when did you stop seeing the faded words? He folds his handkerchief into a square. He doesn't know the day, he says. Only that it was early.",
+      "next": "a04e"
+    },
+    "a04e": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "他們是一天一天不問的。我、我進去的第一天，就有一句話沒有問出口。吞過一次，後來的就都很好吞。",
+      "en": "The others stopped asking little by little. I had a question on my very first day, and I swallowed it. After that, the rest went down easily.",
+      "next": "a04f"
+    },
+    "a04f": {
+      "type": "narration",
+      "text": "你等他說是哪一句。他看看巴特的鍋子，說湯好香。你翻到本子前面，把牆上最後一個名字也圈起來，在旁邊寫：有一句，還沒說。",
+      "en": "You wait for him to say what the question was. He looks at the pot and says the soup smells good. You circle the last name in your book and write: one thing not told yet.",
       "next": "a05"
     },
     "a05": {
@@ -450,8 +490,8 @@
     "b04": {
       "type": "line",
       "speaker": "conrad",
-      "text": "老師每天晚上核對兩百個名字，對完以後，就把這張拿出來看。那天他看著看著睡著了，頭壓在手臂上，紙就在他手指旁邊。我去幫他蓋毯子，就、就拿走了。",
-      "en": "Every night, my teacher checks two hundred names. Then he takes this out and looks at it. One night he fell asleep over it. I came to put a blanket on him, and I... I took it.",
+      "text": "名冊對完最後一頁那天，老師念名字念到半夜，念完又把這張拿出來看。他看著看著睡著了，頭壓在手臂上。我去幫他蓋毯子，就、就拿走了。",
+      "en": "The night we finished the last page, he took this out again and fell asleep over it, with his head on his arm. I went to put a blanket on him, and I took it.",
       "next": "b05"
     },
     "b05": {
@@ -598,8 +638,8 @@
     },
     "b13a": {
       "type": "narration",
-      "text": "芬恩借了你的筆，在桌角算數。一個晚上兩百個，九千一百二十個，要對四十六個晚上，一天也沒有休息。他算完吹了一聲口哨，說他爸爸的帳本，半年也對不完一頁。",
-      "en": "Finn borrows your pen and does the math. Two hundred names a night, nine thousand one hundred and twenty names. That's forty-six nights. He whistles.",
+      "text": "芬恩借了你的筆，在桌角算數。一個晚上兩百個，四十五個晚上是九千，還剩一百二十個，要再加一個晚上。他吹了一聲口哨，說四十六個晚上，一天也沒有休息。",
+      "en": "Finn borrows your pen. Two hundred names a night, for forty-five nights, is nine thousand. The last hundred and twenty take one more night. He whistles.",
       "next": "b13b"
     },
     "b13b": {
@@ -663,7 +703,7 @@
     "t01": {
       "type": "tale",
       "title": "山上的老奶奶寫進新書裡",
-      "text": "你是康拉。八月底，老師把四十個人叫到抄寫廳，說從今天起，大家不抄書了。\n\n「書上有什麼，書就在那裡，不會跑。」他說，「人會。去把每一個活著的人，寫下來。」\n\n你被派到北邊的山裡。老師給你一本空的冊子、六枝筆，還有一張手畫的圖。圖上有一個小小的圓圈，旁邊寫著「好像還有一戶」。\n\n你走了三天，鞋底走破了一個洞，用樹皮墊著。沿路看到的房子都是空的，灶裡長了草，你在冊子上一間一間記：無人，無人，無人。你心裡想，那個圓圈大概也是畫錯的。第三天下午起霧，你以為走錯了，就聽見有人在罵雞。\n\n那裡真的有一戶。屋頂壓著石頭，門口三隻雞，一個老奶奶，背彎得很低，要歪著頭才看得到你的臉。她問你是不是收柴的。你說你是書塔來的，來抄名字。\n\n「抄誰的名字？」\n\n「您的。」\n\n她笑了，笑得一直咳嗽。她說她六十年沒有下過山了，抄她的名字要做什麼。你照老師教的回答：「新書裡，活著的人都要在。」\n\n她沒有說話，進屋去煮了一鍋芋頭。你坐在門檻上等，等她吃飽。她把最大的那顆挑給你，說你太瘦，書塔是不是不給人吃飯。吃完，你打開冊子，把墨磨好，問她：「請問您叫什麼名字？」\n\n老奶奶張開嘴，又閉上了。\n\n她想了很久。她說，丈夫在的時候，叫她「欸」。兒子叫她「媽」，兒子到平地去以後，就沒有人叫她了。雞不會叫。她說你等一下，走到後面去，你聽見她在翻箱子，翻了好久，拿出一件小孩子的肚兜，紅色都褪成粉的了。上面繡著三個字，是她媽媽繡的。\n\n她不識字。她把肚兜拿給你，手在抖，問你：「你幫我看看，上面寫什麼？」\n\n你念給她聽了。\n\n「芋蘭香。」\n\n「再念一次。」她抓著門框，怕自己站不穩。\n\n你念了。你念了三次，她才跟著念，念得很小聲，好像在試一雙放了很久的鞋子，不知道還穿不穿得下。後來她自己念了一次，又念一次，站在門口，對著霧，大聲地念。三隻雞都嚇跑了。\n\n然後她就哭了。你不知道該怎麼辦，你只會寫字，你就把那三個字寫下來，寫你這輩子最好的字，一筆也不敢歪。你把冊子轉過去給她看，雖然她看不懂。她伸出一根手指，隔著一點點距離，沿著每一筆慢慢地畫，沒有碰到，怕弄髒。\n\n「我在書裡面了？」她問。\n\n「您在書裡面了。」你說。\n\n下山的時候，她站在門口送你，送到你走進霧裡，還聽得見她在念。\n\n那天晚上你把這件事告訴老師。他本來在核對名字，他把筆放下來，聽完，站起來走到窗邊，站了好一會兒。他說：「康拉，就算這一整年，我們只抄到她一個人，也值得。」\n\n後來的每一天，都有人像你這樣回來。鞋子破的，被狗咬的，掉進河裡、把冊子舉在頭上走上岸的。四十六天，你們抄了九千一百二十個人。老師一個人核對，一個晚上對兩百個，對到眼睛紅紅的。有一個名字，他覺得少了一點，就派人走兩天的路回去問。那個人真的走了兩天，回來說，是少了一點，那一家的人請他吃了一頓飯。\n\n老師對完最後一頁那天晚上，叫廚房煮了甜湯，四十個人一人一碗。他自己沒有喝，他把那九千一百二十個名字，從第一個開始，又小聲地念了一遍，念到天快亮。你端著湯站在門外聽，聽到「芋蘭香」，你就笑了。\n\n沒有一個錯字。你每次想到那本書，都覺得自己做的是一件很好的事。",
+      "text": "你是康拉。八月三十一日，老師在長明塔前面說完話，馬車走到城外就停下來。天黑了，他把四十個人叫到車子旁邊，說從今天起，書他一個人抄，你們不抄書了。\n\n「書上有什麼，書就在那裡，不會跑。」他說，「人會。去把每一個活著的人，寫下來。」\n\n他說，今天廣場上有一位老先生，太太的名字每天晚上要念十次，才敢睡覺。這種人，全國不知道還有多少。他等不到大家都走來找他，所以要你們去。當天晚上你們就開始了，從還沒有回家的那些人問起。你們舉著燈寫，他坐在車輪旁邊，一個一個核對，第一個晚上就對了兩百個。\n\n第二天，四十個人往四十個方向走。每人一天只要寫五個，寫好的紙，沿路交給送信的馬。\n\n你被派到北邊的山裡。老師給你一本空的冊子、六枝筆，還有一張手畫的圖。圖上有一個小小的圓圈，旁邊寫著「好像還有一戶」。\n\n你走了三天，鞋底走破了一個洞，用樹皮墊著。沿路看到的房子都是空的，灶裡長了草，你在冊子上一間一間記：無人，無人，無人。你心裡想，那個圓圈大概也是畫錯的。第三天下午起霧，你以為走錯了，就聽見有人在罵雞。\n\n那裡真的有一戶。屋頂壓著石頭，門口三隻雞，一個老奶奶，背彎得很低，要歪著頭才看得到你的臉。她問你是不是收柴的。你說你是書塔來的，來抄名字。\n\n「抄誰的名字？」\n\n「您的。」\n\n她笑了，笑得一直咳嗽。她說她六十年沒有下過山了，抄她的名字要做什麼。你照老師教的回答：「新書裡，活著的人都要在。」\n\n她沒有說話，進屋去煮了一鍋芋頭。你坐在門檻上等，等她吃飽。她把最大的那顆挑給你，說你太瘦，書塔是不是不給人吃飯。吃完，你打開冊子，把墨磨好，問她：「請問您叫什麼名字？」\n\n老奶奶張開嘴，又閉上了。\n\n她想了很久。她說，丈夫在的時候，叫她「欸」。兒子叫她「媽」，兒子到平地去以後，就沒有人叫她了。雞不會叫。她說你等一下，走到後面去，你聽見她在翻箱子，翻了好久，拿出一件小孩子的肚兜，紅色都褪成粉的了。上面繡著三個字，是她媽媽繡的。\n\n她不識字。她把肚兜拿給你，手在抖，問你：「你幫我看看，上面寫什麼？」\n\n你念給她聽了。\n\n「芋蘭香。」\n\n「再念一次。」她抓著門框，怕自己站不穩。\n\n你念了。你念了三次，她才跟著念，念得很小聲，好像在試一雙放了很久的鞋子，不知道還穿不穿得下。後來她自己念了一次，又念一次，站在門口，對著霧，大聲地念。三隻雞都嚇跑了。\n\n然後她就哭了。你不知道該怎麼辦，你只會寫字，你就把那三個字寫下來，寫你這輩子最好的字，一筆也不敢歪。你把冊子轉過去給她看，雖然她看不懂。她伸出一根手指，隔著一點點距離，沿著每一筆慢慢地畫，沒有碰到，怕弄髒。\n\n「我在書裡面了？」她問。\n\n「您在書裡面了。」你說。\n\n下山的時候，她站在門口送你，送到你走進霧裡，還聽得見她在念。\n\n那個月底你回書塔拿紙，把這件事告訴老師。他本來在核對名字，他把筆放下來，聽完，站起來走到窗邊，站了好一會兒。他說：「康拉，就算這一整年，我們只抄到她一個人，也值得。」\n\n後來的每一天，都有人像你這樣回來。鞋子破的，被狗咬的，掉進河裡、把冊子舉在頭上走上岸的。四十六天，你們抄了九千一百二十個人。老師一個人核對，白天抄他的書，晚上對兩百個名字，對到眼睛紅紅的。有一個名字，他覺得少了一點，就派人走兩天的路回去問。那個人真的走了兩天，回來說，是少了一點，那一家的人請他吃了一頓飯。\n\n十月十五日晚上，老師對完最後一頁，叫廚房煮了甜湯，四十個人一人一碗。他自己沒有喝，他把那九千一百二十個名字，從第一個開始，又小聲地念了一遍，念到半夜。你端著湯站在門外聽，聽到「芋蘭香」，你就笑了。\n\n沒有一個錯字。你每次想到那本書，都覺得自己做的是一件很好的事。",
       "glossary": [
         {
           "word": "肚兜",
@@ -696,6 +736,81 @@
       "speaker": "conrad",
       "text": "剩下的，是問不到的。有的全家只剩一個人，他也想不起別人叫什麼。老師說，新書裡一個錯字也不能有。寫一半，就是寫錯。",
       "en": "Those are the ones nobody could tell us. My teacher says there can't be one mistake in the new book. Half a name is a mistake.",
+      "next": "c07a"
+    },
+    "c07a": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "「從缺」這兩個字，是誰先想出來的？",
+      "en": "Who was the first to write \"left blank\"?",
+      "next": "c07b"
+    },
+    "c07b": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "老師，三十二年前。核桃鎮喝錯藥的事，你們都聽過了。後面還有一段，書塔的人才知道。",
+      "en": "My teacher, thirty-two years ago. You all know about Walnut Town and the wrong medicine. But something happened after that, and only we know it.",
+      "next": "c07c"
+    },
+    "c07c": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "那年他把全國的藥方收回來，一張一張核對。有一張破了一角，看不清楚是一匙，還是別的。旁邊的人都說，一定是一匙，寫下去就好了。",
+      "en": "That year he checked every medicine paper in the country. One had a torn corner. Was it \"one spoon,\" or something else? Everyone said, \"One spoon. Just write it.\"",
+      "next": "c07d"
+    },
+    "c07d": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "老師不肯猜。他在那一格寫了「從缺，待問」，派人騎馬去問開藥的老奶奶。她說，是一滴。……一匙，會死人的。",
+      "en": "He would not guess. He wrote, \"Left blank. To be asked,\" and sent a rider to the old woman who made it. \"One drop,\" she said. A spoonful would have killed people.",
+      "next": "c07e"
+    },
+    "c07e": {
+      "type": "narration",
+      "text": "喝茶的人把杯子放下來。你也沒有話說。空著那一格的人，救了一個鎮，那個鎮的人自己都不知道。",
+      "en": "The man puts down his cup. You have nothing to say, either. That empty space saved a whole town, and the town never even knew.",
+      "next": "c07f"
+    },
+    "c07f": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "等一下。你剛剛說的是「從缺，待問」。單子上只有「從缺」。後面那兩個字呢？",
+      "en": "Wait. You said, \"Left blank, to be asked.\" But your paper only says \"left blank.\" Where did the rest go?",
+      "next": "c07g"
+    },
+    "c07g": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "……後來要問的太多了。各地的簿子都送進來，同一個人，三本寫成三種。待問的堆滿三個櫃子，派出去的人，一年問不完一層。",
+      "en": "Later there was too much to ask. Books came in from everywhere, and one man had three different names in three books. The questions filled three whole cupboards.",
+      "next": "c07h"
+    },
+    "c07h": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "問到了，那些人也老了，答得一次比一次少。老師說，寫了「待問」又沒有去問，就是騙人。那一年，他把後面兩個字拿掉了。",
+      "en": "And the people were getting old. They could answer less each time. He said that if we wrote \"to be asked\" and never asked, it was a lie. So he took those words away.",
+      "next": "c07i"
+    },
+    "c07i": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "再後來，他寫錯過一句很要緊的話。是哪一句，他沒有跟我們說。他只說，猜錯一個字，有人躺十天；寫錯一句，會有很多人一夜就不見。空著，至少不害人。",
+      "en": "Then one day he wrote one very important sentence wrong. He never told us which one. He only said, \"An empty space, at least, hurts nobody.\"",
+      "next": "c07j"
+    },
+    "c07j": {
+      "type": "narration",
+      "text": "你知道是哪一句。你看看希爾薇，她也正在看你。桌子旁邊坐著的，有好幾個就是那個晚上不見的人的家人，你把杯子握緊，先沒有說。",
+      "en": "You know which sentence it was. You look at Sylvie, and she is looking at you. There are people from this village at the table. You hold your cup tightly and say nothing yet.",
+      "next": "c07k"
+    },
+    "c07k": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "所以我覺得他有道理。……我寧可少寫一個人，也不要把他寫成別人。",
+      "en": "So I think he is right. I would rather leave someone out than turn him into somebody else.",
       "next": "x1"
     },
     "x1": {
@@ -770,7 +885,7 @@
     "t02": {
       "type": "tale",
       "title": "第十一張單子",
-      "text": "你是康拉。九月，你走到第十一戶。\n\n那是河邊的一間矮房子，門口種著蔥，種得一排一排的。一個老伯伯在家，他說你來得正好，豆子剛煮軟。你說你不餓，他就說那你坐著看我吃，你只好也吃了一碗。\n\n他擺了三個碗。你一個，他一個，還有一個放在靠窗的位子，裡面也盛了飯，上面蓋一片醃蘿蔔。你以為還有人要來，等了好久，沒有人來。他看你一直在看那個碗，就說，吃飯嘛，總要擺著，涼了我再吃掉，沒有浪費。\n\n吃完，你把冊子拿出來。\n\n他的名字很清楚，他自己會寫，寫得還不錯。你很高興，你問他：「家裡還有誰？」\n\n「我太太。」他說。\n\n「她叫什麼名字？」\n\n老伯伯看著靠窗的那個碗。「你等一下，」他說，「我想一下，我昨天還知道。」\n\n他想了整個下午。他跟你說，她笑的時候會發出豬的聲音，她自己很討厭，都用手摀住。她怕打雷。她切蘿蔔切得好厚，講也講不聽，後來他就習慣吃厚的了。這些蔥是她種的，她說蔥要種直的，看起來才像有人住。下雨天她會把椅子搬到門口，腳伸出去淋雨，說這樣洗腳不用燒水，他每次都罵她，罵完也搬一張椅子坐過去。她走了六年。村子裡本來有別人認得她，後來搬的搬，走的走，只剩他一個。\n\n「她叫……」他一直說，「她叫……」\n\n你一個字一個字念給他聽，幫他試。阿蘭？秀英？桂花？他每一個都很認真地想，念一遍，再搖頭，還跟你說謝謝。你拿著筆等。你的冊子上，一戶有五格：名字，年紀，做什麼的，住哪裡，寫的人是誰。沒有一格可以寫豬的聲音，也沒有一格可以寫蘿蔔。\n\n天快黑了，你還要走十公里，去下一戶。\n\n你從背包裡拿出單子，照老師教的，念給他聽。你念得很慢，很清楚。念到「准予從缺」，他問你那是什麼意思。你說，就是這一格可以空著，沒有關係。\n\n「簽了以後，還會有人來問嗎？」\n\n「不會再打擾您了。」你說。你是真的想讓他放心。別戶的人聽到這一句，都會鬆一口氣，跟你說太好了，說你這個年輕人很有禮貌。\n\n「喔。」他說。\n\n他拿起筆，手有一點抖。他簽了自己的名字，然後從口袋裡拿出一條手帕，把你的筆尖擦乾淨，一點墨水也沒有留下，才還給你。\n\n你走到蔥田旁邊，回頭看。他站在門口送你。他後面，靠窗的那個碗還在桌子上。\n\n他沒有揮手。你想，他大概沒有看見你在揮。\n\n那天晚上你在路邊的草堆裡睡，一直睡不著。你想，我哪裡做錯了嗎？你從頭想到尾，每一步都照著規定。你吃了他的豆子，等他吃完，念給他聽，沒有騙他一個字。\n\n後來你又送了三十二張。每一張，你都把筆自己擦乾淨，不讓他們擦。\n\n十月中，你回到書塔。那天半夜，你去幫老師蓋毯子。他趴在桌上睡著了，手指旁邊放著一張舊紙，二十五行，沒有一行是寫完的。有一行寫著，狗瘸了一條腿。有一行寫著，鞋帶是紅的。\n\n你站在那裡，把它從頭看到尾，又從尾看到頭。\n\n老師說，寫一半，就是寫錯。\n\n他自己卻把這一張，看了十五年。紙的四個角都磨圓了，摺的地方補過三次，補得比哪一本書都仔細。\n\n你想起蘿蔔。你想起來的時候，紙已經在你的手上了。",
+      "text": "你是康拉。九月，你走到第十一戶。\n\n那是河邊的一間矮房子，門口種著蔥，種得一排一排的。一個老伯伯在家，他說你來得正好，豆子剛煮軟。你說你不餓，他就說那你坐著看我吃，你只好也吃了一碗。\n\n他擺了三個碗。你一個，他一個，還有一個放在靠窗的位子，裡面也盛了飯，上面蓋一片醃蘿蔔。你以為還有人要來，等了好久，沒有人來。他看你一直在看那個碗，就說，吃飯嘛，總要擺著，涼了我再吃掉，沒有浪費。\n\n吃完，你把冊子拿出來。\n\n他的名字很清楚，他自己會寫，寫得還不錯。你很高興，你問他：「家裡還有誰？」\n\n「我太太。」他說。\n\n「她叫什麼名字？」\n\n老伯伯看著靠窗的那個碗。「你等一下，」他說，「我想一下，我昨天還知道。」\n\n他想了整個下午。他跟你說，她笑的時候會發出豬的聲音，她自己很討厭，都用手摀住。她怕打雷。她切蘿蔔切得好厚，講也講不聽，後來他就習慣吃厚的了。這些蔥是她種的，她說蔥要種直的，看起來才像有人住。下雨天她會把椅子搬到門口，腳伸出去淋雨，說這樣洗腳不用燒水，他每次都罵她，罵完也搬一張椅子坐過去。她走了六年。村子裡本來有別人認得她，後來搬的搬，走的走，只剩他一個。\n\n「她叫……」他一直說，「她叫……」\n\n你一個字一個字念給他聽，幫他試。阿蘭？秀英？桂花？他每一個都很認真地想，念一遍，再搖頭，還跟你說謝謝。你拿著筆等。你的冊子上，一戶有五格：名字，年紀，做什麼的，住哪裡，寫的人是誰。沒有一格可以寫豬的聲音，也沒有一格可以寫蘿蔔。\n\n天快黑了，你還要走十公里，去下一戶。\n\n你從背包裡拿出單子，照老師教的，念給他聽。你念得很慢，很清楚。念到「准予從缺」，他問你那是什麼意思。你說，就是這一格可以空著，沒有關係。\n\n「簽了以後，還會有人來問嗎？」\n\n「不會再打擾您了。」你說。你是真的想讓他放心。別戶的人聽到這一句，都會鬆一口氣，跟你說太好了，說你這個年輕人很有禮貌。\n\n「喔。」他說。\n\n他拿起筆，手有一點抖。他簽了自己的名字，然後從口袋裡拿出一條手帕，把你的筆尖擦乾淨，一點墨水也沒有留下，才還給你。\n\n你走到蔥田旁邊，回頭看。他站在門口送你。他後面，靠窗的那個碗還在桌子上。\n\n他沒有揮手。你想，他大概沒有看見你在揮。\n\n那天晚上你在路邊的草堆裡睡，一直睡不著。你想，我哪裡做錯了嗎？你從頭想到尾，每一步都照著規定。你吃了他的豆子，等他吃完，念給他聽，沒有騙他一個字。\n\n後來你又送了三十二張。每一張，你都把筆自己擦乾淨，不讓他們擦。\n\n十月十五日，你把四十三張單子交給老師。你以為他會放進抽屜，他沒有。他一張一張拿起來看，看是哪一個村，哪一戶，門口有沒有種東西。看到第十一張，他問你，問過幾次？你說，問了一個下午。他點點頭，把單子放下去，用手掌壓平，很小聲地說：「對不起。」他是對著單子說的。然後他說，東邊那扇門打開了，裡面還有一個村子，要有人去，路很遠，也不知道走不走得到。他還沒有說完，你的手自己舉起來了。\n\n那天半夜，你去幫他蓋毯子。甜湯放在旁邊，一口也沒有喝。他趴在桌上睡著了，手指旁邊放著一張舊紙，二十五行，沒有一行是寫完的。有一行寫著，狗瘸了一條腿。有一行寫著，鞋帶是紅的。\n\n你站在那裡，把它從頭看到尾，又從尾看到頭。\n\n老師說，寫一半，就是寫錯。\n\n他自己卻把這一張，看了十五年。紙的四個角都磨圓了，摺的地方補過三次，補得比哪一本書都仔細。\n\n你想起蘿蔔。你想起來的時候，紙已經在你的手上了。",
       "next": "c11a"
     },
     "c11a": {
@@ -833,7 +948,7 @@
     "c18": {
       "type": "line",
       "speaker": "conrad",
-      "text": "（沒有看你）你早上問我的那句話，我、我沒有回答。我不是沒有聽見。",
+      "text": "（沒有看你）你在坡下問我的那句話，我、我沒有回答。我不是沒有聽見。",
       "en": "(not looking at you) You asked me something this morning, and I didn't answer. It's not that I didn't hear you.",
       "next": "c19"
     },
