@@ -1,0 +1,1065 @@
+{
+  "questId": "m7-close-from-outside",
+  "title": "有人從外面關上門",
+  "curriculum": [
+    "國 Ac-IV-1",
+    "藝 視 E-IV-4",
+    "社 公Aa-IV-2"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 8,
+  "status": "published",
+  "zone": "tower-square",
+  "giver": "寇爾",
+  "note": "兩點半，門邊的人換過一輪又一輪。離天亮還有三個鐘頭。",
+  "needs": [
+    "done:m7-who-missed-it"
+  ],
+  "cast": {
+    "kober": "寇爾",
+    "hagen": "哈根",
+    "waiting-man": "等路的人",
+    "bran": "布蘭",
+    "rose": "蘿絲",
+    "nora": "諾拉",
+    "lulu": "露露",
+    "elaine": "伊蓮",
+    "otto": "奧托",
+    "boy": "小布",
+    "rhodes": "羅德",
+    "finn": "芬恩",
+    "teacher": "老師",
+    "william": "爸爸"
+  },
+  "beats": [
+    {
+      "object": "ever-door",
+      "at": "a01",
+      "until": "b01",
+      "objective": "希爾薇下樓換班了。去門邊找她"
+    },
+    {
+      "object": "nine-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "門不動了。上樓，把還沒有寫的寫在頁邊"
+    },
+    {
+      "object": "last-candle-shop",
+      "at": "c01",
+      "objective": "風停了。去廣場看看"
+    }
+  ],
+  "changes": [
+    {
+      "object": "ever-door",
+      "talk": [
+        "大門關得好好的。門把上綁著一條紅緞帶，打了兩個結。門板上有三個刻痕，摸得到，讀不出來。大家進出都走右邊那扇小門。"
+      ]
+    },
+    {
+      "object": "soup-line",
+      "talk": [
+        "火熄了，鍋子還是溫的。最左邊那一鍋旁邊放著一支木頭湯勺，柄磨得很細。蘿絲問過一圈，沒有人說是自己的。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "兩點半。你走下樓。門後面的人靠著牆坐成兩排，沒有人說話，只聽得見喘氣的聲音。正在頂門的那一組，腳底下的石板都磨白了。",
+      "en": "It is half past two. You go downstairs. People sit along the walls. Nobody talks. You can only hear them breathing.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "寇爾那面牆已經寫滿了，他寫到地板上去了。這一個鐘頭又刻了十七個名字，最長的撐了一百六十，最短的才數到三。",
+      "en": "Kober has no more room on the wall, so he is writing on the floor. In the last hour, seventeen more people cut their names. The longest stayed until one hundred and sixty. The shortest was three.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "門開著兩掌寬。風從那裡一直灌進來，吹得四十一盞燈的火全部歪向同一邊。",
+      "en": "The door is open as wide as two hands. The wind comes in and pushes every flame to the same side.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "希爾薇在門軸那裡，肩膀抵著門。哈根頂在她旁邊，臉上都是汗。他說話的時候，眼睛一直看著坐在牆邊剝泥巴的羅德。",
+      "en": "Sylvie is by the hinge with her shoulder against the door. Hagen is next to her. While he talks, he keeps looking at Rhodes, who is sitting by the wall.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "第二次，數到一百多的時候，我有一下子……想不起元帥長什麼樣子。他就坐在我前面。",
+      "en": "The second time, after one hundred ... for a moment, I could not remember the Marshal's face. He was sitting right in front of me.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你看著他，也想不起來？",
+      "en": "You were looking at him, and you still couldn't?",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我看見一個老先生。我想，這個人坐在地上，會不會冷。……後來我就很怕，我就叫了。",
+      "en": "I saw an old man. I thought, he must be cold on that floor. ... Then I was afraid, and I called him.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "希爾薇點點頭。她把肩膀換了一邊，看看門縫，看看牆，又看看坐在地上的四十幾個人。每一個人的旁邊，都靠著另外一個人。",
+      "en": "Sylvie nods. She changes to her other shoulder. She looks at the door, the wall, and the forty people on the floor. Next to each one, someone else is leaning.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "我來。……我一個人住。沒有人會叫我。",
+      "en": "I will do it. ... I live alone. Nobody will call me.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "布蘭把刀接過去，刻得很快，兩個字，像兩道口令。門砰的一聲關上了。他轉過身來，看看自己的左膝，好像在想它為什麼彎不下去。",
+      "en": "Bran takes the knife and cuts his name fast. The door shuts with a bang. He turns around and looks at his stiff left knee, as if he wonders what is wrong with it.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "寇爾開始數。二十。四十。七十。沒有人出聲。牆邊有人小聲說，說不定真的可以。八十五。八十六。芬恩靠在牆邊睡著了，頭一直往旁邊倒。",
+      "en": "Kober starts to count. Twenty. Forty. Seventy. Nobody speaks. “Maybe this one will work,” someone says softly. Eighty-five. Finn has gone to sleep, and his head is falling to one side.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "布蘭……你過去一點，借我靠一下……。",
+      "en": "Bran ... move over a little. Let me put my head here ...",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "咚。芬恩是說夢話，自己還沒有醒。布蘭眨眨眼睛，看著門又開了。他想罵人，嘴巴張開，後來走過去坐下，把肩膀借給他靠。",
+      "en": "Boom. Finn was only talking in his sleep. Bran sees that the door is open again. He opens his mouth to shout. Then he sits down and lets Finn use his shoulder.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "passage",
+      "title": "寇爾寫到地板上",
+      "text": "兩點十分　巴特　第二次　四十一。太太叫的。她說她有咬住圍巾\n兩點十四分　裴兒的爸爸　三。裴兒叫的\n兩點十七分　康拉　五十。裴兒叫的。叫他們兩個不要站在裴兒旁邊\n兩點二十一分　羅德　第三次　一百六十。瑪芮。她說她沒有叫，她是在罵他\n兩點二十六分　布蘭　八十八。芬恩叫的。他說他沒有叫，他睡著了\n\n算了一下：\n一個人平均撐四十幾。大約一分鐘不到。\n到天亮還有三個鐘頭，要兩百多次。\n門邊現在四十四個人。\n\n數過一百以後，旁邊的人也會開始想不起他是誰。（哈根說的。瑪芮說她也有一下子。）\n\n有沒有誰，寫上去沒有人會叫的？（問過了。布蘭舉過手，又放下來了。）",
+      "questions": [
+        {
+          "id": "m7-close-from-outside-a15-1",
+          "level": "retrieve",
+          "prompt": "誰撐得最久？",
+          "choices": [
+            "巴特，第二次",
+            "康拉",
+            "羅德，第三次",
+            "布蘭"
+          ],
+          "answer": 2,
+          "explanation": "羅德第三次撐到一百六十。布蘭八十八，康拉五十，巴特四十一。"
+        },
+        {
+          "id": "m7-close-from-outside-a15-2",
+          "level": "infer",
+          "prompt": "寇爾算出來，一輪四十四個人，照這樣輪下去會怎麼樣？",
+          "choices": [
+            "大家輪完一輪，剛好就會天亮",
+            "每個人都要忘記自己好幾次，才到得了天亮",
+            "只要羅德一個人來，就可以撐到天亮",
+            "人已經夠多了，再請別人來會擠不下"
+          ],
+          "answer": 1,
+          "explanation": "要兩百多次，只有四十四個人，一個人就要寫五次。中間每換一個人，門還會再開一次。"
+        },
+        {
+          "id": "m7-close-from-outside-a15-3",
+          "level": "interpret",
+          "prompt": "布蘭舉過手，後來為什麼又放下來了？",
+          "choices": [
+            "他的膝蓋太痛，不想再站起來",
+            "他刻的字太淺，寇爾不讓他再試",
+            "他聽見別人比他更想去刻名字",
+            "他以為沒有人會叫他，其實有人會"
+          ],
+          "answer": 3,
+          "explanation": "布蘭說他一個人住，沒有人會叫他。芬恩睡著了，嘴巴還是叫了他的名字。"
+        },
+        {
+          "id": "m7-close-from-outside-a15-4",
+          "level": "infer",
+          "prompt": "「數過一百以後，旁邊的人也會開始想不起他是誰。」照這樣看，要是一個名字留在門上一整夜，會怎麼樣？",
+          "choices": [
+            "名字會自己掉下來，門又會打開",
+            "忘記這個人的，就不會只有他自己",
+            "他會愈來愈累，天亮就睡著了",
+            "旁邊的人會記得愈來愈清楚"
+          ],
+          "answer": 1,
+          "explanation": "一開始只有寫的人忘記自己，過了一百，連旁邊看著他的人也想不起來。時間愈長，忘的人愈多。"
+        }
+      ],
+      "next": "a20"
+    },
+    "a20": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "下一組。……下一組是誰？",
+      "en": "Next group. ... Who is next?",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我。",
+      "en": "Me.",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "narration",
+      "text": "等路的人不知道什麼時候下來了。他站在樓梯最後一階，手上還抱著茶盤。他看見希爾薇從背後把劍抽出來，把茶盤放到地上，走過去，擋在她和門的中間。",
+      "en": "The Waiting Man has come down. He is still holding his tray. When he sees Sylvie take out her sword, he puts the tray on the floor and stands between her and the door.",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "妳不要去。",
+      "en": "Don't go.",
+      "next": "a24"
+    },
+    "a24": {
+      "type": "narration",
+      "text": "希爾薇停下來，等他說。",
+      "en": "Sylvie stops. She waits for him to go on.",
+      "next": "a25"
+    },
+    "a25": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "那邊什麼都有。有路，有天亮，有天黑。……就是沒有人來。妳會一直想，等一下就會有人來了。",
+      "en": "Everything is there. There are roads, and there are mornings and nights. ... But nobody comes. You always think that someone will come soon.",
+      "next": "a26"
+    },
+    "a26": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "會痛嗎？",
+      "en": "Does it hurt?",
+      "next": "a27"
+    },
+    "a27": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "不會。……只是沒有人叫你吃飯。",
+      "en": "No. ... It is just that nobody calls you for dinner.",
+      "next": "a28"
+    },
+    "a28": {
+      "type": "narration",
+      "text": "希爾薇低頭看著自己的靴子，看了一會兒。門咚了一聲，她伸出一隻手，把門擋回去，手沒有拿開。",
+      "en": "Sylvie looks down at her boots. The door goes boom. She puts out one hand, pushes it back, and leaves her hand there.",
+      "next": "a29"
+    },
+    "a29": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "您那時候，有沒有人知道您的名字？",
+      "en": "When you went, did anyone know your name?",
+      "next": "a30"
+    },
+    "a30": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "沒有。他們都叫我國王大人。",
+      "en": "No. They all called me “Your Majesty.”",
+      "next": "a31"
+    },
+    "a31": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我有兩個。",
+      "en": "I have two people.",
+      "next": "a32"
+    },
+    "a32": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "他們也會忘的。大家都會。",
+      "en": "They will forget, too. Everyone does.",
+      "next": "a33"
+    },
+    "a33": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "書全部白掉的那天早上，全國只有他們兩個還讀得出字。……字淡了，他們也看得見。這五年都是這樣。",
+      "en": "That morning, when every book turned white, only those two could still read the words. ... When words go away, they can still see them. It has been like that for five years.",
+      "next": "a34"
+    },
+    "a34": {
+      "type": "narration",
+      "text": "她說的時候，看著你和小龍。小龍的頭從小門那裡擠進來，下巴貼著地板。你們兩個離她只有五步。",
+      "en": "She looks at you and the dragon when she says it. He has pushed his head in through the small door. You are only five steps away.",
+      "next": "a35"
+    },
+    "a35": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "……規矩。先寫誰來換妳。",
+      "en": "... The rule. First, write who will come after you.",
+      "next": "a36"
+    },
+    "a36": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "先空著。……會有人的。",
+      "en": "Leave it empty for now. ... Someone will come.",
+      "next": "a37"
+    },
+    "a37": {
+      "type": "narration",
+      "text": "寇爾蹲在地上，炭筆停在那一格。他抬頭看她，好一會兒，在那一格畫了一個空空的框，沒有打叉。",
+      "en": "Kober is down on the floor with his pencil. He looks up at her for a long time. Then he draws an empty box.",
+      "next": "a38"
+    },
+    "a38": {
+      "type": "narration",
+      "text": "希爾薇開始收東西。她把毛巾一條一條發給坐在牆邊的人，把地上的水桶挪開，免得有人踢到。蘿絲的長柄勺剛剛掉到門縫外面去了，她從腰帶後面抽出一支木頭湯勺。",
+      "en": "Sylvie begins to put things in order. She gives everyone a towel and moves a bucket out of the way. Rose has lost her ladle in the wind, so Sylvie takes a wooden spoon from the back of her belt.",
+      "next": "a39"
+    },
+    "a39": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "蘿絲，這支妳先用。……柄會燙，要包布。",
+      "en": "Rose, use this one for now. ... The handle gets hot, so put a cloth around it.",
+      "next": "a40"
+    },
+    "a40": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "謝啦！湯等一下就好，妳不要跑太遠！",
+      "en": "Thanks! The soup is almost ready, so don't go too far!",
+      "next": "a41"
+    },
+    "a41": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我阿嬤和我媽媽在教室睡著了。……不要叫她們起來。她們醒著，會叫我。",
+      "en": "My grandma and my mom are asleep in the classroom. ... Please don't wake them up. If they are awake, they will call me.",
+      "next": "a42"
+    },
+    "a42": {
+      "type": "narration",
+      "text": "蘿絲說好，好，去攪她的湯了。你看著希爾薇。她蹲下來，跟你一樣高，先看你的鞋帶，再看你纏著布的手指。鞋帶是好的。",
+      "en": "“All right, all right,” says Rose, and she goes back to her soup. Sylvie gets down and looks at your shoes. Then she looks at your finger. Your shoes are fine.",
+      "next": "a45"
+    },
+    "a45": {
+      "type": "branch",
+      "if": {
+        "flag": "stood-with-sylvie"
+      },
+      "then": "b80",
+      "else": "b82"
+    },
+    "b80": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "在藍色的門前面，你站在我旁邊。你什麼都沒有說。……今天晚上也一樣，好不好？",
+      "en": "At the blue door, you stood next to me, and you said nothing. ... Do the same tonight, all right?",
+      "next": "b84"
+    },
+    "b82": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "在藍色的門前面，你把大家帶開了，替我留了一段路。……今天晚上也一樣，好不好？",
+      "en": "At the blue door, you took everyone away and gave me some room. ... Do the same tonight, all right?",
+      "next": "b84"
+    },
+    "b84": {
+      "type": "branch",
+      "if": {
+        "flag": "promised"
+      },
+      "then": "b86",
+      "else": "b88"
+    },
+    "b86": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你答應過我，先把那一頁寫完。",
+      "en": "You promised me. Finish that page first.",
+      "next": "b90"
+    },
+    "b88": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你一停，後面的人就會跟著停。……去寫完。",
+      "en": "If you stop, everyone behind you will stop. ... Go and finish it.",
+      "next": "b90"
+    },
+    "b90": {
+      "type": "narration",
+      "text": "你想說話。你的嘴巴是乾的。小龍的尾巴在小門外面掃來掃去，掃得石頭一直響。",
+      "en": "You want to say something, but your mouth is dry. Outside the small door, the dragon's tail moves over the stones, back and forth.",
+      "next": "b91"
+    },
+    "b91": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那妳什麼時候回來？",
+      "en": "When are you coming back?",
+      "next": "b92"
+    },
+    "b92": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "等你們來開門。",
+      "en": "When you open the door for me.",
+      "next": "b93"
+    },
+    "b93": {
+      "type": "narration",
+      "text": "她把手放在牠兩隻角的中間，抓了抓。再放到你的頭上，放了一下，跟每一次過完馬路的時候一樣長。",
+      "en": "She puts her hand between his horns. Then she puts it on your head, for as long as she does every time you have crossed a street.",
+      "next": "b94"
+    },
+    "b94": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "先不要叫我。",
+      "en": "Don't call me yet.",
+      "next": "a70"
+    },
+    "a70": {
+      "type": "narration",
+      "text": "她站起來，走到門前面，把劍尖抵在木頭上。第一個字，希。木屑掉在她的靴子上。第二個字，爾。她刻得很慢，一筆一筆，都收住了。",
+      "en": "She stands up and puts the point of her sword on the wood. She cuts the first part of her name, and then the second. She works slowly and carefully.",
+      "next": "a71"
+    },
+    "a71": {
+      "type": "narration",
+      "text": "第三個字，薇。最後一筆，她的手往外一飛，飛出去好長一截。她看了一眼，沒有改。",
+      "en": "Then the last part. On the very last line, her hand flies away to the side. She looks at it, and she does not change it.",
+      "next": "a72"
+    },
+    "a72": {
+      "type": "narration",
+      "text": "三個字留在門上。風停了一下。坐在牆邊的布蘭把頭轉過去，又轉回來，皺著眉頭，看著她的盔甲。",
+      "en": "Her name stays on the door. The wind stops for a moment. By the wall, Bran turns his head away, and then back again. He looks at her armor.",
+      "next": "a73"
+    },
+    "a73": {
+      "type": "narration",
+      "text": "她解下頭上的紅緞帶，一頭綁在裡面的門把上，打了兩個結，拉一拉。另外一頭，她握在手裡。",
+      "en": "She takes the red ribbon out of her hair. She ties one end to the handle on the inside, with two knots. She keeps the other end in her hand.",
+      "next": "a74"
+    },
+    "a74": {
+      "type": "narration",
+      "text": "她側過身，從門縫走出去了。",
+      "en": "She turns sideways and goes out through the gap.",
+      "next": "a75"
+    },
+    "a75": {
+      "type": "narration",
+      "text": "緞帶拉直了。",
+      "en": "The ribbon goes straight.",
+      "next": "a76"
+    },
+    "a76": {
+      "type": "narration",
+      "text": "門閂沒有動。",
+      "en": "The bar does not move.",
+      "next": "a77"
+    },
+    "a77": {
+      "type": "narration",
+      "text": "門關上了。",
+      "en": "The door closes.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "沒有風了。燈的火一盞一盞站直。頂門的人還頂著，過了一會兒，才發現手上沒有東西在推。有人先把手放下來，接著是第二個。",
+      "en": "There is no wind. One by one, the flames stand up straight. The people at the door still push. After a while, they notice that nothing is pushing back.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "三十。三十一。……我在數什麼？",
+      "en": "Thirty. Thirty-one. ... What am I counting?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "門怎麼關起來的？",
+      "en": "How did the door close?",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "剛才是誰關的？",
+      "en": "Who closed it just now?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "大家互相看。沒有人說話。蘿絲站在鍋子旁邊，看著手上那支木頭湯勺，翻過來看，又翻過去看。",
+      "en": "They look at each other. Nobody answers. Rose stands by the pot. She looks at the wooden spoon in her hand. She turns it over, and then back again.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "寇爾低頭看地板。他寫的最後一行，時間是三點零二分，後面有三個空格，再後面是一個畫好的空框。他看了好久，把炭筆收進口袋裡。",
+      "en": "Kober looks at the floor. His last line says, “3:02.” After that there are three blank spaces, and then an empty box. He looks at it for a long time. Then he puts his pencil away.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你往前走了一步。你的嘴巴已經張開了。小龍咬住你的袖子。",
+      "en": "You take one step. Your mouth is already open. The dragon catches your sleeve with his teeth.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "牠咬得很緊，一句話也沒有說，眼睛閉著。袖子上溼了一塊，愈來愈大。",
+      "en": "He holds on tight. He does not say a word, and his eyes are closed. There is a wet spot on your sleeve, and it gets bigger.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你把嘴巴閉起來。你轉過身，走上樓。第七階沒有響。",
+      "en": "You close your mouth. You turn around and go up the stairs. The seventh step makes no noise.",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "風停了！……你臉好白。要不要坐一下？",
+      "en": "The wind has stopped! ... You look pale. Do you want to sit down?",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "narration",
+      "text": "你坐下來，拿起筆。桌上那張紙，右下角還有一塊空的，跟一個手掌差不多大。你蘸了墨，寫下第一個字，第二個字，第三個字。",
+      "en": "You sit down and pick up the pen. In the corner of the page, there is still an empty place as big as a hand. You write a name there.",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "narration",
+      "text": "筆一離開，字就淡了。三個字都不見了。紙上只有三個空格。你又寫一次。三個空格。",
+      "en": "As soon as you lift the pen, the name is gone. There are three blank spaces on the paper. You write it again. Three blank spaces.",
+      "next": "b23"
+    },
+    "b23": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "你要寫誰？我幫你寫。……你說啊。",
+      "en": "Who do you want to write? I can help you. ... Tell me.",
+      "next": "b24"
+    },
+    "b24": {
+      "type": "narration",
+      "text": "你張開嘴，又閉上。小龍從窗戶把頭伸進來，下巴放在窗臺上，看著你搖了一下頭，很小一下。",
+      "en": "You open your mouth, and then you close it again. The dragon's head is in the window. He shakes it, just a little.",
+      "next": "b25"
+    },
+    "b25": {
+      "type": "narration",
+      "text": "你把那三個空格留著，在後面接下去寫。",
+      "en": "You leave the three blank spaces there and write what comes after them.",
+      "next": "b26"
+    },
+    "b26": {
+      "type": "choice",
+      "prompt": "後面還有一點地方。先寫哪一件？",
+      "options": [
+        {
+          "text": "她只會煮一鍋湯",
+          "next": "c80"
+        },
+        {
+          "text": "橋上那一次，她拉了第四把繩",
+          "next": "c82"
+        }
+      ]
+    },
+    "c80": {
+      "type": "narration",
+      "text": "你寫：「□□□只會煮一鍋湯。鹽放一把，不可以先試，她說試了就會想再加。」字留住了。諾拉念了一遍，說，聽起來很鹹。",
+      "en": "You write, “□□□ could cook only one soup. One handful of salt. She never tried it first. If you try it, she said, you will want to add more.” The words stay. “That sounds salty,” says Nora.",
+      "next": "c84"
+    },
+    "c82": {
+      "type": "narration",
+      "text": "你寫：「大家拉三把就停了。□□□在橋的另一頭，拉了第四把。沒有人教過她。」字留住了。諾拉看著那一行，手在空中比了一下，好像在拉什麼。",
+      "en": "You write, “Everyone stopped after three pulls. On the other side of the bridge, □□□ pulled the rope a fourth time. Nobody had taught her that.” The words stay.",
+      "next": "c84"
+    },
+    "c84": {
+      "type": "choice",
+      "prompt": "旁邊還擠得下一行。",
+      "options": [
+        {
+          "text": "每次過橋，她都會停一下",
+          "next": "c86"
+        },
+        {
+          "text": "她拿著掃把，叫三個吵架的哥哥去睡覺",
+          "next": "c88"
+        }
+      ]
+    },
+    "c86": {
+      "type": "narration",
+      "text": "你寫：「每次過橋，□□□都會停一下。問她為什麼，她說鞋子裡有沙。有一次在室內，她也這樣說。」字留住了。",
+      "en": "You write, “□□□ always stopped for a moment before a bridge. When I asked her why, she said that there was sand in her shoe. She once said it inside a house, too.” The words stay.",
+      "next": "c90"
+    },
+    "c88": {
+      "type": "narration",
+      "text": "你寫：「□□□十二歲的時候，拿著掃把站在樓梯口，叫三個哥哥不要吵了，去睡覺。他們都比她高。他們都去睡了。」字留住了。",
+      "en": "You write, “When □□□ was twelve, she stood on the stairs with a broom and told her three big brothers to stop shouting and go to bed. They all went.” The words stay.",
+      "next": "c90"
+    },
+    "c90": {
+      "type": "choice",
+      "prompt": "只剩最邊邊了。",
+      "options": [
+        {
+          "text": "她替你綁過幾次鞋帶",
+          "next": "c92"
+        },
+        {
+          "text": "她在腰帶後面插了一支湯勺",
+          "next": "c94"
+        }
+      ]
+    },
+    "c92": {
+      "type": "narration",
+      "text": "你寫：「鞋帶，第一年綁了兩百零七次。第二年九十次。後來就不用了。她還是會看一眼。」你寫到「看一眼」，把腳縮到椅子底下。",
+      "en": "You write, “My shoes. In the first year, she tied them two hundred and seven times. In the second year, ninety. After that, she did not have to. But she always looked.” You pull your feet under the chair.",
+      "next": "c96"
+    },
+    "c94": {
+      "type": "narration",
+      "text": "你寫：「□□□的腰帶後面，別人插短劍，她插一支木頭湯勺。她說比較常用到。」樓下傳來攪湯的聲音，叩，叩，叩。",
+      "en": "You write, “Other knights carry a knife at the back of their belt. □□□ carried a wooden spoon. She said that she needed it more often.” Downstairs, someone is stirring a pot. Tock, tock, tock.",
+      "next": "c96"
+    },
+    "c96": {
+      "type": "narration",
+      "text": "紙邊只剩一條了，窄窄的。你把字寫得很小：「□□□站在前面。」寫完，你用手指按著，按到墨乾，又按了一會兒。",
+      "en": "There is only a thin line of paper left. You write very small letters. “□□□ stood in front.” You hold it down with your finger until the ink is dry, and a little longer.",
+      "next": "c97"
+    },
+    "c97": {
+      "type": "line",
+      "speaker": "nora",
+      "text": "我明天要把這一頁抄一份。……這裡，三個空格，要抄什麼？",
+      "en": "I have to make a copy of this page tomorrow. ... Here, these three blank spaces. What should I write?",
+      "next": "c98"
+    },
+    "c98": {
+      "type": "narration",
+      "text": "「照著空。」你說。",
+      "en": "“Leave them blank,” you say.",
+      "next": "c99"
+    },
+    "c99": {
+      "type": "narration",
+      "text": "筆放下了。你坐不住。你走到樓梯口，樓下好多人醒著，在喝茶，在找鞋子。小龍的眼睛一直跟著你。你沒有要叫，你只是想問一句。",
+      "en": "You put down the pen, but you cannot sit still. You go to the stairs. Many people are awake below. The dragon watches you. You are not going to call anyone. You only want to ask one question.",
+      "next": "e20"
+    },
+    "e20": {
+      "type": "choice",
+      "prompt": "「這九天，是誰教大家換手的？」你先問誰？",
+      "options": [
+        {
+          "text": "寇爾，他還蹲在地板旁邊",
+          "next": "e30"
+        },
+        {
+          "text": "布蘭，他正在摺一條毯子",
+          "next": "e34"
+        },
+        {
+          "text": "露露，她在找她的襪子",
+          "next": "e38"
+        }
+      ]
+    },
+    "e30": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "先叫名字，聽到他回答，手交到他手上……這個啊？騎士都知道。是老規矩。",
+      "en": "Call the name first, wait for the answer, then give him your hand ... that? Every knight knows it. It is an old rule.",
+      "next": "e31"
+    },
+    "e31": {
+      "type": "narration",
+      "text": "他說完，手上的布停了一下。他想了想，說，可是我站了十六年，那時候沒有人教過我這個。他又想了想，搖搖頭，繼續擦地。",
+      "en": "His cloth stops for a moment. “But I stood at that corner for sixteen years,” he says, “and nobody taught me this back then.” He thinks a little more. Then he goes on cleaning.",
+      "next": "e50"
+    },
+    "e34": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "我教的吧。……隊上的事，都是我教的。",
+      "en": "I did, I think. ... I teach them everything.",
+      "next": "e35"
+    },
+    "e35": {
+      "type": "narration",
+      "text": "他摺完毯子，左手右手比了一下，先叫名字，再把手疊上去。比到一半，他看著自己的手，說，我從來不這樣教。我都是用喊的。",
+      "en": "He folds the blanket. Then he tries it with his own hands, one on top of the other. He stops halfway. “I never teach like this,” he says. “I only shout.”",
+      "next": "e50"
+    },
+    "e38": {
+      "type": "line",
+      "speaker": "lulu",
+      "text": "那個姊姊啊！",
+      "en": "That big sister!",
+      "next": "e39"
+    },
+    "e39": {
+      "type": "narration",
+      "text": "你的心跳了一下。露露坐在地上，一隻襪子套在手上，眉毛皺在一起。她說，那個姊姊，她……她的頭髮……是銀色，還是黑色？",
+      "en": "Your heart jumps. Lulu sits on the floor with a sock on her hand. “That big sister, she ... Was her hair silver, or was it black?” she asks.",
+      "next": "e40"
+    },
+    "e40": {
+      "type": "narration",
+      "text": "她看看襪子，又看看你，等你告訴她。過了一會兒，她說，不對，那是我作夢夢到的。她把襪子穿上，左右穿反了。",
+      "en": "She looks at you and waits. After a while, she says, “No, I think that was in a dream.” She puts on her socks. They are on the wrong feet.",
+      "next": "e50"
+    },
+    "e50": {
+      "type": "narration",
+      "text": "你說謝謝，走回樓上去。燈還亮著，那三個空格也還在。你把椅子拉近一點，手肘放在桌上，臉靠著手臂，看著它們。",
+      "en": "You say thank you and go back up. The lamp is still on, and the three blank spaces are still there. You put your arms on the table and your head on your arms, and you look at them.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "三點到五點",
+      "text": "門不動了，大家反而睡不著。\n\n媽媽煮了一壺茶，坐在樓梯上，一杯一杯倒。露露靠著她。你走過去坐下，媽媽把你的手拿過來，看你的中指。那圈布髒了，邊邊都是墨，纏得還是好好的，一點也沒有鬆。\n\n「這誰幫你纏的？」媽媽說，「纏得真好。」\n\n小龍把頭轉向牆壁。\n\n「一個人。」你說。\n\n「你自己纏的啊？一隻手怎麼纏。」媽媽找到布的尾巴，想替你換一條乾淨的。\n\n你把手收回來了。\n\n「這條就好。」你說。\n\n媽媽看了看你的臉。她沒有再問，把茶杯放在你手裡，把你的手指一根一根圍上去，讓你抱著。她說你從小就這樣，一條手帕洗到破了也不准人家丟。\n\n樓下的人在收拾。達克把掉在地上的頭盔撿起來，一頂一頂找主人，都還回去了。最後剩一條披風，紅色的，掛在牆邊的釘子上，很舊，領口補過三次。他舉起來問，這是誰的？\n\n沒有人回答。\n\n「公家的吧。」布蘭說。他把披風接過去，抖一抖灰塵，摺好，放在自己的膝蓋上。過了一會兒，他又把它打開，重新再摺一次。他說角沒有對齊。\n\n教室裡，汀娜醒了一次。她坐起來，摸到旁邊的位子，旁邊是伊索德，伊索德也醒著。兩個人在黑黑的地方坐著，不認識的兩個老人家，不知道為什麼會睡在同一條毯子底下。\n\n「妳是從哪裡來的？」伊索德問。\n\n「灰渡。」汀娜說，「妳呢？」\n\n「我住北坡。我有三個兒子。」\n\n「三個。」汀娜說，「好熱鬧。」\n\n「很吵。」伊索德說，「小時候吵起來，屋頂都要掀掉了。後來有一天……」她停下來，手在膝蓋上摸來摸去，像在找一條掉下去的線，「後來就不吵了。」\n\n「怎麼不吵了？」\n\n「忘了。」\n\n伊索德把毯子拉過來一點，蓋住汀娜的腳。她蓋得很順手，先蓋左邊，再蓋右邊，把尾巴塞到底下去。汀娜說謝謝。伊索德說不用謝，我也不知道我為什麼會這樣蓋。\n\n她們就不說話了。汀娜的口袋裡有一顆小石頭，她把它拿出來，放在手心裡轉。她說，睡不著的話，妳要不要聽歌？伊索德說好。汀娜就小聲唱，唱了三句，唱到第四句，她停了一下，把那個字唱完了。\n\n寇爾還在看地板。\n\n他拿了一塊溼布，本來要把那些字擦掉。他從第一行開始擦，漢克，達克，哈根，巴特，威廉，羅德，擦一行，念一行。擦到最後，那裡有一個時間，三個空格，一個框。他的布在上面停住了。\n\n他把布翻過來，摺成乾淨的一面，繞過那一行，擦旁邊去了。\n\n三點四十分，瑪芮上樓來，頭髮還在滴水。她說外面好安靜，靜得奇怪，白站在那裡，一步也不動，像一條很大的狗，被人叫牠坐下。她說完，站在桌子旁邊，讀你剛寫的那幾行。\n\n「這是誰？」她指著三個空格。\n\n「一個人。」你說。\n\n「你們船上的？」\n\n你想了想，說，對。\n\n瑪芮又讀了一次。讀完，她把手伸過來，把你旁邊那盞快要滅掉的燈，加了一點油。\n\n「Keep writing.」她說。\n\n四點，雞叫了一聲，叫錯了，又停了。\n\n葛妲走上來。她今天晚上都在樓下趕羊，羊被關在一樓，把頂門的人的鞋帶都吃了。她站在桌子旁邊，看著那張寫得密密麻麻的紙，看著紙的四邊，那裡有一圈手指印，黑黑的，一個挨著一個。\n\n她伸手進口袋，拿出一顆小石頭，把翹起來的那個角壓住。\n\n「風要掀紙，」她說，「得先找一塊沒有人按著的地方。」\n\n她看了一圈，又把石頭拿起來，放回口袋。\n\n沒有用到。",
+      "next": "b70"
+    },
+    "b70": {
+      "type": "narration",
+      "text": "五點。塔頂的窗戶從黑色變成很深的藍色。編年史翻回最前面，那裡有一百三十一年的那一行：「秋，大風。無事。」旁邊很寬，三百年沒有人寫過字。",
+      "en": "It is five. The window at the top of the tower turns from black to dark blue. You turn the Chronicle back to the year 131. “Fall. Strong wind. Nothing happened.” Nobody has ever written beside it.",
+      "next": "b71"
+    },
+    "b71": {
+      "type": "narration",
+      "text": "等路的人站在你對面。你問他，要不要自己寫。他搖搖頭，把手放到背後去了。你就寫了，一邊寫，一邊念給他聽。",
+      "en": "The Waiting Man stands across the table. You ask if he wants to write it himself. He shakes his head and puts his hands behind his back. So you write, and you read it to him.",
+      "next": "b72"
+    },
+    "b72": {
+      "type": "passage",
+      "title": "最後寫的幾行",
+      "text": "（一百三十一年，頁邊。）\n從前有一位國王。那九個晚上，他一個人坐在這張桌子旁邊，把年份和國名都寫回來了。他很會倒茶。\n他叫什麼名字，我們不知道。　　　　　　　　　　\n\n（四百一十三年，頁邊，右下角。）\n□□□只會煮一鍋湯。\n□□□站在前面。\n\n（四百三十一年，八月三十一日，最後一頁。）\n還有人讀到這裡，就請把我叫醒。\n讀到這裡的人，請接著寫。",
+      "questions": [
+        {
+          "id": "m7-close-from-outside-b72-1",
+          "level": "retrieve",
+          "prompt": "國王那一格，哪一件事寫著「我們不知道」？",
+          "choices": [
+            "他寫回了哪些東西",
+            "他叫什麼名字",
+            "他在桌子旁邊坐了幾個晚上",
+            "他會不會倒茶"
+          ],
+          "answer": 1,
+          "explanation": "「他叫什麼名字，我們不知道。」後面留了一段空白。別的事都寫出來了。"
+        },
+        {
+          "id": "m7-close-from-outside-b72-2",
+          "level": "infer",
+          "prompt": "「還有人讀到這裡，就請把我叫醒」這一行，原來就有。這一次在底下多寫了哪一句？",
+          "choices": [
+            "他很會倒茶",
+            "我們不知道",
+            "站在前面",
+            "讀到這裡的人，請接著寫"
+          ],
+          "answer": 3,
+          "explanation": "舊的那一行沒有改，也沒有擦掉。新的一句接在底下。"
+        },
+        {
+          "id": "m7-close-from-outside-b72-3",
+          "level": "interpret",
+          "prompt": "國王那一格的後面，和右下角那兩行的前面，都空著。兩個地方的空白，寫法有什麼不一樣？",
+          "choices": [
+            "一個用紅色的墨，一個用黑色的墨",
+            "一個是寫錯擦掉的，一個是忘了寫",
+            "一個說明了不知道，一個什麼也沒有說明",
+            "兩個地方都一樣，都是留給人簽名用的"
+          ],
+          "answer": 2,
+          "explanation": "國王那一格寫了「我們不知道」。右下角只有三個空格，沒有寫是誰，也沒有寫為什麼空著。"
+        }
+      ],
+      "next": "b95"
+    },
+    "b95": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "倒茶那一句……留著。",
+      "en": "The line about the tea ... leave it in.",
+      "next": "b96"
+    },
+    "b96": {
+      "type": "narration",
+      "text": "他把臉湊近那一行，看了看「從前有一位國王」，看了看後面那段空白，用手指在空白的地方摸了一下。手指上沾到一點還沒有乾的墨，他沒有擦掉。",
+      "en": "He looks at the line about the king and touches the empty place after it. There is a little wet ink on his finger. He does not clean it off.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "五點四十分。學徒庭的鐘響了。",
+      "en": "It is five forty. The school bell rings.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你從小門走出去。天是灰藍色的，沒有風。白停在大門的門檻外面，離門檻一個手掌寬，靜靜的，邊邊很整齊，好像有人拿尺量過。",
+      "en": "You go out through the small door. The sky is grey and blue, and there is no wind. The white has stopped in front of the great door, as far from the step as the width of a hand.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你繞到大門前面。臺階上乾乾淨淨。門板關著，門縫裡夾著一截紅色的布，露出來一點點，沒有人拉著。",
+      "en": "You walk around to the front of the great door. The steps are empty and clean. A bit of red cloth is caught in the gap of the door. Nobody is holding it.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "白從那裡開始，往後退。它退得跟來的時候一樣安靜。先是廣場的石板，再來是水井，再來是東大街。一條街一條街，從塔門口，往東邊，慢慢亮起來。",
+      "en": "Then the white begins to move back. It is as quiet as when it came. First the stones of the square come back, then the well, and then East Street. One street after another, it grows light.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "天上還有一顆。……就剩那一顆。",
+      "en": "There is still one in the sky. ... Only that one.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "伊蓮趴在塔頂的欄杆上，指著西邊，低低的地方。奧托站在她旁邊，身上的紙條一張也沒有翻。他看著那顆星，看了好久，嘴巴慢慢張開。",
+      "en": "Elaine points to the west from the top of the tower. Otto is next to her. He does not look at any of his notes. He looks at the star, and slowly his mouth opens.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "otto",
+      "text": "等門。……那顆叫等門星。",
+      "en": "Open-Door. ... That one is called the Open-Door Star.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "otto",
+      "text": "媽媽晚上不睡，坐在門邊等人回家，等到最晚，抬頭都看得見它。……我媽媽說的！我想起來了！",
+      "en": "When a mother stays up and waits by the door, it is always there, even at the end of the night. ... My mother told me! I remember!",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "他在塔頂大叫，整個廣場都聽得見。有人從棚子的布底下鑽出來，有人從小門走出來，一個，兩個，一群。大家抬頭看星星，又低頭看自己的腳，腳底下有石板。",
+      "en": "He shouts so loudly that the whole square can hear him. People come out, one, two, and then a crowd. They look up at the star, and then down at the stones under their feet.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "廣場對面有一塊招牌。昨天傍晚，它跟整條街一起不見的。小布站在它前面，睡衣外面套著爸爸的外套，仰著頭。",
+      "en": "Across the square, there is a sign. Last evening, it disappeared with the whole street. Bram is standing in front of it in his pajamas and his father's coat.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "燭、火、商、鋪。",
+      "en": "Can-dle Shop.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "他念完，站在那裡。沒有人先念給他聽。他回過頭來，看看後面有沒有人。",
+      "en": "When he has read it, he does not move. Nobody read it to him first. He turns around to see if anyone is there.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "……我念的。我自己看見的。",
+      "en": "... I read that. I saw it all by myself.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "伊蓮從塔上跑下來，手上拿著她那張九天的單子。單子的第十天只寫了兩行，「起床。先燒一壺水。」「會發生的：」後面一直空著。",
+      "en": "Elaine comes running down from the tower with her list of nine days. For day ten, it only says, “Get up. Boil some water first.” After “What will happen,” there is nothing.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "她把單子按在布告板上，拿出筆，在空白的地方寫了三個字：「天亮了。」寫完，她站在那裡看，看著看著，自己走去井邊打水。",
+      "en": "She holds the list against the board and writes, “It is morning.” She stands there and looks at it. Then she goes to the well to get some water.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "今天會不會下雨，不知道。……水，我來燒。",
+      "en": "Will it rain today? I don't know. ... But I will boil the water.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "小布的媽媽先跑過來，抱著他轉圈。接著每個人都跑到自己家的招牌前面，麵包店，裁縫，抄寫房，學徒庭，東門，一塊一塊念，念得整條街都是聲音。有幾塊字歪了，就有人搬梯子。",
+      "en": "Bram's mother runs to him first and turns him around in her arms. Then everyone runs to their own sign. Bakery. Tailor. Copy House. School. East Gate. They read them out loud, and the whole street is full of voices. Some letters are crooked, so people bring ladders.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "學徒庭的窗戶全部打開了。老師抱著三十本書從倉庫走出來，書一直往下滑。他把最上面那一本翻開，站在門口，看著第一頁。五年前的早上，這一頁是白的，他連第一句是什麼都想不起來。",
+      "en": "All the windows of the school are open. Your teacher comes out with thirty books in his arms. He opens the one on top and looks at the first page. Five years ago, it was white, and he could not even remember the first line.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "teacher",
+      "text": "「洛恩，是我們國家的名字。」……是這一句！我教了二十年，第一句就是這個！",
+      "en": "“Lorne is the name of our country.” ... That's it! I taught it for twenty years. That is the first line!",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "皮普跑過來替他抱書，抱走十五本，翻開一本，從頭念起，念得斷斷續續的，念到不認得的字，就停下來，抬頭問人。",
+      "en": "Pip runs over and takes half of the books. He opens one and starts to read. When he does not know a word, he stops and asks someone.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "narration",
+      "text": "東大街那邊，康拉已經扛著第五十二支路標往城門走了。羅德走在他後面，走得很慢，每走一步，就用靴子踩一踩石板。",
+      "en": "On East Street, Conrad is already carrying road sign number fifty-two back to the gate. Rhodes walks behind him and tries every stone with his boot.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "都在。",
+      "en": "They are all here.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "七碗湯",
+      "text": "蘿絲在麵包店門口擺了一張長桌子。\n\n她說，誰都不准走，先喝湯。湯從半夜煮到現在，煮得很濃，一個一個碗排過去，熱氣往上飄。大人坐一桌，頂門的人坐一桌，抄寫的人坐一桌，抄寫的人手抬不起來，要旁邊的人餵。\n\n你們坐在最旁邊那張小桌子。你坐下，左邊是爸爸，再過去是媽媽，再過去是露露。小龍坐不下，牠趴在桌子旁邊，頭放在桌角上，也算一個。蘿絲盛完了別人的，拉了一張凳子過來，自己坐在最後一個位子。她把圍裙解下來，掛在椅背上，嘆了一口好長的氣。\n\n「吃。」她說。說完，她想到什麼，又站起來，對著塔門口大喊：「喂！倒茶的那位！過來吃飯！」\n\n等路的人站在小門旁邊，手上抱著一疊茶杯。他往左邊看，往右邊看，再看看自己後面。後面沒有別人。他把茶杯放在地上，拍了拍衣服，走過來的時候，差一點踩到一隻鵝。頂門的那一桌挪出一個位子給他，漢克把湯匙塞進他手裡。\n\n你們這一桌，桌上有七個碗。\n\n爸爸拿一個，媽媽拿一個，露露拿一個，你拿一個，小龍一個，蘿絲一個。\n\n還有一個。\n\n那個碗放在你的旁邊，跟別的碗一樣大，平常那一種。湯盛得滿滿的，還在冒煙。碗的前面是一張空的凳子。\n\n蘿絲看著那個碗。她用手指點著人頭，一、二、三、四、五、六。又點碗，一、二、三、四、五、六、七。她點了兩遍。\n\n「我多盛了一碗。」她說，「奇怪，我從來沒有數錯過。」\n\n「妳昨天晚上就跟我說，要記得留一碗。」媽媽說。\n\n「我說的？」\n\n「妳說，有人要平常那一種。」\n\n「誰？」\n\n媽媽想了一下，搖搖頭。\n\n「一定是太累了。」蘿絲說。她伸手要去拿那個碗，要倒回鍋子裡。\n\n小龍的頭動了。牠沒有說話，把下巴往前推了一點，推到那個碗的旁邊，靠著。\n\n蘿絲的手停在半空中，看看牠，又收回去了。\n\n「你要吃兩碗啊？」她說，「好啦，你昨天晚上最辛苦，都給你。」\n\n牠沒有吃。\n\n葛蘭從旁邊走過去，手上拿著黑板。他剛從糧倉出來，一百三十五袋，他自己又數了一次，三把鑰匙在三個人手上，三個人站在旁邊看他數。他走到你們這一桌，看見那個碗，停下來，嘴巴動了一下。你知道他在數碗。\n\n「七個。」他說。\n\n「六個人。」蘿絲說。\n\n葛蘭看著那個碗，看了好一會兒。他從前最不能忍耐的，就是碗和人對不起來。\n\n「沒有錯。」他說，「先放著。」\n\n他走開了，自己也不太明白的樣子，走幾步，又回頭看了一次。\n\n太陽從東邊的屋頂上照過來，照到桌子上，照到那個碗裡，湯面上有一小塊亮亮的光，一直晃。隔壁桌有人站起來，把碗舉得高高的，是瑪芮。她的聲音已經沒有了，還是用力喊：\n\n「Long live——」\n\n那是半句話。後面要接一個名字。大家都知道，她在圓桌旁邊教過。\n\n「蘿絲！」有人接。\n\n大家笑起來，全都把碗舉起來。湯灑出來了，灑在手上，也沒有人管。\n\n「Long live——」\n\n「漢克！」\n\n「Long live——」\n\n「伯恩！」\n\n「莫娜！」\n\n喊到媽媽的名字，媽媽的臉紅了，用手去遮。露露跳到椅子上，喊得最大聲，她喊爸爸，喊你，喊小龍，喊等一下，喊下午，喊得一個廣場都是名字，這邊喊完那邊喊，鴿子飛起來，繞了一圈，又停回塔頂。\n\n「你也喊一個啊！」露露拉你。\n\n你站起來，把碗舉起來。\n\n「Long live——」你喊。\n\n後面沒有聲音。\n\n大家舉著碗等你。小龍抬起頭，看著你。你的嘴巴張著，你的喉嚨裡有三個字，你數得出來。\n\n「露露！」隔壁桌有人替你接了。\n\n「露露！」大家喊。\n\n露露高興得差一點從椅子上掉下來。你把她扶好，坐下來，低頭喝你的湯。湯很鹹。\n\n你一口一口，把它喝完了。",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "narration",
+      "text": "大家喝完湯，要去睡覺了。你走回塔門口。四十幾個人在那裡穿鞋子，收毯子，把水桶搬回井邊。布蘭站在大門前面，沒有動。",
+      "en": "After the soup, everyone wants to sleep. You walk back to the tower. People are putting on their shoes and taking their blankets away. Bran is standing in front of the great door. He does not move.",
+      "next": "c24"
+    },
+    "c24": {
+      "type": "narration",
+      "text": "爸爸扛著梯子走過來。天亮了，他要把燈一盞一盞熄掉，搬回去原來的地方。四十盞都熄了，剩下最靠近塔門的那一盞。他爬上去，蓋子拿在手上，看著火。",
+      "en": "Dad comes with his ladder. It is morning, so he puts out the lamps and takes them home. Forty of them are out. He climbs up to the last one, the one next to the great door, and looks at the flame.",
+      "next": "c25"
+    },
+    "c25": {
+      "type": "line",
+      "speaker": "william",
+      "text": "這一盞……先不要熄好了。",
+      "en": "This one ... I think I will leave it on.",
+      "next": "c26"
+    },
+    "c26": {
+      "type": "line",
+      "speaker": "lulu",
+      "text": "天都亮了耶！",
+      "en": "But it is morning!",
+      "next": "c27"
+    },
+    "c27": {
+      "type": "line",
+      "speaker": "william",
+      "text": "我知道。……不知道為什麼，手不想蓋下去。",
+      "en": "I know. ... I don't know why. My hand does not want to do it.",
+      "next": "c28"
+    },
+    "c28": {
+      "type": "narration",
+      "text": "他把蓋子放回口袋，爬下來，扛著梯子走了。那盞燈在太陽底下亮著，看不太出來有火。",
+      "en": "He puts the lid back in his pocket and climbs down. The lamp is still on, but in the sunlight you can hardly see the flame.",
+      "next": "c29"
+    },
+    "c29": {
+      "type": "narration",
+      "text": "門把上綁著一條紅緞帶，打了兩個結。門板上有三個刻痕，有深有淺，看不出是什麼，最後一筆飛出去好長一截。",
+      "en": "There is a red ribbon on the handle, tied with two knots. There are three marks on the wood. Nobody can read them. The last line flies away to the side.",
+      "next": "c30"
+    },
+    "c30": {
+      "type": "line",
+      "speaker": "bran",
+      "text": "我站在這裡，站了一個早上。……我是替誰看門的？",
+      "en": "I have been standing here all morning. ... Who am I guarding this door for?",
+      "next": "c31"
+    },
+    "c31": {
+      "type": "narration",
+      "text": "沒有人答得出來。他把手上那件摺好的披風換到另外一隻手，挺起背，靴子併攏，又站了回去。",
+      "en": "Nobody can tell him. He moves the folded cloak to his other arm, stands up straight, and puts his boots together.",
+      "next": "c32"
+    },
+    "c32": {
+      "type": "narration",
+      "text": "你走到他旁邊。你把手伸出去，手指放進第一個刻痕裡，從頭走到尾。然後第二個。然後第三個。",
+      "en": "You go and stand next to him. You put your finger into the first mark and follow it to the end. Then the second. Then the third.",
+      "next": "c33"
+    },
+    "c33": {
+      "type": "narration",
+      "text": "小龍趴在你的腳邊。桌上那一碗，牠用嘴咬著碗邊，一路端過來，沒有灑出來。牠把碗放在門檻前面。",
+      "en": "The dragon lies down at your feet. He has carried the bowl here with his teeth, and he has not lost a drop. He puts it down in front of the door.",
+      "next": "c34"
+    },
+    "c34": {
+      "type": "ending",
+      "endingId": "close-from-outside",
+      "title": "門把上綁著一條紅緞帶",
+      "entry": "五點四十分，學徒庭的鐘響了，白停在門檻外面一個手掌寬的地方，退回去了。小布自己念出對面的招牌。奧托想起那顆星叫等門星。蘿絲盛了七碗湯，我們六個人。大門關著，門把上綁著紅緞帶，門板上有三個刻痕。我把每一個都摸了一遍。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}
