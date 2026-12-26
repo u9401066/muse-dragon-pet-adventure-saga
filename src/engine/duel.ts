@@ -172,7 +172,8 @@ function foeActs(d: Duel, foe: Rules, chance: Trait | undefined): { next: Duel; 
 export interface Outcome { next: Duel; dealt: number; taken: number; blocked: boolean; /** 餘火燒掉的 */ burnt?: number }
 
 /** 作答結束一回合：答對出劍；答錯或遇上大招時對手行動 */
-export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>, foe: Rules, speed: number): Outcome {
+/** weight 是這一題的份量：動手題比較重 */
+export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>, foe: Rules, speed: number, weight = 1): Outcome {
   const intent = intentOf(d.turn, foe.period);
   // 一律取作答前的狀態，避免這一題的星星或連對改變已顯示的預告。
   const chance = opening(d, foe);
@@ -181,7 +182,7 @@ export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>,
   let mid: Duel;
   if (right) {
     const streak = d.streak + 1;
-    const base = slashDamage({ difficulty: q.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak, speedBonus: speed });
+    const base = Math.round(slashDamage({ difficulty: q.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak, speedBonus: speed }) * weight);
     const slash = gearPoints(base, d.team.perks.slash, d.slashCredit);
     dealt = Math.min(d.foeHp, base + slash.points + (chance?.effect === 'slash' ? chance.amount : 0));
     mid = {

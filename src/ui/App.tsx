@@ -432,7 +432,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         command={{ auto: save.settings.autoSkills, change: on => act({ type: 'autoSkills', on }) }}
         dress={{ save, act }} growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight, save)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
         team={teamFor(save, o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} story={save.progress.story} voice={save.settings.voice} friend={!rite(o.fight) && save.progress.restored.includes(o.fight.foe)}
-        onAnswer={(q: Question, choice) => act({ type: 'answer', id: q.id, choice }).gains}
+        onAnswer={(q: Question, choice, text) => act(text === undefined ? { type: 'answer', id: q.id, choice } : { type: 'hand', id: q.id, text, duel: true }).gains}
         onWin={() => { const gains = battle.win(o.fight); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next, undefined, o.fight.turns); return gains; }}
         start={o.start} onEnd={(won, back, missed) => battle.finish(o.fight, o.start, won, back, missed)}
         tools={{ hint: battle.left('hint'), heal: battle.left('heal') }}

@@ -1,6 +1,10 @@
 /** 喚名戰（docs/battle.md）：上方血量與真名，下方星星、計時、題目與技能 */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { HAND, handFor, handTurn } from '../engine/duel-hand.ts';
+import { KIND_SUBJECT } from '../engine/foe.ts';
+import { judge, type Hand } from '../engine/hands.ts';
 import { isLost } from '../engine/made.ts';
+import { Hands } from './Hands.tsx';
 import type { Foe, Question } from '../content/schema.ts';
 import { BREATH, breathOf, type Breath } from '../engine/breath.ts';
 import { partnerTurn } from '../../assets/battle/trials/partner.ts';
@@ -51,7 +55,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
   foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[]; /** 讀過的故事 */ story?: Readonly<Record<string, { ending: string | null }>>;
   /** 已經復名、只是來練習的夥伴 */
   /** 替禮甲喚名（Codex：regalia.ts） */ regalia?: boolean; friend: boolean; /** 解咒戰或心石試煉 */ rite?: 'curse' | 'heart' | undefined; /** 這兩種戰鬥自己準備題目 */ deck?: (() => Question[]) | undefined; /** 餘燼、保留的真名、來幫忙的夥伴 */ start: Start;
-  /** back 為這一場念回的真名比例，missed 為答錯的題 */ onEnd: (won: boolean, back: number, missed: Question[]) => void; onAnswer: (q: Question, choice: number) => Gains; onWin: () => Gains;
+  /** back 為這一場念回的真名比例，missed 為答錯的題 */ onEnd: (won: boolean, back: number, missed: Question[]) => void; /** 動手題沒有選項，改交寫下的 text */ onAnswer: (q: Question, choice: number, text?: string) => Gains; onWin: () => Gains;
   /** 行囊裡可用的提示用品與熱湯；onUse 用掉一個，成功才回傳 true */
   tools: { hint: number; heal: number }; onUse: (kind: 'hint' | 'heal') => boolean;
 }) {
@@ -67,6 +71,9 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
   const mixed = useRef<ReturnType<typeof mixedDraw> | null>(null);
   if (rite === 'curse') mixed.current ??= mixedDraw(pool.current, id => lookup(id)?.subject);
   const exam = rite ? trialGrade(grade) : foe.level;
+  /** 五年級以上，一場一題動手題。解咒、試煉和路上的殘影不出 */
+  const handAt = useRef(rite || deck || road ? -1 : handTurn(grade, lostTurn, Math.random)).current;
+  const [task, setTask] = useState<Hand | undefined>(undefined), [draft, setDraft] = useState<string | null>(null);
   const next = (d: Duel) => {
     if (mixed.current) return mixed.current(d.difficulty);
     const back = used.current.size === recallTurn ? memory.current! : [];
@@ -103,7 +110,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
   // 每一題都從頭讀起，不留在上一題捲到的位置
   useLayoutEffect(() => { sheet.current?.scrollTo(0, 0); }, [q.id]);
   const s = useShuffled(q.id, q.choices ?? [], q.answer as number);
-  const base = timeLimit(q.difficulty, q.prompt.length + (q.choices ?? []).join('').length, grade, time, !!q.figure), limit = equippedTime(base, team.perks.time);
+  const plain = timeLimit(q.difficulty, q.prompt.length + (q.choices ?? []).join('').length, grade, time, !!q.figure), base = plain && plain * (task ? HAND.time : 1), limit = equippedTime(base, team.perks.time);
   const [left, setLeft] = useState(limit ?? 0);
   const told = toldIn(q, story);
   const late = limit !== null && left <= 0;
@@ -185,11 +192,12 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
 
   const pick = (i: number) => {
     if (choosing || casting || playing || picked !== null) return;
-    const right = i === s.answer, r = answer(duel, right, q, rules, late ? 0 : speedBonus(left, limit));
-    if (!right) missed.current.push(q);
+    const right = i === s.answer, r = answer(duel, right, q, rules, late ? 0 : speedBonus(left, limit), task ? HAND.power : 1);
+    // 營火邊回頭看的是四選一；動手題已經記進錯題本
+    if (!right && !task) missed.current.push(q);
     setCasting(false);
     setPicked(i); setDuel(r.next); setNote('');
-    gain(onAnswer(q, q.choices!.indexOf(s.choices[i]!)));
+    gain(task ? onAnswer(q, -1, draft!) : onAnswer(q, q.choices!.indexOf(s.choices[i]!)));
     const counter = r.taken || r.blocked;
     const show = play(right && counter ? 1040 : 480);
     if (right) {
@@ -203,7 +211,10 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
     if (r.burnt) { scene.singe(r.burnt); if (!right) show(r.next); }
   };
   const advance = (d: Duel) => {
-    setLeft(limit ?? 0); setPicked(null); setStruck([]); setNote(''); setCasting(false); setOrdered(false); setQ(next(d));
+    const h = used.current.size === handAt ? handFor(KIND_SUBJECT[foe.kind], foe.level, d.difficulty, Math.random) : undefined;
+    if (h) used.current.add(h.id);
+    setLeft(limit ?? 0); setPicked(null); setStruck([]); setNote(''); setCasting(false); setOrdered(false); setTask(h); setDraft(null);
+    setQ(h ? { id: h.id, unitId: h.unitId, type: 'choice', difficulty: h.difficulty, prompt: h.prompt, choices: [], answer: -1, explanation: h.explanation, status: 'published' } as Question : next(d));
   };
   const enhanced = charged(duel);
   const turn = assisted && !ordered && picked !== null ? partnerTurn(duel, rules) : undefined;
@@ -355,12 +366,16 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
                 {tools.heal > 0 && duel.hp < PLAYER_HP && <button type="button" onClick={drink}>喝熱湯<small>回 {heal(duel).hp - duel.hp} 點 · 剩 {tools.heal}</small></button>}</div>}
               <div className="question-text"><span className="question-rank">{difficultyLabel[q.difficulty]}</span>{isLost(q.id) && <span className="question-rank lost">{picked === s.answer ? '回來了' : '有東西消失了'}</span>}<Ask q={q} on={voice} done={picked !== null} className="prompt" /></div>
               {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" onLoad={() => setDrawn(q.id)} />}
-              <div inert={playing} className={s.choices.every(c => c.length <= 14) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>
+              {task ? <div key={task.id} className="hand-duel"><Hands h={task} voiced={false} done={picked !== null} onChange={setDraft} />{picked !== null && <p>{picked === s.answer ? '寫對了，這一劍特別重！' : <>正確答案：<b>{task.shown}</b></>}</p>}</div>
+                : <div inert={playing} className={s.choices.every(c => c.length <= 14) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>}
               {picked !== null && <p className="why" ref={why}>{q.explanation}{told && <><br /><b>這件事，你在〈{told}〉裡讀過。</b></>}</p>}
             </div>
             {live && !choosing && !casting && more && slid !== q.id && <p className="more" role="status">往下滑，還有選項</p>}
             {casting && canUse(duel, 'breath') && !playing && <SpellBook duel={duel} rules={rules} spells={spells} lacks={lacks} paused={live && !late && limit !== null} choose={b => use('breath', b)} close={() => setCasting(false)} />}
-            {picked === null && !choosing ? <div className="partner-row">
+            {task && picked === null && !choosing && !casting ? <div className="partner-row">
+              {/* 動手題沒有選項：沒有選項的題目答案位置是 -1，寫對就當成選到它 */}
+              <span>這題自己寫，沙漏慢一倍</span><button type="button" className="go" disabled={draft === null || playing} onClick={() => pick(judge(task, draft!) ? s.answer : 0)}>寫好了</button>
+            </div> : picked === null && !choosing ? <div className="partner-row">
               {assisted ? <span>換題時由夥伴出招</span> : ready
                 ? <button className="partner-switch" type="button" disabled={playing} onClick={() => setChoosing(true)}>暫停選招</button>
                 : <span>連對三題，下一招加強</span>}
