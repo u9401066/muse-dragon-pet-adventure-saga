@@ -24,6 +24,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | 2 | `foes-040-g7` | 國一五隻：`pass-latch`、`absent-slip`、`door-keeper`、`nodding-gavel`、`leaning-wall` | `src/content/foes.json` 的描述與 `monster-list.md` |
 | 3 | `stage-040-g4` | 戰鬥背景五張：`seven-wells`、`evening-bell`、`parchment-mill`、`cloud-pasture`、`old-ferry` | 檔名 `assets/battle/<地點>.webp`，規格同 `thunder-cliff.webp`；樣子看 `src/content/maps/<地點>.json` |
 | 3 | `stage-040-g6` | 戰鬥背景六張：`north-store`、`scale-tower`、`star-tower`、`book-tower`、`tide-tower`、`road-tower` | 同上 |
+| 3 | `stage-040-g7` | 國一戰鬥背景三張：`pear-pass`（梨坡關的木門與白霧）、`late-pear`（梨樹與石板街）、`everlight-tower`（塔裡的圓桌） | 同上 |
 | 3 | `duel-040` | 五、六年級的戰鬥：關鍵時刻停下來問、首領破綻用讀過的證據、自選難題 | [`battle-depth.md`](battle-depth.md) |
 
 ### 第二批：主線插圖，畫多少收多少
@@ -32,6 +33,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 |---|---|---|
 | `pages-g4` | 四年級主線，缺 86 張 | [`scene-list.md`](scene-list.md) 裡 `ch-g4`、`m4` 開頭 |
 | `pages-g6` | 六年級主線四章，缺 105 張 | `ch-g6`、`m6` 開頭 |
+| `pages-g7` | 國一上學期、寒假、下學期主線，缺 118 張。暑假還在審稿，定稿後會加進同一份清單 | `ch-g7`、`m7` 開頭 |
 | `pages-main-g5` | 五年級改寫後的新插圖，缺 50 張 | `ch-g5`、`m5` 開頭 |
 
 三年級主線的新插圖由 Muse 畫（`agent/muse/pages-main-g3`），不要重複。每一幕先畫 `t01`，讓每一幕至少有一張，再回頭補其他節點。
@@ -46,12 +48,12 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 
 ### 可以等到 0.4.0 以後
 
-支線插圖 `quest-pages-<地點>`、路邊故事與小站插圖 `station-pages-2`、大道旁觀察牌的近景 `wayside-near`。國一的主線插圖、戰鬥背景與人物，等國一四章進遊戲後另列清單。
+支線插圖 `quest-pages-<地點>`、路邊故事與小站插圖 `station-pages-2`、大道旁觀察牌的近景 `wayside-near`。國一暑假與尾聲的插圖、百歲大龍和一百年後的學生，等定稿後另列清單。
 
 ### 畫之前請注意
 
 - 葛蘭在四年級沒有出場，四年級任何一張都不要畫他。門後的女人只畫門縫透出來的光，不畫臉。
-- 椅背後面的字、灰渡、刮頁，任何圖都不要畫出來。
+- 三到六年級的圖都不要畫出椅背後面的字、灰渡、刮頁。國一寒假的灰渡和下學期〈高椅子〉照劇本畫，但不要拿去當封面、宣傳圖或前面年級的插圖。
 - 希爾薇在六年級下學期〈急信摺角上的名字〉走後不在隊伍裡，直到暑假最後一幕才回來。中間的插圖不要畫她。
 - 圖上不寫字，文字由程式排。檔名用節點代號，畫之前看最新的劇本。
 - 三年級故事改成十四年前，四張還沒畫的圖，數量照新的說明：`m3-eleventh-ring--c03` 十三條布條、`q3-leaf-says--c06` 十一顆豆子和十四本、`q3-sixteen-soles--a01` 十四片、`q3-east-on-top--t01` 十四張。
