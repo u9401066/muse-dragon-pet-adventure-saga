@@ -1,1 +1,0 @@
-$ bun run scripts/check-lines.ts "src/content/quests/m3-eighteen-letters.json"

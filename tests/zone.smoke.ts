@@ -35,7 +35,7 @@ for (const file of readdirSync('src/content/maps').filter((f) => f.endsWith('.js
 
     test('地區名稱與大地圖一致', () => {
       const k = kingdomSchema.parse(json('src/content/maps/kingdom.json'));
-      expect([k.center.name, ...k.regions.flatMap((r) => r.stops.map((s) => s.name))]).toContain(zone.name);
+      expect([k.center.name, k.finale.name, ...(k.later ?? []).map((p) => p.name), ...k.regions.flatMap((r) => r.stops.map((s) => s.name))]).toContain(zone.name);
     });
 
     test('每個房間走得進也走得出，裡面的東西都碰得到', () => {
@@ -59,7 +59,7 @@ for (const file of readdirSync('src/content/maps').filter((f) => f.endsWith('.js
 
     test('邊緣出口走得到，起點不會碰到出口', () => {
       const seen = reachable(zone);
-      for (const g of gatesOf(zone, null).filter((e) => e.to === 'kingdom')) {
+      for (const g of gatesOf(zone, null).filter((e) => e.edge)) {
         const e = zone.exits![Number(g.id.split('-')[1])]!, [dx, dy] = { north: [0, -4], south: [0, 4], west: [-4, 0], east: [4, 0] }[e.dir] as [number, number];
         expect([e.label, seen.has(e.at.join(','))]).toEqual([e.label, true]);
         let p = { x: (e.at[0] + 0.5) * TILE, y: (e.at[1] + 0.5) * TILE };

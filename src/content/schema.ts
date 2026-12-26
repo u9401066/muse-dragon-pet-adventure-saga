@@ -158,7 +158,8 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     next: z.string().min(1),
   }),
   /** 劇情戰：foe 對應 src/content/foes.json；落敗可重來，勝利才往下走 */
-  z.object({ type: z.literal('battle'), foe: z.string().min(1), next: z.string().min(1) }),
+  /** tune：只有這一場改變的條件。年級、體力比例，以及要喊的真名（一個名字分幾次念時，每一場念一段） */
+  z.object({ type: z.literal('battle'), foe: z.string().min(1), tune: z.object({ level: gradeSchema.optional(), share: z.number().min(0.1).max(1).optional(), verse: z.string().regex(/^(\p{Script=Han}{8}){1,2}$/u, '真名要八個字，或兩排十六個字').optional() }).strict().optional(), next: z.string().min(1) }),
   z.object({
     type: z.literal('choice'),
     prompt: z.string().min(1),
@@ -177,6 +178,8 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     type: z.literal('testify'),
     speaker: z.string().min(1),
     prompt: z.string().min(1),
+    /** 問完了，對方還是不改主意。畫面不說「說錯了」，也不換成讓步的樣子 */
+    unmoved: z.literal(true).optional(),
     /** evidence 只寫在站不住腳的那幾句；值為下面 evidence 的 id */
     claims: z.array(z.object({ text: z.string().min(1), evidence: z.string().optional(), /** 被指出之後他說的話 */ reply: z.string().optional() })).min(2).max(5),
     evidence: z.array(z.object({ id: z.string().min(1), title: z.string().min(1), quote: z.string().min(1) })).min(2).max(6),
@@ -203,6 +206,22 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     explanation: z.string().min(1),
     next: z.string().min(1),
   }),
+  /** 填回去：點字卡，把缺的名字填進空格。almost 是另一個說得通的答案，填了有人回話，再填一次 */
+  z.object({
+    type: z.literal('recall'),
+    prompt: z.string().min(1),
+    answer: z.string().min(2).max(6),
+    tiles: z.array(z.string().length(1)).min(4).max(14),
+    /** 陪在旁邊看的紀錄 */
+    notes: z.array(z.object({ title: z.string().min(1), quote: z.string().min(1) })).max(6).optional(),
+    almost: z.array(z.object({ text: z.string().min(1).max(6), reply: z.string().min(1) })).optional(),
+    /** 填別的字時說的話 */
+    miss: z.string().min(1),
+    explanation: z.string().min(1),
+    next: z.string().min(1),
+  }),
+  /** 自己寫：keep 為 name 是簽名（文本裡的 {name} 會換成它），margin 是寫在書頁邊的一句話，只留在這臺裝置 */
+  z.object({ type: z.literal('write'), prompt: z.string().min(1), hint: z.string().min(1).max(60).optional(), keep: z.enum(['name', 'margin']), next: z.string().min(1) }),
   /** 分岔：flag 可用劇情旗標，或「done:<章節或支線 id>」「done:<id>:<結局 id>」 */
   z.object({
     type: z.literal('branch'),
@@ -240,6 +259,12 @@ function checkNodes(ch: { nodes: Record<string, StoryNode>; startNode?: string |
       for (const c of wrong) { if (!known.has(c.evidence!)) bad(`找不到證物 ${c.evidence}`, 'nodes', id, 'claims'); if (!c.reply) bad('被指出的那句話需要 reply', 'nodes', id, 'claims'); }
     }
     if (node.type === 'order' && new Set(node.items).size !== node.items.length) bad('排序的項目不可重複', 'nodes', id, 'items');
+    if (node.type !== 'narration' && node.type !== 'line' && JSON.stringify(node).includes('{name}')) bad('{name} 只能寫在旁白和台詞裡', 'nodes', id);
+    if (node.type === 'recall') {
+      const spare = [...node.tiles], fits = [...node.answer].every((c) => { const i = spare.indexOf(c); if (i >= 0) spare.splice(i, 1); return i >= 0; });
+      if (!fits) bad('字卡湊不出答案', 'nodes', id, 'tiles');
+      for (const a of node.almost ?? []) if (a.text === node.answer || [...a.text].some((c) => !node.tiles.includes(c))) bad(`字卡湊不出「${a.text}」`, 'nodes', id, 'almost');
+    }
     if (node.type === 'mend') {
       if (new Set(node.pieces).size !== node.pieces.length) bad('碎片的字不可重複', 'nodes', id, 'pieces');
       if (node.pieces.length % node.cols) bad('碎片的數量排不滿每一列', 'nodes', id, 'pieces');
@@ -372,7 +397,10 @@ export const kingdomSchema = z
     geo: z.object({ kmPerUnit: z.number().positive(), latHalf: z.number().positive(), lonHalf: z.number().positive(), centerLat: z.number(), cell: z.number().positive(), pxPerUnit: z.number().positive() }),
     center: placeSchema,
     practice: placeSchema.extend({ grade: gradeSchema }),
-    finale: placeSchema.extend({ grade: gradeSchema, hidden: z.literal(true) }),
+    /** after：走完哪一幕，大地圖上才出現名字；在那以前只有一片白 */
+    finale: placeSchema.extend({ grade: gradeSchema, hidden: z.literal(true), after: z.string().min(1).optional() }),
+    /** 故事走到那裡才出現的地點，不算在五區的四站裡。within：疊在哪個地點裡面，從那裡走進去 */
+    later: z.array(placeSchema.extend({ grade: gradeSchema, after: z.string().min(1).optional(), within: z.string().min(1).optional() })).optional(),
     regions: z.array(
       z.object({
         id: z.string().min(1),
@@ -387,7 +415,7 @@ export const kingdomSchema = z
     villages: z.array(placeSchema),
   })
   .superRefine((k, ctx) => {
-    const places = [k.center, k.practice, k.finale, ...k.villages, ...k.regions.flatMap((r) => r.stops)];
+    const places = [k.center, k.practice, k.finale, ...(k.later ?? []), ...k.villages, ...k.regions.flatMap((r) => r.stops)];
     for (const p of places) {
       if (p.at[0] < 0 || p.at[1] < 0 || p.at[0] > k.size[0] || p.at[1] > k.size[1]) {
         ctx.addIssue({ code: 'custom', message: `${p.name} 的座標超出地圖` });
@@ -536,8 +564,8 @@ export const zoneSchema = z
     lamp: pointSchema,
     objects: z.array(zoneObjectSchema),
     rooms: z.array(roomSchema).optional(),
-    /** 地圖邊緣的出口；at 是最靠邊的一格，目前都通往大地圖 */
-    exits: z.array(z.object({ at: pointSchema, dir: z.enum(['north', 'south', 'east', 'west']), label: z.string().min(1) })).optional(),
+    /** 出口。at 是最靠邊的一格，通往大地圖；寫了 to 就直接走進那一張圖，門也可以開在城裡（例如長明城的塔門） */
+    exits: z.array(z.object({ at: pointSchema, dir: z.enum(['north', 'south', 'east', 'west']), label: z.string().min(1), to: z.string().min(1).optional() })).optional(),
     /** 主線節拍：在哪個物件觸發哪一段劇本 */
     beats: z.array(beatSchema),
   })

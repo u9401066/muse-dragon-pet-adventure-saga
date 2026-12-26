@@ -94,7 +94,7 @@ describe('主線點燈與五門', () => {
     expect(r.refused).toBeNull();
     return r.save;
   };
-  test('本級每地五幕一盞，重玩另一結局不多算，換程度後只看當級', () => {
+  test('每地五幕一盞，重玩另一結局不多算；五卷各算各的，取點亮最多的那一卷', () => {
     let s = awake(...BREATHS);
     const own = lamps.filter(l => l.grade === 3), other = lamps.find(l => l.grade === 5)!;
     expect(own.map(l => l.zone)).toContain('millstone');
@@ -107,10 +107,10 @@ describe('主線點燈與五門', () => {
     expect(run(s, T0, { type: 'grade', grade: 5 }).progress.lighthouses).toBe(0);
     expect(s.progress.lighthouses).toBe(0);
     for (const a of other.acts.slice(0, -1)) s = finish(s, a);
-    expect(s.progress.lighthouses).toBe(0);
+    expect(s.progress.lighthouses).toBe(1); // 另一卷點亮的也算
     for (const [i, l] of own.slice(0, 3).entries()) {
       for (const a of l.acts.slice(0, -1)) s = finish(s, a);
-      expect(s.progress.lighthouses).toBe(i);
+      expect(s.progress.lighthouses).toBe(Math.max(1, i));
       s = finish(s, l.acts.at(-1)!);
       expect(s.progress.lighthouses).toBe(i + 1);
       s = finish(s, l.acts.at(-1)!, 1);
@@ -120,7 +120,7 @@ describe('主線點燈與五門', () => {
     s = parseSave({ ...s, progress: { ...old, lighthouses: 0 } });
     expect(s.progress.lighthouses).toBe(3);
     s = run(s, T0, { type: 'grade', grade: 5 });
-    expect(s.progress.lighthouses).toBe(1);
+    expect(s.progress.lighthouses).toBe(3);
     s = run(parseSave(s), T0, { type: 'grade', grade: 3 });
     expect(s.progress.lighthouses).toBe(3);
     s.dragon.stage = 'juvenile'; s.dragon.xp = xpAt(80); s.dragon.needs.bond = 100;
@@ -132,14 +132,14 @@ describe('主線點燈與五門', () => {
     expect(blocked.refused).toBe('not-ready');
     expect(blocked.save.dragon.hearts).toEqual({ fire: 1, ice: 1, wood: 1, wind: 1, earth: 1 });
   });
-  test('舊檔只有總數，留在原年級，不和同一地點重加。新檔不採信舊快取', () => {
+  test('舊檔只有總數，不和同一地點重加，翻到下一卷不會熄。新檔不採信舊快取', () => {
     let s = awake('fire');
     const { lampBase, ...old } = s.progress;
     s = parseSave({ ...s, progress: { ...old, lighthouses: 1 } });
     expect(s.progress.lighthouses).toBe(1);
     for (const a of lamps.find(l => l.grade === 3)!.acts) s = finish(s, a);
     expect(s.progress.lighthouses).toBe(1);
-    expect(run(parseSave(s), T0, { type: 'grade', grade: 5 }).progress.lighthouses).toBe(0);
+    expect(run(parseSave(s), T0, { type: 'grade', grade: 5 }).progress.lighthouses).toBe(1);
     s.progress.lighthouses = 5;
     expect(parseSave(s).progress.lighthouses).toBe(1);
   });

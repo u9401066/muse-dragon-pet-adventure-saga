@@ -83,3 +83,9 @@
 4. 同一次執行會更新 `src/content/maps/kingdom-shape.json`（河、海岸、道路、山與森林的形狀），行走世界照它鋪地，不需要另外出行走圖。
 5. 覆蓋 `assets/maps/kingdom.webp`，更新 `assets/MANIFEST.md`。
 6. 地名要和 `src/content/maps/<地區>.json` 的 `name` 完全相同，遊戲靠名稱把兩張圖接起來。
+
+## 白霧與國一的地方
+
+- 白霧有五步（`src/engine/realm.ts` 的 `MIST`），由 `mistOf`（`src/ui/content.ts`）從故事進度算：0 開頭；1 露出梨坡關；2 露出晚梨村；3 露出灰渡；大風那九天推回第 1 步；天亮以後是第 4 步，只剩天邊一小塊。
+- 還在霧裡的城鎮，大地圖、全圖、任務頁都不說名字（`inMist`）。
+- 長明塔與塔前廣場在長明城裡（`kingdom.json` 的 `later` 有 `within`），從長明城的塔門走進去。地圖的 `exits` 寫了 `to`，就是直接通往那一張圖；那張圖還沒開以前，門不會出現。

@@ -690,7 +690,7 @@
     "c18": {
       "type": "branch",
       "if": {
-        "flag": "done:m3-sixteen-years-late"
+        "flag": "done:m3-two-long-planks"
       },
       "then": "c18g",
       "else": "c18s"
@@ -714,7 +714,7 @@
     "d00": {
       "type": "branch",
       "if": {
-        "flag": "done:m3-sixteen-years-late"
+        "flag": "done:m3-two-long-planks"
       },
       "then": "d01g",
       "else": "d01s"
@@ -979,7 +979,7 @@
     "d14": {
       "type": "branch",
       "if": {
-        "flag": "done:m3-sixteen-years-late"
+        "flag": "done:m3-two-long-planks"
       },
       "then": "d15g",
       "else": "d15s"

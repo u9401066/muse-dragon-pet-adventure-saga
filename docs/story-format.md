@@ -28,10 +28,14 @@
 | `testify` | 對證：從證物選出與某句話矛盾的一份 | `speaker`、`prompt`、`claims`、`evidence`、`next` |
 | `order` | 把事情排出先後；`items` 照正確順序寫，畫面會打亂。`hint` 可換掉「依照發生的先後點選」那句，例如照圖紙的步驟修東西 | `prompt`、`items`（3–6 項）、`hint?`、`explanation`、`next` |
 | `mend` | 把撕碎的信拼回去；`pieces` 照正確位置寫（由左到右、由上到下），畫面會打散 | `prompt`、`title`、`cols`（1 或 2）、`pieces`（3–8 片，每片 28 字內）、`explanation`、`next` |
+| `recall` | 把缺的名字填回去：點字卡填進空格，填錯沒有懲罰。`almost` 是另一個說得通的答案，填了有人回話，再填一次 | `prompt`、`answer`（2–6 字）、`tiles`（4–14 張單字卡，要湊得出答案和 `almost`）、`notes?`（旁邊看的紀錄：`title`、`quote`）、`almost?`（`text`、`reply`）、`miss`（填別的字時說的話）、`explanation`、`next` |
+| `write` | 自己寫。`keep: "name"` 是簽名，之後旁白和台詞裡的 `{name}` 會換成它；`keep: "margin"` 是寫在書頁邊的一句話，只留在這臺裝置，可以空著 | `prompt`、`hint?`、`keep`、`next` |
 | `ending` | 結局，至少一個 | `endingId`、`title`、`rewards?` |
 
 - 旗標還可以寫 `done:<章節或支線 id>`、`done:<id>:<endingId>`，代表那一段已經完成（或以哪個結局完成）。
 - `testify` 的 `claims` 裡，站得住腳的話只寫 `text`；有破綻的加 `evidence`（證物 `id`）與 `reply`（被指出後他說的話）。`evidence` 的 `quote` 必須逐字出自先前讀過的殘卷。
+- `testify` 加 `"unmoved": true`：問完了，對方還是不改主意。畫面不說「說錯了」，也不換成讓步的樣子。`reply` 照樣要寫。
+- `battle` 可加 `tune`，只改這一場：`level` 換題目的年級、`share`（0.1–1）縮短戰鬥、`verse` 換掉要喊的真名（八個字或十六個字）。一個名字分三次念時，接三個 `battle`，每場 `share` 寫 0.35 左右，`verse` 各寫一段。沿用五年級以前的老朋友，在四、六年級和國一出場時寫 `level`。
 - `rewards` 用 `{ "kind": "coins", "amount": 10 }` 或 `{ "kind": "item", "id": "…" }`，物品 id 必須已存在。
 - `cast`：這份劇本新登場的人物，`{ "代號": "名字" }`。代號只用小寫英文與連字號。
 - `en`／`listen`：英文配音與聽寫字，寫法見 `english-voice.md`。`tale`、`passage` 不寫。

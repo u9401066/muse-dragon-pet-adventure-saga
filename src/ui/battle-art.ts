@@ -182,6 +182,26 @@ export const FOE_FRAMES: Readonly<Record<string, Frame>> = {
   'tankard-imp': [1018, 736, 998, 200, 221],
 };
 
+/** 圖還沒畫好的對手，先借一位體型相近的老朋友上場。正式圖登記進 FOES 以後，這裡的借用就自動不算數 */
+export const STAND_IN: Readonly<Record<string, string>> = {
+  'beam-giant': 'gate-gargoyle',
+  'lamp-moth': 'parchment-wyvern',
+  'scraped-sheep': 'loose-page',
+  'river-serpent': 'parchment-wyvern',
+  'waiting-boots': 'hollow-armor',
+  'scale-sentinel': 'grain-measure',
+  'star-hound': 'cairn-hound',
+  'quill-harpy': 'loose-page',
+  'tide-choir': 'prow-siren',
+  'last-footprint': 'hollow-armor',
+  'pass-latch': 'bridge-colossus',
+  'absent-slip': 'loose-page',
+  'door-keeper': 'chest-mimic',
+  'nodding-gavel': 'tankard-imp',
+  'leaning-wall': 'gate-gargoyle',
+};
+for (const [id, like] of Object.entries(STAND_IN)) if (!FOES[id]) { FOES[id] = FOES[like]!; (FOE_FRAMES as Record<string, Frame>)[id] = FOE_FRAMES[like]!; }
+
 /** 新圖和墨線備援以整張畫布計。正式圖的影子、落腳和受擊效果都以可見部分為準。 */
 export function foeMeasure(id: string, meters: number, width: number, height: number) {
   const [foot, body, tallest, radius, widest] = FOE_FRAMES[id] ?? [height, height, height, width / 2, width / 2];

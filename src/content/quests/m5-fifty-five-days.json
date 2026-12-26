@@ -1,0 +1,738 @@
+{
+  "questId": "m5-fifty-five-days",
+  "title": "朵兒念出畫掉的名字",
+  "curriculum": [
+    "社 Dc-III-1",
+    "國 Bd-III-1",
+    "國 Bb-III-1"
+  ],
+  "grade": 5,
+  "thread": "main",
+  "act": 5,
+  "status": "published",
+  "zone": "east-bridge",
+  "giver": "洛克",
+  "note": "收到信的人都到了。大家把別的年份也排上桌子。朵兒幫伊達奶奶找名字，念著念著，念到了一行畫掉的字。",
+  "needs": [
+    "done:m5-same-winter"
+  ],
+  "cast": {
+    "apprentice": "諾拉",
+    "locke": "洛克",
+    "dorrie": "朵兒",
+    "captain": "船長",
+    "granny-ida": "伊達奶奶",
+    "kober": "寇爾",
+    "elsa": "愛爾莎"
+  },
+  "beats": [
+    {
+      "object": "ff-locke",
+      "at": "a01",
+      "until": "b01",
+      "objective": "又有一輛車到了客棧。洛克和諾拉在屋子裡，去跟他們打招呼"
+    },
+    {
+      "object": "long-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "五個塔的規矩，是哪一年開始的？到長桌把舊紙排排看"
+    },
+    {
+      "object": "long-table-west",
+      "at": "c01",
+      "until": "d01",
+      "objective": "伊達奶奶在桌子那頭找自己的名字，朵兒在幫她念。過去看看"
+    },
+    {
+      "object": "board-lantern",
+      "at": "d01",
+      "until": "e01",
+      "objective": "屋子裡沒有人說話。到路口去，那裡只有一盞燈"
+    },
+    {
+      "object": "inn-hearth",
+      "at": "e01",
+      "until": "f01",
+      "objective": "隔天早上，希爾薇在爐子旁邊。去找她"
+    },
+    {
+      "object": "long-table",
+      "at": "f01",
+      "objective": "洛克說，他有一件事一直不敢說。大家都在長桌旁邊等你們"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ff-locke",
+      "kind": "npc",
+      "sprite": "apprentice",
+      "name": "洛克",
+      "at": [
+        8,
+        8
+      ],
+      "room": "inn-hall",
+      "when": "before",
+      "talk": [
+        "我請了十天假。老師說好，然後她看了一眼窗框，說，七天。",
+        "這是葛妲託我帶的羊鈴。她說，借給你們聽，聽完要還。"
+      ]
+    },
+    {
+      "id": "ff-years",
+      "kind": "clue",
+      "sprite": "ledger",
+      "name": "上下兩排的年表",
+      "at": [
+        2,
+        4
+      ],
+      "room": "inn-hall",
+      "when": "after",
+      "talk": [
+        "上面一排是五條規矩，下面一排是那年一月的五件事。每一張上面都有人用鉛筆添了幾個字：「當時有人說過。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "long-table",
+      "talk": [
+        "桌子正中間擺著五個人的名字：葛蘭、伊蓮、賽勒斯、瑪芮、羅德。底下寫著：「去問他們。」第一個名字旁邊畫了一座塔。"
+      ]
+    },
+    {
+      "object": "sh-kober",
+      "talk": [
+        "你們去衡塔，看見葛蘭大人，替我跟他說，門簿我寫到最後一天了。",
+        "……你們要是問到後來怎麼了，寫信給我。我現在有地址了，就是這家客棧。"
+      ]
+    },
+    {
+      "object": "elsa",
+      "talk": [
+        "四條老街、河、斷橋，我都畫好了。再往東邊，我留白。等你們問回來再畫。",
+        "你那天坐在路口，寇爾陪你站了一夜，他沒有告訴你吧？他站在你後面。"
+      ]
+    },
+    {
+      "object": "finn",
+      "talk": [
+        "“A letter for Three Lamps Harbor!” 希爾薇寄給補網婆婆的信，我用油布包了三層，綁在胸口。這一封我不會拿去墊鞋子！"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月二十三日傍晚，門口又停了一輛車。洛克從星塔來，諾拉從書庫來，兩個人在半路上碰見，一路上都在比誰的本子記得比較細。里歐帶著朵兒坐芬恩的車，也到了。",
+      "en": "On the evening of August twenty-third, more people came. Locke and Nora met on the road. Dorrie came with her father.",
+      "listen": "evening",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dorrie",
+      "expr": "excited",
+      "text": "我第一次坐車坐三天！燈交給比爾看，他說他一定不會睡著。我一路打燈給別的車看，有四輛車回我！",
+      "en": "My first long trip! Bill is watching our lamp. I used my little one, and four carts answered me!",
+      "next": "a02a"
+    },
+    "a02a": {
+      "type": "narration",
+      "text": "諾拉的背包裡裝了三本本子，洛克的裝了四本。諾拉說她記了路上的每一棵樹，洛克說他記了樹上的每一隻鳥。兩個人互相借來看，看著看著，都拿出筆，把對方漏掉的補上去。",
+      "en": "Nora wrote about every tree on the road. Locke wrote about every bird in the trees. Then they checked each other's books.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "希爾薇替每個人盛湯，盛到最後，鍋子裡只剩一點點。你馬上把自己的碗推給她。她看著那碗湯，又看看你，說：「你這兩個月，到底怎麼了？」你說：「我不餓。」肚子卻叫了一聲。",
+      "en": "Sylvie gave everyone soup. You gave her your bowl. \"What is wrong with you these days?\" she asked.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "locke",
+      "text": "這是我抄的五張舊紙，還有葛妲的羊鈴。你信上只要那幾天的，可是我想，那幾天以前的事，說不定也有用。",
+      "en": "I copied five old papers for you. They are from before that January, but maybe they can help.",
+      "listen": "before",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我也帶了三張。書庫裡蓋著「核對中」的，一張蓋了二十四年，還在核對。",
+      "en": "I have three, too. The library is still checking them. One of them is twenty-four years old.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "前幾天排好的五份紀錄還在桌上，一月五日到十二日，排成一排。洛克把五張舊紙放在上面那一排的空位，順序全是亂的。他請大家先不要動下面那一排。",
+      "en": "The five papers were still in one line. Locke put five older papers above them, but they were not in order.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "洛克抄來的五張舊紙",
+      "text": "【甲　牧羊人葛妲說的，洛克寫】\n海邊換了新的燈語簿以後，又過三年，星塔派人來，說鈴不用自己聽了，塔裡會發天氣籤。各地守鈴的人都把鈴退回去。我把這一個藏在羊的脖子上，羊沒有退。\n\n【乙　新版燈語簿的序】\n請讓每個人都看得懂。……停幾下的小黑點，我也拿掉了。　瑪芮　四百零七年\n\n【丙　穀窖的舊告示】\n各地的小倉，今年起併到大倉，由衡塔一起數，免得有的地方多、有的地方少。\n（告示底下有人寫：去年他們才收走我們的簿子，今年又收走我們的麥子。）\n\n【丁　書塔的通知】\n各鎮的藥方、簿子、軍令，抄好以後先送書塔核對，核對好了就寄還。　四百零五年\n（諾拉寫在旁邊的：有三本還沒有寄還。）\n\n【戊　路塔的告示】\n從今天起，路以總表為準。表上沒有的路，不要走。\n（愛爾莎寫在旁邊的：那是地圖滿十年的那一年。圖是三百九十三年畫的。）",
+      "glossary": [
+        {
+          "word": "併",
+          "meaning": "把幾個合成一個"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-fifty-five-days-p01-1",
+          "level": "infer",
+          "prompt": "甲沒有寫年份。照紙上的話推算，守鈴的人是哪一年把鈴退回去的？",
+          "choices": [
+            "四百零三年",
+            "四百零七年",
+            "四百一十年",
+            "四百一十三年"
+          ],
+          "answer": 2,
+          "explanation": "甲寫「海邊換了新的燈語簿以後，又過三年」。乙寫著新版燈語簿是四百零七年，再過三年就是四百一十年。"
+        },
+        {
+          "id": "m5-fifty-five-days-p01-2",
+          "level": "infer",
+          "prompt": "丙的底下寫：「去年他們才收走我們的簿子。」這句話可以跟哪一張放在一起，算出丙的年份？",
+          "choices": [
+            "甲，牧羊人說的話",
+            "乙，燈語簿的序",
+            "丁，書塔的通知",
+            "戊，路塔的告示"
+          ],
+          "answer": 2,
+          "explanation": "收走簿子的是書塔，丁寫著四百零五年。丙是隔一年，所以是四百零六年。"
+        },
+        {
+          "id": "m5-fifty-five-days-p01-3",
+          "level": "evaluate",
+          "prompt": "五張紙都寫了收走或改掉的理由。把理由放在一起讀，哪一種看法最公道？",
+          "choices": [
+            "每一條都想幫忙，也都拿走了一樣東西",
+            "五座塔早就說好，要一起騙大家",
+            "五條規矩都沒有用，一開始就不該訂",
+            "只有路塔的規矩不好，別的都很好"
+          ],
+          "answer": 0,
+          "explanation": "小倉有多有少，燈語會看錯，藥方會抄錯，每一條都有理由。可是簿子、麥子、鈴、停頓、河邊的人說的話，也就這樣一樣一樣交了出去。"
+        }
+      ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "把上面那一排照年份排好，從最早的一條規矩開始。",
+      "hint": "地圖三百九十三年畫，滿十年是哪一年？",
+      "items": [
+        "路，以路塔的總表為準",
+        "簿子，先送書塔核對",
+        "小倉，併到衡塔的大倉",
+        "燈語，拿掉停頓的小黑點",
+        "羊鈴，退給星塔"
+      ],
+      "explanation": "圖三百九十三年畫，滿十年是四百零三年；簿子四百零五年；小倉隔一年，四百零六年；燈語四百零七年；再過三年退鈴，四百一十年。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "排好了，你退後一步看。上面那排從四百零三年到四百一十年，下面那排只有四百一十三年一月的幾天。諾拉看看上面，又看看下面，忽然把手按在桌上，不讓紙被風吹走。",
+      "en": "Now there were two lines. The top line was seven years long. The bottom line was only a few days in January.",
+      "listen": "January",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "surprised",
+      "text": "等一下。上面每一張的下面，好像都可以放一張下面的。",
+      "en": "Wait. Every paper in the top line goes with one in the bottom line.",
+      "next": "o02"
+    },
+    "o02": {
+      "type": "order",
+      "prompt": "上面一排是路、簿子、小倉、燈語、羊鈴。照這個先後，把那年一月發生的事排在底下。",
+      "hint": "第一格是路。那一年，誰找不到路？",
+      "items": [
+        "隊伍照舊圖走，找不到渡口",
+        "軍令抄漏一個字，沒有人敢改",
+        "那裡沒有存糧，只能等船送來",
+        "No 後面的停頓，沒有寫下來",
+        "鈴停了一整天，沒有人去聽"
+      ],
+      "explanation": "路只看總表，就不問河邊的人；字只由書塔核對，別人看出漏字也不敢改；小倉併走了，那裡只能等船；停頓拿掉了，兩句話黏成一句；鈴退回去了，停了也沒有人知道。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "沒有人說話。你本來以為，把紙排好，就會知道是誰的錯。可是你從左邊看到右邊，又從右邊看到左邊，每一條規矩都是為了幫忙，每一張旁邊也都有人小小地寫過一句：這樣好像不太對。",
+      "en": "You wanted to know who was wrong. But every rule was made to help people. And someone had always said, \"Is this right?\"",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "那裡的人，本來自己會看水，會打燈，會留糧。……後來，是誰在看？",
+      "en": "They could watch the river. They could use lamps. They could keep food. So who was watching for them later?",
+      "listen": "watching",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "這一次，連幼龍都沒有搶著回答。愛爾莎把燈芯剪短，燈亮了一點。洛克低頭寫了幾個字，又劃掉。大家都累了，說剩下的明天再看。你最後一個上樓，走到一半，又回頭看了一眼桌子。",
+      "en": "Nobody answered. Elsa cut the lamp, and it became brighter. \"Let's look at the rest tomorrow,\" she said.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "八月二十四日，伊達奶奶也坐車來了，帶了一車瓜，說要謝謝大家。吃完瓜，船長從大衣裡拿出半本簿子，放在長桌的另一頭。「信上寫，一張也不要漏。」他說。你手上的瓜掉在地上。",
+      "en": "Ida came with a cart of melons. Then the captain put a thin book on the table. \"You said every paper,\" he said.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“You told her, right?” 你跟她說過了吧？兩個月了。我想，這一本現在可以拿出來了。",
+      "en": "You told her, right? It was two months ago. So I brought it with me.",
+      "listen": "months",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "他用海語說，說得很小聲，只有你聽見。你張開嘴，還沒有想好要說什麼，朵兒已經把簿子翻開了。伊達奶奶的眼睛看不清小字，請她幫忙念。",
+      "en": "You could not answer him in time. Dorrie had the book open. She was reading it to Ida.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "朵兒念名單給伊達奶奶聽",
+      "text": "朵兒念得很大聲，每一個字都咬得清清楚楚。\n\n「十一號。這個名字不見了。八十一歲，膝蓋不好，會打呼。問過，人不在。」\n\n「誰會打呼？」伊達奶奶說。\n\n「十二號，她隔壁的，會織布。問過，人不在。十三號，養兩隻羊。羊不能上船，要先跟他說。問過，人不在。」\n\n伊達奶奶把手上的瓜放下來。\n\n「養兩隻羊的，是老吳。他就住在我後面，現在也是。」她說，「織布的是阿春的媳婦。這本子是誰寫的？什麼叫人不在？我在啊！我一直都在！」\n\n她很生氣，拐杖在地上敲了兩下。船長把帽子拿下來，跟她說對不起，說潮塔的水手真的去過，每一扇門都敲了，不知道村子已經搬走。伊達奶奶聽完，還是很生氣，不過她拍拍朵兒的手，說：「妳繼續念。我聽聽還有誰不在。」\n\n一個，又一個。伊達奶奶伸出手指算，朵兒念到「人不在」，她就點一次頭。前半本裡一共十三個，她認得六個。她要船長把這六個名字記下來，帶回潮塔去，一個也不准寫錯。\n\n你站在桌子的另外一邊。\n\n第二排念完了，還有第三排，第四排，第五排。你應該走過去把簿子拿走。你應該說，朵兒，先不要念。你的腳沒有動。你想，也許她念到第五排就累了。也許瓜會先吃完。你看見希爾薇在爐子旁邊洗碗，袖子捲得高高的，一面洗一面聽，聽到比爾那一行一定會笑。\n\n「第六排，靠船邊。」朵兒念，「五十一號，是你耶！」她抬起頭對你揮手，「識字，會游一點點，講話很快，叫他慢慢說！」\n\n大家都笑了。\n\n「五十二號，幼龍，一隻！」\n\n「我有號碼！」幼龍跳起來。\n\n「五十三號……」朵兒把簿子拿近一點，歪著頭，「這一行畫掉了。可是還看得見。希爾薇。」\n\n她很高興，因為她又認得一個。她轉過身，用手指著爐子那邊。\n\n「希爾薇！妳就是被畫掉的那個人！」\n\n屋子裡一下子沒有聲音了。幼龍本來在數自己的號碼，數到一半也停了，尾巴慢慢垂到地上。\n\n希爾薇把碗放進水裡，兩隻手在圍裙上擦了擦，走過來。朵兒這時候才覺得好像哪裡不對，把簿子慢慢推到她面前。希爾薇低下頭，先看那三個字，再看那條用尺畫的線，再看旁邊的字。那幾個字很短，她看了很久。\n\n“She will give it away,” 船長說。他說得幾乎聽不見。會讓給別人。\n\n「嗯。」希爾薇說，「我會。」\n\n她把手指放在那一行上，從這一頭慢慢移到那一頭。然後她沒有看船長，也沒有看朵兒。她抬起頭，看著你。\n\n你的臉已經替你說了。\n\n「你知道多久了？」她問。",
+      "glossary": [
+        {
+          "word": "識字",
+          "meaning": "看得懂字"
+        }
+      ],
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "所有的人都看著你。你想……",
+      "options": [
+        {
+          "text": "說出日子：「五十五天。」",
+          "next": "c04a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "said-fifty-five"
+            }
+          ]
+        },
+        {
+          "text": "先解釋：「我是怕妳難過，才沒有說。」",
+          "next": "c04b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "said-reason-first"
+            }
+          ]
+        }
+      ]
+    },
+    "c04a": {
+      "type": "narration",
+      "text": "「五十五天。」你說。你不用算，你每天都在數。說完你又說：「以後不會了，我以後什麼都告訴妳。」她聽著，沒有點頭，也沒有搖頭，只看著你的手。你的手一直抓著桌邊，抓得指甲都白了。",
+      "en": "\"Fifty-five days,\" you said. You did not have to count. \"I will tell you everything from now on.\"",
+      "next": "c05"
+    },
+    "c04b": {
+      "type": "narration",
+      "text": "她等你說完。「嗯。」她說，「多久？」你只好說：「五十五天。」她慢慢把這個數目又說了一次。三燈港也在裡面，補網的老婆婆也在裡面，學煮湯的那天晚上也在裡面。",
+      "en": "She waited. \"How long?\" she asked again. \"Fifty-five days,\" you said. She said the number again, slowly.",
+      "listen": "number",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "sad",
+      "text": "我答應過那位老婆婆，說會有她的位子。你就站在旁邊。",
+      "en": "I promised that old woman a seat. You were standing right there.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你說不出話。她把簿子合起來，還給船長，說了一聲謝謝。然後她走回去，把剩下的碗洗完，生火，煮湯，跟平常一樣。只是她一直沒有回頭。",
+      "en": "You could not speak. She gave the book back and said thank you. Then she washed the other bowls. She did not look back.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "dorrie",
+      "expr": "sad",
+      "text": "我是不是念錯了什麼？我每個字都照上面念的。",
+      "en": "Did I read something wrong? I only read the words on the page.",
+      "listen": "page",
+      "next": "c07a"
+    },
+    "c07a": {
+      "type": "line",
+      "speaker": "granny-ida",
+      "expr": "gentle",
+      "text": "妳念得很好。……瓜還有半顆，拿去，妳跟妳爸爸分一分。",
+      "en": "You read very well. There is still some melon. Take it, and share it with your father.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "里歐把朵兒抱起來，說她一個字也沒有念錯。天黑了，湯煮好了，香味跑得滿屋子都是。你坐在樓梯上等。從你們一起出門那天到現在，每天晚上，她都會喊你吃飯。那天晚上，她沒有喊。",
+      "en": "It got dark, and the soup was ready. Every night, Sylvie called you for dinner. That night, she did not call you.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你走到路口，坐在燈底下。莫里正在站崗，看看你的臉，把自己的外套放在你旁邊，走到遠一點的地方去看路。河床裡的水已經乾了，蟲子叫得很大聲。",
+      "en": "You went out and sat under the lamp. Mori put his coat next to you. Then he left you alone.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你想起伊蓮託洛克問你的那一題：你要是知道一件會讓人難過的事，會今天說，還是等一等？你連想都沒有想，就說，當然馬上說。諾拉也說過，下次要替她決定以前，先問她。",
+      "en": "You remembered Locke's question. \"The truth is sad. Do you say it today, or do you wait?\" You said, \"Today, of course!\"",
+      "listen": "truth",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "我也知道。你那天回來，身上有害怕的味道。我問你怎麼了，你說沒有，我就相信你了。",
+      "en": "I smelled something that day. I asked you, and you said, \"Nothing.\" So I believed you.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "你把手札拿出來，翻到空白的一頁。你從六月三十日寫起，一天寫一行，每一行都寫那一天你本來可以說的時候。寫到半夜，燈油添了一次，才寫完最後一行。",
+      "en": "You opened your notebook. You wrote one line for every day. On every day, you had a time to tell her.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "五十五行日期",
+      "text": "（學徒的手札。只抄其中幾行。）\n\n六月三十日　名單在我手上。她就在窗戶外面，離我二十步。\n七月一日　我煮了一鍋湯。煮湯比說話容易。\n七月二日　她又跟我說話了。我想，等明天。\n七月八日　下雨，大家都沒有出門。有一整天的時間。\n七月十二日　船長說，可以說的時候就告訴她。我跟她說，他叫我們路上小心。\n七月十四日　她笑到蹲在地上。我想，不要弄壞今天。\n七月十五日　她答應老婆婆會有位子。我正要開口，幼龍跑過來，我就沒有再說。\n七月二十八日　她教我認水鳥。旁邊一個人也沒有。\n八月三日　伊達奶奶說，水手去找過她。我知道是哪一本名單，沒有說。晚上我寫了五封信，請別人一張也不要漏。\n八月十七日　席拉問寇爾：「你怎麼不問我？」\n八月二十日　牆上那張紙寫著：我也看見了。\n八月二十三日　她問我，這兩個月到底怎麼了。我說，我不餓。\n\n數了一遍，五十五行。\n我每天都想，今天說會讓她難過。\n我沒有想過，她要是從別人那裡聽到，會怎麼樣。",
+      "glossary": [
+        {
+          "word": "手札",
+          "meaning": "隨身帶著，記事情用的小本子"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-fifty-five-days-p02-1",
+          "level": "interpret",
+          "prompt": "七月一日寫著「煮湯比說話容易」。這一行是什麼意思？",
+          "choices": [
+            "他很會煮湯，不太會說故事",
+            "他對她好，卻躲開該說的那件事",
+            "煮湯的時候不可以開口說話",
+            "希爾薇比較喜歡喝湯，不愛聊天"
+          ],
+          "answer": 1,
+          "explanation": "那天他特別早起煮湯，是想讓她高興。可是最要緊的那件事，他沒有說。做別的事來補，比開口容易。"
+        },
+        {
+          "id": "m5-fifty-five-days-p02-2",
+          "level": "infer",
+          "prompt": "八月三日那一行，為什麼也算「本來可以說的時候」？",
+          "choices": [
+            "那天他有五張信紙，可以多寫一封給她",
+            "那天船長剛好把名單帶到客棧裡來",
+            "他請別人什麼都不要漏，自己卻漏了一件",
+            "那天希爾薇問他信裡面寫了什麼"
+          ],
+          "answer": 2,
+          "explanation": "他在信上寫「一張也不要漏」，那時候他自己就知道有一張紙沒有拿出來。"
+        },
+        {
+          "id": "m5-fifty-five-days-p02-3",
+          "level": "evaluate",
+          "prompt": "學徒每天都有理由不說。讀完整頁，哪一點最能說明，那些理由合起來出了問題？",
+          "choices": [
+            "每一行寫的天氣都不太一樣",
+            "這裡只抄了幾行，還有很多沒抄",
+            "他寫到半夜，把燈油都用完了",
+            "等了五十五天，剛好的時候都沒有來"
+          ],
+          "answer": 3,
+          "explanation": "每一天單獨看，「等明天」都說得通。五十五個明天排在一起，就看得出來，剛好的時候不會自己來。"
+        }
+      ],
+      "next": "d04a"
+    },
+    "d04a": {
+      "type": "narration",
+      "text": "寫到一半你才發現，有好幾天，那個時候根本不用找。她就坐在你旁邊剝豆子，旁邊一個人也沒有，連風都停了。你那天寫的是：「她問我，好不好吃。我說好吃。」",
+      "en": "On some days, it was easy. She was next to you, and nobody else was there. You only said, \"The soup is good.\"",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你闔上手札的時候，聽見後面有人換了一隻腳站。你回過頭，什麼人也沒有，只有一盞燈，掛在木架上，燈油是滿的。",
+      "en": "You heard someone behind you. You turned around, but there was only a lamp. It was full of oil.",
+      "listen": "full",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "希爾薇把湯放在門口",
+      "text": "第二天早上，你打開房門，差一點踢到一個碗。\n\n碗上蓋著盤子，盤子上放著湯匙，湯匙擺得很正。你蹲下來，把盤子掀開。湯還是熱的。海帶一把，不多也不少，上面放了兩塊你愛吃的麵餅。\n\n希爾薇坐在走廊的那一頭，背靠著牆，膝蓋上放著她的勤務本子。她的頭髮還沒有綁，紅緞帶繞在手上。\n\n「我佇遮。」她說。\n\n那是渡口話，你在三燈港聽人說過，就是「我在這裡」。漁船晚上進港，看不見岸，岸上的人就會這樣喊。你從來沒有聽她說過渡口話。她自己好像也愣了一下，不知道這一句是從哪裡學來的。\n\n你端著碗坐到她旁邊，離她一個人的寬度。幼龍從你們中間擠過來，那一個人的寬度就沒有了。你喝了一口湯，鹹淡剛好。你說好喝，說完又覺得這句話說過太多次了，就低下頭，一口一口喝完。\n\n你把那一頁五十五行拿給她看。她一行一行看，看得很慢。看到七月十四日，她的嘴角動了一下。看到八月三日，她把那一頁放在膝蓋上，不看了。\n\n「我不是氣上面沒有我。」她說，「我看了那一行，我想，寫的人好懂我。真的有船要開的話，我會讓的。」\n\n「那妳氣什麼？」幼龍問。\n\n「我氣我答應了一個八十歲的人，還睡得很好。」她說，「我睡得很好，是因為你沒有告訴我。」\n\n你把湯匙放回碗裡。\n\n「你那時候覺得，我聽了會怎麼樣？」她問。\n\n「會難過。」\n\n「嗯，會。」她說，「會難過，然後我就會去問。第二天就會去問，那位老婆婆的位子，誰可以寫。五十五天，可以問到很多事。」\n\n走廊的窗戶外面，有人在提水，水桶碰到井邊，咚的一聲。樓下有人輕輕地走，像是怕吵到誰。你想了好久，想找一句比「對不起」好的話，找不到，就說了對不起。她點點頭。她沒有說沒關係。\n\n「我們來定一件事。」她把緞帶咬在嘴裡，開始綁頭髮，說得有點含糊，「以後，看到哪一張紙上寫著誰，就先拿給那個人看。不管上面寫什麼。」\n\n「好。」你說。\n\n「不管好的壞的。」\n\n「好。」\n\n「我也一樣。」她把結拉緊，左邊壓右邊，「你問過我一句話，在旗桿底下。」\n\n你不敢動。那是六月的事了。你後來想過很多次，那天木板上站了多少人，每個人都轉過頭來，她連可以躲的地方都沒有。\n\n「我不知道。」她說，「我是真的不知道。我記得的事，都從書庫開始。再早一點，就是白的。大家看著我，我很怕我說不出來。」她把手放在本子上，「下次你問我，在沒有人的地方問。我會說我不知道，可是我會跟你說。」",
+      "glossary": [
+        {
+          "word": "含糊",
+          "meaning": "說話不清楚"
+        }
+      ],
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "幼龍聽完，馬上跑下樓。牠說牠也要先看寫著自己的紙。牠把長桌上的每一張都翻了一遍，找出二十三張有牠名字的，請諾拉念給牠聽。全部都是告狀。",
+      "en": "\"I want to read the papers about me, too!\" said the dragon. It found twenty-three. They all said, \"The dragon was bad.\"",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "smile",
+      "text": "「幼龍吃掉書籤一枚。」「幼龍坐在菜籃上。」「幼龍說牠沒有吃，嘴邊有果醬。」這一張還蓋了「核對無誤」。",
+      "en": "\"The dragon ate a bookmark.\" \"The dragon sat on the vegetables.\" This one is checked. It is true.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "希爾薇坐到窗邊去寫信，寫給三燈港那位補網的老婆婆。她沒有寫好聽的話，寫完還念給你聽，請你寫信封。你寫壞了兩個，第三個才寫好。",
+      "en": "Sylvie wrote a letter to the old woman in Three Lamps Harbor. You wrote the name on the front three times.",
+      "listen": "front",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "「七月我答應您會有位子。那時候我不知道位子是誰寫的，我說得太快了。我會去問清楚，問到了，再寫信告訴您。」",
+      "en": "I promised you a seat too fast. I did not know who writes the list. I will ask, and then I will write to you again.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "她把信交給芬恩，回來打開勤務本子。八月二十四日那一行只有三個字：「知道了。」她在底下寫上今天的日期，想了一會兒，寫了四個字，沒有遮起來，就讓它攤開在桌上，等墨水乾。",
+      "en": "She opened her own notebook. Yesterday, she wrote, \"Now I know.\" Today, she wrote a new line, and she did not hide it.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "「我想知道。」",
+      "en": "I want to know.",
+      "listen": "know",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "伊達奶奶走以前，請朵兒把那半本名單再翻開一次。十一號那一行，名字的地方是白的。她自己拿筆，一筆一筆寫上「伊達」，又把「人不在」畫掉，在旁邊寫了一個很大的「在」。",
+      "en": "Ida opened the list again. She wrote her name in the empty space. Next to it, she wrote one big word: \"Here.\"",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "granny-ida",
+      "expr": "smile",
+      "text": "另外那五個，我回去叫他們自己來寫。船長，你不要偷偷幫他們寫。寫錯了，我會敲你的門。",
+      "en": "The other five will write their own names. Captain, don't write for them. If it is wrong, I will come to your door!",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“Ask first. Then write.” 先問，再寫。第八條船，我還沒有答應瑪芮。我會跟她說，要我當船長可以，名單要一個一個問過本人。",
+      "en": "Ask first, then write. I will tell Maree, \"I can sail your ship. But first, we must ask everyone on the list.\"",
+      "listen": "ask",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "那天下午，大家都圍到長桌旁邊來了。希爾薇把自己的本子也放上去，放在行軍手記後面空著的地方。洛克看著那四個字，臉慢慢紅了，把毛線帽拉下來，又推上去。",
+      "en": "That afternoon, everyone came to the long table. Sylvie's notebook was there, too. Locke looked at her words, and his face turned red.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "locke",
+      "text": "我也有一件事。……老師的窗框上，每天刻一道。我以為她在數過了幾天。後來我才發現，她是在數還剩幾天。我數過，我不敢說。",
+      "en": "My teacher cuts a line on her window every day. She is not counting the old days. She is counting the days that are left.",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "布莉跟我說，葛蘭大人有一張糧食的單子，壓在秤底下。全國的人，只算了短短幾天份。她問是不是算錯了，他說沒有錯。",
+      "en": "Brie saw Glenn's plan for food. It was for everyone in the kingdom, but only for a few days.",
+      "listen": "plan",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "“Eight ships.” 八條大船，全國的人坐不下，也不出海打魚。我問過瑪芮，什麼時候要開？她說，到時候你就知道。",
+      "en": "Eight big ships, and they never go out. I asked Maree, \"When will they leave?\" She said, \"You will know.\"",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "老師每天晚上在書塔抄書，抄到手發抖。我請他去睡，他都說同一句話，來不及了。……我沒有問他，來不及做什麼。",
+      "en": "My teacher copies books all night. He always says, \"There is no time.\" I never asked him, \"No time for what?\"",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "line",
+      "speaker": "elsa",
+      "text": "元帥也一樣。搬四個村子，一個比一個快。最後一個村子，房子的漆還沒有乾，就叫人搬進去了。",
+      "en": "The marshal, too. He moved four villages, each one faster. The paint on the last houses was still wet.",
+      "listen": "paint",
+      "next": "f07"
+    },
+    "f07": {
+      "type": "narration",
+      "text": "你把五張白紙排開，一張寫一個人：葛蘭、伊蓮、賽勒斯、瑪芮、羅德。算幾天的糧，數剩幾天，抄書來不及，造船等著開，搬村子搬得那麼快。你看著看著，手臂上的毛都站起來了。",
+      "en": "You wrote five names on five papers. Food for a few days. Lines on a window. Books, ships, and villages.",
+      "next": "f08"
+    },
+    "f08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "他們都在趕時間！是不是在趕同一天？",
+      "en": "They are all in a hurry! Is it the same day?",
+      "next": "f09"
+    },
+    "f09": {
+      "type": "narration",
+      "text": "沒有人回答得出來是哪一天。洛克說，窗框上的數目他不想在這裡說，怕自己數錯，他要回去再數三遍，寫信告訴你們。大家點點頭，沒有人逼他。",
+      "en": "Nobody knew which day. \"I will count again, three times,\" said Locke. \"Then I will write to you.\"",
+      "listen": "count",
+      "next": "f10"
+    },
+    "f10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我在蛋裡聽見的那五個人，裡面有一個一直在數數，數得好快好快。……跟葛蘭在穀窖數麥子的聲音，一樣。",
+      "en": "In my egg, I heard someone counting, very, very fast. It sounded like Glenn in the granary!",
+      "next": "f11"
+    },
+    "f11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "那五個人，都在那裡。……他們知道後來怎麼了。",
+      "en": "Those five people were there. They know what happened next.",
+      "next": "f12"
+    },
+    "f12": {
+      "type": "narration",
+      "text": "希爾薇站起來，走到門口，往東邊看。她想現在就去。寇爾也走過去，站在她旁邊。他說那邊他走過，只剩下白白的一片，連路都沒有。去了，也找不到人可以問。",
+      "en": "Sylvie looked east. She wanted to go there now. \"I went there,\" said Cole. \"It is all white. There is nobody to ask.\"",
+      "listen": "nobody",
+      "next": "f13"
+    },
+    "f13": {
+      "type": "line",
+      "speaker": "kober",
+      "expr": "gentle",
+      "text": "先去問那五個人。問清楚他們在準備什麼。葛蘭大人最肯回信，秋天他就要回衡塔了，可以先找他。",
+      "en": "Ask those five people first. What are they getting ready for? Start with Glenn. He always answers letters.",
+      "next": "ch02"
+    },
+    "ch02": {
+      "type": "choice",
+      "prompt": "要去衡塔找葛蘭了。桌上這麼多紙，你想帶哪一樣給他看？",
+      "options": [
+        {
+          "text": "上下兩排的年表。讓他看見別的塔也排在旁邊。",
+          "next": "g01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "bring-two-rows"
+            }
+          ]
+        },
+        {
+          "text": "寇爾的門簿，寫著他數了三遍都不夠的那一頁。",
+          "next": "g01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "bring-door-book"
+            }
+          ]
+        }
+      ]
+    },
+    "g01a": {
+      "type": "narration",
+      "text": "愛爾莎用薄紙把上下兩排都描下來，摺成一小本。諾拉在每一張旁邊寫上抄的人和日期。她寫得很快，寫完只看了一遍，沒有再抄第二份。",
+      "en": "Elsa copied the two lines onto thin paper. Nora wrote the date on each one. This time, she did not copy it twice.",
+      "next": "g02"
+    },
+    "g01b": {
+      "type": "narration",
+      "text": "寇爾把門簿拿起來，用袖子擦了擦封面，放進你的背包。「大人要是問，」他說，「就說我沒有寫錯。」他想一想又說：「也跟他說，我現在有睡覺。」",
+      "en": "Cole put his old book in your bag. \"Tell him that I made no mistake,\" he said. \"And tell him that I sleep now.\"",
+      "listen": "bag",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "八月三十一日，你們回到長明城。燭匠街沒有變，露露長高了，跑出來先抱幼龍，再抱你。明天是新學期，媽媽拿出一張學徒單，要你幫忙填。",
+      "en": "On August thirty-first, you came home. Your little sister ran out. Your mother had a school paper on the table.",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "narration",
+      "text": "你寫上自己的名字，年紀，學幾年了。下一格是「母親全名」。你拿著筆，筆尖停在紙上。你知道她愛吃橘子皮，知道她縫衣服的時候會哼歌，可是她的名字，你想了又想，不知道。",
+      "en": "The next line was \"Mother's name.\" You stopped. You knew her songs, but you did not know her name.",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "narration",
+      "text": "墨水在紙上暈開一個小點。你一直都只叫她媽媽。廚房裡，刀子一下一下敲在板子上，她在切蔥。你把筆放下，那一格還空著。你站起來，往廚房走過去。",
+      "en": "You always called her \"Mum.\" You put down your pen. She was in the kitchen, and you walked to the door.",
+      "listen": "kitchen",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "i-want-to-know",
+      "title": "希爾薇寫下：我想知道",
+      "entry": "朵兒把名單念出來，希爾薇才知道自己被畫掉了。她問我知道多久了，我說五十五天。隔天早上，她把湯放在我的門口。我們約好，看到寫著誰的紙，先給那個人看。她在本子上寫了四個字：「我想知道。」塔裡的五個人好像都在趕同一天，我們要去衡塔問葛蘭。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

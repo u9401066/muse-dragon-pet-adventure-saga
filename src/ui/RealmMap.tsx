@@ -3,12 +3,12 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import mapImage from '../../assets/maps/kingdom.webp';
 import type { Zone } from '../content/schema.ts';
 import { rideTo, visited, type Ride } from '../engine/chart.ts';
-import { onOffer, stateOf, trackedOf } from '../engine/quest.ts';
+import { onOffer, stateOf, trackedOf, sealed } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
-import { kingdom, quests, zones } from './content.ts';
+import { inCastle, inMist, kingdom, quests, stopNamed, zones } from './content.ts';
 import { realm, stampOf } from './realm.ts';
 
-const stopOf = (z: Zone) => (z.home ? kingdom.center.at : kingdom.regions.flatMap((r) => r.stops).find((s) => s.name === z.name)!.at);
+const stopOf = (z: Zone) => stopNamed(z.name).at;
 const WHY: Record<Exclude<Ride, 'ok'>, string> = {
   here: '你現在就在這裡。', unknown: '還沒去過。第一次要自己走，走到了，驛馬才認得路。',
   closed: '時候還沒到，路口封著。', wild: '這裡沒有大道，驛馬走不進來。先走回大道上，再叫牠。',
@@ -21,11 +21,13 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
   useLayoutEffect(() => { const el = box.current!, w = (el.firstElementChild as HTMLElement).offsetWidth; el.scrollTo((w * me[0]) / W - el.clientWidth / 2, (w * me[1]) / W - el.clientHeight / 2); }, []);
   const offers = onOffer(quests, progress).filter((q) => q.thread !== 'main').map((q) => ({ q, state: stateOf(q, progress) }));
   const road = !!zone || realm().byRoad(...at);
-  const spots = zones.map((z) => {
+  // 塔前的幾張圖在長明城裡，目標標在城上
+  const goal = target && inCastle(target) ? zones.find((z) => z.home) : target;
+  const spots = zones.filter((z) => !inCastle(z) && !inMist(z, progress)).map((z) => {
     const been = visited(z, progress), here = offers.filter((o) => o.q.zone === z.id);
     // 沒去過的地方只標出下一站，其餘留給孩子自己發現
-    return { z, been, goal: target?.id === z.id, taken: here.filter((o) => o.state === 'taken').length, open: been ? here.filter((o) => o.state === 'open').length : 0 };
-  }).filter((s) => s.been || s.goal || s.z.closed);
+    return { z, been, goal: goal?.id === z.id, taken: here.filter((o) => o.state === 'taken').length, open: been ? here.filter((o) => o.state === 'open').length : 0 };
+  }).filter((s) => s.been || s.goal || (s.z.closed && !sealed(s.z, progress)));
   const info = pick && spots.find((s) => s.z.id === pick.id)!, ride = pick && rideTo(pick, zone?.id ?? null, road, progress), following = trackedOf(quests, progress);
   const css = ([x, y]: readonly [number, number]) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
   return (

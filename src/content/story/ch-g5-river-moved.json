@@ -24,13 +24,35 @@
   "startNode": "a01",
   "nodes": {
     "a01": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m5-crossed-out-name"
+      },
+      "then": "a01a",
+      "else": "a01b"
+    },
+    "a01a": {
+      "type": "narration",
+      "text": "你們沿著大路，從三燈港往東走了四天，要找十六年前有人打燈求救的那段河岸。大路旁邊是一條乾掉的河，河床上全是石頭。第四天下午，路到了盡頭，前面出現了一座橋。",
+      "en": "You walked east for four days. There was a dry river by the road, full of stones. Then you saw a bridge.",
+      "next": "a02"
+    },
+    "a01b": {
       "type": "narration",
       "text": "你們照船長說的，沿著乾掉的河往東走，要找十六年前有人打燈求救的那段河岸。河床很危險，山上一下雨，水就會沖下來，所以你們多半走在岸上。第四天下午，前面出現了一座橋。",
+      "en": "You walked east by the dry river. You were looking for the people who asked for help. Then you saw a bridge.",
       "next": "a02"
     },
     "a02": {
       "type": "narration",
       "text": "橋從這一岸伸出去，伸到一半就沒有了。對面那一岸，也伸出半截來，中間空了一大段。橋底下一滴水也沒有，只有石頭。這就是船長說的，那座斷掉的橋。",
+      "en": "It went out from this side, and then it stopped in the air. There was no water under it, only stones.",
+      "next": "a02b"
+    },
+    "a02b": {
+      "type": "narration",
+      "text": "你想起書庫裡那些「待查」的紙，最後一張寫著：東橋的橋腳鬆了，請在冬天以前，派人來看。那是四百一十二年十月寫的。原來說的就是這座橋。後來，沒有人來看。",
+      "en": "You remembered an old paper in the library. \"East Bridge is not safe. Please send someone before winter.\" Nobody came.",
       "next": "a03"
     },
     "a03": {
@@ -44,6 +66,7 @@
     "a04": {
       "type": "narration",
       "text": "路口橫著一條粗繩，不讓人走上斷橋。繩子後面釘了一長排木牌，旁邊的木架上掛著一盞燈，油加得滿滿的。架子底下的泥地上，有兩個踩得很深的鞋印。",
+      "en": "A rope closed the road. There was a line of wooden signs, and a lamp full of oil.",
       "next": "a05"
     },
     "a05": {
@@ -57,6 +80,7 @@
     "a06": {
       "type": "narration",
       "text": "「前面沒有路。」有人在你們背後說。幼龍嚇得整隻跳了起來。一個高高瘦瘦的女人提著一壺燈油，離你們只有三步，可是誰也沒有聽見她走過來。",
+      "en": "\"There is no road,\" said a voice. A tall woman was three steps away, and nobody had heard her.",
       "next": "a07"
     },
     "a07": {
@@ -84,6 +108,7 @@
     "a10": {
       "type": "narration",
       "text": "她叫愛爾莎，在路旁開客棧。她說，站在路口攔車的那個人，前天到北邊去幫忙了，明天晚上才回來。「他每天來我這裡喝粥，」她說，「可是他沒有說過名字，我也沒有問。」",
+      "en": "She was Elsa, and she had an inn. \"The man with the lamp eats here every day,\" she said. \"I never asked his name.\"",
       "next": "a11"
     },
     "a11": {
@@ -97,6 +122,7 @@
     "a12": {
       "type": "narration",
       "text": "愛爾莎正在替燈加油。聽見這句話，她整個人愣住了，油滿出來，流了一地，她都沒有發現。過了好一會兒，她才把壺蓋旋緊。",
+      "en": "Elsa was putting oil in the lamp. She heard this and stopped. The oil ran onto the ground.",
       "next": "a13"
     },
     "a13": {
@@ -109,6 +135,7 @@
     "b01": {
       "type": "narration",
       "text": "客棧裡有一張很長的桌子，坐得下三十個人，今天卻只有你們。愛爾莎說，從前橋還在，一天有六十輛車從門口過。後來橋斷了，大家改走別的路，別的客棧也跟著搬走了。",
+      "en": "The table was long enough for thirty people. Today there was only you. The other inns were gone.",
       "next": "b02"
     },
     "b02": {
@@ -130,11 +157,13 @@
     "b04": {
       "type": "narration",
       "text": "愛爾莎沒有回答，端來一大碗熱湯，幼龍馬上忘了自己問過什麼。等牠把碗舔乾淨，才聞到牆邊的櫃子裡有奇怪的味道。櫃子上了鎖，門縫裡夾著一小角厚紙。",
+      "en": "She did not answer. She brought hot soup. Then the dragon smelled something strange in the cupboard.",
       "next": "b05"
     },
     "b05": {
       "type": "narration",
       "text": "愛爾莎本來在桌子的另一頭收碗。你一眨眼，她已經站在櫃子前面，用背擋住了門。看得出來，她不想讓人看見裡面的東西。",
+      "en": "Elsa was at the other end of the table. A second later, she was in front of the cupboard.",
       "next": "b06"
     },
     "b06": {
@@ -148,6 +177,7 @@
     "b07": {
       "type": "narration",
       "text": "愛爾莎看了希爾薇很久，終於拿出鑰匙。「我年輕的時候在軍隊裡當斥候，走在最前面探路。」她說，「十六年前的冬天，我們接到命令去救人，全隊的人就跟著一張圖走。」",
+      "en": "Elsa took out a key. \"I was a scout in the army,\" she said. \"We followed a map to help some people.\"",
       "next": "b08"
     },
     "b08": {
@@ -161,6 +191,7 @@
     "b09": {
       "type": "narration",
       "text": "她把碎紙倒在長桌上。幼龍用鼻子一片一片推開，數到八，就沒有了。「還有一片呢？」你問。「丟了。」愛爾莎答得好快，好像不想讓你們再問下去。",
+      "en": "She put the pieces on the table. The dragon counted eight. \"Where is number nine?\" \"I lost it,\" she said, too fast.",
       "next": "m01"
     },
     "m01": {
@@ -184,6 +215,7 @@
     "b10": {
       "type": "narration",
       "text": "圖上每一座山、每一口井都畫得很用心，看不出哪裡畫錯了。愛爾莎又拿來一本薄薄的簿子，是當年軍隊每天寫的行軍手記。那一次到底怎麼了，裡面都有寫。",
+      "en": "The mountains and the wells were all neat. Then Elsa brought a thin old notebook from the army.",
       "next": "p01"
     },
     "p01": {
@@ -252,19 +284,6 @@
           ],
           "answer": 3,
           "explanation": "別的日子，手記把問的話和答的話都寫了出來，只有這一天，只說「一事」和「已回答」。那個斥候看見或聽見了什麼，讀的人完全不知道。"
-        },
-        {
-          "id": "ch-g5-river-moved-p01-5",
-          "level": "evaluate",
-          "prompt": "有人說：「他們到得那麼晚，一定是在路上偷懶。」手記裡哪一點最能反駁他？",
-          "choices": [
-            "路上接連遇到了大霧",
-            "每天都走了二十四公里",
-            "帶的麵包只剩下一半",
-            "每天都有人提出問題"
-          ],
-          "answer": 1,
-          "explanation": "八日到十二日，每一天都寫著「行二十四公里」，一天也沒有少走。大霧和麵包都是他們遇到的難處，不能直接說明他們有沒有停下來偷懶。"
         }
       ],
       "next": "b11"
@@ -294,23 +313,32 @@
     "b14": {
       "type": "narration",
       "text": "「你們去就好。」愛爾莎說，「我還要顧鍋子。」可是鍋子早就空了。夜裡你下樓喝水，看見她坐在門邊，膝蓋上放著一雙很舊的軟底靴，看了又看。其實她也想去。",
+      "en": "\"You go. I have to watch my pot,\" said Elsa. But the pot was empty. That night, she sat with her old boots.",
       "next": "c01"
     },
     "c01": {
       "type": "narration",
-      "text": "第二天是大晴天。愛爾莎看了上游的天，聽了聽風，才把麵包包好交給你們。她說，要找從前的渡口，就去問羅恩。他們家住在河邊好幾十年，每年都有記帳。",
+      "text": "第二天是大晴天。愛爾莎看了上游的天，聽了聽風，才把麵包包好交給你們。她說，要找從前的渡口，就去問羅恩。他們家住在河邊好幾十年，什麼都會記下來。",
+      "en": "The next day was sunny. \"Ask Ron about the old ferry,\" said Elsa. \"His family writes everything down.\"",
+      "next": "c01b"
+    },
+    "c01b": {
+      "type": "narration",
+      "text": "你們正要出門，芬恩趕著貨車到了，海莉船長叫他送一簍魚乾來。愛爾莎看看他，又看看爐子上的鍋子，把湯勺放到他手裡。芬恩還沒坐下，就開始幫忙顧鍋子了。",
+      "en": "Then Finn came with his cart and a box of dry fish. Elsa put a big spoon in his hand. Now he had to watch the pot.",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
       "text": "羅恩正在田邊量他的田。聽見你們要找從前的渡口，他把量繩一放，領著你們去看一塊靠在石牆邊的舊門板。門板上密密麻麻，刻滿了字。",
+      "en": "Ron was in his field. He took you to an old door by a wall. There were numbers all over it.",
       "next": "c03"
     },
     "c03": {
       "type": "line",
       "speaker": "ron",
       "text": "這是我們家的老門板。房子拆了三次，門都沒有丟。河離我們家有多遠，每年都刻在上面。",
-      "en": "We built our house again three times, but we always kept this old door. It tells you where the river was.",
+      "en": "This is our old door. We built the house again three times, but we kept the door. It tells you where the river was.",
       "next": "p02"
     },
     "p02": {
@@ -379,19 +407,6 @@
           ],
           "answer": 0,
           "explanation": "那一年寫著：「我帶他過河，去看東岸那根繫船的木樁，他把樁子畫上去了。」畫圖的人親自到過渡口，還有人帶路。別的年分說的，都是後來河和橋怎麼變。"
-        },
-        {
-          "id": "ch-g5-river-moved-p02-5",
-          "level": "interpret",
-          "prompt": "蓋橋的師傅說：「這一次河不會再走了。」和前後的紀錄一起讀，最合理的看法是什麼？",
-          "choices": [
-            "他只看了幾年安穩，就以為會一直安穩",
-            "他故意騙人，好讓大家出錢蓋橋",
-            "他說對了，河真的沒有再離開過",
-            "他弄錯了步數，橋蓋在沒有水的地方"
-          ],
-          "answer": 0,
-          "explanation": "蓋橋前後，步數都是「三百步」，看起來真的停住了。可是更早以前，河從一千二百步一路走過來；六年以後，它又走了。師傅說的是那幾年的樣子。"
         }
       ],
       "next": "c04"
@@ -399,6 +414,7 @@
     "c04": {
       "type": "narration",
       "text": "羅恩摸著最底下那一行，那是他三十三歲那年刻的。「橋斷以後，我往上游走了一整天，」他說，「坐下來吃麵包，才聽見水在另外一邊。原來河搬到那裡去了。」",
+      "en": "Ron touched the last line. \"I was thirty-three,\" he said. \"I walked all day, and then I heard the water.\"",
       "next": "c05"
     },
     "c05": {
@@ -419,6 +435,7 @@
     "d01": {
       "type": "narration",
       "text": "河床邊立著警告牌：「只在晴天走河床。下雨、打雷、上游天黑，馬上回到岸上。」羅恩先念一遍，看看上游的天，又問擺渡人，昨天山上有沒有打雷。都沒有問題，他才帶你們下去。",
+      "en": "\"Only walk here on a sunny day,\" said the sign. Ron looked at the sky first. Then you went down.",
       "next": "d02"
     },
     "d02": {
@@ -432,6 +449,7 @@
     "d03": {
       "type": "narration",
       "text": "河床上全是石頭，每一顆都圓圓滑滑的。羅恩說，它們從山上下來的時候，本來有稜有角，在水裡一路滾，你撞我，我撞你，滾到這裡就磨圓了。",
+      "en": "The stones were all round. They came down from the mountain, and the water rolled them for years.",
       "next": "d04"
     },
     "d04": {
@@ -444,6 +462,7 @@
     "d05": {
       "type": "narration",
       "text": "羅恩在沙地上畫出一條彎彎的溝，再慢慢倒水。水流到轉彎的地方，全往外邊擠，外邊的沙就塌下來，被水帶走。裡邊的水流得慢，沙就停在那裡，越積越多。",
+      "en": "Ron made a small river in the sand. On the outside, the sand fell in. On the inside, it stayed.",
       "next": "d06"
     },
     "d06": {
@@ -458,11 +477,13 @@
     "d07": {
       "type": "narration",
       "text": "「平常就這樣，河每年往旁邊挪一點點。」羅恩說。接著，他把剩下的半桶水一口氣倒下去。「這是大水。」水沖破沙溝，從旁邊更低的地方流走，原來那條溝一下子就乾了。",
+      "en": "\"It moves a little every year,\" said Ron. Then he put in all the water. The river jumped to a new place!",
       "next": "d08"
     },
     "d08": {
       "type": "narration",
       "text": "你看看沙地上那條乾掉的小溝，再看看腳底下這條大河床，也是彎彎的，乾乾的。原來十六年前也來了一場大水，河一下子就搬走了。",
+      "en": "You looked at the big dry river under your feet. Sixteen years ago, a flood came, and the river moved away.",
       "next": "d09"
     },
     "d09": {
@@ -475,11 +496,13 @@
     "e01": {
       "type": "narration",
       "text": "羅恩從自家門口數起，每走一百步，就放一顆石頭。放下第七顆的時候，面前出現七棵柳樹，一樣粗，一樣高，彎彎地排成一條線。這裡離水那麼遠，誰會把柳樹種成這樣？",
+      "en": "Ron put down a stone every hundred steps. At number seven, you saw seven trees in one long line.",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
       "text": "第八棵今年春天被風吹倒了，已經鋸成幾段。田的主人席拉正坐在上面磨刀，請你們看樹幹的切口。樹一年長一圈，你和幼龍一起數，數到二十七。",
+      "en": "Number eight fell down this spring. Sheila was sitting on it. You counted the rings: twenty-seven.",
       "next": "e03"
     },
     "e03": {
@@ -500,17 +523,19 @@
     "e05": {
       "type": "narration",
       "text": "四百二十九減二十七，是四百零二。門板上寫過這一年！「大水！」幼龍喊了出來，「一個晚上少了三百步，剩下六百步！」羅恩點點頭：「六百步是走到西岸。再加上河寬一百步，剛好七百步。」",
+      "en": "It was the year 402. \"The flood!\" cried the dragon. \"Six hundred steps, and one hundred more for the river!\"",
       "next": "e06"
     },
     "e06": {
       "type": "narration",
       "text": "「所以，這裡就是那一年的東岸！」你說。大水退掉以後，河的東邊就在這一排柳樹這裡。羅恩看看柳樹，他數了一輩子步子，從來沒有想過，河的另一邊會長出樹來。",
+      "en": "\"So this was the side of the river that year!\" you said. Ron had never thought about the trees.",
       "next": "t01"
     },
     "t01": {
       "type": "tale",
       "title": "八棵柳樹",
-      "text": "「這些樹是怎麼來的？你們問對人了。」席拉說，「那一年我十二歲。」\n\n大水是夜裡來的。大家躲到高地上，蹲了一整晚，只聽見大水轟隆轟隆，把石頭和樹都沖走了。\n\n天亮以後，河不在原來的地方了。\n\n原來有水的地方，剩下好大一片泥，又黑又亮，平平的，連一根草也沒有。大人叫我們不可以踩，看起來是硬的，踩下去會陷到膝蓋。我們就坐在高地上看。看了好幾天，什麼事也沒有。\n\n後來有一天，風很大，天上飄下好多白白的毛，像下雪。那是柳樹的種子。上游的柳樹很多，每年都飄，飄到草地裡，草太密，種子碰不到土。飄到水裡，就漂走了。只有這一年，水邊空著長長的一條溼泥，誰也沒有來占。\n\n過了幾天，泥的邊上出現一條淡淡的綠線，細得像有人用筆畫的。\n\n泥乾透了，大人才准我們過去。那條綠線全是小柳樹，比我的手指還矮，成千上百棵。大的把小的擠掉，羊又來吃掉一半，隔年剩下幾十棵，再隔年剩下十幾棵。長到比我高的時候，剩下八棵。\n\n我們剛好八個小孩，一個人分一棵。我分到最邊邊那棵。\n\n後來有人搬去北邊，有人出嫁，蓋橋的時候來了好多新的人，大橋上車子叮叮噹噹。再後來，橋也沒有了。我每次割麥子割到這裡，還是會數一遍，一、二、三、四、五、六、七、八，都在。\n\n今年春天那場風過後，我來數，數到七。\n\n倒掉的是我那一棵。\n\n我想了三天，才捨得把它鋸開。鋸開才知道，它幫我把年紀記得好好的。我把最粗的那一段留下來，做成一張凳子。\n\n坐起來很穩。你要不要坐坐看？",
+      "text": "「這些樹是怎麼來的？你們問對人了。」席拉說，「那一年我十二歲。」\n\n「那幾天一直下雨。我爸爸每天晚上拿一根棍子插在水邊，隔天早上去看，棍子就到水裡去了。他插了四天，第五天，他沒有插棍子，直接叫我們穿鞋。」\n\n大水是夜裡來的。大家躲到高地上，蹲了一整晚，只聽見大水轟隆轟隆，把石頭和樹都沖走了。\n\n天亮以後，河不在原來的地方了。\n\n原來有水的地方，剩下好大一片泥，又黑又亮，平平的，連一根草也沒有。大人叫我們不可以踩，看起來是硬的，踩下去會陷到膝蓋。我們就坐在高地上看。看了好幾天，什麼事也沒有。\n\n後來有一天，風很大，天上飄下好多白白的毛，像下雪。那是柳樹的種子。上游的柳樹很多，每年都飄，飄到草地裡，草太密，種子碰不到土。飄到水裡，就漂走了。只有這一年，水邊空著長長的一條溼泥，誰也沒有來占。\n\n我那時候想，這些毛真笨，飄到哪裡就算哪裡，也不挑一挑。\n\n過了幾天，泥的邊上出現一條淡淡的綠線，細得像有人用筆畫的。\n\n泥乾透了，大人才准我們過去。那條綠線全是小柳樹，比我的手指還矮，成千上百棵。大的把小的擠掉，羊又來吃掉一半，隔年剩下幾十棵，再隔年剩下十幾棵。長到比我高的時候，剩下八棵。\n\n我們剛好八個小孩，一個人分一棵。我分到最邊邊那棵。分到以後就要負責，天旱的時候提水來澆，冬天用稻草把樹腳包起來，羊來了要趕羊。我弟弟那棵長得最慢，他每天來罵它，罵了一年，它就追上了。\n\n後來有人搬去北邊，有人出嫁，蓋橋的時候來了好多新的人，大橋上車子叮叮噹噹。再後來，橋也沒有了。以前那八個小孩，現在只剩我還住在這裡。我每次割麥子割到這裡，還是會數一遍，一、二、三、四、五、六、七、八，都在。\n\n今年春天那場風過後，我來數，數到七。\n\n倒掉的是我那一棵。\n\n我想了三天，才捨得把它鋸開。鋸開才知道，它幫我把年紀記得好好的。我把最粗的那一段留下來，做成一張凳子。\n\n坐起來很穩。你要不要坐坐看？",
       "glossary": [
         {
           "word": "陷",
@@ -526,6 +551,7 @@
     "e07": {
       "type": "narration",
       "text": "你坐上那張柳樹凳子，真的很穩。眼前是一大片麥田。席拉說，這塊地的麥子長得特別好，因為底下全是河留下來的泥。河在的時候，這裡只能捕魚；河走了，才能種麥子。",
+      "en": "You sat on the wooden chair. There was a big field of wheat. The river had left good earth here.",
       "next": "e08"
     },
     "e08": {
@@ -539,6 +565,7 @@
     "f01": {
       "type": "narration",
       "text": "圖是三百九十三年畫的，那一年是一千二百步，加上河寬，就是一千三百步。羅恩放下第十三顆石頭，剛好就在木樁旁邊！可是愛爾莎已經坐在木樁上了，懷裡抱著兩捲紙。",
+      "en": "Ron put down stone number thirteen by an old post. But Elsa was already sitting there with two maps!",
       "next": "f02"
     },
     "f02": {
@@ -559,11 +586,13 @@
     "f04": {
       "type": "narration",
       "text": "她先攤開你們拼好的舊圖，再打開另一張新的。新圖是她自己畫的。這十六年，她每年春天都沿著河走一遍，看看河搬到了哪裡，回來就把圖改一改。",
+      "en": "She opened the old map, and then a new one. Every spring she walked along the river and changed it.",
       "next": "f05"
     },
     "f05": {
       "type": "narration",
       "text": "你們把兩張圖疊在一起，對著光看。山疊上了山，井也疊上了井。舊圖畫渡口的地方，新圖上寫著：「木樁，不知道是什麼。」只有河沒有疊上，新的河，離舊的好遠好遠。",
+      "en": "You put one map on the other. The mountains were in the same place. Only the river was different.",
       "next": "f06"
     },
     "f06": {
@@ -617,6 +646,7 @@
     "g02": {
       "type": "narration",
       "text": "愛爾莎慢慢站起來。木樁上有一圈一圈的凹痕，是從前繫船的繩子磨出來的。這就是圖上的渡口。她把手放進凹痕裡，不用低頭找，就放得很準，好像從前摸過。",
+      "en": "There were old marks from a rope on the post. Elsa's hand found them at once.",
       "next": "g03"
     },
     "g03": {
@@ -631,7 +661,7 @@
     "t02": {
       "type": "tale",
       "title": "愛爾莎說起大霧那幾天",
-      "text": "「那天早上霧很大。」愛爾莎說，「我們剛走過河床，我的靴帶鬆了。我摸到一根木樁，就坐下來綁。」\n\n「就是這一根？」\n\n「我的手摸到這些凹痕。我想，大概是拴牛的。後面的人在催，我就站起來走了。」\n\n她停了一下。\n\n「我就坐在渡口上面，還是東岸的渡口。也就是說，圖上的那條河，我們早就走過去了，根本不用再找船。」她說，「可是沒有人知道。大家還是往前走，去找渡口。」\n\n那天他們沿著水邊，走了二十四公里。水一直在右手邊，白白的，看不見對岸。晚上紮了營，別人煮湯，她照規矩走到營地外面，趴下來，把耳朵貼在地上。\n\n「水會走路，走路就有聲音。右邊那麼大一片，我聽了很久，一點聲音也沒有。」\n\n「那是什麼水？」幼龍小聲問。\n\n「大水留下來的，積在平地上，不會動。真正的河在左邊。很遠，可是很大聲，像一大群馬在跑。圖上，河在右邊。」\n\n她馬上回去報告。元帥還沒有睡，圖攤在膝蓋上。\n\n她說：「河在左邊，右邊那一片不是河。給我一根長竿子，我去探一探有多深。」\n\n元帥問她：「圖上怎麼畫？」\n\n她說：「圖上在右邊。」\n\n「圖無誤。」元帥說。他沒有生氣，還把自己的毯子分給她，叫她快去睡，明天還要走。\n\n麥田裡靜悄悄的，連羅恩都忘了玩他的石頭。\n\n「妳可以自己拿竿子去試啊。」幼龍說。\n\n「我想過。」愛爾莎說，「我又想，圖上寫著水深，那麼多人都看過圖，也許是我聽錯了。」\n\n「可是妳報告了，妳有說！」\n\n「說了一次。」愛爾莎說，「說過了，就輪到他想，不輪到我了。我是這樣告訴自己的。」\n\n第二天晚上，她又去聽。第三天晚上，她還是去聽。兩個晚上，她都走到帳篷前面。帳篷裡有燈，有人在說話，有人問是不是走過頭了，她就在外面站著，等他們說完。等著等著，燈就熄了。\n\n「十二日，霧散了。我不用再問誰，把竿子往右邊的水裡一插。」\n\n她伸出手，在自己的腳踝上比了一下。\n\n「只到這裡。」\n\n沒有人動。風從右邊來，麥子全朝著左邊低下去。\n\n「我們以為是大河，不敢過去，白白繞了三天。其實走過去就好了。」愛爾莎說，「找個大人，拿竿子在前面一步一步探，別人踩著他的腳印走。從第一天起，就可以走過去。」",
+      "text": "「那天早上霧很大。」愛爾莎說，「我們剛走過河床，我的靴帶鬆了。我摸到一根木樁，就坐下來綁。」\n\n「就是這一根？」\n\n「我的手摸到這些凹痕。我想，大概是拴牛的。後面的人在催，我就站起來走了。」\n\n她停了一下。\n\n「我就坐在渡口上面，還是東岸的渡口。也就是說，圖上的那條河，我們早就走過去了，根本不用再找船。」她說，「可是沒有人知道。大家還是往前走，去找渡口。」\n\n那天他們沿著水邊，走了二十四公里。水一直在右手邊，白白的，看不見對岸。晚上紮了營，別人煮湯，她照規矩走到營地外面，趴下來，把耳朵貼在地上。\n\n「水會走路，走路就有聲音。右邊那麼大一片，我聽了很久，一點聲音也沒有。」\n\n「那是什麼水？」幼龍小聲問。\n\n「大水留下來的，積在平地上，不會動。真正的河在左邊。很遠，可是很大聲，像一大群馬在跑。圖上，河在右邊。」\n\n她馬上回去報告。元帥還沒有睡，圖攤在膝蓋上。\n\n她說：「河在左邊，右邊那一片不是河。給我一根長竿子，我去探一探有多深。」\n\n元帥問她：「圖上怎麼畫？」\n\n她說：「圖上在右邊。」\n\n「圖無誤。」元帥說。他沒有生氣，還問她腳上的水泡好了沒有，把自己的毯子分給她，叫她快去睡，明天還要走。「水深，」他說，「我不能讓妳去試。從前有人試過。」\n\n麥田裡靜悄悄的，連羅恩都忘了玩他的石頭。\n\n「妳可以自己拿竿子去試啊。」幼龍說。\n\n「我想過。」愛爾莎說，「我又想，圖上寫著水深，那麼多人都看過圖，也許是我聽錯了。」\n\n「可是妳報告了，妳有說！」\n\n「說了一次。」愛爾莎用手指摸著木樁上的凹痕，「說過了，就輪到他想，不輪到我了。我是這樣告訴自己的。」\n\n第二天晚上，她又去聽。第三天晚上，她還是去聽。兩個晚上，她都走到帳篷前面。帳篷裡有燈，有人在說話，有人問是不是走過頭了，她就在外面站著，等他們說完。等著等著，燈就熄了。\n\n「十二日，霧散了。我不用再問誰，把竿子往右邊的水裡一插。」\n\n她伸出手，在自己的腳踝上比了一下。\n\n「只到這裡。」\n\n沒有人動。風從右邊來，麥子全朝著左邊低下去。\n\n「我們以為是大河，不敢過去，白白繞了三天。其實走過去就好了。」愛爾莎說，「找個大人，拿竿子在前面一步一步探，別人踩著他的腳印走。從第一天起，就可以走過去。」",
       "glossary": [
         {
           "word": "紮了營",
@@ -647,6 +677,7 @@
     "g04": {
       "type": "narration",
       "text": "希爾薇什麼也沒有說，把自己的水壺遞過去。愛爾莎接過來，忘了喝。幼龍慢慢靠近她，鼻子碰到她左腳的舊靴子，忽然停住了，聞了一下，又聞一下。",
+      "en": "Sylvie gave Elsa some water, but she forgot to drink it. The dragon smelled her left boot.",
       "next": "g05"
     },
     "g05": {
@@ -660,6 +691,7 @@
     "g06": {
       "type": "narration",
       "text": "愛爾莎脫下左邊的靴子，從鞋墊底下拿出一小片摺起來的紙。「其實我沒有丟。」她說，「這個角平常都捲著，從來沒有人注意過上面有字。等我把圖撕開，才看見。那時候已經太晚了。」",
+      "en": "Elsa took a small paper out of her boot. \"I did not lose it,\" she said. \"I read it too late.\"",
       "next": "p03"
     },
     "p03": {
@@ -713,19 +745,6 @@
           "explanation": "九日、十日、十一日，每一夜都畫著一隻耳朵和朝左的箭頭。手記只提到第一次報告，這張紙卻記下了後面兩夜。"
         },
         {
-          "id": "ch-g5-river-moved-p03-4",
-          "level": "interpret",
-          "prompt": "十一日的箭頭「描了好幾次，紙都快描破了」。畫的人那時候最可能是什麼心情？",
-          "choices": [
-            "嫌自己畫得太醜，想改漂亮一點",
-            "害怕紙太薄，會看不清楚方向",
-            "心裡越來越急，卻只對著紙說",
-            "已經放心了，慢慢畫著打發時間"
-          ],
-          "answer": 2,
-          "explanation": "她每夜聽見的都一樣，心裡越來越確定，卻只在帳篷外面站著，沒有再報告。說不出去的話，她用力描在紙上。"
-        },
-        {
           "id": "ch-g5-river-moved-p03-5",
           "level": "evaluate",
           "prompt": "愛爾莎說過：「那張圖害了我們。」讀完第九片，最公道的說法是哪一個？",
@@ -743,12 +762,45 @@
     },
     "h01": {
       "type": "narration",
-      "text": "「圖早就說了，要問住在河邊的人，滿十年要重畫。」愛爾莎說，「是我們沒有好好讀。我怪了它十六年。」她把第九片放到舊圖的洞上，剛剛好。大家幫忙扶著，讓她自己貼回去。",
+      "text": "「圖早就說了，要問住在河邊的人，滿十年要重畫。」愛爾莎說，「是我們沒有好好讀。我怪了它十六年。」她把第九片放到舊圖的洞上，剛剛好。她正要貼，手停了下來，把那幾行字又看了一遍。",
+      "en": "\"The map told us to ask the people by the river,\" said Elsa. She put the last piece in the hole.",
+      "next": "h01a"
+    },
+    "h01a": {
+      "type": "line",
+      "speaker": "elsa",
+      "expr": "sad",
+      "text": "……這個「圖」字，我認得。最後一橫往上翹，跟軍令底下的簽名一樣。畫這張圖的人，就是羅德元帥自己。",
+      "en": "I know this hand. The marshal wrote his orders the same way. He made this map himself.",
+      "listen": "himself",
+      "next": "h01b"
+    },
+    "h01b": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "是他自己寫，滿十年要重畫！那他為什麼一直說「圖無誤」？",
+      "en": "He wrote \"ten years\" himself! Then why did he say the map was right?",
+      "next": "h01c"
+    },
+    "h01c": {
+      "type": "narration",
+      "text": "愛爾莎說，圖滿十年那一年，本來要重畫。可是每次派人去量山量河，都有人摔傷。元帥去看過那些受傷的人，回來就把十年改成二十年。他想，山又沒有動，少去一趟，就少傷幾個人。",
+      "en": "It was time for a new map. But people often got hurt in the mountains. So he waited ten more years.",
+      "listen": "hurt",
+      "next": "h01d"
+    },
+    "h01d": {
+      "type": "narration",
+      "text": "「抵達以後，他派了十個人往東邊去找，沒有回來。」她說，「隔年又派四個人去找，也沒有回來。他就再也不讓人往東走了。我寫過兩張紙報告河搬到哪裡，也都進了『待查』的櫃子。」",
+      "en": "\"He sent ten people to the east,\" said Elsa. \"They never came back. The next year, he sent four more. They never came back.\"",
+      "listen": "sent",
       "next": "h02"
     },
     "h02": {
       "type": "narration",
       "text": "天慢慢暗下來。愛爾莎忽然要大家不要出聲，自己趴在地上，把耳朵貼著泥土。從前當斥候的時候，她就是這樣聽水聲的。你和幼龍也趴了下去。",
+      "en": "It was getting dark. Elsa put her ear on the ground, and you did the same.",
       "next": "h03"
     },
     "h03": {
@@ -769,11 +821,13 @@
     "h05": {
       "type": "narration",
       "text": "「一個人，從北邊來，每一步都一樣長。」她閉著眼睛說，「是站在路口的那個人，他回來了。」她睜開眼睛，發現大家都趴在田裡，連羅恩也是，他口袋裡的石頭滾了一地。",
+      "en": "\"One person, from the north,\" she said. \"It is the man with the lamp. He is back.\"",
       "next": "h06"
     },
     "h06": {
       "type": "narration",
       "text": "愛爾莎笑了，這是你們第一次看見她笑。她把自己畫的新圖攤在木樁上。右下角還空著一小塊，她一直不知道該寫什麼。她把炭筆遞給你。",
+      "en": "Elsa laughed for the first time. There was a small empty place on her new map. She gave you the pen.",
       "next": "ch01"
     },
     "ch01": {
@@ -805,16 +859,19 @@
     "i01": {
       "type": "narration",
       "text": "你一筆一筆寫好了。愛爾莎在後面添上今年的年分。她算了一算，十年以後，自己就六十六歲了，要先教會一個走得動的人來畫。說完，她看了席拉一眼，席拉假裝在找她的磨刀石。",
+      "en": "You wrote it down, and Elsa added the year. \"In ten years, I need someone with good legs,\" she said.",
       "next": "k01"
     },
     "j01": {
       "type": "narration",
       "text": "你一筆一筆寫好了。愛爾莎念完，轉過頭去看羅恩。羅恩的耳朵都紅了，彎下腰假裝撿石頭。「我們家數了二十年。」他說，「除了畫圖的那個人，你們是第一個來問的。」",
+      "en": "You wrote it down. Ron's ears turned red. \"You are the first people who asked us,\" he said.",
       "next": "k01"
     },
     "k01": {
       "type": "narration",
       "text": "天快黑了，愛爾莎提著燈油往路口走，你們跟在後面。她還沒有添油，路口的燈卻已經亮了。燈底下站著一個人，把燈舉得高高的，背挺得很直。",
+      "en": "You walked to the road. The lamp was already on. A man was holding it up, and he stood very straight.",
       "next": "k02"
     },
     "k02": {
@@ -827,6 +884,7 @@
     "k03": {
       "type": "narration",
       "text": "你們走回客棧。風從斷橋那邊吹過來，橋底下沙沙地掉下一點石頭灰，停了好久，又掉下一點。幼龍的耳朵豎了起來，牠說，那座橋好像在喘氣。",
+      "en": "That night, some dust fell from the broken bridge. It stopped, and then it fell again. Was the bridge breathing?",
       "next": "k04"
     },
     "k04": {
@@ -840,11 +898,13 @@
     "m02a": {
       "type": "narration",
       "text": "第二天早上，太陽照進客棧的窗戶。兩張圖一起掛在窗上，舊的在後面，新的在前面，兩條河都看得清清楚楚。愛爾莎站在窗邊喝茶，那個櫃子，她再也沒有鎖起來。",
+      "en": "The next morning, two maps were in the window. You could see both rivers. Elsa never locked the cupboard again.",
       "next": "end-a"
     },
     "m02b": {
       "type": "narration",
       "text": "第二天早上，羅恩把他家的舊門板扛來客棧，靠在門口，讓路過的人都能讀。最底下添了一行新刻的字：「四百二十九年　明天出發，往上游，去看河。」",
+      "en": "The next morning, Ron put his door by the inn. There was a new line: \"Tomorrow I will go and see the river.\"",
       "next": "end-b"
     },
     "end-a": {
