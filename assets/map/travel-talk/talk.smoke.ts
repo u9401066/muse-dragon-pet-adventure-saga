@@ -33,3 +33,16 @@ test('離隊、非自由行走、舊檔缺線索不搶話，播完才記錄，�
   expect(pick(w, heard, 90_000, 0, 'quiet')).toBeUndefined();
   expect(pick(w, new Set(passages.map(p=>p.id)), 999_000, 0, 'chatty')).toBeUndefined();
 });
+test('橋頭教唱沿用主線的三個旗標，讀舊檔不替玩家選', () => {
+  const bridge = (flag = '') => available({...w, place:'millstone', hasFlag:id=>id===flag}).find(p=>p.spot==='石橋頭')!;
+  expect(bridge('song-reed').lines[0]!.text).toContain('蘆花');
+  expect(bridge('song-bell').lines[0]!.text).toContain('空桶');
+  expect(bridge('song-both').lines[0]!.text).toContain('兩頭');
+  expect(bridge().lines[1]!.text).not.toContain('小布');
+});
+test('穀窖重遊只提發生過的事，兩條線和舊檔各自獨立', () => {
+  const board = (flag:string) => available({...w, place:'silent-granary', hasFlag:id=>id===flag}).find(p=>p.spot==='倉門簿旁')!;
+  expect(board('coal-stopped').lines[0]!.text).toContain('先問為什麼');
+  expect(board('coal-hurt').lines[0]!.text).toContain('票數');
+  expect(board('').lines[0]!.text).not.toContain('票數');
+});
