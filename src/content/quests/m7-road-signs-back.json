@@ -1,0 +1,1008 @@
+{
+  "questId": "m7-road-signs-back",
+  "title": "康拉把路標插回去",
+  "curriculum": [
+    "社 地Af-IV-1",
+    "綜 童 Ca-IV-2"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "tower-square",
+  "giver": "裴兒",
+  "note": "康拉從前拆掉五十二支路標，風一起，他就揹著它們出門了。四天過去，晚梨村的人都到了，他還沒有進城。",
+  "needs": [
+    "done:ch-g7-wind-from-east"
+  ],
+  "cast": {
+    "perle": "裴兒",
+    "conrad": "康拉",
+    "rhodes": "羅德",
+    "hagen": "哈根",
+    "opal": "歐珀",
+    "old-courier": "老信使",
+    "kober": "寇爾",
+    "doss": "朵絲",
+    "lost-courier-horse-restored": "信使馬",
+    "cyrus": "賽勒斯"
+  },
+  "beats": [
+    {
+      "object": "perle7",
+      "at": "a01",
+      "until": "b01",
+      "objective": "康拉的妹妹坐在教室門口，已經兩天沒有離開。去學徒庭問她在等什麼"
+    },
+    {
+      "object": "rhodes-road",
+      "at": "b01",
+      "until": "c01",
+      "objective": "羅德帶的隊伍到城外了。去東門邊接他"
+    },
+    {
+      "object": "horse-road",
+      "at": "c01",
+      "objective": "信使馬站在大路中間，一步也不肯走。過去看看牠怎麼了"
+    }
+  ],
+  "adds": [
+    {
+      "id": "rhodes-road",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "羅德",
+      "at": [
+        20,
+        19
+      ],
+      "when": "before",
+      "talk": [
+        "「我是走路的。」他說完，低頭看看靴子，靴子已經朝著東邊了。"
+      ]
+    },
+    {
+      "id": "horse-road",
+      "kind": "npc",
+      "sprite": "lost-courier-horse-restored",
+      "name": "信使馬",
+      "at": [
+        17,
+        19
+      ],
+      "talk": [
+        "信使馬低下頭，讓路過的小孩摸牠的鼻子。摸一次，牠就往信袋裡看一眼，看信還在不在。"
+      ]
+    },
+    {
+      "id": "sign-52",
+      "kind": "clue",
+      "sprite": "sign",
+      "name": "第五十二支路標",
+      "at": [
+        22,
+        19
+      ],
+      "when": "after",
+      "talk": [
+        "牌子上寫著「晚梨村」，三個字一樣大，箭頭朝東。底下的泥土是新的，有好多人踩過，踩得很緊。",
+        "有人在牌子背面用粉筆寫：「九十公里。慢慢走。」"
+      ]
+    },
+    {
+      "id": "opal-last",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "歐珀",
+      "at": [
+        18,
+        13
+      ],
+      "when": "after",
+      "talk": [
+        "「梨子放到天黑就軟了。」歐珀左手拿刀，把梨切成一樣大的八片，「來，你們八個，一人一片。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "perle7",
+      "talk": [
+        "「我哥哥回來了。我哥哥回來了。」她說了兩次，然後把鞋子脫下來，終於肯進去睡覺。"
+      ]
+    },
+    {
+      "object": "last-east-gate",
+      "talk": [
+        "寇爾舉著燈站在門邊。每進來一家人，他就問一次名字，一個一個念，念完才讓路。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月二十六日，風颳到第四天。學徒庭的教室裡鋪滿毯子，大部分的人都出去做事了，只有一個小女孩坐在門檻上，抱著一個布做的梨子。",
+      "en": "It is August twenty-sixth, the fourth day of the wind. In the classroom, a small girl sits by the door. She is holding a pear made of cloth.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "你們有沒有看見我哥哥？……你們有沒有看見我哥哥？",
+      "en": "Did you see my brother? ... Did you see my brother?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "裴兒什麼事都要問兩次。她說，第一次問，大人都在想別的事，第二次他們才會真的聽見。",
+      "en": "Perle asks everything two times. She says that adults are thinking about something else the first time.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我第一次就聽見了。我們沒有看見康拉。他去哪裡了？",
+      "en": "I heard you the first time. We did not see Conrad. Where did he go?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "去插路標。他說去的時候走北邊那條路，回來走大路，走到哪裡，插到哪裡。五十二支。他說四天就回來，今天是第四天。",
+      "en": "He went to put the road signs back. Fifty-two signs. He said he would be back in four days, and today is day four.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你知道那五十二支。去年春天，書塔派人把往東的路標一支一支拆下來，拆的人就是康拉。上面怎麼交代，他就怎麼做，一支也沒有漏掉。",
+      "en": "You know about the signs. Last spring, the Book Tower told Conrad to take them all down. He always did what the paper said.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "後來那些路標堆在書塔後院，淋了一年的雨。二十二日晚上起風，康拉一個人走到後院，把它們排開，照地方的先後，重新編了號碼。",
+      "en": "Then the signs were in the back yard for a year, in the rain. On the night of the wind, Conrad went there and gave each one a number.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "他把信使馬借走了。馬揹一半，他揹一半。我說我也可以揹一支，他說不行，我說那我等你，他說好。我說那我等你，他說好。",
+      "en": "He took the courier horse. I said, “I will wait for you.” He said, “All right.”",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "妳坐在這裡多久了？",
+      "en": "How long have you been sitting here?",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "我有去吃飯。……有一次。",
+      "en": "I went to eat. ... Once.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "她旁邊放著一碗粥，已經冷了，上面蓋著一塊布。布的旁邊，還放著一雙男人的乾襪子，摺得很整齊，是她媽媽拿來的。",
+      "en": "There is a bowl of cold porridge next to her. There is also a pair of dry socks for a man. Her mother brought them.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "你在她旁邊坐下來。康拉比她大七歲，後來晚梨村的門關上了，門裡面沒有過日子，等她走出來，哥哥已經比她大二十三歲了。",
+      "en": "You sit down next to her. Conrad used to be seven years older. Then the door closed, and time stopped for her. Now he is twenty-three years older.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "以前都是他等我。我走路很慢，會去撿石頭，他就站在路邊一直等，等到太陽下山。……現在換我等他，我才知道等人好無聊喔。",
+      "en": "He always waited for me before. I was slow because I looked for stones. Now I am waiting for him, and it is so boring!",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "choice",
+      "prompt": "裴兒的眼睛一直看著東邊。你要怎麼陪她？",
+      "options": [
+        {
+          "text": "問她，康拉走的時候帶了什麼",
+          "next": "a20"
+        },
+        {
+          "text": "幫她把粥拿去熱一熱",
+          "next": "a24"
+        }
+      ]
+    },
+    "a20": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "帶了五十一支有字的，還有一支沒有字的。他把那一支綁在最裡面。我問他為什麼要帶沒有字的，他說，他要到那邊再寫。",
+      "en": "Fifty-one signs with words, and one with no words. He said that he would write on that one when he got there.",
+      "next": "a27"
+    },
+    "a24": {
+      "type": "narration",
+      "text": "爐子旁邊的敏蒂把粥倒回鍋子裡，攪一攪，多加了半勺。裴兒吃得很快，吃到一半想起來，把碗推過去，分給小龍三口。",
+      "en": "Mindy makes the porridge hot again and adds some more. Perle eats fast. Then she remembers the dragon and gives him three bites.",
+      "next": "a25"
+    },
+    "a25": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "我哥哥說，吃東西要坐著吃。我都有坐著喔。……我坐了兩天了。",
+      "en": "My brother says I should sit down when I eat. I am sitting. I have been sitting for two days.",
+      "next": "a27"
+    },
+    "a27": {
+      "type": "narration",
+      "text": "門口的人忽然都往外面跑。塔頂丟下來一張天氣籤，奧托在上面喊：「城外！元帥到城外了！」",
+      "en": "People run out of the door. A new weather slip comes down from the tower. “The marshal!” Otto shouts. “He is just outside the city!”",
+      "next": "a28"
+    },
+    "a28": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "有沒有我哥哥？有沒有我哥哥？",
+      "en": "Is my brother with him? Is my brother with him?",
+      "next": "a29"
+    },
+    "a29": {
+      "type": "narration",
+      "text": "你拉著她的手往東門跑。她跑得比你想的快，布梨子的梗在她手臂底下一點一點的。",
+      "en": "You take her hand and run to the east gate. She is faster than you thought.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "東門開著，寇爾舉著燈站在門邊，大白天也舉著。他說，燈舉著，遠的人才知道門是開的。羅德的隊伍排在大路上，看不見尾巴。",
+      "en": "The east gate is open. Kober is holding a lamp in the middle of the day. “People far away must see that the gate is open,” he says.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "六百四十個。我從最前面數到橡樹那裡，再請人從橡樹數回來。有朵絲，沒有康拉。",
+      "en": "Six hundred and forty. I counted them, and then someone counted back. Doss is here. Conrad is not.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "裴兒鬆開你的手，跑到路邊的石頭上站著，踮起腳。羅德走到她前面，停下來，把她上上下下看了一遍，再看看她手上的布梨子。",
+      "en": "Perle runs to a big stone and stands on it. Rhodes stops in front of her. He looks at her, and then at her pear.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "妳是賣梨的？",
+      "en": "Do you sell pears?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "我是裴兒。我是裴兒。你是誰？",
+      "en": "I am Perle. I am Perle. Who are you?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "我是走路的。",
+      "en": "I am the one who walks.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "我是走路的",
+      "text": "裴兒後來把那天的事問了六百四十個人，每個人兩次。你把聽來的接在一起，就是下面這樣。\n\n羅德走在最前面，這件事本來有人不放心。\n\n隊伍從鵝多的那個村子出發的時候，天還沒有亮，風把人的帽子一頂一頂往前送。村長看看羅德，把哈根拉到旁邊，小聲問他，聽說元帥什麼都忘光了，這樣也可以帶路嗎？\n\n「你問他。」哈根說。\n\n村長就去問。他先行了一個禮，再問：「元帥，請問您記不記得這條路？」\n\n「不記得。」羅德說。\n\n村長的臉白了。羅德已經開始走了。他走路的樣子很特別，頭低低的，不看遠的地方，好像在聽自己的靴子說話。走到第一個岔口，左邊寬，右邊窄，六百多個人都停下來等他想。他沒有想。他的右腳先轉過去，左腳跟著，人就進了窄的那一條。\n\n「為什麼不走大的？」有人喊。\n\n羅德站住了，回頭看看那條大的路，看了半天，很老實地說：「我不知道。」\n\n哈根跑過去看。大路往前走三百步，有一座小木橋，昨天夜裡被風吹斷了。他跑回來告訴大家，大家就不再問了。\n\n到了第二個岔口，沒有人停下來。\n\n走路很無聊，後來前面的孩子就開始猜。猜他的腳要往左還是往右，猜輸的人要背全隊的水壺。有一個男生猜了七次，輸了七次，背著十一個水壺，走起來像一輛修鍋子的車。他說不公平，元帥一定知道，只是不肯說。\n\n「你真的不知道嗎？」他追到前面去問。\n\n「不知道。」羅德說，「你要不要背少一點？給我兩個。」\n\n羅德就背了兩個水壺。走了一段，他低頭看見身上的水壺，很奇怪地問：「這是誰的？」\n\n那個男生本來想笑，後來沒有笑。他今年十歲，他家的爺爺也是這樣，早上起來要先問兒子叫什麼名字，問完再問孫子。家裡的人都習慣了，連狗也知道要先走過去給他看一看。他走到羅德旁邊，說：「我的，你在幫我背。我叫丹尼。」\n\n「丹尼。」羅德說，「你好。」\n\n從那裡開始，每走一段，就有人跑到前面去，跟羅德說自己的名字。有的說一次，有的說三次。沒有人叫他們這樣做。賣布的太太說：「我叫喬琪，你在找路，我跟你走。」牽鵝的先生說：「我叫杜恩，後面那四百隻不用記。」羅德每聽一個，就點一次頭，說一次你好，說得都像第一次見面。\n\n下午走到一條小溪，羅德停下來了。\n\n水不深，踩石頭就可以過去，可是他站在溪邊，兩隻腳併得很攏，一直沒有動。後面的人也跟著停，風把蘆葦吹得倒在地上。有人說他累了，有人說他忘了怎麼走。丹尼卻發現他不是在看路。他在看隊伍後面。\n\n「我們在等誰？」丹尼問。\n\n羅德低頭看看自己的靴子。左腳往後退了半步，右腳跟著退了半步。\n\n「我不知道。」他說，「可是要等。」\n\n大家就坐下來等。有人把麵包拿出來分，有人幫鵝洗腳。等到麵包吃完，路的最後面，才有一個小小的影子走過來。那是朵絲阿嬤，八十八歲，拄著一根拐杖，拐杖點三下，人走一步。她本來坐在車子上，半路說坐得骨頭痛，要下來走一走，趕車的人以為她坐到別人的車上去了，別人又以為她還在原來那一輛。\n\n六百三十九個人，沒有一個人發現少了一個。\n\n朵絲阿嬤走到溪邊，看見羅德，一點也不奇怪。她把拐杖換到另外一隻手，伸出手來。\n\n「又是你啊。」她說，「今年來晚了。」\n\n丹尼在旁邊很緊張。他怕羅德又要說「請問妳是」，朵絲阿嬤聽了會難過。可是羅德看著那隻伸過來的手，看了一下，自己的手就接過去了，接得很熟，手心在下面，好像他們每年都這樣牽。\n\n「對不起。」羅德說，「讓妳等了。」\n\n「我沒有等。」朵絲阿嬤說，「我也才剛到。」\n\n羅德蹲下來，讓她趴在他背上。他的腳這才開始往前走，踩過溪裡的石頭，一塊，兩塊，三塊，一步也沒有滑。\n\n哈根走在最後面，數石頭上的溼腳印，一邊數一邊擤鼻涕，擤得好大聲。旁邊的人問他是不是感冒了，他說對，風太大。\n\n「他很厲害。」丹尼說，「他真的什麼都不記得。」\n\n「是啊。」哈根說，「十八年前有一次，他遲到了三天。那三天他一直沒有忘記，忘了自己姓什麼，也沒有忘記那個。」他把手帕摺起來，摺得小小的，「單子上寫他今天晚上才會到。現在還不到中午。」\n\n「那他早到了耶。」丹尼說，「要不要告訴他？」\n\n哈根想了一下。\n\n「不用。」他說，「你看他走得那麼高興。」",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "六百四十個人一家一家走進東門。寇爾問名字，問到誰，誰就自己說。輪到朵絲，她還趴在羅德背上，把臉湊到燈前面。",
+      "en": "The people go through the gate, family by family. Everyone tells Kober a name. Doss is still on the marshal's back.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "doss",
+      "text": "朵絲。兩個字，寫得下。……這個揹我的人，你幫他寫好一點，他每年都幫我提水，從來不進來喝茶。",
+      "en": "Doss. It is a short name. And please write this man's name nicely. He brings me water every year, and he never comes in for tea.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "我現在進去喝，可以嗎？",
+      "en": "Can I come in and have some now?",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "doss",
+      "expr": "smile",
+      "text": "我現在哪有房子啊，傻孩子。……有棚子。有棚子就有茶。走，左邊那一頂。",
+      "en": "I have no house now, silly boy. But I have a tent. If I have a tent, I have tea.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "哈根又在擤鼻涕了。擤完，他把你拉到旁邊，攤開一張小地圖。後面還有兩批人，一批在大橡樹，一批還在更遠的地方。",
+      "en": "Hagen opens a small map. There are two more groups. One is near the big oak tree, and one is farther away.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "他要再出去一次。大橡樹那裡有個三岔路，昨天有兩家人走錯。我老了，跑不動，你陪他走一段，天黑以前回來。",
+      "en": "He will go out again. There are three roads near the oak, and two families went the wrong way. Please walk with him.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "希爾薇已經把水壺裝滿了。裴兒也要去，希爾薇看看她的鞋子，看看天，蹲下來跟她說，可以，走在中間，牽著小龍的尾巴。",
+      "en": "Sylvie has filled the water bottles. Perle wants to come, too. “All right,” says Sylvie. “Walk in the middle and hold the dragon's tail.”",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "走了不到兩個鐘頭，大橡樹就在前面。有五、六十個人停在樹下，不知道要走哪一邊。樹旁邊插著一支新路標，泥土還是溼的。",
+      "en": "In less than two hours, you see the big oak. About sixty people are standing there. There is a new road sign, and the earth is still wet.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "perle",
+      "expr": "excited",
+      "text": "是我哥哥的字！他寫「東」都寫得很胖！他來過了！他來過了！",
+      "en": "It is my brother's writing! He was here! He was here!",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "路標指著右邊的大路，寫得清清楚楚。羅德站在旁邊，他的靴子卻朝著左邊，那裡只有一條被草蓋住的小路。",
+      "en": "The sign points to the wide road on the right. But Rhodes's boots are pointing left, to a small path in the tall grass.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "牌子寫的是對的。……可是我的腳說這邊。",
+      "en": "The sign is right. But my feet say this way.",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "choice",
+      "prompt": "六十個人在等。你要帶他們跟著哪一個走？",
+      "options": [
+        {
+          "text": "跟著康拉的路標，走大路",
+          "next": "b30"
+        },
+        {
+          "text": "跟著羅德的腳，走小路",
+          "next": "b40"
+        }
+      ]
+    },
+    "b30": {
+      "type": "narration",
+      "text": "大家照著路標走，路很平，車子也過得去。每過一段，路邊就有一支插回去的牌子，好像康拉就走在你們前面，走幾步，回頭招一次手。",
+      "en": "You follow the signs. The road is wide and good for carts. There is a new sign every few minutes, as if Conrad were waving to you.",
+      "next": "b31"
+    },
+    "b31": {
+      "type": "narration",
+      "text": "走到最後一支，牌子背面用很小的字寫著：「前面有兩個洞，靠右。」你們靠右走，真的有兩個洞。裴兒每過一支，就伸手拍它一下。",
+      "en": "On the back of the last one, there are small words. “Two holes ahead. Keep right.” There really are two holes. Perle touches every sign.",
+      "next": "b32"
+    },
+    "b32": {
+      "type": "narration",
+      "text": "快到城門的時候，羅德從小路那邊走出來，手上牽著一位老先生。他說，走到一半，聽見草裡有人在唱歌。老先生的眼睛不好，走散了半天。",
+      "en": "Near the gate, Rhodes comes out of the small path with an old man. “I heard someone singing in the grass,” he says. The old man had been lost all morning.",
+      "next": "b50"
+    },
+    "b40": {
+      "type": "narration",
+      "text": "草比裴兒還高。羅德走在前面，用手把草撥開。走到一半，他站住了，草裡有人在唱歌，唱得斷斷續續，換氣換得很大聲。",
+      "en": "The grass is taller than Perle. Rhodes stops. Someone is singing in the grass, very slowly.",
+      "next": "b41"
+    },
+    "b41": {
+      "type": "narration",
+      "text": "是一位眼睛不好的老先生。他跟家人走散了，就坐下來唱歌，好讓別人找得到他。他說，這首歌他已經唱第四遍了，第三遍有一段忘詞。",
+      "en": "It is an old man who cannot see well. He lost his family, so he sat down and sang. This was his fourth time.",
+      "next": "b42"
+    },
+    "b42": {
+      "type": "narration",
+      "text": "你們帶著他繼續走，小路轉了兩個彎，又接回大路。接回去的地方，正好也有一支康拉的牌子，背面寫著：「從小路來的人，左轉。」",
+      "en": "You take him with you. The path comes back to the wide road. There is another sign there. On the back, it says, “If you came by the small path, turn left.”",
+      "next": "b50"
+    },
+    "b50": {
+      "type": "narration",
+      "text": "兩條路都到了東門。你翻開手札，把路標的位置和羅德轉彎的地方，都畫在同一張紙上。一個不記得路，一個只照字寫，畫出來卻剛好接得起來。",
+      "en": "Both roads go to the east gate. You draw them on one page of your notebook. The marshal's turns and Conrad's signs fit together well.",
+      "next": "b51"
+    },
+    "b51": {
+      "type": "narration",
+      "text": "裴兒從口袋裡拿出一張摺好的紙。她說，這是綁在大橡樹那支牌子上的，她先替大家保管。外面寫著：「給寇爾，核對用。」是她哥哥的字，所以她覺得她可以先看。",
+      "en": "Perle takes a folded paper out of her pocket. It was on the sign by the oak tree. On it are the words, “For Kober, to check.” She says that she can read it first, because it is from her brother.",
+      "next": "b52"
+    },
+    "b52": {
+      "type": "passage",
+      "title": "五十二支路標的單子",
+      "text": "（一行寫一支。前面是拆掉的日子，後面是插回去的日子。去的時候走北路，回來走大路。）\n\n第一支　東門外三公里。拆：去年四月二日。插：八月二十三日，天剛亮。\n第九支　養鵝的村子。拆：四月十一日，有個小孩問我，拆掉了，他阿嬤怎麼回來。我說，上面是這樣交代的。插：二十三日下午。那個小孩幫我扶著，他現在比我的肩膀高。\n第二十六支　梨坡關北邊。拆：四月二十日，下雨。插：二十四日中午。去的路插完了，剩一半。\n第二十七支　梨坡關的大門。拆：四月二十一日。插：二十五日中午，歐珀在等我。馬不在，剩下的我自己揹。\n第四十支　換馬亭。拆：五月六日。插：二十五日半夜。看不見字，用手摸的。插歪了，又扶正了。\n第五十一支　大橡樹。拆：五月十九日。插：二十六日早上。\n第五十二支　東門外。拆：五月二十日，牌子上沒有字，我在單子上寫「可能是壞的」。字：八月二十四日傍晚寫好，那時候白剛到村口。插：二十六日，還沒有插，在我背上。",
+      "questions": [
+        {
+          "id": "m7-road-signs-back-b52-1",
+          "level": "retrieve",
+          "prompt": "康拉回來的路上，要插幾支路標？",
+          "choices": [
+            "二十五支，去的時候插了二十七支",
+            "二十六支，去的時候也插了二十六支",
+            "二十七支，從梨坡關的大門開始算",
+            "五十二支，去的時候一支也沒有插"
+          ],
+          "answer": 1,
+          "explanation": "單子上寫，插到第二十六支的時候，「去的路插完了，剩一半」。五十二減二十六，還有二十六支。"
+        },
+        {
+          "id": "m7-road-signs-back-b52-2",
+          "level": "infer",
+          "prompt": "第五十二支拆下來的時候，牌子上為什麼沒有字？",
+          "choices": [
+            "做牌子的人忘了把地名寫上去",
+            "那支牌子放在雨裡，字被水沖掉",
+            "上面本來有地名，那時候已經沒有人看得見",
+            "康拉拆的時候不小心，把字刮掉了"
+          ],
+          "answer": 2,
+          "explanation": "康拉插回去以前，傍晚在村口寫了字。那支指的就是晚梨村，那個地名有十幾年誰也看不見，他才會以為牌子是壞的。"
+        },
+        {
+          "id": "m7-road-signs-back-b52-3",
+          "level": "interpret",
+          "prompt": "同樣是照規矩寫單子，「拆」和「插」後面寫的事，有什麼不一樣？",
+          "choices": [
+            "拆的時候寫得很長，插的時候寫得很短",
+            "拆的時候寫了天氣，插的時候都沒有寫",
+            "拆的時候常常寫錯字，插的時候都寫對了",
+            "拆的時候寫上面怎麼交代，插的時候寫他遇到誰"
+          ],
+          "answer": 3,
+          "explanation": "拆第九支，他回答小孩「上面是這樣交代的」。插第九支，他寫的是那個小孩長高了，還幫他扶著。"
+        },
+        {
+          "id": "m7-road-signs-back-b52-4",
+          "level": "evaluate",
+          "prompt": "最後一支明明二十六日才要插，他為什麼要把二十四日寫字這件事也記下來？哪一個說法最有道理？",
+          "choices": [
+            "那天傍晚白到了村口，他想記住自己是哪時候寫的",
+            "他做事很仔細，每一支牌子都記了寫字的日子",
+            "他怕別人說他偷懶，所以多寫一件自己做的事",
+            "他忘了插是哪一天，只好先寫別的日子代替"
+          ],
+          "answer": 0,
+          "explanation": "別的牌子都沒有記寫字的日子，只有這一支有，後面還接了一句「那時候白剛到村口」。那是他自己的家。"
+        }
+      ],
+      "next": "b60"
+    },
+    "b60": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "他寫「在我背上」。……那就是快到了。那就是快到了，對不對？",
+      "en": "He wrote, “It is on my back.” That means he is almost here. He is almost here, right?",
+      "next": "b61"
+    },
+    "b61": {
+      "type": "narration",
+      "text": "你還沒有回答，大路那一頭傳來好多人的叫聲。推車的、牽羊的，全都停住了，排成長長一串，沒有人過得來。",
+      "en": "Before you can answer, people start shouting on the road. Carts and sheep have all stopped. Nobody can get past.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "大路正中間站著一匹馬。信使馬的四隻腳張得開開的，頭低低的，誰走過來，牠就踢誰。牠的蹄子是白的，一直白到膝蓋，像踩過麵粉。",
+      "en": "A horse is standing in the middle of the road. When anyone comes near, it kicks. Its feet are white up to the knees.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "牠是自己跑回去的。……二十四日那天，我們都走到梨坡關了，牠忽然掉頭。晚梨村口那個信箱，還沒有開。",
+      "en": "He ran back by himself. We were already at the pass on the twenty-fourth. Then he turned around. There was one more mailbox.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "老信使站在離馬二十步的地方，帽子拿在手上，頭髮被風吹得亂七八糟。他追了兩天，鞋底都走平了。馬回過頭看他，像在看一個不認識的人。",
+      "en": "The old courier followed his horse for two days. Now the horse looks at him as if they had never met.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠的名字被白掃掉了。牠跑進去，又自己跑出來。牠連自己叫什麼都不知道，怎麼還跑得回來？",
+      "en": "The white took his name. He does not know who he is. Then how did he get back here?",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "信袋裡有信。牠背上要是空的，牠就不跑了。背上有信，牠就一直跑，跑到有人把信拿走。",
+      "en": "There is a letter in his bag. When the bag is empty, he rests. When there is a letter, he runs until someone takes it.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "馬背上的信袋鼓起一小塊。馬的身體一直在抖，走到這裡，牠不知道要把信交給誰，也不知道前面是哪裡，就站住了。",
+      "en": "There is something small in the bag. The horse is shaking. He does not know where he is, or who should get the letter. So he stopped.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "隊伍的另一頭，有人從人群裡擠出來。那個人滿臉都是灰，外套破了一個洞，背上綁著一支路標。他看見馬，先把兩隻手舉高，讓牠看清楚手上沒有東西。",
+      "en": "A man comes out of the crowd on the other side. His face is gray with dust, and there is one road sign on his back. He shows the horse his empty hands.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "perle",
+      "expr": "excited",
+      "text": "哥哥！",
+      "en": "Conrad!",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "她只叫了一次。",
+      "en": "This time, she says it only once.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "裴兒，站在那裡，先不要過來，牠會踢人。……我插完大橡樹那一支，聽見後面有人喊馬，又跑回去追。誰可以唱送信的那首歌？牠聽了比較肯走，可是我都唱錯。",
+      "en": "Perle, stay there. He may kick. ... I went back to help catch him. Who can sing the courier's song? He likes it, but I always get it wrong.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "老信使把帽子戴回去，張開嘴，聲音卻啞了。他喊馬喊了兩天，一句也唱不出來。他把歌詞寫在你的手札上，手抖得厲害，五句寫得東一句、西一句。",
+      "en": "The old courier opens his mouth, but his voice is gone. He has been calling his horse for two days. He writes the song in your notebook, but the lines are all mixed up.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "order",
+      "prompt": "這首歌說的是送一封信，從出門唱到回家。把五句排好，讓大家一起唱。",
+      "items": [
+        "袋子背好，先看看天",
+        "東家的信，西家的信，一條路上送",
+        "走到門口，站好，叫一聲名字",
+        "有人應了，才可以放手",
+        "沒有人應，明天再走一程"
+      ],
+      "hint": "要先出門，才走得到人家門口。要先叫，才知道有沒有人應。",
+      "explanation": "出門以前看天，路上想著兩家的信，走到門口叫名字，有人應就放手，沒有人應，明天再來。康拉一路上都把最後兩句唱反了，馬聽了，信一直不敢放。",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "你起頭，大家跟著唱。擋在路上的六十幾個人，推車的，牽羊的，全唱起來了。有人唱得太高，有人慢半拍，走到門口那一句，卻都一樣大聲。",
+      "en": "You start, and everyone joins in. There are sixty people on the road, and they all sing. Some are too high, and some are too slow. But at “call the name,” they are all together.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "馬的耳朵轉過來了。你看見牠脖子底下，那些被白蓋住的字動了一下。你跟小龍互相看了一眼。牠的歸牠喊，你念給牠聽。",
+      "en": "The horse turns its ears. Under the white on its neck, you see the old words move. You look at your dragon. You will read, and he will call.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "determined",
+      "text": "我先喊你一聲喔！你是送信的！你站好，我們要念你的名字了！",
+      "en": "Hey! You carry the letters! Stand still! We are going to read your name!",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "battle",
+      "foe": "lost-courier-horse",
+      "tune": {
+        "level": 7,
+        "share": 0.35
+      },
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "「認得每條回家的路，踏雪越嶺，信必親達。」你念完最後一個字，馬蹄上的白一片一片掉下來，被風捲走。信使馬打了一個好大的噴嚏。",
+      "en": "You read the last word of his true name. The white falls off his feet and flies away. The horse sneezes very loudly.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "lost-courier-horse-restored",
+      "text": "……還有一封。",
+      "en": "... One more letter.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "牠把頭轉到背後，用嘴巴咬開信袋的扣子，叼出一個信封。信封有一點溼，是牠跑過河的時候濺到的。牠走到你前面，放在你手上。",
+      "en": "He opens the bag with his teeth, takes out a letter, and puts it in your hand. It is a little wet.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "信封上寫：「給明年春天住在這裡的人。」老信使看了半天，抓抓頭。他送了一輩子的信，第一次看到地址是一個時候。",
+      "en": "On the letter, it says, “To the people who live here next spring.” The old courier has never seen an address like this one.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "passage",
+      "title": "晚梨村口信箱裡的最後一封信",
+      "text": "給明年春天住在這裡的人：\n\n你們好。我們八戶人家，今天傍晚要走了。\n\n井在客棧後面，繩子去年十一月剛換過，還很好用。學堂的鐘慢五分鐘，不用修，大家都習慣了。第三戶的門會卡住，要用肩膀頂一下，再往上抬。\n\n梨樹不用怎麼管。四月初會開花，那時候要是有人在樹下叫你吃飯，就去。果子很多，多的可以讓別人撿。\n\n有一個小女孩會來挑最軟的梨。請給她。\n\n要是住在這裡的人就是我們，那這封信可以不用回。\n要是我們沒有回來，是別人住在這裡，也很好。麻煩你把名字寫在信封背面，放回信箱。以後送信的人才知道要叫誰。\n\n　　　　　　　　　　晚梨村　全村　八月二十四日",
+      "questions": [
+        {
+          "id": "m7-road-signs-back-c21-1",
+          "level": "retrieve",
+          "prompt": "信裡說，學堂的鐘壞在哪裡？為什麼不用修？",
+          "choices": [
+            "快了五分鐘，因為春天會自己變準",
+            "卡住不走了，因為繩子去年才換過",
+            "慢了五分鐘，因為大家都已經習慣了",
+            "敲不出聲音，因為學堂沒有人上課"
+          ],
+          "answer": 2,
+          "explanation": "信上寫：「學堂的鐘慢五分鐘，不用修，大家都習慣了。」換過繩子的是井。"
+        },
+        {
+          "id": "m7-road-signs-back-c21-2",
+          "level": "infer",
+          "prompt": "「要是住在這裡的人就是我們，那這封信可以不用回。」這句話讀起來有一點好笑，它同時還說了什麼？",
+          "choices": [
+            "他們不知道自己明年能不能回到這裡",
+            "他們已經決定，明年一定不會再回來",
+            "他們覺得寫信很麻煩，不想收到回信",
+            "他們希望別人住進來以後，不要吵他們"
+          ],
+          "answer": 0,
+          "explanation": "前面說「要是」，下一行又說「要是我們沒有回來」，兩種都有可能，所以兩種都先交代好。"
+        },
+        {
+          "id": "m7-road-signs-back-c21-3",
+          "level": "interpret",
+          "prompt": "信裡沒有寫到風，也沒有寫到白，只寫井繩、鐘和會卡住的門。這樣寫，讓人感覺他們怎麼樣？",
+          "choices": [
+            "他們還不知道大風就要來了",
+            "他們不敢說，怕嚇到收信的人",
+            "他們覺得這幾樣東西最值錢",
+            "他們把那裡當成有人會再住的家"
+          ],
+          "answer": 3,
+          "explanation": "繩子好不好用、門要怎麼開，是要過日子的人才需要知道的事。"
+        }
+      ],
+      "next": "c30"
+    },
+    "c30": {
+      "type": "narration",
+      "text": "裴兒把信拿過去，自己念了一遍。念到「有一個小女孩會來挑最軟的梨」，她停下來，算了一算，抬起頭。",
+      "en": "Perle takes the letter and reads it by herself. She stops at the line about the little girl and the soft pears.",
+      "next": "c31"
+    },
+    "c31": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "這個是我。",
+      "en": "That is me.",
+      "next": "c32"
+    },
+    "c32": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "對。媽媽寫的。我站在旁邊，幫她磨墨。",
+      "en": "Yes. Mom wrote it. I made the ink for her.",
+      "next": "c33"
+    },
+    "c33": {
+      "type": "narration",
+      "text": "康拉在她前面蹲下來。他有好多話想說的樣子，最後只說襪子都溼了。裴兒從口袋裡拿出那雙乾襪子，兩隻襪子已經被她捏得熱熱的。",
+      "en": "Conrad gets down in front of her. He looks like he wants to say a lot. Then he only says that his socks are wet. Perle takes the dry ones out of her pocket.",
+      "next": "c34"
+    },
+    "c34": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "你遲到了。……我沒有生氣喔。以前你等我，也沒有生氣。",
+      "en": "You are late. ... I am not angry. You were never angry when you waited for me.",
+      "next": "c35"
+    },
+    "c35": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "他早就可以到了。我車子那麼大，他就是不肯坐。坐一段，又跳下去插一支，坐一段，又跳下去。搖得我骨頭都散了。",
+      "en": "He could be here yesterday! I have a big cart. But he sat for a minute, jumped down, and put up a sign. Again and again!",
+      "next": "c36"
+    },
+    "c36": {
+      "type": "narration",
+      "text": "說話的是歐珀阿嬤。她的車子排在康拉後面，車上堆滿梨子，梨子上面還坐著皮亞，和一隻不知道是誰家的貓。",
+      "en": "That is Grandma Opal. Her cart is full of pears. Pia is sitting on top of the pears with somebody's cat.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "門閂搬到路邊當椅子",
+      "text": "歐珀阿嬤一邊切梨子，一邊說，她是最後一個離開梨坡關的，誰叫她都不走，因為她要看一樣東西。\n\n二十五日早上，關口已經空了。晚梨村的人二十四日傍晚就全部過去了，一車一車的梨，一個一個的人，走到那扇大門底下，每個人都低著頭，看著腳底下那道門檻。十六年前，他們有些人站在這一邊，有些人站在那一邊。今天門開得大大的，誰也沒有說話，只聽見車輪壓過去，咯噔一聲，又一聲。\n\n歐珀數了，咯噔了三十一次。\n\n等大家都走遠了，她搬了一張小板凳，坐在門檻正上面，一半的屁股在門裡，一半的屁股在門外。\n\n「阿嬤，走了啦！」皮亞在車上喊。\n\n「等一下。」\n\n「妳要等什麼？」\n\n「我不知道。」歐珀說，「我十六年前沒有坐到這裡，今天我想坐一下。」\n\n皮亞坐不住，跳下車，在門口走過來，走過去，走三步，轉個彎。她說風越來越大了，她說東邊的天都不見了，她說那隻貓到底是誰的。歐珀都沒有回答。她在看靠著牆的那根門閂。\n\n那根門閂又粗又長，滿身都是鐵環，去年秋天還會抓著門不放，後來元帥去跟它說天亮了，它才肯鬆手。從那天起它就靠在牆邊，靠了快一年，身上長了一點青苔，有鳥在它上面大便。\n\n「皮亞，」歐珀說，「妳抬那一頭。」\n\n「抬去哪裡？」\n\n「抬出去。」\n\n皮亞低頭看看門閂，門閂也沒有動。她後來說，她那時候好像聽見它嘆了一口氣，不過也說不定是歐珀的肚子在叫。她們兩個從早上到現在，只吃了一片梨子，因為歐珀說剩下的要留給趕路的人。\n\n那根門閂重得要命。平常要五個大人抬，今天只有一個三十四歲坐不住的，和一個六十三歲左手拿刀的。她們抬一步，放下來，喘一口氣，再抬一步。皮亞一直問，抬出去要做什麼，外面馬上就要白掉了，要抬也是抬進來啊。\n\n「抬進來，就又有人想把門關上。」歐珀說。\n\n「可是白要來了，本來就要關門啊。」\n\n「關門擋得住嗎？」\n\n皮亞想了想。上一次，門是關了，裡面的人活下來，外面的人在外面。這一次伊蓮早就說過，白到哪裡，門擋不住，要先走，走得比它快就好。\n\n「擋不住。」她說。\n\n「那就不用關。」歐珀說，「門閂放在裡面，裡面的人會睡不好；放在外面，外面的人會睡不好。抬遠一點，就沒有哪一邊了。」\n\n她們抬到一半，康拉來了。他從晚梨村走過來，背上揹著二十六支路標，看起來像一隻很瘦的刺蝟。他的馬跑掉了，他說沒有關係，反正剩下的路是回家。他把路標放下來，抬中間那一段。三個人一起，一下子就抬到路邊的大樹底下。\n\n那裡離大門二十步，走了一天路的人，到那裡剛好會想要坐一下。\n\n「這裡看得到兩邊的路。」歐珀很滿意，「來的人看得到，走的人也看得到。」\n\n康拉找了兩塊石頭，把門閂兩頭墊高，用手壓一壓，不會晃。他退後兩步看，又走過去，把左邊那塊石頭換成大一點的。皮亞第一個坐上去，兩隻腳碰不到地，晃過來，晃過去。她在上面坐了好久，算起來，有平常的十倍那麼久。\n\n「好坐嗎？」康拉問。\n\n「鐵環會頂到屁股。」皮亞說，「要坐兩個鐵環的中間。」\n\n康拉就從背上抽出一支空的小木牌，本來是備用的，用炭筆寫了幾個字，釘在旁邊的樹上：「請坐。坐兩個鐵環的中間。」\n\n歐珀在椅子上切了最後一顆梨，三個人分。梨子是昨天早上摘的，還有一點硬。她把梨核埋在椅子旁邊，用腳踩兩下。\n\n這時候，東邊已經什麼也看不見了。坡上的柏樹不見了，柏樹底下的小橋不見了，坡頂那塊給人坐的石頭也不見了。白從山坡那一頭走過來，走得不快，一棵樹，一棵樹，一塊石頭，一塊石頭，走到哪裡，哪裡就沒有聲音。貓的毛都豎起來了。\n\n康拉把第二十七支路標插在大門口，寫著「梨坡關」，拍一拍泥土，把剩下的揹起來。\n\n「走吧。」歐珀說。她站起來，拍拍裙子，向著東邊那片白，很有禮貌地說了一句渡口話：「後擺。」\n\n意思是下一次。",
+      "next": "c45"
+    },
+    "c45": {
+      "type": "narration",
+      "text": "希爾薇一直站在車子旁邊聽，手上那片梨子還沒有吃。等大家都笑完了，她才問了一句。",
+      "en": "Sylvie has been listening next to the cart. She has not eaten her piece of pear yet. When everyone stops laughing, she asks one question.",
+      "next": "c46"
+    },
+    "c46": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "妳們走的時候，那扇門，是關著的，還是開著的？",
+      "en": "When you left, was that gate open or closed?",
+      "next": "c47"
+    },
+    "c47": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "開著啊。門閂都搬走了，誰來關？風一直吹，門板靠在牆上，動都不動。……要關也不是不行，外面拉一下就關上了。可是關它做什麼？",
+      "en": "Open. We took the bar away, so who would close it? Well, you could pull it from the outside. But why?",
+      "next": "c48"
+    },
+    "c48": {
+      "type": "narration",
+      "text": "希爾薇點點頭，把梨子吃掉了。她把頭上的緞帶解下來，抖掉上面的沙子，又重新綁好，這一次綁了兩個結。",
+      "en": "Sylvie nods and eats the pear. She takes off her ribbon, shakes out the sand, and ties it again. This time, she ties it twice.",
+      "next": "c49"
+    },
+    "c49": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那貓到底是誰的？",
+      "en": "So, whose cat is it?",
+      "next": "c50"
+    },
+    "c50": {
+      "type": "line",
+      "speaker": "opal",
+      "text": "不知道。牠叫梨核。皮亞取的。",
+      "en": "I don't know. His name is Pear Seed. Pia gave him that name.",
+      "next": "c51"
+    },
+    "c51": {
+      "type": "narration",
+      "text": "康拉站起來，把背上最後一支路標解下來。他走到東門外，挖了一個洞，把木樁放進去。裴兒抱著牌子，不讓它歪。",
+      "en": "Conrad takes the last sign off his back. He digs a hole outside the east gate. Perle holds the sign so that it stands straight.",
+      "next": "c52"
+    },
+    "c52": {
+      "type": "narration",
+      "text": "牌子上寫著三個字：晚梨村。箭頭指著東邊。羅德帶隊伍回來，走到這裡，停下腳步，把那三個字從頭念了一次。",
+      "en": "There are only two words on it: Late Pear Village. The arrow points east. Rhodes stops here and reads the name out loud.",
+      "next": "c53"
+    },
+    "c53": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "寫得很清楚。……是誰寫的？",
+      "en": "The words are very clear. ... Who wrote them?",
+      "next": "c54"
+    },
+    "c54": {
+      "type": "narration",
+      "text": "康拉的手上都是泥。你想起來，去年他拆這一支的時候，也有人問過他同一句話。那時候他回答，上面交代的。",
+      "en": "Conrad's hands are covered with earth. Last year, when he took this sign down, someone asked him the same thing. He said then that it was an order.",
+      "next": "c55"
+    },
+    "c55": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "我寫的。",
+      "en": "I did.",
+      "next": "c56"
+    },
+    "c56": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "去年拆下來的時候，牌子上看起來是空的。我以為是壞掉的，還在單子上這樣寫。……那是我家。我把我家寫成壞的。",
+      "en": "Last year, the sign looked empty to me. I wrote on my paper that it was broken. ... It was my home.",
+      "next": "c57"
+    },
+    "c57": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "現在沒有壞了。現在沒有壞了啊。",
+      "en": "It is not broken now. It is not broken now.",
+      "next": "c58"
+    },
+    "c58": {
+      "type": "narration",
+      "text": "泥土要踩緊。先是裴兒上去踩，再來是丹尼，再來是那六十個人，一人踩兩下。踩到後來，好像在跳一種很笨的舞。朵絲阿嬤用拐杖點了三下，也算。",
+      "en": "The earth must be packed down. Perle steps on it first, and then sixty people do it, too. It looks like a very silly dance.",
+      "next": "c59"
+    },
+    "c59": {
+      "type": "narration",
+      "text": "太陽下山的時候，最遠的那條小路也有人出來了，是七井礦場最後一批礦工。那條路拿紅繩封了好幾年，他們自己把繩子解開，捲好，帶來還給羅德。",
+      "en": "At sunset, the last miners from Seven Wells come by the small path. It was closed with a red rope for years. They bring the rope back to Rhodes.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "晚上，教室裡很擠。康拉的媽媽坐在毯子上，等他洗好臉，把他的領子翻好，看看他的手。她今年三十七歲，兒子三十二歲，走在路上，別人都以為他們是姊弟。",
+      "en": "That night, the classroom is full. Conrad's mother is thirty-seven, and he is thirty-two. People often think that she is his sister. She fixes his collar and looks at his hands.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "媽，我以前拆那些牌子，拆了快五十天。有一個小孩問我，拆掉了，他阿嬤怎麼回來。我回答他了。我回答得很快。",
+      "en": "Mom, it took me almost fifty days to take the signs down. A child asked me how his grandmother would come home. I had an answer. I said it very fast.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "他媽媽沒有說話，拿起湯匙，把碗裡最大的那一塊梨子撥到他那一邊。康拉低頭看著那塊梨子。",
+      "en": "His mother does not say anything. She moves the biggest piece of pear to his side of the bowl. Conrad looks down at it.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "這次他扶著牌子，又問我了。他問，這一支會不會再拆掉？……我想了很久。我說，誰要拆，叫他先來找我。",
+      "en": "This time, the same child held the sign and asked me again. “Will you take this one down, too?” I thought for a long time. I said, “If anyone wants to, they must talk to me first.”",
+      "next": "d04a"
+    },
+    "d04a": {
+      "type": "narration",
+      "text": "隔著兩排毯子有人在問話，聲音你認得。賽勒斯蹲在地上，手上拿著一張單子，是照康拉的簿子抄下來的，十二戶，每一戶後面都寫著「待問」。",
+      "en": "Two rows away, someone is asking a question. You know that voice. Cyrus is down on the floor with a list from Conrad’s notebook. Twelve homes, and each one says “ask again.”",
+      "next": "d04b"
+    },
+    "d04b": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "請問，您太太叫什麼名字？……不急。您慢慢想，我坐在這裡等。",
+      "en": "May I ask your wife’s name? ... There’s no hurry. Take your time. I’ll sit here and wait.",
+      "next": "d04c"
+    },
+    "d04c": {
+      "type": "narration",
+      "text": "那是說太太切蔥會哭的老先生。他說，上次有個小夥子陪他坐到天黑，他也沒有想出來。賽勒斯說，他知道。他把袍子拉一拉，就坐在地板上了。",
+      "en": "It is the old man whose wife cried when she cut onions. He says a young man once sat with him until dark, and he still could not remember. Cyrus says he knows. He sits down on the floor.",
+      "next": "d04d"
+    },
+    "d04d": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "哥哥，他在問你那十二戶。他昨天就開始問了。他昨天就開始問了喔。",
+      "en": "Conrad, he’s asking your twelve homes. He started yesterday. He started yesterday, you know.",
+      "next": "d04e"
+    },
+    "d04e": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "……他沒有先跟我說。從前他要問誰，都是叫人家站到他桌子前面去。",
+      "en": "... He didn’t tell me first. Before, when he wanted to ask someone, they had to come and stand at his desk.",
+      "next": "d04f"
+    },
+    "d04f": {
+      "type": "narration",
+      "text": "康拉看了一會兒，沒有走過去。他把那塊梨子吃完，湯匙放好，才跟裴兒說，那位老先生左邊的耳朵聽不見，叫他換到右邊坐。",
+      "en": "Conrad watches for a while. He does not go over. He finishes the pear and puts down his spoon. Then he tells Perle, “That man can’t hear on his left side. Tell him to sit on the right.”",
+      "next": "d04g"
+    },
+    "d04g": {
+      "type": "narration",
+      "text": "裴兒跑過去說了，又跑回來。賽勒斯站起來，換到右邊坐下，往你們這裡看了一眼。康拉已經轉過去，在幫媽媽摺毯子了。",
+      "en": "Perle runs over, tells him, and runs back. Cyrus gets up and moves to the right side. He looks your way. Conrad has already turned around to help his mother with a blanket.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "裴兒吃了三碗粥，坐在哥哥跟媽媽中間，還是不肯睡。哈根自告奮勇，說他要變一個戲法，看完就要閉眼睛。",
+      "en": "That night, the classroom is full. Perle has eaten three bowls, but she will not sleep. Hagen says he will do a magic trick.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "各位請看，我手上什麼都沒有。袖子裡，也沒有。現在我要從這位小姐的耳朵後面，變出一個……咦？",
+      "en": "Look, everybody. There is nothing in my hand. Now I will find something behind this young lady's ear. It is a ... huh?",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "什麼也沒有。哈根翻翻袖子，翻翻帽子，說是風太大，把工具吹乾了。他往後退一步，剛好踩到你的斗篷，你往前走，斗篷沒有走。",
+      "en": "There is nothing. Hagen says that the wind dried his tools. He steps back, right onto your cape. You walk forward, but your cape does not.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "嘶，斗篷的邊裂了一道縫。有一樣東西從縫裡掉出來，叮，叮，叮，滾過三張毯子，停在裴兒的腳邊。",
+      "en": "The cape tears. Something falls out of it, rolls over three blankets, and stops at Perle's feet.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "perle",
+      "expr": "surprised",
+      "text": "一顆釦子！……你變出來了！你真的變出來了！",
+      "en": "A button! You did it! You really did it!",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "那是一顆銅釦子，磨得亮亮的，上面有一隻獅子，中間還有穿線的洞。你看看哈根的胸前。最上面那一格，從你三年級認識他的時候，就只剩下一截線頭。",
+      "en": "It is a brass button with a lion on it. You look at Hagen's coat. Since you first met him, the top button has been missing.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這是你的！你什麼時候放進去的？",
+      "en": "This is yours! When did you put it in there?",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "哈根的耳朵紅了。他說沒有什麼，就是那年冬天你們要走，他怕你們走丟，有這顆釦子，別人一看就知道是東境哨站的孩子，會送回來。",
+      "en": "Hagen's ears turn red. He says it was nothing. You were leaving that winter, and he was afraid that you would get lost. With this button, people would know where to send you.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我本來想等你們回來再拿。後來每一次看見你，都好好的，我就一直忘記說。",
+      "en": "I wanted to take it back later. But every time I saw you, you were fine. So I always forgot.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "你把釦子還給他。他拿在手心掂一掂，沒有縫回去。他請裴兒的媽媽穿了一條線，把它縫回你的斗篷裡，縫在剛剛裂開的那個地方。",
+      "en": "You give the button back. He holds it for a moment, but he does not put it on his coat. He asks Perle's mother to sew it into your cape again.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "還有五天。先放你這裡。",
+      "en": "Five more days. Keep it for now.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "ending",
+      "endingId": "signs-back",
+      "title": "第五十二支路標指著晚梨村",
+      "entry": "康拉拆過五十二支路標，這四天，他自己揹回去，一支一支插好。最後一支寫著晚梨村，插在東門外。元帥走在六百四十個人前面，誰也不認得，一個岔口也沒有走錯。歐珀把門閂搬到路邊當椅子。哈根的釦子原來在我的斗篷裡，在裡面待了快五年。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,1007 @@
+{
+  "questId": "m7-open-granary",
+  "title": "葛蘭開倉煮粥",
+  "curriculum": [
+    "國 Be-IV-1",
+    "數 A-7-2",
+    "社 公Cc-IV-2"
+  ],
+  "grade": 7,
+  "thread": "main",
+  "act": 4,
+  "status": "published",
+  "zone": "tower-square",
+  "giver": "葛蘭",
+  "note": "全國的人都擠在塔前廣場，一天要煮兩百袋糧。葛蘭打開倉門，把鑰匙交給別人，自己拿著石斗去排在鍋子旁邊。",
+  "needs": [
+    "done:m7-empty-seat"
+  ],
+  "cast": {
+    "glenn": "葛蘭",
+    "bart": "巴特",
+    "rose": "蘿絲",
+    "torben": "托本",
+    "mira": "米菈",
+    "finn": "芬恩",
+    "kober": "寇爾",
+    "william": "爸爸",
+    "mona": "媽媽",
+    "lulu": "露露",
+    "waiting-man": "等路的人",
+    "grain-measure": "石斗"
+  },
+  "beats": [
+    {
+      "object": "soup-line",
+      "at": "a01",
+      "until": "b01",
+      "objective": "十口大鍋都冒煙了。去排隊領一碗粥"
+    },
+    {
+      "object": "last-east-gate",
+      "at": "b01",
+      "until": "c01",
+      "objective": "寇爾在東門舉著燈，站了好久。去看看有沒有人來換他"
+    },
+    {
+      "object": "lamp-pole",
+      "at": "c01",
+      "until": "d01",
+      "objective": "爸爸一條街一條街，把路燈搬到塔門前面來。去幫他扛"
+    },
+    {
+      "object": "sylvie-last",
+      "at": "d01",
+      "objective": "希爾薇吃完晚餐回來了，她說有話要跟你說"
+    }
+  ],
+  "adds": [
+    {
+      "id": "sylvie-last",
+      "kind": "npc",
+      "sprite": "sylvie",
+      "name": "希爾薇",
+      "at": [
+        13,
+        8
+      ],
+      "when": "before",
+      "talk": [
+        "「我在教他們換班。」她說，「先叫名字，聽到他回答，手交到他手上，才可以走。」"
+      ]
+    },
+    {
+      "id": "glenn-pot",
+      "kind": "npc",
+      "sprite": "glenn",
+      "name": "葛蘭",
+      "at": [
+        12,
+        13
+      ],
+      "talk": [
+        "「鑰匙不在我這裡。」葛蘭把兩手的麵粉拍掉，「你要問糧倉，去問那三個人。你要問粥，問牠。」他指一指石斗。"
+      ]
+    },
+    {
+      "id": "left-board",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "倉門口的黑板",
+      "at": [
+        7,
+        14
+      ],
+      "when": "after",
+      "talk": [
+        "「剩一百三十五袋。」數字底下有三個不一樣的簽名，還有一行小字：「夠吃到九月。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "stone-measure",
+      "talk": [
+        "「量完了。九天，沒有打翻一滴。」石斗把自己倒過來抖一抖，掉出一粒麥子，小孩子馬上撿起來給牠放回去。"
+      ]
+    },
+    {
+      "object": "lulu7",
+      "talk": [
+        "她把那張寫了「補夜人」的紙摺好，放進衣服最裡面。「今天晚上你就知道了。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月二十九日。全國的人都在長明城裡了。廣場上搭滿棚子，每一頂的門口都用粉筆寫著一家人的名字，你走過去，不知不覺就一家一家念出聲來。",
+      "en": "It is August twenty-ninth. Everyone in the kingdom is in this city now. There are tents all over the square, with family names on every one.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "十口大鍋在廣場左邊排成一排，每一口都大得可以讓小龍在裡面洗澡。有煙，有柴火的味道，還有一萬兩千個人肚子餓的聲音。",
+      "en": "There are ten big pots on the left side of the square. You can smell the fire, and you can almost hear twelve thousand hungry stomachs.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "我聞到了！是麥子粥！加了鹽！最右邊那一鍋還加了蘿蔔！",
+      "en": "I can smell it! It is wheat porridge with salt! And the one on the right has carrots in it, too!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "可是還沒有人在盛。前六天，每天早上都是葛蘭一個人開倉，搬出兩百袋，一半送去路上，一半下鍋。今天他把三把鑰匙從腰上解下來，放在手心。",
+      "en": "But nobody is eating yet. For six days, Glenn opened the granary alone and carried out two hundred bags each morning. Today he takes the three keys from his belt.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "這扇門，二十七年，都是我一個人開。……達克，喬安，托本。過來。",
+      "en": "For twenty-seven years, only I could open this door. ... Dirk, Joanna, Torben. Come here.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "torben",
+      "text": "我？……大人，您是不是叫錯人了？那年當著全村的面，罵您偷我們家麥子的，就是我。",
+      "en": "Me? ... Sir, are you sure? I am the one who shouted at you. I said that you stole my family's wheat.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "沒有叫錯。你數得很仔細，罵的數目也對。",
+      "en": "I am sure. You counted well. The number you shouted was right.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "他把鑰匙放在三個人手上，一人一把。喬安問，那您呢？葛蘭好像沒有聽見。他走到鍋子旁邊，在石斗後面站好，把袖子捲起來。",
+      "en": "He gives each of them a key. “And you, sir?” asks Joanna. Glenn does not seem to hear. He stands behind the stone measure and rolls up his sleeves.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "grain-measure",
+      "text": "你站太近了。你的肚子擋到我量。",
+      "en": "You are too close. Your stomach is in my way.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "對不起。",
+      "en": "Sorry.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "倉門打開了。三個人一起推，推得歪歪的，誰也沒有開過這扇門。前面半間已經搬空了，後面半間的麥子，還是從地上堆到屋頂。",
+      "en": "The door opens. The front half is empty now. In the back half, there are still bags of wheat from the floor to the roof.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "沒有人說話。你認得那些麥子。四年級的時候，你站在領糧的隊伍裡，當著大家的面喊出來：每一戶，每一次，都少了一勺。這間屋子，就是那一勺一勺裝滿的。",
+      "en": "Nobody speaks. You know this wheat. In fourth grade, you told everyone that one ladle was missing from each family, every time. Those ladles filled this room.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "喬安把帳寫在黑板上：本來一千九百三十五袋，六天搬走一千兩百，剩下七百三十五。一萬兩千人，一天兩百袋，再吃三天，要六百袋。",
+      "en": "Joanna writes on a blackboard. There were 1,935 bags. Six days took 1,200, so 735 are left. Twelve thousand people eat two hundred bags a day. Three more days need 600.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "mira",
+      "text": "一袋是九十瓢，兩百袋是一萬八千瓢。一萬兩千個人分，一個人一瓢半。一瓢四勺……一天六勺，早上三勺，晚上三勺！",
+      "en": "One bag is ninety cups. So each person gets one and a half cups a day. One cup is four ladles... That is six ladles, three in the morning and three at night!",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "算出來的是米菈，托本的女兒。她算得比喬安還快，算完就躲到爸爸後面去了。葛蘭看著她，好像看見一座自己會走路的磨坊。",
+      "en": "That was Mira, Torben's daughter. She was faster than Joanna, and now she hides behind her father. Glenn looks at her with wide eyes.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "三勺就三勺！可是怎麼分啊？排成一條，排到最後面那個人，天都黑了！",
+      "en": "Three ladles, then! But how do we do it? If we make one long line, the last person will eat at midnight!",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "choice",
+      "prompt": "一萬兩千人，十口鍋。你說要怎麼分？",
+      "options": [
+        {
+          "text": "照來的先後排，先來的先吃",
+          "next": "a21"
+        },
+        {
+          "text": "二十幾個人坐一圈，一圈派一個人來端",
+          "next": "a24"
+        },
+        {
+          "text": "小孩和走不動的人先吃",
+          "next": "a27"
+        }
+      ]
+    },
+    "a21": {
+      "type": "narration",
+      "text": "排成十條，走得很順。只有睡在最遠那一區的人在抱怨，他們說，棚子的位子是抽籤抽到的，走路要走一刻鐘，每天都排最後，不公平。",
+      "en": "Ten lines move quite well. But the people in the farthest tents are not happy. It takes them fifteen minutes to walk here, so they are always last.",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "narration",
+      "text": "達克聽完，走過去量了路。第二天起，十口鍋每天往左邊挪一個位子，今天排最後的，明天就排最前面。抱怨的人換了一批，不過聲音小多了。",
+      "en": "Dirk listens and measures the way. From the next day, the pots change places. Whoever is last today will be first tomorrow. Now other people complain, but not so loudly.",
+      "next": "a30"
+    },
+    "a24": {
+      "type": "narration",
+      "text": "衡塔那年就是這樣做的。一圈推一個人來端，端回去自己分。只有一個人不高興，他說他那一圈端粥的人手一直抖，端到了，碗裡剩兩勺半。",
+      "en": "That is how people did it at the Scale Tower. One person carries the food for the whole circle. Only one man is unhappy. “His hands shake,” he says. “I got two and a half ladles.”",
+      "next": "a25"
+    },
+    "a25": {
+      "type": "narration",
+      "text": "那個手抖的老先生聽見了，很不好意思。第二天，抱怨的人自己去端，他才知道，路上有三個坑，還有一隻叫星期五的鴨子。",
+      "en": "The old man with the shaking hands is very sorry. The next day, the other man carries the food himself. Then he learns that there are three holes in the way, and one duck.",
+      "next": "a30"
+    },
+    "a27": {
+      "type": "narration",
+      "text": "孩子們端著碗跑過去，好開心。抱怨的是孩子自己。有一個九歲的說，憑什麼他先吃，等到大人吃的時候，他又餓了，只能坐在旁邊看。",
+      "en": "The children run up with their bowls. But then the children complain. “We eat first, and then we must watch the adults eat,” says a nine-year-old. “I get hungry again!”",
+      "next": "a28"
+    },
+    "a28": {
+      "type": "narration",
+      "text": "蘿絲聽了，在鍋子最旁邊放了一塊板子，上面寫：「鍋邊可以刮。」從那天起，吃完的孩子就有事做了，十口鍋刮得比洗過還乾淨。",
+      "en": "Rose puts up a sign next to the pots. “You can clean the pots with a spoon.” After that, the children are busy, and the pots are cleaner than ever.",
+      "next": "a30"
+    },
+    "a30": {
+      "type": "branch",
+      "if": {
+        "flag": "short-scoop"
+      },
+      "then": "a31",
+      "else": "a33"
+    },
+    "a31": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "八分滿，我有經驗。在梨坡關那次，我餓了十天，褲子都要用手抓著。……這次有三勺，好日子啊！",
+      "en": "I know about small bowls. At the pass, we ate very little for ten days, and I had to hold my pants up. ... Three ladles! These are good days!",
+      "next": "a35"
+    },
+    "a33": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "我去年冬天在梨坡關也排過隊。那時候七十幾個人，我喝了三碗，被抓到了。……一萬多人，應該不會有人認得我吧？",
+      "en": "Last winter, I got three bowls at the pass, and someone saw me. ... There are twelve thousand people here. Nobody will know me, right?",
+      "next": "a35"
+    },
+    "a35": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我認得。",
+      "en": "I know you.",
+      "next": "a36"
+    },
+    "a36": {
+      "type": "narration",
+      "text": "後面有個小小的聲音說：「我也認得你。」是養鵝那家的小孩。芬恩把帽子壓低，把碗收回去，過了一會兒，又走到最後面，老老實實重新排隊。",
+      "en": "“I know you, too,” says a small voice behind him. It is a child from the goose family. Finn pulls down his hat and goes to the end of the line.",
+      "next": "a37"
+    },
+    "a37": {
+      "type": "narration",
+      "text": "粥盛好了。第一碗端給托本。他端著碗，沒有喝，走到葛蘭前面站住了。後面的隊伍安靜下來。",
+      "en": "The first bowl goes to Torben. He does not eat. He carries it to Glenn and stands there. The line behind him becomes quiet.",
+      "next": "a38"
+    },
+    "a38": {
+      "type": "line",
+      "speaker": "torben",
+      "text": "這裡面有我們家的一勺。四二六年冬天那一勺，我女兒那天晚上說她不餓。我知道她是餓的。……我端著它，不知道該罵你，還是該謝你。",
+      "en": "One ladle from my family is in here. One winter night, my daughter said that she was not hungry. I knew that she was. ... I don't know if I should shout at you or thank you.",
+      "next": "a39"
+    },
+    "a39": {
+      "type": "narration",
+      "text": "葛蘭看著那碗粥。以前他會回答一個數目，你知道，他一定算得出來，四二六年冬天，托本家，幾月幾日，幾勺。他的嘴巴動了一下，又閉上了。",
+      "en": "Glenn looks at the bowl. In the past, he would answer with a number. You are sure that he knows it. His mouth moves, and then it closes again.",
+      "next": "a40"
+    },
+    "a40": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "都可以。……冬天，我去你們家劈柴。",
+      "en": "You can do both. ... This winter, I will come and cut wood for you.",
+      "next": "a41"
+    },
+    "a41": {
+      "type": "line",
+      "speaker": "torben",
+      "text": "你會劈柴？",
+      "en": "Can you cut wood?",
+      "next": "a42"
+    },
+    "a42": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "不會。",
+      "en": "No.",
+      "next": "a43"
+    },
+    "a43": {
+      "type": "narration",
+      "text": "托本看了他半天。然後他低下頭，把粥喝了一大口，又把碗遞給女兒，說：「燙，慢慢喝。」他走回隊伍後面，走了兩步，回過頭來。",
+      "en": "Torben looks at him for a long time. Then he takes a big drink and gives the bowl to his daughter. He walks away, stops, and turns around.",
+      "next": "a44"
+    },
+    "a44": {
+      "type": "line",
+      "speaker": "torben",
+      "text": "斧頭我教你。",
+      "en": "I will teach you how to use an axe.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "葛蘭買了一片麵包",
+      "text": "那天葛蘭從早上站到中午。\n\n石斗量一下，他把碗接過來，遞出去；石斗再量一下，他再遞出去。一萬兩千個人，他看見一萬兩千張臉。你站在旁邊幫忙擦桌子，發現他每遞一碗，嘴巴就會動一下。你以為他在數。\n\n「多少了？」你問他。\n\n「不知道。」葛蘭說。\n\n你嚇了一跳。小龍也嚇了一跳，把剛舔乾淨的碗又舔了一遍。你認識葛蘭五年，問他橋上有幾塊石頭，他知道，問他昨天下了幾滴雨，他會說「沒有數，大約」，然後難過一個晚上。這是第一次，他說不知道，說完還繼續做事。\n\n「那你在念什麼？」\n\n葛蘭有一點不好意思，把手上的碗轉了一圈。他說，他在記誰要吃什麼樣的。那個戴綠帽子的太太不要蘿蔔。那個小男生要等涼一點。剛剛過去的那個老先生，牙齒只有右邊有，粥要稀一點。他從前看人，看到的是一戶、兩戶、三戶，一戶幾口，一口幾瓢。他說他活了五十七歲，不知道有人不吃蘿蔔。\n\n「蘿蔔很好啊。」他說，想不通的樣子。\n\n那個戴綠帽子的太太正好走回來還碗，聽見了，臉紅紅的，說她小時候吃過一整個冬天的蘿蔔，那年只有蘿蔔。葛蘭點點頭，沒有再說蘿蔔很好。第二天早上，他自己把她那一碗端過去，端得很遠，端到第四排棚子，碗裡一塊蘿蔔也沒有。\n\n中午過後，隊伍短了，蘿絲用圍裙擦著手走過來，叫他坐下。\n\n「我還沒有累。」\n\n「我有叫你累嗎？」蘿絲說，「我叫你坐下。你從二十三日到今天，站著吃了七天，我都看見了。你偷吃的是什麼？烤焦的邊。你以為我不知道少了幾片？」\n\n旁邊等著領粥的人都聽見了，大家很有禮貌地看著別的地方。\n\n葛蘭坐下了。他坐在一個倒過來的水桶上，手不知道要放在哪裡，就放在膝蓋上。蘿絲轉身要走，他叫住她。\n\n「我要買麵包。」他說。\n\n「買什麼買，桌上就有。」\n\n「那是大家的。」葛蘭從背心最裡面的口袋摸出一個小布包，布包裡面還有一層布，打開來，是一個銅幣，已經磨得看不清楚上面的人頭了，「我要買一片。我自己的。」\n\n你後來才從喬安那裡聽到，那個銅幣是他爸爸的。他爸爸替人記帳，記了一輩子，歉收那一年，站在隊伍最後面，只領到半袋麥子。領回家的那天晚上，他把這個銅幣交給兒子，說，以後不管你管多少東西，要吃的，要自己買。\n\n葛蘭後來管了全國的糧食，管了二十七年。他每天吃飯，每一頓都記在帳上，從薪水裡面扣，扣得一粒都不差。可是他沒有真的走進一家麵包店，把錢放在桌上，說我要一片。他算過，他不能去。他要是買了，排在後面的人就會想，是不是麵包快要沒有了，連葛蘭大人都來搶。\n\n蘿絲看看那個銅幣，看看他。她平常嗓門很大，這時候卻小聲得像在跟睡著的人說話。\n\n「要焦的，還是不要焦的？」\n\n「焦的。」\n\n她切了一片，從最邊邊切，切得很厚，放在一張乾淨的紙上。她收下銅幣，放進圍裙口袋，還找他一個更小的。葛蘭要數，她瞪了他一眼，他就不數了，直接放進口袋裡。\n\n「這一片用了幾瓢麵粉？」他忍不住問了一句。\n\n「很多瓢。」蘿絲說。\n\n他等她說下去，她沒有要說下去的意思。他拿著那片麵包，看了好一會兒，好像在找要從哪裡咬。\n\n「葛蘭大人，」旁邊有個小孩子蹲著看他，看得口水都要滴下來了，「你要不要分我一口？」\n\n喬安正要把孩子牽走，葛蘭已經把麵包折成兩半了。折得不平，一塊大，一塊小。你看見他的手在半空中停了一下，兩隻手一高一低，像一把秤。\n\n他把大的那一塊給出去了。\n\n「不用秤嗎？」小龍問。\n\n「不用。」葛蘭說。他咬了一口，咬得很響，麵包屑掉在背心上，掉在膝蓋上，掉得滿地都是。你從來沒有看過他掉東西。\n\n石斗在旁邊等了好久，等到不耐煩了，用短短的腳踢踢桌子。\n\n「一粒都不能浪費。」石斗說，「你教我的。」\n\n葛蘭就彎下腰，把麵包屑一點一點撿起來。撿到一半，有四、五隻麻雀跳過來，歪著頭看他。\n\n他想了想，把手打開。麻雀先是不敢，後來來了第一隻，站在他的大拇指上，好輕好輕。葛蘭一動也不敢動，連鬍子都不敢動。\n\n「這樣，」他小聲問石斗，「算不算浪費？」\n\n石斗也看著那隻麻雀，看了半天。\n\n「不算。」牠說，「牠也是一戶。」",
+      "next": "a45"
+    },
+    "a45": {
+      "type": "narration",
+      "text": "吃完飯，要洗碗。一萬兩千個碗堆在水井邊，像一座山。大家都搶著幫忙，結果有人擦乾了又被潑溼，有人把髒的疊在乾淨的上面。",
+      "en": "After the meal, there are twelve thousand bowls to wash. Everyone wants to help, but dry bowls get wet again, and dirty ones go on top of clean ones.",
+      "next": "a46"
+    },
+    "a46": {
+      "type": "order",
+      "prompt": "井邊站了五排人，誰也不知道自己前面是誰。替他們排好，一個碗才走得完。",
+      "items": [
+        "刮乾淨，剩下的一點點粥倒進桶子",
+        "用井水沖第一遍，把黏的沖掉",
+        "換一盆乾淨的水，再洗一遍",
+        "用乾布擦，對著光看一看",
+        "十個一疊，倒扣著搬回鍋子旁邊"
+      ],
+      "hint": "先弄掉黏的，再洗乾淨，最後才擦。溼的碗疊起來會發臭。",
+      "explanation": "剩粥先刮掉，水才不會一下子就髒。沖過、洗過，再擦乾，最後倒扣著疊。刮下來的那一桶，養鵝的人家來提走了。",
+      "next": "a47"
+    },
+    "a47": {
+      "type": "narration",
+      "text": "五排人動起來，碗從這一頭走到那一頭，叮叮噹噹。等路的人蹲在擦碗的那一排，擦得很慢，每一個都對著光看一看。",
+      "en": "Now the bowls move from one end to the other. The Waiting Man is drying them. He is slow, and he holds every one up to the light.",
+      "next": "a48"
+    },
+    "a48": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "上一次，桌上只有一個碗。……我寫到第三天，忘記有沒有洗。後來就一直在想，那個碗到底洗了沒有。",
+      "en": "Last time, there was only one bowl on my table. On the third day, I could not remember if I had washed it. I thought about it for a very long time.",
+      "next": "a49"
+    },
+    "a49": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "三百年都在想那個碗喔？",
+      "en": "You thought about that bowl for three hundred years?",
+      "next": "a50"
+    },
+    "a50": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "也想別的。……不過那個碗最常想到。",
+      "en": "I thought about other things, too. ... But mostly about the bowl.",
+      "next": "a51"
+    },
+    "a51": {
+      "type": "narration",
+      "text": "小布坐在他旁邊，今年十三歲了，長得跟爐子一樣高。他把自己擦好的碗疊上去，說：「那今天多洗幾個，就補回來了。」等路的人笑了，又拿了一個。",
+      "en": "Bram sits next to him. He is thirteen now. “Then wash more today,” he says. The Waiting Man laughs and takes another bowl.",
+      "next": "a52"
+    },
+    "a52": {
+      "type": "narration",
+      "text": "洗完碗，你和小龍沿著棚子走一圈，一頂一頂念門口的名字。這是裴兒想出來的，她說，晚上睡覺以前有人念到你，才睡得著。現在全廣場的小孩都在做這件事。",
+      "en": "After that, you and the dragon walk past the tents and read the names out loud. It was Perle's idea. She says that people sleep better when someone has read their name.",
+      "next": "a53"
+    },
+    "a53": {
+      "type": "narration",
+      "text": "走到第七排，有一頂棚子的門口空空的，什麼也沒有寫。裡面坐著一位賣針線的老先生，背挺得很直，正在把針一根一根排好。",
+      "en": "In row seven, there is one tent with no name on it. Inside, an old man who sells needles is sitting alone.",
+      "next": "a54"
+    },
+    "a54": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你忘記寫了嗎？粉筆在我這裡，借你。",
+      "en": "Did you forget? I have some chalk. You can use it.",
+      "next": "a55"
+    },
+    "a55": {
+      "type": "narration",
+      "text": "老先生笑一笑，說不用了，他一個人，沒有一家。他到處走，走到哪裡賣到哪裡，寫了，也沒有人會念。",
+      "en": "The old man smiles and says no. He has no family. He walks from town to town. If he wrote his name, who would read it?",
+      "next": "a56"
+    },
+    "a56": {
+      "type": "narration",
+      "text": "你還在想要怎麼回答，隔壁的簾子掀開了。燭匠街那個裁縫探出頭來，嘴裡咬著線。他看了看那排針，看了好久，眼睛都亮了。",
+      "en": "You are still thinking about an answer when the next tent opens. It is the tailor from Candle Street. He looks at the needles, and his eyes light up.",
+      "next": "a57"
+    },
+    "a57": {
+      "type": "narration",
+      "text": "他把自己門口那塊板子拿下來，擦掉一半，請老先生自己寫。老先生寫了兩個字：柏叔。裁縫看一看，在上面加了一行：「住在這裡的人，和他們的針。」",
+      "en": "He takes down his own sign, cleans half of it, and gives it to the old man. The old man writes, “Uncle Bo.” The tailor adds a line above it. “The people who live here, and their needles.”",
+      "next": "a58"
+    },
+    "a58": {
+      "type": "narration",
+      "text": "後面一個小孩已經等不及，大聲念出來了。念到柏叔，棚子裡沒有人回答。等了一下，才有一個不太習慣的聲音說：「……在。」",
+      "en": "A child reads it out loud at once. After “Uncle Bo,” it is quiet for a moment. Then a voice that is not used to this says, “... Here.”",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "八月三十日，三十一日。天氣籤一張疊一張，已經貼了兩百多張。小龍數過，有七十幾張寫著「不知道」。大家每天早上先去看籤，看完，去洗碗。到了最後一天，布告板上的紙厚得像一本書。",
+      "en": "August thirtieth. August thirty-first. There are more than two hundred weather slips now. Every morning, people read the new one, and then they wash the dishes.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "passage",
+      "title": "八月三十一日的天氣籤",
+      "text": "早上六點　白離東門還有六公里。粥煮好了。\n\n早上九點　不到五公里。有人問，午餐要不要提早吃。不用，照平常。\n\n中午十二點　三公里。風的聲音變小了，有人問為什麼。不知道。\n\n下午三點　一公里半。燭匠街和東門邊的人，請開始搬東西。用走的就可以。\n\n下午五點　半公里。從塔上看得到了。不上來看也沒有關係。\n\n下午六點　到東門了。東門的燈已經有人換班。\n\n下午七點　天黑了。叫得出名字的星星，剩下十一顆。最後一顆什麼時候會不見，不知道。\n\n（每一張的最底下，都有同一行字：）碗記得洗。",
+      "questions": [
+        {
+          "id": "m7-open-granary-b02-1",
+          "level": "retrieve",
+          "prompt": "哪一張天氣籤，請東門邊的人開始搬東西？",
+          "choices": [
+            "中午十二點的那一張",
+            "下午三點的那一張",
+            "下午五點的那一張",
+            "下午六點的那一張"
+          ],
+          "answer": 1,
+          "explanation": "下午三點寫著：「燭匠街和東門邊的人，請開始搬東西。用走的就可以。」那時候白還有一公里半。"
+        },
+        {
+          "id": "m7-open-granary-b02-2",
+          "level": "infer",
+          "prompt": "從早上六點到下午六點，白走了六公里。照這樣的速度，它走一公里大約要多久？",
+          "choices": [
+            "半個鐘頭",
+            "一個鐘頭",
+            "兩個鐘頭",
+            "六個鐘頭"
+          ],
+          "answer": 2,
+          "explanation": "十二個鐘頭走六公里，一公里大約兩個鐘頭。所以三點搬東西，還有三個鐘頭，用走的真的來得及。"
+        },
+        {
+          "id": "m7-open-granary-b02-3",
+          "level": "interpret",
+          "prompt": "「不上來看也沒有關係。」伊蓮為什麼要寫這一句？",
+          "choices": [
+            "塔上太擠了，她不希望有人來打擾她工作",
+            "白還很遠，現在上去也什麼都看不到",
+            "她覺得大家都看不懂，看了也沒有用",
+            "會怕的人可以不看，不用覺得自己膽小"
+          ],
+          "answer": 3,
+          "explanation": "看得到了，她照實說。有的人看了會安心，有的人看了會怕，她把兩種人都想到了。"
+        },
+        {
+          "id": "m7-open-granary-b02-4",
+          "level": "evaluate",
+          "prompt": "每一張籤最底下都寫「碗記得洗」。有人說，都什麼時候了，寫這個很好笑，應該刪掉。你覺得哪一個理由最能說明應該留著？",
+          "choices": [
+            "每天要做的小事還在，人就比較不會慌",
+            "碗不洗會生病，這件事比白還要危險",
+            "寫滿一點，布告板看起來比較漂亮",
+            "大家看到好笑的話，就會忘記有白這件事"
+          ],
+          "answer": 0,
+          "explanation": "前面幾行有好幾個「不知道」。最後這一行是大家都會做、也做得到的事，跟單子上「先燒一壺水」一樣。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你跟著人群走到東門。快六點了，最後一批搬東西的人剛走進來，寇爾舉著燈站在門邊。他從早上就站在那裡，背挺得直直的，像門的一部分。",
+      "en": "You go to the east gate. It is almost six o'clock. Kober is still standing there with his lamp. He has been there since morning, as straight as the gate itself.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "寇爾，你有沒有去上廁所？",
+      "en": "Kober, did you go to the toilet?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "中午去過了。有人換我。……那張表，你看到沒有？第一條。先寫好誰來換你，再寫你自己。",
+      "en": "At noon, yes. Someone took my place. ... Did you see the list? Rule number one. First write who will come after you. Then write your own name.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "牆上貼著換班的表。你找到他的名字，後面寫著托本，時間是六點五分。現在還差一點點六點。白就在門外一百步的地方，路燈的光照過去，照到那裡就沒有了。",
+      "en": "The list is on the wall. After Kober's name, it says “Torben, 6:05.” It is not six yet. The white is one hundred steps away. The light of the lamp just stops there.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "十八年前，他們叫我去看一扇糧倉的門，說好三天就換班。三天，十天，一年。……後來我才知道，大家都以為有人去換過了。",
+      "en": "Eighteen years ago, they sent me to guard a granary. They said it was for three days. Ten days passed, then a year. Later, I learned that they all thought someone else had gone to change with me.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你想問他那時候在想什麼。他自己說了。他說，他什麼也沒想，他在數門上的釘子，一百零八根。數到後來，他覺得自己也是一根。",
+      "en": "You want to ask what he was thinking about. He tells you himself. He counted the nails in the door. There were one hundred and eight. In the end, he felt like one of them.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "沒有人換班的人，久了，就變成門。有人換班，才是站崗的。",
+      "en": "If nobody comes to change with you, you become a door. If someone comes, you are a guard.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "後面有腳步聲。托本一邊跑一邊擦嘴巴，衣服上還沾著粥。寇爾看了一眼牆上的鐘。五點……不，六點整。他早到了五分鐘。",
+      "en": "You hear steps. Torben is running and cleaning his mouth. There is porridge on his shirt. Kober looks at the clock. He is five minutes early.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "torben",
+      "text": "我早到了！我女兒一直催我，她說不准讓人家等！",
+      "en": "I am early! My daughter kept telling me not to make you wait!",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "寇爾沒有說話，手把燈握得好緊。托本有一點緊張，想了想，把衣服拉好，站直，照希爾薇教的那樣，先叫名字。",
+      "en": "Kober does not speak. He holds the lamp tightly. Torben remembers what Sylvie taught them. He stands up straight and calls the name first.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "torben",
+      "text": "寇爾。",
+      "en": "Kober.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "在。",
+      "en": "Here.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "他把燈遞過去。兩隻手疊在一起，停了一下，他才放開。你看見他手指上有一圈白白的印子，是握燈握出來的。",
+      "en": "He gives him the lamp. Their hands stay together for a moment, and then he lets go. There are white lines on his fingers from the handle.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "……那我去睡覺了。",
+      "en": "... Then I am going to sleep.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "他真的去了。他走到一半，回頭看了一次。托本舉著燈，對他揮揮手，叫他快去，粥在左邊第三口鍋。寇爾就沒有再回頭了。",
+      "en": "And he really goes. Halfway there, he looks back once. Torben waves at him and says that the best porridge is in the third pot. Kober does not look back again.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "門邊的人往廣場退。寇爾那張表，托本撕下來，摺好，帶在身上。他說，門可以不要了，表要留著。",
+      "en": "Everyone moves back to the square. Torben takes the list off the wall. “We can leave the gate behind,” he says, “but not the list.”",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "白走進東門，第一條沒有的，就是燭匠街。你站在街尾看。先是街口那棵樹，然後是裁縫家的窗戶，然後是你家的門。一點聲音都沒有。",
+      "en": "The white comes through the gate. The first street to go is Candle Street. You stand at the end and watch. First the tree, then the tailor's window, and then your door. There is no sound at all.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "街上的燈卻還有一半亮著。爸爸踩著梯子，把燈一盞一盞從柱子上摘下來，遞給底下的人。底下站了長長一排，從這裡，一直排到塔門口。",
+      "en": "But half of the street lamps are still on. Dad is on a ladder. He takes them down one by one and passes them to a long line of people.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "william",
+      "text": "老大，你站那裡。接到了，不要停，傳給下一個。手要托住底下，玻璃會燙。",
+      "en": "Stand there, my big one. When you get a lamp, pass it on. Hold it from below. The glass is hot.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "第一盞，第二盞，第三盞。燈從你手上過去，每一盞都有一點不一樣，有的玻璃裂了一條，用膠黏過，有的把手上纏著布。爸爸摘一盞，就說一句。",
+      "en": "One, two, three. Every lamp is a little different. One has a crack, and one has cloth around the handle. Dad says something about each of them.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "william",
+      "text": "這是裁縫家門口的。這是轉彎那裡的，常常有貓坐在上面。這一盞，是你四歲那年把石頭踢上去打破的，後來換了玻璃。",
+      "en": "This one is from the tailor's door. Cats like to sit on this one. And you broke this one with a stone when you were four.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "四十一盞，你每一盞都記得啊？",
+      "en": "Forty-one lamps, and you remember every one?",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "william",
+      "text": "我記不得人家幾歲，也記不得帳。燈我記得。我每天晚上都要跟它們說話。",
+      "en": "I forget ages, and I forget bills. But I remember lamps. I talk to them every night.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "第四十一盞燈",
+      "text": "你三年級那年冬天，在城外的山坡上過夜。城門已經關了，進不去，你就坐在草地上數爸爸點的燈。一條街，兩條街，數到四十，後面就沒有了。你等了好久，第四十一盞才亮起來，亮得特別慢，像一個睡過頭的人。\n\n希爾薇還問你，是不是數錯了。你說沒有，我爸爸就是點四十一盞，再等一下。那天晚上風很冷，你等到牙齒打架，等到那一點黃黃的光跳出來，才肯睡覺。\n\n那時候你想，爸爸一定是累了。\n\n今天你才知道為什麼。\n\n第四十盞燈傳過去以後，爸爸把梯子扛起來，走到你家門口。白已經到隔壁了，燭匠家的水壺還放在窗臺上，一半在，一半不在。爸爸把梯子靠好，爬上去，沒有馬上摘。他從口袋裡拿出一把小剪刀，把燈芯剪短一點，剪完看一看，再剪一點。\n\n「威廉！」媽媽在街尾喊，「你在做什麼？」\n\n「快好了！」爸爸說。\n\n他剪完燈芯，又用袖子擦玻璃，裡面擦一遍，外面擦一遍。你跑過去扶梯子。風把他的外套吹起來，蓋住他的頭，他把外套撥開，繼續擦。\n\n白走到窗臺下面了。它走路沒有聲音，先舔到牆角，再舔到排水的管子。你數了一下，大概還有二十步。\n\n「爸，先拿下來啦，拿下來再擦！」\n\n「不行，」他說，「這一盞要慢慢來。」\n\n他說，他每天點燈，從塔那邊點過來，最後一盞是自己家。前面四十盞，是工作，點亮了就走，不能停，停了後面的街會抱怨。點到這一盞，工作就做完了。他把梯子放好，爬上去，剪燈芯，擦玻璃，慢慢來。這時候媽媽會把窗戶打開，問他今天冷不冷，露露會把鼻子貼在玻璃上，貼成一隻小豬。你還在家的時候，你就坐在這裡的臺階上，跟他說，你今天又遲到了。\n\n「後來你出門了，」爸爸說，「臺階上沒有人坐。我還是坐一下。想說你在外面，不知道有沒有燈。」\n\n你扶著梯子，仰著頭，風沙一直跑進眼睛裡。\n\n「有。」你說，「我有看到。」\n\n「看到什麼？」\n\n「第四十一盞。我在山坡上看到了。我數的。」\n\n爸爸的手停在玻璃上。過了一下，他繼續擦，擦同一個地方，擦了好幾遍。\n\n「那就好。」他說。\n\n「你那時候，冷不冷？」他又問。\n\n「有一點。後來燈亮了，就比較不冷。」\n\n這句話不太合理，隔那麼遠的燈，怎麼會暖。可是爸爸點點頭，好像他點了一輩子的燈，早就知道會這樣。\n\n他把燈摘下來了。這一盞沒有熄，他用手擋著風，一階一階往下走。走到最後一階，梯子晃了一下，你抓住他的皮帶，他抓住你的肩膀，兩個人站在那裡，中間夾著一盞燈。露露從後面跑過來，抱住你們兩個的腿，差一點全家一起跌倒。\n\n「快走啦！」她喊，「門牌沒有了！」\n\n你回頭看。你家的門還在，門牌上的字已經沒有了，門把沒有了，媽媽種的那盆蔥，從葉子尖尖開始，一點一點不見。露露伸手把那盆蔥抱起來，抱起來的那一半還是綠的。\n\n「晚上煮湯可以用。」她說。\n\n你們就走了。爸爸提著燈，走在最前面。他走路的樣子跟平常收工回家一模一樣，走幾步，看看左邊，走幾步，看看右邊，好像街還在那裡，每一根柱子都還要檢查。媽媽走在他旁邊，把他翻起來的領子拉平。露露抱著半盆蔥。小龍走在最後，倒著走，一直看著後面，說牠要看清楚白走到哪裡。\n\n走到大街上，有人從棚子裡站起來，把帽子拿下來。他們看見後面那一片白，也看見爸爸手上的燈。沒有人問他，你們家呢。有一位太太把自己的凳子搬開，讓路給他走。\n\n一整條街的人都在塔門口等。四十盞燈掛在新立的木架上，從塔門排到水井，照得地上一個影子也沒有。最靠近塔門的地方，釘子上空了一格。\n\n爸爸把第四十一盞掛上去。掛好，他退後兩步看，又走過去，把它轉正。\n\n「好了。」他說，「收工。」\n\n他說完了，還站在那裡。前面沒有家可以走回去了。他把兩隻手放進口袋，又拿出來，又放進去。\n\n後來是那位很慢的燭匠走過來，在他旁邊慢慢坐下，坐在地上。\n\n「威廉，」她說，「坐一下吧。」\n\n他就坐下了。你們也都坐下了。這裡沒有臺階，地是涼的。你坐在他旁邊，想了一想，跟他說：\n\n「爸，我今天沒有遲到。」",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "媽媽把庫房裡的蠟燭全搬來了，十一箱，一箱兩百枝。她坐在箱子上，拿出針線盒，把你們三個叫過去，檢查衣服的領子。",
+      "en": "Mom has brought all the candles, eleven boxes of them. She sits on a box, takes out her sewing things, and looks inside everyone's collar.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "你的領子裡有你的名字，露露的有露露，爸爸的有威廉。她翻完了，把一件藍色的圍裙遞給你，領子裡是空的。圍裙是她自己的。",
+      "en": "Your name is in your collar. Lulu's is in hers, and William's is in his. Then she gives you her own blue apron. There is no name in it.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "我不會倒著縫自己的。你幫我縫。……字醜沒有關係，針不要刺到手。",
+      "en": "I cannot do my own. Please do it for me. ... It does not have to be pretty. Just don't hurt your fingers.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "你縫了好久。一針下去，一針上來，「莫」字還好，「娜」字的筆畫太多，你縫得像一隻踩到線的蜘蛛。線頭打結的時候，小龍替你咬斷。",
+      "en": "It takes you a long time. The first letters are all right. The last ones look like a spider that has walked over the thread.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "媽媽穿上圍裙，領子裡還夾著一張紙。她說，你念一遍，看看有沒有漏掉。",
+      "en": "Mom puts the apron on. She takes a paper out of the pocket. “Read it,” she says. “Tell me if I forgot anything.”",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "passage",
+      "title": "媽媽的單子",
+      "text": "威廉。毛襪穿在腳上，備用的在綠色袋子。他會說他不冷。\n露露。九歲。睡覺會踢被子。怕黑，她不承認。那張紙不要去看。\n老大。不管他說吃過沒有，都再問一次。手寫字會抽筋，熱毛巾在第二口鍋旁邊。\n小龍。焦麵包邊一袋，藏在牠找不到的地方。牠其實找得到。\n莫娜。\n（這一行後面本來是空的，有人用另外一種筆，補了一句：「會忘記吃晚餐。露露寫的。」）\n\n床：教室第三排第九格。四個人睡得下，小龍睡腳邊。\n蠟燭：一箱兩百枝，十一箱。塔裡和廣場今晚點三百枝，明天晚上不用點這麼多了。\n鍋子：小鍋跟我們走。\n門：不用鎖。",
+      "questions": [
+        {
+          "id": "m7-open-granary-c13-1",
+          "level": "retrieve",
+          "prompt": "小龍的焦麵包邊放在哪裡？",
+          "choices": [
+            "綠色的袋子裡面，跟毛襪放在一起",
+            "第二口鍋的旁邊，用熱毛巾包著",
+            "媽媽藏起來了，而且小龍找得到",
+            "教室第三排第九格，放在牠腳邊"
+          ],
+          "answer": 2,
+          "explanation": "單子寫：「藏在牠找不到的地方。牠其實找得到。」媽媽兩件事都知道。"
+        },
+        {
+          "id": "m7-open-granary-c13-2",
+          "level": "infer",
+          "prompt": "「莫娜。」後面本來是空的，這表示什麼？",
+          "choices": [
+            "她記得每個人的事，漏了寫自己的",
+            "她還沒有想好要不要把自己寫上去",
+            "她覺得自己什麼都不怕，不用交代",
+            "她把紙弄溼了，字才會看不見"
+          ],
+          "answer": 0,
+          "explanation": "前面四個人，她連誰會踢被子都寫了，輪到自己卻只有名字。在第一天早上念名字的時候，她也一樣漏掉自己。"
+        },
+        {
+          "id": "m7-open-granary-c13-3",
+          "level": "interpret",
+          "prompt": "「明天晚上不用點這麼多了。」媽媽把這一句寫在蠟燭後面，你讀出什麼？",
+          "choices": [
+            "她算錯了蠟燭，怕明天晚上不夠用",
+            "她覺得今天晚上點太多，有一點浪費",
+            "她知道明天晚上不會再有人需要燈",
+            "她在替明天晚上打算，就像平常一樣"
+          ],
+          "answer": 3,
+          "explanation": "沒有人知道明天會怎麼樣，伊蓮的單子上，第十天也是空的。媽媽還是把明天晚上的蠟燭算好了。"
+        }
+      ],
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "露露從箱子後面探出頭，手上捏著那張摺了好多次的紙。你三年級出門那年，她才四歲，寫信給你，把「補頁人」寫成「補夜人」，全家笑了五年。",
+      "en": "Lulu looks out from behind the boxes with her folded paper. When she was four, she wrote you a letter. She wrote “night mender” instead of “page mender.” The family laughed for five years.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "lulu",
+      "text": "我現在九歲了，跟你出門的時候一樣大。我想過了，我沒有寫錯。……晚上要有人補啊，不然怎麼會天亮？",
+      "en": "I am nine now, the same age as you were. I have thought about it, and I was not wrong. ... Someone has to mend the night. How else can the morning come?",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "william",
+      "text": "妳這句話，要寫下來。",
+      "en": "You should write that down.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "lulu",
+      "expr": "excited",
+      "text": "我寫了！就是這一張！……你們不准看！",
+      "en": "I did! It is on this paper! ... You can't look!",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "天全黑了。廣場上的人在洗碗，幾千個碗碰在一起，叮叮噹噹，像下雨。你看見希爾薇從北坡那邊走過來，扶著兩位老阿嬤，一邊一個。",
+      "en": "It is dark now. People are washing the dishes, and it sounds like rain. Sylvie comes from the north hill. She is walking between two old women.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "左邊是她的養母伊索德，右邊是汀娜，她在灰渡的阿嬤。她今天去北坡陪兩個人吃了晚餐，吃完，把門帶上，把她們接過來。",
+      "en": "One is Isolde, who raised her. The other is Tina, her grandmother from Greyford. Sylvie had dinner with them, closed the door, and brought them here.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "媽媽搬了一箱蠟燭過去給她們當椅子。三個人擠在一起坐，坐了一下子，就開始講希爾薇的事，好像在比誰的比較好笑。",
+      "en": "Mom gives them a box of candles to sit on. The three women sit close together, and soon they are telling stories about Sylvie.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "伊索德說，她十歲就會修屋頂，修完下不來，在上面坐到晚上。汀娜說，她五歲把漁網當裙子穿，掉進渡口，手上還抓著一條魚。",
+      "en": "Isolde says that Sylvie could mend a roof when she was ten, but then she could not get down. Tina says that at five, she wore a fishing net as a skirt and fell into the river.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "mona",
+      "text": "她第一次來我們家，在廚房站了一個晚上，把會做的事一樣一樣講給我聽，講到半夜，說，我不會煮飯。……我就教她一鍋湯。她到現在還是只會那一鍋。",
+      "en": "The first time she came to us, she told me everything she could do. At midnight, she said, “I can't cook.” So I taught her one soup. She still knows only one.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我聽得到。",
+      "en": "I can hear you.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "三個人笑得更大聲。希爾薇的耳朵紅了，轉過身去，很認真地檢查一根本來就綁得很好的繩子。",
+      "en": "They laugh even more. Sylvie's ears turn red. She turns around and checks a rope that is already fine.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "她把兩位老人家的毯子鋪好，坐下來，讓汀娜替她把緞帶重新綁一次。汀娜的手抖得厲害，綁了三次才綁好。她說了一句渡口話：「順行。」",
+      "en": "She makes a place for them. Tina ties her red ribbon again. Her hands shake, so it takes three tries. Then she says something in the old river language. It means, “Go safely.”",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "阿嬤，我只是去塔裡，走五十步而已。",
+      "en": "Grandma, I am only going to the tower. It is fifty steps away.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "汀娜拍拍她的手，沒有放開。希爾薇也沒有催她。過了好一會兒，她才站起來，走到麵包桌那邊。",
+      "en": "Tina holds her hand and does not let go. Sylvie does not hurry her. After a while, she stands up and walks to the bread table.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "蘿絲，今天晚上的湯，幫我留一碗。",
+      "en": "Rose, please keep a bowl of soup for me tonight.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "留什麼留，妳又不是不回來！要喝，現在就來喝！……要多大碗？",
+      "en": "Why? You are coming back, aren't you? Drink it now! ... How big a bowl do you want?",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "平常那一種。",
+      "en": "The usual one.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "等路的人坐在鍋子旁邊，正在幫忙洗碗。他抬起頭，看了希爾薇一眼，手上的碗轉了半圈，沒有說話。",
+      "en": "The Waiting Man is washing dishes by the pots. He looks up at Sylvie, and the bowl in his hand stops. He says nothing.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "她朝你走過來，先看看你的鞋帶，再看看你的手。你的手指上有針刺的洞，還有這幾天寫字磨出來的硬皮。",
+      "en": "She comes to you. She looks at your shoes, and then at your hands. There are small holes from the needle, and your skin is hard from writing.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "手給我。……右手中指這裡，等一下會破。先纏一圈布，不會影響寫字。",
+      "en": "Give me your hand. This finger will hurt later. Put some cloth around it now. You can still write.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "她蹲下來幫你纏。纏得很薄，很平，像做過幾百次。廣場的燈照在她的頭髮上，你忽然發現，她的盔甲擦得好亮，亮得看得見你的臉。",
+      "en": "She gets down and does it for you. She has done this hundreds of times. In the light, you see that her armor is very clean. You can see your own face in it.",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "答應我一件事。……等一下不管發生什麼，先把那一頁寫完。",
+      "en": "Promise me one thing. ... Whatever happens tonight, finish that page first.",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "choice",
+      "prompt": "她蹲在你前面，等你回答。",
+      "options": [
+        {
+          "text": "「好。」",
+          "next": "d21",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "promised"
+            }
+          ]
+        },
+        {
+          "text": "「你先說為什麼。」",
+          "next": "d24",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-why"
+            }
+          ]
+        }
+      ]
+    },
+    "d21": {
+      "type": "narration",
+      "text": "你說好。你說得太快了，話出口才想到，自己不知道答應了什麼。她看了你一會兒，點點頭，好像她也知道你不知道。",
+      "en": "You say yes. You say it too fast, and then you notice that you do not know what you have promised. She nods, as if she knows it, too.",
+      "next": "d27"
+    },
+    "d24": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你一停，後面的人就會跟著停。……排在樓梯上的人，手上都捏著一句話。你抬頭找人，他們也會抬頭找人。",
+      "en": "If you stop, the people behind you will stop, too. ... They are all holding their own lines. If you look up for someone, they will look up, too.",
+      "next": "d25"
+    },
+    "d25": {
+      "type": "narration",
+      "text": "你說，那要是妳有事呢？她把布的尾巴塞好，拍一拍，沒有馬上回答。",
+      "en": "“But what if you need help?” you ask. She finishes with the cloth and does not answer at once.",
+      "next": "d26"
+    },
+    "d26": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我有事，會自己說。",
+      "en": "If I need help, I will say it.",
+      "next": "d27"
+    },
+    "d27": {
+      "type": "narration",
+      "text": "然後她笑了。那個笑很普通，跟她每天早上看見你終於把鞋帶綁好的時候一樣。小龍靠過去，用頭頂她的手，她就順手在牠兩隻角中間抓了抓。",
+      "en": "Then she smiles. It is the same smile that you see every morning when your shoes are right at last. The dragon pushes his head under her hand.",
+      "next": "d28"
+    },
+    "d28": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "妳今天晚上在哪裡？",
+      "en": "Where will you be tonight?",
+      "next": "d29"
+    },
+    "d29": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我在門邊。",
+      "en": "At the door.",
+      "next": "d30"
+    },
+    "d30": {
+      "type": "narration",
+      "text": "塔裡的鐘敲了七下半。伊蓮的聲音從很高的地方傳下來，她在數星星。樓梯上，已經有人搬著椅子往上走了。",
+      "en": "The clock in the tower strikes. Far above, Elaine is counting stars. People are already carrying chairs up the stairs.",
+      "next": "d31"
+    },
+    "d31": {
+      "type": "narration",
+      "text": "你站起來，發現自己的右手在抖。你用左手按住它。那圈布纏得剛剛好，不緊也不鬆。",
+      "en": "You stand up. Your right hand is shaking, so you hold it with your left one. The cloth on your finger is not too tight, and not too loose.",
+      "next": "d32"
+    },
+    "d32": {
+      "type": "ending",
+      "endingId": "granary-open",
+      "title": "葛蘭站在鍋邊，不管鑰匙了",
+      "entry": "葛蘭把鑰匙交給三個人，自己拿著石斗站在鍋邊。全國的人吃了九天，還剩一百三十五袋，那些麥子，就是他從前每戶多收的一勺。寇爾等到了來換班的人。燭匠街看不見了，爸爸把第四十一盞燈掛在塔門口。希爾薇要我先把那一頁寫完，我的手一直在抖。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

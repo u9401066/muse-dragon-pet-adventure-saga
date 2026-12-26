@@ -60,7 +60,6 @@
     {"id": "last-east-gate", "kind": "clue", "sprite": "fence", "name": "東門", "at": [22, 22], "size": [2, 1], "talk": ["寇爾舉著燈站在門邊，牆上貼著換班的表。他的名字後面，寫著一個你認識的名字。"]},
     {"id": "last-well", "kind": "clue", "sprite": "well", "name": "廣場的水井", "at": [8, 15], "talk": ["繩子換了新的。排隊的人一個拉、一個接、一個倒，像從前灰渡碼頭上那樣。"]},
     {"id": "road-anvil-last", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [17, 14], "talk": ["鐵匠把所有的鍋子都補好了，正在磨一把裁紙刀。他說是喝茶的那個人拿來的。"], "forge": true},
-    {"id": "sylvie-last", "kind": "npc", "sprite": "sylvie", "name": "希爾薇", "at": [13, 8], "talk": ["「我在教他們換班。喊名字、答名字、手交到手，才可以走。」她說完，又從第一個人開始檢查。"]},
     {"id": "mother7", "kind": "npc", "sprite": "woman", "name": "媽媽", "at": [19, 16], "talk": ["「衣服領子裡都有名字，我昨天又檢查了一遍。你的，露露的，你爸爸的。我自己的，你幫我縫。」"]},
     {"id": "father7", "kind": "npc", "sprite": "man", "name": "爸爸", "at": [19, 18], "talk": ["「以前一條街四十一盞，我一個人點。現在滿街的人都在幫我扛燈，我反而不知道手要放哪裡。」"]},
     {"id": "lulu7", "kind": "npc", "sprite": "girl", "name": "露露", "at": [16, 18], "talk": ["她拿著一張寫了「補夜人」的紙。大家都說少了幾筆，她說：「我沒有寫錯。」"]},

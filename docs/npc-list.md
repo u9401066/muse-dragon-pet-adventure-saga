@@ -5024,6 +5024,33 @@
 - 地圖：不在地圖上
 - 外觀：`a small thin medieval bell keeper man of seventy, sun-browned wrinkled face, very large ears, short white hair, faded orange-brown padded vest, patched wool trousers, a polishing cloth on his belt, hugging a big bronze bell in both arms, gentle teasing smile`
 
+### 朵絲 `doss`
+〈東邊起風了〉提到，〈康拉把路標插回去〉起。過了梨坡關往西的村子裡，獨居的老阿嬤，八十八歲，女，1.48 公尺。羅德每年巡路都替她提水，兩個人每次都像剛認識。
+- 臉與髮：小小的圓臉，皺紋很深，下巴有一顆痣，白髮編成兩條細辮子盤在頭上
+- 衣著：酒紅色厚披肩，灰羊毛長裙，手織的毛線襪，木底鞋
+- 隨身物：一根頂端磨得發亮的拐杖，點三下才走一步
+- 姿態與脾氣：不慌不忙，跟誰說話都像跟自己家的孩子說話
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a tiny medieval village woman of eighty-eight, small round deeply wrinkled face, a mole on her chin, thin white braids pinned over her head, thick wine-red shawl, grey wool skirt, hand-knitted socks, wooden shoes, leaning on a walking stick with a polished top, patient amused smile`
+
+### 葛斯 `gus`
+〈瑪芮划小船回頭接人〉。鹽田碼頭的晒鹽工人，碧琪的爸爸。三十六歲，男，1.76 公尺。
+- 臉與髮：臉瘦長、晒得很黑，眉毛和短鬍子上都沾著鹽
+- 衣著：褪色的藍粗布衫、捲起來的褲管、赤腳穿木底鞋
+- 隨身物：關水門用的鐵把手，插在腰帶後面
+- 姿態與脾氣：做事慢，一定做完才走；緊張的時候會一直說話
+- 地圖：不在地圖上（立繪先借 `man`）
+- 外觀：`a lean medieval salt-field worker of thirty-six, long sun-dark face, short beard and eyebrows dusted white with salt, faded blue rough shirt, rolled trousers, wooden-soled shoes, tired kind eyes`
+
+### 碧琪 `bitsy`
+〈瑪芮划小船回頭接人〉。葛斯的女兒。七歲，女，1.15 公尺。
+- 臉與髮：和爸爸一樣的瘦長臉，頭髮紮成高高一束，瀏海剪歪了
+- 衣著：過大的灰藍外套，袖子捲了三圈
+- 隨身物：一個裝鹽的小陶罐，一直抱著
+- 姿態與脾氣：喊人很大聲，喊完會不好意思
+- 地圖：不在地圖上（立繪先借 `girl`）
+- 外觀：`a small medieval girl of seven, long thin face, hair in one high ponytail, crooked fringe, oversized grey-blue coat with sleeves rolled three times, hugging a little clay salt jar`
+
 ### 來聽消息的人 `tower-listener`
 
 六年級暑假 `m6-beside-the-gate`，從外地走了六天，來長明塔前面聽賽勒斯說話。四十歲，女，1.60 公尺。
