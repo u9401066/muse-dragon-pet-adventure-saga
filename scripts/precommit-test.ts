@@ -29,6 +29,8 @@ const RULES: Rule[] = [
   { pattern: /^(src\/engine\/(heardgen|mathgen-core)|src\/content\/(heard|story|quests|roads|schema)|src\/ui\/content\.ts|scripts\/list-content|tests\/heardgen)/, label: '聽過的海語', tests: ['./tests/heardgen.smoke.ts'] },
   { pattern: /^(src\/engine\/(loregen|gen[.-])|tests\/loregen|src\/content\/knowledge|data\/knowledge\/)/, label: '知識卡出題', tests: ['./tests/loregen.smoke.ts'] },
   { pattern: /^(src\/(content|engine)|data\/(questions|knowledge)|scripts\/fonts|src\/ui\/fonts)\//, label: '字型', tests: ['./tests/font.smoke.ts'] },
+  // 動手題沿用各科的句型與字詞表，戰鬥抽題也要確認沒有混進來
+  { pattern: /^(src\/engine\/(hands|gen\.ts|made|mathgen|chinesegen-(words|lines)|englishgen-(core|words))|src\/save\/(actions|server)|src\/ui\/(Hands|Practice|content)|data\/knowledge\/|tests\/hands)/, label: '動手題', tests: ['./tests/hands.smoke.ts'] },
   { pattern: /^src\/engine\/made\.ts/, label: '現出的題目', tests: ['./tests/pool.smoke.ts'] },
   { pattern: /^src\/dragon\//, label: '養成', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts'] },
   { pattern: /^(src\/questions|data\/questions|data\/examples)\//, label: '題庫', tests: ['./tests/content.smoke.ts'], validateJson: true },
@@ -45,6 +47,7 @@ const RULES: Rule[] = [
   { pattern: /^data\/[^/]+\.json$/, label: '課綱與 schema', tests: ['./tests/content.smoke.ts'] },
   { pattern: /^(src\/content\/(narration|story|quests|schema)|src\/ui\/(saga|Tasks|StoryPanel)|tests\/saga)/, label: '主線旁白', tests: ['./tests/saga.smoke.ts'] },
   { pattern: /^(src\/content\/(story|quests|roads|schema|remark)|src\/ui\/(Entry|Retelling)|tests\/titles)/, label: '標題與日記', tests: ['./tests/titles.smoke.ts', './tests/wording.smoke.ts'] },
+  { pattern: /^(src\/content\/|tests\/wording)/, label: '用詞與年份', tests: ['./tests/wording.smoke.ts'] },
   { pattern: /^(src\/content|assets)\//, label: '內容', tests: ['./tests/content.smoke.ts', './tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },

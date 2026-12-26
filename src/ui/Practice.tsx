@@ -3,9 +3,12 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import curriculum from '../../data/curriculum.json';
 import type { Question } from '../content/schema.ts';
 import { heardRef } from '../engine/heardgen.ts';
+import { handSkills, judge, written, type Hand } from '../engine/hands.ts';
 import { mix } from '../engine/steady.ts';
 import type { SaveData, Subject } from '../save/types.ts';
-import { missedIn, practiceQuestions, type Source } from './content.ts';
+import { sound } from './audio.ts';
+import { handRound, handUnits, missedIn, practiceQuestions, type Source } from './content.ts';
+import { Hands } from './Hands.tsx';
 import { bankOf, needPacks } from './packs.ts';
 import { Ask } from './Ask.tsx';
 import { Choices, useShuffled } from './Quiz.tsx';
@@ -15,23 +18,27 @@ import { dataUri } from './world/figures.ts';
 const ROUND = 10;
 const SUBJECTS = [['chinese', '國語'], ['math', '數學'], ['english', '英語'], ['science', '自然'], ['social', '社會']] as const;
 const GRADES = [[3, '三年級'], [4, '四年級'], [5, '五年級'], [6, '六年級'], [7, '國一']] as const;
-const SOURCES = [['all', '全部'], ['bank', '題庫'], ['made', '現場出題'], ['lost', '消失的知識'], ['heard', '聽過的海語']] as const;
+const SOURCES = [['all', '全部'], ['bank', '題庫'], ['made', '現場出題'], ['hand', '動手題'], ['lost', '消失的知識'], ['heard', '聽過的海語']] as const;
 const UNIT = new Map(curriculum.subjects.flatMap((s) => s.units.map((u) => [u.id, u.name] as const)));
 
-export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手札進來時的分頁列；從封面進來沒有 */ head?: ReactNode; /** 接在選單下面的內容：寫錯的題 */ below?: ReactNode; save: SaveData | null; onAnswer: (id: string, choice: number) => void; /** 回封面 */ onClose?: () => void }) {
+/** 選擇題交選項的編號，動手題交寫成文字的作答 */
+type Answered = (id: string, given: number | string) => void;
+type Any = Question | Hand;
+
+export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手札進來時的分頁列；從封面進來沒有 */ head?: ReactNode; /** 接在選單下面的內容：寫錯的題 */ below?: ReactNode; save: SaveData | null; onAnswer: Answered; /** 回封面 */ onClose?: () => void }) {
   const [subject, setSubject] = useState<Subject>('chinese'), [grade, setGrade] = useState<number>(save?.player.grade ?? 3), [unit, setUnit] = useState<string | null>(null), [source, setSource] = useState<Source>('all');
   const [ready, setReady] = useState<number | null>(null), [failed, setFailed] = useState(false), [tries, setTries] = useState(0);
-  const [round, setRound] = useState<Question[] | null>(null);
-  const story = save?.progress.story, kind: Source = source === 'heard' && subject !== 'english' ? 'all' : source;
+  const [round, setRound] = useState<Any[] | null>(null);
+  const story = save?.progress.story, offered = SOURCES.filter(([id]) => (id !== 'heard' || subject === 'english') && (id !== 'hand' || handSkills(subject, grade).length > 0)), kind: Source = offered.some(([id]) => id === source) ? source : 'all';
   useEffect(() => {
     let live = true; setFailed(false);
     needPacks([bankOf(grade)]).then(() => { if (live) setReady(grade); }, () => { if (live) setFailed(true); });
     return () => { live = false; };
   }, [grade, tries]);
-  const all = useMemo(() => (ready === grade ? practiceQuestions(subject, grade, null, kind, story) : []), [ready, subject, grade, kind, story]);
-  const units = useMemo(() => { const n = new Map<string, number>(); for (const q of all) n.set(q.unitId, (n.get(q.unitId) ?? 0) + 1); return [...n]; }, [all]);
-  const picked = unit && units.some(([id]) => id === unit) ? unit : null, count = picked ? units.find(([id]) => id === picked)![1] : all.length;
-  const start = () => setRound(mix(practiceQuestions(subject, grade, picked, kind, story), Math.random).slice(0, ROUND));
+  const all = useMemo(() => (ready === grade && kind !== 'hand' ? practiceQuestions(subject, grade, null, kind, story) : []), [ready, subject, grade, kind, story]);
+  const units = useMemo(() => { if (kind === 'hand') return handUnits(subject, grade).map((id) => [id, ROUND] as const); const n = new Map<string, number>(); for (const q of all) n.set(q.unitId, (n.get(q.unitId) ?? 0) + 1); return [...n]; }, [all, kind, subject, grade]);
+  const picked = unit && units.some(([id]) => id === unit) ? unit : null, count = picked ? units.find(([id]) => id === picked)![1] : kind === 'hand' ? ROUND : all.length;
+  const start = () => setRound(kind === 'hand' ? handRound(subject, grade, picked, save?.progress.wrongBook ?? [], ROUND) : mix(practiceQuestions(subject, grade, picked, kind, story), Math.random).slice(0, ROUND));
   if (round) return <Round key={round[0]!.id} questions={round} voice={!!save?.settings.voice} onAnswer={onAnswer} onAgain={start} onBack={() => setRound(null)} />;
   const chips = <T extends string | number>(name: string, list: readonly (readonly [T, string])[], value: T, set: (v: T) => void) => <div className="pick" role="group" aria-label={name}><b>{name}</b><div>{list.map(([id, text]) => <button key={id} type="button" className="quiet" aria-pressed={id === value} onClick={() => set(id)}>{text}</button>)}</div></div>;
   return (
@@ -43,12 +50,12 @@ export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手�
         <p className="soft">一次十題，不計時，答完馬上看解說。{save ? '練習不會得到經驗和金幣，答錯的題目會記進手札。' : '從封面進來的練習不會留下紀錄。'}</p>
         {chips('科目', SUBJECTS, subject, (v) => { setSubject(v); setUnit(null); })}
         {chips('年級', GRADES, grade, (v) => { setGrade(v); setUnit(null); })}
-        {chips('題目', SOURCES.filter(([id]) => id !== 'heard' || subject === 'english'), kind, setSource)}
+        {chips('題目', offered, kind, setSource)}
         <label className="pick"><b>單元</b><select value={picked ?? ''} onChange={(e) => setUnit(e.target.value || null)}>
           <option value="">全部單元</option>{units.map(([id]) => <option key={id} value={id}>{UNIT.get(id) ?? id}</option>)}</select></label>
         {failed ? <p>題目沒有下載成功。<button type="button" className="quiet small" onClick={() => setTries(tries + 1)}>再試一次</button></p>
           : ready !== grade ? <p className="soft">正在準備題目……</p>
-          : <p className="soft">{count === 0 ? '這一科這個年級，還沒有這種題目。換一種試試看。' : kind === 'heard' && !all.some((q) => heardRef(q.id)) ? '你還沒讀過這個年級的故事，先用現場出的題目練習。讀過以後，故事裡的海語就會來這裡找你。' : kind === 'lost' || kind === 'made' || kind === 'heard' ? '每次出的題目都不一樣。' : `現在有 ${count} 題可以練。`}</p>}
+          : <p className="soft">{count === 0 ? '這一科這個年級，還沒有這種題目。換一種試試看。' : kind === 'heard' && !all.some((q) => heardRef(q.id)) ? '你還沒讀過這個年級的故事，先用現場出的題目練習。讀過以後，故事裡的海語就會來這裡找你。' : kind === 'hand' ? '不選答案，自己動手寫、點、排、配。每次出的題目都不一樣。' : kind === 'lost' || kind === 'made' || kind === 'heard' ? '每次出的題目都不一樣。' : `現在有 ${count} 題可以練。`}</p>}
         {below}
       </div>
       <div className="row">{onClose && <button type="button" className="quiet" onClick={onClose}>回去</button>}<button type="button" className="go" disabled={ready !== grade || count === 0} onClick={start}>{head ? '開始練習' : '開始'}</button></div>
@@ -56,15 +63,37 @@ export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手�
   );
 }
 
-function Round({ questions, voice, onAnswer, onAgain, onBack }: { questions: Question[]; voice: boolean; onAnswer: (id: string, choice: number) => void; onAgain: () => void; onBack: () => void }) {
-  const [at, setAt] = useState(0), [missed, setMissed] = useState<Question[]>([]);
+function Round({ questions, voice, onAnswer, onAgain, onBack }: { questions: Any[]; voice: boolean; onAnswer: Answered; onAgain: () => void; onBack: () => void }) {
+  const [at, setAt] = useState(0), [missed, setMissed] = useState<Any[]>([]);
   const q = questions[at];
-  if (q) return <One key={q.id} q={q} voice={voice} at={at} of={questions.length} onBack={onBack} onNext={() => setAt(at + 1)} onPick={(i) => { onAnswer(q.id, i); if (i !== q.answer) setMissed([...missed, q]); }} />;
+  const go = { at, of: questions.length, voice, onBack, onNext: () => setAt(at + 1) };
+  if (q && 'accept' in q) return <Do key={q.id} h={q} {...go} onGive={(text) => { onAnswer(q.id, text); if (!judge(q, text)) setMissed([...missed, q]); }} />;
+  if (q) return <One key={q.id} q={q} {...go} onPick={(i) => { onAnswer(q.id, i); if (i !== q.answer) setMissed([...missed, q]); }} />;
   return (
     <section className="sheet practice">
       <h2>答對 {questions.length - missed.length} 題，共 {questions.length} 題</h2>
-      <div className="scroll">{missed.length === 0 ? <p>一題都沒有錯！</p> : missed.map((m) => <article key={m.id}><p className="ask-text">{m.prompt}</p><p><b>{m.choices![m.answer as number]}</b></p><p className="soft">{m.explanation}</p><small className="serial">題號 {m.id}</small></article>)}</div>
+      <div className="scroll">{missed.length === 0 ? <p>一題都沒有錯！</p> : missed.map((m) => <article key={m.id}><p className="ask-text">{'accept' in m ? written(m) : m.prompt}</p><p><b>{'accept' in m ? m.shown : m.choices![m.answer as number]}</b></p><p className="soft">{m.explanation}</p><small className="serial">題號 {m.id}</small></article>)}</div>
       <div className="row"><button type="button" className="quiet" onClick={onBack}>換題目</button><button type="button" className="go" onClick={onAgain}>再來十題</button></div>
+    </section>
+  );
+}
+
+/** 動手題：做完按送出，只判一次，馬上看答案和解說 */
+function Do({ h, voice, at, of, onGive, onNext, onBack }: { h: Hand; voice: boolean; at: number; of: number; onGive: (text: string) => void; onNext: () => void; onBack: () => void }) {
+  const [text, setText] = useState<string | null>(null), [ok, setOk] = useState<boolean | null>(null), why = useRef<HTMLDivElement>(null), done = ok !== null;
+  useEffect(() => { sound.hush(true); return () => sound.hush(false); }, []);
+  useEffect(() => { if (done) why.current?.scrollIntoView({ block: 'nearest' }); }, [done]);
+  const give = () => { const right = judge(h, text!); setOk(right); sound.play(right ? 'right' : 'wrong'); onGive(text!); };
+  return (
+    <section className="sheet practice">
+      <p className="count">第 {at + 1} 題，共 {of} 題　{UNIT.get(h.unitId)}</p>
+      <div className="scroll">
+        <p className="ask-text">{h.prompt}</p>
+        <Hands h={h} voiced={voice} done={done} onChange={setText} />
+        {done && <div className="why" ref={why} role="status"><p><b>{ok ? '答對了' : '這次沒有答對'}</b></p><p>正確答案：{h.shown.includes('\n') && <br />}<b>{h.shown}</b></p>{h.explanation}</div>}
+        <small className="serial">題號 {h.id}</small>
+      </div>
+      <div className="row"><button type="button" className="quiet" onClick={onBack}>先不練了</button>{done ? <button type="button" className="go" onClick={onNext}>{at + 1 === of ? '看結果' : '下一題'}</button> : <button type="button" className="go" disabled={text === null} onClick={give}>寫好了</button>}</div>
     </section>
   );
 }

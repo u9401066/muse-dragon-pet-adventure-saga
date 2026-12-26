@@ -9,7 +9,7 @@ test('石磨鎮每句英文都能找到原聲，聽寫只選已配音台詞', ()
   const lines = Object.entries(script.nodes).filter(([, n]) => (n.type === 'line' || n.type === 'narration') && n.en);
   expect(lines).toHaveLength(48);
   // 台詞改寫後等 Muse 重錄。重錄前播放時會改用裝置語音，不會念出舊句子
-  const redo = ['n04', 'n07d', 'n13a'];
+  const redo = ['n04', 'n07d', 'n12', 'n13a'];
   for (const [id, node] of lines) {
     if (node.type !== 'line' && node.type !== 'narration') throw Error('非對話節點');
     const key = script.id + '/' + id;

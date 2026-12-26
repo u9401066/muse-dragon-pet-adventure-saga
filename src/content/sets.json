@@ -7,7 +7,7 @@
     {"id": "arms-4", "name": "晚鐘水手", "text": "給晚上看守船的水手穿的。船鐘敲過最後一聲，大家去睡覺，他們就起來工作。", "bonus": [{"pieces": 3, "perk": {"kind": "time", "amount": 0.05}}]},
     {"id": "wing-4", "name": "雲上牧鈴", "text": "牧羊人用鈴聲叫羊回家。他說小龍戴上鈴鐺，跑到再遠的地方也找得到。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.05}}]},
     {"id": "road-5", "name": "雪嶺行者", "text": "翻過銀脊山的人留下來的。山上又冷又難走，每一件都破過，也都補好了。", "bonus": [{"pieces": 3, "perk": {"kind": "pace", "amount": 0.05}}]},
-    {"id": "arms-5", "name": "穀窖守衛", "text": "穀窖守衛穿的。他們十六年沒有回來，留下來的人還是天天把它們擦乾淨。", "bonus": [{"pieces": 3, "perk": {"kind": "guard", "amount": 0.05}}]},
+    {"id": "arms-5", "name": "穀窖守衛", "text": "穀窖守衛穿的。他們十幾年沒有回來，留下來的人還是天天把它們擦乾淨。", "bonus": [{"pieces": 3, "perk": {"kind": "guard", "amount": 0.05}}]},
     {"id": "wing-5", "name": "雷羽", "text": "雷雨過後，崖頂上撿得到雷鳥掉的羽毛。有人把羽毛和銅片縫在一起，做成這一套。", "bonus": [{"pieces": 2, "perk": {"kind": "breath", "amount": 0.08}}]},
     {"id": "road-6", "name": "學士長袍", "text": "五塔的學士穿的。他們每天爬好多樓梯去查書，衣襬常常磨破，所以縫得特別牢。", "bonus": [{"pieces": 3, "perk": {"kind": "time", "amount": 0.08}}]},
     {"id": "arms-6", "name": "五塔巡夜", "text": "巡夜的人穿的。他們每天晚上走過五座塔，看看有沒有人忘了吹蠟燭，或是寫字寫到睡著。", "bonus": [{"pieces": 3, "perk": {"kind": "slash", "amount": 0.08}}]},

@@ -55,6 +55,8 @@
 - [docs/gear-art-list.md](docs/gear-art-list.md)：還沒有圖的裝備，交給 Codex 畫
 - [docs/first-principles.md](docs/first-principles.md)　第一性原理：故事為什麼存在、怎樣把思維演出來、內部審查表
 - [docs/tw-usage.md](docs/tw-usage.md)　臺灣用語與語氣：哪些詞不用、改成什麼，嚴格審查的標準
+- [docs/taigi.md](docs/taigi.md)　臺語在故事裡怎麼出現、用字與查證
+- [docs/taigi-words.md](docs/taigi-words.md)　臺語詞表：查過辭典的詞語、短句、諺語，與容易寫錯的字
 - [docs/dialogue.md](docs/dialogue.md)：台詞要看得懂的十條規則與改寫前後
 - [docs/growth.md](docs/growth.md)：希爾薇與幼龍的升級、技能與數值
 - [docs/style.md](docs/style.md) — **風格準則：中古世紀奇幻文學**，劇本、怪物、美術都以此為準
@@ -62,7 +64,8 @@
 - [docs/forge.md](docs/forge.md) — 路砧：用材料加強裝備
 - [docs/map-growth.md](docs/map-growth.md) — 地圖擴大對任務與文本的影響（提案）
 - [docs/stations.md](docs/stations.md) — 王國三十個小站：臺灣特色轉化、座標與美術規格
-- [docs/release-0.3.md](docs/release-0.3.md) — 0.3.0 檢查表（建議）
+- [docs/release-0.3.md](docs/release-0.3.md) — 0.3.0 檢查表
+- [docs/release-0.4.md](docs/release-0.4.md) — 0.4.0 檢查表：新主軸、小說與修稿
 - [docs/stats.md](docs/stats.md)：任務、文本、題庫、物品與美術的統計（`bun run stats` 重產）
 - [docs/long-roads.md](docs/long-roads.md) — 長路與 50 則路邊故事：寫法、大綱與進度
 - [docs/small-map.md](docs/small-map.md) — 小地圖設計：怎麼讓城鎮有 RPG 感

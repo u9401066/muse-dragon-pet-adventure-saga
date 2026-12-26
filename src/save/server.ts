@@ -15,8 +15,9 @@ const bare = <T extends string>(type: T) => z.object({ type: z.literal(type) });
 /** 前端可以送的動作；roam、work 不在這裡，送來會整批退回 */
 const breath = z.enum(BREATHS);
 const actionSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('answer'), id: text, choice: z.number().int().min(0).max(9) }),
+  z.object({ type: z.literal('answer'), id: text, choice: z.number().int().min(0).max(9), drill: z.literal(true).optional() }),
   z.object({ type: z.literal('dictate'), id: text, text: z.string().max(80) }),
+  z.object({ type: z.literal('hand'), id: text, text: z.string().max(400) }),
   z.object({ type: z.literal('voice'), on: z.boolean() }), z.object({ type: z.literal('encounters'), on: z.boolean() }), z.object({ type: z.literal('text'), size: z.enum(TEXT_SIZES) }), z.object({ type: z.literal('pace'), pace: z.enum(PACES) }),
   z.object({ type: z.literal('bookmark'), key: text, mark: z.object({ q: z.number().int().min(0).max(30), y: z.number().int().min(0).max(999) }).nullable() }), z.object({ type: z.literal('subtitle'), mode: z.enum(['zh', 'both', 'en', 'listen']) }),
   z.object({ type: z.literal('win'), foe: text, road: z.literal(true).optional() }), z.object({ type: z.literal('look'), look: text }),

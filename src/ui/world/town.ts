@@ -100,7 +100,7 @@ export const drawHouse = (style: number, lit: boolean) => canvas(188, 212, 2, (i
   }
 }, style * 7 + 4);
 
-/** 鎮上的大糧倉。words 是牆上的字：湯瑪描了十六年；門開在中央偏右的那一格 */
+/** 鎮上的大糧倉。words 是牆上的字：湯瑪描了十幾年；門開在中央偏右的那一格 */
 export const drawGranary = (words: string) => canvas(328, 290, 2, (ink) => {
   const L = 22, R = 306, B = 284, top = 150;
   masonry(ink, L, top, R - L, B - top, ['#c0b497', '#cabfa3', '#b3a78a', '#d3c8ab'], 12);

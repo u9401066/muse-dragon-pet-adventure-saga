@@ -24,6 +24,9 @@ export const MAX_STARS = 5;
 /** 技能需要的星星 */
 export const COST = { guard: 2, breath: 3, combo: 5 } as const;
 export type Skill = keyof typeof COST;
+/** 三題都要親自答對。守護還星，其餘增加命中點數。 */
+export const CHAIN = { need: 3, guard: 1, breath: 4, combo: 12 } as const;
+export const charged = (d: Duel) => d.chain === CHAIN.need;
 /** 學會「滿月」以後，合擊少用一顆星 */
 export const costOf = (team: Pick<Team, 'arts'>, skill: Skill): number => COST[skill] - (skill === 'combo' && team.arts?.includes('full-moon') ? 1 : 0);
 export type Intent = 'attack' | 'charge' | 'heavy';
@@ -38,6 +41,7 @@ export interface Duel {
   /** 百分之一點。小額減傷與劍技加成在本場累計，不能每一擊都被取整吃掉。 */
   guardCredit?: number;
   slashCredit?: number;
+  breathCredit?: number;
   foeHp: number;
   hp: number;
   /** 第幾回合，從 0 起算；決定對手預告 */
@@ -45,11 +49,14 @@ export interface Duel {
   /** 對手本回合已因逾時行動過 */
   acted: boolean;
   shield: boolean;
-  /** 被冰息凍住，下一次出手力氣變小 */
-  chill: boolean;
+  /** 霜還能減輕幾次攻擊。被護盾擋下不扣次數 */
+  chill: 0 | 1 | 2;
   /** 餘火：還會燒幾題 */
   burn: number;
   stars: number;
+  /** 只記實際連對，滿了保留到下一次成功施放。 */
+  chain: number;
+  /** 劍技和星星的連對數，可受風息、錯了再想影響。 */
   streak: number;
   wrongStreak: number;
   difficulty: Difficulty;
@@ -63,7 +70,7 @@ export const FRESH: Start = { ember: false, kept: 0, ally: null, times: 0 };
 export const EMBER_STARS = 2;
 
 export const newDuel = (foeHp: number, team: Team = NEW_TEAM, start: Start = FRESH): Duel => ({
-  team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, chill: false, burn: 0, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
+  team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, chill: 0, burn: 0, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), chain: 0, streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
 });
 
 /** 對手預告：普通攻擊……蓄力、大招，依 period 循環 */
@@ -97,7 +104,7 @@ const traits: Readonly<Record<string, Trait>> = {
   'prow-siren': { clue: '跟上塞壬的歌。若前兩題都答對，大招傷害減半。', effect: 'weaken', amount: 50, when: (d, i) => i === 'heavy' && d.streak >= 2 },
   'hollow-armor': { clue: '盔甲舉劍時，胸前露出空隙。牠蓄力或劈下時，合擊多打 10 點。', effect: 'combo', amount: 10, when: (_, i) => i !== 'attack' },
   'ink-wraith': { clue: '墨漬怕字連成句。從連對第三題起，每劍多打 3 點。', effect: 'slash', amount: 3, when: d => d.streak >= 2 },
-  'net-crab': { clue: '網一撒開，繩結就露出來了。這時用冰息，多打 9 點。', effect: 'breath', amount: 9, when: heavy },
+  'net-crab': { clue: '網一撒開，繩結就露出來了。這時用龍息，多打 9 點。', effect: 'breath', amount: 9, when: heavy },
   'cairn-hound': { clue: '石堆犬一口氣衝下山，回頭要數三顆石子。牠每次衝完，下一題答對多打 6 點。', effect: 'slash', amount: 6, when: after },
   'half-thunderbird': { clue: '雷鳥先閃光才打雷。蓄力那題答對，雷聲就會弱三成。', effect: 'weaken', amount: 30, when: (d, i) => i === 'heavy' && d.streak >= 1 },
   'bookworm': { clue: '書蠹吞字時肚子會亮。趁牠蓄力答對，多打 4 點。', effect: 'slash', amount: 4, when: charging },
@@ -132,7 +139,8 @@ function hurt(d: Duel, power: number) {
   const raw = Math.ceil(power);
   const guard = gearPoints(raw, d.team.perks.guard, d.guardCredit);
   const taken = Math.min(d.hp, Math.max(0, raw - guard.points));
-  return { taken, next: { ...d, hp: d.hp - taken, chill: false, guardCredit: guard.credit } };
+  const chill: Duel["chill"] = d.chill === 2 ? 1 : 0;
+  return { taken, next: { ...d, hp: d.hp - taken, chill, guardCredit: guard.credit } };
 }
 
 /** 兩個選項時不提示，避免直接送出答案或白白用掉木籤。 */
@@ -177,7 +185,7 @@ export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>,
     const slash = gearPoints(base, d.team.perks.slash, d.slashCredit);
     dealt = Math.min(d.foeHp, base + slash.points + (chance?.effect === 'slash' ? chance.amount : 0));
     mid = {
-      ...d, slashCredit: slash.credit, answered, correct: d.correct + 1, streak, wrongStreak: 0, foeHp: d.foeHp - dealt,
+      ...d, slashCredit: slash.credit, answered, correct: d.correct + 1, chain: Math.min(CHAIN.need, d.chain + 1), streak, wrongStreak: 0, foeHp: d.foeHp - dealt,
       stars: Math.min(MAX_STARS, d.stars + (streak >= 3 ? 2 : 1)),
       difficulty: streak % 3 === 0 ? adjustDifficulty(d.difficulty, streak, 0) : d.difficulty,
     };
@@ -185,7 +193,7 @@ export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>,
     const wrongStreak = d.wrongStreak + 1, difficulty = adjustDifficulty(d.difficulty, 0, wrongStreak);
     // 「錯了再想」：每場第一次答錯，連續答對不中斷
     const kept = d.answered === d.correct && d.team.arts?.includes('try-again');
-    mid = { ...d, answered, streak: kept ? d.streak : 0, wrongStreak: difficulty === d.difficulty ? wrongStreak : 0, difficulty, stars: Math.max(0, d.stars - 1) };
+    mid = { ...d, answered, chain: charged(d) ? d.chain : 0, streak: kept ? d.streak : 0, wrongStreak: difficulty === d.difficulty ? wrongStreak : 0, difficulty, stars: Math.max(0, d.stars - 1) };
   }
   // 餘火不管答對答錯都會燒，燒完最後一點，對手就來不及出手
   const burnt = d.burn > 0 ? Math.min(mid.foeHp, GIFTS.fire[rankOf(d.team.arts, 'fire')]) : 0;
@@ -205,22 +213,32 @@ export const canUse = (d: Duel, skill: Skill): boolean => d.foeHp > 0 && d.hp > 
 export const spellsOf = (team: Pick<Team, 'arts'>, lacks: Breath): Breath[] => [lacks, ...BREATHS.filter((b) => b !== lacks && rankOf(team.arts, b) > 0)];
 /** 共鳴：吐出牠缺的氣息；本命：龍的樣子就是這種氣息。兩個都有就相乘 */
 export const RESONANCE = 1.2, ATTUNED = 1.3;
-/** 這一口龍息打幾點，還沒算星星與破綻 */
+/** 與劍技相同，小額加成先給一點，零頭留到本場下一口。合擊只算一次龍息。 */
+function breathRoll(team: Team, air: Breath | undefined, lacks: Breath | undefined, credit = 0) {
+  const born = air ? breathDamage({ ...team, mastery: team.force?.[air] ?? team.mastery }) : breathDamage(team);
+  const base = Math.round(born * (air && air === lacks ? RESONANCE : 1) * (air && team.attuned?.includes(air) ? ATTUNED : 1));
+  const bonus = gearPoints(base, team.perks.breath, credit);
+  return { power: base + bonus.points, credit: bonus.credit };
+}
+
+/** 沒有回合資訊時只供比較第一口。戰鬥中的預告直接試算 cast。 */
 export function spellPower(team: Team, air: Breath, lacks: Breath | undefined): number {
-  const born = breathDamage({ ...team, mastery: team.force?.[air] ?? team.mastery });
-  return Math.round(born * (1 + team.perks.breath) * (air === lacks ? RESONANCE : 1) * (team.attuned?.includes(air) ? ATTUNED : 1));
+  return breathRoll(team, air, lacks).power;
 }
 
 /** 放技能：不佔回合、不必作答。air 是選的法術，沒選就吐出對手缺的氣息 */
 export function cast(d: Duel, skill: Skill, foe?: Pick<Rules, 'id' | 'period' | 'kind'>, air?: Breath): { next: Duel; dealt: number } {
   const lacks = foe?.kind && breathOf(foe.kind);
   if (!canUse(d, skill) || (air && lacks && !spellsOf(d.team, lacks).includes(air))) return { next: d, dealt: 0 };
-  const paid = { ...d, stars: d.stars - costOf(d.team, skill) };
-  if (skill === 'guard') return { next: { ...paid, shield: true }, dealt: 0 };
+  const boost = charged(d) ? CHAIN[skill] : 0;
+  const paid = { ...d, chain: charged(d) ? 0 : d.chain, stars: d.stars - costOf(d.team, skill) };
+  if (skill === 'guard') return { next: { ...paid, shield: true, stars: paid.stars + boost }, dealt: 0 };
   const breath = air ?? lacks, chance = foe && opening(d, foe);
   // 合擊帶著龍的本命氣息：有幾種，就一起發動幾種
   const airs = skill === 'combo' ? d.team.attuned ?? [] : breath ? [breath] : [];
-  const fire = breath ? spellPower(d.team, breath, lacks) : Math.round(breathDamage(d.team) * (1 + d.team.perks.breath));
+  const roll = breathRoll(d.team, breath, lacks, d.breathCredit);
+  paid.breathCredit = roll.credit;
+  const fire = roll.power;
   let power = fire;
   if (skill === 'combo') {
     const base = slashDamage({ difficulty: d.difficulty, sylvieLevel: d.team.sylvieLevel, streak: d.streak });
@@ -228,7 +246,7 @@ export function cast(d: Duel, skill: Skill, foe?: Pick<Rules, 'id' | 'period' | 
     power = comboDamage(base + slash.points, fire);
     paid.slashCredit = slash.credit;
   }
-  const dealt = Math.min(d.foeHp, power + (power > 0 && chance?.effect === skill ? chance.amount : 0) + (airs.includes('earth') ? GIFTS.earth[rankOf(d.team.arts, 'earth')] : 0));
+  const dealt = Math.min(d.foeHp, power + (power > 0 ? boost + (chance?.effect === skill ? chance.amount : 0) : 0) + (airs.includes('earth') ? GIFTS.earth[rankOf(d.team.arts, 'earth')] : 0));
   return { next: airs.reduce(gifted, { ...paid, foeHp: d.foeHp - dealt }), dealt };
 }
 /** 五種氣息各自的餘威；土息多打的直接算在傷害裡 */
@@ -236,8 +254,12 @@ function gifted(d: Duel, breath: Breath): Duel {
   const rank = rankOf(d.team.arts, breath);
   switch (breath) {
     case 'fire': return { ...d, burn: BURN };
-    case 'wood': return { ...d, hp: Math.min(PLAYER_HP, d.hp + GIFTS.wood[rank]) };
-    case 'ice': return { ...d, chill: true };
+    case 'wood': {
+      const amount = GIFTS.wood[rank];
+      const rescue = rank && d.hp <= PLAYER_HP / 2 ? Math.floor(amount / 2) : 0;
+      return { ...d, hp: Math.min(PLAYER_HP, d.hp + amount + rescue) };
+    }
+    case 'ice': return { ...d, chill: rank ? 2 : 1 };
     case 'wind': return { ...d, stars: Math.min(MAX_STARS, d.stars + (rank === 3 ? 2 : 1)), streak: d.streak + GIFTS.wind[rank] };
     case 'earth': return { ...d, shield: true };
   }

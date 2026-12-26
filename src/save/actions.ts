@@ -23,6 +23,8 @@ export type GameAction =
   | { type: 'answer'; id: string; choice: number; drill?: true }
   /** 聽寫：id 為「listen:<劇本>/<節點>」 */
   | { type: 'dictate'; id: string; text: string }
+  /** 動手題（docs/practice.md）：text 是把作答寫成的文字。只有學科練習會送，一律不給經驗和金幣 */
+  | { type: 'hand'; id: string; text: string }
   | { type: 'win'; foe: string; /** 路上的影子：只長氣息，不算找回名字 */ road?: true | undefined }
   /** 落敗；back 為這一場念回的真名比例，保留三分之一 */
   | { type: 'lose'; foe: string; back: number }
@@ -84,7 +86,7 @@ export const SERVER_ONLY: readonly GameAction['type'][] = ['roam', 'work'];
 
 /** 結算需要查的內容；查不到就不給獎勵 */
 export interface Content {
-  question(id: string): { subject: Subject; difficulty: Difficulty; answer: number; /** 聽寫題的答案 */ word?: string | undefined } | undefined;
+  question(id: string): { subject: Subject; difficulty: Difficulty; answer: number; /** 聽寫題的答案 */ word?: string | undefined; /** 動手題判定對錯 */ judge?: ((text: string) => boolean) | undefined } | undefined;
   foe(id: string): (Pick<Foe, 'level' | 'kind'> & Partial<Pick<Foe, 'inscription'>>) | undefined;
   /** 結局的獎勵；不存在的結局回傳 undefined */
   ending(chapter: string, ending: string): (Loot & { quest?: boolean }) | undefined;
@@ -173,11 +175,12 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
   };
 
   switch (action.type) {
-    case 'answer': case 'dictate': {
+    case 'answer': case 'dictate': case 'hand': {
       const q = content.question(action.id);
-      if (!q || (q.word !== undefined) !== (action.type === 'dictate')) return refuse('unknown');
+      // 每一種題只收自己那一種作答，動手題不會被當成選擇題算
+      if (!q || action.type !== (q.judge ? 'hand' : q.word !== undefined ? 'dictate' : 'answer')) return refuse('unknown');
       dragon.sleeping = false; // 要出門就會醒來
-      const right = action.type === 'dictate' ? spelled(action.text) === spelled(q.word!) : action.choice === q.answer, times = progress.seen[action.id] ?? 0, missed = progress.wrongBook.indexOf(action.id);
+      const right = action.type === 'hand' ? q.judge!(action.text) : action.type === 'dictate' ? spelled(action.text) === spelled(q.word!) : action.choice === q.answer, times = progress.seen[action.id] ?? 0, missed = progress.wrongBook.indexOf(action.id);
       progress.subjects[q.subject] = applyAnswer(progress.subjects[q.subject], right, q.difficulty, { wrongBookRetry: missed >= 0 });
       let day = progress.dailyStudy.find((d) => d.date === today);
       if (!day) { day = { date: today, answered: 0, correct: 0 }; progress.dailyStudy = [...progress.dailyStudy, day].slice(-7); }
@@ -189,7 +192,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
         // 現出的數學題每次都不同，記下來只會讓存檔一直變大
         if (!action.id.includes('-gen-')) progress.seen[action.id] = times + 1;
         if (times === 0) { if (action.type === 'dictate') gains.berries = 1; else gains.coins = REWARD.answerCoins; }
-        if (action.type === 'answer' && action.drill) { gains.xp = 0; gains.coins = 0; }
+        if (action.type === 'hand' || action.type === 'answer' && action.drill) { gains.xp = 0; gains.coins = 0; }
         if (missed >= 0) progress.wrongBook.splice(missed, 1);
       } else if (missed < 0) progress.wrongBook.push(action.id);
       break;

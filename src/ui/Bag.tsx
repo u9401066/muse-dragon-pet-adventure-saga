@@ -1,6 +1,7 @@
 /** 行囊：穿戴裝備、使用旅途用品、擺設龍巢（docs/items.md）。版面與圖由 Codex 設計（assets/items/pack/README.md） */
 import { useRef, useState, type CSSProperties } from 'react';
 import type { Item } from '../content/schema.ts';
+import { HEAL } from '../engine/duel.ts';
 import { compareGear } from '../../assets/items/checks/compare.ts';
 import { cursed, FORGE, forged, perksOf, perkText, setsWorn, type Perks } from '../engine/gear.ts';
 import type { GameAction, Result } from '../save/actions.ts';
@@ -26,7 +27,7 @@ import stone from '../../assets/items/pack/art/stone.webp';
 
 export const SLOT_NAME: Record<Slot, string> = { weapon: '劍', shield: '盾', helm: '頭盔', armor: '鎧甲', gloves: '手套', boots: '靴子', belt: '腰帶', charm: '飾品', ring: '戒指', cape: '披風', bell: '鈴', crest: '額飾' };
 const TABS = [['gear', '裝備'], ['food', '食物'], ['tool', '用品'], ['decor', '擺設'], ['material', '材料'], ['keepsake', '見聞']] as const;
-const USE = { hint: '喚名時使用，劃掉一個錯誤選項。', heal: '喚名時使用，恢復 40 點體力。', home: '回到長明城門外，用完就沒了。' } as const;
+const USE = { hint: '至少有三個選項才能劃掉一個錯的，每題限用一次。喚名成功才扣。', heal: `喚名時最多恢復 ${HEAL} 點體力，成功才扣。`, home: '回到長明城門外，用完就沒了。' } as const;
 const EMPTY = { gear: '沒有收著的裝備。商店、箱子和幫助過的人，都可能給你一件。', tool: '行囊裡沒有旅途用品。', food: '乾糧袋是空的。', decor: '還沒有擺設。擺出來的東西會出現在龍巢裡。', material: '還沒有材料。想起名字的對手，會留下一點東西給你。', keepsake: '還沒有撿到什麼。在路上多找一找、多看一看。' } as const;
 const RACK: Record<'sylvie' | 'dragon', readonly [readonly Slot[], readonly Slot[]]> = { sylvie: [['helm', 'armor', 'weapon', 'gloves', 'boots'], ['charm', 'ring', 'shield', 'belt']], dragon: [['crest', 'cape'], ['bell']] };
 export const TOTAL: readonly [keyof Perks, string][] = [['slash', '劍技傷害'], ['breath', '龍息傷害'], ['guard', '減少受到的傷害'], ['time', '作答時間'], ['pace', '走路速度'], ['sight', '探路範圍'], ['stars', '開戰的星星'], ['hint', '劃掉錯誤選項'], ['berry', '多得的星莓']];

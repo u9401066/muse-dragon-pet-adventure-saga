@@ -393,3 +393,22 @@ test('讀的篇幅在序章選，之後能改，不動其他進度', () => {
   expect(r.save.progress.story).toEqual(before.progress.story);
   expect(() => settleBatch(before, { id: 'g', actions: [{ type: 'grade', grade: 4 }] }, T0, content)).toThrow();
 });
+
+test('手札練習只記學習紀錄，伺服器重算不會多送金幣與經驗，喚名仍照常結算', () => {
+  const s = defaultSave('旅人', 3, T0);
+  const practice: GameAction[] = [
+    { type: 'answer', id: 'warmup', choice: 1, drill: true },
+    { type: 'answer', id: 'miss', choice: 0, drill: true },
+  ];
+  const local = run(s, T0, ...practice);
+  const remote = settleBatch(s, { id: 'practice', actions: practice }, T0, content).save;
+  expect(remote.progress).toEqual(local.progress);
+  expect(remote.progress.wrongBook).toContain('miss');
+  expect(remote.player.coins).toBe(s.player.coins);
+  expect(remote.dragon.xp).toBe(s.dragon.xp);
+  const round = { id: 'round', actions: [{ type: 'answer', id: 'round-q', choice: 1 }] };
+  const won = settleBatch(remote, round, T0, content).save;
+  expect(won.player.coins).toBe(s.player.coins + 1);
+  expect(won.dragon.xp).toBeGreaterThan(s.dragon.xp);
+  expect(settleBatch(won, round, T0, content).save.player.coins).toBe(won.player.coins);
+});
