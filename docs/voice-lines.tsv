@@ -1296,7 +1296,7 @@ m3-line-46/g10.mp3	narrator	Thomas laughs. Then he stops. "But I could smell bre
 m3-line-46/g10a.mp3	shipwright	Do not look at me! No carts. All right. But Lord Glenn is a good man. Come and see me one day. I will show you something.
 m3-rider-north/a01.mp3	narrator	There are seven papers on the table. There is something on each one. Bread, a stone, a bowl. Thomas bites his pen. He has ink on his face.
 m3-rider-north/a03y.mp3	thomas	I started my third letter that night. Now look! I still cannot write one line.
-m3-rider-north/a03n.mp3	thomas	You said, "We will ask Lord Glenn for you." Thank you. But it is my question. I must write it.
+m3-rider-north/a03n.mp3	thomas	Did he get my first letter? It is my question. I must write and ask him.
 m3-rider-north/a04.mp3	thomas	I tried seven times. I stopped seven times. It only says "Lord Glenn."
 m3-rider-north/a04b.mp3	thomas	My second letter is in my pocket. The snow was too deep. It never left town.
 m3-rider-north/a05.mp3	dragon	All seven are the same.
@@ -1312,9 +1312,9 @@ m3-rider-north/b01.mp3	narrator	The rider is a young woman. She has short hair a
 m3-rider-north/b02.mp3	messenger	I am Liv. I must go before noon. Then the snow cannot catch me. How many letters do you have?
 m3-rider-north/b03.mp3	narrator	One man gives her socks. One woman gives her a message. The bag gets bigger and bigger. Slow looks at the bag. Slow is not happy.
 m3-rider-north/b03b.mp3	narrator	Boton gives her a letter. There are four names on it. Louis, Tess, Oben, and Bean. "Bean" is very big. That year, he could not write his name.
-m3-rider-north/b03c.mp3	messenger	There is a question in it, right? They can write their answer. I will bring it back in spring.
+m3-rider-north/b03c.mp3	messenger	There is a question in it, right? Three Pines is not far. They can answer in a few days.
 m3-rider-north/b03d.mp3	narrator	Miss Dayan gives her a small bag. There are four white grains and four names. "Tell them this," she says. "The door is always open."
-m3-rider-north/b03e.mp3	messenger	Four grains. Four names. I will put them in their hands.
+m3-rider-north/b03e.mp3	messenger	Four grains. Four names. I will put them in their hands. Three Pines is not far.
 m3-rider-north/b03f.mp3	narrator	Boton writes the name of the village. He writes it very fast. He knows it well. Then they talk about Thomas's letter. Everyone talks at the same time!
 m3-rider-north/b03g.mp3	dragon	You did not look it up! Do you go to that village a lot?
 m3-rider-north/b03h.mp3	ruben	Ahem. I never went there. They left a note when they went home. It told us the way. I read it a few times.
@@ -1348,6 +1348,10 @@ m3-rider-north/c11.mp3	messenger	This is a real note. Your first letter got ther
 m3-rider-north/c12.mp3	boy	The sheep did not eat it!
 m3-rider-north/c13.mp3	narrator	Thomas comes over the bridge. The paper dragon sees him. It walks past everyone. It puts the note in his hand. It stands up very tall.
 m3-rider-north/c14.mp3	thomas	"One letter from Millstone. We have it." He got it. He got my letter!
+m3-rider-north/c14a.mp3	dragon	Is there something on the back, too?
+m3-rider-north/c14b.mp3	narrator	You turn the paper over. Somebody cut away four words. You hold it up to the sun. You look and look. You see nothing.
+m3-rider-north/c14c.mp3	sylvie	You cannot read it?
+m3-rider-north/c14d.mp3	narrator	No. This is the first time. You can read the words Thomas cut out. But not these four. The paper there is very, very thin.
 m3-rider-north/c15.mp3	messenger	One note took fourteen years? It says, "Give it to the writer." It says so right here!
 m3-rider-north/c16.mp3	narrator	The paper dragon can say only one thing now. It says it every day. It has a man's voice. "Ahem, ahem. Do not give it to him yet."
 m3-rider-north/c17.mp3	narrator	Nobody talks. Nobody looks back. They do not need to. Over the bridge, a man turns around. He walks slowly to the grain house.
@@ -1362,6 +1366,11 @@ m3-rider-north/d08.mp3	thomas	Me neither! You live so near me. We could stay up 
 m3-rider-north/d09.mp3	narrator	Boton wants to cough. But he laughs! Then he cleans his eyes. The paper dragon sits next to him. It does not fly away.
 m3-rider-north/d09a.mp3	boy	The mayor did not learn rider rule number two!
 m3-rider-north/d09b.mp3	ruben	I will learn it tonight.
+m3-rider-north/d09c.mp3	narrator	Thomas still has the paper. He closes his eyes. He feels the back with his finger. He does it again.
+m3-rider-north/d09d.mp3	thomas	Here. The last line goes out a little. Touch it. Then touch that word on the wall.
+m3-rider-north/d09e.mp3	narrator	You touch the wall. You touch the paper. You cannot see it. But your finger can feel it. They are the same.
+m3-rider-north/d09f.mp3	thomas	I painted his words for fourteen years. I know them. He wrote this. Then he cut it out.
+m3-rider-north/d09g.mp3	ruben	That night, I did not know. I did not know it was from him.
 m3-rider-north/d10.mp3	narrator	Thomas sits down. He takes the last paper. He does not stop. He does not bite his pen. He writes, "I know you got my letter."
 m3-rider-north/d11.mp3	dragon	Line two!
 m3-rider-north/d12.mp3	thomas	Now for line three. I can write it in two ways. They are both true. But I only have one paper.
@@ -1377,6 +1386,10 @@ m3-rider-north/e05.mp3	ruben	Right away! I will not wait one minute.
 m3-rider-north/e06.mp3	narrator	The paper dragon sits next to Thomas. Its feet are empty now. The boy gives it some cake. It holds the cake very softly.
 m3-rider-north/e07.mp3	sylvie	Your letter got there fourteen years ago. Lord Glenn did not write back. I thought the letter was lost.
 m3-rider-north/e08.mp3	thomas	Me, too. He is so kind to everyone. Why did he not write back? Let him tell us.
+m3-rider-north/e08a.mp3	boy	Does his mother call him "Lord," too?
+m3-rider-north/e08b.mp3	narrator	Everyone laughs. Then they stop. They all know Lord Glenn. But nobody knows about his mother.
+m3-rider-north/e08c.mp3	sylvie	Thomas, I will see him one day. I will ask him for you.
+m3-rider-north/e08d.mp3	narrator	"Thank you, thank you," says Thomas. Sylvie is always careful with her words. This is the first time she says "I will" for someone.
 m3-rider-north/f01.mp3	narrator	You follow the horse over the bridge. There is snow on the signs. Now the words are easy to read. "Millstone. Everlight, half a day south."
 m3-rider-north/f02a.mp3	narrator	The boy's board is on the east side. A river, a rope, a very wide boat. But look. There are some old holes next to it. They are full of snow.
 m3-rider-north/f02b.mp3	narrator	Look at the east side of the post. There are some small, round holes. They are full of snow. There was one more sign here before.
@@ -1391,8 +1404,8 @@ m3-rider-north/f10.mp3	dragon	Not this river.
 m3-rider-north/f11.mp3	narrator	The holes look east. There is only a small path that way. The grass is very tall. There are no footprints. Sylvie looks and looks.
 m3-rider-north/f12.mp3	sylvie	One sign is missing here. Maybe more are missing in other places.
 m3-rider-north/f13.mp3	rose	Go to the inn at the crossroads. It has the biggest signpost of all!
-m3-rider-north/f14.mp3	rose	But wait for spring. Now it is snowing. Go to the sea first. The sea at Three Lamps Harbor does not freeze.
-m3-rider-north/f15.mp3	dragon	There are fish in the sea.
+m3-rider-north/f14.mp3	rose	But go there in spring. There is too much snow now. Stay here a little. The letter from Three Pines will come soon.
+m3-rider-north/f15.mp3	dragon	More days, more soup!
 m3-rider-north/f16.mp3	narrator	You draw the post in your book. You put little dots on the east side. "What was here?" And over it, "He got it. Why did he not write back?"
 m3-rider-north/g01.mp3	narrator	You cannot hear the bells now. Snow falls on the rider's bag. There is a letter in it. There is a question in the letter. Now it is on its way.
 m3-rider-north/g02a.mp3	narrator	It is almost dark. The tables go home, one by one. But one more chair stays here. The boy wants to take it. Thomas cleans the snow off it.
