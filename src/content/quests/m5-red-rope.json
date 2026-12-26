@@ -1,0 +1,587 @@
+{
+  "questId": "m5-red-rope",
+  "title": "紅繩後面的路",
+  "curriculum": ["健 Ea-III-4", "自 INa-III-2", "綜 Ca-III-1", "自 INb-III-3", "自 INc-III-5", "國 Be-III-1"],
+  "grade": 5,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "north-store",
+  "giver": "諾頓",
+  "note": "莫里說山上有一點光。鎮子北邊有條小路可以繞上山，路口卻拉著一條紅繩，還有一個守路的人。",
+  "needs": [
+    "done:ch-g5-empty-chair"
+  ],
+  "cast": {
+    "norton": "諾頓",
+    "louis": "路易",
+    "mori": "莫里"
+  },
+  "beats": [
+    {
+      "object": "red-rope",
+      "at": "a01",
+      "until": "b01",
+      "objective": "鎮子北邊有一條繞上山的小路，比較近。過去看看能不能走"
+    },
+    {
+      "object": "green-wheat",
+      "at": "b01",
+      "until": "c01",
+      "objective": "諾頓說北倉有張空床可以睡。進北倉去找看倉的路易"
+    },
+    {
+      "object": "mori-cart-town",
+      "at": "c01",
+      "objective": "小路不能走，只剩山口的車道。莫里的驢車在鎮口等你們"
+    }
+  ],
+  "changes": [
+    {
+      "object": "green-wheat",
+      "talk": [
+        "發霉的麥子都埋在林子邊了。地上留著六十個方方的印子，路易用掃把掃過，掃不掉。"
+      ]
+    },
+    {
+      "object": "two-replies",
+      "talk": [
+        "兩封回信還釘在牆上。粉筆字「那我站在哪裡？」下面，多了一行：「先站在倉裡，把屋頂補好。」"
+      ]
+    },
+    {
+      "object": "hat-box",
+      "talk": [
+        "箱子上放著一包爆米花。單子上沒有多一行，諾頓說他每天都看一次。"
+      ]
+    },
+    {
+      "object": "mori-cart-town",
+      "talk": [
+        "車上多了一根刨好的木頭，用布包著，寫著「三十七號」。"
+      ]
+    },
+    {
+      "object": "norton",
+      "talk": [
+        "爆米花是那隻龍做的？……不錯，就是黏牙。",
+        "走山口要唱歌，莫里會唱。不要讓他數人數。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "鎮子北邊有一條小路，彎進松樹林，一直繞上山。走這條路只要兩天，山不陡，也沒有會滑下來的雪坡。可是路口拉著一條紅繩，繩子中間掛著木牌。",
+      "en": "North of town, a small path goes up through the trees. It is short and safe from falling snow. But a red rope is across it.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "「此路不在總表，人車一律不准通過。」下面有一個圓圈，是路塔的章。",
+      "en": "\"This road is not on the list. No one may pass.\" That circle is the sign of the Road Tower.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "繩子好低喔。我從底下鑽過去，你們從上面跨過去，就好了啊。",
+      "en": "The rope is low. I can go under it, and you can step over it!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "牠才剛把頭伸過去，就有一隻大手按在牠頭上。那隻手很輕。手的主人穿著羊皮外套，領子拉到耳朵，自己卻沒有戴帽子。",
+      "en": "The dragon puts its head under the rope. A big hand stops it, very gently. The man wears a thick coat, but no hat.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "norton",
+      "text": "回去。這條路去年就封了。要過山，請走山口的車道。",
+      "en": "Go back. This path was closed last year. Please take the cart road.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "他叫諾頓，替路塔守這個路口。你看看那條小路，雪很平，風被樹擋住了，比車道好走多了。你覺得這塊木牌一點道理也沒有。",
+      "en": "His name is Norton. He guards this path for the Road Tower. You look at the path. It looks easy. The sign makes no sense to you.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "choice",
+      "prompt": "你要怎麼跟他說？",
+      "options": [
+        {
+          "text": "「路好好的，為什麼要封？總要有理由吧。」",
+          "next": "a08a"
+        },
+        {
+          "text": "「我們有三個，我們會走得很小心。」",
+          "next": "a08b"
+        }
+      ]
+    },
+    "a08a": {
+      "type": "line",
+      "speaker": "norton",
+      "text": "理由有。你要聽，還是要看？",
+      "en": "There is a reason. Do you want to hear it, or do you want to see it?",
+      "next": "t01"
+    },
+    "a08b": {
+      "type": "line",
+      "speaker": "norton",
+      "text": "戴藍布帽的那個，也這樣說。你過來看。",
+      "en": "The man with the blue hat said the same thing. Come here and look.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "一箱帽子",
+      "text": "諾頓從樹底下拖出一個木箱，把蓋子上的雪撥掉。\n\n你以為裡面是章程，或者是罰款的單子。箱子打開，裡面是帽子。\n\n有毛線的，有皮的，有布的，一頂一頂排得很整齊，每一頂都刷得乾乾淨淨，裡面塞著舊紙，才不會扁掉。箱蓋裡面釘著一張單子，希爾薇把提燈拿近一點。\n\n「灰毛帽，四一九年，第三段。藍布帽，四二二年，第三段。小孩的，紅的，四二五年，第五段。」\n\n後面還有很多行。諾頓不用看單子，他拿起一頂就說一頂。\n\n「藍布這頂，是賣鍋子的。他說他走過二十次，閉著眼睛都會走。那天起霧，第三段的路會分成兩條，看起來一模一樣，左邊那一條走到底是懸崖。春天雪融了，我在底下找到帽子。」\n\n他把藍布帽放回去，順手把帽簷拉平。\n\n「紅的這頂，是媽媽帶著孩子回娘家。媽媽找到了，在樹洞裡，活著。孩子六歲。」\n\n露露也是六歲。你把手放進口袋裡，摸到爸爸給你的蠟燭。\n\n「沒有人來立牌子嗎？」你問，「或者拉一條繩子讓大家扶著走？」\n\n「立過。這條路不在總表上，沒有人會來修，牌子倒了就倒了。繩子拉過兩次，第一次被雪壓斷，第二次有人扶著斷掉的那一頭，一直走，走到懸崖邊。」諾頓說，「我寫過六封信，請他們派人來修。第七封，我請他們把路封起來。」\n\n「您自己請他們封的？」\n\n「羅德大人回了一張紙，寫著：『既不能修，即不准行。』三天以後，這條繩子就送來了。」\n\n小龍本來把紅帽子頂在鼻子上玩，聽到一半，悄悄放回去，還用爪子把裡面的紙塞好。\n\n箱子最底下有一頂灰毛帽，顏色淡得快要變白，毛都掉光了。諾頓沒有拿起來。\n\n「這頂也是撿到的嗎？」\n\n「是我哥哥的。」他說，「四一九年。那年我還沒有守在這裡。我告訴他，路很好走。」\n\n風從樹林裡吹出來，箱子裡的舊紙沙沙響。單子最後兩行的字比較新，希爾薇念出來：\n\n「四二七年起封路。四二八年春，無。」\n\n「無，是什麼意思？」小龍問。\n\n「就是沒有。」諾頓把蓋子闔上，坐在上面，「我守了八年，今年春天，是第一次去撿帽子，一頂也沒有撿到。」",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你本來想好的話，一句也沒有用上。你往後退了一步，離那條紅繩遠一點。",
+      "en": "You had many things to say. Now you cannot use any of them. You take one step back from the red rope.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "可是你為什麼不戴帽子？你的耳朵都紅了。",
+      "en": "But why don't you wear a hat? Your ears are red.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "norton",
+      "text": "……戴不下去。",
+      "en": "... I can't.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "norton",
+      "expr": "gentle",
+      "text": "外口風真透，今晚不要上路了。北倉有一張空床，看倉的叫路易，跟他說是我叫你們去的。",
+      "en": "The wind is strong out here. Do not travel tonight. There is a bed in the granary. Ask for Louis.",
+      "listen": "granary",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "北倉的門很厚，一推開，一股潮溼的味道衝出來，像忘記晒的毛巾。裡面有個很高很高的年輕人，聽見聲音站起來，頭撞到了樑。",
+      "en": "The granary door is heavy. It smells wet inside, like an old towel. A very tall young man stands up and hits his head.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "louis",
+      "text": "哎喲。……沒關係，今天才第二次。你們是諾頓叫來的吧？小心，不要靠那面牆太近。",
+      "en": "Ouch! ... It is fine, only the second time today. Did Norton send you? Please do not go near that wall.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "牆邊堆著六十袋麥子，袋子上都寫著「山上」。最底下的袋子長出一層綠毛，毛茸茸的，連繩結上都有。",
+      "en": "Sixty bags of wheat stand by the wall. They all say \"To the mountain.\" But green mold is growing on them.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "麥子長頭髮了！",
+      "en": "The wheat is growing hair!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "louis",
+      "expr": "sad",
+      "text": "是發霉。去年秋天，這些要從小路送上山，車子都裝好了。隔天早上，路口拉了一條紅繩。冬天屋頂漏水，雪水滴進來，風又吹不到牆角，它們就從底下開始發霉。",
+      "en": "That is mold. These bags were ready to go up last fall. Then the rope came. The roof let in some water, and this corner gets no wind.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "把綠的那一層刮掉，煮久一點，不能吃嗎？",
+      "en": "Can't we cut the green part off and cook the rest?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "louis",
+      "text": "不行。看得見的是毛，看不見的已經長進去了，煮熟也不會不見。去年有人偷偷餵雞，雞躺了三天。這一堆只能埋掉，可是沒有單子，我一袋也不准動。",
+      "en": "No. The mold goes deep inside, and cooking does not make it safe. We must bury it. But I may not move one bag without a paper.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "只有最上面兩袋靠著窗，風吹得到，摸起來有一點潮，還沒有長毛。小龍圍著那兩袋轉了一圈，眼睛發亮。",
+      "en": "Only the top two bags are near the window. They are a little wet, but there is no mold. The dragon walks around them. Its eyes are bright.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "潮的就烤乾！我會！我離很遠，用很小、很小的火！",
+      "en": "If they are wet, I can dry them! I will use a very, very small fire!",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "爆了三天",
+      "text": "路易提了兩桶水放在旁邊，把那兩袋麥子搬到倉外的石板地上，倒在一塊大鐵板上鋪平。希爾薇站在小龍後面，手抓著牠的尾巴。\n\n「小火。」她說。\n\n「小火。」小龍說。\n\n火真的很小，細細一條，像線一樣從麥子上面掃過去。水氣冒出來，白白的，聞起來有一點甜。路易蹲下來抓一把看，說：「真的乾了，你好厲害。」\n\n小龍一輩子最聽不得的，就是「你好厲害」。\n\n火變大了一點點。\n\n啪。\n\n一顆麥子跳起來，打在路易的鼻子上。它本來又小又硬，現在變成胖胖的一朵，白裡面帶一點黃。\n\n「咦？」路易說。\n\n啪。啪啪。啪啪啪啪啪啪！\n\n整塊鐵板都跳起來了。麥粒裡面的水變成水氣，出不來，就把殼撐破，一顆接一顆炸開，像下雨倒過來下。希爾薇舉起盾牌擋在你們頭上，叮叮咚咚打得她耳朵都紅了。路易想拿桶子去蓋，跑得太急，頭又撞到門框，坐在地上，嘴巴張開的時候剛好飛進去兩顆。\n\n他嚼了嚼。\n\n「……好吃耶。」\n\n兩袋麥子，變成十九袋爆米花。倉裡放不下，堆到街上。烤餅鋪拿去當包餅的墊子，趕車的人拿來餵驢子，驢子慢慢吃得比平常快三倍。諾頓拿了一袋，坐在帽子箱上，一顆一顆吃，吃完還把掉在雪地上的撿起來。喬安從塔裡走出來，手裡拿著一張紙，臉色很難看。\n\n「兩袋存糧，燒掉的原因要怎麼寫？」她問。\n\n路易想了很久，在紙上寫：「龍。」\n\n全鎮的人吃了三天。第三天，小孩看見爆米花就跑。\n\n第三天晚上，路易一邊嚼一邊跟你們說話。他說他二十六歲了，十歲那年冬天下大雪，他帶著三個弟妹從北邊逃出來，走到石磨鎮，沒有地方去，睡在學舍外面的長凳底下。他們不敢敲門，怕人家不收四個。\n\n「我們運氣好，後來找到地方住了，弟弟妹妹都長大了。」他說，「所以我來看倉。我想，要是哪一年又有人逃出來，倉裡一定要有東西。」\n\n他從枕頭底下拿出一封信，摺線都磨破了，是兩年前石磨鎮的孩子寫給他們的。最後一行寫：「再來的話，請睡裡面，門我們會開著。」後面簽了十幾個名字。\n\n你在最下面看見自己的名字。你記得那天，你們在學舍裡一個一個輪流簽，小布還把墨水沾到鼻子上。你沒有想過，收信的人這麼高。\n\n「我每天晚上都看一次。」路易說，「然後第二天早上起來，看那六十袋一點一點變綠。」",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "他站起來，這一次記得低頭，帶你們去看另一面牆。牆上並排釘著兩封信，中間有一行粉筆字。",
+      "en": "He stands up, and this time he remembers to lower his head. Two letters hang side by side on the other wall.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "並排的兩封回信",
+      "text": "（左邊，灰色的紙，蓋著天平的印）\n\n北倉路易：\n來信收到。山上存糧六十袋，照原定數目送，不可延誤。冬天以前送到，才來得及。\n數目都算好了，不必再問。\n　　　　　　　　　葛　十月三日\n\n（右邊，米色的紙，蓋著圓圈的印）\n\n北倉路易：\n來信收到。北邊小路不在王國道路總表上，無人整修，人車一律不准通過，糧車也一樣。\n糧食如何運送，請問衡塔。\n　　　　　　　　　路塔　十月四日\n\n（中間，牆上的粉筆字）\n\n那我站在哪裡？\n\n（粉筆字下面，用鉛筆寫的，字很小，日期寫得很擠）\n\n十月五日，又寫了兩封，各附上對方的回信。\n十月十五日，衡塔回：「照送。」\n十月十六日，路塔回：「不准。」\n十一月，漏水。\n十二月，底下六袋。\n二月，二十袋。\n五月，四十一袋。\n九月，五十八袋。",
+      "glossary": [
+        {
+          "word": "延誤",
+          "meaning": "沒有照時間，慢了"
+        },
+        {
+          "word": "總表",
+          "meaning": "把全部的東西都列在一起的表"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read-g5-replies-001",
+          "level": "retrieve",
+          "prompt": "路塔的回信，叫路易去問誰？",
+          "choices": [
+            "去問守在路口的諾頓。",
+            "去問管山口車道的人。",
+            "去問管糧食的衡塔。",
+            "去問山上收糧的人。"
+          ],
+          "answer": 2,
+          "explanation": "路塔寫：「糧食如何運送，請問衡塔。」可是衡塔只說「照送」，路易又回到原來的地方。"
+        },
+        {
+          "id": "read-g5-replies-002",
+          "level": "infer",
+          "prompt": "鉛筆寫的那些數目，記的是什麼？",
+          "choices": [
+            "發霉的袋子一個月比一個月多。",
+            "每個月從小路送上山的袋數。",
+            "路易每個月寫出去的信有幾封。",
+            "每個月從屋頂漏下來的水量。"
+          ],
+          "answer": 0,
+          "explanation": "前一行寫「漏水」，後面的數目從六、二十、四十一到五十八，愈來愈多。倉裡一共六十袋，只剩兩袋沒有長毛。"
+        },
+        {
+          "id": "read-g5-replies-003",
+          "level": "interpret",
+          "prompt": "「那我站在哪裡？」路易為什麼這樣寫？",
+          "choices": [
+            "倉裡堆滿了麥子，沒有地方可以站。",
+            "他不知道紅繩應該拉在哪一個位置。",
+            "他想換工作，不知道該去哪一座塔。",
+            "兩邊的命令相反，他怎麼做都不對。"
+          ],
+          "answer": 3,
+          "explanation": "送，就違反路塔；不送，就違反衡塔。兩封回信只差一天，都說得很清楚，夾在中間的人卻沒有辦法做。"
+        }
+      ],
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "兩邊都沒有寫錯。葛蘭大人不知道路封了嗎？",
+      "en": "Neither letter is wrong. Did Lord Glenn not know about the rope?",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "louis",
+      "text": "我寫了，我把路塔的信一起寄去。他們每一座塔只看自己那一格。我站的地方，剛好在兩格中間。",
+      "en": "I told him. I sent him the other letter. Each tower only looks at its own box. I am standing between two boxes.",
+      "listen": "between",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "choice",
+      "prompt": "你想幫路易做一件事。做哪一件好呢？",
+      "options": [
+        {
+          "text": "把五十八袋的樣子畫下來，等見到葛蘭再給他看。",
+          "next": "b14a"
+        },
+        {
+          "text": "今天就幫他把發霉的搬出去，免得別的也發霉。",
+          "next": "b14b"
+        }
+      ]
+    },
+    "b14a": {
+      "type": "narration",
+      "text": "你畫了一整個早上，每一袋的綠毛都畫了。路易說不用畫這麼多，你說要。你見過只有數目的紙，看的人不會知道它是什麼味道。",
+      "en": "You draw all morning. You draw the mold on every bag. Numbers on paper have no smell, so you want him to see it.",
+      "next": "b15"
+    },
+    "b14b": {
+      "type": "narration",
+      "text": "你們蒙住口鼻，把五十八袋拖到林子邊埋起來。搬到第十袋，路易停下來，在單子上簽了自己的名字：「沒有命令。是我決定的。」他的手有一點抖。",
+      "en": "You cover your noses and bury all fifty-eight bags. Louis signs the paper: \"No one told me to. I decided.\" His hand shakes a little.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "louis",
+      "text": "還有一件怪事。山上那座大倉的空草袋，這兩年一直往外賣，有人專門來收。我問他買空袋子要裝什麼，他只說數目要對。",
+      "en": "One more thing. Someone keeps buying empty bags from the mountain. I asked what they were for. He only said the number must be right.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "空袋子有什麼好買的？我連裝滿的都吃膩了。",
+      "en": "Why buy empty bags? I am tired of full ones.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "小路不能走，只剩山口的車道。莫里把驢車停在鎮口，車上綁著鹽、燈油和草繩。他看了天，又看了你們，搓搓手。",
+      "en": "You cannot use the path, so you must take the cart road. Mori is waiting with his donkey cart. He looks at the sky, and then at you.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "mori",
+      "text": "從前這條塌了，可以走小路。現在只有一條了，走以前要看清楚天氣。……路牌都白了，不過沒關係，我記得怎麼唱。",
+      "en": "Before, there were two roads. Now there is only one. The road signs are all white, but it is fine. I know the song.",
+      "listen": "song",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "唱？",
+      "en": "The song?",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "希爾薇蹲下來，從背袋最底下拿出一張摺了兩年的紙，紙上沾著乾掉的泥。那是你們第一天出門的時候撿到的。她把紙遞給莫里，莫里的嘴巴張開了。",
+      "en": "Sylvie takes out an old paper with dry mud on it. You found it on your very first day. When Mori sees it, his mouth falls open.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "mori",
+      "expr": "surprised",
+      "text": "這是行車須知啊！我以為全國只剩下我記得。原來是寫在紙上的，我還以為是我媽編的。",
+      "en": "These are the cart rules! I thought I was the only one left. I even thought my mother made them up.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "山路行車須知",
+      "text": "一、出門以前，先抬頭。看山，看天，再看輪子。別人說會放晴，也要自己看過。\n\n二、上坡，車停下來，馬上拿石頭頂住後輪。人可以喘，驢子可以喘，輪子不可以喘。\n\n三、彎道結冰，先撒沙，車再過。撒沙的人走在車子前面，撒到看不見冰為止。第四彎、第九彎、第十一彎晒不到太陽，整個冬天都有冰。\n\n四、滿載的車走得慢，前車要等後車。若前車久久不見蹤影，後車應停在原地，搖鈴三次，等候回音，切勿獨自前去尋找。\n\n五、載糧的車，務必在天黑以前抵達石屋，不可夜行。進了石屋，先數人，再數車。\n\n六、凡在途中遇見徒步的人，不論來自何方，都請讓出一個座位。\n\n七、到第十二彎搖鈴。看門的寇爾會在那裡等車，天再黑也會等。\n\n以上七條，不識字的人請學會唱。不記得順序，就想一想走路的順序：先出門，再上坡，再過彎，再等人，最後過夜。\n\n（背面有五行歌詞，紙被泥水泡過，五行糊在一起，分不出先後。）",
+      "glossary": [
+        {
+          "word": "切勿",
+          "meaning": "千萬不要"
+        },
+        {
+          "word": "徒步",
+          "meaning": "用腳走路"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read-g5-cartrule-001",
+          "level": "retrieve",
+          "prompt": "哪幾個彎整個冬天都會結冰？",
+          "choices": [
+            "第二彎、第五彎、第九彎。",
+            "第四彎、第九彎、第十一彎。",
+            "第四彎、第七彎、第十二彎。",
+            "第九彎、第十彎、第十二彎。"
+          ],
+          "answer": 1,
+          "explanation": "第三條寫著：「第四彎、第九彎、第十一彎晒不到太陽，整個冬天都有冰。」第十二彎是寇爾等車的地方。"
+        },
+        {
+          "id": "read-g5-cartrule-002",
+          "level": "infer",
+          "prompt": "為什麼要把七條規矩編成歌？",
+          "choices": [
+            "因為山上太冷，唱歌身體會變暖。",
+            "因為驢子聽到歌，才肯往前走。",
+            "因為有的車夫不識字，唱的記得住。",
+            "因為紙太貴，沒有辦法多寫幾張。"
+          ],
+          "answer": 2,
+          "explanation": "後面寫著：「不識字的人請學會唱。」莫里沒有見過這張紙，也記得規矩，就是因為他會唱。"
+        },
+        {
+          "id": "read-g5-cartrule-003",
+          "level": "interpret",
+          "prompt": "「人可以喘，驢子可以喘，輪子不可以喘。」是在說什麼？",
+          "choices": [
+            "輪子壞了要馬上停下來修理。",
+            "人和驢子都累了，也不可以停。",
+            "上坡的時候，輪子會發出聲音。",
+            "停下來休息時，不能讓車往後滑。"
+          ],
+          "answer": 3,
+          "explanation": "這一條要車夫「馬上拿石頭頂住後輪」。人和驢子可以休息，輪子鬆一下，整輛車就會往下滑。"
+        }
+      ],
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "mori",
+      "text": "背面糊掉了？沒關係，我唱……咦，先撒沙，還是先頂石頭？我都是走到那裡，看到什麼唱什麼。",
+      "en": "The back is gone? Fine, I will sing it... Wait, which line comes first? I always sing what I see.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "幫莫里把五句歌排回原來的先後。須知上說，照著走路的順序想就對了。",
+      "items": [
+        "出門先抬頭，看山看天再看輪。",
+        "上坡頂石頭，人喘驢喘輪不喘。",
+        "彎道先撒沙，沙到車才到。",
+        "滿載慢慢行，前車後車要相望。",
+        "天黑進石屋，數人數車再數驢。"
+      ],
+      "hint": "先出門，再上坡，再過彎，再等人，最後過夜。",
+      "explanation": "歌的順序就是須知第一條到第五條的順序：看天、頂輪、撒沙、相望、過夜。走到哪裡，就唱到哪一句。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "mori",
+      "expr": "smile",
+      "text": "對對對，就是這樣！慢慢，聽到沒有？寬寬仔行。",
+      "en": "Yes, that is it! Did you hear that, my donkey? Slowly, slowly.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "四天的車道",
+      "text": "第一天早上，莫里抬頭看天，看了三次。他說他答應過媽媽，看三次才能走。\n\n車道從山腳往上彎，像一條丟在地上的繩子。每一個路口都貼著一張小小的紙，是星塔送來的天氣籤：「明日晴，風如常。」最後一筆寫得很穩。\n\n「真好，是晴天。」你說。\n\n「嗯。」莫里說。他還是又看了一次天。\n\n路上沒有別的人。路牌都還立著，一塊一塊白白的，像沒有寫完的作業。你一塊一塊念給莫里聽：第三彎，第四彎，前面有落石。你念過的，字就慢慢黑回來，莫里說這樣回程就好走了，還脫下帽子跟你說謝謝。\n\n上坡的時候，你負責頂石頭。慢慢走十步，停一下，你就把石頭塞到後輪下面，走十步，再塞一次。一個早上塞了六十幾次，你的手指凍得像蘿蔔。希爾薇走在前面撒沙，第四彎真的有冰，亮亮的一層，跟須知寫的一樣。沙子撒上去，輪子就咬得住路了。小龍走在最後面，牠說牠負責「相望」，望了半天，望見一隻松鼠。\n\n晚上住石屋，莫里照規矩數人數車再數驢。\n\n「一、二、三、四、五。」他說，「五個人。」\n\n「四個。」希爾薇說，「你、我、學徒、小龍。」\n\n莫里又數一次，還是五個。小龍跟著看了一遍，說：「你數了自己兩次！」\n\n「喔。」莫里低頭看鍋子，「可是麵已經下了五碗。」\n\n「那你再數一次好了。」小龍很高興，「慢慢數，數到六也可以。」\n\n第二天的籤：「明日晴，風如常。」天是陰的，倒是沒有下雪。小龍替籤說好話，說它只說「明日」，也許是說另外一個明日。\n\n第三天，籤貼在樹上，一樣的字，一樣穩。中午過後，天暗下來，下了冰雨。雨滴落在石板上就變成冰，莫里的帽子結成一塊硬殼，敲起來叩叩響。驢子的睫毛上掛著小冰柱，一眨眼就叮叮響。路滑得站不住，希爾薇想起須知上的話，叫大家不要硬走，先把後輪頂好，再把沙袋打開。你們躲在岩石下面，等了兩個時辰，手都放在小龍的肚子底下烤，烤得牠說牠是龍，不是爐子。\n\n「籤上不是寫晴嗎？」你說。\n\n「昨天那張也寫晴，前天那張也寫晴。」莫里說，「我不識字，都請人念給我聽。這三年，沒有聽過別的。」\n\n「那還有人看嗎？」\n\n「有啊，大家都看。看了心情會好一點。」他把帽子上的冰敲下來，「我也看。我看完再看天。」\n\n第四天早上，下一張籤上還是寫著：「明日晴，風如常。」好像昨天那場冰雨沒有下過。你把這四張都抄在手札裡，日期寫在旁邊。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "第四天中午，你們走到第九彎。轉過去，慢慢忽然不肯走了。路中間有一個很大的舊車輪，沒有人推，自己滾過來，又滾過去。",
+      "en": "At noon on the fourth day, the donkey stops at the ninth turn. A big old wheel is on the road. It rolls left and right all by itself.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "它也在巡邏嗎？",
+      "en": "Is it a guard, too?",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "它不是要攔我們。你看，它每次滾到路邊就停一下，好像在找什麼，找不到，又滾回來。它忘記自己是哪一輛車的了。",
+      "en": "It does not want to stop us. Look, it is looking for something. It has forgotten which cart it belongs to.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "輪子滾近的時候，你看見輪框裡面漆著字，泥巴和冰蓋住了一大半，一塊一塊的，接不起來。你撒了一把沙，它滑不動了，停在你面前發抖。",
+      "en": "There is some writing inside the wheel. Mud and ice cover most of it. You throw sand on the ice. The wheel stops in front of you, shaking.",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "輪框裡的漆字斷成一塊一塊。照著左右對起來，念給車輪聽。",
+      "title": "車輪裡面的字",
+      "cols": 2,
+      "pieces": [
+        "第三十七號車，",
+        "大輪，左邊。",
+        "滿載慢行，",
+        "前後相望。",
+        "壞在第九彎，",
+        "等後車來修。",
+        "後車一定會來，",
+        "不要滾走。"
+      ],
+      "explanation": "四行都接得起來：前兩行說它是誰，後兩行說它為什麼在這裡。「滿載慢行，前後相望」是歌的第四句，也是它的真名。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你念完「滿載慢行，前後相望」，字一筆一筆黑回來。車輪輕輕轉了半圈，靠到山壁邊，讓出一條路。它靠的地方有一道彎彎的凹痕，剛剛好放得下它。",
+      "en": "You read the last words, and the letters turn black again. The wheel rolls to the rock wall and rests there. The mark on the rock fits it.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "mori",
+      "expr": "sad",
+      "text": "三十七號，那是我媽的車。輪子壞了，她叫它在這裡等，說後面的車會帶新的木頭來。……那年冬天以後，山上空了，就沒有後面的車了。",
+      "en": "Number thirty-seven was my mother's cart. She left the wheel here and said the next cart would fix it. ... But after that winter, no cart came.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "莫里把帽子脫下來，跟車輪說，他是後面的車，來晚了，下一趟會帶木頭來。然後他站在路上，大聲唱完五句歌。山谷裡也有人跟著他唱，慢了一點點。",
+      "en": "Mori takes off his hat. \"I am the next cart,\" he tells the wheel. \"I am late.\" Then he sings the whole song. The valley sings it back.",
+      "next": "t04"
+    },
+    "t04": {
+      "type": "tale",
+      "title": "最後一夜",
+      "text": "天快要黑的時候，你們到了最高的那間石屋。\n\n門沒有鎖。屋裡沒有人，柴倒是劈好的，整整齊齊堆在牆角，積了一層灰。你們照規矩先數人，再數車，再數驢，莫里這次數對了，他自己有點失望。\n\n火生起來以後，希爾薇抬頭看見灶臺上方的橫樑。上面有人用小刀刻了四行字，不在那張須知上面：\n\n秋天上山，車輪壓得深。\n冬天下山，車輪壓得深。\n哪天上山下山都輕飄飄，\n趕車的人啊，回家把門關好。\n\n「這個我沒聽過。」莫里說。他請你再念一次，念的時候把手放在那幾個字上，一個一個摸過去。他不識字，可是摸到最後一行，手停住了。「這個寬寬的，是『門』對不對？我們家的門板上也有一個，我媽刻的，一模一樣。」\n\n「是勸人記得關門的歌嗎？」小龍問。\n\n「是在算糧食。」你說。你想起今天早上石板路上的兩道溝，深得可以放進一個拳頭。「秋天把麥子運上山，冬天再運下山，車子都很重，輪子才會壓得深。要是上山下山都輕飄飄的，就是山上沒有麥子了。」\n\n莫里很久沒有說話。他今天趕上山的這輛車，只有鹽、燈油和三捆草繩。從前他媽媽趕車的時候，一年要走三百趟，每一趟都是滿的。她老了，趕不動了，還是每天坐在門口聽車輪的聲音，聽一聽就說：「這輛是空的。」\n\n「我那時候以為她在亂猜。」莫里說，「原來有一段沒有教我。她大概想，等用到的時候再教。」\n\n「我們來的時候，輪子壓得很淺。」小龍小聲說。\n\n半夜，你給冷醒了。小龍沒有睡，牠趴在門口，鼻子對著山頂的方向。\n\n「有湯的味道。」牠說。\n\n你以為牠又餓了。可是你走到牠旁邊，往黑漆漆的山壁看過去，你也看見了。在很高的地方，靠近雪線，亮著兩點光。紅的那一點在外面，會跳動，是火。黃的那一點在裡面，一動也不動，是燈。\n\n「莫里只說有一點光。」希爾薇也醒了，站在你後面，披風裹得緊緊的。\n\n「從山下看，只看得到一點。」莫里躺在鋪位上，眼睛閉著，原來他也沒有睡，「我也是走到這裡，才知道是兩點。」\n\n「另外一點是誰？」\n\n莫里翻了一個身，面向牆壁。\n\n「我什麼都沒說喔。」他說。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "天亮以前，你又把須知拿出來看。第七條寫著，看門的寇爾會在第十二彎等車。明天就會經過那裡了。",
+      "en": "Before morning, you read the old rules again. Rule seven says the gate man will wait at the twelfth turn. You will pass it tomorrow.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "第十二彎只有一塊空石頭，中間坐得凹下去。莫里還是照規矩搖了鈴，搖三下，等一等，沒有人回答。他說他每次都搖。",
+      "en": "At the twelfth turn, there is only an empty stone seat. Mori rings his bell three times and waits. Nobody answers. He says he always rings it.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "sand-first",
+      "title": "照著歌，每個彎都先撒沙",
+      "entry": "繞山的小路封起來了，封路的人是自己請求的，他有一箱撿來的帽子。可是六十袋麥子也停在北倉，一點一點發霉。兩座塔的回信都沒有寫錯，看倉的路易卻不知道該站在哪裡。我們照著行車歌，走了四天山口的車道。天氣籤每一張都寫晴，第三天卻下了冰雨。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}
