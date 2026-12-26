@@ -1,0 +1,747 @@
+{
+  "questId": "m6-broken-leg",
+  "title": "扛著麥子逃走的一家",
+  "curriculum": [
+    "綜 Cb-III-3",
+    "國 Ac-III-3"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "希爾薇",
+  "note": "有人看見一家六口半夜扛著東西往南走。晚上會結霜，溪溝邊的石頭很滑，希爾薇說先去找人。",
+  "needs": [
+    "done:m6-forty-sacks"
+  ],
+  "cast": {
+    "glenn": "葛蘭",
+    "joanna": "喬安",
+    "lorren": "羅倫",
+    "lorren-wife": "羅倫的太太",
+    "dana": "丹娜",
+    "man": "長坡來的鄰居",
+    "woman": "煮湯的太太",
+    "peg": "佩格",
+    "hollow-armor": "空盔甲"
+  },
+  "beats": [
+    {
+      "object": "south-road",
+      "at": "a01",
+      "until": "b01",
+      "objective": "有人看見一家人半夜往南走。到南邊的路口找他們"
+    },
+    {
+      "object": "lorren",
+      "at": "b01",
+      "until": "c01",
+      "objective": "希爾薇把人背回來了。到煮湯的棚子看看他們一家"
+    },
+    {
+      "object": "old-books",
+      "at": "c01",
+      "until": "d01",
+      "objective": "上塔邊的帳房，找出四百二十七年的發糧簿"
+    },
+    {
+      "object": "lorren",
+      "at": "d01",
+      "objective": "大家還在罵。把找到的東西拿給他們看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "lorren",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "羅倫",
+      "at": [
+        24,
+        11
+      ],
+      "talk": [
+        "腿綁了木板，走不快。我以前走得很快，那天晚上就是走得太快了。",
+        "我那四個孩子，現在會自己排隊了。小的那個排到了，還會回頭讓別人先。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "south-road",
+      "talk": [
+        "路標旁邊的草上，還有兩道拖過的痕跡。再過幾天，草就會自己站起來了。"
+      ]
+    },
+    {
+      "object": "old-books",
+      "talk": [
+        "四百二十七年那一格的簿子，現在夾著一張紙條：「第十九戶，要去問。」是葛蘭的字。"
+      ]
+    },
+    {
+      "object": "soup-lady",
+      "talk": [
+        "接骨頭我只接過羊的。羊不會跟我說謝謝，也不會一直問我羊後來怎麼了。"
+      ]
+    },
+    {
+      "object": "glenn",
+      "talk": [
+        "空的那一格，我看了兩年都沒有看見。……格子是空的，所以我以為沒有事。",
+        "門留一半。到第一場雪。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月十四日下午，有一位趕牛的人走到塔門口，說他前天夜裡在南邊的路上，碰到一家六口。大人扛著袋子，小孩光著腳跑，一個也沒有說話。他跟他們打招呼，他們就跑得更快。",
+      "en": "A man says he saw a family of six two nights ago. They ran south in the dark with sacks, and they did not speak.",
+      "listen": "south",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "man",
+      "text": "袋子有幾個？兩個？那就是他們！前天夜裡搬麥子的就是那一家。走，去把他們抓回來！",
+      "en": "How many sacks? Two? Then it was them! Let us go and catch them!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "不用追。兩袋麥子，追不回什麼。",
+      "en": "Do not run after them. Two sacks of grain are not worth it.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "葛蘭說完就回塔裡去了。那位說要抓人的先生，追了幾步，看看天色，又走回來。他是從長坡來的，嗓門很大，脖子上圍一條藍布巾。希爾薇沒有回去，她抬頭看了一下天空，把手伸到風裡。",
+      "en": "Glenn goes back into the tower. The man with the blue scarf stops too. But Sylvie looks up at the sky and feels the wind.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "今天晚上會結霜。南邊那條溪溝，石頭上長青苔，白天走都會滑倒。帶著四個小孩，他們走不遠。",
+      "en": "It will freeze tonight. The rocks by the stream are wet and green. With four children, they cannot go far.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我們要去抓賊嗎？",
+      "en": "Are we going to catch thieves?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我們去找人。是不是賊，找到再問。",
+      "en": "We are going to find people. We can ask about the rest later.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "小龍一粒一粒吃過去",
+      "text": "路標旁邊的草倒了兩排，像有人用很重的梳子梳過。\n\n「拖的。」希爾薇蹲下來，用手指量了量，「大人扛不動了，就換成拖的。你看，這裡停了一次，這裡又停了一次。」\n\n拖痕旁邊有好幾種腳印，最大的那一雙，右腳踩得比左腳深，他大概一直用右邊的肩膀在扛。最小的那一雙只出現了幾步，後來就不見了，應該是有人把他抱了起來。你照著希爾薇的樣子，一個腳印一個腳印看過去，看著看著，好像看見他們走在你的前面，走得很急，又不敢跑出聲音。\n\n兩道拖痕中間，掉著一粒麥子。再過去一步，又有一粒。袋子的角落大概磨破了一個洞，麥子一路漏出來，像一條很細的線，從路標往南邊的樹林裡去。\n\n小龍把鼻子貼在地上，走在最前面。牠看到一粒，舌頭一捲，吃掉，再走一步，又一粒，又吃掉。\n\n「你不要吃，等一下要靠它認路回去。」你說。\n\n「我沒有吃光。」小龍說，「我走過的地方，就是路。我記得。」\n\n你想了想，好像也對，就沒有再說了。\n\n樹林裡比外面暗，葉子已經黃了一半，踩下去沙沙響。你們三個都不說話，只有小龍的舌頭捲麥子的聲音。拖痕在一棵大樹下面停了很久，樹根旁邊有六個人坐過的樣子，還有一塊啃過的蘿蔔頭，上面的牙印小小的，很密。有人在這裡把一條圍巾撕成布條。希爾薇撿起剩下的那一小段，看了看，放進口袋裡。\n\n「包腳用的。」她說，「有一個孩子的鞋子掉了。」\n\n你本來一路都在想，找到他們以後要說什麼。你想問他們，知不知道那四十袋是做什麼用的。你想問他們，那天跑來跑去，有一個小孩差一點給車子壓到，他們心裡過得去嗎？你連語氣都想好了，要很平靜，像葛蘭那樣。可是看到那塊蘿蔔頭以後，你想好的那些話就少掉了一半。六個人分一條蘿蔔，旁邊放著兩大袋麥子，袋口的繩子綁得好好的，連打開來抓一把都沒有。\n\n「他們沒有先吃。」你說。\n\n「沒有鍋子，也不敢生火。」希爾薇說，「而且帶著逃走的東西，都是要留到最後才捨得吃的。」她說得那麼肯定，說完自己也愣了一下，像是不知道從哪裡聽來的。\n\n出了樹林，地勢往下，聽得見水的聲音。太陽已經碰到山頂，風變冷了，你把手縮進袖子裡，還是覺得冷，想到那個光著腳的孩子，就又把手拿了出來。拖痕在這裡亂掉，草皮掀起來一大塊，有一道長長的滑過的痕跡，一直滑到溪溝裡面去。\n\n小龍抬起頭，把嘴裡的麥子吞下去。\n\n「不是只有他們。」牠小聲說，「還有一個，很硬的，在走路。」\n\n你也聽見了。喀啦，喀啦，喀啦，慢慢的，一圈又一圈。溪溝口的平地上，一副空的盔甲推著一輛沒有輪胎皮的舊糧車，正在繞圈子。牠推過的地方，草都壓平了，壓成一個圓圓的圈。牠繞到溪溝口就停下來，舉起劍，往左邊看，往右邊看，然後低下頭，再推一圈。\n\n圈子的另一邊，黑黑的溪溝底下，有一個小孩子在哭。那個哭聲很小，像用手摀著嘴巴。\n\n「牠在押車。」希爾薇說。她的手已經放在盾牌上了，「從前每一輛糧車都有一副盔甲跟著。沒有人跟牠說，車子不走了。」",
+      "glossary": [
+        {
+          "word": "拖痕",
+          "meaning": "東西在地上拖過，留下來的痕跡"
+        },
+        {
+          "word": "押車",
+          "meaning": "跟著車子走，一路保護車上的東西"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你往前走了一步。盔甲馬上把車子橫過來，擋在溪溝口。車板上刻著「第六車」，字給雨水洗得很淡了。牠舉起劍，對著你，也對著你背後的整片樹林。",
+      "en": "You take one step. The empty armor turns the old cart to block your way, and it lifts its sword.",
+      "next": "b1"
+    },
+    "b1": {
+      "type": "battle",
+      "foe": "hollow-armor",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "真名回到牠身上，盔甲把劍插進土裡，看著那輛空車。牠伸出一隻鐵手，拍了拍車板，好像在跟一位老朋友說，到了，可以休息了。然後牠往旁邊走開，讓出後面的路。",
+      "en": "The armor puts down its sword. It touches the empty cart like an old friend. Then it moves out of your way.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "謝謝。這輛車，等一下可以借我們嗎？……不行，溪溝太陡了，車子下不去。",
+      "en": "Thank you. Can we use this cart? No, it is too steep here. The cart cannot go down.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "四個孩子不肯放手",
+      "text": "溪溝底下，一個很高的男人坐在水邊，右腿壓在一塊石頭下面，褲管都溼了。他的臉白得像紙，外套上補了四塊布，四塊的顏色都不一樣。他的太太蹲在旁邊，兩隻手撐著那塊石頭，也不知道撐了多久，手臂抖個不停。她抬起頭看見你們的燈，第一件事是把身體挪過去，擋在四個孩子的前面。\n\n石頭旁邊有兩個麻袋。四個孩子坐在麻袋上，手拉著手，圍成一圈。最大的女孩大概十歲，站起來，手上拿著一根樹枝。\n\n「你們是來抓我們的。」她說。\n\n「我們是來找你們的。」希爾薇把盾牌放在岸上，一面說一面往下走，「妳叫什麼名字？」\n\n女孩沒有回答。樹枝的尖端在發抖，可是她沒有放下來。\n\n「我叫希爾薇。上面那個舉燈的，跟我一起來的。那是小龍，牠剛才把你們掉的麥子都吃掉了，對不起。」\n\n坐在最邊邊的那個小男孩，大約三歲多，本來在哭，聽到這裡就不哭了，伸長脖子去看龍在哪裡。\n\n希爾薇看看石頭，再看看那個爸爸的腿。她叫你把盔甲那根車軸拿下來，塞在石頭底下，你跟那位太太一起往下壓，她自己用肩膀去頂。你數一、二、三，石頭滾開了，咚的一聲掉進水裡。那個男人從頭到尾沒有叫，他咬著自己的袖子，眼睛一直看著四個孩子。\n\n「斷了。」希爾薇摸了摸他的小腿，折下兩根樹枝，用剛才撿到的那段圍巾，還有她自己的披肩，把腿綁緊，「不能走。我背你。」\n\n「你們怎麼找到這裡的？」那位太太問。你說，跟著麥子。她低頭去看袋子，看見角落那個破洞，忽然用手按住嘴巴。一路上漏掉的那些麥子，夠她的孩子吃兩天。\n\n「先把孩子帶上去。」那個爸爸說。\n\n「孩子會自己走。你不會。」\n\n可是孩子們不肯走。四個人的手都抓在麻袋上，抓得很緊，連媽媽叫也不放。最大的女孩說，他們走了，麥子就會給人拿走，跟上次一樣。你不知道上次是哪一次。天越來越黑，水邊的石頭上已經有一層薄薄的白霜。你伸手去拉，拉不動，那麼細的手指頭，你竟然拉不動。你說麥子不會跑掉，你說等天亮我們再來拿，你說我保證。最後那三個字一說出口，你就想起三天前，你也是這樣跟葛蘭說的。你把手放開了。\n\n小龍走過去。牠轉過頭，用牙齒在自己的尾巴上找了找，拔下一片鬆掉的鱗，痛得眼睛都瞇起來了。牠把鱗片放在兩個麻袋中間。\n\n「這是我的。」牠跟孩子們說，「我把我的東西放在這裡，誰來拿麥子，就要先拿走我的鱗。我會很生氣。大家都怕我生氣。」\n\n小男孩想了一下，先放手了。他把手放在小龍的脖子上，問：「真的嗎？有多生氣？」\n\n「非常。」小龍說。\n\n丹娜最後才放手，她是那個最大的女孩，這時候才把名字告訴你們。你們把麻袋推到大石頭下面，拿草蓋好，希爾薇蹲下來，讓那個比她高一個頭的男人趴到她背上。她站起來的時候晃了一下，走了兩步，就站穩了。\n\n從溪溝到衡塔，有七里多的路。她中間只停了兩次。第二次停下來的時候，盾牌的皮帶斷了，她把盾牌交給你，自己又往前走。你抱著盾牌走在後面，才知道那面盾牌有多重。前面那個影子一步一步往上坡走，比較小的那個影子背著比較大的，走過的地方，霜上面留下一排很深的腳印。",
+      "glossary": [
+        {
+          "word": "車軸",
+          "meaning": "車子兩個輪子中間的那根棍子"
+        },
+        {
+          "word": "鱗",
+          "meaning": "魚、龍身上一片一片的硬皮"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "回到廣場，已經半夜了。煮湯的太太把棚子裡最好的位子讓出來，燒了熱水，叫你按住那個人的肩膀，自己動手接骨頭。她的手很快，只聽見喀的一聲，那個人的額頭上全是汗。",
+      "en": "It is the middle of the night when you get back. The woman from the soup shed sets the man's broken leg.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "好了。我接過六隻羊，每一隻後來都會跑。……人腿長一點，道理是一樣的。",
+      "en": "It is done. I have fixed the legs of six sheep, and they can all run now. A man's leg is only longer.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "lorren",
+      "expr": "sad",
+      "text": "……我叫羅倫。謝謝妳。你們不要罵孩子，袋子是我拿的，跟他們沒有關係。",
+      "en": "My name is Lorren. Thank you. Please do not shout at the children. I took the sacks, not them.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "棚子外面圍了很多人。昨天跌倒的那一個，膝蓋還包著布，也站在裡面。大家一整天都在問是誰，現在終於有一張臉可以看了。先開口的，是圍藍布巾的那位先生。",
+      "en": "Many people stand around the shed. All day they asked who the thief was. Now there is a face to look at.",
+      "listen": "thief",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "man",
+      "text": "就是他！我認得他，他們家跟我一樣是長坡來的！我們在這裡餓著肚子排隊，他半夜偷偷搬！這種人，一輩子都不可以再讓他領糧！",
+      "en": "It was him! I know him. We are from the same town! We waited in line, and he took the grain at night. He should never get grain again!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "「對！」後面有人喊。「四十袋都是他拿的！」又有人喊。喊的人裡面，有兩天前送你蘋果的，有昨天幫忙扶車子的，都是很好的人。他們的聲音加在一起，你覺得棚子的木頭柱子都在抖。",
+      "en": "\"Yes!\" people shout. \"He took all forty sacks!\" They are kind people. Two days ago, one of them gave you an apple.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他只有兩隻手。兩隻手搬不走四十袋，我試過，我用嘴巴也只能搬一袋。",
+      "en": "He only has two hands. He could not carry forty sacks. I tried once, and I could only carry one.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "沒有人聽牠說話。羅倫低著頭，兩隻手放在膝蓋上，像在等老師打手心。他的太太站起來了。她很矮，站直了也只到希爾薇的肩膀，溼掉的裙子還在滴水。",
+      "en": "No one listens to the dragon. Lorren looks down and says nothing. Then his wife stands up. Her wet dress is still dripping.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "lorren-wife",
+      "text": "是我叫他拿的。",
+      "en": "I told him to take it.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "lorren-wife",
+      "text": "前天早上，我們聽說右邊少了四十袋。旁邊的人說，左邊也快沒有了。……不對，我說錯了，是前天夜裡，還沒有人知道少的時候，我就叫他去了。",
+      "en": "People said the left pile was almost gone too. No, that is not right. It was the night before. I sent him before anyone knew.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "她停下來，把話想清楚了，才接著說。你看得出來，她本來可以說前面那一句就好，那樣聽起來比較不壞。她搖搖頭，把它拿掉了。",
+      "en": "She stops and thinks. The first story would sound better for her. But she shakes her head and tells the true one.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "lorren-wife",
+      "text": "門開了，大家都很高興。我不高興。我看著那麼多麥子，心裡只想到一件事，名單沒有回來。沒有名單，就會漏掉人。上一次漏掉的就是我們家。",
+      "en": "The door was open, and everyone was happy. I was not. There were no lists. With no lists, they forget people. Last time, they forgot us.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "lorren-wife",
+      "text": "四百二十七年一月，第六車到我們村子，念一家，領一家。念完十八戶，就念第二十戶。我們站在車子旁邊等。他把簿子闔起來，說，發完了。",
+      "en": "Two winters ago, the sixth cart came to our village. They read out home eighteen, and then home twenty. We stood there. Then they closed the book.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "lorren-wife",
+      "text": "我說，還有我們。他說，簿子上沒有寫，回去問清楚，等一下就會補。……等一下，等了十一天。我們小栗那年一歲。前面幾天他還會哭，到了第八天，他不哭了。",
+      "en": "I said, \"What about us?\" They said we would get it soon. We waited eleven days. Our baby was one. On the eighth day, he stopped crying.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "那個小男孩聽見自己的名字，從小龍的翅膀底下探出頭來。棚子外面沒有剛才那麼吵了，可是還有人在說話，說得很小聲，像在自己跟自己說。",
+      "en": "The little boy hears his name and looks out from under the dragon's wing. The people outside are not so loud now.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "lorren-wife",
+      "text": "拿了兩袋，我知道不對。可是我不敢再聽一次「等一下」。你們要罵，就罵我。",
+      "en": "I know it was wrong to take two sacks. But I could not hear \"soon\" one more time. If you want to shout, shout at me.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "man",
+      "text": "每個人都會說自己可憐！衡塔發糧發了這麼多年，哪有漏掉人的？我就是長坡的，我怎麼沒有聽說過？",
+      "en": "Anyone can tell a sad story! The tower never forgets people. I am from that town too. Why did I never hear about it?",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "有沒有，查得到。發糧簿都在帳房。你去找，我在這裡陪他們。",
+      "en": "We can check. The old books are in the account room. You go and look. I will stay here with them.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "帳房的窗戶很高，月光照不到架子最下面。你提著燈找，一格是一年，四百二十七年那一格塞了十二本，每個月一本。你抽出最左邊那一本，封面上寫著「一月」，紙邊都捲起來了。",
+      "en": "In the account room, you find the shelf for that year. There are twelve books, one for each month. You take out January.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "一月有九輛車。你翻到第六車，手指順著一行一行往下走。第十七戶，第十八戶。你的手指停住了。你把燈移近一點，又把那一行從頭看了一次。",
+      "en": "Nine carts went out that month. You find cart six, and your finger moves down the page. Then it stops.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "發糧簿 四百二十七年一月",
+      "text": "【第六車，往長坡。一月九日出塔。抄名單的人：書塔送回的核對本，照抄。】\n\n第十六戶：馬可，兩人，領。\n第十七戶：安森，三人，兩袋，領。\n第十八戶：寡婦丁，三人，兩袋，領。\n第六車。第十九戶：　　　，未領。\n第二十戶：巴力，六人，四袋，領。\n第二十一戶：空屋。\n\n【第六車，一月十日回塔。】\n趕車人記：出去一百二十袋，發掉一百一十六袋，車上還有四袋。\n管倉人記：收回四袋，放左邊。\n（兩個人都簽了名。）\n\n【隔了幾頁，另外一枝筆】\n長坡有一個女人走了兩天來問。查過，是漏寫。\n一月二十日補發，距原日十一天。\n六人，四袋，領。",
+      "glossary": [
+        {
+          "word": "管倉",
+          "meaning": "看守倉庫，管理裡面的東西"
+        },
+        {
+          "word": "補發",
+          "meaning": "上次沒有發到，這次再發一次"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-broken-leg-p01-1",
+          "level": "retrieve",
+          "prompt": "第十九戶那一家，後來是怎麼領到糧食的？",
+          "choices": [
+            "趕車的人發現漏掉，自己送回去",
+            "管倉的人看到四袋，馬上去找人",
+            "鄰居第二十戶把自己的分給他們",
+            "家裡的女人走了兩天，到塔裡來問"
+          ],
+          "answer": 3,
+          "explanation": "後面補記的那一段寫著：「長坡有一個女人走了兩天來問。查過，是漏寫。」"
+        },
+        {
+          "id": "m6-broken-leg-p01-2",
+          "level": "infer",
+          "prompt": "趕車的人回來那一天，其實有一個地方已經看得出有人沒領到。是哪裡？",
+          "choices": [
+            "第二十一戶寫的是空屋",
+            "車上多出四袋，沒有人去問",
+            "第十六戶沒有寫領了幾袋",
+            "趕車的人隔了一天才回塔"
+          ],
+          "answer": 1,
+          "explanation": "要發的都發完，車子應該是空的。多了四袋，剛好是六個人一個月的份。收的人只寫「收回四袋」，沒有問為什麼會剩。"
+        },
+        {
+          "id": "m6-broken-leg-p01-3",
+          "level": "interpret",
+          "prompt": "「第十九戶」後面空了一格，旁邊什麼也沒有寫。這樣的空白，為什麼比寫錯名字還難發現？",
+          "choices": [
+            "因為空白的地方，紙比較容易破掉",
+            "因為空白的那一家，後來已經搬走",
+            "因為看的人以為那裡本來就沒有事",
+            "因為寫錯的名字，會有人把它擦掉"
+          ],
+          "answer": 2,
+          "explanation": "名字寫錯了，領的人當場就會說。空著一格，看的人眼睛就滑過去了，還會替它想一個理由，例如「大概搬走了」。"
+        },
+        {
+          "id": "m6-broken-leg-p01-4",
+          "level": "evaluate",
+          "prompt": "漏掉第十九戶，照這一頁看，怎麼說比較公道？",
+          "choices": [
+            "經手的有好幾個人，每個都可以停下來問",
+            "全部是趕車人的錯，因為是他把簿子闔上",
+            "全部是那一家的錯，他們應該更早來問",
+            "誰都沒有錯，下雪的冬天本來就會漏掉人"
+          ],
+          "answer": 0,
+          "explanation": "抄名單的照抄，發糧的跳過，趕車的帶回四袋，管倉的收下來。每個人都簽了名，也都看過那一格，可是沒有一個人多問一句。"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你讀完最後一行，才發現背後有人。葛蘭提著另外一盞燈，不知道站了多久。他沒有看你，看的是那一格空白。那格子不大，大約可以寫三個字。",
+      "en": "Someone is standing behind you. It is Glenn. He is not looking at you. He is looking at the empty box on the page.",
+      "listen": "behind",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "這一筆，我沒有看見過。",
+      "en": "I have never seen this one.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "他把簿子接過去，翻回前面，又翻回來。他每天晚上都在這間屋子裡算帳，一月的帳，他一定看過。每個數目加起來都對，出去的，發掉的，剩下的，一袋也沒有差，所以他的眼睛從那裡過去，就過去了。",
+      "en": "He has read this book before. Every number was right, so his eyes went past the empty box and never stopped.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "glenn",
+      "expr": "sad",
+      "text": "一百二十減一百一十六，剩四。四袋收回來，帳是平的。……我那天大概還很高興，想說，這一車算得真清楚。",
+      "en": "One hundred and twenty take away one hundred and sixteen is four. The numbers were right. I think I was even happy that day.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你想起他十四歲的時候，問過他爸爸一句話：「那你數得那麼清楚，有什麼用？」你沒有說出來。葛蘭把燈放低，你看見他的嘴唇動了動，他好像也剛好想到同一句。",
+      "en": "When he was fourteen, he asked his father a question: \"You count so well, but what good is it?\" You do not say it. Maybe he remembers it too.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "空白的地方，我本來也以為是沒有事的意思。",
+      "en": "I also thought an empty box meant that everything was fine.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "葛蘭從架子最上面拿下一本薄薄的簿子，封面寫著〈我欠的〉。裡面一戶一行，已經寫到第二百一十四戶。他在底下畫了一條線，拿筆沾了墨，問你那家的爸爸叫什麼名字。",
+      "en": "Glenn takes down his own thin book. Its name is \"What I Owe.\" There are two hundred and fourteen homes in it. He asks you for the father's name.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "第二百一十五戶。長坡，羅倫，六個人。十一天。……後面這一格，我不知道要寫欠幾袋。糧後來補了，十一天要怎麼還？",
+      "en": "Home two hundred and fifteen. Lorren, six people, eleven days. I gave them the grain later. But how can I give back eleven days?",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "你答不出來。他就把那一格空著，在旁邊用很小的字寫：「這一格沒有寫，因為我還不知道。」寫完，他等墨水乾了，把一月的發糧簿放在你的手上。",
+      "en": "You do not know. So he leaves the box empty, and next to it he writes why. Then he gives you the January book.",
+      "next": "c11a"
+    },
+    "c11a": {
+      "type": "narration",
+      "text": "簿子很薄，可是很沉。你問他，如果昨天就看見這一格，他還會不會說不用追。葛蘭把筆洗乾淨，插回筆筒裡，過了一下才回答。",
+      "en": "You ask him one more thing. If he had seen this box yesterday, would he still say, \"Do not run after them\"?",
+      "next": "c11b"
+    },
+    "c11b": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "會說。可是我會自己去找，不會站在門口說。",
+      "en": "Yes. But I would go and look for them myself. I would not say it from the door.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "拿去給他們看。我寫漏的，不用替我遮。",
+      "en": "Show it to them. It was my mistake. You do not need to hide it for me.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你跑回煮湯的棚子。圍著的人一個也沒有散，有人已經在說，天亮就把這一家趕出去。丹娜站在棚子門口，手上又拿起那根樹枝。丹娜看見你手上的簿子，從衣服裡面拿出一塊摺得很小的布，也交給你。",
+      "en": "You run back with the book. Some people want to send the family away at sunrise. Dana sees the book, and she gives you an old piece of cloth from inside her shirt.",
+      "next": "d01a"
+    },
+    "d01a": {
+      "type": "line",
+      "speaker": "dana",
+      "text": "媽媽說這個要留著。以後要是有人說沒有這件事，就拿出來。……有幾個字我那時候還不會寫。",
+      "en": "Mom told me to keep this. If anyone says it never happened, I must show it. I could not write all the words then.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "丹娜記的十一天",
+      "text": "（寫在一塊麵粉袋的布上，炭筆，有些字寫反了。丹娜那年八歲。）\n\n第一天　車子走了。媽媽說等一下會來。缸裡還有二十四瓢。\n第二天　爸爸去路口等。我也去。沒有車。\n第四天　今天煮兩瓢，六個人。弟弟說湯裡面看得到他自己。\n第五天　隔壁巴力伯伯問我們家的煙囪怎麼沒有煙。媽媽說柴溼了。柴沒有溼。\n第六天　爸爸說他吃過了。我一直跟他在一起，他沒有吃。\n第七天　小栗睡很多。\n第八天　小栗不哭了。媽媽叫他，他有看她，沒有哭。媽媽把我的圍巾拿去圍，走路去衡塔。她說不要等，去睡覺。\n第九天　我沒有睡覺。\n第十天　下雪。缸子可以倒過來了。\n第十一天　有車子的聲音。媽媽坐在車上。她先下來，然後才是麥子。\n\n小栗喝了湯，就哭了，哭得很大聲。大家都很高興。",
+      "questions": [
+        {
+          "id": "m6-broken-leg-p02-1",
+          "level": "infer",
+          "prompt": "第五天，煙囪沒有煙的真正原因是什麼？",
+          "choices": [
+            "家裡的木柴給雨淋溼了",
+            "快沒有東西可以煮了",
+            "煙囪給雪塞住了",
+            "爸爸把火拿去路口等車"
+          ],
+          "answer": 1,
+          "explanation": "丹娜在後面寫：「柴沒有溼。」第四天六個人只煮兩瓢，到了第五天，家裡已經沒有多少東西可以下鍋。"
+        },
+        {
+          "id": "m6-broken-leg-p02-2",
+          "level": "interpret",
+          "prompt": "隔壁的人來問了，媽媽卻說「柴溼了」。她心裡最可能在想什麼？",
+          "choices": [
+            "她在生氣，不想跟隔壁的人說話",
+            "她真的以為是柴的問題",
+            "她希望隔壁快點把柴借給她",
+            "她不好意思讓人知道家裡沒有東西吃"
+          ],
+          "answer": 3,
+          "explanation": "她明明知道缸快空了，卻找了一個小理由。很多人在最需要幫忙的時候，反而說不出口。"
+        },
+        {
+          "id": "m6-broken-leg-p02-3",
+          "level": "interpret",
+          "prompt": "最後一行，小栗哭得很大聲，大家為什麼很高興？",
+          "choices": [
+            "因為大家喜歡聽他唱歌",
+            "因為他終於學會了說話",
+            "因為他又有力氣哭了",
+            "因為哭了就會有人送糧來"
+          ],
+          "answer": 2,
+          "explanation": "第八天寫著：「小栗不哭了。」餓到沒有力氣，才會連哭都不哭。所以聽見他大聲哭，全家反而放心了。"
+        }
+      ],
+      "next": "d01b"
+    },
+    "d01b": {
+      "type": "narration",
+      "text": "你先把布上的字念出來。念到第五天，圍藍布巾的那位先生抬了一下頭。念到最後一行，煮湯的太太把木勺放進鍋子裡，忘了攪，湯溢出來，滴在火上，滋的一聲。",
+      "en": "You read the cloth out loud. When you read the fifth day, the man with the blue scarf looks up. No one stops the soup from boiling over.",
+      "next": "x1"
+    },
+    "x1": {
+      "type": "testify",
+      "speaker": "man",
+      "prompt": "圍藍布巾的先生替大家開口，一句一句說。先找出站不住腳的一句，再拿出證物。",
+      "claims": [
+        {
+          "text": "他們家年年都領得到，從來沒有少過。",
+          "evidence": "blank",
+          "reply": "……第十九戶。我那年排第二十戶。他跳過去念我的名字，我以為，前面那一家搬走了。"
+        },
+        {
+          "text": "就算漏了，等一下就會補，有什麼好怕的。",
+          "evidence": "eleven",
+          "reply": "十一天？一月的十一天？……我們家那年，有一天沒生火，孩子的手就紫了。"
+        },
+        {
+          "text": "這一次，他們從右邊拿了兩袋。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "blank",
+          "title": "發糧簿，第六車",
+          "quote": "第六車。第十九戶：　　　，未領。"
+        },
+        {
+          "id": "eleven",
+          "title": "發糧簿，後面補寫的",
+          "quote": "一月二十日補發，距原日十一天。"
+        },
+        {
+          "id": "smoke",
+          "title": "丹娜記的第五天",
+          "quote": "隔壁巴力伯伯問我們家的煙囪怎麼沒有煙。"
+        },
+        {
+          "id": "door",
+          "title": "喬安的門簿，第四根蠟燭",
+          "quote": "我問，是誰？他說，是我。"
+        }
+      ],
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "最後那一句，誰也沒有去碰它。他們拿了兩袋，那是真的，羅倫自己也點了頭。可是現在大家看著那一頁，前面兩句都站不住了，只剩下這一句站在那裡，看起來就跟剛才不太一樣。",
+      "en": "No one can say that the last line is wrong. They did take two sacks. But now, next to that empty box, it looks different.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "原來圍藍布巾的先生就是巴力。他把發糧簿拿到燈底下，看自己的名字，又看上面那一格。他看了好久，把布巾解下來擦臉，擦完了又圍回去，圍歪了也沒有發現。",
+      "en": "The man in the blue scarf is home number twenty. He looks at his own name, and at the empty box just above it.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "man",
+      "text": "車子到的時候，我看見你們一家站在旁邊。……第五天我還去敲過門。妳說柴溼了，我就說喔，我就回家了。",
+      "en": "I saw you standing by the cart that day. Later I knocked on your door. You said the wood was wet, and I just went home.",
+      "next": "d04a"
+    },
+    "d04a": {
+      "type": "line",
+      "speaker": "lorren-wife",
+      "text": "我說不出口。你家也只有四袋。",
+      "en": "I could not tell you. You did not have much either.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "lorren",
+      "text": "車子到的那天，你跟我點了頭。我以為你都知道，只是不方便說。",
+      "en": "You nodded to me by the cart. I thought you knew all about it.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我以為你在跟我說早安。",
+      "en": "I thought you were saying good morning.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "有人咳了一聲。人群鬆開了，前面的人往後退了一步，後面的人就跟著退。沒有人說要趕他們走了，可是也沒有人說沒關係。他們拿著碗，不知道要站著還是坐下來。",
+      "en": "People step back. No one says the family must leave now. But no one says it is all right, either.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "你看見有兩個人從人群最後面悄悄走開。一個走得很快，一個走了幾步，停下來，回頭看了羅倫一眼。燈光太暗，你看不清他的臉。你想跟上去，希爾薇按住你的肩膀，搖搖頭。",
+      "en": "Two people at the back walk away quietly. One of them stops and looks back at Lorren. You want to follow, but Sylvie shakes her head.",
+      "listen": "quietly",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "讓他們走。他們剛才聽到最後才走的。",
+      "en": "Let them go. They stayed and listened to the end.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "lorren",
+      "text": "兩袋麥子還在溪溝那塊大石頭下面。我的腿好了，我就去背回來，還給你們。",
+      "en": "The two sacks are still under the big rock by the stream. When my leg is better, I will bring them back.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "lorren-wife",
+      "text": "你坐著。我去。……我白天去，走大路。",
+      "en": "You sit down. I will go. I will go in the daytime, and I will use the main road.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "你問羅倫的腿要多久才會好。煮湯的太太替他回答，她說羊要四個星期，人比較笨，要六個。羅倫算了一算，六個星期以後，就是開始吃冬糧的時候了。他說這句話的時候，第一次抬起頭來。",
+      "en": "How long will the leg need? \"Four weeks for a sheep,\" says the woman. \"Six for a man.\" That is when people start to eat their winter grain.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "lorren",
+      "text": "到時候要是有名單，你幫我看一下，好不好？看第十九戶的下面，有沒有空格。",
+      "en": "When you have the new lists, will you look for me? Please check that there is no empty box.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "你答應了。佩格不知道什麼時候來的，她抱著那疊空袋子站在棚子邊，挑了一個最厚的，剪開來，給小栗包腳。小栗的腳底有一條紅紅的傷口，他一直說不痛，說完了把整個臉埋進小龍的脖子裡。",
+      "en": "You say yes. The tall woman cuts one of her thick sacks and wraps it around the little boy's foot. He says it does not hurt.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "dana",
+      "text": "……那片鱗，你要記得去拿回來。放在外面會冷。",
+      "en": "You must go back for your scale. It will be cold out there.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "gentle",
+      "text": "不用。它在上班。",
+      "en": "No, it can stay there. It is working.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "人散了以後，你幫希爾薇看肩膀。皮帶磨破了一塊皮，旁邊腫起來，紫紫的。她自己也嚇了一跳，說背的時候只覺得熱。你拿煮湯太太的藥膏幫她擦，擦得很慢。",
+      "en": "Later you look at Sylvie's shoulder. It is red and purple. She did not feel it when she was carrying him.",
+      "listen": "shoulder",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "你跟她說，今天早上你還想，只要抓到拿麥子的人，事情就好辦了。你連要罵他什麼都想好了。現在人找到了，你只找到兩袋，還有一個空格子。",
+      "en": "You tell her the truth. This morning you thought that finding the thief would fix it all. Now you have found two sacks and one empty box.",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我下去溪溝的時候也在想，要是他先動手，我要怎麼辦。結果他第一句話是，先把孩子帶上去。",
+      "en": "I was ready for a fight when I went down there. But the first thing he said was, \"Take the children up first.\"",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "narration",
+      "text": "四十減掉兩袋，還有三十八袋，不知道在誰的手上。你往廣場看，每一堆火旁邊都圍著人，每一堆都有人在哄孩子睡覺。你數著那些火，數到後來，已經分不清楚自己是在找人，還是在怕會找到誰。",
+      "en": "Thirty-eight sacks are still gone. You look at all the fires. People are putting their children to bed. You are not sure you want to know.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "nineteenth-home",
+      "title": "第十九戶的格子是空的",
+      "entry": "羅倫一家半夜扛走兩袋麥子，摔進溪溝，希爾薇把他背了七里路回來。大家罵他們是賊。我在發糧簿上找到第十九戶，名字那一格空著，那年冬天他們等了十一天。葛蘭說，這一筆他沒有看見過，把它寫進〈我欠的〉，第二百一十五戶。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}
