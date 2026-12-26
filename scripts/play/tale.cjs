@@ -9,12 +9,12 @@ const c=await b.newContext({viewport:{width:390,height:844},hasTouch:true,isMobi
 p.on('pageerror',e=>{bad++;console.log('ERR',e.stack.slice(0,400))});p.on('console',m=>{if(m.type()==='error'){bad++;console.log('console',m.text().slice(0,300))}});
 const spot=T.station?null:SPOTS.find(s=>s.region===region&&s.fork===T.stop-1).at;
 await p.goto(U);await p.waitForTimeout(800);
-const d=J(R+'dev-saves/newbie.json');d.player.grade=T.grade;d.settings.encounters=false;d.progress.story['ch-g0-last-line']={beat:9,at:null,turns:[],ending:'first-page'};for(const f of T.needs??[]){const before=f.split(':')[1];d.progress.story[before]={beat:0,at:null,turns:[],ending:Object.values(J(R+`src/content/roads/${before}.json`).nodes).find(n=>n.type==='ending').endingId}}const camp=T.station&&J(R+'src/content/maps/kingdom-stations.json').stations.find(s=>s.id===T.station);d.player.mapPos={zone:'kingdom',at:camp?camp.at:spot};d.dragon.lastTick=d.sync.updatedAt=new Date().toISOString();
+const d=J(R+'dev-saves/newbie.json');d.player.grade=T.grade;d.settings.pace=process.env.PACE||'line';d.settings.encounters=false;d.progress.story['ch-g0-last-line']={beat:9,at:null,turns:[],ending:'first-page'};for(const f of T.needs??[]){const before=f.split(':')[1];d.progress.story[before]={beat:0,at:null,turns:[],ending:Object.values(J(R+`src/content/roads/${before}.json`).nodes).find(n=>n.type==='ending').endingId}}const camp=T.station&&J(R+'src/content/maps/kingdom-stations.json').stations.find(s=>s.id===T.station);d.player.mapPos={zone:'kingdom',at:camp?camp.at:spot};d.dragon.lastTick=d.sync.updatedAt=new Date().toISOString();
 await p.goto('about:blank');await p.goto(U);await p.evaluate(d=>localStorage.setItem('dragon-book-1',JSON.stringify(d)),d);await p.reload();await p.locator('.book .go').first().click();await p.waitForTimeout(3500);
 const on=p.getByRole('button',{name:'接著走'});if(await on.count())await on.click();await p.locator('.act').waitFor({timeout:40000});await p.waitForTimeout(600);await s();await p.locator('.act').click();await p.waitForTimeout(500);
 let last='',same=0,seen={},end='';
 for(let k=0;k<400;k++){
-  const st=await p.evaluate(()=>{const q=x=>document.querySelector(x),T=x=>q(x)?.textContent??'';return{bubble:T('.bubble'),letter:!!q('.letter'),count:T('.count'),ask:T('.ask'),go:T('.sheet .go:not([disabled])'),end:!!q('.ending'),mend:!!q('.mend'),battle:T('.prompt'),act:!!q('.act'),hud:!!q('.hud'),h2:T('.sheet h2'),skills:!!q('.skills .go'),any:[...document.querySelectorAll('button')].map(b=>b.textContent).join('|').slice(0,200)}});
+  const st=await p.evaluate(()=>{const q=x=>document.querySelector(x),T=x=>q(x)?.textContent??'';return{bubble:T('.bubble')||(q('.novel .foot')?'':T('.novel .scroll')+T('.novel .go')+(q('.novel .scroll')?.scrollTop??'')),letter:!!q('.letter:not(.novel *)'),count:T('.count'),ask:T('.ask'),go:T('.sheet .go:not([disabled])'),end:!!q('.ending'),mend:!!q('.mend'),battle:T('.prompt'),act:!!q('.act'),hud:!!q('.hud'),h2:T('.sheet h2'),skills:!!q('.skills .go'),any:[...document.querySelectorAll('button')].map(b=>b.textContent).join('|').slice(0,200)}});
   const key=JSON.stringify(st);same=key===last?same+1:0;last=key;if(same>12){console.log('卡住',key.slice(0,400));await s();bad++;break}
   if(st.hud&&!st.bubble&&!st.h2&&!st.count){if(end||same>6)break;await p.waitForTimeout(200);continue}
   const kind=st.mend?'mend':st.end?'end':st.battle?'battle':st.letter?'letter':st.bubble?'bubble':/說的話/.test(st.count)?'testify':(await p.locator('.ranked').count())?'order':st.count?'quiz':'choice';
@@ -23,7 +23,7 @@ for(let k=0;k<400;k++){
   else if(st.go==='開始'){await p.locator('.sheet .go').click()}
   else if(st.h2==='營火夜談'&&st.go){await p.locator('.sheet .go:not([disabled])').last().click({timeout:2500}).catch(()=>{});await p.waitForTimeout(500)}
   else if(st.battle){const bt=p.locator('.choice:enabled');const w=[].concat(bank[st.battle]??[]);const all=await bt.allTextContents();let ix=all.findIndex(x=>w.includes(x));if(ix<0&&all.length)ix=0;if(ix>=0)await bt.nth(ix).click({timeout:2500}).catch(()=>{});await p.waitForTimeout(1100);if(await p.locator('.skills .go').count())await p.locator('.skills .go').click({timeout:2500}).catch(()=>{})}
-  else if(st.bubble)await p.locator('.bubble').click({timeout:3000}).catch(()=>{});
+  else if(st.bubble)await p.locator('.bubble,.novel .go').first().click({timeout:3000}).catch(()=>{});
   else if(st.letter)await p.locator('.sheet .go').click();
   else if(kind==='testify'){const ts=Object.values(nodes).filter(x=>x.type==='testify');const cl=ts.flatMap(x=>x.claims.map(c=>({...c,of:x}))).filter(x=>x.evidence);
    const o=p.locator('.claims .choice:enabled');const all=await o.allTextContents();const hit=cl.find(q=>all.includes(`「${q.text}」`));
