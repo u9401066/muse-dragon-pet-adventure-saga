@@ -14,7 +14,8 @@ import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
 type Rest<T> = Omit<T, 'dpr' | 'still'>;
 
 export class World {
-  private readonly images = new ImageQueue(loadImage);
+  /** 一個鎮約兩百張圖。一次只抓六張要排三十幾輪，進鎮會從三秒變成六秒 */
+  private readonly images = new ImageQueue(loadImage, 24);
   private readonly towns = new TownSheets();
   private readonly battleImages = new BattleImages();
   /** 戰鬥前所在的場景，結束後回到原地 */
