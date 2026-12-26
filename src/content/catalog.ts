@@ -1,6 +1,6 @@
 /** 自動產生，請勿手改：bun run content */
 export const lamps: readonly { grade: number; zone: string; acts: { id: string; endings: string[] }[] }[] = [
-  {"grade":6,"zone":"book-tower","acts":[{"id":"ch-g6-window-room","endings":["ten-days"]},{"id":"m6-hundred-copies","endings":["one-hundred"]},{"id":"m6-ten-days","endings":["want-to-stay"]},{"id":"m6-eleven-names","endings":["twelfth-place"]},{"id":"m6-not-allowed","endings":["five-chairs"]},{"id":"m6-not-one-less","endings":["five-signatures"]},{"id":"m6-thirty-nine","endings":["thirty-nine"]}]},
+  {"grade":6,"zone":"book-tower","acts":[{"id":"ch-g6-window-room","endings":["ten-days"]},{"id":"m6-hundred-copies","endings":["one-hundred"]},{"id":"m6-ten-days","endings":["want-to-stay"]},{"id":"m6-eleven-names","endings":["twelfth-place"]},{"id":"m6-not-allowed","endings":["five-chairs"]},{"id":"m6-not-one-less","endings":["five-signatures"]},{"id":"m6-thirty-nine","endings":["thirty-nine"]},{"id":"m6-no-answer","endings":["i-do-not-know"]}]},
   {"grade":3,"zone":"chime-watch","acts":[{"id":"ch-g3-eleventh-chime","endings":["tap-for-eleven","cup-and-note"]},{"id":"m3-walking-griffin","endings":["griffin-told","griffin-waited"]},{"id":"m3-eleventh-ring","endings":["ribbon-cut","ribbon-untied","ribbon-loosened"]}]},
   {"grade":3,"zone":"crossroads-inn","acts":[{"id":"ch-g3-missing-sign","endings":["sixth-sign","sign-by-window"]},{"id":"m3-sign-gone","endings":["harold-own-words","cup-on-table"]},{"id":"m3-singing-road","endings":["road-ribbons","road-sung"]},{"id":"m3-eighteen-letters","endings":["fourteen-cards","note-on-row-six"]},{"id":"m3-what-to-write","endings":["board-left-blank","board-with-river","someone-lives-there"]}]},
   {"grade":5,"zone":"east-bridge","acts":[{"id":"ch-g5-river-moved","endings":["ten-years-only","ask-the-riverside"]},{"id":"m5-left-hand-sun","endings":["street-on-the-map","stone-from-the-door"]},{"id":"m5-still-holding","endings":["all-twelve-read","soup-first"]},{"id":"m5-same-winter","endings":["what-happened-next","one-more-bowl"]},{"id":"m5-fifty-five-days","endings":["i-want-to-know"]}]},
@@ -73,6 +73,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-unlit-hill","zone":"thunder-cliff","title":"沒有點火的北山頭"},
   {"id":"m6-eleven-names","zone":"book-tower","title":"床板後面十一個名字"},
   {"id":"m6-hundred-copies","zone":"book-tower","title":"錯字也抄了一百份"},
+  {"id":"m6-no-answer","zone":"book-tower","title":"你一句也答不出來"},
   {"id":"m6-not-allowed","zone":"book-tower","title":"老師不准我們問"},
   {"id":"m6-not-one-less","zone":"book-tower","title":"五個人簽下的假話"},
   {"id":"m6-ten-days","zone":"book-tower","title":"你念他抄的十天"},
