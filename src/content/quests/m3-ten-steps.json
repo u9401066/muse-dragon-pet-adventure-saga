@@ -631,8 +631,8 @@
     },
     "c11e": {
       "type": "narration",
-      "text": "喝完湯，哈根拿著炭筆走進哨兵屋。元帥的命令一共有七條，他在最底下加了一條：「八、要去哪裡，先找人拉繩子。大人也一樣。」他寫好，自己先簽了名字，佛列和哥文也跟著簽。",
-      "en": "After the soup, Hagen goes to the Marshal's order on the wall. It has seven rules. He writes rule eight: \"Before you go, find people to hold the rope.\"",
+      "text": "哈根叫佛列去哨兵屋，把牆上那張元帥的命令拿過來。命令一共有七條，他拿起炭筆，在最底下加了一條：「八、要去哪裡，先找人拉繩子。大人也一樣。」他寫好，自己先簽了名字，佛列和哥文也跟著簽。",
+      "en": "Hagen asks Fred for the Marshal's order. It has seven rules. He writes rule eight: \"Before you go, find people to hold the rope.\"",
       "next": "c12"
     },
     "c12": {
