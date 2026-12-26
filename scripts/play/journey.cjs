@@ -48,7 +48,7 @@ return false};
 await p.goto(process.env.GAME);await p.evaluate(()=>localStorage.clear());await p.reload();await p.waitForTimeout(1500);
 
 if(await p.getByRole('button',{name:'翻開新的一本'}).count())await p.getByRole('button',{name:'翻開新的一本'}).click();
-await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'翻開第一頁'}).click();await p.getByRole('button',{name:'略過'}).click();await p.waitForTimeout(3000);
+await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'翻開第一頁'}).click();await p.getByRole('button',{name:'略過'}).click();await p.waitForFunction(()=>localStorage.getItem('dragon-book-1'),null,{timeout:60000});await p.waitForTimeout(3000);
 // VOLUME=4：前面幾卷當作讀完，從這一卷開始（四、六年級與國一不能直接從新存檔開始）
 if(process.env.VOLUME){const v=+process.env.VOLUME,d=await save();for(const s of[...stories,...quests.filter(q=>q.thread==='main')]){const id=s.chapterId??s.questId,z=zones.find(z=>z.id===s.zone||z.story===id);if(!z||(z.home?/^m[4-7]-/.test(id)&&+id[1]>=v:z.grade>=v))continue;const e=Object.entries(s.nodes).find(([,n])=>n.type==='ending');if(e)d.progress.story[id]={beat:(s.beats??z.beats).length,at:null,ending:e[0],turns:[]}}
  // AFTER=m6-three-keys：這一卷裡，這一幕以前的主線也當作讀完；可以用逗號寫好幾幕
