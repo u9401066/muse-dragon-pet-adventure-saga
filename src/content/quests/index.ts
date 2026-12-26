@@ -4,55 +4,120 @@ import m3BlackWhite from './m3-black-white.json';
 import m3BlankColumn from './m3-blank-column.json';
 import m3EighteenLetters from './m3-eighteen-letters.json';
 import m3EleventhRing from './m3-eleventh-ring.json';
+import m3EmptyBowl from './m3-empty-bowl.json';
+import m3FiveRoads from './m3-five-roads.json';
 import m3FourSmallThings from './m3-four-small-things.json';
 import m3FourthPost from './m3-fourth-post.json';
 import m3GrowingGranary from './m3-growing-granary.json';
 import m3HomeLamps from './m3-home-lamps.json';
 import m3LampsByTurns from './m3-lamps-by-turns.json';
 import m3Line46 from './m3-line-46.json';
+import m3LinnieLetter from './m3-linnie-letter.json';
 import m3NewYearTable from './m3-new-year-table.json';
 import m3RiderNorth from './m3-rider-north.json';
+import m3RopeCount from './m3-rope-count.json';
 import m3SaidRiverMouth from './m3-said-river-mouth.json';
+import m3SecondLetter from './m3-second-letter.json';
 import m3ShipThatWaits from './m3-ship-that-waits.json';
 import m3SignGone from './m3-sign-gone.json';
 import m3SingingRoad from './m3-singing-road.json';
 import m3SixteenYearsLate from './m3-sixteen-years-late.json';
+import m3SkySlip from './m3-sky-slip.json';
+import m3StoneMeasure from './m3-stone-measure.json';
 import m3TenSteps from './m3-ten-steps.json';
+import m3ThirdGuest from './m3-third-guest.json';
 import m3ThirtyOneBoats from './m3-thirty-one-boats.json';
 import m3ThirtySevenLamps from './m3-thirty-seven-lamps.json';
 import m3ThirtySteps from './m3-thirty-steps.json';
+import m3TownBook from './m3-town-book.json';
 import m3TwoLongPlanks from './m3-two-long-planks.json';
 import m3WalkingGriffin from './m3-walking-griffin.json';
 import m3WhatToWrite from './m3-what-to-write.json';
+import m4BehindDoor from './m4-behind-door.json';
+import m4BootMender from './m4-boot-mender.json';
+import m4DryTheLambs from './m4-dry-the-lambs.json';
+import m4EasySums from './m4-easy-sums.json';
+import m4EmptyRacks from './m4-empty-racks.json';
+import m4ExtraBoots from './m4-extra-boots.json';
+import m4FiveSlips from './m4-five-slips.json';
+import m4HalfRubbing from './m4-half-rubbing.json';
+import m4HalfSentence from './m4-half-sentence.json';
+import m4MonthOfWater from './m4-month-of-water.json';
+import m4MothLamp from './m4-moth-lamp.json';
+import m4OneSeat from './m4-one-seat.json';
+import m4OneSpoon from './m4-one-spoon.json';
+import m4ReadAloud from './m4-read-aloud.json';
+import m4ReadToHim from './m4-read-to-him.json';
+import m4SameWord from './m4-same-word.json';
+import m4ScrapedSheep from './m4-scraped-sheep.json';
+import m4SunnyTomorrow from './m4-sunny-tomorrow.json';
+import m4ThirtySacks from './m4-thirty-sacks.json';
+import m4ThreeSacks from './m4-three-sacks.json';
+import m4Thumbprints from './m4-thumbprints.json';
+import m4TwelveYears from './m4-twelve-years.json';
+import m4TwoMaps from './m4-two-maps.json';
+import m4UnscrapedSheet from './m4-unscraped-sheet.json';
+import m4WaitingCabinet from './m4-waiting-cabinet.json';
+import m4WalkingBeam from './m4-walking-beam.json';
+import m4WaxSeal from './m4-wax-seal.json';
+import m4WhiteLine from './m4-white-line.json';
 import m5AiringDay from './m5-airing-day.json';
 import m5AverageSixteen from './m5-average-sixteen.json';
 import m5BackOfTheSlip from './m5-back-of-the-slip.json';
+import m5BellsGoHome from './m5-bells-go-home.json';
+import m5BridgeHat from './m5-bridge-hat.json';
 import m5CountTogether from './m5-count-together.json';
 import m5CrossedOutName from './m5-crossed-out-name.json';
 import m5EightBells from './m5-eight-bells.json';
 import m5FiftyFiveDays from './m5-fifty-five-days.json';
 import m5GiveBackMyWords from './m5-give-back-my-words.json';
 import m5HowLongDark from './m5-how-long-dark.json';
+import m5IsThereWind from './m5-is-there-wind.json';
 import m5LeftHandSun from './m5-left-hand-sun.json';
 import m5LooksFull from './m5-looks-full.json';
+import m5NineWrongCopies from './m5-nine-wrong-copies.json';
 import m5NotOneWrong from './m5-not-one-wrong.json';
+import m5OneMoreScoop from './m5-one-more-scoop.json';
 import m5OurOwnLamp from './m5-our-own-lamp.json';
+import m5RedRope from './m5-red-rope.json';
 import m5SameWinter from './m5-same-winter.json';
+import m5SeventeenSlips from './m5-seventeen-slips.json';
 import m5Snowbound from './m5-snowbound.json';
 import m5StillHolding from './m5-still-holding.json';
 import m5ThirtySevenLamps from './m5-thirty-seven-lamps.json';
 import m5ThirtySeventh from './m5-thirty-seventh.json';
+import m5ThreeHundred from './m5-three-hundred.json';
+import m5ThreeLetters from './m5-three-letters.json';
+import m5ThreeSpoons from './m5-three-spoons.json';
 import m5UnlitHill from './m5-unlit-hill.json';
+import m5WhyNotGrab from './m5-why-not-grab.json';
+import m5WindowRoom from './m5-window-room.json';
+import m6BreadFirst from './m6-bread-first.json';
+import m6BrokenLeg from './m6-broken-leg.json';
 import m6BurnedSoup from './m6-burned-soup.json';
+import m6EightyRings from './m6-eighty-rings.json';
 import m6ElevenNames from './m6-eleven-names.json';
+import m6FirstFire from './m6-first-fire.json';
 import m6FoldCorner from './m6-fold-corner.json';
+import m6FortySacks from './m6-forty-sacks.json';
+import m6GreatWindChart from './m6-great-wind-chart.json';
 import m6HundredCopies from './m6-hundred-copies.json';
+import m6MarketStone from './m6-market-stone.json';
 import m6NameByName from './m6-name-by-name.json';
+import m6NineDaysGrain from './m6-nine-days-grain.json';
+import m6NineShort from './m6-nine-short.json';
 import m6NoAnswer from './m6-no-answer.json';
 import m6NotAllowed from './m6-not-allowed.json';
 import m6NotOneLess from './m6-not-one-less.json';
+import m6OneList from './m6-one-list.json';
+import m6OscarBridge from './m6-oscar-bridge.json';
+import m6OwnWalls from './m6-own-walls.json';
+import m6QuestionDay from './m6-question-day.json';
 import m6TenDays from './m6-ten-days.json';
 import m6ThirtyNine from './m6-thirty-nine.json';
+import m6ThreeKeys from './m6-three-keys.json';
+import m6TwoFewer from './m6-two-fewer.json';
+import m6WhoCried from './m6-who-cried.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
@@ -248,55 +313,120 @@ export const files: readonly unknown[] = [
   m3BlankColumn,
   m3EighteenLetters,
   m3EleventhRing,
+  m3EmptyBowl,
+  m3FiveRoads,
   m3FourSmallThings,
   m3FourthPost,
   m3GrowingGranary,
   m3HomeLamps,
   m3LampsByTurns,
   m3Line46,
+  m3LinnieLetter,
   m3NewYearTable,
   m3RiderNorth,
+  m3RopeCount,
   m3SaidRiverMouth,
+  m3SecondLetter,
   m3ShipThatWaits,
   m3SignGone,
   m3SingingRoad,
   m3SixteenYearsLate,
+  m3SkySlip,
+  m3StoneMeasure,
   m3TenSteps,
+  m3ThirdGuest,
   m3ThirtyOneBoats,
   m3ThirtySevenLamps,
   m3ThirtySteps,
+  m3TownBook,
   m3TwoLongPlanks,
   m3WalkingGriffin,
   m3WhatToWrite,
+  m4BehindDoor,
+  m4BootMender,
+  m4DryTheLambs,
+  m4EasySums,
+  m4EmptyRacks,
+  m4ExtraBoots,
+  m4FiveSlips,
+  m4HalfRubbing,
+  m4HalfSentence,
+  m4MonthOfWater,
+  m4MothLamp,
+  m4OneSeat,
+  m4OneSpoon,
+  m4ReadAloud,
+  m4ReadToHim,
+  m4SameWord,
+  m4ScrapedSheep,
+  m4SunnyTomorrow,
+  m4ThirtySacks,
+  m4ThreeSacks,
+  m4Thumbprints,
+  m4TwelveYears,
+  m4TwoMaps,
+  m4UnscrapedSheet,
+  m4WaitingCabinet,
+  m4WalkingBeam,
+  m4WaxSeal,
+  m4WhiteLine,
   m5AiringDay,
   m5AverageSixteen,
   m5BackOfTheSlip,
+  m5BellsGoHome,
+  m5BridgeHat,
   m5CountTogether,
   m5CrossedOutName,
   m5EightBells,
   m5FiftyFiveDays,
   m5GiveBackMyWords,
   m5HowLongDark,
+  m5IsThereWind,
   m5LeftHandSun,
   m5LooksFull,
+  m5NineWrongCopies,
   m5NotOneWrong,
+  m5OneMoreScoop,
   m5OurOwnLamp,
+  m5RedRope,
   m5SameWinter,
+  m5SeventeenSlips,
   m5Snowbound,
   m5StillHolding,
   m5ThirtySevenLamps,
   m5ThirtySeventh,
+  m5ThreeHundred,
+  m5ThreeLetters,
+  m5ThreeSpoons,
   m5UnlitHill,
+  m5WhyNotGrab,
+  m5WindowRoom,
+  m6BreadFirst,
+  m6BrokenLeg,
   m6BurnedSoup,
+  m6EightyRings,
   m6ElevenNames,
+  m6FirstFire,
   m6FoldCorner,
+  m6FortySacks,
+  m6GreatWindChart,
   m6HundredCopies,
+  m6MarketStone,
   m6NameByName,
+  m6NineDaysGrain,
+  m6NineShort,
   m6NoAnswer,
   m6NotAllowed,
   m6NotOneLess,
+  m6OneList,
+  m6OscarBridge,
+  m6OwnWalls,
+  m6QuestionDay,
   m6TenDays,
   m6ThirtyNine,
+  m6ThreeKeys,
+  m6TwoFewer,
+  m6WhoCried,
   q3AfraidOfDark,
   q3AhoyDownstream,
   q3AlwaysEast,

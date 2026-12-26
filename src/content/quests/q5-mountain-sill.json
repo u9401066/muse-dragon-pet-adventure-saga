@@ -12,7 +12,7 @@
   "giver": "達克",
   "note": "木匠薇拉替礦場蓋了五戶木屋，門檻高得天天有人絆倒。達克要罰她，她卻說五道門檻一樣高，想請你們去量一量。",
   "needs": [
-    "done:m5-count-together"
+    "done:m5-why-not-grab"
   ],
   "cast": {
     "smith": "達克",

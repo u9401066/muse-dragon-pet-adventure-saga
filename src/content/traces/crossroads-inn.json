@@ -1,13 +1,14 @@
 {
  "zone": "crossroads-inn",
  "stages": [
-  {"share": 0, "text": "雨一直下，路標又少了一支。旅人停在路口，不知道該走哪一條，只好先進旅店躲雨。", "see": ["路口的泥地上全是繞圈的腳印", "旅店門前拴著兩輛走不成的車", "馬廄的門從裡面閂著", "只有一扇窗亮著"]},
+  {"share": 0, "text": "春天的雨下下停停。旅人停在路口，看看路標，還是不太放心，只好先進旅店躲雨。", "see": ["路口的泥地上全是繞圈的腳印", "旅店門前拴著兩輛走不成的車", "馬廄的門從裡面閂著", "只有一扇窗亮著"]},
   {"share": 0.34, "text": "天晴了。客人出門以前，會先跟哈洛說自己要去哪裡，萬一走錯，才有人去找。", "see": ["旅店門口有新灑的木屑", "後門邊晾著被單", "孩子坐在欄杆上數車輪", "廚房飄出蘋果的味道"]},
   {"share": 0.67, "text": "旅店越來越熱鬧。傍晚的時候，鑰匙、杯子、鐵鎚和馬鈴，叮叮噹噹響成一片。", "see": ["路邊草地拉起一條晒枕頭的繩子", "馬從門的上半截探出頭來", "旅人圍在一起教別人唱走路的歌", "孩子趴在池邊看鴨子", "兩扇窗亮到半夜"]},
   {"share": 1, "text": "每一條路都有人來。哈洛會送客人到門口，客人走遠了，還會回過頭來跟他揮手。", "see": ["每一扇窗都亮著，三角形的那一扇也亮著", "路口停著五輛車，沒有一輛走錯", "門口的帽子掛了整整一排", "孩子站在路標底下，搶著告訴別人怎麼走", "天黑以後，遠遠就聽得見笑聲"]}
  ],
  "traces": [
   {"id": "tr-going-tags", "from": "done:ch-g3-missing-sign", "kind": "prop", "sprite": "detail-boat-tag", "name": "鑰匙底下的木片", "at": [6, 2], "size": [1, 1], "room": "inn-hall", "on": "hall-keys", "talk": ["每把鑰匙底下都掛著一塊小木片，寫著客人要去的地方。要是很久沒有消息，哈洛就知道該去哪裡找他。", "有一塊寫著「還沒想好」，字比誰都大。"], "art": null},
+  {"id": "tr-wade-line", "from": "done:m3-five-roads", "kind": "prop", "sprite": "detail-notice-new", "name": "地圖旁邊的紙條", "at": [6, 2], "size": [1, 1], "room": "inn-hall", "on": "hall-keys", "talk": ["掛鑰匙的牆上也掛著羅德畫的舊地圖。韋德走以前，在旁邊貼了一張紙條：「本圖三百九十三年畫，最多用十年。請問：什麼時候換新的？」", "底下留了一大塊空白，等人回答。"], "art": null},
   {"id": "tr-boss-bowl", "from": "done:m3-sign-gone", "ending": "harold-own-words", "kind": "prop", "sprite": "detail-soup-table", "name": "老闆的那碗湯", "at": [5, 5], "size": [1, 1], "room": "inn-hall", "on": "hall-counter", "talk": ["哈洛忙起來就忘記吃飯，所以佩拉先盛一碗給他。碗底壓著紙條：「老闆先吃。說的就是你！　佩拉」"], "art": "warm-bowl：一個冒煙的木碗，碗底壓著一張摺起的字條（1×1 格）"},
   {"id": "tr-turned-cup", "from": "done:m3-sign-gone", "ending": "cup-on-table", "kind": "prop", "sprite": "detail-vote-jar", "name": "翻得過來的杯子", "at": [5, 5], "size": [1, 1], "room": "inn-hall", "on": "hall-counter", "talk": ["杯子旁邊有一張哈洛寫的紙條：「心裡難過，又不知道怎麼說，就把杯子翻過來。我看見了，就過去陪你坐。」", "今天還沒有人翻杯子。哈洛還是先把旁邊的椅子拉開，要是有人需要，隨時可以坐。"], "art": null},
   {"id": "tr-ribbon-way", "from": "done:m3-singing-road", "ending": "road-ribbons", "kind": "prop", "sprite": "detail-relay-ropes", "name": "綁紅布條的石頭羊", "at": [16, 15], "size": [1, 1], "on": "m3sing-sheep", "talk": ["這塊石頭長得像一隻羊，角上綁著紅布條，意思是要在這裡轉彎。跟著一條一條的紅布條走，就不會迷路。"], "art": null},
@@ -17,8 +18,12 @@
   {"id": "tr-board-blank", "from": "done:m3-what-to-write", "ending": "board-left-blank", "kind": "prop", "sprite": "detail-relay-roster", "name": "等人來寫的小牌", "at": [11, 10], "size": [1, 1], "on": "post", "talk": ["第六條路去哪裡，現在還沒有人知道，所以小牌先空著。旁邊綁著一截炭筆，等知道的人來寫。", "經過的人都會停下來，摸摸小牌，想一想自己知不知道。小牌的邊邊都被摸得發亮了。"], "art": null},
   {"id": "tr-board-river", "from": "done:m3-what-to-write", "ending": "board-with-river", "kind": "prop", "sprite": "detail-relay-roster", "name": "畫著河的小牌", "at": [11, 10], "size": [1, 1], "on": "post", "talk": ["大家只知道那條路通到一條河，就在小牌上畫了一條彎彎的河。剛下過雨，水珠流下來，看起來好像真的河水。"], "art": null},
   {"id": "tr-board-someone", "from": "done:m3-what-to-write", "ending": "someone-lives-there", "kind": "prop", "sprite": "detail-relay-roster", "name": "有人住的小牌", "at": [11, 10], "size": [1, 1], "on": "post", "talk": ["小牌上寫著：「有人住在那裡。」有個孩子經過，朝東南邊揮揮手，跟住在那裡的人打招呼。"], "art": null},
+  {"id": "tr-sixth-lamp", "from": "done:m3-second-letter", "kind": "prop", "sprite": "detail-hanging-lamp", "name": "第六支路標的燈", "at": [11, 10], "size": [1, 1], "on": "post", "talk": ["第六支路標底下掛著一盞燈，天一黑就點亮，光照著東南邊的草地。", "燈下面有一塊小木片，是哈洛寫的：「還沒回來的那一位，湯在爐子上。」"], "art": null},
+  {"id": "tr-green-cape", "from": "done:m3-third-guest", "kind": "prop", "sprite": "detail-river-cloth", "name": "門邊的深綠色斗篷", "at": [4, 5], "size": [1, 1], "on": "inn", "talk": ["旅店大門旁邊掛著一件深綠色的斗篷，領口的兩顆木釦子縫得很牢。", "旁邊的小木片上寫著：「等一位客人回來拿。冷的人可以先借穿，記得還。」"], "art": "green-cape：牆上的木釘掛著一件深綠色斗篷，領口兩顆木釦子（1×1 格）"},
+  {"id": "tr-road-board", "from": "done:m3-what-to-write", "kind": "prop", "sprite": "detail-relay-roster", "name": "大家寫的路況板", "at": [5, 5], "size": [1, 1], "room": "inn-hall", "on": "hall-counter", "talk": ["木板上寫著：「你走了哪一條路？路上怎麼樣？」底下已經寫了好多行，有的字很漂亮，有的像蚯蚓。", "最下面一行是：「第六條路，沒有走到底。湯好喝。　班諾」"], "art": null},
   {"id": "tr-lamp-rest", "from": "done:q3-afraid-of-dark", "kind": "prop", "sprite": "lamp", "name": "放燈的木架", "at": [21, 11], "size": [1, 1], "talk": ["草地上住著螢火蟲，牠們怕燈光。大家先把燈熄掉，掛在這個木架上，才走進去看。"], "art": "lamp-rest：木牌（空白）下面一排木釘，掛著三盞熄掉的提燈（1×1 格）"},
   {"id": "tr-ready-knife", "from": "done:q3-always-east", "kind": "prop", "sprite": "detail-sill-toolbox", "name": "備好的刻刀", "at": [9, 2], "size": [1, 1], "room": "inn-hall", "on": "hall-shelf", "talk": ["班諾忘了家鄉叫什麼名字。他準備好刻刀和黑漆，哪一天想起來，就要馬上刻在路標上。"], "art": null},
+  {"id": "tr-ricejar-note", "from": "done:m3-linnie-letter", "kind": "prop", "sprite": "detail-notice-new", "name": "櫥櫃上的紙條", "at": [9, 2], "size": [1, 1], "room": "inn-hall", "on": "hall-shelf", "talk": ["佩拉在櫥櫃上貼了一張紙條：「米缸底下沒有餅。」", "紙條底下多了一個小小的爪印，旁邊寫著：「我看過了，真的沒有。」"], "art": null},
   {"id": "tr-white-sheet", "from": "done:q3-downstream-window", "kind": "prop", "sprite": "detail-river-cloth", "name": "不收的白被單", "at": [5, 2], "size": [1, 1], "on": "window-line", "talk": ["珮娜說這一條白被單不要收。遠遠看見它，走累的人就知道，這裡有乾的被子可以睡。"], "art": "white-sheet：兩根木樁一條繩，只掛一條大白被單，被風鼓起來（1×1 格）"},
   {"id": "tr-ducks", "from": "done:q3-duck-strike", "kind": "prop", "sprite": "detail-duck-tubs", "name": "不上岸的鴨子", "at": [4, 19], "size": [1, 1], "talk": ["旅店以前把喝剩的湯倒進池塘，水變得油油的，鴨子都不肯下水。現在水乾淨了，牠們玩得好開心，拿餅也叫不上岸。"], "art": "ducks-afloat：水面上五隻鴨子排成一列，領頭那隻把頭轉開（1×1 格）"},
   {"id": "tr-horse-duty", "from": "done:q3-first-errand", "ending": "say-the-place", "kind": "prop", "sprite": "detail-harbor-sign", "name": "今日信使", "at": [12, 10], "size": [1, 1], "talk": ["「今日信使：馬和龍。」", "老信使每天站在牌子前面，跟馬說一個地名，馬就知道要把信送到哪裡。"], "art": null},

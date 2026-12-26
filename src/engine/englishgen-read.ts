@@ -5,7 +5,7 @@ import type { Draft, Make, Rng } from './mathgen-core.ts';
 
 /** 英文、中文 */
 type Pair = readonly [string, string];
-const pairs = (text: string): Pair[] => text.split(',').map((s) => s.trim().split('=') as [string, string]);
+export const pairs = (text: string): Pair[] => text.split(',').map((s) => s.trim().split('=') as [string, string]);
 
 // ── 招牌與標示 ─────────────────────────────
 
@@ -53,7 +53,7 @@ interface Text {
 }
 /** 拆成一句一句；開頭的稱呼不算 */
 const sentences = (en: string): string[] => en.replace(/^[\w ]+,\n/, '').replace(/\n/g, ' ').match(/(?:"[^"]*"|[^".!?])+[.!?]?/g)!.map((s) => s.trim());
-function reading(list: readonly Text[], called: string): Makes {
+export function reading(list: readonly Text[], called: string): Makes {
   const open = (r: Rng) => {
     const t = r.of(list), pool = [...t.a, ...(t.b ?? []).filter((x) => !t.a.some((y) => y[0] === x[0]))], a = r.of(t.a), b = other(r, (t.b ?? t.a).filter((x) => x[0] !== a[0])), c = t.c ? r.of(t.c) : (['', ''] as const);
     const put = (text: string, i: 0 | 1, x: Pair = a, y: Pair = b) => text.replaceAll('{a}', x[i]).replaceAll('{b}', y[i]).replaceAll('{c}', c[i]);

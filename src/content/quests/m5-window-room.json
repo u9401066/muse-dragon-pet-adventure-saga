@@ -1,0 +1,734 @@
+{
+  "questId": "m5-window-room",
+  "title": "書塔有窗的房間",
+  "curriculum": [
+    "綜 Ac-III-1",
+    "英 Ac-III-4",
+    "國 Ab-III-6"
+  ],
+  "grade": 5,
+  "thread": "main",
+  "act": 11,
+  "status": "published",
+  "zone": "sealed-library",
+  "giver": "賽勒斯",
+  "note": "賽勒斯請你吃早餐，問你要不要搬去書塔住。你念，他寫，兩個人一起抄一本沒有錯的書。",
+  "needs": [
+    "done:m5-nine-wrong-copies"
+  ],
+  "cast": {
+    "cyrus": "賽勒斯",
+    "apprentice": "諾拉",
+    "ansel": "安瑟",
+    "finn": "芬恩"
+  },
+  "beats": [
+    {
+      "object": "great-desk",
+      "at": "a01",
+      "until": "b01",
+      "objective": "賽勒斯在大廳的書桌上擺了早餐，請你過去坐"
+    },
+    {
+      "object": "nora",
+      "at": "b01",
+      "until": "c01",
+      "objective": "到抄寫室找諾拉。她一直低著頭，在削一支很尖的筆"
+    },
+    {
+      "object": "shelf-b",
+      "at": "c01",
+      "until": "d01",
+      "objective": "大廳的歌謠櫃前面，有人笑得把貨架都撞倒了。去看看"
+    },
+    {
+      "object": "wall-slab",
+      "at": "d01",
+      "until": "e01",
+      "objective": "下雨了。到書庫外牆的石板旁邊，看看今天是誰看門"
+    },
+    {
+      "object": "door-stone",
+      "at": "e01",
+      "objective": "天晴了，要往海邊出發。到大門前面跟大家說再見"
+    }
+  ],
+  "adds": [
+    {
+      "id": "wall-slab",
+      "kind": "clue",
+      "sprite": "sign",
+      "name": "外牆的石板",
+      "at": [
+        5,
+        6
+      ],
+      "talk": [
+        "石板上刻著三行字：「字去一，意去千里。非字自去也，人倦，則目先言之。故抄畢，先數其本，後數其抄。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "wall-slab",
+      "talk": [
+        "第三行底下，有一行用筆寫的字：「不」字很輕，最容易掉。請找一個人，念給你聽。",
+        "旁邊有一個很大的墨圈，圈到了牆角。貓最喜歡躺在那裡。"
+      ]
+    },
+    {
+      "object": "nora",
+      "talk": [
+        "老師的筆，我還不太會用。凹下去的地方，我的手指放不滿。",
+        "今天圈了兩個錯，一個是柏恩老師的，一個是我自己的。"
+      ]
+    },
+    {
+      "object": "cyrus-stays",
+      "talk": [
+        "下雨天，我在門口。不下雨的時候，我也常常在門口。",
+        "那個房間的窗子，我寫信回去，請他們打開了。"
+      ]
+    },
+    {
+      "object": "shelf-b",
+      "talk": [
+        "拓片放在最上面一格，新的目錄卡寫著：「有人在喊話，後半不見了。」好多人來看過，每個人都忍不住小聲喊一遍。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "星期天早上，大廳的書桌上鋪了一塊白桌布，擺著麵包、蛋、一碟蜂蜜，還有一大杯牛奶。賽勒斯坐在旁邊，替你把椅子拉開。他難得沒有在寫字，手上拿著一把奶油刀。",
+      "en": "There is breakfast on the big desk. Cyrus has bread, eggs, and milk for you.",
+      "listen": "breakfast",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "補頁人，請坐。先吃，吃飽了，我有一件事想請教你。",
+      "en": "Please sit down. Eat first. Then I want to ask you something.",
+      "listen": "first",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "諾拉坐在你對面，也有一份。幼龍的那一份放在地上，牠三口就吃完了，開始看你的。賽勒斯等你把最後一口麵包吞下去，才搬出一本很厚的書，翻到中間，用一張紙墊著，推過來。",
+      "en": "Nora has breakfast, too. Then Cyrus opens a very thick book for you.",
+      "listen": "thick",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "十二頁，一個字也沒有錯",
+      "text": "「這個字，」賽勒斯指著一行的中間，「你幫我念。」\n\n那裡是一塊淡淡的白。你把臉湊近，等了一下，字就從紙底下慢慢浮上來。「麥。」你說。\n\n「麥。」他寫下來。那一筆又直又穩，寫完，正好填滿空著的那一格，好像本來就在那裡。\n\n「下一個。」\n\n「十七。」\n\n「十七。」他寫，「下一個。」\n\n你們就這樣一直往下。你念，他寫。他不會催你，也不會問你怎麼看得見。你念慢了，他就把筆停在紙上面一點點的地方等著，墨一滴也沒有落下來。你念快了，他也跟得上。有一次你把「斗」念成「升」，他沒有寫，只說：「請你再看一次。」你再看一次，果然是「斗」。\n\n一頁。兩頁。五頁。\n\n寫到第七頁，有一個人名，你念出來的時候笑了，因為那個人叫「小豆」，跟歐洛家的一隻羊一樣。賽勒斯也笑了一下，很快，可是你看見了。他說：「同名的人很多，所以要寫他住在哪裡。」\n\n太陽從書桌的這一頭走到那一頭。諾拉在旁邊替你們翻頁，後來連翻頁的聲音都跟你們的一樣快。你從來沒有這樣做過一件事，好像兩隻手長在同一個人身上。\n\n「十二頁。」賽勒斯把筆放下，從頭到尾看了一遍，又數了一遍，「連標點也沒有錯。」他抬起頭看你，「我抄了五十年，沒有遇過一個早上，像今天這樣。」\n\n你的臉很熱。這種熱，去年冬天你也有過一次。\n\n「書塔有一個房間，」他說，「有窗。早上太陽會照到桌子上。最好的筆，最好的紙，都在那裡。你來住，好不好？你念，我寫。我們兩個人，從第一本開始，抄一本沒有錯的書。」\n\n他說得很慢，一句一句，都是真的。\n\n「那別的人呢？」你問，「他們也會想抄。」\n\n「他們歇著就好，夜裡好好睡覺。」賽勒斯說，「手痠的事，怕錯的事，都交給我。我們抄好了，送到他們門口。」\n\n「要是有人覺得哪裡怪怪的，要跟誰說？」\n\n「我們抄的，」他想了一下，「不會怪。」\n\n他這樣說的時候，一點也沒有得意，好像只是答應要替大家把很重的東西提回家。\n\n「以後就不會有人喝到酸的藥，不會有人把藥布敷得太燙，也不會再有人，」他停了一下，「漏一個字。」\n\n你想，他說的都對。你想到那個有窗的房間，桌子上有太陽。你想到你簽了名、卻沒有看出來的那張紙。要是每一張都是你念、他寫，就不會有那一張了。\n\n「好……」你的嘴巴已經張開了。\n\n咚。\n\n有人在桌子底下踢了你的椅子。踢得很準，椅子跳起來，你手上的牛奶也跳起來，嘩啦一聲，全灑在那本書上。\n\n十二頁，白花花的一片。\n\n沒有人敢動。你看見諾拉的臉，比牛奶還白。\n\n賽勒斯看著那一灘牛奶，看了好一會兒。他沒有生氣。他拿起白桌布的一角，輕輕按在紙上，按一下，換一個乾的地方，再按一下。吸乾了，他把那一頁拿起來對著窗子看，字還在，只是邊上留下一圈淡淡的痕跡。\n\n「不要緊。」他說，又把筆拿起來，「下一行。」",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "……不是我踢的。椅子太舊了，它自己會動。",
+      "en": "I did not kick it. The chair is old. It moves by itself.",
+      "listen": "kick",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "貝絲跑來擦地板，聽見這句話，馬上去寫了一張告示，貼在椅背上：「此椅不會動。」諾拉的臉慢慢變紅，一直紅到脖子。賽勒斯也看見那張告示了，他假裝沒有看見。",
+      "en": "Bess puts a sign on the chair. \"This chair does not move.\" Nora's face turns red.",
+      "listen": "move",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你把那句「好」吞了回去，說你想先問一個人。賽勒斯問，要問誰。你想了想，說：「問抄書的人。」他看著你，好像要說什麼，後來只把那一頁轉過來，請你自己讀一讀。",
+      "en": "\"I want to ask someone first,\" you say. \"Someone who copies books.\"",
+      "listen": "someone",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "賽勒斯那本書的一頁",
+      "text": "（這一頁有五格是你今天早上念出來，他補上去的。邊上有一圈牛奶的痕跡。）\n\n【四百一十二年】\n\n九月三日　長明城東街，賣燈油的霍金，娶了北街的薇拉。\n九月二十日　七井村，收麥十七斗。村長記。\n十月十一日　雷痕崖，新鐘一口，試敲三下。大家都說好聽。\n十一月二日　初雪。學徒庭的水缸結冰，孩子們遲到一刻鐘。\n十二月一日　雪大。北門湯鋪，一天賣出兩百碗。\n十二月三十日　雪大。都城各門，夜裡點燈。\n\n【四百一十三年】\n\n五月六日　晴。書塔送出舊書四車，往封印書庫。\n五月二十日　七井村，種豆。村長記。\n六月一日　長明城東街，霍金和薇拉，生了一個女兒，取名小燈。\n\n（每一行都有日子，有地方，也有名字。墨色一樣黑，字和字的距離一樣寬。整頁沒有塗改，沒有一個錯字。）",
+      "questions": [
+        {
+          "id": "m5-window-room-p01-1",
+          "level": "retrieve",
+          "prompt": "四百一十二年九月，七井村收了多少麥子？",
+          "choices": [
+            "七斗",
+            "十七斗",
+            "十七升",
+            "兩百碗"
+          ],
+          "answer": 1,
+          "explanation": "九月二十日那一行寫：「七井村，收麥十七斗。」這個「十七」是你早上念出來的其中一格。"
+        },
+        {
+          "id": "m5-window-room-p01-2",
+          "level": "infer",
+          "prompt": "賽勒斯說這一頁「一個字也沒有錯」。這句話對嗎？",
+          "choices": [
+            "不對，因為有幾行的墨色特別淡",
+            "不對，因為霍金和薇拉的名字寫反了",
+            "對，而且那年每一個月的事都寫到了",
+            "寫出來的字都對，可是有幾個月沒有寫"
+          ],
+          "answer": 3,
+          "explanation": "四百一十二年寫到十二月三十日，下一行就是四百一十三年五月六日。中間的一月到四月，一行也沒有。寫出來的都對，沒寫的看不出來。"
+        },
+        {
+          "id": "m5-window-room-p01-3",
+          "level": "evaluate",
+          "prompt": "想知道這一頁漏了什麼，下面哪一個辦法最有用？",
+          "choices": [
+            "用尺量一量，每個字是不是一樣大",
+            "請寫得最漂亮的人，再重新抄一遍",
+            "看第一遍寫了什麼，看第二遍什麼沒有寫",
+            "把句子換成比較客氣的說法，再念一次"
+          ],
+          "answer": 2,
+          "explanation": "看第一遍，寫出來的每一行都對。看第二遍，問自己什麼沒有寫，就會看見中間少了四個月。字大不大、漂不漂亮、客不客氣，都看不出漏了什麼。"
+        }
+      ],
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "剛才那一行，我寫過了嗎？",
+      "en": "That line just now. Did I write it already?",
+      "listen": "already",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你愣了一下。那一行，墨都已經乾了。「寫過了。」你說。他點點頭，用手指摸了摸那一行，說：「是，寫過了。」他的手指很瘦，指節腫起來，筆放下以後，還是彎著握筆的樣子。",
+      "en": "\"Yes, you did,\" you say. The ink is dry. His hand looks very old.",
+      "listen": "dry",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你在抄寫室找到諾拉。她正在削一支本來就很尖的筆，削得地上都是屑。你還沒有開口，她先說了：「是我踢的。」她沒有抬頭，「你剛剛的臉，跟去年一樣。」",
+      "en": "Nora is in the writing room. \"I kicked your chair,\" she says.",
+      "listen": "kicked",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你知道她說的是哪一次。去年有人稱讚你認字又快又準，你就把她的拓片拿給他看了。那個人，就是今天早上替你拉椅子的人。你站在門口，不知道該生氣，還是該說謝謝。",
+      "en": "Last year, someone said nice things to you, and you forgot to ask her.",
+      "listen": "forgot",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "老師說的都對，我想不出哪一句是錯的。可是你要是去了，以後他就只問你一個人了。",
+      "en": "I can't find anything wrong. But if you go, he will only ask you.",
+      "listen": "only",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "你坐在她旁邊，把地上的筆屑撿起來。你還想再聽聽別人怎麼說。你去問……",
+      "options": [
+        {
+          "text": "安瑟。他坐過那個人的旁邊。",
+          "next": "b04",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-ansel"
+            }
+          ]
+        },
+        {
+          "text": "貝絲。書塔的事，她聽來的最多。",
+          "next": "b05",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-bess"
+            }
+          ]
+        },
+        {
+          "text": "芙莉。她在那裡當過學徒。",
+          "next": "b06",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-flory"
+            }
+          ]
+        }
+      ]
+    },
+    "b04": {
+      "type": "narration",
+      "text": "「那本沒有錯的書，他年輕的時候就想抄了。」安瑟說，「我問他，抄好了要給誰看？他說，抄好再說。」他想了想，「我抄過最好的一本，錯了三個地方，有人寫信來告訴我。」",
+      "en": "\"My best book had three mistakes,\" says Ansel. \"People wrote to tell me.\"",
+      "listen": "best",
+      "next": "c01"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "「那個有窗的房間啊，」貝絲說，「送信的人跟我講過，桌上的筆，天天有人削好。可是他送信好幾年，沒有看過有人坐在那裡。」你問她，筆是給誰用的。她搖搖頭：「我也問過。沒有人回答我。」",
+      "en": "\"The pens in that room are always ready,\" says Bess. \"But nobody sits there.\"",
+      "listen": "ready",
+      "next": "c01"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "芙莉把針插回袖子上。「那裡很安靜。」她說，「安靜到你說什麼，自己都覺得太大聲。我離開以後，過了好久，才敢在別人面前笑。」她怕你誤會，又趕快說，「老師沒有罵過我。一次也沒有。」",
+      "en": "\"It is very quiet there,\" says Flory. \"I was afraid to laugh.\"",
+      "listen": "laugh",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你還沒有想好，就聽見大廳裡有人笑，笑得很大聲，接著是一堆東西倒下來的聲音。你們跑過去看。芬恩坐在歌謠櫃前面的地上，旁邊倒了一整架他剛送來的平底鍋，手裡舉著一張大紙。",
+      "en": "Something falls in the hall. Finn is on the floor, and he is laughing.",
+      "listen": "laughing",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "那是一張從箱底翻出來的拓片。拓片就是把紙蓋在石頭上，用墨輕輕拍出來的字。紙上有八個很大的海語字母：LONG LIVE。旁邊夾著一張目錄卡，寫著：「住很久（房屋告示）。」",
+      "en": "It is a rubbing from an old stone. It says, \"LONG LIVE.\"",
+      "listen": "stone",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "Live 是「住」沒有錯，可是這裡不是！這是有人在喊！",
+      "en": "\"Live\" can mean \"stay in a house.\" But not here! Somebody is shouting!",
+      "listen": "shouting",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "他舉高兩隻手，對著屋頂大喊：“LONG LIVE！” 樓上抖下一陣灰。他說，海上的人過節都這樣喊，意思是要活很久很久，要一直都在。後面還有字，要大家一起接下去。",
+      "en": "Finn raises his hands and shouts, \"LONG LIVE!\" It means \"always be with us!\"",
+      "listen": "raises",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是後面沒有了。喊到一半，人就跑掉了嗎？",
+      "en": "But there is nothing after it. Did they stop in the middle?",
+      "listen": "middle",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你拿出你的小本子。這幾年在路上，你抄過幾塊舊石頭上的字，每一塊都缺了一些，你一直不知道那是什麼。你把本子攤在拓片旁邊，諾拉拿出紙來，照每一塊留下的位置描好。",
+      "en": "You have some words from other old stones. Nora puts them all together.",
+      "listen": "together",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "五塊石頭和一張目錄卡",
+      "text": "諾拉整理。石頭上看不清楚的地方，用短線代替。\n\n【你的小本子】\n\n三燈港，燈柱的底座　　L O N G　L – – –\n岔路口外，里程石背面　L O N G　L I – –\n七井礦場，第一口井　　– – N G　L I V –\n舊渡口，最上面一階　　L O N G　L – V E\n\n【書庫的拓片】\n\n不知道是哪裡的石頭　　L O N G　L I V E\n後面的石頭是平的，沒有字，不是紙破掉。\n\n【大家從前怎麼說】\n\n三燈港的孩子說，是「很長的燈」。\n岔路口的人說，是「路還很長」。\n礦場的人說，是一個叫 N. G. Liv 的石匠，每年還敬他一杯。\n舊渡口的孩子說，是「很長的愛」。\n書庫的目錄說，是「住很久」。\n\n【目錄卡，舊的】\n\n第三百零六號。拓片一張。住很久（房屋告示）。\n核對無誤。\n\n【安瑟說的】\n\n這張卡我抄過。目錄每年重抄一次，我抄了二十年，就抄了二十次「住很久」。我從來沒有想過，誰會在石頭上刻自己要住很久。",
+      "glossary": [
+        {
+          "word": "拓片",
+          "meaning": "把紙蓋在石頭上，用墨拍出來的字"
+        },
+        {
+          "word": "核對無誤",
+          "meaning": "檢查過，沒有錯"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-window-room-p02-1",
+          "level": "retrieve",
+          "prompt": "哪一塊石頭，前面的字母不見了？",
+          "choices": [
+            "七井礦場的第一口井",
+            "舊渡口的最上面一階",
+            "三燈港燈柱的底座",
+            "岔路口外的里程石"
+          ],
+          "answer": 0,
+          "explanation": "礦場那一塊寫的是「– – N G　L I V –」，最前面的兩個字母看不見。"
+        },
+        {
+          "id": "m5-window-room-p02-2",
+          "level": "infer",
+          "prompt": "沒有拓片以前，只用小本子裡的四塊，拼得出完整的字嗎？",
+          "choices": [
+            "拼不出來，因為每一塊都缺了字母",
+            "拼不出來，因為四塊的字都不一樣",
+            "拼得出來，這塊缺的，那塊剛好還在",
+            "拼得出來，因為有一塊什麼都沒有缺"
+          ],
+          "answer": 2,
+          "explanation": "里程石有 L O N G L I，舊渡口最後兩個字母是 V E。把四塊疊起來，每一個位置都至少有一塊看得見。"
+        },
+        {
+          "id": "m5-window-room-p02-3",
+          "level": "interpret",
+          "prompt": "每個地方的人說法都不一樣，這是因為……",
+          "choices": [
+            "每一塊石頭本來就刻著不一樣的字",
+            "大家都在開玩笑，沒有人認真想過",
+            "石頭是同一個人刻的，他常常刻錯",
+            "每個人都用自己手上有的那一半去猜"
+          ],
+          "answer": 3,
+          "explanation": "港口有燈，就想到燈；路口有路，就想到路。大家只看得到自己那一塊，缺的地方就用身邊的東西補上去。"
+        },
+        {
+          "id": "m5-window-room-p02-4",
+          "level": "evaluate",
+          "prompt": "「住很久」這張卡，為什麼錯了這麼多年，沒有人發現？",
+          "choices": [
+            "因為拓片一直鎖在櫃子裡，從來沒有人抄過卡",
+            "因為每年照著舊卡抄，沒有人回頭看拓片",
+            "因為安瑟的手會發抖，把字抄錯了二十次",
+            "因為海語的字母，從前沒有人認得"
+          ],
+          "answer": 1,
+          "explanation": "安瑟說目錄每年重抄一次，他抄了二十次，每一次都跟舊卡一樣，所以「核對無誤」。可是舊卡本身就錯了，要拿拓片來對才知道。"
+        }
+      ],
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "ansel",
+      "text": "二十年，核對無誤。……我們都是拿舊的卡，去對新的卡。",
+      "en": "For twenty years, we only checked the new card with the old card.",
+      "listen": "card",
+      "next": "ch02"
+    },
+    "ch02": {
+      "type": "choice",
+      "prompt": "諾拉拿出一張空白的目錄卡，請你幫她想，該怎麼寫。你說……",
+      "options": [
+        {
+          "text": "「有人在喊話，後半不見了。」知道多少，就寫多少。",
+          "next": "c08",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "card-half-missing"
+            }
+          ]
+        },
+        {
+          "text": "先寫「住很久」，旁邊加一行「有人說是在喊話」。",
+          "next": "c09",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "card-both"
+            }
+          ]
+        },
+        {
+          "text": "替它把後半補上去，這樣才完整。",
+          "next": "c10",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "card-fill"
+            }
+          ]
+        }
+      ]
+    },
+    "c08": {
+      "type": "narration",
+      "text": "諾拉寫好，念了一遍，又在底下加了一行：「知道後半的人，請告訴我們。」安瑟點點頭，說他抄了二十年的卡，第一次看見卡片會問人問題。",
+      "en": "\"Someone is shouting. The second half is lost.\" Nora writes it down.",
+      "listen": "lost",
+      "next": "c11"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "諾拉寫了，看了看，又把「住很久」三個字用括號圈起來，寫上：「舊卡這樣說，抄了二十年。」她說，錯的也要留著，不然以後的人不知道大家為什麼會這樣想。",
+      "en": "Nora keeps the old words, too. \"People should know what we thought before.\"",
+      "listen": "keeps",
+      "next": "c11"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "大家都想幫忙補。漢娜說後面是「派」，貝絲說是「書庫」，幼龍說一定是「麵包」。諾拉每一個都寫在廢紙上，寫了十一個，沒有一個知道對不對。最後她在卡片上寫：「後半不見了。」",
+      "en": "Everybody has an idea. Pie? Library? Bread? Nobody knows. So Nora writes, \"Lost.\"",
+      "listen": "idea",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "卡片後面要簽兩個名字。諾拉簽了，安瑟也簽了，後面還畫了一片葉子。芬恩把平底鍋一個一個撿起來。（我借了一個，在鍋底刻了 LONG LIVE BREAD。刻完翻過來看，全部都是反的。）",
+      "en": "Nora and Ansel sign the new card. Finn picks up his pans.",
+      "listen": "sign",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "過了兩天，下起大雨。沒有人來。早上，貝絲打開大門，看見臺階上坐著一個人，披著油布，袍角全溼了，手上拿著看門簿。今天那一格寫著：「下雨天，賽勒斯。」",
+      "en": "It rains hard. Someone is on the steps. Today is Cyrus's day.",
+      "listen": "rains",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "他真的在門口坐了一整天。中午，看門簿上多了一行：「無人來，甚好。」貝絲經過，拿起筆，在後面接著寫：「您來了，所以不算沒有人。」他看了，把簿子拿遠一點，又看了一次。",
+      "en": "\"Nobody came. Very good,\" he writes. Bess adds, \"You came. So somebody came.\"",
+      "listen": "somebody",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "用了四十年的筆",
+      "text": "傍晚，雨還在下。賽勒斯走進大廳，把油布掛好，叫諾拉過來。諾拉以為是牛奶的事，走過去的時候，連要怎麼道歉都想好了。\n\n他從腰帶上解下那支鵝毛筆，放在她面前的桌上。\n\n大家都認得那支筆。羽毛換過好多次了，筆桿一直是同一支，骨頭做的，黃黃的，中間凹下去一塊，剛好是一根手指的形狀。他用了四十年。上次在抄寫室，他說誰找得到一個錯字，就把筆送給誰，那時候，諾拉連碰都不敢碰。\n\n「老師，三百二十六張，我沒有找到錯字。」諾拉說。\n\n「我知道。」賽勒斯說，「你們找到別的。」\n\n他把筆轉了一個方向，讓筆桿朝著她。\n\n「以後，」他說，「有錯，請圈出來。」\n\n「誰的錯？」\n\n「誰的都可以。」他停了一下，「我的也可以。」\n\n諾拉把手在袍子上擦了又擦，才把筆拿起來。她的手指比較細，放不滿那個凹下去的地方。她握著它，站在那裡，好久都沒有動。\n\n後來，她走到大門外面。\n\n雨小了一點，屋簷的石像把水吐得遠遠的。書庫的外牆上，嵌著那塊石板，三行字，是老師十五年前請人刻的。每一個學徒第一天來，都要站在這裡背一遍。諾拉也背過，背到第三行，肚子叫了起來，她記得很清楚。\n\n她把石板看了一遍，又看了一遍。她拿起筆，沾了墨，圈了第一個圈。\n\n她太緊張了。那個圈越畫越大，畫過「字去一」，畫過石板的邊，把蹲在旁邊躲雨的灰貓也圈了進去。貓低頭看看自己肚子上的墨，沒有走。\n\n「這裡，」諾拉的聲音抖抖的，「這裡沒有錯。可是，不夠。它叫大家抄完要數兩次，沒有說，有一個字特別容易掉。」\n\n她在第三行底下，自己寫了一行。\n\n「不」字很輕，最容易掉。請找一個人，念給你聽。\n\n最後一筆寫完，雨水沿著石板流下來，流過那三行刻的字，又流過她寫的字。墨沒有散。那是她自己照修好的方子調的，試了六次才成功。\n\n她不敢回頭。\n\n賽勒斯站在她後面，雨水從屋簷滴在他的肩膀上，他也沒有躲。他把那一行看完了。有一個字，他看了特別久。\n\n「這樣很好。」他說。\n\n聲音很小，小到只有幼龍聽見。牠後來告訴你們，牠很確定，他說了兩次。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "多謝您，老師。",
+      "en": "Thank you, teacher.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "「多謝」是林子裡的人說謝謝的話，諾拉在書塔的時候從來不敢這樣說。賽勒斯聽了，愣了一下，說：「不必。」說完自己也停住了。他把手伸到腰帶上，摸到一個空空的地方，又把手放下來。",
+      "en": "His pen is gone now. He touches the empty place on his belt.",
+      "listen": "touches",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "補頁人，那間房間，你想好了沒有？……快一點比較好，來不及了。",
+      "en": "Have you decided about the room? Please be quick. There isn't much time.",
+      "listen": "quick",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "什麼事來不及了？",
+      "en": "Not much time for what?",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "賽勒斯看了看幼龍，又看了看外面。「天快黑了。」他說，「我是說，天快黑了，要點燈了。」你抬頭看，天還亮著，雲都散開了，樹葉上每一滴水都在發光。",
+      "en": "\"It is getting dark,\" he says. But the sky is still bright.",
+      "listen": "bright",
+      "next": "ch03"
+    },
+    "ch03": {
+      "type": "choice",
+      "prompt": "他等著你回答。你已經想了好多天，現在你說……",
+      "options": [
+        {
+          "text": "「我這一年，還有別的地方要去。有人等著我們。」",
+          "next": "d08",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "other-places-first"
+            }
+          ]
+        },
+        {
+          "text": "「我很想去。可是我怕我去了，就不會再問別人了。」",
+          "next": "d09",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "said-i-wanted"
+            }
+          ]
+        }
+      ]
+    },
+    "d08": {
+      "type": "narration",
+      "text": "他問是哪裡。你說，海邊有一個船長，十六年沒有還書；更東邊還有人寫過十七張紙，請人去看。他聽到十七張，手指在膝蓋上動了一下。「那是該去。」他說，「我等。那間房間，窗子我會開著。」",
+      "en": "\"Some people are waiting for us,\" you say. \"Then go,\" he says. \"I will wait.\"",
+      "listen": "wait",
+      "next": "e01"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "你說完，覺得自己把一件很重的東西放在他手上。他沒有生氣，也沒有說你錯。「我從前，」他慢慢地說，「也很會問人的。」過了一會兒，他說：「我等。那間房間，窗子我會開著。」",
+      "en": "\"I want to go,\" you say. \"But I must ask other people, too.\" He says he will wait.",
+      "listen": "other",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "那天晚上，你覺得自己做錯了一件事，又覺得沒有。你把這兩句都寫在小本子裡，中間畫了一條線。諾拉說，有些頁就是要先空著。過了兩天，路乾了，要出發了。",
+      "en": "You feel bad, and you feel right. Two days later, it is time to go.",
+      "listen": "time",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "諾拉新抄了一份急信，墨是照修好的方子調的，不會褪色。她數了兩遍，請你也數兩遍：九個字。兩個人都簽了名。她拿出三塊油布，一塊一塊包上去，說海邊風大，還會下雨。",
+      "en": "Nora made a new copy of the letter. You both count it. Nine words.",
+      "listen": "letter",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "諾拉怕急信抄本溼掉，也怕路上弄丟。請你照她說的，排好怎麼收。",
+      "items": [
+        "先數一遍字，再請另一個人數一遍",
+        "兩個人都在抄本後面簽名",
+        "等墨完全乾了，夾進兩塊薄木板中間",
+        "包上三層油布，每一層的開口都朝不同邊",
+        "放進背包最靠近背的地方，不要放在底下",
+        "原本留在書庫，在簿子上寫：抄本已帶走"
+      ],
+      "hint": "字對了才簽名，墨乾了才包",
+      "explanation": "字要先對過，才可以簽名；墨乾了再夾，才不會印到木板上；最後才包油布，放進背包。抄本出門以後，原本留在書庫，萬一路上弄丟了，還可以再抄。",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "諾拉還給你一個小包，是你那三封道歉信的抄本。「真的那三封，我要留著。」她說。她在最後面加了一行，用的是老師那支筆，圈了一個錯字，旁邊寫：「這個字寫錯了，可是我看得懂。」",
+      "en": "She gives you copies of your three letters. \"I will keep the real ones,\" she says.",
+      "listen": "real",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "諾拉放進背包裡的單子",
+      "text": "【要找的東西】\n燈語簿，一本。四百一十三年的箱單，四十七件，少的就是它。\n借的人：一位船長，沒有寫名字，畫了一個船錨。\n借書日：四百一十三年四月十日。\n船擱淺：四月十二日。\n（他借了書，兩天以後船就壞了。所以不是船壞了才沒有還，是借了，才遇到船壞掉的。猜的，要問他本人。）\n\n【帶去的東西】\n急信抄本一份，九個字，兩個人數過。\n方方的油布一塊，給燈語簿用的，不可以拿去包麵包。\n（旁邊有一個爪印，寫著：「知道了。」）\n\n【貝絲託你們帶的話】\n晚還一天，掃一級樓梯。晚了十六年，算不出來，擦四十二級就好，擦兩遍。\n抹布已經準備好了，上面縫了一個船錨。\n\n【我不能去】\n下星期三輪到我顧門。換的人還沒有來，我不可以走。\n等有人來換我，我就去。\n\n再會。後擺再來。\n（這兩句，我請墨婆婆教我的。「再會」就是再見，「後擺」就是下一次。）",
+      "questions": [
+        {
+          "id": "m5-window-room-p03-1",
+          "level": "retrieve",
+          "prompt": "船長是在什麼時候借走燈語簿的？",
+          "choices": [
+            "船擱淺以後兩天",
+            "四百一十三年的五月",
+            "四月十二日的晚上",
+            "船擱淺以前兩天"
+          ],
+          "answer": 3,
+          "explanation": "借書日是四月十日，船擱淺是四月十二日，所以是擱淺以前兩天。"
+        },
+        {
+          "id": "m5-window-room-p03-2",
+          "level": "interpret",
+          "prompt": "諾拉為什麼在一段話後面寫「猜的，要問他本人」？",
+          "choices": [
+            "日子是紙上有的，原因是她自己想的",
+            "她覺得船長一定會說謊，要小心一點",
+            "她忘了把那段話擦掉，所以加上一句",
+            "她不知道船長現在還住不住在海邊"
+          ],
+          "answer": 0,
+          "explanation": "兩個日子都寫在紙上，是看得到的事。「借了，才遇到船壞掉」後面的原因，她沒有證據，所以分開寫，請你們去問。"
+        },
+        {
+          "id": "m5-window-room-p03-3",
+          "level": "infer",
+          "prompt": "諾拉說「換的人還沒有來，我不可以走」。她守的是哪一條規矩？",
+          "choices": [
+            "抄的人和看的人，都要簽名",
+            "原本要永遠留在書庫裡",
+            "顧門的人，等換班的人到了才走",
+            "覺得怪怪的，就要回來說"
+          ],
+          "answer": 2,
+          "explanation": "書庫公約第五條寫著：「天亮換班。換的人到了，才可以走。」"
+        }
+      ],
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "再會！後擺，換我去找你！",
+      "en": "Goodbye! Next time, I will come and find you!",
+      "listen": "find",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "大家都到門口來了。貝絲、奧提斯、芙莉、柏恩，連墨婆婆也出來了，貓抱在手上，肚子上還有半個墨圈。賽勒斯站在最後面。你走到林子口再回頭，他還站在那裡，手舉到一半，好像忘了要揮。",
+      "en": "Everyone comes to the door. Cyrus stands at the back with his hand up.",
+      "listen": "hand",
+      "next": "e05b"
+    },
+    "e05b": {
+      "type": "narration",
+      "text": "漢娜塞給你一包派，用厚毛巾包了三層，說走到第二天還會是溫的。柯琳的兒子跟在她後面，嘴裡唱著一首歌，第三行唱了兩遍，唱完自己笑出來，因為他是故意的。",
+      "en": "Hannah gives you some pies. They are still warm under the thick cloth.",
+      "listen": "warm",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他在等我們先揮。",
+      "en": "He is waiting for us to wave first.",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "你舉起手，用力揮了好幾下。過了一會兒，那隻手也動了，一下，兩下，很慢，好像很久沒有這樣做了。石像鬼從屋簷上叫了一聲，林子裡的葉子全都沙沙地響。",
+      "en": "You wave with all your might. Then his hand moves, too, very slowly.",
+      "listen": "moves",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "branch",
+      "if": {
+        "flag": "other-places-first"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "he-will-wait",
+      "title": "賽勒斯說，那間有窗的房間他先留著",
+      "entry": "賽勒斯請我去書塔住，他說我們可以抄一本沒有錯的書。我差一點就說好，諾拉踢了我的椅子，牛奶灑了一整頁。後來我說，還有別的地方要去，有人在等。他說他等，窗子會開著。他把用了四十年的筆送給諾拉，請她把錯的圈出來。她連貓也圈進去了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 50
+        },
+        {
+          "kind": "item",
+          "id": "star-tart"
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "said-i-wanted-to",
+      "title": "我差一點就去住了，有點難過",
+      "entry": "那間房間有窗，早上太陽會照到桌子上，我真的很想去。我告訴賽勒斯，我怕我去了，就不會再問別人了。他說他從前也很會問人的。下雨天他坐在門口顧門，傍晚把用了四十年的筆送給諾拉。諾拉在石板上加了一行，叫大家小心「不」字，他說這樣很好，說了兩次。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 50
+        },
+        {
+          "kind": "item",
+          "id": "star-tart"
+        }
+      ]
+    }
+  }
+}

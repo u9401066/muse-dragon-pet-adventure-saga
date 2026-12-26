@@ -1295,63 +1295,63 @@ import scene178 from '../../assets/scenes/m5-back-of-the-slip--t02.webp';
 import scene179 from '../../assets/scenes/m5-count-together--c08.webp';
 import scene180 from '../../assets/scenes/m5-count-together--t01.webp';
 import scene181 from '../../assets/scenes/m5-count-together--t02.webp';
-import scene182 from '../../assets/scenes/m5-count-together--t03.webp';
-import scene183 from '../../assets/scenes/m5-eight-bells--c13.webp';
-import scene184 from '../../assets/scenes/m5-eight-bells--f13.webp';
-import scene185 from '../../assets/scenes/m5-eight-bells--t01.webp';
-import scene186 from '../../assets/scenes/m5-eight-bells--t02.webp';
-import scene187 from '../../assets/scenes/m5-eight-bells--t03.webp';
-import scene188 from '../../assets/scenes/m5-give-back-my-words--a03.webp';
-import scene189 from '../../assets/scenes/m5-give-back-my-words--f05.webp';
-import scene190 from '../../assets/scenes/m5-give-back-my-words--t01.webp';
-import scene191 from '../../assets/scenes/m5-give-back-my-words--t02.webp';
-import scene192 from '../../assets/scenes/m5-how-long-dark--c01.webp';
-import scene193 from '../../assets/scenes/m5-how-long-dark--d07.webp';
-import scene194 from '../../assets/scenes/m5-how-long-dark--e01.webp';
-import scene195 from '../../assets/scenes/m5-how-long-dark--k07.webp';
-import scene196 from '../../assets/scenes/m5-how-long-dark--t02.webp';
-import scene197 from '../../assets/scenes/m5-looks-full--a20.webp';
-import scene198 from '../../assets/scenes/m5-looks-full--t01.webp';
-import scene199 from '../../assets/scenes/m5-looks-full--t02.webp';
-import scene200 from '../../assets/scenes/m5-looks-full--t03.webp';
-import scene201 from '../../assets/scenes/m5-looks-full--t04.webp';
-import scene202 from '../../assets/scenes/m5-looks-full--t05.webp';
-import scene203 from '../../assets/scenes/m5-not-one-wrong--d03.webp';
-import scene204 from '../../assets/scenes/m5-not-one-wrong--e06.webp';
-import scene205 from '../../assets/scenes/m5-not-one-wrong--t01.webp';
-import scene206 from '../../assets/scenes/m5-not-one-wrong--t02.webp';
-import scene207 from '../../assets/scenes/m5-not-one-wrong--t03a.webp';
-import scene208 from '../../assets/scenes/m5-not-one-wrong--t03b.webp';
-import scene209 from '../../assets/scenes/m5-our-own-lamp--b09.webp';
-import scene210 from '../../assets/scenes/m5-our-own-lamp--p03.webp';
-import scene211 from '../../assets/scenes/m5-our-own-lamp--t01.webp';
-import scene212 from '../../assets/scenes/m5-our-own-lamp--t02.webp';
-import scene213 from '../../assets/scenes/m5-our-own-lamp--t03.webp';
-import scene214 from '../../assets/scenes/m5-same-winter--c03.webp';
-import scene215 from '../../assets/scenes/m5-same-winter--k01.webp';
-import scene216 from '../../assets/scenes/m5-same-winter--t01.webp';
-import scene217 from '../../assets/scenes/m5-same-winter--t02.webp';
-import scene218 from '../../assets/scenes/m5-same-winter--t03.webp';
-import scene219 from '../../assets/scenes/m5-snowbound--a08.webp';
-import scene220 from '../../assets/scenes/m5-snowbound--t01.webp';
-import scene221 from '../../assets/scenes/m5-snowbound--t02.webp';
-import scene222 from '../../assets/scenes/m5-snowbound--t03.webp';
-import scene223 from '../../assets/scenes/m5-snowbound--t04.webp';
-import scene224 from '../../assets/scenes/m5-still-holding--a04.webp';
-import scene225 from '../../assets/scenes/m5-still-holding--b05.webp';
-import scene226 from '../../assets/scenes/m5-still-holding--c04.webp';
-import scene227 from '../../assets/scenes/m5-still-holding--i06.webp';
-import scene228 from '../../assets/scenes/m5-still-holding--t01.webp';
-import scene229 from '../../assets/scenes/m5-still-holding--t02.webp';
-import scene230 from '../../assets/scenes/m5-thirty-seventh--c03.webp';
-import scene231 from '../../assets/scenes/m5-thirty-seventh--e11.webp';
-import scene232 from '../../assets/scenes/m5-thirty-seventh--t01.webp';
-import scene233 from '../../assets/scenes/m5-thirty-seventh--t02.webp';
-import scene234 from '../../assets/scenes/m5-unlit-hill--a02.webp';
-import scene235 from '../../assets/scenes/m5-unlit-hill--e11.webp';
-import scene236 from '../../assets/scenes/m5-unlit-hill--t01.webp';
-import scene237 from '../../assets/scenes/m5-unlit-hill--t02.webp';
-import scene238 from '../../assets/scenes/m5-unlit-hill--t03.webp';
+import scene182 from '../../assets/scenes/m5-eight-bells--c13.webp';
+import scene183 from '../../assets/scenes/m5-eight-bells--f13.webp';
+import scene184 from '../../assets/scenes/m5-eight-bells--t01.webp';
+import scene185 from '../../assets/scenes/m5-eight-bells--t02.webp';
+import scene186 from '../../assets/scenes/m5-eight-bells--t03.webp';
+import scene187 from '../../assets/scenes/m5-give-back-my-words--a03.webp';
+import scene188 from '../../assets/scenes/m5-give-back-my-words--f05.webp';
+import scene189 from '../../assets/scenes/m5-give-back-my-words--t01.webp';
+import scene190 from '../../assets/scenes/m5-give-back-my-words--t02.webp';
+import scene191 from '../../assets/scenes/m5-how-long-dark--c01.webp';
+import scene192 from '../../assets/scenes/m5-how-long-dark--d07.webp';
+import scene193 from '../../assets/scenes/m5-how-long-dark--e01.webp';
+import scene194 from '../../assets/scenes/m5-how-long-dark--k07.webp';
+import scene195 from '../../assets/scenes/m5-how-long-dark--t02.webp';
+import scene196 from '../../assets/scenes/m5-looks-full--a20.webp';
+import scene197 from '../../assets/scenes/m5-looks-full--t01.webp';
+import scene198 from '../../assets/scenes/m5-looks-full--t02.webp';
+import scene199 from '../../assets/scenes/m5-looks-full--t03.webp';
+import scene200 from '../../assets/scenes/m5-looks-full--t04.webp';
+import scene201 from '../../assets/scenes/m5-looks-full--t05.webp';
+import scene202 from '../../assets/scenes/m5-not-one-wrong--d03.webp';
+import scene203 from '../../assets/scenes/m5-not-one-wrong--e06.webp';
+import scene204 from '../../assets/scenes/m5-not-one-wrong--t01.webp';
+import scene205 from '../../assets/scenes/m5-not-one-wrong--t02.webp';
+import scene206 from '../../assets/scenes/m5-not-one-wrong--t03a.webp';
+import scene207 from '../../assets/scenes/m5-not-one-wrong--t03b.webp';
+import scene208 from '../../assets/scenes/m5-our-own-lamp--b09.webp';
+import scene209 from '../../assets/scenes/m5-our-own-lamp--p03.webp';
+import scene210 from '../../assets/scenes/m5-our-own-lamp--t01.webp';
+import scene211 from '../../assets/scenes/m5-our-own-lamp--t02.webp';
+import scene212 from '../../assets/scenes/m5-our-own-lamp--t03.webp';
+import scene213 from '../../assets/scenes/m5-same-winter--c03.webp';
+import scene214 from '../../assets/scenes/m5-same-winter--k01.webp';
+import scene215 from '../../assets/scenes/m5-same-winter--t01.webp';
+import scene216 from '../../assets/scenes/m5-same-winter--t02.webp';
+import scene217 from '../../assets/scenes/m5-same-winter--t03.webp';
+import scene218 from '../../assets/scenes/m5-snowbound--a08.webp';
+import scene219 from '../../assets/scenes/m5-snowbound--t01.webp';
+import scene220 from '../../assets/scenes/m5-snowbound--t02.webp';
+import scene221 from '../../assets/scenes/m5-snowbound--t03.webp';
+import scene222 from '../../assets/scenes/m5-snowbound--t04.webp';
+import scene223 from '../../assets/scenes/m5-still-holding--a04.webp';
+import scene224 from '../../assets/scenes/m5-still-holding--b05.webp';
+import scene225 from '../../assets/scenes/m5-still-holding--c04.webp';
+import scene226 from '../../assets/scenes/m5-still-holding--i06.webp';
+import scene227 from '../../assets/scenes/m5-still-holding--t01.webp';
+import scene228 from '../../assets/scenes/m5-still-holding--t02.webp';
+import scene229 from '../../assets/scenes/m5-thirty-seventh--c03.webp';
+import scene230 from '../../assets/scenes/m5-thirty-seventh--e11.webp';
+import scene231 from '../../assets/scenes/m5-thirty-seventh--t01.webp';
+import scene232 from '../../assets/scenes/m5-thirty-seventh--t02.webp';
+import scene233 from '../../assets/scenes/m5-unlit-hill--a02.webp';
+import scene234 from '../../assets/scenes/m5-unlit-hill--e11.webp';
+import scene235 from '../../assets/scenes/m5-unlit-hill--t01.webp';
+import scene236 from '../../assets/scenes/m5-unlit-hill--t02.webp';
+import scene237 from '../../assets/scenes/m5-unlit-hill--t03.webp';
+import scene238 from '../../assets/scenes/m5-why-not-grab--t02.webp';
 import scene239 from '../../assets/scenes/q3-afraid-of-dark--b04.webp';
 import scene240 from '../../assets/scenes/q3-afraid-of-dark--c07.webp';
 import scene241 from '../../assets/scenes/q3-afraid-of-dark--t01.webp';
@@ -3787,63 +3787,63 @@ export const SCENE: Readonly<Record<string, string>> = {
   'm5-count-together--c08': scene179,
   'm5-count-together--t01': scene180,
   'm5-count-together--t02': scene181,
-  'm5-count-together--t03': scene182,
-  'm5-eight-bells--c13': scene183,
-  'm5-eight-bells--f13': scene184,
-  'm5-eight-bells--t01': scene185,
-  'm5-eight-bells--t02': scene186,
-  'm5-eight-bells--t03': scene187,
-  'm5-give-back-my-words--a03': scene188,
-  'm5-give-back-my-words--f05': scene189,
-  'm5-give-back-my-words--t01': scene190,
-  'm5-give-back-my-words--t02': scene191,
-  'm5-how-long-dark--c01': scene192,
-  'm5-how-long-dark--d07': scene193,
-  'm5-how-long-dark--e01': scene194,
-  'm5-how-long-dark--k07': scene195,
-  'm5-how-long-dark--t02': scene196,
-  'm5-looks-full--a20': scene197,
-  'm5-looks-full--t01': scene198,
-  'm5-looks-full--t02': scene199,
-  'm5-looks-full--t03': scene200,
-  'm5-looks-full--t04': scene201,
-  'm5-looks-full--t05': scene202,
-  'm5-not-one-wrong--d03': scene203,
-  'm5-not-one-wrong--e06': scene204,
-  'm5-not-one-wrong--t01': scene205,
-  'm5-not-one-wrong--t02': scene206,
-  'm5-not-one-wrong--t03a': scene207,
-  'm5-not-one-wrong--t03b': scene208,
-  'm5-our-own-lamp--b09': scene209,
-  'm5-our-own-lamp--p03': scene210,
-  'm5-our-own-lamp--t01': scene211,
-  'm5-our-own-lamp--t02': scene212,
-  'm5-our-own-lamp--t03': scene213,
-  'm5-same-winter--c03': scene214,
-  'm5-same-winter--k01': scene215,
-  'm5-same-winter--t01': scene216,
-  'm5-same-winter--t02': scene217,
-  'm5-same-winter--t03': scene218,
-  'm5-snowbound--a08': scene219,
-  'm5-snowbound--t01': scene220,
-  'm5-snowbound--t02': scene221,
-  'm5-snowbound--t03': scene222,
-  'm5-snowbound--t04': scene223,
-  'm5-still-holding--a04': scene224,
-  'm5-still-holding--b05': scene225,
-  'm5-still-holding--c04': scene226,
-  'm5-still-holding--i06': scene227,
-  'm5-still-holding--t01': scene228,
-  'm5-still-holding--t02': scene229,
-  'm5-thirty-seventh--c03': scene230,
-  'm5-thirty-seventh--e11': scene231,
-  'm5-thirty-seventh--t01': scene232,
-  'm5-thirty-seventh--t02': scene233,
-  'm5-unlit-hill--a02': scene234,
-  'm5-unlit-hill--e11': scene235,
-  'm5-unlit-hill--t01': scene236,
-  'm5-unlit-hill--t02': scene237,
-  'm5-unlit-hill--t03': scene238,
+  'm5-eight-bells--c13': scene182,
+  'm5-eight-bells--f13': scene183,
+  'm5-eight-bells--t01': scene184,
+  'm5-eight-bells--t02': scene185,
+  'm5-eight-bells--t03': scene186,
+  'm5-give-back-my-words--a03': scene187,
+  'm5-give-back-my-words--f05': scene188,
+  'm5-give-back-my-words--t01': scene189,
+  'm5-give-back-my-words--t02': scene190,
+  'm5-how-long-dark--c01': scene191,
+  'm5-how-long-dark--d07': scene192,
+  'm5-how-long-dark--e01': scene193,
+  'm5-how-long-dark--k07': scene194,
+  'm5-how-long-dark--t02': scene195,
+  'm5-looks-full--a20': scene196,
+  'm5-looks-full--t01': scene197,
+  'm5-looks-full--t02': scene198,
+  'm5-looks-full--t03': scene199,
+  'm5-looks-full--t04': scene200,
+  'm5-looks-full--t05': scene201,
+  'm5-not-one-wrong--d03': scene202,
+  'm5-not-one-wrong--e06': scene203,
+  'm5-not-one-wrong--t01': scene204,
+  'm5-not-one-wrong--t02': scene205,
+  'm5-not-one-wrong--t03a': scene206,
+  'm5-not-one-wrong--t03b': scene207,
+  'm5-our-own-lamp--b09': scene208,
+  'm5-our-own-lamp--p03': scene209,
+  'm5-our-own-lamp--t01': scene210,
+  'm5-our-own-lamp--t02': scene211,
+  'm5-our-own-lamp--t03': scene212,
+  'm5-same-winter--c03': scene213,
+  'm5-same-winter--k01': scene214,
+  'm5-same-winter--t01': scene215,
+  'm5-same-winter--t02': scene216,
+  'm5-same-winter--t03': scene217,
+  'm5-snowbound--a08': scene218,
+  'm5-snowbound--t01': scene219,
+  'm5-snowbound--t02': scene220,
+  'm5-snowbound--t03': scene221,
+  'm5-snowbound--t04': scene222,
+  'm5-still-holding--a04': scene223,
+  'm5-still-holding--b05': scene224,
+  'm5-still-holding--c04': scene225,
+  'm5-still-holding--i06': scene226,
+  'm5-still-holding--t01': scene227,
+  'm5-still-holding--t02': scene228,
+  'm5-thirty-seventh--c03': scene229,
+  'm5-thirty-seventh--e11': scene230,
+  'm5-thirty-seventh--t01': scene231,
+  'm5-thirty-seventh--t02': scene232,
+  'm5-unlit-hill--a02': scene233,
+  'm5-unlit-hill--e11': scene234,
+  'm5-unlit-hill--t01': scene235,
+  'm5-unlit-hill--t02': scene236,
+  'm5-unlit-hill--t03': scene237,
+  'm5-why-not-grab--t02': scene238,
   'q3-afraid-of-dark--b04': scene239,
   'q3-afraid-of-dark--c07': scene240,
   'q3-afraid-of-dark--t01': scene241,

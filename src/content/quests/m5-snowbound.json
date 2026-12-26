@@ -8,7 +8,7 @@
   "status": "published",
   "zone": "silent-granary",
   "giver": "瓦奶奶",
-  "note": "大雪封住了下山的路，十八個人擠在穀窖裡，大多誰也不認識誰。瓦奶奶問夠不夠吃，葛蘭請大家一起去數麥子。",
+  "note": "大雪封住了下山的路，十八個人擠在穀窖裡，大多誰也不認識誰。瓦奶奶問夠不夠吃，葛蘭馬上說出一個數目，大家就安心睡了。",
   "needs": [
     "done:ch-g5-silent-granary"
   ],
@@ -313,14 +313,15 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "葛蘭說快要下大雪了，留你們在穀窖多住幾天。這天傍晚，你們撿了柴往回走，山口那邊忽然白了一大片。過了一會兒，悶悶的聲音才從腳底傳上來，是雪崩。",
-      "en": "First, the mountain turned white. Then a deep, low sound came up through your feet.",
+      "text": "十二月六日早上，山口的籤寫著「明日晴，風如常」，天也真的很藍。傍晚你們撿了柴往回走，山口那邊忽然白了一大片，悶悶的聲音從腳底傳上來。是雪崩。",
+      "en": "In the morning, the weather slip said \"Sunny,\" and the sky was blue. In the evening, the mountain turned white, and a deep sound came up through your feet.",
       "next": "a02"
     },
     "a02": {
       "type": "narration",
       "text": "石門外擠著三輛剛上山的車。最前面的驢子低著頭喘氣，睫毛上結了冰。趕車的人嚇呆了，一隻手還高高舉著鞭子，忘了放下來。",
-      "next": "a03"
+      "next": "a03",
+      "en": "Three carts stood at the stone door. The first donkey had ice on its eyes. The driver was so scared that his hand was still up in the air."
     },
     "a03": {
       "type": "line",
@@ -343,6 +344,33 @@
       "text": "沒有。我一路上都在數，三輛車上山，現在三輛車都在這裡。",
       "en": "No. I counted. Three carts came up, and all three are here.",
       "listen": "counted",
+      "next": "a05b"
+    },
+    "a05b": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我是看了籤才上山的！上面寫晴，天也真的是晴的，我抬頭看了三次！",
+      "en": "I read the weather slip first! It said sunny, and it was sunny. I looked at the sky three times!",
+      "next": "a05b2"
+    },
+    "a05b2": {
+      "type": "narration",
+      "text": "賣暖手石的芬恩揹著貨箱擠過來。你們在三燈港就認識他了，他前幾天上山來做生意，本來打算明天一早下山。",
+      "en": "Finn comes over with his box of warm things. You know him from the harbor. He came up to sell them, and he wanted to go down tomorrow.",
+      "next": "a05c"
+    },
+    "a05c": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "繞過山口的那條小路呢？The small path? 從那裡可以下山吧？",
+      "en": "What about the small path around the mountain? Can we go down that way?",
+      "next": "a05d"
+    },
+    "a05d": {
+      "type": "line",
+      "speaker": "man",
+      "text": "去年就封了，整整一年沒有人走。沒有人踩過的雪，更不能走。",
+      "en": "It was closed last year. Nobody has walked there for a whole year. That snow is even more dangerous.",
       "next": "a06"
     },
     "a06": {
@@ -362,17 +390,39 @@
     "a08": {
       "type": "narration",
       "text": "車上的人陸續爬下來：搬家的一家五口，帶著一張床和一個雞籠；一個農婦緊緊抱著麻袋；還有三個搭便車的，是木匠、補衣服的，和修屋頂的。",
-      "next": "a09"
+      "next": "a09",
+      "en": "People came down from the carts. There was a family with a bed and a hen. There was a farmer with a bag in her arms, and three more people."
     },
     "a09": {
       "type": "narration",
-      "text": "葛蘭提著燈出來開門，認出趕車的莫里，多看了他一眼，莫里卻把帽子拉低了。米菈把大家的靴子排在壁爐邊烤乾，數了數，一共十八雙，今晚穀窖裡有十八個人。",
+      "text": "葛蘭提著燈出來開門，認出趕車的莫里，多看了他一眼，莫里卻把帽子拉低了。葛蘭伸手要過那張天氣籤，拿到燈底下看。",
+      "en": "Lord Glenn comes out with his lamp. He looks at Mori, and Mori pulls his hat down. Then Glenn asks for the weather slip and reads it.",
+      "next": "a09b"
+    },
+    "a09b": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "她又寫晴。",
+      "en": "She wrote \"sunny\" again.",
+      "next": "a09c"
+    },
+    "a09c": {
+      "type": "narration",
+      "text": "他把籤收進袖子，轉身去開通鋪。十分鐘以後，每個人都有了鋪位，腳冷的靠壁爐，會打呼的靠牆。溼靴子照大小排在火邊，十八個人，三十五隻。",
+      "en": "He puts it away and opens the big bedroom. Ten minutes later, everyone has a bed. The wet boots stand in a row by the fire. Eighteen people, thirty-five boots.",
+      "next": "a09d"
+    },
+    "a09d": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你們在找什麼？……喔，這個喔。它裡面最暖，我拿來當枕頭。",
+      "en": "What are you looking for? ... Oh, this one? It is so warm inside. I use it as a pillow.",
       "next": "t01"
     },
     "t01": {
       "type": "tale",
       "title": "陌生人擠進一間通鋪",
-      "text": "石門裡面，有一間從前搬糧工睡的通鋪。空了十六年，床板上還刻著他們的名字。山路被雪封住了，誰也下不了山，大家只好在這裡住下來。\n\n那天晚上，大家把車上的東西都搬了進來：一張床，兩個鍋，一個雞籠，三個麻袋。搬的時候很熱鬧，搬完了，忽然就靜下來。\n\n陌生人擠在一間屋子裡，總要先看看別人把行李放在哪裡。收舊衣的貝琪一屁股坐在自己的包袱上，誰經過都要瞪一眼。替人修屋頂的柯爾挑了離門最近、最冷的那個鋪位，躺下去，臉朝著牆。木匠薇拉量了量門檻，搖搖頭，又量一遍。諾姆把全家的床擺在最裡面的角落，自己坐在床沿，像一扇門。農婦奧娜抱著她那個麻袋，一直沒有放下。\n\n沒有人吵架。大家說話都很客氣，客氣得像走在薄冰上。\n\n葛蘭提著燈，一個鋪位一個鋪位走過去。他問這個人腳冷不冷，替那個人再拿一條毯子。你跟在後面，慢慢發現一件事：他一直避開一個字。他說「柴還有」，說「毯子還有」，就是不肯說「夠」。\n\n走到最裡面，諾姆的母親瓦奶奶從毯子裡伸出一隻手，拉住他的袖子。\n\n「大人，」她說，「夠不夠吃？」\n\n通鋪裡所有的聲音都停了。貝琪轉過頭來。諾姆的兒子尼爾含著湯匙，不敢動。連雞也不叫了。\n\n葛蘭張開嘴。\n\n你站在他旁邊，看得很清楚：那個「夠」字，已經到了他的舌頭上。他從前說過那麼多遍，說得那麼熟，根本不必想。只要輕輕一送，滿屋子的人就會鬆一口氣，吹熄蠟燭，好好睡一覺。門口，巴特把圍裙解下來，拿在手裡，沒有走近，也沒有走開。\n\n燈芯爆了一下。\n\n葛蘭把嘴閉上了。過了好一會兒，他彎下腰，把那盞燈放進瓦奶奶手裡，扶著她的手指，讓她一根一根握緊。\n\n「我不知道。」他說，「我們一起去數。」\n\n瓦奶奶看看燈，又看看他。\n\n「我七十歲了。」她說，「還要我數？」\n\n「要。」葛蘭說，「您數一遍，我數一遍。」",
+      "text": "石門裡面，有一間從前搬糧工睡的通鋪。空了十六年，床板上還刻著他們的名字。山路被雪封住了，誰也下不了山，大家只好在這裡住下來。\n\n那天晚上，大家把車上的東西都搬了進來：一張床，兩個鍋，一個雞籠，三個麻袋。搬的時候很熱鬧，搬完了，忽然就靜下來。\n\n陌生人擠在一間屋子裡，總要先看看別人把行李放在哪裡。收舊衣的貝琪一屁股坐在自己的包袱上，誰經過都要瞪一眼。替人修屋頂的柯爾挑了離門最近、最冷的那個鋪位，躺下去，臉朝著牆。木匠薇拉量了量門檻，搖搖頭，又量一遍。諾姆把全家的床擺在最裡面的角落，自己坐在床沿，像一扇門。農婦奧娜抱著她那個麻袋，一直沒有放下。\n\n沒有人吵架。大家說話都很客氣，客氣得像走在薄冰上。\n\n走到最裡面，諾姆的母親瓦奶奶從毯子裡伸出一隻手，拉住葛蘭的袖子。\n\n「大人，」她說，「夠不夠吃？」\n\n通鋪裡所有的聲音都停了。貝琪轉過頭來。諾姆的兒子尼爾含著湯匙，不敢動。連雞也不叫了。\n\n葛蘭連想都沒有想。\n\n「莫里的車上有兩袋，石磨鎮的大袋子，一袋九十瓢。十八個人，早晚各一瓢，五天。」他說，「往年這樣的雪，山下的人四、五天就會鏟通。我來分，大家先睡。」\n\n他彎下腰，把自己那盞燈放進瓦奶奶手裡，扶著她的手指握緊，說夜裡要起來，就點這一盞。\n\n他說得很快，聲音很平，每一個數目都放得好好的，像他排的那些靴子。\n\n滿屋子的人都吐了一口氣。你也是。你這才發現，自己的肩膀從傍晚就一直縮著。有人把蠟燭吹熄了一枝，有人開始脫襪子，貝琪從包袱上站起來，把它塞到床底下。\n\n「免驚。」瓦奶奶摟著小孫女珊妮，在她背上拍了拍，「聽到沒有？大人算好了。」\n\n珊妮今年四歲，一下子就睡著了。\n\n門口，巴特手裡拿著圍裙。你看見他張開嘴，看看葛蘭，又看看一屋子要睡覺的人。他沒有走近，也沒有走開。\n\n你躺下來的時候想，有一個人會算，真好。在塔裡看見那張椅子以後，你想了好多不同意的話。現在你一句也不想說了。",
       "glossary": [
         {
           "word": "通鋪",
@@ -387,7 +437,8 @@
     },
     "b01": {
       "type": "narration",
-      "text": "三個麻袋並排放在地上，看起來一樣高，一樣胖。這就是大家下山以前全部的糧食了。貝琪第一個蹲下去，把每一袋都拍了一拍，拍得灰塵飛起來。",
+      "text": "第二天早上，貝琪發現不對。葛蘭說兩袋，可是地上明明並排放著三個麻袋，一樣高，一樣胖。她蹲下去，把每一袋都拍了一拍，拍得灰塵飛起來。",
+      "en": "In the morning, Becky finds something strange. Glenn said two bags, but there are three on the floor. She hits each one, and dust flies up.",
       "next": "b02"
     },
     "b02": {
@@ -400,7 +451,8 @@
     "b03": {
       "type": "narration",
       "text": "聽到七天半，大家都鬆了一口氣，有人還笑了出來。葛蘭拿起木炭，走到牆邊那塊空木板前面，正要寫下這個數目，手卻停住了。",
-      "next": "b04"
+      "next": "b04",
+      "en": "Seven and a half days! Everyone feels better, and someone even laughs. Glenn walks to the empty board, but he does not write the number."
     },
     "b04": {
       "type": "line",
@@ -426,7 +478,7 @@
     "p01": {
       "type": "passage",
       "title": "莫里的貨單",
-      "text": "長明曆四百二十八年十二月六日，上無聲穀窖。同行三輛車，我走最前面，單子就由我來說。我不會寫字，薇拉坐在旁邊替我寫。\n\n【我的車】\n一、麥，兩袋。石磨鎮出，蘿絲師傅當著我的面量過，每袋九十瓢。送七井礦場。\n二、鹽一桶，燈油四罐。送無聲穀窖，巴特收。\n三、絞盤用的粗繩一捆。送布莉姊妹。她們在穀窖修絞盤，催了三次。\n四、話三句，分別帶給三個人。不占地方，最重。每過一個彎，我就在嘴裡背一遍，怕掉在路上。\n\n【諾姆的車】\n一家五口，搬到山南去住。床一張，鍋兩個，雞一隻。出門的時候，雞是兩隻。過第六個彎，少了一隻，他們說是牠自己跳車的。那隻雞很有主見。\n\n【奧娜的車】\n袋子一個，紅線縫口。摸起來像麥子，聽起來也像麥子。我問她裡面是什麼，她說：「路上再說。」走了三天，她沒有再說。\n\n【搭便車的】\n木匠薇拉、貝琪、柯爾。三個人，三件行李，誰也不認識誰。\n\n【路上】\n第十個彎以後，雪大得看不見驢子的耳朵。牠停下來不肯走，我罵了牠兩句。奧娜說，不要罵，牠聽得見我們聽不見的。我們就陪牠站著，等牠自己抬腳。\n\n合計：人十個，雞一隻，麥三袋？\n\n（最後那個記號，是我請薇拉停筆，自己畫上去的。沒有打開看過的東西，我不敢替它擔保。）",
+      "text": "長明曆四百二十八年十二月六日，上無聲穀窖。同行三輛車，我走最前面，單子就由我來說。我不會寫字，薇拉坐在旁邊替我寫。\n\n【我的車】\n一、麥，兩袋。石磨鎮出，蘿絲師傅當著我的面量過，每袋九十瓢。送七井礦場。\n二、鹽一桶，燈油四罐。送無聲穀窖，巴特收。\n三、絞盤用的粗繩一捆。送布莉姊妹。她們在穀窖修絞盤，催了三次。\n四、話三句，分別帶給三個人。不占地方，最重。每過一個彎，我就在嘴裡背一遍，怕掉在路上。\n\n【諾姆的車】\n一家五口，搬到山南去住。床一張，鍋兩個，雞一隻。出門的時候，雞是兩隻。過第六個彎，少了一隻，他們說是牠自己跳車的。那隻雞很有主見。\n\n【奧娜的車】\n袋子一個，紅線縫口。摸起來像麥子，聽起來也像麥子。我問她裡面是什麼，她說：「路上再說。」走了三天，她沒有再說。\n\n【搭便車的】\n木匠薇拉、貝琪、柯爾。三個人，三件行李，誰也不認識誰。\n\n【路上】\n第十個彎以後，風把山頂的雪吹下來，吹得看不見驢子的耳朵。牠停下來不肯走，我罵了牠兩句。奧娜說，不要罵，牠聽得見我們聽不見的。我們就陪牠站著，等牠自己抬腳。\n\n合計：人十個，雞一隻，麥三袋？\n\n（最後那個記號，是我請薇拉停筆，自己畫上去的。沒有打開看過的東西，我不敢替它擔保。）",
       "glossary": [
         {
           "word": "當著我的面",
@@ -511,7 +563,8 @@
     "b08": {
       "type": "narration",
       "text": "大家都轉頭去看奧娜，第三袋是她帶來的。奧娜站起來，退了一步，擋在自己的麻袋前面。她個子不高，擋不住多少。",
-      "next": "b09"
+      "next": "b09",
+      "en": "Everyone looks at Ona. The third bag is hers. She stands up and moves in front of it. She is not tall, so she cannot hide much."
     },
     "b09": {
       "type": "line",
@@ -625,7 +678,8 @@
     "b12": {
       "type": "narration",
       "text": "你念完了，沒有人說話，只聽見壁爐裡的柴塌下去的聲音。諾姆把兒子尼爾往懷裡拉了拉，問他冷不冷。尼爾說不冷，他說他餓了。",
-      "next": "b13"
+      "next": "b13",
+      "en": "You finish reading. Nobody speaks. Norm holds his son Niall and asks, \"Are you cold?\" Niall says no. He says he is hungry."
     },
     "b13": {
       "type": "line",
@@ -638,7 +692,8 @@
     "b14": {
       "type": "narration",
       "text": "貝琪說的是實話，誰也沒有回嘴。奧娜的手緊緊按住袋口，怕有人來搶。過了一會兒，大家都轉頭去看葛蘭，等他決定。",
-      "next": "b15"
+      "next": "b15",
+      "en": "Becky is right, and nobody answers her. Ona keeps her hand on the bag. Then everyone turns to Glenn and waits for him."
     },
     "b15": {
       "type": "line",
@@ -651,7 +706,7 @@
     "t02": {
       "type": "tale",
       "title": "換過來，再數一遍",
-      "text": "他們在地上鋪了一條乾淨的床單，從頭數起。\n\n瓦奶奶提著燈。葛蘭數左邊那一袋，巴特數右邊那一袋。木瓢插進麥子裡，沙的一聲；提起來，用手掌抹平；倒進空袋子，又是沙的一聲。每數滿十瓢，米菈就在地上擺一粒石子。\n\n一開始大家都站著看。後來腿痠了，就坐下來。再後來，四歲的珊妮跟著數出聲音，數到二十九，一下子跳到四十，哥哥尼爾把她拉回三十。貝琪嘴裡說無聊，手指頭卻在膝蓋上一下一下地點。\n\n「九十。」巴特說。\n\n「九十。」葛蘭說。他沒有站起來，把兩個袋子對調，「換過來，再數一遍。」\n\n「大人，」莫里打了一個好大的呵欠，「兩邊都沒錯，還要換？」\n\n「我數錯過一次。」葛蘭說，「那天晚上，我一個人睜著眼睛到天亮。換過來數，大家都睡得著。」\n\n第二遍數完，還是九十，和九十。一共一百八十瓢。十八個人，每人早一瓢、晚一瓢，一天三十六瓢，剛好可以吃五日。莫里扳著手指算了算，說往年下這樣的雪，山下的人鏟個四、五天，路就通了。\n\n葛蘭拿起木炭，在木板上寫下兩個大字：「五日」。\n\n寫完，他沒有放下木炭。他站了一會兒，在旁邊又添了一個小小的「葛」字。\n\n巴特看見那個字，轉過身去添柴。壁爐裡的柴其實還很多。\n\n「對了！」莫里忽然拍了一下額頭，「我帶上山的話，還有一句沒有送到。大人，石磨鎮的湯瑪師傅說，信收到了。他還要再算一遍，才知道怎麼回。」\n\n葛蘭點點頭，過了一會兒，又點了一次，像是怕自己剛才沒有點到。\n\n那天夜裡，通鋪上一個接一個打起了呼嚕。你快睡著的時候，聽見外面大廳裡有一個很低的聲音，像石頭磨著石頭，不知道是誰在自言自語：\n\n「十二。不對。二十。也不對。再量一次。」",
+      "text": "他們在地上鋪了一條乾淨的床單，從頭數起。\n\n瓦奶奶提著燈。葛蘭數左邊那一袋，巴特數右邊那一袋。木瓢插進麥子裡，沙的一聲；提起來，用手掌抹平；倒進空袋子，又是沙的一聲。每數滿十瓢，米菈就在地上擺一粒石子。\n\n一開始大家都站著看。後來腿痠了，就坐下來。再後來，四歲的珊妮跟著數出聲音，數到二十九，一下子跳到四十，哥哥尼爾把她拉回三十。貝琪嘴裡說無聊，手指頭卻在膝蓋上一下一下地點。\n\n「九十。」巴特說。\n\n「九十。」葛蘭說。他沒有站起來，把兩個袋子對調，「換過來，再數一遍。」\n\n「大人，」莫里打了一個好大的呵欠，「兩邊都沒錯，還要換？」\n\n「沒有親手數過的，不算。」葛蘭說。\n\n第二遍數完，還是九十，和九十。一共一百八十瓢。十八個人，每人早一瓢、晚一瓢，一天三十六瓢，剛好可以吃五日，跟他昨天晚上說的一模一樣。莫里佩服得把帽子都脫下來了。\n\n葛蘭拿起木炭，在木板上寫下兩個大字：「五日」。旁邊又添了一個小小的「葛」字。\n\n然後他走到大廳，拿來一條鐵鍊。你認得，那是從前鎖帳本的那一條。他把鐵鍊繞過兩個麥袋的袋口，一圈，兩圈，扣上鎖，鑰匙掛回自己的腰上。\n\n「早晚各開一次，我來開。」他說，「大家就不用一直看著它。」\n\n奧娜的那一袋留在通鋪中間，沒有上鎖，袋口還是只有那條紅線。\n\n巴特看著那條鐵鍊，手在圍裙上擦了擦。他轉過身去添柴。壁爐裡的柴其實還很多。\n\n你跟貝琪說，這樣很好，很公平。貝琪想了想，說：「嗯。省得我一直算。」\n\n那天夜裡，通鋪上一個接一個打起了呼嚕。你快睡著的時候，聽見外面大廳裡有一個很低的聲音，像石頭磨著石頭，不知道是誰在自言自語：\n\n「十二。不對。二十。也不對。再量一次。」",
       "glossary": [
         {
           "word": "對調",
@@ -666,13 +721,15 @@
     },
     "c01": {
       "type": "narration",
-      "text": "第一天過得很順利。柯爾劈了一整天的柴，一句話也沒說。貝琪替珊妮補了襪子，嘴裡說要收錢，到天黑也沒有收。外面的雪又下了起來。",
+      "text": "那一天過得很順利。早晚各開一次鎖，每個人都分到平平的一瓢，誰也沒有多，誰也沒有少，連貝琪都沒有話說。你想，乾脆什麼事都交給葛蘭就好了。",
+      "en": "That day goes very well. Glenn opens the lock two times, and everybody gets one flat scoop. Even Becky has nothing to say. You think, \"Let him do everything.\"",
       "next": "c02"
     },
     "c02": {
       "type": "narration",
       "text": "半夜，你醒了過來。壁爐的火睡前就熄了，四周黑漆漆的，十幾個人的呼嚕聲高高低低，像一群青蛙在合唱。忽然，其中一個呼嚕聲停了。",
-      "next": "c03"
+      "next": "c03",
+      "en": "You wake up at night. The fire is out and it is very dark. Many people are asleep, and they sound like frogs. Then one of the sounds stops."
     },
     "c03": {
       "type": "narration",
@@ -683,7 +740,8 @@
     "c04": {
       "type": "narration",
       "text": "過了好久，你聽見沒穿靴子的腳步聲走到奧娜的鋪位旁邊，站了很久很久，又慢慢走開。經過門邊的時候，那個人停了一下，好像替誰拉了拉毯子。",
-      "next": "c05"
+      "next": "c05",
+      "en": "After a long time, you hear soft feet. They stop by Ona's bed for a long time. Then they go to the door and stop again. Someone moves a blanket."
     },
     "c05": {
       "type": "line",
@@ -718,7 +776,8 @@
     "c09": {
       "type": "narration",
       "text": "天還沒有亮，奧娜已經蹲在袋子旁邊。袋口的紅線斷了，有人用一截藍色的細繩替她重新綁好，繞了三圈，打了兩個結，比原來還緊。",
-      "next": "c10"
+      "next": "c10",
+      "en": "Before the sun comes up, Ona is already by her bag. The red thread is broken. Someone has tied the bag again with a piece of blue string."
     },
     "c10": {
       "type": "line",
@@ -729,7 +788,14 @@
     },
     "c11": {
       "type": "narration",
-      "text": "可是貝琪已經醒了，她也看見那條斷掉的紅線。她把屋裡的人一個一個看過去，最後盯住了離門最近的那個鋪位。睡在那裡的，是不愛說話的柯爾。",
+      "text": "可是貝琪已經醒了，她也看見那條斷掉的紅線。她把屋裡的人一個一個看過去，看到你的時候停下來，問你昨天晚上有沒有聽見什麼。",
+      "en": "But Becky is awake, too. She sees the broken red thread and looks at every face. Then she asks you, \"Did you hear anything last night?\"",
+      "next": "c11b"
+    },
+    "c11b": {
+      "type": "narration",
+      "text": "你想起尼爾說他餓了，也想起希爾薇說再等一個晚上。你怕說出來有人會難過，就只說了一句：「有人起來過。」貝琪馬上轉頭，盯著離門最近的那個鋪位。",
+      "en": "You do not want to hurt anyone. So you only say, \"Someone got up.\" Becky turns at once and looks at the bed by the door.",
       "next": "c12"
     },
     "c12": {
@@ -749,7 +815,8 @@
     },
     "c14": {
       "type": "narration",
-      "text": "大家都盯著柯爾，柯爾低頭看著自己的手，沒有替自己說話。角落裡，諾姆正在替尼爾穿靴子。尼爾左腳的藍鞋帶不見了，諾姆用一根稻草替他綁，一直不敢抬頭。",
+      "text": "大家都盯著柯爾，柯爾低頭看著自己的手，沒有替自己說話。你那句話只說了一半，他看起來就更可疑了。角落裡，諾姆正用一根稻草替尼爾綁左腳的靴子，一直不敢抬頭。",
+      "en": "Everybody looks at the roof man by the door. He says nothing. You told only half, and now he looks worse. In the corner, Norm is tying his son's left boot with a piece of straw.",
       "next": "c15"
     },
     "c15": {
@@ -769,11 +836,19 @@
     "c16": {
       "type": "narration",
       "text": "你在柯爾的鋪位上坐下來，讓大家知道你相信他。幼龍也跟過來，把下巴放在他的靴子上。柯爾往旁邊挪了挪，替你們騰出位子。「這是第四句。」他低聲說，「多謝。」",
-      "next": "c18"
+      "en": "You sit down on the roof man's bed. The dragon puts its head on his boot. He moves over to make room for you. \"This is number four,\" he says softly. \"Thank you.\"",
+      "next": "c17b"
     },
     "c17": {
       "type": "narration",
       "text": "貝琪愣了一下，她沒有想過這個問題。奧娜解開袋口，讓她看麥子上的記號，一粒也沒有少。「沒少？」貝琪說，「那他打開來做什麼？」沒有人回答她。",
+      "en": "Becky did not think of that. Ona opens the bag and shows her the mark. Nothing is gone. \"Then why did he open it?\" Becky asks. Nobody answers.",
+      "next": "c17b"
+    },
+    "c17b": {
+      "type": "narration",
+      "text": "你把剛才沒有說的那一半說完：線斷了，麥子倒出來又倒回去，腳步停在奧娜床邊，最後替睡在門邊的人蓋好毯子。睡在門邊的就是柯爾，他不會起來替自己蓋毯子。",
+      "en": "You tell the other half. Someone put the wheat back. Then he put a blanket on the man by the door. It was the roof man himself. He did not get up to cover himself.",
       "next": "c18"
     },
     "c18": {
@@ -787,18 +862,21 @@
     },
     "d01": {
       "type": "narration",
-      "text": "牆邊的木板上，「五」已經改成了「四」。天還沒亮，葛蘭就來改過，又去開石門了。他沒有點燈，也沒有走過去看麥袋。他想，昨天是五，過了一天，今天當然是四。",
+      "text": "牆邊的木板上，「五」已經改成了「四」。天還沒亮，大家都在睡，葛蘭就來改過，又去開石門了。他沒有點燈，也沒有走過去看麥袋。他想，昨天是五，過了一天，今天當然是四。",
+      "en": "The board says \"four\" now, not \"five.\" Glenn changed it before the sun came up. He did not light a lamp or look at the bags. One day had passed, so five became four.",
       "next": "d02"
     },
     "d02": {
       "type": "narration",
       "text": "巴特把大鍋掛到壁爐上，準備煮早上的粥。水剛要冒泡，外面的石門忽然響了三下。咚，咚，咚，敲得很有禮貌，也很沒有力氣。",
-      "next": "d03"
+      "next": "d03",
+      "en": "Bart puts the big pot on the fire to make breakfast. Then someone knocks on the stone door three times. It is very polite, and very weak."
     },
     "d03": {
       "type": "narration",
       "text": "門外站著六個人，手裡都提著礦燈，從帽子到靴子全是白的，其中三個還揹著炭簍。走在最前面的大個子拍掉鬍子上的雪，先說了一聲打擾了。",
-      "next": "d04"
+      "next": "d04",
+      "en": "Six people stand outside with small lamps. They are white from their hats to their boots. The big man in front says, \"Sorry to trouble you.\""
     },
     "d04": {
       "type": "line",
@@ -813,12 +891,20 @@
       "text": "大家都沒有受傷，只是走得太久，兩條腿都不聽話了。",
       "en": "We are all fine. But our legs do not want to know us now.",
       "listen": "legs",
+      "next": "d05b"
+    },
+    "d05b": {
+      "type": "line",
+      "speaker": "smith",
+      "text": "咦，是你！九月才在我們井邊找那把秤，怎麼跑到這麼高的山上來了？",
+      "en": "Oh, it is you! You were at our well in September. Why are you all the way up here?",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
       "text": "米菈的爸爸也在七井礦場做工。她提著小燈跑過來，一張臉一張臉照過去，從白頭髮的昆恩，照到十七歲的艾文，都不是。達克在她面前蹲下來。",
-      "next": "d07"
+      "next": "d07",
+      "en": "Mira's father works at the mine, too. She runs over with her lamp and looks at every face. He is not there. Dirk sits down in front of her."
     },
     "d07": {
       "type": "line",
@@ -829,9 +915,9 @@
     },
     "d08": {
       "type": "line",
-      "speaker": "elder",
-      "text": "站在那裡做什麼？快進來烤火！……對了，你們從下面來，知不知道路什麼時候會通？",
-      "en": "Why are you standing there? Come in and get warm. Now tell me, when will the road be open?",
+      "speaker": "bart",
+      "text": "入來坐！站在那裡做什麼？快進來烤火。……你們從下面來，知不知道路什麼時候會通？",
+      "en": "Come in and sit down! Why are you standing there? Get warm by the fire. Now tell me, when will the road be open?",
       "next": "d09"
     },
     "d09": {
@@ -845,18 +931,33 @@
     "d10": {
       "type": "narration",
       "text": "聽到六天，有人倒吸了一口氣。貝琪把新來的六個人從頭數到尾，再轉過去看牆邊的木板。上面寫的是「四日」。",
-      "next": "d11"
+      "next": "d11",
+      "en": "Six days! Becky counts the six new people. Then she turns and looks at the board on the wall. It says \"four days.\""
     },
     "d11": {
       "type": "line",
       "speaker": "innkeeper",
-      "text": "他寫四日，可是我們要等六日！前天說五日，今天說四日，沒有一次是對的。他根本就在騙我們！",
+      "text": "他寫四日，可是我們要等六日！昨天說五日，今天說四日，沒有一次是對的。他根本就在騙我們！",
       "en": "He wrote four days! First he said five, then four, and now we have to wait six! He is lying to us!",
       "next": "d12"
     },
     "d12": {
       "type": "narration",
-      "text": "通鋪裡一下子吵成一團。有人說麥子應該鎖起來，有人說後來的人不該分。莫里站在中間一直搓手，好不容易才插進一句話。",
+      "text": "通鋪裡一下子吵成一團。有人說早就知道不能只聽一個人的，有人說後來的人不該分。站在木板旁邊的葛蘭忽然大聲說話，大家從來沒有聽過他這麼大聲。",
+      "en": "Everybody starts to shout at once. Then Glenn, who is standing by the board, speaks very loudly. Nobody has heard him shout before.",
+      "next": "d12b"
+    },
+    "d12b": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我寫的時候，他們還沒有來！",
+      "en": "They were not here when I wrote it!",
+      "next": "d12c"
+    },
+    "d12c": {
+      "type": "narration",
+      "text": "他說完，自己站住了，好像聽見別人在說話。莫里站在中間一直搓手，好不容易才插進一句。",
+      "en": "Then he stops, as if someone else said it. Mori stands between them and rubs his hands. At last he finds a chance to speak.",
       "next": "d13"
     },
     "d13": {
@@ -870,7 +971,8 @@
     "d14": {
       "type": "narration",
       "text": "大家一下子都不說話了。貝琪張著嘴，忘了閉上。她剛才還說不要分給人家，原來吃的是人家的麥子。達克把帽子摘下來，拍掉上面的雪，又戴回去。",
-      "next": "d15"
+      "next": "d15",
+      "en": "Nobody says a word. Becky did not want to share, but the wheat belongs to them! Dirk takes off his hat, hits the snow off it, and puts it on again."
     },
     "d15": {
       "type": "line",
@@ -882,7 +984,8 @@
     "d16": {
       "type": "narration",
       "text": "有人聽了不好意思，往旁邊挪，把壁爐前面最暖的位置讓給礦工。只有貝琪還指著那塊木板，她認定葛蘭騙人。希爾薇看了你一眼。",
-      "next": "d17"
+      "next": "d17",
+      "en": "Some people feel bad and give the miners the warmest place. Only Becky still points at the board. Sylvie looks at you."
     },
     "d17": {
       "type": "line",
@@ -915,12 +1018,13 @@
     "d20": {
       "type": "narration",
       "text": "水滾了，鍋蓋被熱氣頂得喀喀響。巴特拿著空瓢站在鍋邊，卻沒有舀麥子，連圍裙都沒有繫。壁爐旁邊靠著一塊板子，是他用來記每天煮了幾瓢的。你拿起來看。",
-      "next": "p03"
+      "next": "p03",
+      "en": "The water is hot. Bart stands by the pot with an empty scoop, but he does not put in any wheat. You pick up his scoop board and read it."
     },
     "p03": {
       "type": "passage",
       "title": "廚房勺數板",
-      "text": "（線是巴特爺爺畫的，字是我寫的。他說一句，我寫一句，一句也不准改。米菈）\n\n【十二月六日，夜】\n麥兩袋，每袋九十瓢。司庫大人數一袋，我數一袋，數完對調，再數一遍。兩遍一樣，共一百八十瓢。奧娜的那一袋不算。\n人十八個。龍一條，牠說牠吃的東西不用瓢。雞一隻，吃掉在地上的。\n說好一人一天兩瓢，早一瓢，晚一瓢。\n\n【十二月七日】\n早，十八瓢。晚，十八瓢。剩一百四十四瓢。\n瓦奶奶說她吃不下，把半碗粥倒給了孫子。後來我去收碗，看見她正用手指刮碗底。這件事，我不知道該怎麼記。板子上只有「瓢」這一欄。\n芬恩拿半塊乳酪，要跟我換一瓢麥子。我說這裡不賣，他就把乳酪切成十八片，放進湯裡。每一片都薄得可以看見對面的人。\n夜裡，莫里問我，明天還剩多少？我說，明天的，明天才數得到。\n\n【十二月八日，天剛亮】\n大人把「五」改成「四」的時候，我在旁邊生火。我想說：「大人，您還沒有去看麥子。」我沒有說出口。一百四十四瓢，十八個人，算起來是四日，沒有錯。\n水還沒有滾，有人敲門，來了六個人。他們說，山口還要六日才通。\n早上的麥子還沒有下鍋，袋子裡仍舊是一百四十四瓢。\n\n十六年前的冬天，我心裡也有過一個數目。我走到大人面前，只問了半句，他說夠，我就回去把圍裙繫上，當作沒有這回事。\n今天我先把圍裙掛起來。沒有問清楚以前，我不繫。",
+      "text": "（線是巴特爺爺畫的，字是我寫的。他說一句，我寫一句，一句也不准改。米菈）\n\n【十二月七日，早餐以前】\n麥兩袋，每袋九十瓢。司庫大人數一袋，我數一袋，數完對調，再數一遍。兩遍一樣，共一百八十瓢。奧娜的那一袋不算。\n人十八個。龍一條，牠說牠吃的東西不用瓢。雞一隻，吃掉在地上的。\n說好一人一天兩瓢，早一瓢，晚一瓢。\n\n【十二月七日，夜】\n早，十八瓢。晚，十八瓢。剩一百四十四瓢。\n瓦奶奶說她吃不下，把半碗粥倒給了孫子。後來我去收碗，看見她正用手指刮碗底。這件事，我不知道該怎麼記。板子上只有「瓢」這一欄。\n芬恩拿半塊乳酪，要跟我換一瓢麥子。我說這裡不賣，他就把乳酪切成十八片，放進湯裡。每一片都薄得可以看見對面的人。\n剛才莫里問我，明天還剩多少？我說，明天的，明天才數得到。\n\n【十二月八日，天剛亮】\n大人把「五」改成「四」的時候，我在旁邊生火。我想說：「大人，您還沒有去看麥子。」我沒有說出口。一百四十四瓢，十八個人，算起來是四日，沒有錯。\n水還沒有滾，有人敲門，來了六個人。他們說，山口還要六日才通。\n早上的麥子還沒有下鍋，袋子裡仍舊是一百四十四瓢。\n\n十六年前的冬天，我心裡也有過一個數目。我走到大人面前，只問了半句，他說夠，我就回去把圍裙繫上，當作沒有這回事。\n今天我先把圍裙掛起來。沒有問清楚以前，我不繫。",
       "glossary": [
         {
           "word": "瓢",
@@ -939,7 +1043,7 @@
         {
           "id": "m5-snowbound-p03-1",
           "level": "retrieve",
-          "prompt": "第一天晚上，他們怎麼確定麥子一共有一百八十瓢？",
+          "prompt": "早餐以前，他們怎麼確定麥子一共有一百八十瓢？",
           "choices": [
             "照貨單上寫的數目，直接乘起來",
             "兩個人各數一袋，再對調重數一遍",
@@ -947,7 +1051,7 @@
             "司庫大人一個人數，巴特在旁邊記"
           ],
           "answer": 1,
-          "explanation": "十二月六日那一段寫著：「司庫大人數一袋，我數一袋，數完對調，再數一遍。兩遍一樣」。兩個人都動了手，兩袋也都數到了。"
+          "explanation": "第一段寫著：「司庫大人數一袋，我數一袋，數完對調，再數一遍。兩遍一樣」。兩個人都動了手，兩袋也都數到了。"
         },
         {
           "id": "m5-snowbound-p03-2",
@@ -1013,8 +1117,8 @@
     },
     "t03": {
       "type": "tale",
-      "title": "葛蘭站在木板前面",
-      "text": "葛蘭站在木板前面。\n\n木板上寫著「四日」，旁邊有他的名字。他只要說一句「早上寫的時候，礦工還沒有來，所以沒有錯」就行了。這是實話。希爾薇知道，芬恩知道，連貝琪也慢慢把手指放了下來。誰都怪不了他。\n\n他看著那個「四」字，看了很久，然後拿起木炭。\n\n他沒有把字抹掉。他在上面畫了一條橫線，從頭畫到尾，畫得很直，底下的字還看得清清楚楚。\n\n「這個數目，不能用了。」他轉過身，對著二十三張臉說，「我改它的時候，沒有點燈，沒有走過來看麥子，也沒有想過外面還有沒有人。昨天是五，我就寫四。」\n\n他停了一下。\n\n「十六年前的冬天，我也是這樣。有人問我糧食夠不夠，我沒有去數，我說的是上一次的答案。那是昨天的雞。我只記得牠昨天還在，沒有去看今天還在不在。」\n\n鍋蓋喀喀地響。巴特低著頭，看著手裡那支空瓢。\n\n「哪一隻雞？」\n\n說話的是珊妮。她抱著雞籠，兩隻手臂圈得緊緊的。\n\n「牠昨天也在。」她說，「今天也在！」\n\n雞在籠子裡咕了一聲。\n\n不知道是誰先笑出來的，也許是那六個礦工當中的一個。笑聲很小，像壁爐裡迸出來的一點火星，跳到莫里那裡，跳到米菈那裡，繞過了半間屋子。葛蘭也笑了，笑完，用袖子擦了擦眼睛。\n\n然後他站在那裡，等著。\n\n你知道他在等什麼。十六年來他一直相信，只要把這句話當著大家的面說出來，屋頂就會塌下來。\n\n屋頂還在。樑上掉下來一點灰，落在他肩膀上，就這樣。\n\n貝琪哼了一聲，拿起地上的燈，用力塞進他手裡。\n\n「擦什麼眼睛？」她說，「還不快來數！水都要燒乾了。」",
+      "title": "葛蘭打開鎖",
+      "text": "葛蘭站在木板前面。\n\n木板上寫著「四日」，旁邊有他的名字。他剛才說的是實話，早上寫的時候，礦工還沒有來，所以他沒有錯。希爾薇知道，芬恩知道，連貝琪也慢慢把手指放了下來。誰都怪不了他。\n\n他看著那個「四」字，拿起木炭。\n\n他沒有把字抹掉。他在上面畫了一條橫線，從頭畫到尾，畫得很直，底下的字還看得清清楚楚。\n\n「這個數目，不能用了。」他轉過身，對著二十三張臉說，「我改它的時候，沒有點燈，沒有走過來看麥子，也沒有想過外面還有沒有人。昨天是五，我就寫四。」\n\n他停了一下，看著門口那排還在滴水的靴子，本來是十八雙，現在是二十四雙。\n\n「那年冬天也是這樣。」他說，「有人問我夠不夠，我說了。說完以後，又來了好多人。我說的那個數目，是昨天的雞。我只記得牠昨天還在，沒有去看今天還在不在。」\n\n鍋蓋喀喀地響。巴特低著頭，看著手裡那支空瓢。\n\n「哪一隻雞？」\n\n說話的是珊妮。她抱著雞籠，兩隻手臂圈得緊緊的。\n\n「牠昨天也在。」她說，「今天也在！」\n\n雞在籠子裡咕了一聲。\n\n不知道是誰先笑出來的，也許是那六個礦工當中的一個。笑聲很小，像壁爐裡迸出來的一點火星，跳到莫里那裡，跳到米菈那裡，繞過了半間屋子。葛蘭沒有笑，可是他的肩膀放下來了一點。\n\n他把手伸到腰上，解下那把鑰匙。鎖打開，鐵鍊嘩啦一聲掉在地上，誰也沒有去撿。\n\n瓦奶奶又問了一次，跟第一天晚上一樣：\n\n「大人，夠不夠吃？」\n\n「我不知道。」葛蘭說。\n\n屋子裡很安靜。你以為會有人罵他，或者有人哭。他自己好像也這樣以為，兩隻手握得緊緊的。\n\n「我不知道夠不夠。」他又說了一次，「我們一起去數。」\n\n「我七十歲了。」瓦奶奶說，「還要我數？」\n\n「要。您數一遍，我數一遍。」\n\n貝琪哼了一聲，拿起地上的燈，用力塞進他手裡。\n\n「那還站著做什麼？」她說，「快來數！水都要燒乾了。」",
       "glossary": [
         {
           "word": "橫線",
@@ -1030,7 +1134,8 @@
     "d22": {
       "type": "narration",
       "text": "這一次，誰也沒有坐著看。兩個人數，兩個人對，其他人圍成一圈，跟著念出聲音。麥子還是一百四十四瓢。你算給大家聽：一人一天一瓢，剛好可以吃六日。",
-      "next": "d23"
+      "next": "d23",
+      "en": "This time, nobody sits and watches. Two people count, and two people check. There are 144 scoops. With one scoop a day each, that is six days."
     },
     "d23": {
       "type": "line",
@@ -1042,7 +1147,8 @@
     "d24": {
       "type": "narration",
       "text": "巴特繫上圍裙，正要把麥子倒進鍋裡，角落裡有人站了起來，是尼爾的爸爸諾姆。礦工在雪裡走了一夜，臉色都沒有他白。",
-      "next": "d25"
+      "next": "d25",
+      "en": "Bart puts on his apron. Then someone stands up in the corner. It is Norm, Niall's father. His face is whiter than the snow."
     },
     "d25": {
       "type": "line",
@@ -1063,6 +1169,14 @@
       "speaker": "messenger",
       "text": "我走到她床邊，站了很久，就是不敢叫醒她。後來我把麥子放回去，拿尼爾的鞋帶把袋口綁好。對不起，我早上就該說了。",
       "en": "I stood by her bed for a long time, but I could not speak. I put the wheat back and tied the bag with Niall's shoelace. I am sorry.",
+      "next": "d27b"
+    },
+    "d27b": {
+      "type": "line",
+      "speaker": "messenger",
+      "text": "我小時候，我們村裡有自己的倉，半夜餓了，去敲門就有。後來倉搬走了，要先寫單子。我站在她床邊，不知道怎麼敲。",
+      "en": "When I was a boy, our village had its own granary. If you were hungry at night, you just knocked. Then they took it away. I forgot how to knock.",
+      "listen": "knock",
       "next": "d28"
     },
     "d28": {
@@ -1074,7 +1188,8 @@
     "d29": {
       "type": "narration",
       "text": "貝琪這才知道，自己冤枉了柯爾。她轉過頭去，嘴巴張開又閉上，閉上又張開。最後她扠著腰站起來，聲音大得把雞嚇了一跳。",
-      "next": "d30"
+      "next": "d30",
+      "en": "Now Becky knows she was wrong about the roof man. She opens her mouth and closes it again. At last she stands up and shouts so loudly that the hen jumps."
     },
     "d30": {
       "type": "line",
@@ -1094,12 +1209,14 @@
     "d32": {
       "type": "narration",
       "text": "貝琪說不出話來，抓起自己最厚的那條毯子，往柯爾頭上一扔，頭也不回地走開了。過了一會兒，毯子底下傳出一個悶悶的聲音：「謝謝。」",
-      "next": "e01"
+      "next": "e01",
+      "en": "Becky cannot speak. She throws her thickest blanket over the roof man's head and walks away. A small voice comes from under the blanket. \"Thank you.\""
     },
     "e01": {
       "type": "narration",
       "text": "吃過早餐，還有一件事沒有說定。剩下的麥子一人一天一瓢，撐六日，一瓢也不多。要是路晚一天才通怎麼辦？大家又看著屋子中間，奧娜的那袋麥種。",
-      "next": "e02"
+      "next": "e02",
+      "en": "After breakfast, there is one more question. The wheat is just enough for six days. What if the road opens one day late? Everyone looks at Ona's bag."
     },
     "e02": {
       "type": "line",
@@ -1158,7 +1275,8 @@
     "f01": {
       "type": "narration",
       "text": "大家都同意不動麥種。柯爾第一個走過來，用麻繩在袋口打了一個結。接著是達克、薇拉、瓦奶奶……二十四個人，二十四個結，袋口像掛了一串葡萄。",
-      "next": "f02"
+      "next": "f02",
+      "en": "Everyone says yes. The roof man is the first to tie a knot on the bag. Then come Dirk, Vera, and Granny Wa. Twenty-four people make twenty-four knots."
     },
     "f02": {
       "type": "line",
@@ -1178,7 +1296,8 @@
     "g01": {
       "type": "narration",
       "text": "聽到還有一條後路，好幾個人的肩膀都鬆了一點。奧娜想了想，向巴特借來一支木瓢，端端正正擺在麻袋上面，提醒大家，時候還沒有到。",
-      "next": "g02"
+      "next": "g02",
+      "en": "There is still another way out, so people feel better. Ona asks Bart for a wooden scoop and puts it on top of the bag. It means \"not yet.\""
     },
     "g02": {
       "type": "line",
@@ -1197,21 +1316,7 @@
     "t04": {
       "type": "tale",
       "title": "明天早上再數一次",
-      "text": "那天晚上的湯很稀，稀得照得見屋樑。\n\n巴特站在鍋子旁邊替大家盛湯，盛一碗，說一遍：「今天的湯，我加了水。」說到第七遍，他的聲音才不抖了。有個礦工一口氣喝完，把碗翻過來給他看，說這算什麼，他在礦坑裡喝過更稀的，喝到一半，還發現裡面有一塊石頭。\n\n葛蘭把木板擦乾淨，重新寫。這一次他寫得很長，擠成了三行：\n\n六日。二十四個人，每人每日一瓢。\n十二月八日早上，大家一起數的。\n明天早上再數一次。\n\n寫到日期的時候，他的手停了一下。\n\n「怎麼了？」你問。\n\n「十六年前的今天，」他說，「有一個人站在外面那面牆前，用木炭畫線。他數了三遍。」他沒有再往下說，把最後一行寫完了。\n\n瓦奶奶坐在壁爐邊，瞇著眼睛看那塊木板。\n\n「你這個人真奇怪。」她說，「一樣是寫數目，今天這一張，我一看就懂。從前那一張，我想了十六年，也沒有想通。」\n\n「哪一張？」葛蘭問。\n\n「那年春天，雪剛融完，有人站在城門口，念一張報告給大家聽，說是衡塔的葛蘭大人寫的。」老人家閉上眼睛，一個字一個字往外找，「『前四十日，平均每日十六袋，一切如常。』我站在底下聽，心裡一直想：那個十六，到底是哪一天？」\n\n屋子那一頭，礦工正在教孩子們用石子打彈珠，笑成一團。葛蘭沒有笑。他慢慢放下木炭，手指黑黑的，在燈下張開，又收起來。\n\n「那張紙，」他說，「還在樓上。」\n\n樓上是從前記帳的地方。舊帳箱太重，要用吊籃才放得下來。葛蘭早就說要把舊帳搬下來重看，布莉姊妹的絞盤卻修了半個月，還沒有修好。\n\n大廳裡，石頭磨著石頭的聲音又響了起來。\n\n「十六。」那個聲音說，「十六。十六在哪裡？」",
-      "glossary": [
-        {
-          "word": "如常",
-          "meaning": "和平常一樣"
-        },
-        {
-          "word": "平均",
-          "meaning": "把總數分成一樣多的幾份，每一份的數目"
-        },
-        {
-          "word": "絞盤",
-          "meaning": "轉動大輪子，用繩子拉起重物的工具"
-        }
-      ],
+      "text": "那天晚上的湯很稀，稀得照得見屋樑。\n\n巴特站在鍋子旁邊替大家盛湯，盛一碗，說一遍：「今天的湯，我加了水。」說到第七遍，他的聲音才不抖了。有個礦工一口氣喝完，把碗翻過來給他看，說這算什麼，他在礦坑裡喝過更稀的，喝到一半，還發現裡面有一塊石頭。\n\n小龍問，牠算不算一個人。大家表決，結果是牠跟你合算一份。牠很生氣，要你拿木炭在碗中間畫一條線。你畫了，牠量了三次，說牠那一半比較小。\n\n葛蘭把木板擦乾淨，重新寫。這一次他寫得很長，擠成了三行：\n\n六日。二十四個人，每人每日一瓢。\n十二月八日早上，大家一起數的。\n明天早上再數一次。\n\n寫到日期的時候，他的手停了一下。\n\n「怎麼了？」你問。\n\n「十六年前的今天，」他說，「有一個人站在外面那面牆前，用木炭畫線。他數了三遍。」他沒有再往下說，把最後一行寫完了。\n\n舊的那塊木片，寫著「四日」，畫著一條橫線，他也沒有丟。他把它靠在新的旁邊。\n\n屋子那一頭，礦工正在教孩子們用石子打彈珠，笑成一團。奧娜替尼爾把另外一條鞋帶也換成紅的，這樣兩隻腳才一樣。柯爾在修雞籠，修好了，珊妮跟他說謝謝，他想了想，說不客氣，然後扳著手指，好像在算這是第幾句。\n\n貝琪沒有過去。她把毯子披在肩膀上，坐到葛蘭對面，坐得很近，看著他。\n\n「我問你一件事。」她說，「我姊姊住在石磨鎮。去年我們才知道，你在秤上動手腳，每一戶每次領糧都多收一勺，收了九年。」\n\n打彈珠的聲音停了。\n\n「你今天敢說你不知道。」貝琪說，「那一件事，你為什麼不老實說？」",
       "next": "e90"
     },
     "e90": {
@@ -1225,12 +1330,14 @@
     "h01": {
       "type": "narration",
       "text": "你快睡著的時候，聽見很輕的腳步聲停在麥種旁邊。你睜開一隻眼睛，原來是貝琪。她摸到自己打的那個結，拉緊一點，又拍了兩下，才安心回去睡。",
-      "next": "e91"
+      "next": "e91",
+      "en": "You are almost asleep when you hear soft feet near the seeds. It is Becky. She finds her own knot, pulls it tight, and goes back to bed."
     },
     "i01": {
       "type": "narration",
       "text": "你快睡著的時候，看見貝琪把鋪蓋搬到了麥種旁邊。她睡著了，一隻手還從毯子裡伸出來，搭在那支木瓢上，說到做到。",
-      "next": "e92"
+      "next": "e92",
+      "en": "You are almost asleep when you see Becky move her bed next to the seeds. She sleeps with one hand on the wooden scoop."
     },
     "e91": {
       "type": "ending",

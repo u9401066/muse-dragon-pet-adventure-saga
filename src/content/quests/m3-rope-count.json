@@ -1,0 +1,794 @@
+{
+  "questId": "m3-rope-count",
+  "title": "單子上寫著夠",
+  "curriculum": [
+    "數 N-3-3",
+    "數 N-3-8",
+    "自 INa-II-2"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 10,
+  "status": "published",
+  "zone": "millstone",
+  "giver": "小布",
+  "note": "衡塔的單子來了，上面寫著：石磨鎮，夠。湯瑪不放心，想自己再數一次，可是膝蓋爬不上麥堆，就來找孩子們幫忙。",
+  "needs": [
+    "done:m3-growing-granary"
+  ],
+  "cast": {
+    "elder": "貝嬸",
+    "ruben": "波頓",
+    "shipwright": "葛羅",
+    "woman": "艾妲"
+  },
+  "beats": [
+    {
+      "object": "thomas",
+      "at": "a01",
+      "until": "b01",
+      "objective": "衡塔的單子送到了，去糧倉前面看看波頓和湯瑪在說什麼"
+    },
+    {
+      "object": "hall-sacks",
+      "at": "b01",
+      "until": "c01",
+      "objective": "走進糧倉，和孩子們一起用繩子量麥袋"
+    },
+    {
+      "object": "hall-table",
+      "at": "c01",
+      "until": "d01",
+      "objective": "到糧倉裡的桌子旁邊，把算出來的數目告訴大人"
+    },
+    {
+      "object": "granary",
+      "at": "d01",
+      "objective": "走到糧倉外面，把算法寫在石牆上"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "thomas",
+      "talk": [
+        "現在有人問我麥子夠不夠，我就說，你等一下，我去拿繩子。",
+        "葛羅又跑來量了兩次。他說他只是路過。"
+      ]
+    },
+    {
+      "object": "bram",
+      "talk": [
+        "我們七個人都有自己的一段繩子！我量過糧倉，量過鵝，還量過湯瑪爺爺的鬍子，兩個結。"
+      ]
+    },
+    {
+      "object": "granary",
+      "talk": [
+        "牆上「七十六」的旁邊，多了五行新的算法。最底下寫著：「誰都可以再量一次。」"
+      ]
+    }
+  ],
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十一月十五日，天氣一下子變冷了，山頂已經白了一圈。糧倉前面，波頓拿著一張蓋了紅印的單子，笑得嘴巴都合不起來。",
+      "en": "It is November. It is cold now. There is snow on the mountain. Boton has a paper with a red mark. He is very happy.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "衡塔的單子到了！大家聽好，只有一個字最重要。夠！",
+      "en": "The paper from the Scale Tower is here! One word is important. Enough!",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "衡塔的單子",
+      "text": "【衡塔　發給石磨鎮鎮長】\n\n石磨鎮。\n\n一日三袋。\n\n到雪融，一百二十日。\n\n共三百六十袋。\n\n今年收成，夠。\n\n各地不必自行計算。若有疑問，以本單為準。\n\n【背面，鎮長波頓寫】\n\n請貼在糧倉門口，讓大家放心。",
+      "glossary": [
+        {
+          "word": "雪融",
+          "meaning": "雪化成水，春天要來的時候"
+        },
+        {
+          "word": "以本單為準",
+          "meaning": "照這張單子寫的才算數"
+        },
+        {
+          "word": "自行",
+          "meaning": "自己做"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-rope-count-p01-1",
+          "level": "retrieve",
+          "prompt": "單子上說，石磨鎮一天吃多少麥子？",
+          "choices": [
+            "兩袋",
+            "三袋",
+            "四袋",
+            "十袋"
+          ],
+          "answer": 1,
+          "explanation": "單子上寫著「一日三袋」。"
+        },
+        {
+          "id": "m3-rope-count-p01-2",
+          "level": "infer",
+          "prompt": "三百六十袋，是怎麼算出來的？",
+          "choices": [
+            "三百加上六十",
+            "一百二十加上三",
+            "三乘以一百二十",
+            "三百六十五減掉五"
+          ],
+          "answer": 2,
+          "explanation": "一天三袋，要吃一百二十天。3×120＝360，所以是三百六十袋。"
+        },
+        {
+          "id": "m3-rope-count-p01-3",
+          "level": "interpret",
+          "prompt": "「各地不必自行計算」這句話，是要大家怎麼做？",
+          "choices": [
+            "自己先算，再寄去衡塔",
+            "每天派人去問衡塔",
+            "把單子收好，不要給人看",
+            "不用算，相信單子就好"
+          ],
+          "answer": 3,
+          "explanation": "「自行計算」就是自己算。寫單子的人請大家不必自己算，照單子上寫的就好。"
+        }
+      ],
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "衡塔說夠，那就是夠。太好了，今年可以睡個好覺。",
+      "en": "The Scale Tower says \"enough.\" So it is enough. I can sleep well this winter.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "圍過來的人都鬆了一口氣。只有湯瑪沒有笑。他接過單子，看了很久，再回頭看看牆上自己寫的「七十六」。",
+      "en": "Everyone is happy. But Thomas does not smile. He reads the paper. He looks at the wall behind him.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "他們有來我們的糧倉數過嗎？我怎麼沒有看到？",
+      "en": "Did they come here and count? I did not see them.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "那麼遠，怎麼會來呢？衡塔不用來，也知道。",
+      "en": "It is very far. They do not come. They just know.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "那個扛石斗的人教過我們，沒有親手數過的東西，不要說出數目。我想自己再數一次。",
+      "en": "The man with the stone box taught us this. \"Count it with your own hands. Then say the number.\" I want to count it again.",
+      "next": "a07a"
+    },
+    "a07a": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "不用啦，湯瑪。外面這麼冷，你的膝蓋又不好。單子上都寫了夠，還有什麼好數的？",
+      "en": "No need, Thomas. It is so cold. Your knees are bad. The paper says \"enough.\" Why count?",
+      "next": "a07b"
+    },
+    "a07b": {
+      "type": "narration",
+      "text": "湯瑪走進門裡，拿出一疊舊單子，在石階上一張一張排開。去年的寫著：一日三袋，一百二十日，夠。前年的也一樣。再前一年的，還是一樣。",
+      "en": "Thomas takes out some old papers. Last year: three bags a day, enough. The year before: three bags a day, enough. They are all the same!",
+      "next": "a07c"
+    },
+    "a07c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這跟天氣籤好像喔！每一張都寫一樣的字。",
+      "en": "It is just like the weather paper! They all say the same thing.",
+      "listen": "weather",
+      "next": "a07d"
+    },
+    "a07d": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "上一次，我看見牆上寫著一百二十，就沒有再算。等我發現不對，已經過了十天。這一次，我想先數，再放心。",
+      "en": "Last time, I saw the number on the wall. I did not count. I was ten days late. This time, I want to count first.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "湯瑪扶著梯子，才爬了兩格，膝蓋就「喀」的一聲。他慢慢爬下來，坐在石階上揉腿。他今年七十歲了。",
+      "en": "Thomas goes up the ladder. One step. Two steps. \"Crack!\" says his knee. He sits down.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "麥袋疊得那麼高，我飛上去數！一袋、兩袋、三袋……啊，我是不是數過這一袋了？",
+      "en": "I can fly up and count! One, two, three. Oh. Did I count this one already?",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "不要一袋一袋數啦。學舍上次量操場，老師叫我們用繩子。我們七個人去量！",
+      "en": "Do not count every bag. We can use a rope! Our teacher showed us. All seven of us can help!",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "糧倉裡涼涼的，麥袋一袋靠著一袋，從地上疊到梁下。孩子們抱來一大捆繩子，你看我，我看你，不知道從哪裡開始。",
+      "en": "You go inside. The bags go up, up, up. The children have a long rope. Where do you start?",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "要用繩子量出一共有幾袋，該怎麼做？排出先後。",
+      "items": [
+        "把一袋麥子的寬量好，在繩子上打一個結",
+        "照同樣的寬，把整條繩子都打上結",
+        "從門口拉到牆邊，數一排有幾袋",
+        "從前面拉到後面，數一層有幾排",
+        "把繩子從頂上垂到地上，數疊了幾層"
+      ],
+      "hint": "先做一把尺，再一個方向一個方向量。",
+      "explanation": "先讓每一個結都一樣寬，繩子才能當尺用。量出一排幾袋、一層幾排、疊了幾層，再乘起來，就不用一袋一袋數。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "小布量寬，兩個小的拉著繩子的尾巴，其他人數結。「一、二、三……」數到第七個結，繩子「啪」一聲斷了，拉尾巴的兩個人滾進空麻袋裡。",
+      "en": "Bram pulls the rope. The others count. \"One, two, three.\" Snap! The rope breaks. Two children fall into some empty bags.",
+      "next": "b02a"
+    },
+    "b02a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我的尾巴也可以當繩子！你們看，從這裡到這裡，一條尾巴！",
+      "en": "My tail can be a rope, too! Look! From here to here is one tail!",
+      "next": "b02b"
+    },
+    "b02b": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "不行啦。你的尾巴會動，剛才是一條，現在又變成一條半了。",
+      "en": "No. Your tail moves. It was one tail. Now it is one and a half!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "希爾薇撿起斷掉的兩頭。她一邊問那兩個孩子有沒有受傷，一邊動了兩下手，連看都沒有看，繩子就接好了。小布的媽媽艾妲送熱湯來，剛好站在旁邊看見了。",
+      "en": "Sylvie takes the two ends. \"Are you OK?\" she asks the children. Her hands move two times. The rope is good again. Ada is here with some soup. She sees it.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "妳剛才打的這個結，跟我打的一模一樣。妳在哪裡學的？",
+      "en": "That is my knot. Where did you learn it?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我……不知道。我的手自己就這樣打了。",
+      "en": "I do not know. My hands just did it.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "艾妲把那個結握在手裡，看了看希爾薇，沒有再問。你把這個結的樣子，畫進《旅人手札》裡。",
+      "en": "Ada holds the knot. She looks at Sylvie, but she does not ask again. You draw the knot in your book.",
+      "next": "b06a"
+    },
+    "b06a": {
+      "type": "narration",
+      "text": "大家喝完湯，繼續量。小布說一排有十袋，圍著綠圍巾的男孩說是十一袋。兩個人都說自己數了兩次，越說越大聲，連屋頂上的麻雀都飛走了。",
+      "en": "They eat the soup and start again. \"Ten bags!\" says Bram. \"No, eleven!\" says another boy. They get louder and louder.",
+      "listen": "eleven",
+      "next": "b06b"
+    },
+    "b06b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "先不要吵。你們一個一個指給對方看，自己剛才數的是什麼。",
+      "en": "Do not shout. Show each other. What did you count?",
+      "next": "b06c"
+    },
+    "b06c": {
+      "type": "narration",
+      "text": "綠圍巾指著繩子上的結，從頭數到尾，真的有十一個。小布指著麥袋，一袋一袋數過去，也真的是十袋。兩個人都愣住了。",
+      "en": "The boy points at the knots. There are eleven. Bram points at the bags. There are ten. They look at each other.",
+      "next": "b06d"
+    },
+    "b06d": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我看出來了！繩子的頭也有一個結。結有十一個，結跟結的中間只有十格！",
+      "en": "I see it! There is a knot at the start of the rope. Eleven knots, but only ten spaces!",
+      "next": "b06e"
+    },
+    "b06e": {
+      "type": "narration",
+      "text": "原來兩個人都沒有數錯，只是一個數結，一個數格子。小布從帽子上拆下一截毛線，綁在第一個結上：「這個結不算，從下一個開始數。」綠圍巾替他拉緊。",
+      "en": "They were both right! Bram ties some yarn on the first knot. \"Do not count this one,\" he says. \"Start from the next one.\"",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "branch",
+      "if": {
+        "flag": "done:q3-half-boat"
+      },
+      "then": "b08",
+      "else": "b09"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "等一下！牆邊那五疊不要算進去。那是葛蕾塔替別人留的，上面有小布包。",
+      "en": "Wait! Do not count those five piles. Greta keeps them for her friends.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "量完了。小布趴在地上，把三個數目寫下來。他怕算錯，又從另一頭量回來，連鵝都被他叫去壓住繩子。",
+      "en": "You finish. Bram writes three numbers on a paper. Then he starts at the other end and does it again.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "小布的量麥單",
+      "text": "【十一月十五日，在糧倉裡量】\n\n一排：十袋。\n一層：五排。\n從地上疊到上面：八層。\n\n【從另一頭再量一次】\n\n一排：十袋。一層：五排。疊起來：八層。\n跟第一次一樣。\n\n【問磨坊的蘿絲姊姊】\n\n現在鎮上一天要磨幾袋麥子？\n她說：「四袋。北邊來的人，有幾家留下來了。小孩也長大了，比從前會吃。」\n\n【問湯瑪爺爺】\n\n還要幾天雪才會融？\n他說：「從明天算起，一百二十天。」\n\n【還沒算】\n\n一共有幾袋？可以吃幾天？",
+      "glossary": [
+        {
+          "word": "磨",
+          "meaning": "用石頭把麥子壓成粉"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-rope-count-p02-1",
+          "level": "infer",
+          "prompt": "糧倉裡一共有幾袋麥子？",
+          "choices": [
+            "二十三袋",
+            "五十袋",
+            "八十袋",
+            "四百袋"
+          ],
+          "answer": 3,
+          "explanation": "一層有五排，一排十袋，10×5＝50，一層五十袋。疊了八層，50×8＝400，一共四百袋。"
+        },
+        {
+          "id": "m3-rope-count-p02-2",
+          "level": "infer",
+          "prompt": "一天吃四袋，這些麥子可以吃幾天？",
+          "choices": [
+            "四十天",
+            "八十天",
+            "一百天",
+            "一百二十天"
+          ],
+          "answer": 2,
+          "explanation": "400÷4＝100，剛好吃一百天。"
+        },
+        {
+          "id": "m3-rope-count-p02-3",
+          "level": "infer",
+          "prompt": "吃一百二十天要幾袋？還差幾袋？",
+          "choices": [
+            "要四百八十袋，差八十袋",
+            "要四百八十袋，差二十袋",
+            "要三百六十袋，一袋也不差",
+            "要五百二十袋，差一百二十袋"
+          ],
+          "answer": 0,
+          "explanation": "4×120＝480，要四百八十袋。480－400＝80，還差八十袋。"
+        },
+        {
+          "id": "m3-rope-count-p02-4",
+          "level": "interpret",
+          "prompt": "小布為什麼要從另一頭再量一次？",
+          "choices": [
+            "第一次量完，把數目弄丟了",
+            "他想看看兩次的結果一不一樣",
+            "他喜歡看鵝壓住繩子",
+            "老師規定每樣東西要量兩次"
+          ],
+          "answer": 1,
+          "explanation": "兩次量出來都一樣，就比較不會是量錯了。單子上也寫著：「跟第一次一樣。」"
+        }
+      ],
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "七個孩子各算各的，算完把紙攤在一起。七張紙上都寫著同一個數目：差八十袋。沒有人歡呼，大家忽然都安靜下來。",
+      "en": "Seven children, seven papers. All the papers say the same thing. Eighty bags short. Nobody says a word.",
+      "next": "b10a"
+    },
+    "b10a": {
+      "type": "narration",
+      "text": "「要跟大人說嗎？」最小的女孩問，「他們今天早上那麼高興。」綠圍巾說，不然先不要講，說不定今年的雪會早一點融。",
+      "en": "\"Do we tell the grown-ups?\" asks the smallest girl. \"They were so happy this morning.\" \"Maybe the snow will go early,\" says a boy.",
+      "next": "b10b"
+    },
+    "b10b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "要是今年的雪，沒有早一點融呢？",
+      "en": "And what if it does not?",
+      "next": "b10c"
+    },
+    "b10c": {
+      "type": "narration",
+      "text": "大家低頭看著紙上的八十。外面有人在笑，是貝嬸在跟柯提說，衡塔的單子到了，今年可以多烤幾次餅。小布把紙摺好，又打開，又摺好。",
+      "en": "They look at the number. You can hear Beth outside. \"We have enough wheat!\" she says. \"I will make more cakes!\" Bram folds his paper. He opens it. He folds it again.",
+      "next": "b10d"
+    },
+    "b10d": {
+      "type": "line",
+      "speaker": "boy",
+      "expr": "sad",
+      "text": "我來說。可是你們都要站在我旁邊，一個都不可以先回家。",
+      "en": "I will tell them. But stay with me. Nobody goes home first.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "傍晚，大人都到糧倉來了。小布站在桌子旁邊，把紙舉得高高的，手有一點抖。他把三個數目從頭念了一遍。",
+      "en": "In the evening, the grown-ups come. Bram stands by the table. He holds up his paper. He reads the numbers.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "所以……到雪融的時候，會少二十天。差八十袋。",
+      "en": "So the food is for one hundred days. That is twenty days short. We need eighty more bags.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "沒有人說話。波頓把衡塔的單子拿起來，看了一次，又看一次。上面真的寫著「夠」。",
+      "en": "Nobody speaks. Boton looks at the paper from the Scale Tower. He looks again. It still says \"enough.\"",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "小孩子量的，不算！",
+      "en": "Children did this. It does not count!",
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "shipwright",
+      "prompt": "葛羅說了四句話。哪幾句跟桌上的東西對不上？",
+      "claims": [
+        {
+          "text": "這麼冷的天，路上的雪沒有那麼快融。這一點，單子寫得對。"
+        },
+        {
+          "text": "他們只量一次，哪裡知道對不對？",
+          "evidence": "sheet",
+          "reply": "……兩次？還請鵝幫忙壓繩子？好吧，這隻鵝比我仔細。"
+        },
+        {
+          "text": "單子說一天三袋，我們就是一天吃三袋。",
+          "evidence": "mill",
+          "reply": "這是我自己的字。昨天四袋，前天也四袋……我天天在磨，怎麼就沒有想到？"
+        },
+        {
+          "text": "我活到這把年紀，沒聽過有人拿繩子量麥子的。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "slip",
+          "title": "衡塔的單子",
+          "quote": "「一日三袋。到雪融，一百二十日。」"
+        },
+        {
+          "id": "sheet",
+          "title": "小布的量麥單",
+          "quote": "「從另一頭再量一次。跟第一次一樣。」"
+        },
+        {
+          "id": "mill",
+          "title": "磨坊的領麥簿",
+          "quote": "「十一月十三日，磨四袋。十一月十四日，磨四袋。葛羅。」"
+        }
+      ],
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "葛羅的臉紅紅的，伸手就要搶繩子：「我自己量！」你要怎麼辦？",
+      "options": [
+        {
+          "text": "把繩子交給他，請他自己從頭量一遍",
+          "next": "c06",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "garo-measured"
+            }
+          ]
+        },
+        {
+          "text": "拉住繩子另一頭，跟他一起量",
+          "next": "c07",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "garo-together"
+            }
+          ]
+        }
+      ]
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "給你。每一個結都要拉直喔，不可以用跳的。",
+      "en": "Here you are. Pull it straight, please. No jumping.",
+      "next": "t01"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "……好吧。你拉那一頭。先說好，我量得很慢，我不要你們催我。",
+      "en": "All right. You take that end. But I am slow. Do not hurry me.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "葛羅把麥子又量了一遍",
+      "text": "葛羅捲起袖子，把鬍子塞進衣領裡，免得被繩子纏住。\n\n蘿絲把燈掛高一點。大人都圍在旁邊看，連波頓也踮起腳尖。葛羅先檢查繩子上的結，一個一個跟麥袋比過去，想找出一個太寬的，或是太窄的。他找了好久，一個也沒有找到。\n\n他不甘心，抱出最胖的一袋來量，多了一根手指。又抱出最瘦的一袋，少了一根手指。\n\n「胖的多一點，瘦的少一點，加起來剛剛好。」黛恩老師說。\n\n「我知道！」葛羅說。\n\n「結還可以。」他說，「那是你們運氣好。」\n\n他把繩子拉直。\n\n「一排，十袋。」他大聲念，「哼，這個誰都會數。」\n\n他走到另一邊，彎下腰。\n\n「五排。」\n\n聲音小了一點。\n\n接著要量疊了幾層。葛羅不肯讓孩子爬，自己扶著梯子上去，把繩子從最高的那一袋垂下來，要小布在下面看結。繩子晃來晃去，晃到幼龍的鼻子上。幼龍打了一個噴嚏，麥灰飛得滿屋子都是。\n\n「等一下！」葛羅在上面喊，「說不定只有外面疊得漂亮，裡面是空的！」\n\n大家都愣住了。這件事，連孩子們也沒有想到。\n\n葛羅把手伸進麥袋的縫裡，一直伸到肩膀，臉都貼在麻袋上了。他摸了好久，摸到的還是麥袋。他換一邊，再伸進去摸，也是麥袋。\n\n「後面也有。」他說，好像有一點放心，又好像有一點失望。\n\n「八層。」小布在下面說。\n\n「你再看一次。」\n\n「八層。」\n\n「換一個人看。」\n\n七個孩子輪流看，每個人都說八層。波頓也來看，看完咳了一聲，說是八層。最小的那個還不太會數，她先數成七層，自己又從頭數，數了三遍，抬起頭說：「八。」\n\n葛羅在梯子上坐了好一會兒。杜根在下面扶著梯子，手都痠了，也沒有催他。糧倉裡好安靜，只聽得到他嘴裡念著：「五十，一百，一百五十……」他每念一次，就扳下一根手指頭。扳到第八根，他停住了。\n\n他慢慢爬下來，把鬍子從衣領裡拉出來。蘿絲把記好的紙遞給他，上面寫著十、五、八。他沒有接。兩撇鬍子都垂了下來。\n\n「怎麼樣？」蘿絲問。\n\n「算。」葛羅說。\n\n「你還要算什麼？」\n\n「我是說，他們量的，算。」\n\n他把繩子捲好，一圈一圈，捲得很整齊，然後兩隻手捧著，還給小布。\n\n「借我一段，好不好？」他小聲說，「我想帶回去量磨坊。」\n\n「可以啊。」小布說，「可是第一個結不算喔。」\n\n「我當然知道。」葛羅把繩子放進口袋，走到門口，又走了回來。\n\n「哪一頭是第一個？」",
+      "glossary": [
+        {
+          "word": "纏住",
+          "meaning": "一圈一圈繞著，拉不開"
+        },
+        {
+          "word": "麥灰",
+          "meaning": "麥子上面細細的灰"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "單子上寫一天三袋，那是很久以前的人數。寫單子的人，不知道這裡多了多少人。",
+      "en": "The paper says three bags a day. That was long ago. Now there are more people here. They do not know that.",
+      "next": "c08a"
+    },
+    "c08a": {
+      "type": "narration",
+      "text": "後面有人小聲說：「要是那幾家沒有留下來……」說到一半，就不說了。艾妲站在門邊，低頭看著自己的鞋子。",
+      "en": "Somebody at the back says, \"What if the new families...\" Then it is quiet. Ada stands by the door. She looks at her shoes.",
+      "next": "c08b"
+    },
+    "c08b": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "是誰在說話？你忘了那年冬天，最後那半碗麵粉，是誰走過大雪送來的？",
+      "en": "Who said that? Remember that winter! Who came in the snow with half a bowl of flour?",
+      "next": "c08c"
+    },
+    "c08c": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "這四百袋，也有他們一起收的啊。吃飯的嘴多了，下田的手也多了。",
+      "en": "They cut this wheat with us. There are more mouths to feed. But there are more hands to help, too.",
+      "next": "c08d"
+    },
+    "c08d": {
+      "type": "narration",
+      "text": "說話的人紅著臉走到前面來，跟艾妲說了一聲對不起。艾妲點點頭，把她帶來的熱湯，第一碗先盛給他。",
+      "en": "A man comes to the front. His face is red. \"I am sorry,\" he says to Ada. She gives him the first bowl of soup.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我也量了我吃掉的。差的那八十袋裡面，有半袋是我。",
+      "en": "I measured my food, too. I ate half a bag.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "……單子上說，不必自行計算。我就真的沒有算。我還叫大家放心。",
+      "en": "The paper said, \"Do not count.\" So I did not count. I said, \"Do not worry.\"",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "現在才十一月，還來得及。上一次，我們是到了第四十六天，才知道要省著吃。",
+      "en": "It is only November. We have time. Last time, we found out very late.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "波頓抬起頭來。他把右手從口袋裡拿出來，拿起一支筆：「那麼，差的八十袋，我們要從哪裡來？大家一起想。」",
+      "en": "Boton looks up. He takes a pen. \"We need eighty bags,\" he says. \"Where can we get them? Let us all think.\"",
+      "next": "c12a"
+    },
+    "c12a": {
+      "type": "narration",
+      "text": "「少吃一點，也撐得過去。」柯提說。「那年就是少吃一點，」貝嬸說，「少到全鎮的人半夜都在找貓。」大家笑了，又一起搖搖頭。",
+      "en": "\"We can eat less,\" says the cobbler. \"We did that last time,\" says Beth. \"Then everyone looked for a cat at night!\" People laugh. But they do not want to do it again.",
+      "next": "c12b"
+    },
+    "c12b": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "今年收得多，家家都有存糧。一戶補一袋，大家拿得出來嗎？",
+      "en": "It was a good year. Every house has some wheat. Can each family give one bag?",
+      "next": "c12c"
+    },
+    "c12c": {
+      "type": "narration",
+      "text": "沃恩說他家有兩袋，可以拿一袋。橋邊那對老夫妻也舉起手，說他們已經商量好了，這次一家只拿一袋，不會兩個人各拿一袋。",
+      "en": "\"We have two bags,\" says the hunter. \"You can have one.\" The old man and woman by the bridge put up their hands. \"One bag,\" they say. \"This time, we talked about it first!\"",
+      "next": "c12d"
+    },
+    "c12d": {
+      "type": "narration",
+      "text": "波頓一家一家寫下來。寫到自己，他寫了「二」。小布說不行，一戶一袋，大家都一樣。他就把「二」改成「一」，改得很不好意思。",
+      "en": "Boton writes every name. Next to his name, he writes \"two.\" \"No,\" says Bram. \"One for each house. It is the same for everyone.\" So Boton changes it.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "第二天一早，糧倉門口排了一長條人。貝嬸扛著一袋，杜根一手提一袋，另一袋是替柯提拿的。三十七戶，一戶補一袋，一家也沒有少。",
+      "en": "The next morning, there is a long line. Every family brings one bag. There are thirty-seven families. Nobody is missing.",
+      "next": "d01a"
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "孩子們在門口收麥袋。小布量一次，綠圍巾量一次，兩個人說的一樣，才准放進去。杜根的袋子特別胖，他很得意，結果被請到旁邊，等老師一起看。",
+      "en": "The children stand at the door. Bram measures each bag. Another boy measures it again. If the numbers are the same, the bag can go in. Dugan's bag is very fat. He is very proud.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "從前是半夜偷偷送，說自己在找貓。今年大白天就可以送了。",
+      "en": "Last time, they came at night. \"I want to find my cat.\" Now they come in the day!",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "我今天也沒有在找貓。我就是來送麥子的！",
+      "en": "I do not want to find a cat today. I am here with wheat!",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "八十減三十七……還差四十三袋。這四十三袋，要去哪裡找？",
+      "en": "Eighty take away thirty-seven. We still need forty-three.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "路還沒有封。今天下午，我就和葛羅趕車到南邊的村子去買。四十三袋，一袋也不能少。",
+      "en": "The road is still open. Garo and I will go south today. We will buy forty-three bags.",
+      "next": "d05a"
+    },
+    "d05a": {
+      "type": "narration",
+      "text": "要買麥子，就要有錢。波頓把帽子翻過來，放在石階上，大家一個一個走過來，叮叮噹噹放進銅板。七個孩子把撿麥穗賺來的錢也倒進去，一共九個。",
+      "en": "They need money for the wheat. Boton puts his hat on the steps. Everyone puts some coins in it. The children have nine coins. They put them all in.",
+      "listen": "coins",
+      "next": "d05b"
+    },
+    "d05b": {
+      "type": "narration",
+      "text": "貝嬸塞給波頓一籃鵝蛋，說錢要是不夠，就用鵝蛋換，路上不准偷吃。葛羅在車上數空麻袋，數到二十七，幼龍從麻袋裡探出頭來，他只好從頭再數。",
+      "en": "Beth gives Boton some goose eggs. \"Do not eat them on the road!\" she says. Garo counts the empty bags. At twenty-seven, the little dragon comes out of a bag. He has to start again.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "湯瑪把刷子和墨桶遞給你：「你來寫。寫在『七十六』的旁邊，讓以後的人看得懂，我們是怎麼算的。」你爬上了梯子。",
+      "en": "Thomas gives you his brush. \"Write it on the wall,\" he says. \"Then everyone can see how we did it.\"",
+      "next": "o02"
+    },
+    "o02": {
+      "type": "order",
+      "prompt": "把算法一行一行寫在牆上。哪一行先寫，看的人才看得懂？",
+      "items": [
+        "一排十袋，一層五排，八層，一共四百袋",
+        "一天吃四袋，四百袋可以吃一百天",
+        "到雪融要一百二十天，要四百八十袋",
+        "四百八十減四百，差八十袋",
+        "三十七戶各補一袋，還差四十三袋，去買"
+      ],
+      "hint": "要先知道有幾袋，才能算吃幾天，也才知道差多少。",
+      "explanation": "先寫有多少，再寫一天吃多少、要吃幾天，最後才寫差多少、怎麼補。每一行都用到上面算好的數目。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "你寫完最後一行，小布也爬上來，在底下加了一句，字有大有小：「十一月十五日量。誰都可以再量一次。」",
+      "en": "You finish the last line. Bram writes something, too. \"November 15. Anyone can measure again.\"",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "寫得真好。以後要是我又忘了，你們就叫我自己來看牆。",
+      "en": "That is good. If I forget again, tell me to look at the wall.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "波頓把衡塔的單子貼在旁邊，兩個並排。看見的人都會停下來，看看左邊，再看看右邊，然後伸出手指頭，自己算一遍。",
+      "en": "Boton puts the Tower's paper next to it. People stop. They look left. They look right. Then they count with their fingers.",
+      "next": "d09a"
+    },
+    "d09a": {
+      "type": "narration",
+      "text": "有個賣布的人牽著騾子路過，也停下來看。他從懷裡拿出一張折好的紙，舉到牆邊比了比。那張紙上也蓋著紅印，也寫著一個大大的「夠」。",
+      "en": "A man comes by with some cloth to sell. He stops at the wall. He takes out a paper, too. It has the same red mark. It says \"enough,\" too.",
+      "next": "d09b"
+    },
+    "d09b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那是你們村子的單子嗎？你們有沒有自己數過？",
+      "en": "Is that from your village? Did you count?",
+      "next": "d09c"
+    },
+    "d09c": {
+      "type": "narration",
+      "text": "賣布的人搖搖頭，在牆前面站了好久。臨走的時候，他向小布要了一段打好結的繩子，很小心地收進懷裡，跟那張紙放在一起。",
+      "en": "The man shakes his head. He looks at the wall for a long time. Then he asks Bram for some rope with knots. He puts it with his paper.",
+      "next": "d09d"
+    },
+    "d09d": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "每一格都要拉直喔！還有，第一個結不算！",
+      "en": "Pull it straight! And do not count the first knot!",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "車子往南邊走遠了，幼龍一路追著車子跑，追到路標那裡才回來。湯瑪還坐在石階上，手伸進胸前的口袋，摸摸那封舊信。數目算好了，他心裡還有一件事放不下來。",
+      "en": "The cart goes south. Thomas sits on the steps. He touches the old letter in his pocket. He has one more question.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "rope-on-wall",
+      "title": "單子寫夠，我們量出來不夠",
+      "entry": "衡塔的單子上寫著「夠」，湯瑪還是想親手數一次。他爬不上去，我們就拿打了結的繩子量。十袋、五排、八層，一共四百袋，一天吃四袋，還差八十袋。葛羅不信，量完鬍子都垂下來了。每一戶補一袋，剩下的去南邊買。算法寫在牆上，誰都可以再量一次。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}
