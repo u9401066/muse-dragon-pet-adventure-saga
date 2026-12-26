@@ -4086,3 +4086,23 @@
 - 立繪：需要，兩種表情（平常、高興）
 - 地圖：不上地圖（只在對話與插圖出現）
 - 外觀：`a tiny medieval fisher grandmother of eighty, deeply tanned round face full of laugh lines, white hair tied in a small bun with old fishing line, faded dark green rough shirt, much-patched oilcloth apron, bare feet in wooden clogs, bent fingers holding a bone netting needle, a half-mended net across her knees`
+### 伊達奶奶 `granny-ida`
+東橋主線第二幕起。從靠近白邊的村子搬進線裡的老奶奶，找不到自己從前的門。八十一歲，女，1.48 公尺。和三燈港的伊妲 `ida` 是不同的人。
+- 臉與髮：小圓臉，曬成淺褐色，左邊臉的斑比右邊多；銀白髮在腦後挽成扁扁的髻，插一根木筷子
+- 衣著：洗得很薄的灰藍上衣，深褐色圍裙，膝蓋上綁著保暖的羊毛護膝
+- 隨身物：一根彎頭拐杖，一個缺了口的水瓢
+- 姿態與脾氣：站到一個地方會先閉眼睛曬太陽；說話慢，愛逗孩子，不愛人家扶
+- 關係：名單第十一號，旁邊寫著「問過，人不在」；從前的鄰居叫阿春；雷尼現在住她隔壁
+- 立繪：需要，三種表情（平常、高興、難過）
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a small medieval village grandmother of eighty-one, round light-brown face with more age spots on the left cheek, silver hair in a flat bun pinned with a wooden chopstick, thin grey-blue blouse, dark brown apron, woollen knee warmers, crooked walking stick, a chipped wooden water ladle at her belt, eyes closed toward the sun`
+### 雷尼 `renny`
+東橋主線第二幕。跑過白線的男孩。八歲，男，1.26 公尺。
+- 臉與髮：瘦臉，缺一顆門牙，淡褐色直髮剪得很短，後腦勺有一撮翹起來
+- 衣著：藍色粗布衫，跑過白線以後顏色淡了一層；褲子膝蓋補了一塊方布
+- 隨身物：一塊扁石頭；左手手心用炭筆寫著「八」
+- 姿態與脾氣：愛問問題，跑得快，不大怕生
+- 關係：搬家時還是嬰兒，沒有看過舊村子；伊達奶奶的鄰居
+- 立繪：需要，兩種表情（平常、迷糊）
+- 地圖：不上地圖（只在對話與插圖出現）
+- 外觀：`a skinny medieval village boy of eight, missing front tooth, short light-brown hair with a tuft sticking up at the back, faded blue rough shirt, trousers with a square knee patch, holding a flat stone, the number eight written in charcoal on his palm`

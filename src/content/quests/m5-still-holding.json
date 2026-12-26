@@ -8,13 +8,13 @@
   ],
   "grade": 5,
   "thread": "main",
-  "act": 2,
+  "act": 3,
   "status": "published",
   "zone": "east-bridge",
   "giver": "寇爾",
   "note": "斷橋的路口，有個人舉燈站了十六年，天天攔住要過橋的車。橋底下也有東西沙沙地掉灰，請你們去問問他在等誰。",
   "needs": [
-    "done:ch-g5-river-moved"
+    "done:m5-left-hand-sun"
   ],
   "cast": {
     "kober": "寇爾",

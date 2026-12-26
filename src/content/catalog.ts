@@ -2,7 +2,7 @@
 export const lamps: readonly { grade: number; zone: string; acts: { id: string; endings: string[] }[] }[] = [
   {"grade":3,"zone":"chime-watch","acts":[{"id":"ch-g3-eleventh-chime","endings":["tap-for-eleven","cup-and-note"]},{"id":"m3-walking-griffin","endings":["griffin-told","griffin-waited"]},{"id":"m3-eleventh-ring","endings":["ribbon-cut","ribbon-untied","ribbon-loosened"]}]},
   {"grade":3,"zone":"crossroads-inn","acts":[{"id":"ch-g3-missing-sign","endings":["sixth-sign","sign-by-window"]},{"id":"m3-sign-gone","endings":["harold-own-words","cup-on-table"]},{"id":"m3-singing-road","endings":["road-ribbons","road-sung"]},{"id":"m3-eighteen-letters","endings":["fourteen-cards","note-on-row-six"]},{"id":"m3-what-to-write","endings":["board-left-blank","board-with-river","someone-lives-there"]}]},
-  {"grade":5,"zone":"east-bridge","acts":[{"id":"ch-g5-river-moved","endings":["ten-years-only","ask-the-riverside"]},{"id":"m5-still-holding","endings":["all-twelve-read","soup-first"]},{"id":"m5-same-winter","endings":["what-happened-next","one-more-bowl"]}]},
+  {"grade":5,"zone":"east-bridge","acts":[{"id":"ch-g5-river-moved","endings":["ten-years-only","ask-the-riverside"]},{"id":"m5-left-hand-sun","endings":["street-on-the-map","stone-from-the-door"]},{"id":"m5-still-holding","endings":["all-twelve-read","soup-first"]},{"id":"m5-same-winter","endings":["what-happened-next","one-more-bowl"]}]},
   {"grade":3,"zone":"east-post","acts":[{"id":"ch-g3-never-out","endings":["tea-first","griffin-first"]},{"id":"m3-four-small-things","endings":["edge-sign","edge-bell"]}]},
   {"grade":3,"zone":"millstone","acts":[{"id":"ch-g3-millstone-wall","endings":["seventy-six","fourth-count"]},{"id":"m3-line-46","endings":["read-aloud","mill-folk"]},{"id":"m3-black-white","endings":["white-grains","ask-first"]},{"id":"m3-growing-granary","endings":["cat-bucket","long-table"]},{"id":"m3-rider-north","endings":["question-north","empty-stool"]}]},
   {"grade":5,"zone":"sealed-library","acts":[{"id":"ch-g5-missing-word","endings":["held-lamp","waste-basket"]},{"id":"m5-give-back-my-words","endings":["slips-go-home","book-of-doubts"]},{"id":"m5-thirty-seventh","endings":["third-paper","her-own-reply"]},{"id":"m5-not-one-wrong","endings":["open-page","ladder-first"]},{"id":"m5-airing-day","endings":["two-doors-open","key-outside"]}]},
@@ -48,6 +48,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-eight-bells","zone":"thunder-cliff","title":"八個借來的鈴"},
   {"id":"m5-give-back-my-words","zone":"sealed-library","title":"幫舊紙找主人"},
   {"id":"m5-how-long-dark","zone":"turnback-reef","title":"岸上的燈說了什麼"},
+  {"id":"m5-left-hand-sun","zone":"east-bridge","title":"伊達奶奶找不到門"},
   {"id":"m5-looks-full","zone":"silent-granary","title":"下層窖的麥袋牆"},
   {"id":"m5-not-one-wrong","zone":"sealed-library","title":"三百二十六張告示"},
   {"id":"m5-our-own-lamp","zone":"thunder-cliff","title":"三座山頭的燈約"},
