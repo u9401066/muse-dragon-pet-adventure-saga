@@ -217,7 +217,8 @@ describe('smoke：任務指引', () => {
         p.story[p.story[z.story]?.ending ? actOf(quests, z.id, p)!.questId : z.story] = { beat: 9, at: null, ending: 'x', turns: [] };
       }
       expect([...new Set(stops)]).toEqual(['everlight', first, last]);
-      expect(stops.length).toBe(1 + 5 + 5);
+      const acts = (zone: string) => 1 + quests.filter((q) => q.zone === zone && q.thread === 'main').length;
+      expect(stops.length).toBe(1 + acts(first) + acts(last));
     });
   test('春天的地方，第一部走完才進得去；已經走過的存檔照常', () => {
     const inn = zones.find((z) => z.id === 'crossroads-inn')!, p = defaultSave().progress;

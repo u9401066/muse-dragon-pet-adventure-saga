@@ -9,13 +9,13 @@
   ],
   "grade": 3,
   "thread": "main",
-  "act": 2,
+  "act": 3,
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "蒂莉",
   "note": "一艘海民的船停在礁石外面，喊了好幾次，就是不進港。蒂莉以為他們弄丟了羊，請你們一起去問問看。",
   "needs": [
-    "done:ch-g3-harbor-bowl"
+    "done:m3-thirty-one-boats"
   ],
   "cast": {
     "girl": "蒂莉",

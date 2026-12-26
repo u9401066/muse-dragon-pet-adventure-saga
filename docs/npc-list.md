@@ -1534,6 +1534,18 @@
 
 插圖裡的老水手沒有名字：七十歲上下，男，深膚色，矮壯，白色絡腮鬍，深褐色油布衣，手上一頂扁羊毛帽。請和返航的船長 `captain`（銅扣大衣、斷眉）區分。
 
+### 伊蓮十八歲的樣子 `elaine-young`
+
+星塔最小的學徒，只在歐文說的往事裡出現，三年級不寫名字。十八歲，女，1.58 公尺。就是後來的伊蓮，長相照伊蓮的設定圖畫年輕二十六歲。
+
+- 臉與髮：頭髮隨便綁在後面，額頭晒得紅紅的
+- 衣著：太大的星塔學徒長袍，袖子捲了三圈還是太長；鞋子是放羊人的鞋
+- 隨身物：一疊手掌大的小紙、一枝短短的炭筆
+- 姿態與脾氣：說話又急又小聲，別人念錯，她先說對不起
+- 關係：家裡放羊；歐文的爸爸是第一個念籤給她聽的人
+- 立繪：不畫，只有 `m3-thirty-one-boats--t01` 那張插圖
+- 外觀：`an eager eighteen-year-old apprentice girl from a shepherd family, wind-reddened forehead, hair loosely tied back, an oversized dark blue star-tower robe with sleeves rolled three times, plain shepherd shoes, holding a palm-sized slip of paper and a stub of charcoal`
+
 ### 托維 `tovi`
 
 北山頭舊烽火臺的守火人，父親傳給她。十六年來天天換乾草，沒有點過一次火。四十一歲，女，1.70 公尺。
