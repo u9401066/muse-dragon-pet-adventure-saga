@@ -243,6 +243,10 @@
 | `foes/lost-courier-horse-grey-restored.webp` | 灰白老信使馬復名 | 1024×1024 WebP，透明背景 | 129348 | `58b6cc81c1e954532fc65326d49f2215808d646d4560e961cda9b7bf6f886e9c` | ImageGen 原創、ImageMagick 製版。沿用信使馬的空白路牌、舊皮鞍和信袋，另繪灰白鬃毛與斑點毛色。 |
 | `foes/stone-ox-blank.webp` | 石牛失名 | 1024×850 WebP，透明背景 | 75816 | `b1ff1fc44c12f74fd71a79a63390995552e788caa05e86dcc9005971240db643` | ImageGen、ImageMagick，歐洲中古失名者，石牛失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/stone-ox-restored.webp` | 石牛復名 | 1024×850 WebP，透明背景 | 79558 | `bda7564e79ec56325c1ba6940d972530534da13fc380afeb548a9f353b5c8177` | ImageGen、ImageMagick，歐洲中古失名者，石牛復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `battle/pear-pass.webp` | 梨坡關戰鬥背景 | 1600×900 WebP，不透明 | 346790 | `5f5570ca66d34c86e60c6b21cccd4ee9e1d70e4e8509670861b8b0da78ed48b4` | ImageGen 原創，sharp 製版。中古奇幻寫實手繪，西面門閂、無字路牌、鐵杉與過山白霧，下方留出交戰空地。 |
+| `battle/late-pear.webp` | 晚梨村戰鬥背景 | 1600×900 WebP，不透明 | 349410 | `99721a1cfc00490f3c3f2f3c82598a50a6186cae0c43d7dbb2592e8d80f82aaa` | ImageGen 原創，sharp 製版。中古奇幻寫實手繪，老梨樹下的黃梨與竹籃，石板街通往山稜，下方留出交戰空地。 |
+| `battle/everlight-tower.webp` | 長明塔戰鬥背景 | 1600×900 WebP，不透明 | 342152 | `aa4b40951e266c48c376cfbb48fb21141437a1024c9dad18d021e90794b5cacf` | ImageGen 原創，sharp 製版。中古奇幻寫實手繪，塔頂議事廳、圓桌、五把高背椅與矮凳，下方留出交戰空地。 |
+| `battle/tower-square.webp` | 塔前廣場戰鬥背景 | 1600×900 WebP，不透明 | 328838 | `bc29bb2c80de10577e6b996cc9ab95a0273f46a398ad5becd20ad63e6bc76554` | ImageGen 原創，sharp 製版。中古奇幻寫實手繪，半夜的粥鍋和布棚，東門外一片白，下方留出交戰空地。 |
 | `battle/millstone-dawn.webp` | 石磨鎮戰鬥背景 | 1600x900 WebP | 380784 | `b272062a436f3378428812b54b2b4267a6c03129278c3fb312b105e6db88783d` | ImageGen、ImageMagick，晨光下的水磨、麥田、糧倉與空曠石板廣場 |
 | `battle/open-road.webp` | 野外大道戰鬥背景 | 1600×900 WebP | 345428 | `c4078a23e6a6f229b839b76a7123698a269c17061820e8b2e488917d6d73a951` | ImageGen、ImageMagick，秋日遠山、零星樹叢與石里程碑，土路上的兩道車轍貫穿前景 |
 | `battle/whisperwood.webp` | 低語林戰鬥背景 | 1600×900 WebP | 325520 | `cc390e0d86eb4c53b6fe03d302dbf8d1be550ade4eca9df1f113d80e152e13e9` | ImageGen、ImageMagick，巨木間斜射的陽光落在林地，苔石旁的樹皮像空白的羊皮紙 |
@@ -848,6 +852,14 @@
 | `maps/life/smoke.webp` | 炊煙 | 128×192 WebP，透明背景 | 5064 | `4955804eebcda4cb7d67bfce0ae98e16d3905d4955975bd1af92acdee6df325d` | ImageGen、ImageMagick，中古手繪地圖，一縷灰白炊煙彎曲向上消散 |
 | `maps/life/beam.webp` | 燈塔光束 | 512×256 WebP，透明背景 | 26338 | `03c5adf15eeeac9aa5fb5cefb26093aa5b0ab2323f445eff6ab8fa15f7789c14` | ImageGen、ImageMagick，中古手繪地圖，金黃的扇形燈光，左端聚光，向右漸淡 |
 | `map/npc-martha.webp` | 三燈港地圖立牌，瑪莎，正面站姿 | 512x768 WebP | 8392 | `40a440d8ea73d83e46c156e214199f00ea434f1e12685221fc0ce77497469475` | ImageGen、ImageMagick，依 npc-martha 設定稿，中古寫實，灰棕低髻、深藍長裙、白圍裙，手擦木碗，正面站姿，墨線輪廓、透明底、無投影 |
+| `map/npc-lulu-grown.webp` | 長大的露露，正面 | 512×768 WebP，透明背景 | 6894 | `3d65de7d4fc0da2ca867b8aec801a988f1508acecd8fb3b3ff7ab8da1d29d1e1` | ImageGen 原創，ImageMagick 製版。栗髮留長，接近肩膀，紅繩辮與手中的紙呼應立繪。 |
+| `map/npc-lulu-grown-side.webp` | 長大的露露，向右走 | 512×768 WebP，透明背景 | 7106 | `bf6ea5fd1b07de79e3ea054a682e44e0210a8994b2462f78a0e9ef2267a51329` | ImageGen 原創，ImageMagick 製版。罩衫下露出磚紅裙襬，循序章臉型重繪。 |
+| `map/npc-lulu-grown-back.webp` | 長大的露露，背面 | 512×768 WebP，透明背景 | 6302 | `cfce2cbb7d17b14aa80de0552af050fc9fc91de2a7b3729845bcc67a5c24883b` | ImageGen 原創，ImageMagick 製版。沿用紅繩與編髮，和正面同高。 |
+| `map/npc-rope-saro-side.webp` | 薩羅牽灰驢，向右走 | 512×768 WebP，透明背景 | 24630 | `c4dcb4befacd5619248566daca8610694001e4d081fc97ad1092a7ef66b51dc6` | ImageGen 原創，ImageMagick 製版。延續藍布長衫與三圈繩索。 |
+| `map/npc-rope-saro-back.webp` | 薩羅牽灰驢，背面 | 512×768 WebP，透明背景 | 20190 | `1e250f1c5d1170653b02bc7d3407a19d22a044fbdfafc2915465d003f12fba0a` | ImageGen 原創，ImageMagick 製版。驢子馱著繩索，手裡還牽著韁繩。 |
+| `portraits/rope-saro-neutral.webp` | 薩羅，對話立繪 | 936×1024 WebP，透明背景 | 155618 | `e4137cdf552ca4ea1c6b3b254bde53addc9cf87b3f6b1b62c81c15c922f0c8da` | ImageGen 原創，ImageMagick 製版。依灰渡插圖重繪，攤開掌心給人看繩結。 |
+| `portraits/lulu-grown-neutral.webp` | 長大的露露，對話立繪 | 776×1024 WebP，透明背景 | 151066 | `a9a843fb3bc8ca1ed80571cbe67820d660929da534bd087b56e29248e3caabe2` | ImageGen 原創，ImageMagick 製版。沿用栗色翹髮、米色罩衫與雀斑，手持折紙，朝外一面無字。 |
+| `portraits/lulu-old-neutral.webp` | 尾聲，對話立繪 | 782×1024 WebP，透明背景 | 182684 | `22666aeb857433c52efa5c8bc81604e49859e8e2f5ce47c75568034c6894d730` | ImageGen 原創，ImageMagick 製版。沿用髮繩與罩衫。 |
 | `map/npc-martha-side.webp` | 三燈港地圖立牌，瑪莎，向右走 | 512x768 WebP | 8670 | `55e98d2f6f5af3c93e1a42201fea73493250833d42872a94b941cbc6b764755a` | ImageGen、ImageMagick，依 npc-martha 設定稿，中古寫實，灰棕低髻、深藍長裙、白圍裙，手擦木碗，向右走，墨線輪廓、透明底、無投影 |
 | `map/npc-martha-back.webp` | 三燈港地圖立牌，瑪莎，背面站姿 | 512x768 WebP | 7154 | `22216558f571dfa57945c19708d80dd69bd6d30307f4e90e28eb66a706b47582` | ImageGen、ImageMagick，依 npc-martha 設定稿，中古寫實，灰棕低髻、深藍長裙、白圍裙，手擦木碗，背面站姿，墨線輪廓、透明底、無投影 |
 | `map/npc-tilly.webp` | 三燈港地圖立牌，蒂莉，正面站姿 | 512x768 WebP | 7170 | `b5bb5731104c9cc7b1a49f8f5084765043d4e91271277cbb91c95d890a2face3` | ImageGen、ImageMagick，依 npc-tilly 設定稿，中古寫實，九歲雙辮紅髮帶、苔綠裙、寬圍裙、條紋襪，捧五只碗，正面站姿，墨線輪廓、透明底、無投影 |
@@ -1316,6 +1328,12 @@
 | `scenes/q5-three-rings--t00.webp` | 支線〈芬恩找恩人〉，t00 | 1080×720 WebP | 152600 | `3667eaa4d4ce2f846dda823cb8ddb857783a02222d250361567b99005305a21d` | ImageGen 原創，ImageMagick 分切製版。中古奇幻寫實手抄本，芬恩扶著補頁人的肩膀走，一手在空中比手畫腳；葛妲走在前面回頭看他 |
 | `scenes/q5-three-rings--t01.webp` | 支線〈芬恩找恩人〉，t01 | 1080×720 WebP | 158148 | `72975e9f4fbd6bff32424c91e3d76b7b47d0d6fd9b499ea70df28a08ef4d24d3` | ImageGen 原創，ImageMagick 分切製版。中古奇幻寫實手抄本，羊圈旁，芬恩跪在雪上捧著鹽袋，小灰整個鼻子塞進袋角的破洞裡；大家張著嘴 |
 | `scenes/q5-three-rings--t02.webp` | 支線〈芬恩找恩人〉，t02 | 1080×720 WebP | 142534 | `84138d9ef5cd9347f02ec801ddb895c091bc90160c2e9ce4bca5412092f39f21` | ImageGen 原創，ImageMagick 分切製版。中古奇幻寫實手抄本，石屋長桌邊，芬恩蒙著眼坐得筆直，桌上三張小紙；妮莎把臉埋在手臂裡笑 |
+| `battle/north-store.webp` | 六年級北倉鎮戰鬥背景 | 1600×900 WebP，不透明 | 328710 | `2f099f4438e1a038262d3d552da3b4e94e6331ac887458bd8d566e316c65006d` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，中央山脈秋收時節，倉前的車轍、量糧石臺與烤餅鋪。 |
+| `battle/scale-tower.webp` | 六年級衡塔戰鬥背景 | 1600×900 WebP，不透明 | 299402 | `2f132fe95d3480bf226f81ee2b16b75a3f88fecc396366e4f080e0111544ae05` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，衡塔底層的大秤，兩側麥堆與倉門鑰匙，午後陽光照進石拱。 |
+| `battle/star-tower.webp` | 六年級星塔戰鬥背景 | 1600×900 WebP，不透明 | 333326 | `090b2f978dbcdbd9d42b7a7db58eb6d106726157d393998136e2fdcfb3a4eba4` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，冬日黃昏的塔外山道，雪地柴車和玉山山系的雲海。 |
+| `battle/book-tower.webp` | 六年級書塔戰鬥背景 | 1600×900 WebP，不透明 | 302292 | `656428174567b29c3ed5ef7cc870d27bf0ed1ad1c268e5fbdca0a3dbf2e2a17b` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，抄寫廳的鵝毛筆、挑高書架與破氣窗，遠處山坡有楓香。 |
+| `battle/tide-tower.webp` | 六年級潮塔戰鬥背景 | 1600×900 WebP，不透明 | 325002 | `6ee86d0f55c8311d4ba6850a5d1a6c439fb14036c75dcca9eb8fadc77be4eb2e` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，七月漲潮的碼頭，未點的燈、螺貝水痕與玄武岩海岸。 |
+| `battle/road-tower.webp` | 六年級路塔戰鬥背景 | 1600×900 WebP，不透明 | 323658 | `53b9f665ab4ebb2e276181445489ccc98efd14ea19a5ae816219bbe972f639f6` | ImageGen 原創、ImageMagick 製版。中古奇幻寫實手繪，軍令地圖室，捲起的命令、山路與磨損的軍靴。 |
 | `battle/tower-deep.webp` | 長明塔底，心石試煉 | 1600×900 WebP | 284482 | `589d45dd9f56b0fccb0247234004de104000bd4c9a8396bcdfbd870cdac10638` | Codex ImageGen，中古世紀寫實奇幻，長明塔地底圓廳，石砌拱頂與青銅燈，天光落在龍蛋座，前景留出完整石板戰場 |
 | `hearts/door-fire.webp` | 爐膛門 | 768×768 WebP | 138410 | `74eec942146b784c4dfb2e49b6ee9de462f775da2c5f8201d7029e8c5e90a857` | Codex ImageGen，中古世紀寫實奇幻，玄武岩、黑鐵與暗紅餘燼。正視石拱與門檻，獨立剪影，透明底 |
 | `hearts/stone-fire.webp` | 火心石 | 512×512 WebP | 60342 | `151156205394c210a2680a589182935dc722ea1523c7ce531a8e8a1fba3c5a41` | Codex ImageGen，中古世紀寫實奇幻，玄武岩、黑鐵與暗紅餘燼。天然切面，元素封在晶體內，透明底 |

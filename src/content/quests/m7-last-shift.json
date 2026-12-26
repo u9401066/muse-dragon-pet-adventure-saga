@@ -29,6 +29,7 @@
     "hagen": "哈根",
     "cyrus": "賽勒斯",
     "lulu-grown": "露露",
+    "lulu-old": "露露",
     "rose": "蘿絲",
     "granny-ink": "汀娜",
     "bread-girl": "炘妮"
@@ -913,7 +914,7 @@
     },
     "d03": {
       "type": "line",
-      "speaker": "lulu-grown",
+      "speaker": "lulu-old",
       "text": "你又寫到吃飯都忘了。……我今天值日的時候，有人來問我，為什麼每天要放這碗湯。",
       "en": "You forgot to eat again. ... Someone asked me today why we put this soup by the door every day.",
       "next": "d04"
@@ -926,7 +927,7 @@
     },
     "d05": {
       "type": "line",
-      "speaker": "lulu-grown",
+      "speaker": "lulu-old",
       "text": "我說我不知道啊，從小就這樣。可是有一次我忘記放，整個晚上都睡不好，半夜爬起來，穿著睡衣去補。……那個人就說，喔，那明天他來放。",
       "en": "I said that I don't know. We have always done it. But I forgot it once, and I could not sleep, so I got up and brought it in my pajamas. ... Then he said, “All right, I will bring it tomorrow.”",
       "next": "d06"

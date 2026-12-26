@@ -26,7 +26,7 @@ import { surveyQuestion } from '../engine/survey.ts';
 import { taipeiDate, type Gains } from '../save/actions.ts';
 import { type Backend } from '../save/book.ts';
 import { defaultSave } from '../save/types.ts';
-import { aimsOf, completedOf, freshIn, sawFlags, townOf, viewOf, wayTo } from './aims.ts';
+import { grow, aimsOf, completedOf, freshIn, sawFlags, townOf, viewOf, wayTo } from './aims.ts';
 import { Arrive } from './Arrive.tsx';
 import { PEOPLE } from './art.ts';
 import { sound } from './audio.ts';
@@ -236,7 +236,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       },
     );
   };
-  const spritesOf = (z: Zone) => [...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []), ...[...objectsOf(z), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o)), ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).flatMap((t) => (t.sprite ? [settle(artOf(t))] : []))];
+  const spritesOf = (z: Zone) => [...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []), ...[...objectsOf(z).flatMap((o) => [o, grow(o)]), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o)), ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).flatMap((t) => (t.sprite ? [settle(artOf(t))] : []))];
   const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); };
   const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
   /** 搭驛馬到去過的地方 */

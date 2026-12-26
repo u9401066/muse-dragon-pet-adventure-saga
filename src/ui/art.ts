@@ -75,7 +75,7 @@ export const portraitOf = (code: string, expr = 'neutral'): string | undefined =
 export const faceOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => { if (/-(blank|restored)$/.test(speaker)) return speaker; /* 失名者用自己戰鬥前後的圖 */ const name = cast?.[speaker]; return name && !GROWN.has(speaker) ? PEOPLE[name] ?? '' : speaker; };
 
 /** 長大以後另外畫一張的人：代號就是圖名，不照名字找從前的樣子 */
-export const GROWN: ReadonlySet<string> = new Set(['lulu-grown']);
+export const GROWN: ReadonlySet<string> = new Set(['lulu-grown', 'lulu-old']);
 
 /** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與臺詞都能放，沒有圖就只顯示文字 */
 /** 分支結尾共用構圖，將來有單獨插圖時優先使用。 */
