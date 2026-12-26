@@ -1,7 +1,7 @@
 /** 自動產生，請勿手改：bun run content */
 export const lamps: readonly { grade: number; zone: string; acts: { id: string; endings: string[] }[] }[] = [
   {"grade":3,"zone":"chime-watch","acts":[{"id":"ch-g3-eleventh-chime","endings":["tap-for-eleven","cup-and-note"]},{"id":"m3-walking-griffin","endings":["griffin-told","griffin-waited"]},{"id":"m3-eleventh-ring","endings":["ribbon-cut","ribbon-untied","ribbon-loosened"]}]},
-  {"grade":3,"zone":"crossroads-inn","acts":[{"id":"ch-g3-missing-sign","endings":["sixth-sign","sign-by-window"]},{"id":"m3-five-roads","endings":["five-roads-heard"]},{"id":"m3-sign-gone","endings":["harold-own-words","cup-on-table"]},{"id":"m3-singing-road","endings":["road-ribbons","road-sung"]},{"id":"m3-eighteen-letters","endings":["fourteen-cards","note-on-row-six"]},{"id":"m3-what-to-write","endings":["board-left-blank","board-with-river","someone-lives-there"]}]},
+  {"grade":3,"zone":"crossroads-inn","acts":[{"id":"ch-g3-missing-sign","endings":["sixth-sign","sign-by-window"]},{"id":"m3-five-roads","endings":["five-roads-heard"]},{"id":"m3-sign-gone","endings":["harold-own-words","cup-on-table"]},{"id":"m3-singing-road","endings":["road-ribbons","road-sung"]},{"id":"m3-eighteen-letters","endings":["fourteen-cards","note-on-row-six"]},{"id":"m3-what-to-write","endings":["board-left-blank","board-with-river","someone-lives-there"]},{"id":"q3-always-east","endings":["two-windows"]}]},
   {"grade":5,"zone":"east-bridge","acts":[{"id":"ch-g5-river-moved","endings":["ten-years-only","ask-the-riverside"]},{"id":"m5-still-holding","endings":["all-twelve-read","soup-first"]},{"id":"m5-same-winter","endings":["what-happened-next","one-more-bowl"]}]},
   {"grade":3,"zone":"east-post","acts":[{"id":"ch-g3-never-out","endings":["tea-first","griffin-first"]},{"id":"m3-four-small-things","endings":["edge-sign","edge-bell"]}]},
   {"grade":3,"zone":"millstone","acts":[{"id":"ch-g3-millstone-wall","endings":["seventy-six","fourth-count"]},{"id":"m3-line-46","endings":["read-aloud","mill-folk"]},{"id":"m3-black-white","endings":["white-grains","ask-first"]},{"id":"m3-growing-granary","endings":["cat-bucket","long-table"]},{"id":"m3-rider-north","endings":["question-north","empty-stool"]}]},
@@ -58,7 +58,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-unlit-hill","zone":"thunder-cliff","title":"沒有點火的北山頭"},
   {"id":"q3-afraid-of-dark","zone":"crossroads-inn"},
   {"id":"q3-ahoy-downstream","zone":"millstone"},
-  {"id":"q3-always-east","zone":"crossroads-inn"},
+  {"id":"q3-always-east","zone":"crossroads-inn","title":"老客人的椅子"},
   {"id":"q3-backward-knot","zone":"three-lamps-harbor"},
   {"id":"q3-big-bear","zone":"three-lamps-harbor"},
   {"id":"q3-black-grain","zone":"millstone"},

@@ -2590,10 +2590,16 @@ m5-unlit-hill/h04.mp3	dragon	I want to ask that man one thing. The wind stopped 
 q3-always-east/a01.mp3	narrator	The old man sits by the east window. First, he turns his chair a little. Then he eats his soup.
 q3-always-east/a02.mp3	innkeeper	Your soup is getting cold. Why do you turn your chair?
 q3-always-east/a03.mp3	shipwright	If I do not turn, it tastes bad. I do not know why.
+q3-always-east/a03b.mp3	narrator	Every day, Pella puts the chair back. Every day, he turns it. So she draws four circles on the floor. One for each chair leg.
+q3-always-east/a03c.mp3	dragon	Now the chair has a place! Can my tail have a circle, too?
 q3-always-east/a04.mp3	harold	In the letter, Benno sits here, too. He looks at his home. Is this man Benno?
 q3-always-east/a05.mp3	sailor	No! I took him to the cliff. There, he always looked south.
 q3-always-east/a06.mp3	innkeeper	In Three Lamps, he looked east, too. But there, he turned to the left!
 q3-always-east/a07.mp3	dragon	East, south, and east again. Is his home running around?
+q3-always-east/a07b.mp3	harold	Wait! I have the guest books. I write in them every night. He comes every spring. Please look for him.
+q3-always-east/a07c.mp3	narrator	Harold takes out the old books. You look in every book. You find the pages about the old guest.
+q3-always-east/a07d.mp3	narrator	You read the pages. Everyone looks at the old guest. He is eating bowl three! But Dorn is not sure.
+q3-always-east/a07e.mp3	sailor	OK, he is like Benno. But at the cliff, he looked south. Why? Benno always looks at his home.
 q3-always-east/a08.mp3	sylvie	Homes do not run. People do. Go out to his window. Look where he looks.
 q3-always-east/b01.mp3	narrator	You sit under the window. You face east. Then you turn right, just a little.
 q3-always-east/b03a.mp3	dragon	Between two roads? But there is only grass. It is all white!
@@ -2610,11 +2616,23 @@ q3-always-east/c06.mp3	shipwright	No. Someone is there. She is looking at me.
 q3-always-east/c07.mp3	narrator	The old man stands behind you. He still has his spoon. "Please walk with me," he says. "Just to the stone."
 q3-always-east/d01.mp3	harold	I said I never forget. But I forgot you. For fourteen years.
 q3-always-east/d02.mp3	shipwright	Not everything. Every spring, you gave me room six.
+q3-always-east/d02b.mp3	harold	But every year, I asked your name! You are my friend, and I did not know you.
+q3-always-east/d02c.mp3	shipwright	I did not know it, too. But you gave me the same room. I sat by the same window. For fourteen years!
 q3-always-east/d03.mp3	narrator	You read the letter two times. He remembers a window and a lamp. But the name of the town is gone.
+q3-always-east/x02a.mp3	narrator	You walk with Benno. After thirty steps, he stops. "Which sign do we fix today?" he asks you.
+q3-always-east/x03a.mp3	dragon	Benno! Your name is Benno! Someone waits for you. Quick, go back to the stone!
+q3-always-east/x04a.mp3	narrator	Benno hears his name. You all walk back. He touches the stone. Now he remembers again.
+q3-always-east/x02b.mp3	narrator	Benno looks at the white grass. "You are right," he says. "I may forget her again." He takes out a piece of wood.
+q3-always-east/x03b.mp3	narrator	He cuts four pictures: a window, a lamp, an apron, a cup of tea. "If I forget, I can look at this," he says.
+q3-always-east/x05.mp3	harold	Let us go home today. One day, we will walk this road. I will go with you.
+q3-always-east/x06.mp3	shipwright	OK. But I want to do one thing. Harold, can I have the empty sign?
 q3-always-east/d05a.mp3	narrator	He climbs up to the empty sign. He cuts a small window in the wood. There is a lamp in it.
 q3-always-east/d05b.mp3	narrator	He cuts a small window in the sign. Then he puts the sign on the post. The lamp is under it now.
 q3-always-east/d06.mp3	shipwright	The name can wait. Now people will know. Someone lives there.
 q3-always-east/d07.mp3	narrator	Pella uses less salt today. Benno turns his chair. He eats one bowl. Then two. Then three!
+q3-always-east/d08.mp3	narrator	After dinner, Harold opens the guest book. For fourteen years, there was no name. Now the old man writes: Benno.
+q3-always-east/d09.mp3	dragon	Worms! They look like worms! The grandma in the letter was right!
+q3-always-east/d10.mp3	narrator	Everyone laughs. The next box says, "Where are you from?" He draws a small window there, too.
 q3-backward-knot/a01.mp3	narrator	Six students mend nets. They all use their left hands.
 q3-backward-knot/a02.mp3	man	Our teacher is left-handed. We want to be like her!
 q3-backward-knot/a03.mp3	narrator	Ted runs here with a net. Ted says, I cannot open this knot!

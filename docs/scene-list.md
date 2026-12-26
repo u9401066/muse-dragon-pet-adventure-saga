@@ -158,6 +158,7 @@
 | `q5-steady-shepherd--k09` ✅ | 結局 | 傍晚石屋門口，洛伊拿著洗過的鞋墊；葛妲把椅子往外拉，桌上一碗新倒的羊奶 | `cairn-man`、`shepherd` |
 | `q3-always-east--c02` ✅ | 轉折 | 路標底下，王國地圖攤在地上，三條棉線照 `kingdom.json` 的真實方位拉過來：雷痕崖往正南、三燈港往東偏北 13 度、旅店往東偏南 23 度，在右下方一塊空白上靠攏；幾雙手按著紙角 | `dorn`、`pella`、`player` |
 | `q3-always-east--t01` ✅ | 章回頁 | 里程石背後刻滿小水波，老客人的手指按在上面；哈洛提著燈，從紅背心裡掏出皺掉的信 | `benno`、`innkeeper` |
+| `q3-always-east--t02` | 章回頁 | 傍晚的里程石旁，班諾坐在草地上，手裡握著一捲羊毛線；提燈放在石頭上，光照向東南邊；幼龍用翅膀遮著臉，從縫裡偷看 | `benno`、`innkeeper`、`player`、`dragon` |
 | `q3-always-east--d06` ✅ | 結局 | 空白木牌上刻了一扇亮著燈的小窗子，班諾站在梯子上，手裡拿著刻刀 | `benno` |
 | `q3-misplaced-letter--b01` ✅ | 轉折 | 櫃臺上三隻錫杯疊成歪歪的小人，扳著杯耳數數，哈洛站在旁邊滿臉通紅 | `tankard-imp`、`innkeeper` |
 | `q3-misplaced-letter--d06` ✅ | 轉折 | 佩拉站在窗邊讀信，笑得麵粉飛了滿臉 | `pella` |

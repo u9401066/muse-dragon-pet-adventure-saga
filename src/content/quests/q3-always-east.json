@@ -1,15 +1,18 @@
 {
   "questId": "q3-always-east",
   "title": "老客人的椅子",
-  "curriculum": ["社 Aa-II-2"],
+  "curriculum": [
+    "社 Aa-II-2",
+    "國 Ad-II-2"
+  ],
   "grade": 3,
-  "thread": "greywater",
+  "thread": "main",
   "status": "published",
   "zone": "crossroads-inn",
   "giver": "佩拉",
   "note": "信上說，木匠班諾總是朝著家的方向坐。旅店的老客人也愛朝東坐，可是到了別的地方，他卻朝南坐。大家想弄清楚，他是不是班諾。",
   "needs": [
-    "done:ch-g3-missing-sign"
+    "done:m3-eighteen-letters"
   ],
   "cast": {
     "harold": "哈洛",
@@ -22,7 +25,7 @@
       "object": "window-guest",
       "at": "a01",
       "until": "b01",
-      "objective": "老客人又在轉椅子了，去窗邊看看他為什麼要轉"
+      "objective": "信上的木匠愛坐在窗邊看家。老客人又在轉椅子了，去窗邊看看他為什麼要轉"
     },
     {
       "object": "window-bench",
@@ -39,7 +42,7 @@
     {
       "object": "milestone",
       "at": "t01",
-      "objective": "陪老客人沿著舊車轍，走到里程石"
+      "objective": "老客人想起一件事。陪他沿著舊車轍，走到里程石"
     }
   ],
   "adds": [
@@ -54,7 +57,8 @@
       ],
       "when": "after",
       "talk": [
-        "班諾刻的水波，三道一組，刻了好多組。最新的一組旁邊，多刻了一扇小窗子。"
+        "班諾刻的水波，三道一組，刻了好多組。最新的一組旁邊，多刻了一扇小窗子。",
+        "他說，刻一組，就是跟家裡說一聲：「我平安走到這裡了。」"
       ]
     }
   ],
@@ -85,12 +89,12 @@
     "name": "班諾",
     "note": "他是木匠，每年春天出門替人修路標。家裡的窗子朝西，有人在窗邊等他。那個地方叫什麼，他還想不起來。"
   },
+  "act": 5,
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "老客人又坐到旅店朝東的窗邊。他沒有馬上喝湯，先抓住椅子，往右轉了一點點。他每年來都這樣轉，地板上已經磨出一道彎彎的刮痕了。",
+      "text": "從換馬亭回來以後，老客人又坐到大廳朝東的窗邊。他沒有馬上喝湯，先抓住椅子，往右轉了一點點。他每年來都這樣轉，地板上已經磨出一道彎彎的刮痕了。",
       "en": "The old man sits by the east window. First, he turns his chair a little. Then he eats his soup.",
-      "listen": "chair",
       "next": "a02"
     },
     "a02": {
@@ -105,6 +109,19 @@
       "speaker": "shipwright",
       "text": "我不轉過去，就覺得湯沒有味道。為什麼呢……我自己也不知道。",
       "en": "If I do not turn, it tastes bad. I do not know why.",
+      "next": "a03b"
+    },
+    "a03b": {
+      "type": "narration",
+      "text": "佩拉每天擦地板，都要把他的椅子推回原位，他坐下來又轉過去。佩拉乾脆拿粉筆，在地板上畫好四個圈，讓四隻椅腳各站一個。",
+      "en": "Every day, Pella puts the chair back. Every day, he turns it. So she draws four circles on the floor. One for each chair leg.",
+      "next": "a03c"
+    },
+    "a03c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "椅子也有自己的位子了！那我的尾巴呢？可不可以也畫一個圈？",
+      "en": "Now the chair has a place! Can my tail have a circle, too?",
       "next": "a04"
     },
     "a04": {
@@ -135,6 +152,136 @@
       "speaker": "dragon",
       "text": "東邊，南邊，又是東邊。他的家會自己跑來跑去嗎？",
       "en": "East, south, and east again. Is his home running around?",
+      "next": "a07b"
+    },
+    "a07b": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "等一下，我有客人簿！誰哪一天來、睡哪一間，我每天晚上都記。他每年春天都來，你幫我找找看，裡面有沒有寫他是誰。",
+      "en": "Wait! I have the guest books. I write in them every night. He comes every spring. Please look for him.",
+      "next": "a07c"
+    },
+    "a07c": {
+      "type": "narration",
+      "text": "哈洛從櫃檯底下搬出一疊舊簿子，吹掉上面的灰。大部分的字都很清楚。你一本一本翻，把寫到老客人的那幾頁，都用麥稈夾起來。",
+      "en": "Harold takes out the old books. You look in every book. You find the pages about the old guest.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "客人簿上的六號房",
+      "text": "四百一十三年三月十九日\n六號房，老客人一位。寫名字的時候，他拿著筆想了很久，沒有寫。右邊的袖子沾滿木屑。椅子往右轉。他嫌湯鹹，喝了三碗。\n\n四百一十七年三月二十二日\n六號房，老客人一位，名字沒有寫。我問他出門做什麼，他說：「四處走走，看哪裡的路標歪了。」他把門口的板凳修好，不肯收錢。椅子往右轉。他嫌湯鹹，喝了三碗。\n\n四百二十一年三月二十日\n六號房，老客人一位，名字沒有寫。那天窗邊坐滿了人，他只好坐到爐子旁邊，背對著窗。他說湯沒有味道，喝半碗就放下。明明是同一鍋湯！佩拉氣得自己喝了三碗。\n\n四百二十六年三月二十一日\n六號房，老客人一位，名字沒有寫。我問他叫什麼，他反過來問我：「你不知道嗎？我以為你知道。」我想了一個晚上。我也覺得，我應該知道。\n椅子往右轉。他嫌湯鹹，喝了三碗。秋天要坐多恩的車，去雷痕崖。",
+      "glossary": [
+        {
+          "word": "嫌",
+          "meaning": "覺得不夠好，不滿意"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-always-east-p01-1",
+          "level": "retrieve",
+          "prompt": "這四頁裡，哪一件事每一頁都寫了？",
+          "choices": [
+            "他喝了三碗很鹹的湯",
+            "他替旅店修好了東西",
+            "他住六號房，沒寫名字",
+            "他坐在朝東的窗子邊"
+          ],
+          "answer": 2,
+          "explanation": "四頁都寫「六號房，老客人一位」，也都說他沒有寫名字。四百二十一年他只喝半碗湯，也沒有坐到窗邊。板凳只修過一次。"
+        },
+        {
+          "id": "q3-always-east-p01-2",
+          "level": "infer",
+          "prompt": "四百二十一年，他為什麼說湯沒有味道？",
+          "choices": [
+            "他背對窗子，沒有朝著平常看的方向",
+            "佩拉那天忘了放鹽，煮了另外一鍋湯",
+            "他走了太遠的路，累得吃不下任何東西",
+            "他一直在跟爐子旁邊的客人講話"
+          ],
+          "answer": 0,
+          "explanation": "簿子上寫「明明是同一鍋湯」，所以跟鹽沒有關係。那天和別的春天不一樣的地方，是窗邊坐滿了，他背對著窗。"
+        },
+        {
+          "id": "q3-always-east-p01-3",
+          "level": "interpret",
+          "prompt": "哈洛寫「我也覺得，我應該知道」，這句話是什麼意思？",
+          "choices": [
+            "他氣老客人不肯把名字告訴他",
+            "他覺得老闆要背下每個客人的名字",
+            "他早就知道名字，只是不想寫出來",
+            "他覺得自己認識這個人，卻想不起來"
+          ],
+          "answer": 3,
+          "explanation": "哈洛問了名字，又想了一個晚上，可見他真的不知道。可是老客人那樣反問他，他心裡也覺得兩個人早就認識。"
+        },
+        {
+          "id": "q3-always-east-p01-4",
+          "level": "evaluate",
+          "prompt": "只看這四頁，可以說老客人一定就是信上的班諾嗎？",
+          "choices": [
+            "可以，因為信上的班諾也住過六號房",
+            "還不行，他在看什麼地方，簿子上沒有寫",
+            "不行，因為客人簿是晚上寫的，會寫錯",
+            "可以，因為會修板凳的人一定是木匠"
+          ],
+          "answer": 1,
+          "explanation": "有好幾個地方很像，像是木屑、六號房、三碗湯。可是信上說班諾坐在窗邊「看家」。老客人看的是不是家，簿子上還找不到。"
+        }
+      ],
+      "next": "a07d"
+    },
+    "a07d": {
+      "type": "narration",
+      "text": "你把四頁念完，大家都轉頭去看窗邊。老客人正在喝第三碗湯。多恩抓抓頭，還是不太相信。",
+      "en": "You read the pages. Everyone looks at the old guest. He is eating bowl three! But Dorn is not sure.",
+      "next": "y01"
+    },
+    "y01": {
+      "type": "testify",
+      "speaker": "sailor",
+      "prompt": "多恩說了三句話。哪幾句和客人簿對不上？找出簿子上的句子給他看。",
+      "claims": [
+        {
+          "text": "木匠身上都有木屑，老先生身上乾乾淨淨，一點也不像。",
+          "evidence": "wood",
+          "reply": "袖子上沾滿木屑？我只看過他坐車，沒有看過他做工，原來是這樣。"
+        },
+        {
+          "text": "去年秋天，他坐我的車去雷痕崖，一路上話很少。"
+        },
+        {
+          "text": "信上的班諾嫌湯太鹹，老先生可沒有嫌過。",
+          "evidence": "salt",
+          "reply": "一邊嫌鹹一邊喝三碗？信上也是這樣寫的！哪有第二個人會這樣？"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "wood",
+          "title": "四百一十三年的客人簿",
+          "quote": "右邊的袖子沾滿木屑。"
+        },
+        {
+          "id": "bench",
+          "title": "四百一十七年的客人簿",
+          "quote": "他把門口的板凳修好，不肯收錢。"
+        },
+        {
+          "id": "salt",
+          "title": "四百二十六年的客人簿",
+          "quote": "他嫌湯鹹，喝了三碗。"
+        }
+      ],
+      "next": "a07e"
+    },
+    "a07e": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "好吧，是真的很像。可是我還是想不通，他在雷痕崖為什麼要朝南坐？信上的班諾是在看自己的家，他的家總不會跑來跑去吧！",
+      "en": "OK, he is like Benno. But at the cliff, he looked south. Why? Benno always looks at his home.",
       "next": "a08"
     },
     "a08": {
@@ -292,11 +439,15 @@
     "t01": {
       "type": "tale",
       "title": "陪老客人走到里程石",
-      "text": "哈洛提著燈，多恩抱著地圖，大家陪老客人走到里程石。這條路會讓人忘記自己要做什麼，所以你一路念著：「去里程石，陪老客人。」這一次，誰也沒有忘記。\n\n老客人沒有看石頭的正面。他繞到後面，撥開草，摸到了石頭上刻的東西。那是一排小小的水波，三道一組，三道一組，刻得密密麻麻。\n\n「這是我刻的。」他說，「我每年春天出門替人修路標，走到這裡，就刻一組。」\n\n他的手指順著水波，一組一組摸過去，摸著摸著，又想起了一件事。\n\n「我家的窗子朝西，有人坐在那裡等我。她說，你往這邊看，我往那邊看，我們的眼睛就會在半路碰到。」他笑了，「我說怎麼可能，那麼遠。她說，看不見沒關係，方向對就好。」\n\n所以他不管走到哪裡，都要先把椅子轉過去，對著家。\n\n哈洛聽了，趕快從紅背心裡掏出那封信。信角都壓皺了，上面有些字，他一直看不見。他把信遞給你。\n\n你從頭念起：「給……的木匠，班諾。」中間寫地名的那一格，連你也念不出來。\n\n「班諾？」老客人跟著念了一遍，覺得很順口，又念了一遍，「班諾……對了，那就是我的名字！」",
+      "text": "哈洛提著燈，多恩抱著地圖，潔米跟在最後面，大家陪老客人往里程石走。這條路會讓人忘記自己要做什麼，所以你一路念著：「去里程石，陪老客人。」這一次，誰也沒有忘記。\n\n到了里程石，老客人沒有看正面的字。他慢慢繞到後面，撥開草，彎下腰，把手指放在那些小水波上。三道一組，三道一組，從上面一直刻到土裡。上次潔米問過，每年都來刻的人是誰。\n\n「是我刻的。」他說，「我每年春天出門，去替人修路標。走到這裡，就刻一組，跟家裡說一聲，我平安走到這裡了。」\n\n他摸到最底下幾組，手停了下來。「這些也是我刻的。可是這幾年，我不知道為什麼要刻，只覺得走到這裡就該刻。」\n\n他把手指順著水波，一組一組摸回上面，摸著摸著，臉上有了笑容。\n\n「我家的窗子朝西，有人坐在那裡等我。她說，你往這邊看，我往那邊看，我們的眼睛就會在半路碰到。我說怎麼可能，那麼遠。她說，看不見沒關係，方向對就好。」\n\n所以他不管走到哪裡，都要先把椅子轉過去，對著家。忘了家在哪裡以後，他的身體還是記得要轉。\n\n「我每次出門，她都站在門口說同一句話。」老客人說得很慢，「我等你轉來。」\n\n那是渡口話，意思是「我等你回來」。\n\n哈洛聽了，趕快從紅背心裡掏出那封舊信。信角都壓皺了，上面有些字，他一直看不見。他把信遞給你。你從頭念起：「給……的木匠，班諾。」中間寫地名的那一格，連你也念不出來。\n\n「班諾？」老客人跟著念了一遍，覺得很順口，又念了一遍，「班諾……對了，那就是我的名字！」",
       "glossary": [
         {
-          "word": "密密麻麻",
-          "meaning": "又多又擠，排得滿滿的"
+          "word": "我等你轉來",
+          "meaning": "渡口話的「我等你回來」，念作 Guá tán lí tńg--lâi"
+        },
+        {
+          "word": "順口",
+          "meaning": "念起來很自然，一點也不卡住"
         }
       ],
       "next": "d01"
@@ -315,14 +466,97 @@
       "expr": "gentle",
       "text": "你沒有全部忘記。每年春天我來，你都給我六號房。",
       "en": "Not everything. Every spring, you gave me room six.",
-      "listen": "spring",
+      "next": "d02b"
+    },
+    "d02b": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "可是我每年都問你叫什麼名字！你一定覺得，這個老闆怎麼這麼沒記性。",
+      "en": "But every year, I asked your name! You are my friend, and I did not know you.",
+      "next": "d02c"
+    },
+    "d02c": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "我也答不出來啊。我們兩個都忘了，可是你還是留那一間，我還是坐那扇窗。這樣也過了十四年。",
+      "en": "I did not know it, too. But you gave me the same room. I sat by the same window. For fourteen years!",
       "next": "d03"
     },
     "d03": {
       "type": "narration",
       "text": "班諾請你把信從頭到尾念了兩遍。他想起家裡朝西的窗子，想起窗裡的燈，連窗簾是藍色的都想起來了。只有那個地方的名字，他怎麼想都想不起來。",
       "en": "You read the letter two times. He remembers a window and a lamp. But the name of the town is gone.",
-      "listen": "name",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "班諾的十四個春天",
+      "text": "班諾坐在里程石旁邊，把這十四年的事慢慢講給大家聽。\n\n那年春天，他跟平常一樣，背著工具箱出門修路標。他修好了雲上牧場的，又修好了雷痕崖的，走了一個多月，口袋裡還裝著要帶回家的羊毛線。該回家的時候，他站在路口，忽然不知道要往哪一條路走。\n\n「我想，沒關係，問人就好。」他說，「可是要怎麼問呢？我說不出那個地方叫什麼，也說不出自己叫什麼。我只能跟人家說，我要回去。人家問我，回去哪裡？」\n\n沒有人幫得了他。有人請他吃一碗麵，有人讓他在柴房睡一晚，隔天早上，他還是站在路口。那捲羊毛線，他一直帶在身上，也不知道是要給誰的。\n\n他的手倒是什麼都記得。看見歪掉的路標，他就拿出鎚子，釘好了再走。一個地方修完，再去下一個地方。到了春天，他的腳自己就會往旅店走。他一直以為，自己是喜歡佩拉的湯。\n\n「我找了那麼久，」班諾說，「原來每年都坐在離家最近的窗子旁邊。」\n\n小龍聽得眼睛都溼了，用翅膀把臉遮起來，又從縫裡偷看。「那她還在等你嗎？坐在窗子那邊的人？」\n\n「她說過，我等你轉來。」班諾把這句話又念了一遍，「她不隨便說話的。」\n\n「她叫什麼名字？」潔米問。\n\n班諾張開嘴，又閉上。他看得見她的手、她的圍裙、她把茶吹涼的樣子。名字的地方，跟石頭上一樣，是空的。\n\n「沒關係，」他對潔米說，也像在對自己說，「早上我連自己叫什麼都不知道，現在已經知道了。」\n\n哈洛沒有再問。他把提燈放在石頭上，燈光朝著東南邊。過了一會兒，班諾站起來，拍拍褲子，往前走了一步。",
+      "glossary": [
+        {
+          "word": "工具箱",
+          "meaning": "裝鎚子、釘子和刻刀的箱子"
+        }
+      ],
+      "next": "x01"
+    },
+    "x01": {
+      "type": "choice",
+      "prompt": "「我現在就想走過去看看。」班諾說。再過去，草就變白了，路也看不清楚。你要怎麼做？",
+      "options": [
+        {
+          "text": "陪他往前走一小段，隨時準備回來",
+          "next": "x02a"
+        },
+        {
+          "text": "請他先回旅店，把想起來的事寫下來",
+          "next": "x02b"
+        }
+      ]
+    },
+    "x02a": {
+      "type": "narration",
+      "text": "你拉著班諾的袖子，跟他一起往前走。走到第三十步，他停下來，看看手上的刻刀，問你：「小朋友，我們是要去修哪一支路標？」他眼裡的光不見了。",
+      "en": "You walk with Benno. After thirty steps, he stops. \"Which sign do we fix today?\" he asks you.",
+      "next": "x03a"
+    },
+    "x03a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "班諾！你叫班諾！有人說「我等你轉來」！快點，我們先走回石頭那邊！",
+      "en": "Benno! Your name is Benno! Someone waits for you. Quick, go back to the stone!",
+      "next": "x04a"
+    },
+    "x04a": {
+      "type": "narration",
+      "text": "班諾聽見自己的名字，肩膀抖了一下。你們一邊喊他，一邊倒著走回來。他摸到石頭上的水波，才又想起剛才的每一件事，額頭上全是汗。",
+      "en": "Benno hears his name. You all walk back. He touches the stone. Now he remembers again.",
+      "next": "x05"
+    },
+    "x02b": {
+      "type": "narration",
+      "text": "班諾看著那片白白的草，腳抬起來，又放下。「你說得對。我怕我走到一半，又把她忘了。」他從工具箱裡摸出一塊木片，請你幫他拿著燈。",
+      "en": "Benno looks at the white grass. \"You are right,\" he says. \"I may forget her again.\" He takes out a piece of wood.",
+      "next": "x03b"
+    },
+    "x03b": {
+      "type": "narration",
+      "text": "他在木片上刻了四樣東西：一扇窗、一盞燈、一條圍裙、一杯茶。刻完了，他用繩子把木片掛在脖子上。「這樣，忘了也能低頭看一看。」",
+      "en": "He cuts four pictures: a window, a lamp, an apron, a cup of tea. \"If I forget, I can look at this,\" he says.",
+      "next": "x05"
+    },
+    "x05": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "不要急，今天先回去。這條路我們一定會走完的。等知道怎麼走才不會忘，我第一個陪你去。",
+      "en": "Let us go home today. One day, we will walk this road. I will go with you.",
+      "next": "x06"
+    },
+    "x06": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "好。不過，回去以前，我想先做一件事。哈洛，我的刻刀還很利。那支空白的路標，可以交給我嗎？",
+      "en": "OK. But I want to do one thing. Harold, can I have the empty sign?",
       "next": "d04"
     },
     "d04": {
@@ -364,7 +598,25 @@
       "type": "narration",
       "text": "那天的湯，佩拉少放了半匙鹽。班諾轉好椅子，喝了一口，說：「今天的湯有味道了！」「我明明少放了鹽啊！」佩拉說。班諾一共喝了三碗，哈洛站在旁邊，一碗一碗幫他數。",
       "en": "Pella uses less salt today. Benno turns his chair. He eats one bowl. Then two. Then three!",
-      "listen": "three",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "吃完飯，哈洛把客人簿翻到今天，連筆一起推過去。名字那一格，空了十四年。班諾握著筆，一筆一筆寫下「班諾」，寫得歪來歪去。",
+      "en": "After dinner, Harold opens the guest book. For fourteen years, there was no name. Now the old man writes: Benno.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "蚯蚓！真的是蚯蚓！信上那個奶奶說的都是真的！",
+      "en": "Worms! They look like worms! The grandma in the letter was right!",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "大家都笑了，班諾笑得最大聲。名字旁邊還有一格，要寫「從哪裡來」。他想了想，在那一格也畫了一扇小窗子。哈洛把簿子攤開，等墨水自己乾。",
+      "en": "Everyone laughs. The next box says, \"Where are you from?\" He draws a small window there, too.",
       "next": "e01"
     },
     "e01": {
