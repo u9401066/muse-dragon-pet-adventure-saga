@@ -8,13 +8,13 @@
   ],
   "grade": 5,
   "thread": "main",
-  "act": 3,
+  "act": 4,
   "status": "published",
   "zone": "sealed-library",
   "giver": "諾拉",
   "note": "大書記從來不會抄錯，十六年前那一夜卻漏了一個「不」字。諾拉想把當晚的信從頭重抄一遍，請你們陪她熬夜。",
   "needs": [
-    "done:m5-give-back-my-words"
+    "done:m5-three-spoons"
   ],
   "cast": {
     "woman": "貝絲",
@@ -196,6 +196,13 @@
       "speaker": "apprentice",
       "text": "我想了好多理由，可是每一個都是我自己猜的。猜的事，不可以寫進點書紙。",
       "en": "I have thought of many reasons, but they are all guesses. I cannot put guesses in my report.",
+      "next": "a03b"
+    },
+    "a03b": {
+      "type": "narration",
+      "text": "賽勒斯一早坐車到隔壁鎮核對藥方去了，要後天才回來。諾拉說，這樣剛好。她想先自己找出來，再去問他，免得他又拿出三個很好的理由。",
+      "en": "Cyrus went to the next town. He will come back in two days.",
+      "listen": "town",
       "next": "a04"
     },
     "a04": {
@@ -533,6 +540,13 @@
       "speaker": "copyist",
       "text": "那我就說不出原因了。人很累，信很多，夜很長，這些事他從前也都遇過，並沒有抄錯。",
       "en": "Then I cannot explain it. He had many letters, long nights and tired days before, too.",
+      "next": "c07b"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "你忍不住說，只差一個字，抄的時候看仔細一點，不就好了嗎？安瑟笑了笑，沒有說話。諾拉轉過頭來，看了你好一會兒。",
+      "en": "\"Just look more carefully,\" you say. Nora turns and looks at you.",
+      "listen": "carefully",
       "next": "c08"
     },
     "c08": {
@@ -609,11 +623,18 @@
     "r01a": {
       "type": "narration",
       "text": "諾拉到窗邊趴著睡，貝絲幫她披了一條毯子。墨婆婆坐下來替她寫，寫得很慢，可是一筆也沒有抖。過了一支蠟燭，諾拉回來了，說她夢見了一個派。",
-      "next": "s01"
+      "next": "s00"
     },
     "r01b": {
       "type": "narration",
       "text": "貝絲先叫諾拉放下筆，甩甩手，喝一杯水。然後你一封一封念給她聽，念到喉嚨都沙啞了。諾拉肚子餓得咕嚕叫，說你念的每一封信，她都覺得聞到派的味道。",
+      "next": "s00"
+    },
+    "s00": {
+      "type": "narration",
+      "text": "半夜最想睡的時候，你和蓓卡也拿廢紙跟著抄。你把同一行抄了兩遍。蓓卡把自己的名字寫進信裡。柏恩老師抄一張請帖，抄成「恭請蒞臨廁所」，看了半天，還說這張寫得很端正。",
+      "en": "Everyone is sleepy now. You copy the same line twice.",
+      "listen": "twice",
       "next": "s01"
     },
     "s01": {
@@ -751,6 +772,21 @@
       "text": "是我漏了「不」……。我一看見「送派」，就以為有人要送派來。我太想收到好消息了，連「不」字都沒看見。",
       "en": "I lost the \"not.\" I saw the word \"pie.\" I wanted it to be good news.",
       "listen": "wanted",
+      "next": "e09b"
+    },
+    "e09b": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "sad",
+      "text": "我沒有不小心。我真的沒有。",
+      "en": "I was careful. I really was.",
+      "next": "e09c"
+    },
+    "e09c": {
+      "type": "narration",
+      "text": "沒有人說她不小心。你想起自己昨天說過的那句話，耳朵熱了起來。你走過去，把她手上的筆接過來，放好。後來你再也沒有跟誰說過「看仔細就好了」。",
+      "en": "You remember your own words. You feel bad and take her pen.",
+      "listen": "remember",
       "next": "e10"
     },
     "e10": {
@@ -917,6 +953,35 @@
           "meaning": "看看當時的情況適不適合"
         }
       ],
+      "next": "q01"
+    },
+    "q01": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "芙莉姊姊，那妳後來，有沒有再說一次？",
+      "en": "Did you say it again later?",
+      "next": "q02"
+    },
+    "q02": {
+      "type": "line",
+      "speaker": "flory",
+      "text": "沒有。回條都寫了，那是書塔的事，輪不到我。",
+      "en": "No. The note said no. It was not my job.",
+      "next": "q03"
+    },
+    "q03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "要是那一天，有人回妳別的話呢？",
+      "en": "What if someone gave you a different answer?",
+      "listen": "different",
+      "next": "q04"
+    },
+    "q04": {
+      "type": "narration",
+      "text": "芙莉拿著針，想了很久，線一直沒有穿過去。「只要有人說一句，『我再去看一眼』，」她說，「我就會再說一次。說三次也可以。」你想起在穀窖的時候，自己頭痛了一整個晚上，也沒有告訴任何人。",
+      "en": "\"Then I would say it again,\" says Flory. \"Three times, if they listen.\"",
+      "listen": "listen",
       "next": "o01"
     },
     "o01": {
@@ -1001,7 +1066,7 @@
     },
     "j05": {
       "type": "narration",
-      "text": "那天晚上，大家都補覺去了。諾拉還坐在併起來的兩張桌子旁邊，看著當年那張回條：「大書記不會錯。學徒專心撒沙。」她有一件事想不通。",
+      "text": "「好了，歇睏。」安瑟拍拍手，叫大家都回去睡覺。諾拉還坐在併起來的兩張桌子旁邊，看著當年那張回條：「大書記不會錯。學徒專心撒沙。」她有一件事想不通。",
       "next": "k01"
     },
     "k01": {
@@ -1023,7 +1088,7 @@
     "k03": {
       "type": "line",
       "speaker": "apprentice",
-      "text": "要。用猜的不算。等他再來書庫，我要自己問他。",
+      "text": "要。用猜的不算。等他後天回來，我自己問他。",
       "en": "A guess is not enough. When he comes again, I will ask him myself.",
       "next": "k04"
     },
@@ -1037,6 +1102,13 @@
     "k05": {
       "type": "narration",
       "text": "諾拉摸了摸桌上的九個蠟圈。「那我就請他坐下來，坐他從前的位子。」她說，「他一抬頭，就會看見牆上第八格，看見我也漏過一個『不』。」",
+      "next": "k05b"
+    },
+    "k05b": {
+      "type": "narration",
+      "text": "第二天，奧提斯替那張舊回條做了一個木框，掛在大廳的牆上。芙莉在框底下寫了一行：「看見了，請再說一次。」第一個照做的是漢娜，她進來說，門口那塊派牌子又寫錯了。貝絲真的跑去改。",
+      "en": "They hang the old reply on the wall. \"Say it again,\" Flory writes below.",
+      "listen": "wall",
       "next": "k06"
     },
     "k06": {

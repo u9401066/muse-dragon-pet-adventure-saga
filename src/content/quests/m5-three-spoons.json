@@ -1,0 +1,770 @@
+{
+  "questId": "m5-three-spoons",
+  "title": "三匙抄成三碗",
+  "curriculum": [
+    "國 Ad-III-2",
+    "社 Cb-III-1",
+    "數 N-5-2"
+  ],
+  "grade": 5,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "sealed-library",
+  "giver": "安瑟",
+  "note": "安瑟說，賽勒斯不是一開始就這樣的。他要講一張藥方的故事，錯了一個字，三十三個人病倒。",
+  "needs": [
+    "done:m5-give-back-my-words"
+  ],
+  "cast": {
+    "woman": "貝絲",
+    "apprentice": "諾拉",
+    "cyrus": "賽勒斯",
+    "ansel": "安瑟"
+  },
+  "beats": [
+    {
+      "object": "gw-ansel-reading",
+      "at": "a01",
+      "until": "b01",
+      "objective": "安瑟爺爺在大廳看書，他答應要講一件從前的事。去聽他說"
+    },
+    {
+      "object": "great-desk",
+      "at": "b01",
+      "until": "t01",
+      "objective": "到大書桌打開左邊的抽屜，找一個寫著「核桃鎮」的信封"
+    },
+    {
+      "object": "door-stone",
+      "at": "t01",
+      "until": "e01",
+      "objective": "跟安瑟到大門外的臺階坐下，聽賽勒斯在藥鋪門口的那三天"
+    },
+    {
+      "object": "shelf-b",
+      "at": "e01",
+      "until": "f01",
+      "objective": "跟安瑟回大廳，到第二個書架看他從前的蓋章簿"
+    },
+    {
+      "object": "cyrus-stays",
+      "at": "f01",
+      "objective": "賽勒斯回到水井邊了。把茶杯還給他，問他那本簿子的事"
+    }
+  ],
+  "adds": [
+    {
+      "id": "cyrus-stays",
+      "kind": "npc",
+      "sprite": "cyrus",
+      "name": "賽勒斯",
+      "at": [
+        13,
+        11
+      ],
+      "talk": [
+        "茶葉還剩三罐半。貝絲說是四罐，我數過了，有一罐只有一半。",
+        "這口井的水好，泡茶不澀。書塔的水要先放一個晚上。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "cyrus-stays",
+      "talk": [
+        "核桃鎮那孩子今年還沒有寫信來。……冬天還沒到，是我記錯日子了。",
+        "我這幾天不走。樓上有幾架書，我想一本一本看過去。"
+      ]
+    },
+    {
+      "object": "gw-ansel-reading",
+      "talk": [
+        "我蓋了二十年的章，手一直很穩。後來不穩了，我反而鬆了一口氣。",
+        "那三個字，諾拉每天早上都念一次。她念得比我好了。"
+      ]
+    },
+    {
+      "object": "shelf-b",
+      "talk": [
+        "蓋章簿收在歌謠和食譜中間。諾拉說，這樣比較常有人去翻。"
+      ]
+    },
+    {
+      "object": "door-stone",
+      "ending": "list-on-door",
+      "talk": [
+        "大門上貼著三張長長的單子，寫著哪些簿子還在核對。有幾行旁邊多了炭筆字：「這是我阿嬤寫的。」「這本是我們家的。」",
+        "門口那四行刻字還在：少了一個字，誰也別熄燈。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "第二天早上，安瑟坐在大廳的讀書架前面，翻到第五十八頁。諾拉搬來兩張凳子，你和她一人一張。幼龍沒有凳子，就坐在你的腳上。",
+      "en": "Ansel is reading in the hall. You and Nora sit down next to him.",
+      "listen": "reading",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "爺爺，您昨天說，老師不是一開始就這樣的。那他是怎麼變成這樣的？",
+      "en": "You said he was different before. What changed him?",
+      "listen": "changed",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "ansel",
+      "text": "我先講我自己抄錯的，再講他的。這樣比較公平。",
+      "en": "First I will tell you my mistake. That is fair.",
+      "listen": "mistake",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "五十年前，有戶人家請安瑟寫喜帖。他應該寫「請你來吃喜酒」，卻把「請」寫成了「情」。收到的人都說，這家人好有感情。結果喜酒辦了三十桌，來了三百個人，後面的人是站著吃的。",
+      "en": "He once wrote one wrong word on a wedding card. Three hundred people came!",
+      "listen": "wedding",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "抄錯字有這種好處？那你為什麼不多錯幾個？",
+      "en": "Then why not make more mistakes?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "安瑟笑了一陣，笑完，把手指按在書上，不笑了。「那一次，大家只是多吃了幾碗飯。」他說，「另外有一次，也只錯一個字，差一點出人命。」",
+      "en": "\"That one was funny,\" says Ansel. \"The next one was not.\"",
+      "listen": "funny",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "窗外的水井旁邊坐著一個人。賽勒斯昨天夜裡又來了。他跟貝絲說，他是來看茶葉還剩多少的。現在他背對著窗子喝茶，坐得很直。安瑟往那邊看了一眼，把聲音放低。",
+      "en": "Cyrus came back last night. Now he is drinking tea by the well.",
+      "listen": "tea",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "ansel",
+      "text": "那一年他四十四歲，剛當上大書記沒有幾年。諾拉，去把大書桌左邊的抽屜打開，最底下有一個信封，上面寫著「核桃鎮」。",
+      "en": "Open the drawer in the big desk. Find the envelope at the bottom.",
+      "listen": "envelope",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "信封裡掉出六塊碎紙片，還有兩張寫滿字的紙。「你來念。」安瑟對你說，「念的時候，你就當自己是他。三百九十八年冬天，你剛走到核桃鎮，鎮上好多人病倒了。」",
+      "en": "Ansel says, \"Read it to us. Now you are Cyrus. It is winter.\"",
+      "listen": "winter",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你是賽勒斯，四十四歲，走了四天的路。藥鋪的門關著，門口的泥地上有一張被撕破的紙。撕紙的人很生氣，撕完還踩了一腳。你蹲下去，把碎片一塊一塊撿起來。",
+      "en": "You are Cyrus now. You pick up the broken paper from the ground.",
+      "listen": "ground",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "你把碎片擦乾淨，在膝蓋上拼起來。這張藥方，寫的是什麼？",
+      "title": "撕破的藥方",
+      "cols": 2,
+      "pieces": [
+        "退熱湯的煮法：先拿水三",
+        "碗，倒進鍋子裡煮滾。",
+        "再拿苦根磨成的粉，也是",
+        "三碗，慢慢倒進去攪勻。",
+        "再煮一刻鐘就熄火。大人",
+        "一次喝半碗，小孩兩口。"
+      ],
+      "explanation": "照煮湯的先後拼：先煮水，再放粉，最後熄火，分給大人和小孩喝。每一片都斷在句子中間，念得通的就是鄰居。這張藥方念起來很順，看不出哪裡不對，問題就在這裡。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你把拼好的紙拿給安瑟看。那年他也跟著賽勒斯去了。他從袋子裡拿出書塔的底稿，跟你手上這一張並排，放在藥鋪的門檻上。「其他的字都一樣，」他說，「只有一個字不一樣。」",
+      "en": "Ansel has the first copy. Only one word is different.",
+      "listen": "different",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "核桃鎮的十一戶",
+      "text": "三百九十八年冬天，核桃鎮。賽勒斯問，安瑟記。\n\n【書塔的底稿】\n先拿水三碗，倒進鍋子裡煮滾。再拿苦根磨成的粉三匙，慢慢倒進去攪勻。\n\n【貼在藥鋪門口的抄本】\n先拿水三碗，倒進鍋子裡煮滾。再拿苦根磨成的粉三碗，慢慢倒進去攪勻。\n\n【照著抄本煮湯的人家，一共十一戶】\n\n第一戶，磨坊。病三人。\n「粉放下去，湯匙插在裡面會站著。我想，這也太稠了。可是書塔寫的藥方，字那麼漂亮，怎麼會錯？」\n\n第二戶，木匠家。病兩人。\n「苦得舌頭都麻了。我太太說，有效的藥都苦。」\n\n第三戶，阿嬤一個人住。沒有病。\n「苦根粉很貴，我捨不得，只放了三小匙，還怕湯太淡，沒有用。」\n\n第四戶，裁縫家。沒有病。\n「孩子說太難喝，偷偷倒進花盆。我罵了他一頓。昨天我跟他說，是我錯怪他了。」\n\n第五戶，藥鋪。病四人。\n「三天就賣完一整年的粉。我還跟太太說，今年生意真好。」\n\n第六戶，鞋匠家。病五人。\n「照著做的。每一樣，都是照著做的。」\n\n第七戶，抄藥方的皮匠家。病兩人。\n「我看了七遍。大人，我到現在還是看不出來。」\n\n第八戶到第十一戶，病十七人。說的話，跟第六戶差不多。\n\n（安瑟在最底下加了一行：第三戶的阿嬤問我們，是不是她放太少，所以隔壁才會病倒。大書記跟她說了三次，不是。）",
+      "glossary": [
+        {
+          "word": "底稿",
+          "meaning": "留在手邊、照著抄的那一份"
+        },
+        {
+          "word": "抄本",
+          "meaning": "照著底稿抄出來的那一份"
+        },
+        {
+          "word": "稠",
+          "meaning": "水少料多，濃濃的"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-three-spoons-p01-1",
+          "level": "retrieve",
+          "prompt": "第三戶的阿嬤為什麼沒有生病？",
+          "choices": [
+            "她嫌湯太苦，偷偷倒進花盆裡",
+            "她捨不得貴的粉，只放了三小匙",
+            "她先去問藥鋪，知道藥方寫錯了",
+            "她拿的是書塔的底稿，不是抄本"
+          ],
+          "answer": 1,
+          "explanation": "阿嬤說：「苦根粉很貴，我捨不得，只放了三小匙。」她放的剛好就是對的分量。倒進花盆的是第四戶裁縫家的孩子。"
+        },
+        {
+          "id": "m5-three-spoons-p01-2",
+          "level": "infer",
+          "prompt": "皮匠把「三匙」抄成「三碗」，最可能是怎麼抄錯的？",
+          "choices": [
+            "他沒有看過底稿，全是憑印象寫的",
+            "他以為粉放得多，病才會好得快",
+            "他不認得「匙」字，就換一個字寫",
+            "上一句剛寫過「三碗」，眼睛看回去了"
+          ],
+          "answer": 3,
+          "explanation": "底稿上一句是「水三碗」，下一句是「粉三匙」，兩句都有「三」。抄到第二個「三」，眼睛很容易跑回上一句的「三碗」。他看了七遍都看不出來，可見他真的以為自己抄對了，並沒有想改藥方。"
+        },
+        {
+          "id": "m5-three-spoons-p01-3",
+          "level": "interpret",
+          "prompt": "第一戶、第二戶和第五戶，有什麼地方是一樣的？",
+          "choices": [
+            "都覺得有點怪，又自己找到理由",
+            "都知道藥方抄錯了，卻不肯說",
+            "都怪別人沒有把話說清楚",
+            "都沒有照藥方上寫的去做"
+          ],
+          "answer": 0,
+          "explanation": "湯匙會站著、苦得舌頭發麻、三天賣完一年的粉，三戶人家都看見了奇怪的地方。可是第一戶想「字那麼漂亮」，第二戶說「有效的藥都苦」，第五戶以為「生意真好」，自己就把奇怪的地方說通了。"
+        },
+        {
+          "id": "m5-three-spoons-p01-4",
+          "level": "evaluate",
+          "prompt": "只看這些話，下次想要早一點發現抄錯，哪個辦法最有用？",
+          "choices": [
+            "請字寫得更漂亮的人來抄藥方",
+            "叫皮匠抄好以後，再看十四遍",
+            "請沒有抄的人拿著底稿對一遍",
+            "把苦根粉的價錢提高，讓人少買"
+          ],
+          "answer": 2,
+          "explanation": "皮匠自己看了七遍，還是看不出來，再多看幾遍也一樣。字漂亮反而讓第一戶不敢懷疑。沒有抄的人拿著底稿，一句一句對，才看得出「匙」和「碗」不一樣。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你把每一戶病倒的人數加起來，一共三十三個。「都好了。」安瑟趕快告訴諾拉，「躺了十天，都好了。」諾拉這才把氣吐出來。窗外的井邊，賽勒斯的茶杯停在半空中，很久沒有動。",
+      "en": "Thirty-three people were sick. Ten days later, they were all well.",
+      "listen": "sick",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "ansel",
+      "text": "他做的事，還沒有完。我們到大門的臺階上去。那三天，他就坐在藥鋪門口的臺階上。",
+      "en": "There is more. Come and sit on the steps outside.",
+      "listen": "steps",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "賽勒斯在藥鋪門口坐了三天",
+      "text": "第一天，沒有人跟你說話。\n\n你坐在藥鋪門口的臺階上，膝蓋上放著一本簿子。安瑟站在旁邊替你撐傘。鎮上的人遠遠看見書塔的袍子，就繞到對街去走。有一扇窗子打開一條縫，又關上了。\n\n「大人，我們要不要回去？」安瑟問，「事情已經清楚了，皮匠抄錯一個字。」\n\n「病的是人。」你說，「我連他們叫什麼都還不知道。」\n\n中午，藥鋪的貓走過來，在你的袍子上睡了一覺。那是第一天唯一肯靠近你的。你不敢動，怕把牠吵醒，兩條腿坐得像木頭一樣。\n\n天黑以後，裁縫家的孩子端來一碗水。他站得遠遠的，把碗放在最下面那一階，跑了。你把水喝完，拿著碗去敲門，把碗還給他。他媽媽開了門，你就在門口問了第一句話：「這幾天，孩子吃得下東西嗎？」\n\n第二天，你從街頭問到街尾，一戶一戶敲門。你沒有先說自己是大書記，只問家裡病了幾個人，叫什麼名字，現在好一點沒有。有人罵你，罵書塔害人，你就站著聽，聽完再問他：「那天的湯，喝起來是什麼味道？」安瑟的筆記得飛快。磨坊主人說像在喝泥巴。木匠說像在咬樹皮。第三戶的阿嬤說還好，淡淡的，只是她怕自己放太少，把病傳給了隔壁。藥鋪老闆說到一半，自己先哭了。他說他賣了一輩子的藥，竟然沒有想到，三天賣完一整年的粉，是一件奇怪的事。\n\n第七戶是皮匠家。你敲了門，沒有人來開。你說：「我是來問病人的。」裡面有聲音，還是沒有人開門。\n\n你就在他家門口坐下來。\n\n那天下了一點雪。安瑟凍得一直踩腳，你叫他去藥鋪裡烤火。半夜，門開了。皮匠手裡拿著藥方的底稿，眼睛又紅又腫。\n\n「我看了七遍。」他說，「大人，我看了七遍，每個字都對。」\n\n你站起來，腿都麻了，扶著門框才站穩。你把抄本放在底稿旁邊，伸出手指，從第一個字開始，兩張一起點。點到「三匙」，你停下來，把手指往上移一行，移到「水三碗」的「碗」。\n\n「你的眼睛先回到這裡了。」你說，「我也會這樣。」\n\n皮匠看著那個字，蹲下去，用兩隻手蓋住臉。他太太和兒子還躺在後面的房間裡。\n\n第三天，你把十一戶都問完了，兩張紙寫得滿滿的。你把三十三個名字從頭念了一遍，請藥鋪老闆聽聽看，有沒有念錯。有一個念錯了，你向人家道了歉，重新寫過。離開的時候，裁縫家的孩子站在門口。他媽媽倒了水給他，他沒有喝，先抬起頭問：「這是幾匙？」\n\n這三天，你一直沒有掉眼淚。走出鎮口以後，你叫安瑟走在前面，不要回頭。\n\n安瑟說，他沒有回頭。走了很久，他才聽見後面那個人說：「他的字，寫得比我好。」說的是那個皮匠。「連他都會抄錯。以後，不能只靠一個人小心。」",
+      "glossary": [
+        {
+          "word": "藥方",
+          "meaning": "寫著用什麼藥、怎麼煮的單子"
+        },
+        {
+          "word": "抄本",
+          "meaning": "照著底稿抄出來的那一份"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "安瑟說到這裡，停下來喝水。貝絲在門口聽了大半天，手上的抹布都沒有動。「所以他回到書塔，就想立一條規矩。」安瑟說，「你來想想看。你是他，你會怎麼做？」",
+      "en": "\"He wanted a new rule,\" says Ansel. \"What would you do?\"",
+      "listen": "rule",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "你還是四十四歲的賽勒斯。你不要再看到有人喝那種湯。回到書塔，你先試哪一個辦法？",
+      "options": [
+        {
+          "text": "每一張抄好的藥方，都請隔壁鄰居再看一遍。",
+          "next": "a21",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "spoons-neighbours"
+            }
+          ]
+        },
+        {
+          "text": "派十二個人走遍全國，把藥方一張一張核對。",
+          "next": "b21",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "spoons-twelve"
+            }
+          ]
+        },
+        {
+          "text": "藥方先送來書塔，核對過了才可以抄。",
+          "next": "c21",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "spoons-tower"
+            }
+          ]
+        }
+      ]
+    },
+    "a21": {
+      "type": "narration",
+      "text": "第一個月很順，每張藥方後面都寫著「看過，無誤」。第二個月，你親自去看，有一張把「早晚」抄成「早早」。你去問那個看的人，他的臉紅了：「我看見了。可是他借過我一頭牛，我不好意思講。」",
+      "en": "The neighbour saw the mistake. But he was too shy to say so.",
+      "listen": "neighbour",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "narration",
+      "text": "你又派出十二個人，去全國各地核對。你翻開名冊算：全國有九百六十個地方，山路又遠，一個人一年走得完十個。十二個人走一遍，要整整八年。最先去過的鎮，第二年就又抄錯了一張。",
+      "en": "Then you send twelve people. It will take them eight years!",
+      "listen": "twelve",
+      "next": "d01"
+    },
+    "b21": {
+      "type": "narration",
+      "text": "十二個人在春天出發。你翻開名冊算：全國有九百六十個地方，山路又遠，一個人一年走得完十個。十二個人走一遍，要整整八年。最先去過的那個鎮，第二年就又抄錯了一張，沒有人在旁邊看。",
+      "en": "You send twelve people. It will take them eight years!",
+      "listen": "twelve",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "narration",
+      "text": "你改叫鄰居互相看。第一個月很順，第二個月，有一張把「早晚各一次」抄成「早早各一次」。你去問那個看的人，他的臉紅了：「我看見了。可是他借過我一頭牛，我不好意思講。」",
+      "en": "Then neighbours check for you. But one was too shy to speak.",
+      "listen": "neighbours",
+      "next": "d01"
+    },
+    "c21": {
+      "type": "line",
+      "speaker": "ansel",
+      "text": "你比他快。他先試過另外兩樣，兩樣都沒有成。我講給你聽。",
+      "en": "You are faster than he was. He tried two other ways first.",
+      "listen": "faster",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "第一樣，叫鄰居互相看。有人看見抄錯了，卻說：「他借過我一頭牛，我不好意思講。」第二樣，派十二個人走遍全國。全國有九百六十個地方，一個人一年走十個，走一遍要八年。",
+      "en": "Neighbours were too shy. Twelve people needed eight years.",
+      "listen": "shy",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "後來賽勒斯把全國的藥方都收到書塔來對。他寫了一條規矩，只有九個字，貼在每一間藥鋪門口：「先核對，再抄寫，再用。」諾拉小時候背過，可是沒有人告訴過她，這條規矩是哪裡來的。",
+      "en": "Check it. Copy it. Then use it. That was the new rule.",
+      "listen": "check",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "一張新的藥方，照賽勒斯的規矩，要走過哪幾步，才能貼到藥鋪門口？",
+      "items": [
+        "寫藥方的人，把藥方送到書塔",
+        "書塔的人拿著底稿，一個字一個字核對",
+        "核對的人簽上自己的名字和日子",
+        "各鎮的人，照著對過的那一張來抄",
+        "抄好了，數過字數，才貼到藥鋪門口"
+      ],
+      "hint": "先核對，再抄寫，再用",
+      "explanation": "先核對，所以藥方要先送到書塔，對完的人才簽名。再抄寫，各鎮照著對過的那一張抄。最後數過字數，才貼出去用。簽名要在核對以後，要是先簽再對，那個名字就白簽了。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "ansel",
+      "text": "從那年起，過了七年，全國沒有一個人因為藥方抄錯生病。一個也沒有。",
+      "en": "For seven years, nobody got sick from a wrong copy. Not one.",
+      "listen": "nobody",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "那他做得很好啊！後來為什麼會有人生他的氣？",
+      "en": "He did well! Then why are people angry with him?",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "安瑟沒有馬上回答。他扶著你的手站起來，慢慢走回大廳，走到第二個書架前面，抽出一本薄薄的簿子。簿子的封面沾滿紅印泥。「因為他想，」他說，「既然藥方管用，別的也可以這樣做。」",
+      "en": "Ansel takes out a thin book. The cover is red with ink.",
+      "listen": "thin",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "四百零五年，書塔發了一張公文。各地自己寫的簿子，鎮史、帳本、看水的、看天的，全部送來核對，以後全國只用一種本子。安瑟那時候管收信，每收一本，就蓋一個章。",
+      "en": "Every town sent its own books to the tower. Ansel put a stamp on them.",
+      "listen": "stamp",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "ansel",
+      "text": "這就是我的蓋章簿。夾在裡面的，是一個小地方寄來的三封信，還有我回的三張條子。你念吧，我不太想念。",
+      "en": "This is my stamp book. Please read these letters. I do not want to.",
+      "listen": "letters",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "三封來信，三張回條",
+      "text": "【貼在封面裡的公文，四百零五年八月】\n三百九十八年冬天起，藥方一律先核對，再抄寫。七年之間，全國沒有一個人因為藥方抄錯生病。這個辦法既然可靠，各地自己寫的簿子，也請送來書塔核對。核對完畢，即刻奉還。以後全國只用一種本子，才不會這個鎮寫一樣，那個鎮又寫一樣。\n\n【蓋章簿的第一頁】\n送來二百零四本。核對完，還回去的，三十七本。\n其餘的，核對中。\n\n（諾拉用筆尖點出其中四行。）\n石磨鎮　鎮史一本　四〇五年十月　核對中\n□□　　看水的簿子一本　四〇五年九月　核對中\n路塔　　路名總表，第五號那一頁　（沒有寫日子）　核對中\n衡塔　　舊帳一本　四一三年五月　核對中\n\n【第一封】四〇五年十一月\n「書塔的大人：\n看水的簿子送去兩個月了。冬天水位變得快，我們每天都要翻。請問什麼時候還？」\n〔回條〕來信收悉。貴地簿子，核對中。　四〇五年十二月\n\n【第二封】四〇六年十月\n「書塔的大人：\n今年看水，全靠問阿公。他記得大半。我們猜，簿子裡有些話，外地的人看不懂，所以對得慢。像是『水到白鷺鷥站的那一階，船要多綁一條繩子』，那是最底下數來第三階。看不懂的地方，歡迎來問，我們燒茶等您。請問什麼時候還？」\n〔回條〕來信收悉。貴地簿子，核對中。　四〇六年十一月\n\n【第三封】四〇七年十月\n「書塔的大人：\n阿公春天走了。我們照他說過的，自己又寫了一本，很薄，有三頁空著，誰也想不起來。原來的那一本，還請您還給我們。阿公常說，寫下來，就會記得。」\n〔回條〕來信收悉。貴地簿子，核對中。　四〇七年十二月\n\n（三封信寫著地名的地方，都是白的。每一張信紙的右下角，都畫著三道小小的水波。）",
+      "glossary": [
+        {
+          "word": "奉還",
+          "meaning": "還給人家，客氣的說法"
+        },
+        {
+          "word": "收悉",
+          "meaning": "收到了，也知道了。公文常用的話"
+        },
+        {
+          "word": "核對中",
+          "meaning": "還在對，還沒有對完"
+        },
+        {
+          "word": "水位",
+          "meaning": "河水漲到多高"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-three-spoons-p02-1",
+          "level": "retrieve",
+          "prompt": "四百零六年，那個小地方的人靠什麼看水？",
+          "choices": [
+            "靠書塔寄回來的新本子",
+            "靠他們自己重寫的薄本子",
+            "靠問阿公，他還記得大半",
+            "靠看白鷺鷥那天有沒有來"
+          ],
+          "answer": 2,
+          "explanation": "第二封信寫著：「今年看水，全靠問阿公。他記得大半。」自己重寫一本，是阿公走了以後，隔年第三封信裡的事。白鷺鷥站的那一階是記號，用來說水有多高。"
+        },
+        {
+          "id": "m5-three-spoons-p02-2",
+          "level": "interpret",
+          "prompt": "「看不懂的地方，歡迎來問，我們燒茶等您。」寫信的人心裡怎麼想？",
+          "choices": [
+            "他們以為書塔對得慢，是因為看不懂",
+            "他們知道簿子早就不見了，故意這樣說",
+            "他們想請大書記去喝茶，順便看風景",
+            "他們覺得外地人太笨，不想再解釋了"
+          ],
+          "answer": 0,
+          "explanation": "前面一句寫著：「我們猜，簿子裡有些話，外地的人看不懂，所以對得慢。」所以他們先把「白鷺鷥站的那一階」解釋清楚，還請人來問，是真心想幫忙。"
+        },
+        {
+          "id": "m5-three-spoons-p02-3",
+          "level": "infer",
+          "prompt": "把三張回條排在一起，最能看出什麼？",
+          "choices": [
+            "書塔每次都派不同的人去核對",
+            "回條照抄同一句，沒有回答他們問的事",
+            "簿子快要對完了，所以回條越寫越短",
+            "書塔沒有收到信，回條寄錯了地方"
+          ],
+          "answer": 1,
+          "explanation": "三封信都在問「什麼時候還」，三張回條卻一個字也沒有變，只換了日期，沒有說哪一天，也沒有提到看不懂的地方。「來信收悉」就是信收到了，所以不是寄錯。"
+        },
+        {
+          "id": "m5-three-spoons-p02-4",
+          "level": "evaluate",
+          "prompt": "有人說：「他們後來自己又寫了一本，原來的還不還都沒關係。」這句話對嗎？",
+          "choices": [
+            "對，因為新的那一本比較薄，比較好帶",
+            "對，因為書塔的本子全國都看得懂",
+            "不對，因為新的那一本字寫得不好看",
+            "不對，因為有三頁空著，沒有人想得起來"
+          ],
+          "answer": 3,
+          "explanation": "第三封信說，新寫的「有三頁空著，誰也想不起來」，記得的阿公也不在了。那三頁只有原來的簿子上才有，所以才會「還請您還給我們」。信裡沒有說字好不好看。"
+        }
+      ],
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "諾拉把四行「核對中」看了又看。石磨鎮的鎮史，路名總表的第五號，葛蘭那本舊帳，你都聽過。二百零四本，還回去三十七本。你算了算，還有一百六十七本。二十幾年了，都還在核對。",
+      "en": "One hundred and sixty-seven books never went home.",
+      "listen": "books",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "爺爺，這個小地方是哪裡？信上寫的是什麼名字？",
+      "en": "Grandpa, where is this place? What was its name?",
+      "listen": "name",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "ansel",
+      "text": "我想不起來了。我記得茶。那時候我心想，哪天真的去喝一杯。後來我只負責蓋章。",
+      "en": "I forget. But I remember the tea. I wanted to go there one day.",
+      "listen": "forget",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "諾拉的筆停在第三封信的最後一行。安瑟說，那三個字，要用河邊人家的話來念。他念了一遍：「會記得。」諾拉跟著念了一遍，把這三個字抄在自己的小本子上，寫在錯字的後面，另外空一行。",
+      "en": "\"Remember,\" Ansel reads, in the old river way. Nora writes it down.",
+      "listen": "remember",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "（這三個字，後來我也學會了。你念念看，嘴巴要先扁扁的，再張開。）幼龍卻在這時候跳了起來。牠憋了一整個早上，尾巴把凳子都打翻了，大聲說牠現在很生賽勒斯的氣。",
+      "en": "The little dragon jumps up. It is very angry now.",
+      "listen": "angry",
+      "next": "s01"
+    },
+    "s01": {
+      "type": "testify",
+      "speaker": "dragon",
+      "prompt": "幼龍很生氣，一口氣說了四句話。諾拉說，寫進點書紙的話，每一句都要對得起來。哪兩句說得不對？請拿出證據。",
+      "claims": [
+        {
+          "text": "有一百多本簿子，到現在還沒有還給人家！"
+        },
+        {
+          "text": "他訂的規矩一點用也沒有，從來沒有幫到人！",
+          "evidence": "seven",
+          "reply": "七年，一個人也沒有……好啦，這一句我收回。可是我還是很生氣。"
+        },
+        {
+          "text": "三張回條，寫的都是同一句話，根本沒有回答！"
+        },
+        {
+          "text": "那個地方只問過一次，後來就忘記這件事了！",
+          "evidence": "third",
+          "reply": "還是有問，問到第三封……他們每一封都寫得那麼客氣。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "seven",
+          "title": "封面裡的公文",
+          "quote": "七年之間，全國沒有一個人因為藥方抄錯生病。"
+        },
+        {
+          "id": "tea",
+          "title": "第二封信",
+          "quote": "看不懂的地方，歡迎來問，我們燒茶等您。"
+        },
+        {
+          "id": "third",
+          "title": "第三封信",
+          "quote": "原來的那一本，還請您還給我們。"
+        },
+        {
+          "id": "count",
+          "title": "蓋章簿的第一頁",
+          "quote": "送來二百零四本。核對完，還回去的，三十七本。"
+        }
+      ],
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "諾拉在點書紙上寫了兩行。第一行：「這條規矩，救過很多人。」第二行：「簿子沒有還。」她看了很久，在兩行中間寫了一個「也」字，寫完又塗掉，讓兩行就這樣並排。",
+      "en": "Nora writes two lines. The rule saved people. The books never went home.",
+      "listen": "saved",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "書架後面忽然咳了一聲。你繞過去看，沒有人，只有一張椅子，椅子還是溫的，旁邊放著半杯茶。大門外面，有人正慢慢走回井邊去。他剛才一直坐在這裡聽。",
+      "en": "Someone was behind the shelf. The chair is still warm.",
+      "listen": "warm",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "賽勒斯坐在水井旁邊，手上沒有茶杯，因為茶杯還在書架後面。你把茶杯還給他。他說了謝謝，拿起來要喝，才發現已經冷了。",
+      "en": "You give Cyrus his cup. The tea is cold now.",
+      "listen": "cold",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "老師，核桃鎮那個孩子，後來怎麼樣了？",
+      "en": "Teacher, what happened to the boy in that town?",
+      "listen": "happened",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "他現在開麵館。每年冬天他都寫信給我，告訴我湯裡放了幾匙鹽。去年是兩匙。",
+      "en": "He has a noodle shop now. He writes to me every winter.",
+      "listen": "noodle",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "narration",
+      "text": "他說這句話的時候，嘴角動了一下，是你第一次看見他笑。諾拉把三張回條放在石桌上，沒有說話。賽勒斯低頭看著那三道小小的水波，笑容就不見了。",
+      "en": "He almost smiles. Then he sees the three old replies.",
+      "listen": "almost",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "這一本，核對到哪一頁了？",
+      "en": "Which page are you on?",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "……第一頁。字很清楚，只是有幾個詞，沒有人看得懂。",
+      "en": "Page one. Some words are hard. Nobody can read them.",
+      "next": "f07"
+    },
+    "f07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是寫信的人說，看不懂可以去問，他們會燒茶。",
+      "en": "But they said you can ask. They will make tea.",
+      "next": "f08"
+    },
+    "f08": {
+      "type": "narration",
+      "text": "井繩上的水滴了好幾滴。賽勒斯把手伸出來，把三張回條的邊對齊，對得一點也沒有差。「二百零四本，」他說，「我本來想，一個月對一本，每一本都親手對。後來信越來越多。」他沒有說下去。",
+      "en": "\"I wanted to check every book myself,\" he says. \"There were too many.\"",
+      "listen": "check",
+      "next": "ch02"
+    },
+    "ch02": {
+      "type": "choice",
+      "prompt": "諾拉不想讓那三封信又回到蓋章簿裡。她問你，現在可以做什麼？",
+      "options": [
+        {
+          "text": "請賽勒斯寫第四張回條。這次不可以抄前面那三張。",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "fourth-reply"
+            }
+          ]
+        },
+        {
+          "text": "把「核對中」的一百六十七本抄成單子，貼在大門口。",
+          "next": "h01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "list-on-door"
+            }
+          ]
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "text": "賽勒斯拿著筆想了很久。最後他寫：「三封信都看過了。簿子還在，沒有丟。看不懂的有四個地方。」他寫下四個詞，每一個都抄得很仔細。寄信的地方是白的，寄不出去，他還是簽了名字。",
+      "en": "This time he writes a real answer. He signs his name.",
+      "listen": "answer",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "narration",
+      "text": "「寄到哪裡呢？」幼龍問。沒有人知道。諾拉把第四張回條和三封信夾在一起，外面寫：「等找到地方，就寄。」安瑟從袋子裡摸出印章，看了看，又放回去，這一次沒有蓋。",
+      "en": "Nobody knows where to send it. Nora keeps it with the letters.",
+      "listen": "send",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "ending",
+      "endingId": "fourth-reply",
+      "title": "賽勒斯寫了第四張回條",
+      "entry": "三匙抄成三碗，三十三個人病倒。賽勒斯在藥鋪門口坐了三天，一戶一戶問，回去訂下先核對再抄寫的規矩，七年沒有人再喝錯藥。後來他把各地的簿子也收去核對，有一百六十七本沒有還。有個小地方寫信問了三次，今天他重新寫了一張回條，說簿子還在。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    },
+    "h01": {
+      "type": "narration",
+      "text": "諾拉寫，你念，貝絲找漿糊。單子有三張紙長，從大門的這一邊貼到那一邊：什麼地方，什麼簿子，哪一年收走。賽勒斯看見有一行歪了，走過來，用手指把它抹平。他沒有叫你們撕下來。",
+      "en": "You put a long list on the door. Cyrus makes it straight.",
+      "listen": "list",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "narration",
+      "text": "到了傍晚，門口就站了五個人。有個養蜂的伯伯指著第四十一行，說那是他爸爸寫的，怎麼叫蜜蜂回家，全在裡面。他沒有帶袋子來，怕弄皺，把帽子脫下來，問可不可以用帽子裝。",
+      "en": "A man finds his father's book on the list. He is so happy.",
+      "listen": "happy",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "ending",
+      "endingId": "list-on-door",
+      "title": "一百六十七本貼上了大門",
+      "entry": "核桃鎮把藥方的三匙抄成三碗，賽勒斯去坐在藥鋪門口，一戶一戶問完，才訂下先核對再抄寫的規矩。那條規矩管用，他就把全國的簿子都收去核對，還有一百六十七本沒有還。諾拉把書名抄成三張紙，貼在大門口，傍晚就有養蜂的伯伯來找爸爸寫的那一本。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    }
+  }
+}

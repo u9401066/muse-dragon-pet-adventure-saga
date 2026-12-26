@@ -2469,6 +2469,7 @@ m5-still-holding/i10.mp3	captain	It is sixteen years late. A few more days are f
 m5-thirty-seventh/a01.mp3	narrator	Nora had one question on her paper: how many people were in the room that night?
 m5-thirty-seventh/a02.mp3	apprentice	My teacher has taught thirty-eight students. Nobody has ever seen him lose a word. So why did it happen that time?
 m5-thirty-seventh/a03.mp3	apprentice	I have thought of many reasons, but they are all guesses. I cannot put guesses in my report.
+m5-thirty-seventh/a03b.mp3	narrator	Cyrus went to the next town. He will come back in two days.
 m5-thirty-seventh/a04.mp3	sylvie	Then let us find something from that time. Someone always writes down who was there and who was not.
 m5-thirty-seventh/a06.mp3	dragon	Why do we want the thinnest one?
 m5-thirty-seventh/a07.mp3	elder	Busy people have no time to write thick books.
@@ -2479,7 +2480,9 @@ m5-thirty-seventh/b09.mp3	ansel	When the candle went out, I put my head down and
 m5-thirty-seventh/b10.mp3	ansel	Our old desk is here, too. It is in the writing room, and I can help you find it.
 m5-thirty-seventh/c02.mp3	narrator	There were nine half circles of old wax on one desk. Another desk had nine more.
 m5-thirty-seventh/c07.mp3	copyist	Then I cannot explain it. He had many letters, long nights and tired days before, too.
+m5-thirty-seventh/c07b.mp3	narrator	"Just look more carefully," you say. Nora turns and looks at you.
 m5-thirty-seventh/c08.mp3	apprentice	Then let us try it. We need the same desks, the same letters and nine candles.
+m5-thirty-seventh/s00.mp3	narrator	Everyone is sleepy now. You copy the same line twice.
 m5-thirty-seventh/s01.mp3	narrator	The box was empty now. This was the last candle, and it was getting shorter and shorter.
 m5-thirty-seventh/s03.mp3	ansel	It was right here. I put my head down and slept. He was the only one still awake.
 m5-thirty-seventh/s05.mp3	woman	The last letter is here. Go and get it, but do not open it on the way. It is a secret.
@@ -2489,6 +2492,8 @@ m5-thirty-seventh/d04.mp3	hannah	Bess says that nobody can know yet. You were wr
 m5-thirty-seventh/e05.mp3	apprentice	Right, the pie is coming today. What is wrong?
 m5-thirty-seventh/e06.mp3	girl	Nora, these two parts seem to fight. If they bring the pie, why must we go and get it?
 m5-thirty-seventh/e09.mp3	apprentice	I lost the "not." I saw the word "pie." I wanted it to be good news.
+m5-thirty-seventh/e09b.mp3	apprentice	I was careful. I really was.
+m5-thirty-seventh/e09c.mp3	narrator	You remember your own words. You feel bad and take her pen.
 m5-thirty-seventh/e10.mp3	apprentice	With all the other letters, I counted the first page before I wrote. This time, I forgot. Maybe my teacher did the same thing.
 m5-thirty-seventh/e12.mp3	girl	I said that the two parts seem to fight. Was I wrong?
 m5-thirty-seventh/e13.mp3	flory	You are right. I wrote those same words when I was fifteen, after I read the order.
@@ -2496,12 +2501,62 @@ m5-thirty-seventh/e14.mp3	ansel	You are the girl with the sand!
 m5-thirty-seventh/e16.mp3	dragon	Nora said it was a bookmark!
 m5-thirty-seventh/f02.mp3	man	You worked here for twelve years, and you never said a word about it.
 m5-thirty-seventh/f03.mp3	flory	You never asked me why I leave the thread long.
+m5-thirty-seventh/q01.mp3	apprentice	Did you say it again later?
+m5-thirty-seventh/q02.mp3	flory	No. The note said no. It was not my job.
+m5-thirty-seventh/q03.mp3	apprentice	What if someone gave you a different answer?
+m5-thirty-seventh/q04.mp3	narrator	"Then I would say it again," says Flory. "Three times, if they listen."
 m5-thirty-seventh/j01.mp3	narrator	"I do not bring pies," Hannah said. "Please come and get one." So everybody did.
 m5-thirty-seventh/j04.mp3	girl	The youngest person in the room? Do you mean me?
 m5-thirty-seventh/k01.mp3	apprentice	This is not my teacher's handwriting. Flory saw the mistake that day. Did he ever know about it?
 m5-thirty-seventh/k02.mp3	sylvie	Maybe nobody ever told him. Will you ask him?
 m5-thirty-seventh/k03.mp3	apprentice	A guess is not enough. When he comes again, I will ask him myself.
 m5-thirty-seventh/k04.mp3	dragon	What if he says it, too? What if he says that he is never wrong?
+m5-thirty-seventh/k05b.mp3	narrator	They hang the old reply on the wall. "Say it again," Flory writes below.
+m5-three-spoons/a01.mp3	narrator	Ansel is reading in the hall. You and Nora sit down next to him.
+m5-three-spoons/a02.mp3	apprentice	You said he was different before. What changed him?
+m5-three-spoons/a03.mp3	ansel	First I will tell you my mistake. That is fair.
+m5-three-spoons/a04.mp3	narrator	He once wrote one wrong word on a wedding card. Three hundred people came!
+m5-three-spoons/a05.mp3	dragon	Then why not make more mistakes?
+m5-three-spoons/a06.mp3	narrator	"That one was funny," says Ansel. "The next one was not."
+m5-three-spoons/a07.mp3	narrator	Cyrus came back last night. Now he is drinking tea by the well.
+m5-three-spoons/a08.mp3	ansel	Open the drawer in the big desk. Find the envelope at the bottom.
+m5-three-spoons/b01.mp3	narrator	Ansel says, "Read it to us. Now you are Cyrus. It is winter."
+m5-three-spoons/b02.mp3	narrator	You are Cyrus now. You pick up the broken paper from the ground.
+m5-three-spoons/b03.mp3	narrator	Ansel has the first copy. Only one word is different.
+m5-three-spoons/b04.mp3	narrator	Thirty-three people were sick. Ten days later, they were all well.
+m5-three-spoons/b05.mp3	ansel	There is more. Come and sit on the steps outside.
+m5-three-spoons/c01.mp3	narrator	"He wanted a new rule," says Ansel. "What would you do?"
+m5-three-spoons/a21.mp3	narrator	The neighbour saw the mistake. But he was too shy to say so.
+m5-three-spoons/a22.mp3	narrator	Then you send twelve people. It will take them eight years!
+m5-three-spoons/b21.mp3	narrator	You send twelve people. It will take them eight years!
+m5-three-spoons/b22.mp3	narrator	Then neighbours check for you. But one was too shy to speak.
+m5-three-spoons/c21.mp3	ansel	You are faster than he was. He tried two other ways first.
+m5-three-spoons/c22.mp3	narrator	Neighbours were too shy. Twelve people needed eight years.
+m5-three-spoons/d01.mp3	narrator	Check it. Copy it. Then use it. That was the new rule.
+m5-three-spoons/d02.mp3	ansel	For seven years, nobody got sick from a wrong copy. Not one.
+m5-three-spoons/d03.mp3	dragon	He did well! Then why are people angry with him?
+m5-three-spoons/d04.mp3	narrator	Ansel takes out a thin book. The cover is red with ink.
+m5-three-spoons/e01.mp3	narrator	Every town sent its own books to the tower. Ansel put a stamp on them.
+m5-three-spoons/e02.mp3	ansel	This is my stamp book. Please read these letters. I do not want to.
+m5-three-spoons/e03.mp3	narrator	One hundred and sixty-seven books never went home.
+m5-three-spoons/e04.mp3	apprentice	Grandpa, where is this place? What was its name?
+m5-three-spoons/e05.mp3	ansel	I forget. But I remember the tea. I wanted to go there one day.
+m5-three-spoons/e06.mp3	narrator	"Remember," Ansel reads, in the old river way. Nora writes it down.
+m5-three-spoons/e07.mp3	narrator	The little dragon jumps up. It is very angry now.
+m5-three-spoons/e08.mp3	narrator	Nora writes two lines. The rule saved people. The books never went home.
+m5-three-spoons/e09.mp3	narrator	Someone was behind the shelf. The chair is still warm.
+m5-three-spoons/f01.mp3	narrator	You give Cyrus his cup. The tea is cold now.
+m5-three-spoons/f02.mp3	apprentice	Teacher, what happened to the boy in that town?
+m5-three-spoons/f03.mp3	cyrus	He has a noodle shop now. He writes to me every winter.
+m5-three-spoons/f04.mp3	narrator	He almost smiles. Then he sees the three old replies.
+m5-three-spoons/f05.mp3	apprentice	Which page are you on?
+m5-three-spoons/f06.mp3	cyrus	Page one. Some words are hard. Nobody can read them.
+m5-three-spoons/f07.mp3	dragon	But they said you can ask. They will make tea.
+m5-three-spoons/f08.mp3	narrator	"I wanted to check every book myself," he says. "There were too many."
+m5-three-spoons/g01.mp3	narrator	This time he writes a real answer. He signs his name.
+m5-three-spoons/g02.mp3	narrator	Nobody knows where to send it. Nora keeps it with the letters.
+m5-three-spoons/h01.mp3	narrator	You put a long list on the door. Cyrus makes it straight.
+m5-three-spoons/h02.mp3	narrator	A man finds his father's book on the list. He is so happy.
 m5-unlit-hill/a03.mp3	woman	Do not step on the right side. That grass is dry.
 m5-unlit-hill/a04.mp3	nisha	Tovi! Are you all right? Did you get hurt last night?
 m5-unlit-hill/a05.mp3	woman	I am fine, but the grass is not. It is all wet, and I have to change every bit of it.
