@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 import { artPacks } from '../../scripts/art-packs.ts';
 import { limits, MediaCache } from './media.ts';
+import { patience } from './steady.ts';
 
 test('所有正式圖包及語音包可放入小容量快取', () => {
   for (const [name, files] of Object.entries(artPacks())) {
@@ -38,7 +39,8 @@ test('跨區下載與讀圖共用同一次請求，回收最久未用的圖包�
 
 test('省流量、弱網與離線跳過預取，斷線與壞包不會永久卡住', async () => {
   const previous = globalThis.fetch, cache = new MediaCache(30);
-  const path = 'pack:test/t.webp';
+  const path = 'pack:test/t.webp', tries = patience.tries;
+  patience.tries = 1;
   let n = 0;
   globalThis.fetch = (async () => {
     if (++n === 1) throw new Error('網路中斷');
@@ -54,5 +56,5 @@ test('省流量、弱網與離線跳過預取，斷線與壞包不會永久卡�
     await expect(cache.urlOf(path)).rejects.toThrow('過大');
     expect(await cache.urlOf(path)).toBe('data:image/webp;base64,QQ==');
     expect(cache.snapshot()).toMatchObject({ downloads: 4, failures: 3, pending: 0 });
-  } finally { globalThis.fetch = previous; }
+  } finally { globalThis.fetch = previous; patience.tries = tries; }
 });

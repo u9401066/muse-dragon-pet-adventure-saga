@@ -1,4 +1,5 @@
 /** Smoke：分包下載的內容要和全部一起載入時一樣 */
+import { patience, steadyJson } from '../assets/runtime/steady.ts';
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -58,7 +59,7 @@ describe('圖包與聲音包', () => {
   });
   test('普通網址原樣使用；包裡的圖只下載一次，失敗後可以再試', async () => {
     expect(await urlOf('./a.webp')).toBe('./a.webp');
-    const real = globalThis.fetch; let calls = 0;
+    const real = globalThis.fetch; let calls = 0; const tries = patience.tries; patience.tries = 1;
     globalThis.fetch = (async () => { if (++calls === 1) throw new Error('斷線'); return Response.json({ 'a.webp': 'QQ==', 'b.mp3': 'Qg==' }); }) as unknown as typeof fetch;
     try {
       expect(urlNow('pack:t/a.webp')).toBeUndefined();
@@ -67,6 +68,22 @@ describe('圖包與聲音包', () => {
       expect(await Promise.all([urlOf('pack:t/a.webp'), urlOf('pack:t/b.mp3')])).toEqual(['data:image/webp;base64,QQ==', 'data:audio/mpeg;base64,Qg==']);
       expect(calls).toBe(2); expect(urlNow('pack:t/a.webp')).toStartWith('data:');
       expect(urlOf('pack:t/c.webp')).rejects.toThrow('沒有 c.webp');
-    } finally { globalThis.fetch = real; }
+    } finally { globalThis.fetch = real; patience.tries = tries; }
+  });
+  test('斷線或一直沒有回應會自己重試；找不到檔案就不再試；慢但有進度不會被中斷', async () => {
+    const real = globalThis.fetch, was = { ...patience }; Object.assign(patience, { stall: 40, wait: 1 });
+    const serve = (f: (n: number, signal: AbortSignal) => Promise<Response>) => { let n = 0; globalThis.fetch = ((_: string, o: { signal: AbortSignal }) => f(++n, o.signal)) as unknown as typeof fetch; return () => n; };
+    try {
+      let n = serve(async (i) => { if (i < 3) throw new Error('斷線'); return Response.json({ ok: i }); });
+      expect(await steadyJson('a')).toEqual({ ok: 3 }); expect(n()).toBe(3);
+      n = serve((i) => (i === 1 ? new Promise<Response>(() => undefined) : Promise.resolve(Response.json({ ok: i }))));
+      expect(await steadyJson('b')).toEqual({ ok: 2 });
+      n = serve(async () => new Response('', { status: 404 }));
+      expect(steadyJson('c')).rejects.toThrow('404'); await Bun.sleep(10); expect(n()).toBe(1);
+      n = serve(async () => new Response(new ReadableStream({ async start(c) { for (const s of ['{"a"', ':1', '}']) { await Bun.sleep(25); c.enqueue(new TextEncoder().encode(s)); } c.close(); } })));
+      expect(await steadyJson('d')).toEqual({ a: 1 }); expect(n()).toBe(1);
+      n = serve(async () => { throw new Error('一直斷'); });
+      await expect(steadyJson('e')).rejects.toThrow('一直斷'); expect(n()).toBe(patience.tries);
+    } finally { globalThis.fetch = real; Object.assign(patience, was); }
   });
 });

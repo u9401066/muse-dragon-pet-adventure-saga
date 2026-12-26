@@ -1,4 +1,6 @@
 /** 圖包與語音分開保留，快取只管分包內容，不接管瀏覽器正在播放或已解碼的資源。 */
+import { steadyJson } from './steady.ts';
+
 const MiB = 1024 * 1024;
 export const limits = { image: 24 * MiB, smallImage: 12 * MiB, voice: 4 * MiB };
 type Archive = { bytes: number; files: Map<string, string> };
@@ -74,9 +76,7 @@ export class MediaCache {
     const begin = ticker();
     this.stats.downloads++;
     try {
-      const r = await fetch(`packs/${name}.json`);
-      if (!r.ok) throw new Error(`下載 ${name} 失敗：${r.status}`);
-      const archive = decode(await r.json(), name);
+      const archive = decode(await steadyJson(`packs/${name}.json`), name);
       this.shelf(name).store(name, archive);
       return archive;
     } catch (e) {

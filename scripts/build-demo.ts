@@ -2,11 +2,12 @@
 /**
  * 打包：bun run demo（說明見 docs/packs.md）
  * - dist/game/      分包版：圖片、字型、劇本與題庫各自成檔，走到才下載。正式版用這個
+ * - dist/web/       網站版：和分包版一樣，但每張圖都是原檔、各自下載。放一般網站（GitHub Pages）用；`bun run web` 才會產生
  * - dist/demo.html  單一檔案版：全部內嵌，離線也能玩
  * - dist/server.js  存檔結算與內容，給 Muse space 的 server action 使用（Zod 已包在裡面）
  */
-import { basename, resolve } from 'node:path';
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { basename, relative, resolve } from 'node:path';
+import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { packsOf } from './list-content.ts';
 import { artPacks } from './art-packs.ts';
 import { GAME } from '../src/ui/game.ts';
@@ -36,24 +37,34 @@ async function single() {
   writeFileSync('dist/demo.html', `${HEAD}<style>${css}</style></head>\n<body><div id="root"></div><script type="module">${js}</script></body></html>\n`);
   return `dist/demo.html ${mb(js.length)}（單一檔案）`;
 }
-async function split() {
-  rmSync('dist/game', { recursive: true, force: true });
+/** 網站版的圖留在原來的資料夾結構裡，網址帶內容指紋，換圖以後瀏覽器會重抓 */
+const webUrl = (f: string) => `img/${relative('assets', f)}?v=${Bun.hash(readFileSync(f)).toString(36).slice(0, 7)}`;
+async function split(web = false) {
+  const dir = web ? 'dist/web' : 'dist/game';
+  rmSync(dir, { recursive: true, force: true });
   const art = artPacks(), home = new Map(Object.entries(art).flatMap(([name, files]) => files.map((f) => [f, name] as const)));
   const out = ok(await Bun.build({
-    plugins: [{ name: '圖包', setup(b) { b.onLoad({ filter: /\.(webp|mp3)$/ }, ({ path }) => { const name = home.get(path); return name ? { loader: 'js', contents: `export default "pack:${name}/${basename(path)}"` } : undefined; }); } }],
-    entrypoints: ['src/ui/main-packs.ts'], target: 'browser', minify: true, define, outdir: 'dist/game', publicPath: '',
+    plugins: [{ name: '圖包', setup(b) { b.onLoad({ filter: /\.(webp|mp3)$/ }, ({ path }) => { const name = home.get(path); return name ? { loader: 'js', contents: `export default ${JSON.stringify(web ? webUrl(path) : `pack:${name}/${basename(path)}`)}` } : undefined; }); } }],
+    entrypoints: ['src/ui/main-packs.ts'], target: 'browser', minify: true, define: { ...define, __AHEAD__: String(web) }, outdir: dir, publicPath: '',
     loader: { '.woff2': 'file', '.webp': 'file', '.mp3': 'file' }, splitting: true, naming: { entry: 'game-[hash].[ext]', chunk: 'part-[hash].[ext]', asset: 'img/[name]-[hash].[ext]' },
   }));
   const name = (ext: string) => out.outputs.find((o) => o.path.endsWith(ext) && o.kind !== 'chunk')!.path.split('/').at(-1)!;
-  mkdirSync('dist/game/packs');
-  const packs = Object.entries(packsOf()).map(([id, p]) => { const s = JSON.stringify(p); writeFileSync(`dist/game/packs/${id}.json`, s); return `${id} ${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`; });
-  for (const [name, files] of Object.entries(art)) writeFileSync(`dist/game/packs/${name}.json`, JSON.stringify(Object.fromEntries(files.map((f) => [basename(f), readFileSync(f).toString('base64')]))));
-  writeFileSync('dist/game/index.html', `${HEAD}<link rel="stylesheet" href="${name('.css')}"></head>\n<body><div id="root"><p style="font:18px serif;text-align:center;padding-top:40vh;color:#ecdcb4">翻開書頁……</p></div><script type="module" src="${name('.js')}"></script></body></html>\n`);
+  mkdirSync(`${dir}/packs`);
+  const packs = Object.entries(packsOf()).map(([id, p]) => { const s = JSON.stringify(p); writeFileSync(`${dir}/packs/${id}.json`, s); return `${id} ${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`; });
+  if (web) {
+    for (const f of home.keys()) cpSync(f, `${dir}/img/${relative('assets', f)}`);
+    // 走進一個地區以後，在背景先抓的圖：人物頭像在前，劇情插圖在後
+    const ahead: Record<string, string[]> = {};
+    for (const kind of ['face', 'scene']) for (const [name, files] of Object.entries(art)) { const zone = new RegExp(`^${kind}-(.+)-\\d+$`).exec(name)?.[1]; if (zone && zone !== 'common') (ahead[zone] ??= []).push(...files.map(webUrl)); }
+    writeFileSync(`${dir}/packs/ahead.json`, JSON.stringify(ahead));
+    writeFileSync(`${dir}/.nojekyll`, '');
+  } else for (const [name, files] of Object.entries(art)) writeFileSync(`${dir}/packs/${name}.json`, JSON.stringify(Object.fromEntries(files.map((f) => [basename(f), readFileSync(f).toString('base64')]))));
+  writeFileSync(`${dir}/index.html`, `${HEAD}<link rel="stylesheet" href="${name('.css')}"></head>\n<body><div id="root"><p style="font:18px serif;text-align:center;padding-top:40vh;color:#ecdcb4">翻開書頁……</p></div><script type="module" src="${name('.js')}"></script></body></html>\n`);
   const heavy = (parts: boolean) => out.outputs.filter((o) => /\.(js|css|woff2)$/.test(o.path) && (o.kind === 'chunk') === parts).reduce((n, o) => n + o.size, 0);
-  return `dist/game/ 程式與字型 ${mb(heavy(false))}，翻開存檔時再載 ${mb(heavy(true))}，另有圖片 ${out.outputs.filter((o) => o.path.endsWith('.webp')).length} 張、圖包與聲音包 ${Object.keys(art).length} 個\n  ${packs.join('、')}`;
+  return `${dir}/ 程式與字型 ${mb(heavy(false))}，翻開存檔時再載 ${mb(heavy(true))}，另有圖片 ${out.outputs.filter((o) => o.path.endsWith('.webp')).length} 張、圖包與聲音包 ${Object.keys(art).length} 個\n  ${packs.join('、')}`;
 }
 async function server() {
   ok(await Bun.build({ entrypoints: ['src/host/server.ts'], target: 'node', outdir: 'dist', naming: 'server.js' }));
   return 'dist/server.js';
 }
-console.log((await Promise.all([single(), split(), server()])).join('\n'));
+console.log(process.argv[2] === 'web' ? await split(true) : (await Promise.all([single(), split(), server()])).join('\n'));
