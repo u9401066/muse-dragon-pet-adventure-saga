@@ -72,8 +72,8 @@
     "a02": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "每個鎮都有一本鎮史，大事都會寫下來。十四年前的冬天，一定也寫在裡面。",
-      "en": "Every town has a big book about its past. That winter must be in it.",
+      "text": "每個鎮都有一本鎮史，大事都會寫下來。黛恩老師說，石磨鎮的送去書塔核對了。說不定現在已經還回來了。",
+      "en": "Every town has a big book about its past. The Book Tower has the one from here. Maybe it is back now.",
       "next": "a03"
     },
     "a03": {
@@ -186,15 +186,15 @@
     "a08a": {
       "type": "line",
       "speaker": "woman",
-      "text": "我來這裡教書的時候，架子上就空著一格了。我以為本來就沒有書，還在那裡放過花瓶。",
-      "en": "This place was empty when I came. I did not know. I put flowers there.",
+      "text": "我來這裡教書的時候，架子上就空著一格了。前一位老師說，書快回來了。我就天天擦那一格，擦了十四年。",
+      "en": "This place was empty when I came. \"The book will be back soon,\" they said. I clean it every day.",
       "next": "a08b"
     },
     "a08b": {
       "type": "line",
       "speaker": "thomas",
-      "text": "放花瓶的那幾年，我看到還覺得很漂亮。我也忘了那裡原來是放什麼的。",
-      "en": "The flowers were pretty. I forgot about the book, too.",
+      "text": "我每次進來，都看到妳在擦。看久了，我還以為那一格是給花瓶坐的。",
+      "en": "I always see you clean it. I forgot about the book. I thought it was for flowers.",
       "next": "a08c"
     },
     "a08c": {

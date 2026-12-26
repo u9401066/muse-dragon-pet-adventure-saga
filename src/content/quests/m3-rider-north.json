@@ -1166,8 +1166,8 @@
     },
     "e08d": {
       "type": "narration",
-      "text": "湯瑪連聲說多謝，多謝。希爾薇平常說話很小心，沒有把握的事不會隨便答應。這是她第一次替別人答應一件事。",
-      "en": "\"Thank you, thank you,\" says Thomas. Sylvie is always careful with her words. This is the first time she says \"I will\" for someone.",
+      "text": "湯瑪連聲說多謝，多謝。希爾薇點點頭，把這件事也寫進你的《旅人手札》。她寫得很用力，字都印到下一頁去了。",
+      "en": "\"Thank you, thank you,\" says Thomas. Sylvie writes it in your book. She will not forget.",
       "next": "f01"
     },
     "f01": {

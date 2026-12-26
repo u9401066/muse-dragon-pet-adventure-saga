@@ -622,8 +622,8 @@
       "type": "line",
       "speaker": "thomas",
       "expr": "surprised",
-      "text": "我想起來了！第一封我交給一位趕路的信使，親眼看著他過橋。後來路封了，第二封送不出去，我才塞進牆縫裡。",
-      "en": "I remember! A rider took the first one. I saw him go over the bridge. Then the snow came. So I hid the second one in the wall.",
+      "text": "我想起來了！第一封我交給一位趕路的信使，塞給他，就回去算帳了。後來路封了，第二封送不出去，我才塞進牆縫裡。",
+      "en": "I remember! I gave the first one to a rider. Then the snow came. So I hid the second one in the wall.",
       "next": "c09"
     },
     "c09": {

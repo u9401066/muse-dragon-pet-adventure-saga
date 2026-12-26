@@ -16,7 +16,7 @@
     "shipwright": "葛羅",
     "woman": "黛恩",
     "elder": "貝嬸",
-    "cobbler": "柯提"
+    "old-courier": "柯提"
   },
   "beats": [
     {
@@ -934,7 +934,7 @@
     },
     "c11d": {
       "type": "line",
-      "speaker": "cobbler",
+      "speaker": "old-courier",
       "text": "歌是我傳開的，我來改。「衡塔送麥，百車進了鎮」……改成「半夜找貓，幾十碗進了桶」。",
       "en": "Everyone learned the song from me. I will change it. No carts. Just cats and bowls!",
       "next": "c11e"
@@ -948,7 +948,7 @@
     },
     "c11f": {
       "type": "line",
-      "speaker": "cobbler",
+      "speaker": "old-courier",
       "text": "不可以跺。跺了，貓會跑掉。",
       "en": "No stomping! The cat will run away.",
       "next": "c11x"
