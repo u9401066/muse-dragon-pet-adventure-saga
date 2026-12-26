@@ -1,0 +1,23 @@
+--- a/src/ui/art.ts
++++ b/src/ui/art.ts
+@@ -77,3 +77,3 @@
+ /** 長大以後另外畫一張的人：代號就是圖名，不照名字找從前的樣子 */
+-export const GROWN: ReadonlySet<string> = new Set(['lulu-grown']);
++export const GROWN: ReadonlySet<string> = new Set(['lulu-grown', 'lulu-old']);
+
+--- a/src/content/quests/m7-last-shift.json
++++ b/src/content/quests/m7-last-shift.json
+@@ -31,2 +31,3 @@
+     "lulu-grown": "露露",
++    "lulu-old": "露露",
+     "rose": "蘿絲",
+@@ -915,3 +916,3 @@
+       "type": "line",
+-      "speaker": "lulu-grown",
++      "speaker": "lulu-old",
+       "text": "你又寫到吃飯都忘了。……我今天值日的時候，有人來問我，為什麼每天要放這碗湯。",
+@@ -928,3 +929,3 @@
+       "type": "line",
+-      "speaker": "lulu-grown",
++      "speaker": "lulu-old",
+       "text": "我說我不知道啊，從小就這樣。可是有一次我忘記放，整個晚上都睡不好，半夜爬起來，穿著睡衣去補。……那個人就說，喔，那明天他來放。",
