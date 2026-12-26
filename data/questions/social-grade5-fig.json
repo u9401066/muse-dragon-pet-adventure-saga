@@ -1,0 +1,547 @@
+{
+  "subject": "social",
+  "grade": 5,
+  "questions": [
+    {
+      "id": "social-g5-fig-001",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "看臺灣地圖上的四個點。哪一點是高雄？",
+      "choices": [
+        "甲",
+        "丁",
+        "乙",
+        "丙"
+      ],
+      "answer": 3,
+      "explanation": "高雄在臺灣的西南部海邊，是丙。甲是北邊的基隆，乙是中部的臺中，丁是東部的花蓮。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ab-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><path d=\"M144.8 8L154.5 15.5L166 23L159.1 30.5L160 43L148.5 73L143 98L129.2 134.5L115.4 155.5L113.6 178L107.1 173L101.6 154.5L86.9 143L76.3 123L78.6 98L92.4 68L101.6 48L115.4 30.5L124.6 19L138.4 14Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"154.5\" cy=\"17\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"172.5\" y=\"21\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"103.9\" cy=\"65.5\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"123.9\" y=\"71.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"87.8\" cy=\"142\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"67.8\" y=\"148\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"148.5\" cy=\"73\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"166.5\" y=\"79\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"280\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">北</text><path d=\"M280 74V42M274 51L280 41L286 51\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></svg>"
+    },
+    {
+      "id": "social-g5-fig-002",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "看圖，地圖上的一格代表實際 1 公里。沿著粗線從車站走到老街，一共要走幾公里？",
+      "choices": [
+        "8 公里",
+        "5 公里",
+        "7 公里",
+        "6 公里"
+      ],
+      "answer": 2,
+      "explanation": "沿著路線數：往右 3 格，往下 2 格，再往右 2 格，3 + 2 + 2 = 7，所以是 7 公里。要沿著路走，不能直接用尺量起點和終點。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ab-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><line x1=\"20\" y1=\"30\" x2=\"20\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"30\" x2=\"50\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"80\" y1=\"30\" x2=\"80\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"110\" y1=\"30\" x2=\"110\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"140\" y1=\"30\" x2=\"140\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"170\" y1=\"30\" x2=\"170\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"200\" y1=\"30\" x2=\"200\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"230\" y1=\"30\" x2=\"230\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"260\" y1=\"30\" x2=\"260\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"290\" y1=\"30\" x2=\"290\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"320\" y1=\"30\" x2=\"320\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"20\" y1=\"30\" x2=\"320\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"20\" y1=\"60\" x2=\"320\" y2=\"60\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"20\" y1=\"90\" x2=\"320\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"20\" y1=\"120\" x2=\"320\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"20\" y1=\"150\" x2=\"320\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"0.6\"/><polyline points=\"80,60 170,60 170,120 230,120\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"5\"/><circle cx=\"80\" cy=\"60\" r=\"6\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"230\" cy=\"120\" r=\"6\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"1.500\"/><rect x=\"61\" y=\"32\" width=\"38\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"80\" y=\"47\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">車站</text><rect x=\"211\" y=\"92\" width=\"38\" height=\"20\" fill=\"#f7efdb\" rx=\"4\"/><text x=\"230\" y=\"107\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">老街</text><line x1=\"40\" y1=\"172\" x2=\"70\" y2=\"172\" stroke=\"#33251a\" stroke-width=\"4\"/><line x1=\"40\" y1=\"165\" x2=\"40\" y2=\"179\" stroke=\"#33251a\" stroke-width=\"2.5\"/><line x1=\"70\" y1=\"165\" x2=\"70\" y2=\"179\" stroke=\"#33251a\" stroke-width=\"2.5\"/><text x=\"82\" y=\"178\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">＝ 1 公里</text></svg>"
+    },
+    {
+      "id": "social-g5-fig-003",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "看下表三處史前遺址找到的東西。哪一處的人最可能已經懂得種植稻米？",
+      "choices": [
+        "乙遺址",
+        "丙遺址",
+        "甲遺址",
+        "甲和丙遺址"
+      ],
+      "answer": 0,
+      "explanation": "乙遺址有燒焦的稻米，也有收割用的石刀，能說明那裡的人已經會種稻。貝殼和魚鉤表示捕魚，獸骨和石矛表示打獵。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Cb-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"32.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">遺址</text><text x=\"198.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">找到的東西</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"198.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">大量貝殼、骨頭做的魚鉤</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"198.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">燒焦的稻米、收割用的石刀</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"32.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"198.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">野獸的骨頭、石頭做的矛尖</text><line x1=\"61.1\" y1=\"4\" x2=\"61.1\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g5-fig-004",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "看圖上的年代線。日本統治臺灣，一共經過了多少年？",
+      "choices": [
+        "42 年",
+        "50 年",
+        "35 年",
+        "85 年"
+      ],
+      "answer": 1,
+      "explanation": "日治時期從 1895 年到 1945 年，1945 − 1895 = 50 年。35 年是從開港通商到日治開始的時間，要先找對開始和結束的兩點。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Cb-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"150\" viewBox=\"0 0 340 150\" font-family=\"sans-serif\"><rect width=\"340\" height=\"150\" fill=\"#f7efdb\"/><line x1=\"10\" y1=\"75\" x2=\"330\" y2=\"75\" stroke=\"#33251a\" stroke-width=\"3\"/><line x1=\"40\" y1=\"75\" x2=\"40\" y2=\"52\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"40\" cy=\"75\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"40\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">開港通商</text><text x=\"40\" y=\"44\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1860</text><line x1=\"112.8\" y1=\"75\" x2=\"112.8\" y2=\"98\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"112.8\" cy=\"75\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"112.8\" y=\"116\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">日治開始</text><text x=\"112.8\" y=\"136\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1895</text><line x1=\"214.2\" y1=\"75\" x2=\"214.2\" y2=\"52\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"214.2\" cy=\"75\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"214.2\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">日治結束</text><text x=\"214.2\" y=\"44\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1945</text><line x1=\"300\" y1=\"75\" x2=\"300\" y2=\"98\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"300\" cy=\"75\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"300\" y=\"116\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">解除戒嚴</text><text x=\"300\" y=\"136\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1987</text></svg>"
+    },
+    {
+      "id": "social-g5-fig-005",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "看圖，這是一瓶果汁從產地到我們手中的過程。「？」屬於哪一種工作？",
+      "choices": [
+        "修理：把壞掉的貨車修好",
+        "製造：把水果榨成汁裝瓶",
+        "投資：把錢存進銀行裡",
+        "採收：把水果從樹上摘下"
+      ],
+      "answer": 1,
+      "explanation": "前一步是種出水果，後一步是把瓶裝果汁運到商店，中間要有工廠把水果榨汁、裝瓶，這是製造的工作。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ce-III-1",
+        "Ad-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"68\" viewBox=\"0 0 340 68\" font-family=\"sans-serif\"><rect width=\"340\" height=\"68\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"6\" width=\"69.5\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"38.8\" y=\"29\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">果農</text><text x=\"38.8\" y=\"49\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">種水果</text><line x1=\"74.5\" y1=\"34\" x2=\"84.5\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"90.5,34 81.5,29.7 81.5,38.3\" fill=\"#33251a\"/><rect x=\"91.5\" y=\"6\" width=\"69.5\" height=\"56\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"126.3\" y=\"39\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\">？</text><line x1=\"162\" y1=\"34\" x2=\"172\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"178,34 169.0,29.7 169.0,38.3\" fill=\"#33251a\"/><rect x=\"179\" y=\"6\" width=\"69.5\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"213.8\" y=\"29\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">司機</text><text x=\"213.8\" y=\"49\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">運送果汁</text><line x1=\"249.5\" y1=\"34\" x2=\"259.5\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"265.5,34 256.5,29.7 256.5,38.3\" fill=\"#33251a\"/><rect x=\"266.5\" y=\"6\" width=\"69.5\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"301.3\" y=\"29\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">商店</text><text x=\"301.3\" y=\"49\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">賣果汁</text></svg>"
+    },
+    {
+      "id": "social-g5-fig-006",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "看圖，這是開會的步驟。「？」應該是什麼？",
+      "choices": [
+        "討論",
+        "點心時間",
+        "頒發獎品",
+        "散會"
+      ],
+      "answer": 0,
+      "explanation": "有人提案以後，要先讓大家說明理由、提出疑問，再來表決。跳過討論就投票，很多人會不清楚自己在決定什麼。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Dc-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"68\" viewBox=\"0 0 340 68\" font-family=\"sans-serif\"><rect width=\"340\" height=\"68\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"6\" width=\"52\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"30\" y=\"29\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">宣布</text><text x=\"30\" y=\"49\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">開會</text><line x1=\"57\" y1=\"34\" x2=\"67\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"73,34 64.0,29.7 64.0,38.3\" fill=\"#33251a\"/><rect x=\"74\" y=\"6\" width=\"52\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"100\" y=\"29\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">有人</text><text x=\"100\" y=\"49\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">提案</text><line x1=\"127\" y1=\"34\" x2=\"137\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"143,34 134.0,29.7 134.0,38.3\" fill=\"#33251a\"/><rect x=\"144\" y=\"6\" width=\"52\" height=\"56\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"39\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\">？</text><line x1=\"197\" y1=\"34\" x2=\"207\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"213,34 204.0,29.7 204.0,38.3\" fill=\"#33251a\"/><rect x=\"214\" y=\"6\" width=\"52\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"240\" y=\"29\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">投票</text><text x=\"240\" y=\"49\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">表決</text><line x1=\"267\" y1=\"34\" x2=\"277\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"2.5\"/><polygon points=\"283,34 274.0,29.7 274.0,38.3\" fill=\"#33251a\"/><rect x=\"284\" y=\"6\" width=\"52\" height=\"56\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"310\" y=\"29\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">宣布</text><text x=\"310\" y=\"49\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">結果</text></svg>"
+    },
+    {
+      "id": "social-g5-fig-007",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "看下表。放學時，小傑看見鄰居的屋頂冒出濃煙和火光。他離開到安全的地方後，應該打哪一支電話？",
+      "choices": [
+        "113",
+        "110",
+        "165",
+        "119"
+      ],
+      "answer": 3,
+      "explanation": "失火要打 119 請消防隊來救火，並說清楚地址。110 是報警，113 是保護專線，165 是問詐騙的電話。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1",
+        "Aa-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"39.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">電話</text><text x=\"205.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">什麼時候打</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">110</text><text x=\"205.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">遇到小偷、需要警察</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">113</text><text x=\"205.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">家庭暴力、兒童受虐</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">119</text><text x=\"205.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">火災、需要救護車</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"39.6\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">165</text><text x=\"205.6\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">懷疑遇到詐騙</text><line x1=\"75.1\" y1=\"4\" x2=\"75.1\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g5-fig-008",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "下圖是把臺灣從西到東切開後，看到的地勢高低。哪一個位置是「花東縱谷」？",
+      "choices": [
+        "乙",
+        "丁",
+        "丙",
+        "甲"
+      ],
+      "answer": 2,
+      "explanation": "花東縱谷夾在高大的中央山脈（乙）和靠海的海岸山脈（丁）中間，是一條低平的谷地，所以是丙。甲是西部的平原。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ab-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"170\" viewBox=\"0 0 340 170\" font-family=\"sans-serif\"><rect width=\"340\" height=\"170\" fill=\"#f7efdb\"/><rect x=\"6\" y=\"128\" width=\"328\" height=\"34\" fill=\"#a9c3d1\"/><path d=\"M36 132L60 122L120 118L150 90L178 34L196 50L214 98L232 112L250 112L264 88L280 128L286 134V160H36Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"90\" y=\"106\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"178\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"241\" y=\"100\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"266\" y=\"76\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"20\" y=\"116\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">西</text><text x=\"320\" y=\"116\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">東</text></svg>"
+    },
+    {
+      "id": "social-g5-fig-009",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "下圖是甲、乙兩個地方四季的雨量（數字經過簡化）。乙地的水庫，最應該在哪個季節多存一些水？",
+      "choices": [
+        "春季",
+        "夏季",
+        "秋季",
+        "冬季"
+      ],
+      "answer": 1,
+      "explanation": "乙地的雨大多下在夏季，冬季只有 50 毫米。夏天先把水存起來，才能度過少雨的冬天。甲地冬天也有雨，情形並不相同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Ce-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><text x=\"4\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">雨量（毫米）</text><rect x=\"150\" y=\"8\" width=\"16\" height=\"14\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">甲地</text><rect x=\"248\" y=\"8\" width=\"16\" height=\"14\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"268\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">乙地</text><line x1=\"40\" y1=\"150\" x2=\"332\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"35\" y=\"155\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"40\" y1=\"116.7\" x2=\"332\" y2=\"116.7\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"121.7\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">500</text><line x1=\"40\" y1=\"83.3\" x2=\"332\" y2=\"83.3\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"88.3\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">1000</text><line x1=\"40\" y1=\"50\" x2=\"332\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"55\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">1500</text><rect x=\"50.3\" y=\"110\" width=\"26\" height=\"40\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"76.3\" y=\"133.3\" width=\"26\" height=\"16.7\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"76.3\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">春</text><rect x=\"122.8\" y=\"103.3\" width=\"26\" height=\"46.7\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"148.8\" y=\"63.3\" width=\"26\" height=\"86.7\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"148.8\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">夏</text><rect x=\"195.3\" y=\"83.3\" width=\"26\" height=\"66.7\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"221.3\" y=\"130\" width=\"26\" height=\"20\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"221.3\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">秋</text><rect x=\"267.8\" y=\"90\" width=\"26\" height=\"60\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"293.8\" y=\"146.7\" width=\"26\" height=\"3.3\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"293.8\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">冬</text></svg>"
+    },
+    {
+      "id": "social-g5-fig-010",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "清代有「一府二鹿三艋舺」的說法，指三個先後繁榮的港口城市：府城（臺南）、鹿港、艋舺。看地圖，熱鬧的港口是朝哪個方向發展的？",
+      "choices": [
+        "由南往北",
+        "由西往東",
+        "由東往西",
+        "由北往南"
+      ],
+      "answer": 0,
+      "explanation": "府城臺南在南部，鹿港在中部，艋舺在北部的臺北，所以是由南往北。這也反映了漢人開墾的地區慢慢向北擴大。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Cb-III-1",
+        "Ca-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><path d=\"M144.8 8L154.5 15.5L166 23L159.1 30.5L160 43L148.5 73L143 98L129.2 134.5L115.4 155.5L113.6 178L107.1 173L101.6 154.5L86.9 143L76.3 123L78.6 98L92.4 68L101.6 48L115.4 30.5L124.6 19L138.4 14Z\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"80.9\" cy=\"123\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"54.9\" y=\"129\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">府城</text><circle cx=\"93.3\" cy=\"69\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"65.3\" y=\"75\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">鹿港</text><circle cx=\"142.1\" cy=\"20\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"108.1\" y=\"18\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">艋舺</text><text x=\"280\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">北</text><path d=\"M280 74V42M274 51L280 41L286 51\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/></svg>"
+    },
+    {
+      "id": "social-g5-fig-011",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "看下表四個地方的舊名和新名。從表中可以知道，1920 年發生了什麼事？",
+      "choices": [
+        "四個地方都從那年才開始有人住",
+        "荷蘭人在臺灣建立了四座城",
+        "四個地方的居民都搬到了外地",
+        "日本政府更改了許多臺灣地名"
+      ],
+      "answer": 3,
+      "explanation": "四個地方都在 1920 年改名，那時是日治時期，可見是政府一起更改的。改的只是名稱，那裡早就有人居住了。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ca-III-2",
+        "Cd-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"54.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">舊名</text><text x=\"142\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">新名</text><text x=\"257.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">改名的年份</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"54.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">打狗</text><text x=\"142\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">高雄</text><text x=\"257.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1920 年</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"54.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">艋舺</text><text x=\"142\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">萬華</text><text x=\"257.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1920 年</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"54.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">打貓</text><text x=\"142\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">民雄</text><text x=\"257.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1920 年</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"54.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">蕃薯寮</text><text x=\"142\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">旗山</text><text x=\"257.4\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1920 年</text><line x1=\"105.3\" y1=\"4\" x2=\"105.3\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"178.7\" y1=\"4\" x2=\"178.7\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g5-fig-012",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "下圖是小明家每個月的支出。全家一個月用 40000 元，花在「教育」的錢是多少？",
+      "choices": [
+        "12000 元",
+        "800 元",
+        "8000 元",
+        "20000 元"
+      ],
+      "answer": 2,
+      "explanation": "教育占 20%，40000 × 0.2 = 8000 元。看到 20% 就說 20000 元，是把百分率當成了錢數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Db-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><defs><pattern id=\"p-plain\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#fbf6e8\"/></pattern><pattern id=\"p-dots\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#f0e2bd\"/><circle cx=\"3\" cy=\"3\" r=\"1.500\" fill=\"#33251a\"/><circle cx=\"9\" cy=\"9\" r=\"1.500\" fill=\"#33251a\"/></pattern><pattern id=\"p-slant\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#dcc48d\"/><path d=\"M-2 14L14 -2\" stroke=\"#33251a\" stroke-width=\"1.400\"/></pattern><pattern id=\"p-brick\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#c9a06a\"/><path d=\"M0 1H12M0 7H12M3 1V7M9 7V13\" stroke=\"#33251a\" stroke-width=\"1.200\"/></pattern><pattern id=\"p-cross\" width=\"12\" height=\"12\" patternUnits=\"userSpaceOnUse\"><rect width=\"12\" height=\"12\" fill=\"#b98f73\"/><path d=\"M0 0L12 12M12 0L0 12\" stroke=\"#33251a\" stroke-width=\"1.300\"/></pattern></defs><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><path d=\"M96 93L96 11A82 82 0 0 1 162.3 141.2Z\" fill=\"url(#p-plain)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L162.3 141.2A82 82 0 0 1 29.7 141.2Z\" fill=\"url(#p-dots)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L29.7 141.2A82 82 0 0 1 29.7 44.8Z\" fill=\"url(#p-slant)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L29.7 44.8A82 82 0 0 1 70.7 15Z\" fill=\"url(#p-brick)\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M96 93L70.7 15A82 82 0 0 1 96 11Z\" fill=\"url(#p-cross)\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"196\" y=\"13\" width=\"26\" height=\"24\" fill=\"url(#p-plain)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"31\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">房屋 35%</text><rect x=\"196\" y=\"47\" width=\"26\" height=\"24\" fill=\"url(#p-dots)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"65\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">食物 30%</text><rect x=\"196\" y=\"81\" width=\"26\" height=\"24\" fill=\"url(#p-slant)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"99\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">教育 20%</text><rect x=\"196\" y=\"115\" width=\"26\" height=\"24\" fill=\"url(#p-brick)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"133\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">交通 10%</text><rect x=\"196\" y=\"149\" width=\"26\" height=\"24\" fill=\"url(#p-cross)\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"230\" y=\"167\" font-size=\"16\" text-anchor=\"start\" fill=\"#33251a\">娛樂 5%</text></svg>"
+    },
+    {
+      "id": "social-g5-fig-013",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "下表是一瓶果汁的標示。小芸說：「我喝完一整瓶，只喝進 15 公克的糖。」她忽略了什麼？",
+      "choices": [
+        "一瓶有 3 份，糖要乘以 3",
+        "一瓶只有 1 份，她沒有算錯",
+        "糖的單位，應該是毫升才對",
+        "每份的容量，是 600 毫升"
+      ],
+      "answer": 0,
+      "explanation": "15 公克是「每一份」的糖，這瓶有 3 份，整瓶喝完是 15 × 3 = 45 公克。看標示時，要先看一瓶有幾份。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"83.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">項目</text><text x=\"249.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">標示內容</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"83.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">每一份量</text><text x=\"249.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">200 毫升</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"83.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">本瓶含有</text><text x=\"249.6\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3 份</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"83.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">每份的糖</text><text x=\"249.6\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">15 公克</text><line x1=\"163.1\" y1=\"4\" x2=\"163.1\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g5-fig-014",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "看下表，阿姨想買一臺洗衣機。選擇分期付款，比一次付清多付多少元？",
+      "choices": [
+        "一樣多",
+        "600 元",
+        "1200 元",
+        "2400 元"
+      ],
+      "answer": 2,
+      "explanation": "分期是每月 1100 元，付 12 個月，1100 × 12 = 13200 元，比 12000 元多 1200 元。每個月付得少，不代表總共付得少。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-III-1",
+        "Db-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"46.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">付款方式</text><text x=\"212.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">要付的錢</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">一次付清</text><text x=\"212.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12000 元</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">分期付款</text><text x=\"212.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">每月 1100 元，共 12 個月</text><line x1=\"88.1\" y1=\"4\" x2=\"88.1\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g5-fig-015",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "下圖是某校一年內學生受傷的地點。學生會想先訂一項公約來減少受傷，從哪裡著手最有效？",
+      "choices": [
+        "到圖書館說話要降低音量",
+        "使用操場後要把球具歸還",
+        "進教室以前先把手洗乾淨",
+        "上下樓梯不推擠、不奔跑"
+      ],
+      "answer": 3,
+      "explanation": "圖中樓梯受傷的有 25 人，是最多的，所以先約定樓梯的安全最有效。規範要針對真正發生的問題來訂。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Aa-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">受傷（人）</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"121.2\" x2=\"330\" y2=\"121.2\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"126.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">5</text><line x1=\"44\" y1=\"98.4\" x2=\"330\" y2=\"98.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"103.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"75.6\" x2=\"330\" y2=\"75.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"80.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">15</text><line x1=\"44\" y1=\"52.8\" x2=\"330\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"57.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">25</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56.7\" y=\"30\" width=\"45.1\" height=\"114\" fill=\"#2f5f82\"/><rect x=\"127.2\" y=\"75.6\" width=\"45.1\" height=\"68.4\" fill=\"#2f5f82\"/><rect x=\"197.7\" y=\"107.5\" width=\"45.1\" height=\"36.5\" fill=\"#2f5f82\"/><rect x=\"268.2\" y=\"134.9\" width=\"45.1\" height=\"9.1\" fill=\"#2f5f82\"/><text x=\"79.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">樓梯</text><text x=\"149.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">操場</text><text x=\"220.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">教室</text><text x=\"290.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">圖書館</text></svg>"
+    },
+    {
+      "id": "social-g5-fig-016",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "下表是《兒童權利公約》保障的四類權利。學校要改建遊戲場，先請學生畫出想要的樣子並開會討論。這最符合哪一類？",
+      "choices": [
+        "受保護的權利",
+        "參與的權利",
+        "發展的權利",
+        "生存的權利"
+      ],
+      "answer": 1,
+      "explanation": "重點是學校「問學生的意見」，所以是參與的權利。遊戲雖然和發展有關，但題目說的是表達和討論的過程。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"46.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">權利</text><text x=\"212.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">內容</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">生存</text><text x=\"212.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">有食物、住所和醫療</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">發展</text><text x=\"212.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">受教育、遊戲和休息</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">受保護</text><text x=\"212.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">不受虐待、傷害和剝削</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">參與</text><text x=\"212.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">說出意見，並受到重視</text><line x1=\"88.5\" y1=\"4\" x2=\"88.5\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g5-fig-017",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "下圖是從村子到海邊的道路，數字是開車的分鐘數，紅色叉叉的路段因為落石封閉。現在從村子到海邊，最快要幾分鐘？",
+      "choices": [
+        "60 分鐘",
+        "45 分鐘",
+        "65 分鐘",
+        "50 分鐘"
+      ],
+      "answer": 0,
+      "explanation": "橋到海邊的路不通，只能經過鎮上。村子直接到鎮上再到海邊是 25 + 35 = 60 分鐘；先到橋再繞到鎮上是 20 + 10 + 35 = 65 分鐘，比較慢。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ab-III-3",
+        "Ab-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><line x1=\"36\" y1=\"93\" x2=\"150\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"3\"/><rect x=\"80.4\" y=\"53.5\" width=\"25.2\" height=\"22\" fill=\"#f7efdb\"/><text x=\"93\" y=\"70.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">20</text><line x1=\"150\" y1=\"36\" x2=\"300\" y2=\"93\" stroke=\"#33251a\" stroke-width=\"3\"/><path d=\"M216 55.5L234 73.5M234 55.5L216 73.5\" stroke=\"#a33b2c\" stroke-width=\"5\"/><line x1=\"36\" y1=\"93\" x2=\"150\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"3\"/><rect x=\"80.4\" y=\"110.5\" width=\"25.2\" height=\"22\" fill=\"#f7efdb\"/><text x=\"93\" y=\"127.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">25</text><line x1=\"150\" y1=\"150\" x2=\"300\" y2=\"93\" stroke=\"#33251a\" stroke-width=\"3\"/><rect x=\"212.4\" y=\"110.5\" width=\"25.2\" height=\"22\" fill=\"#f7efdb\"/><text x=\"225\" y=\"127.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">35</text><line x1=\"150\" y1=\"36\" x2=\"150\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"3\"/><rect x=\"137.4\" y=\"82\" width=\"25.2\" height=\"22\" fill=\"#f7efdb\"/><text x=\"150\" y=\"99\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10</text><circle cx=\"36\" cy=\"93\" r=\"16\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"36\" y=\"99\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">村</text><circle cx=\"150\" cy=\"36\" r=\"16\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"150\" y=\"42\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">橋</text><circle cx=\"150\" cy=\"150\" r=\"16\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"150\" y=\"156\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">鎮</text><circle cx=\"300\" cy=\"93\" r=\"16\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"300\" y=\"99\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">海</text></svg>"
+    },
+    {
+      "id": "social-g5-fig-018",
+      "unitId": "social-III-taiwan-geo",
+      "type": "choice",
+      "prompt": "看下表。小志說：「甲縣的人口比較多，所以甲縣一定比較擁擠。」哪一個說法才正確？",
+      "choices": [
+        "甲縣較擁擠，因為全縣的人口比較多",
+        "乙縣較擁擠，每平方公里住的人較多",
+        "兩縣一樣擁擠，因為人口差距並不大",
+        "甲縣較擁擠，因為土地的面積比較大"
+      ],
+      "answer": 1,
+      "explanation": "甲縣每平方公里是 1000000 ÷ 2000 = 500 人，乙縣是 600000 ÷ 300 = 2000 人。擁不擁擠，要同時看人口和土地面積。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ab-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"29.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\"></text><text x=\"127.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲縣</text><text x=\"268.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙縣</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"29.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">人口</text><text x=\"127.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100 萬人</text><text x=\"268.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">60 萬人</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"29.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">面積</text><text x=\"127.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2000 平方公里</text><text x=\"268.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">300 平方公里</text><line x1=\"54.4\" y1=\"4\" x2=\"54.4\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"201\" y1=\"4\" x2=\"201\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g5-fig-019",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "下圖是清代某地修好水圳以後的樣子。原本只能種番薯的旱田，哪一處最可能改種水稻？",
+      "choices": [
+        "三處都不可能",
+        "丙處",
+        "甲處",
+        "乙處"
+      ],
+      "answer": 3,
+      "explanation": "水稻需要很多水。乙處在水圳旁，水可以流進田裡。甲處在高高的山坡上，丙處離水圳很遠，水都不容易送到。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ca-III-2",
+        "Ab-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><path d=\"M8 8H124L104 74L8 104Z\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"78\" y=\"34\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">山坡</text><path d=\"M150 8C150 60 128 110 60 178\" fill=\"none\" stroke=\"#a9c3d1\" stroke-width=\"16\" stroke-linejoin=\"round\"/><text x=\"176\" y=\"24\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">河流</text><path d=\"M140 74C190 84 230 90 330 88\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"6\" stroke-linejoin=\"round\"/><text x=\"292\" y=\"78\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">水圳</text><rect x=\"19\" y=\"48\" width=\"30\" height=\"28\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"34\" y=\"68\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><rect x=\"211\" y=\"98\" width=\"30\" height=\"28\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"226\" y=\"118\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><rect x=\"281\" y=\"148\" width=\"30\" height=\"28\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"296\" y=\"168\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text></svg>"
+    },
+    {
+      "id": "social-g5-fig-020",
+      "unitId": "social-III-history",
+      "type": "choice",
+      "prompt": "下圖是日治時期臺灣男孩和女孩的就學率（約略數字）。從圖中可以得到哪一個結論？",
+      "choices": [
+        "女孩的就學率在 1943 年超過男孩",
+        "1926 年時，女孩有一半以上在上學",
+        "兩者都提高，但女孩還是比男孩低",
+        "男孩和女孩的差距，已經完全消失"
+      ],
+      "answer": 2,
+      "explanation": "1943 年的兩根長條都比 1926 年高，但女孩兩次都比男孩低，1943 年也還差了約 20%。當時許多家庭認為女孩不必讀書，機會並不平等。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Cd-III-1",
+        "Cb-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><text x=\"4\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">就學率（%）</text><rect x=\"150\" y=\"8\" width=\"16\" height=\"14\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"170\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">男孩</text><rect x=\"248\" y=\"8\" width=\"16\" height=\"14\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"268\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">女孩</text><line x1=\"40\" y1=\"150\" x2=\"332\" y2=\"150\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"35\" y=\"155\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"40\" y1=\"130\" x2=\"332\" y2=\"130\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"135\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"40\" y1=\"110\" x2=\"332\" y2=\"110\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"115\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"40\" y1=\"90\" x2=\"332\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"95\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"40\" y1=\"70\" x2=\"332\" y2=\"70\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"75\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">80</text><line x1=\"40\" y1=\"50\" x2=\"332\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"35\" y=\"55\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">100</text><rect x=\"81\" y=\"107\" width=\"32\" height=\"43\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"113\" y=\"137\" width=\"32\" height=\"13\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"113\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">1926 年</text><rect x=\"227\" y=\"69\" width=\"32\" height=\"81\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"259\" y=\"89\" width=\"32\" height=\"61\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"259\" y=\"169\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">1943 年</text></svg>"
+    },
+    {
+      "id": "social-g5-fig-021",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "園遊會賣三明治，每份材料費 20 元。看下表，訂哪一個價錢，賺到的錢最多？",
+      "choices": [
+        "40 元，賺 1600 元",
+        "50 元，賺 2500 元",
+        "30 元，賺 3000 元",
+        "30 元，賺 1000 元"
+      ],
+      "answer": 0,
+      "explanation": "訂 30 元賺 10 × 100 = 1000 元，40 元賺 20 × 80 = 1600 元，50 元賺 30 × 50 = 1500 元。賣得最多不一定賺最多，也別忘了扣掉材料費。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-III-1",
+        "Ce-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"78.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">每份售價</text><text x=\"244.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">估計能賣出</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"78.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">30 元</text><text x=\"244.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100 份</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"78.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">40 元</text><text x=\"244.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">80 份</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"78.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">50 元</text><text x=\"244.9\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">50 份</text><line x1=\"153.8\" y1=\"4\" x2=\"153.8\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g5-fig-022",
+      "unitId": "social-III-economy",
+      "type": "choice",
+      "prompt": "叔叔有一筆錢，明年一定要用來付學費。下表是兩種理財方式過去五年的結果。選哪一種比較適合？為什麼？",
+      "choices": [
+        "甲，因為最好的一年賺了 20%",
+        "乙，因為每年變化小，不怕剛好賠錢",
+        "乙，因為它每一年都賺得比甲多",
+        "甲，因為五年裡面有三年賺錢"
+      ],
+      "answer": 1,
+      "explanation": "甲可能賺 20%，也可能賠 15%，明年如果剛好賠錢，學費就不夠了。很快要用的錢，要先選安全的，不能只看賺最多的那一年。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Da-III-1",
+        "Db-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"19\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\"></text><text x=\"63.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第1年</text><text x=\"125.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第2年</text><text x=\"186.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第3年</text><text x=\"246.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第4年</text><text x=\"306.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第5年</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"19\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"63.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">+20%</text><text x=\"125.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">−15%</text><text x=\"186.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">+12%</text><text x=\"246.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">−8%</text><text x=\"306.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">+15%</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"19\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"63.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">+2%</text><text x=\"125.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">+2%</text><text x=\"186.9\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">+1%</text><text x=\"246.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">+2%</text><text x=\"306.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">+1%</text><line x1=\"34.1\" y1=\"4\" x2=\"34.1\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"93.7\" y1=\"4\" x2=\"93.7\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"157.1\" y1=\"4\" x2=\"157.1\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"216.7\" y1=\"4\" x2=\"216.7\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"276.4\" y1=\"4\" x2=\"276.4\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g5-fig-023",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "下表是四個國家的婦女可以投票選國會議員的年份。哪一個說法符合表中的資料？",
+      "choices": [
+        "法國婦女比芬蘭更早得到投票的權利",
+        "四個國家都在 1900 年以前就已經實施",
+        "歐洲國家都比紐西蘭更早讓婦女投票",
+        "瑞士婦女比紐西蘭晚 78 年才能投票"
+      ],
+      "answer": 3,
+      "explanation": "1971 − 1893 = 78，所以瑞士晚了 78 年。芬蘭、法國和瑞士都在歐洲，年份都比 1893 晚。每個地方爭取權利的時間不同，都不是理所當然的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Cd-III-2",
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"49.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">國家</text><text x=\"215.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">婦女可以投票的年份</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">紐西蘭</text><text x=\"215.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1893 年</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">芬蘭</text><text x=\"215.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1906 年</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">法國</text><text x=\"215.4\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1944 年</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.4\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">瑞士</text><text x=\"215.4\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">1971 年</text><line x1=\"94.8\" y1=\"4\" x2=\"94.8\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "social-g5-fig-024",
+      "unitId": "social-III-law",
+      "type": "choice",
+      "prompt": "下表是某校的公約草案。哪一條最需要修改，應該怎麼改？",
+      "choices": [
+        "第 1 條，改成可以大聲聊天",
+        "第 4 條，改成跑得快的人先走",
+        "第 3 條，改成每個人都能使用",
+        "第 2 條，改成借了不必歸還"
+      ],
+      "answer": 2,
+      "explanation": "第 3 條用成績限制學生使用圖書館，侵害了學習的權利，也和借書的目的沒有關係。其他三條都是為了秩序和安全，對每個人都一樣。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Aa-III-2",
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"49.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">條次</text><text x=\"215.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">內容</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第 1 條</text><text x=\"215.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">在圖書館要降低音量</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第 2 條</text><text x=\"215.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">借用球具要準時歸還</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第 3 條</text><text x=\"215.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">成績後十名不能進圖書館</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">第 4 條</text><text x=\"215.8\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">在走廊上不要奔跑</text><line x1=\"95.5\" y1=\"4\" x2=\"95.5\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    }
+  ]
+}

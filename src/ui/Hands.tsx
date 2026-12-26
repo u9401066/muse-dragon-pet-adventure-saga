@@ -3,7 +3,7 @@
  * 還沒做完時交 null；對錯由 engine/hands.ts 的 judge 判定。
  */
 import { useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
-import type { Hand } from '../engine/hands.ts';
+import type { Hand } from '../engine/hands-core.ts';
 import { voice } from './voice.ts';
 
 type Of<K extends Hand['kind']> = Extract<Hand, { kind: K }>;

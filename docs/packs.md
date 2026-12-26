@@ -20,6 +20,7 @@
 | 走大地圖 | 附近的圖塊 |
 
 - 下載失敗會顯示「這一頁還沒送到」，可以再試一次，進度不受影響。
+- **出題程式與知識卡另外一包**（`part-*.js`，約 1.3 MB）：翻開存檔、需要題庫時才下載。畫面與戰鬥一律從 `src/engine/makers.ts` 拿，不直接引用 `made.ts`、`hands.ts`；整包的入口是 `makers-all.ts`。自動檢查會擋。
 - 新增劇本、支線、題庫後執行 `bun run content`，會更新 `src/content/catalog.ts`；分包在打包時自動產生，不必手動登記。
 - 程式裡不要直接匯入 `src/content/story`、`quests`、`roads`、`readings`、`heard`、`banks`，會讓它們又被包進主程式。需要全部內容的地方（伺服器、測試）匯入 `src/ui/packs-all.ts`。
 - **圖包與聲音包：** 地圖立牌與大地圖地標（`map-*`）、失名者（`foe-*`）、劇情插圖（`scene-<地區>-<序號>`、長路是 `scene-road-<大區>-<序號>`，每包約 3 MB）、配音（`voice-*`）會合成一包，因為試玩頁一個版本最多放 512 個檔案。分法在 `scripts/art-packs.ts`，網址會變成 `pack:包名/檔名`，由 `src/ui/bundle.ts` 取出。這幾類圖只能經過 `loadImage`、`Plate` 或 `voice`，不能直接放進 `<img>` 或 CSS；要當頭像的請登記在 `src/ui/avatars.ts`。
