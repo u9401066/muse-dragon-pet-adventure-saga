@@ -4189,6 +4189,12 @@
 - 衣著：過長的皮圍裙
 - 地圖：正面立牌一張（先借用 `boy`）
 - 外觀：`a small medieval parchment apprentice boy of nine, round nose, paper scraps in brown hair, chalk-white hands, leather apron too long for him, carrying a stack of blank sheets`
+### 大學徒 `big-apprentice`
+〈羊皮紙坊〉。和小學徒共用一張長桌，什麼都要比。十四歲，女，1.58 公尺。
+- 臉與髮：高個子，兩條辮子盤在頭上，袖口永遠捲得比別人高
+- 衣著：皮圍裙，口袋插著一截粉筆
+- 地圖：只在劇情裡說話（先借用 `girl`）
+- 外觀：`a tall medieval parchment apprentice girl of fourteen, two brown braids pinned up, sleeves rolled high, leather apron with a stub of chalk in the pocket, pale lime-bleached hands`
 ### 趕驢的人 `carter`
 〈羊皮紙坊〉。載舊紙來、載新紙走。五十一歲，男，1.70 公尺。
 - 臉與髮：瘦臉，八字鬍，帽子壓得低低的
