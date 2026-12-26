@@ -180,7 +180,7 @@
       "speaker": "sylvie",
       "expr": "sad",
       "text": "我也有一件事，沒有告訴你。",
-      "en": "There is something I did not tell you, too.",
+      "en": "There is something I did not tell you, either.",
       "next": "a10"
     },
     "a10": {
@@ -233,7 +233,7 @@
     "a17": {
       "type": "narration",
       "text": "「我也沒有跟妳說。」你說。「妳問我昨天晚上幫誰生火，我說沒有。妳叫我問他姓什麼，我每次都忘記，後來，我是不想問。」",
-      "en": "\"I did not tell you, too,\" you say.",
+      "en": "\"I did not tell you, either,\" you say.",
       "next": "a18"
     },
     "a18": {
@@ -492,7 +492,7 @@
       "type": "line",
       "speaker": "mill-master",
       "text": "我應該要問的。",
-      "en": "I should ask.",
+      "en": "I did not ask. That was wrong.",
       "next": "b20"
     },
     "b20": {
@@ -533,7 +533,7 @@
       "speaker": "girl",
       "expr": "surprised",
       "text": "……我也不知道。我抄了一個早上，不知道我在抄什麼。",
-      "en": "I do not know, too. I copied it all morning!",
+      "en": "I do not know, either. I copied it all morning!",
       "next": "c06"
     },
     "c06": {
@@ -721,8 +721,8 @@
     "d05": {
       "type": "line",
       "speaker": "mill-master",
-      "text": "我也想寄。我寄了一雙她忘記帶的拖鞋去，昨天退回來了。封印書庫不收信，也不收包裹。",
-      "en": "I sent her shoes there. They came back. They take no letters.",
+      "text": "我也想寄。我寄了一雙她忘記帶的拖鞋去，昨天退回來了。那裡不收信，也不收包裹。門口貼著單子，說正在整理舊紙，秋天以前誰都不能進去。",
+      "en": "I sent her shoes there. They came back. Nobody can go in now.",
       "next": "d06"
     },
     "d06": {
@@ -734,8 +734,8 @@
     "d07": {
       "type": "line",
       "speaker": "mill-master",
-      "text": "也好。封印書庫不收信，我寄了一雙她忘記帶的拖鞋去，昨天退回來了。",
-      "en": "Good. They take no letters. I sent her shoes, and they came back.",
+      "text": "也好。封印書庫不收信，我寄了一雙她忘記帶的拖鞋去，昨天退回來了。門口貼著單子，說正在整理舊紙，秋天以前誰都不能進去。",
+      "en": "Good. They take no letters. And nobody can go in now.",
       "next": "d08"
     },
     "d08": {
@@ -812,7 +812,7 @@
         },
         {
           "kind": "item",
-          "id": "grove-honey"
+          "id": "unscraped-sheet"
         }
       ]
     }

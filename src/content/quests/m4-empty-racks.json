@@ -236,8 +236,8 @@
     "a09": {
       "type": "line",
       "speaker": "mill-master",
-      "text": "半夜來的。車子是從岔路旅店連夜叫來的。我……我去地窖問，門關著。",
-      "en": "They came at night. The cellar door was closed.",
+      "text": "半夜來的。書塔的車本來要去書庫，停在前面的村子過夜，有人去把他們叫醒。我……我去地窖問，門關著。",
+      "en": "Someone called the carts at night. The cellar door was closed.",
       "next": "a10"
     },
     "a10": {
@@ -264,7 +264,7 @@
       "type": "order",
       "prompt": "四輛車是照什麼順序裝的？想想看倉庫裡面，哪些紙在外面，哪些紙在裡面。",
       "items": [
-        "門口的兩捆帳單，第一個上車",
+        "門口剛送到的兩捆帳單，第一個上車",
         "中間那六十捆舊信和舊字帖",
         "角落裡，被貓睡扁的那一捆",
         "靠著牆的「待查」櫃子，最後上車"
@@ -700,7 +700,7 @@
         },
         {
           "kind": "item",
-          "id": "slant-ribbon"
+          "id": "proof-slip"
         }
       ]
     }
