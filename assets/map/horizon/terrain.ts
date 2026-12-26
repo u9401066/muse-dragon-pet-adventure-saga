@@ -2,8 +2,8 @@ import { TILE } from '../../../src/engine/map.ts';
 import type { Zone } from '../../../src/content/schema.ts';
 import { towns } from '../millstone/scenery.ts';
 
-export const SIDE = 2;
-export const NORTH = 5;
+import { SIDE, NORTH } from './bounds.ts';
+export { SIDE, NORTH };
 
 /** 場外地面只給畫筆讀。人物、出口、尋路和存檔都用原圖。 */
 export function outskirts(zone: Zone, south: number) {

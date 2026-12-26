@@ -1,3 +1,4 @@
+import { bank, vergeOf } from '../../maps/turns/shoulder.ts';
 import { pieces } from '../route-depth/dress.ts';
 import { canopyShade } from '../horizon/foothills.ts';
 /** 城鎮地貌沿用原始格子。只在建立場景時繪一次，所有道路、門口及任務範圍仍由地圖決定。 */
@@ -104,10 +105,13 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
 
   // 讓巷道顏色隨地景變化。在泥路兩側加上細碎的礫石與淺溝，保留車轍。
   const snow=zone.ground==='snow', sea=zone.water==='sea';
+  const limit = vergeOf(zone);
   const blocked = new Set(zone.objects.map(o=>o.at.join(',')));
   for (let r=0;r<h;r++) for(let c=0;c<w;c++) {
     const tile=at(c,r), x=c*T, y=r*T;
     if (tile==='=') {
+      for (const [i,dc,dr] of [[0,1,0],[1,0,1],[2,-1,0],[3,0,-1]] as const)
+        if (at(c+dc,r+dr)==='.' && limit(c+dc,r+dr)) bank(g,c,r,i,snow);
       wash(x+22,y+24,61,39,snow?'#6153474a':sea?'#e0b06248':'#a36c333d');
       for (const edge of [-1,1]) if (at(c+edge,r)==='.') {
         for(let i=0;i<19;i++) {
@@ -123,7 +127,8 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
       if (rand() < (snow ? .065 : rim ? .32 : .08)) {
         const id = art.edges[Math.floor(rand()*art.edges.length)]!;
         const px=x+14+rand()*20, py=y+22+rand()*23;
-        stamp(id,px,py,(snow?12:18)+rand()*(rim?19:10),.94,rand()<.5);
+        const size=Math.min(limit(c,r),(snow?12:18)+rand()*(rim?19:10)), flip=rand()<.5;
+        if (size) stamp(id,px,py,size,.94,flip);
       }
     }
     if (tile==='T'||tile==='#') wash(x+33,y+42,48,22,'#1e211e88');

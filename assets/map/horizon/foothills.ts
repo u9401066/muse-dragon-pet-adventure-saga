@@ -1,7 +1,8 @@
 import type Phaser from 'phaser';
 import type { Zone } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
-import { outcrop, SIDE } from './terrain.ts';
+import { outcrop } from './terrain.ts';
+import { SIDE } from './bounds.ts';
 
 /** 中景的視差以地圖中央為基準。北側出口左右留一段固定的空隙，
  * 即使在鏡頭最左或最右的位置，樹冠仍然不會跨過出城的路。 */
