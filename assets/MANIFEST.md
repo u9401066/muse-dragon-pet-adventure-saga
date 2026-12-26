@@ -2685,6 +2685,22 @@
 | `battle/actors/adult-idle.webp` | 成年龍待機 | 1200×1024 WebP，透明背景 | 157672 | `b32fd3e9b29c516ffe69cec1bd8d9d3c2641714fd55dbeaa550670196980bece` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻，依六階比例稿，向右的銀白龍，緋紅披巾與藍寶石胸針，厚實胸甲與長金角 |
 | `battle/actors/ancient-breath.webp` | 古龍吐息 | 1200×1024 WebP，透明背景 | 197848 | `e4ca247f8934dc309c1861bbdae93e0cfcd117027eeef8ac3d1b52904c9fc440` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻，依六階比例稿，向右的銀白龍，緋紅披巾與藍寶石胸針，垂鬚與分岔金色長角 |
 | `battle/actors/ancient-hurt.webp` | 古龍受擊 | 1200×1024 WebP，透明背景 | 169544 | `8fa29e3bbcbe74ce6d43b4156539c9b84bc037e8ae6b403722fca90f5bff4d46` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻，依六階比例稿，向右的銀白龍，緋紅披巾與藍寶石胸針，垂鬚與分岔金色長角 |
+| `dragon/crest/adult-breath.webp` | 成年龍吐息的認名紋路 | 1200×1024 WebP，透明背景 | 16368 | `4b23304ecea5c70a10b2f594d3df4c3e5e6059c05f81d1129d8ac65be40b5cf0` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
+| `dragon/crest/adult-hurt.webp` | 成年龍受傷的認名紋路 | 1200×1024 WebP，透明背景 | 15730 | `c872bd3c3efa0b7363be65ee4721d01e539b2bc8fd0b34588476f18ad522d81c` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
+| `dragon/crest/adult-idle.webp` | 成年龍待機的認名紋路 | 1200×1024 WebP，透明背景 | 14798 | `daa2489b296411243413bd37cea0a91c647aeb9f6f99af30815aff3875e79716` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
+| `dragon/crest/ancient-breath.webp` | 古龍吐息的認名紋路 | 1200×1024 WebP，透明背景 | 47692 | `33d432e98967f7cc4567e2ecf617f961f478e323a2e84b6d2952c0892227813b` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈從頸側沿身軀、大腿延伸到尾巴 |
+| `dragon/crest/ancient-hurt.webp` | 古龍受傷的認名紋路 | 1200×1024 WebP，透明背景 | 47778 | `2a01a089cb6e9a5a43ccfd89d45efa3b2d493d4a4c8b0de983c457f95edc393a` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈從頸側沿身軀、大腿延伸到尾巴 |
+| `dragon/crest/ancient-idle.webp` | 古龍待機的認名紋路 | 1200×1024 WebP，透明背景 | 43548 | `eb0d718ec327de1b698b584c383235967a50f6eac42e372444d585df3900d38a` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈從頸側沿身軀、大腿延伸到尾巴 |
+| `dragon/crest/hatchling-breath.webp` | 幼龍吐息的認名紋路 | 1200×1024 WebP，透明背景 | 12790 | `08b6418042fae3291cb5d1003ed84b7080bbb5d06ddd40217a56b1f94c7acbe2` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
+| `dragon/crest/hatchling-hurt.webp` | 幼龍受傷的認名紋路 | 1200×1024 WebP，透明背景 | 10514 | `4628bea1a78cceea3b01fedc32af86933e5e9495d546fdefbead63769e049c3f` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
+| `dragon/crest/hatchling-idle.webp` | 幼龍待機的認名紋路 | 1200×1024 WebP，透明背景 | 12288 | `3209347e3c71e7d8c01267f41eba5a67ca9abd4dc91e6fc67edaf78a82e42f81` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
+| `dragon/crest/juvenile-breath.webp` | 少年龍吐息的認名紋路 | 1200×1024 WebP，透明背景 | 12964 | `9b487fb6901971f8a5765401a9e14bde02ccb3a15caf5cd1ce2c5df182cb12f5` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
+| `dragon/crest/juvenile-hurt.webp` | 少年龍受傷的認名紋路 | 1200×1024 WebP，透明背景 | 10388 | `909e31c5bd868b43f234adf884fc373f35252790de68535eeda3d85e0fbcbeca` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
+| `dragon/crest/juvenile-idle.webp` | 少年龍待機的認名紋路 | 1200×1024 WebP，透明背景 | 12738 | `e6dbffb931d7edd5a6351aeba280545f69a34820be910ff27c5fc537133bac21` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
+| `dragon/crest/young-breath.webp` | 青年龍吐息的認名紋路 | 1200×1024 WebP，透明背景 | 13920 | `5d530f81ab6011ee3edee35b2998ace4de9b1d9fff20bb707e9be5dd191f4fdb` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
+| `dragon/crest/young-hurt.webp` | 青年龍受傷的認名紋路 | 1200×1024 WebP，透明背景 | 12298 | `acaeaba43301ccf68e8dea930f1c46c3ceb9ba2bbd00c76c338c70bf48bcf077` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
+| `dragon/crest/young-idle.webp` | 青年龍待機的認名紋路 | 1200×1024 WebP，透明背景 | 12660 | `b0289d3b3a8ef29a83c016edce3dc7db4604f65cd976cd31d821faed488eae8e` | 原創貝茲曲線，Inkscape、ImageMagick 製版。淡金葉脈沿頸側鱗片分岔，避開披巾 |
+| `scenes/m7-nine-oclock--n14.webp` | 國一〈九點，桌上三樣東西〉東窗 | 1080×720 WebP，不透明 | 200196 | `1569aa766b9b3f71d1c031c3749441c2bc689be2066a9bcee8adfcf9af3689e6` | ImageGen 原創，ImageMagick 製版。小龍的鼻子撞上膝頭，諾拉提筆等著，窗外是台灣高山的雲霧 |
 | `battle/actors/ancient-idle.webp` | 古龍待機 | 1200×1024 WebP，透明背景 | 170144 | `75652109fa5cd98cd86388e008879ef1c6adce3f10f4f010308059361845b7d0` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻，依六階比例稿，向右的銀白龍，緋紅披巾與藍寶石胸針，垂鬚與分岔金色長角 |
 | `battle/actors/young-breath.webp` | 青年龍吐息 | 1200×1024 WebP，透明背景 | 156456 | `5a73a87c5093fadbd3b8023d876d2caed1d03edfa4a0a9866052762abf7362ab` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻，依六階比例稿，向右的銀白龍，緋紅披巾與藍寶石胸針，輕盈長腿與揚起的翼 |
 | `battle/actors/young-hurt.webp` | 青年龍受擊 | 1200×1024 WebP，透明背景 | 161054 | `fa25b1c3914bea266cc61374c6c5d45a659bd947b4cbeb21e3fa2e8939895bfd` | ImageGen 原創，ImageMagick 製版。寫實中古奇幻，依六階比例稿，向右的銀白龍，緋紅披巾與藍寶石胸針，輕盈長腿與揚起的翼 |

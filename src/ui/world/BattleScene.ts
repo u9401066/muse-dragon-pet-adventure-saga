@@ -1,5 +1,7 @@
 /** 等身戰鬥演出（docs/battle.md）：左右對戰、同一條地面線、依公尺縮放。勝負由 src/engine/duel.ts 決定 */
 import { actions, dragonFrame, grown, muzzle, paintScales, scaleColors } from '../../../assets/dragon/battle.ts';
+import { crestTextures } from '../../../assets/dragon/crest/index.ts';
+import type { Crest } from '../../engine/crest.ts';
 import { dragonProfile } from '../../../assets/dragon/growth.ts';
 import { lowerWard, raiseWard, wardFrame, type Ward } from '../../../assets/battle/ward.ts';
 import { scatter } from '../../../assets/battle/impact.ts';
@@ -19,7 +21,7 @@ import { chainLight } from '../../../assets/battle/trials/light.ts';
 import { stream } from '../../../assets/battle/stream.ts';
 import { finish, reflects } from '../../../assets/battle/worn/surface.ts';
 
-export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; look?: string; /** 龍息旺度 0–5 */ vigor: number; /** 希爾薇不在，她的動作都由龍做 */ solo?: boolean }
+export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; crest?: Crest; look?: string; /** 龍息旺度 0–5 */ vigor: number; /** 希爾薇不在，她的動作都由龍做 */ solo?: boolean }
 
 type Hero = keyof typeof HEIGHT;
 interface Actor { img: Phaser.GameObjects.Image; x: number; y: number; scale: number; tall: number; art: string }
@@ -45,10 +47,14 @@ export class BattleScene extends Phaser.Scene {
   private shadows = new Map<Actor, Phaser.GameObjects.Ellipse>();
   private movement = new Map<Actor, Phaser.Tweens.Tween>();
   private generation = 0;
+  private nameLines: Phaser.GameObjects.Image | undefined;
+  private lineKeys = new Map<string, string>();
   constructor() { super('battle'); }
 
   create(data: BattleInit): void {
     this.generation++;
+    this.nameLines = undefined;
+    this.lineKeys.clear();
     this.layers.clear();
     this.movement.clear();
     this.shadows.clear();
@@ -79,6 +85,12 @@ export class BattleScene extends Phaser.Scene {
     const frame = dragonFrame(data.stage, W, H, this.m, x - size.widest * this.m);
     this.dragonDash = frame.dash;
     this.dragon = this.hero(dragonActor(data.stage), frame.x, frame.y, frame.tall);
+    // 三姿齊全才疊。退回手繪備圖時不在錯的部位發光。
+    const lines = crestTextures(data.stage, data.crest);
+    if (lines.length && lines.every(([key]) => this.textures.exists(key))) {
+      for (const [key] of lines) this.lineKeys.set(this.dragon.art + key.slice(key.lastIndexOf('-')), key);
+      this.nameLines = this.add.image(0, 0, lines[0]![0]).setVisible(false);
+    }
     this.sylvie = data.solo ? this.dragon : this.hero('sylvie', Math.max(W * .18, this.m * .90), floor);
     // 翅膀展開不會加寬腳印，懸浮的對手投影較淡。
     const footprint = Math.min(height * .44, size.radius * .8);
@@ -151,6 +163,16 @@ export class BattleScene extends Phaser.Scene {
 
   /** 裝備和身體共用腳底原點。每次換姿勢、移動或呼吸，都從當下的角色座標換算。 */
   update(): void {
+    if (this.nameLines) {
+      const img = this.dragon.img, layer = this.nameLines, key = this.lineKeys.get(img.texture.key);
+      layer.setVisible(img.visible && !!key);
+      if (key) {
+        if (layer.texture.key !== key) layer.setTexture(key);
+        // 古龍等換色版只有一半解析度，沿用畫面尺寸。位置在鈴鐺及其他裝備下方。
+        layer.setPosition(img.x, img.y).setOrigin(img.originX, img.originY).setDepth(img.depth + .01)
+          .setDisplaySize(img.displayWidth, img.displayHeight).setRotation(img.rotation).setAlpha(img.alpha);
+      }
+    }
     for (const [actor, shadow] of this.shadows) shadow.x = actor.img.x;
     for (const [id, layer] of this.layers) {
       const item = this.wearing.get(id);

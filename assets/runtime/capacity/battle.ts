@@ -1,4 +1,6 @@
 /** 只保留這場需要的戰鬥大圖。地圖、裝備與共用特效另有生命週期，不在這裡移除。 */
+import { crestTextures } from '../../dragon/crest/index.ts';
+import type { Crest } from '../../../src/engine/crest.ts';
 import type { DragonStage } from '../../../src/save/types.ts';
 import { ACTOR_ART, dragonActor, FOES, foeSkin, lookTextures, SCENES } from '../../../src/ui/battle-art.ts';
 
@@ -17,7 +19,7 @@ export class BattleImages {
   private ticket = 0;
   cancel() { this.ticket++; }
 
-  async prepare(data: { stage: DragonStage; look?: string; scene: string; foe: { id: string } },
+  async prepare(data: { stage: DragonStage; crest?: Crest; look?: string; scene: string; foe: { id: string } },
     store: Store, load: (url: string) => Promise<HTMLImageElement>, canRelease: boolean) {
     const ticket = ++this.ticket;
     const { stage, look, scene, foe } = data;
@@ -25,6 +27,7 @@ export class BattleImages {
     const ordinary = base(dragonActor(stage));
     const want: Entry[] = [
       ['scene-' + scene, SCENES[scene]], ...base('sylvie'), ...(special.length ? special : ordinary),
+      ...crestTextures(stage, data.crest),
     ];
     const skin = foeSkin(foe.id, scene);
     for (const [pose, url] of Object.entries(FOES[skin] ?? {})) want.push(['art-' + skin + '-' + pose, url]);

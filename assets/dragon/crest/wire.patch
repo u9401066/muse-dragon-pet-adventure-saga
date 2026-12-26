@@ -1,0 +1,95 @@
+diff --git a/src/ui/DragonFigure.tsx b/src/ui/DragonFigure.tsx
+index f72d919f..7303686e 100644
+--- a/src/ui/DragonFigure.tsx
++++ b/src/ui/DragonFigure.tsx
+@@ -1,4 +1,5 @@
+ /** 冒險裡那條龍現在的樣子，認名以後疊上紋路。龍巢那一隻不用這個（docs/dragon-lineage.md 第 9 節） */
+-import { useContext } from 'react';
++import { useContext, useEffect, useState } from 'react';
++import { markings } from '../../assets/dragon/crest/index.ts';
+ import { NestDragon } from '../../assets/dragon/NestDragon.tsx';
+ import { crestAt, type Crest } from '../engine/crest.ts';
+@@ -7,19 +8,27 @@ import type { DragonStage } from '../save/types.ts';
+ import { LOOK } from './art-list.ts';
+ import { ACTOR_ART, dragonActor } from './battle-art.ts';
++import { urlNow, urlOf } from './bundle.ts';
+ import { DeskContext } from './desk.ts';
+
+-/** 全身圖都是 1200×1024，朝右、同一條腳底線。脖子的位置隨大小不同 */
+-const NECK: Partial<Record<DragonStage, string>> = { hatchling: 'translate(542 430) scale(.92)', juvenile: 'translate(648 296)', young: 'translate(836 306) scale(1.05)', adult: 'translate(806 330) scale(1.12)', ancient: 'translate(790 344) scale(1.1)' };
+-/** 畫師的圖到了，換掉這兩組線就好 */
+-const PART = ['M0 0C2 38 26 66 40 100', 'M26 -12C30 24 60 52 76 84', 'M-20 28C-18 58 -2 80 8 100'];
+-const FULL = ['M808 604C748 590 676 594 612 616C536 642 486 690 440 740C396 784 318 796 276 862C250 910 262 944 306 962', 'M786 640C730 628 676 634 626 654', 'M764 676C726 668 688 672 654 686', 'M548 690C520 712 502 738 494 768', 'M588 704C562 726 546 750 540 780', 'M420 796C376 826 338 836 316 872'];
++function Ink({ src }: { src: string }) {
++  const [url, setUrl] = useState(() => urlNow(src));
++  useEffect(() => {
++    let live = true;
++    urlOf(src).then(u => { if (live) setUrl(u); }, () => undefined);
++    return () => { live = false; };
++  }, [src]);
++  return url ? <img className="crest" src={url} alt="" aria-hidden="true" onError={() => setUrl(undefined)} /> : null;
++}
+
+ export function Lines({ stage, crest }: { stage: DragonStage; crest: Crest }) {
+-  if (crest === 'none' || !NECK[stage]) return null;
+-  return <svg className="crest" viewBox="0 0 1200 1024" aria-hidden="true"><g transform={NECK[stage]}>{PART.map((d) => <path key={d} d={d} />)}</g>{crest === 'full' && FULL.map((d) => <path key={d} d={d} />)}</svg>;
++  const src = markings(stage, crest)?.idle;
++  return src ? <Ink key={src} src={src} /> : null;
+ }
+
++export const adventureIdle = (stage: DragonStage, look: string) =>
++  (stage === 'juvenile' && LOOK[`${look}-idle`]) || ACTOR_ART[dragonActor(stage)]!.poses.idle;
++
+ export function DragonFigure({ stage, look, crest, className = '' }: { stage: DragonStage; look: string; crest: Crest; className?: string }) {
+-  return <span className={`dragon-now ${className}`}><NestDragon stage={stage} look={look} fallback={LOOK[`${look}-idle`] ?? ACTOR_ART[dragonActor(stage)]!.poses.idle} alt={STAGE_NAME[stage]} /><Lines stage={stage} crest={crest} /></span>;
++  return <span className={`dragon-now ${className}`}><NestDragon stage={stage} look={look} fallback={adventureIdle(stage, look)} alt={STAGE_NAME[stage]} /><Lines stage={stage} crest={crest} /></span>;
+ }
+
+diff --git a/src/ui/Nest.tsx b/src/ui/Nest.tsx
+index c2410908..b431b72e 100644
+--- a/src/ui/Nest.tsx
++++ b/src/ui/Nest.tsx
+@@ -15,5 +15,5 @@ import { LOOK } from './art-list.ts';
+ import { ACTOR_ART, dragonActor } from './battle-art.ts';
+ import { heartOf, itemById } from './content.ts';
+-import { Lines } from './DragonFigure.tsx';
++import { adventureIdle, Lines } from './DragonFigure.tsx';
+ import { Purse, Stone } from './Hearts.tsx';
+ import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
+@@ -94,5 +94,5 @@ export function Evolve({ from, to, look, heart, crest, onDone }: { from: DragonS
+   return (
+     <section className="evolve">
+-      <div className="shift"><NestDragon stage={from} className="old" fallback={dragonImage(from, 'excited')} alt="" /><NestDragon stage={to} look={look} className="new" fallback={dragonImage(to, 'neutral', look)} alt={STAGE_NAME[to]} /><Lines stage={to} crest={crest} /></div>
++      <div className="shift"><NestDragon stage={from} className="old" fallback={dragonImage(from, 'excited')} alt="" /><NestDragon stage={to} look={look} className="new" fallback={crest === 'none' ? dragonImage(to, 'neutral', look) : adventureIdle(to, look)} alt={STAGE_NAME[to]} /><Lines stage={to} crest={crest} /></div>
+       <h2>{STAGE_NAME[to]}</h2>
+       <p>{heartOf(heart).swallow}</p>
+diff --git a/src/ui/crest.css b/src/ui/crest.css
+index 734c9cfa..0e56c0cd 100644
+--- a/src/ui/crest.css
++++ b/src/ui/crest.css
+@@ -2,6 +2,6 @@
+ .dragon-now { position: relative; display: block; aspect-ratio: 1200 / 1024; }
+ .dragon-now img, .mate .dragon-now img { display: block; width: 100%; height: 100%; object-fit: contain; }
+-.crest { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; stroke: #ffe08a; stroke-width: 11; stroke-linecap: round; filter: drop-shadow(0 0 1.5px #c8801a); opacity: .95; pointer-events: none; }
+-.mate .dragon-now { width: 104px; flex: none; } .mate .crest { stroke-width: 15; } .shift .crest { stroke-width: 8; }
++.crest { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; opacity: .95; pointer-events: none; }
++.mate .dragon-now { width: 104px; flex: none; }
+ .dragon-now.big { width: min(100%, 260px); margin: 4px auto 8px; }
+ .dragon-now.big .crest { animation: crest 2.4s ease-out; }
+diff --git a/src/ui/useBattle.ts b/src/ui/useBattle.ts
+index 2eb7a614..543073f5 100644
+--- a/src/ui/useBattle.ts
++++ b/src/ui/useBattle.ts
+@@ -5,4 +5,5 @@ import type { RoadWatch } from '../../assets/battle/encounters/road.ts';
+ import type { Question, Zone } from '../content/schema.ts';
+ import { attuned, breathOf, BREATHS, forceOf, vigor, type Breath } from '../engine/breath.ts';
++import { crestOf } from '../engine/crest.ts';
+ import { absent } from '../engine/company.ts';
+ import { visited } from '../engine/chart.ts';
+@@ -69,5 +70,5 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
+     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
+     const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !rite(f) && restored.includes(f.foe) ? null : helper.current };
+-    ready(() => needPacks([foe.level, ...nearGrades(progress)].map(bankOf)), () => void world!.battle({ foe, scene: f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', book.current!.save.progress), stage: dragon.stage, look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
++    ready(() => needPacks([foe.level, ...nearGrades(progress)].map(bankOf)), () => void world!.battle({ foe, scene: f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', book.current!.save.progress), stage: dragon.stage, crest: crestOf(book.current!.save), look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
+       .then(started => { if (started) show({ kind: 'battle', fight: f, start }); }));
+   };
