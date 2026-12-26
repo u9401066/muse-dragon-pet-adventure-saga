@@ -41,6 +41,9 @@ export const routes: Rule[] = [
     'count-them-in':['letters','昨晚最後來的客人吃到了餅。你看，他在籃底寫了自己的名字。'],
     'just-knocking':['bread','剛才有人敲門。我開門一看，旅店把籃子送回來了，裝滿了熱餅！'],
   }},
+  { id:'level', from:'m3-stone-measure', to:'seven-wells', object:'ore-cart', endings:{
+    'small-three':['stones','車板上有人用粉筆畫了石磨鎮的石斗，旁邊寫著：「裝滿了，要刮平。」推車的人每一車都照著做。'],
+  }},
   { id:'fourth', from:'q3-fourth-bell', to:'east-post', object:'stone-table', endings:{
     'bell-soup':['soup','第四聲鐘響的時候，哨兵也學港邊的人，替繞遠路的人留了一碗。'],
     'bell-barrels':['rope','從港口運來的紅桶都到了。這捆繩子，剛好打了六個結。'],
@@ -61,6 +64,10 @@ export const routes: Rule[] = [
   { id:'cuts', from:'ch-g5-silent-granary', to:'thunder-cliff', object:'cliff-seat', endings:{
     'five-cuts':['grain','穀窖送上山的糧袋，封口別著一片木頭。摸得到五道刀痕。'],
     'cold-soup':['soup','送糧人把湯盅裹了三層羊毛。這一次，爬到崖上還冒著熱氣。'],
+  }},
+  { id:'store', from:'ch-g5-silent-granary', to:'north-store', object:'measure-stand', endings:{
+    'five-cuts':['grain','量糧的斗旁邊多了一根木棍，刻著五道刀痕。送空糧袋下山的人說，照山上那張椅子刻的。'],
+    'cold-soup':['soup','有人把山上帶下來的湯放在石臺上。底下壓著一張紙：「涼了也要喝。」'],
   }},
   { id:'slip', from:'ch-g5-cliff-line', to:'silent-granary', object:'door-book', endings:{
     'empty-box':['book','崖上的天氣抄進了倉門簿。看不準的那一天，框還空著。'],
@@ -105,6 +112,10 @@ export const routes: Rule[] = [
   { id:'winter', from:'m5-same-winter', to:'everlight', object:'bran', endings:{
     'what-happened-next':['book','你問後來呢？這本簿子每天都多一行。今天這行，留給你。'],
     'one-more-bowl':['soup','長桌邊多擺一只碗，是那年冬天學來的。你看，今天又有人坐下了。'],
+  }},
+  { id:'stand', from:'m5-why-not-grab', to:'scale-tower', object:'queue-rope', endings:{
+    'where-to-stand':['letters','繩子上夾著穀窖寄來的紙：兩千個人，要站在哪裡看？底下留了一大塊空白，等人來寫。'],
+    'not-the-keys':['grain','穀窖把帳本抄了一份，掛在繩子上。最後一行寫著：鑰匙還在他身上，記得問他。'],
   }},
 ];
 

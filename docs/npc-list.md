@@ -176,13 +176,13 @@
 
 ### 艾妲 `ada`
 
-小布的母親。三十歲，女，1.63 公尺。
+小布的母親。二十八歲，女，1.63 公尺。
 
 - 臉與髮：淺棕長髮編成一條鬆辮，眼神常落在遠處
 - 衣著：灰藍披肩、舊裙，手指上繞著灰毛線
 - 隨身物：紡錘
 - 姿態與脾氣：哼歌哼到一半會停；手會自己做拉繩子的動作
-- 關係：小布；灰渡的倖存者（十六年前十四歲）
+- 關係：小布；灰渡的倖存者（十四年前十四歲）
 - 立繪：neutral、gentle
 - 出場插圖：`q3-three-lines--t01`
 - 外觀：`a soft-spoken spinner woman of thirty, light brown loose braid, grey-blue shawl, grey yarn wound around her fingers, a faraway look`
@@ -1534,6 +1534,43 @@
 
 插圖裡的老水手沒有名字：七十歲上下，男，深膚色，矮壯，白色絡腮鬍，深褐色油布衣，手上一頂扁羊毛帽。請和返航的船長 `captain`（銅扣大衣、斷眉）區分。
 
+### 伊蓮十八歲的樣子 `elaine-young`
+
+星塔最小的學徒，只在歐文說的往事裡出現，三年級不寫名字。十八歲，女，1.58 公尺。就是後來的伊蓮，長相照伊蓮的設定圖畫年輕二十六歲。
+
+- 臉與髮：頭髮隨便綁在後面，額頭晒得紅紅的
+- 衣著：太大的星塔學徒長袍，袖子捲了三圈還是太長；鞋子是放羊人的鞋
+- 隨身物：一疊手掌大的小紙、一枝短短的炭筆
+- 姿態與脾氣：說話又急又小聲，別人念錯，她先說對不起
+- 關係：家裡放羊；歐文的爸爸是第一個念籤給她聽的人
+- 立繪：不畫，只有 `m3-thirty-one-boats--t01` 那張插圖
+- 外觀：`an eager eighteen-year-old apprentice girl from a shepherd family, wind-reddened forehead, hair loosely tied back, an oversized dark blue star-tower robe with sleeves rolled three times, plain shepherd shoes, holding a palm-sized slip of paper and a stub of charcoal`
+
+### 瑪芮十八歲的樣子 `maree-young`
+
+划小船一家一家學燈語的女孩，在圖莉說的往事裡出現。十八歲，女，1.65 公尺。就是後來的潮塔塔主瑪芮，長相照瑪芮的設定圖畫年輕三十六歲。
+
+- 臉與髮：頭髮紮成一條溼溼的辮子，臉晒得很黑，鼻子脫皮
+- 衣著：補過的短衫，褲管捲到膝蓋，光腳
+- 隨身物：一盞有蓋子的小船燈；用油布包著的一疊紙
+- 姿態與脾氣：站得穩，笑得少；別人潑她水，她擦擦臉，第二天又來
+- 關係：從小住在船上；跟漢克的爺爺學過三天燈
+- 立繪：不畫，只有 `m3-thirty-seven-lamps--t01` 那張插圖
+- 外觀：`a determined eighteen-year-old boat girl, sun-browned face with peeling nose, one damp braid, patched short shirt, trousers rolled to the knees, barefoot, standing steady in a small borrowed rowboat, holding a shuttered lamp and papers wrapped in oilcloth`
+
+### 潮塔的採買 `tide-buyer`
+
+替潮塔跑遍各港買東西的人，一直沒有說自己的名字。四十二歲，男，1.74 公尺。
+
+- 臉與髮：短短的深褐頭髮梳得很整齊，眼睛下面有黑眼圈，常常點頭
+- 衣著：深藍長外套，釦子扣到最上面一顆；做事的時候脫下來摺好，捲起白襯衫的袖子
+- 隨身物：一本數木頭的本子；一枝綁著線的鉛筆
+- 姿態與脾氣：對每個人都鞠躬，連幼龍也不漏；看見破船，臉色會變白，先問人平不平安
+- 關係：替瑪芮做事，很敬重她；不知道木頭要拿去做什麼
+- 立繪：neutral、smile、gentle、sad（沒畫以前暫用 `clerk`）
+- 地圖：碼頭，暫用 `clerk`
+- 外觀：`a courteous man of forty-two, neat short dark brown hair, tired shadows under kind eyes, long dark blue coat buttoned to the top, white shirt, a tally notebook under one arm and a pencil tied on a string, bowing slightly`
+
 ### 托維 `tovi`
 
 北山頭舊烽火臺的守火人，父親傳給她。十六年來天天換乾草，沒有點過一次火。四十一歲，女，1.70 公尺。
@@ -1895,6 +1932,19 @@
 - 地圖：旅店大廳的菜單板前，站著。輪廓是腰上一排墨水瓶加背後的紙捲，主色灰綠。不要畫成諾拉（十三歲的學徒）
 - 外觀：`a quick, earnest nineteen-year-old medieval scribe woman, narrow face, round nose tip with an ink smudge, chestnut hair pinned up with an old quill, loose strands, grey-green scribe's short robe with cloth-tied cuffs, cream long skirt, muddy low boots, a roll of parchment on her back, five small ink bottles hanging in a row from her belt, a stub of charcoal in her hand`
 
+### 韋德 `wade`
+
+路塔的巡路員，每個月到岔路口數一次路標。二十八歲，男，1.75 公尺。劇本的對話與地圖暫用 `man`。
+
+- 臉與髮：晒黑的方臉，濃眉，短短的黑髮被帽子壓扁一圈
+- 衣著：土黃色短外套，胸口縫著一條白色直線（路塔的記號），綁腿，鞋底很厚
+- 隨身物：一個比腰還高的木頭量路輪，轉一圈一公尺，喀一聲；掛在腰上的本子和一小罐油
+- 姿態與脾氣：有禮貌、手腳勤快，先修牌子再數牌子；一切照章程，沒有命令的事不敢做，可是看到的都會老實寫下來
+- 關係：阿嬤走大路去看過海，他因此進了路塔；沒有見過羅德
+- 立繪：neutral、smile、gentle、sad
+- 地圖：路口柱子旁邊，扶著大輪子。輪廓是人加一個大圓輪，主色土黃
+- 外觀：`a polite sunburnt young road inspector of twenty-eight, man, square face, thick eyebrows, short black hair flattened by a cap, ochre short coat with a single white vertical stripe on the chest, leg wraps, thick-soled boots, pushing a waist-high wooden measuring wheel, a small notebook and a little oil tin on his belt`
+
 ### 伯蘭 `berland`
 
 趕羊過路的牧羊人，在會上主張把路標取下。五十八歲，男，1.74 公尺。劇本的對話暫用 `man`。
@@ -1907,6 +1957,19 @@
 - 立繪：neutral
 - 地圖：不上地圖（只在會上的對話與插圖出現）
 - 外觀：`a weathered fifty-eight-year-old medieval shepherd man, square sunburnt face, short curly grey hair, short beard along the jaw, narrowed eyes, faded ochre heavy wool cloak with a leather rain cape on the shoulders, leg wraps, wooden-soled shoes, a crook in one hand and a small nervous lamb in his arms`
+
+### 補鍋的哥哥 `pot-mender`
+
+兄弟兩人推著掛滿鍋子的小車，走到哪裡補到哪裡。四十歲，男，1.68 公尺。只在〈第三位客人的斗篷〉的旁白和插圖出現，沒有對話框。
+
+- 臉與髮：圓臉，鼻子上有一點黑煤灰；棕色短髮，額頭綁著一條布
+- 衣著：灰藍色短衣，皮圍裙，袖子捲到手肘
+- 隨身物：小鐵鎚、一串舊湯匙
+- 姿態與脾氣：不催客人付錢，總是請人先看清楚再選
+- 關係：和弟弟一起在路況板上寫過「樹搬開了，我們四個人一起搬的」
+- 立繪：不需要
+- 地圖：不上地圖
+- 外觀：`a round-faced medieval tinker man of forty, soot smudge on his nose, short brown hair with a cloth headband, grey-blue short tunic, leather apron, sleeves rolled to the elbow, a small hammer and a string of old spoons on his belt, standing beside a handcart hung with pots`
 
 ### 芙莉 `flory`
 
@@ -4076,6 +4139,36 @@
 - 姿態與脾氣：愛笑，手停不下來；聽不懂就直接問
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a cheerful medieval village girl of seventeen, squarish round face with a cold-red nose, dark brown loose braid, grey-green long coat, brick-red scarf wrapped three times, mittens on a string around her neck, a cloth bag of small wooden tags in her arms`
+
+## 五年級上學期主線的新人物（3 人）
+
+### 喬安 `joanna`
+〈司庫的空椅子〉。衡塔的書吏，一個人管一座空塔十六年。五十八歲，女，1.60 公尺。
+- 臉與髮：方臉，嘴角有兩道笑紋，灰黑頭髮盤成很緊的髮髻，插一枝削尖的鉛筆
+- 衣著：深灰色長裙，白領子，兩隻袖子套著黑布袖套；左肩看起來比右肩高一點
+- 隨身物：摺成四方形的抹布；一疊裁得一樣大的紙
+- 姿態與脾氣：站得很直，說話慢，每件事都照指示做；一緊張就摺抹布
+- 地圖：正面立牌一張（先借用 `clerk`）
+- 立繪：neutral、smile、surprised
+- 外觀：`a tidy tower clerk woman of fifty-eight, square face with smile lines, grey-black hair in a very tight bun with a sharpened pencil through it, dark grey long dress, white collar, black cloth sleeve covers, one shoulder slightly higher than the other, holding a cleaning cloth folded into a neat square`
+### 諾頓 `norton`
+〈紅繩後面的路〉。替路塔看守小路口的人。五十五歲，男，1.72 公尺。
+- 臉與髮：臉給風吹得又紅又粗，淡色眉毛，灰色短髮，鬍子上常有霜
+- 衣著：厚羊皮外套，領子拉到耳朵，胸前別一個圓圈形的銅章；自己沒有戴帽子
+- 隨身物：一箱刷乾淨的舊帽子；一把軟毛刷
+- 姿態與脾氣：話短，不兇，擋在路中間不讓；拿帽子的時候手很輕
+- 地圖：正面立牌一張（先借用 `shepherd`）
+- 立繪：neutral、sad、gentle
+- 外觀：`a weathered mountain path guard of fifty-five, wind-burned red face, pale eyebrows, short grey hair, frost in his beard, bareheaded, thick sheepskin coat with the collar pulled up to his ears, a round brass circle badge on his chest, a soft brush in one hand and an old child's red hat held gently in the other`
+### 路易 `louis`
+〈紅繩後面的路〉。看守北倉的年輕人，小時候帶著三個弟妹逃難到石磨鎮。二十六歲，男，1.92 公尺。
+- 臉與髮：瘦長臉，大鼻子，褐色亂髮，額頭上有一塊撞出來的紅印
+- 衣著：袖子短一截的藍色粗布衣，麻繩當腰帶，圍一條手織的格子圍巾
+- 隨身物：一枝粉筆；一封摺線磨破的信
+- 姿態與脾氣：個子太高，走路習慣低著頭；愛說笑，說到弟妹就認真
+- 地圖：正面立牌一張（先借用 `man`）
+- 立繪：neutral、sad、smile
+- 外觀：`a very tall lanky granary keeper of twenty-six, long face, big nose, messy brown hair, a small red bump on his forehead, blue rough shirt with sleeves too short, rope belt, hand-knitted checked scarf, a stick of chalk behind his ear, slightly stooped from low doorways, friendly grin`
 ### 補網的老婆婆 `net-granny`
 回頭礁主線第四幕，三燈港碼頭最外面那一間的漁婦。八十歲，女，1.46 公尺。
 - 臉與髮：曬得很深的圓臉，全是笑紋；白髮用一條舊魚線綁成小髻
@@ -4142,6 +4235,33 @@
 - 姿態與脾氣：一邊罵人一邊多舀一勺給他
 - 地圖：正面立牌一張（先借用 `innkeeper`）
 - 外觀：`a stout cheerful medieval mine cook of fifty, round face, grey bun, clay-stained apron, holding a large ladle`
+### 艾文的阿嬤 `evan-granny`
+〈七井礦場〉。眼睛看不見，用耳朵認人。七十四歲，女，1.5 公尺。
+- 臉與髮：花白頭髮紮成小圓髻，眼睛閉著，臉常常轉向聲音來的地方
+- 衣著：暗綠圍巾（和艾文那一條同一團毛線織的），深灰長裙
+- 隨身物：一根磨亮的木杖
+- 姿態與脾氣：側著耳朵聽人說話，愛開玩笑，牽著艾文的手走路
+- 地圖：不用立牌，只在主線對話出現
+- 外觀：`a small blind medieval grandmother of seventy-four, grey hair in a small bun, eyes gently closed, head tilted to listen, dark green knitted scarf, dark grey long dress, holding a smooth wooden cane`
+
+### 書吏 `grain-scribe`
+〈七井礦場〉。衡塔派來秤糧的年輕人，每個月初十跟著糧車來。二十四歲，男，1.72 公尺。
+- 臉與髮：瘦臉，淺棕短髮梳得很整齊，看秤的時候瞇一隻眼
+- 衣著：衡塔的鐵灰短外套，袖口沾了墨
+- 隨身物：抱在胸前的木箱，裝單子和墨水
+- 姿態與脾氣：站得很直，很相信大人說的話；第一次發現秤不準，臉都白了
+- 地圖：不用立牌，只在主線對話出現
+- 外觀：`a thin neat young medieval scribe of twenty-four, short combed light brown hair, iron-grey short jacket with ink-stained cuffs, hugging a flat wooden document box to his chest, one eye squinted`
+
+### 運木頭的車伕 `wood-driver`
+〈七井礦場〉。替礦場運坑木的人，只在〈舊梁站起來走掉了〉出場。四十五歲，男，1.68 公尺。
+- 臉與髮：圓臉，晒紅的鼻子，頭頂禿了一塊
+- 衣著：灰綠短外套，領子上夾著一張摺好的紙
+- 隨身物：趕馬的短鞭子，裝錢的布袋
+- 姿態與脾氣：老實，一直鞠躬，很怕別人以為是他弄丟的
+- 地圖：不用立牌，只在主線對話出現
+- 外觀：`a round-faced honest medieval timber carter of forty-five, sunburnt nose, balding crown, grey-green short jacket with a folded paper pinned to the collar, clutching a small cloth money bag`
+
 ### 拉斯 `las`
 〈晚鐘號〉。燈船廚子。從海裡被救上來的人（Q4-3）。六十五歲，男，1.74 公尺。
 - 臉與髮：灰白的短鬍子，右邊眉毛有一道白疤，手很大
@@ -4290,16 +4410,6 @@
 - 關係：後來保管衡塔三把鑰匙中的一把
 - 立繪：neutral、sad
 - 外觀：`a tall thin village woman of fifty-five, long narrow face, greying brown hair tied back with a cloth strip, faded blue work dress, rolled sleeves, holding a neat square stack of folded empty sacks`
-
-### 喬安 `joanna`
-〈司庫的空椅子〉。衡塔的書吏，一個人管一座空塔十六年。五十八歲，女，1.60 公尺。
-- 臉與髮：方臉，嘴角有兩道笑紋，灰黑頭髮盤成很緊的髮髻，插一枝削尖的鉛筆
-- 衣著：深灰色長裙，白領子，兩隻袖子套著黑布袖套；左肩看起來比右肩高一點
-- 隨身物：摺成四方形的抹布；一疊裁得一樣大的紙
-- 姿態與脾氣：站得很直，說話慢，每件事都照指示做；一緊張就摺抹布
-- 地圖：正面立牌一張（先借用 `clerk`）
-- 立繪：neutral、smile、surprised
-- 外觀：`a tidy tower clerk woman of fifty-eight, square face with smile lines, grey-black hair in a very tight bun with a sharpened pencil through it, dark grey long dress, white collar, black cloth sleeve covers, one shoulder slightly higher than the other, holding a cleaning cloth folded into a neat square`
 
 ### 羅倫 `lorren`
 
@@ -4523,6 +4633,13 @@
 ## 國一主線的新人物（7 人）
 排幕表在 [`main-g7.md`](main-g7.md)。羅德、伊蓮、瑪芮、珂拉、爸爸、媽媽、露露前面已有設定，國一的地圖還缺他們的正面立牌，先借 `man`、`woman`、`girl`。
 
+### 戴帽子的人 `slip-hat`
+
+- 出場：封印書庫〈十七張天氣籤〉
+- 說明：帽簷壓得很低的旅人，說自己只是路過。鞋底印出來是圓圈。文字一直不說破他是誰，**不畫立繪**，地圖立牌只畫背影或側面。
+- 狀態：地圖立牌待畫
+- English: A tall traveller seen from behind, wide-brimmed hat pulled low, worn brown travelling cloak, sturdy patched boots. No face visible.
+
 ### 喝茶的人 `waiting-man`
 〈兩個人說得一樣〉起。白的中間擺一張矮桌喝茶，國一下才知道他是誰。看起來四十五歲，男，1.74 公尺。這一段和下面「等路的人」是同一個人，同一張圖。
 - 臉與髮：晒成淺褐色的長臉，眼角有笑紋，黑髮在腦後束成一小把，沒有白頭髮
@@ -4574,3 +4691,16 @@
 ### 小蘆（就是綁布條的女人）`ribbon-woman`
 設定圖用前面的「綁布條的女人」。國一寒假在灰渡碼頭出場，本名在那一幕由她自己念出來。四十三歲。
 - 地圖：正面立牌一張（先借用 `woman`）
+
+### 老亨 `old-heng`
+
+雷痕崖從前的守鈴人，年輕時從南邊的河上來，守了四十年的鈴。410 年把鈴抱回家，那年冬天過後又活了兩年，已經過世，只在舊事裡出場。七十歲上下，男，1.60 公尺。
+
+- 臉與髮：瘦小，臉晒得像皺皮的梨子，白頭髮剪得很短，兩隻耳朵特別大
+- 衣著：褪色的橘褐厚背心，打補丁的羊毛長褲，腰上掛著一塊擦鈴的布
+- 隨身物：一個銅鈴，比他的頭還大，兩隻手抱著
+- 姿態與脾氣：說話很慢，愛說笑，先替別人找臺階下；聽人說話時，耳朵會轉向有風的那一邊
+- 關係：教伊蓮和托維的父親聽鈴；葛妲的鄰居
+- 立繪：neutral（目前借用 `elder`）
+- 地圖：不在地圖上
+- 外觀：`a small thin medieval bell keeper man of seventy, sun-browned wrinkled face, very large ears, short white hair, faded orange-brown padded vest, patched wool trousers, a polishing cloth on his belt, hugging a big bronze bell in both arms, gentle teasing smile`

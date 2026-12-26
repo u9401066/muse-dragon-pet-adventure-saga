@@ -1,6 +1,6 @@
 /** 五年級國語的出題句型：字詞、成語、連接詞與推論、標點、修辭、事實與看法，以及讀規定與資料表 */
 import type { Draft, Make, Rng, Skill } from './mathgen-core.ts';
-import { BLANK, G, cut, glyph, hint, joiner, joins, opposite, quote, some, sound, typo, vanish } from './chinesegen-core.ts';
+import { BLANK, G, cut, glyph, idiom, joiner, lostJoiner, opposite, quote, some, sound, typo, vanish } from './chinesegen-core.ts';
 import { FACT5, IDIOM5, JOIN5, LIKE5, MARK5, PICK5, QUANT5, RHETORIC5, RULE5, SPLIT5, VANISH5 } from './chinesegen-lines.ts';
 import { GLYPH5, OPPOSITE5, SOUND5, TYPO5 } from './chinesegen-words.ts';
 
@@ -8,15 +8,7 @@ const [fill5, wrong5, right5, twin5] = glyph(GLYPH5), [read5, same5, odd5, pair5
 
 // ── 成語 ─────────────────────────────
 
-const idioms = IDIOM5.map((line) => { const [name, hole, mean, scene, no] = cut(line) as [string, string, string, string, string]; return { name, c: hole[0]!, slips: [...hole.slice(2)], mean, scene, no: no.split(',') }; });
-const meaning = new Map(idioms.map((x) => [x.name, x.mean]));
-const idiomChar: Make = (r) => { const x = r.of(idioms); return { q: `「${x.mean}」，可以用成語「${x.name.replace(x.c, BLANK)}」來說。括號裡是哪一個字？`, a: x.c, w: r.mix(x.slips), s: `成語寫作「${x.name}」，意思是${x.mean}。「${x.slips[0]}」和「${x.c}」容易混淆，不能互換。` }; };
-const idiomMean: Make = (r) => {
-  const x = r.of(idioms), ask = r.n(0, 1) === 0;
-  return ask ? { q: `哪一個成語的意思是「${x.mean}」？`, a: x.name, w: r.mix(x.no), s: `「${x.name}」的意思就是${x.mean}。「${x.no[0]}」是${meaning.get(x.no[0]!)}，意思不同。` }
-    : { q: `「${x.name}」是什麼意思？`, a: x.mean, w: r.mix(x.no).map((n) => meaning.get(n)!), s: `「${x.name}」是${x.mean}。「${meaning.get(x.no[0]!)}」說的是「${x.no[0]}」。` };
-};
-const idiomScene: Make = (r) => { const x = r.of(idioms); return { q: `${x.scene}。用哪一個成語形容這個情形最合適？`, a: x.name, w: r.mix(x.no), s: `「${x.name}」是${x.mean}，和這個情形相合。「${x.no[0]}」是${meaning.get(x.no[0]!)}，在這裡用不上。` }; };
+const [idiomChar, idiomMean, idiomScene] = idiom([IDIOM5]);
 
 // ── 條件句推論 ─────────────────────────────
 
@@ -142,16 +134,11 @@ const beyond: Make = (r) => {
 
 // ── 少了什麼 ─────────────────────────────
 
-const KINDS5 = { 標: '標點（像「，」「。」）', m: '量詞（像「頭」「輛」）', n: '否定的字（像「沒」「別」）', p: '表示位置的字（像「前」「後」）' };
-const same = joins(JOIN5);
-const lostJoin: Make = (r) => {
-  const a = r.of([...new Set(same.map((x) => x.a))]), [x, y] = some(r, same.filter((z) => z.a === a), 2) as [(typeof same)[number], (typeof same)[number]], open = (t: string) => t.replaceAll('_', BLANK);
-  const [one, two] = a.split('……') as [string, string];
-  return { q: `有一組連接詞從兩句話裡不見了：①${open(x.text)}②${open(y.text)}把哪一組補回空格，兩句都說得通？`, a, w: r.mix(x.w), s: `「${a}」表示${hint(a)}。補回來，第一句就是「${x.text.replace('_', one).replace('_', two)}」，前後的關係又清楚了。` };
-};
+export const KINDS5 = { 標: '標點（像「，」「。」）', m: '量詞（像「頭」「輛」）', n: '否定的字（像「沒」「別」）', p: '表示位置的字（像「前」「後」）' };
+const lostJoin = lostJoiner(JOIN5);
 /** 清單的頓號不見了：兩個可以拆開也可以合起來的詞，靠兩條線索決定怎麼斷 */
 const splits = SPLIT5.map(cut) as [string, string][];
-const lostList: Make = (r): Draft | null => {
+export const lostList: Make = (r): Draft | null => {
   const [x, y] = some(r, splits, 2) as [[string, string], [string, string]], plain = r.of(['蠟燭', '雞蛋', '繩子', '鹽巴', '雨傘']);
   if (new Set([...x, ...y]).size < 4) return null;
   const list = (p: boolean, q: boolean) => [...(p ? [x.join('')] : x), plain, ...(q ? [y.join('')] : y)], first = r.n(0, 1) === 0, a = first ? list(true, false) : list(false, true), whole = first ? x.join('') : y.join('');

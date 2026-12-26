@@ -207,17 +207,18 @@ test('同一個地方最多四條支線、一人一件事；出現過的不會�
 
 describe('smoke：任務指引', () => {
   const route = (grade: number) => [...zones].sort((a, b) => Number(!!b.home) - Number(!!a.home) || Math.abs(a.grade - grade) - Math.abs(b.grade - grade) || ['first', 'winter', 'second', 'summer'].indexOf(a.term) - ['first', 'winter', 'second', 'summer'].indexOf(b.term) || (a.seq ?? 0) - (b.seq ?? 0));
-  for (const [grade, first, last] of [[3, 'millstone', 'three-lamps-harbor'], [5, 'silent-granary', 'thunder-cliff']] as const)
+  for (const [grade, places] of [[3, ['millstone', 'three-lamps-harbor']], [5, ['north-store', 'silent-granary', 'thunder-cliff']]] as const)
     test(`${grade} 年級：每走完一幕都知道下一站，寒假走完就是第一部結尾`, () => {
       const p = defaultSave('測', grade).progress, stops: string[] = [];
-      for (let i = 0; i < 40 && !partsDone(route(grade), quests, p, grade).length; i++) {
+      for (let i = 0; i < 90 && !partsDone(route(grade), quests, p, grade).length; i++) {
         const z = nextStop(route(grade), quests, p, grade)!;
         expect(z?.id).toBeDefined();
         stops.push(z.id);
         p.story[p.story[z.story]?.ending ? actOf(quests, z.id, p)!.questId : z.story] = { beat: 9, at: null, ending: 'x', turns: [] };
       }
-      expect([...new Set(stops)]).toEqual(['everlight', first, last]);
-      expect(stops.length).toBe(1 + 5 + 5);
+      expect([...new Set(stops)]).toEqual(['everlight', ...places]);
+      // 幕數照劇本算，補新的幕不用回來改
+      expect(stops.length).toBe(1 + places.reduce((n, id) => n + 1 + quests.filter((q) => q.thread === 'main' && q.zone === id).length, 0));
     });
   test('春天的地方，第一部走完才進得去；已經走過的存檔照常', () => {
     const inn = zones.find((z) => z.id === 'crossroads-inn')!, p = defaultSave().progress;
@@ -250,7 +251,8 @@ describe('smoke：任務指引', () => {
     expect(next.id).toBe('crossroads-inn');
     // 春天的主線也走完，就是第二部結尾；只先走春天的，不會跳過第一部
     p.story[next.story] = { beat: 9, at: null, ending: 'x', turns: [] };
-    for (let i = 0; i < 4; i++) { expect(partsDone(route(3), quests, p, 3)).toHaveLength(1); p.story[actOf(quests, next.id, p)!.questId] = { beat: 9, at: null, ending: 'x', turns: [] }; }
+    const spring = quests.filter((q) => q.thread === 'main' && q.zone === next.id).length;
+    for (let i = 0; i < spring; i++) { expect(partsDone(route(3), quests, p, 3)).toHaveLength(1); p.story[actOf(quests, next.id, p)!.questId] = { beat: 9, at: null, ending: 'x', turns: [] }; }
     expect(partsDone(route(3), quests, p, 3).map((x) => x.id)).toEqual(['one', 'two']);
     // 夏天的路，看過第二部的結尾頁才開
     const tower = zones.find((z) => z.id === 'chime-watch')!;

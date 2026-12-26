@@ -66,7 +66,7 @@ export function grouping(words: readonly Word[]): Makes {
 // ── 拼字 ─────────────────────────────
 
 /** 有兩種通行拼法，或寫錯時剛好變成別的字，不考拼字 */
-export const SKIP = new Set(['foggy', 'shirt', 'donut', 'pajamas', 'scared', 'quiet', 'pizza', 'mosquito', 'yogurt', 'sea', 'letter']);
+export const SKIP = new Set(['foggy', 'shirt', 'donut', 'pajamas', 'scared', 'quiet', 'pizza', 'mosquito', 'yogurt', 'sea', 'letter', 'neighbor', 'apologize', 'gray']);
 const plain = (pool: readonly Word[], lo: number, hi: number): Word[] => pool.filter((w) => new RegExp(`^[a-z]{${lo},${hi}}$`).test(w.en) && !SKIP.has(w.en));
 const VOWELS = ['a', 'e', 'i', 'o', 'u'];
 const SWAP: [RegExp, string][] = [[/ph/, 'f'], [/ck/, 'k'], [/ch/, 'sh'], [/sh/, 'ch'], [/ee/, 'ea'], [/ea/, 'ee'], [/oo/, 'u'], [/ai/, 'ay'], [/ou/, 'ow'], [/ow/, 'ou'], [/er$/, 'ar'], [/or$/, 'er'], [/ar/, 'er'], [/le$/, 'el'], [/tion/, 'sion'], [/ie/, 'ei'], [/ey$/, 'y'], [/igh/, 'ig'], [/([bdfglmnprt])\1/, '$1'], [/^k(?=n)/, ''], [/wr/, 'r'], [/([^aeiou])e$/, '$1'], [/c(?=[aou])/, 'k'], [/ur/, 'er'], [/ir/, 'er']];

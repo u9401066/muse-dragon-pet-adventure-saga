@@ -8,13 +8,13 @@
   ],
   "grade": 5,
   "thread": "main",
-  "act": 3,
+  "act": 4,
   "status": "published",
   "zone": "sealed-library",
   "giver": "諾拉",
   "note": "大書記從來不會抄錯，十六年前那一夜卻漏了一個「不」字。諾拉想把當晚的信從頭重抄一遍，請你們陪她熬夜。",
   "needs": [
-    "done:m5-give-back-my-words"
+    "done:m5-three-spoons"
   ],
   "cast": {
     "woman": "貝絲",
@@ -196,6 +196,13 @@
       "speaker": "apprentice",
       "text": "我想了好多理由，可是每一個都是我自己猜的。猜的事，不可以寫進點書紙。",
       "en": "I have thought of many reasons, but they are all guesses. I cannot put guesses in my report.",
+      "next": "a03b"
+    },
+    "a03b": {
+      "type": "narration",
+      "text": "賽勒斯一早坐車到隔壁鎮核對藥方去了，要後天才回來。諾拉說，這樣剛好。她想先自己找出來，再去問他，免得他又拿出三個很好的理由。",
+      "en": "Cyrus went to the next town. He will come back in two days.",
+      "listen": "town",
       "next": "a04"
     },
     "a04": {
@@ -209,6 +216,8 @@
     "a05": {
       "type": "narration",
       "text": "磨墨的墨婆婆也坐在抄寫室裡。她說，十六年前的春天，書塔把好多書搬來這裡，抄寫廳的兩本小簿子也在裡面。「在『四百一十三年』那一架。」她說，「找最薄的那兩本。」",
+      "en": "\"The tower sent many books here that spring,\" says Granny Ink. \"Find the two thinnest ones.\"",
+      "listen": "thinnest",
       "next": "a06"
     },
     "a06": {
@@ -229,11 +238,15 @@
     "b01": {
       "type": "narration",
       "text": "兩本簿子夾在書架第二層。一本叫《抄寫廳值夜表》，記著每天晚上是誰在抄信。一本叫《蠟燭領用簿》，記著他們用了幾支蠟燭。",
+      "en": "One book shows who worked each night. The other book counts the candles.",
+      "listen": "counts",
       "next": "b02"
     },
     "b02": {
       "type": "narration",
       "text": "值夜表的書脊補過，底下多出一截灰線。幼龍用鼻子頂了頂，線就晃一晃。諾拉說，大概是書籤吧。她把兩本並排放在大書桌上，請你念。",
+      "en": "A gray thread comes out of the old book. \"Maybe it is a bookmark,\" says Nora.",
+      "listen": "thread",
       "next": "p01"
     },
     "p01": {
@@ -330,6 +343,7 @@
     "b03": {
       "type": "narration",
       "text": "你念一個數目，諾拉就記一個。原來有八個人，先少三個，再少兩個，又少一個，最後一夜只剩兩個。蠟燭燒了九支，信抄了三十六封。天亮又來了一封急信，是第三十七封。",
+      "en": "There were eight people at first. On the last night, there were only two.",
       "next": "b04"
     },
     "b04": {
@@ -343,6 +357,7 @@
     "b05": {
       "type": "narration",
       "text": "你們想起賽勒斯在院子裡講的故事：有一個抄寫的人，三天三夜沒有睡。諾拉大概也想到了。她抿緊嘴唇，還是一個字也沒有寫，因為這也只能算是猜的。",
+      "en": "You remember the story by the well. Nora does, too, but she does not write it down.",
       "next": "b06"
     },
     "b06": {
@@ -357,6 +372,8 @@
     "b07": {
       "type": "narration",
       "text": "在《百家書信帖》第四十四頁的頁尾！那是安瑟爺爺畫的。他這陣子天天都來看書，諾拉趕快把值夜表捧到他面前。老人看見那兩個並排的記號，好一會兒沒有說話。",
+      "en": "Ansel drew that leaf! He looks at the two small pictures and says nothing.",
+      "listen": "leaf",
       "next": "b08"
     },
     "b08": {
@@ -384,6 +401,8 @@
     "c01": {
       "type": "narration",
       "text": "書塔搬書來的那個春天，抄寫廳的桌子也一起上了車。安瑟在抄寫室裡走了一圈，把每張桌子都摸過去，搖搖頭：「都長得差不多，我認不出來了。」",
+      "en": "Ansel walks around and touches every desk. \"They all look the same,\" he says.",
+      "listen": "touches",
       "next": "c02"
     },
     "c02": {
@@ -396,11 +415,15 @@
     "c03": {
       "type": "narration",
       "text": "柏恩和奧提斯把兩張桌子靠在一起，九個圓全合起來了！「對，就是這兩張。」安瑟說，「一支蠟燭留一個圈，那一夜燒了九支。桌子靠得這麼近，我的手肘會碰到他的手肘。」",
+      "en": "They push two desks together. The nine circles fit! \"These are the ones,\" says Ansel.",
+      "listen": "circles",
       "next": "c04"
     },
     "c04": {
       "type": "narration",
       "text": "桌子一搬開，牆上露出一張發黃的紙。安瑟一看就笑了：「這個也帶來啦！」從前抄寫廳有八個人，一個人寫一種抄錯字的樣子，貼在牆上，給新來的學徒看。",
+      "en": "There is an old paper on the wall. It shows eight kinds of writing mistakes.",
+      "listen": "kinds",
       "next": "p02"
     },
     "p02": {
@@ -480,6 +503,7 @@
     "c05": {
       "type": "narration",
       "text": "諾拉看著第八格。八個人裡面，只有老師說從來沒有人漏字。教寫字的柏恩老師也看完了，他兩隻手背在後面，覺得那一夜為什麼漏字，他一說大家就會懂。",
+      "en": "Nora looks at number eight. It says that nobody ever misses a word.",
       "next": "c06"
     },
     "c06": {
@@ -533,6 +557,13 @@
       "speaker": "copyist",
       "text": "那我就說不出原因了。人很累，信很多，夜很長，這些事他從前也都遇過，並沒有抄錯。",
       "en": "Then I cannot explain it. He had many letters, long nights and tired days before, too.",
+      "next": "c07b"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "你忍不住說，只差一個字，抄的時候看仔細一點，不就好了嗎？安瑟笑了笑，沒有說話。諾拉轉過頭來，看了你好一會兒。",
+      "en": "\"Just look more carefully,\" you say. Nora turns and looks at you.",
+      "listen": "carefully",
       "next": "c08"
     },
     "c08": {
@@ -547,21 +578,29 @@
     "c09": {
       "type": "narration",
       "text": "「可以試，但是三夜不睡那一段，誰也不准學。」貝絲抱著一盒蠟燭站在門口說，「晚上要來的人，下午全都去睡飽。沒有睡的，不准進門。」幼龍第一個跑去睡了。",
+      "en": "\"You can try,\" says Bess. \"But first, everyone must sleep this afternoon.\"",
+      "listen": "afternoon",
       "next": "c10"
     },
     "c10": {
       "type": "narration",
       "text": "那一夜抄出去的三十六封信，書庫裡還留著底稿，可以照著再抄。第三十七封是什麼，貝絲說她來準備，誰也不准問。諾拉坐賽勒斯的位子，柏恩坐安瑟的位子，安瑟坐在後面看。",
+      "en": "They will copy the same thirty-six letters. Nora sits in Cyrus's old seat.",
+      "listen": "seat",
       "next": "c11"
     },
     "c11": {
       "type": "narration",
       "text": "芙莉從裝訂坊過來，端著一盒細沙。「墨乾得慢，要有人撒沙，字才不會糊掉。」她說。她很熟練地在桌邊站好，不擋光，也不擋手。安瑟抬頭看她，覺得有點眼熟。",
+      "en": "Flory brings a box of sand to dry the ink. Ansel thinks he knows her face.",
+      "listen": "sand",
       "next": "c12"
     },
     "c12": {
       "type": "narration",
       "text": "規矩照那時候的：抄完，把自己寫的數一遍，在末尾寫下字數，交出去。諾拉舉起手說：「我每一封都要先數原來的信有幾個字。多做一步，總不算犯規吧？」",
+      "en": "The rule is simple. Copy the letter, count the words, and hand it in.",
+      "listen": "rule",
       "next": "t01"
     },
     "t01": {
@@ -609,11 +648,22 @@
     "r01a": {
       "type": "narration",
       "text": "諾拉到窗邊趴著睡，貝絲幫她披了一條毯子。墨婆婆坐下來替她寫，寫得很慢，可是一筆也沒有抖。過了一支蠟燭，諾拉回來了，說她夢見了一個派。",
-      "next": "s01"
+      "en": "Nora sleeps by the window. Granny Ink writes for her, slowly and well.",
+      "listen": "slowly",
+      "next": "s00"
     },
     "r01b": {
       "type": "narration",
       "text": "貝絲先叫諾拉放下筆，甩甩手，喝一杯水。然後你一封一封念給她聽，念到喉嚨都沙啞了。諾拉肚子餓得咕嚕叫，說你念的每一封信，她都覺得聞到派的味道。",
+      "en": "Nora stops and drinks some water. You read to her until your throat hurts.",
+      "listen": "throat",
+      "next": "s00"
+    },
+    "s00": {
+      "type": "narration",
+      "text": "半夜最想睡的時候，你和蓓卡也拿廢紙跟著抄。你把同一行抄了兩遍。蓓卡把自己的名字寫進信裡。柏恩老師抄一張請帖，抄成「恭請蒞臨廁所」，看了半天，還說這張寫得很端正。",
+      "en": "Everyone is sleepy now. You copy the same line twice.",
+      "listen": "twice",
       "next": "s01"
     },
     "s01": {
@@ -626,6 +676,8 @@
     "s02": {
       "type": "narration",
       "text": "『後街：屋頂漏水，今晚沒地方睡。』這是第三十六封。諾拉先數原來的信，抄好，再數自己的。最後一筆剛寫完，蠟燭滅了，抄寫室裡一片黑。",
+      "en": "Nora finishes letter thirty-six. Then the last candle goes out.",
+      "listen": "finishes",
       "next": "s03"
     },
     "s03": {
@@ -638,6 +690,8 @@
     "s04": {
       "type": "narration",
       "text": "大家在黑暗裡坐著等天亮。窗子慢慢變成灰色，再變成藍色。諾拉打了一個呵欠，鼻尖上還有一滴墨。外面忽然有人跺腳：咚，咚，咚。跟當年那個傳令兵一樣！",
+      "en": "They wait in the dark. The window turns gray, then blue. Someone is outside!",
+      "listen": "dark",
       "next": "s05"
     },
     "s05": {
@@ -651,6 +705,7 @@
     "d01": {
       "type": "narration",
       "text": "天剛亮，站在大門前面跺腳的是漢娜，貝絲請她來扮送急信的人。她提著一個蓋了布的大籃子，裡面飄出洋蔥派的香味。她從圍裙口袋掏出一張摺好的紙。",
+      "en": "It is Hannah. She has a basket of onion pies and a small letter.",
       "next": "d02"
     },
     "d02": {
@@ -678,16 +733,22 @@
     "d05": {
       "type": "narration",
       "text": "你搖搖頭。三十六封，全是壞消息。漢娜看看抄寫室的窗子，把紙塞進你手裡，推了你一把。「那就快去。」她說。",
+      "en": "\"No, all bad news,\" you say. Hannah gives you the letter. \"Then hurry!\"",
+      "listen": "hurry",
       "next": "d06"
     },
     "d06": {
       "type": "narration",
       "text": "抄寫室門口，扮演值門學徒的蓓卡攔住你。她照規矩一個字一個字點過去，在簿子上寫：「天剛亮。入。急件一張，九字。」",
+      "en": "Becca stops you at the door. She counts the words. Nine.",
+      "listen": "nine",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
       "text": "諾拉在窗邊打開那張紙。院子裡，漢娜還在跺腳催她，派的香味也飄進來了。諾拉讀完，眼睛一下子亮了。從昨天天黑到現在，這是她第一次笑。",
+      "en": "Nora opens the letter. She smells the pies. She smiles for the first time.",
+      "listen": "smells",
       "next": "e02"
     },
     "e02": {
@@ -701,21 +762,25 @@
     "e02a": {
       "type": "narration",
       "text": "她休息過了，手已經不抖，寫得又快又穩。寫完，她把自己那一張數了一遍，在末尾寫下：「照信抄。八字。」再畫上一隻蝸牛，交給芙莉撒沙。",
+      "en": "She is not tired now. She writes fast and counts. \"Eight words,\" she writes.",
       "next": "e03"
     },
     "e02b": {
       "type": "narration",
       "text": "聽了那麼多壞消息，這一封她自己看，寫得又快又穩。寫完，她把自己那一張數了一遍，在末尾寫下：「照信抄。八字。」再畫上一隻蝸牛，交給芙莉撒沙。",
+      "en": "After so much bad news, she writes this one fast. \"Eight words,\" she writes.",
       "next": "e03"
     },
     "e03": {
       "type": "narration",
       "text": "「三十七封全抄完了！」諾拉伸了一個好大的懶腰，「一個字也沒有漏，我每一封都數了。」她回頭問貝絲：「那我們是不是只要坐著，等漢娜把派送過來？」",
+      "en": "\"All thirty-seven are done!\" says Nora. \"I did not miss one word.\"",
       "next": "e04"
     },
     "e04": {
       "type": "narration",
       "text": "芙莉把沙抖回盒子裡，看了一眼那張紙，又看一眼，臉色有點奇怪，可是沒有出聲。蓓卡踮起腳，把諾拉寫的字念出來：「今日送派請自己來。」",
+      "en": "Flory looks at the paper two times. Then Becca reads it out loud.",
       "next": "e05"
     },
     "e05": {
@@ -737,11 +802,13 @@
     "e07": {
       "type": "narration",
       "text": "諾拉把紙拿回來，念了一遍，又念一遍。「哪裡有錯？」她說，「我看不出來，每一個字都在啊。」她是真的看不出來。",
+      "en": "Nora reads it again and again. \"What is wrong? I can't see it.\"",
       "next": "e08"
     },
     "e08": {
       "type": "narration",
       "text": "希爾薇把漢娜原來那張紙放到旁邊：「今日不送派請自己來。」諾拉先數原來的，九個字。再數自己的，八個字。她從頭再點一次，點到「不」字，手指就停住了。",
+      "en": "Sylvie puts the first letter next to it. Nora counts nine. Then she counts eight.",
       "next": "e09"
     },
     "e09": {
@@ -751,6 +818,21 @@
       "text": "是我漏了「不」……。我一看見「送派」，就以為有人要送派來。我太想收到好消息了，連「不」字都沒看見。",
       "en": "I lost the \"not.\" I saw the word \"pie.\" I wanted it to be good news.",
       "listen": "wanted",
+      "next": "e09b"
+    },
+    "e09b": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "sad",
+      "text": "我沒有不小心。我真的沒有。",
+      "en": "I was careful. I really was.",
+      "next": "e09c"
+    },
+    "e09c": {
+      "type": "narration",
+      "text": "沒有人說她不小心。你想起自己昨天說過的那句話，耳朵熱了起來。你走過去，把她手上的筆接過來，放好。後來你再也沒有跟誰說過「看仔細就好了」。",
+      "en": "You remember your own words. You feel bad and take her pen.",
+      "listen": "remember",
       "next": "e10"
     },
     "e10": {
@@ -764,6 +846,8 @@
     "e11": {
       "type": "narration",
       "text": "嘩啦一聲，芙莉手上的沙盒掉在地上，細沙灑了一地。她沒有去撿，只是看著蓓卡，臉色發白。「妳剛才說什麼？」她問，「妳再說一次。」",
+      "en": "The sand box falls on the floor. \"Say that again,\" Flory says to Becca.",
+      "listen": "falls",
       "next": "e12"
     },
     "e12": {
@@ -791,6 +875,8 @@
     "e15": {
       "type": "narration",
       "text": "芙莉點點頭。她拿起桌角那本值夜表，摸到書脊底下那一截灰線。「這截線是我留的。」她說，「我把一張紙條縫在裡面，一直在等，看有沒有人想把它拆開。」",
+      "en": "\"I left this thread,\" says Flory. \"I hid a note inside and waited.\"",
+      "listen": "waited",
       "next": "e16"
     },
     "e16": {
@@ -803,11 +889,14 @@
     "e17": {
       "type": "narration",
       "text": "芙莉把值夜表抱在胸口，往裝訂坊走去，要拆開來給大家看。她走得很快，走到院子中間又慢下來，好讓後面的人跟上。",
+      "en": "Flory carries the old book across the yard. She walks slowly so you can follow.",
+      "listen": "follow",
       "next": "f01"
     },
     "f01": {
       "type": "narration",
       "text": "到了裝訂坊，奧提斯遞上拆書用的骨刀，芙莉搖搖頭。她捏住那截線，輕輕一拉，整排線就從頭到尾滑了出來。十六年前，她就故意縫成一拉就開的。",
+      "en": "Flory pulls the thread, and the whole book opens. She made it that way.",
       "next": "f02"
     },
     "f02": {
@@ -827,6 +916,7 @@
     "f04": {
       "type": "narration",
       "text": "書脊裡夾著三張紙，摺得比手指還窄。芙莉把它們攤平，自己退後一步。「請你來念。」她對你說，「我知道上面寫什麼，可是我想聽別人念一次。」",
+      "en": "There are three small papers inside. \"Please read them to me,\" says Flory.",
       "next": "p03"
     },
     "p03": {
@@ -906,7 +996,7 @@
     "t02": {
       "type": "tale",
       "title": "芙莉說起那天早上",
-      "text": "「那天早上，我去追過那道命令。」芙莉說，「我追到了書塔門口。」\n\n她把那張回條翻到背面，又翻回來。背面什麼也沒有。\n\n「紙送出去以後，我越想越怪，就跑到門口。馬已經走遠了，只聽得見一點點蹄聲。我懷裡還抱著沙盒。我站在那裡想，要追嗎？我跑得過馬嗎？就算追上了，我要說什麼？說一個撒沙的學徒，看不懂大書記的字？」\n\n「所以妳寫了紙條。」諾拉說。\n\n「寫了三遍。第一遍寫得太兇，第二遍寫得太怕。」\n\n中午，回條就來了。她說她看完，其實鬆了一口氣。大書記不會錯，那就好，橋一定沒事。她抱著沙盒回去做事，下午還多吃了半個麵包。\n\n「可是夜裡躺下來，我又想起那兩句話，還是覺得不對。」\n\n安瑟坐在等著補背的書旁邊，兩隻手握在一起，還是抖。\n\n「那天早上，」他終於開口，「我就趴在旁邊。妳怎麼沒有叫我？」\n\n「我叫了。」芙莉說，「您說，再睡一會兒。」\n\n老人張開嘴，又闔上。那時候只要他醒過來，看一眼原信，就會發現少了一個字。屋裡沒有人說話，只有窗外一隻鳥叫個不停，一點也不會看場合。\n\n「那座橋，」幼龍問，「是哪一座？」\n\n芙莉看看安瑟，安瑟也看看她。兩個人都搖頭。他們記得沙，記得蠟燭，記得馬噴出來的白氣，可是那個名字，一個字也想不起來。\n\n「從那以後，我就不想學抄字了。」芙莉說，「我改學補紙。補紙好，哪裡破，補哪裡，不用看懂上面寫什麼。」她低頭看著自己的手指，「可是每一本送來的書，我還是會念。念完了，再裝作沒有念。」\n\n諾拉走過去，把自己剛才抄的那一張，放在紙條旁邊。今日送派請自己來。八字。一隻蝸牛。\n\n「我也說，每一個字都在。」她說，「我數了，還伸懶腰。要是那時候只有妳看出來，妳跑來問我，」她吸了一口氣，「我大概也會說，沒有錯。」\n\n「那現在呢？」幼龍問。\n\n「現在，我想請她坐在我旁邊。」\n\n芙莉說她要找針，把臉轉開，偷偷擦了擦眼睛。針明明就別在她自己的袖子上。",
+      "text": "「那天早上，我去追過那道命令。」芙莉說，「我追到了書塔門口。」\n\n她把那張回條翻到背面，又翻回來。背面什麼也沒有。\n\n「紙送出去以後，我越想越怪，就跑到門口。馬已經走遠了，只聽得見一點點蹄聲。我懷裡還抱著沙盒。我站在那裡想，要追嗎？我跑得過馬嗎？就算追上了，我要說什麼？說一個撒沙的學徒，看不懂大書記的字？」\n\n「所以妳寫了紙條。」諾拉說。\n\n「寫了三遍。第一遍寫得太兇，第二遍寫得太怕。」\n\n中午，回條就來了。她說她看完，其實鬆了一口氣。大書記不會錯，那就好，橋一定沒事。她抱著沙盒回去做事，下午還多吃了半個麵包。\n\n「可是夜裡躺下來，我又想起那兩句話，還是覺得不對。」\n\n「那妳有沒有去問？」蓓卡說。\n\n「我起來了，鞋子也沒有穿，走到值夜房門口。」芙莉舉起右手，彎著手指，停在半空中，好像那道門就在她前面，「門縫底下有光，裡面有人在說話。一個說，今天又病了兩個。另一個說，大書記總算睡著了，誰都不要去吵他。」\n\n她的手還舉著。\n\n「我想，我要是敲了，他們就得去叫他起來。他三天沒有睡了。要是他起來一看，是我看錯了呢？」她說，「地板好冰。我在那裡站到兩隻腳都沒有感覺，後來聽見有人咳嗽，就跑回去了。跑得很快，好像做了什麼壞事。」\n\n她把手放下來，塞進袖子裡。\n\n「我到現在還會夢見那道門。在夢裡，我也沒有敲。」\n\n安瑟坐在等著補背的書旁邊，兩隻手握在一起，還是抖。\n\n「那天早上，」他終於開口，「我就趴在旁邊。妳怎麼沒有叫我？」\n\n「我叫了。」芙莉說，「您說，再睡一會兒。」\n\n老人張開嘴，又闔上。那時候只要他醒過來，看一眼原信，就會發現少了一個字。屋裡沒有人說話，只有窗外一隻鳥叫個不停，一點也不會看場合。\n\n「那座橋，」幼龍問，「是哪一座？」\n\n芙莉看看安瑟，安瑟也看看她。兩個人都搖頭。他們記得沙，記得蠟燭，記得馬噴出來的白氣，可是那個名字，一個字也想不起來。\n\n「從那以後，我就不想學抄字了。」芙莉說，「我改學補紙。補紙好，哪裡破，補哪裡，不用看懂上面寫什麼。」她低頭看著自己的手指，「可是每一本送來的書，我還是會念。念完了，再裝作沒有念。」\n\n諾拉走過去，把自己剛才抄的那一張，放在紙條旁邊。今日送派請自己來。八字。一隻蝸牛。\n\n「我也說，每一個字都在。」她說，「我數了，還伸懶腰。要是那時候只有妳看出來，妳跑來問我，」她吸了一口氣，「我大概也會說，沒有錯。」\n\n「那現在呢？」幼龍問。\n\n「現在，我想請她坐在我旁邊。」\n\n芙莉說她要找針，把臉轉開，偷偷擦了擦眼睛。針明明就別在她自己的袖子上。",
       "glossary": [
         {
           "word": "補背",
@@ -917,6 +1007,35 @@
           "meaning": "看看當時的情況適不適合"
         }
       ],
+      "next": "q01"
+    },
+    "q01": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "芙莉姊姊，那妳後來，有沒有再說一次？",
+      "en": "Did you say it again later?",
+      "next": "q02"
+    },
+    "q02": {
+      "type": "line",
+      "speaker": "flory",
+      "text": "沒有。回條都寫了，那是書塔的事，輪不到我。",
+      "en": "No. The note said no. It was not my job.",
+      "next": "q03"
+    },
+    "q03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "要是那一天，有人回妳別的話呢？",
+      "en": "What if someone gave you a different answer?",
+      "listen": "different",
+      "next": "q04"
+    },
+    "q04": {
+      "type": "narration",
+      "text": "芙莉拿著針，想了很久，線一直沒有穿過去。「只要有人說一句，『我再去看一眼』，」她說，「我就會再說一次。說三次也可以。」你想起在穀窖的時候，自己頭痛了一整個晚上，也沒有告訴任何人。",
+      "en": "\"Then I would say it again,\" says Flory. \"Three times, if they listen.\"",
+      "listen": "listen",
       "next": "o01"
     },
     "o01": {
@@ -936,6 +1055,8 @@
     "g01": {
       "type": "narration",
       "text": "三張舊紙和拆開的值夜表，並排放在木板上。奧提斯問芙莉，要不要照原樣縫回去？芙莉搖搖頭，藏了十六年，夠久了。她看看諾拉，又看看你。",
+      "en": "The three papers are on the table. Flory will not hide them again.",
+      "listen": "hide",
       "next": "ch02"
     },
     "ch02": {
@@ -967,11 +1088,13 @@
     "g02a": {
       "type": "narration",
       "text": "芙莉自己把紙條放在大書桌上，就在急信和行軍令的字中間，又在旁邊立了一張小卡片：「芙莉。十五歲。」第一個進來的村民三張都讀了，在她那一張前面站得最久。",
+      "en": "Flory puts her note on the big desk. Her card says, \"Flory, fifteen years old.\"",
       "next": "j01"
     },
     "g02b": {
       "type": "narration",
       "text": "芙莉坐下來，寫得很快：「回條收到。原來的信是九個字，已經有人看過了。學徒看得懂。芙莉。十六年後的春天。」她把這一張釘在舊回條旁邊，字寫得比那張還大。",
+      "en": "Flory writes a new answer. \"Someone has read it now. The student was right.\"",
       "next": "j01"
     },
     "j01": {
@@ -984,11 +1107,14 @@
     "j02": {
       "type": "narration",
       "text": "吃完派，諾拉洗了手，回到牆上那張發黃的紙前面。第八種「漏字」那一格，還寫著「留待後補」。她拿起筆，把這一夜學到的事補上去，寫完，先請蓓卡來念。",
+      "en": "After the pies, Nora goes back to the old paper. She fills in number eight.",
       "next": "j03"
     },
     "j03": {
       "type": "narration",
       "text": "蓓卡念道：「漏掉的字，紙上不會留空格，所以抄的人自己看不出來。先數原來的，再數自己的。最後，請旁邊的人念一遍，年紀最小的那一個也可以。」後面畫著一隻蝸牛。",
+      "en": "\"You can't see a missing word,\" reads Becca. \"So ask someone else to read it.\"",
+      "listen": "missing",
       "next": "j04"
     },
     "j04": {
@@ -1001,7 +1127,8 @@
     },
     "j05": {
       "type": "narration",
-      "text": "那天晚上，大家都補覺去了。諾拉還坐在併起來的兩張桌子旁邊，看著當年那張回條：「大書記不會錯。學徒專心撒沙。」她有一件事想不通。",
+      "text": "「好了，歇睏。」安瑟拍拍手，叫大家都回去睡覺。諾拉還坐在併起來的兩張桌子旁邊，看著當年那張回條：「大書記不會錯。學徒專心撒沙。」她有一件事想不通。",
+      "en": "Ansel tells everyone to go to bed. But Nora still has one question.",
       "next": "k01"
     },
     "k01": {
@@ -1023,8 +1150,8 @@
     "k03": {
       "type": "line",
       "speaker": "apprentice",
-      "text": "要。用猜的不算。等他再來書庫，我要自己問他。",
-      "en": "A guess is not enough. When he comes again, I will ask him myself.",
+      "text": "要。用猜的不算。等他明天回來，我自己問他。",
+      "en": "A guess is not enough. When he comes back tomorrow, I will ask him myself.",
       "next": "k04"
     },
     "k04": {
@@ -1037,6 +1164,14 @@
     "k05": {
       "type": "narration",
       "text": "諾拉摸了摸桌上的九個蠟圈。「那我就請他坐下來，坐他從前的位子。」她說，「他一抬頭，就會看見牆上第八格，看見我也漏過一個『不』。」",
+      "en": "\"I will ask him to sit in his old seat,\" says Nora. \"Then he will see number eight.\"",
+      "next": "k05b"
+    },
+    "k05b": {
+      "type": "narration",
+      "text": "第二天，奧提斯替那張舊回條做了一個木框，掛在大廳的牆上。芙莉在框底下寫了一行：「看見了，請再說一次。」第一個照做的是漢娜，她進來說，門口那塊派牌子又寫錯了。貝絲真的跑去改。",
+      "en": "They hang the old reply on the wall. \"Say it again,\" Flory writes below.",
+      "listen": "wall",
       "next": "k06"
     },
     "k06": {

@@ -8,13 +8,13 @@
   ],
   "grade": 3,
   "thread": "main",
-  "act": 5,
+  "act": 8,
   "status": "published",
   "zone": "crossroads-inn",
-  "giver": "林妮",
-  "note": "大書記寫信來，請旅店先取下第六支路標，因為那條路還沒有人查清楚。林妮把信送到了，哈洛想找大家一起商量。",
+  "giver": "哈洛",
+  "note": "雨停了。大書記請旅店取下第六支路標，大家卻捨不得。哈洛要全店的人一起開會，一人一顆豆子，決定牌子留不留。",
   "needs": [
-    "done:m3-eighteen-letters"
+    "done:m3-sign-gone"
   ],
   "cast": {
     "harold": "哈洛",
@@ -23,20 +23,21 @@
     "girl": "潔米",
     "old-courier": "老信使",
     "apprentice": "林妮",
-    "man": "伯蘭"
+    "man": "伯蘭",
+    "ruben": "盧登"
   },
   "beats": [
     {
       "object": "m3sign-linnie",
       "at": "a01",
       "until": "b01",
-      "objective": "旅店裡來了一個沒見過的人，正在改菜單上的字，去看看她是誰"
+      "objective": "今天晚上要開會。林妮一早就站在菜單板前面，不知道在寫什麼，去看一看"
     },
     {
       "object": "harold",
       "at": "b01",
       "until": "c01",
-      "objective": "林妮帶來大書記的信，陪她交給老闆哈洛"
+      "objective": "投票以前，哈洛想請你把大書記的信從頭念一次。到櫃檯去找他"
     },
     {
       "object": "post",
@@ -82,7 +83,7 @@
       "when": "before",
       "talk": [
         "你們門口的「請進」寫得很好，兩個字都沒有錯。",
-        "我不是愛挑錯。只是白天看見錯字沒有改，晚上我就睡不著。"
+        "今天晚上我要上去說話。我練習了三次，三次都說太快。"
       ]
     }
   ],
@@ -134,21 +135,22 @@
       "object": "hall-counter",
       "talk": [
         "櫃檯後面擺著一白一黑兩個碗。哈洛說，下次有事要大家決定，再拿出來。",
-        "投票用的豆子收在抽屜裡，一共十三顆。旁邊留了一張紙條，是寫給幼龍看的：「不是點心。」"
+        "投票用的豆子收在抽屜裡，一共十三顆。旁邊留了一張紙條，是寫給幼龍看的：「不是點心。」",
+        "櫃檯旁邊的牆上釘著一塊大木板，誰走過哪一條路，回來就寫一行。今天最新的一行是：「往北，風很大，帽子要綁好。」"
       ]
     }
   ],
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "半個月後，又下雨了。這天你們走進旅店的大廳，看見菜單板前面站著一個沒見過的年輕人。她背著一捲羊皮紙，腰上掛著五瓶墨水，走一步，叮叮叮叮叮，響五聲。",
-      "en": "Half a month goes by. It rains again. A young woman looks at the inn's menu. She has five ink bottles. They ring when she walks.",
+      "text": "五月十二日，雨停了一個晚上，早上又飄起毛毛雨。今天晚上旅店要開會。你們走進大廳，看見林妮站在菜單板前面，走一步，叮叮叮叮叮，響五聲。",
+      "en": "It is the twelfth of May. There is a big meeting at the inn tonight. Linnie looks at the menu. Her five ink bottles ring when she walks.",
       "next": "a02"
     },
     "a02": {
       "type": "narration",
-      "text": "菜單上寫著：「今日，閒湯一碗。」原來佩拉把「鹹」寫錯了。年輕人拿出炭筆，把「閒」字圈起來，在旁邊寫了一個「鹹」。佩拉握著湯勺走出廚房，看看她，再看看菜單。",
-      "en": "The menu says, \"Today: one bowl of sleepy soup.\" The young woman takes out a pencil. She writes a new word. \"Salty.\" Pella comes out with her big spoon.",
+      "text": "菜單上寫著：「今日，閒湯一碗。」原來佩拉把「鹹」寫錯了。林妮拿出炭筆，把「閒」字圈起來，在旁邊寫了一個「鹹」。佩拉握著湯勺走出廚房，看看她，再看看菜單。",
+      "en": "The menu says, \"Today: one bowl of sleepy soup.\" Linnie takes out a pencil. She writes a new word. \"Salty.\" Pella comes out with her big spoon.",
       "next": "a03"
     },
     "a03": {
@@ -163,8 +165,8 @@
     "a04": {
       "type": "line",
       "speaker": "apprentice",
-      "text": "對不起，我一看見錯字，就忍不住想改。我叫林妮，今年十九歲，是書塔的抄寫士。書塔就是幫全王國抄書、核對字的地方。",
-      "en": "I am sorry. I see a wrong word. I must fix it! I am Linnie. I write books at the Book Tower.",
+      "text": "對不起，我一看見錯字，就忍不住想改。我每天吃飯都坐在這塊牌子對面，已經忍了四天了！",
+      "en": "I am sorry. When I see a wrong word, I have to fix it. I looked at this menu for four days!",
       "next": "a05"
     },
     "a05": {
@@ -176,9 +178,8 @@
     "a06": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你為什麼要帶五瓶墨水？",
+      "text": "我一直忘了問，妳為什麼要帶五瓶墨水？",
       "en": "Why do you have five bottles of ink?",
-      "listen": "bottles",
       "next": "a07"
     },
     "a07": {
@@ -198,7 +199,7 @@
     },
     "a09a": {
       "type": "narration",
-      "text": "她從布包裡拿出一張卡片，說是路上有人託她帶來的。你念給大家聽：「那五封信是我寫的，請繼續幫我留著。要是他來了，請告訴他，我的新牙都長好了。」字還是有一點歪。",
+      "text": "她從布包裡拿出一張卡片，是路上有人託她帶來的，前幾天溼透了，今天才烤乾。你念給大家聽：「那五封信是我寫的，請繼續幫我留著。請告訴他，我的新牙都長好了。」",
       "en": "She gives you a card. Someone on the road gave it to her. \"I wrote those five letters. Please keep them for me. My new teeth are all here now.\"",
       "next": "a10a"
     },
@@ -226,7 +227,7 @@
     },
     "a10c": {
       "type": "narration",
-      "text": "林妮笑了。她一轉頭，看見櫃檯後面的信架，上面擺著那十八封沒有人來拿的信。她走過去，把十八塊小木牌從頭讀到尾，又從尾讀到頭。",
+      "text": "林妮笑了。她走到櫃檯後面的信架前面，上面擺著那十八封沒有人來拿的信。這幾天，她每天都把十八塊小木牌從頭讀到尾，又從尾讀到頭。",
       "en": "Linnie laughs. But she looks at the letters behind the desk. She reads the eighteen signs. She reads them all again, from the end.",
       "next": "a10d"
     },
@@ -253,29 +254,27 @@
     "a11": {
       "type": "line",
       "speaker": "apprentice",
-      "text": "啊，差點忘了，我是來送信的！這是大書記親手寫的信，要當面交給老闆哈洛先生。",
-      "en": "I am here with a letter. The Head Writer wrote it. I must put it in Harold's hands.",
+      "text": "路名表的事，我昨天晚上寫了三遍，還沒有寫好。今天開會的時候，我一定會自己說出來。你們先不要幫我說喔。",
+      "en": "You know about number five. I will tell everyone tonight. I want to say it by myself. Please wait for me.",
       "next": "b01"
     },
     "b01": {
       "type": "narration",
-      "text": "聽到「大書記」三個字，大廳安靜下來。他是書塔裡最大的官，全王國的孩子學寫字，用的都是他寫的字帖。哈洛把手擦乾淨，用兩隻手接過信。佩拉站得筆直，連湯勺也放下了。",
-      "en": "The big room is quiet. Harold cleans his hands. He takes the letter with two hands. There is a feather on the red seal. Pella stands up very straight.",
-      "listen": "feather",
+      "text": "哈洛從抽屜裡拿出大書記的信，用兩隻手捧著。「晚上要投票，每個人都要知道信上寫了什麼，不可以只聽我說。」佩拉叫大家都過來，連湯勺也放下了。",
+      "en": "Harold takes out the letter. He holds it with two hands. \"We vote tonight,\" he says. \"Everyone must know the words in this letter.\" Pella calls all the guests.",
       "next": "b02"
     },
     "b02": {
       "type": "line",
       "speaker": "harold",
-      "expr": "surprised",
-      "text": "真的是賽勒斯大人的字！我小時候學寫字，天天照著他的字帖描。你念給我聽，我想好好聽。",
-      "en": "Lord Cyrus wrote this! I learned to write from his book. I was a little boy. Please read it to me. I want to listen well.",
+      "text": "那天我念到一半就生氣了，後面都念得很快。請你從頭再念一次，一個字也不要漏。我想好好聽。",
+      "en": "Last time, I was angry, and I read too fast. Please read it again, from the top. I want to listen well.",
       "next": "p01"
     },
     "p01": {
       "type": "passage",
       "title": "大書記的信",
-      "text": "岔路旅店哈洛老闆：\n\n貴店的路標，我聽往來的旅人稱讚過。字寫得端正，釘得牢固，迷路的人遠遠看見，心就定了下來。守著一個路口三十年，並不容易，我先向您道謝。\n\n聽說今年春天，貴店又立起了第六支路標，上面還沒有字，底下掛著一塊小牌，請人先進門來問。您怕別人走錯路，想得這樣周到，我很佩服。\n\n不過，路標上的字，有人會照著走，也有人會照著抄。走錯一步，還可以回頭；抄錯一個字，就不知道會傳到哪裡去了。所以書塔一向的規矩，是先核對，再立牌。\n\n那一支既然還沒有核對過，能不能請您先取下來，好好收著？等書塔查明白了，我再寫信告訴您。\n\n隨信附上王國路名表一張，每一條都是書塔核對過的，請您放心使用。\n\n天雨路滑，請多保重。\n\n書塔大書記　賽勒斯",
+      "text": "岔路旅店哈洛老闆：\n\n貴店的路標，我聽往來的旅人稱讚過。字寫得端正，釘得牢固，迷路的人遠遠看見，心就定了下來。守著一個路口三十年，並不容易，我先向您道謝。\n\n聽說今年春天，貴店又立起了第六支路標，上面還沒有字，旁邊另外寫了一行，請人先進門來問。您怕別人走錯路，想得這樣周到，我很佩服。\n\n不過，路標上的字，有人會照著走，也有人會照著抄。走錯一步，還可以回頭；抄錯一個字，就不知道會傳到哪裡去了。所以書塔一向的規矩，是先核對，再立牌。\n\n那一支既然還沒有核對過，能不能請您先取下來，好好收著？等書塔查明白了，我再寫信告訴您。\n\n隨信附上王國路名表一張，每一條都是書塔核對過的，請您放心使用。\n\n天雨路滑，請多保重。\n\n書塔大書記　賽勒斯",
       "glossary": [
         {
           "word": "貴店",
@@ -364,8 +363,8 @@
     "b05": {
       "type": "line",
       "speaker": "harold",
-      "text": "萬一有人照著牌子走，在那條路上走丟了呢？盧登就差一點走不回來。",
-      "en": "What if someone follows the sign? What if they get lost?",
+      "text": "萬一有人照著牌子走，在那條路上走丟了呢？盧登差一點走不回來。還有一位客人，到今天都沒有回來。",
+      "en": "What if someone follows the sign? What if they get lost? One guest is still not back.",
       "next": "b06"
     },
     "b06": {
@@ -377,8 +376,8 @@
     },
     "b07": {
       "type": "narration",
-      "text": "兩個人說不過對方，一起轉過頭，看著林妮。林妮嚇得往後退了一步，五瓶墨水一起響。「我只是來送信的。」她說。說完，又小聲補了一句：「不過，我也覺得應該取下來。」",
-      "en": "They both look at Linnie. She steps back. The five bottles ring. \"I only bring the letter,\" she says. \"But I think it should come down.\"",
+      "text": "兩個人說不過對方，一起轉過頭，看著林妮。林妮往後退了一步，五瓶墨水一起響。「沒有核對過的，應該先取下來。」她說，「可是……」她看了你一眼，沒有說完。",
+      "en": "They both look at Linnie. She steps back. The five bottles ring. \"First check it, then put it up,\" she says. \"But...\" She looks at you. She does not say more.",
       "next": "b08"
     },
     "b08": {
@@ -533,21 +532,21 @@
     "c04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "我來數一數號碼。一，二，三，四，六。……咦，是不是我數太快，漏掉了？",
+      "text": "我來數一數號碼。一，二，三，四，六。……跟上次一樣，還是沒有五。會不會是我又數太快？",
       "en": "Let me count the numbers. One, two, three, four, six. Did I count too fast?",
       "next": "c05"
     },
     "c05": {
       "type": "narration",
-      "text": "牠從頭又數了一次，這次數得很慢。一，二，三，四，六。你也數了一次，真的沒有五。第四號的底下就是第六號，中間沒有塗掉的字，也沒有空一行。",
-      "en": "The dragon counts again, very slowly. One, two, three, four, six. You count, too. Four and six are close together. There is no space between them.",
+      "text": "牠從頭又數了一次，這次數得很慢。你也數了一次，第五號沒有自己跑回來。第四號的底下就是第六號，中間沒有塗掉的字，也沒有空一行。",
+      "en": "The dragon counts again, very slowly. You count, too. Number five is still not there. There is no space between four and six.",
       "next": "c06"
     },
     "c06": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "表上的規矩說，路要是不走了，號碼還是會留著，後面加一個「廢」字。可是第五號連號碼都沒有。",
-      "en": "Sometimes a road closes. Its number still stays on the list. But this number is not here at all.",
+      "text": "林妮說得沒錯，路要是不走了，號碼也該留著，後面加一個「廢」字。可是第五號連號碼都沒有。",
+      "en": "Linnie is right. When a road closes, its number stays on the list. But number five is not here at all.",
       "next": "c07"
     },
     "c07": {
@@ -618,14 +617,14 @@
     },
     "c14": {
       "type": "narration",
-      "text": "你在手札上寫下那六個人，又在底下寫：「表上沒有第五號。」希爾薇幫你把手札合上。「晚上開會，先聽別人怎麼說。輪到你，再把這些告訴大家。」",
-      "en": "You write about the six people. Then you write, \"No number five on the list.\" Sylvie closes your book. \"Listen first. Then show them.\"",
+      "text": "你在手札上寫下那六個人。希爾薇幫你把手札合上，說：「第五號的事，讓林妮自己說。晚上開會，先聽別人怎麼說，輪到你，再把這六個人告訴大家。」",
+      "en": "You write about the six people. Sylvie closes your book. \"Linnie will talk about number five. Listen first. Then tell them about the six people.\"",
       "next": "d01"
     },
     "d01": {
       "type": "tale",
       "title": "大家用豆子投票",
-      "text": "那天晚上，大家都到大廳來開會。外面雨很大，說話要靠近一點才聽得見。\n\n多恩從四號房走下來，頭髮還是溼的。羅文站在門口擦靴子，擦了好半天，因為他有一點緊張。賣鴨蛋的老婆婆把籃子抱在腿上，怕別人碰壞她的蛋。牧羊人伯蘭帶著一隻小羊，因為那一隻怕打雷。\n\n灰馬也把頭伸進窗子。潔米說，牠只是來看看，不投票。\n\n哈洛在大廳正中間放了一張矮板凳。\n\n「規矩有三條。」他說，「想說話的，站上板凳。一次一個人。別人還沒說完，不可以插嘴。」\n\n「打噴嚏算不算插嘴？」幼龍問。\n\n「不算。」\n\n投票用的是豆子。櫃檯上擺著兩個碗，想把路標留著的，就放白碗；想取下來的，就放黑碗。潔米捧著一盤豆子，一個人發一顆，要等大家都說完了再放。發到最後，盤子裡還剩一顆。她停下來，抬頭看哈洛。\n\n哈洛點了點頭。\n\n那一顆是她的。她把豆子緊緊握在手心裡。\n\n幼龍聞了聞自己的豆子，一口吃掉了。\n\n「……我以為是點心。」牠說。",
+      "text": "那天晚上，大家都到大廳來開會。早上雨小了，急著趕路的客人走了一大半。沒想到天一黑，外面又下起大雨，說話要靠近一點才聽得見。\n\n多恩從四號房走下來，頭髮還是溼的。羅文站在門口擦靴子，擦了好半天，因為他有一點緊張。賣鴨蛋的老婆婆把籃子抱在腿上，怕別人碰壞她的蛋。牧羊人伯蘭帶著一隻小羊，因為那一隻怕打雷。盧登坐在離門最遠的地方，懷裡緊緊抱著他的鍋蓋。\n\n灰馬也把頭伸進窗子。潔米說，牠只是來看看，不投票。\n\n哈洛在大廳正中間放了一張矮板凳。\n\n「規矩有三條。」他說，「想說話的，站上板凳。一次一個人。別人還沒說完，不可以插嘴。」\n\n潔米先站上去試了試。她轉過頭，發現自己剛好跟哈洛一樣高。\n\n「打噴嚏算不算插嘴？」幼龍問。\n\n「不算。」\n\n投票用的是豆子。櫃檯上擺著兩個碗，想把路標留著的，就放白碗；想取下來的，就放黑碗。哈洛說他是老闆，怕大家看他放哪一碗就跟著放，所以他不投，只管數。\n\n潔米捧著一盤豆子，一個人發一顆，要等大家都說完了再放。發到最後，盤子裡還剩一顆。她停下來，抬頭看哈洛。\n\n哈洛點了點頭。\n\n那一顆是她的。她把豆子緊緊握在手心裡。\n\n幼龍聞了聞自己的豆子，一口吃掉了。\n\n「……我以為是點心。」牠說。",
       "glossary": [
         {
           "word": "投票",
@@ -710,7 +709,14 @@
     "d04a": {
       "type": "narration",
       "text": "羅文也站上板凳。他張開嘴，臉先紅了，耳朵也跟著紅。他想了好久，最後說：「我……要留著。」說完就趕快下來了。大家都幫他拍手。",
-      "en": "Rowan stands up on the small chair. His face is red. \"I say... keep it.\" He gets down very fast.",
+      "en": "Rowan stands up on the chair, too. His face is red. His ears are red. \"I... want to keep it,\" he says. He gets down very fast. Everyone claps.",
+      "next": "d04b"
+    },
+    "d04b": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "我要拿下來！我走進去過，在那裡面，連自己叫什麼都會忘記。我不要別人跟我一樣。",
+      "en": "Take it down! I was on that road. I forgot my name in there. I do not want that for anyone.",
       "next": "d05"
     },
     "d05": {
@@ -729,14 +735,14 @@
     },
     "d07": {
       "type": "narration",
-      "text": "沒有放的那一顆，在你手裡。輪到你說話了。你站上板凳，先說了下午看到的那六個人，再把路名表攤開來。你想問林妮，為什麼表上沒有第五號。",
-      "en": "That last bean is in your hand. You stand on the small chair. You talk about the six people. Then you show the list. You ask Linnie about it.",
+      "text": "沒有放的那一顆，在你手裡。輪到你說話了。你站上板凳，先說了下午看到的那六個人，再把路名表攤開來。你沒有往下說，只看著林妮。林妮深吸一口氣，站了起來。",
+      "en": "That last bean is in your hand. You stand on the small chair. You talk about the six people. Then you show the list. You look at Linnie. She stands up.",
       "next": "tm1"
     },
     "tm1": {
       "type": "testify",
       "speaker": "apprentice",
-      "prompt": "林妮站起來，替路名表說話。聽她說完，找出和表上對不起來的那一句。",
+      "prompt": "「這張表是我抄的。」林妮站上板凳，「我說三句話，請大家幫我找，哪一句和表上對不起來？」",
       "claims": [
         {
           "text": "這張表，是我照著書塔的總表抄的。抄完以後，核對了三次。"
@@ -747,7 +753,7 @@
         {
           "text": "號碼從一排到六，一號接著一號，中間沒有斷掉的地方。",
           "evidence": "rows",
-          "reply": "……第四號，底下就是第六號。原來你也看見了。"
+          "reply": "對。第四號底下，就是第六號。我抄過三遍，三遍都看見了，可是我一直沒有說。"
         }
       ],
       "evidence": [
@@ -772,7 +778,7 @@
     "d08": {
       "type": "narration",
       "text": "哈洛把表拿到燈下，大家圍過去，用手指點著，一號一號往下數。數到第四號，下面真的就是第六號。只有林妮沒有過去看，她低頭看著自己的鞋子。",
-      "en": "Harold takes the list to the lamp. Everyone looks at it. They count with their fingers. They stop at number four. Only Linnie does not look.",
+      "en": "They look at the list under the lamp. They count with their fingers. After four, there is six. Only Linnie does not look. She looks at her shoes.",
       "next": "d09"
     },
     "d09": {
@@ -804,7 +810,7 @@
     "e02": {
       "type": "tale",
       "title": "林妮說起抄路名表那天",
-      "text": "「抄總表的那天，塔裡很安靜。」林妮說，「我坐在窗邊，一行一行往下抄。第四號底下，就是第六號。我的筆停了下來。\n\n大書記剛好走過來。他站在我後面，也在看那一行。\n\n我以為自己抄漏了，趕快拿總表來對。沒有漏，總表上就是這樣寫的。\n\n我問他：『大人，第五號呢？』\n\n他沒有馬上回答。過了一會兒，他說：『妳看得很仔細。照妳看見的抄，就好。』\n\n他還替我倒了一杯熱茶。那時候我才到書塔半年，他就記得我的名字，還誇獎我。我太高興了，就沒有再問下去。\n\n後來，他走到窗邊，把窗子關上。他說有風，會吹亂我的紙。」\n\n林妮停了一下。\n\n「可是那天沒有風。」她說，「我記得很清楚，因為我的紙，一張也沒有動過。他為什麼要那樣說呢？」\n\n她看著第四號和第六號。\n\n「我就照著抄了。後來核對三次，三次我都看見這裡少了一號，可是我一次也沒有再問。」",
+      "text": "「抄總表的那天，塔裡很安靜。」林妮說，「抄寫的房間很長，十二張桌子排成一排，誰也不說話，只聽得見翻紙的聲音。我坐在窗邊，一行一行往下抄。第四號底下，就是第六號。我的筆停了下來。\n\n大書記剛好走過來。他站在我後面，也在看那一行。\n\n我以為自己抄漏了，趕快拿總表來對。沒有漏，總表上就是這樣寫的。\n\n我問他：『大人，第五號呢？』\n\n他沒有馬上回答。過了一會兒，他說：『妳看得很仔細。照妳看見的抄，就好。』\n\n他還替我倒了一杯熱茶。那時候我才到書塔半年，他就記得我的名字，還誇獎我。茶好燙，我兩隻手捧著，心裡一直想：全王國最會寫字的人，替我倒茶耶！我太高興了，就沒有再問下去。\n\n後來，他走到窗邊，把窗子關上。他說有風，會吹亂我的紙。」\n\n林妮停了一下。\n\n「可是那天沒有風。」她說，「窗外的樹，一片葉子也沒有動。我記得很清楚，因為我的紙，一張也沒有動過。他為什麼要那樣說呢？」\n\n她看著第四號和第六號。\n\n「我就照著抄了。後來核對三次，三次我都看見這裡少了一號，可是我一次也沒有再問。」",
       "glossary": [
         {
           "word": "抄漏",
@@ -852,12 +858,19 @@
       "speaker": "man",
       "text": "那六個人的事，我想過了。牌子老實說「我們還不知道」，人才會停下來問。那我的羊也不會走錯路了。",
       "en": "I heard about the six people. The sign says, \"We do not know yet.\" So people stop and ask. That is good.",
+      "next": "e10b"
+    },
+    "e10b": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "那天要是有一塊小牌叫我先進來問，我就不會推著車走進去了。……好吧，我也要換！",
+      "en": "That day, there was no small sign. With one, I would stop and ask! OK, I will change, too!",
       "next": "e11"
     },
     "e11": {
       "type": "narration",
-      "text": "牧羊人伯蘭也走過來，把自己的豆子換到白碗。接著又有三個人站起來要換。酒杯小妖急得大喊：「慢一點！一個一個來，我會數錯！」",
-      "en": "Berland moves his bean to the white bowl, too. Then three more people stand up. \"Slow down!\" shouts the cup imp. \"One by one!\"",
+      "text": "牧羊人伯蘭把自己的豆子換到白碗，盧登也換了，接著又有兩個人站起來要換。酒杯小妖急得大喊：「慢一點！一個一個來，我會數錯！」",
+      "en": "Berland moves his bean to the white bowl. Ludden, too. Then two more people stand up. \"Slow down!\" shouts the cup imp. \"One by one!\"",
       "next": "x01"
     },
     "x01": {
@@ -985,6 +998,12 @@
       "speaker": "apprentice",
       "text": "石頭上也寫到了人，有賣梨的，還有會問你餓不餓的。兩樣說的一樣，就更可靠了。",
       "en": "The stone talks about people, too. They sell pears. They ask, \"Are you hungry?\" It fits the letters.",
+      "next": "v07d"
+    },
+    "v07d": {
+      "type": "narration",
+      "text": "離開以前，大家朝著東南邊一起喊：「有人在嗎？往這邊走！」喊了十幾聲，只聽見風吹過草的聲音。希爾薇說，過了換馬亭，人會忘記自己在找誰。還沒有想出辦法以前，誰也不可以走進去。",
+      "en": "You all call to the southeast. \"Hello! Come this way!\" You call again and again. You only hear the wind. \"Past the horse house, people forget,\" says Sylvie. \"We need a plan first. Nobody goes in now.\"",
       "next": "v08"
     },
     "v08": {
@@ -995,8 +1014,8 @@
     },
     "v09": {
       "type": "narration",
-      "text": "你們回到旅店，哈洛從櫃檯底下搬出一塊新木板。「是橡木的。」他說，「縫枕頭的人在信上說，松木怕雨，要換成橡木。晚了這麼多年，總算換了。」窗邊的老客人伸手摸了摸木板，點點頭。",
-      "en": "At the inn, Harold takes out a new board. \"This is good, hard wood,\" he says. \"It does not mind the rain.\" The old man by the window smiles.",
+      "text": "你們回到旅店，哈洛從櫃檯底下搬出一塊新木板。「是橡木的。」他說，「信上說，松木怕雨，要換成橡木。晚了這麼多年，總算換了。」那是班諾從前請人寫的。班諾伸手摸了摸木板，點點頭。",
+      "en": "At the inn, Harold takes out a new board. \"This is good, hard wood,\" he says. \"It does not mind the rain.\" Benno touches it and smiles.",
       "next": "v10"
     },
     "v10": {
@@ -1085,9 +1104,28 @@
     },
     "s02": {
       "type": "narration",
-      "text": "窗邊的老客人走過來，低頭看了很久。他把手指放在河上，沿著河慢慢往下移，移到木牌的邊邊，才停下來。",
-      "en": "The old man by the window comes over. He looks for a long time. He puts his finger on the river. He goes down it slowly. He stops at the end of the wood.",
+      "text": "班諾走過來，低頭看了很久。他把手指放在河上，沿著河慢慢往下移，移到木牌的邊邊，才停下來。",
+      "en": "Benno comes over. He looks for a long time. He puts his finger on the river. He goes down it slowly. He stops at the end of the wood.",
       "next": "s03"
+    },
+    "t01b": {
+      "type": "narration",
+      "text": "那天下午，哈洛在大廳牆上釘了一塊大木板，最上面寫著：「你走了哪一條路？路上怎麼樣？回來的人，請寫一行。」旁邊用繩子綁著一枝炭筆。",
+      "en": "That afternoon, Harold puts a big board on the wall. It says, \"Which road did you take? How is it? Please write one line.\"",
+      "next": "t01c"
+    },
+    "t01c": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "以前路好不好走，要等路塔一個月來看一次。從今天起，誰走過，誰就回來告訴大家！",
+      "en": "Before, the Road Tower came one time a month. From today, we tell each other about the roads!",
+      "next": "t01d"
+    },
+    "t01d": {
+      "type": "narration",
+      "text": "賣鴨蛋的婆婆第一個寫：「往石磨鎮，橋邊有泥，慢慢走。」第二行不知道是誰寫的：「我肚子餓。」佩拉在底下寫：「進來。」",
+      "en": "The egg lady writes first. \"Road to Millstone. Mud by the bridge. Go slowly.\" Then someone writes, \"I am hungry.\" Pella writes, \"Come in.\"",
+      "next": "h01"
     },
     "s03": {
       "type": "line",
@@ -1190,7 +1228,7 @@
     "t01": {
       "type": "tale",
       "title": "有人來問第六條路",
-      "text": "太陽出來了，路口開過來一輛沒見過的車，車上疊滿了空籃子。\n\n趕車的人在路標底下停住，仰著頭，一支一支念過去。「七井礦場，石磨鎮，長明城……」念到第六支，他念不下去了。他看看上面那支沒有字的木牌，又看看底下的兩塊小牌。\n\n他沒有往前走。他跳下車，走到旅店門口。\n\n「老闆，」他指著第六支路標，「這條路去哪裡？」\n\n哈洛端著一碗湯。從前有人問路，他總是馬上就回答。這一次，他先把碗放下。\n\n「我們也不知道，正在等人告訴我們。」他說。\n\n「這樣啊。」趕車的人點點頭，「那我一路上，幫你們問問。」\n\n「先坐。」哈洛幫他拉開椅子，「你從哪裡來？要往哪裡去？」\n\n「從風鈴哨塔來，往三燈港去。」趕車的人喝了一口湯，「塔上的人天天看風從哪一邊來，最會認方向。你們要找東南邊的什麼，可以上去問問他們。」\n\n路標底下，林妮正在收拾行李。她在本子上寫了一行字，吹兩口氣，從頭檢查了一遍：\n\n「岔路旅店，第六支路標。路在，牌在，名字待查。」\n\n她又看了一眼路標，才在後面補上兩個字：「屬實。」意思是，這都是真的，她親眼看過。",
+      "text": "太陽出來了，路口開過來一輛沒見過的車，車上疊滿了空籃子。\n\n趕車的人在路標底下停住，仰著頭，一支一支念過去。「七井礦場，石磨鎮，長明城……」念到第六支，他念不下去了。他看看上面那支沒有字的木牌，又看看底下的兩塊小牌。\n\n他沒有往前走。他跳下車，走到旅店門口。\n\n「老闆，」他指著第六支路標，「這條路去哪裡？」\n\n哈洛端著一碗湯。從前有人問路，他總是馬上就回答。這一次，他先把碗放下。\n\n「我們也不知道，正在等人告訴我們。」他說。\n\n「這樣啊。」趕車的人點點頭，「那我一路上，幫你們問問。」\n\n「先坐。」哈洛幫他拉開椅子，「你從哪裡來？要往哪裡去？」\n\n「從長明城來，往三燈港去。」趕車的人喝了一口湯，「一路上的路標我都看過。寫著『不知道』的，只有你們這一支。看了反而很放心。」\n\n他喝完湯，從懷裡摸出一張摺起來的單子。上面一行一行，都是別人託他買的東西：魚鉤、粗鹽、一把梳子、三尺藍布。他向哈洛借了筆，在最底下加上一行：「問第六條路。」\n\n「寫下來才不會忘。」他把單子收好，跳上車，往南邊去了。\n\n路標底下，林妮正在收拾行李。她在本子上寫了一行字，吹兩口氣，從頭檢查了一遍：\n\n「岔路旅店，第六支路標。路在，牌在，名字待查。」\n\n她又看了一眼路標，才在後面補上兩個字：「屬實。」意思是，這都是真的，她親眼看過。",
       "glossary": [
         {
           "word": "待查",
@@ -1201,7 +1239,7 @@
           "meaning": "是真的，和事實一樣"
         }
       ],
-      "next": "h01"
+      "next": "t01b"
     },
     "h01": {
       "type": "line",
@@ -1209,18 +1247,24 @@
       "expr": "determined",
       "text": "我要回書塔了。第五號到底去了哪裡，我會再問大書記一次。這次，我不會只問一句就算了。",
       "en": "I will ask about number five again. This time, I will not stop at one question.",
+      "next": "h01b"
+    },
+    "h01b": {
+      "type": "narration",
+      "text": "她看看你，又說：「那間有窗的房間，我會跟大人說，你還在想。」你點點頭。幼龍的尾巴本來捲得好緊，這時候才鬆開。",
+      "en": "\"And the room with the window?\" she says. \"I will tell him, you are still thinking.\" You nod. The dragon's tail was tight. Now it is not.",
       "next": "h02"
     },
     "h02": {
       "type": "narration",
-      "text": "她把寫字用的那瓶墨水送給你，腰上只剩四瓶。她往西走，叮叮叮叮，響四聲。走了幾步，她又跑回來，把菜單上的「鹹」字再描清楚一點，這才真的走了。",
-      "en": "Linnie gives you one bottle of ink. Now she has four. She walks west. Then she runs back. She fixes the word \"salty\" again!",
+      "text": "林妮送你一瓶墨水，瓶子上貼著字條：「第五瓶。第五號在哪裡？」她往西走，叮叮叮叮，只響四聲。走了幾步又跑回來，把菜單上的「鹹」字描清楚一點，才真的走了。",
+      "en": "Linnie gives you one bottle of ink. It says, \"Bottle five. Where is number five?\" Now she has four. She walks west. Then she runs back. She fixes the word \"salty\" again!",
       "next": "h03"
     },
     "h03": {
       "type": "narration",
-      "text": "你在手札上畫出路口的木柱，從第六支路標往東南邊拉一條線，一直拉到紙邊。那一頭到底是什麼地方，現在還有人嗎？你決定下一站就去風鈴哨塔，上去問問看。",
-      "en": "You draw the signpost in your book. You draw a line from the sixth sign. It goes southeast, to the end of the paper. There is nothing there. Does someone still live there?",
+      "text": "你在手札上畫出路口的木柱，從第六支路標往東南邊拉一條線，一直拉到紙邊。那一頭到底是什麼地方？走進去的那位客人，現在也在那條線上嗎？",
+      "en": "You draw the signpost in your book. You draw a line from the sixth sign. It goes southeast, to the end of the paper. What is there? Is that lost guest there, too?",
       "next": "h04"
     },
     "h04": {

@@ -8,13 +8,13 @@
   ],
   "grade": 3,
   "thread": "main",
-  "act": 3,
+  "act": 6,
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "瑪莎",
   "note": "珂拉的船牌上，剛好少了「從哪裡來」那一行，瑪莎也想不起自己的家鄉在哪裡。請你們帶著船牌，去問問刻牌子的伊妲。",
   "needs": [
-    "done:m3-ship-that-waits"
+    "done:m3-said-river-mouth"
   ],
   "cast": {
     "innkeeper": "瑪莎",
@@ -228,6 +228,7 @@
       "object": "boat-tag",
       "talk": [
         "船牌掛回來了，空著的那一行朝外面。每個進門的人，都會先看它一眼。",
+        "船牌底下掛著你刻的小木片：「還不知道。」客人看了，都會多問瑪莎兩句，有人還坐下來幫忙想。",
         "旁邊多掛了一副：坐船的，岳父，一袋蘆花。風一吹，那一副響得特別大聲。"
       ]
     },
@@ -242,7 +243,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "第二天早上，你們走進三燈港的旅店。門邊的釘子空著，珂拉的船牌被拿下來了。瑪莎坐在桌子旁邊，拿著一塊布，把船牌擦了又擦。桌腳旁邊立著漢克的舊靴子，剛上過油。",
+      "text": "第二天早上，珂拉的船牌還放在旅店的桌子上。上面的炭粉昨天就擦乾淨了，瑪莎卻拿著一塊布，擦了又擦。桌腳旁邊立著漢克的舊靴子，剛上過油。",
       "en": "The boat tag is on the table. Martha cleans it. Old boots stand by the table.",
       "next": "a02"
     },
@@ -250,7 +251,7 @@
       "type": "line",
       "speaker": "innkeeper",
       "expr": "sad",
-      "text": "昨天在棧橋上，我對海民說「我從……」，後面就說不下去了。我想了一整夜，還是想不起自己是從哪個渡口來的。",
+      "text": "那天在棧橋上，我對海民說「我從……」，後面就說不下去了。我想了一整夜，還是想不起自己是從哪個渡口來的。",
       "en": "I am from… where? I still cannot say it.",
       "next": "a03"
     },
@@ -264,7 +265,7 @@
     "a04": {
       "type": "line",
       "speaker": "girl",
-      "text": "會不會是刻牌子的人偷懶，忘了刻啊？",
+      "text": "會不會是刻牌子的人偷懶，忘了刻第一行啊？",
       "en": "Was the maker lazy?",
       "next": "a05"
     },
@@ -368,6 +369,53 @@
       "type": "narration",
       "text": "伊妲打開布，用大拇指從最下面一行往上摸：接船的，坐船的，到，往。摸到最上面那一行，拇指停住了。她一點也不驚訝，只是嘆了一口長長的氣。",
       "en": "She touches the tag. One line, two lines… The top line is empty.",
+      "next": "b06a"
+    },
+    "b06a": {
+      "type": "narration",
+      "text": "她把大拇指舉到眼睛前面。指頭上沾了一點灰灰的粉，是木頭縫裡剩下來的。伊妲聞了一下。「炭。」她說，「誰寫的？」",
+      "en": "There is some black dust on her thumb. Who wrote on this? she asks.",
+      "listen": "wrote",
+      "next": "b06b"
+    },
+    "b06b": {
+      "type": "choice",
+      "prompt": "昨天寫上「河口」的人就是你。你……",
+      "options": [
+        {
+          "text": "「是我。我看不見，就亂寫了一個。」",
+          "next": "b06d"
+        },
+        {
+          "text": "低下頭，看著自己的鞋子",
+          "next": "b06c"
+        }
+      ]
+    },
+    "b06c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "是他寫的啦。可是他昨天跑了整條碼頭，當著大家的面說對不起了，褲子還溼了一半！",
+      "en": "He wrote it. But he said sorry to everyone!",
+      "next": "b06d"
+    },
+    "b06d": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "空著，還有人會來補。寫錯了，就沒有人來了。",
+      "en": "It is empty. So people come and help. A wrong word stops them.",
+      "next": "b06e"
+    },
+    "b06e": {
+      "type": "narration",
+      "text": "棚子另一頭，歐文的鉋子停了下來。「她一口氣說了十七個字！」他小聲告訴蒂莉，「我上一次聽她說這麼多，是有人把她的刀拿去切蘿蔔。」",
+      "en": "Owen stops his work. She said so many words! he tells Tilly.",
+      "next": "b06f"
+    },
+    "b06f": {
+      "type": "narration",
+      "text": "你點點頭。這句話你一定會記得。伊妲沒有罵你，她從籃子裡挑出一塊新的小木片，放在你手上，又把你的手指合起來。「收好，」她說，「晚一點，刻。」",
+      "en": "She does not shout at you. She gives you a small piece of wood. Keep it, she says.",
       "next": "b07"
     },
     "b07": {
@@ -1121,7 +1169,7 @@
       "speaker": "elder",
       "text": "剩二十八副。",
       "en": "Twenty-eight.",
-      "next": "i01"
+      "next": "j01"
     },
     "h01": {
       "type": "narration",
@@ -1140,12 +1188,85 @@
       "speaker": "elder",
       "text": "剩二十八副。",
       "en": "Twenty-eight.",
+      "next": "j01"
+    },
+    "j01": {
+      "type": "narration",
+      "text": "大家都回家吃飯了，伊妲指指你的口袋。你把那塊小木片拿出來，她遞給你一把最小的刻刀，在旁邊的凳子上拍了兩下，叫你坐下。",
+      "en": "It is late. Ida looks at your pocket. Take out the wood, she says. She gives you a small knife.",
+      "next": "j02"
+    },
+    "j02": {
+      "type": "choice",
+      "prompt": "伊妲問：「刻什麼？」",
+      "options": [
+        {
+          "text": "「還不知道」",
+          "next": "j04"
+        },
+        {
+          "text": "「對不起」",
+          "next": "j03"
+        }
+      ]
+    },
+    "j03": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "昨天，說過了。刻有用的。",
+      "en": "You said sorry. Now make something good.",
+      "next": "j02"
+    },
+    "j04": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "好。空的地方，掛這個。看的人就知道，還要找。",
+      "en": "Good. Hang it on the empty line. People can see it. We are still looking.",
+      "next": "j05"
+    },
+    "j05": {
+      "type": "order",
+      "prompt": "刻牌子有刻牌子的順序。照伊妲做的樣子排好。",
+      "items": [
+        "用炭筆在木片上輕輕寫好字",
+        "從最上面的一筆開始，往下刻",
+        "每一筆都再刻一次，刻得深一點",
+        "把木屑吹掉，從頭念一遍"
+      ],
+      "explanation": "字要先寫好，才不會刻錯。刻得夠深，人家摸了好幾年也不會不見。最後吹掉木屑，才看得出來有沒有漏掉。",
+      "next": "j06"
+    },
+    "j06": {
+      "type": "narration",
+      "text": "你刻得手都痠了，才刻好四個字，歪歪的，「道」還差一點跑到木片外面去。你把它捧到伊妲面前。她用大拇指摸過去，又摸回來。",
+      "en": "Your hand hurts. You make four words. They are not very good. Ida touches them.",
+      "next": "j07"
+    },
+    "j07": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "淺。",
+      "en": "Not deep.",
+      "listen": "deep",
+      "next": "j08"
+    },
+    "j08": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "哇！第一次刻就只有一個「淺」字？安諾第一天，她寫了整整一行！",
+      "en": "Only that? Arno got a long, long note!",
       "next": "i01"
     },
     "i01": {
       "type": "narration",
       "text": "晚上，你把珂拉的船牌帶回旅店。瑪莎聽完底冊、靴子和那隻很兇的鴨，笑了，又用圍裙角擦了擦眼睛。她把牌子掛回門邊，這一次，她讓空著的那一行朝外面。",
       "en": "It is night. You give Martha her tag. She hears the story. She laughs and cries.",
+      "next": "i01b"
+    },
+    "i01b": {
+      "type": "narration",
+      "text": "你把自己刻的小木片掛在船牌底下：「還不知道。」風一吹，兩塊木頭一起敲，叩，叩叩。只有你看得見，「往，三燈港」那一行還是淡淡的，可是沒有再變淡了。",
+      "en": "You hang your wood under the tag. We do not know. The old line is still not dark. But it does not go away.",
       "next": "i02"
     },
     "i02": {

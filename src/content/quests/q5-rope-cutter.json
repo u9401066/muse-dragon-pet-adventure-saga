@@ -12,7 +12,7 @@
   "giver": "布莉",
   "note": "吊籃的繩子斷了三次，都在半夜，斷口像是刀子割的。大家懷疑賣繩子的芬恩，布莉請你們幫忙找出是誰做的。",
   "needs": [
-    "done:m5-count-together"
+    "done:m5-why-not-grab"
   ],
   "cast": {
     "apprentice": "布莉",
