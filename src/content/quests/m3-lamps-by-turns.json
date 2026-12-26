@@ -132,7 +132,7 @@
     "a03": {
       "type": "line",
       "speaker": "sailor",
-      "text": "我也會老，也會感冒，也會睡過頭。多幾個人會敲，我才放心。可是，有一件事不可以改：起霧的時候，棧橋上一定要有大人。",
+      "text": "我也會老，也會感冒，也會睡過頭。多幾個人會敲鐘，我才放心。可是，有一件事不可以改：起霧的時候，棧橋上一定要有大人。",
       "en": "I am not young. I need help. But one rule stays. A grown-up must be on the pier.",
       "next": "a04"
     },
@@ -277,8 +277,8 @@
       "type": "line",
       "speaker": "sailor",
       "expr": "gentle",
-      "text": "我三十歲才第一次自己守鐘，敲完手抖了一個晚上。妳才九歲，手一點也沒有抖。",
-      "en": "I was thirty the first time. My hands shook. You did well!",
+      "text": "我二十五歲才第一次自己守鐘，敲完手抖了一個晚上。妳才九歲，手一點也沒有抖。",
+      "en": "I was twenty-five the first time. My hands shook. You did well!",
       "listen": "first",
       "next": "b04d"
     },

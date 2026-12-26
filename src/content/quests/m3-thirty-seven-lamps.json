@@ -245,8 +245,8 @@
     "b03": {
       "type": "line",
       "speaker": "woman",
-      "text": "“Her name is Mareee. She has the tide tower now.” 她叫瑪芮。後來大家都請她管海上的燈，她就是現在的潮塔塔主。",
-      "en": "Her name is Mareee. She has the tide tower now.",
+      "text": "“Her name is Maree. She has the tide tower now.” 她叫瑪芮。後來大家都請她管海上的燈，她就是現在的潮塔塔主。",
+      "en": "Her name is Maree. She has the tide tower now.",
       "listen": "tower",
       "next": "b04"
     },
