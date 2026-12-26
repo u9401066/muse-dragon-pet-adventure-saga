@@ -1,0 +1,40 @@
+diff --git a/src/ui/Settings.tsx b/src/ui/Settings.tsx
+index 6a735b24..33043f0e 100644
+--- a/src/ui/Settings.tsx
++++ b/src/ui/Settings.tsx
+@@ -5,6 +5,7 @@ import type { GameAction } from '../save/actions.ts';
+ import type { SaveData, Subtitle, TalkMode } from '../save/types.ts';
+ import { PACING, SIZES } from './desk.ts';
+ import { SoundChoice, TimeChoice } from './Title.tsx';
++import { GentleChoice } from '../../assets/gentle/Control.tsx';
+ import { SkyChoice } from '../../assets/map/daylight/SkyChoice.tsx';
+ import { voice } from './voice.ts';
+
+@@ -33,6 +34,7 @@ export function Settings({ head, save, act }: { /** 面板的分頁列 */ head:
+           <label key={v}><input type="radio" name="pace" checked={settings.pace === v} onChange={() => act({ type: 'pace', pace: v })} />{t}</label>))}</fieldset>
+         <p className="soft">一句一句：按一下，下一句接在同一頁下面。整段：先把這一段全部排出來，讀完再往下走。讀故事的時候也可以換。</p>
+         <TimeChoice value={settings.time} onChange={(mode) => act({ type: 'time', mode })} />
++        <GentleChoice />
+         <SkyChoice />
+         <SoundChoice on={settings.sound} onChange={(on) => act({ type: 'sound', on })} />
+         <fieldset><legend>英文配音</legend>{([[true, '開啟'], [false, '關閉']] as const).map(([v, t]) => (
+diff --git a/src/ui/Title.tsx b/src/ui/Title.tsx
+index f96aaa7a..f5401175 100644
+--- a/src/ui/Title.tsx
++++ b/src/ui/Title.tsx
+@@ -7,6 +7,7 @@ import { sound } from './audio.ts';
+ import { zones } from './content.ts';
+ import { GAME } from './game.ts';
+ import { STAMP } from './version.ts';
++import { GentleChoice } from '../../assets/gentle/Control.tsx';
+ import { COVER, Cover, Opening, SHOTS, useArt } from './Opening.tsx';
+
+ /** broken：讀不懂的存檔，原檔保留 */
+@@ -77,6 +78,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
+           </>}
+         {(failed || error || !slots || used) && replay}
+         <button type="button" className="quiet" onClick={onPractice}>學科練習</button>
++        <GentleChoice />
+         <SoundChoice on={loud} onChange={(on) => { sound.enable(on); setLoud(on); }} />
+         <p className="soft">試玩版：石磨鎮、三燈港、岔路旅店、無聲穀窖、雷痕崖、封印書庫、風鈴哨塔、回頭礁、東橋遺址{slots && !error && <><br />{KEPT[where]}</>}<br /><b>{STAMP}</b></p>
+       </div>
