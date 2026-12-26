@@ -532,21 +532,21 @@
     "c04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "我來數一數號碼。一，二，三，四，六。……咦，是不是我又數太快，漏掉了？",
+      "text": "我來數一數號碼。一，二，三，四，六。……跟上次一樣，還是沒有五。會不會是我又數太快？",
       "en": "Let me count the numbers. One, two, three, four, six. Did I count too fast?",
       "next": "c05"
     },
     "c05": {
       "type": "narration",
-      "text": "牠從頭又數了一次，這次數得很慢。一，二，三，四，六。你也數了一次，真的沒有五。第四號的底下就是第六號，中間沒有塗掉的字，也沒有空一行。",
-      "en": "The dragon counts again, very slowly. One, two, three, four, six. You count, too. Four and six are close together. There is no space between them.",
+      "text": "牠從頭又數了一次，這次數得很慢。你也數了一次，第五號沒有自己跑回來。第四號的底下就是第六號，中間沒有塗掉的字，也沒有空一行。",
+      "en": "The dragon counts again, very slowly. You count, too. Number five is still not there. There is no space between four and six.",
       "next": "c06"
     },
     "c06": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "表上的規矩說，路要是不走了，號碼還是會留著，後面加一個「廢」字。可是第五號連號碼都沒有。",
-      "en": "Sometimes a road closes. Its number still stays on the list. But this number is not here at all.",
+      "text": "林妮說得沒錯，路要是不走了，號碼也該留著，後面加一個「廢」字。可是第五號連號碼都沒有。",
+      "en": "Linnie is right. When a road closes, its number stays on the list. But number five is not here at all.",
       "next": "c07"
     },
     "c07": {
@@ -617,8 +617,8 @@
     },
     "c14": {
       "type": "narration",
-      "text": "你在手札上寫下那六個人，又在底下寫：「表上沒有第五號。」希爾薇幫你把手札合上。「晚上開會，先聽別人怎麼說。輪到你，再把這些告訴大家。」",
-      "en": "You write about the six people. Then you write, \"No number five on the list.\" Sylvie closes your book. \"Listen first. Then show them.\"",
+      "text": "你在手札上寫下那六個人。希爾薇幫你把手札合上，說：「第五號的事，讓林妮自己說。晚上開會，先聽別人怎麼說，輪到你，再把這六個人告訴大家。」",
+      "en": "You write about the six people. Sylvie closes your book. \"Linnie will talk about number five. Listen first. Then tell them about the six people.\"",
       "next": "d01"
     },
     "d01": {

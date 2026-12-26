@@ -102,7 +102,7 @@
     {
       "object": "post",
       "talk": [
-        "第六支路標底下多掛了一盞燈。每天天一黑，哈洛就來點亮它，燈光照著東南邊的草地。",
+        "第六支路標底下換了一盞大一點的燈。每天天一黑，哈洛就來點亮它，燈光照著東南邊的草地。",
         "有一根釘子特別亮，是哈洛拔下來，又自己釘回去的。"
       ]
     }
@@ -238,14 +238,14 @@
     },
     "a09": {
       "type": "narration",
-      "text": "韋德從懷裡拿出一張小紙，摺得比指甲還小，外面包著油紙。「還有這個。是書塔的林妮小姐託人帶給我的，說要交給有第五瓶墨水的人。」你把它打開。",
+      "text": "韋德從懷裡拿出一張小紙，摺得比指甲還小，外面包著油紙。「還有這個。是林妮小姐託書塔的快馬帶來的，要交給有第五瓶墨水的人。」你把它打開。",
       "en": "Wade has one more thing. It is a very small paper. \"Miss Linnie sent this. It is for the person with bottle five.\" That is you! You open it.",
       "next": "a10"
     },
     "a10": {
       "type": "line",
       "speaker": "apprentice",
-      "text": "我問了。大人沒有生氣，還說我問得很好。第二天，我就被調去擦架子了。架子有三百多格，我一格一格擦，一格一格找。第五號，還沒有找到。",
+      "text": "我搭上便車，四天就到了。我問了，大人沒有生氣，還說我問得很好。第二天，我就被調去擦架子。架子有三百多格，我一格一格擦，也一格一格找第五號。還沒有找到。",
       "en": "I asked him. He was not angry. \"Good question,\" he said. The next day, they gave me a new job. I clean the shelves now. I clean, and I look for number five.",
       "next": "a11"
     },
@@ -567,8 +567,8 @@
     },
     "g03": {
       "type": "narration",
-      "text": "哈洛在路標底下多掛了一盞燈，把它點亮。燈光照向東南邊的草地，大概照得到十步遠。",
-      "en": "Then Harold puts a lamp under the sign. The light goes out to the southeast. It is about ten steps long.",
+      "text": "哈洛又提來一盞大一點的燈，掛在路標底下，把它點亮。燈光照向東南邊的草地，大概照得到十步遠。",
+      "en": "Then Harold puts a big lamp under the sign. The light goes out to the southeast. It is about ten steps long.",
       "next": "g04"
     },
     "g04": {

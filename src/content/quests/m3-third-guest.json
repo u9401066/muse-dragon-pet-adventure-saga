@@ -416,8 +416,8 @@
     },
     "e01": {
       "type": "narration",
-      "text": "回去的路上，哈洛抱著那件斗篷，石堆犬跟在後面。你一句話也不說，心裡一直想：羅德大人說要去，就沒有人攔他。",
-      "en": "You all walk back. Harold has the cape. The Cairn Hound comes, too. You do not speak. \"Nobody stopped Lord Rhodes,\" you think.",
+      "text": "回去的路上，哈洛抱著那件斗篷，石堆犬跟在後面。你一句話也不說，心裡一直想：羅德大人說要去，就沒有人攔得住他。",
+      "en": "You all walk back. Harold has the cape. The Cairn Hound comes, too. You do not speak. \"Nobody could stop Lord Rhodes,\" you think.",
       "next": "e02"
     },
     "e02": {
@@ -656,8 +656,8 @@
     },
     "h06": {
       "type": "narration",
-      "text": "大家都笑了，你也笑了。走了好遠，你回頭看，第六支路標底下的燈還亮著。風從東邊吹過來，風裡好像有很小的鈴聲。",
-      "en": "Everyone laughs, and you laugh, too. You walk a long way. You look back. The lamp is still on. The wind comes from the east. You hear little bells.",
+      "text": "大家都笑了，你也笑了。走了好遠，你回頭看，第六支路標底下的燈還亮著，哈洛忘了吹熄。風從東邊吹過來，風裡好像有很小的鈴聲。",
+      "en": "Everyone laughs, and you laugh, too. You walk a long way. You look back. The lamp is still on. Harold forgot it! The wind comes from the east. You hear little bells.",
       "next": "z01"
     },
     "z01": {

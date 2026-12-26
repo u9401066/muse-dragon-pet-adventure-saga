@@ -1921,6 +1921,19 @@
 - 地圖：不上地圖（只在會上的對話與插圖出現）
 - 外觀：`a weathered fifty-eight-year-old medieval shepherd man, square sunburnt face, short curly grey hair, short beard along the jaw, narrowed eyes, faded ochre heavy wool cloak with a leather rain cape on the shoulders, leg wraps, wooden-soled shoes, a crook in one hand and a small nervous lamb in his arms`
 
+### 補鍋的哥哥 `pot-mender`
+
+兄弟兩人推著掛滿鍋子的小車，走到哪裡補到哪裡。四十歲，男，1.68 公尺。只在〈第三位客人的斗篷〉的旁白和插圖出現，沒有對話框。
+
+- 臉與髮：圓臉，鼻子上有一點黑煤灰；棕色短髮，額頭綁著一條布
+- 衣著：灰藍色短衣，皮圍裙，袖子捲到手肘
+- 隨身物：小鐵鎚、一串舊湯匙
+- 姿態與脾氣：不催客人付錢，總是請人先看清楚再選
+- 關係：和弟弟一起在路況板上寫過「樹搬開了，我們四個人一起搬的」
+- 立繪：不需要
+- 地圖：不上地圖
+- 外觀：`a round-faced medieval tinker man of forty, soot smudge on his nose, short brown hair with a cloth headband, grey-blue short tunic, leather apron, sleeves rolled to the elbow, a small hammer and a string of old spoons on his belt, standing beside a handcart hung with pots`
+
 ### 芙莉 `flory`
 
 裝訂坊的補紙匠，在奧提斯那裡做了十二年。三十一歲，女，1.63 公尺。**十六年前是書塔抄寫廳撒沙的小學徒（第三幕才說破）。**
