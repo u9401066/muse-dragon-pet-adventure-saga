@@ -1,0 +1,668 @@
+{
+  "questId": "m6-own-walls",
+  "title": "湯瑪把數目寫在牆上",
+  "curriculum": [
+    "數 S-6-4",
+    "綜 Cb-III-3",
+    "社 Ac-III-4"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 6,
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "湯瑪",
+  "note": "湯瑪、蘿絲和達克坐著空糧車到了。湯瑪借了一塊木炭，走到衡塔的外牆前面。",
+  "needs": [
+    "done:m6-one-list"
+  ],
+  "cast": {
+    "glenn": "葛蘭",
+    "thomas": "湯瑪",
+    "rose": "蘿絲",
+    "dirk": "達克",
+    "kober": "寇爾",
+    "ona": "奧娜",
+    "joanna": "喬安",
+    "man": "扛空袋子的叔叔",
+    "peg": "佩格",
+    "apprentice": "林妮"
+  },
+  "beats": [
+    {
+      "object": "thomas",
+      "at": "a01",
+      "until": "b01",
+      "objective": "湯瑪到了！他坐在空糧車上，鞋底不見了。去接他"
+    },
+    {
+      "object": "outer-wall",
+      "at": "b01",
+      "until": "c01",
+      "objective": "湯瑪借了一塊木炭。到塔的外牆，看他要做什麼"
+    },
+    {
+      "object": "big-scale",
+      "at": "c01",
+      "until": "d01",
+      "objective": "達克說，量糧食要大家看著量。到塔底的大秤旁邊找他"
+    },
+    {
+      "object": "shift-board",
+      "at": "d01",
+      "objective": "寇爾在釘一塊木板。過去幫他扶著"
+    }
+  ],
+  "adds": [
+    {
+      "id": "thomas",
+      "kind": "npc",
+      "sprite": "thomas",
+      "name": "湯瑪",
+      "at": [
+        8,
+        18
+      ],
+      "talk": [
+        "新鞋子有一點緊。達克說，緊一點才不會自己跑掉。",
+        "我把石磨鎮寫在牆上了，寫錯了兩次，兩次都有人跑來罵我。我好高興。"
+      ]
+    },
+    {
+      "id": "dak",
+      "kind": "npc",
+      "sprite": "smith",
+      "name": "達克",
+      "at": [
+        6,
+        11
+      ],
+      "when": "after",
+      "talk": [
+        "我不認得字，可是我認得斗。斗會不會騙人，我用手一摸就知道。",
+        "有人說我教大家抓賊。沒有，我是教大家怎麼不用抓賊。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "outer-wall",
+      "talk": [
+        "石磨鎮後面寫著：「二百三十三人，四百六十六袋。數的人：湯瑪、蘿絲。」原來的數目畫掉了，看得出來改過。",
+        "銅鍋鎮後面也有人寫了，字歪歪的，寫到一半墊著腳去改。"
+      ]
+    },
+    {
+      "object": "shift-board",
+      "talk": [
+        "「一、先寫好誰來換你，再開始站。」下面的格子一天一天往後排，已經排到下個月了。",
+        "第一格是你的名字，第二格是奧娜，第三格是一個圓圈，那是達克的簽名。"
+      ]
+    },
+    {
+      "object": "stone-measure",
+      "talk": [
+        "石斗旁邊多了一把木尺，尺上綁著一條布：「自己刮，刮完換別人刮。」"
+      ]
+    },
+    {
+      "object": "glenn",
+      "talk": [
+        "湯瑪問我，凳子還在，什麼時候去坐。我說等第一場雪。他說他七十三歲了，叫我不要讓雪決定。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "九月二十二日傍晚，一輛空糧車從南邊的路上搖搖晃晃地開過來。小龍的耳朵先豎起來，接著整隻龍都站起來了。牠沒有等你，自己跑到路口去，跑到一半想起牠會飛，又飛了起來。",
+      "en": "On the evening of September twenty-second, an empty cart comes up the south road. The dragon runs, and then it remembers that it can fly.",
+      "listen": "cart",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "有墨的味道！還有麵包！是湯瑪爺爺，還有蘿絲！還有一個很大的礦工味！",
+      "en": "I smell ink and bread! It is Thomas and Rose! And I smell a very big miner!",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "湯瑪見到葛蘭",
+      "text": "湯瑪坐在車板上，兩隻腳伸在外面。右腳那隻鞋沒有底，是用達克的一條舊皮帶綁在腳上的，走起路來啪嗒啪嗒響。\n\n你跑到車子旁邊，本來準備了一大串話。你要跟他說四十袋的事，說九百四十行的事，說你忘了寫羅倫一家的事。可是你一看到那隻鞋，就什麼都說不出來了，只說了一句：「我不是說，您不用來嗎？」\n\n「有嗎？」湯瑪說，「小布念到那裡，剛好有鵝在叫，我沒有聽清楚。」\n\n蘿絲從另外一邊跳下來，手叉著腰。「鵝早就給貝嬸載走了。」她說，「他聽得很清楚。」\n\n你扶湯瑪下車。他比你記得的輕了好多，手指頭上的墨卻比從前淡了，看得見底下的皮膚。他身上有墨的味道，草的味道，還有走了很遠的路的味道。你抱住他，抱得太用力，他哎喲了一聲，拍拍你的背，拍了好幾下，沒有問你怎麼了。他站穩以後，抬起頭來，從下面往上看衡塔。他看了好一會兒，把帽子拿下來，用手把頭上那幾根白頭髮壓平。\n\n葛蘭就站在門口。\n\n這兩個人從來沒有見過面。一個在石磨鎮的牆上寫過五個大字，寫完坐上馬車就走了；另外一個把那五個字描了十七年，風吹日晒，一天也沒有讓它淡掉。後來他們通過信，信上寫的都是數目，葛蘭寫幾瓢，湯瑪寫幾袋，兩個人都不知道別的要怎麼寫。\n\n湯瑪啪嗒啪嗒地走過去，走到葛蘭面前，停下來。他比葛蘭矮一個頭，要仰著臉說話。\n\n「您的字，我描了十七年。」他說。\n\n葛蘭低著頭看他。你站在旁邊，看見葛蘭的手往袖子裡縮，縮到一半停住了，因為湯瑪正在看他的手。那是寫那五個字的手。\n\n「那個『百』字，」湯瑪用手指在空中比，「您第一橫寫得特別長，我一直想問您，是不是寫的時候，梯子歪了？」\n\n「……是。」葛蘭說，「有人在底下扶梯子，他打了一個噴嚏。」\n\n「難怪。」湯瑪很滿意地點頭，「我就照著歪的描。描了十七年，我想，大人寫這麼長，一定有道理。」\n\n蘿絲噗哧一聲笑出來，趕快把嘴巴摀住，鼻子上印了四個白白的手指印。葛蘭沒有笑，他的嘴角動了幾下，像是想笑，又像是想說別的，兩樣擠在一起，都出不來。他把手伸進懷裡，拿出兩封信。信紙的邊都軟了，摺的地方快要斷掉，用薄紙從後面黏過。\n\n「我收到你的信。」他過了很久才說。\n\n「我知道。」湯瑪說，「有回條嘛。」\n\n「第一封，我收了十七年，沒有回。」\n\n「那時候您大概很忙。」\n\n「不忙。」葛蘭說，「我把它打開，讀到你算的七十六日，就把它摺起來了。以後每年冬天，我拿出來再讀一次，每一次都是讀到那裡。」\n\n湯瑪沒有說沒關係。他想了想，把手伸過去，把那兩封信從葛蘭的手上拿起來，照著原來的摺痕摺好，再放回去，拍一拍，像在封一封要寄出去的信。\n\n「現在讀完了嘛。」他說，「走吧，我腳好痛，有沒有椅子？您家那麼多麥子，不會沒有椅子吧？」\n\n衡塔真的只有一張椅子，在葛蘭的帳房裡。後來是達克把一袋洋蔥搬過來，讓湯瑪坐在上面。湯瑪坐了一下，說這個椅子很好，坐著坐著就想哭，下次可以拿來請人聊天。\n\n葛蘭站在旁邊，看著那隻綁了皮帶的鞋。過了一會兒，他走上樓去，拿了一雙自己的鞋下來，大了兩號。湯瑪在鞋尖塞了兩團稻草，走了一圈，說剛剛好。\n\n「凳子還在。」湯瑪跟他說，「糧倉門口那一張，我沒有收。」\n\n「我知道。」葛蘭說，「我讀到了。」",
+      "glossary": [
+        {
+          "word": "仰",
+          "meaning": "把頭抬起來，臉朝上"
+        },
+        {
+          "word": "描",
+          "meaning": "照著原來的筆畫，再寫一遍"
+        }
+      ],
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "你這孩子，瘦了！手怎麼了？飯有沒有吃？……好，先不要回答，嘴巴張開，這塊麵包先吃下去再說。",
+      "en": "Look at you, so thin! What happened to your hand? Did you eat? No, do not answer yet. Eat this bread first.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你嘴裡塞著麵包，把這十天的事說了一遍。說到兩千個人也一樣，你說得很小聲。說到你夢見排隊的人，達克哈哈大笑，笑完才說，他剛當工頭的時候，每天晚上也在夢裡挖煤。",
+      "en": "You tell them everything about the last ten days. Dirk laughs, and then he says he used to dig coal in his dreams too.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dirk",
+      "text": "七井有五十三個礦工，我只記得住跟我同一班的十二個。其他的，我就問那一班的人。一個腦子裝不下，那就多找幾個嘛。",
+      "en": "My mine has fifty-three men. I only remember the twelve on my shift. For the others, I ask their friends. One head is not enough.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "圍過來聽的人越來越多。有人忍不住插嘴，說等了二十幾天，乾脆把左邊那一堆平分，一人兩袋，馬上回家。旁邊的人說好，後面的人說不好，因為他們那一鎮還有一半的人沒有來。",
+      "en": "More people come to listen. Some want to share the left pile right now and go home. Others say no, because half of their town is not here yet.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "我不會教人算帳，我自己都會算錯。……有沒有木炭？借我一塊。大一點的，我眼睛不好。",
+      "en": "I cannot teach people to count. I make mistakes too. Does anyone have some charcoal? A big piece, please. My eyes are bad.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "衡塔的外牆上，刻著十一個鎮的名字，每個名字後面都留了一塊平平的地方，很多年都沒有人知道是做什麼用的。湯瑪摸著牆，找到「石磨」兩個字，在後面那塊空地方，先吹了一口氣。",
+      "en": "The names of eleven towns are cut in the wall, and there is an empty space after each one. Thomas finds the name of his town.",
+      "listen": "space",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "湯瑪師傅，您要寫什麼？",
+      "en": "What are you going to write, Thomas?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "thomas",
+      "expr": "gentle",
+      "text": "寫我們鎮上有幾個人，要領幾袋，誰數的。我只寫石磨鎮，別的鎮，我又不認識。",
+      "en": "How many people we have, how many sacks we need, and who counted. Only my own town. I do not know the others.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "他寫得很慢，一筆一筆，跟描字的時候一樣。寫完了，他退後兩步，瞇著眼睛看：「石磨鎮，二百三十一人，四百六十二袋。數的人：湯瑪。」木炭不用等乾，可是他還是吹了吹。",
+      "en": "He writes slowly: \"Two hundred and thirty-one people. Four hundred and sixty-two sacks. Counted by Thomas.\" Then he blows on it.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "寫錯了，賣麵包的會來罵你",
+      "text": "「不對！」\n\n聲音從後面傳過來，大家都嚇了一跳。蘿絲兩手沾滿麵粉，從煮湯的棚子一路衝到牆邊，指著那個數目。\n\n「什麼二百三十一？橋頭那一家，我們出門前一天生了雙胞胎！你還去看過，你還說兩個長得一樣，不知道先抱哪一個！」\n\n湯瑪張著嘴，想了好久。「對耶。」他說，「那是三天前……不對，八天前。我寫這個數目的時候，他們還沒有生。」\n\n他把二百三十一畫掉，寫上二百三十三，又把後面的四百六十二畫掉，改成四百六十六，在「湯瑪」的旁邊加上「蘿絲」。他沒有把舊的擦乾淨，畫掉的字還看得出來。\n\n蘿絲還不放心，又問他有沒有算到她自己。湯瑪說有，妳是第七個，寫在杜根後面。蘿絲問為什麼杜根在她前面，湯瑪說，因為他家離糧倉比較近，蘿絲這才哼了一聲，回去揉她的麵。\n\n圍著看的人裡，有一位戴草帽的老先生走近兩步，用手指頭點著牆上的字，問湯瑪：「畫掉了，那別人不就知道你寫錯過？」\n\n「知道啊。」湯瑪說，「知道的人越多越好。我從前也有一面牆，寫的是一百二十日，寫得又大又漂亮，全鎮的人天天從底下走過去。有人心裡覺得怪怪的，可是沒有人說，因為那是衡塔的大人寫的，怎麼會錯呢？我也是，我就天天描。」\n\n他說到這裡，看見葛蘭也站在人群後面，停了一下，還是接著說了。\n\n「所以我想啊，數目要寫在自己天天看得到的牆上。寫錯了，賣麵包的會來罵你，養鵝的也會來罵你，學校的小孩跑過去，也會問你為什麼這裡塗得黑黑的。你隔壁那個每天只會罵天氣的，也會順便罵你。有人罵，就改得快。」\n\n「要是沒有人來罵呢？」你問。\n\n「那就要擔心了。」湯瑪說，「我那面牆，十七年沒有人罵。」\n\n大家都笑了，連罵天氣的那位先生也笑了，因為他剛好就站在這裡，真的剛剛罵過天氣。可是笑完以後，有幾個人回過頭去看自己鎮上的名字。扛空袋子的約拿走到「銅鍋」前面，站了一下子，把手在褲子上擦了擦，問湯瑪木炭可不可以借他。他不太會寫字，就請後面的人告訴他怎麼寫。後面的人說，銅鍋有一百九十人；再後面有人說，哪有，一百八十八，老鐵匠夫妻去跟女兒住了；又有人說，他們上個月搬回來啦，跟女婿吵架。三個人就在牆前面吵起來，你一句，我一句，把銅鍋鎮每一家的事都說了一遍，誰的腰痛，誰家的牛不下奶，誰跟誰本來要結婚，後來又沒有。旁邊的人越圍越多，也不說要分麥子回家了，伸長脖子在聽。連約拿自己都聽得入迷，忘了自己手上拿著木炭。\n\n最後寫上去的是一百九十。底下簽了三個名字，字一個比一個歪。\n\n你站在那裡，一個字也沒有幫忙寫。你的九百四十行裡，銅鍋鎮你記了八十一個人，你坐在桌子前面問了三天，每個人都很老實地回答你的問題，沒有一個人想到要跟你說，老鐵匠搬回來了。你也沒有問，因為簿子上沒有那一格。\n\n吵完了，大家才發現天氣好像沒有那麼晒了，等了這麼多天，今天的下午過得最快。\n\n葛蘭從人群後面走過來，走到湯瑪旁邊，看著那個畫掉的二百三十一。他看了很久，伸出手指，沿著那條畫掉的線，慢慢地摸過去。\n\n「我寫錯的那一次，」他說，「要是你在旁邊就好了。」\n\n「我在啊。」湯瑪說，「我就在梯子底下，是我打的噴嚏。」",
+      "glossary": [
+        {
+          "word": "入迷",
+          "meaning": "太專心，把別的事都忘了"
+        },
+        {
+          "word": "雙胞胎",
+          "meaning": "同一次出生的兩個孩子"
+        }
+      ],
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "葛蘭轉過頭，看著湯瑪，看了好久好久。蘿絲張大了嘴巴。湯瑪自己也愣住了，他摸摸鼻子，說奇怪，這件事他忘了十七年，怎麼剛剛說著說著，自己就跑出來了。",
+      "en": "Glenn looks at Thomas. Rose's mouth is wide open. Thomas is surprised too. He forgot this for seventeen years, and now it came back.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "我前面跟你說過，這兩個人從來沒有見過面。那句話我寫錯了。我把它畫掉，沒有擦乾淨，留在那裡給你看。",
+      "en": "I told you before that these two men had never met. I was wrong. I crossed that line out, but I left it there for you to see.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "glenn",
+      "expr": "gentle",
+      "text": "扶梯子的那個人，頭髮是黑的，很會說話，一直叫我小心。……我沒有問他叫什麼名字。",
+      "en": "The man who held the ladder had black hair. He told me again and again to be careful. I never asked for his name.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "有問，也不一定記得住。我連自己都忘了。",
+      "en": "Even if you asked, you might not remember. I forgot it myself.",
+      "next": "b08a"
+    },
+    "b08a": {
+      "type": "narration",
+      "text": "到了太陽下山，十一個鎮名後面，有七個寫上了數目。每一個都有畫掉的地方，每一個後面都不只一個名字。林妮抱著紙捲站在牆前面，從左邊看到右邊，嘴唇動來動去，像在找錯字。",
+      "en": "When the sun goes down, seven of the eleven towns have numbers. Every one has something crossed out. Linnie stands there and looks for mistakes.",
+      "listen": "seven",
+      "next": "b08b"
+    },
+    "b08b": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "你們寫的這些……不用先送去核對嗎？",
+      "en": "All these numbers. Do you not have to send them to be checked first?",
+      "next": "b08c"
+    },
+    "b08c": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "妳剛剛沒看到嗎？核對過了啊，吵了一個下午！",
+      "en": "Did you not see? We checked them already! We shouted at each other all afternoon!",
+      "next": "b08d"
+    },
+    "b08d": {
+      "type": "narration",
+      "text": "林妮打開紙捲，好像要記下來，又停住了。她數了數牆上的名字，說她在書塔核對一個鎮，要兩個月。葛蘭在旁邊聽見，沒有說話。他走到牆角最下面，那裡有一小塊空地方，誰也沒有注意過。",
+      "en": "Linnie says it takes her two months to check one town. Glenn hears her. He walks to a small empty place at the bottom of the wall.",
+      "next": "b08e"
+    },
+    "b08e": {
+      "type": "narration",
+      "text": "他蹲下來，寫：「衡塔，兩個人，四袋。」喬安走過去，在後面寫上自己的名字，把炭筆還給他。他拿著炭筆，過了一會兒，才寫了「葛蘭」。他在牆上寫過好多數目，這是第一次寫到自己。",
+      "en": "He writes, \"The scale tower. Two people. Four sacks.\" Joanna signs her name. Then he signs his own. He never counted himself before.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "傍晚，你陪湯瑪坐在洋蔥袋子旁邊，把那本拆成一半的簿子拿給他看。他一行一行看完，問你，忘了寫的那一家，後來怎麼樣了。你說，寇爾把他們寫在他那一半的第一行。",
+      "en": "In the evening you show Thomas your half of the book. He asks about the family you forgot. You say Kober wrote them on his first line.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "「我應該先想好的。」你說，「葛蘭問我，要是少了呢，我說不會。我說得好快。後來我自己記，又跟他一樣漏掉人。我是不是比他還要糟糕？」",
+      "en": "\"I should have thought first,\" you say. \"I told Glenn that nothing would go missing. Then I forgot people, just like him. Am I worse than he is?\"",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "我寫錯了，花了十七年才寄出第二封信。你花了多久？",
+      "en": "I made a mistake, and it took me seventeen years to send my second letter. How long did it take you?",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "你算了一下。門是十二日開的，十三日早上發現少了，十三日夜裡，你就把信投進箱子裡了。「一天。」你說。湯瑪伸出手，把你臉上一塊洗不掉的墨水擦了擦，沒有擦掉。",
+      "en": "You think about it. The grain was gone in the morning, and you sent your letter that night. \"One day,\" you say.",
+      "listen": "night",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "thomas",
+      "expr": "gentle",
+      "text": "那就好。……這個墨好，是我們鎮上的吧？擦不掉的。你就留著，過幾天，它自己會走。",
+      "en": "Good. This is fine ink. Is it from our town? You cannot wash it off. Leave it. It will go away by itself.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "塔底的大秤旁邊，達克已經捲起袖子了。他擺出兩個箱子，一個圓的木桶，一個方的木箱，一樣高，看起來也一樣寬。他問圍著看的人，這兩個裝滿了，是不是一樣多？",
+      "en": "Inside the tower, Dirk has a round barrel and a square box. They look the same size. \"Do they hold the same?\" he asks everyone.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "man",
+      "text": "一樣吧？高一樣，寬也一樣，我看不出來哪裡不一樣。",
+      "en": "The same, I think. They are as high and as wide as each other.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dirk",
+      "text": "從前到我們礦場收糧的人，也是這樣說的。他收的時候用方的，發的時候用圓的。……大人，那不是你派的人，我知道。可是秤是你的。",
+      "en": "That is what the grain man told us. He used the square one to take grain, and the round one to give it. He was a thief. But it was your scale, sir.",
+      "next": "c03a"
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "塔底安靜下來。七井礦場少拿的那些麥子，達克罵過葛蘭很多年，罵到去年冬天，兩個人在穀窖裡喝同一鍋湯，他才不罵了。可是不罵了，跟忘記了，是兩件事，你看得出來，葛蘭也看得出來。",
+      "en": "It is very quiet now. Dirk was angry with Glenn for many years. Last winter they ate from the same pot. But he did not forget.",
+      "next": "c03b"
+    },
+    "c03b": {
+      "type": "line",
+      "speaker": "dirk",
+      "text": "我有個弟兄，那年冬天把自己的份讓給老婆，下坑的時候頭昏，摔斷三根肋骨。我不是要你賠，我要大家看清楚，那一勺是從哪裡不見的。",
+      "en": "One of my men gave his food to his wife that winter. He was weak, and he fell and broke three ribs. I want everyone to see where that grain went.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "秤是我的，那就是我的事。……我來倒。",
+      "en": "Then it is my problem. Let me pour it.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "葛蘭把圓桶裝滿，刮平，抱起來，往方箱裡倒。麥子嘩啦嘩啦流進去，流到最後一粒。大家都伸長了脖子。方箱沒有滿，離箱口還有好大一截，大約是一個手掌的寬度。",
+      "en": "Glenn fills the barrel and pours it all into the box. Everyone looks inside. The box is not full.",
+      "listen": "pours",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "達克的三個箱子",
+      "text": "（達克口述，喬安寫，箱子的樣子也是喬安畫的。一「掌」是一個手掌的寬度。）\n\n【圓桶】桶口從這一邊到那一邊，四掌。深五掌。\n【方箱】每一邊四掌。深也是五掌。\n【會騙人的圓桶】從外面看，跟第一個圓桶一模一樣。可是手伸進去，摸得到裡面墊了一塊厚木板，深只剩四掌。\n\n算圓的，底下那個圓有多大：半徑乘半徑，再乘三點一四。\n算方的，底下那個方有多大：一邊乘一邊。\n底有多大，再乘上有多深，就是裝得下多少。\n\n達克說：不會算也沒有關係。帶一根棍子來，外面量一次高，裡面量一次深。兩次差太多，就請他把底翻過來。\n\n喬安寫：我做這一行三十幾年，沒有把手伸進去摸過。大家都是看外面。",
+      "glossary": [
+        {
+          "word": "半徑",
+          "meaning": "從圓的中心到邊邊的長度"
+        },
+        {
+          "word": "口述",
+          "meaning": "用嘴巴說，請別人寫下來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-own-walls-p01-1",
+          "level": "infer",
+          "prompt": "圓桶和方箱，哪一個裝得比較多？大約多多少？",
+          "choices": [
+            "圓桶，大約多十七立方掌",
+            "方箱，大約多十七立方掌",
+            "方箱，大約多三十立方掌",
+            "一樣多，因為寬和深都一樣"
+          ],
+          "answer": 1,
+          "explanation": "圓桶：2 × 2 × 3.14 × 5＝62.8。方箱：4 × 4 × 5＝80。80 − 62.8＝17.2，方箱多了大約十七立方掌。"
+        },
+        {
+          "id": "m6-own-walls-p01-2",
+          "level": "infer",
+          "prompt": "用會騙人的圓桶發糧，每發一桶，領的人大約少拿幾分之幾？",
+          "choices": [
+            "二分之一",
+            "四分之一",
+            "五分之一",
+            "十分之一"
+          ],
+          "answer": 2,
+          "explanation": "底一樣大，深從五掌變成四掌，少了一掌，就是少了五分之一。發五桶，就等於少一整桶。"
+        },
+        {
+          "id": "m6-own-walls-p01-3",
+          "level": "interpret",
+          "prompt": "達克教的方法不必會算，他真正要大家做的是哪一件事？",
+          "choices": [
+            "自己動手查裡面，不要只看外面",
+            "出門記得帶一根夠長的棍子",
+            "看到圓桶，就把它搬走丟掉",
+            "請喬安把每個箱子都畫下來"
+          ],
+          "answer": 0,
+          "explanation": "棍子只是工具。外面量一次，裡面量一次，就是不要聽人家說「一樣」，自己去看看是不是真的一樣。"
+        }
+      ],
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "……三點一四，我寫了一輩子。棍子，我第一次想到。",
+      "en": "I have written those numbers all my life. I never thought of using a stick.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "dirk",
+      "text": "量的時候，你們自己刮。你刮完，換後面那一家再刮一次。他跟你又不熟，他才不會幫你多留一把，他只會嫌你刮得不夠平。",
+      "en": "When you measure, make the top flat yourself. Then the next family does it again. They do not know you, so they will not help you cheat.",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "達克請大家當場量一斗給全場的人看。照他說的，把五個步驟排好。",
+      "items": [
+        "把麥子倒進斗裡，滿到尖起來",
+        "領的人自己拿木尺，把斗口刮平",
+        "大聲念出來：「一斗。」",
+        "換後面那一家的人，再刮一次",
+        "兩個人都在紙上寫名字"
+      ],
+      "hint": "從倒麥子開始，到寫下來為止",
+      "explanation": "先倒滿才刮得平，念出聲音，旁邊的人才知道在數第幾斗，再換一個不熟的人刮一次。沒有問題了，兩個人才簽名。",
+      "next": "c07a"
+    },
+    "c07a": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "等一下！你們倒來倒去，掉在地上的都沒有人掃！這樣一粒一粒的，夠我烤一個小麵包了！掃帚呢？",
+      "en": "Wait! You are all dropping grain on the floor, and no one is cleaning it! That is enough for a small loaf. Where is the broom?",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "第一個來試的是約拿。他刮完，後面那位抱孩子的太太也刮了一次，又刮下來七粒麥子。她把七粒麥子放回大袋子裡，抬起頭看約拿，約拿的臉紅了，可是他們兩個都笑了。",
+      "en": "Yona goes first. Then the woman behind him makes it flat again, and seven more grains fall off. He turns red, and then they both laugh.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "七粒。……我刮了三十年，都是我自己刮，沒有人說過我刮得不平。",
+      "en": "Seven grains. I did this for thirty years, always alone. No one ever told me that I was seven grains wrong.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "天黑以後，廣場那頭傳來敲釘子的聲音。寇爾在釘那塊洗得很乾淨的空木板。它掛得太高了，他要踮著腳，嘴裡咬著三根釘子，看見你來，用下巴指了指木板的另外一邊。",
+      "en": "After dark, you hear a hammer. Kober is putting up the empty board. He has three nails in his mouth, so he points with his chin.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你剛扶好木板，塔門口忽然「鏘」的一聲。那裡一直立著一個稻草紮的騎士，大家走進走出，都當牠是擺在門邊的東西。現在牠舉起長矛，擋住要進塔的人，眼睛的地方亮著兩點黃光。",
+      "en": "Suddenly there is a loud sound at the tower door. A straw man in armor always stood there. Now it lifts its spear, and no one can go in.",
+      "listen": "armor",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "牠站得比我還久。……你看牠的膝蓋，綁的草都斷了。沒有人來換牠，牠就以為每一個走過來的，都是來搶牠位子的。",
+      "en": "It has stood there even longer than I did. Look at its knees. No one ever came to take its place.",
+      "next": "b1"
+    },
+    "b1": {
+      "type": "battle",
+      "foe": "straw-guard",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "牠的名字回來了，長矛靠在牆上，可是人還是站得直直的。寇爾走過去，跟牠並排站好，站了大約喝一碗湯那麼久，然後說：「我來換你。」稻草騎士慢慢地，一節一節地，坐了下來。",
+      "en": "Its name comes back, but it still stands. Kober goes and stands next to it. \"I will take your place,\" he says. Very slowly, the straw knight sits down.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠坐下來好小喔。",
+      "en": "It looks so small when it sits down.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "寇爾回到木板前面，拿起炭筆。他說他在石門口站了十六年，想過很多事，有一件想得最清楚。他一條一條寫，寫到第一條，手停了一下，看看稻草騎士，又看看你，才寫下去。",
+      "en": "Kober takes the charcoal. He stood at a gate for sixteen years, and he had a lot of time to think. Now he writes down the rules.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "寇爾的排班規矩",
+      "text": "一、先寫好誰來換你，再開始站。\n二、換班的時候，把數目念給下一個人聽。他聽完，自己再念一遍。\n三、想睡就說想睡。說了就可以去睡，不用等到睡著。\n四、數完，叫旁邊那個人再數一次。兩個數目不一樣，都寫下來。\n五、這塊板子掛低一點，小孩也要看得到，也可以來問為什麼。\n\n（第五條寫完，他把木板拆下來，重新釘了一次。）\n\n【有人用別的筆，寫在旁邊】\n問：第四條，兩個數目不一樣，為什麼不先查清楚哪一個對，再寫對的？\n寇爾答：我從前算出來跟大人不一樣，我就想，一定是我錯，我不要說。後來發現我是對的，已經來不及了。先寫下來，再慢慢查。",
+      "glossary": [
+        {
+          "word": "換班",
+          "meaning": "時間到了，換下一個人來做"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-own-walls-p02-1",
+          "level": "interpret",
+          "prompt": "第一條為什麼要寫在「開始站」的前面？",
+          "choices": [
+            "這樣板子上的字，看起來會比較整齊",
+            "因為來換班的人，通常都會遲到很久",
+            "先寫名字的人，可以多領一點冬天的糧",
+            "開始以後才找人，常常就沒有人來換了"
+          ],
+          "answer": 3,
+          "explanation": "寇爾自己就是這樣，沒有先說好誰來換，一站站了十六年。先寫好，才不會變成永遠都是同一個人。"
+        },
+        {
+          "id": "m6-own-walls-p02-2",
+          "level": "infer",
+          "prompt": "寇爾為什麼把釘好的木板拆下來，重新釘了一次？",
+          "choices": [
+            "木板的釘子生鏽，掛不住了",
+            "他想到要掛低，讓小孩也看得到",
+            "有人說他的字太醜，要他重寫",
+            "稻草騎士坐著，會擋住這塊木板"
+          ],
+          "answer": 1,
+          "explanation": "第五條寫的就是「掛低一點，小孩也要看得到」。他寫完發現自己掛得太高，馬上就照規矩改了。"
+        },
+        {
+          "id": "m6-own-walls-p02-3",
+          "level": "interpret",
+          "prompt": "從寇爾的回答看，「兩個數目都寫下來」最重要的用處是什麼？",
+          "choices": [
+            "不會讓覺得自己錯的人，把話吞回去",
+            "可以證明第一個數的人比較聰明",
+            "可以把兩個數目加起來再除以二",
+            "讓寫板子的人有比較多事情可以做"
+          ],
+          "answer": 0,
+          "explanation": "他以前算對了，卻以為自己錯，沒有說。規定兩個都要寫，算出不一樣的人就不用先怕自己丟臉。"
+        }
+      ],
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "木板最下面畫了一排空格，今天晚上要有人看著右邊那一堆。寇爾把炭筆交給你。",
+      "options": [
+        {
+          "text": "在第一格寫上自己的名字。",
+          "next": "d07a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "g6-wrote-self-first"
+            }
+          ]
+        },
+        {
+          "text": "先把第二格指給大家看，問誰願意。",
+          "next": "d07b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "g6-asked-next-first"
+            }
+          ]
+        }
+      ]
+    },
+    "d07a": {
+      "type": "narration",
+      "text": "你在第一格寫下自己的名字，寫得比平常大。寫完了，你沒有放下炭筆，也沒有馬上走過去站，你看著第二格。照第一條，那一格沒有名字，你就不可以開始。",
+      "en": "You write your name in the first box. But you cannot begin yet. The second box is empty, and rule one says so.",
+      "next": "d08"
+    },
+    "d07b": {
+      "type": "narration",
+      "text": "你指著第二格，問有沒有人願意在半夜來換第一個人。大家看看你，又看看彼此。這樣問很奇怪，第一個人是誰都還不知道呢。你把自己的名字寫進第一格，再問一次。",
+      "en": "You point to the second box and ask who can come at midnight. People look at each other. So you write your own name first, and ask again.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "沒有人動。你第一次發現，等人回答的時候，時間走得這麼慢。以前你不等，你會說那我自己來好了。你的嘴巴已經張開，就要說出那一句了，寇爾在旁邊輕輕踩了你一腳。",
+      "en": "No one moves. You want to say, \"Then I will do it myself.\" Kober puts his foot on yours. The second box is still empty.",
+      "listen": "box",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "ona",
+      "text": "半夜那一班，我來。……我種田的，半夜起來看水，看慣了。",
+      "en": "I will come at midnight. I am a farmer. I often get up at night to check the water.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "奧娜接過炭筆，在你的名字下面，寫上她的。她的字小小的，靠得很近，像兩個人坐在同一張板凳上。達克說他要第三班，他不會寫字，就畫了一個圓圈，再畫一根棍子。",
+      "en": "Ona writes her name under yours. The two names look like two people on one bench. Dirk cannot write, so he draws a barrel and a stick.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "peg",
+      "text": "第四格要是沒有人……我可以排最後面。",
+      "en": "If no one wants box four, I can be last.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "kober",
+      "text": "最後一班最難，天亮以前最冷。妳來，我就放心了。",
+      "en": "The last one is the hardest. It is very cold before sunrise. I will feel better if it is you.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "佩格聽到這句話，站直了一點。那天晚上你坐在右邊那一堆前面，燈芯剪得短短的。你不必撐到天亮，你知道半夜會有人來，還知道是誰。你數麥子數得很慢，一次也沒有數錯。",
+      "en": "That night you sit by the right pile with a small lamp. You know that someone will come at midnight, and you know who. You count slowly and well.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "半夜，奧娜來了，兩隻手捧著一杯熱水。你把數目念給她聽：「二千七百。」她也念了一遍：「二千七百。」然後你就去睡覺了。那是你到衡塔以後，睡得最好的一個晚上。",
+      "en": "At midnight, Ona comes with a cup of hot water. \"Twenty-seven hundred,\" you read to her. She reads it back. Then you go to sleep, and you sleep well.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "next-name",
+      "title": "我的下面那一格寫了奧娜",
+      "entry": "湯瑪走了三天，又坐車來。他把石磨鎮的數目寫在衡塔的牆上，寫錯了，蘿絲馬上跑來罵他，他很高興。達克用一根棍子教大家查斗。寇爾寫了五條排班的規矩，第一條是先寫好誰來換你。我寫上自己的名字，下面那一格，奧娜拿筆寫了她的。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "oven-onion"
+        }
+      ]
+    }
+  }
+}
