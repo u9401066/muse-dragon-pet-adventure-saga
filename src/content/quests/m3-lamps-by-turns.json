@@ -1,0 +1,664 @@
+{
+  "questId": "m3-lamps-by-turns",
+  "title": "港口的孩子輪流守燈",
+  "curriculum": [
+    "數 R-3-2",
+    "數 N-3-17",
+    "綜 Bb-II-1"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 11,
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "蒂莉",
+  "note": "雪快融了，你們再過兩天就要往北走。蒂莉把全港的小孩都叫來，說以後起霧，他們要自己敲鐘、自己點燈。",
+  "needs": [
+    "done:m3-two-long-planks"
+  ],
+  "cast": {
+    "girl": "蒂莉",
+    "sailor": "漢克",
+    "shipwright": "歐文",
+    "man": "布魯諾",
+    "elder": "伊妲",
+    "innkeeper": "瑪莎"
+  },
+  "beats": [
+    {
+      "object": "tilly",
+      "at": "a01",
+      "until": "b01",
+      "objective": "蒂莉在旅店召集全港的小孩，去看看她在做什麼"
+    },
+    {
+      "object": "m3slip-post",
+      "at": "b01",
+      "until": "o01",
+      "objective": "太陽快下山了，陪蒂莉到旅店門口看天"
+    },
+    {
+      "object": "hank",
+      "at": "o01",
+      "until": "c01",
+      "objective": "起霧了！跑到棧橋敲鐘"
+    },
+    {
+      "object": "m3turn-baskets",
+      "at": "c01",
+      "until": "d01",
+      "objective": "賣魚的布魯諾把魚籃排成一條船，去坐坐看"
+    },
+    {
+      "object": "owen",
+      "at": "d01",
+      "until": "e01",
+      "objective": "要走的早上，帶著刻好的木片到船匠棚找伊妲"
+    },
+    {
+      "object": "inn",
+      "at": "e01",
+      "objective": "大家都在旅店門口，跟他們說再見"
+    }
+  ],
+  "adds": [
+    {
+      "id": "m3turn-baskets",
+      "kind": "clue",
+      "sprite": "detail-basket",
+      "name": "排成一條船的魚籃",
+      "at": [
+        3,
+        16
+      ],
+      "when": "before",
+      "talk": [
+        "五個空魚籃排成一排，前面尖尖的，像一條船。籃子邊貼著紙條：「魚賣完了，請坐。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "tilly",
+      "talk": [
+        "今天是我這一組！我看見南邊有三朵雲，已經寫在木板上了，還寫了名字。",
+        "歐文師傅真的要兩碗湯。他說他點燈的時候踮腳，很累。"
+      ]
+    },
+    {
+      "object": "hank",
+      "talk": [
+        "昨天晚上我睡得好熟，起來一看，孩子們已經把木板寫好了。……我有偷偷看一眼天空，他們寫得對。",
+        "起霧就敲鐘，不用等誰說。這句話，我們等了十四年才想到。"
+      ]
+    },
+    {
+      "object": "bell-frame",
+      "ending": "ring-first",
+      "talk": [
+        "鐘架上掛著你刻的木片：「起霧，先敲鐘。」木片旁邊畫了三個小人，一起吊在一條繩子上。"
+      ]
+    },
+    {
+      "object": "bell-frame",
+      "ending": "who-sees-rings",
+      "talk": [
+        "鐘架上掛著你刻的木片：「看見霧的人，就去敲。」底下有好多小小的手印，沾著炭粉。"
+      ]
+    },
+    {
+      "object": "martha",
+      "talk": [
+        "你們回來啦？快進來，湯是熱的。佩拉認輸了沒有？她一定又說太鹹。",
+        "芬恩出門了。他的位子我也擦，靠門那個碗的旁邊。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "三月了，屋簷上的冰都滴完了，你們再過兩天就要往北走。蒂莉把全港的小孩叫到旅店，站在椅子上宣布：「你們走了以後，我們要自己守燈、自己敲鐘！」",
+      "en": "It is March. You will leave in two days. Tilly stands on a chair. We will watch the lamps! she says.",
+      "listen": "March",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "上次起霧，大家都在等潮塔，等到半夜。要是那天大家早一點敲鐘，那三條船早就回來喝湯了。",
+      "en": "Last time, we all waited for the tower. We must not wait again.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "我也會老，也會感冒，也會睡過頭。多幾個人會敲，我才放心。可是，有一件事不可以改：起霧的時候，棧橋上一定要有大人。",
+      "en": "I am not young. I need help. But one rule stays. A grown-up must be on the pier.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "蒂莉早就想好了，她把一張大紙攤在桌上。歐文伸長脖子看了看，拿起炭筆，把自己的名字也寫了上去。大家看著他，他說：「怎樣？我個子又不高。」",
+      "en": "Tilly has a big plan on the table. Owen writes his name on it, too. I am not very tall! he says.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "港口守燈輪班表",
+      "text": "從三月七日起，三組人輪流，一天一組。\n\n第一組：蒂莉、丹尼\n第二組：補網家的雙胞胎\n第三組：賣鹽家的小妹、歐文師傅\n\n三月七日　第一組\n三月八日　第二組\n三月九日　第三組\n三月十日　第一組\n（後面照這樣一直輪）\n\n【輪到的人要做什麼】\n一、太陽下山以前，到棧橋看天，看南邊的雲，看旗子。\n二、把看見的寫在漢克叔叔的木板上，也寫上自己的名字。\n三、起霧就敲鐘、點燈。籤上寫晴，也要敲。塔沒有亮，也要點。\n四、一定要先叫大人。沒有大人在棧橋上，就站在岸上敲鍋子。\n\n【輪到的人可以得到什麼】\n瑪莎的熱湯一碗。歐文師傅說他要兩碗。",
+      "questions": [
+        {
+          "id": "m3-lamps-by-turns-p01-1",
+          "level": "retrieve",
+          "prompt": "起霧了，可是天氣籤寫「晴」，輪到的人要怎麼做？",
+          "choices": [
+            "照樣敲鐘、點燈",
+            "先去問送籤的人",
+            "等到潮塔的燈亮",
+            "回旅店喝一碗湯"
+          ],
+          "answer": 0,
+          "explanation": "第三條寫著：「籤上寫晴，也要敲。塔沒有亮，也要點。」"
+        },
+        {
+          "id": "m3-lamps-by-turns-p01-2",
+          "level": "infer",
+          "prompt": "三月十五日是哪一組守燈？",
+          "choices": [
+            "第一組",
+            "第二組",
+            "第三組",
+            "三組一起"
+          ],
+          "answer": 2,
+          "explanation": "第三組是九日、十二日、十五日，每隔三天輪到一次，所以三月十五日是第三組。"
+        },
+        {
+          "id": "m3-lamps-by-turns-p01-3",
+          "level": "interpret",
+          "prompt": "為什麼看見什麼，還要寫上自己的名字？",
+          "choices": [
+            "這樣字才會寫得比較漂亮",
+            "萬一寫錯了，知道要問誰",
+            "名字寫最多的人可以喝湯",
+            "這樣歐文就不會亂寫了"
+          ],
+          "answer": 1,
+          "explanation": "漢克第一次在籤的旁邊寫天氣，也寫了名字。他說，寫錯了，才知道要來找誰。"
+        }
+      ],
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我是哪一組？我可以點燈喔，呼一口氣就點好了！",
+      "en": "What about me? I can light a lamp. One breath!",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你上次呼一口氣，把蒂莉的帽子也點著了。而且，過兩天我們就要走了。",
+      "en": "You burned her hat. And we go in two days.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "幼龍不說話了。牠本來正在笑，耳朵慢慢垂下來。大家忽然都想起這件事，一下子好安靜。蒂莉用力吸了一下鼻子，把紙捲起來：「走，今天是我這一組，去看天！」",
+      "en": "It is quiet. You will leave soon. Tilly takes her plan. Come on! Let us look at the sky.",
+      "listen": "plan",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你們走到旅店門口。柱子上貼著今天的天氣籤：「明日晴，風如常。」太陽還沒下山，南邊的海面上，卻有一條白白的東西，像有人拿毛巾慢慢鋪過來。",
+      "en": "The note says, sunny tomorrow. But look at the sea. There is something white.",
+      "listen": "white",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "是霧！可是籤寫晴耶……要不要先等一下？萬一我們敲了，結果霧沒有來，大家會不會笑我們？",
+      "en": "It is fog! But the note says sunny. Do we wait?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "choice",
+      "prompt": "太陽還有一點點，霧離港口還很遠。你要跟蒂莉說什麼？",
+      "options": [
+        {
+          "text": "「你自己看見了什麼？」",
+          "next": "b04a"
+        },
+        {
+          "text": "「再等一下，看看籤會不會變。」",
+          "next": "b04b"
+        }
+      ]
+    },
+    "b04b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我盯著籤看了好久，它一個字也沒有變。可是霧已經吃掉那塊礁石了！",
+      "en": "I look at the note. It does not change. But I cannot see the rocks now!",
+      "next": "b04a"
+    },
+    "b04a": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "determined",
+      "text": "我看見霧。……我看見霧了！那就敲！丹尼，你去叫我爸爸，我去拿點燈的棍子！",
+      "en": "I see fog. So we ring the bell! Danny, get my dad!",
+      "listen": "ring",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "起霧了！照大家講好的，先做什麼，再做什麼？",
+      "items": [
+        "看見南邊起霧，大聲告訴大家",
+        "跑去叫漢克到棧橋上來",
+        "漢克站好了，一起敲三響鐘",
+        "把三根燈柱的燈都點起來",
+        "數回來的船，一條也不能少"
+      ],
+      "explanation": "先告訴大家，再請大人來。漢克站在棧橋上，孩子才可以上去敲鐘。鐘和燈都有了，船才找得到路，最後要數一數，確定大家都回來了。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "蒂莉敲了第一下鐘",
+      "text": "漢克跑到棧橋的時候，一隻腳穿靴子，一隻腳穿拖鞋。\n\n「我在這裡！」他喊，「敲！」\n\n蒂莉抓住鐘繩。那條繩子比她的手臂還粗。她看看她爸爸，她爸爸把兩隻手背到後面去，表示他不會幫忙。\n\n那天晚上沒有人叫他們等。沒有人說，再看看好了。\n\n她用力往下拉。\n\n鐘沒有響。她整個人倒是被繩子吊了起來，兩隻腳在半空中踢。\n\n丹尼跑過去，抱住她的腰。賣鹽家的小妹抱住丹尼。今天不是她那一組，可是沒有人叫她走開。一，二，三，三個人一起往下坐。\n\n噹——\n\n聲音好大，從腳底一直震到頭頂。霧鐘好像也嚇了一跳，自己又多響了兩聲。\n\n岸上，第一盞燈亮了。然後是第二盞。第三盞旁邊，歐文拿著點火的棍子，腳尖踮得高高的。他個子真的不高。\n\n有人從家裡出來，問：「潮塔亮了嗎？」\n\n「沒有！」補網家的雙胞胎一起回答，「是我們亮了！」\n\n那個人站了一下，把手上的包袱放下來，走過去替歐文扶梯子。\n\n霧進港了，什麼都看不見。大家豎起耳朵聽。\n\n安諾舉著燈站在棧橋最前面，嘴裡小聲念著：「左邊老牙，右邊小牙，中間走。」補網家的雙胞胎蹲在他旁邊，手裡拿著準備好的乾毛巾。\n\n划水的聲音。一條船。\n\n「一！」蒂莉大喊。\n\n又一條。「二！」\n\n「三！」「四！」\n\n第五條船慢慢靠過來。船頭那個漁夫你認得，十二月那天，就是他在霧裡轉到半夜，還以為瑪莎在叫大家吃消夜。\n\n他跳上棧橋，看看鐘，看看三盞燈，又看看吊在繩子上還沒下來的蒂莉。\n\n「今天這麼早啊？」他說，「我的魚都還沒有睡著呢！」",
+      "next": "b04c"
+    },
+    "b04c": {
+      "type": "line",
+      "speaker": "sailor",
+      "expr": "gentle",
+      "text": "我三十歲才第一次自己守鐘，敲完手抖了一個晚上。妳才九歲，手一點也沒有抖。",
+      "en": "I was thirty the first time. My hands shook. You did well!",
+      "listen": "first",
+      "next": "b04d"
+    },
+    "b04d": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "有抖啦！我抖得好厲害，只是繩子也在抖，所以你看不出來。",
+      "en": "They shook, too! You did not see it.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "那天晚上，瑪莎的湯還沒有滾，出海的人就全部回來了。漢克坐在爐子旁邊，一邊換靴子，一邊寫鐘守簿。寫完，他翻到去年十二月那一頁，放在旁邊，叫你念給大家聽。",
+      "en": "Everyone is home. The soup is not even hot. Hank writes in his book. You read two pages.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "鐘守簿的兩頁",
+      "text": "【去年十二月】\n三條船出海。籤：明日晴。\n下午四點半　起霧。大家到岸上，等潮塔點燈。\n晚上八點　潮塔沒有亮。開始敲鍋子。\n晚上十點　第一條船回來。\n半夜十二點　第三條船回來。船頭撞壞一塊。\n\n【今年三月七日】\n五條船出海。籤：明日晴。\n下午五點半　蒂莉看見霧。\n下午五點四十分　敲鐘，點燈。\n下午六點　第一條船回來。\n下午六點四十分　第五條船回來。都沒有撞到。\n\n潮塔今天也沒有亮。\n可是今天沒有人在等它。\n\n（最下面有一行，字大大的，不是漢克寫的。）\n我敲的！蒂莉。還有丹尼。還有賣鹽家的小妹，她沒有輪到，她是來幫忙的。",
+      "questions": [
+        {
+          "id": "m3-lamps-by-turns-p02-1",
+          "level": "retrieve",
+          "prompt": "三月七日那天，從看見霧到敲鐘，隔了多久？",
+          "choices": [
+            "三個半鐘頭",
+            "二十分鐘",
+            "四十分鐘",
+            "十分鐘"
+          ],
+          "answer": 3,
+          "explanation": "五點半看見霧，五點四十分敲鐘，中間隔了十分鐘。"
+        },
+        {
+          "id": "m3-lamps-by-turns-p02-2",
+          "level": "infer",
+          "prompt": "去年十二月，從起霧到開始敲鍋子，為什麼隔了那麼久？",
+          "choices": [
+            "大家找不到鍋子",
+            "大家在等潮塔點燈",
+            "漢克沒有看見起霧",
+            "漁船說不用幫忙"
+          ],
+          "answer": 1,
+          "explanation": "簿子上寫，下午四點半起霧，大家到岸上等潮塔點燈，等到晚上八點塔沒有亮，才開始敲鍋子。中間等了三個半鐘頭。"
+        },
+        {
+          "id": "m3-lamps-by-turns-p02-3",
+          "level": "evaluate",
+          "prompt": "哪一件事最能證明，新的做法比較好？",
+          "choices": [
+            "三月的船多，也更早回來",
+            "三月的湯比十二月的好喝",
+            "蒂莉的字寫得比漢克的大",
+            "三月七日的潮塔沒有亮"
+          ],
+          "answer": 0,
+          "explanation": "三月有五條船，比十二月多兩條，六點四十分就全部回來，也沒有撞壞。十二月要到半夜。兩次潮塔都沒有亮，差別在於有沒有人先敲鐘。"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第二天太陽快下山的時候，賣魚的布魯諾把空魚籃一個一個排在地上，排成一條船的樣子。蒂莉他們爬進去坐好，等著他。他手裡拿著一根比人還高的舊竹篙，站在最前面。",
+      "en": "Bruno sells fish. He puts his baskets in a line. It looks like a boat! The children sit in it.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "branch",
+      "if": {
+        "flag": "done:q3-last-boat"
+      },
+      "then": "c03a",
+      "else": "c03b"
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "你們第一次跟他坐魚籃「過河」，他還不知道自己從前做什麼。現在他天天等孩子們來，扶他們坐好，看看上坡的路還有沒有人在跑，才肯開船。",
+      "en": "You know this game. Bruno waits for everyone. Nobody is late.",
+      "next": "c04"
+    },
+    "c03b": {
+      "type": "narration",
+      "text": "漢克說，布魯諾每天收魚攤，都要朝上坡的路喊「過河囉」，喊完數到二十，才肯回家。三燈港只有海，沒有河。他自己也說不出來為什麼要喊，孩子們就陪他玩。",
+      "en": "Every day, Bruno shouts, cross the river! But there is no river here. He does not know why.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你也找了一個籃子坐下，幼龍擠在你後面。布魯諾把竹篙往地上一插，看著前面，好像前面真的有一條好寬的河。他的嘴巴自己打開了：「渡船欲開矣！」",
+      "en": "You sit in a basket, too. Bruno looks far away. Then his mouth opens. The boat will go now!",
+      "listen": "boat",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "「渡船欲開矣」是渡口話。你猜布魯諾在說什麼？",
+      "options": [
+        {
+          "text": "渡船要開了",
+          "next": "c06a"
+        },
+        {
+          "text": "渡船已經壞了",
+          "next": "c06b"
+        },
+        {
+          "text": "渡船明天再來",
+          "next": "c06c"
+        }
+      ]
+    },
+    "c06b": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "不是啦！要是船壞了，他就不會叫我們抓好了。你看他的竹篙，已經準備要推了！",
+      "en": "No! Look at him. He is ready to go!",
+      "next": "c06a"
+    },
+    "c06c": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "不是啦！要是明天才來，我們坐在這裡做什麼？你看他的竹篙，已經準備要推了！",
+      "en": "No! We go now! Look at him.",
+      "next": "c06a"
+    },
+    "c06a": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "surprised",
+      "text": "渡船要開了……對，要開船以前，都要這樣喊。奇怪，我剛才是說了哪裡的話？",
+      "en": "The boat will go now. Yes. But who taught me that?",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "是渡口話，瑪莎和漢克也會說。布魯諾先生，您從前是在哪一個渡口撐船？",
+      "en": "Martha talks like that, too. Where was your river?",
+      "listen": "river",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "sad",
+      "text": "我想得起竹篙，想得起河水是灰灰的，想得起有個綁辮子的女孩，每次都最後一個跑來。就是想不起那個地方叫什麼。",
+      "en": "I remember the water. I remember a girl. She was always late. I do not remember the name.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "你沒有替他猜。你拿出小木片，寫上「還不知道，先空著」，問他要不要。布魯諾把它掛在竹篙最上面，看了很久，說：「好。這樣她要是來了，就知道我也在找。」",
+      "en": "You do not guess. You give him a piece of wood. We do not know. He hangs it on his boat pole.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "到對岸了嗎？我可以下船了嗎？……嗝。",
+      "en": "Are we there? Can I get out? Burp!",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "大家一起回頭看。幼龍坐的那個籃子裡，本來還有三條沒賣完的魚。現在籃子空空的，只剩下幼龍，和一根黏在牠鼻子上的魚骨頭。",
+      "en": "There were three fish in that basket. Now there is only a dragon.",
+      "listen": "basket",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "三月九日，要走的早上到了。你起得很早，自己走到船匠棚。這兩個月，你在伊妲旁邊刻了好多木片，每一次都只得到一個字：「淺。」今天你帶來最後一塊。",
+      "en": "It is March nine. You go to Ida. You have one more piece of wood for her.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "choice",
+      "prompt": "這一塊要掛在鐘架上，留給守燈的人。你刻的是……",
+      "options": [
+        {
+          "text": "「起霧，先敲鐘。」",
+          "next": "d03",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ring-first"
+            }
+          ]
+        },
+        {
+          "text": "「看見霧的人，就去敲。」",
+          "next": "d03",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "who-sees-rings"
+            }
+          ]
+        }
+      ]
+    },
+    "d03": {
+      "type": "narration",
+      "text": "伊妲用大拇指從第一筆摸到最後一筆，再從最後一筆摸回來。沙，沙。她把木片翻到背面看了看，又翻回來。你屏住呼吸，連幼龍都屏住呼吸。",
+      "en": "Ida touches the words. She looks at the back. You do not breathe. The dragon does not breathe.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "gentle",
+      "text": "剛好。",
+      "en": "Just right.",
+      "listen": "right",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "shipwright",
+      "expr": "surprised",
+      "text": "剛好？她說剛好？安諾等了三個月才聽到一次！我認識她四十年，她連一次都沒有對我說過！",
+      "en": "Just right? She never says that to me!",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "你，也剛好。愛吵。",
+      "en": "You are just right, too. Too loud.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "歐文摸著鬍子，想了好久，還是不知道自己到底有沒有被誇獎。伊妲已經低下頭，又在刻下一塊牌子了。她刻的第一行，還是先空著。",
+      "en": "Owen thinks about it. Is that good or bad? Ida does not look up. She cuts the next tag.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "旅店門口站滿了人。瑪莎抱著一個用毛巾包了三層的陶罐，放到希爾薇手上。往北走六天，會到岔路旅店，那裡的廚娘佩拉年年都跟她爭誰的湯好喝。這一罐，就是要送去叫佩拉認輸的。",
+      "en": "Everyone is at the door. Martha has a jar of soup. Take it to the next inn. Their cook must try it!",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "路上不可以偷喝。……好啦，要是真的很冷，可以喝一口。一人一口！我說的是人的一口，不是龍的一口。",
+      "en": "Do not drink it. OK, one mouth each. A small mouth, not a dragon mouth!",
+      "listen": "mouth",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "芬恩也揹起他的大貨架。他要往北走，一個鎮一個鎮去敲門，替瑪莎找珂拉。前面一段路，剛好跟你們一起走。瑪莎替他把橘紅色的頭巾拉正，拉了好幾次。",
+      "en": "Finn has his big bag. He will go north and look for Cora. Martha fixes his scarf again and again.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "gentle",
+      "text": "冬天要記得回來。我等你轉來。",
+      "en": "Come back in winter. I will wait for you.",
+      "listen": "wait",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "choice",
+      "prompt": "「我等你轉來」也是渡口話。瑪莎在跟芬恩說什麼？",
+      "options": [
+        {
+          "text": "你走慢一點，我跟你去",
+          "next": "e06b"
+        },
+        {
+          "text": "我等你回來",
+          "next": "e06a"
+        },
+        {
+          "text": "你要把貨架轉過來",
+          "next": "e06c"
+        }
+      ]
+    },
+    "e06b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是她沒有揹包包，還穿著圍裙。她是要在家裡等吧？",
+      "en": "But she has no bag. She will wait at home.",
+      "next": "e06a"
+    },
+    "e06c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "貨架沒有反啊。她剛剛說了冬天，是要他冬天回來吧？",
+      "en": "His bag is OK. She means, come back in winter.",
+      "next": "e06a"
+    },
+    "e06a": {
+      "type": "narration",
+      "text": "芬恩聽懂了。十四年來，他每次出門，從來沒有人站在門口這樣送他。他張開嘴，想說一句海語，又想說一句洛恩話，最後什麼也沒說出來，只是點頭，點了三次。",
+      "en": "Finn knows it. He cannot talk. He nods three times.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "回頭看見三盞燈",
+      "text": "蒂莉說她不哭。\n\n她把一張摺得小小的紙塞進你手裡，說：「到了再看。」然後她轉過身，很用力地擦鼻子，擦完又轉回來：「我沒有哭，是風。」\n\n漢克跟希爾薇握手，握得好久。安諾跟幼龍握手，被牠的爪子勾到袖子，兩個人解了半天。歐文說他很忙，沒有空來，可是你看見他站在船匠棚的屋頂上，假裝在修一片沒有破的瓦。\n\n「好了，走吧，」瑪莎說，「再不走，湯要涼了。」\n\n她每次都是這樣說的。\n\n你們往北走。路慢慢往上爬，海慢慢往下沉。芬恩的貨架在前面，叮，叮，走一步響一聲。幼龍一直回頭，後來乾脆倒著走，撞到希爾薇三次。希爾薇抱著湯罐，走得比抱小龍還要小心。\n\n走到山坡最高的地方，幼龍忽然說：「你們看！」\n\n你回過頭。\n\n三燈港變得好小，旅店只有一塊麵包大，棧橋只有一根湯匙長。太陽已經出來了，天也很晴，根本不需要點燈。\n\n可是三盞燈都亮著。\n\n一盞給出門的人。一盞給回家的人。一盞給還沒到的人。\n\n你想起另外一個山坡。那一次，你一個人數了四十一盞燈，沒有告訴別人你想家。\n\n「我想家。」這一次，你說了出來。\n\n希爾薇把湯罐換到另一隻手，空出一隻手來牽你。\n\n「我也是。」她說。過了一會兒，她又說：「可是我不記得是哪裡。」\n\n你們站在那裡，看了好久。遠遠的，傳來一聲鐘。\n\n今天沒有霧，那是送船的鐘。送你們的。\n\n你打開蒂莉的紙。上面畫著一條龍、一個騎士，還有一個小小的你。底下寫著三個字，每個字都刻得很用力，把紙都戳破了：\n\n「要回來。」",
+      "glossary": [
+        {
+          "word": "瓦",
+          "meaning": "蓋在屋頂上的薄片"
+        }
+      ],
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "下了山坡，海就看不見了。你一邊走，一邊想著還沒想通的事。從前每三天就有一艘船，從一個地方來到三燈港。那麼多人認識它，卻沒有一個人說得出它的名字。",
+      "en": "You walk and think. A boat came every three days. From where? Nobody knows the name.",
+      "listen": "days",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Look at the signpost.” 岔路旅店的路口，有全王國最大的路標。船牌上沒有的地名，說不定路標上會有。",
+      "en": "Look at the signpost. The big one, by Harold’s inn. Maybe the name is there.",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "那裡也有旅店，有旅店就有湯！……還有，希爾薇，妳剛才走路的時候，罐子有沒有漏？要不要我幫忙檢查一下？",
+      "en": "An inn has soup! And Sylvie, is the jar OK? I can look inside!",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "branch",
+      "if": {
+        "flag": "ring-first"
+      },
+      "then": "end1",
+      "else": "end2"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "ring-first",
+      "title": "鐘架上掛著「起霧，先敲鐘」",
+      "entry": "籤上還是寫晴，霧還是來了。蒂莉帶著港口的孩子排好班，沒有等籤，也沒有等潮塔，自己敲鐘、點燈，五條船天剛黑就全部回家。我刻的木片，伊妲說「剛好」。我們帶著一罐湯往北走，回頭看，天那麼亮，三盞燈都為我們點著。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "who-sees-rings",
+      "title": "誰先看見起霧，誰就去敲鐘",
+      "entry": "我們要走了，蒂莉把守燈的事接過去。她看見霧，沒有等別人告訴她，就叫大家敲鐘，五條船天剛黑就全部回家。布魯諾喊「渡船欲開矣」，瑪莎跟芬恩說「我等你轉來」。沒有人知道那是哪個渡口。回頭看，三盞燈都亮著。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    }
+  }
+}
