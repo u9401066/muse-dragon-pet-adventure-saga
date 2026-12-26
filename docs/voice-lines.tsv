@@ -1802,7 +1802,7 @@ m3-ship-that-waits/c31.mp3	sailor	I will say it for the tower. Come in!
 m3-ship-that-waits/c32.mp3	woman	You are the bell. You are not the light.
 m3-ship-that-waits/c33.mp3	narrator	Hank is sad. Tully looks at his small boat. She has an idea!
 m3-ship-that-waits/c34.mp3	woman	Big ship, no. Small boats, yes!
-m3-ship-that-waits/c35.mp3	narrator	The big ship waits here. Small boats can come and go. Everyone is happy.
+m3-ship-that-waits/c35.mp3	narrator	The big ship waits here. Small boats can come and go. The sea people stay in their boats. Everyone is happy.
 m3-ship-that-waits/c36.mp3	narrator	Someone stands far away. Her hair is white. Her hat is in her hand.
 m3-ship-that-waits/c37.mp3	woman	Captain Hailey asks: Is Finn here?
 m3-ship-that-waits/c38.mp3	narrator	The captain wants to know about Finn. She looks at the land. She does not look at you.
@@ -1813,7 +1813,7 @@ m3-ship-that-waits/c42.mp3	sailor	This is old wood. I see no words. I used it to
 m3-ship-that-waits/c43.mp3	sylvie	This sign is almost fourteen years old. The words went white. Nobody could read it.
 m3-ship-that-waits/c44.mp3	sailor	I sat on it for years! I sat on the answer.
 m3-ship-that-waits/c45.mp3	dragon	So many years for one lamp?
-m3-ship-that-waits/c45b.mp3	sailor	The boat from the island stopped, too. It is too far for my small boat.
+m3-ship-that-waits/c45b.mp3	sailor	The boat from the island stopped, too. Now only a wood boat comes. They do not know about the light. It is too far for my small boat.
 m3-ship-that-waits/c46.mp3	narrator	You look to the south. There is no light.
 m3-ship-that-waits/d01.mp3	narrator	Finn is at his shop. He puts the fish in the wrong place. He does it again.
 m3-ship-that-waits/d02.mp3	sylvie	Finn, someone asks for you.
@@ -2321,7 +2321,7 @@ m3-thirty-one-boats/c08.mp3	sylvie	Hank writes in his book every day. Let us ask
 m3-thirty-one-boats/d01.mp3	narrator	Hank opens his book. He has many old weather notes. He keeps them all.
 m3-thirty-one-boats/d02.mp3	sailor	I wrote next to them. Right or wrong? Please read them.
 m3-thirty-one-boats/d03.mp3	narrator	Tilly puts the new notes in a line. Sunny, sunny, sunny. They are all the same!
-m3-thirty-one-boats/d04.mp3	dragon	But it does rain. I was wet yesterday!
+m3-thirty-one-boats/d04.mp3	dragon	But it does rain! On the way here, the note said sunny. I was wet!
 m3-thirty-one-boats/d05.mp3	sailor	I read the notes every day. I never saw this. Why does she not write "stay home" now?
 m3-thirty-one-boats/d06.mp3	narrator	Nobody knows. The same paper. The same ink. Owen puts the old note back.
 m3-thirty-one-boats/d07.mp3	sylvie	We do not know why. But the boats go out tomorrow. What can we do?
@@ -2330,16 +2330,19 @@ m3-thirty-one-boats/d09.mp3	sailor	Me? What if I am wrong?
 m3-thirty-one-boats/d10.mp3	shipwright	Then I will laugh for three days. She was wrong many times, too.
 m3-thirty-one-boats/d11.mp3	sailor	OK. Let us practice. Look at the clouds, the flags, and the birds.
 m3-thirty-one-boats/d12.mp3	narrator	The clouds are low and dark. The flags are moving. The birds go into the boat shed.
+m3-thirty-one-boats/d12a.mp3	narrator	A young man is ready to go. The note says sunny, he says. No boat, no fish! He looks at Hank.
+m3-thirty-one-boats/d12b.mp3	sailor	Wait for me. No rain? Then I will give you a basket of fish. But look up first.
 m3-thirty-one-boats/d14b.mp3	girl	No! The clouds are coming here. The birds are hiding. Look again.
-m3-thirty-one-boats/d14a.mp3	narrator	They tie up the boats. Then it rains very hard. The wet note says sunny. Hank was right!
-m3-thirty-one-boats/d15.mp3	sailor	I was right! I can still do it!
+m3-thirty-one-boats/d14a.mp3	narrator	They tie up the boats. Then it rains very hard. The waves are big. The wet note says sunny. The young man looks at his boat. It is safe.
+m3-thirty-one-boats/d15.mp3	sailor	I was right! I can still do it! And I keep my fish.
+m3-thirty-one-boats/d15a.mp3	narrator	The young man gives Hank some dried fish. Can I ask you again tomorrow? he says.
 m3-thirty-one-boats/e01.mp3	narrator	The rain stops. You go back to the post. The note is wet, but it is still there. Hank has a pen. He looks up at the sky.
-m3-thirty-one-boats/f01.mp3	narrator	Arno makes a board. Hank writes on it. No rain in the morning. Come back before lunch. Hank.
+m3-thirty-one-boats/f01.mp3	narrator	Arno makes a board. Hank writes on it. Rain tonight. No rain in the morning. Come back before lunch. Hank.
 m3-thirty-one-boats/f02.mp3	shipwright	You wrote your name?
 m3-thirty-one-boats/f03.mp3	sailor	Yes. If I am wrong, come and find me.
 m3-thirty-one-boats/f04.mp3	narrator	Owen looks at the sea. Not bad, he says. Hank is very happy.
 m3-thirty-one-boats/g01.mp3	narrator	Three men come to Hank. Look at the south, he says. Low clouds. Come back before lunch.
-m3-thirty-one-boats/g02.mp3	narrator	A young man looks up for a long time. I only read the note, he says. I forgot to look at the sky.
+m3-thirty-one-boats/g02.mp3	narrator	The young man looks up for a long time. I only read the note, he says. I forgot to look at the sky.
 m3-thirty-one-boats/g03.mp3	sailor	That is fine. Look every day. Then tell me, too.
 m3-thirty-one-boats/h01.mp3	dragon	I have a note, too! Lunch tomorrow, tummy as usual. Put it up, please!
 m3-thirty-one-boats/h02.mp3	narrator	Tilly puts it on the post. At lunch, everyone says, this note is always right!
@@ -2348,7 +2351,7 @@ m3-thirty-seven-lamps/a01.mp3	narrator	The big ship is still outside. You go to 
 m3-thirty-seven-lamps/a02.mp3	sailor	My grandpa taught me. Open, close. That is short. One, two, three, close. That is long.
 m3-thirty-seven-lamps/a03.mp3	narrator	Short, short, long. That means, come in. A small light answers from the ship. Hank does not know it.
 m3-thirty-seven-lamps/a04.mp3	sailor	I cannot read their light. They cannot read my light.
-m3-thirty-seven-lamps/a05.mp3	narrator	Tully comes in a small boat. She does not step on the pier. The tower did not say, come in.
+m3-thirty-seven-lamps/a05.mp3	narrator	Tully comes in a small boat. She does not step on the pier. The tower did not say, come in. She is very tall!
 m3-thirty-seven-lamps/a06.mp3	woman	Hank! Your lamp says nothing!
 m3-thirty-seven-lamps/a07.mp3	sailor	I made three lights! And you? What did you say?
 m3-thirty-seven-lamps/a08.mp3	woman	I said, WHAT?
@@ -2368,6 +2371,8 @@ m3-thirty-seven-lamps/c04.mp3	girl	That means, I need help!
 m3-thirty-seven-lamps/d01.mp3	narrator	You run back to Tully. She reads the old paper. This is her writing, she says.
 m3-thirty-seven-lamps/d02.mp3	girl	Look in your book, Tully! Maybe it is at the back!
 m3-thirty-seven-lamps/d03.mp3	narrator	Tilly looks and looks. It is not in the book. The old book was very big. The new book is small.
+m3-thirty-seven-lamps/d03a.mp3	girl	Then take the pot off the book! Let us go and get it!
+m3-thirty-seven-lamps/d03b.mp3	woman	The pot was very hot. The old book is black now.
 m3-thirty-seven-lamps/d04.mp3	woman	My grandma’s light is here. Look. Oh?
 m3-thirty-seven-lamps/d05.mp3	narrator	She looks again. Her grandma’s light is not there. She had this book for years. She did not know.
 m3-thirty-seven-lamps/d06.mp3	woman	I know the book. I forgot my grandma’s light.

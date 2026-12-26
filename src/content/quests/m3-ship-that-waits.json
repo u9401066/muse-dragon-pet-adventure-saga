@@ -820,8 +820,8 @@
     },
     "c35": {
       "type": "narration",
-      "text": "大船照海民的規矩，留在外面等燈。小船照港口的規矩，跟岸上說一聲就能來去。這樣誰也沒有破壞規矩，湯也送得過來了。漢克高興得把帽子戴反了。",
-      "en": "The big ship waits here. Small boats can come and go. Everyone is happy.",
+      "text": "大船照海民的規矩，留在外面等燈。小船照港口的規矩，跟岸上說一聲就能來去，只是塔燈還沒有請他們，海民的腳先不踩上岸。漢克高興得把帽子戴反了。",
+      "en": "The big ship waits here. Small boats can come and go. The sea people stay in their boats. Everyone is happy.",
       "next": "c36"
     },
     "c36": {
@@ -889,7 +889,7 @@
     "c43": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "四百一十三年，就是十四年前的春天。原來塔早就告訴大家，燈在修理，請先在外面等。可是告示上的字變白了，誰也讀不到。",
+      "text": "上面寫四百一十三年的春天，到現在快要十四年了。原來塔早就告訴大家，燈在修理，請先在外面等。可是告示上的字變白了，誰也讀不到。",
       "en": "This sign is almost fourteen years old. The words went white. Nobody could read it.",
       "next": "c44"
     },
@@ -911,8 +911,8 @@
     "c45b": {
       "type": "line",
       "speaker": "sailor",
-      "text": "對啊，我也覺得很奇怪。從前遠燈島常常有船來，也是從那年開始就不來了。那裡太遠，小船划不到，所以沒有人去問過。",
-      "en": "The boat from the island stopped, too. It is too far for my small boat.",
+      "text": "對啊，我也覺得很奇怪。從前遠燈島每十天就有一艘客船，也是從那年起就不來了。現在只有買木頭的貨船，問他們燈怎麼了，他們也說不知道。島太遠，我的小船划不到。",
+      "en": "The boat from the island stopped, too. Now only a wood boat comes. They do not know about the light. It is too far for my small boat.",
       "next": "c46"
     },
     "c46": {
