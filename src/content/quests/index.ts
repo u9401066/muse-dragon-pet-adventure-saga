@@ -17,6 +17,7 @@ import m3WhatToWrite from './m3-what-to-write.json';
 import m4BootMender from './m4-boot-mender.json';
 import m4DryTheLambs from './m4-dry-the-lambs.json';
 import m4ExtraBoots from './m4-extra-boots.json';
+import m4FiveSlips from './m4-five-slips.json';
 import m4SunnyTomorrow from './m4-sunny-tomorrow.json';
 import m4TwoMaps from './m4-two-maps.json';
 import m5AiringDay from './m5-airing-day.json';
@@ -242,6 +243,7 @@ export const files: readonly unknown[] = [
   m4BootMender,
   m4DryTheLambs,
   m4ExtraBoots,
+  m4FiveSlips,
   m4SunnyTomorrow,
   m4TwoMaps,
   m5AiringDay,
