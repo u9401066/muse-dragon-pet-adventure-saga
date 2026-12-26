@@ -3,7 +3,7 @@ import type { ReactNode } from 'react';
 import { STAMP } from './version.ts';
 import type { ReadingLevel } from '../content/schema.ts';
 import type { GameAction } from '../save/actions.ts';
-import type { SaveData, Subject, Subtitle } from '../save/types.ts';
+import type { SaveData, Subject, Subtitle, TalkMode } from '../save/types.ts';
 import { readingLevels } from './content.ts';
 import { PACING, SIZES } from './desk.ts';
 import { SoundChoice, TimeChoice } from './Title.tsx';
@@ -13,6 +13,8 @@ import { voice } from './voice.ts';
 const NAME: Partial<Record<Subject, string>> = { chinese: '國語', math: '數學', english: '英語', science: '自然', social: '社會' };
 const LEVELS: readonly [ReadingLevel, string, string][] = [['retrieve', '找出訊息', '文章直接寫到的事'], ['infer', '推論', '沒有明說，要自己連起來'], ['interpret', '詮釋', '說明人物為什麼這樣做'], ['evaluate', '評鑑', '判斷哪個說法有根據']];
 const SUBTITLES: readonly [Subtitle, string][] = [['zh', '中文'], ['both', '中英對照'], ['en', '只有英文'], ['listen', '先聽再看']];
+
+const TALKS: readonly [TalkMode, string][] = [['quiet', '安靜'], ['normal', '適中'], ['chatty', '健談'], ['off', '關']];
 
 const Meter = ({ label, value, text }: { label: string; value: number; text: string }) =>
   <div className="need"><span>{label}</span><i role="meter" aria-label={label} aria-valuenow={Math.round(value)} aria-valuemin={0} aria-valuemax={100}><b style={{ width: `${value}%` }} /></i><span>{text}</span></div>;
@@ -49,6 +51,9 @@ export function Settings({ head, save, act }: { /** 面板的分頁列 */ head: 
         <fieldset><legend>路上遇見影子</legend>{([[true, '會'], [false, '不會']] as const).map(([v, t]) => (
           <label key={t}><input type="radio" name="encounters" checked={settings.encounters === v} onChange={() => act({ type: 'encounters', on: v })} />{t}</label>))}</fieldset>
         <p className="soft">在大地圖上走遠路，偶爾會遇見失名者的影子。可以練習，也可以繞開，不管輸贏，東西都不會少。</p>
+        <fieldset className="wrap"><legend>路上的話</legend>{TALKS.map(([v, t]) => (
+          <label key={v}><input type="radio" name="talk" checked={settings.talk === v} onChange={() => act({ type: 'talk', mode: v })} />{t}</label>))}</fieldset>
+        <p className="soft">在城鎮裡走路的時候，偶爾會聽見旅伴說一兩句話，不用停下來。聽過的都收在手札的「見聞」裡。</p>
         <fieldset className="wrap"><legend>對話字幕</legend>{SUBTITLES.map(([v, t]) => (
           <label key={v}><input type="radio" name="subtitle" checked={settings.subtitle === v} onChange={() => act({ type: 'subtitle', mode: v })} />{t}</label>))}</fieldset>
         <p className="soft">石磨鎮第一章有錄好的英文配音。其他地方{voice.canSay('') ? '先用這臺裝置的英文語音代替。' : '還沒有配音，這臺裝置也沒有英文語音，所以聽不到聲音。'}長篇的信和故事不配音，讓孩子自己讀；海語的紙頁可以按「念給我聽」。</p>

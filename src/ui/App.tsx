@@ -50,6 +50,7 @@ import { Practice } from './Practice.tsx';
 import { Evolve, Nest } from './Nest.tsx';
 import { Choices } from './Quiz.tsx';
 import { calling, panelOf, PANELS, type PanelId, type Tab, tabsOf } from './panels.ts';
+import { Overheard } from './Overheard.tsx';
 import { PartEnd } from './PartEnd.tsx';
 import { RealmMap } from './RealmMap.tsx';
 import { Recap } from './Recap.tsx';
@@ -385,6 +386,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       {free && <button type="button" className="cog" aria-label="系統：存檔、設定、說明" onClick={() => openPanel('system')} />}
       <Stick hidden={!free} tip={!!save && !save.progress.flags.includes(TIP)} onPush={() => { if (free && book.current && !book.current.save.progress.flags.includes(TIP)) act({ type: 'flag', flag: TIP }); }} />
       <Arrive show={where === 'zone' && overlay?.kind !== 'battle'} />
+      {/* 有提示、帶路、對手或任務就在手邊時，路上的話都讓開 */}
+      {save && world && <Overheard zone={where === 'zone' ? zone.id : null} open={free && !wait && !guiding && !toast && !scene.alone && !scene.early && near?.kind !== 'foe' && !(near && near.id === guide) && save.progress.flags.includes(TIP)} indoors={() => world.zoneScene.indoors} save={save} act={act} />}
       {free && where === 'zone' && !guiding && near && (
         <button type="button" className="act" onClick={touch}>{near.kind === 'gate' ? near.label : near.kind === 'npc' ? `和${near.name}說話` : near.kind === 'foe' ? `靠近${near.name}` : near.kind === 'chest' && !save!.progress.opened.includes(`${zone.id}/${near.id}`) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${near.name}`}</button>
       )}

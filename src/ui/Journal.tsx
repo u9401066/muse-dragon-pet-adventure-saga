@@ -8,6 +8,7 @@ import { cluesOf } from './clues.ts';
 import { FoeBook, metFoes } from './FoeBook.tsx';
 import { WaysideBook } from './Wayside.tsx';
 import { useState, type ReactNode } from 'react';
+import { HeardBook } from './Overheard.tsx';
 import { lookedAt, stampOf, stations, waysides } from './realm.ts';
 import { isSea, type Reading as Text } from '../content/schema.ts';
 import { finished, seaOpen, shelf } from '../engine/library.ts';
@@ -70,6 +71,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       <h3 id="to-road">走過的地方</h3>
       <Changes progress={progress} here={here} onGo={onGo} />
       <EchoBook progress={progress} zones={zones} here={here} onGo={onGo} />
+      <HeardBook save={save} />
       {stamps.length > 0 && <><h3>旅行木章</h3><StationAlbum stamps={stamps} art={STATION} portraits={PORTRAIT} /><p className="soft">收了 {stamps.length} 枚。王國的大道旁，一共有 {stations.length} 個小站。</p>
         {tales.filter((t) => t.station && progress.story[t.taleId]).map((t) => <p key={t.taleId}>〈{t.title}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</>}
       {roads.length > 0 && <h3>走過的大道</h3>}

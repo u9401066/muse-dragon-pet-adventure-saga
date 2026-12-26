@@ -17,7 +17,7 @@ import { volumeFlag } from '../engine/quest.ts';
 import { AIR_XP, airOf, levelOf, lightsOf, nextStage } from '../engine/growth.ts';
 import { gradeOf, reachAfter } from '../engine/reach.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
-import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type Subject, type Subtitle, type TextSize, type TimeMode } from './types.ts';
+import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type Subject, type Subtitle, type TalkMode, type TextSize, type TimeMode } from './types.ts';
 
 export type GameAction =
   /** choice 為題庫原始的選項索引 */
@@ -82,6 +82,10 @@ export type GameAction =
   | { type: 'autoSkills'; on: boolean }
   | { type: 'text'; size: TextSize }
   | { type: 'pace'; pace: Pace }
+  /** 路上的話多久一次 */
+  | { type: 'talk'; mode: TalkMode }
+  /** 路上聽見的一段話說完了；version 是當時的說法。沒有獎勵 */
+  | { type: 'overheard'; id: string; version: string }
   /** 長文的書籤；mark 為 null 是讀完了，拿掉 */
   | { type: 'bookmark'; key: string; mark: { q: number; y: number } | null }
   | { type: 'subtitle'; mode: Subtitle }
@@ -105,6 +109,8 @@ export interface Content {
   haggle(date: string, grade: number): Haggle;
   /** 對手復名後留下的材料 */
   leaves?(foe: string): string | undefined;
+  /** 有沒有這一段路上的話、這一種說法 */
+  talk?(id: string, version: string): boolean;
 }
 export interface Loot { coins: number; items: string[] }
 
@@ -439,6 +445,11 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'encounters': save.settings.encounters = action.on; break;
     case 'text': save.settings.text = action.size; break;
     case 'pace': save.settings.pace = action.pace; break;
+    case 'talk': save.settings.talk = action.mode; break;
+    case 'overheard':
+      if (!content.talk?.(action.id, action.version)) return refuse('unknown');
+      progress.talks[action.id] ??= action.version; // 第一次聽見的說法留著
+      break;
     case 'bookmark': if (action.mark) progress.marks[action.key] = action.mark; else delete progress.marks[action.key]; break;
     case 'subtitle': save.settings.subtitle = action.mode; break;
     case 'sound': save.settings.sound = action.on; break;

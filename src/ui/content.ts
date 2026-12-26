@@ -3,6 +3,9 @@ import { REGALIA, regaliaTrial } from '../../assets/battle/worn/regalia.ts';
 import { chapters as listed, roadTales } from '../content/catalog.ts';
 import findJson from '../content/finds.json';
 import foeJson from '../content/foes.json';
+import overheardJson from '../content/overheard.json';
+import { overheardFileSchema } from '../content/overheard.ts';
+import { knownTalk } from '../engine/overheard.ts';
 import gearJson from '../content/gear.json';
 import { files as goods } from '../content/goods/index.ts';
 import heartsJson from '../content/hearts.json';
@@ -243,6 +246,9 @@ export const lookup = (id: string): Entry | undefined => index.get(id) ?? madeEn
 /** 寫錯的題裡，現在還找得到內容的。數字和清單都用它，才不會寫著 1 題、打開卻是空的 */
 export const missedIn = (ids: readonly string[]): (Entry & { id: string })[] => ids.flatMap((id) => { const q = lookup(id); return q ? [{ ...q, id }] : []; });
 
+/** 路上聽見的話（src/engine/overheard.ts） */
+export const overheard = overheardFileSchema.parse(overheardJson);
+
 /** 結算時查詢的內容（src/save/actions.ts） */
 export const content: Content = {
   question: lookup,
@@ -261,6 +267,7 @@ export const content: Content = {
   sets,
   shop: (id) => shops.find((s) => s.id === id),
   leaves: (foe) => finds.foes[foe],
+  talk: (id, version) => knownTalk(overheard, id, version),
   chest(zone, object) {
     const found = foundAt(zone, object);
     if (found) return { coins: 0, items: [found] };

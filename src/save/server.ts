@@ -8,7 +8,7 @@ import type { WorkEvent } from '../engine/mastery.ts';
 import { reflex } from '../engine/dragon.ts';
 import { apply, SERVER_ONLY, type Content, type GameAction, type Refusal } from './actions.ts';
 import { parseSave } from './schema.ts';
-import { defaultSave, PACES, ROOMS, TEXT_SIZES, type RoomSlug, type SaveData } from './types.ts';
+import { defaultSave, PACES, ROOMS, TALK_MODES, TEXT_SIZES, type RoomSlug, type SaveData } from './types.ts';
 
 const text = z.string().min(1).max(80), point = z.tuple([z.number().finite(), z.number().finite()]);
 const bare = <T extends string>(type: T) => z.object({ type: z.literal(type) });
@@ -20,6 +20,7 @@ const actionSchema = z.discriminatedUnion('type', [
   z.object({ type: z.literal('hand'), id: text, text: z.string().max(400), duel: z.boolean().optional() }),
   z.object({ type: z.literal('autoSkills'), on: z.boolean() }),
   z.object({ type: z.literal('voice'), on: z.boolean() }), z.object({ type: z.literal('encounters'), on: z.boolean() }), z.object({ type: z.literal('text'), size: z.enum(TEXT_SIZES) }), z.object({ type: z.literal('pace'), pace: z.enum(PACES) }),
+  z.object({ type: z.literal('talk'), mode: z.enum(TALK_MODES) }), z.object({ type: z.literal('overheard'), id: text, version: z.string().max(20) }),
   z.object({ type: z.literal('bookmark'), key: text, mark: z.object({ q: z.number().int().min(0).max(30), y: z.number().int().min(0).max(999) }).nullable() }), z.object({ type: z.literal('subtitle'), mode: z.enum(['zh', 'both', 'en', 'listen']) }),
   z.object({ type: z.literal('win'), foe: text, road: z.literal(true).optional() }), z.object({ type: z.literal('look'), look: text }),
   z.object({ type: z.literal('survey'), place: text }),

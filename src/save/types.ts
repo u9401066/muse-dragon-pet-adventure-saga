@@ -99,6 +99,9 @@ export type TextSize = (typeof TEXT_SIZES)[number];
 /** 讀對話的方式：一句一句接上來，或一次展開整段 */
 export const PACES = ['line', 'whole'] as const;
 export type Pace = (typeof PACES)[number];
+/** 路上的話多久聽見一次（src/engine/overheard.ts 的 TALK） */
+export const TALK_MODES = ['quiet', 'normal', 'chatty', 'off'] as const;
+export type TalkMode = (typeof TALK_MODES)[number];
 
 /** 一條長路上的位置：x 沿著大路、off 是離開大路多遠、max 走過最遠處、depths 十條岔路各走到多深 */
 export interface RoadMark { x: number; off: number; max: number; depths: number[] }
@@ -164,6 +167,8 @@ export interface SaveData {
     roads: Record<string, RoadMark>;
     /** 還沒讀完的長文夾的書籤：q 是正在答的第幾題（0 是還在讀），y 是讀到第幾段 */
     marks: Record<string, { q: number; y: number }>;
+    /** 路上聽見、整段說完的話：片段鍵 → 當時的說法，空字串是沒有分支的那一種 */
+    talks: Record<string, string>;
     /** 已打開的箱子：地區/物件 */
     opened: string[];
     /** 已解開詛咒的物品 */
@@ -212,6 +217,8 @@ export interface SaveData {
     /** 閱讀文字的大小 */
     text: TextSize;
     pace: Pace;
+    /** 路上的話 */
+    talk: TalkMode;
   };
   /** 對應 DB saves 列，寫入帶 baseRev 裁決（SPEC §2.17） */
   /** batches：最近結算過的動作批號，重送時用來避免重複給獎勵 */
@@ -256,7 +263,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
       restored: [],
       surveyed: [],
       walked: [], roads: {},
-      explored: {}, marks: {},
+      explored: {}, marks: {}, talks: {},
       opened: [],
       lifted: [], tempered: {},
       losses: {},
@@ -271,7 +278,7 @@ export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date
     visitorLog: [],
     workXpLog: [],
     daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false },
-    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', encounters: true, autoSkills: true, text: 'medium', pace: 'line' },
+    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', encounters: true, autoSkills: true, text: 'medium', pace: 'line', talk: 'normal' },
     sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [] },
   };
 }
