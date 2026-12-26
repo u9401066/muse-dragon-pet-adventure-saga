@@ -5,7 +5,7 @@
     "國 Ab-III-9",
     "綜 Bb-III-1"
   ],
-  "status": "draft",
+  "status": "published",
   "gradeBand": [
     6,
     7
@@ -14,39 +14,694 @@
     "type": "always"
   },
   "cast": {
-    "cyrus": "賽勒斯"
+    "cyrus": "賽勒斯",
+    "apprentice": "諾拉",
+    "girl": "莉亞",
+    "boy": "佩里"
   },
   "startNode": "t01",
   "nodes": {
     "t01": {
+      "type": "tale",
+      "title": "走到門口又不敢敲門的諾拉",
+      "text": "從星塔下來，你們在長明城的家裡住了七天。\n\n媽媽第一件事是看你的手。她把你的手翻過來，翻過去，看完手心看指甲，最後說：「還是十根。」然後她去煮了一大鍋蘿蔔湯，煮湯的時候背對著你，肩膀動得有一點快。露露八歲了，她覺得自己跟你差不多大，所以晚上不讓你先睡，要你把星塔的事從頭講一遍。講到第三天，她已經可以自己接下去講，還加了兩隻你沒有見過的熊。\n\n爸爸每天傍晚照樣扛著梯子出去點燈。第五天晚上，他洗好手，坐下來，把湯匙拿起來又放下。\n\n「街口那家鞋店的招牌，」他說，「我今年描了三次。」\n\n往年一塊招牌，描一次可以撐一年。爸爸說，去年秋天描的，過年就淡了，過年描的，前幾天又淡了。他蹲在梯子上描，鞋店老闆在底下扶著，扶到一半，抬頭問他：「你在幫我寫什麼？」\n\n那天晚上沒有人再說話。你躺在床上，聽見爸爸在樓下把刷子洗了三遍，又把它們排得整整齊齊。媽媽說不要洗了，刷毛都要掉光了，他說再洗一下就好。\n\n你在算日子。伊蓮說的那一天，是明年八月三十一日。書會在那天夜裡刮白，字會從全國每一張紙、每一塊招牌上面不見，連帶那些事也沒有人記得。葛蘭存好了糧，伊蓮算好了日子，要怎麼擋，他們兩個人都不知道。下山那天，你問伊蓮，她搖搖頭，說她只看得懂天上的事，然後她告訴你該去找誰：「你們去問賽勒斯。書的事，他想了一輩子。」\n\n你本來就要去找他。去年春天，在封印書庫，他說書塔裡有一個房間，窗子朝東，他替你開著。那時候你差一點就說好，可是後來沒有答應。你跟自己說，這次去，是去問事情的，問完就走。你把這句話說了兩次，第二次說得比較用力。\n\n出門前，你寫了一封信寄給諾拉，說你們要去書塔。信上你一個字也沒有請她幫忙，可是你在最後畫了一隻蝸牛，那是她簽名用的記號。\n\n二月二十八日下午，你們走完一百一十八公里的路，看見了那座塔。它又高又窄，一層一層都是窗，陽光照過去，整座塔像一本站起來的書。塔底下有一個人，背著包袱，兩隻手抓著背帶，正在門口走過來，又走過去。\n\n「諾拉！」你喊。\n\n諾拉嚇得跳起來，回頭看見是你們，臉一下子紅了。她比你們早到兩天。第一天她走到門口，想說等頭髮乾了再敲門，第二天她想說等吃過午餐再敲門。她十歲就進了這座塔，坐在裡面抄了好多年的字，離開的那天，是跟一箱待查的舊紙一起被車子載走的。她認得門口的每一塊石頭，知道下雨天要踩哪一塊才不會滑，也知道門環要握筆桿那一頭。她就是伸不出手。\n\n「我一直在想，老師要是問我，妳回來做什麼，我要怎麼說。」\n\n「那妳回來做什麼？」小龍問。\n\n諾拉把包袱轉到前面來，解開一層布，又解開一層油布，露出一個扁扁的木盒子。她沒有打開，把兩隻手蓋在上面。\n\n「我帶它來，」她說，「給寫錯的人看。」\n\n盒子裡裝的，是那封急信的原件。九個字，中間有一塊黑黑的墨暈。你去年也用手指摸過那一塊，摸得到底下有四筆，一橫，一撇，一豎，一點。那個字是「不」，抄出去的那一張，沒有它。",
+      "glossary": [
+        {
+          "word": "待查",
+          "meaning": "還沒有弄清楚，留著等人去查的"
+        }
+      ],
+      "next": "a01"
+    },
+    "a01": {
       "type": "narration",
-      "text": "你還沒有敲門，門就開了。書塔的塔主賽勒斯自己走下樓來，袖子上有墨。他沒有問你帶了什麼，先看你的手指，再看你的鞋子。",
-      "en": "The door opens. Cyrus is waiting for you.",
+      "text": "封印書庫有一條規矩，原本永遠留在庫裡，誰也不能帶出門。你問諾拉，貝絲怎麼肯放她走。她從口袋掏出一張摺了三摺的借條，攤開給你看。",
+      "en": "The library never lets old papers out. Nora shows you a loan slip.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "貝絲想了三天。她說，來看這封信的人很多，可是還有一個最該看的，一直沒有來過。她把鑰匙放在桌上，叫我自己寫借條，寫清楚哪一天還。",
+      "en": "Bess thought about it for three days. One person still needs to see this letter, she said.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "借條上寫著：「急信原件一張。借到三月底。借的人：諾拉。看的人：貝絲。」旁邊畫了一隻蝸牛，殼上多描了一圈，大概是手抖，也可能是她特別慎重。",
+      "en": "The slip says that the letter must go back before April. Two people signed it.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "妳帶著它走了那麼遠的路。晚上睡覺，也放在身上嗎？",
+      "en": "You carried it all that way. Did you keep it with you at night?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "放在枕頭底下。我怕壓到，所以睡覺都不敢翻身，早上起來脖子是歪的。昨天有一位老奶奶還問我，是不是在看天上的鳥。",
+      "en": "I kept it under my pillow and didn't dare to turn over. Now my neck hurts.",
+      "listen": "pillow",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我可以保管。我睡覺不翻身，我都是整個人滾過去。",
+      "en": "I can keep it for you. I never turn over. I just roll all the way.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "諾拉把盒子抱得更緊了。你走上臺階，伸手去握那枝銅筆做的門環。你還沒有碰到，門就從裡面打開了。",
+      "en": "Nora hugs the box. You reach for the bronze pen on the door, but it opens first.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "賽勒斯自己下樓來開門。這座塔有六十多級樓梯，他七十五歲了，走得有一點喘，袖口上的墨還是溼的。他從窗戶看見你們，等不及叫別人來。",
+      "en": "Lord Cyrus has come down all the stairs himself. He is seventy-five, and his sleeve is still wet with ink.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "smile",
+      "text": "你走了很遠的路。先進來，風大。",
+      "en": "You have walked a long way. Come in, the wind is strong.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "他先看你的手，看得很仔細，跟媽媽看的地方不一樣。媽媽數有沒有少一根，他看的是中間那根手指的側面。那裡有一塊硬硬的繭，是這幾年寫字寫出來的。",
+      "en": "He looks at your hand. He is looking at the hard place where your pen rests.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "gentle",
+      "text": "這裡長繭了。去年還沒有這麼厚。你一直在寫。",
+      "en": "You have a hard spot here. It was not so thick last year. You have kept writing.",
+      "listen": "thick",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "他轉過頭，看見躲在希爾薇後面的諾拉。諾拉的背一下子挺得筆直，兩隻手貼著裙子，準備好的話一句也說不出來。她用來圈錯字的那枝骨頭筆，插在她的頭髮上。",
+      "en": "He sees Nora behind Sylvie. She stands very straight, with his old bone pen in her hair.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "smile",
+      "text": "諾拉。羽毛該換了，妳寫得比我還勤。晚上來找我，我那裡有一根鵝毛，留了好久，一直沒有遇到合適的筆桿。",
+      "en": "Nora, the feather is worn out. You write more than I do. Come tonight, and I will give you a new one.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "surprised",
+      "text": "老師……我、我帶了一樣東西來，要請您看。",
+      "en": "Teacher, I brought something here. I would like you to look at it.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "賽勒斯看著她懷裡的木盒子。盒子沒有寫字，可是包盒子的油布，是書庫的那一種。他的眼睛在上面停住，停到諾拉以為他要伸手來拿。",
+      "en": "Cyrus looks at the box for a long moment. He knows that cloth.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我知道了。妳收好。等你們住下來，等我把手上這一頁寫完，我們再一起看。這樣好嗎？",
+      "en": "I see. Keep it safe. When I finish this page, we will look at it together. Is that all right?",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "諾拉點點頭。她等了兩天，怕的就是這一刻，結果他一句重話也沒有說。她後來告訴你，她那時候鬆了一口氣，鬆完，又覺得有哪裡不踏實。",
+      "en": "Nora nods. She was so afraid of this moment, and he was only kind.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "賽勒斯最後才轉過來，向希爾薇點了點頭，叫她騎士。希爾薇也點頭。他們去年一起在書庫吃過好多次早餐，從來沒有吵過架，可是每次說話，中間都像隔著一張桌子。",
+      "en": "Cyrus nods to Sylvie, and Sylvie nods back. They are always polite, as if a table stood between them.",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "neutral",
+      "text": "路上有四塊招牌全白了，有一個鎮的藥鋪，現在用畫的。您這裡的窗戶，看得到那條路嗎？",
+      "en": "Four signs on our road have gone white. One shop draws pictures now. Can you see that road from here?",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "sad",
+      "text": "看得到。每個月有人來告訴我，又白了哪一塊。他們都問我什麼時候會好。……所以我寫得很快。騎士，我真的寫得很快了。",
+      "en": "I can see it. People come and ask when it will end. That is why I write fast. I really do write as fast as I can.",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "narration",
+      "text": "希爾薇在門檻前面站了一下，才跟著走進去。小龍的鼻子從剛才就皺著。塔裡很乾淨，磨過的墨、晒過的紙，還有蠟，從門口就聞得到。",
+      "en": "Sylvie waits a moment before she goes in. The dragon wrinkles its nose at the smell of ink.",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "裡面有四十個人。我聽到四十個心在跳，可是沒有人在講話。他們在玩誰先說話就輸了嗎？",
+      "en": "There are forty people inside. I hear forty hearts, but nobody is talking. Is it a game?",
+      "listen": "hearts",
       "next": "b01"
     },
     "b01": {
+      "type": "narration",
+      "text": "抄寫廳在塔的底層，跟你們走過的每一個大房間都不一樣。四十張斜桌子排成五排，每一張桌子後面坐著一個穿灰袍的學徒。你們走進去，四十枝筆一起往右邊走，沒有一枝停下來。",
+      "en": "Forty desks stand in five rows. Forty pens move to the right together, and none of them stops.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你從最近的一張桌子旁邊走過，看了一眼，忍不住倒退兩步，再看一眼。那個字寫得真好。你再看隔壁那一張，一樣的好，連彎鉤的地方都一樣。四十個人寫出來，像同一隻手寫的。",
+      "en": "The writing is beautiful. Forty people write, and it looks like the work of one hand.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "後面數來第三排，靠柱子那一張，以前是我的。桌子底下我刻了一個小圓圈，刻完就後悔了，一整個冬天都用膝蓋擋著。",
+      "en": "That desk by the pillar was mine. I cut a small circle under it, and hid it with my knees all winter.",
+      "next": "b04"
+    },
+    "b04": {
       "type": "line",
       "speaker": "cyrus",
-      "text": "那邊的孩子，眼睛酸了，下午不用寫。這個孩子想家，我讓他坐在靠門的位子。你走了很遠的路，先坐下來。",
-      "en": "You walked a long way. Please sit down.",
+      "text": "我知道有一個圈。我以為是木頭上的節。……刻得很圓，那時候妳才十歲吧。",
+      "en": "I know that circle. I thought it was part of the wood. It is very round. You were only ten.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "諾拉的耳朵全紅了。賽勒斯已經往前走，一排一排看過去。他走路的時候手背在後面，經過每個人的身邊，都會慢下來一點。",
+      "en": "Nora's ears turn red. Cyrus walks between the desks, and he slows down beside each child.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "tale",
+      "title": "他叫得出四十個人的名字",
+      "text": "「佩里，眼睛酸了吧。你從早上就一直眨。先去井邊坐一會兒，看遠的地方，看到不酸了再回來。那一頁不急。」\n\n叫佩里的男孩放下筆，揉揉眼睛，站起來往外走。他走到門口，回頭看了一下自己的位子，賽勒斯已經替他把墨水瓶的蓋子蓋上了。\n\n「泰歐，你媽媽的信到了，我放在你的粥碗旁邊。你吃完再看，信封有點厚，裡面大概不只一張紙。」\n\n「琪拉，這一筆是妳今天寫得最好的一筆。妳看，收得多輕。」\n\n他一路走，一路說，聲音低低的，剛好只有那個人聽得見。有人牙痛請了三天假，他把那張椅子上的墊子拿起來拍一拍，又放回去。有人的袖子太長，沾到了墨，他從自己的口袋拿出兩條布帶，替他把袖口綁起來，打的是活結，一拉就開。你跟在他後面數，數到第二十個人，他還沒有叫錯過一個名字。\n\n走到柱子旁邊，他停下來，彎腰看一個男孩寫字。男孩寫到一半，手停在空中，抬起頭，想問什麼的樣子。賽勒斯把手輕輕放在他的肩膀上，說：「照樣寫，寫得很好。」男孩的眉頭鬆開了，又低下頭去。你看得出來，那個男孩喜歡那隻手。\n\n你在學徒庭上課的時候，老師要管三十個人，有一半的時間，他叫你的時候會先叫成隔壁的同學。你也沒有怪過他。三十個人真的很多。這裡有四十個。\n\n最後一排的最旁邊，坐著一個很小的女孩，看起來才六歲左右。她的下巴剛好跟桌面一樣高，兩隻手舉得高高的，寫一個字，要站起來一次。賽勒斯看見了，沒有說她。他走到牆邊，搬來兩本又厚又大的舊帳簿，叫她先下來，把帳簿疊在椅子上，又拿自己的外套摺了三摺，鋪在最上面。\n\n「坐上去試試看。腳踩得到嗎？」\n\n女孩搖搖頭。\n\n他又去找了一個小木箱，塞在她的腳底下。他蹲下來塞箱子，站起來的時候，一隻手撐著膝蓋，撐了兩次才站直。\n\n「踩得到了。」女孩說。\n\n「好。腳踩得到地，字才不會晃。」\n\n你認得這句話。四年級那年，在羊皮紙坊的地窖，有一位戴著舊布帽的老先生，也是這樣叫你去找木箱來墊腳的。那時候你不知道他是誰，只知道他每天晚上教你寫一個「不」字，寫壞了一百張，他沒有嘆過一口氣。後來你知道了，也氣過他。你氣他叫人刮掉路標，氣他借了別人的簿子不還，氣他明明做錯了一件事卻不肯說。你在路上練習過，看見他的時候，第一句話要說得多大聲。\n\n可是你站在這裡，看著一個七十五歲的人蹲在地上，替別人塞箱子，那些氣，一時之間都不知道放到哪裡去了。\n\n女孩寫了一個字，自己看了看，笑起來，少了兩顆門牙。\n\n「她叫莉亞，」賽勒斯走回來，低聲告訴你，「去年秋天才來。她爸爸媽媽忘了自己開的是什麼店，每天早上把門打開，站在裡面想。她晚上會怕黑，我讓她睡在走廊有燈的那一邊。」\n\n小龍在莉亞的椅子旁邊坐下來，下巴放在帳簿上。莉亞看看牠，用沾了墨的手指，在牠的鼻子上點了一點。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你忍不住了。你把來之前想好的那些難聽的話，一句一句往後面推，推到最後面去。你發現自己很想坐到其中一張桌子前面，也請他看看你的字。",
+      "en": "You feel your angry words slip away. You would like to sit at one of these desks.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "就在這時候，風從高高的氣窗灌進來。編年史旁邊的架子上，一疊拆下來重抄的舊頁動了一下，最上面的一張飛起來，貼著天花板打轉。紙上的字淡得只剩影子，它轉得越快，掉下來的墨粉越多。",
+      "en": "A gust comes through the high window. An old page flies up and spins, dropping dust of ink.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "surprised",
+      "text": "又飛走了！上個月也有一張這樣，我們抓到的時候，全部都白了！",
+      "en": "Another one! We caught one last month too, but it had already turned white!",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "四十個學徒抬了一下頭，又低下去。他們看不見紙上還有字。賽勒斯也看不見。他仰著臉，兩隻手張開，追著那張紙走，像一個人在接一隻不肯下來的鳥。",
+      "en": "The apprentices cannot see the words. Cyrus cannot see them either. He follows the page with open hands.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "surprised",
+      "text": "你看得見，對不對？上面還有字嗎？你念，我來寫！",
+      "en": "You can see it, can't you? Are there words left? Read them to me, and I will write!",
+      "listen": "write",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "失名的書頁聽見有人要念它，轉過來對著你，紙邊豎得像刀子。希爾薇跨到你前面，用披風擋住第一陣墨粉。你握住心石，找它的真名。",
+      "en": "The lost page turns its sharp edges to you. Sylvie steps in front, and you look for its true name.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "battle",
+      "foe": "loose-page",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "你念完最後一個字，那張紙停在半空中，輕輕落下來。賽勒斯早就鋪好一張白紙，你念一句，他寫一句，筆尖沒有停過。最後一行的墨一乾，舊頁上那些快要沒有的影子，也跟著黑了一點。",
+      "en": "You read each line, and Cyrus writes it down. When he finishes, the old page looks a little darker too.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "他把新的這一張拿到燈下，再把舊的放在旁邊，請你過來一起對。你一行一行看過去，手指上的墨粉都還沒有擦。",
+      "en": "He puts the new page and the old page under the lamp. You check them line by line.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "passage",
+      "title": "差一點白掉的一頁",
+      "text": "（編年史拆頁，一百零三年。賽勒斯重抄，新來的孩子念。）\n\n　　春，溪口村蓋磨坊。\n　　村長出錢，出到第三天，錢用完了。\n　　賣雞蛋的寡婦說，她也要磨麵粉，每天加十顆蛋。\n　　石頭是雙胞胎兄弟搬的。哥哥搬得多，弟弟唱得多。\n　　水輪裝反了一次。整個村子的人站在岸上，看它往後面轉，笑到天黑。\n　　第二天裝對了，沒有人回家，大家又站著看了一天。\n　　第一袋麵粉做成一個大麵包，切成六十一塊。",
+      "glossary": [
+        {
+          "word": "寡婦",
+          "meaning": "丈夫過世的太太"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g6-window-room-b16-1",
+          "level": "infer",
+          "prompt": "從「切成六十一塊」這句話，最可能知道什麼？",
+          "choices": [
+            "那個麵包烤得很大，也烤得很硬",
+            "村子裡那時候大約有六十一個人",
+            "寡婦一共拿出了六十一顆雞蛋",
+            "蓋這座磨坊前後花了六十一天"
+          ],
+          "answer": 1,
+          "explanation": "第一個麵包切開來，是要分給全村的人。一人一塊，所以村子裡大約有六十一個人。雞蛋和天數，這一頁都沒有說總共多少。"
+        },
+        {
+          "id": "ch-g6-window-room-b16-2",
+          "level": "interpret",
+          "prompt": "水輪裝反是一件丟臉的事，寫的人為什麼還要寫下來？",
+          "choices": [
+            "他覺得那一天大家在一起笑，值得記住",
+            "他想告訴後來的人，不要再蓋磨坊了",
+            "他在罵做水輪的人，做事太不小心",
+            "他寫錯了，後來才忘記把這句刮掉"
+          ],
+          "answer": 0,
+          "explanation": "他寫「笑到天黑」，又寫第二天裝對了大家還捨不得走。他記的是那兩天全村有多開心，沒有要怪誰。"
+        }
+      ],
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "編年史裡本來有很多這樣的頁。後來寫的人越來越講究，雞蛋啊，唱歌啊，就不寫了。……這一頁是舊的寫法。字倒是都對。",
+      "en": "The old book had many pages like this. Later, writers left out the eggs and the songs. But every word is right.",
+      "listen": "eggs",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "excited",
+      "text": "七行全部救回來了！這種舊頁，我這裡有兩百多張，一個月白掉三四張。我聽得到它們在架子上響，就是不知道上面寫什麼。還好你來了。",
+      "en": "Seven lines, and not one is lost. I have two hundred pages like this, and I cannot read them. Now you are here.",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "narration",
+      "text": "他說最後一句的時候，聲音有點啞。你站在那裡，手上都是墨粉，心跳得很快。你做過很多次補頁，從來沒有這麼順的，念出口的字馬上就有一個人穩穩接住。",
+      "en": "His voice is rough. You have mended many pages, but it has never been this easy.",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "房間在哪裡？走了八天，我們先放行李吧。",
+      "en": "Where is the room? We walked for eight days, so let us put our bags down first.",
       "next": "c01"
     },
     "c01": {
+      "type": "narration",
+      "text": "房間在樓梯塔的最上面，六十四級。賽勒斯堅持要陪你上去，中間歇了兩次。第一次他說樓梯的石頭該磨了，第二次他什麼也沒有說，只是扶著繩子笑。",
+      "en": "The room is at the top of sixty-four steps. Cyrus climbs with you and rests twice.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "門一打開，太陽就照進來。床鋪好了，被子晒過，有乾草的香味。窗前的書桌上，有新的紙、新的墨和三枝筆。窗外看得到樹林，再過去是田，再過去，一根細細的影子，那是長明塔。",
+      "en": "Sunlight fills the room. From the desk you can see the woods, the fields, and Everlight Tower far away.",
+      "next": "c03"
+    },
+    "c03": {
       "type": "line",
       "speaker": "cyrus",
-      "text": "把書從頭抄對，一個字也不漏，就不會刮白。你念，我抄。先住十天，你再告訴我行不行。",
-      "en": "You read. I write. Try it for ten days.",
-      "next": "end-a"
+      "text": "我請人把床換到裡面，早上太陽才不會晒到你的眼睛。筆是我自己削的。你寫字的時候手腕抬得高，我就削短了一點。",
+      "en": "I cut these pens myself. You hold your wrist high when you write, so I made them a little shorter.",
+      "next": "c04"
     },
-    "end-a": {
+    "c04": {
+      "type": "narration",
+      "text": "你拿起中間那一枝，剛剛好。連爸爸都不知道你寫字的時候手腕抬得高。你在窗邊站了一會兒，才想起來，你還沒有問那件最重要的事。",
+      "en": "You pick up a pen, and it fits your hand. Then you remember what you came here to ask.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "你在路上走了八天，想好一見面就要問他。你先問哪一句？",
+      "options": [
+        {
+          "text": "「書會刮白，要怎麼擋？」",
+          "next": "ca1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-how-first"
+            }
+          ]
+        },
+        {
+          "text": "「這麼好的房間，以前是誰住的？」",
+          "next": "cw1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-who-lived"
+            }
+          ]
+        }
+      ]
+    },
+    "cw1": {
+      "type": "narration",
+      "text": "賽勒斯正在幫你把窗子往上抬，聽見這句話，手停在窗框上。窗外有一隻鴿子飛過去，他看著牠飛完。",
+      "en": "His hand stops on the window. A pigeon flies past, and he watches it go.",
+      "next": "cw2"
+    },
+    "cw2": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "住過幾個孩子，都很會寫字。他們後來……各自有事要做，就下樓去了。你有空，我再一個一個說給你聽。",
+      "en": "Some children lived here. They were good writers. Later they went away. One day I will tell you about them.",
+      "next": "cw3"
+    },
+    "cw3": {
+      "type": "narration",
+      "text": "他說得很慢，每一個字都說得清楚。你點點頭，接著問那件你走了八天、一定要問的事：書會刮白，要怎麼擋？",
+      "en": "You nod. Then you ask the question you carried for eight days. How can we stop it?",
+      "next": "ch1"
+    },
+    "ca1": {
+      "type": "narration",
+      "text": "你問了。你把伊蓮的星圖說給他聽，把葛蘭的二千七百袋麥子也說給他聽，最後問他，書會刮白，到底要怎麼擋。你問得太急，中間還咬到舌頭。",
+      "en": "You tell him about the star map and the grain. Then you ask how anyone can stop it.",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "narration",
+      "text": "賽勒斯沒有急著回答。他把椅子拉開，請你坐，自己坐在床邊，兩隻手放在膝蓋上，跟從前在地窖裡要說故事的樣子一模一樣。",
+      "en": "Cyrus asks you to sit. He puts his hands on his knees, just as he did in the cellar.",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "葛蘭存糧，伊蓮算日子，他們做的都對。可是他們兩個人想的，都是刮完以後要怎麼過。我想的是，能不能讓它不要刮。",
+      "en": "Glenn saves grain, and Elaine counts the days. They plan for after the storm. I want it never to come.",
+      "next": "ch3"
+    },
+    "ch3": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "你知道風為什麼要刮這本書嗎？三百年了，裡面有錯的，有漏的，有兩頁說法不一樣的。一本寫亂了的書，換成是你，你會怎麼辦？",
+      "en": "This book is three hundred years old. It has mistakes, holes, and pages that disagree. What would you do with it?",
+      "next": "ch4"
+    },
+    "ch4": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我會把它吃掉。",
+      "en": "I would eat it.",
+      "next": "ch5"
+    },
+    "ch5": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "smile",
+      "text": "風也是這樣想的。所以，我們要趕在牠前面，把書從頭抄一遍。一個字也不漏，一個字也不錯。一本全對的書，就沒有什麼好刮的了。",
+      "en": "The wind thinks so too. So we must copy the whole book first, with no mistake at all. Then nothing needs to be scraped away.",
+      "listen": "scraped",
+      "next": "ch6"
+    },
+    "ch6": {
+      "type": "narration",
+      "text": "他說，這件事他一個人做了十幾年。抄得到的，他都抄了，剩下那些淡掉的地方，整個王國找來找去，只有你念得出來。",
+      "en": "He has worked on it for more than ten years. Only you can read the parts that have faded.",
+      "next": "ch7"
+    },
+    "ch7": {
+      "type": "narration",
+      "text": "他怕你明天手忙腳亂，把兩個人要怎麼一起做，一步一步說給你聽，還拿桌上的筆架、墨水瓶和一塊餅乾排給你看。餅乾代表你。",
+      "en": "He shows you how the work will go. He uses the ink, the pens, and one cookie, which is you.",
+      "next": "ch8"
+    },
+    "ch8": {
+      "type": "order",
+      "prompt": "你和賽勒斯一起救一張淡掉的舊頁，要怎麼做？照他說的順序排一排。",
+      "items": [
+        "把舊頁壓平，四個角都放上小石頭",
+        "你從第一行開始，把看得見的字念出來",
+        "他聽一句，寫一句，寫在新的紙上",
+        "寫完一整張，他念回來，你看著舊頁對",
+        "兩個人都說對了，才等墨乾，翻下一張"
+      ],
+      "hint": "照賽勒斯說的步驟排",
+      "explanation": "先壓平才看得清楚，念了才有得寫，寫完還要念回來對一遍。這是賽勒斯背著箱子走遍全國的時候定下的規矩，他自己從來沒有偷懶過。",
+      "next": "ch9"
+    },
+    "ch9": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那要在哪一步講故事？剛剛那張磨坊的，我還想知道，後來誰去那裡磨麵粉。",
+      "en": "When do we tell the story? I want to know who used that old mill.",
+      "next": "ch10"
+    },
+    "ch10": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "smile",
+      "text": "抄完再講。先抄對，故事才不會跑掉。你說是不是？",
+      "en": "After we finish. If we copy it right, the story will still be there. Don't you agree?",
+      "next": "ch11"
+    },
+    "ch11": {
+      "type": "narration",
+      "text": "小龍想了想，覺得有道理，就把代表你的那塊餅乾吃掉了。",
+      "en": "The dragon agrees, and eats the cookie that was you.",
+      "next": "ch12"
+    },
+    "ch12": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "你念，我抄。先住十天。十天以後，你覺得這個辦法不好，就下樓，跟我說一聲。我不會怪你，也不會問你為什麼。",
+      "en": "You read, and I write. Stay for ten days. If you don't like my way then, just tell me.",
+      "next": "ch13"
+    },
+    "ch13": {
+      "type": "narration",
+      "text": "你想不出哪裡不好。他沒有要你發誓，沒有要你留下什麼東西，連不答應的時候要怎麼走，都先替你想好了。你看看希爾薇。她正站在門口，用手摸著門邊那排釘子。",
+      "en": "You cannot find anything wrong with this. You look at Sylvie, who is touching the nails by the door.",
+      "next": "ch14"
+    },
+    "ch14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "這是你的事，你自己決定。我跟小龍睡樓下的客房，離門近一點，我比較習慣。",
+      "en": "This is for you to decide. The dragon and I will sleep downstairs, near the door.",
+      "next": "ch15"
+    },
+    "ch15": {
+      "type": "narration",
+      "text": "賽勒斯從架子上拿下一張紙，雙手交給你，說這是給新來的人的，每個住這間房間的人都有一張。他請你慢慢看，就先下樓去了。",
+      "en": "Cyrus gives you a sheet of paper. Everyone who stays in this room gets one, he says.",
+      "next": "ch16"
+    },
+    "ch16": {
+      "type": "passage",
+      "title": "給新來的人",
+      "text": "歡迎你來。走了那麼遠的路，辛苦了。以下幾件事，是我想到你可能會問的，先寫在這裡。\n\n　　一、早上不必早起。太陽照到桌腳的時候，再開始就好。冬天照得晚，那就晚一點。\n　　二、床底下的箱子裡有厚被子。要是還冷，敲三下牆壁，隔壁就是暖爐間，有人會多添一塊柴。\n　　三、半夜餓了，廚房有粥。鍋蓋很重，兩手拿，才不會掉下來吵醒別人。\n　　四、想家的時候，可以寫信。紙和郵資都不用錢，一個月寫幾封都可以。\n　　五、寫累了，就停筆。墨水瓶記得蓋上。\n　　六、看累了，就看窗外。看遠的地方，看到眼睛不酸為止。\n　　七、寫壞了不要緊，整張給我，我來重抄。不要自己改，改過的地方，後來的人會看不懂。\n　　八、桌上的筆要是不合手，告訴我你哪裡不舒服，我再削一枝。\n\n　　你在這裡要做的事只有一件：把看見的字，好好地寫下來。\n\n　　看不懂的字，照樣寫下來就好，不必問。\n\n　　　　　　　　　　　　　　抄書的人　賽勒斯",
+      "glossary": [
+        {
+          "word": "郵資",
+          "meaning": "寄信要付的錢"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g6-window-room-ch16-1",
+          "level": "retrieve",
+          "prompt": "照這張紙上說的，字寫壞了，應該怎麼辦？",
+          "choices": [
+            "自己用小刀刮掉，再寫一次",
+            "請隔壁的學徒幫忙看一看",
+            "把它釘在牆上，記住哪裡壞",
+            "整張交給賽勒斯，讓他重抄"
+          ],
+          "answer": 3,
+          "explanation": "第七條寫：「寫壞了不要緊，整張給我，我來重抄。不要自己改。」"
+        },
+        {
+          "id": "ch-g6-window-room-ch16-2",
+          "level": "infer",
+          "prompt": "從這張紙，可以看出寫的人是怎麼樣的人？",
+          "choices": [
+            "他很怕麻煩，希望大家不要來找他幫忙",
+            "他很會省錢，連一張紙也捨不得讓人用",
+            "他替別人想得很細，連鍋蓋多重都想到了",
+            "他自己沒有住過這裡，寫的都是猜的"
+          ],
+          "answer": 2,
+          "explanation": "他想到早上的太陽、冷的時候怎麼叫人、鍋蓋很重要用兩手拿，還讓人免費寄信，每一條都替住的人著想。"
+        },
+        {
+          "id": "ch-g6-window-room-ch16-3",
+          "level": "interpret",
+          "prompt": "「早上不必早起」「不必問」都有「不必」。這兩句給人的感覺，哪裡不一樣？",
+          "choices": [
+            "前一句是客氣話，後一句才是他真心的體貼",
+            "前一句說給懶惰的人，後一句說給用功的人",
+            "前一句讓人輕鬆，後一句把想知道的事停住了",
+            "前一句大人才做得到，後一句小孩也做得到"
+          ],
+          "answer": 2,
+          "explanation": "不必早起，是少做一件累的事。不必問，看起來也是省力氣，可是一個想知道字在說什麼的孩子，就沒有地方可以問了。"
+        },
+        {
+          "id": "ch-g6-window-room-ch16-4",
+          "level": "evaluate",
+          "prompt": "有人說：「這張紙上，只有最後一句怪怪的。」哪一個理由最能支持他的看法？",
+          "choices": [
+            "前面八條都有編號，只有這一句前面沒有寫數字",
+            "前面八條都在照顧人，只有這一句叫人不要去弄懂",
+            "前面八條都寫得很長，只有這一句寫得特別短",
+            "前面八條都提到房間，只有這一句沒有提到房間"
+          ],
+          "answer": 1,
+          "explanation": "編號和長短只是樣子。真正不同的是內容：前面叫你冷了要說、餓了要吃、筆不合手要講，只有「看不懂」這件事，叫你不必問。"
+        }
+      ],
+      "next": "ch17"
+    },
+    "ch17": {
+      "type": "narration",
+      "text": "你把紙念給大家聽。念到鍋蓋要用兩手拿，希爾薇笑了。念到最後一句，諾拉的嘴巴跟著動，一個字也沒有落後。她早就會背了。",
+      "en": "You read the paper aloud. Nora knows the last line by heart.",
+      "next": "ch18"
+    },
+    "ch18": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我那時候覺得這一句最好。我什麼都看不懂，有人跟我說不必懂，我高興得晚上多抄了兩頁。……現在聽起來，我怎麼覺得有點冷。",
+      "en": "I loved that line when I was small. Now it makes me feel a little cold.",
+      "next": "ch19"
+    },
+    "ch19": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我每天都問十五個問題。要是不必問，我會少講好多話。那誰要告訴我，晚餐吃什麼？",
+      "en": "I ask fifteen questions every day. If I stopped, who would tell me about dinner?",
+      "listen": "questions",
+      "next": "ch20"
+    },
+    "ch20": {
+      "type": "narration",
+      "text": "你把紙放回架子上，紙邊沒有留白，字一直寫到最旁邊。你想，他大概是不想浪費紙。你沒有再往下想，因為窗外的天空正在變成橘子色，那是你看過最好看的傍晚。",
+      "en": "The words run to the very edge of the paper. You don't think about it, because the sunset is so beautiful.",
+      "next": "ch21"
+    },
+    "ch21": {
+      "type": "narration",
+      "text": "晚餐在樓下的廚房吃。一張長桌坐八個人，學徒分五批輪流來，前一批洗好碗，後一批剛好坐下。煮飯的是一位十六歲的姊姊，叫維達，她給每個人盛的粥都一樣滿。",
+      "en": "Dinner is in the kitchen. A girl of sixteen called Veda fills every bowl to the same line.",
+      "next": "ch22"
+    },
+    "ch22": {
+      "type": "narration",
+      "text": "你旁邊坐著佩里，就是早上眼睛酸的那個男孩。你問他今天抄了什麼。他很有禮貌，把嘴裡的粥吞下去才回答。",
+      "en": "You sit next to Perry. You ask him what he copied today.",
+      "next": "ch23"
+    },
+    "ch23": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "六張。一張也沒有重寫。老師說我進步很多，明天可以換細一點的筆。",
+      "en": "Six pages. I didn't have to do any of them again. Tomorrow I can use a finer pen.",
+      "next": "ch24"
+    },
+    "ch24": {
+      "type": "narration",
+      "text": "你說，你想問的是，那六張在寫什麼。佩里拿著湯匙，很認真地想，想到粥都不冒煙了。坐在對面的女孩替他說：「有一張很多三點水的字。」佩里鬆了一口氣，連忙點頭。",
+      "en": "You ask what the pages were about. He thinks hard. The girl across the table says, \"One had many water words.\"",
+      "next": "ch25"
+    },
+    "ch25": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我以前在騎士團站哨，站完也說不出天上有幾朵雲。大概是太專心了。",
+      "en": "I used to stand guard all day. Afterwards I couldn't say if there were clouds. Maybe he works too hard.",
+      "listen": "guard",
+      "next": "ch26"
+    },
+    "ch26": {
+      "type": "narration",
+      "text": "她這樣說，大家就笑了，桌子上又熱鬧起來。你也跟著笑，沒有再問。粥是熱的，裡面放了栗子。",
+      "en": "Everybody laughs, and so do you. The porridge is hot, with chestnuts in it.",
+      "next": "ch27"
+    },
+    "ch27": {
+      "type": "narration",
+      "text": "吃過晚餐，賽勒斯在樓下等你的回答。他替諾拉換好了羽毛，正拿著筆桿，教她怎麼把線纏緊。你走過去，說你願意先住十天，你念，他抄。",
+      "en": "After dinner, Cyrus is putting a new feather on Nora's pen. You tell him that you will stay for ten days.",
+      "next": "ch28"
+    },
+    "ch28": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "gentle",
+      "text": "好。那麼明天，太陽照到桌腳的時候。……還有，窗子如果會響，拿一張紙摺起來塞著就好，不要忍。",
+      "en": "Good. Tomorrow, then, when the sun reaches the desk. And if the window rattles, don't just bear it.",
+      "next": "ch29"
+    },
+    "ch29": {
+      "type": "narration",
+      "text": "那天夜裡窗子真的響了。你摺了一張紙塞好，一下子就睡著了。樓下的客房裡，有一條龍睡不著，翻了好幾次身。那條龍後來活到很老，還記得那天晚上一直想起的事：樓上的床底下，有很多人的味道。",
+      "en": "You sleep well that night. Downstairs, the dragon cannot sleep. Under your bed, it smelled many people.",
+      "next": "ch30"
+    },
+    "ch30": {
       "type": "ending",
       "endingId": "ten-days",
       "title": "我答應在書塔住十天",
-      "entry": "賽勒斯親自下樓接我們。他記得每一個學徒的名字，還給我一間有窗的房間，看得到整座城。他說，我念，他抄，把書抄對就不會刮白。這個辦法聽起來很公平，我答應先住十天。",
+      "entry": "賽勒斯自己下樓來開門，他叫得出四十個學徒的名字，還替最小的那個墊椅子。他說把書從頭抄對，一個字也不漏，風就不會來刮。我念，他抄，先試十天。諾拉帶來了急信的原件，他說等住下來再看。我的房間有窗，筆剛好合手。小龍一直說床底下有味道。",
       "rewards": [
         {
           "kind": "coins",
-          "amount": 40
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-tart"
         }
       ]
     }
