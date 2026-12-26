@@ -436,6 +436,7 @@ ch-g3-never-out/h05.mp3	mender	I write "out". Then I write nothing. Can I still 
 ch-g3-never-out/h07.mp3	dom	That is easy. Write this: "I am going out. I will be back for soup."
 ch-g3-never-out/h10.mp3	hagen	My bad knee! A big storm comes tonight. We go north. The stone tower is safe.
 ch-g4-flour-bin/a01.mp3	narrator	The winter sea was not flat at all. The ship rocked left and right. Its bell rang by itself. You walked for nine days to get here.
+ch-g4-flour-bin/a01a.mp3	narrator	Last night you slept in Three Lamps Harbor. Martha gave you hot soup. All three lamps were on. "We light them every night," said Tilly.
 ch-g4-flour-bin/a02.mp3	narrator	The little dragon took three steps. It went three different ways. Then it hugged a post.
 ch-g4-flour-bin/a03.mp3	dragon	The floor is breathing! Tell it to stop!
 ch-g4-flour-bin/a04.mp3	las	Close the door! The soup will get cold! Sit there. Hold your bowl with two hands!
@@ -454,11 +455,11 @@ ch-g4-flour-bin/a12.mp3	narrator	You thought of your father. He lit the street l
 ch-g4-flour-bin/a13a.mp3	narrator	You wrote two small names. The ship rocked, and the last line went very long. "It is all right," said the cabin boy. "The sea can read it."
 ch-g4-flour-bin/a13b.mp3	narrator	You gave the charcoal back. "No name is all right, too," said the cabin boy. He put your boat next to his.
 ch-g4-flour-bin/a14.mp3	old-sailor	You want to ask about a pier? I know many ships. What did they carry there?
-ch-g4-flour-bin/a15.mp3	narrator	You told him about the eighth well. It was by a pier. Red stones went on ships there. No one at the mine knew its name.
+ch-g4-flour-bin/a15.mp3	narrator	You told him about the eighth well. It was by a pier, three days from the mine. The water was sweet. Red stones went on ships there. No one at the mine knew its name.
 ch-g4-flour-bin/a16.mp3	old-sailor	Yes, there were ships like that. They came down a big river in the east. They were full of red stones. That pier was called... called...
 ch-g4-flour-bin/a17.mp3	narrator	His mouth was open. He waited for the name. It did not come. He closed his mouth.
 ch-g4-flour-bin/a17a.mp3	narrator	You opened your notebook. You wrote "big river in the east" and "red stones". You drew an empty box for the name.
-ch-g4-flour-bin/a18.mp3	old-sailor	That is strange. I did not know it yesterday, either. Ships do not go out in winter. Stay here until the end of February. Maybe the name will come back.
+ch-g4-flour-bin/a18.mp3	old-sailor	That is strange. I did not know it yesterday, either. No ships go east in winter. Stay here until the end of February. Then we can ask more sailors.
 ch-g4-flour-bin/b01.mp3	narrator	You were hungry again. Las brought more food. It was seaweed again. The bread basket was empty.
 ch-g4-flour-bin/b02.mp3	narrator	The flour bin was tall. There was only a little flour in it. There was a paper, too. Sylvie held you, and you took it out.
 ch-g4-flour-bin/b03.mp3	narrator	It said, "We took twelve bags of flour. We paid. We are sorry." There was a lamp on the paper. You saw the same lamp at the mine.
@@ -486,13 +487,13 @@ ch-g4-flour-bin/d01.mp3	narrator	The big lamp was on the south side. It had a sm
 ch-g4-flour-bin/d02.mp3	nico	Wait, I am counting. All right. The date? Let me see. After twelve... Yes! I was so sleepy. I wrote the same day again.
 ch-g4-flour-bin/d03.mp3	narrator	He wrote the right date for tonight. "December twenty-second." Then he changed the other four. He looked at the book and smiled.
 ch-g4-flour-bin/d04.mp3	nico	So I work into the next day! You are good with numbers. Can you count for me? There are ten more tonight.
-ch-g4-flour-bin/d05.mp3	narrator	One quick light was short. Count to three, and it was long. Short and long made words. "Can you see the light?" he asked the sea.
+ch-g4-flour-bin/d05.mp3	narrator	One quick light was short. Count to three, and it was long. Hank did it the same way. Short and long made letters, too. "Can you see the light?" he asked the sea.
 ch-g4-flour-bin/d11.mp3	narrator	Niko waited for ten more minutes. Then he closed the lamp. He looked at the empty space in his book. He wrote nothing. The small lamp house on the island was dark, too.
 ch-g4-flour-bin/d11b.mp3	sylvie	Give me your hands. They are ice cold. You did a lot today. Now go to bed.
 ch-g4-flour-bin/d11c.mp3	dragon	Sylvie, what is for breakfast?
 ch-g4-flour-bin/d11d.mp3	narrator	Sylvie put your gloves near the fire. She pulled up the dragon's blanket. "It is something green," she said. The dragon hid under the blanket.
 ch-g4-flour-bin/d11a.mp3	narrator	You were in your bed. The bed moved with the sea. Fifteen times a night, for eight years. How many times was that? You fell asleep before the answer.
-ch-g4-flour-bin/d12.mp3	narrator	In the morning, a small boat was ready to go. There was a white line on its side. The old sailor looked at the water. One man sat down. Then another man.
+ch-g4-flour-bin/d12.mp3	narrator	In the morning, a small boat took some fishermen home. There was a white line on its side. The old sailor looked at the water. One man sat down. Then another man.
 ch-g4-flour-bin/d13.mp3	old-sailor	Captain, get off the boat.
 ch-g4-flour-bin/d14.mp3	narrator	The grey cat stood up. It jumped back to the ship. No one laughed.
 ch-g4-flour-bin/d14a.mp3	narrator	A man took the cat's seat. The water stopped just under the line. The old sailor nodded. He wiped the white line with his sleeve. Then the boat went.
@@ -3497,6 +3498,8 @@ m4-behind-door/b02.mp3	door-voice	No lamp today. Put your ear on the door. One k
 m4-behind-door/b03.mp3	narrator	You put your ear on the wood. The knock was so loud now! The dragon put its belly on the door. "My belly can hear it!" it said.
 m4-behind-door/b04.mp3	door-voice	Learn two families first. One is all short. One is E. Two is I. Three is S. Four is H. The other is all long. One is T, two is M, three is O.
 m4-behind-door/b05.mp3	dragon	E, I, S, H. One, two, three, four. I know them! They are in a line for lunch!
+m4-behind-door/b05a.mp3	dragon	Four short ones? Does that not mean "I need help"?
+m4-behind-door/b05b.mp3	door-voice	Only four short ones? That is "I need help." But with more letters after it, it is just H. So do not stop too long.
 m4-behind-door/b06.mp3	narrator	She waited. Then she went on. T was one long. A was short and long. W was short, long, long. Then she knocked a word for you.
 m4-behind-door/b07a.mp3	narrator	W, A, I, T. She knocked fast. She was happy. "Yes. Wait," she said. "This word helped many people at sea."
 m4-behind-door/b07b.mp3	narrator	"Ship starts with S. That is three short knocks," she said. She knocked again, slowly. W, A, I, T. "Wait!" you said.
@@ -3513,13 +3516,14 @@ m4-behind-door/b13.mp3	narrator	You looked up. There was a small flag on the roo
 m4-behind-door/b14.mp3	narrator	The next day, you asked again. "My lamp oil is low," she said. But her light was on all night. The day after, she said, "Go home for dinner." But you had your dinner first.
 m4-behind-door/b15.mp3	dragon	Maybe she does not know it, too. She can just tell us.
 m4-behind-door/b16.mp3	narrator	She taught you every other word. That night she taught you "come in". "Do it well," she said. "The people out there are very cold."
+m4-behind-door/b16b.mp3	door-voice	Long ago, only the Tide Tower said "Come in." It is very high, so it can see every boat. You are not so high. Look carefully first. If you say it, they will come.
 m4-behind-door/b16a.mp3	narrator	You knocked "come in" again and again. C was the hard one. Long, short, long, short. "It walks like a man with one shoe," said the dragon.
 m4-behind-door/b17.mp3	narrator	"What about the end of a sentence?" you asked. "How long do I wait?" She stopped. Then a paper came out under the door. The words were small and neat.
 m4-behind-door/c01.mp3	narrator	It was January eighteenth. Niko gave you the big lamp. "You talk to that boat," he said. Your hands were wet.
 m4-behind-door/c02.mp3	narrator	The boat came in and stopped. Its lamp said something. You read it, one letter at a time. G, O, O, D. You smiled before the end.
 m4-behind-door/c03.mp3	nico	I needed two years for that. Who taught you? Your O is like the old way. Three long lights, all the same.
 m4-behind-door/c03a.mp3	narrator	The boat had one more question. "He asks, who is on the lamp today?" said Niko. Your face was hot. "You tell him," he said.
-m4-behind-door/c03b.mp3	narrator	You said, "A ship boy." Then the boat said, "Good ship boy." The dragon wanted to say "dragon". It has six letters. The dragon fell asleep at the third one.
+m4-behind-door/c03b.mp3	narrator	You thought about it. "I am new," you said with the lamp. "Good light," said the boat. The dragon wanted to say "dragon". It has six letters. The dragon fell asleep after three.
 m4-behind-door/c04.mp3	narrator	You told him about the woman behind the door. Niko looked at the island. He did not ask more. Then you took out your paper.
 m4-behind-door/c05.mp3	narrator	N was on the paper. O was on the paper, too. You put them together. "This is no," you said. "Is it right?"
 m4-behind-door/c06.mp3	narrator	Niko looked at the two letters for a long time. He did not say yes. He did not say no. He folded the paper very small. He put it in your hand.
@@ -3574,7 +3578,7 @@ m4-half-sentence/a10.mp3	narrator	On February second, it was easier. You wrote t
 m4-half-sentence/a11.mp3	narrator	On February third, the waves were big. A fishing boat asked, "Where is the way?" You were afraid, but you knew the words. First you said, "Wait."
 m4-half-sentence/a11a.mp3	narrator	The big wave went by. Then you said, "Come in." You put the light on the way between the rocks. The boat came slowly. It was safe!
 m4-half-sentence/a11b.mp3	narrator	The old sailor stood behind you. He did not need to help. Then the boat sent you a long message. You read it, one letter at a time.
-m4-half-sentence/a12.mp3	narrator	T, H, A, N, K. Y, O, U. "Thank you!" You read it again in your head. The wind was cold, but you could not stop smiling.
+m4-half-sentence/a12.mp3	narrator	T, H, A, N, K. Y, O, U. One letter was new to you, but you knew the words. "Thank you!" You read it again in your head. The wind was cold, but you could not stop smiling.
 m4-half-sentence/a12b.mp3	narrator	You wanted to answer. "Just one light," said the old sailor. So you gave one light. The boat gave one light. You gave one light again. "Stop!" shouted Niko from his bed. "This will never end!"
 m4-half-sentence/a12a.mp3	narrator	In the morning, there was a basket on the ship. There were four big fish in it. There was a paper, too, with a lamp and a smile. Las gave you the first fish.
 m4-half-sentence/a13.mp3	sylvie	They said thank you to you, not to Niko. Three nights! Are you tired?
@@ -3585,7 +3589,7 @@ m4-half-sentence/b01.mp3	narrator	It was February fourth. Sylvie was so tired. S
 m4-half-sentence/b02.mp3	narrator	You were not really alone. The dragon was in your coat. The moth was next to the lamp. The sea was quiet. One time, two times, three times... You did it fourteen times.
 m4-half-sentence/b02a.mp3	narrator	You talked with the dragon and waited. "One day I will fly," it said. "She can sit on my back and see the lamp." "But she can walk," you said. "Then why does she stay inside?" it asked.
 m4-half-sentence/b02b.mp3	narrator	You did not know. She taught you so many words. She knew your name. What could you give her? You could not think of anything.
-m4-half-sentence/b03.mp3	narrator	Only one more time. You looked at the lamp house. There was a thin light under the door. Maybe she was watching the lamp, too.
+m4-half-sentence/b03.mp3	narrator	Only one more time. You looked at the lamp house. There was a thin light under the door. She could not see well. But this lamp was so bright. Maybe she could see it go on and off.
 m4-half-sentence/b04.mp3	dragon	We said we will make her laugh again.
 m4-half-sentence/b05.mp3	narrator	You remembered the other part. "Come to the light." She taught it to you. Maybe she wanted to see it again. But she said, "Not when the boat is full."
 m4-half-sentence/b06.mp3	narrator	You looked at your ship. Four beds were empty. Full? It was not full at all.
@@ -3596,7 +3600,7 @@ m4-half-sentence/b08a.mp3	narrator	You thought only of short and long. The moth 
 m4-half-sentence/b09.mp3	narrator	The last T was long. One, two, three. You closed the lamp. You said all of it! You looked at her door and waited.
 m4-half-sentence/c01.mp3	narrator	You ran to the bell. You rang it and rang it. Sylvie came first. She looked at your face. She did not ask. She looked to the east.
 m4-half-sentence/c02.mp3	sylvie	A boat! It is coming right to our lamp! Old sailor, look, the rocks!
-m4-half-sentence/c03.mp3	narrator	You jumped back to the lamp. You wanted to say, "No! Do not come!" But how? You looked for the word in your head. No one taught it to you.
+m4-half-sentence/c03.mp3	narrator	You jumped back to the lamp. You wanted to say, "Do not come!" But how? You knew two letters, N and O. But no one taught you that word. "Do not use it," Niko said that day. Your hand stopped for a moment.
 m4-half-sentence/c04.mp3	narrator	So you said, "Wait! Wait!" You did it too fast. Was it right? The boat did not stop. It was too heavy. The water pushed it from behind.
 m4-half-sentence/c05.mp3	old-sailor	Where is the line? I cannot see it! It is under the water!
 m4-half-sentence/c06.mp3	narrator	The boat was close now. It was small. But there were so many people! A child was crying.
@@ -3622,7 +3626,7 @@ m4-half-sentence/c17.mp3	narrator	Next was the empty space for the answer. Niko 
 m4-half-sentence/c18.mp3	narrator	You could not hear her now. But the thin light was still there. There were many shoes by the fire in the ship. They were all wet.
 m4-moth-lamp/a01.mp3	narrator	It was January twenty-second. There was a thin fog on the sea. You were with the dragon in the ship. Then Niko shouted. He never shouted before.
 m4-moth-lamp/a02.mp3	nico	The lamp is broken! Half of the light is gone!
-m4-moth-lamp/a03.mp3	narrator	You ran up. The sea in the west was bright. The sea in the east was black. The fire was fine. But there was something big on the glass.
+m4-moth-lamp/a03.mp3	narrator	You ran up. Niko opened all four sides of the lamp tonight, because there was fog. The west side was bright. But the east side was dark. The fire was fine. Something big and black was on the glass.
 m4-moth-lamp/a04.mp3	cabin-boy	Six fishing boats are still in the east! They cannot see our light. They are afraid to come.
 m4-moth-lamp/a04a.mp3	sylvie	Hold on to the side. Do not lean out. First, why is the lamp dark?
 m4-moth-lamp/a05.mp3	narrator	Niko tried to move it with a broom. It did not go. You looked at the light. Light goes straight. It does not turn. Something was in its way, so the east was dark.
@@ -3683,7 +3687,7 @@ m4-one-seat/a10b.mp3	narrator	You did not want to sleep. You put the wet socks n
 m4-one-seat/a11.mp3	dragon	There is water from your eyes in the bread. It is all right. Bread needs salt.
 m4-one-seat/b01.mp3	narrator	On February sixth, the wind was small. A big fishing boat came. It could take them to Three Lamps Harbor. But the small boat took only eight people.
 m4-one-seat/b02.mp3	narrator	The old sailor gave you the board and some charcoal. You wrote fast. Nineteen people looked at your hand.
-m4-one-seat/b03.mp3	narrator	First you wrote the old woman's name. Then you wrote the little girl's name. Then her brother's name. Then someone pulled your sleeve.
+m4-one-seat/b03.mp3	narrator	First you wrote the old woman's name. Then you wrote the baby's name. Then you wrote the little girl's name. Then someone pulled your sleeve.
 m4-one-seat/b04.mp3	pot-girl	What about my father? Will you write his name?
 m4-one-seat/b05.mp3	narrator	Her father stood at the back. He smiled at you. You stopped. There were five seats and sixteen people. Who was next? How could you choose?
 m4-one-seat/b06.mp3	narrator	You made only black dots on the board. Last time, you did not ask them. You put the charcoal in the old woman's hand.
@@ -3721,7 +3725,7 @@ m4-one-seat/d10.mp3	dragon	It is Sylvie.
 m4-one-seat/d11.mp3	door-voice	Is there a cloth in your hair?
 m4-one-seat/d12.mp3	narrator	Sylvie put her hand on the ribbon. Her face was white. Her mouth moved, but she said nothing. Sylvie was never afraid. But now she was.
 m4-one-seat/d13.mp3	narrator	"I am sorry," said the woman. "It was nothing." Sylvie took your hand. "Let us go back," she said. Her hand was so cold.
-m4-one-seat/d14.mp3	narrator	Sylvie did not eat dinner. She stood on the deck alone. She looked at the island for a long time.
+m4-one-seat/d14.mp3	narrator	Sylvie did not eat dinner. She stood on the deck alone. She looked at the island. Las cleaned all the bowls. She was still there.
 m4-one-seat/d15.mp3	dragon	I do not want to go out. I know that voice. I heard it long ago. I was very small.
 m4-one-seat/d16.mp3	narrator	The dragon was under the blanket. "But you are small now," you said. "Smaller than now," it said.
 m4-one-seat/d17.mp3	narrator	You took a blanket and went up. Sylvie smiled at you, but the smile was slow. "It is a nice view," she said. "I want to look a little longer."
@@ -3734,7 +3738,7 @@ m4-wax-seal/a01.mp3	narrator	On February twentieth, the wind was a little warm. 
 m4-wax-seal/a02.mp3	narrator	You stood on the wooden road. You said the words in your head three times. The first was too long. The second was only about you. The third was short. You took the third one.
 m4-wax-seal/a03.mp3	dragon	I will go with you. If you cry, I will sneeze. Then she will not hear it.
 m4-wax-seal/a04.mp3	narrator	The old cushion was still on the stone. You did not sit down. You knocked two times. She knocked two times, too, but slowly.
-m4-wax-seal/a05.mp3	narrator	"It was me," you said. "You told me, not when the boat is full. I heard you. But I did not ask." That was all. Your legs were so tired.
+m4-wax-seal/a05.mp3	narrator	"It was me," you said. "You told me, not when the boat is full. I heard you. Their line was for twelve. There were nineteen. I did not ask." That was all. Your legs were so tired.
 m4-wax-seal/a06.mp3	narrator	There was no sound. A wave came, and it went back. You counted nine waves. Then she spoke.
 m4-wax-seal/a07.mp3	door-voice	Their line was for twelve. How do you know that?
 m4-wax-seal/a08.mp3	narrator	"The old sailor told me," you said. "Then I looked at the boat. There were six seats. Two people can sit on each one. I drew it in my notebook."
@@ -3760,6 +3764,7 @@ m4-wax-seal/b06.mp3	narrator	"Our eyes get tired," said Niko. "So two hours is e
 m4-wax-seal/b07.mp3	narrator	That night, people drank tea after their two hours. Las put out the cups. "The soup will get cold!" he said. But he did not tell anyone to hurry.
 m4-wax-seal/b08.mp3	narrator	The fog stayed for four days. There were forty names in the book. Two of them were from the cat. Two boats came. Each time, they asked first, and they waited for the answer.
 m4-wax-seal/c01.mp3	narrator	It was February twenty-eighth. A big ship was near the rocks. It had dark blue sails. Hailey came to take you to the harbor.
+m4-wax-seal/c01a.mp3	narrator	You asked her sailors about the pier in the east. "We know it!" said three of them. "The water there is so sweet." But no one knew its name.
 m4-wax-seal/c02.mp3	narrator	You went to the lamp house one more time. You knocked two times. "We are going today," you said. "The people on the ship will look at the sea now." "I know," she said. "I hear them."
 m4-wax-seal/c03.mp3	door-voice	Put your bag in the middle of the boat. If there is fog, stop and wait.
 m4-wax-seal/c03a.mp3	narrator	"All right," you said. Then she knocked on the door. Short, long. Short, long. She did not tell you the words. It was a test!
@@ -3786,19 +3791,20 @@ m4-wax-seal/c17.mp3	hailey	No seaweed.
 m4-wax-seal/c18.mp3	narrator	The dragon jumped up and down. But you looked at Hailey. She said "no". It was so easy for her. She did not talk about the wind.
 m4-wax-seal/c19.mp3	narrator	Las gave you some hard cakes. The old sailor looked at the line, and he nodded. Niko stood by his lamp. It was day, but he opened it and closed it.
 m4-wax-seal/c20.mp3	narrator	Long, long, long, short, short. The moth was asleep, but its wings moved five times. You waved and waved. Then you could hear only the bell.
-m4-white-line/a01.mp3	narrator	It was December twenty-fourth. Las put all his money on the table. Niko gave some, too. The cabin boy had three coins. It was enough for twelve bags of flour.
+m4-white-line/a01.mp3	narrator	It was December twenty-fourth. Las put the money on the table. But flour was not cheap now. It was only enough for eight bags. Niko and the cabin boy gave some money, too. Now they could buy twelve.
 m4-white-line/a02.mp3	las	Buy the white flour, not the grey one. Hit the bag first. Is there a bug in it? It will say hello!
 m4-white-line/a03.mp3	narrator	You had to take a big fishing boat to the harbor. But there were rocks near the island. The big boat could not come close. So you went to it in a small boat.
 m4-white-line/a04.mp3	cabin-boy	I say one, two, three. Then you let the rope go. Do it with me! Last time Niko was counting, and the boat stood up!
-m4-white-line/a05.mp3	narrator	The small boat hit the water. There was a white line on its side. The old sailor got in. The water came up a little. Sylvie got in, and it came up again.
+m4-white-line/a05.mp3	narrator	The small boat hit the water. There was a white line on its side. The two sailors got in. The water came up a little. Sylvie got in, and it came up again.
 m4-white-line/a06.mp3	old-sailor	Put your hand on the side. Is there one hand between the water and the line? Then one more can get in. If the water is on the line, stop.
-m4-white-line/a07.mp3	narrator	You put your hand in the cold water. There was just one hand left. You got in. The dragon used its own small hand. "Six more people can come!" it said.
+m4-white-line/a07.mp3	narrator	You put your hand in the cold water. There were five hands left. You got in. The dragon used its own small hand. "Thirty more people can come!" it said.
 m4-white-line/a08.mp3	narrator	The big boat had a wheel with eight handles. You looked at it for a long time. The old sailor let you stand there. His hand was near your hand.
 m4-white-line/a09.mp3	old-sailor	One full turn is three hundred and sixty degrees. Half is one hundred and eighty. See that black rock? Turn right, ninety degrees.
 m4-white-line/a10a.mp3	narrator	You turned one handle. The rock was still there. The old sailor helped you with one more. "One handle is only forty-five degrees," he said.
 m4-white-line/a10b.mp3	narrator	You turned two handles. The rock moved to the left. "One handle is forty-five degrees. Two make ninety," said the old sailor. "Good."
 m4-white-line/a10c.mp3	narrator	You turned four handles. The boat turned around and went home! Las waved at you with his pot. The old sailor turned the wheel back.
 m4-white-line/a11.mp3	narrator	You stayed in Three Lamps Harbor for two nights. You hit all twelve bags. No bugs said hello. Finn came back with you, too.
+m4-white-line/a11a.mp3	narrator	At night, Hank used his lamp on the pier. Short, short, long. "Come in!" You did not need the book for that. "You come in, too," Martha said to him. "Your soup is cold."
 m4-white-line/b01.mp3	narrator	Las was so happy. He made bread. You ate three pieces. But you were still not happy about the small boat.
 m4-white-line/b02.mp3	narrator	The next morning, the old sailor sat by the small boat. He had a little brush and white paint. He painted the line again.
 m4-white-line/b03.mp3	narrator	You sat down, too. "What if someone must go home fast?" you asked. "What if there is no next boat? Do you still say no?"
@@ -3807,7 +3813,7 @@ m4-white-line/b04a.mp3	cabin-boy	Rule three is true! Last year a man said, "Take
 m4-white-line/b04b.mp3	cabin-boy	Then I read this board. I went and rang the bell. Everyone came, even the cooks! The man gave me my money.
 m4-white-line/b05.mp3	dragon	It says "no one". So if I get fat, I cannot get in?
 m4-white-line/b06.mp3	old-sailor	If you get fat, we take fewer potatoes.
-m4-white-line/b07.mp3	narrator	You read the board again. The writer knew about angry people. She knew about you! "Who wrote this?" you asked.
+m4-white-line/b07.mp3	narrator	You read the board again. The writer knew about angry people. The writer knew about you! "Who wrote this?" you asked.
 m4-white-line/b08.mp3	old-sailor	The woman with the white paint. She put a line on every boat here. It took her two months. Her hands were red and sore.
 m4-white-line/b09.mp3	dragon	She is so strict.
 m4-white-line/b10.mp3	old-sailor	She was not like that before. One year there was a big storm. She did not want to leave anyone. She put them all in one boat.
@@ -3840,7 +3846,7 @@ m4-white-line/d03b.mp3	narrator	The old sailor put up eight tags. There was one 
 m4-white-line/d03c.mp3	narrator	There were three more tags in his hand. "Think again," said the old sailor. "That boat will go under the sea," said the dragon. You put in oil and wood.
 m4-white-line/d04.mp3	narrator	The first trip was good. The next trip had charcoal and potatoes. The cabin boy was tired, so you rowed for him. "What do we do first?" asked the old sailor.
 m4-white-line/d04a.mp3	narrator	The second trip was done. Your hand was a little sore. Sylvie put a cloth on it. You told her about the big wave. You talked about the line again and again.
-m4-white-line/d05.mp3	narrator	The third trip was for people. There was you, Sylvie, Finn, two fishermen, and one box. The water was just on the line. Then a grey cat came out.
+m4-white-line/d05.mp3	narrator	You, Sylvie and Finn went back to help. Now it was time to go home. There were you three, two fishermen, and one box. The water was just on the line. Then a grey cat came out.
 m4-white-line/d06.mp3	cabin-boy	Captain! When did you come? He is not heavy. He is just a big cabbage...
 m4-white-line/d07.mp3	narrator	The old sailor looked at the line. The cabin boy stopped talking. Everyone looked at the cat. The cat looked at your seat.
 m4-white-line/e01a.mp3	narrator	You climbed back to the big boat. The cat took your seat. No one told you to get off this time. You did it yourself. You waited. The sea was beautiful.

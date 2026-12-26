@@ -27,8 +27,8 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "十二月二十四日，拉斯把圍裙的口袋整個翻出來，把銅板倒在桌上。尼可倒了一半的錢包，小水手拿出三個銅板，其中一個黏著貓毛。加起來，剛好夠買十二袋麵粉。",
-      "en": "It was December twenty-fourth. Las put all his money on the table. Niko gave some, too. The cabin boy had three coins. It was enough for twelve bags of flour.",
+      "text": "十二月二十四日，拉斯把船廠付的錢全部倒在桌上。這個月三燈港的麵粉漲價了，那包錢只夠買八袋。尼可倒了一半的錢包，小水手拿出三個銅板，其中一個黏著貓毛，才湊滿十二袋。",
+      "en": "It was December twenty-fourth. Las put the money on the table. But flour was not cheap now. It was only enough for eight bags. Niko and the cabin boy gave some money, too. Now they could buy twelve.",
       "next": "a02"
     },
     "a02": {
@@ -40,7 +40,7 @@
     },
     "a03": {
       "type": "narration",
-      "text": "去三燈港要坐大漁船，可是小燈島旁邊都是礁石，大船進不來，只能停在外面等。所以得先放下小船，把人一趟一趟划過去。",
+      "text": "去三燈港要坐大漁船，可是小燈島旁邊都是礁石，大船進不來，只能停在外面等。所以要先放下小船，把人一趟一趟划過去。",
       "en": "You had to take a big fishing boat to the harbor. But there were rocks near the island. The big boat could not come close. So you went to it in a small boat.",
       "next": "a04"
     },
@@ -54,8 +54,8 @@
     },
     "a05": {
       "type": "narration",
-      "text": "小船啪一聲落到水上。船邊那道白線擦得好亮，離水面還有一大截。老水手坐進去，水就往上爬了一點。希爾薇抱著小龍坐進去，水又爬了一點。",
-      "en": "The small boat hit the water. There was a white line on its side. The old sailor got in. The water came up a little. Sylvie got in, and it came up again.",
+      "text": "小船啪一聲落到水上。船邊那道白線擦得好亮，離水面還有一大截。老水手和小水手坐進去，水就往上爬了一點。希爾薇抱著小龍坐進去，水又爬了一點。",
+      "en": "The small boat hit the water. There was a white line on its side. The two sailors got in. The water came up a little. Sylvie got in, and it came up again.",
       "next": "a06"
     },
     "a06": {
@@ -68,8 +68,8 @@
     },
     "a07": {
       "type": "narration",
-      "text": "你把手伸進水裡，冰得馬上縮回來。剛好還有一個手掌。你跳上去，坐到最前面。小龍也把爪子貼在船邊量，說照牠的手掌，還可以再上六個人。",
-      "en": "You put your hand in the cold water. There was just one hand left. You got in. The dragon used its own small hand. \"Six more people can come!\" it said.",
+      "text": "你把手伸進水裡，冰得馬上縮回來。水離線還有五個手掌，你放心地跳上去，坐到最前面。小龍也把爪子貼在船邊量，說照牠的手掌，還可以再上三十個人。",
+      "en": "You put your hand in the cold water. There were five hands left. You got in. The dragon used its own small hand. \"Thirty more people can come!\" it said.",
       "next": "a08"
     },
     "a08": {
@@ -125,6 +125,12 @@
       "type": "narration",
       "text": "你們在三燈港住了兩晚。你把十二袋麵粉一袋一袋拍過，沒有蟲出來打招呼。芬恩也收好了貨，說要跟你們回小燈島擺攤，那裡的風認識他。",
       "en": "You stayed in Three Lamps Harbor for two nights. You hit all twelve bags. No bugs said hello. Finn came back with you, too.",
+      "next": "a11a"
+    },
+    "a11a": {
+      "type": "narration",
+      "text": "晚上，漢克站在棧橋上，對著港外的船打燈：短、短、長。那是他爺爺的「進來」，你不用翻簿子就看得懂。瑪莎在旁邊喊，叫他自己也快點進來，湯要冷了。",
+      "en": "At night, Hank used his lamp on the pier. Short, short, long. \"Come in!\" You did not need the book for that. \"You come in, too,\" Martha said to him. \"Your soup is cold.\"",
       "next": "t01"
     },
     "t01": {
@@ -167,7 +173,7 @@
     "p01": {
       "type": "passage",
       "title": "白線的規矩",
-      "text": "【白線的規矩】\n釘在每一條畫了線的船上。\n\n一、上船以前，先看水離白線多遠。還有一個手掌，才可以再上一個人。\n\n二、先載人，再載貨。人多的時候，貨留在岸上。\n\n三、有人叫你多載，你可以說不要。他要是罵你，扣你的工錢，你就去敲港口的鐘。港裡的人聽見了，會來替你說話。\n\n四、水到線，不管是誰，不准再上。這一條沒有例外。\n\n（底下的字比較小，寫得很用力，木板都凹下去了。）\n\n等下一趟的人會生氣。讓他生氣。\n生氣的人，明天還可以來罵你。",
+      "text": "【白線的規矩】\n釘在每一條畫了線的船上。\n\n一、上船以前，先看水離白線多遠。還有一個手掌，才可以再上一個人。\n\n二、有危險的時候，先載人，不載貨。貨丟了，可以再買。\n\n三、有人叫你多載，你可以說不要。他要是罵你，扣你的工錢，你就去敲港口的鐘。港裡的人聽見了，會來替你說話。\n\n四、水到線，不管是誰，不准再上。這一條沒有例外。\n\n（底下的字比較小，寫得很用力，木板都凹下去了。）\n\n等下一趟的人會生氣。讓他生氣。\n生氣的人，明天還可以來罵你。",
       "glossary": [
         {
           "word": "例外",
@@ -197,12 +203,12 @@
           "level": "retrieve",
           "prompt": "有人硬要小水手多載，還扣他的工錢。照第三條，小水手應該怎麼做？",
           "choices": [
-            "自己一個人忍耐",
-            "把白線畫高一點",
-            "去敲港口的鐘，請人幫忙",
-            "半夜偷偷把船開走"
+            "自己一個人忍耐，不說出來",
+            "把白線畫高一點，多載幾箱",
+            "半夜偷偷把船開到別的港",
+            "去敲港口的鐘，請人幫忙"
           ],
-          "answer": 2,
+          "answer": 3,
           "explanation": "第三條寫著「你就去敲港口的鐘。港裡的人聽見了，會來替你說話」。被欺負的時候，可以找別人幫忙。"
         },
         {
@@ -210,12 +216,12 @@
           "level": "infer",
           "prompt": "「生氣的人，明天還可以來罵你。」這句話最可能是什麼意思？",
           "choices": [
-            "生氣的人記性都很好",
             "人平安活著，才有辦法生氣",
-            "罵人的人明天要付錢",
-            "明天的船比今天大"
+            "生氣的人，記性都特別好",
+            "罵人的人，明天要付錢",
+            "明天開來的船，比今天的大"
           ],
-          "answer": 1,
+          "answer": 0,
           "explanation": "明天還能來罵你，表示那個人今天平安回到岸上了。寫的人寧可被罵，也不要有人出事。"
         },
         {
@@ -223,10 +229,10 @@
           "level": "interpret",
           "prompt": "第四條已經寫了「不准再上」，為什麼還要加一句「沒有例外」？",
           "choices": [
-            "她覺得字太少不好看",
-            "她只想讓船長一個人坐",
-            "她怕有人心軟，多讓一個人上船",
-            "她不喜歡陌生人坐船"
+            "寫的人覺得字太少，板子不好看",
+            "寫的人只想讓船長一個人坐船",
+            "寫的人怕有人心軟，多讓一個人上船",
+            "寫的人不喜歡載不認識的人"
           ],
           "answer": 2,
           "explanation": "規矩寫了「不管是誰」，又寫「沒有例外」，寫字的力氣還讓木板凹下去，可見她最怕的是有人說「就這一次」。"
@@ -266,8 +272,8 @@
     },
     "b07": {
       "type": "narration",
-      "text": "你把板子上的字又看了一次。寫的人知道等下一趟的人會生氣，她昨天好像就站在你旁邊。你問老水手，這是誰寫的。",
-      "en": "You read the board again. The writer knew about angry people. She knew about you! \"Who wrote this?\" you asked.",
+      "text": "你把板子上的字又看了一次。寫的人知道等下一趟的人會生氣，好像昨天就站在你旁邊看著你。你問老水手，這是誰寫的。",
+      "en": "You read the board again. The writer knew about angry people. The writer knew about you! \"Who wrote this?\" you asked.",
       "next": "b08"
     },
     "b08": {
@@ -395,6 +401,9 @@
     "c08": {
       "type": "battle",
       "foe": "prow-siren",
+      "tune": {
+        "level": 4
+      },
       "next": "c09"
     },
     "c09": {
@@ -413,7 +422,7 @@
     },
     "c11": {
       "type": "narration",
-      "text": "沒有人回答她。老水手慢慢走過來，脫下帽子，把手放在她掉了漆的肩膀上。你想起他早上沒有說完的那句話，也沒有開口問。",
+      "text": "沒有人回答她。老水手慢慢走過來，脫下帽子，把手放在她掉了漆的肩膀上。你想起他補漆那天沒有說完的那句話，也沒有開口問。",
       "en": "No one said anything. The old sailor came to her. He took off his hat. He put his hand on her old wooden shoulder.",
       "next": "c12"
     },
@@ -440,7 +449,7 @@
     },
     "c15": {
       "type": "narration",
-      "text": "老水手跑了三趟，把十五個漁夫全部接上來，拉斯煮了一大鍋麵疙瘩。船首像唱了一整夜，天亮時嗓子都啞了，還在唱：等下一條，等下一條。",
+      "text": "老水手跑了三趟，把十五個漁夫全部接上來，拉斯煮了一大鍋麵疙瘩。船首像唱了一整夜，天亮時聲音都啞了，還在唱：等下一條，等下一條。",
       "en": "The old sailor made three trips. All fifteen fishermen came to the ship. Las made hot soup for them. The wooden woman sang all night.",
       "next": "d01"
     },
@@ -536,8 +545,8 @@
     },
     "d05": {
       "type": "narration",
-      "text": "第三趟載人。你、希爾薇、芬恩、兩個漁夫，還有芬恩那箱貨，剛好六份，加上划船的兩個人，水正好停在白線上。這時候，箱子後面走出一隻灰貓。",
-      "en": "The third trip was for people. There was you, Sylvie, Finn, two fishermen, and one box. The water was just on the line. Then a grey cat came out.",
+      "text": "第三趟載人。你、希爾薇和芬恩剛才坐空船過去，幫忙綁好最後幾箱東西。你們三個、兩個漁夫、芬恩那箱貨，剛好六份，加上划船的兩個，水正好停在白線上。這時候，箱子後面走出一隻灰貓。",
+      "en": "You, Sylvie and Finn went back to help. Now it was time to go home. There were you three, two fishermen, and one box. The water was just on the line. Then a grey cat came out.",
       "next": "d06"
     },
     "d06": {
@@ -590,7 +599,7 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "smile",
-      "text": "你剛才沒有等老水手開口。二十六日那天，你可是氣到晚上都不跟我說話。",
+      "text": "你剛才沒有等老水手開口。二十六日那天，你氣到晚上都不跟我說話。",
       "en": "You did not wait for the old sailor. A week ago, you were so angry!",
       "next": "e03"
     },

@@ -12,6 +12,12 @@
       "type": "narration",
       "text": "冬天的海一點也不平。燈船晚鐘號停在小燈島旁邊，往左晃一下，又往右晃一下，船頭的鐘自己就響了。你們走了九天，又坐了半天的船，上來的時候天快黑了。",
       "en": "The winter sea was not flat at all. The ship rocked left and right. Its bell rang by itself. You walked for nine days to get here.",
+      "next": "a01a"
+    },
+    "a01a": {
+      "type": "narration",
+      "text": "昨天晚上，你們住在三燈港。瑪莎一看見你，先端湯，再問你冷不冷。三根燈柱都點著，蒂莉說，守燈的班她天天都在排，到現在一個晚上也沒有漏。",
+      "en": "Last night you slept in Three Lamps Harbor. Martha gave you hot soup. All three lamps were on. \"We light them every night,\" said Tilly.",
       "next": "a02"
     },
     "a02": {
@@ -37,7 +43,7 @@
     },
     "a05": {
       "type": "narration",
-      "text": "說話的人叫拉斯，是船上的廚子。鍋子在爐子上哐哐響，他得用喊的。碗裡是海帶湯，盤子上是海帶餅。杯子裡的東西熱熱的，你喝了一口，是海帶茶。",
+      "text": "說話的人叫拉斯，是船上的廚子。鍋子在爐子上哐哐響，他要用喊的。碗裡是海帶湯，盤子上是海帶餅。杯子裡的東西熱熱的，你喝了一口，是海帶茶。",
       "en": "This was Las, the ship cook. The pots were loud, so he shouted. There was seaweed soup. There was seaweed cake. There was seaweed tea, too.",
       "next": "a06"
     },
@@ -177,8 +183,8 @@
     },
     "a15": {
       "type": "narration",
-      "text": "你把七井的事說給他聽。那裡有第八口井，就在一個碼頭旁邊，紅色的礦石從前都從那裡上船。可是礦場的人，沒有一個記得碼頭叫什麼。",
-      "en": "You told him about the eighth well. It was by a pier. Red stones went on ships there. No one at the mine knew its name.",
+      "text": "你把七井的事說給他聽。有第八口井，就在一個碼頭旁邊，從礦場要走三天。井欄矮矮的，水最甜，旁邊長滿了蘆葦。紅色的礦石從前都從那裡上船。可是礦場的人，沒有一個記得碼頭叫什麼。",
+      "en": "You told him about the eighth well. It was by a pier, three days from the mine. The water was sweet. Red stones went on ships there. No one at the mine knew its name.",
       "next": "a16"
     },
     "a16": {
@@ -203,8 +209,8 @@
     "a18": {
       "type": "line",
       "speaker": "old-sailor",
-      "text": "奇怪，我昨天還……不對，我昨天也想不起來。冬天的船都不開，你們就住到二月底吧。說不定哪一天，它自己跑回來。",
-      "en": "That is strange. I did not know it yesterday, either. Ships do not go out in winter. Stay here until the end of February. Maybe the name will come back.",
+      "text": "奇怪，我昨天還……不對，我昨天也想不起來。冬天往東的船都不開，你們就住到二月底吧。等船開了，再去問東邊來的水手。說不定還沒有問到，那個名字就自己跑回來了。",
+      "en": "That is strange. I did not know it yesterday, either. No ships go east in winter. Stay here until the end of February. Then we can ask more sailors.",
       "next": "b01"
     },
     "b01": {
@@ -372,11 +378,11 @@
           "prompt": "「南邊的回答」後面，四天都寫了什麼？",
           "choices": [
             "都寫著看得見",
-            "什麼也沒有寫",
+            "都寫著風太大",
             "都寫著晚安",
-            "都寫著風太大"
+            "什麼也沒有寫"
           ],
-          "answer": 1,
+          "answer": 3,
           "explanation": "四天的「南邊的回答：」後面全部是空的。說看得見、說晚安的，是海上的漁船。"
         },
         {
@@ -410,12 +416,12 @@
           "level": "interpret",
           "prompt": "南邊從來沒有回答，尼可肚子痛也要打滿十五次。最可能是為什麼？",
           "choices": [
-            "他喜歡把簿子寫滿",
             "他怕那邊有人在等，卻沒看到燈",
-            "拉斯規定打完才能吃飯",
-            "漁船要他每天說晚安"
+            "他喜歡把簿子的每一格都寫滿",
+            "拉斯規定要打完才能吃宵夜",
+            "漁船要他每天晚上都說晚安"
           ],
-          "answer": 1,
+          "answer": 0,
           "explanation": "簿子上問的是「看得見燈嗎」。他身體不舒服還要打滿十五次，可見他覺得漏掉一次，就可能有人沒看到。"
         }
       ],
@@ -437,7 +443,7 @@
     },
     "c04": {
       "type": "narration",
-      "text": "所以尼可每天都打了兩個半小時，只有日子寫錯了。他開始的時候是今天，結束的時候已經是明天。你拿著簿子跑上甲板。",
+      "text": "所以尼可每天都打了兩個半小時，只有日子寫錯了。他開始的時候是今天，結束的時候已經是明天。你拿著簿子跑上甲板，尼可剛打完第五次。",
       "en": "So Niko worked for two and a half hours every night. Only the date was wrong. He started today. He stopped tomorrow. You ran up to the deck.",
       "next": "d01"
     },
@@ -470,15 +476,15 @@
     },
     "d05": {
       "type": "narration",
-      "text": "他教你看：光亮一下就關，是短；亮著，數到三再關，是長。短的和長的排在一起，就變成字，字再連成一句話。“Can you see the light?” 看得見燈嗎？",
-      "en": "One quick light was short. Count to three, and it was long. Short and long made words. \"Can you see the light?\" he asked the sea.",
+      "text": "他把打法再教你一次，跟漢克教的一樣：亮一下就關，是短；亮著數到三再關，是長。《燈語簿》裡沒有的話，就用短和長拼字母。“Can you see the light?” 看得見燈嗎？",
+      "en": "One quick light was short. Count to three, and it was long. Hank did it the same way. Short and long made letters, too. \"Can you see the light?\" he asked the sea.",
       "listen": "light",
       "next": "t02"
     },
     "t02": {
       "type": "tale",
       "title": "十分鐘打一次",
-      "text": "第六次打完，遠遠的地方閃了幾下。你抓住尼可的袖子。\n\n「那是漁船。」尼可說。他看著那點光，嘴唇動了動，等它閃完才告訴你：「“Yes. Good night.” 他們說看得見，晚安。」他也打了一句晚安回去，再把燈慢慢轉向南邊。\n\n第七次，南邊沒有光。\n\n打一次燈只要一下子，剩下的時間都在等。等的時候不能走開，也不能看別的地方，因為你不知道那邊什麼時候會亮。尼可站著等，兩隻手夾在腋下取暖。你也學他站著，才等了一會兒，眼睛就酸了。黑漆漆的海看久了，好像到處都有東西在閃，仔細一看，又全部不見了。\n\n「剛才那個是不是？」你問。\n\n「那是你的眼睛累了。」尼可說，「我第一年也常常看錯。有一次我很高興，把全船的人都叫起來，後來才知道，那是一顆剛出來的星星。大家裹著棉被，站在這裡看了好久，還說那顆星很漂亮。拉斯煮了一鍋湯，沒有一個人罵我。」\n\n第八次，沒有。第九次，沒有。\n\n拉斯端了三杯海帶茶上來，一句話也沒有說，放下就走。你兩手捧著杯子，背靠著燈架，手肘碰到一排一排的小溝。你回頭看，木頭上刻滿了短短的線，從你的膝蓋一直刻到比尼可還高的地方，密得像魚鱗。\n\n「一個晚上刻一條。」尼可說，「刻到最上面，我就換一根柱子。這是第四根。」\n\n你想數數看，才數到三十幾條，眼睛就花了。\n\n小龍鑽進你的外套裡，只露出一個鼻子。「那邊是不是沒有人？」牠說，「沒有人的話，就可以早一點去睡了。」\n\n「那邊是潮塔。」尼可說，「海上這些燈語，都是潮塔教大家的。從前不管是誰，不管多晚，你問，那邊就會回答。有一年起大霧，一條小漁船問了一整夜，那邊就陪他說了一整夜的話，說到太陽出來。船上的老人都記得。」\n\n「你也看過嗎？」\n\n「我來這條船八年了，一次也沒有看過。」\n\n他把手拿出來呵了一口氣，扳動擋板。第十次。亮一下，關上；亮著，一，二，三，關上。扳到後面，他的手指都是紅的。你想替他扳，他搖搖頭，說這個不能急，要先學會等。\n\n「沒有人回答，你為什麼還要天天打？」你問。\n\n尼可先數完了，才回答你。\n\n「教我打燈的師傅說，燈要天天點，少一天都不行。」他說，「我小時候也問過他，今天又沒有船，為什麼要點？他說，你怎麼知道沒有？你只知道你沒看見。」\n\n他把杯子裡最後一口茶喝完。\n\n「要是哪一天，那邊又看得見了，剛好就是那天晚上我偷懶，怎麼辦？他們會以為這裡也沒有人了。」\n\n「你師傅在哪裡？」小龍問。\n\n尼可又開始數，這一次數得很久。你沒有聽見他回答。\n\n你數到第十五次。你把脖子伸得長長的，連呼吸都停了一下。\n\n南邊是黑的。",
+      "text": "第六次打完，遠遠的地方閃了幾下。你抓住尼可的袖子。\n\n「那是漁船。」尼可說。他看著那點光，嘴唇動了動，等它閃完才告訴你：「“Yes. Good night.” 他們說看得見，晚安。」他也打了一句晚安回去，再把燈慢慢轉向南邊。\n\n第七次，南邊沒有光。\n\n打一次燈只要一下子，剩下的時間都在等。等的時候不能走開，也不能看別的地方，因為你不知道那邊什麼時候會亮。尼可站著等，兩隻手夾在腋下取暖。你也學他站著，才等了一會兒，眼睛就酸了。黑漆漆的海看久了，好像到處都有東西在閃，仔細一看，又全部不見了。\n\n「剛才那個是不是？」你問。\n\n「那是你的眼睛累了。」尼可說，「我第一年也常常看錯。有一次我很高興，把全船的人都叫起來，後來才知道，那是一顆剛出來的星星。大家裹著棉被，站在這裡看了好久，還說那顆星很漂亮。拉斯煮了一鍋湯，沒有一個人罵我。」\n\n第八次，沒有。第九次，沒有。\n\n拉斯端了三杯海帶茶上來，一句話也沒有說，放下就走。你兩手捧著杯子，背靠著燈架，手肘碰到一排一排的小溝。你回頭看，木頭上刻滿了短短的線，從你的膝蓋一直刻到比尼可還高的地方，密得像魚鱗。\n\n「一個晚上刻一條。」尼可說，「刻到最上面，我就換一根柱子。這是第四根。」\n\n你想數數看，才數到三十幾條，眼睛就花了。\n\n小龍鑽進你的外套裡，只露出一個鼻子。「上次蒂莉拿鏡筒看，塔上明明有人站著。」牠說，「他是不是睡著了？他睡，我們也可以去睡了。」\n\n「那個人影我也看過。」尼可說，「天氣好的時候，看得見他站在大燈旁邊，可是沒有人看過他點燈。」\n\n他把手套拉緊一點，又說：「那邊是潮塔，海上這些燈語，都是潮塔教大家的。從前不管是誰，不管多晚，你問，那邊就會回答。有一年起大霧，一條小漁船問了一整夜，那邊就陪他說了一整夜的話，說到太陽出來。船上的老人都記得。」\n\n「你看過那邊回答嗎？」\n\n「我來這條船八年了，一次也沒有看過。」\n\n他把手拿出來呵了一口氣，扳動擋板。第十次。亮一下，關上；亮著，一，二，三，關上。扳到後面，他的手指都是紅的。你想替他扳，他搖搖頭，說這個不能急，要先學會等。\n\n「沒有人回答，你為什麼還要天天打？」你問。\n\n尼可先數完了，才回答你。\n\n「教我打燈的師傅說，燈要天天點，少一天都不行。」他說，「我小時候也問過他，今天又沒有船，為什麼要點？他說，你怎麼知道沒有？你只知道你沒看見。」\n\n他把杯子裡最後一口茶喝完。\n\n「要是哪一天，那邊又看得見了，剛好就是那天晚上我偷懶，怎麼辦？他們會以為這裡也沒有人了。」\n\n「你師傅在哪裡？」小龍問。\n\n尼可又開始數，這一次數得很久。你沒有聽見他回答。\n\n你數到第十五次。你把脖子伸得長長的，連呼吸都停了一下。\n\n南邊是黑的。",
       "glossary": [
         {
           "word": "腋下",
@@ -523,8 +529,8 @@
     },
     "d12": {
       "type": "narration",
-      "text": "第二天早上，小船要去接漁夫。老水手蹲在船邊，看水離那道白線還有多遠。他加了一個人，看一下；再加一個人，又看一下。水快要碰到線了。",
-      "en": "In the morning, a small boat was ready to go. There was a white line on its side. The old sailor looked at the water. One man sat down. Then another man.",
+      "text": "第二天早上，小船要送幾個來借繩子的漁夫回大漁船。老水手蹲在船邊，看水離那道白線還有多遠。他加了一個人，看一下；再加一個人，又看一下。水快要碰到線了。",
+      "en": "In the morning, a small boat took some fishermen home. There was a white line on its side. The old sailor looked at the water. One man sat down. Then another man.",
       "next": "d13"
     },
     "d13": {
