@@ -25,7 +25,7 @@ const ZHI = new RegExp(`(?:[一二三四五六七八九十百兩幾半這那哪�
 const VERSE_BIE = ['先別急，先別走', '牠說別吵我在想', '你別動', '別趕霧', '別問是油少', '別替燈', '別解，別問，別後悔', '漲了別鬆', '先別開門'];
 const BIE = /(?<![特分告差道區個各級離送類辨識派性永惜])別(?=[動吵哭怕急走跑說再給忘讓碰踩擋笑看聽去理管站太鬧打推拉拿開關趕鬆停回問寫放丟替解後])|先別/g;
 const root = `${import.meta.dir}/..`;
-const files = [...['story', 'quests', 'roads', 'maps', 'readings', 'goods', 'traces', ''].flatMap((d) => readdirSync(`${root}/src/content/${d}`).filter((f) => f.endsWith('.json')).map((f) => `src/content/${d ? `${d}/` : ''}${f}`)), ...readdirSync(`${root}/data/questions`).filter((f) => f.endsWith('.json')).map((f) => `data/questions/${f}`)];
+const files = [...['story', 'quests', 'roads', 'maps', 'readings', 'goods', 'traces', 'ponder', ''].flatMap((d) => readdirSync(`${root}/src/content/${d}`).filter((f) => f.endsWith('.json')).map((f) => `src/content/${d ? `${d}/` : ''}${f}`)), ...readdirSync(`${root}/data/questions`).filter((f) => f.endsWith('.json')).map((f) => `data/questions/${f}`)];
 
 test('遊戲文字與題庫都是臺灣的繁體中文', () => {
   const bad: string[] = [];

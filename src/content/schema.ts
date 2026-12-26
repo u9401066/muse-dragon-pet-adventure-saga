@@ -880,3 +880,34 @@ export const clueFileSchema = z.object({ threads: z.array(z.object({
   answer: clueSchema.optional(),
 }).strict()).min(1) }).strict();
 export type ClueThread = z.infer<typeof clueFileSchema>['threads'][number];
+
+/** 想一想：讀完故事以後，想打開才打開的一頁（docs/reflect.md）。人物的看法只有兩份，寫不同的人 */
+const ponderPageSchema = z.object({
+  /** 有這個旗標才用這一頁。最後一頁不寫，留給沒有旗標的人與舊存檔 */
+  if: z.string().min(1).optional(),
+  title: z.string().min(4).max(16),
+  /** 一句問題，問號結尾。幼龍不在身邊時，頁面上就只寫這一句 */
+  ask: z.string().min(8).max(30),
+  /** 故事裡的一個具體細節，只寫這一邊真的發生過的事 */
+  detail: z.string().min(60).max(200),
+  /** 幼龍自己想不通的地方 */
+  dragon: z.string().min(30).max(140),
+  views: z.array(z.object({ who: z.string().min(1).max(6), text: z.string().min(30).max(140) }).strict()).length(2).refine(([a, b]) => a!.who !== b!.who, '要兩個不同的人'),
+  /** 不能留給孩子自己猜的安全知識，寫清楚 */
+  fact: z.string().min(30).max(220).optional(),
+  /** 想再讀下去的人才打開的長一段 */
+  more: z.object({ title: z.string().min(2).max(14), text: z.string().min(200).max(700) }).strict(),
+  /** 和家人一起讀的題目 */
+  family: z.string().min(30).max(140),
+}).strict();
+export const ponderFileSchema = z.object({ ponders: z.array(z.object({
+  id: z.string().regex(/^th-[a-z0-9-]+$/),
+  /** 不同卷講的是同一件事，就寫一樣的字，之後並排要用 */
+  thread: z.string().regex(/^[a-z-]+$/),
+  grade: z.number().int().min(3).max(7),
+  /** 這幾篇都讀完才出現 */
+  from: z.array(z.string().min(1)).min(1),
+  pages: z.array(ponderPageSchema).min(1),
+}).strict().refine((p) => p.pages.every((x, i) => !x.if === (i === p.pages.length - 1)), '只有最後一頁可以不寫 if')).min(1) }).strict();
+export type Ponder = z.infer<typeof ponderFileSchema>['ponders'][number];
+export type PonderPage = Ponder['pages'][number];

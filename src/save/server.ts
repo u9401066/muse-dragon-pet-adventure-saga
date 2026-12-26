@@ -62,6 +62,8 @@ export function settleBatch(raw: unknown, input: unknown, now: Date, content: Co
     save = r.save;
     return r.refused;
   });
+  // 還沒有代號的書，拿第一批的編號當代號
+  if (!save.sync.book) save = { ...save, sync: { ...save.sync, book: batch.id } };
   return { save: bump(save, now, [...save.sync.batches, batch.id].slice(-KEEP)), refused };
 }
 

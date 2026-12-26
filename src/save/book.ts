@@ -15,6 +15,9 @@ export interface Backend {
 }
 export type BookState = 'saved' | 'saving' | 'failed' | 'conflict';
 
+/** 新書的代號。randomUUID 在沒有加密的網址上不能用 */
+const fresh = (): string => [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join('');
+
 export class Book {
   state: BookState = 'saved';
   /** 上一次真的寫進去的時間 */
@@ -34,6 +37,8 @@ export class Book {
   constructor(private backend: Backend, readonly slot: number, public save: SaveData, private content: Content,
     private changed: () => void, private clock: () => Date = () => new Date(), private wait = 500) {
     this.rev = save.sync.rev; this.savedAt = save.sync.updatedAt;
+    // 由伺服器結算的存檔，代號也由伺服器給（server.ts）
+    if (!save.sync.book && !backend.send) this.save = { ...save, sync: { ...save.sync, book: fresh() } };
   }
 
   act(action: GameAction): Result {
