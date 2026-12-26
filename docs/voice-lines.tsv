@@ -639,7 +639,7 @@ ch-g5-low-tide/h01.mp3	narrator	The captain nodded and went home. In the middle 
 ch-g5-low-tide/h02.mp3	captain	Read it to me, please. My eyes are fine, but I am afraid. I want to hear it.
 ch-g5-low-tide/h03.mp3	narrator	You read, and he listened with his eyes closed. "Stop here," he said. "Read me the rest tomorrow."
 ch-g5-low-tide/h04.mp3	narrator	He left his lamp by the window. The paper got dry. Next to "No," there was a line of small dots.
-ch-g5-missing-word/a01.mp3	woman	Wash your hands and roll up your sleeves. The books here are older than my pots.
+ch-g5-missing-word/a01.mp3	woman	Come in, come in. Wash your hands first. The books here are older than my pots.
 ch-g5-missing-word/a02.mp3	narrator	Everyone had to write a name in the book. The last line was written in charcoal yesterday.
 ch-g5-missing-word/a03.mp3	narrator	It was Cole, the old gatekeeper. He wanted to know how to spell a place name. Nobody could find it.
 ch-g5-missing-word/a04.mp3	woman	He could not say the name, but he once knew it. We looked at maps all day.
@@ -648,11 +648,17 @@ ch-g5-missing-word/a07a.mp3	dragon	It is Cole! Bart still keeps the soup hot for
 ch-g5-missing-word/a07b.mp3	sylvie	He is looking for a place, and we never catch up with him. Where did he go?
 ch-g5-missing-word/a08.mp3	woman	He took the forest path before sunrise. He was still here yesterday.
 ch-g5-missing-word/a09.mp3	woman	Do you want to find the old letters? Ask Nora. She was crying last night, but she never stopped writing.
-ch-g5-missing-word/b01.mp3	narrator	A girl in a green robe was writing. She wrote every page twice, and the two pages looked the same.
+ch-g5-missing-word/b01.mp3	narrator	Nora sees you through the door. Her pen stops. Then she finishes the line.
 ch-g5-missing-word/b02.mp3	apprentice	Do not touch those! I write the second one to check the first one.
 ch-g5-missing-word/b03.mp3	dragon	Then who checks the second one?
 ch-g5-missing-word/b04.mp3	narrator	Her pen stopped. Nobody had ever asked her that. A drop of ink fell on her nose.
-ch-g5-missing-word/b05.mp3	apprentice	I am Nora. I am counting the old papers, and one word is missing.
+ch-g5-missing-word/s01.mp3	narrator	You practised outside the door. Now you only say, "I am very sorry."
+ch-g5-missing-word/s02.mp3	narrator	You give her three letters. You tell her what you did last year.
+ch-g5-missing-word/s03.mp3	apprentice	Next time, ask me first.
+ch-g5-missing-word/s05a.mp3	narrator	Lulu drew a little dragon on the envelope. One wing is too big. Nora tries not to smile.
+ch-g5-missing-word/s05.mp3	narrator	The letters are full of crumbs. Nora tries not to smile.
+ch-g5-missing-word/s07.mp3	narrator	She has a box of old papers too. Nobody has read them yet.
+ch-g5-missing-word/b05.mp3	apprentice	I am counting the words in the old papers. One box is missing a word.
 ch-g5-missing-word/b06.mp3	sylvie	Which word is missing? Can you find it?
 ch-g5-missing-word/b07.mp3	apprentice	I only know the number is wrong. If I knew the word, it would not be missing.
 ch-g5-missing-word/b08.mp3	apprentice	My teacher Cyrus is here. He will read my report tomorrow morning.
@@ -669,19 +675,31 @@ ch-g5-missing-word/c08.mp3	apprentice	This is ugly work. My teacher would say, "
 ch-g5-missing-word/c09.mp3	sylvie	Do not open it yet. Take it down to the big desk, where the light is better.
 ch-g5-missing-word/c10.mp3	narrator	Nora carried the paper in both hands. She did not count the steps this time.
 ch-g5-missing-word/d01.mp3	narrator	You saw pale marks on the empty side of the letter. Nora took a ruler and began to write.
+ch-g5-missing-word/d01b.mp3	narrator	"Not that chair," says Nora. "Someone sits there." But the chair is empty.
+ch-g5-missing-word/d01c.mp3	narrator	This time you copy the letter first. Then you read it out loud.
 ch-g5-missing-word/d02.mp3	narrator	Nora put her hand over her mouth. She was looking at the small quill at the end.
-ch-g5-missing-word/d02b.mp3	sylvie	Without "not," it says the bridge is safe. People will walk onto it.
+ch-g5-missing-word/d02b.mp3	dragon	One word is gone! The letter says no. The order says yes.
+ch-g5-missing-word/d02c.mp3	narrator	Sylvie holds the door. "I am fine," she says. "It was only the wind."
 ch-g5-missing-word/d03.mp3	dragon	That little quill is on every page of your notebook, too.
 ch-g5-missing-word/d04.mp3	apprentice	It is my teacher's mark. He copied this page himself.
 ch-g5-missing-word/d05.mp3	apprentice	He did count the words. So why did he write eight?
 ch-g5-missing-word/e01.mp3	narrator	An old man sat by the well. His white hair was very neat, and he was reading an old page.
+ch-g5-missing-word/e01b.mp3	narrator	You know those hands. He is the old man who taught you to write.
 ch-g5-missing-word/e02.mp3	apprentice	Teacher, I saw everything. How should I write the last line of my report?
 ch-g5-missing-word/e03.mp3	cyrus	Write what you saw.
 ch-g5-missing-word/e04.mp3	narrator	He said it slowly. It was a heavy thing to say.
+ch-g5-missing-word/e04b.mp3	narrator	Nora's hand is shaking. Cyrus sits down and shows her how to write it.
+ch-g5-missing-word/e04c.mp3	cyrus	Give the last dot some space. Then the word can stand.
+ch-g5-missing-word/e04d.mp3	narrator	Hannah wants help with her sign too. Soon there is a line.
 ch-g5-missing-word/e05.mp3	apprentice	One more book is missing from the box. It never arrived, because the ship hit the rocks.
 ch-g5-missing-word/e06.mp3	cyrus	We have waited sixteen years for that book. This letter is very old and thin now. Let me take it home.
 ch-g5-missing-word/f01.mp3	cyrus	Good. Give me the lamp, and I will hold it. You need both hands.
 ch-g5-missing-word/g01.mp3	cyrus	Good. Do not put the lamp too close. Old paper hates heat.
+ch-g5-missing-word/y01.mp3	narrator	You tell Nora about the old man. He is her teacher.
+ch-g5-missing-word/y02.mp3	apprentice	I knew that already. Now it is my turn to talk.
+ch-g5-missing-word/y03.mp3	narrator	Her teacher sent her here. She was alone, and she never told anyone.
+ch-g5-missing-word/y04.mp3	dragon	Are you two friends again now?
+ch-g5-missing-word/y05.mp3	apprentice	Almost. First, sharpen my pens for a month.
 ch-g5-river-moved/a01a.mp3	narrator	You walked east for four days. There was a dry river by the road, full of stones. Then you saw a bridge.
 ch-g5-river-moved/a01b.mp3	narrator	You walked east by the dry river. You were looking for the people who asked for help. Then you saw a bridge.
 ch-g5-river-moved/a02.mp3	narrator	It went out from this side, and then it stopped in the air. There was no water under it, only stones.
@@ -3510,24 +3528,78 @@ m3-what-to-write/h01.mp3	apprentice	I will ask about number five again. This tim
 m3-what-to-write/h01b.mp3	narrator	"And the room with the window?" she says. "I will tell him, you are still thinking." You nod. The dragon's tail was tight. Now it is not.
 m3-what-to-write/h02.mp3	narrator	Linnie gives you one bottle of ink. It says, "Bottle five. Where is number five?" Now she has four. She walks west. Then she runs back. She fixes the word "salty" again!
 m3-what-to-write/h03.mp3	narrator	You draw the signpost in your book. You draw a line from the sixth sign. It goes southeast, to the end of the paper. What is there? Is that lost guest there, too?
+m5-airing-day/a01.mp3	narrator	It has rained for nine days. Everything in the library is wet.
+m5-airing-day/a02.mp3	narrator	Dragon teaches the buckets a rain song. Bess says one line is wrong.
+m5-airing-day/a03.mp3	narrator	Nora picks up a bucket. There is something black in the water.
 m5-airing-day/a04.mp3	dragon	I can smell ink. The words from the books are in this water!
+m5-airing-day/a05.mp3	narrator	"Water is coming in on the third floor!" shouts Otis. "The stone beast is gone!"
+m5-airing-day/a06.mp3	narrator	You saw the stone beast on the first day. You did not tell anyone.
+m5-airing-day/a06b.mp3	narrator	"I saw it on the first day," you say. "Next time, shout!" says Bess.
+m5-airing-day/a07.mp3	narrator	Cyrus reads his own notice again. Then he takes it down and comes to help.
 m5-airing-day/a08.mp3	cyrus	Otis, tell us how to move the books. I can carry one corner.
+m5-airing-day/a10a.mp3	narrator	Cyrus gives you a soft bundle. "Please keep this dry," he says. The letter is inside.
+m5-airing-day/a10b.mp3	narrator	Nora gives you the two letters. Cyrus covers them with his own coat.
+m5-airing-day/a11.mp3	narrator	Bess locks them in the highest kitchen cupboard, next to her pickles.
+m5-airing-day/b01.mp3	narrator	There are six shelves to move. Eight people all want to go first.
+m5-airing-day/b02.mp3	narrator	"One at a time!" shouts Nora. "I will write down what you say."
+m5-airing-day/b03.mp3	narrator	Red water runs from the old chains. It will make the letters dirty.
 m5-airing-day/b04.mp3	man	Take off the chains first! Rust will bite the paper, and it will never leave.
+m5-airing-day/b05.mp3	narrator	Bess opens every lock. For the first time in sixteen years, the books are free.
+m5-airing-day/b05x.mp3	narrator	You call out the list. Becca presses the wet paper. "Don't rub it," she says.
+m5-airing-day/b06.mp3	narrator	They move two shelves, and everyone is tired. Four more are waiting.
 m5-airing-day/b07.mp3	apprentice	We cannot finish this alone. We need more people.
+m5-airing-day/b08.mp3	narrator	The big doors are shut. They are wet and heavy, and nobody can push them.
+m5-airing-day/b09.mp3	narrator	Nora pushes. Then another pair of hands helps her. It is Cyrus!
+m5-airing-day/b10.mp3	narrator	"Help! The library is wet!" Nora shouts into the rain. Small lights come on in the trees.
 m5-airing-day/b11.mp3	finn	Do you need hands? I brought the whole village, and a very big cloth!
+m5-airing-day/b11b.mp3	hannah	The water is coming in! Everybody, come and help!
+m5-airing-day/c01.mp3	narrator	The water is still coming in. You and Dragon go out to find the stone beast.
+m5-airing-day/c02.mp3	narrator	There it is! Its back is to you. Half of it is already white paper.
+m5-airing-day/c02x.mp3	narrator	There are footprints in the grass. They go around and around the walls.
 m5-airing-day/c03.mp3	dragon	Your place is up on the west roof! The water is going inside!
+m5-airing-day/c04.mp3	narrator	"I am looking for the door," says the stone beast. "I only find walls."
 m5-airing-day/c05.mp3	sylvie	There are two big doors in the front. Did you not see them?
+m5-airing-day/c06.mp3	narrator	"That is a wall. A door opens," it says. Then it sees Hannah. "A thief!"
 m5-airing-day/c07.mp3	sylvie	Come back to the trees. It forgot what a door looks like. You read, and I will guard you.
+m5-airing-day/c09.mp3	narrator	It remembers its name. You take it to the front. The doors are open.
 m5-airing-day/c10.mp3	gate-gargoyle-restored	So this is the door, and it does open. I was in the right place.
+m5-airing-day/c11.mp3	narrator	The stone beast sits on the roof again. The rain flies far from its mouth.
 m5-airing-day/c12.mp3	dragon	Wow, that is so far! Well done!
+m5-airing-day/c13.mp3	narrator	It wants to answer, but its mouth is full. At midnight, the rain stops.
+m5-airing-day/d01.mp3	narrator	The rain has stopped. "Dry the paper in the wind, not in the sun," says Otis.
+m5-airing-day/d02.mp3	narrator	They put up twelve lines in the trees. Flory opens the wet papers slowly.
+m5-airing-day/d02b.mp3	hannah	Wait, the sun is out! Move this line into the shade, quick!
+m5-airing-day/d03a.mp3	narrator	Flory hangs up her old note, too. "The two lines are fighting," it says.
+m5-airing-day/d03b.mp3	narrator	Flory hangs up her old note, too. "The two lines are fighting," it says.
+m5-airing-day/d03c.mp3	narrator	Seventeen papers from Nora's old box are wet, too. You hang them at the end.
+m5-airing-day/d03e.mp3	colleen	This is a recipe for a cough! My son coughs every night. Can I copy it?
+m5-airing-day/d03f.mp3	narrator	Colleen copies it fast and runs home. Cyrus wants to say something, but she is gone.
+m5-airing-day/d05a.mp3	narrator	Bess gives the bundle back to Cyrus. He looks at the empty line for a long time.
+m5-airing-day/d05b.mp3	narrator	Nora hangs up the two letters. People stop and count the words.
+m5-airing-day/d06.mp3	narrator	Should they lock the library again? There are two papers on the big tree.
 m5-airing-day/d07.mp3	girl	I know who wrote the one on the right.
+m5-airing-day/d08.mp3	narrator	Nora shakes her head. Cyrus is there, and he is reading the paper, too.
+m5-airing-day/d09.mp3	narrator	Bess gives you the big key. "You are a guest," she says. "Please help us choose."
+m5-airing-day/f01.mp3	narrator	Fifteen families will watch the door, one day each. Nora draws a table.
+m5-airing-day/f01b.mp3	narrator	Nora wants two people to check every copy. "Too much trouble," people say. She crosses it out.
 m5-airing-day/f02.mp3	cyrus	Give me one day, too. A rainy day will be fine, because nobody wants to come then.
+m5-airing-day/f03.mp3	narrator	Nora writes "rainy days" and her teacher's name. The big key goes to the kitchen.
+m5-airing-day/g01.mp3	narrator	They only lock one old room. The key is outside, and children can reach it.
 m5-airing-day/g02.mp3	cyrus	People should know what is behind a locked door. I will write the list.
+m5-airing-day/g03.mp3	narrator	Cyrus writes a long list for the door. "Any questions? Please knock," it says.
+m5-airing-day/e00.mp3	narrator	After three days, every paper is dry. "Now we can put them back," says Otis.
+m5-airing-day/e01.mp3	narrator	Nora counts the list and the shelf again. One book is still missing.
 m5-airing-day/e02.mp3	apprentice	The list says forty-seven, but we only have forty-six. The lamp book is still missing.
+m5-airing-day/e03.mp3	narrator	An old note is on the back of the list. Nobody has seen it for sixteen years!
+m5-airing-day/e04.mp3	narrator	Nora writes a new card. "The lamp book. A ship captain has it."
 m5-airing-day/e05.mp3	cyrus	He wanted to read one page again. After sixteen years, he still has it. What is on that page?
 m5-airing-day/e06.mp3	woman	He is sixteen years late! When he comes, he can wash all the stairs twice.
 m5-airing-day/e07.mp3	finn	The old captain? I know him! He lives near the reef and looks at the sea every night.
 m5-airing-day/e08.mp3	sylvie	Then we go to the sea. Someone should ask him about the book, and we will.
+m5-airing-day/e09.mp3	narrator	Nora gives you a square cloth. It keeps books dry. There is a small snail on it.
+m5-airing-day/e10.mp3	narrator	But you can't go yet. There are seventeen papers that nobody has read.
+m5-airing-day/e12a.mp3	narrator	The two big doors are open. An old man reads a recipe out loud.
+m5-airing-day/e12b.mp3	narrator	The doors are open. Upstairs, a little girl knocks before she goes in.
 m5-average-sixteen/a01.mp3	narrator	It is your fourth day on the mountain. Loud voices come from the hall. "Let go!" "No, do not let go!" Then a big stone rolls to your feet.
 m5-average-sixteen/a02.mp3	narrator	Bree and Gwen are fixing a big basket that carries things upstairs. A stone measure sits in it. It wants to go up and find "the average."
 m5-average-sixteen/a03.mp3	apprentice	You can do numbers, right? Please help us! My sister and I have been fighting about this all morning.
@@ -4030,44 +4102,84 @@ m5-fifty-five-days/g03.mp3	narrator	The next line was "Mother's name." You stopp
 m5-fifty-five-days/g04.mp3	narrator	You always called her "Mum." You put down your pen. She was in the kitchen, and you walked to the door.
 m5-give-back-my-words/a01.mp3	narrator	People heard that the library was giving words back. On the twelfth morning, there was a long line at the door.
 m5-give-back-my-words/a02.mp3	woman	Nineteen people! We do not see three in a whole month.
+m5-give-back-my-words/a03.mp3	narrator	A long line waits at the door. One man has a sheep. Two people are arguing.
 m5-give-back-my-words/a04.mp3	hannah	My "not" came back, and my aunt's "miss" came back, too. What about my mother's recipe? It should be next.
+m5-give-back-my-words/a05.mp3	narrator	"Sixteen years ago, people sent their papers here," says Bess. "Nobody gave them back."
 m5-give-back-my-words/a06.mp3	dragon	Sixteen years is too long. Is that still keeping it safe?
+m5-give-back-my-words/a07.mp3	narrator	Bess wrote to the tower and asked. Last night, the answer came.
+m5-give-back-my-words/a08.mp3	narrator	"Give the guests some tea first," Cyrus writes. "Then you must decide."
 m5-give-back-my-words/a09.mp3	woman	I read it three times. Did he say yes, or did he say no?
 m5-give-back-my-words/a10.mp3	sylvie	He wants the person on duty to decide. Bess, who is on duty today?
+m5-give-back-my-words/a11.mp3	narrator	Bess looks at her keys. "Wash your hands!" she shouts. "Then come in, one by one!"
 m5-give-back-my-words/a12.mp3	woman	There are no names on the papers. You must find out who wrote them.
+m5-give-back-my-words/b01.mp3	narrator	There are seventeen old papers in the box. Each one has a small note on it.
 m5-give-back-my-words/b02.mp3	narrator	A thick book sat by the door. Its three chains were locked to the door rings.
 m5-give-back-my-words/b03.mp3	apprentice	That book teaches people how to write letters. Someone cut out one of its pages. Now nobody can touch it.
 m5-give-back-my-words/b04.mp3	dragon	It does not look at faces. It only looks at your hands. I think it is looking for something.
 m5-give-back-my-words/b05.mp3	apprentice	You read the papers, and I will read what the people said. Then we can match them.
+m5-give-back-my-words/b06.mp3	narrator	Hannah reads her mom's recipe. "Throw away one spoon of salt? She never told me!"
 m5-give-back-my-words/b07.mp3	hannah	For sixteen years, I blamed the flour, the oven and my husband!
+m5-give-back-my-words/b08.mp3	narrator	"A secret code? It is only a recipe! Who wrote this?" Bess looks down.
 m5-give-back-my-words/b09.mp3	woman	I wrote it. I had to fill in the box before I could go home.
+m5-give-back-my-words/b10.mp3	narrator	"You owe me a pie," says Hannah. Bess's face is very red.
+m5-give-back-my-words/b11.mp3	narrator	One man reads his old washing list. Seven socks! Where is number eight?
+m5-give-back-my-words/b11b.mp3	narrator	A tall young man takes his old picture. The red thing is the sun, not a fire.
+m5-give-back-my-words/b11c.mp3	narrator	Number three is a riddle. The answer is on the back, in very big letters.
+m5-give-back-my-words/b11e.mp3	narrator	At noon, the box is almost empty. Nora takes the sheep paper to the door.
 m5-give-back-my-words/b12.mp3	narrator	The book jumped up and caught the corner of the old paper. Nothing old could leave.
 m5-give-back-my-words/b13.mp3	sylvie	Nobody pull! The paper will tear, and the book will be more afraid.
+m5-give-back-my-words/b14.mp3	narrator	Nora makes a copy. The big book smells it and lets her pass.
+m5-give-back-my-words/c01.mp3	narrator	Orlo and Martin are neighbors. They have not talked for thirteen years.
 m5-give-back-my-words/c02.mp3	orlo	Three sheep! You promised to return them the next year, but not one came back!
 m5-give-back-my-words/c03.mp3	martin	Now, Orlo, that is not fair. Where is the paper? Show it to me, and we will do what it says.
+m5-give-back-my-words/c04.mp3	narrator	You read the paper out loud. It says "gave." Orlo's face changes.
 m5-give-back-my-words/c06.mp3	sylvie	Orlo, you only lent him the sheep. Why did you write that you gave them away?
+m5-give-back-my-words/c07.mp3	narrator	"I forgot how to write one word," says Orlo. "So I wrote 'give.'"
+m5-give-back-my-words/c08.mp3	narrator	Martin counts on his fingers. Three sheep became twenty-six sheep!
 m5-give-back-my-words/c09.mp3	orlo	You pick them. But I will pick the little one.
+m5-give-back-my-words/c10.mp3	narrator	They take the sheep to the water together. Martin ties Orlo's shoe for him.
+m5-give-back-my-words/d01.mp3	narrator	People have their papers, but they cannot leave. Hilda and Raymond are arguing.
 m5-give-back-my-words/d02.mp3	hilda	He wrote this to me thirty years ago. There is only one wrong word, but it is in the most important place!
 m5-give-back-my-words/d03.mp3	raymond	It was not a mistake.
+m5-give-back-my-words/d04.mp3	narrator	"I ask him every year," says Hilda. "Every year he says it is not wrong."
 m5-give-back-my-words/d05.mp3	hilda	Please read it for us. You do not know us, so you will be fair.
 m5-give-back-my-words/d06.mp3	dragon	The note says, "Friend or enemy? We cannot tell." Can we tell now?
 m5-give-back-my-words/d07.mp3	hilda	There is no hurry. I will watch him for thirty more years.
+m5-give-back-my-words/e01.mp3	narrator	The sun is going down. There should be no papers left, but there is one.
 m5-give-back-my-words/e02.mp3	apprentice	One person is missing. It must be the old man at the end of the line.
+m5-give-back-my-words/e03.mp3	narrator	It is number seventeen. Someone cut this page out of a book with a knife.
+m5-give-back-my-words/f01.mp3	narrator	The book at the door stands up! It looks at the page in your hand.
 m5-give-back-my-words/f02.mp3	dragon	I understand now! This is its lost page! The book has been waiting for it for sixteen years.
 m5-give-back-my-words/f03.mp3	sylvie	But the last person with its page also had a knife. Stay behind me and read. Then open your hands and show it.
+m5-give-back-my-words/f05.mp3	narrator	It remembers its name. The chains fall down. The lost page fits perfectly.
 m5-give-back-my-words/f06.mp3	apprentice	This page does not belong to the old man. It belongs to the book.
+m5-give-back-my-words/f07.mp3	narrator	Flory comes to fix the book. First, she lets it smell her hand.
+m5-give-back-my-words/f08.mp3	narrator	At the end of the page, there is a small leaf. Flory looks at it for a long time.
 m5-give-back-my-words/f09.mp3	dragon	You did not cut all of the thread.
 m5-give-back-my-words/f10.mp3	flory	Leave the thread there. It will help the next person who opens this book.
+m5-give-back-my-words/f11.mp3	narrator	Flory goes back to work. The book turns the new page to you. Please read it!
 m5-give-back-my-words/g01.mp3	narrator	The door was open at last. The book lifted its cover to say goodbye to each person.
+m5-give-back-my-words/g02.mp3	narrator	Bess takes all the small notes to the kitchen. "I want to burn them," she says.
+m5-give-back-my-words/g02b.mp3	narrator	Most of the papers were taken in one summer. Nora wonders why.
 m5-give-back-my-words/g03.mp3	apprentice	But someone wrote these words, too. If we burn them, nobody will know what we did.
+m5-give-back-my-words/g04a.mp3	narrator	Bess ties the notes back on the papers. People read them and laugh.
+m5-give-back-my-words/g04b.mp3	narrator	Otis makes the notes into a book. Bess reads page four first. It is hers.
+m5-give-back-my-words/g05.mp3	narrator	Everyone goes home. The old man's chair is there, but he is gone.
 m5-give-back-my-words/g06.mp3	woman	It is getting dark. Please go and find him, but do not rush him.
+m5-give-back-my-words/h01.mp3	narrator	The old man writes on a stone with tea. His hand shakes and shakes.
 m5-give-back-my-words/h02.mp3	dragon	Which paper did you come for today?
 m5-give-back-my-words/h03.mp3	ansel	I have no paper here. I only want to see my old handwriting.
 m5-give-back-my-words/h04.mp3	sylvie	Where is your old handwriting? We can help you find it.
+m5-give-back-my-words/h05.mp3	narrator	His name is Ansel. He was a writer, but one winter his hands began to shake.
 m5-give-back-my-words/h06.mp3	ansel	It is in a book of letters. I copied that book, and I hear that it bites people now.
 m5-give-back-my-words/h07.mp3	dragon	It stopped biting this afternoon. Now it even says goodbye.
-m5-give-back-my-words/i03.mp3	apprentice	Everyone makes mistakes. People say my teacher never does. So how did he lose a word?
+m5-give-back-my-words/i01.mp3	narrator	Bess puts up a new sign. "Open from morning to evening. Wash your hands first."
+m5-give-back-my-words/i02.mp3	narrator	Nora cannot sleep. She looks at the two letters. One has nine words, one has eight.
+m5-give-back-my-words/i03.mp3	apprentice	My teacher made mistakes when he was young. People say he never does now. So how did he lose a word?
 m5-give-back-my-words/i04.mp3	apprentice	What happened in the writing room that night, sixteen years ago? I want to know.
+m5-give-back-my-words/i04b.mp3	ansel	Do not be angry with him yet. Tomorrow, I will tell you a story.
+m5-give-back-my-words/x01.mp3	narrator	Hannah has a new sign: "Secret Code Pie, two spoons of salt."
+m5-give-back-my-words/x02.mp3	narrator	People ask, "Who wrote number four?" On the fifth day, Bess says, "I did."
 m5-how-long-dark/a02a.mp3	narrator	You ate breakfast at the captain's house. He had only three bowls, so he used the lid of a pot.
 m5-how-long-dark/a02b.mp3	narrator	You took the wet book to the captain's house. His eyes were red, but his coat was very neat.
 m5-how-long-dark/a03.mp3	captain	This is the one I borrowed. It is sixteen years late.
@@ -4317,35 +4429,122 @@ m5-looks-full/e04.mp3	narrator	That night, everyone has thick, dry straw to slee
 m5-looks-full/e05.mp3	smith	It will get even colder. Tomorrow we will put straw in every crack, and no wind will come in.
 m5-looks-full/e06.mp3	dragon	If no wind can come in, how will the old air go out?
 m5-looks-full/e07.mp3	narrator	It speaks too softly, and nobody hears. Then it falls asleep, too. The wind comes in under the door, goes past the boots, and finds its way out.
+m5-nine-wrong-copies/a01.mp3	narrator	Someone knocks at midnight. It is Colleen and her son. His face looks strange.
+m5-nine-wrong-copies/a02.mp3	colleen	He drank it, and it all came out! Did I hurt him?
+m5-nine-wrong-copies/a03.mp3	narrator	"I'm fine," says the boy. "It is very sour." He only drank too much vinegar.
+m5-nine-wrong-copies/a04.mp3	dragon	Vinegar? But it was a drink for his cough!
+m5-nine-wrong-copies/a05.mp3	narrator	Nora puts the two papers next to each other. Cyrus sees the mistake at once.
+m5-nine-wrong-copies/b01.mp3	cyrus	The door was open for ten days. How many copies went out?
+m5-nine-wrong-copies/b02.mp3	apprentice	Sixty-one.
+m5-nine-wrong-copies/b03.mp3	narrator	Cyrus takes a lamp and goes out. You take one, too, and follow him.
+m5-nine-wrong-copies/b04.mp3	narrator	By noon, they have checked every copy. Nine of them are wrong.
+m5-nine-wrong-copies/w01.mp3	narrator	One old page is not in its book. It is flying to the door!
+m5-nine-wrong-copies/w02.mp3	dragon	It says, "The copies can go out. Why must I stay home?"
+m5-nine-wrong-copies/w03.mp3	apprentice	No! If you go, how can we check the copies?
+m5-nine-wrong-copies/w04.mp3	narrator	The page hits Dragon's nose. "Read its true name!" says Sylvie. "I will guard the papers."
+m5-nine-wrong-copies/w06.mp3	narrator	The page goes back to its book. "People can find the way because you stay here," says Nora.
+m5-nine-wrong-copies/b05.mp3	narrator	Everyone thinks Cyrus will shout. He does not. He looks at the nine papers.
+m5-nine-wrong-copies/b06.mp3	cyrus	This time it was vinegar. In 398, it was three bowls.
+m5-nine-wrong-copies/b07.mp3	narrator	He closes the big doors. You wanted to stop him, but now you can't.
+m5-nine-wrong-copies/b08.mp3	dragon	Do you want to close the door, too?
+m5-nine-wrong-copies/b09.mp3	narrator	You nod. Colleen's son says he can drink it again. He thinks it was funny.
+m5-nine-wrong-copies/c01.mp3	narrator	After three days, fifteen families come to the door. Nora reads the nine mistakes.
+m5-nine-wrong-copies/c02.mp3	colleen	I made a mistake. But with the door shut, he just coughs and coughs.
+m5-nine-wrong-copies/c03.mp3	narrator	"What if every copy has two names on it?" says Nora.
+m5-nine-wrong-copies/c04.mp3	apprentice	One person writes, and one person checks. They both sign it.
+m5-nine-wrong-copies/c05.mp3	narrator	"It is slow, but I like it," says Hannah. Then who will be the second person?
+m5-nine-wrong-copies/c06.mp3	narrator	"My wife is always right," says Colleen's husband. But one line is missing.
+m5-nine-wrong-copies/c07.mp3	narrator	Soon the papers are so high that you cannot see his face. "Stop!" shouts Ansel.
+m5-nine-wrong-copies/c08.mp3	narrator	The smith reads very slowly, one word at a time. He finds a mistake!
+m5-nine-wrong-copies/c09.mp3	narrator	They vote on each rule and make a list. Colleen's son raises his hand, too.
+m5-nine-wrong-copies/d01.mp3	cyrus	Half a month. Let's try it for half a month.
+m5-nine-wrong-copies/d02.mp3	narrator	Cyrus opens the doors again, but he keeps the bar near the wall.
+m5-nine-wrong-copies/e01.mp3	narrator	After half a month, Cyrus checks all the copies again. He puts one on the desk.
+m5-nine-wrong-copies/e02.mp3	cyrus	There is still one.
+m5-nine-wrong-copies/e03.mp3	narrator	Finn wrote it. The second name is yours. You checked it and you missed it.
+m5-nine-wrong-copies/e04.mp3	narrator	Nobody moves. Cyrus looks at the empty page. "Will it rain soon?" he asks.
+m5-nine-wrong-copies/e05.mp3	cyrus	Put me down for rainy days. Nobody comes to copy then.
+m5-nine-wrong-copies/e06.mp3	narrator	He does not say it is a good idea. But that night, he puts the bar away.
+m5-nine-wrong-copies/f01.mp3	narrator	An old lady opens the door. "We thought it was a new way!" she says.
+m5-nine-wrong-copies/f02.mp3	narrator	From that day, you read the last word of every line two times.
+m5-nine-wrong-copies/g01.mp3	narrator	You pin the paper on the wall. The next day, other people pin their mistakes, too.
+m5-nine-wrong-copies/g02.mp3	narrator	Cyrus stops at the wall. He wants to take something out, but he does not.
+m5-not-one-wrong/a01.mp3	narrator	Crack! Becca shouts in the writing room. The small ladder is broken.
 m5-not-one-wrong/a02.mp3	girl	I followed the notice! It said slowly, so I was slower than a snail!
+m5-not-one-wrong/a03.mp3	narrator	The notice on the wall is beautiful. It only says, "Walk slowly."
 m5-not-one-wrong/a04.mp3	apprentice	My teacher wrote this. Every letter is perfect, and nothing is wrong.
 m5-not-one-wrong/a05.mp3	dragon	It has no mistakes, and Becca did what it says. Then why did the ladder break?
+m5-not-one-wrong/a06.mp3	narrator	"The third step is too old," says Cyrus. He looks at Becca's foot first.
 m5-not-one-wrong/a07.mp3	cyrus	Does it hurt? Good. I will buy you new shoes, but I did write about the ladder.
 m5-not-one-wrong/a08.mp3	girl	You only wrote that we should go slowly. You did not write that the ladder was broken.
 m5-not-one-wrong/a09.mp3	cyrus	That is right. If you go slowly, you hear the third step, and then you come down.
-m5-not-one-wrong/a11b.mp3	apprentice	Sixteen years ago, Flory wrote a note about your order. Do you know about it? The answer said that you are never wrong.
+m5-not-one-wrong/a10.mp3	narrator	"But then your foot is already on it," Dragon says quietly.
+m5-not-one-wrong/a11.mp3	narrator	Bern turns the ladder around. Now nobody can step on the broken side.
+m5-not-one-wrong/a11a.mp3	narrator	Cyrus still lives upstairs. Nora has waited many days to ask him something.
+m5-not-one-wrong/a11b.mp3	apprentice	You saw the reply on the wall. Flory wrote a note about your order. Did you know about it then?
+m5-not-one-wrong/a11c.mp3	narrator	The room is quiet. Cyrus does not say yes, and he does not say no.
 m5-not-one-wrong/a12.mp3	cyrus	Someone else wrote that line about me. People should check if it is true.
+m5-not-one-wrong/a13.mp3	narrator	He gives Nora a small key. "Go and find one mistake. Then you win."
 m5-not-one-wrong/a14.mp3	dragon	Is there a prize if we win?
 m5-not-one-wrong/a15.mp3	cyrus	Yes, there is. Nora will have my pen.
+m5-not-one-wrong/a16.mp3	narrator	It is his own pen. Nora is afraid to touch it.
 m5-not-one-wrong/a17.mp3	apprentice	I hope that we do not find any.
 m5-not-one-wrong/a18.mp3	cyrus	Do you? I am not sure what I hope for. Maybe I want you to find one.
+m5-not-one-wrong/b01.mp3	narrator	The notice room has a wall of drawers. Sixteen years of notices are here.
 m5-not-one-wrong/b02.mp3	apprentice	We each do one thing. I will count the words. You check the lines. The dragon can smell the ink.
 m5-not-one-wrong/b03.mp3	sylvie	I guarded doors for many years, so I will read them like a guard.
+m5-not-one-wrong/b04.mp3	narrator	Nora puts six notices on the desk. The writing is always neat.
+m5-not-one-wrong/p01b.mp3	narrator	You live near the East Gate. You always thought it was only a wall.
+m5-not-one-wrong/p01c.mp3	sylvie	It is a gate. I can see that. I was a guard.
+m5-not-one-wrong/c01.mp3	narrator	The next morning, Bess shows you a paper. "I wrote this one," she says.
+m5-not-one-wrong/c02.mp3	narrator	Her sign says "Please do not fold the pages." His sign never says that.
 m5-not-one-wrong/c03.mp3	woman	I left his up for three days. People loved it, and then they folded the pages.
 m5-not-one-wrong/c04.mp3	woman	On the fourth day I put mine back, and nobody folded a page.
 m5-not-one-wrong/c05.mp3	sylvie	They say the same thing, but only one of them works. What is the difference?
+m5-not-one-wrong/c07a.mp3	narrator	"Yes, it is short," says Bess. "But people still ask me what it means."
+m5-not-one-wrong/c07b.mp3	narrator	"That is right!" says Bess. "He only says nice things about the pages."
+m5-not-one-wrong/c07c.mp3	narrator	Nora shakes her head. "He likes the word 'please.' It is another word."
+m5-not-one-wrong/c07x.mp3	narrator	Dragon listens to his sign and nods. Then he hears hers, and he holds his tail.
 m5-not-one-wrong/c08.mp3	apprentice	He often changes my papers like this. I have kept them for four years.
 m5-not-one-wrong/c09.mp3	sylvie	Yesterday we looked for wrong words. Today let us look for another thing. What does he always take away?
+m5-not-one-wrong/d01.mp3	narrator	Nora brings her old homework. Cyrus is out for a walk by the well.
+m5-not-one-wrong/d02.mp3	narrator	The student's words are on the left. The teacher's red words are on the right.
+m5-not-one-wrong/d03.mp3	narrator	You point at the lines one by one. Then Nora opens the drawers again.
 m5-not-one-wrong/d04.mp3	apprentice	He used many other words, but he never wrote this one in sixteen years.
 m5-not-one-wrong/d05.mp3	dragon	But he can say it. He said it yesterday, when he looked at her foot.
+m5-not-one-wrong/d05x.mp3	narrator	Sylvie reads two signs out loud. A small bird stops when it hears "Do not."
 m5-not-one-wrong/d05y.mp3	sylvie	They are different. When people hear the first one, they take two more steps. When they hear the second one, they stop.
+m5-not-one-wrong/d06.mp3	narrator	Nora sits down slowly. She only checked the words that were there.
+m5-not-one-wrong/d06b.mp3	narrator	One notice says, "Too much snow. No questions today." But that day was sunny.
+m5-not-one-wrong/d06c.mp3	narrator	You show Nora both papers. She draws a question mark in her book.
+m5-not-one-wrong/d07a.mp3	narrator	"He said I write one word better than he does," says Nora. "It was 'not.'"
+m5-not-one-wrong/d07b.mp3	narrator	Nora has one old page. It says "not" from top to bottom. "He can write it."
 m5-not-one-wrong/d08.mp3	sylvie	You must think about a word every day if you want to hide it.
 m5-not-one-wrong/d09.mp3	girl	So when did it start?
+m5-not-one-wrong/d10.mp3	narrator	One drawer has no label. Inside, there are six pieces of torn paper.
+m5-not-one-wrong/d11.mp3	narrator	Three drops of ink cover the same word. He tried three times that day.
+m5-not-one-wrong/d12.mp3	narrator	The ink moves. It becomes a tall shadow with white eyes. "Don't look," it says.
 m5-not-one-wrong/d13.mp3	dragon	Who said that you are dirty?
+m5-not-one-wrong/d14.mp3	narrator	"The ink fell on me, so he changed the words," it says. Then it runs away.
+m5-not-one-wrong/d15.mp3	narrator	"Who took my word?" shouts Bess. Dragon smells the round ink spots.
+m5-not-one-wrong/e01.mp3	narrator	The shadow takes every "not." Now the sign says, "Please fold the pages."
+m5-not-one-wrong/e02.mp3	narrator	The spots stop at the big stone. The shadow looks into a little mirror.
+m5-not-one-wrong/e03.mp3	narrator	"I am only a dirty spot," it says. Black ink runs over the ground.
 m5-not-one-wrong/e04.mp3	sylvie	Step back to the road, away from the water. You read, and I will guard you.
+m5-not-one-wrong/e06.mp3	narrator	The ink becomes four lines. The shadow looks in the mirror. It is a word!
 m5-not-one-wrong/e07.mp3	dragon	Not.
+m5-not-one-wrong/e08.mp3	narrator	Two words jump home. The last one sits on Nora's shoulder. It has no home.
+m5-not-one-wrong/f01.mp3	narrator	Nora takes a clean sheet of paper. She writes a new notice for the ladder.
+m5-not-one-wrong/f02.mp3	narrator	"The ladder is broken. Do not step on it." She draws a snail, too.
 m5-not-one-wrong/f03.mp3	dragon	I understand this one. My feet do not want to go near it.
 m5-not-one-wrong/f04.mp3	apprentice	I want to show this to my teacher. But what about my notebook? It says that he never writes "not."
+m5-not-one-wrong/g01.mp3	narrator	Nora opens her little book and puts it on the desk. Her hands are wet.
+m5-not-one-wrong/h01.mp3	narrator	Nora closes her little book. Then Cyrus opens the door.
+m5-not-one-wrong/z01.mp3	narrator	The new notice is up. Then it starts to rain on the roof.
+m5-not-one-wrong/z01b.mp3	narrator	Bess adds two words in her home language. They mean "Never do it!"
+m5-not-one-wrong/z01c.mp3	narrator	A small box comes from Mom. There is a candle for your birthday.
+m5-not-one-wrong/z01d.mp3	narrator	You light the candle, and Becca sings. Dragon wants four hundred lines next year.
+m5-not-one-wrong/z02.mp3	narrator	The stone beast should spit out the rain. Today no water comes out.
 m5-not-one-wrong/z03.mp3	dragon	The notice says the stone beast is a little slow. It is not slow. It is broken!
 m5-one-more-scoop/a01.mp3	narrator	The fire cracks. Becky sits in front of Glenn and waits. "You took one more scoop from every family," she says. "Why did you not tell us?"
 m5-one-more-scoop/a02.mp3	becky	My sister has five people at home. You took one scoop, so she cooked one scoop less. Just tell me why you hid it.
@@ -4559,6 +4758,37 @@ m5-same-winter/k01.mp3	narrator	The rain stopped at midnight. "My boat was on th
 m5-same-winter/k02.mp3	narrator	The captain did not go home yet. He sat by the window and helped with the charcoal. The giant washed its feet in the river.
 m5-same-winter/m01.mp3	narrator	Sylvie went back to the long table alone. "What happened next?" She took the charcoal, and then she put it down again.
 m5-same-winter/m02.mp3	narrator	Sylvie went back to the long table alone. She put her hand on the empty chair. "I only wanted to check it," she told Elsa.
+m5-seventeen-slips/a01.mp3	narrator	The other lines are empty now. Seventeen papers are still here. Nora brings her lamp.
+m5-seventeen-slips/a02.mp3	apprentice	The Road Tower did not want these. I could not throw them away.
+m5-seventeen-slips/a03.mp3	narrator	You read out loud, and people stop to listen. Then the papers begin to fall!
+m5-seventeen-slips/a04.mp3	dragon	Bern has clips on all his books. Now I have clips on my tail. I look smart!
+m5-seventeen-slips/a05.mp3	narrator	You take the clips back and start again. More and more people come to listen.
+m5-seventeen-slips/a06.mp3	copyist	If this were on my own wall, someone would go and look.
+m5-seventeen-slips/b01.mp3	narrator	Conner runs into the hall with his old book. He did not sleep well.
+m5-seventeen-slips/b02.mp3	conner	I checked fifteen letters, three days each. I did not answer any of them.
+m5-seventeen-slips/b03.mp3	dragon	You saw the white part grow. Did you tell anyone?
+m5-seventeen-slips/b04.mp3	narrator	"I wrote it down here," says Conner. "I thought that was enough."
+m5-seventeen-slips/c01.mp3	narrator	They go to see the old box. "I made this!" says Duen, the key man.
+m5-seventeen-slips/c02.mp3	duen	I worked for the Road Tower. The marshal wanted a box for twenty years of paper.
+m5-seventeen-slips/c03.mp3	narrator	Duen takes out all his keys. He needs them to tell the story.
+m5-seventeen-slips/c04.mp3	narrator	Nora gives the goose a carrot. There are three old papers under it.
+m5-seventeen-slips/c05.mp3	apprentice	"Ask the people by the river." Did he really write that himself?
+m5-seventeen-slips/c06.mp3	duen	Yes, he did. I held the ink for him.
+m5-seventeen-slips/c07.mp3	narrator	"Ropes are slow," says Duen. "But slow is all right. I wanted to finish it."
+m5-seventeen-slips/c08.mp3	narrator	"One visit would be enough," says Duen. He looks at key seventeen for a long time.
+m5-seventeen-slips/c09.mp3	narrator	"They did," says Nora. "They measured the water themselves." Duen reads the paper again.
+m5-seventeen-slips/d01.mp3	narrator	The man with the hat is gone. He left when the sun came up.
+m5-seventeen-slips/d02.mp3	narrator	There is a new line on the last paper. "Someone from my town wrote this."
+m5-seventeen-slips/d03.mp3	dragon	He wrote it! He said he was only passing by!
+m5-seventeen-slips/d04.mp3	narrator	You run to the road, but nobody is there. You only see his boot prints.
+m5-seventeen-slips/d05.mp3	narrator	You know this heavy writing. You have seen it before, up on the mountain.
+m5-seventeen-slips/d05b.mp3	narrator	Dragon smells the boot prints. "He walked slowly," he says. "He stopped many times."
+m5-seventeen-slips/d05c.mp3	sylvie	He asked, "Will she really come?" I was a guard. I know that question.
+m5-seventeen-slips/d06.mp3	apprentice	We can't put these back in the box. What should we do?
+m5-seventeen-slips/e01.mp3	narrator	Nora writes letter number eighteen. Everyone signs it. The goose does, too.
+m5-seventeen-slips/e02.mp3	narrator	Duen adds one line for the marshal. "Do you remember your own words?"
+m5-seventeen-slips/f01.mp3	narrator	Nora makes a small copy for you. Conner gives you an empty page.
+m5-seventeen-slips/f02.mp3	narrator	"If the bridge is still there, cross it one by one," says Duen.
 m5-snowbound/a01.mp3	narrator	In the morning, the weather slip said "Sunny," and the sky was blue. In the evening, the mountain turned white, and a deep sound came up through your feet.
 m5-snowbound/a02.mp3	narrator	Three carts stood at the stone door. The first donkey had ice on its eyes. The driver was so scared that his hand was still up in the air.
 m5-snowbound/a03.mp3	man	I came around the twelfth turn. Then the road behind me was gone!
@@ -4790,39 +5020,137 @@ m5-thirty-seven-lamps/d10.mp3	narrator	That night, Leo's lamp asked the tower, "
 m5-thirty-seventh/a01.mp3	narrator	Nora had one question on her paper: how many people were in the room that night?
 m5-thirty-seventh/a02.mp3	apprentice	My teacher has taught thirty-eight students. Nobody has ever seen him lose a word. So why did it happen that time?
 m5-thirty-seventh/a03.mp3	apprentice	I have thought of many reasons, but they are all guesses. I cannot put guesses in my report.
+m5-thirty-seventh/a03b.mp3	narrator	Cyrus went to the next town. He will come back in two days.
 m5-thirty-seventh/a04.mp3	sylvie	Then let us find something from that time. Someone always writes down who was there and who was not.
+m5-thirty-seventh/a05.mp3	narrator	"The tower sent many books here that spring," says Granny Ink. "Find the two thinnest ones."
 m5-thirty-seventh/a06.mp3	dragon	Why do we want the thinnest one?
 m5-thirty-seventh/a07.mp3	elder	Busy people have no time to write thick books.
+m5-thirty-seventh/b01.mp3	narrator	One book shows who worked each night. The other book counts the candles.
+m5-thirty-seventh/b02.mp3	narrator	A gray thread comes out of the old book. "Maybe it is a bookmark," says Nora.
+m5-thirty-seventh/b03.mp3	narrator	There were eight people at first. On the last night, there were only two.
 m5-thirty-seventh/b04.mp3	apprentice	Four letters, then nine, then eighteen. The quill was there every night. The quill is my teacher.
+m5-thirty-seventh/b05.mp3	narrator	You remember the story by the well. Nora does, too, but she does not write it down.
 m5-thirty-seventh/b06.mp3	sylvie	There was one more person that night. We have seen that leaf before.
+m5-thirty-seventh/b07.mp3	narrator	Ansel drew that leaf! He looks at the two small pictures and says nothing.
 m5-thirty-seventh/b08.mp3	ansel	The leaf is my mark. I sat beside Cyrus that night, and we copied letters.
 m5-thirty-seventh/b09.mp3	ansel	When the candle went out, I put my head down and slept. I did not see the letter that came in the morning.
 m5-thirty-seventh/b10.mp3	ansel	Our old desk is here, too. It is in the writing room, and I can help you find it.
+m5-thirty-seventh/c01.mp3	narrator	Ansel walks around and touches every desk. "They all look the same," he says.
 m5-thirty-seventh/c02.mp3	narrator	There were nine half circles of old wax on one desk. Another desk had nine more.
+m5-thirty-seventh/c03.mp3	narrator	They push two desks together. The nine circles fit! "These are the ones," says Ansel.
+m5-thirty-seventh/c04.mp3	narrator	There is an old paper on the wall. It shows eight kinds of writing mistakes.
+m5-thirty-seventh/c05.mp3	narrator	Nora looks at number eight. It says that nobody ever misses a word.
 m5-thirty-seventh/c07.mp3	copyist	Then I cannot explain it. He had many letters, long nights and tired days before, too.
+m5-thirty-seventh/c07b.mp3	narrator	"Just look more carefully," you say. Nora turns and looks at you.
 m5-thirty-seventh/c08.mp3	apprentice	Then let us try it. We need the same desks, the same letters and nine candles.
+m5-thirty-seventh/c09.mp3	narrator	"You can try," says Bess. "But first, everyone must sleep this afternoon."
+m5-thirty-seventh/c10.mp3	narrator	They will copy the same thirty-six letters. Nora sits in Cyrus's old seat.
+m5-thirty-seventh/c11.mp3	narrator	Flory brings a box of sand to dry the ink. Ansel thinks he knows her face.
+m5-thirty-seventh/c12.mp3	narrator	The rule is simple. Copy the letter, count the words, and hand it in.
+m5-thirty-seventh/r01a.mp3	narrator	Nora sleeps by the window. Granny Ink writes for her, slowly and well.
+m5-thirty-seventh/r01b.mp3	narrator	Nora stops and drinks some water. You read to her until your throat hurts.
+m5-thirty-seventh/s00.mp3	narrator	Everyone is sleepy now. You copy the same line twice.
 m5-thirty-seventh/s01.mp3	narrator	The box was empty now. This was the last candle, and it was getting shorter and shorter.
+m5-thirty-seventh/s02.mp3	narrator	Nora finishes letter thirty-six. Then the last candle goes out.
 m5-thirty-seventh/s03.mp3	ansel	It was right here. I put my head down and slept. He was the only one still awake.
+m5-thirty-seventh/s04.mp3	narrator	They wait in the dark. The window turns gray, then blue. Someone is outside!
 m5-thirty-seventh/s05.mp3	woman	The last letter is here. Go and get it, but do not open it on the way. It is a secret.
+m5-thirty-seventh/d01.mp3	narrator	It is Hannah. She has a basket of onion pies and a small letter.
 m5-thirty-seventh/d02.mp3	hannah	This is urgent! Please hurry, because my husband is watching the oven.
 m5-thirty-seventh/d03.mp3	dragon	What kind of pie is in the basket? No, wait. What does the paper say?
 m5-thirty-seventh/d04.mp3	hannah	Bess says that nobody can know yet. You were writing all night. Did you get any good news?
+m5-thirty-seventh/d05.mp3	narrator	"No, all bad news," you say. Hannah gives you the letter. "Then hurry!"
+m5-thirty-seventh/d06.mp3	narrator	Becca stops you at the door. She counts the words. Nine.
+m5-thirty-seventh/e01.mp3	narrator	Nora opens the letter. She smells the pies. She smiles for the first time.
+m5-thirty-seventh/e02a.mp3	narrator	She is not tired now. She writes fast and counts. "Eight words," she writes.
+m5-thirty-seventh/e02b.mp3	narrator	After so much bad news, she writes this one fast. "Eight words," she writes.
+m5-thirty-seventh/e03.mp3	narrator	"All thirty-seven are done!" says Nora. "I did not miss one word."
+m5-thirty-seventh/e04.mp3	narrator	Flory looks at the paper two times. Then Becca reads it out loud.
 m5-thirty-seventh/e05.mp3	apprentice	Right, the pie is coming today. What is wrong?
 m5-thirty-seventh/e06.mp3	girl	Nora, these two parts seem to fight. If they bring the pie, why must we go and get it?
+m5-thirty-seventh/e07.mp3	narrator	Nora reads it again and again. "What is wrong? I can't see it."
+m5-thirty-seventh/e08.mp3	narrator	Sylvie puts the first letter next to it. Nora counts nine. Then she counts eight.
 m5-thirty-seventh/e09.mp3	apprentice	I lost the "not." I saw the word "pie." I wanted it to be good news.
+m5-thirty-seventh/e09b.mp3	apprentice	I was careful. I really was.
+m5-thirty-seventh/e09c.mp3	narrator	You remember your own words. You feel bad and take her pen.
 m5-thirty-seventh/e10.mp3	apprentice	With all the other letters, I counted the first page before I wrote. This time, I forgot. Maybe my teacher did the same thing.
+m5-thirty-seventh/e11.mp3	narrator	The sand box falls on the floor. "Say that again," Flory says to Becca.
 m5-thirty-seventh/e12.mp3	girl	I said that the two parts seem to fight. Was I wrong?
 m5-thirty-seventh/e13.mp3	flory	You are right. I wrote those same words when I was fifteen, after I read the order.
 m5-thirty-seventh/e14.mp3	ansel	You are the girl with the sand!
+m5-thirty-seventh/e15.mp3	narrator	"I left this thread," says Flory. "I hid a note inside and waited."
 m5-thirty-seventh/e16.mp3	dragon	Nora said it was a bookmark!
+m5-thirty-seventh/e17.mp3	narrator	Flory carries the old book across the yard. She walks slowly so you can follow.
+m5-thirty-seventh/f01.mp3	narrator	Flory pulls the thread, and the whole book opens. She made it that way.
 m5-thirty-seventh/f02.mp3	man	You worked here for twelve years, and you never said a word about it.
 m5-thirty-seventh/f03.mp3	flory	You never asked me why I leave the thread long.
+m5-thirty-seventh/f04.mp3	narrator	There are three small papers inside. "Please read them to me," says Flory.
+m5-thirty-seventh/q01.mp3	apprentice	Did you say it again later?
+m5-thirty-seventh/q02.mp3	flory	No. The note said no. It was not my job.
+m5-thirty-seventh/q03.mp3	apprentice	What if someone gave you a different answer?
+m5-thirty-seventh/q04.mp3	narrator	"Then I would say it again," says Flory. "Three times, if they listen."
+m5-thirty-seventh/g01.mp3	narrator	The three papers are on the table. Flory will not hide them again.
+m5-thirty-seventh/g02a.mp3	narrator	Flory puts her note on the big desk. Her card says, "Flory, fifteen years old."
+m5-thirty-seventh/g02b.mp3	narrator	Flory writes a new answer. "Someone has read it now. The student was right."
 m5-thirty-seventh/j01.mp3	narrator	"I do not bring pies," Hannah said. "Please come and get one." So everybody did.
+m5-thirty-seventh/j02.mp3	narrator	After the pies, Nora goes back to the old paper. She fills in number eight.
+m5-thirty-seventh/j03.mp3	narrator	"You can't see a missing word," reads Becca. "So ask someone else to read it."
 m5-thirty-seventh/j04.mp3	girl	The youngest person in the room? Do you mean me?
+m5-thirty-seventh/j05.mp3	narrator	Ansel tells everyone to go to bed. But Nora still has one question.
 m5-thirty-seventh/k01.mp3	apprentice	This is not my teacher's handwriting. Flory saw the mistake that day. Did he ever know about it?
 m5-thirty-seventh/k02.mp3	sylvie	Maybe nobody ever told him. Will you ask him?
-m5-thirty-seventh/k03.mp3	apprentice	A guess is not enough. When he comes again, I will ask him myself.
+m5-thirty-seventh/k03.mp3	apprentice	A guess is not enough. When he comes back tomorrow, I will ask him myself.
 m5-thirty-seventh/k04.mp3	dragon	What if he says it, too? What if he says that he is never wrong?
+m5-thirty-seventh/k05.mp3	narrator	"I will ask him to sit in his old seat," says Nora. "Then he will see number eight."
+m5-thirty-seventh/k05b.mp3	narrator	They hang the old reply on the wall. "Say it again," Flory writes below.
+m5-three-hundred/a01.mp3	narrator	Cyrus is back. He has a basket of eggs. He counts all of them.
+m5-three-hundred/a02.mp3	woman	Please change your boots first. I cleaned the hall this morning.
+m5-three-hundred/a03.mp3	apprentice	Teacher, we copied all the letters from that night. Thirty-seven of them.
+m5-three-hundred/a04.mp3	narrator	His hands stop. "Did you finish?" he asks. Nora says yes.
+m5-three-hundred/a05.mp3	cyrus	Which word did you miss?
+m5-three-hundred/a06.mp3	apprentice	The word "not."
+m5-three-hundred/a07.mp3	narrator	He walks into the clean hall in his dirty boots. Bess says nothing.
+m5-three-hundred/b01.mp3	narrator	The old reply is on the wall. Cyrus reads it two times.
+m5-three-hundred/b02.mp3	narrator	He makes the frame straight. Flory watches him from the door.
+m5-three-hundred/b03.mp3	dragon	Do you want to sit down? Your legs are shaking.
+m5-three-hundred/b04.mp3	cyrus	Yes. Are the two old desks still here?
+m5-three-hundred/c01.mp3	narrator	"You take that chair," says Cyrus. "In this story, you are the writer."
+m5-three-hundred/c02.mp3	narrator	He started this story once before. That time, he did not finish it.
+m5-three-hundred/c03.mp3	narrator	He puts three papers in front of you. They are three letters.
+m5-three-hundred/c04.mp3	cyrus	These three came at the same time. Which one do you copy first?
+m5-three-hundred/d11.mp3	narrator	The medicine is ready. But people outside are still cold, and the wagons are gone.
+m5-three-hundred/d12.mp3	narrator	The names take half the night. More people get sick, and the wagons are gone.
+m5-three-hundred/d13.mp3	narrator	The order is short and quick. But two people wait at your door. One is crying.
+m5-three-hundred/d02.mp3	dragon	That is not fair! Somebody always has to wait.
+m5-three-hundred/d03.mp3	cyrus	Yes. So he stopped choosing. He just took the next letter.
+m5-three-hundred/d04a.mp3	narrator	Eleven cold pies in three days! I could eat forty. But not cold ones.
+m5-three-hundred/d04.mp3	dragon	Why didn't he ask more people to copy?
+m5-three-hundred/d05.mp3	narrator	Cyrus thinks for a long time. The room is very quiet.
+m5-three-hundred/d06.mp3	cyrus	Other people make mistakes.
+m5-three-hundred/d06b.mp3	dragon	Two papers were wrong. How many papers were right?
+m5-three-hundred/d06c.mp3	narrator	"I don't know," he says. "He only remembers the wrong ones."
+m5-three-hundred/d07.mp3	narrator	Nobody answers him. Nora looks down at the desk.
+m5-three-hundred/d08.mp3	cyrus	Then one more letter came. He copied it, and he fell asleep. The end.
+m5-three-hundred/d10a.mp3	narrator	He holds a small bundle on his knees. The old letter is inside.
+m5-three-hundred/d10b.mp3	narrator	He asks for the old letter. He holds it on his knees.
+m5-three-hundred/e01.mp3	narrator	"I was there too," says Ansel. "I wrote down what I remember."
+m5-three-hundred/e02.mp3	narrator	"He remembers me," says Flory. "I thought he never saw me."
+m5-three-hundred/e02b.mp3	ansel	I drank the soup later. It was cold. I forgot to leave some for him.
+m5-three-hundred/e02c.mp3	narrator	Hannah makes the same soup. At noon, there are two bowls on the table.
+m5-three-hundred/e02d.mp3	narrator	"After this letter," says Cyrus. Then he stops. He sits down and drinks the hot soup.
+m5-three-hundred/e02e.mp3	dragon	They drank it all! I was waiting for the rest.
+m5-three-hundred/e03.mp3	apprentice	Why did the army's orders go to our tower first?
+m5-three-hundred/e04.mp3	narrator	There is one more page at the back. Read it to us.
+m5-three-hundred/e04b.mp3	narrator	Two hundred men stood at the wrong door all night. Dragon laughs. Then he stops.
+m5-three-hundred/e05.mp3	dragon	What if that letter went to the army first?
+m5-three-hundred/e06.mp3	narrator	Nora writes only one line. The rest is only what she thinks.
+m5-three-hundred/f01.mp3	narrator	You want to say it. That man in the story is you.
+m5-three-hundred/f02.mp3	narrator	He looks up at you. You close your mouth. You do not say it.
+m5-three-hundred/f02b.mp3	narrator	He opens the cloth a little and looks inside. He does this again and again.
+m5-three-hundred/g01.mp3	narrator	"No," says Cyrus. "He sits by a candle every spring. He cannot sleep."
+m5-three-hundred/g02.mp3	narrator	"But last night he slept in the wagon," he says. That is good news.
+m5-three-hundred/h01.mp3	narrator	The pie is hot. "Number twelve," says Cyrus. You do not understand.
+m5-three-hundred/h02.mp3	narrator	"It is hot," he says. He eats every bit of it.
 m5-three-letters/a01.mp3	narrator	Your mother opens the door. She looks at your shoes, then at your face. You are taller now. She asks nothing and gives you a big bowl of soup.
 m5-three-letters/a02.mp3	mona	I made this soup. Sylvie, the soup you made here last year was good, too. Do you still cook every day?
 m5-three-letters/a03.mp3	sylvie	Yes, every day. But that pot was my best one. After that, something went wrong.
@@ -4892,6 +5220,51 @@ m5-three-letters/d16c.mp3	narrator	You say yes. This time, you do not say it so 
 m5-three-letters/d17.mp3	bran	Sylvie, last year I said, "Do not tell me how many months." So you did not tell me.
 m5-three-letters/d18.mp3	sylvie	I cannot say this year, either. Please watch the door for me.
 m5-three-letters/d19.mp3	bran	Go. Visit the mine first. The Grain Tower is a little north of it. Be careful, and do not run.
+m5-three-spoons/a01.mp3	narrator	Ansel is reading in the hall. You and Nora sit down next to him.
+m5-three-spoons/a02.mp3	apprentice	You said he was different before. What changed him?
+m5-three-spoons/a03.mp3	ansel	First I will tell you my mistake. That is fair.
+m5-three-spoons/a04.mp3	narrator	He once wrote one wrong word on a wedding card. Three hundred people came!
+m5-three-spoons/a05.mp3	dragon	Then why not make more mistakes?
+m5-three-spoons/a06.mp3	narrator	"That one was funny," says Ansel. "The next one was not."
+m5-three-spoons/a07.mp3	narrator	Cyrus came back last night. Now he is drinking tea by the well.
+m5-three-spoons/a08.mp3	ansel	Open the drawer in the big desk. Find the envelope at the bottom.
+m5-three-spoons/b01.mp3	narrator	Ansel says, "Read it to us. Now you are Cyrus. It is winter."
+m5-three-spoons/b02.mp3	narrator	You are Cyrus now. You pick up the broken paper from the ground.
+m5-three-spoons/b03.mp3	narrator	Ansel has the first copy. Only one word is different.
+m5-three-spoons/b04.mp3	narrator	Thirty-three people were sick. Ten days later, they were all well.
+m5-three-spoons/b05.mp3	ansel	There is more. Come and sit on the steps outside.
+m5-three-spoons/c01.mp3	narrator	"He wanted a new rule," says Ansel. "What would you do?"
+m5-three-spoons/a21.mp3	narrator	The neighbour saw the mistake. But he was too shy to say so.
+m5-three-spoons/a22.mp3	narrator	Then you send twelve people. It will take them eight years!
+m5-three-spoons/b21.mp3	narrator	You send twelve people. It will take them eight years!
+m5-three-spoons/b22.mp3	narrator	Then neighbours check for you. But one was too shy to speak.
+m5-three-spoons/c21.mp3	ansel	You are faster than he was. He tried two other ways first.
+m5-three-spoons/c22.mp3	narrator	Neighbours were too shy. Twelve people needed eight years.
+m5-three-spoons/d01.mp3	narrator	Check it. Copy it. Then use it. That was the new rule.
+m5-three-spoons/d02.mp3	ansel	For seven years, nobody got sick from a wrong copy. Not one.
+m5-three-spoons/d03.mp3	dragon	He did well! Then why are people angry with him?
+m5-three-spoons/d04.mp3	narrator	Ansel takes out a thin book. The cover is red with ink.
+m5-three-spoons/e01.mp3	narrator	Every town sent its own books to the tower. Ansel put a stamp on them.
+m5-three-spoons/e02.mp3	ansel	This is my stamp book. Please read these letters. I do not want to.
+m5-three-spoons/e03.mp3	narrator	One hundred and sixty-seven books never went home.
+m5-three-spoons/e04.mp3	apprentice	Grandpa, where is this place? What was its name?
+m5-three-spoons/e05.mp3	ansel	I forget. But I remember the tea. I wanted to go there one day.
+m5-three-spoons/e06.mp3	narrator	"Remember," Ansel reads, in the old river way. Nora writes it down.
+m5-three-spoons/e07.mp3	narrator	The little dragon jumps up. It is very angry now.
+m5-three-spoons/e08.mp3	narrator	Nora writes two lines. The rule saved people. The books never went home.
+m5-three-spoons/e09.mp3	narrator	Someone was behind the shelf. The chair is still warm.
+m5-three-spoons/f01.mp3	narrator	You give Cyrus his cup. The tea is cold now.
+m5-three-spoons/f02.mp3	apprentice	Teacher, what happened to the boy in that town?
+m5-three-spoons/f03.mp3	cyrus	He has a noodle shop now. He writes to me every winter.
+m5-three-spoons/f04.mp3	narrator	He almost smiles. Then he sees the three old replies.
+m5-three-spoons/f05.mp3	apprentice	Which page are you on?
+m5-three-spoons/f06.mp3	cyrus	Page one. Some words are hard. Nobody can read them.
+m5-three-spoons/f07.mp3	dragon	But they said you can ask. They will make tea.
+m5-three-spoons/f08.mp3	narrator	"I wanted to check every book myself," he says. "There were too many."
+m5-three-spoons/g01.mp3	narrator	This time he writes a real answer. He signs his name.
+m5-three-spoons/g02.mp3	narrator	Nobody knows where to send it. Nora keeps it with the letters.
+m5-three-spoons/h01.mp3	narrator	You put a long list on the door. Cyrus makes it straight.
+m5-three-spoons/h02.mp3	narrator	A man finds his father's book on the list. He is so happy.
 m5-unlit-hill/a03.mp3	woman	Do not step on the right side. That grass is dry.
 m5-unlit-hill/a04.mp3	nisha	Tovi! There was so much thunder last night, and you were here alone. Are you hurt?
 m5-unlit-hill/a05.mp3	woman	I am fine, but the grass is not. It is all wet, and I have to change every bit of it.
@@ -5001,6 +5374,48 @@ m5-why-not-grab/d16.mp3	narrator	He puts his hand over the book inside his coat.
 m5-why-not-grab/d17.mp3	bart	Go well! Have a safe trip. Take this jar of soup, and bring the jar back to me!
 m5-why-not-grab/d18.mp3	narrator	Mori starts to sing about the milestones. One, two, three. Everyone waits for number four. "Four milestones," he sings. "Someone at the door is counting your steps."
 m5-why-not-grab/d19.mp3	narrator	The healer lives below the mountain. She looks at your eyes, listens to your heart, and asks you to stand on one foot. Then she says, "Yes. You can go east now."
+m5-window-room/a01.mp3	narrator	There is breakfast on the big desk. Cyrus has bread, eggs, and milk for you.
+m5-window-room/a02.mp3	cyrus	Please sit down. Eat first. Then I want to ask you something.
+m5-window-room/a03.mp3	narrator	Nora has breakfast, too. Then Cyrus opens a very thick book for you.
+m5-window-room/a04.mp3	apprentice	I did not kick it. The chair is old. It moves by itself.
+m5-window-room/a05.mp3	narrator	Bess puts a sign on the chair. "This chair does not move." Nora's face turns red.
+m5-window-room/a06.mp3	narrator	"I want to ask someone first," you say. "Someone who copies books."
+m5-window-room/a07.mp3	cyrus	That line just now. Did I write it already?
+m5-window-room/a08.mp3	narrator	"Yes, you did," you say. The ink is dry. His hand looks very old.
+m5-window-room/b01.mp3	narrator	Nora is in the writing room. "I kicked your chair," she says.
+m5-window-room/b02.mp3	narrator	Last year, someone said nice things to you, and you forgot to ask her.
+m5-window-room/b03.mp3	apprentice	I can't find anything wrong. But if you go, he will only ask you.
+m5-window-room/b04.mp3	narrator	"My best book had three mistakes," says Ansel. "People wrote to tell me."
+m5-window-room/b05.mp3	narrator	"The pens in that room are always ready," says Bess. "But nobody sits there."
+m5-window-room/b06.mp3	narrator	"It is very quiet there," says Flory. "I was afraid to laugh."
+m5-window-room/c01.mp3	narrator	Something falls in the hall. Finn is on the floor, and he is laughing.
+m5-window-room/c02.mp3	narrator	It is a rubbing from an old stone. It says, "LONG LIVE."
+m5-window-room/c03.mp3	finn	"Live" can mean "stay in a house." But not here! Somebody is shouting!
+m5-window-room/c04.mp3	narrator	Finn raises his hands and shouts, "LONG LIVE!" It means "always be with us!"
+m5-window-room/c05.mp3	dragon	But there is nothing after it. Did they stop in the middle?
+m5-window-room/c06.mp3	narrator	You have some words from other old stones. Nora puts them all together.
+m5-window-room/c07.mp3	ansel	For twenty years, we only checked the new card with the old card.
+m5-window-room/c08.mp3	narrator	"Someone is shouting. The second half is lost." Nora writes it down.
+m5-window-room/c09.mp3	narrator	Nora keeps the old words, too. "People should know what we thought before."
+m5-window-room/c10.mp3	narrator	Everybody has an idea. Pie? Library? Bread? Nobody knows. So Nora writes, "Lost."
+m5-window-room/c11.mp3	narrator	Nora and Ansel sign the new card. Finn picks up his pans.
+m5-window-room/d01.mp3	narrator	It rains hard. Someone is on the steps. Today is Cyrus's day.
+m5-window-room/d02.mp3	narrator	"Nobody came. Very good," he writes. Bess adds, "You came. So somebody came."
+m5-window-room/d03.mp3	apprentice	Thank you, teacher.
+m5-window-room/d04.mp3	narrator	His pen is gone now. He touches the empty place on his belt.
+m5-window-room/d05.mp3	cyrus	Have you decided about the room? Please be quick. There isn't much time.
+m5-window-room/d06.mp3	dragon	Not much time for what?
+m5-window-room/d07.mp3	narrator	"It is getting dark," he says. But the sky is still bright.
+m5-window-room/d08.mp3	narrator	"Some people are waiting for us," you say. "Then go," he says. "I will wait."
+m5-window-room/d09.mp3	narrator	"I want to go," you say. "But I must ask other people, too." He says he will wait.
+m5-window-room/e01.mp3	narrator	You feel bad, and you feel right. Two days later, it is time to go.
+m5-window-room/e02.mp3	narrator	Nora made a new copy of the letter. You both count it. Nine words.
+m5-window-room/e03.mp3	narrator	She gives you copies of your three letters. "I will keep the real ones," she says.
+m5-window-room/e04.mp3	apprentice	Goodbye! Next time, I will come and find you!
+m5-window-room/e05.mp3	narrator	Everyone comes to the door. Cyrus stands at the back with his hand up.
+m5-window-room/e05b.mp3	narrator	Hannah gives you some pies. They are still warm under the thick cloth.
+m5-window-room/e06.mp3	dragon	He is waiting for us to wave first.
+m5-window-room/e07.mp3	narrator	You wave with all your might. Then his hand moves, too, very slowly.
 q3-always-east/a01.mp3	narrator	The old man sits by the east window. First, he turns his chair a little. Then he eats his soup.
 q3-always-east/a02.mp3	innkeeper	Your soup is getting cold. Why do you turn your chair?
 q3-always-east/a03.mp3	shipwright	If I do not turn, it tastes bad. I do not know why.
@@ -7179,17 +7594,27 @@ q5-empty-shoulders/c05.mp3	kira	Has his hand ever touched the ground?
 q5-empty-shoulders/d04.mp3	bridge-colossus-restored	This side is still empty.
 q5-empty-shoulders/e02.mp3	bridge-colossus-restored	Shh. Walk slowly.
 q5-empty-shoulders/f02.mp3	bridge-colossus-restored	It will not fall down.
-q5-endless-list/m01.mp3	narrator	An old writer sat in the corner. There was a string from her finger to her pen.
+q5-endless-list/m01.mp3	narrator	Granny Ink sleeps in the corner. There is a string from her finger to her pen.
 q5-endless-list/m02.mp3	elder	Every night I write names in my dream. When I wake up, I cannot read any of them.
 q5-endless-list/m03.mp3	narrator	She showed you two small pieces of paper. Each word was only half there.
+q5-endless-list/m03b.mp3	narrator	You find a strange shape on one paper. "What word is this?" "That is my cat," she says.
 q5-endless-list/m04.mp3	elder	Otis makes books. He says these mean nothing, and he will take them today.
 q5-endless-list/m05.mp3	dragon	Do you want him to take them?
 q5-endless-list/m06.mp3	elder	I cannot say why I should keep them. The wind has mixed them up, too.
+q5-endless-list/m07.mp3	apprentice	These papers are yours. Can we ask Otis to wait?
+q5-endless-list/m08.mp3	narrator	Nobody has ever asked her that question before. She nods and takes Nora's hand.
 q5-endless-list/r01.mp3	narrator	There were four piles of paper and a morning notebook. She wrote in it as soon as she woke up.
 q5-endless-list/r02.mp3	sylvie	She heard water again at the end. The open door was on the first street.
+q5-endless-list/s01.mp3	narrator	You carry the papers to the hall. "Maybe I can walk along them," says Granny Ink.
+q5-endless-list/s02.mp3	apprentice	She remembers their dogs and their nets. Only the names are gone.
+q5-endless-list/s03.mp3	narrator	She used to say a little poem at every door. Now Nora writes it down.
+q5-endless-list/s04.mp3	narrator	Granny Ink taps three times with her finger. Sylvie does the same thing.
 q5-endless-list/b01.mp3	narrator	Otis stood there with an empty basket. Paper was expensive, and forty books were waiting for him.
 q5-endless-list/b02.mp3	narrator	Otis sat down on his basket. He picked up the four piles, one after another.
 q5-endless-list/b03.mp3	man	One pile for each street. I have made books like this. It is a town list.
+q5-endless-list/b03b.mp3	narrator	Nora has a list of books that never came back. One line says, "Town list, one book."
+q5-endless-list/b03c.mp3	narrator	Otis opens the back of an old book. He takes out some old paper.
+q5-endless-list/b03d.mp3	man	I cut this paper. I did not read it first.
 q5-endless-list/b04.mp3	elder	A town list. Yes. Every January I took my lamp and knocked on every door.
 q5-endless-list/b05.mp3	sylvie	Was there a willow tree at the corner of the first street?
 q5-endless-list/b06.mp3	narrator	"How did you know?" the old woman asked. Sylvie did not know. She just felt that it was there.
@@ -7197,6 +7622,19 @@ q5-endless-list/b07.mp3	dragon	Whose home was behind the open door?
 q5-endless-list/b08.mp3	narrator	She took a new piece of paper. This time the pen did not stop. It was her own name, Tina.
 q5-endless-list/b09.mp3	elder	It was my home. I wrote down everyone else, but I forgot myself.
 q5-endless-list/b10.mp3	narrator	She did not put her name on the first pile. She put it far away, but she could not say why.
+q5-endless-list/b11.mp3	apprentice	This is number one hundred and twenty-two. Why is she not with the others?
+q5-endless-list/b12.mp3	narrator	She reads her own name out loud, and she nods. Then the cat sits on it.
+q5-endless-list/b13.mp3	dragon	Now this one has a cat shape, too.
+q5-endless-list/c01.mp3	man	I will make a real book. But half of every name is empty. Should we guess?
+q5-endless-list/c02.mp3	narrator	Otis leaves the space on every page. Flory writes, "Please don't guess."
+q5-endless-list/c03.mp3	narrator	Nora writes three guesses in pencil. Granny Ink shakes her head at each one.
+q5-endless-list/c04.mp3	elder	I have not knocked on their doors for years. Do they think I forgot them?
+q5-endless-list/c05.mp3	dragon	But you go every night. You go to all of them!
+q5-endless-list/c06.mp3	narrator	Granny Ink laughs. She puts the string on Dragon's claw. The cat wants it, too.
+q5-endless-list/c07.mp3	flory	I fixed the edges. You can turn the pages again and again.
+q5-endless-list/w01.mp3	narrator	It is dark. Sylvie is out for a walk. Her small book is open on the stone.
+q5-endless-list/w02.mp3	narrator	It says, "I walked around the library. There are no willow trees near here."
+q5-endless-list/w03.mp3	narrator	You wait for her, but you do not ask. "Still awake?" she says.
 q5-good-morning-giant/a02.mp3	dragon	Good morning, big stone friend! Good morning!
 q5-good-morning-giant/a04.mp3	dragon	Maybe he did not hear us. The sun is up. Let us go.
 q5-good-morning-giant/a05.mp3	sylvie	He heard you. Look at his eyes.
