@@ -8,13 +8,13 @@
   ],
   "grade": 3,
   "thread": "main",
-  "act": 7,
+  "act": 8,
   "status": "published",
   "zone": "three-lamps-harbor",
   "giver": "漢克",
   "note": "港口只有三個停船的地方，石頭上卻有四種繩痕。今晚潮水退得最低，漢克要帶你們走到海底去找。",
   "needs": [
-    "done:m3-blank-column"
+    "done:m3-new-year-table"
   ],
   "cast": {
     "sailor": "漢克",
@@ -191,7 +191,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "漢克昨晚說，港口有三個停船的地方，叫作泊位。第二天，安諾蹲在碼頭的繫船石旁邊。船來了，繩子就綁在這塊石頭上，綁久了會磨出痕跡。他用手指點著繩痕，一圈一圈地數。",
+      "text": "過了新年，漢克又說了一次：「港口有三個停船的地方，叫作泊位。」安諾就跑去碼頭看繫船石。船來了，繩子綁在這塊石頭上，綁久了會磨出痕跡。他用手指點著繩痕，一圈一圈地數。",
       "en": "There are three places for boats. The boats tie up to this stone. Arno looks at the rope marks. He counts them.",
       "next": "a02"
     },
@@ -347,8 +347,8 @@
     "b03": {
       "type": "line",
       "speaker": "sailor",
-      "text": "是真的，那是第四個停船的地方。昨晚你們問我，第四艘船停在哪裡，我想了一整夜，才想起小時候我爸爸帶我去看過。",
-      "en": "Yes. It is place number four. You asked me last night. Then I remembered. My dad took me there.",
+      "text": "是真的，那是第四個停船的地方。上次你們問我，第四艘船停在哪裡，我想了好多天，才想起小時候我爸爸帶我去看過。",
+      "en": "Yes. It is place number four. You asked me. Then I remembered. My dad took me there.",
       "next": "b03a"
     },
     "b03a": {
@@ -980,6 +980,12 @@
       "speaker": "sailor",
       "text": "港口的規矩，出海以前要先告訴岸上的人。今晚沒有人來跟我說。黑漆漆的，一個人划船出去，太危險了！",
       "en": "Tell us before you go out. That is the rule. Nobody told me.",
+      "next": "d25a"
+    },
+    "d25a": {
+      "type": "narration",
+      "text": "你低下頭，心跳得好快。新年前一天的晚上，芬恩就是划著小船出去的，他還請你先不要說。你答應過他。可是漢克說得也對，這麼黑，萬一他回不來怎麼辦？",
+      "en": "You know something. Finn went out in a small boat. You said, I will not tell. But is he safe?",
       "next": "d26"
     },
     "d26": {
@@ -1044,6 +1050,13 @@
       "speaker": "sailor",
       "text": "原來他說去看天氣，就是自己划船出去！他看見我們的燈，不敢過來了。你們說，要不要叫他？",
       "en": "So that is his weather! He sees our lamps. He does not come in. What do we do?",
+      "next": "e06a"
+    },
+    "e06a": {
+      "type": "narration",
+      "text": "「我早就知道了。」你小聲說，「他叫我先不要說。」漢克蹲下來看著你。「你守信用，這樣很好。」他說，「可是有人半夜出海，要跟大人說。這不算告狀，是怕他回不來。」",
+      "en": "I knew, you say. Hank looks at you. You can tell a grown-up, he says. We want him to be safe.",
+      "listen": "safe",
       "next": "e07"
     },
     "e07": {

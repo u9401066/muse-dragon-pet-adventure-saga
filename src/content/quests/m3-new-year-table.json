@@ -1,0 +1,670 @@
+{
+  "questId": "m3-new-year-table",
+  "title": "圍爐桌上的五個碗",
+  "curriculum": [
+    "社 Bc-II-2",
+    "國 Ca-II-1",
+    "英 B-II-1"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "three-lamps-harbor",
+  "giver": "蒂莉",
+  "note": "一年的最後一天，家家戶戶都要圍爐。蒂莉拿著本子等你，要去問每一家晚上怎麼吃飯、有什麼規矩。",
+  "needs": [
+    "done:m3-blank-column"
+  ],
+  "cast": {
+    "innkeeper": "瑪莎",
+    "girl": "蒂莉",
+    "sailor": "漢克",
+    "shipwright": "歐文"
+  },
+  "beats": [
+    {
+      "object": "tilly",
+      "at": "a01",
+      "until": "b01",
+      "objective": "蒂莉在旅店等你，跟她去問每一家怎麼圍爐"
+    },
+    {
+      "object": "inn-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "瑪莎喊大家吃飯了，到旅店的長桌旁邊坐下"
+    },
+    {
+      "object": "hank",
+      "at": "c01",
+      "until": "d01",
+      "objective": "棧橋上有一盞小燈，去看看是誰"
+    },
+    {
+      "object": "inn-table",
+      "at": "d01",
+      "objective": "抱著木柴回旅店，跟大家一起等新年"
+    }
+  ],
+  "changes": [
+    {
+      "object": "inn-table",
+      "talk": [
+        "桌上有五個碗，靠門的那一碗也盛了熱湯。桌子中間立著你寫的木片：「還不知道，先空著。」"
+      ]
+    },
+    {
+      "object": "martha",
+      "talk": [
+        "今年那一雙織好了，第十五雙。我照你的腳量過，珂拉的應該比你的長兩根手指頭。",
+        "月亮下河，洗她的銀梳……你不要笑我，我只會唱這三句。"
+      ]
+    },
+    {
+      "object": "tilly",
+      "talk": [
+        "明年我要問十家！大船上那一家，我要自己上去問，不要用手比。",
+        "我那天真的沒有睡著，我只是閉著眼睛在想事情。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "今天是一年的最後一天。旅店從早上就關著門，不收客人，因為晚上全家人要坐在一起吃飯，叫作圍爐。蒂莉拿著本子和筆在門口等你，鼻子上沾了一點麵粉。",
+      "en": "Today is the last day of the year. Tonight we all eat at one table. Tilly waits for you.",
+      "listen": "tonight",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "快點快點！我要去問每一家晚上怎麼吃飯。去年我問了三家，今年我要問五家！",
+      "en": "Come on! I want to ask every home. What do you eat tonight?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "branch",
+      "if": {
+        "flag": "done:q3-reed-broom"
+      },
+      "then": "a04a",
+      "else": "a04b"
+    },
+    "a04a": {
+      "type": "narration",
+      "text": "走在街上，每一家的門檻縫裡都塞著一小撮白絮，沒有一個人拿掃帚出來掃。蘇娜的攤子前面掛著新牌子：「來喔，保證掃不乾淨！」她的掃帚只剩最後兩把了。",
+      "en": "There is a little white at every door. Suna has a new sign. My brooms do not clean!",
+      "next": "a05"
+    },
+    "a04b": {
+      "type": "narration",
+      "text": "走在街上，你看見好幾家的門口都有一點點白絮，是從一種長在河邊的蘆花上掉下來的。奇怪的是，今天沒有人拿掃帚出來掃，連最愛乾淨的老奶奶也沒有。",
+      "en": "There is a little white at the doors. Nobody cleans it today.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "今天門口不能掃。留一點白，出遠門的人才認得家。……這句話是誰教我的？反正，不要掃就對了。",
+      "en": "Do not clean the door today. Leave some white. Then they can find home.",
+      "listen": "find",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你跟著蒂莉一家一家去敲門。每一家都忙得不得了，可是每一家都讓你們進去看，還塞東西給你們吃。走完五家，你的口袋裝滿了花生，蒂莉的本子也寫滿了。",
+      "en": "You go to five homes. They all give you something to eat. Tilly writes it all down.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "蒂莉的圍爐調查",
+      "text": "大家一起坐下來吃飯，就叫圍爐。\n\n【歐文師傅家】\n菜：一大盤紅蘿蔔，切得跟尺一樣直。\n規矩：每個人都要留一塊魚在盤子裡，不可以吃光。他說，留下來的要給明年。\n\n【老漁夫家】\n菜：很大的魚，煮了三個小時。\n規矩：魚頭要對著門口，這樣魚群才記得回來。去年放反了，老奶奶到現在還在念。\n\n【伊妲奶奶家】\n我問她吃什麼。她說：「飯。」\n我問她有什麼規矩。她說：「洗手。」\n可是她桌子旁邊擺了兩張凳子，她家只有一個人。\n\n【藍帆大船】\n圖莉阿姨用手比給我看。\n菜：海帶湯，好鹹。\n規矩：船上的燈全部點起來，還要留一盞掛在船尾，給還在海上的人。\n\n【我們家】\n菜：魚湯、白蘿蔔糕、安諾哥哥烤焦的餅。\n規矩：五個碗。每一年都有客人問，你們家四個人，為什麼要擺五個碗？今年還沒有人問。",
+      "glossary": [
+        {
+          "word": "圍爐",
+          "meaning": "過年前一天晚上，全家人坐在一起吃飯"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-new-year-table-p01-1",
+          "level": "retrieve",
+          "prompt": "老漁夫家為什麼要把魚頭對著門口？",
+          "choices": [
+            "這樣魚比較快煮熟",
+            "客人才看得見魚",
+            "老奶奶喜歡看門口",
+            "魚群才記得回來"
+          ],
+          "answer": 3,
+          "explanation": "本子上寫著：「魚頭要對著門口，這樣魚群才記得回來。」"
+        },
+        {
+          "id": "m3-new-year-table-p01-2",
+          "level": "infer",
+          "prompt": "伊妲家只有一個人，卻擺了兩張凳子。最可能是為什麼？",
+          "choices": [
+            "其中一張早就壞掉了",
+            "她要拿來放刻刀",
+            "她替某人留了位子",
+            "她想請蒂莉坐下來"
+          ],
+          "answer": 2,
+          "explanation": "每一家都有一樣東西是留給別人的。伊妲說過，她收過一個學徒，後來想不起來了。多出來的凳子，也許就是替他留的。"
+        },
+        {
+          "id": "m3-new-year-table-p01-3",
+          "level": "interpret",
+          "prompt": "五家的規矩都不同，可是有一件事一樣。是哪一件？",
+          "choices": [
+            "每一家的桌上都要有魚",
+            "都替別人留了一樣東西",
+            "每一家都要點很多盞燈",
+            "都不讓外面的客人進來"
+          ],
+          "answer": 1,
+          "explanation": "歐文把魚留給明年，老漁夫等魚群，伊妲留凳子，大船留燈，瑪莎家留碗。留的東西不同，可是都在等。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "傍晚，瑪莎站在旅店門口，把兩隻手圈在嘴邊，朝整條碼頭喊：「來食飯！」漢克在碼頭收繩子，安諾在船匠棚掃木屑，兩個人聽見了，馬上放下東西往家裡跑。",
+      "en": "Martha stands at the door. She shouts in the old way of talking. It means, come and eat!",
+      "listen": "eat",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "希爾薇帶著你和幼龍走到門口，不知道該不該進去，今天是別人家的圍爐。漢克從裡面探出頭來，把門整個打開：「站在那裡做什麼？入來坐！」",
+      "en": "This is their family dinner. Can you go in? Hank opens the door. Come in and sit down! he says.",
+      "listen": "family",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "choice",
+      "prompt": "漢克說的「入來坐」，也是渡口話。你猜是什麼意思？",
+      "options": [
+        {
+          "text": "請我們進去坐下來",
+          "next": "b04a"
+        },
+        {
+          "text": "叫我們坐在門口等",
+          "next": "b04b"
+        },
+        {
+          "text": "問我們坐船來的嗎",
+          "next": "b04c"
+        }
+      ]
+    },
+    "b04b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是他把門開得這麼大，還在跟我們招手耶。是要我們進去吧？",
+      "en": "But the door is open! He wants us to go in.",
+      "next": "b04a"
+    },
+    "b04c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "不是啦，他知道我們是走路來的。你看，他在跟我們招手，叫我們進去！",
+      "en": "No, look at his hand. Come in, it says!",
+      "next": "b04a"
+    },
+    "b04a": {
+      "type": "line",
+      "speaker": "sailor",
+      "expr": "smile",
+      "text": "聽得懂嘛！入來坐，就是進來坐。站在外面，湯會冷掉。",
+      "en": "Yes! Come in and sit. The soup is getting cold.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "大家正要坐下，門又響了。芬恩站在外面，手上提著一包魚乾，說他只是來送東西的，馬上就走。瑪莎沒有聽他說完，就把他的頭巾拿下來，掛到牆上。",
+      "en": "Finn is at the door. He has some dry fish. I must go, he says. Martha takes his scarf. Now he must stay!",
+      "listen": "stay",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "五個碗擺在桌上",
+      "text": "桌子擠得滿滿的。\n\n瑪莎家四個人，加上你、希爾薇、幼龍和芬恩。芬恩坐在最靠近門的地方，一隻腳還踩在門檻上，好像隨時要走。\n\n瑪莎開始擺碗。\n\n一個給漢克，那個碗最大。一個給安諾，碗邊有他小時候咬過的痕跡。一個給蒂莉。一個給她自己。\n\n第五個，她放在靠門的位子，把湯匙擺得直直的。\n\n然後她才拿客人的碗。\n\n你看著第五個碗，等著有人問。每一年都有人問的。漢克低頭切餅，安諾忙著把烤焦的那一面翻到底下，希望沒有人看見。蒂莉咬著筷子，看看碗，又看看大家。\n\n沒有人問。\n\n「今年怎麼都沒有人問？」瑪莎說。\n\n「大家都知道了啊。」蒂莉說，「那是珂拉阿姨的。她喜歡吃邊邊烤焦的東西，所以安諾哥哥烤焦的餅，也要留一塊給她。」\n\n「我是故意烤焦的。」安諾馬上說。\n\n瑪莎手上還拿著一個碗，站在那裡，一下子不知道要做什麼。過了一會兒，她把鍋蓋打開，先替靠門的那個碗盛湯，盛得滿滿的，再替別人盛。\n\n「每一年，」她說，「我都要跟人家說好久。說她是誰，說她為什麼沒有來。說完，湯都涼了。」\n\n她記得有一年，有個客人聽完就說：「都這麼久了，收起來吧，看了難過。」她沒有收。那天晚上她把碗洗了三遍。\n\n她把湯放到你面前。這一碗好燙。\n\n「今年的湯，是熱的。」\n\n幼龍早就等不及了，伸出舌頭想先嘗一口。希爾薇按住牠的頭：「等大家都坐好。」\n\n「我坐好了啊！」牠說，「我的尾巴也坐好了！」\n\n大家笑了起來。芬恩也笑了。他看著靠門的那碗湯，看了好久，把踩在門檻上的那隻腳，慢慢收了進來。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "來食飯！來食飯！我學會了，這一句最有用。……可是，渡口話是哪一個渡口的話啊？",
+      "en": "Come and eat! I can say it, too! But who talks like this? Where is it from?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "漢克看看瑪莎，瑪莎看看安諾，安諾看看蒂莉。桌上每一個人都在等別人回答。湯鍋咕嘟咕嘟地響，好像只有它想說話。",
+      "en": "They look at one another. Nobody knows.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "從小就會說啊。我奶奶說，我也就跟著說。大家都叫它渡口話，是哪個渡口，倒是從來沒有人講過。",
+      "en": "My grandma talked like this. I do, too. But she never told me where.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "大家轉過頭來看你。又是那樣的眼睛，跟上次等你念船牌的時候一樣。你的臉熱起來了。你也想過好多次，可是你真的不知道。",
+      "en": "They all look at you again. Your face is hot. You do not know.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "choice",
+      "prompt": "這一次，你要怎麼說？",
+      "options": [
+        {
+          "text": "「我也不知道。」",
+          "next": "b11a"
+        },
+        {
+          "text": "「還不知道，先空著。」",
+          "next": "b11b"
+        }
+      ]
+    },
+    "b11a": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "gentle",
+      "text": "不知道就不知道。那，那個地方要寫什麼呢？",
+      "en": "That is OK. So what do we write?",
+      "next": "b11b"
+    },
+    "b11b": {
+      "type": "narration",
+      "text": "你從口袋裡拿出一片小木片，是上次在伊妲那裡多拿的。你用炭筆寫：「還不知道，先空著。」你把它立在桌子中間，靠著鹽罐子，讓大家都看得到。",
+      "en": "You take out a small piece of wood. You write, we do not know. Leave it open.",
+      "listen": "write",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "瑪莎念了一遍，又念了一遍。「這樣好。」她說，「珂拉要是看到了，就知道我們還在找。」蒂莉馬上跳起來：「我也要一片！我們家門口也要掛一片！」",
+      "en": "This is good, Martha says. Cora can see it. We are still looking for her. Tilly wants one, too!",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "你還沒吃完第二碗，門外就排了一排人。老漁夫的太太、補網的師傅、賣鹽的人，都聽蒂莉說了，也想要一片。瑪莎把門打開，乾脆叫大家都進來。",
+      "en": "People come to the door. They want one, too. Martha says, come in, all of you!",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "寫字之前，每個人先說一句你家裡的渡口話！說得出來，才有木片！",
+      "en": "First, say something in the old way. Then you get the wood!",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "老奶奶先說。她看見幼龍被炭爐裡爆開的木柴嚇了一跳，躲到你背後，就摸摸牠的頭說：「免驚，免驚。」",
+      "en": "The fire goes pop! The dragon hides. An old woman touches its head. She says something nice.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "choice",
+      "prompt": "老奶奶說的「免驚」，是什麼意思？",
+      "options": [
+        {
+          "text": "不要吵",
+          "next": "b17b"
+        },
+        {
+          "text": "不要怕",
+          "next": "b17a"
+        },
+        {
+          "text": "不要吃",
+          "next": "b17c"
+        }
+      ]
+    },
+    "b17b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我又沒有吵，我是嚇到了。她摸我的頭，我就覺得好多了。",
+      "en": "I am not loud. I am afraid! She is nice to me.",
+      "next": "b17a"
+    },
+    "b17c": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "不要吃？今天不行！……喔，她是看我嚇到了，在安慰我。",
+      "en": "Do not eat? Not today! Oh, she wants to help me.",
+      "next": "b17a"
+    },
+    "b17a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "不要怕！我知道了。木柴，你不要怕，我也不怕！",
+      "en": "Do not be afraid! I am not afraid now!",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "賣鹽的人說「順行」，是送人出門時說的，希望他走得慢慢的，路上平安。補網的師傅說「做伙」，就是大家在一起。一片一片的木片寫好了，桌上快要放不下。",
+      "en": "Go slowly, be safe. All together. Everyone has a word. The table is full of wood.",
+      "listen": "together",
+      "next": "b18a"
+    },
+    "b18a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "寬寬仔行，就是慢慢走的意思……咦，我怎麼會說這一句？我不記得是在哪裡學的。",
+      "en": "I said something. Take your time. But where did I learn that?",
+      "next": "b18b"
+    },
+    "b18b": {
+      "type": "narration",
+      "text": "希爾薇摸摸自己的嘴巴，好像剛才說話的是別人。大家都看著她。她平常什麼規矩都背得出來，這一次，她答不出來，只好也拿了一片木片。",
+      "en": "Sylvie does not know. She takes a piece of wood, too.",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "narration",
+      "text": "每一片木片上，你都寫一句大家說的渡口話，再寫「從哪個渡口來」，後面留一個空格。寫到最後，你算了算，連希爾薇的，一共十九片。十九個人，都不知道那個地方叫什麼名字。",
+      "en": "You write nineteen of them. Nineteen people know the words. Nobody knows the place.",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "choice",
+      "prompt": "十九片木片，要放在哪裡，大家才會記得繼續找？",
+      "options": [
+        {
+          "text": "每個人帶回家，掛在自己家的門口",
+          "next": "b21a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "chips-at-doors"
+            }
+          ]
+        },
+        {
+          "text": "全部掛在第三根燈柱上，讓坐船來的人也看見",
+          "next": "b21b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "chips-on-lamp"
+            }
+          ]
+        }
+      ]
+    },
+    "b21a": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "好！我家門口還沒有掛過東西。人家問我，我就跟他說，我也有一個姨丈，還沒找到。",
+      "en": "Good! I will hang it on my door. People will ask me.",
+      "next": "c01"
+    },
+    "b21b": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "第三盞燈就是給還沒到的人。掛在那裡，剛剛好。",
+      "en": "Lamp three is for people on their way. That is a good place.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "客人都走了，瑪莎叫你去搬一點木柴。你走到旅店後面，看見棧橋上有一盞小燈。芬恩的位子不知道什麼時候空了，他連第二碗湯都沒有喝，正蹲在一條小船旁邊解繩子。",
+      "en": "You go out for some wood. There is a small light on the pier. It is Finn. He has a small boat.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "surprised",
+      "text": "“Oh! You see me.” 啊，被你看見了。",
+      "en": "Oh! You see me.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "這麼晚了，今天又是一年的最後一天。你看看他的船，又看看礁石外面的藍帆大船。大船的船尾，掛著一盞燈，跟蒂莉的本子寫的一樣。",
+      "en": "You look at his boat. You look at the big ship. There is one lamp on the ship.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "choice",
+      "prompt": "你要跟芬恩說什麼？",
+      "options": [
+        {
+          "text": "「你不是會暈船嗎？」",
+          "next": "c05a"
+        },
+        {
+          "text": "「規矩說，出海要先跟岸上的人說。」",
+          "next": "c05b"
+        }
+      ]
+    },
+    "c05a": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "sad",
+      "text": "“I am not sick.” 我不會暈船，我說了謊。你也說過謊，你一定懂，說出口以後，就越來越難改。",
+      "en": "I am not sick. I made it up. You know how that is.",
+      "next": "c06"
+    },
+    "c05b": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“OK. I tell you. You are on the shore.” 那我現在跟你說了，你就是岸上的人。這樣可以嗎？",
+      "en": "OK. I tell you. You are on the shore.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Please do not tell them. Not yet.” 請你先不要跟大家說。等我準備好了，我會自己說。",
+      "en": "Please do not tell them. Not yet.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你知道一句話憋在肚子裡有多難受。你也記得漢克說，海上的事要讓岸上的人知道。你想了好久，最後說：「好，我先不說。可是你回來的時候，要在貨架上點一盞燈，我才睡得著。」",
+      "en": "You say, OK. But come back safe. Then put a lamp on your shop. Then I can sleep.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "smile",
+      "text": "“A lamp. Yes. I promise.” 點一盞燈，我答應你。",
+      "en": "A lamp. Yes. I promise.",
+      "listen": "promise",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "小船慢慢划出去，划得又直又穩。你抱著木柴站在那裡看，直到燈光變成一個小點。你沒有問他要去哪裡。他不肯說的事，好像跟靠門的那碗湯有一點像。",
+      "en": "He rows away. He rows very well. Where does he go? He does not say.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "你在外面站了一會兒，手都凍紅了。海面上只有兩點光，一點是大船船尾的燈，一點是芬恩的小船。小的那一點往前走，走到一半，停住了，好久都沒有再動。",
+      "en": "You see two lights. One is the big ship. One is Finn. His light stops. It does not move.",
+      "listen": "stops",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你抱著木柴回去，羊皮飛龍蹲在旅店的窗臺上。牠帶來大船的信，信紙聞起來有海帶湯的味道。蒂莉把燈移近一點，請你念給大家聽。",
+      "en": "The paper dragon is at the window. It has a letter from the ship. You read it to everyone.",
+      "listen": "letter",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "藍帆大船的新年信",
+      "text": "Happy New Year, Harbor!\n新年快樂，三燈港！\n\nThank you for the soup.\n謝謝你們的湯。\n\nOur soup is very salty. Please do not laugh.\n我們的湯好鹹，請不要笑我們。\n\nTonight, all our lamps are on.\n今天晚上，我們的燈都點亮了。\n\nWe have thirty people and thirty-one bowls.\n我們有三十個人，三十一個碗。\n\nOne bowl is by the door.\n有一個碗放在門邊。\n\nThe captain puts it there every year.\n船長每一年都把它放在那裡。\n\nWe do not ask.\n我們都不問。\n\nTully, and all of us\n圖莉和船上所有的人",
+      "questions": [
+        {
+          "id": "m3-new-year-table-p02-1",
+          "level": "retrieve",
+          "prompt": "船上每一年替門邊擺碗的人是誰？",
+          "choices": [
+            "圖莉",
+            "芬恩",
+            "船長",
+            "送信的飛龍"
+          ],
+          "answer": 2,
+          "explanation": "“The captain puts it there every year.” 船長每一年都把它放在那裡。圖莉是寫信的人。"
+        },
+        {
+          "id": "m3-new-year-table-p02-2",
+          "level": "infer",
+          "prompt": "三十個人，三十一個碗，表示什麼？",
+          "choices": [
+            "船長替不在船上的人留了碗",
+            "船上的人今天特別餓，要多吃",
+            "有一個碗破了，要多準備一個",
+            "圖莉寫信的時候，把碗數錯了"
+          ],
+          "answer": 0,
+          "explanation": "三十一減三十，多出一個。那個碗每年都放在門邊，大家都不問，跟瑪莎家靠門的碗一模一樣。"
+        },
+        {
+          "id": "m3-new-year-table-p02-3",
+          "level": "interpret",
+          "prompt": "「我們都不問」，船上的人心裡是怎麼想的？",
+          "choices": [
+            "他們覺得那個碗放得很好笑",
+            "他們根本沒有看見那個碗",
+            "他們怕船長叫他們去洗碗",
+            "他們知道船長心裡難過"
+          ],
+          "answer": 3,
+          "explanation": "他們每年都看見，也在信裡寫了出來，可見很在意。不問，是等船長自己想說的時候再說。"
+        }
+      ],
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你念完，屋子裡好安靜。瑪莎看看靠門的那個碗，又看看窗外的大船。「原來船上也有一個。」她說。她包了一塊白蘿蔔糕，請飛龍帶回去。",
+      "en": "The ship has an empty bowl, too. Martha looks at the big ship. She sends them some cake.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "sleepy",
+      "text": "我今天不要睡。我要等到明年……我才沒有打瞌睡……我只是把眼睛閉起來……",
+      "en": "I will not sleep. I will wait for the new year. I only close my eyes…",
+      "listen": "sleep",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "蒂莉快睡著了，還要你幫她把今天的事寫進本子裡。照先後排好。",
+      "items": [
+        "蒂莉帶你去問五家的規矩",
+        "瑪莎朝碼頭喊「來食飯」",
+        "大家寫了十九片「還不知道」",
+        "芬恩一個人划船出去",
+        "飛龍送來大船的新年信"
+      ],
+      "explanation": "早上先去問，傍晚才吃飯。客人都走了，你去搬木柴才遇見芬恩，抱著木柴回來，就看見飛龍了。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "半夜的一筆",
+      "text": "夜深了。\n\n漢克靠著牆打呼，安諾趴在桌上，手裡還抓著半塊餅。蒂莉說她沒有睡，可是她的本子從膝蓋上滑下去，她也沒有撿。\n\n只剩下瑪莎，坐在爐子旁邊織襪子。今年這一雙，她還差最後一圈。\n\n你也睡不著。你坐在窗邊，看著芬恩的貨架。那裡還是黑的。你想起爸爸。長明城今天晚上，四十一盞燈是不是也都點著？媽媽有沒有多擺一個碗，放在你的位子上？\n\n噹。\n\n噹。\n\n鐘敲了十二下。舊的一年過去了。\n\n門邊那塊船牌輕輕敲著門，叩，叩。你走過去，想把它扶好。\n\n你的手停在半空中。\n\n「往，三燈港。」那一行淡掉的字，第一個字的第一筆，變黑了。只有短短的一撇，跟一根睫毛一樣長。\n\n你把燈拿近。你怕是自己看錯了，上次就是太急，才會說錯話。所以這一次，你慢慢看，數到十，再看一次。真的是黑的。你用手指頭碰了一下，它沒有掉。\n\n「月亮下河，」瑪莎在你背後小聲地唱，一邊織，一邊唱，「洗她的銀梳。蘆花點頭，替船引路。」\n\n你轉過頭去。\n\n她沒有發現。她只是照著平常那樣唱，唱到第三句，就停下來，把最後一針拉緊。\n\n「織好了。」她把襪子舉起來看看，「第十五雙。你怎麼這樣看我？」\n\n「妳剛才唱的，」你說，「是蘆花。」\n\n「是啊，」瑪莎說，「不然要唱什麼？」\n\n這時候，窗外亮了一下。\n\n碼頭上，芬恩的貨架點起了一盞小燈。",
+      "glossary": [
+        {
+          "word": "引路",
+          "meaning": "帶著別人走對的路"
+        }
+      ],
+      "next": "e01"
+    },
+    "e01": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "寫錯的時候，一下子就變淡了。現在怎麼只回來一點點？",
+      "en": "It went away so fast. Why does it come back so slowly?",
+      "listen": "slowly",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "你想了想。今天晚上，有十九個人說自己不知道，還有好多人說，那我們一起找。你在手札寫下日期，畫了一條短短的線，跟船牌上回來的那一筆一樣長。",
+      "en": "Tonight, nineteen people said, we do not know. You draw one short line in your notebook.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "expr": "gentle",
+      "text": "快去睡吧。免驚，明天碗還會在這裡。",
+      "en": "Go to bed. Do not be afraid. The bowl will be here tomorrow.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "branch",
+      "if": {
+        "flag": "chips-at-doors"
+      },
+      "then": "end1",
+      "else": "end2"
+    },
+    "end1": {
+      "type": "ending",
+      "endingId": "chips-at-doors",
+      "title": "每一家門口都掛著「還不知道」",
+      "entry": "今年圍爐，沒有人問第五個碗是誰的，大家都知道了。幼龍問渡口話是哪個渡口的話，沒有人答得出來。這一次我說，還不知道，先空著。十九個人各帶一片木片回家，掛在門口。半夜，船牌上淡掉的字回來了一筆，瑪莎又唱「蘆花」了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    },
+    "end2": {
+      "type": "ending",
+      "endingId": "chips-on-lamp",
+      "title": "十九片木片掛在第三根燈柱上",
+      "entry": "瑪莎每年都要跟人說，靠門的碗是誰的，說完湯都涼了。今年沒有人問，湯是熱的。渡口話是哪個渡口的話，十九個人都不知道，我們就寫在木片上，掛在給還沒到的人的那盞燈下。半夜，船牌上淡掉的字回來了一筆，跟睫毛一樣短。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}

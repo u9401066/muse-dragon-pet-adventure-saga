@@ -7,6 +7,7 @@ import m3FourSmallThings from './m3-four-small-things.json';
 import m3FourthPost from './m3-fourth-post.json';
 import m3GrowingGranary from './m3-growing-granary.json';
 import m3Line46 from './m3-line-46.json';
+import m3NewYearTable from './m3-new-year-table.json';
 import m3RiderNorth from './m3-rider-north.json';
 import m3SaidRiverMouth from './m3-said-river-mouth.json';
 import m3ShipThatWaits from './m3-ship-that-waits.json';
@@ -230,6 +231,7 @@ export const files: readonly unknown[] = [
   m3FourthPost,
   m3GrowingGranary,
   m3Line46,
+  m3NewYearTable,
   m3RiderNorth,
   m3SaidRiverMouth,
   m3ShipThatWaits,

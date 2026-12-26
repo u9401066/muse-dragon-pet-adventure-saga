@@ -389,6 +389,8 @@
 | `m3-thirty-seven-lamps--t02` | 章回頁 | 夜裡的棧橋，漢克把燈舉在胸前，蒂莉抬起一隻腳正要跨一大步，你也提著燈；遠處藍帆大船的船尾亮著一盞燈，圖莉站在小船上回頭看 | `hank`、`tilly`、`player`、`tully`、`dragon` |
 | `m3-said-river-mouth--t01` | 章回頁 | 傍晚的碼頭，主角抱著一塊小木牌往棧橋跑，褲子溼了一半；幼龍拍著小翅膀追在後面，小斗篷掛在晒魚架上飄；遠處貨船剛離開棧橋 | `player`、`dragon`、`martha`、`hank` |
 | `m3-said-river-mouth--t02` | 章回頁 | 棧橋上，瑪莎站在主角面前，一隻手放在他頭上；主角低著頭，抱著木牌；後面的人安靜地站著，貨船的船夫把竹篙插在水裡 | `player`、`martha`、`hank`、`tilly`、`sylvie`、船夫（路人） |
+| `m3-new-year-table--t01` | 章回頁 | 旅店裡擠滿人的長桌，瑪莎站著替靠門的空位盛湯，第五個碗冒著熱氣；希爾薇按住想偷吃的幼龍，芬恩坐在門邊，一隻腳踩在門檻上 | `martha`、`hank`、`arno`、`tilly`、`player`、`sylvie`、`dragon`、`finn` |
+| `m3-new-year-table--t02` | 章回頁 | 半夜的旅店，漢克靠牆打呼，蒂莉睡著了；主角提著燈站在門邊看一塊小木牌，瑪莎在爐邊織襪子，窗外遠處的貨架亮著一盞小燈 | `player`、`martha`、`hank`、`tilly` |
 
 ### 三年級寒假主線第二、三幕：15 張
 
