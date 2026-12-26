@@ -1112,20 +1112,25 @@ import portrait516 from '../../assets/portraits/yuna-determined.webp';
 import portrait517 from '../../assets/portraits/yuna-neutral.webp';
 import portrait518 from '../../assets/portraits/yuna-smile.webp';
 import backdrop0 from '../../assets/battle/chime-watch.webp';
-import backdrop1 from '../../assets/battle/crossroads-inn.webp';
-import backdrop2 from '../../assets/battle/east-bridge.webp';
-import backdrop3 from '../../assets/battle/east-post.webp';
-import backdrop4 from '../../assets/battle/goose-relay.webp';
-import backdrop5 from '../../assets/battle/millstone-dawn.webp';
-import backdrop6 from '../../assets/battle/open-road.webp';
-import backdrop7 from '../../assets/battle/sealed-library.webp';
-import backdrop8 from '../../assets/battle/silent-granary.webp';
-import backdrop9 from '../../assets/battle/three-lamps-harbor.webp';
-import backdrop10 from '../../assets/battle/thunder-cliff.webp';
-import backdrop11 from '../../assets/battle/tower-deep.webp';
-import backdrop12 from '../../assets/battle/tower-scales.webp';
-import backdrop13 from '../../assets/battle/turnback-reef.webp';
-import backdrop14 from '../../assets/battle/whisperwood.webp';
+import backdrop1 from '../../assets/battle/cloud-pasture.webp';
+import backdrop2 from '../../assets/battle/crossroads-inn.webp';
+import backdrop3 from '../../assets/battle/east-bridge.webp';
+import backdrop4 from '../../assets/battle/east-post.webp';
+import backdrop5 from '../../assets/battle/evening-bell.webp';
+import backdrop6 from '../../assets/battle/goose-relay.webp';
+import backdrop7 from '../../assets/battle/millstone-dawn.webp';
+import backdrop8 from '../../assets/battle/old-ferry.webp';
+import backdrop9 from '../../assets/battle/open-road.webp';
+import backdrop10 from '../../assets/battle/parchment-mill.webp';
+import backdrop11 from '../../assets/battle/sealed-library.webp';
+import backdrop12 from '../../assets/battle/seven-wells.webp';
+import backdrop13 from '../../assets/battle/silent-granary.webp';
+import backdrop14 from '../../assets/battle/three-lamps-harbor.webp';
+import backdrop15 from '../../assets/battle/thunder-cliff.webp';
+import backdrop16 from '../../assets/battle/tower-deep.webp';
+import backdrop17 from '../../assets/battle/tower-scales.webp';
+import backdrop18 from '../../assets/battle/turnback-reef.webp';
+import backdrop19 from '../../assets/battle/whisperwood.webp';
 import scene0 from '../../assets/scenes/ch-g0-last-line--a08.webp';
 import scene1 from '../../assets/scenes/ch-g0-last-line--b01.webp';
 import scene2 from '../../assets/scenes/ch-g0-last-line--b03.webp';
@@ -3641,20 +3646,25 @@ export const PORTRAIT: Readonly<Record<string, string>> = {
 };
 export const BACKDROP: Readonly<Record<string, string>> = {
   'chime-watch': backdrop0,
-  'crossroads-inn': backdrop1,
-  'east-bridge': backdrop2,
-  'east-post': backdrop3,
-  'goose-relay': backdrop4,
-  'millstone-dawn': backdrop5,
-  'open-road': backdrop6,
-  'sealed-library': backdrop7,
-  'silent-granary': backdrop8,
-  'three-lamps-harbor': backdrop9,
-  'thunder-cliff': backdrop10,
-  'tower-deep': backdrop11,
-  'tower-scales': backdrop12,
-  'turnback-reef': backdrop13,
-  'whisperwood': backdrop14,
+  'cloud-pasture': backdrop1,
+  'crossroads-inn': backdrop2,
+  'east-bridge': backdrop3,
+  'east-post': backdrop4,
+  'evening-bell': backdrop5,
+  'goose-relay': backdrop6,
+  'millstone-dawn': backdrop7,
+  'old-ferry': backdrop8,
+  'open-road': backdrop9,
+  'parchment-mill': backdrop10,
+  'sealed-library': backdrop11,
+  'seven-wells': backdrop12,
+  'silent-granary': backdrop13,
+  'three-lamps-harbor': backdrop14,
+  'thunder-cliff': backdrop15,
+  'tower-deep': backdrop16,
+  'tower-scales': backdrop17,
+  'turnback-reef': backdrop18,
+  'whisperwood': backdrop19,
 };
 export const SCENE: Readonly<Record<string, string>> = {
   'ch-g0-last-line--a08': scene0,

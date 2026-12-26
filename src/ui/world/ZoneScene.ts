@@ -15,6 +15,7 @@ import { borrowedScale, stepPin } from '../../../assets/map/verge/sizing.ts';
 import { SIGHT } from '../../engine/chart.ts';
 import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
 import { foes } from '../content.ts';
+import { foeSkin } from '../battle-art.ts';
 import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
 import { isTooHard } from '../../engine/foe.ts';
 import { Halo } from './halo.ts';
@@ -268,7 +269,7 @@ export class ZoneScene extends Phaser.Scene {
     const was = /^(.+)-(?:blank|restored)$/.exec(o.sprite), foe = was && foes.find((f) => f.id === was[1]);
     if (foe && !this.textures.exists(detailOf(o, this.d.completed) ?? '')) {
       const img = this.stand(o.sprite, x, y - 3, 0.13, 0.95, 0);
-      void foeOnMap(this.textures, foe.id, o.sprite.endsWith('blank') ? 'blank' : 'restored').then((key) => { if (key && img.active) img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(o.height ?? foe.height)); });
+      void foeOnMap(this.textures, foeSkin(foe.id, this.d.zone.id), o.sprite.endsWith('blank') ? 'blank' : 'restored').then((key) => { if (key && img.active) img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(o.height ?? foe.height)); });
       return;
     }
     const facade = !this.d.room && o.kind === 'building' && towns[this.map.id]?.houses[o.id];
@@ -504,7 +505,7 @@ export class ZoneScene extends Phaser.Scene {
   /** 墨線圖先頂著，正式圖縮好就換上；名牌跟著身高移動 */
   private dressFoe(a: Actor, foe: Foe, pose: 'blank' | 'restored', always = false): void {
     const { img } = a;
-    void foeOnMap(this.textures, foe.id, pose).then((key) => {
+    void foeOnMap(this.textures, foeSkin(foe.id, this.d.zone.id), pose).then((key) => {
       if (!key || !img.active || (!always && this.d.calmed.includes(a.o.id) !== (pose === 'restored'))) return;
       const tall = a.o.height ?? foe.height;
       img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(tall));
