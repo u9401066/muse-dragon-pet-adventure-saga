@@ -256,7 +256,7 @@
     },
     "c04": {
       "type": "narration",
-      "text": "瑪莎望著東邊，過了好一會兒，才把布包放下來。她決定先做一塊路牌。她說一句，你用炭筆寫一句，賣貨的芬恩再照著刻：「往東，有蘆花的渡口。海在右手邊。」渡口的名字先空著。",
+      "text": "「好，那我先不走。」瑪莎放下布包，「可是要先立一塊路牌，珂拉才不會走錯。」她說一句，你用炭筆寫一句，賣貨的芬恩再照著刻：「往東，有蘆花的渡口。海在右手邊。」渡口的名字先空著。",
       "en": "Martha puts down her bag. You write on the sign. Finn cuts the words. Go east. Keep the sea on your right.",
       "listen": "sign",
       "next": "c05"
