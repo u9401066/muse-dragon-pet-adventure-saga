@@ -391,15 +391,15 @@
     },
     "n14": {
       "type": "narration",
-      "text": "你就叫了，沒有特別大聲，跟平常叫牠吃飯一樣。牠的兩隻耳朵一起豎起來，尾巴在外面敲到塔牆，咚的一聲。",
-      "en": "So you call it, not loudly, just the way you do when dinner is ready. Both its ears go up. Outside, its tail hits the wall of the tower. Bump!",
+      "text": "你就叫了，沒有特別大聲，跟平常叫牠吃飯一樣。牠急著要過來，往窗戶裡又擠進一截，腳在外面滑了一下，咚的一聲，鼻子撞在你的膝蓋上。",
+      "en": "So you call it, not loudly, just the way you do when dinner is ready. It wants to come to you, and it pushes farther in. Outside, its foot slips. Bump! Its nose hits your knee.",
       "next": "n15"
     },
     "n15": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你們看，是這一個。我剛從蛋裡出來那天，躲在椅子後面，誰也找不到我。他一叫，我就跑出來了，還跌了一跤。",
-      "en": "See? It is that one. On the day I came out of the egg, I was behind a big chair, and nobody could find me. Then I was called, and I ran. I fell over, too.",
+      "text": "你們看，是這一個。我剛從蛋裡出來那天，躲在椅子後面，誰也找不到我。他一叫，我就跑出來了，也是這樣跌了一跤。",
+      "en": "See? It is that one. On the day I came out of the egg, I was behind a big chair, and nobody could find me. Then I was called, and I ran. I fell over that day, too.",
       "next": "n16"
     },
     "n16": {
@@ -407,6 +407,20 @@
       "speaker": "dragon",
       "text": "別的名字我也喜歡，他們可以一直叫。可是要寫下來的話，請寫這一個。我叫{dragon}。",
       "en": "I like the other names, too, and people can keep them. But if you write it down, write this one. My name is {dragon}.",
+      "next": "n16b"
+    },
+    "n16b": {
+      "type": "narration",
+      "text": "牠一說完，脖子上亮了起來。幾道細細的紋路從鱗片底下浮出來，等了一會兒也沒有不見。諾拉湊過去看。鱗片還是原來的顏色，那幾道紋路是從前沒有的。",
+      "en": "Its neck begins to shine. Thin lines come up from under the scales, and they do not go away. Nora takes a close look. The scales are the same color as before. The lines are new.",
+      "show": "dragon",
+      "next": "n16c"
+    },
+    "n16c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "有一點癢。",
+      "en": "It tickles a little.",
       "next": "n17"
     },
     "n17": {
@@ -440,7 +454,7 @@
     },
     "b01": {
       "type": "narration",
-      "text": "風從每一條縫鑽進來，書頁一直掀，嘩、嘩、嘩。桌子旁邊站了一圈人，沒有人叫他們來，他們自己就站在那裡了。小龍的下巴還放在東邊的窗臺上，沒有縮回去。",
+      "text": "風從每一條縫鑽進來，書頁一直掀，嘩、嘩、嘩。桌子旁邊站了一圈人，沒有人叫他們來，他們自己就站在那裡了。小龍的頭還伸在東邊的窗戶裡，沒有縮回去。",
       "en": "The wind comes in everywhere, and the pages keep turning. There is a circle of people around the table. The dragon has put its head through the window.",
       "next": "b02"
     },

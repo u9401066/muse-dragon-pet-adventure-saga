@@ -133,6 +133,7 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     type: z.literal('narration'),
     scene: z.string().optional(),
     text: z.string().min(1),
+    /** 文字上面放冒險的龍現在的樣子，帶著認名的紋路（src/ui/DragonFigure.tsx） */ show: z.literal('dragon').optional(),
     ...voiced, ...marked,
     next: z.string().min(1),
   }),

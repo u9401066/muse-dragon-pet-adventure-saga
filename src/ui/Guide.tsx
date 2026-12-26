@@ -7,11 +7,13 @@ import { forged, perksOf } from '../engine/gear.ts';
 import { STAGE_NAME } from '../engine/growth.ts';
 import { type Progress, type Stat, statsOf } from '../engine/stats.ts';
 import { objectsOf } from '../engine/map.ts';
+import { crestOf } from '../engine/crest.ts';
 import { ownName, UNNAMED } from '../engine/names.ts';
 import type { SaveData } from '../save/types.ts';
 import { PEOPLE, portraitOf } from './art.ts';
 import { NameLine } from './Coda.tsx';
 import { DeskContext } from './desk.ts';
+import { DragonFigure } from './DragonFigure.tsx';
 import { Face } from './Face.tsx';
 import { homeZone, itemById, sets, zones } from './content.ts';
 import { her, memory, veil } from './knight.ts';
@@ -37,8 +39,8 @@ export function Companions({ save }: { save: SaveData }) {
   const { progress, dragon, sylvie } = save, p = perksOf(save.equipment, (id) => forged(itemById(id), progress.tempered), progress.lifted, sets, sylvie), s = statsOf(save, p);
   const powers = ([['劍技', p.slash, percent], ['龍息', p.breath, percent], ['受到的傷害', p.guard, (n: number) => percent(-n)], ['作答時間', p.time, percent], ['走路速度', p.pace, percent], ['探路範圍', p.sight, percent], ['額外星莓', p.berry, String], ['開場星星', p.stars, String], ['每場可劃掉選項', p.hint, (n: number) => `${n} 次`]] as const).filter(([, n]) => n !== 0);
   const met = zones.filter((z) => progress.story[z.story]).map((z) => ({ z, who: [...new Set(objectsOf(z).filter((o) => o.kind === 'npc' && o.name !== '希爾薇').map((o) => o.name))] })).filter((m) => m.who.length > 0);
-  const alone = aloneIn(save), arts = skillsOf(save, 'dragon').map((x) => x.id);
-  const card = (code: string, name: string, lines: ReactNode) => { const art = portraitOf(code); return <article className="mate">{art && <img src={art} alt="" />}<div><p><b>{name}</b></p>{lines}</div></article>; };
+  const crest = crestOf(save), alone = aloneIn(save), arts = skillsOf(save, 'dragon').map((x) => x.id);
+  const card = (code: string, name: string, lines: ReactNode, face?: ReactNode) => { const art = portraitOf(code); return <article className="mate">{face || (art && <img src={art} alt="" />)}<div><p><b>{name}</b></p>{lines}</div></article>; };
   return <>
     {card('sylvie', her(), absent('sylvie', save.progress) ? <p className="soft">{memory.gone ? '門關得好好的。' : '不在身邊。她的劍和裝備都帶走了。'}</p> : <><p>騎士　{sylvie.level} 級</p><Gauge label="經驗" have={s.sylvie.have} want={s.sylvie.want} /><p className="soft">找回名字、走完故事，就會升級。</p></>)}
     <ul className="powers">
@@ -46,7 +48,7 @@ export function Companions({ save }: { save: SaveData }) {
       {([[1, '簡單'], [2, '普通'], [3, '困難']] as const).map(([d, name]) => <Row key={d} name={`劍技・答對${name}的題`} stat={s.slash[d]} />)}
     </ul>
     <p className="soft">連續答對，每題再加 5%，最多加到 50%。答得快也會加。劍技列出第一擊，零頭留到下一擊結算。</p>
-    {!alone && card('dragon', dragon.name || '幼龍', <><p>{STAGE_NAME[dragon.stage]}　{s.dragon.level} 級</p><Gauge label="經驗" have={s.dragon.have} want={s.dragon.want} /><p className="soft">在冒險中答對題目、完成任務，牠就會得到經驗。</p></>)}
+    {!alone && card('dragon', dragon.name || '幼龍', <><p>{STAGE_NAME[dragon.stage]}　{s.dragon.level} 級</p><Gauge label="經驗" have={s.dragon.have} want={s.dragon.want} /><p className="soft">在冒險中答對題目、完成任務，牠就會得到經驗。</p></>, crest !== 'none' && <DragonFigure stage={dragon.stage} look={dragon.look} crest={crest} />)}
     {!alone && <>
       <Rename dragon={dragon.name} />
       <div className="gauges">{([['飽食', 'hunger'], ['精神', 'energy'], ['心情', 'mood'], ['親密', 'bond']] as const).map(([name, k]) => <Gauge key={k} label={name} have={Math.round(dragon.needs[k])} want={100} />)}</div>

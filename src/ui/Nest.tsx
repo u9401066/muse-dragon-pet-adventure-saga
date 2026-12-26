@@ -9,10 +9,12 @@ import { deepEnough, formOf, formsOf, heartsFor } from '../engine/hearts.ts';
 import { AIR_AT, levelOf, nextStage, STAGE_NAME } from '../engine/growth.ts';
 import { berries, type GameAction, type Refusal, type Result } from '../save/actions.ts';
 import type { DragonNeeds, DragonStage, SaveData } from '../save/types.ts';
+import type { Crest } from '../engine/crest.ts';
 import { portraitOf } from './art.ts';
 import { LOOK } from './art-list.ts';
 import { ACTOR_ART, dragonActor } from './battle-art.ts';
 import { heartOf, itemById } from './content.ts';
+import { Lines } from './DragonFigure.tsx';
 import { Purse, Stone } from './Hearts.tsx';
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
 import { bornText } from './Lineage.tsx';
@@ -88,12 +90,13 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
   );
 }
 
-export function Evolve({ from, to, look, heart, onDone }: { from: DragonStage; to: DragonStage; look: string; heart: Breath; onDone: () => void }) {
+export function Evolve({ from, to, look, heart, crest, onDone }: { from: DragonStage; to: DragonStage; look: string; heart: Breath; /** 認名以後的紋路 */ crest: Crest; onDone: () => void }) {
   return (
     <section className="evolve">
-      <div className="shift"><NestDragon stage={from} className="old" fallback={dragonImage(from, 'excited')} alt="" /><NestDragon stage={to} look={look} className="new" fallback={dragonImage(to, 'neutral', look)} alt={STAGE_NAME[to]} /></div>
+      <div className="shift"><NestDragon stage={from} className="old" fallback={dragonImage(from, 'excited')} alt="" /><NestDragon stage={to} look={look} className="new" fallback={dragonImage(to, 'neutral', look)} alt={STAGE_NAME[to]} /><Lines stage={to} crest={crest} /></div>
       <h2>{STAGE_NAME[to]}</h2>
       <p>{heartOf(heart).swallow}</p>
+      {crest === 'full' && <p>牠脖子上的紋路一直往後長，連到了尾巴。</p>}
       {!memory.away && <p><b>希爾薇</b>「昨天過橋的時候，牠還要我抱著。」</p>}
       <button type="button" className="go" onClick={onDone}>走吧</button>
     </section>

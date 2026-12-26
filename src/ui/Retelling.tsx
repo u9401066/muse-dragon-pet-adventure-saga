@@ -7,6 +7,7 @@ import { foeById, nameOf, type Script } from './content.ts';
 import { Plate } from './Plate.tsx';
 import { named } from '../engine/names.ts';
 import { DeskContext } from './desk.ts';
+import { DragonNow } from './DragonFigure.tsx';
 import { Entry } from './Entry.tsx';
 import { Face } from './Face.tsx';
 
@@ -21,7 +22,7 @@ export const Mark = ({ of, prev }: { of: StoryNode; prev?: StoryNode | undefined
 export function Para({ story, id, node, prev, faces = false, children }: { story: Script; id: string; node: Flow; /** 前一格 */ prev?: StoryNode | undefined; /** 名字旁邊放小頭像 */ faces?: boolean; children?: ReactNode }) {
   const names = useContext(DeskContext), art = taleArt(story.id, id), who = node.type === 'line' && !(prev?.type === 'line' && prev.speaker === node.speaker) ? node.speaker : null, name = who && nameOf(who, story.cast);
   const mark = markOf(node);
-  return <><Mark of={node} prev={prev} />{art && <Plate src={art} />}
+  return <><Mark of={node} prev={prev} />{art && <Plate src={art} />}{node.type === 'narration' && node.show && <DragonNow />}
     {who && <p className="speaker">{faces && <Face code={faceOf(who, story.cast)} name={name!} expr={node.type === 'line' ? node.expr : undefined} />}<b>{name}</b></p>}
     <p className={`${node.type === 'line' ? 'says' : 'tells'}${mark ? ` ${mark}` : ''}`}>{children ?? named(node.text, names)}</p></>;
 }
