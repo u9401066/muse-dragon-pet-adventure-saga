@@ -252,8 +252,8 @@
     },
     "b10": {
       "type": "narration",
-      "text": "早三年？你算了一下。三年前你才上一年級，「燈語表」三個字，一個都還不會寫。",
-      "en": "Three years ago, you were in first grade.",
+      "text": "早三年？你算了一下。三年前你才剛進學徒庭，「燈語表」三個字，一個都還不會寫。",
+      "en": "Three years ago, you could not write yet.",
       "next": "b11"
     },
     "b11": {
