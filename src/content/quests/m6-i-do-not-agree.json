@@ -229,7 +229,7 @@
     },
     "a08b": {
       "type": "narration",
-      "text": "你想親眼看看。你在舊圖上打了格子，一格一根手指寬，再拿一塊大布，也打一樣多的格子，照著舊圖一格一格畫過去。愛爾莎說，格子畫多大都可以，只要每一格都放大一樣多。",
+      "text": "你想親眼看看。你在舊圖上打了格子，一格一根手指寬，再拿一塊大布，也打一樣多的格子，照著舊圖一格一格畫過去。愛爾莎說，格子畫多大都可以，只要每一格都畫得一樣大。",
       "en": "You wanted to see it with your own eyes. You drew squares on the old map and copied them, one by one, onto a big cloth.",
       "listen": "squares",
       "next": "a08c"
@@ -717,7 +717,7 @@
     },
     "d12": {
       "type": "narration",
-      "text": "羅德後來也把那張舊圖給了你，連同愛爾莎的九片，用布包好。愛爾莎沒有意見。她說這張圖有人撕過，有人藏過，現在該有人拿去走一走了，走壞了也沒有關係。",
+      "text": "羅德後來把那張舊圖也給了你，九片疊好，用布包起來。愛爾莎沒有意見。她說這張圖有人撕過，有人藏過，現在該有人拿去走一走了，走壞了也沒有關係。",
       "en": "Rhodes gave you the old map, too. Elsa was happy about that. \"Someone tore it, and someone hid it,\" she said. \"Now someone should walk with it.\"",
       "listen": "hid",
       "next": "d12a"

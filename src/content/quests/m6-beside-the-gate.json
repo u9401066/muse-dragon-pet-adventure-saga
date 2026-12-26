@@ -85,8 +85,7 @@
         "守門的人每天早上都要看一眼這塊碑，再開始站哨。碑擦得很乾淨，連背面都擦過。"
       ],
       "later": [
-        "「我在，人就在。」「人」字刻得很深，手指放進去，剛好摸到底。",
-        "碑的旁邊多了一張凳子。布蘭現在搬到屋簷裡面吃早餐，盾牌靠在牆上。"
+        "「我在，人就在。」「人」字刻得很深，手指放進去，剛好摸到底。"
       ]
     },
     {
@@ -684,7 +683,7 @@
     },
     "d01": {
       "type": "narration",
-      "text": "八月三十一日中午，廣場上站得滿滿的，連沒有屋頂的那座城堡，牆頭上都坐著人。有從三燈港坐船來的，有從礦場走來的，還有幾個，你在四個村子的門口見過。賽勒斯一個人走上塔門的臺階。",
+      "text": "八月三十一日中午，廣場上站得滿滿的，連那座沒有屋頂的城堡，牆頭上都坐著人。有的從三燈港坐船來，有的從礦場走來。希爾薇站在你後面，手搭著你的肩膀。賽勒斯一個人走上塔門的臺階。",
       "en": "On August 31st, at noon, the square was full. People had come from the sea, from the mines, and from the four villages. Cyrus walked up the steps alone.",
       "listen": "full",
       "next": "t02"
@@ -940,7 +939,7 @@
     },
     "e12d": {
       "type": "narration",
-      "text": "老太公看看你，說，連你也不知道啊。他有一點失望，又好像有一點放心。他把手上的饅頭分你一半，說那就一起不知道吧，站這麼久了，先吃。",
+      "text": "老太公看看你，說，連你也不知道啊。他有一點失望，又好像有一點放心。他把手上的麵包分你一半，說那就一起不知道吧，站這麼久了，先吃。",
       "en": "\"You don't know?\" said the old man. He looked sad, and then he looked a little happier. He gave you half his bread. \"Then we can both not know,\" he said. \"Eat first.\"",
       "listen": "bread",
       "next": "e13"
