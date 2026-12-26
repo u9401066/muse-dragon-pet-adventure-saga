@@ -31,7 +31,12 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
       continue;
     }
     if (t === '#' || t === 'T' || t === 'H') {
-      wash(x+31,y+20,86,45,snowy?'#27395a6b':'#1d291b70');
+      wash(x+31,y+20,86,45,snowy?'#27395a43':'#1d291b4c');
+      // 樹石之間露出矮蕨與岩層，地面遮色留薄，避免山腳形成整條暗帶。
+      if (r >= 0 && r < h && !road(at(c,r-1)) && at(c,r-1) !== '.' && (c*3+r*5)%7 < 4) {
+        const bed = snowy ? art.ledges?.at(-1) : edges[(c+r)%edges.length];
+        if (bed) stamp(bed,x-5,y+11,snowy ? 41 : 21+(r+c)%14,.94,!!((r+c)%2));
+      }
       continue;
     }
     if (t !== '.' && t !== '=') continue;
@@ -87,8 +92,12 @@ export function fringe(g: CanvasRenderingContext2D, zone: Zone, north: number, s
     wash(px,py,73,59,snowy?'#45547688':'#152c17cf');
     const stone = t==='#' && art.rock && rnd()<.46;
     const key = stone ? (art.ledges && rnd()<.75 ? pick(art.ledges) : art.rock!) : pick(art.trees);
-    const size=shoulder ? 42+rnd()*18 : near && !flank ? 49+rnd()*29 : 77+rnd()*61;
-    stamp(key,px,r<0?Math.min(py,0):py,size,.96,rnd()<.5);
+    // 高樹錯開，樹下穿插蕨類和矮石。維持原本抽樣順序，不挪動其他路肩植栽。
+    const size=shoulder ? 38+rnd()*14 : near && !flank ? 44+rnd()*25 : 67+rnd()*48;
+    const under = !stone && !shoulder && (Math.abs(c*31+r*13) % 7 < 2);
+    const low = snowy ? art.ledges?.[0] : edges[0];
+    const span = key === 'taiwania' && !flank ? size*.8 : size;
+    stamp(under && low ? low : key,px,r<0?Math.min(py,0):py,under && low ? (snowy ? 58 : 34) : span,.96,rnd()<.5);
     if (edges.length && rnd()<.51) stamp(pick(edges),px+17,py+3,20+rnd()*18,.94,rnd()<.5);
   }
   // 以連續的陰影收邊，不在四角疊上直角圖框。

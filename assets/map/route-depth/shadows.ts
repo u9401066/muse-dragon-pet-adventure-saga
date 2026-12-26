@@ -16,6 +16,14 @@ export function cast(light: Light, kind: Kind) {
     opacity: (1 - light.night) * (kind === 'team' || kind === 'folk' ? .37 : kind === 'tree' ? .21 : .25) };
 }
 
+/** 同行者換裝後改用 256 方格。動作裁去的上下留白不該跟著投影到地上。 */
+function anchor(body:Image) {
+  return body.texture.key.startsWith('party-') ? 226/256 : PERSON_FOOT;
+}
+export function sole(realHeight:number, top:number, foot:number) {
+  return realHeight*foot-top;
+}
+
 /** 從目前的步格、衣裝與樹冠取輪廓。投到地面，不在每一格讀回畫素。 */
 function imprint(slot: Slot, body: Image, bend: number, reach: number, team: boolean) {
   const f = body.frame, g = slot.ink.context;
@@ -25,7 +33,7 @@ function imprint(slot: Slot, body: Image, bend: number, reach: number, team: boo
   g.save();
   g.transform(scale * (body.flipX ? -1 : 1), 0, -scale * bend, -scale * reach, WIDTH / 2, 4);
   g.drawImage(f.source.image as CanvasImageSource, f.cutX, f.cutY, f.cutWidth, f.cutHeight,
-    -f.cutWidth / 2, -f.cutHeight * (team ? PERSON_FOOT : body.originY), f.cutWidth, f.cutHeight);
+    f.x-f.realWidth/2, -sole(f.realHeight,f.y,team ? anchor(body) : body.originY), f.cutWidth, f.cutHeight);
   g.restore();
   g.save();
   g.globalCompositeOperation = 'source-in';
@@ -36,7 +44,7 @@ function imprint(slot: Slot, body: Image, bend: number, reach: number, team: boo
   g.fillRect(0, 0, WIDTH, HEIGHT);
   g.restore();
   slot.ink.refresh();
-  slot.image.setScale(body.displayHeight / size);
+  slot.image.setScale(body.scaleY*f.cutHeight / size);
   slot.pose = f; slot.bend = bend; slot.flip = body.flipX;
 }
 
@@ -144,7 +152,7 @@ export class Shadows {
         imprint(slot, body, bend, reach, team);
         slot.owner = body;
       }
-      const foot = kind === 'team' ? body.y + (body.originY - PERSON_FOOT) * -body.displayHeight : body.y;
+      const foot = kind === 'team' ? body.y + (body.originY - anchor(body)) * -body.displayHeight : body.y;
       slot.image.setPosition(body.x + (.5 - body.originX) * body.displayWidth, foot)
         .setVisible(true).setAlpha(opacity * body.alpha * this.strength * (team ? 1 : this.budget.scenery));
     }
