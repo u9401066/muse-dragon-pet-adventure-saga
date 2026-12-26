@@ -4131,6 +4131,15 @@
 - 地圖：不用立牌，只在主線對話出現
 - 外觀：`a thin neat young medieval scribe of twenty-four, short combed light brown hair, iron-grey short jacket with ink-stained cuffs, hugging a flat wooden document box to his chest, one eye squinted`
 
+### 運木頭的車伕 `wood-driver`
+〈七井礦場〉。替礦場運坑木的人，只在〈舊梁站起來走掉了〉出場。四十五歲，男，1.68 公尺。
+- 臉與髮：圓臉，晒紅的鼻子，頭頂禿了一塊
+- 衣著：灰綠短外套，領子上夾著一張摺好的紙
+- 隨身物：趕馬的短鞭子，裝錢的布袋
+- 姿態與脾氣：老實，一直鞠躬，很怕別人以為是他弄丟的
+- 地圖：不用立牌，只在主線對話出現
+- 外觀：`a round-faced honest medieval timber carter of forty-five, sunburnt nose, balding crown, grey-green short jacket with a folded paper pinned to the collar, clutching a small cloth money bag`
+
 ### 拉斯 `las`
 〈晚鐘號〉。燈船廚子。從海裡被救上來的人（Q4-3）。六十五歲，男，1.74 公尺。
 - 臉與髮：灰白的短鬍子，右邊眉毛有一道白疤，手很大
