@@ -1,0 +1,580 @@
+{
+  "chapterId": "ch-g5-empty-chair",
+  "title": "司庫的空椅子",
+  "curriculum": ["數 N-5-10", "數 N-5-1", "社 Aa-III-2", "社 Bc-III-2", "社 Db-III-1", "綜 Ac-III-1", "國 Ba-III-1"],
+  "status": "published",
+  "gradeBand": [
+    5,
+    6
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "startNode": "a01",
+  "cast": {
+    "joanna": "喬安",
+    "mori": "莫里"
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "衡塔是一座灰色的方塔，腳下圍著一個小鎮，叫北倉鎮。塔門開著，門邊的木架上掛著一排鐵牌，風一吹就叮叮噹噹響。",
+      "en": "The Grain Tower is a square gray tower. A small town stands at its feet. By the door, iron tags ring in the wind.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "是鐵牌！跟礦場的一樣！我也有一塊，你們看，零號！",
+      "en": "Iron tags! The same as at the mine! I have one too. Look, number zero!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "牠脖子上掛著一片鍋蓋，中間刻了一個大大的「零」。那是礦場的老歐格替牠刻的，牠連睡覺都不肯拿下來。",
+      "en": "A pot lid hangs on its neck, with a big zero on it. Old Ogg at the mine made it. The dragon even sleeps with it.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "礦場發的牌子，就是從這裡送過去的。你還在想那件事嗎？",
+      "en": "The tags at the mine came from here. Are you still thinking about it?",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "井邊沒有秤了",
+      "text": "你還在想。這三個星期，你都在想。\n\n去年你在七井礦場當著大家的面說，每一戶領的麥子都被多收了一勺。葛蘭大人三天就把那一勺停掉了，可是大家再也不相信公家的秤，下一次發糧，天沒亮就擠進去搶。有一家搬走三袋，米菈家只分到半袋。後來是你一家一家去敲門，請大家把麥子搬到井邊，你量我的，我量你的，量完按一個手印，隊伍才重新排好。\n\n你一直以為，大家現在還在井邊一起量。你在石磨鎮跟人說過這件事，在紙坊也說過，每次說到按手印那一段，你都會把兩隻手舉起來比給人家看。\n\n所以這次你先繞到礦場。你在路上想好了，要站在隊伍最後面看，不要讓人認出來，免得大家又要謝你。\n\n發糧那天早上，沒有人擠。每一戶手裡拿著一塊鐵牌，照號碼站好，書吏喊一個號碼，發一袋，喊下一個號碼，再發一袋。太陽還沒晒到井邊，全部的人都領完了。\n\n井邊空空的，那把大家共用的秤不見了。\n\n你在井邊的石頭上找了一下。去年大家用煤灰按的手印還在，一個疊一個，雨水沖過，剩下淡淡的灰色。最底下那個小的，是米菈的。\n\n「秤收進倉庫了。」礦工頭子達克從後面走過來。他肩膀寬，講話聲音像敲鐵。他一眼就認出你，用力拍你的背，差點把你拍進井裡。「以前量一次要一整天，大家手都凍僵了。現在發牌子，一個早上就好。這樣快多了，交給衡塔就好。」\n\n「可是，數目對不對，誰來看？」你問。\n\n「衡塔會看啊。」達克說。他說得很自然，好像你問的是太陽從哪邊出來。「我自己拿去秤過兩次，一兩都沒有少。大人停掉那一勺，是你的功勞，後面的事就讓他去管。我們挖鐵的，手一痠，字都寫不好，哪有力氣每個月量？」\n\n你看看隊伍。老人家不用再半夜起來排隊，手抱嬰兒的媽媽也領得到，沒有人推，沒有人罵。你找不到可以說的話。\n\n木牌就釘在倉庫門上。希爾薇念給小龍聽：\n\n「一戶一牌，照號碼領。沒有牌子，不發。遺失請等下月補發。數目由衡塔計算，現場不另外秤。」\n\n「那我也要一塊。」小龍說。\n\n老礦工歐格笑得咳嗽。他找來一片壞掉的鍋蓋，用釘子一下一下敲，敲了半天，敲出一個「零」。他說：「拿著。你排在一號前面。」\n\n全部的人都在笑，只有一個小孩沒有笑。他站在書吏的桌子旁邊，袋子是空的。他把牌子弄丟了，找了兩天沒找到，書吏叫他下個月再來。\n\n他看起來跟你出門那年差不多大。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "choice",
+      "prompt": "你看著那個空袋子。那時候，你怎麼做？",
+      "options": [
+        {
+          "text": "去找書吏，請他先把麥子發給孩子。",
+          "next": "a06a"
+        },
+        {
+          "text": "先把自己那一份糧食分給他。",
+          "next": "a06b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "g5-gave-half"
+            }
+          ]
+        }
+      ]
+    },
+    "a06a": {
+      "type": "narration",
+      "text": "書吏很客氣，請你坐下。他說上個月有人撿到別人的牌子，一個早上領了兩次，害最後一家沒有領到。沒有牌子，他分不出誰說真話。",
+      "en": "The clerk is polite. Last month, a man used two tags, and the last family got nothing. Without a tag, he cannot know who is telling the truth.",
+      "next": "a07"
+    },
+    "a06b": {
+      "type": "narration",
+      "text": "你把自己的麥子倒了一半給他。孩子說謝謝，又問你下個月還在不在。書吏在旁邊聽見了，嘆了一口氣，說他也想這樣做，可是他天天坐在這裡。",
+      "en": "You give the child half of your wheat. He asks, \"Will you be here next month?\" The clerk hears it and sighs. He is here every day.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "書吏說：「我也不喜歡叫孩子空手回去。你有更好的辦法嗎？有的話，我寫信告訴衡塔。」他真的拿起筆，等你說。你想了很久，說不出來。",
+      "en": "\"Do you have a better way?\" the clerk asks. \"I will write it to the tower.\" He really picks up his pen. You think for a long time, but you have nothing.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "他等了好久喔。筆上的墨水都乾了。",
+      "en": "He waited so long. The ink on his pen was dry.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "米菈家的門",
+      "text": "那天下午，你去敲米菈家的門。\n\n你在門外站了一下。爸爸說，到人家門口，先敲門。你沒有帶東西，也沒有想好要說什麼，就敲了。\n\n「食飽未？」\n\n米菈的媽媽開門第一句就問這個，跟她從前問你的一樣。她問完才看清楚是你，手停在門上，過了一會兒，把門拉得更開。\n\n屋子裡很整齊。桌上擺著兩個碗，牆角有兩張床，一張鋪著被子，另一張只有木板。米菈那支小秤掛在釘子上，秤盤裡放著一把梳子，看起來很久沒有拿來量麥子了。\n\n「米菈不在。」她說，「葛蘭大人寫信來，說山上的穀窖有一個廚子缺人手，問她願不願意去學煮湯，吃住都有。她去了。」\n\n「葛蘭大人怎麼會知道米菈？」\n\n「我也不知道。我們沒有跟誰說過家裡過不下去。」她從抽屜拿出那封信給你看。信很短，字很工整，紙上沾著灰，你用手指摸了一下，是爐子裡的灰。那封信是從山上寄來的，不是從衡塔。\n\n米菈的爸爸托本不識字，所以他用畫的回信。媽媽還留著他畫壞的那一張：左邊畫一個碗，碗上冒三條煙；右邊畫一塊石頭，石頭上面坐著一個小人，低著頭。托本站在門口，把帽子轉來轉去，解釋給你聽。碗是說，她會好好學煮湯。石頭是說，她走了以後，他每天下工都坐在門口那塊石頭上。\n\n你把想了一年的話說出來。你說你應該先問過她們，你沒有問就在大家面前說了米菈的名字。\n\n米菈的媽媽沒有馬上回答。她替你倒了一杯熱水，坐下來，把圍裙上的麵粉拍掉。\n\n「你念的都對。」她說，「一勺就是一勺，我們家的秤也沒有錯。」\n\n你鬆了一口氣，可是她還沒有說完。\n\n「那天晚上，是我們家自己走回去的。」\n\n她說得很輕，沒有生氣。她說那天發完糧，天黑了，井邊站滿了人。她牽著米菈從中間走過去，沒有一個人說話。路上只要兩百步，她覺得走了很久。\n\n「你那天在做什麼？」她問。\n\n你想起來了。那天晚上你跟達克他們坐在火邊，每個人都在稱讚你。你沒有看見她們走過去。\n\n你走的時候，托本追出來，塞給你一雙小小的紅襪子。他說山上冷，請你帶給米菈。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "那雙紅襪子現在就在你的背包裡，跟給諾拉的信放在一起。你看著塔門口的鐵牌，忽然很想知道，寫下這些數目的人在想什麼。",
+      "en": "The small red socks are in your bag now, next to the letters for Nora. You look at the tags. What was Lord Glenn thinking?",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "門開著。我們進去問他。",
+      "en": "The door is open. Let's go in and ask him.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "塔裡沒有人攔你們。地板掃得很乾淨，墨水瓶照大小排好，窗臺上連一隻蒼蠅都沒有。只有正中間那張大椅子，椅面上的灰厚得可以寫字。",
+      "en": "Nobody stops you. The floor is clean, and the ink pots stand in a row. But the big chair in the middle is gray with dust.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我可以在上面寫字嗎？寫一個「零」就好。",
+      "en": "May I write on it? Just one zero?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "joanna",
+      "expr": "surprised",
+      "text": "不可以！啊，對不起，我太大聲了。那是葛蘭大人的椅子，請不要碰。",
+      "en": "No! Oh, I am sorry. That was too loud. It is Lord Glenn's chair. Please do not touch it.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "說話的是一位五十八歲的婦人，頭髮盤得很緊，袖子上套著黑布。她叫喬安，是衡塔的書吏。她手裡拿著抹布，正在擦一張已經很亮的桌子。",
+      "en": "The woman is fifty-eight. Her sleeves are covered with black cloth. She is Joanna, the tower's clerk. She is cleaning a very clean table.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "您每天擦桌子，怎麼不擦椅子呢？",
+      "en": "You clean the tables every day. Why not the chair?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "我沒有收到要擦椅子的指示。大人說桌子每天擦，沒有說椅子。我寫信問過，他回信只寫了下個月的數目。",
+      "en": "Nobody told me to. He said to clean the tables every day. I asked about the chair, but he only sent me numbers.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你請她帶你們去見葛蘭大人。她把抹布摺成四方形，摺了兩次。",
+      "en": "You ask to see Lord Glenn. Joanna folds her cloth into a small square. Then she folds it again.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "大人十六年沒有回來了。",
+      "en": "Lord Glenn has been away for sixteen years.",
+      "listen": "sixteen",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "她指給你看牆角的鉤子，上面掛著一個布袋。每十天，就有一個這樣的布袋從山上送下來，裡面裝著各鎮該發多少糧的單子。她照著發，十六年來一次也沒有錯。",
+      "en": "A cloth bag hangs on the wall. Every ten days, one comes from the mountain with numbers inside. Joanna follows them. They are never wrong.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "joanna",
+      "expr": "smile",
+      "text": "您看，這是這次的十日單。",
+      "en": "Look, this is the newest list.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "葛蘭的十日單",
+      "text": "十月上旬，每日發糧。\n\n石磨鎮，十四袋。磨坊開工，多二袋。\n七井礦場，九袋。礦工夜班，不可減。\n三燈港，十一袋。\n羊皮紙坊，四袋。\n岔路旅店，三袋。旅客少，照舊。\n北倉鎮，五袋。\n對門村，二袋。\n松林三戶，合一袋。最小的剛會走，勿漏。\n船廠，停發。先餵人，後造船。\n存糧，照數不動。\n\n夠。葛\n\n（背面，鉛筆字）\n十月一日收到，照發。喬。\n第五百八十四張。沒有少過。\n請問大人，椅子要不要擦？",
+      "glossary": [
+        {
+          "word": "上旬",
+          "meaning": "一個月的前十天"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read-g5-tenday-001",
+          "level": "retrieve",
+          "prompt": "十日單上，哪一個地方這次停發糧食？",
+          "choices": [
+            "岔路旅店，因為旅客變少了。",
+            "羊皮紙坊，因為麥子用完了。",
+            "船廠，因為糧食要先給人吃。",
+            "礦場，因為有人弄丟了鐵牌。"
+          ],
+          "answer": 2,
+          "explanation": "單子上寫著：「船廠，停發。先餵人，後造船。」岔路旅店雖然旅客少，還是照舊發三袋。"
+        },
+        {
+          "id": "read-g5-tenday-002",
+          "level": "infer",
+          "prompt": "從單子上，看得出葛蘭是怎樣的人？",
+          "choices": [
+            "他沒有露面，卻很清楚各地的情形。",
+            "他只管大的城鎮，不管小的地方。",
+            "他常常算錯，所以要請喬安重算。",
+            "他很久沒有收到各地寄來的消息。"
+          ],
+          "answer": 0,
+          "explanation": "他知道礦工上夜班，也知道松林最小的孩子剛會走。只有三戶人家的地方，他也寫了「勿漏」。"
+        },
+        {
+          "id": "read-g5-tenday-003",
+          "level": "interpret",
+          "prompt": "最後那個「夠」字，喬安要怎麼用？",
+          "choices": [
+            "她要再算一次，才知道夠不夠。",
+            "她要寫信去問各鎮，夠不夠吃。",
+            "她要把這個字貼在門口給人看。",
+            "她看到這個字，就放心照著發。"
+          ],
+          "answer": 3,
+          "explanation": "背面寫著「照發」。單子上只有結論，沒有寫是怎麼算的，喬安相信他，就照著做。"
+        }
+      ],
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "船廠停發？你還沒有問，外面就傳來驢子的叫聲，一個矮胖的人衝進來，帽子上都是灰。他是趕驢車送貨的莫里。",
+      "en": "No wheat for the shipyard? Before you can ask, a donkey cries outside. A short, round man runs in. It is Mori, who drives a donkey cart.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "mori",
+      "expr": "sad",
+      "text": "喬安姐，往港口的兩輛糧車不見了！……好消息是，驢子還在。",
+      "en": "Joanna, two wheat carts are gone! ... The good news is, we still have the donkeys.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "joanna",
+      "expr": "surprised",
+      "text": "不見了？是強盜嗎？",
+      "en": "Gone? Was it robbers?",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "mori",
+      "text": "車夫說，那些人很有禮貌，還幫他把帽子撿起來。他們開了一張收據，上面有潮塔的印。",
+      "en": "The driver says they were very polite. They even picked up his hat. And they gave him this.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "收據上寫著：「借用糧車兩輛、麥四十袋。工人已經三天沒有吃飽。船一定要造，請見諒。日後照數歸還。」底下蓋著一盞燈的印。",
+      "en": "The paper says: \"We are taking two carts and forty bags. Our workers are hungry. The ship must be built. We will pay it back.\" There is a small lamp on it.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "強盜會寫「請見諒」嗎？",
+      "en": "Do robbers say sorry?",
+      "listen": "robbers",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "今年年初，大人不肯給船廠糧食。他說麥子要留著，先餵人。船廠的人餓了，就自己來拿。……兩邊的信，我都念給車夫聽過。兩邊都有道理。",
+      "en": "Lord Glenn stopped the shipyard's wheat this year. Now the hungry workers take it themselves. I have read both letters. They both make sense.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "管糧食的塔不肯給糧，管大海的塔一定要造船。那艘船要做什麼用？喬安也不知道。",
+      "en": "One tower keeps the wheat. The other must build a ship. What is the ship for? Joanna does not know, either.",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "您有話要問大人，可以寫信，十天以後會有回信。可是他只回數目。石磨鎮有一位湯瑪師傅，寫了好幾封，我都送上山了。大人沒有回，也沒有退。",
+      "en": "You can write to him and wait ten days. But he only answers with numbers. A man called Thomas wrote many letters. None were answered.",
+      "listen": "letters",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "喬安去找紙的時候，莫里靠過來，聲音壓得很低。",
+      "en": "Joanna goes to find some paper. Mori comes closer and speaks in a low voice.",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "line",
+      "speaker": "mori",
+      "text": "要找大人，別在塔裡等。",
+      "en": "If you want to find him, do not wait in the tower.",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "line",
+      "speaker": "mori",
+      "text": "每天晚上，山上那座空穀窖，都有一點光。我什麼都沒說喔。",
+      "en": "Every night, there is one small light in the old granary on the mountain. But I said nothing.",
+      "listen": "granary",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "牆上掛著一百多把鑰匙，底下都有小牌子：石磨鎮、三燈港、對門村。最下面一排的角落，有一把特別小，牌子是白的，什麼字也沒有。",
+      "en": "There are more than a hundred keys on the wall. Each one has a name. But one small key has only a white tag.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "那一把，我也想不起來是哪裡的。只記得是河邊一個小地方，倉很小，四〇六年搬空了。",
+      "en": "I cannot remember that one. It was a small place by the river. They closed its granary in the year 406.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你問喬安，為什麼全國的鑰匙都掛在同一面牆上。你心裡想，管糧食的人把鑰匙都拿走，大家怎麼會答應？",
+      "en": "You ask why all the keys are here. How could one man take every key? Why did people let him?",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "您先不要急著生氣。大人十四歲的時候，也不喜歡只有一個人拿鑰匙。我把他說給我聽的事，說給您聽。您來當他爸爸。",
+      "en": "Do not be angry yet. When he was fourteen, he did not like it, either. I will tell you his story. You can be his father.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "說好一戶兩袋",
+      "text": "你現在是葛蘭的爸爸。\n\n這是四十年前的事。你在一個小鎮上替人記帳，你不高，也不壯，鎮上的人都說你寫的字比你的人好看。你有一個十四歲的兒子，今天他也跟來了，抱著一個空袋子站在你旁邊。\n\n從前收糧的人用大斗收進來，用小斗發出去，帳上寫的和袋子裡裝的總是差一截。大家氣得把他趕走了。今年收成不好，鎮上開會，說好不要請人管，大家自己分。倉裡有二十四袋麥子，十二戶人家，一戶兩袋，剛剛好。大家都是鄰居，不會有問題。\n\n「我來記。」你說。大家都說好。\n\n你站在倉門旁邊，把紙墊在膝蓋上，在最上面寫了一行：「一戶兩袋。」你寫得很慢，寫得很好看，還把紙舉起來給大家看。大家都點頭，有人說：「早就該這樣了。」\n\n這件事你有點得意。你們鎮上的人，為了誰家的雞跑到誰家的院子都可以吵三天，這一次開會卻只開了半個下午。輪流講話，舉手贊成，連最愛抱怨的麵包師傅也說：「這樣公平。」散會的時候，大家還一起唱了歌。\n\n你教過兒子一件事：沒有親手數過的東西，不要說出數目。所以天還沒亮，你們父子兩個先進去數了一遍。你數，他也數，兩個人數的都是二十四。\n\n「剛好。」葛蘭說。他很高興，把空袋子抖了抖，抖出一粒去年的麥子，放進口袋。\n\n門外的人愈來愈多。有人推著小車，有人揹著竹簍，都站得好好的，互相問候家裡的老人。沒有人想過要排號碼，也沒有人想過，萬一有人不照說好的做，要怎麼辦。你也沒有想到。你只準備了紙和筆。\n\n倉門一開，鐵匠先走進去。他是鎮上力氣最大的人，家裡有五個孩子。他左邊肩膀扛一袋，右邊肩膀扛一袋，走到門口又停下來，回頭看了看，用手臂再夾起一袋。\n\n「就多這一袋。」他對你說。他說得有點不好意思，可是腳步沒有停。\n\n後面的人都看著他，也看著你。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "你是葛蘭的爸爸，手裡只有一枝筆。你要怎麼做？",
+      "options": [
+        {
+          "text": "走過去攔他：「說好一戶兩袋的。」",
+          "next": "c06a"
+        },
+        {
+          "text": "照實寫下「鐵匠，三袋」，再念出來。",
+          "next": "c06b"
+        }
+      ]
+    },
+    "c06a": {
+      "type": "narration",
+      "text": "鐵匠低頭看你，沒有生氣。他說：「你家一個孩子，我家五個。你告訴我，哪一個不要吃？」你答不出來，他就從你旁邊走過去了。",
+      "en": "The smith is not angry. \"You have one child. I have five. Which one should not eat?\" You have no answer, and he walks past you.",
+      "next": "t04"
+    },
+    "c06b": {
+      "type": "narration",
+      "text": "你念得很大聲，每個人都聽見了。鐵匠的耳朵紅了，可是他沒有放下來。後面有人說：「他都拿三袋了，我們拿兩袋不是很吃虧嗎？」",
+      "en": "You read it loudly. The smith's ears turn red, but he keeps the bag. Someone behind him says, \"He took three. Why should we take two?\"",
+      "next": "t04"
+    },
+    "t04": {
+      "type": "tale",
+      "title": "最後半袋",
+      "text": "接著進去的是磨坊的兩兄弟，兩家都有壯丁。他們看見鐵匠搬三袋，也一家搬三袋。\n\n「就多這一袋。」哥哥說。\n\n「就多這一袋。」弟弟跟著說。他還停下來幫你看紙，指著他哥哥的名字說：「你寫得真好看。」\n\n後面又有三戶，也都多這一袋。你喊了好幾次「一戶兩袋」，喊到聲音啞了。有人回頭說：「我知道啊，可是大家都這樣，我不拿就沒有了。」說話的是早上帶頭唱歌的那個人。你一筆一筆記，沒有寫錯一個數目。寫到第六戶，你停下筆，把前面的加起來，手心開始冒汗。\n\n已經搬走十八袋。剩下六袋，還有六戶沒有領。\n\n排在後面的人也算出來了。沒有人再說兩袋，大家自己改成一戶一袋。門口擠成一團，有一個袋子被兩個人拉著，嘶的一聲扯破了，麥子灑在泥地上，被腳踩進去，最少有半袋。\n\n你蹲下去撿，撿起來的都是泥。葛蘭也蹲下來，把麥粒一顆一顆挑進口袋。\n\n你聽見有人罵了一句，另外一個人罵回去。麵包師傅的帽子掉了，沒有人幫他撿。早上一起唱歌的人，現在都不看彼此的臉，只看彼此手上有幾袋。\n\n等人散開，四戶領走了，倉門口剩下一位老奶奶。她走得慢，她一向走得慢。裡面只有一袋半。她拿了一袋，看看你，又看看你兒子手上的空袋子，把麥子往你這邊推。\n\n「您先。」你說，「您先拿回去。」\n\n她抱著那一袋走了，一邊走一邊說對不起。\n\n輪到你了。你走進倉裡，把破掉的那個袋子綁好，放進葛蘭的空袋子裡。袋子軟軟的，站不起來。\n\n你把紙拿出來，想再看一次是哪裡算錯了。十二戶，每一戶搬走幾袋，你都寫得清清楚楚。加起來二十三袋，再加上地上踩爛的和手裡這半袋，剛好二十四，一點也沒有錯。\n\n外面大家在講話，講得很高興，說自己分果然比較好，不用看人的臉色。沒有人是壞人，他們晚上還會送你家一碗湯。\n\n「爸爸。」葛蘭問，「早上明明剛剛好。袋子怎麼會不夠？」",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "你的紙上一筆一筆都記著。把領糧的事照先後排好，告訴葛蘭，袋子是怎麼不夠的。",
+      "items": [
+        "鐵匠搬三袋，說就多這一袋。",
+        "磨坊兄弟看見了，兩家都搬三袋。",
+        "又有三戶多拿，倉裡剩下六袋。",
+        "四戶改拿一袋，還扯破一個袋子。",
+        "老奶奶拿走一袋，只剩下半袋。"
+      ],
+      "hint": "第六戶領完，已經少了十八袋。破袋子是那以後的事。",
+      "explanation": "前六戶各拿三袋，一共十八袋。剩下六袋給六戶：四戶拿走四袋，灑掉半袋，老奶奶拿一袋，最後剩半袋。前面的人都只多拿一袋。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你排好了，念給葛蘭聽。他聽完沒有哭，問了一句：「那你數得那麼清楚，有什麼用？」你回答不出來，牽著他走回家。",
+      "en": "You read it all to your son. He does not cry. He only asks, \"You counted so well. Why did it not help?\" You have no answer.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "故事說完了。你又站在鑰匙牆前面，手裡什麼也沒有，肩膀卻還在痠。",
+      "en": "The story ends. You are back at the wall of keys. Your hands are empty, but your shoulders still hurt.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "那年冬天，他家三個人吃半袋，吃到開春。他媽媽的身體就是那時候壞掉的。大人說，前面的人都是好人，他每一個都叫得出名字。",
+      "en": "Three people lived on half a bag that winter. His mother was never well again. He says they were all good people. He still knows every name.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "……如果我在，我會站在門口噴火。可是鐵匠的小孩也要吃東西。好難喔。",
+      "en": "I would stand at the door and breathe fire. But the smith's children need to eat, too. This is hard.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "喬安點起燈，從桌子底下拖出一個箱子，裡面全是舊信。她年紀大了，晚上看小字很吃力，請你念給她聽。你一口答應。你打算從裡面找一封，證明葛蘭大人錯了。",
+      "en": "Joanna lights a lamp and pulls out a box of old letters. She asks you to read them to her. You say yes. You want to find one that proves Lord Glenn wrong.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "你慢慢找。我也找過。",
+      "en": "Take your time. I have looked, too.",
+      "next": "t05"
+    },
+    "t05": {
+      "type": "tale",
+      "title": "找了一個晚上",
+      "text": "第一疊信，是葛蘭二十歲以後寫的。\n\n他請石匠刻了一個石斗，扛在肩膀上，一個鎮一個鎮走，請大家把收糧和發糧都改用同一個斗。有人關門，有人放狗。信裡有他寫給媽媽的：「今天走到三燈港。漁夫說我的斗比他們的小，我請他們拿水來量，量了十次，量到大家衣服都溼了，他們才相信。」他走了十二年，走到全國都用一樣的斗。那時候的孩子都愛玩「扮葛蘭大人」，誰當他，誰就要扛一塊石頭走一條街。喬安小時候也扛過，她說她這邊的肩膀到現在還比較高。\n\n「你看，大家都用一樣的斗了，自己分就好了啊。」你說。\n\n「你念下一疊。」喬安說。\n\n下一疊是他當上司庫以後的。斗一樣了，麥子還是會少，有的給老鼠吃掉，有的在半路不見。他派人到各地去巡倉，過了一年才發現，巡倉的人和管倉的人是表兄弟。他又請每個鎮把自己的數目貼在門口，讓大家看，有七個鎮貼出來的數目跟去年一模一樣，連寫錯的字都一樣。\n\n其中有一個鎮的倉早就燒掉了，門口還是貼著「存糧一百二十袋」。\n\n「那就換掉那些人。」你說。\n\n「他換了三次。」喬安說。\n\n再下一疊，他把小地方的倉關掉，麥子併到大倉，鑰匙收到這面牆上。從那年起，全國只有衡塔可以說夠不夠。你心想，找到了，這就是他錯的地方。\n\n「那年還有隔年，連著兩年收成都不好。」喬安把燈挪近一點，「我老家在山腳下，每次歉收，天一亮就有人牽著孩子出門討飯，走到哪裡算哪裡。那兩年，衡塔的車每十天來一次，一袋也沒有少。我們村子第一次沒有人出門。」\n\n她說，從前衡塔收一百袋麥子，路上和倉裡要不見八袋；併倉以後，一百袋只少兩袋。「八袋變兩袋，你不要看數目小。」喬安說，「全國一年收幾萬袋，省下來的六袋，就是我們那幾個山腳下的村子。」\n\n她說，她爸爸那天坐在門檻上，看著車子卸貨，看了很久。他是種田的，常常掛在嘴上一句話：「一粒米，百粒汗。」他叫喬安收拾行李，去衡塔找事情做。「去幫那個人把數目寫清楚。」爸爸說。\n\n喬安就來了，一直做到今天。\n\n你把三疊信又翻了一遍。蠟燭燒過了爸爸畫的線，你換了一枝新的，再翻。外面的天慢慢變成灰色，希爾薇趴在桌上睡著了，小龍睡在箱子裡，頭上蓋著一張四〇九年的收據。\n\n你找了一個晚上，沒有找到一句話可以反駁她。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "天亮的時候，箱子空了。箱底黏著兩張紙，被水泡過，一張蓋在另一張上面。你把它們輕輕分開。",
+      "en": "By morning, the box is empty. Two old papers are stuck to the bottom. You pull them apart very gently.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "箱底的兩張紙",
+      "text": "第一張，來信。右上角寫著四〇六年春天。寄信的地方是白的，字已經不見了。\n\n「司庫大人：\n\n您說小地方的倉要併到大倉，我們明白您的意思。我們的倉很小，一年只裝六十袋，老鼠也不少，帳記得沒有您清楚。\n\n可是請讓我們自己留著。我們在河邊，晚上有船來，常常是半夜，有時候一艘，有時候三艘。船上的人是溼的，孩子冷得講不出話，要馬上煮東西給他們吃。\n\n倉就在碼頭旁邊，門沒有鎖，開門就有，不用等人算。\n\n我們不是信不過您。只是人餓的時候，三天很長。」\n\n第二張，回信的底稿。字很工整，跟十日單上的一樣。\n\n「來信收到。貴處的難處我知道了。倉還是要併，全國只能有一本帳，漏掉一處，就會處處都漏。\n\n我答應你們：任何時候，只要你們開口，三日內送到。\n\n葛」\n\n底稿的邊上，有人用小一點的字改了一次。本來寫「十日內」，劃掉，改成「五日內」，再劃掉，才改成「三日內」。",
+      "glossary": [
+        {
+          "word": "碼頭",
+          "meaning": "船停靠、上下貨的地方"
+        }
+      ],
+      "questions": [
+        {
+          "id": "read-g5-riverside-001",
+          "level": "retrieve",
+          "prompt": "河邊的人為什麼想留下自己的倉？",
+          "choices": [
+            "因為他們的麥子比別的地方多。",
+            "因為半夜有人上岸，要馬上煮東西吃。",
+            "因為他們記的帳比衡塔還要清楚。",
+            "因為他們的倉剛蓋好，沒有老鼠。"
+          ],
+          "answer": 1,
+          "explanation": "信上寫：「船上的人是溼的……要馬上煮東西給他們吃。」他們也承認倉很小、老鼠不少、帳記得沒那麼清楚。"
+        },
+        {
+          "id": "read-g5-riverside-002",
+          "level": "infer",
+          "prompt": "底稿改了三次數目，表示葛蘭在想什麼？",
+          "choices": [
+            "他記不清楚路上要走幾天。",
+            "他覺得這封信寫得不夠好看。",
+            "他想讓對方知道他非常忙。",
+            "他盡力想讓糧食早一點送到。"
+          ],
+          "answer": 3,
+          "explanation": "十日改成五日，五日改成三日，愈改愈快。他沒有答應留倉，可是把他能做到的都寫進去了。"
+        },
+        {
+          "id": "read-g5-riverside-003",
+          "level": "evaluate",
+          "prompt": "「人餓的時候，三天很長。」這句話是在提醒什麼？",
+          "choices": [
+            "就算很快送到，中間也有人在挨餓。",
+            "送糧的車走得太慢，應該換好馬。",
+            "半夜來的人太多，倉裡不夠他們吃。",
+            "三天的時間，夠他們再蓋一座倉。"
+          ],
+          "answer": 0,
+          "explanation": "倉在旁邊，開門就能煮；等衡塔送，最快也要三天。這三天，溼透的人和孩子都在等。"
+        }
+      ],
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那個地方叫什麼名字？",
+      "en": "What was the name of that place?",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你把紙拿到燈前面，翻過來，又翻回去。你看得見別人看不見的字，可是那一格真的是空的，連一點墨都沒有。喬安想把那把小鑰匙拿下來對一對，手伸到一半，忘了自己要拿什麼。",
+      "en": "You hold the paper near the lamp. You can read words that others cannot. But this place is really empty. Joanna reaches for the small key, and then forgets why.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "後來呢？他有三天就送到嗎？",
+      "en": "And did the wheat arrive in three days?",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "每一次都有。四〇六年到四一二年，一共七次。……四一二年冬天以後，就沒有紀錄了。",
+      "en": "Yes, every time. Seven times, until 412. ... After that winter, there is nothing.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "又是那年冬天。你把背包裡第一張紙條拿出來，放在旁邊：「那年冬天的帳，不用再送來了。」字跡一樣工整。",
+      "en": "That winter again. You take out your first note and put it next to the letter. The writing is the same.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "這張是大人寫的。……您要是找得到他，請替我問一聲，那張椅子到底要不要擦。",
+      "en": "Yes, he wrote this. ... If you find him, please ask him one thing for me. Should I clean the chair or not?",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "branch",
+      "if": {
+        "flag": "g5-gave-half"
+      },
+      "then": "e02",
+      "else": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "no-answer",
+      "title": "想了一晚，還是答不出來",
+      "entry": "衡塔的椅子上都是灰，葛蘭大人十六年沒有回來了。他十四歲那年，大家說好自己分糧，最後他家只剩半袋。後來他把全國的鑰匙收到一面牆上，歉收兩年，沒有人出門討飯。書吏問我有沒有更好的辦法，我想了一個晚上，還是答不出來。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "gave-half",
+      "title": "把自己的糧分了一半出去",
+      "entry": "我把麥子分了一半給弄丟牌子的孩子，他問我下個月還在不在。衡塔的椅子上都是灰，葛蘭大人十六年沒有回來了。他把全國的鑰匙收到一面牆上，歉收兩年，沒有人出門討飯。我想了一個晚上，找不到話反駁他，也不知道下個月誰會分給那個孩子。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        }
+      ]
+    }
+  }
+}

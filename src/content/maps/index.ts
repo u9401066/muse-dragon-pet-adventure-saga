@@ -5,6 +5,7 @@ import eastBridge from './east-bridge.json';
 import eastPost from './east-post.json';
 import everlight from './everlight.json';
 import millstone from './millstone.json';
+import northStore from './north-store.json';
 import sealedLibrary from './sealed-library.json';
 import silentGranary from './silent-granary.json';
 import threeLampsHarbor from './three-lamps-harbor.json';
@@ -17,6 +18,7 @@ export const files: readonly unknown[] = [
   eastPost,
   everlight,
   millstone,
+  northStore,
   sealedLibrary,
   silentGranary,
   threeLampsHarbor,

@@ -207,7 +207,7 @@ test('同一個地方最多四條支線、一人一件事；出現過的不會�
 
 describe('smoke：任務指引', () => {
   const route = (grade: number) => [...zones].sort((a, b) => Number(!!b.home) - Number(!!a.home) || Math.abs(a.grade - grade) - Math.abs(b.grade - grade) || ['first', 'winter', 'second', 'summer'].indexOf(a.term) - ['first', 'winter', 'second', 'summer'].indexOf(b.term) || (a.seq ?? 0) - (b.seq ?? 0));
-  for (const [grade, first, last] of [[3, 'millstone', 'three-lamps-harbor'], [5, 'silent-granary', 'thunder-cliff']] as const)
+  for (const [grade, places, acts] of [[3, ['millstone', 'three-lamps-harbor'], 10], [5, ['north-store', 'silent-granary', 'thunder-cliff'], 11]] as const)
     test(`${grade} 年級：每走完一幕都知道下一站，寒假走完就是第一部結尾`, () => {
       const p = defaultSave('測', grade).progress, stops: string[] = [];
       for (let i = 0; i < 40 && !partsDone(route(grade), quests, p, grade).length; i++) {
@@ -216,8 +216,8 @@ describe('smoke：任務指引', () => {
         stops.push(z.id);
         p.story[p.story[z.story]?.ending ? actOf(quests, z.id, p)!.questId : z.story] = { beat: 9, at: null, ending: 'x', turns: [] };
       }
-      expect([...new Set(stops)]).toEqual(['everlight', first, last]);
-      expect(stops.length).toBe(1 + 5 + 5);
+      expect([...new Set(stops)]).toEqual(['everlight', ...places]);
+      expect(stops.length).toBe(1 + acts);
     });
   test('春天的地方，第一部走完才進得去；已經走過的存檔照常', () => {
     const inn = zones.find((z) => z.id === 'crossroads-inn')!, p = defaultSave().progress;
