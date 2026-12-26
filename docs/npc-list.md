@@ -5025,7 +5025,7 @@
 - 外觀：`a small thin medieval bell keeper man of seventy, sun-browned wrinkled face, very large ears, short white hair, faded orange-brown padded vest, patched wool trousers, a polishing cloth on his belt, hugging a big bronze bell in both arms, gentle teasing smile`
 
 ### 朵絲 `doss`
-〈東邊起風了〉提到，〈康拉把路標插回去〉起。過了梨坡關往西的村子裡，獨居的老奶奶，八十八歲，女，1.48 公尺。羅德每年巡路都替她提水，兩個人每次都像剛認識。
+〈東邊起風了〉提到，〈康拉把路標插回去〉起。過了梨坡關往西的村子裡，獨居的老阿嬤，八十八歲，女，1.48 公尺。羅德每年巡路都替她提水，兩個人每次都像剛認識。
 - 臉與髮：小小的圓臉，皺紋很深，下巴有一顆痣，白髮編成兩條細辮子盤在頭上
 - 衣著：酒紅色厚披肩，灰羊毛長裙，手織的毛線襪，木底鞋
 - 隨身物：一根頂端磨得發亮的拐杖，點三下才走一步
