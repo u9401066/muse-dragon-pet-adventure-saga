@@ -10,6 +10,11 @@ import chG5LowTide from './ch-g5-low-tide.json';
 import chG5MissingWord from './ch-g5-missing-word.json';
 import chG5RiverMoved from './ch-g5-river-moved.json';
 import chG5SilentGranary from './ch-g5-silent-granary.json';
+import chG7BreadStillHot from './ch-g7-bread-still-hot.json';
+import chG7OurSideLatch from './ch-g7-our-side-latch.json';
+import chG7SixthChair from './ch-g7-sixth-chair.json';
+import chG7TwoSayTheSame from './ch-g7-two-say-the-same.json';
+import chG7WindFromEast from './ch-g7-wind-from-east.json';
 export const files: readonly unknown[] = [
   chG0LastLine,
   chG3EleventhChime,
@@ -22,4 +27,9 @@ export const files: readonly unknown[] = [
   chG5MissingWord,
   chG5RiverMoved,
   chG5SilentGranary,
+  chG7BreadStillHot,
+  chG7OurSideLatch,
+  chG7SixthChair,
+  chG7TwoSayTheSame,
+  chG7WindFromEast,
 ];

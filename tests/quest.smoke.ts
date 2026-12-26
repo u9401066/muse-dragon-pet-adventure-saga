@@ -225,7 +225,8 @@ describe('smoke：任務指引', () => {
     expect(closedTo(inn, { ...p, flags: ['part-one-read'] })).toBe(false);
     p.story[inn.story] = { beat: 1, at: null, ending: null, turns: [] };
     expect(closedTo(inn, p)).toBe(false);
-    for (const z of zones) expect(!!z.closed).toBe(z.term === 'second' || z.term === 'summer');
+    // 國一的地點不用告示：還沒走到以前，大地圖上連名字也不會有
+    for (const z of zones.filter((x) => x.grade < 7)) expect(!!z.closed).toBe(z.term === 'second' || z.term === 'summer');
   });
   test('東橋接在回頭礁後面、東境哨站接在風鈴哨塔後面，沒走過就先不開', () => {
     for (const [id, before] of [['east-bridge', 'm5-how-long-dark'], ['east-post', 'm3-walking-griffin']] as const) {
