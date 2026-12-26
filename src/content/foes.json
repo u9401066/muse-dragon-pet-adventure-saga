@@ -663,7 +663,7 @@
     {
       "id": "pass-latch",
       "name": "不肯鬆手的門閂",
-      "kind": "relic",
+      "kind": "wild",
       "level": 7,
       "hp": 150,
       "power": 20,
@@ -703,7 +703,7 @@
     {
       "id": "door-keeper",
       "name": "不知道自己守著誰的門",
-      "kind": "relic",
+      "kind": "sea",
       "level": 7,
       "hp": 155,
       "power": 19,

@@ -3,7 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import curriculum from '../data/curriculum.json';
 import { packsOf } from '../scripts/list-content.ts';
-import { questionSchema, type HeardLine, type Question } from '../src/content/schema.ts';
+import { questionSchema, silent, type HeardLine, type Question } from '../src/content/schema.ts';
 import { files } from '../src/content/heard/index.ts';
 import { alive, flaws, heardId, heardQuestion, heardRef, quotable, type HeardKind } from '../src/engine/heardgen.ts';
 import { foes, heardQuestions, lookup, practiceQuestions, questionsFor, recalled, scripts, toHear } from '../src/ui/content.ts';
@@ -11,13 +11,13 @@ import '../src/ui/packs-all.ts';
 
 const lists = files as unknown as { grade: number; lines: HeardLine[] }[], KINDS: HeardKind[] = [1, 2, 3, 4, 5];
 type Node = { type: string; en?: string; text?: string; speaker?: string };
-const GRADES = [3, 4, 5, 6];
-const nodes = new Map<string, Node>(), titles = new Map<string, string>(), story: Record<string, { ending: string | null }> = {}, english: string[] = [];
-for (const s of scripts as unknown as { chapterId?: string; questId?: string; taleId?: string; title: string; nodes: Record<string, Node> }[]) {
+const GRADES = [3, 4, 5, 6, 7];
+const nodes = new Map<string, Node>(), titles = new Map<string, string>(), story: Record<string, { ending: string | null }> = {}, english: string[] = [], quiet = new Set<string>();
+for (const s of scripts as unknown as { chapterId?: string; questId?: string; taleId?: string; title: string; hush?: boolean; nodes: Record<string, Node> }[]) {
   const id = (s.chapterId ?? s.questId ?? s.taleId)!;
   titles.set(id, s.title); story[id] = { ending: 'x' };
   if (Object.values(s.nodes).some((n) => n.en)) english.push(id);
-  for (const [n, node] of Object.entries(s.nodes)) nodes.set(`${id}/${n}`, node);
+  for (const [n, node] of Object.entries(s.nodes)) { nodes.set(`${id}/${n}`, node); if (silent(s.hush, node)) quiet.add(`${id}/${n}`); }
 }
 /** 劇本改過的句子會自己停用，不算錯；太多就該補新的 */
 const live = lists.map(({ grade, lines }) => ({ grade, lines: lines.filter((l) => alive(l, nodes.get(l.at)?.en)) }));
@@ -31,7 +31,7 @@ const asked = (grade: number, l: HeardLine, k: HeardKind): Question => { const n
 const every = live.flatMap(({ grade, lines }) => lines.flatMap((l) => KINDS.filter((k) => k !== 5 || l.o).map((k) => ({ grade, l, k, q: asked(grade, l, k) }))));
 
 describe('清單', () => {
-  test('三到六年級各至少兩百句，分散在四十份以上的劇本（不到四十份就每一份都有），沒有哪一份超過一成', () => {
+  test('三年級到國一各至少兩百句，分散在四十份以上的劇本（不到四十份就每一份都有），沒有哪一份超過一成', () => {
     expect(lists.map((x) => x.grade).sort()).toEqual(GRADES);
     for (const { grade, lines } of live) {
       const from = lines.map((l) => l.at.split('/')[0]!), most = Math.max(...[...new Set(from)].map((id) => from.filter((x) => x === id).length));
@@ -49,6 +49,9 @@ describe('清單', () => {
     const bare = (s: string) => s.replace(/[「」『』]/g, '').replace(/^……/, '');
     expect(live.flatMap(({ lines }) => lines.filter((l) => !l.own && !bare(nodes.get(l.at)!.text!).includes(bare(l.zh).replace(/[。！？]$/, ''))).map((l) => `${l.at} ${l.zh}`))).toEqual([]);
   });
+  test('劇本裡不念出聲的句子不拿來考', () => {
+    expect(lists.flatMap(({ lines }) => lines.filter((l) => quiet.has(l.at)).map((l) => l.at))).toEqual([]);
+  });
   test('挑句條件擋得住太短、太長、兩句、陌生名字與引號', () => {
     expect(quotable('Where are my scissors?', '我的剪刀在哪裡？')).toBe(true);
     for (const en of ['Come on!', 'Look. It is a boat.', 'We sailed to Zanzibar today.', 'He said "stop" to me.', 'It was… very cold.', 'where is my hat?', 'I went to the shop and then to the sea and then back home again.']) expect([en, quotable(en, '這是一句話。')]).toEqual([en, false]);
@@ -63,7 +66,7 @@ describe('題目', () => {
       const c = q.choices!, right = c[q.answer as number]!, all = [q.prompt, ...c, q.explanation].join('\n');
       if (!questionSchema.safeParse(q).success) bad.push(`${q.id} 格式不合`);
       if (c.length !== 4 || new Set(c.map((x) => x.toLowerCase())).size !== 4) bad.push(`${q.id} 選項重複`);
-      if (BANNED.test(all.replaceAll(l.zh, ''))) bad.push(`${q.id} 用詞不對：${BANNED.exec(all)}`);
+      if (BANNED.test(all.replaceAll(l.zh, '').replaceAll(`〈${titles.get(l.at.split('/')[0]!)}〉`, ''))) bad.push(`${q.id} 用詞不對：${BANNED.exec(all)}`);
       if (/ {2}|。。|\.。/.test(all)) bad.push(`${q.id} 標點不對`);
       if (!q.explanation.includes(l.en)) bad.push(`${q.id} 解說沒有引用原句`);
       const fits = k === 1 ? c.filter((x) => q.prompt.split('\n').at(-1)!.replace('___', x) === l.en) : k === 3 || k === 5 ? c.filter((x) => x === l.en) : c.filter((x) => x === l.zh);
@@ -78,7 +81,7 @@ describe('題目', () => {
   });
   test('記在哪個單元、哪幾條課綱，都是課綱資料裡那個年級真的有的', () => {
     for (const { grade, lines } of live) {
-      const q = asked(grade, lines[0]!, 1), stage = grade <= 4 ? 'II' : 'III';
+      const q = asked(grade, lines[0]!, 1), stage = grade <= 4 ? 'II' : grade <= 6 ? 'III' : 'IV';
       const unit = curriculum.subjects.find((s) => s.id === 'english')!.units.find((u) => u.id === q.unitId);
       expect([grade, unit?.stage, (unit?.grades as number[] | undefined)?.includes(grade), q.curriculumCodes!.every((c) => c.includes(`-${stage}-`))]).toEqual([grade, stage, true, true]);
     }
@@ -96,7 +99,9 @@ describe('題目', () => {
 });
 
 describe('什麼時候出', () => {
-  const foe = (level: number) => foes.find((f) => f.level === level && questionsFor(f, {}).some((q) => q.id.startsWith('english')))!;
+  const speaks = (level: number) => foes.find((f) => f.level === level && questionsFor(f, {}).some((q) => q.id.startsWith('english')));
+  /** 國一還沒有出英語題的對手，先借六年級的，改成國一的程度 */
+  const foe = (level: number) => speaks(level) ?? { ...speaks(6)!, level };
   test('還沒讀過、讀到一半都不出；讀完一份就只出那一份', () => {
     for (const g of GRADES) {
       const id = live.find((x) => x.grade === g)!.lines[0]!.at.split('/')[0]!;
