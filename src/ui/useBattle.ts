@@ -82,7 +82,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
   const win = (f: Fight) => {
     for (const item of reservations.current) act({ type: 'use', item });
     clearTools();
-    return act(f.heart ? { type: 'layer', breath: f.heart.breath } : f.curse ? { type: 'lift', item: f.curse } : { type: 'win', foe: f.foe }).gains;
+    return act(f.heart ? { type: 'layer', breath: f.heart.breath } : f.curse ? { type: 'lift', item: f.curse } : { type: 'win', foe: f.foe, ...(f.tune?.part && { road: true }) }).gains;
   };
   const finish = (f: Fight, start: Start, won: boolean, back: number, missed: Question[]) => {
     world!.endBattle(); helper.current = null;
