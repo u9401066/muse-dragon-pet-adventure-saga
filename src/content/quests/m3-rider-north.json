@@ -453,7 +453,7 @@
     "b11": {
       "type": "line",
       "speaker": "messenger",
-      "text": "信使沒那麼容易把信弄丟。而且衡塔的規矩最嚴，每收到一封信，就會開一張回條，寫著「收到了」，再送回來給寄信的人。湯瑪師傅，您沒有拿到回條嗎？",
+      "text": "信使沒那麼容易把信弄丟。而且衡塔的規矩最嚴，每收到一封信，就會開一張回條，寫著「已收」，再送回來給寄信的人。湯瑪師傅，您沒有拿到回條嗎？",
       "en": "Lord Glenn has a rule. He gets a letter. Then he sends a note back. \"I have it.\" Did you not get a note?",
       "listen": "note",
       "next": "b12"
