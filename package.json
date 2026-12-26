@@ -37,7 +37,8 @@
     "progress": "bun run scripts/quest-progress.ts",
     "voice": "bun run scripts/list-voice.ts",
     "demo": "bun run scripts/build-demo.ts",
-    "web": "bun run scripts/build-demo.ts web"
+    "web": "bun run scripts/build-demo.ts web",
+    "publish-web": "bash scripts/publish-web.sh"
   },
   "simple-git-hooks": {
     "pre-commit": "bun run scripts/precommit-test.ts"

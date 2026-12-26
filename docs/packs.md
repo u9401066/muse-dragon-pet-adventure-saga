@@ -34,3 +34,5 @@
 ## 網站版（`bun run web`）
 
 `dist/web/` 和分包版一樣，但每張圖都是 repo 裡的原檔，不壓縮、不打包，各自下載。走進一個地區以後，`src/ui/ahead.ts` 會照 `packs/ahead.json` 在背景先抓那一區的頭像與插圖。給一般網站用；claude.ai 的試玩頁有 256 MB 與 512 檔的上限，放不下。
+
+**公開網址**：<https://u9401066.github.io/muse-dragon-pet-adventure-saga/>（GitHub Pages，2026-12-26 主人核准）。更新方法：main 提交乾淨後 `bun run web && bun run publish-web`，大約一分鐘後生效。整站上限 1 GB、每月流量約 100 GB。`gh-pages` 分支只由這支程式更新，不要手動改。存檔跟著網址走，和 claude.ai 試玩頁的進度不相通。
