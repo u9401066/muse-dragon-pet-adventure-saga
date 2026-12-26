@@ -296,8 +296,21 @@
     },
     "b03": {
       "type": "narration",
-      "text": "十月二日，正六。白一個晚上退了五步，露出一長條石板，連車輪壓過的凹痕都看得見。大家跑出來看，小龍在上面跳了十幾下。",
-      "en": "October second: plus six. The white has gone back, and you can see the old road. Everyone runs out to look. The dragon jumps on the stones.",
+      "text": "十月二日，正六。白一個晚上退了五步，露出一段石板，路邊有一張小板凳，凳子上放著一盞燈。燈是亮的。",
+      "en": "October second: plus six. The white has gone back five steps. There is an old road, a small bench, and a lamp on it. The lamp is still burning.",
+      "next": "b3a"
+    },
+    "b3a": {
+      "type": "line",
+      "speaker": "jacob",
+      "text": "那是賣梨的老奶奶點的！她在關門外面擺一個小攤子，天黑就點燈，讓晚回家的人看得見路。……她等一下就會來收。",
+      "en": "The old pear seller lit that! She had a little stand out here. Every night she lit a lamp for people who came home late.",
+      "next": "b3b"
+    },
+    "b3b": {
+      "type": "narration",
+      "text": "關門的那天夜裡，那盞燈就亮著。賽勒斯說過，那是他們看見的最後一樣東西。你看看燈座，十五年了，油只少了一點點。沒有人敢去動它。",
+      "en": "It was burning on the night they shut the gate. Fifteen years have passed, but only a little oil is gone. Nobody dares to touch it.",
       "next": "b04"
     },
     "b04": {
@@ -660,13 +673,13 @@
     "d03": {
       "type": "line",
       "speaker": "pia",
-      "text": "橋過去就是上坡！好陡，賣梨的車要兩個人推，一個在前面拉。推到坡頂，大家都會停下來喘氣，那裡有一塊石頭給人坐。",
-      "en": "After the bridge, the road goes up! The pear carts needed two people to push. At the top there was a stone where everybody sat down.",
+      "text": "橋過去就是一個好長的下坡！賣梨的車從底下上來，要兩個人推，一個人拉，推到一半一定要停下來喘氣，那裡有一塊石頭給人坐。",
+      "en": "After the bridge, the road goes down and down! The pear carts had to come up it, with two people pushing. Halfway, there was a stone to sit on.",
       "next": "d04"
     },
     "d04": {
       "type": "narration",
-      "text": "小坡上有石頭，石頭旁邊有一口淺井，井過去是一排竹籬笆。每個人都只說得出一小段，說完就看著下一個人，像在等人把球傳回來。",
+      "text": "坡中間有石頭，石頭再下去有一口淺井，井過去是一排竹籬笆。每個人都只說得出一小段，說完就看著下一個人，像在等人把球傳回來。",
       "en": "There was a stone on the hill, and a well, and then a fence. Everyone knows only one small piece, and then looks at the next person.",
       "next": "o1"
     },
@@ -676,13 +689,13 @@
       "items": [
         "出了大門直走，看見三棵柏樹",
         "在柏樹下等，讓橋上的人先過小橋",
-        "過了橋就是上坡，梨車要兩個人推",
-        "坡頂有一塊給人坐的石頭，喘口氣",
-        "石頭旁邊有淺井，沿著竹籬笆走",
+        "過了橋一路下坡，梨車上來要兩個人推",
+        "坡的一半，有一塊給人喘氣的石頭",
+        "坡底有一口淺井，沿著竹籬笆走",
         "籬笆到底，就是村口第一間屋子"
       ],
-      "hint": "雅各說，他每次都在樹下等橋上的人。石頭在坡頂。",
-      "explanation": "柏樹在橋的這一邊，橋過去才上坡，坡頂有石頭，石頭旁邊是井，沿著籬笆走到底就是村口。每一句只有一點點，可是上一句的尾巴，剛好碰到下一句的頭。",
+      "hint": "雅各說，他每次都在樹下等橋上的人。石頭在坡的一半。",
+      "explanation": "柏樹在橋的這一邊，橋過去是下坡，坡的一半有石頭，坡底是井，沿著籬笆走到底就是村口。每一句只有一點點，可是上一句的尾巴，剛好碰到下一句的頭。",
       "next": "d05"
     },
     "d05": {

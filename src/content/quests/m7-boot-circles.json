@@ -576,8 +576,8 @@
     "c12": {
       "type": "line",
       "speaker": "pia",
-      "text": "席格的靴子傳給他兒子了。諾爾那雙穿到開口笑，還捨不得丟。海柔拿來種花。……元帥，您坐一下好不好？我抬頭抬得脖子好酸。",
-      "en": "Sig gave his boots to his son. Noel still wears his. Hazel grows flowers in hers. Would you sit down, Marshal? My neck hurts.",
+      "text": "席格的傳給兒子了。海柔的拿來種花。諾爾出來的時候才七歲，他等了八年，腳才長到穿得下！……元帥，您坐一下好不好？我脖子好酸。",
+      "en": "Sig gave his boots to his son. Hazel grows flowers in hers. Noel was seven, and he waited eight years until his feet were big enough! Please sit down.",
       "next": "c13"
     },
     "c13": {
@@ -713,8 +713,8 @@
     },
     "d08": {
       "type": "narration",
-      "text": "「先關著，」你從木頭裡聽見羅德的聲音，比現在年輕十五歲，喘得很厲害，「天亮以後，我就來開。」",
-      "en": "Inside the wood you hear Rhodes, fifteen years younger and out of breath. \"Stay shut for now. When it's morning, I'll come and open you.\"",
+      "text": "你在木頭裡聽見羅德的聲音，比現在年輕十五歲，喘得很厲害。他把額頭靠在門閂上，低低地說：「先關著。天亮再開。」",
+      "en": "Inside the wood you hear Rhodes, fifteen years younger and out of breath. \"Stay shut for now,\" he says. \"Open when it is morning.\"",
       "next": "d09"
     },
     "d09": {

@@ -4545,7 +4545,7 @@
 - 外觀：`a lively medieval village woman of thirty-four, small round freckled face, thick chestnut braid with a stubborn cowlick, mustard yellow short jacket, dark green skirt with two mismatched knee patches, resoled old boots, holding a bundle of paper slips on a red string`
 
 ### 歐珀 `opal`
-〈兩個人說得一樣〉起。晚梨村賣梨的老奶奶，第一個從門裡走出來。她有三個孩子，老二諾爾 418 年由羅德帶出來。停在六十二歲，女，1.54 公尺。
+〈兩個人說得一樣〉起。晚梨村賣梨的老奶奶，第一個從門裡走出來。孫子諾爾（賽勒斯記的「賣梨的，第二個孩子」）418 年由羅德帶出來。停在六十二歲，女，1.54 公尺。
 - 臉與髮：圓臉，臉頰紅紅的，眼角都是笑紋，灰白頭髮包在梨花圖案的頭巾裡
 - 衣著：苔綠長裙，米色圍裙，圍裙口袋插一把小刀
 - 隨身物：左手拿小刀，右手一顆削到一半的梨，皮垂成一長條
@@ -4554,7 +4554,7 @@
 - 外觀：`a cheerful medieval pear seller, old woman of sixty-two, round rosy face, grey-white hair under a pear-blossom patterned headscarf, moss green long dress, cream apron, holding a small knife in her LEFT hand and a half-peeled pear with one long unbroken curl of peel in her right hand`
 
 ### 席格 `sig`、諾爾 `noel`、海柔 `hazel7`
-羅德元帥從白裡帶出來的前三個人（416、418、420 年）。席格五十四歲，修車輪的，紅鬍子；諾爾三十七歲，歐珀的老二，修屋頂的，有一點胖，靴子前面開口；海柔六十八歲，學堂煮飯的，走路拄枴杖。地圖不放立牌，只在〈小船名冊對上了門〉的小說頁和插圖出現。
+羅德元帥從白裡帶出來的前三個人（416、418、420 年）。席格五十四歲，修車輪的，紅鬍子；諾爾十九歲（415 年七歲，418 年出來），歐珀的孫子，修屋頂的，有一點胖，靴子等了八年才穿得下；海柔六十八歲，學堂煮飯的，走路拄枴杖。地圖不放立牌，只在〈小船名冊對上了門〉的小說頁和插圖出現。
 
 ### 雅各 `jacob`
 〈兩個人說得一樣〉起。晚梨村的老先生，賽勒斯那一夜叫出來的三十九個人之一。七十二歲，男，1.66 公尺。
