@@ -16,6 +16,8 @@
   {"id": "tr-carter-jo", "from": "stage:2", "kind": "npc", "sprite": "man", "name": "喬斯林", "at": [19, 32], "size": [1, 1], "talk": ["「我從石磨鎮來的！」他每遇到一個人，都要說一次，「前一陣子我忘了鎮的名字，人家問我，我只能指一指說，從那邊來的。」"], "art": null},
   {"id": "tr-square-bench", "from": "stage:3", "kind": "prop", "sprite": "detail-door-bench", "name": "廣場的長凳", "at": [20, 28], "size": [2, 1], "talk": ["從五個鎮來的人都坐在這裡休息，聊聊自己那邊發生了什麼事。長凳快要不夠坐了。"], "art": "evening-bench：靠牆的木長凳，上面放一個坐墊和一個喝到一半的木杯（2×1 格）"},
   {"id": "tr-academy-flags", "from": "stage:3", "kind": "prop", "sprite": "detail-air-rack", "name": "學徒庭的彩旗", "at": [10, 21], "size": [2, 1], "on": "school", "talk": ["旗子是學徒庭的孩子自己縫的，每一面都不一樣大。最歪的那一面是年紀最小的孩子縫的，老師把它掛在正中間。"], "art": "bunting：一條繩子拉著七、八面三角小布旗，緋紅、深藍、舊金相間，微微飄動（2×1 格）"},
-  {"id": "tr-herb-pots", "from": "stage:3", "kind": "prop", "sprite": "detail-window-pot", "name": "一路的花盆", "at": [20, 26], "size": [1, 1], "on": "herb-house", "talk": ["每一盆都插著小木片，寫著藥草的名字。茉莉以前忘了好多，現在她一盆一盆念過去，全部都念對了。"], "art": "flower-pots：兩個陶盆，一高一矮，開著小黃花（1×1 格）"}
+  {"id": "tr-herb-pots", "from": "stage:3", "kind": "prop", "sprite": "detail-window-pot", "name": "一路的花盆", "at": [20, 26], "size": [1, 1], "on": "herb-house", "talk": ["每一盆都插著小木片，寫著藥草的名字。茉莉以前忘了好多，現在她一盆一盆念過去，全部都念對了。"], "art": "flower-pots：兩個陶盆，一高一矮，開著小黃花（1×1 格）"},
+  {"id": "tr-bran-stools", "from": "done:m6-beside-the-gate", "kind": "prop", "sprite": "detail-door-bench", "name": "塔門旁的長凳", "at": [16, 10], "size": [2, 1], "talk": ["布蘭把凳子接長了，自己坐一頭，另一頭空著。他說，總有人走累了會過來坐。", "凳子底下有一個小盤子，放著半顆剝好的蛋，用葉子蓋著。"], "art": null},
+  {"id": "tr-lulu-spelling", "from": "done:m5-three-letters", "kind": "prop", "sprite": "trace-paper-pinned", "name": "露露的練習紙", "at": [2, 4], "size": [1, 1], "room": "my-kitchen", "on": "home-table", "talk": ["紙上寫了一整排「諾拉」，每一個拉都沒有嘴巴。最後一個寫得最大，旁邊畫了一條小龍。"], "art": null}
  ]
 }

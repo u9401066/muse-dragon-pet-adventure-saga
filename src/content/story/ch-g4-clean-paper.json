@@ -1,17 +1,770 @@
 {
   "chapterId": "ch-g4-clean-paper",
   "title": "紙坊把舊紙刮得雪白",
-  "curriculum": ["數 N-4-6", "國 Ab-II-11", "自 INb-II-1", "自 INg-II-3", "社 Ae-II-1", "藝 視 E-II-2", "綜 Cd-II-1"],
-  "status": "draft",
-  "gradeBand": [3, 4],
-  "unlock": {"type": "always"},
-  "cast": {"mill-master": "紙坊師傅", "apprentice": "諾拉"},
+  "curriculum": [
+    "數 N-4-6",
+    "國 Ab-II-11",
+    "自 INb-II-1",
+    "自 INg-II-3",
+    "社 Ae-II-1",
+    "藝 視 E-II-2",
+    "綜 Cd-II-1"
+  ],
+  "status": "published",
+  "gradeBand": [
+    3,
+    4
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "cast": {
+    "mill-master": "紙坊師傅",
+    "apprentice": "諾拉",
+    "paper-boy": "小學徒",
+    "girl": "大學徒",
+    "hather": "海瑟"
+  },
   "startNode": "a01",
   "nodes": {
-    "a01": {"type": "battle", "foe": "chest-mimic", "next": "b01"},
-    "b01": {"type": "line", "speaker": "mill-master", "text": "這是我們的蠟。那本燈語表是三年前重抄的，抄完，原來的那一本就刮掉了。", "next": "c01"},
-    "c01": {"type": "narration", "text": "一張舊紙繃在木架上，師傅拿彎刀一下一下刮。字變淡了，不見了，紙又變得雪白。全國的孩子寫字，都要用這樣的紙。", "next": "d01"},
-    "d01": {"type": "line", "speaker": "apprentice", "text": "刮得再乾淨，拿到窗邊側著看，還有一點點。你看這裡……我說兩次，怕你沒聽清楚。你看這裡。", "next": "x01"},
-    "x01": {"type": "ending", "endingId": "too-late-by-three-years", "title": "樣本三年前就刮掉了", "entry": "我們來紙坊找燈語表原來的那一本，晚了三年，早就刮掉了。師傅說重抄完就刮，一直都是這樣。諾拉教我把刮過的紙拿到窗邊，側面對著光，還看得到一點點從前的字。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "proof-slip"}]}
+    "a01": {
+      "type": "narration",
+      "text": "從海邊到低語林，你們走了八天。第一天，風裡還有鹽的味道。第四天，鞋底換了一層泥。第八天早上，小龍站在路中間，一口氣打了三個噴嚏。",
+      "en": "We walked for eight days. The little dragon sneezed three times.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "臭臭的！好像臭雞蛋，又好像溼掉的襪子。前面一定有一隻很大很大的襪子。",
+      "en": "It smells bad! Is it a very big sock?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "那是石灰水，用來泡皮的。羊皮紙坊快到了。",
+      "en": "That is lime water. The paper mill is near.",
+      "listen": "paper",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "轉過彎，溪邊全是晾架。一張一張白皮繃在木框上，風一吹就啪、啪地響。煙囪上面還飄著一張特別大的，沒有框，也沒有線，在天上繞圈子。",
+      "en": "White skins hang in the wind. One big white sheet flies in the sky.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那一張沒有綁好。要不要跟他們說？",
+      "en": "That one is not tied. Should we tell them?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那是一隻飛龍，用羊皮紙摺成的。牠飛得那麼慢，不是來找我們的，讓牠飛吧。",
+      "en": "That is a paper wyvern. It is not here for us.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你把手伸進背包。燈語表在最裡面，用兩條毛巾包著。最後一欄封著紅色的蠟，印是一張攤開的皮，中間一把彎刀。海莉沒有說錯，路口的木牌上，刻著一模一樣的印。",
+      "en": "The lamp book is in your bag. The wax mark is on the sign, too.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "門後的人說，等你會了再打開，可是她沒說要會什麼。你想了八天。這一本是重抄的，所以一定還有一本原來的。原來的那一本，說不定沒有封蠟。",
+      "en": "This book is a copy. There must be an old one, with no wax.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "她說，等你會了再打開。",
+      "en": "She said, open it when you are ready.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "「我沒有要打開呀，」你說，「我看的是另外一本。」希爾薇想了一下，說這句話聽起來很像小龍會說的。小龍很得意。",
+      "en": "You say, \"I will look at the other book.\" The dragon likes that.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "紙坊門口擋著一個大木箱，蓋子上寫：「舊紙請投這裡」。你把燈語表拿出來，想對一對兩個印，箱子的蓋子自己抬起來一條縫。",
+      "en": "A big box stands at the door. The lid opens a little.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "牠在看我們的書。",
+      "en": "It is looking at our book.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "喀！箱子往前一跳。等你低頭看，手裡只剩一條毛巾。箱子閉緊嘴巴，肚子裡咕咚一聲，燈語表掉到底了。",
+      "en": "The box jumps. It eats the lamp book! You only have a towel.",
+      "listen": "box",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "surprised",
+      "text": "又來了！牠昨天才吃掉郵差的帽子！",
+      "en": "Not again! Yesterday it ate a hat!",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "跑出來的小學徒比你還矮，皮圍裙拖到地上，兩隻手白得像沾了麵粉。他用掃把敲敲箱子，箱子朝他吐了一口灰。",
+      "en": "A small boy runs out. His hands are very white.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "牠以前很乖的。你投一張紙，牠就吐一張收條給你。後來大家都說，舊紙嘛，誰還會來拿？師傅就叫牠不用寫了。",
+      "en": "It was a good box before. It gave a note for every paper.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "sad",
+      "text": "不用寫收條以後，牠就慢慢忘了東西是誰的。現在牠只會吃，不會還。",
+      "en": "Now it forgets. It only eats. It gives nothing back.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "箱子的鎖頭上蒙著一層厚厚的灰，灰底下好像刻著字。你捲起袖子。燈語表在裡面，今天說什麼都要請牠把嘴巴張開。",
+      "en": "There are old words under the dust. You must open the box.",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "battle",
+      "foe": "chest-mimic",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "narration",
+      "text": "「唯持鑰者可啟此蓋。」你念完最後一個字，箱子不動了。小龍把鼻子湊過去一吹，灰飛起來，鎖頭旁邊掛著一把小鑰匙。它一直都掛在那裡。",
+      "en": "You read the old words. The key was always there, by the lock.",
+      "listen": "key",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "narration",
+      "text": "箱子愣了一會兒，喀啦喀啦，先吐出一頂郵差的帽子，再吐出一條毛巾，最後才捨不得地把燈語表放在你手上。封面有點溼，紅蠟還在，沒有多裂一條縫。",
+      "en": "The box gives back the hat, the towel and the book.",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "narration",
+      "text": "接著牠嘴巴一扁，吐出兩張小紙條。第一張寫著：「燈語表一本，收到了。不是舊紙，還你。」第二張寫著：「毛巾一條。口水很多，對不起。」",
+      "en": "Two notes come out. \"This book is not old paper. Sorry.\"",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "牠會說對不起！牠是好箱子！",
+      "en": "It said sorry! It is a good box!",
+      "next": "a24"
+    },
+    "a24": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "excited",
+      "text": "牠又會寫收條了！我要去跟師傅說！你們也來，師傅在裡面刮紙，進門要先擦腳。",
+      "en": "It can write notes again! Come in and see the master!",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "紙坊裡面亮得讓人瞇起眼睛。牆是白的，桌子是白的，架子上一疊一疊的紙也是白的。水車轉一圈，屋子後面的木槌就咚一聲。",
+      "en": "Everything inside is white. The wood hammer goes boom.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "師傅的袖子捲到手肘。他的手指泡得發白，連指甲縫裡也是白的。你把燈語表放在桌上，指著最後一欄的蠟，問他這是誰封的。",
+      "en": "The master has white hands. You show him the wax.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "是我們封的，沒有錯。這種蠟加了松脂，泡到海水也不會化。給船上和海邊用的，我都用這種。",
+      "en": "We put the wax there. It is good wax for the sea.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "他從架子上抽出一本厚厚的帳簿，沾一點口水，翻得很快，每一頁都是一樣小、一樣整齊的字。他的手指往下滑，停在中間的一行。",
+      "en": "He takes a thick book. He finds one line.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "有了。三年前春天。「潮塔燈語表一本，邊角發霉，重抄一本。末欄照交代封蠟。」你看，連發霉我們都記下來了。",
+      "en": "Here it is. Three years ago, we made a new copy.",
+      "listen": "copy",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "他又打開燈語表，翻到第一頁，停了一下，說這一頁不是紙坊抄的，字不一樣，墨也還很新。你說，那是門後的人自己寫的。",
+      "en": "The first page is new. The person behind the door wrote it.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你問他，那原來的那一本在哪裡？你已經準備好了。他要是說在倉庫，你就去倉庫找。他要是說在屋頂，你也爬得上去。",
+      "en": "You ask, \"Where is the old book?\"",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "刮掉了呀。",
+      "en": "We scraped it clean.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你以為自己聽錯了，又問了一遍。",
+      "en": "You ask him again.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "重抄好，對過一遍沒有錯，舊的那本就刮掉，讓下一個人寫。我們的規矩一直都是這樣。你們要是早三年來，它就放在這張桌子上。",
+      "en": "The old one is gone. You are three years late.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "早三年？你算了一下。三年前你才剛進學徒庭，「燈語表」三個字，一個都還不會寫。",
+      "en": "Three years ago, you could not write yet.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "師傅，最後那一欄寫的是什麼，抄的人還記得嗎？",
+      "en": "Does anyone remember the last part?",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "記得？……沒有人問過我這個。抄的人忙著抄，封的人忙著封，抄完了，下一本就來了。",
+      "en": "Nobody asked me that before. We are always busy.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "你問他，那時候有沒有想過，為什麼好好的一張表，要把最後一欄蓋起來。",
+      "en": "You ask, \"Why did they hide the last part?\"",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "客人這樣交代，我就這樣做。字是人家的，我不多問。我把紙做好，就對得起人家了。",
+      "en": "They told me to. I do not ask questions.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "他說得很誠懇，還用袖子把蠟上的灰擦掉，擦得很輕。你站在那裡，很想生氣，可是找不到可以生氣的人。",
+      "en": "He is a kind man. You cannot be angry with him.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "原來的那一本，有一整欄沒有封蠟的字。它被刮乾淨，裁成小張，送去學校了。說不定有個孩子已經在那上面，練習寫過「大小多少」。",
+      "en": "The old book is clean paper now. Some child wrote on it.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我們打開這個蠟嘛。我可以打一個很準的噴嚏。",
+      "en": "Let us open the wax. I can sneeze on it.",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "不可以。答應過的事，不能靠噴嚏。",
+      "en": "No. We made a promise.",
+      "listen": "promise",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "你把燈語表用乾的那條毛巾包好，慢慢塞回背包。師傅看看你，又看看你鞋子上的泥，好像覺得過意不去。",
+      "en": "You put the book back. The master looks at your dirty shoes.",
+      "next": "b21"
+    },
+    "b21": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "走了八天來的，是吧？來，我讓你看看舊紙怎麼變新的。看過的人，都不會說可惜了。",
+      "en": "You walked eight days. Come, I will show you our work.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "木架上繃著一張舊紙，上半張已經白了，下半張還看得到一行淡淡的字。你把頭歪過來念：「……蘿蔔六條，欠到秋天。」",
+      "en": "One line is still on the old paper. It says, \"Six radishes.\"",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "是一張欠條。蘿蔔早就還了，借的人和被借的人，現在都當阿公了。這種紙，留著做什麼呢？",
+      "en": "It is an old note. Why should we keep it?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "他拿起一把彎彎的刀，刀口像月亮。沙，沙，沙。「蘿蔔」不見了，「六條」不見了，「秋天」也不見了。白白的粉落在他的圍裙上。",
+      "en": "He takes a round knife. The words go away, one by one.",
+      "listen": "knife",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "一張紙從前是別的紙",
+      "text": "師傅刮紙的時候，嘴巴也沒有停。他說，不要看這張紙白白的，好像昨天才做好，它的年紀比他徒弟還大。\n\n這張皮，本來是南邊山坡上的一隻羊，師傅連那隻羊愛站在石頭上都知道，因為牠右邊的蹄子磨得特別平。一隻羊只夠做一大張。所以從前的人買一張紙，要拿三天的麵包去換。\n\n第一個買它的人是賣布的。他在上面記帳，藍布幾尺、紅布幾尺，記了兩年，寫滿了。他捨不得丟，請人刮乾淨，賣給一個廚師。廚師用它寫燉湯的方法，寫到一半，廚房漏水，字糊成一團。廚師就拿它包了一個冬天的薑。\n\n「後來呢？」小龍問。牠已經坐在師傅的鞋子上了。\n\n「後來薑吃完了，它就送到我這裡來。」師傅說。那時候他才十五歲，剛進紙坊，連刀都拿不穩。這是他這輩子刮的第一張紙。他刮得好慢，刮破了兩個洞，師傅的師傅沒有罵他，只叫他自己用細線縫起來。\n\n縫好以後，這張紙賣給一個學校。買的人是一位老師，她數了好久的銅板，還是差兩枚。她一直說對不起，說她班上有二十個孩子，只有一塊黑板，後面的人看不見。\n\n「我那時候想，」師傅把刀停下來，用拇指摸摸刀口，「要是沒有我們，新紙一張要三天的麵包，有幾個孩子買得起？刮過的，一塊麵包就可以換兩張。所以她那兩枚銅板，我幫她出了。」\n\n老師抱著那疊紙走回去，走得很慢，好像怕紙會冷。師傅站在門口看，看到她轉彎，才發現自己手上還拿著刀。那天晚上他的師傅問他，錢怎麼少了兩枚，他說掉到溪裡去了。師傅的師傅看看他，也沒有叫他去撈。\n\n第二年春天，老師託人帶了一疊字帖來，都是孩子寫的。字歪歪扭扭，有一個還把自己的名字寫錯了。那疊字帖又刮乾淨，送回去，再寫一年。寫到第三年，老師轉來一封信給師傅看，信上的字很整齊，是那個寫錯名字的孩子寫的。他說他現在在鎮上替人寫信，家裡的弟弟妹妹都有鞋子穿了。\n\n「那封信呢？」你問。\n\n那封信他讀了好幾遍，還念給溪邊洗皮的人聽，念到眼睛都不用看紙了。後來到底放在哪裡，他卻說不上來。\n\n師傅愣了一下，看看手上的刀，又看看牆邊那一疊一疊雪白的紙。\n\n「大概也刮掉了吧，」他說，「紙很好的。」\n\n他說完，又低下頭，沙，沙，沙。你看見紙的右下角，真的有兩個小小的洞，用細線縫得好好的。你本來想說可惜，可是你想到那二十個孩子，就把話吞回去了。",
+      "glossary": [
+        {
+          "word": "銅板",
+          "meaning": "銅做的錢，價錢很小"
+        }
+      ],
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "師傅說，刮只是其中一步。他要考考你們，看誰剛才有認真看。小龍馬上站到你的後面。",
+      "en": "The master has a question for you. The dragon hides.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "舊紙要變新紙，先做什麼，後做什麼？",
+      "items": [
+        "泡進石灰水，讓舊墨鬆開",
+        "繃在木架上，用彎刀刮",
+        "提到溪邊，洗掉石灰和碎屑",
+        "夾在晾架上，讓風吹乾",
+        "用石粉磨平，摸起來才不刺手"
+      ],
+      "hint": "照師傅說的步驟排",
+      "explanation": "先泡，墨才會鬆，刀子刮起來不傷皮。刮完要洗，洗完要晾，乾透了才磨得平。溼的皮一磨就起毛，所以磨一定在最後。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "都對。你要不要留下來當學徒？……我說笑的。我這裡的人，手都要白十年。",
+      "en": "All right! Do you want to work here? I am joking.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "話才說完，長桌那邊吵起來了。小學徒和一個大學徒各抱著一張紙，誰也不讓誰。兩張紙一樣大，都用粉筆畫了格子。",
+      "en": "Two young workers are fighting. Their papers are the same size.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "我刮了六格！六格！她只有三格！",
+      "en": "I did six parts! She did only three!",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "你的格子那麼小，也敢算？我的一張分四格，你的一張分八格！",
+      "en": "Your parts are small! I have four. You have eight.",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "大學徒把一張紙平分成四格，刮了三格。小學徒把一樣大的紙平分成八格，刮了六格。誰刮得多？",
+      "options": [
+        {
+          "text": "六比三大，小學徒刮得多",
+          "next": "c09"
+        },
+        {
+          "text": "大學徒的格子大，她刮得多",
+          "next": "c10"
+        },
+        {
+          "text": "兩個人刮得一樣多",
+          "next": "c11"
+        }
+      ]
+    },
+    "c09": {
+      "type": "narration",
+      "text": "小學徒正要歡呼，師傅把兩張紙疊在一起，對著窗戶舉高。小格子兩格，剛好蓋住大格子一格。白的那一塊，邊邊對邊邊，一點也沒有多出來。",
+      "en": "The master holds up two papers. The white parts are the same.",
+      "next": "c12"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "大學徒剛抬起下巴，師傅把兩張紙疊在一起，對著窗戶舉高。大格子一格，剛好是小格子兩格。白的那一塊，邊邊對邊邊，一點也沒有多出來。",
+      "en": "The master holds up two papers. The white parts are the same.",
+      "next": "c12"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "師傅看了你一眼，把兩張紙疊在一起，對著窗戶舉高。小格子兩格，剛好蓋住大格子一格。白的那一塊，邊邊對邊邊，一樣大。",
+      "en": "You are right. The white parts are the same.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "四格裡的三格，八格裡的六格，都是剩下一條邊沒有刮。數字不一樣，紙是一樣的。好了，誰先刮完那條邊，誰先喝湯。",
+      "en": "Three of four, six of eight. It is the same. Now finish!",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "兩個人馬上安靜，沙沙沙刮得飛快。你抬頭看，牆上貼著一張說明，邊角都摸黑了。整間紙坊，只有這張紙是黑的。",
+      "en": "On the wall there is an old paper. Everybody reads it.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "一張好紙",
+      "text": "舊紙不是壞紙。一張羊皮就是一隻羊，寫滿了就丟，羊會難過，買紙的人也會難過。只要多一點耐心，每一張都可以再用一次。\n\n　　一、泡。石灰水要漫過紙面，泡足十天。石灰水會咬手，翻紙要用長棍子。急著拿出來，墨會咬住皮，怎麼刮都有影子。\n　　二、刮。刀要斜，手要輕，從左邊刮到右邊，不可以來回。看到淡淡的字，就再刮一遍，看不到了才停。\n　　三、洗。洗到水不再變白為止，換幾桶都不要嫌累。\n　　四、晾。找陰涼有風的地方。晒太陽，紙會捲起來。\n　　五、磨。用石粉畫小圈圈，磨到手指摸過去，像摸到剛剝殼的蛋。\n\n　　一張好紙，看不出它從前寫過什麼。這樣，下一個人才會放心地寫。\n\n　　紙很貴，請愛惜。寫錯了不要緊，刮掉就好。",
+      "glossary": [
+        {
+          "word": "漫過",
+          "meaning": "水蓋過去"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g4-clean-paper-p01-1",
+          "level": "retrieve",
+          "prompt": "照這張說明，晾紙的時候為什麼不可以晒太陽？",
+          "choices": [
+            "墨會咬住皮",
+            "紙會捲起來",
+            "石灰會變硬",
+            "刀子會變鈍"
+          ],
+          "answer": 1,
+          "explanation": "第四條寫：「晒太陽，紙會捲起來。」墨咬住皮，是泡得不夠久才會發生的事。"
+        },
+        {
+          "id": "ch-g4-clean-paper-p01-2",
+          "level": "infer",
+          "prompt": "說明上說，下一個人為什麼「才會放心地寫」？",
+          "choices": [
+            "因為紙是新的羊皮做的",
+            "因為紙坊會幫他檢查字",
+            "因為看不到前一個人的字",
+            "因為寫錯了可以換一張"
+          ],
+          "answer": 2,
+          "explanation": "上一句寫「看不出它從前寫過什麼」，所以下一個人拿到的，像是一張完全沒有寫過的紙。"
+        },
+        {
+          "id": "ch-g4-clean-paper-p01-3",
+          "level": "evaluate",
+          "prompt": "這張說明把做紙的每一步都寫清楚了。哪一件事，它從頭到尾沒有提到？",
+          "choices": [
+            "洗皮的水要洗到什麼時候",
+            "刮的時候刀子要怎麼拿",
+            "磨好的紙摸起來像什麼",
+            "刮以前要先看看寫了什麼"
+          ],
+          "answer": 3,
+          "explanation": "前三件都找得到。整張說明教人怎麼讓字不見，卻沒有一句提到，刮掉以前要不要先看看上面寫的是什麼。"
+        }
+      ],
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "師傅提起一桶用過的石灰水，從後門走到溪邊。一個穿長筒靴的女人站在水裡洗皮，看見桶子，就把手上的皮舉高，等水流過去。",
+      "en": "The master takes the old lime water to the stream.",
+      "next": "c14b"
+    },
+    "c14b": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "你們站到這條白線後面！那是石灰水，會咬手，碰到了又紅又痛，好幾天都不會好。",
+      "en": "Stand behind the white line! Lime water can hurt your hands.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "倒吧。反正魚早就搬走了。",
+      "en": "Go on. The fish left long ago.",
+      "listen": "fish",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "她叫海瑟，在這條溪裡洗了二十年的皮。她說從前一低頭就看得到魚，有一年紙坊的生意變好，開始往溪裡倒石灰水。那年還沒過完，魚就先走了。",
+      "en": "Hather has worked here for twenty years. The fish went away.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "小龍跑到上游那一邊，把頭伸進水裡找，抬起來，搖一搖。真的一條也沒有。師傅提著桶子，沒有倒，也沒有放下。",
+      "en": "The dragon looks in the water. There are no fish.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "我知道不好。可是一天十桶，不倒在這裡，要倒在哪裡？",
+      "en": "I know it is bad. But where can I put it?",
+      "next": "ch02"
+    },
+    "ch02": {
+      "type": "choice",
+      "prompt": "海瑟和師傅都轉過頭來看你。你會怎麼說？",
+      "options": [
+        {
+          "text": "在旁邊挖一個池子，等白粉沉到底再放水",
+          "next": "c19",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "lime-pond"
+            }
+          ]
+        },
+        {
+          "text": "提到遠一點的地方去倒，不要靠近溪水",
+          "next": "c20"
+        }
+      ]
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "對耶，桶子放一個晚上，白粉就沉在底下，上面的水是清的。那個粉撈起來，還可以刷牆。",
+      "en": "Yes! The white dust goes down. The water on top is clear.",
+      "next": "c21"
+    },
+    "c20": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "樹林後面有一塊空地，長不出東西，離溪也遠。就是每天要多走一百步，大家會喊腿痠。",
+      "en": "There is an empty place behind the trees. It is far.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "narration",
+      "text": "師傅把桶子提回去了，說兩種辦法他都要試試看。海瑟看著他的背影，手上的皮忘了擰，水滴了她一靴子。",
+      "en": "The master takes the water back. He will try.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "line",
+      "speaker": "hather",
+      "expr": "surprised",
+      "text": "我在這裡洗了二十年，第一次有人問，水要倒哪裡。",
+      "en": "In twenty years, nobody asked about the water.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "太陽快下山了。晾架後面有人小聲說話，同樣的句子，說了一遍，又說一遍。你繞過去，看見一個綠袍子的女孩，黑頭髮上夾著一枝羽毛筆，鼻尖有一點墨。",
+      "en": "A girl in green sits there. She has ink on her nose.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "她的膝蓋上放著兩張小紙條，寫的都是：「請進」。她抬頭看見你們，嚇得站起來。",
+      "en": "She has two notes. They both say, \"Come in.\"",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "surprised",
+      "text": "請進。……請進。",
+      "en": "Come in. ... Come in.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "這裡沒有門。她往後面看了看，自己也發現了。",
+      "en": "There is no door here. She sees that, too.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "那個……倉庫的門要貼新的紙條，師傅叫我寫。我寫了兩張。我什麼都抄兩遍。第一遍給人家，第二遍留著對。",
+      "en": "I copy everything two times. Then I can check it.",
+      "listen": "check",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我叫諾拉，十二歲。我從長明城來的，老師叫我來學認紙。他說，不認得紙的人，字也寫不好。",
+      "en": "I am Nora. I am twelve. My teacher sent me here.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "你好！……你好！",
+      "en": "Hello! ... Hello!",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "小龍覺得說兩次很好玩。諾拉眨眨眼睛，認真地回答了兩次：「你好。你好。」她說得那麼仔細，一點也不像在笑牠。",
+      "en": "The dragon says it twice. Nora says it twice, too.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "你坐在草地上，把燈語表的事告訴她。走了八天，晚了三年。說到「刮掉了」的時候，你的喉嚨有一點緊。",
+      "en": "You tell her about the old book. You are sad.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "諾拉聽得很專心，聽完了，沒有說「好可惜」。她左邊看一看，右邊看一看，從晾架上取下一張刮好的紙。",
+      "en": "Nora listens. Then she takes down a clean paper.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "這一張早上才刮好的，很白，對不對？你不要從正面看。拿側面，對著太陽，慢慢轉。",
+      "en": "Do not look at the front. Turn it to the light, slowly.",
+      "listen": "light",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "紙在她手裡斜斜地轉。太陽從旁邊照過來，白白的紙面上，浮出幾道細細的溝，像雪地上的腳印被風吹過一夜。一橫，一點，又一橫。",
+      "en": "The sun shines from the side. You see thin lines on the paper.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "你看得見淡掉的字，從小就看得見。可是這個不一樣，這裡已經沒有墨了，只有筆從前壓過的地方。你看了好久，讀不出是什麼字。",
+      "en": "There is no ink here. You cannot read the words.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "你問她：「刮掉的是什麼？」",
+      "en": "You ask, \"What was here before?\"",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "諾拉拿著紙，沒有動。過了一會兒，她才發現自己忘了回答。",
+      "en": "Nora does not move. She forgets to answer.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "你是第一個問我這個的人。……你是第一個。",
+      "en": "You are the first one to ask me that.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "大家都問我刮得白不白。我也想知道，可是我不敢問師傅，怕問錯。所以我每天看一張，記在心裡。看不懂的，也記。",
+      "en": "I want to know, too. But I am afraid to ask.",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "師傅在門口搖鈴，叫大家收紙。諾拉把那張紙夾回去，夾好了，又檢查一次夾子。走的時候，她靠著小路的右邊走，雖然路上只有她一個人。",
+      "en": "The bell rings. Nora walks on the right side of the road.",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "再見！再見！",
+      "en": "Goodbye! Goodbye!",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "narration",
+      "text": "師傅留你們多住幾天，等腳上的水泡好了再走。第二天，小龍一睜開眼睛就跑去找諾拉，因為全世界只有她會把話說兩遍。",
+      "en": "You can stay for some days. The dragon runs to find Nora.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "諾拉什麼都抄兩遍",
+      "text": "諾拉吃粥以前，會先數一數桌上有幾個碗，數完再數一遍。她掃地，掃完會回頭看，看哪一塊漏了。她睡覺前把拖鞋排好，左腳和右腳中間剛好一指寬，有一次半夜地震，大家都光著腳跑到院子裡，只有她是穿好拖鞋出來的。\n\n「你跑到一半，還回去穿鞋嗎？」小學徒問她。\n\n「我沒有回去，」諾拉說，「我一伸腳，它就在那裡。」\n\n她的工作是抄字帖。大學徒一天抄四張，她一天只抄兩張，其實也是四張，因為每一張她都抄兩遍。第一遍交給師傅，第二遍放進她床邊的抽屜。抽屜不大，她每個月會拿出來理一次，把已經沒有用的送去刮掉。你說，那不是很浪費時間嗎？她想了很久，久到你以為她生氣了。\n\n「我九歲剛開始學抄字的時候，抄錯過一個字，」她說，「是一張送貨的單子。我把『東門』抄成『車門』。」\n\n那天有一個送炭的老伯伯，推著車在城裡找「車門」。那是冬天，他從中午找到天黑，問了十幾個人，每個人都說沒有聽過。最後他把整車的炭推回來，手指頭都凍得伸不直了。諾拉站在櫃檯後面，看著他跟大人說對不起，說是他自己笨，找不到路。\n\n「錯的是我，」諾拉說，「可是他一直說對不起。」\n\n她的老師沒有罵她。老師請老伯伯進來烤火，親手倒了熱茶，然後把那張單子拿來，在燈下看了好久，把「車」改成「東」。改完，他才對諾拉說，一個字走錯，後面的人就全部跟著走錯。\n\n從那天起，諾拉什麼都抄兩遍。\n\n「你的老師好嚴格。」你說。\n\n「他對自己比較嚴格，」諾拉說，「我只抄兩遍，他會寫一整晚。」\n\n她說到這裡，忽然不說了，低頭去排她的筆。她有六枝筆，照長短排好，最短的那一枝已經削到比小指頭還短，握都握不住，她也沒有丟。你問她留著做什麼。她說，她用它寫完了第一本沒有錯字的字帖，所以它不算是筆，它算是朋友。\n\n小龍聽了，把自己藏的一顆小石頭放在那枝筆旁邊，說這樣它就有兩個朋友了。諾拉把石頭往左邊移了一點，又往右邊移了一點，移到她覺得剛剛好的地方。\n\n「謝謝你，」她說，「……謝謝你。」",
+      "next": "d21"
+    },
+    "d21": {
+      "type": "narration",
+      "text": "晚上，你躺在宿舍樓下的草墊上，想著諾拉那句「你是第一個」。你睡不著，趴在窗邊看。紙坊的燈一盞一盞熄了，只剩下地上，貼著牆腳的地方，還有一個小小的窗戶亮著。",
+      "en": "At night, all the lamps go out. One small window is still bright.",
+      "listen": "window",
+      "next": "d22"
+    },
+    "d22": {
+      "type": "narration",
+      "text": "那是地窖的窗戶。亮光裡有一隻手的影子，拿著筆，寫一寫，停下來，拿起什麼東西輕輕地刮，然後又開始寫。",
+      "en": "Someone is down there. A hand writes, stops, and writes again.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "too-late-by-three-years",
+      "title": "樣本三年前就刮掉了",
+      "entry": "找燈語表原來的那一本，我們走了八天，結果還是晚了三年，它早就刮乾淨，送去學校了。師傅沒有做錯什麼，他只是從來沒問過上面寫什麼。諾拉教我把刮過的紙側著對光，還看得到一點點筆畫。今天晚上，地窖的窗戶一直亮著。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "proof-slip"
+        }
+      ]
+    }
   }
 }

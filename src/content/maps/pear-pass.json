@@ -4,7 +4,7 @@
   "grade": 7,
   "term": "first",
   "seq": 1,
-  "story": "ch-g7-our-side-latch",
+  "story": "ch-g7-our-side-latch", "after": "m6-beside-the-gate",
   "water": "mist",
   "epigraph": "門閂在我們這一邊",
   "rows": [

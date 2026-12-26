@@ -11,7 +11,7 @@ const courts = { wood, port, snow, vault };
 type Plan = Pick<Zone, 'water' | 'ground' | 'rows'>;
 
 export function courtyard(zone: Plan, room: string): keyof typeof courts {
-  if (room === 'cellar' || room === 'lower-cellar') return 'vault';
+  if (room.includes('cellar')) return 'vault';
   if (zone.water === 'sea') return 'port';
   return zone.ground === 'snow' ? 'snow' : 'wood';
 }

@@ -5,7 +5,8 @@ import { existsSync } from 'node:fs';
 import { paceOf, SCALE, STROLL, length } from '../src/engine/realm.ts';
 import type { Zone } from '../src/content/schema.ts';
 import { defaultSave } from '../src/save/types.ts';
-import { FAR, inMist, kingdom, mistOf, places } from '../src/ui/content.ts';
+import { aimsOf, boardOf } from '../src/ui/aims.ts';
+import { FAR, homeZone, inMist, kingdom, mistOf, places, quests, zones } from '../src/ui/content.ts';
 import { placeOf, realm, roadsAt, stations, taleAt } from '../src/ui/realm.ts';
 import { roadFile } from '../src/ui/road/art.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
@@ -88,4 +89,25 @@ test('edge：白霧跟著國一的故事走，沒讀到以前不洩漏地名', (
   expect(mistOf(p(['volume-7'], 'm7-read-the-road', 'ch-g7-wind-from-east', 'm7-close-from-outside'))).toBe(4);
   expect(inMist({ name: '灰渡' } as Zone, p([]))).toBe(true);
   expect(inMist({ name: '石磨鎮' } as Zone, p([]))).toBe(false);
+});
+
+test('edge：把往東的路念出來以前，地圖、下一站和手札都不會先說出灰渡', async () => {
+  const last = 'm7-read-the-road', acts = [...zones.map((z) => z.story), ...quests.filter((q) => q.thread === 'main').map((q) => q.questId)];
+  // 三年級到國一上學期，每一卷都走到底，只差那一幕；國一下接在它後面，走不到
+  const save = defaultSave();
+  save.player.grade = 7;
+  save.progress.flags = ['volume-3', 'volume-4', 'volume-5', 'volume-6', 'volume-7', ...[3, 4, 5, 6].flatMap((g) => ['one', 'two', 'three'].map((n) => `part-${n}-read-${g}`))];
+  const early = [...zones.filter((z) => z.grade < 7 || ['pear-pass', 'late-pear'].includes(z.id)).map((z) => z.story), ...quests.filter((q) => q.thread === 'main' && q.questId !== last && (/^m[3-6]-/.test(q.questId) || ['pear-pass', 'late-pear'].includes(q.zone))).map((q) => q.questId)];
+  expect(acts).toContain(last);
+  for (let n = 0; n <= early.length; n++) {
+    save.progress.story = Object.fromEntries(early.slice(0, n).map((id) => [id, { beat: 9, at: null, ending: 'e', turns: [] }]));
+    const p = save.progress, step = mistOf(p), aims = aimsOf(save, homeZone), board = boardOf(save, homeZone.id);
+    const shown = [...realm().retreat(step).stops.map((s) => s.name), ...FAR.filter((f) => f.step <= step).map((f) => f.name), ...zones.filter((z) => !inMist(z, p)).map((z) => z.name), aims.onward, ...board.ahead.map((a) => a.name)];
+    expect(shown.join('／'), `走了 ${n} 幕`).not.toContain('灰渡');
+  }
+  save.progress.story[last] = { beat: 9, at: null, ending: 'e', turns: [] };
+  expect(realm().retreat(mistOf(save.progress)).stops.map((s) => s.name)).toContain('灰渡');
+  realm().retreat(0);
+  // 隨機出的題目不看進度，所以題庫裡一個字也不能寫
+  for (const f of new Bun.Glob('*gen*.ts').scanSync('src/engine')) expect(await Bun.file(`src/engine/${f}`).text(), f).not.toContain('灰渡');
 });

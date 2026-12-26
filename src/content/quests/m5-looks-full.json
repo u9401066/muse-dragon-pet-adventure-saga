@@ -4,7 +4,7 @@
   "curriculum": ["數 S-5-5", "國 Cb-III-1", "社 Aa-III-2"],
   "grade": 5,
   "thread": "main",
-  "act": 4,
+  "act": 5,
   "status": "published",
   "zone": "silent-granary",
   "giver": "莫里",
@@ -220,12 +220,14 @@
     "a01": {
       "type": "narration",
       "text": "聽石斗說下面還有一整面牆的麥子，大家連湯都不喝了，提著燈分頭去找往下的路。早上寫在木板上的「四日，每人每日一瓢」，誰也沒有回頭看一眼。",
-      "next": "a02"
+      "next": "a02",
+      "en": "Everyone forgets about the soup. They take their lamps and look for the way down. Nobody looks at the board, where it says \"four days.\""
     },
     "a02": {
       "type": "narration",
       "text": "米菈從第一排穀格後面衝出來，紅羊毛襪上全是灰。她跑到你面前才煞住腳，左看看，右看看，壓低了聲音，可是整個大廳還是都聽見了。",
-      "next": "a03"
+      "next": "a03",
+      "en": "Mira runs out from behind the first shelf. Her red socks are gray with dust. She tries to speak softly, but the whole hall can hear her."
     },
     "a03": {
       "type": "line",
@@ -253,7 +255,8 @@
     "a06": {
       "type": "narration",
       "text": "活板底下是一道石階。希爾薇走在最前面，達克提著燈，後面又跟來十幾個人。石階盡頭垂著一塊大帆布，灰積得很厚。希爾薇用劍柄挑開一角，愣住了。",
-      "next": "a07"
+      "next": "a07",
+      "en": "Stone steps go down under the floor. A big dirty cloth hangs at the bottom. Sylvie moves it with her sword, and then she stops."
     },
     "a07": {
       "type": "narration",
@@ -279,12 +282,14 @@
     "a10": {
       "type": "narration",
       "text": "大家高興得不得了，笑聲響遍整座窖，有人把帽子拋到了頂上。諾姆的妻子抱著珊妮，坐在石階上哭了起來。已經有人跑上去報信，頭頂上響起一片敲鍋子的聲音。",
-      "next": "a11"
+      "next": "a11",
+      "en": "People laugh and throw their hats in the air. Norm's wife sits down on the steps and cries. Upstairs, people start to hit their pots."
     },
     "a11": {
       "type": "narration",
       "text": "葛蘭站在最後一級石階上。有人握住他的手，高興地搖了又搖：「大人，您怎麼不早說！」葛蘭看著那面牆，臉色發白，一句話也說不出來。",
-      "next": "a12"
+      "next": "a12",
+      "en": "Glenn stands on the last step. A man shakes his hand. \"My lord, why did you not tell us before?\" Glenn's face is white, and he says nothing."
     },
     "a12": {
       "type": "line",
@@ -312,7 +317,8 @@
     "a15": {
       "type": "narration",
       "text": "你還來不及問另一個是誰，米菈已經鑽到牆邊，抱住一袋麥子用力往外拔。沒想到袋子一下子就滑出來，她抱著它，一屁股坐在地上。",
-      "next": "a16"
+      "next": "a16",
+      "en": "You want to ask who the other one is. But Mira is already pulling at a bag. It comes out so fast that she falls down with it."
     },
     "a16": {
       "type": "line",
@@ -338,7 +344,8 @@
     "a19": {
       "type": "narration",
       "text": "希爾薇一手一個，把你和米菈拉到盾牌後面。草袋一排一排滾下來，塌了半面，灰塵揚得連燈都看不見。等灰塵落定，你們才發現，這面牆的中間是空的。",
-      "next": "a20"
+      "next": "a20",
+      "en": "Sylvie pulls you and Mira behind her shield. The bags fall, row after row. When the dust is gone, you see that the wall is empty inside."
     },
     "a20": {
       "type": "narration",
@@ -356,7 +363,8 @@
     "a22": {
       "type": "narration",
       "text": "「不准說那個字！」盔甲放下一隻手，拔出了劍。木板跟著一歪，草袋往下滑，牠又急忙用肩膀去頂。牠胸前本來刻著真名，現在只剩一個「歸」字。",
-      "next": "a23"
+      "next": "a23",
+      "en": "\"Do not say that word!\" The armor takes out its sword, but the boards start to fall, so it pushes them up again. Its name is almost gone."
     },
     "a23": {
       "type": "line",
@@ -375,7 +383,8 @@
     "a25": {
       "type": "narration",
       "text": "盔甲胸前的字一個一個亮起來：「主人未歸，此誓不解。」牠想起來了，把劍收好，可是沒有把木板放下，兩隻手又舉回原來的地方。",
-      "next": "a26"
+      "next": "a26",
+      "en": "The words on the armor shine again. It remembers now, and it puts its sword away. But it lifts both hands and holds up the boards again."
     },
     "a26": {
       "type": "line",
@@ -394,12 +403,14 @@
     "a28": {
       "type": "narration",
       "text": "頭盔轉向石階上的人群，停住了。那個人好像就在這裡。大家你看看我，我看看你。最後面有一頂帽子掉在地上，戴帽子的人卻沒有彎腰去撿。",
-      "next": "b01"
+      "next": "b01",
+      "en": "The armor turns to the people on the steps and stops. That person is here! At the back, a hat falls to the floor. Nobody picks it up."
     },
     "b01": {
       "type": "narration",
       "text": "塌下來的草袋旁邊立著一個木架，架上放著一本薄簿子。封面上的字你認得，一筆一劃都很用力，跟門口的倉門簿一樣，是看門人寇爾寫的。",
-      "next": "b02"
+      "next": "b02",
+      "en": "There is a thin book on a wooden stand. You know this writing. Every line is strong and careful, just like the book at the gate. Cole wrote it."
     },
     "b02": {
       "type": "line",
@@ -499,7 +510,8 @@
     "b03": {
       "type": "narration",
       "text": "你念完了，沒有人說話。樓上的人還在敲鍋子唱歌，以為真的有麥子。有人小聲地說：「先不要上去講吧，讓他們多高興一下，又沒有關係。」",
-      "next": "b03b"
+      "next": "b03b",
+      "en": "Nobody speaks. Upstairs, people are still singing. \"Do not tell them yet,\" someone says softly. \"Let them be happy for a little longer.\""
     },
     "b03b": {
       "type": "line",
@@ -535,7 +547,8 @@
     "c01": {
       "type": "narration",
       "text": "米菈用麻繩打結，一袋寬打一個結，拿來當尺。希爾薇不准孩子走到木板底下，等她把木板撐牢了，才讓達克提燈進去量。他報數，你寫下來。",
-      "next": "p02"
+      "next": "p02",
+      "en": "Mira makes a knot for every bag, and now the rope is a ruler. Sylvie makes the boards safe first. Then Dirk goes in, and you write down the numbers."
     },
     "p02": {
       "type": "passage",
@@ -610,7 +623,8 @@
     "c02": {
       "type": "narration",
       "text": "你在紙上算，米菈扳著手指算，兩個人都算出二百四十袋。寇爾寫的數目，和從地上量出來的數目，一袋不多，一袋不少。",
-      "next": "c03"
+      "next": "c03",
+      "en": "You and Mira both get the same answer, two hundred and forty bags. It is the same number that Cole wrote in his book."
     },
     "c03": {
       "type": "line",
@@ -623,12 +637,14 @@
     "c04": {
       "type": "narration",
       "text": "芬恩把洞裡撿到的皮手套看了又看，輕輕放在木架上。他往人群裡看了一眼，好像猜到是誰的了，卻沒有說。葛蘭一直盯著還沒塌的那一角，最上面有一袋擺得特別正。",
-      "next": "d01"
+      "next": "d01",
+      "en": "Finn looks at the old glove again and again. He looks at the people, and then he says nothing. Glenn looks at one very straight bag."
     },
     "d01": {
       "type": "narration",
       "text": "牆角坐著昆恩，是跟達克一起上山、替礦場搓繩子的老人。剛才他笑得最大聲，現在卻低著頭，把帽子上的稻草一根一根撿掉。「簿子裡寫的那個昆恩，」他說，「就是我。」",
-      "next": "d02"
+      "next": "d02",
+      "en": "Old Quinn sits in the corner. He laughed the loudest before, but now he looks down. \"The Quinn in that book,\" he says, \"is me.\""
     },
     "d02": {
       "type": "line",
@@ -693,7 +709,16 @@
     },
     "d04": {
       "type": "narration",
-      "text": "昆恩嘆了一口氣。「那天晚上，整條街的人都在等我。我說，滿的，大家就安心睡著了。我聽著他們打呼，聽到天亮。那是我這輩子最得意的一個晚上。」他說，「原來我騙了他們。」",
+      "text": "昆恩嘆了一口氣。「那天晚上，整條街的人都在等我。我說，滿的，大家就都睡著了。我聽著他們打呼，聽到天亮。那是我這輩子最得意的一個晚上，整條街都是因為我睡著的。」",
+      "en": "Quinn sits down slowly. \"The whole street waited for me that night,\" he says. \"I said, 'It is full,' and they all fell asleep. It was the best night of my life.\"",
+      "next": "d04b"
+    },
+    "d04b": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "老一輩的人有一句話：「講一个影，生一个囝。」我只看見一個影子，回去就說成一個活生生的孩子。",
+      "en": "Old people say, \"You saw a shadow, and you told us about a child.\" That is what I did.",
+      "listen": "shadow",
       "next": "d05"
     },
     "d05": {
@@ -705,8 +730,9 @@
     },
     "d06": {
       "type": "narration",
-      "text": "葛蘭走下最後一級石階，一直走到燈底下才停，所有的人都看著他。上次在書桌前，他把發抖的手藏進袖子裡。這一次，他沒有藏。",
-      "next": "d07"
+      "text": "葛蘭走下最後一級石階，一直走到燈底下才停，所有的人都看著他。他的手在發抖，抖得袖口一直動。他沒有把手藏起來。",
+      "next": "d07",
+      "en": "Glenn comes down the last step and stands under the lamp. Everyone looks at him. His hands are shaking, and he does not hide them."
     },
     "d07": {
       "type": "line",
@@ -726,7 +752,8 @@
     "d09": {
       "type": "narration",
       "text": "說話的是莫里。他撥開人群，走到燈底下，頭上沒有帽子，右手戴著一個用紅線補過的皮手套，左手什麼也沒戴。平常最愛說笑的人，現在一點笑容也沒有。",
-      "next": "d10"
+      "next": "d10",
+      "en": "It is Mori. He walks to the lamp with no hat. He wears a glove on his right hand, but his left hand has none. He is not smiling now."
     },
     "d10": {
       "type": "line",
@@ -746,7 +773,7 @@
     "t01": {
       "type": "tale",
       "title": "莫里為什麼疊這面牆",
-      "text": "莫里沒有馬上往下說。他看見木架上的手套，走過去拿起來，撢掉灰，沒有戴上。\n\n「那年我替糧倉趕車。」他說，「在這裡裝麥子，下山三天，卸在城門口，再空著車上來。\n\n「城門裡有一道長廊，住滿了北邊來的人。我每次卸車，都有個女人抱著孩子站在那裡。她不問我糧食夠不夠。她只問：『山上那個窖，大不大？』我說，大。她就點點頭，把孩子換到另一邊肩膀上。\n\n「那時候，城裡沒有人睡覺。你們不知道那是什麼樣子。過了半夜，一條街的窗子還全都亮著。家家戶戶坐在床上，聽隔壁是不是藏了吃的。好好的鄰居，水桶碰一下，就能吵到天亮。\n\n「一月九日，我上來裝車。寇爾把數目念給我聽，二百四十袋。我不認得字，可是我會裝車。二百四十袋有多少，我閉上眼睛就知道。攤在這麼大的窖裡，矮矮一堆，到我的腰。寇爾說，明天起，各條街的人就要上來看了。\n\n「我就想到那個女人。我想，她要是走三天山路上來，只看見這麼矮矮的一堆，該有多害怕。」\n\n頭頂上的鍋子敲亂了拍子，有人大笑。莫里抬起頭聽著，等那一陣笑聲過去。\n\n「賣乾草的人都會一招。外面疊整齊，裡面留空，一車看起來就像兩車。我從天黑疊到天亮。最上面那一層沒有東西墊，我去拆了馬廄的門板。門板中間會往下垂，我又把門邊那副舊盔甲揹下來，讓牠站在中間撐著。我跟牠說：『你替我撐一下，我天亮就回來。不要讓人說這裡是空的。』\n\n「疊完，我走到門檻外面，回頭看了一眼。」\n\n他停住了。過了很久，才又開口。\n\n「滿的。」他說，「我明明知道裡面什麼也沒有。可是那一眼看過去，我也鬆了一口氣。我靠著門，站著就睡著了。一個多月，那是第一次。」\n\n沒有人出聲。希爾薇把燈往他腳邊挪近了一點。\n\n「我只想要一個晚上。讓他們睡一個晚上，隔天我就拆。可是隔天來了一條街，再隔一天，又來了一條。我要是拆了，大家就知道前面的人看錯了。我挑不出哪一天可以拆。我和別的車夫換了班，留在山上裝車。麥子要出門，我就從後面拿；拿走一袋，塞一袋稻草補回去。我每次進去，牠都問我：『天亮了嗎？』我說，還沒有。最後一袋出門那天，我站在這裡看，還是滿的。\n\n「水車街那半碗，我不知道。那本簿子我看過很多次，只看得出上面有字。剛才你念出來，我才知道。」\n\n他把手套翻過來，看著那道磨出來的溝。\n\n「今天他們在上面笑，我又聽見了，和那年一樣的聲音。我本來想，再等一下，等他們笑完。」他說，「你看，我又挑不出哪一天了。」",
+      "text": "莫里沒有馬上往下說。他看見木架上的手套，走過去拿起來，撢掉灰，沒有戴上。\n\n「那年我替糧倉趕車。」他說，「在這裡裝麥子，下山三天，卸在城門口，再空著車上來。\n\n「城門裡有一道長廊，住滿了北邊來的人。我每次卸車，都有個女人抱著孩子站在那裡。她不問我糧食夠不夠。她只問：『山上那個窖，大不大？』我說，大。她就點點頭，把孩子換到另一邊肩膀上。\n\n「那時候，城裡沒有人睡覺。你們不知道那是什麼樣子。過了半夜，一條街的窗子還全都亮著。家家戶戶坐在床上，聽隔壁是不是藏了吃的。好好的鄰居，水桶碰一下，就能吵到天亮。\n\n「一月九日，我上來裝車。寇爾把數目念給我聽，二百四十袋。我不認得字，可是我會裝車。二百四十袋有多少，我閉上眼睛就知道。攤在這麼大的窖裡，矮矮一堆，到我的腰。寇爾說，明天起，各條街的人就要上來看了。\n\n「我就想到那個女人。我想，她要是走三天山路上來，只看見這麼矮矮的一堆，該有多害怕。」\n\n頭頂上的鍋子敲亂了拍子，有人大笑。莫里抬起頭聽著，等那一陣笑聲過去。\n\n「賣乾草的人都會一招。外面疊整齊，裡面留空，一車看起來就像兩車。我從天黑疊到天亮。最上面那一層沒有東西墊，我去拆了馬廄的門板。門板中間會往下垂，我又把門邊那副舊盔甲揹下來，讓牠站在中間撐著。我跟牠說：『你替我撐一下，我天亮就回來。不要讓人說這裡是空的。』\n\n「疊完，我走到門檻外面，回頭看了一眼。」\n\n他停住了，把手套在褲子上擦了擦，才又開口。\n\n「滿的。」他說，「我明明知道裡面什麼也沒有。可是那一眼看過去，我也鬆了一口氣。我靠著門，站著就睡著了。一個多月，那是第一次。」\n\n沒有人出聲。希爾薇把燈往他腳邊挪近了一點。\n\n「我只想要一個晚上。讓他們睡一個晚上，隔天我就拆。可是隔天來了一條街，再隔一天，又來了一條。我要是拆了，大家就知道前面的人看錯了。我挑不出哪一天可以拆。我和別的車夫換了班，留在山上裝車。麥子要出門，我就從後面拿；拿走一袋，塞一袋稻草補回去。我每次進去，牠都問我：『天亮了嗎？』我說，還沒有。最後一袋出門那天，我站在這裡看，還是滿的。\n\n「水車街那半碗，我不知道。那本簿子我看過很多次，只看得出上面有字。剛才你念出來，我才知道。」\n\n他把手套翻過來，看著那道磨出來的溝。\n\n「今天他們在上面笑，我又聽見了，和那年一樣的聲音。我本來想，再等一下，等他們笑完。」他說，「你看，我又挑不出哪一天了。」",
       "glossary": [
         {
           "word": "長廊",
@@ -762,7 +789,8 @@
     "d12": {
       "type": "narration",
       "text": "昆恩站了起來，他比莫里高一個頭。大家以為他要罵人，他卻走到一旁，對著石壁站著，不肯看莫里。達克想過去勸他，走了一步，又退回來。",
-      "next": "d13"
+      "next": "d13",
+      "en": "Quinn stands up. He is much taller than Mori. But he does not shout. He turns to the stone wall and will not look at Mori."
     },
     "d13": {
       "type": "line",
@@ -775,19 +803,73 @@
     "t02": {
       "type": "tale",
       "title": "葛蘭說起那天早上",
-      "text": "葛蘭走到門檻外面，兩隻腳併攏，站得像一個等著看糧的人。\n\n「一月十日，天剛亮，我就站在這裡。」他說，「我知道窖裡剩二百四十袋。我一夜沒有睡，想好了一段話，要對上山的人說。連站在哪裡說，我都想好了。然後我走下來，看見一面牆。\n\n「我親手數過這座窖。我當然看得出那不是真的。這個人靠在門邊睡著了，」他看了莫里一眼，「眉毛上全是麥灰。我應該叫醒他，我應該說，拆掉。」\n\n他伸出手，停在半空中，像在比一件東西的高度。\n\n「右上角有一袋沒有放正，往外凸了一點。我走過去，把它推正了。」\n\n有人吸了一口氣。\n\n「就這樣。我把它推正，走上石階，對外面的人說：『可以看了。』我準備好的那段話，一個字也沒有用到。」葛蘭把手放下來，「莫里疊這面牆，是因為他不忍心看別人睡不著。我推正那一袋，是因為我自己想睡。這兩件事不一樣重。後來窖空了，我再也沒有下來過。你們今天要是沒有找到這裡，我會不會說？我剛才一直在想，我不知道。」\n\n莫里一直低著頭。幼龍走過去，用鼻子碰了碰他的手。\n\n「牠的手好痠。」幼龍說。\n\n「誰？」\n\n幼龍回頭看著那個洞。空盔甲還站在裡面，兩隻鐵手撐著木板，舉得筆直。牠等了十六年，沒有催過一聲。\n\n莫里的肩膀動了一下。他跨過門檻，跨過滾了一地的草袋，走到盔甲面前。他們兩個差不多高。他伸出沒有戴手套的那隻手，放在生鏽的鐵手上。\n\n「天亮了。」他說，「我回來了。放下來吧，老朋友。裡面是空的，可以說了。」\n\n盔甲沒有動。過了好一會兒，才聽見很輕的一聲，是鐵和鐵分開的聲音。木板一寸一寸往下降，希爾薇和達克從兩邊接住。草袋滑下來，落在地上，幾乎沒有聲音。\n\n木板都搬走了，盔甲的手還舉在半空中。牠忘了該怎麼放。莫里握住牠的手腕，先放下左邊，再放下右邊，像替睡著的孩子把手收進被子裡。\n\n「辛苦了。」他說，「我說天亮就回來，害你等了這麼久。」",
+      "text": "葛蘭走到門檻外面，兩隻腳併攏，站得像一個等著看糧的人。\n\n「一月十日，天剛亮，我就站在這裡。」他說，「我知道窖裡剩二百四十袋。我一夜沒有睡，想好了一段話，要對上山的人說。連站在哪裡說，我都想好了。然後我走下來，看見一面牆。\n\n「我親手數過這座窖。我當然看得出那不是真的。這個人靠在門邊睡著了，」他看了莫里一眼，「眉毛上全是麥灰。我應該叫醒他，我應該說，拆掉。」\n\n他伸出手，舉到耳朵旁邊，像在比一件東西的高度。\n\n「右上角有一袋沒有放正，往外凸了一點。我走過去，把它推正了。」\n\n有人吸了一口氣。\n\n「就這樣。我把它推正，走上石階，對外面的人說：『可以看了。』我準備好的那段話，一個字也沒有用到。」葛蘭把手放下來，「莫里疊這面牆，是因為他不忍心看別人睡不著。我推正那一袋，是因為我自己想睡。後來窖空了，我再也沒有下來過。你們今天要是沒有找到這裡，我會不會說？我剛才一直在想，我不知道。」\n\n莫里一直低著頭。幼龍走過去，用鼻子碰了碰他的手。\n\n「牠的手好痠。」幼龍說。\n\n「誰？」\n\n幼龍回頭看著那個洞。空盔甲還站在裡面，兩隻鐵手撐著木板，舉得筆直。牠等了十六年，沒有催過一聲。\n\n莫里的肩膀動了一下。他跨過門檻，跨過滾了一地的草袋，走到盔甲面前。他們兩個差不多高。他伸出沒有戴手套的那隻手，放在生鏽的鐵手上。\n\n「天亮了。」他說，「我回來了。放下來吧，老朋友。裡面是空的，可以說了。」\n\n「真的可以說嗎？」盔甲問。\n\n「可以。」\n\n「空的。」盔甲很小聲地說。牠停了停，又說了一次，大聲一點，「空的！裡面什麼也沒有！我好久好久以前就想說了！」\n\n然後才聽見很輕的一聲，是鐵和鐵分開的聲音。木板一寸一寸往下降，希爾薇和達克從兩邊接住。草袋滑下來，落在地上，幾乎沒有聲音。\n\n木板都搬走了，盔甲的手還舉在半空中。牠忘了該怎麼放。莫里握住牠的手腕，先放下左邊，再放下右邊，像替睡著的孩子把手收進被子裡。\n\n「辛苦了。」他說，「我說天亮就回來，害你等了這麼久。」",
       "glossary": [
         {
           "word": "併攏",
           "meaning": "靠在一起，中間不留空"
+        },
+        {
+          "word": "不忍心",
+          "meaning": "心裡捨不得，不想看到別人難過"
         }
       ],
+      "next": "d13b"
+    },
+    "d13b": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "等一下。大人，那一年您要是說實話，會怎樣？",
+      "en": "Wait. My lord, what if you had told us the truth that year?",
+      "next": "d13c"
+    },
+    "d13c": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "整座城的人會上山來搶這二百四十袋。先到的人搬走，後到的人，連袋子也沒有。",
+      "en": "The whole city would come to take these bags. The first people would get them all. The others would get nothing.",
+      "next": "d13e"
+    },
+    "d13e": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "有這面牆，大家照樣排隊，一天領一次。牆擋了十二天，南邊的糧車就到了。那個冬天，城裡沒有一條街斷過糧。",
+      "en": "But people saw the wall, so they waited in line. Twelve days later, new wheat came from the south. No street went hungry.",
+      "listen": "south",
+      "next": "d13f"
+    },
+    "d13f": {
+      "type": "narration",
+      "text": "昆恩轉過身來，看著那面塌掉的牆，又看看莫里。他的臉紅一陣，白一陣，兩隻手不知道該往哪裡放。",
+      "en": "Quinn turns around. He looks at the broken wall, and then he looks at Mori. He does not know what to do with his hands.",
+      "next": "d13d"
+    },
+    "d13d": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "我們街上三百多個人，那年都活下來了。……我不知道該生氣，還是該謝你們。",
+      "en": "Three hundred people lived on our street, and we all came through that winter. I do not know if I should be angry or say thank you.",
+      "next": "d13g"
+    },
+    "d13g": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "沒有上山來看的地方呢？寫信來借糧的那個地方，他們也以為這裡是滿的嗎？",
+      "en": "What about the people who did not come up here? One place wrote to you for wheat. Did they think this room was full, too?",
+      "listen": "wrote",
+      "next": "d13h"
+    },
+    "d13h": {
+      "type": "narration",
+      "text": "葛蘭沒有回答。他的手還扶著門框，扶得指節都白了，才慢慢放下來。",
+      "en": "Glenn does not answer. His hand stays on the door for a long time.",
       "next": "d14"
     },
     "d14": {
       "type": "narration",
       "text": "樓上的鍋子還在敲。石階口探進一張小臉，是尼爾：「大家說今晚可以一個人煮兩瓢，是真的嗎？」莫里張開嘴，不知道該怎麼告訴他。",
-      "next": "d15"
+      "next": "d15",
+      "en": "Upstairs, the pots are still loud. Niall looks down from the steps. \"Can we really have two scoops tonight?\" he asks. Mori cannot answer."
     },
     "d15": {
       "type": "choice",
@@ -835,7 +917,8 @@
     "e01": {
       "type": "narration",
       "text": "莫里把掉在地上的帽子撿起來，拍掉灰，沒有戴，塞進懷裡。空盔甲跟在他後面，他走一步，牠也走一步。看來牠也想陪他去。",
-      "next": "e02"
+      "next": "e02",
+      "en": "Mori picks up his hat and puts it in his coat. The armor walks behind him, step by step. I think it wants to go with him."
     },
     "e02": {
       "type": "branch",
@@ -848,7 +931,7 @@
     "t03": {
       "type": "tale",
       "title": "莫里上去告訴大家",
-      "text": "大廳裡熱鬧得像過節。鍋蓋、水桶、木勺，能敲的都拿出來敲了。兩個礦工勾著手臂轉圈子，轉得帽子都飛了。\n\n莫里站上一個倒扣的木箱。\n\n「我騙了大家。」他說。\n\n誰也沒聽見。他平常說笑話，隔著一間屋子都聽得到，這一次，聲音卻卡在喉嚨裡。\n\n「沒有麥子。」他又說，「裡面是稻草。」\n\n最前面的人停下來了，接著是第二排。聲音是一圈一圈停的，鍋子一個，水桶一個。最後只剩珊妮坐在地上，拿湯匙敲著自己的木碗，叩，叩，叩，敲得很高興。她的母親早就坐在她旁邊了，沒有去拿走那支湯匙。\n\n莫里把事情從頭說了一遍。他說得不好，前後顛倒，說到盔甲，又倒回去說門板。有好幾次他停下來找字，你以為他就要停在那裡了。你站在他旁邊，沒有替他說。\n\n說完了。珊妮的母親一直看著他。貝琪張開嘴，柯爾碰了碰她的手肘，她又把嘴閉上。最後，瓦奶奶問：\n\n「那明天呢？」\n\n莫里答不出來。葛蘭也沒有開口。他只是轉過頭，去看牆上那塊木板。\n\n尼爾走過去，用手指點著念：「四日。二十四個人，每人每日一瓢。」他念了兩遍，回過頭來，「這個，也是稻草嗎？」\n\n「不是。」你說，「早上一瓢一瓢量的，九十六瓢。」\n\n「那明天就還是一瓢。」瓦奶奶說，「和今天一樣。」\n\n她在木箱旁邊坐下來。有人嘆了一口氣，有人把鍋蓋放回鍋子上。其實什麼也沒有少，早上有的麥子，現在全都還在。只是剛才有那麼一會兒，大家以為可以吃九百天。\n\n大家散開以後，你看見昆恩端著一杯熱水，走到通鋪的角落，在莫里旁邊坐下。\n\n「我今晚一定睡不著。」昆恩說。\n\n「我知道。」莫里說。\n\n「我還在生氣。」\n\n「我知道。」\n\n兩個人並排坐著，看著壁爐裡最後一點火。過了很久，昆恩把那杯水推過去一點，問：\n\n「賣乾草那一招，到底是怎麼疊的？」",
+      "text": "大廳裡熱鬧得像過節。鍋蓋、水桶、木勺，能敲的都拿出來敲了。兩個礦工勾著手臂轉圈子，轉得帽子都飛了。\n\n莫里站上一個倒扣的木箱。\n\n「我騙了大家。」他說。\n\n誰也沒聽見。他平常說笑話，隔著一間屋子都聽得到，這一次，聲音卻卡在喉嚨裡。\n\n「沒有麥子。」他又說，「裡面是稻草。」\n\n最前面的人停下來了，接著是第二排。聲音是一圈一圈停的，鍋子一個，水桶一個。最後只剩珊妮坐在地上，拿湯匙敲著自己的木碗，叩，叩，叩，敲得很高興。她的母親早就坐在她旁邊了，沒有去拿走那支湯匙。\n\n莫里把事情從頭說了一遍。他說得不好，前後顛倒，說到盔甲，又倒回去說門板。有好幾次他停下來找字，你以為他就要停在那裡了。你站在他旁邊，沒有替他說。\n\n說完了。珊妮的母親一直看著他。貝琪張開嘴，柯爾碰了碰她的手肘，她又把嘴閉上。最後，瓦奶奶問：\n\n「那明天呢？」\n\n莫里答不出來。葛蘭也沒有開口。他只是轉過頭，去看牆上那塊木板。\n\n尼爾走過去，用手指點著念：「四日。二十四個人，每人每日一瓢。」他念了兩遍，回過頭來，「這個，也是稻草嗎？」\n\n「不是。」你說，「早上一瓢一瓢量的，九十六瓢。」\n\n「那明天就還是一瓢。」瓦奶奶說，「和今天一樣。」\n\n她在木箱旁邊坐下來。有人嘆了一口氣，有人把鍋蓋放回鍋子上。其實什麼也沒有少，早上有的麥子，現在全都還在。只是剛才有那麼一會兒，大家以為可以吃九百天。\n\n大家散開以後，你看見昆恩端著一杯熱水，走到通鋪的角落，在莫里旁邊坐下。\n\n「我今晚一定睡不著。」昆恩說。\n\n「我知道。」莫里說。\n\n「我還在生氣。」\n\n「我知道。」\n\n兩個人並排坐著，看著壁爐裡最後一點火。火快熄的時候，昆恩把那杯水推過去一點，問：\n\n「賣乾草那一招，到底是怎麼疊的？」",
       "glossary": [
         {
           "word": "顛倒",
@@ -879,12 +962,13 @@
     "e04": {
       "type": "narration",
       "text": "那天晚上，每個人底下都墊了厚厚一層稻草。壁爐的火照例在睡前熄了，屋裡第一次不覺得冷。只有門縫底下還鑽進來一道風，把燈火吹得斜向一邊。",
-      "next": "t05"
+      "next": "t05",
+      "en": "That night, everyone has thick, dry straw to sleep on. For the first time, the room does not feel cold. But a little wind still comes in under the door."
     },
     "t05": {
       "type": "tale",
       "title": "珊妮的媽媽半夜來找莫里",
-      "text": "後半夜，燈油淺了。你翻了個身，看見諾姆的妻子站在通鋪的角落。珊妮睡在她肩膀上，手裡握著一根稻草。昆恩靠著牆，張著嘴，終於睡著了。\n\n「我娘家在鐘樓街。」她說。\n\n莫里坐了起來。\n\n「那年我十二歲。我爸爸帶我上山，走了三天，鞋底都磨破了。」她的聲音很輕，怕吵醒女兒，「我問，為什麼最上面那一層是平的。有人給了我半塊麵包，叫我快吃。」\n\n莫里低下頭，看著自己的手，好像那半塊麵包還在上面。\n\n「你走了以後，」過了好一會兒，他說，「我爬上去，把最上面那一層弄亂了一點。」\n\n「我知道。」\n\n莫里抬起頭來。\n\n「我在門口又回頭看了一次。」她說，「最上面那一層，剛才還平平的，忽然就不平了。我想叫我爸爸看。可是他正在跟旁邊的人握手，笑得好大聲。我已經一個冬天沒有看過他笑了。我就想，大概是我看錯了。」\n\n珊妮在她肩上動了動，嘴巴嚼了兩下，又睡著了。\n\n「我沒有跟任何人說過。後來嫁了人，搬了家，連我自己也覺得，是小時候記錯了。」她把孩子往上托了托，「今天你們在底下念那本簿子，我站在石階上，腿都軟了。原來我沒有看錯。後來我先上去了。鍋子敲得那麼響，有人拉著我一起跳。我也跟著跳了，沒有說。」\n\n「對不……」莫里說到一半，說不下去。\n\n她沒有說沒關係，也沒有走開。她在他旁邊的稻草上坐下來，把珊妮放在兩個人中間，拿毯子蓋好。\n\n「她最近開始問為什麼了。」母親說，「天為什麼黑，雪為什麼冷，一天問一百遍。」\n\n「你怎麼回答？」\n\n「我也不是每一題都會。」她打了個呵欠，「可是我想好了。以後她要是問我，為什麼上面是平的，我就帶她爬上去看。」",
+      "text": "後半夜，燈油淺了。你翻了個身，看見諾姆的妻子站在通鋪的角落。珊妮睡在她肩膀上，手裡握著一根稻草。昆恩靠著牆，張著嘴，終於睡著了。\n\n「我娘家在鐘樓街。」她說。\n\n莫里坐了起來。\n\n「那年我十二歲。我爸爸帶我上山，走了三天，鞋底都磨破了。」她的聲音很輕，怕吵醒女兒，「我問，為什麼最上面那一層是平的。有人給了我半塊麵包，叫我快吃。」\n\n莫里低下頭，看著自己的手，好像那半塊麵包還在上面。\n\n「你走了以後，」他說，「我爬上去，把最上面那一層弄亂了一點。」\n\n「我知道。」\n\n莫里抬起頭來。\n\n「我在門口又回頭看了一次。」她說，「最上面那一層，剛才還平平的，忽然就不平了。我想叫我爸爸看。可是他正在跟旁邊的人握手，笑得好大聲。我已經一個冬天沒有看過他笑了。我就想，大概是我看錯了。」\n\n珊妮在她肩上動了動，嘴巴嚼了兩下，又睡著了。\n\n「我沒有跟任何人說過。後來嫁了人，搬了家，連我自己也覺得，是小時候記錯了。」她把孩子往上托了托，「今天你們在底下念那本簿子，我站在石階上，腿都軟了。原來我沒有看錯。後來我先上去了。鍋子敲得那麼響，有人拉著我一起跳。我也跟著跳了，沒有說。」\n\n「對不……」莫里說到一半，說不下去。\n\n她沒有說沒關係，也沒有走開。她在他旁邊的稻草上坐下來，把珊妮放在兩個人中間，拿毯子蓋好。\n\n「她最近開始問為什麼了。」母親說，「天為什麼黑，雪為什麼冷，一天問一百遍。」\n\n「你怎麼回答？」\n\n「我也不是每一題都會。」她打了個呵欠，「可是我想好了。以後她要是問我，為什麼上面是平的，我就帶她爬上去看。」",
       "glossary": [
         {
           "word": "通鋪",
@@ -916,7 +1000,8 @@
     "e07": {
       "type": "narration",
       "text": "牠說得太小聲，沒有人聽見，話一說完，牠自己也睡著了。門縫底下的風鑽進來，繞過每一雙靴子，又從屋頂上某個地方溜走了。",
-      "next": "e08"
+      "next": "e08",
+      "en": "It speaks too softly, and nobody hears. Then it falls asleep, too. The wind comes in under the door, goes past the boots, and finds its way out."
     },
     "e08": {
       "type": "branch",

@@ -4,13 +4,13 @@
   "curriculum": ["數 R-5-1", "國 Bc-III-3", "國 Be-III-1"],
   "grade": 5,
   "thread": "main",
-  "act": 3,
+  "act": 4,
   "status": "published",
   "zone": "silent-granary",
   "giver": "量麥石斗",
   "note": "石斗要找一個「平均」，找了十六年都沒有找到。牠說樓上有一張葛蘭寫的舊報告不對勁，請你們上去看看。",
   "needs": [
-    "done:m5-snowbound"
+    "done:m5-one-more-scoop"
   ],
   "cast": {
     "apprentice": "布莉",
@@ -162,12 +162,14 @@
     "a01": {
       "type": "narration",
       "text": "困在山上的第四天，天一亮，大廳裡就吵了起來。鐵鍊喀啦喀啦響，一個人喊「放」，一個人喊「不要放」，接著咚的一聲，一塊大石頭滾到你腳邊才停住。",
-      "next": "a02"
+      "next": "a02",
+      "en": "It is your fourth day on the mountain. Loud voices come from the hall. \"Let go!\" \"No, do not let go!\" Then a big stone rolls to your feet."
     },
     "a02": {
       "type": "narration",
       "text": "石梯旁邊有一個運貨的吊籃，布莉和古妮姊妹正在修。吊籃裡蹲著一個石頭做的量麥斗，說要上樓去找「平均」。可是籃子離地半個人高，不肯上，也不肯下。",
-      "next": "a03"
+      "next": "a03",
+      "en": "Bree and Gwen are fixing a big basket that carries things upstairs. A stone measure sits in it. It wants to go up and find \"the average.\""
     },
     "a03": {
       "type": "line",
@@ -209,7 +211,8 @@
     "a08": {
       "type": "narration",
       "text": "布莉指了指吊籃。掛上十六袋以後，籃子往上跳一下，又往下掉一下，跳了半天，卡在半空中不動了。古妮雙手抱胸，說她還是覺得十六很公道。",
-      "next": "a09"
+      "next": "a09",
+      "en": "With sixteen bags, the basket jumps up and falls down again. Then it stops in the air. Gwen still thinks that sixteen is fair."
     },
     "a09": {
       "type": "line",
@@ -222,7 +225,8 @@
     "a10": {
       "type": "narration",
       "text": "石斗在籃子裡慢慢轉過身來。牠肚子上原本刻著一行字，現在淺得快要看不見了，看來牠也忘了自己是誰。牠先看看你的左手，再看看你的右手，好像在找什麼。",
-      "next": "a11"
+      "next": "a11",
+      "en": "The stone measure turns around. The words on its belly are almost gone. It has forgotten who it is. It looks at your hands, one after the other."
     },
     "a11": {
       "type": "line",
@@ -250,17 +254,41 @@
       "speaker": "grain-measure",
       "text": "請你們去找一個平均來，放進我肚子裡，讓我量一量。量完了，我就從籃子裡下去。",
       "en": "Go and find an average, and put it in my belly. When I have measured it, I will come down.",
+      "next": "a14b"
+    },
+    "a14b": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "平均！我也聽過這兩個字。十六年前的春天，雪剛融，有人站在城門口念一張報告，說是葛蘭大人寫的。",
+      "en": "I know that word! Sixteen years ago, a man read a report at the city gate. Lord Glenn wrote it.",
+      "listen": "gate",
+      "next": "a14c"
+    },
+    "a14c": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "「前四十日，平均每日十六袋，一切如常。」我站在底下一直想，那個十六，到底是哪一天？",
+      "en": "\"Sixteen bags a day on average, and all is well.\" I stood there and thought, \"Which day was sixteen?\"",
+      "next": "a14d"
+    },
+    "a14d": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "那張紙，還在樓上。",
+      "en": "That paper is still upstairs.",
       "next": "a15"
     },
     "a15": {
       "type": "narration",
       "text": "布莉和古妮都看著你，誰也不知道該去哪裡找。在旁邊添柴的巴特聽見了，拍拍手就往外跑。「平均嘛！」他邊跑邊喊，「這還不簡單！我鍋子裡就有！」",
-      "next": "b01"
+      "next": "b01",
+      "en": "Nobody knows where to look. Then Bart claps his hands and runs out. \"An average? That is easy!\" he shouts. \"I have one in my pot!\""
     },
     "b01": {
       "type": "narration",
       "text": "困了四天，大家總算有一件好玩的事可以做，都帶著自己找到的「平均」去給石斗量。過了半個上午，米菈坐在通鋪的長桌前面，正把最後一行字吹乾。",
-      "next": "b02"
+      "next": "b02",
+      "en": "At last there is something fun to do. Everyone brings an \"average\" to the stone measure. Later, Mira sits at the long table with her notes."
     },
     "b02": {
       "type": "line",
@@ -371,12 +399,14 @@
     "b06": {
       "type": "narration",
       "text": "沒有人回答。你看見葛蘭一個人坐在通鋪最裡面，背對著大家，一口接一口地喝湯。你走過去看了一眼，他的碗早就空了，他是在假裝沒有聽見。",
-      "next": "c01"
+      "next": "c01",
+      "en": "Nobody answers. You see Glenn at the back of the room. He is eating soup, but his bowl is empty. He does not want to hear the question."
     },
     "c01": {
       "type": "narration",
       "text": "你們回到大廳，告訴石斗沒有找到。牠還蹲在籃子裡，對著一粒麥子說話：「你是十二，還是二十？」牠嘆了一口氣，把麥子放下，又挑起另外一粒。",
-      "next": "c02"
+      "next": "c02",
+      "en": "You go back to the hall. The stone measure is talking to a grain of wheat. \"Are you twelve, or are you twenty?\" it asks, and picks up another."
     },
     "c02": {
       "type": "line",
@@ -396,7 +426,8 @@
     "c04": {
       "type": "narration",
       "text": "石斗急得在籃子裡打轉，麥粒像冰雹一樣飛出來。布莉拉住木閘，古妮抱緊粗繩，好不容易把籃子放到地上。石斗滾了出來，剛好堵在石梯口，誰也上不了樓。",
-      "next": "c05"
+      "next": "c05",
+      "en": "The measure turns around and around, and wheat flies everywhere. The sisters bring the basket down. The measure rolls out and stops in front of the stairs."
     },
     "c05": {
       "type": "line",
@@ -428,7 +459,7 @@
     "t01": {
       "type": "tale",
       "title": "四十堆石子",
-      "text": "「叫我量平均的，是司庫大人。那是十六年前春天的事。」石斗說。牠的聲音不抖了，聽起來像從一口深井裡傳上來。\n\n「雪剛融，倉也空了。葛蘭大人一個人住在樓上，桌上點著燈。他叫人把我抬到桌子旁邊，倒了一大袋石子出來，一顆代表一袋麥。前面二十天，一天十二顆。後面二十天，一天二十顆。他排了四十堆，從桌子這一頭排到那一頭，桌子不夠用，又排到地上。\n\n「然後，他伸出手，把它們全部推在一起。\n\n「嘩啦一聲，四十堆變成一堆。他從頭分過，這一次，每一堆都是十六顆。四十堆，一模一樣高，整整齊齊。他蹲在那裡看了很久，說：『這樣好看。』\n\n「我說，大人，這不是原來那四十堆。\n\n「他說，數目是一樣的，還是六百四十。你量量看。\n\n「我量了，六百四十，分毫不差。他沒有騙我。可是我總覺得不對。我又問，大人，十六是哪一天？他說，不是哪一天，是平均。我說，那麼請您把平均放進來，讓我量量看。」\n\n「他怎麼說？」你問。\n\n「他沒有說話，把燈吹熄，下樓去了。」石斗說，「我以為他是去拿平均來給我。」\n\n古妮吸了一下鼻子，說是灰塵。布莉低著頭解繩子上的結，解了半天，那裡根本沒有結。\n\n「等到第三年，我想，平均說不定很重，他一個人搬不動，我就自己一階一階走下來找他。」石斗說，「樓下只有一盞燈，和一個不說話的人。我不敢問，就一直量。」\n\n「量了十六年？」幼龍說。\n\n「我怕他拿來的時候，我不在。」\n\n牠伸出一隻短短的石腳，把地上的石子分成兩小堆，一堆十二顆，一堆二十顆，中間空著。牠看了看中間空著的地方，把腳縮了回去。\n\n「放得進來的，只有這個，和這個。」牠抬起頭，望著石梯，「樓上的帳箱裡，有一張他寫的紙。他念過一遍給我聽，每一個數目我都量過，全是真的。可是那張紙還是不對。哪裡不對，我說不出來。」\n\n牠往旁邊讓開一步。\n\n「你們認得字，幫我上去看看。」",
+      "text": "「叫我量平均的，是司庫大人。那是十六年前春天的事。」石斗說。牠的聲音不抖了，聽起來像從一口深井裡傳上來。\n\n「雪剛融，倉也空了。葛蘭大人一個人住在樓上，桌上點著燈。他叫人把我抬到桌子旁邊，倒了一大袋石子出來，一顆代表一袋麥。前面二十天，一天十二顆。後面二十天，一天二十顆。他排了四十堆，從桌子這一頭排到那一頭，桌子不夠用，又排到地上。\n\n「然後，他伸出手，把它們全部推在一起。\n\n「嘩啦一聲，四十堆變成一堆。他從頭分過，這一次，每一堆都是十六顆。四十堆，一模一樣高，整整齊齊。他蹲下來，從左邊看，再從右邊看，說：『這樣好看。』\n\n「我說，大人，這不是原來那四十堆。\n\n「他說，數目是一樣的，還是六百四十。你量量看。\n\n「我量了，六百四十，分毫不差。他沒有騙我。可是我總覺得不對。我又問，大人，十六是哪一天？他說，不是哪一天，是平均。我說，那麼請您把平均放進來，讓我量量看。」\n\n「他怎麼說？」你問。\n\n「他沒有說話，把燈吹熄，下樓去了。」石斗說，「我以為他是去拿平均來給我。」\n\n古妮吸了一下鼻子，說是灰塵。布莉低著頭解繩子上的結，解了半天，那裡根本沒有結。\n\n「等到第三年，我想，平均說不定很重，他一個人搬不動，我就自己一階一階走下來找他。」石斗說，「樓下只有一盞燈，和一個不說話的人。我不敢問，就一直量。」\n\n「量了十六年？」幼龍說。\n\n「我怕他拿來的時候，我不在。」\n\n牠伸出一隻短短的石腳，把地上的石子分成兩小堆，一堆十二顆，一堆二十顆，中間空著。牠看了看中間空著的地方，把腳縮了回去。\n\n「放得進來的，只有這個，和這個。」牠抬起頭，望著石梯，「樓上的帳箱裡，有一張他寫的紙。他念過一遍給我聽，每一個數目我都量過，全是真的。可是那張紙還是不對。哪裡不對，我說不出來。」\n\n牠往旁邊讓開一步。\n\n「你們認得字，幫我上去看看。」",
       "glossary": [
         {
           "word": "司庫",
@@ -459,17 +490,20 @@
     "c11": {
       "type": "narration",
       "text": "布莉照著掛上石頭，這一次，籃子穩穩地升了起來。古妮瞪著那堆石頭，小聲說：「不是十二，不是二十，連十六也不是。」她氣得踢了石頭一下，把自己的腳趾踢痛了。",
-      "next": "c12"
+      "next": "c12",
+      "en": "Bree puts on the right stones, and the basket goes up slowly. \"Not twelve, not twenty, and not sixteen!\" says Gwen. She kicks a stone and hurts her toe."
     },
     "c12": {
       "type": "narration",
-      "text": "瓦奶奶聽說樓上有那張報告，也要跟去看。她說報告上那個「十六」，她想了十六年都沒有想通。你和希爾薇一人扶一邊，陪她從石梯慢慢走上去。",
-      "next": "d01"
+      "text": "瓦奶奶也要跟去看。她說，今天一定要弄清楚十六是哪一天。你和希爾薇一人扶一邊，陪她從石梯慢慢走上去。走到一半，她叫你們不要扶那麼緊，她又不是麵粉。",
+      "next": "d01",
+      "en": "Granny Wa wants to see the report, too. You and Sylvie help her up the stairs. \"Do not hold me so tight,\" she says. \"I am not a bag of flour!\""
     },
     "d01": {
       "type": "narration",
       "text": "帳房裡積了厚厚一層灰。帳箱沒有上鎖，掀開箱蓋，最上面放著一張鑲藍邊的羊皮紙，折得四四方方，看得出折的人很用心。",
-      "next": "d02"
+      "next": "d02",
+      "en": "The room upstairs is full of dust. The box is not locked. On top, you find a paper with a blue line around it. Someone folded it with great care."
     },
     "d02": {
       "type": "line",
@@ -592,7 +626,8 @@
     "d05": {
       "type": "narration",
       "text": "樓梯咚、咚、咚地響，石斗自己走上來了。牠請你把報告念一遍，聽完，挺起肚子，學大人物的樣子清了清喉嚨。",
-      "next": "d06"
+      "next": "d06",
+      "en": "The stone measure comes up the stairs all by itself. It asks you to read the report. Then it stands tall, like a very important man."
     },
     "d06": {
       "type": "line",
@@ -658,7 +693,8 @@
     "d09": {
       "type": "narration",
       "text": "樓梯口有人咳了一聲。葛蘭站在那裡，一隻手扶著牆，不知道聽了多久。石斗剛才還在學大人物，趕快把肚子縮了回去。",
-      "next": "d10"
+      "next": "d10",
+      "en": "Someone is standing at the top of the stairs. It is Glenn. How long was he there? The measure quickly makes its belly small again."
     },
     "d10": {
       "type": "line",
@@ -678,7 +714,7 @@
     "t02": {
       "type": "tale",
       "title": "葛蘭為什麼只寫到第四十日",
-      "text": "「因為第四十日最好看。」葛蘭說。\n\n他走到高桌前面，用袖子擦出一塊乾淨的地方，把報告放下來，撫平。\n\n「六百四十，除以四十，剛好十六。如果多算一天，算到第四十一日，就變成十六袋又多一點點。那一點點除不完，寫起來很長，拖在後面，像一條尾巴。我不喜歡尾巴。」\n\n石斗點點頭，表示牠也不喜歡。\n\n「這是我對自己說的理由。」葛蘭說，「這張紙，我寫了三個晚上。每一個數目，我核對了五遍。我對自己說，只要每個字都是真的，我就沒有騙人。你們看，老鼠的事，我也寫了。」\n\n他的手指順著紙上的字往下滑，滑到第五項，停在那裡。\n\n「其實，再往下八天，」他說，「十二月二十日，灰渡寄信來要糧食，我沒有去數，就答應了。只要寫到那一天，我就要把這件事也寫出來。所以我停在第四十日。停在那裡，沒有人會問我。」\n\n「『四十日以後之支用，另行呈報。』」你把那一行念出來。\n\n「我沒有另行呈報。」葛蘭說，「也沒有人來問。那時候我想，議事廳一定會派人上山。他們會說，十六？哪一天是十六？我每天坐在這裡等，連要怎麼回答都想好了。有時候聽見馬蹄聲，我就把衣服拉平，站起來。」\n\n他拿起那張手掌大的回條，看了一眼。\n\n「等到的，是這個。」\n\n甚好，不必細看。\n\n「我應該要高興的。」他說。\n\n帳房裡靜了好一會兒。瓦奶奶坐在另一個帳箱上，兩隻腳搆不著地，也忘了要下來。你忽然想起寇爾的門簿。那本簿子十六年來掛在門口，誰都可以翻開；這張報告在城門口大聲念過，卻沒有人聽出少了什麼。\n\n葛蘭轉過身，對著石斗，規規矩矩行了一個禮，像從前在議事廳裡行的那一種。\n\n「我叫你量一件沒有的東西，」他說，「還讓你等了十六年。對不起。」\n\n石斗想了很久。從來沒有人向牠道過歉，牠不知道該怎麼回答。\n\n「沒關係。」牠說，「反正我本來就不太會走路。」",
+      "text": "「因為第四十日最好看。」葛蘭說。\n\n他走到高桌前面，用袖子擦出一塊乾淨的地方，把報告放下來，撫平。\n\n「六百四十，除以四十，剛好十六。如果多算一天，算到第四十一日，就變成十六袋又多一點點。那一點點除不完，寫起來很長，拖在後面，像一條尾巴。我不喜歡尾巴。」\n\n石斗點點頭，表示牠也不喜歡。\n\n「這是我對自己說的理由。」葛蘭說，「這張紙，我寫了三個晚上。每一個數目，我核對了五遍。我對自己說，只要每個字都是真的，我就沒有騙人。你們看，老鼠的事，我也寫了。」\n\n他的手指順著紙上的字往下滑，滑到第五項，停在那裡。\n\n「其實，再往下八天，」他說，「十二月二十日，有個地方寄信來借糧。我沒有去數，就答應了。只要寫到那一天，我就要把這件事也寫出來。所以我停在第四十日。停在那裡，沒有人會問我。」\n\n「『四十日以後之支用，另行呈報。』」你把那一行念出來。\n\n「我沒有另行呈報。」葛蘭說，「也沒有人來問。那時候我想，議事廳一定會派人上山。他們會說，十六？哪一天是十六？我每天坐在這裡等，連要怎麼回答都想好了。有時候聽見馬蹄聲，我就把衣服拉平，站起來。」\n\n「馬是來做什麼的？」小龍問。\n\n「送鹽的。」\n\n他拿起那張手掌大的回條，看了一眼。\n\n「等到的，是這個。」\n\n甚好，不必細看。\n\n「我應該要高興的。」他說，「議事廳有十二張椅子，坐著十二個很聰明的人。他們不是看不懂。這句話的意思是，糧食的數目，都聽衡塔的，衡塔說夠，就是夠。」他把回條放回報告上面，對齊了邊，「衡塔就是我。」\n\n沒有人接話。瓦奶奶坐在另一個帳箱上，兩隻腳搆不著地，也忘了要下來。你忽然想起寇爾的門簿。那本簿子十六年來掛在門口，誰都可以翻開；這張報告在城門口大聲念過，卻沒有人說聽不懂。\n\n葛蘭轉過身，對著石斗，規規矩矩行了一個禮，像從前在議事廳裡行的那一種。\n\n「我叫你量一件沒有的東西，」他說，「還讓你等了十六年。對不起。」\n\n石斗的肚子裡咕嚕響了一聲。從來沒有人向牠道過歉，牠不知道該怎麼回答。\n\n「沒關係。」牠說，「反正我本來就不太會走路。」",
       "glossary": [
         {
           "word": "撫平",
@@ -698,7 +734,8 @@
     "e01": {
       "type": "narration",
       "text": "葛蘭抽出一張空白的羊皮紙，鋪在高桌上，再替鵝毛筆蘸好墨。你以為他要自己重寫一張報告，他卻把筆轉過來，筆桿朝外，遞到你面前。",
-      "next": "e02"
+      "next": "e02",
+      "en": "Glenn puts a clean piece of paper on the desk. You think that he will write a new report. But he turns the pen around and gives it to you."
     },
     "e02": {
       "type": "line",
@@ -791,20 +828,41 @@
           "explanation": "她找不到自己，是因為報告沒有寫用量從哪一天、因為誰而改變。這一行把日子、來的人和二十袋寫在一起。只寫北方人進城、一切如常，還是看不出麥子的用量變了。"
         }
       ],
+      "next": "e04b"
+    },
+    "e04b": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "葛蘭大人，我今天總算可以問了。一隻老鼠，你寫了兩行。城門外來了幾百個人，你為什麼一個字也沒有寫？",
+      "en": "My lord, now I can ask you. You wrote two lines about one mouse. Hundreds of people came to the gate. Why did you not write one word?",
+      "listen": "mouse",
+      "next": "e04c"
+    },
+    "e04c": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "……我希望有人這樣問我。",
+      "en": "I wanted someone to ask me that.",
+      "next": "e04d"
+    },
+    "e04d": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "我那時候站在最後一排。我以為只有我一個人聽不懂，就不敢問。",
+      "en": "I was in the last row. I thought that I was the only one who did not understand, so I did not ask.",
       "next": "e05"
     },
     "e05": {
       "type": "line",
       "speaker": "glenn",
-      "expr": "sad",
-      "text": "那一天城門官來問我，我沒有重算就說「夠」。後來大家越吃越少，都是因為我這句話。是我錯了。",
-      "en": "I said, \"We have enough,\" but I did not count again. That was my mistake.",
-      "listen": "mistake",
+      "text": "城門官來問我，我沒有重算就說夠。我說了夠，就再也沒有人去數。",
+      "en": "The gatekeeper asked me, and I said, \"We have enough.\" I did not count again. After that, nobody counted.",
       "next": "e06"
     },
     "e06": {
       "type": "narration",
-      "text": "瓦奶奶看著葛蘭，看了很久。十六年前，她只聽人喊過「司庫大人說夠」，今天才知道，說這句話的人根本沒有數。樓下傳來巴特攪鍋子的聲音。",
+      "text": "瓦奶奶看著葛蘭。她想起那天晚上，城門官一路跑回來，靴子上全是雪，喊著：「司庫大人說夠！」樓下傳來巴特攪鍋子的聲音，一圈，又一圈。",
+      "en": "Granny Wa looks at Glenn for a long time. She remembers the man at the gate. \"Lord Glenn says we have enough!\" he shouted. Below, Bart is making soup.",
       "next": "e07"
     },
     "e07": {
@@ -843,7 +901,8 @@
     "f01": {
       "type": "narration",
       "text": "你寫下第一行：「十一月三日，十二袋。」接著寫第二天，再寫第三天，一天一行。石斗把一堆一堆的石子搬到你腳邊，你每寫完一行，牠就推開一堆，幫你數著。",
-      "next": "t03"
+      "next": "t03",
+      "en": "You write the first line. \"November 3, twelve bags.\" Then you write the next day, and the next. The measure helps you count with little stones."
     },
     "t03": {
       "type": "tale",
@@ -864,12 +923,13 @@
     "g01": {
       "type": "narration",
       "text": "你只寫了兩行。「十一月三日起，二十天，每天十二袋。」「十一月二十三日起，二十天，每天二十袋。」寫完，你請瓦奶奶來說，中間為什麼變了。",
-      "next": "t04"
+      "next": "t04",
+      "en": "You write only two lines. Twenty days with twelve bags, and then twenty days with twenty bags. Then you ask Granny Wa to say why it changed."
     },
     "t04": {
       "type": "tale",
       "title": "瓦奶奶說一句，葛蘭寫一句",
-      "text": "「我不會寫字。」瓦奶奶說。\n\n「您說，」葛蘭說，「我寫。」\n\n老人家清了清喉嚨，把圍巾拉正，站得很直，好像前面放著的已經不是一張桌子，是十六年前那座城門，和門前滿滿的人。\n\n「因為我們來了。」她說。\n\n葛蘭低下頭寫。寫到「因為我」三個字，他的筆停住了。\n\n你知道那三個字。那個冬天，他寫信給灰渡，想要認錯，也是寫到這裡就停下來，換一張紙，又停在同一個地方。墨在筆尖上聚成一滴，晃了晃。\n\n「後面還有。」瓦奶奶湊過來。她看不懂字，還是伸手點了點那個地方，「我說的是我們。」\n\n「是。」葛蘭說。他把筆尖在瓶口刮了一下，接著寫了下去：「們來了。」\n\n那張紙釘在大廳的牆上，一口氣就念得完。芬恩念完，站在那裡等了好一會兒，以為還有下一張。莫里和達克不認得字，珊妮也不認得，尼爾就再念一遍給他們聽。\n\n「我懂了。」珊妮說，「人變多了，所以麥子也要變多。」她想了想，「這個還要寫一張紙喔？」\n\n大人們都笑了，葛蘭笑得最久。\n\n「那前天也要寫。」尼爾說，「達克叔叔來了，所以一個人只剩一瓢。」\n\n「寫了。」巴特指指通鋪的方向，「那塊木板上就是。你還在旁邊畫了一隻雞。」\n\n石斗把那兩行量了一遍，不放心，又量一遍，再把旁邊那六個字也量了一遍。量完，牠請米菈替牠寫一張回條，釘在紙的下面。回條上只有五個字：\n\n收到。請細看。\n\n後來你發現，每個從牆前面走過的人，都會停一下。連雞也停了一下。",
+      "text": "「我不會寫字。」瓦奶奶說。\n\n「您說，」葛蘭說，「我寫。」\n\n老人家清了清喉嚨，把圍巾拉正，站得很直，好像前面放著的已經不是一張桌子，是十六年前那座城門，和門前滿滿的人。\n\n「因為我們來了。」她說。\n\n葛蘭低下頭寫。寫到「因為我」三個字，他的筆停住了。\n\n你知道那三個字。那個冬天，他寫信給借糧的地方，也是寫到這裡就停下來，換一張紙，又停在同一個地方。墨在筆尖上聚成一滴，晃了晃。\n\n「後面還有。」瓦奶奶湊過來。她看不懂字，還是伸手點了點那個地方，「我說的是我們。」\n\n「是。」葛蘭說。他把筆尖在瓶口刮了一下，接著寫了下去：「們來了。」\n\n那張紙釘在大廳的牆上，一口氣就念得完。芬恩念完，還站在那裡等，以為還有下一張。莫里和達克不認得字，珊妮也不認得，尼爾就再念一遍給他們聽。\n\n「我懂了。」珊妮說，「人變多了，所以麥子也要變多。」她想了想，「這個還要寫一張紙喔？」\n\n大人們都笑了，葛蘭笑得最久。\n\n「那前天也要寫。」尼爾說，「達克叔叔來了，所以一個人只剩一瓢。」\n\n「寫了。」巴特指指通鋪的方向，「那塊木板上就是。你還在旁邊畫了一隻雞。」\n\n石斗把那兩行量了一遍，不放心，又量一遍，再把旁邊那六個字也量了一遍。量完，牠請米菈替牠寫一張回條，釘在紙的下面。回條上只有五個字：\n\n收到。請細看。\n\n後來你發現，每個從牆前面走過的人，都會停一下。連雞也停了一下。",
       "glossary": [
         {
           "word": "清了清喉嚨",
@@ -881,7 +941,8 @@
     "h01": {
       "type": "narration",
       "text": "天快黑了，巴特喊大家喝湯。早上數過，麥子剩九十六瓢，和算的一樣。石斗把樓上的帳都弄清楚了，很滿足地蹲在大廳中間。過了一會兒，牠又抬起頭來。",
-      "next": "h02"
+      "next": "h02",
+      "en": "It is almost dark, and Bart calls everyone for soup. There are ninety-six scoops left. The stone measure looks happy. Then it looks up again."
     },
     "h02": {
       "type": "line",

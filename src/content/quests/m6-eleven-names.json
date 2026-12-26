@@ -1,0 +1,764 @@
+{
+  "questId": "m6-eleven-names",
+  "title": "床板後面十一個名字",
+  "curriculum": [
+    "國 Bd-III-3",
+    "社 Cc-III-1"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 4,
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "小龍",
+  "note": "小龍的豆子滾到床板後面，床一拉開，牆上刻著字。那裡住過的人，比你想的還要多。",
+  "needs": [
+    "done:m6-ten-days"
+  ],
+  "cast": {
+    "veda": "維達",
+    "apprentice": "諾拉",
+    "amy": "艾咪"
+  },
+  "beats": [
+    {
+      "object": "window-room-bed",
+      "at": "a01",
+      "until": "b01",
+      "objective": "小龍的豆子滾到床板後面了。幫牠把床拉開"
+    },
+    {
+      "object": "name-wall",
+      "at": "b01",
+      "until": "c01",
+      "objective": "床後面的牆上刻著字。點一根蠟燭，把名字抄下來"
+    },
+    {
+      "object": "veda",
+      "at": "c01",
+      "until": "d01",
+      "objective": "牆上第十個人叫維達。客房的廚房裡，也有一個維達"
+    },
+    {
+      "object": "apprentice",
+      "at": "d01",
+      "objective": "把抄下來的名字拿去抄寫廳，給諾拉看"
+    }
+  ],
+  "changes": [
+    {
+      "object": "name-wall",
+      "talk": [
+        "康拉、歐雯、丹諾、卡翠、伊凡、潘西、諾伯、塔米、羅賓、維達、艾咪。最上面還空著一格，剛好放得下一個名字。"
+      ]
+    },
+    {
+      "object": "window-room-bed",
+      "talk": [
+        "床拉開以後，沒有再推回去。小龍說，這樣它們才看得到窗戶。"
+      ]
+    },
+    {
+      "object": "veda",
+      "talk": [
+        "豆子泡好了，等一下煮湯。……你問我的那一題，我洗碗的時候還在想。"
+      ]
+    },
+    {
+      "object": "amy",
+      "talk": [
+        "你看到牆上的名字了？我刻得最淺，因為那天手很冷。沒有關係，都過去了，我現在抄得很快。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "第十天早上，你還沒有睡醒，臉上就有一股熱熱的氣。小龍的鼻子離你只有一根手指頭遠。牠等了十天，今天決定不等了。",
+      "en": "On the tenth morning warm breath wakes you. The dragon's nose is right in front of your face. It has waited ten days.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "今天的二十頁還沒有開始！太陽還沒有照到桌腳！我們可以玩到太陽照到桌腳！",
+      "en": "The twenty pages haven't started yet! The sun isn't at the desk! We can play until it gets there!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你坐起來，頭髮翹得一邊高一邊低。今天木匠要送名字牌來，賽勒斯會在上面寫你的名字，掛在門口。你昨天晚上興奮得睡不著，現在眼睛還是酸的。",
+      "en": "Today a carpenter is bringing your name plate. You were too excited to sleep, and your eyes are sore.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "可是你答應過牠的，答應了兩次。你把被子掀開，說，好，玩什麼？",
+      "en": "But you made a promise, twice. You throw off the blanket and ask what the game is.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "滾豆子。維達給我一顆大的，沒有泡過，很硬。你在那邊，我在這邊，滾到誰的腳誰就贏。",
+      "en": "We roll a bean. Veda gave me a big hard one. If it touches your foot, you win.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你們一個坐在床邊，一個坐在門口，把豆子滾過來，滾過去。地板有一點斜，豆子到中間會自己轉彎。你笑出聲音來，才發現你好幾天沒有這樣笑了。",
+      "en": "The floor is not quite flat, so the bean turns by itself. You laugh out loud for the first time in days.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "滾到第七次，小龍打了一個噴嚏，豆子飛起來，撞到床腳，咚、咚、咚，滾進床底下，然後「叩」的一聲，停在很裡面的地方。",
+      "en": "On the seventh roll the dragon sneezes. The bean flies up, rolls under the bed, and stops far inside.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "我聽見了，它掉進一條縫裡面。我伸手看看……哇。這裡面有好多很多的人。",
+      "en": "I heard it fall into a crack. Let me reach in. Oh! There are many people in here.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你趴下來看。床底下黑黑的，只有灰塵，什麼人也沒有。小龍把整個頭塞進去，聲音悶悶地傳出來。",
+      "en": "You look under the bed. It is dark, and you see only dust. The dragon's voice comes out from below.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "是味道。每一個都是小孩，都在這裡睡過很多天。有一個常常哭，有一個喜歡吃薑餅。我第一天就跟你說過了。",
+      "en": "I mean the smells. They were all children, and they slept here for a long time. I told you on the first day.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "第一天牠是說過。你那時候回答，那是木頭的味道。牠說，木頭不會想家。你聽了還笑牠，把牠推下樓去了。",
+      "en": "It did tell you. You said that it was only the smell of wood. The dragon said that wood is never homesick.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "choice",
+      "prompt": "床很重，靠牆的那一邊卡得緊緊的。太陽就快照到桌腳了。你要怎麼做？",
+      "options": [
+        {
+          "text": "現在就把床拉開，先救豆子",
+          "next": "a13",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pulled-bed-now"
+            }
+          ]
+        },
+        {
+          "text": "先念完今天的二十頁，晚上再說",
+          "next": "a16",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "pulled-bed-later"
+            }
+          ]
+        }
+      ]
+    },
+    "a13": {
+      "type": "narration",
+      "text": "你抓住床腳，小龍咬住床頭，一起往外拉。床腳在地板上刮出好長一聲。灰塵飛起來，在太陽裡亮亮的，你們兩個一起打噴嚏。",
+      "en": "You take one end, and the dragon bites the other. The bed makes a terrible noise. Then you both sneeze.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "text": "你沒有看太陽。你今天都沒有一直看太陽。",
+      "en": "You didn't look at the sun. Today you didn't keep looking at the sun!",
+      "next": "a19"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "你說晚上再找，轉身去桌子前面坐下。小龍沒有回答。你才拿起第一張舊頁，就聽見背後有「嘎」的一聲，又一聲。牠一個人咬著床頭，四隻腳在地板上滑，床只動了一點點。",
+      "en": "You say that you will look tonight. Then you hear a scraping sound. The dragon is pulling the bed alone.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "你看看太陽，看看牠。牠的尾巴用力得都在抖。你站起來，過去抓住床腳，跟牠一起拉。灰塵飛起來，你們兩個一起打噴嚏。",
+      "en": "You look at the sun, and at its shaking tail. You get up and pull too. Dust flies up, and you both sneeze.",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "豆子就卡在牆角。小龍把它舔出來，很滿意地含在嘴裡，然後就不動了。你也看見了。",
+      "en": "The bean is in the corner. The dragon picks it up, and then it stops moving. You see it too.",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "narration",
+      "text": "整個房間的牆都是白的，刷得很平。漆匠大概懶得搬床，床板後面這一塊沒有刷到。那裡的牆是黃的，舊舊的，從靠近地板的地方開始，一行一行，刻滿了字。",
+      "en": "The whole room is painted white, but not behind the bed. There the old wall is yellow, and it is covered with cut letters.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你點了一根蠟燭，趴在地上看。字刻得很小，用的大概是削筆的小刀。有的很深，有的只有淺淺一條，用指甲摸才摸得到。每一個人都在前一個人的上面，一行一行往上，刻到床板那麼高。",
+      "en": "You light a candle. The letters are small, cut with a pen knife. Each person wrote above the last one.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "小龍把爪子沾了一點墨水，每看到一個名字，就在地板上按一個腳印。按完，牠數了一遍。數完，牠又從另外一頭數一遍。",
+      "en": "For each name the dragon makes one footprint in ink on the floor. It counts them, and then it counts them again.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "十一。……十一個人都在你的床後面睡覺。",
+      "en": "Eleven. Eleven people, all behind your bed.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你先不急著念。賽勒斯教你的，下筆以前先看。你把蠟燭移近，看那些刀痕的樣子。刻得早的跟刻得晚的，縫裡面不一樣。",
+      "en": "You don't read them yet. First you look at the cuts. The old ones and the new ones are different inside.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "order",
+      "prompt": "五道刀痕，縫裡面的樣子都不同。從最早刻的排到最晚刻的。",
+      "items": [
+        "縫裡的灰硬得摳不動，邊緣都磨圓了",
+        "縫裡塞滿了灰，指甲摳得出來，邊緣圓了一半",
+        "縫裡有一點灰，邊緣還摸得到尖角",
+        "縫裡是乾淨的，只是顏色開始變黃",
+        "縫裡白白的，摸了會有粉沾在手上"
+      ],
+      "hint": "從最舊的刀痕排到最新的",
+      "explanation": "刻得越久，灰塵積得越多、越硬，邊緣也被床板磨得越圓。最新的那一道還會掉粉。照這樣看，最下面的最舊，越往上越新，跟牆上寫的年份一樣。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "蠟燭燒短了一截。你從最下面開始，一行一行念出來，小龍幫你壓著紙，你把它們全部抄下來。",
+      "en": "The candle burns down. You read from the lowest line up, and copy all of it.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "passage",
+      "title": "牆上的字",
+      "text": "（從最下面往上抄。）\n\n　　康拉。四一六年四月。\n　　　　今天看不見了。四一八年十一月。\n　　歐雯。四一七年八月。\n　　　　今天看不見了。四一九年六月。\n　　丹諾。四一八年十月。我會寫很多字喔。\n　　　　今天看不見了。四二〇年十二月。\n　　卡翠。四一九年九月。\n　　　　看不見了。四二二年三月。\n　　伊凡。四二〇年五月。\n　　　　今天看不見了。四二二年二月。\n　　潘西。四二一年三月。\n　　　　今天看不見了。四二四年一月。他們都對我很好。\n　　諾伯。四二二年六月。\n　　　　今天看不見了。四二四年八月。\n　　塔米。四二四年九月。\n　　　　今天看不見了。四二六年五月。對不起。\n　　羅賓。四二四年十一月。\n　　　　今天看不見了。四二七年八月。\n　　維達。四二五年十月。這裡的粥有栗子！\n　　　　今天看不見了。四二八年一月。\n　　艾咪。四二六年九月。\n　　　　今天看不見了。四二八年十二月。\n\n　　（最上面空著一塊，剛好放得下一個名字。）",
+      "questions": [
+        {
+          "id": "m6-eleven-names-b07-1",
+          "level": "retrieve",
+          "prompt": "十一個人裡，從來到這裡，到寫下「看不見了」，誰的時間最短？",
+          "choices": [
+            "伊凡",
+            "歐雯",
+            "艾咪",
+            "塔米"
+          ],
+          "answer": 3,
+          "explanation": "塔米四二四年九月來，四二六年五月看不見，一年八個月，最短。伊凡是一年九個月，歐雯是一年十個月，都比塔米長一點。"
+        },
+        {
+          "id": "m6-eleven-names-b07-2",
+          "level": "infer",
+          "prompt": "「今天看不見了」，看不見的是什麼？從哪裡知道？",
+          "choices": [
+            "窗外的塔，因為樹長高了，把窗戶都擋住了",
+            "所有的東西，因為他們的眼睛都生病了",
+            "淡掉的字，因為他們還看得見，才刻得出這一行",
+            "牆上的名字，因為每次都是在晚上刻的"
+          ],
+          "answer": 2,
+          "explanation": "要是眼睛什麼都看不見，就沒有辦法把字刻在牆上。這間房間是給念淡字的孩子住的，他們看不見的，是紙上淡掉的字。"
+        },
+        {
+          "id": "m6-eleven-names-b07-3",
+          "level": "interpret",
+          "prompt": "塔米在最後面寫了「對不起」。照這面牆看，最可能的心情是什麼？",
+          "choices": [
+            "他把牆刻壞了，怕漆匠會因此生氣",
+            "對他好的人在等他念字，他念不出來了",
+            "他想家了，後悔當初答應要來這裡",
+            "他吃了別人的粥，一直沒有還人家"
+          ],
+          "answer": 1,
+          "explanation": "潘西寫「他們都對我很好」，塔米寫「對不起」。大家對他們好，是盼著他們念字。念不出來，又被人好好對待，心裡會更過意不去。"
+        },
+        {
+          "id": "m6-eleven-names-b07-4",
+          "level": "evaluate",
+          "prompt": "有人說：「他們都是偷懶，才會看不見。」用這面牆的哪一點回答他最好？",
+          "choices": [
+            "十一個人都一樣，不太可能每個人剛好都偷懶",
+            "十一個人的名字都不一樣，所以不會是同一個人",
+            "十一個人都有寫日期，會寫日期的人不會偷懶",
+            "十一個人都沒有說自己偷懶，所以一定沒有"
+          ],
+          "answer": 0,
+          "explanation": "要是一個人看不見，也許是他自己的事。十一個人住過同一間房間，做同一件工作，不到三年都看不見了，原因應該在他們共同的地方找。"
+        }
+      ],
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你的手停在「康拉」上面。你聽過這個名字。岔路旅店的哈洛說過，有一個抄書的人，字怎麼寫，他就怎麼做，牌子上少了一個標點，他寧願在門外坐一整夜。那個人也叫康拉。",
+      "en": "You stop at the name Conrad. A man in the inn once sat outside all night, because a sign told him not to go in. His name was Conrad too.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "小龍的爪子停在另外一個名字上。艾咪。牠轉過頭看你。第一排，兩條辮子，八根黑黑的手指頭，每天抄得最快的那一個。",
+      "en": "The dragon puts its paw on another name. Amy. She is the one in the first row, who copies faster than anyone.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她看得見淡掉的字？可是她每天都在樓下抄書，都沒有跟你說過。",
+      "en": "She could see the faded words? But she never told you.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你想起她說過的話。她看到「老入」的時候，覺得是自己不認識那個字。你那時候以為，她只是比較聽老師的話。",
+      "en": "You remember her words. When she saw the mistake, she thought it was a word she didn't know.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "蠟燭照到牆的最上面。艾咪的名字上頭，有一塊空的地方。大小剛剛好，像有人先量過。",
+      "en": "The candle shows an empty place at the top. It is just the right size for one more name.",
+      "next": "b12a"
+    },
+    "b12a": {
+      "type": "narration",
+      "text": "你把每個人來的日子，跟他最後那一行的日子減一減。伊凡一年九個月，康拉兩年七個月，最久的潘西，兩年十個月。沒有一個人到得了三年。",
+      "next": "b12b"
+    },
+    "b12b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那你呢？你來了十天。十天算長還是算短？",
+      "en": "And you? You have been here ten days. Is that long or short?",
+      "next": "b12c"
+    },
+    "b12c": {
+      "type": "narration",
+      "text": "你說，當然算短。說完你才想到，牆上這些人住到第十天的時候，大概也是這樣說的。那時候他們也在寫信回家，說房間很暖，說這裡的粥有栗子。",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "choice",
+      "prompt": "你看著那塊空的地方，手上還拿著削筆的小刀。",
+      "options": [
+        {
+          "text": "伸出手，量量看放不放得下自己的名字",
+          "next": "b15",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "measured-twelfth"
+            }
+          ]
+        },
+        {
+          "text": "把小刀收進口袋，先把紙吹乾",
+          "next": "b18",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "put-knife-away"
+            }
+          ]
+        }
+      ]
+    },
+    "b15": {
+      "type": "narration",
+      "text": "你用手指量。你的名字，剛剛好，一點也不擠，也不空。你的手指停在那裡，後頸涼涼的，你忽然很想知道，第十一個人有沒有也這樣量過。",
+      "en": "You measure with your finger, and your name fits perfectly. Did the eleventh person measure too?",
+      "next": "b20"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "你把刀子收起來，低頭吹紙上的墨。你吹得很用力，眼睛還是一直跑到那塊空的地方去。它太剛好了，你不用量也看得出來。",
+      "en": "You put the knife away and blow on your paper. But you keep looking at that empty place. You can see that your name would fit.",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "太陽早就照過桌腳了。桌上壓著今天的第一張舊頁，四個小石頭放得好好的。你沒有坐下去。你把抄好的紙摺起來，放進口袋，跟小龍一起下樓。",
+      "en": "The sun passed the desk long ago. You don't sit down. You put the names in your pocket and go downstairs.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "廚房裡，維達一個人在洗豆子。她把袖子捲到手肘，豆子在水裡沙沙地響。小龍把牠那顆豆子還給她，她看了看上面的牙印，說這顆就送給牠了。",
+      "en": "Veda is washing beans alone. The dragon gives back its bean, but it has teeth marks, so she says that it can keep it.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "veda",
+      "expr": "smile",
+      "text": "你今天起得早。粥還在爐子上，栗子我藏了四顆在底下，不要跟佩里說。",
+      "en": "You are early today. There is porridge, and I hid four chestnuts at the bottom. Don't tell Perry.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你不知道要怎麼開口。最後你什麼也沒有說，把那張紙攤開，放在桌上，手指放在倒數第二個名字底下。「這裡的粥有栗子！」後面那個驚嘆號，刻得好大。",
+      "en": "You don't know how to begin. You put the paper on the table and point to her name.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "維達看著那行字。她先是笑了，笑得很小，然後把溼溼的手在圍裙上擦乾，擦了很多次，才伸出來，摸了摸紙上自己的名字。",
+      "en": "She smiles a little. She dries her hands again and again, and then she touches her own name.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "veda",
+      "expr": "gentle",
+      "text": "我都忘記我刻過這個了。我那時候十一歲。……你把床拉開了？那張床好重，我以前搬不動，是躺著刻的。",
+      "en": "I forgot that I wrote this. I was eleven. You moved the bed? It was too heavy for me, so I did it lying down.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "tale",
+      "title": "維達說她最好的兩年",
+      "text": "「我是從北邊的鎮上來的，」維達說，「我們家開旅社，我每天幫忙洗被單。有一天，學徒庭的老師來住，桌上放著一張舊帳單，別人看都是白的，我說，這裡寫著三隻鵝啊。過了半個月，書塔的車子就來了。」\n\n她坐在板凳上，手上抓著一把豆子，把壞的挑出來，好的丟回去。\n\n「我從來沒有自己的床。在家裡，我跟兩個妹妹擠一張，早上醒來，腳都在別人的臉上。老師打開那扇門，說，這間是妳的。我問他，全部嗎？他說，全部，窗戶也是妳的。我坐在床上不敢動，我怕我一動，他就會說弄錯了。」\n\n小龍把下巴放在她的膝蓋上。她一邊說，一邊摸牠的頭。\n\n她說那兩年是她最好的日子。飯是熱的，床是軟的，冬天有人來添柴。老師教她怎麼拿筆，怎麼坐，天氣冷的時候，他會先用手把墨水瓶焐熱，才拿給她。她媽媽寄信來，他讀給她聽。她念，他抄，一天十頁，十二頁，後來也念到過二十頁。\n\n「你也念到二十頁了吧？」她問你。\n\n你點點頭。\n\n「我那時候好高興。」維達說，「老師說我是他教過的孩子裡，最不會分心的一個。過生日那天，他送我一枝筆，筆桿上刻了一顆栗子。他記得我喜歡吃栗子。我爸爸媽媽有三個女兒，有時候連我幾歲都會說錯。」\n\n她說窗戶外面，下雪的時候最好看。雪落在樹林上，整片白白的，他們兩個就停下來看。那是一整天裡，唯一不用念字的時候。她本來會跟老師說，那棵樹像一個戴帽子的人。後來她也不說了，兩個人安安靜靜地看，看完就回去坐好。\n\n第二年秋天，有人搬著行李上樓，是一個綁辮子的女生，比她小一點。老師叫維達搬到樓下睡，說她長大了，可以跟大家一起。她白天還是上去念，只是念完要自己走下來。她看過那個女生幾次，沒有跟她說話。她以為那是來換她的人，心裡有一點酸。\n\n「然後有一天，」維達說。\n\n她的手停下來，又接著動。\n\n「就是很平常的一天。我記得那天早上吃豆子粥。我坐下來，老師把紙放好，我看，什麼也沒有。我說老師，這一張是白的。他說，妳再看看。我就再看看。我那時候想，是我眼睛累了。第二天我睡了很久，用冷水洗臉，再去看，還是白的。第三天也是白的。」\n\n「他有沒有罵妳？」小龍問。\n\n「沒有。他把紙收起來，坐在那裡，坐到窗戶都暗了。後來他把我的手拿過去，看我的手指，一根一根看，說，都長繭了，辛苦妳了。」維達低下頭，「然後他就哭了。我從來沒有看過大人那樣哭，一點聲音都沒有。我嚇壞了，我一直跟他說對不起。」\n\n她等那個綁辮子的女生睡著了，才摸黑爬上去，躺在床底下，刻了最後那一行。\n\n「老師沒有趕我走。他問我想做什麼，我說我會煮豆子，他就把廚房交給我。他說我可以住到我想走為止。」她把一顆蛀掉的豆子丟進盆子裡，叮的一聲，「所以你不要怪他。他真的對我很好。」\n\n「我沒有怪他。」你說。\n\n你說的是真話。你從昨天起，連想都沒有想過要怪他。你心裡亂亂的，像有一個線頭露在外面，你抓得到，卻不知道要往哪一邊拉。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你想到一件很小的事。告示寫錯那天，你問過艾咪一句話，她看看左邊，又看看右邊，找了半天。你也問過佩里。現在你想拿同一句話，問問維達。",
+      "en": "You think of a small question. You asked Amy, and you asked Perry. Now you want to ask Veda.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "那兩年，妳念了那麼多頁，有沒有人問過妳，那些字，在寫什麼？",
+      "en": "In those two years, did anybody ever ask you what the words were about?",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "維達的手放在水裡，沒有動。水面慢慢平了，看得見她的臉，還有天花板。過了好一會兒，才有一顆豆子從她的手指中間滑下去。",
+      "en": "Veda's hands stay still in the water, until it is as flat as a mirror. One bean slips between her fingers.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "veda",
+      "text": "……沒有。沒有人問過。",
+      "en": "No. Nobody ever asked me.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "veda",
+      "expr": "sad",
+      "text": "一開始，是我自己會問。我問老師，那三隻鵝是誰的？他說，先抄完。我問了好多次。後來……我不記得是什麼時候不問的了。",
+      "en": "At first I asked him. Whose geese were they? He said, \"Copy it first.\" Later I stopped asking. I don't remember when.",
+      "listen": "geese",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "她把手從水裡拿出來，水從手肘滴到地上。她沒有去擦。她看著你，眼睛裡有一點點怕，像你把一扇她以為是牆的門推開了。",
+      "en": "Water runs down her arms, and she doesn't dry them. She looks at you, a little afraid.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "veda",
+      "text": "那三隻鵝，後來到底怎麼樣了？我現在好想知道喔。那張帳單，就是把我帶到這裡來的那一張……我一次都沒有把它念完過。",
+      "en": "What happened to those three geese? That bill brought me here, and I never read it to the end.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "她站起來，搬了椅子，從碗櫃最上面拿下一個裝麵粉的鐵罐。罐子底下壓著一張摺得小小的紙。她說這是離開家那天，媽媽塞給她的，說讓她做個紀念。她後來看不見了，也沒有丟。",
+      "en": "She takes down a tin from the top shelf. Under it is a small folded paper, the bill that her mother gave her.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "veda",
+      "text": "你還看得見，對不對？……你念給我聽。你不用寫下來，念就好了。",
+      "en": "You can still see it, can't you? Read it to me. You don't have to write it down. Just read.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "passage",
+      "title": "三隻鵝的帳單",
+      "text": "（北口旅社，三百八十五年冬天。老闆記。）\n\n　　客人一位，大鬍子，年紀很輕，說要去投靠舅舅。\n　　住七天。雪大，走不了。\n　　房錢一天兩枚，七天十四枚。\n　　客人只有四枚。還有三隻鵝。\n\n　　第三天，鵝跑進廚房，喝光一鍋湯，還咬了我女兒的圍裙。她罵鵝，也罵客人。鵝站在爐子旁邊不肯出去，客人也不肯。\n　　第四天，客人唱歌給鵝聽，鵝不唱。全店的人都來聽，多賣了十一碗酒。\n　　第五天，還有人從隔壁村來。多賣二十碗。\n\n　　第七天，雪停。\n　　客人要把鵝留下來抵房錢。我說不用，酒錢多賺了三十枚，還要找你十六枚。\n　　他說不收。\n　　我說，那你替我唱一個月。\n\n　　（最旁邊有一行很小的字：住了三十九年。鵝活到十二歲。鬍子我天天看，看到後來覺得很好看。──阿嬤）",
+      "glossary": [
+        {
+          "word": "抵",
+          "meaning": "用東西代替錢來還"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-eleven-names-c16-1",
+          "level": "infer",
+          "prompt": "最旁邊那一行小字，是誰寫的？她跟這位客人後來怎麼了？",
+          "choices": [
+            "維達的阿嬤，她跟這位客人成了一家人",
+            "隔壁村的客人，他每年都來聽客人唱歌",
+            "客人的女兒，她後來也搬進了這家旅社",
+            "維達的媽媽，她小時候最喜歡那三隻鵝"
+          ],
+          "answer": 0,
+          "explanation": "小字最後署名「阿嬤」，又說「鬍子我天天看」，住了三十九年。大鬍子的客人留下來，成了她天天看見的人，也就是她的家人。"
+        },
+        {
+          "id": "m6-eleven-names-c16-2",
+          "level": "retrieve",
+          "prompt": "第四天和第五天，因為唱歌，一共多賣了幾碗酒？",
+          "choices": [
+            "二十碗",
+            "十一碗",
+            "三十九碗",
+            "三十一碗"
+          ],
+          "answer": 3,
+          "explanation": "第四天多賣十一碗，第五天多賣二十碗，十一加二十等於三十一碗。三十九是後來住的年數。"
+        },
+        {
+          "id": "m6-eleven-names-c16-3",
+          "level": "evaluate",
+          "prompt": "要是維達當年只抄這張帳單上的「錢」，最可惜的是漏掉了哪一件事？",
+          "choices": [
+            "一天的房錢是多少，要住幾天",
+            "客人的四枚錢，是銅的還是銀的",
+            "她的阿公和阿嬤，是怎麼認識的",
+            "那年冬天的雪，下了多久才停"
+          ],
+          "answer": 2,
+          "explanation": "錢的部分沒有漏，別的數目也都在。可是大鬍子為什麼留下來，要讀到最旁邊那行小字才會知道，那是她自己家的事。"
+        }
+      ],
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "你念到「鬍子我天天看」，維達用溼溼的手摀住嘴巴，肩膀一直抖。你以為她在哭，她把手放下來，她在笑，臉上都是麵粉。",
+      "en": "When you read the last line, Veda covers her mouth. You think she is crying, but she is laughing, with flour on her face.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "veda",
+      "expr": "excited",
+      "text": "是我阿公！大鬍子就是我阿公！他每天早上都唱歌，唱得好難聽，鵝都……鵝都不唱！我怎麼會不知道！",
+      "en": "It's my grandpa! The man with the beard is my grandpa! He sang every morning, and he was terrible! How did I not know?",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "笑完，她把那張紙拿回去，用手掌壓平。在她眼裡，那還是一張白紙。她把臉湊過去找，問你，旁邊那行小字在哪裡。你抓住她的手指，放在那個地方。",
+      "en": "To her it is still a white page. She asks where the small line is, and you put her finger on it.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "她把念完的帳單摺好，沒有放回鐵罐底下，放進圍裙的口袋裡，拍了兩下。然後她抬頭看著樓上那扇窗戶，笑容一點一點收起來了。",
+      "en": "She puts the bill in her pocket, not back in the tin. Then she looks up at your window, and her smile goes away.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "line",
+      "speaker": "veda",
+      "text": "我在上面念了兩年多，念過好幾千頁。那裡面，會不會也有別人的阿公？……我都念給老師寫了，可是我一個也不認得。",
+      "en": "I read thousands of pages up there. Maybe other people's grandpas were in them too. I read them all, and I don't know any of them.",
+      "listen": "thousands",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "你想起這九天的一百六十四頁。你也不認得。",
+      "en": "You think of your own one hundred and sixty-four pages. You don't know anyone in them either.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你穿過院子去抄寫廳。木匠坐在塔門口的臺階上吃麵包，旁邊放著一塊新刨好的木牌，白白淨淨的，聞起來很香。他看見你，笑著把木牌舉起來，問你這個大小好不好。",
+      "en": "The carpenter is eating bread on the steps. He holds up a clean new plate and asks you if the size is right.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你說好。你走進大廳的時候，腳步比平常快。賽勒斯不在位子上，學徒說他在樓上小睡，昨天晚上他練字練到很晚，寫的都是同一個名字。",
+      "en": "You say yes, and walk faster. Cyrus is asleep upstairs. Last night he sat up late, writing one name again and again.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "你今天沒有坐在上面。發生什麼事了？你的臉好白。",
+      "en": "You aren't at your desk today. What happened? Your face is so pale.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我們找到十一個人！都在他的床後面。維達是第十個，她阿公的鬍子很長，唱歌很難聽。",
+      "en": "We found eleven people behind the bed! Veda is number ten. Her grandpa sang very badly.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "諾拉聽不懂，看看小龍，又看看你。",
+      "en": "Nora doesn't understand. She looks at the dragon, and then at you.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "你把紙給她。諾拉從第一行往下看，看得很慢。看到艾咪，她抬起頭，看了看第一排，又低下頭。看完，她把紙摺好，還給你，然後把頭髮上的筆拿下來，插進腰帶裡。",
+      "en": "Nora reads every line slowly. At Amy's name she looks up at the first row. Then she gives the paper back.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "determined",
+      "text": "我從第六天就想問了。你沒有空，我就一直等，等到我都覺得是我自己亂想。……今天我不等了。",
+      "en": "I have wanted to ask since the sixth day. You were busy, so I waited. Today I am not going to wait.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "tale",
+      "title": "諾拉問了四十個人",
+      "text": "諾拉從最後一排開始問。\n\n她蹲在莉亞的椅子旁邊，下巴放在桌上，小聲問：「妳今天抄了什麼？」莉亞把紙轉過來給她看。她抄了七個字，抄了很多遍。她說：「這一個像椅子，這一個像有人在跳舞。」諾拉笑了，問她：「合起來呢？」莉亞想了想，搖搖頭，說老師說合起來的，等她長大再說。\n\n莉亞拉住諾拉的袖子，又補了一句：「可是我有偷偷想喔。我想，是有人在椅子上跳舞。」她說完自己摀住嘴巴，看看四周有沒有人聽見。諾拉摸摸她的頭髮，說，這個很好，妳要一直偷偷想。\n\n旁邊那個男孩抄的是一張藥單。他說，他抄的是格子裡面的字，格子外面的不用抄。格子裡面有「三」、有「匙」。諾拉問他，是給誰吃的？他說不知道，紙上好像有寫，他抄過去了，沒有看。\n\n再旁邊的說，在抄一封信。誰寫給誰？他往回翻，翻了三張，臉紅了。他說，老師，不是，諾拉姊姊，我等一下告訴妳好不好？我這一行還沒有抄完。\n\n一排問完，諾拉站起來，走到下一排。她問每個人的話都一樣，問的聲音也一樣，只有她的手，本來放在身體旁邊，後來抓著裙子，越抓越緊。\n\n「一本帳。」\n\n「什麼帳？」\n\n「有很多數目的帳。」\n\n佩里站起來回答，手貼著褲子。他說他今天抄了七張，比昨天多一張，沒有錯字。諾拉說她知道他很用功，她想問的是，那七張裡面，有沒有哪一張，他覺得好笑的，或是覺得難過的？佩里好認真地翻，一張一張翻，翻到最後，額頭都冒汗了。「我可以重抄一遍，」他說，「重抄一遍，我就會知道了。」諾拉說，不用了，謝謝你。她轉過身去的時候，用力眨了眨眼睛。\n\n「在抄字。」說這句話的，是她從前隔壁桌的女孩。以前每天晚上熄了燈，她還要在被子裡講話，講她家的狗，講她家的狗的朋友，講到有人拿枕頭丟她。諾拉問她，妳家的狗後來怎麼樣了。女孩張開嘴巴，停在那裡。她的眼睛往上面看，看了好久，像在很高的架子上找一本書。\n\n「我好像很久沒有想到牠了。」她說。\n\n你站在門邊看。你想叫諾拉停下來，又知道不可以。四十枝筆，一枝一枝慢下來，等她走過去，再一枝一枝快起來。沒有人生氣，也沒有人覺得奇怪。大家都很有禮貌，都真的替她想了。每個人都說得出來自己抄了幾張，沒有一個人說得出來，自己抄了什麼。\n\n問到第一排，剩下最後一個。\n\n艾咪不用她問。她把筆放下來，把椅子轉過來對著諾拉。她看見你手上那張摺起來的紙，看了一會兒。\n\n「你把床拉開了。」她說。\n\n「嗯。」\n\n「我刻得最淺，」艾咪說，「因為那天我的手很冷。」她說得很平常，跟說今天吃豆子一樣。說完她又把椅子轉回去，蘸了墨，拿起筆，寫了一個字，寫第二個字的時候，筆尖停住了。\n\n「諾拉，」她背對著你們，「我今天抄的，是兩個兄弟在分一塊田。」\n\n諾拉一下子把手放在自己的嘴巴上。\n\n「我剛剛特別看了一下，」艾咪說，「我猜妳會問到我。」\n\n大廳裡好安靜。你聽見莉亞的椅子響了一聲，是那兩本舊帳簿歪了。",
+      "next": "d08a"
+    },
+    "d08a": {
+      "type": "narration",
+      "text": "你走到艾咪的桌子旁邊。你想問的事有一大堆，先跑出來的是最小的一件。你問她，她明明知道你住在上面，怎麼都沒有來說一聲？",
+      "next": "d08b"
+    },
+    "d08b": {
+      "type": "line",
+      "speaker": "amy",
+      "text": "你來的那天，老師自己跑下樓去開門。他很多年沒有用跑的了。……我就想，你大概跟我們不一樣。大概是我們自己不夠好。",
+      "en": "Our teacher ran down the stairs for you. So I thought you were different from us. I thought we were not good enough.",
+      "next": "d08c"
+    },
+    "d08c": {
+      "type": "narration",
+      "text": "她看著自己的手，說最後那半個月，字已經一個一個不見了，她還假裝看得見。看到一個邊，就猜一個字。有一次猜對了，老師笑得好高興，她回房間以後，把臉埋在枕頭裡。",
+      "next": "d08d"
+    },
+    "d08d": {
+      "type": "line",
+      "speaker": "amy",
+      "text": "我刻字那天，看見維達的名字就在我的下面。她在廚房，離我六十四級樓梯。我可以去問她的。……我怕她也覺得丟臉。",
+      "en": "Veda's name was just below mine. She was sixty-four steps away. I could have asked her. I was afraid that she felt bad too.",
+      "next": "d08e"
+    },
+    "d08e": {
+      "type": "narration",
+      "text": "艾咪說，後來她每天早上去端粥，維達都把碗盛得很滿，叫她小心燙。她每天都想問，每天都只說了一聲謝謝，一年多了。",
+      "next": "d08f"
+    },
+    "d08f": {
+      "type": "line",
+      "speaker": "amy",
+      "text": "你要是有一天也看不見，不要自己猜。……你先下樓來。",
+      "en": "If you stop seeing them one day, don't guess. Come downstairs first.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "諾拉走回你面前，臉很白，嘴唇也是白的。她靠著牆站了一下，說話的時候，聲音比她平常還要小，可是每個字你都聽得見。",
+      "en": "Nora comes back to you with a white face. Her voice is small, but you hear every word.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "sad",
+      "text": "三十九個。你知道嗎，我以前也坐在那裡。要是那年有人問我，妳今天抄了什麼，我也會說，六張。",
+      "en": "Thirty-nine of them couldn't say. I used to sit there too. I would have said, \"Six pages.\"",
+      "listen": "pages",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "你也知道有一個人會這樣說。第五天晚上，在柴堆旁邊，希爾薇問你寫了什麼，你說二十頁。你一直以為是自己太累了。",
+      "en": "You know someone else who said that. On the fifth evening, Sylvie asked what you wrote, and you said, \"Twenty pages.\"",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "昨天下午，有一個字你看了三次才看見。你把這件事也告訴諾拉。你說完，兩個人都沒有動。小龍靠過來，貼著你的腿。",
+      "en": "Then you tell her about the word that you couldn't see at first. Neither of you moves. The dragon leans against your leg.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "determined",
+      "text": "我們一起去問他。你不可以一個人去，你一個人去，他說什麼你都會覺得對。……我也會。所以兩個人去。",
+      "en": "Let's go and ask him together. If you go alone, you'll think that he is right about everything. So would I.",
+      "next": "d13a"
+    },
+    "d13a": {
+      "type": "narration",
+      "text": "諾拉翻到小本子空的一頁，寫了三行：牆上有十一個名字；每個人都不到三年；四十個人，三十九個說不出自己在抄什麼。寫到第四行「是他害的」，她停住，把那四個字劃掉了。",
+      "next": "d13b"
+    },
+    "d13b": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "前面三行，是我們看見的。第四行是我猜的。猜的不可以拿去問人，一問，他就只能說是，或是說不是了。",
+      "en": "We saw the first three things. The last one is my guess. We can't start with a guess.",
+      "next": "d13c"
+    },
+    "d13c": {
+      "type": "narration",
+      "text": "你又問，要是他說得很有道理呢？諾拉想到這裡，手指在本子邊上壓出一條印子。她說，那就把他的道理也寫下來。寫完，我們再看一次。",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "走出大廳的時候，木匠還坐在臺階上，把那塊木牌放在膝蓋上，用細細的砂紙磨最後一遍。你從他旁邊走過去。你沒有停下來，也沒有說不要了。",
+      "en": "The carpenter is still polishing the plate when you walk past him. You don't stop, and you don't tell him that you don't want it.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "ending",
+      "endingId": "twelfth-place",
+      "title": "牆上最上面還空著一格",
+      "entry": "小龍的豆子滾到床底下，我們把床拉開，牆上刻著十一個名字，每個人都不到三年，就寫了一行「今天看不見了」。維達說那是她最好的兩年，可是沒有人問過她在念什麼。諾拉問了四十個人今天抄了什麼，三十九個說不出來。最上面空著一格，剛好放得下我的名字。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}

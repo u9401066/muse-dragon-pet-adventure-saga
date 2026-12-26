@@ -41,6 +41,9 @@ export const routes: Rule[] = [
     'count-them-in':['letters','昨晚最後來的客人吃到了餅。你看，他在籃底寫了自己的名字。'],
     'just-knocking':['bread','剛才有人敲門。我開門一看，旅店把籃子送回來了，裝滿了熱餅！'],
   }},
+  { id:'level', from:'m3-stone-measure', to:'seven-wells', object:'ore-cart', endings:{
+    'small-three':['stones','車板上有人用粉筆畫了石磨鎮的石斗，旁邊寫著：「裝滿了，要刮平。」推車的人每一車都照著做。'],
+  }},
   { id:'fourth', from:'q3-fourth-bell', to:'east-post', object:'stone-table', endings:{
     'bell-soup':['soup','第四聲鐘響的時候，哨兵也學港邊的人，替繞遠路的人留了一碗。'],
     'bell-barrels':['rope','從港口運來的紅桶都到了。這捆繩子，剛好打了六個結。'],
@@ -58,9 +61,27 @@ export const routes: Rule[] = [
     'edge-sign':['sign','早課鐘下，立著一塊從東境帶回來的木牌。「這裡，本來有名字。」'],
     'edge-bell':['bell','大鐘停了，還有一聲細細的響。那是從東境來的小鈴。'],
   }},
+  { id:'fog-bell', from:'m3-lamps-by-turns', to:'evening-bell', object:'ship-bell', endings:{
+    'ring-first':['sign','三燈港的船捎來一塊木片，照你刻的那一塊再刻一次：「起霧，先敲鐘。」就掛在晚鐘旁邊。'],
+    'who-sees-rings':['bell','晚鐘號也學了三燈港的規矩。誰先看見起霧，誰就去敲鐘，不用等人來叫。'],
+  }},
+  { id:'way', from:'ch-g3-missing-sign', to:'parchment-mill', object:'mill-sign', endings:{
+    'sixth-sign':['sign','柱子上多了一行字：「不會走，先問一聲。」趕驢的人說，是跟岔路旅店的路標學的。'],
+    'sign-by-window':['letters','木牌下面多了一塊空木片，旁邊擺著四根釘子。趕驢的人說，旅店窗邊也有一塊，在等人寫字。'],
+  }},
+  { id:'shells', from:'ch-g4-grass-boat', to:'cloud-pasture', object:'trough', endings:{
+    'twenty-strokes':['stones','木槽旁邊多了一小籃河蚌殼，是從舊渡口撿回來的。籃子上寫著：「給羊聞一聞，牠們說不定認得。」'],
+  }},
+  { id:'oiled', from:'m4-extra-boots', to:'old-ferry', object:'soldier-fire', endings:{
+    'boots-oiled':['boots','火堆旁邊多了一雙舊靴子，剛上過油，鞋帶是新的。雲上牧場託車子送來的，說給腳溼的人穿。'],
+  }},
   { id:'cuts', from:'ch-g5-silent-granary', to:'thunder-cliff', object:'cliff-seat', endings:{
     'five-cuts':['grain','穀窖送上山的糧袋，封口別著一片木頭。摸得到五道刀痕。'],
     'cold-soup':['soup','送糧人把湯盅裹了三層羊毛。這一次，爬到崖上還冒著熱氣。'],
+  }},
+  { id:'store', from:'ch-g5-silent-granary', to:'north-store', object:'measure-stand', endings:{
+    'five-cuts':['grain','量糧的斗旁邊多了一根木棍，刻著五道刀痕。送空糧袋下山的人說，照山上那張椅子刻的。'],
+    'cold-soup':['soup','有人把山上帶下來的湯放在石臺上。底下壓著一張紙：「涼了也要喝。」'],
   }},
   { id:'slip', from:'ch-g5-cliff-line', to:'silent-granary', object:'door-book', endings:{
     'empty-box':['book','崖上的天氣抄進了倉門簿。看不準的那一天，框還空著。'],
@@ -77,6 +98,14 @@ export const routes: Rule[] = [
   { id:'river', from:'ch-g5-river-moved', to:'turnback-reef', object:'stop-boat', endings:{
     'ten-years-only':['sign','渡船旁照東橋的樣子立了牌子。十年之後，得再看一次水路。'],
     'ask-the-riverside':['stones','東橋來的工匠沿岸問了一圈。每問到一處暗礁，就添一顆石頭。'],
+  }},
+  { id:'cat-seat', from:'m4-white-line', to:'tide-tower', object:'small-boat', endings:{
+    'next-boat':['rope','船頭多了一塊小墊子，上面黏著貓毛。蒂莉說，晚鐘號的船來過一趟，貓坐了一個位子，誰也沒有趕牠。'],
+    'cat-waits':['rope','船頭多了一塊小墊子。蒂莉聽說有一隻貓在岸上等過一趟，就先替牠留好位子。'],
+  }},
+  { id:'riverside', from:'ch-g5-river-moved', to:'road-tower', object:'rest-well', endings:{
+    'ten-years-only':['letters','井邊釘著一張去回頭礁的小圖，角落寫著：「最多用十年。」有人在下面記了今年的年份。'],
+    'ask-the-riverside':['letters','井邊釘著一張去回頭礁的小圖，角落寫著：「先問河邊的人。」紙邊被很多手摸得起毛。'],
   }},
   { id:'ladles', from:'q5-three-ladles', to:'east-bridge', object:'dry-ferry', endings:{
     'fifteen-lines':['book','渡口也用了穀窖的分湯簿。數到第十五行，墨跡還亮著。'],
@@ -105,6 +134,24 @@ export const routes: Rule[] = [
   { id:'winter', from:'m5-same-winter', to:'everlight', object:'bran', endings:{
     'what-happened-next':['book','你問後來呢？這本簿子每天都多一行。今天這行，留給你。'],
     'one-more-bowl':['soup','長桌邊多擺一只碗，是那年冬天學來的。你看，今天又有人坐下了。'],
+  }},
+  { id:'stand', from:'m5-why-not-grab', to:'scale-tower', object:'queue-rope', endings:{
+    'where-to-stand':['letters','繩子上夾著穀窖寄來的紙：兩千個人，要站在哪裡看？底下留了一大塊空白，等人來寫。'],
+    'not-the-keys':['grain','穀窖把帳本抄了一份，掛在繩子上。最後一行寫著：鑰匙還在他身上，記得問他。'],
+  }},
+  { id:'under-door', from:'m5-is-there-wind', to:'star-tower', object:'letter-box', endings:{
+    'paper-under-door':['letters','你去年沒有投進木箱，直接把紙推進了門縫。她撿起來了，現在拿它當書籤。'],
+    'question-in-the-book':['book','你去年的問題沒有投進木箱，是夾在席恩的抄本裡。她讀到了，現在拿它當書籤。'],
+  }},
+  { id:'high-window', from:'m5-window-room', to:'book-tower', object:'oak-gap', endings:{
+    'he-will-wait':['light','從石頭上看過去，最上面那扇窗開著一條縫。去年他說，窗子會一直開著。'],
+    'said-i-wanted-to':['letters','石頭底下壓著一張紙，字很整齊，是賽勒斯寫的。「從這裡看窗子，看得最清楚。」'],
+  }},
+  { id:'one-more-place', from:'m6-beside-the-gate', to:'pear-pass', object:'cook-pot', endings:{
+    'beside-the-gate':['soup','長桌邊多擺了一個新碗，碗底有一條很小的紅線。媽媽託補給車送來的，指名要給希爾薇。'],
+  }},
+  { id:'left-side', from:'m6-thirty-nine', to:'late-pear', object:'pear-stand', endings:{
+    'thirty-nine':['boots','攤子左邊空著一塊。雅各說，他擺桌子都這樣擺，要讓隔壁過路。他看看隔壁那扇門，又把桌子挪開一點。'],
   }},
 ];
 

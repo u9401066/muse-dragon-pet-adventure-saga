@@ -1,0 +1,823 @@
+{
+  "questId": "m5-why-not-grab",
+  "title": "為什麼不搶",
+  "curriculum": ["國 Bd-III-1", "社 Aa-III-4", "社 Bc-III-2", "國 Bb-III-2"],
+  "grade": 5,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "silent-granary",
+  "giver": "葛蘭",
+  "note": "糧房的門開了一整天，最後的麥子就放在那裡，沒有人多拿一瓢。葛蘭坐在木板旁邊看，怎麼也想不通。",
+  "needs": [
+    "done:m5-count-together"
+  ],
+  "cast": {
+    "becky": "貝琪",
+    "sailor": "柯爾",
+    "messenger": "尼爾",
+    "woman": "奧娜",
+    "shipwright": "昆恩"
+  },
+  "beats": [
+    {
+      "object": "sign",
+      "at": "a01",
+      "until": "b01",
+      "objective": "糧房的門開著，一整天沒有人多拿。葛蘭坐在路標的木板旁邊看，去陪他坐一會兒"
+    },
+    {
+      "object": "becky",
+      "at": "b01",
+      "until": "c01",
+      "objective": "葛蘭問你，大家為什麼不搶。到通鋪去問問大家，先問貝琪"
+    },
+    {
+      "object": "desk",
+      "at": "c01",
+      "until": "d01",
+      "objective": "半夜，大廳書桌上的燈還亮著。葛蘭有一本簿子要給你看"
+    },
+    {
+      "object": "sign",
+      "at": "d01",
+      "objective": "山口的號角響了，路通了。到路標旁邊送大家一程"
+    }
+  ],
+  "changes": [
+    {
+      "object": "glenn",
+      "talk": [
+        "糧車到了。瓦奶奶數左邊，我數右邊。你要是有空，也來幫忙。",
+        "那一題我還在想。全國的人，要站在哪裡看？你要是先想到了，寫信告訴我。"
+      ]
+    },
+    {
+      "object": "sign",
+      "talk": [
+        "路標底下掛著寫數目的木板。木板上的數目變大了，今天剛到四十袋。底下兩個名字，一個是諾姆，一個是瓦奶奶的手印。"
+      ]
+    },
+    {
+      "object": "desk",
+      "talk": [
+        "書桌還在大廳中央，沒有搬回去。桌上多了二十四粒小石子，排成兩排。",
+        "旁邊壓著一張「全國」，後面還是空的。"
+      ]
+    },
+    {
+      "object": "becky",
+      "talk": [
+        "毯子還沒有還我，所以我還不能走。就是這樣。",
+        "我後來想，要是他沒有一直看著我，我會不會拿？……不要問我，我自己也在想。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十二月十三日，雪停了。木板上寫著：剩二十四瓢，今天的份，晚上下鍋。早上只有熱水。糧房的門開著，最後的麥子放在一塊白布上，誰走過去都看得見。",
+      "en": "It is December 13, and there is no snow. Twenty-four scoops are left, one for each person tonight. The store room is open, and everyone can see the wheat.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "早餐是熱水。要加鹽也可以，要假裝裡面有洋蔥也可以。",
+      "en": "Breakfast is hot water. I can put salt in it. Or you can close your eyes and think of an onion.",
+      "listen": "onion",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "葛蘭搬了一張小板凳，坐在石門外的路標旁邊，木板就掛在那裡。從這裡看進去，剛好看得見糧房開著的門。他從天亮坐到太陽爬上山頭，沒有寫字，也沒有數麥子。你走過去，在他旁邊坐下來。",
+      "en": "Glenn sits by the road sign, next to the board. From here, he can see the open store room. He does not write or count. He only looks. You go over and sit down next to him.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你在等誰？",
+      "en": "Who are you waiting for?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "等人來拿。",
+      "en": "I am waiting for someone to take it.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "您希望有人來拿嗎，大人？",
+      "en": "Do you want someone to take it, my lord?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "不希望。可是一定會有人來。我十四歲那年，不到中午就有人來了。",
+      "en": "No. But someone always does. When I was fourteen, they came before noon.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "葛蘭等了一天",
+      "text": "第一個走過來的是布莉。\n\n她本來要去修吊籃，走到門口，腳慢下來了。她看著那堆麥子，喉嚨動了一下。然後她把手插進口袋，走了。\n\n葛蘭坐直了一點，等她回來。她沒有回來。\n\n第二個是芬恩。他吹著口哨走過去，又吹著口哨走回來，第三次走過去的時候忘了吹口哨。他在門口蹲下來，綁了好久的鞋帶。綁完，也走了。\n\n「他的靴子沒有鞋帶。」小龍小聲說。\n\n第三個是古妮。她站在門口，把兩隻手背在後面，像參觀別人家的客廳那樣，伸長脖子看了一圈。「很乾淨。」她說，然後也走了。\n\n第四個是瓦奶奶。她扶著門框往裡面看，看完回過頭來問你：「今天晚上，一人一瓢，夠不夠？」你說夠，剛好夠。她點點頭，就放心走了，去教珊妮把二十四個碗排成四排，一排六個。\n\n第五個是雞。\n\n雞大搖大擺走進糧房，伸長脖子，看準了白布。珊妮從後面追上來，兩隻手抱住牠的肚子。「那是大家的！」她罵牠，「你今天的份，地上的，已經吃過了！」雞被抱走的時候，還一直回頭看。\n\n中午到了，太陽照進門裡，在白布上照出一塊方方的光。你的肚子叫了一聲。葛蘭的肚子也叫了一聲。你們兩個都假裝沒有聽見。\n\n「為什麼不搶？」\n\n他問得很突然，你還以為他在問別人。\n\n「一堆糧食，門開著，沒有人看守。」葛蘭說，「外面有二十四個人，已經餓了六天。他們知道這是最後一堆，也知道路說不定還要晚一天才會通。為什麼不搶？」\n\n你馬上就想說，因為大家都是好人。話已經到嘴邊了，又停住。\n\n你想起去年秋天的七井礦場。那次大秤送去修，沒有人看著，大家怕以後不發糧了，天還沒亮就跑去搶。有四戶人家各搬走三袋，排在後面的人只分到半袋。你認得其中一個人，他幫你修過背包的扣子，沒有收錢，還多送你一顆備用的。那天你喊了好久，他沒有回頭，把第三袋扛上肩膀就走了。你怎麼也想不通。\n\n他也是好人。\n\n「我不知道。」你說。\n\n葛蘭點點頭，好像你答對了。他把板凳往旁邊挪一挪，讓太陽晒得到你的腳。\n\n一直到太陽下山，白布上的麥子還是二十四瓢。奧娜數了一遍，貝琪對了一遍，兩個人都簽了名。\n\n葛蘭站起來的時候，腿都麻了。他看起來一點也不像放心的樣子。他皺著眉頭，像一個算了一輩子的人，忽然發現有一題算出來跟答案不一樣。",
+      "glossary": [
+        {
+          "word": "大搖大擺",
+          "meaning": "走路的樣子很神氣，什麼都不怕"
+        }
+      ],
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "你也走過那扇門",
+      "text": "有一件事，你沒有告訴葛蘭。\n\n下午，巴特叫你去糧房旁邊拿一個水桶。那時候通鋪那一頭正熱鬧，尼爾教小龍打彈珠，大家都圍過去看。門口沒有人，走道上也沒有人，只有你。\n\n你站在白布前面。\n\n那麼近，連麥粒中間那條細細的溝都看得見。你想起媽媽煮的麥粥，鍋蓋一掀開，白白的熱氣會先撲到臉上。你的肚子縮了一下，又縮了一下。木瓢就放在旁邊，柄朝著你。\n\n你蹲下來。\n\n你想，抓一小把就好，放進嘴裡慢慢嚼，誰也不會知道。你的手真的伸出去了。指尖碰到麥子，涼涼的，滑滑的。\n\n這時候，你看見門邊那張長凳。\n\n珊妮早就把碗排好了，四排，一排六個。她排得很認真，每個碗的缺口都朝同一邊。你一個一個看過去。大個子的碗是達克的，有藍邊的是貝琪的，最小的那個，是珊妮自己的。最後一排的第六個，碗邊有一道畫了一半的木炭線，那是你和小龍合用的。\n\n二十四瓢，二十四個碗。\n\n你在心裡先倒一次湯。一瓢，兩瓢，三瓢，倒到最後，有一個碗會少一點點。你想知道會是哪一個。倒給達克，少的就是瓦奶奶。倒給瓦奶奶，少的就是艾文。你換了好幾種順序，不管怎麼倒，總有一個碗不滿，而且每一個碗，你都叫得出名字。\n\n你把手縮回來，在褲子上擦了擦，提起水桶就跑。跑出門口，差一點撞到艾文。\n\n他也是一個人來的。他看看你手上的水桶，又看看你的臉。\n\n「我來……看一下。」他說。\n\n「我也是。」你說。\n\n你們兩個的臉都紅了。艾文走到門口，往裡面看，嘴巴動來動去，你聽見他在小聲地數碗。數完，他把兩隻手塞進腋下夾緊，轉身跟著你走。\n\n「幾個？」你問。\n\n「二十四。」他說，「我數了兩遍。」",
+      "glossary": [
+        {
+          "word": "腋下",
+          "meaning": "手臂和身體相連的地方，在肩膀底下"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "大人，今天的湯煮好了。夠不夠分？",
+      "en": "My lord, the soup is ready. Is there enough?",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我不知道。數一下。",
+      "en": "I do not know. Let us count.",
+      "listen": "count",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "巴特一碗一碗盛出來，數到二十四，鍋底還剩一碗。大家看著那多出來的一碗，誰也不敢說要。最後尼爾端去給守井口的石像鬼，牠對著那碗湯說：「請進。」",
+      "en": "Bart fills twenty-four bowls, and one more is left. Nobody dares to ask for it. So Niall takes it to the gargoyle. It looks at the soup and says, \"Please come in.\"",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "吃到一半，葛蘭又問了你一次：「為什麼不搶？」他問得很小聲，湯匙舉著，忘了放進嘴裡。你想了整個下午，還是答不出來。你說：「我去問問大家。」",
+      "en": "At dinner, Glenn asks you again. \"Why did nobody take it?\" You thought about it all afternoon, but you still do not know. \"I will ask them,\" you say.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "貝琪坐在鋪位上補襪子。你問她今天有沒有想過，走進糧房多拿一把。她針也沒有停，馬上就回答了，好像早就在等人來問。",
+      "en": "Becky is on her bed with a sock and a needle. You ask, \"Did you think about taking some wheat today?\" She answers at once.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "想啊！想了一整天！可是那個修屋頂的就坐在對面，一直看我。我被他看得什麼都不好拿。",
+      "en": "Of course! All day long! But the roof man sat right there and looked at me. I could not take a thing.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "我沒有看妳。我也在看麥子。",
+      "en": "I was not looking at you. I was looking at the wheat, too.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "貝琪愣住，隔壁鋪位有人噗哧一聲笑出來。古妮說她也想，早餐的時候就想了。布莉說她昨天就想了。芬恩說這樣比不公平，他是從雪崩那天晚上開始想的。",
+      "en": "Becky stops, and someone laughs. \"I wanted it, too,\" says Gwen. \"Me, too, since yesterday,\" says Bree. Finn says that he started on the very first night.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "我是煮飯的，我一天要想三次！這樣算起來，是我贏。",
+      "en": "I am the cook. I think about it three times a day! So I win.",
+      "listen": "cook",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "笑聲從通鋪這一頭傳到那一頭。原來每個人都想過。你在尼爾旁邊坐下來，他正把自己碗裡最後兩粒麥子，撥到妹妹的碗裡。你也問了他。",
+      "en": "Everybody laughs. So they all wanted it! You sit down next to Niall. He is putting his last two grains into his sister's bowl. You ask him, too.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "messenger",
+      "text": "拿了，珊妮就沒有了。……她的碗就在我旁邊，我看得到。",
+      "en": "If I take more, Sunny gets nothing. Her bowl is right here. I can see it.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "branch",
+      "if": {
+        "flag": "seed-knots"
+      },
+      "then": "b09",
+      "else": "b10"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "你們二十四個人，在我的袋子上打了二十四個結。我天天看，每個結是誰打的，我都認得。這樣的人，我不好意思偷他的。",
+      "en": "You all tied knots on my bag, twenty-four of them. I know every knot. How could I take anything from you?",
+      "next": "b10b"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "那支木瓢在我的袋子上放了五天，一次也沒有歪掉。大家替我守著種子，我怎麼好意思去拿大家的麥子。",
+      "en": "That scoop was on my bag for five days, and nobody moved it. You all watched my seeds. How could I take your wheat?",
+      "next": "b10b"
+    },
+    "b10b": {
+      "type": "narration",
+      "text": "諾姆的妻子在旁邊聽見了。她說，她去年在城裡排隊領糧，排在前面的人，她一個也不認得。她那天多拿了一碗，到現在想起來，臉還會熱。",
+      "en": "Norm's wife hears you. \"In the city last year, I did not know the people in line,\" she says. \"I took one more bowl. My face still gets hot when I think of it.\"",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "最後你去問昆恩。他和莫里又坐在一起，兩個人中間放著一把稻草，正在比誰疊得高。昆恩聽完你的問題，把手上那根稻草放下來。",
+      "en": "Last, you ask Quinn. He and Mori are building a little wall with straw. When Quinn hears your question, he puts down his piece.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "我騙過一條街。那一次，我自己不知道。今天我要是拿了，我自己會知道。",
+      "en": "I once told a lie to a whole street, and I did not know it. If I took some today, I would know.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "熄燈以前，木板收進來了，靠在葛蘭旁邊的牆上。他膝蓋上放著一本小本子。你把大家說的話告訴他，他一條一條寫下來。寫完，他抬起頭，問了第三次：「你呢？你覺得是為什麼？」",
+      "en": "Before bed, Glenn writes down everything they said in a small book. Then he looks up and asks for the third time, \"And you? Why do you think so?\"",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "choice",
+      "prompt": "木板就在你眼前，今天早上的數目還在上面，貝琪和奧娜的名字也在。你怎麼回答？",
+      "options": [
+        {
+          "text": "「因為他們都是好人。」",
+          "next": "b15a"
+        },
+        {
+          "text": "「因為他們怕被別人看見。」",
+          "next": "b15b"
+        },
+        {
+          "text": "「因為每個人都看得見還剩多少。」",
+          "next": "b16"
+        }
+      ]
+    },
+    "b15a": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "礦場那個搬走三袋的人，你說他不是好人嗎？",
+      "en": "A man at the mine took three bags. Was he a bad man?",
+      "next": "b15c"
+    },
+    "b15b": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "你下午去拿水桶，那時候糧房裡只有你一個人。你怕誰看見？",
+      "en": "You went into the store room this afternoon, and nobody was there. Were you afraid?",
+      "next": "b15c"
+    },
+    "b15c": {
+      "type": "narration",
+      "text": "你搖搖頭。你想起那二十四個碗，又看了木板一眼。礦場那一次，沒有人知道地上還有幾袋。隊伍後面的人只看見前面的人一直搬、一直搬。你忽然有一點懂了。",
+      "en": "You shake your head. You think of the twenty-four bowls and look at the board again. At the mine, nobody knew how many bags were left. They only saw people taking more and more. Now you begin to see.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "「因為每個人都看得見還剩多少。」你說，「多拿一瓢，少的是誰的，也看得見。看得見，就不用搶在前面。」葛蘭低頭去寫，寫到一半，筆停住了。",
+      "en": "\"Everyone can see how much is left,\" you say. \"And they can see who will go hungry. So they do not have to run.\" Glenn's pen stops for a long time.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "二十四個人，站得到這塊木板前面。全國的人，要站在哪裡看？",
+      "en": "Twenty-four people can stand in front of this board. But where can the whole kingdom stand?",
+      "listen": "stand",
+      "next": "b17b"
+    },
+    "b17b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "做一塊很大很大的木板！跟山一樣大！這樣大家都看得到。",
+      "en": "Let us make a very, very big board! As big as a mountain! Then everyone can see it.",
+      "next": "b17c"
+    },
+    "b17c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "每個鎮都掛一塊自己的呢？大人，您以前也貼過單子。",
+      "en": "What if every town had its own board? You put up lists before, my lord.",
+      "next": "b17d"
+    },
+    "b17d": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "貼過。貼了三個月，石磨和榆林就不說話了。他們看得見數目，看不見那個人的碗。",
+      "en": "I did, for three months. Then two towns stopped talking to each other. They could see the numbers, but not the other people's bowls.",
+      "next": "b17e"
+    },
+    "b17e": {
+      "type": "narration",
+      "text": "你看看通鋪。在這裡，貝琪看得見柯爾，尼爾看得見珊妮的碗。隔著一座山，誰看得見誰？小龍也不說話了，牠還在想那塊木板要用幾棵樹。",
+      "en": "You look around the room. Here, Becky can see the roof man, and Niall can see his sister's bowl. But who can see over a mountain? Even the dragon is quiet now.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "narration",
+      "text": "你張開嘴，沒有話可以回答。他也沒有催你，把小本子撕下一頁，壓在木板底下，說他先去睡。燈光下，你把那一頁看了一遍。",
+      "en": "You open your mouth, but no answer comes. He does not ask again. He puts one page under the board and goes to bed. You read it by the lamp.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "不搶的理由",
+      "text": "（葛蘭的小本子撕下來的一頁。）\n\n十二月十三日。糧房開門一日，無人看守。二十四瓢，傍晚仍是二十四瓢。\n\n問：為什麼不搶？\n\n貝琪：想拿，有人看著。\n柯爾：沒有在看她。（他也想拿。）\n巴特：一天想三次。\n尼爾：拿了，妹妹就沒有。\n奧娜：大家替她守過種子。\n昆恩：騙過一條街，不想再騙一次。\n學徒：每個人都看得見還剩多少。\n\n三八八年，鎮上的糧倉也開著門。那年的人，也有妹妹，也怕人看，也不想騙人。不到中午就空了。\n\n所以前面六條，那年都有。\n只有最後一條，那年沒有。\n\n（「看得見還剩多少」旁邊畫了一個圈，畫得很用力。圈的旁邊，又畫了一個問號。）\n\n二十四人，可以。\n兩百人，大概可以。\n兩千人，不知道。\n全國，",
+      "glossary": [
+        {
+          "word": "無人看守",
+          "meaning": "沒有人在旁邊顧著"
+        },
+        {
+          "word": "仍是",
+          "meaning": "還是"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-why-not-grab-p01-1",
+          "level": "retrieve",
+          "prompt": "照葛蘭寫的，傍晚的時候糧房裡還剩多少麥子？",
+          "choices": [
+            "一瓢也沒有剩，全部煮成了湯",
+            "二十四瓢，和早上一樣多",
+            "二十三瓢，被雞吃掉了一瓢",
+            "二十五瓢，比早上多出一瓢"
+          ],
+          "answer": 1,
+          "explanation": "紙上寫：「二十四瓢，傍晚仍是二十四瓢。」"
+        },
+        {
+          "id": "m5-why-not-grab-p01-2",
+          "level": "infer",
+          "prompt": "葛蘭為什麼只在最後一條旁邊畫圈？",
+          "choices": [
+            "因為那是最後寫的，墨水還沒有乾",
+            "因為學徒年紀小，他要特別鼓勵他",
+            "因為只有這一條，三八八年的時候沒有",
+            "因為別人說的理由，他覺得都是假的"
+          ],
+          "answer": 2,
+          "explanation": "他寫：「所以前面六條，那年都有。只有最後一條，那年沒有。」他在找今天和那一年不一樣的地方。"
+        },
+        {
+          "id": "m5-why-not-grab-p01-3",
+          "level": "interpret",
+          "prompt": "「全國」後面，葛蘭為什麼空著沒有寫？",
+          "choices": [
+            "他想不出全國的人要怎麼一起看見",
+            "他已經算出來了，不想給別人知道",
+            "他覺得全國的人一定都會去搶",
+            "紙已經寫滿了，沒有地方可以寫"
+          ],
+          "answer": 0,
+          "explanation": "他從二十四人寫到兩千人，越寫越不確定。他也問過你：「全國的人，要站在哪裡看？」這一題他還沒有答案。"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "半夜，你還沒有睡著，一直在想那句話。通鋪外面有一點光。葛蘭坐在大廳的書桌旁，看見你站在門口，把另外一張椅子拉開了。",
+      "en": "It is midnight, but you cannot sleep. You keep thinking about his question. There is a light in the hall. Glenn sees you and pulls out a chair.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "你問過我，那一勺是不是我收的。我說了收，沒有說後來。你坐下，看這一本。",
+      "en": "You asked me about the scoops, and I said yes. But I did not tell you the rest. Sit down and read this.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "他從懷裡拿出一本薄薄的簿子。封面沒有寫年份，也沒有「衡塔」兩個字，只有葛蘭的字，寫得很小：「我欠的」。你翻開第一頁。",
+      "en": "He takes a thin book out of his coat. There is no year on it, and no name of the tower. There are only three small words. \"What I owe.\"",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "《我欠的》",
+      "text": "（葛蘭寫給自己看的簿子，從四二四年冬天開始記。一戶一行，一共兩百一十四戶。）\n\n【第一行】\n石磨鎮，磨坊旁第三戶。六口人，省著吃，一天六瓢。交了六年。\n四二四年冬天，離領糧還有三天，他們家的鍋子空了，下大雪，也借不到。他們牽一頭牛去換糧。莫里回來說，孩子站在路邊哭，牛一直回頭看。欠。\n\n【第三十八行】\n白樺鎮，帶著三個孩子的媽媽。交了七年。她寫信來問：「是不是秤壞了？」我回信說，秤沒有壞。欠。\n\n【第九十行】\n榆林鎮，打鐵的。交了八年。搬走了，不知道搬去哪裡。欠。\n\n【第一百二十六行】\n七井，米菈家。三口人。交了九年。四二五年冬天，孩子沒有新鞋，把舊鞋前面剪開，露著腳趾穿到春天。欠。\n\n【封底裡面，寫得很小】\n每一戶都一樣，一個月一勺。四勺一瓢，交一年，就是三瓢。\n記得的，我都寫了。不記得的，更多。\n用過以後，還。\n\n（最後夾著一張摺起來的算式。左上角寫著「全國」兩個字，下面的總數很長，後面跟著好多個圈圈。最底下有一格是「天數」。）",
+      "glossary": [
+        {
+          "word": "欠",
+          "meaning": "拿了別人的東西，還沒有還"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-why-not-grab-p02-1",
+          "level": "infer",
+          "prompt": "石磨鎮磨坊旁第三戶多交的那些糧，如果還在家裡，夠他們一家吃幾天？",
+          "choices": [
+            "一天",
+            "兩天",
+            "六天",
+            "三天"
+          ],
+          "answer": 3,
+          "explanation": "封底寫著「交一年，就是三瓢」，這一戶交了六年，六乘以三，是十八瓢。一家六口一天吃六瓢，十八除以六，剛好三天。他們那年冬天缺的，也正好是三天。"
+        },
+        {
+          "id": "m5-why-not-grab-p02-2",
+          "level": "infer",
+          "prompt": "米菈家為什麼要把孩子的舊鞋前面剪開？",
+          "choices": [
+            "鞋子前面溼了，剪開比較容易晒乾",
+            "孩子的腳長大了，家裡沒有錢買新的",
+            "米菈喜歡穿涼鞋，請媽媽幫她剪的",
+            "礦場有規定，孩子的鞋子要露出腳趾"
+          ],
+          "answer": 1,
+          "explanation": "簿子寫「孩子沒有新鞋」「露著腳趾穿到春天」。腳長大了，舊鞋塞不下，又買不起新的，只好把前面剪開。"
+        },
+        {
+          "id": "m5-why-not-grab-p02-3",
+          "level": "interpret",
+          "prompt": "「記得的，我都寫了。不記得的，更多。」這句話告訴我們什麼？",
+          "choices": [
+            "吃虧的人家，比簿子上記的還要多",
+            "他記性不好，所以常常把帳算錯了",
+            "他寫錯了很多戶，打算以後再擦掉",
+            "後面的人家不重要，不用再寫進去"
+          ],
+          "answer": 0,
+          "explanation": "全國每一戶都少了一勺，他只寫得出聽說過的兩百一十四戶，其他的人他不知道。"
+        }
+      ],
+      "next": "c03b"
+    },
+    "c03b": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "白天你問別人為什麼。現在換你問我。我把我從前對自己說的話，說一遍給你聽。",
+      "en": "Today you asked everyone \"why.\" Now ask me. I will tell you what I used to tell myself.",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "testify",
+      "speaker": "glenn",
+      "prompt": "葛蘭把他這九年對自己說的話，一句一句說出來。有兩句和簿子上寫的對不起來。先挑出一句，再拿出證物。",
+      "claims": [
+        {
+          "text": "每一戶一個月只多交一勺，一年也才三瓢。"
+        },
+        {
+          "text": "每一戶都交得一樣多，所以每一戶也都過得一樣。",
+          "evidence": "cow",
+          "reply": "……不一樣。有的人家少十八瓢，只是把湯煮稀一點。有的人家少十八瓢，就要賣掉一頭牛。"
+        },
+        {
+          "text": "大歉收那一年，這些糧真的救過人。"
+        },
+        {
+          "text": "有人寫信來問我，我都老實回答了。",
+          "evidence": "scale",
+          "reply": "我寫「秤沒有壞」。這句話是真的。可是她問的，不是這個。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cow",
+          "title": "《我欠的》第一行",
+          "quote": "離領糧還有三天，他們家的鍋子空了，下大雪，也借不到。"
+        },
+        {
+          "id": "scale",
+          "title": "《我欠的》第三十八行",
+          "quote": "她寫信來問：「是不是秤壞了？」我回信說，秤沒有壞。"
+        },
+        {
+          "id": "more",
+          "title": "《我欠的》封底",
+          "quote": "記得的，我都寫了。不記得的，更多。"
+        },
+        {
+          "id": "moved",
+          "title": "《我欠的》第九十行",
+          "quote": "搬走了，不知道搬去哪裡。"
+        }
+      ],
+      "next": "c03c"
+    },
+    "c03c": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "全國一百多座倉，我算過好幾遍，一勺不會讓人餓到，那是對的。可是磨坊旁第三戶只有一個鍋子。那三天，鍋子是空的。",
+      "en": "I counted for the whole country, and I was right. One spoon was not much. But that family had only one pot, and for three days it was empty.",
+      "next": "c03d"
+    },
+    "c03d": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我的帳上有袋，有瓢，有勺。沒有一格，是寫鍋子空了幾天的。",
+      "en": "My book has bags, scoops, and spoons. It has no place for an empty pot.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "他說完，替你把簿子翻回「七井，米菈家」那一頁。隔著門，看得見米菈睡在爐子邊，兩隻紅襪子露在毯子外面。葛蘭也往那邊看了一眼，很快又轉回來。",
+      "en": "He turns back to the page with Mira's name. Through the door, you can see her asleep, and her red socks are out of the blanket. Glenn looks at them, too, and then he looks away.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這些你什麼時候要還？",
+      "en": "When will you give it back?",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "用過以後。",
+      "en": "After I use it.",
+      "listen": "use",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你問他，要用在哪裡。葛蘭的手放在那張算式上，拇指正好蓋住「天數」那一格。那一格好小，只寫得下一個字。總數那麼長，天數卻只有一點點。",
+      "en": "You ask him, \"What is it for?\" His hand is on the paper with the long number. His thumb covers the number of days. That box is very small.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那麼多糧食，只算幾天？全國的人要吃那麼多嗎？",
+      "en": "So much food for only a few days? Do people in this kingdom eat that much?",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "葛蘭把簿子闔上，收回懷裡。桌上的燈芯燒得太長，他拿剪刀剪掉一截，剪得很整齊。你等著，他還是沒有說。",
+      "en": "Glenn closes the book and puts it back in his coat. He cuts the lamp's wick, very neatly. You wait, but he says nothing.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "很晚了。明天要是路通了，你們要走很遠。",
+      "en": "It is late. If the road opens tomorrow, you will have a long way to go.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "第二天早上，山口那邊傳來長長的號角聲，一聲，又一聲。達克爬上雪堆，把帽子拋得好高：「路通了！」木板上，昨天晚上剛剛寫下一個「零」字，兩個人簽了名。",
+      "en": "The next morning, a horn sounds from the pass. Dirk throws his hat high in the air. \"The road is open!\" On the board, the last number is zero. Two people signed it.",
+      "listen": "road",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "舉過手的十一個人，今天都要坐車下山，給藥草師看，你也是。她說可以了，我們才往東走。",
+      "en": "Eleven people had headaches, and you are one of them. You will all go down and see the healer today. If she says yes, we can go east.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "芬恩等不及車子，揹起郵包就要先跑。他答應過媽媽，冬天要在三燈港的大鐘底下等船。船二十號到，他再怎麼趕，也要二十四號才會到。",
+      "en": "Finn cannot wait for the cart. He told his mother that he would meet her ship under the big bell. It comes on the twentieth, but he will be four days late.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "船會等我！My mother always waits. 她嘴上會罵，可是她會等。",
+      "en": "The ship will wait for me! My mother always waits. She gets angry, but she waits.",
+      "listen": "waits",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "莫里檢查信袋。放在最上面的，是葛蘭寫給湯瑪的回信，沒有封口。你看了一眼，第一行只有數目：「十二月十二日，存麥四十八瓢，二十四人，都簽了名。」",
+      "en": "Mori checks his bag. Glenn's letter to Thomas is on top, and it is open. The first line is only numbers. \"December 12. Forty-eight scoops. Twenty-four people. All signed.\"",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "第二行是：「這是第一行。葛」。莫里請米菈念了兩遍，念完，他摸摸那張紙，說十六年了，總算有一封是要送下山的。",
+      "en": "The second line says, \"This is the first line. Glenn.\" Mori asks Mira to read it two times. \"After sixteen years,\" he says, \"at last, one goes down the mountain.\"",
+      "next": "d06b"
+    },
+    "d06b": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "也幫我帶一句話到石磨鎮。跟我姊姊說，那個寫信的人，我見到了，也罵過了，罵了七天。叫她不用再罵。",
+      "en": "Take a message to my sister, too. Tell her that I met the man who wrote that letter. I was angry at him for seven days, so she does not have to be.",
+      "next": "d06c"
+    },
+    "d06c": {
+      "type": "line",
+      "speaker": "mori",
+      "text": "這麼長，我記不住，我編成歌好了。……大人，歌裡面可以寫您被罵嗎？",
+      "en": "That is too long for me. I will make it into a song. My lord, may I sing about that?",
+      "listen": "song",
+      "next": "d06d"
+    },
+    "d06d": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "照實寫。",
+      "en": "Sing it as it was.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "路通了，大家下山",
+      "text": "莫里的驢車套好了。車上沒有麥子，坐著兩個早上還會頭痛的人，裹得只露出鼻子。昆恩說他早就不痛了。達克說，不痛了也不算數，要看過才算數。莫里自己也是十一個裡的一個，所以今天由達克牽驢子，他只准坐著。\n\n住過通鋪的人，在路標前面站成一圈。礦工往南，回七井礦場；奧娜往東，還要走一個多月。薇拉沒有綁行李，她說通鋪的門檻還沒有修好。柯爾說他要留下來修屋頂。貝琪說她是在等柯爾還毯子，沒有別的意思。\n\n奧娜把那袋麥種抱到膝蓋上，鬆開袋口，讓每個人看一眼。麥子又圓又硬，在太陽底下發亮。\n\n「一粒也沒有少。」她說。\n\n珊妮擠到最前面，把小手伸進自己的口袋，掏了半天，掏出一粒沾著毛屑的麥子，放了進去。是那天早上在地上撿的，她藏了兩天。\n\n「多了一粒。」奧娜說。她把袋口重新綁好，綁得很慢。\n\n礦工已經走遠了，艾文忽然又跑回來，跑得帽子都歪了。\n\n「大人！」他喊得好大聲，連驢子都嚇了一跳，「第一個彎的雪底下是空的！踩下去會陷！」喊完，他自己先愣住，耳朵紅紅的，小聲補了一句：「……我可能看錯了。」\n\n「我們去看。」葛蘭說。\n\n柯爾拿長竿子去戳，竿子一下子沉到底。底下真的是空的。他們搬來兩塊木板鋪上，達克拍了拍艾文的背，拍得他往前衝了兩步。\n\n諾姆的車走出去十幾步，瓦奶奶從車上探出頭來，照老習慣問了一句：\n\n「大人，今年冬天，夠不夠吃？」\n\n大家都靜了下來。\n\n「新的糧車，下午才會到。」葛蘭說，「我還沒有數，所以我不知道。」\n\n瓦奶奶看看他，把腿從車上伸下來。\n\n「那我等車到了再走。」她說，「我幫你數。」\n\n諾姆嘆了一口氣，回頭去解那張床。珊妮抱著雞籠，已經先跑回門口了。\n\n帳本掛在門簷下，和木板並排，鐵鍊拿掉了，誰都可以翻，也可以寫。你往旁邊看。葛蘭的腰上，還掛著另外一把鑰匙，又大又舊，柄上刻著一座塔。那是衡塔的。\n\n「那一把呢？」你問。\n\n葛蘭低頭看看鑰匙，用手把它按住，不讓它響。\n\n「這扇門，二十四個人看得住。」他說，「那一扇，我還不知道要給誰看。」\n\n他說得很平，不像在生氣。你想再說一句，可是你想不出來。昨天晚上那一題，你也還沒有答案。\n\n希爾薇牽著馬走過來。她站在葛蘭面前，站得很直，手卻一直在摸頭髮上的紅緞帶。\n\n「大人，」她說，「您說過，有個孩子跑來問您糧食到了沒有。那個孩子，叫什麼名字？」\n\n井口的石像鬼說了一聲請進。又說了一聲慢走。\n\n葛蘭沒有回答。他從巴特手上接過勺子，替希爾薇把碗裡的湯添滿，添到碗邊，一滴也沒有灑出來。\n\n「路上小心。」他說。",
+      "glossary": [
+        {
+          "word": "毛屑",
+          "meaning": "衣服上掉下來的細毛"
+        },
+        {
+          "word": "門簷",
+          "meaning": "門上面伸出來擋雨的部分"
+        }
+      ],
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "還有一件事，你一定要再問一次。你翻開手札，指著那半頁：是誰裁掉的，裁掉的地方寫了什麼？葛蘭轉過去看著東邊，風把他的圍巾吹了起來。",
+      "en": "There is one more thing. You open your notebook and point to the half page. \"Who cut it? What did it say?\" Glenn turns and looks to the east.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我只能告訴你天氣。那天早上，一點風也沒有。",
+      "en": "I can only tell you about the weather. That morning, there was no wind at all.",
+      "listen": "weather",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "往東走。風最大的那座山崖上，有個牧羊人。大家都說她記錯了，她還是不肯改口。去問那個還記得打雷的人。",
+      "en": "Go east. A shepherd lives on the windiest cliff. Everyone says that she is wrong, but she never changes her story. Ask the woman who remembers the thunder.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "一點風也沒有，那怎麼會打雷？",
+      "en": "No wind? Then how could there be thunder?",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "葛蘭沒有再說。車子要走了，達克在前面喊。你手上還拿著那截寫木板的木炭。臨走以前，你還可以做一件事。",
+      "en": "Glenn says no more. The cart is ready, and Dirk is calling you. You still have the charcoal in your hand. There is time for one more thing.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "choice",
+      "prompt": "木板就在旁邊，葛蘭的懷裡放著那本《我欠的》。你要……",
+      "options": [
+        {
+          "text": "在木板最底下寫：「少了，可以來問我。」",
+          "next": "d13",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ask-me-line"
+            }
+          ]
+        },
+        {
+          "text": "請葛蘭把那本《我欠的》也掛出來。",
+          "next": "d15",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "hang-the-book"
+            }
+          ]
+        }
+      ]
+    },
+    "d13": {
+      "type": "narration",
+      "text": "你寫完，簽了名。葛蘭走過來，從頭到尾看了一遍，拿過木炭，把「我」字後面加上一個「們」，再把自己的名字簽在你的旁邊。",
+      "en": "You write, \"If there is not enough, come and ask me.\" Then you sign it. Glenn takes the charcoal and changes \"me\" to \"us.\" He signs next to you.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "你不在的時候，總要有人可以問。",
+      "en": "When you are not here, they still need someone to ask.",
+      "next": "d17"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "還不是時候。",
+      "en": "It is not time yet.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "他把手放在胸口，隔著外套按住那本簿子。你沒有搶，也沒有再說。米菈跑過來抱了他一下，她不知道裡面有她的名字。葛蘭站著，兩隻手不知道該放在哪裡。",
+      "en": "He puts his hand over the book inside his coat. Then Mira runs over and hugs him. She does not know that her name is in there. Glenn does not know what to do with his hands.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "順行！一路順風，平平安安。湯瓶拿好，喝完要記得還我。",
+      "en": "Go well! Have a safe trip. Take this jar of soup, and bring the jar back to me!",
+      "listen": "safe",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "莫里坐在車上，唱起那首趕夜路的歌。一塊里程石，兩塊里程石，三塊里程石。唱到第四塊，每個人都在等。「四塊里程石，」他唱，「有人在門口，數你的腳步聲。」",
+      "en": "Mori starts to sing about the milestones. One, two, three. Everyone waits for number four. \"Four milestones,\" he sings. \"Someone at the door is counting your steps.\"",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "narration",
+      "text": "藥草師住在山腳下。她看了你的眼睛，聽了你的心跳，叫你單腳站，數到二十。她問小龍有沒有頭痛，小龍說只有餓。她想了想，說可以，可以往東走了。",
+      "en": "The healer lives below the mountain. She looks at your eyes, listens to your heart, and asks you to stand on one foot. Then she says, \"Yes. You can go east now.\"",
+      "next": "e90"
+    },
+    "e90": {
+      "type": "branch",
+      "if": {
+        "flag": "ask-me-line"
+      },
+      "then": "e01",
+      "else": "e02"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "where-to-stand",
+      "title": "葛蘭問，全國的人要站在哪裡看",
+      "entry": "糧房的門開了一整天，沒有人多拿。貝琪想拿，柯爾也想拿，巴特一天想三次。我告訴葛蘭，因為大家都看得見還剩多少。他問我，全國的人要站在哪裡看？我答不出來。下山前，我在木板上寫「少了，可以來問我」，葛蘭在後面加了一個「們」字。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "not-the-keys",
+      "title": "帳本掛出去了，鑰匙還在他身上",
+      "entry": "半夜，葛蘭拿出一本簿子，封面寫著「我欠的」。兩百一十四戶，有人賣了牛，有人沒有新鞋，米菈家也在裡面。我問他什麼時候還，他說用過以後。帳本掛到門口了，衡塔的鑰匙他沒有交。我請他把這本也掛出來，他說還不是時候。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    }
+  }
+}
