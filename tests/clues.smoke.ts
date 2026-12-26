@@ -28,7 +28,7 @@ test('走過才看得到，還沒解開的不寫答案', () => {
   const first = cluesOf(done('ch-g3-millstone-wall')).find((c) => c.id === 'cl-winter-grain')!;
   expect(first.got.length).toBe(1);
   expect(first.more && first.answer === undefined).toBe(true);
-  const all = cluesOf(done('m3-line-46', 'ch-g3-millstone-wall', 'm3-black-white', 'm3-growing-granary')).find((c) => c.id === 'cl-winter-grain')!;
+  const all = cluesOf(done('m3-line-46', 'ch-g3-millstone-wall', 'm3-black-white', 'm3-town-book', 'm3-growing-granary')).find((c) => c.id === 'cl-winter-grain')!;
   expect(all.got).toEqual(threads.find((t) => t.id === 'cl-winter-grain')!.pieces.map((x) => x.text));
   expect(all.more).toBe(false);
   expect(all.answer).toBeTruthy();

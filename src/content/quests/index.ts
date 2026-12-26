@@ -4,6 +4,7 @@ import m3BlackWhite from './m3-black-white.json';
 import m3BlankColumn from './m3-blank-column.json';
 import m3EighteenLetters from './m3-eighteen-letters.json';
 import m3EleventhRing from './m3-eleventh-ring.json';
+import m3EmptyBowl from './m3-empty-bowl.json';
 import m3FourSmallThings from './m3-four-small-things.json';
 import m3FourthPost from './m3-fourth-post.json';
 import m3GrowingGranary from './m3-growing-granary.json';
@@ -12,15 +13,19 @@ import m3LampsByTurns from './m3-lamps-by-turns.json';
 import m3Line46 from './m3-line-46.json';
 import m3NewYearTable from './m3-new-year-table.json';
 import m3RiderNorth from './m3-rider-north.json';
+import m3RopeCount from './m3-rope-count.json';
 import m3SaidRiverMouth from './m3-said-river-mouth.json';
 import m3ShipThatWaits from './m3-ship-that-waits.json';
 import m3SignGone from './m3-sign-gone.json';
 import m3SingingRoad from './m3-singing-road.json';
 import m3SixteenYearsLate from './m3-sixteen-years-late.json';
+import m3SkySlip from './m3-sky-slip.json';
+import m3StoneMeasure from './m3-stone-measure.json';
 import m3TenSteps from './m3-ten-steps.json';
 import m3ThirtyOneBoats from './m3-thirty-one-boats.json';
 import m3ThirtySevenLamps from './m3-thirty-seven-lamps.json';
 import m3ThirtySteps from './m3-thirty-steps.json';
+import m3TownBook from './m3-town-book.json';
 import m3TwoLongPlanks from './m3-two-long-planks.json';
 import m3WalkingGriffin from './m3-walking-griffin.json';
 import m3WhatToWrite from './m3-what-to-write.json';
@@ -241,6 +246,7 @@ export const files: readonly unknown[] = [
   m3BlankColumn,
   m3EighteenLetters,
   m3EleventhRing,
+  m3EmptyBowl,
   m3FourSmallThings,
   m3FourthPost,
   m3GrowingGranary,
@@ -249,15 +255,19 @@ export const files: readonly unknown[] = [
   m3Line46,
   m3NewYearTable,
   m3RiderNorth,
+  m3RopeCount,
   m3SaidRiverMouth,
   m3ShipThatWaits,
   m3SignGone,
   m3SingingRoad,
   m3SixteenYearsLate,
+  m3SkySlip,
+  m3StoneMeasure,
   m3TenSteps,
   m3ThirtyOneBoats,
   m3ThirtySevenLamps,
   m3ThirtySteps,
+  m3TownBook,
   m3TwoLongPlanks,
   m3WalkingGriffin,
   m3WhatToWrite,
