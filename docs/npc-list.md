@@ -571,7 +571,7 @@
 - 立繪：neutral
 - 外觀：`a sturdy library doorkeeper of fifty, chestnut hair under a linen kerchief, rolled sleeves, grey-blue dress and white apron, ring of iron keys, a dry towel over her arm`
 
-### 墨婆婆（汀娜） `granny-ink`
+### 汀娜（墨婆婆） `granny-ink`
 
 老抄寫士。六十八歲，女，1.52 公尺。
 
@@ -4584,6 +4584,15 @@
 - 姿態與脾氣：進屋先脫鞋，走路用腳尖；會照手的冷熱給人換位子
 - 地圖：正面立牌一張（先借用 `woman`）
 - 外觀：`a gentle plump medieval nursemaid of fifty, round face with downturned smiling eyes, grey-brown hair wrapped in an old towel, faded lilac dress, large apron with four pockets, thick wool socks and no shoes, holding a small folded blanket`
+
+### 葛瑞 `grinder-grey`
+〈三百一十二人的床位〉起。看不見的磨刀匠，從前每月初五到灰渡磨刀，從界石走到第一扇門是三百六十步。那年坐第九趟小漁船過河。六十六歲，男，1.67 公尺。
+- 臉與髮：瘦臉，眼睛半閉，灰白短鬍子，左耳夾著一根草
+- 衣著：灰褐短外套，皮圍裙，綁腿打得很整齊
+- 隨身物：背在背上的圓磨刀石，一根探路的竹杖
+- 姿態與脾氣：走路數步子；別人問他的事，他就問要不要磨刀
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a lean blind medieval knife-grinder of sixty-six, half-closed eyes, short grey beard, a straw behind his left ear, grey-brown jacket, leather apron, neat leg wraps, round whetstone strapped on his back, bamboo walking cane, calm listening pose`
 
 ### 老亨 `old-heng`
 
