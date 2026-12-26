@@ -57,6 +57,8 @@
 | `maps/wayside/estuary-sketch.webp` | 五境行旅，河口圖亭 | 768×640 WebP，透明背景 | 117664 | `8b76f612eaefe8078e49adf6f179b1882d8fdf3e5f6a84ac53525613ff2aff72` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/white-claw.webp` | 五境行旅，白鉗潮坪 | 768×640 WebP，透明背景 | 93590 | `a5e130d6c7129ac16006a64de923f0f1c3c420092fc432f9ae33bcf2acfbca9c` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/turtle-lookout.webp` | 五境行旅，龜背望台 | 768×640 WebP，透明背景 | 97750 | `575fb254981a4e0855ad1b2ad90bb851aab406b7407fd3f7011398cc148f7e4b` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 || `maps/kingdom.webp` | 洛恩王國全圖 | 1800×2520 WebP | 451504 | `b434c3acc61a7d7585f60a3a6b342b18f4cf8e8c29abd6678d0f6c66bd0267f8` | 王國大地圖，依原地形路線用 Canvas 與微縮景製作，見 assets/maps/depth/README.md |
+| `maps/depth/watch-hill.webp` | 長明城外山稜、屋群、守衛、柑橘攤與八芒旗 | 1024×688 WebP，透明背景 | 181146 | `f8bcce85f926c0d7c30721c69cf6abccc8ca41f0217e6a16e3727cdbed5ba748` | Codex 使用 OpenAI 影像生成工具繪製，ImageMagick 分切組圖 |
+| `map/watch050/exit.jpg` | 長明城出城前後、城側與夜間比較 | 864×464 JPEG | 104554 | `d4300bf76eed384c18e447cd68f4658ec8246d0cab8930057132ab6228d83f7f` | Codex 擷取本專案 Phaser 實景，僅供驗收 |
 | `maps/depth/signpost.webp` | 王國行走圖，岔路木牌 | 178×228 WebP，透明背景 | 15554 | `59117f5fa3255c6018c70d31b596aad09d32e95769509d29511b4967a925e193` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，岔路木牌 |
 | `maps/depth/waystone.webp` | 王國行走圖，羅盤指路石 | 172×228 WebP，透明背景 | 15686 | `eec87e9bbaaed140f49cd95150b5bb7d006f301dd89fb8407ead8b6c05f6da54` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，羅盤指路石 |
 | `maps/stations/persimmon-racks.webp` | 王國小站，曬柿場 | 576×253 WebP，透明背景 | 78634 | `b61d79bc2ea8d71b2a7f086a295f38bbed8185f0e3d031f881a5537a3c593611` | ImageGen、ImageMagick，中古寫實微俯視，左上光，三層木架與滿鋪橘紅柿果的圓竹篩 |

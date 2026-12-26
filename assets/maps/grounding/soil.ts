@@ -50,6 +50,24 @@ export function footing(entry: Entrance, realm: Realm, look: Look, wash: Wash, s
   const span = Math.min(460, width);
   const capital = entry.x === realm.k.center.at[0]*SCALE && entry.y === realm.k.center.at[1]*SCALE;
   if (capital) {
+    // 山腳留一圈薄霧，石埕兩側留平整的攤位與旗座，避開規律散落的岩塊。
+    wash(x,y-348,315,187,"#c7d4c5",.69);
+    wash(x,y-263,309,130,"#596856",.74);
+    for (const side of [-1,1]) {
+      wash(x+side*119,y+10,76,29,"#98774f",.75);
+      wash(x+side*115,y+14,60,23,"#bf9c6f",.52);
+    }
+    // 三條南向道路匯入石埕，車轍帶出的砂土蓋過草地尖角。
+    for (const [dx,dy] of [[-55,117],[31,87],[-122,46],[121,46]] as const) {
+      const u=entry.x+dx, v=entry.y+dy;
+      wash(u,v,76,53,"#bf9666",.85);
+      wash(u,v+14,53,47,"#c4a271",.62);
+      for (let i=0;i<24;i++) {
+        const r=sample(i,dx,7);
+        wash(u+sample(i,dy,8)*98-49,v+sample(i,dy,9)*56-24,1+r*5,1+r*2,
+          i%3 ? "#785834" : "#edd494",.49);
+      }
+    }
     // 北門正對日光，兩側城牆投影到石埕，門檻不壓上黑線。
     for (const side of [-1,1]) wash(x+side*146,y-5,149,32,'#382919',.6);
     wash(x, y+9, 58, 29, '#edc996', .66);
@@ -61,6 +79,7 @@ export function footing(entry: Entrance, realm: Realm, look: Look, wash: Wash, s
     for (let i = 0; i < 15; i++) {
       const t = (k: number) => sample(Math.round(x) + i, Math.round(y) + side, k);
       const u = x + side * span * (.21 + .33 * t(1)), v = y - 6 + t(2) * 37;
+      if (capital && Math.abs(u-x)<198) continue;
       if (Math.abs(u - entry.doorX) < 48 || !realm.dryLand(u / SCALE, v / SCALE, .56) || realm.verge(u / SCALE, v / SCALE, 2) < .5) continue;
       const w = 11 + 28 * t(3);
       wash(u, v, w * 1.35, w * .54, look.shade, .37);

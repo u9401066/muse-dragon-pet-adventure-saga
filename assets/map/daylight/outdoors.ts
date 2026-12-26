@@ -10,7 +10,7 @@ type Position = { x: number; y: number };
 const relief: Record<string, readonly [number, number][]> = {
   // 以立牌中心為橫軸原點，屋腳往上為正，單位是圖幅的比例。
   'relief-lantern': [[.14,.44]],
-  'relief-castle': [[0,.91],[-.074,.195],[.074,.195]],
+  'relief-castle': [[.10,.895],[-.067,.19],[.067,.19]],
   'relief-millstone': [[-.123,.327],[.448,.345]],
   ...lampsByKey,
 };
