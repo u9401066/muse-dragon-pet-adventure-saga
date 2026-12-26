@@ -94,7 +94,7 @@ export function App({ backend }: { backend?: Backend | undefined }) {
       <div ref={walk.stage} className="stage" />
       {where === 'title' && <Title slots={shelf.slots} where={shelf.backend?.where ?? 'none'} ready={!!world} failed={walk.failed} error={shelf.error}
         onOpen={(i) => { const s = shelf.slots![i]; if (s && 'save' in s) cover.openBook(i, s.save); }} onNew={cover.begin}
-        onPractice={() => show({ kind: 'practice' })} onRetry={shelf.list} onRemove={shelf.remove} />}
+        onPractice={() => show({ kind: 'practice' })} onRetry={shelf.list} onRemove={shelf.remove} onTake={shelf.take} />}
 
       {free && <Hud play={play} />}
       {free && <button type="button" className="cog" aria-label="系統：存檔、設定、說明" onClick={() => pages.openPanel('system')} />}

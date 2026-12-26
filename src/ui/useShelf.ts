@@ -38,6 +38,10 @@ export function useShelf(given: Backend | undefined) {
     backend, slots, error, book, save, refresh,
     list: () => void list(backend!),
     remove: (slot: number) => { const s = slots?.[slot]; void backend!.remove(slot).then(() => { if (s && 'save' in s) thoughts.forget(s.save.sync.book); return list(backend!); }, () => setError(true)); },
+    /** 把別處搬來的存檔放進空位；由伺服器結算的地方（Muse space）不能這樣放 */
+    take: backend && !backend.send ? async (slot: number, data: SaveData): Promise<boolean> => {
+      try { if (await backend.read(slot)) return false; await backend.write(slot, data); setSlots((all) => all?.map((x, i) => (i === slot ? { save: data } : x)) ?? null); return true; } catch (e) { console.warn('搬不進來', e); return false; }
+    } : null,
     open: (slot: number, data: SaveData) => { book.current?.close(); book.current = new Book(backend!, slot, data, content, refresh); },
     close: () => { book.current?.close(); book.current = null; void list(backend!); },
     act: (a: GameAction): Result => { const r = book.current!.act(a); sound.cue(a.type, r); return r; },
