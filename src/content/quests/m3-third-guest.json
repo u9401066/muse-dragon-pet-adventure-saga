@@ -1,0 +1,676 @@
+{
+  "questId": "m3-third-guest",
+  "title": "第三位客人的斗篷",
+  "curriculum": [
+    "社 Db-II-1",
+    "社 Ab-II-1",
+    "國 Ad-II-2"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 10,
+  "status": "published",
+  "zone": "crossroads-inn",
+  "giver": "盧登",
+  "note": "客人簿上寫著「一位」的那個人，走進東南邊的路，一直沒有回來。盧登買了一個紅鍋蓋，要帶大家去找他。",
+  "needs": [
+    "done:m3-second-letter"
+  ],
+  "cast": {
+    "harold": "哈洛",
+    "innkeeper": "佩拉",
+    "girl": "潔米",
+    "old-courier": "老信使",
+    "shipwright": "班諾",
+    "man": "韋德",
+    "ruben": "盧登",
+    "cairn-hound": "石堆犬"
+  },
+  "beats": [
+    {
+      "object": "goods",
+      "at": "a01",
+      "until": "b01",
+      "objective": "補鍋兄弟的車來了。盧登蹲在車子前面選鍋蓋，選了好久，去幫他看看"
+    },
+    {
+      "object": "harold",
+      "at": "b01",
+      "until": "c01",
+      "objective": "盧登要帶路去找那位客人。回大廳，看看哈洛準備了哪些東西"
+    },
+    {
+      "object": "milestone",
+      "at": "c01",
+      "until": "f01",
+      "objective": "東西都帶好了。唱著老信使的歌，往里程石走，再往前去找人"
+    },
+    {
+      "object": "pella",
+      "at": "f01",
+      "until": "g01",
+      "objective": "大家都回來了，佩拉在大廳裡等。進去喝碗熱湯"
+    },
+    {
+      "object": "courier",
+      "at": "g01",
+      "until": "h01",
+      "objective": "第二天早上，老信使叫潔米到馬廄去。你也去看看"
+    },
+    {
+      "object": "post",
+      "at": "h01",
+      "objective": "明天就要往下一站去了。到路口的路標底下，跟大家說再見"
+    }
+  ],
+  "adds": [
+    {
+      "id": "m3third-ludden",
+      "kind": "npc",
+      "sprite": "ruben",
+      "name": "盧登",
+      "at": [
+        4,
+        9
+      ],
+      "when": "before",
+      "talk": [
+        "白的掉在白的上面，誰找得到啊！這一次，我要先想清楚再買。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "pella",
+      "talk": [
+        "那件斗篷我洗過了，領口的釦子也縫緊了。他回來的時候，穿起來才舒服。"
+      ]
+    },
+    {
+      "object": "harold",
+      "talk": [
+        "我現在每天都問客人兩句話：你叫什麼名字？你要走哪一條路？",
+        "那天我太大聲了。可是要是再來一次，我還是會喊。"
+      ]
+    },
+    {
+      "object": "courier",
+      "talk": [
+        "潔米今天送信去了。我坐在這裡，等她回來說給我聽。原來等人說故事，也很好玩。"
+      ]
+    },
+    {
+      "object": "jamie",
+      "talk": [
+        "六句我都背起來了！最後一句是，過了這裡，聞得到河！"
+      ]
+    },
+    {
+      "object": "milestone",
+      "talk": [
+        "石頭旁邊坐著一隻石堆犬，頭上放著一顆小石子。牠看見人，就用鼻子指著回旅店的路。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "五月二十五日早上，補鍋兄弟的車停在旅店旁邊，車上掛滿鍋子，叮叮噹噹。盧登蹲在車子前面，把三個鍋蓋拿起來又放下去，看了好久。",
+      "en": "It is the twenty-fifth of May. A wagon with pots stops at the inn. Ludden looks at three lids. He takes one up. He puts it down. He looks and looks.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "那一次走進去，我一路掉了四個白鍋蓋。一個讓你們撿回來了，另外三個，掉在白白的草地上，怎麼找也找不到。",
+      "en": "On that road, I lost four white lids. You found one. The other three fell on the white grass. I cannot find them!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "你又要買鍋蓋，那你是不是又要走進去？",
+      "en": "You need a new lid? Do you want to go in there again?",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "ruben",
+      "expr": "determined",
+      "text": "對。鍋子和家，我都想起來了。可是我一直覺得，在那裡面還有一件很要緊的事，我忘了。那段路我走過，我來帶路，順便去找那位客人。",
+      "en": "Yes. I remember my pots and my home. But I forgot something in there. It was important! I know that road. I will take you. We can look for the lost guest, too.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "補鍋的哥哥聽了，把三個鍋蓋排成一排，前面都立著一塊小木牌。「不要急著付錢。」他說，「先看清楚，再選。」",
+      "en": "The pot man puts the three lids in a line. Each one has a card. \"Do not pay yet,\" he says. \"Read first. Then choose.\"",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "三個鍋蓋的牌子",
+      "text": "白鍋蓋　一個六個銅幣\n最輕，一隻手就拿得動。放在廚房裡，看起來很乾淨。\n\n灰鍋蓋　一個八個銅幣\n不輕也不重。會生鏽，每個月要擦一次油。\n\n紅鍋蓋　一個十個銅幣\n最重，敲起來聲音最大。紅色是放進爐子裡燒上去的，不會掉色。\n\n（三個都可以修，修一次兩個銅幣。）\n\n買東西以前，請先想三件事：\n一、你要拿它來做什麼？\n二、你會把它帶去哪裡？\n三、要是弄丟了、弄壞了，你會怎麼辦？\n\n補鍋的兄弟",
+      "glossary": [
+        {
+          "word": "生鏽",
+          "meaning": "鐵碰到水和空氣，變成紅褐色，會慢慢壞掉"
+        },
+        {
+          "word": "掉色",
+          "meaning": "顏色一點一點不見了"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-third-guest-p01-1",
+          "level": "retrieve",
+          "prompt": "哪一個鍋蓋要常常照顧，才不會壞掉？",
+          "choices": [
+            "白鍋蓋，因為它最輕",
+            "灰鍋蓋，每個月要擦油",
+            "紅鍋蓋，敲久了會掉色",
+            "三個都不必特別照顧"
+          ],
+          "answer": 1,
+          "explanation": "牌子上寫，灰鍋蓋「會生鏽，每個月要擦一次油」。紅鍋蓋的顏色「不會掉色」。"
+        },
+        {
+          "id": "m3-third-guest-p01-2",
+          "level": "infer",
+          "prompt": "盧登弄丟了三個白鍋蓋。照牌子上的價錢，一共丟掉幾個銅幣？",
+          "choices": [
+            "六個銅幣",
+            "十個銅幣",
+            "三十個銅幣",
+            "十八個銅幣"
+          ],
+          "answer": 3,
+          "explanation": "一個白鍋蓋六個銅幣，三個就是 6×3＝18，十八個銅幣，比買一個紅鍋蓋還多。"
+        },
+        {
+          "id": "m3-third-guest-p01-3",
+          "level": "interpret",
+          "prompt": "補鍋的兄弟為什麼要客人先想「你會把它帶去哪裡」？",
+          "choices": [
+            "這樣才知道要把車開到哪裡去賣",
+            "走得越遠的人，應該要付越多錢",
+            "用的地方不一樣，適合的也不一樣",
+            "他們想聽客人說說旅行的故事"
+          ],
+          "answer": 2,
+          "explanation": "白鍋蓋放在廚房裡很好，帶到白白的草地上就找不到了。先想好要用在哪裡，才選得到合用的。"
+        },
+        {
+          "id": "m3-third-guest-p01-4",
+          "level": "evaluate",
+          "prompt": "盧登要走進白茫茫的草地。選紅鍋蓋，最好的理由是哪一個？",
+          "choices": [
+            "掉在地上看得到，聲音又大",
+            "它最貴，貴的東西一定最好",
+            "它最輕，走再遠都不會累",
+            "只有它壞掉了，還可以拿去修"
+          ],
+          "answer": 0,
+          "explanation": "紅色在白草地上很清楚，敲起來「聲音最大」，看不見也聽得見。紅鍋蓋其實最重，另外兩個也都可以修。"
+        }
+      ],
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "盧登數了十個銅幣，買了紅鍋蓋。他拿湯匙敲了一下。「噹——！」聲音好大，停在屋頂上的鳥全都飛走了。",
+      "en": "Ludden pays ten coins. He takes the red lid. He hits it with a spoon. BONG! All the birds on the roof fly away.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "ruben",
+      "expr": "smile",
+      "text": "這一個掉了，我看得到。看不到，我也聽得到！",
+      "en": "I can see this one on the grass. And I can hear it, too!",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "大廳裡，哈洛把東西一樣一樣放進背包：水壺、麵餅、紅布條、提燈。班諾抱著一大捆繩子。繩子每隔十步打一個結，一共打了十個結。",
+      "en": "In the hall, Harold packs a bag. Water, bread, red ribbons, a lamp. Benno has a long rope. There is a knot every ten steps. There are ten knots.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "harold",
+      "expr": "determined",
+      "text": "我也去。三十年來，我都站在門口等客人。這一次，我自己出去找。",
+      "en": "I will come, too. For thirty years, I waited for guests at the door. Today, I will go out and look for one.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "門外還站著一個人，是路塔的韋德。他今天沒有推輪子，也沒有穿路塔的外套，看起來像是要去野餐。",
+      "en": "Someone is at the door. It is Wade! He has no wheel today, and no Road Tower coat.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "man",
+      "text": "沒有命令，我不可以去找人。不過，今天我休假。休假的時候要走去哪裡，章程沒有寫。",
+      "en": "I have no order, so I cannot look for him. But today is my day off. I can walk anywhere on my day off.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "你們給我聽好，繩子走完，就要回頭！晚上我煮六碗湯，再加一盆，一碗都不可以剩下！",
+      "en": "Listen to me! At the end of the rope, you come back! I will make six bowls of soup and one big bowl. I want to see you all tonight!",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "班諾把走進白草地的規矩說了一遍。照先後排好，等一下就這樣做。",
+      "items": [
+        "把繩子的一頭綁在換馬亭的柱子上",
+        "每個人都用一隻手抓住繩子，排隊走",
+        "每走到一個結，就停下來數一次人",
+        "走到最後一個結，馬上轉身回來"
+      ],
+      "explanation": "繩子先綁好，回來才找得到路。大家抓住了才出發。邊走邊數，少了人馬上就知道。最後一個結到了，繩子就用完了，要回頭。",
+      "hint": "先想出發以前要做什麼，再想走路的時候。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你們唱著老信使的歌，走過石頭羊，走過里程石，走到塌了一角的換馬亭。守信的木箱說，這幾天沒有人來過。再往前，草就白了。",
+      "en": "You sing the old courier's song. You walk past the stone sheep and the milestone. Then you see the old horse house. After that, the grass is white.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "班諾把繩子綁在柱子上，用力拉了三下。盧登抱著紅鍋蓋走在最前面，你走第二個。後面跟著幼龍、希爾薇、哈洛和韋德，班諾走在最後。",
+      "en": "Benno ties the rope. Ludden goes first with his red lid. You are number two. The dragon, Sylvie, Harold, and Wade come next. Benno is last.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "盧登走到一半忘了要去哪裡",
+      "text": "一開始，盧登走得很快。「我在這裡喝過水。」「我的輪子在這裡卡住過。」他一邊走，一邊指給你們看。\n\n走到第三個結，草從綠色變成灰白色。\n\n走到第五個結，什麼顏色都沒有了，連腳底下也是白的，好像走在一張沒有寫過字的紙上。盧登說話說到一半，停下來，又把同一句話從頭說了一遍。\n\n走到第七個結，他站住了。他轉過身，看看你，又看看大家，很有禮貌地點點頭。\n\n「各位早安。」他說，「要買鍋子嗎？」\n\n沒有人笑。\n\n「盧登，」哈洛慢慢地說，「我們來找一位客人。是你帶我們來的。」\n\n「找客人？」盧登想了想，「對，找客人。找哪一位客人？」\n\n他的手鬆開了。\n\n噹——！\n\n紅鍋蓋掉在地上，聲音大得每個人都跳了起來。盧登也跳了起來，眼睛一下子亮了。「我的鍋蓋！」白茫茫的草地上，只有它是紅的，一眼就看得到。他撲過去把它抱起來，喘著氣問：「我剛才又忘了，對不對？才走了七十步而已！」\n\n「一、二、三、四、五、六，還有一條龍。」班諾在最後面數人，一個也沒有少。\n\n他們又往前走，走得更慢，盧登每走一步就敲一下鍋蓋。走到最後一個結，幼龍忽然伸長了脖子。\n\n前面有一棵枯樹。低低的樹枝上掛著一件斗篷，風一吹，斗篷就輕輕擺動，好像有人站在那裡招手。\n\n可是斗篷裡面沒有人。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "line",
+      "speaker": "harold",
+      "expr": "surprised",
+      "text": "是他的！深綠色，領口縫著兩顆木釦子。他來喝湯的那天，穿的就是這一件！",
+      "en": "It is his! It is dark green, with two wooden buttons. He had this cape that day. He ate my soup in it!",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你們正要走過去，地上的石頭動了。石頭一塊疊一塊，疊成一隻大狗，半邊身體是白的。牠繞著枯樹一直跑，一圈又一圈，誰也過不去。",
+      "en": "Then the stones on the ground move. They make a big dog! Half of it is white. It runs around the tree, again and again.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "是石堆犬。牧羊人在山上疊石頭，替人指路，疊久了，就有了牠。牠忘了自己該站在哪裡，只好一直繞。要是有人跟著牠走，會走不出去的。",
+      "en": "It is a Cairn Hound. People make stone piles to show the way. But he forgot his place, so he runs in a circle. Do not follow him!",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "大家抓緊繩子，不要放手。你站到我的盾牌後面，把牠的真名念出來！",
+      "en": "Everyone, hold the rope! You, stand behind my shield. Read his true name!",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "battle",
+      "foe": "cairn-hound",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "石頭一塊一塊回到原來的地方。石堆犬坐了下來，喘著氣，先用鼻子碰碰那件斗篷，再抬頭看盧登，看了好久。",
+      "en": "The stones go back to their places. The Cairn Hound sits down. He touches the cape with his nose. Then he looks at Ludden for a long time.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "cairn-hound",
+      "text": "我記得你，你有好多鍋子。那天你站在這裡，一動也不動。穿斗篷的人把你的車子轉過去，從後面推了一把。",
+      "en": "I remember you. You had many pots. You stood here, and you did not move. The man in the cape turned your cart. He pushed it.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "ruben",
+      "expr": "surprised",
+      "text": "就是這件事！有人在我後面說：「往有聲音的地方走。」車子一動，鍋子就響了。原來是他救了我，我連一聲謝謝都沒有說！",
+      "en": "That is it! Someone said, \"Go to the sound.\" My cart moved, and the pots made a noise. He helped me! And I did not say thank you!",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "那他呢？他後來到哪裡去了？他叫什麼名字？",
+      "en": "And him? Where did he go? What is his name?",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "cairn-hound",
+      "text": "他說，斗篷留在這裡，誰冷了就給誰穿。然後他就往有河水味道的那邊走了。他的名字，他自己也想不起來。",
+      "en": "He said, \"Leave the cape here. Someone may be cold.\" Then he went to the smell of the river. He did not know his name.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "你低頭看，地上有一排很淡很淡的腳印，往前面去。你指給大家看，可是誰也看不見。班諾手裡的繩子拉得緊緊的，最後一個結已經到了。",
+      "en": "You look down. There are footprints! They are very light. The others cannot see them. But the rope is at its end.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "choice",
+      "prompt": "腳印就在你前面，一個接著一個。你要說什麼？",
+      "options": [
+        {
+          "text": "「我看得見腳印，我還可以再走一段。」",
+          "next": "d13a"
+        },
+        {
+          "text": "「他就在前面，現在不去就來不及了。」",
+          "next": "d13a"
+        },
+        {
+          "text": "「繩子用完了，我們說好要回頭的。」",
+          "next": "d13b"
+        }
+      ]
+    },
+    "d13a": {
+      "type": "narration",
+      "text": "你說完，往前踩了半步。幼龍馬上咬住你的衣角，不讓你再走。",
+      "en": "You take half a step. The dragon bites your coat. He does not let you go.",
+      "next": "t02"
+    },
+    "d13b": {
+      "type": "narration",
+      "text": "話是你自己說的。可是你又看了那些腳印一眼，一個接著一個，那麼清楚。你一下子就後悔了，往前踩了半步。",
+      "en": "You say it. But you look at the footprints again. You can see them so well! You take half a step.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "哈洛第一次對客人大聲",
+      "text": "「你們看得見腳印嗎？」你回頭問。\n\n哈洛搖搖頭，盧登也搖搖頭。他們看過去，前面只有一片白。\n\n「那你們在這裡等，」你說，「我去就好。」\n\n這句話，你是從多恩那裡聽來的。那年在雪地裡，羅德大人就是這樣說的，說完，他一個人背了十一趟。你說出來的時候，覺得自己好像也長高了一點。\n\n「不行！」\n\n聲音好大，連石堆犬的耳朵都豎了起來。是哈洛。他開了三十年旅店，從來沒有對客人這麼大聲過。\n\n「緊行無好步！」他的臉紅紅的，手也在抖，「我已經有一位客人沒有回來了，我連他的名字都沒有問！我不要再有第二位！」\n\n那是渡口話，意思是走得太急，就走不好。\n\n你轉過頭去找希爾薇。她每一次都站在你這邊。\n\n希爾薇蹲下來，看著你的眼睛。「我答應過老師，要把你帶回去。」她說，「那些腳印，我看不見。要是你走進去，忘了回來，我連要往哪邊找你都不知道。」\n\n「我不會忘！」你說，「你們都會忘，只有我記得住！」\n\n這句話說得太快了。盧登低下頭，抱緊他的鍋蓋。\n\n班諾什麼也沒說。他家的窗子就在那個方向，這裡沒有人比他更想往前走。他低著頭，把繩子一圈一圈收起來，一個結，又一個結，朝著回去的方向。",
+      "glossary": [
+        {
+          "word": "緊行無好步",
+          "meaning": "渡口話的「走得太急，就走不好」，念作 Kín kiânn bô hó pōo"
+        }
+      ],
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "回去的路上，哈洛抱著那件斗篷，石堆犬跟在後面。你一句話也不說，心裡一直想：羅德大人說要去，就沒有人攔他。",
+      "en": "You all walk back. Harold has the cape. The Cairn Hound comes, too. You do not speak. \"Nobody stopped Lord Rhodes,\" you think.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "choice",
+      "prompt": "你越想越生氣。你要怎麼走？",
+      "options": [
+        {
+          "text": "走在最前面，誰也不等",
+          "next": "e03a"
+        },
+        {
+          "text": "走在最後面，一路踢石頭",
+          "next": "e03b"
+        }
+      ]
+    },
+    "e03a": {
+      "type": "narration",
+      "text": "你走得好快。走了一段，後面忽然沒有腳步聲了。你停下來，又不想回頭看。過了一會兒，幼龍追上來說：「大家在等韋德綁鞋帶啦。」",
+      "en": "You walk very fast. Then it is quiet behind you. You do not want to look back. The dragon runs to you. \"Wade is tying his shoes,\" he says.",
+      "next": "e04"
+    },
+    "e03b": {
+      "type": "narration",
+      "text": "你踢了一顆小石頭，石頭滾到韋德腳邊，他輕輕踢回來給你。你又踢過去，他又踢回來。你們踢過了里程石，一句話也沒有說。",
+      "en": "You kick a little stone. It rolls to Wade. He kicks it back. You kick it again. You two kick the stone for a long, long way.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "man",
+      "text": "多恩說的那個晚上，大路上有一堆火，你記得嗎？羅德大人每背一個人回來，火旁邊都有人在等，在數他回來了沒有。",
+      "en": "Do you remember Dorn's story? There was a fire on the big road. People waited there for Lord Rhodes. They counted, every time.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "你記得很清楚。可是你還在生氣，就說：「忘了。」",
+      "en": "You remember. But you are still angry. \"I forgot,\" you say.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你才沒有忘！你剛剛還說，只有你記得住耶！",
+      "en": "You did not forget! You said, \"Only I can remember!\"",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "你差一點笑出來，趕快把臉轉到另一邊去。",
+      "en": "You almost laugh. You look the other way, very fast.",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "天黑了，佩拉拿著湯勺站在門口數：「一、二、三、四、五、六，一盆！」她把湯端出來，什麼也沒有問。哈洛的手還在抖，湯匙一直碰到碗。",
+      "en": "It is dark. Pella stands at the door and counts. \"Six, and one big bowl!\" She brings the soup. Harold's hand is still not quiet.",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "harold",
+      "expr": "sad",
+      "text": "今天我太大聲了，對不起。可是你要是再往前走，我還是會那麼大聲。",
+      "en": "I was too loud today. I am sorry. But if you go again, I will be loud again.",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "你看著碗，點了一下頭，點得很小。哈洛把斗篷上的草一根一根拿掉，掛在大門旁邊，誰一進來都看得到的地方。",
+      "en": "You look at your bowl. You nod, but only a little. Harold cleans the cape. He puts it by the front door. Everyone can see it there.",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "narration",
+      "text": "他翻開客人簿，在「一位」後面加了幾個字：「救了盧登。斗篷在我們這裡。」盧登也拿起炭筆，在路況板寫下：「謝謝你推我一把，鍋子都很好。」",
+      "en": "Harold opens the guest book. After \"One person,\" he writes, \"He helped Ludden. We have his cape.\" Ludden writes on the board, too. \"Thank you for the push.\"",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "他看不看得到，沒有關係。我先寫著。這一次，我不會忘了。",
+      "en": "Maybe he will never see it. That is OK. I write it, so I will not forget.",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "choice",
+      "prompt": "盧登寫完，把炭筆遞給你。路況板上還有一行空著。你要寫什麼？",
+      "options": [
+        {
+          "text": "第六條路，走到第十個結，前面還有腳印",
+          "next": "f07a"
+        },
+        {
+          "text": "第六條路，一定要抓著繩子走",
+          "next": "f07b"
+        },
+        {
+          "text": "我今天很生氣",
+          "next": "f07c"
+        }
+      ]
+    },
+    "f07a": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "還有腳印，那他就是自己走過去的，走得好好的。謝謝你告訴我們。只有你看得見。",
+      "en": "There are footprints. So he walked well, by himself. Thank you for telling us. Only you can see them.",
+      "next": "f08"
+    },
+    "f07b": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "繩子我每天都會檢查一次。下次，我們準備長一點的。",
+      "en": "I will check the rope every day. Next time, we will bring a longer one.",
+      "next": "f08"
+    },
+    "f07c": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "我也是。我離我家那麼近，還要轉頭往回走，我氣得把繩子捲錯了三次。",
+      "en": "Me, too. My home was so near, and I had to turn back. I was angry. I rolled the rope wrong three times.",
+      "next": "f08"
+    },
+    "f08": {
+      "type": "narration",
+      "text": "班諾說完，把椅子往右轉了一點點，坐下來喝湯。你躺到床上，還在生氣，不過好像比下午小了一點。",
+      "en": "Benno turns his chair a little and eats his soup. You go to bed. You are still angry, but only a little.",
+      "next": "g01"
+    },
+    "g01": {
+      "type": "narration",
+      "text": "五月二十六日早上，老信使把潔米叫到馬廄。他坐在木箱上，膝蓋上放著那本口訣，封面都磨破了。",
+      "en": "It is the twenty-sixth of May. The old courier calls Jamie to the stable. His old rhyme book is on his knee.",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "我的膝蓋不好，長的路，我走不動了。這本口訣交給妳。六句，妳從頭背一遍給我聽。",
+      "en": "My knee is bad. I cannot go far now. This book is for you. There are six lines. Say them to me.",
+      "next": "g03"
+    },
+    "g03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "歪橡樹，彎著腰，從它腳邊唱十遍。石頭羊，不吃草……不吃草……啊，我太緊張了，後面都跑掉了！",
+      "en": "The old oak, sing ten times. The stone sheep eats no grass... no grass... Oh no! I forget the next one!",
+      "next": "g04"
+    },
+    "g04": {
+      "type": "line",
+      "speaker": "old-courier",
+      "expr": "smile",
+      "text": "沓沓仔，渡口話就是慢慢來。忘了，就站住，回到上一個認得的地方，從那裡再開始。念口訣是這樣，走路也是這樣。",
+      "en": "Ta̍uh-ta̍uh-á. It means \"slowly, slowly.\" You forget? Stop. Go back to a place you know. Start again from there. It is the same on the road.",
+      "next": "g05"
+    },
+    "g05": {
+      "type": "narration",
+      "text": "潔米閉上眼睛，吸了一口氣，從頭再念。這一次她念得很慢，一句，兩句，三句，一直念到「過了這裡，聞得到河」。你站在門邊，想起昨天最後的那個結。",
+      "en": "Jamie closes her eyes. She starts again, very slowly. She says all six lines! You stand by the door. You think about the end of the rope.",
+      "next": "g06"
+    },
+    "g06": {
+      "type": "branch",
+      "if": {
+        "flag": "done:q3-one-satchel"
+      },
+      "then": "g07a",
+      "else": "g07b"
+    },
+    "g07a": {
+      "type": "narration",
+      "text": "她的信袋早就掛在身上了。老信使把口訣本放進去，蓋好，手在袋子上多放了一會兒，才收回來。",
+      "en": "Her bag is ready. The old courier puts the book in it. His hand stays on the bag for a while.",
+      "next": "g08"
+    },
+    "g07b": {
+      "type": "narration",
+      "text": "老信使把信袋的帶子剪短，縫好，掛到她身上。這一次，袋子剛好在她的腰邊。「不用還了。」他說。",
+      "en": "The old courier makes the bag short, just for Jamie. He puts it on her. \"You can keep it,\" he says.",
+      "next": "g08"
+    },
+    "g08": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "sad",
+      "text": "都給我了，那你要做什麼？",
+      "en": "Now I have everything. What will you do?",
+      "next": "g09"
+    },
+    "g09": {
+      "type": "line",
+      "speaker": "old-courier",
+      "expr": "smile",
+      "text": "我坐在這裡等妳回來，聽妳說路上的事。從前都是我說給別人聽，現在換我聽了。",
+      "en": "I will sit here and wait for you. You can tell me about the road. I told stories all my life. Now I will listen.",
+      "next": "h01"
+    },
+    "h01": {
+      "type": "narration",
+      "text": "五月二十七日，你們要出發了。大家送你們到路口。你抬頭看著東南邊那支路標，沒有說話。希爾薇站在旁邊等你，也沒有催你。",
+      "en": "It is the twenty-seventh of May. It is time to go. You look at the sixth sign. You do not speak. Sylvie waits for you.",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "line",
+      "speaker": "old-courier",
+      "text": "東邊有一座風鈴哨塔。塔上的人天天聽風從哪裡來，沒有人比他們更會認方向。那條路通到哪裡，你們去問問看。",
+      "en": "Go east, to the Wind-Bell Tower. The people there listen to the wind every day. Ask them about that road.",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "你們走哪一條路？往東，好，我記下來了。路上小心。到了那裡，要寫信給我喔。",
+      "en": "Which road will you take? East? Good, I will write it down. Be careful. And write to me!",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "narration",
+      "text": "你從口袋裡拿出一條紅布條，綁在第六支路標上，打了一個結。哈洛看了看，走過來，在你的結上面，又打了一個結。",
+      "en": "You have a red ribbon in your bag. You tie it to the sixth sign. Harold looks at it. He comes, and he ties it one more time.",
+      "next": "h05"
+    },
+    "h05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "順行！我學會了！不對，要走的是我們，應該是你們跟我說！",
+      "en": "Sūn-kiânn! Good trip! Wait. We are the ones on the trip. You have to say it to me!",
+      "next": "h06"
+    },
+    "h06": {
+      "type": "narration",
+      "text": "大家都笑了，你也笑了。走了好遠，你回頭看，第六支路標底下的燈還亮著。風從東邊吹過來，風裡好像有很小的鈴聲。",
+      "en": "Everyone laughs, and you laugh, too. You walk a long way. You look back. The lamp is still on. The wind comes from the east. You hear little bells.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "cape-by-the-door",
+      "title": "帶回第三位客人的斗篷",
+      "entry": "盧登抱著紅鍋蓋帶路，走到第七個結就忘了要去哪裡。枯樹上掛著第三位客人的斗篷，石堆犬說，他推過盧登一把，後來往河的那邊走了。我看得見他的腳印。我說我去就好，哈洛第一次對我那麼大聲。我生氣了一整天。斗篷掛在旅店門口，等他回來。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}
