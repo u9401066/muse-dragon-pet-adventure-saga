@@ -1,0 +1,703 @@
+{
+  "questId": "m6-who-cried",
+  "title": "蛋裡聽見有人哭",
+  "curriculum": [
+    "自 INc-III-1",
+    "自 INc-III-4",
+    "國 Bb-III-3"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 8,
+  "status": "published",
+  "zone": "star-tower",
+  "giver": "小龍",
+  "note": "問塔日過後，葛蘭的回信到了。小龍趴在爐子旁邊，說蛋裡聽過的話，牠現在聽得懂了。",
+  "needs": [
+    "done:m6-question-day"
+  ],
+  "cast": {
+    "elaine": "伊蓮",
+    "apprentice": "洛克",
+    "copyist": "席恩",
+    "oscar-wife": "奧斯卡太太",
+    "little-tub": "小桶",
+    "candle-man": "賣蠟燭的老先生",
+    "ruben": "魯本"
+  },
+  "beats": [
+    {
+      "object": "glenn-letter",
+      "at": "a01",
+      "until": "b01",
+      "objective": "衡塔的信差到了。上觀星室去，看看葛蘭回了什麼"
+    },
+    {
+      "object": "star-hearth",
+      "at": "b01",
+      "until": "c01",
+      "objective": "小龍趴在爐子旁邊，說蛋裡聽過的話，牠現在聽得懂了。去聽牠背"
+    },
+    {
+      "object": "scraped-page",
+      "at": "c01",
+      "until": "d01",
+      "objective": "伊蓮拿出一本書背朝裡的簿子。去看那一頁刮過的地方"
+    },
+    {
+      "object": "locke",
+      "at": "d01",
+      "objective": "要走了。下樓去跟洛克說一聲"
+    }
+  ],
+  "adds": [
+    {
+      "id": "glenn-letter",
+      "kind": "clue",
+      "sprite": "ledger",
+      "name": "衡塔來的信",
+      "at": [
+        7,
+        6
+      ],
+      "room": "star-room",
+      "talk": [
+        "只有一行字：「我以為還有三年。」底下的算式算得很整齊。",
+        "信封背面有蘿絲的字：「他寫完這一行，在桌子旁邊坐了一個晚上，湯都放涼了。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "scraped-page",
+      "talk": [
+        "紙上有一個方框，框裡是空的，旁邊寫著「零」，還有日期：「四三〇年二月二日讀出來。」",
+        "框邊有三個長度，三種筆跡：四指、四指少一點、四指多一點。沒有一個被劃掉。"
+      ]
+    },
+    {
+      "object": "locke",
+      "talk": [
+        "我昨天晚上自己看了星星！鏡子起霧，我擦了，手一直抖。老師在旁邊睡著了，坐著睡的。",
+        "新的籤我寫壞了七張。寫「不知道」比寫「晴」難，我每次寫完，都想再加一句。"
+      ]
+    },
+    {
+      "object": "elaine",
+      "talk": [
+        "今天晚上有薄雲。會不會下雪，我不知道。……你吃過了沒有？奧斯卡太太說，要先問這一句。",
+        "賽勒斯很會說話。你聽的時候，手放在口袋裡，摸著那兩條紙邊。"
+      ]
+    },
+    {
+      "object": "star-shelf",
+      "talk": [
+        "一年一本，照年份排。每一本的書背都朝外面。"
+      ]
+    },
+    {
+      "object": "village-board",
+      "talk": [
+        "新的天氣籤釘在這裡，正面寫：「明天會不會下雨，不知道。今天晚上雲從西邊來。」背面空著。",
+        "有人把籤翻過來寫：「西邊的雲下在我家，只有我家。」底下又有人寫：「活該，誰叫你住那麼西邊。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "問塔日的第二天，伊蓮睡了一整個下午。她坐在椅子上睡著的，手裡還拿著筆，洛克把筆抽出來，她也沒有醒。洛克說他來了四年，沒有看過老師白天睡覺，叫你們走路都用腳尖。",
+      "en": "The day after Question Day, Elaine sleeps all afternoon in her chair. Locke has never seen this in four years. He makes everyone walk on their toes.",
+      "listen": "chair",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "傍晚她醒過來，第一句話是現在幾點了。她記得奧斯卡太太叫她去吃飯。你們陪她走下山，經過北村，有一個人在門口搬石板，已經搬了十幾塊，外套都溼了。",
+      "en": "In the evening she wakes up and asks what time it is. She remembers the dinner at Oscar's house. On the way down you pass a man who is carrying flat stones. His coat is wet.",
+      "listen": "flat",
+      "next": "a02a"
+    },
+    "a02a": {
+      "type": "narration",
+      "text": "你認得他。昨天在塔上，是他說十九個月夠他把屋頂換成石板。他太太靠在門邊，眼睛腫腫的。她說他一整晚沒有睡，天還沒亮就在搬，叫他吃飯也不停。",
+      "en": "Yesterday he said that nineteen months was enough time for a new roof. \"He did not sleep last night,\" says his wife. \"He started before the sun came up.\"",
+      "listen": "roof",
+      "next": "a02b"
+    },
+    "a02b": {
+      "type": "narration",
+      "text": "伊蓮的腳步停下來了。你聽見她很小聲地說：「早一天說，就多怕一天。」這句話你去年就聽過，那時候你很不服氣。今天你看著那位太太的眼睛，沒有馬上說她不對。",
+      "en": "Elaine stops. \"Tell them a day earlier, and they are afraid for one more day,\" she says very quietly. Last year you did not like those words. Today you look at the wife's eyes and say nothing.",
+      "listen": "quietly",
+      "next": "a02c"
+    },
+    "a02c": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我昨天說的那件事，是不是讓你們睡不著？我下次……我是不是應該晚一點再說？",
+      "en": "Did I keep you awake with what I said yesterday? Should I have waited longer?",
+      "listen": "awake",
+      "next": "a02d"
+    },
+    "a02d": {
+      "type": "narration",
+      "text": "那個人把石板放下來，喘了好幾口氣。他說：「怕是怕。我昨天晚上還哭了一下。可是妳要是到明年夏天才說，我這些石板搬得完嗎？」他太太拿毛巾給他擦臉，擦得很用力，叫他明天再搬。",
+      "en": "The man puts down his stone. \"I am afraid. I even cried a little last night. But if you told me next summer, could I finish this roof in time?\" His wife wipes his face and tells him to rest.",
+      "listen": "finish",
+      "next": "a02e"
+    },
+    "a02e": {
+      "type": "narration",
+      "text": "伊蓮走了幾步，又回頭看那堆石板。走到木桶店門口，她站住了，手舉起來，沒有敲。她轉頭看你，你用嘴巴說，我、來、看、看。",
+      "en": "Elaine looks back at the stones once more. At Oscar's door she lifts her hand, but she does not knock. She looks at you, and you move your lips. \"I came to see you.\"",
+      "listen": "knock",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我來……我帶了蘿蔔。",
+      "en": "I came... I brought some radishes.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "oscar-wife",
+      "text": "妳來我家吃蘿蔔，還自己帶蘿蔔！進來進來，門開著冷死了。坐那個矮的，對，坐下。洛克你不准幫她拿湯匙。",
+      "en": "You came to eat my radishes, and you brought your own! Come in, it's cold with the door open. Sit down there. Locke, let her get her own spoon!",
+      "listen": "spoon",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "她坐在矮桶上吃完一碗，又吃了半碗。有好長的時間，桌上只有湯匙的聲音。奧斯卡太太說，以前最怕你們塔上的人來，現在來了，也沒有怎樣，就是不太會講話。伊蓮說，對。",
+      "en": "She sits on the low barrel and eats a bowl and a half. For a long time the only sound is spoons. \"You are not so scary,\" says Oscar's wife. \"You just can't talk.\" \"Yes,\" says Elaine.",
+      "listen": "scary",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "回到塔上，天已經黑了。一個趕了八天路的信差坐在樓梯口烤腳，手裡拿著一封衡塔來的信。信封上的字小小的，一筆一筆，寫得很整齊。伊蓮拿了信，沒有拆，先帶你們上樓。",
+      "en": "When you return, a messenger from Scale Tower is warming his feet by the stairs. He has walked for eight days. Elaine takes the letter up to the star room before she opens it.",
+      "listen": "messenger",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "你說先不要告訴你的那天晚上，我寫了信給葛蘭。他等了十五年，我先告訴他。今天是回信。你念，我想用聽的。",
+      "en": "On the night when you said \"not yet,\" I wrote to Glenn and told him the day. He had waited for fifteen years. This is his answer. Please read it to me.",
+      "listen": "answer",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你把信攤在桌上。最上面只有一行：「我以為還有三年。」沒有稱呼，也沒有說她為什麼現在才講。你翻過來找，以為後面會有生氣的話。後面是空的。",
+      "en": "There is only one line at the top. \"I thought we had three more years.\" You turn the page over and look for angry words, but the back is empty.",
+      "listen": "empty",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "那一行底下，隔了好寬的一段，是一張新的算式。「最早八月二十日起風。最遠的鎮，糧車走十一天。八月九日以前出門。」旁邊畫了三個小小的鑰匙。",
+      "en": "Under it there is new arithmetic. The wind may start on August twentieth. The farthest town is eleven days away, so the grain carts must leave by August ninth.",
+      "listen": "farthest",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "二十減十一，是九。對！他還是一樣，生氣也用算的。",
+      "en": "Twenty minus eleven is nine. He's right! He is the same as always. He even does sums when he is upset.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "他用的是最早的那一天。您把三個日子都寫給他了。",
+      "en": "He used the earliest of the days. You must have told him all three.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "伊蓮把信拿過去，自己又看了一遍。信封背面還有別人的字，歪歪的，是蘿絲寫的：「他寫完這一行，在桌子旁邊坐了一個晚上，湯都放涼了。」她的拇指在「三年」兩個字上面，來回摸了好幾次。",
+      "en": "Elaine reads the letter again. On the envelope Rose has written that he sat at the table all night and let his soup get cold. Elaine's thumb moves over the words \"three years.\"",
+      "listen": "envelope",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "他沒有問我，為什麼讓他猜了十五年。",
+      "en": "He did not ask why I let him guess for fifteen years.",
+      "next": "a13a"
+    },
+    "a13a": {
+      "type": "narration",
+      "text": "你問她，妳信上第一句寫什麼？她說，第一句寫手套，手套很大，很暖。第二句才寫日子。她排了好久，寫完還是不知道次序對不對。那副手套就放在她手邊，食指破過一個洞，已經補好了。",
+      "en": "You ask her what she wrote first. \"The gloves,\" she says. \"I wrote that they are big and warm. The day came second.\" The gloves are next to her hand. She has mended a hole in one finger.",
+      "listen": "mended",
+      "next": "a13b"
+    },
+    "a13b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "他寄手套來，您就先回手套。他的信我也看了，後面那三把小鑰匙，他是畫給您看的，不然算式旁邊不用畫圖。",
+      "en": "He sent you gloves, so you wrote about the gloves first. And look at the three little keys he drew. You do not need a picture next to a sum. He drew them for you.",
+      "listen": "drew",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "爐子旁邊，小龍一直沒有出聲。你以為牠睡著了，走過去才看見牠睜著眼睛，耳朵朝著伊蓮，一動也不動。去年冬天牠就聽出來了，蛋裡那五個人，有一個就是伊蓮。這件事，牠一直沒有當面跟她說過。",
+      "en": "The dragon lies by the stove with its eyes open and its ears toward Elaine. Last winter it already knew that hers was one of the five voices outside its egg. It has never told her.",
+      "listen": "egg",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "伊蓮，妳就是一直走到窗邊的那一個。我去年就知道了。那天晚上他們說的話，我以前聽不懂，現在我長大了，有一些聽得懂了。我背給妳聽，好不好？",
+      "en": "Elaine, you are the one who kept walking to the window. You asked about the wind every time. I did not understand your words then, but now I know some of them. Shall I say them?",
+      "listen": "understand",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "小龍背出蛋裡聽過的那一夜",
+      "text": "伊蓮沒有說好，也沒有說不好。她站在桌子旁邊，手還放在葛蘭的信上。\n\n「妳要是不想聽，我就不背。」小龍說，「我可以留著。我留了好久了，不會壞掉。」\n\n「背吧。」伊蓮說，「我想知道我聽起來是什麼樣子。」\n\n「蛋殼裡面很黑。」小龍先說明，「我那時候還不知道那是說話，我以為那是一種雨，有的大，有的小。你們要當作隔著一扇門在聽。」\n\n牠坐直了，尾巴圍住自己的腳。牠背東西的時候，聲音會變。你聽過牠學約恩，學洛克，每次都學得大家笑出來。這一次牠沒有在學誰，那些聲音本來就放在牠身體裡，牠只是把嘴巴張開。\n\n「怎麼寫？」\n\n第一句很輕，很有禮貌，像有人拿著筆，在等別人念。你不知道這是誰，手臂上卻起了一粒一粒的疙瘩。\n\n「裁掉吧，就不會有人再照著錯的走。」\n\n「糧我來補，不要寫出來。」\n\n你的背挺了起來。那一句說得好快，字跟字黏在一起。你在帳房外面聽過一個人用這種聲音數麥子。你早就知道葛蘭那一夜也在，可是知道他在，跟聽見他說話，不一樣。他真的補了，一補就是十五年。桌上那封信，就在伊蓮的手底下。\n\n「那一行，是我刮的。」\n\n那個聲音比現在年輕，說得好快，說完馬上接著走路的聲音，走到一個地方，停下來。小龍連腳步都學了，用爪子在地板上敲，叩，叩，叩。\n\n「然後妳就問，外面有風嗎。」小龍說，「他們說有，風很大。妳就走回去坐下。過一會兒，妳又去問。那天晚上妳問了好多次。」\n\n沒有人看伊蓮。洛克低頭看自己的鞋子，席恩看著爐火。你也很用力地看著地板上的一道裂縫。你忽然想到，她這十七年每天站在窗邊，也許一直都還在問那一句。\n\n“I wrote it wrong.”\n\n這一句小龍背得特別慢，牠說那個人說完，過了很久都沒有別的聲音。\n\n「十個人還沒有回來。」\n\n小龍停下來了。\n\n「再來沒有人說話。」牠用自己的聲音說，「有人哭。有人翻書，翻得很慢。翻一頁，停一下，翻一頁，又停一下。哭的那個人哭得很小聲，好像不想給別人聽見，可是蛋殼會震，我都知道。」\n\n「十個人是誰？」洛克問。\n\n小龍說牠不知道，沒有人說名字。\n\n爐子裡的柴垮下來，冒出一陣火星。希爾薇坐在火光照不太到的地方，兩隻手放在膝蓋上，握得很緊。\n\n「後來呢？」你問。\n\n「後來有刀子的聲音。然後天就亮了。」小龍說。牠歪著頭，想了一想。牠出生三年多了，在牠認識的人裡面，每一個人哭的時候，旁邊都有人。小桶哭，奧斯卡會蹲下來。你哭，希爾薇會坐在你的左邊。所以牠問得很自然，跟問湯好了沒有一樣。\n\n「哭的那個人，後來有人陪他嗎？」\n\n伊蓮把臉轉過去了。\n\n她看著窗外。窗外什麼也沒有，今天晚上有雲，連燈都看不太清楚。她就一直看著那個什麼都沒有的地方。你從旁邊看得見她的喉嚨動了一下，又動了一下。\n\n洛克張開嘴，想替她說一句什麼，席恩對他搖搖頭。\n\n她沒有回答。過了好久，久到爐火都變小了，你才明白，那就是她的回答了。",
+      "next": "c0"
+    },
+    "c0": {
+      "type": "choice",
+      "prompt": "小龍還抬著頭在等。你要怎麼做？",
+      "options": [
+        {
+          "text": "把小龍抱過來，小聲告訴牠，先不要再問了",
+          "next": "b03a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-hush-dragon"
+            }
+          ]
+        },
+        {
+          "text": "不攔牠，走到牆邊，去幫洛克拿杯子",
+          "next": "b03b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-fetch-cup"
+            }
+          ]
+        }
+      ]
+    },
+    "b03a": {
+      "type": "narration",
+      "text": "牠已經重得抱不動了，你只抱得住牠的脖子。牠在你耳朵旁邊問，我是不是說錯話了？你說沒有，那是一個很好的問題，只是好的問題，有時候要等很久。",
+      "en": "The dragon is too heavy to lift, so you hold its neck. \"Did I say something wrong?\" it whispers. \"No,\" you say. \"It was a good question. Good questions can take a long time.\"",
+      "listen": "question",
+      "next": "b04"
+    },
+    "b03b": {
+      "type": "narration",
+      "text": "洛克的手在抖，杯子碰著水壺，喀喀地響。你幫他扶住杯子，他把熱水倒進去，倒得太滿，燙到你的新皮膚。你們兩個都沒有叫出聲音來。",
+      "en": "Locke's hands are shaking, and the cup hits the kettle. You hold it for him while he pours. He pours too much, and the hot water burns your new skin, but you make no sound.",
+      "listen": "pours",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "洛克端著一杯熱水走過去，放在伊蓮手邊，沒有說話，也沒有走開。他在她旁邊的地上坐下來。過了一會兒，席恩站起來，把爐子裡的火撥旺，加了兩根柴，也留在那裡。",
+      "en": "Locke puts a cup of hot water next to Elaine's hand. He does not speak, and he does not leave. Cian puts two more pieces of wood on the fire, and then he stays too.",
+      "listen": "stays",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那年冬天，我九歲。八個鈴停的那一天，我在家裡。……沒有人告訴我們要往高的地方走。",
+      "en": "I was nine that winter. On the day the eight bells stopped, I was at home. Nobody told us to go to higher ground.",
+      "listen": "nine",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "是我沒有說。",
+      "en": "I was the one who did not tell you.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "希爾薇看著她，眼睛很亮，沒有眼淚。你從來沒有看過她這個樣子。她說話一直都很溫柔，現在也沒有變大聲，只是每一個字中間，都多空了一點點。",
+      "en": "Sylvie looks at her. Her eyes are bright, but there are no tears. Her voice is not loud. There is only a little more space between her words.",
+      "listen": "tears",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我很高興您去吃蘿蔔，也很高興您睡著了。可是我現在，還沒有辦法跟您說沒關係。",
+      "en": "I'm glad you went to dinner, and I'm glad you slept. But I can't tell you that it is all right. Not yet.",
+      "listen": "dinner",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "不用說。",
+      "en": "You don't have to.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "希爾薇點點頭，站起來走到窗邊，站在她平常站的地方。她們兩個隔著一個人的寬度，一起看那片什麼都看不見的山谷。那杯水冒著煙，到後來是誰喝掉的，你沒有看到。",
+      "en": "Sylvie nods and walks to the window. The two of them stand there, with room for one more person between them, and look down at the dark valley.",
+      "listen": "valley",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你去樓梯上坐著。小龍的肚子卡在你後面，暖暖的。你想起那顆蘿蔔，想起二十三封信，也想起希爾薇家的那個冬天。你很喜歡伊蓮，你也很氣她，你不知道這兩樣要怎麼放在一起。",
+      "en": "You go and sit on the stairs with the dragon's warm belly behind you. You like Elaine very much. You are also very angry with her. You don't know where to put these two things.",
+      "listen": "belly",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "我以前也想把它們合成一個。喜歡老師的時候，就說那天她太累了。氣她的時候，就把她寫的籤全部翻到背面。後來我發現，那條刮痕我量幾次都還在，她教我認的星星，也都還在。",
+      "en": "I tried to make them into one thing too. But the scraped line is still there, and so are all the stars she taught me. I can't use one to wipe away the other.",
+      "listen": "wipe",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "你問他，那你後來怎麼辦？席恩說，後來他就把抄本跟葛妲的帽子掛在同一塊板子上，兩樣都不拿下來。說完他站起來，說樓上的火要加柴了，她一定又忘記。",
+      "en": "\"So what did you do?\" you ask. He says that he put both of them on the same board, and he never took either one down. Then he goes up to look after her fire.",
+      "listen": "either",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "半夜，伊蓮自己走到架子前面，把那本書背朝裡的簿子抽了出來。四一三年。她把它放在燈下，翻到一月，書自己就在那一頁攤平了。以前一定有人常常翻到那裡。",
+      "en": "In the middle of the night Elaine takes the book for 413 from the shelf. It falls open by itself at one page in January. Someone has opened it there many times.",
+      "listen": "shelf",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "五日和七日的中間，有一長條比別的地方白，薄得透光。邊上夾著半頁舊紙，也刮過，剩下四個字：「昨日所言」。你認得這四個字，後面接的是「有誤」，在市集貼出來的那一張就是這樣寫。",
+      "en": "Between the fifth and the seventh there is a long white place, so thin that light comes through. Beside it is half a page from another year, and that was scraped too.",
+      "listen": "thin",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "那半頁是我先寫的。昨日所言，都是真的。寫完我看了一個晚上，天亮把後面刮掉，換了一張，寫看錯了。……這兩個地方，我刮的時候都用同一把刀。",
+      "en": "I wrote that one first. It said, \"What I told you yesterday is true.\" I looked at it all night. In the morning I scraped it away and wrote that I was wrong.",
+      "listen": "true",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "這一條，我量過。我十九歲那年輪到抄這本簿子，照規矩寫下：刮痕長四指。現在抄本在雷痕崖的板子上，每天都有人摸那個框。",
+      "en": "I measured this line when I was nineteen. I wrote that it was four fingers long. The copy is on the board at Thunder Cliff now, and people touch it every day.",
+      "listen": "measured",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你把手指併起來，放上去量。四根手指放完，還露出一小截白的。你說，四指多一點。席恩覺得奇怪，再量一次，還是剛好四指。你們兩個把手並排放在燈下，才看出來，你的手指比他的細。",
+      "en": "You put your own fingers on the page. The line is a little longer than four. Cian tries again and gets four. Then you put your hands side by side, and yours are thinner.",
+      "listen": "fingers",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我也量。……四指，少一點。我的指節腫，冬天握刀握的。葛蘭的手套那麼大，他來量，大概三指就滿了。",
+      "en": "I will measure it too. A little less than four. My fingers are thick in the winter, from holding the knife. Look at the size of Glenn's gloves. He would need only three.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "三次量出來的刮痕",
+      "text": "（四三〇年二月二日夜裡，席恩記在簿子的空白邊上。原來的規矩寫著：量到多少，記多少，不可以改成一樣。）\n\n【量的是什麼】\n四一三年一月六日那一行。整行都刮掉了，開頭剩下半個「鈴」字。\n\n【量出來的長度】\n席恩：四指。四一七年量一次，今天再量一次，一樣。\n來星塔的孩子：四指多一點。\n伊蓮：四指少一點。\n\n【為什麼不一樣】\n量的是同一條刮痕，刮痕沒有變長，也沒有變短。\n我們沒有用尺，用的是自己的手指。三個人的手指，粗細不一樣。\n桌上有一把木尺。拿來量，是七公分。這一個也記下來。\n\n【前後幾行原來寫什麼】\n五日　鈴二十三聲。冰三指。晴。\n六日　（刮掉）\n七日　鈴舌送修，未數。冰，無。晴。\n\n【還不知道的】\n原來寫的是幾聲。\n\n（隔了一行，換成伊蓮的筆跡）\n要是有人以後再量，量出第五種，寫在底下，不要把前面的擦掉。",
+      "glossary": [
+        {
+          "word": "空白邊",
+          "meaning": "紙的四周沒有寫字的地方"
+        },
+        {
+          "word": "粗細",
+          "meaning": "粗的還是細的"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-who-cried-p01-1",
+          "level": "retrieve",
+          "prompt": "照原來的規矩，三個人量出來的長度不一樣，應該怎麼記？",
+          "choices": [
+            "量到多少就記多少，三個都要留著",
+            "三個人再量一次，量到一樣為止",
+            "選年紀最大的人量的，記下來就好",
+            "把三個長度加起來，再平均分成三份"
+          ],
+          "answer": 0,
+          "explanation": "開頭就寫著原來的規矩：「量到多少，記多少，不可以改成一樣。」伊蓮最後也說，不要把前面的擦掉。"
+        },
+        {
+          "id": "m6-who-cried-p01-2",
+          "level": "infer",
+          "prompt": "同一條刮痕，孩子量出「四指多一點」，伊蓮量出「四指少一點」，這表示什麼？",
+          "choices": [
+            "孩子的手指比較粗，伊蓮的比較細",
+            "孩子的手指比較細，伊蓮的比較粗",
+            "刮痕在夜裡先變長，後來又變短了",
+            "他們兩個人，量的不是同一條刮痕"
+          ],
+          "answer": 1,
+          "explanation": "刮痕沒有變。手指越細，要放越多根才排得滿，所以會「多一點」；手指越粗，四根還沒有放完就到底了，所以是「少一點」。"
+        },
+        {
+          "id": "m6-who-cried-p01-3",
+          "level": "interpret",
+          "prompt": "席恩為什麼還要拿木尺再量一次，記下「七公分」？",
+          "choices": [
+            "他想證明另外兩個人都量錯了",
+            "因為木尺比較新，看起來好看",
+            "他忘記自己已經量過兩次了",
+            "尺不會因為換人用就變長變短"
+          ],
+          "answer": 3,
+          "explanation": "他寫著：「我們沒有用尺，用的是自己的手指。三個人的手指，粗細不一樣。」尺的刻度是固定的，以後不管誰來量，都可以拿來比一比。"
+        },
+        {
+          "id": "m6-who-cried-p01-4",
+          "level": "evaluate",
+          "prompt": "有人說：「量得再準，也讀不出原來寫幾聲，所以量了沒有用。」這樣說對不對？",
+          "choices": [
+            "對，讀不出來的東西，量了也是白量",
+            "對，應該直接猜一個數目寫上去才對",
+            "不對，長度能說明那裡寫滿過一行字",
+            "不對，量準了以後，字就會自己出現"
+          ],
+          "answer": 2,
+          "explanation": "量不出數目，這一半他說對了。可是長度和前後兩行差不多，表示那裡原來也寫滿一行。紙上把它放在【還不知道的】，沒有亂猜，也沒有假裝那裡一直是空白。"
+        }
+      ],
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "木尺收起來了。伊蓮沒有把簿子合上。她把手指放在刮痕最左邊，那半個「鈴」字上面。這十七年，每次她翻到這裡，都只看見白白的一條。她說，字是她刮的，可是她想不起來刮掉了什麼。",
+      "en": "Elaine does not close the book. She puts one finger on the left end of the white line. For seventeen years she has opened this page, but she could not remember what she scraped away.",
+      "listen": "close",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你看得見。燈斜斜的，紙的背面透過來一點點墨，你一眼就看出來了。你把嘴巴閉得緊緊的。葛蘭那一次，你也沒有幫他念。小龍看看你，也用兩隻爪子把自己的嘴巴蓋住。",
+      "en": "You can see it. A little ink shows through the back of the page. But you keep your mouth shut, just as you did for Glenn. The dragon puts both paws over its mouth.",
+      "listen": "paws",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "伊蓮讀出她刮掉的那一行",
+      "text": "她的手指往右移，移得很慢。\n\n「鈴。」她念。\n\n然後就停住了。她把手指移回去，再來一次。鈴。後面是白的。她閉上眼睛，摸那個地方，好像字要用摸的才摸得到。\n\n「那天早上，」她閉著眼睛說，「我自己先上去過。席恩還在睡。我翻沙漏，站在八個鈴中間，等。沙子漏完了，我以為我沒有聽見，就再翻一次。翻了三次。我下樓，磨墨，把數目寫下來，然後去搖醒席恩，跟他說鈴壞了，叫他拆下來送去修。」\n\n席恩把頭抬起來。這一段，他從來不知道。\n\n「傍晚我量完冰，把後面的格子也填滿了。一整行，填得很整齊。我看著那個字，覺得它不應該在那裡。那個格子裡，從前寫過七十二，寫過五十，最少的時候寫過十九。我十八歲進塔，在那一格裡面，沒有看過這個字。」她的手指停在白的地方，「我想，世界上沒有這種日子。沒有這種日子，那就是鈴壞了。鈴壞了，這個字就是錯的。」\n\n「錯的，就要刮掉。」洛克小聲說。這是塔裡教他的第一條規矩。\n\n「我那時候還去看了簿子的前面。」伊蓮說，「三百年，一本一本翻，翻到很晚，想找看看有沒有人也寫過。沒有找到。我就更相信是我錯了。」\n\n她把右手翻過來看，好像刀子還在那裡。\n\n「刮掉以後，我好過多了。」她說，「那天晚上星星很多，一點聲音也沒有，我睡得很好。第二天夜裡，東邊的天就開始閃了。」\n\n她沒有再往下說。希爾薇站在門邊，不知道什麼時候上來的，手扶著門框。\n\n外面起了一點風，北邊的鈴響了一聲。她睜開眼睛。\n\n你看見她在看那張紙。她看紙的樣子，跟從前不一樣了，她不是在找，她好像突然在人群裡面，看見一個認識的人。她的嘴脣動了動，沒有聲音。小龍的爪子在自己的嘴上壓得更緊。\n\n「零。」她說。\n\n「鈴零聲。冰三指。晴。」\n\n她又念了一遍。念完，她低下頭，額頭差一點碰到紙。沒有人說讀得真好。洛克用袖子擦眼睛，擦得很大力。你跟小龍互相看了一眼，心裡好像有一塊石頭放下來，又有另一塊提上去。席恩也沒有出聲，他伸出手，在桌子上，把那本簿子往燈那邊推近了一點點，讓她看得清楚。\n\n「一聲也沒有響，」伊蓮說，「就是零。不是壞了，也不是沒有數。我數了三次，數到的就是零。」\n\n她拿起筆，在框的旁邊寫：「零。四三〇年二月二日讀出來。」寫到日期，她停了一下，把那三個長度又看了一遍。四指，四指多一點，四指少一點。她沒有劃掉哪一個。\n\n「我從前就是想把它們改成一樣。」她說，「八個鈴都要一樣，每個地方的籤都要一樣。一樣了，大家才不會吵架。那時候我真的這樣想。」\n\n「還有兩個字，」小龍把爪子放下來，憋了好久，喘了一口氣，「沒有啦，沒有別的字了！我只是想說，妳念完了，我可以講話了！」\n\n洛克笑了出來，眼淚還掛在臉上。伊蓮沒有笑，不過她也沒有轉頭去看窗戶。她把簿子合起來，走到架子前面，放回四一二和四一四的中間。這一次，書背朝外。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "二月三日早上，北邊的鈴叮叮地響。你把毯子捲好，下樓找洛克。他坐在底層的桌子旁邊，面前堆著一小堆碎紙，臉上黏著一片，正拿著漿糊，不知道要從哪裡開始。",
+      "en": "On the morning of February third the north bell is ringing again. You find Locke at a table downstairs. In front of him there is a small pile of torn paper.",
+      "listen": "pile",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "老師寫給守鈴人的信。二十四封，一封也沒有寄。她寫完就撕，說不會有人肯回來。我從紙簍裡撿的，你幫我拼一封，席恩師兄在等。",
+      "en": "Elaine wrote to the old bell keepers, but she tore the letter up. She thinks nobody will come back. I found this in the basket. Help me put it together!",
+      "listen": "tore",
+      "next": "m1"
+    },
+    "m1": {
+      "type": "mend",
+      "prompt": "照伊蓮說話的次序，把信拼回去。先看她從前叫人做什麼，再看現在請人做什麼。",
+      "title": "伊蓮寫給守鈴人的信",
+      "cols": 2,
+      "pieces": [
+        "四一〇年，",
+        "我叫你把鈴收起來，",
+        "說以後只看星塔的籤。",
+        "你家的鈴還在的話，",
+        "請再掛出去。",
+        "響幾聲就記幾聲，零也要記。",
+        "跟我寫的不一樣，",
+        "也請照樣寄給我。　伊蓮"
+      ],
+      "explanation": "信先說四一〇年的事，再請人把鈴掛出去，然後說怎麼記，最後說記得不一樣也要寄來。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "你們拼好一封，席恩照著抄了二十四份。名單上有四個名字畫了框，是已經不在的人。他把那四封也放進背袋，說他們家裡也許還有孩子，知道鈴放在哪裡。",
+      "en": "You mend the letter, and Cian copies it twenty-four times. Four of the names have a box around them, because those people have died. He will visit their families too.",
+      "listen": "mend",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "我一個一個去請。雷痕崖順路，葛妲那一串羊鈴，也要請。……她會罵我怎麼現在才來。我先把腳擦乾淨再進去。",
+      "en": "I will visit them one by one. I must also ask Gerda about her sheep bells. She will shout at me for coming so late, so I will clean my feet first.",
+      "listen": "sheep",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "伊蓮從樓上下來，手裡拿著一個細細長長的東西，用那塊灰布包著。她走到洛克面前，沒有說什麼，直接放在他手上。布滑下來，是觀星臺上那支看星星的銅筒子，擦得好亮。",
+      "en": "Elaine comes down with something long, wrapped in the old grey cloth. She puts it in Locke's hands. It is the brass star tube from the roof, and it shines.",
+      "listen": "brass",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "surprised",
+      "text": "給我？那老師您用什麼看？",
+      "en": "For me? But what will you use, Teacher?",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "你看，你告訴我。我晚上要睡覺。",
+      "en": "You will look, and you will tell me. I am going to sleep at night.",
+      "listen": "sleep",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "洛克抱著銅筒子，抱得像小桶抱貓。桌上攤著十張新裁好的籤，第一張已經寫了：「明天會不會下雨，不知道。今天晚上雲從西邊來。」背面空白，最上面有一行小字：「你那裡呢？請寫。」",
+      "en": "Locke holds the tube like Little Tub holds his cat. On the table are ten new weather notes. The front says, \"I don't know.\" The back says, \"What do you see? Please write.\"",
+      "listen": "front",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "還有你的。我在那件雨衣的口袋裡摸到，才想起來我把它放在那裡。",
+      "en": "I have something for you too. I put on that raincoat the other night and found it in the pocket. I had forgotten where I put it.",
+      "listen": "pocket",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "那是一條窄窄的紙，跟你手指一樣寬，一邊毛毛的，一邊裁得很直。葛蘭把他那一條放在最不想打開的靴子裡。你想起那件雨衣，在牧場的雨裡，她抓在手上抓了一整夜，沒有打開。",
+      "en": "It is a narrow strip of paper, as wide as your finger. Glenn kept his in a boot that he never wanted to open. You remember her raincoat, and why it stayed closed all night.",
+      "listen": "narrow",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "你問她，那一頁上面本來寫了什麼。她張開嘴，又搖搖頭，說她只記得刀子很冰。你從手札裡拿出葛蘭那一條，兩條排在一起。半個字對著半個字，怎麼轉都合不起來，中間還少了什麼。",
+      "en": "You ask what was on that page. She only remembers how cold the knife was. You put the two strips side by side, but the half words do not fit. Something between them is missing.",
+      "listen": "strips",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "葛蘭說寫回去過一次。然後呢？……這是我幫你們問的第三次。",
+      "en": "Glenn said that you wrote it back once. And then what happened? I am asking for the third time now.",
+      "listen": "third",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "那一夜是賽勒斯寫的，他寫，我也簽了名。後面的事，我一個人說不完。你們要是想知道怎麼擋，也得問他。他寫的那一夜，我也簽了名。",
+      "en": "Cyrus wrote it that night, and I signed my name. I can't tell you the rest alone. If you want to know how to stop the white page, you must ask him.",
+      "listen": "signed",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "她說了兩次簽名，自己沒有發現。你把紙邊夾好，問她，賽勒斯是什麼樣的人？伊蓮想得很認真。她說，他很好，他會記得你怕冷，會幫你墊椅子。說完，她皺著眉頭，好像還有一句，找不到次序。",
+      "en": "You ask what kind of man Cyrus is. Elaine thinks hard. \"He is kind,\" she says. \"He will remember that you feel the cold.\" Then she looks worried, as if there is one more sentence.",
+      "listen": "worried",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "塔門開著，門口站了好多人。小桶抱著籃子，三腳露出一顆頭。約恩來借洛克的梯子。兩頂綠帽子也在，魯本要跟席恩一起回去，老先生送他到橋頭。托維惦記她的火臺，上個月就先走了。",
+      "en": "Many people are waiting at the open door. Little Tub has his cat in the basket. The two green hats are there as well, because Ruben is going home with Cian. Tovi left last month to look after her fire.",
+      "listen": "waiting",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "line",
+      "speaker": "candle-man",
+      "text": "春天再來。橋上的冰化了，比較好走。……你走慢一點。",
+      "en": "Come again in the spring. The ice will be gone, and the bridge will be easier. Go slowly.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "好。帽子我會戴著。你站遠一點看，就知道是我。",
+      "en": "I will. I will wear the hat, so you can see from far away that it is me.",
+      "listen": "wear",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "你們揹好背袋，走下臺階。你走了十幾步，聽見伊蓮在後面叫你。她站在門口，手舉到一半，你看得出來她在心裡排次序。十七年前她對席恩說過一句路上小心，後來兩個人都沒有話說。",
+      "en": "You start down the steps, and Elaine calls you. She is standing at the door with one hand half up, and you can see that she is putting her words in order.",
+      "listen": "steps",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "靠右邊走，不要走橋中間。中午雪會化，路會滑。會不會下雪，我不知道。……你們到了，寫信給我。背面也要寫。",
+      "en": "Keep to the right, and don't walk in the middle of the bridge. The snow will melt at noon, and the road will be wet. I don't know if it will snow again. Write to me when you get there.",
+      "listen": "noon",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "narration",
+      "text": "你說好。走到橋頭，小龍問你，她怎麼沒有說再見？你說，她說了，說了四句。你回頭看，塔頂的窗還是開著兩根手指寬，洛克的頭從那裡伸出來，拿著銅筒子，大白天的，正在對著你們看。",
+      "en": "\"Why didn't she say goodbye?\" asks the dragon at the bridge. \"She did,\" you say. \"She said it four times.\" You look back, and Locke is watching you through the brass tube.",
+      "listen": "goodbye",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "zero",
+      "title": "她讀出來了，是零",
+      "entry": "葛蘭回信說，他以為還有三年。小龍把蛋裡聽過的那一夜背出來，問哭的那個人後來有沒有人陪，伊蓮沒有回答。三個人量那條刮痕，量出三個長度，她都留著。她自己讀出刮掉的那一格：零。她把銅筒子給洛克，把第二條紙邊給我。要怎麼擋，得去問賽勒斯。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "wind-chime"
+        }
+      ]
+    }
+  }
+}

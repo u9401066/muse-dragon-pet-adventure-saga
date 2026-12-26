@@ -4642,6 +4642,57 @@
 - 衣著：自己織的條紋大披肩
 - 地圖：正面立牌一張（先借用 `woman`）
 - 外觀：`a mountain shepherd woman of fifty-five, many smile lines, grey braid wound around her head, large striped hand-knitted shawl`
+### 守牌子的人 `sign-man`
+〈星塔〉。替路塔看守封路牌子的人，自己每天也走後面的小路回家。四十一歲，男，1.73 公尺。
+- 臉與髮：長下巴，耳朵凍得紅紅的，圍巾沾著饅頭屑
+- 衣著：路塔發的灰外套，袖口有一圈紅繩，沾著一點白漆
+- 隨身物：一大串鑰匙，一枝描字的刷子
+- 地圖：不上地圖，只有臺詞（先借用 `man`）
+- 外觀：`an easygoing road guard of forty-one, long chin, cold-red ears, grey issued coat with a red cord around the cuffs and a spot of white paint, big ring of keys, small paint brush`
+### 賣蠟燭的老先生 `candle-man`
+〈星塔〉。在市集的橋上差一點翻過欄杆的人。說話和找錢都很慢。七十二歲，男，1.62 公尺。
+- 臉與髮：小小的臉，白鬍子修成短短一圈，手背有老人斑
+- 衣著：深綠厚羊毛長外套，灰兔毛帽，帽耳朵一邊翹、一邊垂（帽子後來掉進河裡）
+- 隨身物：一籃照高矮排好的蠟燭
+- 地圖：不上地圖，只有臺詞（先借用 `elder`）
+- 外觀：`a small slow-moving candle seller of seventy-two, short round white beard, age spots on his hands, long dark green wool coat, grey rabbit-fur hat with one ear flap up and one down, basket of candles sorted by height`
+### 戴皮帽的人 `fur-hat-man`
+〈星塔〉。北邊村子的獵戶，說話大聲，愛開玩笑。三十九歲，男，1.80 公尺。
+- 臉與髮：落腮鬍，左邊眉毛缺了一小段
+- 衣著：褐色皮外套，帽邊被小龍燒焦的皮帽
+- 地圖：不上地圖，只有臺詞（先借用 `man`）
+- 外觀：`a loud good-humored hunter of thirty-nine, full beard, a small gap in his left eyebrow, brown leather coat, fur hat with one singed edge, pipe in hand`
+### 毛線披肩太太 `shawl-woman`
+就是上面的「披著毛線披肩的太太」，劇本裡名字太長，寫短的。圖用同一張。
+### 奧斯卡太太 `oscar-wife`
+〈星塔〉。嘴巴硬，手很快。氣伊蓮氣了十五年，氣的是她從來沒有自己下山來坐一下。五十歲，女，1.59 公尺。
+- 臉與髮：圓下巴，灰褐頭髮用藍布包著，耳朵一生氣就紅
+- 衣著：暗紅色羊毛裙，圍裙沾著蘿蔔皮
+- 隨身物：一把切菜的短刀
+- 地圖：不上地圖，只有臺詞（先借用 `woman`）
+- 外觀：`a sharp-tongued cooper's wife of fifty, round chin, grey-brown hair under a blue kerchief, dark red wool skirt, apron with radish peels, short kitchen knife`
+### 小桶 `little-tub`
+〈星塔〉。奧斯卡最小的孫子，聽完話就去做，養一隻三腳貓。五歲，男，1.05 公尺。
+- 臉與髮：圓臉，缺一顆門牙，頭髮像一個倒扣的碗
+- 衣著：哥哥留下來的灰毛衣，鞋帶打一個很大的結
+- 地圖：不上地圖，只有臺詞（先借用 `boy`）
+- 外觀：`a serious little boy of five, round face, missing front tooth, bowl-cut light brown hair, oversized grey hand-me-down sweater, boots tied with one huge knot`
+### 提燈的人 `oscar-lantern`
+就是奧斯卡，夜裡提著燈在河邊撈東西的樣子。圖用奧斯卡那一張，脖子上多掛一盞小燈，右手一根帶鉤子的長竿。
+### 織毛線的太太 `young-wife`
+〈星塔〉。和先生住在橋邊，肚子裡的孩子春天要出生。媽媽十五年前在橋上受傷，所以她怕人多的地方。二十四歲，女，1.60 公尺。
+- 臉與髮：細長的眼睛，淺褐色長髮編成一條鬆鬆的辮子
+- 衣著：灰綠羊毛裙，外面披一件大披肩，遮著肚子
+- 隨身物：一團黃毛線和棒針；一頂拳頭大的黃色小帽子
+- 地圖：不上地圖，只在小說頁出場
+- 外觀：`a quiet young village wife of twenty-four, narrow gentle eyes, loose light brown braid, grey-green wool dress, large shawl over a rounded belly, holding a tiny yellow knitted hat with a pompom`
+### 磨刀的布洛 `brom`
+〈星塔〉。一個人住在村尾的老人，不愛說話，聽見敲門聲也照樣磨刀。七十四歲，男，1.70 公尺。
+- 臉與髮：長臉，鬍子剪得很短，眼皮垂下來
+- 衣著：黑色舊皮圍裙，手指上都是細細的疤
+- 隨身物：一塊揹在背上的磨刀石
+- 地圖：不上地圖，只在小說頁出場
+- 外觀：`a silent knife grinder of seventy-four, long face, short stubble beard, heavy eyelids, old black leather apron, small scars on his fingers, carrying a round grindstone on his back`
 ### 提水的小學徒 `water-apprentice`
 〈書塔〉。最小的學徒，怕黑。九歲，女，1.30 公尺。
 - 臉與髮：大眼睛，齊耳短髮

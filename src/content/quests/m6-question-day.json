@@ -1,0 +1,715 @@
+{
+  "questId": "m6-question-day",
+  "title": "問塔日的門打開了",
+  "curriculum": [
+    "數 D-6-2",
+    "社 Ae-III-2",
+    "國 Bc-III-4"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "star-tower",
+  "giver": "伊蓮",
+  "note": "二月一日，從前是誰都可以走進塔裡，當面問塔主任何事的日子。",
+  "needs": [
+    "done:m6-two-fewer"
+  ],
+  "cast": {
+    "elaine": "伊蓮",
+    "apprentice": "洛克",
+    "copyist": "席恩",
+    "yorn": "約恩",
+    "oscar": "奧斯卡",
+    "oscar-wife": "奧斯卡太太",
+    "little-tub": "小桶",
+    "man": "戴皮帽的人",
+    "woman": "毛線披肩太太",
+    "candle-man": "賣蠟燭的老先生",
+    "brom": "磨刀的布洛"
+  },
+  "beats": [
+    {
+      "object": "tower-door",
+      "at": "a01",
+      "until": "t01",
+      "objective": "二月一日早上，伊蓮拿著小刀站在塔門前面。去看看她在做什麼"
+    },
+    {
+      "object": "question-stool",
+      "at": "t01",
+      "until": "c01",
+      "objective": "塔門開了，三個村子的人上來問問題。到小凳子旁邊幫忙"
+    },
+    {
+      "object": "elaine",
+      "at": "c01",
+      "until": "d01",
+      "objective": "伊蓮要說那一天了。去幫她把次序排好"
+    },
+    {
+      "object": "elaine",
+      "at": "d01",
+      "objective": "日子說出來了，有人不相信。幫伊蓮把證據找出來"
+    }
+  ],
+  "changes": [
+    {
+      "object": "tower-door",
+      "talk": [
+        "門開著，用一塊石頭擋住，風吹不上。門板上有一塊方方的地方，木頭顏色比較淺。",
+        "淺色的那一塊上面，洛克用炭筆寫了：「二月一日開。其他日子也可以敲門。」"
+      ]
+    },
+    {
+      "object": "question-stool",
+      "talk": [
+        "小凳子還放在屋子中間。洛克每天都要把它搬開來掃地，掃完，再搬回去。"
+      ]
+    },
+    {
+      "object": "village-board",
+      "talk": [
+        "最上面那一格貼著〈各家要準備的五件事〉。有人在第一件事旁邊畫了一個桶子，畫得很圓。",
+        "五件事底下，有一張摺起來的紙，外面寫著：「想知道是哪一天的人，自己翻。」摺痕已經翻得起毛了。"
+      ]
+    },
+    {
+      "object": "barrel-hoops",
+      "talk": [
+        "第十六個桶子正在箍。蓋子裡面不刻「奧」了，改刻「水」。"
+      ]
+    },
+    {
+      "object": "yorn",
+      "talk": [
+        "名字我寫在門上了，寫得好大。寫完我看了好久，活到這麼老，第一次把自己的名字寫得那麼大。"
+      ]
+    },
+    {
+      "object": "market-girl",
+      "talk": [
+        "我算過了，到那個時候我十一歲，快十二歲。我那時候跑得比現在快！"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "二月一日早上，你走到塔下，看見伊蓮站在門口，手上拿著一把小刀。你的心跳了一下。你認得那把刀，刀柄纏著藍線。籤背面那些真的天氣，從前是她用它刮掉的，後來是洛克。",
+      "en": "On the morning of February first, Elaine is standing at the tower door with a small knife. Your heart jumps. It is the knife she used for years to scrape words away.",
+      "listen": "knife",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "她正在刮門上那張舊紙。「今年雪大，問塔日不開。」紙的四個角黏過太多次，漿糊一層疊一層，硬得像石頭。她刮得很小心，怕傷到底下的木頭。",
+      "en": "She is scraping the old paper off the door. \"Too much snow this year. No Question Day.\" The paste is as hard as stone, and she works slowly.",
+      "listen": "paste",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "從前每年二月一日，誰都可以走進塔裡，坐在小凳子上，當面問塔主任何一件事。這叫問塔日，五座塔都有。我進來四年，每一年都是我去補漿糊。",
+      "en": "On February first, anyone could walk in, sit on the little stool and ask the tower lord anything. All five towers did it. I have only ever put new paste on that paper.",
+      "listen": "anyone",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "四百一十三年二月，那年的雪大不大？",
+      "en": "Was there really a lot of snow in the winter of 413?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "不大。暴風過後，雪早就化光了。我怕有人坐下來問我，一月六日那天的鈴是怎麼回事。貼上去的時候，我想，明年就撕掉。",
+      "en": "No. The storm had melted it all. I was afraid that someone would ask me about the bells. When I put it up, I thought I would take it down the next year.",
+      "listen": "melted",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "最後一個角刮起來了。她捏住紙邊，整張撕下來，底下的木頭露出方方的一塊，顏色比旁邊淺很多，像剛剛才鋸開。洛克伸手去接那張紙，她沒有給他，摺成四折放進自己的口袋。",
+      "en": "The last corner comes loose, and she pulls off the whole page. The wood under it is much lighter than the rest of the door. She folds the paper and puts it into her own pocket.",
+      "listen": "lighter",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "門開了，然後呢？要不要喊一下？我喊得很大聲！「有問題的快來問喔！」",
+      "en": "The door is open. What now? Shall I call them? I can shout very loudly!",
+      "listen": "shout",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "先不要喊。他們要是沒有問題，喊了，他們會覺得一定要有。",
+      "en": "Don't shout yet. If they have no questions, they will think that they must find one.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "她走到觀星室角落，蹲下來，從牆邊拖出那張小凳子。凳子底下積了十七年的灰，拖過的地方，地板上出現一條乾淨的路。她把凳子放在屋子正中間，退後兩步看，又往爐子那邊移了一點。",
+      "en": "In the star room she pulls the little stool away from the wall. It leaves a clean line in seventeen years of dust. She puts it in the middle and then moves it closer to the stove.",
+      "listen": "stool",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你們等了一個早上。洛克每隔一下就跑到窗邊看。太陽爬到屋頂上的時候，樓梯底下終於傳來腳步聲，很慢，走幾階，停一下，中間還有木頭碰到石頭的聲音，叩，叩。",
+      "en": "You wait all morning. At noon you hear feet on the stairs at last. They are very slow, and something made of wood keeps hitting the stone.",
+      "listen": "noon",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "小凳子搬到觀星室中間",
+      "text": "第一個上來的是約恩，他自己帶了凳子。\n\n「我不知道你們這裡有。」他說。他看了看屋子中間那張矮凳，把自己的放在旁邊，坐下來，兩隻手擺在膝蓋上，清了清喉嚨。這時候後面的人也上來了，披肩太太、賣栗子的女孩、戴皮帽的人和他的六個孩子，一個一個喘著氣，靠著牆坐了一圈。有人從來沒有進過塔，一直抬頭看天花板。\n\n「大人，」約恩說，「我的膝蓋一痛，隔天是不是就會下雨？」\n\n你以為伊蓮會笑。她沒有。她很認真地想了一下。\n\n「我不知道膝蓋的事。」她說，「你痛的那幾天，有沒有記下來？不下雨的那幾次，也要記。」\n\n「不下雨的不算。」約恩說。\n\n「那個最要算。」伊蓮說。\n\n約恩張著嘴，好像有人告訴他，他記了四十年的帳少了一半。洛克已經撕了一張紙給他，還給了他半枝炭筆。\n\n第二個是皮帽家最小的女兒，五歲，腳碰不到地板。她問：「星星會不會冷？」\n\n伊蓮蹲下來，讓自己的眼睛跟她一樣高。「我沒有摸過。」她說，「它們離這裡太遠了，遠到我算不出來。妳覺得呢？」\n\n「會。」小女孩說，「因為它們一直在抖。」\n\n「它們在抖，是因為風在抖。」伊蓮指指窗戶，「我們隔著好多風在看。不過妳說的，我會寫下來。」她真的寫了，寫完還拿給小女孩看。小女孩不認識字，還是點了點頭。\n\n後來問題就多起來了。有人問蘿蔔什麼時候種，有人問打雷的時候可不可以抱羊。有人問她一個人住在這麼高的地方，會不會無聊，她說不會，過了一下又說，會。賣蠟燭的老先生問，塔上一個晚上要燒幾根蠟燭，要不要算便宜一點。小桶坐上去，問三腳為什麼只有三隻腳。伊蓮說她不知道，小桶說沒關係，他也不知道，他只是想問問看別人知不知道。\n\n也有不好回答的。披肩太太的婆婆是兩個人抬上來的，她八十三歲，耳朵不好，講話很大聲。她說：「妳貼在布告板上那些字，每天都說風如常。風如常，為什麼我的屋子去年掀了兩次？」\n\n屋子裡靜了一下。伊蓮的臉慢慢紅起來，紅到耳朵。\n\n「有時候我看見別的，沒有寫上去。」她說，「我怕寫了你們會跑。那兩次，我都看見了。」\n\n「啊？」老婆婆說。\n\n伊蓮彎下腰，靠近她的耳朵，用很大的聲音再說了一遍。全屋子的人都聽見了兩次。老婆婆點點頭，說：「那妳以後要寫。寫大一點，我眼睛也不好。」\n\n「不知道」這三個字，那天她說了十四次。洛克有數。第一次說的時候，屋子裡的人還會互相看一眼；說到後來，大家聽見了，就點點頭，換下一個。\n\n天色慢慢暗了。希爾薇在爐子裡多添了兩根柴，伊蓮看見了，沒有拿出來。\n\n奧斯卡站起來，走到凳子前面。他坐下去，凳子吱的一聲。他用右手把左邊的袖子理了理，理得很平。屋子裡忽然安靜下來，年紀大的那幾個，都看著地板。\n\n「十五年前，」奧斯卡說，「我在橋上，妳在石頭上。妳話說到一半，我們就跑了。我一直想問。妳那天，本來還要說什麼？」\n\n伊蓮的手指碰到口袋，口袋裡是早上撕下來的那張紙。她沒有拿出來。\n\n「還有兩句。」她說，「一句是，那是十幾年以後的事，大家先不要怕。另外一句，是哪一天。」",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "沒有人說話，只聽得到爐子裡的柴裂開的聲音。十五年前，第一句要是先說出來，橋上那些人就不會跑了。大家都想到了，你從他們的臉上看得出來。奧斯卡把臉轉過去，用袖子擦了一下眼睛。",
+      "en": "Nobody speaks. If she had said the first of those sentences earlier, nobody would have run onto the bridge. You can see it on every face. Oscar turns away and wipes his eyes.",
+      "listen": "earlier",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "oscar",
+      "text": "那妳現在說吧。我們都坐著，沒有人站在橋上。",
+      "en": "Then say it now. We are all sitting down, and nobody is on the bridge.",
+      "listen": "sitting",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "oscar-wife",
+      "text": "等一下。輪到我了，我排在他後面。……我問妳，妳訂了十五個桶子，到底要裝什麼？",
+      "en": "Wait. It is my turn, because I was behind him. Tell me, what did you want to put in those fifteen barrels?",
+      "listen": "turn",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "她沒有坐凳子，兩隻手叉在腰上，站在伊蓮面前。伊蓮往後退了半步，背碰到了桌子。你看見她的嘴巴動了兩次，都沒有聲音。那個樣子，跟你在石頭上答不出來的時候一樣。",
+      "en": "She stands in front of Elaine with her hands on her hips. Elaine opens her mouth twice, but no sound comes out. You looked just like that on the stone.",
+      "listen": "hips",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我不知道。每年冬天，我都想下去看你們。我走到塔門口，就不知道第一句話要說什麼。後來我想，訂一個桶子，洛克就會去你們家，回來就會告訴我，你們今年好不好。",
+      "en": "I don't know. Every winter I wanted to visit you, but I could not find my first sentence. If I ordered a barrel, someone would go to your house and tell me how you were.",
+      "listen": "ordered",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "oscar-wife",
+      "text": "那妳就說「我來看看」，不就好了嗎！四個字！……算了。明天來吃飯。有蘿蔔。妳要坐著吃，不准站在窗邊。",
+      "en": "You could just say, \"I came to see you!\" Oh, never mind. Come for dinner tomorrow. There will be radishes, and you will sit down to eat them.",
+      "listen": "dinner",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "伊蓮點點頭，點了好幾下。然後她轉過身，在桌子上找紙。她的手又開始抖了。她把你叫過去，聲音壓得很低，只有你聽得見：「先說要做什麼。我寫了五件，次序我排不好，你幫我看一下。」",
+      "en": "Elaine nods several times. Then she looks for a page on her desk and calls you over. \"I wrote down five things to do,\" she whispers. \"Help me put them in order.\"",
+      "listen": "whispers",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "五張小紙條，每張寫一件事。你想起橋上的人，想起小桶自己選了桌子。你問她，哪一件今天晚上回家就能動手？哪一件要等別人幫忙？她聽了，把其中一張拿起來，先放到最左邊。",
+      "en": "There are five small notes. You ask her which one people can start tonight, and which ones need help from others. She picks up one of the notes and puts it first.",
+      "listen": "tonight",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "五件要準備的事，伊蓮想從今天晚上在家就能做的說起，再把人安頓好，再走出門，最後說到最遠的地方。請你幫她排好。",
+      "items": [
+        "每一家先備三天的水，今天晚上就可以裝",
+        "把老人接到離親人近的地方，人先住好",
+        "人都住好了，把名字寫在門上，也寫在身上",
+        "名字寫好了，走出門，認好自己要去的地方",
+        "最遠的在衡塔，九天的糧有人替大家存好了"
+      ],
+      "hint": "先說水，再說家裡的人，再走出門，最後說遠方的糧",
+      "explanation": "水今天晚上就能裝，所以放第一件。接著讓老人住好，人都到齊了才寫名字，寫好名字再出門認路。糧食在衡塔，不用每一家自己擔心，放在最後，聽了可以放心。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "等一下，名字寫在身上做什麼？我又不會忘記我婆婆叫什麼名字。",
+      "en": "Wait, why should we write names on ourselves? I won't forget what my own mother-in-law is called.",
+      "listen": "ourselves",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "會。那一夜全國的字會一起變白，字不見了，人會跟著忘記。寫在手臂上的，會不會也變白，我不知道。所以門上寫，身上也寫，多寫幾個地方，也許有一個會留下來。",
+      "en": "You will. That night every word in the country will turn white, and people will forget. I do not know if the words on your arms will stay. So write the names in many places. Perhaps one of them will stay.",
+      "listen": "arms",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "披肩太太低頭看自己的手臂，看了一會兒，把袖子拉下來。有幾個大人把孩子往身邊拉近了一點，可是沒有人站起來。奧斯卡坐在小凳子上，坐得很穩，像一塊石頭壓在紙上。",
+      "en": "The woman looks at her own arm for a while. Some parents pull their children closer, but nobody stands up. Oscar sits on the little stool, as steady as a stone on a page.",
+      "listen": "steady",
+      "next": "c05a"
+    },
+    "c05a": {
+      "type": "line",
+      "speaker": "brom",
+      "text": "後面是不是要說哪一天了？那我先下樓。五件事我都聽見了，水我會裝，路我也會認。哪一天，不要告訴我。",
+      "en": "Are you going to say the date now? Then I will go downstairs. I heard the five things, and I will do them all. But don't tell me which day it is.",
+      "listen": "date",
+      "next": "c05b"
+    },
+    "c05b": {
+      "type": "narration",
+      "text": "磨刀的布洛從牆邊站起來，背上還揹著他的磨刀石。屋子裡有人笑他膽小。你沒有笑。你在這裡坐了大半天，肚子裡一直有一塊東西硬硬的，跟他想的是同一件事。",
+      "en": "Old Brom stands up with his grindstone on his back. Someone laughs at him, but you do not. You have been thinking the same thing all morning.",
+      "listen": "laughs",
+      "next": "c05c"
+    },
+    "c05c": {
+      "type": "line",
+      "speaker": "man",
+      "text": "哪有人不想知道的？知道了才可以打算啊！",
+      "en": "Who doesn't want to know? You can't make plans if you don't know!",
+      "next": "c05d"
+    },
+    "c05d": {
+      "type": "line",
+      "speaker": "brom",
+      "text": "我一個人住。你有六個孩子，半夜睡不著，還可以數孩子。我睡不著，就只能數日子。",
+      "en": "I live alone. When you can't sleep, you can count your children. I could only count the days.",
+      "listen": "sleep",
+      "next": "c05e"
+    },
+    "c05e": {
+      "type": "narration",
+      "text": "伊蓮看看布洛，又看看你。你站起來，心跳得很快，說，不想聽的人可以先到樓梯上坐，五件事照樣要做，到了要走的時候，會有人去敲你的門。我去敲。",
+      "en": "Elaine looks at him and then at you. You stand up. \"If you don't want to hear, you can sit on the stairs,\" you say. \"Do the five things anyway. When it is time, I will knock on your door.\"",
+      "listen": "stairs",
+      "next": "c05f"
+    },
+    "c05f": {
+      "type": "narration",
+      "text": "布洛點了一下頭，走出去了。過了一會兒，又有四個人站起來，有老有少，跟在他後面。洛克把門輕輕帶上。留在屋子裡的人，沒有人再笑。",
+      "en": "Brom nods and goes out. Four more people get up, both old and young, and follow him. Locke closes the door quietly behind them, and nobody laughs now.",
+      "listen": "follow",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "伊蓮說出那一天",
+      "text": "五件事都說完了。有人小聲問隔壁的，三天的水要裝幾個桶子。伊蓮站在屋子中間，兩隻手垂在旁邊，手裡沒有拿紙。\n\n你站在她後面。你剛才幫別人想好了樓梯，現在忽然發現，自己也很想走出去坐在那裡。\n\n這幾個月，你一直知道有這麼一個日子，可是它沒有數目，就像一間還沒有點燈的屋子。上個月你說先不要，她就替你把門關著。現在門要開了，開了以後，你就再也不能假裝不知道裡面有什麼。希爾薇的手伸過來，握住你的手。她的手心也有汗。\n\n「四三一年，」伊蓮說，「八月三十一日夜裡。」\n\n她停下來，讓大家聽清楚。\n\n「從八月二十二日夜裡開始颳風，一共九天。最後一夜，字會全部變白。從今天算起，還有十九個月。」\n\n你沒有喘氣。你在等那個聲音，椅子往後推，腳踩在地板上，有人喊快跑。\n\n沒有。\n\n爐子裡的火燒著。戴皮帽的人的大女兒靠在牆上，伸出手指頭，一個一個彎下來，彎完一隻手，換另一隻。彎的人越來越多。約恩閉著眼睛，嘴巴在動。你也在心裡數。到那個時候，你十四歲，希爾薇二十八歲。\n\n織毛線的太太也來了，坐在離門最近的地方，先生坐在她和門的中間。她把手放在肚子上。\n\n「那時候，他會走路了。」她說。\n\n「早就會了。」披肩太太說，「我家那個，一歲就滿屋子跑。」\n\n有人輕輕笑了一下。\n\n然後大家開始說話，一次一個人說。有人說，十九個月，夠他把屋頂換成石板。有人說，他要去問他嫁到南方的姊姊，要不要先搬回來住。有人扳手指扳到一半，抬起頭問，那是在收麥子以前，還是以後？隔壁的人說，以後。他說，喔，那就好，麥子不會等人。賣栗子的女孩舉手問，最後那一夜，燈可不可以點？伊蓮說，不知道，風很大，也許點不住。她馬上拿筆記下來，說她會去問。有人說，聽一個從衡塔回來的親戚講，那邊的麥子一共是二千七百三十一袋，每一袋都有好多人數過，連少了九袋都寫在牆上，這種事總不會是假的。說「二千七百三十一」的時候，他說得好熟，好像那是他家的地址。\n\n也有人哭了。是賣蠟燭的老先生。他說他沒有事，他只是想到，那年要是也這樣坐著講，就好了。\n\n洛克從門邊走過來，把帽子摘掉，拿出那個邊邊磨毛了的信封。他去年數完窗框上的刻痕，把日子寫在裡面，放在頭頂上，放了快一年。他把信封交給你。\n\n「現在可以打開了。」他說。\n\n你把它拆開。裡面只有一行字，跟她剛才說的一模一樣。紙的下半張，有好幾個圓圓的、皺皺的印子，是水滴到又乾掉的。你把它摺回去，沒有告訴別人你看見了什麼。\n\n伊蓮還站在屋子中間。過了一陣子，她好像發現自己站了很久，左邊看看，右邊看看。奧斯卡站起來，把小凳子讓給她。\n\n她坐下來了。凳子很矮，她的膝蓋頂到了下巴。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "席恩把伊蓮說的話抄了三張，一個村子一張。抄到日子的地方，他把紙的下半截往上摺，外面再寫一行字。他抬頭問她，另外兩個日子要不要也寫。伊蓮說，要寫。",
+      "en": "Cian copies everything three times, one page for each village. He folds the part with the date. \"Should I write the other two dates as well?\" he asks. \"Yes,\" says Elaine.",
+      "listen": "folds",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "各家要準備的五件事",
+      "text": "（貼在布告板最上面那一格。伊蓮說，席恩寫。四三〇年二月一日。）\n\n一、每一家先備三天的水。\n二、老人住到近的地方。\n三、名字寫在門上和身上。\n四、認好自己要去的地方。\n五、九天的糧在衡塔。\n\n【會發生什麼】（這一段往上摺起來了。外面寫著：想知道是哪一天的人，自己翻。）\n四三一年八月二十二日夜裡，開始颳大風，一共九天。那九天不能生火煮飯。\n八月三十一日夜裡，全國的字會變白。\n從今天算起，還有十九個月。\n\n【不知道的】\n一、日子推了三次，三個都不一樣。這是中間的那一個。可能會早兩天，也可能會晚五天。我每年重推一次，推完就寫在這裡。\n二、風會有多大，不知道。上一次是三百年以前，寫的人也沒有見過。\n三、要怎麼擋，不知道。正在問。\n\n【問塔日當天的問題，還沒有回答的】\n膝蓋和下雨有沒有關係。（約恩正在記。）\n星星會不會冷。\n三腳為什麼只有三隻腳。\n\n（最底下，好幾個人的字）\n「我家有兩個空房間，可以給老人住。　南村，戴綠帽子的」\n「我們北村的人，水桶不夠。」\n「我這裡有十五個。　奧斯卡太太」",
+      "glossary": [
+        {
+          "word": "生火",
+          "meaning": "點火，讓火燒起來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-question-day-p01-1",
+          "level": "infer",
+          "prompt": "照這張紙，每一家最晚要在什麼時候把水和住的地方準備好？",
+          "choices": [
+            "四三一年八月三十一日，因為那天字才會變白",
+            "四三一年九月五日，因為日子可能會晚五天",
+            "四三一年八月二十日以前，因為可能會早兩天",
+            "四三〇年二月一日，因為紙是這一天貼出來的"
+          ],
+          "answer": 2,
+          "explanation": "大風從八月二十二日夜裡開始，又寫著「可能會早兩天」。二十二減二，是二十日，所以最晚八月二十日以前就要準備好。"
+        },
+        {
+          "id": "m6-question-day-p01-2",
+          "level": "interpret",
+          "prompt": "伊蓮為什麼要另外寫一段【不知道的】？",
+          "choices": [
+            "她想讓大家知道，她其實什麼都不會做",
+            "她怕大家記不得五件事，所以又寫一次",
+            "她希望有人生氣了以後，寫信來跟她吵",
+            "她要大家分清楚哪些有把握，哪些沒有"
+          ],
+          "answer": 3,
+          "explanation": "奧斯卡的第三行是「不知道的，就說不知道」。日子可能早兩天、晚五天，風多大、怎麼擋都還不知道，分開寫，大家才知道哪些以後會再改。"
+        },
+        {
+          "id": "m6-question-day-p01-3",
+          "level": "retrieve",
+          "prompt": "北村的人說水桶不夠。誰有多的水桶？",
+          "choices": [
+            "戴綠帽子的人，他有兩個房間",
+            "奧斯卡太太，她那裡有十五個",
+            "約恩，他正在記膝蓋痛的日子",
+            "席恩，他抄了三張紙給三個村"
+          ],
+          "answer": 1,
+          "explanation": "最底下寫著：「我們北村的人，水桶不夠。」「我這裡有十五個。　奧斯卡太太」。"
+        },
+        {
+          "id": "m6-question-day-p01-4",
+          "level": "evaluate",
+          "prompt": "有人說：「三次推出來都不一樣，表示她根本不會算，這張紙沒有用。」哪一個回答最有道理？",
+          "choices": [
+            "不對，照最早的日子準備，三個都來得及",
+            "對，會算的人算一百次，答案都會一樣的",
+            "對，日子差了七天，準備了也是白準備",
+            "不對，中間那個一定是真的，另外兩個是假的"
+          ],
+          "answer": 0,
+          "explanation": "三個日子前後差七天，離現在卻還有十九個月。只要照最早的那一天準備，三個日子都來得及。中間那個也不一定就是真的，所以她寫著「每年重推一次」。"
+        }
+      ],
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "little-tub",
+      "text": "字會變白，那三腳的名字呢？我把它寫在籃子上了。要是籃子也變白，牠是不是就不叫三腳了？",
+      "en": "If the words turn white, what about my cat's name? I wrote it on the basket. Will it still be called Three Legs?",
+      "listen": "basket",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "沒有人答得出來。伊蓮張開嘴，你知道她又要說不知道了。小桶自己先想到了，他把籃子抱緊，說，那我每天叫牠一百次，叫到我就算忘記了，嘴巴也還記得。",
+      "en": "Nobody has an answer. Then Little Tub finds one by himself. \"I will call it a hundred times every day,\" he says. \"Then my mouth will remember, even if I forget.\"",
+      "listen": "mouth",
+      "next": "c08a"
+    },
+    "c08a": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "等一下。妳剛才說，妳每年都推一次。那妳是哪一年算出來的？",
+      "en": "Wait a minute. You said that you work it out every year. So when did you first know the day?",
+      "listen": "first",
+      "next": "c08b"
+    },
+    "c08b": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "四一四年，春天。",
+      "en": "In the spring of 414.",
+      "listen": "spring",
+      "next": "c08c"
+    },
+    "c08c": {
+      "type": "narration",
+      "text": "十六年。披肩太太站起來了。她說那年秋天大水，她家泡壞了，要重蓋。她先生想搬到高一點的地方，可是第二年春天，布告板上貼出「看錯了」。他們就說，那蓋回原來的地方吧。",
+      "en": "Sixteen years. The woman stands up. After the flood they had to build their house again. Her husband wanted to move up the hill. Then they read the note, \"I made a mistake,\" and they built it by the river again.",
+      "listen": "built",
+      "next": "c08d"
+    },
+    "c08d": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我天天從河邊走過去，妳天天在上面看。妳看見我家在那裡，妳一次也沒有想到，要叫我搬嗎？",
+      "en": "I walk by that river every day, and you look down from up here every day. You saw my house. Did you never think of telling me to move?",
+      "listen": "move",
+      "next": "c08e"
+    },
+    "c08e": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "……我沒有想到房子。我只想到你們會跑，會受傷。我天天數燈，妳家那一盞我也數。我以為數到了，就是平安。",
+      "en": "I never thought about houses. I only thought that you would run and get hurt. I counted your lamp every night. I believed that if it was there, you were safe.",
+      "listen": "counted",
+      "next": "c08f"
+    },
+    "c08f": {
+      "type": "line",
+      "speaker": "yorn",
+      "text": "話說回來，那時候她就算說了，我們會聽嗎？那張紙上，湯太鹹那一句是我寫的。大家都在笑，我也在笑。",
+      "en": "But would we have listened? The joke about the salty soup was mine. Everyone was laughing, and so was I.",
+      "listen": "salty",
+      "next": "c08g"
+    },
+    "c08g": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "會不會聽，是我們的事！她要先說啊！……我不管，這件事我還要氣很久。",
+      "en": "That was for us to decide! She had to tell us first! I am going to be angry about this for a long time.",
+      "listen": "decide",
+      "next": "c08h"
+    },
+    "c08h": {
+      "type": "narration",
+      "text": "伊蓮沒有替自己說話。她拿起筆，問那年大水以後，在河邊重蓋的一共有幾家。大家七嘴八舌數了一遍，七家。她把七家的名字寫在第二件事的旁邊，寫完，推過去給披肩太太看有沒有寫錯。",
+      "en": "Elaine does not defend herself. She asks how many houses were built again by the river. There are seven. She writes down the seven names and asks the woman to check them.",
+      "listen": "check",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "不是每個人都坐得住。戴皮帽的人靠著牆，聽到最後，站了起來。他沒有往外跑，倒是往屋子中間走。六個孩子抬頭看他，最小的那個拉住他的褲管。",
+      "en": "Not everyone can sit still. The man with the fur hat stands up, but he does not run away. He walks to the middle of the room, and his youngest child holds on to his trousers.",
+      "listen": "youngest",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我說過我有話就說。上次我走了一夜，什麼也沒有。第二次我沒有去，也沒有事。現在妳又要我們準備十九個月？我不是不講理，我是有六個孩子。",
+      "en": "I will say what I think. The first time I walked all night for nothing. The second time I stayed home, and nothing happened to us. Now you want nineteen months? I have six children.",
+      "listen": "nineteen",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "伊蓮沒有生氣。她看著你，又看看桌上那一疊紙。你懂她的意思。你把洛克記的那四句話，和四張星圖的星數，都抱過來，攤在地板上。",
+      "en": "Elaine is not angry. She looks at you and then at the papers on her desk. You understand. You bring them over and open them on the floor.",
+      "listen": "papers",
+      "next": "v1"
+    },
+    "v1": {
+      "type": "testify",
+      "speaker": "man",
+      "prompt": "戴皮帽的人說了三句話。你帶來的紙，可以回答哪幾句？",
+      "claims": [
+        {
+          "text": "妳上次說會來，沒有來，這次也不會來。",
+          "evidence": "four",
+          "reply": "她是說三次。那上次沒有來，也沒有說錯。"
+        },
+        {
+          "text": "十九個月以後的事，誰會知道。",
+          "evidence": "stars",
+          "reply": "我阿公教我認的那幾顆，真的有兩顆找不到了。"
+        },
+        {
+          "text": "知道了又怎麼樣，又擋不住。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "four",
+          "title": "伊蓮說的四句話",
+          "quote": "十次裡大約有三次會來大風。"
+        },
+        {
+          "id": "stars",
+          "title": "四張星圖的星數",
+          "quote": "四一四年，五十一顆。"
+        },
+        {
+          "id": "oscar",
+          "title": "奧斯卡的三行",
+          "quote": "再說會發生什麼。"
+        }
+      ],
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "席恩翻開他的簿子，把今年數的念出來。去年春天，六顆。前幾天晚上再數，三顆。皮帽家的大女兒說，那三顆她看過，小桶教她的，有一顆叫「阿嬤的蘿蔔」。",
+      "en": "Cian reads this year's numbers. Last spring there were six small stars, and now there are three. The oldest daughter knows one of them. Little Tub showed it to her.",
+      "listen": "oldest",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "戴皮帽的人蹲在地上，把兩張紙看了很久。他有兩句不說了。第三句，他又說了一次，這一次聲音比較小，聽起來像真的在問：「可是知道了，又擋不住，不是嗎？」",
+      "en": "The man looks at both papers for a long time. He gives up two of his three sentences. Then he says the last one again, and now it is a real question. \"But we can't stop it, can we?\"",
+      "listen": "stop",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "你翻遍了桌上的紙，也翻了你自己的背袋。沒有一張可以回答他。你抬頭看伊蓮，屋子裡的人也都看著她。",
+      "en": "You look through every paper on the desk and in your bag. None of them can answer him. You look up at Elaine, and so does everyone else.",
+      "listen": "none",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "要怎麼擋，我不會。我只會看天。",
+      "en": "I don't know how to stop it. I only know how to watch the sky.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "man",
+      "text": "那誰會？",
+      "en": "Then who does know?",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我也不知道，我會去問。問到什麼，就貼在布告板上。問不到，也貼上去讓你們知道。",
+      "en": "I don't know that either. I will go and ask. If I find an answer, I will put it on the board. If I don't, I will put that on the board too.",
+      "listen": "board",
+      "next": "d09a"
+    },
+    "d09a": {
+      "type": "narration",
+      "text": "你看見戴皮帽的人張了一下嘴。他大概準備好了一句很兇的話，要等她說一定擋得住，或是叫大家放心，再拿出來用。她兩樣都沒有說，那句話就沒有地方放。",
+      "en": "He was ready with something angry to say, in case she promised that all would be well. But she promised nothing, and now he does not know what to do with his anger.",
+      "listen": "promised",
+      "next": "d09b"
+    },
+    "d09b": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我還是不高興。我先說清楚，我會準備，可是我還是不高興。",
+      "en": "I am still not happy. Let me make that clear. I will get ready, but I am not happy about it.",
+      "next": "d09c"
+    },
+    "d09c": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "好。我也不高興。",
+      "en": "All right. I am not happy either.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "戴皮帽的人看了她好一會兒，拍掉膝蓋上的灰，說那他先回去換門閂。走到門口，他又回頭問，三天的水，一家八口要幾桶？洛克馬上拿出簿子來算，算得好大聲，算到一半忘記呼吸。",
+      "en": "The man looks at her for a while. \"Then I'll go home and make my door stronger,\" he says. At the door he turns back and asks how much water a family of eight will need.",
+      "listen": "stronger",
+      "next": "d10a"
+    },
+    "d10a": {
+      "type": "line",
+      "speaker": "brom",
+      "text": "裡面剛才好安靜。我坐在外面等著聽椅子倒，等了半天，一張也沒有倒。……這樣我就知道了，不是明天。",
+      "en": "It was so quiet in there. I sat out here and waited to hear the chairs fall, but not one of them fell. So now I know one thing. It is not tomorrow.",
+      "listen": "chairs",
+      "next": "d10b"
+    },
+    "d10b": {
+      "type": "narration",
+      "text": "他把借來的那把刮紙小刀還給伊蓮，刀刃磨得好亮。他說刀鈍了，刮東西會傷到木頭。伊蓮把刀翻過來看，看見自己的半張臉，然後把刀放進抽屜，關上，沒有鎖。",
+      "en": "Brom gives the little scraping knife back to Elaine. He has made it bright and sharp. She sees half of her own face in it. Then she puts it in a drawer and does not lock it.",
+      "listen": "drawer",
+      "next": "d10c"
+    },
+    "d10c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我也有一個問題，可是我忘記排隊了。伊蓮，妳以前說過好多次明天晴。以後妳要是不知道明天會不會下雨，籤上要寫什麼？",
+      "en": "I have a question too, but I forgot to stand in line. What will you write on the weather notes when you don't know if it will rain?",
+      "next": "d10d"
+    },
+    "d10d": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "寫不知道。再寫，今天晚上我看見了什麼。讓他們自己也看一看。",
+      "en": "I will write that I don't know. Then I will write what I saw tonight, so that people can look at the sky for themselves.",
+      "listen": "themselves",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "人一個一個走下樓梯。奧斯卡和他太太搬走了最上面的兩個桶子。你以為問塔日結束了，正要去收小凳子，伊蓮說：「還沒有。你還沒有問。」",
+      "en": "People go down the stairs one by one. You think Question Day is over and go to put the stool away. \"Not yet,\" says Elaine. \"You have not asked anything.\"",
+      "listen": "over",
+      "next": "c1"
+    },
+    "c1": {
+      "type": "choice",
+      "prompt": "你在小凳子上坐下來。你想問她哪一件事？",
+      "options": [
+        {
+          "text": "那天在牧場，妳為什麼有雨衣也不打開？",
+          "next": "d12a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-asked-raincoat"
+            }
+          ]
+        },
+        {
+          "text": "妳有沒有什麼事，想問我？",
+          "next": "d12b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "star-asked-her"
+            }
+          ]
+        }
+      ]
+    },
+    "d12a": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "我跟你們說會放晴。要是我打開來穿，你們一看，就知道我說謊了。我站在那裡，想把它拿去給抱小羊的那個孩子。走一步，就又想到這件事。後來天就亮了。",
+      "en": "I told you it would be sunny. If I had opened my raincoat, you would have known I lied. I wanted to give it to you, but I could not take one step. Then it was morning.",
+      "listen": "lied",
+      "next": "d13"
+    },
+    "d12b": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "有。你在石頭上，大家開始跑的時候，你還一直喊等一下。我那時候沒有喊，我嚇得不會動了。我想問你，喊的時候，你在想什麼？……我想知道，我那天如果喊了，會是什麼樣子。",
+      "en": "Yes. When they ran, you kept calling, \"Wait!\" I could not make a sound that day. What were you thinking when you called? I want to know what it would have been like.",
+      "listen": "calling",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "你們一直說到天黑。她還是不太會聊天，常常一句話說到一半，就去看窗外，看完回來，已經忘記說到哪裡。你就等她。奧斯卡說過，他孫子說話，他也是這樣等的。",
+      "en": "You talk until it is dark. She is still not good at it. She often stops to look out of the window and forgets her sentence. You wait for her, the way Oscar waits for his grandsons.",
+      "listen": "wait",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "晚上，山腳下的燈一盞一盞亮起來。伊蓮站到窗邊，你以為她又要數了。她看了一下，說，今天每一家都還沒有睡，都在講話。然後她打了一個很大的呵欠，自己嚇了一跳。",
+      "en": "That night the lamps come on in the villages. Elaine looks at them, but she does not count. \"They are all awake and talking,\" she says. Then she yawns, and it surprises her.",
+      "listen": "yawns",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "nineteen-months",
+      "title": "伊蓮說出那一天",
+      "entry": "伊蓮撕掉門上的舊紙，打開問塔日。奧斯卡問她，十五年前本來還要說什麼。她先說每一家要準備的五件事，才說日子：四三一年八月三十一日夜裡，風從八月二十二日開始颳，一共九天，還有十九個月。沒有人跑，大家低頭數手指。要怎麼擋，她說她不會，她只會看天。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 25
+        },
+        {
+          "kind": "item",
+          "id": "tower-lamp"
+        }
+      ]
+    }
+  }
+}
