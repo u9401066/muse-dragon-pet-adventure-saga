@@ -4076,3 +4076,135 @@
 - 姿態與脾氣：愛笑，手停不下來；聽不懂就直接問
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a cheerful medieval village girl of seventeen, squarish round face with a cold-red nose, dark brown loose braid, grey-green long coat, brick-red scarf wrapped three times, mittens on a string around her neck, a cloth bag of small wooden tags in her arms`
+
+## 四年級主線的新人物（16 人）
+
+依據 [`main-g4.md`](main-g4.md)。年齡照四年級（427–428 年）寫。地圖現在都先借用通用小人。最先要畫的是 `old-penman`、`passing-woman`、`boot-soldier`、`las`：前三個孩子會遇見兩次，第二次才知道是誰。
+### 赫姆 `hemm`
+〈七井礦場〉。管水的老礦工，寫字很慢，睡前一定在床腳畫一條線（Q4-1）。六十一歲，男，1.66 公尺。
+- 臉與髮：方臉，下巴留著短短的白鬍子，眉毛沾著紅土
+- 衣著：褪成土色的礦工外套，膝蓋縫兩層皮
+- 隨身物：一捲打了結的量水繩，一根刻了格子的木尺
+- 姿態與脾氣：說話短，會看著井說話；覺得自己沒讀書，不敢說別人錯
+- 地圖：正面立牌一張（先借用 `cairn-man`）
+- 外觀：`a wiry medieval miner of sixty-one, square face, short white chin beard, red clay dust in his eyebrows, faded earth-brown coat with doubled leather knees, a coil of knotted measuring rope and a notched wooden ruler, careful humble gaze`
+### 米菈的媽媽 `mira-mother`
+〈七井礦場〉。沒有名字。先生是托本。三十五歲，女，1.62 公尺。
+- 臉與髮：黑髮包在布巾裡，臉瘦，眼睛很亮
+- 衣著：灰藍色羊毛衫，袖子捲到手肘，圍裙口袋裝著三顆洗乾淨的石頭
+- 隨身物：家裡的小秤
+- 姿態與脾氣：說話輕，想很久才說一句；不愛被人幫忙
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a quiet medieval miner's wife of thirty-five, thin face with bright steady eyes, black hair under a plain cloth, grey-blue wool dress with sleeves rolled up, apron with small stones in the pocket, holding a small hand scale`
+### 六口人家的爸爸 `four-family`
+〈七井礦場〉。搬走三袋的人。三十八歲，男，1.78 公尺。
+- 臉與髮：寬臉，鬍渣，眼睛底下黑黑的
+- 衣著：深棕背心，肩膀磨得發白
+- 隨身物：疊好的三個空麥袋
+- 姿態與脾氣：嗓門大，心虛的時候一直摸後腦
+- 地圖：正面立牌一張（先借用 `man`）
+- 外觀：`a broad medieval miner of thirty-eight, stubbled wide face, tired eyes, dark brown vest worn pale at the shoulders, empty folded grain sacks under one arm, rubbing the back of his head uneasily`
+### 伙房的大嬸 `cook`
+〈七井礦場〉。五十歲，女，1.60 公尺。
+- 臉與髮：圓臉，灰髮盤在頭頂
+- 衣著：紅土染過的圍裙
+- 隨身物：大湯勺
+- 姿態與脾氣：一邊罵人一邊多舀一勺給他
+- 地圖：正面立牌一張（先借用 `innkeeper`）
+- 外觀：`a stout cheerful medieval mine cook of fifty, round face, grey bun, clay-stained apron, holding a large ladle`
+### 拉斯 `las`
+〈晚鐘號〉。燈船廚子。從海裡被救上來的人（Q4-3）。六十五歲，男，1.74 公尺。
+- 臉與髮：灰白的短鬍子，右邊眉毛有一道白疤，手很大
+- 衣著：油布圍裙，粗毛線衣，袖口縫了又縫
+- 隨身物：長柄鍋勺；空的錫杯掛在腰上
+- 姿態與脾氣：煮飯的時候很吵，不煮飯的時候一句話也不說
+- 地圖：正面立牌一張（先借用 `man`）
+- 外觀：`a stocky medieval ship's cook of sixty-five, short grey-white beard, a pale scar through the right eyebrow, large hands, oilcloth apron over a mended wool jumper, long-handled ladle, a tin cup hanging at his belt`
+### 尼可 `nico`
+〈晚鐘號〉。打燈的人。二十七歲，男，1.76 公尺（`cast-reuse.md` 寫的 28 歲是五年級）。
+- 臉與髮：瘦長臉，亂亂的淺色短髮，眼睛下面有睡不夠的影子
+- 衣著：深藍毛衣，手指露出來的手套
+- 隨身物：一本打燈的簿子，用線綁著的炭筆
+- 姿態與脾氣：說話前先數一下拍子；很怕漏掉
+- 地圖：正面立牌一張（先借用 `sailor`）
+- 外觀：`a slim young medieval signal keeper of twenty-seven, long face, messy light short hair, tired eyes, dark blue jumper, fingerless gloves, a small logbook with a charcoal stick tied on by string`
+### 老水手 `old-sailor`
+〈晚鐘號〉。大風暴翻船時，最後一個被拉上去的。六十八歲，男，1.68 公尺。
+- 臉與髮：晒得很深的臉，白色絡腮鬍，少一顆門牙
+- 衣著：褪色的帆布外套
+- 隨身物：擦白線的小刷子和白漆罐
+- 姿態與脾氣：愛說故事，說到那條船就去擦線
+- 地圖：正面立牌一張（先借用 `shipwright`）
+- 外觀：`a weathered medieval sailor of sixty-eight, deeply tanned face, white full beard, one missing front tooth, faded canvas coat, a small brush and a pot of white paint`
+### 小水手 `cabin-boy`
+〈晚鐘號〉。不取名字。十二歲，男，1.46 公尺。
+- 臉與髮：短鬈髮，鼻頭脫皮
+- 衣著：過大的水手上衣，腰上綁繩子
+- 隨身物：一隻叫船長的灰貓
+- 姿態與脾氣：什麼都想學，跑來跑去
+- 地圖：正面立牌一張（先借用 `boy`）
+- 外觀：`a lively medieval cabin boy of twelve, short curly hair, peeling sunburnt nose, oversized sailor shirt tied with rope, a grey cat on his shoulder`
+### 紙坊師傅 `mill-master`
+〈羊皮紙坊〉。老先生從白裡叫回來的人。五十六歲，男，1.72 公尺。
+- 臉與髮：長臉，灰髮往後梳，手指被石灰水泡得發白
+- 衣著：乾淨的皮圍裙
+- 隨身物：彎彎的刮刀，用布包著刀口
+- 姿態與脾氣：話不多，做事一步一步；講到老先生就低頭擦東西
+- 地圖：正面立牌一張（先借用 `man`）
+- 外觀：`a precise medieval parchment maker of fifty-six, long face, grey hair combed back, fingers bleached pale by lime, clean leather apron, a curved scraping knife wrapped in cloth`
+### 海瑟 `hather`
+〈羊皮紙坊〉。洗皮的人，住在溪的另一邊。四十三歲，女，1.65 公尺。
+- 臉與髮：紅臉頰，棕髮綁成一束
+- 衣著：長筒防水靴，袖套
+- 隨身物：一支長長的木夾
+- 姿態與脾氣：手停不下來，一邊洗一邊看溪水
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a sturdy medieval hide washer of forty-three, red cheeks, brown hair tied back, tall waterproof boots, oilcloth sleeve covers, long wooden tongs`
+### 埃德 `edd`
+〈舊渡口〉。艾妲的爸爸，四年級不說破。五十七歲，男，1.73 公尺。
+- 臉與髮：晒黑的瘦臉，灰白短髮，額頭有帽子壓出來的印子
+- 衣著：捲起來的褲管，洗到發白的麻布衫
+- 隨身物：兩支磨細的木槳，一枚銅幣
+- 姿態與脾氣：客氣、守時，眼睛一直看著看不見的水面
+- 地圖：正面立牌一張（先借用 `ruben`）
+- 外觀：`a gentle medieval ferryman of fifty-seven, lean sun-browned face, short grey hair with a hat mark on his forehead, rolled-up trousers, washed-out linen shirt, two worn slender oars, a single copper coin in his palm`
+### 牧場的大嬸 `pasture-people`
+〈雲上牧場〉。替七戶人家說話。四十八歲，女，1.61 公尺。
+- 臉與髮：圓臉，頭髮上黏著羊毛
+- 衣著：羊毛背心
+- 隨身物：一桶剛擠的奶
+- 姿態與脾氣：嗓門大，先給吃的再問話
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a warm medieval highland dairywoman of forty-eight, round face, wisps of wool in her hair, thick wool vest, a wooden pail of milk`
+
+### 塔主的路人裝（不可以和現有立繪同一套衣服）
+
+這四位在故事裡先以路人的樣子出現，五年級以後才知道是誰。畫面上印的名字用這裡的稱呼，代號也要分開。
+### 練字的老先生 `old-penman`
+〈羊皮紙坊〉。就是賽勒斯，衣服換了，**不能一看就認得出來**。
+- 樣子：坐著寫字，頭低低的，臉在燈影裡。白髮塞在舊布帽裡；**右手虎口一塊墨，中指歪了一節**，這兩樣一定要看得清楚
+- 衣著：洗舊的灰布衫，袖套，沒有銀邊
+- 隨身物：小刀、鵝毛筆、整疊的紙
+- 地圖：先借用 `elder`
+- 外觀：`an elderly man in plain washed-out grey work clothes and an old cloth cap, bent low over a page beside a small lamp, face mostly in shadow, an ink stain in the crook of his right thumb, right middle finger visibly crooked, a small knife and quill`
+### 路過的女人 `passing-woman`
+〈雲上牧場〉。就是伊蓮，不帶星盤，不穿星圖長袍。
+- 樣子：深色長髮塞進兜帽，臉在帽子的影子裡，眼睛看著天
+- 衣著：沒有花紋的棕色旅行斗篷
+- 隨身物：手臂上掛著一件摺好的雨衣
+- 地圖：先借用 `woman`
+- 外觀：`a tall traveler woman in a plain brown hooded cloak, dark hair tucked away, face half shaded by the hood, eyes on the sky, a neatly folded rain cape over her arm`
+### 補靴子的老兵 `boot-soldier`
+〈舊渡口〉。就是羅德，不穿鎧甲，不披紅披風。
+- 樣子：個子很高，鐵灰短髮，臉上的舊疤朝著暗的那一邊
+- 衣著：舊皮圍裙，磨破的軍靴，鞋底磨出一個圓圈
+- 隨身物：縫靴子的粗針，一只舊木箱
+- 地圖：先借用 `old-courier`
+- 外觀：`a very tall old soldier sitting by a campfire mending a boot, iron-grey cropped hair, cheek turned to the shadow, worn leather apron over plain clothes, thick needle and waxed thread, his own boot sole worn in a round ring, an old wooden box beside him`
+### 門後的女人 `door-voice`
+〈晚鐘號〉。就是瑪芮。**只畫門，不畫人**。
+- 樣子：—
+- 衣著：—
+- 隨身物：關著的木門、門縫底下的光、門口一塊坐得很亮的石頭
+- 地圖：不需要小人
+- 外觀：`a closed weathered wooden door in a small stone signal tower at night, warm light leaking under the door, a worn sitting stone on the threshold, no people`
