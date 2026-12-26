@@ -1,0 +1,16 @@
+/* 路上聽見的話：左上角、任務列下方、小地圖左邊。整塊不接手指，搖桿和按鈕照常（docs/small-map.md「路上的話」） */
+.overheard { position: absolute; z-index: 1; left: 8px; top: calc(var(--top) + 86px); width: min(250px, calc(100% - 124px)); display: grid; gap: 5px; padding: 7px 10px; border-radius: 8px; color: #fff6dc; background: #2a1505c4; pointer-events: none; transition: opacity .6s; animation: overheard-in .6s ease-out both; }
+.overheard.fading { opacity: 0; }
+.overheard p { margin: 0; font: 16px/1.5 var(--kai); animation: overheard-in .6s ease-out both; }
+.overheard b { margin-right: 6px; font: 700 13px/1.5 var(--sans); color: #ffd98a; }
+.phone[data-text=small] .overheard p { font-size: 15px; } .phone[data-text=large] .overheard p { font-size: 18px; }
+/* 矮畫面又用大字，或橫拿：一次只留一句，不蓋到主角 */
+@media (max-height: 640px) { .phone[data-text=large] .overheard p:not(:last-child) { display: none; } }
+@media (max-height: 520px) { .overheard p:not(:last-child) { display: none; } }
+@keyframes overheard-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .overheard, .overheard p { animation: none; transition: none; } }
+/* 橫拿：小地圖在任務列旁邊，左邊可以寬一點，少佔高度 */
+@media (max-height: 520px) and (min-width: 416px) { .overheard { width: min(300px, 38%); } }
+
+.talks details { border-top: 1px dotted rgba(75,52,22,.35); } .talks details summary { padding: .6em 0; } .talks details p { margin: .35em 0; } .talks details b { margin-right: 6px; }
+.talks summary small { margin-right: 8px; color: var(--soft); } .talks details p { padding-left: 1.1em; }

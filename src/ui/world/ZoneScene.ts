@@ -348,6 +348,8 @@ export class ZoneScene extends Phaser.Scene {
     for (const i of this.tinted) i.setTint(tint);
   }
 
+  /** 在房間裡 */
+  get indoors(): boolean { return !!this.d?.room; }
   /** 玩家目前的位置（存檔用）；在室內時記成建築門外 */
   get where(): [number, number] {
     if (this.d.room) { const [c, r] = doorstep(this.d.zone, this.d.room); return [(c + 0.5) * TILE, (r + 0.5) * TILE]; }

@@ -6,7 +6,7 @@ import { BREATH, breathOf, BREATHS, looksFor } from '../engine/breath.ts';
 import type { Foe } from '../content/schema.ts';
 import { reachFrom } from '../engine/reach.ts';
 import { volumeFlag } from '../engine/quest.ts';
-import { defaultSave, SLOTS, SUBJECTS, PACES, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
+import { defaultSave, SLOTS, SUBJECTS, PACES, TALK_MODES, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
 
 const count = z.number().int().nonnegative();
 const worn = z.string().nullable();
@@ -47,6 +47,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     surveyed: z.array(z.string()),
     walked: z.array(point),
     explored: z.record(z.array(point)).default({}), roads: z.record(z.object({ /** 伺服器結算曾經漏記 x */ x: z.number().default(0), off: z.number(), max: z.number(), depths: z.array(z.number().min(0)).length(10) })).default({}), marks: z.record(z.object({ q: count, y: count })).default({}),
+    talks: z.record(z.string()).default({}),
     opened: z.array(z.string()),
     lifted: z.array(z.string()).default([]), tempered: z.record(z.number().int().min(1).max(2)).default({}), losses: z.record(z.object({ times: count, kept: z.number().min(0).max(0.34) })).default({}), ember: z.boolean().default(false), tracked: z.string().nullable().default(null), trials: z.record(z.enum(BREATHS), z.object({ layer: z.number().int().min(0).max(2), won: count, last: z.string() })).default({}), breathed: z.record(z.enum(BREATHS), z.string()).default({}),
   }),
@@ -58,7 +59,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
   daily: z.object({ date: z.string(), careXp: count, careBond: count, workXp: count, found: count, practiced: z.array(z.string()), haggled: z.enum(['won', 'lost']).nullable(), rested: z.boolean().default(false) }),
   settings: z.object({
     autoSkills: z.boolean().default(true),
-    encounters: z.boolean().default(true), text: z.enum(TEXT_SIZES).default('medium'), pace: z.enum(PACES).default('line'),
+    encounters: z.boolean().default(true), text: z.enum(TEXT_SIZES).default('medium'), pace: z.enum(PACES).default('line'), talk: z.enum(TALK_MODES).default('normal'),
     sound: z.boolean(), reducedMotion: z.boolean(), zhuyin: z.boolean(), time: z.enum(['standard', 'relaxed', 'off']),
     // 後來才加的設定：舊存檔沒有時補上預設值，不必升版
     voice: z.boolean().default(true), subtitle: z.enum(['zh', 'both', 'en', 'listen']).default('zh'),
