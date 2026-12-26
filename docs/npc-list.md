@@ -641,7 +641,7 @@
 
 返航的運書船船長，回頭礁兩幕的核心人物。
 
-海民船長。六十歲，男，1.75 公尺。
+海民船長，名字叫哈維（`m5-how-long-dark` 結尾才說出來，地圖與對話仍叫「船長」）。瑪芮造的第八條大船想請他開，他還沒有答應。六十歲，男，1.75 公尺。
 
 - 臉與髮：深膚色，灰白短捲髮，一邊眉毛斷開
 - 衣著：舊航海大衣，銅扣少一顆
@@ -1527,7 +1527,7 @@
 - 衣著：褪成灰藍的厚羊毛船長外衣，袖口補過很多次；深色寬褲、軟底短靴；左耳一個銅環，和芬恩的是一對
 - 隨身物：一支鵝毛筆；一本翻得很厚的航海簿
 - 姿態與脾氣：站得穩，手腳很少動；話極短，看人看很久才開口；不哭也不大笑
-- 關係：兒子芬恩；等了十六個冬天
+- 關係：兒子芬恩；等了十四個冬天
 - 立繪：neutral、gentle
 - 地圖：不上地圖（只在船艙的對話與插圖出現）
 - 外觀：`a lean sea-folk ship captain woman of sixty, dark skin, very short cropped white hair, long thin face with fine wind lines around calm steady eyes, one copper earring in her left ear, faded grey-blue heavy wool captain's coat with much-mended cuffs, dark wide trousers, soft short boots, holding a quill pen, a thick worn logbook under her arm`
@@ -4076,7 +4076,36 @@
 - 姿態與脾氣：愛笑，手停不下來；聽不懂就直接問
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a cheerful medieval village girl of seventeen, squarish round face with a cold-red nose, dark brown loose braid, grey-green long coat, brick-red scarf wrapped three times, mittens on a string around her neck, a cloth bag of small wooden tags in her arms`
-
+### 補網的老婆婆 `net-granny`
+回頭礁主線第四幕，三燈港碼頭最外面那一間的漁婦。八十歲，女，1.46 公尺。
+- 臉與髮：曬得很深的圓臉，全是笑紋；白髮用一條舊魚線綁成小髻
+- 衣著：褪色的深綠粗布衫，外面套一件補過很多次的油布圍裙，赤腳穿木鞋
+- 隨身物：一根骨頭磨的網針；膝蓋上永遠有一張補到一半的網
+- 姿態與脾氣：走路慢，手很快；一面補網一面跟海鳥吵架
+- 關係：希爾薇答應過她「會有妳的位子」
+- 立繪：需要，兩種表情（平常、高興）
+- 地圖：不上地圖（只在對話與插圖出現）
+- 外觀：`a tiny medieval fisher grandmother of eighty, deeply tanned round face full of laugh lines, white hair tied in a small bun with old fishing line, faded dark green rough shirt, much-patched oilcloth apron, bare feet in wooden clogs, bent fingers holding a bone netting needle, a half-mended net across her knees`
+### 伊達奶奶 `granny-ida`
+東橋主線第二幕起。從靠近白邊的村子搬進線裡的老奶奶，找不到自己從前的門。八十一歲，女，1.48 公尺。和三燈港的伊妲 `ida` 是不同的人。
+- 臉與髮：小圓臉，曬成淺褐色，左邊臉的斑比右邊多；銀白髮在腦後挽成扁扁的髻，插一根木筷子
+- 衣著：洗得很薄的灰藍上衣，深褐色圍裙，膝蓋上綁著保暖的羊毛護膝
+- 隨身物：一根彎頭拐杖，一個缺了口的水瓢
+- 姿態與脾氣：站到一個地方會先閉眼睛曬太陽；說話慢，愛逗孩子，不愛人家扶
+- 關係：名單第十一號，旁邊寫著「問過，人不在」；從前的鄰居叫阿春；雷尼現在住她隔壁
+- 立繪：需要，三種表情（平常、高興、難過）
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a small medieval village grandmother of eighty-one, round light-brown face with more age spots on the left cheek, silver hair in a flat bun pinned with a wooden chopstick, thin grey-blue blouse, dark brown apron, woollen knee warmers, crooked walking stick, a chipped wooden water ladle at her belt, eyes closed toward the sun`
+### 雷尼 `renny`
+東橋主線第二幕。跑過白線的男孩。八歲，男，1.26 公尺。
+- 臉與髮：瘦臉，缺一顆門牙，淡褐色直髮剪得很短，後腦勺有一撮翹起來
+- 衣著：藍色粗布衫，跑過白線以後顏色淡了一層；褲子膝蓋補了一塊方布
+- 隨身物：一塊扁石頭；左手手心用炭筆寫著「八」
+- 姿態與脾氣：愛問問題，跑得快，不大怕生
+- 關係：搬家時還是嬰兒，沒有看過舊村子；伊達奶奶的鄰居
+- 立繪：需要，兩種表情（平常、迷糊）
+- 地圖：不上地圖（只在對話與插圖出現）
+- 外觀：`a skinny medieval village boy of eight, missing front tooth, short light-brown hair with a tuft sticking up at the back, faded blue rough shirt, trousers with a square knee patch, holding a flat stone, the number eight written in charcoal on his palm`
 
 ## 四年級主線的新人物（22 人）
 

@@ -268,17 +268,17 @@ describe('smoke：任務指引', () => {
     for (const q of quests) if (q.zone === 'millstone' && q.thread === 'main') delete p.story[q.questId];
     expect(partsDone(route(3), quests, p, 3)).toEqual([]);
   });
-  test('五年級的夏天：回頭礁兩幕，再往東橋走三幕，才是第三部結尾', () => {
+  test('五年級的夏天：回頭礁走完，再往東橋走，才是第三部結尾', () => {
     const p = structuredClone(defaultSave().progress), done = (id: string) => { p.story[id] = { beat: 9, at: null, ending: 'x', turns: [] }; };
     for (const z of route(5).filter((x) => x.term !== 'summer')) { done(z.story); for (const q of quests.filter((x) => x.zone === z.id && x.thread === 'main')) done(q.questId); }
     p.flags.push('part-one-read-5', 'part-two-read-5');
-    const summer: string[] = [];
-    for (let i = 0; i < 5; i++) {
+    const summer: string[] = [], acts = (zone: string) => 1 + quests.filter((q) => q.zone === zone && q.thread === 'main').length, reef = acts('turnback-reef'), bridge = acts('east-bridge');
+    for (let i = 0; i < reef + bridge; i++) {
       expect(partsDone(route(5), quests, p, 5)).toHaveLength(2);
       const z = nextStop(route(5), quests, p, 5)!; summer.push(z.id);
       done(p.story[z.story]?.ending ? actOf(quests, z.id, p)!.questId : z.story);
     }
-    expect(summer[0]).toBe('turnback-reef'); expect(summer[1]).toBe('turnback-reef'); expect(new Set(summer.slice(2)).size).toBe(1);
+    expect(summer).toEqual([...Array<string>(reef).fill('turnback-reef'), ...Array<string>(bridge).fill('east-bridge')]);
     expect(partsDone(route(5), quests, p, 5).map((x) => x.id)).toEqual(['one', 'two', 'three']);
   });
   test('後來補寫的幕：走過後面的舊存檔可以補看，不擋路、不叫人回頭；燈也不會熄', () => {
