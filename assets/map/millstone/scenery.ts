@@ -1,3 +1,5 @@
+import { workshops } from '../craft049/workshop.ts';
+import { afterKeys } from '../after049/plan.ts';
 import store from '../semester/relay-house.webp';
 import mine from '../../ref/expedition/mine.webp';
 import bookTower from '../../ref/expedition/tower-book.webp';
@@ -206,7 +208,10 @@ export function sceneryKeys(id: string): string[] {
   const keys = t ? [...new Set([...Object.values(t.houses), ...t.trees, ...t.edges, ...(t.ledges ?? []), ...(t.extras ?? []), ...(t.rock ? [t.rock] : [])])].map(k => 'town-' + k) : [];
   if (pieces[id]) keys.push(atlas);
   if (layout[id]) keys.push(sheet);
+  const workshop = workshops[id];
+  if (workshop) keys.push(workshop.key);
   if (vistas[id]) keys.push('town-sky-' + id);
+  keys.push(...afterKeys(id));
   return id === 'sealed-library' ? [...keys, ...standKeys] : keys;
 }
 const points: Partial<Record<Art, Partial<Sheet>>> = {
@@ -231,5 +236,6 @@ export const scenerySheets: Record<string, Sheet> = Object.fromEntries(
 );
 scenerySheets[atlas] = { url: vergeAtlas };
 scenerySheets[sheet] = { url: trades };
+for (const { key, url } of Object.values(workshops)) scenerySheets[key] = { url };
 Object.assign(scenerySheets, cityClues);
 for (const [id, [url]] of Object.entries(vistas)) scenerySheets['town-sky-' + id] = { url };

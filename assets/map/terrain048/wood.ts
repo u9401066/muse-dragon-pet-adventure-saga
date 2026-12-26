@@ -148,9 +148,9 @@ export function interior(g:Paint,zone:Zone,wood:Tile,stone:Tile) {
 }
 
 /** 斜射天光沿窗框分格。只落在地板，避開內凹的牆面。 */
-export function daylight(g:Paint, full:Path2D, cx:number, wall:number, cold:boolean) {
+export function daylight(g:Paint, full:Path2D, cx:number, wall:number, cold:boolean, lean=.31) {
   g.save();g.clip(full);g.translate(cx,wall);
-  g.transform(1,0,.31,1,0,0);
+  g.transform(1,0,lean,1,0,0);
   const sun=g.createLinearGradient(0,0,0,109);
   sun.addColorStop(0,'#fff5cf00');sun.addColorStop(.23,cold?'#e3f0ff6a':'#ffe6a861');
   sun.addColorStop(.76,cold?'#e3f0ff38':'#ffeeb944');sun.addColorStop(1,'#ffedbb00');

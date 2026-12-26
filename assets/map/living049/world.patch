@@ -1,3 +1,102 @@
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 2e728a38..73857606 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -1,3 +1,6 @@
++import { StreetLight } from '../../../assets/map/living049/light.ts';
++import { dressWorkshop } from '../../../assets/map/craft049/workshop.ts';
++import { dressAfter } from '../../../assets/map/after049/scene.ts';
+ import { neighbourScale } from '../../../assets/map/town048/people.ts';
+ import { contact } from '../../../assets/map/town048/contact.ts';
+ import { besideChest, cornerStep } from '../../../assets/maps/turns/step.ts';
+@@ -82,9 +85,11 @@ export class ZoneScene extends Phaser.Scene {
+   private air!: Air;
+   private street = new StreetSet();
+   private clearTraces: (() => void) | undefined;
++  private clearAfter: (() => void) | undefined;
+   private clearAir: (() => void) | undefined;
+   private lighting = '';
+   private daylight: Outdoors | null = null;
++  private localLight?: StreetLight;
+   private motion: StreetMotion | null = null;
+   private sunShadows: Shadows | null = null;
+   private blank: Blank | null = null;
+@@ -153,6 +158,8 @@ export class ZoneScene extends Phaser.Scene {
+     this.street = new StreetSet();
+     if (room) for (const o of map.objects) { this.place(o, lights); this.lay(o); }
+     else this.streetObjects(lights);
++    if (room) dressWorkshop(this, map, data.zone.id, room);
++    if (room) this.clearAfter = dressAfter(this, map, room, data.completed, this.tinted);
+
+     const at = safePosition(map, data.at);
+     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
+@@ -169,6 +176,7 @@ export class ZoneScene extends Phaser.Scene {
+       for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.sunShadows.track(body, 'team');
+     }
+     if (room) this.party.ringStrength = .40;
++    this.localLight = new StreetLight(this, map, !!room, data.still, [this.party.hero, this.party.guide, this.party.dragon], lights);
+     this.party.look(room ? -1 : 1);
+     this.party.dragon.setVisible(!data.alone && !attire.resting); this.party.together = !data.alone; this.party.apart = map.objects.some((o) => o.name === '希爾薇'); this.party.guide.setVisible(!data.alone && !attire.away && !this.party.apart);
+     if (room) this.dusk(room, W, H, lights);
+@@ -199,7 +207,7 @@ export class ZoneScene extends Phaser.Scene {
+       this.stopWalk();
+       this.wanted = wanted;
+       this.ready = false;
+-      this.clearTraces = this.clearAir = undefined;
++      this.clearAfter = this.clearTraces = this.clearAir = undefined;
+       this.street = new StreetSet();
+       this.scale.off('resize', resize);
+       // 進出房間時留著已經畫好的圖；真的離開這個地區才全部清掉
+@@ -383,6 +391,7 @@ export class ZoneScene extends Phaser.Scene {
+   private tone(k: number): void {
+     const c = Phaser.Display.Color.Interpolate.ColorWithColor(COOL, WARM, 100, k * 100), tint = Phaser.Display.Color.GetColor(c.r, c.g, c.b);
+     for (const i of this.tinted) i.setTint(tint);
++    this.localLight?.tone(tint);
+   }
+
+   /** 在房間裡 */
+@@ -460,6 +469,7 @@ export class ZoneScene extends Phaser.Scene {
+   }
+
+   private streetObjects(lights: Lights) {
++    this.clearAfter?.();
+     this.street.sync(this, this.map.objects, this.d.completed ?? [], this.d.fresh ?? [], lights,
+       (o, own) => { this.place(o, own); this.lay(o); },
+       id => { this.glints.delete(id); this.chests.delete(id); });
+@@ -469,6 +479,7 @@ export class ZoneScene extends Phaser.Scene {
+     this.covers = this.covers.filter(c => c.img.active);
+     this.sight = this.sight.filter(img => img.active);
+     this.tinted = this.tinted.filter(img => img.active);
++    this.clearAfter = dressAfter(this, this.map, null, this.d.completed, this.tinted);
+     this.clearTraces?.();
+     this.clearTraces = mountTraces(this, this.map);
+   }
+@@ -508,6 +519,7 @@ export class ZoneScene extends Phaser.Scene {
+     for (const id of calmed) this.calm(id);
+     this.streetAir(lights, zone.rows[0]!.length * TILE, zone.rows.length * TILE);
+     this.daylight?.relight(lights);
++    this.localLight?.relight(lights);
+     this.tone(this.d.restored ? 1 : 0);
+     this.point(this.pins);
+     this.smell(this.party.x, this.party.y);
+@@ -539,6 +551,7 @@ export class ZoneScene extends Phaser.Scene {
+     this.lamp.setTexture(lit.key);
+     if (!lit.spots.fire) return;
+     const [dx, up, radius] = lit.spots.fire;
++    this.localLight?.ignite(this.lamp.x + dx, this.lamp.y - up, radius);
+     this.daylight?.lamp(this.lamp.x + dx, this.lamp.y - up, radius * .54);
+   }
+
+@@ -723,6 +736,7 @@ export class ZoneScene extends Phaser.Scene {
+       if (now !== goal) c.img.setAlpha(this.d.still || Math.abs(goal - now) < 0.02 ? goal : now + (goal - now) * Math.min(1, dt * 0.009));
+     }
+     this.air.update(time, dt, this.daylight?.update(delta, party, held));
++    this.localLight?.update(dt, held);
+     this.motion?.update(time, dt, p.x, p.y, this.d.restored);
+     if (this.busy) return;
+     if (this.owed) { const now = this.owed; this.owed = null; return this.refresh(now); }
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index 80661939..48e2b409 100644
 --- a/src/ui/world/country.ts
 +++ b/src/ui/world/country.ts
 @@ -1,3 +1,4 @@
@@ -5,7 +104,7 @@
  import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
  import { PlantLayout } from '../../../assets/maps/turns/planting.ts';
  import { lowPlant, obscures, storySite } from '../../../assets/maps/turns/roadside.ts';
-@@ -37,6 +38,16 @@
+@@ -37,6 +38,16 @@ export interface Mark { id: string; at: readonly [number, number]; sprite?: stri
  interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌：幾公尺高，null 是裱在木牌上。前面的樹要讓開 */ tall?: number | null }
  interface Landmark { parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number }
 
@@ -22,7 +121,7 @@
  let held: Art | null = null;
  /** 地面、樹石與橋：第一次走進王國時載入，之後一直留著 */
  export async function landArt(): Promise<Art> {
-@@ -199,6 +210,8 @@
+@@ -199,6 +210,8 @@ export class Country {
        const d = Math.hypot(f.gate.at.x - x, f.gate.at.y - y);
        if (d < dist) { gate = f.gate; dist = d; source = sizes[f.key]?.[0] ?? Infinity; }
      }
@@ -31,7 +130,7 @@
      const frame = framing(x, y, w, h, gate);
      // 近看時避免低解析度入口放大過頭。離開外圈平順恢復，不改建物尺寸。
      if (gate && frame.zoom * gate.width > source) {
-@@ -291,9 +304,13 @@
+@@ -291,9 +304,13 @@ export class Country {
      const { scene } = this, id = f.key.startsWith('relief-') ? f.key : `land-${f.key}`;
      this.pending.add(f);
      const loading = !scene.textures.exists(id);
@@ -46,7 +145,7 @@
          if (this.gone || !this.wanted.has(f)) return;
          if (!scene.textures.exists(id)) {
            if (f.tall === null) scene.textures.addCanvas(id, boardOf(img));
-@@ -309,7 +326,7 @@
+@@ -309,7 +326,7 @@ export class Country {
        // 有地基的建築已把接地陰影畫進地面，避免再疊一層放大的腳影。
        const grounded = f.gate && this.ground.entries.some((e) => e.base?.x === f.x && e.base.y === f.y);
        const view = scene.cameras.main.worldView;
@@ -55,7 +154,7 @@
          f.x + img.displayWidth / 2 + 40 >= view.x && f.x - img.displayWidth / 2 - 40 <= view.right &&
          f.y + 64 >= view.y && f.y - img.displayHeight - 64 <= view.bottom;
        const item: Landmark = { img, parts, rise: late ? 0 : 1 };
-@@ -339,7 +356,8 @@
+@@ -339,7 +356,8 @@ export class Country {
          const pos = caption(view, f.x, name.displayWidth / 2 + 10, img.displayWidth);
          name.x = pos.x; name.setAlpha(pos.alpha * img.alpha);
        } else name.setAlpha(img.alpha);
@@ -65,27 +164,18 @@
        name.y = !covers(party, name, home, name.y === home ? 0 : 6) ? home : f.gate ? home - 96 : f.y - img.displayHeight - name.displayHeight;
      }
      for (const trees of this.groves.values()) for (const g of trees) {
---- a/src/ui/world/index.ts
-+++ b/src/ui/world/index.ts
-@@ -1,3 +1,4 @@
-+import { cityGate } from './country.ts';
- import { compact, ImageQueue, TownSheets } from '../../../assets/map/town048/stream.ts';
- import { forgetBounds } from './gait.ts';
- /** 遊戲世界的外殼：啟動 Phaser、處理解析度、切換三個場景 */
-@@ -97,7 +98,7 @@
-     this.game.scene.start(key, { ...data, dpr: this.dpr, still: this.still });
-   }
-   kingdom(data: Rest<KingdomInit>): void { this.only('kingdom', data); }
--  zone(data: Rest<ZoneInit>): void { this.only('zone', data); }
-+  zone(data: Rest<ZoneInit>): void { cityGate(!!data.zone.home && !data.alone); this.only('zone', data); }
-   /** 走長路時地圖收起來；長路有自己的畫布（src/ui/road/） */
-   rest(): void { this.battleImages.cancel(); this.place = null; this.towns.plan([]); this.releasePrevious(); for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); }
-   /** 戰鬥時地圖只是睡著，結束後回到原地 */
+diff --git a/src/ui/world/ground.ts b/src/ui/world/ground.ts
+index b4464560..2afa9958 100644
 --- a/src/ui/world/ground.ts
 +++ b/src/ui/world/ground.ts
-@@ -4,7 +4,9 @@
+@@ -1,10 +1,13 @@
++import { windowWall } from '../../../assets/map/living049/light.ts';
+ /** 地面：草地、泥路、卵石、石板、水岸與室內地板。先畫可拼接的材質，再依格子剪出自然的邊緣，一層層疊上去 */
+ import type { Zone } from '../../content/schema.ts';
+ import { cover, surface, texture, vergeLight } from '../../../assets/map/terrain048/terrain.ts';
  import { coping, recess, threshold, wallShade } from '../../../assets/map/terrain048/interior.ts';
- import { daylight, deck, interior } from '../../../assets/map/terrain048/wood.ts';
+-import { daylight, deck, interior } from '../../../assets/map/terrain048/wood.ts';
++import { deck, interior } from '../../../assets/map/terrain048/wood.ts';
  import { TILE, tileAt } from '../../engine/map.ts';
 -import { canvas, Ink, INK, type Pt } from './ink.ts';
 +import { canvas, Ink, INK } from './ink.ts';
@@ -94,7 +184,7 @@
 
  const T = TILE;
  export type Material = 'snow' | 'grass' | 'dirt' | 'cobble' | 'flag' | 'water' | 'plank';
-@@ -55,30 +57,7 @@
+@@ -55,30 +58,7 @@ export const drawMaterial = (kind: Material) => canvas(128, 128, 2, (ink) => {
 
  type Has = (c: number, r: number) => boolean;
  const tuft = (ink: Ink, x: number, y: number, s = 1) => { for (let i = -2; i <= 2; i++) ink.line([[x + i * 1.7 * s, y], [x + i * 3.1 * s, y - (8 - Math.abs(i) * 1.6) * s]], 1.3, i % 2 ? '#56652c' : '#7b8a41', 0.95, 0.2); };
@@ -126,7 +216,7 @@
 
  /** 戶外地面。rows 可以多畫幾列，讓道路與樹林延伸到操作鈕底下 */
  export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles): HTMLCanvasElement {
-@@ -102,12 +81,12 @@
+@@ -102,12 +82,12 @@ export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles
        }
      }
      if (kinds.has('dirt') || kinds.has('cobble')) {
@@ -142,7 +232,7 @@
      // 水岸：北岸看得到土壁；河邊有蘆葦與睡蓮，海面只有細浪，崖外是一團團雲霧
      each(is('water'), (x, y, c, r) => {
        const wet = is('water');
-@@ -119,24 +98,25 @@
+@@ -119,24 +99,25 @@ export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles
        if (bank !== null && ink.rnd() < 0.5) { const a = x + ink.rnd(6, T - 6); for (let i = 0; i < 5; i++) { const b = a + i * 3 - 6, tall = ink.rnd(12, 21); ink.line([[b, bank], [b + ink.rnd(-3, 3), bank - tall]], 1.5, '#5f6d33', 1, 0.3); if (i % 2) ink.line([[b, bank - tall + 1], [b, bank - tall + 7]], 3, '#7a4f2a', 1, 0); } }
        else if (ink.rnd() < 0.2) for (let i = 0; i < 3; i++) { const a = x + ink.rnd(8, T - 8), b = y + ink.rnd(14, T - 10); g.fillStyle = '#7f9651'; g.strokeStyle = INK; g.lineWidth = 0.9; g.beginPath(); g.ellipse(a, b, 5.5, 3.2, 0, 0.35, 6); g.lineTo(a, b); g.closePath(); g.fill(); g.stroke(); }
      });
@@ -176,3 +266,49 @@
    }, 11);
  }
 
+@@ -148,9 +129,8 @@ export function drawRoom(zone: Zone, scale: number, tiles: Tiles): HTMLCanvasEle
+     const g = ink.g, wood = tiles('plank'), stone = tiles('flag');
+     g.fillStyle = '#17110c'; g.fillRect(0, 0, W, H);
+     const floorShape=interior(g,zone,wood,stone);
+-    let l = cols, right = 0, top = rows;
+-    for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (floor(c, r) && at(c, r) !== 'D') { l = Math.min(l, c); right = Math.max(right, c + 1); top = Math.min(top, r); }
+-    const x0 = l * T, x1 = right * T, y1 = top * T, y0 = y1 - 92, dug = zone.rows.every((row) => !row.includes('_'));
++    const {l,right,top,dug,windows} = windowWall(zone);
++    const x0 = l * T, x1 = right * T, y1 = top * T, y0 = y1 - 92;
+     // 後牆：下半石砌，上半灰泥與木樑；地窖整面都是石頭
+     g.fillStyle = dug ? '#7d7565' : '#cdb88c'; g.fillRect(x0, y0, x1 - x0, 92);
+     g.save(); g.beginPath(); g.rect(x0, y0, x1 - x0, 92); g.clip(); for (let i = 0; i < 26; i++) ink.blot(ink.rnd(x0, x1), ink.rnd(y0, y1), ink.rnd(14, 34), i % 2 ? '#6d5a3a' : '#efe0b8', 0.12); g.restore();
+@@ -176,14 +156,7 @@ export function drawRoom(zone: Zone, scale: number, tiles: Tiles): HTMLCanvasEle
+       for (let c = l; c <= right; c += 2) beam(Math.min(c * T, x1 - 8) - (c === l ? 0 : 4), y0, 8, 58);
+       beam(x0, course - 6, x1 - x0, 7);
+       // 拱窗：外面的天光。前面擺著高家具的位置不開窗
+-      const tall = zone.objects.filter((o) => o.at[1] === top), free = (x: number) => !tall.some((o) => x > o.at[0] * T - 26 && x < (o.at[0] + (o.size?.[0] ?? 1)) * T + 26);
+-      for (let c = l + 1, last = -9; c < right; c++) {
+-        const cx = c * T;
+-        if ((c - l) % 2 === 0 || c - last < 3 || !free(cx)) continue;
+-        last = c;
+-        recess(g,zone,oak,cx,course-12);
+-        daylight(g,floorShape,cx,y1,zone.ground==='snow');
+-      }
++      for (const cx of windows) recess(g,zone,oak,cx,course-12);
+     }
+     beam(x0 - 6, y0 - 6, x1 - x0 + 12, 9);
+     // 牆腳與兩側的陰影，讓房間有深度
+diff --git a/src/ui/world/index.ts b/src/ui/world/index.ts
+index 3c01cf9f..90c0388c 100644
+--- a/src/ui/world/index.ts
++++ b/src/ui/world/index.ts
+@@ -1,3 +1,4 @@
++import { cityGate } from './country.ts';
+ import { compact, ImageQueue, TownSheets } from '../../../assets/map/town048/stream.ts';
+ import { forgetBounds } from './gait.ts';
+ /** 遊戲世界的外殼：啟動 Phaser、處理解析度、切換三個場景 */
+@@ -97,7 +98,7 @@ export class World {
+     this.game.scene.start(key, { ...data, dpr: this.dpr, still: this.still });
+   }
+   kingdom(data: Rest<KingdomInit>): void { this.only('kingdom', data); }
+-  zone(data: Rest<ZoneInit>): void { this.only('zone', data); }
++  zone(data: Rest<ZoneInit>): void { cityGate(!!data.zone.home && !data.alone); this.only('zone', data); }
+   /** 走長路時地圖收起來；長路有自己的畫布（src/ui/road/） */
+   rest(): void { this.battleImages.cancel(); this.place = null; this.towns.plan([]); this.releasePrevious(); for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); }
+   /** 戰鬥時地圖只是睡著，結束後回到原地 */
