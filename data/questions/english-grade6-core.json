@@ -1,0 +1,2442 @@
+{
+  "subject": "english",
+  "grade": 6,
+  "questions": [
+    {
+      "id": "english-g6-core-001",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "My sister ___ a letter to Grandma last night.",
+      "choices": [
+        "wrote",
+        "writes",
+        "write",
+        "is writing"
+      ],
+      "answer": 0,
+      "explanation": "last night（昨晚）是過去的時間，write 的過去式是 wrote。write 是不規則動詞，不能加 -ed。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-002",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "We ___ to the night market every Friday.",
+      "choices": [
+        "goes",
+        "go",
+        "going",
+        "to go"
+      ],
+      "answer": 1,
+      "explanation": "every Friday 是固定的習慣，用現在簡單式；主詞 We 是複數，動詞不加 s 或 es。going 前面要有 be 動詞。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-003",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Look! Dad ___ the car.",
+      "choices": [
+        "washing",
+        "are washing",
+        "is washing",
+        "wash"
+      ],
+      "answer": 2,
+      "explanation": "Look! 表示事情正在發生，用 is ＋ washing。只寫 washing 少了 be 動詞；Dad 是一個人，不能用 are。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-004",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "They ___ tired after the race yesterday.",
+      "choices": [
+        "was",
+        "are",
+        "did",
+        "were"
+      ],
+      "answer": 3,
+      "explanation": "yesterday 是過去，主詞 They 用 were。was 配 I、he、she、it；tired 是形容詞，前面要用 be 動詞，不用 did。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-005",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "What ___ you do last weekend?",
+      "choices": [
+        "do",
+        "were",
+        "did",
+        "are"
+      ],
+      "answer": 2,
+      "explanation": "last weekend 是過去，問「做了什麼」用 did。句子後面的 do 才是「做」，所以前面不用 were。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-006",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Amin ___ eats fish. He doesn't like the smell.",
+      "choices": [
+        "always",
+        "usually",
+        "often",
+        "never"
+      ],
+      "answer": 3,
+      "explanation": "後一句說他不喜歡魚的味道，所以是 never（從不）。always、usually、often 都表示常常吃，前後會說不通。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g6-core-007",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "My bag is heavy, but yours is ___.",
+      "choices": [
+        "heavyer",
+        "heavier",
+        "more heavier",
+        "heavy than"
+      ],
+      "answer": 1,
+      "explanation": "heavy 的比較級要把 y 改成 i 再加 er。-er 和 more 只能用一個，more heavier 是重複了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-008",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "The library is between the bank ___ the post office.",
+      "choices": [
+        "and",
+        "or",
+        "to",
+        "with"
+      ],
+      "answer": 0,
+      "explanation": "「在 A 和 B 中間」是 between A and B，兩個字要一起記。between 後面不用 to 或 with。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g6-core-009",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "There ___ many people in the park last Sunday.",
+      "choices": [
+        "was",
+        "are",
+        "were",
+        "is"
+      ],
+      "answer": 2,
+      "explanation": "last Sunday 是過去，many people 是複數，所以用 were。people 沒有 s，但本身就是「很多人」。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-010",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Ben is good ___ drawing. His pictures are on the wall.",
+      "choices": [
+        "at",
+        "in",
+        "on",
+        "to"
+      ],
+      "answer": 0,
+      "explanation": "「擅長做某件事」是 be good at。中文沒有這個字，所以要把 good at 連在一起記。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-011",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "I am going to ___ my uncle tomorrow.",
+      "choices": [
+        "visited",
+        "visiting",
+        "visits",
+        "visit"
+      ],
+      "answer": 3,
+      "explanation": "be going to 說的是接下來要做的事，to 後面接動詞原形 visit。看到前面有 going，不用再加 -ing。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-012",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: Whose jacket is this?\nB: It's ___.",
+      "choices": [
+        "my",
+        "mine",
+        "me",
+        "I"
+      ],
+      "answer": 1,
+      "explanation": "「我的（東西）」是 mine，等於 my jacket。my 後面一定要接名詞，不能單獨放在句尾。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g6-core-013",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "She ___ lunch now. Please call her later.",
+      "choices": [
+        "are having",
+        "having",
+        "have",
+        "is having"
+      ],
+      "answer": 3,
+      "explanation": "now 表示正在吃午餐，用 is having。She 是一個人，所以不用 are；只寫 having 會少了 be 動詞。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-014",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: Did you see the movie?\nB: No, I ___.",
+      "choices": [
+        "didn't",
+        "don't",
+        "wasn't",
+        "am not"
+      ],
+      "answer": 0,
+      "explanation": "用 Did 問，就用 did 答，沒有是 didn't。don't 要回答 Do 開頭的問句，wasn't 要回答 Were 開頭的問句。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-015",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "When I ___ home yesterday, it was already dark.",
+      "choices": [
+        "get",
+        "gets",
+        "got",
+        "getting"
+      ],
+      "answer": 2,
+      "explanation": "後面有 yesterday 和 was，整句說的都是過去，get 要用過去式 got。when 帶出的那一半也要一起改成過去。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-016",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Kai ___ his homework first, and then he watched TV.",
+      "choices": [
+        "finishes",
+        "finished",
+        "finish",
+        "is finishing"
+      ],
+      "answer": 1,
+      "explanation": "後半句的 watched 是過去式，前面先發生的事也要用過去式 finished，時間才一致。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-017",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "哪一個 -ing 的拼法是對的？",
+      "choices": [
+        "writting",
+        "runing",
+        "swimming",
+        "danceing"
+      ],
+      "answer": 2,
+      "explanation": "swim 要重複 m 再加 -ing。write 去掉 e 變成 writing，run 重複 n 變成 running，dance 去掉 e 變成 dancing。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g6-core-018",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "It's 38 degrees! This is the ___ day of the year.（degree：度）",
+      "choices": [
+        "hotter",
+        "hot",
+        "most hot",
+        "hottest"
+      ],
+      "answer": 3,
+      "explanation": "the 加上 of the year，是「一年之中最熱的」，用最高級 hottest。hotter 是兩個相比時用的；hot 這種短字不加 most。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-019",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: How did you go to Hualien?\nB: ___",
+      "choices": [
+        "I took the train.",
+        "I take the train.",
+        "I'm taking the train.",
+        "I go by train."
+      ],
+      "answer": 0,
+      "explanation": "問句用 did，問的是過去，回答也要用過去式 took。I go by train 說的是平常的習慣，時間對不上。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-020",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Linh ___ swim when she was five, but now she swims very well.",
+      "choices": [
+        "can't",
+        "couldn't",
+        "isn't",
+        "wasn't"
+      ],
+      "answer": 1,
+      "explanation": "五歲是過去的事，「不會」用 couldn't。can't 說的是現在；wasn't 後面不能直接接 swim。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-021",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "I ___ my key this morning, so I can't open the door now.",
+      "choices": [
+        "lose",
+        "am losing",
+        "am going to lose",
+        "lost"
+      ],
+      "answer": 3,
+      "explanation": "鑰匙是今天早上弄丟的，已經發生了，用過去式 lost。句尾的 now 說的是「打不開門」，不是弄丟的時間。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-022",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "哪一個動詞的過去式寫對了？",
+      "choices": [
+        "study → studied",
+        "stop → stoped",
+        "carry → carryed",
+        "come → comed"
+      ],
+      "answer": 0,
+      "explanation": "study 的 y 前面是子音，要改成 i 再加 ed。stop 是 stopped，carry 是 carried，come 是不規則的 came。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ab-III-5"
+      ]
+    },
+    {
+      "id": "english-g6-core-023",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "For me, math is ___ than art.",
+      "choices": [
+        "difficulter",
+        "more difficult",
+        "most difficult",
+        "very difficult"
+      ],
+      "answer": 1,
+      "explanation": "than 表示兩個相比，要用比較級。difficult 音節比較多，前面加 more，不加 -er；most 是「最」，後面不能接 than。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-024",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "My brother runs very ___. Nobody in his class can catch him.",
+      "choices": [
+        "fastly",
+        "faster",
+        "fast",
+        "fastest"
+      ],
+      "answer": 2,
+      "explanation": "fast 可以當形容詞，也可以直接說「跑得快」，沒有 fastly 這個字。前面有 very，就不能再用 faster 或 fastest。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g6-core-025",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "There isn't ___ water in my bottle. I'm so thirsty!",
+      "choices": [
+        "any",
+        "some",
+        "many",
+        "a"
+      ],
+      "answer": 0,
+      "explanation": "「一點水也沒有」用 not … any。some 多半用在肯定句；water 不能一個一個數，不能用 many 或 a。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-026",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "My parents gave ___ a new bike, so I was very happy.",
+      "choices": [
+        "I",
+        "my",
+        "me",
+        "mine"
+      ],
+      "answer": 2,
+      "explanation": "「給我」的「我」在動詞後面，要用 me。I 只能當主詞；my 後面要直接接東西，不能接 a new bike。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-4"
+      ]
+    },
+    {
+      "id": "english-g6-core-027",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "It rained all day, ___ we stayed at home and played cards.",
+      "choices": [
+        "but",
+        "so",
+        "because",
+        "or"
+      ],
+      "answer": 1,
+      "explanation": "下雨是原因，待在家是結果，結果前面用 so。because 要放在原因前面，填進去就變成「因為我們待在家，所以下雨」。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-028",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "My mom gets up ___. She makes breakfast at five thirty every day.",
+      "choices": [
+        "late",
+        "never",
+        "yesterday",
+        "early"
+      ],
+      "answer": 3,
+      "explanation": "每天五點半做早餐，表示起得早，early。never 要放在動詞前面；yesterday 是過去，不能配 gets up。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-029",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "看圖上的時間表。It's 9:20 on Saturday. What is Kai doing?",
+      "choices": [
+        "He's washing the dog.",
+        "He washed the dog.",
+        "He's having breakfast.",
+        "He's playing basketball."
+      ],
+      "answer": 0,
+      "explanation": "9:20 在九點和十點半之間，他正在幫狗洗澡，用 is washing。washed 是已經洗完了，和「正在」不同。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><text x=\"170\" y=\"19\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">KAI'S SATURDAY</text><rect x=\"4\" y=\"26\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"49.4\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Time</text><text x=\"215.4\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Kai</text><line x1=\"4\" y1=\"58\" x2=\"336\" y2=\"58\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.4\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">8:00</text><text x=\"215.4\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">have breakfast</text><line x1=\"4\" y1=\"90\" x2=\"336\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.4\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">9:00</text><text x=\"215.4\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">wash the dog</text><line x1=\"4\" y1=\"122\" x2=\"336\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.4\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">10:30</text><text x=\"215.4\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">play basketball</text><line x1=\"4\" y1=\"154\" x2=\"336\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.4\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">12:00</text><text x=\"215.4\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">have lunch</text><line x1=\"94.8\" y1=\"26\" x2=\"94.8\" y2=\"186\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"26\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "english-g6-hard-001",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "小安的日記有一個字錯了，要怎麼改？\nYesterday I went to the beach with my cousin. We swim and ate ice cream.",
+      "choices": [
+        "went 改成 go",
+        "ate 改成 eat",
+        "swim 改成 swam",
+        "my 改成 me"
+      ],
+      "answer": 2,
+      "explanation": "日記寫昨天的事，went 和 ate 都是過去式，只有 swim 忘了改，要用 swam。同一段過去的事，每個動詞都要檢查。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-hard-002",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Last Sunday, we ___ to the zoo. My brother ___ a baby monkey, and he ___ it a name.",
+      "choices": [
+        "went, sees, gave",
+        "went, saw, gave",
+        "go, saw, gives",
+        "went, saw, gives"
+      ],
+      "answer": 1,
+      "explanation": "三件事都發生在上星期日，go、see、give 都要用過去式 went、saw、gave。只改第一個動詞是最常見的錯。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-hard-003",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "圖是四個人的身高。Which sentence is true?",
+      "choices": [
+        "Ken is taller than Dan, but Mei is shorter.",
+        "Mei is taller than Ken, but Dan is shorter.",
+        "Dan is taller than Lulu, but Mei is shorter.",
+        "Lulu is taller than Dan, but Mei is shorter."
+      ],
+      "answer": 3,
+      "explanation": "Lulu 155 比 Dan 150 高，Mei 145 比 Dan 矮，兩半都對。Ken 和 Dan 一樣是 150，不能說誰比較高。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"73.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Name</text><text x=\"239.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Height</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"73.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Ken</text><text x=\"239.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">150 cm</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"73.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Mei</text><text x=\"239.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">145 cm</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"73.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Lulu</text><text x=\"239.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">155 cm</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"73.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Dan</text><text x=\"239.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">150 cm</text><line x1=\"142.5\" y1=\"4\" x2=\"142.5\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "english-g6-hard-004",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "圖是 Amin 一星期做每件事的天數。Which sentence is right?",
+      "choices": [
+        "He always jogs, but he never cooks.",
+        "He never jogs, but he often cooks.",
+        "He often jogs, but he never cooks.",
+        "He always reads, and he often cooks."
+      ],
+      "answer": 2,
+      "explanation": "跑步五天是 often（常常），不到每天，不能說 always；煮飯零天是 never（從不）。reads 雖然是 always，後半句說常煮飯就錯了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"53\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\"></text><text x=\"219\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">days a week</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">read</text><text x=\"219\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">7</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">jog</text><text x=\"219\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"53\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">cook</text><text x=\"219\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0</text><line x1=\"102\" y1=\"4\" x2=\"102\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "english-g6-hard-005",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Dan: I'll call you after dinner.\nIt's 6:30 now, and Dan is still eating. Which is true?",
+      "choices": [
+        "Dan called you before dinner.",
+        "Dan is calling you right now.",
+        "Dan forgot to call you today.",
+        "Dan is going to call you later."
+      ],
+      "answer": 3,
+      "explanation": "他說吃完晚餐才打，現在還在吃，所以電話是「等一下」才會打。還沒到約好的時間，不能說他忘記了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-006",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "A: ___\nB: I was in the shower. I didn't hear the phone.",
+      "choices": [
+        "Where are you at eight every night?",
+        "Where were you at eight last night?",
+        "What are you doing in the shower now?",
+        "Where are you going at eight tonight?"
+      ],
+      "answer": 1,
+      "explanation": "回答用 was 和 didn't，說的是過去的事，所以問 Where were you…last night。其他三句問的是習慣、現在和接下來的事，時間都對不上。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-hard-007",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "The train is faster than the bus. The plane is faster than the train. The bike is slower than the bus.\n從「最慢」排到「最快」，哪一個對？",
+      "choices": [
+        "bike, bus, train, plane",
+        "bus, bike, train, plane",
+        "plane, train, bus, bike",
+        "bike, train, bus, plane"
+      ],
+      "answer": 0,
+      "explanation": "bike 比 bus 慢，bus 比 train 慢，train 比 plane 慢。slower 和 faster 的方向相反，先把每一句的「誰比較慢」找出來再排。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-1"
+      ]
+    },
+    {
+      "id": "english-g6-hard-008",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "My birthday is ___ May. The party is ___ May 5th, and it starts ___ two o'clock.",
+      "choices": [
+        "on, in, at",
+        "in, in, on",
+        "at, on, in",
+        "in, on, at"
+      ],
+      "answer": 3,
+      "explanation": "月分前面用 in，有日期的那一天用 on，幾點用 at。同樣是 May，有沒有說「幾號」，介系詞就不同。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-hard-009",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Grandpa ___ in bed when the phone ___ last night.",
+      "choices": [
+        "was, rings",
+        "is, rang",
+        "was, rang",
+        "is, rings"
+      ],
+      "answer": 2,
+      "explanation": "last night 表示兩件事都在過去，所以 is 要用 was，ring（鈴響）要用過去式 rang。一半現在、一半過去，時間就對不起來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-hard-010",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Did you watched TV last night? 這一句錯了。\n小安：watched 要改成 watch。\n小華：Did 要改成 Do。\n誰說得對？",
+      "choices": [
+        "小安，有 Did，動詞就用原形",
+        "小華，問別人都要用 Do",
+        "兩人都對，改哪裡都可以",
+        "兩人都錯，要改成 Were"
+      ],
+      "answer": 0,
+      "explanation": "last night 是過去，Did 是對的；Did 已經表示過去，後面的動詞就用原形 watch。改成 Do 會和 last night 對不上。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-hard-011",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "___, my father drives to work. But his car is broken, so he is taking the bus today.",
+      "choices": [
+        "Yesterday",
+        "Usually",
+        "Last week",
+        "Right now"
+      ],
+      "answer": 1,
+      "explanation": "drives 是現在簡單式，說平常的習慣，和 today 相對，所以用 Usually。Yesterday 和 Last week 要配 drove，Right now 要配 is driving。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-012",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Today is Wednesday. Yi-ting says, \"I went to my grandpa's house three days ago. I'm going to see a doctor the day after tomorrow.\"\nWhich is right?（the day after tomorrow：後天）",
+      "choices": [
+        "She was at her grandpa's house on Monday.",
+        "She is going to see a doctor on Thursday.",
+        "She was at her grandpa's house on Sunday.",
+        "She is going to see a doctor on Saturday."
+      ],
+      "answer": 2,
+      "explanation": "星期三往前數三天是星期日，後天是星期五。看醫生的日子不是星期四也不是星期六，只有星期日去爺爺家是對的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-hard-013",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "Linh is the youngest of four sisters.\nWhich is true?",
+      "choices": [
+        "She has four older sisters.",
+        "She has three older sisters.",
+        "She has three younger sisters.",
+        "She is older than one sister."
+      ],
+      "answer": 1,
+      "explanation": "四個姊妹裡包括 Linh 自己，她最小，所以有三個姊姊。把 four sisters 當成「她有四個姊姊」就多算了一個。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-014",
+      "unitId": "english-III-tense",
+      "type": "choice",
+      "prompt": "把 She reads a book every night. 的 every night 換成 last night，整句要怎麼改？",
+      "choices": [
+        "She read a book last night.",
+        "She reads a book last night.",
+        "She readed a book last night.",
+        "She is reading a book last night."
+      ],
+      "answer": 0,
+      "explanation": "read 的過去式也寫成 read，只是唸法像 red，所以要拿掉 s，也不能加 -ed。last night 不能配現在式。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ad-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-030",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: What would you like to drink?\nB: ___",
+      "choices": [
+        "At six, please.",
+        "I like to swim.",
+        "It's on the table.",
+        "Orange juice, please."
+      ],
+      "answer": 3,
+      "explanation": "What would you like to drink? 是問想喝什麼，要回答一種飲料。like 雖然也有「喜歡」的意思，但這裡不是在問興趣。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-031",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: How's the weather in Taipei?\nB: ___",
+      "choices": [
+        "It's near Keelung.",
+        "It's two hours away.",
+        "It's cool and rainy.",
+        "It's Monday morning."
+      ],
+      "answer": 2,
+      "explanation": "weather 是天氣，回答要說涼、下雨這類的字。near Keelung 說的是位置，two hours away 說的是距離。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-032",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: I have a headache.\nB: ___",
+      "choices": [
+        "You should take a rest.",
+        "You should buy a ticket.",
+        "Have a good time!",
+        "Good job!"
+      ],
+      "answer": 0,
+      "explanation": "headache 是頭痛，對方不舒服，要勸他休息，take a rest。Have a good time 是祝別人玩得開心。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-033",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: ___\nB: He's a nurse.",
+      "choices": [
+        "What is your brother doing?",
+        "Where is your brother?",
+        "How is your brother?",
+        "What does your brother do?"
+      ],
+      "answer": 3,
+      "explanation": "回答是職業，所以問 What does your brother do?（你哥哥做什麼工作？）What is he doing 問的是現在正在做什麼。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "B-III-1"
+      ]
+    },
+    {
+      "id": "english-g6-core-034",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: May I sit here?\nB: ___ Someone is sitting there.",
+      "choices": [
+        "Yes, please do.",
+        "Sorry, you can't.",
+        "Sure, sit down.",
+        "Thanks for coming."
+      ],
+      "answer": 1,
+      "explanation": "後面說「有人坐那裡」，表示不行，所以先說 Sorry。要看完後面那一句，才知道該答應還是拒絕。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-035",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: I won the race!\nB: ___",
+      "choices": [
+        "Good for you!",
+        "I'm sorry to hear that.",
+        "Never mind.",
+        "Excuse me."
+      ],
+      "answer": 0,
+      "explanation": "朋友贏了比賽，要說 Good for you!（真為你高興）。I'm sorry to hear that 是聽到壞消息時說的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-036",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Excuse me. How do I get to the station?\nB: ___",
+      "choices": [
+        "I go there every day.",
+        "It opens at six.",
+        "Go straight and turn left.",
+        "The station is new."
+      ],
+      "answer": 2,
+      "explanation": "How do I get to…? 是問路，要告訴對方怎麼走。其他三句都提到車站，卻沒有說出走法。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-037",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "打電話時：\nA: Hello. May I speak to Kai?\nB: ___ He went to the park.",
+      "choices": [
+        "Yes, this is Kai.",
+        "No, I'm Kai.",
+        "Hold on. Here he is.",
+        "Sorry, he's out."
+      ],
+      "answer": 3,
+      "explanation": "Kai 去公園了，不在家，所以說 he's out。This is Kai 是本人接電話時說的，和後一句不合。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-038",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Here is a gift for you.\nB: ___",
+      "choices": [
+        "You're welcome.",
+        "Thank you so much.",
+        "Here you are.",
+        "I'm fine, thanks."
+      ],
+      "answer": 1,
+      "explanation": "收到禮物要道謝。You're welcome 是別人向你道謝時說的，Here you are 是把東西交給別人時說的，角色剛好相反。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-039",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Hurry up! We're late for school.\nB: ___",
+      "choices": [
+        "OK. I'm coming.",
+        "Yes. I was early.",
+        "No. I'm in class.",
+        "Good night, Mom."
+      ],
+      "answer": 0,
+      "explanation": "對方在催你，回答 I'm coming（我來了）。英文走向對方時用 come，不說 I'm going。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-040",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: How many brothers do you have?\nB: ___ I only have a sister.",
+      "choices": [
+        "Two.",
+        "None.",
+        "He is ten.",
+        "Yes, I do."
+      ],
+      "answer": 1,
+      "explanation": "後面說只有一個姊妹，所以兄弟是 None（一個也沒有）。How many 問的是數量，不能用 Yes 或 No 回答。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-041",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Clerk: This cap is 200 dollars.\nMei: ___\nClerk: OK. 180 dollars, then.",
+      "choices": [
+        "Do you have it in red?",
+        "Is this a new cap?",
+        "Can I pay you tomorrow?",
+        "Can you make it cheaper?"
+      ],
+      "answer": 3,
+      "explanation": "店員把 200 降到 180，表示 Mei 剛才問能不能便宜一點，make it cheaper。問顏色或付錢時間，店員不會回答新的價錢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-042",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Do you want to see a movie tonight?\nB: I'd love to, but ___.",
+      "choices": [
+        "I love movies very much",
+        "I'm free this evening",
+        "I have a test tomorrow",
+        "I have two tickets"
+      ],
+      "answer": 2,
+      "explanation": "I'd love to, but… 是很想去、但是不行，後面要接去不了的原因。I'm free 和 I have two tickets 都表示可以去。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-043",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Dan: What's wrong?\nAmin: I can't find my wallet.\nDan: ___\nAmin: On the bus, an hour ago.（wallet：錢包）",
+      "choices": [
+        "Where did you last see it?",
+        "What does it look like?",
+        "How much was it?",
+        "Whose wallet is it?"
+      ],
+      "answer": 0,
+      "explanation": "回答是「一小時前，在公車上」，說的是最後看到錢包的時間和地方。問 What does it look like 要回答樣子，問 How much 要回答價錢。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-044",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Excuse me. Is anyone sitting here?\nB: ___",
+      "choices": [
+        "Yes. Please sit down.",
+        "No. Please sit down.",
+        "No. You can stand up.",
+        "Yes. It's a nice chair."
+      ],
+      "answer": 1,
+      "explanation": "對方問「這裡有人坐嗎」，沒有人才可以坐，所以先說 No，再請他坐。說 Yes 又請人坐下，前後會矛盾。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-045",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "看圖，從 You 的箭頭方向出發。\nA: Go straight and turn right at the second road. It's on your left.\nWhere is A talking about?",
+      "choices": [
+        "The bakery.",
+        "The hospital.",
+        "The park.",
+        "The library."
+      ],
+      "answer": 3,
+      "explanation": "直走到第二條路右轉後，左手邊是 library。bakery 和 park 在右手邊；hospital 要左轉才會到。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><rect x=\"0\" y=\"34\" width=\"340\" height=\"24\" fill=\"#d9c59a\"/><rect x=\"0\" y=\"100\" width=\"340\" height=\"24\" fill=\"#d9c59a\"/><rect x=\"156\" y=\"0\" width=\"28\" height=\"186\" fill=\"#d9c59a\"/><rect x=\"66\" y=\"4\" width=\"84\" height=\"26\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"108\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">hospital</text><rect x=\"194\" y=\"4\" width=\"76\" height=\"26\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"232\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">library</text><rect x=\"20\" y=\"62\" width=\"64\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"52\" y=\"84\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">school</text><rect x=\"94\" y=\"62\" width=\"56\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"122\" y=\"84\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">bank</text><rect x=\"192\" y=\"62\" width=\"74\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"229\" y=\"84\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">bakery</text><rect x=\"276\" y=\"62\" width=\"52\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"302\" y=\"84\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">park</text><rect x=\"80\" y=\"128\" width=\"70\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"115\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">museum</text><rect x=\"194\" y=\"128\" width=\"60\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"224\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">zoo</text><polygon points=\"170,134 160,150 180,150\" fill=\"#a33b2c\"/><rect x=\"166\" y=\"149\" width=\"8\" height=\"14\" fill=\"#a33b2c\"/><text x=\"170\" y=\"181\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">You</text></svg>"
+    },
+    {
+      "id": "english-g6-core-046",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Are you looking for this red umbrella?\nB: ___ Mine is blue.",
+      "choices": [
+        "Yes, that's mine.",
+        "No, I like red.",
+        "No, that's not mine.",
+        "Yes, it is red."
+      ],
+      "answer": 2,
+      "explanation": "Mine is blue 表示我的是藍色，紅色那把不是我的。mine 等於 my umbrella，先看後一句就知道要答 No。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-047",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Teacher: Who broke the window?\nBen: ___\nTeacher: Thank you for telling me.",
+      "choices": [
+        "You did. You're welcome.",
+        "I don't know. I'm late.",
+        "Nobody did. It was open.",
+        "I did. I'm so sorry."
+      ],
+      "answer": 3,
+      "explanation": "老師說「謝謝你告訴我」，表示 Ben 承認是自己弄破的。I did 等於 I broke the window，這樣回答又誠實又有禮貌。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-048",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: How long did you wait for the bus?\nB: ___",
+      "choices": [
+        "For half an hour.",
+        "Half an hour ago.",
+        "At half past one.",
+        "Every half hour."
+      ],
+      "answer": 0,
+      "explanation": "How long 問「多久」，用 for 加一段時間。Half an hour ago 是「半小時以前」，說的是時間點，不是等了多久。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-049",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Mom: Did you feed the cat?\nLulu: Oh, no! I forgot.\nMom: ___\nLulu: I'll do it right now.",
+      "choices": [
+        "She must be full.",
+        "She must be hungry.",
+        "She must be at school.",
+        "She must feed you."
+      ],
+      "answer": 1,
+      "explanation": "Lulu 忘了餵貓，貓一定餓了，must be hungry。full 是飽，意思相反。這裡的 must 是「一定……吧」。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-050",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: I'm going to Kaohsiung this weekend.\nB: ___\nA: I'm going to visit my cousins.",
+      "choices": [
+        "What did you do there?",
+        "Who did you visit there?",
+        "What are you going to do there?",
+        "How was your trip?"
+      ],
+      "answer": 2,
+      "explanation": "this weekend 還沒到，要問接下來的打算，用 are you going to do。用 did 或 was 問，是在問已經去過的旅行。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-051",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Dan: Could you turn down the music? I'm studying.\nLinh: ___",
+      "choices": [
+        "Oh, sorry. I didn't know.",
+        "Oh, thanks. I like it, too.",
+        "No, thanks. I'm full.",
+        "Sure. Turn left here."
+      ],
+      "answer": 0,
+      "explanation": "turn down the music 是「把音樂關小聲」，Linh 吵到別人了，所以道歉。turn 也有「轉彎」的意思，但這裡不是在問路。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-052",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Clerk: That's 130 dollars, please.\nSiti: Here's 200 dollars.\nClerk: ___",
+      "choices": [
+        "Here is your change, 30 dollars.",
+        "Here is your change, 130 dollars.",
+        "Sorry, you need 70 dollars more.",
+        "Here is your change, 70 dollars."
+      ],
+      "answer": 3,
+      "explanation": "200 減 130 是 70，要找 70 元，change 在這裡是「零錢、找的錢」。Siti 給的錢夠，不用再補。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-053",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: ___\nB: No, not yet. Can I have one more bowl?",
+      "choices": [
+        "Are you hungry?",
+        "Can you cook?",
+        "Are you full?",
+        "Is it good?"
+      ],
+      "answer": 2,
+      "explanation": "not yet 是「還沒」。後面說還想再吃一碗，表示還沒有飽，所以問的是 full。填 hungry 就變成「還不餓，但還要再吃一碗」，前後說不通。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-054",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Emma: What do you do during the Dragon Boat Festival?\nYi-ting: ___",
+      "choices": [
+        "We look at the moon and eat moon cakes.",
+        "We watch boat races and eat rice dumplings.",
+        "We get red envelopes from our grandparents.",
+        "We wear scary clothes and ask for candy."
+      ],
+      "answer": 1,
+      "explanation": "Dragon Boat Festival 是端午節，看龍舟、吃粽子。賞月吃月餅是中秋節，拿紅包是過年，扮鬼要糖是萬聖節。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "C-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-hard-015",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "看圖，從 You 的箭頭方向出發。\nA: How can I get to the bakery?\nB: ___",
+      "choices": [
+        "Turn right at the first road. It's on your right.",
+        "Turn left at the first road. It's on your right.",
+        "Turn right at the first road. It's on your left.",
+        "Turn right at the second road. It's on your left."
+      ],
+      "answer": 2,
+      "explanation": "第一條路右轉後，左手邊是 bakery，右手邊是 zoo。第一條路左轉的右手邊是 bank，第二條路右轉的左手邊是 library。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><rect x=\"0\" y=\"34\" width=\"340\" height=\"24\" fill=\"#d9c59a\"/><rect x=\"0\" y=\"100\" width=\"340\" height=\"24\" fill=\"#d9c59a\"/><rect x=\"156\" y=\"0\" width=\"28\" height=\"186\" fill=\"#d9c59a\"/><rect x=\"66\" y=\"4\" width=\"84\" height=\"26\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"108\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">hospital</text><rect x=\"194\" y=\"4\" width=\"76\" height=\"26\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"232\" y=\"22\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">library</text><rect x=\"20\" y=\"62\" width=\"64\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"52\" y=\"84\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">school</text><rect x=\"94\" y=\"62\" width=\"56\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"122\" y=\"84\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">bank</text><rect x=\"192\" y=\"62\" width=\"74\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"229\" y=\"84\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">bakery</text><rect x=\"276\" y=\"62\" width=\"52\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"302\" y=\"84\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">park</text><rect x=\"80\" y=\"128\" width=\"70\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"115\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">museum</text><rect x=\"194\" y=\"128\" width=\"60\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"224\" y=\"150\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">zoo</text><polygon points=\"170,134 160,150 180,150\" fill=\"#a33b2c\"/><rect x=\"166\" y=\"149\" width=\"8\" height=\"14\" fill=\"#a33b2c\"/><text x=\"170\" y=\"181\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">You</text></svg>"
+    },
+    {
+      "id": "english-g6-hard-016",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "把電話對話排出合理的順序：\n① This is Mei. Is Lulu home?\n② Hello?\n③ OK. I'll call again then. Bye.\n④ No, she isn't. She'll be back at six.",
+      "choices": [
+        "①②④③",
+        "②④①③",
+        "②①③④",
+        "②①④③"
+      ],
+      "answer": 3,
+      "explanation": "接電話的人先說 Hello，Mei 說自己是誰、要找誰，對方說 Lulu 六點回來，Mei 才說「那時候」再打。then 指的就是六點。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-hard-017",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Kai: Let's play basketball after school.\nBen: Look at my foot. I can't even walk well.\nWhat does Ben mean?",
+      "choices": [
+        "He can't play today.",
+        "He wants new shoes.",
+        "He likes walking better.",
+        "He will play after school."
+      ],
+      "answer": 0,
+      "explanation": "Ben 沒有直接說不行，但他連走路都走不好，當然不能打球。foot 說的是腳受傷，不是鞋子的問題。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-018",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Dad: Brr… It is cold in here.\nAmin looks at the open window and stands up.\nWhat is Amin probably going to do?",
+      "choices": [
+        "Open the window.",
+        "Close the window.",
+        "Look at the rain.",
+        "Go out and play."
+      ],
+      "answer": 1,
+      "explanation": "爸爸說很冷，窗戶是開著的，Amin 站起來是要去關窗。爸爸沒有明說，要從 cold 和 open window 兩個線索推出來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-019",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "上課時你沒聽清楚老師的話。哪一句最有禮貌，又說得清楚？",
+      "choices": [
+        "Say that again right now!",
+        "Why did you say it so badly?",
+        "Could you say that again, please?",
+        "You must say it one more time."
+      ],
+      "answer": 2,
+      "explanation": "Could you…, please? 是有禮貌的請求。直接用命令句或 must，聽起來像在命令老師；怪老師說不好也不禮貌。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-hard-020",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "下列哪一個回答前後說得通？\nA: Would you like some more rice?",
+      "choices": [
+        "Yes, please. I'm full.",
+        "No, thanks. I'm full.",
+        "No, thanks. I'm very hungry.",
+        "Yes, please. I don't like rice."
+      ],
+      "answer": 1,
+      "explanation": "不要再加飯，是因為飽了，full。其他三句的前半和後半互相打架，例如說「好，請給我」又說「我飽了」。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-hard-021",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: One adult and two children, please.\nB: That's 700 dollars. The show starts at 2:10 in Room 5.\nA: Can we bring popcorn in?\nWhere are they?（adult：成人）",
+      "choices": [
+        "At a restaurant.",
+        "At a train station.",
+        "At a hospital.",
+        "At a movie theater."
+      ],
+      "answer": 3,
+      "explanation": "買成人票和兒童票、有開演的時間和第幾廳，還問能不能帶爆米花，是電影院。火車站也賣票，但不會說 show（表演、放映）。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-022",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "A: Is this your first time in Taiwan?\nB: No, it's my third. I love it here!\nHow many times did B visit Taiwan before this trip?",
+      "choices": [
+        "Two times.",
+        "One time.",
+        "Three times.",
+        "Four times."
+      ],
+      "answer": 0,
+      "explanation": "這一次是第三次（third），所以在這之前來過兩次。題目問的是 before this trip，不能把這一次算進去。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-023",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Linh: ___（①）\nDan: By bike.\nLinh: ___（②）\nDan: About ten minutes.",
+      "choices": [
+        "① When do you go to school? ② How long does it take?",
+        "① How do you go to school? ② How far is your school?",
+        "① How do you go to school? ② How long does it take?",
+        "① Where do you ride a bike? ② What time do you go?"
+      ],
+      "answer": 2,
+      "explanation": "By bike 是交通方式，問 How；ten minutes 是花多少時間，問 How long。問 How far 要回答多遠，例如 two kilometers。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "B-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-hard-024",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Kai: Who ate my cake?\nLulu: I don't know. I didn't see any chocolate cake.\nKai: I didn't say it was chocolate.\nWhat does Kai think?",
+      "choices": [
+        "Lulu made his cake.",
+        "Lulu doesn't like chocolate.",
+        "Lulu lost her cake.",
+        "Lulu ate his cake."
+      ],
+      "answer": 3,
+      "explanation": "Kai 從沒說是什麼口味，Lulu 卻知道是巧克力，表示她看過那塊蛋糕。Kai 因此懷疑是她吃的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-025",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Ben: Let's meet at three.\nMei: My piano class ends at three thirty.\nBen: Then how about four? The park is near your piano class.\nMei: Great! See you then.\nWhen are they going to meet?",
+      "choices": [
+        "At four.",
+        "At three.",
+        "At three thirty.",
+        "At four thirty."
+      ],
+      "answer": 0,
+      "explanation": "Mei 說三點不行，三點半是下課的時間，最後她答應的是 four。Then how about…? 是換一個提議，then 指最後說的那個時間。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-026",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Mom: You can go out after you finish your homework.\nBen: I finished math.\nMom: And English?\nBen: ___\nMom: Then sit down and do it.",
+      "choices": [
+        "Yes, I did.",
+        "Not yet.",
+        "Of course.",
+        "No problem."
+      ],
+      "answer": 1,
+      "explanation": "媽媽叫他坐下來做，表示英文還沒寫完，Not yet（還沒）。要看後面那一句，才知道 Ben 剛才怎麼回答。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-027",
+      "unitId": "english-III-dialogue",
+      "type": "choice",
+      "prompt": "Dan: Our bus leaves at five, and it takes twenty minutes to walk to the bus stop.\nSiti: It's four fifty now.\nDan: ___",
+      "choices": [
+        "Great! Let's walk slowly.",
+        "Then the bus left at four.",
+        "Good. Let's wait here for it.",
+        "Then let's take the next bus."
+      ],
+      "answer": 3,
+      "explanation": "四點五十分出發，走二十分鐘，到站牌已經五點十分，趕不上五點的車，只能搭下一班。要把兩個時間加起來想。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-055",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "看圖上的告示。What can you do here?",
+      "choices": [
+        "Touch the pictures.",
+        "Take a photo.",
+        "Look at the pictures.",
+        "Have some juice."
+      ],
+      "answer": 2,
+      "explanation": "NO PHOTOS 是不能拍照，DON'T TOUCH 是不能摸，NO FOOD OR DRINKS 是不能吃喝。只有用眼睛看是可以的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"132\" viewBox=\"0 0 340 132\" font-family=\"sans-serif\"><rect width=\"340\" height=\"132\" fill=\"#f7efdb\"/><rect x=\"8\" y=\"6\" width=\"324\" height=\"120\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"3\"/><text x=\"170\" y=\"31.5\" font-size=\"18\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">ART MUSEUM</text><text x=\"170\" y=\"58.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">NO PHOTOS</text><text x=\"170\" y=\"85.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">DON'T TOUCH THE PICTURES</text><text x=\"170\" y=\"112.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">NO FOOD OR DRINKS</text></svg>"
+    },
+    {
+      "id": "english-g6-core-056",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "看圖上的火車時刻表。When does Train 105 get to Taichung?",
+      "choices": [
+        "At 8:40.",
+        "At 10:35.",
+        "At 10:00.",
+        "At 11:20."
+      ],
+      "answer": 1,
+      "explanation": "Arrives 是「到達」，105 那一列寫 10:35。8:40 是 Leaves（離開臺北）的時間。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"158\" viewBox=\"0 0 340 158\" font-family=\"sans-serif\"><rect width=\"340\" height=\"158\" fill=\"#f7efdb\"/><text x=\"170\" y=\"19\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">TAIPEI → TAICHUNG</text><rect x=\"4\" y=\"26\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"51.5\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Train</text><text x=\"154.3\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Leaves</text><text x=\"272.8\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Arrives</text><line x1=\"4\" y1=\"58\" x2=\"336\" y2=\"58\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51.5\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">101</text><text x=\"154.3\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8:00</text><text x=\"272.8\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10:00</text><line x1=\"4\" y1=\"90\" x2=\"336\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51.5\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">105</text><text x=\"154.3\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8:40</text><text x=\"272.8\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10:35</text><line x1=\"4\" y1=\"122\" x2=\"336\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51.5\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">109</text><text x=\"154.3\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9:10</text><text x=\"272.8\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">11:20</text><line x1=\"99\" y1=\"26\" x2=\"99\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"209.6\" y1=\"26\" x2=\"209.6\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"26\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "english-g6-core-057",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Hi Siti,\nI'm in Hualien with my family. The mountains are beautiful. We rode bikes by the sea this morning, and tomorrow we are going to see dolphins. See you on Monday!\nLulu（dolphin：海豚）\nWhat did Lulu do this morning?",
+      "choices": [
+        "She rode a bike.",
+        "She saw dolphins.",
+        "She climbed a mountain.",
+        "She met Siti."
+      ],
+      "answer": 0,
+      "explanation": "信裡說 We rode bikes … this morning。看海豚是明天（tomorrow）才要做的事，山只是「很漂亮」，沒有說去爬。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ae-III-1"
+      ]
+    },
+    {
+      "id": "english-g6-core-058",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "看圖上的午餐菜單。What drink comes with Set A?",
+      "choices": [
+        "Juice.",
+        "Milk.",
+        "Soup.",
+        "Tea."
+      ],
+      "answer": 3,
+      "explanation": "沿著 A 那一列看到 Drink 那一欄，是 tea。soup 是 B 餐的食物，不在 Drink 那一欄。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><text x=\"170\" y=\"19\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">LUNCH SETS</text><rect x=\"4\" y=\"26\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"28.7\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Set</text><text x=\"120.9\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Food</text><text x=\"225.2\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Drink</text><text x=\"299.1\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Price</text><line x1=\"4\" y1=\"58\" x2=\"336\" y2=\"58\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"28.7\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><text x=\"120.9\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">noodles</text><text x=\"225.2\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">tea</text><text x=\"299.1\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">$90</text><line x1=\"4\" y1=\"90\" x2=\"336\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"28.7\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><text x=\"120.9\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">rice, soup</text><text x=\"225.2\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">juice</text><text x=\"299.1\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">$120</text><line x1=\"4\" y1=\"122\" x2=\"336\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"28.7\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">C</text><text x=\"120.9\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">salad</text><text x=\"225.2\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">milk</text><text x=\"299.1\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">$80</text><line x1=\"4\" y1=\"154\" x2=\"336\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"28.7\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">+</text><text x=\"120.9\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">cake</text><text x=\"225.2\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\"></text><text x=\"299.1\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">$30</text><line x1=\"53.4\" y1=\"26\" x2=\"53.4\" y2=\"186\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"188.3\" y1=\"26\" x2=\"188.3\" y2=\"186\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"262.2\" y1=\"26\" x2=\"262.2\" y2=\"186\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"26\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "english-g6-core-059",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "My father is a police officer. He works at night and comes home at seven in the morning. He has breakfast with us, and then he goes to bed. After school, we are very quiet.\nWhen does the father sleep?",
+      "choices": [
+        "In the evening.",
+        "In the daytime.",
+        "At midnight.",
+        "Before breakfast."
+      ],
+      "answer": 1,
+      "explanation": "他晚上工作，早上七點回家，吃完早餐才去睡，所以是白天睡。before breakfast 剛好把順序看反了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ae-III-1"
+      ]
+    },
+    {
+      "id": "english-g6-core-060",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "圖是六年級各班這個月讀的書。Which class read the most books?",
+      "choices": [
+        "Class 601.",
+        "Class 603.",
+        "Class 602.",
+        "Class 604."
+      ],
+      "answer": 2,
+      "explanation": "the most 是「最多」，要找最高的長條，是 602 班的 60 本。604 班 50 本是第二多。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">books</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"125\" x2=\"330\" y2=\"125\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"106\" x2=\"330\" y2=\"106\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"111\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"87\" x2=\"330\" y2=\"87\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"92\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><line x1=\"44\" y1=\"68\" x2=\"330\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"73\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"49\" x2=\"330\" y2=\"49\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"54\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">50</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56.7\" y=\"68\" width=\"45.1\" height=\"76\" fill=\"#2f5f82\"/><rect x=\"127.2\" y=\"30\" width=\"45.1\" height=\"114\" fill=\"#2f5f82\"/><rect x=\"197.7\" y=\"87\" width=\"45.1\" height=\"57\" fill=\"#2f5f82\"/><rect x=\"268.2\" y=\"49\" width=\"45.1\" height=\"95\" fill=\"#2f5f82\"/><text x=\"79.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">601</text><text x=\"149.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">602</text><text x=\"220.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">603</text><text x=\"290.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">604</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">class</text></svg>"
+    },
+    {
+      "id": "english-g6-core-061",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "看圖上的電影票。Which room should you go to?",
+      "choices": [
+        "Room 3.",
+        "Room 12.",
+        "Room 10.",
+        "Room 2."
+      ],
+      "answer": 0,
+      "explanation": "票上寫 Room 3，是第三廳。12 是座位 F12 的號碼，10 是五月十日的日期。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"132\" viewBox=\"0 0 340 132\" font-family=\"sans-serif\"><rect width=\"340\" height=\"132\" fill=\"#f7efdb\"/><rect x=\"8\" y=\"6\" width=\"324\" height=\"120\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"3\"/><text x=\"170\" y=\"31.5\" font-size=\"18\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">THE LOST CAT</text><text x=\"170\" y=\"58.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">Saturday, May 10</text><text x=\"170\" y=\"85.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2:30 p.m. – 4:15 p.m.</text><text x=\"170\" y=\"112.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">Room 3   Seat F12</text></svg>"
+    },
+    {
+      "id": "english-g6-core-062",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "看圖上的天氣表。What is the weather like in Taichung on Saturday?",
+      "choices": [
+        "It's rainy.",
+        "It's sunny.",
+        "It's cloudy.",
+        "It's snowy."
+      ],
+      "answer": 1,
+      "explanation": "找 Taichung 那一列、Sat. 那一欄，是 sunny。同一列的 Sun. 才是 rainy，Sat. 和 Sun. 不要看錯欄。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"49.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\"></text><text x=\"155\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Sat.</text><text x=\"275.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Sun.</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Taipei</text><text x=\"155\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">rainy, 18°</text><text x=\"275.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">cloudy, 20°</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Taichung</text><text x=\"155\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">sunny, 25°</text><text x=\"275.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">rainy, 22°</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Pingtung</text><text x=\"155\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">sunny, 29°</text><text x=\"275.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">sunny, 30°</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Hualien</text><text x=\"155\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">cloudy, 22°</text><text x=\"275.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">rainy, 21°</text><line x1=\"94.6\" y1=\"4\" x2=\"94.6\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"215.3\" y1=\"4\" x2=\"215.3\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "english-g6-core-063",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Grandpa sells tofu pudding from his small truck. At four every afternoon, he rings a bell on our street. People come out with their own bowls, so he never uses paper ones.（tofu pudding：豆花）\nWhat do people bring?",
+      "choices": [
+        "A bell.",
+        "Paper.",
+        "Bowls.",
+        "Tofu."
+      ],
+      "answer": 2,
+      "explanation": "文中說 People come out with their own bowls。bell 是爺爺搖的鈴，豆花是爺爺賣的，都不是客人帶來的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ae-III-1"
+      ]
+    },
+    {
+      "id": "english-g6-core-064",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "看圖上的午餐菜單。Ben wants soup, and he wants cake, too. How much does he pay?",
+      "choices": [
+        "120 dollars.",
+        "110 dollars.",
+        "30 dollars.",
+        "150 dollars."
+      ],
+      "answer": 3,
+      "explanation": "有湯的是 B 餐 120 元，加蛋糕再加 30 元，一共 150 元。只看 B 餐的價錢，會漏掉後面的 cake。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><text x=\"170\" y=\"19\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">LUNCH SETS</text><rect x=\"4\" y=\"26\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"28.7\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Set</text><text x=\"120.9\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Food</text><text x=\"225.2\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Drink</text><text x=\"299.1\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Price</text><line x1=\"4\" y1=\"58\" x2=\"336\" y2=\"58\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"28.7\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><text x=\"120.9\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">noodles</text><text x=\"225.2\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">tea</text><text x=\"299.1\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">$90</text><line x1=\"4\" y1=\"90\" x2=\"336\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"28.7\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><text x=\"120.9\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">rice, soup</text><text x=\"225.2\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">juice</text><text x=\"299.1\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">$120</text><line x1=\"4\" y1=\"122\" x2=\"336\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"28.7\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">C</text><text x=\"120.9\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">salad</text><text x=\"225.2\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">milk</text><text x=\"299.1\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">$80</text><line x1=\"4\" y1=\"154\" x2=\"336\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"28.7\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">+</text><text x=\"120.9\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">cake</text><text x=\"225.2\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\"></text><text x=\"299.1\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">$30</text><line x1=\"53.4\" y1=\"26\" x2=\"53.4\" y2=\"186\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"188.3\" y1=\"26\" x2=\"188.3\" y2=\"186\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"262.2\" y1=\"26\" x2=\"262.2\" y2=\"186\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"26\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "english-g6-core-065",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "圖是電梯門口的告示。從告示來猜，OUT OF ORDER 是什麼意思？",
+      "choices": [
+        "壞了不能用",
+        "人已經滿了",
+        "只能往下坐",
+        "正在點餐"
+      ],
+      "answer": 0,
+      "explanation": "下面寫 USE THE STAIRS（走樓梯）和 WE ARE FIXING IT（正在修），可見電梯壞了。order 也有「點餐」的意思，但放在這裡說不通。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"132\" viewBox=\"0 0 340 132\" font-family=\"sans-serif\"><rect width=\"340\" height=\"132\" fill=\"#f7efdb\"/><rect x=\"8\" y=\"6\" width=\"324\" height=\"120\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"3\"/><text x=\"170\" y=\"31.5\" font-size=\"18\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">ELEVATOR</text><text x=\"170\" y=\"58.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">OUT OF ORDER</text><text x=\"170\" y=\"85.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">USE THE STAIRS, PLEASE</text><text x=\"170\" y=\"112.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">WE ARE FIXING IT</text></svg>"
+    },
+    {
+      "id": "english-g6-core-066",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "圖是六年級各班這個月讀的書。Which sentence is true?",
+      "choices": [
+        "Class 601 read 20 more books than Class 603.",
+        "Class 602 read 20 more books than Class 604.",
+        "Class 603 read 10 more books than Class 601.",
+        "Class 604 read 20 more books than Class 603."
+      ],
+      "answer": 3,
+      "explanation": "604 班 50 本，603 班 30 本，多 20 本。601 比 603、602 比 604 都只多 10 本；603 班是最少的，不會比 601 多。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">books</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"125\" x2=\"330\" y2=\"125\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"106\" x2=\"330\" y2=\"106\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"111\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"87\" x2=\"330\" y2=\"87\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"92\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><line x1=\"44\" y1=\"68\" x2=\"330\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"73\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"49\" x2=\"330\" y2=\"49\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"54\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">50</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56.7\" y=\"68\" width=\"45.1\" height=\"76\" fill=\"#2f5f82\"/><rect x=\"127.2\" y=\"30\" width=\"45.1\" height=\"114\" fill=\"#2f5f82\"/><rect x=\"197.7\" y=\"87\" width=\"45.1\" height=\"57\" fill=\"#2f5f82\"/><rect x=\"268.2\" y=\"49\" width=\"45.1\" height=\"95\" fill=\"#2f5f82\"/><text x=\"79.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">601</text><text x=\"149.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">602</text><text x=\"220.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">603</text><text x=\"290.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">604</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">class</text></svg>"
+    },
+    {
+      "id": "english-g6-core-067",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "看圖上的電影票。Siti gets to the movie theater at 2:10. How long does she have before the movie starts?",
+      "choices": [
+        "Ten minutes.",
+        "Twenty minutes.",
+        "Thirty minutes.",
+        "Two hours."
+      ],
+      "answer": 1,
+      "explanation": "電影 2:30 開始，2:10 到，還有二十分鐘。後面的 4:15 是電影結束的時間。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"132\" viewBox=\"0 0 340 132\" font-family=\"sans-serif\"><rect width=\"340\" height=\"132\" fill=\"#f7efdb\"/><rect x=\"8\" y=\"6\" width=\"324\" height=\"120\" fill=\"#fbf6e8\" stroke=\"#33251a\" stroke-width=\"3\"/><text x=\"170\" y=\"31.5\" font-size=\"18\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">THE LOST CAT</text><text x=\"170\" y=\"58.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">Saturday, May 10</text><text x=\"170\" y=\"85.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2:30 p.m. – 4:15 p.m.</text><text x=\"170\" y=\"112.5\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">Room 3   Seat F12</text></svg>"
+    },
+    {
+      "id": "english-g6-core-068",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Lucky is my aunt's dog. Every Friday, she takes him to the hospital. Lucky isn't sick. He sits next to the children's beds, and they talk to him and smile.\nWhy does Lucky go to the hospital?",
+      "choices": [
+        "To see a doctor.",
+        "To find his own bed.",
+        "To make the children happy.",
+        "To visit my sick aunt."
+      ],
+      "answer": 2,
+      "explanation": "文中說 Lucky isn't sick，牠坐在孩子床邊，讓他們笑。看到 hospital 就想成「去看病」，是沒有讀到這一句。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ae-III-1"
+      ]
+    },
+    {
+      "id": "english-g6-core-069",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "The old bridge is fragile. Only one person can walk on it at a time, and nobody can jump on it. The town is going to build a new one.\n從上下文來猜，fragile 是什麼意思？",
+      "choices": [
+        "容易壞的",
+        "很有名的",
+        "非常長的",
+        "很漂亮的"
+      ],
+      "answer": 0,
+      "explanation": "一次只能走一個人，又不能跳，還要蓋新的，可見橋很脆弱、容易壞。文中沒有說它的長短或漂不漂亮。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-core-070",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Turn off the water when you brush your teeth. Take a short shower. Give your old bath water to the plants. Small things can help a lot.\nWhat is the best title for this?（title：標題）",
+      "choices": [
+        "Brush Your Teeth",
+        "How to Grow Plants",
+        "Save Water",
+        "Clean Your Bathroom"
+      ],
+      "answer": 2,
+      "explanation": "刷牙關水、洗澡洗快一點、用洗澡水澆花，都是在省水。刷牙和植物只是其中一件事，不能代表整段。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ae-III-1"
+      ]
+    },
+    {
+      "id": "english-g6-core-071",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "I didn't want to go camping. There was no TV, and I couldn't use my phone. But at night, we turned off the lights and saw hundreds of stars. \"Can we come again next month?\" I asked Dad.\nHow did the writer feel in the end?",
+      "choices": [
+        "He missed his TV.",
+        "He liked camping.",
+        "He was afraid of the dark.",
+        "He was angry at Dad."
+      ],
+      "answer": 1,
+      "explanation": "一開始不想去，看到星星以後，卻問能不能下個月再來，表示他喜歡上露營了。But 後面說的常是轉變。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ae-III-1"
+      ]
+    },
+    {
+      "id": "english-g6-core-072",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "In Taiwan, garbage trucks play music. On his first day in Tainan, my uncle Jack from Canada heard the music and ran out with some money. Everyone else had a bag of garbage.（garbage：垃圾）\nWhat did Uncle Jack probably think?",
+      "choices": [
+        "It was a music party.",
+        "He had too much garbage.",
+        "People were selling garbage.",
+        "It was an ice cream truck."
+      ],
+      "answer": 3,
+      "explanation": "他帶著錢跑出去，是以為有人來賣東西；有些國家的冰淇淋車會放音樂。別人拿的是垃圾，他拿的是錢，線索就在這裡。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "C-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-core-073",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Dear Ms. Lin,\nMy grandma is in the hospital, and I have to go to Taitung tomorrow. I can't finish my report this week. Can I give it to you next Monday?\nDan\nWhat does Dan want?",
+      "choices": [
+        "More time for his report.",
+        "A ride to the hospital.",
+        "A report about Taitung.",
+        "A new teacher on Monday."
+      ],
+      "answer": 0,
+      "explanation": "他問能不能下星期一再交報告，是想要多一點時間。去臺東和奶奶住院，是他說明的原因，不是他要的東西。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ae-III-1"
+      ]
+    },
+    {
+      "id": "english-g6-core-074",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "圖是學校的失物招領表。\"I took it off when I played in the gym. I need it on sunny days.\" What is this student looking for?",
+      "choices": [
+        "The blue bottle.",
+        "The black umbrella.",
+        "The red hat.",
+        "The white socks."
+      ],
+      "answer": 2,
+      "explanation": "took it off 是「脫下來」，晴天用得到，又在 gym 找到的是 hat。bottle 也在 gym，但不會用「脫」；umbrella 是在圖書館找到的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"99.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Lost and Found</text><text x=\"265.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Place</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"99.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">blue bottle</text><text x=\"265.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">gym</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"99.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">black umbrella</text><text x=\"265.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">library</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"99.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">red hat</text><text x=\"265.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">gym</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"99.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">white socks</text><text x=\"265.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">music room</text><line x1=\"195.5\" y1=\"4\" x2=\"195.5\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "english-g6-hard-028",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "看圖上的火車時刻表。Mei gets to Taipei Station at 8:20. She has to be in Taichung before 11:00. Which train should she take?",
+      "choices": [
+        "Train 101.",
+        "Train 109.",
+        "Train 101 or Train 105.",
+        "Train 105."
+      ],
+      "answer": 3,
+      "explanation": "101 在 8:00 就開走了，109 要 11:20 才到，只有 105 兩個條件都符合。開車時間和到達時間都要檢查。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"158\" viewBox=\"0 0 340 158\" font-family=\"sans-serif\"><rect width=\"340\" height=\"158\" fill=\"#f7efdb\"/><text x=\"170\" y=\"19\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">TAIPEI → TAICHUNG</text><rect x=\"4\" y=\"26\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"51.5\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Train</text><text x=\"154.3\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Leaves</text><text x=\"272.8\" y=\"48\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Arrives</text><line x1=\"4\" y1=\"58\" x2=\"336\" y2=\"58\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51.5\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">101</text><text x=\"154.3\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8:00</text><text x=\"272.8\" y=\"80\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10:00</text><line x1=\"4\" y1=\"90\" x2=\"336\" y2=\"90\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51.5\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">105</text><text x=\"154.3\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8:40</text><text x=\"272.8\" y=\"112\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10:35</text><line x1=\"4\" y1=\"122\" x2=\"336\" y2=\"122\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"51.5\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">109</text><text x=\"154.3\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9:10</text><text x=\"272.8\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">11:20</text><line x1=\"99\" y1=\"26\" x2=\"99\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"209.6\" y1=\"26\" x2=\"209.6\" y2=\"154\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"26\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "english-g6-hard-029",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "看圖上的天氣表。We are free on Sunday. We don't like rain, and we don't want to go to a hot place. Which city is the best for us?",
+      "choices": [
+        "Taichung.",
+        "Taipei.",
+        "Pingtung.",
+        "Hualien."
+      ],
+      "answer": 1,
+      "explanation": "星期日不下雨的有 Taipei 和 Pingtung，Pingtung 有 30 度太熱，所以選 Taipei。星期六的天氣和這題無關，不要看錯欄。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"49.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\"></text><text x=\"155\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Sat.</text><text x=\"275.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Sun.</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Taipei</text><text x=\"155\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">rainy, 18°</text><text x=\"275.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">cloudy, 20°</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Taichung</text><text x=\"155\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">sunny, 25°</text><text x=\"275.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">rainy, 22°</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Pingtung</text><text x=\"155\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">sunny, 29°</text><text x=\"275.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">sunny, 30°</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"49.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Hualien</text><text x=\"155\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">cloudy, 22°</text><text x=\"275.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">rainy, 21°</text><line x1=\"94.6\" y1=\"4\" x2=\"94.6\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"215.3\" y1=\"4\" x2=\"215.3\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "english-g6-hard-030",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "People leave a lot of plastic on the beach. The sea breaks it into small pieces. Fish think the pieces are food. They eat them and get sick.\n「They eat them」的 They 和 them 各指什麼？",
+      "choices": [
+        "fish 和 pieces",
+        "people 和 fish",
+        "people 和 pieces",
+        "pieces 和 food"
+      ],
+      "answer": 0,
+      "explanation": "前一句說魚以為塑膠碎片是食物，所以是「魚吃了碎片」。people 離得比較遠，而且生病的是吃塑膠的魚。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-031",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "There were ten pairs of shoes at the gym door. When Kai came out, only one pair was still there. It looked just like his, but it was two sizes too big.\nWhat probably happened?（a pair：一雙）",
+      "choices": [
+        "Kai's feet got smaller in the gym.",
+        "Kai forgot to wear his shoes that day.",
+        "Someone took Kai's shoes by mistake.",
+        "Someone gave Kai new shoes as a gift."
+      ],
+      "answer": 2,
+      "explanation": "剩下的鞋和 Kai 的一樣，只是大兩號，表示有人穿錯，把 Kai 的穿走了。by mistake 是「弄錯了」。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-032",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Siti did four things after school yesterday. She did her homework after dinner. Before dinner, she walked the dog. After her homework, she took a shower.\n哪一個順序是對的？",
+      "choices": [
+        "homework → dinner → dog → shower",
+        "dinner → homework → dog → shower",
+        "dog → dinner → shower → homework",
+        "dog → dinner → homework → shower"
+      ],
+      "answer": 3,
+      "explanation": "before dinner 遛狗，after dinner 寫功課，after her homework 洗澡。句子出現的順序不等於事情發生的順序，要看 before 和 after。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-2"
+      ]
+    },
+    {
+      "id": "english-g6-hard-033",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "看圖上的游泳池比較表。Dan wants to swim at 7:00 on Monday evening. Where can he go?",
+      "choices": [
+        "Only Star Pool.",
+        "Only Blue Pool.",
+        "Only Wave Pool.",
+        "Blue Pool or Star Pool."
+      ],
+      "answer": 1,
+      "explanation": "Star 星期一休息，Wave 下午五點就關門，只剩 Blue。Star 雖然開到八點，但 Closed 那一欄寫 Mon.，兩欄都要看。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"136\" viewBox=\"0 0 340 136\" font-family=\"sans-serif\"><rect width=\"340\" height=\"136\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"33\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Pool</text><text x=\"96.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Price</text><text x=\"193.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Open</text><text x=\"295.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Closed</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Blue</text><text x=\"96.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">$100</text><text x=\"193.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9:00–9:00</text><text x=\"295.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">Sun.</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Star</text><text x=\"96.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">$80</text><text x=\"193.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2:00–8:00</text><text x=\"295.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">Mon.</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"33\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Wave</text><text x=\"96.8\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">$60</text><text x=\"193.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">9:00–5:00</text><text x=\"295.5\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">Wed.</text><line x1=\"62.1\" y1=\"4\" x2=\"62.1\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"131.6\" y1=\"4\" x2=\"131.6\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"254.9\" y1=\"4\" x2=\"254.9\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"128\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "english-g6-hard-034",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "DO YOU HAVE OLD STORYBOOKS?\nDon't throw them away! Bring them to Room 205 before Friday. We will send them to a small school in the mountains.\nWhat is this poster for?",
+      "choices": [
+        "To find books for other children.",
+        "To sell old storybooks.",
+        "To ask people to clean Room 205.",
+        "To invite people to the mountains."
+      ],
+      "answer": 0,
+      "explanation": "海報請大家把舊故事書帶來，再送給山上的小學校。它沒有提到價錢，所以不是賣書；Room 205 只是交書的地方。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "Ac-III-1"
+      ]
+    },
+    {
+      "id": "english-g6-hard-035",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Linh's mom sells noodles. One rainy night, an old man came in. He had no money, but Mom gave him a big bowl of noodles. A week later, he came back with a box of vegetables from his farm. \"Now I can pay you,\" he said.\nWhat did the old man mean?",
+      "choices": [
+        "He got a lot of money.",
+        "He wanted to buy vegetables.",
+        "He wanted a job there.",
+        "The vegetables were his thanks."
+      ],
+      "answer": 3,
+      "explanation": "他把自己種的菜送來，當作那碗麵的回報。pay 平常是「付錢」，這裡他付的不是錢，而是心意。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-036",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Ben: Cats are easy. You don't have to walk them.\nMei: Dogs are fun. They love to run with you every day.\nDan: I want a pet, but I'm very busy after school.\nWhich pet is better for Dan, and why?",
+      "choices": [
+        "A cat, because it can run with him.",
+        "A cat, because it doesn't need walks.",
+        "A dog, because it doesn't need walks.",
+        "A dog, because it can walk by itself."
+      ],
+      "answer": 1,
+      "explanation": "Dan 放學後很忙，沒時間遛狗，Ben 說貓不用遛，正好適合他。答案要動物和理由都對，理由也要是對話裡說過的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-037",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Amin was worried about his English test, but it was a piece of cake! He finished it in ten minutes and got 100.\n文中的 a piece of cake 是什麼意思？",
+      "choices": [
+        "一塊蛋糕",
+        "很難的考試",
+        "很簡單的事",
+        "考試的獎品"
+      ],
+      "answer": 2,
+      "explanation": "他十分鐘就寫完，還考一百分，表示考試很簡單。這是英文的習慣說法，不能一個字一個字翻譯。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-038",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "The night market near my home opens at five and closes at midnight. My favorite shop sells fried chicken. It is next to the temple, and I go there with my sister on Saturdays.\n哪一個問題在這段話裡「找不到」答案？",
+      "choices": [
+        "How much is the fried chicken?",
+        "When does the night market open?",
+        "Where is the fried chicken shop?",
+        "Who goes there with the writer?"
+      ],
+      "answer": 0,
+      "explanation": "這段話說了開門時間、店在廟旁邊、和姊妹一起去，就是沒有提到價錢。作答前要回到文中一個一個找。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    },
+    {
+      "id": "english-g6-hard-039",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "圖是 Mei 的年代線。How old was Mei when she got a dog?",
+      "choices": [
+        "Six.",
+        "Nine.",
+        "Twelve.",
+        "Three."
+      ],
+      "answer": 1,
+      "explanation": "Mei 2010 年出生，2019 年養狗，2019 減 2010 是 9 歲。Six 是她搬家時的年紀，Three 是搬家後過了幾年。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"150\" viewBox=\"0 0 340 150\" font-family=\"sans-serif\"><rect width=\"340\" height=\"150\" fill=\"#f7efdb\"/><line x1=\"10\" y1=\"75\" x2=\"330\" y2=\"75\" stroke=\"#33251a\" stroke-width=\"3\"/><line x1=\"50.4\" y1=\"75\" x2=\"50.4\" y2=\"52\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"50.4\" cy=\"75\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"50.4\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">born</text><text x=\"50.4\" y=\"44\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2010</text><line x1=\"164.8\" y1=\"75\" x2=\"164.8\" y2=\"98\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"164.8\" cy=\"75\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"164.8\" y=\"116\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">moved</text><text x=\"164.8\" y=\"136\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2016</text><line x1=\"222\" y1=\"75\" x2=\"222\" y2=\"52\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"222\" cy=\"75\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"222\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">got a dog</text><text x=\"222\" y=\"44\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2019</text><line x1=\"279.2\" y1=\"75\" x2=\"279.2\" y2=\"98\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"279.2\" cy=\"75\" r=\"5\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"279.2\" y=\"116\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">won a race</text><text x=\"279.2\" y=\"136\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2022</text></svg>"
+    },
+    {
+      "id": "english-g6-hard-040",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "圖是六年一班同學上學的方式。Ken says, \"Most students in our class come by car.\" Which fact shows that Ken is wrong?",
+      "choices": [
+        "Eight students come by car, but only four take the bus.",
+        "Six students ride bikes, but only four take the bus.",
+        "Twelve students walk, but only eight come by car.",
+        "Eight students come by car, but only six ride bikes."
+      ],
+      "answer": 2,
+      "explanation": "要說明「搭車的不是最多」，就要找出比 8 人更多的方式，也就是走路的 12 人。其他三句也符合圖表，卻不能反駁 Ken。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">students</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"125\" x2=\"330\" y2=\"125\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"130\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">2</text><line x1=\"44\" y1=\"106\" x2=\"330\" y2=\"106\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"111\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"44\" y1=\"87\" x2=\"330\" y2=\"87\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"92\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">6</text><line x1=\"44\" y1=\"68\" x2=\"330\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"73\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"44\" y1=\"49\" x2=\"330\" y2=\"49\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"54\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">12</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"56.7\" y=\"30\" width=\"45.1\" height=\"114\" fill=\"#2f5f82\"/><rect x=\"127.2\" y=\"87\" width=\"45.1\" height=\"57\" fill=\"#2f5f82\"/><rect x=\"197.7\" y=\"106\" width=\"45.1\" height=\"38\" fill=\"#2f5f82\"/><rect x=\"268.2\" y=\"68\" width=\"45.1\" height=\"76\" fill=\"#2f5f82\"/><text x=\"79.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">walk</text><text x=\"149.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">bike</text><text x=\"220.3\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">bus</text><text x=\"290.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">car</text></svg>"
+    },
+    {
+      "id": "english-g6-hard-041",
+      "unitId": "english-III-reading",
+      "type": "choice",
+      "prompt": "Kai and Lulu each had a small plant. They gave their plants the same water every day. Lulu's plant was by the window. Kai's plant was in a dark room. After a month, Lulu's was green and tall, but Kai's was yellow and thin.\nWhat did Kai's plant need?",
+      "choices": [
+        "More water.",
+        "A bigger room.",
+        "Another month.",
+        "More light."
+      ],
+      "answer": 3,
+      "explanation": "兩株植物的水一樣多，不同的只有一株在窗邊、一株在暗房，所以缺的是 light（光）。相同的條件不會是原因。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-III-3"
+      ]
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "english-g4-teb-001",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "英語單字 father 的中文意思是什麼？",
       "choices": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "english-g4-teb-002",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "英語單字 apple 指的是哪一種食物？",
       "choices": [
@@ -40,7 +40,7 @@
     },
     {
       "id": "english-g4-teb-003",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-sentences",
       "type": "choice",
       "prompt": "What's this? 這個問句的中文意思是什麼？",
       "choices": [
@@ -58,7 +58,7 @@
     },
     {
       "id": "english-g4-teb-004",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "英語單字 Sunday 指的是星期幾？",
       "choices": [
@@ -76,7 +76,7 @@
     },
     {
       "id": "english-g4-teb-005",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "天氣單字 sunny 是形容什麼樣的天氣？",
       "choices": [
@@ -94,7 +94,7 @@
     },
     {
       "id": "english-g4-teb-006",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "英語單字 mother 的中文意思是什麼？",
       "choices": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "english-g4-teb-007",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-sentences",
       "type": "choice",
       "prompt": "I like milk. 這句話的中文意思是什麼？",
       "choices": [
@@ -130,17 +130,17 @@
     },
     {
       "id": "english-g4-teb-008",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-sentences",
       "type": "choice",
       "prompt": "有人問你：Do you like fish? 如果你喜歡，應該怎麼回答？",
       "choices": [
         "Yes, I do.",
-        "No, I don't like it not.",
-        "Yes, I doesn't.",
-        "I am fish."
+        "Yes, I am.",
+        "Yes, I don't.",
+        "Yes, I like."
       ],
       "answer": 0,
-      "explanation": "Do you like fish?（你喜歡魚嗎？）喜歡的話要回答 Yes, I do.（是的，我喜歡。）不喜歡則回答 No, I don't.，其他選項的說法都是錯誤的。",
+      "explanation": "Do you like fish?（你喜歡魚嗎？）用 Do 問，就用 do 答，喜歡是 Yes, I do.。Yes, I am. 要回答 Are you…?；Yes 後面也不能接 don't，前後會矛盾。",
       "difficulty": 2,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -148,7 +148,7 @@
     },
     {
       "id": "english-g4-teb-009",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-sentences",
       "type": "choice",
       "prompt": "A: What's this?  B: ___ a banana. 空格應填入哪一個字？",
       "choices": [
@@ -166,17 +166,17 @@
     },
     {
       "id": "english-g4-teb-010",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "It's rainy today. 今天出門應該帶下列哪一樣東西？",
       "choices": [
+        "sunglasses",
         "kite",
-        "fan",
         "umbrella",
-        "ball"
+        "basketball"
       ],
       "answer": 2,
-      "explanation": "It's rainy today. 的意思是「今天下雨」，所以要帶 umbrella（雨傘）。kite 是風箏、fan 是扇子、ball 是球，都不是雨天需要的東西。",
+      "explanation": "It's rainy today. 的意思是「今天下雨」，所以要帶 umbrella（雨傘）。sunglasses 是太陽眼鏡，晴天才用得到；kite 是風箏，basketball 是籃球，也不適合在雨天玩。",
       "difficulty": 2,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -184,17 +184,17 @@
     },
     {
       "id": "english-g4-teb-011",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "英語單字 brother 的中文意思是什麼？",
       "choices": [
-        "爸爸",
-        "叔叔",
-        "爺爺",
+        "姊姊或妹妹",
+        "叔叔或舅舅",
+        "爺爺或外公",
         "哥哥或弟弟"
       ],
       "answer": 3,
-      "explanation": "brother 的意思是「哥哥或弟弟」，英語中兄弟用同一個字。爸爸是 father，爺爺是 grandfather，uncle 則是叔叔、伯伯或舅舅。",
+      "explanation": "brother 的意思是「哥哥或弟弟」，英語中兄弟用同一個字。姊姊或妹妹是 sister，叔叔或舅舅是 uncle，爺爺或外公是 grandfather。",
       "difficulty": 2,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -202,7 +202,7 @@
     },
     {
       "id": "english-g4-teb-012",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "「星期五」的英語單字是下列哪一個？",
       "choices": [
@@ -220,7 +220,7 @@
     },
     {
       "id": "english-g4-teb-013",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-sentences",
       "type": "choice",
       "prompt": "有人問你：Do you like tea? 如果你不喜歡，應該怎麼回答？",
       "choices": [
@@ -238,7 +238,7 @@
     },
     {
       "id": "english-g4-teb-014",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "英語單字 hamburger 指的是哪一種食物？",
       "choices": [
@@ -256,7 +256,7 @@
     },
     {
       "id": "english-g4-teb-015",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-sentences",
       "type": "choice",
       "prompt": "下列哪一句的英語語序是正確的？",
       "choices": [
@@ -274,7 +274,7 @@
     },
     {
       "id": "english-g4-teb-016",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "Monday（星期一）的隔天是星期幾？",
       "choices": [
@@ -292,7 +292,7 @@
     },
     {
       "id": "english-g4-teb-017",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "It's cloudy. 這句話描述的天氣是什麼樣子？",
       "choices": [
@@ -310,7 +310,7 @@
     },
     {
       "id": "english-g4-teb-018",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-sentences",
       "type": "choice",
       "prompt": "A: What's this?  B: ___  下列哪一個回答最合適？",
       "choices": [
@@ -328,17 +328,17 @@
     },
     {
       "id": "english-g4-teb-019",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "英語單字 grandmother 的中文意思是什麼？",
       "choices": [
         "爺爺或外公",
         "奶奶或外婆",
-        "阿姨",
-        "叔叔"
+        "阿姨或姑姑",
+        "叔叔或舅舅"
       ],
       "answer": 1,
-      "explanation": "grandmother 的意思是「奶奶或外婆」，也就是爸爸或媽媽的媽媽。爺爺或外公是 grandfather，阿姨是 aunt，叔叔是 uncle。",
+      "explanation": "grandmother 的意思是「奶奶或外婆」，也就是爸爸或媽媽的媽媽。爺爺或外公是 grandfather，阿姨或姑姑是 aunt，叔叔或舅舅是 uncle。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -346,7 +346,7 @@
     },
     {
       "id": "english-g4-teb-020",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "I like ___. 想說「我喜歡吃麵」，空格應填入哪一個食物單字？",
       "choices": [
@@ -364,17 +364,17 @@
     },
     {
       "id": "english-g4-teb-021",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "英語單字 sister 的中文意思是什麼？",
       "choices": [
-        "爸爸",
+        "哥哥或弟弟",
         "姊姊或妹妹",
-        "叔叔",
-        "爺爺"
+        "叔叔或舅舅",
+        "阿姨或姑姑"
       ],
       "answer": 1,
-      "explanation": "sister 的意思是「姊姊或妹妹」，英語中姊妹用同一個字。爸爸是 father，叔叔是 uncle，爺爺是 grandfather，都是不同的家庭成員單字。",
+      "explanation": "sister 的意思是「姊姊或妹妹」，英語中姊妹用同一個字。哥哥或弟弟是 brother，叔叔或舅舅是 uncle，阿姨或姑姑是 aunt。",
       "difficulty": 1,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -382,7 +382,7 @@
     },
     {
       "id": "english-g4-teb-022",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "天氣單字 windy 是形容什麼樣的天氣？",
       "choices": [
@@ -400,7 +400,7 @@
     },
     {
       "id": "english-g4-teb-023",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "英語單字 Saturday 指的是星期幾？",
       "choices": [
@@ -418,13 +418,13 @@
     },
     {
       "id": "english-g4-teb-024",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "英語單字 grandfather 的中文意思是什麼？",
       "choices": [
         "爺爺或外公",
         "奶奶或外婆",
-        "阿姨",
+        "阿姨或姑姑",
         "哥哥或弟弟"
       ],
       "answer": 0,
@@ -436,17 +436,17 @@
     },
     {
       "id": "english-g4-teb-025",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
-      "prompt": "英語單字 juice 指的是哪一種飲料？",
+      "prompt": "英語單字 juice 指的是哪一種東西？",
       "choices": [
-        "米飯",
+        "牛奶",
         "果汁",
-        "魚",
-        "蛋"
+        "熱湯",
+        "茶"
       ],
       "answer": 1,
-      "explanation": "juice 的意思是「果汁」，例如：I like juice.（我喜歡果汁。）米飯是 rice，魚是 fish，蛋是 egg，都是食物而不是飲料。",
+      "explanation": "juice 的意思是「果汁」，例如：I like juice.（我喜歡果汁。）牛奶是 milk，湯是 soup，茶是 tea，都可以喝，但是字不同。",
       "difficulty": 2,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -454,7 +454,7 @@
     },
     {
       "id": "english-g4-teb-026",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-sentences",
       "type": "choice",
       "prompt": "有人跟你說 How are you? 下列哪一個回答最合適？",
       "choices": [
@@ -472,7 +472,7 @@
     },
     {
       "id": "english-g4-teb-027",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-sentences",
       "type": "choice",
       "prompt": "A: Do you like dogs?  B: Yes, I ___. 空格應填入哪一個字？",
       "choices": [
@@ -490,7 +490,7 @@
     },
     {
       "id": "english-g4-teb-028",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "今天是 Wednesday（星期三），那麼昨天是星期幾？",
       "choices": [
@@ -508,17 +508,17 @@
     },
     {
       "id": "english-g4-teb-029",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-words",
       "type": "choice",
       "prompt": "It's sunny and hot today. 下列哪一件事最適合在這種天氣做？",
       "choices": [
         "穿厚外套堆雪人",
         "去游泳玩水",
-        "撐傘躲避大雨",
-        "待在家裡發抖取暖"
+        "撐雨傘去踩水",
+        "戴著手套喝熱湯"
       ],
       "answer": 1,
-      "explanation": "It's sunny and hot today. 的意思是「今天又晴又熱」，這種天氣最適合去游泳玩水。堆雪人是下雪冷天做的事，撐傘是下雨天，發抖取暖是冷天，都和又晴又熱不符。",
+      "explanation": "It's sunny and hot today. 的意思是「今天又晴又熱」，最適合去游泳玩水。堆雪人、戴手套喝熱湯是冷天做的事，撐傘踩水是下雨天做的事。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -526,7 +526,7 @@
     },
     {
       "id": "english-g4-teb-030",
-      "unitId": "english-4-mixed",
+      "unitId": "english-II-sentences",
       "type": "choice",
       "prompt": "It's ___ egg. 想表達「這是一顆蛋」，空格應填入哪一個字？",
       "choices": [

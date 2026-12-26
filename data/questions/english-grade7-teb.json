@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "english-g7-teb-001",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "My brother ______ a junior high school student.",
       "choices": [
@@ -22,7 +22,7 @@
     },
     {
       "id": "english-g7-teb-002",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "This is Mary. ______ is my classmate.",
       "choices": [
@@ -40,17 +40,17 @@
     },
     {
       "id": "english-g7-teb-003",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "There is ______ egg on the table.",
       "choices": [
         "a",
         "an",
         "two",
-        "some"
+        "many"
       ],
       "answer": 1,
-      "explanation": "egg（蛋）以母音開頭，前面的不定冠詞要用 an，不能用 a。There is 後面接單數名詞，所以 two（兩個）和 some（一些）也不合文法。全句意思是：桌上有一顆蛋。",
+      "explanation": "egg（蛋）以母音開頭，前面的不定冠詞要用 an，不能用 a。There is 後面接單數名詞，two（兩個）和 many（許多）後面要接複數 eggs，所以也不對。全句意思是：桌上有一顆蛋。",
       "difficulty": 1,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -58,7 +58,7 @@
     },
     {
       "id": "english-g7-teb-004",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "There ______ many books in the school library.",
       "choices": [
@@ -76,7 +76,7 @@
     },
     {
       "id": "english-g7-teb-005",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "I ______ go to school by bus.",
       "choices": [
@@ -94,7 +94,7 @@
     },
     {
       "id": "english-g7-teb-006",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-reading",
       "type": "choice",
       "prompt": "We use our ______ to see things.",
       "choices": [
@@ -112,7 +112,7 @@
     },
     {
       "id": "english-g7-teb-007",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-reading",
       "type": "choice",
       "prompt": "A: How are you today? B: ______",
       "choices": [
@@ -130,7 +130,7 @@
     },
     {
       "id": "english-g7-teb-008",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "My sister ______ English for one hour every day.",
       "choices": [
@@ -148,7 +148,7 @@
     },
     {
       "id": "english-g7-teb-009",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "Ken doesn't ______ up early on Sundays.",
       "choices": [
@@ -166,7 +166,7 @@
     },
     {
       "id": "english-g7-teb-010",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "This bike is not mine. It is ______.",
       "choices": [
@@ -184,7 +184,7 @@
     },
     {
       "id": "english-g7-teb-011",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "______ your father cook dinner every day?",
       "choices": [
@@ -202,7 +202,7 @@
     },
     {
       "id": "english-g7-teb-012",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "______ there any milk in the fridge?",
       "choices": [
@@ -220,7 +220,7 @@
     },
     {
       "id": "english-g7-teb-013",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-reading",
       "type": "choice",
       "prompt": "Lisa is thirsty. She wants something to ______.",
       "choices": [
@@ -238,7 +238,7 @@
     },
     {
       "id": "english-g7-teb-014",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "Mr. Wang is never late for work. He ______ comes to the office on time.",
       "choices": [
@@ -256,7 +256,7 @@
     },
     {
       "id": "english-g7-teb-015",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-reading",
       "type": "choice",
       "prompt": "A: What does your mother do? B: ______",
       "choices": [
@@ -274,7 +274,7 @@
     },
     {
       "id": "english-g7-teb-016",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "下列哪一個句子文法完全正確？",
       "choices": [
@@ -292,7 +292,7 @@
     },
     {
       "id": "english-g7-teb-017",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-reading",
       "type": "choice",
       "prompt": "閱讀短文並回答問題：Amy gets up at six every morning. She has breakfast with her family and then goes to school by bike. After school, she plays basketball with her friends in the park. — How does Amy go to school?",
       "choices": [
@@ -310,7 +310,7 @@
     },
     {
       "id": "english-g7-teb-018",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-reading",
       "type": "choice",
       "prompt": "閱讀短文並回答問題：It is Sunday. The park is full of people. Some are jogging, and some are flying kites. Ben is sitting under a big tree and reading a comic book. — Which is true?",
       "choices": [
@@ -328,7 +328,7 @@
     },
     {
       "id": "english-g7-teb-019",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "A: ______ is your English class? B: It's at ten o'clock in the morning.",
       "choices": [
@@ -346,7 +346,7 @@
     },
     {
       "id": "english-g7-teb-020",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-reading",
       "type": "choice",
       "prompt": "In a shop. A: ______ B: Yes, please. I'm looking for a cap for my son.",
       "choices": [
@@ -364,7 +364,7 @@
     },
     {
       "id": "english-g7-teb-021",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "______ are my new shoes. Do you like them?",
       "choices": [
@@ -382,7 +382,7 @@
     },
     {
       "id": "english-g7-teb-022",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "A: Can you swim? B: Yes, I ______.",
       "choices": [
@@ -400,7 +400,7 @@
     },
     {
       "id": "english-g7-teb-023",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "Peggy's birthday is ______ July.",
       "choices": [
@@ -418,7 +418,7 @@
     },
     {
       "id": "english-g7-teb-024",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "How many ______ are there in your classroom?",
       "choices": [
@@ -436,17 +436,17 @@
     },
     {
       "id": "english-g7-teb-025",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "Be quiet! The baby ______ in the bedroom now.",
       "choices": [
         "sleep",
-        "sleeps",
+        "are sleeping",
         "is sleeping",
         "slept"
       ],
       "answer": 2,
-      "explanation": "now（現在）和 Be quiet!（安靜）都提示動作此刻正在進行，要用現在進行式 be + Ving，主詞單數用 is sleeping。sleep 和 sleeps 是現在簡單式表習慣，slept 是過去式，都不符合「正在」的語意。全句意思是：安靜！寶寶現在正在臥室睡覺。",
+      "explanation": "now（現在）和 Be quiet!（安靜）都提示動作此刻正在進行，要用現在進行式 be + Ving；The baby 是單數，所以用 is sleeping，不用 are。slept 是過去式，不符合「正在」的語意。全句意思是：安靜！寶寶現在正在臥室睡覺。",
       "difficulty": 2,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -454,7 +454,7 @@
     },
     {
       "id": "english-g7-teb-026",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "______ umbrella is this? It's Nancy's.",
       "choices": [
@@ -472,7 +472,7 @@
     },
     {
       "id": "english-g7-teb-027",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-grammar",
       "type": "choice",
       "prompt": "Tom likes math, ______ his sister doesn't like it at all.",
       "choices": [
@@ -490,17 +490,17 @@
     },
     {
       "id": "english-g7-teb-028",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-reading",
       "type": "choice",
       "prompt": "閱讀短文並回答問題：Today is Kevin's birthday. His mother makes a big cake for him. In the evening, his friends come to his house and bring him many presents. They sing, play games, and eat the cake together. — Why do Kevin's friends come to his house?",
       "choices": [
-        "Because they want to sleep.",
+        "Because it is a school day.",
         "Because it is his birthday.",
-        "Because they are hungry.",
-        "Because they go to school."
+        "Because he is sick in bed.",
+        "Because his mother is a cook."
       ],
       "answer": 1,
-      "explanation": "短文說今天是凱文的生日，晚上朋友們帶著許多禮物到他家，可知他們是為了慶生而來，答案是「因為今天是他的生日」。短文大意：今天是凱文生日，媽媽做了大蛋糕，朋友們晚上帶禮物到他家，一起唱歌、玩遊戲、吃蛋糕。其他選項在文中都沒有提到，屬於憑空猜測。",
+      "explanation": "短文說今天是凱文的生日，晚上朋友們帶著許多禮物到他家，可知他們是為了慶生而來。文中的 mother 做蛋糕是為了慶生，沒有說她是廚師；也沒有提到生病或上學。",
       "difficulty": 3,
       "status": "published",
       "author": "taiwan-exam-bank",
@@ -508,7 +508,7 @@
     },
     {
       "id": "english-g7-teb-029",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-reading",
       "type": "choice",
       "prompt": "A: How much are these two comic books? B: ______",
       "choices": [
@@ -526,7 +526,7 @@
     },
     {
       "id": "english-g7-teb-030",
-      "unitId": "english-7-mixed",
+      "unitId": "english-IV-reading",
       "type": "choice",
       "prompt": "A: How often do you play basketball after school? B: ______",
       "choices": [
