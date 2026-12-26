@@ -1,0 +1,178 @@
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -1,3 +1,4 @@
++import { atGate } from '../../../assets/map/living049/gate.ts';
+ import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
+ import { PlantLayout } from '../../../assets/maps/turns/planting.ts';
+ import { lowPlant, obscures, storySite } from '../../../assets/maps/turns/roadside.ts';
+@@ -37,6 +38,16 @@
+ interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌：幾公尺高，null 是裱在木牌上。前面的樹要讓開 */ tall?: number | null }
+ interface Landmark { parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number }
+
++// 在長明城先解碼城門。首次使用或換鎮即放手，沿用地標原有的貼圖回收。
++let outside: { image?: HTMLImageElement; pending: Promise<HTMLImageElement | null> } | undefined;
++export function cityGate(home: boolean) {
++  if (!home) { outside = undefined; return; }
++  if (outside) return;
++  const pending = loadImage(RELIEF.castle!).catch(() => null);
++  outside = {pending};
++  void pending.then(image => { if (image && outside?.pending === pending) outside.image = image; });
++}
++
+ let held: Art | null = null;
+ /** 地面、樹石與橋：第一次走進王國時載入，之後一直留著 */
+ export async function landArt(): Promise<Art> {
+@@ -199,6 +210,8 @@
+       const d = Math.hypot(f.gate.at.x - x, f.gate.at.y - y);
+       if (d < dist) { gate = f.gate; dist = d; source = sizes[f.key]?.[0] ?? Infinity; }
+     }
++    if (gate && gate.at.x === this.realm.k.center.at[0]*S && gate.at.y === this.realm.k.center.at[1]*S)
++      return atGate(x - gate.at.x, y - gate.at.y, w, h);
+     const frame = framing(x, y, w, h, gate);
+     // 近看時避免低解析度入口放大過頭。離開外圈平順恢復，不改建物尺寸。
+     if (gate && frame.zoom * gate.width > source) {
+@@ -291,9 +304,13 @@
+     const { scene } = this, id = f.key.startsWith('relief-') ? f.key : `land-${f.key}`;
+     this.pending.add(f);
+     const loading = !scene.textures.exists(id);
++    let warm = false;
+     try {
+       if (loading) {
+-        const img = await loadImage(f.url);
++        const gate = id === 'relief-castle' ? outside : undefined;
++        if (gate) outside = undefined;
++        warm = !!gate?.image;
++        const img = gate?.image ?? ((gate && await gate.pending) || await loadImage(f.url));
+         if (this.gone || !this.wanted.has(f)) return;
+         if (!scene.textures.exists(id)) {
+           if (f.tall === null) scene.textures.addCanvas(id, boardOf(img));
+@@ -309,7 +326,7 @@
+       // 有地基的建築已把接地陰影畫進地面，避免再疊一層放大的腳影。
+       const grounded = f.gate && this.ground.entries.some((e) => e.base?.x === f.x && e.base.y === f.y);
+       const view = scene.cameras.main.worldView;
+-      const late = loading && !this.still &&
++      const late = loading && !warm && !this.still &&
+         f.x + img.displayWidth / 2 + 40 >= view.x && f.x - img.displayWidth / 2 - 40 <= view.right &&
+         f.y + 64 >= view.y && f.y - img.displayHeight - 64 <= view.bottom;
+       const item: Landmark = { img, parts, rise: late ? 0 : 1 };
+@@ -339,7 +356,8 @@
+         const pos = caption(view, f.x, name.displayWidth / 2 + 10, img.displayWidth);
+         name.x = pos.x; name.setAlpha(pos.alpha * img.alpha);
+       } else name.setAlpha(img.alpha);
+-      const home = nameTop(f, img);
++      // 城牆延伸到畫外時仍可讀出地名，標在門楣上方，不貼著螢幕滑動。
++      const home = f.key === 'relief-castle' ? f.y - 164 : nameTop(f, img);
+       name.y = !covers(party, name, home, name.y === home ? 0 : 6) ? home : f.gate ? home - 96 : f.y - img.displayHeight - name.displayHeight;
+     }
+     for (const trees of this.groves.values()) for (const g of trees) {
+--- a/src/ui/world/index.ts
++++ b/src/ui/world/index.ts
+@@ -1,3 +1,4 @@
++import { cityGate } from './country.ts';
+ import { compact, ImageQueue, TownSheets } from '../../../assets/map/town048/stream.ts';
+ import { forgetBounds } from './gait.ts';
+ /** 遊戲世界的外殼：啟動 Phaser、處理解析度、切換三個場景 */
+@@ -97,7 +98,7 @@
+     this.game.scene.start(key, { ...data, dpr: this.dpr, still: this.still });
+   }
+   kingdom(data: Rest<KingdomInit>): void { this.only('kingdom', data); }
+-  zone(data: Rest<ZoneInit>): void { this.only('zone', data); }
++  zone(data: Rest<ZoneInit>): void { cityGate(!!data.zone.home && !data.alone); this.only('zone', data); }
+   /** 走長路時地圖收起來；長路有自己的畫布（src/ui/road/） */
+   rest(): void { this.battleImages.cancel(); this.place = null; this.towns.plan([]); this.releasePrevious(); for (const k of ['kingdom', 'zone', 'battle']) this.game.scene.stop(k); }
+   /** 戰鬥時地圖只是睡著，結束後回到原地 */
+--- a/src/ui/world/ground.ts
++++ b/src/ui/world/ground.ts
+@@ -4,7 +4,9 @@
+ import { coping, recess, threshold, wallShade } from '../../../assets/map/terrain048/interior.ts';
+ import { daylight, deck, interior } from '../../../assets/map/terrain048/wood.ts';
+ import { TILE, tileAt } from '../../engine/map.ts';
+-import { canvas, Ink, INK, type Pt } from './ink.ts';
++import { canvas, Ink, INK } from './ink.ts';
++
++import { abutment, dirtRoad, gravel } from '../../../assets/map/paths049/soil.ts';
+
+ const T = TILE;
+ export type Material = 'snow' | 'grass' | 'dirt' | 'cobble' | 'flag' | 'water' | 'plank';
+@@ -55,30 +57,7 @@
+
+ type Has = (c: number, r: number) => boolean;
+ const tuft = (ink: Ink, x: number, y: number, s = 1) => { for (let i = -2; i <= 2; i++) ink.line([[x + i * 1.7 * s, y], [x + i * 3.1 * s, y - (8 - Math.abs(i) * 1.6) * s]], 1.3, i % 2 ? '#56652c' : '#7b8a41', 0.95, 0.2); };
+-const pebble = (ink: Ink, x: number, y: number, r: number) => { const g = ink.g; g.fillStyle = INK; g.globalAlpha = 0.25; g.beginPath(); g.ellipse(x + 1, y + r * 0.5, r * 1.3, r * 0.7, 0, 0, 7); g.fill(); g.globalAlpha = 1; g.fillStyle = '#cfc2a2'; g.strokeStyle = INK; g.lineWidth = 0.9; g.beginPath(); g.ellipse(x, y, r * 1.2, r * 0.8, 0, 0, 7); g.fill(); g.stroke(); };
+-const flower = (ink: Ink, x: number, y: number, c: string) => { ink.line([[x, y], [x, y - 6]], 1, '#56652c', 1, 0); const g = ink.g; g.fillStyle = c; for (let i = 0; i < 5; i++) { const a = i * 1.257; g.beginPath(); g.arc(x + Math.cos(a) * 1.9, y - 7 + Math.sin(a) * 1.9, 1.5, 0, 7); g.fill(); } g.fillStyle = '#e8c65a'; g.beginPath(); g.arc(x, y - 7, 1.2, 0, 7); g.fill(); };
+-
+-/** 車轍：沿著一整段直路壓出來的凹痕 */
+-function ruts(ink: Ink, cols: number, rows: number, dirt: Has): void {
+-  const run = (n: number, m: number, at: (i: number, k: number) => Pt, has: (i: number, k: number) => boolean) => {
+-    for (let i = 0; i < n; i++) for (let k = 0; k < m; k++) {
+-      if (!has(i, k) || has(i, k - 1)) continue;
+-      let e = k; while (e < m && has(i, e)) e++;
+-      if (e - k < 5) continue;
+-      const pts: Pt[] = []; for (let j = k; j < e; j++) { const [x, y] = at(i, j); pts.push([x + ink.rnd(-3, 3), y + ink.rnd(-3, 3)]); }
+-      for (const [w, c, a, o] of [[6, '#a07b48', 0.45, 0], [2, '#7c5a32', 0.55, 1.4]] as const) {
+-        const g = ink.g, mid = (q: number): Pt => { const p = pts[Math.min(Math.max(q, 0), pts.length - 1)]!, n = pts[Math.min(q + 1, pts.length - 1)]!; return [(p[0] + n[0]) / 2 + o, (p[1] + n[1]) / 2 + o]; };
+-        g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'butt';
+-        // 兩端漸漸淡掉；遇到岔路時不會突然斷開
+-        for (let q = 1; q < pts.length - 1; q++) { const [x, y] = mid(q - 1), [u, v] = pts[q]!, [m, n] = mid(q); g.globalAlpha = a * Math.min(1, 0.35 * Math.min(q, pts.length - 1 - q)); g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(u + o, v + o, m, n); g.stroke(); }
+-        g.globalAlpha = 1; g.lineCap = 'round';
+-      }
+-    }
+-  };
+-  const h = T / 2;
+-  run(cols, rows, (c, r) => [c * T + h, r * T + h], (c, r) => dirt(c, r));
+-  run(rows, cols, (r, c) => [c * T + h, r * T + h], (r, c) => dirt(c, r));
+-}
++const flower = (ink: Ink, x: number, y: number, c: string) => { ink.line([[x, y], [x, y - 6]], 1, '#56652c', 1, 0); const g = ink.g; g.fillStyle = c; for (let i = 0; i < 5; i++) { const a = i * 1.257; g.beginPath(); g.arc(x + Math.cos(a) * 1.3, y - 7 + Math.sin(a) * 1.3, 1.2, 0, 7); g.fill(); } g.fillStyle = '#e8c65a'; g.beginPath(); g.arc(x, y - 7, 1.2, 0, 7); g.fill(); };
+
+ /** 戶外地面。rows 可以多畫幾列，讓道路與樹林延伸到操作鈕底下 */
+ export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles): HTMLCanvasElement {
+@@ -102,12 +81,12 @@
+       }
+     }
+     if (kinds.has('dirt') || kinds.has('cobble')) {
+-      cover(g,cols,rows,is('dirt','cobble'),texture(g,tiles('dirt'),1.37,1.12),3,8,'#5a4a22bb',5);
+-      ruts(ink,cols,rows,is('dirt'));
++      dirtRoad(g,cols,rows,cell,is('dirt','cobble'),is('dirt'),texture(g,tiles('dirt'),1.37,1.12),snowy);
+     }
+     if (kinds.has('cobble')) cover(g,cols,rows,is('cobble'),texture(g,tiles('cobble'),1,.84),-2,9,'#4a3a22cc',3);
+     if (kinds.has('flag')) cover(g,cols,rows,is('flag'),texture(g,tiles('flag'),1,.84),4,3,'#2b2015cc',6);
+-    vergeLight(g,zone,is);
++    // 泥路的陰影已沿連續輪廓畫好，只保留石階的逐格迎光。
++    vergeLight(g,zone,(...allowed)=>is(...allowed.filter(kind=>kind!=='dirt')));
+     // 水岸：北岸看得到土壁；河邊有蘆葦與睡蓮，海面只有細浪，崖外是一團團雲霧
+     each(is('water'), (x, y, c, r) => {
+       const wet = is('water');
+@@ -119,24 +98,25 @@
+       if (bank !== null && ink.rnd() < 0.5) { const a = x + ink.rnd(6, T - 6); for (let i = 0; i < 5; i++) { const b = a + i * 3 - 6, tall = ink.rnd(12, 21); ink.line([[b, bank], [b + ink.rnd(-3, 3), bank - tall]], 1.5, '#5f6d33', 1, 0.3); if (i % 2) ink.line([[b, bank - tall + 1], [b, bank - tall + 7]], 3, '#7a4f2a', 1, 0); } }
+       else if (ink.rnd() < 0.2) for (let i = 0; i < 3; i++) { const a = x + ink.rnd(8, T - 8), b = y + ink.rnd(14, T - 10); g.fillStyle = '#7f9651'; g.strokeStyle = INK; g.lineWidth = 0.9; g.beginPath(); g.ellipse(a, b, 5.5, 3.2, 0, 0.35, 6); g.lineTo(a, b); g.closePath(); g.fill(); g.stroke(); }
+     });
+-    if (zone.rows.some(row=>row.includes('B'))) deck(g,zone,rows,cell,tiles('plank'));
++    if (zone.rows.some(row=>row.includes('B'))) {
++      each((c,r)=>cell(c,r)==='B',(x,y,c,r)=>abutment(g,x,y,c,r,cell,snowy));
++      deck(g,zone,rows,cell,tiles('plank'));
++    }
+     // 建築與樹在地上的影子：光從左上來
+     const shadow = (x: number, y: number, rx: number, ry: number, a: number) => { g.save(); g.translate(x, y); g.scale(1, ry / rx); ink.blot(0, 0, rx, '#2a2410', a); g.restore(); };
+     for (const o of zone.objects) if (o.kind === 'building') { const [w, h] = o.size ?? [1, 1]; shadow((o.at[0] + w / 2) * T + 14, (o.at[1] + h) * T - 4, w * T * 0.66, 34, 0.5); shadow((o.at[0] + w) * T + 8, (o.at[1] + h) * T - 18, 40, 42, 0.32); }
+     each((c, r) => cell(c, r) === 'T', (x, y) => shadow(x + T / 2 + 9, y + T - 5, 46, 17, 0.5));
+     // 草叢蓋過路緣，花草只長在草地
+-    const road = is('dirt', 'cobble');
+     each(is('grass'), (x, y, c, r) => {
+       if (cell(c, r) === 'H') return;
+       if (snowy) { if (ink.rnd() < 0.16) tuft(ink, x + ink.rnd(8, T - 8), y + ink.rnd(12, T - 6), ink.rnd(0.6, 0.9)); return; }
+-      for (const [dc, dr] of [[-1, 0], [1, 0], [0, -1], [0, 1]] as const) if (road(c + dc, r + dr)) for (let i = 0; i < 2; i++) { const k = ink.rnd(4, T - 4), e = ink.rnd(-1, 6); tuft(ink, dc ? x + (dc > 0 ? T - e : e) : x + k, dr ? y + (dr > 0 ? T - e : e + 5) : y + k, ink.rnd(0.7, 1)); }
+       const p = ink.rnd(), a = x + ink.rnd(8, T - 8), b = y + ink.rnd(12, T - 6);
+-      if (p < 0.34) tuft(ink, a, b, ink.rnd(0.8, 1.25));
+-      else if (p < 0.5 && zone.term === 'winter') { tuft(ink, a, b, 0.7); pebble(ink, a + 9, b + 2, 2); }
+-      else if (p < 0.5) { const tone = ['#b8412c', '#f3ead0', '#5b73a4', '#d9a53a'][Math.floor(ink.rnd(0, 4))]!; for (let i = 0; i < 4; i++) flower(ink, a + ink.rnd(-11, 11), b + ink.rnd(-7, 7), tone); }
+-      else if (p < 0.6) { pebble(ink, a, b, ink.rnd(2.5, 4.5)); pebble(ink, a + 8, b + 3, 2); }
++      if (p < 0.19) tuft(ink, a, b, ink.rnd(0.8, 1.25));
++      else if (p < 0.27 && zone.term === 'winter') { tuft(ink, a, b, 0.7); gravel(g, a + 9, b + 2, 2); }
++      else if (p < 0.27) { const tone = ['#bd854c', '#e5dbbe', '#b6a5a8', '#d9a53a'][Math.floor(ink.rnd(0, 4))]!; for (let i = 0; i < 4; i++) flower(ink, a + ink.rnd(-11, 11), b + ink.rnd(-7, 7), tone); }
++      else if (p < 0.36) { gravel(g, a, b, ink.rnd(2.5, 4.5)); gravel(g, a + 8, b + 3, 2); }
+     });
+-    each(is('dirt'), (x, y) => { if (ink.rnd() < 0.5) pebble(ink, x + ink.rnd(6, T - 6), y + ink.rnd(6, T - 6), ink.rnd(1.2, 2.8)); });
++    each(is('dirt'), (x, y) => { if (ink.rnd() < 0.26) gravel(g, x + ink.rnd(6, T - 6), y + ink.rnd(6, T - 6), ink.rnd(1.2, 2.8)); });
+   }, 11);
+ }
+
