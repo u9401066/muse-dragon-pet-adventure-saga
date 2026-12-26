@@ -3,13 +3,13 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { questionSchema } from '../src/content/schema.ts';
 import { socialBatch, socialById, socialQuestion, socialSkills } from '../src/engine/socialgen.ts';
-import { badSums, bearing, best, chart, faults, fillAt, grid, mismatch, nums, one, opposite, quarter, read, table, total, type Figure, type Rule } from './figure-reader.ts';
+import { badSums, bearing, best, chart, faults, fillAt, grid, mismatch, nums, one, opposite, quarter, read, table, total, truth, type Figure, type Rule } from './figure-reader.ts';
+import { SOCIAL4 } from './socialgen-judge4.ts';
+import { SOCIAL6 } from './socialgen-judge6.ts';
+import { SOCIAL7 } from './socialgen-judge7.ts';
 
-const SEEDS = 300, LIMIT: Record<number, number> = { 3: 60, 5: 100 };
+const SEEDS = 300, LIMIT: Record<number, number> = { 3: 60, 4: 95, 5: 100, 6: 110, 7: 120 };
 const spread = (i: number): number => (i * 3331 + 17) % 1_000_000;
-/** 每個說法用一條規則判斷對錯；沒有規則的說法算出錯題 */
-type Judge = readonly [RegExp, (m: string[]) => boolean];
-const truth = (rules: readonly Judge[]) => (c: string): boolean => { const hit = rules.filter(([re]) => re.test(c)); if (hit.length !== 1) throw new Error(`有 ${hit.length} 種判斷：${c}`); return hit[0]![1]([...hit[0]![0].exec(c)!]); };
 
 // ── 讀圖 ─────────────────────────────────
 
@@ -212,7 +212,11 @@ const units = (JSON.parse(readFileSync('data/curriculum.json', 'utf-8')) as { su
 const codes = (JSON.parse(readFileSync('data/curriculum-map.json', 'utf-8')) as { subject: string; grade: number; code: string }[]).filter((e) => e.subject === '社會');
 const idPattern = new RegExp((JSON.parse(readFileSync('data/question-schema.json', 'utf-8')) as { $defs: { question: { properties: { id: { pattern: string } } } } }).$defs.question.properties.id.pattern);
 
-for (const grade of [3, 5]) {
+const RULES: Record<number, Record<string, Rule[]>> = { 3: GRADE3, 4: SOCIAL4, 5: GRADE5, 6: SOCIAL6, 7: SOCIAL7 }, GRADES = [3, 4, 5, 6, 7];
+/** 後來加的題：可變的數字少一些，正解也不可以老是最長 */
+const later = (grade: number): boolean => ![3, 5].includes(grade);
+
+for (const grade of GRADES) {
   describe(`smoke：${grade} 年級社會出題`, () => {
     test('單元與代碼都在課綱裡', () => {
       const skills = socialSkills(grade);
@@ -227,22 +231,23 @@ for (const grade of [3, 5]) {
 
     for (const s of socialSkills(grade)) for (const d of s.difficulties) {
       test(`${s.name} 難度 ${d}：由題幹與圖重算相符，選項與圖合理`, () => {
-        const bad: string[] = [], seen = new Set<string>(), where = [0, 0, 0, 0];
+        const bad: string[] = [], seen = new Set<string>(), where = [0, 0, 0, 0]; let longest = 0;
         for (let i = 0; i < SEEDS; i++) {
           const q = socialQuestion(grade, s.id, d, spread(i)), lines = [q.prompt, ...q.choices!, q.explanation], all = lines.join('\n');
           // 人名、選項順序不同不算不同的題目
-          seen.add(q.prompt.replace(/^(?:[\u4e00-\u9fff]{2}(?=上午|帶了|要買|有 |每星期|從|站在|看完|月初|要選|要在))|[\u4e00-\u9fff]{2}村/g, '') + [...q.choices!].sort().join('|') + (q.figure ?? '')); where[q.answer as number]!++;
-          bad.push(...mismatch((grade === 3 ? GRADE3 : GRADE5)[s.id] ?? [], q), ...badSums(q.explanation).map((c) => `解析算錯：${c}（${q.prompt}）`), ...(q.figure ? faults(read(q.figure)).map((c) => `圖：${c}（${q.prompt}）`) : []));
+          seen.add(q.prompt.replace(/^(?:[\u4e00-\u9fff]{2}(?=上午|帶了|要買|有 |每星期|從|站在|看完|月初|要選|要在))|[\u4e00-\u9fff]{2}村/g, '') + [...q.choices!].sort().join('|') + (q.figure ?? '')); where[q.answer as number]!++; if (q.choices!.every((c, k) => k === q.answer || c.length < q.choices![q.answer as number]!.length)) longest++;
+          bad.push(...mismatch(RULES[grade]![s.id] ?? [], q), ...badSums(q.explanation).map((c) => `解析算錯：${c}（${q.prompt}）`), ...(q.figure ? faults(read(q.figure)).map((c) => `圖：${c}（${q.prompt}）`) : []));
           if (new Set(q.choices).size !== 4) bad.push(`選項重複：${q.choices!.join('|')}`);
-          if (/NaN|undefined|null|Infinity|[-−]\d|\.\d{3}/.test(all) || q.choices!.some((c) => nums(c)[0] === 0 && !/ 分|^掛 0 顆/.test(c))) bad.push(`數字不合理：${all}`);
+          if (/NaN|undefined|null|Infinity|[-−]\d|\.\d{3}/.test(all) || q.choices!.some((c) => nums(c)[0] === 0 && !/ [分時]|^掛 0 顆/.test(c))) bad.push(`數字不合理：${all}`);
           if (/[濕污濶台]|單元|年級|學科/.test(all)) bad.push(`用字：${all}`);
           if (q.prompt.length > LIMIT[grade]!) bad.push(`太長：${q.prompt}`);
           for (const t of lines) if (/ {2}|[\u4e00-\u9fff][\dA-Z]|[\dA-Z][\u4e00-\u9fff]|(?<!=) [，。？、]/.test(t)) bad.push(`空格不對：${t}`);
           if (!questionSchema.safeParse(q).success || !idPattern.test(q.id)) bad.push(`格式不合：${q.id}`);
         }
         expect(bad.slice(0, 5)).toEqual([]);
-        expect(seen.size).toBeGreaterThan(120); // 每種難度遠多於 40 種考點組合
+        expect(seen.size).toBeGreaterThan(later(grade) ? 30 : 120); // 每種難度遠多於 12 種考點組合
         expect(Math.min(...where)).toBeGreaterThan(SEEDS * 0.15); // 正解位置分散
+        if (later(grade)) expect(longest).toBeLessThan(SEEDS * 0.45);
       });
     }
   });
@@ -250,7 +255,7 @@ for (const grade of [3, 5]) {
 
 describe('edge：題號還原與不存在的題目', () => {
   test('同一個種子永遠同一題，由題號可以還原整題', () => {
-    for (const grade of [3, 5]) for (const s of socialSkills(grade)) for (const d of s.difficulties) for (const seed of [0, 7, 1000, 999_999]) {
+    for (const grade of GRADES) for (const s of socialSkills(grade)) for (const d of s.difficulties) for (const seed of [0, 7, 1000, 999_999]) {
       const q = socialQuestion(grade, s.id, d, seed);
       expect(socialQuestion(grade, s.id, d, seed)).toEqual(q);
       expect(socialById(q.id)).toEqual(q);
@@ -259,7 +264,7 @@ describe('edge：題號還原與不存在的題目', () => {
 
   test('別科、寫法不同、不存在的題號都還原不出來', () => {
     for (const id of ['social-g3-hub-001', 'science-g3-gen-grid-1-007', 'social-g3-gen-grid-1-0007', 'social-g3-gen-grid-4-007', 'social-g3-gen-none-1-007', 'social-g4-gen-grid-1-007', '']) expect(socialById(id)).toBeUndefined();
-    expect(socialSkills(4)).toEqual([]);
+    expect(socialSkills(2)).toEqual([]);
     expect(() => socialQuestion(3, 'grid', 1, -1)).toThrow();
     expect(() => socialQuestion(4, 'grid', 1, 1)).toThrow();
   });

@@ -8,13 +8,11 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 from PIL import Image
 
-# 圖包開頭 → (最長邊, 畫質)。手機畫面寬約 390 點、三倍密度；立繪只佔半個畫面高
-RULES = {
-    'scene': (900, 58), 'face': (660, 70), 'foe': (780, 74), 'trek': (700, 70), 'wayside': (960, 62), 'map': (2048, 74), 'stations': (1800, 74),
-    'opening': (1920, 68), 'motion': (4096, 74), 'atlas': (4096, 74), 'goods': (4096, 74), 'spells': (4096, 74), 'worn': (4096, 74), 'land': (4096, 74), 'wood': (4096, 74),
-}
-# 沒有放進圖包、自己一個檔的圖
-ALONE = (4096, 74)
+# 圖包開頭 → (最長邊, 畫質)。主人要求維持高品質（2026-12-26）：能不縮就不縮，把 256 MB 用滿。
+# 插圖、怪物、地圖都保留原尺寸；只有對話立繪縮到半個畫面高在三倍密度手機上的大小。沒列出來的一律用原圖
+FULL = 4096
+RULES = {'scene': (FULL, 57), 'face': (760, 74), 'foe': (FULL, 80), 'map': (FULL, 82), 'stations': (FULL, 82), 'trek': (FULL, 82), 'motion': (FULL, 84)}
+ALONE = (FULL, 82)
 
 
 def slim(job):

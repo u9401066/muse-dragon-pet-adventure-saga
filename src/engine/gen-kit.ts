@@ -29,3 +29,8 @@ export function claims(r: Rng, q: string, list: readonly Claim[], more: Partial<
   const a = r.of(yes);
   return { q, a: a.t, w: no.map((c) => c.t), s: flip ? `「${a.t}」不對：${a.why}。其他三句都和資料相符。` : `${a.why}，所以「${a.t}」正確。「${no[0]!.t}」不對，因為${no[0]!.why}。`, ...more };
 }
+/** 同 claims；最像的錯誤說法和正解用同一個理由時，解析不重複說兩次 */
+export function oneTrue(r: Rng, q: string, list: readonly Claim[], more: Partial<Draft> = {}): Draft | null {
+  const d = claims(r, q, list, more), why = d && list.find((c) => c.t === d.a)!.why;
+  return d && (d.s.includes(`不對，因為${why}。`) ? { ...d, s: `${why}，所以「${d.a}」正確。其他三句都和資料不合。` } : d);
+}
