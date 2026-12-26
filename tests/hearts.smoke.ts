@@ -47,7 +47,7 @@ describe('smoke：心石', () => {
     for (const l of LOOKS) if (typeof l.needs !== 'number') expect(formOf(l.needs)).toBe(l);
     expect([3, 4, 5].map((n) => formOf(BREATHS.slice(0, n))?.id)).toEqual(['starry', 'aurora', 'myriad']);
   });
-  test('越往下越難；兩個年級、五道門、每一層都有足夠的題目', () => {
+  test('越往下越難；五個年級、五道門、每一層都有足夠的題目', () => {
     for (const won of [0, 1, 9]) for (let l = 1; l < LAYERS; l++) {
       expect(guardOf(l, won).hp).toBeGreaterThan(guardOf(l - 1, won).hp);
       expect(Math.min(...levelsOf(l, won))).toBeGreaterThan(Math.min(...levelsOf(l - 1, won)));

@@ -20,6 +20,9 @@ test('每一塊碎片都接在已出版的劇本上，同一條線索不重複',
 test('三、四年級的主線，每一幕走完都多一條線索', () => {
   for (const id of ids) if (/^(m[34]|ch-g[34])-/.test(id)) expect(cluesFrom(id).length, id).toBeGreaterThan(0);
 });
+test('四年級寒假的主線，每一幕走完都多一條線索', () => {
+  for (const id of ['ch-g4-flour-bin', 'm4-white-line', 'm4-behind-door', 'm4-moth-lamp', 'm4-half-sentence', 'm4-one-seat', 'm4-wax-seal']) expect(cluesFrom(id).length, id).toBeGreaterThan(0);
+});
 test('線索不會先說出後面的祕密', () => {
   expect(JSON.stringify(threads.filter((t) => t.pieces.every((x) => /3-/.test(x.from))))).not.toMatch(/灰渡|緘默|誓約|蕾雅|小蘆|收養|刮頁|艾薇|國王/);
   // 四年級：老先生是誰、刮過的那句話，整年都沒有說破

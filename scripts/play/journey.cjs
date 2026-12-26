@@ -1,4 +1,4 @@
-// 整趟連續試玩：node journey.cjs <年級> ；從新存檔開始，只靠上方文字與「帶路」走完第一部
+// 整趟連續試玩：node journey.cjs <年級> ；從新存檔開始，只靠上方文字與「帶路」走。PART=1/2/3 走到第幾部，VOLUME=4 從第四卷開始
 const {chromium}=require('playwright');const fs=require('fs');const R=require('path').resolve(__dirname,'../..')+'/';
 const grade=+process.argv[2],pick=+(process.argv[3]||0),id='full'+grade,W=390,H=844;const J=f=>JSON.parse(fs.readFileSync(f));
 const dir=d=>fs.readdirSync(R+d).filter(f=>f.endsWith('.json')).map(f=>J(R+d+'/'+f));
@@ -43,10 +43,14 @@ await p.goto(process.env.GAME);await p.evaluate(()=>localStorage.clear());await 
 
 if(await p.getByRole('button',{name:'翻開新的一本'}).count())await p.getByRole('button',{name:'翻開新的一本'}).click();
 await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'翻開第一頁'}).click();await p.getByRole('button',{name:'略過'}).click();await p.waitForTimeout(3000);
+// VOLUME=4：前面幾卷當作讀完，從這一卷開始（四、六年級與國一不能直接從新存檔開始）
+if(process.env.VOLUME){const v=+process.env.VOLUME,d=await save();for(const s of[...stories,...quests.filter(q=>q.thread==='main')]){const id=s.chapterId??s.questId,z=zones.find(z=>z.id===s.zone||z.story===id);if(!z||(z.home?/^m[4-7]-/.test(id)&&+id[1]>=v:z.grade>=v))continue;const e=Object.entries(s.nodes).find(([,n])=>n.type==='ending');if(e)d.progress.story[id]={beat:(s.beats??z.beats).length,at:null,ending:e[0],turns:[]}}
+ d.player.grade=v;for(let g=3;g<v;g++)for(const m of['one','two','three'])d.progress.flags.push(`part-${m}-read-${g}`);d.progress.flags.push('volume-'+v);await p.goto('about:blank');await p.goto(process.env.GAME);await p.evaluate(d=>localStorage.setItem('dragon-book-1',JSON.stringify(d)),d);await p.reload();await p.waitForTimeout(1500);await s()}
+const UNTIL='第'+['一','二','三'][+(process.env.PART||2)-1]+'部';
 let steps=0,follow=0,stuck=0,prev='',t0=Date.now();
-for(;steps<460;steps++){
+for(;steps<1200;steps++){
  if(await p.locator('.sheet.part').count()){await s();const d=await save();console.log('結尾 ✓',await T('.sheet.part .powers'));console.log('幼龍經驗',d.dragon.xp,d.dragon.stage,'希爾薇',d.sylvie.level,'金幣',d.player.coins,'錯題',d.progress.wrongBook.length,'輸過',JSON.stringify(d.progress.losses));
-  const title=await T('.sheet.part h2');console.log('結尾頁',title,'｜',(await T('.sheet.part .soft')));await p.locator('.sheet.part .scroll').evaluate(e=>e.scrollTop=9999);await s();await p.locator('.sheet.part .go').click();await p.waitForTimeout(600);await s();if(title.startsWith('第一部')&&process.env.PART!=='1')continue;
+  const title=await T('.sheet.part h2');console.log('結尾頁',title,'｜',(await T('.sheet.part .soft')));await p.locator('.sheet.part .scroll').evaluate(e=>e.scrollTop=9999);await s();await p.locator('.sheet.part .go').click();await p.waitForTimeout(600);await s();if(!title.startsWith(UNTIL))continue;
   console.log(id,'✓ 走完',steps,'步',Math.round((Date.now()-t0)/1000),'秒');await b.close();return}
  if(!(await p.locator('.hud').count())){if(!(await talk())){console.log('✗ 對話卡住');break}await p.waitForTimeout(500);continue}
  const hud=(await T('.hud')).replace(/\n/g,' ');if(hud!==prev){console.log(`[${steps}]`,hud);stuck=0;prev=hud}else if(++stuck>9){console.log('✗ 一直停在同一步');await s();break}

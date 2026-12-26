@@ -1,0 +1,569 @@
+{
+  "questId": "m4-half-sentence",
+  "title": "學徒半夜打完那句話",
+  "curriculum": ["英 Ab-II-3", "自 INe-II-6", "數 S-4-2"],
+  "grade": 4,
+  "thread": "main",
+  "act": 5,
+  "status": "published",
+  "zone": "evening-bell",
+  "giver": "尼可",
+  "note": "尼可發燒了，換你站在燈架上。每天晚上那句話，從前還有後半句，你記得很清楚。",
+  "needs": ["done:m4-moth-lamp"],
+  "cast": {"las": "拉斯", "nico": "尼可", "old-sailor": "老水手", "cabin-boy": "小水手", "door-voice": "門後的女人"},
+  "beats": [
+    {"object": "nico", "at": "a01", "until": "b01", "objective": "尼可發燒了，今晚沒有人打燈。跟他說你來"},
+    {"object": "lamp-rack", "at": "b01", "until": "c01", "objective": "第四個晚上，大家都睡了。爬上燈架，把今晚的話打出去"},
+    {"object": "reef-rail", "at": "c01", "objective": "東邊真的有燈在靠近！去船邊看"}
+  ],
+  "adds": [
+    {"id": "reef-rail", "kind": "clue", "sprite": "fence", "name": "東邊的欄杆", "at": [13, 21], "when": "before", "talk": ["站在這裡看得見東邊的海。中間那一段黑黑的，白天才看得到，全部都是礁石。"]}
+  ],
+  "changes": [
+    {"object": "nico", "talk": ["我沒事。拉斯叫我一天喝六碗薑湯，我現在比較怕薑。……燈今天老水手會打，你去睡。"]},
+    {"object": "lamp-door", "talk": ["你敲了兩下。裡面沒有回敲。門縫底下的光亮著，一整晚都亮著。"]},
+    {"object": "lamp-rack", "talk": ["燈又轉回南邊了。圓盤旁邊多了一條新的粉筆線，畫在東邊的方向，旁邊打了一個叉。"]},
+    {"object": "old-sailor", "talk": ["那條船修一修還能用。先把線擦乾淨。……你手伸出來我看看，還在抖啊？", "從前有船從東邊的大河下來，載滿了紅石頭。碼頭叫什麼……我嘴巴張開了，字出不來。"]}
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "二月一日早上，尼可沒有起來吃早餐。他躺在床上，臉紅得像煮過的蝦子，額頭燙燙的。希爾薇把溼毛巾放在他頭上，他閉著眼睛，手指還在棉被上一下一下地數。",
+      "en": "On February first, Niko did not get up. His face was red and hot. Sylvie put a wet cloth on his head. His finger was still counting on the blanket.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "nico",
+      "expr": "sad",
+      "text": "今晚……誰打燈？老水手的眼睛，晚上看不清楚……不行，我起得來。",
+      "en": "Who will do the lamp tonight? The old sailor cannot see well at night. I can get up...",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "他坐起來，又倒了下去。你站在床邊，心跳得好快。每天晚上那句話，你閉著眼睛都打得出來。你說：「我來。」",
+      "en": "He sat up, and he fell back. Your heart was fast. You knew the words so well. \"I will do it,\" you said.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "兩個半小時，十五次。每十分鐘一次，不可以早，也不可以晚。手冷了就換手。……你真的可以嗎？",
+      "en": "Two and a half hours. Fifteen times. Every ten minutes. Can you really do it?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我在旁邊陪他。手套兩雙都帶著，溼了就換。",
+      "en": "I will be with him. We will take two pairs of gloves.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "晚上十點五十分，你站上燈架。平常看尼可打，好像很輕鬆，擋板拉起來才知道有多重。“Can you see the light?” 你一個字母一個字母地打，打完，背上都是汗。",
+      "en": "At ten fifty, you stood by the big lamp. The door of the lamp was heavy. \"Can you see the light?\" You did it letter by letter. You were hot in the cold wind.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "第三次剛打完，東邊有一條漁船閃了燈，問你今晚的浪大不大。燈架現在朝著南邊，你要先把燈轉過去，才能回答他。燈座底下有個圓盤，推得動。",
+      "en": "Then a fishing boat in the east had a question. The lamp looked to the south. You had to turn it first.",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "從上面往下看，燈現在朝南。\n\n　　　　北\n　　西　　　東\n　　　　南\n\n要讓它朝東，燈座最少要怎麼轉？",
+      "options": [
+        {
+          "text": "順時針轉 90 度",
+          "next": "a08a"
+        },
+        {
+          "text": "逆時針轉 90 度",
+          "next": "a08b"
+        },
+        {
+          "text": "轉 180 度",
+          "next": "a08c"
+        }
+      ]
+    },
+    "a08a": {
+      "type": "narration",
+      "text": "你推了一下，燈轉到西邊去了。那裡只有一隻海鷗，被你照得縮起脖子。方向反了。你往回推，推過南邊，再推 90 度，燈才對著漁船。",
+      "en": "You pushed it, and the lamp looked to the west. There was only a seagull. It was the wrong way! You pushed it back, and then more. Now it looked to the east.",
+      "next": "a09"
+    },
+    "a08b": {
+      "type": "narration",
+      "text": "你朝時鐘走的反方向，把圓盤推了四分之一圈。喀的一聲，燈就對著東邊了。你回答漁夫：“It is calm.” 海上很平靜。",
+      "en": "You pushed it a quarter turn. A clock goes the other way. Click! The lamp looked to the east. \"Small waves,\" you said to the boat.",
+      "next": "a09"
+    },
+    "a08c": {
+      "type": "narration",
+      "text": "你推了半圈，燈對著北邊，照在晚鐘號自己的帆布上，把睡在那裡的船長嚇醒了。你再推四分之一圈，才轉到東邊。船長一個晚上都不理你。",
+      "en": "You pushed it a half turn. The lamp looked to the north. It was right on the cat, and the cat woke up! You pushed it a quarter turn more. Then it looked to the east.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "漁船收到回答，閃了三下就走了。你記住了，從南邊到東邊，是四分之一圈，九十度。打完要記得轉回去。那天你打滿十五次，一次也沒有漏。",
+      "en": "The boat was happy, and it went on. From south to east is a quarter turn, ninety degrees. That night you did all fifteen times.",
+      "next": "a09a"
+    },
+    "a09a": {
+      "type": "narration",
+      "text": "收燈的時候，老水手從船尾走過來。他說他一直坐在那裡數，十五次，一次也沒有少。他還說，他本來準備了一根針，要是你睡著了，就戳你一下。",
+      "en": "The old sailor was there all night. \"I counted,\" he said. \"Fifteen times! I had a needle for you. But you did not sleep.\"",
+      "next": "a09b"
+    },
+    "a09b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我睡著了，你有沒有戳我？",
+      "en": "I slept. Did you use it on me?",
+      "next": "a09c"
+    },
+    "a09c": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "expr": "smile",
+      "text": "戳了兩次。你的皮太厚，針彎了。",
+      "en": "I did, two times. Your skin is too hard. Look at my needle.",
+      "next": "a10a"
+    },
+    "a10a": {
+      "type": "narration",
+      "text": "第二天下午，你先跑去島上報告。你敲兩下，她也敲兩下。你說昨天是你一個人打的，她問了好多：風多大？手套換了幾次？第幾次最想睡？",
+      "en": "The next day, you went to the island. You knocked two times. \"I did the lamp last night!\" you said. She asked about the wind and your gloves.",
+      "next": "a10b"
+    },
+    "a10b": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "念一次給我聽。重的字要念重，輕的字帶過去就好。“Can you SEE the LIGHT?”",
+      "en": "Say it for me. Some words are strong, and some are light. \"Can you SEE the LIGHT?\"",
+      "listen": "see",
+      "next": "a10c"
+    },
+    "a10c": {
+      "type": "narration",
+      "text": "你照著念，SEE 和 LIGHT 念得重重的，其他的字一下就滑過去。她說對了，在海上風大，別人常常只聽得見這兩個字，有這兩個字，就猜得出整句話。",
+      "en": "You said it again. SEE and LIGHT were strong. \"Good,\" she said. \"The wind is loud at sea. People hear only the strong words. But that is enough.\"",
+      "next": "a10d"
+    },
+    "a10d": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "打燈的人，手只用一半的時間。另外一半，眼睛要看著海。",
+      "en": "Use your hands half of the time. The other half, look at the sea with your eyes.",
+      "next": "a10e"
+    },
+    "a10e": {
+      "type": "narration",
+      "text": "你說好。你想，你本來就一直看著海啊，南邊的海，你看得眼睛都酸了。",
+      "en": "\"All right,\" you said. You always looked at the sea. You looked to the south all night.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "二月二日，你打得比第一天順。你在簿子上寫：「二十二點五十分開始，二月三日一點二十分結束。」結束的日子也沒有寫錯。南邊的回答那一格，你照樣空著。",
+      "en": "On February second, it was easier. You wrote the two times in the book. You wrote the right days, too. The south did not answer.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "二月三日，海上起了大浪。半夜一條漁船問你，礁石中間的路在哪裡。你手心都是汗，心裡卻很清楚，先打 wait，請他等那個大浪過去。",
+      "en": "On February third, the waves were big. A fishing boat asked, \"Where is the way?\" You were afraid, but you knew the words. First you said, \"Wait.\"",
+      "next": "a11a"
+    },
+    "a11a": {
+      "type": "narration",
+      "text": "浪過去了，你再打 come in，把燈對準礁石中間那條窄窄的路，讓他照著光走。漁船搖搖晃晃地過來，左邊差一點，右邊也差一點，最後穩穩地停進港灣。",
+      "en": "The big wave went by. Then you said, \"Come in.\" You put the light on the way between the rocks. The boat came slowly. It was safe!",
+      "next": "a11b"
+    },
+    "a11b": {
+      "type": "narration",
+      "text": "老水手站在你後面，本來一隻手已經伸出來要幫忙，後來又收回去了。漁船停好以後，對著你閃了一長串，你一個字母一個字母地讀。",
+      "en": "The old sailor stood behind you. He did not need to help. Then the boat sent you a long message. You read it, one letter at a time.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "T、H、A、N、K，停三下，Y、O、U。“Thank you.” 有一個字母你沒有學過，前後連起來，就猜出來了。你在心裡又讀了一次。寒風吹得你一直流眼淚，你的嘴巴卻合不起來。",
+      "en": "T, H, A, N, K. Y, O, U. One letter was new to you, but you knew the words. \"Thank you!\" You read it again in your head. The wind was cold, but you could not stop smiling.",
+      "listen": "thank",
+      "next": "a12b"
+    },
+    "a12b": {
+      "type": "narration",
+      "text": "你也想回他一句，可是不知道要打什麼。老水手說，在海上，人家說謝謝，你就把燈亮一下，意思是我收到了。你亮了一下。漁船也亮了一下。你又亮了一下。尼可在船艙裡喊：「夠了，會沒完沒了！」",
+      "en": "You wanted to answer. \"Just one light,\" said the old sailor. So you gave one light. The boat gave one light. You gave one light again. \"Stop!\" shouted Niko from his bed. \"This will never end!\"",
+      "next": "a12a"
+    },
+    "a12a": {
+      "type": "narration",
+      "text": "隔天早上，甲板上多了一個籃子，裡面有四條銀亮亮的大魚，提把上綁著一張紙條，畫了一盞燈和一個笑臉。拉斯把魚煎得滋滋響，第一條放在你的盤子裡。",
+      "en": "In the morning, there was a basket on the ship. There were four big fish in it. There was a paper, too, with a lamp and a smile. Las gave you the first fish.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "他們在謝你，不是謝尼可喔。站了三個晚上，累不累？",
+      "en": "They said thank you to you, not to Niko. Three nights! Are you tired?",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "你說一點也不累。吃完魚，你一口氣跑到尼可床邊，把那條漁船的事說了兩遍。尼可喝著拉斯煮的薑湯，臉已經沒有那麼紅了。",
+      "en": "\"Not at all!\" you said. Then you ran to Niko. You told him about the boat two times. His face was not so red now.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "nico",
+      "expr": "smile",
+      "text": "你打得比我穩，交給你就好。",
+      "en": "You are better than me. The lamp is yours now.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "你走出來的時候，覺得甲板都變平了。老水手對你舉一舉帽子。拉斯多給你一塊麵包。小水手說，你以後可以當燈手，他可以當你的船長，貓當副船長。小龍問牠當什麼，大家想了一下，請牠當龍。",
+      "en": "You felt so tall. The old sailor lifted his hat to you. Las gave you more bread. \"You can be a lamp man one day!\" said the cabin boy.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "二月四日晚上，希爾薇守了尼可三天，靠在椅子上睡著了。你沒有叫醒她。你已經會了，老水手也說，有事敲一下鐘，他馬上就來。你一個人爬上燈架。",
+      "en": "It was February fourth. Sylvie was so tired. She slept in a chair, and you did not wake her. You went to the lamp by yourself.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "其實也不算一個人。小龍在你的外套裡，大蛾停在燈的旁邊。海很平，霧很薄，天上沒有月亮。第一次，第二次，第三次，你一直打到第十四次。",
+      "en": "You were not really alone. The dragon was in your coat. The moth was next to the lamp. The sea was quiet. One time, two times, three times... You did it fourteen times.",
+      "next": "b02a"
+    },
+    "b02a": {
+      "type": "narration",
+      "text": "等下一次的時候，你和小龍小聲聊天。小龍說牠長大以後，要載著門後的人飛出去看燈，這樣她就不用走路。你說她又不是不會走路。小龍說，那她為什麼都不出來？",
+      "en": "You talked with the dragon and waited. \"One day I will fly,\" it said. \"She can sit on my back and see the lamp.\" \"But she can walk,\" you said. \"Then why does she stay inside?\" it asked.",
+      "next": "b02b"
+    },
+    "b02b": {
+      "type": "narration",
+      "text": "你答不出來。十五天，再加上十五天，她教了你那麼多字，喝過你的湯，知道你的名字怎麼寫。你能給她的東西，卻一樣也想不出來。",
+      "en": "You did not know. She taught you so many words. She knew your name. What could you give her? You could not think of anything.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "還剩最後一次。你往島上看，燈室的門縫底下有一條細細的光。她還醒著嗎？她說她看不清楚，可是這盞燈這麼亮，一亮一暗，她坐在門邊，總看得到吧。",
+      "en": "Only one more time. You looked at the lamp house. There was a thin light under the door. She could not see well. But this lamp was so bright. Maybe she could see it go on and off.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我們說好要讓她再笑一次的。",
+      "en": "We said we will make her laugh again.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你想起來了，那句話還有後半句，從前每天晚上都有人打，後來就沒有了。她把每一個字母都教給你，一定很想再看一次。她說過，船上滿了就不能打。",
+      "en": "You remembered the other part. \"Come to the light.\" She taught it to you. Maybe she wanted to see it again. But she said, \"Not when the boat is full.\"",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你回頭看晚鐘號。拉斯還是一個人睡兩張床，四張吊床空空的，在黑暗裡搖來搖去。滿？一點也不滿。",
+      "en": "You looked at your ship. Four beds were empty. Full? It was not full at all.",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "要不要先去問她一聲？你想……",
+      "options": [
+        {
+          "text": "過去敲敲門，問一聲再打",
+          "next": "b07a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "knocked-first"
+            }
+          ]
+        },
+        {
+          "text": "這麼晚了，她應該睡了。打完她自己會看見",
+          "next": "b07b"
+        }
+      ]
+    },
+    "b07a": {
+      "type": "narration",
+      "text": "你跑過棧道，在門上敲了兩下。沒有人回敲。你又敲了三下，敲得輕輕的，怕吵到她。裡面很安靜。她一定睡著了。你等了一會兒，走回燈架。時間快到了。",
+      "en": "You ran to the door. You knocked two times. No answer. You knocked again, very quietly. She was asleep. You waited, and then you went back to the lamp.",
+      "next": "b08"
+    },
+    "b07b": {
+      "type": "narration",
+      "text": "你沒有過去。你想像她明天早上會說什麼。她會說：「昨天晚上那句是你打的？」然後她會笑，笑得跟那天一樣。時間快到了。",
+      "en": "You did not go. \"Was that you last night?\" she will say tomorrow. Then she will laugh again. You smiled. It was almost time.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "燈室在東邊。你把圓盤朝逆時針推了四分之一圈，燈就對著島上那扇門了。你先打：“Can you see the light?” 打得又慢又漂亮。然後，你沒有停。",
+      "en": "The lamp house was in the east. You turned the lamp a quarter turn. First you said, \"Can you see the light?\" It was slow and beautiful. Then you did not stop.",
+      "next": "b08a"
+    },
+    "b08a": {
+      "type": "narration",
+      "text": "你心裡只有短和長，一下一下，照著她教的節拍。大蛾在旁邊跟著搧翅膀，你打長的，牠就搧得慢，你打短的，牠就搧得快。",
+      "en": "You thought only of short and long. The moth moved its wings with you. It was slow, then fast, then slow.",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "後面還有半句。用你學會的字母，自己把它打出來：\nCome to the light.（到燈這裡來。）\n\nC ━●━●　O ━━━　M ━━　E ●\nT ━　H ●●●●　L ●━●●\nI ●●　G ━━●",
+      "title": "到燈這裡來",
+      "cols": 1,
+      "pieces": [
+        "━●━●　━━━",
+        "━━　●",
+        "━　━━━",
+        "━　●●●●　●",
+        "●━●●　●●",
+        "━━●　●●●●　━"
+      ],
+      "explanation": "C、O、M、E，T、O，T、H、E，L、I、G、H、T。整句話都打出去了：“Come to the light.”",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "最後一個 T，你亮著燈，數一、二、三，關上。整句話都出去了。你的手一點也沒有抖。你轉過頭，等著那條門縫裡的光動一下。",
+      "en": "The last T was long. One, two, three. You closed the lamp. You said all of it! You looked at her door and waited.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "閃了兩下",
+      "text": "門縫裡的光沒有動。\n\n你等了一會兒。風從你的領口鑽進去，你把小龍往裡面塞了塞。也許她真的睡著了。也許她看見了，正在找鞋子。也許她要先把頭髮梳好，大人出門前都要梳好久。你想好了，她要是開門，你就要假裝沒什麼，說：「喔，我剛好想到。」\n\n「有了！」小龍忽然說。\n\n「哪裡？」\n\n「不是門。那邊。」\n\n牠的爪子指著島的後面，再過去，再過去，一直指到海和天黏在一起的地方。那裡黑得什麼也沒有。你想起尼可說的話，眼睛累了，就會看到不在那裡的東西。\n\n然後它又閃了。\n\n一下。停了停，又一下。\n\n光好小，比漁船的燈還要小，一下就不見了。你站著沒有動，連呼吸都很輕，好像喘一口氣就會把它吹熄。你從一開始慢慢數，數到八，它又亮了一次。這一次你看得清清楚楚，那不是星星，星星不會搖。大蛾也看見了，牠的翅膀慢慢張開來。\n\n東邊。尼可每天晚上朝南邊打燈，打了八年，南邊一次也沒有回答。你今天只朝東邊打了一次，就有人回答了。\n\n「有人！」你抓著小龍搖了好幾下，「真的有人！他們看得見！」\n\n小龍被你搖得頭昏，還是很高興：「他們說什麼？」\n\n「就是……看見了啊！」\n\n其實那兩下不是字，你讀不出來。那個人的手好像很不穩，也好像不太會打。可是你沒有想那麼多。你想到的是明天早上，你要第一個告訴尼可，再告訴拉斯和老水手，然後跑去門口，坐在那塊石頭上，慢慢地從頭說起。你要說：「從前那半句還是有用的，妳看，一打就有人來。」她會先不說話，然後就會笑出來。說不定，她還會把門打開。\n\n「要不要再打一次？」小龍說，「他們說不定沒有看清楚。」\n\n你把擋板拉開，讓燈一直亮著，不關了。這樣他們就不會找錯方向。\n\n那個小小的光，好像變大了一點點。\n\n你瞇起眼睛看。它在左邊搖一下，右邊搖一下，搖得很厲害，可是一直都在同一個方向，對著你，直直的。\n\n它沒有停，也沒有走開。\n\n它過來了。\n\n你又看了好一會兒。照理說，漁船看見燈，會先繞到南邊，再從有水的地方慢慢進來，每一條漁船都是這樣走的。這條船沒有繞。它好像不知道要繞。\n\n你心裡還是高興的，只是那個高興的旁邊，好像多了一個很小很小的東西，硬硬的，像鞋子裡的沙。你看著那點光，又看看燈和它的中間。燈照出去的光直直的，越過水面，落在很遠的地方。中間那一段是黑的，什麼也看不見。\n\n中間那一段，有什麼？\n\n你每天走棧道去島上，都從那旁邊經過。你知道中間有什麼。\n\n是礁石。",
+      "glossary": [
+        {
+          "word": "領口",
+          "meaning": "衣服圍著脖子的地方"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你跑過去敲鐘，敲得手都麻了。第一個衝上來的是希爾薇，頭髮還亂著，一看你的臉，什麼也沒有問，就跟著你的手指往東邊看。",
+      "en": "You ran to the bell. You rang it and rang it. Sylvie came first. She looked at your face. She did not ask. She looked to the east.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "有船！直直開過來，照著我們的燈開的！老水手，礁石那邊！",
+      "en": "A boat! It is coming right to our lamp! Old sailor, look, the rocks!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你跳回燈架。不可以過來，那裡有石頭！你抓住擋板，手卻停在那裡。「不可以」要怎麼打？N 和 O，你的練習紙上都有，可是沒有一個人教過你，尼可還叫你不要打。你的手停了一下，就那麼一下。",
+      "en": "You jumped back to the lamp. You wanted to say, \"Do not come!\" But how? You knew two letters, N and O. But no one taught you that word. \"Do not use it,\" Niko said that day. Your hand stopped for a moment.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你只好打 wait，等一下。短長長，短長，你打得太快，自己都不知道有沒有打對。那條船沒有停。水從後面推著它，太重的船，不是說停就停得了的。",
+      "en": "So you said, \"Wait! Wait!\" You did it too fast. Was it right? The boat did not stop. It was too heavy. The water pushed it from behind.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "線呢？我看不到它的線！水都蓋到上面去了！",
+      "en": "Where is the line? I cannot see it! It is under the water!",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "船越來越近，你看清楚了。那是一條小船，比晚鐘號的小船大一點點。船上黑壓壓的全是人，擠得連划槳的地方都沒有。有一個小孩在哭。",
+      "en": "The boat was close now. It was small. But there were so many people! A child was crying.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "十九個人",
+      "text": "後來的事很快，快得你要想好幾天，才想得起哪一件先，哪一件後。\n\n希爾薇敲鐘，一下接一下，不讓它停，好讓船上的人知道這裡有人。拉斯從船艙裡衝出來，圍裙底下只穿著睡覺的褲子，肩膀上扛著那捆「救人用」的繩子。他把繩子拋出去，第一次太短，落在水裡。第二次又太短。\n\n「還有多遠？」他吼。\n\n「二十步！」老水手趴在欄杆上，「石頭就在它的左前面！它要撞上了！」\n\n「我去。」有人說。\n\n是尼可。他的臉白白的，只穿著一件襯衣，燒才剛退。他已經把繩子的一頭綁在自己腰上，打了兩個結，把另外一頭塞進拉斯和老水手的手裡。\n\n「數到三，你們就放。」他說，「我要是拉兩下，就把我拉回來。」\n\n他沒有數到三就跳了。\n\n你也往前跑了一步。希爾薇一隻手還在敲鐘，另一隻手抓住你的領子，抓得好緊。「你不可以下水。」她說，「大人綁了繩子，船上有兩個人拉著，才可以。你去照亮他的前面。」\n\n你爬上燈架，手抖得抓不住圓盤，小龍用肚子幫你頂著。白天你推過它好多次，今天它重得像一塊大石頭。你把燈一點一點往下壓，光從遠遠的海上退回來，退到近的地方，落在黑色的石頭上。石頭溼溼的，好大，好尖。尼可的頭在石頭旁邊冒出來，又不見了，又冒出來。\n\n那條船就在他面前。\n\n他兩隻腳頂著礁石，兩隻手撐住船頭，整個人橫在石頭和船的中間，嘴巴張得大大的，在喊什麼，你聽不見。船上的人也在喊，喊的話混在一起，有人叫媽媽，有人叫大家不要站起來。船尾有個老人看懂了，拿起槳往石頭上一頂。船身嘎的一聲，擦著石頭轉了過去。只差一點點。差的那一點點，跟你的手掌一樣寬。\n\n繩子動了兩下。\n\n拉斯和老水手一起往後拉，拉得兩個人都坐到地上。尼可被拉上來的時候，嘴唇是紫的，還在數：「……五，六，七……」你看見他的兩隻腳還在往前頂，好像那條船還在那裡。拉斯把他整個人裹進毯子裡，抱著往廚房跑，一路上都在罵，罵得沒有一個字聽得懂。\n\n另外那條船上的人，接住了第三次拋過去的繩子。\n\n他們一個一個爬上晚鐘號。先是一個小女孩，抱著一隻鍋子。再來是她的哥哥，她的媽媽，一個背著嬰兒的阿嬤。每上來一個人，老水手就數一個，聲音越數越低。\n\n「十七。十八。」\n\n最後上來的是拿槳的老人，兩隻手凍得放不開那枝槳，連人帶槳一起被拉上來。\n\n「十九。」老水手說。\n\n他又從頭數了一遍，還是十九。他把帽子拿下來，擦了擦臉。沒有少一個人，也沒有人受重傷。\n\n你從燈架上爬下來，腿軟軟的。甲板上到處都是人，有人坐著發抖，有人抱在一起哭，小水手跑來跑去發毯子，連貓的墊子都拿去給嬰兒了。你想走過去幫忙，可是走到欄杆旁邊，就走不動了。船已經空了，在水上輕輕地晃，慢慢地浮高。你看見它的船邊上，也畫著一道白線。\n\n剛才，那道線在水裡面。",
+      "glossary": [
+        {
+          "word": "襯衣",
+          "meaning": "穿在最裡面的衣服"
+        },
+        {
+          "word": "嬰兒",
+          "meaning": "還不會走路的小寶寶"
+        }
+      ],
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "這種船畫的線，是十二個人。他們坐了十九個。水漫過線，兩根手指。",
+      "en": "That line is for twelve people. They were nineteen! The water was two fingers over the line.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "船上滿了，就不能打這半句。你那時候回頭看了晚鐘號，看了床，數了吊床。你從頭到尾，都沒有想到要往海上看。",
+      "en": "\"When the boat is full, you cannot say it.\" You looked at your ship. You counted the beds. You never looked at the sea.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "碰！碰！碰！有人在用力拍門。你抬起頭。聲音是從島上來的，燈室的門從裡面被拍得一直抖，連屋頂上的小旗子都跟著晃。",
+      "en": "Bang! Bang! Bang! Someone hit a door. It came from the island. The door of the lamp house was shaking.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "是誰打的！誰把那句話打完的！",
+      "en": "Who did that? Who said the other part?",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "你從來沒有聽過她那麼大聲。你張開嘴，聲音卻出不來。甲板上的人都停下來，看著那扇門。",
+      "en": "You never heard her so loud. You opened your mouth, but there was no voice. Everyone looked at the door.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "你叫他們來，他們就會來！不管還坐不坐得下，都會來！你有沒有先看！你有沒有先問他們坐了幾個人！",
+      "en": "You say \"come\", and they come! They come in any boat! Did you look first? Did you ask first?",
+      "next": "c12a"
+    },
+    "c12a": {
+      "type": "narration",
+      "text": "每一句話都打在你的肚子上。你想說你有想過，你想說晚鐘號明明還有床。可是那個抱鍋子的小女孩就坐在你旁邊，鞋子裡倒出好多水，你一句也說不出來。",
+      "en": "You wanted to say, \"But our ship has beds!\" The little girl with the pot sat near you. There was so much water in her shoes. You could not say anything.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "最後幾個字，她的聲音裂開了。門板又響了一下，這次很輕，好像有人把額頭靠在上面。然後，門後面傳來了哭聲。",
+      "en": "Then her voice broke. There was one more sound on the door. It was very soft. Then she cried.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "她哭得很小聲，用手摀著嘴的那種哭。甲板上只剩下風的聲音，還有那個聲音。小龍從你的外套裡看著你，牠的眼睛也溼溼的。",
+      "en": "She cried very quietly. No one on the ship said anything. The dragon looked at you. Its eyes were wet, too.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "船不是推開了嗎？大家都上來了啊。她為什麼還在哭？",
+      "en": "The boat is safe. Everyone is here. Why is she crying?",
+      "next": "c15b"
+    },
+    "c15b": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "水燒好了！毯子不夠，我把窗簾也拆下來了！那個小妹妹說她的鍋子裡有東西，不可以打開！",
+      "en": "The water is hot! We need more blankets. I took the window cloth, too! And no one can open that little girl's pot!",
+      "next": "c15a"
+    },
+    "c15a": {
+      "type": "narration",
+      "text": "希爾薇走過來，把自己的披風圍在你身上，手放在你的背後，沒有拿開。她沒有說沒關係，也沒有罵你。她說：「先去換襪子。等一下我們一起煮熱水。」",
+      "en": "Sylvie put her cape on you. She did not say, \"It is all right.\" She was not angry, too. \"Change your socks first,\" she said. \"Then we will make hot water.\"",
+      "next": "c15c"
+    },
+    "c15c": {
+      "type": "narration",
+      "text": "你端著熱水走進船艙。尼可裹著三條毯子，只露出眼睛，牙齒喀喀響。你站在他旁邊，想說對不起，杯子裡的水一直晃出來。",
+      "en": "You took hot water to Niko. He had three blankets, but he was still so cold. You wanted to say sorry. The water moved in the cup.",
+      "next": "c15d"
+    },
+    "c15d": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "上來幾個？……十九？你再說一次。十九。好。",
+      "en": "How many are here? Nineteen? Say it again. Nineteen. Good.",
+      "next": "c15f"
+    },
+    "c15f": {
+      "type": "line",
+      "speaker": "las",
+      "text": "你給我躺好！腳伸出來！下次要跳，先穿鞋子，聽到沒有！",
+      "en": "Lie down! Show me your feet! Next time, put your shoes on first!",
+      "next": "c15g"
+    },
+    "c15g": {
+      "type": "narration",
+      "text": "拉斯罵得很兇，手卻輕得像在剝一顆煮得太軟的蛋。尼可說，他有在數，腳頂著石頭，每次數到二十，浪就會退一點，再從一開始數。他數了三次二十，那條船就過去了。拉斯說，下次要數，回到船上再數。",
+      "en": "Las was loud, but his hands were very soft. \"I counted,\" said Niko. \"At twenty, the wave went back a little. I did that three times.\"",
+      "next": "c15e"
+    },
+    "c15e": {
+      "type": "narration",
+      "text": "他說完就睡著了，沒有問你為什麼那條船會來。你倒希望他問。他的腳露在毯子外面，腳底被石頭刮出一條一條的紅印子，拉斯正蹲在那裡，替他擦藥。",
+      "en": "Then he slept. He did not ask, \"Why did they come?\" You wanted him to ask. There were red lines on his feet, from the rocks. Las put something on them.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "換好襪子，你想起簿子還沒有寫。你翻到今天那一行，手還是抖的，字也歪歪的：「二月四日二十二點五十分開始，二月五日一點二十分結束。」",
+      "en": "You had dry socks now. Then you remembered the book. Your hands were still shaking. You wrote the two times and the two days.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "接下來是「回答」那一格。尼可空了八年的那一格。你想了很久，寫了一個字：「有。」然後你把簿子合起來，額頭靠在封面上。",
+      "en": "Next was the empty space for the answer. Niko had no answer for eight years. You wrote one word. \"Yes.\" Then you closed the book and put your head on it.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "島上的哭聲已經聽不見了，那條細細的光還在。船艙裡，十九個人的鞋子排在爐子前面，一雙接著一雙，排到門口，水一滴一滴地往下流。",
+      "en": "You could not hear her now. But the thin light was still there. There were many shoes by the fire in the ship. They were all wet.",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "someone-was-crying",
+      "title": "門後面有人在哭",
+      "entry": "我替尼可打了三個晚上的燈，都沒有出錯。第四個晚上，我把後半句也打了出去，想讓門後的人高興。東邊有一條船照著燈過來，差一點撞上礁石，尼可綁著繩子跳下去，才把它推開。線是十二個人，上面坐了十九個。我聽見門後面有人在哭。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    }
+  }
+}

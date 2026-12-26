@@ -21,12 +21,12 @@ export function stats(): string {
   const asked = (l: Loose[]) => sum(nodes(l).map((n) => n.questions?.length ?? 0)), typed = (l: Loose[], ...t: string[]) => nodes(l).filter((n) => t.includes(n.type)).length;
   const chars = (l: Loose[]) => sum(l.map((x) => zh(x))), all = volume();
   const of = (l: Loose[], g: number) => l.filter((x) => +(x.grade ?? /-g(\d)/.exec(x.file)?.[1] ?? 0) === g).length;
-  const part = (name: string, l: Loose[]) => [name, l.length, of(l, 3), of(l, 5), chars(l), asked(l), typed(l, 'order', 'testify', 'mend', 'recall'), typed(l, 'ending')];
+  const part = (name: string, l: Loose[]) => [name, l.length, ...[3, 4, 5, 6, 7].map((g) => of(l, g)), chars(l), asked(l), typed(l, 'order', 'testify', 'mend', 'recall'), typed(l, 'ending')];
   const level = {} as Record<string, number>;
   for (const q of [...nodes(scripts).flatMap((n) => n.questions ?? []), ...readings.flatMap((r) => r.questions)]) level[q.level] = (level[q.level] ?? 0) + 1;
   const bank = (g: number, s: string) => sum(banks.filter((b) => b.grade === g && b.subject === s).map((b) => b.questions.length));
   const zones = load('src/content/maps').filter((z) => z.rows && z.id && z.objects), kinds = (s: Loose[]) => { const c = new Map<string, number>(); for (const x of s) for (const k of new Set((x.curriculum ?? []).map((u: string) => u.split(' ')[0]) as string[])) c.set(k, (c.get(k) ?? 0) + 1); return c; };
-  const heard = [3, 5].map((g) => JSON.parse(readFileSync(`${root}/src/content/heard/g${g}.json`, 'utf-8')).lines.length as number);
+  const heard = GRADES.filter(([g]) => existsSync(`${root}/src/content/heard/g${g}.json`)).map(([g, n]) => `${n} ${JSON.parse(readFileSync(`${root}/src/content/heard/g${g}.json`, 'utf-8')).lines.length} 句`);
   const lines = readFileSync(`${root}/docs/voice-lines.tsv`, 'utf-8').trim().split('\n').length - 1;
   const wanted = new Set([...readFileSync(`${root}/docs/scene-list.md`, 'utf-8').matchAll(/^\| `((?:ch|q|m|w|s\d-)[a-z0-9-]+--[a-z0-9]+)`/gm)].map((m) => m[1]!)), drawn = [...wanted].filter((k) => existsSync(`${root}/assets/scenes/${k}.webp`)).length;
   const count = (dir: string) => readdirSync(`${root}/${dir}`).filter((f) => f.endsWith('.webp')).length;
@@ -37,13 +37,13 @@ export function stats(): string {
   const total = [...GRADES].map(([g]) => sum(SUBJECTS.map(([s]) => bank(g, s))));
   return `# 全作統計
 
-${version} 版的內容量。由 \`bun run stats\` 產生，請不要手改。四、六年級與國一還沒有劇本，只有題庫。
+${version} 版的內容量。由 \`bun run stats\` 產生，請不要手改。
 
 ## 任務與文本
 
-${table(['種類', '份數', '三年級', '五年級', '中文字數', '閱讀題', '推理關', '結局'], [part('主線章（每個地方的第一段）', story), part('主線幕（後續）', acts), part('支線', sides), part('路邊故事', tales), part('小站故事', stops), ['書庫短文', readings.length, readings.filter((x) => +x.grade === 3).length, readings.filter((x) => +x.grade === 5).length, chars(readings), sum(readings.map((r) => r.questions.length)), '—', '—'], ['**合計**', scripts.length + readings.length, of(scripts, 3) + of(readings, 3), of(scripts, 5) + of(readings, 5), chars(scripts) + chars(readings), asked(scripts) + sum(readings.map((r) => r.questions.length)), typed(scripts, 'order', 'testify', 'mend', 'recall'), typed(scripts, 'ending')]])}
+${table(['種類', '份數', '三年級', '四年級', '五年級', '六年級', '國一', '中文字數', '閱讀題', '推理關', '結局'], [part('主線章（每個地方的第一段）', story), part('主線幕（後續）', acts), part('支線', sides), part('路邊故事', tales), part('小站故事', stops), ['書庫短文', readings.length, ...[3, 4, 5, 6, 7].map((g) => readings.filter((x) => +x.grade === g).length), chars(readings), sum(readings.map((r) => r.questions.length)), '—', '—'], ['**合計**', scripts.length + readings.length, ...[3, 4, 5, 6, 7].map((g) => of(scripts, g) + of(readings, g)), chars(scripts) + chars(readings), asked(scripts) + sum(readings.map((r) => r.questions.length)), typed(scripts, 'order', 'testify', 'mend', 'recall'), typed(scripts, 'ending')]])}
 
-序章三、五年級共用，不分年級。推理關是排順序、對證詞、拼紙片。地圖上的對話與說明另有 ${num(chars(load('src/content/maps')))} 字，沒算在上表。英文台詞 ${num(lines)} 句，海語讀物 ${sum(all.map((r) => r.sea))} 篇（英文 ${num(sum(all.map((r) => r.words)))} 字）。
+序章五卷共用，不分年級。推理關是排順序、對證詞、拼紙片。地圖上的對話與說明另有 ${num(chars(load('src/content/maps')))} 字，沒算在上表。英文台詞 ${num(lines)} 句，海語讀物 ${sum(all.map((r) => r.sea))} 篇（英文 ${num(sum(all.map((r) => r.words)))} 字）。
 
 閱讀題的層次：直接找得到 ${num(level.retrieve!)}、推論 ${num(level.infer!)}、詮釋整合 ${num(level.interpret!)}、評估 ${num(level.evaluate!)}。
 
@@ -57,7 +57,7 @@ ${table(['年級', '主線', '主線目標', '支線、書庫、路邊', '目標
 
 ${table(['年級', ...SUBJECTS.map(([, n]) => n), '合計'], [...GRADES.map(([g, n], i) => [n, ...SUBJECTS.map(([s]) => bank(g, s)), total[i]!]), ['**合計**', ...SUBJECTS.map(([s]) => sum(GRADES.map(([g]) => bank(g, s)))), sum(total)]])}
 
-三、五年級五科另有現場出題，數字、句子與情境每次不同，不算在上表。從故事裡的英文出題的句子：三年級 ${heard[0]} 句、五年級 ${heard[1]} 句。
+五個年級都另有現場出題，數字、句子與情境每次不同，不算在上表。從故事裡的英文出題的句子：${heard.join('、')}。
 
 ## 課綱
 

@@ -4294,6 +4294,26 @@
 - 姿態與脾氣：什麼都想學，跑來跑去
 - 地圖：正面立牌一張（先借用 `boy`）
 - 外觀：`a lively medieval cabin boy of twelve, short curly hair, peeling sunburnt nose, oversized sailor shirt tied with rope, a grey cat on his shoulder`
+### 漁村的阿嬤 `village-gran`
+〈晚鐘號〉第 5、6 幕。東邊小漁村三戶人家裡年紀最大的，背著孫子上船。不取名字。六十九歲，女，1.52 公尺。
+- 臉與髮：圓臉，灰白頭髮盤成一個小髻，被海風吹散了幾綹
+- 衣著：深褐粗布衣裙，背嬰兒的長布巾
+- 隨身物：睡著的嬰兒，只有她抱才不哭
+- 姿態與脾氣：說話慢，先把小的安排好才坐下來
+- 地圖：不上地圖（只在對話與插圖出現）
+- 外觀：`a kind weathered medieval fishing-village grandmother of sixty-nine, round face, grey-white hair in a small loose bun, dark brown homespun dress, a sleeping baby wrapped on her back in a long cloth, a borrowed ship blanket over her shoulders`
+### 抱鍋子的女孩 `pot-girl`
+〈晚鐘號〉第 5、6 幕。鍋子裡裝著家裡那口井的最後一鍋水，吃飯睡覺都抱著。不取名字。七歲，女，1.18 公尺。
+- 臉與髮：尖下巴，兩條溼溼的細辮子，一條鬆掉了
+- 衣著：太大的毛線衣，袖子蓋住手，光腳穿著別人的大襪子
+- 隨身物：一個有蓋子的黑鐵鍋
+- 姿態與脾氣：不太說話，說了就很認真；負責喊水有沒有碰到線
+- 地圖：不上地圖（只在對話與插圖出現）
+- 外觀：`a serious medieval fishing-village girl of seven, pointed chin, two thin damp braids, one coming undone, an oversized knitted jumper with sleeves over her hands, borrowed big socks, hugging a small lidded black iron pot`
+### 划船的女人 `rower`
+〈晚鐘號〉第 6 幕，老水手說的往事裡，大風暴那天划小船救人的女人。就是年輕時的瑪芮，四年級不可以說破，臉用雨和帽簷遮住。
+- 地圖：不上地圖；沒有立繪也可以，用雨中的背影就好
+- 外觀：`a strong woman rowing a small rescue boat in a night storm, seen from behind or with her face hidden by rain and a dripping hood, one hand reaching out over the side, a shuttered lamp at the bow`
 ### 紙坊師傅 `mill-master`
 〈羊皮紙坊〉。老先生從白裡叫回來的人。五十六歲，男，1.72 公尺。
 - 臉與髮：長臉，灰髮往後梳，手指被石灰水泡得發白
@@ -4338,6 +4358,53 @@
 - 衣著：過長的皮圍裙
 - 地圖：正面立牌一張（先借用 `boy`）
 - 外觀：`a small medieval parchment apprentice boy of nine, round nose, paper scraps in brown hair, chalk-white hands, leather apron too long for him, carrying a stack of blank sheets`
+### 大學徒 `big-apprentice`
+〈羊皮紙坊〉。和小學徒共用一張長桌，什麼都要比。十四歲，女，1.58 公尺。
+- 臉與髮：高個子，兩條辮子盤在頭上，袖口永遠捲得比別人高
+- 衣著：皮圍裙，口袋插著一截粉筆
+- 地圖：只在劇情裡說話（先借用 `girl`）
+- 外觀：`a tall medieval parchment apprentice girl of fourteen, two brown braids pinned up, sleeves rolled high, leather apron with a stub of chalk in the pocket, pale lime-bleached hands`
+### 擺攤的爸爸 `scribe-father`
+〈羊皮紙坊〉。老先生小時候的事裡才出現，在城門邊替人寫信。三十四歲，男，1.71 公尺。
+- 臉與髮：瘦長臉，短鬍子，眼睛笑起來很細
+- 衣著：袖口沾墨的棕布衫，藍布袖套
+- 隨身物：一枝用很久的鵝毛筆
+- 地圖：只在劇情裡說話（先借用 `man`）
+- 外觀：`a kindly medieval street letter-writer of thirty-four, thin face, short brown beard, narrow smiling eyes, ink-stained brown shirt with blue sleeve covers, a well-worn quill`
+### 擺攤的媽媽 `scribe-mother`
+〈羊皮紙坊〉。老先生小時候的事裡才出現，先聽客人說話的人。三十二歲，女，1.60 公尺。
+- 臉與髮：圓臉，黑髮用藍布包起來
+- 衣著：灰藍長裙，腰上一個裝銅板的小布袋
+- 地圖：只在劇情裡說話（先借用 `woman`）
+- 外觀：`a gentle medieval letter-writer's wife of thirty-two, round face, black hair under a blue kerchief, grey-blue dress, a small coin pouch at her waist, leaning forward to listen`
+### 寄信的大嬸 `hen-letter-woman`
+〈羊皮紙坊〉。老先生小時候的事裡才出現，兒子在山上搬石頭。五十歲，女，1.52 公尺。
+- 臉與髮：晒黑的臉，灰髮挽成一個小髻
+- 衣著：補了又補的布鞋，褐色披肩
+- 隨身物：兩枚銅板，握得緊緊的
+- 地圖：只在劇情裡說話（先借用 `elder`）
+- 外觀：`a shy medieval country woman of fifty, sun-browned face, small grey bun, patched cloth shoes, brown shawl, two copper coins held tightly in her fist`
+### 左岸的村長 `left-bank-head`
+〈羊皮紙坊〉。老先生年輕時的事裡才出現。五十八歲，男，1.68 公尺。
+- 臉與髮：方臉，一把白鬍子
+- 衣著：褲管捲到膝蓋，腰上掛一串鑰匙
+- 地圖：只在劇情裡說話（先借用 `shipwright`）
+- 外觀：`a stubborn medieval village head of fifty-eight, square face, full white beard, trousers rolled to the knee, a ring of iron keys at his belt`
+### 右岸的村長 `right-bank-head`
+〈羊皮紙坊〉。老先生年輕時的事裡才出現。五十八歲，男，1.74 公尺。
+- 臉與髮：長臉，光頭，眉毛很濃
+- 衣著：草編的寬帽，綠背心
+- 地圖：只在劇情裡說話（先借用 `old-courier`）
+- 外觀：`a loud medieval village head of fifty-eight, long face, bald, thick dark eyebrows, wide straw hat, green vest`
+### 碎皮縫的羊 `scraped-sheep`
+〈羊皮紙坊〉。失名者，碎皮堆站起來變成的；戰鬥圖照圖鑑，說話時要一張頭像。肩高 0.9 公尺。
+- 樣子：胖胖的羊，全身用大小、顏色都不一樣的碎羊皮縫成，針腳歪歪的；復名後皮上浮出淡淡的筆痕，脖子到胸口有一排新的小白皮
+- 脾氣：先是一直把背轉過來叫人刮，後來學會大聲說「不」
+- 外觀：`a plump patchwork sheep sewn from mismatched scraps of old parchment, crooked stitches, faint pen grooves showing across its back, a row of small whiter scraps down its chest, hopeful round eyes`
+### 紙摺的飛龍 `parchment-wyvern`
+〈羊皮紙坊〉。每天在煙囪上面繞圈子的那一隻，本來是送信的；戰鬥圖照圖鑑，說話時的頭像沿用 `parchment-wyvern` 的圖。
+- 脾氣：著急，看到有字的東西要被丟掉就會擋在路上
+- 外觀：`a large wyvern folded from old letter parchment, rows of faded handwriting along its wings, loose paper scraps falling from its feathers, anxious eyes`
 ### 趕驢的人 `carter`
 〈羊皮紙坊〉。載舊紙來、載新紙走。五十一歲，男，1.70 公尺。
 - 臉與髮：瘦臉，八字鬍，帽子壓得低低的
@@ -4356,6 +4423,12 @@
 - 衣著：灰藍裙子，腰上綁著裝羊毛的袋子
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a patient medieval highland girl of nine, long braid, freckled nose, grey-blue dress, a pouch full of wool tufts at her waist`
+### 紡羊毛的奶奶（說話時用 `elder`）
+〈雲上牧場〉。牧場最老的人，第一雙留給過河的人的靴子是從她家拿出去的。撿羊毛的女孩是她的孫女。七十八歲，女，1.46 公尺。
+- 臉與髮：白髮編成一條細辮子盤在頭上，眼皮垂垂的
+- 衣著：灰藍圍巾，圍裙上黏著羊毛
+- 地圖：不單獨放人物，只在 `m4-extra-boots` 說話
+- 外觀：`a tiny medieval highland grandmother of seventy-eight, thin white braid wound around her head, heavy eyelids, grey-blue shawl, apron dusted with wool tufts, a drop spindle in her hand`
 ### 來玩的牧場孩子 `pasture-visitor`
 〈舊渡口〉。跟爸爸來撿河蚌殼。七歲，女，1.20 公尺。
 - 臉與髮：短髮，耳朵旁邊插一根草

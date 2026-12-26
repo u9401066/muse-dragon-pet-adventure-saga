@@ -60,7 +60,7 @@
     {
       "id": "tp-scale",
       "kind": "clue",
-      "sprite": "scale",
+      "sprite": "detail-mill-scale",
       "name": "掛在井邊的秤",
       "at": [
         14,
@@ -74,7 +74,7 @@
     {
       "id": "tp-scale-hung",
       "kind": "clue",
-      "sprite": "scale",
+      "sprite": "detail-mill-scale-hung",
       "name": "大家的秤",
       "at": [
         14,
