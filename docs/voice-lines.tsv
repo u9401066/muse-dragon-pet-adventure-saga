@@ -109,7 +109,10 @@ ch-g3-eleventh-chime/d11.mp3	man	Don't untie it. Don't cut it.
 ch-g3-eleventh-chime/d12.mp3	dragon	Then let's find her! Where does she live?
 ch-g3-eleventh-chime/d13.mp3	man	I don't know. I don't know her name. I said I would not ask.
 ch-g3-eleventh-chime/d13b.mp3	sylvie	One bell is quiet. Is that hard for you?
-ch-g3-eleventh-chime/d13c.mp3	man	I still have eleven bells. She has only this one.
+ch-g3-eleventh-chime/d13c.mp3	man	A little. So I wrote to the Star Tower and asked.
+ch-g3-eleventh-chime/d13d.mp3	narrator	He lifts the teapot. Under it is a small note: "Bells do not count. Trust the slip."
+ch-g3-eleventh-chime/d13e.mp3	dragon	Bells can ring! Slips cannot! How can bells not count?
+ch-g3-eleventh-chime/d13f.mp3	man	They must know best. I still have eleven bells. She must need this one.
 ch-g3-eleventh-chime/d14.mp3	sylvie	How many years did she come? Do you know?
 ch-g3-eleventh-chime/d15.mp3	man	I write it all down. I write in my book every day.
 ch-g3-eleventh-chime/e02.mp3	man	Every night I go up. I look at the wind. Then I write one line.
@@ -356,6 +359,9 @@ ch-g3-never-out/d03.mp3	sylvie	She came back in March. But she never came to the
 ch-g3-never-out/d04.mp3	fred	I was at the gate that day. I didn't read it.
 ch-g3-never-out/d07b.mp3	hagen	No, I counted Euan. He eats more than me.
 ch-g3-never-out/d07c.mp3	hagen	No, I counted Dom. Look, he is number three.
+ch-g3-never-out/d07d.mp3	narrator	Three short letters are on the wall too. They are from the Marshal. "Are the ten men home?" "All ten?" "Are they?"
+ch-g3-never-out/d07e.mp3	hagen	He never writes. This time he sent three letters. Each time I said, "Yes, ten. All home."
+ch-g3-never-out/d07f.mp3	narrator	He takes off his hat, then puts it on again. "But there was one more person here. I forgot to write that."
 ch-g3-never-out/d09.mp3	gowen	M-maybe the raven?
 ch-g3-never-out/d10.mp3	euan	The raven doesn't like soup.
 ch-g3-never-out/d11.mp3	euan-mother	I knocked. I heard nothing, so I left. I knocked only one time.
@@ -365,6 +371,11 @@ ch-g3-never-out/e04.mp3	mender	Do you need mending? Just leave it by the door.
 ch-g3-never-out/e05.mp3	hagen	No. We came to find you.
 ch-g3-never-out/e08.mp3	dragon	Will your foot get better?
 ch-g3-never-out/e09.mp3	mender	Yes, but I must rest. I just can't sit still.
+ch-g3-never-out/e09a.mp3	sylvie	What should we call you? What is your name?
+ch-g3-never-out/e09b.mp3	mender	My name... They call me the mender, so I answer. And you? What is your name?
+ch-g3-never-out/e09c.mp3	narrator	That is how river people ask your name. You say, "They call me the Page Mender."
+ch-g3-never-out/e09d.mp3	mender	That is what you do. I asked your name.
+ch-g3-never-out/e09e.mp3	narrator	You tell her your name. She says it slowly, two times. She wants to remember it well.
 ch-g3-never-out/f02.mp3	mender	He still didn't ask me why?
 ch-g3-never-out/f03.mp3	sylvie	No. He just said, "The water is always hot."
 ch-g3-never-out/f05.mp3	mender	It is still waiting? I didn't know. I really didn't know.
@@ -902,12 +913,20 @@ m3-eleventh-ring/a03.mp3	mender	It is a south wind.
 m3-eleventh-ring/a04.mp3	man	It will get stronger tonight.
 m3-eleventh-ring/a05.mp3	mender	Yes.
 m3-eleventh-ring/a06.mp3	elder	Come in, you two! The hot water is waiting!
+m3-eleventh-ring/a07a.mp3	narrator	Today's slip from the Star Tower is by the door. "Clear tomorrow. Wind as usual." The little dragon looks at it, then at the sky.
+m3-eleventh-ring/a07b.mp3	dragon	It is wrong! That black cloud ran after us all day!
+m3-eleventh-ring/a07c.mp3	narrator	Auden looks at the clouds. Anse looks at the sheep. You look at your notebook. All three say the weather will turn.
+m3-eleventh-ring/a07d.mp3	man	I never told anyone what I saw. Today I will not wait for the slip. Anse, tell every shepherd! A big wind is coming!
 m3-eleventh-ring/a08.mp3	dragon	Let's go up now! We have the scissors! Then the griffin can fly!
 m3-eleventh-ring/a11b.mp3	man	The big wind is here. Everybody comes down. No, not even fast.
 m3-eleventh-ring/a11c.mp3	man	The rule says everybody. Me, too. Her, too.
 m3-eleventh-ring/a11a.mp3	man	Right. We wait one more day.
 m3-eleventh-ring/a12.mp3	sylvie	And the griffin? The wind is so strong.
 m3-eleventh-ring/a13.mp3	elder	Anse opened the sheep house. The sheep went in. It went in, too.
+m3-eleventh-ring/a14a.mp3	elder	The wind is strong outside! Come and sit near the fire.
+m3-eleventh-ring/a14b.mp3	narrator	The little dragon hides in Sylvie's cloak. She pats it and says some words you do not know.
+m3-eleventh-ring/a14c.mp3	elder	Oh, you can speak it too? It means: do not be afraid, I am here.
+m3-eleventh-ring/a14d.mp3	sylvie	What did I just say? I never learned those words.
 m3-eleventh-ring/b01.mp3	sylvie	You don't have to tell us.
 m3-eleventh-ring/b02.mp3	mender	I want to tell you. I am not sad. I just can't sleep.
 m3-eleventh-ring/b04.mp3	dragon	What does it want?
@@ -941,6 +960,10 @@ m3-eleventh-ring/h05.mp3	mender	Maybe I still can't sleep in winter. Then I will
 m3-eleventh-ring/h05b.mp3	hagen	Then knock on my door first. We will walk in the snow together.
 m3-eleventh-ring/h06.mp3	man	The water will be hot.
 m3-eleventh-ring/h07.mp3	elder	And the sheet will have a hole!
+m3-eleventh-ring/h07a.mp3	narrator	Auden puts the wind book on the table. He teaches the granny and Anse how to look at the flag and the trees.
+m3-eleventh-ring/h07b.mp3	man	From today, the three of us take turns. We put our own page next to the slip.
+m3-eleventh-ring/h07c.mp3	shepherd	I do not write well. Can I draw sheep? Sheep close together means bad weather.
+m3-eleventh-ring/h07d.mp3	elder	Yes! I will go first. I will write: big wind last night. The slip said no wind.
 m3-eleventh-ring/h10.mp3	dragon	What did it see?
 m3-eleventh-ring/h12.mp3	hagen	We have a big stone table. Let's draw your line on my map. Do you have more lines?
 m3-four-small-things/a03.mp3	mender	Is this where the bell points? Do you want to draw it on the big map?
@@ -951,8 +974,8 @@ m3-four-small-things/b03.mp3	euan	I can hold that corner.
 m3-four-small-things/b05.mp3	sylvie	Every page tells about the weather. Start with the first snow.
 m3-four-small-things/b07.mp3	hagen	Three roads here stop in the middle. I thought the map man was lazy.
 m3-four-small-things/b09.mp3	sylvie	There is no road from the tower. But we know where the bell points.
-m3-four-small-things/b12.mp3	sylvie	Not four things.
-m3-four-small-things/b13.mp3	dragon	It is one place!
+m3-four-small-things/b12.mp3	narrator	No one speaks. The little dragon smells the paper near the knot. Then it looks up.
+m3-four-small-things/b13.mp3	dragon	Why is there nothing here? Did the map maker forget?
 m3-four-small-things/b14.mp3	hagen	It is so near us. Only one square.
 m3-four-small-things/c02.mp3	euan	I really saw it! It sneezed. Then it jumped.
 m3-four-small-things/c03.mp3	gowen	That was the s-small one. The big one is in there. It eats words.
@@ -966,17 +989,22 @@ m3-four-small-things/d03.mp3	euan	I made a sign. That road has no sign at all!
 m3-four-small-things/d04b.mp3	euan	How many people are hiding there? Nobody knows. That is bad.
 m3-four-small-things/d05.mp3	dragon	Take both! One on the left, one on the right!
 m3-four-small-things/d06.mp3	euan-mother	The rock has only one hole. Choose when you get there.
-m3-four-small-things/e00b.mp3	hagen	There was a river here. My father had a boat. I have boots.
+m3-four-small-things/e00b.mp3	hagen	There was a river here. I had a boat for over twenty years. One morning I woke up, and the river was gone.
 m3-four-small-things/e00c.mp3	gowen	The boat people changed their jobs.
 m3-four-small-things/e00d.mp3	dragon	Can a road change its job, too?
 m3-four-small-things/e00f.mp3	sylvie	Nobody used it. So nobody saw it go.
 m3-four-small-things/e03.mp3	sylvie	Give me your hand. Stay behind the rock, everybody.
 m3-four-small-things/e05.mp3	sylvie	Get back! It doesn't want to eat us. It is afraid!
 m3-four-small-things/e08.mp3	dragon	It is a mail dragon! It still has a letter!
+m3-four-small-things/e10a.mp3	narrator	It says there is something much, much bigger inside. And ten steps from the big rock there is a post. It hits that post every morning.
 m3-four-small-things/e11.mp3	gowen	This is not the one. The big one is still in there.
 m3-four-small-things/e14.mp3	dragon	I know this place. But I was never here.
 m3-four-small-things/f02.mp3	hagen	Good sign. Yes, I mean it.
 m3-four-small-things/f12.mp3	gowen	It must stay clean. Somebody may be listening.
+m3-four-small-things/g02.mp3	narrator	In bed, you put the four pages side by side. Then you see it. All four towns forgot the same place.
+m3-four-small-things/g03.mp3	narrator	You tell no one. You think about the post. Hagen forgot at step eleven. So ten steps may be fine?
+m3-four-small-things/g03a.mp3	dragon	What are you thinking about?
+m3-four-small-things/g03b.mp3	narrator	"Nothing," you say. You close the notebook.
 m3-four-small-things/g04.mp3	sylvie	No hurry. Now we know where to look.
 m3-fourth-post/a01.mp3	narrator	There are three places for boats. The boats tie up to this stone. Arno looks at the rope marks. He counts them.
 m3-fourth-post/a02.mp3	man	Three places. But four kinds of rope marks. I counted five times.
@@ -1868,6 +1896,11 @@ m3-walking-griffin/g04.mp3	sylvie	Where does this flag come from?
 m3-walking-griffin/g05.mp3	man	East Border Post. They make the cloth. They make the flags. Nobody else does.
 m3-walking-griffin/g07.mp3	man	I did not ask. She did not tell.
 m3-walking-griffin/g08.mp3	sylvie	You kept your promise. The flag told us.
+m3-walking-griffin/g09.mp3	narrator	The wind is small now. You help Auden raise an old flag. Far away, the sea shines under the moon.
+m3-walking-griffin/g09a.mp3	narrator	There is a small black dot on the sea. It is a ship with new sails. But it has no lights at all.
+m3-walking-griffin/g09b.mp3	dragon	A ship at night with no light? Will it not hit a rock?
+m3-walking-griffin/g09c.mp3	man	It comes every summer. It goes to the white place in the east, and comes back at night. I do not know whose it is.
+m3-walking-griffin/g09d.mp3	narrator	You write one line: "A ship with no light." Auden gives Sylvie the torn flag. Then he brings a small bag of tea.
 m3-walking-griffin/g10.mp3	man	Ask them to fix the flag. And if you see her, give her this tea. Say the water is hot.
 m3-walking-griffin/g11.mp3	elder	The post is south of here. The footprints in the snow went that way, too.
 m3-what-to-write/a01.mp3	narrator	Half a month goes by. It rains again. A young woman looks at the inn's menu. She has five ink bottles. They ring when she walks.
@@ -4429,7 +4462,7 @@ q3-who-goes-first/a10.mp3	sylvie	I think I know where the board is.
 q3-who-goes-first/b02.mp3	hagen	I put it there. Sorry!
 q3-who-goes-first/b03.mp3	dragon	How many years?
 q3-who-goes-first/b05.mp3	dragon	They want to work? But why?
-q3-who-goes-first/b06.mp3	hagen	I still do not know why.
+q3-who-goes-first/b06.mp3	hagen	The old sergeant changed it for many years. Then I did. I still do not know why.
 q3-who-goes-first/b08.mp3	hagen	No one comes. So they can never go!
 q3-who-goes-first/b09.mp3	sylvie	First, let us find out why.
 q3-who-goes-first/b09a.mp3	dragon	Why not just ask them?

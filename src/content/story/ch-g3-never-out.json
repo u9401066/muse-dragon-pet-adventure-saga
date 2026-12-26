@@ -693,6 +693,25 @@
     "d07a": {
       "type": "narration",
       "text": "哈根看著自己寫的小字，好久說不出話。她在這裡喝湯、睡覺，已經十四年了。可是他數人的時候，竟然一次也沒有想到她。",
+      "next": "d07d"
+    },
+    "d07d": {
+      "type": "narration",
+      "text": "牆上還釘著三封短短的信，也是元帥寄來的，一封比一封短。「十個人都到家了沒有？」「十個都到了嗎？」「到了沒有？」",
+      "en": "Three short letters are on the wall too. They are from the Marshal. \"Are the ten men home?\" \"All ten?\" \"Are they?\"",
+      "next": "d07e"
+    },
+    "d07e": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "元帥從前一年也寫不到一封信。這次連寄三封，問的都是同一件事。我每一封都回：「對啊，十個，都到家了。」",
+      "en": "He never writes. This time he sent three letters. Each time I said, \"Yes, ten. All home.\"",
+      "next": "d07f"
+    },
+    "d07f": {
+      "type": "narration",
+      "text": "他把帽子拿下來，過了一會兒，又戴回去。「可是這裡還有一個人，我忘了寫。」他說。",
+      "en": "He takes off his hat, then puts it on again. \"But there was one more person here. I forgot to write that.\"",
       "next": "d08"
     },
     "d08": {
@@ -834,6 +853,40 @@
       "speaker": "mender",
       "text": "好好休息就會好。可是我坐不住，老是想走一走，才會一直好不了。",
       "en": "Yes, but I must rest. I just can't sit still.",
+      "next": "e09a"
+    },
+    "e09a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "請問，我們要怎麼稱呼您？您叫什麼名字？",
+      "en": "What should we call you? What is your name?",
+      "next": "e09b"
+    },
+    "e09b": {
+      "type": "line",
+      "speaker": "mender",
+      "text": "名字啊……大家叫我補衣服的，我就答應。你呢？你叫做啥物名？",
+      "en": "My name... They call me the mender, so I answer. And you? What is your name?",
+      "next": "e09c"
+    },
+    "e09c": {
+      "type": "narration",
+      "text": "最後那一句是渡口話，意思是：你叫什麼名字？你說：「大家都叫我補頁人。」",
+      "en": "That is how river people ask your name. You say, \"They call me the Page Mender.\"",
+      "next": "e09d"
+    },
+    "e09d": {
+      "type": "line",
+      "speaker": "mender",
+      "expr": "gentle",
+      "text": "那是你做的事。我問的是，你叫什麼。",
+      "en": "That is what you do. I asked your name.",
+      "next": "e09e"
+    },
+    "e09e": {
+      "type": "narration",
+      "text": "你把名字告訴她。她跟著念了一遍，念得很慢，又念了一遍。她想不起自己的名字，可是她要把你的記牢。",
+      "en": "You tell her your name. She says it slowly, two times. She wants to remember it well.",
       "next": "e10"
     },
     "e10": {
