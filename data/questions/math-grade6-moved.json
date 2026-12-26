@@ -4,7 +4,7 @@
   "questions": [
     {
       "id": "math-g6-dec-004",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-divide",
       "type": "choice",
       "prompt": "7.2÷0.9 的答案是多少？",
       "answer": 1,
@@ -26,7 +26,7 @@
     },
     {
       "id": "math-g6-dec-010",
-      "unitId": "math-6-mixed",
+      "unitId": "math-6-divide",
       "type": "choice",
       "prompt": "0.36÷0.04 的答案是多少？",
       "answer": 1,

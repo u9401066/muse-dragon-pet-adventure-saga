@@ -1,0 +1,3668 @@
+{
+  "subject": "math",
+  "grade": 7,
+  "questions": [
+    {
+      "id": "math-g7-core-001",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "冰箱的冷凍室是 −18 度，冷藏室是 4 度。冷藏室比冷凍室高幾度？",
+      "choices": [
+        "14 度",
+        "−22 度",
+        "−14 度",
+        "22 度"
+      ],
+      "answer": 3,
+      "explanation": "4 − (−18) = 4 + 18 = 22。減去一個負數，等於加上它的相反數；從 −18 到 0 有 18 度，再到 4 又有 4 度。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-core-002",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "如圖，數線上 A、B、C、D 四個點，哪一點所表示的數絕對值最大？",
+      "choices": [
+        "C 點",
+        "A 點",
+        "D 點",
+        "B 點"
+      ],
+      "answer": 1,
+      "explanation": "絕對值是到原點 0 的距離。A 是 −5，距離 5 最遠；D 是 4，雖然數最大，距離只有 4。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"92\" viewBox=\"0 0 340 92\" font-family=\"sans-serif\"><rect width=\"340\" height=\"92\" fill=\"#f7efdb\"/><line x1=\"8\" y1=\"50\" x2=\"326\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"2.5\"/><path d=\"M320 44L332 50L320 56\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line x1=\"24\" y1=\"44\" x2=\"24\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"47.3\" y1=\"44\" x2=\"47.3\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"70.7\" y1=\"44\" x2=\"70.7\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"94\" y1=\"44\" x2=\"94\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"117.3\" y1=\"44\" x2=\"117.3\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"140.7\" y1=\"44\" x2=\"140.7\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"164\" y1=\"44\" x2=\"164\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"187.3\" y1=\"44\" x2=\"187.3\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"210.7\" y1=\"44\" x2=\"210.7\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"234\" y1=\"44\" x2=\"234\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"257.3\" y1=\"44\" x2=\"257.3\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"280.7\" y1=\"44\" x2=\"280.7\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"304\" y1=\"44\" x2=\"304\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"24\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">−6</text><text x=\"94\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">−3</text><text x=\"164\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"234\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"304\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6</text><circle cx=\"47.3\" cy=\"50\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"47.3\" y=\"36\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><circle cx=\"117.3\" cy=\"50\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"117.3\" y=\"36\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><circle cx=\"187.3\" cy=\"50\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"187.3\" y=\"36\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">C</text><circle cx=\"257.3\" cy=\"50\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"257.3\" y=\"36\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">D</text></svg>"
+    },
+    {
+      "id": "math-g7-core-003",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "−3² 和 (−3)² 的值，依序是多少？",
+      "choices": [
+        "−9、9",
+        "−6、6",
+        "−9、−9",
+        "9、9"
+      ],
+      "answer": 0,
+      "explanation": "−3² 是先算 3² = 9，再加負號，得 −9；(−3)² = (−3) × (−3) = 9。有沒有括號，決定負號要不要一起平方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-6"
+      ]
+    },
+    {
+      "id": "math-g7-core-004",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "計算 (−25) × 7 × (−4) 的值為何？",
+      "choices": [
+        "280",
+        "−700",
+        "700",
+        "−280"
+      ],
+      "answer": 2,
+      "explanation": "先把 (−25) × (−4) = 100 湊在一起，再乘以 7 得 700。兩個負數相乘是正數，所以答案是正的。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-4"
+      ]
+    },
+    {
+      "id": "math-g7-core-005",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "大於 40、小於 50 的質數有幾個？",
+      "choices": [
+        "5 個",
+        "3 個",
+        "2 個",
+        "4 個"
+      ],
+      "answer": 1,
+      "explanation": "有 41、43、47 三個。45 是 5 的倍數，49 = 7 × 7，都不是質數；49 最容易被誤認。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-006",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "一張紙大約厚 0.0001 公尺。用科學記號表示 0.0001，下列何者正確？",
+      "choices": [
+        "1 × 10⁻⁴",
+        "1 × 10⁻³",
+        "1 × 10⁻⁵",
+        "1 × 10⁴"
+      ],
+      "answer": 0,
+      "explanation": "1 在小數點後第 4 位，所以是 1 × 10⁻⁴。數到第一個不是 0 的數字為止，只數小數點後的 0 有 3 個，會少算一位。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-8"
+      ]
+    },
+    {
+      "id": "math-g7-core-007",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "計算 −12 + 6 ÷ (−2) × 3 的值為何？",
+      "choices": [
+        "−13",
+        "−3",
+        "−21",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "先由左到右算乘除：6 ÷ (−2) × 3 = −9，再算 −12 + (−9) = −21。先算加法會得到 9；先算後面的 (−2) × 3 會得到 −13。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-core-008",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "滿足 |x| < 3 的整數 x 一共有幾個？",
+      "choices": [
+        "7 個",
+        "3 個",
+        "2 個",
+        "5 個"
+      ],
+      "answer": 3,
+      "explanation": "到原點的距離小於 3 的整數有 −2、−1、0、1、2，共 5 個。容易漏掉負數和 0；如果是 |x| ≤ 3，才有 7 個。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-core-009",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "360 的標準分解式是下列何者？",
+      "choices": [
+        "2² × 3² × 10",
+        "2² × 3³ × 5",
+        "2³ × 3² × 5",
+        "2³ × 3 × 15"
+      ],
+      "answer": 2,
+      "explanation": "360 = 8 × 9 × 5 = 2³ × 3² × 5。標準分解式的底數都要是質數，15 和 10 還能再分解；2² × 3³ × 5 則是 540。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-010",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "下列哪一個等式正確？",
+      "choices": [
+        "(2³)² = 2⁶",
+        "2³ × 2² = 2⁶",
+        "2⁶ ÷ 2² = 2³",
+        "2³ + 2² = 2⁵"
+      ],
+      "answer": 0,
+      "explanation": "(2³)² 是兩個 2³ 相乘，指數相乘得 2⁶。同底數相乘是指數相加，2³ × 2² = 2⁵；相除是指數相減，2⁶ ÷ 2² = 2⁴；相加沒有指數律可用。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-7"
+      ]
+    },
+    {
+      "id": "math-g7-core-011",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "下列哪一個算式和 (−37) × 99 的值相等？",
+      "choices": [
+        "(−37) × 100 − 37",
+        "37 × 100 − 37",
+        "(−37) × 100 + 1",
+        "(−37) × 100 + 37"
+      ],
+      "answer": 3,
+      "explanation": "99 = 100 − 1，所以 (−37) × 99 = (−37) × 100 − (−37) = (−37) × 100 + 37。多乘了一個 −37，要減回去，減負數就變成加 37。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-4"
+      ]
+    },
+    {
+      "id": "math-g7-core-012",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "下列四個數，哪一個最大？",
+      "choices": [
+        "0.9 × 10⁶",
+        "1.2 × 10⁶",
+        "9.8 × 10⁵",
+        "45 × 10⁴"
+      ],
+      "answer": 1,
+      "explanation": "寫成一樣的 10⁵ 來比：1.2 × 10⁶ 是 12 × 10⁵，其他分別是 9、9.8、4.5 乘以 10⁵。前面的數字大，不代表整個數就大，要先看指數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-8"
+      ]
+    },
+    {
+      "id": "math-g7-core-013",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "表是四個觀測站同一天的最高溫和最低溫。哪一站的溫差最大？",
+      "choices": [
+        "甲站",
+        "丁站",
+        "丙站",
+        "乙站"
+      ],
+      "answer": 2,
+      "explanation": "溫差是最高溫減最低溫：甲 5 − (−3) = 8，乙 −1 − (−8) = 7，丙 12 − 2 = 10，丁 3 − (−6) = 9。最低溫是負的，不代表溫差就最大。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"22.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">站</text><text x=\"114.2\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">最高溫（度）</text><text x=\"262.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">最低溫（度）</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"22.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"114.2\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"262.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">−3</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"22.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"114.2\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">−1</text><text x=\"262.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">−8</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"22.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"114.2\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"262.1\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"22.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"114.2\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"262.1\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">−6</text><line x1=\"40.3\" y1=\"4\" x2=\"40.3\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"188.1\" y1=\"4\" x2=\"188.1\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g7-hard-001",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "數線上 a、b 兩數的位置如圖。下列哪一個算式的值一定是正數？",
+      "choices": [
+        "a − b",
+        "a + b",
+        "a × b",
+        "b − a"
+      ],
+      "answer": 3,
+      "explanation": "b 在 a 的右邊，大數減小數 b − a 一定是正的。a 是負數、離原點又比較遠，所以 a + b 是負的；一負一正相乘，a × b 也是負的。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"92\" viewBox=\"0 0 340 92\" font-family=\"sans-serif\"><rect width=\"340\" height=\"92\" fill=\"#f7efdb\"/><line x1=\"8\" y1=\"50\" x2=\"326\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"2.5\"/><path d=\"M320 44L332 50L320 56\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line x1=\"24\" y1=\"44\" x2=\"24\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"47.3\" y1=\"44\" x2=\"47.3\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"70.7\" y1=\"44\" x2=\"70.7\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"94\" y1=\"44\" x2=\"94\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"117.3\" y1=\"44\" x2=\"117.3\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"140.7\" y1=\"44\" x2=\"140.7\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"164\" y1=\"44\" x2=\"164\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"187.3\" y1=\"44\" x2=\"187.3\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"210.7\" y1=\"44\" x2=\"210.7\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"234\" y1=\"44\" x2=\"234\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"257.3\" y1=\"44\" x2=\"257.3\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"280.7\" y1=\"44\" x2=\"280.7\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"304\" y1=\"44\" x2=\"304\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"164\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0</text><circle cx=\"47.3\" cy=\"50\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"47.3\" y=\"36\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">a</text><circle cx=\"210.7\" cy=\"50\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"210.7\" y=\"36\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">b</text></svg>"
+    },
+    {
+      "id": "math-g7-hard-002",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "540 = 2² × 3³ × 5。把 540 乘以一個正整數 n，會變成某個整數的平方。n 最小是多少？",
+      "choices": [
+        "15",
+        "3",
+        "5",
+        "30"
+      ],
+      "answer": 0,
+      "explanation": "平方數的每個質因數，指數都要是偶數。3 的指數是 3、5 的指數是 1，各缺一個，所以 n = 3 × 5 = 15，540 × 15 = 8100 = 90²。只補其中一個還不夠。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-hard-003",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "3¹ = 3、3² = 9、3³ = 27、3⁴ = 81、3⁵ = 243……。3²⁰ 的個位數字是多少？",
+      "choices": [
+        "9",
+        "1",
+        "7",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "個位數字照 3、9、7、1 循環，每 4 個一輪。20 ÷ 4 = 5，剛好整除，是一輪的最後一個，所以是 1。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-6"
+      ]
+    },
+    {
+      "id": "math-g7-hard-004",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "小岳算 −8 − (−3) × 2，寫成 (−5) × 2 = −10。他錯在哪裡？正確答案是多少？",
+      "choices": [
+        "應該先算乘法，答案是 −2",
+        "應該先算乘法，答案是 −14",
+        "−8 − (−3) 要等於 5，答案是 10",
+        "−8 − (−3) 要等於 −11，答案是 −22"
+      ],
+      "answer": 0,
+      "explanation": "先乘除後加減：(−3) × 2 = −6，再算 −8 − (−6) = −8 + 6 = −2。算成 −14 的人，是把減去 −6 當成減去 6。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-hard-005",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "下列四個數，哪一個最大？",
+      "choices": [
+        "−0.7",
+        "−3/4",
+        "−5/8",
+        "−2/3"
+      ],
+      "answer": 2,
+      "explanation": "化成小數比較，−5/8 = −0.625，−3/4 = −0.75，−2/3 約是 −0.667。負數的絕對值愈小，數反而愈大，所以 −5/8 最大。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-hard-006",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "太陽到地球大約 1.5 × 10⁸ 公里，光每秒大約走 3 × 10⁵ 公里。陽光照到地球大約要幾秒？",
+      "choices": [
+        "5000 秒",
+        "500 秒",
+        "50 秒",
+        "200 秒"
+      ],
+      "answer": 1,
+      "explanation": "時間 = 距離 ÷ 速率 = (1.5 ÷ 3) × 10³ = 0.5 × 1000 = 500（秒），大約 8 分多鐘。10⁸ ÷ 10⁵ 是指數相減，得 10³。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-8"
+      ]
+    },
+    {
+      "id": "math-g7-hard-007",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "計算 1 − 2 + 3 − 4 + 5 − 6 + …… + 19 − 20 的值為何？",
+      "choices": [
+        "−1",
+        "10",
+        "−20",
+        "−10"
+      ],
+      "answer": 3,
+      "explanation": "每兩個一組：1 − 2 = −1、3 − 4 = −1……，20 個數分成 10 組，10 × (−1) = −10。只算一組會得到 −1，忘記負號會得到 10。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-4"
+      ]
+    },
+    {
+      "id": "math-g7-hard-008",
+      "unitId": "math-7-numbers",
+      "type": "choice",
+      "prompt": "數線上 A 是 −4，B 是 8。P 在 A、B 之間，而且 P 到 A 的距離是 P 到 B 距離的 2 倍。P 所表示的數為何？",
+      "choices": [
+        "0",
+        "6",
+        "4",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "AB 的距離是 8 − (−4) = 12，分成 3 份，每份 4，PA 佔 2 份是 8，所以 P 是 −4 + 8 = 4。0 是把 2 倍弄反，變成離 A 比較近；2 是中點。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-core-014",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "化簡 5x − 2x，結果為何？",
+      "choices": [
+        "7x",
+        "3x",
+        "3x²",
+        "3"
+      ],
+      "answer": 1,
+      "explanation": "5 個 x 拿走 2 個 x，還有 3 個 x，寫成 3x。x 不會因為相減就消失，也不會變成平方。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-015",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "x = −2 是下列哪一個方程式的解？",
+      "choices": [
+        "x − 2 = 0",
+        "5 − x = 3",
+        "2x − 4 = 0",
+        "3x + 10 = 4"
+      ],
+      "answer": 3,
+      "explanation": "把 x = −2 代入：3 × (−2) + 10 = 4，等號成立。另外三個方程式的解都是 x = 2，少了負號。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-016",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "「比 x 的 3 倍少 5」用代數式怎麼表示？",
+      "choices": [
+        "3x − 5",
+        "3(x − 5)",
+        "x − 15",
+        "5 − 3x"
+      ],
+      "answer": 0,
+      "explanation": "先算 x 的 3 倍是 3x，再少 5，就是 3x − 5。3(x − 5) 是「先少 5，再 3 倍」，順序不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-017",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "圖中的天平平衡，左邊有 2 個一樣重的盒子和 3 個 1 公克砝碼，右邊是 11 公克。一個盒子重幾公克？",
+      "choices": [
+        "4 公克",
+        "7 公克",
+        "8 公克",
+        "5.5 公克"
+      ],
+      "answer": 0,
+      "explanation": "兩邊同時拿走 3 公克，2 個盒子是 11 − 3 = 8 公克，一個是 8 ÷ 2 = 4 公克。方程式是 2x + 3 = 11。8 公克是兩個盒子的重量。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-2",
+        "A-7-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"156\" viewBox=\"0 0 340 156\" font-family=\"sans-serif\"><rect width=\"340\" height=\"156\" fill=\"#f7efdb\"/><polygon points=\"170,62 152,132 188,132\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><rect x=\"120\" y=\"132\" width=\"100\" height=\"10\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"50\" y1=\"62\" x2=\"290\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"4\"/><line x1=\"30\" y1=\"62\" x2=\"134\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"6\"/><line x1=\"206\" y1=\"62\" x2=\"310\" y2=\"62\" stroke=\"#33251a\" stroke-width=\"6\"/><rect x=\"32\" y=\"30\" width=\"28\" height=\"29\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"46\" y=\"50\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">x</text><rect x=\"64\" y=\"30\" width=\"28\" height=\"29\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"78\" y=\"50\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">x</text><circle cx=\"104\" cy=\"52\" r=\"6\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"118\" cy=\"52\" r=\"6\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.2\"/><circle cx=\"132\" cy=\"52\" r=\"6\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.2\"/><rect x=\"222\" y=\"24\" width=\"74\" height=\"35\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"259\" y=\"47\" font-size=\"16\" text-anchor=\"middle\" fill=\"#f7efdb\" font-weight=\"bold\">11 公克</text><text x=\"66\" y=\"92\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">3 個 1 公克</text></svg>"
+    },
+    {
+      "id": "math-g7-core-018",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "去括號：−(x − 4) = ？",
+      "choices": [
+        "−x − 4",
+        "x + 4",
+        "−x + 4",
+        "x − 4"
+      ],
+      "answer": 2,
+      "explanation": "括號前面是負號，裡面每一項都要變號：x 變成 −x，−4 變成 +4。最常忘記的是第二項也要變號。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-019",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "小禾今年 x 歲，爸爸的年齡是小禾的 3 倍多 2 歲，爸爸今年 44 歲。下列哪一個方程式正確？",
+      "choices": [
+        "3(x + 2) = 44",
+        "3x + 2 = 44",
+        "x + 3 + 2 = 44",
+        "3x − 2 = 44"
+      ],
+      "answer": 1,
+      "explanation": "小禾的 3 倍是 3x，多 2 歲再加 2，等於爸爸的 44 歲，所以 3x + 2 = 44，解得 x = 14。3(x + 2) 是先多 2 歲再 3 倍。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-020",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "解方程式 −4x = 20，x 的值為何？",
+      "choices": [
+        "16",
+        "5",
+        "24",
+        "−5"
+      ],
+      "answer": 3,
+      "explanation": "兩邊同除以 −4，x = 20 ÷ (−4) = −5。−4 是乘在 x 上，要用除的移走，不是用加的；也別漏了負號。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-core-021",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "當 x = −3 時，2x + 10 的值為何？",
+      "choices": [
+        "16",
+        "−4",
+        "4",
+        "9"
+      ],
+      "answer": 2,
+      "explanation": "2x 是 2 乘以 x：2 × (−3) + 10 = −6 + 10 = 4。忘了負號會算成 6 + 10 = 16；把 2x 看成 2 + x 會得到 9。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-022",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "化簡 3(2x − 1) − 2(x − 4)，結果為何？",
+      "choices": [
+        "4x − 11",
+        "4x + 5",
+        "4x − 5",
+        "8x + 5"
+      ],
+      "answer": 1,
+      "explanation": "去括號得 6x − 3 − 2x + 8 = 4x + 5。−2 乘以 −4 是 +8，若寫成 −8，就會得到 4x − 11。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-023",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "解方程式 5x − 7 = 2x + 8，x 的值為何？",
+      "choices": [
+        "1/3",
+        "15",
+        "3",
+        "5"
+      ],
+      "answer": 3,
+      "explanation": "把 2x 移到左邊、−7 移到右邊：5x − 2x = 8 + 7，3x = 15，x = 5。移項沒有變號，就會得到 3x = 1，x = 1/3。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-core-024",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "小婕解 2(x + 3) = 14，第一步寫成 2x + 3 = 14。她錯在哪裡？",
+      "choices": [
+        "3 沒有乘以 2",
+        "x 不應該乘以 2",
+        "3 沒有變號",
+        "14 沒有乘以 2"
+      ],
+      "answer": 0,
+      "explanation": "用分配律去括號時，2 要乘以括號裡的每一項，應該是 2x + 6 = 14，解得 x = 4。只乘第一項是最常見的錯。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-core-025",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "解方程式 (x − 1)/2 = (x + 3)/4，x 的值為何？",
+      "choices": [
+        "4",
+        "5",
+        "7",
+        "1"
+      ],
+      "answer": 1,
+      "explanation": "兩邊同乘以 4，得 2(x − 1) = x + 3，2x − 2 = x + 3，x = 5。檢查：左邊 4 ÷ 2 = 2，右邊 8 ÷ 4 = 2。去分母後，分子要記得加括號。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-core-026",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "圖中長方形的周長是 32 公分，長邊是幾公分？",
+      "choices": [
+        "5 公分",
+        "16 公分",
+        "10 公分",
+        "11 公分"
+      ],
+      "answer": 3,
+      "explanation": "2(2x + 1 + x) = 32，3x + 1 = 16，x = 5，長邊是 2 × 5 + 1 = 11 公分。求出 x = 5 只是短邊，還要代回長邊的式子。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"140\" viewBox=\"0 0 340 140\" font-family=\"sans-serif\"><rect width=\"340\" height=\"140\" fill=\"#f7efdb\"/><rect x=\"90\" y=\"26\" width=\"190\" height=\"80\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"185\" y=\"130\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2x + 1</text><text x=\"66\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">x</text></svg>"
+    },
+    {
+      "id": "math-g7-core-027",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "三個連續奇數的和是 57，其中最大的數是多少？",
+      "choices": [
+        "23",
+        "19",
+        "21",
+        "17"
+      ],
+      "answer": 2,
+      "explanation": "設中間的數為 x，三數是 x − 2、x、x + 2，3x = 57，x = 19，最大的是 19 + 2 = 21。連續奇數相差 2，不是 1；19 是中間的數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-core-028",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "一頂帽子的進價是 200 元，店家照定價打 8 折賣出，還賺了 40 元。定價是多少元？",
+      "choices": [
+        "300 元",
+        "240 元",
+        "288 元",
+        "250 元"
+      ],
+      "answer": 0,
+      "explanation": "賣價是 200 + 40 = 240 元，設定價為 x 元，0.8x = 240，x = 300。240 元是打折以後的賣價，不是定價。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-core-029",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "老師發貼紙，每人 4 張會剩下 9 張，每人 5 張會不夠 6 張。一共有幾位學生？",
+      "choices": [
+        "69 位",
+        "14 位",
+        "3 位",
+        "15 位"
+      ],
+      "answer": 3,
+      "explanation": "設學生有 x 位，貼紙的張數不變：4x + 9 = 5x − 6，x = 15。69 是貼紙的張數；剩下和不夠要相加，不能相減成 3。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-core-030",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "已知 x = 3 是方程式 ax − 5 = 7 的解，a 的值為何？",
+      "choices": [
+        "4",
+        "12",
+        "2/3",
+        "9"
+      ],
+      "answer": 0,
+      "explanation": "把 x = 3 代入，3a − 5 = 7，3a = 12，a = 4。12 是 3a 的值，還要除以 3；移項時 −5 要變成 +5，否則會得到 2/3。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-031",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "表是兩種電話方案。通話幾分鐘時，兩種方案的費用一樣多？",
+      "choices": [
+        "100 分鐘",
+        "25 分鐘",
+        "50 分鐘",
+        "17 分鐘"
+      ],
+      "answer": 2,
+      "explanation": "設通話 x 分鐘，100 + 2x = 4x，2x = 100，x = 50。這時兩種都是 200 元。100 ÷ 4 = 25 是忘了甲方案每分鐘也要付 2 元。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"46.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">方案</text><text x=\"153.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">月租費</text><text x=\"277.4\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">每分鐘</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"153.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">100 元</text><text x=\"277.4\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2 元</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"46.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"153.8\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0 元</text><text x=\"277.4\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4 元</text><line x1=\"88.8\" y1=\"4\" x2=\"88.8\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"218.9\" y1=\"4\" x2=\"218.9\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g7-hard-009",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "解方程式 x/2 − (x − 3)/5 = 3，x 的值為何？",
+      "choices": [
+        "9",
+        "8",
+        "12",
+        "−1"
+      ],
+      "answer": 1,
+      "explanation": "兩邊同乘以 10：5x − 2(x − 3) = 30，5x − 2x + 6 = 30，3x = 24，x = 8。括號前是負號，−3 要變成 +6；若寫成 −6，會得到 12。右邊的 3 也要乘以 10。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-hard-010",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "濃度 10% 的食鹽水 200 公克，要加多少公克的水，濃度才會變成 8%？",
+      "choices": [
+        "250 公克",
+        "40 公克",
+        "4 公克",
+        "50 公克"
+      ],
+      "answer": 3,
+      "explanation": "食鹽有 200 × 10% = 20 公克，加水時不會改變。設加水 x 公克，0.08(200 + x) = 20，200 + x = 250，x = 50。250 是全部的重量，不是加的水。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-hard-011",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "一個兩位數，十位數字比個位數字大 3。把兩個數字對調後，新數和原數的和是 121。原來的數是多少？",
+      "choices": [
+        "74",
+        "85",
+        "47",
+        "63"
+      ],
+      "answer": 0,
+      "explanation": "設個位數字是 x，十位數字是 x + 3。和是 11 乘以兩數字的和，所以 11(2x + 3) = 121，x = 4，原數是 74。47 是對調後的數。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-hard-012",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "兩車從相距 350 公里的兩地同時相向開出，時速分別是 80 公里和 60 公里。幾小時後，兩車第一次相距 70 公里？",
+      "choices": [
+        "2.5 小時",
+        "2 小時",
+        "4 小時",
+        "3 小時"
+      ],
+      "answer": 1,
+      "explanation": "還沒相遇、相距 70 公里時，兩車共走了 350 − 70 = 280 公里，(80 + 60)x = 280，x = 2。2.5 小時是相遇的時間，3 小時是錯過後又相距 70 公里。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-hard-013",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "關於方程式 2(x + 3) = 2x + 6 的解，下列敘述何者正確？",
+      "choices": [
+        "沒有任何數是解",
+        "只有 x = 0 是解",
+        "任何數都是它的解",
+        "只有 x = 3 是解"
+      ],
+      "answer": 2,
+      "explanation": "去括號後，左邊也是 2x + 6，兩邊永遠相等，所以代入任何數都成立。移項得到 0 = 0，不是「沒有解」，也不是 x = 0。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-hard-014",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "測驗共 25 題，答對一題得 4 分，答錯一題倒扣 1 分。瓦歷斯每題都作答，得 75 分。他答對幾題？",
+      "choices": [
+        "5 題",
+        "15 題",
+        "20 題",
+        "19 題"
+      ],
+      "answer": 2,
+      "explanation": "設答對 x 題，答錯 25 − x 題，4x − (25 − x) = 75，5x = 100，x = 20。減去括號時，−x 要變成 +x。5 題是答錯的題數。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-hard-015",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "圖是月曆上的十字框，正中間的日期是 x。框住的 5 個日期總和是 85，最下面那一天是幾日？",
+      "choices": [
+        "25 日",
+        "18 日",
+        "17 日",
+        "24 日"
+      ],
+      "answer": 3,
+      "explanation": "上下差 7、左右差 1，五個日期是 x − 7、x − 1、x、x + 1、x + 7，和是 5x = 85，x = 17。最下面是 17 + 7 = 24 日。17 只是中間那一天。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-1",
+        "A-7-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"118\" viewBox=\"0 0 340 118\" font-family=\"sans-serif\"><rect width=\"340\" height=\"118\" fill=\"#f7efdb\"/><rect x=\"110\" y=\"8\" width=\"40\" height=\"34\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.4\"/><rect x=\"190\" y=\"8\" width=\"40\" height=\"34\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.4\"/><rect x=\"110\" y=\"76\" width=\"40\" height=\"34\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.4\"/><rect x=\"190\" y=\"76\" width=\"40\" height=\"34\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.4\"/><rect x=\"150\" y=\"8\" width=\"40\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.4\"/><rect x=\"110\" y=\"42\" width=\"40\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.4\"/><rect x=\"150\" y=\"42\" width=\"40\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.4\"/><text x=\"170\" y=\"65\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">x</text><rect x=\"190\" y=\"42\" width=\"40\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.4\"/><rect x=\"150\" y=\"76\" width=\"40\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.4\"/><text x=\"170\" y=\"99\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text></svg>"
+    },
+    {
+      "id": "math-g7-hard-016",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "小武解 5 − 3(x − 2) = −4，第一步寫成 2(x − 2) = −4，得到 x = 0。正確的解是多少？",
+      "choices": [
+        "5",
+        "7",
+        "2",
+        "1"
+      ],
+      "answer": 0,
+      "explanation": "5 − 3 不能先算，因為 3 是乘在括號上的。應該先去括號：5 − 3x + 6 = −4，−3x = −15，x = 5。代回檢查：5 − 3 × 3 = −4。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-hard-017",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "一批雞蛋，每 12 個裝一盒，和每 15 個裝一盒，都剛好裝完，但是第一種多用了 3 盒。這批雞蛋有幾個？",
+      "choices": [
+        "36 個",
+        "180 個",
+        "60 個",
+        "135 個"
+      ],
+      "answer": 1,
+      "explanation": "設有 x 個，x/12 − x/15 = 3，同乘以 60 得 5x − 4x = 180，x = 180。檢查：180 ÷ 12 = 15 盒，180 ÷ 15 = 12 盒，差 3 盒。60 個時只差 1 盒。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-hard-018",
+      "unitId": "math-7-linear",
+      "type": "choice",
+      "prompt": "某數先加 8，再乘以 2，結果和「這個數的 5 倍少 2」一樣。這個數是多少？",
+      "choices": [
+        "2",
+        "6",
+        "4.5",
+        "10"
+      ],
+      "answer": 1,
+      "explanation": "設某數為 x，2(x + 8) = 5x − 2，2x + 16 = 5x − 2，18 = 3x，x = 6。忘了把某數也乘以 2，寫成 x + 16 = 5x − 2，就會得到 4.5。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-2",
+        "A-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-core-032",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "如圖，坐標平面上的四個點，哪一點在第四象限？",
+      "choices": [
+        "A 點",
+        "C 點",
+        "D 點",
+        "B 點"
+      ],
+      "answer": 3,
+      "explanation": "第四象限在右下方，x 坐標是正的，y 坐標是負的，所以是 B(2, −3)。象限從右上方開始，逆時針數：一、二、三、四。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "G-7-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><line x1=\"50\" y1=\"164\" x2=\"50\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"74\" y1=\"164\" x2=\"74\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"98\" y1=\"164\" x2=\"98\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"122\" y1=\"164\" x2=\"122\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"146\" y1=\"164\" x2=\"146\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"170\" y1=\"164\" x2=\"170\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"194\" y1=\"164\" x2=\"194\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"218\" y1=\"164\" x2=\"218\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"242\" y1=\"164\" x2=\"242\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"266\" y1=\"164\" x2=\"266\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"290\" y1=\"164\" x2=\"290\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"164\" x2=\"290\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"140\" x2=\"290\" y2=\"140\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"116\" x2=\"290\" y2=\"116\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"92\" x2=\"290\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"68\" x2=\"290\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"44\" x2=\"290\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"20\" x2=\"290\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"44\" y1=\"92\" x2=\"300\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"2.2\"/><line x1=\"170\" y1=\"170\" x2=\"170\" y2=\"12\" stroke=\"#33251a\" stroke-width=\"2.2\"/><path d=\"M295 87L303 92L295 97\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M165 16L170 8L175 16\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"312\" y=\"97\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">x</text><text x=\"184\" y=\"18\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">y</text><text x=\"162\" y=\"108\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">O</text><circle cx=\"98\" cy=\"44\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"112\" y=\"44\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><circle cx=\"218\" cy=\"164\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"232\" y=\"160\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><circle cx=\"122\" cy=\"164\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"136\" y=\"160\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">C</text><circle cx=\"242\" cy=\"68\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"256\" y=\"64\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">D</text></svg>"
+    },
+    {
+      "id": "math-g7-core-033",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "點 (0, −4) 在坐標平面的哪裡？",
+      "choices": [
+        "第三象限",
+        "x 軸上",
+        "y 軸上",
+        "第四象限"
+      ],
+      "answer": 2,
+      "explanation": "x 坐標是 0，表示沒有往左或往右，只往下 4 單位，所以在 y 軸上。坐標軸上的點不屬於任何一個象限。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "G-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-034",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "從原點出發，向左走 3 單位，再向上走 4 單位，會到達哪一點？",
+      "choices": [
+        "(−3, 4)",
+        "(4, −3)",
+        "(3, −4)",
+        "(−4, 3)"
+      ],
+      "answer": 0,
+      "explanation": "向左是 x 坐標減少，得 −3；向上是 y 坐標增加，得 4，所以是 (−3, 4)。先寫左右，再寫上下，順序不能顛倒。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "G-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-035",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "下列哪一組是二元一次方程式 2x + y = 7 的解？",
+      "choices": [
+        "x = 2，y = 3",
+        "x = 3，y = 2",
+        "x = 1，y = 4",
+        "x = 4，y = 1"
+      ],
+      "answer": 0,
+      "explanation": "把數代進去：2 × 2 + 3 = 7，等號成立。x = 3、y = 2 會得到 8，x 和 y 不能對調。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-4"
+      ]
+    },
+    {
+      "id": "math-g7-core-036",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "5 元硬幣有 x 枚，10 元硬幣有 y 枚，一共 80 元。下列哪一個式子正確？",
+      "choices": [
+        "15(x + y) = 80",
+        "10x + 5y = 80",
+        "x + y = 80",
+        "5x + 10y = 80"
+      ],
+      "answer": 3,
+      "explanation": "x 枚 5 元是 5x 元，y 枚 10 元是 10y 元，合起來 80 元。x + y 只是硬幣的枚數，不是錢數。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-4"
+      ]
+    },
+    {
+      "id": "math-g7-core-037",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "圖中以車站為原點，向東是 x 軸的正向，向北是 y 軸的正向。從車站到圖書館要怎麼走？",
+      "choices": [
+        "往東 3 格，再往北 2 格",
+        "往西 2 格，再往南 3 格",
+        "往西 3 格，再往南 2 格",
+        "往西 3 格，再往北 2 格"
+      ],
+      "answer": 2,
+      "explanation": "圖書館在 (−3, −2)：x 坐標 −3 是往西 3 格，y 坐標 −2 是往南 2 格。往左是西，往下是南。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "G-7-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><line x1=\"50\" y1=\"164\" x2=\"50\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"74\" y1=\"164\" x2=\"74\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"98\" y1=\"164\" x2=\"98\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"122\" y1=\"164\" x2=\"122\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"146\" y1=\"164\" x2=\"146\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"170\" y1=\"164\" x2=\"170\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"194\" y1=\"164\" x2=\"194\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"218\" y1=\"164\" x2=\"218\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"242\" y1=\"164\" x2=\"242\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"266\" y1=\"164\" x2=\"266\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"290\" y1=\"164\" x2=\"290\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"164\" x2=\"290\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"140\" x2=\"290\" y2=\"140\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"116\" x2=\"290\" y2=\"116\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"92\" x2=\"290\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"68\" x2=\"290\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"44\" x2=\"290\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"20\" x2=\"290\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"44\" y1=\"92\" x2=\"300\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"2.2\"/><line x1=\"170\" y1=\"170\" x2=\"170\" y2=\"12\" stroke=\"#33251a\" stroke-width=\"2.2\"/><path d=\"M295 87L303 92L295 97\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M165 16L170 8L175 16\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"312\" y=\"97\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">x</text><text x=\"184\" y=\"18\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">y</text><text x=\"162\" y=\"108\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">O</text><circle cx=\"170\" cy=\"92\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"198\" y=\"84\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">車站</text><circle cx=\"98\" cy=\"140\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"98\" y=\"162\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">圖書館</text><circle cx=\"242\" cy=\"44\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"242\" y=\"35\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">公園</text></svg>"
+    },
+    {
+      "id": "math-g7-core-038",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "在坐標平面上，方程式 x = 3 的圖形是什麼？",
+      "choices": [
+        "只有 (3, 0) 這一個點",
+        "和 y 軸平行的直線",
+        "和 x 軸平行的直線",
+        "通過原點的斜直線"
+      ],
+      "answer": 1,
+      "explanation": "x 坐標固定是 3，y 可以是任何數，例如 (3, 1)、(3, 5)，連起來是一條鉛直線，和 y 軸平行。別因為寫著 x，就以為和 x 軸平行。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-6"
+      ]
+    },
+    {
+      "id": "math-g7-core-039",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "聯立方程式 y = 2x、x + y = 12，x 的值為何？",
+      "choices": [
+        "3",
+        "4",
+        "8",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "把 y 換成 2x：x + 2x = 12，3x = 12，x = 4。8 是 y 的值；直接用 12 ÷ 2 = 6 就忘了還有一個 x。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-core-040",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "下列哪一點和 (−2, −7) 在同一個象限？",
+      "choices": [
+        "(5, 1)",
+        "(−5, 1)",
+        "(5, −1)",
+        "(−5, −1)"
+      ],
+      "answer": 3,
+      "explanation": "(−2, −7) 的兩個坐標都是負的，在第三象限，(−5, −1) 也是。判斷象限只要看正負號，不必管數字的大小。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "G-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-041",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "點 (a, b) 在第二象限。點 (b, a) 在哪一個象限？",
+      "choices": [
+        "第二象限",
+        "第三象限",
+        "第四象限",
+        "第一象限"
+      ],
+      "answer": 2,
+      "explanation": "第二象限的點，a 是負數，b 是正數。對調後，x 坐標是正的，y 坐標是負的，在第四象限。可以用 (−1, 2) 對調成 (2, −1) 來想。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "G-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-042",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "圖中 A、B、C 是長方形的三個頂點。第四個頂點 D 的坐標為何？",
+      "choices": [
+        "(−2, −2)",
+        "(−2, −1)",
+        "(2, −2)",
+        "(−1, −2)"
+      ],
+      "answer": 0,
+      "explanation": "D 在 A 的正下方，所以 x 坐標和 A 一樣是 −2；又和 C 一樣高，y 坐標是 −2。長方形的對邊平行，所以可以各借一個坐標。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "G-7-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><line x1=\"50\" y1=\"164\" x2=\"50\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"74\" y1=\"164\" x2=\"74\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"98\" y1=\"164\" x2=\"98\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"122\" y1=\"164\" x2=\"122\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"146\" y1=\"164\" x2=\"146\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"170\" y1=\"164\" x2=\"170\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"194\" y1=\"164\" x2=\"194\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"218\" y1=\"164\" x2=\"218\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"242\" y1=\"164\" x2=\"242\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"266\" y1=\"164\" x2=\"266\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"290\" y1=\"164\" x2=\"290\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"164\" x2=\"290\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"140\" x2=\"290\" y2=\"140\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"116\" x2=\"290\" y2=\"116\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"92\" x2=\"290\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"68\" x2=\"290\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"44\" x2=\"290\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"20\" x2=\"290\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"44\" y1=\"92\" x2=\"300\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"2.2\"/><line x1=\"170\" y1=\"170\" x2=\"170\" y2=\"12\" stroke=\"#33251a\" stroke-width=\"2.2\"/><path d=\"M295 87L303 92L295 97\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M165 16L170 8L175 16\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"312\" y=\"97\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">x</text><text x=\"184\" y=\"18\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">y</text><text x=\"162\" y=\"108\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">O</text><line x1=\"122\" y1=\"68\" x2=\"242\" y2=\"68\" stroke=\"#2f5f82\" stroke-width=\"2.5\"/><line x1=\"242\" y1=\"68\" x2=\"242\" y2=\"140\" stroke=\"#2f5f82\" stroke-width=\"2.5\"/><text x=\"122\" y=\"108\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">−2</text><text x=\"194\" y=\"108\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">1</text><text x=\"161\" y=\"145\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">−2</text><circle cx=\"122\" cy=\"68\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"110\" y=\"62\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><circle cx=\"242\" cy=\"68\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"254\" y=\"62\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><circle cx=\"242\" cy=\"140\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"256\" y=\"146\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">C</text></svg>"
+    },
+    {
+      "id": "math-g7-core-043",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "聯立方程式 3x + y = 11、x − y = 1，則 x + y 的值為何？",
+      "choices": [
+        "1",
+        "5",
+        "3",
+        "6"
+      ],
+      "answer": 1,
+      "explanation": "兩式相加消去 y：4x = 12，x = 3，代回得 y = 2，所以 x + y = 5。題目問的是 x + y，不是只求 x。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-core-044",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "大箱裝 12 瓶，小箱裝 8 瓶。用了 10 個箱子，剛好裝完 104 瓶。大箱用了幾個？",
+      "choices": [
+        "4 個",
+        "5 個",
+        "6 個",
+        "8 個"
+      ],
+      "answer": 2,
+      "explanation": "設大箱 x 個、小箱 y 個，x + y = 10，12x + 8y = 104。第一式乘以 8 再相減，4x = 24，x = 6。4 個是小箱的數量。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-core-045",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "直線 2x + 3y = 12 和 y 軸相交於哪一點？",
+      "choices": [
+        "(0, 4)",
+        "(4, 0)",
+        "(6, 0)",
+        "(0, 6)"
+      ],
+      "answer": 0,
+      "explanation": "y 軸上的點 x 坐標是 0，代入得 3y = 12，y = 4，交點是 (0, 4)。(6, 0) 是和 x 軸的交點。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-6"
+      ]
+    },
+    {
+      "id": "math-g7-core-046",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "圖中的直線 L 是下列哪一個方程式的圖形？",
+      "choices": [
+        "3x + y = 3",
+        "x + y = −3",
+        "x − y = 3",
+        "x + y = 3"
+      ],
+      "answer": 3,
+      "explanation": "L 通過 (3, 0) 和 (0, 3)，兩點代入 x + y 都等於 3。x − y = 3 會通過 (0, −3)；3x + y = 3 會通過 (1, 0)，不是 (3, 0)。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><line x1=\"50\" y1=\"164\" x2=\"50\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"74\" y1=\"164\" x2=\"74\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"98\" y1=\"164\" x2=\"98\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"122\" y1=\"164\" x2=\"122\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"146\" y1=\"164\" x2=\"146\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"170\" y1=\"164\" x2=\"170\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"194\" y1=\"164\" x2=\"194\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"218\" y1=\"164\" x2=\"218\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"242\" y1=\"164\" x2=\"242\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"266\" y1=\"164\" x2=\"266\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"290\" y1=\"164\" x2=\"290\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"164\" x2=\"290\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"140\" x2=\"290\" y2=\"140\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"116\" x2=\"290\" y2=\"116\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"92\" x2=\"290\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"68\" x2=\"290\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"44\" x2=\"290\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"20\" x2=\"290\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"44\" y1=\"92\" x2=\"300\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"2.2\"/><line x1=\"170\" y1=\"170\" x2=\"170\" y2=\"12\" stroke=\"#33251a\" stroke-width=\"2.2\"/><path d=\"M295 87L303 92L295 97\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M165 16L170 8L175 16\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"312\" y=\"97\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">x</text><text x=\"184\" y=\"18\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">y</text><text x=\"162\" y=\"108\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">O</text><line x1=\"165.2\" y1=\"15.2\" x2=\"314\" y2=\"164\" stroke=\"#a33b2c\" stroke-width=\"3\"/><text x=\"242\" y=\"108\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"161\" y=\"25\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">3</text><circle cx=\"170\" cy=\"20\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><circle cx=\"242\" cy=\"92\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"298\" y=\"138\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">L</text></svg>"
+    },
+    {
+      "id": "math-g7-core-047",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "x、y 都是正整數，滿足 3x + 2y = 14 的解一共有幾組？",
+      "choices": [
+        "1 組",
+        "2 組",
+        "3 組",
+        "無限多組"
+      ],
+      "answer": 1,
+      "explanation": "x = 2 時 y = 4，x = 4 時 y = 1，共 2 組。x = 0 時 y = 7，但是 0 不是正整數，不能算。沒有限制正整數時，才有無限多組。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-4"
+      ]
+    },
+    {
+      "id": "math-g7-core-048",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "解 2x + 3y = 8、2x − y = 4，用第一式減去第二式，會得到什麼？",
+      "choices": [
+        "4y = 4",
+        "2y = 12",
+        "2y = 4",
+        "4y = 12"
+      ],
+      "answer": 0,
+      "explanation": "左邊是 (2x + 3y) − (2x − y) = 3y + y = 4y，右邊是 8 − 4 = 4，所以 4y = 4。減去 −y 要變成加 y，只寫成 2y 就是忘了變號。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-core-049",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "點 P(−1, 4) 先向右移動 5 單位，再向下移動 6 單位，會到達哪一點？",
+      "choices": [
+        "(−6, 10)",
+        "(4, 10)",
+        "(−7, 9)",
+        "(4, −2)"
+      ],
+      "answer": 3,
+      "explanation": "向右是 x 加 5：−1 + 5 = 4；向下是 y 減 6：4 − 6 = −2。(−7, 9) 是把 5 和 6 用錯了坐標。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "G-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-050",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "圖中兩條直線是一組聯立方程式的圖形。這組聯立方程式的解為何？",
+      "choices": [
+        "x = 1，y = 2",
+        "x = 0，y = 3",
+        "x = 2，y = 1",
+        "x = 1，y = 0"
+      ],
+      "answer": 2,
+      "explanation": "兩條直線的交點同時滿足兩個方程式，交點 (2, 1) 就是解。(0, 3) 和 (1, 0) 各只在其中一條直線上。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-5",
+        "A-7-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><line x1=\"50\" y1=\"164\" x2=\"50\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"74\" y1=\"164\" x2=\"74\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"98\" y1=\"164\" x2=\"98\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"122\" y1=\"164\" x2=\"122\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"146\" y1=\"164\" x2=\"146\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"170\" y1=\"164\" x2=\"170\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"194\" y1=\"164\" x2=\"194\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"218\" y1=\"164\" x2=\"218\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"242\" y1=\"164\" x2=\"242\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"266\" y1=\"164\" x2=\"266\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"290\" y1=\"164\" x2=\"290\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"164\" x2=\"290\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"140\" x2=\"290\" y2=\"140\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"116\" x2=\"290\" y2=\"116\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"92\" x2=\"290\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"68\" x2=\"290\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"44\" x2=\"290\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"20\" x2=\"290\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"44\" y1=\"92\" x2=\"300\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"2.2\"/><line x1=\"170\" y1=\"170\" x2=\"170\" y2=\"12\" stroke=\"#33251a\" stroke-width=\"2.2\"/><path d=\"M295 87L303 92L295 97\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M165 16L170 8L175 16\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"312\" y=\"97\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">x</text><text x=\"184\" y=\"18\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">y</text><text x=\"162\" y=\"108\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">O</text><line x1=\"165.2\" y1=\"15.2\" x2=\"314\" y2=\"164\" stroke=\"#a33b2c\" stroke-width=\"3\"/><line x1=\"122\" y1=\"164\" x2=\"268.4\" y2=\"17.6\" stroke=\"#2f5f82\" stroke-width=\"3\"/><text x=\"242\" y=\"108\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"161\" y=\"25\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">3</text><text x=\"161\" y=\"73\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">1</text><text x=\"203\" y=\"109\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">1</text><circle cx=\"218\" cy=\"68\" r=\"4.5\" fill=\"#f7efdb\" stroke=\"#33251a\" stroke-width=\"2\"/></svg>"
+    },
+    {
+      "id": "math-g7-hard-019",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "圖中三角形 ABC 的面積是多少平方單位？",
+      "choices": [
+        "5 平方單位",
+        "20 平方單位",
+        "10 平方單位",
+        "8 平方單位"
+      ],
+      "answer": 2,
+      "explanation": "AB 是水平的，長度是 3 − (−2) = 5；C 到 AB 的高是 2 − (−2) = 4。面積是 5 × 4 ÷ 2 = 10。忘了除以 2 會變成 20。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "G-7-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><line x1=\"50\" y1=\"164\" x2=\"50\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"74\" y1=\"164\" x2=\"74\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"98\" y1=\"164\" x2=\"98\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"122\" y1=\"164\" x2=\"122\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"146\" y1=\"164\" x2=\"146\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"170\" y1=\"164\" x2=\"170\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"194\" y1=\"164\" x2=\"194\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"218\" y1=\"164\" x2=\"218\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"242\" y1=\"164\" x2=\"242\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"266\" y1=\"164\" x2=\"266\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"290\" y1=\"164\" x2=\"290\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"164\" x2=\"290\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"140\" x2=\"290\" y2=\"140\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"116\" x2=\"290\" y2=\"116\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"92\" x2=\"290\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"68\" x2=\"290\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"44\" x2=\"290\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"50\" y1=\"20\" x2=\"290\" y2=\"20\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"44\" y1=\"92\" x2=\"300\" y2=\"92\" stroke=\"#33251a\" stroke-width=\"2.2\"/><line x1=\"170\" y1=\"170\" x2=\"170\" y2=\"12\" stroke=\"#33251a\" stroke-width=\"2.2\"/><path d=\"M295 87L303 92L295 97\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M165 16L170 8L175 16\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"312\" y=\"97\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">x</text><text x=\"184\" y=\"18\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">y</text><text x=\"162\" y=\"108\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">O</text><polygon points=\"122,140 242,140 194,44\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"122\" cy=\"140\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"109\" y=\"142\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><circle cx=\"242\" cy=\"140\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"256\" y=\"142\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><circle cx=\"194\" cy=\"44\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"207\" y=\"40\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">C</text><text x=\"122\" y=\"108\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">−2</text><text x=\"242\" y=\"108\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"161\" y=\"49\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">2</text></svg>"
+    },
+    {
+      "id": "math-g7-hard-020",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "聯立方程式 2x + y = k、x − y = 1 的解中，x = 3。k 的值為何？",
+      "choices": [
+        "8",
+        "6",
+        "7",
+        "4"
+      ],
+      "answer": 0,
+      "explanation": "先用沒有 k 的式子：3 − y = 1，y = 2。再代入另一式，k = 2 × 3 + 2 = 8。要先求出 y，才能算 k。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-hard-021",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "紅豆麵包一個 12 元，起司麵包一個 20 元。兩種都要買，而且剛好花完 100 元，一共會買到幾個麵包？",
+      "choices": [
+        "5 個",
+        "7 個",
+        "8 個",
+        "6 個"
+      ],
+      "answer": 1,
+      "explanation": "設紅豆 x 個、起司 y 個，12x + 20y = 100，正整數解只有 x = 5、y = 2，共 7 個。買 5 個起司麵包也是 100 元，但是沒有買到紅豆麵包。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-4"
+      ]
+    },
+    {
+      "id": "math-g7-hard-022",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "圖是兩家公司的租船費用。租 6 小時，哪一家比較便宜？便宜多少元？",
+      "choices": [
+        "乙公司，便宜 40 元",
+        "乙公司，便宜 20 元",
+        "甲公司，便宜 40 元",
+        "甲公司，便宜 20 元"
+      ],
+      "answer": 3,
+      "explanation": "6 小時的地方，甲線在 160 元，乙線在 180 元，甲便宜 20 元。兩線在 4 小時相交，4 小時以前乙比較便宜，超過 4 小時才換甲便宜。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-6"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"190\" viewBox=\"0 0 340 190\" font-family=\"sans-serif\"><rect width=\"340\" height=\"190\" fill=\"#f7efdb\"/><text x=\"4\" y=\"20\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">元</text><line x1=\"48\" y1=\"152\" x2=\"320.8\" y2=\"152\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"43\" y=\"157\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"48\" y1=\"138.4\" x2=\"320.8\" y2=\"138.4\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"48\" y1=\"124.8\" x2=\"320.8\" y2=\"124.8\" stroke=\"#33251a\" stroke-width=\"0.6\"/><text x=\"43\" y=\"129.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"48\" y1=\"111.2\" x2=\"320.8\" y2=\"111.2\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"48\" y1=\"97.6\" x2=\"320.8\" y2=\"97.6\" stroke=\"#33251a\" stroke-width=\"0.6\"/><text x=\"43\" y=\"102.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">80</text><line x1=\"48\" y1=\"84\" x2=\"320.8\" y2=\"84\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"48\" y1=\"70.4\" x2=\"320.8\" y2=\"70.4\" stroke=\"#33251a\" stroke-width=\"0.6\"/><text x=\"43\" y=\"75.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">120</text><line x1=\"48\" y1=\"56.8\" x2=\"320.8\" y2=\"56.8\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"48\" y1=\"43.2\" x2=\"320.8\" y2=\"43.2\" stroke=\"#33251a\" stroke-width=\"0.6\"/><text x=\"43\" y=\"48.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">160</text><line x1=\"48\" y1=\"29.6\" x2=\"320.8\" y2=\"29.6\" stroke=\"#33251a\" stroke-width=\"0.6\"/><line x1=\"48\" y1=\"152\" x2=\"48\" y2=\"29.6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"48\" y=\"170\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">0</text><line x1=\"92\" y1=\"152\" x2=\"92\" y2=\"29.6\" stroke=\"#33251a\" stroke-width=\"0.6\"/><text x=\"92\" y=\"170\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">1</text><line x1=\"136\" y1=\"152\" x2=\"136\" y2=\"29.6\" stroke=\"#33251a\" stroke-width=\"0.6\"/><text x=\"136\" y=\"170\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">2</text><line x1=\"180\" y1=\"152\" x2=\"180\" y2=\"29.6\" stroke=\"#33251a\" stroke-width=\"0.6\"/><text x=\"180\" y=\"170\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">3</text><line x1=\"224\" y1=\"152\" x2=\"224\" y2=\"29.6\" stroke=\"#33251a\" stroke-width=\"0.6\"/><text x=\"224\" y=\"170\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">4</text><line x1=\"268\" y1=\"152\" x2=\"268\" y2=\"29.6\" stroke=\"#33251a\" stroke-width=\"0.6\"/><text x=\"268\" y=\"170\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">5</text><line x1=\"312\" y1=\"152\" x2=\"312\" y2=\"29.6\" stroke=\"#33251a\" stroke-width=\"0.6\"/><text x=\"312\" y=\"170\" font-size=\"14\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"330\" y=\"186\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">小時</text><line x1=\"48\" y1=\"124.8\" x2=\"312\" y2=\"43.2\" stroke=\"#a33b2c\" stroke-width=\"3\"/><line x1=\"48\" y1=\"152\" x2=\"312\" y2=\"29.6\" stroke=\"#2f5f82\" stroke-width=\"3\"/><text x=\"328\" y=\"51.2\" font-size=\"16\" text-anchor=\"middle\" fill=\"#a33b2c\" font-weight=\"bold\">甲</text><text x=\"328\" y=\"33.6\" font-size=\"16\" text-anchor=\"middle\" fill=\"#2f5f82\" font-weight=\"bold\">乙</text></svg>"
+    },
+    {
+      "id": "math-g7-hard-023",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "爸爸和兒子今年的年齡和是 50 歲。5 年前，爸爸的年齡是兒子的 4 倍。兒子今年幾歲？",
+      "choices": [
+        "15 歲",
+        "13 歲",
+        "8 歲",
+        "10 歲"
+      ],
+      "answer": 1,
+      "explanation": "5 年前兩人的和是 50 − 5 × 2 = 40 歲，兒子佔 1/5，是 8 歲，今年 8 + 5 = 13 歲。兩個人都要減 5 歲；8 歲是 5 年前的年齡。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-hard-024",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "直線 2x + y = 7 和 x − y = 2 的交點，也在直線 x + ay = 5 上。a 的值為何？",
+      "choices": [
+        "8",
+        "4",
+        "−2",
+        "2"
+      ],
+      "answer": 3,
+      "explanation": "先求交點：兩式相加得 3x = 9，x = 3，代回得 y = 1，交點是 (3, 1)。代入 x + ay = 5，得 3 + a = 5，a = 2。8 是把 3 移到右邊時忘了變號；−2 是算成 3 − 5。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-6"
+      ]
+    },
+    {
+      "id": "math-g7-hard-025",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "點 P 在第四象限，到 x 軸的距離是 3，到 y 軸的距離是 5。P 點的坐標為何？",
+      "choices": [
+        "(3, −5)",
+        "(−3, 5)",
+        "(5, −3)",
+        "(−5, 3)"
+      ],
+      "answer": 2,
+      "explanation": "到 y 軸的距離是 x 坐標的絕對值，所以 x = 5；到 x 軸的距離是 y 坐標的絕對值，第四象限的 y 是負的，所以 y = −3。最常見的錯是把 3 和 5 放反。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "G-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-hard-026",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "A(−3, 2)、B(5, 2)。C 點在 x 軸上，而且到 A、B 的距離相等。C 點的坐標為何？",
+      "choices": [
+        "(1, 0)",
+        "(4, 0)",
+        "(2, 0)",
+        "(0, 1)"
+      ],
+      "answer": 0,
+      "explanation": "到 A、B 等距離的點，在 AB 的垂直平分線上，x 坐標是 (−3 + 5) ÷ 2 = 1。C 又在 x 軸上，y 坐標是 0，所以是 (1, 0)。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "G-7-1",
+        "S-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-hard-027",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "直線 ax + 2y = 10 通過點 (2, 2)。這條直線也會通過下列哪一點？",
+      "choices": [
+        "(0, 5)",
+        "(5, 0)",
+        "(1, 3)",
+        "(4, 1)"
+      ],
+      "answer": 0,
+      "explanation": "代入 (2, 2)，2a + 4 = 10，a = 3，直線是 3x + 2y = 10。(0, 5) 代入得 10，符合；(5, 0)、(1, 3)、(4, 1) 分別得到 15、9、14。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-6"
+      ]
+    },
+    {
+      "id": "math-g7-hard-028",
+      "unitId": "math-7-coord",
+      "type": "choice",
+      "prompt": "機器人從原點出發，依序向右 1、向上 2、向左 3、向下 4 單位。它最後停在哪一點？",
+      "choices": [
+        "(2, −2)",
+        "(4, 6)",
+        "(−2, 2)",
+        "(−2, −2)"
+      ],
+      "answer": 3,
+      "explanation": "x 坐標是 1 − 3 = −2，y 坐標是 2 − 4 = −2。左右和上下要分開算；(4, 6) 是把方向相反的移動也加起來了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "G-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-051",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "「x 不超過 10」用不等式怎麼表示？",
+      "choices": [
+        "x ≥ 10",
+        "x ≤ 10",
+        "x > 10",
+        "x < 10"
+      ],
+      "answer": 1,
+      "explanation": "不超過 10，就是小於 10 或剛好等於 10，所以是 x ≤ 10。「小於 10」才是 x < 10，不包含 10。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-7"
+      ]
+    },
+    {
+      "id": "math-g7-core-052",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "圖中數線上塗紅的部分，表示哪一個不等式的解？",
+      "choices": [
+        "x ≥ −1",
+        "x < −1",
+        "x > −1",
+        "x ≤ −1"
+      ],
+      "answer": 2,
+      "explanation": "空心圓圈表示不包含 −1，箭頭往右表示比 −1 大的數，所以是 x > −1。如果是實心圓點，才包含 −1。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"92\" viewBox=\"0 0 340 92\" font-family=\"sans-serif\"><rect width=\"340\" height=\"92\" fill=\"#f7efdb\"/><line x1=\"8\" y1=\"50\" x2=\"326\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"2.5\"/><path d=\"M320 44L332 50L320 56\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line x1=\"24\" y1=\"44\" x2=\"24\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"59\" y1=\"44\" x2=\"59\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"94\" y1=\"44\" x2=\"94\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"129\" y1=\"44\" x2=\"129\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"164\" y1=\"44\" x2=\"164\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"199\" y1=\"44\" x2=\"199\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"234\" y1=\"44\" x2=\"234\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"269\" y1=\"44\" x2=\"269\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"304\" y1=\"44\" x2=\"304\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"24\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">−4</text><text x=\"129\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">−1</text><text x=\"164\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"304\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4</text><line x1=\"129\" y1=\"30\" x2=\"312\" y2=\"30\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"129\" y1=\"30\" x2=\"129\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"3\"/><polygon points=\"324,30 310,23 310,37\" fill=\"#a33b2c\"/><circle cx=\"129\" cy=\"50\" r=\"6\" fill=\"#f7efdb\" stroke=\"#a33b2c\" stroke-width=\"3\"/></svg>"
+    },
+    {
+      "id": "math-g7-core-053",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "下列哪兩個量成反比？",
+      "choices": [
+        "面積固定的長方形，長和寬",
+        "單價固定時，數量和總價",
+        "正方形的邊長和它的周長",
+        "速率固定時，時間和路程"
+      ],
+      "answer": 0,
+      "explanation": "長 × 寬 = 固定的面積，長變 2 倍，寬就變成一半，是反比。另外三組都是一個變 2 倍，另一個也變 2 倍，是正比。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-9"
+      ]
+    },
+    {
+      "id": "math-g7-core-054",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "解不等式 x + 4 > 1，結果為何？",
+      "choices": [
+        "x < −3",
+        "x > 3",
+        "x > 5",
+        "x > −3"
+      ],
+      "answer": 3,
+      "explanation": "兩邊同減 4：x > 1 − 4，也就是 x > −3。加減一個數，不等號的方向不變。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-8"
+      ]
+    },
+    {
+      "id": "math-g7-core-055",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "表中 y 和 x 成正比。？應該是多少？",
+      "choices": [
+        "18",
+        "20",
+        "25",
+        "30"
+      ],
+      "answer": 2,
+      "explanation": "y ÷ x 都是 2.5，所以 y = 10 × 2.5 = 25。也可以看 x 從 2 變成 10 是 5 倍，5 × 5 = 25。不是每次加 5 就好，因為 x 從 6 跳到 10。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-9"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"72\" viewBox=\"0 0 340 72\" font-family=\"sans-serif\"><rect width=\"340\" height=\"72\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"29.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">x</text><text x=\"81\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2</text><text x=\"144.9\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">4</text><text x=\"221.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">6</text><text x=\"297.8\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">10</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"29.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">y</text><text x=\"81\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"144.9\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10</text><text x=\"221.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">15</text><text x=\"297.8\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">？</text><line x1=\"55.3\" y1=\"4\" x2=\"55.3\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"106.6\" y1=\"4\" x2=\"106.6\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"183.1\" y1=\"4\" x2=\"183.1\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"259.5\" y1=\"4\" x2=\"259.5\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"64\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g7-core-056",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "比例式 3：x = 9：15，x 的值為何？",
+      "choices": [
+        "45",
+        "5",
+        "9",
+        "15"
+      ],
+      "answer": 1,
+      "explanation": "9 是 3 的 3 倍，15 也要是 x 的 3 倍，x = 5。也可以用外項乘積等於內項乘積：9x = 3 × 15 = 45，但 45 還要除以 9。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-9"
+      ]
+    },
+    {
+      "id": "math-g7-core-057",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "溫水游泳池規定，水溫 x 度不可低於 26 度，也不可高於 30 度。下列哪一個不等式正確？",
+      "choices": [
+        "26 ≤ x ≤ 30",
+        "30 ≤ x ≤ 26",
+        "26 < x < 30",
+        "x ≤ 26 或 x ≥ 30"
+      ],
+      "answer": 0,
+      "explanation": "「不可低於 26」是 x ≥ 26，「不可高於 30」是 x ≤ 30，剛好 26 度或 30 度都可以，所以要有等號。小的數要寫在左邊。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-7"
+      ]
+    },
+    {
+      "id": "math-g7-core-058",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "下列哪一個數是不等式 2x − 1 > 5 的解？",
+      "choices": [
+        "2",
+        "−4",
+        "3",
+        "4"
+      ],
+      "answer": 3,
+      "explanation": "把 4 代入，2 × 4 − 1 = 7，7 > 5 成立。3 代入剛好等於 5，沒有「大於」5，所以不是解。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-7"
+      ]
+    },
+    {
+      "id": "math-g7-core-059",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "解不等式 −2x < 6，結果為何？",
+      "choices": [
+        "x < −3",
+        "x < 3",
+        "x > −3",
+        "x > 3"
+      ],
+      "answer": 2,
+      "explanation": "兩邊同除以 −2，不等號要改變方向，得 x > −3。用 x = 0 檢查：−2 × 0 = 0，0 < 6 成立，而 0 也在 x > −3 裡。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-8"
+      ]
+    },
+    {
+      "id": "math-g7-core-060",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "大齒輪有 40 齒，小齒輪有 15 齒，互相咬合。大齒輪轉 3 圈時，小齒輪轉幾圈？",
+      "choices": [
+        "9 圈",
+        "8 圈",
+        "6 圈",
+        "5 圈"
+      ],
+      "answer": 1,
+      "explanation": "轉過的齒數一樣多，齒數和圈數成反比：40 × 3 = 15x，x = 8。小齒輪齒數少，轉的圈數一定比較多。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-9"
+      ]
+    },
+    {
+      "id": "math-g7-core-061",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "已知 x：y = 3：5，而且 x + y = 40。y 的值為何？",
+      "choices": [
+        "25",
+        "24",
+        "15",
+        "8"
+      ],
+      "answer": 0,
+      "explanation": "全部分成 3 + 5 = 8 份，每份是 40 ÷ 8 = 5，y 有 5 份，是 25。15 是 x 的值；40 × 3/5 = 24 是把 40 當成了 y。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-9"
+      ]
+    },
+    {
+      "id": "math-g7-core-062",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "曉彤帶 200 元買筆記本，每本 35 元，至少要留 50 元搭車。她最多可以買幾本？",
+      "choices": [
+        "5 本",
+        "3 本",
+        "4 本",
+        "7 本"
+      ],
+      "answer": 2,
+      "explanation": "設買 x 本，200 − 35x ≥ 50，35x ≤ 150，x 最多約 4.28，所以最多 4 本。本數要是整數，不能超過，只能捨去；忘了留車錢會算成 5 本。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-8"
+      ]
+    },
+    {
+      "id": "math-g7-core-063",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "解不等式 3(x − 2) ≥ 5x + 4，結果為何？",
+      "choices": [
+        "x ≥ −5",
+        "x ≤ −5",
+        "x ≤ 5",
+        "x ≥ 5"
+      ],
+      "answer": 1,
+      "explanation": "去括號得 3x − 6 ≥ 5x + 4，移項得 −2x ≥ 10，同除以 −2，不等號改變方向，x ≤ −5。用 x = −6 檢查，−24 ≥ −26 成立。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-8"
+      ]
+    },
+    {
+      "id": "math-g7-core-064",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "已知 a > b。下列哪一個式子一定成立？",
+      "choices": [
+        "a² > b²",
+        "1 − a > 1 − b",
+        "−a > −b",
+        "a − 5 > b − 5"
+      ],
+      "answer": 3,
+      "explanation": "兩邊同減一個數，大小關係不變。同乘以 −1 會改變方向，所以 −a < −b，1 − a < 1 − b；a² 也不一定比較大，例如 a = 1、b = −2。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-7"
+      ]
+    },
+    {
+      "id": "math-g7-core-065",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "表中 x 變化時，甲、乙、丙、丁的值也跟著變。哪一個和 x 成反比？",
+      "choices": [
+        "乙",
+        "丙",
+        "丁",
+        "甲"
+      ],
+      "answer": 3,
+      "explanation": "成反比時，兩數的乘積固定：甲的 2 × 12、4 × 6、6 × 4 都是 24。乙雖然愈來愈小，但是 2 × 12 = 24、4 × 10 = 40，乘積不固定，不是反比。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-9"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"168\" viewBox=\"0 0 340 168\" font-family=\"sans-serif\"><rect width=\"340\" height=\"168\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"42\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">x</text><text x=\"122.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2</text><text x=\"208\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">4</text><text x=\"293.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">6</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"42\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><text x=\"122.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"208\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"293.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"42\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><text x=\"122.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"208\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">10</text><text x=\"293.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8</text><line x1=\"4\" y1=\"100\" x2=\"336\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"42\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><text x=\"122.7\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"208\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">24</text><text x=\"293.3\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">36</text><line x1=\"4\" y1=\"132\" x2=\"336\" y2=\"132\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"42\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text><text x=\"122.7\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12</text><text x=\"208\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">14</text><text x=\"293.3\" y=\"154\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">16</text><line x1=\"80\" y1=\"4\" x2=\"80\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"165.3\" y1=\"4\" x2=\"165.3\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"250.7\" y1=\"4\" x2=\"250.7\" y2=\"164\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"160\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g7-core-066",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "同一時間，1.5 公尺高的竿子影長 1 公尺，旁邊一棵樹的影長 6 公尺。樹高幾公尺？",
+      "choices": [
+        "7.5 公尺",
+        "6.5 公尺",
+        "9 公尺",
+        "4 公尺"
+      ],
+      "answer": 2,
+      "explanation": "同一時間，高度和影長成正比：1.5：1 = x：6，x = 9。影長差 5 公尺，不代表高度也差 5 公尺，不能用加的。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-9"
+      ]
+    },
+    {
+      "id": "math-g7-core-067",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "y 和 x 成正比，x = 4 時，y = −10。當 y = 15 時，x 的值為何？",
+      "choices": [
+        "−6",
+        "−21",
+        "−37.5",
+        "6"
+      ],
+      "answer": 0,
+      "explanation": "y ÷ x = −10 ÷ 4 = −2.5，所以 y = −2.5x，15 = −2.5x，x = −6。成正比時比值固定，y 變號，x 也會變號。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-9"
+      ]
+    },
+    {
+      "id": "math-g7-core-068",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "滿足 −3 < x ≤ 2 的整數 x 有幾個？",
+      "choices": [
+        "3 個",
+        "5 個",
+        "6 個",
+        "4 個"
+      ],
+      "answer": 1,
+      "explanation": "有 −2、−1、0、1、2，共 5 個。左邊沒有等號，不包含 −3；右邊有等號，要包含 2。別漏了 0。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-7"
+      ]
+    },
+    {
+      "id": "math-g7-hard-029",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "游泳池會員費 300 元，會員每次 80 元，非會員每次 130 元。至少要去幾次，加入會員才會比較便宜？",
+      "choices": [
+        "4 次",
+        "7 次",
+        "6 次",
+        "3 次"
+      ],
+      "answer": 1,
+      "explanation": "設去 x 次，300 + 80x < 130x，50x > 300，x > 6，所以至少 7 次。去 6 次時兩種都是 780 元，還沒有比較便宜。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-8"
+      ]
+    },
+    {
+      "id": "math-g7-hard-030",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "麗娜前三次測驗是 78 分、85 分、80 分。四次的平均要在 82 分以上（含），第四次至少要考幾分？",
+      "choices": [
+        "85 分",
+        "82 分",
+        "86 分",
+        "84 分"
+      ],
+      "answer": 0,
+      "explanation": "設第四次是 x 分，78 + 85 + 80 + x ≥ 82 × 4，243 + x ≥ 328，x ≥ 85。前三次的平均不到 82 分，只考 82 分還不夠把平均拉上來。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-8"
+      ]
+    },
+    {
+      "id": "math-g7-hard-031",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "小可解 −3x > 12，得到 x > −4。把 x = 0 代回去，發現不成立。她哪裡做錯了？",
+      "choices": [
+        "不等號兩邊，應該要同乘以 3",
+        "12 除以 −3，應該得到正的 4",
+        "−3 移到右邊，應該變成加 3",
+        "同除以負數，不等號沒有轉向"
+      ],
+      "answer": 3,
+      "explanation": "兩邊同除以 −3 時，不等號要轉向，應該是 x < −4。用 x = −5 檢查，−3 × (−5) = 15，15 > 12 成立。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-8"
+      ]
+    },
+    {
+      "id": "math-g7-hard-032",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "某車行的車資是起步價 80 元，每公里再加 20 元。車資和里程成正比嗎？",
+      "choices": [
+        "不是，里程愈遠，車資反而愈少",
+        "是，每多 1 公里都固定加 20 元",
+        "不是，里程 2 倍，車資不是 2 倍",
+        "是，里程愈遠，車資也就愈多"
+      ],
+      "answer": 2,
+      "explanation": "1 公里是 80 + 20 = 100 元，2 公里是 120 元，不是 200 元，所以不成正比。一起變多還不夠，比值要固定才叫正比。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-9"
+      ]
+    },
+    {
+      "id": "math-g7-hard-033",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "水池用 3 支一樣的水管注水，8 小時會滿。先開 3 支注水 2 小時，再加開 1 支，還要幾小時才會滿？",
+      "choices": [
+        "6 小時",
+        "4.5 小時",
+        "4 小時",
+        "6.5 小時"
+      ],
+      "answer": 1,
+      "explanation": "全部的工作量是 3 × 8 = 24，前 2 小時完成 3 × 2 = 6，剩下 24 − 6 = 18，4 支水管要 18 ÷ 4 = 4.5 小時。6 小時是沒有加開水管的情形。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-9"
+      ]
+    },
+    {
+      "id": "math-g7-hard-034",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "三角形的兩邊長是 5 公分和 9 公分，第三邊長是整數。第三邊最長可以是幾公分？",
+      "choices": [
+        "12 公分",
+        "9 公分",
+        "14 公分",
+        "13 公分"
+      ],
+      "answer": 3,
+      "explanation": "三角形任意兩邊的和要大於第三邊，x < 5 + 9 = 14，所以最大的整數是 13。剛好 14 公分時，三條邊會疊成一直線，圍不成三角形。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-7",
+        "A-7-8"
+      ]
+    },
+    {
+      "id": "math-g7-hard-035",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "圖中塗紅的部分是一個不等式的解。把解裡面所有的整數加起來，和是多少？",
+      "choices": [
+        "3",
+        "5",
+        "0",
+        "2"
+      ],
+      "answer": 2,
+      "explanation": "實心圓點包含 −2，空心圓圈不包含 3，整數有 −2、−1、0、1、2，和是 0。多算了 3，和會變成 3；漏掉 −2，和會變成 2。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-7"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"92\" viewBox=\"0 0 340 92\" font-family=\"sans-serif\"><rect width=\"340\" height=\"92\" fill=\"#f7efdb\"/><line x1=\"8\" y1=\"50\" x2=\"326\" y2=\"50\" stroke=\"#33251a\" stroke-width=\"2.5\"/><path d=\"M320 44L332 50L320 56\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line x1=\"24\" y1=\"44\" x2=\"24\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"59\" y1=\"44\" x2=\"59\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"94\" y1=\"44\" x2=\"94\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"129\" y1=\"44\" x2=\"129\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"164\" y1=\"44\" x2=\"164\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"199\" y1=\"44\" x2=\"199\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"234\" y1=\"44\" x2=\"234\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"269\" y1=\"44\" x2=\"269\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"304\" y1=\"44\" x2=\"304\" y2=\"56\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"24\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">−4</text><text x=\"94\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">−2</text><text x=\"164\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"269\" y=\"78\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">3</text><line x1=\"94\" y1=\"30\" x2=\"269\" y2=\"30\" stroke=\"#a33b2c\" stroke-width=\"4\"/><line x1=\"94\" y1=\"30\" x2=\"94\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"3\"/><line x1=\"269\" y1=\"30\" x2=\"269\" y2=\"50\" stroke=\"#a33b2c\" stroke-width=\"3\"/><circle cx=\"94\" cy=\"50\" r=\"6\" fill=\"#a33b2c\" stroke=\"#a33b2c\" stroke-width=\"3\"/><circle cx=\"269\" cy=\"50\" r=\"6\" fill=\"#f7efdb\" stroke=\"#a33b2c\" stroke-width=\"3\"/></svg>"
+    },
+    {
+      "id": "math-g7-hard-036",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "甲、乙兩數的比是 5：7，兩數各加 6 以後，比變成 3：4。甲數原來是多少？",
+      "choices": [
+        "30",
+        "42",
+        "36",
+        "18"
+      ],
+      "answer": 0,
+      "explanation": "設甲 5k、乙 7k，(5k + 6)：(7k + 6) = 3：4，20k + 24 = 21k + 18，k = 6，甲是 30。檢查：36：48 = 3：4。36 是加 6 以後的甲數。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-9"
+      ]
+    },
+    {
+      "id": "math-g7-hard-037",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "不等式 ax > 6 的解是 x < −2。a 的值為何？",
+      "choices": [
+        "−12",
+        "12",
+        "−3",
+        "3"
+      ],
+      "answer": 2,
+      "explanation": "不等號的方向改變了，表示兩邊同除以負數，a 是負的，6 ÷ a = −2，a = −3。檢查：−3x > 6，同除以 −3 得 x < −2。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "A-7-8"
+      ]
+    },
+    {
+      "id": "math-g7-hard-038",
+      "unitId": "math-7-ratio",
+      "type": "choice",
+      "prompt": "走同一段路，甲和乙的速率比是 3：2，甲比乙少花 10 分鐘。乙要走幾分鐘？",
+      "choices": [
+        "20 分鐘",
+        "30 分鐘",
+        "25 分鐘",
+        "15 分鐘"
+      ],
+      "answer": 1,
+      "explanation": "路程一樣時，速率和時間成反比，甲、乙的時間比是 2：3，差 1 份是 10 分鐘，乙有 3 份，是 30 分鐘。20 分鐘是甲花的時間。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "N-7-9"
+      ]
+    },
+    {
+      "id": "math-g7-core-069",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "圖是某班同學家中的人數。這份資料的眾數是多少？",
+      "choices": [
+        "4 人",
+        "3 人",
+        "10 人",
+        "5 人"
+      ],
+      "answer": 0,
+      "explanation": "眾數是出現最多次的資料值。家裡有 4 人的戶數最多，所以眾數是 4 人；10 是它出現的次數，不是眾數。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">戶數</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"121.2\" x2=\"330\" y2=\"121.2\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"126.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">2</text><line x1=\"44\" y1=\"98.4\" x2=\"330\" y2=\"98.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"103.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"44\" y1=\"75.6\" x2=\"330\" y2=\"75.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"80.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">6</text><line x1=\"44\" y1=\"52.8\" x2=\"330\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"57.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"54.2\" y=\"121.2\" width=\"36.1\" height=\"22.8\" fill=\"#2f5f82\"/><rect x=\"110.6\" y=\"75.6\" width=\"36.1\" height=\"68.4\" fill=\"#2f5f82\"/><rect x=\"167\" y=\"30\" width=\"36.1\" height=\"114\" fill=\"#2f5f82\"/><rect x=\"223.4\" y=\"52.8\" width=\"36.1\" height=\"91.2\" fill=\"#2f5f82\"/><rect x=\"279.8\" y=\"98.4\" width=\"36.1\" height=\"45.6\" fill=\"#2f5f82\"/><text x=\"72.2\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"128.6\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"185\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">4</text><text x=\"241.4\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"297.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">家中人數</text></svg>"
+    },
+    {
+      "id": "math-g7-core-070",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "五個數 9、3、8、5、6 的中位數是多少？",
+      "choices": [
+        "6.2",
+        "5",
+        "8",
+        "6"
+      ],
+      "answer": 3,
+      "explanation": "先由小到大排好：3、5、6、8、9，正中間是 6。沒有排序就取中間的 8，是最常見的錯；6.2 是平均數。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-071",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "鞋店老闆想知道哪一個尺碼的鞋子要多進一些。看賣出尺碼的哪一個統計量最有用？",
+      "choices": [
+        "最大值",
+        "平均數",
+        "中位數",
+        "眾數"
+      ],
+      "answer": 3,
+      "explanation": "眾數是賣出次數最多的尺碼。平均數可能算出 23.7 這種沒有生產的尺碼，對進貨沒有幫助。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-072",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "六個數 2、4、5、9、10、12 的中位數是多少？",
+      "choices": [
+        "14",
+        "9",
+        "7",
+        "5"
+      ],
+      "answer": 2,
+      "explanation": "共有偶數個，取正中間兩個數的平均：(5 + 9) ÷ 2 = 7。只選 5 或 9 其中一個都不對，加起來的 14 也要記得除以 2。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-073",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "把全年級的身高分成 150～155、155～160 等組，要畫出各組的人數，用哪一種圖最合適？",
+      "choices": [
+        "直方圖",
+        "列聯表",
+        "圓形圖",
+        "折線圖"
+      ],
+      "answer": 0,
+      "explanation": "身高是連續的數量，分組後用直方圖，長條之間緊緊相連。折線圖適合看隨時間的變化，列聯表是用兩種分類來計數。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-074",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "五天的早晨氣溫是 −2、3、5、−1、0 度，平均氣溫是幾度？",
+      "choices": [
+        "1.25 度",
+        "1 度",
+        "2.2 度",
+        "5 度"
+      ],
+      "answer": 1,
+      "explanation": "總和是 −2 + 3 + 5 − 1 + 0 = 5，除以 5 天，平均 1 度。0 度那天也要算一天，只除以 4 會得到 1.25；忘了負號會得到 2.2。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-075",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "圖是某班的測驗成績直方圖，每一組包含左邊的數、不包含右邊的數。剛好考 80 分的人，算在哪一組？",
+      "choices": [
+        "70～80 分",
+        "80～90 分",
+        "90～100 分",
+        "60～70 分"
+      ],
+      "answer": 1,
+      "explanation": "每一組包含左端、不包含右端，80 是 80～90 這一組的左端，所以算在這一組。先看清楚規定，就不會同一個人算兩次。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">人數</text><line x1=\"50\" y1=\"144\" x2=\"326\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"44\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"50\" y1=\"121.2\" x2=\"326\" y2=\"121.2\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"126.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">2</text><line x1=\"50\" y1=\"98.4\" x2=\"326\" y2=\"98.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"103.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"50\" y1=\"75.6\" x2=\"326\" y2=\"75.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"80.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">6</text><line x1=\"50\" y1=\"52.8\" x2=\"326\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"57.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"50\" y1=\"30\" x2=\"326\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"50\" y1=\"144\" x2=\"50\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"50\" y=\"121.2\" width=\"52\" height=\"22.8\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"102\" y=\"98.4\" width=\"52\" height=\"45.6\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"154\" y=\"52.8\" width=\"52\" height=\"91.2\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"206\" y=\"30\" width=\"52\" height=\"114\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"258\" y=\"75.6\" width=\"52\" height=\"68.4\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"50\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">40</text><text x=\"102\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">50</text><text x=\"154\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">60</text><text x=\"206\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">70</text><text x=\"258\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">80</text><text x=\"310\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">90</text><text x=\"334\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">分數</text></svg>"
+    },
+    {
+      "id": "math-g7-core-076",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "全班每個人的分數都加 5 分，全班的平均分數會怎樣？",
+      "choices": [
+        "增加 1 分",
+        "增加 5 分乘以人數",
+        "增加 5 分",
+        "維持不變"
+      ],
+      "answer": 2,
+      "explanation": "總分增加「5 × 人數」，再除以人數，平均剛好增加 5 分。增加「5 分乘以人數」的是總分，不是平均。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-077",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "某班 40 人，有 8 人參加閱讀社。參加閱讀社的人佔全班的百分之幾？",
+      "choices": [
+        "20%",
+        "5%",
+        "32%",
+        "8%"
+      ],
+      "answer": 0,
+      "explanation": "8 ÷ 40 = 0.2，就是 20%。8 是人數，不能直接寫成 8%；40 ÷ 8 = 5 是把除法弄反了。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-078",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "下列哪一種資料，計算「平均數」沒有意義？",
+      "choices": [
+        "全班同學的身高",
+        "每天的最高氣溫",
+        "每週的零用錢",
+        "全班同學的血型"
+      ],
+      "answer": 3,
+      "explanation": "血型是 A、B、O、AB 這些類別，不能相加，只能看哪一型最多，也就是眾數。氣溫、身高、零用錢都是可以相加的數量。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-079",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "圖是某班 30 人的測驗成績，每組包含左邊、不包含右邊的分數。60 分以上（含）的人佔全班百分之幾？",
+      "choices": [
+        "24%",
+        "80%",
+        "73%",
+        "53%"
+      ],
+      "answer": 1,
+      "explanation": "60 分以上有 8 + 10 + 6 = 24 人，24 ÷ 30 = 0.8，就是 80%。24 是人數，不是百分率；只算 70 分以上才會得到大約 53%。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">人數</text><line x1=\"50\" y1=\"144\" x2=\"326\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"44\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"50\" y1=\"121.2\" x2=\"326\" y2=\"121.2\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"126.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">2</text><line x1=\"50\" y1=\"98.4\" x2=\"326\" y2=\"98.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"103.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"50\" y1=\"75.6\" x2=\"326\" y2=\"75.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"80.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">6</text><line x1=\"50\" y1=\"52.8\" x2=\"326\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"57.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"50\" y1=\"30\" x2=\"326\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"50\" y1=\"144\" x2=\"50\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"50\" y=\"121.2\" width=\"52\" height=\"22.8\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"102\" y=\"98.4\" width=\"52\" height=\"45.6\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"154\" y=\"52.8\" width=\"52\" height=\"91.2\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"206\" y=\"30\" width=\"52\" height=\"114\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"258\" y=\"75.6\" width=\"52\" height=\"68.4\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"50\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">40</text><text x=\"102\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">50</text><text x=\"154\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">60</text><text x=\"206\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">70</text><text x=\"258\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">80</text><text x=\"310\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">90</text><text x=\"334\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">分數</text></svg>"
+    },
+    {
+      "id": "math-g7-core-080",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "五個人的零用錢是 100、100、120、130、1000 元。哪一個數比較能代表「一般人」的零用錢？",
+      "choices": [
+        "最大值 1000 元",
+        "最大和最小相差 900 元",
+        "中位數 120 元",
+        "平均數 290 元"
+      ],
+      "answer": 2,
+      "explanation": "1000 元把平均數拉高到 290 元，但五人裡有四人都不到 290 元。有特別大或特別小的數時，中位數比較不受影響。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-081",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "表是兩個年級的上學方式。哪一個年級「步行」的比率比較高？",
+      "choices": [
+        "七年級，佔 36%",
+        "八年級，佔 40%",
+        "八年級，佔 48%",
+        "七年級，佔 40%"
+      ],
+      "answer": 3,
+      "explanation": "七年級是 36 ÷ 90 = 0.4，八年級是 40 ÷ 125 = 0.32，七年級比較高。八年級步行的人數比較多，但是全部的人也比較多，要用比率來比。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"56.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\"></text><text x=\"146.5\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">步行</text><text x=\"222.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">其他</text><text x=\"298.1\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">合計</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"56.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">七年級</text><text x=\"146.5\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">36</text><text x=\"222.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">54</text><text x=\"298.1\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">90</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"56.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">八年級</text><text x=\"146.5\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">40</text><text x=\"222.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">85</text><text x=\"298.1\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">125</text><line x1=\"108.7\" y1=\"4\" x2=\"108.7\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"184.4\" y1=\"4\" x2=\"184.4\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"260.2\" y1=\"4\" x2=\"260.2\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g7-core-082",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "4、6、9、11 四個數，再加入一個 20 以後，中位數變成多少？",
+      "choices": [
+        "9",
+        "7.5",
+        "11",
+        "10"
+      ],
+      "answer": 0,
+      "explanation": "加入後排成 4、6、9、11、20，共 5 個，中間是 9。7.5 是加入前的中位數；10 是加入後的平均數。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-083",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "計算 5 個數的平均時，把其中的 16 看成 61。算出來的平均會比正確的多多少？",
+      "choices": [
+        "45",
+        "5",
+        "3",
+        "9"
+      ],
+      "answer": 3,
+      "explanation": "總和多了 61 − 16 = 45，再除以 5 個數，平均多 45 ÷ 5 = 9。45 是總和多出來的，不是平均。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-084",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "表是 20 人罰球投 3 次的結果。平均每人投進幾球？",
+      "choices": [
+        "1.5 球",
+        "2 球",
+        "1.8 球",
+        "5 球"
+      ],
+      "answer": 2,
+      "explanation": "總共投進 0 × 2 + 1 × 5 + 2 × 8 + 3 × 5 = 36 球，36 ÷ 20 = 1.8。把 0、1、2、3 直接平均成 1.5，就沒有考慮到各有幾人。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"72\" viewBox=\"0 0 340 72\" font-family=\"sans-serif\"><rect width=\"340\" height=\"72\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"84.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">投進球數</text><text x=\"186.6\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">0</text><text x=\"229.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1</text><text x=\"272\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2</text><text x=\"314.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">3</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"84.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">人數</text><text x=\"186.6\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"229.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"272\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8</text><text x=\"314.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5</text><line x1=\"165.2\" y1=\"4\" x2=\"165.2\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"207.9\" y1=\"4\" x2=\"207.9\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"250.6\" y1=\"4\" x2=\"250.6\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"293.3\" y1=\"4\" x2=\"293.3\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"64\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g7-core-085",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "21 位同學的身高由矮排到高，中位數是第幾位同學的身高？",
+      "choices": [
+        "第 12 位",
+        "第 11 位",
+        "第 10.5 位",
+        "第 10 位"
+      ],
+      "answer": 1,
+      "explanation": "第 11 位的前面有 10 人、後面也有 10 人，正好在中間。用 (21 + 1) ÷ 2 = 11 來找；21 ÷ 2 = 10.5 不是位置。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-086",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "圖是某水庫半年的蓄水率。下列哪一個敘述正確？",
+      "choices": [
+        "2 月到 3 月下降最多",
+        "3 月到 4 月下降最多",
+        "4 月到 5 月上升 20%",
+        "6 月是半年裡最高的"
+      ],
+      "answer": 0,
+      "explanation": "2 月到 3 月由 60% 降到 30%，少了 30 個百分點，是最多的。4 月到 5 月由 20% 升到 50%，是 30 個百分點；最高的是 1 月。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">%</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"127.7\" x2=\"330\" y2=\"127.7\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"132.7\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"44\" y1=\"111.4\" x2=\"330\" y2=\"111.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"116.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">20</text><line x1=\"44\" y1=\"95.1\" x2=\"330\" y2=\"95.1\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"100.1\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">30</text><line x1=\"44\" y1=\"78.9\" x2=\"330\" y2=\"78.9\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"83.9\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">40</text><line x1=\"44\" y1=\"62.6\" x2=\"330\" y2=\"62.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"67.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">50</text><line x1=\"44\" y1=\"46.3\" x2=\"330\" y2=\"46.3\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"51.3\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">60</text><line x1=\"44\" y1=\"30\" x2=\"330\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">70</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><polyline points=\"60,30 111.2,46.3 162.4,95.1 213.6,111.4 264.8,62.6 316,46.3\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"3\"/><circle cx=\"60\" cy=\"30\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"111.2\" cy=\"46.3\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"162.4\" cy=\"95.1\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"213.6\" cy=\"111.4\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"264.8\" cy=\"62.6\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><circle cx=\"316\" cy=\"46.3\" r=\"4.5\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.500\"/><text x=\"60\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">1</text><text x=\"111.2\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"162.4\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"213.6\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">4</text><text x=\"264.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">5</text><text x=\"316\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">6</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">月</text></svg>"
+    },
+    {
+      "id": "math-g7-core-087",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "資料 5、5、6、7、8、8、8、9 的平均數、中位數和眾數，哪一個最大？",
+      "choices": [
+        "三個一樣大",
+        "眾數",
+        "平均數",
+        "中位數"
+      ],
+      "answer": 1,
+      "explanation": "平均數是 56 ÷ 8 = 7，中位數是 (7 + 8) ÷ 2 = 7.5，眾數是 8，眾數最大。三種統計量算法不同，不一定會一樣。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-088",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "想知道全校學生最喜歡哪一種午餐，但沒辦法問每一個人。哪一種調查方法比較合理？",
+      "choices": [
+        "每一班各抽幾個人來問",
+        "只問參加烹飪社的同學",
+        "只問在合作社排隊的人",
+        "只問自己班上的全部同學"
+      ],
+      "answer": 0,
+      "explanation": "每一班都抽幾個人，各年級、各班的意見都有機會被問到。只問某一群人，結果只能代表那一群人，不能代表全校。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-089",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "10 個人的平均分數是 60 分，再加入一位 82 分的同學，11 個人的平均是幾分？",
+      "choices": [
+        "61 分",
+        "71 分",
+        "62 分",
+        "68.2 分"
+      ],
+      "answer": 2,
+      "explanation": "總分是 60 × 10 + 82 = 682，682 ÷ 11 = 62。取 60 和 82 的中間得到 71，就把 10 個人當成 1 個人了；除以 10 才會變成 68.2。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-hard-039",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "五個正整數的平均數是 6，中位數是 7，唯一的眾數是 8。最小的兩個數相加是多少？",
+      "choices": [
+        "15",
+        "6",
+        "8",
+        "7"
+      ],
+      "answer": 3,
+      "explanation": "五個數由小到大，中間是 7，8 至少出現兩次，所以後三個是 7、8、8。總和是 6 × 5 = 30，30 − 7 − 8 − 8 = 7。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-hard-040",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "圖用正方形的邊長表示人數，乙社的人數是甲社的 2 倍。這種畫法為什麼容易讓人誤會？",
+      "choices": [
+        "人數不可以用正方形表示",
+        "兩個正方形的顏色不一樣",
+        "乙的面積看起來是 4 倍",
+        "乙的正方形應該畫在左邊"
+      ],
+      "answer": 2,
+      "explanation": "邊長變成 2 倍時，面積變成 2 × 2 = 4 倍，看的人會覺得差很多。可以改用一樣寬的長條，只讓高度表示人數。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-1"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><rect x=\"70\" y=\"90\" width=\"50\" height=\"50\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"190\" y=\"40\" width=\"100\" height=\"100\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"95\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">甲社 20 人</text><text x=\"240\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">乙社 40 人</text></svg>"
+    },
+    {
+      "id": "math-g7-hard-041",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "一家店有 8 個人：7 位店員月薪都是 3 萬元，老闆是 27 萬元。老闆說「平均 6 萬」，店員說「一般是 3 萬」。誰算錯了？",
+      "choices": [
+        "店員錯，眾數應該是 6 萬",
+        "都算錯，平均應該是 15 萬",
+        "老闆錯，平均應該是 3 萬",
+        "都沒錯，用的統計量不同"
+      ],
+      "answer": 3,
+      "explanation": "(3 × 7 + 27) ÷ 8 = 6，平均數真的是 6 萬；眾數和中位數都是 3 萬。兩人都沒算錯，但是平均數被老闆的薪水拉高，不能代表一般店員。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-hard-042",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "五個數由小到大是 3、5、x、10、10，它們的平均數和中位數相等。x 的值為何？",
+      "choices": [
+        "8",
+        "7",
+        "5",
+        "9"
+      ],
+      "answer": 1,
+      "explanation": "中位數是中間的 x，平均數也是 x，所以總和 28 + x = 5x，4x = 28，x = 7。檢查：3 + 5 + 7 + 10 + 10 = 35，35 ÷ 5 = 7。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-hard-043",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "圖是 30 人的測驗成績，每組包含左邊、不包含右邊的分數。成績的中位數落在哪一組？",
+      "choices": [
+        "70～80 分",
+        "50～60 分",
+        "60～70 分",
+        "80～90 分"
+      ],
+      "answer": 0,
+      "explanation": "30 人的中位數看第 15、16 位。由低到高累計是 2、6、14、24，第 15、16 位都在 70～80 分。不能只看橫軸的正中間，要數人數。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-1",
+        "D-7-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">人數</text><line x1=\"50\" y1=\"144\" x2=\"326\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"44\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"50\" y1=\"121.2\" x2=\"326\" y2=\"121.2\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"126.2\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">2</text><line x1=\"50\" y1=\"98.4\" x2=\"326\" y2=\"98.4\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"103.4\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"50\" y1=\"75.6\" x2=\"326\" y2=\"75.6\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"80.6\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">6</text><line x1=\"50\" y1=\"52.8\" x2=\"326\" y2=\"52.8\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"57.8\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"50\" y1=\"30\" x2=\"326\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"44\" y=\"35\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">10</text><line x1=\"50\" y1=\"144\" x2=\"50\" y2=\"26\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"50\" y=\"121.2\" width=\"52\" height=\"22.8\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"102\" y=\"98.4\" width=\"52\" height=\"45.6\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"154\" y=\"52.8\" width=\"52\" height=\"91.2\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"206\" y=\"30\" width=\"52\" height=\"114\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"258\" y=\"75.6\" width=\"52\" height=\"68.4\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"50\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">40</text><text x=\"102\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">50</text><text x=\"154\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">60</text><text x=\"206\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">70</text><text x=\"258\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">80</text><text x=\"310\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">90</text><text x=\"334\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">分數</text></svg>"
+    },
+    {
+      "id": "math-g7-hard-044",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "表是兩家冰店的網路評分。下列哪一種說法最合理？",
+      "choices": [
+        "乙店評分的人多，所以一定比較好吃",
+        "甲店的平均比較高，所以一定比較好吃",
+        "甲店評分的人少，平均容易大幅改變",
+        "兩店只差 0.2 分，所以是一樣好吃"
+      ],
+      "answer": 2,
+      "explanation": "甲店只有 5 人評分，再來一個 1 分，平均就會從 4.8 變成大約 4.2；乙店有 500 人，多一個人幾乎不變。人數太少時，平均不太可靠。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"104\" viewBox=\"0 0 340 104\" font-family=\"sans-serif\"><rect width=\"340\" height=\"104\" fill=\"#f7efdb\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"32\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"40.7\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">冰店</text><text x=\"142\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">平均分數</text><text x=\"271.3\" y=\"26\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">評分人數</text><line x1=\"4\" y1=\"36\" x2=\"336\" y2=\"36\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.7\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲店</text><text x=\"142\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4.8</text><text x=\"271.3\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">5 人</text><line x1=\"4\" y1=\"68\" x2=\"336\" y2=\"68\" stroke=\"#33251a\" stroke-width=\"1\"/><text x=\"40.7\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙店</text><text x=\"142\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">4.6</text><text x=\"271.3\" y=\"90\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">500 人</text><line x1=\"77.4\" y1=\"4\" x2=\"77.4\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><line x1=\"206.7\" y1=\"4\" x2=\"206.7\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"1\"/><rect x=\"4\" y=\"4\" width=\"332\" height=\"96\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\"/></svg>"
+    },
+    {
+      "id": "math-g7-hard-045",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "七位評審給的分數是 3、8、8、9、9、9、10。去掉一個最高分和一個最低分後，平均是幾分？",
+      "choices": [
+        "8.8 分",
+        "9 分",
+        "8 分",
+        "8.6 分"
+      ],
+      "answer": 3,
+      "explanation": "去掉 3 和 10，剩下 8、8、9、9、9，總和 43，43 ÷ 5 = 8.6。8 分是沒有去掉時的平均；去掉以後要除以 5，不是 7。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-hard-046",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "調查某國小全校學生後發現：穿的鞋子愈大，認得的字愈多。下列哪一個解釋最合理？",
+      "choices": [
+        "年紀大的學生，腳大、識字也多",
+        "調查一定有錯，兩件事不會有關",
+        "認得的字變多，會讓腳長得快",
+        "穿大一點的鞋子，會讓人多識字"
+      ],
+      "answer": 0,
+      "explanation": "兩件事一起變大，不代表一件造成另一件。這裡是「年紀」同時影響腳的大小和識字量，所以才會一起變大。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-hard-047",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "圖是 30 位同學上個月讀的書。下列哪一個敘述正確？",
+      "choices": [
+        "中位數是 3 本",
+        "中位數是 2 本",
+        "眾數只有 1 本",
+        "平均數是 6 本"
+      ],
+      "answer": 1,
+      "explanation": "由少到多累計是 4、12、18 人，第 15、16 位都是 2 本，中位數是 2。1 本和 3 本都有 8 人，眾數有兩個；平均是 60 ÷ 30 = 2 本。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"188\" viewBox=\"0 0 340 188\" font-family=\"sans-serif\"><rect width=\"340\" height=\"188\" fill=\"#f7efdb\"/><text x=\"4\" y=\"18\" font-size=\"14\" text-anchor=\"start\" fill=\"#33251a\">人數</text><line x1=\"44\" y1=\"144\" x2=\"330\" y2=\"144\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"39\" y=\"149\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">0</text><line x1=\"44\" y1=\"120\" x2=\"330\" y2=\"120\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"125\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">2</text><line x1=\"44\" y1=\"96\" x2=\"330\" y2=\"96\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"101\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">4</text><line x1=\"44\" y1=\"72\" x2=\"330\" y2=\"72\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"77\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">6</text><line x1=\"44\" y1=\"48\" x2=\"330\" y2=\"48\" stroke=\"#33251a\" stroke-width=\"0.7\"/><text x=\"39\" y=\"53\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">8</text><line x1=\"44\" y1=\"144\" x2=\"44\" y2=\"44\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"54.2\" y=\"96\" width=\"36.1\" height=\"48\" fill=\"#2f5f82\"/><rect x=\"110.6\" y=\"48\" width=\"36.1\" height=\"96\" fill=\"#2f5f82\"/><rect x=\"167\" y=\"72\" width=\"36.1\" height=\"72\" fill=\"#2f5f82\"/><rect x=\"223.4\" y=\"48\" width=\"36.1\" height=\"96\" fill=\"#2f5f82\"/><rect x=\"279.8\" y=\"96\" width=\"36.1\" height=\"48\" fill=\"#2f5f82\"/><text x=\"72.2\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">0</text><text x=\"128.6\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">1</text><text x=\"185\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">2</text><text x=\"241.4\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">3</text><text x=\"297.8\" y=\"162\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">4</text><text x=\"330\" y=\"182\" font-size=\"14\" text-anchor=\"end\" fill=\"#33251a\">讀書本數</text></svg>"
+    },
+    {
+      "id": "math-g7-hard-048",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "某班男生平均 66 分，女生平均 76 分，全班平均 70 分。這一班男生和女生的人數比是多少？",
+      "choices": [
+        "2：3",
+        "3：2",
+        "33：38",
+        "1：1"
+      ],
+      "answer": 1,
+      "explanation": "設男生 x 人、女生 y 人，66x + 76y = 70(x + y)，6y = 4x，x：y = 3：2。全班平均比較靠近 66，所以男生比較多；人數一樣時，平均會是 71 分。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-hard-049",
+      "unitId": "math-7-stats",
+      "type": "choice",
+      "prompt": "全班平均是 60 分。老師把每個人的分數都乘以 0.8，再加 20 分。新的平均是幾分？",
+      "choices": [
+        "68 分",
+        "48 分",
+        "80 分",
+        "64 分"
+      ],
+      "answer": 0,
+      "explanation": "每個人都做一樣的運算，平均也跟著做一樣的運算：60 × 0.8 + 20 = 68。80 是忘了乘以 0.8，48 是忘了加 20。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "D-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-090",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "下列哪一個英文字母是線對稱圖形？",
+      "choices": [
+        "F",
+        "S",
+        "N",
+        "A"
+      ],
+      "answer": 3,
+      "explanation": "A 沿著正中間的直線對摺，左右會完全重疊。N 和 S 轉半圈會和原來一樣，但是對摺不會重疊，所以不是線對稱圖形。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-core-091",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "正五邊形有幾條對稱軸？",
+      "choices": [
+        "1 條",
+        "10 條",
+        "5 條",
+        "2 條"
+      ],
+      "answer": 2,
+      "explanation": "每一個頂點和對邊中點的連線，都是一條對稱軸，共 5 條。正幾邊形就有幾條對稱軸。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-core-092",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "圖中的積木，從上面往下看，會看到幾個正方形？",
+      "choices": [
+        "3 個",
+        "4 個",
+        "5 個",
+        "2 個"
+      ],
+      "answer": 1,
+      "explanation": "從上面看，每一疊不管多高，都只看到 1 個正方形。前面有 3 疊、後面有 1 疊，共 4 個。5 個是積木的總數。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"178\" viewBox=\"0 0 340 178\" font-family=\"sans-serif\"><rect width=\"340\" height=\"178\" fill=\"#f7efdb\"/><polygon points=\"193,95 208,82 208,116 193,129\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"159,95 174,82 208,82 193,95\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"159\" y=\"95\" width=\"34\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><polygon points=\"193,61 208,48 208,82 193,95\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"159,61 174,48 208,48 193,61\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"159\" y=\"61\" width=\"34\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><polygon points=\"144,108 159,95 159,129 144,142\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"110,108 125,95 159,95 144,108\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"110\" y=\"108\" width=\"34\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><polygon points=\"178,108 193,95 193,129 178,142\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"144,108 159,95 193,95 178,108\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"144\" y=\"108\" width=\"34\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><polygon points=\"212,108 227,95 227,129 212,142\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"178,108 193,95 227,95 212,108\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"178\" y=\"108\" width=\"34\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M161 166V149m-6 7l6 -7l6 7\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text x=\"195\" y=\"168\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">前面</text></svg>"
+    },
+    {
+      "id": "math-g7-core-093",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "直立的圓柱，從正前方看到的視圖是什麼形狀？",
+      "choices": [
+        "梯形",
+        "三角形",
+        "長方形",
+        "圓形"
+      ],
+      "answer": 2,
+      "explanation": "從正前方看，圓柱的左右兩邊是直的，上下兩邊看起來也是直線，是長方形。從上面往下看才是圓形。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-094",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "「AB⊥CD」這個記號是什麼意思？",
+      "choices": [
+        "AB 和 CD 互相平行",
+        "AB 和 CD 完全重疊",
+        "AB 和 CD 一樣長",
+        "AB 和 CD 互相垂直"
+      ],
+      "answer": 3,
+      "explanation": "⊥ 表示兩條線相交成直角，也就是垂直。互相平行的記號是 //，一樣長是寫成 AB = CD。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-095",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "線對稱圖形中，兩個對稱點的連線和對稱軸有什麼關係？",
+      "choices": [
+        "被對稱軸垂直平分",
+        "和對稱軸互相平行",
+        "長度等於對稱軸",
+        "和對稱軸剛好重疊"
+      ],
+      "answer": 0,
+      "explanation": "對摺以後兩點重疊，所以兩點到對稱軸一樣遠，而且連線和對稱軸垂直。這是找對稱點最重要的性質。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-4"
+      ]
+    },
+    {
+      "id": "math-g7-core-096",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "如圖，以直線 L 為對稱軸，P 的對稱點是哪一點？",
+      "choices": [
+        "丁",
+        "乙",
+        "丙",
+        "甲"
+      ],
+      "answer": 2,
+      "explanation": "P 在 L 左邊 3 格，對稱點要在 L 右邊 3 格，而且高度一樣，是丙。甲只離 2 格；乙和丁的高度和 P 不同。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"184\" viewBox=\"0 0 340 184\" font-family=\"sans-serif\"><rect width=\"340\" height=\"184\" fill=\"#f7efdb\"/><line x1=\"50\" y1=\"10\" x2=\"50\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"80\" y1=\"10\" x2=\"80\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"110\" y1=\"10\" x2=\"110\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"140\" y1=\"10\" x2=\"140\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"170\" y1=\"10\" x2=\"170\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"200\" y1=\"10\" x2=\"200\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"230\" y1=\"10\" x2=\"230\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"260\" y1=\"10\" x2=\"260\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"290\" y1=\"10\" x2=\"290\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"10\" x2=\"290\" y2=\"10\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"40\" x2=\"290\" y2=\"40\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"70\" x2=\"290\" y2=\"70\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"100\" x2=\"290\" y2=\"100\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"130\" x2=\"290\" y2=\"130\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"50\" y1=\"160\" x2=\"290\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"0.7\"/><line x1=\"170\" y1=\"4\" x2=\"170\" y2=\"162\" stroke=\"#a33b2c\" stroke-width=\"3.5\"/><text x=\"170\" y=\"179\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">L</text><circle cx=\"80\" cy=\"70\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"64\" y=\"64\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">P</text><circle cx=\"230\" cy=\"70\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"216\" y=\"62\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">甲</text><circle cx=\"260\" cy=\"40\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"277\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">乙</text><circle cx=\"260\" cy=\"70\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"277\" y=\"88\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丙</text><circle cx=\"260\" cy=\"130\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"277\" y=\"126\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">丁</text></svg>"
+    },
+    {
+      "id": "math-g7-core-097",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "圖中直線 L 是線段 AB 的垂直平分線，P 在 L 上，PA = 7 公分。PB 是幾公分？",
+      "choices": [
+        "7 公分",
+        "14 公分",
+        "10 公分",
+        "3.5 公分"
+      ],
+      "answer": 0,
+      "explanation": "垂直平分線上的任何一點，到線段兩端的距離都相等，所以 PB = PA = 7 公分。沿 L 對摺，A 和 B 會重疊，PA 和 PB 也會重疊。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><line x1=\"80\" y1=\"140\" x2=\"260\" y2=\"140\" stroke=\"#33251a\" stroke-width=\"3\"/><line x1=\"170\" y1=\"6\" x2=\"170\" y2=\"170\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><line x1=\"170\" y1=\"34\" x2=\"80\" y2=\"140\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"170\" y1=\"34\" x2=\"260\" y2=\"140\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M170 128H182V140\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><text x=\"66\" y=\"146\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><text x=\"274\" y=\"146\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><text x=\"186\" y=\"34\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">P</text><text x=\"182\" y=\"170\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">L</text><text x=\"82\" y=\"84\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">7 公分</text><text x=\"250\" y=\"84\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">？公分</text><line x1=\"125\" y1=\"134\" x2=\"125\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"215\" y1=\"134\" x2=\"215\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"2\"/></svg>"
+    },
+    {
+      "id": "math-g7-core-098",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "長和寬不一樣的長方形，有幾條對稱軸？",
+      "choices": [
+        "0 條",
+        "4 條",
+        "1 條",
+        "2 條"
+      ],
+      "answer": 3,
+      "explanation": "通過對邊中點的直線有 2 條，沿著它們對摺會重疊。沿對角線對摺，兩半不會重疊，所以對角線不是對稱軸；正方形才有 4 條。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-core-099",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "三角形 ABC 中，AB = AC，∠B = 65°。∠C 是幾度？",
+      "choices": [
+        "50°",
+        "65°",
+        "115°",
+        "25°"
+      ],
+      "answer": 1,
+      "explanation": "AB = AC 是等腰三角形，沿對稱軸對摺，B 和 C 重疊，所以 ∠C = ∠B = 65°。50° 是頂角 ∠A。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-core-100",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "∠ABC 的頂點是哪一點？",
+      "choices": [
+        "C 點",
+        "A 點",
+        "B 點",
+        "A 點和 C 點"
+      ],
+      "answer": 2,
+      "explanation": "用三個英文字母表示角時，中間的字母就是頂點，所以是 B。A 和 C 分別在角的兩條邊上。",
+      "difficulty": 1,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-core-101",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "一個立體直立放好，前視圖和右視圖都是三角形，上視圖是圓形。它最可能是什麼？",
+      "choices": [
+        "三角錐",
+        "三角柱",
+        "圓柱",
+        "圓錐"
+      ],
+      "answer": 3,
+      "explanation": "從前面和右邊看都是尖的，從上面看是圓的，是圓錐。圓柱的前視圖是長方形；三角錐的上視圖是三角形，不是圓形。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-102",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "圖中的積木，從正前方看，會看到幾個正方形？",
+      "choices": [
+        "4 個",
+        "6 個",
+        "8 個",
+        "5 個"
+      ],
+      "answer": 1,
+      "explanation": "從正前方看，每一直行只看最高的那一疊：左 3 個、中 2 個、右 1 個，共 6 個。後面比較矮的會被前面擋住，不能再加進去。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"182\" viewBox=\"0 0 340 182\" font-family=\"sans-serif\"><rect width=\"340\" height=\"182\" fill=\"#f7efdb\"/><polygon points=\"154,101 169,88 169,122 154,135\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"120,101 135,88 169,88 154,101\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"120\" y=\"101\" width=\"34\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><polygon points=\"154,67 169,54 169,88 154,101\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"120,67 135,54 169,54 154,67\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"120\" y=\"67\" width=\"34\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><polygon points=\"154,33 169,20 169,54 154,67\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"120,33 135,20 169,20 154,33\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"120\" y=\"33\" width=\"34\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><polygon points=\"188,101 203,88 203,122 188,135\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"154,101 169,88 203,88 188,101\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"154\" y=\"101\" width=\"34\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><polygon points=\"139,114 154,101 154,135 139,148\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"105,114 120,101 154,101 139,114\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"105\" y=\"114\" width=\"34\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><polygon points=\"173,114 188,101 188,135 173,148\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"139,114 154,101 188,101 173,114\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"139\" y=\"114\" width=\"34\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><polygon points=\"173,80 188,67 188,101 173,114\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"139,80 154,67 188,67 173,80\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"139\" y=\"80\" width=\"34\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><polygon points=\"207,114 222,101 222,135 207,148\" fill=\"#c9a06a\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><polygon points=\"173,114 188,101 222,101 207,114\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><rect x=\"173\" y=\"114\" width=\"34\" height=\"34\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"1.5\"/><path d=\"M156 172V155m-6 7l6 -7l6 7\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text x=\"190\" y=\"174\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">前面</text></svg>"
+    },
+    {
+      "id": "math-g7-core-103",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "圖是一堆積木的上視圖，數字表示每一格疊了幾個。從正前方看，由左到右各有幾層高？",
+      "choices": [
+        "2、3、2",
+        "1、3、2",
+        "2、1、1",
+        "3、4、3"
+      ],
+      "answer": 0,
+      "explanation": "每一直行取最大的數：左行 1 和 2 取 2，中行 3 和 1 取 3，右行 2 和 1 取 2。前後不能相加；只看前排的 2、1、1，就忘了後面比較高的會露出來。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"172\" viewBox=\"0 0 340 172\" font-family=\"sans-serif\"><rect width=\"340\" height=\"172\" fill=\"#f7efdb\"/><rect x=\"100\" y=\"14\" width=\"46\" height=\"46\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"123\" y=\"44\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1</text><rect x=\"146\" y=\"14\" width=\"46\" height=\"46\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"169\" y=\"44\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">3</text><rect x=\"192\" y=\"14\" width=\"46\" height=\"46\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"215\" y=\"44\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2</text><rect x=\"100\" y=\"60\" width=\"46\" height=\"46\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"123\" y=\"90\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">2</text><rect x=\"146\" y=\"60\" width=\"46\" height=\"46\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"169\" y=\"90\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1</text><rect x=\"192\" y=\"60\" width=\"46\" height=\"46\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"215\" y=\"90\" font-size=\"20\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">1</text><path d=\"M169 142V116m-7 8l7 -8l7 8\" fill=\"none\" stroke=\"#a33b2c\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><text x=\"169\" y=\"162\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">前面</text></svg>"
+    },
+    {
+      "id": "math-g7-core-104",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "圖中的箏形 ABCD，AB = AD，CB = CD。它的對稱軸是哪一條？",
+      "choices": [
+        "直線 AC",
+        "AC 和 BD 都是",
+        "通過 AB 中點的直線",
+        "直線 BD"
+      ],
+      "answer": 0,
+      "explanation": "沿直線 AC 對摺，B 和 D 會重疊。沿 BD 對摺時，A 和 C 到 BD 的距離不同，不會重疊。菱形的四邊都一樣長，才會有兩條。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-5"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"186\" viewBox=\"0 0 340 186\" font-family=\"sans-serif\"><rect width=\"340\" height=\"186\" fill=\"#f7efdb\"/><polygon points=\"170,24 100,66 170,160 240,66\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line x1=\"170\" y1=\"24\" x2=\"170\" y2=\"160\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><line x1=\"100\" y1=\"66\" x2=\"240\" y2=\"66\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"170\" y=\"17\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><text x=\"86\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><text x=\"170\" y=\"178\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">C</text><text x=\"254\" y=\"72\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">D</text></svg>"
+    },
+    {
+      "id": "math-g7-core-105",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "菱形的兩條對角線長是 6 公分和 8 公分。它的面積是幾平方公分？",
+      "choices": [
+        "48 平方公分",
+        "14 平方公分",
+        "24 平方公分",
+        "28 平方公分"
+      ],
+      "answer": 2,
+      "explanation": "兩條對角線互相垂直平分，把菱形分成四個一樣的直角三角形，面積是 3 × 4 ÷ 2 × 4 = 24，也就是 6 × 8 ÷ 2。忘了除以 2 會得到 48。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-core-106",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "圖是從鏡子裡看到的時鐘，鐘面沒有寫數字。實際的時間是幾點？",
+      "choices": [
+        "4 點",
+        "10 點",
+        "2 點",
+        "8 點"
+      ],
+      "answer": 3,
+      "explanation": "鏡子裡看起來是 4 點，左右要對調。以 12 和 6 的連線為對稱軸，4 的位置對應到 8，所以實際是 8 點。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"176\" viewBox=\"0 0 340 176\" font-family=\"sans-serif\"><rect width=\"340\" height=\"176\" fill=\"#f7efdb\"/><circle cx=\"170\" cy=\"88\" r=\"78\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"3\"/><line x1=\"170\" y1=\"14\" x2=\"170\" y2=\"30\" stroke=\"#33251a\" stroke-width=\"4\"/><line x1=\"207\" y1=\"23.9\" x2=\"202.5\" y2=\"31.7\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"234.1\" y1=\"51\" x2=\"226.3\" y2=\"55.5\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"244\" y1=\"88\" x2=\"228\" y2=\"88\" stroke=\"#33251a\" stroke-width=\"4\"/><line x1=\"234.1\" y1=\"125\" x2=\"226.3\" y2=\"120.5\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"207\" y1=\"152.1\" x2=\"202.5\" y2=\"144.3\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"170\" y1=\"162\" x2=\"170\" y2=\"146\" stroke=\"#33251a\" stroke-width=\"4\"/><line x1=\"133\" y1=\"152.1\" x2=\"137.5\" y2=\"144.3\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"105.9\" y1=\"125\" x2=\"113.7\" y2=\"120.5\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"96\" y1=\"88\" x2=\"112\" y2=\"88\" stroke=\"#33251a\" stroke-width=\"4\"/><line x1=\"105.9\" y1=\"51\" x2=\"113.7\" y2=\"55.5\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"133\" y1=\"23.9\" x2=\"137.5\" y2=\"31.7\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"170\" y1=\"88\" x2=\"170\" y2=\"34\" stroke=\"#33251a\" stroke-width=\"4\"/><line x1=\"170\" y1=\"88\" x2=\"201.2\" y2=\"106\" stroke=\"#33251a\" stroke-width=\"7\"/><circle cx=\"170\" cy=\"88\" r=\"5\" fill=\"#33251a\" stroke=\"#33251a\" stroke-width=\"2\"/></svg>"
+    },
+    {
+      "id": "math-g7-core-107",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "一張正方形的紙，上下對摺一次，再左右對摺一次，然後在沒有碰到摺線的地方剪一個小圓洞。打開後有幾個洞？",
+      "choices": [
+        "2 個",
+        "4 個",
+        "8 個",
+        "1 個"
+      ],
+      "answer": 1,
+      "explanation": "對摺一次變 2 層，再對摺一次變 4 層，一剪就穿過 4 層，打開後有 4 個洞，而且位置互相對稱。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-4"
+      ]
+    },
+    {
+      "id": "math-g7-core-108",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "下列哪一種圖形一定是線對稱圖形？",
+      "choices": [
+        "直角三角形",
+        "直角梯形",
+        "等腰梯形",
+        "平行四邊形"
+      ],
+      "answer": 2,
+      "explanation": "等腰梯形沿著上下底中點的連線對摺，兩邊會重疊。一般的平行四邊形怎麼對摺都不會重疊；直角三角形要兩股等長才行。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-core-109",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "點 P 到直線 L 的距離是 6 公分，Q 是 L 上的任意一點。PQ 的長度不可能是多少？",
+      "choices": [
+        "10 公分",
+        "6 公分",
+        "8 公分",
+        "5 公分"
+      ],
+      "answer": 3,
+      "explanation": "點到直線的距離是垂直線段的長度，也是 P 到 L 上各點最短的長度，所以 PQ 不會小於 6 公分，不可能是 5 公分。Q 剛好在垂足時，PQ 就是 6 公分；離垂足愈遠，PQ 愈長。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-3"
+      ]
+    },
+    {
+      "id": "math-g7-core-110",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "三角形 ABC 和三角形 DEF 對稱於直線 L，A、B、C 的對稱點依序是 D、E、F。∠A = 50°，∠E = 60°，∠C 是幾度？",
+      "choices": [
+        "110°",
+        "70°",
+        "50°",
+        "60°"
+      ],
+      "answer": 1,
+      "explanation": "對稱的角一樣大，∠B = ∠E = 60°，所以 ∠C = 180° − 50° − 60° = 70°。先找出 E 對應的是 B，再用三角形的內角和。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-4"
+      ]
+    },
+    {
+      "id": "math-g7-core-111",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "長方體從前面看，寬 5 公分、高 3 公分；從前面到後面是 4 公分。它的右視圖面積是幾平方公分？",
+      "choices": [
+        "12 平方公分",
+        "20 平方公分",
+        "15 平方公分",
+        "60 平方公分"
+      ],
+      "answer": 0,
+      "explanation": "從右邊看，看到的是前後 4 公分和高 3 公分的長方形，4 × 3 = 12。15 是前視圖，20 是上視圖，60 是體積的數字。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-core-112",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "圖中 P 到直線 L 上四個點的連線，哪一條的長度是 P 到 L 的距離？",
+      "choices": [
+        "PD",
+        "PC",
+        "PB",
+        "PA"
+      ],
+      "answer": 2,
+      "explanation": "點到直線的距離，是垂直線段的長度，也是最短的一條。圖中只有 PB 和 L 有直角記號，所以是 PB。",
+      "difficulty": 2,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"170\" viewBox=\"0 0 340 170\" font-family=\"sans-serif\"><rect width=\"340\" height=\"170\" fill=\"#f7efdb\"/><line x1=\"24\" y1=\"130\" x2=\"316\" y2=\"130\" stroke=\"#33251a\" stroke-width=\"3\"/><line x1=\"150\" y1=\"30\" x2=\"70\" y2=\"130\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"150\" y1=\"30\" x2=\"150\" y2=\"130\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"150\" y1=\"30\" x2=\"210\" y2=\"130\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"150\" y1=\"30\" x2=\"280\" y2=\"130\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M150 118H162V130\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><text x=\"150\" y=\"22\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">P</text><text x=\"70\" y=\"150\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><text x=\"150\" y=\"150\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><text x=\"210\" y=\"150\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">C</text><text x=\"280\" y=\"150\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">D</text><text x=\"320\" y=\"122\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">L</text></svg>"
+    },
+    {
+      "id": "math-g7-hard-050",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "如圖，把長方形紙沿 PQ 摺起，A 點落在 A′。∠A′PB = 50°，∠APQ 是幾度？",
+      "choices": [
+        "40°",
+        "65°",
+        "50°",
+        "130°"
+      ],
+      "answer": 1,
+      "explanation": "摺起來前後的角一樣大，所以 ∠APQ = ∠A′PQ。APB 是一直線，兩個角合起來是 180° − 50° = 130°，每個角是 130° ÷ 2 = 65°。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"180\" viewBox=\"0 0 340 180\" font-family=\"sans-serif\"><rect width=\"340\" height=\"180\" fill=\"#f7efdb\"/><polygon points=\"152.7,66 310,66 310,146 190,146\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M152.7 66H110V146H190\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.8\" stroke-dasharray=\"5 4\" stroke-linejoin=\"round\"/><polygon points=\"190,146 241.4,84.7 180.1,33.3 152.7,66\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M214 146A24 24 0 0 0 205.4 127.6\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.8\" stroke-linejoin=\"round\"/><text x=\"238\" y=\"138\" font-size=\"15\" text-anchor=\"middle\" fill=\"#33251a\">50°</text><text x=\"98\" y=\"164\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><text x=\"190\" y=\"168\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">P</text><text x=\"310\" y=\"168\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><text x=\"140\" y=\"58\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">Q</text><text x=\"257.4\" y=\"86.7\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A′</text></svg>"
+    },
+    {
+      "id": "math-g7-hard-051",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "圖是一堆積木的上視圖和前視圖。這堆積木最多可能有幾個？",
+      "choices": [
+        "5 個",
+        "3 個",
+        "4 個",
+        "6 個"
+      ],
+      "answer": 3,
+      "explanation": "上視圖有 4 疊。前視圖左邊高 2，左邊前後兩疊最多都是 2 個；右邊高 1，兩疊都是 1 個，最多 2 + 2 + 1 + 1 = 6 個。5 個是左邊只有一疊高 2 的情形。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-2"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"156\" viewBox=\"0 0 340 156\" font-family=\"sans-serif\"><rect width=\"340\" height=\"156\" fill=\"#f7efdb\"/><rect x=\"50\" y=\"26\" width=\"42\" height=\"42\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"92\" y=\"26\" width=\"42\" height=\"42\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"50\" y=\"68\" width=\"42\" height=\"42\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"92\" y=\"68\" width=\"42\" height=\"42\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"208\" y=\"26\" width=\"42\" height=\"42\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"208\" y=\"68\" width=\"42\" height=\"42\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><rect x=\"250\" y=\"68\" width=\"42\" height=\"42\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"92\" y=\"138\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">上視圖</text><text x=\"250\" y=\"138\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">前視圖</text></svg>"
+    },
+    {
+      "id": "math-g7-hard-052",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "如圖，從 A 走到直線 L 上的某一點，再走到 B。要怎麼找出這一點，總路程才會最短？",
+      "choices": [
+        "作 A 對 L 的對稱點，再和 B 連線",
+        "從 B 作垂直 L 的線，走到垂足",
+        "從 A 作垂直 L 的線，走到垂足",
+        "取 AB 的中點，再垂直走到 L 上"
+      ],
+      "answer": 0,
+      "explanation": "設 A 的對稱點是 A′，L 上每一點到 A 和到 A′ 都一樣遠，所以路程等於 A′ 到 B。兩點之間直線最短，A′B 和 L 的交點就是答案。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"150\" viewBox=\"0 0 340 150\" font-family=\"sans-serif\"><rect width=\"340\" height=\"150\" fill=\"#f7efdb\"/><line x1=\"20\" y1=\"124\" x2=\"310\" y2=\"124\" stroke=\"#33251a\" stroke-width=\"3\"/><text x=\"322\" y=\"130\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">L</text><circle cx=\"80\" cy=\"70\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"80\" y=\"60\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><circle cx=\"260\" cy=\"34\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"1.5\"/><text x=\"260\" y=\"24\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><path d=\"M80 70L170 124L260 34\" fill=\"none\" stroke=\"#2f5f82\" stroke-width=\"2\" stroke-dasharray=\"5 4\" stroke-linejoin=\"round\"/><text x=\"170\" y=\"144\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">？</text></svg>"
+    },
+    {
+      "id": "math-g7-hard-053",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "等腰三角形的周長是 22 公分，其中一邊長 6 公分。底邊長可能是幾公分？",
+      "choices": [
+        "8 公分或 10 公分",
+        "6 公分或 10 公分",
+        "只可能是 6 公分",
+        "只可能是 10 公分"
+      ],
+      "answer": 1,
+      "explanation": "6 公分是底邊時，腰是 (22 − 6) ÷ 2 = 8 公分；6 公分是腰時，底邊是 22 − 6 × 2 = 10 公分，6 + 6 > 10，也圍得成。兩種情形都要檢查。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-hard-054",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "等腰三角形有一個角是 40°。它的頂角可能是幾度？",
+      "choices": [
+        "只可能是 40°",
+        "40° 或 70°",
+        "40° 或 100°",
+        "只可能是 100°"
+      ],
+      "answer": 2,
+      "explanation": "40° 可能就是頂角；如果 40° 是底角，另一個底角也是 40°，頂角是 180° − 40° × 2 = 100°。70° 是頂角 40° 時的底角。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-hard-055",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "圖中 L 是 BC 的垂直平分線，和 AC 相交於 D。AB = 8 公分、AC = 12 公分，三角形 ABD 的周長是幾公分？",
+      "choices": [
+        "28 公分",
+        "24 公分",
+        "16 公分",
+        "20 公分"
+      ],
+      "answer": 3,
+      "explanation": "D 在垂直平分線上，DB = DC，所以 AD + DB = AD + DC = AC = 12，周長是 8 + 12 = 20 公分。不必知道 AD 和 DB 各是多少。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-3"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"180\" viewBox=\"0 0 340 180\" font-family=\"sans-serif\"><rect width=\"340\" height=\"180\" fill=\"#f7efdb\"/><polygon points=\"110,20 40,150 300,150\" fill=\"#e6d3a8\" stroke=\"#33251a\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line x1=\"170\" y1=\"34\" x2=\"170\" y2=\"172\" stroke=\"#a33b2c\" stroke-width=\"2.5\"/><line x1=\"40\" y1=\"150\" x2=\"170\" y2=\"61.1\" stroke=\"#33251a\" stroke-width=\"2\"/><path d=\"M170 138H182V150\" fill=\"none\" stroke=\"#33251a\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><line x1=\"105\" y1=\"144\" x2=\"105\" y2=\"156\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"235\" y1=\"144\" x2=\"235\" y2=\"156\" stroke=\"#33251a\" stroke-width=\"2\"/><text x=\"110\" y=\"15\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">A</text><text x=\"26\" y=\"156\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">B</text><text x=\"314\" y=\"156\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">C</text><text x=\"184\" y=\"59.1\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">D</text><text x=\"182\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">L</text><text x=\"44\" y=\"84\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">8 公分</text><text x=\"256\" y=\"84\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\">12 公分</text></svg>"
+    },
+    {
+      "id": "math-g7-hard-056",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "正六邊形的對稱軸中，同時通過兩個頂點的有幾條？",
+      "choices": [
+        "3 條",
+        "6 條",
+        "9 條",
+        "2 條"
+      ],
+      "answer": 0,
+      "explanation": "正六邊形共有 6 條對稱軸：3 條通過相對的兩個頂點，3 條通過相對兩邊的中點。題目只問通過頂點的。9 條是把所有對角線都算進去了。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-5"
+      ]
+    },
+    {
+      "id": "math-g7-hard-057",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "圖是從鏡子裡看到的電子鐘。實際的時間是幾點幾分？",
+      "choices": [
+        "12:50",
+        "21:05",
+        "15:20",
+        "20:15"
+      ],
+      "answer": 1,
+      "explanation": "鏡子把左右對調，所以要從右邊往左讀，而且 2 和 5 會互換：鏡中看起來是 20:15，倒過來讀再把 2、5 互換，就是 21:05。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"142\" viewBox=\"0 0 340 142\" font-family=\"sans-serif\"><rect width=\"340\" height=\"142\" fill=\"#f7efdb\"/><rect x=\"40\" y=\"14\" width=\"260\" height=\"112\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"3\"/><line x1=\"268\" y1=\"40\" x2=\"242\" y2=\"40\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"242\" y1=\"40\" x2=\"242\" y2=\"70\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"268\" y1=\"70\" x2=\"242\" y2=\"70\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"268\" y1=\"70\" x2=\"268\" y2=\"100\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"268\" y1=\"100\" x2=\"242\" y2=\"100\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"198\" y1=\"40\" x2=\"198\" y2=\"70\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"198\" y1=\"70\" x2=\"198\" y2=\"100\" stroke=\"#a33b2c\" stroke-width=\"6\"/><circle cx=\"170\" cy=\"58\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"2\"/><circle cx=\"170\" cy=\"82\" r=\"4\" fill=\"#a33b2c\" stroke=\"#33251a\" stroke-width=\"2\"/><line x1=\"142\" y1=\"40\" x2=\"116\" y2=\"40\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"116\" y1=\"40\" x2=\"116\" y2=\"70\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"116\" y1=\"70\" x2=\"116\" y2=\"100\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"142\" y1=\"100\" x2=\"116\" y2=\"100\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"142\" y1=\"70\" x2=\"142\" y2=\"100\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"142\" y1=\"40\" x2=\"142\" y2=\"70\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"98\" y1=\"40\" x2=\"72\" y2=\"40\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"98\" y1=\"40\" x2=\"98\" y2=\"70\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"98\" y1=\"70\" x2=\"72\" y2=\"70\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"72\" y1=\"70\" x2=\"72\" y2=\"100\" stroke=\"#a33b2c\" stroke-width=\"6\"/><line x1=\"98\" y1=\"100\" x2=\"72\" y2=\"100\" stroke=\"#a33b2c\" stroke-width=\"6\"/></svg>"
+    },
+    {
+      "id": "math-g7-hard-058",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "坐標平面上，直線 L 的方程式是 x = 2。點 P(−1, 3) 以 L 為對稱軸的對稱點為何？",
+      "choices": [
+        "(−1, 1)",
+        "(3, 3)",
+        "(1, 3)",
+        "(5, 3)"
+      ],
+      "answer": 3,
+      "explanation": "P 在 L 左邊 2 − (−1) = 3 單位，對稱點在 L 右邊 3 單位，x 坐標是 2 + 3 = 5，y 坐標不變。(1, 3) 是把 y 軸當成對稱軸。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-4",
+        "G-7-1"
+      ]
+    },
+    {
+      "id": "math-g7-hard-059",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "直立的圓柱高 10 公分，前視圖的面積是 60 平方公分。上視圖的面積是幾平方公分？（圓周率用 3.14）",
+      "choices": [
+        "28.26 平方公分",
+        "18.84 平方公分",
+        "36 平方公分",
+        "113.04 平方公分"
+      ],
+      "answer": 0,
+      "explanation": "前視圖是長方形，寬是底面直徑：60 ÷ 10 = 6 公分，半徑 3 公分。上視圖是圓，3 × 3 × 3.14 = 28.26。把直徑 6 當成半徑，會得到 113.04。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-2"
+      ]
+    },
+    {
+      "id": "math-g7-hard-060",
+      "unitId": "math-7-shape",
+      "type": "choice",
+      "prompt": "圖中要以斜線 L 為對稱軸，讓塗色的部分成為線對稱圖形，最少還要再塗幾格？",
+      "choices": [
+        "3 格",
+        "4 格",
+        "5 格",
+        "6 格"
+      ],
+      "answer": 2,
+      "explanation": "沿 L 對摺，找每一個塗色格子的對稱位置。L 上的那一格和自己重疊，不用再塗；其他 5 格的對稱位置都還沒有塗色，所以要再塗 5 格。",
+      "difficulty": 3,
+      "status": "published",
+      "author": "claude",
+      "sourceNote": "原創題目",
+      "curriculumCodes": [
+        "S-7-4"
+      ],
+      "figure": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"340\" height=\"182\" viewBox=\"0 0 340 182\" font-family=\"sans-serif\"><rect width=\"340\" height=\"182\" fill=\"#f7efdb\"/><rect x=\"98\" y=\"12\" width=\"38\" height=\"38\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"98\" y=\"50\" width=\"38\" height=\"38\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"98\" y=\"88\" width=\"38\" height=\"38\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"98\" y=\"126\" width=\"38\" height=\"38\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"136\" y=\"12\" width=\"38\" height=\"38\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"136\" y=\"50\" width=\"38\" height=\"38\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"136\" y=\"88\" width=\"38\" height=\"38\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"136\" y=\"126\" width=\"38\" height=\"38\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"174\" y=\"12\" width=\"38\" height=\"38\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"174\" y=\"50\" width=\"38\" height=\"38\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"174\" y=\"88\" width=\"38\" height=\"38\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"174\" y=\"126\" width=\"38\" height=\"38\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"212\" y=\"12\" width=\"38\" height=\"38\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"212\" y=\"50\" width=\"38\" height=\"38\" fill=\"#2f5f82\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"212\" y=\"88\" width=\"38\" height=\"38\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><rect x=\"212\" y=\"126\" width=\"38\" height=\"38\" fill=\"#fffdf6\" stroke=\"#33251a\" stroke-width=\"1.5\"/><line x1=\"90\" y1=\"4\" x2=\"258\" y2=\"172\" stroke=\"#a33b2c\" stroke-width=\"3.5\" stroke-dasharray=\"5 4\"/><text x=\"270\" y=\"176\" font-size=\"16\" text-anchor=\"middle\" fill=\"#33251a\" font-weight=\"bold\">L</text></svg>"
+    }
+  ]
+}
