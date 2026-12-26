@@ -23,7 +23,7 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
   const { foe, scene, lead, maxDifficulty } = encounter;
   const [image, show] = useState<string>();
   const [state, setState] = useState<'ask' | 'loading' | 'starting' | 'failed'>('ask');
-  const [deck, setDeck] = useState<Question[]>();
+  const [deck, setDeck] = useState<Question[]>(), [run, setRun] = useState(0);
   useEffect(() => {
     let live = true;
     const file = FOES[foe.id]?.blank;
@@ -33,8 +33,9 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
 
   const left = useRef(false);
   const busy = state === 'loading' || state === 'starting';
-  const accept = async () => {
-    if (busy || left.current) return;
+  const accept = async () => { if (!busy) await begin(); };
+  const begin = async () => {
+    if (left.current) return;
     setState('loading');
     try {
       await needPacks([foe.level, ...nearGrades(save.progress)].map(bankOf));
@@ -48,7 +49,7 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
       if (!pool.length) throw Error('沒有適合這段旅程的題目');
       setState('starting');
       await world.battle({ foe, scene, height, solo: !!team.solo, stage: team.stage, look: save.dragon.look, vigor: vigor(save, breathOf(foe.kind)) });
-      setDeck(pool);
+      setDeck(pool); setRun((n) => n + 1);
     } catch (error) {
       if (left.current) return;
       console.warn('路上喚名暫時無法開始', error);
@@ -56,9 +57,10 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
     }
   };
 
-  if (deck) return <BattlePanel road growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} foe={foe} world={world} team={team} grade={save.player.grade} time={save.settings.time}
+  if (deck) return <BattlePanel key={run} road growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} foe={foe} world={world} team={team} grade={save.player.grade} time={save.settings.time}
     start={FRESH} friend={false} deck={() => deck} seen={save.progress.seen} wrong={[]} tools={{ hint: 0, heal: 0 }}
-    onUse={() => false} onAnswer={onAnswer} onWin={onWin} onEnd={(won) => { world.endBattle(); onLeave(!won); }} />;
+    onUse={() => false} onAnswer={onAnswer} onWin={onWin} onEnd={(won) => { world.endBattle(); onLeave(!won); }}
+    onQuit={(again) => { if (again) return void begin(); world.endBattle(); onLeave(); }} />;
 
   return <section className="sheet low road-encounter" role="dialog" aria-modal="true" aria-labelledby="road-foe">
     <div className="road-view" style={{ backgroundImage: 'url(' + SCENES[scene] + ')' }}>

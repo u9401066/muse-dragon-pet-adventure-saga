@@ -453,13 +453,13 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             <button type="button" className="go" onClick={() => fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{isTooHard(foe.level, grade) ? '還是想試試看' : '替牠喚名'}</button></div>
         </section>
       )}
-      {o?.kind === 'battle' && world && save && <BattlePanel
+      {o?.kind === 'battle' && world && save && <BattlePanel key={o.run}
         command={{ auto: save.settings.autoSkills, change: on => act({ type: 'autoSkills', on }) }}
         dress={{ save, act }} growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight, save)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, levelAt(save.progress.subjects[BREATH[o.fight.heart!.breath].subject].reach), save.progress.seen) : o.fight.curse ? () => hardQuestions((s) => levelAt(save.progress.subjects[s].reach), save.progress.seen) : undefined} grade={grade} reach={save.progress.subjects[KIND_SUBJECT[rival(o.fight, save).kind]].reach} time={save.settings.time} world={world}
         team={teamFor(save, o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} story={save.progress.story} voice={save.settings.voice} part={o.fight.tune?.part} friend={!rite(o.fight) && !o.fight.tune && save.progress.restored.includes(o.fight.foe)}
         onAnswer={(q: Question, choice, text) => act(text === undefined ? { type: 'answer', id: q.id, choice } : { type: 'hand', id: q.id, text, duel: true }).gains}
         onWin={() => { const gains = battle.win(o.fight); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next, undefined, o.fight.turns); return gains; }}
-        start={o.start} onEnd={(won, back, missed) => battle.finish(o.fight, o.start, won, back, missed)}
+        start={o.start} onEnd={(won, back, missed) => battle.finish(o.fight, o.start, won, back, missed)} onQuit={(again) => { battle.quit(o.fight, again); if (!again) redress(); }}
         tools={{ hint: battle.left('hint'), heal: battle.left('heal') }}
         onUse={(use) => { const used = battle.spend(use); if (used && use === 'heal') sound.play('feed'); return used; }} />}
       {o?.kind === 'camp' && save && <Campfire solo={away} missed={o.missed} times={save.progress.losses[against(o.fight)]?.times ?? 0} time={save.settings.time}

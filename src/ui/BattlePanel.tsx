@@ -48,7 +48,8 @@ function SpellBook({ duel, rules, spells, lacks, paused, choose, close }: {
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ command, dress, road, growth, foe, grade, reach, time, world, team, tools, seen, wrong, story = {}, friend, part, rite, regalia, deck, start, voice = false, onEnd, onAnswer, onWin, onUse }: {
+export function BattlePanel({ command, dress, road, growth, foe, grade, reach, time, world, team, tools, seen, wrong, story = {}, friend, part, rite, regalia, deck, start, voice = false, onEnd, onQuit, onAnswer, onWin, onUse }: {
+  /** 打到一半不打了：again 是從頭再打一次。都當作沒打過這一場，只有答過的題留著 */ onQuit: (again: boolean) => void;
   /** 正式遊戲由存檔管理，獨立試打可不傳入。 */
   command?: { auto: boolean; change: (on: boolean) => void };
   /** 戰前換裝直接穿在存檔裡；路上的殘影不換 */ dress?: { save: SaveData; act: (a: GameAction) => Result };
@@ -99,6 +100,10 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
   const assisted = command?.auto ?? trialAuto;
   const setAssisted = command?.change ?? setTrialAuto;
   const [ordered, setOrdered] = useState(false);
+  /** 正在問要不要離開；沙漏停著等 */
+  const [leaving, setLeaving] = useState(false);
+  // 夥伴出招演到一半也能接手，演完時要看當下是誰在指揮
+  const auto = useRef(assisted); auto.current = assisted;
   const gain = (g: Gains) => setGot((s) => ({ xp: s.xp + g.xp, berries: s.berries + g.berries, coins: s.coins + g.coins, level: g.level ?? s.level, items: [...s.items, ...g.items], air: g.air ?? s.air }));
   const why = useRef<HTMLParagraphElement>(null);
   // 題目太長時：先縮小行距（1），再把戰鬥畫面往上推（2），還放不下才提示往下滑
@@ -167,7 +172,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
   useEffect(() => { if (!intro && !over && !playing) scene.stance(duel.acted ? 'attack' : intent); }, [intro, over, live, intent, duel.acted, playing]);
   useEffect(() => { if (picked !== null) why.current?.scrollIntoView({ block: 'nearest' }); }, [picked]);
   useEffect(() => {
-    if (choosing || casting || playing || !live || limit === null || late) return;
+    if (choosing || casting || leaving || playing || !live || limit === null || late) return;
     let last = performance.now();
     const t = setInterval(() => {
       const now = performance.now();
@@ -175,7 +180,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
       last = now;
     }, 100);
     return () => clearInterval(t);
-  }, [live, limit, late, q.id, playing, casting, choosing]);
+  }, [live, limit, late, q.id, playing, casting, choosing, leaving]);
   useEffect(() => {
     if (!late || !live) return;
     setCasting(false); setChoosing(false);
@@ -234,7 +239,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
     if (!canUse(duel, id) || id === 'guard' || (id === 'breath' && spells.length > 1)) return cost;
     return cost + ' · ' + cast(duel, id, rules).dealt + '點';
   };
-  const use = (skill: Skill, air: Breath = lacks, auto = false) => {
+  const use = (skill: Skill, air: Breath = lacks, byPartner = false) => {
     setCasting(false);
     if (playing) return;
     const r = cast(duel, skill, rules, skill === 'breath' ? air : undefined);
@@ -242,7 +247,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
     setChoosing(false);
     if (picked !== null) setOrdered(true);
     const show = play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460,
-      auto && r.next.foeHp > 0 ? () => advance(r.next) : undefined);
+      byPartner && r.next.foeHp > 0 ? () => { if (auto.current) advance(r.next); } : undefined);
     setDuel(r.next); sound.play(skill);
     if (skill === 'guard') { scene.guard(enhanced); show(r.next); setNote((duel.team.solo ? `你舉起鍋蓋，擋在${pet}前面，能擋下一次攻擊。` : '希爾薇舉盾護住龍，能擋下一次攻擊。') + (enhanced ? '拿回 1 顆星。' : '')); }
     else {
@@ -279,9 +284,10 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
     setNote(`喝下熱湯，恢復 ${after.hp - duel.hp} 點體力。`);
   };
   const hints = free + tools.hint;
-  const toggle = <button className="partner-switch" type="button" aria-pressed={assisted} disabled={playing || casting}
-    onClick={() => setAssisted(!assisted)}>{assisted ? '改成手動' : '交給夥伴'}</button>;
   const ready = SKILLS.some(k => canUse(duel, k.id));
+  /** 切回手動馬上就能出招：答題中有星星可用，直接打開招式，不等下一題 */
+  const swap = () => { setAssisted(!assisted); setCasting(false); setChoosing(assisted && live && ready); };
+  const toggle = <button className="partner-switch" type="button" aria-pressed={assisted} onClick={swap}>{assisted ? '改成手動' : '交給夥伴'}</button>;
   const ended = duel.foeHp <= 0 || duel.hp <= 0;
   const planned = plan?.skill === 'breath' ? forecast(duel, rules, plan.air).name : plan?.skill === 'guard' ? '守護' : '合擊';
   const finishing = plan && cast(duel, plan.skill, rules, plan.skill === 'breath' ? plan.air : undefined).next.foeHp <= 0;
@@ -314,7 +320,15 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
       {!intro && !over && !playing && <p key={warning} className={intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{warning}{bonus && <small>{bonus}</small>}
         {(bars.burn > 0 || bars.chill > 0) && <small className="lingering">{[bars.burn ? '餘火 ' + bars.burn + ' 題' : '', bars.chill ? '冰霜減傷 ' + bars.chill + ' 次' : ''].filter(Boolean).join(' · ')}</small>}</p>}
       {!over && <small className="exam">{gradeLabel(gradeOf(q.id) ?? depth)}</small>}
-      <section className="desk">
+      {!intro && !over && !ended && !calling && <button type="button" className="quit" onClick={() => setLeaving(true)}>離開・重來</button>}
+      {leaving && !over && !ended && <section className="desk ask-quit" role="dialog" aria-modal="true" aria-labelledby="quit">
+        <h2 id="quit">先不打了嗎？</h2>
+        <div className="scroll"><p>{road ? '影子會退回霧裡，你們留在原地，不用回城鎮。' : rite ? '這一場就當作沒打過，隨時可以再來。' : known ? `${foe.friend}說沒關係，想練習的時候再來。` : `${foe.name}會留在這裡等你們，這一場就當作沒打過。`}</p>
+          <p className="soft">行囊裡的東西一樣都不會少。答過的題還是會記著。</p></div>
+        <button type="button" className="go" onClick={() => setLeaving(false)}>繼續打</button>
+        <div className="row"><button type="button" className="quiet" onClick={() => onQuit(false)}>先離開</button><button type="button" className="quiet" onClick={() => onQuit(true)}>從頭再打</button></div>
+      </section>}
+      <section className="desk" inert={leaving && !over && !ended}>
         {intro ? (
           fitting && dress ? <Fitting {...dress} onDone={() => setFitting(false)} /> : <><div className="after"><h2>{foe.name}</h2>
             <Challenge foe={foe} difficulty={difficultyRange(pool.current)} mixed={rite === 'curse'} />
@@ -325,6 +339,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
             <p className="soft">{rite === 'heart' ? '每答對一題，石壁上的字就會亮起幾個。整句亮完，這一層就過了。' : rite ? '這裡只有難題。每答對一題，被刮掉的字就會浮現幾個。輸了也不會少掉任何東西，可以再試一次。' : team.solo ? '你答題，龍迎戰。答對能存星星，出招不占回合。' : '你答題，希爾薇和龍迎戰。答對能存星星，出招不占回合。'}</p></div>
             <div className="partner-row">{toggle}<span>{assisted ? '夥伴會出招，你來答題。' : '連對三題，下一招會更強。'}</span></div>
             <div className="row outfit-row">
+              <button type="button" className="quiet" onClick={() => onQuit(false)}>先不打</button>
               {dress && racks(dress.save).length > 0 && <button type="button" className="quiet" onClick={() => setFitting(true)}>換裝備</button>}
               <button type="button" className="go" onClick={() => setIntro(false)}>{regalia ? '替禮甲喚名' : rite === 'heart' ? '開始試煉' : rite ? '開始解開詛咒' : '開始喚名'}</button>
             </div></>
@@ -366,7 +381,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
                 {tools.heal > 0 && duel.hp < PLAYER_HP && <button type="button" onClick={drink}>喝熱湯<small>回 {heal(duel).hp - duel.hp} 點 · 剩 {tools.heal}</small></button>}</div>}
               <div className="question-text"><span className="question-rank">{difficultyLabel[q.difficulty]}</span>{isLost(q.id) && <span className="question-rank lost">{picked === s.answer ? '回來了' : '有東西消失了'}</span>}<Ask q={q} on={voice} done={picked !== null} className="prompt" /></div>
               {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" onLoad={() => setDrawn(q.id)} />}
-              {task ? <div key={task.id} className="hand-duel"><Hands h={task} voiced={false} done={picked !== null} onChange={setDraft} />{picked !== null && <p>{picked === s.answer ? '寫對了，這一劍特別重！' : <>正確答案：<b>{task.shown}</b></>}</p>}</div>
+              {task ? <div key={task.id} className="hand-duel">{picked === null && <p className="soft">這題自己寫，沙漏慢一倍。</p>}<Hands h={task} voiced={false} done={picked !== null} onChange={setDraft} />{picked !== null && <p>{picked === s.answer ? '寫對了，這一劍特別重！' : <>正確答案：<b>{task.shown}</b></>}</p>}</div>
                 : <div inert={playing} className={s.choices.every(c => c.length <= 14) ? 'brief-options' : undefined}><Choices choices={s.choices} answer={s.answer} picked={picked === null ? [] : [picked]} done={picked !== null} struck={struck} once onPick={pick} /></div>}
               {picked !== null && <p className="why" ref={why}>{q.explanation}{told && <><br /><b>這件事，你在〈{told}〉裡讀過。</b></>}</p>}
             </div>
@@ -374,11 +389,12 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, reach, t
             {casting && canUse(duel, 'breath') && !playing && <SpellBook duel={duel} rules={rules} spells={spells} lacks={lacks} paused={live && !late && limit !== null} choose={b => use('breath', b)} close={() => setCasting(false)} />}
             {task && picked === null && !choosing && !casting ? <div className="partner-row">
               {/* 動手題沒有選項：沒有選項的題目答案位置是 -1，寫對就當成選到它 */}
-              <span>這題自己寫，沙漏慢一倍</span><button type="button" className="go" disabled={draft === null || playing} onClick={() => pick(judge(task, draft!) ? s.answer : 0)}>寫好了</button>
+              {!assisted && ready && <button className="partner-switch" type="button" disabled={playing} onClick={() => setChoosing(true)}>暫停選招</button>}{toggle}
+              <button type="button" className="go" disabled={draft === null || playing} onClick={() => pick(judge(task, draft!) ? s.answer : 0)}>寫好了</button>
             </div> : picked === null && !choosing ? <div className="partner-row">
               {assisted ? <span>換題時由夥伴出招</span> : ready
                 ? <button className="partner-switch" type="button" disabled={playing} onClick={() => setChoosing(true)}>暫停選招</button>
-                : <span>連對三題，下一招加強</span>}
+                : <span>答對存星星，就能出招</span>}
               {toggle}
             </div> : assisted ? <div className="partner-row">
               <span>{advice}</span>

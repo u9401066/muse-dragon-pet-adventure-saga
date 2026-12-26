@@ -33,6 +33,9 @@
 .typed { display: flex; gap: 8px; } .typed input { flex: 1; min-width: 0; min-height: 44px; padding: 4px 12px; font: 700 19px/1.4 var(--kai); color: var(--ink); background: #fffaea; border: 1.5px solid #79502b; border-radius: 6px; } .typed button { flex: none; min-height: 44px; }
 .desk .risk { color: var(--red); font-weight: 700; margin: 0; }
 .desk .row.last { margin-top: auto; }
+/* 隨時可以離開或重來：放在我方體力條下面，不擋題目 */
+.battle > .quit { position: absolute; left: 10px; top: calc(74px + env(safe-area-inset-top)); min-height: 32px; padding: 2px 9px; font-size: 14px; font-weight: 700; color: var(--ink); background: #f5ead0f2; border: 1.5px solid var(--ink); border-radius: 5px; box-shadow: none; }
+.battle > .quit::after { content: ""; position: absolute; inset: -7px -8px; } .battle .ask-quit { z-index: 5; } .battle .ask-quit .row button { flex: 1; }
 .battle:has(.name-grid) .desk { top: 34%; gap: 8px; } .phone:has(.name-grid) .stage { transform: translateY(-7%); } .battle:has(.name-grid) .exam { display: none; }
 .whole span { display: block; }
 .desk { overflow-y: auto; }

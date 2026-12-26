@@ -81,7 +81,8 @@ export class World {
   async battle(data: Rest<BattleInit>): Promise<boolean> {
     const ready = await this.battleImages.prepare(data, this.game.textures, loadImage, !this.game.scene.isActive('battle'));
     if (!ready) return false;
-    if (this.place) this.game.scene.sleep(this.place);
+    // 從頭再打時地圖已經睡著了
+    if (this.place && this.game.scene.isActive(this.place)) this.game.scene.sleep(this.place);
     this.game.scene.start('battle', { ...data, dpr: this.dpr, still: this.still });
     return true;
   }

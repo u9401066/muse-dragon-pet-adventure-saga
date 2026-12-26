@@ -17,7 +17,7 @@ export type Overlay =
   | { kind: 'story'; script: string; at: string; until?: string | undefined }
   | { kind: 'talk'; o: ZoneObject; line: number }
   | { kind: 'ask'; o: ZoneObject }
-  | { kind: 'battle'; fight: Fight; start: Start }
+  | { kind: 'battle'; fight: Fight; start: Start; /** 第幾次開打，重來時整個畫面換新的 */ run: number }
   | { kind: 'camp'; fight: Fight; missed: Question[] }
   | { kind: 'road'; encounter: Encounter }
   | { kind: 'survey'; q: SurveyQuestion; picked: number[]; place: string }

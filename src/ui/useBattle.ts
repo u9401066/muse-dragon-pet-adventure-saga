@@ -41,7 +41,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
   /** 這一場用掉的旅途用品：贏了才真的扣，輸了或中途關掉就和開戰前一樣 */
   // 勝利和連點都要看到最近一次預留，不能等 React 重繪才扣掉。
   const reservations = useRef<string[]>([]);
-  const [usedCount, setUsedCount] = useState(0);
+  const [usedCount, setUsedCount] = useState(0), runs = useRef(0);
   const clearTools = () => { reservations.current = []; setUsedCount(0); };
   const flush = () => { mark(); void book.current!.flush(); };
 
@@ -69,7 +69,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
     const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !rite(f) && restored.includes(f.foe) ? null : helper.current };
     ready(() => needPacks([foe.level, ...nearGrades(progress)].map(bankOf)), () => void world!.battle({ foe, scene: f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', book.current!.save.progress), stage: dragon.stage, look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
-      .then(started => { if (started) show({ kind: 'battle', fight: f, start }); }));
+      .then(started => { if (started) show({ kind: 'battle', fight: f, start, run: ++runs.current }); }));
   };
   /** 走進心石試煉的下一層 */
   const descend = (b: Breath) => { const { layer, won } = trialOf(book.current!.save, b); fight({ foe: heartOf(b).layers[layer]!.foe, object: null, next: null, script: null, heart: { breath: b, layer, won } }); };
@@ -92,13 +92,21 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
     if (rite(f) || !book.current!.save.progress.restored.includes(f.foe)) act({ type: 'lose', foe: against(f), back });
     show({ kind: 'camp', fight: f, missed });
   };
+  /** 打到一半不打了：不算輸，餘燼和幫手都還在，用掉的東西還回來 */
+  const quit = (f: Fight, again: boolean) => {
+    if (again) return fight(f);
+    world!.endBattle(); clearTools();
+    if (rite(f)) return leave(f, false);
+    show(null);
+    tell('先退開了。準備好再來，東西一樣都沒少');
+  };
   /** 離開營火：從戰鬥前重來，或回鎮上（解咒與試煉回到原處） */
   const depart = (f: Fight, again: boolean) => (again ? (f.script ? leave(f, false) : fight(f)) : rite(f) ? leave(f, false) : rest(zone));
 
   /** 行囊裡這種用品還剩哪些，已經用掉的不算 */
   const carried = (use: string) => (book.current?.save.inventory ?? []).filter((i) => { const d = itemById(i.item); return i.count > 0 && d?.kind === 'tool' && d.use === use; }).map((i) => ({ ...i, count: i.count - reservations.current.filter((x) => x === i.item).length })).filter((i) => i.count > 0);
   return {
-    fight, descend, win, finish, depart, retreat, spent: usedCount > 0,
+    fight, descend, win, finish, quit, depart, retreat, spent: usedCount > 0,
     call: (name: string) => { helper.current = name; },
     left: (use: string) => carried(use).reduce((n, i) => n + i.count, 0),
     spend: (use: string) => { const i = carried(use)[0]; if (!i) return false; setUsedCount(reservations.current.push(i.item)); return true; },
