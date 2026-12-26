@@ -1,0 +1,553 @@
+{
+  "questId": "m6-thirty-nine",
+  "title": "賽勒斯叫出三十九個人",
+  "curriculum": [
+    "國 Cb-III-2",
+    "數 N-6-5"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "賽勒斯",
+  "note": "寫錯的那張紙白掉以後，五個人連夜騎馬往東。賽勒斯把那天晚上說完。",
+  "needs": [
+    "done:m6-not-one-less"
+  ],
+  "cast": {
+    "cyrus": "賽勒斯",
+    "apprentice": "諾拉"
+  },
+  "beats": [
+    {
+      "object": "broken-pen",
+      "at": "a01",
+      "until": "d01",
+      "objective": "看看黑布上那枝斷成兩截的筆，請賽勒斯繼續說那天夜裡的事"
+    },
+    {
+      "object": "five-chairs",
+      "at": "d01",
+      "objective": "說完了。回到桌子旁邊，看他從書裡拿出來的那張紙"
+    }
+  ],
+  "changes": [
+    {
+      "object": "broken-pen",
+      "talk": [
+        "斷掉的筆還是並排躺著。你現在知道了，它是在梨坡關的大門旁邊折斷的。"
+      ]
+    },
+    {
+      "object": "five-chairs",
+      "talk": [
+        "椅子上的灰有一塊被擦掉了。諾拉說她站得腳很痠，後來就坐了一下羅德的位子。她說很大，很冷。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "黑布上的筆斷成兩截，銀線從斷掉的地方翹出來。你沒有碰它。賽勒斯看著它，好像要從那裡面，把後面的事一段一段抽出來。",
+      "en": "The pen on the black cloth is broken in two. You don't touch it. Cyrus looks at it before he goes on.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "不寫，字會慢慢變淡，淡一輩子。寫錯，一夜全白。那天我們才知道，這是兩件不一樣的事。知道的時候，已經來不及了。",
+      "en": "If you don't write a thing, it fades slowly. If you write it wrong, it all goes white in one night. We learned that too late.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "那個村子，為什麼會是那個村子？你們只是把它的名字寫上去而已。",
+      "en": "Why that village, Teacher? You only wrote its name.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "sad",
+      "text": "就是因為我寫了它。那一夜，它明明什麼也沒有做。我替它說了一句，它沒有說過的話。",
+      "en": "Because I wrote its name. That night, the village had done nothing at all. I put words in its mouth that it never said.",
+      "listen": "village",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "小龍本來趴在桌子底下，這時候爬出來，把下巴放在你的膝蓋上。希爾薇還靠著門，她把兩隻手都抱在胸前，抱得很緊。",
+      "en": "The dragon puts its chin on your knee. Sylvie is still by the door, with her arms folded tightly.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "tale",
+      "title": "往東騎的那天下午",
+      "text": "你六十歲，已經有八年沒有騎過馬了。\n\n羅德在最前面。他沒有回頭，只用手往左、往右比，後面四匹馬就跟著轉。雪停了，路上的泥凍得很硬，馬蹄踏在上面，像有人一直在敲門。\n\n你的外套裡面，貼著胸口，放著編年史裡的一張。那是一張地圖，畫著五條大路，從長明塔出去，像一隻張開的手。你出門以前才把它拆下來。你跟大家說，帶著它好認路。羅德看了你一眼。他認路，從來不需要圖。\n\n沒有人問你真正的理由。你自己也沒有說。你那時候想，這張圖上有第五號路，如果白是沿著路走過來的，那麼，沒有路的話，它就走不過來了。\n\n你一路上都希望自己猜錯了。\n\n太陽下山的時候，你們經過一間小客棧。老闆正在收椅子。伊蓮勒住馬，問他：「往東邊去，下一個村子叫什麼？」\n\n「下一個村子？」老闆想了想，手裡還抱著椅子。「前面沒有村子了吧。」他轉頭問他太太，「有嗎？」\n\n他太太說：「我們家的梨子，都是跟誰買的？」\n\n兩個人站在門口，你看我，我看你。桌上就放著一籃梨子，黃黃的，皮上有小小的咖啡色的點。那天早上才送來的，籃子上還綁著紅線。\n\n沒有人再說話。羅德踢了一下馬肚子，你們走得更快了。\n\n天全黑以後，你的手指沒有感覺了，要低頭看，才知道韁繩還在不在手上。葛蘭騎在你旁邊，嘴巴一直在動。你以為他在禱告，靠過去聽，他在數數，數馬蹄聲，數到一百，又從頭數起。瑪芮不太會騎馬，她抱著馬的脖子，用她自己家鄉的話，小聲跟馬說話。\n\n後來你在自己的本子上寫過很多次這段路。每一次寫，你都想起來，那整個下午和半個晚上，沒有一個人問另外一個人：「你剛才簽名的時候，有沒有覺得哪裡怪怪的？」\n\n要是有人問了，會怎麼樣呢？也許不會怎麼樣，白已經在路上了。可是你們五個人就不會每個人都抱著同一塊石頭，騎了一整夜，還以為只有自己的馬特別重。\n\n半夜，你們到了梨坡關。\n\n那是兩座山中間的一扇大門。守關的騎士舉著燈跑出來，一看見元帥，腰就挺直了。他說今天很平靜，早上還有一車梨子進來。他說，不過有一件怪事，他從剛才就一直在想，他想不起來，門外面那條路是通到哪裡去的。\n\n羅德把燈接過來，走到門外，把燈舉高。\n\n山坡往下，本來應該看得到一點一點的燈光。那個村子的人很晚才睡，因為梨子要一顆一顆用紙包好。你去過，你記得那些燈，順著山坡排下去，像有人把一串珠子掉在草地上。\n\n你們只看得見一盞。\n\n在最近的地方，村口賣梨的攤子旁邊，掛著一盞小小的燈，還亮著。燈的後面什麼也沒有。沒有屋子，沒有樹，連黑也沒有。只有白，靜靜地站在那裡，像一張還沒有寫字的紙，從地上一直立到天上。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那盞燈，是誰點的？",
+      "en": "Who lit that lamp?",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "賣梨的老奶奶。她每天天黑就點，讓晚回家的人看得見。那天晚上，它就是到那裡為止。燈的這一邊有草，燈的那一邊沒有。",
+      "en": "The old woman who sold pears. She lit it for people who came home late. There was grass on this side of the lamp, and nothing on the other.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "他說，他們試過把石頭丟進去，沒有聽見掉在地上的聲音。羅德朝裡面喊，喊有沒有人。白裡面沒有回答，可是最靠近燈的地方，好像皺了一下。",
+      "en": "They threw a stone in, and never heard it land. Lord Rhodes shouted. Nobody answered, but the white moved a little.",
+      "listen": "stone",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "伊蓮說，它剛剛才到，裡面的人應該還記得自己是誰。羅德說那就叫他們。……他伸手跟我要名冊。",
+      "en": "Elaine thought that the people inside still knew who they were. So Lord Rhodes said, \"Call them.\" He held out his hand for the list of names.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "守關的地方有一本名冊，晚梨村六十四個人，全部寫在上面。賽勒斯把它翻開，舉到燈下。每一頁都是白的。他不知道是紙白了，還是他的眼睛看不見了。",
+      "en": "There was a list with all sixty-four names. Cyrus opened it under the lamp. Every page looked white to him.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我把名冊給守關的騎士看，他也看不見了。五位塔主，一位騎士，六個人圍著一本名冊，一個名字也念不出來。那時候，他們四個都轉過來看我。",
+      "en": "The guard couldn't read it either. Six of us stood around the list, and nobody could read one name. Then the other four all looked at me.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你想到自己。要是有人把你推到那盞燈前面，叫你把燭匠街每一家的人都叫出來，你叫得出幾個？你在心裡從街頭數起，數到第四家就停住了，那家的太太，你一直都叫她「賣線的阿姨」。",
+      "en": "You think about Candle Street. How many of your neighbors could you name? At the fourth house you stop. You have always called her \"the thread lady.\"",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "全國的文書都從我手上過。契約、藥方、學堂的作業。晚梨村的，我背得出一些。我說，我進去。你們拉著繩子。",
+      "en": "Every paper in the kingdom had passed through my hands. I knew some of those names by heart. \"I will go in,\" I said. \"Hold the rope.\"",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "passage",
+      "title": "我那時候背得出來的",
+      "text": "（賽勒斯說，你記。他是從路口開始想的，一面說，一面用手指在桌上的灰塵裡畫。）\n\n　　過了攤子的燈，本來還要走八公里，才會到村子。路都是下坡。\n\n　　【路口右邊】學堂。學堂門外常常站著一個十五歲的男孩，抄書抄得很好，作業每年都送到書塔來。一個人。\n\n　　【再往下，有一口井】井旁邊是藥鋪。藥方是我核對的，抓藥的人都要寫全名。七個人。\n\n　　【過了井】雅各家。他跟隔壁為了一棵梨樹，立過一張契約，全家都蓋了手印，寫了名字。九個人。\n\n　　【轉彎的地方】釀醋的。醋要送到都城賣，箱子上貼著一家人的名字，怕別人仿冒。八個人。\n\n　　【坡底】磨坊。跟衡塔有往來，磨坊的帳要送來抄一份。八個人。\n\n　　【最後面，靠河】小驛站。寄信的地方，每個人都要簽名。六個人。\n\n　　還有八、九戶，我知道他們住在哪裡。我知道那一家門口有三雙鞋，知道那一家的狗瘸了一條腿。\n\n　　可是他們沒有寫過什麼要送到書塔來的東西。",
+      "questions": [
+        {
+          "id": "m6-thirty-nine-b05-1",
+          "level": "retrieve",
+          "prompt": "賽勒斯背得出名字的六戶，一共有幾個人？",
+          "choices": [
+            "三十八個人",
+            "四十八個人",
+            "三十九個人",
+            "六十四個人"
+          ],
+          "answer": 2,
+          "explanation": "一、七、九、八、八、六，加起來是三十九。六十四是全村的人數。"
+        },
+        {
+          "id": "m6-thirty-nine-b05-2",
+          "level": "interpret",
+          "prompt": "這六戶人家有什麼共同的地方，讓他背得出全名？",
+          "choices": [
+            "都住在路口附近，他每次經過都先遇到",
+            "都有寫了名字的文書，送到書塔給他看過",
+            "都是他小時候的朋友，後來也常常寫信",
+            "都是村子裡最有錢，也最會讀書的人家"
+          ],
+          "answer": 1,
+          "explanation": "作業、藥方、契約、箱子上的標籤、帳、寄信的簽名，都是寫下來、會經過他的手的東西。最後一戶在最遠的河邊，所以跟路口遠近沒有關係。"
+        },
+        {
+          "id": "m6-thirty-nine-b05-3",
+          "level": "infer",
+          "prompt": "「那一家門口有三雙鞋」，他記得這件事，為什麼還是叫不出人？",
+          "choices": [
+            "他記得的是看見的樣子，沒有記住他們叫什麼",
+            "他記錯了，那一家門口其實有四雙鞋子",
+            "他跟那一家吵過架，不想先叫他們的名字",
+            "那一家的人那天穿著鞋子，全都出門去了"
+          ],
+          "answer": 0,
+          "explanation": "他去過村子，看過他們的鞋子和狗，可是從來沒有人把那幾家的名字寫給他，他也沒有問過。"
+        }
+      ],
+      "next": "b06"
+    },
+    "b06": {
+      "type": "order",
+      "prompt": "你跟賽勒斯一起走進白裡。照他記得的那條路，從路口往下，一家一家叫。",
+      "items": [
+        "學堂門外，抄書的男孩，一個人",
+        "井旁邊的藥鋪，七個人",
+        "雅各家，為梨樹立過契約的，九個人",
+        "轉彎的地方，釀醋的，八個人",
+        "坡底的磨坊，八個人",
+        "靠河的小驛站，六個人"
+      ],
+      "hint": "從攤子的燈開始，想想先經過什麼，再經過什麼",
+      "explanation": "六戶都叫到了，一共三十九個。你把每一戶都排對了，可是這張單子上，就只有這六戶。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "tale",
+      "title": "走進白裡面叫人",
+      "text": "繩子綁在你的腰上。羅德打的結，拉了兩次，確定不會鬆。\n\n你走過那盞燈。\n\n走進去以後，你以為會很冷。沒有冷，沒有風，聽不見自己的腳步聲。你低頭看，看得見自己的膝蓋，看不見鞋子。你伸手往前摸，手指走到一半，就淡掉了。你趕快把手收回來，數了一次，五根都還在。\n\n你走了幾步，聞到墨的味道，還有粉筆灰。你愣了一下。那是學堂的味道。從關門走到學堂，本來有八公里，走路要兩個小時。你想，原來在白裡面，沒有遠也沒有近了，地方跟地方中間的那些路，是最先不見的。\n\n你張開嘴巴，叫了第一個名字。那是一個十五歲的男孩。你連他寫「風」字的時候，最後一鉤勾得太高，都記得。\n\n你叫完，等了一下。\n\n白裡面伸出一隻手來。先是指尖，指頭上有墨，然後是手腕，袖子，肩膀。你抓住他，往後一拉，他整個人就跌出來了，跌在你身上。他是一個很瘦的孩子，眼睛睜得好大。你問他有沒有受傷，他搖頭。他的嘴巴動了幾下，好像要跟你說什麼，沒有聲音出來。你想他是嚇壞了。你把他往繩子那一頭推，說：「順著繩子走，不要回頭。」\n\n他回頭了。他一面走一面回頭，看著坡下的一個地方。\n\n你沒有時間問他在看什麼。你往井那邊走過去。\n\n藥鋪，七個。你一個一個叫，叫一個，伸出來一隻手。最小的那個只有四歲，手只有你的兩根手指頭那麼大，你差一點沒有看見。雅各家九個，從阿公叫到曾孫。雅各出來的時候手上還拿著一根鋸子，問你是不是著火了。釀醋的八個，出來的時候都有一股酸酸的味道，你在白裡面，第一次覺得有東西是真的。\n\n你越叫越快，聲音啞了，可是你心裡越來越亮。你背得出來！你讀過的，你抄過的，你一遍一遍核對的那些東西，全部都在你的腦袋裡面，一個字也沒有掉。紙白了，你沒有白。你想，原來我這四十年，就是為了今天晚上。\n\n磨坊八個。驛站六個。最後一個是送信的老先生，他出來以後，還要回去拿信。你把他拉住了。\n\n三十九個。\n\n你站在坡底，張開嘴巴，要叫第四十個。\n\n賣梨的那一家。你知道他們。有一年秋天你從這裡經過，天很熱，老奶奶叫住你，請你坐下，削了一顆梨子給你吃。她的左手拿刀。旁邊有個小孩，蹲在地上看你的鞋子，問你，寫字的人為什麼鞋子上也有墨？你笑了。你問他叫什麼名字，他說了。\n\n他說了。\n\n你記得他缺了一顆牙，說話會漏風。你記得他把那顆梨的核撿起來，說要拿去種。你記得這麼多，那個名字就在這些東西的正中間，本來應該放名字的地方，空空的，兩個字那麼大。\n\n「賣梨那家的小的！」你喊。\n\n沒有手伸出來。\n\n「賣梨的，第二個孩子！」\n\n你叫了六次，每一次都換一個說法。說他的牙齒，說他的梨核，說你的鞋子。白裡面有一個地方輕輕皺起來，皺得很近，就在你的手前面，好像有人聽見了，也站在那裡等。他在等你說出那兩個字。他自己大概也快要不記得了，所以他等你先說。\n\n你伸手去抓。\n\n什麼也沒有抓到。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "屋子裡很安靜。賽勒斯把右手放在桌上，手掌朝上，張開。你看著那隻手，看了很久。那上面有四十幾年的墨，洗不掉了。",
+      "en": "The room is quiet. Cyrus lays his right hand on the table, open. There are forty years of ink on it.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那個孩子，後來呢？",
+      "en": "And what happened to that child?",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我不知道。騎士，十五年了，我每天晚上睡覺以前，都再叫他一次。我把兩個字的名字，一個一個試過去。我試了四千多個。",
+      "en": "I don't know. For fifteen years I have called him every night. I have tried more than four thousand names.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "choice",
+      "prompt": "繩子還綁在他的腰上。後面有人在拉。要是你站在坡底，你會怎麼做？",
+      "options": [
+        {
+          "text": "再叫一次，叫第七次",
+          "next": "cx1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "call-again"
+            }
+          ]
+        },
+        {
+          "text": "先順著繩子回去，問那個抄書的男孩",
+          "next": "cy1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "ask-the-boy"
+            }
+          ]
+        }
+      ]
+    },
+    "cx1": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我也想叫第七次。我嘴巴都張開了，繩子就拉緊了。拉了三下，是羅德跟我約好的，意思是不能再等。",
+      "en": "I wanted to call a seventh time, too. My mouth was open. Then the rope pulled three times. That meant no more waiting.",
+      "next": "cz1"
+    },
+    "cy1": {
+      "type": "narration",
+      "text": "賽勒斯抬起頭，很慢地眨了一下眼睛。他把那隻張開的手收起來，放回膝蓋上。",
+      "en": "Cyrus looks up, and blinks slowly. He closes his hand and puts it back on his knee.",
+      "next": "cy2"
+    },
+    "cy2": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "……沒有。我沒有想到要問他。我只想到我自己記不記得。那個孩子坐在關門裡面的石頭上，一直看著我，一句話也沒有說。",
+      "en": "No. I never thought of asking him. I only thought about what I could remember. He sat on a stone and watched me, and said nothing.",
+      "next": "cz1"
+    },
+    "cz1": {
+      "type": "tale",
+      "title": "一刻鐘",
+      "text": "你順著繩子爬上來的時候，天邊有一點灰灰的了。\n\n三十九個人坐在關門裡面的地上，身上披著馬背上的毯子。沒有人哭。他們都朝著門外看，好像在等後面的人跟上來。\n\n伊蓮跪在地上，面前插著一排樹枝。你在裡面叫人的時候，她每隔一會兒就插一枝，插在白停住的地方。她插了十一枝，前面九枝已經看不見了。她算了三遍，站起來，這一次她沒有先數到十。\n\n「一刻鐘。」她說，「天亮的時候，它會走到門這裡。過了門，一直到都城都是下坡。」\n\n「裡面還有幾個？」羅德問。\n\n葛蘭去點人。他點了一次，回來站在你們前面，沒有開口，又走回去點。他蹲下來，摸每一個人的頭，連抱在懷裡的那個四歲的也摸到了。他點了三次。\n\n「三十九。」他說，「村子裡有六十四個。還有二十五個。」\n\n沒有人問他有沒有算錯。\n\n河在山坡的南邊，繞過關門的腳下。那天晚上有兩條船從下游上來，是聽到消息要來幫忙的，船燈已經看得見了。瑪芮站在石頭上，手裡拿著燈。她把燈打開，關上，打開，關上。你看不懂燈語，你只看見她的手很穩，臉上都是眼淚。她叫他們回頭。兩年前的一月，她也叫一隊船回頭過。\n\n「我進去。」羅德說。他已經在解自己的外套了。「我認得他們的攤子。我進去，用走的，一家一家找。」\n\n「裡面沒有路了。一刻鐘，你連一口井都找不到。」你說。\n\n「那就走到哪裡算哪裡。」\n\n「你叫不出他們的名字。」你說，「你走進去，外面就是二十六個。」\n\n羅德看著你。他比你高一個頭，他只要用一隻手就可以把你推開。他沒有推。過了一會兒，他把外套的釦子，從最下面一顆開始，一顆一顆又扣回去了。\n\n關門很重，要五個人一起推。門關上以前，你看見攤子上的那盞燈，還亮著。然後羅德抬起門閂，放下來。門閂落在鐵環裡面，聲音很悶。他把額頭靠在門閂上，低低地說了一句話。你站得近，你聽見了。\n\n他是對門閂說的。他說：「先關著。天亮再開。」\n\n你把地圖從胸口拿出來，攤在地上。葛蘭替你壓住左邊的角，羅德壓住右邊，跟前一天中午一模一樣。圖上畫著一條往東的路，寫著一個五字，路的旁邊有一個小小的圓圈，是一個村子。你的小刀很利。你裁過書，知道要怎麼裁才不會傷到旁邊的字。\n\n門外面有一點聲音。也許是風。\n\n你下了刀。\n\n裁下來的那一塊，還沒有掉到地上就白了。你們等著。門縫底下，本來有一條很亮的白光，它停在那裡，沒有再進來。過了很久，太陽出來了，照在門上，門閂的影子落在你們五個人的腳前面。\n\n都城裡的人那天早上起床，燒水，罵小孩，開店門。沒有一個人知道。\n\n你想把筆收起來，才發現它一直握在你的右手裡。從前一天中午簽名的時候，你就沒有放下來過。你騎馬的時候握著它，叫名字的時候也握著它。你看著它，兩隻手一起用力。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "桌子上的燈又快要沒有油了，沒有人去添。釘在窗戶上的木板，縫裡透進來一條一條細細的光。你們在這裡坐了一整個下午，外面的學徒應該已經在吃晚餐了。",
+      "en": "The lamp is low again. Thin lines of light come between the boards. You have been sitting here all afternoon.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "賽勒斯從脖子上的那條細繩，拉出另外一樣東西，是一個很小的皮袋子。他從裡面拿出一張紙，摺得只有指甲那麼大。他一摺一摺打開，放在你面前。",
+      "en": "From the string around his neck he takes a tiny leather bag. Inside is a paper, folded as small as a fingernail.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "passage",
+      "title": "二十五行半個名字",
+      "text": "賣梨的，老奶奶，歐　　　。左手拿刀。\n賣梨的，第二個孩子，　　　。\n客棧，老闆，　　　。\n客棧，老闆的妹妹，瑪　　　。\n做木桶的，　　　。\n做木桶的兒子，　　　。十四歲，或是十五歲。\n放羊的老先生，　　　。狗瘸了一條腿。\n學堂的老師，姓蘇，　　　。\n住在學堂的孩子，高的那個，　　　。\n住在學堂的孩子，矮的那個，　　　。\n雙胞胎，安　　　。\n雙胞胎，也是安　　　。\n\n　　　（中間還有十二行。有幾行只寫了一雙鞋子的樣子。）\n\n裴　　　。\n\n　　　　　　　　　　　　　　　　　還有一刻鐘。",
+      "questions": [
+        {
+          "id": "m6-thirty-nine-d03-1",
+          "level": "interpret",
+          "prompt": "「賣梨的，第二個孩子」，知道這麼多，為什麼還是叫不出來？",
+          "choices": [
+            "這句話說錯了，那孩子其實是排行第三的",
+            "這句話太長，在白裡面沒有辦法一口氣喊完",
+            "這句話是寫在紙上的，沒有用嘴巴說出來",
+            "這句話說的是他在哪一家，不是他自己的名字"
+          ],
+          "answer": 3,
+          "explanation": "賣梨的是他家做的事，第二個是他的排行。別人聽了，不會知道是在叫他，他自己也等不到那兩個字。"
+        },
+        {
+          "id": "m6-thirty-nine-d03-2",
+          "level": "infer",
+          "prompt": "「還有一刻鐘」寫在紙角。這張紙最可能是什麼時候寫的？",
+          "choices": [
+            "他走進白裡以前，先列好要叫的人",
+            "隔了好幾年以後，他一個人慢慢想出來的",
+            "前一天中午，大家正在簽名的時候",
+            "關上門以前，他趁還記得一半，趕快寫下來"
+          ],
+          "answer": 3,
+          "explanation": "伊蓮說只剩一刻鐘，是在他叫完人、爬上來以後。他怕連這一半也會忘掉，就在門關上以前寫了。"
+        },
+        {
+          "id": "m6-thirty-nine-d03-3",
+          "level": "retrieve",
+          "prompt": "羅德後來每年冬天一個人走進去，帶回四個人。現在門外面還有幾個？",
+          "choices": [
+            "二十五個",
+            "三十五個",
+            "二十一個",
+            "三十九個"
+          ],
+          "answer": 2,
+          "explanation": "六十四減三十九，還有二十五個。再減掉後來回來的四個，是二十一個。"
+        },
+        {
+          "id": "m6-thirty-nine-d03-4",
+          "level": "evaluate",
+          "prompt": "有人說：「全村六十四個人，救出來的超過一半，算是成功了。」哪一個回答最能說清楚這句話少了什麼？",
+          "choices": [
+            "超過一半是假的，三十九比六十四的一半還要少一點",
+            "超過一半是真的，可是那二十五個人，不會因此少掉一個",
+            "超過一半不重要，因為賽勒斯救人的時候心裡很驕傲",
+            "超過一半就夠了，因為都城裡的人比一個村子多很多"
+          ],
+          "answer": 1,
+          "explanation": "六十四的一半是三十二，三十九確實超過一半，這句話沒有算錯。可是用一個比例來說，就看不見後面還站著誰了。兩件事都是真的，要一起說。"
+        }
+      ],
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "你把那張紙從頭看到尾，看到最後一行。只有一個「裴」字，後面空著，寫得比別的字用力。你想問那是誰，看看賽勒斯的臉，就沒有問。",
+      "en": "You read the whole page. The last line has only one word, pressed hard into the paper. You want to ask who that was, but you don't.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "羅德後來每年冬天一個人走進去，走了七年，帶回四個人。每去一次，他就忘掉一樣東西。我勸過他。他說，他忘得起。",
+      "en": "After that, Lord Rhodes went in alone every winter for seven years. He brought back four. Each time, he forgot something of his own.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "還有二十一個。……好了，我說完了。都城裡一萬多個人，那一夜都活著。你坐在我的椅子上，聽了一整個下午。你告訴我，哪一個人做錯了？",
+      "en": "Twenty-one are still out there. But all the people in the city lived. You have sat in my chair all afternoon. Tell me, which of us did wrong?",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "choice",
+      "prompt": "他是真的在問你。他等了十五年，想聽別人怎麼說。",
+      "options": [
+        {
+          "text": "「您不應該寫那一句。」",
+          "next": "dx1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "blamed-the-line"
+            }
+          ]
+        },
+        {
+          "text": "「羅德不應該聽您的話，他應該進去。」",
+          "next": "dy1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "blamed-the-gate"
+            }
+          ]
+        },
+        {
+          "text": "「我不知道。我說不出是誰。」",
+          "next": "dz1",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "could-not-say"
+            }
+          ]
+        }
+      ]
+    },
+    "dx1": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "對。中午那一句，是我錯了。我不會為它找理由。……可是半夜的時候，它已經寫下去了。你站在門旁邊，只剩一刻鐘。那時候你怎麼辦？",
+      "en": "Yes, that line was my fault, and I won't excuse it. But by midnight it was already written. You stand at the gate with a quarter of an hour. What do you do?",
+      "listen": "fault",
+      "next": "dx2"
+    },
+    "dx2": {
+      "type": "narration",
+      "text": "你想說，不要關門。你想到媽媽，想到燭匠街的店，想到弟弟踢掉被子的樣子。那天早上起床燒水的人裡面，有他們。那一年，你還沒有出生。",
+      "en": "You want to say, \"Don't shut it.\" Then you think of your mother, in her shop on Candle Street. She was in the city that morning.",
+      "next": "ea1"
+    },
+    "dy1": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "他也這樣想。他到今天還這樣想，只是他已經忘記自己在想什麼了。……要是他進去了，後來的四個人，就不會有人去帶。",
+      "en": "He thinks so, too, though he has forgotten what he is thinking about. But if he had gone in, nobody would have brought back the other four.",
+      "next": "dy2"
+    },
+    "dy2": {
+      "type": "narration",
+      "text": "你沒有想到這一點。你看著羅德的那張椅子，它比別的椅子高一點，椅腳上有靴子踢出來的凹痕。你把剛才那句話，在心裡收了回來。",
+      "en": "You hadn't thought of that. You look at Lord Rhodes's big chair, and in your heart you take the words back.",
+      "next": "ea1"
+    },
+    "dz1": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "gentle",
+      "text": "謝謝你沒有隨便說一個。葛蘭說是他，伊蓮也說是她。瑪芮說是燈，羅德說是路。我們五個人，後來沒有辦法坐在一起吃飯了。",
+      "en": "Thank you for not just picking one. Glenn says that it was him. Elaine says that it was her. After that night, we could never eat together again.",
+      "next": "dz2"
+    },
+    "dz2": {
+      "type": "narration",
+      "text": "你看著那五張椅子。灰塵那麼厚，十五年，每個人都只在自己的塔裡說過一次「是我」，沒有說給另外四個人聽。",
+      "en": "You look at the dusty chairs. Each of them said \"It was me,\" but only alone, in their own tower.",
+      "next": "ea1"
+    },
+    "ea1": {
+      "type": "narration",
+      "text": "小龍把下巴從你的膝蓋上抬起來。牠想了很久，問得很小聲，賽勒斯要彎下腰才聽得到。",
+      "en": "The dragon lifts its chin from your knee. It asks so quietly that Cyrus has to bend down to hear.",
+      "next": "ea2"
+    },
+    "ea2": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "我想問的是那二十五個人。他們站在門外面的時候，知不知道你們在門裡面？",
+      "en": "I want to ask about the twenty-five. When they were outside the gate, did they know that you were inside?",
+      "next": "ea3"
+    },
+    "ea3": {
+      "type": "narration",
+      "text": "賽勒斯的嘴唇動了一下。這是這一天裡面，第一次有人問了一個他沒有準備過的問題。或者他準備過，準備了十五年，還是沒有準備好。",
+      "en": "Cyrus's lips move. He has had fifteen years to get ready for this question, and he is still not ready.",
+      "next": "ea4"
+    },
+    "ea4": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "sad",
+      "text": "我每天都問。",
+      "en": "I ask that every day.",
+      "next": "ea5"
+    },
+    "ea5": {
+      "type": "narration",
+      "text": "他把那張紙照原來的摺痕，一摺一摺摺回去，放進皮袋子裡，貼著胸口收好。然後他站起來，拿起燈。他的膝蓋響了一聲，你伸手去扶，他讓你扶了。",
+      "en": "He folds the paper back along its old lines and puts it away. When he stands up, his knee cracks. You reach out to help him, and he lets you.",
+      "next": "ea6"
+    },
+    "ea6": {
+      "type": "line",
+      "speaker": "cyrus",
+      "expr": "gentle",
+      "text": "所以我不要大家一起寫。人越多，越會有人覺得怪怪的，又以為那是別人的事。你要是有更好的辦法，明天早上告訴我。……去吃飯吧，今天有栗子粥。",
+      "en": "That is why I don't want everyone to write. If you know a better way, tell me tomorrow morning. Now go and eat. There is hot chestnut soup today.",
+      "next": "ea7"
+    },
+    "ea7": {
+      "type": "narration",
+      "text": "諾拉一直沒有說話。她走到門口又停下來，回頭看著地上那個空空的木盤。",
+      "en": "Nora stops at the door and turns around.",
+      "next": "ea8"
+    },
+    "ea8": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "老師，那三十九個人，他們後來怎麼樣了？他們知不知道，還有二十五個人沒有出來？",
+      "en": "Teacher, what happened to the thirty-nine? Do they know that the others never came out?",
+      "next": "ea9"
+    },
+    "ea9": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "我替他們在別的鎮上找了房子。我去看過每一家。剛開始那幾個月，藥鋪的太太每天都多煮一鍋湯，煮好了，站在門口等，又不知道自己在等誰。",
+      "en": "I found them homes in other towns. The wife from the medicine shop cooked an extra pot of soup every day. She stood at her door and waited, but she didn't know for whom.",
+      "next": "ea10"
+    },
+    "ea10": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "雅各每次搬桌子，都要在桌子的左邊留一塊空地。他說，那邊要給隔壁過路。隔壁是誰？他說，對啊，隔壁是誰呢。……他現在還是這樣放桌子。",
+      "en": "Old Jacob always leaves a space on the left side of his table. It is for the people next door, he says. Who are they? He can't tell me.",
+      "listen": "space",
+      "next": "ea11"
+    },
+    "ea11": {
+      "type": "narration",
+      "text": "你想起石磨鎮，有人在桌上多放一個碗。你想起岔路旅店，有人洗好了鞋子，不知道是誰的。從三年級開始，你一路上看過這麼多空著的位子，都是同一種樣子。",
+      "en": "You have seen many empty places like that since you were nine. There was always one more bowl, or one more pair of shoes.",
+      "next": "ea12"
+    },
+    "ea12": {
+      "type": "narration",
+      "text": "門開了，外面的光很亮，你們都瞇起眼睛。院子裡有人在趕雞，有人在笑。諾拉走在你旁邊，走到井邊才發現，她從剛才到現在，一直抓著你的袖子。",
+      "en": "Outside, someone is laughing and chasing the hens. Nora walks beside you. At the well she finds that she is still holding your sleeve.",
+      "next": "ea13"
+    },
+    "ea13": {
+      "type": "ending",
+      "endingId": "thirty-nine",
+      "title": "六十四個人，叫出三十九個",
+      "entry": "那張寫錯的紙，讓晚梨村一夜之間不見了。賽勒斯綁著繩子走進白裡，全村六十四個人，他叫出三十九個，都是他背得完整的。剩下二十五個，他每個只記得一半。只剩一刻鐘，五個人關上門，都城的人都活著。羅德後來帶回四個。他問我，哪一個人做錯了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "ridge-pear"
+        }
+      ]
+    }
+  }
+}
