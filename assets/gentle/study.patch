@@ -1,0 +1,148 @@
+diff --git a/src/ui/Campfire.tsx b/src/ui/Campfire.tsx
+index 1b905e7f..89ac8d37 100644
+--- a/src/ui/Campfire.tsx
++++ b/src/ui/Campfire.tsx
+@@ -1,3 +1,4 @@
++import { gentleText } from '../../assets/gentle/display.ts';
+ /** 營火夜談：落敗之後，希爾薇陪你看懂一題（docs/play-ideas.md 第 1 節） */
+ import { useState } from 'react';
+ import type { Question } from '../content/schema.ts';
+@@ -48,7 +49,7 @@ export function Campfire({ solo = false, missed, times, ally, time, town, spent,
+             : <><p>{solo ? '你從火堆裡撿了一塊還熱著的炭，用布包好帶在身上。' : '希爾薇從火堆裡撿了一塊還熱著的炭，用布包好交給你。「帶著吧，下一場用得上。」'}</p><p className="note">得到餘燼：下一場開場多 2 顆星，最多 5 顆。</p></>}
+           {spent && <p className="soft">剛才用掉的湯和木籤都還在行囊裡。</p>}
+           {times >= 3 && <div className="grow"><h3>換個方法</h3><p className="soft">{solo ? '換個做法試試看。' : '「我們換個做法試試看，」希爾薇說，「你來選。」'}</p>
+-            {ally && <button type="button" className="quiet" disabled={!!help} onClick={() => { onAlly(ally); setHelp(ally); }}>{help ? `${help}答應了，會替你擋下第一擊` : `請${ally}來幫忙`}</button>}
++            {ally && <button type="button" className="quiet" disabled={!!help} onClick={() => { onAlly(ally); setHelp(ally); }}>{help ? `${gentleText(help)}答應了，會替你擋下第一擊` : `請${gentleText(ally)}來幫忙`}</button>}
+             {time !== 'off' && <button type="button" className="quiet" onClick={onSlower}>{time === 'standard' ? '把沙漏換成大的（時間變長）' : '把沙漏收起來（不限時）'}</button>}
+           </div>}
+         </div>
+diff --git a/src/ui/Dictation.tsx b/src/ui/Dictation.tsx
+index 9297162f..060a3019 100644
+--- a/src/ui/Dictation.tsx
++++ b/src/ui/Dictation.tsx
+@@ -1,3 +1,4 @@
++import { available } from '../../assets/gentle/quiz.ts';
+ /** 章末聽寫：希爾薇念一句，孩子把漏掉的字拼出來（docs/english-voice.md） */
+ import { useMemo, useState } from 'react';
+ import { spelled } from '../save/actions.ts';
+@@ -18,7 +19,7 @@ function tiles(word: string): string[] {
+
+ export function Dictation({ script, grade, seen, onAnswer, onDone }: { script: Script; grade: number; seen: Readonly<Record<string, number>>; onAnswer: (id: string, text: string) => void; onDone: () => void }) {
+   // 先考沒答對過的
+-  const round = useMemo(() => { const all = mix(heardIn(script).filter((h) => voice.canSay(h.key))); return [...all.filter((h) => !seen[h.id]), ...all.filter((h) => seen[h.id])].slice(0, ROUND); }, [script.id]);
++  const round = useMemo(() => { const all = mix(heardIn(script).filter((h) => available(h) && voice.canSay(h.key))); return [...all.filter((h) => !seen[h.id]), ...all.filter((h) => seen[h.id])].slice(0, ROUND); }, [script.id]);
+   const [n, setN] = useState(-1);
+   const [right, setRight] = useState(0);
+   if (n < 0) return (
+diff --git a/src/ui/Hearts.tsx b/src/ui/Hearts.tsx
+index 6e602ca2..b12354da 100644
+--- a/src/ui/Hearts.tsx
++++ b/src/ui/Hearts.tsx
+@@ -1,3 +1,4 @@
++import { gentleText } from '../../assets/gentle/display.ts';
+ /** 塔底的五道門：心石試煉（docs/heart-stones.md）。只寫氣息，不寫學科 */
+ import { BREATH, BREATHS, type Breath } from '../engine/breath.ts';
+ import { doorOf, LAYERS, trialOf, type Door } from '../engine/hearts.ts';
+@@ -39,7 +40,7 @@ export function Hearts({ save, today, at, won, onAt, onEnter, onClose }: {
+       <div className="scroll">
+         <div className="threshold"><img src={DOORS[at]} alt="" /><h2>{h.door}</h2></div>
+         <ol className="steps">{h.layers.map((l, i) => <li key={l.name} className={i < t.layer ? 'got' : ''} aria-current={i === t.layer ? 'step' : undefined}><b>{DEPTH[i]}</b><span>{i < t.layer ? '過關了' : i === t.layer ? '現在在這裡' : '還看不見'}</span></li>)}</ol>
+-        <p>{t.layer ? h.layers[t.layer - 1]!.passed : h.before}</p>
++        <p>{gentleText(t.layer ? h.layers[t.layer - 1]!.passed : h.before)}</p>
+         <p className="soft">{t.layer === LAYERS - 1 ? '最底下最難，只有難題，也只剩一步。' : '越往下，問題越難。'}輸了也留在原來那一層，不用從頭走。</p>
+         {door !== 'open' && door !== 'shut' && <p className="note">{WAIT[door]}</p>}</div>
+       <div className="row"><button type="button" className="quiet" onClick={() => onAt(null)}>{t.layer ? '先休息一下' : '再看看'}</button><button type="button" className="go" disabled={door !== 'open'} onClick={() => onEnter(at)}>{t.layer ? `往下走，到${DEPTH[t.layer]}` : '推開門'}</button></div></section>;
+diff --git a/src/ui/Journal.tsx b/src/ui/Journal.tsx
+index 72310a24..78917b70 100644
+--- a/src/ui/Journal.tsx
++++ b/src/ui/Journal.tsx
+@@ -1,3 +1,5 @@
++import { gentleText } from '../../assets/gentle/display.ts';
++import { available, practiceSet } from '../../assets/gentle/quiz.ts';
+ /** 旅人手札：任務與見聞。見聞收著撿到的文字（書庫短篇，docs/reading.md）、證物、世界的變化、木章與走過的大道 */
+ import { StationAlbum } from '../../assets/maps/station-fit/Album.tsx';
+ import { STATION, PORTRAIT } from './art-list.ts';
+@@ -47,12 +49,12 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
+   const people = quests.flatMap((x) => (x.remembers && stateOf(x, progress) === 'done' ? [x.remembers] : []));
+   const stamps = stations.filter((s) => save.progress.flags.includes(stampOf(s.id)));
+   const roads = walked(progress.roads);
+-  const listen = (id: string) => heardIn(scriptOf(id)).some((h) => voice.canSay(h.key)) && <button type="button" className="quiet small" onClick={() => onDictate(id)}>{memory.away ? '練聽寫' : '和希爾薇練聽寫'}</button>;
++  const listen = (id: string) => heardIn(scriptOf(id)).some((h) => available(h) && voice.canSay(h.key)) && <button type="button" className="quiet small" onClick={() => onDictate(id)}>{memory.away ? '練聽寫' : '和希爾薇練聽寫'}</button>;
+   /** 已經讀過的部分，可以從頭再讀 */
+   const reread = (id: string) => progress.story[id] && retell(scriptOf(id), progress.story[id]).length > 0 && <button type="button" className="quiet small" onClick={() => setAgain(id)}>從頭重讀</button>;
+   const row = (r: Text) => (
+     <button key={r.readingId} type="button" className="found" onClick={() => setOpen(r)}>
+-      <span><b>{r.title}</b><small>{GENRE[r.genre]}{progress.marks[r.readingId] ? '　讀到一半' : finished(r, progress) && '　讀過了'}</small></span><span>{r.found}</span>
++      <span><b>{gentleText(r.title)}</b><small>{GENRE[r.genre]}{progress.marks[r.readingId] ? '　讀到一半' : finished(r, progress) && '　讀過了'}</small></span><span>{r.found}</span>
+     </button>
+   );
+   if (tab === 'tasks') return <Leaf head={head}><Tasks save={save} here={here} onLead={onLead} reread={reread} listen={listen} onTable={onTable} onAgain={onAgain} /></Leaf>;
+@@ -78,10 +80,10 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
+       <EchoBook progress={progress} zones={zones} here={here} onGo={onGo} />
+       <HeardBook save={save} />
+       {stamps.length > 0 && <><h3>旅行木章</h3><StationAlbum stamps={stamps} art={STATION} portraits={PORTRAIT} /><p className="soft">收了 {stamps.length} 枚。王國的大道旁，一共有 {stations.length} 個小站。</p>
+-        {tales.filter((t) => t.station && progress.story[t.taleId]).map((t) => <p key={t.taleId}>〈{t.title}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</>}
++        {tales.filter((t) => t.station && progress.story[t.taleId]).map((t) => <p key={t.taleId}>〈{gentleText(t.title)}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</>}
+       {roads.length > 0 && <h3>走過的大道</h3>}
+       {roads.map((r) => <article key={r.id}><p><b>{r.name}</b></p><p className="soft">{r.end ? '從這頭走到了那頭' : `最遠走到${r.far}`}，路邊的小路看過 {r.forks} 條，一共有 10 條。</p>
+-        {tales.filter((t) => t.region === r.id && t.stop && progress.story[t.taleId]).sort((a, b) => a.stop! - b.stop!).map((t) => <p key={t.taleId}>〈{t.title}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</article>)}
++        {tales.filter((t) => t.region === r.id && t.stop && progress.story[t.taleId]).sort((a, b) => a.stop! - b.stop!).map((t) => <p key={t.taleId}>〈{gentleText(t.title)}〉{progress.story[t.taleId]!.ending ? '' : '　還沒聽完'} {reread(t.taleId)}</p>)}</article>)}
+       <WaysideBook flags={progress.flags} />
+       {people.length > 0 && <h3>想起來的人</h3>}
+       {people.map((p) => <article key={p.name}><p><b>{p.name}</b></p><p>{p.note}</p></article>)}
+@@ -92,9 +94,9 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
+
+ /** 接在「練習」下面：寫錯的題 */
+ export function Missed({ save }: { save: SaveData }) {
+-  const missed = missedIn(save.progress.wrongBook);
++  const missed = practiceSet(missedIn(save.progress.wrongBook));
+   return <><h3 id="to-missed">寫錯的題{missed.length > 0 && <small>　{missed.length} 題</small>}</h3>
+     {missed.length === 0 ? <p>第一頁寫著：「錯了，就寫下來。」後面的羊皮紙還是空白的。</p> : <>
+       <p className="soft">再遇到同一題並答對，這一條就會劃掉。過幾天，它會換個樣子再來找你。</p>
+-      {missed.map((q) => <article key={q.id}><p>{q.prompt}</p><p><b>{q.right}</b></p><p className="soft">{q.explanation}</p></article>)}</>}</>;
++      {missed.map((q) => <article key={q.id}><p>{gentleText(q.prompt)}</p><p><b>{gentleText(q.right)}</b></p><p className="soft">{gentleText(q.explanation)}</p></article>)}</>}</>;
+ }
+diff --git a/src/ui/Practice.tsx b/src/ui/Practice.tsx
+index d6b79dec..9cf1edee 100644
+--- a/src/ui/Practice.tsx
++++ b/src/ui/Practice.tsx
+@@ -1,3 +1,4 @@
++import { practiceSet } from '../../assets/gentle/quiz.ts';
+ /** 學科練習：自己挑科目、年級與單元，不計時，一次十題（docs/practice.md）。封面進來的不留紀錄 */
+ import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+ import curriculum from '../../data/curriculum.json';
+@@ -38,16 +39,22 @@ export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手
+     needPacks([bankOf(grade)]).then(() => { if (live) setReady(grade); }, () => { if (live) setFailed(true); });
+     return () => { live = false; };
+   }, [grade, tries]);
+-  const all = useMemo(() => (ready === grade && kind !== 'hand' ? practiceQuestions(subject, grade, null, kind, story) : []), [ready, subject, grade, kind, story]);
++  const all = useMemo(() => (ready === grade && kind !== 'hand' ? practiceSet(practiceQuestions(subject, grade, null, kind, story)) : []), [ready, subject, grade, kind, story]);
+   const units = useMemo(() => { if (kind === 'hand') return handUnits(subject, grade).map((id) => [id, ROUND] as const); const n = new Map<string, number>(); for (const q of all) n.set(q.unitId, (n.get(q.unitId) ?? 0) + 1); return [...n]; }, [all, kind, subject, grade]);
+   const picked = unit && units.some(([id]) => id === unit) ? unit : null, count = picked ? units.find(([id]) => id === picked)![1] : kind === 'hand' ? ROUND : all.length;
+-  const start = () => setRound(kind === 'hand' ? handRound(subject, grade, picked, save?.progress.wrongBook ?? [], ROUND) : mix(practiceQuestions(subject, grade, picked, kind, story), Math.random).slice(0, ROUND));
+-  if (round) return <Round key={round[0]!.id} questions={round} voice={!!save?.settings.voice} onAnswer={onAnswer} onAgain={start} onBack={() => setRound(null)} />;
++  const start = () => {
++    const next = kind === 'hand'
++      ? practiceSet(handRound(subject, grade, picked, save?.progress.wrongBook ?? [], ROUND))
++      : mix(practiceSet(practiceQuestions(subject, grade, picked, kind, story)), Math.random).slice(0, ROUND);
++    // 現場出的那一組若碰巧全被略過，可從這頁已備好的同單元題目開始。
++    setRound(next.length ? next : all.filter(q => !picked || q.unitId === picked).slice(0, ROUND));
++  };
++  if (round?.length) return <Round key={round[0]!.id} questions={round} voice={!!save?.settings.voice} onAnswer={onAnswer} onAgain={start} onBack={() => setRound(null)} />;
+   const chips = <T extends string | number>(name: string, list: readonly (readonly [T, string])[], value: T, set: (v: T) => void) => <div className="pick" role="group" aria-label={name}><b>{name}</b><div>{list.map(([id, text]) => <button key={id} type="button" className="quiet" aria-pressed={id === value} onClick={() => set(id)}>{text}</button>)}</div></div>;
+   return (
+     <section className="sheet practice">
+       {head ?? <h2>學科練習</h2>}
+-      {head && <Jumps list={[['pick', '自己挑題目', 0], ['missed', '寫錯的題', save ? missedIn(save.progress.wrongBook).length : 0]]} />}
++      {head && <Jumps list={[['pick', '自己挑題目', 0], ['missed', '寫錯的題', save ? practiceSet(missedIn(save.progress.wrongBook)).length : 0]]} />}
+       <div className="scroll">
+         {head && <h3 id="to-pick">自己挑題目</h3>}
+         <p className="soft">一次十題，不計時，答完馬上看解說。{save ? '練習不會得到經驗和金幣，答錯的題目會記進手札。' : '從封面進來的練習不會留下紀錄。'}</p>
+@@ -59,6 +66,7 @@ export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手
+         {failed ? <p>題目沒有下載成功。<button type="button" className="quiet small" onClick={() => setTries(tries + 1)}>再試一次</button></p>
+           : ready !== grade ? <p className="soft">正在準備題目……</p>
+           : <p className="soft">{count === 0 ? '這一科這個年級，還沒有這種題目。換一種試試看。' : kind === 'heard' && !all.some((q) => heardRef(q.id)) ? '你還沒讀過這個年級的故事，先用現場出的題目練習。讀過以後，故事裡的海語就會來這裡找你。' : kind === 'hand' ? '不選答案，自己動手寫、點、排、配。每次出的題目都不一樣。' : kind === 'lost' || kind === 'made' || kind === 'heard' ? '每次出的題目都不一樣。' : `現在有 ${count} 題可以練。`}</p>}
++        {round && !round.length && <p role="status">這次沒有合適的題目。請換個單元再試一次。</p>}
+         {below}
+       </div>
+       <div className="row">{onClose && <button type="button" className="quiet" onClick={onClose}>回去</button>}<button type="button" className="go" disabled={ready !== grade || count === 0} onClick={start}>{head ? '開始練習' : '開始'}</button></div>

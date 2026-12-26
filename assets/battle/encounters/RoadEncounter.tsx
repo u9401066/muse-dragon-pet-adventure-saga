@@ -1,3 +1,4 @@
+import { available } from '../../gentle/quiz.ts';
 import { useEffect, useRef, useState } from 'react';
 import type { Question } from '../../../src/content/schema.ts';
 import { FRESH, type Team } from '../../../src/engine/duel.ts';
@@ -7,7 +8,9 @@ import { isTooHard } from '../../../src/engine/foe.ts';
 import type { SaveData } from '../../../src/save/types.ts';
 import type { Gains } from '../../../src/save/actions.ts';
 import { BattlePanel } from '../../../src/ui/BattlePanel.tsx';
-import { FOES, SCENES } from '../../../src/ui/battle-art.ts';
+import { gentle } from '../../gentle/mode.ts';
+import { gentleName, gentleText } from '../../gentle/display.ts';
+import { FOES, SCENES, gentleUrl } from '../../../src/ui/battle-art.ts';
 import { urlOf } from '../../../src/ui/bundle.ts';
 import { questionsFor } from '../../../src/ui/content.ts';
 import { bankOf, nearGrades, needPacks } from '../../../src/ui/packs.ts';
@@ -21,15 +24,15 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
   encounter: Encounter; world: World; height: number; team: Team; save: SaveData; onAnswer: (q: Question, choice: number) => Gains; /** 影子不算找回名字，只讓氣息熟一點 */ onWin: () => Gains; /** lost：迎戰後落敗，要回最近的城鎮歇息 */ onLeave: (lost?: boolean) => void;
 }) {
   const { foe, scene, lead, maxDifficulty } = encounter;
-  const [image, show] = useState<string>();
+  const calm = gentle(), file = calm ? gentleUrl(foe.id) : FOES[foe.id]?.blank;
+  const [image, show] = useState<{ file: string; url: string }>();
   const [state, setState] = useState<'ask' | 'loading' | 'starting' | 'failed'>('ask');
   const [deck, setDeck] = useState<Question[]>(), [run, setRun] = useState(0);
   useEffect(() => {
     let live = true;
-    const file = FOES[foe.id]?.blank;
-    if (file) void urlOf(file).then(src => { if (live) show(src); }).catch(() => {});
+    if (file) void urlOf(file).then(src => { if (live) show({ file, url: src }); }).catch(() => {});
     return () => { live = false; };
-  }, [foe.id]);
+  }, [file]);
 
   const left = useRef(false);
   const busy = state === 'loading' || state === 'starting';
@@ -42,7 +45,7 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
       // 下載題庫時仍可繞路，晚到的回應不可把人拉回戰鬥。
       if (left.current) return;
       const { reach } = save.progress.subjects[KIND_SUBJECT[foe.kind]];
-      const fits = (q: Question) => q.type === 'choice' && q.status === 'published' && q.difficulty <= maxDifficulty;
+      const fits = (q: Question) => q.type === 'choice' && q.status === 'published' && q.difficulty <= maxDifficulty && available(q);
       let pool = questionsFor(foe, save.progress.seen, [], {}, reach).filter(fits);
       // 只剩難題沒答過時，複習同年級較容易的舊題。
       if (pool.length < 10) pool = questionsFor(foe, {}, [], {}, reach).filter(fits);
@@ -64,11 +67,11 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
 
   return <section className="sheet low road-encounter" role="dialog" aria-modal="true" aria-labelledby="road-foe">
     <div className="road-view" style={{ backgroundImage: 'url(' + SCENES[scene] + ')' }}>
-      {image && <img src={image} alt="" />}
+      {image && image.file === file && <img src={image.url} alt="" />}
     </div>
-    <h2 id="road-foe">{foe.name}</h2>
+    <h2 id="road-foe">{calm ? gentleName(foe.id, foe.name) : foe.name}</h2>
     <Challenge foe={foe} hard={isTooHard(foe.level, save.player.grade)} />
-    <p>{lead}</p>
+    <p>{calm ? gentleText(lead) : lead}</p>
     <p className="soft" role="status">{state === 'failed' ? '暫時讀不到題目。可以再試一次，或先繞開。' :
       `這是失名者的影子。你念出答案，${team.solo ? '龍' : '希爾薇和龍'}迎戰。輸了就回城鎮休息，行囊裡的東西一樣都不會少。`}</p>
     <div className="row">
