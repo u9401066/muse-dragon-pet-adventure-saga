@@ -41,7 +41,7 @@ export class Air {
     const add = (f: Frame, x: number, y: number, scale: number, depth: number, alpha = 1) => scene.add.image(x, y, KEY, f).setScale(scale).setDepth(depth).setAlpha(alpha);
     for (const [x, y, d] of lights.windows) this.lights.push({ img: add('glow', x, y, 0.95, d, 0.6), base: 0.6, seed: x });
     for (const [x, y, r] of lights.fires) this.lights.push({ img: add('glow', x, y, r / (indoors ? 150 : 100), indoors ? 92000 : 91000, 0.62).setBlendMode(Phaser.BlendModes.ADD), base: 0.62, seed: x });
-    for (const g of gates) if (g.to === 'kingdom') this.arrows.push({ g, img: add('arrow', g.x, g.y, 0.5, 91500, 0.9).setAngle(TURN[g.dir]) });
+    for (const g of gates) if (g.edge) this.arrows.push({ g, img: add('arrow', g.x, g.y, 0.5, 91500, 0.9).setAngle(TURN[g.dir]) });
     const mote = (list: Mote[], n: number, make: (i: number) => Phaser.GameObjects.Image) => { for (let i = 0; i < n; i++) { const img = make(i); list.push({ img, seed: i * 1.7 + 0.3, x: img.x, y: img.y }); } };
     if (!still && indoors) mote(this.dust, DUST, (i) => add('dust', 60 + ((i * 97) % Math.max(1, w - 120)), 100 + ((i * 61) % Math.max(1, h - 150)), 0.5, 92500, 0.5));
     if (!still && !indoors) {

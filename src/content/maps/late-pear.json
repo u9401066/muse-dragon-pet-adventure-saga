@@ -4,7 +4,7 @@
   "grade": 7,
   "term": "first",
   "seq": 2,
-  "story": "ch-g7-two-say-the-same",
+  "story": "ch-g7-two-say-the-same", "after": "m7-count-yourselves",
   "water": "mist",
   "epigraph": "放到天黑，就軟了",
   "rows": [

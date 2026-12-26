@@ -539,8 +539,8 @@ export const zoneSchema = z
     lamp: pointSchema,
     objects: z.array(zoneObjectSchema),
     rooms: z.array(roomSchema).optional(),
-    /** 地圖邊緣的出口；at 是最靠邊的一格，目前都通往大地圖 */
-    exits: z.array(z.object({ at: pointSchema, dir: z.enum(['north', 'south', 'east', 'west']), label: z.string().min(1) })).optional(),
+    /** 出口。at 是最靠邊的一格，通往大地圖；寫了 to 就直接走進那一張圖，門也可以開在城裡（例如長明城的塔門） */
+    exits: z.array(z.object({ at: pointSchema, dir: z.enum(['north', 'south', 'east', 'west']), label: z.string().min(1), to: z.string().min(1).optional() })).optional(),
     /** 主線節拍：在哪個物件觸發哪一段劇本 */
     beats: z.array(beatSchema),
   })

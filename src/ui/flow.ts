@@ -7,7 +7,7 @@ import type { Part } from '../engine/quest.ts';
 import type { SurveyQuestion } from '../engine/survey.ts';
 import type { Gains } from '../save/actions.ts';
 import type { DragonStage, SaveData } from '../save/types.ts';
-import { curseFoe, foeById, heartFoe, itemById, kingdom } from './content.ts';
+import { curseFoe, foeById, heartFoe, itemById, kingdom, stopNamed } from './content.ts';
 import type { Tab } from './panels.ts';
 
 /** object：鎮上的對手；next：劇情戰勝利後的節點；script：正在走的主線或支線 */
@@ -41,9 +41,9 @@ export const against = (f: Fight) => (f.heart ? `heart:${f.heart.breath}` : f.cu
 export const home = kingdom.center;
 /** 城門外的大道 */
 export const START: [number, number] = [home.at[0], home.at[1] + 2.4];
-export const stopOf = (zone: Zone) => zone.home ? home : kingdom.regions.flatMap((r) => r.stops).find((s) => s.name === zone.name)!;
+export const stopOf = (zone: Zone) => zone.home ? home : stopNamed(zone.name);
 /** 走進一個地區之後，回到大地圖時站的地方 */
-export const gateOf = (z: Zone): [number, number] => (z.home ? START : [stopOf(z).at[0], stopOf(z).at[1] + 1.6]);
+export const gateOf = (z: Zone): [number, number] => (stopOf(z) === home ? START : [stopOf(z).at[0], stopOf(z).at[1] + 1.6]);
 
 export const airText = ({ breath, xp, level }: NonNullable<Gains['air']>) => `${BREATH[breath].name} +${xp}${level ? `，升到 ${level} 級` : ''}`;
 export const gainText = (g: Gains) => [g.xp && `經驗 +${g.xp}`, g.air && airText(g.air), g.berries && `星莓 +${g.berries}`, g.coins && `金幣 ${g.coins > 0 ? '+' : ''}${g.coins}`, ...g.items.map((i) => `得到${itemById(i)?.name ?? i}`), g.level && `升到 ${g.level} 級`].filter(Boolean).join('　');

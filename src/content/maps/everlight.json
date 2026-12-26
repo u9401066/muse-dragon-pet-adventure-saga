@@ -640,7 +640,9 @@
       ],
       "dir": "south",
       "label": "走出城門"
-    }
+    },
+    {"at": [7, 5], "dir": "north", "label": "走到塔前廣場", "to": "everlight-tower"},
+    {"at": [10, 5], "dir": "north", "label": "去看看塔前的帳篷", "to": "tower-square"}
   ],
   "beats": [
     {

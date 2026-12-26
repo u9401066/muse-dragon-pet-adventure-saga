@@ -100,8 +100,17 @@ export interface Bridge { at: Pt; angle: number; line: number }
 export const BIOMES = ['snow', 'forest', 'wind', 'river', 'coast', 'meadow'] as const;
 export type Biome = (typeof BIOMES)[number];
 
+/** 白霧每退一步：剩下幾成大、中心往東退多少單位。0 是故事一開始；依序露出梨坡關、晚梨村、灰渡，最後只剩天邊一小塊 */
+const MIST: readonly (readonly [size: number, east: number])[] = [[1, 0], [0.83, 0], [0.6, 0], [0.6, 98], [0.3, 150]];
+
 export class Realm {
-  readonly stops: readonly { name: string; at: Pt }[];
+  /** 看得到的城鎮；白霧裡的那幾座，要等霧退了才算 */
+  stops: readonly { name: string; at: Pt }[];
+  private readonly near: readonly { name: string; at: Pt }[];
+  /** 白霧裡的城鎮，由西到東 */
+  private readonly far: readonly { name: string; at: Pt }[];
+  /** 白霧退到第幾步，見 MIST */
+  private mist = 0;
   readonly roads: Lines;
   readonly rivers: Lines;
   readonly coast: Lines;
@@ -123,6 +132,8 @@ export class Realm {
   constructor(readonly k: Kingdom, shape: Shape, private grid: Terrain, stations: readonly Station[] = []) {
     const center: Pt = [k.center.at[0], k.center.at[1]];
     this.stops = [k.center, k.practice, ...k.villages, ...k.regions.flatMap((r) => r.stops)].map((s) => ({ name: s.name, at: [s.at[0], s.at[1]] as Pt }));
+    this.near = this.stops;
+    this.far = [...(k.later ?? []).filter((s) => !s.within), k.finale].map((s) => ({ name: s.name, at: [s.at[0], s.at[1]] as Pt }));
     const still = this.stops.map((s) => s.at);
     // 往北的大道繞過城堡東側，不從城牆底下穿過去
     const leave = (pts: readonly Pt[]): Pt[] => { const far = pts.filter((p) => hypot(p[0] - center[0], p[1] - center[1]) > 26); return far[0]![1] < center[1] - 18 && abs(far[0]![0] - center[0]) < 20 ? [center, [center[0] + 11, center[1] + 0.5], [center[0] + 13, center[1] - 12], ...far] : [...pts]; };
@@ -133,6 +144,9 @@ export class Realm {
     // 離大道有一段的地方（學徒庭），補一條岔路過去
     const trunk = new Lines(lines);
     for (const p of still) { if (trunk.near(p[0], p[1], 3)) continue; const hit = trunk.near(p[0], p[1], 60); if (hit) lines.push(wind([hit.at, p], 7, 0.5, [hit.at, p])); }
+    // 往灰渡的路一直都在，只是蓋在白霧底下
+    const gate = trunk.near(this.far[0]!.at[0], this.far[0]!.at[1], 60);
+    if (gate) lines.push(wind([gate.at, ...this.far.slice(gate.d < 3 ? 1 : 0).map((s) => s.at)], 11, 0.9, [gate.at, ...this.far.map((s) => s.at)]));
     this.roads = new Lines(lines);
     const shores = [shape.land, ...shape.isles].map((p) => wind(p, 3.3, 0.5, [], true)), main = new Area(shores);
     this.stations = stations.map((s) => { const hit = this.roads.near(s.at[0], s.at[1], 12), at: Pt = hit ? hit.at : [s.at[0], s.at[1]]; return { ...s, at: [at[0], at[1]] as [number, number], isle: main.has(at[0], at[1]) ? null : [at[0], at[1] - 8.4] as Pt }; });
@@ -194,7 +208,9 @@ export class Realm {
   }
 
   /** 白蝕有多濃；1 為全白，走不進去 */
-  fade(x: number, y: number): number { const [a, b] = this.k.finale.at; return smooth((1.12 - hypot((x - a!) / 118, (y - b!) / 96)) / 0.12); }
+  fade(x: number, y: number): number { const [a, b] = this.k.finale.at, [size, east] = MIST[this.mist]!; return smooth((1.12 - hypot((x - a! - east) / (118 * size), (y - b!) / (96 * size))) / 0.12); }
+  /** 白霧退到第幾步；露出來的城鎮才走得到。只在走上大地圖以前叫 */
+  retreat(step: number): this { this.mist = clamp(step, 0, MIST.length - 1); this.stops = [...this.near, ...this.far.filter((s) => this.fade(s.at[0], s.at[1]) < 0.02)]; return this; }
   /** 山有多深，0–1；從全圖的地形格內插，邊界才不會一格一格 */
   massif(x: number, y: number): number {
     const c = this.grid.cell, u = x / c - 0.5, v = y / c - 0.5, i = floor(u), j = floor(v), at = (a: number, b: number) => (this.grid.terrain[b]?.[a] === '^' ? 1 : 0), s = u - i, t = v - j;
@@ -237,7 +253,7 @@ export class Realm {
   settle(x: number, y: number): [number, number] {
     if (paceOf(this.ground(x, y))) return [x, y];
     let best: Pt = this.stops[0]!.at, d = Infinity;
-    for (const l of this.roads.lines) for (const p of l) { const e = hypot(p[0] - x, p[1] - y); if (e < d) { d = e; best = p; } }
+    for (const l of this.roads.lines) for (const p of l) { const e = hypot(p[0] - x, p[1] - y); if (e < d && paceOf(this.ground(p[0], p[1]))) { d = e; best = p; } }
     return [best[0], best[1]];
   }
   /** 各種地貌在這裡的份量，合計為 1 */
