@@ -1,0 +1,5 @@
+/** 自動產生，請勿手改：bun run content */
+import g3 from './g3.json';
+export const files: readonly unknown[] = [
+  g3,
+];

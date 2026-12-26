@@ -3,7 +3,7 @@ import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import mapImage from '../../assets/maps/kingdom.webp';
 import type { Zone } from '../content/schema.ts';
 import { rideTo, visited, type Ride } from '../engine/chart.ts';
-import { onOffer, stateOf, trackedOf } from '../engine/quest.ts';
+import { onOffer, stateOf, trackedOf, sealed } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
 import { kingdom, quests, zones } from './content.ts';
 import { realm, stampOf } from './realm.ts';
@@ -25,7 +25,7 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
     const been = visited(z, progress), here = offers.filter((o) => o.q.zone === z.id);
     // 沒去過的地方只標出下一站，其餘留給孩子自己發現
     return { z, been, goal: target?.id === z.id, taken: here.filter((o) => o.state === 'taken').length, open: been ? here.filter((o) => o.state === 'open').length : 0 };
-  }).filter((s) => s.been || s.goal || s.z.closed);
+  }).filter((s) => s.been || s.goal || (s.z.closed && !sealed(s.z, progress)));
   const info = pick && spots.find((s) => s.z.id === pick.id)!, ride = pick && rideTo(pick, zone?.id ?? null, road, progress), following = trackedOf(quests, progress);
   const css = ([x, y]: readonly [number, number]) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
   return (
