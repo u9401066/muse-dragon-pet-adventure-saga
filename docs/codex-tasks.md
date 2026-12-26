@@ -24,7 +24,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | 2 | `foes-040-g7` | 國一五隻：`pass-latch`、`absent-slip`、`door-keeper`、`nodding-gavel`、`leaning-wall` | `src/content/foes.json` 的描述與 `monster-list.md` |
 | 3 | `stage-040-g4` | 戰鬥背景五張：`seven-wells`、`evening-bell`、`parchment-mill`、`cloud-pasture`、`old-ferry` | 檔名 `assets/battle/<地點>.webp`，規格同 `thunder-cliff.webp`；樣子看 `src/content/maps/<地點>.json` |
 | 3 | `stage-040-g6` | 戰鬥背景六張：`north-store`、`scale-tower`、`star-tower`、`book-tower`、`tide-tower`、`road-tower` | 同上 |
-| 3 | `stage-040-g7` | 國一戰鬥背景三張：`pear-pass`（梨坡關的木門與白霧）、`late-pear`（梨樹與石板街）、`everlight-tower`（塔裡的圓桌） | 同上 |
+| 3 | `stage-040-g7` | 國一戰鬥背景四張：`pear-pass`（梨坡關的木門與白霧）、`late-pear`（梨樹與石板街）、`everlight-tower`（塔裡的圓桌）、`tower-square`（塔門前的廣場，半夜，棚子和大鍋的火光，東邊一片白） | 同上 |
 | 3 | `duel-040` | 五、六年級的戰鬥：關鍵時刻停下來問、首領破綻用讀過的證據、自選難題 | [`battle-depth.md`](battle-depth.md) |
 
 ### 第二批：主線插圖，畫多少收多少
@@ -33,10 +33,22 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 |---|---|---|
 | `pages-g4` | 四年級主線，缺 86 張 | [`scene-list.md`](scene-list.md) 裡 `ch-g4`、`m4` 開頭 |
 | `pages-g6` | 六年級主線四章，缺 105 張 | `ch-g6`、`m6` 開頭 |
-| `pages-g7` | 國一上學期、寒假、下學期主線，缺 118 張。暑假還在審稿，定稿後會加進同一份清單 | `ch-g7`、`m7` 開頭 |
+| `pages-g7` | 國一主線四章，缺 143 張（暑假與尾聲的 25 張已加進清單） | `ch-g7`、`m7` 開頭 |
 | `pages-main-g5` | 五年級改寫後的新插圖，缺 50 張 | `ch-g5`、`m5` 開頭 |
 
 三年級主線的新插圖由 Muse 畫（`agent/muse/pages-main-g3`），不要重複。每一幕先畫 `t01`，讓每一幕至少有一張，再回頭補其他節點。
+
+#### 尾聲 `coda-040`（國一最後三幕，全書的收尾，請當成一組畫）
+
+| 檔案 | 畫什麼 |
+|---|---|
+| `assets/map/old-dragon.webp` | 一百歲的大龍，蜷著身體睡在院子裡：尾巴繞過水井，左前爪旁邊留一塊鋪著厚草的陰影，爪子底下壓著一本書。去背，寬約兩間房子。現在借用古龍的戰鬥姿勢。蛋、第二條龍都不要畫 |
+| `assets/portraits/old-dragon-*.webp` | 同一條龍的對話頭像：neutral、smile、sad、surprised。毛色與眼睛要認得出是小龍長大的 |
+| `assets/map/year531-pupil*.webp` | 一百年後的學生，正面、側面、背面。和原來的主角要分得出來，看不出男生或女生，背著書包，鞋帶鬆一邊 |
+| `assets/map/ever-door-*.webp` | 塔門三種樣子：關著，門把綁一條紅緞帶、三個看不清的刻痕；關著，門板有粉筆字痕、刻痕被描得很光滑、門前一個空碗；開著，緞帶少一條。都不要寫出名字 |
+| `assets/map/duty-chart.webp` | 牆上一張很大的輪值表，三百六十五個小格，遠看密密麻麻，只有一格空白 |
+
+劇情看 `m7-close-from-outside`、`m7-last-shift`、`m7-pick-up-the-pen`，注意事項看 [`ending-program.md`](ending-program.md) 第 6 項與第三節。**這一組會說破結局，檔名、分支名、提交說明都只寫「尾聲」，不要寫出是誰念的書、誰關的門；圖也不要拿去當封面或前面年級的插圖。**
 
 ### 第三批：人物與物件
 
