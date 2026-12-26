@@ -31,7 +31,9 @@ export function terrace(scene:Phaser.Scene,gate:Image,shadows:Shadows,
     .setOrigin(.5,1).setDepth(z).setName('watch-'+id);
   const ridge=image('ridge',0,-259,depth-2).setScale(461/frames.ridge[2]);
   const roofs=image('roofs',0,-207,depth-1).setScale(482/frames.roofs[2]);
-  const front:Image[]=[ridge,roofs], parts:Image[]=[ridge,roofs];
+  // 門檻藏入拱門下緣，碎石在八芒星前收尾。只鋪地面，人物與攤車的腳影留在上方。
+  const sill=image('threshold',0,55,-7).setScale(207/frames.threshold[2]);
+  const front:Image[]=[ridge,roofs], parts:Image[]=[ridge,roofs,sill];
   // 以原有的臺灣杉與樟樹遮住屋群兩端的基線，樹根藏在城牆後方。
   for(const [id,dx,dy,h] of [["taiwania",-226,-151,155],["camphor",220,-133,168],["cypress",242,-145,124],["camphor",-238,-111,143]] as const) {
     const key="land-"+id;

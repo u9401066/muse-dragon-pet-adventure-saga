@@ -3,6 +3,7 @@ import { PER_METER } from '../scale.ts';
 export const sheet = 'watch-terrace';
 export const frames = {
   ridge: [8,4,1008,214], roofs: [8,224,1008,252],
+  threshold: [360,490,360,134],
   guard: [8,482,72,200], cart: [88,482,196,192], banner: [292,482,60,200],
 } as const;
 
