@@ -234,6 +234,8 @@ const codes = (JSON.parse(readFileSync('data/curriculum-map.json', 'utf-8')) as 
 const idPattern = new RegExp((JSON.parse(readFileSync('data/question-schema.json', 'utf-8')) as { $defs: { question: { properties: { id: { pattern: string } } } } }).$defs.question.properties.id.pattern);
 
 const RULES: Record<number, Record<string, Rule[]>> = { 3: GRADE3, 4: SCIENCE4, 5: { ...GRADE5, ...WEATHER5 }, 6: SCIENCE6, 7: SCIENCE7 }, GRADES = [3, 4, 5, 6, 7];
+/** 地圖把這兩個代碼排在四、五年級；六年級題庫的月相題和晝夜題也用它們 */
+const MOVED: Record<string, string> = { phase: 'INc-II-10', season: 'INc-III-13' };
 /** 後來加的題：可變的數字少一些，正解也不可以老是最長 */
 const later = (grade: number, id: string): boolean => ![3, 5].includes(grade) || id in WEATHER5;
 
@@ -246,7 +248,7 @@ for (const grade of GRADES) {
       for (const s of skills) {
         expect([s.id, s.difficulties]).toEqual([s.id, [1, 2, 3]]);
         expect([s.id, units.some((u) => u.id === s.unitId && u.grades.includes(grade))]).toEqual([s.id, true]);
-        for (const c of s.codes) expect([s.id, c, codes.some((e) => e.code === c && e.grade === grade)]).toEqual([s.id, c, true]);
+        for (const c of s.codes) expect([s.id, c, codes.some((e) => e.code === c && e.grade === grade) || (grade === 6 && MOVED[s.id] === c)]).toEqual([s.id, c, true]);
       }
     });
 

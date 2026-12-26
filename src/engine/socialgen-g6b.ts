@@ -22,6 +22,7 @@ const veto: Make = (r) => {
 };
 const verdict: Make = (r) => {
   const u = union(r), v = u.ballot(), enough = v.yes >= u.need, clear = !v.veto, say = (e: boolean, c: boolean) => (e && c ? '通過，兩個條件都合' : e ? '沒有通過，只因為創始國反對' : c ? '沒有通過，只因為票數不夠' : '沒有通過，兩個條件都不合'), a = say(enough, clear);
+  if (enough && clear && r.n(0, 1)) return null;
   return { q: `${u.rule}。有一案 ${v.yes} 國贊成、${v.no} 國反對，${v.veto ? `反對的裡面有 ${v.veto} 個創始國` : '反對的都不是創始國'}，其他國家沒有表示意見。結果怎樣？`.replace('0 國反對，反對的都不是創始國', '沒有國家反對'), a, w: others(r, [say(true, true), say(true, false), say(false, true), say(false, false)], a), s: `${v.yes} 國贊成，${enough ? '到了' : '不到'} ${u.need} 國；創始國${clear ? '沒有反對' : `有 ${v.veto} 國反對`}。所以${a}。贊成比反對多，不代表一定通過。` };
 };
 

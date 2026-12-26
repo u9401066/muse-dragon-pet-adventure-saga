@@ -11,7 +11,7 @@ const STILL = '地層沒有被翻動過';
 /** 由上到下的四、五層，每層一樣遺物 */
 const whichOld: Make = (r) => {
   const n = r.n(4, 5), finds = r.mix(FINDS).slice(0, n), fills = r.mix(FILLS), [i, j] = r.mix(Array.from({ length: n }, (_, k) => k)) as [number, number], old = r.n(0, 1) === 1, two = [i, j].sort((a, b) => a - b) as [number, number], a = old ? two[1] : two[0];
-  if (r.n(0, 1)) { const at = old ? n - 1 : 0; return { q: `考古隊挖出四種以上的遺物，${STILL}，圖上寫的是每一層找到的東西。哪一樣最${old ? '早' : '晚'}埋進土裡？`, a: finds[at]!, w: others(r, finds, finds[at]!, [finds[n - 1 - at]!]), figure: strata([{ name: '挖開的地層', beds: finds.map((f, k) => ({ fill: fills[k]!, tag: f })) }]), s: `土是一層一層往上堆的，越下面的越早。${finds[at]}在最${old ? '下' : '上'}面一層，所以最${old ? '早' : '晚'}。` }; }
+  if (r.n(0, 1)) { const at = old ? n - 1 : 0; return { q: `考古隊挖開一處遺址，${STILL}，圖上寫的是每一層找到的東西。哪一樣最${old ? '早' : '晚'}埋進土裡？`, a: finds[at]!, w: others(r, finds, finds[at]!, [finds[n - 1 - at]!]), figure: strata([{ name: '挖開的地層', beds: finds.map((f, k) => ({ fill: fills[k]!, tag: f })) }]), s: `土是一層一層往上堆的，越下面的越早。${finds[at]}在最${old ? '下' : '上'}面一層，所以最${old ? '早' : '晚'}。` }; }
   const say = (x: number, y: number) => `${finds[x]}比${finds[y]}早埋進土裡`, rest = Array.from({ length: n }, (_, k) => k).filter((k) => k !== i && k !== j), [p, q] = [Math.min(rest[0]!, a), Math.max(rest[0]!, a)];
   return { q: `考古隊挖開一處遺址，${STILL}，圖上寫的是每一層找到的東西。哪一個說法正確？`, a: say(two[1], two[0]), w: [say(two[0], two[1]), say(p, q), say(Math.min(rest[0]!, rest[1]!), Math.max(rest[0]!, rest[1]!))], figure: strata([{ name: '挖開的地層', beds: finds.map((f, k) => ({ fill: fills[k]!, tag: f })) }]), s: `土是一層一層往上堆的，越下面的越早。${finds[two[1]]}在${finds[two[0]]}的下面，所以比較早。其他三句都把上下弄反了。` };
 };
@@ -64,7 +64,7 @@ const thanksTo: Make = (r) => {
 // ── 兩份說法的矛盾 ─────────────────────────
 
 /** 每一項有兩組說法：同一組說的是同一件事，不同組互相矛盾 */
-const FACTS = [['時間', [['天剛亮', '清晨時分'], ['太陽下山後', '夜裡點著燈']]], ['天氣', [['下著大雨', '大家都淋溼了'], ['太陽很大', '晒得滿頭汗']]], ['人數', [['三十五人', '三十多人'], ['不到十人', '只有八個人']]], ['地點', [['石橋旁', '河邊的橋頭'], ['山頂上', '最高的山頭']]], ['結果', [['順利談成', '雙方握手同意'], ['不歡而散', '吵完就走了']]]] as const;
+const FACTS = [['時間', [['天剛亮', '清晨時分'], ['太陽下山後', '夜裡點著燈']]], ['天氣', [['下著大雨', '大家都淋溼了'], ['一滴雨也沒下', '天上沒有雲']]], ['人數', [['三十五人', '三十多人'], ['不到十人', '只有八個人']]], ['地點', [['石橋旁', '河邊的橋頭'], ['山頂上', '最高的山頭']]], ['結果', [['順利談成', '雙方握手同意'], ['不歡而散', '吵完就走了']]]] as const;
 const WIT = ['船夫', '商人', '牧羊人', '書記'];
 const clash: Make = (r) => {
   const items = r.mix(FACTS).slice(0, 4), at = r.n(0, 3), [a, b] = r.mix(WIT) as [string, string], rows = items.map(([, sides], i) => { const s = r.n(0, 1), [x, y] = r.mix([0, 1]) as [0 | 1, 0 | 1]; return [sides[s]![x], sides[i === at ? 1 - s : s]![y]] as const; }), other = (at + 1) % 4;
@@ -139,7 +139,7 @@ const auditClaims: Make = (r) => {
 
 const USE = ['田', '林', '屋', '廠', '塘'], CALL: Record<string, string> = { 田: '農田', 林: '樹林', 屋: '房屋', 廠: '工廠', 塘: '池塘' };
 /** 兩張一樣大的地圖，一格是固定的面積 */
-const plot = (r: Rng) => { const old = Array.from({ length: 20 }, () => r.of(['田', '田', '田', '林', '林', '塘', '屋'])), now = old.map((c) => (c === '屋' ? c : r.n(1, 5) <= 3 ? r.of(['屋', '屋', '廠', '廠', c]) : c)), n = (m: string[], u: string) => m.filter((c) => c === u).length, y = r.n(1950, 1975), later = y + r.n(25, 45); return { old, now, n, y, later, figure: lands([{ name: `${y} 年`, cells: old }, { name: `${later} 年`, cells: now }]) }; };
+const plot = (r: Rng) => { const next = r.of([['屋', '屋', '廠', '廠'], ['屋', '屋', '屋', '廠', '塘'], ['廠', '廠', '廠', '屋', '塘'], ['塘', '塘', '塘', '屋', '廠']]), old = Array.from({ length: 20 }, () => r.of(['田', '田', '田', '林', '林', '塘', '屋'])), now = old.map((c) => (c === '屋' ? c : r.n(1, 5) <= 3 ? r.of([...next, c]) : c)), n = (m: string[], u: string) => m.filter((c) => c === u).length, y = r.n(1950, 1975), later = y + r.n(25, 45); return { old, now, n, y, later, figure: lands([{ name: `${y} 年`, cells: old }, { name: `${later} 年`, cells: now }]) }; };
 const landGap: Make = (r) => {
   const p = plot(r), k = r.of([1, 2, 5, 10]), u = r.of(USE), [x, y] = [p.n(p.old, u), p.n(p.now, u)], d = Math.abs(x - y);
   if (d < 2 || !x && u !== '廠') return null;
