@@ -283,6 +283,18 @@ export function battleScale(w: number, h: number, small: boolean, foe: ReturnTyp
 
 export const SCENES: Record<string, string> = { ...BACKDROP, millstone: BACKDROP['millstone-dawn']! };
 
+// 直式螢幕只看得見橫幅的一部分。以地標在原畫上的位置取景，四周保留 12px 震動空間。
+const focus: Readonly<Record<string, number>> = {
+  'seven-wells': .67, 'evening-bell': .31, 'parchment-mill': .34, 'cloud-pasture': .33,
+  'old-ferry': .67, 'star-tower': .65, 'tide-tower': .33, 'late-pear': .37, 'tower-square': .61,
+};
+export function battleBackdrop(scene: string, w: number, h: number, width: number, height: number) {
+  const scale = Math.max((w + 24) / width, (h + 24) / height);
+  const span = width * scale, spare = Math.max(0, (span - w - 24) / 2);
+  const shift = (.5 - (focus[scene] ?? .5)) * span;
+  return { scale, x: w / 2 + Math.max(-spare, Math.min(spare, shift)), y: h + 12 };
+}
+
 export type BattleEquipment = Partial<SaveData['equipment']>;
 // 行囊和試穿使用同一份圖表。只有已量好穿戴座標的部位才出現在戰鬥中。
 const fittedSlots = new Set<Slot>(['weapon', 'shield', 'charm', ...DRAGON_SLOTS]);

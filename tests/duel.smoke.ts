@@ -10,7 +10,7 @@ import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
 import { answer, heal, equippedTime, hintChoice, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, shuffleChoices, spellPower, spellsOf, type Team, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
-import { bladeClip, ACTOR_ART, HEIGHT, FOES, foeSkin, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
+import { bladeClip, ACTOR_ART, HEIGHT, FOES, foeSkin, FOE_FRAMES, battleBackdrop, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
 import { canLearn, earned, gateOf, learned, pointsLeft, TREE } from '../src/engine/skilltree.ts';
 import { files as goodsFiles } from '../src/content/goods/index.ts';
@@ -160,6 +160,21 @@ test('受擊：手機兩種站位都留得下末劍，懸空者不揚塵，下�
       }
     }
   }
+});
+
+test('戰場橫圖在手機上保留地標和鏡頭震動餘量', () => {
+  const marks = { 'tower-square': [.38, .84], 'evening-bell': [.09], 'old-ferry': [.78], 'seven-wells': [.86] };
+  for (const [id, landmarks] of Object.entries(marks)) {
+    for (const [w, h] of [[320, 256], [390, 380], [768, 462], [900, 300]] as const) {
+      const { x, y, scale } = battleBackdrop(id, w, h, 1600, 900);
+      expect(x - scale * 800).toBeLessThanOrEqual(-11.99);
+      expect(x + scale * 800).toBeGreaterThanOrEqual(w + 11.99);
+      expect(y - scale * 900).toBeLessThanOrEqual(-11.99);
+      expect(y - h).toBe(12);
+      for (const mark of landmarks) expect(x + (mark - .5) * scale * 1600).toBeWithin(0, w);
+    }
+  }
+  expect(battleBackdrop('millstone', 390, 380, 1600, 900).x).toBe(195);
 });
 
 test('smoke：戰鬥依可見身高換算，三種姿勢都在手機畫面內', () => {
