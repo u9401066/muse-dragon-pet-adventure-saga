@@ -94,6 +94,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-why-not-grab","zone":"silent-granary","title":"為什麼不搶"},
   {"id":"m5-window-room","zone":"sealed-library","title":"書塔有窗的房間"},
   {"id":"m7-empty-seat","zone":"tower-square","title":"瑪芮划小船回頭接人"},
+  {"id":"m7-open-granary","zone":"tower-square","title":"葛蘭開倉煮粥"},
   {"id":"m7-road-signs-back","zone":"tower-square","title":"康拉把路標插回去"},
   {"id":"q3-afraid-of-dark","zone":"crossroads-inn"},
   {"id":"q3-ahoy-downstream","zone":"millstone"},
