@@ -51,7 +51,7 @@
     {
       "id": "wheel-tracks",
       "kind": "clue",
-      "sprite": "road-end",
+      "sprite": "detail-ruts",
       "name": "雪地上的車輪印",
       "at": [
         5,
