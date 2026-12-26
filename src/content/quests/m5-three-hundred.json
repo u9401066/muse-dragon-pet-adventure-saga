@@ -472,6 +472,36 @@
       "text": "芙莉是最後一個看完的。她用手指摸著「站得很好，不擋光」那一行。「他記得我。」她說，「我一直以為，他沒有看見有人站在那裡。」她把紙摺好，過了一會兒又打開，還給諾拉。",
       "en": "\"He remembers me,\" says Flory. \"I thought he never saw me.\"",
       "listen": "remembers",
+      "next": "e02b"
+    },
+    "e02b": {
+      "type": "line",
+      "speaker": "ansel",
+      "text": "那壺湯，後來是我喝掉的。涼了，上面一層油。我喝完才想到，沒有留給他。",
+      "en": "I drank the soup later. It was cold. I forgot to leave some for him.",
+      "listen": "soup",
+      "next": "e02c"
+    },
+    "e02c": {
+      "type": "narration",
+      "text": "漢娜聽見了，問那是什麼湯。安瑟想了很久，說有薑，有蘿蔔，別的都忘了。漢娜捲起袖子就往廚房走。傍晚，大廳的桌上多了一壺薑絲蘿蔔湯，白煙直冒，旁邊擺著兩個碗。",
+      "en": "Hannah makes the same soup. In the evening, there are two bowls on the table.",
+      "listen": "bowls",
+      "next": "e02d"
+    },
+    "e02d": {
+      "type": "narration",
+      "text": "安瑟端著湯，賽勒斯剛好走進來。兩個人看著那兩個碗，誰也沒有說話。「抄完這一封，」賽勒斯說到一半，自己停住了，拉開椅子坐下來。湯很燙，他們都喝得很慢，喝到碗底都看見了。",
+      "en": "\"After this letter,\" says Cyrus. Then he stops. He sits down and drinks the hot soup.",
+      "listen": "stops",
+      "next": "e02e"
+    },
+    "e02e": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他們喝完了！一滴也沒有剩！我本來在等他們剩的。",
+      "en": "They drank it all! I was waiting for the rest.",
+      "listen": "waiting",
       "next": "e03"
     },
     "e03": {
@@ -628,6 +658,13 @@
       "text": "他抬頭看你，兩隻手把布包圈緊了一點。你忽然想起去年，自己也講過一次「有一個人」的故事，也很怕有人說：那個人就是你。你把那句話吞了回去。",
       "en": "He looks up at you. You close your mouth. You do not say it.",
       "listen": "close",
+      "next": "f02b"
+    },
+    "f02b": {
+      "type": "narration",
+      "text": "水井裡映著天，雲慢慢走過去。他把布包打開一個角，看一眼，又包好。布的邊上磨出了毛，看得出來，他常常這樣做。你數了一下，在你坐下來以前，他已經看了三次。",
+      "en": "He opens the cloth a little and looks inside. He does this again and again.",
+      "listen": "cloth",
       "next": "ch02"
     },
     "ch02": {

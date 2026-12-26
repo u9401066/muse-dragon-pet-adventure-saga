@@ -631,6 +631,21 @@
       "speaker": "dragon",
       "text": "妳每天晚上都有去啊。妳去了一百二十一家。",
       "en": "But you go every night. You go to all of them!",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "墨婆婆笑了，笑得肩膀一直抖，眼睛卻溼溼的。她把小指上的線解下來，繞成一個小圈，套在幼龍的爪子上，說借牠戴一個晚上。灰貓盯著線頭看了半天，伸出手，啪，把它拍到桌子底下去了。",
+      "en": "Granny Ink laughs. She puts the string on Dragon's claw. The cat wants it, too.",
+      "listen": "string",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "flory",
+      "text": "我把紙片的邊都補好了。以後翻多少次，也不會破。",
+      "en": "I fixed the edges. You can turn the pages again and again.",
+      "listen": "edges",
       "next": "w01"
     },
     "w01": {

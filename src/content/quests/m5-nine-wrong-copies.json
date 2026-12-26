@@ -193,6 +193,48 @@
       "text": "天亮的時候，六十一張都收回來了，鋪滿大廳的書桌。諾拉把原本一張一張找出來，你念，她對，賽勒斯在旁邊看。對到中午，錯的那一疊有九張。沒有人喊累，也沒有人去吃派。",
       "en": "By noon, they have checked every copy. Nine of them are wrong.",
       "listen": "noon",
+      "next": "w01"
+    },
+    "w01": {
+      "type": "narration",
+      "text": "諾拉把最後一本原本搬過來，翻到燙傷藥布那一頁，愣住了。那一頁不在。書背上只剩半截鐵鍊，還在晃。頭頂上啪啪兩聲，一張舊紙從屋梁上飛下來，貼在大門上，邊角一直往門縫裡鑽。",
+      "en": "One old page is not in its book. It is flying to the door!",
+      "listen": "page",
+      "next": "w02"
+    },
+    "w02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠說，抄本都可以出去玩，為什麼只有牠要留在家裡？",
+      "en": "It says, \"The copies can go out. Why must I stay home?\"",
+      "listen": "copies",
+      "next": "w03"
+    },
+    "w03": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "不行！你要是走了，以後抄錯了，我們拿什麼來對？",
+      "en": "No! If you go, how can we check the copies?",
+      "listen": "check",
+      "next": "w04"
+    },
+    "w04": {
+      "type": "narration",
+      "text": "那張紙聽不進去，把自己捲成一個尖尖的筒，往幼龍的鼻子上撞。桌上六十一張抄本全被風掀了起來。希爾薇舉起盾，擋在桌子前面：「你念牠的真名，紙我來顧。」",
+      "en": "The page hits Dragon's nose. \"Read its true name!\" says Sylvie. \"I will guard the papers.\"",
+      "listen": "guard",
+      "next": "w05"
+    },
+    "w05": {
+      "type": "battle",
+      "foe": "loose-page",
+      "next": "w06"
+    },
+    "w06": {
+      "type": "narration",
+      "text": "「此頁歸書永不離鏈。」真名念完，書頁慢慢攤平，飄回書裡，自己把鐵鍊扣好。諾拉替牠把捲起來的角撫平，小聲說：「你在這裡，大家抄錯了，才有地方可以回來對。」",
+      "en": "The page goes back to its book. \"People can find the way because you stay here,\" says Nora.",
+      "listen": "stay",
       "next": "p02"
     },
     "p02": {

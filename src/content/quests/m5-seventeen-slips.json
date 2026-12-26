@@ -577,6 +577,21 @@
       "text": "你站在路口喘氣。這麼用力的字，你在別的地方也摸過：山上看門人的簿子，還有康納那十五封信。諾拉追上來，看了看那行字，又看看路。「往東走，」她說，「是河口。」",
       "en": "You know this heavy writing. You have seen it before, up on the mountain.",
       "listen": "mountain",
+      "next": "d05b"
+    },
+    "d05b": {
+      "type": "narration",
+      "text": "幼龍把鼻子貼在靴印上聞，聞了很久。牠說，有炭的味道，有雪的味道，還有貝絲昨天煮的湯。牠抬起頭，有點難過：「他走得很慢，常常停下來。他好像不知道要不要走快一點。」",
+      "en": "Dragon smells the boot prints. \"He walked slowly,\" he says. \"He stopped many times.\"",
+      "listen": "slowly",
+      "next": "d05c"
+    },
+    "d05c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "他問過貝絲，換班的人真的會來嗎。我守過門，我知道會問這句話的人，等了多久。",
+      "en": "He asked, \"Will she really come?\" I was a guard. I know that question.",
+      "listen": "guard",
       "next": "d06"
     },
     "d06": {

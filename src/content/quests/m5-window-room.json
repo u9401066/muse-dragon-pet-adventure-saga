@@ -667,6 +667,13 @@
       "text": "大家都到門口來了。貝絲、奧提斯、芙莉、柏恩，連墨婆婆也出來了，貓抱在手上，肚子上還有半個墨圈。賽勒斯站在最後面。你走到林子口再回頭，他還站在那裡，手舉到一半，好像忘了要揮。",
       "en": "Everyone comes to the door. Cyrus stands at the back with his hand up.",
       "listen": "hand",
+      "next": "e05b"
+    },
+    "e05b": {
+      "type": "narration",
+      "text": "漢娜塞給你一包派，用厚毛巾包了三層，說走到第二天還會是溫的。柯琳的兒子跟在她後面，嘴裡唱著一首歌，第三行唱了兩遍，唱完自己笑出來，因為他是故意的。",
+      "en": "Hannah gives you some pies. They are still warm under the thick cloth.",
+      "listen": "warm",
       "next": "e06"
     },
     "e06": {

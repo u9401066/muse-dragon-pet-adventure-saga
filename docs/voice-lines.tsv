@@ -2393,6 +2393,11 @@ m5-nine-wrong-copies/b01.mp3	cyrus	The door was open for ten days. How many copi
 m5-nine-wrong-copies/b02.mp3	apprentice	Sixty-one.
 m5-nine-wrong-copies/b03.mp3	narrator	Cyrus takes a lamp and goes out. You take one, too, and follow him.
 m5-nine-wrong-copies/b04.mp3	narrator	By noon, they have checked every copy. Nine of them are wrong.
+m5-nine-wrong-copies/w01.mp3	narrator	One old page is not in its book. It is flying to the door!
+m5-nine-wrong-copies/w02.mp3	dragon	It says, "The copies can go out. Why must I stay home?"
+m5-nine-wrong-copies/w03.mp3	apprentice	No! If you go, how can we check the copies?
+m5-nine-wrong-copies/w04.mp3	narrator	The page hits Dragon's nose. "Read its true name!" says Sylvie. "I will guard the papers."
+m5-nine-wrong-copies/w06.mp3	narrator	The page goes back to its book. "People can find the way because you stay here," says Nora.
 m5-nine-wrong-copies/b05.mp3	narrator	Everyone thinks Cyrus will shout. He does not. He looks at the nine papers.
 m5-nine-wrong-copies/b06.mp3	cyrus	This time it was vinegar. In 398, it was three bowls.
 m5-nine-wrong-copies/b07.mp3	narrator	He closes the big doors. You wanted to stop him, but now you can't.
@@ -2579,6 +2584,8 @@ m5-seventeen-slips/d02.mp3	narrator	There is a new line on the last paper. "Some
 m5-seventeen-slips/d03.mp3	dragon	He wrote it! He said he was only passing by!
 m5-seventeen-slips/d04.mp3	narrator	You run to the road, but nobody is there. You only see his boot prints.
 m5-seventeen-slips/d05.mp3	narrator	You know this heavy writing. You have seen it before, up on the mountain.
+m5-seventeen-slips/d05b.mp3	narrator	Dragon smells the boot prints. "He walked slowly," he says. "He stopped many times."
+m5-seventeen-slips/d05c.mp3	sylvie	He asked, "Will she really come?" I was a guard. I know that question.
 m5-seventeen-slips/d06.mp3	apprentice	We can't put these back in the box. What should we do?
 m5-seventeen-slips/e01.mp3	narrator	Nora writes letter number eighteen. Everyone signs it. The goose does, too.
 m5-seventeen-slips/e02.mp3	narrator	Duen adds one line for the marshal. "Do you remember your own words?"
@@ -2787,6 +2794,10 @@ m5-three-hundred/d10a.mp3	narrator	He holds a small bundle on his knees. The old
 m5-three-hundred/d10b.mp3	narrator	He asks for the old letter. He holds it on his knees.
 m5-three-hundred/e01.mp3	narrator	"I was there too," says Ansel. "I wrote down what I remember."
 m5-three-hundred/e02.mp3	narrator	"He remembers me," says Flory. "I thought he never saw me."
+m5-three-hundred/e02b.mp3	ansel	I drank the soup later. It was cold. I forgot to leave some for him.
+m5-three-hundred/e02c.mp3	narrator	Hannah makes the same soup. In the evening, there are two bowls on the table.
+m5-three-hundred/e02d.mp3	narrator	"After this letter," says Cyrus. Then he stops. He sits down and drinks the hot soup.
+m5-three-hundred/e02e.mp3	dragon	They drank it all! I was waiting for the rest.
 m5-three-hundred/e03.mp3	apprentice	Why did the army's orders go to our tower first?
 m5-three-hundred/e04.mp3	narrator	There is one more page at the back. Read it to us.
 m5-three-hundred/e04b.mp3	narrator	Two hundred men stood at the wrong door all night. Dragon laughs. Then he stops.
@@ -2794,6 +2805,7 @@ m5-three-hundred/e05.mp3	dragon	What if that letter went to the army first?
 m5-three-hundred/e06.mp3	narrator	Nora writes only one line. The rest is only what she thinks.
 m5-three-hundred/f01.mp3	narrator	You want to say it. That man in the story is you.
 m5-three-hundred/f02.mp3	narrator	He looks up at you. You close your mouth. You do not say it.
+m5-three-hundred/f02b.mp3	narrator	He opens the cloth a little and looks inside. He does this again and again.
 m5-three-hundred/g01.mp3	narrator	"No," says Cyrus. "He sits by a candle every spring. He cannot sleep."
 m5-three-hundred/g02.mp3	narrator	"But last night he slept in the wagon," he says. That is good news.
 m5-three-hundred/h01.mp3	narrator	The pie is hot. "Number twelve," says Cyrus. You do not understand.
@@ -2921,6 +2933,7 @@ m5-window-room/e02.mp3	narrator	Nora made a new copy of the letter. You both cou
 m5-window-room/e03.mp3	narrator	She gives you copies of your three letters. "I will keep the real ones," she says.
 m5-window-room/e04.mp3	apprentice	Goodbye! Next time, I will come and find you!
 m5-window-room/e05.mp3	narrator	Everyone comes to the door. Cyrus stands at the back with his hand up.
+m5-window-room/e05b.mp3	narrator	Hannah gives you some pies. They are still warm under the thick cloth.
 m5-window-room/e06.mp3	dragon	He is waiting for us to wave first.
 m5-window-room/e07.mp3	narrator	You wave with all your might. Then his hand moves, too, very slowly.
 q3-always-east/a01.mp3	narrator	The old man sits by the east window. First, he turns his chair a little. Then he eats his soup.
@@ -5012,6 +5025,8 @@ q5-endless-list/c02.mp3	narrator	Otis leaves the space on every page. Flory writ
 q5-endless-list/c03.mp3	narrator	Nora writes three guesses in pencil. Granny Ink shakes her head at each one.
 q5-endless-list/c04.mp3	elder	I have not knocked on their doors for years. Do they think I forgot them?
 q5-endless-list/c05.mp3	dragon	But you go every night. You go to all of them!
+q5-endless-list/c06.mp3	narrator	Granny Ink laughs. She puts the string on Dragon's claw. The cat wants it, too.
+q5-endless-list/c07.mp3	flory	I fixed the edges. You can turn the pages again and again.
 q5-endless-list/w01.mp3	narrator	It is dark. Sylvie is out for a walk. Her small book is open on the stone.
 q5-endless-list/w02.mp3	narrator	It says, "I walked around the library. There are no willow trees near here."
 q5-endless-list/w03.mp3	narrator	You wait for her, but you do not ask. "Still awake?" she says.
