@@ -4581,6 +4581,15 @@
 - 地圖：正面立牌一張（先借用 `woman`）
 - 外觀：`a lively medieval village woman of thirty-four, small round freckled face, thick chestnut braid with a stubborn cowlick, mustard yellow short jacket, dark green skirt with two mismatched knee patches, resoled old boots, holding a bundle of paper slips on a red string`
 
+### 歐珀 `opal`
+〈兩個人說得一樣〉起。晚梨村賣梨的老奶奶，第一個從門裡走出來。孫子諾爾（賽勒斯記的「賣梨的，第二個孩子」）418 年由羅德帶出來。停在六十二歲，女，1.54 公尺。
+- 臉與髮：圓臉，臉頰紅紅的，眼角都是笑紋，灰白頭髮包在梨花圖案的頭巾裡
+- 衣著：苔綠長裙，米色圍裙，圍裙口袋插一把小刀
+- 隨身物：左手拿小刀，右手一顆削到一半的梨，皮垂成一長條
+- 姿態與脾氣：手一直有事做；每個人都多給一顆，再叫他不要告訴別人
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a cheerful medieval pear seller, old woman of sixty-two, round rosy face, grey-white hair under a pear-blossom patterned headscarf, moss green long dress, cream apron, holding a small knife in her LEFT hand and a half-peeled pear with one long unbroken curl of peel in her right hand`
+
 ### 雅各 `jacob`
 〈兩個人說得一樣〉起。晚梨村的老先生，賽勒斯那一夜叫出來的三十九個人之一。七十二歲，男，1.66 公尺。
 - 臉與髮：乾瘦的臉，大耳朵，白色長眉毛，頭上戴扁帽
@@ -4615,3 +4624,12 @@
 - 立繪：neutral（目前借用 `elder`）
 - 地圖：不在地圖上
 - 外觀：`a small thin medieval bell keeper man of seventy, sun-browned wrinkled face, very large ears, short white hair, faded orange-brown padded vest, patched wool trousers, a polishing cloth on his belt, hugging a big bronze bell in both arms, gentle teasing smile`
+
+### 朵絲 `doss`
+〈東邊起風了〉提到，〈康拉把路標插回去〉起。梨坡關外村子裡的獨居老奶奶，八十八歲，女，1.48 公尺。羅德每年巡路都替她提水，兩個人每次都像剛認識。
+- 臉與髮：小小的圓臉，皺紋很深，下巴有一顆痣，白髮編成兩條細辮子盤在頭上
+- 衣著：酒紅色厚披肩，灰羊毛長裙，手織的毛線襪，木底鞋
+- 隨身物：一根頂端磨得發亮的拐杖，點三下才走一步
+- 姿態與脾氣：不慌不忙，跟誰說話都像跟自己家的孩子說話
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a tiny medieval village woman of eighty-eight, small round deeply wrinkled face, a mole on her chin, thin white braids pinned over her head, thick wine-red shawl, grey wool skirt, hand-knitted socks, wooden shoes, leaning on a walking stick with a polished top, patient amused smile`

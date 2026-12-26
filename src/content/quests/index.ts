@@ -64,6 +64,7 @@ import m5ThreeSpoons from './m5-three-spoons.json';
 import m5UnlitHill from './m5-unlit-hill.json';
 import m5WhyNotGrab from './m5-why-not-grab.json';
 import m5WindowRoom from './m5-window-room.json';
+import m7RoadSignsBack from './m7-road-signs-back.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
@@ -319,6 +320,7 @@ export const files: readonly unknown[] = [
   m5UnlitHill,
   m5WhyNotGrab,
   m5WindowRoom,
+  m7RoadSignsBack,
   q3AfraidOfDark,
   q3AhoyDownstream,
   q3AlwaysEast,
