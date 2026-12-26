@@ -937,6 +937,20 @@
 | `map/prop-bell.webp` | C3 長明城・早課鐘架 | 256×368 WebP，透明背景 | 34346 | `1be872dcf4ed1f4c391b3d64e9dac26956b0f705706fea22ef55e534d216eecf` | ImageGen，依小地圖既有建築繪製，紅瓦木架、青銅鐘與麻繩，正面無影 |
 | `map/bldg-school.webp` | C3 長明城・學徒庭 | 576×640 WebP，透明背景 | 99816 | `d42afc0c49d7f8d1e459698a8219e3b7d0e5750250755094222c972e39e46fee` | ImageGen，依小地圖既有建築繪製，尖拱窗、門上無字木書牌，正面無影 |
 | `scenes/ch-g0-last-line--t00.webp` | 序章〈最後一行〉章回頁 | 1080×720 WebP，不透明 | 207308 | `12ce3dbe9b470f19b5561a05eb098c519201ecf3092c33c3567ac282e8ea71b6` | ImageGen、ImageMagick，長明城清晨的燭匠吹熄街燈，孩子抱書跑過石板路，水彩墨線淡入羊皮紙 |
+| `map/npc-lulu-back.webp` | 露露背面立牌 | 512×768 WebP，透明背景 | 4802 | `22efeeb0a5a92172aeee83589001c46fc681b334e7feaef7d0ab4f05d1da6eac` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-lulu-side.webp` | 露露右側面立牌 | 512×768 WebP，透明背景 | 4452 | `27e8a0e9ab4a12c155f3930328ae08a9f93bd075acf613d223f4767d913c38de` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-lulu.webp` | 露露正面立牌 | 512×768 WebP，透明背景 | 5320 | `bb55f9ff14dfab2517c63ec2b9105b9976aa84ccb1b42ccba14095a3324c0816` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-mona-back.webp` | 莫娜背面立牌 | 512×768 WebP，透明背景 | 8198 | `bdad1de217cc75ac378f8a067948d07b9b792874de33d6c7049165020de2bd6b` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-mona-side.webp` | 莫娜右側面立牌 | 512×768 WebP，透明背景 | 7500 | `afa96aabea8d1475c52629c3e0c362234ab1765b98fdca0d499404e986163393` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-mona.webp` | 莫娜正面立牌 | 512×768 WebP，透明背景 | 9138 | `c890e340378c1e6f3163dbdae08d4c666e7ab61d24324948c8a126af077576d7` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-william-back.webp` | 威廉背面立牌 | 512×768 WebP，透明背景 | 9668 | `e5230aacb9e9caef057b535b15ccaa39def66106659805d573fea0ace8af8f52` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-william-light.webp` | 威廉舉桿點燈立牌 | 512×768 WebP，透明背景 | 10360 | `9cd07041e908bd2bd267c697a5bddee203616b053772d27843453142a4bef091` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-william-side.webp` | 威廉右側面立牌 | 512×768 WebP，透明背景 | 8308 | `13b021e613acb51128df30552db372c156ba9270135f695c6631cc43980d613f` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
+| `map/npc-william.webp` | 威廉正面立牌 | 512×768 WebP，透明背景 | 9932 | `ca6eb59be22067badea48edecb484a360762ffe6b4b803ae8f52eb17bcb1d70d` | ImageGen 原創，ImageMagick 製版。每公尺 128 像素，腳底對齊 0.94 |
+| `portraits/lulu-neutral.webp` | 露露對話立繪（平常） | 782×1024 WebP，透明背景 | 142348 | `5c5574ec78bfa0043ed5f90b44859f4cd5b92aba5dbe1a45a5db789174963892` | ImageGen 原創，ImageMagick 製版。燭匠一家半身像，左上暖光 |
+| `portraits/mona-neutral.webp` | 莫娜對話立繪（平常） | 872×1024 WebP，透明背景 | 153242 | `9c95a6e112903d25108a01afa17ec38ab1a5c9f85ee1c6cd873b223c441f7952` | ImageGen 原創，ImageMagick 製版。燭匠一家半身像，左上暖光 |
+| `portraits/william-neutral.webp` | 威廉對話立繪（平常） | 885×1024 WebP，透明背景 | 173898 | `f6706befce95a1c04b9131617571be6dc1adfb3a6964d88f93c994ad9413eeff` | ImageGen 原創，ImageMagick 製版。燭匠一家半身像，左上暖光 |
+| `scenes/ch-g0-last-line--t01.webp` | 序章〈希爾薇會做的事〉章回頁 | 1080×720 WebP，不透明 | 184120 | `8674d098bbd823eadb75dac22dfd6e0a9cbd1d3bbd6a8909f1f71996e048d50f` | ImageGen 原創，ImageMagick 製版。燭匠家的廚房裡，希爾薇坐在小凳子上切洋蔥，爐邊掛著竹篩和山胡椒 |
 | `scenes/ch-g0-last-line--a08.webp` | 序章〈最後一行〉轉折 | 1080×720 WebP，不透明 | 210424 | `8a10ab6c4a6c92c4cbb5c986c47311a817600773d237cf70b9271dd82b8de5e9` | ImageGen、ImageMagick，孩子按著空白書頁，最後一行墨跡亮起，水彩墨線淡入羊皮紙 |
 | `scenes/ch-g0-last-line--b03.webp` | 序章〈最後一行〉轉折 | 1080×720 WebP，不透明 | 197810 | `497f6d9c259459ba3f014a594b4cf981e65ab46945c8d4212dc39b7390007be1` | ImageGen、ImageMagick，幼龍頭頂蛋殼，從希爾薇的緋紅披風下探出頭，水彩墨線淡入羊皮紙 |
 | `scenes/ch-g3-millstone-wall--t01.webp` | 三上〈牆上的數字〉章回頁 | 1080×720 WebP，不透明 | 202474 | `9eae21320462debad23d94257d460728ac1a8e2ee8616e3d4877a9052263e3f3` | ImageGen、ImageMagick，橋頭空白石碑亮起微光，幼龍嘴邊掛著蘋果皮，水彩墨線淡入羊皮紙 |
