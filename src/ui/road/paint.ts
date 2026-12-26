@@ -8,6 +8,7 @@ import { branches, roadY, WIDTH } from '../../../assets/maps/expedition/route.ts
 import { lens, objectScale, stops } from '../../../assets/maps/expedition/scale.ts';
 import { drawTerrain } from '../../../assets/maps/expedition/terrain.ts';
 import { kingdom } from '../content.ts';
+import { attire } from '../world/link.ts';
 import { landmark, landmarkOf, type Art } from './art.ts';
 import { atEnd, SHOULDER, stationAt, type Facing, type Trek } from './walk.ts';
 
@@ -108,7 +109,7 @@ export function paintRoad(g: Paint, t: Trek, art: Art, view: { width: number; he
     g.save(); g.translate(u, v - glide - abs(step) * (pet ? 4 : 2)); g.scale(look.flip && level ? -1 : 1, 1); g.rotate(step * (pet ? 0.045 : 0.032));
     g.drawImage(img, (-img.width * scale) / 2, -img.height * scale * base, img.width * scale, img.height * scale); g.restore();
   };
-  const rest = () => { walker(suit, near + 35 + 20 * extra, 25); walker(look.pet, near, -24); };
+  const rest = () => { if (!attire.away) walker(suit, near + 35 + 20 * extra, 25); walker(look.pet, near, -24); };
   if (look.face === '-back') { walker('player', 0, 0); rest(); } else { rest(); walker('player', 0, 0); }
   g.restore();
 }

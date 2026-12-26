@@ -60,6 +60,16 @@ export function lowest([n, d]: Frac): string {
   return b === 1 ? `${a}` : whole === 0 ? `${a}/${b}` : `${whole}又${a % b}/${b}`;
 }
 
+/** 帶分數，不約分：四年級還沒學約分 */
+export const mixed = ([n, d]: Frac): string => { const whole = Math.floor(n / d), rest = n % d; return rest === 0 ? `${whole}` : whole === 0 ? `${n}/${d}` : `${whole}又${rest}/${d}`; };
+/** 國一的寫法：負號寫在最前面，約到最簡，不化帶分數 */
+export function signed(v: number | Frac): string {
+  const [n, d] = typeof v === 'number' ? [tidy(v), 1] : v, g = Number.isInteger(n) ? gcd(Math.abs(n), Math.abs(d)) || 1 : 1, a = Math.abs(n) / g, b = Math.abs(d) / g;
+  return `${n !== 0 && n < 0 !== d < 0 ? '−' : ''}${b === 1 ? a : `${a}/${b}`}`;
+}
+/** 算式中間的負數要加括號 */
+export const par = (v: number | Frac): string => { const t = signed(v); return t.startsWith('−') ? `(${t})` : t; };
+
 const isFrac = (v: Value): v is Frac => typeof v === 'object';
 const size = (v: Value): number | null => (typeof v === 'number' ? v : isFrac(v) ? v[0] / v[1] : null);
 
@@ -67,27 +77,28 @@ const size = (v: Value): number | null => (typeof v === 'number' ? v : isFrac(v)
 export function arrange(d: Draft, grade: number, r: Rng): { choices: string[]; answer: number } | null {
   const show = (v: Value): string => {
     if (typeof v === 'string') return v;
-    // 三年級還沒學約分與帶分數，照算出來的樣子寫
-    const text = isFrac(v) ? (grade <= 3 ? (v[0] === v[1] ? '1' : raw(v)) : lowest(v)) : d.f ? d.f(tidy(v)) : `${tidy(v)}`;
+    // 三年級還沒學約分與帶分數，照算出來的樣子寫；四年級不約分
+    const text = isFrac(v) ? (grade <= 3 ? (v[0] === v[1] ? '1' : raw(v)) : grade === 4 ? mixed(v) : grade >= 7 ? signed(v) : lowest(v)) : d.f ? d.f(tidy(v)) : grade >= 7 ? signed(v) : `${tidy(v)}`;
     return d.u ? `${text} ${d.u}` : text;
   };
-  const right = size(d.a);
-  if (right !== null && !(right > 0)) return null;
+  // 負數和 0 國一才當答案；有單位的量（人數、公分）答案是正的，選項就不放負數
+  const right = size(d.a), minus = grade >= 7 && !(d.u && right !== null && right > 0);
+  if (right !== null && !minus && !(right > 0)) return null;
   const whole = typeof d.a === 'number' && Number.isInteger(tidy(d.a)), taken = [right], choices = [show(d.a)];
   for (const v of d.w) {
     if (choices.length === 4) break;
     const x = size(v), text = show(v);
     if (choices.includes(text)) continue;
     if (x !== null) {
-      if (!Number.isFinite(x) || x <= 0 || right === null || x > right * 100 || x < right / 100) continue;
+      if (!Number.isFinite(x) || right === null || (!minus && x <= 0) || (right !== 0 && x !== 0 && (Math.abs(x) > Math.abs(right) * 100 || Math.abs(x) < Math.abs(right) / 100))) continue;
       if (typeof v === 'number' && (whole ? !Number.isInteger(tidy(v)) : Math.abs(v * 1000 - Math.round(v * 1000)) > 1e-6)) continue;
       if (taken.some((t) => t !== null && Math.abs(t - x) < 1e-9)) continue;
     }
     taken.push(x); choices.push(text);
   }
   if (choices.length < 4) return null;
-  const mixed = r.mix(choices);
-  return { choices: mixed, answer: mixed.indexOf(choices[0]!) };
+  const order = r.mix(choices);
+  return { choices: order, answer: order.indexOf(choices[0]!) };
 }
 
 // ── 常見錯誤 ─────────────────────────────

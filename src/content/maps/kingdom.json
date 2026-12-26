@@ -190,6 +190,7 @@
       "id": "lantern-street",
       "name": "燭匠街",
       "at": [500, 925]
-    }
+    },
+    { "id": "north-store", "name": "北倉鎮", "at": [587, 337] }
   ]
 }

@@ -5,7 +5,7 @@
   "term": "second",
   "story": "ch-g4-clean-paper",
   "closed": "溪水結冰，紙坊還沒有開門。等春天雪化了，載紙的車才走得進來。",
-  "after": "ch-g4-flour-bin",
+  "after": "m4-wax-seal",
   "epigraph": "把舊紙變成新紙的地方",
   "rows": [
     "TTTTTTTTTTTTTTT==TTTTTTT~~TTTTTT",
@@ -63,7 +63,7 @@
     {"id": "paper-boy", "kind": "npc", "sprite": "boy", "name": "小學徒", "at": [13, 13], "path": [[13, 16], [11, 16]], "talk": ["我是最小的學徒。我的工作是把紙從這一邊搬到那一邊，再搬回來。", "師傅說，刮得越白，字越好寫。你看我的手，也變白了。"], "later": ["木箱子現在會吐收條了。我拿自己的襪子試，它也開了一張：「襪子一隻。」"]},
     {"id": "carter", "kind": "npc", "sprite": "shepherd", "name": "趕驢的人", "at": [17, 23], "talk": ["我從各地載舊紙來，再載新紙回去。去的時候重，回去的時候輕，驢子比較喜歡回去。"], "later": ["驢子今天踩到一張紙，自己停下來等我撿。牠比我還愛惜紙。"]},
     {"id": "finn", "kind": "npc", "sprite": "finn", "name": "芬恩", "at": [10, 14], "shop": "finn", "talk": ["“Paper is very expensive!” 紙好貴！一張羊皮紙，就是一隻羊。我以後寫字都要寫小一點。", "我本來想在這裡賣魚，師傅說會把味道弄到紙上。可是，這裡本來就很臭呀！"], "later": ["“Clean, clean, clean!” 這裡什麼都要乾乾淨淨，連我的鹽都被擦過一次。"]},
-    {"id": "paper-box", "kind": "clue", "sprite": "mimic", "name": "收舊紙的木箱", "at": [14, 8], "when": "before", "talk": ["箱子上寫著「舊紙請投這裡」。你走過去，蓋子好像自己開了一點點。"], "later": ["箱子的嘴巴裡吐出一張收條：「舊紙三張，收到了，謝謝。」"]},
+    {"id": "paper-box", "kind": "clue", "sprite": "crate", "name": "收舊紙的木箱", "at": [14, 8], "when": "before", "talk": ["箱子上寫著「舊紙請投這裡」。你走過去，蓋子好像自己開了一點點。"], "later": ["箱子的嘴巴裡吐出一張收條：「舊紙三張，收到了，謝謝。」"]},
     {"id": "paper-box-tame", "kind": "clue", "sprite": "chest", "name": "會開收條的木箱", "at": [14, 8], "when": "after", "talk": ["你還沒放東西，它就先吐了一張收條：「小龍一隻，沒有收到。」小龍很失望。"]},
     {"id": "drying-shed", "kind": "clue", "sprite": "fishrack", "name": "晾皮棚", "at": [18, 14], "size": [2, 1], "talk": ["一張一張的皮繃在木框上，薄得可以透光。風一吹，啪、啪，好像有人在翻書。"]},
     {"id": "drying-frame", "kind": "clue", "sprite": "fishrack", "name": "晾紙的架子", "at": [10, 11], "size": [2, 1], "talk": ["刮好的紙夾在這裡。每一張都雪白雪白的，看不出來以前寫過什麼。"]},
@@ -94,7 +94,7 @@
     {"id": "cellar-room", "name": "地窖", "rows": ["WWWWWWWWWWWW", "WWWWWWWWWWWW", "W__________W", "W__________W", "W__________W", "W__________W", "W__________W", "W__________W", "W__________W", "WWWWWWDWWWWW"], "spawn": [6, 8], "door": [6, 9], "objects": [
       {"id": "old-penman", "kind": "npc", "sprite": "elder", "name": "練字的老先生", "at": [6, 4], "talk": ["（老先生坐在燈旁邊，一筆一筆寫字。他寫得很專心，沒有抬頭。）", "樓梯有一階比較矮，走的時候小心一點。"], "later": ["（紙上只寫了一個字。他看了看，搖搖頭，拿起小刀輕輕刮掉。）", "燈油不多了，不要緊，我眼睛閉著也會寫。"]},
       {"id": "cellar-desk", "kind": "clue", "sprite": "desk", "name": "地窖的寫字桌", "at": [5, 3], "talk": ["紙、筆、墨水、小刀，全部排得整整齊齊。桌子的一角磨得很亮，是手常常放的地方。"]},
-      {"id": "old-case", "kind": "clue", "sprite": "crate", "name": "床底下的舊箱子", "at": [9, 4], "talk": ["一只很舊的木箱，背帶磨得好薄。這是老先生的東西，你沒有打開。"]},
+      {"id": "old-case", "kind": "clue", "sprite": "crate", "name": "床底下的舊箱子", "at": [9, 4], "talk": ["一個很舊的木箱，背帶磨得好薄。這是老先生的東西，你沒有打開。"]},
       {"id": "cellar-bed", "kind": "clue", "sprite": "bed", "name": "窄窄的床", "at": [10, 2], "size": [1, 2], "talk": ["被子摺得很平，枕頭旁邊放著一本字帖。"]},
       {"id": "cellar-shelf", "kind": "clue", "sprite": "shelf", "name": "放好紙的架子", "at": [2, 2], "size": [2, 1], "talk": ["最貴的紙都放在這裡，一張一張中間夾著乾草，才不會黏在一起。"]},
       {"id": "cellar-candles", "kind": "clue", "sprite": "candles", "name": "一排蠟燭", "at": [7, 2], "talk": ["蠟燭燒得一樣長，一天換一枝。你數了一下，已經換過十幾枝了。"]}

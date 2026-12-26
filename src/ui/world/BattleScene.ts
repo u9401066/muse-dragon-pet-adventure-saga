@@ -19,7 +19,7 @@ import { chainLight } from '../../../assets/battle/trials/light.ts';
 import { stream } from '../../../assets/battle/stream.ts';
 import { finish, reflects } from '../../../assets/battle/worn/surface.ts';
 
-export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; look?: string; /** 龍息旺度 0–5 */ vigor: number }
+export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; look?: string; /** 龍息旺度 0–5 */ vigor: number; /** 希爾薇不在，她的動作都由龍做 */ solo?: boolean }
 
 type Hero = keyof typeof HEIGHT;
 interface Actor { img: Phaser.GameObjects.Image; x: number; y: number; scale: number; tall: number; art: string }
@@ -76,16 +76,16 @@ export class BattleScene extends Phaser.Scene {
     const y = floor - lift * this.m, scale = size.unit * this.m;
     img.setOrigin(.5, size.origin).setScale(scale).setPosition(x, y);
     this.foe = { img, x, y, scale, tall: height * this.m, art };
-    this.sylvie = this.hero('sylvie', Math.max(W * .18, this.m * .90), floor);
     const frame = dragonFrame(data.stage, W, H, this.m, x - size.widest * this.m);
     this.dragonDash = frame.dash;
     this.dragon = this.hero(dragonActor(data.stage), frame.x, frame.y, frame.tall);
+    this.sylvie = data.solo ? this.dragon : this.hero('sylvie', Math.max(W * .18, this.m * .90), floor);
     // 翅膀展開不會加寬腳印，懸浮的對手投影較淡。
     const footprint = Math.min(height * .44, size.radius * .8);
-    for (const [a, r] of [[this.sylvie, HEIGHT.sylvie * .24], [this.dragon, this.dragon.tall * (data.stage === 'egg' ? .29 : .40) / this.m], [this.foe, footprint]] as const)
+    for (const [a, r] of [...(data.solo ? [] : [[this.sylvie, HEIGHT.sylvie * .24] as const]), [this.dragon, this.dragon.tall * (data.stage === 'egg' ? .29 : .40) / this.m], [this.foe, footprint]] as const)
       this.shadows.set(a, this.add.ellipse(a.x, a === this.foe ? floor : a.y, r * 2 * this.m, r * 0.36 * this.m, 0x2a1a0c, a === this.foe && lift ? .16 : .3).setDepth(1));
     this.foe.img.setDepth(2); this.sylvie.img.setDepth(3); this.dragon.img.setDepth(small ? 4 : 1.8);
-    for (const [a, ms] of [[this.sylvie, 1500], [this.dragon, dragonProfile(data.stage).inhale], [this.foe, 1700]] as const) this.breathe(a, ms);
+    for (const [a, ms] of [...(data.solo ? [] : [[this.sylvie, 1500] as const]), [this.dragon, dragonProfile(data.stage).inhale], [this.foe, 1700]] as const) this.breathe(a, ms);
     if (data.foe.lift && !data.still) this.tweens.add({ targets: this.foe.img, y: this.foe.y - 9, duration: 1300, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
   }
 
@@ -128,6 +128,7 @@ export class BattleScene extends Phaser.Scene {
 
   /** 五張都到齊才一起換。每次 equip 會新建穿戴表，過期的載入不得換回舊裝。 */
   private async changeSuit(suit: string, request: Map<string, Worn>): Promise<void> {
+    if (this.d.solo) return;
     const a = this.sylvie;
     let art = 'actor-' + suit;
     if (art === a.art) return;
@@ -155,6 +156,7 @@ export class BattleScene extends Phaser.Scene {
       const item = this.wearing.get(id);
       if (!item) continue;
       const slot = item.slot;
+      if (this.d.solo && !DRAGON_SLOTS.includes(slot)) { layer.setVisible(false); continue; }
       const actor = DRAGON_SLOTS.includes(slot) ? this.dragon : this.sylvie;
       const img = actor.img, mount = mountOf(img.texture.key, item);
       if (!mount) { layer.setVisible(false); continue; }

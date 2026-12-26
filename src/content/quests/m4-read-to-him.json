@@ -1,0 +1,621 @@
+{
+  "questId": "m4-read-to-him",
+  "title": "老先生問空白寫什麼",
+  "curriculum": [
+    "國 Ab-II-3",
+    "國 Bb-II-4"
+  ],
+  "grade": 4,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "練字的老先生",
+  "note": "老先生說他眼睛不好，請你幫他看一張很舊的紙。有幾個字快要不見了，可是你看得見。",
+  "needs": [
+    "done:m4-half-rubbing"
+  ],
+  "cast": {
+    "apprentice": "諾拉",
+    "paper-boy": "小學徒",
+    "old-penman": "練字的老先生"
+  },
+  "beats": [
+    {
+      "object": "old-penman",
+      "at": "a01",
+      "until": "b01",
+      "objective": "老先生說他眼睛不好，請你幫他看一張舊紙"
+    },
+    {
+      "object": "parcel-desk",
+      "at": "b01",
+      "until": "c01",
+      "objective": "你高興得睡不著。寫信回家，告訴爸爸媽媽"
+    },
+    {
+      "object": "old-penman",
+      "at": "c01",
+      "objective": "第六天晚上，老先生在收筆。你想起諾拉那半句話"
+    }
+  ],
+  "changes": [
+    {
+      "object": "parcel-desk",
+      "talk": [
+        "桌上有兩個揉成一團的紙球。你把它們攤平，看了一眼，又揉回去了。"
+      ]
+    },
+    {
+      "object": "cellar-window",
+      "talk": [
+        "小窗今天很早就暗了。你趴下去看，裡面黑黑的，聽得見有人在走來走去，好像在找東西，又好像在收東西。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "桌上比平常乾淨。沒有那一疊「不」，也沒有小刀，只有燈，和燈底下那一張發黃的紙。紙的四個角用小石子壓著，壓得很小心。",
+      "en": "There is one old yellow paper under the lamp.",
+      "listen": "yellow",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你坐上那張有點高的椅子。你這幾個星期長高了，腳尖已經碰得到地板。",
+      "en": "You sit down. Now your feet touch the floor.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "這張紙，我收了很多年。有幾個字，我看不見了。",
+      "en": "I kept this for many years. I cannot see some words.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "他把燈往你這邊推。你湊過去，看見最上面一行寫著：「那年冬天，路上的事。」你的背一下子挺直了。每個大人都不肯說的那年冬天，現在就放在你的面前。",
+      "en": "The first line says, \"That winter, on the road.\"",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "底下還有五行，字寫得很趕，有的筆畫飛出去了。每一行都有一個地方是白的，別人看，是一個洞。你看，是一個淡淡的字，躺在紙的底下，等人把它念出來。",
+      "en": "Five words are very light. But you can see them.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "老先生伸出那根歪了一節的手指，指著第三行的空白。",
+      "en": "He points to a white space.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "這裡寫什麼？你念給我聽。",
+      "en": "What is here? Read it to me.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "「糧車」後面有一格，再後面是「到」。你瞇起眼睛，那個字慢慢浮上來。橫，撇，豎，點。",
+      "en": "You look closely. The word comes up slowly.",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "糧車□到。那一格淡淡的字，有四筆：橫，撇，豎，點。是哪一個字？",
+      "options": [
+        {
+          "text": "才",
+          "next": "a09"
+        },
+        {
+          "text": "不",
+          "next": "a11"
+        },
+        {
+          "text": "早",
+          "next": "a10"
+        }
+      ]
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你差一點說「才」。再看一次，「才」沒有那一點。這個字的右邊，有一點，離開一點點，站得好好的。你在這張桌子上寫過它幾百次。",
+      "en": "It looks like another word. But then you see the dot.",
+      "next": "a12"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你差一點說「早」。你好希望是「早」。可是「早」有六筆，這個字只有四筆，最後一點，離開一點點，站得好好的。你在這張桌子上寫過它幾百次。",
+      "en": "You hope it is a good word. But it has only four lines.",
+      "next": "a12"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你一眼就認出來了。你在這張桌子上寫過它幾百次，閉著眼睛也不會認錯。",
+      "en": "You know it right away. You wrote it many times here.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "「不，」你念，「糧車不到。」",
+      "en": "\"Not,\" you read. \"The food did not come.\"",
+      "listen": "food",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "老先生把筆放下來。他沒有放在筆架上，就放在桌面，墨沾到了桌子，他也沒有去擦。這張桌子上從來沒有沾過一滴墨。",
+      "en": "He puts down his pen. Ink runs on the desk.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "你確定嗎？",
+      "en": "Are you sure?",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "你說，確定。那一點還在。你用手指在紙的上面，不敢碰到，照著它畫了一次給他看。",
+      "en": "You say, \"Yes. The dot is here.\"",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "燈花爆了一下。小龍在樓梯口動了動。老先生看著那個你看得見、他看不見的地方，看了很久很久。",
+      "en": "He looks at the white space for a long time.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "……原來是有的。",
+      "en": "... So it was there.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "他把桌上的筆拿起來，又放下，拿起來，又放下。你從來沒有看過他不知道手要放在哪裡。",
+      "en": "He takes his pen. He puts it down again.",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "你不知道他在說什麼。他的聲音很輕，好像不是說給你聽的。過了一會兒，他才想起來你還坐在旁邊。",
+      "en": "You do not understand. He speaks very softly.",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "narration",
+      "text": "你問他，寫這張紙的人是誰？為什麼字都飛起來了？",
+      "en": "You ask, \"Who wrote this? Why are the words so wild?\"",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "一個在路上走的人。雪很大，他手凍僵了，還是把每一件事都記下來。……他沒有寫錯。",
+      "en": "A man on the road. It was very cold. He made no mistakes.",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "narration",
+      "text": "他說最後那句話的時候，看的是自己的手，虎口上那一塊洗不掉的墨。你想，他一定很佩服那個人。",
+      "en": "He looks at the ink on his own hand.",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "你是從什麼時候看得見的？",
+      "en": "When did you start to see such words?",
+      "next": "a24"
+    },
+    "a24": {
+      "type": "narration",
+      "text": "你說，從小就看得見，可是你以前不知道別人看不見。你又問他，為什麼有的人看得見，有的人看不見？",
+      "en": "\"I always could,\" you say. \"Why can I see them?\"",
+      "next": "a25"
+    },
+    "a25": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "我像你這麼大的時候，也看得見。",
+      "en": "I could, too, when I was your age.",
+      "next": "a26"
+    },
+    "a26": {
+      "type": "narration",
+      "text": "你眼睛睜得好大。你想問很多很多事，可是他把手放在你的肩膀上。那隻手又乾又暖，放得很輕。",
+      "en": "You are surprised. He puts his hand on your shoulder.",
+      "next": "a27"
+    },
+    "a27": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "你是我見過最好的學生。",
+      "en": "You are the best student I ever had.",
+      "listen": "best",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你是怎麼爬上樓梯的，自己也不記得了。你坐在收信的桌子前面，把蠟燭點起來。爸爸寄來的那一枝，燒得又亮又穩。",
+      "en": "You run up and light Dad's candle. You want to write home.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "寫了三次的信",
+      "text": "「爸爸媽媽，今天老師說，我是他見過最好的學生。」\n\n你寫完這一行，看了一遍，覺得臉發燙。這樣寫，好像在炫耀。露露一定會說，老大又在說大話了。你把紙揉起來，丟到桌子底下。\n\n「爸爸媽媽，我最近有一點進步。老師見過很多學生，走過全國的每一個地方，他說在這些學生裡面，有一個是最好的。你們猜是誰？」\n\n更糟糕。你把這張也揉起來。小龍追著紙球跑，用兩隻前腳抱住，問你為什麼要把好好的字丟掉。\n\n「因為寫得不好。」你說。\n\n「上面寫什麼？」\n\n你想了一下，把第一張撿回來，攤平，念給小龍聽。念到「最好的學生」，你的聲音自己變大了。小龍聽完，把頭歪到一邊。\n\n「那第二好的是誰？」小龍問。\n\n你不知道。你從來沒有想過要當第一名。學徒庭裡，你是最常遲到的那一個，老師點名點到你，都會先看看門口。別人背得出來的課文，你背到一半就卡住。爸爸會做蠟燭，媽媽會管一整間庫房，露露跑得比男生還快，希爾薇什麼都不怕。你呢？有人問你會什麼，你就說，我看得見一些快要不見的字。大家說，喔，真的呀，然後就去說別的事了。\n\n你一直覺得，那只是剛好。就像有的人剛好會動耳朵。\n\n去年你在礦場幫大家算糧，每個人都說「交給你就好」，你高興了兩個星期，高興到忘了先問米菈一聲。那次以後，你以為你再也不會想聽別人稱讚了。\n\n可是今天不一樣。一個改過四千多個錯字的人，一個什麼都記得的人，他把筆放下來，把手放在你的肩膀上。他等了好多年，等一個看得見那一格的人，等到的是你。\n\n你很想把這種感覺寫進信裡，可是怎麼寫都太大了，裝不進一張紙。\n\n最後你寫：「爸爸媽媽，我很好。老師說我進步了。衣服夠。」\n\n你念了一遍，沒有漏字。寬邊也留了。可是你把信封起來以後，還坐在那裡，看著蠟燭，心裡把那句話又聽了一遍。\n\n他是用什麼聲音說的呢？你怕自己忘記，就再聽一遍。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "第二天，你比太陽還早起床。你把地掃了，把水提了，還幫小學徒搬了他的紙。他問你是不是做錯了什麼事。",
+      "en": "The next day you help everyone. You feel so happy.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "連著五天",
+      "text": "老先生一天只請你念一格。\n\n第二天晚上，他指著第一行：「這裡寫什麼？你念給我聽。」\n\n「雪。」你說。「路上雪深過膝蓋，馬走不動。」\n\n「你認得很準。」他說。\n\n那天晚上你走回宿舍，把這五個字說給星星聽，說給樹聽，說給小龍聽。小龍問你，準是什麼意思。你說，就是沒有人比我看得更清楚的意思。\n\n第三天是「三」。送信的人晚了三天。這一格最難，三筆淡得像三根頭髮，你差一點念成「二」。你把眼睛閉起來，再打開，看見最上面還有一橫。老先生說：「別人看到兩橫就會說了，你會再看一次。這很難得。」\n\n第四天是「燈」。那一晚燈都點著，沒有人來。你念完，自己先抬頭看他。他說：「你的聲音很清楚。聽你念，我好像也看得見了。」\n\n你想起來要問他，後來為什麼看不見了。\n\n「有一年冬天以後，就看不清楚了。」他說得很平常，好像在說一雙穿破的鞋子。你想，年紀大的人大概都這樣吧。\n\n你發現自己變了。你白天刷鍋子，心裡想的是晚上。你一邊走路，一邊猜他今天會說什麼。有一次海瑟誇你皮洗得很乾淨，你說謝謝，可是心裡覺得少了一點什麼，因為海瑟對每個人都這樣說。\n\n小龍找你去看羊玩新把戲，你說等一下。後來你忘了。小龍自己去看，回來也沒有跟你說好不好看。\n\n希爾薇問你，老先生姓什麼，問到了嗎？你才想起來，你又忘了。她說沒關係。過了一會兒，她又說：「哪一天晚上，我也想下去聽他念一句話。」你說好啊，可是你沒有去問他。你心裡有一點不想。那盞燈下面只有兩張椅子，你怕她去了，他就要看兩個人寫的字了。\n\n諾拉也來找過你一次。她的眼睛底下黑黑的，手指上纏了一塊布，月底的字帖有兩百張，她每一張都抄兩遍。\n\n「那張還在嗎？」她問，「……還在嗎？」\n\n「在，」你拍拍背包，「很好。」\n\n她點點頭，肩膀鬆了一點，又走回去抄了。你們說了不到三句話。你本來想告訴她，老先生說你是最好的學生，可是她已經走遠了。\n\n第五天，是最後一格。\n\n那一格在第四行。你把臉靠過去，那個字上面有兩個小小的竹字頭，底下一筆一筆，寫得很用力，紙都快要壓破了。\n\n「等，」你念，「那邊路口的人還在等。」\n\n這次你沒有馬上抬頭。你看著最後三個字，覺得有一點奇怪。還在等。你在別的地方也看過這三個字，一模一樣的三個字，現在就摺在你的背包裡。\n\n你的手動了一下。可是你想起小指頭，又把手放回膝蓋上。\n\n老先生沒有說話。他把紙拿起來，從頭看到尾，現在他全部都知道了。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "那年冬天，路上的事",
+      "text": "那年冬天，路上的事。\n\n　　一、路上〔雪〕深過膝蓋，馬走不動。我們下來，用手把路挖開，挖一段，走一段。\n　　二、送信的人晚了〔三〕天。他的鞋子裡都是冰，信還是乾的，他把信放在胸口。\n　　三、糧車〔不〕到。我們在坡上看了一整天，連輪子的印子都沒有看見。\n　　四、那邊路口的人還在〔等〕。有大人，也有小孩。他們說，信上寫了會來，就一定會來。\n　　五、〔燈〕都點著，沒有人來。油快要用完了，他們還是捨不得吹熄。\n　　（下面沒有寫了。後面的紙是空的。）\n\n　　（〔　〕裡的字已經淡掉了，是照著你念的填回去的。）",
+      "questions": [
+        {
+          "id": "m4-read-to-him-p01-1",
+          "level": "retrieve",
+          "prompt": "送信的人鞋子裡都是冰，信為什麼還是乾的？",
+          "choices": [
+            "他一路上都躲在車子裡",
+            "他把信放在自己的胸口",
+            "他拿油布把信包了三層",
+            "他等到雪停了才肯出門"
+          ],
+          "answer": 1,
+          "explanation": "第二行說：「信還是乾的，他把信放在胸口。」他自己凍著了，信沒有。"
+        },
+        {
+          "id": "m4-read-to-him-p01-2",
+          "level": "infer",
+          "prompt": "把五行連起來看，那年冬天最可能發生了什麼事？",
+          "choices": [
+            "有人在路口迷路，被燈光救回來了",
+            "大家在雪地裡點燈，一起過節",
+            "信晚了，糧沒到，有一群人在等",
+            "糧車先到了，信卻被馬弄丟了"
+          ],
+          "answer": 2,
+          "explanation": "雪很深，信晚了三天，糧車不到，那邊的人在路口等，燈都點著，可是沒有人來。五行說的是同一件事。"
+        },
+        {
+          "id": "m4-read-to-him-p01-3",
+          "level": "infer",
+          "prompt": "這張紙上，哪一件重要的事沒有寫？",
+          "choices": [
+            "「那邊」是哪裡，等的人是誰",
+            "路上的雪下得到底有多深",
+            "送信的人總共晚了幾天到",
+            "那天晚上有沒有把燈點著"
+          ],
+          "answer": 0,
+          "explanation": "雪、日子、燈都寫了。可是「那邊」到底是哪裡，等的是什麼人，寫字的人沒有說。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "信上寫了會來，就一定會來。你把這句話看了兩遍，心裡覺得很不舒服，可是老先生已經把紙收起來了，還說你念得很好，你就高興得把這件事忘了。",
+      "en": "\"The letter said they will come.\" You feel bad for them.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "念完的第二天中午，小學徒蹲在晾架下面，用樹枝在地上寫字，寫好了，跑來拉你的袖子，指給你看。",
+      "en": "The small boy writes a word on the ground.",
+      "next": "ch02"
+    },
+    "ch02": {
+      "type": "choice",
+      "prompt": "小學徒寫了一個「紙」，比上次大，也比上次歪。你要怎麼做？",
+      "options": [
+        {
+          "text": "蹲下來，從頭到尾看一遍",
+          "next": "b05"
+        },
+        {
+          "text": "說「很好」，先去磨晚上要用的墨",
+          "next": "b06"
+        }
+      ]
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你蹲下來看。那一豎很長，走到最後，真的有一點轉回來了。你指給他看。他等了你好多天，一聽到，馬上又在旁邊寫了十個。",
+      "en": "You find the good line. He writes ten more words.",
+      "next": "b07"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "「很好。」你說，腳已經在走了。走到一半你回頭，他還蹲在那裡，低頭看著那個字，在找到底是哪裡很好。",
+      "en": "\"Good,\" you say, and walk away. He looks at his word again.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "你以後會不會變成先生？有人會叫你先生嗎？",
+      "en": "Will people call you \"sir\" one day?",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你笑著說不會啦。可是一整個下午，你都在想那是什麼樣子。",
+      "en": "You laugh. But you think about it all afternoon.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "第六天下午，天氣很熱。諾拉在晾架旁邊追上你，跑得羽毛筆都歪了。她很少跑。",
+      "en": "On the sixth day, Nora runs to you.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "excited",
+      "text": "字帖趕完了！今天晚上我就去拓第二遍。明天早上，我們就可以對了。……明天早上！",
+      "en": "I can make the second copy tonight! We can check it tomorrow!",
+      "listen": "tomorrow",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你說好。她笑了，整張臉都亮起來。你也很高興，明天早上，只要再等一個晚上。",
+      "en": "You say yes. She smiles. It is only one more night.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "天黑以後，你跟平常一樣跑下地窖。希爾薇不在，池子裡的水第一次要放回溪裡，她和海瑟提著燈，在溪邊守著。",
+      "en": "Sylvie is at the stream tonight. You go down to the cellar.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "桌子已經收乾淨了。那張發黃的紙不見了。老先生正在洗筆，一枝一枝，洗好了，用布捲起來。",
+      "en": "The yellow paper is not there. He is washing his pens.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你問他，今天要念哪一格？",
+      "en": "You ask, \"What can I read today?\"",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "沒有了。都念完了。",
+      "en": "No more. You read them all.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "他說得很和氣，還對你點了點頭。然後他就轉回去洗筆了。水盆裡的水黑黑的，一圈一圈。",
+      "en": "He is kind. But he turns back to his pens.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你站在那裡，兩隻手不知道要做什麼。你說，那我寫字好了。你寫了三個，拿給他看。",
+      "en": "You write three words and show him.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "他從前看你一個字，可以看到燈花爆兩次。你把紙舉高一點，怕他看不清楚。",
+      "en": "You hold your paper up for him.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "很好。",
+      "en": "Good.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "他只看了一眼。沒有說哪一筆好，也沒有把紙拿到燈下。你覺得胸口有個地方，本來滿滿的，現在空了一塊。",
+      "en": "He only looks once. You feel empty.",
+      "listen": "empty",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "你把背包抱到膝蓋上。那張黏好的紙就在最裡面，用毛巾包著。「還在等」，上面也有這三個字。跟他的紙一樣，也是冬天，也是有人在等。",
+      "en": "You hold your bag. Nora's paper is in there.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "你記得諾拉說的話。先不要給別人看，等我抄完第二遍。可是第二遍，今天晚上就要抄好了呀。早一個晚上，跟晚一個晚上，差在哪裡呢？",
+      "en": "You remember the promise. But it is only one night, you think.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "你想，他找了這麼多年，說不定就差這半句。他最懂字了，那三格是什麼，他一定看得出來。",
+      "en": "He knows so many words. He can read those three!",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "你又想，要是他補好了，明天早上就可以告訴諾拉，三個問號都有答案了。她抄得手都破了，她一定會高興的。",
+      "en": "Nora will be so happy, you think.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "你還想，他說不定會再說一次那句話。這個念頭很小，躲在最後面。可是你有看見它。",
+      "en": "Maybe he will say it again: \"the best student\".",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "你把背包的扣子打開，又扣起來。打開，又扣起來。老先生已經洗到第五枝筆了，一共只有六枝。",
+      "en": "You open your bag. You close it. You open it again.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "有東西拉住你的衣角。小龍從樓梯上下來了。牠一個多月都不肯踏進地窖，現在整隻站在燈光裡，抖得好厲害，嘴巴緊緊咬著你的衣服，一直往後拉。",
+      "en": "The dragon comes down. It pulls your shirt with its teeth.",
+      "listen": "shirt",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "「放開，」你小聲說，「這是好事。」你用力把衣角抽回來。衣角破了一個小洞。",
+      "en": "\"Let go,\" you say. \"This is a good thing.\"",
+      "next": "ch03"
+    },
+    "ch03": {
+      "type": "choice",
+      "prompt": "老先生把最後一枝筆擦乾，就要捲起來了。你要怎麼做？",
+      "options": [
+        {
+          "text": "把拓片拿出來給他看",
+          "next": "c22"
+        },
+        {
+          "text": "只問他三點的字，不說是從哪裡看來的",
+          "next": "c18",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-first"
+            }
+          ]
+        }
+      ]
+    },
+    "c18": {
+      "type": "narration",
+      "text": "你說，要是有三個字，左邊都是三點，右邊看不見了，後面接一個「口」，會是什麼？",
+      "en": "You ask him about the three words.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "老先生擦筆的手停住了。這次他轉過身來，整個人都轉過來了。",
+      "en": "His hands stop. He turns around.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "沒有看到紙，我不能亂說。寫錯一個字，會有人走錯路。",
+      "en": "I must see the paper. One wrong word is very bad.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "narration",
+      "text": "他說得很有道理。他說的話一直都很有道理。你的手已經伸進背包裡，摸到那條毛巾了。",
+      "en": "He is right. He is always right. Your hand is in your bag.",
+      "next": "t03"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "你說，我有一張紙想給你看。老先生擦筆的手停住了。他轉過身來，整個人都轉過來了。",
+      "en": "\"I have a paper,\" you say. He turns around.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "謝謝你",
+      "text": "你把毛巾打開，把那張紙放在桌上，兩隻手把它推過去。\n\n你心跳得好快。你看著他的臉，雖然帽子的影子蓋住了一大半。你等著他說，做得好。\n\n老先生低下頭。他的肩膀動了一下，好像有人從背後叫他。\n\n地窖裡沒有聲音。燈在燒，水盆裡的水還在轉，轉得愈來愈慢，最後停了。\n\n「這是哪裡來的？」他問。\n\n「從一張刮過的皮上拓下來的！」你說得很快，怕他等不及，「用炭輕輕掃，字就會浮出來。很深的地方不行，可是別的地方都可以！是諾拉想到的。她用手摸就摸出來了。她很厲害，她什麼都抄兩遍。」\n\n你說得很大聲。你是真的在稱讚她。你想讓他也知道，諾拉有多仔細。\n\n「是她啊。」老先生說。\n\n「她沒有要亂傳，」你趕快說，「她只有給我看。」\n\n「只有給你看。」他說。\n\n「還有小龍。」\n\n你講得停不下來。你說她手指破了還在抄，說她會把拖鞋排得剛好一指寬，說她明天就抄好第二遍了，兩張一樣，她就要自己拿去給師傅看。你說，她本來連話都不敢跟師傅說的。\n\n「她真的很細心。」老先生說。\n\n「對！」你高興地說。你就知道他也會喜歡諾拉。\n\n他的手指放在紙上，從「冬」開始，慢慢往下移，移到第一格，停住。那根歪了一節的手指，剛好指著諾拉寫的問號。\n\n「這裡寫什麼？」他說，「你念給我聽。」\n\n你張開嘴巴，又閉起來。「這個我看不見，」你說，「這不是淡掉的，是刮掉的。只剩下左邊三點。先生，你知道嗎？你一定知道吧？」\n\n老先生沒有回答。\n\n他看著那半句話。你以為他在想那三個字，所以你不敢吵他。你等了好久，等到腳都痠了。你看見紙的邊邊在輕輕地抖，你以為是風，可是地窖裡沒有風。\n\n然後他把紙摺起來。對摺，再對摺，每一條邊都壓得很平。他摺得好慢，生怕弄破了哪一個角。摺好了，他把它放進袖子裡。\n\n「可以先還我嗎？」你說，「諾拉明天早上要對。」\n\n老先生站起來，把燈拿高，照著樓梯，讓你看得見那一階比較矮的。他站在燈的後面，你看不見他的臉。\n\n「謝謝你。」他說。\n\n你等了一下。你以為後面還有一句。\n\n「早點睡。」他說。\n\n你走到樓梯口，又回頭看了一次。他還站在那裡，舉著燈，另外一隻手按在袖子上，按得很緊，好像怕那張紙會自己跑出來。",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "narration",
+      "text": "你走上樓梯。小龍已經不在那裡了，最底下那一階，留著一小片亮亮的鱗片，是牠發抖的時候掉的。你撿起來，放進口袋。",
+      "en": "One small bright scale is on the step. You keep it.",
+      "next": "c24"
+    },
+    "c24": {
+      "type": "narration",
+      "text": "外面的草上都是露水，月亮很圓，溪邊有兩盞小小的燈，是希爾薇和海瑟。",
+      "en": "You go up. The moon is round and bright.",
+      "next": "c25"
+    },
+    "c25": {
+      "type": "narration",
+      "text": "你沒有聽見他說那句話。你一直等到走出門口都沒有聽見。",
+      "en": "He did not say you are the best today.",
+      "next": "c26"
+    },
+    "c26": {
+      "type": "narration",
+      "text": "你跟自己說，他要仔細看，當然要拿去看一個晚上。他這麼小心的人。明天早上，他一定會把三個字都寫好，還給你。",
+      "en": "He will give it back tomorrow, you tell yourself.",
+      "next": "c27"
+    },
+    "c27": {
+      "type": "narration",
+      "text": "你經過宿舍，二樓有一扇窗還亮著。諾拉的影子低著頭，手一下一下地動，動得很輕。她在拓第二遍了。",
+      "en": "Nora's window is bright. She is making the second copy.",
+      "listen": "second",
+      "next": "c28"
+    },
+    "c28": {
+      "type": "narration",
+      "text": "你很想上去告訴她。你站在樓下，嘴巴都打開了。可是你想，讓她驚喜一下好了。明天早上再說，她一定會高興的。",
+      "en": "You want to tell her. But you want to surprise her tomorrow.",
+      "next": "c29"
+    },
+    "c29": {
+      "type": "narration",
+      "text": "你躺在草墊上，小龍沒有過來。牠睡在門邊，背對著你，懷裡抱著你丟掉的那團紙球。",
+      "en": "The dragon sleeps by the door, far from you.",
+      "next": "c30"
+    },
+    "c30": {
+      "type": "narration",
+      "text": "你一直在等自己高興起來。等著等著，天快要亮了，院子裡傳來車輪的聲音。",
+      "en": "You cannot sleep. Then you hear wheels outside.",
+      "listen": "wheels",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "thank-you",
+      "title": "他說，謝謝你",
+      "entry": "老師請我念一張舊紙，念了五天，他說我是他見過最好的學生。第六天沒有字可以念了，我把諾拉的那半句話拿給他看。他看了很久，摺好，放進袖子裡，說謝謝你。我想明天早上再告訴諾拉。我的衣角破了一個洞，是小龍咬的。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        },
+        {
+          "kind": "item",
+          "id": "gilt-ink"
+        }
+      ]
+    }
+  }
+}

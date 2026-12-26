@@ -7,9 +7,15 @@
  */
 import { z } from 'zod';
 import science3 from '../../data/knowledge/science-g3.json';
+import science4 from '../../data/knowledge/science-g4.json';
 import science5 from '../../data/knowledge/science-g5.json';
+import science6 from '../../data/knowledge/science-g6.json';
+import science7 from '../../data/knowledge/science-g7.json';
 import social3 from '../../data/knowledge/social-g3.json';
+import social4 from '../../data/knowledge/social-g4.json';
 import social5 from '../../data/knowledge/social-g5.json';
+import social6 from '../../data/knowledge/social-g6.json';
+import social7 from '../../data/knowledge/social-g7.json';
 
 export const UNSURE = '不確定';
 const text = z.string().min(1), link = { note: z.string().regex(/^[A-K]\d\d$/).optional(), story: z.string().regex(/^w[3-7]-/).optional() };
@@ -46,7 +52,7 @@ const kindSchema = z.object({ id: z.string().regex(/^lore[a-z]+$/), name: text, 
 const chainSchema = z.object({ id: z.string().regex(/^lore[a-z]+$/), name: text, unitId: text, codes: z.array(text).min(1), source: text, nodes: z.record(z.object({ more: text, less: text }).strict()), links: z.array(z.object({ from: text, to: text, same: z.boolean() }).strict()) }).strict();
 
 export const knowledgeSchema = z.object({
-  subject: z.enum(['science', 'social']), grade: z.union([z.literal(3), z.literal(5)]),
+  subject: z.enum(['science', 'social']), grade: z.union([z.literal(3), z.literal(4), z.literal(5), z.literal(6), z.literal(7)]),
   lost: z.object({ ask: text, source: text, cards: z.array(lostSchema).min(8) }).strict(),
   kinds: z.array(kindSchema), chains: z.array(chainSchema),
 }).strict().superRefine((k, ctx) => {
@@ -77,4 +83,4 @@ export type LostCard = z.infer<typeof lostSchema>;
 export type Kind = z.infer<typeof kindSchema>;
 export type Card = z.infer<typeof cardSchema>;
 export type Chain = z.infer<typeof chainSchema>;
-export const knowledge: readonly Knowledge[] = [science3, science5, social3, social5].map((x) => knowledgeSchema.parse(x));
+export const knowledge: readonly Knowledge[] = [science3, science4, science5, science6, science7, social3, social4, social5, social6, social7].map((x) => knowledgeSchema.parse(x));

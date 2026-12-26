@@ -1,0 +1,666 @@
+{
+  "questId": "m4-white-line",
+  "title": "船邊畫著一道白線",
+  "curriculum": ["數 S-4-2", "社 Ac-II-2"],
+  "grade": 4,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "evening-bell",
+  "giver": "老水手",
+  "note": "小船邊畫著一道白線，水碰到了就不准再上人。你明明坐得下，為什麼要等下一趟？",
+  "needs": ["done:ch-g4-flour-bin"],
+  "cast": {"las": "拉斯", "old-sailor": "老水手", "cabin-boy": "小水手", "prow-siren": "船首像"},
+  "beats": [
+    {"object": "small-boat", "at": "a01", "until": "b01", "objective": "要去三燈港買麵粉。跟小水手一起把小船放下水"},
+    {"object": "old-sailor", "at": "b01", "until": "c01", "objective": "老水手一定要把線擦亮。去問他這道線是誰畫的"},
+    {"object": "figurehead", "at": "c01", "until": "d01", "objective": "船頭有人在唱歌：「還有位子，還有位子。」去看看是誰"},
+    {"object": "weigh-board", "at": "d01", "objective": "風停了，要把大漁船上的東西運回來。你來排誰坐哪一趟"}
+  ],
+  "changes": [
+    {"object": "figurehead", "talk": ["“Wait for the next boat!” 等下一條！她每天唱，連海鷗都會先排隊了。", "她的漆補好了，是白色的。老水手說白漆剛好還有剩。"]},
+    {"object": "small-boat", "talk": ["白線擦得很亮。你把手掌貼上去量，手比上個月大了一點點。"]},
+    {"object": "weigh-board", "talk": ["一塊木牌算一份重。最旁邊多了一塊小小的，上面畫著一隻貓，算零點一份。"]},
+    {"object": "cabin-boy", "ending": "next-boat", "talk": ["你把位子讓給船長，牠一直記得。牠昨天送了一條魚頭，放在你的枕頭上。", "我在船上養了一隻貓，牠叫船長。所以我們有兩個船長。"]},
+    {"object": "cabin-boy", "ending": "cat-waits", "talk": ["船長還在生氣。牠現在看到小船，就先坐進去等，誰也搶不到第一個。", "我在船上養了一隻貓，牠叫船長。所以我們有兩個船長。"]}
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十二月二十四日，拉斯把船廠付的錢全部倒在桌上。這個月三燈港的麵粉漲價了，那包錢只夠買八袋。尼可倒了一半的錢包，小水手拿出三個銅板，其中一個黏著貓毛，才湊滿十二袋。",
+      "en": "It was December twenty-fourth. Las put the money on the table. But flour was not cheap now. It was only enough for eight bags. Niko and the cabin boy gave some money, too. Now they could buy twelve.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "las",
+      "text": "要白的，不要灰的。買以前先拍一拍袋子。裡面要是有蟲，牠會自己出來跟你打招呼！",
+      "en": "Buy the white flour, not the grey one. Hit the bag first. Is there a bug in it? It will say hello!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "去三燈港要坐大漁船，可是小燈島旁邊都是礁石，大船進不來，只能停在外面等。所以要先放下小船，把人一趟一趟划過去。",
+      "en": "You had to take a big fishing boat to the harbor. But there were rocks near the island. The big boat could not come close. So you went to it in a small boat.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "expr": "excited",
+      "text": "我喊一二三，你就放繩子。要一起放喔！上次尼可在數別的東西，船就站起來了。",
+      "en": "I say one, two, three. Then you let the rope go. Do it with me! Last time Niko was counting, and the boat stood up!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "小船啪一聲落到水上。船邊那道白線擦得好亮，離水面還有一大截。老水手和小水手坐進去，水就往上爬了一點。希爾薇抱著小龍坐進去，水又爬了一點。",
+      "en": "The small boat hit the water. There was a white line on its side. The two sailors got in. The water came up a little. Sylvie got in, and it came up again.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "把手掌貼在船邊量量看。水離線還有一個手掌，就能再上一個人。水碰到線，誰都不准再上。",
+      "en": "Put your hand on the side. Is there one hand between the water and the line? Then one more can get in. If the water is on the line, stop.",
+      "listen": "line",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你把手伸進水裡，冰得馬上縮回來。水離線還有五個手掌，你放心地跳上去，坐到最前面。小龍也把爪子貼在船邊量，說照牠的手掌，還可以再上三十個人。",
+      "en": "You put your hand in the cold water. There were five hands left. You got in. The dragon used its own small hand. \"Thirty more people can come!\" it said.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "大漁船的舵輪像一個大輪子，外面有八根把手。你一直看，老水手就跟掌舵的人說了幾句話，讓你站到舵輪前面。他的手放在你的手旁邊。",
+      "en": "The big boat had a wheel with eight handles. You looked at it for a long time. The old sailor let you stand there. His hand was near your hand.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "轉一整圈是三百六十度，半圈是一百八十度。前面那塊黑石頭看見沒有？往右轉九十度，就繞得過去。",
+      "en": "One full turn is three hundred and sixty degrees. Half is one hundred and eighty. See that black rock? Turn right, ninety degrees.",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "舵輪上一共有八根把手，隔得一樣遠。要把舵輪往右轉九十度，手要轉過幾根把手？",
+      "options": [
+        {
+          "text": "一根",
+          "next": "a10a"
+        },
+        {
+          "text": "兩根",
+          "next": "a10b"
+        },
+        {
+          "text": "四根",
+          "next": "a10c"
+        }
+      ]
+    },
+    "a10a": {
+      "type": "narration",
+      "text": "你轉過一根，黑石頭還在正前面。老水手幫你再推一根。「一整圈八根，一根是四十五度。」他說，「你剛才只轉了一半。」黑石頭慢慢滑到左邊去了。",
+      "en": "You turned one handle. The rock was still there. The old sailor helped you with one more. \"One handle is only forty-five degrees,\" he said.",
+      "next": "a11"
+    },
+    "a10b": {
+      "type": "narration",
+      "text": "你轉過兩根，黑石頭就慢慢滑到左邊去了。「一整圈八根，一根四十五度，兩根剛好九十度。」老水手點點頭，「下次霧大的時候，我叫你起床。」",
+      "en": "You turned two handles. The rock moved to the left. \"One handle is forty-five degrees. Two make ninety,\" said the old sailor. \"Good.\"",
+      "next": "a11"
+    },
+    "a10c": {
+      "type": "narration",
+      "text": "你轉過四根，整條船掉過頭，開始往回走。拉斯站在晚鐘號上，舉著鍋子對你們揮手，以為你們已經買好了。老水手趕快把舵輪轉回來兩根。",
+      "en": "You turned four handles. The boat turned around and went home! Las waved at you with his pot. The old sailor turned the wheel back.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你們在三燈港住了兩晚。你把十二袋麵粉一袋一袋拍過，沒有蟲出來打招呼。芬恩也收好了貨，說要跟你們回小燈島擺攤，那裡的風認識他。",
+      "en": "You stayed in Three Lamps Harbor for two nights. You hit all twelve bags. No bugs said hello. Finn came back with you, too.",
+      "next": "a11a"
+    },
+    "a11a": {
+      "type": "narration",
+      "text": "晚上，漢克站在棧橋上，對著港外的船打燈：短、短、長。那是他爺爺的「進來」，你不用翻簿子就看得懂。瑪莎在旁邊喊，叫他自己也快點進來，湯要冷了。",
+      "en": "At night, Hank used his lamp on the pier. Short, short, long. \"Come in!\" You did not need the book for that. \"You come in, too,\" Martha said to him. \"Your soup is cold.\"",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "等下一趟",
+      "text": "大漁船又停在礁石外面的時候，風已經開始變大了。\n\n十二袋麵粉先搬下小船。三袋差不多有一個大人那麼重，老水手叫小水手把袋子平平地排在船底，不要全部堆在同一邊。麵粉放好了，兩個划船的人坐進去，白線離水面還有兩個手掌。芬恩抱著他的帽子坐進去。希爾薇本來要讓你先上。你說沒有關係，你最後一個就好，因為你想當那個解開繩子的人。\n\n於是希爾薇抱著小龍也坐進去了。\n\n水爬到了白線旁邊。你低頭看，水面和白線碰在一起，不多也不少。小水手對你招手，在他腳邊挪出一個位子，那裡放得下你，還放得下你的背包。\n\n你一隻腳已經跨過去了。\n\n「下來。」老水手說。\n\n你以為他在說貓，可是貓今天沒有來。\n\n「你坐下一趟。」\n\n「還有位子啊。」你指給他看，「就在那裡，我坐得下。」\n\n「位子有，水沒有了。」\n\n你把那隻腳收回來，臉有一點熱。大漁船上好幾個漁夫都在看你。你又沒有比一袋麵粉重多少，再上一個人又不會沉。你把這句話說出來了，說得比你想的還要大聲。\n\n老水手沒有生氣，也沒有跟你講道理。他伸手指了指那道白線，就把繩子解開了。\n\n小船划出去，慢慢變小。你看見希爾薇轉過頭來看你，還看見小龍很用力地揮手，好像牠要去很遠很遠的地方，其實晚鐘號就在前面，喊大聲一點都聽得到。你坐在大漁船的木箱上，把下巴縮進圍巾裡。一個漁夫給你半個烤馬鈴薯，你說謝謝，沒有看他。\n\n後來風真的大了。浪從礁石那邊推過來，小船在浪上面一下高，一下低，有一次你連老水手的帽子都看不見。你站了起來，烤馬鈴薯掉到地上，滾走了。\n\n帽子又冒出來了。浪打在船邊，水花濺得好高，可是沒有一口水跑進船裡。水每次爬到白線上面一點點，就又滑下去。\n\n小船靠到晚鐘號旁邊，你才發現，自己一直沒有呼吸。\n\n等到老水手回來接你，天都快黑了。大漁船上還有好多東西沒有搬完，可是浪越來越大，不能再跑了。漁夫說他們先躲到島的後面去，等風停了再說。小船上只有兩個人，加上你，三個。你坐在最中間，四周空空的，好寬。\n\n「你一定在想，剛才明明可以。」老水手一邊划一邊說。\n\n你沒有說話，因為你真的在想。",
+      "glossary": [
+        {
+          "word": "手掌",
+          "meaning": "手張開來的那一面，這裡用來量長短"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "回到晚鐘號，拉斯抱著第一袋麵粉，說今天誰也不可以跟他講話，他要做麵包。你一口氣吃了三個，可是下午那件事，還是卡在你的喉嚨裡。",
+      "en": "Las was so happy. He made bread. You ate three pieces. But you were still not happy about the small boat.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "隔天一早，老水手蹲在小船旁邊，手上拿著小刷子和一罐白漆。昨天被浪打掉的地方，他一點一點補回去，補得比牙齒還要白。",
+      "en": "The next morning, the old sailor sat by the small boat. He had a little brush and white paint. He painted the line again.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你在他旁邊蹲下來，問他：要是那個不能上船的人，家裡有人生病，急著回去呢？要是天快黑了，後面沒有下一趟了呢？也不准上嗎？",
+      "en": "You sat down, too. \"What if someone must go home fast?\" you asked. \"What if there is no next boat? Do you still say no?\"",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "不准。你來念念這個。每一條畫了線的船，都釘著這樣一塊板子。",
+      "en": "I still say no. Read this. Every boat with a line has this board.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "白線的規矩",
+      "text": "【白線的規矩】\n釘在每一條畫了線的船上。\n\n一、上船以前，先看水離白線多遠。還有一個手掌，才可以再上一個人。\n\n二、有危險的時候，先載人，不載貨。貨丟了，可以再買。\n\n三、有人叫你多載，你可以說不要。他要是罵你，扣你的工錢，你就去敲港口的鐘。港裡的人聽見了，會來替你說話。\n\n四、水到線，不管是誰，不准再上。這一條沒有例外。\n\n（底下的字比較小，寫得很用力，木板都凹下去了。）\n\n等下一趟的人會生氣。讓他生氣。\n生氣的人，明天還可以來罵你。",
+      "glossary": [
+        {
+          "word": "例外",
+          "meaning": "跟大家不一樣，不用照規矩的時候"
+        },
+        {
+          "word": "工錢",
+          "meaning": "做工的人領到的錢"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m4-white-line-p01-1",
+          "level": "retrieve",
+          "prompt": "水離白線還有一個手掌，照規矩可以怎麼做？",
+          "choices": [
+            "全部的人都上來",
+            "再上一個人",
+            "把貨全部丟掉",
+            "馬上把船划走"
+          ],
+          "answer": 1,
+          "explanation": "第一條寫著「還有一個手掌，才可以再上一個人」。"
+        },
+        {
+          "id": "m4-white-line-p01-2",
+          "level": "retrieve",
+          "prompt": "有人硬要小水手多載，還扣他的工錢。照第三條，小水手應該怎麼做？",
+          "choices": [
+            "自己一個人忍耐，不說出來",
+            "把白線畫高一點，多載幾箱",
+            "半夜偷偷把船開到別的港",
+            "去敲港口的鐘，請人幫忙"
+          ],
+          "answer": 3,
+          "explanation": "第三條寫著「你就去敲港口的鐘。港裡的人聽見了，會來替你說話」。被欺負的時候，可以找別人幫忙。"
+        },
+        {
+          "id": "m4-white-line-p01-3",
+          "level": "infer",
+          "prompt": "「生氣的人，明天還可以來罵你。」這句話最可能是什麼意思？",
+          "choices": [
+            "人平安活著，才有辦法生氣",
+            "生氣的人，記性都特別好",
+            "罵人的人，明天要付錢",
+            "明天開來的船，比今天的大"
+          ],
+          "answer": 0,
+          "explanation": "明天還能來罵你，表示那個人今天平安回到岸上了。寫的人寧可被罵，也不要有人出事。"
+        },
+        {
+          "id": "m4-white-line-p01-4",
+          "level": "interpret",
+          "prompt": "第四條已經寫了「不准再上」，為什麼還要加一句「沒有例外」？",
+          "choices": [
+            "寫的人覺得字太少，板子不好看",
+            "寫的人只想讓船長一個人坐船",
+            "寫的人怕有人心軟，多讓一個人上船",
+            "寫的人不喜歡載不認識的人"
+          ],
+          "answer": 2,
+          "explanation": "規矩寫了「不管是誰」，又寫「沒有例外」，寫字的力氣還讓木板凹下去，可見她最怕的是有人說「就這一次」。"
+        }
+      ],
+      "next": "b04a"
+    },
+    "b04a": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "第三條是真的！去年有個船主叫我多載六箱魚，我說不要，他就扣我兩個月的工錢。我不敢跟別人說。",
+      "en": "Rule three is true! Last year a man said, \"Take six more boxes.\" I said no. So he did not pay me for two months.",
+      "next": "b04b"
+    },
+    "b04b": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "expr": "excited",
+      "text": "後來我看到這塊板子，就去敲鐘。我敲得太大聲，連餐廳的廚師都跑出來了。那個人把錢還給我，臉好紅。",
+      "en": "Then I read this board. I went and rang the bell. Everyone came, even the cooks! The man gave me my money.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "「不管是誰。」所以我胖一點，也不可以上去？",
+      "en": "It says \"no one\". So if I get fat, I cannot get in?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "expr": "smile",
+      "text": "你胖一點，就少載一袋馬鈴薯。",
+      "en": "If you get fat, we take fewer potatoes.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你把板子上的字又看了一次。寫的人知道等下一趟的人會生氣，好像昨天就站在你旁邊看著你。你問老水手，這是誰寫的。",
+      "en": "You read the board again. The writer knew about angry people. The writer knew about you! \"Who wrote this?\" you asked.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "畫線的人寫的。這附近的船，都是她一條一條親手畫的，畫了兩個月，手都凍裂了。",
+      "en": "The woman with the white paint. She put a line on every boat here. It took her two months. Her hands were red and sore.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她好兇喔。",
+      "en": "She is so strict.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "畫線的人從前不是這樣。有一年大風暴，她誰也不肯丟下，全拉上同一條船。",
+      "en": "She was not like that before. One year there was a big storm. She did not want to leave anyone. She put them all in one boat.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你等他說下去。他把刷子放進漆罐裡，沾了一下，又沾了一下。白漆一滴一滴掉回罐子裡，他還是沒有把刷子拿起來。",
+      "en": "You waited for more. He put his brush in the paint. He did it again and again. He did not say anything.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "然後呢？",
+      "en": "And then?",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "然後就有了這道線。有了這道線以後，沒有一條船因為太重翻過。一條也沒有。",
+      "en": "Then we had this line. After that, no boat was ever too heavy. Not one.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "他用袖子把手擦乾，說起去年的事。有個賣布的商人要帶三箱布上船，水到線了，他說什麼也不肯把箱子留下。划船的只好叫他自己留下來。",
+      "en": "He dried his hands. He told you about last year. A man had three big boxes. The water was on the line. He did not want to leave his boxes. So he had to wait.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "他在岸上罵了半個鐘頭。那天晚上起大浪，小船回到港裡，每個人都溼透了，可是一個也沒有少。第二天他送了我們一匹布。",
+      "en": "He was angry for half an hour. That night the waves were very big. The boat came home. Everyone was wet, but everyone was there. The next day, he gave us some cloth.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "晚鐘號那條補了又補的窗簾，就是那匹布做的。你看看窗簾，再看看白線。你心裡知道他說得對，只是下次輪到你，你大概還是會有一點生氣。",
+      "en": "The ship's window had that cloth on it. You looked at the cloth, and then at the line. He was right. But maybe you will still be a little angry next time.",
+      "next": "b16a"
+    },
+    "b16a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我知道了。畫線的人是怕大家掉進水裡，所以先當壞人。",
+      "en": "I see. She does not want people in the water. So she is the bad guy first.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "你還想問大風暴那條船後來怎麼了。老水手已經站起來，抬頭看了看島上那間燈室，說刷子乾了，要去洗。可是刷子明明還在滴。",
+      "en": "You wanted to ask about that boat. But he stood up. He looked at the lamp house on the island. \"My brush is dry. I must wash it,\" he said. But the brush was still wet.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "風一連颳了五天。到了三十日晚上，躲在島後面的漁船撐不住了，漁夫們划著一條小船，要到晚鐘號上來避風。這時候，船頭有人唱起歌來。",
+      "en": "The wind did not stop for five days. Some fishermen came to your ship in a small boat. Then someone sang at the front of the ship.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "prow-siren",
+      "text": "還有位子，還有位子！“Room for one more! Come on in!” 都上來，都上來，誰也不用等！",
+      "en": "Room for one more! Come on in! No one has to wait!",
+      "listen": "room",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "歌聲真好聽，聽了就覺得暖和。還在漁船上的人放開繩子，一個接一個往小船裡跳。小船上的人往旁邊擠，一直說：「還有位子，還有位子。」",
+      "en": "The song was beautiful and warm. More fishermen jumped into the small boat. \"There is room,\" they all said. \"There is room.\"",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "expr": "surprised",
+      "text": "水過線了！老水手，水過線了！他們都沒有在看！",
+      "en": "The water is over the line! They are not looking!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "老水手拚命敲鐘，可是歌聲蓋過了鐘聲。你跑到船頭，看見那個舊木頭船首像。她的嘴巴動了，眼睛望著海，木頭臉上全是高興的樣子。",
+      "en": "The old sailor rang the bell. No one heard it. You ran to the front. The old wooden woman was singing! She looked at the sea. She looked so happy.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "不要讓她唱下去！她是從一條翻掉的舊船上拆下來的。她記得那天最後聽見的一句話，不知道那句話害了船！",
+      "en": "Stop her! She is from an old boat. That boat turned over. She remembers the last words from that day. She does not know they hurt people!",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "她是失名者，忘了自己是做什麼的。你站在鐘的後面，扶好欄杆。浪我來擋，你把她的名字念給她聽。",
+      "en": "She does not know her job now. Stand behind the bell and hold on. I will stop the waves. You read her name.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "battle",
+      "foe": "prow-siren",
+      "tune": {
+        "level": 4
+      },
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "她胸口的木紋一條一條亮起來，排成八個字：「以歌引路不使船沉。」她念著自己的名字，念到最後兩個字，歌聲停了。",
+      "en": "The lines in the wood were bright. They were her name. She read it to herself. At the last word, she stopped singing.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "prow-siren",
+      "expr": "sad",
+      "text": "不使船沉……我不是在幫忙嗎？我叫他們上來，他們就上來了，每個人都好高興。後來水就到我的嘴巴這裡了。",
+      "en": "I must keep boats safe. But I wanted to help! I said, \"Come in,\" and they all came. They were so happy. Then the water was at my mouth.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "沒有人回答她。老水手慢慢走過來，脫下帽子，把手放在她掉了漆的肩膀上。你想起他補漆那天沒有說完的那句話，也沒有開口問。",
+      "en": "No one said anything. The old sailor came to her. He took off his hat. He put his hand on her old wooden shoulder.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "那天的事不能怪妳。大家都是這樣想的。妳現在換一句唱。",
+      "en": "It was not only you. We all wanted that. Now sing something new.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "prow-siren",
+      "text": "“Wait for the next boat!” 等下一條！“The next boat will come!” 下一條會來接你！",
+      "en": "Wait for the next boat! The next boat will come!",
+      "listen": "next",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "這一次歌聲又高又亮，每一個人都聽清楚了。小船裡的漁夫低頭一看，嚇了一跳，四個人馬上爬回大漁船。白線從水裡露出來，小船才慢慢划向晚鐘號。",
+      "en": "Everyone heard the new song. The fishermen looked down. Four of them went back to the big boat. The white line came up from the water. Then the small boat came to you.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "老水手跑了三趟，把十五個漁夫全部接上來，拉斯煮了一大鍋麵疙瘩。船首像唱了一整夜，天亮時聲音都啞了，還在唱：等下一條，等下一條。",
+      "en": "The old sailor made three trips. All fifteen fishermen came to the ship. Las made hot soup for them. The wooden woman sang all night.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "一月三日，風停了。大漁船上還有好多東西等著搬過來。老水手把排船的木板搬到甲板上，上面掛著小木牌，一塊木牌算一份重。",
+      "en": "On January third, the wind stopped. There were still many things on the big boat. The old sailor brought a board. There were small wooden tags on it.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "今天你來排。一個大人算一份，小船最多八份。排好了再叫我，我不幫你算。",
+      "en": "You do it today. One grown-up is one tag. The small boat can take eight. Call me when you finish.",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "小船一趟最多八份重。划船的有兩個人，要先算兩份。\n\n燈油六桶：三份\n木柴九捆：三份\n炭四袋：四份\n馬鈴薯四袋：兩份\n\n第一趟，還要放什麼？",
+      "options": [
+        {
+          "text": "燈油和木柴",
+          "next": "d03a"
+        },
+        {
+          "text": "燈油和炭",
+          "next": "d03b"
+        },
+        {
+          "text": "木柴、馬鈴薯和炭",
+          "next": "d03c"
+        }
+      ]
+    },
+    "d03a": {
+      "type": "narration",
+      "text": "兩個人兩份，燈油三份，木柴三份，剛好八份。老水手把八塊木牌從左邊摸到右邊，再摸一次，一句話也沒有說，就去解繩子了。",
+      "en": "Two people, three for oil, three for wood. It was just eight. The old sailor counted them two times. He said nothing. He went to the boat.",
+      "next": "d04"
+    },
+    "d03b": {
+      "type": "narration",
+      "text": "老水手把木牌一塊一塊掛上去，掛到第八塊，手上還剩一塊。他把那一塊放在你的手心：「再想想。」二加三，再加四，是九。你把炭換成了木柴。",
+      "en": "The old sailor put up eight tags. There was one more in his hand. \"Think again,\" he said. It was nine! You took away the charcoal. You put in the wood.",
+      "next": "d04"
+    },
+    "d03c": {
+      "type": "narration",
+      "text": "老水手把木牌掛滿了，手上還剩三塊。「再想想。」他說。小龍在旁邊補了一句：「你排的這一趟，是要去海底的。」你改成了燈油和木柴。",
+      "en": "There were three more tags in his hand. \"Think again,\" said the old sailor. \"That boat will go under the sea,\" said the dragon. You put in oil and wood.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "第一趟平安回來了。第二趟是炭和馬鈴薯，也是六份。小水手划得手臂抬不起來，老水手就叫你替他划一趟。開船以前，他要你把該做的事從頭說一次。",
+      "en": "The first trip was good. The next trip had charcoal and potatoes. The cabin boy was tired, so you rowed for him. \"What do we do first?\" asked the old sailor.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "小船要出發了。照安全的做法，把五件事從先到後排好。",
+      "items": [
+        "兩個划船的人先坐好",
+        "把最重的炭平平放在船底",
+        "把馬鈴薯放在炭的上面，綁好",
+        "低頭看水離白線還有多遠",
+        "解開繩子，划出去"
+      ],
+      "explanation": "人先坐穩，船才不會亂晃。重的放底下，輕的放上面，綁好了才不會滑。全部放好以後才看線，看過線才能解開繩子。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "水到線",
+      "text": "你以前覺得划船很簡單，老水手一邊划，還可以一邊唱歌。輪到你坐在槳的旁邊，才知道那根木頭有多重。\n\n你把槳插進水裡，用力往後拉，船頭卻往旁邊轉。老水手坐在你對面，等你自己找到力氣。過了一會兒，你和他的槳才一起進水，一起出來，發出一樣的聲音。小船往前走了，走得很慢，也走得很直。\n\n炭在你的腳邊堆得滿滿的，上面壓著四袋馬鈴薯。你一低頭就看得到水。水離船的邊邊好近，跟平常看到的海完全不一樣。平常的海在很遠的下面，現在的海就在你的手肘旁邊。\n\n白線在水面上，剛好露出一點點。\n\n划到礁石中間，外海來了一個大浪。\n\n「不要停，坐著就好。」老水手說。\n\n那個浪不像會打人的樣子，圓圓的，滑過來。小船先被抬高，你看得見晚鐘號的整個甲板，還看見小龍在上面跳。然後船身往左邊一歪，炭在袋子裡喀啦喀啦響，水就沿著船邊爬上來了。\n\n它爬過白線。它一直往上爬，爬到離船邊只剩一根手指。你看見水的邊緣薄薄的、亮亮的，像一片玻璃，要倒進來了。\n\n你不敢呼吸。\n\n船停在那裡，歪著，好像在想要倒向哪一邊。你聽見自己的心跳，還聽見炭袋子上面，有一顆馬鈴薯咚咚咚地滾過去。\n\n接著它慢慢地、慢慢地，自己站直了。水退下去，白線又露出來，上面掛著幾顆水珠。\n\n你的手還抓著槳，抓得好緊，手指都打不開。你看著剛才水爬到的地方，只差一根手指。一根手指有多厚？你想起二十六日那天，你把一隻腳跨進來的時候，也在想，就多我一個。要是今天有誰也這樣跟你說，你會叫他下去嗎？\n\n你會。你發現自己連一下都不用想。就算那個人會氣得一個晚上不跟你說話，就算那個人是小龍，你也會叫他下去。\n\n「她畫線的時候，有沒有想過這個浪？」你問。\n\n「她就是照著這個浪畫的。」老水手說。\n\n他把槳收起來，讓船自己滑了一小段。他好像要接著說什麼，嘴巴都張開了。結果他只是彎下腰，把一顆滾到腳邊的馬鈴薯撿起來，放回袋子裡，拍了拍。\n\n你沒有催他。你把槳放進水裡，等他一起划。這一次，你們的槳從第一下就對齊了。\n\n快到的時候，拉斯站在梯子旁邊，伸長脖子數馬鈴薯，數完說少了一顆。你低頭找，找了半天，才發現那一顆壓在你自己的屁股下面。",
+      "glossary": [
+        {
+          "word": "槳",
+          "meaning": "划船用的長木板"
+        },
+        {
+          "word": "邊緣",
+          "meaning": "東西最外面的那一圈"
+        }
+      ],
+      "next": "d04a"
+    },
+    "d04a": {
+      "type": "narration",
+      "text": "第二趟也搬完了。你的手心磨破了一小塊皮，希爾薇替你包起來。你跟她說剛才那個浪有多大，說到一半，發現自己一直在講那道線，像老水手一樣。",
+      "en": "The second trip was done. Your hand was a little sore. Sylvie put a cloth on it. You told her about the big wave. You talked about the line again and again.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "第三趟載人。你、希爾薇和芬恩剛才坐空船過去，幫忙綁好最後幾箱東西。你們三個、兩個漁夫、芬恩那箱貨，剛好六份，加上划船的兩個，水正好停在白線上。這時候，箱子後面走出一隻灰貓。",
+      "en": "You, Sylvie and Finn went back to help. Now it was time to go home. There were you three, two fishermen, and one box. The water was just on the line. Then a grey cat came out.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "expr": "surprised",
+      "text": "船長！你什麼時候跟來的？牠很輕，真的，比一顆高麗菜重一點點而已……",
+      "en": "Captain! When did you come? He is not heavy. He is just a big cabbage...",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "老水手看著白線，沒有說話。小水手自己把話吞了回去。每個人都看著貓，貓看著你的位子。",
+      "en": "The old sailor looked at the line. The cabin boy stopped talking. Everyone looked at the cat. The cat looked at your seat.",
+      "next": "ch3"
+    },
+    "ch3": {
+      "type": "choice",
+      "prompt": "水已經到線了，貓還站在大漁船上。你想……",
+      "options": [
+        {
+          "text": "站起來，讓貓坐我的位子，我等下一趟",
+          "next": "e01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "cat-in-your-seat"
+            }
+          ]
+        },
+        {
+          "text": "請貓留下來，等下一趟再來接牠",
+          "next": "e01b"
+        }
+      ]
+    },
+    "e01a": {
+      "type": "narration",
+      "text": "你爬回大漁船。貓跳進你的位子，轉了一圈，坐得很正。你對老水手揮揮手，這次沒有人叫你下來，是你自己下來的。小船划遠了，你發現等人的時候，海很漂亮。",
+      "en": "You climbed back to the big boat. The cat took your seat. No one told you to get off this time. You did it yourself. You waited. The sea was beautiful.",
+      "next": "e02"
+    },
+    "e01b": {
+      "type": "narration",
+      "text": "小水手把貓抱回大漁船，放在一圈繩子中間，學船首像唱給牠聽：「等下一條。」貓把背轉過去，不想聽。小船划到一半，還聽得見牠在罵人。",
+      "en": "The cabin boy put the cat back. \"Wait for the next boat,\" he sang. The cat did not want to hear it. It was angry for a long time.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "你剛才沒有等老水手開口。二十六日那天，你氣到晚上都不跟我說話。",
+      "en": "You did not wait for the old sailor. A week ago, you were so angry!",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我有跟他說話！我說，你不吃的麵包可以給我。",
+      "en": "I talked to him! I said, \"Can I have your bread?\"",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "東西全部搬完，天已經黑了。你累得躺在甲板上，不想動。船首像在前面小聲地唱歌，尼可的燈一亮一暗。你轉過頭，看見島上那間燈室。",
+      "en": "It was night. All the work was done. You were on the deck. The wooden woman sang quietly. Niko's lamp went on and off. You looked at the lamp house on the island.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "門縫底下，有一條細細的光。光裡有一個影子走過來，停住了，又走回去。你坐起來揉揉眼睛。那扇門後面，有人。",
+      "en": "There was a thin light under the door. A shadow moved there. It stopped, and it went back. Someone was behind that door.",
+      "next": "b99"
+    },
+    "b99": {
+      "type": "branch",
+      "if": {
+        "flag": "cat-in-your-seat"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "next-boat",
+      "title": "貓坐了你的位子",
+      "entry": "去三燈港買麵粉的時候，水到了白線，老水手叫我下船，我氣了一個晚上。後來我自己划過一趟，看見浪爬到離船邊一根手指的地方，才知道那道線畫在哪裡。最後一趟，貓也想回家，我就把位子讓給牠。這次是我自己下船的。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "cat-waits",
+      "title": "貓在岸上等了一趟",
+      "entry": "畫線的人從前不是這樣，老水手說到大風暴就停住了。船首像本來一直唱「還有位子」，現在改唱「等下一條」。最後一趟水到了線，小水手的貓也想上來，我請牠等一趟。牠在大漁船上罵到我們回去接牠，毛一根也沒有溼。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}

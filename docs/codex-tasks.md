@@ -7,28 +7,55 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 **每個場景有哪些人、物件、觸發什麼、還缺哪張圖，看 [`scene-objects.md`](scene-objects.md)**（程式產生，永遠是最新的）。
 **整部作品要畫什麼，看 [`production-list.md`](production-list.md)**（怪物、塔主、場景、人物四張總表，分七批）。本檔是目前這一批的細節。
 
-## 現在做這些（0.3.6，2026-12-26）
+## 0.4.0 的圖（2026-12-26 主人定：照這張表畫）
 
-0.3.6 已出版，`partner-035` 和「交給夥伴」的補丁都已收下，謝謝。還缺這些，互不衝突：
+0.4.0 放進三年級到國一五個年級的完整主線。四、六年級與國一的支線出版以後才寫，現在不用畫。
+每一包互不衝突，一包一條分支 `agent/codex/<包名>`，可以各派一個 subagent 同時做。畫完一批就先交一批，不必等整包完成。
+
+### 第一批：出版前一定要有
 
 | 順序 | 分支 | 內容 | 清單在哪裡 |
 |---|---|---|---|
-| 0 | `duel-040` | 五、六年級的戰鬥要有真的要想的決定：關鍵時刻停下來問、首領破綻用讀過的證據、自選難題 | [`battle-depth.md`](battle-depth.md) |
-| 0 | `old-city-040` | **長明城整座翻新成舊城**：十二件城堡與遺跡、龍塔、空蕩大廳與王座、一張新插圖，之後換街屋、地面和遠景。遊戲已經用暫代圖接好，第一批畫完就看得到 | [`everlight-old-city.md`](everlight-old-city.md) 第四節 |
-| 1 | `lords-040` | 三位塔主還沒有立繪，先畫：`elaine`、`maree`、`rhodes` 各三張 `neutral`、`weary`、`exposed`，`maree` 加一張提燈點亮的 `lit`。`exposed` 是停下來想起一件事，不要畫成害怕或認罪：伊蓮舉著一隻手指，數到一半；羅德拿著一張紙，皺眉，真的想不起來 | [`npc-list.md`](npc-list.md) 三人的條目，伊蓮另看 `assets/ref/npc-elaine.webp` |
-| 1 | `prologue-040` | 序章新增主角的家人：`william`（爸爸，燭匠）、`mona`（媽媽）、`lulu`（妹妹，四歲），各一張 `neutral` 立繪和一張地圖立牌；爸爸另要一張舉著長桿吹街燈的地圖立牌。插圖一張 `ch-g0-last-line--t01`（騎士坐在小凳子上切洋蔥） | [`npc-list.md`](npc-list.md) 三人的條目，`scene-list.md` 序章那一段 |
-| 1 | `cast-035` | 還沒有立牌或立繪的人物，剩下的繼續畫，先畫支線多的 | [`scene-objects.md`](scene-objects.md)「要畫的人物」，外觀看 [`npc-list.md`](npc-list.md) |
-| 2 | `straw-pile` | 麥稈堆由 16 捆改成 14 捆（三年級故事改為十四年前） | `assets/map` 的麥稈堆 |
-| 3 | `station-pages-2` | 路邊故事與小站的插圖，還缺 62 張 | `scene-list.md` 裡 `w`、`s` 開頭 |
-| 4 | `quest-pages-<地點>` | 支線插圖，還缺 139 張：岔路旅店、封印書庫、風鈴哨塔、東境哨站、回頭礁、東橋，一個地點一條分支 | `scene-list.md` 裡 `q` 開頭 |
-| 5 | `summer-props` | 暑假四個地點還在借圖的物件，先畫十二個風鈴、軍旗、藍門、小燈臺 | `scene-objects.md`「要畫的物件」 |
-| 6 | `wayside-near` | 大道旁觀察牌的近景版：蝶、蛙、鳥、蟹 | [`map-art-list.md`](map-art-list.md) |
+| 1 | `old-city-040` | **長明城整座翻新成舊城**：十二件城堡與遺跡、龍塔、空蕩大廳與王座、遇見希爾薇的插圖，之後換街屋、地面和遠景。遊戲已經用暫代圖接好 | [`everlight-old-city.md`](everlight-old-city.md) 第四節 |
+| 1 | `lords-040` | 三位塔主的立繪：`elaine`、`maree`、`rhodes` 各三張 `neutral`、`weary`、`exposed`，`maree` 加一張提燈點亮的 `lit`；再加地圖立牌三面。`exposed` 是停下來想起一件事，不要畫成害怕或認罪：伊蓮舉著一隻手指，數到一半；羅德拿著一張紙，皺眉，真的想不起來 | [`npc-list.md`](npc-list.md) 三人的條目，伊蓮另看 `assets/ref/npc-elaine.webp` |
+| 1 | `prologue-040` | 主角的家人：`william`（爸爸，燭匠）、`mona`（媽媽）、`lulu`（妹妹，四歲），各一張 `neutral` 立繪和地圖立牌；爸爸另要一張舉著長桿點街燈的立牌。插圖一張 `ch-g0-last-line--t01`（騎士坐在小凳子上切洋蔥） | `npc-list.md` 三人的條目，`scene-list.md` 序章 |
+| 2 | `foes-040-g4` | 四年級五隻新對手，每隻三張（`blank`、`charge`、`restored`）加紋章：`beam-giant`、`lamp-moth`、`scraped-sheep`、`river-serpent`、`waiting-boots`。另畫灰白老馬 `lost-courier-horse` 一套，檔名加 `-grey`，不改原圖 | [`monster-list.md`](monster-list.md) |
+| 2 | `foes-040-g6` | 六年級五隻：`scale-sentinel`、`star-hound`、`quill-harpy`、`tide-choir`、`last-footprint` | `monster-list.md` |
+| 2 | `foes-040-g7` | 國一五隻：`pass-latch`、`absent-slip`、`door-keeper`、`nodding-gavel`、`leaning-wall` | `src/content/foes.json` 的描述與 `monster-list.md` |
+| 3 | `stage-040-g4` | 戰鬥背景五張：`seven-wells`、`evening-bell`、`parchment-mill`、`cloud-pasture`、`old-ferry` | 檔名 `assets/battle/<地點>.webp`，規格同 `thunder-cliff.webp`；樣子看 `src/content/maps/<地點>.json` |
+| 3 | `stage-040-g6` | 戰鬥背景六張：`north-store`、`scale-tower`、`star-tower`、`book-tower`、`tide-tower`、`road-tower` | 同上 |
+| 3 | `duel-040` | 五、六年級的戰鬥：關鍵時刻停下來問、首領破綻用讀過的證據、自選難題 | [`battle-depth.md`](battle-depth.md) |
 
-- 石磨鎮、無聲穀窖、三燈港、雷痕崖的支線插圖 211 張都收到了，謝謝，圖和劇本都對得上。
-- 0.3.3 把故事名、章節名和結局名都改過，畫之前請看最新的劇本。檔名用節點代號，沒有改。
+### 第二批：主線插圖，畫多少收多少
+
+| 分支 | 內容 | 清單 |
+|---|---|---|
+| `pages-g4` | 四年級主線，缺 86 張 | [`scene-list.md`](scene-list.md) 裡 `ch-g4`、`m4` 開頭 |
+| `pages-g6` | 六年級主線四章，缺 105 張 | `ch-g6`、`m6` 開頭 |
+| `pages-main-g5` | 五年級改寫後的新插圖，缺 50 張 | `ch-g5`、`m5` 開頭 |
+
+三年級主線的新插圖由 Muse 畫（`agent/muse/pages-main-g3`），不要重複。每一幕先畫 `t01`，讓每一幕至少有一張，再回頭補其他節點。
+
+### 第三批：人物與物件
+
+| 分支 | 內容 | 清單 |
+|---|---|---|
+| `cast-040` | 還沒有立牌或立繪的人物，共 137 位。先畫主線出現兩幕以上的；代號寫「—」的，用 `npc-list.md` 同名條目的代號 | [`scene-objects.md`](scene-objects.md)「要畫的人物」 |
+| `props-040` | 借用中的地圖物件。先畫七井的秤（粗麻繩吊著，秤桿中間綁鈴鐺）、三號坑口、伙房、晚鐘號的船艙、羊皮紙坊、牧舍，再畫十二個風鈴、軍旗、藍門、小燈臺 | `scene-objects.md`「要畫的物件」 |
+| `straw-pile` | 麥稈堆由 16 捆改成 14 捆 | `assets/map` 的麥稈堆 |
+
+### 可以等到 0.4.0 以後
+
+支線插圖 `quest-pages-<地點>`、路邊故事與小站插圖 `station-pages-2`、大道旁觀察牌的近景 `wayside-near`。國一的主線插圖、戰鬥背景與人物，等國一四章進遊戲後另列清單。
+
+### 畫之前請注意
+
+- 葛蘭在四年級沒有出場，四年級任何一張都不要畫他。門後的女人只畫門縫透出來的光，不畫臉。
+- 椅背後面的字、灰渡、刮頁，任何圖都不要畫出來。
+- 希爾薇在六年級下學期〈急信摺角上的名字〉走後不在隊伍裡，直到暑假最後一幕才回來。中間的插圖不要畫她。
+- 圖上不寫字，文字由程式排。檔名用節點代號，畫之前看最新的劇本。
 - 三年級故事改成十四年前，四張還沒畫的圖，數量照新的說明：`m3-eleventh-ring--c03` 十三條布條、`q3-leaf-says--c06` 十一顆豆子和十四本、`q3-sixteen-soles--a01` 十四片、`q3-east-on-top--t01` 十四張。
-- 0.4.0 正在改寫三、五年級主線，並新寫四、六年級與國一。主線的新圖等交班清單出來再畫；支線、路邊故事不受影響。
-- 要知道還缺哪幾張，執行 `bun assets/runtime/capacity/audit.ts --list`。
+- 要知道還缺哪幾張，執行 `bun assets/runtime/capacity/audit.ts --list`。圖放進對應資料夾再跑 `bun run content` 就會自動換上。
 
 ## 0.3.1 的工作包（已由上面取代，留作紀錄）
 

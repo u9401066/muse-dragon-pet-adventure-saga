@@ -1,0 +1,962 @@
+{
+  "questId": "m6-i-do-not-agree",
+  "title": "羅德交出關門的鑰匙",
+  "curriculum": [
+    "數 S-6-2",
+    "數 S-6-1",
+    "國 Ca-III-2"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "road-tower",
+  "giver": "愛爾莎",
+  "note": "愛爾莎把一個布包放在地圖室的地板上，打開來是九片舊地圖。她說，這一次她不拼，她想請畫圖的人自己拼。",
+  "needs": [
+    "done:m6-four-villages"
+  ],
+  "cast": {
+    "rhodes": "羅德",
+    "hagen": "哈根",
+    "elsa": "愛爾莎",
+    "carlo": "卡洛",
+    "order-rider": "送命令的騎士"
+  },
+  "beats": [
+    {
+      "object": "floor-map",
+      "at": "a01",
+      "until": "b01",
+      "objective": "愛爾莎把九片舊地圖放在地圖室。到大地圖旁邊去"
+    },
+    {
+      "object": "map-corner",
+      "at": "b01",
+      "until": "c01",
+      "objective": "舊圖上有一格沒有字。湊近去看看"
+    },
+    {
+      "object": "rhodes",
+      "at": "c01",
+      "until": "d01",
+      "objective": "羅德的手指停在那一格上。聽他要說什麼"
+    },
+    {
+      "object": "rhodes",
+      "at": "d01",
+      "objective": "羅德從衣領裡拉出一條繩子。去看看上面掛著什麼"
+    }
+  ],
+  "changes": [
+    {
+      "object": "floor-map",
+      "talk": [
+        "矮桌上並排放著新的圖和一塊畫滿格子的布。布上面有兩條河，一條舊的，一條新的。",
+        "新圖上，每一個渡口旁邊都多了一行鉛筆字：「去問河邊的人。」"
+      ]
+    },
+    {
+      "object": "map-corner",
+      "talk": [
+        "架子空了一格。舊圖送給你了，原來放圖的地方擺著一雙補好的靴子。"
+      ]
+    },
+    {
+      "object": "rhodes",
+      "talk": [
+        "你是哪一站的孩子？走很遠嗎？……這個，我是不是每天都問你？",
+        "今天早上我出去走了一圈。繩子那一頭是哈根，他說我們走到第一口井就回來。水很甜。"
+      ]
+    },
+    {
+      "object": "hagen",
+      "talk": [
+        "我現在每天早上念三樣東西給他聽。先念他是誰，再念十四個名字，最後念那兩個字。他聽到那兩個字，會自己站起來。"
+      ]
+    },
+    {
+      "object": "elsa",
+      "talk": [
+        "我要留下來，把河重新畫一次。元帥負責走，我負責記。他一天可以忘三次，河在哪一邊，我就跟他說三次。"
+      ]
+    },
+    {
+      "object": "boot-shelf",
+      "talk": [
+        "那雙很小的靴子還在。旁邊多了一雙新的，尺寸寫著你的名字，紙條上說：「回來拿。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月十三日，下著小雨。地圖室的地上鋪了一塊乾淨的布，愛爾莎跪在旁邊，把九片舊圖一片一片放上去。去年她在客棧裡把它貼好了，貼得很漂亮，前幾天又沿著原來的裂痕，一片一片拆開。",
+      "en": "On August 13th, it was raining. Elsa put nine pieces of an old map on a clean cloth. Last year she had put them together. Now she had taken them apart again.",
+      "listen": "pieces",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "妳貼了那麼久，為什麼又拆掉？",
+      "en": "You worked so hard on it! Why did you take it apart?",
+      "listen": "apart",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "elsa",
+      "text": "因為去年是我一個人看懂的。這張圖有兩個人該看，一個是撕圖的，一個是畫圖的。……撕圖的那個，已經看完了。",
+      "en": "Last year, only I looked at it. But two people need to see this map. One tore it, and one drew it. The one who tore it is finished.",
+      "listen": "drew",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "羅德走過來，蹲下。他先看見紙的邊邊都是裂的，用手指摸了一下，沒有問是誰撕的。他把九片全部翻到正面，又把每一片都轉了轉，轉到上面朝北，才開始動手。",
+      "en": "Rhodes knelt down. He touched the torn edges, but he did not ask who tore them. He turned every piece until north was at the top.",
+      "listen": "north",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "他拼圖的時候，沒有看裂痕，手自己照著一個順序走。他是照什麼先後放的？",
+      "hint": "想想看，畫圖的人說過，哪些東西不會走，哪些東西會走",
+      "items": [
+        "先放畫著兩個山尖的那一片",
+        "再放有井的那一片",
+        "然後放大路，跟井對齊",
+        "最後才放河，放得很輕，沒有壓緊"
+      ],
+      "explanation": "山不會走，井不會走，路要人去搬才會走，河自己會走。第九片上寫的規矩，他忘了是誰寫的，手卻還照著做。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "……我跟了他三十四年，從來沒有看過他拼圖。他拼得好像每天都在拼。",
+      "en": "I served him for thirty-four years. I never saw him put a map together. He does it like something he does every day.",
+      "listen": "together",
+      "next": "m1"
+    },
+    "m1": {
+      "type": "mend",
+      "prompt": "河邊還有幾片小碎紙，字小得像芝麻。照裂開的地方，把畫圖的人寫在河邊的話拼回去。",
+      "title": "河邊的小字",
+      "cols": 2,
+      "pieces": [
+        "這裡水淺，養牛的人說，他的牛",
+        "會自己走過去，走得比他快",
+        "柳樹底下有人賣梨，我買了一個，",
+        "她硬要塞給我兩個，說路很遠",
+        "擺渡的人說，霧大的時候不要找船，",
+        "站著喊三聲，對岸會有人應"
+      ],
+      "explanation": "三句都接上了。畫圖的人不只畫了河，他把河邊每一個跟他說過話的人，都寫在旁邊。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "rhodes",
+      "expr": "smile",
+      "text": "這個人話很多。……畫一條河，寫了三個人。這樣很好，迷路的時候，可以去找他們。",
+      "en": "This man talks a lot. He drew one river and wrote about three people. That is good. If you are lost, you can go and find them.",
+      "listen": "lost",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "第九片還在愛爾莎手上。那是她藏在靴子裡十六年的一片，摺痕都發亮了。她把它放在羅德的手心，就把手收回去了。他把它放進右下角，剛剛好，那張圖就完整了。",
+      "en": "Elsa still had the ninth piece. She had hidden it in her boot for sixteen years. She put it in his hand, and he put it in its place. The map was whole.",
+      "listen": "ninth",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "哈根把新的那張圖也攤開，放在旁邊。新圖的紙還很白，路比舊的多，東西卻都畫得比較小。羅德站起來，把三根手指併在一起，放在新圖上，從北岸的路口，量到河邊的渡口。",
+      "en": "Hagen put the new map next to it. Rhodes laid three fingers on the new map, from the road to the river.",
+      "listen": "fingers",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "兩張圖的角落",
+      "text": "【舊圖的角落】　三百九十三年冬天\n\n一根手指，八公里。我的手指。你的比較細，自己量一量再走。\n\n　　三、河會走。我來的時候，它在這裡。你來的時候，先看看它還在不在。\n　　四、不知道的，問住在河邊的人。他們每年都在數。\n\n【新圖的角落】　四百二十三年，書塔抄\n\n一根手指，十六公里。\n全國五條大路，都在上面。沒有畫上去的，就是沒有路。\n\n【愛爾莎拿尺量的，寫在另外一張紙上】\n\n從北岸的路口到渡口，新圖上三根手指。\n同一段路，舊圖上六根手指。\n兩張圖上的山，形狀一模一樣，角度也一樣，只有大小不一樣。\n兩張圖上的河，形狀不一樣。",
+      "questions": [
+        {
+          "id": "m6-i-do-not-agree-p01-1",
+          "level": "interpret",
+          "prompt": "從北岸的路口到渡口，照軍隊一天走二十四公里，要走幾天？",
+          "choices": [
+            "一天",
+            "兩天",
+            "三天",
+            "六天"
+          ],
+          "answer": 1,
+          "explanation": "新圖三根手指，3 × 16 = 48 公里；舊圖六根手指，6 × 8 = 48 公里。兩張圖量出來一樣遠，48 ÷ 24 = 2 天。"
+        },
+        {
+          "id": "m6-i-do-not-agree-p01-2",
+          "level": "infer",
+          "prompt": "山的形狀一樣，河的形狀不一樣。把兩張圖畫成一樣大，再疊起來，會看見什麼？",
+          "choices": [
+            "山疊不上，河也疊不上，是舊圖畫錯了",
+            "山和河全部都疊得上，只是顏色不一樣",
+            "山疊得上，河疊不上，是河搬了家",
+            "河疊得上，山疊不上，因為山比較高"
+          ],
+          "answer": 2,
+          "explanation": "形狀一樣、角度一樣，只是大小不同，畫成一樣大就會疊在一起，山就是這樣。河怎麼畫也疊不上，因為它已經不在原來的地方。"
+        },
+        {
+          "id": "m6-i-do-not-agree-p01-3",
+          "level": "evaluate",
+          "prompt": "新圖寫「沒有畫上去的，就是沒有路。」畫舊圖的人看了，最可能會說什麼？",
+          "choices": [
+            "說得對，走路的人只要相信圖就好",
+            "說得對，圖越大張，就越不會畫錯",
+            "不對，圖上的字太小，應該寫大一點",
+            "不對，圖上沒有的，去問當地的人"
+          ],
+          "answer": 3,
+          "explanation": "舊圖的第四條寫著，不知道的，問住在河邊的人。他知道圖會漏，也會舊。新圖把話反過來說了，好像人要聽圖的。"
+        }
+      ],
+      "next": "a08b"
+    },
+    "a08b": {
+      "type": "narration",
+      "text": "你想親眼看看。你在舊圖上打了格子，一格一根手指寬，再拿一塊大布，也打一樣多的格子，照著舊圖一格一格畫過去。愛爾莎說，格子畫多大都可以，只要每一格都畫得一樣大。",
+      "en": "You wanted to see it with your own eyes. You drew squares on the old map and copied them, one by one, onto a big cloth.",
+      "listen": "squares",
+      "next": "a08c"
+    },
+    "a08c": {
+      "type": "choice",
+      "prompt": "舊圖一根手指是八公里，新圖一根手指是十六公里。要讓舊圖跟新圖一樣大，布上的格子要怎麼畫？",
+      "options": [
+        {
+          "text": "每一格的邊長，畫成原來的兩倍。",
+          "next": "a08d"
+        },
+        {
+          "text": "每一格的邊長，畫成原來的一半。",
+          "next": "a08e"
+        }
+      ]
+    },
+    "a08d": {
+      "type": "narration",
+      "text": "你畫到一半就覺得怪怪的。布越畫越大，比新圖大了好多，山都跑到桌子外面去了。你重新算一次，同一段路，舊圖六根手指，新圖三根，要縮成一半才對。你換了一塊布。",
+      "en": "The cloth became too big. The mountains ran off the table! Six fingers on the old map were only three on the new one. So you had to make it smaller.",
+      "listen": "smaller",
+      "next": "a08f"
+    },
+    "a08e": {
+      "type": "narration",
+      "text": "同一段路，舊圖六根手指，新圖三根，剛好一半。你畫得很小心，小龍幫你壓著布的四個角。邊長是一半，一個大格子裡面，剛好排得下四個小格子，牠數了兩遍。",
+      "en": "Six fingers on the old map were three on the new one, so every side was half as long. The dragon held the cloth for you and counted the squares.",
+      "listen": "half",
+      "next": "a08f"
+    },
+    "a08f": {
+      "type": "narration",
+      "text": "你們把布蓋在新圖上，對著窗子看。兩個山尖疊上去了，井也疊上去了，一點也沒有歪。只有河，兩條河，一條在這裡，一條在那裡，中間空出一大塊，什麼字也沒有寫。",
+      "en": "You put the cloth over the new map and held it up to the window. The mountains met. The wells met. But there were two rivers, far apart.",
+      "listen": "rivers",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "testify",
+      "speaker": "rhodes",
+      "prompt": "羅德量完，很有把握地說了三句話。哪幾句和圖的角落對不上？",
+      "claims": [
+        {
+          "text": "三根手指，一天。很近，明天一早出發，天黑就到。",
+          "evidence": "new",
+          "reply": "……換過圖了。我的手還在走舊的那一張。"
+        },
+        {
+          "text": "我沒有走慢。從前沒有，現在也沒有。"
+        },
+        {
+          "text": "渡口就在河邊。沿著水走，一定找得到。",
+          "evidence": "ask",
+          "reply": "這個人說得對。我要是遇到他，我會跟他說，你那張圖，我應該先讀最後一片。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "new",
+          "title": "新圖的角落",
+          "quote": "一根手指，十六公里。"
+        },
+        {
+          "id": "ask",
+          "title": "舊圖的第九片",
+          "quote": "四、不知道的，問住在河邊的人。他們每年都在數。"
+        },
+        {
+          "id": "size",
+          "title": "愛爾莎量的",
+          "quote": "兩張圖上的山，形狀一模一樣"
+        }
+      ],
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "他說「我要是遇到他」的時候，伸手把舊圖的邊邊壓平。那隻手上有一塊圓圓的舊疤，是蠟油燙的。圖角上也有一滴蠟，跟那塊疤一樣大。愛爾莎看見了，把臉轉到旁邊。",
+      "en": "\"I would like to meet him,\" said Rhodes. There was a small round mark on his hand, from hot wax. On the corner of the map, there was a drop of wax of the same size.",
+      "listen": "wax",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "choice",
+      "prompt": "你想告訴他，那個人就是他自己。你想……",
+      "options": [
+        {
+          "text": "告訴他：這張圖是您畫的。",
+          "next": "a12a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "told-mapmaker"
+            }
+          ]
+        },
+        {
+          "text": "先不說，問他：您想跟那個人說什麼？",
+          "next": "a12b"
+        }
+      ]
+    },
+    "a12a": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "我畫的？……那我從前還不錯嘛。後來怎麼了？",
+      "en": "I drew this? Then I was not bad, back then. What happened to me?",
+      "listen": "happened",
+      "next": "a13"
+    },
+    "a12b": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "跟他說……謝謝他問了三十一戶人家。跟他說，後面那個人偷懶，沒有再去問。",
+      "en": "I would thank him for asking thirty-one families. And I would tell him, the next man was lazy. He did not go back and ask.",
+      "listen": "lazy",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "屋子裡只聽得見雨聲。沒有人回答得出來。他後來做的每一件事，你現在都知道理由了，每一個理由你都聽得懂。可是把它們接在一起，就接成了一張誰也走不到的圖。",
+      "en": "No one could answer. You knew what he had done, and you knew the reasons. Every reason made sense. But together, they made a map that went nowhere.",
+      "listen": "reasons",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "雨停了，窗子打開，光斜斜地照在舊圖上。你趴在旁邊，把愛爾莎的每一條河、每一口井都看了一遍，看到渡口旁邊，手停住了。那裡有一格，什麼字也沒有。",
+      "en": "The rain stopped, and light fell on the old map. You looked at every river and every well. Next to the river crossing, there was an empty space.",
+      "listen": "empty",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "不是漏寫的。旁邊的字都讓開了，留下兩個字那麼寬，中間乾乾淨淨。你在旅店的五張紀錄上見過它，在行軍手記的封面上也見過它，在書塔裁掉的那一頁旁邊，也見過它。",
+      "en": "Two words had been there once. You had seen this same empty space before, on five old papers, on the cover of the march book, and in the book tower.",
+      "listen": "cover",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "是那個地方。……去年大家把五張紙疊起來，對著燈，兩個字都站出來了！我氣都吸好了，正要念，它就跑掉了！",
+      "en": "It is that place. Last year, we held five papers up to the lamp, and there were the words! I was ready to read them out, and then they ran away!",
+      "listen": "lamp",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你記得那一次。每個人都看見了，每個人都差一點就念出來。後來你想起來，最氣的是筆就放在桌上，沒有一個人先拿起來。你從那天起，睡覺也把炭筆放在枕頭底下。",
+      "en": "You remembered that night. The pencil was right there on the table, and no one picked it up. Since then, you have slept with a pencil under your pillow.",
+      "listen": "pillow",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "elsa",
+      "text": "我試過了，用燈照，用水噴，斜著看。我連哪一年去過那裡都記得，就是念不出來。",
+      "en": "I tried a lamp. I tried water. I looked from the side. I remember the year I went there, but I can't say its name.",
+      "listen": "side",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你把心石拿出來，靠近那一格。心石亮了一下，又暗下去，像一個人張開嘴，又想不起要說什麼。小龍聞了聞，說那裡只有紙的味道。哈根也看了，愛爾莎也看了，卡洛也被叫進來看了。",
+      "en": "You held your heartstone over the space. It shone, and then it went dark. The dragon smelled only paper. Hagen looked, and Elsa looked, and Carlo came in and looked.",
+      "listen": "dark",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "我看不出來。……倒是元帥的靴子，這兩天又磨得好快。你們有沒有發現，他在屋子裡走路，走的不是圓圈了。",
+      "en": "I can't see anything. But look at the marshal's boots. He is walking around this room again, and it is not a circle now.",
+      "listen": "circle",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "手指走的路",
+      "text": "沒有人叫羅德過來看。\n\n是他自己走過來的。他本來在架子旁邊收鞋釘，收著收著，就走到舊圖前面，把披風往後面一撥，慢慢地趴了下來。六十八歲的人，趴下去要分好幾次，先一隻膝蓋，再一隻膝蓋，再兩隻手。哈根伸手要扶，他沒有看見。\n\n他把右手的食指放在圖上。\n\n不是放在那一格。他放在很上面，放在北邊那兩個山尖的中間，然後開始往下走。\n\n他的手指走得很慢。它不走大路，它沿著河走。走到水淺的地方，抬起來，輕輕跨過去。走到柳樹那裡，它停了一下，像在讓人把梨子塞進手裡。你們四個人圍在旁邊，連小龍都把嘴巴閉緊，怕呼氣把紙吹動。\n\n每年冬天，他都一個人往東邊走。哈根跟你說過，元帥回來的時候什麼也說不出來，只有靴子是破的。你一直以為，他是去找那十四個人。你現在才想到，那十四個人，原來也是要去一個地方的。他派他們去的。他後來自己每年去的。他去過那麼多次，腳底磨出那麼多個圓圈，每一次都停在同一條邊邊上，喊，等，再喊。\n\n他忘了自己下過什麼令。忘了老兵的臉。忘了哪一間房間是他的。\n\n他的手指還在走。它走過井，在那裡轉了一個小小的彎，你看新圖上沒有這個彎，愛爾莎卻點了點頭，她的嘴唇說，對，那裡有一道石牆，要繞過去。\n\n它走進那一格的邊邊，停住。\n\n羅德的眉頭皺起來了。他的手指在那裡轉，轉了一圈，又轉一圈，跟靴子底下磨出來的一模一樣。你聽見哈根在你後面，把氣吸進去，沒有吐出來。你想起東橋上的那些泥腳印，走到差一點點的地方，就回頭。\n\n你很想幫他推一下。你沒有動。\n\n你把炭筆握在手上，手札翻到空白的一頁，放在膝蓋上。你的手心在流汗，筆滑了一下，你趕快抓緊。\n\n他的手指不轉了。\n\n它往前踏了一步，踏進那個什麼也沒有的格子裡，站好。\n\n羅德的嘴唇動了一下。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "屋子裡靜得聽得見屋簷滴水，一滴，兩滴。羅德看著自己的手指，好像那是別人的手，走到了一個地方，正在等他開口介紹。他清了清喉嚨，念得很平常，像在念一塊路牌。",
+      "en": "It was so quiet that you could hear water falling from the roof. Rhodes looked at his own finger. Then he read, in a plain voice, like a man reading a road sign.",
+      "listen": "plain",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "灰渡。",
+      "en": "Greyferry.",
+      "listen": "Greyferry",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "筆已經在紙上了。你一筆一筆寫，沒有抬頭，寫完第一個，寫第二個，寫得太用力，紙背面都凸起來。寫完你用手壓著，等它不見。一下，兩下，七下。它還在那裡。",
+      "en": "Your pencil was already moving. You wrote the first word, and then the second. You put your hand over them and waited for them to go. You counted to seven. They were still there.",
+      "listen": "already",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "……那是什麼地方？",
+      "en": "What place is that?",
+      "listen": "place",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "他抬起頭，看著你，看著哈根，看著愛爾莎，一個一個看過去。他是真的想知道。愛爾莎把手伸出去，又收回來，抓著自己的圍裙。她十七年前就想好了要怎麼罵他，沒有想過要回答這一句。",
+      "en": "He looked at each of you. He really wanted to know. Elsa had thought for seventeen years about how to shout at him. She had never thought about answering this.",
+      "listen": "answering",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "elsa",
+      "expr": "sad",
+      "text": "是您要去的地方，元帥。我們走了五天。……我們晚到了三天。",
+      "en": "It is the place you were going to, sir. We walked for five days. We were three days late.",
+      "listen": "late",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "晚了三天。……那現在去，還來得及嗎？",
+      "en": "Three days late. If we go now, are we still in time?",
+      "listen": "still",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "哈根把臉轉過去看牆。牆邊的十四雙靴子，鞋尖朝著門。你想說來不及了，都十七年了。你又想到書塔那面牆，想到門外面還有二十一個人，你就不知道該怎麼說了。",
+      "en": "Hagen turned to the wall. You wanted to say, \"No, it has been seventeen years.\" Then you thought of the twenty-one people outside the gate, and you did not know what to say.",
+      "listen": "outside",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我記住了。……我現在在心裡念，一直念，我睡覺也要念。學徒，你念一次給我聽，不要給別人聽，我要看看我們兩個念的是不是一樣。",
+      "en": "I will remember it. I am saying it in my head, again and again. Say it to me, very quietly. I want to know if we say it the same way.",
+      "listen": "same",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "你低下頭，在牠的耳朵旁邊念了一次。牠也在你的耳朵旁邊念了一次。一樣的。念完，你發現自己的眼睛溼溼的，你不認得那個地方，也沒有去過，可是你跑了四年，才跑到它的門口。",
+      "en": "You said it in the dragon's ear, and the dragon said it in yours. It was the same. You had never been to that place. But it took you four years to get to its door.",
+      "listen": "ear",
+      "next": "c13a"
+    },
+    "c13a": {
+      "type": "choice",
+      "prompt": "字還在。可是你信不過一張紙，也信不過自己。你想……",
+      "options": [
+        {
+          "text": "照著手札抄，抄五張，一人帶一張。",
+          "next": "c13b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "copied-five"
+            }
+          ]
+        },
+        {
+          "text": "把筆傳下去，請每個人自己寫一次。",
+          "next": "c13c",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "each-wrote"
+            }
+          ]
+        }
+      ]
+    },
+    "c13b": {
+      "type": "narration",
+      "text": "你抄得很慢，抄一張，請小龍對一張，再請哈根對一張。兩個人看過，才算一張。你在書塔答不出來的那一題，你還是沒有答案，可是手已經先這樣做了。五張紙，五個人各自收在不同的地方。",
+      "en": "You copied it five times. The dragon checked every paper, and then Hagen checked it again. Everyone put one in a different place.",
+      "listen": "checked",
+      "next": "c13d"
+    },
+    "c13c": {
+      "type": "narration",
+      "text": "哈根寫得歪歪的，愛爾莎寫得像在畫圖，卡洛把字刻在一塊鞋底皮上。小龍用爪子沾墨，寫了兩團，誰也看不懂，牠自己看得懂。五個人寫的都不一樣，一念出來，卻是同一個地方。",
+      "en": "Hagen's words were not straight. Elsa's looked like a picture. Carlo cut them into a piece of leather. They all looked different, but it was the same place.",
+      "listen": "leather",
+      "next": "c13d"
+    },
+    "c13d": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "收好了。……我把我的放在路砧底下。那塊鐵我搬不動，別人也搬不動。",
+      "en": "I have a safe place for mine. It's under my anvil. I can't move that thing, and no one else can.",
+      "listen": "safe",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "羅德走到命令架旁邊，翻了翻，抽出最下面那一張，是第一百八十九戶。「想回去」那一格打著勾，後面空著。他看看你的手札，照著描，一筆一筆，把那兩個字寫進去。",
+      "en": "Rhodes took one paper from the shelf. It was his own, number one hundred and eighty-nine. \"I want to go back\" was marked, but the place was empty. He looked at your notebook and wrote the name in.",
+      "listen": "number",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "這樣就齊了。一戶也沒有空著的。",
+      "en": "Now it is finished. No paper is empty any more.",
+      "listen": "finished",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "吃晚餐的時候，哈根照樣站直，念那十四個名字。羅德也站直了聽。念完，他沒有說再念一次。他低頭看自己手上那張第一百八十九戶，又看看牆邊的靴子，很慢很慢地開口。",
+      "en": "At dinner, Hagen read the fourteen names again. This time, Rhodes did not say, \"Again.\" He looked at his paper, and then he looked at the boots by the wall.",
+      "listen": "dinner",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "這十四個人，是要去這裡嗎？",
+      "en": "These fourteen people, were they going to this place?",
+      "listen": "fourteen",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "hagen",
+      "expr": "sad",
+      "text": "是，元帥。是您畫的路。",
+      "en": "Yes, sir. You drew the way for them.",
+      "listen": "drew",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "他點點頭，沒有再問。他把自己的碗推到桌子中間，去櫃子裡又拿了十四個碗，一個一個擺上去，每一個都盛了一點湯。那鍋湯就變得很淺。你們五個人喝剩下的，誰也沒有說不夠。",
+      "en": "He nodded. Then he took fourteen more bowls and put a little soup in every one. There was not much left for the rest of you. No one said a word about it.",
+      "listen": "bowls",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "塔裡的人說，他每次煮湯都會多煮，誰也勸不動。……大家一直以為，他就是喜歡煮多一點。",
+      "en": "People here say he always makes too much soup. They thought he just liked to make a lot.",
+      "listen": "soup",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "喝完湯，你去找他。你把話想好了，不是十二句，只有一句。梨坡關的門關了十五年，門外面還有二十一個人，要進去找他們，就要有鑰匙。小龍叫你把背挺直，你就把背挺直了。",
+      "en": "That night, you went to see him. You had only one thing to say. \"There are twenty-one people outside Pear Pass. We want to open the gate. We need the key.\"",
+      "listen": "gate",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "rhodes",
+      "expr": "determined",
+      "text": "不准。",
+      "en": "No.",
+      "listen": "No",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "他說得好快，連想都沒有想。前面這一個月，他對誰都客客氣氣的，你差一點忘了他是一個元帥。小龍往你後面縮了一步。哈根站在門邊，低著頭，什麼也沒有說。",
+      "en": "He said it at once. He had been so gentle all month. You had almost forgotten that he was a marshal. The dragon stepped behind you.",
+      "listen": "gentle",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "進去十個，少十個。再進去四個，少四個。這個數目，今天早上有人念給我聽。你們要進去幾個？",
+      "en": "Ten went in, and ten were lost. Then four went in, and four were lost. Someone read it to me this morning. How many of you want to go in?",
+      "listen": "lost",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "choice",
+      "prompt": "他在等你說一個數目。你想說……",
+      "options": [
+        {
+          "text": "我們會很小心，不會少。",
+          "next": "d06a"
+        },
+        {
+          "text": "五個。……我不知道會不會少。",
+          "next": "d06b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "said-dont-know"
+            }
+          ]
+        }
+      ]
+    },
+    "d06a": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "他們也很小心。最小的那個，還跟我說他閉著眼睛都會走。……是誰跟我說的？",
+      "en": "They were careful, too. The youngest one told me, \"I can walk it with my eyes closed.\" Who told me that?",
+      "listen": "careful",
+      "next": "d07"
+    },
+    "d06b": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "……不知道。你是第一個這樣回答的。從前每一個來找我的，都說不會。",
+      "en": "You don't know. You are the first one to say that. All the others told me, \"No one will be lost.\"",
+      "listen": "first",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "你回答不出來。你想起衡塔、星塔、書塔，每一次你都以為，只要把對的證據放在桌上就好了。可是他沒有說錯。真的有人會少。你站在那裡，把手伸進口袋，摸到了一張摺起來的紙。",
+      "en": "You had no answer, because he was right. Someone could be lost. You put your hand in your pocket and felt a piece of paper.",
+      "listen": "pocket",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "是三年級抄的那一張。你把它打開，沒有遞給他，自己念了起來。你念到第五條，他的背挺直了。你念第六條，念得很慢：「少了一個，不准關門。去找。」",
+      "en": "It was the order you had copied in third grade. You read it out loud. \"Number six. If one is missing, do not close the gate. Go and find him.\"",
+      "listen": "loud",
+      "next": "d08a"
+    },
+    "d08a": {
+      "type": "narration",
+      "text": "你再拿出另一張，是昨天他自己寫的新命令。最後一句是：「天黑以前少了一個，不要等天亮，去找。」你把兩張並排放在桌上。一張是十年前想的，一張是昨天想的，怕的都是同一件事。",
+      "en": "You took out another paper, yesterday's new order. \"If one is missing at dark, do not wait for morning. Go and find him.\" You put them next to each other. The words were different, but they were afraid of the same thing.",
+      "listen": "missing",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "我不贊成",
+      "text": "羅德沒有馬上說話。\n\n他把兩張紙都拿過去，一張一張，自己又看了一次。外面的蟲叫得很響。蠟燭燒了一截，哈根走過來，換了一根新的，再走回門邊去站好。\n\n「少了一個，不准關門。」他說，「這是誰……」他停下來，自己搖了搖頭，「是我。你們說過了。」\n\n「是您。」哈根說。\n\n「那我為什麼關門？」\n\n哈根的喉嚨動了一下。「那一夜白追過來了，元帥。不關，整個國家都要沒有了。您關的時候，跟它說，先關著，天亮再開。」\n\n「後來呢？」\n\n「後來……」哈根說，「天亮了很多次。」\n\n羅德坐在椅子上，坐了很久。他把手伸進衣領裡，拉出一條細細的皮繩，繩子上掛著一把鑰匙。鐵的，很長，齒都磨圓了。你看見他的胸口有一道印子，跟鑰匙的形狀一樣，掛了十五年，皮膚都認得它了。\n\n「這個，」他說，「我每天早上摸到，都不知道是開哪裡的。我想，丟了會不會有人找，所以一直掛著。」\n\n「是梨坡關的。」哈根說。\n\n「梨坡關。」他跟著念，念得很生。他把皮繩從頭上拿下來，鉤到耳朵，他自己解開。他把鑰匙放在你的手心，沒有放開，他的手包著你的手，很大，很粗，暖暖的。\n\n「我不贊成。」他說。\n\n你抬起頭看他。\n\n「我不贊成。」他又說了一次，一個字一個字說，好像怕自己明天就忘了，要趁今天說清楚，「裡面看不見路，喊了也沒有人應。會走路的進去，也沒有出來。你幾歲？」\n\n「十三。」\n\n「傑米那年十七。」哈根在門邊說，聲音很輕。\n\n「你比他還小四歲。」羅德說，「你問我一百次，我都是這一句。」\n\n「那您為什麼……」\n\n「因為紙上寫，少了，就去找。」他說，「紙上沒有寫，要我贊成。」\n\n小龍把頭從你背後伸出來，看看他，又看看你。\n\n「去的人，要回來。」羅德說，「你答應我。不要說不會少。說你會回來。」\n\n你張開嘴巴。你在路上答應過好多人好多事，有的做到了，有的晚了一天。你把手上的鑰匙握緊，它被他掛得好暖。\n\n「我會回來。」你說，「我們去幾個，就回來幾個。我會數。」\n\n他這才把手放開。他放得很慢，先是小指頭，再來是別的指頭，最後才是大拇指。",
+      "glossary": [
+        {
+          "word": "不贊成",
+          "meaning": "心裡不同意，覺得不應該這樣做"
+        }
+      ],
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "哈根送你們到樓梯口。塔裡的人告訴過他，十五年來，每年都有人來求這把鑰匙，有的哭，有的罵，元帥一次也沒有給過。他搓了搓光光的頭，從你的領子後面變出一顆豆子，這次沒有掉。",
+      "en": "Hagen walked you to the stairs. \"Every year, people asked him for that key,\" he said. \"He never gave it to anyone.\" Then he took a bean from behind your collar, and this time it did not fall.",
+      "listen": "collar",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "carlo",
+      "text": "等一下。還有這個，我想你們應該看看。他每換一雙靴子，就叫我把這張紙從舊的拿出來，放到新的裡面。我問他是什麼，他說不知道，可是要帶著。",
+      "en": "Wait. You should see this, too. Every time he gets new boots, he tells me to put this paper inside them. \"I don't know what it is,\" he says, \"but I must carry it.\"",
+      "listen": "carry",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "是第四條紙邊。放在腳底下走了十五年，紙軟得像布，墨卻還在。你把它跟葛蘭、伊蓮、瑪芮的排在一起。還是讀不出來，可是看得出缺哪裡了。只剩最後一條，在賽勒斯那裡。",
+      "en": "It was the fourth strip of paper. He had walked on it for fifteen years. You put it with the other three. Now only one was missing. Cyrus had it.",
+      "listen": "fourth",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "羅德後來把那張舊圖也給了你，九片疊好，用布包起來。愛爾莎沒有意見。她說這張圖有人撕過，有人藏過，現在該有人拿去走一走了，走壞了也沒有關係。",
+      "en": "Rhodes gave you the old map, too. Elsa was happy about that. \"Someone tore it, and someone hid it,\" she said. \"Now someone should walk with it.\"",
+      "listen": "hid",
+      "next": "d12a"
+    },
+    "d12a": {
+      "type": "narration",
+      "text": "那天夜裡你睡不著，每隔一會兒就把手札打開來看。兩個字都在。小龍也沒有睡，牠的嘴巴一直動，沒有出聲。牠說牠不敢停，一停下來，不知道還有沒有人在念。",
+      "en": "That night, you opened your notebook again and again. The two words were still there. The dragon's mouth was moving. \"I can't stop,\" it whispered. \"What if no one else is saying it?\"",
+      "listen": "whispered",
+      "next": "d12b"
+    },
+    "d12b": {
+      "type": "narration",
+      "text": "你叫牠聽。隔壁房間，愛爾莎一面畫圖一面念，念得像在哼歌。樓下，哈根在門口搓繩子，搓一下，念一次。卡洛敲鞋釘，叩叩，兩下，停一停，又叩叩。小龍聽了一會兒，才把頭放在你的腳上睡了。",
+      "en": "\"Listen,\" you said. In the next room, Elsa was saying it. Downstairs, Hagen was saying it, too. Carlo's hammer went knock, knock. The dragon listened, and then it slept.",
+      "listen": "hammer",
+      "next": "d12c"
+    },
+    "d12c": {
+      "type": "narration",
+      "text": "天還沒亮，你聽見樓下有聲音。羅德蹲在地圖室裡，把十四雙靴子一雙一雙拿起來，倒過來搖一搖，再放回原來的地方。他的領子拉開了，胸口那道鑰匙的印子紅紅的，他一直用手去摸。",
+      "en": "Before the sun was up, you heard a noise. Rhodes was on the floor with the fourteen pairs of boots. He turned each one over and shook it. His hand went to his neck again and again.",
+      "listen": "shook",
+      "next": "d12d"
+    },
+    "d12d": {
+      "type": "line",
+      "speaker": "rhodes",
+      "expr": "sad",
+      "text": "不見了。我掛著的，一把鐵的。……我不知道它是開哪裡的。可是丟了，一定有人進不去。",
+      "en": "It's gone. It was iron, and I wore it here. I don't know which door it opens. But if I lost it, someone can't get in.",
+      "listen": "iron",
+      "next": "d12e"
+    },
+    "d12e": {
+      "type": "narration",
+      "text": "他找過床底下，找過井邊，找過喝水的木桶，袖子溼到手肘。他找了一整個晚上，沒有叫醒任何人。你的手按在自己胸口，鑰匙就在那裡，被你睡得暖暖的。你差一點說不出話來。",
+      "en": "He had looked under his bed and by the well. He had looked all night, and he had not called anyone for help. The key was warm under your shirt. It was hard to speak.",
+      "listen": "shirt",
+      "next": "d12f"
+    },
+    "d12f": {
+      "type": "choice",
+      "prompt": "你想……",
+      "options": [
+        {
+          "text": "拿出來給他看，說：「沒有丟。您交給我了。」",
+          "next": "d12g"
+        },
+        {
+          "text": "把鑰匙放回他手上，等他自己想。",
+          "next": "d12h"
+        }
+      ]
+    },
+    "d12g": {
+      "type": "narration",
+      "text": "他看看鑰匙，又看看你，問你是哪一站的，走很遠嗎。你一樣一樣回答，說到要去把人找回來，他就不說話了。他蹲在那裡，手還抓著一隻靴子，臉慢慢變得很嚴肅。",
+      "en": "He looked at the key, and then at you. \"Are you going far?\" he asked. You told him everything again. When you said, \"We are going to find them,\" he stopped talking.",
+      "listen": "everything",
+      "next": "d12i"
+    },
+    "d12h": {
+      "type": "narration",
+      "text": "他用拇指摸著鑰匙的齒，從頭摸到尾，摸了兩遍。他沒有想起來。可是他把繩子拉開，看看長短，自己低下頭要掛，又停住了。他抬頭看你，問你，這個，是不是有人急著要用？你說是。",
+      "en": "He felt the key with his thumb. He did not remember. He wanted to put it on again, but he stopped and looked at you. \"Does someone need this?\" he asked. \"Yes,\" you said.",
+      "listen": "need",
+      "next": "d12i"
+    },
+    "d12i": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "我不贊成。……你把繩子打兩個結。一個會鬆。",
+      "en": "I do not agree. But tie the string with two knots. One is not enough.",
+      "listen": "knots",
+      "next": "d12j"
+    },
+    "d12j": {
+      "type": "narration",
+      "text": "你的眼淚一下子就掉下來了。他昨天說過的話，全部都不見了，這一句還在。他有點慌，在口袋裡找了半天，找到一顆小小的鞋釘，放在你手上，說這個給你，不要哭。",
+      "en": "Your tears came at once. He had lost every word from last night, but not that one. He looked worried. He found a small shoe nail in his pocket and gave it to you. \"Here,\" he said. \"Don't cry.\"",
+      "listen": "nail",
+      "next": "d12k"
+    },
+    "d12k": {
+      "type": "narration",
+      "text": "你們一起把靴子排好，鞋尖朝門，一雙一雙對齊。排到傑米那一雙，他把鬆掉的鞋帶重新綁過，綁了兩個結，手很快，一下也沒有停。窗子外面，天慢慢亮了。",
+      "en": "Together, you put the boots back, one pair after another. He tied Jamie's laces again, with two knots. His hands were quick and sure. Outside, it was getting light.",
+      "listen": "laces",
+      "next": "d12l"
+    },
+    "d12l": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他把我的名字忘了，把鑰匙也忘了，為什麼「我不贊成」沒有忘？",
+      "en": "He forgot my name, and he forgot the key. Why didn't he forget \"I do not agree\"?",
+      "listen": "forgot",
+      "next": "d12m"
+    },
+    "d12m": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "……他也沒有忘記罵我走太快。罵了三十年，今天早上又罵了一次。我聽了好高興，走得更快了。",
+      "en": "He didn't forget to shout at me for walking too fast, either. He has done it for thirty years. He did it again this morning, and I was so happy that I walked even faster.",
+      "listen": "faster",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "你們幫愛爾莎重新量河，又住了幾天。八月十九日，送命令的騎士從北邊回來，這次袋子裡只有信。有一封是學徒庭的老師寫給你的，她的「的」字，最後一點總是點得特別遠。",
+      "en": "You stayed a few more days and helped Elsa measure the river again. On August 19th, the rider came back from the north. There was a letter for you. It was from your teacher in Everlight.",
+      "listen": "teacher",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "老師的信",
+      "text": "給路塔的你和小龍：\n\n露露說你們在東邊，所以我寫到路塔，請他們幫忙轉。\n\n書塔的賽勒斯大人派人來說，八月三十一日中午，他要在長明塔前面宣布一件事，請各地都派人來聽。告示已經貼滿全城，沒有寫是什麼事。\n\n我教了二十年的書，沒有看過他離開書塔。\n\n城裡最近有一點奇怪。字沒有白得比較快，可是大家說話變少了。孩子上課，問完問題會先看看旁邊。昨天有一個一年級的，寫錯了字，把整張紙吃下去了。我問他為什麼，他說：「這樣就沒有錯了。」\n\n你從前寫錯字，都用手指抹成一團黑，抹得整張臉都是。我罵過你，現在想起來，很想再看一次。\n\n要是來得及，就回來吧。\n\n　　　　　　　　　　老師\n\n又：城門的騎士說，有人看見希爾薇從東邊往回走。我沒有看見，不敢說是真的。",
+      "questions": [
+        {
+          "id": "m6-i-do-not-agree-p02-1",
+          "level": "retrieve",
+          "prompt": "賽勒斯要在哪一天、哪裡宣布事情？",
+          "choices": [
+            "八月十三日，在書塔的大廳",
+            "八月三十一日，在學徒庭",
+            "八月三十一日，長明塔前面",
+            "沒有寫哪一天，只說很快"
+          ],
+          "answer": 2,
+          "explanation": "信上寫：「八月三十一日中午，他要在長明塔前面宣布一件事。」"
+        },
+        {
+          "id": "m6-i-do-not-agree-p02-2",
+          "level": "infer",
+          "prompt": "一年級的孩子把寫錯的紙吃下去。老師寫這件事，是想讓你看見什麼？",
+          "choices": [
+            "大家越來越怕寫錯，連孩子也是",
+            "學徒庭的午餐不夠，孩子會肚子餓",
+            "一年級的孩子太調皮，需要人來管",
+            "城裡的紙越來越貴，不可以浪費"
+          ],
+          "answer": 0,
+          "explanation": "前面她說大家說話變少了，問完問題會先看旁邊。吃紙的孩子說「這樣就沒有錯了」，他不是餓，是怕。"
+        },
+        {
+          "id": "m6-i-do-not-agree-p02-3",
+          "level": "interpret",
+          "prompt": "「我罵過你，現在想起來，很想再看一次。」老師現在怎麼想寫錯字這件事？",
+          "choices": [
+            "她還在生氣，覺得你那時候太不小心",
+            "她忘了你寫過什麼字，想請你再寫一次",
+            "她覺得臉弄髒了，要記得去洗乾淨",
+            "她覺得，敢寫錯、敢抹掉，是一件好事"
+          ],
+          "answer": 3,
+          "explanation": "你抹得滿臉都是黑的，那時候她覺得是麻煩。看見有孩子怕到把紙吃掉，她才發現，不怕寫錯有多難得。"
+        }
+      ],
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "希爾薇往回走了！她往我們家的方向走了！……學徒，你走快一點，你為什麼在綁鞋帶？",
+      "en": "Sylvie is going back! She's going home! Why are you tying your shoes? Hurry up!",
+      "listen": "shoes",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "你的手一直抖，鞋帶綁了三次才綁好，打了兩個結。掛鑰匙的繩子，你也照他說的打了兩個結，塞進衣服裡。鐵貼著胸口，一開始是冰的，走到門口就暖了。",
+      "en": "Your hands were shaking. You tied your shoes with two knots. You put two knots in the string of the key, too, just as he had told you. At first the key was cold, but by the door it was warm.",
+      "listen": "knots",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "choice",
+      "prompt": "羅德站在路口的里程石旁邊送你們。他等一下就會忘記你們是誰。你想……",
+      "options": [
+        {
+          "text": "走到遠遠的地方，回頭，對他揮手。",
+          "next": "d17a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "waved-back"
+            }
+          ]
+        },
+        {
+          "text": "走回去，把他的手舉起來，教他先揮。",
+          "next": "d17b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "taught-wave"
+            }
+          ]
+        }
+      ]
+    },
+    "d17a": {
+      "type": "narration",
+      "text": "霧很薄，看得很清楚。你把手舉得高高的，揮了一下，又揮一下。羅德站在那裡，看著你。他沒有低頭看別的東西。他把手舉起來了，舉得好高，一直揮，揮到你們轉過了那個彎。",
+      "en": "You turned around and waved. Rhodes was watching. He did not look down. He put his hand up high and waved, and he did not stop until you were gone.",
+      "listen": "waved",
+      "next": "d18"
+    },
+    "d17b": {
+      "type": "narration",
+      "text": "你把他的手舉起來，搖一搖。他學得很認真，問你這個是什麼時候用的。你說，有人要走的時候用的。你們走遠了，回頭看，他還在那裡揮，揮得跟你教的一模一樣，一下也沒有停。",
+      "en": "You lifted his hand and moved it from side to side. \"When do I do this?\" he asked. \"When someone is leaving,\" you said. When you looked back, he was still waving.",
+      "listen": "leaving",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "塔的下面，紅繩一條一條收起來了，守路的人把木欄鋸成椅子。你走了很久，小龍才小聲地問，他說不贊成，是不是還在生我們的氣。你摸了摸胸口的鑰匙，說你不知道。",
+      "en": "They were taking down the red ropes. \"He said he does not agree,\" said the dragon. \"Is he angry with us?\" You touched the key. \"I don't know,\" you said.",
+      "listen": "agree",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "grey-ferry",
+      "title": "我把那兩個字寫下來了",
+      "entry": "九片舊地圖拼好了，渡口旁邊有一格，誰也看不見。羅德的手指沿著河走進去，念出兩個字，然後問我那是什麼地方。這次我的筆在手上，寫下來了，沒有不見。他把梨坡關的鑰匙給我，說：「我不贊成。去的人，要回來。」還有第四條紙邊和那張舊圖。老師寫信來，賽勒斯八月三十一日要在長明塔前說話。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "homing-stone"
+        }
+      ]
+    }
+  }
+}

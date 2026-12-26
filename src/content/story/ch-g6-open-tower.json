@@ -5,7 +5,7 @@
     "數 N-6-5",
     "社 Ac-III-4"
   ],
-  "status": "draft",
+  "status": "published",
   "gradeBand": [
     6,
     7
@@ -15,53 +15,715 @@
   },
   "cast": {
     "las": "拉斯",
-    "glenn": "葛蘭"
+    "glenn": "葛蘭",
+    "apprentice": "林妮",
+    "girl": "排隊的小女孩",
+    "man": "扛空袋子的叔叔",
+    "woman": "煮湯的太太",
+    "joanna": "喬安",
+    "peg": "佩格"
   },
   "startNode": "t01",
   "nodes": {
     "t01": {
+      "type": "tale",
+      "title": "往衡塔的路上全是空袋子",
+      "text": "東橋那張長桌上的五張白紙，後來由希爾薇收進勤務本子裡帶走了。一張紙寫一個人：葛蘭在算幾天份的糧，伊蓮在數剩下的日子，賽勒斯抄書抄到手發抖，瑪芮催著船廠造船，羅德一個接一個搬村子。這五個人住的地方隔著好幾天的路，可是八月二十五日那天下午，大家把日期一張一張對起來，看著看著都安靜了。他們像是聽見了同一口鐘，正往同一天趕。鐘什麼時候會響，誰也不肯說。寇爾說，要問，就先去問葛蘭大人，五個人裡面他最肯回信。\n\n你們八月三十一日回到長明城，在家裡住了三個晚上。九月三日早上出門，媽媽往你的背包塞了九塊麵餅。你說走八天就到，她還是多給一塊。第九塊用紙包著，紙上畫了一條龍，所以那一塊沒有走出城門就被吃掉了。\n\n長明城到衡塔有一百二十五公里。前四天什麼事也沒有。小龍現在跟一匹小馬差不多高，走累了就飛一小段，飛累了就說牠是為了陪你們才下來走的。每天晚上，希爾薇把那五張紙拿出來看一遍，再照原來的摺痕摺回去。\n\n第五天，路上開始有人跟你們走同一個方向。\n\n先是一位扛著空麻袋的叔叔，接著是推著空車的一對夫妻，再來是一整群人，帶著鍋子、棉被和睡著的小孩。到了第七天，前面和後面都是人，每個人都帶著袋子，沒有一個袋子裡有東西。這麼多人一起走路，你只聽得見腳步聲和輪子聲。\n\n「你們鎮上的糧車，也沒有來？」叔叔問你。\n\n往年夏天收完麥子，各鎮先把麥子送上衡塔。衡塔算好每一鎮有幾個人、要吃幾天，再裝上車，把冬天的糧一趟一趟送下來。今年麥子照樣送上去了，前面幾趟車也都到了，只有八月下旬的最後一趟沒有來。每一鎮都有人領到了，也都有人還在等。有人在鎮口等了兩天，有人等到家裡的缸見了底，後來不知道是哪一鎮的人先開口，說，我們自己去領。\n\n「我們不是來領糧的。」你說。\n\n「那你們沒有帶袋子？」叔叔很同情地看著你們三個，從肩膀上的三個空袋子裡抽出一個，要送給你。你說真的不用，他好像鬆了一口氣，又把袋子放回肩膀上。\n\n那天晚上，大家睡在路邊的打穀場。有人生火，就有人把鍋子端過來，一戶丟一把豆子，一戶丟半根蘿蔔，煮成一大鍋誰也說不出名字的湯。圍著火的人有十幾個，來自四個鎮，彼此都不認識，說話很客氣，碗裡只盛半滿，說自己吃不了那麼多。你把媽媽的麵餅撕開來分。小龍盯著每一塊餅從你的手上走到別人的嘴裡，一句話也沒有說，你覺得牠真的長大了。\n\n九月十一日中午，你們看見了衡塔。\n\n塔是灰色的石頭砌的，外牆上一層一層刻著十一個鎮的名字。塔門關著。從塔門口一直到大路邊，整個廣場上都是人和空車，一條粗繩子來回繞了六圈，把他們圍成彎彎曲曲的一長排。有人在繩子旁邊搭棚子煮湯，有人躺在車板上睡覺，帽子蓋著臉。小孩子在大人的腿中間鑽來鑽去，玩了好幾天，已經不知道還有什麼可以玩。你從這一頭看到那一頭，想數一數有多少人，數到三百就亂了。\n\n「要排隊喔。」還沒有走到隊伍的尾巴，就有一位太太很客氣地告訴你們。\n\n這時候風從塔那邊吹過來，帶著一股晒過太陽的麥子味。你看見前面一整排的人，鼻子都跟著動了一下。\n\n我的主角在手札裡記那一天，寫了兩千個人，寫了六圈繩子。最後一行，寫的是那個味道。",
+      "glossary": [
+        {
+          "word": "勤務",
+          "meaning": "分配給自己做的工作"
+        },
+        {
+          "word": "棚子",
+          "meaning": "用木頭和布搭起來，只有屋頂的小屋"
+        }
+      ],
+      "next": "a01"
+    },
+    "a01": {
       "type": "narration",
-      "text": "木牌上寫著：「各鎮冬糧，請自己來領。」從塔門口到路邊，全是人和空車，大約有兩千個人。往年都是糧車送下山，今年路封了，大家只好自己走來。",
-      "en": "Two thousand people are waiting at the tower.",
+      "text": "排隊的木牌釘在隊伍中間，好讓前後的人都看得到。牌子寫著：「各鎮冬糧，請自己來領。」下面加了三行小字：「三條路封了。糧車少了六輛。對不起。」",
+      "en": "The board says, \"Please come and get your winter grain.\" Under it are three small lines about closed roads and lost carts.",
+      "listen": "board",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "三條路是路塔封的，他們說封了比較安全。少掉的六輛車，是在往海邊的路上被船廠截走的。兩件事加在一起，最後一趟車就下不了山了。",
+      "en": "The road tower closed three roads. The shipyard took six carts. So the last carts of grain cannot go down the mountain.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "木牌最底下，還有人用炭筆畫了一道一道的線，數自己排了幾天。最長的一排有九道。畫線的人畫到後來，線都歪了，大概是一面睡覺一面畫的。",
+      "en": "Someone has drawn a line for each day of waiting. The longest row has nine lines.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我數完前面所有的帽子了，一百零四頂！然後有一個人把帽子拿下來搔頭，我就要重數。你們可以叫他不要搔嗎？",
+      "en": "I counted one hundred and four hats! Then a man took his hat off, and I had to start again.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "我也會數！兩千個人，就是兩千個肚子。我聽到好多個在叫。",
+      "en": "I can count too! Two thousand people have two thousand hungry stomachs.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "扛空袋子的叔叔一到就去打聽，麥子在塔裡，為什麼還不發。他回來說，要發糧，得先有名單，誰是哪一鎮的，家裡幾個人。各鎮的名單夏天送去書塔核對了，到今天還沒有還回來。",
+      "en": "To give out grain, the tower needs the lists of names. But the lists are at the book tower, and they have not come back.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "man",
+      "text": "沒有名單，葛蘭大人不敢發。他說發錯一家，就有另一家領不到。……我聽了，覺得有道理。前面那位大哥說，他也覺得有道理，已經覺得九天了。",
+      "en": "Without the lists, he is afraid to make a mistake. That sounds right to me. The man in front says it sounds right to him too. He has stood here for nine days.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "來，先喝湯。沒有碗的用帽子也可以。你們有鹽嗎？有的話先不要放，問過後面的人再放，前天三鍋都放了三次！",
+      "en": "Have some soup! You can use your hat as a bowl. But ask first before you put in any salt.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你正要伸手接湯，隊伍忽然往兩邊讓開。一個大石斗從空糧車上跳下來，咚，咚，咚，一路跳過廣場。牠搶走一頂帽子，往自己肚子裡一放，量一量，吐出來，又去搶下一頂。",
+      "en": "A big stone measure jumps off a cart. It takes a hat, measures it, spits it out, and runs to the next one.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "surprised",
+      "text": "那是我第五十三頂！還給我，我會數錯的！",
+      "en": "That was hat number fifty-three! Give it back, or I will count wrong!",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "石斗跑了一圈，量了七頂帽子、兩個鍋子，還想量一個嬰兒。每一樣量出來的數目都不一樣，牠越量越急，斗口那條裂縫越裂越開。你趕快把心石握在手裡，擋在嬰兒前面。",
+      "en": "It measures hats, pots, and almost a baby. Every number is different, and it gets more and more upset. You step in front of the baby.",
+      "next": "b1"
+    },
+    "b1": {
+      "type": "battle",
+      "foe": "grain-measure",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "你把牠的名字念完，石斗安靜下來，斗口的裂縫也合上了。牠跳回空車上，端端正正坐好。叔叔把帽子撿起來拍一拍，一頂一頂傳回去，還給前面的人。",
+      "en": "You say its name, and the measure becomes calm. It jumps back onto the cart, and people pass the hats back to their owners.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "neutral",
+      "text": "這個斗從前每年秋天都在量麥子。今年到現在還沒有量過一粒。……換成是我，我也會想找一點東西來量。",
+      "en": "It measures grain every autumn. This year it has measured nothing. I would look for something too.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "希爾薇把湯碗還給煮湯的太太，往塔門口看。門邊站著兩個人，跟隊伍離得遠遠的，既沒有帶空袋子，也沒有推車。他們好像在等同一扇門，彼此卻不說話。",
+      "en": "Two people are standing by the tower door. They have no sacks and no cart. They do not talk to each other.",
+      "listen": "door",
       "next": "b01"
     },
     "b01": {
+      "type": "narration",
+      "text": "走近一看，兩個人你們都認得。留著灰白短鬍子的是拉斯，晚鐘號上煮海帶湯的廚子，錫杯還掛在他的腰上。另一個是書塔的抄寫士林妮，頭髮上插著一枝舊鵝毛筆，鼻尖有一塊墨漬。",
+      "en": "You know both of them. Las is a ship's cook. Linnie is a young scribe from the book tower.",
+      "next": "b02"
+    },
+    "b02": {
       "type": "line",
       "speaker": "las",
-      "text": "我替潮塔的船廠來借一千六百袋。船上有一千兩百個位子，總要有東西吃。我不急，我等葛蘭大人出來。",
-      "en": "We need food for the ships.",
+      "expr": "smile",
+      "text": "是你們啊！這隻龍長這麼大了。我上次煮的湯，牠喝了三碗，那時候牠還可以坐在鍋蓋上。",
+      "en": "It is you! Your dragon is so big now. Last time it could sit on the lid of my pot.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "四碗。第四碗你沒有看見。",
+      "en": "It was four bowls. You did not see the last one.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "拉斯笑出聲來，笑完又低下頭，把帽子摺了一摺。他說，他是替潮塔的船廠來的。船廠造了八條大船，船上有一千兩百個位子。他來跟葛蘭大人借糧，不搶，也不插隊。",
+      "en": "Las laughs, and then he looks down. He came for the shipyard. Eight big ships have seats for twelve hundred people.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "las",
+      "text": "一千六百袋。一千兩百個人，在海上吃兩個月。單子是瑪芮大人算的，我看過，沒有多算。大人說，真的要開船的時候，再去找糧就來不及了。",
+      "en": "We need sixteen hundred sacks. That will feed twelve hundred people at sea for two months. She did not ask for too much.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "一千六百袋不是小數目。門口有兩千個人在等，您看見他們，還開得了口嗎？",
+      "en": "That is a lot of grain. Two thousand people are waiting here. Can you still ask for it?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "las",
+      "expr": "sad",
+      "text": "開不了。所以我站在這裡三天，一句話也沒有說。……可是我自己就是在海上漂了一整夜，讓人家撈起來的。船上有沒有一口吃的，差很多，我知道。",
+      "en": "No, I cannot. So I have stood here for three days and said nothing. But a boat once saved my life. I know what food on a ship means.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "林妮本來一直看著別的地方，聽到這裡，把手上的請借單翻到背面去了。你問她來借什麼。她說，衡塔這十年的帳本，老師要帶回去核對。",
+      "en": "Linnie turns her paper over. She came to take ten years of account books back to her teacher.",
+      "listen": "books",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "核對過的帳，才不會有人說數目是假的。老師說這是為了保護葛蘭大人。我寫了三張請借單，他三次都說，請等一下。",
+      "en": "My teacher wants to check the books. He says it will protect Glenn. I asked three times. He said, \"Please wait.\"",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "各鎮的名單也在你們那裡核對。核對好了嗎？",
+      "en": "You have the lists from the towns too. Are they checked yet?",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "sad",
+      "text": "……還沒有。十一鎮的名單，有四鎮的字跡不一樣，要寫信回去問。信寄出去了，回信大概還在路上。我出門的時候，桌上疊到這裡。",
+      "en": "Not yet. Some pages do not match, so we wrote letters to ask. The answers are still on the way. The papers on the desk were this high.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "她用手比了一下，比到自己的下巴。說完她看見隊伍裡有個小孩正在舔空碗，手就放下來了。她的靴子本來刷得很乾淨，現在上面有一道一道的泥。",
+      "en": "She shows you how high. Then she sees a child licking an empty bowl, and her hand goes down.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "小龍把鼻子湊到兩張單子旁邊聞，聞完左邊聞右邊。一張寫著一千六百袋，一張寫著十年帳本，都蓋了章，都寫著「急件」。可是兩張單子的日期那一格，都空著。",
+      "en": "The dragon smells the two papers. Both say \"urgent.\" But on both papers, the box for the date is empty.",
+      "listen": "empty",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你們急著要，為什麼不寫哪一天要？",
+      "en": "You both say you are in a hurry. Why did you not write the day?",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "las",
+      "text": "瑪芮大人說，日期先空著，到時候就知道。我煮了四十年的飯，第一次有人叫我準備一千兩百人的菜，卻不告訴我哪一天開飯。",
+      "en": "She told us to leave the date empty. I have cooked for forty years. No one ever asked me to cook without telling me the day.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "老師也是這樣說的。……他還說，我不必問。我本來沒有要問，是你們問了，我才覺得應該問。",
+      "en": "My teacher said the same. He also said I did not need to ask. Now I think I should.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "兩個人這時候才第一次看著對方的單子，看了好久。你想起東橋那張長桌。海邊的人不知道，抄書的人也不知道，那麼塔裡那個算糧的人，總該知道了。你走到塔門口，敲了三下。",
+      "en": "The two of them look at each other's papers for the first time. You go to the tower door and knock three times.",
       "next": "c01"
     },
     "c01": {
+      "type": "narration",
+      "text": "開門的是喬安，她讓你們三個從門縫側著身子進去，又把門關上。塔裡很暗，你先聞到麥子，然後才看見麥子。麻袋一層壓著一層，從地上一直堆到屋頂。葛蘭站在梯子上，背對著你們。",
+      "en": "It is dark inside. Sacks of grain go from the floor to the roof. Glenn is standing on a ladder with his back to you.",
+      "listen": "ladder",
+      "next": "c02"
+    },
+    "c02": {
       "type": "line",
       "speaker": "glenn",
-      "text": "書刮白的那九天，誰也不能煮飯。全國要吃二千七百袋，我這裡有。我只是不知道，那是哪一天。",
-      "en": "I have the food. I do not know the day.",
+      "text": "左邊，還是右邊？",
+      "en": "Left or right?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你不知道他在問什麼。他沒有回頭，手掌平平地按在一個麻袋上，像在摸一匹馬的肚子。按完這一袋，再按下一袋，嘴唇一直在動。數到一排的盡頭，他才低下頭來看。",
+      "en": "You do not understand the question. He puts his hand on each sack, one after another, and counts with his lips.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "……是你們。進來的人不是來要左邊的，就是來要右邊的，我問習慣了。你們走了八天？先坐，左邊第三袋可以坐，那一袋我數過了。",
+      "en": "Oh, it is you. People always want the left pile or the right pile. Please sit down. You can sit on the third sack. I have counted it.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "branch",
+      "if": {
+        "flag": "bring-door-book"
+      },
+      "then": "c06a",
+      "else": "c06b"
+    },
+    "c06a": {
+      "type": "narration",
+      "text": "你從背包裡拿出寇爾的門簿，翻到他數了三遍都不夠的那一頁。你說，寇爾要我告訴您，他沒有寫錯。",
+      "en": "You take out the gatekeeper's book. You say, \"Kober wants you to know that he did not write it wrong.\"",
+      "next": "c07a"
+    },
+    "c07a": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "他沒有寫錯。我把他那一頁重算過，算了六次，六次都是他對。……他還說了什麼？",
+      "en": "No, he did not. I checked his page six times. He was right six times. What else did he say?",
+      "next": "c08a"
+    },
+    "c08a": {
+      "type": "narration",
+      "text": "你說，他說他現在有睡覺。葛蘭在梯子上點點頭，點了好幾下。他把那一頁撫平，念了一遍日期，才把簿子還給你，用兩隻手。",
+      "en": "You say, \"He says he sleeps now.\" Glenn nods many times. He gives the book back to you with both hands.",
+      "next": "c09a"
+    },
+    "c09a": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "你替他收著，不要放在我這裡。我這裡的東西，每隔一陣子就有人要拿去核對。",
+      "en": "Please keep it for him. Do not leave it here. People keep taking my things away to check them.",
+      "next": "c10"
+    },
+    "c06b": {
+      "type": "narration",
+      "text": "你把愛爾莎描的那一本薄紙打開，上下兩排，攤在麻袋上。上面一排是五座塔的規矩，下面一排是那年一月的五件事。葛蘭從梯子上下來，彎著腰看。",
+      "en": "You open the thin paper copy. The top row shows the rules of five towers. The bottom row shows five things from that winter.",
+      "next": "c07b"
+    },
+    "c07b": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "四百零五年，書塔收簿子。四百零六年，我收麥子。……我每天看自己這一格，沒有想過它旁邊還有別的格子。",
+      "en": "The book tower took the notebooks one year. The next year, I took the grain. I never looked at the boxes next to mine.",
+      "next": "c08b"
+    },
+    "c08b": {
+      "type": "narration",
+      "text": "他的手指從左邊移到右邊，又移回來，停在自己那一格上。那一格寫著「夠」。他把手指拿開的時候，紙上留下一點點麵粉。",
+      "en": "His finger moves along the row and stops at his own box. In it is one word: \"enough.\"",
+      "next": "c09b"
+    },
+    "c09b": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "這一張留給你。以後要是有人告訴你，這件事是哪一個人弄的，你就把整排拿給他看。",
+      "en": "Keep this. If anyone says that one person did it all, show them the whole row.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "大人，我們是來問一件事的。船廠在趕，書塔在趕，您也在存糧。你們在趕的是哪一天？",
+      "en": "Sir, we have one question. The ships, the books, your grain. What day are you all getting ready for?",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "葛蘭看了看喬安。喬安把摺成四方形的抹布放下，走到門邊，把門縫也關緊了。塔裡只剩下一盞罩著鐵網的燈。葛蘭在最下面那一級梯子坐下來，這樣他的臉就跟你一樣高。",
+      "en": "Glenn looks at Joanna, and she closes the door. He sits down on the lowest step, so his face is as high as yours.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "你看過招牌變白，一塊一塊的。……有一天，那本大書會整本刮白，一個字也不留，重新再寫。三百年前有過一次，風颳了九天。",
+      "en": "You have seen signs turn white, one by one. One day the whole great book will turn white. It happened three hundred years ago. The wind blew for nine days.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "整本？",
+      "en": "The whole book?",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "整本。那九天，火要怎麼生，麥子要怎麼磨，沒有人想得起來。鍋子會在，水會在，麥子也會在。人站在旁邊，不知道該先拿哪一樣。",
+      "en": "The whole book. For nine days, no one will remember how to make a fire or grind wheat. The pot will be there. They will not know what to do with it.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "你想起有一次，燭匠街的一塊招牌白了，做蠟燭的師傅拿著燭芯，站在自己的店裡站了一個下午。那只是一塊招牌。你試著去想每一條街都是那樣，每一家的爐子前面都站著一個人，想到一半就不敢想了。",
+      "en": "You remember a candle maker who forgot his work when one sign turned white. Now you think of every street like that. You have to stop thinking.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "所以要先烤成硬麵餅，分到每一家，到時候拿起來就能吃。太早烤會發霉，太晚烤就來不及。我什麼都算好了，只差一樣。我不知道是哪一天。",
+      "en": "So we must bake hard bread first. If we bake too early, it goes bad. Too late, and there is no time. I only need one thing. I do not know the day.",
+      "next": "o1"
+    },
+    "o1": {
+      "type": "order",
+      "prompt": "葛蘭從袖子裡拿出五支小木籤，一支寫一件事。那九天來以前，要照什麼順序做完？",
+      "items": [
+        "把麥子從塔裡搬出來，送進磨坊",
+        "磨成麵粉，一袋一袋過秤",
+        "揉麵、烤成硬麵餅，放到全涼",
+        "裝上車，送到十一個鎮",
+        "分到每一家，掛在老鼠咬不到的地方"
+      ],
+      "hint": "先想想，手上要有什麼，才做得了下一件",
+      "explanation": "沒有麵粉就烤不成餅，餅沒有涼就裝車會悶壞，車子沒有到，也就分不到每一家。五件事一件接一件，葛蘭算過，最快也要四十天。",
+      "next": "c16a"
+    },
+    "c16a": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "所以要有人提早四十天來告訴我，可以開始烤了。到今天，沒有一個人來跟我說過這句話。",
+      "en": "It takes forty days. Someone must tell me when to start. Until today, no one has told me.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "您也不知道。",
+      "en": "You do not know either.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我猜還有三年。我看書塔收簿子收得多快，看船廠晚上點不點燈。他們急一點，我就猜少一點。三個不知道的人，互相看來看去，猜出來的。",
+      "en": "I guess three more years. I watch how fast the others work. If they hurry, I guess a smaller number. None of us knows.",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "他站起來，提著燈，帶你們走到塔的正中間。這時候你才看清楚，麥子其實分成兩堆，中間留了一條剛好可以走過一個人的路。兩堆的前面立著一塊木板，字寫得很小，一筆一筆都很清楚。",
+      "en": "He takes the lamp and leads you to the middle. Now you see two piles, with a narrow path between them. In front stands a wooden board.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "兩堆麥子",
+      "text": "（立在塔底正中間的木板，葛蘭的字）\n\n左邊四千袋，是最後一趟車沒有送到的冬糧，門口兩千人的，留在家裡等的也算在裡面。一人一天兩瓢，吃九十天。\n一袋九十瓢，一人九十天，剛好兩袋。\n\n右邊二千七百四十袋，是九年多收的那一勺，誰也不可以動。\n全國一天三百袋，九天二千七百袋，多四十袋備用。\n\n有人問：為什麼要備用？\n每年梅雨過後，我把右邊全部搬開來看一次。底下的會返潮，角落的會有老鼠。從前壞掉幾袋，就用當年新收的補回去。前年起不再多收了，以後壞一袋，就少一袋，只能從這四十袋裡面扣。這兩年運氣好，還沒有壞過。\n\n有人問：右邊放著也是放著，先借一點有什麼關係？\n借一袋，就是有四十五個人，那九天裡有一天沒有東西吃。我不知道是哪四十五個人。你知道的話，請先去問他們肯不肯。\n\n（最底下，字更小）\n我也不可以動。",
+      "glossary": [
+        {
+          "word": "備用",
+          "meaning": "先多準備，萬一有需要才拿出來用"
+        },
+        {
+          "word": "返潮",
+          "meaning": "乾的東西又吸到水氣，變得溼溼的"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g6-open-tower-p01-1",
+          "level": "retrieve",
+          "prompt": "左邊那四千袋是給誰吃的？",
+          "choices": [
+            "給全國的人吃九天",
+            "給船廠出海的人吃",
+            "給門口兩千人過冬",
+            "給衡塔的人備用"
+          ],
+          "answer": 2,
+          "explanation": "木板第一行寫著，左邊四千袋是「門口兩千人的」冬糧。兩千人，一人兩袋，剛好四千袋。"
+        },
+        {
+          "id": "ch-g6-open-tower-p01-2",
+          "level": "infer",
+          "prompt": "船廠想借一千六百袋。如果從右邊借走，剩下的大約夠全國吃幾天？",
+          "choices": [
+            "不到四天",
+            "剛好五天",
+            "大約七天",
+            "還夠九天"
+          ],
+          "answer": 0,
+          "explanation": "2,740 − 1,600＝1,140 袋。全國一天三百袋，1,140 ÷ 300＝3.8，還不到四天。"
+        },
+        {
+          "id": "ch-g6-open-tower-p01-3",
+          "level": "infer",
+          "prompt": "葛蘭為什麼要比九天多留四十袋？",
+          "choices": [
+            "想分給自己和喬安吃",
+            "想等價錢好的時候賣掉",
+            "他把九天的數目算錯了",
+            "放久了會壞掉，要補進去"
+          ],
+          "answer": 3,
+          "explanation": "木板上說，底下的會返潮，角落的會有老鼠，前年起又不再多收了，壞掉的只能從四十袋裡扣，所以要先多留。"
+        },
+        {
+          "id": "ch-g6-open-tower-p01-4",
+          "level": "interpret",
+          "prompt": "「我不知道是哪四十五個人。你知道的話，請先去問他們肯不肯。」葛蘭這樣寫，是想告訴來借糧的人什麼？",
+          "choices": [
+            "他記性不好，請別人替他去問",
+            "借走的每一袋，都有真的人要挨餓",
+            "只要那四十五個人答應，就能多借",
+            "四十五個人不多，借走也沒關係"
+          ],
+          "answer": 1,
+          "explanation": "「借一袋」聽起來很少。他把一袋換成四十五個人一天的飯，讓來借的人想到，後面有真的人會餓到。"
+        }
+      ],
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "你從頭讀了兩遍。你本來想問的話，板子上都先回答了。小龍讀到最底下那一行，伸出爪子，把原來搭在右邊麥袋上的尾巴，自己搬了下來。",
+      "en": "You read it twice. The board has already answered all your questions. The dragon quietly takes its tail off the right pile.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "line",
+      "speaker": "glenn",
+      "expr": "neutral",
+      "text": "九年，每秤一袋多收一勺，都在這裡。大歉收那一年送出去一千三百六十袋，剩這些。去年在穀窖，你們問過我，後來那九天是要留給誰的。……我沒有回答。就是留給這九天的。",
+      "en": "For nine years I took one extra scoop from every sack. In one bad year, I sent much of it out. The rest is here. Last winter you asked me who it was for. I did not answer. It is for these nine days.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "這就是您在穀窖不肯寫完的那個「萬一」。貝琪說，話講一半，她晚上會自己想一個最可怕的。",
+      "en": "So this is the \"just in case\" that you would not finish. Becky said half a sentence makes her think of the worst thing.",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "line",
+      "speaker": "glenn",
+      "expr": "sad",
+      "text": "我那時候就想，她想得到的，還沒有這麼可怕。……不說，也有人替我受罪。大家怪過米菈家，我知道。我每天都算到他們家那一行。",
+      "en": "I thought, the true thing is worse than anything she can think of. But people blamed Mira's family because I said nothing. I know. I think of them every day.",
+      "next": "c24"
+    },
+    "c24": {
+      "type": "narration",
+      "text": "他說得很平，沒有替自己求情，也沒有要你原諒他。你準備了八天的問題，還有一大半沒有問，可是你站在兩堆麥子中間，覺得他每一句都對，又覺得有一個地方不對。你說不出來是哪裡。",
+      "en": "He does not ask you to forgive him. Everything he says sounds right. But something is wrong, and you cannot say what it is.",
       "next": "d01"
     },
     "d01": {
+      "type": "narration",
+      "text": "葛蘭走到塔底的大秤旁邊，把手放在秤盤上。大秤的指針停在正中間，一點也不歪。他問你的口氣很認真，像在問一個跟他一樣管了二十年糧食的人。",
+      "en": "Glenn puts his hand on the great scale. He asks if you know a better way. He is very serious.",
+      "listen": "better",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "外面兩千個人，沒有名單。裡面兩堆，一堆是他們的，一堆不能動。你有更好的辦法，就告訴我。",
+      "en": "Two thousand people are outside, and I have no lists. One pile is theirs, and one must not be touched. If you have a better way, tell me.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "你想起穀窖的雪。二十四個人圍著一塊木板，門開了一整天，沒有人多拿一瓢。你連想都不用想，那個答案一直就在你心裡，你從去年冬天就帶著它走了。",
+      "en": "You remember the snow at the granary. Twenty-four people counted together, and no one took extra. You have had this answer since last winter.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "「把門打開。」你說，「大家一起進來數，數目寫在外面，每個人都看得見。在穀窖就是這樣，一瓢也沒有少。」",
+      "en": "\"Open the door,\" you say. \"Let everyone come in and count. That is what we did at the granary.\"",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "穀窖有二十四個人。你吃的那一碗，旁邊那個人看得見。……兩千人那一行，我到現在還是寫「不知道」。",
+      "en": "There were twenty-four people at the granary. The person next to you could see your bowl. For two thousand people, I still write \"I do not know.\"",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "「兩千個人也一樣。」你說，「一樣都是人啊。」",
+      "en": "\"Two thousand is the same,\" you say. \"They are all people.\"",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "要是少了呢？",
+      "en": "And if some goes missing?",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "「不會少的。」你說得很快。希爾薇看了你一眼，好像想說什麼，又沒有說。後來我問過她。她說，她那天也不確定，可是你說得那麼有把握，她就以為是自己想太多了。",
+      "en": "\"It will not,\" you say quickly. Sylvie looks at you, but she says nothing.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "葛蘭看著你，看了很久，沒有生氣，也沒有笑你。你後來才想到，他那個樣子，很像肚子餓了好幾天的人，聽見有人說前面就有飯吃。",
+      "en": "Glenn looks at you for a long time. He is not angry. He looks like a hungry man who has just heard that there is food ahead.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我想一個晚上。……你也想一想。要開，是開一扇，還是兩扇都開？",
+      "en": "Let me think tonight. You think too. If we open it, do we open one door or both?",
+      "next": "d11"
+    },
+    "d11": {
       "type": "choice",
-      "prompt": "葛蘭問你有什麼更好的辦法。你說：「打開門，大家一起數。」",
+      "prompt": "第二天早上，九月十二日。葛蘭把鑰匙拿在手上，等你回答。",
       "options": [
         {
-          "text": "一次開兩扇門，讓大家都看得見。",
-          "next": "end-both"
+          "text": "一次開兩扇，讓大家都看得見。",
+          "next": "d12a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "g6-opened-both"
+            }
+          ]
         },
         {
-          "text": "先開一扇門，讓大家排隊進來看。",
-          "next": "end-one"
+          "text": "先開一扇就好，讓大家排隊進來看。",
+          "next": "d12b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "g6-opened-one"
+            }
+          ]
         }
       ]
+    },
+    "d12a": {
+      "type": "narration",
+      "text": "你說，兩扇都開，走到廣場最後面的人也看得見，誰都不必猜。葛蘭聽完，請喬安把門後面頂了好多年的大木頭搬開。木頭搬走，地上留下一塊顏色比較深的方印。",
+      "en": "You say, \"Both doors, so even the last person can see.\" Joanna moves the old wooden beam from behind the door.",
+      "next": "d13a"
+    },
+    "d13a": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "這扇門，我在這裡做事這麼久，沒有看它兩邊一起開過。……大人，鉸鍊要先上油，不然全國都會聽見。",
+      "en": "I have worked here for so long, and I never saw both doors open. We should oil them first, or the whole country will hear.",
+      "next": "t02"
+    },
+    "d12b": {
+      "type": "narration",
+      "text": "你說，先開一扇，一次進來二十個人，看完再換下一批，比較不會擠。葛蘭想了想，請喬安在門裡的地上用粉筆畫一條線，讓大家照著線走。",
+      "en": "You say, \"One door first. Twenty people at a time.\" Joanna draws a chalk line on the floor for them to follow.",
+      "next": "d13b"
+    },
+    "d13b": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "畫好了。從左邊那堆走過去，繞過大秤，從右邊那堆走回來。……我在彎的地方多畫了兩個腳印，不然一定會有人撞到秤。",
+      "en": "It is ready. People walk past the left pile, around the scale, and back past the right pile.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "門開的那一天",
+      "text": "鑰匙插進鎖孔，轉了兩圈。\n\n廣場上本來有人在吵架，有人在哄小孩，還有人在煮第二鍋湯。門一響，所有的聲音從前面往後面一排一排停下來，最後連煮湯的太太都放下了木勺。門開了，早上的太陽照進塔裡，照在兩堆麥子上，麻袋的邊邊都亮亮的。\n\n沒有人往前跑。\n\n你一直記得這件事。後來發生了那麼多事，你還是記得，門剛開的時候，兩千個人站在原地，看著麥子，沒有一個人往前跑。\n\n第一個走進去的是一位老先生。他把帽子拿在胸前，走到左邊那一堆前面，伸出手，又縮回來，回頭問葛蘭：「可以摸嗎？」\n\n「可以。」葛蘭說，「那是你們的。」\n\n老先生就摸了一下。他後面的人也摸了一下。一個小弟弟踮起腳，把鼻子貼在麻袋上，用力吸了一口氣，然後打了一個很響的噴嚏，前後左右的人都笑了。一位瘦瘦高高的太太抱著一疊摺好的空袋子，每次輪到她，她就說「你先，你先」，讓到後來，她一直站在門口，還沒有走進去。\n\n走到右邊，大家的腳步就慢下來了。\n\n有人把木板上的字念出聲音，念給不識字的人聽。念到「九年多收的那一勺」，念的人停住了。後面的人問，然後呢？他又從頭念了一遍，這一次念得很小聲。\n\n那位扛空袋子的叔叔轉過身來。他一路上都很和氣，這時候臉卻漲得很紅。「大人，」他說，「我們家每次領糧回去，我太太再量一遍，都說好像少了一點點。我說，一定是老鼠咬破了袋子。我們家罵了九年老鼠。」\n\n塔裡沒有人動。葛蘭從大秤旁邊走過來，走到那塊木板前面。你看見他把右手藏進左邊的袖子裡。他的手在抖的時候，才會這樣做。\n\n「沒有老鼠。」他說。他的聲音不大，可是塔裡是空心的，每個字都傳到了屋頂。「是我把秤砣磨輕了。每秤一袋，就多收你們一勺，收了九年，一共四千一百袋。大歉收那年送出去一部分，剩下的都在這裡。你們可以數。」\n\n「收這些要做什麼？」有人在後面喊。\n\n「等一段很壞的日子。」葛蘭說，「那時候沒有人能煮飯，全國要吃九天。」\n\n「哪一天？」\n\n「不知道。」\n\n這句話說出來，人群裡嗡嗡嗡響了一陣。有人說，不知道是哪一天，還要我們少吃一口？有人說，我們村子大歉收那年，收到過十袋，也不知道是誰送的，原來是這裡來的。這兩個人本來不認識，你一句我一句，說到後來，兩個人都沒有再大聲，因為誰也沒有辦法說另外一個人是錯的。\n\n扛袋子的叔叔走到右邊那一堆前面，伸出手，照葛蘭的樣子，一袋一袋按過去。他按了整整一排，回來的時候對葛蘭說：「我數了一排，沒有少。」他說這句話的時候，臉上的紅還沒有退，可是他把帽子戴回去了。\n\n拉斯也進來看了。他站在木板前面，手指頭跟著每一行走，走到最後一行，從懷裡拿出那張一千六百袋的單子，看了一下，又摺起來收回去。「我煮過很多次不夠分的湯。」他對你說，「這一鍋，我不敢伸手。可是我回去要怎麼說呢？」\n\n他身邊的林妮正在抄木板上的字。她抄得很慢，抄完對照一遍，再對照一遍。葛蘭問她，帳本還要不要借。她把紙捲起來，說今天先不用了，然後又小小聲加了一句：「大人，老師也不知道這塊板子上寫了什麼。我可以把這一張帶回去給他看嗎？」\n\n「可以。」葛蘭說，「上面的字，請他一個也不要改。」\n\n那一天，從早上到太陽下山，塔裡一直有人進進出出。大家看完左邊看右邊，數給自己聽，再數給別人聽。到了傍晚，喬安拿著粉筆，在門邊的石頭上寫了兩個數目，一個四千，一個二千七百四十。寫完，葛蘭把粉筆接過去，在底下加了一行字。\n\n「進來看，自己數。」\n\n他寫得很慢，像很久沒有寫過給別人看的字。",
+      "glossary": [
+        {
+          "word": "踮起腳",
+          "meaning": "用腳尖站著，讓自己高一點"
+        },
+        {
+          "word": "大歉收",
+          "meaning": "收成非常不好的一年"
+        }
+      ],
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "天黑了，廣場上的人還在說白天看見的麥子，說得像看了一場戲。喬安問，門要不要關。葛蘭轉過頭來看你。",
+      "en": "It is dark now, and people are still talking about the grain. Joanna asks, \"Should the door be closed?\" Glenn looks at you.",
+      "listen": "closed",
+      "next": "d14a"
+    },
+    "d14a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你今天有沒有看他們的眼睛？左邊那一堆，大家看一眼就放心了。右邊那一堆，他們看了很久。",
+      "en": "Did you watch their eyes today? They looked at the left pile once. They looked at the right pile for a long time.",
+      "next": "d14b"
+    },
+    "d14b": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sleepy",
+      "text": "我也看右邊。右邊疊得比較高，爬起來比較好玩。……我沒有爬，我只有想。",
+      "en": "I looked at the right pile too. It is higher, so it is better for climbing. I did not climb. I only thought about it.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "「不用關。」你說，「大家都數過了，都知道有多少。」葛蘭把鑰匙掛回腰上，沒有上鎖。那天晚上的風從塔門口吹進去，把麥子的味道帶到廣場最遠的地方，你睡在乾草堆上，一下子就睡著了。",
+      "en": "\"Leave it open,\" you say. \"Everyone knows the number now.\" Glenn does not lock the door. You fall asleep quickly on the hay.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "branch",
+      "if": {
+        "flag": "g6-opened-both"
+      },
+      "then": "end-both",
+      "else": "end-one"
     },
     "end-both": {
       "type": "ending",
       "endingId": "open-both",
       "title": "兩扇門都打開了",
-      "entry": "衡塔的麥子一直堆到屋頂。葛蘭說，書刮白的那九天要靠它們。我說，打開門，大家一起數。他把兩扇門都推開，風吹進塔裡，兩千個人一起抬頭看。",
+      "entry": "衡塔的麥子堆到屋頂。葛蘭說，書整本刮白的那九天沒有人能煮飯，右邊那一堆就是為了那九天存的，可是他不知道是哪一天。我說，打開門，大家一起數，兩千個人也一樣。他把兩扇門都推開，第一次當著大家的面，說出多收的那一勺放在哪裡。晚上門沒有關。",
       "rewards": [
         {
           "kind": "coins",
           "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "mill-loaf"
         }
       ]
     },
@@ -69,11 +731,15 @@
       "type": "ending",
       "endingId": "open-one",
       "title": "葛蘭先打開一扇門",
-      "entry": "葛蘭把九天的糧存在塔裡，一直堆到屋頂。他說書刮白的那幾天要靠它們。我說，打開門，大家一起數。他先推開一扇，大家排成一排，慢慢走進去看，沒有人說話。",
+      "entry": "葛蘭把九天的糧存在塔裡，一直堆到屋頂。他說書整本刮白的那幾天，沒有人能煮飯，可是他不知道是哪一天。我說，打開門，大家一起數。他先開一扇，二十個人一批照著粉筆線走，他當著大家的面，說出多收的那一勺放在哪裡。晚上門沒有關。",
       "rewards": [
         {
           "kind": "coins",
           "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "mill-loaf"
         }
       ]
     }

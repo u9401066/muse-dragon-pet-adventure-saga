@@ -6,7 +6,7 @@ import { questionSchema, type Question } from '../src/content/schema.ts';
 import { loreScience, loreSocial } from '../src/engine/loregen.ts';
 
 const SEEDS = 300;
-const LIMIT: Record<number, number> = { 3: 60, 5: 100 };
+const LIMIT: Record<number, number> = { 3: 60, 4: 100, 5: 100, 6: 110, 7: 120 };
 const root = `${import.meta.dir}/..`;
 const spread = (i: number): number => (i * 3331 + 17) % 1_000_000;
 const sides = { science: loreScience, social: loreSocial };
@@ -106,7 +106,7 @@ const units = JSON.parse(readFileSync(`${root}/data/curriculum.json`, 'utf8')) a
 const map = JSON.parse(readFileSync(`${root}/data/curriculum-map.json`, 'utf8')) as { code: string; subject: string; grade: number }[];
 const MAP = { science: '自然科學', social: '社會' };
 
-for (const subject of ['science', 'social'] as const) for (const grade of [3, 5] as const) for (const { id, difficulties } of sides[subject].skills(grade)) for (const d of difficulties) {
+for (const subject of ['science', 'social'] as const) for (const grade of [3, 4, 5, 6, 7] as const) for (const { id, difficulties } of sides[subject].skills(grade)) for (const d of difficulties) {
   test(`${subject} ${grade} 年級 ${id} ${d} 級`, () => {
     const side = sides[subject], seat = [0, 0, 0, 0], points = new Set<string>();
     for (let i = 0; i < SEEDS; i++) {
@@ -131,7 +131,7 @@ for (const subject of ['science', 'social'] as const) for (const grade of [3, 5]
 }
 
 test('消失的知識：題目不說出答案，解析講得出哪件怪事排除了它', () => {
-  for (const [subject, side] of Object.entries(sides)) for (const grade of [3, 5] as const) for (const d of [1, 2, 3] as const) for (let i = 0; i < SEEDS; i++) {
+  for (const [subject, side] of Object.entries(sides)) for (const grade of [3, 4, 5, 6, 7] as const) for (const d of [1, 2, 3] as const) for (let i = 0; i < SEEDS; i++) {
     const q = side.question(grade, 'lorelost', d, i), x = q.choices![q.answer as number]!;
     if (q.prompt.endsWith('同一個東西？')) { expect(q.explanation).toContain('兩件都是少了'); continue; }
     expect(q.prompt).not.toContain(x);
@@ -145,8 +145,8 @@ test('消失的知識：題目不說出答案，解析講得出哪件怪事排�
 
 describe('知識卡', () => {
   const raw = (f: string) => readFileSync(`${root}/data/knowledge/${f}`, 'utf8'), files = readdirSync(`${root}/data/knowledge`);
-  test('四份都合格，代號對得上小註和路邊故事', () => {
-    expect(files.sort()).toEqual(['science-g3.json', 'science-g5.json', 'social-g3.json', 'social-g5.json']);
+  test('十份都合格，代號對得上小註和路邊故事', () => {
+    expect(files.sort()).toEqual(['science', 'social'].flatMap((s) => [3, 4, 5, 6, 7].map((g) => `${s}-g${g}.json`)));
     const notes = readFileSync(`${root}/docs/taiwan-notes.md`, 'utf8'), tales = new Set(readdirSync(`${root}/src/content/roads`).map((f) => f.replace('.json', '')));
     for (const f of files) {
       const k = knowledgeSchema.parse(JSON.parse(raw(f)));
@@ -155,6 +155,13 @@ describe('知識卡', () => {
         if (c.note) expect(notes).toContain(`#### ${c.note} `);
         if (c.story) expect(tales.has(c.story)).toBe(true);
       }
+    }
+  });
+  test('四、六年級和國一的卡片不比三、五年級少', () => {
+    const count = (f: string) => { const k = JSON.parse(raw(f)) as Knowledge; return k.lost.cards.length + k.kinds.reduce((n, d) => n + d.cards.length, 0); };
+    for (const s of ['science', 'social']) {
+      const least = Math.max(count(`${s}-g3.json`), count(`${s}-g5.json`));
+      for (const g of [4, 6, 7]) expect(count(`${s}-g${g}.json`)).toBeGreaterThanOrEqual(least);
     }
   });
   test('用字照臺灣標準，不碰主線留的謎', () => {
@@ -176,7 +183,7 @@ describe('知識卡', () => {
 });
 
 test('不認得的題號不亂出', () => {
-  for (const id of ['', 'science-g3-gen-lorelost-1-1', 'science-g3-gen-lorenone-1-001', 'social-g4-gen-lorelost-1-001', 'science-g5-gen-lorechain-1-001']) for (const side of Object.values(sides)) expect(side.byId(id)).toBeUndefined();
+  for (const id of ['', 'science-g3-gen-lorelost-1-1', 'science-g3-gen-lorenone-1-001', 'social-g8-gen-lorelost-1-001', 'science-g5-gen-lorechain-1-001']) for (const side of Object.values(sides)) expect(side.byId(id)).toBeUndefined();
   expect(loreSocial.byId(loreScience.question(3, 'lorelost', 1, 5).id)).toBeUndefined();
-  for (const side of Object.values(sides)) for (const g of [3, 5] as const) expect(side.skills(g).every((s) => s.id.startsWith('lore'))).toBe(true);
+  for (const side of Object.values(sides)) for (const g of [3, 4, 5, 6, 7] as const) expect(side.skills(g).every((s) => s.id.startsWith('lore'))).toBe(true);
 });

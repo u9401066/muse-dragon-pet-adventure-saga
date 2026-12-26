@@ -2,16 +2,579 @@
   "chapterId": "ch-g4-flour-bin",
   "title": "燈船的麵粉桶是空的",
   "curriculum": ["數 N-4-13", "英 Ac-II-1", "英 C-II-2", "國 Bb-II-4"],
-  "status": "draft",
+  "status": "published",
   "gradeBand": [3, 4],
   "unlock": {"type": "always"},
-  "cast": {"las": "拉斯", "nico": "尼可"},
+  "cast": {"las": "拉斯", "nico": "尼可", "old-sailor": "老水手", "cabin-boy": "小水手", "finn": "芬恩"},
   "startNode": "a01",
   "nodes": {
-    "a01": {"type": "line", "speaker": "las", "text": "門關好，湯會冷！今天是一年最長的夜。先喝海帶湯，等一下幫我們把空船燈放到海上。", "next": "b01"},
-    "b01": {"type": "narration", "text": "麵粉桶是空的，桶底只有一張收據，蓋著一盞燈的印。拉斯說，船廠的工人沒有糧，就來搬燈船的，錢倒是付清了。", "next": "c01"},
-    "c01": {"type": "narration", "text": "尼可的簿子寫著：「二十二點五十分開始，一點二十分結束。」兩個時間後面，寫的是同一天。小龍說，時間倒著走了。", "next": "d01"},
-    "d01": {"type": "line", "speaker": "nico", "text": "我每天晚上都問同一句：“Can you see the light?” 看得見燈嗎？南邊從來沒有回答過。", "next": "x01"},
-    "x01": {"type": "ending", "endingId": "no-answer-tonight", "title": "南邊沒有回答", "entry": "燈船的麵粉被船廠的人搬走了，大家只好天天喝海帶湯。尼可每晚朝南邊打兩個半小時的燈，問看不看得見。我教他在結束那格寫隔天的日期，最後一格還是空的。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "harbor-fish"}]}
+    "a01": {
+      "type": "narration",
+      "text": "冬天的海一點也不平。燈船晚鐘號停在小燈島旁邊，往左晃一下，又往右晃一下，船頭的鐘自己就響了。你們走了九天，又坐了半天的船，上來的時候天快黑了。",
+      "en": "The winter sea was not flat at all. The ship rocked left and right. Its bell rang by itself. You walked for nine days to get here.",
+      "next": "a01a"
+    },
+    "a01a": {
+      "type": "narration",
+      "text": "昨天晚上，你們住在三燈港。瑪莎一看見你，先端湯，再問你冷不冷。三根燈柱都點著，蒂莉說，守燈的班她天天都在排，到現在一個晚上也沒有漏。",
+      "en": "Last night you slept in Three Lamps Harbor. Martha gave you hot soup. All three lamps were on. \"We light them every night,\" said Tilly.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "小龍上船走了三步，三步踩在三個不同的方向。牠抱住一根柱子，把臉貼在上面。",
+      "en": "The little dragon took three steps. It went three different ways. Then it hugged a post.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "地板在呼吸！快叫它停下來！",
+      "en": "The floor is breathing! Tell it to stop!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "las",
+      "text": "門關好，湯會冷！新來的坐那邊，碗用兩隻手拿。船一晃，湯就會自己去找別人！",
+      "en": "Close the door! The soup will get cold! Sit there. Hold your bowl with two hands!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "說話的人叫拉斯，是船上的廚子。鍋子在爐子上哐哐響，他要用喊的。碗裡是海帶湯，盤子上是海帶餅。杯子裡的東西熱熱的，你喝了一口，是海帶茶。",
+      "en": "This was Las, the ship cook. The pots were loud, so he shouted. There was seaweed soup. There was seaweed cake. There was seaweed tea, too.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "我全部吃完了……可是它們現在說，想要出去。",
+      "en": "I ate it all. But now it wants to come out.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "希爾薇抱起牠跑到船邊。海帶湯、海帶餅、海帶茶，照順序回到海裡。一個老水手遞來一片薑，說他在海上五十幾年，第一次看見會暈船的龍。",
+      "en": "Sylvie ran to the side with the dragon. All the seaweed went back to the sea. An old sailor gave the dragon some ginger. \"A seasick dragon! That is new,\" he said.",
+      "next": "a07a"
+    },
+    "a07a": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "expr": "excited",
+      "text": "我帶你們認識船上的人！那是拉斯，那是老水手，上面那個在數數的是尼可。船長有兩個。",
+      "en": "Meet the people on the ship! That is Las. That is the old sailor. The man up there is Niko. And we have two captains.",
+      "next": "a07b"
+    },
+    "a07b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "兩個？他們會不會吵架？",
+      "en": "Two? Do they fight?",
+      "next": "a07c"
+    },
+    "a07c": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "expr": "smile",
+      "text": "不會。一個去三燈港補船帆，春天才回來。另一個在那邊舔腳。",
+      "en": "No. One is in Three Lamps Harbor. He comes back in spring. The other is over there. He is washing his feet.",
+      "next": "a07d"
+    },
+    "a07d": {
+      "type": "narration",
+      "text": "爐子旁邊坐著一隻灰色的胖貓。小水手說牠就叫船長，因為每次有人喊「船長」，牠都比真的船長先到。",
+      "en": "A fat grey cat sat by the fire. Its name was Captain. When people called the captain, the cat always came first.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "las",
+      "text": "你們來得真巧。今晚是一年最長的夜，海上的人都不早睡，要放空船燈。小船上點一盞燈，不坐人。",
+      "en": "You came on a good day. Tonight is the longest night of the year. We put little boats on the sea. Each boat has a lamp, but no people.",
+      "listen": "night",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "沒有人坐，那要叫誰划？",
+      "en": "No people? Then who rows the boat?",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "海會幫忙划。燈是點給還沒有回來的人看的。放的時候要說一句：“Come home.” 回家吧。",
+      "en": "The sea rows it. The lamp is for people who are not back yet. We say, \"Come home.\"",
+      "listen": "home",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "小水手從倉庫抱來一疊紙做的小船，每一艘都抹過蠟，水進不去。船邊留了一塊白白的地方，可以寫名字。他拿給你一艘，又把一小段炭筆塞進你手裡。",
+      "en": "The cabin boy brought some paper boats. They had wax on them, so they were dry inside. Each boat had a white space for a name. He gave you one.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "你想起爸爸。他是點街燈的，今天晚上他要比平常早出門，也要比平常晚回家。媽媽一定把湯放在爐子邊，等他回來才吃。",
+      "en": "You thought of your father. He lit the street lamps at home. Tonight he had to work for a long time. Your mother kept the soup warm for him.",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "小紙船的旁邊空著一塊，可以寫名字。你想……",
+      "options": [
+        {
+          "text": "寫爸爸和媽媽。他們也在等我回家。",
+          "next": "a13a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "lamp-for-home"
+            }
+          ]
+        },
+        {
+          "text": "先空著。我還不知道要寫誰。",
+          "next": "a13b"
+        }
+      ]
+    },
+    "a13a": {
+      "type": "narration",
+      "text": "你寫得很小，兩個人才擠得下。寫到最後一筆，船晃了一下，那一筆拉得好長，差一點寫到船底去。小水手說沒有關係，海看得懂。",
+      "en": "You wrote two small names. The ship rocked, and the last line went very long. \"It is all right,\" said the cabin boy. \"The sea can read it.\"",
+      "next": "t01"
+    },
+    "a13b": {
+      "type": "narration",
+      "text": "你把炭筆還給小水手。他說空著也可以放，有人放了三年空白的船，第四年才想好要寫誰。他把你的船排在他的旁邊。",
+      "en": "You gave the charcoal back. \"No name is all right, too,\" said the cabin boy. He put your boat next to his.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "空船燈",
+      "text": "放燈的地方在船尾。那裡有一道小梯子，可以走到最靠近水的地方。希爾薇先下去站好，一隻手抓著欄杆，另一隻手伸出來，誰要下去，就先抓住她的手。\n\n拉斯第一個。他從船艙裡出來，圍裙還沒有脫。他煮飯的時候喊得整條船都聽得見，這個時候卻一句話也不說。他的小船上沒有寫名字，只畫了一個杯子。他把船放到水上，用手掌推了一下，又蹲在那裡看了一會兒，才上來把手擦乾。\n\n「他每年都畫杯子。」小水手小聲告訴你，「我問過他一次，他就叫我去洗鍋子。」\n\n小水手自己的船上寫著「爸爸」。他爸爸在很遠的船上抓魚，春天才會回來。「他一定會回來啦。」他說，「我是怕他忘記要在哪裡轉彎。」他的貓叫做船長，也跟著走下梯子，把鼻子伸到燈旁邊聞了聞，打了一個噴嚏。燈沒有熄，貓很沒面子地走回去了。\n\n尼可是船上打燈的人，他放的時候嘴巴一直在動。你以為他在祈禱，靠近一聽，他在數：「一，二，三，放。」\n\n輪到你了。水比你想的還要冷，紙船卻穩穩地浮著。你忽然想起爸爸說過，點街燈要從最黑的那條巷子開始點，因為走在那裡的人最害怕。你不知道海上哪裡最黑，只好朝沒有船的那一邊，輕輕推了一下。你照老水手教的，對著它說：“Come home.”\n\n小龍抱著你的腿，也跟著說了一次。牠說得太用力，又去找欄杆了。\n\n最後是老水手。他抱著一個木盒子，裡面有七艘船。他一艘一艘拿出來，一艘一艘點亮，每放一艘，就小聲叫一個名字。那些名字你一個也沒有聽過。放到第五艘，他停下來，搓了搓手指，再把後面的兩個名字叫完。\n\n「好多喔。」小龍說，「那些都是你的……」\n\n希爾薇把手放在牠的頭上，牠就沒有問完。\n\n「都是我認識的人。」老水手自己回答了。他把木盒子蓋起來，蓋得很慢。\n\n你數了一下，海上一共有十一盞燈。\n\n「希爾薇，妳怎麼沒有放？」\n\n「我幫大家點火就好。」她說。她手上那根火柴還沒有熄，火快要燒到她的手指了，她才吹掉。\n\n十一盞燈跟著浪走，高一下，低一下。有一盞轉起圈圈，撞到旁邊那一盞，兩盞就靠在一起漂。小水手的那一盞跑得最快，他高興得在甲板上跳，被拉斯喊了一聲：「不要跳！我的鍋子！」\n\n小龍看了很久。\n\n你也看了很久。你在想，沒有回來的人，不知道有沒有人告訴他們，今天晚上這裡有燈。\n\n「要是它們真的找到人，怎麼辦？」牠問，「船那麼小，人坐不上去。」\n\n「不用坐上去。」老水手說，「在海上，天黑了就什麼都看不見。你只要看得見一盞燈，就知道要往哪裡划，自己就回得來。」\n\n「那要是燈熄了呢？」\n\n老水手沒有回答。他看了看南邊。南邊的海和天黑成一塊，什麼也沒有。\n\n後來燈越漂越遠，分不出哪一盞是誰的了。小水手很肯定地說，最前面那一盞是他的。貓坐在他腳邊，看著同一個地方，一直看到拉斯在船艙裡敲鍋子，叫大家進去。",
+      "glossary": [
+        {
+          "word": "祈禱",
+          "meaning": "在心裡或小聲地把希望說出來"
+        },
+        {
+          "word": "欄杆",
+          "meaning": "船邊擋著人、讓人不會掉下去的木桿"
+        }
+      ],
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "你們要問碼頭的事？船都從哪裡來，問我就對了。你說說看，是載什麼的碼頭？",
+      "en": "You want to ask about a pier? I know many ships. What did they carry there?",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "你把七井的事說給他聽。有第八口井，就在一個碼頭旁邊，從礦場要走三天。井欄矮矮的，水最甜，旁邊長滿了蘆葦。紅色的礦石從前都從那裡上船。可是礦場的人，沒有一個記得碼頭叫什麼。",
+      "en": "You told him about the eighth well. It was by a pier, three days from the mine. The water was sweet. Red stones went on ships there. No one at the mine knew its name.",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "有，有這種船。從東邊一條大河下來，載得滿滿的紅石頭。後來就沒有再來過了。那個碼頭叫……叫……",
+      "en": "Yes, there were ships like that. They came down a big river in the east. They were full of red stones. That pier was called... called...",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "他的嘴巴張著，等那兩個字自己出來。等了好一會兒，他只好把嘴巴閉上，用力搓了搓鬍子。",
+      "en": "His mouth was open. He waited for the name. It did not come. He closed his mouth.",
+      "next": "a17a"
+    },
+    "a17a": {
+      "type": "narration",
+      "text": "你拿出手札，把「東邊的大河」「紅石頭」記下來，碼頭名字的地方先畫一個方格。這種方格，你的手札裡已經有好幾個了。",
+      "en": "You opened your notebook. You wrote \"big river in the east\" and \"red stones\". You drew an empty box for the name.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "奇怪，我昨天還……不對，我昨天也想不起來。冬天往東的船都不開，你們就住到二月底吧。等船開了，再去問東邊來的水手。說不定還沒有問到，那個名字就自己跑回來了。",
+      "en": "That is strange. I did not know it yesterday, either. No ships go east in winter. Stay here until the end of February. Then we can ask more sailors.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "放完燈，你的肚子又餓了。拉斯端來宵夜。你先聞一下，還是海帶。桌上那個裝麵包的籃子空空的，連麵包屑都沒有。",
+      "en": "You were hungry again. Las brought more food. It was seaweed again. The bread basket was empty.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "裝麵粉的桶子很高，你要踮腳才看得到裡面。桶底只有薄薄一層白粉，上面放著一張摺得很整齊的紙。希爾薇抱住你的腰，你把手伸到底，才撈得上來。",
+      "en": "The flour bin was tall. There was only a little flour in it. There was a paper, too. Sylvie held you, and you took it out.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "紙上寫著：「借走麵粉十二袋，照三燈港的價錢付清，請見諒。」底下蓋著一個印，印上是一盞燈。這個印你見過。七井礦場的坑木和麵粉被人載走，也是留下這樣一張紙。",
+      "en": "It said, \"We took twelve bags of flour. We paid. We are sorry.\" There was a lamp on the paper. You saw the same lamp at the mine.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "又是那盞燈！它走到哪裡，就搬到哪裡！",
+      "en": "That lamp again! It takes things everywhere!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "las",
+      "text": "造船的人來搬的。一共六個，帽子都拿在手上。他們說衡塔沒有把糧送到船廠，廠裡的人兩天沒有吃飯了。",
+      "en": "The ship builders took it. There were six of them. They held their hats in their hands. They had no food for two days.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "希爾薇拿出手札翻了翻。九月，船廠拿走礦場的坑木和麵粉。衡塔知道了，就把要給船廠的糧扣下來。船廠沒有東西吃，就來找晚鐘號。",
+      "en": "Sylvie opened her notebook. The ship builders took wood and flour from the mine. So the Scale Tower stopped their food. Then the ship builders came here.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "las",
+      "text": "錢是付了，一個銅板也沒有少。我說不行，可是看到他們的臉，我又把桶子蓋打開了。你去煮煮看，看錢好不好吃！",
+      "en": "They paid me well. I said no first. Then I saw their faces. I opened the bin. But you cannot eat money!",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我們要去搬誰的？",
+      "en": "Then whose food do we take?",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "las",
+      "text": "搬海的。海沒有桶子，也不收錢，每天早上都有新的海帶。",
+      "en": "We take it from the sea. The sea has new seaweed every morning.",
+      "next": "b09a"
+    },
+    "b09a": {
+      "type": "narration",
+      "text": "你幫他們一個一個想。礦場沒有做錯事，船廠餓了兩天，拉斯把麵粉給了餓肚子的人，衡塔的木頭先被拿走了。每一個人說的都有道理，可是晚餐還是海帶。",
+      "en": "You thought about it. The mine did nothing wrong. The builders were hungry. Las was kind. The Scale Tower was angry about the wood. But dinner was still seaweed.",
+      "next": "b09b"
+    },
+    "b09b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "過完節，大家會湊錢去三燈港再買一次。這幾天，你先把海帶當成麵條吃。閉上眼睛，有一點像。",
+      "en": "We will buy flour in Three Lamps Harbor soon. For now, close your eyes. Seaweed is a little like noodles.",
+      "next": "b09c"
+    },
+    "b09c": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "我閉上了。是閉著眼睛的海帶。",
+      "en": "I closed my eyes. It is still seaweed.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "小水手拿著三塊木牌跑進來，貓在後面追那條晃來晃去的繩子。前天颳大風，木牌全部掉了，他撿得回來，可是忘記哪一塊要掛哪裡。上面寫的都是海語。",
+      "en": "The cabin boy ran in with three signs. The wind took them down. Now he did not know where they went. They had sea words on them.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你帶著木牌去問人。賣東西的芬恩剛把布蓋在貨架上，看見你走過來，指指那塊布。",
+      "en": "You asked Finn. He sold things on the island. He just put a cloth over his shop.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“Sorry, my shop is closed.” 對不起，我打烊了。“And do not walk on that rock. Danger!” 那塊石頭不要走上去，危險！",
+      "en": "Sorry, my shop is closed. And do not walk on that rock. Danger!",
+      "listen": "closed",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "還有，下雪了，把你的炭筆收進袋子裡。“Keep it dry.” 不要弄溼。溼掉就寫不出字了。",
+      "en": "It is snowing. Put your charcoal in your bag. Keep it dry.",
+      "listen": "dry",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "三個地方要各掛一塊木牌：\n一、燈室的門。有人住在裡面，不想被打擾。\n二、礁石旁邊。漲潮的時候很滑。\n三、裝火柴的箱子。",
+      "items": [
+        "CLOSED",
+        "DANGER",
+        "KEEP DRY"
+      ],
+      "hint": "照一、二、三的順序，點出要掛的木牌。",
+      "explanation": "closed 是關著，不開門；danger 是危險，不要過去；keep dry 是不要弄溼。芬恩剛才三個字都說過了。",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "三塊木牌都掛好了。你回到倉庫，看見小龍坐在箱子前面，兩隻爪子溼溼的。牠把一盒火柴洗得很乾淨，一根一根排在地上。",
+      "en": "You put up all three signs. Then you saw the little dragon. Its feet were wet. It washed a box of matches! They were in a line on the floor.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "determined",
+      "text": "上面寫要乾的啊！沒有先弄溼，怎麼會變乾？",
+      "en": "The sign says \"dry\"! First you make them wet. Then they get dry!",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "小水手笑到坐在地上。拉斯沒有笑，他把火柴一根一根撿到爐子邊烤，說明天早上誰第一個起床，誰就來生火。小龍馬上說牠明天會睡很晚。",
+      "en": "The cabin boy laughed and laughed. Las did not laugh. He put the matches near the fire. \"Who gets up first will light the fire,\" he said.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "船上的鐘走到十點五十分，甲板上傳來喀一聲，是燈架的擋板打開了。尼可的簿子攤在桌上，墨水還沒有乾。每天晚上他都寫一行。",
+      "en": "The clock said ten fifty. You heard a click on the deck. Niko opened the big lamp. His book was on the table. He wrote one line every night.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "打燈的簿子",
+      "text": "晚鐘號　打燈的簿子\n記的人：尼可\n\n問的話每天都一樣：“Can you see the light?”（看得見燈嗎？）\n朝南邊的塔打，每十分鐘打一次，一個晚上打十五次。\n\n【十二月十七日】\n二十二點五十分開始，十二月十七日一點二十分結束。\n有霧。漁船說看得見。\n南邊的回答：\n\n【十二月十八日】\n二十二點五十分開始，十二月十八日一點二十分結束。\n手套破了，換左手打。\n南邊的回答：\n\n【十二月十九日】\n二十二點五十分開始，十二月十九日一點二十分結束。\n下雪。漁船說晚安。\n南邊的回答：\n\n【十二月二十日】\n二十二點五十分開始，十二月二十日一點二十分結束。\n海帶吃太多，肚子痛。老水手替我打了三次，其他十二次我自己打。\n南邊的回答：\n\n【十二月二十一日】\n二十二點五十分開始，",
+      "glossary": [
+        {
+          "word": "結束",
+          "meaning": "做完了，停下來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "ch-g4-flour-bin-p01-1",
+          "level": "retrieve",
+          "prompt": "「南邊的回答」後面，四天都寫了什麼？",
+          "choices": [
+            "都寫著看得見",
+            "都寫著風太大",
+            "都寫著晚安",
+            "什麼也沒有寫"
+          ],
+          "answer": 3,
+          "explanation": "四天的「南邊的回答：」後面全部是空的。說看得見、說晚安的，是海上的漁船。"
+        },
+        {
+          "id": "ch-g4-flour-bin-p01-2",
+          "level": "infer",
+          "prompt": "從晚上十點五十分打到一點二十分，一共打了多久？",
+          "choices": [
+            "一小時三十分",
+            "二小時三十分",
+            "三小時三十分",
+            "二十一小時三十分"
+          ],
+          "answer": 1,
+          "explanation": "十點五十分到十二點是一小時十分，十二點到一點二十分是一小時二十分，加起來是二小時三十分。每十分鐘打一次，剛好十五次。"
+        },
+        {
+          "id": "ch-g4-flour-bin-p01-3",
+          "level": "infer",
+          "prompt": "十二月十九日那天晚上，尼可真正打完的時候，是哪一天？",
+          "choices": [
+            "十二月十八日",
+            "十二月十九日",
+            "十二月二十日",
+            "十二月二十一日"
+          ],
+          "answer": 2,
+          "explanation": "過了晚上十二點，就是新的一天。十九日晚上開始，過了十二點再打到一點二十分，已經是二十日了。"
+        },
+        {
+          "id": "ch-g4-flour-bin-p01-4",
+          "level": "interpret",
+          "prompt": "南邊從來沒有回答，尼可肚子痛也要打滿十五次。最可能是為什麼？",
+          "choices": [
+            "他怕那邊有人在等，卻沒看到燈",
+            "他喜歡把簿子的每一格都寫滿",
+            "拉斯規定要打完才能吃宵夜",
+            "漁船要他每天晚上都說晚安"
+          ],
+          "answer": 0,
+          "explanation": "簿子上問的是「看得見燈嗎」。他身體不舒服還要打滿十五次，可見他覺得漏掉一次，就可能有人沒看到。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "十點五十分開始，一點二十分結束？那他結束的時候，還沒有開始啊！時間倒著走了！",
+      "en": "He started at ten fifty. He stopped at one twenty. So he stopped before he started! Time went back!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你也覺得哪裡怪怪的。你把兩個時間寫在桌上，用手指從十點五十分慢慢往後走。走到十二點，你停了一下。過了十二點，就是明天了。",
+      "en": "You thought about it. You put your finger on ten fifty. You moved it slowly. After twelve, it was a new day.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "所以尼可每天都打了兩個半小時，只有日子寫錯了。他開始的時候是今天，結束的時候已經是明天。你拿著簿子跑上甲板，尼可剛打完第五次。",
+      "en": "So Niko worked for two and a half hours every night. Only the date was wrong. He started today. He stopped tomorrow. You ran up to the deck.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "燈架在船的南邊。那是一盞很大的燈，前面有一塊擋板。尼可扳一下，光就跑出去；再扳一下，光就不見了。他一邊扳，一邊小聲地數。",
+      "en": "The big lamp was on the south side. It had a small door. Niko opened it, and the light went out to sea. He closed it, and the light was gone. He counted quietly.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "等一下，我在數……好了。你說日期？拿來我看看。過了十二點……對，對！我每天打完都好睏，就照上面那一格抄下來。",
+      "en": "Wait, I am counting. All right. The date? Let me see. After twelve... Yes! I was so sleepy. I wrote the same day again.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "他把二十一日結束的那一格先寫好：「十二月二十二日，一點二十分。」又把前面四行一個一個改過來。改完，他看著簿子，忽然笑了。",
+      "en": "He wrote the right date for tonight. \"December twenty-second.\" Then he changed the other four. He looked at the book and smiled.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "我還以為自己每天都少睡一點，是年紀大了。原來是跨過了一天。你會算，那你幫我數次數，今晚還有十次。",
+      "en": "So I work into the next day! You are good with numbers. Can you count for me? There are ten more tonight.",
+      "listen": "count",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "他把打法再教你一次，跟漢克教的一樣：亮一下就關，是短；亮著數到三再關，是長。《燈語簿》裡沒有的話，就用短和長拼字母。“Can you see the light?” 看得見燈嗎？",
+      "en": "One quick light was short. Count to three, and it was long. Hank did it the same way. Short and long made letters, too. \"Can you see the light?\" he asked the sea.",
+      "listen": "light",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "十分鐘打一次",
+      "text": "第六次打完，遠遠的地方閃了幾下。你抓住尼可的袖子。\n\n「那是漁船。」尼可說。他看著那點光，嘴唇動了動，等它閃完才告訴你：「“Yes. Good night.” 他們說看得見，晚安。」他也打了一句晚安回去，再把燈慢慢轉向南邊。\n\n第七次，南邊沒有光。\n\n打一次燈只要一下子，剩下的時間都在等。等的時候不能走開，也不能看別的地方，因為你不知道那邊什麼時候會亮。尼可站著等，兩隻手夾在腋下取暖。你也學他站著，才等了一會兒，眼睛就酸了。黑漆漆的海看久了，好像到處都有東西在閃，仔細一看，又全部不見了。\n\n「剛才那個是不是？」你問。\n\n「那是你的眼睛累了。」尼可說，「我第一年也常常看錯。有一次我很高興，把全船的人都叫起來，後來才知道，那是一顆剛出來的星星。大家裹著棉被，站在這裡看了好久，還說那顆星很漂亮。拉斯煮了一鍋湯，沒有一個人罵我。」\n\n第八次，沒有。第九次，沒有。\n\n拉斯端了三杯海帶茶上來，一句話也沒有說，放下就走。你兩手捧著杯子，背靠著燈架，手肘碰到一排一排的小溝。你回頭看，木頭上刻滿了短短的線，從你的膝蓋一直刻到比尼可還高的地方，密得像魚鱗。\n\n「一個晚上刻一條。」尼可說，「刻到最上面，我就換一根柱子。這是第四根。」\n\n你想數數看，才數到三十幾條，眼睛就花了。\n\n小龍鑽進你的外套裡，只露出一個鼻子。「上次蒂莉拿鏡筒看，塔上明明有人站著。」牠說，「他是不是睡著了？他睡，我們也可以去睡了。」\n\n「那個人影我也看過。」尼可說，「天氣好的時候，看得見他站在大燈旁邊，可是沒有人看過他點燈。」\n\n他把手套拉緊一點，又說：「那邊是潮塔，海上這些燈語，都是潮塔教大家的。從前不管是誰，不管多晚，你問，那邊就會回答。有一年起大霧，一條小漁船問了一整夜，那邊就陪他說了一整夜的話，說到太陽出來。船上的老人都記得。」\n\n「你看過那邊回答嗎？」\n\n「我來這條船八年了，一次也沒有看過。」\n\n他把手拿出來呵了一口氣，扳動擋板。第十次。亮一下，關上；亮著，一，二，三，關上。扳到後面，他的手指都是紅的。你想替他扳，他搖搖頭，說這個不能急，要先學會等。\n\n「沒有人回答，你為什麼還要天天打？」你問。\n\n尼可先數完了，才回答你。\n\n「教我打燈的師傅說，燈要天天點，少一天都不行。」他說，「我小時候也問過他，今天又沒有船，為什麼要點？他說，你怎麼知道沒有？你只知道你沒看見。」\n\n他把杯子裡最後一口茶喝完。\n\n「要是哪一天，那邊又看得見了，剛好就是那天晚上我偷懶，怎麼辦？他們會以為這裡也沒有人了。」\n\n「你師傅在哪裡？」小龍問。\n\n尼可又開始數，這一次數得很久。你沒有聽見他回答。\n\n你數到第十五次。你把脖子伸得長長的，連呼吸都停了一下。\n\n南邊是黑的。",
+      "glossary": [
+        {
+          "word": "腋下",
+          "meaning": "手臂和身體中間，夾得住東西的地方"
+        }
+      ],
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "尼可又等了十分鐘，才把擋板關好。他翻開簿子，看著「南邊的回答」後面那一格，什麼也沒有寫。你要關船艙的門，看見島上那間小燈室。門縫底下黑黑的。",
+      "en": "Niko waited for ten more minutes. Then he closed the lamp. He looked at the empty space in his book. He wrote nothing. The small lamp house on the island was dark, too.",
+      "next": "d11b"
+    },
+    "d11b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "手給我看看，都冰成這樣了。你今天寫了好多字，又數了好久的數，該睡了。",
+      "en": "Give me your hands. They are ice cold. You did a lot today. Now go to bed.",
+      "next": "d11c"
+    },
+    "d11c": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "希爾薇，明天早餐是什麼？",
+      "en": "Sylvie, what is for breakfast?",
+      "next": "d11d"
+    },
+    "d11d": {
+      "type": "narration",
+      "text": "希爾薇替你把手套掛到爐子邊，又替小龍把被子拉好。她想了一下，才回答牠：「是一種綠色的東西。」小龍把被子拉到頭上。",
+      "en": "Sylvie put your gloves near the fire. She pulled up the dragon's blanket. \"It is something green,\" she said. The dragon hid under the blanket.",
+      "next": "d11a"
+    },
+    "d11a": {
+      "type": "narration",
+      "text": "你躺在搖來搖去的床上，聽著海水拍船板。你算了一下，一個晚上十五次，一年有三百六十五個晚上。八年是多少次，你還沒有算完就睡著了。",
+      "en": "You were in your bed. The bed moved with the sea. Fifteen times a night, for eight years. How many times was that? You fell asleep before the answer.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "第二天早上，小船要送幾個來借繩子的漁夫回大漁船。老水手蹲在船邊，看水離那道白線還有多遠。他加了一個人，看一下；再加一個人，又看一下。水快要碰到線了。",
+      "en": "In the morning, a small boat took some fishermen home. There was a white line on its side. The old sailor looked at the water. One man sat down. Then another man.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "船長，下船。",
+      "en": "Captain, get off the boat.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "小水手的灰貓從座位上站起來，伸了一個懶腰，跳回甲板。沒有人笑，大家好像都覺得這樣才對。",
+      "en": "The grey cat stood up. It jumped back to the ship. No one laughed.",
+      "next": "d14a"
+    },
+    "d14a": {
+      "type": "narration",
+      "text": "下一個漁夫坐進貓的位子。水剛好停在線的下面。老水手點點頭，用袖子把那道白線擦了一遍，才解開繩子。",
+      "en": "A man took the cat's seat. The water stopped just under the line. The old sailor nodded. He wiped the white line with his sleeve. Then the boat went.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "那條線好厲害，連船長都要聽它的！",
+      "en": "That line is very strong. Even the Captain listens to it!",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "no-answer-tonight",
+      "title": "南邊沒有回答",
+      "entry": "一年最長的那天晚上，海上漂著十一盞空船燈。我們喝了一大碗海帶湯，因為麵粉全被造船的人搬走了，錢放在桌上，沒有人煮得熟。尼可朝南邊的潮塔打了十五次燈，問看不看得見。我替他數，也教他把結束的日子改成隔天。只有最後一格，他還是空著。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "harbor-fish"
+        }
+      ]
+    }
   }
 }

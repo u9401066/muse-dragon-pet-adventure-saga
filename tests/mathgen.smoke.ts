@@ -3,9 +3,11 @@ import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { questionSchema, type Question } from '../src/content/schema.ts';
 import { mathBatch, mathById, mathQuestion, mathSkills } from '../src/engine/mathgen.ts';
+import { faults, read as see } from './figure-reader.ts';
+import { badSums as sumsOf, JUDGE, wrongs as judge } from './mathgen-judge.ts';
 
 const SEEDS = 300;
-const LIMIT: Record<number, number> = { 3: 60, 5: 100 };
+const LIMIT: Record<number, number> = { 3: 60, 4: 95, 5: 100, 6: 105, 7: 120 };
 const spread = (i: number): number => (i * 3331 + 17) % 1_000_000;
 
 // ── 讀題 ─────────────────────────────────
@@ -457,7 +459,8 @@ const units = (JSON.parse(readFileSync('data/curriculum.json', 'utf-8')) as { su
 const codes = (JSON.parse(readFileSync('data/curriculum-map.json', 'utf-8')) as { subject: string; grade: number; code: string }[]).filter((e) => e.subject === '數學');
 const idPattern = new RegExp((JSON.parse(readFileSync('data/question-schema.json', 'utf-8')) as { $defs: { question: { properties: { id: { pattern: string } } } } }).$defs.question.properties.id.pattern);
 
-for (const grade of [3, 5]) {
+for (const grade of [3, 4, 5, 6, 7]) {
+  const own = grade === 3 ? GRADE3 : grade === 5 ? GRADE5 : JUDGE[grade]!, check = grade in JUDGE ? judge : wrongs, sums = grade in JUDGE ? sumsOf : badSums;
   describe(`smoke：${grade} 年級數學出題`, () => {
     test('技能夠多，單元與代碼都在課綱裡', () => {
       const skills = mathSkills(grade);
@@ -475,11 +478,11 @@ for (const grade of [3, 5]) {
         const bad: string[] = [], prompts = new Set<string>(), where = [0, 0, 0, 0];
         for (let i = 0; i < SEEDS; i++) {
           const q = mathQuestion(grade, s.id, d, spread(i)), all = [q.prompt, ...q.choices!, q.explanation].join('\n');
-          prompts.add(q.prompt); where[q.answer as number]!++;
-          bad.push(...wrongs(grade, s.id, q), ...badSums(q.explanation).map((c) => `解析算錯：${c}（${q.prompt}）`));
+          prompts.add(q.prompt + (q.figure ?? '')); where[q.answer as number]!++;
+          bad.push(...check(grade, s.id, q), ...(q.figure ? faults(see(q.figure)) : []), ...sums(q.explanation).map((c) => `解析算錯：${c}（${q.prompt}）`));
           if (new Set(q.choices).size !== 4) bad.push(`選項重複：${q.choices!.join('|')}`);
-          if (/NaN|undefined|null|Infinity|[-]\d|e[+-]\d|\.\d{5}/.test(all) || /−\d/.test(all)) bad.push(`數字不合理：${all}`);
-          if (q.choices!.some((c) => /(^|\s)0 (?!公)/.test(c) || (/\d\.\d+ (人|個|顆|條|塊|隻|艘|根|張|籃|盒|頁|枝|面|次|天|桶|袋|趟|輛|步)/.test(c)))) bad.push(`不能是零或小數：${q.choices!.join('|')}`);
+          if (/NaN|undefined|null|Infinity|[-]\d|e[+-]\d|\.(?!0+[1-9]\d(?!\d))\d{5}/.test(all) || (grade < 7 && /−\d/.test(all))) bad.push(`數字不合理：${all}`);
+          if (grade < 7 && q.choices!.some((c) => /(^|\s)0 (?!公|時)/.test(c) || (/\d\.\d+ (人|個|顆|條|塊|隻|艘|根|張|籃|盒|頁|枝|面|次|天|桶|袋|趟|輛|步)/.test(c)))) bad.push(`不能是零或小數：${q.choices!.join('|')}`);
           if (q.prompt.length > LIMIT[grade]!) bad.push(`太長：${q.prompt}`);
           if (/ {2}|[\u4e00-\u9fff]\d|\d[\u4e00-\u9fff]|(?<!=) [，。？、]/.test(q.prompt.replace(/又\d/g, ''))) bad.push(`空格不對：${q.prompt}`);
           if (!questionSchema.safeParse(q).success || !idPattern.test(q.id)) bad.push(`格式不合：${q.id}`);
@@ -492,7 +495,7 @@ for (const grade of [3, 5]) {
 
     test('每種技能至少有三種情境句型', () => {
       for (const s of mathSkills(grade)) {
-        const shapes = new Set([2, 3].flatMap((d) => Array.from({ length: 100 }, (_, i) => { const q = mathQuestion(grade, s.id, d as 2 | 3, i); return ((grade === 3 ? GRADE3 : GRADE5)[s.id] ?? []).findIndex(([re]) => re.test(q.prompt)); })));
+        const shapes = new Set([2, 3].flatMap((d) => Array.from({ length: 100 }, (_, i) => { const q = mathQuestion(grade, s.id, d as 2 | 3, i); return (own[s.id] ?? []).findIndex(([re]) => re.test(q.prompt)); })));
         expect([s.id, shapes.size >= 3]).toEqual([s.id, true]);
       }
     });
@@ -501,7 +504,7 @@ for (const grade of [3, 5]) {
 
 describe('edge：題號還原與不存在的題目', () => {
   test('同一個種子永遠同一題，由題號可以還原整題', () => {
-    for (const grade of [3, 5]) for (const s of mathSkills(grade)) for (const d of s.difficulties) for (const seed of [0, 7, 999, 1000, 999_999]) {
+    for (const grade of [3, 4, 5, 6, 7]) for (const s of mathSkills(grade)) for (const d of s.difficulties) for (const seed of [0, 7, 999, 1000, 999_999]) {
       const q = mathQuestion(grade, s.id, d, seed);
       expect(mathQuestion(grade, s.id, d, seed)).toEqual(q);
       expect(mathById(q.id)).toEqual(q);
@@ -509,8 +512,8 @@ describe('edge：題號還原與不存在的題目', () => {
   });
 
   test('題庫裡的題號、寫法不同的題號、不存在的技能，都還原不出來', () => {
-    for (const id of ['math-g3-hub-001', 'math-g3-gen-add-1-0007', 'math-g3-gen-add-1-7', 'math-g3-gen-add-4-007', 'math-g3-gen-none-1-007', 'math-g4-gen-add-1-007', 'math-g3-gen-add-1-007 ', '']) expect(mathById(id)).toBeUndefined();
-    expect(mathSkills(4)).toEqual([]);
+    for (const id of ['math-g3-hub-001', 'math-g3-gen-add-1-0007', 'math-g3-gen-add-1-7', 'math-g3-gen-add-4-007', 'math-g3-gen-none-1-007', 'math-g8-gen-add-1-007', 'math-g3-gen-add-1-007 ', '']) expect(mathById(id)).toBeUndefined();
+    expect(mathSkills(8)).toEqual([]);
     expect(() => mathQuestion(3, 'add', 1, -1)).toThrow();
     expect(() => mathQuestion(3, 'add', 1, 1.5)).toThrow();
     expect(() => mathQuestion(4, 'add', 1, 1)).toThrow();

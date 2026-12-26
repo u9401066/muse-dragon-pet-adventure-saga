@@ -47,14 +47,14 @@ function SpellBook({ duel, rules, spells, lacks, paused, choose, close }: {
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ command, dress, road, growth, foe, grade, time, world, team, tools, seen, wrong, story = {}, friend, rite, regalia, deck, start, voice = false, onEnd, onAnswer, onWin, onUse }: {
+export function BattlePanel({ command, dress, road, growth, foe, grade, time, world, team, tools, seen, wrong, story = {}, friend, part, rite, regalia, deck, start, voice = false, onEnd, onAnswer, onWin, onUse }: {
   /** 正式遊戲由存檔管理，獨立試打可不傳入。 */
   command?: { auto: boolean; change: (on: boolean) => void };
   /** 戰前換裝直接穿在存檔裡；路上的殘影不換 */ dress?: { save: SaveData; act: (a: GameAction) => Result };
   /** 設定裡開著英文配音 */ voice?: boolean; /** 旅途上的殘影，只在本場練習。 */ road?: boolean; /** 幼龍的名字與目前累計經驗 */ growth: { name: string; xp: number };
   foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[]; /** 讀過的故事 */ story?: Readonly<Record<string, { ending: string | null }>>;
   /** 已經復名、只是來練習的夥伴 */
-  /** 替禮甲喚名（Codex：regalia.ts） */ regalia?: boolean; friend: boolean; /** 解咒戰或心石試煉 */ rite?: 'curse' | 'heart' | undefined; /** 這兩種戰鬥自己準備題目 */ deck?: (() => Question[]) | undefined; /** 餘燼、保留的真名、來幫忙的夥伴 */ start: Start;
+  /** 分好幾場才念得完，這一場贏了要寫的話 */ part?: string | undefined; /** 替禮甲喚名（Codex：regalia.ts） */ regalia?: boolean; friend: boolean; /** 解咒戰或心石試煉 */ rite?: 'curse' | 'heart' | undefined; /** 這兩種戰鬥自己準備題目 */ deck?: (() => Question[]) | undefined; /** 餘燼、保留的真名、來幫忙的夥伴 */ start: Start;
   /** back 為這一場念回的真名比例，missed 為答錯的題 */ onEnd: (won: boolean, back: number, missed: Question[]) => void; /** 動手題沒有選項，改交寫下的 text */ onAnswer: (q: Question, choice: number, text?: string) => Gains; onWin: () => Gains;
   /** 行囊裡可用的提示用品與熱湯；onUse 用掉一個，成功才回傳 true */
   tools: { hint: number; heal: number }; onUse: (kind: 'hint' | 'heal') => boolean;
@@ -243,7 +243,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
     const show = play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460,
       auto && r.next.foeHp > 0 ? () => advance(r.next) : undefined);
     setDuel(r.next); sound.play(skill);
-    if (skill === 'guard') { scene.guard(enhanced); show(r.next); setNote('希爾薇舉盾護住龍，能擋下一次攻擊。' + (enhanced ? '拿回 1 顆星。' : '')); }
+    if (skill === 'guard') { scene.guard(enhanced); show(r.next); setNote((duel.team.solo ? `你舉起鍋蓋，擋在${pet}前面，能擋下一次攻擊。` : '希爾薇舉盾護住龍，能擋下一次攻擊。') + (enhanced ? '拿回 1 顆星。' : '')); }
     else {
       const hit = () => {
         show(r.next);
@@ -257,7 +257,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
       } else {
         const airs = duel.team.attuned ?? [];
         scene.combo(r.dealt, hit, airs, enhanced);
-        setNote(`希爾薇和${pet}使出${enhanced ? '加強' : ''}合擊，打了 ${r.dealt} 點！` + (airs.length ? airs.map(b => BREATH[b].name).join('、') + '一起發動。' : ''));
+        setNote(`${duel.team.solo ? `你喊一聲，和${pet}一起衝過去，` : `希爾薇和${pet}使出${enhanced ? '加強' : ''}合擊，`}打了 ${r.dealt} 點！` + (airs.length ? airs.map(b => BREATH[b].name).join('、') + '一起發動。' : ''));
       }
     }
     if (r.next.foeHp <= 0) setOver('won');
@@ -304,7 +304,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
   return (
     <div className="battle" data-fit={intro || over ? 0 : step} data-lost={intro || over || !isLost(q.id) ? undefined : picked === s.answer ? 'back' : 'gone'}>
       <div className="bars">
-        <div className="bar"><span>騎士與龍{bars.shield && <em>盾</em>}</span><VitalBar compact label="希爾薇與龍的體力" state={bars.hp > PLAYER_HP / 2 ? 'safe' : bars.hp > PLAYER_HP / 4 ? 'worn' : 'danger'} value={bars.hp} before={hpWas} max={PLAYER_HP} /></div>
+        <div className="bar"><span>{duel.team.solo ? '你和龍' : '騎士與龍'}{bars.shield && <em>盾</em>}</span><VitalBar compact label={duel.team.solo ? '你和龍的體力' : '希爾薇與龍的體力'} state={bars.hp > PLAYER_HP / 2 ? 'safe' : bars.hp > PLAYER_HP / 4 ? 'worn' : 'danger'} value={bars.hp} before={hpWas} max={PLAYER_HP} /></div>
         <div className="bar foe"><span>{foe.name}</span>
           <button type="button" className={text.length > NAME_ROW ? 'words two' : 'words'} disabled={!nameable} onClick={openName} aria-label={`真名還差 ${text.filter((c) => !c.known).length} 個字${nameable ? '，點這裡喊出真名' : ''}`}>
             {text.map((c, i) => <b key={i} className={c.known ? 'known' : ''}>{c.known ? c.char : ''}</b>)}{nameable && <em>點空格，喊出真名</em>}</button>
@@ -332,14 +332,14 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
           <>
             <h2>{over === 'won' ? '影子想起了名字' : '影子退回霧裡'}</h2>
             {over === 'won' && <p className="whole">{rowsOf(foe.inscription).map((r) => <span key={r}>{r}</span>)}</p>}
-            <p>{over === 'won' ? `路又亮了。${pet}拍了拍翅膀，等你跟上來。` : '希爾薇收劍，帶著龍回到你身邊。「先喘口氣。下次遇到牠，我們再一起念。」'}</p>
+            <p>{over === 'won' ? `路又亮了。${pet}拍了拍翅膀，等你跟上來。` : duel.team.solo ? `你拉著${pet}退開，喘了好幾口氣。下次再試一次。` : '希爾薇收劍，帶著龍回到你身邊。「先喘口氣。下次遇到牠，我們再一起念。」'}</p>
             <p className="soft">練習 {duel.answered} 題，答對 {duel.correct} 題{got.xp > 0 && `　經驗 +${got.xp}`}{got.air && `　${airText(got.air)}`}</p>
             <button type="button" className="go" onClick={() => onEnd(over === 'won', 0, missed.current)}>{over === 'won' ? '繼續趕路' : '回城鎮休息'}</button>
           </>
         ) : over && !playing ? (
-          <><div className="after"><h2>{over === 'won' ? (regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層過關了' : rite ? '詛咒解開了' : known ? '練習完成' : '牠想起自己的名字了') : '先回營火邊'}</h2>
+          <><div className="after"><h2>{over === 'won' ? (regalia ? '禮甲想起了自己的名字' : rite === 'heart' ? '這一層過關了' : rite ? '詛咒解開了' : known ? '練習完成' : part ? '只念回了一部分' : '牠想起自己的名字了') : '先回營火邊'}</h2>
             {over === 'won' && <p className="whole">{rowsOf(foe.inscription).map((r) => <span key={r}>{r}</span>)}</p>}
-            <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : foe.restored) : `希爾薇收劍，帶著龍回到你身邊。「先休息一下，${rite === 'heart' ? '門還開著' : rite ? '那些字不會跑掉' : '牠的名字還在那裡'}。」你的東西一樣都沒有少。`}</p>
+            <p>{over === 'won' ? (known ? `${foe.friend}高興地繞著你走了一圈。` : part ?? foe.restored) : duel.team.solo ? `你拉著${pet}退開，喘了好幾口氣。${rite === 'heart' ? '門還開著' : rite ? '那些字不會跑掉' : '牠的名字還在那裡'}，下次再來。你的東西一樣都沒有少。` : `希爾薇收劍，帶著龍回到你身邊。「先休息一下，${rite === 'heart' ? '門還開著' : rite ? '那些字不會跑掉' : '牠的名字還在那裡'}。」你的東西一樣都沒有少。`}</p>
             {named && <p className="note">你想出了剩下的字，大聲喊出牠的真名，牠立刻停了下來。</p>}
             <p className="soft">作答 {duel.answered} 題，答對 {duel.correct} 題</p>
             <p className="got">經驗 +{got.xp}{got.air && `　${airText(got.air)}`}{got.coins > 0 && `　金幣 +${got.coins}`}{got.level > 0 && `　${growth.name}升到 ${got.level} 級`}</p>
