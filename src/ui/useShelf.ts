@@ -43,3 +43,4 @@ export function useShelf(given: Backend | undefined) {
     act: (a: GameAction): Result => { const r = book.current!.act(a); sound.cue(a.type, r); return r; },
   };
 }
+export type Shelf = ReturnType<typeof useShelf>;

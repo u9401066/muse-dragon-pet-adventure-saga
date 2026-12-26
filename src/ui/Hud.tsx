@@ -1,0 +1,45 @@
+/** 走路時上方那一列：現在該做的事、帶路、小地圖、存檔狀態 */
+import { SaveMark } from '../../assets/ui/kit.tsx';
+import { bearing } from '../engine/map.ts';
+import { type Aims, wayTo } from './aims.ts';
+import { kingdom, zones } from './content.ts';
+import { stopOf } from './flow.ts';
+import { MiniMap } from './TownMap.tsx';
+import type { Play } from './usePlay.ts';
+import type { Travel } from './world/link.ts';
+
+const SAVING = { saving: '存檔中…', failed: '還沒存好，會自動再試', conflict: '別臺裝置有新的進度' } as const;
+const degree = (v: number) => { const m = Math.round(Math.abs(v) * 60); return `${Math.floor(m / 60)}°${String(m % 60).padStart(2, '0')}′`; };
+/** 從腳下到下一站：方向與公里數 */
+const wayFrom = (travel: Travel | null, aims: Aims | null) => (travel ? bearing(kingdom.geo, travel.at, stopOf(aims?.heading ?? zones[0]!).at) : null);
+/** 大地圖上的下一步 */
+export const routeOf = (travel: Travel | null, aims: Aims | null) => (aims ? wayTo(aims, wayFrom(travel, aims)?.dir) : undefined);
+
+export function Hud({ play: { shelf, walk, trip, pages, aims } }: { play: Play }) {
+  const { book, save, refresh } = shelf, { world, where, zone, near, place, guiding, travel, fps } = walk, { explored, pins } = trip, { turn } = pages;
+  const { aim, guide, heading, about } = aims ?? {}, way = wayFrom(travel, aims);
+  const town = <>{about && <i className={about.side ? 'tag side' : 'tag'}>{about.side ? '委託' : '主線'}</i>}{aim?.objective ?? aims?.onward ?? ''}</>;
+  const open = <>
+    {routeOf(travel, aims) ?? (aims?.ended ? `第${aims.ended.id === 'one' ? '一' : '二'}部走完了，後面的故事還在寫` : '這一帶的墨線都長回來了')}
+    {heading && way && <small> 約 {way.km} 公里</small>}</>;
+  return (
+    <header className="hud">
+      <div className="objective">
+        <button type="button" className="aim" aria-label="打開任務" onClick={() => turn('tasks')}><span>{where === 'zone' ? town : open}</span></button>
+        {where === 'kingdom'
+          ? heading && (guiding || place?.name !== heading.name) && <button type="button" className="guide-walk"
+              onClick={() => (guiding ? world!.kingdomScene.halt() : trip.walkTo(stopOf(heading).at))}>{guiding ? '停下' : '沿路走'}</button>
+          : (guiding || (guide && near?.id !== guide)) &&
+            <button type="button" className="guide-walk"
+              onClick={() => (guiding ? world?.zoneScene.stopWalk() : world?.zoneScene.guideTo(guide!, guide!.startsWith('exit-')))}>{guiding ? '停下' : '帶路'}</button>}
+      </div>
+      {save && where === 'zone' && <MiniMap zone={trip.view(zone)} points={explored.current} pins={pins}
+        onTrace={(p) => { explored.current = p; refresh(); }} onOpen={() => turn('town')} />}
+      <div className="whisper">
+        {where === 'kingdom' && travel &&
+          <small>北緯 {degree(travel.lat)}　{travel.lon < 0 ? '西' : '東'}經 {degree(travel.lon)}　{travel.terrain}</small>}
+        <output className="fps">
+          {book.current && book.current.state !== 'saved' ? SAVING[book.current.state] : <SaveMark key={book.current?.savedAt} />}　{fps} FPS</output></div>
+    </header>
+  );
+}

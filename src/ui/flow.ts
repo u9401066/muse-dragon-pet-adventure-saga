@@ -5,7 +5,8 @@ import { BREATH, type Breath } from '../engine/breath.ts';
 import type { Start } from '../engine/duel.ts';
 import type { Part } from '../engine/quest.ts';
 import type { SurveyQuestion } from '../engine/survey.ts';
-import type { Gains } from '../save/actions.ts';
+import { LAYERS } from '../engine/hearts.ts';
+import type { GameAction, Gains } from '../save/actions.ts';
 import type { DragonStage, SaveData } from '../save/types.ts';
 import { curseFoe, foeById, heartFoe, itemById, kingdom, stopNamed } from './content.ts';
 import type { Tab } from './panels.ts';
@@ -39,6 +40,34 @@ export const rival = (f: Fight, save: SaveData) => {
 export const rite = (f: Fight) => (f.heart ? 'heart' as const : f.curse ? 'curse' as const : undefined);
 /** 落敗紀錄記在誰名下 */
 export const against = (f: Fight) => (f.heart ? `heart:${f.heart.breath}` : f.curse ? `curse:${f.curse}` : f.foe);
+
+/** 一場戰鬥怎麼收尾：贏了、輸了、打到一半離開、從頭再打、在營火邊選重來、在營火邊選休息 */
+export type Close = 'won' | 'lost' | 'left' | 'again' | 'retry' | 'rest';
+/** 接著去哪裡。story：at 有值就翻到那一格，沒有就從開戰前接著讀；map：留在原地；town：回鎮上的路砧旁 */
+export type Next =
+  | { to: 'story'; script: string; at: string | undefined } | { to: 'hearts'; at: Breath; won: boolean }
+  | { to: 'bag' } | { to: 'map' } | { to: 'town' } | { to: 'camp' } | { to: 'fight' };
+/** saved：劇本停在哪一格已經記下來，從那裡就能再來一次 */
+export function nextOf(f: Fight, how: Close, saved: boolean): Next {
+  if (how === 'again') return { to: 'fight' };
+  if (how === 'lost') return { to: 'camp' };
+  if (how === 'left' && !rite(f)) return { to: 'map' };
+  if (how === 'rest' && !rite(f)) return { to: 'town' };
+  if (how === 'retry' && !f.script) return { to: 'fight' };
+  const won = how === 'won';
+  // 劇情戰落敗：從開戰前再來一次，不必重讀殘卷
+  if (f.script && f.next && (won || saved)) return { to: 'story', script: f.script, at: won ? f.next : undefined };
+  if (f.heart) return { to: 'hearts', at: f.heart.breath, won: won && f.heart.layer === LAYERS - 1 };
+  return { to: f.curse ? 'bag' : 'map' };
+}
+/** 打完（不論輸贏）要記的事：用掉帶上場的餘燼；輸了記一次，已經復名的夥伴陪練不算。打到一半離開不會走到這裡 */
+export const billOf = (f: Fight, won: boolean, { ember, restored, back }: { ember: boolean; restored: readonly string[]; /** 念回的真名比例 */ back: number }): GameAction[] => [
+  ...(ember ? [{ type: 'kindle' } as const] : []),
+  ...(!won && (rite(f) || !restored.includes(f.foe)) ? [{ type: 'lose', foe: against(f), back } as const] : []),
+];
+/** 贏的那一刻記下的戰果 */
+export const prizeOf = (f: Fight): GameAction =>
+  f.heart ? { type: 'layer', breath: f.heart.breath } : f.curse ? { type: 'lift', item: f.curse } : { type: 'win', foe: f.foe, ...(f.tune?.part && { road: true }) };
 
 export const home = kingdom.center;
 /** 城門外的大道 */

@@ -41,7 +41,20 @@ tests/          # 規則與內容測試
 
 **長路與路邊故事：** 故事檔在 `content/roads/`，格式是 `roadTaleSchema`；路線、霧、比例尺與地形沿用 Codex 的 `assets/maps/expedition/`。位置代號是 `road/<大區>`，存在 `progress.roads`；故事進度和支線一樣存在 `progress.story`。細節見 [`docs/long-roads.md`](docs/long-roads.md)。
 
-**主畫面的分工：** `App.tsx` 只管走動、進出地區與擺出面板。存檔與書架在 `useShelf.ts`，戰鬥前後（開戰前存檔、用品、落敗去哪裡）在 `useBattle.ts`，「現在該做什麼」在 `aims.ts`（只從存檔推算，不碰畫面），面板種類與一場戰鬥的來歷在 `flow.ts`。新增面板時先改 `flow.ts` 的 `Overlay`。
+**主畫面的分工：** `App.tsx` 只決定現在顯示哪個畫面，`usePlay.ts` 把下面幾塊接起來，畫面用 `play.trip`、`play.story` 這樣拿自己要的那一塊。
+
+| 責任 | 規則與狀態 | 畫面 |
+|---|---|---|
+| 存檔與書架、封面 | `useShelf.ts`、`cover.ts` | `Title.tsx` |
+| 走在哪裡、腳邊有什麼 | `useWalk.ts` | `Hud.tsx`（上方）、`Nearby.tsx`（行動按鈕） |
+| 進出地區、帶路、記位置 | `useTravel.ts` | |
+| 故事讀到哪裡、接著讀、翻到下一卷 | `useStory.ts` | `Telling.tsx` |
+| 戰鬥前後（開戰前存檔、用品） | `useBattle.ts` | `Fights.tsx` |
+| 面板與分頁 | `pages.ts`、`panels.ts` | `Panels.tsx` |
+| 提示與等待 | `useNotice.ts` | `Sheets.tsx`（短紙條） |
+| 配樂、旅伴在地圖上的樣子 | `useAmbience.ts` | |
+
+「現在該做什麼」在 `aims.ts`（只從存檔推算，不碰畫面）。面板種類、一場戰鬥的來歷與收尾（`nextOf` 去哪裡、`billOf` 記什麼）在 `flow.ts`，由 `tests/battle-flow.smoke.ts` 守住。新增面板時先改 `flow.ts` 的 `Overlay`。
 
 > 本文件後面較早的段落是開工前的規劃，路徑與這裡不同時，以這裡和程式碼為準。
 

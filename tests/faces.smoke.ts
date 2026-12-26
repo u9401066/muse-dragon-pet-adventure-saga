@@ -93,7 +93,7 @@ test('升級橫幅與旅伴頁用得到幼龍和希爾薇的臉', () => {
 });
 
 test('露露讀到六年級以後換成大一點的樣子；載入圖時不需要先翻開哪一本書', () => {
-  const app = readFileSync('src/ui/App.tsx', 'utf-8'), list = /const spritesOf = .*/.exec(app)![0];
+  const app = readFileSync('src/ui/useTravel.ts', 'utf-8'), list = /const spritesOf = [^;]*;/.exec(app)![0];
   expect(list).toContain('grow(o)');
   expect(list).not.toContain('book.current');
   expect(list).not.toContain('view(');

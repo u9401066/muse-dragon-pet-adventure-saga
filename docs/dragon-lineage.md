@@ -18,9 +18,9 @@
 
 | 欄位 | 現在歸誰 | 誰寫 | 誰讀 |
 |---|---|---|---|
-| `name` | 兩邊都在用 | `save/server.ts` 90（搬舊資料） | `ui/App.tsx` 446、`Status` 15、`Guide` 38、`Record` 20、`SkillTree` 20、`Bag` 61、`PartEnd` 30；房間 `server.ts` 95 |
-| `stage` | 兩邊都在用 | 405（進化） | 龍息 `engine/stats.ts` 38、隊伍 `ui/useBattle.ts` 24、對手血量 `ui/flow.ts` 36、地圖樣子 `App.tsx` 342、長路 `ui/road/LongRoad.tsx` 28；龍巢 `ui/Nest.tsx` 53–54、圖鑑 `ui/Lineage.tsx` 25、房間 `server.ts` 95 |
-| `look` | 兩邊都在用 | 328、406、414 | 本命氣息 `engine/breath.ts` 45、地圖 `App.tsx` 342；`Nest.tsx` 53、82、`Lineage.tsx` 35 |
+| `name` | 兩邊都在用 | `save/server.ts` 90（搬舊資料） | `ui/Fights.tsx` 57、`Status` 15、`Guide` 38、`Record` 20、`SkillTree` 20、`Bag` 61、`PartEnd` 30；房間 `server.ts` 95 |
+| `stage` | 兩邊都在用 | 405（進化） | 龍息 `engine/stats.ts` 38、隊伍 `ui/useBattle.ts` 24、對手血量 `ui/flow.ts` 36、地圖樣子 `useAmbience.ts` 25、長路 `ui/road/LongRoad.tsx` 28；龍巢 `ui/Nest.tsx` 53–54、圖鑑 `ui/Lineage.tsx` 25、房間 `server.ts` 95 |
+| `look` | 兩邊都在用 | 328、406、414 | 本命氣息 `engine/breath.ts` 45、地圖 `useAmbience.ts` 25；`Nest.tsx` 53、82、`Lineage.tsx` 35 |
 | `breaths` | 冒險與戰鬥 | 只有讀舊檔時補（`schema.ts` 108） | `engine/breath.ts` 22 |
 | `essence` | 冒險與戰鬥 | 160 | `engine/growth.ts` 53、`breath.ts` 20、46、`hearts.ts` 42、`skilltree.ts` 77；`Nest.tsx` 79 起也顯示 |
 | `hearts` | 冒險與戰鬥 | 404、413、426 | `growth.ts` 56、`hearts.ts` 18；`Nest.tsx` 70、`Hearts.tsx` 49 |

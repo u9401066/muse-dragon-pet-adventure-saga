@@ -1,0 +1,39 @@
+/** 從下面升起來的短紙條：測繪、封住的路口、網路斷了、另一臺裝置有新進度 */
+import type { Zone } from '../content/schema.ts';
+import { levelOf } from '../engine/growth.ts';
+import type { SaveData } from '../save/types.ts';
+import type { Overlay } from './flow.ts';
+import { Choices } from './Quiz.tsx';
+import type { Play } from './usePlay.ts';
+
+export function Survey({ play: { shelf: { act }, notice: { cheer }, show }, o }: { play: Play; o: Extract<Overlay, { kind: 'survey' }> }) {
+  const { q, picked, place } = o, done = picked.includes(q.answer);
+  return (
+    <section className="sheet low">
+      <p className="count">測繪{place}　這裡的故事還沒有人寫下，先替地圖量一量</p>
+      <h2 className="ask">{q.prompt}</h2>
+      <Choices choices={q.choices} answer={q.answer} picked={picked} done={done} onPick={(i) => show({ ...o, picked: [...picked, i] })} />
+      {done && <p className="why">{q.explanation}</p>}
+      <button type="button" className={done ? 'go' : 'quiet'} onClick={() => { if (done) cheer(act({ type: 'survey', place }).gains); show(null); }}>
+        {done ? '記在地圖上' : '先不要量'}</button>
+    </section>
+  );
+}
+
+export const Closed = ({ zone, onClose }: { zone: Zone; onClose: () => void }) =>
+  <section className="sheet low"><h2>{zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p>
+    <blockquote>{zone.closed ?? '前面的路還沒有開。先把手邊的事做完，再回來看看。'}</blockquote>
+    <button type="button" className="go" onClick={onClose}>往回走</button></section>;
+
+export const Waiting = ({ retry, onLater }: { /** 下載失敗了才有 */ retry: (() => void) | null; onLater: () => void }) =>
+  <section className="sheet low top" role="status">{retry
+    ? <><h2>這一頁還沒送到</h2><p>網路好像斷了。你的進度都還在。</p><div className="row"><button type="button" className="quiet" onClick={onLater}>等一下再說</button>
+        <button type="button" className="go" onClick={retry}>再試一次</button></div></>
+    : <p>翻到下一頁……</p>}</section>;
+
+export const Conflict = ({ mine, other, onMine, onOther }: { mine: SaveData; other: SaveData; onMine: () => void; onOther: () => void }) =>
+  <section className="sheet low top"><h2>另一臺裝置有新的進度</h2>
+    <p>這本書在另一臺裝置上又往後翻了。要從哪一份繼續？沒選的那一份會被蓋掉。</p>
+    <p className="soft">這裡：{levelOf(mine.dragon.xp)} 級　另一份：{levelOf(other.dragon.xp)} 級</p>
+    <div className="row"><button type="button" className="quiet" onClick={onMine}>用這裡的</button>
+      <button type="button" className="go" onClick={onOther}>用另一份</button></div></section>;

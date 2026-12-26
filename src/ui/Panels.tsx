@@ -1,0 +1,91 @@
+/** 打開的面板：行囊，或四組分頁中的一頁。翻頁的規則在 pages.ts */
+import { TABLE, tableAt } from '../engine/closing.ts';
+import type { GameAction } from '../save/actions.ts';
+import type { SaveData } from '../save/types.ts';
+import { Bag } from './Bag.tsx';
+import { foes, heartOf, zoneById } from './content.ts';
+import { stopOf, type Overlay } from './flow.ts';
+import { Companions, Guide } from './Guide.tsx';
+import { Journal, Missed } from './Journal.tsx';
+import { Lineage } from './Lineage.tsx';
+import { Nest } from './Nest.tsx';
+import { PANELS, tabsOf } from './panels.ts';
+import { Practice } from './Practice.tsx';
+import { RealmMap } from './RealmMap.tsx';
+import { Record } from './Record.tsx';
+import { Report } from './Report.tsx';
+import { Leaf, Ribbon } from './Ribbon.tsx';
+import { Settings } from './Settings.tsx';
+import { SkillTree } from './SkillTree.tsx';
+import { TownMap } from './TownMap.tsx';
+import type { Play } from './usePlay.ts';
+import { Speech } from './voice.ts';
+
+type Panel = Extract<Overlay, { kind: 'panel' }>;
+type Sheet = { play: Play; save: SaveData; o: Panel; head: React.ReactNode };
+
+function Home({ play, save, o, head }: Sheet) {
+  const { shelf: { act }, notice: { cheer }, battle, show } = play;
+  return <Nest head={head} first={o.say} save={save} friends={foes.filter((f) => save.progress.restored.includes(f.id))}
+    act={(a) => { const r = act(a); cheer(r.gains); return r; }}
+    onPractice={(f) => battle.fight({ foe: f.id, object: null, next: null, script: null })}
+    onDoors={() => show({ kind: 'hearts', at: null, won: false })}
+    onEvolve={(hearts) => {
+      const from = save.dragon.stage, { gains, save: now } = act({ type: 'evolve', hearts });
+      if (gains.stage) show({ kind: 'evolve', from, to: gains.stage, look: now.dragon.look, heart: hearts[0]! });
+    }} />;
+}
+
+function Notes({ play, save, tab, head }: Sheet & { tab: 'tasks' | 'finds' }) {
+  const { shelf: { act }, notice: { tell, cheer }, walk: { where, zone }, trip: { errand, bound }, story, show } = play;
+  return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}>
+    <Journal head={head} tab={tab} save={save} here={where === 'zone' ? zone.id : ''} onAgain={story.rerun}
+      onTable={() => show({ kind: 'story', script: TABLE.quest, at: tableAt(save.progress) })} onGo={(id) => { errand.current = id; show(null); }}
+      onLead={(t, quest) => {
+        act({ type: 'track', quest });
+        if (where === 'kingdom') bound.current = stopOf(zoneById(t.zone)).at;
+        else if (t.zone === zone.id) errand.current = t.object ?? null;
+        else tell(`按「離開」走上大道，往${t.place}走`);
+        show(null);
+      }}
+      onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => show({ kind: 'dictation', script, back: 'tasks' })} /></Speech.Provider>;
+}
+
+function Page(sheet: Sheet) {
+  const { play, save, o: { tab }, head } = sheet;
+  const { shelf, walk, trip, cover, pages, aims, show } = play, { act, book } = shelf, { world, where, zone } = walk;
+  switch (tab) {
+    case 'party': return <Leaf head={head}><Companions save={save} /></Leaf>;
+    case 'nest': return <Home {...sheet} />;
+    case 'skills': return <SkillTree head={head} save={save} alone={pages.scene.alone} act={act} />;
+    case 'lineage': return <Leaf head={head}><Lineage save={save} onLook={(look) => act({ type: 'look', look })}
+      onReshape={(look, hearts) => { act({ type: 'reshape', look, hearts }); pages.turn('nest', heartOf(hearts[0]!).swallow); }} /></Leaf>;
+    case 'tasks': case 'finds': return <Notes {...sheet} tab={tab} />;
+    case 'drill': return <Practice head={head} below={<Missed save={save} />} save={save}
+      onAnswer={(id, given) => act(typeof given === 'string' ? { type: 'hand', id, text: given } : { type: 'answer', id, choice: given, drill: true })} />;
+    case 'map': return <RealmMap head={head} save={save} at={walk.at.current} zone={where === 'zone' ? zone : null} target={aims?.heading} onRide={trip.ride}
+      onWalk={where === 'kingdom' ? (z) => { trip.bound.current = stopOf(z).at; show(null); } : undefined} />;
+    case 'town': return world && <TownMap head={head} zone={trip.view(zone)} points={trip.explored.current} pins={trip.pins} here={world.zoneScene.where}
+      onGo={(id) => { trip.errand.current = id; show(null); }} />;
+    case 'record': return <Leaf head={head}><Record save={save} keep={{
+      where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt,
+      onSave: () => { trip.mark(); return book.current!.saveNow(); }, onLeave: cover.backToTitle,
+    }} /></Leaf>;
+    case 'settings': return <Settings head={head} save={save} act={act} />;
+    case 'report': return <Report head={head} save={save} />;
+    case 'help': return <Leaf head={head}><Guide /></Leaf>;
+  }
+}
+
+export function Panels({ play, save, o }: { play: Play; save: SaveData; o: Panel | Extract<Overlay, { kind: 'bag' }> }) {
+  const { shelf: { act }, notice: { cheer }, trip, battle, pages, show } = play, { panel, scene, learn, care, missed } = pages, close = () => show(null);
+  const tried = (a: GameAction) => { const r = act(a); cheer(r.gains); return r; };
+  const head = o.kind === 'panel' && panel && <Ribbon name={PANELS[panel].name} tabs={tabsOf(panel, scene)} tab={o.tab}
+    marks={{ skills: learn, nest: care, drill: missed }} onTab={pages.turn} onClose={close} />;
+  return <div className="panel">
+    {o.kind === 'bag'
+      ? <Bag save={save} act={tried} onClose={close} onLift={(item) => battle.fight({ foe: 'ink-wraith', object: null, next: null, script: null, curse: item })}
+          homeNearby={trip.homeNearby} onHome={trip.returnHome} />
+      : <Page key={o.tab} play={play} save={save} o={o} head={head} />}
+  </div>;
+}
