@@ -68,7 +68,7 @@
     {
       "id": "scrap-wyvern",
       "kind": "clue",
-      "sprite": "kite",
+      "sprite": "parchment-wyvern-blank",
       "name": "擋在路上的紙飛龍",
       "at": [
         14,

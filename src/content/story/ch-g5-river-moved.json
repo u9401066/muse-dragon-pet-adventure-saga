@@ -461,15 +461,15 @@
     },
     "d05": {
       "type": "narration",
-      "text": "羅恩在沙地上畫出一條彎彎的溝，再慢慢倒水。水流到轉彎的地方，全往外邊擠，外邊的沙就塌下來，被水帶走。裡邊的水流得慢，沙就停在那裡，越積越多。",
-      "en": "Ron made a small river in the sand. On the outside, the sand fell in. On the inside, it stayed.",
+      "text": "「去年在舊渡口，我們跟老兵做過一條小河！」小龍蹲下來看。羅恩也在沙地上畫一條彎彎的溝，慢慢倒水。水流到轉彎的地方，全往外邊擠，外邊的沙就塌下來，被水帶走。裡邊的水流得慢，沙就停在那裡，越積越多。",
+      "en": "We made one last year, too. Ron made a small river in the sand. On the outside, the sand fell in. On the inside, it stayed.",
       "next": "d06"
     },
     "d06": {
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "我懂了！它把這一邊的沙吃掉，吐在另外一邊！",
+      "text": "對，跟去年一樣！它把這一邊的沙吃掉，吐在另外一邊！",
       "en": "It eats this side, and drops the sand on the other side!",
       "listen": "drops",
       "next": "d07"
