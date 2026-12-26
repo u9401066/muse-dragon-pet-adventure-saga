@@ -5,8 +5,6 @@ import { StationAlbum } from '../../assets/maps/station-fit/Album.tsx';
 import { STATION, PORTRAIT } from './art-list.ts';
 import { EchoBook } from '../../assets/map/memory/Book.tsx';
 import { Changes } from './Changes.tsx';
-import { Clues } from './Clues.tsx';
-import { cluesOf } from './clues.ts';
 import { FoeBook, metFoes } from './FoeBook.tsx';
 import { WaysideBook } from './Wayside.tsx';
 import { useState, type ReactNode } from 'react';
@@ -23,7 +21,7 @@ import { PonderPage, PonderShelf, ponders } from './Ponder.tsx';
 import { Retelling } from './Retelling.tsx';
 import { walked } from './road/walk.ts';
 import { Page, Reading } from './StoryPanel.tsx';
-import { Jumps, Leaf } from './Ribbon.tsx';
+import { Jumps } from './Ribbon.tsx';
 import { type Lead, Tasks } from './Tasks.tsx';
 import { voice } from './voice.ts';
 import { memory } from './knight.ts';
@@ -45,7 +43,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
 
   const { fresh, read } = shelf(readings.filter((r) => !isSea(r)), save.player.grade, progress), sea = seaOpen(progress) ? shelf(readings.filter(isSea), save.player.grade, progress) : undefined;
   const done = [...read, ...(sea?.read ?? [])];
-  const proofs = tab === 'finds' ? evidenceOf(scripts, progress) : [], clues = tab === 'finds' ? cluesOf(progress) : [], thinks = tab === 'finds' ? ponderings(ponders, progress) : [];
+  const proofs = tab === 'finds' ? evidenceOf(scripts, progress) : [], thinks = tab === 'finds' ? ponderings(ponders, progress) : [];
   const people = quests.flatMap((x) => (x.remembers && stateOf(x, progress) === 'done' ? [x.remembers] : []));
   const stamps = stations.filter((s) => save.progress.flags.includes(stampOf(s.id)));
   const roads = walked(progress.roads);
@@ -57,11 +55,10 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       <span><b>{gentleText(r.title)}</b><small>{GENRE[r.genre]}{progress.marks[r.readingId] ? '　讀到一半' : finished(r, progress) && '　讀過了'}</small></span><span>{r.found}</span>
     </button>
   );
-  if (tab === 'tasks') return <Leaf head={head}><Tasks save={save} here={here} onLead={onLead} reread={reread} listen={listen} onTable={onTable} onAgain={onAgain} /></Leaf>;
+  if (tab === 'tasks') return <Tasks head={head} save={save} here={here} onLead={onLead} reread={reread} listen={listen} onTable={onTable} onAgain={onAgain} />;
   return <section className="sheet">{head}
-    <Jumps list={[['clue', '線索', clues.filter((c) => !c.answer).length], ['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['proof', '證物', proofs.length], ...(thinks.length ? [['think', '想一想', 0] as const] : []), ['foes', '失名者', 0], ['road', '足跡', 0]]} />
+    <Jumps list={[['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['proof', '證物', proofs.length], ...(thinks.length ? [['think', '想一想', 0] as const] : []), ['foes', '失名者', 0], ['road', '足跡', 0]]} />
     <div className="scroll">
-      <Clues list={clues} />
       <h3 id="to-found">撿到的文字</h3>
       <p className="soft">{fresh.length > 0 ? memory.away ? '路上撿到的紙頁，都夾在這裡。讀完一張，又會翻出一張。' : '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
       {fresh.map(row)}

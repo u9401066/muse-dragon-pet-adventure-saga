@@ -5,6 +5,7 @@ import { type Part, evidenceOf, stateOf } from '../engine/quest.ts';
 import { STAGE_NAME } from '../engine/growth.ts';
 import type { SaveData } from '../save/types.ts';
 import { quests, readings, scripts, zones } from './content.ts';
+import { VOLUME } from './saga.ts';
 
 const PAGE: Record<Part['id'], { title: string; text: string[]; meanwhile: string; onward: string }> = {
   one: { title: '第一部完', meanwhile: '還可以做的事', onward: '冬天過去，雪融化了，山路也通了。下一站是', text: [
@@ -26,8 +27,6 @@ const OWN: Readonly<Record<string, readonly string[]>> = {
 };
 /** 桌上三樣東西都看過的人，書裡會夾著一張小紙。沒看過的人什麼也不提示（docs/ending-program.md 第 9 項） */
 const slip = `data:image/svg+xml,${encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 110" fill="none" stroke="#4a3a28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6 296 3l-3 103L7 107z" fill="#f3e6c6" stroke="#b79f72"/><path d="M30 34c14-6 26-4 34 3 8-7 20-9 34-3v44c-14-6-26-4-34 3-8-7-20-9-34-3zM64 37v44"/><path d="M122 78l44-44c6-3 12 2 10 8l-40 42zM136 84l-14-6"/><path d="M206 30h62v54h-62zM222 42h30M222 50h30M222 58h30M222 66h20"/></svg>')}`;
-/** 每一卷的書名（docs/outline-full.md） */
-const VOLUME: Record<number, string> = { 3: '地圖上的空白', 4: '好心的大人', 5: '桌上的五份紀錄', 6: '對證', 7: '寫回那一頁' };
 
 export function PartEnd({ part, next, sequel, save, onClose }: { part: Part; /** 下一卷寫好了 */ sequel: boolean; next: string | undefined; save: SaveData; /** first：從第一頁再讀一次 */ onClose: (first?: boolean) => void }) {
   const page = PAGE[part.id], { progress: p, dragon } = save, done = (main: boolean) => quests.filter((q) => (q.thread === 'main') === main && stateOf(q, p) === 'done').length;

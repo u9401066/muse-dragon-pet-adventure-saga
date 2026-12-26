@@ -83,7 +83,7 @@
     }
   ],
   "nodes": {
-    "a01": {"type": "narration", "text": "明天就是初十。月亮照在紅土上，米菈站在工寮的牆邊，把一把小秤抱在懷裡，用外套蓋住。平常她都是用跑的，今天晚上她一步也沒有動。", "en": "Tomorrow is the tenth. Mira stands by the shed. She has a little scale under her coat. She always runs. Tonight she does not move.", "next": "a02"},
+    "a01": {"type": "narration", "text": "明天就是初十。伙房的燈照在紅土上，米菈站在工寮的牆邊，把一把小秤抱在懷裡，用外套蓋住。平常她都是用跑的，今天晚上她一步也沒有動。", "en": "Tomorrow is the tenth. Mira stands by the shed. She has a little scale under her coat. She always runs. Tonight she does not move.", "next": "a02"},
     "a02": {"type": "line", "speaker": "dragon", "text": "米菈！妳躲在這裡做什麼？我們在玩捉迷藏嗎？", "en": "Mira! What are you doing here? Are we playing hide and seek?", "next": "a03"},
     "a03": {"type": "line", "speaker": "mira", "text": "噓！……沒有。小聲一點。", "en": "Shh! No. Please be quiet.", "next": "a04"},
     "a04": {"type": "narration", "text": "她看看左邊，看看右邊，又回頭看坡上自己家的窗戶。窗戶是亮的。她吸了一口氣，說得很快，好像怕自己會後悔。", "en": "She looks left and right. She looks back at her house. There is a light in the window. Then she talks very fast.", "next": "a05"},

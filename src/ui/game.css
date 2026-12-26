@@ -246,7 +246,14 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 /* 主線旁白 */
 .intro > p:not(.count) { font-size: calc(18px * var(--t)); line-height: 1.75; }
 .still { margin: 10px 0; padding: 10px 12px; border-left: 4px solid var(--red); background: var(--deep); } .still b { display: block; color: var(--red); font-size: 15px; }
-.saga article { padding: 8px 0; border-bottom: 1px solid #3a281722; } .saga h3 { margin: 0; font-size: 17px; }
+.meter { display: block; height: 10px; margin: 6px 0 10px; overflow: hidden; background: #3a28172b; border-radius: 5px; } .meter i { display: block; height: 100%; background: var(--red); border-radius: 5px; }
+.stops { margin: 0 0 12px; padding: 0; list-style: none; } .stops li { position: relative; display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 7px 0 7px 26px; } .stops small { font-size: 15px; color: #5b4425; text-align: right; }
+.stops li::before { content: ''; position: absolute; left: 3px; top: 14px; width: 13px; height: 13px; border: 2px solid #6b4a26; border-radius: 50%; background: #fff8e4; } .stops li + li::after { content: ''; position: absolute; left: 10px; top: -13px; height: 27px; border-left: 2px solid #6b4a2666; }
+.stops .done::before { background: #6b4a26; } .stops .now::before { border-color: var(--red); background: var(--red); box-shadow: 0 0 0 3px #a32d1d33; } .stops .now b, .stops .now small { color: var(--red); } .stops .ahead { opacity: .75; }
+.why b, .still b + b { display: block; } .why b { font-size: 15px; } .still b ~ b { margin-top: 8px; } .asking > p { margin: 10px 0 0; } .asking .ask-for { padding-left: 12px; }
+.pile > summary small { margin-left: 10px; font-size: 15px; color: #5b4425; } .pile .kind { margin: 8px 0 0 12px; font: 700 15px var(--kai); color: var(--red); }
+.sheet details.event { margin: 0 0 0 12px; border-bottom: 1px dotted rgba(75,52,22,.4); } .event > summary { display: flex; align-items: center; gap: 8px; min-height: 48px; cursor: pointer; } .event > summary::before { content: '＋'; color: var(--red); font-weight: 700; } .event[open] > summary::before { content: '－'; } .event > summary small { flex: none; color: #5b4425; } .event > summary::-webkit-details-marker { display: none; }
+.event > div { padding: 0 0 14px 4px; } .event .over { margin: 10px 0 4px; color: var(--red); font-weight: 700; } .said { margin: 0; padding: 0; list-style: none; } .said li { margin: 6px 0; padding: 8px 12px; background: var(--deep); border-radius: 6px; } .said span, .said b { display: block; } .said span { font-size: 16px; opacity: .85; }
 .gift { display: flex; gap: 12px; align-items: center; margin: 8px 0; padding: 8px 12px; background: var(--deep); border-radius: 4px; } .gift img, .gift svg { width: 56px; height: 56px; flex: none; object-fit: contain; } .gift p { margin: 0; font-size: 16px; line-height: 1.55; } .gift b { display: block; }
 
 /* 連讀頁：旁白與對話排成一頁小說。說話的人站在紙頁後面，整段展開與選擇時讓出位置給字 */

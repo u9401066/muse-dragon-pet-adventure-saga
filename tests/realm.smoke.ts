@@ -6,6 +6,7 @@ import { paceOf, SCALE, STROLL, length } from '../src/engine/realm.ts';
 import type { Zone } from '../src/content/schema.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { aimsOf, boardOf } from '../src/ui/aims.ts';
+import { pilesOf, sagaOf } from '../src/ui/events.ts';
 import { FAR, homeZone, inMist, kingdom, mistOf, places, quests, zones } from '../src/ui/content.ts';
 import { placeOf, realm, roadsAt, stations, taleAt } from '../src/ui/realm.ts';
 import { roadFile } from '../src/ui/road/art.ts';
@@ -102,7 +103,7 @@ test('edge：把往東的路念出來以前，地圖、下一站和手札都不�
   for (const n of [...Array.from({ length: Math.ceil(early.length / 12) }, (_, i) => i * 12), early.length - 1, early.length]) {
     save.progress.story = Object.fromEntries(early.slice(0, n).map((id) => [id, { beat: 9, at: null, ending: 'e', turns: [] }]));
     const p = save.progress, step = mistOf(p), aims = aimsOf(save, homeZone), board = boardOf(save, homeZone.id);
-    const shown = [...realm().retreat(step).stops.map((s) => s.name), ...FAR.filter((f) => f.step <= step).map((f) => f.name), ...zones.filter((z) => !inMist(z, p)).map((z) => z.name), aims.onward, ...board.ahead.map((a) => a.name)];
+    const shown = [...realm().retreat(step).stops.map((s) => s.name), ...FAR.filter((f) => f.step <= step).map((f) => f.name), ...zones.filter((z) => !inMist(z, p)).map((z) => z.name), aims.onward, ...sagaOf(save).stops.map((s) => s.name), ...pilesOf(save).map((z) => z.name)];
     expect(shown.join('／'), `走了 ${n} 幕`).not.toContain('灰渡');
   }
   save.progress.story[last] = { beat: 9, at: null, ending: 'e', turns: [] };

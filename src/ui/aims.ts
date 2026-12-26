@@ -112,10 +112,5 @@ export function boardOf(save: SaveData, here: string) {
     now: taken.find((t) => t.id === following) ?? main, main, following, taken: taken.filter((t) => t.id !== following), open,
     /** 走到一半、不是下一站的主線 */
     halfway: route.filter((z) => z.id !== heading?.id && begun(z) && !(shut && z.id === zoneOfTable())).flatMap((z) => { const t = actTask(z, p); return t ? [t] : []; }),
-    ahead: route.filter((z) => z.id !== heading?.id && !begun(z) && !sealed(z, p) && !inMist(z, p)).map((z) => ({ id: z.id, name: z.name, shut: closedTo(z, p) ? (!tooEarly(z, p) ? '還要先去別的地方' : z.term === 'summer' ? '夏天才走得到' : '雪融化了才走得到') : '' })),
-    done: zones.flatMap((z) => {
-      const ids = [...(p.story[z.story]?.ending ? [z.story] : []), ...quests.filter((q) => q.zone === z.id && stateOf(q, p) === 'done').sort((a, b) => Number(b.thread === 'main') - Number(a.thread === 'main')).map((q) => q.questId)];
-      return ids.length ? [{ zone: z.id, name: z.name, ids, side: TOWN_QUESTS.filter((q) => !q.main && ids.includes(q.questId)).length, all: TOWN_QUESTS.filter((q) => q.zone === z.id && !q.main).length }] : [];
-    }),
   };
 }
