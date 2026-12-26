@@ -4358,6 +4358,53 @@
 - 衣著：過長的皮圍裙
 - 地圖：正面立牌一張（先借用 `boy`）
 - 外觀：`a small medieval parchment apprentice boy of nine, round nose, paper scraps in brown hair, chalk-white hands, leather apron too long for him, carrying a stack of blank sheets`
+### 大學徒 `big-apprentice`
+〈羊皮紙坊〉。和小學徒共用一張長桌，什麼都要比。十四歲，女，1.58 公尺。
+- 臉與髮：高個子，兩條辮子盤在頭上，袖口永遠捲得比別人高
+- 衣著：皮圍裙，口袋插著一截粉筆
+- 地圖：只在劇情裡說話（先借用 `girl`）
+- 外觀：`a tall medieval parchment apprentice girl of fourteen, two brown braids pinned up, sleeves rolled high, leather apron with a stub of chalk in the pocket, pale lime-bleached hands`
+### 擺攤的爸爸 `scribe-father`
+〈羊皮紙坊〉。老先生小時候的事裡才出現，在城門邊替人寫信。三十四歲，男，1.71 公尺。
+- 臉與髮：瘦長臉，短鬍子，眼睛笑起來很細
+- 衣著：袖口沾墨的棕布衫，藍布袖套
+- 隨身物：一枝用很久的鵝毛筆
+- 地圖：只在劇情裡說話（先借用 `man`）
+- 外觀：`a kindly medieval street letter-writer of thirty-four, thin face, short brown beard, narrow smiling eyes, ink-stained brown shirt with blue sleeve covers, a well-worn quill`
+### 擺攤的媽媽 `scribe-mother`
+〈羊皮紙坊〉。老先生小時候的事裡才出現，先聽客人說話的人。三十二歲，女，1.60 公尺。
+- 臉與髮：圓臉，黑髮用藍布包起來
+- 衣著：灰藍長裙，腰上一個裝銅板的小布袋
+- 地圖：只在劇情裡說話（先借用 `woman`）
+- 外觀：`a gentle medieval letter-writer's wife of thirty-two, round face, black hair under a blue kerchief, grey-blue dress, a small coin pouch at her waist, leaning forward to listen`
+### 寄信的大嬸 `hen-letter-woman`
+〈羊皮紙坊〉。老先生小時候的事裡才出現，兒子在山上搬石頭。五十歲，女，1.52 公尺。
+- 臉與髮：晒黑的臉，灰髮挽成一個小髻
+- 衣著：補了又補的布鞋，褐色披肩
+- 隨身物：兩枚銅板，握得緊緊的
+- 地圖：只在劇情裡說話（先借用 `elder`）
+- 外觀：`a shy medieval country woman of fifty, sun-browned face, small grey bun, patched cloth shoes, brown shawl, two copper coins held tightly in her fist`
+### 左岸的村長 `left-bank-head`
+〈羊皮紙坊〉。老先生年輕時的事裡才出現。五十八歲，男，1.68 公尺。
+- 臉與髮：方臉，一把白鬍子
+- 衣著：褲管捲到膝蓋，腰上掛一串鑰匙
+- 地圖：只在劇情裡說話（先借用 `shipwright`）
+- 外觀：`a stubborn medieval village head of fifty-eight, square face, full white beard, trousers rolled to the knee, a ring of iron keys at his belt`
+### 右岸的村長 `right-bank-head`
+〈羊皮紙坊〉。老先生年輕時的事裡才出現。五十八歲，男，1.74 公尺。
+- 臉與髮：長臉，光頭，眉毛很濃
+- 衣著：草編的寬帽，綠背心
+- 地圖：只在劇情裡說話（先借用 `old-courier`）
+- 外觀：`a loud medieval village head of fifty-eight, long face, bald, thick dark eyebrows, wide straw hat, green vest`
+### 碎皮縫的羊 `scraped-sheep`
+〈羊皮紙坊〉。失名者，碎皮堆站起來變成的；戰鬥圖照圖鑑，說話時要一張頭像。肩高 0.9 公尺。
+- 樣子：胖胖的羊，全身用大小、顏色都不一樣的碎羊皮縫成，針腳歪歪的；復名後皮上浮出淡淡的筆痕，脖子到胸口有一排新的小白皮
+- 脾氣：先是一直把背轉過來叫人刮，後來學會大聲說「不」
+- 外觀：`a plump patchwork sheep sewn from mismatched scraps of old parchment, crooked stitches, faint pen grooves showing across its back, a row of small whiter scraps down its chest, hopeful round eyes`
+### 紙摺的飛龍 `parchment-wyvern`
+〈羊皮紙坊〉。每天在煙囪上面繞圈子的那一隻，本來是送信的；戰鬥圖照圖鑑，說話時的頭像沿用 `parchment-wyvern` 的圖。
+- 脾氣：著急，看到有字的東西要被丟掉就會擋在路上
+- 外觀：`a large wyvern folded from old letter parchment, rows of faded handwriting along its wings, loose paper scraps falling from its feathers, anxious eyes`
 ### 趕驢的人 `carter`
 〈羊皮紙坊〉。載舊紙來、載新紙走。五十一歲，男，1.70 公尺。
 - 臉與髮：瘦臉，八字鬍，帽子壓得低低的

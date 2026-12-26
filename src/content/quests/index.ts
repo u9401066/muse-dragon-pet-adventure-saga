@@ -35,15 +35,23 @@ import m3WalkingGriffin from './m3-walking-griffin.json';
 import m3WhatToWrite from './m3-what-to-write.json';
 import m4BehindDoor from './m4-behind-door.json';
 import m4EasySums from './m4-easy-sums.json';
+import m4EmptyRacks from './m4-empty-racks.json';
+import m4HalfRubbing from './m4-half-rubbing.json';
 import m4HalfSentence from './m4-half-sentence.json';
 import m4MonthOfWater from './m4-month-of-water.json';
 import m4MothLamp from './m4-moth-lamp.json';
 import m4OneSeat from './m4-one-seat.json';
 import m4OneSpoon from './m4-one-spoon.json';
 import m4ReadAloud from './m4-read-aloud.json';
+import m4ReadToHim from './m4-read-to-him.json';
+import m4SameWord from './m4-same-word.json';
+import m4ScrapedSheep from './m4-scraped-sheep.json';
 import m4ThirtySacks from './m4-thirty-sacks.json';
 import m4ThreeSacks from './m4-three-sacks.json';
 import m4Thumbprints from './m4-thumbprints.json';
+import m4TwelveYears from './m4-twelve-years.json';
+import m4UnscrapedSheet from './m4-unscraped-sheet.json';
+import m4WaitingCabinet from './m4-waiting-cabinet.json';
 import m4WalkingBeam from './m4-walking-beam.json';
 import m4WaxSeal from './m4-wax-seal.json';
 import m4WhiteLine from './m4-white-line.json';
@@ -304,15 +312,23 @@ export const files: readonly unknown[] = [
   m3WhatToWrite,
   m4BehindDoor,
   m4EasySums,
+  m4EmptyRacks,
+  m4HalfRubbing,
   m4HalfSentence,
   m4MonthOfWater,
   m4MothLamp,
   m4OneSeat,
   m4OneSpoon,
   m4ReadAloud,
+  m4ReadToHim,
+  m4SameWord,
+  m4ScrapedSheep,
   m4ThirtySacks,
   m4ThreeSacks,
   m4Thumbprints,
+  m4TwelveYears,
+  m4UnscrapedSheet,
+  m4WaitingCabinet,
   m4WalkingBeam,
   m4WaxSeal,
   m4WhiteLine,

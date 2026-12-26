@@ -1,0 +1,763 @@
+{
+  "questId": "m4-same-word",
+  "title": "地窖的老先生只寫一個字",
+  "curriculum": [
+    "國 Ab-II-11",
+    "國 Ab-II-12",
+    "國 Ab-II-13",
+    "藝 視 E-II-2"
+  ],
+  "grade": 4,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "小學徒",
+  "note": "地窖的小窗半夜還亮著。學徒說有位先生在底下練字，叫大家不要去吵他。你只是想借一瓶墨水。",
+  "needs": [
+    "done:ch-g4-clean-paper"
+  ],
+  "cast": {
+    "mill-master": "紙坊師傅",
+    "apprentice": "諾拉",
+    "paper-boy": "小學徒",
+    "old-penman": "練字的老先生"
+  },
+  "beats": [
+    {
+      "object": "cellar-window",
+      "at": "a01",
+      "until": "b01",
+      "objective": "地窖的小窗半夜還亮著。去看看是誰"
+    },
+    {
+      "object": "old-penman",
+      "at": "b01",
+      "until": "c01",
+      "objective": "老先生請你坐下，叫你也寫一個字給他看"
+    },
+    {
+      "object": "dragon-corner",
+      "at": "c01",
+      "objective": "小龍一直躲在樓梯口，不肯過來。去看看牠"
+    }
+  ],
+  "adds": [
+    {
+      "id": "dragon-corner",
+      "kind": "clue",
+      "sprite": "ladder",
+      "name": "小龍躲的樓梯口",
+      "at": [
+        9,
+        7
+      ],
+      "room": "cellar-room",
+      "when": "before",
+      "talk": [
+        "樓梯最底下那一階，露出一截尾巴。尾巴尖尖一動也不動。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "old-penman",
+      "talk": [
+        "（紙上又是一個「不」。他看了看，拿起小刀，輕輕刮掉。）",
+        "你來了。筆在老地方。今天先不寫字，先把手放鬆。"
+      ]
+    },
+    {
+      "object": "cellar-window",
+      "talk": [
+        "小窗的玻璃擦乾淨了一塊，剛好是一個人的臉那麼大。底下的人正在磨墨，磨得很慢。"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "你真的下去了？先生沒有生氣？他有沒有跟你說話？他說話是什麼聲音？"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "師傅看你捨不得走，答應幫你寫一封信去潮塔，問最後一欄寫的是什麼。信來回要一個多月。你們就留在紙坊等，順便幫忙。",
+      "en": "The master writes a letter for you. You stay and wait.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "希爾薇每天去溪邊，幫海瑟挖那個放石灰水的池子，兩個人都戴著厚厚的皮手套。小龍負責坐在新挖的土上，誰也不知道這算不算幫忙。",
+      "en": "Sylvie digs a pond with Hather. The dragon sits on the dirt.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你想寫信給爸爸媽媽，可是墨水只剩瓶底一層。你去問小學徒，哪裡還有墨。他馬上把手指放在嘴巴上。",
+      "en": "You need ink for a letter. You ask the small boy.",
+      "listen": "ink",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "最好的墨在地窖。可是現在不行，先生在下面。",
+      "en": "The best ink is in the cellar. But the old man is there.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "他春天來，夏天走，每年都這樣。白天睡覺，晚上寫字。師傅說誰都不可以去吵他，連樓梯都不可以踩出聲音。",
+      "en": "He comes every spring. He writes at night. Please be quiet.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你問，那他叫什麼名字？小學徒張開嘴巴，想了好久，嘴巴又閉起來了。",
+      "en": "You ask his name. The boy does not know.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "surprised",
+      "text": "就叫先生啊。大家都叫他先生。",
+      "en": "We just call him \"sir\".",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "諾拉正好抱著紙走過來。她聽見「先生」兩個字，背一下子挺得好直，空出一隻手，把領子拉正。地窖的窗戶明明離這裡還很遠。",
+      "en": "Nora hears that. She stands very straight.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "你不要去。先生他是……他是……",
+      "en": "Do not go. He is ... he is ...",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "「咳。」師傅在門裡面咳了一聲。諾拉看看師傅，把後面的話吞回去了。她最聽話，說過不可以的事，她連第二遍都不會說。",
+      "en": "The master makes a sound. Nora stops talking.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "他是一位先生。你不要弄倒他的東西。",
+      "en": "He is a sir. Do not touch his things.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "那天晚上，燈一盞一盞熄了，只有貼著地面的小窗還亮著。你趴在草地上往下看。小龍趴在你旁邊，下巴放在你的手背上。",
+      "en": "At night you look down into the small window.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "底下是一張寫字桌，桌上一盞燈。一位老先生低著頭寫字，舊布帽拉得很低，只露出一點白頭髮。他的臉在燈的影子裡，看不清楚。",
+      "en": "An old man writes under a lamp. You cannot see his face.",
+      "listen": "lamp",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "他寫完一個字，把紙拿遠，看一看，搖搖頭，拿起小刀把那個字刮掉，吹走白粉，又在同一個地方，再寫一次。",
+      "en": "He writes one word. He scrapes it. He writes it again.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他寫錯了嗎？",
+      "en": "Is it wrong?",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "你也以為他寫錯了。可是他換了一張紙，還是同一個字。旁邊那一疊，厚得像一塊麵包，每一張上面都只有一個字，全部一樣。",
+      "en": "Every paper has the same one word.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我認得那個字！那是「不」。你叫我不可以吃蠟燭的時候，就有一個「不」。",
+      "en": "I know that word! It is \"no\".",
+      "listen": "word",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "就是「不」。「不要」的不，「不是」的不。這個字太簡單了，連小龍都會。你數了一下，那一疊少說有一百張。",
+      "en": "It is the word \"no\". There are a hundred of them.",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "你忘了自己趴在窗邊，往前挪了一點，額頭叩的一聲敲到玻璃。底下的筆停了。",
+      "en": "Your head hits the glass. The pen stops.",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "樓梯有一階比較矮，下來的時候小心。",
+      "en": "One step is low. Be careful when you come down.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "地窖裡乾乾涼涼的，有木頭的味道，也有墨的味道。你站在梯子旁邊，兩隻手貼好，說對不起，你只是想借一瓶墨水。",
+      "en": "You go down. \"I am sorry. I only want some ink.\"",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "要寫什麼？",
+      "en": "What do you want to write?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "「寫信回家。」你說。",
+      "en": "\"A letter to my home,\" you say.",
+      "listen": "letter",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "那要用好一點的墨。家裡的人會拿出來看很多遍，墨不好，摸一摸就糊了。",
+      "en": "Then use good ink. They will read it many times.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "他把墨水瓶推過來，手伸到燈底下。你看見他右手的虎口上有一塊墨，黑得發亮，好像已經長在皮膚裡，洗不掉了。中間那根手指歪了一節，剛好歪成一枝筆的樣子。",
+      "en": "There is ink on his hand. One finger is bent.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你忍不住看著那疊紙，問他，為什麼全部都是「不」？你是在跟誰說不？",
+      "en": "You ask, \"Why do you always write 'no'?\"",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "old-penman",
+      "expr": "smile",
+      "text": "跟紙說。它還不肯聽。",
+      "en": "I say it to the paper. The paper does not listen yet.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "你笑出來，又趕快把嘴巴閉起來。他沒有嫌你吵，拿起剛寫好的那一張，看了一會兒，才接著說。",
+      "en": "You laugh. He is not angry.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "這個字只有四筆，太簡單了，寫的人很容易就把它漏掉。所以要多寫幾次。",
+      "en": "It has only four lines. People can forget it easily.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "一百次，算是幾次嗎？你沒有問出來。你接過墨水瓶的時候，他看見你的手指自己動了一下，在空中捏著一枝看不見的筆。",
+      "en": "He looks at your hand. It wants a pen.",
+      "listen": "hand",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "坐下吧。你也寫一個給我看。",
+      "en": "Sit down. Write one for me.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "椅子有一點高，你的腳碰不到地。你寫了一個「不」。墨水太多了，那一點糊成一顆小豆子，黏在撇的旁邊。你等他說你寫壞了。",
+      "en": "You write one, too. It is not very pretty.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "這一橫很穩。你沒有急。很多大人都寫不出這一橫。",
+      "en": "This line is good. You did not hurry.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "你低頭再看一次。真的，那一橫好像還不錯。你剛才怎麼都沒有看見？",
+      "en": "You look again. It is a good line!",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "這一點，要離開一點，它才站得住。靠得太近，它就倒在別人身上了。來。",
+      "en": "Move this dot away a little. Then it can stand up.",
+      "listen": "stand",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "他的手包住你的手。那隻手又乾又暖，不用力，只是帶著你走。橫，撇，豎，然後停一下，往右邊讓開一點點，點。",
+      "en": "He holds your hand. You write it with him.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "那個字站住了。你也不知道怎麼說，它就是站在那裡，你輕輕推一下桌子，它也不會倒。老先生把手拿開。",
+      "en": "Now the word stands well.",
+      "next": "b18"
+    },
+    "b18": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "第二次你自己寫。",
+      "en": "Now do it by yourself.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "「不」只有四筆，每一筆的寫法都不同。照順序排一排。",
+      "items": [
+        "先寫一橫：起筆輕輕按住，走到底停一下",
+        "從橫的中間往左下撇：愈走愈輕，像掃把尾",
+        "往下拉一豎：慢慢拉直，不可以抖",
+        "右邊寫一點：離開一點點，按下去再收筆"
+      ],
+      "hint": "照老先生教你的筆順排",
+      "explanation": "橫在最上面，先寫好，下面的筆畫才知道要從哪裡出發。最後那一點不跟別的筆畫黏在一起，留一點白，字才站得住。",
+      "next": "b19"
+    },
+    "b19": {
+      "type": "narration",
+      "text": "第二個，豎拉歪了。第三個，點又太近。寫到第六個，外面的貓頭鷹都叫過兩輪了，你才發現自己的舌頭一直伸在外面。",
+      "en": "You write it six times. An owl calls outside.",
+      "next": "b20"
+    },
+    "b20": {
+      "type": "narration",
+      "text": "你面前有一張寫壞的。墨滴在正中間，撇也斷了一截。老先生把小刀放在你的手邊，刀柄朝著你。",
+      "en": "One of your papers is bad. He gives you the small knife.",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "寫壞的這一張，你要怎麼辦？",
+      "options": [
+        {
+          "text": "刮乾淨，重新寫一個",
+          "next": "b21"
+        },
+        {
+          "text": "不刮，留下來，看看自己哪裡寫壞了",
+          "next": "b23",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "kept-bad-sheet"
+            }
+          ]
+        }
+      ]
+    },
+    "b21": {
+      "type": "narration",
+      "text": "你學他的樣子，把刀放斜，沙，沙，那個字不見了。紙上乾乾淨淨，誰都看不出你寫壞過。你吹掉白粉，覺得心裡也鬆了一口氣。",
+      "en": "You scrape the word. Now the paper is clean.",
+      "next": "b22"
+    },
+    "b22": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "對，就是這樣。寫錯的字不要留著，留著，就會有人照著它走。",
+      "en": "Good. A wrong word can send people the wrong way.",
+      "next": "b27"
+    },
+    "b23": {
+      "type": "narration",
+      "text": "老先生的手停在半空中。他看著那張寫壞的紙，好像你說了一句外國話。",
+      "en": "The old man stops. He looks at the bad paper.",
+      "next": "b24"
+    },
+    "b24": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "留著做什麼呢？",
+      "en": "Why keep it?",
+      "next": "b25"
+    },
+    "b25": {
+      "type": "narration",
+      "text": "你說，刮掉的話，你明天就忘記是哪裡壞了，又會再壞一次。他想了很久，久到燈花爆了一下。",
+      "en": "You say, \"I want to remember my mistake.\"",
+      "next": "b26"
+    },
+    "b26": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "那就釘在牆上吧。……我從來沒有這樣做過。",
+      "en": "Then put it on the wall. I never did that before.",
+      "next": "b27"
+    },
+    "b27": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "明天晚上，要是還想寫，就下來。墨水你先拿去。",
+      "en": "Come again tomorrow, if you like. Take the ink.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "這一點要離開一點",
+      "text": "第二天晚上你又去了。第三天也去了。後來小學徒不用問就知道，吃過晚餐找不到你，你一定在地窖裡。\n\n老先生教字，跟學校不一樣。他從來不說「再寫一行」。他說：「你今天只寫三個，可是寫以前，先看它一分鐘。」你瞪著一個字看，看到第四十幾秒，那個字真的會變得很奇怪，好像你從來沒有見過它。這時候他才說：「好，現在你看見它了。寫吧。」\n\n他說，寫字的人最容易犯的錯，是手比眼睛快。\n\n磨墨也要學。你第一次磨，磨得水花四濺，桌上、鼻子上都是黑點，像一隻花豹。他遞給你一塊布，沒有笑，然後自己磨給你看。水只放三滴，墨條拿直，畫圓圈，不要想快一點好。他說磨墨的時候最適合想，等一下要寫的是什麼，要寫給誰。你磨了四個晚上，才磨出不結塊的墨。他用筆尖沾了一下，點點頭，那天就用你磨的墨寫字。你一直看著那枝筆，看到忘記自己也要寫。\n\n有一天你寫「家」，寶蓋頭寫得太小，底下擠成一團。他沒有說寫壞了，他問你：「這個屋頂底下，住了幾個人？」你數了數，爸爸，媽媽，你，露露。他說：「那屋頂要大一點，不然下雨的時候，會有人淋到。」你重寫了一個。那個屋頂大得連小龍都住得進去，他看了，笑得肩膀一直抖，說：「好，這一家不怕下雨。」\n\n還有一天你搬了一整天的紙，很累，寫什麼都歪，寫到第五張，你把筆一丟，說你不會寫字，你本來就不會。你以為他會說「不可以這樣」。他把筆撿起來，用布擦乾淨，放回你的手邊，然後指著紙上最醜的那個字。\n\n「你看這一豎，」他說，「前面都是歪的，走到最後一點點，它自己轉回來了。你的手已經會了，它只是比你慢一天。」\n\n你又把筆拿起來。隔天晚上，那一豎果然直了。\n\n你把這句話記得很牢。後來有很多年，你碰到不會的事情，都會想起地窖裡的燈，想起有個人不說你笨，只說你的手比你慢一天。\n\n學徒庭的老師要管三十個人，爸爸要點一整條街的燈，希爾薇教你的是怎麼跌倒才不會痛。從來沒有一個大人，坐在你旁邊，從頭到尾只看你寫一個字。他看得那麼仔細，好像你寫的是很重要的東西。寫完了，他一定先找到好的地方。就算整張紙都是壞的，他也找得到一筆好的，指給你看。\n\n白天你還是要做事，搬紙，遞夾子，幫小學徒掃地上的白粉。做到下午，你就一直抬頭看太陽，怪它今天怎麼走得這麼慢。\n\n那幾天你走路的時候，手指都在口袋裡寫字。你在水面上寫，在麵包上寫，在小龍背上寫。小龍說很癢。\n\n第十天晚上，你寫了一個「不」。老先生把它拿到燈下，看了很久，沒有拿小刀。他把那張紙，跟他自己寫的放在一起。\n\n你看了半天，分不出哪一張是你寫的。",
+      "next": "b28"
+    },
+    "b28": {
+      "type": "narration",
+      "text": "你把那一張借回去，第二天早上拿給諾拉看。她正在數紙，看見那個字，嘴巴張開，數到一半的數目全忘了。",
+      "en": "You show the word to Nora. She forgets her numbers.",
+      "next": "b29"
+    },
+    "b29": {
+      "type": "line",
+      "speaker": "apprentice",
+      "expr": "surprised",
+      "text": "這一點……這一點離得剛剛好。跟我老……",
+      "en": "This dot ... it is just right. It is like my ...",
+      "next": "b30"
+    },
+    "b30": {
+      "type": "narration",
+      "text": "她把嘴巴閉得緊緊的，把紙轉過來，又轉過去，最後很小心地還給你，兩隻手拿著，拿得比她自己的字帖還小心。",
+      "en": "She gives it back with two hands.",
+      "next": "b31"
+    },
+    "b31": {
+      "type": "narration",
+      "text": "你問她，跟妳老什麼？",
+      "en": "You ask, \"Like your what?\"",
+      "next": "b32"
+    },
+    "b32": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "跟、跟老字帖上的一樣。……我要重新數了。一，二，三。",
+      "en": "Like ... like an old book. I must count again. One, two, three.",
+      "next": "b33"
+    },
+    "b33": {
+      "type": "narration",
+      "text": "小學徒從旁邊擠過來，把你的字看了又看，然後伸出自己白白的手，問你可不可以也教他寫一個。你教他寫「紙」。教到一半，你聽見自己說：",
+      "en": "The small boy wants to learn, too. You teach him one word.",
+      "listen": "teach",
+      "next": "b34"
+    },
+    "b34": {
+      "type": "narration",
+      "text": "「這一豎，走到最後，它自己轉回來了。」小學徒坐得直直的，把那張紙放在膝蓋上，不准別人碰。你心裡暖暖的，原來當老師是這種感覺。",
+      "en": "You find one good line in his word. He sits up and smiles.",
+      "next": "b35"
+    },
+    "b35": {
+      "type": "narration",
+      "text": "晚上你把這件事講給老先生聽。他笑了，從架子上抽出一張小紙，寫了幾行，用四根小釘子釘在桌子前面的牆上，說這是給你的。",
+      "en": "He writes something for you. He puts it on the wall.",
+      "listen": "wall",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "寫字的人要知道的六件事",
+      "text": "一、坐正。你坐歪了，字也會跟著你歪。腳踩不到地，就去找一個木箱墊著，不要晃。\n\n　　二、下筆以前先看。看清楚了，手才知道要去哪裡。會寫的字也要看，愈熟的字愈容易寫錯。\n\n　　三、筆畫和筆畫中間要留白。每一筆都要有地方站，擠在一起，誰也看不清楚誰。留白的地方沒有墨，可是它也是字的一部分。\n\n　　四、不要急。墨沒有乾，不要翻頁，也不要用手去摸。累了就把筆洗乾淨，去睡覺。明天的你會寫得比較好。\n\n　　五、寫完念一遍。眼睛會騙人，嘴巴比較老實。漏了字，一念就知道。\n\n　　六、寫錯一個字，會有人走錯路。",
+      "glossary": [
+        {
+          "word": "老實",
+          "meaning": "說真話，不騙人"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m4-same-word-p01-1",
+          "level": "retrieve",
+          "prompt": "照第二件事，哪一種字最容易寫錯？",
+          "choices": [
+            "筆畫很多的字",
+            "已經很熟的字",
+            "第一次寫的字",
+            "寫得很小的字"
+          ],
+          "answer": 1,
+          "explanation": "第二件說：「會寫的字也要看，愈熟的字愈容易寫錯。」因為覺得自己早就會了，就不會好好看它。"
+        },
+        {
+          "id": "m4-same-word-p01-2",
+          "level": "interpret",
+          "prompt": "前面五件都在教怎麼寫字。第六件在說什麼？",
+          "choices": [
+            "寫字的人自己走路要小心",
+            "寫錯字的紙要趕快丟掉",
+            "看字的人會照著字去做",
+            "路上的牌子應該寫大一點"
+          ],
+          "answer": 2,
+          "explanation": "走錯路的不是寫字的人，是相信那個字的人。第六件沒有教方法，它說的是為什麼要這麼小心。"
+        },
+        {
+          "id": "m4-same-word-p01-3",
+          "level": "infer",
+          "prompt": "六件事裡，只有第六件沒有教方法。從這一件看，寫這張紙的人最怕發生什麼事？",
+          "choices": [
+            "自己寫的字被別人笑",
+            "學生寫得比他還要好",
+            "紙和墨都用得太快了",
+            "有人因為錯字出了事"
+          ],
+          "answer": 3,
+          "explanation": "前五件都是手和眼睛的事，第六件忽然說到別人會走錯路。他最放在心上的，是看字的人會怎麼樣，說不定他真的見過這樣的事。"
+        }
+      ],
+      "next": "b36"
+    },
+    "b36": {
+      "type": "narration",
+      "text": "漏掉一個字，真的有那麼嚴重嗎？你問他。老先生想了一下，把椅子轉過來，手放在膝蓋上。你最喜歡他這樣坐，因為這樣就是要說故事了。",
+      "en": "You ask, \"One lost word? Is that so bad?\"",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "少了一個字",
+      "text": "從前有一個麵包師傅，他養了一隻大黑狗。狗長得很兇，其實膽子比老鼠還小，看見掃把都會躲。客人怕牠，不敢進門。麵包師傅就請人寫了一塊牌子，要寫「狗不咬人」。\n\n寫字的人那天趕著去吃喜酒，漏了一個字。\n\n「狗咬人」掛在門口，掛了整整一個月。麵包師傅不認得字，他只覺得奇怪，為什麼連本來敢進來的客人，都站在馬路對面跟他買麵包，叫他用丟的。他練了一個月，後來丟得很準。\n\n你笑得趴在桌子上。樓梯口也有笑聲，小小的，笑到一半趕快停下來。\n\n「還有，」老先生說，「有一個村子，橋頭有一塊牌子，本來要寫『此橋不收錢』。」\n\n「少了一個不！」你搶著說。\n\n「少了一個不。」老先生點點頭。過路的人都很老實，看到牌子就放一枚銅板。村子裡的人每天早上走過橋，都看見欄杆上有一排銅板，不知道是誰掉的，也不敢拿。過了三年，銅板堆得比欄杆還高，有人過橋的時候絆倒了，才去把牌子仔細念一遍。\n\n「那些錢呢？」\n\n「拿去修橋了。」老先生說，「所以那座橋現在特別寬。」\n\n「後來有沒有人去把牌子改回來？」\n\n「有。改牌子的人站在橋頭，拿著筆，村長拉住他的手，問他可不可以晚一年再改。」老先生說，「他說不可以。寫錯的東西，一天都不可以多留。村長嘆了一口氣，就把那個『不』還給大家了。」\n\n你笑到肚子痛。你從來沒有想過，「不」這麼小的字，不見了會發生這麼多事。你叫他再說一個，再說一個嘛。\n\n「還有一次，」他說，「是一封信。」\n\n你把手放在桌上，等著笑。\n\n老先生看著燈。燈火很小，在他的帽簷底下一跳一跳的。你等了一會兒，他沒有說下去。你以為他在想後面是怎麼接的，因為有些人說笑話會忘記最好笑的那一段，爸爸就常常這樣。\n\n「那封信怎麼了？」你問。\n\n「……那封信寫得很急，」老先生說。\n\n他把椅子轉回去，拿起筆，寫了一個「不」。這一次的「不」，那一點抖了一下。他拿起小刀，刮掉，吹一吹，又寫。\n\n你想，他一定是忘記了。下次再問他好了。",
+      "next": "b37"
+    },
+    "b37": {
+      "type": "narration",
+      "text": "你站起來收筆，順便看看牆上那張紙。紙的角角上有一個小小的記號，被一滴墨蓋住了一半。露出來的那一半，看起來像羽毛的尖端。你想，大概是試筆的時候畫的。",
+      "en": "There is a small mark on the paper. It looks like a feather.",
+      "next": "b38"
+    },
+    "b38": {
+      "type": "narration",
+      "text": "信也寫好了。你把紙寫得滿滿的，四個邊都塞了字，連露露愛吃的東西都寫進去。老先生看見了，拿尺在紙的右邊比了一下。",
+      "en": "Your letter is full of words. He looks at the paper.",
+      "next": "b39"
+    },
+    "b39": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "寄回家的信，旁邊要留一條寬邊，不要寫。",
+      "en": "Leave some white space at the side.",
+      "next": "b40"
+    },
+    "b40": {
+      "type": "narration",
+      "text": "你問他為什麼。這樣不是少寫好幾行嗎？",
+      "en": "You ask him why.",
+      "next": "b41"
+    },
+    "b41": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "讓他們有地方寫回來。一封信有人回，才算寫完了。",
+      "en": "Then they can write back to you. A letter needs an answer.",
+      "listen": "answer",
+      "next": "b42"
+    },
+    "b42": {
+      "type": "narration",
+      "text": "你又寫了一次，這次留了寬寬的一條白邊。你在信上寫：我在這裡遇到一位很會寫字的老師。寫完，你念了一遍，沒有漏字。",
+      "en": "You write it again. You write about your good teacher.",
+      "next": "b43"
+    },
+    "b43": {
+      "type": "narration",
+      "text": "隔天早上，趕驢的人把信放進車上的油布袋。你一直看著驢子走到路的盡頭，看牠有沒有走快一點。",
+      "en": "The donkey takes your letter home.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你高高興興地收筆，才發現小龍不在你旁邊。十個晚上，牠每次都走到樓梯口就停住，只把頭伸進來。你叫牠，牠就把頭縮回去一點。",
+      "en": "The little dragon stays on the steps. It never comes near.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你走過去，壓低聲音問牠，到底在躲什麼。老先生對你那麼好，你坐了十個晚上，牠連一聲「你好」都沒有說過。",
+      "en": "You ask, \"Why do you hide?\"",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "那個味道。",
+      "en": "That smell.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "老先生聽見了，站起來，往這邊走了兩步，手裡還拿著一小塊餅乾。小龍聞到他的袖子，尾巴一下子捲得緊緊的，往後退了一步，又退了一步。",
+      "en": "The old man comes with a cookie. The dragon steps back.",
+      "listen": "dragon",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "餅乾停在半空中。你覺得臉上熱熱的。",
+      "en": "He holds the cookie in the air. You feel bad for him.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "「你很沒禮貌！」你對小龍說。你從來沒有用這麼兇的聲音跟牠說過話。",
+      "en": "\"That is rude!\" you say. You sound angry.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "那個味道，不可以喝。",
+      "en": "That smell ... you must not drink it.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "「那是墨水，誰會喝墨水？」你說。小龍張開嘴，又閉起來。牠自己也不知道這句話是從哪裡來的，只好把臉埋在尾巴裡。",
+      "en": "\"It is ink. Nobody drinks ink!\" The dragon hides its face.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "不要罵牠。",
+      "en": "Do not be angry with it.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "老先生把餅乾放在最下面一階，離小龍遠遠的。他把兩隻袖子慢慢捲起來，捲到手肘，把有墨的那一面都捲進去了。",
+      "en": "He puts the cookie on the step. He rolls up his sleeves.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "沒關係。很多貓也不喜歡我。",
+      "en": "It is all right. Many cats do not like me, either.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "他說得好像在說天氣。你卻更難過了，一直替小龍說對不起。那天晚上，小龍沒有吃那塊餅乾。你想，牠真的很奇怪，牠連蠟燭都吃。",
+      "en": "The dragon does not eat the cookie. That is strange.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "頭上的小窗有人敲了兩下。希爾薇蹲在外面的草地上，手裡端著一碗湯，叫你上來吃宵夜。",
+      "en": "Sylvie knocks on the window. She has some soup for you.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "湯要涼了，快……",
+      "en": "The soup is getting cold. Come ...",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "old-penman",
+      "text": "去吧。明天那一點，記得離開一點。",
+      "en": "Go now. Remember the dot tomorrow.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "希爾薇沒有把話說完。湯從碗邊流下來，流到她的手套上，她也沒有把碗扶正。窗戶太小了，從外面往下看，只看得到老先生的帽子。",
+      "en": "Sylvie stops. The soup runs onto her glove.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "老先生也沒有動。他的筆尖停在紙上，停得太久，墨暈開了，變成一個黑黑的圓。他沒有抬頭看窗戶。",
+      "en": "The old man does not move. His pen stays on the paper.",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "你爬出地窖，問希爾薇怎麼了。她把手套脫下來，甩一甩。",
+      "en": "You climb out and ask, \"What is wrong?\"",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "neutral",
+      "text": "沒事。那位先生的聲音……我大概聽錯了。湯給你，我再去盛一碗。",
+      "en": "Nothing. His voice ... I think I am wrong. Eat your soup.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "你喝湯的時候，小龍來靠著你睡。牠把鼻子放在你的袖子上，聞了一下，停住，然後爬起來，換到你的另外一邊去。",
+      "en": "The dragon smells your sleeve. It moves to your other side.",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "narration",
+      "text": "你聞聞自己的袖子。上面也有墨的味道了。你氣牠還在鬧，就把背轉過去，沒有跟牠說晚安。",
+      "en": "Your sleeve smells of ink, too. You do not say good night.",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "narration",
+      "text": "躺了好久，你還是睡不著，想起老先生收筆的時候，你問過他，是誰教他寫字的。",
+      "en": "You think of the old man. Who was his teacher?",
+      "next": "c23"
+    },
+    "c23": {
+      "type": "narration",
+      "text": "他說沒有人教他寫，不過，他很小就會認字了。他把燈芯剪短，火光矮下去，他的聲音聽起來在笑：「我是在桌子底下學會的。」",
+      "en": "He said, \"I learned to read under a table.\"",
+      "listen": "table",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "stood-on-its-own",
+      "title": "那個字自己站住了",
+      "entry": "我去地窖借墨水，結果多了一位老師。他每天只寫一個「不」字，還教我讓那一點離開一點，字才站得住。我寫了十天，寫得跟他的好像。小龍不喜歡他身上的墨，我罵了牠，牠到現在都還沒有跟我說晚安。他說，他是在桌子底下學會認字的。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    }
+  }
+}

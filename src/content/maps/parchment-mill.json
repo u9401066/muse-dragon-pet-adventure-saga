@@ -5,7 +5,7 @@
   "term": "second",
   "story": "ch-g4-clean-paper",
   "closed": "溪水結冰，紙坊還沒有開門。等春天雪化了，載紙的車才走得進來。",
-  "after": "ch-g4-flour-bin",
+  "after": "m4-wax-seal",
   "epigraph": "把舊紙變成新紙的地方",
   "rows": [
     "TTTTTTTTTTTTTTT==TTTTTTT~~TTTTTT",
@@ -94,7 +94,7 @@
     {"id": "cellar-room", "name": "地窖", "rows": ["WWWWWWWWWWWW", "WWWWWWWWWWWW", "W__________W", "W__________W", "W__________W", "W__________W", "W__________W", "W__________W", "W__________W", "WWWWWWDWWWWW"], "spawn": [6, 8], "door": [6, 9], "objects": [
       {"id": "old-penman", "kind": "npc", "sprite": "elder", "name": "練字的老先生", "at": [6, 4], "talk": ["（老先生坐在燈旁邊，一筆一筆寫字。他寫得很專心，沒有抬頭。）", "樓梯有一階比較矮，走的時候小心一點。"], "later": ["（紙上只寫了一個字。他看了看，搖搖頭，拿起小刀輕輕刮掉。）", "燈油不多了，不要緊，我眼睛閉著也會寫。"]},
       {"id": "cellar-desk", "kind": "clue", "sprite": "desk", "name": "地窖的寫字桌", "at": [5, 3], "talk": ["紙、筆、墨水、小刀，全部排得整整齊齊。桌子的一角磨得很亮，是手常常放的地方。"]},
-      {"id": "old-case", "kind": "clue", "sprite": "crate", "name": "床底下的舊箱子", "at": [9, 4], "talk": ["一只很舊的木箱，背帶磨得好薄。這是老先生的東西，你沒有打開。"]},
+      {"id": "old-case", "kind": "clue", "sprite": "crate", "name": "床底下的舊箱子", "at": [9, 4], "talk": ["一個很舊的木箱，背帶磨得好薄。這是老先生的東西，你沒有打開。"]},
       {"id": "cellar-bed", "kind": "clue", "sprite": "bed", "name": "窄窄的床", "at": [10, 2], "size": [1, 2], "talk": ["被子摺得很平，枕頭旁邊放著一本字帖。"]},
       {"id": "cellar-shelf", "kind": "clue", "sprite": "shelf", "name": "放好紙的架子", "at": [2, 2], "size": [2, 1], "talk": ["最貴的紙都放在這裡，一張一張中間夾著乾草，才不會黏在一起。"]},
       {"id": "cellar-candles", "kind": "clue", "sprite": "candles", "name": "一排蠟燭", "at": [7, 2], "talk": ["蠟燭燒得一樣長，一天換一枝。你數了一下，已經換過十幾枝了。"]}

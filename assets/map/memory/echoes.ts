@@ -65,6 +65,10 @@ export const routes: Rule[] = [
     'ring-first':['sign','三燈港的船捎來一塊木片，照你刻的那一塊再刻一次：「起霧，先敲鐘。」就掛在晚鐘旁邊。'],
     'who-sees-rings':['bell','晚鐘號也學了三燈港的規矩。誰先看見起霧，誰就去敲鐘，不用等人來叫。'],
   }},
+  { id:'way', from:'ch-g3-missing-sign', to:'parchment-mill', object:'mill-sign', endings:{
+    'sixth-sign':['sign','柱子上多了一行字：「不會走，先問一聲。」趕驢的人說，是跟岔路旅店的路標學的。'],
+    'sign-by-window':['letters','木牌下面多了一塊空木片，旁邊擺著四根釘子。趕驢的人說，旅店窗邊也有一塊，在等人寫字。'],
+  }},
   { id:'cuts', from:'ch-g5-silent-granary', to:'thunder-cliff', object:'cliff-seat', endings:{
     'five-cuts':['grain','穀窖送上山的糧袋，封口別著一片木頭。摸得到五道刀痕。'],
     'cold-soup':['soup','送糧人把湯盅裹了三層羊毛。這一次，爬到崖上還冒著熱氣。'],
