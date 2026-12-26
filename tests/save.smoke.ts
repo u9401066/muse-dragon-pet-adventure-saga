@@ -65,7 +65,7 @@ describe('smoke：存檔', () => {
   test('dev-saves 都能載入；v1 遷移後原有進度不變', () => {
     for (const n of ['newbie', 'midgame', 'guest']) expect(parseSave(read(n)).version).toBe(3);
     const v2 = read('legacy/v2-midgame') as SaveData;
-    expect(parseSave(v2)).toMatchObject({ version: 3, dragon: bare(v2), inventory: v2.inventory, progress: { ...v2.progress, opened: [], restored: v2.progress.restored.map((id) => (id === 'paper-kite' ? 'parchment-wyvern' : id)) } });
+    expect(parseSave(v2)).toMatchObject({ version: 3, dragon: bare(v2), inventory: v2.inventory, progress: { ...v2.progress, flags: [...v2.progress.flags, 'volume-5'], opened: [], restored: v2.progress.restored.map((id) => (id === 'paper-kite' ? 'parchment-wyvern' : id)) } });
     expect(parseSave({ ...v2, progress: { ...v2.progress, restored: ['stone-ox', 'gate-lion'] } }).progress.restored).toEqual(['stone-ox', 'gate-gargoyle']);
     const old = read('legacy/v1-midgame') as SaveData, now = parseSave(old);
     expect(now).toMatchObject({ version: 3, equipment: { weapon: null }, nest: [], daily: { haggled: null }, dragon: bare(old), sylvie: old.sylvie, inventory: old.inventory, player: { coins: 640, mapPos: null }, progress: { lighthouses: 1, seen: {}, wrongBook: old.progress.wrongBook } });
@@ -410,17 +410,17 @@ test('edge：失名禮甲可重試，復名只結算一次，穿別件鎧甲時�
   expect(perksOf({ ...won.equipment, armor: 'coat' }, content.item, won.progress.lifted).guard).toBe(0);
 });
 
-test('讀的篇幅在序章選，之後能改，不動其他進度', () => {
+test('所有人都從第一卷讀起：序章兩張紙不改程度，翻到下一卷不動其他進度', () => {
   const { nodes } = storyChapterSchema.parse(JSON.parse(readFileSync('src/content/story/ch-g0-last-line.json', 'utf-8')));
   const picks = Object.values(nodes).flatMap((n) => (n.type === 'choice' ? n.options.flatMap((o) => (o.effects ?? []).flatMap((e) => (e.kind === 'grade' ? [e.grade] : []))) : []));
-  expect(picks).toEqual([3, 5]);
+  expect(picks).toEqual([]);
   const before = defaultSave('測試', 3, T0), r = apply(before, { type: 'grade', grade: 5 }, T0, content);
   expect(r.refused).toBeNull();
   expect(r.save.player.grade).toBe(5);
   expect(r.save.progress.story).toEqual(before.progress.story);
   expect(() => settleBatch(before, { id: 'g', actions: [{ type: 'grade', grade: 8 }] }, T0, content)).toThrow();
   // 結尾頁從前不分卷，搬過來記成讀的那一卷
-  expect(parseSave({ ...before, player: { ...before.player, grade: 5 }, progress: { ...before.progress, flags: ['part-one-read'] } }).progress.flags).toEqual(['part-one-read-5']);
+  expect(parseSave({ ...before, player: { ...before.player, grade: 5 }, progress: { ...before.progress, flags: ['part-one-read'] } }).progress.flags.sort()).toEqual(['part-one-read-5', 'volume-5']);
 });
 
 test('手札練習只記學習紀錄，伺服器重算不會多送金幣與經驗，喚名仍照常結算', () => {

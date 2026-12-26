@@ -15,7 +15,7 @@ const content: Content = {
   ending: () => undefined, item: () => undefined, shop: () => undefined, chest: () => undefined,
   haggle: () => ({ id: 'h', band: 'low', says: 'Hi', prompt: '？', choices: ['a', 'b', 'c'], answer: 2, explanation: '。' }),
 };
-const good = (s: SaveData, ...bs: (typeof BREATHS)[number][]) => { for (const b of bs) s.progress.subjects[BREATH[b].subject] = { answered: 30, correct: 18, mastery: 40, unitsDone: [] }; return s; };
+const good = (s: SaveData, ...bs: (typeof BREATHS)[number][]) => { for (const b of bs) s.progress.subjects[BREATH[b].subject] = { answered: 30, correct: 18, mastery: 40, reach: 3, unitsDone: [] }; return s; };
 
 describe('smoke：五種氣息', () => {
   test('每種失名者對到不同的氣息；氣息落在 0–5 級', () => {

@@ -2,6 +2,7 @@
 import { questZones, roadTales } from '../content/catalog.ts';
 import type { Pack } from '../content/pack.ts';
 import type { SaveData } from '../save/types.ts';
+import { levelAt, shares } from '../engine/reach.ts';
 import { addPack, zones } from './content.ts';
 
 type Source = (id: string) => Promise<Pack>;
@@ -23,12 +24,14 @@ export const roadPack = (region: string): string => `road-${region}`;
 /** 走上長路前要有的；還沒有故事的路不必下載 */
 export const roadPacks = (region: string): string[] => (roadTales.some((t) => t.region === region) ? [roadPack(region)] : []);
 export const bankOf = (grade: number): string => `grade-${grade}`;
+/** 照各科程度，現在抽得到哪幾個年級的題 */
+export const nearGrades = (p: Pick<SaveData['progress'], 'subjects'>): number[] => [...new Set(Object.values(p.subjects).flatMap((s) => [...shares(s.reach).map((x) => x.grade), levelAt(s.reach)]))].sort();
 /** 開戰與解咒用的題庫，以及這個地區的劇本 */
 export const zonePacks = (id: string): string[] => { const z = zones.find((e) => e.id === id); return z ? (z.home ? [id] : [id, bankOf(z.grade)]) : []; };
 /** 翻開一本存檔前要有的：自己年級、走過的地區、錯題本裡的題目 */
 export function savePacks({ player, progress }: SaveData): string[] {
   const been = [...zones.filter((z) => progress.story[z.story]).map((z) => z.id), ...questZones.filter((q) => progress.story[q.id]).map((q) => q.zone), ...(player.mapPos ? [player.mapPos.zone] : [])];
-  const grades = [player.grade, ...progress.wrongBook.flatMap((id) => { const g = /(?:-g|^r|^e|^read-[res])(\d)-/.exec(id)?.[1]; return g ? [Number(g)] : []; })];
+  const grades = [player.grade, ...nearGrades(progress), ...progress.wrongBook.flatMap((id) => { const g = /(?:-g|^r|^e|^read-[res])(\d)-/.exec(id)?.[1]; return g ? [Number(g)] : []; })];
   const roads = roadTales.filter((t) => progress.story[t.id]).map((t) => roadPack(t.region));
   return [...new Set([...grades.map(bankOf), ...been.flatMap(zonePacks), ...roads])];
 }

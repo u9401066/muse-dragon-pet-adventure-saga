@@ -17,6 +17,9 @@ import { bearing, objectsOf, TILE } from '../engine/map.ts';
 import { signature, travellers } from '../../assets/map/party/appearance.ts';
 import { suitOf, wornItems } from './battle-art.ts';
 import { retell } from '../engine/retell.ts';
+import { BREATH } from '../engine/breath.ts';
+import { KIND_SUBJECT } from '../engine/foe.ts';
+import { levelAt } from '../engine/reach.ts';
 import { changedTalk, has, nextTale, onOffer, questAt, closedTo, nextStop } from '../engine/quest.ts';
 import { surveyQuestion } from '../engine/survey.ts';
 import { taipeiDate, type Gains } from '../save/actions.ts';
@@ -264,9 +267,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     if (z) await world!.prepare(spritesOf(z));
     else land.current = await landArt();
   }, () => open(slot, data, fresh));
-  /** 讀的篇幅在序章裡選，之後在設定改；這裡只先開一本新的 */
+  /** 所有人都從第一卷讀起；題目的深淺另外照各科程度 */
   const begin = (slot: number) => openBook(slot, defaultSave(), true);
-  /** 換篇幅：先把那一份題庫與書庫拿來，慢了也不擋故事 */
+  /** 翻到下一卷：先把那一份題庫與書庫拿來，慢了也不擋故事 */
   const regrade = (g: 3 | 4 | 5 | 6 | 7) => { act({ type: 'grade', grade: g }); void needPacks([bankOf(g)]).then(shelf.refresh, (e: unknown) => console.warn('題庫稍後再下載', e)); };
   const backToTitle = () => { shelf.close(); setOverlay(null); setWhere('title'); };
 
@@ -446,7 +449,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       )}
       {o?.kind === 'battle' && world && save && <BattlePanel
         command={{ auto: save.settings.autoSkills, change: on => act({ type: 'autoSkills', on }) }}
-        dress={{ save, act }} growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight, save)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, grade, save.progress.seen) : o.fight.curse ? () => hardQuestions(grade, save.progress.seen) : undefined} grade={grade} time={save.settings.time} world={world}
+        dress={{ save, act }} growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={o.fight.curse === REGALIA} foe={rival(o.fight, save)} rite={rite(o.fight)} deck={o.fight.heart ? () => heartQuestions(o.fight.heart!.breath, o.fight.heart!.layer, o.fight.heart!.won, levelAt(save.progress.subjects[BREATH[o.fight.heart!.breath].subject].reach), save.progress.seen) : o.fight.curse ? () => hardQuestions((s) => levelAt(save.progress.subjects[s].reach), save.progress.seen) : undefined} grade={grade} reach={save.progress.subjects[KIND_SUBJECT[rival(o.fight, save).kind]].reach} time={save.settings.time} world={world}
         team={teamFor(save, o.fight.foe)} seen={save.progress.seen} wrong={save.progress.wrongBook} story={save.progress.story} voice={save.settings.voice} part={o.fight.tune?.part} friend={!rite(o.fight) && !o.fight.tune && save.progress.restored.includes(o.fight.foe)}
         onAnswer={(q: Question, choice, text) => act(text === undefined ? { type: 'answer', id: q.id, choice } : { type: 'hand', id: q.id, text, duel: true }).gains}
         onWin={() => { const gains = battle.win(o.fight); if (o.fight.next && o.fight.script) keep(o.fight.script, o.fight.next, undefined, o.fight.turns); return gains; }}
@@ -480,7 +483,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
           {o.tab === 'map' && <RealmMap head={head} save={save} at={at.current} zone={where === 'zone' ? zone : null} target={heading} onRide={ride} onWalk={where === 'kingdom' ? (z) => { bound.current = stopOf(z).at; setOverlay(null); } : undefined} />}
           {o.tab === 'town' && world && <TownMap head={head} zone={view(zone)} points={explored.current} pins={pins} here={world.zoneScene.where} onGo={(id) => { errand.current = id; setOverlay(null); }} />}
           {o.tab === 'record' && <Leaf head={head}><Record save={save} keep={{ where: shelf.backend!.where, slot: book.current!.slot, state: book.current!.state, savedAt: book.current!.savedAt, onSave: () => { marker.current(); return book.current!.saveNow(); }, onLeave: backToTitle }} /></Leaf>}
-          {o.tab === 'settings' && <Settings head={head} save={save} act={act} onGrade={regrade} />}
+          {o.tab === 'settings' && <Settings head={head} save={save} act={act} />}
           {o.tab === 'help' && <Leaf head={head}><Guide /></Leaf>}
           </>}
       </div>}

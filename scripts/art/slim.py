@@ -9,7 +9,7 @@ from pathlib import Path
 from PIL import Image
 
 # 圖包開頭 → (最長邊, 畫質)。手機畫面寬約 390 點、三倍密度；立繪只佔半個畫面高
-RULES = {'scene': (1080, 70), 'face': (800, 78), 'foe': (900, 80), 'trek': (768, 78)}
+RULES = {'scene': (960, 64), 'face': (720, 76), 'foe': (900, 80), 'trek': (768, 78), 'map': (2048, 82), 'stations': (2048, 82)}
 
 
 def slim(job):
@@ -35,7 +35,7 @@ def main():
     before = after = 0
     with ProcessPoolExecutor() as pool:
         for f in sorted((root / 'packs').glob('*.json')):
-            rule = RULES.get(f.name.split('-')[0])
+            rule = RULES.get(f.stem.split('-')[0])
             if not rule:
                 continue
             pack = json.loads(f.read_text('utf-8'))

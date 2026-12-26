@@ -145,7 +145,7 @@ describe('主線點燈與五門', () => {
   });
   test('舊檔已經開過的門，搬過來照樣開著；答錯題也不會關', () => {
     const { essence: _, ...dragon } = defaultSave('測試', 3, T0).dragon, old = defaultSave('測試', 3, T0);
-    old.progress.subjects.english = { answered: 30, correct: 18, mastery: 0, unitsDone: [] };
+    old.progress.subjects.english = { answered: 30, correct: 18, mastery: 0, reach: 3, unitsDone: [] };
     const bank: Content = { ...content, question: () => ({ subject: 'english', answer: 0, difficulty: 1 }) };
     const after = apply(parseSave({ ...old, dragon }), { type: 'answer', id: 'old', choice: 1 }, T0, bank);
     expect(doorOf(after.save, 'ice', taipeiDate(T0))).toBe('open');

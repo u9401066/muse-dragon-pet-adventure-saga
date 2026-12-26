@@ -25,7 +25,7 @@ export const CREDITS: readonly (readonly [string, string])[] = [
   ['Muse', '英文配音、實機測試、戰鬥平衡與插圖'],
 ];
 
-export function Settings({ head, save, act, onGrade }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; act: (a: GameAction) => void; onGrade: (g: 3 | 5) => void }) {
+export function Settings({ head, save, act }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; act: (a: GameAction) => void }) {
   const { settings, progress } = save, days = progress.dailyStudy, most = Math.max(1, ...days.map((d) => d.answered));
   const levels = LEVELS.map(([id, name, what]) => {
     const all = readingLevels().filter(([, l]) => l === id).map(([q]) => q), right = all.filter((q) => progress.seen[q]).length, wrong = all.filter((q) => !progress.seen[q] && progress.wrongBook.includes(q)).length;
@@ -41,9 +41,6 @@ export function Settings({ head, save, act, onGrade }: { /** 面板的分頁列 
         <fieldset><legend>讀對話的方式</legend>{PACING.map(([v, t]) => (
           <label key={v}><input type="radio" name="pace" checked={settings.pace === v} onChange={() => act({ type: 'pace', pace: v })} />{t}</label>))}</fieldset>
         <p className="soft">一句一句：按一下，下一句接在同一頁下面。整段：先把這一段全部排出來，讀完再往下走。讀故事的時候也可以換。</p>
-        <fieldset><legend>讀的篇幅</legend>{([[3, '短一點'], [5, '長一點']] as const).map(([v, t]) => (
-          <label key={v}><input type="radio" name="length" checked={(save.player.grade < 5 ? 3 : 5) === v} onChange={() => onGrade(v)} />{t}</label>))}</fieldset>
-        <p className="soft">短一點約是國小三、四年級的份量，長一點約是五年級以上。改了以後，手札會先指向適合的地方；走過的路和學會的東西都留著。</p>
         <TimeChoice value={settings.time} onChange={(mode) => act({ type: 'time', mode })} />
         <SkyChoice />
         <SoundChoice on={settings.sound} onChange={(on) => act({ type: 'sound', on })} />

@@ -21,6 +21,8 @@ import { guardOf, levelsOf } from '../engine/hearts.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
 import { alive, heardBatch, heardQuestion, heardRef, type Told } from '../engine/heardgen.ts';
 import { trialGrade } from '../engine/duel.ts';
+import { isLost } from '../engine/made.ts';
+import { shares } from '../engine/reach.ts';
 import { handBatch, handById, judge, written, type Hand } from '../engine/hands.ts';
 import { lostBatch, madeBatch, madeById, recallBatch, taleOf, SUBJECTS_MADE } from '../engine/made.ts';
 import { objectsOf } from '../engine/map.ts';
@@ -102,15 +104,33 @@ const heardEntry = (id: string): { question: Question; line: { key: string; en: 
 export const toHear = (id: string): { key: string; en: string; speaker: string } | undefined => { const h = heardEntry(id); return h?.listen ? h.line : undefined; };
 /** 答錯過的現出題，由題號找回來 */
 const remade = (id: string): { subject: string; grade: number; question: Question } | undefined => { const h = heardEntry(id); return h ? { subject: 'english', grade: heardRef(id)!.grade, question: h.question } : madeById(id); };
-/** 對手種類決定學科，程度決定年級（WORLD §7.2.1） */
-export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, wrong: readonly string[] = [], story: Read = {}): Question[] => {
-  const all = banks.filter((b) => b.subject === KIND_SUBJECT[foe.kind] && b.grade === foe.level).flatMap((b) => b.questions);
+/** 一個年級能出的題 */
+const levelPool = (subject: Subject, level: number, seen: Readonly<Record<string, number>>, wrong: readonly string[], story: Read): Question[] => {
+  const all = banks.filter((b) => b.subject === subject && b.grade === level).flatMap((b) => b.questions);
   // 先出沒答對過的；剩太少時才混入舊題
   const fresh = all.filter((q) => !seen[q.id]);
   // 會自己出題的科目另外現出新題；答錯過的現出題要放回來，錯題才劃得掉
-  const subject = KIND_SUBJECT[foe.kind], made = [...madeBatch(subject, foe.level, 1, Math.random), ...lostBatch(subject, foe.level, 20, Math.random), ...(subject === 'english' ? heardQuestions(foe.level, story, 8) : [])];
-  const again = wrong.flatMap((id) => { const m = remade(id); return m?.subject === subject && m.grade === foe.level ? [m.question] : []; });
+  const made = [...madeBatch(subject, level, 1, Math.random), ...lostBatch(subject, level, 20, Math.random), ...(subject === 'english' ? heardQuestions(level, story, 8) : [])];
+  const again = wrong.flatMap((id) => { const m = remade(id); return m?.subject === subject && m.grade === level ? [m.question] : []; });
   return [...(fresh.length + made.length >= 30 ? fresh : all), ...made, ...again];
+};
+/** 每種難度各抽這麼多題來混 */
+const HAND_OF = 40;
+/**
+ * 對手的種類決定學科。給了這一科的程度（reach），就照比例從不同年級混著抽，每種難度裡的比例都一樣；
+ * 沒給就只出對手自己那個年級的題。答錯過的題一定放回來
+ */
+export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, wrong: readonly string[] = [], story: Read = {}, reach?: number): Question[] => {
+  const subject = KIND_SUBJECT[foe.kind];
+  if (reach === undefined) return levelPool(subject, foe.level, seen, wrong, story);
+  const parts = shares(reach).map(({ grade, share }) => ({ share, pool: levelPool(subject, grade, seen, wrong, story).filter((q) => q.type === 'choice' && q.status === 'published') })).filter((x) => x.pool.length > 0);
+  const out = new Map<string, Question>();
+  for (const { share, pool } of parts) for (const d of [1, 2, 3] as const) for (const lost of [false, true]) {
+    const from = pool.filter((q) => q.difficulty === d && isLost(q.id) === lost);
+    for (const q of mix(from, Math.random).slice(0, Math.ceil((lost ? HAND_OF / 4 : HAND_OF) * share))) out.set(q.id, q);
+  }
+  for (const { pool } of parts) for (const q of pool) if (wrong.includes(q.id)) out.set(q.id, q);
+  return out.size >= 20 ? [...out.values()] : levelPool(subject, foe.level, seen, wrong, story);
 };
 
 /** 學科練習的題目從哪裡來 */
@@ -163,8 +183,8 @@ export const heartQuestions = (b: Breath, layer: number, won: number, grade: num
 /** 早期自編題標成「困難」的其實不難，解咒只用兩個匯入題庫，以及日後編號含 hard 的難題 */
 const REALLY_HARD = /-(hard|hub|cc\d+)-/;
 /** 解咒只出自己程度裡最難的題，五科輪流，不讓題數多的科目佔滿 */
-export const hardQuestions = (grade: number, seen: Readonly<Record<string, number>>): Question[] => {
-  const level = trialGrade(grade), all = [...banks.filter((b) => b.grade === level).flatMap((b) => b.questions).filter((q) => q.difficulty === 3 && q.type === 'choice' && REALLY_HARD.test(q.id)), ...SUBJECTS_MADE.flatMap((s) => madeBatch(s, level, 1, Math.random, [3]))];
+export const hardQuestions = (grade: number | ((s: Subject) => number), seen: Readonly<Record<string, number>>): Question[] => {
+  const level = (s: Subject) => trialGrade(typeof grade === 'number' ? grade : grade(s)), all = [...banks.filter((b) => b.grade === level(b.subject)).flatMap((b) => b.questions).filter((q) => q.difficulty === 3 && q.type === 'choice' && REALLY_HARD.test(q.id)), ...SUBJECTS_MADE.flatMap((s) => madeBatch(s, level(s as Subject), 1, Math.random, [3]))];
   // 各科分別補滿，避免某一科只剩舊題時，整場都抽不到它。
   const bySubject = new Map<string, Question[]>();
   for (const q of all) {

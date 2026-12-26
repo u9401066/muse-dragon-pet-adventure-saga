@@ -97,7 +97,7 @@ export const exprSchema = z.enum([
 const effectSchema = z.discriminatedUnion('kind', [
   z.object({ kind: z.literal('bond'), delta: z.number() }),
   z.object({ kind: z.literal('flag'), flag: z.string().min(1) }),
-  /** 讀的篇幅：序章選了哪一張紙，之後先走哪一條路 */
+  /** 改讀到第幾卷。新書一律從第一卷讀起，現在沒有劇本用 */
   z.object({ kind: z.literal('grade'), grade: z.union([z.literal(3), z.literal(5)]) }),
   z.object({ kind: z.literal('coins'), amount: z.number().int().nonnegative() }),
   z.object({ kind: z.literal('decoration'), id: z.string().min(1) }),

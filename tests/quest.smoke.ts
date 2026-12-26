@@ -210,6 +210,7 @@ describe('smoke：任務指引', () => {
   for (const [grade, places] of [[3, ['millstone', 'three-lamps-harbor']], [5, ['north-store', 'silent-granary', 'thunder-cliff']]] as const)
     test(`${grade} 年級：每走完一幕都知道下一站，寒假走完就是第一部結尾`, () => {
       const p = defaultSave('測', grade).progress, stops: string[] = [];
+      p.flags.push(`volume-${grade}`);
       for (let i = 0; i < 90 && !partsDone(route(grade), quests, p, grade).length; i++) {
         const z = nextStop(route(grade), quests, p, grade)!;
         expect(z?.id).toBeDefined();
@@ -218,7 +219,8 @@ describe('smoke：任務指引', () => {
       }
       expect([...new Set(stops)]).toEqual(['everlight', ...places]);
       // 幕數照劇本算，補新的幕不用回來改
-      expect(stops.length).toBe(1 + places.reduce((n, id) => n + 1 + quests.filter((q) => q.thread === 'main' && q.zone === id).length, 0));
+      // 回長明城演的那幾幕，也算在這一卷裡
+      expect(stops.length).toBe(1 + quests.filter((q) => q.thread === 'main' && q.zone === 'everlight' && q.needs?.includes(`volume-${grade}`)).length + places.reduce((n, id) => n + 1 + quests.filter((q) => q.thread === 'main' && q.zone === id).length, 0));
     });
   test('春天的地方，第一部走完才進得去；已經走過的存檔照常', () => {
     const inn = zones.find((z) => z.id === 'crossroads-inn')!, p = defaultSave().progress;
@@ -232,7 +234,7 @@ describe('smoke：任務指引', () => {
   test('東橋接在回頭礁後面、東境哨站接在風鈴哨塔後面，沒走過就先不開', () => {
     for (const [id, before] of [['east-bridge', 'm5-how-long-dark'], ['east-post', 'm3-walking-griffin']] as const) {
       const z = zones.find((x) => x.id === id)!, p = structuredClone(defaultSave().progress);
-      p.flags.push(`part-one-read-${z.grade}`, `part-two-read-${z.grade}`);
+      p.flags.push(`volume-${z.grade}`, `part-one-read-${z.grade}`, `part-two-read-${z.grade}`);
       expect(z.after && quests.some((q) => q.questId === before) ? z.after : null).toBe(before);
       expect(closedTo(z, p)).toBe(true);
       p.story[before] = { beat: 9, at: null, ending: 'x', turns: [] };
@@ -273,7 +275,7 @@ describe('smoke：任務指引', () => {
   test('五年級的夏天：回頭礁走完，再往東橋走，才是第三部結尾', () => {
     const p = structuredClone(defaultSave().progress), done = (id: string) => { p.story[id] = { beat: 9, at: null, ending: 'x', turns: [] }; };
     for (const z of route(5).filter((x) => x.term !== 'summer')) { done(z.story); for (const q of quests.filter((x) => x.zone === z.id && x.thread === 'main')) done(q.questId); }
-    p.flags.push('part-one-read-5', 'part-two-read-5');
+    p.flags.push('volume-5', 'part-one-read-5', 'part-two-read-5');
     const summer: string[] = [], acts = (zone: string) => 1 + quests.filter((q) => q.zone === zone && q.thread === 'main').length, reef = acts('turnback-reef'), bridge = acts('east-bridge');
     for (let i = 0; i < reef + bridge; i++) {
       expect(partsDone(route(5), quests, p, 5)).toHaveLength(2);
@@ -304,8 +306,10 @@ describe('smoke：任務指引', () => {
     expect(turnTo(all, p, 3)).toBe(4); expect([sealed(four, p), sealed(seven, p)]).toEqual([false, true]);
     expect(turnTo(two, p, 3)).toBeUndefined(); // 下一卷還沒寫好，就留在這一卷
     expect(volumeOf(two, 4)).toBe(3); expect(volumeOf(all, 4)).toBe(4);
-    // 從第三卷開始讀的人，往前讀第二卷要先把第三卷讀完
-    p.flags = ['volume-5', 'part-three-read-5']; expect([sealed(four, p), sealed(seven, p)]).toEqual([false, true]);
+    // 新書走不到第五卷；從前走山路直接讀第五卷的存檔，原地接著讀，前面的也能回頭補
+    const five = { ...base, id: 'five', grade: 5, story: 'ch-g5-x' } as Zone;
+    p.flags = ['volume-3']; expect(sealed(five, p)).toBe(true);
+    p.flags = ['volume-5']; expect([sealed(four, p), sealed(five, p), sealed(seven, p)]).toEqual([false, false, true]);
   });
   test('跟著的支線做完就放開', () => {
     const q = quests.find((x) => x.thread !== 'main' && x.beats.length > 1)!, p = { ...defaultSave().progress, tracked: q.questId };

@@ -68,14 +68,14 @@ export const actOf = (quests: readonly Quest[], zone: string, p: Progress, zones
 export const PARTS = [{ id: 'one', terms: ['first', 'winter'], mark: 'part-one-read' }, { id: 'two', terms: ['second'], mark: 'part-two-read' }, { id: 'three', terms: ['summer'], mark: 'part-three-read' }] as const;
 export type Part = (typeof PARTS)[number] & { /** 第幾卷 */ grade: number; flag: string };
 const partFlag = (i: number, grade: number) => `${PARTS[i]!.mark}-${grade}`;
-/** 五卷故事。從第一卷或第三卷開始讀，其他的要接著上一卷 */
-const VOLUMES = [3, 4, 5, 6, 7], STARTS = [3, 5];
+/** 五卷故事，都從第一卷讀起（主人 2026-12-26 定） */
+const VOLUMES = [3, 4, 5, 6, 7];
 /** 走到第幾卷了。設定或升卷時記下，讓那一卷在長明城的戲只給那一卷的人看 */
 export const volumeFlag = (grade: number) => `volume-${grade}`;
 /** 這個程度讀的是哪一卷；那一卷還沒寫好，就讀前面最近的一卷 */
 export const volumeOf = (route: readonly Zone[], grade: number): number => (route.some((z) => !z.home && z.grade === grade) ? grade : grade >= 5 ? 5 : 3);
-/** 上一卷還沒讀完，這一卷整卷都不該先看到 */
-export const sealed = (z: Zone, p: Pick<Progress, 'flags'>): boolean => !z.home && !STARTS.includes(z.grade) && !VOLUMES.some((g) => g >= z.grade - 1 && p.flags.includes(partFlag(2, g)));
+/** 上一卷還沒讀完，這一卷整卷都不該先看到。從前走山路直接讀第五卷的存檔，記著 volume-5，照常往下讀 */
+export const sealed = (z: Zone, p: Pick<Progress, 'flags'>): boolean => !z.home && z.grade !== 3 && !VOLUMES.some((g) => (g >= z.grade - 1 && p.flags.includes(partFlag(2, g))) || (g >= z.grade && p.flags.includes(volumeFlag(g))));
 /** 路口還封著：春天的地方要看過第一部的結尾頁，夏天的地方要看過第二部的。讀到更後面一卷的也算。已經走進去過的存檔照常 */
 export const tooEarly = (z: Zone, p: Progress): boolean => {
   const i = PARTS.findIndex((x) => (x.terms as readonly string[]).includes(z.term));

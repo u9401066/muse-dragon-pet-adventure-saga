@@ -6,6 +6,7 @@
  * version 遞增必附遷移函數與 smoke test，舊存檔不得遺失。
  */
 
+import { reachFrom } from '../engine/reach.ts';
 import type { Breath } from '../engine/breath.ts';
 
 export type Subject =
@@ -64,6 +65,8 @@ export interface SubjectProgress {
   correct: number;
   /** 熟練度 0–100（SPEC §2.6） */
   mastery: number;
+  /** 這一科的程度，用年級表示，可以是 4.3（src/engine/reach.ts） */
+  reach: number;
   unitsDone: string[];
 }
 
@@ -218,7 +221,7 @@ export interface SaveData {
 /** 新手存檔預設值（dev-saves/newbie.json 與此對齊） */
 export function defaultSave(playerName = '小騎士', grade: Grade = 3, at: Date = new Date()): SaveData {
   const subjects = Object.fromEntries(
-    SUBJECTS.map((s) => [s, { answered: 0, correct: 0, mastery: 0, unitsDone: [] }]),
+    SUBJECTS.map((s) => [s, { answered: 0, correct: 0, mastery: 0, reach: reachFrom(grade, { answered: 0, correct: 0 }), unitsDone: [] }]),
   ) as unknown as Record<Subject, SubjectProgress>;
   const now = at.toISOString();
   return {

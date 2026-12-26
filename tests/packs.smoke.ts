@@ -25,7 +25,8 @@ describe('分包下載', () => {
   });
   test('翻開存檔會帶上自己年級、走過的地區與錯題本的題庫', () => {
     const save = defaultSave('小騎士', 3);
-    expect(savePacks(save)).toEqual(['grade-3']);
+    // 新書的題摻一點四年級
+    expect(savePacks(save)).toEqual(['grade-3', 'grade-4']);
     save.progress.story['q5-miras-lamp'] = { beat: 1, at: null, ending: null, turns: [] };
     save.progress.wrongBook = ['math-g4-teb-001'];
     expect(savePacks(save).sort()).toEqual(['grade-3', 'grade-4', 'grade-5', 'silent-granary']);

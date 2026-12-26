@@ -33,7 +33,7 @@ describe('edge：需求值與封頂邊界', () => {
     const wrong = applyAnswer(save.progress.subjects.math, false, 1);
     expect(wrong.mastery).toBe(0);
     const maxed = applyAnswer(
-      { answered: 99, correct: 99, mastery: 99, unitsDone: [] },
+      { answered: 99, correct: 99, mastery: 99, reach: 3, unitsDone: [] },
       true,
       3,
     );

@@ -15,6 +15,7 @@ import { cursed, FORGE, forgeable, perksOf } from '../engine/gear.ts';
 import { NAME_ROW } from '../engine/duel.ts';
 import { volumeFlag } from '../engine/quest.ts';
 import { AIR_XP, airOf, levelOf, lightsOf, nextStage } from '../engine/growth.ts';
+import { gradeOf, reachAfter } from '../engine/reach.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
 import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type Subject, type Subtitle, type TextSize, type TimeMode } from './types.ts';
 
@@ -71,7 +72,7 @@ export type GameAction =
   | { type: 'roam'; room: RoomSlug; line: string }
   | { type: 'work'; source: string; events: WorkEvent[] }
   | { type: 'time'; mode: TimeMode }
-  /** 讀的篇幅：短一點（3）或長一點（5）。決定先走哪條路、哪些對手標「困難」 */
+  /** 讀到第幾卷。讀完一卷自動往下；決定下一站和哪些對手標「困難」，與題目深淺無關 */
   | { type: 'grade'; /** 讀到第幾卷；三年級到國一 */ grade: 3 | 4 | 5 | 6 | 7 }
   /** 把自己的名字簽在書上 */
   | { type: 'sign'; name: string }
@@ -185,7 +186,10 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (!q || action.type !== (q.judge ? 'hand' : q.word !== undefined ? 'dictate' : 'answer')) return refuse('unknown');
       dragon.sleeping = false; // 要出門就會醒來
       const right = action.type === 'hand' ? q.judge!(action.text) : action.type === 'dictate' ? spelled(action.text) === spelled(q.word!) : action.choice === q.answer, times = progress.seen[action.id] ?? 0, missed = progress.wrongBook.indexOf(action.id);
-      progress.subjects[q.subject] = applyAnswer(progress.subjects[q.subject], right, q.difficulty, { wrongBookRetry: missed >= 0 });
+      const mine = progress.subjects[q.subject], depth = gradeOf(action.id);
+      // 沒看過的題才拿來估程度；重做同一題不算
+      const reach = depth && !times && missed < 0 ? reachAfter(mine.reach, mine.answered, right, depth, q.difficulty, action.type === 'answer' ? 0.25 : 0) : mine.reach;
+      progress.subjects[q.subject] = { ...applyAnswer(mine, right, q.difficulty, { wrongBookRetry: missed >= 0 }), reach };
       let day = progress.dailyStudy.find((d) => d.date === today);
       if (!day) { day = { date: today, answered: 0, correct: 0 }; progress.dailyStudy = [...progress.dailyStudy, day].slice(-7); }
       day.answered++;

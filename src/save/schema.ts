@@ -4,13 +4,15 @@ import met from '../content/foes.json' with { type: 'json' };
 import { AIR_AT, AIR_XP, lightsOf } from '../engine/growth.ts';
 import { BREATH, breathOf, BREATHS, looksFor } from '../engine/breath.ts';
 import type { Foe } from '../content/schema.ts';
+import { reachFrom } from '../engine/reach.ts';
+import { volumeFlag } from '../engine/quest.ts';
 import { defaultSave, SLOTS, SUBJECTS, PACES, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
 
 const count = z.number().int().nonnegative();
 const worn = z.string().nullable();
 const pct = z.number().min(0).max(100);
 const point = z.tuple([z.number(), z.number()]);
-const subject = z.object({ answered: count, correct: count, mastery: pct, unitsDone: z.array(z.string()) });
+const subject = z.object({ answered: count, correct: count, mastery: pct, /** 0：從前沒有記，讀進來時照成績換算 */ reach: z.number().min(0).max(7).default(0), unitsDone: z.array(z.string()) });
 const grade = z.union([z.literal(2), z.literal(3), z.literal(4), z.literal(5), z.literal(6), z.literal(7)]);
 
 export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
@@ -97,6 +99,9 @@ export function parseSave(raw: unknown): SaveData {
   if (data.version === 1) data = toV2(data);
   if (data.version === 2) data = toV3(data);
   const save = saveSchema.parse(data);
+  for (const p of Object.values(save.progress.subjects)) p.reach ||= reachFrom(save.player.grade, p);
+  // 從前可以直接從第五卷讀起：記下讀到的那一卷，路才不會封起來
+  if (save.player.grade > 3) save.progress.flags = [...new Set([...save.progress.flags, volumeFlag(save.player.grade)])];
   // 結尾頁從前不分卷：記成讀的那一卷
   save.progress.flags = [...new Set(save.progress.flags.map((f) => (/^part-(one|two|three)-read$/.test(f) ? `${f}-${save.player.grade >= 5 ? 5 : 3}` : f)))];
   // 舊檔只有累計盞數

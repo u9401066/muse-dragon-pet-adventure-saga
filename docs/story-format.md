@@ -23,7 +23,7 @@
 | `tale` | 小說頁：三年級 300–400 字、五年級 600–900 字 | `title`、`text`、`glossary?`、`next` |
 | `passage` | 殘卷與 3–5 題閱讀題 | `title`、`text`、`glossary?`、`questions`、`next` |
 | `battle` | 劇情戰 | `foe`、`next` |
-| `choice` | 選擇；`effects` 可以立旗標 `{ "kind": "flag", "flag": "…" }`；`{ "kind": "grade", "grade": 3 }` 改讀的篇幅，只有序章用 | `prompt`、`options`（`text`、`next`、`effects?`） |
+| `choice` | 選擇；`effects` 可以立旗標 `{ "kind": "flag", "flag": "…" }`；`{ "kind": "grade", "grade": 3 }` 改讀到第幾卷，舊序章用過，現在沒有劇本用 | `prompt`、`options`（`text`、`next`、`effects?`） |
 | `branch` | 分岔 | `if: { flag }`、`then`、`else` |
 | `testify` | 對證：從證物選出與某句話矛盾的一份 | `speaker`、`prompt`、`claims`、`evidence`、`next` |
 | `order` | 把事情排出先後；`items` 照正確順序寫，畫面會打亂。`hint` 可換掉「依照發生的先後點選」那句，例如照圖紙的步驟修東西 | `prompt`、`items`（3–6 項）、`hint?`、`explanation`、`next` |

@@ -4,6 +4,7 @@ import curriculum from '../../data/curriculum.json';
 import type { Question } from '../content/schema.ts';
 import { heardRef } from '../engine/heardgen.ts';
 import { handSkills, judge, written, type Hand } from '../engine/hands.ts';
+import { levelAt } from '../engine/reach.ts';
 import { mix } from '../engine/steady.ts';
 import type { SaveData, Subject } from '../save/types.ts';
 import { sound } from './audio.ts';
@@ -26,7 +27,7 @@ type Answered = (id: string, given: number | string) => void;
 type Any = Question | Hand;
 
 export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手札進來時的分頁列；從封面進來沒有 */ head?: ReactNode; /** 接在選單下面的內容：寫錯的題 */ below?: ReactNode; save: SaveData | null; onAnswer: Answered; /** 回封面 */ onClose?: () => void }) {
-  const [subject, setSubject] = useState<Subject>('chinese'), [grade, setGrade] = useState<number>(save?.player.grade ?? 3), [unit, setUnit] = useState<string | null>(null), [source, setSource] = useState<Source>('all');
+  const [subject, setSubject] = useState<Subject>('chinese'), [grade, setGrade] = useState<number>(save ? levelAt(save.progress.subjects.chinese.reach) : 3), [unit, setUnit] = useState<string | null>(null), [source, setSource] = useState<Source>('all');
   const [ready, setReady] = useState<number | null>(null), [failed, setFailed] = useState(false), [tries, setTries] = useState(0);
   const [round, setRound] = useState<Any[] | null>(null);
   const story = save?.progress.story, offered = SOURCES.filter(([id]) => (id !== 'heard' || subject === 'english') && (id !== 'hand' || handSkills(subject, grade).length > 0)), kind: Source = offered.some(([id]) => id === source) ? source : 'all';

@@ -1,5 +1,6 @@
 /** 喚名戰（docs/battle.md）：上方血量與真名，下方星星、計時、題目與技能 */
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { gradeOf, levelAt } from '../engine/reach.ts';
 import { HAND, handFor, handTurn } from '../engine/duel-hand.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
 import { judge, type Hand } from '../engine/hands.ts';
@@ -12,7 +13,7 @@ import { forecast } from '../../assets/battle/trials/forecast.ts';
 import { SKILL_ART } from './art-list.ts';
 import { airText } from './flow.ts';
 import { Challenge } from '../../assets/battle/encounters/Challenge.tsx';
-import { CHAIN, charged, hintChoice, equippedTime, spellsOf, callName, canCall, tilesOf, mixedDraw, lostDue, trialGrade, gradeLabel, difficultyLabel, difficultyRange, heal, answer, clueOf, opening, canUse, cast, costOf, draw, inscriptionOf, intentOf, NAME_ROW, rowsOf, steady, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
+import { CHAIN, charged, hintChoice, equippedTime, spellsOf, callName, canCall, tilesOf, mixedDraw, lostDue, gradeLabel, difficultyLabel, difficultyRange, heal, answer, clueOf, opening, canUse, cast, costOf, draw, inscriptionOf, intentOf, NAME_ROW, rowsOf, steady, newDuel, PLAYER_HP, timeout, type Duel, type Skill, type Start, type Team } from '../engine/duel.ts';
 import { speedBonus, timeLimit } from '../engine/foe.ts';
 import { BERRY, type Gains, type GameAction, type Result } from '../save/actions.ts';
 import type { SaveData, TimeMode } from '../save/types.ts';
@@ -47,12 +48,12 @@ function SpellBook({ duel, rules, spells, lacks, paused, choose, close }: {
 
 const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
-export function BattlePanel({ command, dress, road, growth, foe, grade, time, world, team, tools, seen, wrong, story = {}, friend, part, rite, regalia, deck, start, voice = false, onEnd, onAnswer, onWin, onUse }: {
+export function BattlePanel({ command, dress, road, growth, foe, grade, reach, time, world, team, tools, seen, wrong, story = {}, friend, part, rite, regalia, deck, start, voice = false, onEnd, onAnswer, onWin, onUse }: {
   /** 正式遊戲由存檔管理，獨立試打可不傳入。 */
   command?: { auto: boolean; change: (on: boolean) => void };
   /** 戰前換裝直接穿在存檔裡；路上的殘影不換 */ dress?: { save: SaveData; act: (a: GameAction) => Result };
   /** 設定裡開著英文配音 */ voice?: boolean; /** 旅途上的殘影，只在本場練習。 */ road?: boolean; /** 幼龍的名字與目前累計經驗 */ growth: { name: string; xp: number };
-  foe: Foe; grade: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[]; /** 讀過的故事 */ story?: Readonly<Record<string, { ending: string | null }>>;
+  foe: Foe; grade: number; /** 這一科的程度；題目照它混不同年級 */ reach?: number; time: TimeMode; world: World; team: Team; seen: Readonly<Record<string, number>>; /** 錯題本 */ wrong: readonly string[]; /** 讀過的故事 */ story?: Readonly<Record<string, { ending: string | null }>>;
   /** 已經復名、只是來練習的夥伴 */
   /** 分好幾場才念得完，這一場贏了要寫的話 */ part?: string | undefined; /** 替禮甲喚名（Codex：regalia.ts） */ regalia?: boolean; friend: boolean; /** 解咒戰或心石試煉 */ rite?: 'curse' | 'heart' | undefined; /** 這兩種戰鬥自己準備題目 */ deck?: (() => Question[]) | undefined; /** 餘燼、保留的真名、來幫忙的夥伴 */ start: Start;
   /** back 為這一場念回的真名比例，missed 為答錯的題 */ onEnd: (won: boolean, back: number, missed: Question[]) => void; /** 動手題沒有選項，改交寫下的 text */ onAnswer: (q: Question, choice: number, text?: string) => Gains; onWin: () => Gains;
@@ -60,7 +61,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
   tools: { hint: number; heal: number }; onUse: (kind: 'hint' | 'heal') => boolean;
 }) {
   const pool = useRef<Question[] | null>(null);
-  pool.current ??= deck?.() ?? questionsFor(foe, seen, wrong, story);
+  pool.current ??= deck?.() ?? questionsFor(foe, seen, wrong, story, reach);
   const known = useRef(friend).current; // 勝利後 friend 會變，本場以開戰時為準
   const used = useRef(new Set<string>()), missed = useRef<Question[]>([]);
   const opened = useRef(start).current;
@@ -70,9 +71,9 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
   memory.current ??= rite || deck ? [] : recalled(foe, story);
   const mixed = useRef<ReturnType<typeof mixedDraw> | null>(null);
   if (rite === 'curse') mixed.current ??= mixedDraw(pool.current, id => lookup(id)?.subject);
-  const exam = rite ? trialGrade(grade) : foe.level;
+  const depth = reach === undefined ? foe.level : levelAt(reach);
   /** 五年級以上，一場一題動手題。解咒、試煉和路上的殘影不出 */
-  const handAt = useRef(rite || deck || road ? -1 : handTurn(grade, lostTurn, Math.random)).current;
+  const handAt = useRef(rite || deck || road ? -1 : handTurn(Math.max(grade, depth), lostTurn, Math.random)).current;
   const [task, setTask] = useState<Hand | undefined>(undefined), [draft, setDraft] = useState<string | null>(null);
   const next = (d: Duel) => {
     if (mixed.current) return mixed.current(d.difficulty);
@@ -211,7 +212,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
     if (r.burnt) { scene.singe(r.burnt); if (!right) show(r.next); }
   };
   const advance = (d: Duel) => {
-    const h = used.current.size === handAt ? handFor(KIND_SUBJECT[foe.kind], foe.level, d.difficulty, Math.random) : undefined;
+    const h = used.current.size === handAt ? handFor(KIND_SUBJECT[foe.kind], Math.max(5, depth), d.difficulty, Math.random) : undefined;
     if (h) used.current.add(h.id);
     setLeft(limit ?? 0); setPicked(null); setStruck([]); setNote(''); setCasting(false); setOrdered(false); setTask(h); setDraft(null);
     setQ(h ? { id: h.id, unitId: h.unitId, type: 'choice', difficulty: h.difficulty, prompt: h.prompt, choices: [], answer: -1, explanation: h.explanation, status: 'published' } as Question : next(d));
@@ -312,7 +313,7 @@ export function BattlePanel({ command, dress, road, growth, foe, grade, time, wo
       </div>
       {!intro && !over && !playing && <p key={warning} className={intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{warning}{bonus && <small>{bonus}</small>}
         {(bars.burn > 0 || bars.chill > 0) && <small className="lingering">{[bars.burn ? '餘火 ' + bars.burn + ' 題' : '', bars.chill ? '冰霜減傷 ' + bars.chill + ' 次' : ''].filter(Boolean).join(' · ')}</small>}</p>}
-      {!over && <small className="exam">{gradeLabel(exam)}</small>}
+      {!over && <small className="exam">{gradeLabel(gradeOf(q.id) ?? depth)}</small>}
       <section className="desk">
         {intro ? (
           fitting && dress ? <Fitting {...dress} onDone={() => setFitting(false)} /> : <><div className="after"><h2>{foe.name}</h2>

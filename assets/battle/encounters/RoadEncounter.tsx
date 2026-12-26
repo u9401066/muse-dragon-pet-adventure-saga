@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import type { Question } from '../../../src/content/schema.ts';
 import { FRESH, type Team } from '../../../src/engine/duel.ts';
 import { breathOf, vigor } from '../../../src/engine/breath.ts';
+import { KIND_SUBJECT } from '../../../src/engine/foe.ts';
 import { isTooHard } from '../../../src/engine/foe.ts';
 import type { SaveData } from '../../../src/save/types.ts';
 import type { Gains } from '../../../src/save/actions.ts';
@@ -9,7 +10,7 @@ import { BattlePanel } from '../../../src/ui/BattlePanel.tsx';
 import { FOES, SCENES } from '../../../src/ui/battle-art.ts';
 import { urlOf } from '../../../src/ui/bundle.ts';
 import { questionsFor } from '../../../src/ui/content.ts';
-import { bankOf, needPacks } from '../../../src/ui/packs.ts';
+import { bankOf, nearGrades, needPacks } from '../../../src/ui/packs.ts';
 import type { World } from '../../../src/ui/world/index.ts';
 import { Challenge } from './Challenge.tsx';
 import type { Encounter } from './road.ts';
@@ -36,13 +37,14 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
     if (busy || left.current) return;
     setState('loading');
     try {
-      await needPacks([bankOf(foe.level)]);
+      await needPacks([foe.level, ...nearGrades(save.progress)].map(bankOf));
       // 下載題庫時仍可繞路，晚到的回應不可把人拉回戰鬥。
       if (left.current) return;
+      const { reach } = save.progress.subjects[KIND_SUBJECT[foe.kind]];
       const fits = (q: Question) => q.type === 'choice' && q.status === 'published' && q.difficulty <= maxDifficulty;
-      let pool = questionsFor(foe, save.progress.seen).filter(fits);
+      let pool = questionsFor(foe, save.progress.seen, [], {}, reach).filter(fits);
       // 只剩難題沒答過時，複習同年級較容易的舊題。
-      if (pool.length < 10) pool = questionsFor(foe, {}).filter(fits);
+      if (pool.length < 10) pool = questionsFor(foe, {}, [], {}, reach).filter(fits);
       if (!pool.length) throw Error('沒有適合這段旅程的題目');
       setState('starting');
       await world.battle({ foe, scene, height, solo: !!team.solo, stage: team.stage, look: save.dragon.look, vigor: vigor(save, breathOf(foe.kind)) });

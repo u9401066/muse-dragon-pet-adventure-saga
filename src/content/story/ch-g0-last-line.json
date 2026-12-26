@@ -646,52 +646,36 @@
     "c05": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "寫這兩張紙的人，一定也遇到了麻煩，兩個地方我們都會去。你先挑讀起來比較順的那一張，我們去問清楚字為什麼會不見，問完就回家。",
-      "en": "Both places are waiting. Pick the one you can read well. We will ask why the words are gone. Then we will come home.",
+      "text": "寫這兩張紙的人，一定也遇到了麻煩，兩個地方我們都會去，去問清楚字為什麼會不見，問完就回家。你比較想知道哪一張後來怎麼樣了？",
+      "en": "We will go to both places and ask why the words are gone. Then we will come home. Which paper do you want to know more about?",
       "next": "c06"
     },
     "c06": {
       "type": "choice",
-      "prompt": "兩張紙並排放在你的膝上。你要先跟著哪一張走？",
+      "prompt": "兩張紙並排放在你的膝上。你先問哪一張的事？",
       "options": [
         {
-          "text": "短的那張。沿著河，去找大水車。",
-          "next": "c07a",
-          "effects": [
-            {
-              "kind": "grade",
-              "grade": 3
-            }
-          ]
+          "text": "短的那張。那裡現在還有熱麵包嗎？",
+          "next": "c07a"
         },
         {
-          "text": "長的那張。走山路，去看看是誰寫的。",
-          "next": "c07b",
-          "effects": [
-            {
-              "kind": "grade",
-              "grade": 5
-            },
-            {
-              "kind": "flag",
-              "flag": "mountain-road"
-            }
-          ]
+          "text": "長的那張。搖了三次鈴，有人回答嗎？",
+          "next": "c07b"
         }
       ]
     },
     "c07a": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "好，那我們就往河邊走。另一張我幫你收著，哪天想換一條路，再跟我說。",
-      "en": "Good. We will follow the river. I will keep the other paper for you.",
+      "text": "我也想知道，那我們沿著河往北走，看見大水車就到了。長的那張我幫你收著，那條山路我們以後也會走到。",
+      "en": "I want to know too. We will follow the river north to the big water wheel. I will keep the long paper. We will take the mountain road later.",
       "next": "k07"
     },
     "c07b": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "好，那我們就往山上走。另一張我幫你收著，哪天想換一條路，再跟我說。",
-      "en": "Good. We will take the mountain road. I will keep the other paper for you.",
+      "text": "我也一直在想這件事。上山的糧車，都是從有大水車的那個鎮出發的，我們先沿著河去那裡問。這一張我幫你收好，那條山路我們一定會去。",
+      "en": "I keep thinking about that too. The grain wagons start from the town with the big water wheel, so we will ask there first. I will keep this paper safe. We will take the mountain road one day.",
       "next": "k07"
     },
     "k07": {

@@ -1,6 +1,8 @@
 // 整趟連續試玩：node journey.cjs <年級> ；從新存檔開始，只靠上方文字與「帶路」走。PART=1/2/3 走到第幾部，VOLUME=4 從第四卷開始
 const {chromium}=require('playwright');const fs=require('fs');const R=require('path').resolve(__dirname,'../..')+'/';
 const grade=+process.argv[2],pick=+(process.argv[3]||0),id='full'+grade,W=390,H=844;const J=f=>JSON.parse(fs.readFileSync(f));
+// 新書一律從三年級讀起，要走後面的卷就把前面當作讀完
+if(grade>3)process.env.VOLUME??=String(grade);
 const dir=d=>fs.readdirSync(R+d).filter(f=>f.endsWith('.json')).map(f=>J(R+d+'/'+f));
 const zones=dir('src/content/maps').filter(z=>z.rows&&z.story),quests=dir('src/content/quests'),stories=dir('src/content/story'),king=J(R+'src/content/maps/kingdom.json');
 const bank={};for(const f of dir('data/questions'))for(const q of f.questions)if(q.choices)(bank[q.prompt]??=[]).push(q.choices[q.answer]);
