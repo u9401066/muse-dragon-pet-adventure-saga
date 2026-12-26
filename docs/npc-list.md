@@ -4446,6 +4446,21 @@
 - 外觀：`a loud good-humored hunter of thirty-nine, full beard, a small gap in his left eyebrow, brown leather coat, fur hat with one singed edge, pipe in hand`
 ### 毛線披肩太太 `shawl-woman`
 就是上面的「披著毛線披肩的太太」，劇本裡名字太長，寫短的。圖用同一張。
+### 奧斯卡太太 `oscar-wife`
+〈星塔〉。嘴巴硬，手很快。氣伊蓮氣了十五年，氣的是她從來沒有自己下山來坐一下。五十歲，女，1.59 公尺。
+- 臉與髮：圓下巴，灰褐頭髮用藍布包著，耳朵一生氣就紅
+- 衣著：暗紅色羊毛裙，圍裙沾著蘿蔔皮
+- 隨身物：一把切菜的短刀
+- 地圖：不上地圖，只有臺詞（先借用 `woman`）
+- 外觀：`a sharp-tongued cooper's wife of fifty, round chin, grey-brown hair under a blue kerchief, dark red wool skirt, apron with radish peels, short kitchen knife`
+### 小桶 `little-tub`
+〈星塔〉。奧斯卡最小的孫子，聽完話就去做，養一隻三腳貓。五歲，男，1.05 公尺。
+- 臉與髮：圓臉，缺一顆門牙，頭髮像一個倒扣的碗
+- 衣著：哥哥留下來的灰毛衣，鞋帶打一個很大的結
+- 地圖：不上地圖，只有臺詞（先借用 `boy`）
+- 外觀：`a serious little boy of five, round face, missing front tooth, bowl-cut light brown hair, oversized grey hand-me-down sweater, boots tied with one huge knot`
+### 提燈的人 `oscar-lantern`
+就是奧斯卡，夜裡提著燈在河邊撈東西的樣子。圖用奧斯卡那一張，脖子上多掛一盞小燈，右手一根帶鉤子的長竿。
 ### 提水的小學徒 `water-apprentice`
 〈書塔〉。最小的學徒，怕黑。九歲，女，1.30 公尺。
 - 臉與髮：大眼睛，齊耳短髮
