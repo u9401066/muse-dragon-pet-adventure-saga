@@ -10,7 +10,7 @@
   "giver": "尼可",
   "note": "尼可發燒了，換你站在燈架上。每天晚上那句話，從前還有後半句，你記得很清楚。",
   "needs": ["done:m4-moth-lamp"],
-  "cast": {"nico": "尼可", "old-sailor": "老水手", "cabin-boy": "小水手", "door-voice": "門後的女人"},
+  "cast": {"las": "拉斯", "nico": "尼可", "old-sailor": "老水手", "cabin-boy": "小水手", "door-voice": "門後的女人"},
   "beats": [
     {"object": "nico", "at": "a01", "until": "b01", "objective": "尼可發燒了，今晚沒有人打燈。跟他說你來"},
     {"object": "lamp-rack", "at": "b01", "until": "c01", "objective": "第四個晚上，大家都睡了。爬上燈架，把今晚的話打出去"},
@@ -197,6 +197,12 @@
       "text": "T、H、A、N、K，停三下，Y、O、U。“Thank you.” 你讀完，又在心裡讀了一次。寒風吹得你一直流眼淚，你的嘴巴卻合不起來。",
       "en": "T, H, A, N, K. Y, O, U. \"Thank you!\" You read it again in your head. The wind was cold, but you could not stop smiling.",
       "listen": "thank",
+      "next": "a12b"
+    },
+    "a12b": {
+      "type": "narration",
+      "text": "你也想回他一句，可是不知道要打什麼。老水手說，在海上，人家說謝謝，你就把燈亮一下，意思是我收到了。你亮了一下。漁船也亮了一下。你又亮了一下。尼可在船艙裡喊：「夠了，會沒完沒了！」",
+      "en": "You wanted to answer. \"Just one light,\" said the old sailor. So you gave one light. The boat gave one light. You gave one light again. \"Stop!\" shouted Niko from his bed. \"This will never end!\"",
       "next": "a12a"
     },
     "a12a": {
@@ -323,7 +329,7 @@
     "b08a": {
       "type": "narration",
       "text": "你心裡只有短和長，一下一下，照著她教的節拍。大蛾在旁邊跟著搧翅膀，你打長的，牠就搧得慢，你打短的，牠就搧得快。",
-      "en": "You thought only of short and long. The moth moved its wings with you. It was slow for the long ones, and fast for the short ones.",
+      "en": "You thought only of short and long. The moth moved its wings with you. It was slow, then fast, then slow.",
       "next": "m01"
     },
     "m01": {
@@ -504,6 +510,19 @@
       "speaker": "nico",
       "text": "上來幾個？……十九？你再說一次。十九。好。",
       "en": "How many are here? Nineteen? Say it again. Nineteen. Good.",
+      "next": "c15f"
+    },
+    "c15f": {
+      "type": "line",
+      "speaker": "las",
+      "text": "你給我躺好！腳伸出來！下次要跳，先穿鞋子，聽到沒有！",
+      "en": "Lie down! Show me your feet! Next time, put your shoes on first!",
+      "next": "c15g"
+    },
+    "c15g": {
+      "type": "narration",
+      "text": "拉斯罵得很兇，手卻輕得像在剝一顆煮得太軟的蛋。尼可說，他有在數，腳頂著石頭，每次數到二十，浪就會退一點，再從一開始數。他數了三次二十，那條船就過去了。拉斯說，下次要數，回到船上再數。",
+      "en": "Las was loud, but his hands were very soft. \"I counted,\" said Niko. \"At twenty, the wave went back a little. I did that three times.\"",
       "next": "c15e"
     },
     "c15e": {
