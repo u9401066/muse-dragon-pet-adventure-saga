@@ -1,3 +1,4 @@
+import { pieces } from '../route-depth/dress.ts';
 import { canopyShade } from '../horizon/foothills.ts';
 /** 城鎮地貌沿用原始格子。只在建立場景時繪一次，所有道路、門口及任務範圍仍由地圖決定。 */
 import type Phaser from 'phaser';
@@ -15,11 +16,10 @@ type Mark = [key: string, col: number, row: number, width: number];
 const marks: Record<string, Mark[]> = {
   millstone: [
     ['leopard-cat', 10.04, 21.96, 43], ['night-heron', 3.4, 16.92, 26],
-    ['grain', 5.68, 21.7, 43], ['grain', 5.08, 21.93, 31], ['grain', 13.5, 5.03, 39],
-    ['logs', 1.6, 10.12, 42], ['lily', 9.64, 18.32, 27], ['reed', 10.2, 16.47, 39],
+    ['logs', 1.48, 10.05, 33], ['lily', 9.64, 18.32, 27], ['reed', 12.18, 16.52, 28],
   ],
-  everlight: [['pots', 19.88, 28.1, 36], ['pots', 22.93, 23.34, 33], ['tea', 14.36, 26.74, 42]],
-  'three-lamps-harbor': [['rope', 10.73, 4.04, 36], ['rope', 16.14, 17.81, 35], ['otter', 13.55, 19.53, 43]],
+  everlight: [['pots', 22.96, 28.16, 28], ['tea', 23.23, 27.94, 26]],
+  'three-lamps-harbor': [['rope', 13.2, 7.3, 29], ['rope', 16.94, 17.87, 29], ['otter', 13.55, 19.53, 43]],
   'thunder-cliff': [['logs', 7.37, 12.08, 38], ['logs', 4.9, 4.12, 31]],
   'silent-granary': [['roots', 6.59, 17.49, 41], ['logs', 10.68, 19.65, 48]],
   'crossroads-inn': [['logs', 6.29, 6.19, 43], ['logs', 17.12, 7.12, 34]],
@@ -201,6 +201,21 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
         g.fillStyle='#ded3b6b3';g.fillRect(u-d*.55,v-d*.54,d*.9,.9);
       }
       if(i%2) { g.fillStyle='#b2e3db99';g.fillRect(x-4,y+6,11,.9); }
+    }
+  }
+  // 物件底下烘一層短影，夜裡收起長影時仍與地面接實。
+  for (const [kind, col, row, width] of pieces[zone.id] ?? []) {
+    const x = col * T, y = row * T;
+    wash(x, y, width * .59, width * .16, '#24170891');
+    if (kind === 'sheaf') {
+      for (let i = 0; i < 9; i++) {
+        g.save();
+        g.translate(x + (rand() - .5) * width, y + rand() * 5);
+        g.rotate((rand() - .5) * 1.3);
+        g.fillStyle = i % 3 ? '#c69b4dc2' : '#674424a0';
+        g.fillRect(-2, 0, 2 + rand() * 4, .8);
+        g.restore();
+      }
     }
   }
   for (const [key,col,row,width] of marks[zone.id]??[]) stamp(key,col*T,row*T,width);

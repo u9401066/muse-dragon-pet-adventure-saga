@@ -8,24 +8,33 @@ const ids = ['stone', 'fern', 'sheaf', 'fence', 'post', 'trap'] as const;
 type SetPiece = [kind: typeof ids[number], x: number, y: number, width: number, mirror?: boolean];
 export const pieces: Record<string, SetPiece[]> = {
   everlight: [
-    ['stone', 9.3, 9.28, 60], ['fern', 9.91, 9.38, 33], ['stone', 15.82, 9.28, 60, true],
-    ['fern', 15.15, 9.4, 33, true], ['fern', 19.45, 9.27, 37], ['fern', 23.66, 9.2, 31, true],
-    ['stone', 21.62, 15.86, 60], ['fern', 21.17, 15.92, 26], ['fern', 11.7, 15.86, 29],
-    ['fern', 13.45, 28.84, 40], ['fern', 19.51, 28.87, 34, true],
+    // 宮牆只留一截舊石垣，塔前兩道出口留白。其餘石垣接在兩側老城遺跡。
+    ['stone', 9.24, 8.98, 57], ['fern', 9.86, 8.99, 26],
+    ['fern', 15.8, 8.98, 31, true],
+    ['stone', 4.96, 10.98, 54, true], ['fern', 4.38, 10.99, 25],
+    ['stone', 26.9, 11.98, 54], ['fern', 27.47, 11.99, 23, true],
+    // 烘焙房外的麥束與藥草屋背陰處的山蘇。街心和拱門前不陳列擺設。
+    ['sheaf', 10.56, 27.98, 31], ['fern', 22.54, 27.98, 31, true],
+    ['fern', 1.44, 23.98, 34], ['fern', 29.86, 29.98, 27, true],
   ],
   millstone: [
-    ['sheaf', 7.44, 5.15, 39], ['sheaf', 11.34, 5.13, 36, true],
-    ['fence', 5.53, 6.86, 64], ['fern', 6.13, 6.95, 24],
-    ['sheaf', 2.28, 10.22, 35], ['fern', 13.59, 10.26, 27, true],
-    ['fern', 3.61, 13.94, 38], ['fern', 11.67, 13.95, 27, true],
-    ['fence', 9.98, 16.74, 62, true], ['fern', 9.38, 16.9, 29], ['sheaf', 4.24, 20.24, 36],
+    // 糧倉只在西側曬穀，東側留給鬆動的石頭。木欄沿著草坡和菜畦。
+    ['sheaf', 7.95, 4.98, 37], ['sheaf', 8.51, 4.99, 28, true],
+    ['fence', 5.86, 7.95, 55], ['fern', 6.39, 7.98, 23],
+    ['fern', 2.34, 9.98, 27], ['fern', 13.56, 9.98, 24, true],
+    // 木輪、橋頭、河畔的箱子和小布來回走的路都不放木欄。
+    ['sheaf', 1.16, 13.98, 31], ['fern', 11.86, 13.95, 27, true],
+    ['fence', 11.66, 16.85, 55, true], ['fern', 11.08, 16.89, 26],
+    ['fern', 3.38, 21.86, 27],
   ],
   'three-lamps-harbor': [
-    ['fern', 7.56, 2.1, 32], ['fern', 10.47, 2.26, 38, true],
-    ['trap', 4.78, 6.18, 40], ['trap', 13.33, 7.21, 42, true],
-    ['fern', 15.77, 7.04, 29], ['trap', 18.48, 13.16, 44],
-    ['post', 8.61, 17.97, 31], ['post', 11.33, 17.98, 30, true],
-    ['trap', 13.48, 17.95, 34], ['post', 8.5, 25.49, 27], ['post', 11.61, 25.49, 27, true],
+    // 漁具集中在結網屋、修船棚與棧橋外緣，不擋北口和旅店。
+    ['fern', 7.12, 1.94, 26], ['fern', 10.92, 1.97, 29, true],
+    ['trap', 13.43, 6.98, 36], ['trap', 13.99, 6.99, 27, true],
+    ['fern', 15.66, 6.98, 24], ['trap', 18.63, 12.98, 30, true],
+    ['fern', 2.38, 13.98, 26], ['post', 8.48, 17.94, 28],
+    ['post', 11.36, 17.96, 27, true], ['trap', 16.39, 17.94, 32],
+    ['post', 15.81, 17.96, 27],
   ],
 };
 
@@ -37,7 +46,10 @@ export function dressBanks(scene: Phaser.Scene, zone: Zone) {
   return layout.map(([kind, x, y, width, flip]) => {
     // 圖集的底邊留白各不相同。
     const foot = kind === 'stone' ? .86 : kind === 'sheaf' ? .93 : .90;
+    // 建物在牆腳前六像素排序。牆邊的小景緊貼外牆，保持在牆面之前、行人之後。
+    const wall = zone.rows[Math.floor(y)]?.[Math.floor(x)] === 'H';
+    const depth = wall ? Math.ceil(y) * TILE - 5 : y * TILE - 6;
     return scene.add.image(x * TILE, y * TILE, atlas, kind).setDisplaySize(width, width)
-      .setFlipX(!!flip).setOrigin(.5, foot).setDepth(y * TILE - 6);
+      .setFlipX(!!flip).setOrigin(.5, foot).setDepth(depth);
   });
 }
