@@ -18,20 +18,21 @@
     "smith": "達克",
     "woman": "奧娜",
     "messenger": "艾文",
-    "becky": "貝琪"
+    "becky": "貝琪",
+    "sailor": "柯爾"
   },
   "beats": [
     {
       "object": "bart",
       "at": "a01",
-      "until": "b01",
+      "until": "b00",
       "objective": "巴特要把門外的炭爐搬進屋裡，葛蘭說不行。去問問巴特怎麼了"
     },
     {
       "object": "glenn",
-      "at": "b01",
+      "at": "b00",
       "until": "c01",
-      "objective": "大家都逃到石門外了。葛蘭正在數人數，去他那裡幫忙"
+      "objective": "葛蘭拿著倉門簿，在石門外點人數。去他那裡幫忙"
     },
     {
       "object": "vent",
@@ -75,7 +76,7 @@
                 23
               ]
             ],
-            "note": "巴特的靴子印。他把炭倒進雪坑，看著它一塊一塊變黑。"
+            "note": "巴特的靴子印。他繞著雪坑走了好幾圈，還在生自己的氣。"
           },
           {
             "mark": "hoof",
@@ -175,10 +176,42 @@
       ]
     },
     {
+      "object": "bart",
+      "ending": "a-line-for-kober-safe",
+      "talk": [
+        "炭爐一直住在門外。那天晚上要是沒有人問，我就把它放到孩子的床旁邊了。現在想到，手心還會流汗。",
+        "通鋪只燒那座壁爐，它有煙道。添柴以前，我先看看煙道通不通；睡覺以前，我一定把火熄掉。"
+      ]
+    },
+    {
+      "object": "bart",
+      "ending": "open-letter-safe",
+      "talk": [
+        "炭爐一直住在門外。那天晚上要是沒有人問，我就把它放到孩子的床旁邊了。現在想到，手心還會流汗。",
+        "通鋪只燒那座壁爐，它有煙道。添柴以前，我先看看煙道通不通；睡覺以前，我一定把火熄掉。"
+      ]
+    },
+    {
       "object": "door-book",
       "talk": [
         "有一頁和別的不一樣。上面不是袋數，寫的是：「夜，出門二十四人。二十四人。」",
         "第二個數目，是別人的筆跡。"
+      ]
+    },
+    {
+      "object": "door-book",
+      "ending": "a-line-for-kober-safe",
+      "talk": [
+        "有一頁和別的不一樣。上面不是袋數，寫的是：「夜裡二十四人，清早二十四人。沒有人頭痛。」",
+        "底下記著誰值第一班，誰值第二班。每一班都有兩個名字。"
+      ]
+    },
+    {
+      "object": "door-book",
+      "ending": "open-letter-safe",
+      "talk": [
+        "有一頁和別的不一樣。上面不是袋數，寫的是：「夜裡二十四人，清早二十四人。沒有人頭痛。」",
+        "底下記著誰值第一班，誰值第二班。每一班都有兩個名字。"
       ]
     },
     {
@@ -277,6 +310,10 @@
             {
               "kind": "flag",
               "flag": "voted-in"
+            },
+            {
+              "kind": "flag",
+              "flag": "coal-hurt"
             }
           ]
         },
@@ -287,6 +324,20 @@
             {
               "kind": "flag",
               "flag": "voted-out"
+            },
+            {
+              "kind": "flag",
+              "flag": "coal-hurt"
+            }
+          ]
+        },
+        {
+          "text": "等一下，為什麼壁爐可以，炭爐不行？",
+          "next": "k01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "asked-why"
             }
           ]
         }
@@ -294,14 +345,14 @@
     },
     "a06d": {
       "type": "narration",
-      "text": "你舉了手。貝琪一個一個數過去，用木炭寫在木板上：「炭爐進屋。贊成二十，反對四。」反對的是葛蘭、瓦阿嬤、柯爾，還有諾姆的妻子。",
-      "en": "You put up your hand. Becky counts and writes on the board, \"Twenty say yes, and four say no.\" Glenn, Granny Wa, the roof man, and Norm's wife said no.",
+      "text": "你舉了手。貝琪一個一個數過去，寫在木板上：「炭爐進屋。贊成二十，反對四。」反對的是葛蘭、瓦阿嬤、諾姆的妻子，還有修屋頂的柯爾。柯爾一直看著塞滿的牆縫，沒有人問他在看什麼。",
+      "en": "You put up your hand. Becky writes, \"Twenty say yes, and four say no.\" Glenn, Granny Wa, Norm's wife, and the roof man said no. The roof man looks at the full cracks, but nobody asks him why.",
       "next": "a06f"
     },
     "a06e": {
       "type": "narration",
-      "text": "你沒有舉手。柯爾看看珊妮凍紅的腳，慢慢把手舉起來。貝琪寫在木板上：「炭爐進屋。贊成二十，反對四。」反對的是葛蘭、瓦阿嬤、諾姆的妻子和你。",
-      "en": "You do not put up your hand. The roof man looks at Sunny's cold feet and slowly puts up his. Becky writes, \"Twenty say yes, and four say no.\" You are one of the four.",
+      "text": "你沒有舉手。貝琪寫在木板上：「炭爐進屋。贊成十九，反對五。」反對的是葛蘭、瓦阿嬤、諾姆的妻子、修屋頂的柯爾，還有你。柯爾一直看著塞滿的牆縫，沒有人問他在看什麼。",
+      "en": "You do not put up your hand. Becky writes, \"Nineteen say yes, and five say no.\" You are one of the five, and so is the roof man. He looks at the full cracks, but nobody asks him why.",
       "next": "a06f"
     },
     "a06f": {
@@ -314,8 +365,8 @@
     "a06g": {
       "type": "line",
       "speaker": "becky",
-      "text": "你跟他算一份，上次就說好了。二十比四，搬進來！",
-      "en": "You two count as one. We said that before. Twenty to four! Bring it in!",
+      "text": "你跟他算一份，上次就說好了。贊成的人比較多，搬進來！",
+      "en": "You two count as one. We said that before. More people said yes. Bring it in!",
       "next": "a06h"
     },
     "a06h": {
@@ -323,6 +374,400 @@
       "text": "大家歡呼起來，馬上去抬爐子。葛蘭站在門邊，一句話也沒有再說。也沒有一個人回頭問他：為什麼不可以？",
       "en": "Everyone cheers and runs to get the fire pot. Glenn stands by the door and says nothing more. And nobody turns around to ask him, \"Why not?\"",
       "next": "a07"
+    },
+    "k01": {
+      "type": "narration",
+      "text": "你喊得很大聲，連自己都嚇了一跳。舉到一半的手停在半空中，通鋪裡的人全都轉過頭來看你。貝琪看看木板，把手上的木炭放了下來。",
+      "en": "You say it so loudly that you surprise yourself. Hands stop in the air, and everyone turns to look at you. Becky puts down her charcoal.",
+      "next": "k02"
+    },
+    "k02": {
+      "type": "line",
+      "speaker": "becky",
+      "text": "對喔，我們什麼都還沒有問，怎麼就要舉手了？先不投。葛蘭大人，為什麼不行？",
+      "en": "That is right. We did not ask anything. Let us wait with the vote. Lord Glenn, why not?",
+      "listen": "wait",
+      "next": "k03"
+    },
+    "k03": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "從前管倉的人說，炭爐不可以進屋，我就一直照著做。至於為什麼……我也沒有問過。",
+      "en": "The old keepers said, \"No fire pot in the house.\" So I never let one in. But I did not ask them why.",
+      "next": "k04"
+    },
+    "k04": {
+      "type": "narration",
+      "text": "葛蘭說完，耳朵有點紅，可是沒有人笑他。巴特把木棍放下，讓炭爐停在石門外面。貝琪踮起腳，大聲問整間屋子：「這裡有沒有人知道為什麼？」",
+      "en": "Glenn's ears turn red, but nobody laughs. Bart puts down his end, and the fire pot stays outside. \"Does anyone here know why?\" Becky asks the whole room.",
+      "next": "k05"
+    },
+    "k05": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "我想不出哪裡不好。木炭燒起來沒有煙，也不會嗆人，比我煮湯用的柴火乾淨多了。",
+      "en": "I cannot see the problem. Charcoal makes no smoke. It is cleaner than the wood under my soup pot.",
+      "next": "k06"
+    },
+    "k06": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "我修屋頂，都先看煙往哪裡走。壁爐後面有一條煙道，從牆裡通到山頂外面。炭爐的氣，往哪裡走？",
+      "en": "I mend roofs. This fireplace has a chimney. It goes through the wall and out at the top. Where does the air from a fire pot go?",
+      "listen": "chimney",
+      "next": "k06b"
+    },
+    "k06b": {
+      "type": "narration",
+      "text": "柯爾上山以後，從來沒有一口氣說過這麼多話，貝琪聽得嘴巴都忘了合起來。大家轉頭去看那些塞得滿滿的縫。今天下午，每個人都塞過一道。",
+      "en": "The roof man never says so much at one time. Becky forgets to close her mouth. Everyone looks at the full cracks in the walls. They all filled one today.",
+      "next": "k07"
+    },
+    "k07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "風進不來，屋子裡的氣也出不去呀。昨天睡覺以前我就問過了，可是我說得太小聲，你們都沒有聽見。",
+      "en": "No wind can come in, so the air cannot go out. I asked about that last night, but my voice was too small.",
+      "next": "k08"
+    },
+    "k08": {
+      "type": "choice",
+      "prompt": "大家等著你說下去。你把巴特、柯爾和小龍說的話想了一遍。炭爐和壁爐，最要緊的不同是什麼？",
+      "options": [
+        {
+          "text": "炭爐的火比較小，搬進來也不夠暖。",
+          "next": "k08a"
+        },
+        {
+          "text": "壁爐有煙道，燒過的氣出得去，炭爐沒有。",
+          "next": "k08d"
+        },
+        {
+          "text": "木炭沒有煙，所以炭爐比壁爐乾淨。",
+          "next": "k08b"
+        }
+      ]
+    },
+    "k08a": {
+      "type": "narration",
+      "text": "巴特說，兩邊的火其實差不多大。柯爾拿起一根稻草，先指壁爐後面的牆，一路往上指到屋頂，再指門外的炭爐。稻草停在那裡，沒有別的地方可以指了。",
+      "en": "Bart says the two fires are almost the same. The roof man points a straw at the wall behind the fireplace, then up to the roof. Then he points at the fire pot, and the straw stops.",
+      "next": "k08c"
+    },
+    "k08b": {
+      "type": "narration",
+      "text": "你一說「沒有煙」，達克的眉頭就皺了起來。「沒有煙，不是沒有……沒有什麼？」他背到一半，卡住了。柯爾拿起一根稻草，指著壁爐後面的牆，一路往上指到屋頂。",
+      "en": "You say, \"No smoke,\" and Dirk looks worried. \"No smoke does not mean no... no what?\" He cannot remember. The roof man points a straw at the wall behind the fireplace, then up to the roof.",
+      "next": "k08c"
+    },
+    "k08c": {
+      "type": "choice",
+      "prompt": "他們好像想到了什麼。你再想一次：哪一種火可以留在屋裡，該看什麼？",
+      "options": [
+        {
+          "text": "看燒過的氣，有沒有路可以出去。",
+          "next": "k08d"
+        },
+        {
+          "text": "看火燒起來，會不會嗆到人。",
+          "next": "k08e"
+        }
+      ]
+    },
+    "k08e": {
+      "type": "line",
+      "speaker": "sailor",
+      "text": "不嗆人，只是我們聞不出來，氣還是留在屋子裡。要看的是路。",
+      "en": "We cannot smell it, but it is still in the room. Look for the way out.",
+      "next": "k08d"
+    },
+    "k08d": {
+      "type": "narration",
+      "text": "「煙道是給燒過的氣走的路。」你說，「炭爐沒有這條路，我們又把縫都塞住了。」達克忽然拍了一下自己的大腿，把珊妮的雞嚇得跳起來。",
+      "en": "\"The chimney is a way out for the bad air,\" you say. \"The fire pot has no way out, and we filled all the cracks.\" Dirk hits his leg so hard that the hen jumps.",
+      "next": "k09"
+    },
+    "k09": {
+      "type": "line",
+      "speaker": "smith",
+      "text": "沒有煙，不是沒有氣！這篇口訣我背了二十年，剛才還把兩簍炭都交出去。我這顆頭，是專門拿來戴帽子的嗎？",
+      "en": "No smoke does not mean no bad air! I knew those words for twenty years, and I still gave you two baskets. Is my head only for my hat?",
+      "listen": "smoke",
+      "next": "k10"
+    },
+    "k10": {
+      "type": "narration",
+      "text": "他摘下礦工帽，翻出裡面縫著的一塊舊布，上面密密麻麻寫滿了字。「這是礦工的口訣。我不認得字，是一句一句背下來的，一急就漏掉。」他說，「你念，大聲一點，讓每個人都聽見。」",
+      "en": "Dirk takes an old cloth out of his hat. \"These are the miners' words,\" he says. \"I cannot read, and I forget them when I hurry. Please read them, nice and loud.\"",
+      "next": "p01s"
+    },
+    "p01s": {
+      "type": "passage",
+      "title": "礦工的火苗口訣",
+      "text": "（背不出這篇口訣的人，不准下坑。每一句話後面，都有一件真的發生過的事。老礦工只教句子，不說是什麼事。）\n\n燈是坑裡的第二雙眼睛，\n矮了一截，就往外走。\n別問是油少，還是風大，\n站到天底下，再問不遲。\n\n燈還亮著，頭先痛了，\n也要走，別替燈說話。\n\n（老礦工註：壞氣沒有顏色，也沒有味道。有時候燈亮得好好的，人已經倒了。燈說不對，要走；燈說沒事，不能信。睡著的人，自己不會知道。）\n\n想睡，想吐，腿像別人的，\n別坐下來等它過去。\n\n（註：坐下去的人，都說他只歇一下。）\n\n叫醒旁邊的人，要大聲。\n喊錯了，請大家喝碗湯；\n沒有喊，誰來喝這碗湯？\n\n十字鎬不要拿，籃子不要拿，\n帽子掉了，也不要回頭。\n\n到了外面，先數人。\n少一個，就喊大人來，\n不准自己一個人回去找。\n\n（註：這三句是後來才添的，字和別人的不一樣，寫得特別用力。）\n\n炭火不進屋，再冷也不進。\n炭沒有煙，不是沒有氣。\n\n睡人的屋子留兩個洞，\n一個讓風進來，一個讓風出去。\n\n（註：洞是留給睡覺的人換氣的。有了洞，炭火還是不准進屋。）",
+      "glossary": [
+        {
+          "word": "口訣",
+          "meaning": "為了好記，編得像歌一樣的句子"
+        },
+        {
+          "word": "十字鎬",
+          "meaning": "挖石頭用的工具，頭尖尖的，像一個十字"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-count-together-p01s-1",
+          "level": "retrieve",
+          "prompt": "老礦工說，壞氣是什麼樣子？",
+          "choices": [
+            "沒有顏色，也沒有味道",
+            "有一點黑，會把牆壁燻髒",
+            "聞起來酸酸的，一下就發現",
+            "白白的一團，從炭裡冒出來"
+          ],
+          "answer": 0,
+          "explanation": "註裡寫：「壞氣沒有顏色，也沒有味道。」看不見，也聞不到，所以睡著的人「自己不會知道」。"
+        },
+        {
+          "id": "m5-count-together-p01s-2",
+          "level": "infer",
+          "prompt": "巴特說木炭沒有煙，比柴火乾淨。照口訣看，他漏想了什麼？",
+          "choices": [
+            "木炭比較貴，燒一個晚上太浪費",
+            "木炭燒得很慢，屋裡還是不夠暖",
+            "沒有煙的時候，壞氣還是會有",
+            "沒有煙的時候，柱子上的燈會變暗"
+          ],
+          "answer": 2,
+          "explanation": "口訣寫：「炭沒有煙，不是沒有氣。」巴特只看有沒有煙，可是壞氣看不見，也聞不到。"
+        },
+        {
+          "id": "m5-count-together-p01s-3",
+          "level": "interpret",
+          "prompt": "「燈還亮著，頭先痛了，也要走。」這句話要礦工先相信什麼？",
+          "choices": [
+            "燈油還有很多，可以再等一等",
+            "自己身體的感覺，比燈火更要緊",
+            "頭痛的人，應該負責去看管燈火",
+            "燈只要還亮著，頭痛很快就會好"
+          ],
+          "answer": 1,
+          "explanation": "下一句是「別替燈說話」，註裡也說「燈說沒事，不能信」。燈雖然亮著，人已經不舒服了，就要走，不能拿燈當理由留下來。"
+        },
+        {
+          "id": "m5-count-together-p01s-4",
+          "level": "evaluate",
+          "prompt": "米菈說：「不要讓炭火進屋就好了，前面那些句子不用記。」哪個理由最能說服她？",
+          "choices": [
+            "前面的句子比較押韻，念起來好聽",
+            "前面的句子都有註，字數比較多",
+            "老礦工每一句都會考，漏掉就不能下坑",
+            "萬一有人不舒服，才知道怎麼逃、怎麼數人"
+          ],
+          "answer": 3,
+          "explanation": "前面的句子寫的是出事的時候要怎麼做：頭痛就走、大聲叫醒旁邊的人、什麼都不要拿、到了外面先數人。最後幾句教人不要讓危險進屋，兩邊都用得到。"
+        }
+      ],
+      "next": "k11"
+    },
+    "k11": {
+      "type": "testify",
+      "speaker": "bart",
+      "prompt": "巴特看看門外的爐子，又看看珊妮的腳，還是捨不得。他說的話裡，有三句站不住腳。先挑出一句，再拿出證物。",
+      "claims": [
+        {
+          "text": "柴只剩最後一捆，要留到明天煮粥。"
+        },
+        {
+          "text": "壁爐是火，我的爐子也是火。壁爐可以，它就可以。",
+          "evidence": "flue",
+          "reply": "……對喔。壁爐後面有路，我的爐子沒有。"
+        },
+        {
+          "text": "要是屋裡有壞氣，我的鼻子一定聞得出來。",
+          "evidence": "nose",
+          "reply": "湯裡少一粒鹽，我都聞得出來。原來這個聞不出來。"
+        },
+        {
+          "text": "不然把門窗打開一點，再搬進來，就沒事了。",
+          "evidence": "hole",
+          "reply": "開著門窗也不行？……好。那我的爐子，一輩子都住外面。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "flue",
+          "title": "柯爾說的話",
+          "quote": "壁爐後面有一條煙道，從牆裡通到山頂外面。"
+        },
+        {
+          "id": "nose",
+          "title": "老礦工的註",
+          "quote": "壞氣沒有顏色，也沒有味道。"
+        },
+        {
+          "id": "hole",
+          "title": "口訣最後的註",
+          "quote": "有了洞，炭火還是不准進屋。"
+        },
+        {
+          "id": "tools",
+          "title": "口訣中間的一句",
+          "quote": "十字鎬不要拿，籃子不要拿。"
+        }
+      ],
+      "next": "k12"
+    },
+    "k12": {
+      "type": "line",
+      "speaker": "smith",
+      "text": "人吸了那種氣，頭會痛，會一直想睡，還以為自己只是累了。睡著的人，就醒不過來了。",
+      "en": "People breathe that air, and their heads hurt. They get sleepy, and they think they are only tired. Then they do not wake up.",
+      "next": "k13"
+    },
+    "k13": {
+      "type": "narration",
+      "text": "屋子裡好安靜。巴特看著門外那爐紅紅的火，兩隻手在圍裙上擦了又擦。「我差一點，」他說，「就把它放在孩子的床旁邊。」",
+      "en": "The room is very quiet. Bart looks at the red fire outside. He cleans his hands on his apron again and again. \"I almost put it next to the children's beds,\" he says.",
+      "next": "k14"
+    },
+    "k14": {
+      "type": "narration",
+      "text": "角落裡有個年輕的礦工舉起手，舉得低低的。他叫艾文，今年十七歲。「口訣我也會背。」他說，「可是大家那麼高興，我怕掃興，本來想跟著舉手就好。」",
+      "en": "A young miner puts up his hand, but not very high. His name is Evan, and he is seventeen. \"I know those words, too,\" he says. \"But everyone was so happy. I did not want to stop you.\"",
+      "next": "k15"
+    },
+    "k15": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "下次想到了就說。說錯了，也只是大家多冷一會兒。",
+      "en": "Next time, just tell us. If you are wrong, we are only cold for a few more minutes.",
+      "listen": "cold",
+      "next": "k16"
+    },
+    "k16": {
+      "type": "choice",
+      "prompt": "炭爐還擺在石門口，火燒得紅紅的。這件事要由大人來處理。你想請誰幫忙？",
+      "options": [
+        {
+          "text": "請葛蘭大人跟大家說清楚，炭爐不准進屋。",
+          "next": "k16a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "coal-stopped"
+            }
+          ]
+        },
+        {
+          "text": "請希爾薇和巴特，把炭爐抬得遠遠的。",
+          "next": "k16b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "coal-stopped"
+            }
+          ]
+        },
+        {
+          "text": "不用請別人，我自己去把它推開。",
+          "next": "k16c",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "coal-stopped"
+            }
+          ]
+        }
+      ]
+    },
+    "k16a": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "這件事不投票了。炭火不進屋，開著門窗也不行。這一次，我說得出為什麼。",
+      "en": "We will not vote on this. No charcoal in the house, even with the doors and windows open. This time, I can tell you why.",
+      "next": "k17"
+    },
+    "k16b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "交給我們。巴特抬前面，我抬後面，抬到雪坑那邊去，離門越遠越好。孩子都退後。",
+      "en": "Leave it to us. We will take it to the snow pit, far away from the door. Children, stand back.",
+      "next": "k17"
+    },
+    "k16c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "站住。燒紅的鐵，孩子不可以碰。你問了那一句，已經幫了大忙，剩下的是大人的事。",
+      "en": "Stop. Children must not touch hot iron. You asked the question, and that was a big help. The rest is our job.",
+      "next": "k17"
+    },
+    "k17": {
+      "type": "narration",
+      "text": "鍋裡的水剛好滾了，巴特先把鍋子提開。他和希爾薇抬起炭爐，走到雪坑旁邊，把炭全倒進去。嘶的一聲，炭一塊一塊變黑。巴特蹲在那裡，看到最後一塊也不紅了，才站起來。",
+      "en": "The water is hot now, so Bart takes the pot away first. He and Sylvie carry the fire pot to the snow pit and tip out the charcoal. Bart waits there until the last piece is black.",
+      "next": "k18"
+    },
+    "k18": {
+      "type": "narration",
+      "text": "貝琪拿起木板，把剛寫好的「炭爐進屋」劃掉，在底下寫：「還沒有投。先問為什麼。」幼龍伸長脖子看了看，問她：「那我這一票，可以留到下次嗎？」",
+      "en": "Becky takes her board. She writes, \"We did not vote. First, ask why.\" The dragon looks at it. \"Can I keep my vote for next time?\" it asks her.",
+      "next": "k19"
+    },
+    "k19": {
+      "type": "narration",
+      "text": "可是天氣沒有因為這樣就變暖。珊妮的腳還是凍得紅紅的。她的母親把她抱到腿上，用手包住那兩隻小腳，抬起頭來問：「那今天晚上，我們要怎麼過？」",
+      "en": "But it is still very cold. Sunny's feet are red. Her mother holds them in her hands and looks up. \"So how do we keep warm tonight?\" she asks.",
+      "next": "k20"
+    },
+    "k20": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "把能保暖的東西都拿出來，看看我們有什麼，再看看誰最需要。",
+      "en": "Bring out everything that can keep us warm. We will see what we have, and who needs it most.",
+      "listen": "warm",
+      "next": "k21"
+    },
+    "k21": {
+      "type": "narration",
+      "text": "莫里把驢車上的毯子和乾草全搬下來。毯子有十二條，兩個人合蓋一條，剛剛好。巴特把那鍋熱水灌進皮水囊，用厚布包了兩層，才不會燙到人。水囊只有四個。",
+      "en": "Mori brings blankets and hay from his cart. There are twelve blankets, so two people can share one. Bart puts the hot water into leather bags and covers them. There are only four bags.",
+      "next": "k22"
+    },
+    "k22": {
+      "type": "choice",
+      "prompt": "二十四個人，熱水囊只有四個。大家問你，要怎麼分才好？",
+      "options": [
+        {
+          "text": "先給年紀最小、最老，還有腳凍紅的人。",
+          "next": "k22a"
+        },
+        {
+          "text": "圍成四圈，一圈共用一個，輪流抱。",
+          "next": "k22b"
+        }
+      ]
+    },
+    "k22a": {
+      "type": "narration",
+      "text": "珊妮、尼爾和瓦阿嬤一人一個，最後一個給了白頭髮的昆恩。昆恩說他不老，抱了一下，就不肯放手了。瓦阿嬤把自己那個塞到珊妮腳邊，說她的腳底皮厚。",
+      "en": "Sunny, Neil, and Granny Wa each get a bag. The last one is for Quinn. \"I am not old,\" he says, but he does not give it back. Granny Wa puts hers next to Sunny's feet.",
+      "next": "k23"
+    },
+    "k22b": {
+      "type": "narration",
+      "text": "一圈六個人，剛好四圈。熱水囊一個傳一個，傳到柯爾，他碰一下就傳走。貝琪叫他抱久一點，他才又拿回去。傳到珊妮，大家都說不用急，叫她多抱一會兒。",
+      "en": "Six people make one ring, and there are four rings. The bags go around. The roof man gives his away too fast, so Becky gives it back to him. Everyone lets Sunny hold hers longer.",
+      "next": "k23"
+    },
+    "k23": {
+      "type": "narration",
+      "text": "床也重新排過了。孩子和老人睡中間，大人睡外圈。達克把縫裡的稻草抽掉幾把，門也留了一掌寬，讓睡著的人換得到氣。風鑽進來，好冷。這一次，沒有人喊著要塞起來。",
+      "en": "Children and old people sleep in the middle. Dirk pulls some straw out of the cracks, and the door stays open a little. The wind comes in, but nobody asks to close it.",
+      "next": "b00"
     },
     "a07": {
       "type": "narration",
@@ -361,8 +806,89 @@
     "a10": {
       "type": "narration",
       "text": "你和幼龍最先跑到門外。你照希爾薇教的，一直走到有風的地方才停下來，不回頭，也不進去拿東西。",
-      "next": "b01",
+      "next": "b00",
       "en": "You and the dragon get out first. You go to a place with wind, just as Sylvie taught you. You do not go back, and you do not take anything."
+    },
+    "b00": {
+      "type": "branch",
+      "if": {
+        "flag": "coal-stopped"
+      },
+      "then": "s01",
+      "else": "b01"
+    },
+    "s01": {
+      "type": "narration",
+      "text": "睡覺以前，葛蘭請大家到石門外報數。夜裡太冷，每一個人都要有人照看，他想先知道一共有幾個。「一！」「二！」聲音沿著岩壁傳過去，珊妮的號碼是母親替她喊的。最後是奧娜：「二十四！」",
+      "en": "Before bed, Glenn asks everyone to say their numbers outside. It will be a very cold night, and he wants to know who is here. \"One!\" \"Two!\" Ona is the last. \"Twenty-four!\"",
+      "next": "s02"
+    },
+    "s02": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "二十四個，都在。今天晚上，大人兩個一班，輪流醒著。每一班都要走過每一張床，問一問，摸一摸腳冷不冷。",
+      "en": "Twenty-four. Everyone is here. Tonight, two grown-ups will stay awake at a time. They will go to every bed and ask, \"Are you all right?\"",
+      "listen": "awake",
+      "next": "s03"
+    },
+    "s03": {
+      "type": "narration",
+      "text": "米菈把輪班的名字寫在木板上。第一班是達克和薇拉，第二班是希爾薇和巴特，第三班是葛蘭和諾姆。你也想排進去，希爾薇搖搖頭，說孩子一個也不排。",
+      "en": "Mira writes the names on the board. Dirk and Vera are first, then Sylvie and Bart, then Glenn and Norm. You want to help, but Sylvie shakes her head. No children.",
+      "next": "s04"
+    },
+    "s04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "你們負責睡覺。要是頭痛、想吐，或是腳沒有感覺了，馬上叫醒旁邊的大人。叫錯了也沒有關係。",
+      "en": "Your job is to sleep. If your head hurts, or you feel sick, or you cannot feel your feet, wake a grown-up at once.",
+      "next": "t01s"
+    },
+    "t01s": {
+      "type": "tale",
+      "title": "沒有炭火的晚上",
+      "text": "那天晚上真的好冷。\n\n二十四個人擠在通鋪中間，兩個人蓋一條毯子，毯子外面再鋪一層乾草。每動一下，整間屋子就沙沙響，好像大家一起睡在一個大鳥窩裡。壁爐是黑的。柱子上的燈還亮著，風從門縫鑽進來，火苗往旁邊歪一下，又站直了。\n\n「我的鼻子結冰了。」芬恩說，「My nose! It is gone!」\n\n「還在。」貝琪說，「我看得見，很紅。」\n\n莫里被大家推了好幾下，只好清清喉嚨，唱起趕夜路的歌：\n\n一塊里程石，驢子喝口水，\n兩塊里程石，輪子結了冰，\n三塊里程石，狗在遠處叫，\n四塊里程石——\n\n「四塊里程石怎麼樣？」尼爾問。\n\n「還沒有想好。」莫里說，「我從第一塊再來一次。」\n\n一開始只有兩、三個人跟著唱，牙齒一直打架，唱得歪歪扭扭。唱到第二遍，達克加進來了，聲音好像有人在推石磨。唱到第三遍，瓦阿嬤在毯子上打拍子，柯爾的嘴唇也動了一下，有沒有出聲，誰也不確定。唱到「狗在遠處叫」，珊妮就學狗叫，雞被她吵醒，咯咯罵了兩聲。\n\n「我不是冷得睡不著，」昆恩說，「我是被你們吵得睡不著。」\n\n說完，他自己也跟著唱了。\n\n過了好久，唱歌的聲音才慢慢變小。你聽見有人打呼，有人翻身，稻草沙沙地響。你忽然想到一件事，一下子坐了起來。\n\n「怎麼了？」希爾薇馬上問。她坐在門檻旁邊，手上的劍只擦了一半。\n\n「大家都不唱了。」你說，「怎麼知道他們是睡著了，還是不舒服？」\n\n希爾薇還沒有回答，達克和薇拉已經提著燈，從第一張床走過去了。他們走到一個人旁邊，就蹲下來，輕輕搖一搖他的肩膀，小聲問：「頭會不會痛？」\n\n「不會。」\n\n「不會，腳好冰。」\n\n「我才剛睡著！」這是貝琪。\n\n走到艾文那裡，達克還沒有開口，艾文自己先說了：「我的左腳沒有感覺。」說完，他趕快又補一句，可能只是坐麻了。\n\n達克沒有說他大驚小怪。他幫艾文脫下靴子，拿毯子把那隻腳包起來，叫他把腳趾一根一根動給他看。動到第四根，艾文笑了出來，說好癢。\n\n「有感覺了。」達克說，「下次也要說。」\n\n你躺回去，把手縮進毯子裡。小龍蜷在你的腳邊，張開嘴，像平常睡覺以前那樣，吐了一朵火星出來玩。火星又圓又亮，飄到屋頂那麼高，才熄掉。\n\n就在這時候，屋頂上咚的一聲，落下幾粒灰。\n\n「是雪塊掉下來。」有人說，翻個身又睡了。\n\n達克沒有睡。他把燈舉高，一直看著最裡面那個角落。",
+      "glossary": [
+        {
+          "word": "里程石",
+          "meaning": "立在路邊、標示遠近的石頭"
+        },
+        {
+          "word": "大驚小怪",
+          "meaning": "為了很小的事就緊張"
+        }
+      ],
+      "next": "s05"
+    },
+    "s05": {
+      "type": "line",
+      "speaker": "smith",
+      "text": "奇怪，門都留了一掌寬，最裡面那一角的灰塵怎麼動也不動？上面應該有個通風井，讓舊的空氣出去，大概是堵住了。",
+      "en": "That is strange. The door is open, but the dust at the back does not move. The air hole must be blocked.",
+      "listen": "dust",
+      "next": "s06"
+    },
+    "s06": {
+      "type": "narration",
+      "text": "你想起剛才那一聲「咚」，把它說了出來。希爾薇提燈到外面一照，新雪上有一排很大的腳印，前面都有尖尖的爪痕，從石門往東北邊的岩壁去了。原來剛才有東西從屋頂走過去！",
+      "en": "You remember that \"thud\" on the roof. Sylvie takes her lamp outside. There are big footprints in the snow. Something big walked over the roof!",
+      "next": "s07"
+    },
+    "s07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "屋裡睡了二十四個人，舊的空氣一定要有路出去。達克，把門全打開，叫大家先坐到石門這邊來，吹得到風的地方。",
+      "en": "Twenty-four people are sleeping in there, and the old air must get out. Dirk, open all the doors. Bring everyone here, into the wind.",
+      "next": "s08"
+    },
+    "s08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你和小龍可以一起去找，走到石階底下就要停住，不准靠近井口。薇拉跟我上去。",
+      "en": "You and the dragon may come and look, but stop below the steps. Do not go near the hole. Vera will come up with me.",
+      "next": "c01"
     },
     "b01": {
       "type": "narration",
@@ -540,8 +1066,8 @@
     "b15": {
       "type": "line",
       "speaker": "smith",
-      "text": "今晚燈會變矮，是我們運氣好。有的時候，燈看起來一點事也沒有，人就睡過去，再也叫不醒了。",
-      "en": "We were lucky, because the lamp got low tonight. Some nights, the lamp looks fine, and people still fall asleep.",
+      "text": "今晚燈會變矮，是我們運氣好。有的時候，燈看起來一點事也沒有，人就睡過去，再也叫不醒了。所以開著窗也不行，炭火就是不能進屋。",
+      "en": "We were lucky, because the lamp got low tonight. Some nights, the lamp looks fine, and people never wake up. An open window is not enough. Charcoal must stay outside.",
       "next": "b15b"
     },
     "b15b": {
@@ -601,34 +1127,56 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "determined",
-      "text": "炭火還在屋裡燒，一定要有人拿出來。孩子一個也不准靠近石門，剛才舉過手的人也不准。",
-      "en": "The burning charcoal is still inside. Children, stay away from the door. If you put up your hand, you stay away, too.",
+      "text": "炭火還在屋裡燒，誰也不准進去，大人也不行。門已經開了，讓風去吹，等炭自己燒完。",
+      "en": "The charcoal is still burning inside. Nobody goes in, not even the grown-ups. The doors are open. Let the wind do the work.",
       "next": "b20b"
     },
     "b20b": {
       "type": "narration",
-      "text": "石門和通鋪的門全打開，讓風灌了大半夜。只有巴特一點也不難受，所以由他進去。他腰上綁著繩子，憋住氣跑進去，鏟起炭就跑出來。達克握著繩子的另一頭，不停喊他的名字。",
+      "text": "巴特一點也不難受，就由他爬上雪堆，對著山口吹號角求救。吹到第三遍，那邊也吹了三聲：聽見了，他們會趕快把路挖通。門全開著，沒有一個人走進去。",
       "next": "b20c",
-      "en": "The doors are open, and the wind blows in for half the night. Bart feels fine, so he goes in with a rope around him. He holds his breath and brings out the charcoal."
+      "en": "Bart feels fine, so he climbs up on the snow and blows a horn for help. At last, three calls come back from the pass. They heard him! The doors are open, and nobody goes in."
     },
     "b20c": {
       "type": "line",
       "speaker": "smith",
-      "text": "山上沒有別人能幫忙，我們才只好這樣做。要是在城裡，就要在外面等救火隊來，誰也不要自己進去。",
-      "en": "We did this only because nobody else was here. In a city, you wait outside for the firefighters. Never go in yourself.",
+      "text": "從前坑裡有人憋著氣衝進去，要救一個，結果倒了兩個。所以口訣才說，到了外面，就喊大人、等人來幫忙。",
+      "en": "Once, a miner held his breath and ran back in to help a friend. Then there were two men on the ground. So we stay outside, and we call for help.",
       "next": "b20d"
     },
     "b20d": {
       "type": "line",
       "speaker": "glenn",
-      "text": "二十比四。下一次，還要大家決定嗎？",
-      "en": "Twenty to four. Next time, should we all decide again?",
+      "text": "大家舉手，贊成的人多，爐子就搬進去了。下一次，還要大家決定嗎？",
+      "en": "More people said yes, so it went in. Next time, should we all decide again?",
       "next": "b20e"
     },
     "b20e": {
       "type": "narration",
-      "text": "他是在問你，不是在罵你。你答不出來。你舉手的時候，不，你決定要不要舉手的時候，也沒有問過他一句：為什麼不可以？",
+      "text": "他是在問你，不是在罵你。你答不出來。貝琪轉過來問你的時候，你也沒有先問一句：為什麼不可以？",
       "en": "He is not angry. He really wants to know. You cannot answer. When Becky asked you to choose, you did not ask him, \"Why not?\"",
+      "next": "b20x"
+    },
+    "b20x": {
+      "type": "branch",
+      "if": {
+        "flag": "voted-out"
+      },
+      "then": "b20g",
+      "else": "b20f"
+    },
+    "b20g": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "你沒有舉手，我看見了。你跟我一樣，知道不可以，可是說不出為什麼。",
+      "en": "I saw that you did not put up your hand. You are like me. We said no, but we could not say why.",
+      "next": "b20f"
+    },
+    "b20f": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "你不用現在回答。這一題是我們大人要想的，我也有份。",
+      "en": "You do not have to answer now. We grown-ups must think about it, and I am one of them.",
       "next": "b21"
     },
     "b21": {
@@ -668,7 +1216,7 @@
     },
     "c01": {
       "type": "narration",
-      "text": "你們跟著腳印走到岩壁底下。三級石階上有一圈矮石欄，那就是通風井口。屋裡擠了一整晚的人，這裡本來應該冒出白氣，現在卻什麼也沒有。",
+      "text": "你們跟著腳印走到岩壁底下。三級石階上有一圈矮石欄，那就是通風井口。屋裡擠了二十幾個人，這裡本來應該冒出白氣，現在卻什麼也沒有。",
       "next": "c02",
       "en": "You follow the footprints to the rock wall. There are three steps and a low stone ring. This is the air hole. Warm white air should come out, but there is nothing."
     },
@@ -681,8 +1229,8 @@
     "c03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "你為什麼要坐在這個洞上面？我們在底下都快不能呼吸了！",
-      "en": "Why are you sitting on this hole? We could not breathe down there!",
+      "text": "你為什麼要坐在這個洞上面？屋子裡的氣都出不去了！",
+      "en": "Why are you sitting on this hole? The bad air cannot get out!",
       "next": "c04"
     },
     "c04": {
@@ -706,9 +1254,9 @@
     },
     "c07": {
       "type": "narration",
-      "text": "真名念完了。石像鬼愣了愣，低頭看看自己坐著的地方，趕快挪開。井裡呼的一聲，悶了一整晚的壞空氣全衝了出來。希爾薇張開披風擋住你，退到風吹不到的那一邊。",
+      "text": "真名念完了。石像鬼愣了愣，低頭看看自己坐著的地方，趕快挪開。井裡呼的一聲，悶在屋裡的空氣全衝了出來。希爾薇張開披風擋住你，退到風吹不到的那一邊。",
       "next": "c08",
-      "en": "You finish its true name. The gargoyle looks down and quickly moves away. The bad air rushes out of the hole. Sylvie covers you with her cloak and pulls you back."
+      "en": "You finish its true name. The gargoyle looks down and quickly moves away. The old air rushes out of the hole. Sylvie covers you with her cloak and pulls you back."
     },
     "c08": {
       "type": "narration",
@@ -746,7 +1294,36 @@
       "speaker": "dragon",
       "text": "可是這塊牌子立在這裡十六年，從來沒有人上來看過。",
       "en": "But the sign stood here for sixteen years, and nobody came up to look.",
-      "next": "c11"
+      "next": "c10x"
+    },
+    "c10x": {
+      "type": "branch",
+      "if": {
+        "flag": "coal-stopped"
+      },
+      "then": "c11s",
+      "else": "c11"
+    },
+    "c11s": {
+      "type": "narration",
+      "text": "石像鬼把木牌看了又看。「我是來幫忙的，結果差一點把你們悶在裡面。」牠小聲問，「有沒有人受傷？」希爾薇說沒有，今天有人先問了一句話。石像鬼聽不懂，請你從頭說給牠聽。",
+      "en": "The gargoyle looks at the sign. \"I wanted to help, and I closed your air hole,\" it says. \"Is anyone hurt?\" \"No,\" says Sylvie. \"Someone asked a question first.\" It wants to hear the whole story.",
+      "next": "o01s"
+    },
+    "o01s": {
+      "type": "order",
+      "prompt": "石像鬼想知道，為什麼今天沒有人受傷。把這一天發生的事排出先後，說給牠聽",
+      "items": [
+        "稻草一把一把塞進門縫和牆縫",
+        "巴特想把門外的炭爐搬進通鋪",
+        "你大聲問：為什麼壁爐可以，炭爐不行？",
+        "柯爾指出煙道，達克也想起了口訣",
+        "大人抬走炭爐，把炭全倒進雪坑",
+        "兩個大人提著燈，一張床一張床去問"
+      ],
+      "hint": "先想想，有人要搬炭爐以前，大家在忙什麼。",
+      "explanation": "下午塞稻草，天黑以後巴特要搬炭爐。你先問了為什麼，柯爾才說起煙道，達克才想起口訣。大人聽懂了，把炭爐抬走，夜裡再輪流看顧每一個人。知道答案的人本來就在屋裡，有人問，他們就說出來了。",
+      "next": "c12"
     },
     "c11": {
       "type": "narration",
@@ -759,7 +1336,7 @@
       "prompt": "石像鬼想知道事情為什麼會變成這樣。把這一天發生的事排出先後，說給牠聽",
       "items": [
         "稻草一把一把塞進門縫和牆縫",
-        "大家舉手，二十比四，炭爐可以進屋",
+        "大家舉手，贊成的人多，炭爐可以進屋",
         "頭頂上咚的一聲，最後一個洞也關上了",
         "莫里唱歌，跟著唱的人越來越少",
         "艾文看見燈苗短了，怕吵醒人，沒有說",
@@ -791,7 +1368,7 @@
     },
     "d01": {
       "type": "narration",
-      "text": "天快亮了。石門大大地開著，井口冒著白氣，巴特在門外重新生了火。莫里裹著兩條毯子，坐在驢車旁邊。看見你，他招招手，從車座底下拖出一個扁扁的信袋。",
+      "text": "天快亮了。石門大大地開著，井口冒著白氣，巴特在門外重新生了火。莫里裹著毯子，坐在驢車旁邊。看見你，他招招手，從車座底下拖出一個扁扁的信袋。",
       "next": "d02",
       "en": "The sun is coming up. White air comes out of the hole, and Bart makes a new fire outside. Mori sits by his cart. He takes out a flat old bag."
     },
@@ -815,7 +1392,22 @@
       "speaker": "man",
       "text": "我送信有個壞習慣，好消息先送，壞消息就壓在袋子最底下，能拖就拖。我一輩子都是這樣。",
       "en": "I give people the good news first. The bad news stays in my bag. I have been like this all my life.",
-      "next": "d04"
+      "next": "d03x"
+    },
+    "d03x": {
+      "type": "branch",
+      "if": {
+        "flag": "coal-stopped"
+      },
+      "then": "d04s",
+      "else": "d04"
+    },
+    "d04s": {
+      "type": "line",
+      "speaker": "man",
+      "text": "昨天你喊了一聲「等一下」，全部的人都停下來聽。我躺在那裡一直想，我也有一件事，早就該說了。你陪我拿去給他，好嗎？",
+      "en": "Yesterday you said, \"Wait,\" and everyone stopped to listen. I thought about it all night. I have something to say, too. Please come with me and give it to him.",
+      "next": "d05"
     },
     "d04": {
       "type": "line",
@@ -937,7 +1529,22 @@
       "speaker": "glenn",
       "text": "「寫的人簽名，數的人也簽名。」他去年就寫信告訴過我了。我看過，一次也沒有照著做。",
       "en": "\"The writer signs, and the people who count sign, too.\" He told me this last year. I read it, and I never tried it.",
-      "next": "d07b"
+      "next": "d07x"
+    },
+    "d07x": {
+      "type": "branch",
+      "if": {
+        "flag": "coal-stopped"
+      },
+      "then": "d07s",
+      "else": "d07b"
+    },
+    "d07s": {
+      "type": "line",
+      "speaker": "smith",
+      "text": "大人，昨天我們的手都舉到一半了。要是沒有那一聲「等一下」，誰也不會想到要問：為什麼不可以？",
+      "en": "My lord, our hands were in the air last night. Without that \"Wait,\" nobody would ask you, \"Why not?\"",
+      "next": "d07c"
     },
     "d07b": {
       "type": "line",
@@ -997,12 +1604,20 @@
           "meaning": "把錯的地方改過來"
         }
       ],
-      "next": "p03"
+      "next": "t02x"
+    },
+    "t02x": {
+      "type": "branch",
+      "if": {
+        "flag": "coal-stopped"
+      },
+      "then": "p03s",
+      "else": "p03"
     },
     "p03": {
       "type": "passage",
       "title": "帳本新的一頁",
-      "text": "長明曆四百二十八年十二月十二日。雪封山口第六日，晴，極冷。\n\n存糧四十八瓢。人二十四名。一人一日一瓢，可支二日。山口還要兩日才通。剛好夠，沒有多的。\n另有麥種一袋，是奧娜的，不是糧食，不算在內。\n\n昨夜的事，也記在這裡。\n炭爐能不能進屋，大家舉了手。贊成二十，反對四。我反對，只說從前就是這樣，沒有說為什麼。舉手的人，也沒有一個先問。二十四個人裡，有六個礦工背得出口訣。\n二十四人全都出來了。頭痛、想吐、腿沒有力氣的有十一人，今日不派工，身邊隨時有人看著。路一通，十一人全部下山，給藥草師看過，才算數。\n往後，炭火一律留在門外，天再冷也不破例，也不必再舉手。\n夜裡睡覺，門留一掌寬，井口早晚各派兩個大人去看。那是給睡著的人換氣用的。\n誰覺得不對，誰就喊，不必先來問我。\n\n以上的數目，由下面的人各自數過：\n達克：四十八。來回數了兩遍。（米菈代寫）\n瓦阿嬤：四十八。這一次，我知道是哪一天的。（諾姆代寫）\n奧娜：四十八粒石子。\n芬恩：Forty-eight.\n昆恩：四十八。這一次，我把手伸進去了。\n莫里：（四十八條短線。第四十九條畫了一半，又劃掉。）\n艾文：四十七，和凍住的一塊。敲碎，剛好一瓢。\n（一個很小的手印。旁邊有她母親的字：「珊妮。她說，後面還有好多。」）\n……\n（連最後一行在內，一共二十四個名字、記號和手印。）\n\n最後一個：\n四十八。數的時候，我沒有先看別人的數目。\n葛蘭",
+      "text": "長明曆四百二十八年十二月十二日。雪封山口第六日，晴，極冷。\n\n存糧四十八瓢。人二十四名。一人一日一瓢，可支二日。山口還要兩日才通。剛好夠，沒有多的。\n另有麥種一袋，是奧娜的，不是糧食，不算在內。\n\n昨夜的事，也記在這裡。\n炭爐能不能進屋，大家舉了手，贊成的人多。我反對，只說從前就是這樣，沒有說為什麼。舉手的人，也沒有一個先問。二十四個人裡，有六個礦工背得出口訣。\n二十四人全都出來了，沒有人再進去。炭在屋裡自己燒完，等到冷透，風也吹了一整夜，才由巴特和薇拉把爐子抬出去。\n頭痛、想吐、腿沒有力氣的有十一人，今日不派工，身邊隨時有人看著。路一通，十一人全部下山，給藥草師看過，才算數。\n往後，炭火一律留在門外，天再冷也不破例，開著門窗也不行，不必再舉手。\n夜裡睡覺，門留一掌寬，井口早晚各派兩個大人去看。那是給睡著的人換氣用的。\n誰覺得不對，誰就喊，不必先來問我。\n\n以上的數目，由下面的人各自數過：\n達克：四十八。來回數了兩遍。（米菈代寫）\n瓦阿嬤：四十八。這一次，我知道是哪一天的。（諾姆代寫）\n奧娜：四十八粒石子。\n芬恩：Forty-eight.\n昆恩：四十八。這一次，我把手伸進去了。\n莫里：（四十八條短線。第四十九條畫了一半，又劃掉。）\n艾文：四十七，和凍住的一塊。敲碎，剛好一瓢。\n（一個很小的手印。旁邊有她母親的字：「珊妮。她說，後面還有好多。」）\n……\n（連最後一行在內，一共二十四個名字、記號和手印。）\n\n最後一個：\n四十八。數的時候，我沒有先看別人的數目。\n葛蘭",
       "glossary": [
         {
           "word": "可支",
@@ -1082,6 +1697,85 @@
       ],
       "next": "e05"
     },
+    "p03s": {
+      "type": "passage",
+      "title": "帳本新的一頁",
+      "text": "長明曆四百二十八年十二月十二日。雪封山口第六日，晴，極冷。\n\n存糧四十八瓢。人二十四名。一人一日一瓢，可支二日。山口還要兩日才通。剛好夠，沒有多的。\n另有麥種一袋，是奧娜的，不是糧食，不算在內。\n\n昨夜的事，也記在這裡。\n巴特想把炭爐搬進通鋪，我說不行，只說從前就是這樣，沒有說為什麼。大家正要舉手，學徒先問了一句。柯爾說起煙道，達克才想起口訣。二十四個人裡，有六個礦工背得出來，沒有人問，就沒有人說。\n後來沒有投票。巴特和希爾薇把炭爐抬走，炭倒進雪坑。\n夜裡兩人一班，每一張床都問過。頭痛的，沒有。腳凍麻的一人，已經暖回來了。井口堵住過，天亮以前通了。\n往後，炭火一律留在門外，天再冷也不破例，開著門窗也不行，不必再舉手。\n夜裡睡覺，門留一掌寬，井口早晚各派兩個大人去看。那是給睡著的人換氣用的。\n誰覺得不對，誰就喊，不必先來問我。\n\n以上的數目，由下面的人各自數過：\n達克：四十八。來回數了兩遍。（米菈代寫）\n瓦阿嬤：四十八。這一次，我知道是哪一天的。（諾姆代寫）\n奧娜：四十八粒石子。\n芬恩：Forty-eight.\n昆恩：四十八。這一次，我把手伸進去了。\n莫里：（四十八條短線。第四十九條畫了一半，又劃掉。）\n艾文：四十七，和凍住的一塊。敲碎，剛好一瓢。\n（一個很小的手印。旁邊有她母親的字：「珊妮。她說，後面還有好多。」）\n……\n（連最後一行在內，一共二十四個名字、記號和手印。）\n\n最後一個：\n四十八。數的時候，我沒有先看別人的數目。\n葛蘭",
+      "glossary": [
+        {
+          "word": "可支",
+          "meaning": "夠用、能維持"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m5-count-together-p03s-1",
+          "level": "retrieve",
+          "prompt": "照新的規矩，以後有人覺得屋裡不對勁，應該怎麼做？",
+          "choices": [
+            "先去看一看井口，再回來報告",
+            "馬上喊出來，不必先問葛蘭",
+            "等到早晚派人去看的時候再說",
+            "先數清楚屋裡有幾個人頭痛"
+          ],
+          "answer": 1,
+          "explanation": "帳本寫著：「誰覺得不對，誰就喊，不必先來問我。」看井口是早晚各派兩個大人去做的事，不必等到那時候，也不必自己先去查。"
+        },
+        {
+          "id": "m5-count-together-p03s-2",
+          "level": "infer",
+          "prompt": "葛蘭寫「沒有人問，就沒有人說」。他記下這一句，最可能是想提醒什麼？",
+          "choices": [
+            "礦工太久沒有下坑，口訣快要忘光了",
+            "下次投票，要請礦工第一個先舉手",
+            "柯爾比達克聰明，以後都要聽他的",
+            "知道答案的人可能就在旁邊，要先問一聲"
+          ],
+          "answer": 3,
+          "explanation": "前一句寫：「二十四個人裡，有六個礦工背得出來。」他們本來就在屋裡，等到有人問了，柯爾和達克才說出來。"
+        },
+        {
+          "id": "m5-count-together-p03s-3",
+          "level": "interpret",
+          "prompt": "艾文那一行，葛蘭為什麼不直接改成「四十八」？",
+          "choices": [
+            "他想讓大家記得艾文數錯了",
+            "艾文一直不肯改，他只好照著留下來",
+            "凍住的麥子不能吃，不可以算進去",
+            "他想留下每個人真正看見的樣子"
+          ],
+          "answer": 3,
+          "explanation": "那一塊「敲碎，剛好一瓢」，加起來還是四十八，也能吃。葛蘭照著「四十七，和凍住的一塊」記下來，莫里畫的短線、孩子的手印也都保留原樣，可見他要留的是各人數到、看到的東西。"
+        },
+        {
+          "id": "m5-count-together-p03s-4",
+          "level": "interpret",
+          "prompt": "葛蘭在最後寫：「數的時候，我沒有先看別人的數目。」他想說明什麼？",
+          "choices": [
+            "他的四十八是自己數的，不是跟著寫的",
+            "他數得比別人快，沒有空看別人的數目",
+            "他不相信別人數的，所以自己再數一次",
+            "他很後悔，沒有先看一看別人怎麼數"
+          ],
+          "answer": 0,
+          "explanation": "這一頁的數目是「由下面的人各自數過」。他是最後一個簽的，前面已經滿滿一頁，照著寫一個四十八很容易。他特別註明沒有先看，表示自己也是親手數的。"
+        },
+        {
+          "id": "m5-count-together-p03s-5",
+          "level": "evaluate",
+          "prompt": "有人說：「大家數出來都一樣，寫一次就好，不用浪費紙。」根據這一頁，哪個理由最能反駁他？",
+          "choices": [
+            "多寫幾次，墨水才不會褪掉看不清楚",
+            "各人寫各人的，才看得見凍住的那一塊",
+            "奧娜用石子數，比用木瓢舀還要準確",
+            "只寫一次的話，孩子就沒有地方按手印"
+          ],
+          "answer": 1,
+          "explanation": "如果只寫一個「四十八」，就沒有人知道袋底有一塊結凍的麥子。是艾文寫下「四十七，和凍住的一塊」，才把別人沒有遇到的情況留了下來。墨水清不清楚、孩子能不能按手印，都和數目可不可靠沒有關係。"
+        }
+      ],
+      "next": "e05"
+    },
     "e05": {
       "type": "narration",
       "text": "二十四個人都寫上去了，你的名字也在。葛蘭那一行底下，剛好還空著一指寬。葛蘭把筆遞過來。「這是最後一行，」他說，「要寫什麼，請你替大家決定。」",
@@ -1130,18 +1824,32 @@
       "type": "narration",
       "text": "天快黑了。今天的二十四瓢吃完，袋子裡還剩二十四瓢。葛蘭抱著寫數目的木板走出石門，走到路標旁邊，拿起鐵鎚，把第一根釘子敲彎了。",
       "en": "It is almost dark. Everyone has eaten, and there are twenty-four scoops left. Glenn carries the board out to the road sign. He hits the first nail, and it bends.",
-      "next": "t03"
+      "next": "f01x"
+    },
+    "f01x": {
+      "type": "branch",
+      "if": {
+        "flag": "coal-stopped"
+      },
+      "then": "t03s",
+      "else": "t03"
     },
     "t03": {
       "type": "tale",
       "title": "木板掛到石門口",
-      "text": "葛蘭換了一根釘子。第二根也彎了。\n\n「大人，」柯爾說，「釘子不是這樣打的。」\n\n這是柯爾今天說的第三句話。他把鐵鎚接過去，四下就釘好了。葛蘭站在旁邊看，把那兩根彎掉的釘子撿起來，放進口袋裡。\n\n木板本來掛在通鋪裡面，要進屋的人才看得到。現在它掛在石門外的路標旁邊，從山口上來的人，遠遠就看得見。上面寫著：\n\n十二月十二日。\n早上四十八瓢，今天吃了二十四瓢，剩二十四瓢。\n人二十四名。\n\n「以後也掛在這裡？」尼爾問。\n\n「以後也掛在這裡。」葛蘭說，「一天換一個人管。管的人數一遍，再找一個人對一遍，兩個人都簽名。」\n\n「今天誰管？」\n\n葛蘭把木炭遞給他。尼爾看看木炭，又看看他爸爸。他今年九歲，平常叫他洗碗，他都會說等一下。這一次他沒有說等一下。他在最底下寫了自己的名字，寫得太大，沒有地方給對的人簽。貝琪只好簽在旁邊的木框上。\n\n達克也走過來了。木板背面還留著昨天晚上那行字，是貝琪寫的：「炭爐進屋。贊成二十，反對四。」有人說擦掉吧，看了難過。達克說不要擦。他請米菈在下面添一行，他說，她寫：\n\n投票以前，先問懂的人。\n\n「那要是大家都不懂呢？」米菈寫完，抬起頭問。\n\n達克想了半天，抓抓頭。「那就先不要投。」\n\n通鋪的門開了一整天，風把最裡面那個角落的灰都吹乾淨了。巴特在石頭壁爐裡燒了一把柴，看著煙一路往上，從井口出去了，才叫大家進來。睡覺以前，他把火熄掉，自己用手摸過灰，又叫昆恩來摸一次。門留了一掌寬。\n\n「好冷喔。」珊妮說。\n\n「冷才好。」瓦阿嬤把她抱緊一點，「冷，就是有風。」\n\n薇拉和諾姆提著燈，去看井口。隔著石壁，你聽見他們的腳步聲停下來，接著是石像鬼的聲音，客客氣氣的：「請進。慢走。請進。」\n\n你躺下來，把手放在額頭上。頭已經不痛了。你還是跟希爾薇說了一聲，她說好，明天早上再問你一次。\n\n小龍在你腳邊翻來翻去。牠張開嘴，試了一次，又試了一次。第三次，一朵火星蹦了出來，又圓又亮，飄到屋頂那麼高，才熄掉。\n\n「回來了。」牠說。",
+      "text": "葛蘭換了一根釘子。第二根也彎了。\n\n「大人，」柯爾說，「釘子不是這樣打的。」\n\n這是柯爾今天說的第三句話。他把鐵鎚接過去，四下就釘好了。葛蘭站在旁邊看，把那兩根彎掉的釘子撿起來，放進口袋裡。\n\n木板本來掛在通鋪裡面，要進屋的人才看得到。現在它掛在石門外的路標旁邊，從山口上來的人，遠遠就看得見。上面寫著：\n\n十二月十二日。\n早上四十八瓢，今天吃了二十四瓢，剩二十四瓢。\n人二十四名。\n\n「以後也掛在這裡？」尼爾問。\n\n「以後也掛在這裡。」葛蘭說，「一天換一個人管。管的人數一遍，再找一個人對一遍，兩個人都簽名。」\n\n「今天誰管？」\n\n葛蘭把木炭遞給他。尼爾看看木炭，又看看他爸爸。他今年九歲，平常叫他洗碗，他都會說等一下。這一次他沒有說等一下。他在最底下寫了自己的名字，寫得太大，沒有地方給對的人簽。貝琪只好簽在旁邊的木框上。\n\n達克也走過來了。木板背面還留著昨天晚上貝琪寫的那行字：「炭爐進屋。」底下記著贊成的有幾個，反對的有幾個。有人說擦掉吧，看了難過。達克說不要擦。他請米菈在下面添一行，他說，她寫：\n\n投票以前，先問懂的人。\n\n「那要是大家都不懂呢？」米菈寫完，抬起頭問。\n\n達克想了半天，抓抓頭。「那就先不要投。」\n\n晚上睡覺的規矩，大家也請米菈寫成一張，釘在通鋪的壁爐旁邊。第一條是：炭火不進屋，開著門窗也不行。珊妮還不認得字，米菈就在旁邊畫了一座炭爐，打了一個大叉叉。\n\n通鋪的門開了一整天，風把最裡面那個角落的灰都吹乾淨了。巴特在石頭壁爐裡燒了一把柴，看著煙一路往上，從井口出去了，才叫大家進來。睡覺以前，他把火熄掉，自己用手摸過灰，又叫昆恩來摸一次。門留了一掌寬。\n\n「好冷喔。」珊妮說。\n\n「冷才好。」瓦阿嬤把她抱緊一點，「冷，就是有風。」\n\n薇拉和諾姆提著燈，去看井口。隔著石壁，你聽見他們的腳步聲停下來，接著是石像鬼的聲音，客客氣氣的：「請進。慢走。請進。」\n\n你躺下來，把手放在額頭上。頭已經不痛了。你還是跟希爾薇說了一聲，她說好，明天早上再問你一次。\n\n小龍在你腳邊翻來翻去。牠張開嘴，試了一次，又試了一次。第三次，一朵火星蹦了出來，又圓又亮，飄到屋頂那麼高，才熄掉。\n\n「回來了。」牠說。",
       "glossary": [
         {
           "word": "木框",
           "meaning": "圍在木板四邊的木條"
         }
       ],
+      "next": "f02"
+    },
+    "t03s": {
+      "type": "tale",
+      "title": "壁爐旁邊的守則",
+      "text": "葛蘭換了一根釘子。第二根也彎了。\n\n「大人，」柯爾說，「釘子不是這樣打的。」\n\n這是柯爾今天說的第三句話。他把鐵鎚接過去，四下就釘好了。葛蘭站在旁邊看，把那兩根彎掉的釘子撿起來，放進口袋裡。\n\n木板本來掛在通鋪裡面，要進屋的人才看得到。現在它掛在石門外的路標旁邊，從山口上來的人，遠遠就看得見。上面寫著：\n\n十二月十二日。\n早上四十八瓢，今天吃了二十四瓢，剩二十四瓢。\n人二十四名。\n\n「以後也掛在這裡？」尼爾問。\n\n「以後也掛在這裡。」葛蘭說，「一天換一個人管。管的人數一遍，再找一個人對一遍，兩個人都簽名。」\n\n「今天誰管？」\n\n葛蘭把木炭遞給他。尼爾看看木炭，又看看他爸爸。他今年九歲，平常叫他洗碗，他都會說等一下。這一次他沒有說等一下。他在最底下寫了自己的名字，寫得太大，沒有地方給對的人簽。貝琪只好簽在旁邊的木框上。\n\n達克也走過來了。木板背面還留著昨天晚上貝琪寫的字：「還沒有投。先問為什麼。」有人說擦掉吧，背面亂亂的，不好看。達克說不要擦。他請米菈在下面添一行，他說，她寫：\n\n投票以前，先問懂的人。\n\n「那要是大家都不懂呢？」米菈寫完，抬起頭問。\n\n達克想了半天，抓抓頭。「那就先不要投。」\n\n「睡覺的規矩也寫一張吧。」諾姆的妻子說，「不然雪一融，大家就忘光了。」\n\n大家你一句，我一句，米菈寫到手都痠了。寫好以後，貝琪拿去釘在通鋪的壁爐旁邊，釘得很低，孩子也看得到：\n\n一、炭火不進屋，開著門窗也不行。\n二、壁爐睡前熄火，兩個大人都要看過。\n三、門留一掌寬，井口早晚有人去看。\n四、頭痛、想吐、睏得奇怪，馬上喊人，一起到外面去。\n\n「珊妮又不認得字。」尼爾說。\n\n米菈想了想，在第一條旁邊畫了一座炭爐，再打一個大叉叉。珊妮歪著頭看，伸手指著門口。\n\n「爐子，出去。」她說。\n\n「你看，她認得了。」瓦阿嬤說。\n\n通鋪的門開了一整天。傍晚，巴特在石頭壁爐裡燒了一把柴，看著煙一路往上，從井口出去了，才叫大家進來。睡覺以前，他把火熄掉，看過一遍，又叫昆恩再來看一遍。\n\n「好冷喔。」珊妮說。\n\n「冷才好。」瓦阿嬤把她抱緊一點，「冷，就是有風。」\n\n薇拉和諾姆提著燈，去看井口。隔著石壁，你聽見他們的腳步聲停下來，接著是石像鬼的聲音，客客氣氣的：「請進。慢走。請進。」\n\n小龍在你腳邊翻來翻去，還沒有睡。\n\n「你昨天問的那一句，」牠說，「我比你早問了一天。」\n\n「我知道。」你說，「下次我會聽你說。」\n\n「下次我會喊大聲一點。」牠說。",
       "next": "f02"
     },
     "f02": {
@@ -1156,24 +1864,52 @@
       "type": "narration",
       "text": "帳本也掛出來了，就在木板旁邊，翻在新的那一頁。「寇爾：」後面還空著，葛蘭綁了一截木炭在那裡。你想，他每年第一場雪的晚上都會回來，總有一天會看到。",
       "en": "The new page hangs there, too. After Cole's name, the line is empty. Glenn left a piece of charcoal beside it. One day, Cole will come back and see it.",
+      "next": "f05a"
+    },
+    "f05a": {
+      "type": "narration",
+      "text": "【故事外面的話】木炭沒有煙，燒的時候卻會放出一氧化碳，這種毒氣看不見，也聞不到。炭火和烤肉爐絕對不可以拿進屋裡，門窗全開也不行。還有餘溫的炭，也不要拿進來。",
+      "en": "This is for you at home. Burning charcoal makes a bad gas. You cannot see it or smell it. Never bring charcoal inside, even with the windows open.",
       "next": "f05"
     },
     "f05": {
       "type": "narration",
-      "text": "【故事外面的話】要是你或家人頭痛、想吐、沒有力氣、睏得奇怪：大聲叫醒家人，馬上到屋子外面，找大人，打 119。出去以後，不要自己回屋裡拿東西、找人。炭火和烤肉爐絕對不可以拿進屋，開著窗也不行。",
-      "en": "This is for you at home. Does your head hurt? Do you feel sick or strangely sleepy? Wake your family and go outside. Find a grown-up and call one one nine. Do not go back in. Never burn charcoal inside the house.",
-      "next": "end1"
+      "text": "【故事外面的話】要是你或家人頭痛、想吐、沒有力氣、睏得奇怪：大聲叫醒家人，馬上到屋子外面，找大人，打 119。出去以後，不要自己回屋裡拿東西、找人，等消防員來。",
+      "en": "Does your head hurt? Do you feel sick or strangely sleepy? Wake your family and go outside. Find a grown-up and call one one nine. Do not go back in. Wait for the firefighters.",
+      "next": "f05x"
+    },
+    "f05x": {
+      "type": "branch",
+      "if": {
+        "flag": "coal-stopped"
+      },
+      "then": "end1s",
+      "else": "end1"
     },
     "f06": {
       "type": "narration",
-      "text": "【故事外面的話】要是你或家人頭痛、想吐、沒有力氣、睏得奇怪：大聲叫醒家人，馬上到屋子外面，找大人，打 119。出去以後，不要自己回屋裡拿東西、找人。炭火和烤肉爐絕對不可以拿進屋，開著窗也不行。",
-      "en": "This is for you at home. Does your head hurt? Do you feel sick or strangely sleepy? Wake your family and go outside. Find a grown-up and call one one nine. Do not go back in. Never burn charcoal inside the house.",
-      "next": "end2"
+      "text": "【故事外面的話】要是你或家人頭痛、想吐、沒有力氣、睏得奇怪：大聲叫醒家人，馬上到屋子外面，找大人，打 119。出去以後，不要自己回屋裡拿東西、找人，等消防員來。",
+      "en": "Does your head hurt? Do you feel sick or strangely sleepy? Wake your family and go outside. Find a grown-up and call one one nine. Do not go back in. Wait for the firefighters.",
+      "next": "f06x"
+    },
+    "f06x": {
+      "type": "branch",
+      "if": {
+        "flag": "coal-stopped"
+      },
+      "then": "end2s",
+      "else": "end2"
     },
     "f04": {
       "type": "narration",
       "text": "莫里也走過來，把信袋打開給葛蘭看。那張抄好的帳放在最上面，紙角露在袋口外面。「路一通，我第一個就送這封。」他說。",
       "en": "Mori opens his bag and shows Glenn. The copy of the new page is on top of everything. \"When the road opens, this one goes first,\" he says.",
+      "next": "f06a"
+    },
+    "f06a": {
+      "type": "narration",
+      "text": "【故事外面的話】木炭沒有煙，燒的時候卻會放出一氧化碳，這種毒氣看不見，也聞不到。炭火和烤肉爐絕對不可以拿進屋裡，門窗全開也不行。還有餘溫的炭，也不要拿進來。",
+      "en": "This is for you at home. Burning charcoal makes a bad gas. You cannot see it or smell it. Never bring charcoal inside, even with the windows open.",
       "next": "f06"
     },
     "end1": {
@@ -1197,6 +1933,38 @@
       "endingId": "open-letter",
       "title": "新帳抄了一份送去石磨鎮",
       "entry": "葛蘭請每個人都來數麥子，還說不要信他。大家數出來都是四十八瓢，只有艾文大聲說，他數到四十七。葛蘭請大家圍過來一起看。艾文把袋子倒過來抖，掉出一塊凍住的麥子，敲碎了，剛好一瓢。葛蘭請他照看見的寫。抄好的那份沒有封口，莫里放在信袋最上面。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    },
+    "end1s": {
+      "type": "ending",
+      "endingId": "a-line-for-kober-safe",
+      "title": "炭爐沒有進屋，帳本替寇爾留一行",
+      "entry": "巴特想把炭爐搬進通鋪，大家正要舉手，我問了一句：為什麼壁爐可以，炭爐不行？柯爾說壁爐有煙道，達克想起口訣，大人就把炭爐抬走了。那一夜冷得發抖，兩個人蓋一條毯子，可是沒有人頭痛。後來記新帳，最後一行寫著「寇爾：」，後面留給他。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    },
+    "end2s": {
+      "type": "ending",
+      "endingId": "open-letter-safe",
+      "title": "炭爐沒有進屋，新帳送去石磨鎮",
+      "entry": "我問為什麼炭爐不能進屋，原來懂的人就在旁邊，只是沒有人問。第二天，葛蘭也請每個人來數麥子，還說不要信他。大家都數到四十八瓢，只有艾文大聲說四十七。大家圍過去看，袋底凍住了一塊，敲碎剛好一瓢。抄好的新帳沒有封口，要送去石磨鎮。",
       "rewards": [
         {
           "kind": "coins",

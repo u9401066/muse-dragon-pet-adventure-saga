@@ -1029,11 +1029,26 @@
       "text": "要是那一天，有人回妳別的話呢？",
       "en": "What if someone gave you a different answer?",
       "listen": "different",
-      "next": "q04"
+      "next": "q03x"
+    },
+    "q03x": {
+      "type": "branch",
+      "if": {
+        "flag": "coal-stopped"
+      },
+      "then": "q04s",
+      "else": "q04"
     },
     "q04": {
       "type": "narration",
       "text": "芙莉拿著針，想了很久，線一直沒有穿過去。「只要有人說一句，『我再去看一眼』，」她說，「我就會再說一次。說三次也可以。」你想起在穀窖的時候，自己頭痛了一整個晚上，也沒有告訴任何人。",
+      "en": "\"Then I would say it again,\" says Flory. \"Three times, if they listen.\"",
+      "listen": "listen",
+      "next": "o01"
+    },
+    "q04s": {
+      "type": "narration",
+      "text": "芙莉拿著針，想了很久，線一直沒有穿過去。「只要有人說一句，『我再去看一眼』，」她說，「我就會再說一次。說三次也可以。」你想起在穀窖喊「等一下」的那天晚上，貝琪馬上就把木炭放下來了。",
       "en": "\"Then I would say it again,\" says Flory. \"Three times, if they listen.\"",
       "listen": "listen",
       "next": "o01"
