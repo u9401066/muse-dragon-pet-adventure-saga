@@ -181,3 +181,23 @@
 | 世界衛生組織、聯合國體系介紹 | https://www.who.int/about 、https://www.un.org/about-us/un-system | 國際組織的總部 |
 | 無國界醫生 | https://msf.hk/en/about-us/who-we-are/history-milestones | 成立的年份 |
 | 行政院「國情簡介：土地」 | https://www.ey.gov.tw/state/4447F4A951A1EC45/52515c49-bcc0-45f5-bd5f-78c22c9d3f45 | 山脈與主峰 |
+
+## 十一、四、六年級與國一動手題和知識卡的查證來源（2026-12-26）
+
+動手題的步驟、年代、配對（`src/engine/hands-tables467.ts`）和第二批知識卡都是自寫，下列來源只用來核對事實，沒有轉載文字。
+
+### 動手題
+
+| 名稱 | 連結 | 核對什麼 |
+|---|---|---|
+| 中華民國政府入口網「History」年表 | https://www.taiwan.gov.tw/content_3.php | 1624、1626、1642、1662、1885、1895、1912、1945、1947、1949、1971、1979、1987、1996、2000、2002 年的大事 |
+| 國立臺灣圖書館館訊〈從瑯嶠禁地到設縣治理〉 | https://www.ntl.edu.tw/public/Attachment/551910444895.pdf | 牡丹社事件（1874） |
+| 國立臺灣歷史博物館「臺南文史研究資料庫」 | https://tainanstudy.nmth.gov.tw/ | 朱一貴事件（1721）、林爽文事件（1786）、西來庵事件（1915） |
+| 國立臺灣圖書館〈霧社事件九十周年〉、〈日治時期的讀報社〉 | https://wwwacc.ntl.edu.tw/public/Attachment/0112013474327.pdf 、https://www.ntl.edu.tw/public/Attachment/512910162679.pdf | 霧社事件（1930）、臺灣文化協會（1921） |
+| 國立臺灣歷史博物館線上博物館「臺灣史上首次選舉」 | https://the.nmth.gov.tw/nmth/zh-tw/Item/Detail/dfcfc427-f9af-4477-bae2-60a78c8602dd | 1935 年第一次地方選舉 |
+| 國家文化記憶庫「臺灣縱貫鐵路興築歷程」 | https://tcmb.culture.tw/zh-tw/detail?id=236232&indexCode=Culture_Event | 縱貫鐵路 1908 年全線通車 |
+| 國家文化記憶庫「舊台北鐵路局」 | https://tcmb.culture.tw/zh-tw/detail?indexCode=online_metadata&id=146676 | 清朝的鐵路 1893 年到新竹 |
+| 交通部高速公路局歷史專區 | https://www.freeway.gov.tw/Publish.aspx?cnid=3005 | 第一條高速公路 1978 年全線通車 |
+| 全國法規資料庫《消費者保護法》第 43、44 條 | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=J0170001 | 先向店家申訴，再找消保官，最後申請調解 |
+| 全國法規資料庫《兒童權利公約》 | https://law.moj.gov.tw/LawClass/LawAll.aspx?pcode=Y0000062 | 兒童的權利 |
+| 經濟部地質調查及礦業管理中心「地方特色地質網：離島」 | https://twgeoref.gsmma.gov.tw/GeoWeb/cp.do?kt=2748 | 各離島的位置與成因 |

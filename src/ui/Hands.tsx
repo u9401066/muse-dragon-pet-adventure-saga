@@ -26,10 +26,10 @@ export function Hands({ h, voiced, ...rest }: { h: Hand; /** 設定裡開著配�
 /** 自己畫的數字鍵盤，手機不會跳出鍵盤；電腦可以直接打字 */
 function Keypad({ h, done, onChange }: Props<'number'>) {
   const names = h.form === 'plain' ? ['答案'] : h.form === 'fraction' ? ['分子', '分母'] : ['整數', '分子', '分母'];
-  const [cells, setCells] = useState<string[]>(names.map(() => '')), [at, setAt] = useState(h.form === 'mixed' ? 1 : 0);
+  const [cells, setCells] = useState<string[]>(names.map(() => '')), [at, setAt] = useState(h.form === 'mixed' ? 1 : 0), [minus, setMinus] = useState(false);
   const [top, bottom] = cells.slice(-2) as [string, string], whole = h.form === 'mixed' ? cells[0]! : '';
   const text = h.form === 'plain' ? cells[0]! : top && bottom ? `${whole ? `${whole} ` : ''}${top}/${bottom}` : whole && !top && !bottom ? whole : '';
-  useDraft(/^0+$|\.$|\/0+$/.test(text) && text !== '0' || !text ? null : text, onChange);
+  useDraft(/^0+$|\.$|\/0+$/.test(text) && text !== '0' || !text ? null : minus ? `-${text}` : text, onChange);
   const press = (key: string) => {
     if (done) return;
     setCells((all) => all.map((c, i) => {
@@ -39,16 +39,19 @@ function Keypad({ h, done, onChange }: Props<'number'>) {
       return c.length >= (h.form === 'plain' ? 8 : 4) ? c : c === '0' ? key : c + key;
     }));
   };
-  const last = useRef(press); last.current = press;
+  const sign = () => { if (!done) setMinus((x) => !x); };
+  const last = useRef(press), flip = useRef(sign); last.current = press; flip.current = sign;
   useEffect(() => {
-    const down = (e: KeyboardEvent) => { const key = e.key === 'Backspace' ? '擦掉' : /^[0-9.]$/.test(e.key) ? e.key : ''; if (!key) { if (e.key === '/' && names.length > 1) setAt(names.length - 1); return; } e.preventDefault(); last.current(key); };
+    const down = (e: KeyboardEvent) => { if (e.key === '-' && h.signed) { e.preventDefault(); flip.current(); return; } const key = e.key === 'Backspace' ? '擦掉' : /^[0-9.]$/.test(e.key) ? e.key : ''; if (!key) { if (e.key === '/' && names.length > 1) setAt(names.length - 1); return; } e.preventDefault(); last.current(key); };
     window.addEventListener('keydown', down); return () => window.removeEventListener('keydown', down);
   }, []);
   const cell = (i: number) => <button key={i} type="button" className="hand-cell" aria-pressed={!done && names.length > 1 && i === at} aria-label={`${names[i]}：${cells[i] || '還沒填'}`} disabled={done} onClick={() => setAt(i)}>{cells[i] || '　'}</button>;
   return (
     <>
       <div className="hand-number" role="group" aria-label="你的答案">
+        {h.signed && <button type="button" className="hand-cell sign" aria-pressed={minus} aria-label={minus ? '負號：有' : '負號：沒有'} disabled={done} onClick={sign}>{minus ? '−' : '　'}</button>}
         {h.form === 'mixed' && cell(0)}{h.form === 'plain' ? cell(0) : <span className="hand-frac">{cell(names.length - 2)}<i />{cell(names.length - 1)}</span>}{h.unit && <b>{h.unit}</b>}</div>
+      {!done && h.signed && <p className="soft">答案是負的，就點最左邊那一格寫上負號，再點一次會拿掉。</p>}
       {!done && h.form !== 'plain' && <p className="soft">點格子換著填。{h.form === 'mixed' ? '答案比 1 大的時候，前面可以寫整數，也可以空著。' : ''}</p>}
       {!done && <div className="hand-keys">{['1', '2', '3', '4', '5', '6', '7', '8', '9', h.form === 'plain' ? '.' : '', '0', '擦掉'].map((k, i) => (k ? <button key={k} type="button" className={k === '擦掉' ? 'undo' : ''} aria-label={k === '.' ? '小數點' : k} onClick={() => press(k)}>{k}</button> : <span key={i} />))}</div>}
     </>

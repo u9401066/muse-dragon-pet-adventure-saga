@@ -133,7 +133,7 @@ export const handRound = (subject: Subject, grade: number, unit: string | null, 
   const turns = Array.from({ length: size }, (_, i) => kinds.flatMap((k) => k[i] ?? [])).flat().slice(0, size - again.length);
   return mix([...again, ...turns], Math.random);
 };
-/** 有動手題的單元；四、六年級和國一是空的 */
+/** 有動手題的單元 */
 export const handUnits = (subject: Subject, grade: number): string[] => { const r = rng('units'); return [...new Set(handBatch(subject, grade, 60, () => r.n(0, 999) / 1000).map((h) => h.unitId))]; };
 
 /** 讀過的路邊故事，換一個樣子在戰鬥裡回來：和這個對手同科同年級的線索題；英語對手問的是聽過的海語 */

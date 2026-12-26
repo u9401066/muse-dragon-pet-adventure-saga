@@ -8,9 +8,9 @@ import foeJson from '../src/content/foes.json';
 const SUBJECTS = ['chinese', 'math', 'english', 'science', 'social'] as const;
 describe('戰鬥裡的動手題', () => {
   test('五科三種難度都出得了短題，題號找得回來，答案算對', () => {
-    for (const subject of SUBJECTS) for (const want of [1, 2, 3] as const) for (let i = 1; i <= 40; i++) {
-      const h = handFor(subject, 5, want, steady(i / 41));
-      expect(h, `${subject} ${want}`).toBeDefined();
+    for (const grade of [5, 6, 7]) for (const subject of SUBJECTS) for (const want of [1, 2, 3] as const) for (let i = 1; i <= 40; i++) {
+      const h = handFor(subject, grade, want, steady(i / 41));
+      expect(h, `${subject} ${grade} ${want}`).toBeDefined();
       expect(brief(h!)).toBe(true);
       expect(handById(h!.id)?.subject).toBe(subject);
       expect(judge(h!, h!.accept[0]!)).toBe(true);
@@ -18,7 +18,7 @@ describe('戰鬥裡的動手題', () => {
   });
   test('四年級以下不出；出的回合不跟消失的知識撞在一起', () => {
     for (let i = 1; i < 50; i++) for (const lost of [0, 1, 2]) {
-      expect(handTurn(3, lost, steady(i / 50))).toBe(-1);
+      for (const g of [3, 4]) expect(handTurn(g, lost, steady(i / 50))).toBe(-1);
       const t = handTurn(5, lost, steady(i / 50));
       expect(t).toBeGreaterThan(0); expect(t).not.toBe(lost);
     }
