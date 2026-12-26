@@ -1,0 +1,22 @@
+diff --git a/src/content/roads/s3-ten-empty-shells.json b/src/content/roads/s3-ten-empty-shells.json
+index 540887f6..540c8bc5 100644
+--- a/src/content/roads/s3-ten-empty-shells.json
++++ b/src/content/roads/s3-ten-empty-shells.json
+@@ -10,7 +10,7 @@
+     "國 Be-II-2"
+   ],
+   "status": "published",
+-  "note": "葛倫花錢買了十串小蚵，打開籃子一看，全部都是空殼。",
++  "note": "葛倫買了十串小蚵。掀開籃子，他連一隻小蚵都沒看見，氣得跑去找奧菲婆婆。",
+   "cast": {
+     "st-oyster-racks": "奧菲婆婆",
+     "glen": "葛倫"
+@@ -36,7 +36,7 @@
+     },
+     "a04": {
+       "type": "narration",
+-      "text": "他掀開籃子上的溼布。裡面是一串一串的舊蚵殼，灰灰的，有的還缺了角，每一片中間都打了一個洞，用繩子穿起來。真的沒有蚵，只有殼。",
++      "text": "葛倫掀開籃子上的溼布。裡面有一串串灰灰的舊蚵殼，有幾片還缺了角。每片殼中間都打了洞，用繩子串著。你湊近看，怎麼也看不見小蚵。",
+       "next": "a05"
+     },
+     "a05": {

@@ -17,3 +17,16 @@ bun assets/ref/review051/read.ts origin/main 11f9fba7 > /tmp/changed.tsv
 ## 主人已決定
 
 1. 以 11f9fba7 的 `src/content/story/ch-g7-sixth-chair.json` 為準，國一〈五位塔主都來了〉的 b32 採 C，完整保留原段，包含「你一點也沒有辦法討厭他。」這項決定只適用這一段。
+2. 三年級蚵棚村〈十串空殼〉選 A。核定稿見 `shells.patch`，調整任務簡介和 a04，讓孩子第一眼找不到蚵，留待後面自己辨認。保留葛倫的指控和蚵殼穿孔串繩的細節，不更改答案、選項或結局。
+
+## 給 Claude
+
+請只套已核定的修改。若原段已更新，先與核定稿比對，避免重複覆蓋。第 1 題不用改。第 2 題請重建故事清單，才會同時更新選單簡介。
+
+```sh
+git apply --check assets/ref/review051/shells.patch
+git apply assets/ref/review051/shells.patch
+bun run content
+bun test --timeout 60000 ./tests/{wording,road,content}.smoke.ts
+git add src/content/roads/s3-ten-empty-shells.json src/content/catalog.ts
+```
