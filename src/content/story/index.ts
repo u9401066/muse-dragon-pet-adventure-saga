@@ -20,6 +20,11 @@ import chG6NoWinterRoad from './ch-g6-no-winter-road.json';
 import chG6OpenTower from './ch-g6-open-tower.json';
 import chG6WhoseOrder from './ch-g6-whose-order.json';
 import chG6WindowRoom from './ch-g6-window-room.json';
+import chG7BreadStillHot from './ch-g7-bread-still-hot.json';
+import chG7OurSideLatch from './ch-g7-our-side-latch.json';
+import chG7SixthChair from './ch-g7-sixth-chair.json';
+import chG7TwoSayTheSame from './ch-g7-two-say-the-same.json';
+import chG7WindFromEast from './ch-g7-wind-from-east.json';
 export const files: readonly unknown[] = [
   chG0LastLine,
   chG3EleventhChime,
@@ -42,4 +47,9 @@ export const files: readonly unknown[] = [
   chG6OpenTower,
   chG6WhoseOrder,
   chG6WindowRoom,
+  chG7BreadStillHot,
+  chG7OurSideLatch,
+  chG7SixthChair,
+  chG7TwoSayTheSame,
+  chG7WindFromEast,
 ];

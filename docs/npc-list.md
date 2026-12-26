@@ -4077,6 +4077,7 @@
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a cheerful medieval village girl of seventeen, squarish round face with a cold-red nose, dark brown loose braid, grey-green long coat, brick-red scarf wrapped three times, mittens on a string around her neck, a cloth bag of small wooden tags in her arms`
 
+
 ## 四年級主線的新人物（22 人）
 
 依據 [`main-g4.md`](main-g4.md)。年齡照四年級（427–428 年）寫。地圖現在都先借用通用小人。最先要畫的是 `old-penman`、`passing-woman`、`boot-soldier`、`las`：前三個孩子會遇見兩次，第二次才知道是誰。
@@ -4417,3 +4418,58 @@
 - 衣著：舊的騎兵短外套，斜背著信筒
 - 地圖：正面立牌一張（先借用 `sailor`）
 - 外觀：`a dutiful courier rider of forty, neat short beard, pale hat line on his forehead, old cavalry jacket, a sealed document tube on a strap`
+
+## 國一主線的新人物（7 人）
+排幕表在 [`main-g7.md`](main-g7.md)。羅德、伊蓮、瑪芮、珂拉、爸爸、媽媽、露露前面已有設定，國一的地圖還缺他們的正面立牌，先借 `man`、`woman`、`girl`。
+
+### 喝茶的人 `waiting-man`
+〈兩個人說得一樣〉起。白的中間擺一張矮桌喝茶，國一下才知道他是誰。看起來四十五歲，男，1.74 公尺。這一段和下面「等路的人」是同一個人，同一張圖。
+- 臉與髮：晒成淺褐色的長臉，眼角有笑紋，黑髮在腦後束成一小把，沒有白頭髮
+- 衣著：洛恩的舊旅人衣服，沙色長上衣和斗篷，補過很多次，領口裡露出一小截東方的靛藍織布，布底鞋
+- 隨身物：兩個小茶杯，袖子裡一把刀柄纏著舊織布的裁紙刀，一枝很舊的筆
+- 姿態與脾氣：坐得很安穩，說話慢，喜歡把杯子擺整齊；提到路的時候會往東看
+- 地圖：正面立牌一張（先借用 `man`）
+- 外觀：`a calm traveller from far eastern lands who looks forty-five, long light-brown weathered face with smile lines, black hair tied in a small knot at the back, no grey hair, much-mended sand-coloured medieval traveller's tunic with wide sleeves and cloak, a small strip of indigo eastern woven cloth showing at the collar, cloth shoes, holding a small plain teacup`
+
+### 等路的人（就是上面喝茶的人，國一下起改用這個稱呼）
+- 國一暑最後一幕前，多畫一張：右邊鬢角長出第一根白頭髮，揹著行李往東走
+
+### 埃德 `ed7`
+灰渡的渡船夫，艾妲的爸爸。六十一歲，男，1.70 公尺。
+- 臉與髮：寬臉，鼻頭晒得脫皮，灰白短髮，眉毛很濃，和艾妲一樣的圓下巴
+- 衣著：深褐粗布上衣捲到手肘，舊皮圍裙，褲管塞進防水靴
+- 隨身物：一枝握把磨亮的長槳，走到哪裡都帶著
+- 姿態與脾氣：站著也會前後輕輕晃，像在船上；話少，喜歡數數
+- 地圖：正面立牌一張（先借用 `ferryman`）
+- 外觀：`a sturdy medieval river ferryman of sixty-one, broad sunburnt face with a round chin, bushy eyebrows, short grey-white hair, dark brown rough shirt with rolled sleeves, old leather apron, waterproof boots, holding a long oar with a worn shiny grip`
+
+### 皮亞 `pia`
+〈兩個人說得一樣〉起。晚梨村的人，羅德元帥最後一次從白裡帶出來的那一個。三十四歲，女，1.63 公尺。
+- 臉與髮：小圓臉，雀斑，栗色長髮編成一條粗辮子，額前有一撮翹起來
+- 衣著：芥末黃短外套，深綠長裙，膝蓋上兩塊不同顏色的補丁，換過底的舊靴子
+- 隨身物：一疊紙條，用一根紅線穿著
+- 姿態與脾氣：坐不住，想起什麼就馬上說；問別人名字的時候會先說自己的
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a lively medieval village woman of thirty-four, small round freckled face, thick chestnut braid with a stubborn cowlick, mustard yellow short jacket, dark green skirt with two mismatched knee patches, resoled old boots, holding a bundle of paper slips on a red string`
+
+### 雅各 `jacob`
+〈兩個人說得一樣〉起。晚梨村的老先生，賽勒斯那一夜叫出來的三十九個人之一。七十二歲，男，1.66 公尺。
+- 臉與髮：乾瘦的臉，大耳朵，白色長眉毛，頭上戴扁帽
+- 衣著：灰格子背心，米色長衫，口袋塞得鼓鼓的
+- 隨身物：一根刻著梨子的手杖
+- 姿態與脾氣：記性時好時壞，說錯就拍一下額頭重說，從來不生自己的氣
+- 地圖：正面立牌一張（先借用 `elder`）
+- 外觀：`a thin cheerful medieval old man of seventy-two, large ears, long white eyebrows, flat cap, grey checked waistcoat over a cream long shirt with bulging pockets, leaning on a walking stick carved with a pear`
+
+### 裴兒 `perle`
+〈康拉寫下半個名字〉起。康拉的妹妹。八歲，女，1.24 公尺。
+- 臉與髮：和康拉一樣的細長眼睛，淺褐短髮齊耳，缺一顆門牙
+- 衣著：淺藍罩衫，領口繡一顆歪歪的梨，兩隻襪子一高一低
+- 隨身物：布縫的梨子，眼睛歪了一邊
+- 姿態與脾氣：什麼都要問兩次；挑梨子一定挑最軟的
+- 地圖：正面立牌一張（先借用 `girl`）
+- 外觀：`a curious medieval village girl of eight, narrow bright eyes, light brown ear-length bob, one missing front tooth, pale blue smock with a crooked embroidered pear at the collar, one sock up and one sock down, hugging a hand-sewn cloth pear`
+
+### 小蘆（就是綁布條的女人）`ribbon-woman`
+設定圖用前面的「綁布條的女人」。國一寒假在灰渡碼頭出場，本名在那一幕由她自己念出來。四十三歲。
+- 地圖：正面立牌一張（先借用 `woman`）

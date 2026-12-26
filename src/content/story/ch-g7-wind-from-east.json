@@ -1,0 +1,55 @@
+{
+  "chapterId": "ch-g7-wind-from-east",
+  "title": "東邊起風了",
+  "curriculum": [
+    "社 公Aa-IV-2",
+    "國 Be-IV-2"
+  ],
+  "status": "draft",
+  "gradeBand": [
+    7,
+    7
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "cast": {
+    "waiting-man": "等路的人",
+    "rhodes": "羅德"
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月二十二日半夜，窗戶自己響了起來。塔門口貼著伊蓮剛寫好的籤：「東風，很大，會颳九天。明天還會不會更大，不知道。」",
+      "en": "In the middle of the night, the windows begin to shake. There is a new paper on the tower door. It says that the wind will blow for nine days.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "九天。跟上一次一樣。上一次，我是一個人聽的。",
+      "en": "Nine days. It is the same as last time. Last time, I listened to it alone.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "地圖攤在柱子旁邊。從灰渡到長明塔一百一十三公里，白一天走十二公里多，第九天晚上就會到。東邊的路上，還有四十幾個村子。",
+      "en": "The map is open by the wall. The white moves more than twelve kilometers a day. It will be here on the ninth night.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "我走前面。我不認得人，可是我認得路。要走的人，跟在我後面。",
+      "en": "I will go first. I do not know the people, but I know the road. If you are leaving, follow me.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "nine-days",
+      "title": "九天，五位塔主各走一條路",
+      "entry": "八月二十二日半夜，大風從灰渡颳起來。照這樣的速度，九天剛好到長明塔。羅德去東邊帶路，瑪芮去開船，葛蘭清點糧倉，伊蓮每個鐘頭報一次風。賽勒斯沒有說他要去哪裡，他背起那本全對的書，上樓去了。"
+    }
+  }
+}
