@@ -549,7 +549,7 @@
       "type": "line",
       "speaker": "woman",
       "expr": "surprised",
-      "text": "所以我在這裡賣了十六年，賣給大家的，都是一大把想要飛走的種子？",
+      "text": "所以我在這裡賣了十四年，賣給大家的，都是一大把想要飛走的種子？",
       "en": "All these years, I sold seeds?",
       "next": "b18"
     },
@@ -765,7 +765,7 @@
     },
     "d01": {
       "type": "narration",
-      "text": "你們趕回攤子，蘇娜把那把又黑又短的招牌取下來。「十六年前，我背著二十把掃帚，坐船來這裡賣，賣掉了十九把。這一把，有人叫我不要賣，留給自己。賣完我該回家了，可是我卻……想不起來家在哪裡。」",
+      "text": "你們趕回攤子，蘇娜把那把又黑又短的招牌取下來。「十四年前，我背著二十把掃帚，坐船來這裡賣，賣掉了十九把。這一把，有人叫我不要賣，留給自己。賣完我該回家了，可是我卻……想不起來家在哪裡。」",
       "en": "Suna takes down the old broom. “I came here to sell brooms,” she says. “Then I forgot my way home.”",
       "next": "d02"
     },

@@ -64,7 +64,8 @@
 - [docs/forge.md](docs/forge.md) — 路砧：用材料加強裝備
 - [docs/map-growth.md](docs/map-growth.md) — 地圖擴大對任務與文本的影響（提案）
 - [docs/stations.md](docs/stations.md) — 王國三十個小站：臺灣特色轉化、座標與美術規格
-- [docs/release-0.3.md](docs/release-0.3.md) — 0.3.0 檢查表（建議）
+- [docs/release-0.3.md](docs/release-0.3.md) — 0.3.0 檢查表
+- [docs/release-0.4.md](docs/release-0.4.md) — 0.4.0 檢查表：新主軸、小說與修稿
 - [docs/stats.md](docs/stats.md)：任務、文本、題庫、物品與美術的統計（`bun run stats` 重產）
 - [docs/long-roads.md](docs/long-roads.md) — 長路與 50 則路邊故事：寫法、大綱與進度
 - [docs/small-map.md](docs/small-map.md) — 小地圖設計：怎麼讓城鎮有 RPG 感

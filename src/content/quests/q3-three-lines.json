@@ -31,7 +31,7 @@
       "object": "guest-book",
       "at": "c01",
       "until": "d01",
-      "objective": "糧倉裡有一本借住的名冊，翻到十六年前"
+      "objective": "糧倉裡有一本借住的名冊，翻到十四年前"
     },
     {
       "object": "rope-stone",
@@ -150,7 +150,7 @@
     "a05": {
       "type": "line",
       "speaker": "boy",
-      "text": "十六年前山上雪崩，北邊有好多人逃來我們鎮上，後來留下了幾家。大家說我媽媽也是那時候來的。可是我去問過那幾家人，沒有人會唱這首歌。",
+      "text": "十四年前山上雪崩，北邊有好多人逃來我們鎮上，後來留下了幾家。大家說我媽媽也是那時候來的。可是我去問過那幾家人，沒有人會唱這首歌。",
       "en": "Many people came from the north that winter. Some are still here. But they do not know this song.",
       "next": "a06"
     },
@@ -213,8 +213,8 @@
     },
     "c01": {
       "type": "narration",
-      "text": "名冊掛在糧倉的牆上，封面包著一塊舊圍裙布。你翻到十六年前，雪下得最大的那一年。蘿絲的祖母把字寫得又大又圓，看得清清楚楚。",
-      "en": "The book is very old. The words are big and round. Grandmother wrote them sixteen years ago.",
+      "text": "名冊掛在糧倉的牆上，封面包著一塊舊圍裙布。你翻到十四年前，雪下得最大的那一年。蘿絲的祖母把字寫得又大又圓，看得清清楚楚。",
+      "en": "The book is very old. The words are big and round. Grandmother wrote them fourteen years ago.",
       "next": "p01"
     },
     "p01": {
@@ -300,7 +300,7 @@
     },
     "d01": {
       "type": "narration",
-      "text": "你們走到河邊，小布已經拉著艾妲來了。石頭上的那個結，鎮上的人試了十六年，誰也解不開。艾妲蹲下來，手指輕輕一碰，結就鬆開了。",
+      "text": "你們走到河邊，小布已經拉著艾妲來了。石頭上的那個結，鎮上的人試了十四年，誰也解不開。艾妲蹲下來，手指輕輕一碰，結就鬆開了。",
       "en": "Ada and Bram are by the river. She touches the knot. It opens in her hand.",
       "next": "t01"
     },
