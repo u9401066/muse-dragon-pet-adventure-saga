@@ -1,0 +1,55 @@
+{
+  "chapterId": "ch-g6-eight-ships",
+  "title": "潮塔的八條大船",
+  "curriculum": [
+    "數 N-6-6",
+    "英 Ae-III-2"
+  ],
+  "status": "draft",
+  "gradeBand": [
+    6,
+    7
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "cast": {
+    "tilly": "蒂莉",
+    "maree": "瑪芮"
+  },
+  "startNode": "t01",
+  "nodes": {
+    "t01": {
+      "type": "line",
+      "speaker": "tilly",
+      "text": "那就是潮塔！哈維爺爺說，裡面藏了八條大船。我要自己數一數。小心，龍不要站起來，水快到白線了！",
+      "en": "That is the tower! There are eight big ships inside.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "八條大船排在一起，像八間大倉庫。船邊都畫著一條白線，甲板上一條船有一百五十個位子。八條船，坐得下一千兩百個人。",
+      "en": "Eight ships. One ship has one hundred and fifty seats.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "line",
+      "speaker": "maree",
+      "text": "“I keep the light.” 你說我挑得不公平。那你來寫寫看，一千兩百個位子，要給誰。“Please. Show me.”",
+      "en": "I keep the light. Please. Show me.",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "show-me",
+      "title": "瑪芮把筆和紙推給我",
+      "entry": "潮塔的船塢裡停著八條大船，坐得下一千兩百個人。瑪芮的名單寫了十二年。我問她剩下的人怎麼辦，又說一定可以挑得更公平。她沒有生氣，把筆和紙推給我，請我寫寫看。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

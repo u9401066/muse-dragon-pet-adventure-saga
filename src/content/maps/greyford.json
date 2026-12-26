@@ -1,0 +1,174 @@
+{
+  "id": "greyford",
+  "name": "灰渡",
+  "grade": 7,
+  "term": "winter",
+  "story": "ch-g7-bread-still-hot",
+  "ground": "snow",
+  "epigraph": "沒有人鎖門的五天",
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "T................................T",
+    "T...........T....................T",
+    "T..T.....T....................T..T",
+    "T.......................T........T",
+    "T.....T............HHH...........T",
+    "T..............==..HHH.....T.....T",
+    "T..............======............T",
+    "T..............==................T",
+    "T...T......HHHH==.......T....T...T",
+    "T..........HHHH==................T",
+    "T......T...HHHH==................T",
+    "T..T........=====................T",
+    "T..............==.............T..T",
+    "T...HHH..HHH...==.HHH..HHH..T....T",
+    "T...HHH..HHH...==.HHH..HHH.......T",
+    "T....=...================........T",
+    "T....=.....::::::::::............T",
+    "===========::::::::::========....T",
+    "===========::::::::::========....T",
+    "T..........:::::::HHHHH.HHHHH..~~~",
+    "T..............==.HHHHH.HHHHH..~~~",
+    "T.T............==.HHHHH.HHHHH..~~~",
+    "T..............==........==....~~~",
+    "T..............==........==....~~~",
+    "T..............==........==....~~~",
+    "T....BBBBBBBBBBBBBBBBBBBBBBBBB.~~~",
+    "T....BBBBBBBBBBBBBBBBBBBBBBBBB.~~~",
+    "T....BBBBBBBBBBBBBBBBBBBBBBBBB.~~~",
+    "~~~~~~~~~~~~~~~BB~~~~~B~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~BB~~~~~B~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~BB~~~~~B~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~",
+    "~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~"
+  ],
+  "spawn": [2, 18],
+  "lamp": [14, 17],
+  "beats": [
+    {"object": "bread-window", "at": "a01", "until": "b01", "objective": "街上一個人也沒有，卻有麵包的香味。跟著香味，走到麵包店的窗口"},
+    {"object": "bakery-door-book", "at": "b01", "objective": "每一扇門都寫滿了字。先讀麵包店這一扇，看看最上面一行寫什麼"}
+  ],
+  "exits": [
+    {"at": [0, 18], "dir": "west", "label": "往西，回晚梨村"}
+  ],
+  "objects": [
+    {"id": "smith-house", "kind": "building", "sprite": "smithy", "name": "鐵匠家", "at": [4, 14], "size": [3, 2], "talk": ["出鎮的第一個彎。門口掛著一塊鐵牌：「轉彎慢行。馬看不見牆。」"], "later": ["阿石回來了。他還是習慣說自己叫阿石，隔壁的人偏要叫他洛伊。"]},
+    {"id": "bakery7", "kind": "building", "sprite": "inn", "name": "麵包店", "at": [9, 14], "size": [3, 2], "talk": ["煙囪上掛著一團煙，停住了，像一朵不會動的雲。"], "door": {"at": [10, 15], "to": "bakery-room", "label": "走進麵包店"}},
+    {"id": "first-mill", "kind": "building", "sprite": "mill", "name": "坡上第一間磨坊", "at": [11, 9], "size": [4, 3], "talk": ["水車停在半圈，水珠一顆一顆掛在木板底下。往上坡走，第一間就是它。"]},
+    {"id": "blue-house", "kind": "building", "sprite": "house", "name": "藍色門的屋子", "at": [19, 5], "size": [3, 2], "talk": ["門是藍色的，漆得很用心，連門縫裡面也有塗。", "門前有一雙小鞋，鞋尖朝著外面。"], "door": {"at": [20, 6], "to": "blue-room", "label": "推開藍色的門"}},
+    {"id": "roll-house", "kind": "building", "sprite": "house", "name": "名冊人家", "at": [18, 14], "size": [3, 2], "talk": ["門楣上刻著一枝筆。鎮上誰家生了孩子，都先到這裡報名字，再回家吃飯。"], "door": {"at": [19, 15], "to": "roll-room", "label": "走進名冊人家"}},
+    {"id": "old-granary", "kind": "building", "sprite": "bin", "name": "空的糧倉", "at": [23, 14], "size": [3, 2], "talk": ["倉門朝南，門檻很高，怕水進來。門上刻著「開門就有」，後來被人劃掉了。", "從門縫看進去，地上掃得很乾淨，一粒麥子也沒有。"]},
+    {"id": "bell-tower7", "kind": "building", "sprite": "tower", "name": "鈴樓", "at": [18, 20], "size": [5, 3], "talk": ["上面掛鈴的橫木是空的，繩子還在，尾巴打了一個整齊的結。", "樓下鋪著乾草和毯子，一張挨著一張，全是孩子睡的大小。"]},
+    {"id": "lamp-tower", "kind": "building", "sprite": "tower", "name": "燈臺", "at": [24, 20], "size": [5, 3], "talk": ["矮矮的燈臺，樓梯十一級。踩到第四級，會嘎吱響一聲。"], "door": {"at": [26, 22], "to": "lamp-room7", "label": "走進燈臺"}},
+    {"id": "bread-window", "kind": "clue", "sprite": "table-bread", "name": "麵包店的窗口", "at": [8, 17], "size": [2, 1], "talk": ["窗臺上排著五個麵包，還在冒煙。煙沒有往上飄，停在離麵包一根手指高的地方。"]},
+    {"id": "bakery-door-book", "kind": "clue", "sprite": "noticeboard", "name": "寫滿字的門", "at": [12, 17], "talk": ["從門板的底下一直寫到比你還高的地方。每一段前面都有日期。", "最上面一行的墨水還是溼的：「十二日早上。麵包五個，給還沒有上船的人。」"]},
+    {"id": "stopped-bucket", "kind": "clue", "sprite": "barrel", "name": "停在半空的水桶", "at": [13, 20], "talk": ["水桶傾向一邊，水從桶口流出來，流到一半就停住了。你用手指碰一下，水是冰的。"]},
+    {"id": "town-stone", "kind": "clue", "sprite": "cairn", "name": "界石", "at": [2, 16], "talk": ["「灰渡」兩個字又黑又清楚。最下面有一行小字：「進來的人，都算我們的。」"]},
+    {"id": "white-stones", "kind": "clue", "sprite": "stone", "name": "路邊的白石頭", "at": [7, 20], "talk": ["每十步一塊白石頭。雷夫說，半夜看不見路，踢到石頭就知道自己走了多遠。"]},
+    {"id": "wash-line7", "kind": "clue", "sprite": "fence", "name": "晒衣繩", "at": [11, 21], "size": [2, 1], "talk": ["繩子從水井邊一直拉到麵包店。衣服凍得硬邦邦的，袖子伸得直直的，好像在揮手。"]},
+    {"id": "flag-pole", "kind": "clue", "sprite": "sign", "name": "旗桿", "at": [10, 25], "talk": ["碼頭左邊的旗桿，從哪一條街都看得見。桿子上綁滿了布條，一條一條，都是出門還沒有回來的人。"], "later": ["布條少了好多。底下的欄杆上，有人寫著：「回來了，自己解的。」"]},
+    {"id": "ferry-post", "kind": "clue", "sprite": "stone", "name": "渡口的門柱", "at": [14, 24], "talk": ["柱子上刻著十七道，每一道旁邊都有日期。最後一道刻得特別深。", "最上面寫著：「河在搬家。已經去說了。」"]},
+    {"id": "eighth-well", "kind": "clue", "sprite": "well", "name": "碼頭的水井", "at": [20, 25], "talk": ["碼頭上的水井，井欄被繩子磨出好多道溝。七井礦場的人說過有第八口，原來在這裡。"]},
+    {"id": "quay-boat", "kind": "clue", "sprite": "boat-hull", "name": "小漁船", "at": [8, 29], "size": [3, 1], "talk": ["船身很小，最多坐四個人。船舷上刻著正字，一共十四筆，是來回幾趟的記號。"]},
+    {"id": "water-gauge", "kind": "clue", "sprite": "stone", "name": "石階旁的水尺", "at": [24, 25], "talk": ["水尺刻在第三級石階旁邊。平常的水面是零，那五天的刻痕全在上面，最高一道是十二。"]},
+    {"id": "road-anvil-grey", "kind": "clue", "sprite": "anvil", "name": "路砧", "at": [8, 13], "talk": ["鐵匠的鐵砧，上面鋪著一條小毯子。那幾天，有孩子拿它當枕頭。"], "forge": true},
+    {"id": "sylvie-grey", "kind": "npc", "sprite": "sylvie", "name": "希爾薇", "at": [17, 8], "talk": ["她走得很慢，走到每一個轉角都先停一下，好像知道後面有什麼。", "「這裡要撥開柳條才走得過去。」她伸手去撥。那裡沒有柳條，只剩一截樹樁。"]},
+    {"id": "reed-woman", "kind": "npc", "sprite": "woman", "name": "小蘆", "at": [12, 25], "talk": ["「這些布條，有一半是我綁的。今天我一條也不解。綁的人出門，回來要自己解，這是規矩。」"], "later": ["「風鈴響的時候，我不怕了。我知道它在叫哪裡。」"]},
+    {"id": "ada7", "kind": "npc", "sprite": "ada", "name": "艾妲", "at": [17, 26], "talk": ["「我記得這塊木板。跳上去，第二下會響。」她輕輕跳了兩下，真的響了。"]},
+    {"id": "ed7", "kind": "npc", "sprite": "ferryman", "name": "埃德", "at": [13, 27], "talk": ["「河寬二十槳。我划了三十年，數過好多次，有一次是二十一槳，那天風大。」"], "path": [[11, 27]]},
+    {"id": "bart-grey", "kind": "npc", "sprite": "bart", "name": "巴特", "at": [14, 21], "talk": ["「灶還是熱的，我不敢加柴，也不敢熄火。先坐在這裡，陪它一下。」"]},
+    {"id": "finn-grey", "kind": "npc", "sprite": "finn", "name": "芬恩", "at": [22, 26], "talk": ["“The river is wide.” 這條河好寬。我會怕，可是對岸那盞燈亮了十八年，總要有人過去。"], "later": ["“You are late.” 她一看到我就說這一句。我說 yes。十八年，真的很遲。"], "shop": "finn"}
+  ],
+  "rooms": [
+    {
+      "id": "bakery-room",
+      "name": "麵包店裡",
+      "rows": [
+        "WWWWWWWWWW",
+        "WWWWWWWWWW",
+        "W________W",
+        "W________W",
+        "W________W",
+        "W________W",
+        "W________W",
+        "WWWWWDWWWW"
+      ],
+      "spawn": [5, 6],
+      "door": [5, 7],
+      "objects": [
+        {"id": "bakery-oven", "kind": "clue", "sprite": "hearth", "name": "烤爐", "at": [4, 2], "size": [2, 1], "talk": ["爐子裡的火一動也不動。靠近一點，臉上還是熱的。"]},
+        {"id": "bakery-table", "kind": "clue", "sprite": "table", "name": "揉麵的桌子", "at": [4, 4], "size": [2, 1], "talk": ["麵團上有兩個手印，一大一小。小的那個只印到一半。"]},
+        {"id": "bakery-list", "kind": "clue", "sprite": "noticeboard", "name": "分麵包的單子", "at": [8, 2], "talk": ["「一戶一個，有客人的兩個。不夠先給孩子，再給划船的。我們家吃邊邊。」"]},
+        {"id": "bakery-sacks", "kind": "clue", "sprite": "sacks", "name": "空麵粉袋", "at": [1, 2], "size": [2, 1], "talk": ["十二個袋子，十一個是空的。最後一個只剩一把，袋口打了結，寫著「明天」。"]}
+      ]
+    },
+    {
+      "id": "roll-room",
+      "name": "名冊人家",
+      "rows": [
+        "WWWWWWWWWWW",
+        "WWWWWWWWWWW",
+        "W_________W",
+        "W_________W",
+        "W_________W",
+        "W_________W",
+        "W_________W",
+        "WWWWWDWWWWW"
+      ],
+      "spawn": [5, 6],
+      "door": [5, 7],
+      "objects": [
+        {"id": "roll-shelf", "kind": "clue", "sprite": "bookshelf", "name": "簿子架", "at": [2, 2], "talk": ["架上擺得滿滿的，只有中間空了一格，剛好一本簿子那麼寬。灰塵也空了一格。"], "later": ["《渡口簿》回到架子上了。借出去二十五年多，封面多了一個「核對中」的印子。"]},
+        {"id": "roll-desk", "kind": "clue", "sprite": "desk", "name": "寫名字的桌子", "at": [5, 2], "talk": ["墨水瓶開著，筆放在旁邊。名冊寫到第三百一十二個，下一行畫了一個小圈，等下一個孩子。"]},
+        {"id": "roll-small-desk", "kind": "clue", "sprite": "table", "name": "小桌子", "at": [8, 4], "talk": ["桌腳墊高過兩次。桌面上有小孩練字的痕跡，同一個字寫了好多遍，越寫越像。"]},
+        {"id": "roll-beds", "kind": "clue", "sprite": "straw", "name": "地上的鋪位", "at": [2, 5], "talk": ["客廳鋪了十一個鋪位。每一個鋪位旁邊都貼著名字，有一張寫「貓」。"]}
+      ]
+    },
+    {
+      "id": "blue-room",
+      "name": "藍色門的屋子裡",
+      "rows": [
+        "WWWWWWWWWW",
+        "WWWWWWWWWW",
+        "W________W",
+        "W________W",
+        "W________W",
+        "W________W",
+        "W________W",
+        "WWWWWDWWWW"
+      ],
+      "spawn": [5, 6],
+      "door": [5, 7],
+      "objects": [
+        {"id": "blue-table", "kind": "clue", "sprite": "table", "name": "餐桌", "at": [4, 4], "size": [2, 1], "talk": ["桌子拉長了，加了兩塊門板。數一數碗，三十一個，全部洗好倒扣著。"]},
+        {"id": "blue-bed", "kind": "clue", "sprite": "bed", "name": "小床", "at": [1, 3], "size": [1, 2], "talk": ["床讓給別人睡了，枕頭邊放著一張字條：「這是艾薇的床。她去長明城，很快回來。你先睡。」"]},
+        {"id": "blue-hooks", "kind": "clue", "sprite": "shelf", "name": "門邊的木架", "at": [8, 2], "talk": ["掛著兩件大人的蓑衣，釘子上還留著一個比較低的位子，掛著一件小斗篷。"]},
+        {"id": "blue-lamp", "kind": "clue", "sprite": "candles", "name": "窗邊的燈", "at": [8, 5], "talk": ["燈油添得滿滿的。窗臺上有一行字：「燈留著。」"]}
+      ]
+    },
+    {
+      "id": "lamp-room7",
+      "name": "燈臺上",
+      "rows": [
+        "WWWWWWWWW",
+        "WWWWWWWWW",
+        "W:::::::W",
+        "W:::::::W",
+        "W:::::::W",
+        "W:::::::W",
+        "W:::::::W",
+        "WWWWDWWWW"
+      ],
+      "spawn": [4, 6],
+      "door": [4, 7],
+      "objects": [
+        {"id": "lamp-shutter", "kind": "clue", "sprite": "lamp", "name": "大燈", "at": [4, 3], "talk": ["燈前面有一塊可以拉上拉下的木板。木板的把手磨得發亮，拉過好多好多次。"]},
+        {"id": "lamp-log7", "kind": "clue", "sprite": "ledger", "name": "燈手的簿子", "at": [2, 2], "talk": ["每一行都是兩種字並排，左邊是海語，右邊是渡口話。", "最後一行寫著：“They will come back.” 旁邊沒有渡口話，他只寫了一半。"]},
+        {"id": "lamp-code", "kind": "clue", "sprite": "sign", "name": "牆上的燈語表", "at": [6, 2], "talk": ["兩張表貼在一起。舊的那張有「停一下」，新的那張沒有。燈手在新的旁邊寫：「我照老的打。」"]},
+        {"id": "lamp-oil7", "kind": "clue", "sprite": "barrel", "name": "油桶", "at": [7, 5], "talk": ["還剩一半。旁邊用粉筆算過：「一夜半瓢，還可以點九夜。」"]}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "chapterId": "ch-g7-two-say-the-same",
+  "title": "兩個人說得一樣",
+  "curriculum": [
+    "數 G-7-1",
+    "社 歷A-IV-1",
+    "綜 童 Ca-IV-2"
+  ],
+  "status": "draft",
+  "gradeBand": [
+    7,
+    7
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "cast": {
+    "waiting-man": "喝茶的人",
+    "pia": "皮亞"
+  },
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "白的中間有一張矮桌，一個人坐在那裡喝茶。白走到桌子旁邊，自己往兩邊分開，桌腳旁邊的草還是綠的。",
+      "en": "In the middle of the white, a man sits at a low table and drinks tea. The white goes around him.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "waiting-man",
+      "text": "請坐，我在這裡等路。你們走進來的時候，有沒有看見路跟著過來？",
+      "en": "Please sit down. I am waiting for the road. Did you see it come in behind you?",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你敲了敲村口的門。門後面有個老奶奶問：「外面有人嗎？我叫什麼名字？」你一個人念了三遍她的名字，門上的字黑了一下，又淡掉了。",
+      "en": "You knock. Someone behind the door asks, \"Is anyone there? What is my name?\" You say the name three times. The words turn dark, and then go away again.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "pia",
+      "text": "我想起來了，是賣梨的歐珀！她每次都多給我一顆，還叫我不要告訴別人！",
+      "en": "Opal! Opal, who sells pears! She always gave me one more, and told me not to tell!",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "opal-out",
+      "title": "歐珀第一個走出來",
+      "entry": "我一個人念，歐珀家的門怎麼樣都不開。皮亞也想起她來了，兩個人說得一樣，門裡就走出一位老奶奶。她手上還拿著削到一半的梨，抬頭問：「天亮了嗎？」村子裡還有二十個人沒有出來。"
+    }
+  }
+}
