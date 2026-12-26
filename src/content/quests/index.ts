@@ -47,6 +47,7 @@ import m6FirstFire from './m6-first-fire.json';
 import m6GreatWindChart from './m6-great-wind-chart.json';
 import m6MarketStone from './m6-market-stone.json';
 import m6OscarBridge from './m6-oscar-bridge.json';
+import m6QuestionDay from './m6-question-day.json';
 import m6TwoFewer from './m6-two-fewer.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
@@ -286,6 +287,7 @@ export const files: readonly unknown[] = [
   m6GreatWindChart,
   m6MarketStone,
   m6OscarBridge,
+  m6QuestionDay,
   m6TwoFewer,
   q3AfraidOfDark,
   q3AhoyDownstream,
