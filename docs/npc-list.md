@@ -4291,6 +4291,16 @@
 - 立繪：neutral、sad
 - 外觀：`a tall thin village woman of fifty-five, long narrow face, greying brown hair tied back with a cloth strip, faded blue work dress, rolled sleeves, holding a neat square stack of folded empty sacks`
 
+### 喬安 `joanna`
+〈司庫的空椅子〉。衡塔的書吏，一個人管一座空塔十六年。五十八歲，女，1.60 公尺。
+- 臉與髮：方臉，嘴角有兩道笑紋，灰黑頭髮盤成很緊的髮髻，插一枝削尖的鉛筆
+- 衣著：深灰色長裙，白領子，兩隻袖子套著黑布袖套；左肩看起來比右肩高一點
+- 隨身物：摺成四方形的抹布；一疊裁得一樣大的紙
+- 姿態與脾氣：站得很直，說話慢，每件事都照指示做；一緊張就摺抹布
+- 地圖：正面立牌一張（先借用 `clerk`）
+- 立繪：neutral、smile、surprised
+- 外觀：`a tidy tower clerk woman of fifty-eight, square face with smile lines, grey-black hair in a very tight bun with a sharpened pencil through it, dark grey long dress, white collar, black cloth sleeve covers, one shoulder slightly higher than the other, holding a cleaning cloth folded into a neat square`
+
 ### 羅倫 `lorren`
 
 摔斷腿、扛著麥子逃走的爸爸。三十八歲，男，1.82 公尺。
