@@ -1,0 +1,683 @@
+{
+  "questId": "m3-town-book",
+  "title": "架子上的一張借條",
+  "curriculum": [
+    "國 Ab-II-4",
+    "國 Be-II-2"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 8,
+  "status": "published",
+  "zone": "millstone",
+  "giver": "黛恩",
+  "note": "那年冬天的麥子從哪裡來？你想去學舍查鎮史。黛恩老師打開書架，最上層空著一格，只剩下一張借條。",
+  "needs": [
+    "done:m3-sky-slip"
+  ],
+  "cast": {
+    "ruben": "波頓",
+    "woman": "黛恩",
+    "shipwright": "葛羅"
+  },
+  "beats": [
+    {
+      "object": "school-shelf",
+      "at": "a01",
+      "until": "b01",
+      "objective": "到修院學舍的書架，找一找石磨鎮的鎮史"
+    },
+    {
+      "object": "count-desk",
+      "at": "b01",
+      "until": "c01",
+      "objective": "波頓在屋簷下的木桌等你們，看看他的盒子"
+    },
+    {
+      "object": "thomas",
+      "at": "c01",
+      "objective": "走到糧倉前面，問問守倉的湯瑪"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "school-shelf",
+      "talk": [
+        "最上層還是空著一格。借條旁邊多了一張新的紙：「還沒還。已經問了二十一次。」",
+        "旁邊夾著四張紙，標題是〈還沒寫進鎮史的事〉。第四張還空著。"
+      ]
+    },
+    {
+      "object": "count-desk",
+      "talk": [
+        "桌上放著波頓的信紙。他在練習寫第二十二封信，這一次寫得很長。"
+      ]
+    },
+    {
+      "object": "dayan",
+      "talk": [
+        "「還」這個字，現在全班都不會念錯了。小龍除外。"
+      ]
+    }
+  ],
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "雨停了，麥子也收好了。有一件事，你一直放在心裡：沒有車隊，那年冬天的麥子到底從哪裡來？你想到一個好辦法。",
+      "en": "The rain is over. You still have a question. There were no carts. So where did the wheat come from? You have an idea.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "每個鎮都有一本鎮史，大事都會寫下來。十四年前的冬天，一定也寫在裡面。",
+      "en": "Every town has a big book about its past. That winter must be in it.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你們走進學舍，請黛恩老師幫忙找。她搬來小凳子，爬上去看書架的最上層。那裡空著一格，只有一張小小的紙。",
+      "en": "You go to the school. The teacher looks on the top shelf. There is an empty place. There is only a small paper.",
+      "next": "a03a"
+    },
+    "a03a": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "這張紙上的字早就淡了，我只知道是一張借條。你念念看，上面寫什麼？",
+      "en": "I cannot see the words now. Somebody took the book. What does it say?",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "架子上的借條",
+      "text": "【借條】\n\n今借石磨鎮鎮史一本，八十六頁，帶回書塔核對。\n\n書塔核對各地的書，是怕有人抄錯字，寫錯日子。核對完畢，即刻奉還。\n\n借書的人：書塔書吏\n交書的人：石磨鎮鎮長　波頓\n\n長明曆四百零五年十月\n\n【旁邊有人用炭筆寫】\n\n還沒還。\n\n【下面又有一行，筆跡不一樣】\n\n我每年都問。　波頓",
+      "glossary": [
+        {
+          "word": "核對",
+          "meaning": "拿兩份東西比一比，看看有沒有錯"
+        },
+        {
+          "word": "即刻奉還",
+          "meaning": "馬上還給你"
+        },
+        {
+          "word": "書吏",
+          "meaning": "在塔裡寫字、管書的人"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-town-book-p01-1",
+          "level": "retrieve",
+          "prompt": "書塔為什麼要把鎮史借走？",
+          "choices": [
+            "鎮上沒有地方放書",
+            "要檢查有沒有寫錯",
+            "書塔想把它賣掉",
+            "有學生要用它寫字"
+          ],
+          "answer": 1,
+          "explanation": "借條上寫著「帶回書塔核對」，還說「是怕有人抄錯字，寫錯日子」。"
+        },
+        {
+          "id": "m3-town-book-p01-2",
+          "level": "infer",
+          "prompt": "今年是長明曆四百二十六年。鎮史借走多少年了？",
+          "choices": [
+            "五年",
+            "十四年",
+            "二十一年",
+            "八十六年"
+          ],
+          "answer": 2,
+          "explanation": "四百零五年借走，今年是四百二十六年，426－405＝21，已經二十一年了。八十六是頁數，不是年數。"
+        },
+        {
+          "id": "m3-town-book-p01-3",
+          "level": "infer",
+          "prompt": "從借條上看，誰知道這本書一直沒有回來？",
+          "choices": [
+            "波頓，因為他每年都問",
+            "只有寫借條的書吏",
+            "只有現在的黛恩老師",
+            "沒有人發現書不見了"
+          ],
+          "answer": 0,
+          "explanation": "最下面寫著：「我每年都問。　波頓」他年年都問，當然知道書還沒有回來。"
+        }
+      ],
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你一念，紙上的字就一個一個黑了起來。葛羅、湯瑪和波頓剛好來看天氣本，也湊過來看。看到「還沒還」，四個大人各念一次。",
+      "en": "You read it. The words come back, one by one. Garo, Thomas, and Boton come to look. They all read three small words.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "波頓念成「環沒環」，葛羅念成「環沒孩」。湯瑪和黛恩老師都念對了。小龍也念了一次，念得很大聲：「孩沒孩！」",
+      "en": "One word is written two times. But you say it in two ways! Boton reads it wrong. Garo reads it wrong, too. So does the dragon.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "什麼孩子沒有孩子？",
+      "en": "What? Which child?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "第一個「還」是「還沒有」，第二個「還」是「還東西」。一個字，兩種念法，兩種意思。合起來就是：書到現在都沒有還給我們。",
+      "en": "The first one means \"still not.\" The second one means \"give back.\" They still did not give it back.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "二十一年？難怪！上個月我跟貝嬸吵橋是誰的爺爺造的，想翻鎮史給她看，怎麼找都找不到！",
+      "en": "Twenty-one years? Now I know! Beth and I had a fight. Who built the bridge? I wanted to look in the book.",
+      "next": "a08a"
+    },
+    "a08a": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我來這裡教書的時候，架子上就空著一格了。我以為本來就沒有書，還在那裡放過花瓶。",
+      "en": "This place was empty when I came. I did not know. I put flowers there.",
+      "next": "a08b"
+    },
+    "a08b": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "放花瓶的那幾年，我看到還覺得很漂亮。我也忘了那裡原來是放什麼的。",
+      "en": "The flowers were pretty. I forgot about the book, too.",
+      "next": "a08c"
+    },
+    "a08c": {
+      "type": "narration",
+      "text": "你伸手摸摸那一格。木頭上有一塊顏色比較深，方方正正的，剛好是一本大書的樣子。書不在了，它站過的地方還看得出來。",
+      "en": "You touch the empty place. The wood is dark there. You can still see where the big book was.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "波頓鎮長，借條上有您的名字。這些年，您都是怎麼問的呢？",
+      "en": "Mayor Boton, your name is on the paper. How did you ask them?",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "咳。我都留著，每一封都留著。你們到屋簷下的木桌等我，我回家拿盒子。",
+      "en": "Ahem. I kept every letter. Wait for me at the table outside. I will get my box.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "波頓抱來一個扁扁的木盒，用袖子把蓋子擦了又擦。「一邊是我寄去的信，我都先打底稿。另一邊是書塔的回條。」他說。",
+      "en": "Boton brings a flat box. He cleans it with his sleeve. \"Here are my letters. And here are their answers,\" he says.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "書塔要替大家核對，免得抄錯，這是好事啊！那年我高高興興送去，還多包了一條麵包。",
+      "en": "The Book Tower checks books for everyone. That is a good thing! I gave them our book. I gave them some bread, too.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "他打開盒子，愣住了。信紙上一個字也沒有，全是一個一個小小的洞。盒子的角落裡，有什麼東西在沙沙地動。",
+      "en": "He opens the box. He stops. There are no words on his letters. There are only small holes. Something moves in the corner.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "有蟲！好胖的蟲！牠肚子裡有字在發光！",
+      "en": "A bug! A fat bug! There are words in its tummy!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "今年春天的回條寄來的時候，信封鼓鼓的，我還以為是書塔回了長信……原來是牠。",
+      "en": "This spring, their letter was so fat. I was happy. I thought it was a long letter. It was only a bug.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "牠是書蠹，住在放書的地方，本來只吃灰塵。牠忘了自己的名字，也忘了什麼可以吃，就把字吃掉了。補頁人，念給牠聽！",
+      "en": "It is a bookworm. It eats dust, not words. But it forgot. Read its name, please! I will stand by you.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "battle",
+      "foe": "bookworm",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "書蠹打了一個小小的嗝。字從牠嘴裡一個一個飛出來，飛回波頓的信上。牠很不好意思，趴在盒蓋上，把灰塵都舔乾淨了。",
+      "en": "The bookworm makes a small sound. \"Hic!\" The words fly out and go back to the letters. Then it eats all the dust on the box.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "可是信都亂了，分不出是哪一年寫的。波頓抓抓頭：「我只記得，一開始我寫得很客氣，也寫得很長。」",
+      "en": "But now the letters are all mixed up. \"My first letters were long and nice,\" says Boton.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "幫波頓把信排好。哪一封最早寫，哪一封最晚寫？",
+      "items": [
+        "「書塔諸位先生：鎮史核對好了嗎？不急，不急。麵包好吃嗎？」",
+        "「書塔諸位先生：鎮史好了嗎？春天忙，慢慢來沒關係。」",
+        "「鎮史好了嗎？孩子們想看。」",
+        "「鎮史好了嗎？」",
+        "「好了嗎？」"
+      ],
+      "hint": "想想看，一個人問了好多年，信會越寫越怎樣？",
+      "explanation": "波頓說他一開始寫得客氣，也寫得長。後來每年都等不到，信就越寫越短，最後只剩下三個字。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "波頓的盒子",
+      "text": "【第一年春天　波頓寄】\n書塔諸位先生：鎮史核對好了嗎？不急，不急。麵包好吃嗎？\n【回條】來信收到。貴鎮鎮史，核對中。\n\n【第七年春天　波頓寄】\n鎮史好了嗎？孩子們想看。\n【回條】來信收到。貴鎮鎮史，核對中。\n\n【第八年春天　波頓寄】\n去年冬天，北邊雪崩，有好多人住進我們鎮上。這件事很重要，我想寫進鎮史。書不在，要寫在哪裡？\n【回條】來信收到。貴鎮鎮史，核對中。\n\n【第二十一年春天　波頓寄】\n好了嗎？\n【回條】來信收到。貴鎮鎮史，核對中。\n\n【盒蓋裡面的小字】\n回條，二十一張。麵包，沒有回答。",
+      "glossary": [
+        {
+          "word": "諸位",
+          "meaning": "各位，很有禮貌的說法"
+        },
+        {
+          "word": "貴鎮",
+          "meaning": "你們的鎮，很有禮貌的說法"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-town-book-p02-1",
+          "level": "infer",
+          "prompt": "波頓的信，為什麼越寫越短？",
+          "choices": [
+            "問了好多年，一直沒有結果",
+            "書塔規定信不可以太長",
+            "他忘了要問什麼事",
+            "紙越來越貴，要省著用"
+          ],
+          "answer": 0,
+          "explanation": "二十一年來，他收到的都是同一句「核對中」。寫得再客氣、再清楚，回答都一樣，他就越寫越短了。"
+        },
+        {
+          "id": "m3-town-book-p02-2",
+          "level": "infer",
+          "prompt": "第八年的信裡，波頓問了一個問題。書塔回答了嗎？",
+          "choices": [
+            "回答了，叫他寫在別的本子上",
+            "回答了，說馬上把書還給他",
+            "沒有，回條跟別年一模一樣",
+            "沒有，那一年沒有寄回條來"
+          ],
+          "answer": 2,
+          "explanation": "他問：「書不在，要寫在哪裡？」回條還是那一句「核對中」，沒有回答他的問題。"
+        },
+        {
+          "id": "m3-town-book-p02-3",
+          "level": "interpret",
+          "prompt": "從二十一張回條看，書塔的人最可能是怎麼回信的？",
+          "choices": [
+            "每次都把信仔細讀完再回",
+            "等書核對好了才寄回條",
+            "派人到石磨鎮來看一看",
+            "沒有看內容，就寄同一張"
+          ],
+          "answer": 3,
+          "explanation": "不管波頓問什麼，回條上的字都一樣，連麵包好不好吃也沒有回答。看起來沒有人好好讀過他的信。"
+        }
+      ],
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "書塔那麼仔細，慢一點是應該的。",
+      "en": "The Book Tower is very careful. It is OK to be slow.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "慢一點，是慢二十一年喔？",
+      "en": "Slow? For twenty-one years?",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "波頓沒有回答，把回條一張一張疊好，疊得很整齊。最後一張是今年春天的。疊完，他說起鎮史出門的那一天。",
+      "en": "Boton does not answer. He puts the papers back, one by one. Then he talks about the day the book went away.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "全鎮送鎮史出門",
+      "text": "「那天跟過節一樣。」波頓說。\n\n書塔的馬車停在橋頭，黑亮黑亮的，連輪子都擦過。書吏穿著白袍子，說話好有禮貌。他說，書塔要把全國的書都核對一遍，錯的改過來，以後就不會再有人弄錯了。\n\n「大家聽了都好高興。」波頓說，「我們的書，書塔也要看耶！」\n\n那本鎮史好舊了，封面是一塊牛皮。第一頁寫著誰蓋了第一間屋子。中間有一頁，記著磨坊的石牛是哪一年來的。有一頁只有一行字：「今天沒有事，天氣很好。」不知道是誰寫的，全鎮的人都最喜歡那一頁。\n\n出門那天早上，每一家都跑來翻一翻。湯瑪找到他爺爺的名字。貝嬸找到她家第一隻鵝，高興得把那一行念了三遍。鐵匠杜根的爸爸找了半天，只找到一句：「鐵匠今天又打壞一把鋤頭。」他要書吏把那一句塗掉，書吏說不可以，寫下來的事就要留著。\n\n波頓也去翻了。他剛當上鎮長，還沒有做過什麼事，書上沒有他的名字。\n\n「最後面還有四頁空白。」他說，「我問書吏，要不要先把那四頁寫滿。書吏說不用，核對好就還，很快。」\n\n大家用三層布把書包好，放進箱子裡。波頓又跑回家，拿了一條剛出爐的麵包，塞在布包旁邊，怕書吏路上肚子餓。\n\n馬車過了橋，孩子們跟著跑，一直跑到路標那裡。有人喊：「要快點回來喔！」\n\n那是喊給書聽的。\n\n小龍問：「那後來的事，寫在哪裡？」\n\n波頓看著盒子，好久沒有說話。\n\n「沒有寫。」他說，「每一年都有人來問我，要不要先記在別的地方。我都說，不用，書快回來了。」",
+      "next": "b12a"
+    },
+    "b12a": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "二十一年都沒有核對好？他們是不是把書弄丟了，不敢講？",
+      "en": "Did they lose the book? Are they afraid to tell us?",
+      "next": "b12b"
+    },
+    "b12b": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "不會，不會。那是書塔啊。……應該不會吧？",
+      "en": "No, no. It is the Book Tower. They would not. Would they?",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那麼，雪崩、投麥粒，還有門是誰打開的，鎮史上都沒有？",
+      "en": "So the snow, the vote, and the open door are not in the book?",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "……都沒有。二十一年的事，一件也沒有寫。",
+      "en": "No. Twenty-one years. Nothing.",
+      "next": "b14a"
+    },
+    "b14a": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "那我生出來那天，有沒有寫？",
+      "en": "And the day I was born? Is it in the book?",
+      "next": "b14b"
+    },
+    "b14b": {
+      "type": "narration",
+      "text": "波頓翻了翻盒子，好像那一天會夾在回條裡面。他搖搖頭。小布今年八歲，學舍裡每一個孩子，都是鎮史送走以後才出生的。",
+      "en": "Boton looks in his box. He shakes his head. All the children in the school are younger than twenty-one.",
+      "next": "b14c"
+    },
+    "b14c": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "一個都沒有？那以後的人怎麼知道有我？",
+      "en": "None of us? Then how will people know about me?",
+      "next": "b14d"
+    },
+    "b14d": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "你的天氣本上有。你自己寫的，第一頁就有你的名字。",
+      "en": "Your name is in your weather book. You wrote it yourself.",
+      "next": "b14e"
+    },
+    "b14e": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "對，鵝的名字也有。",
+      "en": "The goose is in it, too.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我還想請教您一件事。寄信到塔裡去，都會收到回條嗎？",
+      "en": "May I ask one more thing? When you write to a tower, do you always get a paper back?",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "波頓把盒子抱得緊緊的。「咳。」他說，「書塔……書塔會。別的塔，我就不清楚了。」他已經好多天沒有咳嗽了。",
+      "en": "Boton holds his box close. \"Ahem,\" he says. \"The Book Tower does. I do not know about the others.\" It is his first \"ahem\" in many days.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你們走到糧倉前面。湯瑪正在掃地，葛羅也跟過來了，還在生橋的氣。你把鎮史查不到的事告訴湯瑪。",
+      "en": "You go to the grain house. Thomas is cleaning. Garo comes, too. You tell Thomas about the book.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "那年冬天的事……等一下。我床底下好像還有一本。",
+      "en": "That winter? Wait. I think there is another book. It is under my bed.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "床底下有一本鎮史？",
+      "en": "The town book is under your bed?",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "不是鎮史啦，那是我自己記的。每天晚上鎖門以前，我就寫幾行。那時候書塔也來收，我嫌字太醜，不好意思拿出來。",
+      "en": "No, no. It is my own book. I wrote a little every night. The Book Tower wanted all our books. But my words were ugly. So I hid it.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "這麼說，寫得漂亮的都送走了，只有它還在。",
+      "en": "So all the pretty books are gone. Only the ugly one is still here.",
+      "next": "c05a"
+    },
+    "c05a": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "你的字有多醜？",
+      "en": "How ugly are your words?",
+      "next": "c05b"
+    },
+    "c05b": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "我寫「麥」，蘿絲看成「變」。我寫「鎖門」，她看成「銷魚」。她說，怎麼每天晚上都在賣魚。",
+      "en": "I write \"lock the door.\" Rose reads \"sell the fish.\" She says, \"Why do you sell fish every night?\"",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "黛恩老師不知道什麼時候也來了，手上還拿著那張借條。波頓抱著盒子站在她旁邊，眼睛忽然亮了起來。",
+      "en": "The teacher is here, too. Boton stands next to her with his box. His eyes are bright.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "有錯字沒關係！把它也送去書塔，請他們核對，改得漂漂亮亮的！",
+      "en": "Send it to the Book Tower! They can make it pretty!",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "choice",
+      "prompt": "大家都看著你。湯瑪的夜帳要不要送去書塔？你要怎麼說？",
+      "options": [
+        {
+          "text": "「先不要送。我們自己先讀完。」",
+          "next": "c09",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "night-book-kept"
+            }
+          ]
+        },
+        {
+          "text": "「要送也可以。先抄一份，留在鎮上。」",
+          "next": "c10",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "night-book-copied"
+            }
+          ]
+        }
+      ]
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我也這樣想。鎮上的事，鎮上的人先看，看不懂的再去問別人。",
+      "en": "I think so, too. It is our story. We should read it first.",
+      "next": "c11"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "好辦法。原來的留在家裡，抄好的送出去。要是二十一年前也抄一份，就好了。",
+      "en": "Good idea. We keep the old one. We send a new one. I wish we did that twenty-one years ago.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "……也對。那條麵包，我到現在還不知道好不好吃。",
+      "en": "You are right. And I still do not know about the bread.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "下次有麵包，送來給我核對！我當天就會回答你。",
+      "en": "Next time, give the bread to me! I will check it the same day.",
+      "next": "c12a"
+    },
+    "c12a": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "書還沒回來，我們可以先自己寫嗎？寫在別的紙上就好。",
+      "en": "The book is not here. Can we write on other paper?",
+      "next": "c12b"
+    },
+    "c12b": {
+      "type": "narration",
+      "text": "黛恩老師從口袋裡掏出四張白紙，跟鎮史後面的空白剛好一樣多。大家就趴在糧倉的石階上，一個一個輪流寫。",
+      "en": "The teacher has four pieces of paper. Everyone sits on the stone steps. They write, one after another.",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "還沒寫進鎮史的事",
+      "text": "【第一張　十四年前的冬天】\n北邊雪崩，有好多人走到我們鎮上。大家投麥粒，決定把門打開。那時候我投了黑的。　波頓\n\n【第二張　後來的冬天】\n學舍住滿了人。大鍋一天煮兩次。　黛恩\n（我送鵝蛋去的那天，看見煮了三次。　貝嬸）\n\n【第三張　今年】\n四百二十六年十月二十日，下大雨，街上晒的麥子溼了幾袋。鵝知道，籤不知道。　小布\n\n【第四張】\n空白。留給還沒有想起來的事。\n\n【老師的提醒】\n寫的人要簽名。\n聽別人說的，要寫是誰說的。\n兩個人記得不一樣，兩種都留著，不要塗掉。",
+      "glossary": [
+        {
+          "word": "雪崩",
+          "meaning": "山上的雪一大片滑下來"
+        },
+        {
+          "word": "簽名",
+          "meaning": "寫上自己的名字"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-town-book-p03-1",
+          "level": "retrieve",
+          "prompt": "「四百二十六年下大雨」這一件事，是誰寫的？",
+          "choices": [
+            "波頓",
+            "貝嬸",
+            "小布",
+            "湯瑪"
+          ],
+          "answer": 2,
+          "explanation": "第三張的最後簽著「小布」。老師說寫的人要簽名，所以查得到。"
+        },
+        {
+          "id": "m3-town-book-p03-2",
+          "level": "interpret",
+          "prompt": "大鍋一天煮幾次，兩個人說的不一樣。她們怎麼處理？",
+          "choices": [
+            "把比較小的數字塗掉",
+            "兩種說法都寫下來",
+            "投麥粒決定誰才對",
+            "等書塔來告訴她們"
+          ],
+          "answer": 1,
+          "explanation": "「兩次」後面加寫了「看見煮了三次」，沒有塗掉前面那句。老師的提醒也說：「兩種都留著。」"
+        },
+        {
+          "id": "m3-town-book-p03-3",
+          "level": "evaluate",
+          "prompt": "為什麼要寫清楚「是聽誰說的」？",
+          "choices": [
+            "這樣字比較多，看起來比較厲害",
+            "說錯話的人就要受罰",
+            "書塔規定每一句都要寫",
+            "以後有人不確定，還可以去問他"
+          ],
+          "answer": 3,
+          "explanation": "知道話是從誰那裡來的，後來的人就能再去問、再去查。只寫「聽說」，就沒有地方可以查了。"
+        }
+      ],
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "天快黑了，大家收好紙，各自回家。湯瑪沒有走。他左看看，右看看，把掃帚抱在胸前，招手叫你們靠過來。",
+      "en": "Everyone laughs and goes home. But Thomas stays. He looks left. He looks right. He waves at you to come closer.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "我想起一件事。我說了，你們不要笑。",
+      "en": "I remember something. Please do not laugh.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "那年冬天，我一直以為，糧倉裡有鬼。夜帳裡面，每一天都有寫。",
+      "en": "That winter, I thought there was a ghost in the grain house. I wrote about it every night.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "鬼、鬼會吃餅嗎？",
+      "en": "A gh-ghost? Does it eat bread?",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "小龍躲到希爾薇的斗篷底下，只露出一截尾巴。你在《旅人手札》裡寫下今天的事。寫完，你把「還沒還」那一張借條，也照樣抄了下來。",
+      "en": "The dragon hides under Sylvie's cape. You can only see its tail. You write about today in your book. You write down the paper from the shelf, too.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "still-checking",
+      "title": "鎮史還在核對",
+      "entry": "我們想查那年冬天的麥子，書架上卻空了一格。鎮史被書塔借去核對，二十一年沒有還。波頓年年寫信去問，信越寫越短，回條上永遠是同一句「核對中」。雪崩和投麥粒的事，誰也沒有寫下來。幸好湯瑪嫌自己的字醜，把夜帳藏在床底下，現在只有它還在。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

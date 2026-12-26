@@ -1136,6 +1136,12 @@ m3-growing-granary/c08.mp3	narrator	Thomas comes in with his book. The last two 
 m3-growing-granary/c09.mp3	thomas	The end of that winter is in there. I wrote it. But I forgot it.
 m3-growing-granary/c10.mp3	narrator	Rose tells everyone to step back. She holds the book over the hot pot. She waits. Then the two pages slowly open.
 m3-growing-granary/c11.mp3	thomas	The song says one hundred carts of wheat. My book says no carts. It only has these bowls. Bowl by bowl, we got to spring.
+m3-growing-granary/c11y.mp3	narrator	Rose brings in Beth and the cobbler. The dragon asks them, "It was you! Why did you say it was the Scale Tower?"
+m3-growing-granary/c11b.mp3	elder	We gave it at night. We were shy. People asked us. We said, "The Scale Tower sent it."
+m3-growing-granary/c11c.mp3	elder	We said it many, many times. Then we believed it, too.
+m3-growing-granary/c11d.mp3	cobbler	Everyone learned the song from me. I will change it. No carts. Just cats and bowls!
+m3-growing-granary/c11e.mp3	dragon	How many times do we stomp?
+m3-growing-granary/c11f.mp3	cobbler	No stomping! The cat will run away.
 m3-growing-granary/c11x.mp3	thomas	Let us write it all again. First, Lord Glenn wrote on the wall. Ten days later, the mountain snow came down.
 m3-growing-granary/c11a.mp3	narrator	Thomas puts the paper in his book. He reads it and smiles. Then he reads the last line again. Now he does not smile.
 m3-growing-granary/c12.mp3	dragon	The last bag! Did you go back for it?
@@ -1149,11 +1155,17 @@ m3-growing-granary/d03.mp3	narrator	Thomas takes one step. Bang! The tree hits t
 m3-growing-granary/d04.mp3	narrator	"Winter," says the tree slowly. "It is still winter. You cannot have it. Nobody can." It holds the jar tight.
 m3-growing-granary/d05.mp3	dragon	It is not a bad tree. It is keeping something safe.
 m3-growing-granary/d06.mp3	sylvie	It does a good job. But it forgot about spring. Everyone, step back. You read. I will stand by you.
-m3-growing-granary/d08.mp3	narrator	The ice turns to water. The old tree looks down at Thomas. It looks for a long time. "There is snow on your head, too," it says.
+m3-growing-granary/d08.mp3	narrator	Now it knows its name. But it does not open its arms. "It is still winter," it says.
+m3-growing-granary/d08a.mp3	narrator	You read its name again. It nods. It does not move. The name is not enough this time.
+m3-growing-granary/d08b.mp3	narrator	Thomas walks out. Sylvie wants to stop him. He takes off his hat.
+m3-growing-granary/d08c.mp3	thomas	Spring came. The snow turned to water. The people from the north went home. They held our hands.
+m3-growing-granary/d08d.mp3	thomas	We put twenty bags in the ground. The fields were all green. We never needed this last bag.
+m3-growing-granary/d08e.mp3	narrator	The tree thinks for a long time. "No more snow?" it asks. "That snow stopped long ago," says Thomas. "You can let go."
+m3-growing-granary/d08f.mp3	narrator	Water runs down the tree. It looks at the white hair of Thomas. "Why is there snow on your head?" it asks.
 m3-growing-granary/d09.mp3	thomas	I am old now. I said, "I will come in spring." I am fourteen springs late.
 m3-growing-granary/d10.mp3	narrator	"I slept too long, too," says the tree. It slowly opens its arms. "Here you are. The mouse came three times. It got nothing."
-m3-growing-granary/d10a.mp3	narrator	The tree thinks. "What about the wheat in the field? Did it grow?" It listens for the answer.
-m3-growing-granary/d10b.mp3	thomas	It did! Twenty bags. The field was all green. That autumn, the grain house was full again.
+m3-growing-granary/d10a.mp3	narrator	"And then?" asks the tree. "What about the green fields? Did the wheat grow?"
+m3-growing-granary/d10b.mp3	thomas	It did! The fields were gold. That autumn, the grain house was full again.
 m3-growing-granary/d10c.mp3	narrator	"That is good," says the tree. A little green leaf comes out on its hand. It looks and looks at it.
 m3-growing-granary/d11.mp3	narrator	The jar is heavy. Sylvie and Thomas carry it. They stop to rest many times. The old tree waves goodbye with a little branch.
 m3-growing-granary/d12.mp3	thomas	It is almost dark. Tonight, let us watch the bucket again.
@@ -1945,6 +1957,62 @@ m3-stone-measure/c12a.mp3	thomas	That rider was in a hurry. He had a big hat. I 
 m3-stone-measure/c13.mp3	dragon	What about the first letter? Lord Glenn is so nice. Why did he not write back?
 m3-stone-measure/c14.mp3	sylvie	I think so, too. Maybe the letter got lost on the road. Let us ask the next rider.
 m3-stone-measure/c15.mp3	narrator	On the way back, the dragon wants half of your bread. You give it the big half. You keep the small one in your book.
+m3-town-book/a01.mp3	narrator	The rain is over. You still have a question. There were no carts. So where did the wheat come from? You have an idea.
+m3-town-book/a02.mp3	sylvie	Every town has a big book about its past. That winter must be in it.
+m3-town-book/a03.mp3	narrator	You go to the school. The teacher looks on the top shelf. There is an empty place. There is only a small paper.
+m3-town-book/a03a.mp3	woman	I cannot see the words now. Somebody took the book. What does it say?
+m3-town-book/a04.mp3	narrator	You read it. The words come back, one by one. Garo, Thomas, and Boton come to look. They all read three small words.
+m3-town-book/a05.mp3	narrator	One word is written two times. But you say it in two ways! Boton reads it wrong. Garo reads it wrong, too. So does the dragon.
+m3-town-book/a06.mp3	dragon	What? Which child?
+m3-town-book/a07.mp3	woman	The first one means "still not." The second one means "give back." They still did not give it back.
+m3-town-book/a08.mp3	shipwright	Twenty-one years? Now I know! Beth and I had a fight. Who built the bridge? I wanted to look in the book.
+m3-town-book/a08a.mp3	woman	This place was empty when I came. I did not know. I put flowers there.
+m3-town-book/a08b.mp3	thomas	The flowers were pretty. I forgot about the book, too.
+m3-town-book/a08c.mp3	narrator	You touch the empty place. The wood is dark there. You can still see where the big book was.
+m3-town-book/a09.mp3	sylvie	Mayor Boton, your name is on the paper. How did you ask them?
+m3-town-book/a10.mp3	ruben	Ahem. I kept every letter. Wait for me at the table outside. I will get my box.
+m3-town-book/b01.mp3	narrator	Boton brings a flat box. He cleans it with his sleeve. "Here are my letters. And here are their answers," he says.
+m3-town-book/b02.mp3	ruben	The Book Tower checks books for everyone. That is a good thing! I gave them our book. I gave them some bread, too.
+m3-town-book/b03.mp3	narrator	He opens the box. He stops. There are no words on his letters. There are only small holes. Something moves in the corner.
+m3-town-book/b04.mp3	dragon	A bug! A fat bug! There are words in its tummy!
+m3-town-book/b05.mp3	ruben	This spring, their letter was so fat. I was happy. I thought it was a long letter. It was only a bug.
+m3-town-book/b06.mp3	sylvie	It is a bookworm. It eats dust, not words. But it forgot. Read its name, please! I will stand by you.
+m3-town-book/b08.mp3	narrator	The bookworm makes a small sound. "Hic!" The words fly out and go back to the letters. Then it eats all the dust on the box.
+m3-town-book/b09.mp3	narrator	But now the letters are all mixed up. "My first letters were long and nice," says Boton.
+m3-town-book/b10.mp3	ruben	The Book Tower is very careful. It is OK to be slow.
+m3-town-book/b11.mp3	dragon	Slow? For twenty-one years?
+m3-town-book/b12.mp3	narrator	Boton does not answer. He puts the papers back, one by one. Then he talks about the day the book went away.
+m3-town-book/b12a.mp3	dragon	Did they lose the book? Are they afraid to tell us?
+m3-town-book/b12b.mp3	ruben	No, no. It is the Book Tower. They would not. Would they?
+m3-town-book/b13.mp3	sylvie	So the snow, the vote, and the open door are not in the book?
+m3-town-book/b14.mp3	ruben	No. Twenty-one years. Nothing.
+m3-town-book/b14a.mp3	boy	And the day I was born? Is it in the book?
+m3-town-book/b14b.mp3	narrator	Boton looks in his box. He shakes his head. All the children in the school are younger than twenty-one.
+m3-town-book/b14c.mp3	boy	None of us? Then how will people know about me?
+m3-town-book/b14d.mp3	woman	Your name is in your weather book. You wrote it yourself.
+m3-town-book/b14e.mp3	boy	The goose is in it, too.
+m3-town-book/b15.mp3	sylvie	May I ask one more thing? When you write to a tower, do you always get a paper back?
+m3-town-book/b16.mp3	narrator	Boton holds his box close. "Ahem," he says. "The Book Tower does. I do not know about the others." It is his first "ahem" in many days.
+m3-town-book/c01.mp3	narrator	You go to the grain house. Thomas is cleaning. Garo comes, too. You tell Thomas about the book.
+m3-town-book/c02.mp3	thomas	That winter? Wait. I think there is another book. It is under my bed.
+m3-town-book/c03.mp3	sylvie	The town book is under your bed?
+m3-town-book/c04.mp3	thomas	No, no. It is my own book. I wrote a little every night. The Book Tower wanted all our books. But my words were ugly. So I hid it.
+m3-town-book/c05.mp3	woman	So all the pretty books are gone. Only the ugly one is still here.
+m3-town-book/c05a.mp3	shipwright	How ugly are your words?
+m3-town-book/c05b.mp3	thomas	I write "lock the door." Rose reads "sell the fish." She says, "Why do you sell fish every night?"
+m3-town-book/c06.mp3	narrator	The teacher is here, too. Boton stands next to her with his box. His eyes are bright.
+m3-town-book/c07.mp3	ruben	Send it to the Book Tower! They can make it pretty!
+m3-town-book/c09.mp3	woman	I think so, too. It is our story. We should read it first.
+m3-town-book/c10.mp3	woman	Good idea. We keep the old one. We send a new one. I wish we did that twenty-one years ago.
+m3-town-book/c11.mp3	ruben	You are right. And I still do not know about the bread.
+m3-town-book/c12.mp3	dragon	Next time, give the bread to me! I will check it the same day.
+m3-town-book/c12a.mp3	boy	The book is not here. Can we write on other paper?
+m3-town-book/c12b.mp3	narrator	The teacher has four pieces of paper. Everyone sits on the stone steps. They write, one after another.
+m3-town-book/c13.mp3	narrator	Everyone laughs and goes home. But Thomas stays. He looks left. He looks right. He waves at you to come closer.
+m3-town-book/c14.mp3	thomas	I remember something. Please do not laugh.
+m3-town-book/c15.mp3	thomas	That winter, I thought there was a ghost in the grain house. I wrote about it every night.
+m3-town-book/c16.mp3	dragon	A gh-ghost? Does it eat bread?
+m3-town-book/c17.mp3	narrator	The dragon hides under Sylvie's cape. You can only see its tail. You write about today in your book. You write down the paper from the shelf, too.
 m3-walking-griffin/a03.mp3	shepherd	They are not mine.
 m3-walking-griffin/a04.mp3	sylvie	What is not yours?
 m3-walking-griffin/a05.mp3	shepherd	The sheep. Everybody asks. I only watch them for someone.

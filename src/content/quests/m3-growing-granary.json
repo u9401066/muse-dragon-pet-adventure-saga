@@ -10,11 +10,13 @@
   "giver": "湯瑪",
   "note": "那年冬天，糧倉門邊的麵粉桶每天早上都多出幾碗。湯瑪一直以為有鬼，想請你們照著他的夜帳查一查。",
   "needs": [
-    "done:m3-sky-slip"
+    "done:m3-town-book"
   ],
   "cast": {
     "shipwright": "葛羅",
-    "woman": "黛恩"
+    "woman": "黛恩",
+    "elder": "貝嬸",
+    "cobbler": "柯提"
   },
   "beats": [
     {
@@ -250,7 +252,7 @@
     "a07": {
       "type": "line",
       "speaker": "thomas",
-      "text": "昨天我在床底下找到它。我想弄清楚一件事：從第四十六天起，全鎮一天只用兩袋麥子。那麼多人，兩袋怎麼夠吃？",
+      "text": "就是床底下那一本，我昨天翻出來了。我想弄清楚一件事：從第四十六天起，全鎮一天只用兩袋麥子。那麼多人，兩袋怎麼夠吃？",
       "en": "It was under my bed. Look at day forty-six. We used only two bags a day. How can two bags be enough?",
       "next": "a08"
     },
@@ -908,6 +910,47 @@
       "expr": "gentle",
       "text": "歌裡唱一百車麥子，我的帳上連一車也沒有。原來是大家一碗一碗省下來，才一起撐到雪融的。",
       "en": "The song says one hundred carts of wheat. My book says no carts. It only has these bowls. Bowl by bowl, we got to spring.",
+      "next": "c11y"
+    },
+    "c11y": {
+      "type": "narration",
+      "text": "蘿絲跑出門去，把貝嬸和皮匠柯提也拉了進來。小龍問他們：「明明是你們送的，為什麼要說是衡塔送的？」",
+      "en": "Rose brings in Beth and the cobbler. The dragon asks them, \"It was you! Why did you say it was the Scale Tower?\"",
+      "next": "c11b"
+    },
+    "c11b": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "半夜送麵粉，誰好意思說啊？有人問，我們就說是衡塔送的。這樣大家都不用謝來謝去。",
+      "en": "We gave it at night. We were shy. People asked us. We said, \"The Scale Tower sent it.\"",
+      "next": "c11c"
+    },
+    "c11c": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "說久了，自己也信了。後來要算什麼，大家就說，交給衡塔就好，它那麼會送。",
+      "en": "We said it many, many times. Then we believed it, too.",
+      "next": "c11d"
+    },
+    "c11d": {
+      "type": "line",
+      "speaker": "cobbler",
+      "text": "歌是我傳開的，我來改。「衡塔送麥，百車進了鎮」……改成「半夜找貓，幾十碗進了桶」。",
+      "en": "Everyone learned the song from me. I will change it. No carts. Just cats and bowls!",
+      "next": "c11e"
+    },
+    "c11e": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那要跺幾下腳？",
+      "en": "How many times do we stomp?",
+      "next": "c11f"
+    },
+    "c11f": {
+      "type": "line",
+      "speaker": "cobbler",
+      "text": "不可以跺。跺了，貓會跑掉。",
+      "en": "No stomping! The cat will run away.",
       "next": "c11x"
     },
     "c11x": {
@@ -1020,8 +1063,46 @@
     },
     "d08": {
       "type": "narration",
-      "text": "老樹人想起自己的名字了。樹皮上的霜化成水，一滴一滴流下來。牠低下頭，看看懷裡的陶甕，又看看湯瑪的白頭髮，問：「你的頭上，怎麼也下雪了？」",
-      "en": "The ice turns to water. The old tree looks down at Thomas. It looks for a long time. \"There is snow on your head, too,\" it says.",
+      "text": "名字想起來了，樹皮上的霜也化了一點，可是兩隻手臂抱得更緊。「我的名字我知道。」老樹人說，「可是春天還沒有來。」",
+      "en": "Now it knows its name. But it does not open its arms. \"It is still winter,\" it says.",
+      "next": "d08a"
+    },
+    "d08a": {
+      "type": "narration",
+      "text": "你又念了一次。牠點點頭，還是不動。這一次，光是把字念對還不夠。",
+      "en": "You read its name again. It nods. It does not move. The name is not enough this time.",
+      "next": "d08b"
+    },
+    "d08b": {
+      "type": "narration",
+      "text": "湯瑪從盾牌後面走出來。希爾薇想拉住他，他搖搖頭，把帽子拿下來，抱在胸前。",
+      "en": "Thomas walks out. Sylvie wants to stop him. He takes off his hat.",
+      "next": "d08c"
+    },
+    "d08c": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "春天來過了。三月四日，屋簷滴了一整夜的水。北邊的人一家一家回去，在門口跟我們握手。",
+      "en": "Spring came. The snow turned to water. The people from the north went home. They held our hands.",
+      "next": "d08d"
+    },
+    "d08d": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "二十袋麥子種下去，田裡全是綠的。你守的這一袋，最後沒有人需要動它。",
+      "en": "We put twenty bags in the ground. The fields were all green. We never needed this last bag.",
+      "next": "d08e"
+    },
+    "d08e": {
+      "type": "narration",
+      "text": "老樹人聽完，過了很久才說：「那麼，雪不會再掉下來了？」「那一年的雪，早就停了。」湯瑪說，「你可以放手了。」",
+      "en": "The tree thinks for a long time. \"No more snow?\" it asks. \"That snow stopped long ago,\" says Thomas. \"You can let go.\"",
+      "next": "d08f"
+    },
+    "d08f": {
+      "type": "narration",
+      "text": "霜化成水，一滴一滴流下來。老樹人低下頭，看看湯瑪的白頭髮，問：「你的頭上，怎麼也下雪了？」",
+      "en": "Water runs down the tree. It looks at the white hair of Thomas. \"Why is there snow on your head?\" it asks.",
       "next": "d09"
     },
     "d09": {
@@ -1040,16 +1121,16 @@
     },
     "d10a": {
       "type": "narration",
-      "text": "牠又問：「那年你種進田裡的麥子，後來有沒有發芽？我一直很想知道。」",
-      "en": "The tree thinks. \"What about the wheat in the field? Did it grow?\" It listens for the answer.",
-      "listen": "grow",
-      "next": "d10b"
+      "text": "牠又問：「田裡綠了以後呢？後來怎麼樣了？我一直很想知道。」",
+      "en": "\"And then?\" asks the tree. \"What about the green fields? Did the wheat grow?\"",
+      "next": "d10b",
+      "listen": "grow"
     },
     "d10b": {
       "type": "line",
       "speaker": "thomas",
-      "text": "發芽了！二十袋都種下去，整片田都是綠的。那年秋天，我們的糧倉又裝滿了。",
-      "en": "It did! Twenty bags. The field was all green. That autumn, the grain house was full again.",
+      "text": "後來變成金黃色的。那年秋天，我們的糧倉又裝滿了，大門差一點關不起來。",
+      "en": "It did! The fields were gold. That autumn, the grain house was full again.",
       "next": "d10c"
     },
     "d10c": {
