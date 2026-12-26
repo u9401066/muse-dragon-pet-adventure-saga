@@ -11,7 +11,7 @@
   "giver": "巴特",
   "note": "穀窖的石門一推就叫得好難聽。一張方子說用熱布包，一張說千萬不要用熱水，巴特和朵拉為了這個吵了起來。",
   "needs": [
-    "done:m5-count-together"
+    "done:m5-why-not-grab"
   ],
   "cast": {
     "elder": "朵拉"

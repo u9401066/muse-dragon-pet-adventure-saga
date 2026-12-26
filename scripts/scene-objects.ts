@@ -58,7 +58,7 @@ export function report(): string {
   const cells = (r: Row[]) => [n(r, (x) => x.kind === '人物'), n(r, (x) => x.kind === '物件' || x.kind === '建築'), n(r, (x) => x.kind === '失名者'), n(r, (x) => x.kind === '可以打開'), n(r, (x) => x.triggers.length > 0), n(r, (x) => x.needText), n(r, (x) => x.needArt)];
   for (const { z, rows } of data) out += line([`${z.name}（${z.grade} 年級）`, ...cells(rows)]);
   out += line(['**合計**', ...cells(data.flatMap((d) => d.rows))]);
-  out += '\n同一位人物在不同支線出現會各算一次。其餘章節（三、五年級暑假，四、六年級與國一）只有大綱，場景還沒排，見 [`chapters.md`](chapters.md)。\n';
+  out += '\n同一位人物在不同支線出現會各算一次。四、六年級與國一的支線還沒有大綱，場景還沒排，見 [`chapters.md`](chapters.md)。\n';
   const folk = new Map<string, { code: string; art: string; at: Set<string> }>();
   for (const { z, rows } of data) for (const r of rows) if (r.needArt && r.kind === '人物') { const e = folk.get(r.name) ?? { code: PEOPLE[r.name] ?? '—', art: r.art, at: new Set<string>() }; e.at.add(z.name); folk.set(r.name, e); }
   const talkers = quests.flatMap((q) => Object.values(q.nodes).flatMap((k) => (k.type === 'line' || k.type === 'testify') && q.cast?.[k.speaker] ? [q.cast[k.speaker]!] : []));

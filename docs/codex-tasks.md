@@ -7,6 +7,24 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 **每個場景有哪些人、物件、觸發什麼、還缺哪張圖，看 [`scene-objects.md`](scene-objects.md)**（程式產生，永遠是最新的）。
 **整部作品要畫什麼，看 [`production-list.md`](production-list.md)**（怪物、塔主、場景、人物四張總表，分七批）。本檔是目前這一批的細節。
 
+## 四、六年級新增的圖（0.4.0，2026-12-26）
+
+四年級四章、六年級衡塔與星塔的主線已經放進遊戲，圖還是借用或墨線暫代。以下和下一節的工作包都互不衝突，可以同時做，一包一條分支。六年級下學期起與國一還在審稿，圖等下一批清單。
+
+| 順序 | 分支 | 內容 | 清單在哪裡 |
+|---|---|---|---|
+| 1 | `foes-040` | 十五隻新對手，每隻三張（`blank`、`charge`、`restored`）加紋章。先畫四年級五隻：`beam-giant`、`lamp-moth`、`scraped-sheep`、`river-serpent`、`waiting-boots`，再畫六年級五隻：`scale-sentinel`、`star-hound`、`quill-harpy`、`tide-choir`、`last-footprint` | [`monster-list.md`](monster-list.md) |
+| 1 | `stage-040` | 戰鬥背景，檔名 `assets/battle/<地點>.webp`，規格同 `thunder-cliff.webp`。先畫七井礦場 `seven-wells`、晚鐘號 `evening-bell`、羊皮紙坊 `parchment-mill`、雲上牧場 `cloud-pasture`、舊渡口 `old-ferry`，再畫衡塔 `scale-tower`、星塔 `star-tower`、北倉鎮 `north-store` | 地點的樣子看 `src/content/maps/<地點>.json` 與 [`production-list.md`](production-list.md) |
+| 2 | `pages-g4` | 四年級主線插圖，還缺 86 張 | [`scene-list.md`](scene-list.md)「四年級」四節 |
+| 2 | `pages-main-g3`、`pages-main-g5` | 三、五年級主線改寫後的新插圖，各缺 50 張 | `scene-list.md` 裡 `ch-g3`、`m3`、`ch-g5`、`m5` 開頭 |
+| 3 | `pages-g6-a` | 六年級衡塔、星塔插圖，還缺 36 張 | `scene-list.md`「六年級」 |
+| 3 | `cast-040` | 新人物的立繪和地圖立牌，照清單由上往下畫 | [`scene-objects.md`](scene-objects.md)「要畫的人物」 |
+| 4 | `props-040` | 借用中的地圖物件，先畫七井的秤（粗麻繩吊著，秤桿中間綁鈴鐺）、三號坑口、伙房、晚鐘號的船艙、羊皮紙坊、牧舍 | `scene-objects.md`「要畫的物件」 |
+
+- `lost-courier-horse` 在四年級〈天沒亮有人搬走三袋〉出場時，文字寫灰白色、額頭一塊白的老馬，現有戰鬥圖是棗紅色。請另畫一套灰白老馬，檔名加 `-grey`，不要改原圖。
+- 葛蘭在四年級沒有出場，任何一張都不要畫他。門後的女人只畫門縫透出來的光，不畫臉。
+- 椅背後面的字、灰渡、刮頁，任何圖都不要畫出來。
+
 ## 現在做這些（0.3.6，2026-12-26）
 
 0.3.6 已出版，`partner-035` 和「交給夥伴」的補丁都已收下，謝謝。還缺這些，互不衝突：
@@ -27,7 +45,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 - 石磨鎮、無聲穀窖、三燈港、雷痕崖的支線插圖 211 張都收到了，謝謝，圖和劇本都對得上。
 - 0.3.3 把故事名、章節名和結局名都改過，畫之前請看最新的劇本。檔名用節點代號，沒有改。
 - 三年級故事改成十四年前，四張還沒畫的圖，數量照新的說明：`m3-eleventh-ring--c03` 十三條布條、`q3-leaf-says--c06` 十一顆豆子和十四本、`q3-sixteen-soles--a01` 十四片、`q3-east-on-top--t01` 十四張。
-- 0.4.0 正在改寫三、五年級主線，並新寫四、六年級與國一。主線的新圖等交班清單出來再畫；支線、路邊故事不受影響。
+- 三、五年級主線已改寫完，四、六年級看上一節。支線、路邊故事不受影響。
 - 要知道還缺哪幾張，執行 `bun assets/runtime/capacity/audit.ts --list`。
 
 ## 0.3.1 的工作包（已由上面取代，留作紀錄）

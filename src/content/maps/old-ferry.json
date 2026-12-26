@@ -6,7 +6,7 @@
   "seq": 2,
   "story": "ch-g4-grass-boat",
   "closed": "往南的草太高，看不到路。先去雲上牧場，請巴肯告訴你怎麼走。",
-  "after": "ch-g4-unseen-river",
+  "after": "m4-extra-boots",
   "water": "mist",
   "epigraph": "船還在，河不見了",
   "rows": [

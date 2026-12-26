@@ -23,7 +23,7 @@ import { Air, drawAir, frameAir, type Lights } from './air.ts';
 import { Clues } from './clues.ts';
 import { drawGround, drawRoom } from './ground.ts';
 import { INK } from './ink.ts';
-import { ABOVE_DECK, boots, deck, emit, hold, stick, type Near, type Ground } from './link.ts';
+import { ABOVE_DECK, attire, boots, deck, emit, hold, stick, type Near, type Ground } from './link.ts';
 import { sheltered } from '../../../assets/map/sightline/view.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
 import { bodyOf, isDrawn, Props, settle, SHEETS, spriteOf } from './props.ts';
@@ -146,7 +146,7 @@ export class ZoneScene extends Phaser.Scene {
       return { x: (o.at[0] + (o.size?.[0] ?? 1) / 2) * TILE, y: (o.at[1] + .5) * TILE };
     };
     this.party.look(room ? -1 : 1);
-    this.party.dragon.setVisible(!data.alone); this.party.guide.setVisible(!data.alone);
+    this.party.dragon.setVisible(!data.alone); this.party.together = !data.alone; this.party.guide.setVisible(!data.alone && !attire.away);
     if (room) this.dusk(room, W, H, lights);
     else {
       const resume = this.textures.exists(blankKey);
@@ -474,7 +474,7 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   /** 幼龍從這一刻起跟著走 */
-  befriend(): void { this.d.alone = false; this.party.dragon.setVisible(true); this.party.guide.setVisible(true); }
+  befriend(): void { this.d.alone = false; this.party.dragon.setVisible(true); this.party.together = true; }
 
   /** 事件解開：墨線從這裡長回整座鎮 */
   restore(redress?: () => void): void {

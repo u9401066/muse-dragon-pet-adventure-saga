@@ -4,7 +4,7 @@
 
 | 東西 | 位置 |
 |---|---|
-| 文字 | `src/content/clues/g3.json`，一條線索一個 `threads` 項目 |
+| 文字 | `src/content/clues/g3.json`、`g4.json`（跑 `bun run content` 就會載入），一條線索一個 `threads` 項目 |
 | 規則 | `src/ui/clues.ts`：走完 `from` 那一篇（有結局），碎片才出現；走完 `answer.from` 就算解開 |
 | 畫面 | `src/ui/Clues.tsx`；每一篇的結尾頁也會寫「手札『線索』多了一條」 |
 | 檢查 | `tests/clues.smoke.ts` |

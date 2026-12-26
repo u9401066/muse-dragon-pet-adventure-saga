@@ -11,7 +11,7 @@
   "giver": "莫里",
   "note": "礦工胡戈託莫里帶一句話給弟弟，弟弟的鐵匠鋪卻搬空了。這一趟要送的東西又特別多，莫里請你幫忙排路線。",
   "needs": [
-    "done:m5-count-together"
+    "done:m5-why-not-grab"
   ],
   "cast": {
     "mori": "莫里"

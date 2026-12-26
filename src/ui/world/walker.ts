@@ -77,6 +77,8 @@ export class Party {
   x: number;
   y: number;
 
+  /** 序章還沒遇見幼龍、希爾薇以前是 false */
+  together = true;
   constructor(private scene: Phaser.Scene, x: number, y: number, size: number, private still: boolean, big = 1) {
     this.x = x; this.y = y;
     this.hero = scene.add.image(x, y, 'player').setOrigin(0.5, PERSON_FOOT);
@@ -161,6 +163,7 @@ export class Party {
   private follow(dt: number): void {
     const { guide } = this, who = this.skins.guide || (guide.scene.textures.exists(attire.suit) ? attire.suit : 'sylvie');
     const goal = this.trail[0] ?? { x: this.x + 26, y: this.y + 2 }, dx = goal.x - guide.x, dy = goal.y - guide.y;
+    guide.setVisible(!attire.away && this.together);
     let ran = 0;
     if (Math.hypot(dx, dy) > 3 && Math.hypot(this.x - guide.x, this.y - guide.y) > 40) {
       const k = Math.min(1, dt * 0.006);

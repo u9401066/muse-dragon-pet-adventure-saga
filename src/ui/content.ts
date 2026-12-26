@@ -158,7 +158,7 @@ export const heartFoe = (b: Breath, layer: number, won: number): Foe => {
 export const heartQuestions = (b: Breath, layer: number, won: number, grade: number, seen: Readonly<Record<string, number>>): Question[] => {
   const level = trialGrade(grade), { subject } = BREATH[b], want = levelsOf(layer, won), fits = (q: Question) => q.type === 'choice' && want.includes(q.difficulty);
   const all = banks.filter((x) => x.grade === level && x.subject === subject).flatMap((x) => x.questions).filter(fits), fresh = all.filter((q) => !seen[q.id]);
-  return [...(fresh.length >= 20 ? fresh : all), ...madeBatch(subject, level, 1, Math.random, [...want])];
+  return [...(fresh.length >= 20 ? fresh : all), ...madeBatch(subject, level, all.length >= 20 ? 1 : 8, Math.random, [...want])];
 };
 /** 早期自編題標成「困難」的其實不難，解咒只用兩個匯入題庫，以及日後編號含 hard 的難題 */
 const REALLY_HARD = /-(hard|hub|cc\d+)-/;

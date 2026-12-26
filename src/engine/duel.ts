@@ -9,7 +9,7 @@ import { adjustDifficulty, breathDamage, comboDamage, slashDamage, type Difficul
 /** HP 是希爾薇與龍共用的體力。孩子在場外念字、選技能。 */
 export const PLAYER_HP = 100;
 /** 心石與解咒另取題庫，不能沿用借來的怪物外觀所屬年級。 */
-export const trialGrade = (grade: number) => grade >= 5 ? 5 : 3;
+export const trialGrade = (grade: number) => Math.min(7, Math.max(3, grade));
 export const gradeLabel = (grade: number) => grade === 7 ? '國一題' : (['', '一', '二', '三', '四', '五', '六'][grade] ?? grade) + '年級題';
 export const difficultyLabel: Record<Difficulty, string> = { 1: '基礎', 2: '中等', 3: '進階' };
 
@@ -33,7 +33,7 @@ export type Intent = 'attack' | 'charge' | 'heavy';
 type Rules = Pick<Foe, 'power' | 'period'> & Partial<Pick<Foe, 'id' | 'kind'>>;
 
 /** 養成帶進戰鬥的實力；mastery 為對手缺的那種氣息的力道 */
-export interface Team { /** 每種氣息的力道 0–100；沒給就都用 mastery */ force?: Partial<Record<Breath, number>>; /** 本命氣息：法術更強，合擊時一起發動 */ attuned?: readonly Breath[]; stage: DragonStage; mastery: number; hunger: number; sylvieLevel: number; /** 龍的等級，讓龍息每一級都長一點 */ level?: number; /** 裝備與技能的加成（gear.ts） */ perks: Perks; /** 技能樹上學會的，兩個人的放在一起 */ arts?: readonly string[]; equipment?: SaveData['equipment'] }
+export interface Team { /** 希爾薇不在，孩子和龍自己上場 */ solo?: boolean; /** 每種氣息的力道 0–100；沒給就都用 mastery */ force?: Partial<Record<Breath, number>>; /** 本命氣息：法術更強，合擊時一起發動 */ attuned?: readonly Breath[]; stage: DragonStage; mastery: number; hunger: number; sylvieLevel: number; /** 龍的等級，讓龍息每一級都長一點 */ level?: number; /** 裝備與技能的加成（gear.ts） */ perks: Perks; /** 技能樹上學會的，兩個人的放在一起 */ arts?: readonly string[]; equipment?: SaveData['equipment'] }
 export const NEW_TEAM: Team = { stage: 'hatchling', mastery: 0, hunger: 100, sylvieLevel: 1, perks: NO_PERKS };
 
 export interface Duel {

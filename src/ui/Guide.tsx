@@ -1,5 +1,6 @@
 /** 「旅伴」面板的狀態頁，與「系統」面板的說明頁 */
 import type { ReactNode } from 'react';
+import { absent } from '../engine/company.ts';
 import { BREATH, BREATHS } from '../engine/breath.ts';
 import { giftText, skillsOf } from '../engine/skilltree.ts';
 import { forged, perksOf } from '../engine/gear.ts';
@@ -28,7 +29,7 @@ export function Companions({ save }: { save: SaveData }) {
   const alone = aloneIn(save), arts = skillsOf(save, 'dragon').map((x) => x.id);
   const card = (code: string, name: string, lines: ReactNode) => { const art = portraitOf(code); return <article className="mate">{art && <img src={art} alt="" />}<div><p><b>{name}</b></p>{lines}</div></article>; };
   return <>
-    {card('sylvie', '希爾薇', <><p>騎士　{sylvie.level} 級</p><Gauge label="經驗" have={s.sylvie.have} want={s.sylvie.want} /><p className="soft">找回名字、走完故事，就會升級。</p></>)}
+    {card('sylvie', '希爾薇', absent('sylvie', save.progress) ? <p className="soft">不在身邊。她的劍和裝備都帶走了。</p> : <><p>騎士　{sylvie.level} 級</p><Gauge label="經驗" have={s.sylvie.have} want={s.sylvie.want} /><p className="soft">找回名字、走完故事，就會升級。</p></>)}
     <ul className="powers">
       <li><span>體力（和{alone ? '你' : '幼龍'}共用）</span><b>{s.hp}</b></li>
       {([[1, '簡單'], [2, '普通'], [3, '困難']] as const).map(([d, name]) => <Row key={d} name={`劍技・答對${name}的題`} stat={s.slash[d]} />)}

@@ -1,4 +1,4 @@
-// 整趟連續試玩：node journey.cjs <年級> ；從新存檔開始，只靠上方文字與「帶路」走完第一部
+// 整趟連續試玩：node journey.cjs <年級> ；從新存檔開始，只靠上方文字與「帶路」走。PART=1/2/3 走到第幾部，VOLUME=4 從第四卷開始
 const {chromium}=require('playwright');const fs=require('fs');const R=require('path').resolve(__dirname,'../..')+'/';
 const grade=+process.argv[2],pick=+(process.argv[3]||0),id='full'+grade,W=390,H=844;const J=f=>JSON.parse(fs.readFileSync(f));
 const dir=d=>fs.readdirSync(R+d).filter(f=>f.endsWith('.json')).map(f=>J(R+d+'/'+f));
@@ -6,6 +6,10 @@ const zones=dir('src/content/maps').filter(z=>z.rows&&z.story),quests=dir('src/c
 const bank={};for(const f of dir('data/questions'))for(const q of f.questions)if(q.choices)(bank[q.prompt]??=[]).push(q.choices[q.answer]);
 const nodes={};let k0=0;for(const s of[...quests,...stories])for(const n of Object.values(s.nodes))nodes[k0++]=n;
 const qs={};for(const n of Object.values(nodes))for(const q of n.questions??[])qs[q.prompt]=q.choices[q.answer];
+/** 現場出的題不在題庫裡：從畫面元件讀這一題的答案，只給試玩用 */
+const solve=p=>p.evaluate(()=>{const el=document.querySelector('.choice');if(!el)return[];const all=[...document.querySelectorAll('.choice')].map(x=>x.textContent);const good=x=>x&&typeof x==='object'&&Array.isArray(x.choices)&&typeof x.answer==='number'&&x.choices.some(c=>all.includes(c));
+ for(let f=el[Object.keys(el).find(k=>k.startsWith('__reactFiber'))];f;f=f.return){for(const v of Object.values(f.memoizedProps??{}))if(good(v))return[v.choices[v.answer]];for(let h=f.memoizedState,i=0;h&&typeof h==='object'&&i<60;h=h.next,i++){const s=h.memoizedState;for(const v of[s,s?.current,...(Array.isArray(s)?s:[]),...(s&&typeof s==='object'?Object.values(s):[])])if(good(v))return[v.choices[v.answer]]}}
+ return[]});
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});const c=await b.newContext({viewport:{width:W,height:H},hasTouch:true,isMobile:true});const p=await c.newPage();p.setDefaultTimeout(8000);
 p.on('console',m=>{if(['error','warning'].includes(m.type())&&!/GPU stall/.test(m.text()))console.log(m.type(),m.text().slice(0,300))});p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,600)));
 let n=0;const s=async()=>p.screenshot({path:`${id}-${String(++n).padStart(3,'0')}.png`});const T=x=>p.evaluate(x=>document.querySelector(x)?.innerText??'',x);
@@ -22,7 +26,7 @@ const talk=async()=>{let seen={};let last='',same=0;
   if(st.end){console.log('結局',st.h2);await p.locator('.sheet .go').first().click()}
   else if(st.go==='開始'){await p.locator('.sheet .go').click()}
   else if(st.h2==='營火夜談'&&st.go){await p.locator('.sheet .go:not([disabled])').last().click({timeout:2500}).catch(()=>{});await p.waitForTimeout(500)}
-  else if(st.battle){if(await p.locator('.hand-duel').count()){const wrote=p.getByRole('button',{name:'寫好了'});if(await wrote.count()){const cell=p.locator('.hand-duel .hand-cell');if(await cell.count()>1)for(const[c,k]of[[-2,'1'],[-1,'2']]){await cell.nth(await cell.count()+c).click();await p.keyboard.press(k)}for(let z=0;z<9&&await wrote.isDisabled();z++){const o=p.locator('.hand-duel button:enabled');const m=await o.count();if(m)await o.nth(Math.min(z,m-1)).click({timeout:1500}).catch(()=>{});else await p.locator('.hand-line').click({timeout:1500}).catch(()=>{});await p.waitForTimeout(120)}if(!await wrote.isDisabled())await wrote.click();console.log('  動手題',st.battle.slice(0,40));await p.waitForTimeout(1200);}}const bt=p.locator('.choice:enabled');const w=[].concat(bank[st.battle]??[]);const all=await bt.allTextContents();let ix=all.findIndex(x=>w.includes(x));if(ix<0&&all.length)ix=0;if(ix>=0)await bt.nth(ix).click({timeout:2500}).catch(()=>{});await p.waitForTimeout(1100);const on=p.locator('.battle .skills .go:enabled, .battle .partner-row .go:enabled');if(await on.count())await on.first().click({timeout:2500}).catch(()=>{})}
+  else if(st.battle){if(await p.locator('.hand-duel').count()){const wrote=p.getByRole('button',{name:'寫好了'});if(await wrote.count()){const cell=p.locator('.hand-duel .hand-cell');if(await cell.count()>1)for(const[c,k]of[[-2,'1'],[-1,'2']]){await cell.nth(await cell.count()+c).click();await p.keyboard.press(k)}for(let z=0;z<9&&await wrote.isDisabled();z++){const o=p.locator('.hand-duel button:enabled');const m=await o.count();if(m)await o.nth(Math.min(z,m-1)).click({timeout:1500}).catch(()=>{});else await p.locator('.hand-line').click({timeout:1500}).catch(()=>{});await p.waitForTimeout(120)}if(!await wrote.isDisabled())await wrote.click();console.log('  動手題',st.battle.slice(0,40));await p.waitForTimeout(1200);}}const bt=p.locator('.choice:enabled');const w=[].concat(bank[st.battle]??[],await solve(p));const all=await bt.allTextContents();let ix=all.findIndex(x=>w.includes(x));if(ix<0&&all.length)ix=0;if(ix>=0)await bt.nth(ix).click({timeout:2500}).catch(()=>{});await p.waitForTimeout(1100);const on=p.locator('.battle .skills .go:enabled, .battle .partner-row .go:enabled');if(await on.count())await on.first().click({timeout:2500}).catch(()=>{})}
   else if(st.bubble)await p.locator('.bubble,.novel .go').first().click({timeout:3000}).catch(()=>{});
   else if(st.letter)await p.locator('.sheet .go').click();
   else if(kind==='testify'){const ts=Object.values(nodes).filter(x=>x.type==='testify');const cl=ts.flatMap(x=>x.claims.map(c=>({...c,of:x}))).filter(x=>x.evidence);
@@ -43,10 +47,14 @@ await p.goto(process.env.GAME);await p.evaluate(()=>localStorage.clear());await 
 
 if(await p.getByRole('button',{name:'翻開新的一本'}).count())await p.getByRole('button',{name:'翻開新的一本'}).click();
 await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'翻開第一頁'}).click();await p.getByRole('button',{name:'略過'}).click();await p.waitForTimeout(3000);
+// VOLUME=4：前面幾卷當作讀完，從這一卷開始（四、六年級與國一不能直接從新存檔開始）
+if(process.env.VOLUME){const v=+process.env.VOLUME,d=await save();for(const s of[...stories,...quests.filter(q=>q.thread==='main')]){const id=s.chapterId??s.questId,z=zones.find(z=>z.id===s.zone||z.story===id);if(!z||(z.home?/^m[4-7]-/.test(id)&&+id[1]>=v:z.grade>=v))continue;const e=Object.entries(s.nodes).find(([,n])=>n.type==='ending');if(e)d.progress.story[id]={beat:(s.beats??z.beats).length,at:null,ending:e[0],turns:[]}}
+ d.player.grade=v;for(let g=3;g<v;g++)for(const m of['one','two','three'])d.progress.flags.push(`part-${m}-read-${g}`);d.progress.flags.push('volume-'+v);await p.goto('about:blank');await p.goto(process.env.GAME);await p.evaluate(d=>localStorage.setItem('dragon-book-1',JSON.stringify(d)),d);await p.reload();await p.waitForTimeout(1500);await s()}
+const UNTIL='第'+['一','二','三'][+(process.env.PART||2)-1]+'部';
 let steps=0,follow=0,stuck=0,prev='',t0=Date.now();
-for(;steps<460;steps++){
+for(;steps<1200;steps++){
  if(await p.locator('.sheet.part').count()){await s();const d=await save();console.log('結尾 ✓',await T('.sheet.part .powers'));console.log('幼龍經驗',d.dragon.xp,d.dragon.stage,'希爾薇',d.sylvie.level,'金幣',d.player.coins,'錯題',d.progress.wrongBook.length,'輸過',JSON.stringify(d.progress.losses));
-  const title=await T('.sheet.part h2');console.log('結尾頁',title,'｜',(await T('.sheet.part .soft')));await p.locator('.sheet.part .scroll').evaluate(e=>e.scrollTop=9999);await s();await p.locator('.sheet.part .go').click();await p.waitForTimeout(600);await s();if(title.startsWith('第一部')&&process.env.PART!=='1')continue;
+  const title=await T('.sheet.part h2');console.log('結尾頁',title,'｜',(await T('.sheet.part .soft')));await p.locator('.sheet.part .scroll').evaluate(e=>e.scrollTop=9999);await s();await p.locator('.sheet.part .go').click();await p.waitForTimeout(600);await s();if(!title.startsWith(UNTIL))continue;
   console.log(id,'✓ 走完',steps,'步',Math.round((Date.now()-t0)/1000),'秒');await b.close();return}
  if(!(await p.locator('.hud').count())){if(!(await talk())){console.log('✗ 對話卡住');break}await p.waitForTimeout(500);continue}
  const hud=(await T('.hud')).replace(/\n/g,' ');if(hud!==prev){console.log(`[${steps}]`,hud);stuck=0;prev=hud}else if(++stuck>9){console.log('✗ 一直停在同一步');await s();break}
