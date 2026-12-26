@@ -7,7 +7,7 @@ import { sound } from './audio.ts';
 import { zones } from './content.ts';
 import { GAME } from './game.ts';
 import { STAMP } from './version.ts';
-import { Cover, Opening, SHOTS, useArt } from './Opening.tsx';
+import { COVER, Cover, Opening, SHOTS, useArt } from './Opening.tsx';
 
 /** broken：讀不懂的存檔，原檔保留 */
 export type Slot = { save: SaveData } | { broken: true } | null;
@@ -25,13 +25,16 @@ export function SoundChoice({ on, onChange }: { on: boolean; onChange: (on: bool
     <label key={t}><input type="radio" name="sound" checked={on === v} onChange={() => onChange(v)} />{t}</label>))}</fieldset>;
 }
 
+/** 封面到了以後，才先拿開場的圖，不跟封面搶網路 */
+function Ahead({ src }: { src: string }) { useArt(src); return null; }
+
 export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPractice, onRemove, onRetry }: {
   slots: Slot[] | null; where: Backend['where']; ready: boolean; failed: boolean; error: boolean;
   onOpen: (slot: number) => void; onNew: (slot: number) => void; onPractice: () => void; onRemove: (slot: number) => void; onRetry: () => void;
 }) {
   /** 開場播完要做什麼：watch 回到封面，new 開新的一本 */
   const [opening, setOpening] = useState<'watch' | 'new' | null>(null);
-  useArt(SHOTS[0]!.image); // 趁孩子看封面時先把開場的圖拿來
+  const jacket = useArt(COVER.sky);
   const [fresh, setFresh] = useState(false);
   const [loud, setLoud] = useState(sound.on);
   const [drop, setDrop] = useState<number | null>(null);
@@ -42,6 +45,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
   return (
     <section className="title">
       <Cover />
+      {jacket && <Ahead src={SHOTS[0]!.image} />}
       <h1 className="book-name"><span>{GAME.name}<small>{GAME.tagline}</small></span></h1>
       <div className="binding">
         {failed ? <p className="note">這臺裝置無法啟動遊戲畫面，請換一個瀏覽器再試。</p>
@@ -52,6 +56,7 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
               <button type="button" className="go" disabled={!ready} onClick={() => setOpening('new')}>{ready ? '翻開第一頁' : '準備中…'}</button>{!used && replay}</div>
             <p>王國的字正在一個一個消失。只有你，還看得見。</p>
           </> : <>
+            {!ready && <p className="note">正在準備，馬上就好……</p>}
             {slots.map((s, i) => s && (
               <div key={i} className="book">
                 {drop === i ? <>

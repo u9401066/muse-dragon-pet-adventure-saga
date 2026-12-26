@@ -63,6 +63,7 @@ import { Broken } from './Safe.tsx';
 import { Report } from './Report.tsx';
 import { Settings } from './Settings.tsx';
 import { Shop } from './Shop.tsx';
+import { aheadOf } from './ahead.ts';
 import { bankOf, needPacks, roadPacks, savePacks, zonePacks } from './packs.ts';
 import { Retelling } from './Retelling.tsx';
 import { lookedAt, markObject, marksIn, placeOf, realm, roadsAt, roadTraces, stampOf, stations, taleAt, talesIn, waysides } from './realm.ts';
@@ -193,7 +194,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const early = (z: Zone) => !!z.home && !book.current?.save.progress.story[z.story]?.ending;
   const goKingdom = () => {
     if (spot.current === 'zone' && early(inside.current)) { tell('先去長明塔下看看吧。那個聲音，好像在等你。'); return; }
-    if (!land.current) return ready(async () => { land.current = await landArt(); }, goKingdom);
+    if (!land.current) return ready(async () => { land.current = await outside(); }, goKingdom);
     if (spot.current === 'zone') marker.current();
     road.current?.arrive(at.current);
     const step = mistOf(book.current!.save.progress);
@@ -225,7 +226,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     const current = book.current;
     journeyHome(
       () => !!current && current === book.current && !homeNearby && overlay?.kind === 'bag' && overlay === openBag.current,
-      arrive => land.current ? arrive() : ready(async () => { land.current = await landArt(); }, arrive),
+      arrive => land.current ? arrive() : ready(async () => { land.current = await outside(); }, arrive),
       () => { marker.current(); return !act({ type: 'use', item }).refused; },
       () => {
         openBag.current = null;
@@ -239,7 +240,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     );
   };
   const spritesOf = (z: Zone) => [...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []), ...[...objectsOf(z).flatMap((o) => [o, grow(o)]), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o)), ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).flatMap((t) => (t.sprite ? [settle(artOf(t))] : []))];
-  const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); };
+  /** 走上大地圖以前：地面樹石，還有走在路上的三個夥伴 */
+  const outside = async () => { const [art] = await Promise.all([landArt(), world!.prepare([])]); return art; };
+  const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); void aheadOf(z.id); };
   const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
   /** 搭驛馬到去過的地方 */
   const ride = (z: Zone) => {
@@ -270,7 +273,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
     const z = fresh ? homeZone : zones.find((e) => e.id === data.player.mapPos?.zone);
     if (fresh) await needPacks(zonePacks(homeZone.id));
     if (z) await world!.prepare(spritesOf(z));
-    else land.current = await landArt();
+    else land.current = await outside();
   }, () => open(slot, data, fresh));
   /** 所有人都從第一卷讀起；題目的深淺另外照各科程度 */
   const begin = (slot: number) => openBook(slot, defaultSave(), true);
