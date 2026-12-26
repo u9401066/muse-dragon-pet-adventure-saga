@@ -49,6 +49,7 @@ import m6MarketStone from './m6-market-stone.json';
 import m6OscarBridge from './m6-oscar-bridge.json';
 import m6QuestionDay from './m6-question-day.json';
 import m6TwoFewer from './m6-two-fewer.json';
+import m6WhoCried from './m6-who-cried.json';
 import q3AfraidOfDark from './q3-afraid-of-dark.json';
 import q3AhoyDownstream from './q3-ahoy-downstream.json';
 import q3AlwaysEast from './q3-always-east.json';
@@ -289,6 +290,7 @@ export const files: readonly unknown[] = [
   m6OscarBridge,
   m6QuestionDay,
   m6TwoFewer,
+  m6WhoCried,
   q3AfraidOfDark,
   q3AhoyDownstream,
   q3AlwaysEast,
