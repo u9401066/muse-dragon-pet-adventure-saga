@@ -35,8 +35,8 @@ export type GameAction =
   /** 在營火邊看懂了，得到餘燼；帶進下一場就用掉 */
   | { type: 'ember' } | { type: 'kindle' }
   | { type: 'survey'; place: string }
-  | { type: 'story'; chapter: string; beat: number; at: string | null; /** 上次存檔之後走過的岔路 */ turns?: readonly string[] | undefined }
-  | { type: 'flag'; flag: string }
+  | { type: 'story'; chapter: string; beat: number; at: string | null; /** 上次存檔之後走過的岔路 */ turns?: readonly string[] | undefined; /** 走完以後再走一次 */ again?: true | undefined }
+  | { type: 'flag'; flag: string; /** 再走一次時選的，先記在這一篇；走完才算數 */ chapter?: string | undefined }
   /** 跟著哪一條支線走；null 回到主線 */
   | { type: 'track'; quest: string | null }
   | { type: 'ending'; chapter: string; ending: string }
@@ -103,6 +103,8 @@ export interface Content {
   foe(id: string): (Pick<Foe, 'level' | 'kind'> & Partial<Pick<Foe, 'inscription'>>) | undefined;
   /** 結局的獎勵；不存在的結局回傳 undefined */
   ending(chapter: string, ending: string): (Loot & { quest?: boolean }) | undefined;
+  /** 這一篇的選擇會立下的旗標；別篇也會立的不算 */
+  marks?(chapter: string): readonly string[];
   item(id: string): Item | undefined;
   /** 走完這些故事應該要有的非賣裝備。後來才加上的，舊存檔下次打開時補給 */
   owed?(done: readonly string[]): string[];
@@ -251,15 +253,29 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'survey':
       if (add(progress.surveyed, action.place)) { gains.xp = REWARD.surveyXp; gains.berries = REWARD.surveyBerries; gains.coins = REWARD.surveyCoins; }
       break;
-    case 'story':
-      progress.story[action.chapter] = { beat: action.beat, at: action.at, ending: progress.story[action.chapter]?.ending ?? null, turns: [...(progress.story[action.chapter]?.turns ?? []), ...(action.turns ?? [])] };
+    case 'story': {
+      const old = progress.story[action.chapter], { beat, at, turns = [] } = action;
+      if (!action.again) progress.story[action.chapter] = { ...old, beat, at, ending: old?.ending ?? null, turns: [...(old?.turns ?? []), ...turns] };
+      // 再走一次：另外記，走完以前不動原來的結果
+      else if (old?.ending) old.again = { beat, at, turns: [...(old.again?.turns ?? []), ...turns], flags: old.again?.flags ?? [] };
+      else return refuse('unknown');
       break;
-    case 'flag': add(progress.flags, action.flag); break;
+    }
+    case 'flag': {
+      const run = action.chapter && progress.story[action.chapter]?.again;
+      if (action.chapter && !run) return refuse('unknown');
+      add(run ? run.flags : progress.flags, action.flag);
+      break;
+    }
     case 'track': progress.tracked = action.quest; break;
     case 'ending': {
       const reward = content.ending(action.chapter, action.ending);
       if (!reward) return refuse('unknown');
-      const { beat = 0, turns = [], ending = null } = progress.story[action.chapter] ?? {};
+      const { again, ...last } = progress.story[action.chapter] ?? {}, { beat = 0, turns = [], ending = null } = { ...last, ...again };
+      // 換結局以前，先留住原來的
+      for (const e of [ending, action.ending]) if (e) add(progress.endings[action.chapter] ??= [], e);
+      // 上一次的選擇立下的旗標換成這一次的，兩種結果不會同時亮著
+      if (again) { const mine = content.marks?.(action.chapter) ?? []; progress.flags = [...new Set([...progress.flags.filter((f) => !mine.includes(f)), ...again.flags])]; }
       // 第一次走完就移到最後面：story 的順序等於完成的先後，鎮民才會說起最近這件事（quest.ts「changedTalk」）
       if (ending === null) delete progress.story[action.chapter];
       progress.story[action.chapter] = { beat: beat + 1, at: null, ending: action.ending, turns };

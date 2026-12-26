@@ -94,7 +94,10 @@ export interface StoryProgress {
   ending: string | null;
   /** 走過的岔路，往回看時照著重現（src/engine/retell.ts） */
   turns: string[];
+  /** 走完以後又走一次，走到哪裡。走完才換掉上面的結果，在那之前世界都照舊（src/engine/paths.ts） */
+  again?: Rerun | undefined;
 }
+export interface Rerun { beat: number; at: string | null; turns: string[]; /** 這一次的選擇立下的旗標 */ flags: string[] }
 
 export const TEXT_SIZES = ['small', 'medium', 'large'] as const;
 export type TextSize = (typeof TEXT_SIZES)[number];
@@ -161,6 +164,8 @@ export interface SaveData {
     /** 每題累計答對次數，重複題的經驗遞減 */
     seen: Record<string, number>;
     story: Record<string, StoryProgress>;
+    /** 每一篇真的走完過的結局代號，照第一次走到的先後，不重複。現在是哪一個看 story[id].ending */
+    endings: Record<string, string[]>;
     flags: string[];
     /** 已復名的對手（foes.json 的 id） */
     restored: string[];
@@ -267,7 +272,7 @@ export function defaultSave(playerName: string = UNNAMED.player, grade: Grade = 
       mapUnlocked: [],
       wrongBook: [], units: {}, review: {},
       seen: {},
-      story: {},
+      story: {}, endings: {},
       flags: [],
       restored: [],
       surveyed: [],

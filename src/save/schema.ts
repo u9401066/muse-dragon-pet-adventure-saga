@@ -44,7 +44,9 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     wrongBook: z.array(z.string()),
     units: z.record(z.object({ n: count, ok: count, run: z.string().regex(/^[01]{0,10}$/) })).default({}), review: z.record(z.object({ step: z.number().int().min(0).max(2), due: z.string().regex(/^\d{4}-\d\d-\d\d$/) })).default({}),
     seen: z.record(count),
-    story: z.record(z.object({ beat: count, at: z.string().nullable(), ending: z.string().nullable(), turns: z.array(z.string()).default([]) })),
+    story: z.record(z.object({ beat: count, at: z.string().nullable(), ending: z.string().nullable(), turns: z.array(z.string()).default([]),
+      again: z.object({ beat: count, at: z.string().nullable(), turns: z.array(z.string()).default([]), flags: z.array(z.string()).default([]) }).optional() })),
+    endings: z.record(z.array(z.string())).default({}),
     flags: z.array(z.string()),
     restored: z.array(z.string()),
     surveyed: z.array(z.string()),
@@ -121,6 +123,8 @@ export function parseSave(raw: unknown): SaveData {
       if (n) save.dragon.essence[b] = n;
     }
   }
+  // 從前只記最後一個結局：那一個確實走完過，補進走過的路；別的沒有證據，不猜
+  for (const [id, { ending }] of Object.entries(save.progress.story)) if (ending && !save.progress.endings[id]?.includes(ending)) save.progress.endings[id] = [...save.progress.endings[id] ?? [], ending];
   // 名字分開以前的存檔：龍巢那一隻照舊叫原來的名字
   if (!('pet' in data)) save.pet.name = tidy(save.dragon.name);
   // 心石之前的存檔：當時記住氣息就能換的樣子，全部留給孩子

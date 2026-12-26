@@ -17,6 +17,7 @@ import { bearing, objectsOf, TILE } from '../engine/map.ts';
 import { signature, travellers } from '../../assets/map/party/appearance.ts';
 import { suitOf, wornItems } from './battle-art.ts';
 import { retell } from '../engine/retell.ts';
+import { hasAgain, marksOf } from '../engine/paths.ts';
 import { TABLE, tableAt } from '../engine/closing.ts';
 import { BREATH } from '../engine/breath.ts';
 import { KIND_SUBJECT } from '../engine/foe.ts';
@@ -280,10 +281,13 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const aims = save ? aimsOf(save, zone) : null, { goal, aim, guide, heading, following } = aims ?? {}, restored = !!aims?.restored, pins = aims?.pins ?? [], trail = aims?.trail ?? null, onward = aims?.onward ?? '';
   useEffect(() => { if (world && where === 'zone') world.zoneScene.point(pins); }, [world, where, zone, JSON.stringify(pins)]);
   useEffect(() => { if (world && where === 'zone') world.zoneScene.follow(trail); }, [world, where, zone, trail]);
-  const stand = (id: string) => book.current!.save.progress.story[id] ?? { beat: 0, at: null };
-  const keep = (id: string, next: string | null, beat = stand(id).beat, turns?: readonly string[]) => act({ type: 'story', chapter: id, beat, at: next, turns });
+  /** again：走完以後再走的那一次，和現在的結果分開記 */
+  const stand = (id: string, again?: true) => { const s = book.current!.save.progress.story[id]; return (again ? s?.again : s) ?? { beat: 0, at: null }; };
+  const keep = (id: string, next: string | null, beat?: number, turns?: readonly string[], again?: true) => act({ type: 'story', chapter: id, beat: beat ?? stand(id, again).beat, at: next, turns, again });
   /** 從上次停下的地方接著走這份劇本的目前一段 */
-  const resume = (id: string, at?: string): Overlay | null => { const s = stand(id), b = scriptOf(id).beats[s.beat]; return b ? { kind: 'story', script: id, at: at ?? s.at ?? b.at, until: b.until } : null; };
+  const resume = (id: string, at?: string, again?: true): Overlay | null => { const s = stand(id, again), b = scriptOf(id).beats[s.beat]; return b ? { kind: 'story', script: id, at: at ?? s.at ?? b.at, until: b.until, again } : null; };
+  /** 從手札再走一次：一段接一段讀下去，不必走回原來的地方 */
+  const rerun = (id: string) => ready(() => needPacks(zonePacks(quests.find((q) => q.questId === id)!.zone)), () => { if (!book.current!.save.progress.story[id]?.again) keep(id, null, 0, [], true); setOverlay(resume(id, undefined, true)); });
 
   const battle = useBattle({ world, stage, book, zone, at, road, act, tell, mark: () => marker.current(), show: setOverlay, goZone, fetchZone, ready, stand, resume }), { fight } = battle;
   const touch = () => {
@@ -326,7 +330,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   const here = zoneNamed(place?.name), camp = place && stations.find((s) => s.name === place.name), campTale = camp && save && heard !== camp.name ? nextTale(talesAt(camp.id), save.progress) : null;
   // 剛聽完一則，先離開這一站，下次再來才會遇到回訪的故事
   useEffect(() => { if (heard && place?.name !== heard) setHeard(null); }, [heard, place?.name]);
-  const reading = overlay?.kind === 'story' && scriptOf(overlay.script).nodes[stand(overlay.script).at ?? overlay.at]?.type === 'passage';
+  const reading = overlay?.kind === 'story' && scriptOf(overlay.script).nodes[stand(overlay.script, overlay.again).at ?? overlay.at]?.type === 'passage';
   const tune = overlay?.kind === 'battle' || overlay?.kind === 'road' ? 'battle' : reading || overlay?.kind === 'dictation' || (overlay?.kind === 'panel' && overlay.tab === 'nest') || overlay?.kind === 'shop' ? 'quiet' : where === 'zone' ? 'town' : 'road';
   useEffect(() => sound.music(tune), [tune]);
   const o = overlay, grade = save?.player.grade ?? 3;
@@ -416,11 +420,14 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
         : <p key={toast.id} className={free ? 'toast under' : 'toast'} role="status">{toast.text}</p>)}
 
       {o?.kind === 'story' && save && <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}>
-        <StoryPanel key={`${o.script}/${o.at}`} story={scriptOf(o.script)} at={o.at} until={o.until} holds={(flag) => has(book.current!.save.progress, flag)}
-          told={() => retell(scriptOf(o.script), book.current!.save.progress.story[o.script])}
-          onAt={(id, turns) => keep(o.script, id, undefined, turns)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)}
-          onBattle={(f, next, turns, tune) => fight({ foe: f, ...(tune && { tune }), object: null, next, script: o.script, turns })} onFlag={(flag) => act({ type: 'flag', flag })} onGrade={regrade}
-          onStop={(turns) => { const { quest } = scriptOf(o.script); if (quest) tell(quest.title, stand(o.script).beat === 0 ? 'accepted' : 'progress'); keep(o.script, null, stand(o.script).beat + 1, turns); if (quest && quest.thread !== 'main') act({ type: 'track', quest: o.script }); setOverlay(null); redress(); }}
+        <StoryPanel key={`${o.script}/${o.at}`} story={scriptOf(o.script)} at={o.at} until={o.until} again={o.again} holds={(flag) => { const p = book.current!.save.progress; return o.again ? hasAgain(p, o.script, marksOf(scriptOf(o.script).nodes), flag) : has(p, flag); }}
+          told={() => { const s = book.current!.save.progress.story[o.script]; return retell(scriptOf(o.script), o.again ? s?.again && { ...s.again, ending: null } : s); }}
+          onAt={(id, turns) => keep(o.script, id, undefined, turns, o.again)} onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice, ...(o.again && { drill: true }) }).gains)}
+          onBattle={(f, next, turns, tune) => {
+            // 再走一次不必重打，也不會再拿一次獎勵
+            if (o.again) { keep(o.script, next, undefined, turns, true); tell(`${foeById(f).name}還記得自己的名字，不用再打一次`); return setOverlay(resume(o.script, next, true)); }
+            fight({ foe: f, ...(tune && { tune }), object: null, next, script: o.script, turns }); }} onFlag={(flag) => act({ type: 'flag', flag, ...(o.again && { chapter: o.script }) })} onGrade={regrade}
+          onStop={(turns) => { if (o.again) { keep(o.script, null, stand(o.script, true).beat + 1, turns, true); return setOverlay(resume(o.script, undefined, true)); } const { quest } = scriptOf(o.script); if (quest) tell(quest.title, stand(o.script).beat === 0 ? 'accepted' : 'progress'); keep(o.script, null, stand(o.script).beat + 1, turns); if (quest && quest.thread !== 'main') act({ type: 'track', quest: o.script }); setOverlay(null); redress(); }}
           hear={save.settings.voice && heardIn(scriptOf(o.script)).some((h) => voice.canSay(h.key))}
           onShut={() => { if (book.current!.save.progress.story[o.script]?.ending) keep(o.script, null); setOverlay(null); redress(); }}
           onEnding={(ending, test) => {
@@ -428,7 +435,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             const before = townOf(zone, save.progress), { gains } = act({ type: 'ending', chapter: o.script, ending }), after = townOf(zone, book.current!.save.progress);
             const left = after?.traces.filter((t) => t.name && !before?.traces.includes(t)) ?? [];
             if (left.length) setTimeout(() => tell(after!.stage > before!.stage ? after!.text : `${zone.name}有些地方不一樣了，會閃的就是`), 3600);
-            if (script.quest || script.tale) tell(`${script.title}　${gainText(gains)}`, 'completed'); else cheer(gains);
+            if (o.again) tell(`〈${script.title}〉這一次怎麼走的，也寫進手札了`); else if (script.quest || script.tale) tell(`${script.title}　${gainText(gains)}`, 'completed'); else cheer(gains);
             if (script.tale?.station) { const { station } = script.tale; act({ type: 'flag', flag: stampOf(station) }); setHeard(stations.find((s) => s.id === station)?.name ?? null); }
             if (script.tale) world!.kingdomScene.relabel(); // 路邊故事不改變城鎮，只換上讀過的記號
              else if (script.quest) redress(); else if (zone.home) { world!.zoneScene.befriend(); redress(); } else world!.zoneScene.restore(redress);
@@ -483,7 +490,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
             onEvolve={(hearts) => { const from = save.dragon.stage, { gains, save: now } = act({ type: 'evolve', hearts }); if (gains.stage) setOverlay({ kind: 'evolve', from, to: gains.stage, look: now.dragon.look, heart: hearts[0]! }); }} />}
           {o.tab === 'skills' && <SkillTree head={head} save={save} alone={scene.alone} act={act} />}
           {o.tab === 'lineage' && <Leaf head={head}><Lineage save={save} onLook={(look) => act({ type: 'look', look })} onReshape={(look, hearts) => { act({ type: 'reshape', look, hearts }); turn('nest', heartOf(hearts[0]!).swallow); }} /></Leaf>}
-          {(o.tab === 'tasks' || o.tab === 'finds') && <Speech.Provider key={o.tab} value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}><Journal head={head} tab={o.tab} save={save} here={where === 'zone' ? zone.id : ''} onTable={() => setOverlay({ kind: 'story', script: TABLE.quest, at: tableAt(save.progress) })} onGo={(id) => { errand.current = id; setOverlay(null); }}
+          {(o.tab === 'tasks' || o.tab === 'finds') && <Speech.Provider key={o.tab} value={{ on: save.settings.voice, subtitle: save.settings.subtitle }}><Journal head={head} tab={o.tab} save={save} here={where === 'zone' ? zone.id : ''} onAgain={rerun} onTable={() => setOverlay({ kind: 'story', script: TABLE.quest, at: tableAt(save.progress) })} onGo={(id) => { errand.current = id; setOverlay(null); }}
             onLead={(t, quest) => { act({ type: 'track', quest }); if (where === 'kingdom') bound.current = stopOf(zoneById(t.zone)).at; else if (t.zone === zone.id) errand.current = t.object ?? null; else tell(`按「離開」走上大道，往${t.place}走`); setOverlay(null); }}
             onAnswer={(id, choice) => cheer(act({ type: 'answer', id, choice }).gains)} onDictate={(script) => setOverlay({ kind: 'dictation', script, back: 'tasks' })} /></Speech.Provider>}
           {o.tab === 'drill' && <Practice head={head} below={<Missed save={save} />} save={save} onAnswer={(id, given) => act(typeof given === 'string' ? { type: 'hand', id, text: given } : { type: 'answer', id, choice: given, drill: true })} />}

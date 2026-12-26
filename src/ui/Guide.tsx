@@ -8,6 +8,7 @@ import { STAGE_NAME } from '../engine/growth.ts';
 import { type Progress, type Stat, statsOf } from '../engine/stats.ts';
 import { objectsOf } from '../engine/map.ts';
 import { crestOf } from '../engine/crest.ts';
+import { habitOf } from '../engine/paths.ts';
 import { ownName, UNNAMED } from '../engine/names.ts';
 import type { SaveData } from '../save/types.ts';
 import { PEOPLE, portraitOf } from './art.ts';
@@ -15,7 +16,7 @@ import { NameLine } from './Coda.tsx';
 import { DeskContext } from './desk.ts';
 import { DragonFigure } from './DragonFigure.tsx';
 import { Face } from './Face.tsx';
-import { homeZone, itemById, sets, zones } from './content.ts';
+import { habits, homeZone, itemById, sets, zones } from './content.ts';
 import { her, memory, veil } from './knight.ts';
 
 const percent = (n: number) => `${n > 0 ? "+" : ""}${Math.round(n * 100)}%`;
@@ -39,7 +40,7 @@ export function Companions({ save }: { save: SaveData }) {
   const { progress, dragon, sylvie } = save, p = perksOf(save.equipment, (id) => forged(itemById(id), progress.tempered), progress.lifted, sets, sylvie), s = statsOf(save, p);
   const powers = ([['劍技', p.slash, percent], ['龍息', p.breath, percent], ['受到的傷害', p.guard, (n: number) => percent(-n)], ['作答時間', p.time, percent], ['走路速度', p.pace, percent], ['探路範圍', p.sight, percent], ['額外星莓', p.berry, String], ['開場星星', p.stars, String], ['每場可劃掉選項', p.hint, (n: number) => `${n} 次`]] as const).filter(([, n]) => n !== 0);
   const met = zones.filter((z) => progress.story[z.story]).map((z) => ({ z, who: [...new Set(objectsOf(z).filter((o) => o.kind === 'npc' && o.name !== '希爾薇').map((o) => o.name))] })).filter((m) => m.who.length > 0);
-  const crest = crestOf(save), alone = aloneIn(save), arts = skillsOf(save, 'dragon').map((x) => x.id);
+  const crest = crestOf(save), alone = aloneIn(save), habit = habitOf(habits, progress), arts = skillsOf(save, 'dragon').map((x) => x.id);
   const card = (code: string, name: string, lines: ReactNode, face?: ReactNode) => { const art = portraitOf(code); return <article className="mate">{face || (art && <img src={art} alt="" />)}<div><p><b>{name}</b></p>{lines}</div></article>; };
   return <>
     {card('sylvie', her(), absent('sylvie', save.progress) ? <p className="soft">{memory.gone ? '門關得好好的。' : '不在身邊。她的劍和裝備都帶走了。'}</p> : <><p>騎士　{sylvie.level} 級</p><Gauge label="經驗" have={s.sylvie.have} want={s.sylvie.want} /><p className="soft">找回名字、走完故事，就會升級。</p></>)}
@@ -48,7 +49,7 @@ export function Companions({ save }: { save: SaveData }) {
       {([[1, '簡單'], [2, '普通'], [3, '困難']] as const).map(([d, name]) => <Row key={d} name={`劍技・答對${name}的題`} stat={s.slash[d]} />)}
     </ul>
     <p className="soft">連續答對，每題再加 5%，最多加到 50%。答得快也會加。劍技列出第一擊，零頭留到下一擊結算。</p>
-    {!alone && card('dragon', dragon.name || '幼龍', <><p>{STAGE_NAME[dragon.stage]}　{s.dragon.level} 級</p><Gauge label="經驗" have={s.dragon.have} want={s.dragon.want} /><p className="soft">在冒險中答對題目、完成任務，牠就會得到經驗。</p></>, crest !== 'none' && <DragonFigure stage={dragon.stage} look={dragon.look} crest={crest} />)}
+    {!alone && card('dragon', dragon.name || '幼龍', <><p>{STAGE_NAME[dragon.stage]}　{s.dragon.level} 級</p><Gauge label="經驗" have={s.dragon.have} want={s.dragon.want} /><p className="soft">在冒險中答對題目、完成任務，牠就會得到經驗。</p>{habit && <p>{habit}</p>}</>, crest !== 'none' && <DragonFigure stage={dragon.stage} look={dragon.look} crest={crest} />)}
     {!alone && <>
       <Rename dragon={dragon.name} />
       <div className="gauges">{([['飽食', 'hunger'], ['精神', 'energy'], ['心情', 'mood'], ['親密', 'bond']] as const).map(([name, k]) => <Gauge key={k} label={name} have={Math.round(dragon.needs[k])} want={100} />)}</div>
@@ -77,7 +78,7 @@ const PAGES: readonly [string, readonly string[]][] = [
   ['龍息與法術', ['每種失名者都少了一種氣息。龍天生就能吐出牠缺的那一種，打得最重。', '五種氣息各有本事：火會繼續燒，木會治療，冰讓對手沒力氣，風會還你星星，土會立起盾牌。', '在技能樹學會法術，就能自己選要吐哪一種。想治療就選木，想擋下大招就選土。', '打贏哪一種失名者，就練到哪一種氣息。氣息練得夠深，再配上那種心石，牠就能長大。', '長大的樣子決定本命氣息：多打三成，合擊時一起發動。兩種氣息的龍，合擊就有兩種本事。']],
   ['照顧幼龍', ['點左下角的旅伴，再點「龍巢」，可以餵牠、陪牠玩、讓牠睡覺。', '想陪牠就回龍巢看看。就算隔了好幾天才回來，龍息也一樣有力。', '旁邊的「進化圖鑑」，看得到牠能長成哪些樣子、還缺什麼。']],
   ['裝備與詛咒', ['在行囊裡穿上裝備。商店、寶箱和故事裡都找得到。', '每個城鎮的路邊都有路砧。帶著材料和金幣去，就能把裝備打磨得更好。', '想起名字的對手會留下材料。每天第一次找牠練習，也會再給一份。', '有些東西被詛咒了，穿上就脫不下來。贏過一場只有難題的戰鬥，才能解開。']],
-  ['看故事', ['按「繼續」，下一句會接在同一頁下面。往上捲，前面說過的話都還在。', '想一次看完再慢慢讀，按「整段展開」。想換回來，按「一句一句」。', '回答問題以前忘了前面說什麼，按「往回看」就能翻回去找。', '想從頭再讀一次，打開手札的「任務」，按「從頭重讀」。']],
+  ['看故事', ['按「繼續」，下一句會接在同一頁下面。往上捲，前面說過的話都還在。', '想一次看完再慢慢讀，按「整段展開」。想換回來，按「一句一句」。', '回答問題以前忘了前面說什麼，按「往回看」就能翻回去找。', '想從頭再讀一次，打開手札的「任務」，按「從頭重讀」。', '委託做完以後，還可以「再走一次」。走完以前，鎮上的事都照舊。以前走過的路，手札會留著。']],
   ['存檔', ['進度會自動存，每次戰鬥開始前也會先存一次。', '想自己存一次，或換另一本書，點右上角的齒輪，打開「存檔」。']],
 ];
 export const Guide = () => <>{PAGES.map(([title, lines]) => <section key={title} className="grow"><h3>{title}</h3><ul>{lines.map((l) => <li key={l}>{veil(l)}</li>)}</ul></section>)}</>;
