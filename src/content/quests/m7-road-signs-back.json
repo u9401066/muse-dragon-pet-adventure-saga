@@ -228,7 +228,7 @@
     "a24": {
       "type": "narration",
       "text": "爐子旁邊的敏蒂把粥倒回鍋子裡，攪一攪，多加了半勺。裴兒吃得很快，吃到一半想起來，把碗推過去，分給小龍三口。",
-      "en": "Mindy makes the porridge hot again and adds some more. Perle eats fast. Then she remembers the dragon and gives him three bites.",
+      "en": "Mindy makes the porridge hot again and adds some more. Perle eats fast. Then she remembers the dragon and gives it three bites.",
       "next": "a25"
     },
     "a25": {
@@ -607,7 +607,7 @@
     "c14": {
       "type": "narration",
       "text": "馬的耳朵轉過來了。你看見牠脖子底下，那些被白蓋住的字動了一下。你跟小龍互相看了一眼。牠的歸牠喊，你念給牠聽。",
-      "en": "The horse turns its ears. Under the white on its neck, you see the old words move. You look at your dragon. You will read, and he will call.",
+      "en": "The horse turns its ears. Under the white on its neck, you see the old words move. You look at your dragon. You will read, and the dragon will call.",
       "next": "c15"
     },
     "c15": {

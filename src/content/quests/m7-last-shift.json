@@ -244,7 +244,7 @@
     "a42": {
       "type": "narration",
       "text": "你往前走。小龍跟在你後面，尾巴在地上拖著。你蹲下來，那一格剛好跟你的膝蓋一樣高，紙是白的，一點摺痕也沒有。",
-      "en": "You walk up to it. The dragon follows you, with his tail on the ground. You get down on your knees. The paper there is white and smooth.",
+      "en": "You walk up to it. The dragon follows you, with its tail on the ground. You get down on your knees. The paper there is white and smooth.",
       "next": "a43"
     },
     "a43": {
@@ -277,7 +277,7 @@
     "a47": {
       "type": "narration",
       "text": "小龍低下頭，用鼻子碰了碰最後那一格，再碰碰大門上那三個刻痕。今天早上那碗湯已經涼了。你把它端去倒掉，把碗洗乾淨，跟蘿絲說，明天早上，可不可以再給你一碗。",
-      "en": "The dragon touches that last box with his nose, and then the three marks on the door. The soup from this morning is cold. You wash the bowl and ask Rose if you can have another one tomorrow morning.",
+      "en": "The dragon touches that last box with its nose, and then the three marks on the door. The soup from this morning is cold. You wash the bowl and ask Rose if you can have another one tomorrow morning.",
       "next": "a48"
     },
     "a48": {
@@ -353,7 +353,7 @@
     "a83": {
       "type": "narration",
       "text": "他把那一疊遞給你看。小龍的頭從窗戶伸進來。你們兩個都沒有說話。紙上寫滿了字，一天一行，字很小，最後一筆都收得很好。",
-      "en": "He gives it to you. The dragon puts his head in through the window. You both say nothing. The pages are full of words, one line for each day, in small and careful letters.",
+      "en": "He gives it to you. The dragon puts its head in through the window. You both say nothing. The pages are full of words, one line for each day, in small and careful letters.",
       "next": "a84"
     },
     "a84": {
@@ -377,7 +377,7 @@
     "a87": {
       "type": "narration",
       "text": "那天晚上，你從第一張開始念。你念一行，小龍聽一行。念到鞋帶兩次，牠說，三次，她少寫了一次。你把一張新的紙鋪在旁邊，寫下第一個字：「我」。",
-      "en": "That night, you begin with the first page. You read one line, and the dragon listens. “It was three times,” he says. “She forgot one.” You put a new sheet of paper next to it, and you write the first word. “I.”",
+      "en": "That night, you begin with the first page. You read one line, and the dragon listens. “It was three times,” it says. “She forgot one.” You put a new sheet of paper next to it, and you write the first word. “I.”",
       "next": "b01"
     },
     "b01": {
@@ -750,7 +750,7 @@
     "c42": {
       "type": "narration",
       "text": "牠把下巴放在門檻上，看著那三個刻痕，想了好久。",
-      "en": "He puts his chin down in front of the door and looks at the three marks. He thinks for a long time.",
+      "en": "The dragon puts its chin down in front of the door and looks at the three marks. It thinks for a long time.",
       "next": "c43"
     },
     "c43": {
@@ -763,7 +763,7 @@
     "c44": {
       "type": "narration",
       "text": "你說，那就寫下去。寫多一點。寫到有人讀出來為止。你把已經涼掉的湯端起來，一半給牠，一半給你。",
-      "en": "“Then I will write,” you say. “I will write more, until someone reads it.” The soup is cold now. You give him one half and drink the other.",
+      "en": "“Then I will write,” you say. “I will write more, until someone reads it.” The soup is cold now. You give the dragon one half and drink the other.",
       "next": "t02"
     },
     "t02": {
@@ -813,7 +813,7 @@
     "d07": {
       "type": "narration",
       "text": "你寫了一輩子，每寫好一張，就先念給小龍聽。牠進不了屋子，你就把窗戶打開。牠聽完會說「嗯」，要是哪裡寫錯了，牠就不說「嗯」。",
-      "en": "All your life, when you finished a page, you read it to the dragon first. He is too big for the room now, so you open the window. If it is right, he says, “Mm.” If something is wrong, he says nothing.",
+      "en": "All your life, when you finished a page, you read it to the dragon first. It is too big for the room now, so you open the window. If the page is right, the dragon says, “Mm.” If something is wrong, it says nothing.",
       "next": "d08"
     },
     "d08": {
@@ -868,7 +868,7 @@
     "d16": {
       "type": "narration",
       "text": "你把筆擦乾淨，把那一疊紙對齊，用紅色的線綁好。你走到窗邊，走了十二步，中間歇一次。牠把爪子伸過來，攤開，掌心比這張桌子還大。",
-      "en": "You clean the pen. You put the pages together and tie them with red thread. You walk to the window. It is twelve steps, and you rest once. He holds out his foot and opens it. It is bigger than the table.",
+      "en": "You clean the pen. You put the pages together and tie them with red thread. You walk to the window. It is twelve steps, and you rest once. The dragon holds out its foot and opens it. The foot is bigger than the table.",
       "next": "d17"
     },
     "d17": {
@@ -887,7 +887,7 @@
     "d19": {
       "type": "narration",
       "text": "你搖搖頭。你說，牠從前替大家背過五百個名字，背到飛不起來。這本書有紙，紙會自己記住。牠只要帶著就好。",
-      "en": "You shake your head. Long ago, he learned five hundred names for other people, and they were so heavy that he could not fly. “The paper will remember,” you say. “You only have to carry it.”",
+      "en": "You shake your head. Long ago, the dragon learned five hundred names for other people, and they were so heavy that it could not fly. “The paper will remember,” you say. “You only have to carry it.”",
       "next": "d20"
     },
     "d20": {
@@ -900,7 +900,7 @@
     "d21": {
       "type": "narration",
       "text": "你沒有問是哪兩個。你伸手去摸牠的鼻子，牠的鼻子熱熱的，跟你的背一樣寬。牠從前可以睡在你的帽子裡。",
-      "en": "You do not ask which two. You put your hand on his nose. It is warm, and as wide as your back. Once, he could sleep in your hat.",
+      "en": "You do not ask which two. You put your hand on the dragon's nose. It is warm, and as wide as your back. Once, the dragon could sleep in your hat.",
       "next": "d22"
     },
     "d22": {
@@ -919,7 +919,7 @@
     "d24": {
       "type": "narration",
       "text": "風從東邊吹進來，很小，翻了一頁，又放下去。牠把爪子慢慢合起來，合得很輕，好像裡面是一顆蛋。然後牠低下頭，對著窗戶，叫了你一聲。",
-      "en": "A small wind comes from the east. It turns one page and puts it down again. He closes his foot around the book, as if it were an egg. Then he puts his head down to the window and calls you.",
+      "en": "A small wind comes from the east. It turns one page and puts it down again. The dragon closes its foot around the book, as if it were an egg. Then it puts its head down to the window and calls you.",
       "next": "d25"
     },
     "d25": {

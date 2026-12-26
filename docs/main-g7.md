@@ -49,7 +49,7 @@
 | 寒 1 | `ch-g7-bread-still-hot` | 麵包還是熱的 | `greyford` 灰渡 | 第一幕 | 431/1/12 早上 | `m7-read-the-road` 走完才開 | |
 | 寒 2 | `m7-read-doors` | 門上寫了五天的事 | `greyford` | 2 | 1/12 上午 | `done:ch-g7-bread-still-hot` | |
 | 寒 3 | `m7-beds-and-boats` | 三百一十二人的床位 | `greyford` | 3 | 1/12 中午 | `done:m7-read-doors` | |
-| 寒 4 | `m7-lamp-log` | 燈手最後一行英文 | `greyford` | 4 | 1/12 下午 | `done:m7-beds-and-boats` | |
+| 寒 4 | `m7-lamp-log` | 燈手最後一行海語 | `greyford` | 4 | 1/12 下午 | `done:m7-beds-and-boats` | |
 | 寒 5 | `m7-five-doors` | 五扇門最底下的字 | `greyford` | 5 | 1/12 下午 | `done:m7-lamp-log` | |
 | 寒 6 | `m7-river-register` | 渡口簿放回架子上 | `greyford` | 6 | 1/12 傍晚 | `done:m7-five-doors` | |
 | 寒 7 | `m7-blue-door` | 藍門口有一雙小鞋 | `greyford` | 7 | 1/12 傍晚 | `done:m7-river-register` | |
@@ -369,7 +369,7 @@
 - 線索：`cl-g7-five-days`、`cl-g7-small-shoes`。
 - 交出去：那條小漁船，交給埃德修好，放回水上。
 
-#### M7-2-4〈燈手最後一行英文〉
+#### M7-2-4〈燈手最後一行海語〉
 `m7-lamp-log`｜1/12 下午｜課綱：英 Ac-IV-1、英 Ae-IV-6、藝 表 E-IV-1
 
 | 段 | 物件 | 目標 | 做什麼 |

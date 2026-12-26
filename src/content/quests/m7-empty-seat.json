@@ -480,7 +480,7 @@
     "b33": {
       "type": "narration",
       "text": "你把繩子甩出去，小龍咬著另一頭，飛到一半就被風推回來。繩子掉進水裡，離碼頭還有二十步。拉著繩子過海，他撐不到一半。",
-      "en": "You throw the rope, and the dragon tries to carry it. The wind pushes him back. It falls into the water, twenty steps from the dock.",
+      "en": "You throw the rope, and the dragon tries to carry it. The wind pushes it back. The rope falls into the water, twenty steps from the dock.",
       "next": "b34"
     },
     "b34": {
