@@ -10,7 +10,7 @@ import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
 import { answer, heal, equippedTime, hintChoice, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, shuffleChoices, spellPower, spellsOf, type Team, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
-import { bladeClip, ACTOR_ART, HEIGHT, FOES, STAND_IN, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
+import { bladeClip, ACTOR_ART, HEIGHT, FOES, foeSkin, FOE_FRAMES, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
 import { canLearn, earned, gateOf, learned, pointsLeft, TREE } from '../src/engine/skilltree.ts';
 import { files as goodsFiles } from '../src/content/goods/index.ts';
@@ -19,7 +19,6 @@ import { bareSlots, defaultSave } from '../src/save/types.ts';
 import type { Foe } from '../src/content/schema.ts';
 import { BREATHS, breathOf, type Breath } from '../src/engine/breath.ts';
 import { GROWN } from '../src/ui/flow.ts';
-import { FOE_ART } from '../src/ui/world/figures.ts';
 import { wardFrame } from '../assets/battle/ward.ts';
 import { HIT_MATERIALS } from '../assets/battle/impact.ts';
 import { FINALE, GATE, GUARD, REGALIA, regaliaGuard, regaliaState } from '../assets/battle/worn/regalia.ts';
@@ -166,7 +165,7 @@ test('受擊：手機兩種站位都留得下末劍，懸空者不揚塵，下�
 test('smoke：戰鬥依可見身高換算，三種姿勢都在手機畫面內', () => {
   const { foes } = foeFileSchema.parse(json('src/content/foes.json'));
   for (const { id, height, lift } of foes) {
-    if (!FOES[id]) continue;
+    expect(FOES[id]).toBeDefined();
     const frame = FOE_FRAMES[id];
     expect(frame).toBeDefined();
     const [foot, body, tallest, radius, widest] = frame!;
@@ -254,17 +253,25 @@ test('smoke：每件裝備都有對應的姿勢，對手有蓄力和復名圖', 
       }
     }
   }
-  // 戰鬥與地圖共用這份清單。新對手三態到齊後，不可還在用墨線圖。
-  const poses = ['blank', 'charge', 'restored'] as const;
+  // 由實際對手清單驗證，不能讓缺圖的對手悄悄換成另一隻。
   for (const { id } of foeFileSchema.parse(json('src/content/foes.json')).foes) {
-    const ready = poses.every(pose => existsSync(`assets/foes/${id}-${pose}.webp`));
-    if (!ready && !FOES[id]) {
-      expect(FOE_ART[id]?.blank && FOE_ART[id]?.restored).toBeTruthy();
-      continue;
+    for (const pose of ['blank', 'charge', 'restored'] as const) {
+      const file = `assets/foes/${id}-${pose}.webp`;
+      expect(existsSync(file)).toBe(true);
+      expect(FOES[id]?.[pose]).toEndWith('/' + file);
     }
-    for (const pose of poses) {
-      expect(FOES[id]?.[pose]).toEndWith(`/${ready ? id : STAND_IN[id] ?? id}-${pose}.webp`);
-    }
+  }
+});
+
+test('七井老馬只換外觀，三姿共用自己的量尺，其他地方仍用原圖', () => {
+  const id = 'lost-courier-horse', grey = foeSkin(id, 'seven-wells');
+  expect(grey).toBe('lost-courier-horse-grey');
+  expect(foeSkin(id, 'crossroads-inn')).toBe(id);
+  expect(foeSkin('beam-giant', 'seven-wells')).toBe('beam-giant');
+  expect(FOE_FRAMES[grey]).toBeDefined();
+  expect(FOE_FRAMES[grey]).not.toEqual(FOE_FRAMES[id]);
+  for (const pose of ['blank', 'charge', 'restored'] as const) {
+    expect(FOES[grey]?.[pose]).toEndWith(`/${grey}-${pose}.webp`);
   }
 });
 

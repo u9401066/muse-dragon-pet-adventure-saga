@@ -12,7 +12,7 @@ import type { Intent } from '../../engine/duel.ts';
 import { DRAGON_SLOTS, type DragonStage } from '../../save/types.ts';
 import { loadImage } from './figures.ts';
 import { WORN } from '../art-list.ts';
-import { bladeClip, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, dragonArt, mountOf, type Worn } from '../battle-art.ts';
+import { bladeClip, battleScale, foeMeasure, foeSkin, bodyPiece, suitOf, suitPoses, ACTOR_ART, HEIGHT, dragonActor, dragonArt, mountOf, type Worn } from '../battle-art.ts';
 import { canvas, INK, WASH } from './ink.ts';
 import { spell, warmSpells } from '../../../assets/battle/spells/paint.ts';
 import { chainLight } from '../../../assets/battle/trials/light.ts';
@@ -58,10 +58,10 @@ export class BattleScene extends Phaser.Scene {
     const cam = this.cameras.main, H = (this.h = data.height), W = (this.w = cam.width / data.dpr);
     cam.setOrigin(0, 0).setZoom(data.dpr).setScroll(0, 0).setBackgroundColor('#ecdcb4');
     const small = dragonActor(data.stage) === 'dragon';
-    const { id, height, lift } = data.foe, art = 'art-' + id;
+    const { id, height, lift } = data.foe, skin = foeSkin(id, data.scene), art = 'art-' + skin;
     const drawn = this.textures.exists(art + '-blank');
     const img = this.add.image(0, 0, drawn ? art + '-blank' : id + '-blank');
-    const size = foeMeasure(drawn ? id : '', height, img.width, img.height);
+    const size = foeMeasure(drawn ? skin : '', height, img.width, img.height);
     this.measure = size;
     this.m = battleScale(W, H, small, size, lift);
     // 大龍後移，前景只稍微拉遠，古龍參戰時孩子仍看得清希爾薇與對手。

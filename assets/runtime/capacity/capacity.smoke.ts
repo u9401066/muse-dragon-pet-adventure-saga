@@ -69,3 +69,19 @@ test('行囊直接顯示各階段的待機圖，吐息和受傷圖才收進動�
     for (const [key, file] of textures) expect(bundled.has(resolve(file))).toBe(!key.endsWith('-idle'));
   }
 });
+
+test('信使馬進出七井只留當地三張圖，不沿用另一匹馬的材質', async () => {
+  const { keys, store, images } = setup();
+  const id = 'lost-courier-horse';
+  for (const scene of ['crossroads-inn', 'seven-wells', 'crossroads-inn']) {
+    const loaded: string[] = [];
+    const skin = scene === 'seven-wells' ? id + '-grey' : id;
+    await images.prepare({ ...intro, scene, foe: { id } }, store, async url => {
+      if (url.includes('/foes/')) loaded.push(url.split('/').at(-1)!);
+      return {} as HTMLImageElement;
+    }, true);
+    const names = ['blank', 'charge', 'restored'].map(p => skin + '-' + p);
+    expect(loaded.sort()).toEqual(names.map(n => n + '.webp'));
+    expect([...keys].filter(k => k.startsWith('art-')).sort()).toEqual(names.map(n => 'art-' + n));
+  }
+});

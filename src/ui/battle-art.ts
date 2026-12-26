@@ -1,6 +1,54 @@
 /** 喚名戰的圖片登記。主角、對手與背景缺圖時沿用墨線小人。 */
 import { stageTextures } from '../../assets/dragon/battle.ts';
 import { dragonProfile } from '../../assets/dragon/growth.ts';
+import beamGiant_blank from '../../assets/foes/beam-giant-blank.webp';
+import beamGiant_charge from '../../assets/foes/beam-giant-charge.webp';
+import beamGiant_restored from '../../assets/foes/beam-giant-restored.webp';
+import lampMoth_blank from '../../assets/foes/lamp-moth-blank.webp';
+import lampMoth_charge from '../../assets/foes/lamp-moth-charge.webp';
+import lampMoth_restored from '../../assets/foes/lamp-moth-restored.webp';
+import scrapedSheep_blank from '../../assets/foes/scraped-sheep-blank.webp';
+import scrapedSheep_charge from '../../assets/foes/scraped-sheep-charge.webp';
+import scrapedSheep_restored from '../../assets/foes/scraped-sheep-restored.webp';
+import riverSerpent_blank from '../../assets/foes/river-serpent-blank.webp';
+import riverSerpent_charge from '../../assets/foes/river-serpent-charge.webp';
+import riverSerpent_restored from '../../assets/foes/river-serpent-restored.webp';
+import waitingBoots_blank from '../../assets/foes/waiting-boots-blank.webp';
+import waitingBoots_charge from '../../assets/foes/waiting-boots-charge.webp';
+import waitingBoots_restored from '../../assets/foes/waiting-boots-restored.webp';
+import lostCourierHorseGrey_blank from '../../assets/foes/lost-courier-horse-grey-blank.webp';
+import lostCourierHorseGrey_charge from '../../assets/foes/lost-courier-horse-grey-charge.webp';
+import lostCourierHorseGrey_restored from '../../assets/foes/lost-courier-horse-grey-restored.webp';
+import scaleSentinel_blank from '../../assets/foes/scale-sentinel-blank.webp';
+import scaleSentinel_charge from '../../assets/foes/scale-sentinel-charge.webp';
+import scaleSentinel_restored from '../../assets/foes/scale-sentinel-restored.webp';
+import starHound_blank from '../../assets/foes/star-hound-blank.webp';
+import starHound_charge from '../../assets/foes/star-hound-charge.webp';
+import starHound_restored from '../../assets/foes/star-hound-restored.webp';
+import quillHarpy_blank from '../../assets/foes/quill-harpy-blank.webp';
+import quillHarpy_charge from '../../assets/foes/quill-harpy-charge.webp';
+import quillHarpy_restored from '../../assets/foes/quill-harpy-restored.webp';
+import tideChoir_blank from '../../assets/foes/tide-choir-blank.webp';
+import tideChoir_charge from '../../assets/foes/tide-choir-charge.webp';
+import tideChoir_restored from '../../assets/foes/tide-choir-restored.webp';
+import lastFootprint_blank from '../../assets/foes/last-footprint-blank.webp';
+import lastFootprint_charge from '../../assets/foes/last-footprint-charge.webp';
+import lastFootprint_restored from '../../assets/foes/last-footprint-restored.webp';
+import passLatch_blank from '../../assets/foes/pass-latch-blank.webp';
+import passLatch_charge from '../../assets/foes/pass-latch-charge.webp';
+import passLatch_restored from '../../assets/foes/pass-latch-restored.webp';
+import absentSlip_blank from '../../assets/foes/absent-slip-blank.webp';
+import absentSlip_charge from '../../assets/foes/absent-slip-charge.webp';
+import absentSlip_restored from '../../assets/foes/absent-slip-restored.webp';
+import doorKeeper_blank from '../../assets/foes/door-keeper-blank.webp';
+import doorKeeper_charge from '../../assets/foes/door-keeper-charge.webp';
+import doorKeeper_restored from '../../assets/foes/door-keeper-restored.webp';
+import noddingGavel_blank from '../../assets/foes/nodding-gavel-blank.webp';
+import noddingGavel_charge from '../../assets/foes/nodding-gavel-charge.webp';
+import noddingGavel_restored from '../../assets/foes/nodding-gavel-restored.webp';
+import leaningWall_blank from '../../assets/foes/leaning-wall-blank.webp';
+import leaningWall_charge from '../../assets/foes/leaning-wall-charge.webp';
+import leaningWall_restored from '../../assets/foes/leaning-wall-restored.webp';
 import halfThunderbird_blank from '../../assets/foes/half-thunderbird-blank.webp';
 import halfThunderbird_charge from '../../assets/foes/half-thunderbird-charge.webp';
 import halfThunderbird_restored from '../../assets/foes/half-thunderbird-restored.webp';
@@ -126,6 +174,22 @@ export const juvenileArt = dragonArt;
 
 /** 對手姿勢：blank 失名、charge 蓄力、restored 復原 */
 export const FOES: Record<string, { blank: string; charge: string; restored: string }> = {
+  'beam-giant': { blank: beamGiant_blank, charge: beamGiant_charge, restored: beamGiant_restored },
+  'lamp-moth': { blank: lampMoth_blank, charge: lampMoth_charge, restored: lampMoth_restored },
+  'scraped-sheep': { blank: scrapedSheep_blank, charge: scrapedSheep_charge, restored: scrapedSheep_restored },
+  'river-serpent': { blank: riverSerpent_blank, charge: riverSerpent_charge, restored: riverSerpent_restored },
+  'waiting-boots': { blank: waitingBoots_blank, charge: waitingBoots_charge, restored: waitingBoots_restored },
+  'lost-courier-horse-grey': { blank: lostCourierHorseGrey_blank, charge: lostCourierHorseGrey_charge, restored: lostCourierHorseGrey_restored },
+  'scale-sentinel': { blank: scaleSentinel_blank, charge: scaleSentinel_charge, restored: scaleSentinel_restored },
+  'star-hound': { blank: starHound_blank, charge: starHound_charge, restored: starHound_restored },
+  'quill-harpy': { blank: quillHarpy_blank, charge: quillHarpy_charge, restored: quillHarpy_restored },
+  'tide-choir': { blank: tideChoir_blank, charge: tideChoir_charge, restored: tideChoir_restored },
+  'last-footprint': { blank: lastFootprint_blank, charge: lastFootprint_charge, restored: lastFootprint_restored },
+  'pass-latch': { blank: passLatch_blank, charge: passLatch_charge, restored: passLatch_restored },
+  'absent-slip': { blank: absentSlip_blank, charge: absentSlip_charge, restored: absentSlip_restored },
+  'door-keeper': { blank: doorKeeper_blank, charge: doorKeeper_charge, restored: doorKeeper_restored },
+  'nodding-gavel': { blank: noddingGavel_blank, charge: noddingGavel_charge, restored: noddingGavel_restored },
+  'leaning-wall': { blank: leaningWall_blank, charge: leaningWall_charge, restored: leaningWall_restored },
   'half-thunderbird': { blank: halfThunderbird_blank, charge: halfThunderbird_charge, restored: halfThunderbird_restored },
   'bridge-colossus': { blank: bridgeColossus_blank, charge: bridgeColossus_charge, restored: bridgeColossus_restored },
   'windless-griffin': { blank: windlessGriffin_blank, charge: windlessGriffin_charge, restored: windlessGriffin_restored },
@@ -157,6 +221,22 @@ export const FOES: Record<string, { blank: string; charge: string; restored: str
  */
 type Frame = readonly [foot: number, height: number, tallest: number, radius: number, widest: number];
 export const FOE_FRAMES: Readonly<Record<string, Frame>> = {
+  'beam-giant': [828, 772, 804, 318, 366],
+  'lamp-moth': [828, 567, 567, 274, 404],
+  'scraped-sheep': [828, 776, 780, 417, 426],
+  'river-serpent': [828, 618, 773, 395, 395],
+  'waiting-boots': [828, 579, 652, 408, 408],
+  'lost-courier-horse-grey': [1012, 917, 953, 471, 483],
+  'scale-sentinel': [919, 792, 907, 230, 279],
+  'star-hound': [727, 604, 705, 254, 256],
+  'quill-harpy': [1015, 805, 985, 223, 330],
+  'tide-choir': [695, 619, 659, 339, 349],
+  'last-footprint': [727, 700, 711, 235, 338],
+  'pass-latch': [748, 716, 716, 234, 363],
+  'absent-slip': [748, 673, 696, 214, 331],
+  'door-keeper': [700, 653, 656, 248, 248],
+  'nodding-gavel': [700, 539, 656, 339, 401],
+  'leaning-wall': [620, 447, 475, 283, 343],
   'stone-ox': [849, 849, 849, 448, 512],
   'parchment-wyvern': [875, 874, 874, 479, 512],
   'gate-gargoyle': [1024, 1024, 1024, 317, 441],
@@ -182,25 +262,9 @@ export const FOE_FRAMES: Readonly<Record<string, Frame>> = {
   'tankard-imp': [1018, 736, 998, 200, 221],
 };
 
-/** 圖還沒畫好的對手，先借一位體型相近的老朋友上場。正式圖登記進 FOES 以後，這裡的借用就自動不算數 */
-export const STAND_IN: Readonly<Record<string, string>> = {
-  'beam-giant': 'gate-gargoyle',
-  'lamp-moth': 'parchment-wyvern',
-  'scraped-sheep': 'loose-page',
-  'river-serpent': 'parchment-wyvern',
-  'waiting-boots': 'hollow-armor',
-  'scale-sentinel': 'grain-measure',
-  'star-hound': 'cairn-hound',
-  'quill-harpy': 'loose-page',
-  'tide-choir': 'prow-siren',
-  'last-footprint': 'hollow-armor',
-  'pass-latch': 'bridge-colossus',
-  'absent-slip': 'loose-page',
-  'door-keeper': 'chest-mimic',
-  'nodding-gavel': 'tankard-imp',
-  'leaning-wall': 'gate-gargoyle',
-};
-for (const [id, like] of Object.entries(STAND_IN)) if (!FOES[id]) { FOES[id] = FOES[like]!; (FOE_FRAMES as Record<string, Frame>)[id] = FOE_FRAMES[like]!; }
+/** 七井雪地出場的老馬換毛色。只切換圖片和量尺，招式、圖鑑與進度仍認原來的信使馬。 */
+export const foeSkin = (id: string, scene: string): string =>
+  id === 'lost-courier-horse' && scene === 'seven-wells' ? 'lost-courier-horse-grey' : id;
 
 /** 新圖和墨線備援以整張畫布計。正式圖的影子、落腳和受擊效果都以可見部分為準。 */
 export function foeMeasure(id: string, meters: number, width: number, height: number) {

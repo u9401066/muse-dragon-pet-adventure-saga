@@ -37,7 +37,7 @@ export const HIT_MATERIALS: Readonly<Partial<Record<string, Pair>>> = {
   'loose-page': ['paper', 'ink'], 'fog-bell': ['bronze', 'spark'], 'chest-mimic': ['wood', 'steel'],
   'old-treant': ['wood', 'moss'], 'prow-siren': ['wood', 'water'], 'hollow-armor': ['spark', 'steel'],
   'ink-wraith': ['ink', 'paper'], 'half-thunderbird': ['feather', 'bolt'], 'net-crab': ['shell', 'water'],
-  bookworm: ['letter', 'paper'], 'chained-tome': ['paper', 'spark'], 'lost-courier-horse': ['wood', 'cloth'],
+  bookworm: ['letter', 'paper'], 'chained-tome': ['paper', 'spark'], 'lost-courier-horse': ['wood', 'cloth'], 'lost-courier-horse-grey': ['wood', 'cloth'],
   'tankard-imp': ['cider', 'steel'],
   // 雁歸驛、風鈴哨塔至灰渡
   'paper-kite': ['paper', 'cloth'], 'gate-lion': ['stone', 'moss'], 'stele-turtle': ['slate', 'letter'],
