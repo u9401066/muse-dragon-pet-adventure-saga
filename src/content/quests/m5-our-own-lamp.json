@@ -233,7 +233,7 @@
     },
     "b02": {
       "type": "narration",
-      "text": "大家看著北邊的星塔，塔頂沒有火。守火人托維攤開手，手心裡是那塊打火石。「我今天早上走到柴堆前面，又停住了。」她說，「塔上沒有點火，規約說我不能點。可是風真的停了，我不知道該怎麼辦。」",
+      "text": "大家看著北邊的星塔，塔頂沒有火。守火人托維手裡握著那塊打火石。「我今天早上走到柴堆前面，又停住了。」她說，「塔上沒有點火，規約說我不能點。可是風真的停了，我該怎麼辦？」",
       "next": "b03"
     },
     "b03": {
@@ -266,8 +266,8 @@
     "b07": {
       "type": "line",
       "speaker": "copyist",
-      "text": "大家……一次一個人說。",
-      "en": "One person at a time.",
+      "text": "大家聽我說，一次一個人說，好不好？",
+      "en": "Please listen to me. One person at a time, all right?",
       "next": "b08"
     },
     "b08": {
@@ -585,7 +585,7 @@
     "d04c": {
       "type": "narration",
       "text": "梅格站在門邊，請你把第五條再念一遍。念到「誰也不准罵他」，她拿圍裙擦了一下眼睛。「好，」她說，「那我下次看見了，就說。」",
-      "en": "Meg stands at the door. She asks you to read rule five again. \"Nobody may be angry with him.\" She dries her eyes. \"All right,\" she says. \"Next time I see clouds, I will speak.\"",
+      "en": "Meg stands at the door. She asks you to read rule five again. \"No one may be angry with the person who was wrong.\" She dries her eyes. \"All right,\" she says. \"Next time I see clouds, I will speak.\"",
       "next": "d04b"
     },
     "d04b": {
@@ -778,7 +778,7 @@
       "type": "line",
       "speaker": "woman",
       "expr": "determined",
-      "text": "免驚！我佇遮！你們看著燈，不要動，我們走過去！",
+      "text": "免驚，我佇遮！你們看著我的燈，不要動，我們走過去！",
       "en": "Do not be afraid! I am here! Look at my lamp and stay there. We are coming!",
       "next": "k04"
     },
@@ -842,7 +842,7 @@
     },
     "r01a": {
       "type": "narration",
-      "text": "雨在半夜停了。天亮以後，你們往北邊看，北山頭的木柵全倒了，屋頂掉下來，正好壓在羊平常睡覺的地方。可是底下一隻羊也沒有。牠們前天晚上就下山了。",
+      "text": "天亮以後，你們回到崖頂，往北邊看，北山頭的木柵全倒了，屋頂掉下來，正好壓在羊平常睡覺的地方。可是底下一隻羊也沒有。牠們前天晚上就下山了。",
       "next": "r02a"
     },
     "r02a": {
@@ -866,14 +866,14 @@
     },
     "r01b": {
       "type": "narration",
-      "text": "雨在半夜停了。天亮以後，你們往北邊看，北山頭的木柵倒了一整排，幸好羊早就下山了。崖頂的石牆只掉了一角，魯本和艾克踩著爛泥，去數留在裡面的母羊。",
+      "text": "天亮以後，你們回到崖頂，往北邊看，北山頭的木柵倒了一整排，幸好羊早就下山了。崖頂的石牆只掉了一角，魯本和艾克踩著爛泥，去數留在裡面的母羊。",
       "next": "r02b"
     },
     "r02b": {
       "type": "line",
       "speaker": "ike",
-      "text": "一、二、三……二十四隻！",
-      "en": "One, two, three... twenty-four!",
+      "text": "二十二、二十三……咦，怎麼會有二十四隻？",
+      "en": "Twenty-two, twenty-three... What? Why are there twenty-four?",
       "next": "r03b"
     },
     "r03b": {
@@ -965,8 +965,8 @@
     "h04": {
       "type": "line",
       "speaker": "nisha",
-      "text": "有風。有風。有風……第九張不一樣！「晴。星極多。鈴無聲。」就寫到這裡，後面沒有了。",
-      "en": "Windy. Windy. Windy. The ninth one is different! \"Clear. Many stars. The bells are silent.\" There is nothing after that.",
+      "text": "有風，有風，前面八張最後都寫著有風。第九張不一樣！上面寫「星極多，鈴無聲」，後面就沒有了。",
+      "en": "Windy, windy. The first eight all end with \"windy\". The ninth one is different! \"Many stars. The bells are silent.\" There is nothing after that.",
       "listen": "different",
       "next": "h05"
     },
@@ -992,8 +992,8 @@
     "h08": {
       "type": "line",
       "speaker": "copyist",
-      "text": "……好，我寫大一點。",
-      "en": "All right. I will write it bigger.",
+      "text": "好，那我把「猜」字寫大一點。",
+      "en": "All right. I will write the word \"guess\" bigger.",
       "next": "h09"
     },
     "h09": {
