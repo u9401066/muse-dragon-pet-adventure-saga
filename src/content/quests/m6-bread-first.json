@@ -1,0 +1,704 @@
+{
+  "questId": "m6-bread-first",
+  "title": "蘿絲切給葛蘭的麵包",
+  "curriculum": [
+    "數 D-6-1",
+    "綜 Cb-III-3"
+  ],
+  "grade": 6,
+  "thread": "main",
+  "act": 9,
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "蘿絲",
+  "note": "蘿絲用衡塔的麥子烤了第一爐麵包。葛蘭說等一下，他要先算這一爐用了幾瓢。",
+  "needs": [
+    "done:m6-nine-short"
+  ],
+  "cast": {
+    "glenn": "葛蘭",
+    "rose": "蘿絲",
+    "thomas": "湯瑪",
+    "joanna": "喬安",
+    "bart": "巴特",
+    "ona": "奧娜",
+    "dirk": "達克",
+    "man": "從長明城來的爺爺",
+    "las": "拉斯"
+  },
+  "beats": [
+    {
+      "object": "rose",
+      "at": "a01",
+      "until": "b01",
+      "objective": "好香！蘿絲的第一爐麵包出爐了。去找她"
+    },
+    {
+      "object": "old-ledger",
+      "at": "b01",
+      "until": "c01",
+      "objective": "葛蘭忽然跑回塔上。到帳房看看他怎麼了"
+    },
+    {
+      "object": "big-scale",
+      "at": "c01",
+      "until": "d01",
+      "objective": "葛蘭要把那年冬天的糧，畫給大家看。到大秤旁邊去"
+    },
+    {
+      "object": "glenn",
+      "at": "d01",
+      "objective": "人都走了。葛蘭有一樣東西要給你"
+    }
+  ],
+  "adds": [
+    {
+      "id": "rose",
+      "kind": "npc",
+      "sprite": "rose",
+      "name": "蘿絲",
+      "at": [
+        19,
+        13
+      ],
+      "talk": [
+        "湯瑪說他要留到各鎮的糧車都走了才回家。我說好，那我也留，不然誰看著他？",
+        "麵包要先聞，再撕，最後才輪到嘴巴。哪有人先拿筆的！"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "old-ledger",
+      "talk": [
+        "那塊乾淨的布摺好放在旁邊，沒有再把簿子包起來。第四十一頁開著，邊上有五個字，墨是黑的。"
+      ]
+    },
+    {
+      "object": "cold-bread",
+      "talk": [
+        "盤子裡只有麵包屑。旁邊的小紙片寫著：「中午，一塊，剩零。」下面又補了一行：「有烤焦的邊。」"
+      ]
+    },
+    {
+      "object": "big-scale",
+      "talk": [
+        "地上的麵粉掃掉了，石板縫裡還留著一點白，看得出來是一個圓。沒有人把它刷乾淨。"
+      ]
+    },
+    {
+      "object": "glenn",
+      "talk": [
+        "蘿絲問我什麼味道。我說，麥子是楊樹鎮的，山坡上那一塊，今年雨水少。她說她問的是好不好吃。……好吃。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月一日，你是讓麵包的香味叫醒的。那個味道從爐子那邊飄過來，走過八十堆火，走到哪裡，哪裡就有人坐起來。小龍的眼睛還閉著，鼻子已經自己往前走了，身體跟在後面。",
+      "en": "It is October first. The smell of bread wakes you up. It moves across the square, and people sit up one by one. The dragon follows its nose.",
+      "listen": "bread",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "今天這一爐不一樣喔。石磨鎮的老麵，楊樹鎮的麥子，巴特的爐子，奧娜的鹽，水是達克從井裡打上來的。誰也不准說是自己烤的！",
+      "en": "This bread is special. It has wheat from one town, salt from another, and water that Dirk brought. No one can say, \"I made it alone\"!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "第一個麵包放在木板上，圓圓的，裂開的地方冒著熱氣，有一邊烤得比較黑。大家圍在旁邊，誰也沒有伸手，都看著蘿絲。蘿絲沒有看大家，她拿著刀，到處在找一個人。",
+      "en": "The first loaf is round and hot, and one side is a little burned. No one takes any. Rose has a knife in her hand, and she looks for someone.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "葛蘭從塔裡走出來，走得比平常慢，頭髮有一邊是翹的。喬安跟在後面，用手比給大家看，嘴巴沒有發出聲音，可是每個人都看懂了：他昨天晚上睡著了，睡到剛才。",
+      "en": "Glenn walks out of the tower. His hair is not neat today. Behind him, Joanna tells everyone without a sound, \"He slept last night!\"",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "這一爐，用了幾瓢？",
+      "en": "How much flour did you use for this?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "早安。",
+      "en": "Good morning.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "……早安。用了幾瓢？左邊那一堆是大家的，拿出來多少，要記。喬安，紙。",
+      "en": "Good morning. How much flour did you use? It belongs to everyone, so I must write it down. Joanna, some paper, please.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "蘿絲把刀放下來，手叉在腰上。她在這裡住了十天，每天中午都看見同一件事，一塊麵包端上去，咬一口，端下來。她問過他是什麼味道，他想了很久，跟她說：「大約三兩重。」",
+      "en": "Rose puts her hands on her hips. Every day she sees the same thing. He takes one bite, and then he stops. Once she asked how it tasted, and he told her how heavy it was.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "您那張紙先放著。先吃，再算。",
+      "en": "Put that paper away. Eat first, and count later.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "「可是，」葛蘭說。蘿絲已經撕下一大塊，連著那個烤黑的邊，塞到他手上，把他的手指頭一根一根按下去，讓他拿好。麵包很燙，他換了一隻手，又換回來，沒有地方可以拿筆了。",
+      "en": "\"But,\" says Glenn. Rose puts a big piece in his hand, with the burned side on it. It is so hot that he has to move it from hand to hand. Now he cannot hold a pen.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "廣場上好安靜，兩千個人在看一個人吃麵包。他大概也覺得很奇怪，低著頭，咬了一口，照平常那樣嚼。嚼了兩下，他停下來了。他把那一口含在嘴裡，沒有動。",
+      "en": "Two thousand people watch one man eat bread. He takes a bite, as he does every day. Then he stops. He does not move at all.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "太焦了？那一邊是巴特的爐子不平，我跟他說過了！",
+      "en": "Is it too burned? Bart's oven is not flat. I told him that!",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "……麵包有烤焦的邊。",
+      "en": "Bread has a burned side.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "有啊，怎麼了？",
+      "en": "Yes, it does. Is something wrong?",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我忘了。我忘了它有烤焦的邊。……我爸爸都把那一邊切給自己。",
+      "en": "I forgot. I forgot about the burned side. My father always cut that side for himself.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "很小的四塊麵包",
+      "text": "他就站在那裡說，手上拿著那塊麵包。這件事他從來沒有跟人說過，喬安跟了他三十幾年，也是第一次聽見。\n\n我十四歲那年冬天，他說，我們家分到半袋麥子。\n\n那一年大家說好自己分，我爸爸站在最後面，替大家記數。力氣大的先搬走，搬到後來，倉裡只剩半袋。最後一個來搬的人還跟我爸爸說，辛苦了，記得好清楚。我爸爸把帳本收好，把那半袋抱回家，放在桌上。我媽媽看著袋子，我妹妹也看著袋子。我妹妹那年六歲，她問，還有一半在哪裡？\n\n沒有人回答她。過了一下，我媽媽說，妳先去把手洗乾淨。\n\n那天晚上，爸爸去借了石磨。他一把一把地放進去，磨得很慢，掉在桌上的，他用手指沾起來。我坐在旁邊幫他推，推了一會兒，我就問他：「那你數得那麼清楚，有什麼用？」\n\n我說得很大聲。我想要他罵我，他要是罵我，我就可以再說下去，我心裡還準備了好多句。我媽媽在燒火，她的手停了一下。\n\n我爸爸沒有生氣，他看著磨盤說：「等一下，快好了。」就這樣，沒有別的。我那個時候覺得，他連這一句都答不出來。\n\n第二天早上，桌上有四塊麵包，那麼小，葛蘭用手比給大家看，比一個雞蛋大一點點。我爸爸大概烤了好幾次，有一邊焦了。他平常不會烤東西，都是我媽媽烤的。我妹妹高興得一直跳，她說，怎麼有焦焦的邊，好香喔。\n\n爸爸把那四塊放在四個盤子上，擺得很整齊，跟他寫帳一樣，一格一個。媽媽一個，妹妹一個，我一個，他一個。大家坐下來。他拿起刀，把自己那一塊切成三份，放一份在媽媽的盤子裡，放一份在妹妹的盤子裡，再放一份在我的盤子裡。焦焦的那一條邊，他留給自己。\n\n「你不吃嗎？」我妹妹問。\n\n「我不餓。」他說，「我昨天晚上，一面烤一面偷吃了好多。」\n\n妹妹就笑他，說爸爸偷吃，爸爸羞羞臉。他也笑。他笑的時候，把那條焦焦的邊放到嘴裡，嚼了好久。\n\n我知道他沒有偷吃，因為我昨天晚上一直坐在他旁邊。我可以說出來，桌上只要有一個人說出來就好了。可是我妹妹笑得那麼高興，我媽媽低著頭在吹她的麵包，那塊麵包早就不燙了。我就看懂了，她也知道。\n\n我把那一份吃掉了。我很餓。吃完了我還是在生他的氣，我心裡想，你看，你只會數，你要是會搶，今天我們就有兩袋。\n\n葛蘭說到這裡，低頭看手上的麵包。熱氣已經沒有那麼多了。\n\n「那半袋，我們吃了四個月。他每天早上都說他不餓，說了四個月。」他說，「後來我當了司庫，全國的人都說，葛蘭大人數過的，不會錯。我心裡想，我跟我爸爸不一樣，我數得清楚，而且有用。……我這幾年吃東西沒有味道，我一直以為是我老了。……我怎麼會忘記呢？我連那年倉裡一共有二十四袋都記得，我忘了他把麵包切成三份。」\n\n巴特在旁邊用圍裙擦臉，說是爐子的煙。\n\n「您妹妹呢？」蘿絲問。\n\n「嫁到東邊去了，孩子都有孩子了。她每年寫信來，都問我有沒有吃飯。」葛蘭說，「我都回她，今年存糧幾袋。」",
+      "glossary": [
+        {
+          "word": "石磨",
+          "meaning": "把麥子磨成粉的石頭工具"
+        },
+        {
+          "word": "羞羞臉",
+          "meaning": "笑人家不好意思的話"
+        }
+      ],
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "他把手上的麵包又咬了一口，這一次連焦掉的邊一起。大家看著他嚼，看著他吞下去。蘿絲把頭轉到另外一邊，拿刀去切別的麵包，切得歪歪的，一塊大，一塊小，她平常不會這樣切。",
+      "en": "He takes another bite, and this time he eats the burned side too. Everyone watches him. Rose turns away and cuts the rest, but today her pieces are not even.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "第三口吃到一半，葛蘭忽然抬起頭。他的眼睛看著前面，前面什麼也沒有。他說：「等一下。」他不是在跟誰說話。他把剩下的麵包放進口袋裡，轉過身，跑了起來。",
+      "en": "In the middle of his third bite, Glenn looks up. \"Wait,\" he says to no one. He puts the bread in his pocket, turns around, and runs.",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "line",
+      "speaker": "joanna",
+      "expr": "surprised",
+      "text": "大人會跑步？……我三十幾年沒有看過。快，快跟上去，第三級樓梯是新的，很滑！",
+      "en": "Glenn can run? I never saw it in thirty years. Quick, go after him! The third step is new, and he may fall!",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你跑上樓，帳房的門開著。葛蘭站在架子旁邊喘氣，那本用乾淨的布包著的舊帳，已經攤在燈下了。你認得它，去年冬天在穀窖，你念給他聽過。他這次下山，把它帶回來了。",
+      "en": "You run up the stairs. Glenn is standing by his desk, and an old book is open under the lamp. You know this book. You read it to him last winter.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "他翻得太快，一張夾在裡面的紙掉了出來，太舊了，一碰到地板就散成好幾片。葛蘭看著地上，兩隻手舉在半空中，不敢去撿。「那是我爸爸的帳。」他說，「你手比較小，你來。」",
+      "en": "An old paper falls out of the book and breaks into pieces. Glenn is afraid to touch it. \"That is my father's,\" he says. \"Your hands are small. Please help me.\"",
+      "next": "m1"
+    },
+    "m1": {
+      "type": "mend",
+      "prompt": "葛蘭的爸爸記的帳，散成了一片一片。照著意思，把它拼回去",
+      "title": "半袋麥子的那一天",
+      "cols": 1,
+      "pieces": [
+        "今日，分得麥子半袋。磨成",
+        "粉，烤麵包四塊。妻一塊，兒",
+        "子一塊，女兒一塊。還有一",
+        "塊，切成三份，分給他們。我",
+        "不餓。兒子問我，數得這麼",
+        "清楚有什麼用。我想了一整",
+        "夜，還沒有想出來。"
+      ],
+      "explanation": "「磨成」接「粉」，「兒」接「子」，「一」接「塊」，「我」接「不餓」，「一整」接「夜」。他把每一塊麵包給了誰都記下來，自己沒有分到的，他只寫了「我不餓」。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "拼好了，你往後退一步。葛蘭彎下腰來看，看到中間，停了一下。他爸爸的字跟他的字好像，連「麥」字最後一筆都拉得一樣長。最後一行他大概沒有看過，他的嘴唇動了好幾次。",
+      "en": "You put it together. The father's writing looks just like Glenn's. Glenn reads the last line, and his mouth moves without a sound.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "……他想了一整夜。我以為他沒有聽見。",
+      "en": "He thought about it all night. I believed he did not even hear me.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "他沒有把紙收起來，讓它攤在那裡，回頭去看舊帳。第四十一頁。他的手指順著十二月二十日那一行往外走，走到紙的邊邊。那裡有一塊黃黃的印子，去年一碗湯砸在地上，濺到的就是這裡。",
+      "en": "He goes back to the old book, to page forty-one. His finger moves along one line to the corner of the page. There is a yellow mark there, from last year's soup.",
+      "listen": "corner",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你去年也看過這塊印子。你看得見別人看不見的字，可是這裡，你什麼也沒有看到，你以為只是湯。葛蘭的手指停在上面，他瞇起眼睛，好像在很黑的地方，認一個走過來的人。",
+      "en": "You saw this mark last year too. You can often read words that others cannot see, but here you saw only soup. Glenn looks at it for a long time.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "三。……三百。",
+      "en": "Three. Three hundred.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "黃黃的印子底下，浮出了一橫。你眨眨眼睛，又一橫。你沒有念，你的嘴巴閉得緊緊的，連手都放在背後。那幾筆是跟著他的聲音出來的，他念到哪裡，墨就黑到哪裡，溼溼亮亮的，像剛剛才寫上去。",
+      "en": "Under the yellow mark, a black line appears, and then another. You are not reading. The ink comes back with his voice, one stroke at a time.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "三百一十二。",
+      "en": "Three hundred and twelve.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "他念完了。念得很平常，跟平常念數目的時候一樣，念完以後，才像是聽見了自己念的是什麼。他坐下來，椅子響了一聲。五個字好好地待在紙上，沒有再變淡。",
+      "en": "He says it in his normal voice. Then he seems to hear what he said. He sits down. The words stay on the page, and they do not go away.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你讀回來了！是你自己讀的！不是我們！……前面呢？前面還有兩格空的。",
+      "en": "You read it! You did it by yourself, without us! But what about the part before it? There are two empty boxes there.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "葛蘭把手指移到前面那兩格。他看了很久，比剛才還要久。窗戶外面有人在笑，有人在問還有沒有麵包。你聽見他吸了一口氣，準備要念，又慢慢地把那口氣吐出來。",
+      "en": "Glenn moves his finger to the two empty boxes. He looks at them even longer. You hear him take a breath to speak, and then slowly let it go.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "glenn",
+      "expr": "sad",
+      "text": "我只讀得到數目。",
+      "en": "I can only read the number.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "舊帳第四十一頁，今天的樣子",
+      "text": "「十二月二十日。（前面空了兩格）來函，請求撥糧。信很短，措辭很客氣。我翻開帳本，帳上還有八百七十六袋，便回信說，一月會送去三百袋。讀到信的人，今晚大概會把爐火燒得旺一些。寫下這個數字的時候，我的手很穩。」\n\n【頁邊，黃印子底下，今天早上才看得見】\n三百一十二人。\n一人一日兩瓢，三百袋，可支四十三日。過得了這個冬天。\n\n【喬安今天寫的，貼在旁邊】\n十月一日早上，葛蘭大人自己讀出來的。當時在場的人：喬安、補頁人、希爾薇、龍。我們四個都沒有出聲。\n大人問我，今天早上那一爐麵包用了幾瓢。我說，蘿絲說她不記得了。大人說，喔。",
+      "glossary": [
+        {
+          "word": "撥糧",
+          "meaning": "把糧食分一些出來，送給需要的地方"
+        },
+        {
+          "word": "措辭",
+          "meaning": "說話、寫字用的詞"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m6-bread-first-p01-1",
+          "level": "infer",
+          "prompt": "「可支四十三日」是怎麼算出來的？",
+          "choices": [
+            "三百袋除以三百一十二個人",
+            "三百一十二個人乘以兩瓢，再除以三百袋",
+            "三百袋乘以九十瓢，再除以三百一十二",
+            "三百袋乘以九十瓢，再除以六百二十四瓢"
+          ],
+          "answer": 3,
+          "explanation": "一天要吃 312 × 2＝624 瓢。三百袋是 300 × 90＝27,000 瓢。27,000 ÷ 624 大約是 43 天。"
+        },
+        {
+          "id": "m6-bread-first-p01-2",
+          "level": "interpret",
+          "prompt": "那一天他把人數也寫下來，還替他們算好了日子。這表示什麼？",
+          "choices": [
+            "他答應的時候，真的想要讓那些人過冬",
+            "他早就知道窖裡的麥子不夠，只是不說",
+            "他想記下人數，好叫他們明年還回來",
+            "他怕自己忘記，所以每封信都這樣寫"
+          ],
+          "answer": 0,
+          "explanation": "他算出三百袋可以讓他們「過得了這個冬天」。他寫的時候是認真的，錯在他用的是帳上的數目，沒有下去看。"
+        },
+        {
+          "id": "m6-bread-first-p01-3",
+          "level": "infer",
+          "prompt": "喬安特別寫「我們四個都沒有出聲」，是要說明哪一件事？",
+          "choices": [
+            "他們四個人當時都嚇得說不出話",
+            "這個數目是他自己讀的，沒有人幫他",
+            "帳房裡面有規矩，不可以大聲說話",
+            "他們都不想承認自己讀不出那個數目"
+          ],
+          "answer": 1,
+          "explanation": "前一句寫著「葛蘭大人自己讀出來的」。她把在場的人和沒有出聲都記下來，以後的人才知道這不是補頁人念的。"
+        },
+        {
+          "id": "m6-bread-first-p01-4",
+          "level": "evaluate",
+          "prompt": "他去年看不見這個數目，今天看得見。從這一幕裡面找，哪一個說法最有根據？",
+          "choices": [
+            "因為昨天晚上睡飽了，眼睛自然就變好了",
+            "因為湯的印子過了一年，自己慢慢變淡了",
+            "他想起爸爸的「不餓」以後，才看得見別人的餓",
+            "因為補頁人站在旁邊，字就會自己跑出來"
+          ],
+          "answer": 2,
+          "explanation": "他是吃到焦焦的邊，想起爸爸把麵包分掉，才跑回來找這一行的。書上沒有直接告訴你原因，可是事情的順序是這樣。"
+        }
+      ],
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "希爾薇站在門邊，她從剛才就沒有動過。她念了一次，很小聲：「三百一十二。」念完，她把左手舉起來，看著自己的手指頭，好像那裡面少了幾根，她正在數。",
+      "en": "Sylvie has not moved from the door. \"Three hundred and twelve,\" she says softly. Then she looks at her own hand, as if she is counting something.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "沒事。……我只是在想，三百一十二個人，要幾張桌子才坐得下。",
+      "en": "It is nothing. I was only thinking about how many tables you need for three hundred and twelve people.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "沒有人回答她。葛蘭把口袋裡的麵包拿出來，已經壓扁了，他剝了一塊給她，一塊給喬安，一塊給你，焦掉的那條邊留在自己手上。你們四個人和一條龍就站在帳房裡，把它吃完。",
+      "en": "Glenn takes the flat bread out of his pocket. He gives some to Sylvie, to Joanna and to you, and he keeps the burned side. You all eat it together.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "喬安，去跟蘿絲借一碗麵粉。……請大家到塔底來。願意來的就好。",
+      "en": "Joanna, please ask Rose for a bowl of flour. And ask everyone to come to the ground floor, but only if they want to.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "塔底站滿了人，站不下的擠在門口，再後面的坐在別人肩膀上。葛蘭把大秤旁邊的地掃乾淨，捲起袖子，從碗裡抓一把麵粉，讓它從手指中間漏下去，漏成一條白線，繞了一圈。",
+      "en": "The tower is full of people. Glenn cleans the floor and takes some flour. It falls between his fingers in a thin white line, and he draws a big circle.",
+      "listen": "circle",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "四百一十二年的冬天，十一月二十二日晚上，窖裡有一千二百袋。這個圓，就是一千二百袋。",
+      "en": "It was the winter of the year four hundred and twelve. One night there were twelve hundred sacks in the store. This circle is those twelve hundred sacks.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "他畫第一條線，從圓的中心畫到邊上。他又走了幾步，畫第二條，再走幾步，畫第三條。一個圓分成三塊，三塊不一樣大。他蹲下來，用手指在每一塊裡面寫字，寫得很慢，怕風吹散了。",
+      "en": "He draws three lines from the middle to the edge. Now there are three parts. He gets down on his knees and writes in each part with one finger.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "麵粉畫的圓",
+      "text": "（畫在衡塔底層的石板上。喬安照著描了一張。）\n\n整個圓：一千二百袋。十一月二十二日晚上點過的。\n從第二天起，到一月三日，一共四十二天。\n\n【第一塊】五百零四袋。\n記下來的。一天十二袋，每天都寫在簿子上。\n\n【第二塊】三百六十袋。\n還在的。一月四日，我自己提燈下去數的。\n\n【第三塊】三百三十六袋。\n我以為還在。\n\n（圓的外面，他用很小的字寫）\n十一月二十三日，城裡多了逃難的人。從那天起，一天吃二十袋。\n廚房跟我說過，看門的人算過三遍，石磨鎮寫過信。\n我說夠。",
+      "questions": [
+        {
+          "id": "m6-bread-first-p02-1",
+          "level": "infer",
+          "prompt": "第三塊「我以為還在」，大約占整個圓的百分之幾？",
+          "choices": [
+            "百分之三十三",
+            "百分之二十八",
+            "百分之三十",
+            "百分之四十二"
+          ],
+          "answer": 1,
+          "explanation": "336 ÷ 1,200＝0.28，就是 28%。第一塊是 42%，第二塊是 30%，三塊加起來是 100%。"
+        },
+        {
+          "id": "m6-bread-first-p02-2",
+          "level": "infer",
+          "prompt": "第三塊的三百三十六袋，其實到哪裡去了？",
+          "choices": [
+            "讓老鼠和小偷一天一天搬走了",
+            "送去給寫信來借糧的那個地方了",
+            "每天多吃八袋，四十二天，沒有記到",
+            "葛蘭數錯了，窖裡本來就沒有那麼多"
+          ],
+          "answer": 2,
+          "explanation": "簿子上一天寫十二袋，其實一天吃二十袋，每天差八袋。8 × 42＝336。麥子是讓城裡的人吃掉的，只是簿子不知道。"
+        },
+        {
+          "id": "m6-bread-first-p02-3",
+          "level": "interpret",
+          "prompt": "第三塊他可以寫「多吃的」，他卻寫「我以為還在」。這樣寫有什麼不同？",
+          "choices": [
+            "這樣寫字比較少，用麵粉寫起來比較快",
+            "這樣寫，別人就看不出來麥子讓誰吃了",
+            "「多吃的」是三個字，跟另外兩塊不整齊",
+            "寫的是他自己看錯，沒有推給吃飯的人"
+          ],
+          "answer": 3,
+          "explanation": "「多吃的」聽起來像是逃難的人不對。「我以為」說的是他自己，廚房、看門的人、石磨鎮都提醒過他，他說夠。"
+        },
+        {
+          "id": "m6-bread-first-p02-4",
+          "level": "evaluate",
+          "prompt": "有人看完轉身就走，有人留下來。如果你是那年冬天在等糧的人，哪一種反應說得通？",
+          "choices": [
+            "兩種都說得通，看得懂跟原諒他是兩件事",
+            "只能留下來，因為他已經把話說清楚了",
+            "只能走掉，因為數目寫得再清楚也沒有用",
+            "都不對，應該先去問清楚麵粉是誰出的錢"
+          ],
+          "answer": 0,
+          "explanation": "圓畫得很清楚，讓大家知道發生了什麼事。知道了以後要不要原諒，每個人受的傷不一樣，不能由畫圓的人決定。"
+        }
+      ],
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "圍在圓旁邊的人",
+      "text": "葛蘭站起來，把手上的麵粉拍掉，拍不乾淨。\n\n「三塊加起來是一千二百。」他說。他指著第三塊，手指頭白白的，「這一塊，我一個人看了十七年。」\n\n他說完，就往後退了一步，退到大家看得見整個圓的地方。\n\n外面有一隻鴿子在屋頂上走來走去，腳步聲聽得好清楚。你等著他說下去，好多人都在等。你看見他們的臉，一張一張，都朝著他，等他說那幾個字。葛蘭也看著他們，從左邊看到右邊，看得很仔細，像在讀一頁很難的字。他的嘴巴閉著。他沒有說那幾個字，也沒有說他有多難過。過了一會兒，你才明白，他說完了。\n\n最先動的是一位很老的爺爺。他是從長明城來的，那一年他就在城裡，他說他記得那個冬天。\n\n「我們家那時候六個人。」他用拐杖點著第三塊，「這裡面有我們吃的。我們還高興得要命，說衡塔的大人說夠，就是夠，晚上還多煮了一碗。」他的拐杖停在麵粉旁邊，沒有碰到線，「那時候要是有人跑來跟我們說，不夠，少吃一口，我們會少吃的。我老伴那個人，你跟她說隔壁沒有飯吃，她連自己的碗都會端過去。」他停下來喘了一口氣，「沒有人跟我們說。」\n\n葛蘭點點頭。\n\n「後來呢？」一個抱嬰兒的太太問，「那個寫信來借糧的地方，三百袋，您送了嗎？」\n\n「沒有。」葛蘭說，「我寫信說會送。後來沒有送。」\n\n塔底沒有一點聲音。\n\n抱嬰兒的太太看著他。她的眼睛很紅，她把孩子的帽子拉好，轉過身，從人群中間走出去了。跟著她走的有七八個人，有一個走到門口，又回過頭，想罵一句什麼，沒有罵出來，把門邊的掃把踢倒了。過了一下子，那個人又走回來，把掃把扶起來，再走出去。\n\n巴力本來也要走，他走了三步，走到羅倫的草床剛剛抬過來的地方，看見羅倫還坐在那裡看著圓，就站住了，把手插進口袋，陪他一起看。\n\n沒有人叫那些人回來。葛蘭也沒有。他看著他們的背，一直看到看不見。\n\n可是也有人往前擠。一位爸爸把女兒從地上抱起來，抱得高高的，讓她看得見整個圓。\n\n「那是什麼？」女兒問，「好大的餅。」\n\n「是麥子。」爸爸說，「妳看，這一塊是吃掉的，這一塊是剩下的。」\n\n「那這一塊呢？」\n\n爸爸看了好久。「這一塊，」他說，「是有一個人以為還有，其實已經沒有了。」\n\n「那他好可憐喔。」小女孩說，想了一下，又說，「等他的人更可憐。」\n\n達克站在牆邊，兩隻手抱在胸前。他聽見了，把帽子拿下來，拿在手上轉。湯瑪坐在他那袋洋蔥上，用手指在膝蓋上算，算完了，抬起頭，說了一句：「二十八。」他說的是百分之二十八。他算得沒有錯，可是沒有人稱讚他，他自己也把頭低了下去。\n\n喬安跪在地上，拿一張紙照著描。她描到第三塊的時候，手抖了一下，線就歪了。她沒有把它擦掉。\n\n有一個小男孩問，可不可以幫忙把圓補好，因為有一個地方線斷掉了。葛蘭說好，把碗遞給他。小男孩抓了一小把，蹲在地上補那個缺口，舌頭伸在外面，補得比原來的線粗很多。\n\n後來人慢慢走了。每一個人走過去，都繞開那個圓，兩千雙鞋，沒有一雙踩到線上。到了中午，門口的風吹進來，麵粉一點一點地散開。先不見的是第一塊的字，再來是第二塊。",
+      "glossary": [
+        {
+          "word": "描",
+          "meaning": "照著樣子再畫一次"
+        },
+        {
+          "word": "繞開",
+          "meaning": "從旁邊走過去，不碰到"
+        }
+      ],
+      "next": "c03a"
+    },
+    "c03a": {
+      "type": "line",
+      "speaker": "man",
+      "text": "那個圓，不要掃掉，讓它自己散。……我明天帶我孫子來看，看得到多少，算多少。",
+      "en": "Do not clean that circle away. Let the wind take it slowly. Tomorrow I will bring my grandson, and we will see what is left.",
+      "next": "c03b"
+    },
+    "c03b": {
+      "type": "line",
+      "speaker": "dirk",
+      "text": "那年冬天，七井也寫過信來。你回了，說三月會送，三月真的送來了，我們就一直說你是好人。……原來前面還有一封。",
+      "en": "That winter our mine wrote to you too. You said grain would come in March, and it did. We always called you a good man. I did not know about the other letter.",
+      "next": "c03c"
+    },
+    "c03c": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "兩封都是我寫的。",
+      "en": "I wrote both of them.",
+      "next": "c03d"
+    },
+    "c03d": {
+      "type": "narration",
+      "text": "達克把帽子戴回去，戴得很低。他沒有走，也沒有再說話，他去把門邊那扇歪掉的木板釘好，敲得很用力，多敲了好幾下。葛蘭聽著那個聲音，把剩下的半碗麵粉端起來，還給蘿絲。",
+      "en": "Dirk puts his hat back on, very low. He does not leave, but he does not talk either. He repairs the board by the door, and he hits the nails very hard.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他沒有說對不起。",
+      "en": "He did not say sorry.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "……嗯。",
+      "en": "No, he did not.",
+      "next": "c05a"
+    },
+    "c05a": {
+      "type": "narration",
+      "text": "你本來也在等。你想，他只要說那三個字，那個踢掃把的人可能就不會走。後來你想到自己。羅倫那一家，你忘了寫進簿子裡，你跟丹娜說過對不起，她說沒關係。說完以後，簿子上還是沒有他們。",
+      "en": "You waited for that word too. Then you think about yourself. You said sorry to Dana, and she said it was all right. But her family was still not in your book.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "她沒有再說別的。她站在圓的旁邊，站了很久，鞋尖離第三塊只有一點點。你看見她蹲下來，伸出手，把一粒掉在線外面的麥子撿起來，放在自己的手心裡。",
+      "en": "She says nothing more. She stands by the circle for a long time. Then she picks up one grain of wheat and holds it in her hand.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "傍晚，塔底只剩下你們。葛蘭從樓上走下來，手上提著一雙舊靴子。你認得它，它應該在他的床底下，用一塊布蓋著。靴子還是白的，從鞋底一直白到腳踝，快十五年了，一點也沒有變。",
+      "en": "In the evening Glenn comes down with a pair of old boots. They were under his bed for almost fifteen years. They are still white with dust.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "我有一樣東西，一直放在這裡面。……放在我最不想打開的地方，就不會弄丟。",
+      "en": "I kept something in here. I put it in the place I never want to open, and so I could never lose it.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "他把手伸進左邊那隻靴子裡，伸得很深，拿出一條窄窄的紙，大概只有你的手指頭那麼寬。紙的一邊是毛毛的，另外一邊很直，是刀子裁的。上面有字，可是每一個都只剩下半個。",
+      "en": "He puts his hand deep into the left boot and takes out a strip of paper. It is as wide as your finger. There is writing on it, but only half of each word is left.",
+      "listen": "strip",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "那一頁，是五個人一人一刀裁下來的。我裁了這一條。",
+      "en": "Five of us cut that page out. Each of us made one cut. This is the strip that I cut.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你把紙拿到燈下面，左邊看看，右邊看看。有一個只剩下三點水，有一個只剩下一個「口」，還有一個，看起來像門的半邊。你想讀出來，張開嘴，半個字是沒有聲音的。",
+      "en": "You hold it by the lamp. One word has only some water on it, and one has only a mouth. You try to read, but half a word has no sound.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "另外四條呢？",
+      "en": "Where are the other four?",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "在那四個人手上。……我不知道他們放在哪裡。大概也是最不想打開的地方。",
+      "en": "The other four people have them. I do not know where. They are in the places they never want to open, I think.",
+      "next": "d07a"
+    },
+    "d07a": {
+      "type": "narration",
+      "text": "你去年在穀窖說過一句話：「那就再寫回去啊。」他說，寫回去過一次。你問他，然後呢？他就把碗摔在地上，叫你們第二天下山。那個碗的碎片，好像到現在還躺在你們兩個中間。",
+      "en": "Last winter you told him, \"Then write it back.\" He said they did, once. \"And then?\" you asked, and he threw his bowl on the floor.",
+      "next": "d07b"
+    },
+    "d07b": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "你可以再問一次。",
+      "en": "You can ask me again.",
+      "next": "d07c"
+    },
+    "d07c": {
+      "type": "narration",
+      "text": "你看著他的手。那兩隻手空空的，沒有拿碗，手指頭上還有麵粉。你想了一下，問的時候特別小聲：「然後呢？」他張開嘴，試了一次，又試了一次，額頭上都流汗了。",
+      "en": "You look at his hands. They are empty. \"And then?\" you ask very softly. He opens his mouth and tries. He tries again.",
+      "next": "d07d"
+    },
+    "d07d": {
+      "type": "line",
+      "speaker": "glenn",
+      "expr": "sad",
+      "text": "……還不行。可是你看，我沒有摔東西。",
+      "en": "Not yet. But look, I did not throw anything.",
+      "next": "d07e"
+    },
+    "d07e": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我們下次再問。我會幫你記得，問到第二次了。",
+      "en": "Then we will ask you next time. I will remember that this was number two.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "你把紙邊夾進手札裡，夾在最前面那一頁。葛蘭看著你夾好，好像鬆了一口氣，又好像更擔心了。他摸了摸腰上，把那把大鑰匙也解下來，放在手心裡，看了又看。",
+      "en": "You put the strip inside your notebook. Then Glenn takes the big key from his belt and looks at it in his hand.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "這個，我也想交出去。……還沒有想好要給誰。",
+      "en": "I want to give this away too. But I do not know who should have it.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "想不出來就先不要想！湯好了，今天有配麵包，不准只喝湯！……靴子拿出去，不要放在糧食旁邊，髒死了！",
+      "en": "If you do not know, then do not think about it now! The soup is ready, and there is bread too. And take those dirty boots away from the food!",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "葛蘭愣了一下，低頭看看手上的靴子。那雙靴子，他從來不讓人家碰，也沒有人敢碰。現在有人嫌它髒。他說：「喔，好。」提著靴子走出去，放在門外，跟大家的鞋子排在一起。",
+      "en": "Glenn looks at the boots. No one ever dared to touch them, and now someone calls them dirty. \"Oh, all right,\" he says. He puts them outside, next to everyone's shoes.",
+      "next": "end"
+    },
+    "end": {
+      "type": "ending",
+      "endingId": "three-hundred-twelve",
+      "title": "剩零，有烤焦的邊",
+      "entry": "蘿絲叫葛蘭先吃，再算。他咬到烤焦的邊，想起爸爸說過「我不餓」，就跑回帳房，自己讀出三百一十二，我一個字也沒有幫他念。他用麵粉畫了一個圓，沒有道歉，有人走，有人留下來看。他給我一條窄窄的紙邊，那天中午的麵包，他吃完了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        },
+        {
+          "kind": "item",
+          "id": "mill-loaf"
+        }
+      ]
+    }
+  }
+}

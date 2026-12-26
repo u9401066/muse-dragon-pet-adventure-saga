@@ -4423,6 +4423,12 @@
 ### 天平衛士 `scale-sentinel`
 〈衡塔〉。喚回名字以後留在塔底的石衛士，不必另畫：用 `monster-list.md` 批次六 `scale-sentinel` 的復名圖。
 - 地圖：先借用 `stone`，復名圖到了改成 `scale-sentinel-restored`
+### 從長明城來的爺爺 `city-grandpa`
+〈衡塔〉。四一二年冬天在長明城吃過那些麥子的人。七十多歲，男，1.66 公尺。
+- 臉與髮：寬臉，眼皮很厚，鬍子剪得整齊
+- 衣著：洗舊的城裡人長外套，扣子每一顆都不一樣，拿一根竹拐杖
+- 地圖：不上地圖，只有臺詞（先借用 `elder`）
+- 外觀：`a dignified old townsman in his seventies, broad face with heavy eyelids, neatly trimmed white beard, a well-worn long town coat with mismatched buttons, leaning on a bamboo cane`
 ### 煮湯的太太 `queue-cook`
 〈衡塔〉。在隊伍旁邊煮湯的人。五十歲，女，1.60 公尺。
 - 臉與髮：紅臉頰，頭髮用一根小木棒固定
