@@ -3,6 +3,7 @@ import m3BlackWhite from './m3-black-white.json';
 import m3BlankColumn from './m3-blank-column.json';
 import m3EighteenLetters from './m3-eighteen-letters.json';
 import m3EleventhRing from './m3-eleventh-ring.json';
+import m3EmptyBowl from './m3-empty-bowl.json';
 import m3FourSmallThings from './m3-four-small-things.json';
 import m3FourthPost from './m3-fourth-post.json';
 import m3GrowingGranary from './m3-growing-granary.json';
@@ -227,6 +228,7 @@ export const files: readonly unknown[] = [
   m3BlankColumn,
   m3EighteenLetters,
   m3EleventhRing,
+  m3EmptyBowl,
   m3FourSmallThings,
   m3FourthPost,
   m3GrowingGranary,

@@ -392,7 +392,7 @@
     "e03a": {
       "type": "line",
       "speaker": "dragon",
-      "text": "那我分到什麼？……「小龍，負責不要咬掃帚。」這個工作好難喔。",
+      "text": "那我分到什麼？……「幼龍，負責不要咬掃帚。」這個工作好難喔。",
       "en": "What is my job? \"Dragon: do not bite the broom.\" That is so hard!",
       "next": "g01"
     },
@@ -493,7 +493,7 @@
     },
     "g07": {
       "type": "narration",
-      "text": "你寫了學舍，寫了波頓的手，也寫了狗龍。小龍靠過來看，叫你把「狗」字擦掉。你說，用墨水寫的，擦不掉。",
+      "text": "你寫了學舍，寫了波頓的手，也寫了狗龍。幼龍靠過來看，叫你把「狗」字擦掉。你說，用墨水寫的，擦不掉。",
       "en": "You write about the school. You write about Boton's hand. You write \"dog dragon,\" too. The dragon wants you to clean it. \"It is ink,\" you say.",
       "next": "end"
     },

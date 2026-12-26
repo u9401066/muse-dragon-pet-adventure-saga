@@ -416,7 +416,7 @@
     },
     "b04": {
       "type": "narration",
-      "text": "小布馬上要玩「扮葛蘭大人」。他把小龍背在背上，喊著：「石斗來了！讓一讓！」才走三步，兩個人一起倒在地上。",
+      "text": "小布馬上要玩「扮葛蘭大人」。他把幼龍背在背上，喊著：「石斗來了！讓一讓！」才走三步，兩個人一起倒在地上。",
       "en": "Bram wants to play Lord Glenn. The dragon is the stone box. \"Move! Move!\" he shouts. One, two, three steps. They both fall down.",
       "next": "b05"
     },
@@ -596,7 +596,7 @@
     },
     "c04c": {
       "type": "narration",
-      "text": "你躺回床上，閉上眼睛。翻了一次身，又翻了一次。小龍說：「你一直動，我也睡不著啦。」你爬起來，把鞋子穿好。",
+      "text": "你躺回床上，閉上眼睛。翻了一次身，又翻了一次。幼龍說：「你一直動，我也睡不著啦。」你爬起來，把鞋子穿好。",
       "en": "You go back to bed. You turn over. You turn over again. \"Stop moving!\" says the dragon. You get up and put on your shoes.",
       "next": "c05"
     },
@@ -693,7 +693,7 @@
     },
     "c15": {
       "type": "narration",
-      "text": "回去的路上，小龍問你餅可不可以分牠一半。你分了一大半給牠，把剩下的包起來，放進《旅人手札》裡夾著。",
+      "text": "回去的路上，幼龍問你餅可不可以分牠一半。你分了一大半給牠，把剩下的包起來，放進《旅人手札》裡夾著。",
       "en": "On the way back, the dragon wants half of your bread. You give it the big half. You keep the small one in your book.",
       "next": "z01"
     },
