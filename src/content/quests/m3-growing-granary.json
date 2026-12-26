@@ -10,7 +10,7 @@
   "giver": "湯瑪",
   "note": "那年冬天，糧倉門邊的麵粉桶每天早上都多出幾碗。湯瑪一直以為有鬼，想請你們照著他的夜帳查一查。",
   "needs": [
-    "done:q3-black-grain"
+    "done:m3-sky-slip"
   ],
   "cast": {
     "shipwright": "葛羅",

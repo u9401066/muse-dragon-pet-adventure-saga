@@ -356,7 +356,7 @@
     },
     "o10": {
       "type": "narration",
-      "text": "你往回走了兩步，想起鑿這個石斗花了三個月。再鑿一個，又要三個月，這三個月大家還是會被騙。你站住，轉過身，把鞋子脫了。 >o11",
+      "text": "你往回走了兩步，想起鑿這個石斗花了三個月。再鑿一個，又要三個月，這三個月大家還是會被騙。你站住，轉過身，把鞋子脫了。",
       "en": "You walk two steps. A new box takes three months. For three months, he can cheat again. You turn around. You take off your shoes.",
       "next": "o11"
     },
@@ -596,7 +596,7 @@
     },
     "c04c": {
       "type": "narration",
-      "text": "你躺回床上，閉上眼睛。翻了一次身，又翻了一次。小龍說：「你一直動，我也睡不著啦。」你爬起來，把鞋子穿好。 >c05",
+      "text": "你躺回床上，閉上眼睛。翻了一次身，又翻了一次。小龍說：「你一直動，我也睡不著啦。」你爬起來，把鞋子穿好。",
       "en": "You go back to bed. You turn over. You turn over again. \"Stop moving!\" says the dragon. You get up and put on your shoes.",
       "next": "c05"
     },

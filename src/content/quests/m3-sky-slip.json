@@ -1,0 +1,766 @@
+{
+  "questId": "m3-sky-slip",
+  "title": "十格都寫晴",
+  "curriculum": [
+    "自 INd-II-7",
+    "自 INd-II-2"
+  ],
+  "grade": 3,
+  "thread": "main",
+  "act": 7,
+  "status": "published",
+  "zone": "millstone",
+  "giver": "貝嬸",
+  "note": "星塔的天氣籤送到了，十格都寫著晴。全鎮把麥子和被子搬出來晒，貝嬸的老鵝卻躲進屋簷，怎麼叫都不出來。",
+  "needs": [
+    "done:q3-black-grain"
+  ],
+  "cast": {
+    "ruben": "波頓",
+    "elder": "貝嬸",
+    "woman": "黛恩",
+    "shipwright": "葛羅"
+  },
+  "beats": [
+    {
+      "object": "sky-board",
+      "at": "a01",
+      "until": "b01",
+      "objective": "糧倉旁邊圍了一圈人，去看看星塔送來的天氣籤"
+    },
+    {
+      "object": "drying-wheat",
+      "at": "b01",
+      "until": "c01",
+      "objective": "風忽然變冷了，快回到街上晒麥子的地方"
+    },
+    {
+      "object": "goose-eaves",
+      "at": "c01",
+      "until": "d01",
+      "objective": "雨還在下。去屋簷底下找貝嬸，問問她的鵝"
+    },
+    {
+      "object": "dayan",
+      "at": "d01",
+      "objective": "雨停了。小布抱著一本簿子，跑進修院學舍找黛恩老師"
+    }
+  ],
+  "adds": [
+    {
+      "id": "sky-board",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "釘籤的木板",
+      "at": [
+        6,
+        7
+      ],
+      "talk": [
+        "細細長長的一張紙，分成十格。每一格都寫著：「明日晴，風如常。」"
+      ]
+    },
+    {
+      "id": "drying-wheat",
+      "kind": "clue",
+      "sprite": "sacks",
+      "name": "晒在街上的麥子",
+      "at": [
+        6,
+        9
+      ],
+      "when": "before",
+      "talk": [
+        "金黃色的麥子鋪了半條街。旁邊插著一支小牌子：「請走旁邊。鵝也請走旁邊。」"
+      ]
+    },
+    {
+      "id": "goose-eaves",
+      "kind": "clue",
+      "sprite": "detail-basket",
+      "name": "鵝躲著的屋簷",
+      "at": [
+        3,
+        6
+      ],
+      "when": "before",
+      "talk": [
+        "一隻好大的老鵝蹲在最裡面，把頭塞在翅膀底下，怎麼叫都不理人。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "sky-board",
+      "talk": [
+        "十格的籤還釘著，旁邊多了一張小紙條：「出門以前，請先抬頭看看。再不放心，去問鵝。」",
+        "貝嬸的舊籤也釘上來了。有晴，有雨，有霜，最後一句寫著：「請各地自己再看一次。」"
+      ]
+    },
+    {
+      "object": "school",
+      "talk": [
+        "門口掛著一本《石磨鎮的天氣》。今天第一行寫著：「有雲，不多。鵝在外面。」",
+        "本子旁邊放著一個水桶，桶子裡畫了一格一格的線。"
+      ]
+    },
+    {
+      "object": "dayan",
+      "talk": [
+        "現在孩子們搶著早到，誰先到，誰就可以寫天氣。昨天有人天還沒亮就來敲門了。"
+      ]
+    }
+  ],
+  "startNode": "a01",
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月二十日早上，太陽暖暖的。糧倉旁邊圍了一圈人，波頓拿著小槌子，把一張細細長長的紙釘在木板上。",
+      "en": "It is a warm morning in October. Many people stand by the grain house. Boton puts a long paper on a board.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "咳。星塔的天氣籤到了！大家看，十格都是晴！今天可以晒麥子了！",
+      "en": "Ahem. The Star Tower sent us the weather! Look, ten sunny days! We can dry the wheat today!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "籤是星塔寫的，十天送一次，告訴大家會不會下雨。這一張分成十格，每一格都寫著一樣的字。底下還有波頓自己加的話。",
+      "en": "The Star Tower writes about the weather. A new paper comes every ten days. This one has ten boxes. All the words are the same.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "星塔的天氣籤",
+      "text": "【星塔　送給石磨鎮】\n\n第一格　明日晴，風如常。\n第二格　明日晴，風如常。\n第三格　明日晴，風如常。\n第四格　明日晴，風如常。\n第五格　明日晴，風如常。\n第六格到第十格，也都是：明日晴，風如常。\n\n【鎮長波頓加寫】\n\n各位鄉親：第一格管今天，第二格管明天，一格管一天。\n\n籤上說不會下雨，請把麥子搬到街上晒。棉被、冬衣、去年沒有吃完的豆子，也都可以拿出來。\n\n麥子鋪在路中間，請走旁邊。傍晚再收，不用一直跑出來看天。\n\n看天的事，星塔已經幫我們看好了。",
+      "glossary": [
+        {
+          "word": "風如常",
+          "meaning": "風跟平常一樣"
+        },
+        {
+          "word": "鄉親",
+          "meaning": "住在同一個地方的人"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-sky-slip-p01-1",
+          "level": "retrieve",
+          "prompt": "一張天氣籤，可以管幾天？",
+          "choices": [
+            "一天",
+            "五天",
+            "十天",
+            "一個月"
+          ],
+          "answer": 2,
+          "explanation": "籤有十格，波頓寫著：「一格管一天。」十格就是十天。"
+        },
+        {
+          "id": "m3-sky-slip-p01-2",
+          "level": "infer",
+          "prompt": "把十格從頭看到尾，會發現什麼？",
+          "choices": [
+            "前五格是晴，後五格是雨",
+            "每一格的字都一模一樣",
+            "越後面的字寫得越小",
+            "有一格忘了寫風"
+          ],
+          "answer": 1,
+          "explanation": "第一格到第十格都是「明日晴，風如常」，連一個字也沒有換。"
+        },
+        {
+          "id": "m3-sky-slip-p01-3",
+          "level": "infer",
+          "prompt": "波頓為什麼說「不用一直跑出來看天」？",
+          "choices": [
+            "他覺得星塔看過了，一定不會錯",
+            "他怕大家踩到路上的麥子",
+            "他要大家專心做家裡的事",
+            "他自己會站在街上看一整天"
+          ],
+          "answer": 0,
+          "explanation": "最後一行寫著：「看天的事，星塔已經幫我們看好了。」他相信籤，所以覺得自己不必再看。"
+        }
+      ],
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "大家都動起來了。蘿絲和葛羅把麥子鋪在街上，用木耙推平。家家戶戶抱出棉被，掛在矮牆上，整條街像開了好多朵大花。",
+      "en": "Everyone is busy. Rose and Garo put the wheat on the street. People bring out their blankets. The street is full of colors.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "奇怪，我的鵝今天不肯出來。……沒關係啦，籤說是晴天。",
+      "en": "That is strange. My goose does not want to come out. Oh well. The paper says it is sunny.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "說話的是養鵝的貝嬸。她那隻最大的老鵝一早就躲進屋簷底下，蹲在牆角，把頭塞進翅膀裡，誰來都不理。",
+      "en": "This is Beth. She keeps geese. Her biggest goose sits in the corner. Its head is under its wing.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "老鵝，出來晒太陽嘛！我這裡有餅喔。",
+      "en": "Goose, come out! I have some bread for you.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "老鵝伸出脖子，把餅一口吃掉，又把頭塞回翅膀裡。小龍看看空空的手，再看看老鵝，覺得自己好像被騙了。",
+      "en": "The goose eats the bread. Then its head goes back under the wing. The dragon looks at its empty hand.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "你們看，山那邊的雲怎麼走得那麼快？",
+      "en": "Look at the clouds by the mountain. Why are they so fast?",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "大家忙著鋪麥子，沒有人抬頭。你看了看天，又看了看牆角的鵝。太陽還很大，可是從北邊吹來的風，好像有一點溼。",
+      "en": "Nobody looks up. You look at the sky. You look at the goose. The sun is out. But the wind from the north feels wet.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "choice",
+      "prompt": "蘿絲抱著最後五袋麥子走過來，準備全部倒在街上。你要怎麼跟她說？",
+      "options": [
+        {
+          "text": "「這五袋先留在屋裡，好不好？風有點溼。」",
+          "next": "a12",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "sky-warned"
+            }
+          ]
+        },
+        {
+          "text": "「籤說是晴天，全部拿出來晒吧。」",
+          "next": "a13",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "sky-trusted"
+            }
+          ]
+        }
+      ]
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "風溼溼的？……我沒有注意。好，那這五袋先放在門後面，下午再說。",
+      "en": "The wind is wet? I did not feel it. All right. These five bags can stay inside.",
+      "next": "b01"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "對啊，十格都是晴，不晒太可惜了。你幫我拉那一頭，我們把它鋪平。",
+      "en": "Yes, ten sunny days! Help me with this end. Let us put it all out.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "中午，大家正要坐下來吃飯，小龍忽然摸摸自己的鼻子。「是誰在我鼻子上滴水？」牠問。",
+      "en": "It is noon. Everyone sits down for lunch. The dragon touches its nose. \"Who put water on my nose?\" it asks.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "牠一說完，第二滴、第三滴也掉下來了。太陽不見了，天黑得像傍晚。嘩啦一聲，大雨倒了下來。",
+      "en": "Two drops. Three drops. The sun is gone. The sky is dark. Then the rain comes down hard.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "rose",
+      "expr": "surprised",
+      "text": "麥子！麥子溼了會發芽，還會長霉，就不能吃了！大家快來幫忙！",
+      "en": "The wheat! We cannot eat wet wheat! Help me, everyone!",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "雨下得好大，東西又多。先做什麼，後做什麼，麥子才會溼得最少？",
+      "items": [
+        "把鋪開的麥子掃成一堆",
+        "用大塊帆布把麥堆蓋住",
+        "躲在帆布底下，把麥子裝進袋子",
+        "把一袋一袋的麥子搬進糧倉",
+        "最後才收棉被和衣服"
+      ],
+      "hint": "想一想：什麼最怕水？什麼可以等一下？",
+      "explanation": "麥子鋪開來，每一粒都淋得到雨，所以先掃成一堆，馬上蓋住。蓋好了，才慢慢裝袋、搬走。棉被溼了，晒乾還能用，可以最後再收。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "大家照著做，一人扛一袋，往糧倉跑。跑到門口，前面的人忽然停住了，後面的人撞成一團。門前伸出一支長長的矛。",
+      "en": "Everyone runs to the grain house with bags. Then the first man stops. There is a long spear in front of the door!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "那是我紮的稻草騎士！牠站在倉門旁邊趕麻雀，站了好多年。你看牠胸前的木牌，雨一淋，剩下的字全花了！",
+      "en": "That is my straw knight! It keeps the birds away. Look at the board on its chest. The rain washed its name away!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "稻草騎士忘了自己的名字，也忘了哪一扇是倉門。牠只記得要保護麥子，看見一大群人衝過來，以為全是小偷。",
+      "en": "It forgot its name. It forgot the door, too. It only knows this: keep the wheat safe. It thinks you are all bad people.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "牠跟我們一樣，都不想讓麥子不見。補頁人，把牠的名字念出來！我用盾牌擋雨，也擋住牠的矛。",
+      "en": "It wants to keep the wheat safe, like us. Read its name! I will stop the rain and the spear.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "battle",
+      "foe": "straw-guard",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "稻草騎士放下長矛，往旁邊讓開一步。牠看見大家淋得全身溼透，就把自己的草帽拿下來，蓋在最小的一袋麥子上。",
+      "en": "The straw knight moves to the side. It sees the rain. It takes off its straw hat and puts it on the smallest bag.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "branch",
+      "if": {
+        "flag": "sky-warned"
+      },
+      "then": "b11",
+      "else": "b12"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "麥子全部搬進糧倉了。湯瑪一袋一袋摸過去，溼掉的只有三袋。放在門後面的那五袋，從頭到尾都是乾的。",
+      "en": "All the wheat is inside. Thomas feels every bag. Only three are wet. The five bags behind Rose's door are all dry.",
+      "next": "b13"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "麥子全部搬進糧倉了。湯瑪一袋一袋摸過去，溼掉的有八袋。蘿絲說，要是最後那五袋沒有拿出來就好了。",
+      "en": "All the wheat is inside. Thomas feels every bag. Eight are wet. \"Five of them were dry this morning,\" says Rose.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "line",
+      "speaker": "thomas",
+      "text": "溼的不要放在一起。今天晚上靠著爐子，一袋一袋攤開來烘，還來得及。",
+      "en": "Keep the wet ones by the fire tonight. It is not too late.",
+      "next": "b13a"
+    },
+    "b13a": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "我就說那條帆布不要丟，你們還笑我，說我什麼破布都留著！",
+      "en": "I kept that old cloth! You all laughed at me. Now look!",
+      "next": "b13b"
+    },
+    "b13b": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "爸爸，那條帆布是我留的。你上個月還說，那不算帆布。",
+      "en": "Dad, I kept it. You said it was not even a cloth.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "小龍也想幫忙。牠對著一條溼棉被，深深吸了一口氣，呼——棉被冒出一陣白煙，有一個角變成黑的。",
+      "en": "The dragon wants to help, too. It looks at a wet blanket. It takes a big breath. Whoosh! One corner is black now.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "……這個角乾了。",
+      "en": "This corner is dry now.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "波頓提著燈去看籤",
+      "text": "天黑了，雨還沒有停。\n\n全鎮的人都擠在糧倉裡烘麥子。爐子邊鋪滿了，連湯瑪的矮凳上都放著一小堆。大家輪流用手去翻，翻一翻，又吹一吹。\n\n波頓坐不住。他提起燈，披上斗篷，走到外面去看那塊木板。過了一會兒，他溼淋淋地走回來。\n\n「籤說晴。」他說，「等一下就會停。」\n\n大家聽了，就繼續翻麥子。蘿絲一邊翻，一邊聽外面的雨聲，翻得越來越快。\n\n「我阿嬤從前也看天。」她說，「她說，晚上看得到星星，隔天才晒麥子。我都忘了這件事。」\n\n「我爸爸看螞蟻。」葛羅說，「螞蟻搬家，就要收衣服。」\n\n「那你們為什麼後來都不看了？」小龍問。\n\n兩個人想了想，都答不出來。\n\n過了一個鐘頭，雨下得更大了。波頓又提著燈出去。這一次他站得比較久，把十格從頭到尾看了一遍。\n\n「籤說晴。」他回來的時候說，「真的，等一下就會停。」\n\n第三次，小布也跟著去了。他把水桶放在木板旁邊接雨水，已經接了半桶。\n\n籤被雨打溼了，字有點糊，可是還看得出來，每一格都是晴。雨水從波頓的鼻尖滴下來，滴在「晴」字上。\n\n「鎮長，」小布抬起頭問，「籤知道現在在下雨嗎？」\n\n波頓張開嘴，又閉上。他把燈舉高一點，看看那張紙，再看看天上。\n\n那是他這一整天，第一次抬頭看天。\n\n雨水流進他的眼睛裡，他眨了好幾下。\n\n「咳。」他說，「雲好厚。」\n\n他把斗篷分一半給小布，兩個人一起走回糧倉。一進門，有人問：「籤怎麼說？」\n\n「籤說晴。」波頓說，「可是我看，今天晚上不會停。大家回家拿棉被吧，我們在這裡過夜。」\n\n沒有人想到，棉被也全是溼的。那天晚上，只有一條被子是乾的，就是燒焦了一個角的那一條。七個孩子一起蓋。",
+      "glossary": [
+        {
+          "word": "溼淋淋",
+          "meaning": "全身都是水的樣子"
+        },
+        {
+          "word": "眨",
+          "meaning": "眼睛很快地閉上又張開"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第二天，雨還是沒有停。你們跑到屋簷底下，貝嬸坐在一籃麥稈旁邊，老鵝還蹲在牆角，姿勢跟昨天一模一樣。",
+      "en": "The next day, it is still raining. You run to Beth. She sits under the roof. The big goose is still in the corner.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "貝嬸，妳的鵝早就知道會下雨！那妳怎麼不說？",
+      "en": "Beth, your goose knew about the rain! Why did you not tell us?",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "我說了啊，說得很小聲。從前大家出門以前，都會來問我一句：「貝嬸，妳的鵝今天怎麼樣？」後來有了籤，就沒有人問了。",
+      "en": "I did, but very softly. In the old days, everyone asked about my goose. Then the papers came. Nobody asked again.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "我也想，籤是星塔寫的，一定比我的鵝聰明。鵝不肯出來，說不定只是牠懶。",
+      "en": "I thought, the Star Tower is smart. My goose is only a goose.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "牠是怎麼知道的呢？",
+      "en": "How does it know?",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "下雨以前，風會變溼，羽毛沾了水氣，牠不舒服，就躲起來了。燕子也一樣，會飛得很低很低。我看了四十年，很少看錯。",
+      "en": "Before the rain, the wind is wet. Its feathers do not feel good. So it hides. I watched geese for forty years.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "她伸手到籃子底下，摸出一疊墊在最下面的紙。「這是十幾年前的籤。我捨不得丟，拿來墊籃子。上面寫什麼，我現在也看不見了。你幫我念。」",
+      "en": "She takes some old papers from the basket. \"These are from long ago. I cannot see the words now. Please read them.\"",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "籃子底下的舊籤",
+      "text": "【第一張　春天】\n明日晴，午後起風，衣服早收。\n後天晴，風大，不要爬高。\n\n【第二張　夏天】\n明日雨，傍晚停。\n後天多雲。河水會漲一點，過河要小心。\n\n【第三張　秋天】\n明日晴。\n後天清晨有霜，菜先蓋好。\n第四天看不準。北邊的雲還沒有過山，請各地自己再看一次。\n\n【第三張背面，有人用鉛筆寫】\n貝嬸：妳上次託人告訴我，鵝躲起來，隔天真的下雨了。我把這件事記在本子裡。下次鵝又躲起來，請再告訴我。",
+      "glossary": [
+        {
+          "word": "清晨",
+          "meaning": "天剛亮的時候"
+        },
+        {
+          "word": "霜",
+          "meaning": "很冷的早上，結在草和葉子上的白白的冰"
+        },
+        {
+          "word": "看不準",
+          "meaning": "沒有把握說得對"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-sky-slip-p02-1",
+          "level": "retrieve",
+          "prompt": "舊籤上說「衣服早收」，是因為什麼？",
+          "choices": [
+            "隔天清晨有霜",
+            "傍晚會下雨",
+            "河水會漲起來",
+            "午後會起風"
+          ],
+          "answer": 3,
+          "explanation": "第一張寫著：「明日晴，午後起風，衣服早收。」"
+        },
+        {
+          "id": "m3-sky-slip-p02-2",
+          "level": "infer",
+          "prompt": "跟街上那張新的籤比起來，舊籤有什麼不一樣？",
+          "choices": [
+            "每天的天氣不同，還提醒該做什麼",
+            "只寫晴天，下雨天就不寫",
+            "字比較漂亮，紙也比較長",
+            "都是貝嬸自己寫的"
+          ],
+          "answer": 0,
+          "explanation": "舊籤有晴、有雨、有霜，還會說「菜先蓋好」「過河要小心」。新的籤十格都是同一句話。"
+        },
+        {
+          "id": "m3-sky-slip-p02-3",
+          "level": "retrieve",
+          "prompt": "第四天看不準的時候，寫籤的人請大家做什麼？",
+          "choices": [
+            "都當作晴天",
+            "等下一張籤送來",
+            "自己再看一次天",
+            "派人去星塔問"
+          ],
+          "answer": 2,
+          "explanation": "籤上寫著：「請各地自己再看一次。」寫的人知道自己可能會看錯，就老實說看不準。"
+        },
+        {
+          "id": "m3-sky-slip-p02-4",
+          "level": "interpret",
+          "prompt": "從背面鉛筆寫的那幾句話，看得出寫舊籤的人是怎樣的人？",
+          "choices": [
+            "覺得鵝比人聰明",
+            "肯聽別人看到的事，還會記下來",
+            "很忙，沒有時間回信",
+            "不喜歡別人說他看錯"
+          ],
+          "answer": 1,
+          "explanation": "他把貝嬸說的事「記在本子裡」，還請她「再告訴我」。他自己看天，也願意聽別人看到什麼。"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你把舊籤排在地上，跟新的比。舊的有晴，有雨，有霜，每一張都不一樣。新的這一張，十格連一個字都沒有換。",
+      "en": "You put the old papers next to the new one. The old ones say sun, rain, and cold. The new one says the same thing ten times.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "波頓撐著傘走過來，鞋子裡都是水。他一夜沒睡，還是想替星塔說幾句話。",
+      "en": "Boton comes over. There is water in his shoes. He did not sleep. But he still wants to speak for the Star Tower.",
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "ruben",
+      "prompt": "波頓說了四句話。哪幾句跟眼前的東西對不上？",
+      "claims": [
+        {
+          "text": "咳。天氣籤十天送一次，從來沒有晚到過。"
+        },
+        {
+          "text": "籤嘛，本來就只寫晴，一直都是這樣的。",
+          "evidence": "old",
+          "reply": "……「明日雨，傍晚停。」真的有寫雨。我怎麼忘了，從前還為了這一句，把會改到隔天。"
+        },
+        {
+          "text": "籤說是晴天，昨天就算是晴天。",
+          "evidence": "bucket",
+          "reply": "我知道，我知道。我的鞋子裡也有半桶。"
+        },
+        {
+          "text": "星塔離這裡很遠，那裡的人看不到我們的街。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "new",
+          "title": "新的籤",
+          "quote": "第一格到第十格：「明日晴，風如常。」"
+        },
+        {
+          "id": "old",
+          "title": "籃子底下的舊籤",
+          "quote": "「明日雨，傍晚停。後天多雲。」"
+        },
+        {
+          "id": "bucket",
+          "title": "小布的水桶",
+          "quote": "昨天中午放在街上，到晚上接了半桶雨水。"
+        }
+      ],
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "寫舊籤的人，看過天。寫新籤的人呢？",
+      "en": "The old writer looked at the sky. Does the new one?",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "沒有人知道。雨打在屋簷上，答答答，答答答。老鵝把頭從翅膀底下伸出來，看了大家一眼，又塞回去了。",
+      "en": "Nobody knows. The rain falls on the roof. The goose looks at everyone. Then it hides its head again.",
+      "next": "c11a"
+    },
+    "c11a": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "咳。說不定，是他們太忙了。……忙到，沒有空看天。",
+      "en": "Ahem. Maybe they are very busy. Too busy to look at the sky.",
+      "next": "c11b"
+    },
+    "c11b": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "可是他們的工作，就是看天啊。",
+      "en": "But that is their job!",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠說，還要下。",
+      "en": "It says, \"More rain.\"",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "第三天早上，雨停了。你們走進修院學舍，小布正把一本縫起來的簿子拿給黛恩老師看，手指上都是墨水。",
+      "en": "On the third morning, the rain stops. You go to the school. Bram shows his teacher a small book. There is ink on his hands.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我用水桶接雨，每天都量。鵝在哪裡，我也寫了。老師，妳看！",
+      "en": "I put the rain in a bucket. I measured it every day. I wrote about the goose, too. Look!",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "小布的天氣本",
+      "text": "【十月二十日】\n籤：晴。\n鵝：躲起來。\n中午下雨，下到晚上。水桶裡有四格。風從北邊來，冷。\n\n【十月二十一日】\n籤：晴。\n鵝：還在躲。\n雨下了一整天。水桶裡有六格。風還是從北邊來。我的襪子沒有一雙是乾的。\n\n【十月二十二日】\n籤：晴。\n鵝：出來了，在水坑裡洗腳。\n早上雨停。水桶裡一格也沒有。風換成從南邊來，不冷了。\n\n【我算過了】\n三天裡面，鵝三天都對。籤對一天。\n\n我沒有說籤不好。我只是把看到的寫下來。",
+      "glossary": [
+        {
+          "word": "水坑",
+          "meaning": "地上積水的小洞"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m3-sky-slip-p03-1",
+          "level": "infer",
+          "prompt": "天氣籤在哪一天說對了？",
+          "choices": [
+            "十月二十日",
+            "十月二十一日",
+            "十月二十二日",
+            "三天都說對了"
+          ],
+          "answer": 2,
+          "explanation": "籤三天都寫晴。二十日和二十一日都下雨，只有二十二日早上雨停了，所以那一天才對。"
+        },
+        {
+          "id": "m3-sky-slip-p03-2",
+          "level": "infer",
+          "prompt": "這三天的水桶，一共接了幾格雨？",
+          "choices": [
+            "四格",
+            "六格",
+            "八格",
+            "十格"
+          ],
+          "answer": 3,
+          "explanation": "二十日四格，二十一日六格，二十二日沒有。4＋6＝10，一共十格。"
+        },
+        {
+          "id": "m3-sky-slip-p03-3",
+          "level": "infer",
+          "prompt": "下雨的那兩天，風有什麼一樣的地方？",
+          "choices": [
+            "都從南邊來",
+            "都從北邊來",
+            "都沒有風",
+            "都是熱的"
+          ],
+          "answer": 1,
+          "explanation": "二十日寫「風從北邊來，冷」，二十一日寫「風還是從北邊來」。雨停那天，風換成從南邊來。"
+        },
+        {
+          "id": "m3-sky-slip-p03-4",
+          "level": "evaluate",
+          "prompt": "小布寫「我沒有說籤不好。我只是把看到的寫下來。」他這樣做，有什麼好處？",
+          "choices": [
+            "大家可以自己比一比，再決定信什麼",
+            "以後就不用再寫天氣了",
+            "星塔的人看了會很生氣",
+            "大家會覺得他比星塔聰明"
+          ],
+          "answer": 0,
+          "explanation": "他把籤、鵝和雨水都寫在一起，沒有替大家下結論。看的人可以自己比，知道什麼時候該相信，什麼時候該再看一次天。"
+        }
+      ],
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "黛恩老師從第一頁看到最後一頁，看得很慢。她在頭上找到一支粉筆，又放回去，換了一支墨水筆。",
+      "en": "The teacher reads every page. She reads slowly. Then she takes a pen.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "小布，這個本子只有三天，可以再寫下去嗎？",
+      "en": "Bram, there are only three days here. Can we write more?",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "可是我一個人，會忘記。上次說要每天餵鵝，我只餵了兩天。",
+      "en": "But I forget things. Last time, I fed the geese for only two days.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "woman",
+      "expr": "smile",
+      "text": "那就大家一起寫。這一本掛在學舍門口。誰早上先到，誰就看一次天，寫一行。",
+      "en": "Then we all write. We will put it by the door. Who comes first? You look at the sky and write one line.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "貝嬸站在門邊，把帽子轉來轉去。「那我的鵝呢？」她問，「要不要也……」黛恩老師已經在第一頁畫好了一欄，上面寫著：鵝。",
+      "en": "Beth stands by the door. \"And my goose?\" she asks. The teacher has a box for it already. It says \"Goose.\"",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "咳。那個……早上出門以前，我可不可以也來看一下？",
+      "en": "Ahem. Can I come and look, too? Every morning?",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "大家都笑了。你把這三天的天氣也抄進《旅人手札》。寫到「籤：晴」，你停了一下。為什麼每一張都一樣呢？你在旁邊畫了一個小問號。",
+      "en": "Everyone laughs. You write the three days in your book, too. Why is every paper the same? You do not know. You put a small \"?\" there.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "goose-knew",
+      "title": "鵝比天氣籤早知道",
+      "entry": "星塔的籤十格都寫晴，大家就把麥子鋪了滿街。只有貝嬸的老鵝躲起來。中午下大雨，我們又搬又蓋，還要勸稻草騎士讓路。舊的籤有晴有雨，看不準就老實說看不準，新的這張卻一個字也沒有換。現在學舍門口掛著一本天氣本，早到的人先看天，再寫一行。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}
