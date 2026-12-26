@@ -74,7 +74,7 @@
   | 誰 | 負責 | 可以直接改的檔案 |
   |---|---|---|
   | Claude | 維護 `main`、劇情與文字、題庫、地圖、養成、存檔、商店規則與畫面 | 下列以外的全部 |
-  | Codex | 美術、**戰鬥（程式＋演出＋平衡）**、**商品（內容＋圖）** | `assets/**`；`src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle.css`、`src/ui/battle-art.ts`、`src/ui/world/BattleScene.ts`、`src/content/foes.json`、`tests/duel.smoke.ts`、`docs/battle.md`；`src/content/items.json` |
+  | Codex | 美術、**戰鬥（程式＋演出＋平衡）**、**商品（內容＋圖）** | `assets/**`；`src/engine/{duel,battle}.ts`、`src/ui/BattlePanel.tsx`、`src/ui/battle/`、`src/ui/battle.css`、`src/ui/battle-art.ts`、`src/ui/world/BattleScene.ts`、`src/content/foes.json`、`tests/duel.smoke.ts`、`docs/battle.md`；`src/content/items.json` |
   | Muse | **養成接進 space**（資料庫、排程、九個房間、舊資料搬移），把 `main` 裝進 space，回報實機結果；**試玩與測試、戰鬥數值平衡、支線插圖、英文配音**；任務單 `docs/muse-tasks.md` | `src/host/**`、`docs/muse-report.md`、`src/content/foes.json` 的 `hp`／`power`／`period`、`assets/scenes/q*`、`assets/voice/**` |
   - 要改到對方的檔案時，先在自己的分支寫明需求，由負責的一方改。
   - Codex 交到 `agent/codex/*`、Muse 交到 `agent/muse/*` 分支，由 Claude 檢查後合併；Claude 每次開工與推送前先看這些分支，不重複做。

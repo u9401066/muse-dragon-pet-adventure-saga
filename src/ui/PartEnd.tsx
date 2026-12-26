@@ -52,8 +52,8 @@ export function PartEnd({ part, next, sequel, save, onClose }: { part: Part; /**
           <li>長明塔底的五道門，每一次進去，都會更難一點。</li>
           <li>手札的「見聞」裡，還夾著沒有讀完的紙頁。</li>
         </ul>
-        {part.id === 'three' && sequel && <p>下一本是〈{VOLUME[part.grade + 1]}〉。字會多一點，對手也會難一點。</p>}
-        <p className="soft">{next ? `${page.onward}${next}。` : part.grade === 7 && part.id === 'three' ? '五本書都讀完了。' : '後面的故事還在寫。寫好以後，從這本書接著往下走，你的進度都會留著。'}</p>
+        {/* 下一卷寫好了，闔上就翻過去，不再說「後面的故事還在寫」 */}
+        {part.id === 'three' && sequel ? <p>下一本是〈{VOLUME[part.grade + 1]}〉。字會多一點，對手也會難一點。</p> : <p className="soft">{next ? `${page.onward}${next}。` : part.grade === 7 && part.id === 'three' ? '五本書都讀完了。' : '後面的故事還在寫。寫好以後，從這本書接著往下走，你的進度都會留著。'}</p>}
       </div>
       <button type="button" className="go" onClick={() => onClose()}>把書闔上</button>
       {part.id === 'three' && part.grade === 7 && p.story['ch-g0-last-line']?.ending && <button type="button" className="quiet" onClick={() => onClose(true)}>翻回第一頁</button>}

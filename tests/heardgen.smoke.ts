@@ -144,5 +144,5 @@ describe('什麼時候出', () => {
 
 test('清單只放在年級題庫那一包，不跟著首頁下載', () => {
   for (const [id, p] of Object.entries(packsOf())) expect([id, p.heard.length]).toEqual([id, GRADES.some((g) => id === `grade-${g}`) ? 1 : 0]);
-  for (const f of ['src/ui/content.ts', 'src/engine/heardgen.ts', 'src/ui/Practice.tsx', 'src/ui/BattlePanel.tsx']) expect([f, /from '[^']*content\/heard/.test(readFileSync(f, 'utf-8'))]).toEqual([f, false]);
+  for (const f of ['src/ui/content.ts', 'src/engine/heardgen.ts', 'src/ui/Practice.tsx', 'src/ui/BattlePanel.tsx', 'src/ui/battle/useQuestions.ts']) expect([f, /from '[^']*content\/heard/.test(readFileSync(f, 'utf-8'))]).toEqual([f, false]);
 });

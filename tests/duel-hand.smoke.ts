@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'bun:test';
+import '../src/ui/packs-all.ts'; // 插上出題程式，單獨跑這一檔才出得了題
 import { brief, HAND, handFor, handTurn } from '../src/engine/duel-hand.ts';
 import { answer, newDuel, steady } from '../src/engine/duel.ts';
 import { handById, judge } from '../src/engine/hands.ts';

@@ -62,5 +62,5 @@ test('戰鬥外不寫年級，只有「困難」；年級進了戰鬥才看得�
     expect(code.includes('gradeLabel'), file).toBe(false);
     expect(code.includes('太難'), file).toBe(false);
   }
-  expect(readFileSync('src/ui/BattlePanel.tsx', 'utf-8')).toContain('className="exam"');
+  expect(readFileSync('src/ui/battle/Bars.tsx', 'utf-8')).toContain('className="exam"');
 });
