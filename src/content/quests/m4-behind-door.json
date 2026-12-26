@@ -1,0 +1,677 @@
+{
+  "questId": "m4-behind-door",
+  "title": "燈室門後有人教燈語",
+  "curriculum": ["英 Ab-II-2", "英 Ab-II-3", "英 D-II-1", "自 INe-II-5", "綜 Cb-II-1"],
+  "grade": 4,
+  "thread": "main",
+  "act": 3,
+  "status": "published",
+  "zone": "evening-bell",
+  "giver": "門後的女人",
+  "note": "燈室的門後面有人肯教你燈語。她什麼都教，只有一個字，每次都說下次再教。",
+  "needs": ["done:m4-white-line"],
+  "cast": {"las": "拉斯", "nico": "尼可", "door-voice": "門後的女人"},
+  "beats": [
+    {"object": "lamp-door", "at": "a01", "until": "b01", "objective": "小燈島上那間燈室的門縫有光。去門口坐著練燈語"},
+    {"object": "lamp-door", "at": "b01", "until": "c01", "objective": "她肯教你。明天天黑以後再到燈室門口去"},
+    {"object": "nico", "at": "c01", "until": "d01", "objective": "尼可要讓你自己跟漁船說話。順便問他，No 要怎麼打"},
+    {"object": "lamp-door", "at": "d01", "objective": "帶一碗熱湯去燈室門口，問她要不要出來看燈"}
+  ],
+  "changes": [
+    {"object": "lamp-door", "talk": ["你敲兩下，裡面也敲兩下。門縫底下的光，剛好照到你的鞋尖。", "門口的石頭被你坐得好亮。上面放著貓的舊墊子，貓來看過一次，決定算了。"]},
+    {"object": "nico", "talk": ["你的 O 三下都一樣長，很好看。我也要改過來。", "今天也打了十五次。南邊那座塔黑黑的，沒有回答。"]},
+    {"object": "las", "talk": ["她有把湯喝完嗎？……我沒有問什麼。我是問，杯子有沒有拿回來！", "吃完記得把碗掛起來。船會晃，碗放在桌上，會自己走掉。"]}
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一月五日，晚上吹起小風。尼可借你一盞有蓋子的小手燈，讓你練習打字。甲板上冷得手指發麻，你想起島上那間燈室，門口有一塊石頭，坐起來剛剛好，風也吹不到。",
+      "en": "It was January fifth. Niko gave you a small lamp with a lid. You wanted to practise. It was too cold on the ship. You remembered the stone by the lamp house.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你跟希爾薇說了要去哪裡，走過木棧道，在石頭上坐下。門縫底下有一條細細的光，剛好照在你的鞋尖上。裡面一點聲音也沒有。",
+      "en": "You told Sylvie, and you walked to the island. You sat on the stone. There was a thin light under the door. It was very quiet.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你把小手燈對著海，打開，關上，打開，關上。今天要練的是 ship，船。S 是三下短，H 是四下短。你一邊打，一邊小聲念給小龍聽。",
+      "en": "You opened the lid and closed it. Today's word was \"ship\". S was three short lights. H was four. You said it to the dragon.",
+      "listen": "ship",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "接下來是 I，兩下短。你的手凍僵了，打完第一下，停了好久，才打第二下。最後是 P：短，長，長，短。你覺得自己打得很不錯。",
+      "en": "Then came I, two short lights. Your hand was so cold. You waited a long time between them. Then came P. \"That was good,\" you thought.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "短一點。那是船，不是羊。",
+      "en": "Make it short. That is a ship, not a sheep.",
+      "listen": "sheep",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "門會說話！",
+      "en": "The door can talk!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你跳起來，膝蓋撞到石頭，痛得說不出話。聲音是從門裡面來的，是一個女人，嗓子有一點啞，說得不快也不慢，好像她一直都坐在那裡。",
+      "en": "You jumped up and hit your knee. It was a woman's voice. It came from behind the door. She spoke slowly.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "I 的兩下短，要緊緊接在一起。你中間停太久，一個 I 就變成了兩個 E。S、H、E、E、P，海上的人會看見一隻羊。",
+      "en": "The two short lights in I must be close. You waited too long. So your I was two Es. S, H, E, E, P. They saw a sheep.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那他們會說：「好，我們去接羊。」",
+      "en": "Then they say, \"All right, we will get the sheep.\"",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "門裡沒有聲音。過了一下，你聽見一聲很輕的「嗯」，好像有人忍住了什麼。然後，門板叩叩響了兩下。",
+      "en": "It was quiet behind the door. Then she made a small sound. Was she smiling? Then she knocked on the door two times.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "嘴巴念也一樣。“Ship.” 短短的。“Sheep.” 拉得長長的。手跟嘴巴一起，就不會打錯。再打一次給我聽。",
+      "en": "Say it, too. \"Ship\" is short. \"Sheep\" is long. Use your hand and your mouth. Do it again.",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "再打一次 ship。照順序，把四個字母的長短放好。●是短，━是長。\n\nE ●　　I ●●\nS ●●●　H ●●●●\nP ●━━●",
+      "title": "船，不是羊",
+      "cols": 2,
+      "pieces": [
+        "●●●",
+        "●●●●",
+        "●●",
+        "●━━●"
+      ],
+      "explanation": "S 三下，H 四下，I 兩下，P 是短長長短。I 的兩下要靠在一起，分開就變成 E、E，船又變成羊了。",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "“Good.” 這次是船了。",
+      "en": "Good. Now it is a ship.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "你高興得想再打十次。你問她是不是潮塔的人，問她叫什麼名字，問她可不可以開門。她等你一口氣問完，只回答了最後一個。",
+      "en": "You were so happy. \"Are you from the Tide Tower? What is your name? Can you open the door?\" She only answered the last one.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "門不開。你想學，明天天黑以後再來。手套要戴，手冷了，字就會打錯。",
+      "en": "The door stays closed. Come back tomorrow after dark. Wear your gloves. Cold hands make mistakes.",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "你走過棧道，走得好快。小龍在你旁邊跑，一路上都在學她說話：「短一點。那是龍，不是羊。」",
+      "en": "You walked home fast. The dragon ran next to you. \"Make it short,\" it said. \"That is a dragon, not a sheep.\"",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "第二天，你飯沒吃完就跑來了，手套也戴好了。門縫裡的光往旁邊移了一點，有人搬了椅子，坐到門的旁邊。",
+      "en": "The next day, you ran there after dinner. You had your gloves on. Someone moved a chair. She sat down near the door.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "今天不用燈。耳朵貼在門板上。敲一下，是短。敲一下，再用指甲劃過去，是長。",
+      "en": "No lamp today. Put your ear on the door. One knock is short. A knock and a long scratch is long.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你把耳朵貼上去，嚇了一跳。隔著空氣聽，只有輕輕的叩一聲；貼著木頭聽，好像她就敲在你的耳朵裡。小龍把整個肚子貼在門上，說牠的肚子也聽得見。",
+      "en": "You put your ear on the wood. The knock was so loud now! The dragon put its belly on the door. \"My belly can hear it!\" it said.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "先記兩家人。一家只有短的：一下是 E，兩下是 I，三下是 S，四下是 H。一家只有長的：一下是 T，兩下是 M，三下是 O。",
+      "en": "Learn two families first. One is all short. One is E. Two is I. Three is S. Four is H. The other is all long. One is T, two is M, three is O.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "E、I、S、H，一、二、三、四。我會了！它們排隊的樣子，好像在等吃飯。",
+      "en": "E, I, S, H. One, two, three, four. I know them! They are in a line for lunch!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "她等小龍把兩家人各背了三次，才往下教。T 是一下長。前面加一下短，就變成 A。後面再多一下長，就變成 W。然後她敲了一個字給你猜。",
+      "en": "She waited. Then she went on. T was one long. A was short and long. W was short, long, long. Then she knocked a word for you.",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "門板上傳來：\n●━━　●━　●●　━\n\nT ━　　A ●━　　W ●━━\nE ●　　I ●●　　S ●●●\n\n她說的是哪一個字？",
+      "options": [
+        {
+          "text": "wait，等一下",
+          "next": "b07a"
+        },
+        {
+          "text": "ship，船",
+          "next": "b07b"
+        },
+        {
+          "text": "yes，看得見",
+          "next": "b07c"
+        }
+      ]
+    },
+    "b07a": {
+      "type": "narration",
+      "text": "W、A、I、T。你說出來的時候，門板叩了一聲，比平常敲得快。「“Yes. Wait.” 等一下。」她說，「在海上，這個字救過很多人。」",
+      "en": "W, A, I, T. She knocked fast. She was happy. \"Yes. Wait,\" she said. \"This word helped many people at sea.\"",
+      "next": "t01"
+    },
+    "b07b": {
+      "type": "narration",
+      "text": "「船是從 S 開始的，三下短。你聽，第一個是短、長、長。」她又敲了一次，敲得更慢。W、A、I、T。你自己把它念出來了：“Wait.” 等一下。",
+      "en": "\"Ship starts with S. That is three short knocks,\" she said. She knocked again, slowly. W, A, I, T. \"Wait!\" you said.",
+      "next": "t01"
+    },
+    "b07c": {
+      "type": "narration",
+      "text": "「yes 只有三個字母，你數數看，我敲了幾個？」她又敲了一次。四個。W、A、I、T。你自己把它念出來了：“Wait.” 等一下。",
+      "en": "\"Yes has three letters,\" she said. \"Count them.\" She knocked again. There were four. W, A, I, T. \"Wait!\" you said.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "隔著一扇門",
+      "text": "後來的每一天，你一吃完晚餐就往島上跑。\n\n你們有一套做事的順序。你坐下來，先敲兩下，她也敲兩下。她問今天的風從哪裡來，你就把手指舔溼，舉起來，告訴她哪一邊冷。她問海上有幾盞燈，你就站起來數，數完再報給她聽。然後才開始上課。\n\n她從來不說「你怎麼又錯了」。你把 shore 打錯，第一次，她敲一遍給你聽。第二次又錯，她再敲一遍，敲得慢一點。第三次還是錯，你自己先生氣了，把手燈的蓋子蓋得好大聲。\n\n「你錯在哪裡？」她問。\n\n「我不知道啦！」\n\n「那就是我教得不好。」她說，「我換一個辦法。」\n\n她叫你不要打燈，先用腳走。岸邊的小石頭，一步是短，一大跨步是長。你就在燈室門口走來走去，走 S，走 H，走 O，走 R。O 是三大步，走到第三步，你差點踩進水裡。小龍跟在你後面走，牠的腿太短了，每一步都只能當短的，所以不管牠走什麼，走出來都是 H。\n\n你走到第六次，忽然通了。門板後面叩叩叩響了三下，像在拍手。\n\n隔天她考你聽字。她敲一個，你說一個。她敲得很快，你把 light 聽成 night，她就把兩個字慢慢敲一遍，叫你說說看，差在哪裡。\n\n「第一個字母。」你說，「一個是短長短短，一個是長短。」\n\n「只差一個，意思就差很多。」她說，「有一年，一條船問我岸在哪裡，我手抖了一下，多打了一短。他們繞了一大圈，天亮才靠岸。」\n\n「他們有沒有生氣？」\n\n「他們帶了一籃蘋果來謝我。」她說，「我寧可他們罵我。」\n\n你不懂別人送蘋果有什麼不好。換成是你，你會吃掉三顆，剩下的留給爸爸和媽媽。小龍聽到蘋果，倒是整條龍都坐直了，問她蘋果還有沒有剩。\n\n有時候她也說別的事。她說她小時候住在船上，很晚才學會在不會搖的床上睡覺。她說霧有四種，一種跟著雨來，一種天亮就散，一種像牆壁，站在外面看得清清楚楚。最麻煩的是貼著水面的那一種，因為你看得見別人的桅杆，看不見他的船。她說海上的燈語，從前每一家打得都不一樣，有人把「你先走」看成「我先走」，兩條船就撞在一起。\n\n「所以才要大家都學一樣的？」你問。\n\n「嗯。」\n\n「那很好啊。」\n\n她沒有接著說，你聽見她把椅子往後挪了一點。過了一會兒，她才說：「打一次 good night 給我聽。」\n\n你打給她聽，用手燈，也用嘴巴。good 要念得穩，night 要亮一點，兩個字才像真的在跟人說晚安。最後一個 T，你把燈亮著，數一、二、三，再蓋起來。\n\n“Good night.” 她說。\n\n你走回船上的時候，總會回頭看一次。門縫底下那條光還在。你想，她一個人住在裡面，要跟誰說晚安呢？於是第二天你又早到了一點。",
+      "glossary": [
+        {
+          "word": "桅杆",
+          "meaning": "船上掛帆的高柱子"
+        },
+        {
+          "word": "跨步",
+          "meaning": "把腳伸得很開，走一大步"
+        }
+      ],
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "到了第八天，你會打的字已經有一疊了。她要你把字分成三堆：問別人的，叫別人做事的，回答別人的。",
+      "en": "After eight days, you knew many words. \"Put them in three groups,\" she said. \"Words that ask. Words that tell people to do things. Words that answer.\"",
+      "next": "b08a"
+    },
+    "b08a": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "hungry",
+      "text": "「湯」要放哪一堆？",
+      "en": "Where does \"soup\" go?",
+      "next": "b08b"
+    },
+    "b08b": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "要看你怎麼說。「有湯嗎」是問，「喝湯」是叫人做，「我喝飽了」是回答。",
+      "en": "You can ask for soup. You can say, \"Drink your soup!\" Or you can answer, \"I am full.\"",
+      "next": "b08c"
+    },
+    "b08c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那我只會前面兩種。第三種我從來沒有說過。",
+      "en": "I know the first two. I never say the last one.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "你把字寫在小石頭上來排。「看得見燈嗎」是問的。「等一下」「進來」是叫別人做的。第三堆，你翻來翻去，只找到一顆石頭：Yes。",
+      "en": "You wrote the words on small stones. \"Can you see the light?\" asks. \"Wait\" and \"Come in\" tell people to do things. In the last group, there was only one stone. \"Yes.\"",
+      "listen": "yes",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "這一堆好奇怪，怎麼只有一顆。你對著門問：「要是別人問我看得見嗎，我看不見，要怎麼打？No 要怎麼打？」",
+      "en": "It was strange. Why only one? \"What if I cannot see the light?\" you asked. \"How do I say no?\"",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "門裡很安靜。你以為她沒有聽見，正想再問一次，椅子響了一聲，她站起來了。",
+      "en": "It was very quiet. Did she hear you? You wanted to ask again. Then she stood up.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "今天風大，先到這裡。",
+      "en": "It is windy today. Let us stop here.",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "你抬頭看。燈室屋頂上插著一面小旗子，垂得直直的，一動也不動。",
+      "en": "You looked up. There was a small flag on the roof. It did not move at all.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "隔天你又問了一次。她說燈油快用完了，要早一點熄燈。可是你躺在船上，看見那條光一直亮到半夜。再隔一天，她說你該回去吃飯了。你明明是吃過飯才來的。",
+      "en": "The next day, you asked again. \"My lamp oil is low,\" she said. But her light was on all night. The day after, she said, \"Go home for dinner.\" But you had your dinner first.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她是不是也不會？不會的話，跟我們說就好了嘛。",
+      "en": "Maybe she does not know it, too. She can just tell us.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "除了這個字，她什麼都肯教。那天她教了 come in，進來。她說這兩個字要打得很穩，因為等著進來的人，手通常比你還要冷。",
+      "en": "She taught you every other word. That night she taught you \"come in\". \"Do it well,\" she said. \"The people out there are very cold.\"",
+      "listen": "come",
+      "next": "m02"
+    },
+    "m02": {
+      "type": "mend",
+      "prompt": "打出 come in，進來。照順序，把六個字母的長短放好。\n\nE ●　　　I ●●\nM ━━　　O ━━━\nN ━●　　C ━●━●",
+      "title": "進來",
+      "cols": 2,
+      "pieces": [
+        "━●━●",
+        "━━━",
+        "━━",
+        "●",
+        "●●",
+        "━●"
+      ],
+      "explanation": "C、O、M、E，停三下，I、N。字母和字母中間停一下，字和字中間停三下，看的人才分得開。",
+      "next": "b16a"
+    },
+    "b16a": {
+      "type": "narration",
+      "text": "你把 come 和 in 在門板上敲了好幾遍，敲到指節發紅。C 最難，長、短、長、短，小龍說那像一個人穿一隻鞋子走路。",
+      "en": "You knocked \"come in\" again and again. C was the hard one. Long, short, long, short. \"It walks like a man with one shoe,\" said the dragon.",
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "你問她，字和字中間停三下，那一整句話打完，要停多久？她敲門板的手停住了。過了一會兒，門縫底下推出一張紙，上面的字小小的，非常整齊。",
+      "en": "\"What about the end of a sentence?\" you asked. \"How long do I wait?\" She stopped. Then a paper came out under the door. The words were small and neat.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "門縫塞出來的練習紙",
+      "text": "【練習紙】　帶回去，每天打一遍。\n\n亮一下就關，是短，寫成 ●。\n亮著，數到三再關，是長，寫成 ━。\n字母和字母中間，停一下。字和字中間，停三下。\n\n只有短的一家：E ●　I ●●　S ●●●　H ●●●●\n只有長的一家：T ━　M ━━　O ━━━\n短的在前面：A ●━　W ●━━\n長的在前面：N ━●　G ━━●　D ━●●\n兩邊一樣的：R ●━●　P ●━━●\n比較長的：C ━●━●　L ●━●●　Y ━●━━\n\n【什麼時候打什麼】\n一、先問：“Can you see the light?”（看得見燈嗎？）問完要等。\n二、對方說 Yes，你就說 Wait，叫他等一下。先看看船上還有沒有位子。\n三、有位子，再說 Come in，請他進來。\n四、如果對方說不要，你就\n\n（後面沒有字了。紙上有一點墨水，像是筆在那裡停了很久。）",
+      "glossary": [
+        {
+          "word": "練習",
+          "meaning": "為了學會，一次又一次地做"
+        }
+      ],
+      "questions": [
+        {
+          "id": "m4-behind-door-p01-1",
+          "level": "retrieve",
+          "prompt": "照練習紙，「●●●　●●●●　━━━　●━●　●」是哪一個字？",
+          "choices": [
+            "ship，船",
+            "shore，岸邊",
+            "sheep，羊",
+            "light，燈"
+          ],
+          "answer": 1,
+          "explanation": "一個一個查：●●● 是 S，●●●● 是 H，━━━ 是 O，●━● 是 R，● 是 E。合起來是 shore。"
+        },
+        {
+          "id": "m4-behind-door-p01-2",
+          "level": "infer",
+          "prompt": "對方說看得見以後，為什麼要先叫他等一下？",
+          "choices": [
+            "要先看看船上還有沒有位子",
+            "要先等太陽出來",
+            "要先把燈油加滿",
+            "要先問他叫什麼名字"
+          ],
+          "answer": 0,
+          "explanation": "第二條寫著：「叫他等一下。先看看船上還有沒有位子。」"
+        },
+        {
+          "id": "m4-behind-door-p01-3",
+          "level": "interpret",
+          "prompt": "她說風大，旗子沒有動；她說燈油快用完，燈卻亮到半夜。她每次都換理由，最可能是為什麼？",
+          "choices": [
+            "她記錯了那天的天氣",
+            "她怕你把紙弄丟",
+            "她不想說出真正的原因",
+            "她喜歡跟你開玩笑"
+          ],
+          "answer": 2,
+          "explanation": "兩個理由都和看到的不一樣，可見都不是真的。她不肯教那個字，也不想讓你知道為什麼。"
+        },
+        {
+          "id": "m4-behind-door-p01-4",
+          "level": "evaluate",
+          "prompt": "第四條的後面空著。哪一個想法最有根據？",
+          "choices": [
+            "她寫到一半紙不夠了",
+            "她不會寫字",
+            "她要你自己亂猜答案",
+            "她想寫，卻寫不下去"
+          ],
+          "answer": 3,
+          "explanation": "紙上有一點墨水，「像是筆在那裡停了很久」。她拿著筆想過，最後還是沒有寫。"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "一月十八日，尼可讓你站到大燈前面，自己跟漁船說一次話。你把練習紙壓在欄杆上，手心都是汗。遠遠的海上，有一條漁船正要找地方過夜。",
+      "en": "It was January eighteenth. Niko gave you the big lamp. \"You talk to that boat,\" he said. Your hands were wet.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "一條漁船在黑夜裡靠近。港口裡正好有一條船要出去。把這次對話從頭到尾排好。",
+      "items": [
+        "晚鐘號：Can you see the light?",
+        "漁船：Yes.",
+        "晚鐘號：Wait. 前面有船要出來",
+        "晚鐘號：Come in. 路空出來了",
+        "漁船：Good night. 我停好了"
+      ],
+      "hint": "從第一句話開始，照順序點。",
+      "explanation": "先問，對方回答看得見。路還沒有空，就先請他等。等船出去了，才請他進來。停好了，再說晚安。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "漁船慢慢滑進港灣，停好了。船尾的燈閃了又閃，你一個字母一個字母地讀：G、O、O、D。你還沒有讀完，就已經在笑了。",
+      "en": "The boat came in and stopped. Its lamp said something. You read it, one letter at a time. G, O, O, D. You smiled before the end.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "nico",
+      "expr": "surprised",
+      "text": "我學了兩年才有這麼穩。誰教你的？你的 O 打得好像……好像老的打法，三下一樣長。",
+      "en": "I needed two years for that. Who taught you? Your O is like the old way. Three long lights, all the same.",
+      "next": "c03a"
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "漁船又閃了幾下，這次打得很快。尼可一邊看，一邊念給你聽：「他問，今天是誰打的燈。」你的臉燙燙的。尼可把手燈塞給你，要你自己回答。",
+      "en": "The boat had one more question. \"He asks, who is on the lamp today?\" said Niko. Your face was hot. \"You tell him,\" he said.",
+      "next": "c03b"
+    },
+    "c03b": {
+      "type": "narration",
+      "text": "你想了一下，打了 a ship boy，船上的小孩。漁船過了好一會兒才回：“Good ship boy.” 小龍也要打自己，可是 dragon 有六個字母，牠打到第三個就睡著了。",
+      "en": "You said, \"A ship boy.\" Then the boat said, \"Good ship boy.\" The dragon wanted to say \"dragon\". It has six letters. The dragon fell asleep at the third one.",
+      "listen": "boy",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你說是門後的人教的。尼可看了島上一眼，把手套拉緊，沒有再問。你想起那個一直沒學到的字，就拿出練習紙來。",
+      "en": "You told him about the woman behind the door. Niko looked at the island. He did not ask more. Then you took out your paper.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "N 和 O，紙上都有。一個在「長的在前面」那一行，一個在「只有長的」那一家。把它們寫在一起，不就是 No 了嗎？你用炭筆寫好，拿給尼可看。",
+      "en": "N was on the paper. O was on the paper, too. You put them together. \"This is no,\" you said. \"Is it right?\"",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "尼可看著那兩個字母，看了很久。你等他說對，或是不對。他把紙拿過去，摺起來，摺得很小，再放回你的手心。",
+      "en": "Niko looked at the two letters for a long time. He did not say yes. He did not say no. He folded the paper very small. He put it in your hand.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "這個不要打。我們船上沒有人打。",
+      "en": "Do not use this one. No one on this ship uses it.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那看不見的時候怎麼辦？",
+      "en": "What do you do when you cannot see?",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "就不回答。別人等不到，就知道了。我從小就是這樣學的。",
+      "en": "We do not answer. They wait and wait, and then they know. I learned it that way when I was small.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "你想問，那對方要等多久才知道？可是尼可已經開始數拍子了。那天晚上，南邊一樣沒有回答。你看著那片黑，忽然不知道那邊是看不見，還是不想說。",
+      "en": "\"How long must they wait?\" you wanted to ask. But Niko was counting again. The south did not answer that night. Could they not see it? Or did they not want to say so?",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "一月二十日特別冷，欄杆上都結了冰。拉斯把麵疙瘩湯裝進一個有蓋子的大杯子，用圍裙包了兩層，因為你說要拿去給門後的人喝。",
+      "en": "It was very cold on January twentieth. Las put hot soup in a big cup. You wanted to take it to the woman behind the door.",
+      "next": "d01a"
+    },
+    "d01a": {
+      "type": "narration",
+      "text": "老水手聽見了，從口袋掏出一條乾淨的手帕，叫你墊在杯子底下。小水手把貓最喜歡的那塊舊墊子也交給你，說門口的石頭太冰，坐久了肚子會痛。",
+      "en": "The old sailor gave you a clean cloth for the cup. The cabin boy gave you the cat's old cushion. \"The stone is cold,\" he said.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "las",
+      "text": "多放一點胡椒。她……潮塔的人，都怕冷。快去，湯會冷！",
+      "en": "More pepper. She... the Tide Tower people are always cold. Go now! The soup will get cold!",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "一杯熱湯",
+      "text": "棧道上結了一層薄冰，你兩手捧著杯子，一次只敢走一小步。小龍走在你前面，每走三步就回頭聞一下。\n\n「我沒有要喝。」牠說，「我是幫忙看它有沒有涼掉。」\n\n你把杯子放在燈室門口，敲了兩下。\n\n「放著就好。」她說，「你轉過去，看一下海。」\n\n你轉過去了。你聽見門閂拉開，門底下那條細細的光忽然變寬，從你的腳邊一直鋪到水邊。你的影子躺在結冰的石頭上，好長好長。影子旁邊又多了一個影子，彎下腰，拿起了杯子。\n\n你很想回頭。小龍也想，牠的脖子已經轉了一半，你用兩隻手把牠的頭扶正。她是叫你們看海，影子剛好躺在海的這一邊，這樣應該不算偷看吧？你看見那個影子的外套很長，頭髮被風吹起來一點點。它拿著杯子站了一會兒，沒有馬上進去，好像也在看海。\n\n門關上了。光又變回一條細線。\n\n「胡椒放太多了。」門裡的人說，「是拉斯煮的吧。」\n\n「妳認識拉斯？」\n\n「他每天喊那麼大聲，『湯會冷』，連礁石都認識他了。」\n\n你和小龍笑了起來。她喝得很慢，喝一口，停一下。你坐在石頭上，把這幾天的事說給她聽。你說你跟漁船說話了，他們停得好好的，還跟你說 good night。你說尼可誇你的 O 打得好，像老的打法。你說船長抓到一條魚，送給老水手，老水手不敢吃，又不敢丟。\n\n你還說了紅石頭的事。你們從七井來，要找一個從前載礦石的碼頭，在東邊一條大河的旁邊，老水手想不起名字。她有沒有去過？\n\n門裡只聽得見湯匙碰到杯子的聲音，叮，叮，然後沒有了。\n\n「湯快涼了，我先喝完。」她說。\n\n你等她喝完，等著等著就忘了自己剛才在問什麼。後來你又說起船首像，說她現在改唱「等下一條」，唱得好大聲。\n\n「我聽見了。」她說，「唱得很好。」\n\n她一句一句聽著，有時候問你：「那時候風多大？」或是：「你等了多久才說 come in？」你說你等到前面的船整條都過去了，才請人家進來。\n\n「很好。」她說，「很多大人都等不了那麼久。」\n\n你的耳朵熱了起來。你想把這句話帶回去，說給希爾薇聽，又想自己先留一個晚上。\n\n過了一會兒，門縫又開了一下，你趕快轉頭看海。杯子放回門口了，洗得乾乾淨淨，裡面還有一顆糖，用紙包著。小龍把糖拿起來，對著光看了看，用牙齒很小心地咬成兩半，大的那一半給自己。",
+      "glossary": [
+        {
+          "word": "門閂",
+          "meaning": "從裡面把門擋住的木條"
+        }
+      ],
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "杯子還是熱的。你把它抱在懷裡取暖，抬頭看天。今天沒有霧，星星多得好像要掉到海裡，尼可也快要開始打燈了。你忽然覺得，她一個人坐在裡面好可惜。",
+      "en": "The cup was still warm. You held it. There was no fog, and there were so many stars. She sat inside alone. That was sad.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "你問她要不要出來看燈。門口風不大，石頭坐得下兩個人，小龍可以坐你的腿上。你保證你會看著海，不會看她。",
+      "en": "\"Do you want to come out and see the light?\" you asked. \"There is room for two on this stone. I will look at the sea. I will not look at you.\"",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "不了。那年冬天以後，我就看不清楚了。",
+      "en": "No, thank you. After that winter, I could not see well.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "她說得很平常，好像在說哪一天下過雨。然後她挪了挪椅子，靠近門板。你聽見她的手放在木頭上。",
+      "en": "She said it in a quiet voice. Then she moved her chair. She was very close to the door now.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "那邊有燈嗎？我從前看得見。",
+      "en": "Is there a light over there? I could see it before.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "你趕快站起來替她看。你說，有，尼可打開擋板了，亮一下，關上，現在是長的。他在問：“Can you see the light?”",
+      "en": "You stood up fast. You looked for her. \"Yes, there is,\" you said. \"Niko is asking, can you see the light?\"",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "他還是只打這一句啊。從前，後面還有半句。“Come to the light.” 到燈這裡來。",
+      "en": "He still says only that. There was one more part before. \"Come to the light.\"",
+      "listen": "come",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "你沒聽過這半句。你請她敲給你聽，她就敲了，一個字母也沒有漏。你跟著打了三遍，第三遍一次也沒有停。真好聽，前面問，後面就有地方可以去了。",
+      "en": "You did not know that part. She knocked it for you. You did it three times. The last time was very good. You liked it. Now the question had a place to go.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "學會了就好。平常不要打。船上滿了，就不能打這半句。",
+      "en": "Good. But do not use it now. When the boat is full, you cannot say it.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "你點點頭，想到她看不見，又說了一聲「好」。你在心裡又打了一遍，怕自己忘記。",
+      "en": "You nodded. But she could not see you. \"All right,\" you said. You did it again in your head. You did not want to forget it.",
+      "next": "d12a"
+    },
+    "d12a": {
+      "type": "narration",
+      "text": "你又看了看晚鐘號。拉斯一個人睡兩張床，吊床還空著四張，離滿了還早得很呢。",
+      "en": "You looked at your ship. Las had two beds. Four more beds had no one in them. The ship was not full at all.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "你來了十五天，我還沒有問過。你叫什麼名字？",
+      "en": "You came here for fifteen days. I did not ask you. What is your name?",
+      "listen": "name",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "你說了。她照著念了一遍，念得很清楚，又問你是哪兩個字，要怎麼寫。你有點高興，好多大人聽完就忘記了，她卻連怎麼寫都要問。",
+      "en": "You told her. She said it back to you. \"How do you write it?\" she asked. You were happy. Many grown-ups forget a child's name.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "door-voice",
+      "text": "你會不會游泳？",
+      "en": "Can you swim?",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "你說不太會，在河邊學過一次，喝了好多水。小龍說牠也不會，可是牠會浮。門裡又安靜了，接著傳來沙沙的聲音，是筆在紙上寫字。寫了幾個字，停了。",
+      "en": "\"Not really,\" you said. \"I tried one time. I drank a lot of water.\" It was quiet. Then you heard a pen on paper. It wrote a few words, and it stopped.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她在寫什麼？",
+      "en": "What is she writing?",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "你也不知道。你猜她很久沒有人可以聊天了，所以什麼都想問。她跟你說晚安，叫你走棧道的時候，手要扶著繩子。",
+      "en": "You did not know. \"Maybe she has no one to talk to,\" you thought. \"Good night,\" she said. \"Hold the rope on your way back.\"",
+      "next": "d17a"
+    },
+    "d17a": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "smile",
+      "text": "聊了這麼久？你的鼻子都紅了。她今天教你什麼？",
+      "en": "You were there for a long time. Your nose is red! What did she teach you today?",
+      "next": "d17b"
+    },
+    "d17b": {
+      "type": "narration",
+      "text": "希爾薇拿著毯子來接你。你把新學的半句話說給她聽，也說了門裡的人問你會不會游泳。希爾薇替你圍毯子的手慢了一下，說天氣暖一點，她來教你。",
+      "en": "Sylvie came with a blanket. You told her about the new words. You told her about the question, too. Her hands stopped for a moment. \"I will teach you to swim in spring,\" she said.",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "narration",
+      "text": "那天晚上，你躺在床上，用手指在棉被上一下一下地敲。先敲完前面那一句，再敲後面那半句。棉被軟軟的，誰也聽不見。",
+      "en": "That night, you were in bed. Your finger knocked on the blanket. First the question. Then the other part. No one could hear it.",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "knows-your-name",
+      "title": "門後的人知道你叫什麼",
+      "entry": "燈室的門後住著一個女人，她隔著門教我打燈。我打的 ship 變成羊，她也不罵我。每一個字她都肯教，只有 No 不教，每次都換一個理由。她說從前看得見燈，又告訴我那句話還有後半句。我把名字告訴她，她連怎麼寫都問了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "star-berry"
+        }
+      ]
+    }
+  }
+}
