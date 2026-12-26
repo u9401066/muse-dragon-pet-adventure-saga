@@ -63,7 +63,7 @@
     "b14": {"type": "line", "speaker": "passing-woman", "text": "……看久了，就會了。", "en": "I looked at the sky for many years.", "next": "b15"},
     "b15": {"type": "narration", "text": "她把水碗洗乾淨，放回原來的地方，拉了拉帽子，往坡的另一頭走了。她走得不快，走幾步就停下來，看看羊，再走幾步，又停下來。", "en": "She washes the bowl and walks away. She walks slowly. She stops and looks at the sheep. Then she stops again.", "next": "b16"},
     "b16": {"type": "line", "speaker": "dragon", "text": "那件雨衣，她怎麼不穿好，要掛在手上？……喔，因為會放晴，不用穿。", "en": "Why is her rain cape on her arm? Oh, I see. It will be sunny. She does not need it.", "next": "b17"},
-    "b17": {"type": "narration", "text": "我念到這裡，每次都想從書裡伸手出去，拉一拉那時候的自己。我連問題都問出來了，自己又替她回答掉。", "en": "I read this page many times. I asked the right question. Then I gave the wrong answer. Now it is too late.", "listen": "late", "next": "c01"},
+    "b17": {"type": "narration", "text": "每次念到這裡，我都想把手伸進書裡，拉一拉你的袖子。你連問題都問出來了，自己又替她回答掉。", "en": "I want to stop you on this page. You asked the right question. Then you gave the wrong answer. Now it is too late.", "listen": "late", "next": "c01"},
     "c01": {"type": "narration", "text": "大家圍在毛線棚子前面，還在吵。有人說聽巴肯的，趕一趟比較安心；有人說籤都寫晴了，何必累壞自己，明天連剪刀都拿不動。剪刀、木板、袋子放了一地，沒有人有力氣收。", "en": "Everyone stands by the wool. Some want to move the sheep. Some want to go to bed. They are all tired.", "next": "c02"},
     "c02": {"type": "line", "speaker": "pasture-people", "text": "你們來得正好！你們走過那麼多地方，見過的事多，你們說，這羊要不要趕？", "en": "Good, you are here! You went to many places. You tell us. Do we move the sheep?", "next": "c03"},
     "c03": {"type": "narration", "text": "大家都轉過來看你。你心裡有一點高興，因為這一次你沒有自己亂猜，你真的去問過了。你正要開口，希爾薇碰了碰你的手臂。", "en": "They all look at you. You feel good. This time you asked someone first. Then Sylvie touches your arm.", "next": "c04"},
@@ -117,6 +117,6 @@
     "d17": {"type": "narration", "text": "你把本子闔上。昨天你跑去問一個不認識的人，問得很仔細，還謝謝了她。站在羊旁邊看了六十幾年的人，就在你面前，你沒有問他第二句。", "en": "You close the book. Yesterday you asked a woman you did not know. Barken knows sheep very well. You did not ask him more.", "next": "d18"},
     "d18": {"type": "line", "speaker": "dragon", "expr": "sad", "text": "我也有錯。我跟她說，妳比巴肯爺爺厲害。……我說得好大聲。", "en": "I was wrong, too. I said she was better than Barken. I said it very loudly.", "next": "d19"},
     "d19": {"type": "narration", "text": "門開了，巴肯走進來，靴子裡都是水，走一步，擠出一聲。你站直，等他罵你。他從架子上抱下一大疊乾布，走到你面前，把一半放進你的手裡。", "en": "Barken comes in. His boots are full of water. You wait for his angry words. He gives you some dry cloths.", "next": "x01"},
-    "x01": {"type": "ending", "endingId": "one-umbrella-short", "title": "天亮的時候，雨還在下", "entry": "巴肯說羊擠在一起，晚上常常會下雨。路過的女人看得懂雲，她說會放晴，我就勸大家把羊留在坡上。半夜下起大雨，大家提燈去趕羊，我看見那個女人站在樹下，抓著一件沒有打開的雨衣。羊一隻也沒有少，可是有三隻小羊病了。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "soup-jar"}]}
+    "x01": {"type": "ending", "endingId": "one-umbrella-short", "title": "天亮的時候，雨還在下", "entry": "巴肯說羊擠在一起，晚上常常會下雨。路過的女人看得懂雲，她說會放晴，我把她的話告訴大家，羊就留在坡上了。半夜下起大雨，大家提燈去趕羊，我看見那個女人站在樹下，抓著一件沒有打開的雨衣。羊一隻也沒有少，可是有三隻小羊病了。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "soup-jar"}]}
   }
 }
