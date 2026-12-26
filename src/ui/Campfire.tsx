@@ -46,7 +46,7 @@ export function Campfire({ solo = false, missed, times, hunger, ally, time, town
             : <p>你們退到路邊生了火。{solo ? '你每一題都答對了，是牠出手太快。你想起希爾薇教過的：留兩顆星，先擋一次。' : '希爾薇說：「你每一題都答對了，是牠出手太快。下次留兩顆星，先立盾。」'}</p>)
             : <><p>{solo ? '你照希爾薇教的，從火堆裡撿了一塊還熱著的炭，用布包好帶在身上。' : '希爾薇從火堆裡撿了一塊還熱著的炭，用布包好交給你。「帶著吧，下一場用得上。」'}</p><p className="note">得到餘燼：下一場開場多 2 顆星，最多 5 顆。</p></>}
           {spent && <p className="soft">剛才用掉的湯和木籤都還在行囊裡。</p>}
-          {times >= 3 && <div className="grow"><h3>換個方法</h3><p className="soft">{solo ? '已經輸三次了，換個做法試試看。' : '「已經輸三次了，」希爾薇說，「換個做法試試看。你來選。」'}</p>
+          {times >= 3 && <div className="grow"><h3>換個方法</h3><p className="soft">{solo ? '換個做法試試看。' : '「我們換個做法試試看，」希爾薇說，「你來選。」'}</p>
             {hunger < 80 && <button type="button" className="quiet" onClick={onFeed}>先餵飽幼龍，龍息會更強</button>}
             {ally && <button type="button" className="quiet" disabled={!!help} onClick={() => { onAlly(ally); setHelp(ally); }}>{help ? `${help}答應了，會替你擋下第一擊` : `請${ally}來幫忙`}</button>}
             {time !== 'off' && <button type="button" className="quiet" onClick={onSlower}>{time === 'standard' ? '把沙漏換成大的（時間變長）' : '把沙漏收起來（不限時）'}</button>}

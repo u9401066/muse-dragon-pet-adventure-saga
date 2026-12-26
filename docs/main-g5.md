@@ -17,7 +17,7 @@
 
 | 順序 | 劇本 id | 幕名 | 地點 | act | needs | 回 | 處理 |
 |---|---|---|---|---|---|---|---|
-| 1 | `m5-three-letters` | 三封沒寄的信 | `everlight` 長明城 | 2 | `done:ch-g0-last-line` | 1、2 | 新增 |
+| 1 | `m5-three-letters` | 三封沒寄的信 | `everlight` 長明城 | 2 | `done:ch-g0-last-line`、`volume-5` | 1、2 | 新增 |
 | 2 | `ch-g5-empty-chair` | 司庫的空椅子 | `north-store` 北倉鎮（新地圖） | 第一幕 | 無 | 3、4、5 | 新增 |
 | 3 | `m5-red-rope` | 紅繩後面的路 | `north-store` | 2 | `done:ch-g5-empty-chair` | 6、7 | 新增 |
 | 4 | `ch-g5-silent-granary` | 葛蘭大人的帳本 | `silent-granary` 無聲穀窖 | 第一幕 | 無 | 8–11 | 增修，改最多 |

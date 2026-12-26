@@ -281,6 +281,14 @@ describe('edge：伺服器結算（Muse space）', () => {
     for (const actions of [[{ type: 'work', source: 'x', events: ['taskDone'] }], [{ type: 'roam', room: 'ai-kou', line: 'x' }], [{ type: 'win' }]]) expect(() => settleBatch(s, { id: 'x', actions }, T0, content)).toThrow();
     expect(() => settleBatch(null, { id: 'x', actions: [] }, T0, content)).toThrow('找不到');
   });
+  test('走過大地圖的存檔，經過伺服器結算還讀得回來；以前漏記的位置補 0', () => {
+    const road = { region: 'windcut', x: 120, max: 300, depths: Array<number>(10).fill(0) };
+    const { save } = settleBatch(s, { id: 'r1', actions: [{ type: 'move', zone: 'kingdom', at: [10, 10], road }] }, T0, content);
+    expect(parseSave(JSON.parse(JSON.stringify(save))).progress.roads.windcut?.x).toBe(120);
+    const old = JSON.parse(JSON.stringify(save)) as { progress: { roads: Record<string, { x?: number }> } };
+    delete old.progress.roads.windcut!.x;
+    expect(parseSave(old).progress.roads.windcut?.x).toBe(0);
+  });
   test('夥伴預設會出招，手動選擇隨存檔保留，舊檔與其他孩子獨立', () => {
     const old = JSON.parse(JSON.stringify(s));
     delete old.settings.autoSkills;
