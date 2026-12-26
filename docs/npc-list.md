@@ -164,14 +164,14 @@
 
 ### 長大的露露 `lulu-grown`
 
-六年級和國一的露露，七、八歲。和 `lulu` 是同一個人，另外畫一張；沒有圖以前，地圖先用小女孩，對話先不放立繪。
+六年級和國一的露露，七歲到九歲（國一暑假九歲）。和 `lulu` 是同一個人，另外畫一張；沒有圖以前，地圖先用小女孩，對話先不放立繪。
 
 - 臉與髮：同一張臉，栗色頭髮留到肩膀，還是兩邊翹起來
 - 衣著：合身的米色罩衫，領子裡縫了名字，前面的口袋改小了，蛋殼還在裡面
 - 隨身物：一張自己寫的字，上面是「補夜人」
 - 姿態與脾氣：下巴抬著，寫錯了也很有把握
 - 立繪：neutral
-- 外觀：`a confident eight-year-old girl with shoulder-length chestnut hair flicking out on both sides, well-fitted beige smock with a small front pocket, holding a sheet of paper with her own large handwriting`
+- 外觀：`a confident nine-year-old girl with shoulder-length chestnut hair flicking out on both sides, well-fitted beige smock with a small front pocket, holding a sheet of paper with her own large handwriting`
 
 ### 燭匠 `clerk`
 

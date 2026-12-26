@@ -26,7 +26,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | 3 | `stage-040-g6` | 戰鬥背景六張：`north-store`、`scale-tower`、`star-tower`、`book-tower`、`tide-tower`、`road-tower` | 同上 |
 | 3 | `stage-040-g7` | 國一戰鬥背景四張：`pear-pass`（梨坡關的木門與白霧）、`late-pear`（梨樹與石板街）、`everlight-tower`（塔裡的圓桌）、`tower-square`（塔門前的廣場，半夜，棚子和大鍋的火光，東邊一片白） | 同上 |
 | 3 | `duel-040` | 五、六年級的戰鬥：關鍵時刻停下來問、首領破綻用讀過的證據、自選難題 | [`battle-depth.md`](battle-depth.md) |
-| 3 | `lulu-040` | 長大的露露 `lulu-grown`（六年級和國一，七、八歲）：一張 `neutral` 立繪、三面立牌 `npc-lulu-grown`。四歲那張只用在三到五年級 | `npc-list.md`「長大的露露」 |
+| 3 | `lulu-040` | 長大的露露 `lulu-grown`（六年級和國一，七歲到九歲）：一張 `neutral` 立繪、三面立牌 `npc-lulu-grown`。四歲那張只用在三到五年級 | `npc-list.md`「長大的露露」 |
 
 ### 第二批：主線插圖，畫多少收多少
 
