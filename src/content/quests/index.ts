@@ -17,6 +17,7 @@ import m3WhatToWrite from './m3-what-to-write.json';
 import m5AiringDay from './m5-airing-day.json';
 import m5AverageSixteen from './m5-average-sixteen.json';
 import m5BackOfTheSlip from './m5-back-of-the-slip.json';
+import m5BellsGoHome from './m5-bells-go-home.json';
 import m5CountTogether from './m5-count-together.json';
 import m5EightBells from './m5-eight-bells.json';
 import m5GiveBackMyWords from './m5-give-back-my-words.json';
@@ -237,6 +238,7 @@ export const files: readonly unknown[] = [
   m5AiringDay,
   m5AverageSixteen,
   m5BackOfTheSlip,
+  m5BellsGoHome,
   m5CountTogether,
   m5EightBells,
   m5GiveBackMyWords,

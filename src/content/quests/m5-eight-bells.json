@@ -8,13 +8,13 @@
   ],
   "grade": 5,
   "thread": "main",
-  "act": 2,
+  "act": 3,
   "status": "published",
   "zone": "thunder-cliff",
   "giver": "妮莎",
   "note": "庫諾說，八個鈴碰巧一起壞，也不是不可能。妮莎說：那就借八個鈴掛上屋頂，看看風停的時候會怎麼樣。",
   "needs": [
-    "done:ch-g5-cliff-line"
+    "done:m5-bells-go-home"
   ],
   "cast": {
     "nisha": "妮莎",

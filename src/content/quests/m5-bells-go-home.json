@@ -1,0 +1,822 @@
+{
+  "questId": "m5-bells-go-home",
+  "title": "守鈴老人抱鈴回家",
+  "curriculum": [
+    "自 INf-III-1",
+    "社 Bc-III-1",
+    "國 Bd-III-2"
+  ],
+  "grade": 5,
+  "thread": "main",
+  "act": 2,
+  "status": "published",
+  "zone": "thunder-cliff",
+  "giver": "席恩",
+  "note": "六日那天的鈴數，席恩一直沒有說出口。他先從架上抱下一本很厚的《各地鈴話》，說要從他老師年輕的時候講起。",
+  "needs": [
+    "done:ch-g5-cliff-line"
+  ],
+  "cast": {
+    "copyist": "席恩",
+    "shepherd": "葛妲",
+    "nisha": "妮莎",
+    "elder": "老亨"
+  },
+  "beats": [
+    {
+      "object": "copyist",
+      "at": "a01",
+      "until": "b01",
+      "objective": "過年第二天，席恩在觀星小屋門口站了很久。去問他怎麼了"
+    },
+    {
+      "object": "book-shelf",
+      "at": "b01",
+      "until": "c01",
+      "objective": "席恩要拿一本書給你看。走進觀星小屋，到書架前面"
+    },
+    {
+      "object": "star-book",
+      "at": "c01",
+      "until": "d01",
+      "objective": "書裡夾著一張告示。拿到桌上，讀完它"
+    },
+    {
+      "object": "gerda",
+      "at": "d01",
+      "objective": "羊鈴那天也停了，葛妲為什麼沒有去說？到崖頂問她"
+    }
+  ],
+  "changes": [
+    {
+      "object": "copyist",
+      "talk": [
+        "我昨天晚上睡得很好。從前一到半夜，我就會想起那八個鈴。",
+        "《各地鈴話》我放在最低的那一格，誰都拿得到。就是重了一點。"
+      ]
+    },
+    {
+      "object": "book-shelf",
+      "ending": "sheep-bell-page",
+      "talk": [
+        "《各地鈴話》放在最底下一格。最後一頁是新寫的：「羊鈴。葛妲說，席恩寫。」",
+        "這一頁最上面寫著：「很久不響：先趕羊，再關門。」"
+      ]
+    },
+    {
+      "object": "book-shelf",
+      "ending": "eight-silent-page",
+      "talk": [
+        "《各地鈴話》放在最底下一格。最後一頁是新寫的，只有一行：「一月六日，天亮以前。八個鈴，都沒有響。」",
+        "底下簽了名字：「席恩。那年十四歲。」"
+      ]
+    },
+    {
+      "object": "gerda",
+      "talk": [
+        "老亨的房子在坡下，早就沒有人住了。門口還有一個掛鈴的鉤子，我每年替它上一次油。",
+        "羊鈴算不算數，羊知道就好。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一月二日，雪停了。你們在葛妲家過完年，還沒有要走。席恩把那兩份說法收得好好的，可是這兩天，他一看見你就把眼睛轉開。",
+      "en": "It is January 2, and the snow has stopped. You are still at Greta's house. For two days, Sean has looked away every time he sees you.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你心裡還記著一件事。簿子上六日那一行，寫的是鈴數，被人刮掉了。那天早上爬上塔頂的人就是席恩。他一定知道鈴響了幾聲，卻一直沒有說。",
+      "en": "You still have one question. Someone scraped away the number of bell sounds for January 6. Sean was on the tower that morning. He must know the number.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "smile",
+      "text": "席恩，你拿著掃帚，在同一個地方掃了一百下。我一下一下幫你數的。",
+      "en": "Sean! You have swept the same spot one hundred times. I counted for you.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "copyist",
+      "expr": "surprised",
+      "text": "真的有一百下嗎？對不起，我剛才在想事情。",
+      "en": "One hundred? Oh. I was thinking.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你走過去，把問題問出口：「那天早上，鈴到底響了幾聲？」席恩把掃帚靠在牆上，靠了兩次才站穩。",
+      "en": "You walk up to him and ask. \"How many times did the bells ring that morning?\" Sean puts his broom against the wall. It falls, and he puts it up again.",
+      "listen": "morning",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "copyist",
+      "expr": "sad",
+      "text": "我說得出來，只有一句話。可是我怕你們聽完，就只記得那一句，然後開始罵她。",
+      "en": "I can tell you. It is only one short sentence. But I am afraid. You will hear it, and then you will all be angry with her.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你怕他們會罵誰？是你的老師嗎？",
+      "en": "Angry with whom? With your teacher?",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "嗯。這幾天，路口的人說起星塔，都說伊蓮大人是騙子。我認識的她不是那個樣子。我想先讓你們認識她，再說那句話。可以嗎？",
+      "en": "Yes. People at the crossroads call Lady Elaine a liar now. The Elaine I know is different. I want you to meet her first. Then I will tell you.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "妮莎抱著一捆木釘走過來，正好聽見。她很不服氣。大家笑了她奶奶十六年，現在還要先聽那個人有多好？",
+      "en": "Nisha comes up with some wooden pegs and hears this. She does not like it. People laughed at her grandmother for sixteen years!",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "nisha",
+      "expr": "determined",
+      "text": "好啊，我聽。可是我先說，我不會覺得她好。",
+      "en": "Fine, I will listen. But I will not like her. I am telling you now.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "copyist",
+      "expr": "gentle",
+      "text": "沒關係。我小時候也有很多不喜歡她的地方。她吃飯好慢，湯都涼了還在看窗外。",
+      "en": "That is all right. When I was small, she was hard to live with, too. She ate so slowly. Her soup got cold while she looked out the window.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "席恩推開小屋的門。他說，那本書放在最高的一格，因為從來沒有人來借，他就把它放上去了。",
+      "en": "Sean opens the door of his little house. The book is on the highest shelf, he says. No one ever asks for it.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "席恩踩著梯子，抱下一本大書，落在桌上砰的一聲，灰塵飛得到處都是。書皮是藍布，磨得起毛，上面寫著四個字：《各地鈴話》。",
+      "en": "Sean climbs up and brings down a very big book. It hits the table with a bang. The cover is old blue cloth. The title is \"How Bells Talk\".",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "好重！這本書是用來壓醬菜的嗎？",
+      "en": "It is so heavy! Do you use it to press pickles?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "有一年冬天，我真的拿它壓過。……不要告訴她。這本書是伊蓮大人自己寫的，她走了三十六個地方，寫了兩年。",
+      "en": "One winter, I really did. Please do not tell her. Lady Elaine wrote this book herself. She went to thirty-six places. It took two years.",
+      "next": "b03a"
+    },
+    "b03a": {
+      "type": "line",
+      "speaker": "copyist",
+      "expr": "smile",
+      "text": "我八歲進塔，她是全塔唯一會跟我玩的大人。她寫的籤像順口溜，我們小孩子跳繩都念：「鳥飛低，帶雨衣。星星密，晒棉被。」",
+      "en": "I came to the tower when I was eight. She was the only one who played with me. We even sang her weather notes when we jumped rope!",
+      "next": "b03b"
+    },
+    "b03b": {
+      "type": "line",
+      "speaker": "nisha",
+      "expr": "surprised",
+      "text": "原來那是她寫的？我也會念！奶奶教我的，我還以為是奶奶自己編的。",
+      "en": "She wrote that? I know that song, too. Grandma taught me. I thought Grandma made it up.",
+      "next": "b03c"
+    },
+    "b03c": {
+      "type": "narration",
+      "text": "妮莎好像吃到一顆味道不對的糖，想吐出來，又有一點好吃。她爬到凳子上，把書皮翻開。第一行字又細又小，寫得很整齊。",
+      "en": "Nisha looks like she has a strange candy in her mouth. It is a little bit good. She climbs on a chair and opens the book. The writing is very small and neat.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "各地鈴話",
+      "text": "（一頁寫一個地方，一共三十六頁。下面是開頭和其中三頁，還有最後一頁。）\n\n【開頭】\n去年霧季，兩條船在三燈港外面撞上了。那時候，港口的鐘敲了三下。\n\n本地的船聽見三下，收了帆，停在原地。另一條船上的水手，是從高原來打工的，他們聽見三下，張滿了帆，往岸邊快跑。\n\n兩條船都照著自己從小學的做。十一個人落水，都救起來了，有一個人的腿一直沒有好。\n\n我去問他們，三下是什麼意思。兩邊都答得很大聲，答案不一樣。\n\n所以我到各地去問。一個地方怎麼聽鈴，就寫一頁。大家出門以前對照著看，就不會再弄錯。　伊蓮\n\n【三燈港】\n一下：有船進港。\n兩下：起霧了，點燈。\n三下：要起大風，收帆，停在原地。\n教我的人：敲鐘的老船工。他要我把手放在鐘上，記住它抖多久。\n\n【雷痕崖】\n一下：有客人來。\n兩下：羊少了，快數一數。\n三下：要下大雨，快跑回家。\n很久不響：不要問，先關門。\n教我的人：守鈴的老亨。最後一條，他自己也沒有遇過，是他師父教的。\n\n【石磨鎮】\n一下：開市。\n兩下：收市。\n三下：有一把斗量得不對，大家都過來看。\n教我的人：守鈴的一對姊妹。兩個人搶著說，我只好寫兩遍。\n\n【最後一頁】\n（整頁都空著，只有角落寫了幾行小字。）\n三十六個地方，光是「三下」，就有十四種意思。\n書做好了，送去每個港口。上個月我去看，三燈港拿它墊桌腳。\n敲鐘的人說：「寫得很好。可是霧裡面，誰來得及翻？」",
+      "questions": [
+        {
+          "id": "m5-bells-go-home-p01-1",
+          "level": "retrieve",
+          "prompt": "在三燈港，聽見鐘敲三下，船應該怎麼做？",
+          "choices": [
+            "點起燈來，等別的船先過",
+            "收起船帆，停在原來的地方",
+            "張滿船帆，趕快往岸邊走",
+            "數一數船上，看少了誰"
+          ],
+          "answer": 1,
+          "explanation": "三燈港那一頁寫著：「三下：要起大風，收帆，停在原地。」張滿帆往岸邊跑，是高原來的水手照雷痕崖「快跑回家」的意思做的。"
+        },
+        {
+          "id": "m5-bells-go-home-p01-2",
+          "level": "infer",
+          "prompt": "兩條船為什麼會在霧裡撞上？",
+          "choices": [
+            "敲鐘的老船工，那天多敲了一下",
+            "本地的船沒有聽見鐘，還在往前開",
+            "同樣三下，兩船人學的意思不一樣",
+            "高原來的水手不會開船，亂了方向"
+          ],
+          "answer": 2,
+          "explanation": "書上說「兩條船都照著自己從小學的做」。鐘聲沒有敲錯，兩邊也都聽見了，是三下在兩個地方意思不同。"
+        },
+        {
+          "id": "m5-bells-go-home-p01-3",
+          "level": "interpret",
+          "prompt": "三燈港的人拿這本書「墊桌腳」。這件事最能說明什麼？",
+          "choices": [
+            "書寫得對，可是急的時候用不上",
+            "港口的人很窮，連桌子都買不起",
+            "伊蓮把三燈港那一頁寫錯了",
+            "敲鐘的人跟伊蓮吵過架"
+          ],
+          "answer": 0,
+          "explanation": "敲鐘的人說「寫得很好」，又說「霧裡面，誰來得及翻」。內容沒有錯，問題是太厚，出事的時候沒有時間查。"
+        },
+        {
+          "id": "m5-bells-go-home-p01-4",
+          "level": "evaluate",
+          "prompt": "雷痕崖那一頁，哪一條最值得現在的人回頭去看？",
+          "choices": [
+            "一下：有客人來",
+            "兩下：羊少了，快數一數",
+            "三下：要下大雨，快跑回家",
+            "很久不響：不要問，先關門"
+          ],
+          "answer": 3,
+          "explanation": "葛妲說過，那年一月六日羊鈴整天不響，隔天夜裡就打大雷。這本書早就寫著鈴「很久不響」該怎麼辦，連教的人自己都沒有遇過。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你把「很久不響：不要問，先關門」又念了一次。妮莎的木釘掉了一地。這本書比她媽媽還老，上面早就寫著奶奶說的那件事。",
+      "en": "You read one line again. \"No sound for a long time: do not ask, just close the door.\" Nisha drops her pegs. This old book already knew!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "nisha",
+      "expr": "surprised",
+      "text": "這是她自己寫的！她明明知道鈴不響是什麼意思！",
+      "en": "She wrote this herself! So she knew what silent bells mean!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "她寫這一條的時候，離那年冬天還有好幾年。三十六個地方，幾百條，她記不記得這一條，我不知道。",
+      "en": "She wrote it years before that winter. There are hundreds of lines in here. I do not know if she remembered this one.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你把手放在藍布書皮上，從第一行開始念。念到「霧季」兩個字，桌上的蠟燭晃了一下，屋子裡忽然有海水和溼繩子的味道。",
+      "en": "You put your hand on the blue cover and read from the first line. The candle shakes. Suddenly the room smells of sea water and wet rope.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "兩條船都沒有聽錯",
+      "text": "你低頭一看，手變大了，指頭上全是墨。身上穿著星塔的藍袍，下襬溼到膝蓋。你是伊蓮，二十六歲，還不是塔主，只是塔裡跑得最快的學徒。\n\n三燈港的碼頭上點滿了燈。霧很濃，燈只剩一團一團的黃。有人把落水的人一個一個拉上來，裹進毯子裡。你數著：九個，十個，十一個。都在。你的腿一下子沒了力氣，坐在一捆繩子上。\n\n九年前，這裡一年翻了三十一條船。你想出天氣籤，每張只寫幾個字，不識字的人請人念一遍，也記得住。這些年，一年翻不到四條。港口的人看到你，會把最大的那條魚塞給你，說：「有妳的籤，免驚。」有一年放晴的日子特別多，光是碼頭這條街，就有三戶人家給女兒取名叫小晴。\n\n你以為，不會再有人裹著毯子坐在這裡了。\n\n「鐘敲三下，就是要停！」本地的船長對著一個年輕人吼，「你瞎衝什麼？」\n\n「三下就是快跑！」年輕人的牙齒一直打顫，還是吼回去，「我阿公教我的，我們山上每個人都知道！」\n\n旁邊躺著一個人，腿上綁著木板。沒有人回答他們兩個，大家都轉過頭看你，因為你是星塔來的。\n\n你張開嘴，才發現你也不知道誰對。\n\n那天晚上，你睡在港口的倉庫裡。你把兩個人的話寫在同一張紙上，左邊一句，右邊一句，看了很久。左邊的人沒有聽錯，右邊的人也沒有聽錯。鐘敲得很準，天氣籤也寫得很準，還是撞上了。\n\n天亮的時候，你想到一個辦法：去問清楚，寫下來，讓大家都看得到。你跟塔裡的老師傅請了假，背了一袋紙、一塊麵包就出門了。你在鐘樓底下站過，在驢車後面跑過，在下雪的山路上搖過別人家的鈴。每到一個地方，你都說：「我不會，請您教我。」有人端熱湯給你喝，有人以為你是來偷鈴的，拿掃帚把你趕出去，隔天又追上來，說他還漏了一條沒有講。\n\n雷痕崖那一站，守鈴的老亨教了你整整三天。他年輕的時候從南邊的河上來，說話還帶著渡口的腔調。北山頭的守火人也來學，手凍得握不住筆。老亨把自己的手套脫給他，說：「我唸，你寫。」\n\n他念得很慢，念完一條，就搖一次鈴，讓你們聽。\n\n念到最後一條，他沒有搖。\n\n「這條怎麼搖？」你問。\n\n「不會響的，要怎麼搖？」老亨笑了，「妳寫著就好。寫著，總有人看到。」\n\n兩年以後，書寫好了，三十六頁。你抱著它走進三燈港，心跳得好快。\n\n第二年春天你再去，還沒有走到鐘樓，先看見那張桌子。桌子一腳短了一截，底下墊著一本藍布皮的書。桌上放著湯，一點也沒有晃。",
+      "glossary": [
+        {
+          "word": "腔調",
+          "meaning": "說話的口音"
+        }
+      ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "席恩說，他老是記錯先後。請你把這幾件事排好，看看伊蓮是怎麼一步一步走到這裡的。",
+      "items": [
+        "一年翻三十一條船，她想出天氣籤",
+        "翻船變少了，大家出門前先看籤",
+        "兩條船照不同的鈴話走，在霧裡撞上",
+        "她到三十六個地方，請人教她聽鈴",
+        "《各地鈴話》寫好了，送到各個港口",
+        "再去三燈港，看見書墊在桌腳底下"
+      ],
+      "hint": "先有天氣籤，後來才有鈴話",
+      "explanation": "天氣籤最早，救了很多船。翻船變少以後，還是有兩條船撞上，她才出門去問各地的鈴話，花兩年寫成書。書送出去，隔年春天她才看見它墊著桌腳。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "蠟燭不晃了，海水的味道也不見了。小龍把頭伸到桌子底下，檢查了四隻桌腳。都是一樣長的。",
+      "en": "The candle is still again, and the smell of the sea is gone. The little dragon checks all four legs of the table. They are the same.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "她走了兩年，寫得那麼好，結果沒有人要翻。要是我，我會躲在被子裡哭。",
+      "en": "She worked for two years. It was a good book, and nobody used it. I would hide in bed and cry.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "她沒有哭。她把書抱回來，坐在窗邊一整夜，第二天早上，她跟老師傅說，她想到一個大家都記得住的辦法。",
+      "en": "She did not cry. She sat by the window all night. The next morning, she had a new idea. Everyone could remember this one.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "席恩從書的最後面抽出一張摺了四摺的紙，紙邊有釘子穿過的洞。他把紙拿到書桌上攤平，請你過去看。",
+      "en": "Sean takes a folded paper from the back of the book. There are nail holes at the corners. He lays it flat on his desk for you.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "桌上除了那張告示，還有一本薄薄的領錢簿子。席恩說，這兩樣他抄過一遍，抄的時候只覺得字好看，沒有想過上面寫的都是人。",
+      "en": "There is a notice and a thin money book on the desk. Sean copied both when he was a boy. He only looked at the nice writing then.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "撤鈴的告示",
+      "text": "【釘在各地鈴架底下的告示】\n\n長明曆四百一十年，春。\n\n從今天起，天氣以星塔的籤為準。全國只聽一種話，就不會再有兩條船撞在一起。\n\n各地的鐘照樣報時、報火、報有人落水。報天氣的鈴，請拆下來。\n\n守鈴的人，每人發三年工錢，由星象師親自送到家裡。鈴是各位自己的，不必交出來。\n\n星塔　伊蓮\n\n【領錢簿子】\n（每個名字旁邊，都有她用小字寫的話。）\n\n三燈港，敲鐘的老船工。\n「他說，總算可以睡到天亮了。說完又問我，那他早上起來要做什麼。」\n\n石磨鎮，守鈴的一對姊妹。\n「姊姊收下了，妹妹把門關上。我站到天黑，她才開門，問我：『籤要是錯了，我去找誰？』我說，找我。」\n\n雷痕崖，老亨。\n「他說，也好，我耳朵不行了。可是我在坡底下跟騾子說話，他在屋裡都聽見了。」\n\n（一共四十一個名字。最後面還有一行，寫得比較淡。）\n\n「回來的路上，經過崖頂一戶放羊的人家，主人不在。門上掛著一串羊鈴，風一吹就響，誰聽了都會以為是在報天氣。我留了一張字條：羊鈴不算數，不必拆。四十一個人，都謝過了。」",
+      "questions": [
+        {
+          "id": "m5-bells-go-home-p02-1",
+          "level": "retrieve",
+          "prompt": "報天氣的鈴拆下來以後，怎麼處理？",
+          "choices": [
+            "交給星塔，一起收進塔裡",
+            "送到鐵匠鋪，打成新的鐘",
+            "賣掉換錢，發給守鈴的人",
+            "歸守鈴的人，不必交出來"
+          ],
+          "answer": 3,
+          "explanation": "告示上寫著：「鈴是各位自己的，不必交出來。」所以老亨才能抱著自己的鈴回家。"
+        },
+        {
+          "id": "m5-bells-go-home-p02-2",
+          "level": "infer",
+          "prompt": "老亨說「我耳朵不行了」，伊蓮為什麼不相信？",
+          "choices": [
+            "簿子上寫著，他還守得動好幾年",
+            "他在屋裡，聽得見坡底下的說話聲",
+            "他聽完以後，又問她要做什麼",
+            "他把鈴搖了一遍，每一聲都對"
+          ],
+          "answer": 1,
+          "explanation": "她在旁邊寫，自己在坡底下跟騾子說話，「他在屋裡都聽見了」。耳朵不好的人聽不見那麼遠的聲音。他那樣說，是不想讓她為難。"
+        },
+        {
+          "id": "m5-bells-go-home-p02-3",
+          "level": "interpret",
+          "prompt": "石磨鎮的妹妹問：「籤要是錯了，我去找誰？」她在擔心什麼？",
+          "choices": [
+            "只聽一個地方，錯了就沒有別人可以問",
+            "三年的工錢用完，就沒有人再發錢給她",
+            "星塔太遠，她走不到，也不認得路",
+            "姊姊收下了錢，沒有分給她一半"
+          ],
+          "answer": 0,
+          "explanation": "以前一個鎮有自己的鈴，還可以跟籤對一對。告示說「天氣以星塔的籤為準」，往後只剩一個地方說話，它要是錯了，沒有人看得出來。"
+        },
+        {
+          "id": "m5-bells-go-home-p02-4",
+          "level": "evaluate",
+          "prompt": "有人說：「伊蓮定這個規矩，是為了讓自己輕鬆。」哪一項最能反駁他？",
+          "choices": [
+            "她寫得一手好字，告示很清楚",
+            "她說全國的鐘都不能再敲了",
+            "她親自走到四十一個人的家裡道謝",
+            "她把羊鈴的事，寫在簿子最後面"
+          ],
+          "answer": 2,
+          "explanation": "想要輕鬆的人，不會一家一家走去道謝，還站在人家門口等到天黑。規矩定得對不對可以再談，可是「為了輕鬆」說不通。告示裡也寫著，各地的鐘照樣報時、報火。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "你念完最後一行，手指底下的紙變得又新又硬，還有新墨水的味道。窗外的風聲沒有變，可是你站的地方變了。",
+      "en": "You read the last line. The old paper feels new and stiff now. You can smell fresh ink. The wind is the same, but you are in a different place.",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "老亨把鈴抱回家",
+      "text": "你還是伊蓮，今年二十八歲，剛當上星塔的塔主。你走了四十公里，站在雷痕崖的鈴架底下，手裡提著三年的工錢。\n\n這是最後第二家。前面三十九家，有人哭，有人罵，有人留你吃飯。有個守鈴的人把錢推回來，說他要的不是這個。你把錢放在他的窗臺上，走出很遠，還聽見他在搖鈴，一直搖，搖的是三下。\n\n老亨不在屋裡等你。他在鈴架上。\n\n「再一下就好。」他在上面說，「我把它擦乾淨，免得人家說，是我不要它了。」\n\n他用袖子擦完鈴口，又擦鈴舌，才解開繩子，把鈴抱在懷裡，一階一階往下走。你伸手去扶，他把手肘讓開了一點點。\n\n你把準備好的話說出來。你說了兩條船，說了十一個落水的人，說了那條一直沒有好的腿，說那本書太厚，沒有人來得及翻。所以要大家只聽一種話。你說得很清楚，因為這段話，你已經說過三十九次，走路的時候也在練。\n\n老亨聽得很仔細，還點頭。聽到那條腿，他問是左腳還是右腳，說他認識一個會做拐杖的人。\n\n「有道理。」他說，「妳說的有道理。」\n\n你鬆了一口氣，把錢袋遞過去。他接了，沒有打開，塞進鈴裡面，剛好把鈴舌包住，鈴就不響了。\n\n「也好，」老亨說，「我耳朵不行了。」\n\n風很大。坡底下，你的騾子打了一個噴嚏。\n\n「牠感冒了。」老亨馬上說，「妳回去給牠蓋條毯子。」\n\n（說到這裡，席恩咳了一聲。他說騾子後來真的蓋了毯子，是他去蓋的。他那年十二歲。）\n\n你站在那裡，忽然不知道手要放在哪裡。四十年，每天天亮以前，這個老人都爬上去，坐在風裡聽。這件事他做得比你好，你知道，他也知道。你只有一樣比他好，你的籤，一張紙寫得下。\n\n「小姑娘，」老亨抱著鈴，走了幾步，又走回來，「我問妳一件事。以後我要是早上起來，聽見什麼不對，還要不要去塔上跟妳說？」",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "choice",
+      "prompt": "你是伊蓮，規矩是你定的。老亨抱著鈴，在等你回答。你想說……",
+      "options": [
+        {
+          "text": "「要。請您一定要來告訴我。」",
+          "next": "c04a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "bells-please-come"
+            }
+          ]
+        },
+        {
+          "text": "「不用了。以後看籤就好。」",
+          "next": "c04b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "bells-no-need"
+            }
+          ]
+        }
+      ]
+    },
+    "c04a": {
+      "type": "narration",
+      "text": "你張開嘴，差一點就說了「要」。可是老亨來說一次，別的地方也會有人來說，三下又會有十四種意思。你想起那條腿，把話吞了回去。「不用了。」你說。",
+      "en": "You almost say yes. But if he comes, others will come, too. Then three bells will mean fourteen things again. You think of that hurt leg. \"There is no need,\" you say.",
+      "next": "c05"
+    },
+    "c04b": {
+      "type": "narration",
+      "text": "「不用了。」你說得很快，怕自己說慢一點，就會改口。霧裡那兩條船，就是一條聽了這邊，一條聽了那邊。只能有一種話，你已經決定了。",
+      "en": "\"There is no need,\" you say. You say it fast. If you go slowly, you may change your mind. There can be only one voice now.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "elder",
+      "expr": "smile",
+      "text": "好。這樣我就可以睡到太陽晒屁股了。",
+      "en": "All right. Now I can sleep until the sun is high.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "他抱著鈴往坡下走，兩隻手抱得緊緊的，像抱著一個睡著的孩子。你在後面看了很久。錢袋塞在鈴裡，一路上，一聲也沒有響。",
+      "en": "He walks down the hill with the bell in his arms, like a sleeping child. You watch him for a long time. The bell does not make a sound.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "等你再眨眼，手已經變回自己的手，桌上的告示又黃又舊。小屋裡很靜，過了好一會兒，大家才聽見外面的風。",
+      "en": "You blink, and your hands are your own again. The notice on the desk is old and yellow. No one speaks for a while.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "nisha",
+      "expr": "sad",
+      "text": "……她應該說「要」的。只要她說「要」，那年就會有人去告訴她，風停了！",
+      "en": "She should have said yes! Then someone could tell her when the wind stopped!",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "那我問你們。要是你們來當塔主，兩條船又快撞上了，你們要怎麼辦？",
+      "en": "Then let me ask you. You are the head of the tower. Two ships are about to hit each other again. What do you do?",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "你想說讓大家都學三燈港的鐘，又想到山上的人聽了一輩子，怎麼改？你想說把書寫薄一點，可是要刪掉哪個地方？想到最後，你一個字也沒說出來。",
+      "en": "You think hard. Should all people learn the harbor bells? Should the book be thinner? Then which place do you cut? In the end, you have no answer.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "我想到了！讓兩條船都不要出門……不行，那就沒有魚了。",
+      "en": "I know! Both ships stay home! Oh. Then there is no fish.",
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "nisha",
+      "prompt": "妮莎還是很生氣，一口氣說了四句話。有兩句沒有說錯，有兩句站不住腳。把站不住腳的找出來，用讀過的東西回答她。",
+      "claims": [
+        {
+          "text": "「她說看籤就好，後來就真的沒有人會聽鈴了。」"
+        },
+        {
+          "text": "「以前大家各聽各的，本來都好好的，從來沒有出過事！」",
+          "evidence": "boats",
+          "reply": "……好吧，有出過事。十一個人，那麼冷的水。"
+        },
+        {
+          "text": "「她根本沒有問過別人，自己坐在塔裡就決定了！」",
+          "evidence": "ask",
+          "reply": "三十六個地方，都去問過啊……那我不說她沒有問。我說她問完，就不聽了。"
+        },
+        {
+          "text": "「她寫羊鈴不算數，就再也沒有人把奶奶的話當真了。」"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "boats",
+          "title": "《各地鈴話》開頭",
+          "quote": "十一個人落水，都救起來了，有一個人的腿一直沒有好。"
+        },
+        {
+          "id": "ask",
+          "title": "《各地鈴話》開頭",
+          "quote": "所以我到各地去問。一個地方怎麼聽鈴，就寫一頁。"
+        },
+        {
+          "id": "pay",
+          "title": "撤鈴的告示",
+          "quote": "守鈴的人，每人發三年工錢，由星象師親自送到家裡。"
+        },
+        {
+          "id": "three",
+          "title": "《各地鈴話》石磨鎮",
+          "quote": "三下：有一把斗量得不對，大家都過來看。"
+        }
+      ],
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "妮莎彎下腰，把掉在地上的木釘一根一根撿起來。撿完了，她小聲說，她還是不喜歡這個人。席恩說好，他也沒有要她喜歡。",
+      "en": "Nisha picks up her pegs, one by one. She still does not like this woman, she says softly. Sean says that is fine.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "字條上寫「羊鈴不算數」。那年一月六日，羊鈴也停了一整天。葛妲那時候，有沒有想過去告訴星塔？",
+      "en": "The note says the sheep bells do not count. But they stopped, too, on January 6. Did Greta think of telling the tower?",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "沒有人知道。妮莎說，奶奶從來沒有提過，她連有這張字條都不知道。你們穿好外套，到崖頂去找葛妲。",
+      "en": "No one knows. Nisha has never even heard of the note. You put on your coats and go up the cliff to find Greta.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "葛妲在風裡梳羊毛，小灰站得好好的，舒服得瞇起眼睛。聽你說起那張字條，她的梳子停了一下，又繼續梳。",
+      "en": "Greta is combing a sheep in the wind. The sheep closes its eyes and looks happy. You tell her about the note. Her comb stops, then moves again.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "neutral",
+      "text": "那張字條啊。鄰居念給我聽，我聽完，就拿去墊鍋子了。墊了兩年才燒破。",
+      "en": "Oh, that note. A neighbor read it to me. Then I put it under my hot pot. It lasted two years.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "nisha",
+      "text": "奶奶，那年風停了，妳為什麼沒有去告訴星塔？妳最早知道的！",
+      "en": "Grandma, why did you not tell the tower that the wind stopped? You were the first to know!",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "葛妲把梳子上的羊毛一團一團拿下來，塞進口袋。她平常回答得很快，這一次，她想了很久。",
+      "en": "Greta takes the wool out of her comb and puts it in her pocket. She is always quick to answer. This time she thinks for a long while.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "我有想過。鞋子都穿好了。走到老亨家門口，看見他坐在門檻上，耳朵朝著風的方向。",
+      "en": "I did think about it. I even put my shoes on. I got as far as Old Heng's door. He was sitting there with one ear to the sky.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "shepherd",
+      "text": "我說，老亨，羊鈴不響了。他說，他知道，他天沒亮就坐在這裡了。我說，那要不要去說？",
+      "en": "I said, \"Heng, my bells are silent.\" He said he knew. He had been there since before dawn. I said, \"Should we go and tell them?\"",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "sad",
+      "text": "他說：「人家說過，不用了。」我就回家了。走四十公里，去說一件不算數的事，做什麼呢？",
+      "en": "He said, \"They told us there is no need.\" So I went home. Why walk forty kilometers to say a thing that does not count?",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "風把羊毛吹得到處飛。你想起自己剛剛在那張舊告示裡，親口說了那一句「不用了」。你說的時候，心裡也沒有想害誰。",
+      "en": "Wool flies in the wind. You remember. In that old notice, you said those same words with your own mouth. You did not want to hurt anyone.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "老亨後來呢？他有沒有告訴別人？",
+      "en": "What happened to Heng? Did he tell anyone else?",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "gentle",
+      "text": "他後來又活了兩年，春天走的。他把鈴掛在自己床頭，窗子開著。他說沒有人聽沒關係，他自己聽。",
+      "en": "He lived two more years. He hung the bell by his bed and kept the window open. He listened to it all by himself.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "席恩一直站在羊群外面。這時候他走過來，走得很慢，小灰擋在前面，他還跟牠說了一聲借過。他站在葛妲面前，兩隻手貼著腿，像個十四歲的孩子。",
+      "en": "Sean has been standing behind the sheep. Now he comes closer, slowly. He stands in front of Greta with his hands at his sides, like a boy of fourteen.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "copyist",
+      "expr": "determined",
+      "text": "一月六日，天還沒亮，我爬上塔頂。那天早上，八個鈴都沒有響。一聲也沒有。",
+      "en": "On January 6, before dawn, I went up to the top of the tower. That morning, all eight bells were silent. There was not one sound.",
+      "listen": "silent",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "他說得很小聲，可是每一個字都很清楚。十六年了，這是他第一次把這句話說給別人聽。葛妲看著他，過了一會兒，把梳子放進他手裡。",
+      "en": "He says it softly, but every word is clear. In sixteen years, he has never told this to anyone. Greta looks at him. Then she puts the comb in his hand.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "gentle",
+      "text": "那邊還有一半沒梳。你一邊梳一邊說，手上有事做，比較好開口。",
+      "en": "Half of this sheep still needs combing. Comb and talk. It is easier to talk when your hands are busy.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "席恩就一邊梳，一邊說。鈴架上的霜有多厚，銅有多冰。他跟自己說過很多次「大概是我不懂」。小灰從頭到尾沒有動，還靠過去了一點。",
+      "en": "So Sean combs and talks. He tells you about the frost on the bells and the cold metal. The sheep does not move. It even leans on him a little.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "塔上的鈴，葛妲的羊鈴，隔了四十公里，同一個早上全部不響。葛妲聽見了，老亨聽見了，你也看見了。",
+      "en": "The tower bells and the sheep bells are forty kilometers apart. All of them were silent on the same morning. Three people knew.",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "三個人都知道，三個人都以為自己說的不算數！",
+      "en": "Three people knew! And all three thought their words did not count!",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "傍晚，你們回到小屋。《各地鈴話》還攤在桌上，翻到最後那一頁。整頁空白，只有角落幾行小字。席恩在墨水瓶裡沾了沾筆，抬起頭來看你。",
+      "en": "In the evening, you go back to the little house. The big book is still open at the last page. It is almost empty. Sean picks up his pen and looks at you.",
+      "next": "ch01"
+    },
+    "ch01": {
+      "type": "choice",
+      "prompt": "「她留了這麼大一塊空白，」席恩說，「我想補一頁上去。補什麼好？」",
+      "options": [
+        {
+          "text": "「請葛妲來說，補一頁羊鈴的話。」",
+          "next": "e01a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "bells-sheep-page"
+            }
+          ]
+        },
+        {
+          "text": "「寫你剛才說的那一句，簽上你的名字。」",
+          "next": "e01b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "bells-cian-page"
+            }
+          ]
+        }
+      ]
+    },
+    "e01a": {
+      "type": "narration",
+      "text": "葛妲坐下來，說羊鈴哪有什麼話，不就是羊走一步響一下。可是她一開口，就說了整整兩個鐘頭。席恩寫到手痠，妮莎接著寫。",
+      "en": "Greta sits down. Sheep bells do not talk, she says. But then she talks for two hours. Sean writes until his hand hurts, and then Nisha writes.",
+      "next": "e02a"
+    },
+    "e02a": {
+      "type": "line",
+      "speaker": "shepherd",
+      "expr": "smile",
+      "text": "最後一條這樣寫：很久不響，先趕羊，再關門。那個老亨，只說關門，忘了羊還在外面。",
+      "en": "Write this last. \"No sound for a long time: bring in the sheep, then close the door.\" Heng forgot about the sheep.",
+      "next": "e03"
+    },
+    "e01b": {
+      "type": "narration",
+      "text": "席恩寫了一行，吹乾，看了看，又在底下補上自己的名字和那年的歲數。整頁還是空空的，可是那一行寫在正中間，誰翻到都看得見。",
+      "en": "Sean writes one line and blows on the ink. Under it he adds his name and his age that year. The line is in the middle of the page.",
+      "next": "e02b"
+    },
+    "e02b": {
+      "type": "line",
+      "speaker": "copyist",
+      "expr": "gentle",
+      "text": "一月六日，天亮以前。八個鈴，都沒有響。席恩，那年十四歲。……好了，寫下來了。",
+      "en": "\"January 6, before dawn. Eight bells, no sound. Sean, age fourteen.\" There. It is written down.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "葛妲回家以前，在門口停了一下，問席恩：「你那個老師，後來有沒有再來過雷痕崖？」席恩搖搖頭。她點點頭，把帽子壓低，走進風裡。",
+      "en": "Greta stops at the door. \"Did your teacher ever come back to this cliff?\" she asks. Sean shakes his head. She nods and walks out into the wind.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "nisha",
+      "text": "八個鈴都不響，可是推了又會響……路口那些人會相信嗎？他們一定會說，鈴是碰巧一起壞掉的。",
+      "en": "All eight were silent, but they rang when he pushed them. Will people believe it? They will say all eight broke on the same day.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "席恩把大書闔上。他本來要搬回最高的那一格，搬到一半又停住，最後放在最底下，伸手就拿得到。妮莎已經坐在梯子上，扳著手指頭在算東西了。",
+      "en": "Sean closes the big book. This time he puts it on the lowest shelf, where anyone can reach it. Nisha sits on the ladder. She is counting something on her fingers.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "branch",
+      "if": {
+        "flag": "bells-sheep-page"
+      },
+      "then": "z01",
+      "else": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "sheep-bell-page",
+      "title": "替《各地鈴話》補上羊鈴",
+      "entry": "三十六個地方，三十六種鈴話，伊蓮走了兩年才問完。寫成一本大書，卻被人拿去墊桌腳，她才定下規矩，全國只看一種籤。老亨抱著鈴走回家，羊鈴也不算數了。我們請葛妲坐下來說，她說了兩個鐘頭。最後一條是：很久不響，先趕羊，再關門。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "wind-chime"
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "eight-silent-page",
+      "title": "席恩寫下八個鈴都沒有響",
+      "entry": "一月六日那天早上，葛妲聽見了，老亨聽見了，席恩也看見了，三個人都以為自己說的不算數。席恩梳著羊，把放了十六年的那句話說出來：八個鈴都沒有響。他把它寫在《各地鈴話》最後一頁，寫在正中間，簽上名字，還寫了那年他十四歲。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "wind-chime"
+        }
+      ]
+    }
+  }
+}

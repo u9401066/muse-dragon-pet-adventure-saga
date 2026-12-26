@@ -8,7 +8,7 @@ export const lamps: readonly { grade: number; zone: string; acts: { id: string; 
   {"grade":5,"zone":"sealed-library","acts":[{"id":"ch-g5-missing-word","endings":["held-lamp","waste-basket"]},{"id":"m5-give-back-my-words","endings":["slips-go-home","book-of-doubts"]},{"id":"m5-thirty-seventh","endings":["third-paper","her-own-reply"]},{"id":"m5-not-one-wrong","endings":["open-page","ladder-first"]},{"id":"m5-airing-day","endings":["two-doors-open","key-outside"]}]},
   {"grade":5,"zone":"silent-granary","acts":[{"id":"ch-g5-silent-granary","endings":["five-cuts","cold-soup"]},{"id":"m5-snowbound","endings":["knots","ladle"]},{"id":"m5-average-sixteen","endings":["forty-lines","two-lines"]},{"id":"m5-looks-full","endings":["said-it-himself","stepped-inside"]},{"id":"m5-count-together","endings":["a-line-for-kober","open-letter"]}]},
   {"grade":3,"zone":"three-lamps-harbor","acts":[{"id":"ch-g3-harbor-bowl","endings":["lamp-at-door","dinner-at-pier"]},{"id":"m3-ship-that-waits","endings":["seasick-note","one-word-reply"]},{"id":"m3-blank-column","endings":["tags-on-quay","tags-in-box"]},{"id":"m3-fourth-post","endings":["lamps-raised","lamps-lowered"]},{"id":"m3-sixteen-years-late","endings":["saved-bed","borrowed-lamp"]}]},
-  {"grade":5,"zone":"thunder-cliff","acts":[{"id":"ch-g5-cliff-line","endings":["empty-box","eleventh-slip"]},{"id":"m5-eight-bells","endings":["wind-at-the-door","half-wrapped-bell"]},{"id":"m5-unlit-hill","endings":["two-cheeses","the-back-of-the-letter"]},{"id":"m5-back-of-the-slip","endings":["side-by-side","turned-over"]},{"id":"m5-our-own-lamp","endings":["empty-pens","one-more-lamb"]}]},
+  {"grade":5,"zone":"thunder-cliff","acts":[{"id":"ch-g5-cliff-line","endings":["empty-box","eleventh-slip"]},{"id":"m5-bells-go-home","endings":["sheep-bell-page","eight-silent-page"]},{"id":"m5-eight-bells","endings":["wind-at-the-door","half-wrapped-bell"]},{"id":"m5-unlit-hill","endings":["two-cheeses","the-back-of-the-letter"]},{"id":"m5-back-of-the-slip","endings":["side-by-side","turned-over"]},{"id":"m5-our-own-lamp","endings":["empty-pens","one-more-lamb"]}]},
   {"grade":5,"zone":"turnback-reef","acts":[{"id":"ch-g5-low-tide","endings":["sat-all-night","read-it-to-me"]},{"id":"m5-how-long-dark","endings":["signed-his-name","count-it-yourself"]}]},
 ];
 export const chapters: readonly { id: string; title: string }[] = [
@@ -43,6 +43,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"m5-airing-day","zone":"sealed-library","title":"搶救書庫的舊書"},
   {"id":"m5-average-sixteen","zone":"silent-granary","title":"平均十六袋"},
   {"id":"m5-back-of-the-slip","zone":"thunder-cliff","title":"天氣籤的背面"},
+  {"id":"m5-bells-go-home","zone":"thunder-cliff","title":"守鈴老人抱鈴回家"},
   {"id":"m5-count-together","zone":"silent-granary","title":"最冷的一夜"},
   {"id":"m5-eight-bells","zone":"thunder-cliff","title":"八個借來的鈴"},
   {"id":"m5-give-back-my-words","zone":"sealed-library","title":"幫舊紙找主人"},
