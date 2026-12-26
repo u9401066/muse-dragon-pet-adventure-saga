@@ -582,6 +582,7 @@
     "d07": {
       "type": "line",
       "speaker": "elaine",
+      "expr": "weary",
       "text": "你看，你告訴我。我晚上要睡覺。",
       "en": "You will look, and you will tell me. I am going to sleep at night.",
       "listen": "sleep",

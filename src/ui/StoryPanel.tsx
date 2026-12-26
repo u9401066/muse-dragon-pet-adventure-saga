@@ -10,7 +10,7 @@ import type { StoryNode } from '../content/schema.ts';
 import { faceOf, taleArt } from './art.ts';
 import { content, itemById, nameOf, type Script } from './content.ts';
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
-import { Retelling } from './Retelling.tsx';
+import { Mark, Retelling } from './Retelling.tsx';
 import { Novel } from './Novel.tsx';
 import { ahead, type Flow, flows, land, stretchOf, type Told, turnOf } from '../engine/retell.ts';
 import { Choices, useShuffled } from './Quiz.tsx';
@@ -146,6 +146,9 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node: 
   const [claim, setClaim] = useState<number | null>(null), [solved, setSolved] = useState<number[]>([]), [fine, setFine] = useState<number[]>([]);
   const [says, setSays] = useState<{ text: string; hit: boolean } | null>(null), misses = useRef(0), records = useRef<HTMLHeadingElement>(null), top = useRef<HTMLDivElement>(null);
   const all = node.claims.filter((c) => c.evidence).length, left = all - solved.length, name = nameOf(node.speaker, cast), stance = STANCE[node.speaker];
+  const code = faceOf(node.speaker, cast);
+  const thinking = (code === 'maree' || code === 'rhodes') && !node.unmoved && solved.length > 0;
+  const expression = thinking ? (left === 0 ? 'exposed' : 'weary') : 'neutral';
   const pick = (i: number) => { setSays(null); setClaim(i === claim ? null : i); if (i !== claim) requestAnimationFrame(() => records.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
   const show = (id: string) => {
     if (claim === null) { setSays({ hit: false, text: `先從上面點一句${name}說的話，再拿這張紀錄來比。` }); return; }
@@ -159,11 +162,11 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node: 
   };
   return (
     <section className="sheet testify">
-      <div className="witness">{!stance && <Face code={faceOf(node.speaker, cast)} name={name} />}<p className="count">{name}說的話　{node.unmoved ? (left > 0 ? `能問他的有 ${all} 句，問了 ${solved.length} 句` : '你想問的都問完了') : left > 0 ? `說錯 ${all} 句，找到 ${solved.length} 句` : '說錯的都找到了'}</p></div>
+      <div className="witness">{!stance && <Face code={code} name={name} expr={expression} />}<p className="count">{name}說的話　{node.unmoved ? (left > 0 ? `能問他的有 ${all} 句，問了 ${solved.length} 句` : '你想問的都問完了') : left > 0 ? `說錯 ${all} 句，找到 ${solved.length} 句` : '說錯的都找到了'}</p></div>
       <div className="scroll"><div ref={top} />
         {!node.unmoved && <TowerReply speaker={node.speaker} solved={solved.length} total={all} />}
         {stance && <img className="stance" src={left === 0 && !node.unmoved ? stance.yield : stance.stand} alt="" />}
-        <h2 className="ask">{node.prompt}</h2>
+        <Mark of={node} /><h2 className="ask">{node.prompt}</h2>
         <h3><i>1</i>{node.unmoved ? '點一句你想問他的話' : '點一句你覺得說錯的話'}</h3>
         <div className="choices claims">{node.claims.map((c, i) => { const ok = solved.includes(i), no = fine.includes(i); return (
           <button key={i} type="button" className={`choice${ok ? ' right' : no ? ' struck' : i === claim ? ' on' : ''}`} aria-pressed={i === claim} disabled={left === 0 || ok || no} onClick={() => pick(i)}>「{c.text}」{ok && <b>{node.unmoved ? '問過了' : '說錯了，已經找到'}</b>}{no && <b>沒有說錯</b>}</button>); })}</div>
@@ -322,7 +325,7 @@ export function StoryPanel({ story, hear, at, until, holds, told, onAt, onAnswer
     case 'choice': {
       // 「三個辦法都試試」這類會回來的選擇：試過的打勾；全部試過就都能再選，不會卡住
       const tried = node.options.map((o) => (o.effects ?? []).some((e) => e.kind === 'flag' && holds(e.flag))), all = tried.every(Boolean);
-      const ask = <><h2 className="ask">{node.prompt}</h2>
+      const ask = <><Mark of={node} prev={lines.length ? story.nodes[lines.at(-1)!] : undefined} /><h2 className="ask">{node.prompt}</h2>
         <div className="choices">{(node.table ? node.options.map((_, i) => i) : steady(`${story.id}/${id}`, node.options.length)).map((i) => ({ o: node.options[i]!, i })).map(({ o, i }) => (
           <button key={o.text} type="button" className="choice" disabled={tried[i] && !all && !node.table} onClick={() => { for (const e of o.effects ?? []) { if (e.kind === 'flag') onFlag(e.flag); if (e.kind === 'grade') onGrade(e.grade); } go(o.next, i); }}>{o.text}{tried[i] && (!all || node.table) && <b>看過了</b>}</button>
         ))}</div></>;

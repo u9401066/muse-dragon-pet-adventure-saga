@@ -21,7 +21,7 @@ import { bankOf, nearGrades, needPacks } from './packs.ts';
 import type { World } from './world/index.ts';
 
 export const perksIn = (save: SaveData) => perksOf(save.equipment, (id) => forged(itemById(id), save.progress.tempered), save.progress.lifted, content.sets, save.sylvie);
-export const teamFor = (save: SaveData, id: string): Team => ({ perks: perksIn(save), arts: [...skillsOf(save, 'sylvie'), ...skillsOf(save, 'dragon')].map((s) => s.id), equipment: save.equipment, stage: save.dragon.stage, hunger: save.dragon.needs.hunger, sylvieLevel: save.sylvie.level, solo: absent('sylvie', save.progress), level: levelOf(save.dragon.xp), mastery: forceOf(save, breathOf(foeById(id).kind)), force: Object.fromEntries(BREATHS.map((b) => [b, forceOf(save, b)])), attuned: attuned(save) });
+export const teamFor = (save: SaveData, id: string): Team => ({ perks: perksIn(save), arts: [...skillsOf(save, 'sylvie'), ...skillsOf(save, 'dragon')].map((s) => s.id), equipment: save.equipment, stage: save.dragon.stage, sylvieLevel: save.sylvie.level, solo: absent('sylvie', save.progress), level: levelOf(save.dragon.xp), mastery: forceOf(save, breathOf(foeById(id).kind)), force: Object.fromEntries(BREATHS.map((b) => [b, forceOf(save, b)])), attuned: attuned(save) });
 
 type Trip = {
   world: World | null; stage: RefObject<HTMLDivElement | null>; book: RefObject<Book | null>; zone: Zone;

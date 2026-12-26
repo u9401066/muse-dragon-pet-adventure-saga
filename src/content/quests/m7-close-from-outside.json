@@ -23,7 +23,7 @@
     "bran": "布蘭",
     "rose": "蘿絲",
     "nora": "諾拉",
-    "lulu": "露露",
+    "lulu-grown": "露露",
     "elaine": "伊蓮",
     "otto": "奧托",
     "boy": "小布",
@@ -771,7 +771,7 @@
     },
     "e38": {
       "type": "line",
-      "speaker": "lulu",
+      "speaker": "lulu-grown",
       "text": "那個姊姊啊！",
       "en": "That big sister!",
       "next": "e39"
@@ -1039,7 +1039,7 @@
     },
     "c26": {
       "type": "line",
-      "speaker": "lulu",
+      "speaker": "lulu-grown",
       "text": "天都亮了耶！",
       "en": "But it is morning!",
       "next": "c27"

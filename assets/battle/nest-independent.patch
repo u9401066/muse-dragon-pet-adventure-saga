@@ -1,0 +1,254 @@
+diff --git a/src/engine/growth.ts b/src/engine/growth.ts
+index a4e357c7..4b6c2a62 100644
+--- a/src/engine/growth.ts
++++ b/src/engine/growth.ts
+@@ -27,9 +27,9 @@ export const airsAt = (e: Essence, level: number): Breath[] => (Object.keys(e) a
+
+ export interface Need { label: string; have: number; want: number; ok: boolean }
+-export const RULES: Partial<Record<DragonStage, { level: number; /** 要吃下幾顆不同的心石 */ hearts: number; /** 那幾種氣息都要練到第幾級 */ air: number; lights: number; bond: number }>> = {
+-  juvenile: { level: STAGE_LEVEL.juvenile, hearts: 1, air: 1, lights: 0, bond: 0 },
+-  young: { level: STAGE_LEVEL.young, hearts: 2, air: 2, lights: 1, bond: 0 },
+-  adult: { level: STAGE_LEVEL.adult, hearts: 3, air: 3, lights: 3, bond: 0 },
+-  ancient: { level: STAGE_LEVEL.ancient, hearts: 5, air: 4, lights: 5, bond: 100 },
++export const RULES: Partial<Record<DragonStage, { level: number; /** 要吃下幾顆不同的心石 */ hearts: number; /** 那幾種氣息都要練到第幾級 */ air: number; lights: number }>> = {
++  juvenile: { level: STAGE_LEVEL.juvenile, hearts: 1, air: 1, lights: 0 },
++  young: { level: STAGE_LEVEL.young, hearts: 2, air: 2, lights: 1 },
++  adult: { level: STAGE_LEVEL.adult, hearts: 3, air: 3, lights: 3 },
++  ancient: { level: STAGE_LEVEL.ancient, hearts: 5, air: 4, lights: 5 },
+ };
+
+@@ -56,5 +56,4 @@ export function nextStage(save: SaveData): { stage: DragonStage; needs: Need[];
+     { label: rule.hearts > 1 ? '那幾種氣息的心石' : '那種氣息的心石', have: deep.filter((b) => save.dragon.hearts[b]).length, want: rule.hearts, ok: false }];
+   if (rule.lights) needs.push({ label: '點亮的燈塔', have: lightsOf(save), want: rule.lights, ok: false });
+-  if (rule.bond) needs.push({ label: '親密', have: Math.floor(save.dragon.needs.bond), want: rule.bond, ok: false });
+   for (const n of needs) n.ok = n.have >= n.want;
+   return { stage, needs, ready: needs.every((n) => n.ok) };
+diff --git a/src/engine/stats.ts b/src/engine/stats.ts
+index 50757ebe..4bb7b4b3 100644
+--- a/src/engine/stats.ts
++++ b/src/engine/stats.ts
+@@ -36,5 +36,5 @@ export function statsOf(save: SaveData, perks: Pick<Perks, 'slash' | 'breath'>):
+     return { base, now: base + gearPoints(base, perks.slash).points };
+   };
+-  const born = attuned(save), breaths = BREATHS.map((id) => { const own = born.includes(id), power = tuned(breathDamage({ stage: dragon.stage, level: levelOf(dragon.xp), mastery: forceOf(save, id), hunger: dragon.needs.hunger }) * (own ? ATTUNED : 1), perks.breath); return { id, name: BREATH[id].name, level: vigor(save, id), own, power }; });
++  const born = attuned(save), breaths = BREATHS.map((id) => { const own = born.includes(id), power = tuned(breathDamage({ stage: dragon.stage, level: levelOf(dragon.xp), mastery: forceOf(save, id) }) * (own ? ATTUNED : 1), perks.breath); return { id, name: BREATH[id].name, level: vigor(save, id), own, power }; });
+   const best = breaths.reduce((a, b) => (b.power.now > a.power.now ? b : a)), plain = slashDamage({ difficulty: 2, sylvieLevel: sylvie.level, streak: 0 });
+   return {
+diff --git a/src/save/actions.ts b/src/save/actions.ts
+index 829b1e56..803b6892 100644
+--- a/src/save/actions.ts
++++ b/src/save/actions.ts
+@@ -120,5 +120,5 @@ export interface Result { save: SaveData; gains: Gains; refused: Refusal | null
+
+ export const BERRY = 'star-berry';
+-export const CARE = { feedXp: 5, trainXp: 10, xpPerDay: 30, bondPerDay: 5, fullAt: 95, tiredAt: 15, sleepPerHour: 20, wakeAt: 80, foundXp: 15 } as const;
++export const CARE = { bondPerDay: 5, fullAt: 95, tiredAt: 15, sleepPerHour: 20, wakeAt: 80 } as const;
+ export const REWARD = { answer: { 1: 5, 2: 10, 3: 20 }, winPerLevel: 10, winBerries: 2, practiceBerries: 1, layerXp: 10, restedBerries: 1, answerCoins: 1, winCoinsPerLevel: 5, practiceCoins: 5, surveyCoins: 5, haggleXp: 10, surveyXp: 10, surveyBerries: 1, endingXp: 150, endingBerries: 5, questXp: 60, questBerries: 2, liftXp: 60, liftCoins: 20 } as const;
+
+@@ -175,12 +175,10 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+   };
+   const loot = (l: Loot): void => { gains.coins += l.coins; for (const id of l.items) { give(id, 1); gains.items.push(id); } };
+-  /** 照顧：經驗與親密共用每日上限 */
+-  const care = (kind: 'pet' | 'play' | 'train' | 'feed', xp: number, food?: Extract<Item, { kind: 'food' }>['effect']): void => {
++  /** 照顧只調整龍巢狀態，保留舊存檔的 daily.careXp 欄位，不折算為冒險經驗。 */
++  const care = (kind: 'pet' | 'play' | 'train' | 'feed', food?: Extract<Item, { kind: 'food' }>['effect']): void => {
+     const { bond } = dragon.needs, next = applyInteraction(dragon.needs, kind, food);
+     const up = Math.max(0, Math.min(next.bond - bond, CARE.bondPerDay - save.daily.careBond));
+     dragon.needs = { ...next, bond: bond + up };
+     save.daily.careBond += Math.ceil(up);
+-    gains.xp = Math.max(0, Math.min(xp, CARE.xpPerDay - save.daily.careXp));
+-    save.daily.careXp += gains.xp;
+     dragon.actionCount++;
+   };
+@@ -284,5 +282,5 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+       if (dragon.needs.hunger >= CARE.fullAt) return refuse('full');
+       give(id, -1);
+-      care('feed', CARE.feedXp, food.effect);
++      care('feed', food.effect);
+       break;
+     }
+@@ -373,9 +371,9 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+       break;
+     }
+-    case 'pet': care('pet', 0); break; // 睡著也可以輕輕摸
++    case 'pet': care('pet'); break; // 睡著也可以輕輕摸
+     case 'play': case 'train':
+       if (dragon.sleeping) return refuse('sleeping');
+       if (dragon.needs.energy < CARE.tiredAt) return refuse('tired');
+-      care(action.type, action.type === 'train' ? CARE.trainXp : 0);
++      care(action.type);
+       break;
+     case 'sleep':
+@@ -387,5 +385,4 @@ export function apply(before: SaveData, action: GameAction, now: Date, content:
+       if (action.room !== dragon.location || dragon.foundSince === dragon.locationSince) return refuse('not-here');
+       dragon.foundSince = dragon.locationSince;
+-      gains.xp = CARE.foundXp * (save.daily.found === 0 ? 2 : 1);
+       save.daily.found++;
+       dragon.needs.bond = Math.min(100, dragon.needs.bond + 1);
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index 191eedb7..41041ce7 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -462,8 +462,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
+         tools={{ hint: battle.left('hint'), heal: battle.left('heal') }}
+         onUse={(use) => { const used = battle.spend(use); if (used && use === 'heal') sound.play('feed'); return used; }} />}
+-      {o?.kind === 'camp' && save && <Campfire solo={away} missed={o.missed} times={save.progress.losses[against(o.fight)]?.times ?? 0} hunger={save.dragon.needs.hunger} time={save.settings.time}
++      {o?.kind === 'camp' && save && <Campfire solo={away} missed={o.missed} times={save.progress.losses[against(o.fight)]?.times ?? 0} time={save.settings.time}
+         ally={foes.find((f) => f.id !== o.fight.foe && save.progress.restored.includes(f.id))?.friend}
+         onAnswer={(q, choice) => cheer(act({ type: 'answer', id: q.id, choice }).gains)} onEmber={() => act({ type: 'ember' })}
+-        onAlly={battle.call} onSlower={() => act({ type: 'time', mode: save.settings.time === 'standard' ? 'relaxed' : 'off' })} onFeed={() => turn('nest')}
++        onAlly={battle.call} onSlower={() => act({ type: 'time', mode: save.settings.time === 'standard' ? 'relaxed' : 'off' })}
+         town={rite(o.fight) ? null : zone.name} spent={battle.spent}
+         onLeave={(again) => battle.depart(o.fight, again)} />}
+diff --git a/src/ui/Campfire.tsx b/src/ui/Campfire.tsx
+index 28e9b9b6..1b905e7f 100644
+--- a/src/ui/Campfire.tsx
++++ b/src/ui/Campfire.tsx
+@@ -28,8 +28,8 @@ function Look({ q, onAnswer, onDone }: { q: Question; onAnswer: (choice: number)
+ }
+
+-export function Campfire({ solo = false, missed, times, hunger, ally, time, town, spent, onAnswer, onEmber, onAlly, onSlower, onFeed, onLeave }: {
+-  /** 希爾薇不在身邊 */ solo?: boolean; missed: Question[]; /** 對這個對手連輸幾次 */ times: number; hunger: number; /** 請得動的夥伴 */ ally: string | undefined; time: TimeMode;
++export function Campfire({ solo = false, missed, times, ally, time, town, spent, onAnswer, onEmber, onAlly, onSlower, onLeave }: {
++  /** 希爾薇不在身邊 */ solo?: boolean; missed: Question[]; /** 對這個對手連輸幾次 */ times: number; /** 請得動的夥伴 */ ally: string | undefined; time: TimeMode;
+   /** 可以回去歇息的城鎮；解咒與試煉在原處進行，不必回鎮上 */ town: string | null; /** 這一場用過湯或木籤 */ spent: boolean;
+-  onAnswer: (q: Question, choice: number) => void; onEmber: () => void; onAlly: (name: string) => void; onSlower: () => void; onFeed: () => void; onLeave: (again: boolean) => void;
++  onAnswer: (q: Question, choice: number) => void; onEmber: () => void; onAlly: (name: string) => void; onSlower: () => void; onLeave: (again: boolean) => void;
+ }) {
+   // 答錯不只一次的優先，其次是最後答錯的
+@@ -49,5 +49,4 @@ export function Campfire({ solo = false, missed, times, hunger, ally, time, town
+           {spent && <p className="soft">剛才用掉的湯和木籤都還在行囊裡。</p>}
+           {times >= 3 && <div className="grow"><h3>換個方法</h3><p className="soft">{solo ? '換個做法試試看。' : '「我們換個做法試試看，」希爾薇說，「你來選。」'}</p>
+-            {hunger < 80 && <button type="button" className="quiet" onClick={onFeed}>先餵飽幼龍，龍息會更強</button>}
+             {ally && <button type="button" className="quiet" disabled={!!help} onClick={() => { onAlly(ally); setHelp(ally); }}>{help ? `${help}答應了，會替你擋下第一擊` : `請${ally}來幫忙`}</button>}
+             {time !== 'off' && <button type="button" className="quiet" onClick={onSlower}>{time === 'standard' ? '把沙漏換成大的（時間變長）' : '把沙漏收起來（不限時）'}</button>}
+diff --git a/src/ui/Guide.tsx b/src/ui/Guide.tsx
+index cc18ab4d..c0c6714b 100644
+--- a/src/ui/Guide.tsx
++++ b/src/ui/Guide.tsx
+@@ -37,8 +37,7 @@ export function Companions({ save }: { save: SaveData }) {
+     </ul>
+     <p className="soft">連續答對，每題再加 5%，最多加到 50%。答得快也會加。劍技列出第一擊，零頭留到下一擊結算。</p>
+-    {!alone && card('dragon', dragon.name || '幼龍', <><p>{STAGE_NAME[dragon.stage]}　{s.dragon.level} 級</p><Gauge label="經驗" have={s.dragon.have} want={s.dragon.want} /><p className="soft">答題、照顧與故事都會讓牠長大。每升一級，龍息就強一點。</p></>)}
++    {!alone && card('dragon', dragon.name || '幼龍', <><p>{STAGE_NAME[dragon.stage]}　{s.dragon.level} 級</p><Gauge label="經驗" have={s.dragon.have} want={s.dragon.want} /><p className="soft">在冒險中答對題目、完成任務，牠就會得到經驗。</p></>)}
+     {!alone && <>
+       <div className="gauges">{([['飽食', 'hunger'], ['精神', 'energy'], ['心情', 'mood'], ['親密', 'bond']] as const).map(([name, k]) => <Gauge key={k} label={name} have={Math.round(dragon.needs[k])} want={100} />)}</div>
+-      {dragon.needs.hunger < 50 && <p className="note">牠餓了，龍息只剩一部分力氣。先餵牠吃點東西吧。</p>}
+       <ul className="powers">{s.breaths.map((b) => <Row key={b.id} name={`龍息・${b.name}（${b.level} 級${b.own ? '，本命' : ''}）`} stat={b.power} />)}<Row name="合擊・普通題配最強龍息（估計）" stat={s.combo} /></ul>
+       <p className="soft">打贏哪一種失名者，就練到哪一種氣息。答對牠們的題，龍息也會更有力。</p>
+@@ -64,5 +63,5 @@ const PAGES: readonly [string, readonly string[]][] = [
+   ['技能樹', ['點左下角的旅伴，再點「技能樹」，就能花技能點學新本事。', '希爾薇每升一級得 1 點，有劍、盾、路三條。幼龍每升 4 級得 1 點，可以學五種法術。', '要從最下面那一格開始學，一格一格往上長。', '隨時可以按「重新點過」，點數會全部還給你，不用怕選錯。']],
+   ['龍息與法術', ['每種失名者都少了一種氣息。龍天生就能吐出牠缺的那一種，打得最重。', '五種氣息各有本事：火會繼續燒，木會治療，冰讓對手沒力氣，風會還你星星，土會立起盾牌。', '在技能樹學會法術，就能自己選要吐哪一種。想治療就選木，想擋下大招就選土。', '打贏哪一種失名者，就練到哪一種氣息。氣息練得夠深，再配上那種心石，牠就能長大。', '長大的樣子決定本命氣息：多打三成，合擊時一起發動。兩種氣息的龍，合擊就有兩種本事。']],
+-  ['照顧幼龍', ['點左下角的旅伴，再點「龍巢」，可以餵牠、陪牠玩、讓牠睡覺。', '牠吃飽了，龍息才有力氣。', '旁邊的「進化圖鑑」，看得到牠能長成哪些樣子、還缺什麼。']],
++  ['照顧幼龍', ['點左下角的旅伴，再點「龍巢」，可以餵牠、陪牠玩、讓牠睡覺。', '想陪牠就回龍巢看看。就算隔了好幾天才回來，龍息也一樣有力。', '旁邊的「進化圖鑑」，看得到牠能長成哪些樣子、還缺什麼。']],
+   ['裝備與詛咒', ['在行囊裡穿上裝備。商店、寶箱和故事裡都找得到。', '每個城鎮的路邊都有路砧。帶著材料和金幣去，就能把裝備打磨得更好。', '想起名字的對手會留下材料。每天第一次找牠練習，也會再給一份。', '有些東西被詛咒了，穿上就脫不下來。贏過一場只有難題的戰鬥，才能解開。']],
+   ['看故事', ['按「繼續」，下一句會接在同一頁下面。往上捲，前面說過的話都還在。', '想一次看完再慢慢讀，按「整段展開」。想換回來，按「一句一句」。', '回答問題以前忘了前面說什麼，按「往回看」就能翻回去找。', '想從頭再讀一次，打開手札的「任務」，按「從頭重讀」。']],
+diff --git a/src/ui/Lineage.tsx b/src/ui/Lineage.tsx
+index 3d2df885..b763fb1a 100644
+--- a/src/ui/Lineage.tsx
++++ b/src/ui/Lineage.tsx
+@@ -45,5 +45,5 @@ export function Lineage({ save, onLook, onReshape }: { save: SaveData; onLook?:
+     <ol className="stages">{STAGES.map((s, i) => { const r = RULES[s]; return <li key={s} className={i <= now ? 'got' : ''} aria-current={i === now ? 'step' : undefined}>
+       <img src={forms[`stage-${s}`]} alt="" /><div><b>{STAGE_NAME[s]}{i === now && <em>現在</em>}</b>
+-        <span>{r ? [`${r.level} 級`, r.hearts > 1 ? `${r.hearts} 種氣息練到 ${r.air} 級` : `1 種氣息練到 ${r.air} 級`, r.hearts > 1 ? `那 ${r.hearts} 種心石各 1 顆` : '那種心石 1 顆', r.lights ? `點亮 ${r.lights} 座燈塔` : '', r.bond ? `親密 ${r.bond}` : ''].filter(Boolean).join('・') : s === 'egg' ? '等著有人聽見牠' : '破殼而出'}</span></div></li>; })}</ol>
++        <span>{r ? [`${r.level} 級`, r.hearts > 1 ? `${r.hearts} 種氣息練到 ${r.air} 級` : `1 種氣息練到 ${r.air} 級`, r.hearts > 1 ? `那 ${r.hearts} 種心石各 1 顆` : '那種心石 1 顆', r.lights ? `點亮 ${r.lights} 座燈塔` : ''].filter(Boolean).join('・') : s === 'egg' ? '等著有人聽見牠' : '破殼而出'}</span></div></li>; })}</ol>
+     <p className="soft">牠現在 {levelOf(dragon.xp)} 級。{have.length ? `已經記住${have.map((b) => BREATH[b].name).join('、')}。` : '還沒有記住任何一種氣息。'}</p>
+     <h3>五種氣息</h3>
+diff --git a/src/ui/Nest.tsx b/src/ui/Nest.tsx
+index b660039b..ddc9b79a 100644
+--- a/src/ui/Nest.tsx
++++ b/src/ui/Nest.tsx
+@@ -56,5 +56,4 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
+         <DragonXP size="companion" xp={dragon.xp} before={before} />
+         <Bar label="飽食" value={dragon.needs.hunger} warn /><Bar label="精神" value={dragon.needs.energy} warn /><Bar label="心情" value={dragon.needs.mood} warn /><Bar label="親密" value={dragon.needs.bond} />
+-        {dragon.needs.hunger < 50 && <p className="note">牠餓著肚子，龍息會變弱。</p>}
+         <div className="row">
+           {foods.map(({ i, count, food }) => <button key={i.id} type="button" className="quiet feed" disabled={count < 1 || food.disabled} onClick={() => care('feed', '牠小口小口地吃，還抬頭看了你一眼。', i.id)}><ItemIcon item={i} alt="" />餵{i.name}<small>剩 {count}　{food.text}</small></button>)}
+diff --git a/src/ui/useBattle.ts b/src/ui/useBattle.ts
+index 06f09b83..2eb7a614 100644
+--- a/src/ui/useBattle.ts
++++ b/src/ui/useBattle.ts
+@@ -22,5 +22,5 @@ import type { World } from './world/index.ts';
+
+ export const perksIn = (save: SaveData) => perksOf(save.equipment, (id) => forged(itemById(id), save.progress.tempered), save.progress.lifted, content.sets, save.sylvie);
+-export const teamFor = (save: SaveData, id: string): Team => ({ perks: perksIn(save), arts: [...skillsOf(save, 'sylvie'), ...skillsOf(save, 'dragon')].map((s) => s.id), equipment: save.equipment, stage: save.dragon.stage, hunger: save.dragon.needs.hunger, sylvieLevel: save.sylvie.level, solo: absent('sylvie', save.progress), level: levelOf(save.dragon.xp), mastery: forceOf(save, breathOf(foeById(id).kind)), force: Object.fromEntries(BREATHS.map((b) => [b, forceOf(save, b)])), attuned: attuned(save) });
++export const teamFor = (save: SaveData, id: string): Team => ({ perks: perksIn(save), arts: [...skillsOf(save, 'sylvie'), ...skillsOf(save, 'dragon')].map((s) => s.id), equipment: save.equipment, stage: save.dragon.stage, sylvieLevel: save.sylvie.level, solo: absent('sylvie', save.progress), level: levelOf(save.dragon.xp), mastery: forceOf(save, breathOf(foeById(id).kind)), force: Object.fromEntries(BREATHS.map((b) => [b, forceOf(save, b)])), attuned: attuned(save) });
+
+ type Trip = {
+diff --git a/tests/hearts.smoke.ts b/tests/hearts.smoke.ts
+index f72c0217..b9dd4e54 100644
+--- a/tests/hearts.smoke.ts
++++ b/tests/hearts.smoke.ts
+@@ -30,7 +30,7 @@ describe('smoke：心石', () => {
+     expect(run(last.save, day(1), ...down('fire')).dragon.hearts.fire).toBe(2);
+   });
+-  test('一路長到古龍：每次都用掉心石，樣子跟著心石走', () => {
++  test('親密為零也能長到古龍，每次都用掉心石，樣子跟著心石走', () => {
+     let s = awake(...BREATHS);
+-    s.dragon.xp = xpAt(80); s.progress.lampBase = { grade: 3, count: 5 }; s.dragon.needs.bond = 100;
++    s.dragon.xp = xpAt(80); s.progress.lampBase = { grade: 3, count: 5 }; s.dragon.needs.bond = 0;
+     s.dragon.hearts = { fire: 3, wood: 2, ice: 3, wind: 2, earth: 1 };
+     const seen: string[] = [];
+diff --git a/tests/save.smoke.ts b/tests/save.smoke.ts
+index 720603c7..4920b1de 100644
+--- a/tests/save.smoke.ts
++++ b/tests/save.smoke.ts
+@@ -87,5 +87,5 @@ describe('smoke：存檔', () => {
+     for (const bad of [null, {}, 'x', { version: 2 }, { version: 3 }, { version: 4 }, { ...defaultSave(), dragon: null }]) expect(() => parseSave(bad)).toThrow();
+   });
+-  test('答題 → 勝利 → 餵龍 → 升級', () => {
++  test('答題與勝利能升級，餵龍只改龍巢與庫存', () => {
+     const s = defaultSave('測試', 3, T0);
+     const a = apply(s, { type: 'answer', id: 'q1', choice: 1 }, T0, content);
+@@ -95,5 +95,5 @@ describe('smoke：存檔', () => {
+     expect([berries(w.save), w.save.sylvie.battleXp]).toEqual([5, 30]);
+     const f = apply(w.save, { type: 'feed' }, T0, content);
+-    expect([f.save.dragon.needs.hunger, berries(f.save), f.save.dragon.xp]).toEqual([100, 4, 45]);
++    expect([f.save.dragon.needs.hunger, berries(f.save), f.save.dragon.xp]).toEqual([100, 4, 40]);
+     expect(parseSave(JSON.parse(JSON.stringify(f.save)))).toEqual(f.save);
+     expect(s).toEqual(defaultSave('測試', 3, T0));
+@@ -132,10 +132,17 @@ describe('edge：結算', () => {
+     expect(apply(s, { type: 'win', foe: '沒有' }, T0, content)).toMatchObject({ refused: 'unknown', save: s });
+   });
+-  test('沒有星莓、吃飽了、條件不足都會拒絕；照顧經驗每日封頂', () => {
++  test('沒有星莓、吃飽了、條件不足都會拒絕；照顧不給冒險經驗，親密增量每日封頂', () => {
+     expect(apply({ ...s, inventory: [] }, { type: 'feed' }, T0, content).refused).toBe('no-berry');
+     expect(apply(run(s, T0, { type: 'feed' }), { type: 'feed' }, T0, content).refused).toBe('full');
+     expect(apply(s, { type: 'evolve', hearts: ['fire'] }, T0, content).refused).toBe('not-ready');
+     let d = { ...s, daily: { ...s.daily, date: taipeiDate(T0), careXp: 28 } };
+-    expect(apply(d, { type: 'feed' }, T0, content).gains.xp).toBe(2);
++    for (const type of ['feed', 'train', 'play', 'pet'] as const) {
++      const care = apply(d, { type }, T0, content);
++      expect(care.refused).toBeNull();
++      expect(care.gains).toMatchObject({ xp: 0, level: null });
++      expect(care.save.dragon.xp).toBe(d.dragon.xp);
++      expect(care.save.daily.careXp).toBe(28);
++      expect(care.save.dragon.needs).not.toEqual(d.dragon.needs);
++    }
+     for (let i = 0; i < 20; i++) d = run(d, T0, { type: 'pet' });
+     expect([d.dragon.needs.bond, d.dragon.needs.mood]).toEqual([15, 100]);
+@@ -156,11 +163,14 @@ describe('edge：結算', () => {
+     expect(run(nap, later(720), { type: 'tick' }).dragon.needs.energy).toBe(5);
+   });
+-  test('找龍每次停留只領一次、當日首次加倍；工作只進希爾薇且每日封頂', () => {
++  test('找龍每次停留只加一次親密；工作只進希爾薇且每日封頂', () => {
+     const away = run(s, T0, { type: 'roam', room: 'mo-fa-ta', line: '在書架後面探頭' });
+     expect(apply(away, { type: 'found', room: 'ai-kou' }, T0, content).refused).toBe('not-here');
+     const one = apply(away, { type: 'found', room: 'mo-fa-ta' }, T0, content);
+-    expect([one.gains.xp, apply(one.save, { type: 'found', room: 'mo-fa-ta' }, T0, content).refused]).toEqual([30, 'not-here']);
++    expect([one.gains.xp, apply(one.save, { type: 'found', room: 'mo-fa-ta' }, T0, content).refused]).toEqual([0, 'not-here']);
+     const moved = run(one.save, later(0.1), { type: 'roam', room: 'ai-kou', line: '豎起耳朵' });
+-    expect(apply(moved, { type: 'found', room: 'ai-kou' }, later(0.1), content).gains.xp).toBe(15);
++    const again = apply(moved, { type: 'found', room: 'ai-kou' }, later(0.1), content);
++    expect(again.gains.xp).toBe(0);
++    expect(again.save.dragon.xp).toBe(s.dragon.xp);
++    expect(again.save.dragon.needs.bond).toBe(s.dragon.needs.bond + 2);
+     const w = run(s, T0, { type: 'work', source: '議事廳', events: ['taskDone', 'taskDone', 'taskDone'] }, { type: 'work', source: '書房', events: ['taskDone'] });
+     expect([w.sylvie.knightXp, w.dragon.xp, w.workXpLog.length]).toEqual([60, 0, 1]);
+@@ -325,5 +335,5 @@ describe('edge：伺服器結算（Muse space）', () => {
+     book.act({ type: 'feed' }); await book.flush(); await book.flush();
+     const end = parseSave(row);
+-    expect([book.state, end.dragon.xp, berries(end), end.dragon.location === s.dragon.location]).toEqual(['saved', 35, 4, false]);
++    expect([book.state, end.dragon.xp, berries(end), end.dragon.location === s.dragon.location]).toEqual(['saved', 30, 4, false]);
+     expect(book.save).toEqual(end);
+     book.close();

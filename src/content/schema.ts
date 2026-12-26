@@ -91,6 +91,7 @@ export function publishedQuestions(file: QuestionFile): Question[] {
 // ── 電子小說劇本（SPEC §2.21）─────────────────────────────
 
 export const exprSchema = z.enum([
+  'weary', 'exposed', 'lit',
   'neutral', 'smile', 'gentle', 'surprised', 'sad', 'determined', 'sleepy', 'hungry', 'excited',
 ]);
 
@@ -121,6 +122,10 @@ export type ReadingQuestion = z.infer<typeof readingQuestionSchema>;
 /** 英文配音與聽寫字（docs/english-voice.md） */
 const voiced = { en: z.string().min(1).optional(), listen: z.string().min(1).optional() };
 
+/** 重演往事時分清楚兩邊（docs/story-format.md「重演」）：tried 是我們現在試排的，不算發生過；record 是有紀錄或親身經歷的人說的 */
+export const markSchema = z.enum(['tried', 'record']);
+const marked = { mark: markSchema.optional() };
+
 /** 想法的腳印（docs/first-principles.md）：看見什麼、先猜什麼、哪裡對不上、原來怎麼回事 */
 
 const storyNodeSchema = z.discriminatedUnion('type', [
@@ -128,7 +133,7 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     type: z.literal('narration'),
     scene: z.string().optional(),
     text: z.string().min(1),
-    ...voiced,
+    ...voiced, ...marked,
     next: z.string().min(1),
   }),
   z.object({
@@ -137,7 +142,7 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     expr: exprSchema.optional(),
     text: z.string().min(1),
     zhuyin: z.string().optional(),
-    ...voiced,
+    ...voiced, ...marked,
     next: z.string().min(1),
   }),
   /** 殘卷：推動劇情的閱讀測驗文本 */
@@ -163,6 +168,7 @@ const storyNodeSchema = z.discriminatedUnion('type', [
   z.object({
     type: z.literal('choice'),
     prompt: z.string().min(1),
+    ...marked,
     options: z
       .array(
         z.object({
@@ -180,6 +186,7 @@ const storyNodeSchema = z.discriminatedUnion('type', [
     type: z.literal('testify'),
     speaker: z.string().min(1),
     prompt: z.string().min(1),
+    ...marked,
     /** 問完了，對方還是不改主意。畫面不說「說錯了」，也不換成讓步的樣子 */
     unmoved: z.literal(true).optional(),
     /** evidence 只寫在站不住腳的那幾句；值為下面 evidence 的 id */
@@ -549,10 +556,10 @@ const roomSchema = z.object({
 export type Room = z.infer<typeof roomSchema>;
 
 /** 線索的樣子：boot 鞋印、hoof 蹄印、paw 有爪痕的獸足、pad 沒有爪痕的圓腳印；bell 只聽得到鐘聲 */
-const markSchema = z.enum(['boot', 'hoof', 'paw', 'pad', 'bell']);
+const printSchema = z.enum(['boot', 'hoof', 'paw', 'pad', 'bell']);
 const waySchema = z.array(pointSchema).min(2).max(10);
 /** 跟著線索找到目標：地圖上不標出位置，走近才看得見腳印。others 是別人留下的，走到底會說一句話 */
-const trailSchema = z.object({ mark: markSchema, way: waySchema, others: z.array(z.object({ mark: markSchema.exclude(['bell']), way: waySchema, note: z.string().min(1).max(40) })).max(3).optional() });
+const trailSchema = z.object({ mark: printSchema, way: waySchema, others: z.array(z.object({ mark: printSchema.exclude(['bell']), way: waySchema, note: z.string().min(1).max(40) })).max(3).optional() });
 export type Trail = z.infer<typeof trailSchema>;
 /** 一段劇情：碰到 object 時從節點 at 開始，走到 until 之前停下；object 可以在室內 */
 const beatSchema = z.object({ object: z.string().min(1), at: z.string().min(1), until: z.string().optional(), objective: z.string().min(1), /** 目標在戶外時才能用 */ trail: trailSchema.optional() });
@@ -644,8 +651,8 @@ export const questSchema = z
     /** 這一幕的旁白只出現字，不念出聲（人物說的話照常） */
     hush: z.literal(true).optional(),
     beats: z.array(beatSchema).min(1),
-    /** 這條支線才有的物件；room 省略時擺在戶外，when 以這條支線是否完成為準 */
-    adds: z.array(zoneObjectSchema.extend({ room: z.string().optional() })).optional(),
+    /** 這條支線才有的物件；room 省略時擺在戶外，when 以這條支線是否完成為準；flag 是孩子做過那件事才擺上去 */
+    adds: z.array(zoneObjectSchema.extend({ room: z.string().optional(), flag: z.string().min(1).optional() })).optional(),
     /** 完成之後，某個物件或人改說這些話 */
     /** 做完以後誰的話變了。寫 ending 就只在那個結局出現；沒寫的是共用版 */
     changes: z.array(z.object({ object: z.string().min(1), ending: z.string().min(1).optional(), talk: z.array(z.string().min(1)).min(1) })).min(1),

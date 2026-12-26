@@ -1969,12 +1969,12 @@ ch-g7-wind-from-east/a04.mp3	dragon	Is it that wind? The one Elaine told us abou
 ch-g7-wind-from-east/a05.mp3	narrator	It is August twenty-second. Since May, there has been a red circle around this day on the calendar.
 ch-g7-wind-from-east/a06.mp3	narrator	You hear steps in the hall. Mom is knocking on every door. Her voice is the same as on any other morning.
 ch-g7-wind-from-east/a07.mp3	mona	Get up, my big one. Put on your shoes first. Lulu, your shoes are under your bed.
-ch-g7-wind-from-east/a08.mp3	lulu	I am ready! I put on my shoes when I heard the first sound! I found the dragon's cape, too!
+ch-g7-wind-from-east/a08.mp3	lulu-grown	I am ready! I put on my shoes when I heard the first sound! I found the dragon's cape, too!
 ch-g7-wind-from-east/a09.mp3	narrator	You tie your shoes and wait for someone to scream. You remember a day in the market. Someone shouted “Fire!” and everybody pushed.
 ch-g7-wind-from-east/a10.mp3	narrator	You wait and wait. You hear doors, buckets, and someone's cough. Nobody screams.
 ch-g7-wind-from-east/a20.mp3	narrator	You drink your tea and wash the cup. The second thing on the paper is to read the family's names. Everyone answers, “Here.”
 ch-g7-wind-from-east/a21.mp3	mona	William. Lulu. My big one. Little dragon. Who else?
-ch-g7-wind-from-east/a22.mp3	lulu	You, Mom! You always forget your own name! Mona!
+ch-g7-wind-from-east/a22.mp3	lulu-grown	You, Mom! You always forget your own name! Mona!
 ch-g7-wind-from-east/a23.mp3	mona	Here.
 ch-g7-wind-from-east/a24.mp3	william	What about Sylvie? She slept in the tower last night. We will find her first, and then our place.
 ch-g7-wind-from-east/a25.mp3	dragon	We will run ahead! You have boxes, so you will be slow. I run fast, and you run... all right.
@@ -8786,10 +8786,10 @@ m6-beside-the-gate/e17.mp3	narrator	This time, almost everyone clapped. The drag
 m6-beside-the-gate/f01.mp3	narrator	Cyrus was not angry. The great book was put in a wooden box, and he closed it himself. "The book tower will be closed from today," he said. "It will open again when the work is finished."
 m6-beside-the-gate/f02.mp3	narrator	The wagon went south. Linnie sat at the back with some books in her arms. Just before the corner, she turned and looked at you. She said something, but she was too far away.
 m6-beside-the-gate/f03.mp3	narrator	It was dark when you walked home with Sylvie. On your street, Lulu was standing under the candle shop sign, looking up. She was eight now.
-m6-beside-the-gate/f04.mp3	lulu	The first two words are gone. I walk past here every day. I know what they say! I have been thinking and thinking, and my neck hurts.
+m6-beside-the-gate/f04.mp3	lulu-grown	The first two words are gone. I walk past here every day. I know what they say! I have been thinking and thinking, and my neck hurts.
 m6-beside-the-gate/f05.mp3	narrator	Half of the sign was white. You could still see the words, so you read them out. They came back, but only a little, as light as dust. Four years ago, one time was enough.
-m6-beside-the-gate/f07a.mp3	lulu	Candles! The long ones are in front, and the shortest one is enough for one dinner. Candle! It's the candle shop!
-m6-beside-the-gate/f07b.mp3	lulu	That tickles! There is a fire in this one, and this one is all fire. Candle! I know it!
+m6-beside-the-gate/f07a.mp3	lulu-grown	Candles! The long ones are in front, and the shortest one is enough for one dinner. Candle! It's the candle shop!
+m6-beside-the-gate/f07b.mp3	lulu-grown	That tickles! There is a fire in this one, and this one is all fire. Candle! I know it!
 m6-beside-the-gate/f08.mp3	narrator	The whole street heard her. The words on the sign became a little darker. She wrote them on her own arm. Then she took Sylvie's hand and said, "Dinner is waiting for you."
 m6-beside-the-gate/f09.mp3	narrator	The kitchen was bright. Your mother looked at Sylvie's boots, and then at her face. She did not ask anything. She took out a new bowl and put it next to yours.
 m6-beside-the-gate/f10.mp3	mona	I bought it in spring. Eat first. We can talk later.
@@ -10866,9 +10866,41 @@ m7-beds-and-boats/c07b.mp3	narrator	"One hundred and ninety-one seats, and one h
 m7-beds-and-boats/c07c.mp3	narrator	Left: 191 seats, but four people crossed and came back, so the boats saved 187. Right: those 187, and the four who were already away, make 191 people. The two numbers were the same only by chance.
 m7-beds-and-boats/c08.mp3	narrator	One hundred and twenty-one. You knew the answer, but you did the sum twice. Lom, best at rowing and worst at singing. Nanna, who told everyone they were ugly babies. They had been safe, and they came back.
 m7-beds-and-boats/c09.mp3	narrator	On the edge of the board was a question. "Evening of the tenth. Nine people on the quay. Only two more trips before dark, four at most each time. What shall we do?" Three hands had written three answers.
+m7-beds-and-boats/r01.mp3	hemm	"Don't look at the answers yet," said Hemm. "Try it yourselves first. Then we will check."
+m7-beds-and-boats/r02.mp3	narrator	The dragon found nine stones for the people and two chips of wood for the boats. It drew a chalk line. On the left it wrote, "What we are trying." On the right it wrote, "What the board says."
+m7-beds-and-boats/r03.mp3	dragon	"I know every name in the book," said the dragon. "But the book does not say who stood where that night."
+m7-beds-and-boats/r04.mp3	narrator	So you used the board, and you asked the people who had been there. Four in a boat, two trips before dark. Nine stones stood in a straight line by the river.
+m7-beds-and-boats/r06a.mp3	narrator	Four stones sat on the chip of wood, and the water came right up to its edge. You put on the fifth, and it turned over. All five fell in. "One too many, and everyone is wet!" said the dragon.
+m7-beds-and-boats/r06b.mp3	narrator	The dragon tied half a walnut shell behind the boat and put the ninth stone in it. Halfway across, the shell turned over, and the stone was gone. "Who would jump in for a real person?" it asked.
+m7-beds-and-boats/r06c.mp3	narrator	You put small blocks in the water for the old piers. The stone jumped a few times, and then there was no next block. "In the dark," said Edd, "you cannot even see the way back."
+m7-beds-and-boats/r07.mp3	narrator	Eight stones crossed in two trips, and not one fell in. One was left by the river. The dragon put its tail around it. "Will it think that we forgot it?"
+m7-beds-and-boats/r08.mp3	grinder-grey	"Yes," said Gray. "When it is dark and nobody talks to you, that is what you think. So don't leave him alone."
+m7-beds-and-boats/r10a.mp3	grinder-grey	"The first man in line wants to go most of all," said Gray. "He will always say yes."
+m7-beds-and-boats/r10b.mp3	hemm	"The river does not count your hands," said Hemm.
+m7-beds-and-boats/r11.mp3	edd	"Ask the boatman," said Edd. "If he says wait, you wait, even until morning. And don't wait by the water. Wait up high, near a stove."
+m7-beds-and-boats/r12.mp3	narrator	You moved the ninth stone to the highest step. The dragon put a big stone beside it and a bit of candle for a stove. "Done," it said. "Nobody is missing."
+m7-beds-and-boats/r14.mp3	narrator	The dragon found one more stone. It put the stone far from the river and covered it with a broken tile. Gray felt the tile with his hand and knocked on it twice.
+m7-beds-and-boats/r15.mp3	grinder-grey	"When the door is closed, I can't hear you counting," he said. "You have to knock. Then I know that you mean me, too."
+m7-beds-and-boats/r16.mp3	dragon	"Then we knock on every door," said the dragon. "And we ask the cook who did not come for soup."
+m7-beds-and-boats/r17.mp3	narrator	You said it all again. Eight go first. The boatman looks at the water and decides. The others wait up high, together. Then you knock on the doors and look for the people who did not come.
+m7-beds-and-boats/r18.mp3	dragon	"Let's show this to the people that night," said the dragon. "Then Lom can stop rowing."
+m7-beds-and-boats/r19.mp3	hemm	"You can move the stones again," said Hemm. "You can't move that night. ... Come to this side. Let's read the board."
+m7-beds-and-boats/r21.mp3	narrator	You crossed the chalk line, and Hemm took his hand away. "We tried. The bakery's wash tub holds one. Do not sneeze." Someone had added, "I sneezed." And then, "We got him out. He is drying by the oven."
+m7-beds-and-boats/r22.mp3	narrator	The second hand had written, "We tried. Six old piers are still above the water. There is no seventh. They jumped back and lost one shoe." Below was a drawing of a shoe. "If you find it, give it to Sonny."
+m7-beds-and-boats/r23.mp3	narrator	The third hand had written, "We tried. It tipped over. The water was not deep, and we got everyone out." And then, "Four means four." You thought of the white line on Maree's ships.
+m7-beds-and-boats/r24.mp3	hemm	"It was not deep because they were still near the bank," said Hemm. "A little farther out, and nobody could reach them. Don't copy this."
+m7-beds-and-boats/r25.mp3	dragon	They still had time for jokes.
+m7-beds-and-boats/r26.mp3	hemm	If you do not joke, your hands shake. And if your hands shake, you cut the marks badly.
+m7-beds-and-boats/r27.mp3	narrator	Below the three answers was one more line. "In the end we waited, and made one more trip after dark. If we go, we go full. The ninth man got on first. Then we woke up those who had not come to line up." Gray patted his own chest.
+m7-beds-and-boats/r28.mp3	grinder-grey	That was me. I did not come to line up. I thought I had hidden so well.
+m7-beds-and-boats/r29.mp3	grinder-grey	"And the boat did not leave at once," said Gray. "The one who sang stood there and listened to the water. He listened for a long time. Then he said, go."
+m7-beds-and-boats/r30.mp3	edd	"In high water and in the dark, I do not go out," said Edd. "That night someone watched for logs, and still his hands were torn. On any other night, you wait until morning."
+m7-beds-and-boats/r31.mp3	narrator	You did the sum. Two trips before dark and one after made twelve seats. Nine were for the people in line. The other three were for people who had not come. You found only one of them. That night, they found three.
+m7-beds-and-boats/r32.mp3	narrator	The dragon put the stones back by the river, one by one, and wiped away the chalk line with its tail. Not one word on the board had changed. You put it back in the boat.
 m7-beds-and-boats/c11a.mp3	narrator	Beside it was written, "We tried. The bakery's wash tub holds one. Do not sneeze." Someone else had added, "I sneezed." And then, "We got him out. He is drying by the oven."
 m7-beds-and-boats/c11b.mp3	narrator	Beside it was written, "We tried. Six old piers are still above the water. There is no seventh. They jumped back and lost one shoe." Below was a drawing of a shoe. "If you find it, give it to Sonny."
 m7-beds-and-boats/c11c.mp3	narrator	Beside it was written, "We tried. It tipped over. The water was not deep, and we got everyone out." And then, "Four means four." You thought of the white line on Maree's ships.
+m7-beds-and-boats/c11d.mp3	narrator	The three answers on the board were different, and they had tried them all. A man in a wash tub sneezed. The old piers ran out, and someone lost a shoe. Five in a boat, and it tipped over.
 m7-beds-and-boats/c12.mp3	dragon	They still had time for jokes.
 m7-beds-and-boats/c13.mp3	hemm	If you do not joke, your hands shake. And if your hands shake, you cut the marks badly.
 m7-beds-and-boats/c13b.mp3	narrator	Below the three answers was one more line. "In the end we waited, and made one more trip after dark. If we go, we go full. The ninth man got on first. Then we woke up those who had not come to line up." Gray patted his own chest.
@@ -10916,6 +10948,17 @@ m7-before-daybreak/d02.mp3	narrator	You ran to look at the fishing boat. There h
 m7-before-daybreak/d05.mp3	narrator	She did not throw the two red strips away, and she did not tie them on again. She folded them small, put them in the pocket on her chest, and closed the button. She touched the pole where years of cloth had worn it smooth. Then she walked on.
 m7-before-daybreak/d06.mp3	narrator	At noon they decided who would stay. Edd would build a new ferry. Ada would stay, too, and bring Bram when the snow was gone. Cora would keep the lamp. Nico said he would sleep for three days and then teach her to count to seven. Shinny was already asking who wanted bread.
 m7-before-daybreak/d07.mp3	bread-girl	I am not going to wash the door. There is still some room at the top if I write small. How many today? Forty-three?
+m7-before-daybreak/v01.mp3	narrator	Forty-three bowls stood in a row on the steps, and Shinny put bread in each one. At Bern's bowl, she stopped. He had stood outside the boundary stone all night, and nobody knew until morning.
+m7-before-daybreak/v02.mp3	grinder-grey	"It was the same with me," said Gray. "I closed the boathouse door, and nobody knew that I was in there."
+m7-before-daybreak/v03.mp3	granny-ink	"My book only has the people who live here," said Tina. "I kept the visitors in my head. ... When I forgot, nobody knew they had been here."
+m7-before-daybreak/v04.mp3	edd	"The new ferry will bring people every day," said Edd. "When the water rises again, who will tell me who is still here?"
+m7-before-daybreak/v05.mp3	narrator	Everyone thought about it. Gray tapped your shoe with his stone. "If you were in charge of the ferry," he asked, "what would you do?"
+m7-before-daybreak/v10.mp3	narrator	Edd cut a piece from an old boat and put it up at the ferry. Gray spoke, and Shinny wrote, "Gray, on the fifth of every month, in the boathouse." Bern wrote the second line. Then he asked if he could add a horse.
+m7-before-daybreak/v11.mp3	grinder-grey	"Add one more thing," said Gray. "If I do not come for soup, please knock."
+m7-before-daybreak/v20.mp3	narrator	They tried it at once. Edd and Cora took a lamp and knocked on every door. At the boathouse, nobody answered. They stayed and knocked again. "Here," said Gray from inside. "I wanted to see if you would go away."
+m7-before-daybreak/v30.mp3	narrator	Edd put up an old board at the ferry. Gray and Bern were the first names on it. Then Edd and Cora took a lamp and knocked on the doors. At the boathouse, they had to knock twice. "Here," said Gray. "I wanted to see if you would go away."
+m7-before-daybreak/v40.mp3	bread-girl	"I will count the bowls," said Shinny. "If nobody takes one, I will send someone. Two grown-ups, with a lamp. Nobody goes alone."
+m7-before-daybreak/v41.mp3	grinder-grey	"The stone says that everyone who comes in is one of ours," said Gray. "Now someone is really counting."
 m7-before-daybreak/d08.mp3	narrator	Tina would not stay. She was coming with you to the Everlight Tower. It was closer to the Book Tower, she said, and she had some questions to ask there. She wrapped the sewn book of names in two layers of oilcloth and put it in your pack.
 m7-before-daybreak/d09.mp3	granny-ink	I am lending it to you. It is not a present. I want it back in August. And do not write "Still checking" on it.
 m7-before-daybreak/d10.mp3	narrator	At the town stone you looked back. Smoke was rising from eight or nine chimneys. The blue door stood open a little, with the small shoes in front of it. Down at the water Cora was calling that the ferry was about to leave. She was late. It had already gone.
@@ -11185,7 +11228,7 @@ m7-close-from-outside/b23.mp3	nora	Who do you want to write? I can help you. ...
 m7-close-from-outside/c97.mp3	nora	I have to make a copy of this page tomorrow. ... Here, these three blank spaces. What should I write?
 m7-close-from-outside/e30.mp3	kober	Call the name first, wait for the answer, then give him your hand ... that? Every knight knows it. It is an old rule.
 m7-close-from-outside/e34.mp3	bran	I did, I think. ... I teach them everything.
-m7-close-from-outside/e38.mp3	lulu	That big sister!
+m7-close-from-outside/e38.mp3	lulu-grown	That big sister!
 m7-close-from-outside/b95.mp3	waiting-man	The line about the tea ... leave it in.
 m7-close-from-outside/c05.mp3	elaine	There is still one in the sky. ... Only that one.
 m7-close-from-outside/c07.mp3	otto	Open-Door. ... That one is called the Open-Door Star.
@@ -11196,7 +11239,7 @@ m7-close-from-outside/c16.mp3	elaine	Will it rain today? I don't know. ... But I
 m7-close-from-outside/c19.mp3	teacher	“Long is the name of our country.” ... That's it! I taught it for twenty years. That is the first line!
 m7-close-from-outside/c22.mp3	rhodes	They are all here.
 m7-close-from-outside/c25.mp3	william	This one ... I think I will leave it on.
-m7-close-from-outside/c26.mp3	lulu	But it is morning!
+m7-close-from-outside/c26.mp3	lulu-grown	But it is morning!
 m7-close-from-outside/c27.mp3	william	I know. ... I don't know why. My hand does not want to do it.
 m7-close-from-outside/c30.mp3	bran	I have been standing here all morning. ... Who am I guarding this door for?
 m7-count-yourselves/a01.mp3	narrator	It is October first. Only ten days have passed since the light message, and the grass is full of tents. More people come every day.
@@ -11933,6 +11976,13 @@ m7-last-shift/b71.mp3	narrator	The paper says, “You told me. Thank you. If my 
 m7-last-shift/b72.mp3	dragon	Why is the pig in the house? ... Oh. Because it's home.
 m7-last-shift/c01.mp3	narrator	Winter comes. All five chairs in the tower are empty. There is a sign on the door. “We are in Greyford for five days. If you need help, please ask your neighbor first.”
 m7-last-shift/c02.mp3	narrator	You and the dragon go, too. The lamp is on at the river, and smoke comes from the houses on the hill. The five lords are in one small room by the fire. This week, they have no cook. They must do it themselves.
+m7-last-shift/z02.mp3	narrator	When you arrived, someone came with a lamp and asked for every name, and where each of you would sleep. The dragon said, “By the wood.” That was written down, too. Now it is dark, and there are two knocks on the door.
+m7-last-shift/z03.mp3	bread-girl	“Five people did not come for soup,” says Shinny. “... Oh. It is you five.”
+m7-last-shift/z04.mp3	rhodes	“We are cooking for ourselves this week,” says Rhodes.
+m7-last-shift/z05.mp3	bread-girl	“All right. I will write that down,” says Shinny. “And I will knock again tomorrow.”
+m7-last-shift/z06.mp3	narrator	You go for wood and see a light in the boathouse. A shoemaker is sitting inside, and his feet are wet. He knows nobody here, so he did not want to knock. Shinny brings him soup. She did not know that he was there.
+m7-last-shift/z08.mp3	narrator	That same evening, an old board goes up at the ferry. The shoemaker writes the first line. “In the boathouse.” The dragon writes the second. “By the wood.”
+m7-last-shift/z09.mp3	narrator	That same evening, Shinny and Cora take a lamp and knock on the doors. “Here!” says the shoemaker. “Here!” says the dragon. There is no door by the wood, so it makes them knock on a log.
 m7-last-shift/c03.mp3	glenn	I have measured the rice. One and a half cups each. ... Who will cook it?
 m7-last-shift/c11.mp3	narrator	Glenn measures the water three times and the rice three times. Everything is perfect, but he forgets to light the fire. After half an hour, Elaine opens the pot and looks inside.
 m7-last-shift/c12.mp3	elaine	When will it be ready? ... This one, I know. Never.
@@ -11962,7 +12012,7 @@ m7-last-shift/c34.mp3	narrator	In time, that book grew into many books. Some que
 m7-last-shift/c36.mp3	narrator	Summer comes again, and then August thirty-first. It is your turn. For a whole year, someone came every night. You write your name on the door, sit down on the stool, and wait for the dark.
 m7-last-shift/c37.mp3	narrator	You and the dragon have a plan. You are guarding the door now, so she can come home. The wind pushes, and the door does not move. You stand up in front of it and call her name.
 m7-last-shift/c38.mp3	narrator	There is no answer. The dragon calls, too. You take turns until midnight, until your throats hurt. Lulu comes to look for you with a lamp. She stands there and watches.
-m7-last-shift/c39.mp3	lulu	Why do you two keep opening your mouths? ... I can't hear anything.
+m7-last-shift/c39.mp3	lulu-grown	Why do you two keep opening your mouths? ... I can't hear anything.
 m7-last-shift/c40.mp3	narrator	You look at the dragon. You call once more, as loudly as you can. Lulu looks at your mouth and shakes her head. She puts a coat around you and goes back to bed.
 m7-last-shift/c41.mp3	dragon	... You and I never forgot her.
 m7-last-shift/c42.mp3	narrator	The dragon puts its chin down in front of the door and looks at the three marks. It thinks for a long time.
@@ -11970,9 +12020,9 @@ m7-last-shift/c43.mp3	dragon	The words on signs and in books came back when some
 m7-last-shift/c44.mp3	narrator	“Then I will write,” you say. “I will write more, until someone reads it.” The soup is cold now. You give the dragon one half and drink the other.
 m7-last-shift/d01.mp3	narrator	It is the fall of the year 500. You are eighty-three, and people call you the Grand Scholar. The old table is still in the tower. On it is your last book. You wrote the last line this morning.
 m7-last-shift/d02.mp3	narrator	The door opens, and Lulu comes in with two bowls. She is seventy-eight. She walks faster than you, and she shouts louder, too. One bowl is for you. The other is for the great door.
-m7-last-shift/d03.mp3	lulu	You forgot to eat again. ... Someone asked me today why we put this soup by the door every day.
+m7-last-shift/d03.mp3	lulu-grown	You forgot to eat again. ... Someone asked me today why we put this soup by the door every day.
 m7-last-shift/d04.mp3	narrator	You put down your pen. Outside, the dragon's ear moves. “What did you tell them?” you ask.
-m7-last-shift/d05.mp3	lulu	I said that I don't know. We have always done it. But I forgot it once, and I could not sleep, so I got up and brought it in my pajamas. ... Then he said, “All right, I will bring it tomorrow.”
+m7-last-shift/d05.mp3	lulu-grown	I said that I don't know. We have always done it. But I forgot it once, and I could not sleep, so I got up and brought it in my pajamas. ... Then he said, “All right, I will bring it tomorrow.”
 m7-last-shift/d06.mp3	narrator	She makes your collar flat, once and then again, just as Mom used to do. At the door, she looks back. “Drink it while it is hot,” she says. “I put the salt in last.”
 m7-last-shift/d07.mp3	narrator	All your life, when you finished a page, you read it to the dragon first. It is too big for the room now, so you open the window. If the page is right, the dragon says, “Mm.” If something is wrong, it says nothing.
 m7-last-shift/d08.mp3	narrator	Lulu's granddaughter is seven, and she has lost two front teeth. “I will read today,” she says. She holds up the cover and reads it, one word at a time.
@@ -12387,7 +12437,7 @@ m7-old-pen/d18.mp3	narrator	That night you have supper at home. Your father stan
 m7-old-pen/d18a.mp3	narrator	"Whose birthday is it?" asks Lulu. "It's going to be windy that day," says your mother. She piles up the plates. She doesn't look at you when she asks where you'll be on the night of the thirty-first. "At the top of the tower," you say. You had a whole speech ready, and you don't need it.
 m7-old-pen/d18b.mp3	mona	Then we'll be at the bottom of it. It gets cold at night, and the sleeves on your sweater are too short. I'll knit you some new ones.
 m7-old-pen/d18c.mp3	william	I'll light the lamps on the east side early that night. You can see them from up there. All forty-one. You can count them.
-m7-old-pen/d18d.mp3	lulu	I'm coming, too! What can I do? I'm nine! Well, nearly nine!
+m7-old-pen/d18d.mp3	lulu-grown	I'm coming, too! What can I do? I'm nine! Well, nearly nine!
 m7-old-pen/d18e.mp3	narrator	"You can start with the washing up," says your mother. "That doesn't count," says Lulu. But she does it. She stands on a box at the sink and gets water everywhere. She's thinking so hard about what she can do that she washes the same cup three times.
 m7-old-pen/d19.mp3	narrator	The plates are done, and the table is clean. Your mother puts out clean socks for everyone, the way she always does. You lie in bed and hear your father go down to look at the door.
 m7-open-granary/a01.mp3	narrator	It is August twenty-ninth. Everyone in the kingdom is in this city now. There are tents all over the square, with family names on every one.
@@ -12454,6 +12504,19 @@ m7-open-granary/b15.mp3	narrator	He gives him the lamp. Their hands stay togethe
 m7-open-granary/b16.mp3	kober	... Then I am going to sleep.
 m7-open-granary/b17.mp3	narrator	And he really goes. Halfway there, he looks back once. Torben waves at him and says that the best porridge is in the third pot. Kober does not look back again.
 m7-open-granary/b18.mp3	narrator	Everyone moves back to the square. Torben takes the list off the wall. “We can leave the gate behind,” he says, “but not the list.”
+m7-open-granary/x01.mp3	narrator	Back in the square, Shinny is counting bowls. Since the winter, the people of Greyford do this at every meal. Today, one bowl is still there. It is not hot anymore.
+m7-open-granary/x03.mp3	narrator	There is a board by the pots, just like the one at the ferry. It says who came and where they sleep. The last line has no name, only a picture of a rope. “Sells ropes,” Cora wrote. “Came this morning. Sleeps in the stable.”
+m7-open-granary/x04.mp3	narrator	Cora knocked on the doors this morning, just as they do at the ferry. A man who sells ropes was in the stable. He had just arrived. He did not understand her, so he smiled.
+m7-open-granary/y01.mp3	narrator	Back in the square, one bowl of porridge is left. It is not hot anymore. Shinny asks everyone, but nobody knows whose it is or where that person sleeps.
+m7-open-granary/y02.mp3	grinder-grey	“Once, I was hiding in a boathouse,” says Grey. “They found me because one bowl was left. Someone is still in a house and does not know that he has to leave.”
+m7-open-granary/y04.mp3	narrator	Everyone talks at once, and Cora writes on an old board. Then a child says, “There is a man in the stable. He sells ropes. He came this morning, and he smiled at me.” They look around. He is not here.
+m7-open-granary/y05.mp3	narrator	Cora takes a lamp and looks down the street. Only the stable door is still closed. “There is a man in there,” says a child. “He sells ropes. He came this morning, and he smiled at me.”
+m7-open-granary/x05.mp3	bread-girl	“He cannot read our words!” says Shinny. “The slip told everyone to move, and he does not know!”
+m7-open-granary/x06.mp3	grinder-grey	“Cora, you take the lamp,” says Grey. “I will listen. We will go together.”
+m7-open-granary/x07.mp3	narrator	The stable is sixty steps away, at the corner of Candle Street. Torben looks at the white. There is time to go once, he says, but not twice. He holds up his lamp for them. You and the dragon stay and watch the bowl.
+m7-open-granary/x09.mp3	narrator	His name is Saro. He writes the four letters and draws a donkey next to them. It is a very good donkey. “We have to count the donkey, too,” says the dragon.
+m7-open-granary/x11.mp3	bread-girl	“You told us how to do it last winter,” says Shinny. “So we did it every day. And look! Today we found someone!”
+m7-open-granary/y10.mp3	bread-girl	“I will take this idea home,” says Shinny. “When visitors come to the ferry, we will do the same.”
 m7-open-granary/c01.mp3	narrator	The white comes through the gate. The first street to go is Candle Street. You stand at the end and watch. First the tree, then the tailor's window, and then your door. There is no sound at all.
 m7-open-granary/c02.mp3	narrator	But half of the street lamps are still on. Dad is on a ladder. He takes them down one by one and passes them to a long line of people.
 m7-open-granary/c03.mp3	william	Stand there, my big one. When you get a lamp, pass it on. Hold it from below. The glass is hot.
@@ -12467,9 +12530,9 @@ m7-open-granary/c10.mp3	mona	I cannot do my own. Please do it for me. ... It doe
 m7-open-granary/c11.mp3	narrator	It takes you a long time. The first letters are all right. The last ones look like a spider that has walked over the thread.
 m7-open-granary/c12.mp3	narrator	Mom puts the apron on. She takes a paper out of the pocket. “Read it,” she says. “Tell me if I forgot anything.”
 m7-open-granary/c14.mp3	narrator	Lulu looks out from behind the boxes with her folded paper. When she was four, she wrote you a letter. She wrote “night mender” instead of “page mender.” The family laughed for five years.
-m7-open-granary/c15.mp3	lulu	I am nine now, the same age as you were. I have thought about it, and I was not wrong. ... Someone has to mend the night. How else can the morning come?
+m7-open-granary/c15.mp3	lulu-grown	I am nine now, the same age as you were. I have thought about it, and I was not wrong. ... Someone has to mend the night. How else can the morning come?
 m7-open-granary/c16.mp3	william	You should write that down.
-m7-open-granary/c17.mp3	lulu	I did! It is on this paper! ... You can't look!
+m7-open-granary/c17.mp3	lulu-grown	I did! It is on this paper! ... You can't look!
 m7-open-granary/d01.mp3	narrator	It is dark now. People are washing the dishes, and it sounds like rain. Sylvie comes from the north hill. She is walking between two old women.
 m7-open-granary/d02.mp3	narrator	One is Isolde, who raised her. The other is Tina, her grandmother from Greyford. Sylvie had dinner with them, closed the door, and brought them here.
 m7-open-granary/d03.mp3	narrator	Mom gives them a box of candles to sit on. The three women sit close together, and soon they are telling stories about Sylvie.

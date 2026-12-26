@@ -28,9 +28,10 @@
     "rhodes": "羅德",
     "hagen": "哈根",
     "cyrus": "賽勒斯",
-    "lulu": "露露",
+    "lulu-grown": "露露",
     "rose": "蘿絲",
-    "granny-ink": "汀娜"
+    "granny-ink": "汀娜",
+    "bread-girl": "炘妮"
   },
   "beats": [
     {
@@ -473,6 +474,132 @@
       "type": "narration",
       "text": "你和小龍也去了。渡口的燈亮著，坡上的房子有煙。五個人擠在一間小屋子裡，圍著爐子坐成一圈。他們說好了，這五天不帶廚子，要自己煮。",
       "en": "You and the dragon go, too. The lamp is on at the river, and smoke comes from the houses on the hill. The five lords are in one small room by the fire. This week, they have no cook. They must do it themselves.",
+      "next": "z00"
+    },
+    "z00": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m7-close-from-outside"
+      },
+      "then": "z01",
+      "else": "c03",
+      "late": true
+    },
+    "z01": {
+      "type": "branch",
+      "if": {
+        "flag": "greyford-guest-count"
+      },
+      "then": "z02",
+      "else": "z06"
+    },
+    "z02": {
+      "type": "narration",
+      "text": "你們剛到的時候，就有人提著燈過來，問每一個人叫什麼名字，今天晚上睡哪裡。小龍說牠睡柴堆旁邊，那個人也照寫。天一黑，小屋的門響了兩下。",
+      "en": "When you arrived, someone came with a lamp and asked for every name, and where each of you would sleep. The dragon said, “By the wood.” That was written down, too. Now it is dark, and there are two knocks on the door.",
+      "next": "z03"
+    },
+    "z03": {
+      "type": "line",
+      "speaker": "bread-girl",
+      "text": "有五個人還沒有來喝湯。……啊，是你們五個。",
+      "en": "“Five people did not come for soup,” says Shinny. “... Oh. It is you five.”",
+      "next": "z04"
+    },
+    "z04": {
+      "type": "line",
+      "speaker": "rhodes",
+      "text": "我們這五天自己煮。",
+      "en": "“We are cooking for ourselves this week,” says Rhodes.",
+      "next": "z05"
+    },
+    "z05": {
+      "type": "line",
+      "speaker": "bread-girl",
+      "text": "好，我寫下來。明天晚上我再來敲。",
+      "en": "“All right. I will write that down,” says Shinny. “And I will knock again tomorrow.”",
+      "next": "c03"
+    },
+    "z06": {
+      "type": "narration",
+      "text": "你去抱柴，看見船屋的門縫裡有光。裡面坐著一個走路來的皮匠，鞋子全溼了。他說他誰也不認識，不好意思去敲門。炘妮端湯過去，她根本不知道有人在那裡。",
+      "en": "You go for wood and see a light in the boathouse. A shoemaker is sitting inside, and his feet are wet. He knows nobody here, so he did not want to knock. Shinny brings him soup. She did not know that he was there.",
+      "next": "z07"
+    },
+    "z07": {
+      "type": "choice",
+      "prompt": "炘妮問你，下次再有客人來，要怎麼樣才不會漏掉？",
+      "options": [
+        {
+          "text": "在渡口掛一塊板子。來的人寫下名字和今天晚上睡哪裡，要走了再劃掉。",
+          "next": "z08",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "greyford-guest-count"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-board"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-late"
+            }
+          ]
+        },
+        {
+          "text": "水漲或下大雪，就請兩個大人提燈，去每一間睡了客人的屋子敲門。",
+          "next": "z09",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "greyford-guest-count"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-knock"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-late"
+            }
+          ]
+        },
+        {
+          "text": "兩個都做。先寫板子，再照著板子去敲門。",
+          "next": "z08",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "greyford-guest-count"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-board"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-knock"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-late"
+            }
+          ]
+        }
+      ]
+    },
+    "z08": {
+      "type": "narration",
+      "text": "當天晚上，渡口的柱子上就多了一塊舊船板。皮匠寫第一行，寫他睡船屋。小龍寫第二行，寫牠睡柴堆旁邊。",
+      "en": "That same evening, an old board goes up at the ferry. The shoemaker writes the first line. “In the boathouse.” The dragon writes the second. “By the wood.”",
+      "next": "c03"
+    },
+    "z09": {
+      "type": "narration",
+      "text": "當天晚上，炘妮和珂拉就提著燈去敲門。敲到船屋，皮匠在裡面說：「在！」敲到柴堆，小龍也說：「在！」柴堆沒有門，牠要她們敲木頭。",
+      "en": "That same evening, Shinny and Cora take a lamp and knock on the doors. “Here!” says the shoemaker. “Here!” says the dragon. There is no door by the wood, so it makes them knock on a log.",
       "next": "c03"
     },
     "c03": {
@@ -729,7 +856,7 @@
     },
     "c39": {
       "type": "line",
-      "speaker": "lulu",
+      "speaker": "lulu-grown",
       "text": "你們兩個，嘴巴一直張開做什麼？……沒有聲音啊。",
       "en": "Why do you two keep opening your mouths? ... I can't hear anything.",
       "next": "c40"
@@ -786,7 +913,7 @@
     },
     "d03": {
       "type": "line",
-      "speaker": "lulu",
+      "speaker": "lulu-grown",
       "text": "你又寫到吃飯都忘了。……我今天值日的時候，有人來問我，為什麼每天要放這碗湯。",
       "en": "You forgot to eat again. ... Someone asked me today why we put this soup by the door every day.",
       "next": "d04"
@@ -799,7 +926,7 @@
     },
     "d05": {
       "type": "line",
-      "speaker": "lulu",
+      "speaker": "lulu-grown",
       "text": "我說我不知道啊，從小就這樣。可是有一次我忘記放，整個晚上都睡不好，半夜爬起來，穿著睡衣去補。……那個人就說，喔，那明天他來放。",
       "en": "I said that I don't know. We have always done it. But I forgot it once, and I could not sleep, so I got up and brought it in my pajamas. ... Then he said, “All right, I will bring it tomorrow.”",
       "next": "d06"

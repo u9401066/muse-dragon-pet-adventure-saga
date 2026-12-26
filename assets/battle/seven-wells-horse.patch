@@ -1,0 +1,18 @@
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 6dde8749..10bd6733 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -17,2 +17,3 @@ import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
+ import { foes } from '../content.ts';
++import { foeSkin } from '../battle-art.ts';
+ import { foeOnMap, PER_METER, scaleOf } from './foe-map.ts';
+@@ -270,3 +271,3 @@ export class ZoneScene extends Phaser.Scene {
+       const img = this.stand(o.sprite, x, y - 3, 0.13, 0.95, 0);
+-      void foeOnMap(this.textures, foe.id, o.sprite.endsWith('blank') ? 'blank' : 'restored').then((key) => { if (key && img.active) img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(o.height ?? foe.height)); });
++      void foeOnMap(this.textures, foeSkin(foe.id, this.d.zone.id), o.sprite.endsWith('blank') ? 'blank' : 'restored').then((key) => { if (key && img.active) img.setTexture(key).setOrigin(0.5, 0.97).setScale(scaleOf(o.height ?? foe.height)); });
+       return;
+@@ -506,3 +507,3 @@ export class ZoneScene extends Phaser.Scene {
+     const { img } = a;
+-    void foeOnMap(this.textures, foe.id, pose).then((key) => {
++    void foeOnMap(this.textures, foeSkin(foe.id, this.d.zone.id), pose).then((key) => {
+       if (!key || !img.active || (!always && this.d.calmed.includes(a.o.id) !== (pose === 'restored'))) return;

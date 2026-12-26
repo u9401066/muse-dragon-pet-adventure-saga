@@ -162,6 +162,17 @@
 - 立繪：neutral
 - 外觀：`a cheerful four-year-old girl with short chestnut hair sticking out on both sides, oversized beige smock with a bulging front pocket, holding a pale curved piece of eggshell`
 
+### 長大的露露 `lulu-grown`
+
+六年級和國一的露露，七歲到九歲（國一暑假九歲）。和 `lulu` 是同一個人，另外畫一張；沒有圖以前，地圖先用小女孩，對話先不放立繪。
+
+- 臉與髮：同一張臉，栗色頭髮留到肩膀，還是兩邊翹起來
+- 衣著：合身的米色罩衫，領子裡縫了名字，前面的口袋改小了，蛋殼還在裡面
+- 隨身物：一張自己寫的字，上面是「補夜人」
+- 姿態與脾氣：下巴抬著，寫錯了也很有把握
+- 立繪：neutral
+- 外觀：`a confident nine-year-old girl with shoulder-length chestnut hair flicking out on both sides, well-fitted beige smock with a small front pocket, holding a sheet of paper with her own large handwriting`
+
 ### 燭匠 `clerk`
 
 長明城燭火商鋪老闆。五十歲，女，1.58 公尺。
@@ -5061,3 +5072,14 @@
 - 姿態與脾氣：踮著腳往前看，聽得很認真
 - 立繪：地圖立牌即可；先借 `woman`
 - 外觀(英文)：`a tired but hopeful medieval traveler woman of forty, round sun-tanned face, dark brown hair under a headscarf, faded teal long dress, grey travel shawl, worn shoes with a hole at the toe, small cloth bundle, standing on tiptoe`
+
+### 薩羅 `rope-saro`
+
+國一暑假 `m7-open-granary`，賣繩子的海民，牽著一頭驢子四處走，看不懂這裡的字，只會說海上的話。三十五歲，男，1.86 公尺。
+
+- 臉與髮：晒得很黑的長臉，短短的黑鬍子，頭髮用一截細繩綁在後面
+- 衣著：洗白的藍布長衫，袖子捲到手肘，腰上繞著三圈繩子
+- 隨身物：一頭灰驢子，背上一捆一捆都是繩子
+- 姿態與脾氣：聽不懂就笑，笑完遞東西給人家
+- 地圖：正面立牌一張（先借用 `sailor`）
+- 外觀：`a very tall medieval travelling rope seller of thirty-five, long sun-dark face, short black beard, dark hair tied back with a bit of cord, faded blue long shirt with rolled sleeves, three loops of rope around his waist, leading a small grey donkey loaded with coils of rope, puzzled friendly smile`

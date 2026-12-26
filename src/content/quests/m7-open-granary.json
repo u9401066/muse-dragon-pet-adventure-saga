@@ -26,9 +26,11 @@
     "kober": "寇爾",
     "william": "爸爸",
     "mona": "媽媽",
-    "lulu": "露露",
+    "lulu-grown": "露露",
     "waiting-man": "等路的人",
-    "grain-measure": "石斗"
+    "grain-measure": "石斗",
+    "bread-girl": "炘妮",
+    "grinder-grey": "葛瑞"
   },
   "beats": [
     {
@@ -95,6 +97,22 @@
       "when": "after",
       "talk": [
         "「剩一百三十五袋。」數字底下有三個不一樣的簽名，還有一行小字：「夠吃到九月。」"
+      ]
+    },
+    {
+      "id": "rope-saro",
+      "kind": "npc",
+      "sprite": "sailor",
+      "name": "薩羅",
+      "at": [
+        19,
+        10
+      ],
+      "when": "after",
+      "flag": "greyford-guest-count",
+      "talk": [
+        "“My turn to wash?” 他指一指碗，又指一指自己。今天輪到他洗碗。",
+        "棚子門口的板子上多了一行字母，Saro，旁邊畫著一頭驢子。"
       ]
     }
   ],
@@ -630,6 +648,192 @@
       "type": "narration",
       "text": "門邊的人往廣場退。寇爾那張表，托本撕下來，摺好，帶在身上。他說，門可以不要了，表要留著。",
       "en": "Everyone moves back to the square. Torben takes the list off the wall. “We can leave the gate behind,” he says, “but not the list.”",
+      "next": "bk1"
+    },
+    "bk1": {
+      "type": "branch",
+      "if": {
+        "flag": "done:m7-empty-seat"
+      },
+      "then": "bk2",
+      "else": "c01",
+      "late": true
+    },
+    "bk2": {
+      "type": "branch",
+      "if": {
+        "flag": "greyford-guest-count"
+      },
+      "then": "x01",
+      "else": "y01"
+    },
+    "x01": {
+      "type": "narration",
+      "text": "回到廣場，炘妮正在數碗。從冬天起，灰渡的人不管到哪裡，吃飯的時候都要數一次，看看有沒有哪一碗沒有人拿。今天剩下一碗，已經不燙了。",
+      "en": "Back in the square, Shinny is counting bowls. Since the winter, the people of Greyford do this at every meal. Today, one bowl is still there. It is not hot anymore.",
+      "next": "x02"
+    },
+    "x02": {
+      "type": "branch",
+      "if": {
+        "flag": "guest-board"
+      },
+      "then": "x03",
+      "else": "x04"
+    },
+    "x03": {
+      "type": "narration",
+      "text": "鍋子旁邊靠著一塊板子，跟渡口那塊一樣，寫著客人的名字和睡覺的地方。最後一行沒有名字，畫了一圈繩子，旁邊是珂拉的字：「賣繩子的，今天早上來，睡馬房。」",
+      "en": "There is a board by the pots, just like the one at the ferry. It says who came and where they sleep. The last line has no name, only a picture of a rope. “Sells ropes,” Cora wrote. “Came this morning. Sleeps in the stable.”",
+      "next": "x05"
+    },
+    "x04": {
+      "type": "narration",
+      "text": "珂拉說，她今天早上照著渡口的辦法，去敲過睡了客人的門。街口的馬房裡有一個賣繩子的，剛剛到。她說的話他聽不懂，就對她笑一笑。",
+      "en": "Cora knocked on the doors this morning, just as they do at the ferry. A man who sells ropes was in the stable. He had just arrived. He did not understand her, so he smiled.",
+      "next": "x05"
+    },
+    "y01": {
+      "type": "narration",
+      "text": "回到廣場，鍋子旁邊剩下一碗粥，已經不燙了。炘妮問了一圈，沒有人知道是誰的，也沒有人知道他睡在哪裡。",
+      "en": "Back in the square, one bowl of porridge is left. It is not hot anymore. Shinny asks everyone, but nobody knows whose it is or where that person sleeps.",
+      "next": "y02"
+    },
+    "y02": {
+      "type": "line",
+      "speaker": "grinder-grey",
+      "text": "以前我躲在船屋裡，也是剩一碗湯，才有人發現。一定還有人在哪間屋子裡，不知道要走。",
+      "en": "“Once, I was hiding in a boathouse,” says Grey. “They found me because one bowl was left. Someone is still in a house and does not know that he has to leave.”",
+      "next": "y03"
+    },
+    "y03": {
+      "type": "choice",
+      "prompt": "有人沒有來，也沒有人知道他是誰。要怎麼找？",
+      "options": [
+        {
+          "text": "問大家昨天晚上旁邊睡了誰，寫在一塊板子上，看誰不在這裡。",
+          "next": "y04",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "greyford-guest-count"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-board"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-late"
+            }
+          ]
+        },
+        {
+          "text": "請兩個大人提燈，把還關著的門敲一遍。",
+          "next": "y05",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "greyford-guest-count"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-knock"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-late"
+            }
+          ]
+        },
+        {
+          "text": "兩個都做。先寫板子，再照著板子去敲門。",
+          "next": "y04",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "greyford-guest-count"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-board"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-knock"
+            },
+            {
+              "kind": "flag",
+              "flag": "guest-late"
+            }
+          ]
+        }
+      ]
+    },
+    "y04": {
+      "type": "narration",
+      "text": "大家你一句，我一句，珂拉寫在一塊舊木板上。快寫滿的時候，有個小孩說，街口的馬房裡有一個賣繩子的，今天早上才來，對他笑過。大家看來看去，那個人不在。",
+      "en": "Everyone talks at once, and Cora writes on an old board. Then a child says, “There is a man in the stable. He sells ropes. He came this morning, and he smiled at me.” They look around. He is not here.",
+      "next": "x05"
+    },
+    "y05": {
+      "type": "narration",
+      "text": "珂拉提起燈，先數一數街口還關著的門，只剩馬房那一扇。有個小孩說，裡面有一個賣繩子的，今天早上才來，對他笑過。",
+      "en": "Cora takes a lamp and looks down the street. Only the stable door is still closed. “There is a man in there,” says a child. “He sells ropes. He came this morning, and he smiled at me.”",
+      "next": "x05"
+    },
+    "x05": {
+      "type": "line",
+      "speaker": "bread-girl",
+      "text": "他看不懂我們的字。天氣籤叫大家搬，他不知道！",
+      "en": "“He cannot read our words!” says Shinny. “The slip told everyone to move, and he does not know!”",
+      "next": "x06"
+    },
+    "x06": {
+      "type": "line",
+      "speaker": "grinder-grey",
+      "text": "珂拉，妳提燈，我聽聲音。兩個人去。",
+      "en": "“Cora, you take the lamp,” says Grey. “I will listen. We will go together.”",
+      "next": "x07"
+    },
+    "x07": {
+      "type": "narration",
+      "text": "馬房在燭匠街口，走過去六十步。托本看看門外的白，說去一趟夠，兩趟不夠。他站到街口替他們舉燈，叫你和小龍留在鍋子旁邊，把那一碗看好。",
+      "en": "The stable is sixty steps away, at the corner of Candle Street. Torben looks at the white. There is time to go once, he says, but not twice. He holds up his lamp for them. You and the dragon stay and watch the bowl.",
+      "next": "x08"
+    },
+    "x08": {
+      "type": "tale",
+      "title": "葛瑞去敲馬房的門",
+      "text": "你盯著那碗粥，心裡一直數。數到兩百多，托本的燈晃了一下，三個人從街口走回來了。\n\n最前面的那個很高，晒得很黑，手上牽著一頭驢子，驢子背上一捆一捆都是繩子。珂拉一邊喘氣，一邊學給你們聽。\n\n馬房的門關著。葛瑞敲兩下，沒有聲音。他把耳朵貼到門上，說，裡面有一個人，一頭驢子，驢子醒著，人在打呼。他就換磨刀石敲，敲得珂拉都把耳朵摀起來了。\n\n門開了。珂拉指指外面，叫他快走。那個人以為她要買繩子，拿了一捆給她。葛瑞比了一個喝湯的樣子，那個人想了想，從口袋裡找出半個餅，放在葛瑞手上。\n\n「我說了三遍！」珂拉說，「我越急，他給我的繩子越多！」\n\n最後是葛瑞想到的。他一句話也沒有說，摸到驢子的繩子，牽了就往外走。驢子走了，那個人只好跟著走。走到街口，他看見東門外面的白，一下子站住了。他沒有再問，把驢子牽過來，走到葛瑞那一邊，扶著他的手肘，三個人越走越快。\n\n「你問問他，」炘妮把你往前推，「你會海上的話。」\n\n你問了。那個人看看大家，又看看你手上的碗，搖搖手。\n\n“That is not mine. I have no tent. Nobody is waiting for me.”\n\n你翻給大家聽。他說，這一碗不是他的，他沒有棚子，也沒有人在等他。\n\n葛瑞把碗接過去，摸到那個人的手，把碗放上去，再把他的手指一根一根按好。\n\n「你跟他說，粥有他的一碗。」葛瑞說，「放到冷掉，大家都睡不著。」\n\n你在碼頭上聽他講過這句話。那一次，是別人對他說的。\n\n你照著翻了。那個人低下頭，喝了一口，又喝一口，過了一會兒才抬起頭來。\n\n“Thank you.”\n\n「這句我聽得懂。」葛瑞說。",
+      "next": "x09"
+    },
+    "x09": {
+      "type": "narration",
+      "text": "他叫薩羅，寫下來是四個字母：Saro。寫完，他在旁邊畫了一頭驢子，畫得很像。小龍看了很滿意，說驢子也要算。",
+      "en": "His name is Saro. He writes the four letters and draws a donkey next to them. It is a very good donkey. “We have to count the donkey, too,” says the dragon.",
+      "next": "x10"
+    },
+    "x10": {
+      "type": "branch",
+      "if": {
+        "flag": "guest-late"
+      },
+      "then": "y10",
+      "else": "x11"
+    },
+    "x11": {
+      "type": "line",
+      "speaker": "bread-girl",
+      "text": "冬天的時候你說，要這樣才不會漏掉客人。我們就天天做。你看，今天找到了一個！",
+      "en": "“You told us how to do it last winter,” says Shinny. “So we did it every day. And look! Today we found someone!”",
+      "next": "c01"
+    },
+    "y10": {
+      "type": "line",
+      "speaker": "bread-girl",
+      "text": "這個辦法我要帶回去。以後渡口來了客人，我們也這樣找。",
+      "en": "“I will take this idea home,” says Shinny. “When visitors come to the ferry, we will do the same.”",
       "next": "c01"
     },
     "c01": {
@@ -770,7 +974,7 @@
     },
     "c15": {
       "type": "line",
-      "speaker": "lulu",
+      "speaker": "lulu-grown",
       "text": "我現在九歲了，跟你出門的時候一樣大。我想過了，我沒有寫錯。……晚上要有人補啊，不然怎麼會天亮？",
       "en": "I am nine now, the same age as you were. I have thought about it, and I was not wrong. ... Someone has to mend the night. How else can the morning come?",
       "next": "c16"
@@ -784,7 +988,7 @@
     },
     "c17": {
       "type": "line",
-      "speaker": "lulu",
+      "speaker": "lulu-grown",
       "expr": "excited",
       "text": "我寫了！就是這一張！……你們不准看！",
       "en": "I did! It is on this paper! ... You can't look!",

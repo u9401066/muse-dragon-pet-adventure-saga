@@ -1,6 +1,6 @@
 /** 只保留這場需要的戰鬥大圖。地圖、裝備與共用特效另有生命週期，不在這裡移除。 */
 import type { DragonStage } from '../../../src/save/types.ts';
-import { ACTOR_ART, dragonActor, FOES, lookTextures, SCENES } from '../../../src/ui/battle-art.ts';
+import { ACTOR_ART, dragonActor, FOES, foeSkin, lookTextures, SCENES } from '../../../src/ui/battle-art.ts';
 
 type Entry = [key: string, url: string | undefined];
 type Store = {
@@ -26,7 +26,8 @@ export class BattleImages {
     const want: Entry[] = [
       ['scene-' + scene, SCENES[scene]], ...base('sylvie'), ...(special.length ? special : ordinary),
     ];
-    for (const [pose, url] of Object.entries(FOES[foe.id] ?? {})) want.push(['art-' + foe.id + '-' + pose, url]);
+    const skin = foeSkin(foe.id, scene);
+    for (const [pose, url] of Object.entries(FOES[skin] ?? {})) want.push(['art-' + skin + '-' + pose, url]);
     if (canRelease) {
       const keep = new Set(want.map(([key]) => key));
       for (const key of this.owned) if (!keep.has(key)) {

@@ -44,7 +44,7 @@ export function Lineage({ save, onLook, onReshape }: { save: SaveData; onLook?: 
     <h3>長大的路</h3>
     <ol className="stages">{STAGES.map((s, i) => { const r = RULES[s]; return <li key={s} className={i <= now ? 'got' : ''} aria-current={i === now ? 'step' : undefined}>
       <img src={forms[`stage-${s}`]} alt="" /><div><b>{STAGE_NAME[s]}{i === now && <em>現在</em>}</b>
-        <span>{r ? [`${r.level} 級`, r.hearts > 1 ? `${r.hearts} 種氣息練到 ${r.air} 級` : `1 種氣息練到 ${r.air} 級`, r.hearts > 1 ? `那 ${r.hearts} 種心石各 1 顆` : '那種心石 1 顆', r.lights ? `點亮 ${r.lights} 座燈塔` : '', r.bond ? `親密 ${r.bond}` : ''].filter(Boolean).join('・') : s === 'egg' ? '等著有人聽見牠' : '破殼而出'}</span></div></li>; })}</ol>
+        <span>{r ? [`${r.level} 級`, r.hearts > 1 ? `${r.hearts} 種氣息練到 ${r.air} 級` : `1 種氣息練到 ${r.air} 級`, r.hearts > 1 ? `那 ${r.hearts} 種心石各 1 顆` : '那種心石 1 顆', r.lights ? `點亮 ${r.lights} 座燈塔` : ''].filter(Boolean).join('・') : s === 'egg' ? '等著有人聽見牠' : '破殼而出'}</span></div></li>; })}</ol>
     <p className="soft">牠現在 {levelOf(dragon.xp)} 級。{have.length ? `已經記住${have.map((b) => BREATH[b].name).join('、')}。` : '還沒有記住任何一種氣息。'}</p>
     <h3>五種氣息</h3>
     <ul className="airs-left">{BREATHS.map((b) => { const { name, color, wakes } = BREATH[b], n = dragon.essence[b] ?? 0, v = airOf(dragon.essence, b), to = AIR_AT[v];

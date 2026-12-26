@@ -29,9 +29,9 @@ describe('smoke：心石', () => {
     expect(apply(last.save, { type: 'layer', breath: 'fire' }, T0, content).refused).toBe('not-ready');
     expect(run(last.save, day(1), ...down('fire')).dragon.hearts.fire).toBe(2);
   });
-  test('一路長到古龍：每次都用掉心石，樣子跟著心石走', () => {
+  test('親密為零也能長到古龍，每次都用掉心石，樣子跟著心石走', () => {
     let s = awake(...BREATHS);
-    s.dragon.xp = xpAt(80); s.progress.lampBase = { grade: 3, count: 5 }; s.dragon.needs.bond = 100;
+    s.dragon.xp = xpAt(80); s.progress.lampBase = { grade: 3, count: 5 }; s.dragon.needs.bond = 0;
     s.dragon.hearts = { fire: 3, wood: 2, ice: 3, wind: 2, earth: 1 };
     const seen: string[] = [];
     for (const hearts of [['fire'], ['ice', 'fire'], ['ice', 'wood', 'wind'], [...BREATHS]] as Breath[][]) { s = run(s, T0, { type: 'evolve', hearts }); seen.push(`${s.dragon.stage}:${s.dragon.look}`); }

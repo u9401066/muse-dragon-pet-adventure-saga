@@ -35,7 +35,7 @@ export function statsOf(save: SaveData, perks: Pick<Perks, 'slash' | 'breath'>):
     const base = slashDamage({ difficulty, sylvieLevel: sylvie.level, streak: 0 });
     return { base, now: base + gearPoints(base, perks.slash).points };
   };
-  const born = attuned(save), breaths = BREATHS.map((id) => { const own = born.includes(id), power = tuned(breathDamage({ stage: dragon.stage, level: levelOf(dragon.xp), mastery: forceOf(save, id), hunger: dragon.needs.hunger }) * (own ? ATTUNED : 1), perks.breath); return { id, name: BREATH[id].name, level: vigor(save, id), own, power }; });
+  const born = attuned(save), breaths = BREATHS.map((id) => { const own = born.includes(id), power = tuned(breathDamage({ stage: dragon.stage, level: levelOf(dragon.xp), mastery: forceOf(save, id) }) * (own ? ATTUNED : 1), perks.breath); return { id, name: BREATH[id].name, level: vigor(save, id), own, power }; });
   const best = breaths.reduce((a, b) => (b.power.now > a.power.now ? b : a)), plain = slashDamage({ difficulty: 2, sylvieLevel: sylvie.level, streak: 0 });
   return {
     hp: PLAYER_HP, sylvie: step(sylvie.knightXp + sylvie.battleXp, sylvie.level, knightAt), dragon: step(dragon.xp, levelOf(dragon.xp), xpAt),

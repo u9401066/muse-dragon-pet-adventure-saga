@@ -41,7 +41,7 @@
 |---|---|
 | 取得 | 答對 +1；連對第 3 題起每題 +2；最多 5 顆 |
 | 守護（2 顆） | 擋下對手的下一次攻擊，傷害為 0。蓄力不消耗護盾 |
-| 龍息（3 顆） | 幼龍攻擊，傷害依階段、熟練度、飽食度（`breathDamage`）。預設吐對手缺的氣息（`breathOf`），學會別種以後可選，顏色依實際選擇，火舌多寡依旺度 0–5，見 [`elements.md`](elements.md) |
+| 龍息（3 顆） | 幼龍攻擊，傷害依階段、等級與氣息力道（`breathDamage`）。預設吐對手缺的氣息（`breathOf`），學會別種以後可選，顏色依實際選擇，火舌多寡依旺度 0–5，見 [`elements.md`](elements.md) |
 | 合擊（5 顆） | （斬擊＋龍息）×1.5，另算破綻與本命效果。「滿月」降為 4 顆 |
 
 開啟龍息選單時暫停沙漏和答題，收起後繼續。直接用這一回合的 `cast` 試算威力，計入對手剩餘體力、破綻和裝備，土息的額外傷害已包含在內。只有能補回的體力才會在我方跳字。冰霜按沒擋住的攻擊倒數，餘火按答題倒數。選單的稱呼和圖示取自實際學到的階級。
@@ -83,7 +83,7 @@
 
 對手與真名以 `src/content/foes.json` 為準。
 
-羊皮飛龍和魔導書頁的耐久調為 128。希爾薇 3 級與熟練度、飽食全滿的少年龍，配銀脊長劍和看守人的圍巾，前三題拿滿速度加成後使用一次龍息，仍會進入第 4 題。
+羊皮飛龍和魔導書頁的耐久調為 128。希爾薇 3 級與熟練度全滿的少年龍，配銀脊長劍和看守人的圍巾，前三題拿滿速度加成後使用一次龍息，仍會進入第 4 題。
 
 塔主不用這套規則，改用「對證」（WORLD §4、§7.2）。復名的對手成為夥伴、每場可以幫忙一次，待試玩後再決定。
 
@@ -114,7 +114,7 @@
 
 | 接點 | 約定 |
 |---|---|
-| `BattlePanel` 的 props | `team`（進化階段、學科熟練度、飽食、希爾薇等級）與 `seen` 由外面傳入；每題作答呼叫一次 `onAnswer(題目, 原始選項索引)`，勝利呼叫一次 `onWin()`，離開呼叫 `onEnd(是否勝利)` |
+| `BattlePanel` 的 props | `team`（進化階段、龍的等級、氣息力道、希爾薇等級）與 `seen` 由外面傳入；每題作答呼叫一次 `onAnswer(題目, 原始選項索引)`，勝利呼叫一次 `onWin()`，離開呼叫 `onEnd(是否勝利)` |
 | 獎勵 | 經驗、金幣與星莓由 `src/save/actions.ts` 計算，戰鬥只顯示回傳的數字，不自己加 |
 | 養成要有感 | 餓肚子時龍息變弱、熟練度與進化階段提高龍息，這三項必須保留 |
 | `World.battle()`／`endBattle()` | 進出戰鬥的入口，戰鬥中地圖場景是睡著的 |
@@ -196,3 +196,27 @@
 ## 0.3.4 後的單場對照
 
 [單場試算、調整前後的對照與驗收](../assets/battle/trials/README.md)。學會冰息後能減輕兩次沒被盾擋住的攻擊，學會木息後體力剩一半以下時多回一半。天生吐息維持原效。劍技、減傷、龍息的小額加成各自在該場累計，下一場重新計算。合併時一併套用 `assets/battle/trials/skills.patch` 及 `assets/battle/trials/breath.patch`，讓技能樹與旅人手冊的說明同步。
+
+## 0.4.0 第十二題 B　龍巢與冒險分開
+
+龍巢的飽食、精神、心情與親密只供照顧和互動使用。離線不扣戰力，不加戰術料理。戰鬥端沿用原本吃飽時的數值，舊隊伍即使還傳入 `hunger` 也不影響預告、龍息或合擊。舊版的 `critRate`、`comboStreakNeeded` 只留給舊試算，現行玩法不呼叫這兩個函式。
+
+請 Claude 整合時一併套用 [養成、介面與存檔的修改](../assets/battle/nest-independent.patch)，再合併發版。只合戰鬥程式會留下營火的錯誤提示、照顧經驗與古龍親密門檻。
+
+```sh
+git apply --check assets/battle/nest-independent.patch
+git apply assets/battle/nest-independent.patch
+bun test ./tests/duel.smoke.ts ./tests/engine.edge.ts ./tests/engine.smoke.ts ./tests/stats.smoke.ts ./tests/save.smoke.ts ./tests/hearts.smoke.ts
+bun run typecheck
+```
+
+- 保留舊進度和存檔欄位。今後餵食、摸摸、玩耍、訓練與找龍都不增加冒險經驗。食物仍照常消耗，親密與日常反應仍在。
+- 古龍保留 80 級、五種氣息各達 4 級、對應心石各一顆及五座燈塔。親密為零也可進化。真名和進化之間的關係另議。
+- Muse 端同步後請用同一進度比對離線前後和跨日重送。25 級少年龍、氣息力道 50，不計裝備與共鳴，飽食 100 或 5 的基礎傷害都應為 93。
+
+## 0.4.0 四年級、六年級與國一的失名者
+
+- 38 名可交戰的失名者各用自己的失名、蓄力、復名圖。量尺在 `FOE_FRAMES`，三個姿勢共用錨點，手機窄畫面按最寬、最高的姿勢留空間。
+- 15 位新對手的蓄力紋章放在 `assets/battle/foes-040-g{4,6,7}.ts`。重擊沿用 140 毫秒命中點，每招共用一個時鐘，至多五片。格擋以盾緣為界，減少動態保留預告和換姿勢。
+- 七井礦場的老馬用獨立圖片快取，其他地點保留原馬。圖鑑、戰鬥規則與存檔仍共用信使馬代號。Claude 整合時請 `git apply assets/battle/seven-wells-horse.patch`，讓小地圖線索與戰鬥顯示同一匹馬，再執行 `bun run content` 和 `bun run objects`。
+- 驗收可跑 `bun test ./tests/duel.smoke.ts ./assets/battle/signature.smoke.ts ./assets/runtime/capacity/capacity.smoke.ts`。

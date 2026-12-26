@@ -5,7 +5,7 @@ import gear from '../../../src/content/gear.json';
 import shops from '../../../src/content/shops.json';
 import { files } from '../../../src/content/goods/index.ts';
 import { itemFileSchema, shopFileSchema } from '../../../src/content/schema.ts';
-import { breathDamage } from '../../../src/engine/battle.ts';
+import { statsOf } from '../../../src/engine/stats.ts';
 import { apply, CARE, countOf, priceFor, stockOf, taipeiDate, type GameAction } from '../../../src/save/actions.ts';
 import { settleBatch } from '../../../src/save/server.ts';
 import { defaultSave, type SaveData } from '../../../src/save/types.ts';
@@ -29,8 +29,8 @@ const buy = (id: string) => {
   return paid.save;
 };
 
-test('食物逐一買進、餵食。餓著時龍息變強，接近吃飽時預覽和結算相同', () => {
-  const power = (s: SaveData) => breathDamage({ stage: s.dragon.stage, mastery: 0, hunger: s.dragon.needs.hunger });
+test('食物逐一買進、餵食。只改龍巢的狀態，不改龍息和經驗，接近吃飽時預覽和結算相同', () => {
+  const power = (s: SaveData) => statsOf(s, { slash: 0, breath: 0 }).dragon;
   for (const i of all.filter(i => i.kind === 'food')) {
     const s = buy(i.id), action = { type: 'feed', item: i.id } as const;
     Object.assign(s.dragon.needs, { hunger: 10, mood: 10, bond: 5 });
@@ -38,8 +38,8 @@ test('食物逐一買進、餵食。餓著時龍息變強，接近吃飽時預�
     expect(refused).toBeNull();
     expect(countOf(save, i.id)).toBe(0);
     expect(save.dragon.needs).toMatchObject({ hunger: 10 + i.effect.hunger, mood: 10 + i.effect.mood, bond: 6 });
-    expect(power(save)).toBeGreaterThan(power(s));
-    expect(gains.xp).toBe(CARE.feedXp);
+    expect(power(save)).toEqual(power(s));
+    expect(gains.xp).toBe(0);
     expect(save.daily.careBond).toBe(1);
     Object.assign(s.dragon.needs, { hunger: 94, mood: 99 });
     expect(meal(s.dragon, i).text).toBe('飽食 +6　心情 +1');
@@ -58,7 +58,7 @@ test('食物逐一買進、餵食。餓著時龍息變強，接近吃飽時預�
 test('餵食與陪伴共用每日上限。超過上限仍能吃飽，隔天恢復，連線重送不重扣', () => {
   const s = buy('star-berry');
   s.dragon.needs.hunger = 10;
-  s.daily = { ...s.daily, date: taipeiDate(now), careBond: CARE.bondPerDay - 1, careXp: CARE.xpPerDay };
+  s.daily = { ...s.daily, date: taipeiDate(now), careBond: CARE.bondPerDay - 1 };
   const batch = { id: 'warm-food', actions: [{ type: 'pet' }, { type: 'feed' }] };
   const { save, refused } = settleBatch(s, batch, now, content);
   expect(refused).toEqual([null, null]);
@@ -67,7 +67,7 @@ test('餵食與陪伴共用每日上限。超過上限仍能吃飽，隔天恢�
   expect(save.dragon.xp).toBe(s.dragon.xp);
   expect(settleBatch(save, batch, now, content).save).toEqual(save);
   const next = apply(s, { type: 'feed' }, new Date('2026-12-25T16:01:00Z'), content);
-  expect(next.gains.xp).toBe(CARE.feedXp);
+  expect(next.gains.xp).toBe(0);
   expect(next.save.daily.careBond).toBe(1);
 });
 

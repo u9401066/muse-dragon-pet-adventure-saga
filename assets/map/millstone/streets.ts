@@ -52,6 +52,12 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
 
   // 門內保留家具與通行空間。在入口放一條窄織毯，石窖沿用石階。
   if (room) {
+    if (room === 'throne-hall' && zone.id === 'everlight' && textures.exists('town-hall')) {
+      g.drawImage(textures.get('town-hall').getSourceImage() as HTMLImageElement, 0, 0, w*T, h*T);
+      wash(6.5*T, 3*T-4, 37, 10, '#22130ece');
+      g.restore();
+      return el;
+    }
     masonry(g, zone, textures);
     const [sx,sy] = zone.spawn, x = (sx + .5)*T;
     const dye = ({millstone:'#8c4224', everlight:'#813022', 'three-lamps-harbor':'#245666',
@@ -73,6 +79,25 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
     g.restore(); return el;
   }
 
+  // 廣場的石板比街上的大一號。紋理沿用城內座標，跨格保持接縫連續。
+  if (art.extras?.includes('paving') && textures.exists('town-paving')) {
+    const paving = textures.get('town-paving').getSourceImage() as HTMLImageElement;
+    const boundary = zone.id === 'everlight' ? 16 : h;
+    for (const [from, to, span] of [[0,boundary,5*T],[boundary,h,3*T]] as const) {
+      if (from >= to) continue;
+      g.save();
+      g.beginPath();
+      for (let r=from;r<to;r++) for (let c=0;c<w;c++) {
+        if (at(c,r) === ':') g.rect(c*T, r*T, T, T);
+      }
+      g.clip();
+      g.globalAlpha = .68;
+      for (let y=from*T; y<to*T; y+=span) for (let x=0; x<w*T; x+=span) {
+        g.drawImage(paving, x, y, span, span);
+      }
+      g.restore();
+    }
+  }
   fringe(g, zone, north, Math.round(el.height / (scale*T)) - north - h, wash, stamp, side);
 
   // 讓巷道顏色隨地景變化。在泥路兩側加上細碎的礫石與淺溝，保留車轍。

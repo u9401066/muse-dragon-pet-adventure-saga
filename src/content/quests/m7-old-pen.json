@@ -30,7 +30,7 @@
     "waiting-man": "喝茶的人",
     "william": "爸爸",
     "mona": "媽媽",
-    "lulu": "露露"
+    "lulu-grown": "露露"
   },
   "beats": [
     {
@@ -834,7 +834,7 @@
     },
     "d18d": {
       "type": "line",
-      "speaker": "lulu",
+      "speaker": "lulu-grown",
       "text": "我也要去！我要做什麼？我九歲了！……快要九歲了！",
       "en": "I'm coming, too! What can I do? I'm nine! Well, nearly nine!",
       "next": "d18e"

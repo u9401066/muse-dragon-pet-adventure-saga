@@ -417,6 +417,7 @@
     "d05k": {
       "type": "line",
       "speaker": "elaine",
+      "expr": "exposed",
       "text": "我知道。我站在樹下，數你們的燈，數到每一盞都進了屋子才走。我想過要喊。我怕我一喊，大家會在黑黑的山坡上跑起來。",
       "en": "I know. I stood under the tree and counted your lamps until every one was inside. I wanted to shout. But I was afraid that people would start to run on that dark hill.",
       "listen": "shout",
