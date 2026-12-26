@@ -664,6 +664,12 @@
       "type": "narration",
       "text": "柱子上面寫著「晚梨村」。頂門的人剛好面對著那三個字，裴兒的爸爸和歐珀一人站一邊，替他扶著。",
       "en": "The sign says “Late Pear Village.” Opal and Perle's father stand next to the post and hold it.",
+      "next": "c05a"
+    },
+    "c05a": {
+      "type": "narration",
+      "text": "哈莫從口袋拿出一張摺得小小的紙，說要領回他寄放的鐵鎚。布蘭兩隻手都在門上，叫他自己去拿。他在柱子腳下敲進兩塊木頭，柱子就不滑了。",
+      "en": "Hammo takes out a small folded paper. He wants his hammer back. Bran’s hands are both on the door, so he tells him to get it himself. Hammo knocks two pieces of wood under the post, and it stops slipping.",
       "next": "c06"
     },
     "c06": {

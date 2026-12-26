@@ -24,7 +24,8 @@
     "old-courier": "老信使",
     "kober": "寇爾",
     "doss": "朵絲",
-    "lost-courier-horse-restored": "信使馬"
+    "lost-courier-horse-restored": "信使馬",
+    "cyrus": "賽勒斯"
   },
   "beats": [
     {
@@ -872,6 +873,51 @@
       "speaker": "conrad",
       "text": "這次他扶著牌子，又問我了。他問，這一支會不會再拆掉？……我想了很久。我說，誰要拆，叫他先來找我。",
       "en": "This time, the same child held the sign and asked me again. “Will you take this one down, too?” I thought for a long time. I said, “If anyone wants to, they must talk to me first.”",
+      "next": "d04a"
+    },
+    "d04a": {
+      "type": "narration",
+      "text": "隔著兩排毯子有人在問話，聲音你認得。賽勒斯蹲在地上，手上拿著一張單子，是照康拉的簿子抄下來的，十二戶，每一戶後面都寫著「待問」。",
+      "en": "Two rows away, someone is asking a question. You know that voice. Cyrus is down on the floor with a list from Conrad’s notebook. Twelve homes, and each one says “ask again.”",
+      "next": "d04b"
+    },
+    "d04b": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "請問，您太太叫什麼名字？……不急。您慢慢想，我坐在這裡等。",
+      "en": "May I ask your wife’s name? ... There’s no hurry. Take your time. I’ll sit here and wait.",
+      "next": "d04c"
+    },
+    "d04c": {
+      "type": "narration",
+      "text": "那是說太太切蔥會哭的老先生。他說，上次有個小夥子陪他坐到天黑，他也沒有想出來。賽勒斯說，他知道。他把袍子拉一拉，就坐在地板上了。",
+      "en": "It is the old man whose wife cried when she cut onions. He says a young man once sat with him until dark, and he still could not remember. Cyrus says he knows. He sits down on the floor.",
+      "next": "d04d"
+    },
+    "d04d": {
+      "type": "line",
+      "speaker": "perle",
+      "text": "哥哥，他在問你那十二戶。他昨天就開始問了。他昨天就開始問了喔。",
+      "en": "Conrad, he’s asking your twelve homes. He started yesterday. He started yesterday, you know.",
+      "next": "d04e"
+    },
+    "d04e": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "……他沒有先跟我說。從前他要問誰，都是叫人家站到他桌子前面去。",
+      "en": "... He didn’t tell me first. Before, when he wanted to ask someone, they had to come and stand at his desk.",
+      "next": "d04f"
+    },
+    "d04f": {
+      "type": "narration",
+      "text": "康拉看了一會兒，沒有走過去。他把那塊梨子吃完，湯匙放好，才跟裴兒說，那位老先生左邊的耳朵聽不見，叫他換到右邊坐。",
+      "en": "Conrad watches for a while. He does not go over. He finishes the pear and puts down his spoon. Then he tells Perle, “That man can’t hear on his left side. Tell him to sit on the right.”",
+      "next": "d04g"
+    },
+    "d04g": {
+      "type": "narration",
+      "text": "裴兒跑過去說了，又跑回來。賽勒斯站起來，換到右邊坐下，往你們這裡看了一眼。康拉已經轉過去，在幫媽媽摺毯子了。",
+      "en": "Perle runs over, tells him, and runs back. Cyrus gets up and moves to the right side. He looks your way. Conrad has already turned around to help his mother with a blanket.",
       "next": "d05"
     },
     "d05": {

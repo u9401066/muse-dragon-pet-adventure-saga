@@ -522,6 +522,19 @@
       "type": "narration",
       "text": "康拉的手還按在那一行上，沒有放開。他用另外一隻手去抹眼睛，把木屑都抹到臉上了。",
       "en": "Conrad still has one hand on the line. He wipes his eyes with the other one, and now there is wood dust all over his face.",
+      "next": "c16a"
+    },
+    "c16a": {
+      "type": "line",
+      "speaker": "conrad",
+      "text": "那天晚上的事，我還沒有想好要跟您說什麼。……可是這一行是真的。我先按著。",
+      "en": "I still don’t know what to say to you about that night. ... But this line is true. I’ll hold it for now.",
+      "next": "c16b"
+    },
+    "c16b": {
+      "type": "narration",
+      "text": "賽勒斯點點頭，沒有再說話。康拉也沒有把手拿開，按到那六個字全都乾了，才下樓去看他的柱子。",
+      "en": "Cyrus nods and says nothing more. Conrad keeps his hand there until the ink is dry. Then he goes down to check on his post.",
       "next": "c17"
     },
     "c17": {
