@@ -1,0 +1,172 @@
+{
+  "questId": "m4-month-of-water",
+  "title": "學徒替米菈家挑水",
+  "curriculum": [
+    "社 Ba-II-1",
+    "綜 Bb-II-2",
+    "數 S-4-3"
+  ],
+  "grade": 4,
+  "thread": "main",
+  "act": 8,
+  "status": "published",
+  "zone": "seven-wells",
+  "giver": "米菈的媽媽",
+  "note": "米菈家不肯收你的麥子。她們住在坡上，一天要用十桶水，你想替她們挑。",
+  "needs": [
+    "done:m4-three-sacks"
+  ],
+  "cast": {
+    "mira": "米菈",
+    "mira-mother": "米菈的媽媽",
+    "torben": "托本",
+    "hunt": "杭特",
+    "evan": "艾文",
+    "granny": "艾文的阿嬤",
+    "four-family": "六口人家的爸爸",
+    "dirk": "達克",
+    "hemm": "赫姆",
+    "cook": "伙房的大嬸"
+  },
+  "beats": [
+    {
+      "object": "first-well",
+      "at": "a01",
+      "until": "b01",
+      "objective": "米菈家不肯收你的麥子。先去第一口井，替她們挑水，一天十桶"
+    },
+    {
+      "object": "mira-mother",
+      "at": "b01",
+      "until": "c01",
+      "objective": "把表收起來。去米菈家，這次先問，不要先說"
+    },
+    {
+      "object": "hunt",
+      "at": "c01",
+      "until": "d01",
+      "objective": "一家一家去問：要怎麼量，你才會相信？先去問杭特"
+    },
+    {
+      "object": "old-slip-box",
+      "at": "d01",
+      "objective": "達克要找一張舊的秤圖。去伙房，請那個舊箱子幫忙找"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "mira-mother",
+      "talk": [
+        "食飽未？……水缸是滿的，你坐一下再走。"
+      ]
+    },
+    {
+      "object": "hemm",
+      "talk": [
+        "我又想起來一點點。那個碼頭有好多蘆葦，風一吹，就像有人在講悄悄話。……名字？還是想不起來。"
+      ]
+    },
+    {
+      "object": "old-anchor-ring",
+      "talk": [
+        "原來是綁船的。這塊石頭是從前的運礦隊帶回來的，不知道為什麼帶回來。鐵環上，繩子磨過的地方還亮亮的。"
+      ]
+    },
+    {
+      "object": "evan",
+      "talk": [
+        "我阿嬤說，她昨天晚上做夢，夢到秤會唱歌。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "第四口井離米菈家最近，可是它的水最冷，一進十一月就結了冰。坡上的人要提水，得走到廣場的第一口井，一趟兩百步，回去全是上坡。", "en": "Well Four is near Mira's house. But it is ice now. So they must go to Well One. It is two hundred steps, and all the way up.", "next": "a02"},
+    "a02": {"type": "narration", "text": "你把扁擔放到肩膀上，兩頭各掛一個桶子。桶子裝滿了，你站不起來。你倒掉一半，再試一次，搖搖晃晃地站起來了。", "en": "You put a long stick on your back. There is a bucket on each end. They are full. You cannot stand up. You pour out half. Now you can.", "next": "a03"},
+    "a03": {"type": "line", "speaker": "dragon", "text": "我負責喊一二一二。一，二，一，二……等一下，你怎麼往左邊走？", "en": "I will count for you. One, two, one, two... Wait, why are you going left?", "next": "a04"},
+    "a04": {"type": "narration", "text": "是桶子要往左邊走的，你跟著它走。水潑出來，灑在你的鞋子上，馬上結成一層薄冰。走到米菈家門口，兩個半桶水，剩下兩個小半桶。", "en": "The buckets go left, and you go with them. Water falls on your shoes. It turns to ice. At Mira's door, there is only a little water left.", "next": "a05"},
+    "a05": {"type": "line", "speaker": "mira-mother", "text": "……放那邊就好。", "en": "You can put it there.", "next": "a06"},
+    "a06": {"type": "narration", "text": "她沒有說不要，也沒有說謝謝。你把水倒進門口的水缸，水缸好大，倒進去連底都蓋不滿。你拿起扁擔，往坡下走，準備挑第二趟。", "en": "She does not say no. She does not say thank you. You pour it into a very big jar. You go back down the hill for more.", "next": "t01"},
+    "t01": {"type": "tale", "title": "一天十桶", "text": "你把扁擔架在肩膀上，一趟一趟走。第一天，你挑到天黑。\n\n十桶水，大人挑五趟就夠了，你挑了十六趟。晚上脫下手套，手心破了兩個洞，肩膀上有一條紅紅的印子，碰到衣服就痛。希爾薇替你擦藥，擦得很慢。\n\n「要不要我去挑？」她問。\n\n「不要。」你說。\n\n她點點頭，把藥蓋好，沒有再問。\n\n第二天，你學會了走小步，水就不會潑出來。第三天，你學會在哪一塊石頭旁邊可以休息。第四天，手不破了，變成硬硬的。\n\n身體忙著挑水，腦袋就空了下來。腦袋一空，你又開始想辦法了。\n\n你想，搶糧是因為沒有人看秤，那就排一個人看秤。怕看秤的人偷懶，就再排一個人看他。四十八戶，分成四組，一組十二戶，照號碼排隊，誰也不能插隊。插隊的人，下次排最後。\n\n你越想越覺得好，挑水的時候都在笑。\n\n第七天晚上，你把這個辦法畫成一張表，有格子，有箭頭，還塗了顏色。第二天一早，你就拿著它，一家一家去說。\n\n第一家說：「好，照你的。」\n\n第二家說：「你決定就好。」\n\n第三家沒有看表，他說：「學徒做的，不會錯。」說完，眼睛看著旁邊。\n\n第四家的門沒有開。\n\n第五家是托本。他剛從坑裡出來，臉上都是灰，站在路邊聽你說。你說得很快，把每一個箭頭都解釋了一次。\n\n他聽完了，把帽子轉了一圈。\n\n「你又想好了。」他說。\n\n他的聲音沒有生氣，說完就走上坡去了。你站在那裡，手裡拿著那張塗了三種顏色的表。風吹過來，紙在你手上啪啦啪啦地響。", "glossary": [{"word": "扁擔", "meaning": "挑東西用的長木棍，兩頭各掛一樣東西"}, {"word": "插隊", "meaning": "沒有照順序，擠到別人前面去"}], "next": "a07"},
+    "a07": {"type": "line", "speaker": "dragon", "text": "他這樣說，是說你很厲害嗎？", "en": "Did he mean you are smart?", "next": "a08"},
+    "a08": {"type": "narration", "text": "「不是。」你說。你想了整整一個上午，挑了四趟水，才想出來他是什麼意思。那張表上有四十八戶，沒有一格是別人想的。", "en": "\"No,\" you say. You think about it all morning. There are forty-eight houses on your chart. But every idea on it is yours.", "next": "a09"},
+    "a09": {"type": "line", "speaker": "sylvie", "text": "那下一次，可以先不要想好。", "en": "Then next time, do not have the answer first.", "next": "a10"},
+    "a10": {"type": "narration", "text": "那要做什麼呢？你想起那天晚上希爾薇說過的話：你要去問他們。你把表摺起來，摺得很小，放到書包最底下。", "en": "Then what do you do? You think of Sylvie's words. \"Ask them.\" You make the chart very small. You put it at the bottom of your bag.", "next": "b01"},
+    "b01": {"type": "narration", "text": "第十四天，你挑完最後一桶，沒有馬上走。你站在米菈家門口，把鞋子上的雪踢乾淨，敲了三下。你平常倒了水就走，這是第一次敲門。", "en": "It is day fourteen. You bring the last bucket. You do not go away. You clean the snow off your shoes. You knock three times.", "next": "b02"},
+    "b02": {"type": "narration", "text": "門開了。你本來準備了好多話，看到她，一句也沒有說出來。最後你問：「我可以進去坐一下嗎？」", "en": "The door opens. You had many things to say. You forget them all. \"Can I come in for a little?\" you ask.", "next": "b03"},
+    "b03": {"type": "line", "speaker": "mira-mother", "text": "食飽未？進來坐，外面風大。", "en": "Tsia̍h-pá--buē? Come in and sit down. It is cold out there.", "next": "b04"},
+    "b04": {"type": "narration", "text": "她倒了一杯溫水給你。水是你剛剛挑來的。桌上有兩個碗，裡面的南瓜糊很稀，看得見碗底。她把碗收到架子上，好像不想讓你看見。", "en": "She gives you a cup of warm water. It is the water from your bucket. There are two bowls on the table. The soup in them is very thin.", "next": "b05"},
+    "b05": {"type": "narration", "text": "米菈坐在床上補襪子。幼龍把鼻子伸到架子上聞，米菈抬起頭，兩隻手在胸前交叉，用力打開，又交叉。那是在說：不行，不可以。", "en": "Mira is on her bed. The dragon wants to smell the bowls. Mira makes an X with her arms. She does it again. It means, \"No! Do not do that!\"", "next": "b06"},
+    "b06": {"type": "narration", "text": "你看著她的手。你看過這個手勢。那天早上在廣場，她站在隊伍的另一頭，就是這樣比的，比了好幾次。你還學著比回去。", "en": "You look at her arms. You know that X. She made it in the square that morning. She made it again and again. You did it back to her.", "next": "b07"},
+    "b07": {"type": "narration", "text": "杯子裡的水忽然變得很燙，其實它沒有變。你用兩隻手捧著，低著頭，不知道該把眼睛放在哪裡。", "en": "The cup feels very hot. It is not hot. You look down. You do not know where to look.", "next": "b08"},
+    "b08": {"type": "choice", "prompt": "這次你要先問。你問米菈的媽媽哪一句話？", "options": [{"text": "「那一勺，您早就知道了嗎？」", "next": "b-know"}, {"text": "「那天，您為什麼沒有說話？」", "next": "b-quiet"}]},
+    "b-know": {"type": "line", "speaker": "mira-mother", "text": "知道。三年前，我就秤出來了。那三顆石頭，我磨了一個冬天，就是想確定不是自己弄錯。", "en": "Yes. I knew three years ago. I made those three stones to be sure. I did not want to be wrong.", "next": "b-go"},
+    "b-quiet": {"type": "line", "speaker": "mira-mother", "text": "那個人罵的話，有一半我自己也想過。所以我不知道要怎麼回他。……那一勺，我三年前就秤出來了。", "en": "I had the same thoughts as that man. So I did not know what to say. I found that spoon three years ago.", "next": "b-go"},
+    "b-go": {"type": "narration", "text": "三年。你張開嘴巴，想問她為什麼不講。你想起托本說的話，就把嘴巴閉起來，等著。外面的風把門吹得喀喀響，響了好幾次。", "en": "Three years! You want to ask her why. Then you think of Torben. You close your mouth. You wait.", "next": "b09"},
+    "b09": {"type": "line", "speaker": "mira-mother", "text": "我也會算。從他換新秤，到大歉收那一年，三年，三十六個月。四十八戶，一共被多拿了六袋。", "en": "I can count, too. From the new scale to the bad year was thirty-six months. He took six sacks from us.", "next": "b10"},
+    "b10": {"type": "line", "speaker": "mira-mother", "text": "然後，他半夜送來三十袋。", "en": "And then, one night, he sent us thirty.", "next": "b11"},
+    "b11": {"type": "narration", "text": "她把手放在桌上，左手張開，右手也張開，好像兩邊各放著一樣東西。你在心裡算。三十減六。你算得出來，可是你不知道算出來以後，要拿它怎麼辦。", "en": "She opens her two hands on the table. Thirty take away six. You know the answer. But what do you do with it?", "next": "b12"},
+    "b12": {"type": "line", "speaker": "mira-mother", "text": "那年米菈三歲，發燒，一直睡。沒有那三十袋，我們家撐不到春天。那六袋是真的，三十袋也是真的，我每個月站在大秤前面，兩樣都想到。", "en": "Mira was three. She was very sick. Without that grain, we do not live until spring. The six are true. The thirty are true. I thought of both, every month.", "next": "b13"},
+    "b13": {"type": "line", "speaker": "mira-mother", "text": "他救過我們，他應該不是壞人。他一定也很難開口。我想，這個月他就會說了吧。這個月沒有，那就下個月。", "en": "He saved us. I do not think he is a bad man. It must be hard for him to say. I thought, \"Maybe he will tell us this month.\" Then I waited for the next month.", "next": "b14"},
+    "b14": {"type": "line", "speaker": "mira-mother", "expr": "gentle", "text": "所以我們在等他自己說。", "en": "So we were waiting. We wanted him to say it himself.", "next": "b15"},
+    "b15": {"type": "narration", "text": "你一句話也接不上來。你有一枝筆、一本手札、一百零八張單子，裡面沒有一個字可以用在這裡。你把那杯水喝完，喝得很慢。", "en": "You have a pen, a notebook, and 108 papers. There is no word in them for this. You drink your water slowly.", "next": "b16"},
+    "b16": {"type": "branch", "if": {"flag": "named-mira"}, "then": "b-said", "else": "b-stood"},
+    "b-said": {"type": "line", "speaker": "mira", "text": "你下次要念，念你自己的名字好不好？", "en": "Next time, read out your own name. OK?", "next": "b17"},
+    "b17": {"type": "narration", "text": "她說得很小聲，手上的針沒有停。你點頭。你本來想說「對不起」，那三個字卡在喉嚨裡，你怕說出來，她就要說「沒關係」。", "en": "She says it softly. She does not stop sewing. You nod. You want to say sorry. But then she must say, \"It is OK.\" And it is not.", "next": "b-out"},
+    "b-stood": {"type": "line", "speaker": "mira", "text": "我爸爸站出來的時候，手在抖。只有我看到，因為我站在他後面。", "en": "My dad's hands were shaking that day. Only I saw it. I was behind him.", "next": "b18"},
+    "b18": {"type": "narration", "text": "她說得很小聲，手上的針沒有停。你點頭。你本來想說「對不起」，那三個字卡在喉嚨裡，你怕說出來，她就要說「沒關係」。", "en": "She says it softly. She does not stop sewing. You nod. You want to say sorry. But then she must say, \"It is OK.\" And it is not.", "next": "b-out"},
+    "b-out": {"type": "narration", "text": "你站起來，說出口的是：「明天的水，我會早一點挑來。」米菈的媽媽送你到門口，替你把圍巾拉好，說：「寬寬仔行。」那是叫你慢慢走。", "en": "You stand up. \"I will bring the water early tomorrow,\" you say. She walks you to the door. \"Khuann-khuann-á kiânn,\" she says. It means, \"Walk slowly.\"", "next": "c01"},
+    "c01": {"type": "narration", "text": "第二天，你去找杭特。這一次你手上什麼也沒有，連筆都放在口袋裡。杭特看看你的手，又看看你的背後，好像在找那張表。", "en": "The next day, you go to Hunt. You have nothing in your hands. He looks for your chart.", "next": "c02"},
+    "c02": {"type": "narration", "text": "「我不是來說的，」你說，「我來問的。」你坐下來。杭特把鎚子放下，兩腳分開站著，像站在一艘會搖的船上，想了好久。", "en": "\"I am not here to tell you things,\" you say. \"I am here to ask.\" You sit down. Hunt puts down his hammer. He thinks for a long time.", "next": "c03"},
+    "c03": {"type": "line", "speaker": "hunt", "text": "我一直站在隊伍後面，看不到秤桿。書吏說平了，我就當作平了。九年，我一次也沒有看到過。", "en": "I always stand at the back. I cannot see the scale. The scribe says it is right. So I say, OK. I never saw it. Not in nine years.", "next": "c04"},
+    "c04": {"type": "choice", "prompt": "杭特說完了。你要再問他哪一句？", "options": [{"text": "「那要怎麼量，你才會相信？」", "next": "c-h-how"}, {"text": "「看不到，你怎麼沒有說？」", "next": "c-h-why"}]},
+    "c-h-how": {"type": "line", "speaker": "hunt", "text": "我要自己看得到秤桿。不要放在桌子上，掛高一點，掛在井口那麼高，站在最後面也看得見。", "en": "I want to see it myself. Do not put it on a table. Hang it up high. Then I can see it from the back.", "next": "c-evan"},
+    "c-h-why": {"type": "line", "speaker": "hunt", "text": "……我怕說了，別人會覺得我在懷疑大人。後來每個人都不說，我就以為，只有我看不到。", "en": "I was afraid. People may think, \"He does not trust Lord Glenn.\" Nobody else said it. So I thought it was only me.", "next": "c05"},
+    "c05": {"type": "line", "speaker": "hunt", "text": "掛高一點就好了。掛在井口那麼高，站在最後面也看得見。", "en": "Hang it up high. That is all. Then I can see it from the back.", "next": "c-evan"},
+    "c-evan": {"type": "narration", "text": "你走到艾文家。艾文的阿嬤坐在門口，在膝蓋上剝豆子，剝得又快又準。你還沒有開口，她就把臉轉了過來。", "en": "You go to Evan's house. His grandma is by the door. She is working on some beans. She turns her face to you.", "next": "c06"},
+    "c06": {"type": "line", "speaker": "granny", "text": "挑水的那個孩子來了。你的腳步聲變重了，左腳比右腳重，左邊的桶子裝得比較滿。", "en": "It is the child with the water. Your steps are heavy now. Your left bucket is too full.", "next": "c07"},
+    "c07": {"type": "line", "speaker": "evan", "text": "阿、阿嬤，他要問妳，秤要怎麼量，妳才會相信。", "en": "Grandma, he has a question. How can you trust the scale?", "next": "c08"},
+    "c08": {"type": "line", "speaker": "granny", "text": "我看不見，你們掛再高，我也看不見。大家都說「平了」，我只好點頭。我想要用聽的。", "en": "I cannot see. You can hang it as high as you like! I want to hear it.", "next": "c09"},
+    "c09": {"type": "choice", "prompt": "用聽的秤？你要再問她哪一句？", "options": [{"text": "「平的時候，要是什麼聲音？」", "next": "c-g-sound"}, {"text": "「聽得出來少一勺嗎？」", "next": "c-g-spoon"}]},
+    "c-g-sound": {"type": "line", "speaker": "granny", "expr": "smile", "text": "平的時候，要沒有聲音。在動就響，停了就安靜。一屋子人都安靜下來，那就是平了，多好聽。", "en": "When it is even, there is no sound. It rings when it moves. It stops, and we are all quiet. I like that.", "next": "c-bell"},
+    "c-g-spoon": {"type": "line", "speaker": "granny", "expr": "smile", "text": "一勺啊？一勺掉下去，就跟這顆豆子一樣。你聽。……響的那一下，我比你們誰都清楚。", "en": "One spoon? It is like this bean. Listen. I can hear it better than all of you.", "next": "c-bell"},
+    "c-bell": {"type": "narration", "text": "艾文忽然跑進屋子，拿出一個小鈴鐺。那匹信使馬在礦場養傷，牠把鈴鐺留在艾文手上，怎麼樣也不肯再掛回去。搖一下，叮鈴，很細，傳得很遠。", "en": "Evan runs in. He comes back with a little bell. It is from the lost horse. The horse gave it to him. Ting! It is a small sound, but it goes far.", "next": "c10"},
+    "c10": {"type": "line", "speaker": "evan", "text": "掛、掛在秤桿上，秤一動，它就會響！", "en": "We can put it on the scale! The scale moves, and it rings!", "next": "c11"},
+    "c11": {"type": "narration", "text": "最後一家，你在門口站了比較久。上次你拿著表來，他只開了一條縫。這次你先敲門，再往後退兩步，讓他看見你手上什麼都沒有。", "en": "You stand at the last door for a long time. You knock. Then you step back. You show him your empty hands.", "next": "c12"},
+    "c12": {"type": "line", "speaker": "four-family", "text": "……又要來念我拿了幾袋嗎？我知道，三袋。我每天晚上都有數。", "en": "Do you want to tell me again? I know. Three sacks. I count them every night.", "next": "c13"},
+    "c13": {"type": "choice", "prompt": "他沒有關門。你要怎麼問？", "options": [{"text": "「那天早上，你在怕什麼？」", "next": "c-f-fear"}, {"text": "「你想怎麼量？」", "next": "c-f-how"}]},
+    "c-f-fear": {"type": "line", "speaker": "four-family", "text": "怕那是最後一次。你有沒有聽過小孩半夜餓醒，不敢哭，自己咬袖子？大歉收那年，我聽了一個月。", "en": "I was afraid. I thought it was the last time. In the bad year, my little boy was hungry at night. He did not cry. He bit his sleeve.", "next": "c14"},
+    "c14": {"type": "narration", "text": "你沒有聽過。你站在那裡，不知道要說什麼，就沒有說。他摸摸後腦，自己把話接了下去。", "en": "You never heard that. You do not know what to say. So you say nothing. He rubs his head. Then he talks again.", "next": "c-f-how"},
+    "c-f-how": {"type": "line", "speaker": "four-family", "text": "……要我說的話，讓最後一家先秤。那天我是第一個，我沒有回頭看。要是最後一家先拿，前面的人就會好好排，好好量。", "en": "Let the last house go first. I was the first one that day. I did not look back. If the last house goes first, we will all be careful.", "next": "c15"},
+    "c15": {"type": "narration", "text": "他說完，自己也愣了一下，好像沒有想到這句話是從他嘴裡說出來的。他又小聲說，他想還，可是不知道要拿去還給誰。", "en": "He stops. He did not know he had that idea. \"I want to give the sacks back,\" he says softly. \"But who do I give them to?\"", "next": "c16"},
+    "c16": {"type": "line", "speaker": "sylvie", "text": "這個，你也可以拿去問大家。", "en": "You can ask everyone that, too.", "next": "c17"},
+    "c17": {"type": "narration", "text": "你一家一家問下去。有人說要在白天量，有人說要量兩次，數井的女孩說要站在箱子上才看得到。大家想圍著秤看，達克找來一條晒衣服的繩子，三十二步長。", "en": "You ask every house. \"Weigh it in the day.\" \"Weigh it two times.\" They all want to stand around the scale. Dirk has a rope. It is thirty-two steps long.", "next": "c18"},
+    "c18": {"type": "choice", "prompt": "三十二步的繩子，要圍成一塊長方形或正方形的地。怎麼圍，裡面可以站最多人？", "options": [{"text": "長十四步，寬兩步", "next": "c-r-thin"}, {"text": "長十二步，寬四步", "next": "c-r-thin"}, {"text": "四邊都是八步", "next": "c-r-sq"}]},
+    "c-r-thin": {"type": "narration", "text": "你們真的用腳去走走看。繩子一樣長，可是圍得又扁又長的時候，裡面擠得轉不了身。試到四邊都一樣長，八步乘八步，位子最多。", "en": "You try it with your feet. The rope is the same. But a long, thin shape has no room. Then you make a square, eight by eight. That is the best.", "next": "c-r-sq"},
+    "c-r-sq": {"type": "narration", "text": "八乘八，六十四格。要是圍成長十四步、寬兩步，只有二十八格。繩子一樣長，圍出來的地方差了一倍多。大家在雪地上踩踩看，都說方的好。", "en": "Eight by eight is sixty-four. Fourteen by two is only twenty-eight. The rope is the same, but the square has more room.", "next": "t02"},
+    "t02": {"type": "tale", "title": "挑了二十九天的水", "text": "水還是要挑。\n\n下雪的時候挑，刮風的時候也挑。你每天敲一家的門，挑十桶水，晚上把聽到的話寫進手札。你的手札又開始有問號了，有的後面有答案，有的沒有。\n\n有一天，你挑到第六趟，發現第七桶已經裝滿了，放在井邊等你。旁邊沒有人，雪地上有一排腳印，左腳有一點拖。那是赫姆。\n\n又過了兩天，扁擔的一頭多了一團布，墊在肩膀上剛剛好，不會痛。布是伙房的，聞起來有洋蔥味。\n\n昆恩開始在你休息的那塊石頭旁邊掃雪。他說他只是剛好路過。那個地方，誰也不會剛好路過。\n\n你走在路上，聽見有人對著米菈家的窗戶說：「今天很冷喔。」說完就快步走掉，耳朵紅紅的。過了一會兒，窗戶裡面有人小聲回答：「對啊。」那個人已經走遠了，沒有聽見。第二天，他又說了一次，這次走得比較慢。\n\n米菈有時候會坐在門口數桶子。\n\n「九。」她說。\n\n「還有一桶。」你說。\n\n這就是你們一整天說的話。你覺得這樣很好，比沒有好。\n\n第二十九天，你挑到最後一桶，走到坡頂，停下來喘氣。你回頭看，才發現這條路上的雪，被踩出一條細細的小路，從井邊一直彎到米菈家門口。\n\n幼龍在後面說，牠算過了，二十九天，一天十桶，一共是兩百九十桶。\n\n「你怎麼算出來的？」你問牠。\n\n「我用問的。」牠說，「我問米菈。」", "glossary": [{"word": "路過", "meaning": "剛好經過"}], "next": "d01"},
+    "d01": {"type": "narration", "text": "辦法慢慢有樣子了，就差一把秤。達克記得從前有一張秤圖，不知道收到哪裡去了。你們走進伙房，舊箱子看見你，很高興地把蓋子打開。", "en": "Now they have a plan. They need a scale. Dirk wants to find an old picture of one. You go to the box in the kitchen. It is happy to see you.", "next": "d02"},
+    "d02": {"type": "narration", "text": "「對單子嗎？要對哪一年的？」牠問。達克說，要很久以前的，十五年以上。箱子想了一會兒，把頭伸到自己肚子最底下，翻了好久。", "en": "\"Which year?\" asks the box. \"A long time ago,\" says Dirk. \"Fifteen years or more.\" The box looks deep in its own belly.", "next": "d03"},
+    "d03": {"type": "narration", "text": "牠吐出三樣東西。第一樣是秤圖。第二樣是一疊綁得很緊的帳，繩子從來沒有解開過。第三樣是一張黃黃的領水單。", "en": "It gives you three things. The first is the picture of a scale. The second is some papers, tied up with string. The third is an old water sheet.", "next": "d04"},
+    "d04": {"type": "line", "speaker": "dirk", "text": "這一疊……是那年冬天的帳。十五年前的，那年冬天。我們照規矩送去衡塔，過了一個月，它就自己回來了，裡面夾著這張紙條。", "en": "These are the papers from that winter. It was fifteen years ago. We sent them to the Grain Tower. A month later, they came back. There was a note in them.", "next": "p01"},
+    "p01": {"type": "passage", "title": "退回來的帳", "text": "七井礦場　四百一十二年的帳\n九月，麥子四十八袋，炭六十簍。（衡塔已收）\n十月，麥子四十八袋，炭七十簍。（衡塔已收）\n十一月，麥子四十八袋，炭九十簍。（衡塔已收）\n十二月，麥子四十八袋，炭一百二十簍。補屋頂的木板二十片。（退回）\n四百一十三年一月，麥子四十八袋，炭一百二十簍。（衡塔已收）\n（十二月這一頁沒有拆開過的痕跡。上面夾著一張回條，寫在領糧單的背面：）\n那年冬天的帳，不用再送來了。\n葛", "glossary": [{"word": "簍", "meaning": "竹子編的大籃子"}, {"word": "痕跡", "meaning": "做過一件事以後留下來的印子"}], "questions": [{"id": "m4-month-of-water-p01-1", "level": "retrieve", "prompt": "哪一個月的帳，被衡塔退了回來？", "choices": ["九月", "十一月", "十二月", "隔年一月"], "answer": 2, "explanation": "別的月份後面都寫「衡塔已收」，只有十二月寫著「退回」。"}, {"id": "m4-month-of-water-p01-2", "level": "infer", "prompt": "十二月的帳，和別的月份比起來怎麼樣？", "choices": ["很普通，沒有什麼問題", "麥子突然少了一大半", "數目算錯了好幾個地方", "字都寫得太小，看不清楚"], "answer": 0, "explanation": "麥子一樣是四十八袋，天冷炭用得多一點，跟一月一樣。帳本身沒有奇怪的地方。"}, {"id": "m4-month-of-water-p01-3", "level": "interpret", "prompt": "別的月份都收，只有這一份沒拆就退回來。葛蘭大人最可能是怎麼樣？", "choices": ["他那個月剛好沒有空", "他覺得炭用得太多了", "他忘了十二月有幾天", "他不想看那年的事"], "answer": 3, "explanation": "他沒有打開看，也沒有說哪裡寫錯，只說「不用再送來」。他不想看的，是那個冬天。"}], "next": "d05"},
+    "d05": {"type": "narration", "text": "你把回條跟布告板上的信放在一起。「葛」字最後一橫的尾巴，都往外面推出去一點點。是同一個人寫的。", "en": "You put the note next to the letter from the board. Look at the name. The last line goes out a little, on both. The same man wrote them.", "next": "d06"},
+    "d06": {"type": "line", "speaker": "sylvie", "text": "那年冬天，發生了什麼事？", "en": "What happened that winter?", "next": "d07"},
+    "d07": {"type": "line", "speaker": "dirk", "text": "那年冬天啊……啊，這個秤圖！你們看，木頭這樣接，我就說我記得有這一張！", "en": "That winter... oh, look! The picture of the scale! I knew it was here!", "next": "d08"},
+    "d08": {"type": "narration", "text": "他說得很快，好像有人在後面推他。你看看他，又看看希爾薇。她站得很直，手按在頭髮的緞帶上，沒有再問。你把那句話抄進手札裡。", "en": "He talks fast, like someone pushed him. Sylvie does not ask again. She touches the ribbon in her hair. You write the words in your notebook.", "next": "d09"},
+    "d09": {"type": "narration", "text": "赫姆站在門口，不知道來了多久。他沒有看帳，也沒有看秤圖。他看著第三樣東西，那張黃黃的領水單，手伸出來，又縮回去。", "en": "Hemm is at the door. He looks at the old water sheet. He puts his hand out. Then he pulls it back.", "next": "p02"},
+    "p02": {"type": "passage", "title": "十五年前的領水單", "text": "七井礦場　每日領水單　四百一十二年九月\n第一口井　伙房、廣場邊的人家　一百二十五桶\n第二口井　北邊長屋　一百二十五桶\n第三口井　洗礦池、坑口邊的人家　一百二十五桶\n第四口井　坡上的人家　一百二十五桶\n第五口井　東邊長屋、洗礦池　一百二十五桶\n第六口井　西邊長屋、洗礦池　一百二十五桶\n第七口井　南邊的人家、洗衣服　一百二十五桶\n碼頭井　運礦隊用　一百二十五桶\n以上八行，每天共一千桶。\n運礦隊每月初五出發，走三天到碼頭，礦石在那裡上船。", "glossary": [{"word": "碼頭", "meaning": "水邊讓船停靠、上下東西的地方"}], "questions": [{"id": "m4-month-of-water-p02-1", "level": "retrieve", "prompt": "十五年前，第八行寫的是什麼？", "choices": ["前面空著，沒有名字", "碼頭井，運礦隊用", "第八口井，伙房用", "洗礦池的備用水井"], "answer": 1, "explanation": "第八行寫著「碼頭井　運礦隊用　一百二十五桶」，跟現在的單子不一樣。"}, {"id": "m4-month-of-water-p02-2", "level": "infer", "prompt": "為什麼在礦場裡怎麼數，都找不到第八口井？", "choices": ["它被埋在洗礦池底下", "它結冰以後就乾掉了", "它在走三天才到的地方", "它就是第四口井的舊名"], "answer": 2, "explanation": "運礦隊要走三天才到碼頭，第八口井是碼頭的井，不在礦場裡面。"}], "next": "d10"},
+    "d10": {"type": "line", "speaker": "hemm", "text": "這是我寫的字。我、我不記得我寫過這個。後來的單子，第八行前面就是空的了，我一直照著抄。", "en": "This is my writing. But I do not remember it. Later, the line was empty. I only copied it.", "next": "d11"},
+    "d11": {"type": "narration", "text": "他用手指摸著自己十五年前寫的字，從碼頭井的「碼」字，摸到「隊」字，又摸回來，好像在敲一扇從前住過的門。", "en": "He touches his own old words. He touches them again. He looks like a man at the door of his old house.", "next": "d12"},
+    "d12": {"type": "testify", "speaker": "hemm", "prompt": "赫姆把他二十年來對自己說的話，又說了一遍。哪一句和舊單子對不起來？", "claims": [{"text": "領水單每一年都寫八行。"}, {"text": "第八行，沒有人用。", "evidence": "used", "reply": "……有人用。是運礦隊。原來我沒有對不起誰，我是一直在等他們回來喝水。"}, {"text": "礦場的石頭，都是從大道運出去的。", "evidence": "boat", "reply": "對，對！從前有船！我年輕的時候跟著走過，走三天，腳都起水泡了！"}], "evidence": [{"id": "used", "title": "十五年前的領水單，第八行", "quote": "碼頭井　運礦隊用　一百二十五桶"}, {"id": "boat", "title": "十五年前的領水單，最下面", "quote": "走三天到碼頭，礦石在那裡上船。"}, {"id": "seven", "title": "十五年前的領水單，第七行", "quote": "第七口井　南邊的人家、洗衣服　一百二十五桶"}], "next": "d13"},
+    "d13": {"type": "line", "speaker": "hemm", "expr": "excited", "text": "碼頭旁邊有一口井，井欄矮矮的。走了三天，嘴巴乾得像沙子，趴下去喝第一口……難怪大家都說它最甜！", "en": "There was a low well by the river. We walked for three days. We were so thirsty. Then we drank. No wonder it was the sweetest!", "next": "d14"},
+    "d14": {"type": "line", "speaker": "dragon", "expr": "surprised", "text": "南邊草裡那個大鐵環！我就說嘛，哪有那麼大的牛！它是拿來綁船的！", "en": "The big iron ring! It was not for a cow. It was for a boat!", "next": "d15"},
+    "d15": {"type": "line", "speaker": "cook", "text": "我也去過！我去送過一次便當！那邊的人好好，還請我吃魚！那個地方叫……叫……", "en": "I went there, too! The people were so nice. They gave me fish! The town was called... it was called...", "next": "d16"},
+    "d16": {"type": "narration", "text": "大嬸的嘴巴張著，湯勺停在半空中。達克也張著嘴巴，赫姆也是。三個人你看我，我看你，那個名字好像就在舌頭上，可是誰也說不出來。", "en": "The cook stops. Dirk's mouth is open. Hemm's mouth is open, too. They all want to say the name. Nobody can.", "next": "d17"},
+    "d17": {"type": "narration", "text": "你把舊單子翻過來，又翻過去，上面只寫了「碼頭」兩個字。大家每個月都去的地方，寫的人一定以為，沒有人會忘記它叫什麼。", "en": "You look at the front and the back. It only says \"the dock.\" They went there every month. They thought, \"Nobody can forget the name.\"", "next": "d18"},
+    "d18": {"type": "narration", "text": "幼龍小聲問，是不是跟第八口井一樣，大家都記得味道，就是不記得名字。沒有人回答牠。伙房的爐子裡，木柴輕輕響了一聲。", "en": "\"They know the taste, but not the name,\" says the dragon softly. Nobody answers.", "next": "d19"},
+    "d19": {"type": "narration", "text": "伙房裡安靜了一會兒。最後，達克用力搓搓臉，走回家去，抱了一樣東西回來。是牆上那捆麻繩，三十個結，六年來一次也沒有拿下來過。", "en": "It is quiet. Then Dirk goes home. He comes back with something in his arms. It is the old rope with thirty knots.", "next": "d20"},
+    "d20": {"type": "line", "speaker": "dirk", "text": "秤圖有了，鈴鐺有了，還少一條夠牢的繩子。用這個掛。它吊過三十袋糧，吊得住我們四十八戶。", "en": "We have the picture. We have the bell. We need a strong rope. Use this one. It held thirty sacks. It can hold all of us.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "asked-every-door", "title": "四十八戶都問過了", "entry": "我替米菈家挑了二十九天的水，一家一家去問，要怎麼量才會相信。杭特要看得見，艾文的阿嬤要聽得見，搬走三袋的人說，讓最後一家先量。米菈的媽媽三年前就知道少了一勺，她在等葛蘭大人自己說。她說的時候，我一句話也接不上來。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "ridge-pear"}]}
+  }
+}
