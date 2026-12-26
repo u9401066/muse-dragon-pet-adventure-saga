@@ -68,7 +68,7 @@
     {
       "object": "hagen",
       "talk": [
-        "規矩板上我多刻了一條：要去哪裡，先找人拉繩子。這塊板子……還可以啦。",
+        "元帥的命令底下，我多寫了第八條：要去哪裡，先找人拉繩子。這張紙……還可以啦。",
         "我那天到底走了幾步？我問過歐林，他說九步，比吉說十三步。三個人，三個數目。"
       ]
     },
@@ -142,6 +142,19 @@
           ],
           "answer": 0,
           "explanation": "只有哈根一個人試過一次。他走到第十一步才忘，不能保證每個人都要走到第十一步才忘。"
+        },
+        {
+          "id": "m3-ten-steps-p01-4",
+          "level": "infer",
+          "prompt": "計畫第六條寫著：「不要告訴希爾薇。她會說不行。」從這裡看得出什麼？",
+          "choices": [
+            "你覺得希爾薇很愛生氣",
+            "你想給希爾薇一個驚喜",
+            "你知道這件事她不會答應",
+            "你怕希爾薇搶先念出地名"
+          ],
+          "answer": 2,
+          "explanation": "「她會說不行」，表示你早就猜到她不會答應。猜到了還是要去，才會寫「不要告訴希爾薇」。"
         }
       ],
       "next": "a04"
@@ -164,6 +177,12 @@
       "type": "narration",
       "text": "天還是黑的。你一個人走過乾掉的河床，走到大石頭那裡。哨站的燈在你背後，越來越小。前面那片白，天黑的時候看起來更白。",
       "en": "It is still dark. You walk to the big rock alone. The lamps are far behind you.",
+      "next": "b01a"
+    },
+    "b01a": {
+      "type": "narration",
+      "text": "守門的是佛列。剛才你等他轉過身去看靴子架，才從門邊溜出來。出大門要在通行簿寫一行「出」，你沒有寫，所以沒有人知道你在這裡。",
+      "en": "Fred was at the gate. You waited until he turned around. You did not write \"out\" in the gate book, so no one knows you are here.",
       "next": "b02"
     },
     "b02": {
@@ -269,8 +288,27 @@
     },
     "b10": {
       "type": "narration",
-      "text": "哈根的鬍子抖了一下。他想了又想，把繩子拿來了。佛列綁這一頭，哥文檢查那一頭。每一個結，都拉了三次。",
-      "en": "Hagen thinks for a long time. Then he brings the rope. They check every knot three times.",
+      "text": "哈根的鬍子抖了一下。那條船繩就背在他背上，他剛才跑出門，第一個想到的就是它。他想了又想，把繩子拿下來。「只放八步，」他說，「比我那次少三步。」",
+      "en": "Hagen thinks for a long time. The boat rope is on his back. He takes it off. \"Only eight steps,\" he says. \"Three less than I took.\"",
+      "next": "b10a"
+    },
+    "b10a": {
+      "type": "narration",
+      "text": "他先拿繩子在你的腰上繞了一圈。船繩又粗又硬，你的腰太細，結怎麼打都打不緊，輕輕一拉，就滑到膝蓋上。",
+      "en": "He tries the rope on you first. It is thick and hard, and you are too small. It falls down to your knees.",
+      "next": "b10b"
+    },
+    "b10b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那就綁在我身上，我再牽著他。大家拉得到我，我拉得到他。只要我們兩個不放手，就回得來。",
+      "en": "Then put it on me, and I will hold his hand. You can pull me, and I can pull him. We must not let go.",
+      "next": "b10c"
+    },
+    "b10c": {
+      "type": "narration",
+      "text": "佛列把一頭綁在大石頭上，哥文檢查另一頭。每一個結，他們都拉了三次才放心。",
+      "en": "Fred ties one end to the rock. Gowen looks at the other end. They check every knot three times.",
       "next": "o01"
     },
     "o01": {
@@ -447,6 +485,27 @@
       "speaker": "hagen",
       "text": "那一年他們把我拉回來，我也是喝到第二碗，才想起自己叫哈根。鹹的有用。",
       "en": "It was the same for me. After two bowls, I knew my name again. Salt helps.",
+      "next": "c06b"
+    },
+    "c06b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "可是為什麼走進去就會忘記？他又沒有跌倒，也沒有撞到頭。",
+      "en": "But why did he forget? He did not fall, and he did not hit his head.",
+      "next": "c06c"
+    },
+    "c06c": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "那片白裡面，每一樣東西的名字都不見了。人走進去，也會跟著忘。先忘了自己來做什麼，再忘了自己叫什麼。",
+      "en": "In the white place, all the names are gone. If you walk in, you forget too. First why you came. Then your name.",
+      "next": "c06d"
+    },
+    "c06d": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "到了那時候，自己怎麼想都想不起來。要有認識你的人在外面一直喊，你才知道那是在叫你。",
+      "en": "Then you cannot find it by yourself. Someone who knows you must call and call.",
       "next": "c06a"
     },
     "c06a": {
@@ -511,8 +570,21 @@
     },
     "c09": {
       "type": "narration",
-      "text": "補衣服的女人拿來乾淨的布，把四個人的手一隻一隻包好。你跟他們說對不起。第一次說得太小聲，你又說了一次。",
-      "en": "The mender puts clean cloth on their hands. You say sorry. It is too quiet, so you say it again.",
+      "text": "補衣服的女人拿來乾淨的布，把四個人的手一隻一隻包好。你跟他們說對不起。第一次說得太小聲，你又說了一次。佛列看著自己的手，忽然站了起來。",
+      "en": "The mender puts clean cloth on their hands. You say sorry. It is too quiet, so you say it again. Then Fred stands up.",
+      "next": "c09a"
+    },
+    "c09a": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "報告，我也有錯。門是我守的，有人出去，我竟然沒有看見。",
+      "en": "I was wrong too. I was at the gate, and I did not see him go.",
+      "next": "c09b"
+    },
+    "c09b": {
+      "type": "narration",
+      "text": "你搖搖頭，說是你自己等他轉過身才溜出去的。你請尤安把通行簿抱過來，把早上少寫的補上去：「出｜去大石頭，沒有跟別人說。」再寫：「進｜喝湯。」",
+      "en": "No, you say, it was not Fred. Euan brings the gate book. You write the line you left out this morning: \"Out. To the big rock. I told no one.\"",
       "next": "c10"
     },
     "c10": {
@@ -555,12 +627,37 @@
       "type": "narration",
       "text": "哈根自己也愣住了。綁船的木樁，要站在水邊才對。他看看朝東的那扇窗子，想說什麼，又想不起來了。",
       "en": "Hagen stops too. A post like that must stand by the water. He wants to say something, but it is gone.",
+      "next": "c11e"
+    },
+    "c11e": {
+      "type": "narration",
+      "text": "喝完湯，哈根拿著炭筆走進哨兵屋。元帥的命令一共有七條，他在最底下加了一條：「八、要去哪裡，先找人拉繩子。大人也一樣。」他寫好，自己先簽了名字。",
+      "en": "After the soup, Hagen goes to the Marshal's order on the wall. It has seven rules. He writes rule eight: \"Before you go, find people to hold the rope.\"",
       "next": "c12"
     },
     "c12": {
       "type": "narration",
       "text": "那片白，你連看都不敢看。佛列走過去，把朝東的那扇小窗關上了，讓你好好吃完一片麵包。",
       "en": "You do not dare to look at the white place now. Fred closes the east window, so you can eat your bread.",
+      "next": "c12a"
+    },
+    "c12a": {
+      "type": "narration",
+      "text": "希爾薇這時候才喝了一口湯，湯早就冷了。她把你的袖子拉起來，看看手腕有沒有受傷，看完左手，又看右手。",
+      "en": "Only now does Sylvie drink. Her soup is cold. She looks at your left arm, and then at your right arm.",
+      "next": "c12b"
+    },
+    "c12b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "下次你想做什麼，先告訴我。就算你知道我會說不行，也要告訴我。",
+      "en": "Next time, tell me first. Even if you know that I will say no.",
+      "next": "c12c"
+    },
+    "c12c": {
+      "type": "narration",
+      "text": "你點點頭。她沒有動，還在等。你想起命令的第五條，要自己答出來才算。「好。」你說。這一次，你說得很大聲。",
+      "en": "You nod. She still waits. Then you remember rule five. You must answer for yourself. \"Yes,\" you say, and this time you say it loudly.",
       "next": "d01"
     },
     "d01": {
@@ -619,8 +716,8 @@
     },
     "d08": {
       "type": "narration",
-      "text": "牠沒有說在練習什麼。你以為牠怕你又忘記。其實那天晚上我一直在想，要是喊到第三遍，你還是沒有回頭，第四遍要怎麼喊？",
-      "en": "It does not say why. The truth is, I kept thinking that night. What if you did not turn, even the third time?",
+      "text": "牠沒有說在練習什麼，你以為牠怕你又忘記。書上這一頁，只寫到「我在練習」。每次念到這裡，我都會念得慢一點。",
+      "en": "It does not say why. You think it is afraid that you will forget again. I always read this page a little more slowly.",
       "next": "d09"
     },
     "d09": {

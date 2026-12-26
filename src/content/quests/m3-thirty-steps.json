@@ -180,6 +180,19 @@
       "speaker": "hagen",
       "text": "這豆子不好，越來越不夠用。",
       "en": "Bad beans. They run out too fast.",
+      "next": "a07a"
+    },
+    "a07a": {
+      "type": "narration",
+      "text": "你抬起頭，看見元帥的命令還釘在牆上。第五條寫著：「點到了，要聽見他自己答。別人替他答的，不算。」上次點到補衣服的女人，大家就是照著這一條，等她自己答了「有」。",
+      "en": "The Marshal's order is still on the wall. Rule five says, \"He must answer for himself.\"",
+      "next": "a07b"
+    },
+    "a07b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "幫別人答一聲，不是好心嗎？為什麼不算？",
+      "en": "But it is kind to answer for a friend. Why is it not all right?",
       "next": "a08"
     },
     "a08": {
@@ -253,6 +266,13 @@
       "type": "narration",
       "text": "佛列和哥文二十幾歲，剛當兵沒有多久。那天的雪下到膝蓋。尤安說，那他來演雪。他爬上木箱，拿起多姆的空麵粉袋，用力抖了又抖。",
       "en": "Fred and Gowen were young. The snow was deep. Euan wants to be the snow. He shakes an empty flour bag.",
+      "next": "b02a"
+    },
+    "b02a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "我也在。那時候我還是撐船的，送了一船麵粉來，碰到大雪回不去。那天晚上的事，我從頭到尾都看見了。",
+      "en": "I was here too. I was a boatman then. I came with flour, and the snow kept me here. I saw it all.",
       "next": "b03"
     },
     "b03": {
@@ -331,6 +351,19 @@
           ],
           "answer": 0,
           "explanation": "兩聲「有」都從左邊第三個圈傳來，元帥又聽出聲音一模一樣。一個人答了兩次，就有一個人沒有答。"
+        },
+        {
+          "id": "m3-thirty-steps-p01-4",
+          "level": "interpret",
+          "prompt": "元帥早就聽出來了，為什麼還要問佛列：「他的聲音，跟你怎麼一樣？」",
+          "choices": [
+            "他想看看佛列還會學誰的聲音",
+            "他沒有聽清楚，想再聽一次",
+            "他以為佛列和哥文是兄弟",
+            "他要讓佛列自己把實話說出來"
+          ],
+          "answer": 3,
+          "explanation": "兩聲都從左邊第三個圈傳來，元帥也走到那個圈前面，他已經知道是佛列。他「沒有生氣，只問了一句」，是在等佛列自己說。"
         }
       ],
       "next": "b07"
@@ -408,7 +441,7 @@
     "t01": {
       "type": "tale",
       "title": "元帥提燈走進雪裡",
-      "text": "哈根接著說下去。那天他也在，全都看見了。\n\n元帥沒有罵佛列。他把名冊合起來，拿了一盞燈。\n\n「雪這麼大，」從前的老班長說，「等天亮再去吧。」\n\n「等到天亮，就太晚了。」元帥說。\n\n大家都站起來，要跟他一起去。他在門口回過頭。\n\n「你們不要去，我去就好。」\n\n門一打開，雪就灌進屋子裡。他的燈走進雪裡面，先是黃黃的一團，後來剩下一點點，再後來，就看不見了。\n\n大門開著，冷得要命，可是沒有人去關。爐子上的水滾了，也沒有人去管它。佛列咬著自己的手套，一句話也說不出來。\n\n元帥走一步，喊一聲哥文的名字，停下來聽一聽，再走一步。沒有人回答他，只有風的聲音。\n\n走到第三十步，他聽見了。\n\n很小的一聲，從一個雪堆後面傳出來。\n\n「有。」\n\n這一次，是哥文自己的聲音。\n\n哥文坐在雪堆旁邊，懷裡抱著襪子。雪把欄杆蓋住，把路也蓋住了，他找不到大門。其實大門就在三十步外面。他想坐下來休息一下，再慢慢找，眼睛都快要閉起來了。\n\n元帥把他背回來。他的兩隻腳凍得發白，老班長端溫水給他泡，泡了一整夜。十根腳趾頭，後來一根也沒有少。\n\n第二天早上，元帥又點了一次名。喊到哥文，他停下來等。哥文裹著三條毯子坐在爐子邊，牙齒一直打架，過了好久才答出來。\n\n元帥等他答完，拿起筆，在命令上多寫了一條。\n\n點到了，要聽見他自己答。別人替他答的，不算。",
+      "text": "哈根接著說下去。那天他也在，全都看見了。\n\n元帥沒有罵佛列。他把名冊合起來，拿了一盞燈。\n\n「雪這麼大，」從前的老班長說，「等天亮再去吧。」\n\n「等到天亮，就太晚了。」元帥說，「他天黑以前就出去了，到現在才有人知道。我們已經晚了。」\n\n老班長沒有再勸他，轉身從牆上拿了一樣東西下來，綁在元帥的腰上。\n\n大家都站起來，要跟他一起去。他在門口回過頭。\n\n「你們不要去，我去就好。」\n\n門一打開，雪就灌進屋子裡。他的燈走進雪裡面，先是黃黃的一團，後來剩下一點點，再後來，就看不見了。\n\n大門開著，冷得要命，可是沒有人去關。爐子上的水滾了，也沒有人去管它。佛列咬著自己的手套，一句話也說不出來。\n\n元帥走一步，喊一聲哥文的名字，停下來聽一聽，再走一步。沒有人回答他，只有風的聲音。\n\n走到第三十步，他聽見了。\n\n很小的一聲，從一個雪堆後面傳出來。\n\n「有。」\n\n這一次，是哥文自己的聲音。\n\n哥文坐在雪堆旁邊，懷裡抱著襪子。雪把欄杆蓋住，把路也蓋住了，他找不到大門。其實大門就在三十步外面。他想坐下來休息一下，再慢慢找，眼睛都快要閉起來了。\n\n元帥把他背回來。他的兩隻腳凍得發白，老班長端溫水給他泡，泡了一整夜。十根腳趾頭，後來一根也沒有少。\n\n第二天早上，元帥又點了一次名。喊到哥文，他停下來等。哥文裹著三條毯子坐在爐子邊，牙齒一直打架，過了好久才答出來。\n\n元帥等他答完，拿起筆，在命令上多寫了一條。\n\n點到了，要聽見他自己答。別人替他答的，不算。",
       "glossary": [
         {
           "word": "名冊",
@@ -442,6 +475,13 @@
       "speaker": "fred",
       "text": "第二天他叫我過去。他說：「你怕他挨罵，我知道。可是挨罵，總比沒有人去找他好。」說完，他就叫我去喝湯。",
       "en": "The next day he said, \"You did not want him to get in trouble. But it is worse if no one looks for him.\"",
+      "next": "b10f"
+    },
+    "b10f": {
+      "type": "line",
+      "speaker": "fred",
+      "text": "後來那幾年，他每次來點名，點到我，都會多問一句：「這一聲，是你自己的嗎？」",
+      "en": "For years after that, when I said \"Here!\", he always asked, \"Is that you, and only you?\"",
       "next": "b10c"
     },
     "b10c": {
@@ -540,11 +580,24 @@
       "speaker": "hagen",
       "text": "白天當然近。那天晚上，手伸出去，連自己的手指頭都看不見。",
       "en": "It is near by day. That night, you could not see your own hand.",
+      "next": "c05a"
+    },
+    "c05a": {
+      "type": "narration",
+      "text": "你閉上眼睛，從大門往前走，想試試看不見的時候是什麼感覺。才走七步，你就撞到哥文的肚子。原來你早就走歪了，自己卻不知道。",
+      "en": "You close your eyes and walk. After seven steps, you walk into Gowen. You did not go straight at all.",
+      "next": "c05b"
+    },
+    "c05b": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "我、我那天晚上也是這樣。我以為大門在前面，一直走，其實我背對著大門，越走越遠。",
+      "en": "It was the same for me that night. I thought the gate was in front of me. It was behind me!",
       "next": "c06"
     },
     "c06": {
       "type": "narration",
-      "text": "你數到四十五，草叢裡忽然滾出一顆石頭，又滾出一顆。石頭一顆疊一顆，站了起來，變成一隻石頭狗，擋在你前面大聲叫。",
+      "text": "你從頭數，這次張開眼睛。數到四十五，草叢裡忽然滾出一顆石頭，又滾出一顆。石頭一顆疊一顆，站了起來，變成一隻石頭狗，擋在你前面大聲叫。",
       "en": "At forty-five, a stone rolls out. Then another. They stand up and make a stone dog. It barks at you.",
       "next": "c07"
     },
@@ -606,6 +659,13 @@
       "type": "narration",
       "text": "坐了一會兒，哥文轉過頭去看大門。天還很亮，門上的燈沒有點。他站起來，跑回去，把燈點亮了。",
       "en": "After a while, Gowen runs back and lights the lamp on the gate, even though it is day.",
+      "next": "c12a"
+    },
+    "c12a": {
+      "type": "line",
+      "speaker": "gowen",
+      "text": "那、那天晚上，門上的燈被雪蓋住了。要是看得見燈，我自己就走得回來。",
+      "en": "The snow was on the gate lamp that night. With a light, I could walk home by myself.",
       "next": "d01"
     },
     "d01": {
@@ -652,6 +712,20 @@
       "speaker": "hagen",
       "text": "那天晚上我們等了好久，才等到兩下。大家的手都凍僵了，還是一起拉，拉到兩個人都進了門。",
       "en": "We waited so long for two pulls. Our hands were so cold. We all pulled until both were inside.",
+      "next": "d04c"
+    },
+    "d04c": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "要是外面沒有人拉繩子呢？",
+      "en": "What if no one is there to hold the rope?",
+      "next": "d04d"
+    },
+    "d04d": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "那就慘了。雪那麼大，他背著一個人，連大門在哪一邊都看不見。說不定會跟哥文一樣，越走越遠。",
+      "en": "Then it is very bad. In that snow, he could not see the gate. He might walk the wrong way, like Gowen.",
       "next": "d05"
     },
     "d05": {
@@ -708,7 +782,7 @@
     },
     "e11": {
       "type": "narration",
-      "text": "你提著一盞燈，大步往前走。尤安跟在後面，幼龍跟在尤安後面。你回過頭說：「你們不要去，我去就好。」尤安馬上站住，覺得你好像真的是元帥。",
+      "text": "你提著一盞燈，大步往前走，走一步，停下來聽一聽。尤安跟在後面，幼龍跟在尤安後面。你回過頭說：「你們不要去，我去就好。」尤安馬上站住，覺得你好像真的是元帥。",
       "en": "You take a lamp and walk with big steps. You look back and say, \"Do not come. I will go.\" Euan stops at once.",
       "next": "e20"
     },
@@ -743,6 +817,26 @@
       "speaker": "hagen",
       "text": "我站得遠，聽不清楚。他好像在喊人。喊完了，轉一圈，又喊。沒有人答他。",
       "en": "I think he calls names. He turns and calls again. No one answers.",
+      "next": "f02a"
+    },
+    "f02a": {
+      "type": "line",
+      "speaker": "hagen",
+      "text": "從前他記得好清楚。第二年冬天，他一進門就問哥文，襪子有沒有先收進來。現在他連看到我，都要問：「老先生，你在這裡多久了？」",
+      "en": "He used to remember everything. Now he sees me every winter and asks, \"How long have you been here?\"",
+      "next": "f02b"
+    },
+    "f02b": {
+      "type": "line",
+      "speaker": "dom",
+      "text": "元帥要管的事太多了嘛。我也常常忘記，鹽到底放過了沒有。",
+      "en": "He has too many things to do. I forget things too. Did I put in the salt or not?",
+      "next": "f02c"
+    },
+    "f02c": {
+      "type": "narration",
+      "text": "大家都說有道理，就各自去睡了。希爾薇走在最後面，又回頭看了一眼裝靴底的箱子。",
+      "en": "Everyone says that must be why, and they go to bed. Sylvie looks back at the box of soles one more time.",
       "next": "f03"
     },
     "f03": {

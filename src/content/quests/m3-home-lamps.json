@@ -156,8 +156,8 @@
     },
     "b01": {
       "type": "narration",
-      "text": "車子往西邊走，走得很慢。山羊鑽過的樹叢，獅鷲摔下來的草地，一樣一樣往後面退。你翻開手札，想把這一年從頭看一遍，看到一半就睡著了。",
-      "en": "The cart goes west, very slowly. You open your notebook to read the whole year. Soon you are asleep.",
+      "text": "車子往西邊走，走得很慢。北邊的山坡頂上，還看得見風鈴哨塔，只剩手指頭那麼高。你翻開手札，想把這一年從頭看一遍，看到一半就睡著了。",
+      "en": "The cart goes west, very slowly. Far to the north, the Chime Tower is as small as your finger. You open your notebook to read the whole year. Soon you are asleep.",
       "next": "b02"
     },
     "b02": {
@@ -359,7 +359,7 @@
     "t02": {
       "type": "tale",
       "title": "領子裡面的名字",
-      "text": "第二天早上，你是被太陽晒醒的。\n\n廚房的桌子上堆了好高一疊衣服，全是你的。襯衫、外套、睡衣，連那件穿不下的舊背心也在。媽媽坐在旁邊，手上還拿著針。蠟燭燒得只剩一點點，早就過了爸爸劃的那條線。\n\n她一整個晚上沒有睡。\n\n你拿起一件，翻開領子，裡面縫著你的名字。你再翻一件，也有。每一件都有，用白線縫的，一筆一筆，針腳小小的。\n\n「妳縫這個做什麼？」你問。\n\n「你不是會忘記嗎？」媽媽沒有抬頭，「忘記了，就翻開來看。」\n\n她咬斷線，又拿起一塊小小的紅布。那是幼龍的斗篷，希爾薇去年剪給牠的，現在穿起來像一條圍巾。\n\n幼龍把頭放在桌子上看。「我也要縫！」牠說，「要縫我的名字！」\n\n「你還沒有名字啊，」露露從桌子底下說，「你就叫幼龍。」\n\n媽媽縫好了，把領子翻開給牠看。裡面不是幼龍兩個字，還是你的名字。\n\n「你要是忘了該喊誰，」她說，「翻開來就看得見。」\n\n幼龍看了好久，沒有說話。牠把斗篷穿好，扣子扣到最上面那一顆，整個早上都不肯脫下來。\n\n有件事，媽媽到現在還不知道。那個名字，我一次也沒有翻開來看過。我早就背起來了。",
+      "text": "第二天早上，你是被太陽晒醒的。\n\n廚房的桌子上堆了好高一疊衣服，全是你的。襯衫、外套、睡衣，連那件穿不下的舊背心也在。媽媽坐在旁邊，手上還拿著針。蠟燭燒得只剩一點點，早就過了爸爸劃的那條線。\n\n她一整個晚上沒有睡。\n\n你拿起一件，翻開領子，裡面縫著你的名字。你再翻一件，也有。每一件都有，用白線縫的，一筆一筆，針腳小小的。\n\n「妳縫這個做什麼？」你問。\n\n「你不是會忘記嗎？」媽媽沒有抬頭，「忘記了，就翻開來看。」\n\n她咬斷線，又拿起一塊小小的紅布。那是幼龍的斗篷，希爾薇去年剪給牠的，現在穿起來像一條圍巾。\n\n幼龍把頭放在桌子上看。「我也要縫！」牠說，「要縫我的名字！」\n\n「你還沒有名字啊，」露露從桌子底下說，「你就叫幼龍。」\n\n媽媽縫好了，把領子翻開給牠看。裡面不是幼龍兩個字，還是你的名字。\n\n「你要是忘了該喊誰，」她說，「翻開來就看得見。」\n\n幼龍看了好久，沒有說話。牠把斗篷穿好，扣子扣到最上面那一顆，整個早上都不肯脫下來。\n\n有件事，媽媽後來才知道。那個領子，牠一次也沒有翻開來看過，因為牠早就背起來了。",
       "next": "b19"
     },
     "b19": {
@@ -393,6 +393,12 @@
       "type": "narration",
       "text": "「好。」你說，「不好的時候，我也會寫。」",
       "en": "\"All right,\" you say. \"I will write the bad days too.\"",
+      "next": "b23a"
+    },
+    "b23a": {
+      "type": "narration",
+      "text": "那天下午，你把手札翻到八月十一日。那一頁只有最上面一行字，寫得好小。你把後面的事補上去：第八步，第十步，木樁，還有幼龍喊的三遍。",
+      "en": "That afternoon, you turn to August 11. There is only one small line at the top. You write the rest. Step eight, step ten, the post, and the three calls.",
       "next": "c01"
     },
     "c01": {
@@ -544,7 +550,7 @@
     },
     "c15": {
       "type": "narration",
-      "text": "太陽晒到後面的牆上了。你翻過一頁，忽然停下來。這一頁的字寫得好小，擠在最上面。全班都抬頭看你。",
+      "text": "太陽晒到後面的牆上了。你翻過一頁，忽然停下來。這一頁的第一行，字寫得好小，擠在最上面。全班都抬頭看你。",
       "en": "It is late now. You turn a page and stop. The words are very small. Everyone looks at you.",
       "next": "c16"
     },
@@ -686,8 +692,8 @@
     },
     "c25": {
       "type": "narration",
-      "text": "你念到「第四封」，希爾薇抬起頭來。去年九月二日，你們前腳出門，書塔的人後腳就來找那個看得見字的孩子了。你從來沒有見過他們。",
-      "en": "You read about the letters. The Book Tower has asked about you since last September. You never met them.",
+      "text": "你念到「第四封」，希爾薇抬起頭來。去年九月，你們才出門一天，書塔派來接你的人就到了。那個人是林妮，你後來在岔路旅店認識了她。可是派她來的大書記，你從來沒有見過。",
+      "en": "You read about the letters. The Book Tower sent Linnie to get you last September. She came one day late. You met her at the inn. But you never met the man who sent her.",
       "next": "c26"
     },
     "c26": {
@@ -761,8 +767,8 @@
     },
     "d03": {
       "type": "narration",
-      "text": "露露給你的那張紙，你夾在手札裡。「補夜人」三個字我每次看見都要笑。過了好久我才想，那一年你真的都在晚上補字，白天走路，晚上點蠟燭寫。她說不定沒有寫錯。",
-      "en": "You keep Lulu's paper in the notebook. It still makes me laugh. But you did write at night, by a candle. Maybe she was right.",
+      "text": "露露給你的那張紙，你夾在手札裡。「補夜人」三個字，我每次念到都要笑。可是你想想看，這一年，白天走路，晚上點蠟燭寫字，你真的都在晚上補字。她說不定沒有寫錯。",
+      "en": "You keep Lulu's paper in the notebook. It always makes me laugh. But you did mend words at night, by a candle. Maybe she was right.",
       "next": "d04"
     },
     "d04": {
@@ -790,7 +796,7 @@
     "z01": {
       "type": "ending",
       "endingId": "told-at-dinner",
-      "title": "吃飯的時候，我把第十步說出來了",
+      "title": "吃飯的時候，你把第十步說出來了",
       "entry": "爸爸站在第四十一盞燈底下等我。吃飯的時候，我說我鬆開了希爾薇的手，忘了自己叫什麼。媽媽一個晚上沒有睡，在每一件衣服的領子裡縫上我的名字。開學那天，我念了一整天的功課，念到一半才發現，外面拉繩子的人我忘了寫。現在寫上去了。",
       "rewards": [
         {
@@ -806,7 +812,7 @@
     "z02": {
       "type": "ending",
       "endingId": "asked-first",
-      "title": "我先問媽媽會不會生氣，才說出來",
+      "title": "你先問媽媽會不會生氣，才說出來",
       "entry": "我從前寫信，每次都只寫「我很好」。這次我先問媽媽會不會生氣，她說，不說才會。我就把第十步的事都說了。她在每一件衣服的領子裡縫上我的名字，幼龍的斗篷也縫了。開學那天，我念了一整天的功課，把拉繩子的四個人補寫上去。錯了，就寫下來。",
       "rewards": [
         {

@@ -76,8 +76,8 @@
     "a05": {
       "type": "line",
       "speaker": "hagen",
-      "text": "那就是袖子也不好。……我叫哈根，是這裡最老的兵。上面有命令，夏天結束以前，大家都要離開這裡。十二個年輕的，已經走了十個。",
-      "en": "My sleeve is bad, too. I am Hagen, the oldest soldier here. Ten men went home.",
+      "text": "那就是袖子也不好。……我叫哈根，是這裡最老的兵。元帥下了命令，說這裡離東邊太近，不安全，夏天結束以前，大家都要離開。站崗的有十二個人，已經走了十個。",
+      "en": "My sleeve is bad, too. I am Hagen, the oldest soldier here. The Marshal says it is not safe here. Ten men went home.",
       "next": "a06"
     },
     "a06": {
