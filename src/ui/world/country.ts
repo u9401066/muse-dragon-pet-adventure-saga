@@ -42,6 +42,9 @@ export async function landArt(): Promise<Art> {
 /** 沒有街景可用的地方，直接用全圖上的那座建築 */
 const LANDMARKS: Readonly<Record<string, readonly [key: string, width: number]>> = { 石磨鎮: ['millstone', 362], 長明城: ['castle', 620], 學徒庭: ['practice', 380], 玻璃匠村: ['glass-lake', 372], 騎士校場: ['knights', 380], 燭匠街: ['lantern-street', 352], 晚鐘號: ['evening-bell', 348], 回頭礁: ['turnback-reef', 390], 東橋遺址: ['east-bridge', 372], 雷痕崖: ['thunder-cliff', 430] };
 
+/** 白霧裡的三座：主景還沒畫好，先借現成的 */
+const FAR_TOWNS: Readonly<Record<string, readonly [string, string, string, string]>> = { 梨坡關: ['bld-stable', 'prop-stone-wall', 'prop-crate', 'prop-dead-tree'], 晚梨村: ['stores', 'grain', 'prop-cart', 'camphor'], 灰渡: ['quayinn', 'rope', 'prop-anchor', 'rain-tree'] };
+
 /** 小站的主景還沒畫好時，先借現成的建築 */
 const STAND_IN: Readonly<Record<string, string>> = {
   'thousand-steps': 'mill', switchback: 'logs', 'smoking-vale': 'stores', 'swaying-bridge': 'bld-old-beacon', 'seashell-pass': 'binder', 'cloud-sea-hut': 'ivyinn',
@@ -96,7 +99,7 @@ export class Country {
 
   /** 替每座城鎮找地方蓋房子：避開路面，留出門前的廣場 */
   private settle(): void {
-    const { realm } = this, street = new Map(realm.k.regions.flatMap((r, i) => r.stops.map((s, j) => [s.name, TOWNS[i]![j]!] as const)));
+    const { realm } = this, street = new Map([...realm.k.regions.flatMap((r, i) => r.stops.map((s, j) => [s.name, TOWNS[i]![j]!] as const)), ...Object.entries(FAR_TOWNS)]);
     for (const s of realm.stops) {
       const [x, y] = [s.at[0] * S, s.at[1] * S], taken: [number, number, number][] = [], block = boroughs[s.name], big = LANDMARKS[s.name], town = street.get(s.name), sea = !realm.isLand(s.at[0], s.at[1]);
       const roomy = (px: number, py: number, half: number) => Math.min(...[-half, 0, half].map((d) => realm.verge((px + d) / S, py / S, 5))) - (taken.some(([a, b, h]) => Math.abs(a - px) < h + half && Math.abs(b - py) < 52) ? 9 : 0);
