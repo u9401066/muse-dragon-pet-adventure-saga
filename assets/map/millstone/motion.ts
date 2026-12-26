@@ -36,7 +36,7 @@ export class StreetMotion {
       disk.setVisible(house.visible && house.alpha>.98).setTint(house.tintTopLeft);
       disk.rotation += dt*.00036;
     }
-    this.shore.update(dt);
+    this.shore.update(dt, x, y, restored);
     if(!this.tracks.length) return;
     for(const print of this.tracks) if(print.alpha) print.setAlpha(Math.max(0,print.alpha-dt*.00006));
     if(!this.last){this.last={x,y};return;}

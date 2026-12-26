@@ -7,6 +7,7 @@ import { masonry } from '../verge/masonry.ts';
 import { buildingShade } from '../verge/shade.ts';
 import { fringe } from '../verge/fringe.ts';
 import { softenJoins } from '../sightline/paving.ts';
+import { paintWaterBed } from '../motion/water.ts';
 
 type Mark = [key: string, col: number, row: number, width: number];
 // 座標是物件底邊中央，用小數落在路肩或牆腳。野生動物只作遠景。
@@ -139,6 +140,7 @@ export function finishFloor(el: HTMLCanvasElement, zone: Zone, room: string | nu
       }
     }
   }
+  paintWaterBed(g, zone, side, Math.round(el.height / (scale*T)) - north);
   softenJoins(g, zone);
   buildingShade(g, zone, textures);
   for (const o of zone.objects) {
