@@ -20,6 +20,7 @@ import m4ReadToHim from './m4-read-to-him.json';
 import m4SameWord from './m4-same-word.json';
 import m4ScrapedSheep from './m4-scraped-sheep.json';
 import m4TwelveYears from './m4-twelve-years.json';
+import m4UnscrapedSheet from './m4-unscraped-sheet.json';
 import m4WaitingCabinet from './m4-waiting-cabinet.json';
 import m5AiringDay from './m5-airing-day.json';
 import m5AverageSixteen from './m5-average-sixteen.json';
@@ -247,6 +248,7 @@ export const files: readonly unknown[] = [
   m4SameWord,
   m4ScrapedSheep,
   m4TwelveYears,
+  m4UnscrapedSheet,
   m4WaitingCabinet,
   m5AiringDay,
   m5AverageSixteen,
