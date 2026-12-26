@@ -253,7 +253,7 @@
     "a09a": {
       "type": "narration",
       "text": "有！你從背包最裡面拿出一個油布包。那是小吏康納託你帶來的回信。寇爾寫了十五封信去問那個地方，一直沒有人回答。他把手在褲子上擦了又擦，才敢接過去。",
-      "en": "Yes! It was a letter from Conner. Kober had asked about that place fifteen times. Now there was an answer.",
+      "en": "Yes! It was a letter from Conner. Cole had asked about that place fifteen times. Now there was an answer.",
       "next": "a09c"
     },
     "a09c": {
@@ -287,7 +287,7 @@
     "a12a": {
       "type": "narration",
       "text": "信的最底下，還有四個字：「湯夠鹹了。」那是穀窖的巴特要說的話，寇爾從前總是嫌他的湯不夠鹹。寇爾看見了，灰鬍子動了一下，笑了。",
-      "en": "At the end, there were four words from Bart: the soup is good. Kober smiled a little.",
+      "en": "At the end, there were four words from Bart: the soup is good. Cole smiled a little.",
       "next": "a13"
     },
     "a09b": {
@@ -301,7 +301,7 @@
     "a12b": {
       "type": "narration",
       "text": "沒有信。可是穀窖的巴特，託你帶過一句話：「湯夠鹹了。」他點點頭，嘴巴跟著念了一遍。看得出來，他還記得巴特，也記得他煮的湯。",
-      "en": "There was no letter, but Bart had some words for him: the soup is good. Kober said them again, very softly.",
+      "en": "There was no letter, but Bart had some words for him: the soup is good. Cole said them again, very softly.",
       "next": "a13"
     },
     "a12c": {
@@ -519,7 +519,7 @@
     "b11": {
       "type": "narration",
       "text": "石巨人的臉朝著地，看不見橋上。寇爾每天晚上都走到繩子邊告訴牠：橋上已經沒有人了，可以放下了。說了十六年，牠每次都回答同一句話。",
-      "en": "The giant could not look up. Every night, Kober told it, \"Nobody is on the bridge.\" It always gave the same answer.",
+      "en": "The giant could not look up. Every night, Cole told it, \"Nobody is on the bridge.\" It always gave the same answer.",
       "next": "b12"
     },
     "b12": {
@@ -532,7 +532,7 @@
     "b13": {
       "type": "narration",
       "text": "牠的聲音很低，低得腳底都會麻。沒有人接得下去。寇爾看著自己手裡的燈，忽然懂了。他不走，是因為石巨人還扛著橋，他不放心。石巨人不放下橋，是因為他還舉著燈，牠以為還有人要過橋。",
-      "en": "Now Kober understood. He stayed because of the giant, and the giant stayed because of his lamp.",
+      "en": "Now Cole understood. He stayed because of the giant, and the giant stayed because of his lamp.",
       "next": "b14"
     },
     "b14": {
@@ -789,13 +789,13 @@
     "d11": {
       "type": "narration",
       "text": "哈爾繞著放下來的橋，摸摸這裡，敲敲那裡。席拉坐在地上，又哭又笑。幼龍想跟石巨人握手，只握得住牠的一根手指頭。大家都好高興。等你想起要找寇爾，他和那盞燈都不見了。",
-      "en": "Everyone was happy. The dragon held one of the giant's fingers. Then you looked for Kober. He was gone.",
+      "en": "Everyone was happy. The dragon held one of the giant's fingers. Then you looked for Cole. He was gone.",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
       "text": "寇爾又回到路口去了。兩隻腳踩著那兩個鞋印，左手握繩，右手提燈，背挺得跟早上一樣直。後面的人都在笑，他也聽得見，還微微笑了一下，可是臉仍然朝著大路。",
-      "en": "Kober was back on the road. He heard the others and smiled a little, but he still looked at the road.",
+      "en": "Cole was back on the road. He heard the others and smiled a little, but he still looked at the road.",
       "next": "e02"
     },
     "e02": {
@@ -838,7 +838,7 @@
     "e05": {
       "type": "narration",
       "text": "莫里踩進那兩個鞋印裡試了試，太大了。寇爾看著他的腳，想起一件事。他把最舊的那塊木牌拔起來，翻到背面，上面密密麻麻寫滿了字。原來他早就寫好了，要教換班的人怎麼做。",
-      "en": "Kober took out the oldest sign. There were many small words on the back. They were for the next person.",
+      "en": "Cole took out the oldest sign. There were many small words on the back. They were for the next person.",
       "next": "p03"
     },
     "p03": {
@@ -923,7 +923,7 @@
     "f01": {
       "type": "narration",
       "text": "寇爾把木牌交給他們，兩隻手忽然都空了，不知道該做什麼，也不知道該往哪裡去。布莉在檢查油壺，莫里在練習喊「請回頭」。奧娜舉著燈，看了你一眼，要你幫幫他。",
-      "en": "Kober gave them the sign. His hands were empty now, and he did not know what to do.",
+      "en": "Cole gave them the sign. His hands were empty now, and he did not know what to do.",
       "next": "ch01"
     },
     "ch01": {
@@ -1009,13 +1009,13 @@
     "i03": {
       "type": "narration",
       "text": "布莉跟進來，放了一張紙在他碗邊。穀窖門口有一本誰都可以翻的新帳本，裡面有一行寫著：「寇爾：」後面空著。「等你回去自己數。」布莉說完就跑了。寇爾把那張紙壓在碗底下，壓得很平。",
-      "en": "Brie put a paper by his bowl. It was a line from the new book: \"Kober,\" and then a space for his number.",
+      "en": "Brie put a paper by his bowl. It was a line from the new book: \"Cole,\" and then a space for his number.",
       "next": "i04"
     },
     "i04": {
       "type": "narration",
       "text": "愛爾莎把湯端到他面前。「你喝了我十六年的粥，」她說，「我叫愛爾莎。」他抬起頭。「我叫寇爾。」他說。這一次，他自己說出了名字。愛爾莎點點頭，趕快轉過身去，擦了擦眼睛。",
-      "en": "\"I am Elsa,\" she said. \"I am Kober,\" he said. Elsa turned away quickly and dried her eyes.",
+      "en": "\"I am Elsa,\" she said. \"I am Cole,\" he said. Elsa turned away quickly and dried her eyes.",
       "next": "i04a"
     },
     "i04a": {
@@ -1056,7 +1056,7 @@
     "i08": {
       "type": "narration",
       "text": "寇爾一睡就睡了三天，中間只起來喝過一次水。第三天快到中午，有人敲門。門一開，你們聞到了海的味道。回頭礁的船長站在門口，懷裡抱著那兩本用油布包好的燈語簿。",
-      "en": "Kober slept for three days. Then someone knocked, and you could smell the sea. It was the captain, with the two books.",
+      "en": "Cole slept for three days. Then someone knocked, and you could smell the sea. It was the captain, with the two books.",
       "next": "i09"
     },
     "i09": {

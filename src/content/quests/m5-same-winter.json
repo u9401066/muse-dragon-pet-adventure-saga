@@ -222,7 +222,7 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "信寄出去半個月了。席恩和諾拉他們，不知道有沒有收到。",
-      "en": "You sent the letters two weeks ago. Did Cian and Nora get them?",
+      "en": "You sent the letters two weeks ago. Did Sean and Nora get them?",
       "next": "b01"
     },
     "b01": {
@@ -242,13 +242,13 @@
     "b03": {
       "type": "narration",
       "text": "包裹是席恩寄的。他收到你的信，把星塔那本簿子抄了一份。包裹先經過書庫，芙莉又添了急信和軍令的抄件，還有收發簿上的那一行。這樣，星塔和書塔的紀錄都有了！",
-      "en": "Cian got your letter and copied the book from the Star Tower. Then Flory put in more papers from the library.",
+      "en": "Sean got your letter and copied the book from the Star Tower. Then Flory put in more papers from the library.",
       "next": "b04"
     },
     "b04": {
       "type": "narration",
       "text": "最底下是一張很大的紙，席恩在上面寫著：「你記得那幾天嗎？請寫在這裡。」席恩和芙莉已經各寫了一段，剩下的地方全空著。他請你們把紙掛在路邊，讓別的人也來寫。",
-      "en": "At the bottom was a very big sheet of paper. \"Do you remember those days? Please write it here,\" said Cian.",
+      "en": "At the bottom was a very big sheet of paper. \"Do you remember those days? Please write it here,\" said Sean.",
       "next": "b05"
     },
     "b05": {
@@ -262,7 +262,7 @@
     "b06": {
       "type": "narration",
       "text": "莫里冒著雨跑出去，又跑回來，從信袋裡掏出一捲紙，是葛蘭帳本第四十一頁的抄件。布莉也從背包裡拿出穀窖的倉門簿，那是寇爾從前天天寫的，她要親手還給他。",
-      "en": "Mori ran out into the rain and came back with a page from Greta's book. Brie had Kober's old book, too.",
+      "en": "Mori ran out into the rain and came back with a page from Glenn's book. Brie had Cole's old book, too.",
       "next": "b07"
     },
     "b07": {
@@ -314,7 +314,7 @@
     "c06b": {
       "type": "narration",
       "text": "這種晚上最容易有人走錯路，路口不能沒有人。布莉、莫里、奧娜說好三個人輪流，寇爾那盞燈整夜都要亮著。奧娜站第一段，她舉起燈，叫你們快點進屋子去。",
-      "en": "Someone could lose the road tonight. Brie, Mori, and Ona took turns, and Kober's lamp stayed on.",
+      "en": "Someone could lose the road tonight. Brie, Mori, and Ona took turns, and Cole's lamp stayed on.",
       "next": "c07"
     },
     "c07": {
@@ -458,19 +458,19 @@
     "d07": {
       "type": "narration",
       "text": "運糧的船要去那裡，求救的信和燈從那裡來，軍隊也往那裡走。沒有人說話。這時候樓梯響了一聲，寇爾睡醒了，站在樓梯中間。他看著長桌上的那些紙，不知道看了多久。",
-      "en": "It was the same place every time! Then you heard a sound. Kober was awake, and he was standing on the stairs.",
+      "en": "It was the same place every time! Then you heard a sound. Cole was awake, and he was standing on the stairs.",
       "next": "e01"
     },
     "e01": {
       "type": "narration",
       "text": "布莉把倉門簿還給寇爾。他沒有翻開，直接放在葛蘭的帳本旁邊。「這個冬天剛開始的時候，」他說，「我也看見了。」船長望著他，手上的杯子停在半空中。",
-      "en": "Kober put his book next to Greta's. \"I saw it, too,\" he said, \"at the start of that winter.\"",
+      "en": "Cole put his book next to Glenn's. \"I saw it, too,\" he said, \"at the start of that winter.\"",
       "next": "e02"
     },
     "e02": {
       "type": "narration",
       "text": "席恩寄來的大紙掛在牆上。船長先拿起炭筆，寫下自己看見的事，寫完遞給愛爾莎，愛爾莎寫完，寇爾也把手伸出來了。三個人都寫得很慢，每個人都只寫了三行。",
-      "en": "The captain wrote on the big sheet first. Then Elsa wrote, and then Kober. They all wrote slowly.",
+      "en": "The captain wrote on the big sheet first. Then Elsa wrote, and then Cole. They all wrote slowly.",
       "next": "p02"
     },
     "p02": {
@@ -542,7 +542,7 @@
     "e02b": {
       "type": "narration",
       "text": "紙的最底下還空著一段。寇爾寫完，把炭筆遞給你，問你要不要也寫。大紙最上面那幾個字，你從剛才就一直在看：「我也看見了。」你把炭筆還給他，說你那時候還沒有出生。",
-      "en": "There was still some space. Kober gave you the charcoal. \"I was not born yet,\" you said, and you gave it back.",
+      "en": "There was still some space. Cole gave you the charcoal. \"I was not born yet,\" you said, and you gave it back.",
       "next": "e03"
     },
     "e03": {
@@ -611,13 +611,13 @@
     "g03": {
       "type": "narration",
       "text": "莫里低下頭。「穀窖不夠吃的那一次，是我拿裝稻草的袋子疊了一面牆，讓大家以為還有很多糧食。」他說，「其實我也知道。」寇爾走過去，在他旁邊坐下，靜靜地陪著他。",
-      "en": "Mori looked down. \"I knew, too,\" he said. \"I made a wall of empty bags.\" Kober sat next to him.",
+      "en": "Mori looked down. \"I knew, too,\" he said. \"I made a wall of empty bags.\" Cole sat next to him.",
       "next": "g04"
     },
     "g04": {
       "type": "narration",
       "text": "幼龍看看桌上的紙，又看看人，忽然把寇爾拉到桌子的最前面，再跑去推船長。「你站這裡，」牠說，「你站那裡。」你看看桌上的五份紙，再看看牆上那張大紙，忽然懂了牠想做什麼。",
-      "en": "The dragon pulled Kober to the front of the table. \"You stand here,\" it said. \"And you stand there.\"",
+      "en": "The dragon pulled Cole to the front of the table. \"You stand here,\" it said. \"And you stand there.\"",
       "next": "o02"
     },
     "o02": {
@@ -712,7 +712,7 @@
     "f05c": {
       "type": "narration",
       "text": "寇爾伸出手指，在桌上畫了一筆，就停住了。「我寫過很多次的。」他說，「我每年寫一封信，問的都是那裡。」他記得那裡的燈，記得高高的門檻，就是想不起那兩個字。白蝕連記得的事也會吃掉。",
-      "en": "Kober drew one line on the table and stopped. \"I wrote it many times,\" he said. But he could not remember.",
+      "en": "Cole drew one line on the table and stopped. \"I wrote it many times,\" he said. But he could not remember.",
       "next": "t02"
     },
     "t02": {
@@ -748,7 +748,7 @@
     "h01": {
       "type": "narration",
       "text": "大家都靜了下來。手記只寫了「抵達」，後面那一頁被人裁掉了。愛爾莎說，她換來的時候就是這樣了。寇爾說，那年他也走到那裡過，路沒有了，只剩下白白的一片。他站了一整夜，沒有看見一盞燈。",
-      "en": "Everyone was quiet. Someone had cut the next page out. \"I went there that year,\" said Kober. \"Everything was white.\"",
+      "en": "Everyone was quiet. Someone had cut the next page out. \"I went there that year,\" said Cole. \"Everything was white.\"",
       "next": "h02"
     },
     "h02": {
@@ -810,7 +810,7 @@
     "i01": {
       "type": "narration",
       "text": "你寫好了，把紙放在手記的旁邊，用兩塊圓石頭壓住。船長說，他還了書，會問問書庫的人。芬恩說，他走二十幾條路，一條一條問。寇爾把自己的炭筆放在白紙上，讓知道的人來寫。",
-      "en": "You put a white paper after the notebook. Kober left his charcoal on it, so anyone could write.",
+      "en": "You put a white paper after the notebook. Cole left his charcoal on it, so anyone could write.",
       "next": "i02"
     },
     "i02": {

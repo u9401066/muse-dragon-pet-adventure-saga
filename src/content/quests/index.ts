@@ -20,6 +20,7 @@ import m5BackOfTheSlip from './m5-back-of-the-slip.json';
 import m5CountTogether from './m5-count-together.json';
 import m5CrossedOutName from './m5-crossed-out-name.json';
 import m5EightBells from './m5-eight-bells.json';
+import m5FiftyFiveDays from './m5-fifty-five-days.json';
 import m5GiveBackMyWords from './m5-give-back-my-words.json';
 import m5HowLongDark from './m5-how-long-dark.json';
 import m5LeftHandSun from './m5-left-hand-sun.json';
@@ -243,6 +244,7 @@ export const files: readonly unknown[] = [
   m5CountTogether,
   m5CrossedOutName,
   m5EightBells,
+  m5FiftyFiveDays,
   m5GiveBackMyWords,
   m5HowLongDark,
   m5LeftHandSun,
