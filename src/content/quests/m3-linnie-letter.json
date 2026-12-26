@@ -132,13 +132,13 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "我追到第一個岔路，不知道你往哪邊走，只好回去。大人沒有罵我。他說，下次早一點出門就好。",
-      "en": "I ran after you, but I lost you. The Master was not angry. He said, \"Next time, leave early.\"",
+      "en": "I ran after you, but I lost you. Lord Cyrus was not angry. He said, \"Next time, leave early.\"",
       "next": "a06"
     },
     "a06": {
       "type": "narration",
       "text": "她一說到「大人」，就對著牆壁鞠了一個躬，腰上的五瓶墨水也跟著響：叮。",
-      "en": "When she says \"the Master,\" she bows. And the five bottles go, ding!",
+      "en": "When she says \"Lord Cyrus,\" she bows. And the five bottles go, ding!",
       "next": "a07"
     },
     "a07": {
@@ -146,7 +146,7 @@
       "speaker": "dragon",
       "expr": "excited",
       "text": "真的耶！我也要試試看。大人！大人！大人！",
-      "en": "Can I try? The Master! The Master! The Master!",
+      "en": "Can I try? Lord Cyrus! Lord Cyrus! Lord Cyrus!",
       "next": "a08"
     },
     "a08": {
@@ -208,14 +208,14 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "路塔轉來一張巡路員的回報，寫著：「五支，對。另有一支，不在表上。地上有舊車轍，往東南去。」大人看完，當天就寫了這封信。",
-      "en": "A man from the Road Tower wrote it. \"Five signs. One more, not on the list. Old wheel marks go southeast.\" The Master read it.",
+      "en": "A man from the Road Tower wrote it. \"Five signs. One more, not on the list. Old wheel marks go southeast.\" Lord Cyrus read it.",
       "next": "c05"
     },
     "c04b": {
       "type": "line",
       "speaker": "apprentice",
       "text": "路塔轉來一張巡路員的回報，寫著：「五支，對。另有一支，不在表上。角落刻著三道水波。」大人看完，當天就寫了這封信。",
-      "en": "A man from the Road Tower wrote it. \"Five signs. One more, not on the list. It has three little waves.\" The Master read it.",
+      "en": "A man from the Road Tower wrote it. \"Five signs. One more, not on the list. It has three little waves.\" Lord Cyrus read it.",
       "next": "c05"
     },
     "c05": {
@@ -236,7 +236,7 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "不是的！大人他……他走過好多好多路！我一急就說不清楚。明天，等我想好了，我再說給你們聽，好不好？",
-      "en": "No! The Master walked on many, many roads! I cannot tell it well now. Can I tell you tomorrow?",
+      "en": "No! Lord Cyrus walked on many, many roads! I cannot tell it well now. Can I tell you tomorrow?",
       "next": "c08"
     },
     "c08": {
@@ -257,7 +257,7 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "你看得見別人看不見的字，大人一直想見你。等雨停了，你要不要跟我一起回去？",
-      "en": "You can see the words. We cannot. The Master wants to meet you. After the rain, will you come with me?",
+      "en": "You can see the words. We cannot. Lord Cyrus wants to meet you. After the rain, will you come with me?",
       "next": "c11"
     },
     "c11": {
@@ -335,7 +335,7 @@
       "speaker": "apprentice",
       "expr": "determined",
       "text": "老闆，請你聽我說一件事，是大書記年輕時候的事。你聽完要是還生氣，我就不再替他說話了。",
-      "en": "Mr. Harold, please listen. It is a story about the Master. He was young then. After that, you can still be angry.",
+      "en": "Mr. Harold, please listen. It is a story about Lord Cyrus. He was young then. After that, you can still be angry.",
       "next": "d03"
     },
     "d03": {
@@ -569,7 +569,7 @@
     "h01": {
       "type": "narration",
       "text": "傍晚，雨變小了。你想了一整天：沒有核對過的字，會讓兩個村子乾五年。第六支牌子也沒有人核對過，大書記說得有道理。你搬了旅店的梯子，走到路口去。",
-      "en": "In the evening, the rain is light. You think, \"Maybe the Master is right.\" You carry the ladder to the signs.",
+      "en": "In the evening, the rain is light. You think, \"Maybe Lord Cyrus is right.\" You carry the ladder to the signs.",
       "next": "h02"
     },
     "h02": {
@@ -616,7 +616,7 @@
       "type": "line",
       "speaker": "apprentice",
       "text": "有！號碼是照開路的先後編的。你看，第一號就是長明城大道。你要找的在下面。",
-      "en": "Yes! Number one is the road to the Everbright City. Look down the list.",
+      "en": "Yes! Number one is the road to the Everlight. Look down the list.",
       "next": "h07"
     },
     "h07": {
@@ -669,7 +669,7 @@
     "h11": {
       "type": "narration",
       "text": "你從梯子上下來。大書記說，沒有核對過的，不可以立在路口。可是書塔核對了三次的這張表，自己也少了一號。那這張表，要請誰來核對呢？",
-      "en": "You step down. The Master says, \"Check first.\" The tower checked this list three times. But number five is gone. Who can check the list?",
+      "en": "You step down. Lord Cyrus says, \"Check first.\" The tower checked this list three times. But number five is gone. Who can check the list?",
       "next": "h12"
     },
     "h12": {
@@ -683,7 +683,7 @@
     "h13": {
       "type": "narration",
       "text": "你點點頭。這一次，她說到「大人」，忘了鞠躬。你把梯子扛回旅店，靠在大門旁邊。",
-      "en": "You say yes. She says \"the Master\" again, but this time she does not bow. You put the ladder next to the door.",
+      "en": "You say yes. She says \"Lord Cyrus\" again, but this time she does not bow. You put the ladder next to the door.",
       "next": "h14"
     },
     "h14": {

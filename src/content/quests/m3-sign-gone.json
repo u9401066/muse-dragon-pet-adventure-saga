@@ -8,23 +8,24 @@
   ],
   "grade": 3,
   "thread": "main",
-  "act": 2,
+  "act": 7,
   "status": "published",
   "zone": "crossroads-inn",
   "giver": "哈洛",
-  "note": "第六支路標一夜之間不見了，旅店的大門卻從裡面閂著。客人互相懷疑，越吵越大聲。你們要查出是誰拿的。",
+  "note": "第六支路標一夜之間不見了，旅店的大門卻從裡面閂著。大家懷疑林妮，也懷疑你。你們要查出是誰拿的。",
   "needs": [
-    "done:ch-g3-missing-sign"
+    "done:m3-linnie-letter"
   ],
   "cast": {
     "harold": "哈洛",
     "innkeeper": "佩拉",
     "girl": "潔米",
     "old-courier": "老信使",
-    "shipwright": "老客人",
+    "shipwright": "班諾",
     "man": "馬提",
     "woman": "露卡",
-    "ruben": "盧登"
+    "ruben": "盧登",
+    "apprentice": "林妮"
   },
   "beats": [
     {
@@ -70,8 +71,8 @@
       "sprite": "tally",
       "name": "掛斗篷的架子",
       "at": [
-        7,
-        2
+        4,
+        5
       ],
       "room": "inn-hall",
       "when": "before",
@@ -116,13 +117,13 @@
       "sprite": "man",
       "name": "馬提",
       "at": [
-        3,
-        6
+        2,
+        4
       ],
-      "room": "inn-hall",
+      "room": "stable-hall",
       "when": "before",
       "talk": [
-        "麥餅，賣麥餅。……你不要一直聞那個桶子。"
+        "我來這裡借個地方放桶子。裡面是麥餅，真的是麥餅。……你不要一直聞那個桶子。"
       ]
     },
     {
@@ -131,13 +132,13 @@
       "sprite": "woman",
       "name": "露卡",
       "at": [
-        10,
-        3
+        5,
+        5
       ],
-      "room": "inn-hall",
+      "room": "stable-hall",
       "when": "before",
       "talk": [
-        "在我們礦場，下雨天躲進礦坑就不會淋溼。這間旅店啊，下雨天屋子裡面也會滴水。"
+        "我出來透透氣，大廳裡的人都在看我的斗篷。在我們礦場，下雨天躲進礦坑就不會淋溼。這間旅店啊，下雨天屋子裡面也會滴水。"
       ]
     },
     {
@@ -146,13 +147,29 @@
       "sprite": "ruben",
       "name": "盧登",
       "at": [
+        6,
+        5
+      ],
+      "room": "stable-hall",
+      "when": "before",
+      "talk": [
+        "大廳太擠了，我把鍋子推到馬廄來放。大的敲起來「咚」，小的敲起來「叮」，你聽。"
+      ]
+    },
+    {
+      "id": "m3gone-linnie",
+      "kind": "npc",
+      "sprite": "apprentice",
+      "name": "林妮",
+      "at": [
         10,
         7
       ],
       "room": "inn-hall",
       "when": "before",
       "talk": [
-        "鍋子，大鍋小鍋。大的敲起來「咚」，小的敲起來「叮」，你聽。"
+        "我把五個瓶子都倒過來給他們看了。木牌怎麼可能藏在瓶子裡嘛！",
+        "大人的信，我又看了一遍。字寫得真好。可是有一件事，信上沒有寫到。"
       ]
     }
   ],
@@ -184,7 +201,7 @@
       "ending": "harold-own-words",
       "talk": [
         "昨晚有人來敲我的門，問我冷不冷。我說不冷，他就回去睡了。我開店三十年，這是第一次有人這樣問我。",
-        "小牌還要掛多久？要等我們弄清楚那條路通到哪裡，才能拿下來。"
+        "等雨停了，大家就來開會。要照大書記的話，還是要讓牌子留著，我一個人想不出來。"
       ]
     },
     {
@@ -192,7 +209,7 @@
       "ending": "cup-on-table",
       "talk": [
         "櫃檯上那個杯子，今天翻過來兩次。一次是貓碰倒的。另一次真的有客人心裡難過，我就過去陪他坐了好久。",
-        "小牌還要掛多久？要等我們弄清楚那條路通到哪裡，才能拿下來。"
+        "等雨停了，大家就來開會。要照大書記的話，還是要讓牌子留著，我一個人想不出來。"
       ]
     }
   ],
@@ -207,14 +224,14 @@
     },
     "a02": {
       "type": "narration",
-      "text": "東南邊的第六支木牌插好以後，第二天就下雨了，而且一下就是八天。溪水淹過石墩，往西、往南都過不去，別的路全是爛泥。經過路口的人只好住進岔路旅店，等雨停。",
-      "en": "The sixth sign is up. The next day, it rains. It rains for eight days! There is water on two roads. The other roads are all mud.",
+      "text": "五月十日，雨已經下了八天。溪水淹過石墩，往西、往南都過不去，別的路全是爛泥。經過路口的人只好住進岔路旅店，等雨停。大書記的信放在櫃檯上，哈洛還沒有回。",
+      "en": "It is the tenth of May. Eight days of rain! There is water on two roads. The other roads are all mud. The letter from Lord Cyrus is still on the desk.",
       "next": "a04"
     },
     "a03": {
       "type": "narration",
-      "text": "第六支木牌本來靠在朝東的窗臺上。下雨以前，窗邊的老客人把它插回東南邊的孔裡。「路上的人也該看看它。」他說。第二天就下雨了，一下就是八天。路都不能走，大家只好住進旅店等雨停。",
-      "en": "The sixth sign stood by the window. The old man put it back on the post. The next day, it rains. It rains for eight days! Nobody can go out.",
+      "text": "班諾刻好的第六支木牌，在路口站了十二天。五月一到就開始下雨，今天是第八天了，路都不能走，大家只好住進旅店等雨停。大書記的信放在櫃檯上，哈洛還沒有回。",
+      "en": "Benno's sign stood there for twelve days. In May, it started to rain. Now it is day eight! Nobody can go out. The letter from Lord Cyrus is still on the desk.",
       "next": "a04"
     },
     "a04": {
@@ -227,7 +244,7 @@
     "t01": {
       "type": "tale",
       "title": "木板叫了一聲",
-      "text": "第八天晚上，哈洛照老規矩閂門。門閂是一根粗粗的橡木，把大門從裡面卡住，外面的人就進不來。他推了三次，確定推緊了，才叫大家上樓睡覺。\n\n你和希爾薇、幼龍睡一號房。屋頂上全是雨聲。\n\n半夜，走廊上「嘰」的一聲。\n\n你睜開眼睛。\n\n那是樓上第三塊木板，只要有人踩到，它就會叫。樓梯口貼著一張紙，請大家跨過去，免得吵醒別人。這幾天，你每次走過都記得跨大步，希爾薇也是。\n\n「誰忘了跨過去？」幼龍小聲問。\n\n希爾薇把手指放在嘴唇上。你們豎起耳朵聽，連腳步聲也沒有，只有雨聲。你聽著聽著，就睡著了。\n\n天亮的時候，大家都在搶爐子旁邊的位子。只有那位老客人站在窗邊，望著外面。\n\n「少了一個。」他說。\n\n「少了什麼？」佩拉抱著一疊碗走過來。\n\n老客人指了指路口的柱子。北、東北、東、南、西，五支木牌都在，一支一支滴著水。\n\n東南邊的孔卻空了。第六支路標不見了！",
+      "text": "第八天晚上，哈洛照老規矩閂門。門閂是一根粗粗的橡木，把大門從裡面卡住，外面的人就進不來。他推了三次，確定推緊了，才叫大家上樓睡覺。\n\n你和希爾薇、幼龍睡一號房。屋頂上全是雨聲。\n\n半夜，走廊上「嘰」的一聲。\n\n你睜開眼睛。\n\n那是樓上第三塊木板，只要有人踩到，它就會叫。樓梯口貼著一張紙，請大家跨過去，免得吵醒別人。這幾天，你每次走過都記得跨大步，希爾薇也是。\n\n「誰忘了跨過去？」幼龍小聲問。\n\n希爾薇把手指放在嘴唇上。你們豎起耳朵聽，連腳步聲也沒有，只有雨聲。你聽著聽著，就睡著了。\n\n天亮的時候，大家都在搶爐子旁邊的位子。只有班諾站在窗邊，望著外面。那支木牌上的窗子是他刻的，他每天一早都要先看一眼。\n\n「少了一個。」他說。\n\n「少了什麼？」佩拉抱著一疊碗走過來。\n\n班諾指了指路口的柱子。北、東北、東、南、西，五支木牌都在，一支一支滴著水。\n\n東南邊的孔卻空了。第六支路標不見了！",
       "glossary": [
         {
           "word": "門閂",
@@ -300,6 +317,38 @@
       "type": "narration",
       "text": "拿走木牌的人，就在這間旅店裡！大家聽了，都不說話了。本來擠在一起烤襪子的人，各自往旁邊挪了一點，偷偷看著別人。",
       "en": "Now the big room is very quiet. People move away from each other. They look left. They look right. Nobody wants to talk first.",
+      "next": "a11b"
+    },
+    "a11b": {
+      "type": "narration",
+      "text": "大家第一個就看林妮。叫哈洛拆牌子的那封信，是她送來的。林妮急得把五個墨水瓶一個一個倒過來，給大家檢查，好像木牌可以藏在瓶子裡一樣。",
+      "en": "First, they all look at Linnie. The letter says, \"Take the sign down.\" She brought it! Linnie shows everyone her five bottles.",
+      "next": "a11c"
+    },
+    "a11c": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "不是我！我走一步就響五聲。要是我半夜走出去，全旅店的人都會醒過來！",
+      "en": "It was not me! I go ding, ding, ding when I walk. At night, everyone can hear me!",
+      "next": "a11d"
+    },
+    "a11d": {
+      "type": "narration",
+      "text": "「那梯子呢？」有人指著大門旁邊。旅店的梯子溼答答的，昨晚有人用過。大家想起來了，前天扛著梯子走去路口的人，是你。",
+      "en": "\"And the ladder?\" someone says. The ladder is wet. Someone used it last night. Two days ago, you carried it to the signs. Now they all look at you.",
+      "next": "a11e"
+    },
+    "a11e": {
+      "type": "narration",
+      "text": "你的臉一下子好熱。前天，你真的差一點就把木牌拆下來。可是昨晚你一步也沒有出去過。你越急著想說清楚，話就越說不出口。",
+      "en": "Your face is hot. Two days ago, you wanted to take the sign down. But last night, you did not go out! You cannot find the words.",
+      "next": "a11f"
+    },
+    "a11f": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "他昨晚睡在我旁邊，木板叫的時候，我們三個都還醒著。林妮和他都沒有出去。大家不要用猜的。",
+      "en": "He was next to me last night. We were awake. He did not go out. And Linnie did not go out. Please do not guess.",
       "next": "a12"
     },
     "a12": {
@@ -463,7 +512,7 @@
     "p01": {
       "type": "passage",
       "title": "雨天的客人簿",
-      "text": "客人進門，我先問兩件事：從哪裡來？家裡的門朝哪邊開？\n\n石磨鎮和七井礦場都在山邊，門朝南開。朝北的話，雪堆起來，一個冬天都推不開。\n三燈港的門背著海風開，鹽才不會吹進屋裡。\n長明城的門對著大街開，誰走過去都看得見。\n\n雨的第一天\n店裡住著十二位。另外還有一條龍。龍不算人，算一盆湯。\n\n雨的第三天\n溪水淹過石墩了。又住進七位，裡面有馬提，七號房，說是石磨鎮來賣麥餅的。晚上，他的房門口坐了三隻貓。\n\n雨的第六天\n住進四位。礦工露卡和她妹妹，住十二號房，在走廊最裡面。\n\n雨的第八天\n傍晚，賣鍋子的盧登從長明城來，九號房。他說，東南邊那支牌子又新又直，他就推著車走進去了。走到一半，他忘了自己要賣什麼，是鍋子互相撞，才把他叫醒的。\n（這一行寫得特別用力，紙都戳破了。）\n\n十二間房，一間兩位，一共二十四位。門閂好了，爐火蓋好了。樓上第三塊木板還沒修。",
+      "text": "客人進門，我先問兩件事：從哪裡來？家裡的門朝哪邊開？\n\n石磨鎮和七井礦場都在山邊，門朝南開。朝北的話，雪堆起來，一個冬天都推不開。\n三燈港的門背著海風開，鹽才不會吹進屋裡。\n長明城的門對著大街開，誰走過去都看得見。\n\n雨的第一天\n店裡住著十二位。另外還有一條龍。龍不算人，算一盆湯。\n\n雨的第三天\n溪水淹過石墩了。又住進七位，裡面有馬提，七號房，說是石磨鎮來賣麥餅的。晚上，他的房門口坐了三隻貓。\n\n雨的第四天\n一位客人喝完湯就走了，沒有住下。他看了看路口的牌子，往東南邊去了。我忘了問他叫什麼，只好寫：一位。\n\n雨的第六天\n住進四位。礦工露卡和她妹妹，住十二號房，在走廊最裡面。抄寫士林妮和賣鴨蛋的婆婆，住十一號房。林妮走一步，響五聲，不用看就知道是她。\n\n雨的第八天\n傍晚，賣鍋子的盧登從長明城來，九號房。他說，東南邊那支牌子又新又直，他就推著車走進去了。走到一半，他忘了自己要賣什麼，是鍋子互相撞，才把他叫醒的。\n（這一行寫得特別用力，紙都戳破了。）\n\n十二間房，一間兩位，一共二十四位。門閂好了，爐火蓋好了。樓上第三塊木板還沒修。",
       "glossary": [
         {
           "word": "麥餅",
@@ -486,7 +535,7 @@
             "二十三位"
           ],
           "answer": 3,
-          "explanation": "第一天「住著十二位」，第三天「又住進七位」，第六天「住進四位」。12 加 7 再加 4，是 23 位。第八天盧登來了，才是二十四位。"
+          "explanation": "第一天「住著十二位」，第三天「又住進七位」，第六天「住進四位」。12 加 7 再加 4，是 23 位。第四天那一位喝完湯就走了，「沒有住下」，不能算。第八天盧登來了，才是二十四位。"
         },
         {
           "id": "m3-sign-gone-p01-2",
@@ -528,15 +577,33 @@
           "explanation": "那一行寫的是盧登照著牌子走，「走到一半，他忘了自己要賣什麼」。這件事很嚇人，寫字的人心裡著急，才會「寫得特別用力」。"
         }
       ],
-      "next": "c05"
+      "next": "c04b"
     },
     "c05": {
       "type": "line",
       "speaker": "sylvie",
       "text": "昨天半夜，雨下得最大。出去拿木牌的人，斗篷一定是溼的。我們去看看架子上的斗篷。",
       "en": "It rained very hard last night. Someone went out. So that person has a wet cape.",
-      "listen": "cape",
       "next": "c06"
+    },
+    "c04b": {
+      "type": "narration",
+      "text": "你念到「一位」，停了下來。那個人後來呢？你抬頭看哈洛。哈洛伸手把簿子合上，眼睛看著別的地方。",
+      "en": "You stop at the words \"One person.\" What happened next? You look at Harold. He closes the book. He does not look at you.",
+      "next": "c05"
+    },
+    "d11b": {
+      "type": "narration",
+      "text": "你想快點證明自己沒有拿，馬上站起來，指著馬提大聲說：「他說謊！木牌一定是他拿的！」大廳一下子靜了，馬提的臉紅到了脖子。",
+      "en": "You stand up. You point at Matty. \"He does not tell the truth! He took the sign!\" you say. Matty's face is very red.",
+      "next": "d11c"
+    },
+    "d11c": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "等一下。他有沒有說謊，是一件事。他有沒有拿木牌，是另一件事。你先聽他說完，再看看哪幾句對不上。",
+      "en": "Wait. Is it true, or not? That is one question. Did he take the sign? That is another question. Listen to him first.",
+      "next": "tm1"
     },
     "c06": {
       "type": "narration",
@@ -788,7 +855,7 @@
       "text": "等一下，他說他們家的門背著海風開。可是石磨鎮在山上，那裡又沒有海！",
       "en": "His door keeps the sea wind out? But there is no sea in Millstone!",
       "listen": "sea",
-      "next": "tm1"
+      "next": "d11b"
     },
     "tm1": {
       "type": "testify",
@@ -831,8 +898,9 @@
     "d12": {
       "type": "line",
       "speaker": "man",
-      "text": "對不起，桶子裡是我要賣的醃魚。我怕說了，老闆嫌魚臭，不讓我把桶子帶上樓。這桶魚比我還貴呢！",
-      "en": "They are fish! I was afraid to tell you. I wanted them in my room. These fish cost more than me!",
+      "expr": "sad",
+      "text": "對不起，桶子裡是我要賣的醃魚。我怕說了，老闆嫌魚臭，不讓我把桶子帶上樓。這桶魚比我還貴呢！可是木牌，我連摸都沒有摸過。",
+      "en": "They are fish! I was afraid to tell you. I wanted them in my room. These fish cost more than me! But I did not take the sign.",
       "next": "d13"
     },
     "d13": {
@@ -840,6 +908,20 @@
       "speaker": "innkeeper",
       "text": "難怪！我揉了三天的麵，每一團都有魚的味道！",
       "en": "So that is why! All my bread smells like the sea!",
+      "next": "d13b"
+    },
+    "d13b": {
+      "type": "narration",
+      "text": "你剛才那樣指著他，跟早上別人看著你的時候一樣。你走到馬提面前，向他說對不起，還說等一下幫他洗桶子。",
+      "en": "This morning, people looked at you like that. And you did the same to Matty. You tell him, \"I am sorry. I will wash your barrel.\"",
+      "next": "d13c"
+    },
+    "d13c": {
+      "type": "line",
+      "speaker": "man",
+      "expr": "smile",
+      "text": "沒關係。早上我也以為是你拿的。……桶子有四個喔。你先洗，貓會來幫你。",
+      "en": "It is OK. This morning, I thought it was you! There are four barrels. The cats will help you.",
       "next": "d14"
     },
     "d14": {
@@ -1186,7 +1268,7 @@
     "t02": {
       "type": "tale",
       "title": "路標就在哈洛的床底下",
-      "text": "走廊最裡面，沒有號碼的那扇門打開了。原來這是哈洛自己的房間。\n\n房間很小，床上只剩一條薄床單。他跪下去，從床底下拉出一個長包裹，把毯子一層一層打開。\n\n第六支路標躺在裡面，擦得乾乾的，連一個角也沒有碰壞。\n\n「昨天傍晚，盧登推著車進來。」哈洛說，「我問他，你要往哪裡去？他看著我，張著嘴，一個字也說不出來。喝了兩碗湯，他才慢慢想起來。\n\n「他是看了我們的牌子，才走進那條路的。我想到這件事，半夜就睡不著。柱子上的字洗掉了，繩子也斷了，要是又有人照著牌子走進去，怎麼辦？下一個人的車上，要是沒有鍋子呢？」\n\n他用袖子擦了擦木牌的邊。\n\n「我開了三十年旅店，天天叫人放心上路。他們有沒有平安走到，我從來不知道。」\n\n房間裡站滿了人，走廊上也站滿了人。\n\n「所以我把它拆下來，想等雨停了，再跟大家說。沒想到早上聽見有人喊小偷，我嚇了一跳，就……跟著喊，還喊得比誰都大聲。」他低下頭，等著挨罵。\n\n沒有人罵他。\n\n後面的人想看清楚，一個一個擠過來。那塊木板嘰，嘰，嘰，叫個不停。這一次，誰也不記得要跨過去。",
+      "text": "走廊最裡面，沒有號碼的那扇門打開了。原來這是哈洛自己的房間。\n\n房間很小，床上只剩一條薄床單。他跪下去，從床底下拉出一個長包裹，把毯子一層一層打開。\n\n第六支路標躺在裡面，擦得乾乾的，連一個角也沒有碰壞。\n\n「昨天傍晚，盧登推著車進來。」哈洛說，「我問他，你要往哪裡去？他看著我，張著嘴，一個字也說不出來。喝了兩碗湯，他才慢慢想起來。\n\n「他是看了我們的牌子，才走進那條路的。班諾刻好牌子以後，照著走進去的有三個人。第一個走回來，忘了自己姓什麼。盧登是第三個。中間那一個，到現在還沒有回來。我想到這件事，半夜就睡不著。柱子上的字洗掉了，繩子也斷了，要是又有人照著牌子走進去，怎麼辦？下一個人的車上，要是沒有鍋子呢？」\n\n他用袖子擦了擦木牌的邊。\n\n「我開了三十年旅店，從來沒有讓客人走丟過。這一位，我連他叫什麼都沒有問。」\n\n房間裡站滿了人，走廊上也站滿了人。\n\n「所以我把它拆下來，想等雨停了，再跟大家說。沒想到早上聽見有人喊小偷，我嚇了一跳，就……跟著喊，還喊得比誰都大聲。」他低下頭，等著挨罵。\n\n沒有人罵他。\n\n後面的人想看清楚，一個一個擠過來。那塊木板嘰，嘰，嘰，叫個不停。這一次，誰也不記得要跨過去。",
       "glossary": [
         {
           "word": "包裹",
@@ -1200,6 +1282,19 @@
       "speaker": "ruben",
       "text": "不要難過。是我自己沒先問人，就走進去的。換成是我，說不定也會把牌子拆掉，才不會又有人走丟。",
       "en": "I did not ask anyone. I just went in. Maybe I would take that sign down, too.",
+      "next": "h03b"
+    },
+    "h03b": {
+      "type": "narration",
+      "text": "林妮擠到前面來。她把大書記的信又打開，從第一個字看到最後一個字，看了兩遍。「信裡一個字也沒有提到，」她說，「有人走進去，沒有回來。」",
+      "en": "Linnie opens the letter from Lord Cyrus. She reads it two times. \"Someone went in and did not come back,\" she says. \"The letter does not say that.\"",
+      "next": "h03c"
+    },
+    "h03c": {
+      "type": "line",
+      "speaker": "harold",
+      "text": "我拆牌子，跟那封信沒有關係。書塔要罰我，就罰我。可是走進去三個，只回來兩個，我怕還有第四個。",
+      "en": "I did not do it for the letter. Three people went in. Only two came back. I am afraid for number four.",
       "next": "h04"
     },
     "h04": {
@@ -1211,8 +1306,8 @@
     },
     "h05": {
       "type": "narration",
-      "text": "老客人說得很輕，大家卻都聽見了。哈洛抱著木牌，不知道該怎麼辦。插回去，他怕有人又走丟。不插回去，大家就會把那條路忘得乾乾淨淨。",
-      "en": "Everyone hears the old man. Harold holds the sign. Put it back? Then people can get lost. But the empty hole looks at him, too.",
+      "text": "班諾說得很輕，大家卻都聽見了。哈洛抱著木牌，不知道該怎麼辦。插回去，他怕有人又走丟。不插回去，那扇點著燈的窗子，大家很快就會忘記了。",
+      "en": "Everyone hears Benno. Harold holds the sign. Put it back? Then people can get lost. But without it, everyone will forget the window and the lamp.",
       "next": "h05b"
     },
     "h05b": {
@@ -1246,8 +1341,8 @@
     "h07": {
       "type": "line",
       "speaker": "old-courier",
-      "text": "我那首認路的口訣，少了第六句，就是說那條路的。我想不起來，可是我沒有亂編一句，也沒有假裝它本來就只有五句。",
-      "en": "I lost line six of my rhyme. I did not make up a new one. I did not hide it.",
+      "text": "我那首認路的口訣，第六句空了十四年。以前我想不起來，可是我沒有亂編一句，也沒有假裝它本來就只有五句。",
+      "en": "For fourteen years, I did not know line six of my rhyme. I did not make up a new one. I did not hide it.",
       "next": "h08"
     },
     "h08": {
@@ -1267,8 +1362,8 @@
     "h10": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "好主意！我們把木牌插回去，再掛一塊小牌子在底下。大木牌告訴大家，這裡有一條路。小牌子告訴大家，這條路現在還不能走。",
-      "en": "Put a small sign under it. The big sign says, \"Here is a road.\" The small sign says, \"This is the road now.\"",
+      "text": "好主意！公文說的事，等雨停了，大家再一起開會。開會以前，先不要有人走丟。我們把木牌插回去，底下掛一塊小牌，告訴大家這條路現在還不能走。",
+      "en": "Good idea! We can talk about the letter later, all together. But first, nobody should get lost. Put the sign back. Put a small sign under it.",
       "next": "h11"
     },
     "h11": {
@@ -1326,7 +1421,7 @@
     "t03": {
       "type": "tale",
       "title": "大家分湯給哈洛喝",
-      "text": "牌子寫好了，大家回到長桌。湯不燙了，剛好可以喝。\n\n哈洛站在桌邊，又要去收盤子。\n\n「二十五！」酒杯小妖敲敲桌面，「你們少盛一碗啦！」\n\n樓上睡了二十四位客人，還有一位，就是哈洛。佩拉低頭看鍋子，鍋子已經空了。她在這裡煮了二十年湯，天天數客人，從來沒有數過老闆。\n\n「我不餓。」哈洛說。他的肚子卻咕嚕叫了一聲，好大聲。\n\n露卡站起來，拿了一個空碗和一支乾淨的湯匙，從自己的碗裡舀出一匙，倒進去，再傳給旁邊的人。馬提舀了一匙。盧登舀了一匙。你和希爾薇也各舀了一匙。那個碗沿著桌子慢慢傳，小妖跟在後面數。\n\n「一匙 10 毫升！十匙，100 毫升！二十匙，200 毫升！」\n\n最後一位是窗邊的老客人。他舀得特別小心，一滴也沒有灑出來。\n\n「二十四匙，240 毫升！」小妖說，「一碗 250，還差 10 毫升。」\n\n大家正要再舀，桌子底下推出來一個盆子。\n\n「你不是說，你不算人嗎？」哈洛問。\n\n「我算一盆湯。」幼龍說，「湯可以分你一匙。」\n\n那一匙倒進去，剛好碰到碗裡的藍線。\n\n哈洛兩隻手捧著碗，喝了一口。\n\n「鹹不鹹？」佩拉問。\n\n「淡了一點。」哈洛說。他又喝了一大口，「可是很好喝。」",
+      "text": "牌子寫好了，大家回到長桌。湯不燙了，剛好可以喝。\n\n哈洛站在桌邊，又要去收盤子。\n\n「二十五！」酒杯小妖敲敲桌面，「你們少盛一碗啦！」\n\n樓上睡了二十四位客人，還有一位，就是哈洛。佩拉低頭看鍋子，鍋子已經空了。她在這裡煮了二十年湯，天天數客人，從來沒有數過老闆。\n\n「我不餓。」哈洛說。他的肚子卻咕嚕叫了一聲，好大聲。\n\n露卡站起來，拿了一個空碗和一支乾淨的湯匙，從自己的碗裡舀出一匙，倒進去，再傳給旁邊的人。馬提舀了一匙。盧登舀了一匙。你和希爾薇也各舀了一匙。那個碗沿著桌子慢慢傳，小妖跟在後面數。\n\n「一匙 10 毫升！十匙，100 毫升！二十匙，200 毫升！」\n\n最後一位是班諾。他舀得特別小心，一滴也沒有灑出來。\n\n「二十四匙，240 毫升！」小妖說，「一碗 250，還差 10 毫升。」\n\n大家正要再舀，桌子底下推出來一個盆子。\n\n「你不是說，你不算人嗎？」哈洛問。\n\n「我算一盆湯。」幼龍說，「湯可以分你一匙。」\n\n那一匙倒進去，剛好碰到碗裡的藍線。\n\n哈洛兩隻手捧著碗，喝了一口。\n\n「鹹不鹹？」佩拉問。\n\n「淡了一點。」哈洛說。他又喝了一大口，「可是很好喝。」",
       "glossary": [
         {
           "word": "毫升",
@@ -1409,6 +1504,12 @@
       "type": "narration",
       "text": "然後他打開客人簿，在最後添了一行：「哈洛，一位。」酒杯小妖看著他寫完，大聲報了一遍：「二十五！」這一次數對了，大家都替牠拍手。",
       "en": "Then he writes one more line in his book. \"Harold. One.\" Twenty-five! Now the number is right.",
+      "next": "j06b"
+    },
+    "j06b": {
+      "type": "narration",
+      "text": "下午，你替馬提洗桶子，洗了一個又一個。三隻貓坐成一排看著你。洗到第四個，你的手聞起來跟醃魚一模一樣，連幼龍都說，今天牠要自己睡。",
+      "en": "In the afternoon, you wash Matty's barrels. One, two, three, four. The three cats watch you. Now your hands smell like fish. The dragon wants to sleep alone.",
       "next": "j07"
     },
     "j07": {
@@ -1420,14 +1521,14 @@
     "j08": {
       "type": "line",
       "speaker": "harold",
-      "text": "那塊小牌不能一直掛著。我想弄清楚，那條路到底通到哪裡。你們願意幫我嗎？",
-      "en": "I want to change that small sign one day. So first, I must learn about that road.",
+      "text": "明天，我要把大家找來開會。大書記要我拆，你們要我留，這件事要說清楚。林妮小姐，妳也一定要來。",
+      "en": "Tomorrow, I will call everyone. Lord Cyrus says no sign. You say yes. We must talk about it. Miss Linnie, please come, too.",
       "next": "j09"
     },
     "j09": {
       "type": "narration",
-      "text": "馬廄那邊傳來老信使的聲音，他又在念口訣了。一句，兩句，三句，四句，五句。念到這裡，他停了下來。你躺在床上，也在想：第六句到底是什麼？",
-      "en": "The old courier says his rhyme in the stable. One, two, three, four, five. Then he stops. You wait for line six. It does not come.",
+      "text": "林妮點點頭，瓶子叮的一聲。你躺在床上，還在想簿子上的那一位客人。哈洛連他的名字都沒有問到。雨停了，他會自己走回來嗎？",
+      "en": "Linnie says yes. Ding! You lie in bed. You think about that one person in the book. Nobody asked his name. The rain has stopped. Will he come back?",
       "next": "x01"
     },
     "x01": {
