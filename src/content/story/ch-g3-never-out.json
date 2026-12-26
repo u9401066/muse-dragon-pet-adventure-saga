@@ -428,7 +428,7 @@
           "next": "c06b"
         },
         {
-          "text": "風鈴哨塔，老奶奶收著的舊床單",
+          "text": "風鈴哨塔，老阿嬤收著的舊床單",
           "next": "c06a"
         },
         {
@@ -453,7 +453,7 @@
     },
     "c06a": {
       "type": "narration",
-      "text": "有一年春天，老奶奶掛了一條破床單，綁布條的女人就幫她補好了。床單、衣服、軍旗，三樣東西，針腳全是一個樣子。希爾薇點點頭：「所以綁布條的女人，就是這裡補衣服的人！」",
+      "text": "有一年春天，老阿嬤掛了一條破床單，綁布條的女人就幫她補好了。床單、衣服、軍旗，三樣東西，針腳全是一個樣子。希爾薇點點頭：「所以綁布條的女人，就是這裡補衣服的人！」",
       "next": "c07"
     },
     "c07": {
@@ -980,7 +980,7 @@
     "g01": {
       "type": "line",
       "speaker": "mender",
-      "text": "我要去塔上一趟，把布條剪開。剪刀呢？針線也要帶。老奶奶掛在塔下的那條床單，今年也破了嗎？",
+      "text": "我要去塔上一趟，把布條剪開。剪刀呢？針線也要帶。老阿嬤掛在塔下的那條床單，今年也破了嗎？",
       "en": "I must go there. Where are my scissors? And that old sheet. Is there a hole this year?",
       "listen": "scissors",
       "next": "g02"
@@ -989,7 +989,7 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "破了！破了好大一個洞！老奶奶說她也在等妳！",
+      "text": "破了！破了好大一個洞！老阿嬤說她也在等妳！",
       "en": "Yes! A very big hole! Everybody is waiting for you!",
       "next": "g03"
     },

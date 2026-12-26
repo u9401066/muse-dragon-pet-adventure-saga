@@ -139,7 +139,7 @@
     },
     "a09": {
       "type": "narration",
-      "text": "妮莎抱著一捆木釘走過來，正好聽見。她很不服氣。大家笑了她奶奶十六年，現在還要先聽那個人有多好？",
+      "text": "妮莎抱著一捆木釘走過來，正好聽見。她很不服氣。大家笑了她阿嬤十六年，現在還要先聽那個人有多好？",
       "en": "Nisha comes up with some wooden pegs and hears this. She does not like it. People laughed at her grandmother for sixteen years!",
       "next": "a10"
     },
@@ -198,7 +198,7 @@
       "type": "line",
       "speaker": "nisha",
       "expr": "surprised",
-      "text": "原來那是她寫的？我也會念！奶奶教我的，我還以為是奶奶自己編的。",
+      "text": "原來那是她寫的？我也會念！阿嬤教我的，我還以為是阿嬤自己編的。",
       "en": "She wrote that? I know that song, too. Grandma taught me. I thought Grandma made it up.",
       "next": "b03c"
     },
@@ -270,7 +270,7 @@
     },
     "b04": {
       "type": "narration",
-      "text": "你把「很久不響：不要問，先關門」又念了一次。妮莎的木釘掉了一地。這本書的年紀是她的兩倍，上面早就寫著奶奶說的那件事。",
+      "text": "你把「很久不響：不要問，先關門」又念了一次。妮莎的木釘掉了一地。這本書的年紀是她的兩倍，上面早就寫著阿嬤說的那件事。",
       "en": "You read one line again. \"No sound for a long time: do not ask, just close the door.\" Nisha drops her pegs. This book is twice as old as she is, and it already knew!",
       "next": "b05"
     },
@@ -533,7 +533,7 @@
           "reply": "三十六個地方，都去問過啊……那我不說她沒有問。我說她問完，就不聽了。"
         },
         {
-          "text": "「她寫羊鈴不算數，就再也沒有人把奶奶的話當真了。」"
+          "text": "「她寫羊鈴不算數，就再也沒有人把阿嬤的話當真了。」"
         }
       ],
       "evidence": [
@@ -575,7 +575,7 @@
     },
     "c14": {
       "type": "narration",
-      "text": "沒有人知道。妮莎說，奶奶從來沒有提過，她連有這張字條都不知道。你們穿好外套，到崖頂去找葛妲。",
+      "text": "沒有人知道。妮莎說，阿嬤從來沒有提過，她連有這張字條都不知道。你們穿好外套，到崖頂去找葛妲。",
       "en": "No one knows. Nisha has never even heard of the note. You put on your coats and go up the cliff to find Greta.",
       "next": "d01"
     },
@@ -596,7 +596,7 @@
     "d03": {
       "type": "line",
       "speaker": "nisha",
-      "text": "奶奶，那年風停了，妳為什麼沒有去告訴星塔？妳最早知道的！",
+      "text": "阿嬤，那年風停了，妳為什麼沒有去告訴星塔？妳最早知道的！",
       "en": "Grandma, why did you not tell the tower that the wind stopped? You were the first to know!",
       "next": "d04"
     },

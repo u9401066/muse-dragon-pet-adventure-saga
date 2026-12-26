@@ -886,7 +886,7 @@
 - 地圖：無聲穀窖通鋪，站著。灰綠裙、交叉披肩、身邊的紅線麻袋
 - 外觀：`a quiet farm woman of thirty-five, lean sun-browned face, high cheekbones, straw-colored thick braid pinned up under a plain linen kerchief, faded grey-green wool dress, mud-brown shawl crossed and knotted over her chest, small sewing pouch at her belt, one hand resting on a waist-high burlap sack stitched shut with red thread`
 
-### 瓦奶奶 `granny-wa`
+### 瓦阿嬤 `granny-wa`
 
 諾姆的母親，十六年前從北邊逃雪崩來的人。七十歲，女，1.48 公尺。
 
@@ -903,11 +903,11 @@
 
 帶全家搬去山南的父親。三十七歲，男，1.74 公尺。
 
-- 臉與髮：和瓦奶奶一樣的圓臉與明亮眼睛；深棕短髮，鬍子刮得不乾淨，眼下有倦意
+- 臉與髮：和瓦阿嬤一樣的圓臉與明亮眼睛；深棕短髮，鬍子刮得不乾淨，眼下有倦意
 - 衣著：褪色的磚紅短外套，手肘有補丁；灰羊毛背心；一條粗繩當腰帶
 - 隨身物：一把鏟子，或捲起來的鋪蓋
 - 姿態與脾氣：肩膀微微往前縮，坐在床沿像一扇門；不好意思時臉會發白，說話斷斷續續
-- 關係：母親瓦奶奶，妻子，兒子尼爾（八歲，圓臉、深棕亂髮、一雙靴子原本繫藍鞋帶，後來左腳換成三股紅線），女兒珊妮
+- 關係：母親瓦阿嬤，妻子，兒子尼爾（八歲，圓臉、深棕亂髮、一雙靴子原本繫藍鞋帶，後來左腳換成三股紅線），女兒珊妮
 - 立繪：neutral、sad（劇本目前只用 neutral；認錯那段需要 sad）
 - 地圖：無聲穀窖通鋪的角落，站著。磚紅短外套、繩腰帶、縮著的肩膀
 - 外觀：`a tired gentle father of thirty-seven, round face, bright eyes with dark circles, short dark brown hair, patchy stubble, faded brick-red short coat with elbow patches, grey wool vest, rope used as a belt, shoulders slightly hunched forward, holding a wooden snow shovel`
@@ -920,7 +920,7 @@
 - 衣著：太長的鵝黃羊毛罩衫，袖子捲三折；厚襪，小靴子**繫紅鞋帶**
 - 隨身物：抱著一個柳條雞籠，裡面是一隻棕色母雞，叫小豆
 - 姿態與脾氣：抱東西抱得很緊；數數時很認真，會跳過好多個數
-- 關係：哥哥尼爾，奶奶瓦奶奶
+- 關係：哥哥尼爾，阿嬤瓦阿嬤
 - 立繪：neutral、smile（劇本沒有她單獨的臺詞節點，小說頁裡很多；先畫 neutral 即可）
 - 地圖：無聲穀窖通鋪，站著，旁邊是雞籠。最矮、鵝黃罩衫、頭頂一撮頭髮
 - 外觀：`a four-year-old girl with toddler-like proportions, round rosy cheeks, fine dark brown hair tied in one tiny sprout on top of her head, oversized pale-yellow wool smock with sleeves rolled three times, thick socks, small boots with red laces, tightly hugging a wicker cage with a brown hen inside`
@@ -2226,7 +2226,7 @@
 - 衣著：短了一截的灰外套，褐色軟帽，帽子裡貼著一張小字條
 - 隨身物：一支筆、一小瓶墨
 - 姿態與脾氣：手會發抖；話少，說出來很好笑
-- 關係：奶奶瓊安
+- 關係：阿嬤瓊安
 - 立繪：neutral、smile
 - 地圖：不在地圖上
 - 外觀：`a lanky fourteen-year-old boy with curly black hair under a soft brown cap, thin face, slightly furrowed brows, grey jacket too short at the wrists, ink-stained fingers`
@@ -2360,13 +2360,13 @@
 
 ### 塔比 `tabby`
 
-（借用 `elder`）採蘑菇的老奶奶，八歲時親眼看過「會走路的松果」，沒有人相信。六十二歲，女，1.48 公尺。
+（借用 `elder`）採蘑菇的老阿嬤，八歲時親眼看過「會走路的松果」，沒有人相信。六十二歲，女，1.48 公尺。
 
 - 臉與髮：核桃一樣的小臉，下巴尖，眼睛又黑又亮，灰髮編成兩條細辮子繞在頭上
 - 衣著：苔綠連帽短斗篷，深褐裙子，裙襬沾著松針，草編鞋
 - 隨身物：一個裝蘑菇的淺籃子
 - 姿態與脾氣：安靜，低著頭整理籃子；說到那顆松果的時候，背會挺直
-- 關係：小時候跟奶奶住在林子邊；和老信使是同一種人，說了真話被人笑
+- 關係：小時候跟阿嬤住在林子邊；和老信使是同一種人，說了真話被人笑
 - 立繪：neutral、surprised、determined、smile
 - 地圖：旅店大廳東邊角落。輪廓是戴尖帽兜的小個子，主色苔綠
 - 外觀：`a small shy medieval mushroom gatherer, woman of sixty-two, tiny walnut-brown wrinkled face, pointed chin, bright black eyes, thin grey braids wound around her head, moss-green hooded short cloak, dark brown skirt with pine needles on the hem, woven straw shoes, holding a shallow basket of mushrooms`
@@ -2518,7 +2518,7 @@
 - 地圖：現用 `woman`。
 - 外觀：a thin 44-year-old medieval washerwoman, light brown hair loosely tied back with a white strip, a few white strands, pale grey blouse wet to the elbows, dark blue skirt, plain apron, rough red hands, holding a very thin old white cloth, left thumb and forefinger rubbing together, storybook style
 
-### 樹林邊的老奶奶（就是芮塔）
+### 樹林邊的老阿嬤（就是芮塔）
 玩家還不知道名字時的稱呼，立牌與頭像都用芮塔的。
 
 ### 蓋柏 `gabor`
@@ -2551,7 +2551,7 @@
 - 臉與髮：寬臉，被爐火烘得紅紅的雙頰，銀灰短捲髮塞在頭巾裡，左邊笑起來有一個酒窩
 - 衣著：芥末黃頭巾、深酒紅羊毛長裙、外面罩一件補了很多次的白圍裙、羊毛襪
 - 隨身物：長柄湯勺，一把很長的夾子
-- 姿態與脾氣：嗓門大，先罵再笑；說起奶奶的事會放低聲音
+- 姿態與脾氣：嗓門大，先罵再笑；說起阿嬤的事會放低聲音
 - 立繪：neutral、smile、excited、determined
 - 外觀：`a loud warm-hearted medieval cook in a mountain storm shelter, woman of sixty, broad face with fire-reddened cheeks, one dimple, silver-grey short curls under a mustard-yellow headscarf, dark wine-red wool dress, much-patched white apron that shakes when she laughs, thick wool socks, long-handled ladle, long iron tongs`
 
@@ -2694,7 +2694,7 @@
 
 ### 碧翠 `beatrix`
 
-把會走的松果當成松果的老奶奶，近的東西看不清楚，卻不肯承認。七十歲，女，1.45 公尺。
+把會走的松果當成松果的老阿嬤，近的東西看不清楚，卻不肯承認。七十歲，女，1.45 公尺。
 
 - 臉與髮：小圓臉，皺紋都往上彎，總是瞇著眼睛，雪白頭髮盤成一顆圓圓的髻
 - 衣著：深紫羊毛披肩，橄欖綠長裙，圍裙兩邊口袋塞滿小松果，一雙太大的皮靴
@@ -2878,7 +2878,7 @@
 
 ### 尤娜 `yuna`
 
-到處收破碗破瓦的晒鹽人，奶奶傳下來的池子由她顧。二十八歲，女，1.65 公尺。
+到處收破碗破瓦的晒鹽人，阿嬤傳下來的池子由她顧。二十八歲，女，1.65 公尺。
 
 - 臉與髮：瓜子臉，晒成蜜色，鼻尖脫皮，深棕頭髮用白布巾包住，露出幾根碎髮
 - 衣著：米白短衫，磚紅寬褲捲到膝蓋，草編寬邊帽掛在背後，兩手戴著厚皮手套
@@ -3099,12 +3099,12 @@
 - 衣著：洗得褪色的藍布長外套，袖口縫過邊；膝蓋補了兩塊的深灰長褲；軟底皮靴
 - 隨身物：外套口袋裡一張摺到快斷的厚紙；腰上掛一塊擦鈴的軟布
 - 姿態與脾氣：動作慢，站得直，先看旗子再開口；答應過的事不會改；不肯承認自己會忘記
-- 關係：爸爸也是守塔人；和晒衣場的老奶奶天天鬥嘴
+- 關係：爸爸也是守塔人；和晒衣場的老阿嬤天天鬥嘴
 - 立繪：neutral、smile、sad、determined、surprised
 - 地圖：哨塔門口，站著，仰頭。輪廓是細長的一條，主色褪色藍，頭上兩撇白眉
 - 外觀：`a tall thin medieval watchtower keeper of sixty-five, man, long lean sun-browned face, deep crow's feet, pale grey eyes, very long white eyebrows sweeping outward, sparse short white hair, faded blue long cloth coat with mended cuffs, dark grey trousers patched at both knees, soft leather boots, a polishing cloth hanging from his belt, head tilted up to look at a flag, slow and dignified, dry humour, storybook style`
 
-### 守塔的阿嬤（主線寫作「守塔的老奶奶」） `wind-granny`
+### 守塔的阿嬤（主線寫作「守塔的老阿嬤」） `wind-granny`
 
 （借用 `elder`）在哨塔洗衣服的人，替每一種風取名字。灰渡的人，自己不知道。七十二歲，女，1.50 公尺。
 
@@ -3252,7 +3252,7 @@
 - 衣著：深藍粗布短外衣，防水的油布圍裙，赤腳穿厚底木鞋。
 - 隨身物：頸上一個銅哨子，手上一截粉筆，指頭全是白的。
 - 姿態與脾氣：矮，站得很穩；聲音不大，沒有人敢不聽；抓人只抓後領。
-- 關係：比爾的奶奶；船長下礁石也要先問她。
+- 關係：比爾的阿嬤；船長下礁石也要先問她。
 - 立繪：需要，三種表情（平常、堅定、溫柔）。
 - 地圖：現用 `elder`，輪廓是矮小身體配頭巾，主色深藍，頸上一點銅色。
 - 外觀(英文)：`a tiny sturdy 71-year-old medieval tide keeper woman, small square face, deeply tanned wrinkled skin, white hair under a tight dark-blue headscarf, dark-blue rough jacket, oilcloth apron, thick-soled wooden shoes, brass whistle on a cord around her neck, chalk-white fingers holding a piece of chalk, storybook style`
@@ -3280,7 +3280,7 @@
 - 外觀(英文)：`a tall lean 56-year-old medieval innkeeper and former army scout, narrow face, light brown skin, grey-brown hair in one tight braid, bright watchful eyes, head slightly tilted as if listening, dark red wool dress with bound sleeves, grey apron, soft-soled boots, tiny cabinet key at her belt, storybook style`
 
 ### 柯莉 `corly`
-東橋西岸的老奶奶，搖籃曲最後一句往上收。六十八歲，女，1.52 公尺。
+東橋西岸的老阿嬤，搖籃曲最後一句往上收。六十八歲，女，1.52 公尺。
 - 臉與髮：圓臉，雪白短捲髮，嘴角往上。
 - 衣著：蘆葦綠長裙，米白披肩，披肩邊上有小小的波浪織紋。
 - 隨身物：搖籃布做的小包。
@@ -3451,7 +3451,7 @@
 - 地圖：東境哨站哨兵屋的桌子旁邊，站著。輪廓是頭上插滿羽毛筆的高瘦子，背後斜斜一根長圖筒，主色芥末黃配深藍。要和佛列（同樣借用 `man`）分得開：佛列穿軍服，萊諾沒有盔甲也沒有武器
 - 外觀：`a cheerful scatterbrained medieval mapmaker, slim man of fifty, long tanned face with laugh lines, pale grey-green eyes, messy dark grey curly hair with three quill pens stuck in it, short grey chin beard with an ink stain, mustard-yellow knee-length tunic with rolled ink-stained sleeves, long dark blue vest with a row of narrow pockets, grey-brown trousers, worn-out soft leather boots, a long leather map tube slung across his back, a small ink bottle and a wooden ruler hanging from his belt`
 
-其他出場的人（奧登、守塔的老奶奶、安塞、妮妲、哈根、佛列、哥文、多姆、尤安、尤安的母親、補衣服的女人、芬恩、小布）都用既有設定。沒有名字、只在插圖裡出現的：賣鍋蓋的大嬸（矮胖，背著一疊鍋蓋）、送信的年輕人（高瘦，頭上黏著草）、牽驢子的老人（白鬍子，寬邊草帽）、小布的娘（照既有立繪）。
+其他出場的人（奧登、守塔的老阿嬤、安塞、妮妲、哈根、佛列、哥文、多姆、尤安、尤安的母親、補衣服的女人、芬恩、小布）都用既有設定。沒有名字、只在插圖裡出現的：賣鍋蓋的大嬸（矮胖，背著一疊鍋蓋）、送信的年輕人（高瘦，頭上黏著草）、牽驢子的老人（白鬍子，寬邊草帽）、小布的娘（照既有立繪）。
 
 ### 伊蒂 `edie`
 〈船長的兩本簿子〉。船長的孫女，住三燈港，跟爸媽補船帆。十一歲，女，1.42 公尺。（劇本借用 `girl`）
@@ -3555,12 +3555,12 @@
 - 外觀：`a loud broad-shouldered 54-year-old medieval sheep farmer, wide ruddy face, big nose, wild grey wool-like hair, thick eyebrows, arms crossed, undyed heavy wool vest with bits of fleece and wood shavings, slate-blue tunic, heavy wooden clogs, curved shepherd's staff leaning on his shoulder, storybook style`
 
 ### 莎妲 `sada`
-對岸人家的老奶奶，從前送牛奶，七十八歲，女，1.52 公尺。〈送盔甲回家〉〈半首搖籃曲〉〈多放一把酸葉〉都是她。
+對岸人家的老阿嬤，從前送牛奶，七十八歲，女，1.52 公尺。〈送盔甲回家〉〈半首搖籃曲〉〈多放一把酸葉〉都是她。
 - 臉與髮：圓臉，滿是笑紋，牙齒少了幾顆；白頭髮編成一條長辮子，垂在胸前。
 - 衣著：洗得發白的藍布長裙，奶油色圍裙，寬大的口袋；手織的灰披肩。
 - 隨身物：圍裙口袋裡一本翹了角的小本子；爐子邊常拿長湯勺。
 - 姿態與脾氣：手掌喜歡摸著東西走路（從前摸黑送牛奶的習慣），愛笑，講要緊的事反而很平常。
-- 關係：德魯的媽媽、蕾妮的奶奶；十六年前的冬天收留了很多走遠路的人，伊娜留了下來。
+- 關係：德魯的媽媽、蕾妮的阿嬤；十六年前的冬天收留了很多走遠路的人，伊娜留了下來。
 - 立繪：需要，三種表情（平常、大笑、溫柔）。
 - 地圖：現用屋子 `north-house`，沒有單獨擺人。
 - 外觀：a cheerful 78-year-old medieval farm grandmother, round deeply wrinkled face, a few missing teeth, one long white braid over her shoulder, faded blue dress, cream apron with big pockets, grey knitted shawl, small dog-eared notebook in the pocket, storybook style
@@ -3732,9 +3732,9 @@
 - 立繪：neutral、sad
 - 外觀：`a lanky earnest 34-year-old medieval town letter carrier, man, long thin face, sloping worried eyebrows, straight black hair, small mole under his left eye, faded wine-red short cape, dark blue tunic, polished worn leather shoes, hugging a big leather mailbag to his chest, storybook style`
 
-### 芭芭拉奶奶 `st-persimmon-racks`
+### 芭芭拉阿嬤 `st-persimmon-racks`
 
-晒柿場的奶奶，削一顆柿子，皮從頭到尾不斷。七十四歲，女，1.52 公尺。〈柿子變輕了〉。
+晒柿場的阿嬤，削一顆柿子，皮從頭到尾不斷。七十四歲，女，1.52 公尺。〈柿子變輕了〉。
 
 - 臉與髮：扁圓的臉，皺紋多得像晒好的柿子，眼睛很亮；灰白頭髮包在橘紅色頭巾裡
 - 衣著：深褐色長裙，暗橘色披肩，兩手指尖染成淡淡的橘褐色
@@ -4038,7 +4038,7 @@
 - 立繪：neutral、smile、surprised
 - 外觀：`a wry medieval cart driver of forty-five, square face with a flat nose and thick eyebrows, dark brown long hair tied back, two-day stubble, brick-red short jacket, leather gloves tucked in his belt, muddy tall boots, a wide hat in one hand with a much-folded paper inside, a horse-wiping cloth over his shoulder`
 
-### 烤串奶奶 `st-lantern-market`
+### 烤串阿嬤 `st-lantern-market`
 
 提燈夜市烤串攤的第二代。六十五歲，女，1.58 公尺。
 
@@ -4179,8 +4179,8 @@
 - 立繪：需要，兩種表情（平常、高興）
 - 地圖：不上地圖（只在對話與插圖出現）
 - 外觀：`a tiny medieval fisher grandmother of eighty, deeply tanned round face full of laugh lines, white hair tied in a small bun with old fishing line, faded dark green rough shirt, much-patched oilcloth apron, bare feet in wooden clogs, bent fingers holding a bone netting needle, a half-mended net across her knees`
-### 伊達奶奶 `granny-ida`
-東橋主線第二幕起。從靠近白邊的村子搬進線裡的老奶奶，找不到自己從前的門。八十一歲，女，1.48 公尺。和三燈港的伊妲 `ida` 是不同的人。
+### 伊達阿嬤 `granny-ida`
+東橋主線第二幕起。從靠近白邊的村子搬進線裡的老阿嬤，找不到自己從前的門。八十一歲，女，1.48 公尺。和三燈港的伊妲 `ida` 是不同的人。
 - 臉與髮：小圓臉，曬成淺褐色，左邊臉的斑比右邊多；銀白髮在腦後挽成扁扁的髻，插一根木筷子
 - 衣著：洗得很薄的灰藍上衣，深褐色圍裙，膝蓋上綁著保暖的羊毛護膝
 - 隨身物：一根彎頭拐杖，一個缺了口的水瓢
@@ -4195,7 +4195,7 @@
 - 衣著：藍色粗布衫，跑過白線以後顏色淡了一層；褲子膝蓋補了一塊方布
 - 隨身物：一塊扁石頭；左手手心用炭筆寫著「八」
 - 姿態與脾氣：愛問問題，跑得快，不大怕生
-- 關係：搬家時還是嬰兒，沒有看過舊村子；伊達奶奶的鄰居
+- 關係：搬家時還是嬰兒，沒有看過舊村子；伊達阿嬤的鄰居
 - 立繪：需要，兩種表情（平常、迷糊）
 - 地圖：不上地圖（只在對話與插圖出現）
 - 外觀：`a skinny medieval village boy of eight, missing front tooth, short light-brown hair with a tuft sticking up at the back, faded blue rough shirt, trousers with a square knee patch, holding a flat stone, the number eight written in charcoal on his palm`
@@ -4423,7 +4423,7 @@
 - 衣著：灰藍裙子，腰上綁著裝羊毛的袋子
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a patient medieval highland girl of nine, long braid, freckled nose, grey-blue dress, a pouch full of wool tufts at her waist`
-### 紡羊毛的奶奶（說話時用 `elder`）
+### 紡羊毛的阿嬤（說話時用 `elder`）
 〈雲上牧場〉。牧場最老的人，第一雙留給過河的人的靴子是從她家拿出去的。撿羊毛的女孩是她的孫女。七十八歲，女，1.46 公尺。
 - 臉與髮：白髮編成一條細辮子盤在頭上，眼皮垂垂的
 - 衣著：灰藍圍巾，圍裙上黏著羊毛
@@ -4635,8 +4635,8 @@
 - 地圖：不上地圖，只有臺詞（先借用 `boy`）
 - 外觀：`a scruffy boy of seven, round nose, hair like a bird's nest, one missing front tooth, wearing his father's vest as a coat down to his knees`
 ### 圈長們 `ring-leaders`
-〈衡塔〉。帶大家分圈數麥子的人：瓦奶奶、諾姆、尼爾，站在一起。三個人的長相照各自的條目。
-- 地圖：先借用 `elder`。希望改畫一張三個人的合照立牌：瓦奶奶在中間，諾姆在後面，尼爾站在木箱上
+〈衡塔〉。帶大家分圈數麥子的人：瓦阿嬤、諾姆、尼爾，站在一起。三個人的長相照各自的條目。
+- 地圖：先借用 `elder`。希望改畫一張三個人的合照立牌：瓦阿嬤在中間，諾姆在後面，尼爾站在木箱上
 - 外觀：`a tiny grandmother in plum-red wool with a very long grey scarf, her round-faced son in a faded brick-red coat behind her, and a serious nine-year-old boy standing on a wooden crate with a sheet of paper stuck to his hat`
 ### 天平衛士 `scale-sentinel`
 〈衡塔〉。喚回名字以後留在塔底的石衛士，不必另畫：用 `monster-list.md` 批次六 `scale-sentinel` 的復名圖。
@@ -4777,7 +4777,7 @@
 - 地圖：正面立牌一張（先借用 `woman`）
 - 外觀：`a resettled village woman of fifty-eight, grey hair under a blue cloth, linen shirt with sleeves rolled up, holding a few old door nails`
 ### 踩石頭的女孩 `step-girl`
-〈路塔〉。在新村子出生，替奶奶記路。十歲，女，1.35 公尺。
+〈路塔〉。在新村子出生，替阿嬤記路。十歲，女，1.35 公尺。
 - 臉與髮：紅褐色頭髮綁成一束，膝蓋都是舊擦傷
 - 衣著：短褲、補過的襪子
 - 地圖：正面立牌一張（先借用 `girl`）
@@ -4852,7 +4852,7 @@
 - 外觀：`a lively medieval village woman of thirty-four, small round freckled face, thick chestnut braid with a stubborn cowlick, mustard yellow short jacket, dark green skirt with two mismatched knee patches, resoled old boots, holding a bundle of paper slips on a red string`
 
 ### 歐珀 `opal`
-〈兩個人說得一樣〉起。晚梨村賣梨的老奶奶，第一個從門裡走出來。孫子諾爾（賽勒斯記的「賣梨的，第二個孩子」）418 年由羅德帶出來。停在六十二歲，女，1.54 公尺。
+〈兩個人說得一樣〉起。晚梨村賣梨的老阿嬤，第一個從門裡走出來。孫子諾爾（賽勒斯記的「賣梨的，第二個孩子」）418 年由羅德帶出來。停在六十二歲，女，1.54 公尺。
 - 臉與髮：圓臉，臉頰紅紅的，眼角都是笑紋，灰白頭髮包在梨花圖案的頭巾裡
 - 衣著：苔綠長裙，米色圍裙，圍裙口袋插一把小刀
 - 隨身物：左手拿小刀，右手一顆削到一半的梨，皮垂成一長條
@@ -4940,7 +4940,7 @@
 - 外觀：`a sunburnt wheat farmer of thirty-nine, sandy short hair, red with temper, muddy trousers, worn-out shoes, holding a leaf wrapped in a handkerchief`
 
 ### 貝拉 `bella`
-〈搬小凳子去問人家〉。巷子底種花的奶奶，嫁來城裡以前家裡種麥子。七十歲，女，1.54 公尺。只在小說頁出場。
+〈搬小凳子去問人家〉。巷子底種花的阿嬤，嫁來城裡以前家裡種麥子。七十歲，女，1.54 公尺。只在小說頁出場。
 - 臉與髮：圓臉，灰白頭髮編成一條短辮子
 - 衣著：綠圍裙，口袋插著剪刀
 - 外觀：`a cheerful round-faced old gardener woman of seventy, short grey braid, green apron with pruning scissors in the pocket`
