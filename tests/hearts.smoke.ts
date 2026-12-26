@@ -52,7 +52,7 @@ describe('smoke：心石', () => {
       expect(guardOf(l, won).hp).toBeGreaterThan(guardOf(l - 1, won).hp);
       expect(Math.min(...levelsOf(l, won))).toBeGreaterThan(Math.min(...levelsOf(l - 1, won)));
     }
-    for (const g of [3, 5]) for (const b of BREATHS) for (const won of [0, 1]) for (let l = 0; l < LAYERS; l++) {
+    for (const g of [3, 4, 5, 6, 7]) for (const b of BREATHS) for (const won of [0, 1]) for (let l = 0; l < LAYERS; l++) {
       const qs = heartQuestions(b, l, won, g, {});
       expect(qs.length).toBeGreaterThan(20);
       expect(qs.every((q) => levelsOf(l, won).includes(q.difficulty))).toBe(true);
