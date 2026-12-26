@@ -35,7 +35,7 @@ for (const file of readdirSync('src/content/maps').filter((f) => f.endsWith('.js
 
     test('地區名稱與大地圖一致', () => {
       const k = kingdomSchema.parse(json('src/content/maps/kingdom.json'));
-      expect([k.center.name, k.finale.name, ...(k.later ?? []).map((p) => p.name), ...k.regions.flatMap((r) => r.stops.map((s) => s.name))]).toContain(zone.name);
+      expect([k.center.name, k.finale.name, ...(k.later ?? []).map((p) => p.name), ...k.villages.map((v) => v.name), ...k.regions.flatMap((r) => r.stops.map((s) => s.name))]).toContain(zone.name);
     });
 
     test('每個房間走得進也走得出，裡面的東西都碰得到', () => {
@@ -142,4 +142,9 @@ test('每個走得進去的城鎮都有一座路砧，也都買得到補給', ()
     const all = [...z.objects, ...(z.rooms ?? []).flatMap((r) => r.objects)];
     expect([z.name, z.objects.filter((o) => o.forge).length, all.some((o) => o.shop)]).toEqual([z.name, 1, true]);
   }
+});
+
+test('每張地圖的名字都不一樣，不然從大地圖會走錯地方', () => {
+  const names = readdirSync('src/content/maps').filter((f) => f.endsWith('.json') && !f.startsWith('kingdom')).map((f) => (JSON.parse(readFileSync(`src/content/maps/${f}`, 'utf-8')) as { name: string }).name);
+  expect(names.filter((n, i) => names.indexOf(n) !== i)).toEqual([]);
 });

@@ -43,7 +43,7 @@ export async function landArt(): Promise<Art> {
 const LANDMARKS: Readonly<Record<string, readonly [key: string, width: number]>> = { 石磨鎮: ['millstone', 362], 長明城: ['castle', 620], 學徒庭: ['practice', 380], 玻璃匠村: ['glass-lake', 372], 騎士校場: ['knights', 380], 燭匠街: ['lantern-street', 352], 晚鐘號: ['evening-bell', 348], 回頭礁: ['turnback-reef', 390], 東橋遺址: ['east-bridge', 372], 雷痕崖: ['thunder-cliff', 430] };
 
 /** 白霧裡的三座：主景還沒畫好，先借現成的 */
-const FAR_TOWNS: Readonly<Record<string, readonly [string, string, string, string]>> = { 梨坡關: ['bld-stable', 'prop-stone-wall', 'prop-crate', 'prop-dead-tree'], 晚梨村: ['stores', 'grain', 'prop-cart', 'camphor'], 灰渡: ['quayinn', 'rope', 'prop-anchor', 'rain-tree'] };
+const FAR_TOWNS: Readonly<Record<string, readonly [string, string, string, string]>> = { 北倉鎮: ['stores', 'grain', 'prop-cart', 'prop-crate'], 梨坡關: ['bld-stable', 'prop-stone-wall', 'prop-crate', 'prop-dead-tree'], 晚梨村: ['stores', 'grain', 'prop-cart', 'camphor'], 灰渡: ['quayinn', 'rope', 'prop-anchor', 'rain-tree'] };
 
 /** 小站的主景還沒畫好時，先借現成的建築 */
 const STAND_IN: Readonly<Record<string, string>> = {

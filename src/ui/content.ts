@@ -256,7 +256,7 @@ export const content: Content = {
 /** 國一才走得到的地方，由西到東：白霧退到第幾步才露出來（realm.ts「retreat」） */
 export const FAR = [...(kingdom.later ?? []).filter((p) => !p.within), kingdom.finale].map((p, i) => ({ name: p.name, at: p.at, grade: p.grade, step: i + 1, after: p.after }));
 /** 大地圖上的一座城鎮在哪裡。長明塔和塔前廣場在長明城裡，從城門進去 */
-export const stopNamed = (name: string) => (kingdom.later?.find((p) => p.name === name)?.within ? kingdom.center : [kingdom.center, ...kingdom.regions.flatMap((r) => r.stops), ...FAR].find((s) => s.name === name))!;
+export const stopNamed = (name: string) => (kingdom.later?.find((p) => p.name === name)?.within ? kingdom.center : [kingdom.center, ...kingdom.regions.flatMap((r) => r.stops), ...kingdom.villages, ...FAR].find((s) => s.name === name))!;
 /** 走進另一座城裡才到得了 */
 export const inCastle = (z: Zone): boolean => !!kingdom.later?.find((p) => p.name === z.name)?.within;
 /** 白霧退到第幾步：國一開始露出梨坡關，之後一章退一步；大風那九天又推回來，天亮以後只剩天邊一小塊 */

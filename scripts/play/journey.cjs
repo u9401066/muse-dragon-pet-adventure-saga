@@ -61,7 +61,7 @@ for(;steps<1200;steps++){
  const act=await T('.act:not(.up)');
  // 大地圖（沒有小地圖）：走到旁邊（直接移位），再按「走進」
  if(/公里/.test(hud)||!(await p.locator('.mini').count())){const name=/找到(.+?)(?: 約|沿路走|停下|$)/.exec(hud)?.[1];if(!name){console.log('✗ 大地圖沒有說去哪裡');await s();break}
-  const st=king.regions.flatMap(r=>r.stops).find(x=>x.name===name);await s();await reopen({zone:'kingdom',at:st.at});const a=await T('.act:not(.up)');if(a!=='走進'+name){console.log('✗ 走不進',name,a);break}await p.locator('.act:not(.up)').click();await p.waitForTimeout(3000);continue}
+  const st=[...king.regions.flatMap(r=>r.stops),...king.villages,...king.later.map(x=>x.within?king.center:x),king.finale].find(x=>x.name===name);await s();await reopen({zone:'kingdom',at:st.at});const a=await T('.act:not(.up)');if(a!=='走進'+name){console.log('✗ 走不進',name,a);break}await p.locator('.act:not(.up)').click();await p.waitForTimeout(3000);continue}
  if(/按「離開」/.test(hud)){await s();
   // 一章走完：照顧一下幼龍再上路
   await p.locator('.pals').click();await p.waitForTimeout(300);await p.getByRole('tab',{name:'龍巢'}).click();await p.waitForTimeout(400);const f=p.locator('.feed:enabled');if(await f.count())await f.first().click();await p.waitForTimeout(300);await s();await p.getByRole('button',{name:'闔上',exact:true}).click().catch(()=>{});await p.waitForTimeout(300);
