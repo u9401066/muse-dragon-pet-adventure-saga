@@ -8,7 +8,10 @@ import { addPack, zones } from './content.ts';
 type Source = (id: string) => Promise<Pack>;
 let source: Source | null = null;
 /** 單一檔案版不設定來源，內容早已全部在裡面（packs-all.ts） */
-export const packsFrom = (s: Source | null): void => { source = s; jobs.clear(); };
+export const packsFrom = (s: Source | null, tools: (() => Promise<void>) | null = null): void => { source = s; kit = tools; ready = null; jobs.clear(); };
+/** 出題程式另外一包，有題庫的時候才需要 */
+let kit: (() => Promise<void>) | null = null, ready: Promise<void> | null = null;
+const makers = (): Promise<void> => (ready ??= kit!().catch((e: unknown) => { ready = null; throw e; }));
 
 const jobs = new Map<string, Promise<void>>();
 const one = (id: string): Promise<void> => {
@@ -17,7 +20,7 @@ const one = (id: string): Promise<void> => {
   if (!job) jobs.set(id, (job = source!(id).then(addPack).catch((e: unknown) => { jobs.delete(id); throw e; })));
   return job;
 };
-export const needPacks = async (ids: readonly string[]): Promise<void> => { if (source) await Promise.all([...new Set(ids)].map(one)); };
+export const needPacks = async (ids: readonly string[]): Promise<void> => { if (source) await Promise.all([...[...new Set(ids)].map(one), ...(kit && ids.some((id) => id.startsWith('grade-')) ? [makers()] : [])]); };
 
 /** 一條長路的路邊故事 */
 export const roadPack = (region: string): string => `road-${region}`;

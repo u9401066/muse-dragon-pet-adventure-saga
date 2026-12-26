@@ -10,6 +10,8 @@ import { arrange, rng, type Level, type Rng, type Skill } from './mathgen-core.t
 const LEVELS: readonly Level[] = [1, 2, 3];
 /** 種子的個數；六位數讓題號短，一種技能一個難度就有一百萬題 */
 export const SEEDS = 1_000_000;
+/** 「少了什麼」的題目（docs/vanished.md）：技能名稱都叫 lost，或以 lore 開頭 */
+export const isLost = (id: string): boolean => /-gen-(lost|lorelost|loreif)-/.test(id);
 export type Skills = Readonly<Record<number, readonly Skill[]>>;
 export interface MadeSkill { id: string; unitId: string; codes: string[]; difficulties: Level[]; name: string }
 
