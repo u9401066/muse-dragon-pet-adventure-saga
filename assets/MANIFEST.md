@@ -176,7 +176,7 @@
 | `maps/depth/evening-bell.webp` | 王國行走圖，晚鐘號 | 332×386 WebP，透明背景 | 54752 | `bae3429f5059fd42a1c4b33e6f1f95ca80f9b34e2c97a0d115c94ef3959eacbd` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，晚鐘號 |
 | `maps/depth/turnback-reef.webp` | 王國行走圖，回頭礁 | 376×386 WebP，透明背景 | 46672 | `22b4882cf751afdfd74446baaad7aaf36b82451f17409e45b8e4e07f1e6dd839` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，回頭礁 |
 | `maps/depth/summit.webp` | 王國行走圖，銀脊群峰 | 376×382 WebP，透明背景 | 47144 | `2031ed076a79d0654b21d1b6986d2ee1b18860b1f75b821772d9e13b021ca111` | ImageGen、ImageMagick，中古寫實微縮景，斜俯視、左上光，銀脊群峰 |
-| `maps/depth/castle.webp` | 大地圖行走・長明城 | 1463×1075 WebP，透明背景 | 440800 | `c5a567146ac6d2d142a5227d43cc7a9737b800b09c83900bd29f04d8864edfb3` | ImageGen 參照既有城堡重繪、ImageMagick 轉檔。保留五座紅頂塔、長明塔火與城門，石砌拱門、樟樹與山蘇，底端錨點 0.97 |
+| `maps/depth/castle.webp` | 大地圖・大地圖的長明城，舊城堡層層疊在山丘上，石龍在右 | 1463x1075 WebP，透明背景 | 429094 | `1afe18104ff83cb69902869b1b7809d92916e7723e9e0b523658b668800bdbe2` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
 | `maps/depth/millstone.webp` | 大地圖行走・石磨鎮 | 1536×1024 WebP，透明背景 | 492382 | `b3f43d54e4d4fcf01060dc505bc019413b4afb46e7b36dddff1a03eb868abcf0` | ImageGen 參照鎮內磨坊外觀繪製，ImageMagick 轉檔。木輪、糧倉、民居、鐘樓與樟樹，門高約 270 像素，底端錨點 0.97 |
 | `maps/depth/crossroads-inn.webp` | 大地圖行走・岔路旅店 | 1280×853 WebP，透明背景 | 377166 | `c5227cffe8b59f33dcfe690bad10fee3fdd817a1b5e0517e6f6fabc090179411` | ImageGen 原創，WebP 透明街廓。岔路旅店，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
 | `maps/depth/three-lamps-harbor.webp` | 大地圖行走・三燈港 | 1320×858 WebP，透明背景 | 400382 | `6261c22128b6ad30e1f9fb5eb263b9d27d78b9ff497d63844727b3a46d411f94` | ImageGen 原創，WebP 透明街廓。三燈港，門檻、入口與燈位見 maps/boroughs/streets.ts。 |
@@ -938,7 +938,7 @@
 | `map/bldg-school.webp` | C3 長明城・學徒庭 | 576×640 WebP，透明背景 | 99816 | `d42afc0c49d7f8d1e459698a8219e3b7d0e5750250755094222c972e39e46fee` | ImageGen，依小地圖既有建築繪製，尖拱窗、門上無字木書牌，正面無影 |
 | `scenes/ch-g0-last-line--t00.webp` | 序章〈最後一行〉章回頁 | 1080×720 WebP，不透明 | 207308 | `12ce3dbe9b470f19b5561a05eb098c519201ecf3092c33c3567ac282e8ea71b6` | ImageGen、ImageMagick，長明城清晨的燭匠吹熄街燈，孩子抱書跑過石板路，水彩墨線淡入羊皮紙 |
 | `scenes/ch-g0-last-line--a08.webp` | 序章〈最後一行〉轉折 | 1080×720 WebP，不透明 | 210424 | `8a10ab6c4a6c92c4cbb5c986c47311a817600773d237cf70b9271dd82b8de5e9` | ImageGen、ImageMagick，孩子按著空白書頁，最後一行墨跡亮起，水彩墨線淡入羊皮紙 |
-| `scenes/ch-g0-last-line--b03.webp` | 序章〈最後一行〉轉折 | 1080×720 WebP，不透明 | 197810 | `497f6d9c259459ba3f014a594b4cf981e65ab46945c8d4212dc39b7390007be1` | ImageGen、ImageMagick，幼龍頭頂蛋殼，從希爾薇的緋紅披風下探出頭，水彩墨線淡入羊皮紙 |
+| `scenes/ch-g0-last-line--b03.webp` | 序章〈最後一行〉・椅腳旁，濕漉漉的幼龍從緋紅披風下探頭 | 1080x720 WebP，不透明 | 207230 | `c6e7e1eb75e145599bb484d1821de1d256da23a39edff2b6f7350a08373bb27d` | ImageGen 原創、ImageMagick 製版。寫實奇幻手抄本，窗光從左上照進空廳。 |
 | `scenes/ch-g3-millstone-wall--t01.webp` | 三上〈牆上的數字〉章回頁 | 1080×720 WebP，不透明 | 202474 | `9eae21320462debad23d94257d460728ac1a8e2ee8616e3d4877a9052263e3f3` | ImageGen、ImageMagick，橋頭空白石碑亮起微光，幼龍嘴邊掛著蘋果皮，水彩墨線淡入羊皮紙 |
 | `battle/worn/road-3-coat-idle.webp` | 希爾薇・絎縫衣・待機 | 1200×1024 WebP，透明背景 | 127634 | `0b757885ca8d23b5a495da77dfd0fb7e9dc87eea50aab35320e685b1ff6a0823` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
 | `battle/worn/road-3-coat-windup.webp` | 希爾薇・絎縫衣・蓄力 | 1200×1024 WebP，透明背景 | 153368 | `8dc1e3bf7c8255ae0a08d3802737a685bb087c2e606cc7008da46e4e78d109eb` | ImageGen 原創，依角色與物品設定製作，切圖、校正比例與對位 |
@@ -1758,6 +1758,28 @@
 | `map/prop-big-soup-bowl.webp` | 大湯碗，小木船架在木架上 | 196×92 WebP | 9186 | `eb71865e44eb6c4ca097d4961580f3dd27c61e759519da48e890d2d156524ea5` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，大湯碗，小木船架在木架上 |
 | `map/prop-q310-tilly.webp` | 蒂莉的六座圓頂沙城，各插海草 | 158×56 WebP | 6062 | `27339a0e8c8dc9ab31680956f18cbc24b86848ed255097440ee7955ab3d23489` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，蒂莉的六座圓頂沙城，各插海草 |
 | `map/prop-q310-sylvie.webp` | 希爾薇的兩座城門與方磚沙城 | 170×84 WebP | 8246 | `519aca827fcb35a2c6cbcd34723f5c6e335cbd1fbba348ab2651822400a1d9d1` | ImageGen 原創、ImageMagick 製版。微俯視中古寫實，左上光，透明底，希爾薇的兩座城門與方磚沙城 |
+| `map/old-city/castle-hall.webp` | 長明城舊城・空城堡灰石尖頂、開一半的木門與磨凹的臺階 | 970x982 WebP，透明背景 | 256602 | `8c7a4929ce2ebf4ba5308ff38ca88be964425a897e4de9f9d7a7c87a6d3e522b` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/dragon-tower.webp` | 長明城舊城・塔燈旁的石龍，尾巴繞過塔身 | 300x982 WebP，透明背景 | 106444 | `f4b157ba42b3d1f521c4653de54e42bb7d1b0b001667d77aac1c5b0d98e6cbf1` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/castle-twin.webp` | 長明城舊城・黃石雙塔堡，窗外晒著衣物 | 578x586 WebP，透明背景 | 121478 | `9c22cf4540d08badf1ee607db6a5e20406ddb6102a69ee99cb1572e54aeb3788` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/castle-ivy.webp` | 長明城舊城・滿牆常春藤的一門兩窗 | 510x573 WebP，透明背景 | 139656 | `a73cd0985110af569b7aced320eda6044d55450a3716f69e137303cf06ccedae` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/ruin-keep.webp` | 長明城舊城・屋頂崩落後的三層爐膛 | 561x596 WebP，透明背景 | 136100 | `2564c35217c44acfd3cbfd3cc8ecdd07495cd93123e3898d249290ffb0b6afe3` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/ruin-tower.webp` | 長明城舊城・裂開的圓塔與斷在半空的螺旋石階 | 461x607 WebP，透明背景 | 96912 | `0daab56158af5e06df6a5a526f0be8f159e583dce81081fb3bffc0bc482d5189` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/ruin-wall.webp` | 長明城舊城・留下半面矮牆與搬石車 | 563x271 WebP，透明背景 | 47856 | `8844025101fce570d492a7ee63a403242e55f875272590f691bf2b55ebb26d20` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/columns.webp` | 長明城舊城・高矮不一的五柱，各頂著一顆小石頭 | 549x319 WebP，透明背景 | 50730 | `852760c8b401fb1d64f4be1268c605ea44e39a7dab466f7026984942d46a3763` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/arch-left.webp` | 長明城舊城・黑石拱門左柱與四道爪痕 | 257x453 WebP，透明背景 | 32842 | `fdce25f91698193f279da9ec7dcb51429c15464af9b333943d4f899c990e6974` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/arch-right.webp` | 長明城舊城・黑石拱門右柱與四道爪痕 | 252x451 WebP，透明背景 | 32092 | `c3dc953f310592bfa1629b32451ad3bae8ad01abb27a9ad7af3a13cfa1c69644` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/ship-base.webp` | 長明城舊城・船形石基，草從石縫裡冒出來 | 569x267 WebP，透明背景 | 40610 | `87a382d5a87bbd4417136c2045611e6ba3ea082b1aab246d8754dabc1091a2a9` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/layer-wall.webp` | 長明城舊城・黑石、灰石、黃石、紅磚四層牆 | 543x349 WebP，透明背景 | 82330 | `f348fe3da8bca0872efe19eca6366a08e02e302a084eececf9d1fe84b948a70d` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/throne.webp` | 長明城舊城・靠牆的高背木椅，扶手磨得發亮 | 193x483 WebP，透明背景 | 28046 | `def6dfb1d14e39e7288d201806ec4933e28307429e62c2ec2c660fbfbc154608` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/throne-hall.webp` | 長明城舊城・空廳高窗、柱腳與斜落的日光 | 1248x1344 WebP，不透明 | 225660 | `d3d2bea908ce02fdb5f08d4922da74f033120216bf69bcb456c95324d3f9e546` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/tower-door.webp` | 長明城舊城・塔門右邊的三道刻痕 | 551x785 WebP，透明背景 | 111694 | `76c6888059f8c84aee9f2f6ef061af5ff2d565b59e00beb49c2c8d20780ff1a0` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/paving.webp` | 長明城舊城・中央大街和城堡區的磨圓石板 | 624x624 WebP，不透明 | 89086 | `ae414a71ba322805c5adb4803962dd3528b4e5084f3b511ac0d4a75d164f8305` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/academy.webp` | 長明城舊城・學徒庭屋頂的銅鐘和書旗 | 762x864 WebP，透明背景 | 175346 | `2ecd92280fbcc9089db0b8905285574d8343a3c10d018c2fe992b6fff1525ba2` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/candles.webp` | 長明城舊城・遮雨篷下的蠟燭和銅鍋 | 478x606 WebP，透明背景 | 75144 | `ea65264006e0e6cdc92a947cbeda4710642dd20931b3e4dc766430483a20796a` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/home.webp` | 長明城舊城・燭匠家樓上的衣繩 | 501x721 WebP，透明背景 | 104816 | `db4fe99563a5e9568aa725b7885b6ecf7522fc7b38e33484d04b6e2dc871abff` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/bakery.webp` | 長明城舊城・麵包店的火爐和盛著長麵包的竹籃 | 493x680 WebP，透明背景 | 98174 | `c154e22ca4bb05dbfe603e5848bd3f10ea1eb9c7dae445e1dbd46ce89b6816d8` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `map/old-city/herbs.webp` | 長明城舊城・藥草鋪的綠瓦、乾草與陶罐 | 500x683 WebP，透明背景 | 103912 | `22813bd1769470b2f1a2902bfd78f125c4cb6376bf74d5c0a10164979068adf0` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
+| `scenes/ch-g0-last-line--b01.webp` | 序章〈最後一行〉・蛋殼排進大廳，希爾薇獨自向空椅子行禮 | 1080x720 WebP，不透明 | 200370 | `4d7f4f6d61fe18a90ed6f2862abe94c88de5554dc34396810ebb5421b4333ad4` | ImageGen 原創、ImageMagick 製版。寫實奇幻手抄本，窗光從左上照進空廳。 |
 | `map/millstone/academy.webp` | 學徒庭 | 346×343 WebP | 42170 | `6b0810dbb641db228ae988291dbb2abc6256577b1d3f467dcf0b140d560bb419` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，灰藍屋瓦與雙面藍旗的石砌學院 |
 | `map/millstone/bank-a.webp` | 溪岸蕨草 | 512×105 WebP | 29058 | `f20a14f803337e4d4bf91f78a6cce611df5b6de8f4e3719c55823dcf82d14fff` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，鳥巢蕨與溪石 |
 | `map/millstone/bank-b.webp` | 溪岸芒草 | 512×103 WebP | 30786 | `38071bc32e04db8203e3db11d129713191f3e519ad4d5c61eafcd0dd23c6b199` | ImageGen 原創、ImageMagick 製版。左上光，俯視寫實中古奇幻微縮景，沿河草叢與圓石 |
@@ -1810,7 +1832,7 @@
 | `map/horizon/crossroads-inn.webp` | 岔路旅店遠景，大樟樹與岔路麥田 | 2172×354 WebP | 263128 | `b281af8dee0f8ba61671ca308b08e6397b558b0ffa91af7e2c37830161ce0447` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/east-bridge.webp` | 東橋遺址遠景，舊河床與斷橋 | 2172×354 WebP | 247610 | `4274582e9520b95fdd41c08e813e1c3a7d547b44bd146244c700239e6a38b479` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/horizon/east-post.webp` | 東境哨站遠景，山隘與哨站 | 2172×354 WebP | 207642 | `924ae9f8fe3d9bd7b90aee07e1c647f6401aeaef31f68a91dc1940f9a1db4671` | ImageGen 原創，ImageMagick 分幅轉檔 |
-| `map/horizon/everlight.webp` | 長明城遠景，環城牆與金燈 | 2172×354 WebP | 247942 | `13340219f0196b33035980722da4a2a1cc5fbfd09edc446d6ade355fa3dd5c3f` | ImageGen 原創，ImageMagick 分幅轉檔 |
+| `map/horizon/everlight.webp` | 長明城舊城・山稜深處的長明城，龍塔火光與遠方城堡遺跡 | 2172x354 WebP，不透明 | 252088 | `6d48d346ac568987eec72943dbc3125e8484528664abc3cdba5377924a0be5c8` | ImageGen 原創、ImageMagick 製版。中古奇幻、左上日光，寫實石材與臺灣山林。 |
 | `ref/everlight-road.jpg` | 長明城街心、北緣與南門修正後 | 1176×738 JPEG | 309482 | `9a1903110f0646880f11ef2c2913a08ed2c56e98ee50e10b0ace749ca4baec56` | 直式手機實機畫面，展示用，不載入遊戲 |
 | `map/horizon/millstone.webp` | 石磨鎮遠景，溪谷梯田與水磨 | 2172×354 WebP | 248348 | `117353c1f66f98461dc5999e1c340f8f64121e15e0bc5a9fa9c301c2057a6de6` | ImageGen 原創，ImageMagick 分幅轉檔 |
 | `map/memory/traces.webp` | 遠方的回音，十二種旅途信物 | 720×540 WebP，透明背景 | 146620 | `e6e5f806d49cee5825a2e1a74edc3de55fce4cdaa205088e4fdf4f7b41f42a14` | ImageGen 原創，ImageMagick 分幅轉檔 |
