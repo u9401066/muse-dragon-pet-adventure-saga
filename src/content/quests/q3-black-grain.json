@@ -91,6 +91,26 @@
       "type": "narration",
       "text": "狗打了一個呵欠。波頓的右手一直插在口袋裡，手指頭動來動去，好像在捏一樣很小的東西。他每說一句，就捏一下。",
       "en": "The dog is sleepy. Boton has his right hand in his pocket. He is holding something small.",
+      "next": "a04a"
+    },
+    "a04a": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "「親愛的各位」，太甜了。「喂」，太兇了。「你們好像都到了」，這不是廢話嗎？",
+      "en": "\"My dear friends.\" No, too sweet. \"Hey, you!\" No, too hard.",
+      "next": "a04b"
+    },
+    "a04b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你就說「大家好，麵包在桌上」，大家一定馬上坐好。",
+      "en": "Say, \"Hello, there is bread on the table.\" Everyone will sit down fast!",
+      "next": "a04c"
+    },
+    "a04c": {
+      "type": "narration",
+      "text": "波頓覺得有道理，用左手歪歪地寫在紙上。寫完他想了想，又把這一句劃掉，因為今天晚上沒有準備麵包。",
+      "en": "Boton likes it. He writes it down with his left hand. Then he takes it out again. There is no bread tonight.",
       "next": "a05"
     },
     "a05": {
@@ -136,7 +156,7 @@
     "p01": {
       "type": "passage",
       "title": "從門縫塞進來的信",
-      "text": "鎮長：\n\n昨天，我們在窗戶底下聽見您練習講話。我們不是偷聽，是在躲雨。後來雨變小了，我們也沒有走。\n\n您說，要決定冬天關不關學舍。學舍是我們在用的，可是告示上說，大人才可以來。我們想了很久，還是想不通。\n\n我們不是不想做事。麵包我們也吃，磨坊的事，我們也該做。大的可以掃地、綁袋子，小的可以趕麻雀。早上念書，下午做事，兩樣都來得及。\n\n只是整袋的麥子，請不要叫我們搬。上次綠帽子搬了一袋，腰痛了三天，連打噴嚏都不敢。\n\n要是學舍關了，我們就不會算數。等我們長大，大秤上的數目，要請誰來看呢？\n\n我們想要一粒麥子。不是一個人一粒，是七個人合起來，一粒就好。投輸了，我們也會照著做。可是投以前，請先聽我們說。\n\n石磨鎮的七個孩子\n\n（小布寫的。字會歪，是因為另外六個人一直推我的手。）",
+      "text": "鎮長：\n\n昨天，我們在窗戶底下聽見您練習講話。我們不是偷聽，是在躲雨。後來雨變小了，我們也沒有走。\n\n您說，要決定冬天關不關學舍。學舍是我們在用的，可是告示上說，大人才可以來。我們想了很久，還是想不通。\n\n我們不是不想做事。麵包我們也吃，磨坊的事，我們也該做。大的可以掃地、綁袋子，小的可以趕麻雀。早上念書，下午做事，兩樣都來得及。\n\n只是整袋的麥子，請不要叫我們搬。上次綠圍巾搬了一袋，腰痛了三天，連打噴嚏都不敢。\n\n要是學舍關了，我們就不會算數。等我們長大，大秤上的數目，要請誰來看呢？\n\n我們想要一粒麥子。不是一個人一粒，是七個人合起來，一粒就好。投輸了，我們也會照著做。可是投以前，請先聽我們說。\n\n石磨鎮的七個孩子\n\n（小布寫的。字會歪，是因為另外六個人一直推我的手。）",
       "questions": [
         {
           "id": "q3-black-grain-p01-1",
@@ -162,7 +182,7 @@
             "搬整袋的麥子"
           ],
           "answer": 3,
-          "explanation": "信上說：「整袋的麥子，請不要叫我們搬。」因為綠帽子搬了以後，「腰痛了三天」。掃地、綁袋子、趕麻雀，都是他們自己說要做的。"
+          "explanation": "信上說：「整袋的麥子，請不要叫我們搬。」因為綠圍巾搬了以後，「腰痛了三天」。掃地、綁袋子、趕麻雀，都是他們自己說要做的。"
         },
         {
           "id": "q3-black-grain-p01-3",
@@ -203,8 +223,8 @@
     "a13b": {
       "type": "line",
       "speaker": "ruben",
-      "text": "那天晚上，黛恩老師說我不必回答。今天我想回答。我投的是黑的，就是「不要開門」。這件事，我一直不敢跟大家說。",
-      "en": "You asked me about my color. Today I want to answer. Mine was black. It means \"do not open the door.\" I never told anyone.",
+      "text": "上次數麥粒，黛恩老師說我不必回答，可是我想了好幾天，還是想回答。我投的是黑的，就是「不要開門」。這件事，我一直不敢跟大家說。",
+      "en": "Last time, Miss Dayan said I did not have to answer. Today I want to. My grain was black. It means \"do not open the door.\" I never told anyone.",
       "next": "a13c"
     },
     "a13c": {
@@ -212,6 +232,40 @@
       "speaker": "dragon",
       "text": "所以你口袋裡，一直都不是糖果。",
       "en": "So it was never candy in your pocket.",
+      "next": "a13d"
+    },
+    "a13d": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "我當了二十幾年的鎮長，大家有事都來問我。今天晚上說出來，明天還有誰會來敲我的門？",
+      "en": "I am the mayor. People come to me for help. If I tell them tonight, will anyone come tomorrow?",
+      "next": "a13e"
+    },
+    "a13e": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "您可以不說，沒有人會逼您。",
+      "en": "You can stay quiet. Nobody will push you.",
+      "next": "a13f"
+    },
+    "a13f": {
+      "type": "line",
+      "speaker": "ruben",
+      "text": "我知道。可是那四個孩子才多大，心裡想的都是別人。我一個大人，總不能一直躲在口袋裡吧。",
+      "en": "I know. But those four children were so small, and they only thought of other people. I cannot hide in my pocket forever.",
+      "next": "a13g"
+    },
+    "a13g": {
+      "type": "narration",
+      "text": "他往門口走了兩步，好像想回家再考慮一下。他的狗站起來，慢慢走到門邊，趴下去，剛好把門擋住。",
+      "en": "He takes two steps to the door. Maybe he wants to go home. His dog gets up. It lies down right in front of the door.",
+      "next": "a13h"
+    },
+    "a13h": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你看，牠也覺得你應該留下來。",
+      "en": "See? Your dog wants you to stay, too.",
       "next": "a14"
     },
     "a14": {
@@ -258,6 +312,38 @@
       "type": "narration",
       "text": "到了晚上，學舍擠滿了人，七個孩子也來了，坐在靠門的長凳上。桌上擺著兩盤麥粒，每一戶投一粒。投白的，表示學舍繼續開。投黑的，表示把學舍關掉。",
       "en": "It is night. The school is full. Seven children sit on the bench by the door. White wheat means open. Black wheat means close.",
+      "next": "b01a"
+    },
+    "b01a": {
+      "type": "narration",
+      "text": "雨還沒有停，門口排滿了溼靴子。大家擠在爐子旁邊烤手，還沒有開會，就先吵起來了。",
+      "en": "It is still raining. There are wet boots by the door. The people stand near the fire. They are talking loudly.",
+      "next": "b01b"
+    },
+    "b01b": {
+      "type": "line",
+      "speaker": "rose",
+      "text": "今年收的麥子多，磨坊只有五個人在搬。再不多找幾雙手，下雪以前一定磨不完。",
+      "en": "There is so much wheat this year. Only five people carry it. We need more hands before the snow comes.",
+      "next": "b01c"
+    },
+    "b01c": {
+      "type": "narration",
+      "text": "鐵匠杜根說，他小時候也沒有上過學，還不是打了三十年的鐵。貝嬸馬上說：「就是因為這樣，你上次多收我兩個銅板，到現在還不知道！」",
+      "en": "\"I never went to school,\" says Dugan, the blacksmith. \"I am fine.\" \"Yes,\" says Beth, \"and you took two coins too many from me!\"",
+      "listen": "school",
+      "next": "b01d"
+    },
+    "b01d": {
+      "type": "narration",
+      "text": "杜根扳著又粗又大的手指頭，算了好久，耳朵紅了。他從圍裙口袋掏出兩個銅板，放在貝嬸手上。大家笑了一陣，又靜下來，好幾個人偷偷扳起手指頭，想著自己上次有沒有算錯。",
+      "en": "Dugan counts on his big fingers. His ears turn red. He gives Beth two coins. Now other people count on their fingers, too.",
+      "next": "b01e"
+    },
+    "b01e": {
+      "type": "narration",
+      "text": "左邊有人說話，長凳上的七顆頭就一起轉向左邊。右邊有人說話，七顆頭又一起轉向右邊。大人說的每一句，他們都聽見了。",
+      "en": "Someone talks on the left. Seven little heads turn left. Someone talks on the right. Seven little heads turn right. The children hear everything.",
       "next": "b02"
     },
     "b02": {
@@ -296,7 +382,7 @@
     "t01": {
       "type": "tale",
       "title": "波頓說出十四年前的事",
-      "text": "「雪崩那天，我們就在這間屋子裡投麥粒，決定要不要開門讓北邊的人進來。」波頓說。\n\n「我那時候想，麥子只有那麼多，我是鎮長，要先顧自己鎮上的人。所以我走到布簾後面，抓了一粒黑的，就是不要開門。我手上都是汗，一抓，黏上來兩粒。\n\n「一粒掉進罐子裡。叮。\n\n「另外一粒黏在手心，甩不掉。後面還有人在等，我就把手插進口袋，走出去了。\n\n「後來你們都知道，白的比較多，門開了。北邊的人走進來，頭髮上結著冰。有一個很小的孩子走到我面前，對我說：『謝謝鎮長。』\n\n「他以為門是我開的。」\n\n波頓說到這裡，拿起杯子喝水。杯子早就空了，他還是喝了兩口，才接著說。\n\n「我應該老實告訴他，我投的是不要開門。可是我說不出口，只跟他說，今天天氣不錯。外面的雪，明明有屋簷那麼高。\n\n「剩下的這一粒，我帶到河邊去丟過三次，三次都捨不得丟，又帶回家。我就把它留下來了。每次開會以前，我都捏一捏它，提醒自己，要先問問別人怎麼想。\n\n「那天晚上，那條長凳上坐著孩子。我看見他們了，可是我沒有問他們怎麼想。」\n\n他把黑麥粒推到桌子中間。他的右手習慣了，又往口袋裡伸，摸了兩下才想起來，裡面已經沒有東西了。",
+      "text": "「雪崩那天，我們就在這間屋子裡投麥粒，決定要不要開門讓北邊的人進來。」波頓說。\n\n「我那時候想，麥子只有那麼多，我是鎮長，要先顧自己鎮上的人。所以我走到布簾後面，抓了一粒黑的，就是不要開門。我手上都是汗，一抓，黏上來兩粒。\n\n「一粒掉進罐子裡。叮。\n\n「另外一粒黏在手心，甩不掉。後面還有人在等，我就把手插進口袋，走出去了。\n\n「後來你們都知道，白的比較多，門開了。北邊的人走進來，頭髮上結著冰。有一個很小的孩子走到我面前，對我說：『謝謝鎮長。』\n\n「他以為門是我開的。\n\n「第二天一早，我把家裡最厚的毯子送去磨坊，放在門口就走，連名字都沒有留。我跟自己說，這樣就算還了。可是走在回家的路上，口袋裡那一粒，還是硬硬的。\n\n「到了春天，大家又選我當鎮長，說我這個人好，那天晚上沒有講過一句難聽的話。我當然沒有講。我根本不敢講。」\n\n波頓說到這裡，拿起杯子喝水。杯子早就空了，他還是喝了兩口，才接著說。\n\n「我應該老實告訴他，我投的是不要開門。可是我說不出口，只跟他說，今天天氣不錯。外面的雪，明明有屋簷那麼高。\n\n「剩下的這一粒，我帶到河邊去丟過三次。第一次，剛好有人來洗衣服，我只好說我在看魚。第二次，風太大，我怕它被吹到別人家門口。第三次真的丟出去了。它才碰到水，我就脫了鞋子跳下去找，找了一個下午。我的狗以為我在玩，也跳下來。」\n\n有人笑了一聲，又趕快忍住。波頓自己也笑了一下，手指頭還在發抖。\n\n「找回來以後，我就不丟了。每次開會以前，我都捏一捏它，提醒自己，要先問問別人怎麼想。\n\n「有人問起那天晚上，我的喉嚨就會癢，只好先咳一聲。咳完了，別人也忘了要問我什麼。這個辦法，我用了十四年。\n\n「那天晚上，那條長凳上坐著孩子。我看見他們了，可是我沒有問他們怎麼想。」\n\n他把黑麥粒推到桌子中間，讓前面幾排的人都看得見。小小的一粒，滾了半圈才停住。\n\n「你今天捏過了嗎？」小布坐在長凳上問。\n\n「捏過了。」波頓說，「捏了一整天。」他的右手習慣了，又往口袋裡伸，摸了兩下才想起來，裡面已經沒有東西了。",
       "next": "c04"
     },
     "c04": {
@@ -368,6 +454,38 @@
       "type": "narration",
       "text": "「咳。」波頓說，「沒有。」這是他今天晚上第一次咳嗽。湯瑪看了他一眼，沒有再問。狗也抬起頭來看他。",
       "en": "\"Ahem,\" says Boton. \"No.\" It is his first \"ahem\" tonight. Thomas looks at him. The dog looks at him, too.",
+      "next": "v01"
+    },
+    "v01": {
+      "type": "narration",
+      "text": "要開始投了。黛恩老師把布簾掛起來，一戶一個人，輪流走進去。叮。叮。叮。杜根在裡面站了好久，大家都聽見他小聲地說：「兩個銅板……唉。」",
+      "en": "Now they vote. Miss Dayan hangs up the curtain. One by one, they go in. Ding. Ding. Dugan stays in there for a long time. \"Two coins,\" he says softly.",
+      "next": "v02"
+    },
+    "v02": {
+      "type": "narration",
+      "text": "你們不是鎮上的人，不能投，只能坐在旁邊等。幼龍跟著叮、叮的聲音數，數到二十三，葛羅打了一個大噴嚏，牠只好從頭再數一次。",
+      "en": "You are not from this town, so you cannot vote. The little dragon counts the dings. At twenty-three, Garo sneezes. It has to start again.",
+      "next": "v03"
+    },
+    "v03": {
+      "type": "narration",
+      "text": "最後一戶投完了，布簾卻又動了一下，底下露出好多隻小小的腳。屋裡的大人全都轉過頭去，很認真地看窗外的雨。叮。",
+      "en": "The last house is done. But the curtain moves again. You can see many small feet under it. All the grown-ups turn around. They look at the rain. Ding.",
+      "listen": "feet",
+      "next": "v04"
+    },
+    "v04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "咦，剛才那是……唔！唔唔！",
+      "en": "Wait, was that...? Mmm! Mmm!",
+      "next": "v05"
+    },
+    "v05": {
+      "type": "narration",
+      "text": "你把手拿開，在幼龍耳邊說了一句話。牠聽完，也趕快轉過頭去看雨。",
+      "en": "You take your hand off its mouth. You tell it something, very softly. Now the dragon looks at the rain, too.",
       "next": "e01"
     },
     "e01": {
@@ -394,6 +512,18 @@
       "speaker": "dragon",
       "text": "那我分到什麼？……「幼龍，負責不要咬掃帚。」這個工作好難喔。",
       "en": "What is my job? \"Dragon: do not bite the broom.\" That is so hard!",
+      "next": "e03b"
+    },
+    "e03b": {
+      "type": "narration",
+      "text": "「搬麥子」那一欄，第一個名字是波頓。他扛起一袋，走了七步，就坐下來休息。狗在他旁邊也坐了下來。蘿絲經過，什麼也沒說，在他手裡放了一塊餅。",
+      "en": "Who will carry the wheat? The first name is Boton! He carries one bag for seven steps. Then he sits down. Rose walks by. She gives him some bread.",
+      "next": "e03c"
+    },
+    "e03c": {
+      "type": "narration",
+      "text": "下午，敲他家門的人比平常還要多。有人來問屋頂漏水怎麼辦，有人來問牛走丟了怎麼找。波頓忙到天黑，才想起來晚餐還沒有吃。",
+      "en": "That afternoon, many people come to his door. \"Mayor, my roof is wet!\" \"Mayor, where is my cow?\" Boton is so busy that he forgets his dinner.",
       "next": "g01"
     },
     "g01": {
