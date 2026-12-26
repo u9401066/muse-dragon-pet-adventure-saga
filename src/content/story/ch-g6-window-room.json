@@ -1,0 +1,54 @@
+{
+  "chapterId": "ch-g6-window-room",
+  "title": "書塔那間有窗的房間",
+  "curriculum": [
+    "國 Ab-III-9",
+    "綜 Bb-III-1"
+  ],
+  "status": "draft",
+  "gradeBand": [
+    6,
+    7
+  ],
+  "unlock": {
+    "type": "always"
+  },
+  "cast": {
+    "cyrus": "賽勒斯"
+  },
+  "startNode": "t01",
+  "nodes": {
+    "t01": {
+      "type": "narration",
+      "text": "你還沒有敲門，門就開了。書塔的塔主賽勒斯自己走下樓來，袖子上有墨。他沒有問你帶了什麼，先看你的手指，再看你的鞋子。",
+      "en": "The door opens. Cyrus is waiting for you.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "那邊的孩子，眼睛酸了，下午不用寫。這個孩子想家，我讓他坐在靠門的位子。你走了很遠的路，先坐下來。",
+      "en": "You walked a long way. Please sit down.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "line",
+      "speaker": "cyrus",
+      "text": "把書從頭抄對，一個字也不漏，就不會刮白。你念，我抄。先住十天，你再告訴我行不行。",
+      "en": "You read. I write. Try it for ten days.",
+      "next": "end-a"
+    },
+    "end-a": {
+      "type": "ending",
+      "endingId": "ten-days",
+      "title": "我答應在書塔住十天",
+      "entry": "賽勒斯親自下樓接我們。他記得每一個學徒的名字，還給我一間有窗的房間，看得到整座城。他說，我念，他抄，把書抄對就不會刮白。這個辦法聽起來很公平，我答應先住十天。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 40
+        }
+      ]
+    }
+  }
+}

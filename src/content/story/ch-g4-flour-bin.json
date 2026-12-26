@@ -1,0 +1,17 @@
+{
+  "chapterId": "ch-g4-flour-bin",
+  "title": "燈船的麵粉桶是空的",
+  "curriculum": ["數 N-4-13", "英 Ac-II-1", "英 C-II-2", "國 Bb-II-4"],
+  "status": "draft",
+  "gradeBand": [3, 4],
+  "unlock": {"type": "always"},
+  "cast": {"las": "拉斯", "nico": "尼可"},
+  "startNode": "a01",
+  "nodes": {
+    "a01": {"type": "line", "speaker": "las", "text": "門關好，湯會冷！今天是一年最長的夜。先喝海帶湯，等一下幫我們把空船燈放到海上。", "next": "b01"},
+    "b01": {"type": "narration", "text": "麵粉桶是空的，桶底只有一張收據，蓋著一盞燈的印。拉斯說，船廠的工人沒有糧，就來搬燈船的，錢倒是付清了。", "next": "c01"},
+    "c01": {"type": "narration", "text": "尼可的簿子寫著：「二十二點五十分開始，一點二十分結束。」兩個時間後面，寫的是同一天。小龍說，時間倒著走了。", "next": "d01"},
+    "d01": {"type": "line", "speaker": "nico", "text": "我每天晚上都問同一句：“Can you see the light?” 看得見燈嗎？南邊從來沒有回答過。", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "no-answer-tonight", "title": "南邊沒有回答", "entry": "燈船的麵粉被船廠的人搬走了，大家只好天天喝海帶湯。尼可每晚朝南邊打兩個半小時的燈，問看不看得見。我教他在結束那格寫隔天的日期，最後一格還是空的。", "rewards": [{"kind": "coins", "amount": 30}, {"kind": "item", "id": "harbor-fish"}]}
+  }
+}

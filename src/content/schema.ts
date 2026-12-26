@@ -372,7 +372,10 @@ export const kingdomSchema = z
     geo: z.object({ kmPerUnit: z.number().positive(), latHalf: z.number().positive(), lonHalf: z.number().positive(), centerLat: z.number(), cell: z.number().positive(), pxPerUnit: z.number().positive() }),
     center: placeSchema,
     practice: placeSchema.extend({ grade: gradeSchema }),
-    finale: placeSchema.extend({ grade: gradeSchema, hidden: z.literal(true) }),
+    /** after：走完哪一幕，大地圖上才出現名字；在那以前只有一片白 */
+    finale: placeSchema.extend({ grade: gradeSchema, hidden: z.literal(true), after: z.string().min(1).optional() }),
+    /** 故事走到那裡才出現的地點，不算在五區的四站裡。within：疊在哪個地點裡面，從那裡走進去 */
+    later: z.array(placeSchema.extend({ grade: gradeSchema, after: z.string().min(1).optional(), within: z.string().min(1).optional() })).optional(),
     regions: z.array(
       z.object({
         id: z.string().min(1),
@@ -387,7 +390,7 @@ export const kingdomSchema = z
     villages: z.array(placeSchema),
   })
   .superRefine((k, ctx) => {
-    const places = [k.center, k.practice, k.finale, ...k.villages, ...k.regions.flatMap((r) => r.stops)];
+    const places = [k.center, k.practice, k.finale, ...(k.later ?? []), ...k.villages, ...k.regions.flatMap((r) => r.stops)];
     for (const p of places) {
       if (p.at[0] < 0 || p.at[1] < 0 || p.at[0] > k.size[0] || p.at[1] > k.size[1]) {
         ctx.addIssue({ code: 'custom', message: `${p.name} 的座標超出地圖` });

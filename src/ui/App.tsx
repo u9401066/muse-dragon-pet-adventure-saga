@@ -259,7 +259,7 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   /** 讀的篇幅在序章裡選，之後在設定改；這裡只先開一本新的 */
   const begin = (slot: number) => openBook(slot, defaultSave(), true);
   /** 換篇幅：先把那一份題庫與書庫拿來，慢了也不擋故事 */
-  const regrade = (g: 3 | 5) => { act({ type: 'grade', grade: g }); void needPacks([bankOf(g)]).then(shelf.refresh, (e: unknown) => console.warn('題庫稍後再下載', e)); };
+  const regrade = (g: 3 | 4 | 5 | 6 | 7) => { act({ type: 'grade', grade: g }); void needPacks([bankOf(g)]).then(shelf.refresh, (e: unknown) => console.warn('題庫稍後再下載', e)); };
   const backToTitle = () => { shelf.close(); setOverlay(null); setWhere('title'); };
 
   const aims = save ? aimsOf(save, zone) : null, { goal, aim, guide, heading, following } = aims ?? {}, restored = !!aims?.restored, pins = aims?.pins ?? [], trail = aims?.trail ?? null, onward = aims?.onward ?? '';
@@ -299,7 +299,9 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
   useEffect(() => { const to = bound.current; if (free && to && where === 'kingdom') { bound.current = null; walkTo(to); } }, [free, where]);
   useEffect(() => { const id = errand.current; if (free && id) { errand.current = null; world!.zoneScene.guideTo(id, true); } }, [free]);
   const desk: Desk = { size: save?.settings.text ?? 'medium', resize: (size) => act({ type: 'text', size }), pace: save?.settings.pace ?? 'line', repace: (pace) => act({ type: 'pace', pace }), markOf: (key) => book.current!.save.progress.marks[key], mark: (key, mark) => act({ type: 'bookmark', key, mark }) };
-  const unread = aims?.unread;
+  const unread = aims?.unread, turnPage = aims?.turn;
+  // 一卷讀完，翻到下一卷：對手和文章都跟著難一點。設定裡隨時改得回來
+  useEffect(() => { if (free && !unread && turnPage) regrade(turnPage as 3 | 4 | 5 | 6 | 7); }, [free, unread, turnPage]);
   useEffect(() => { if (free && unread) setOverlay({ kind: 'part', part: unread }); }, [free, unread]);
   const way = travel ? bearing(kingdom.geo, travel.at, stopOf(heading ?? zones[0]!).at) : null;
   const here = zoneNamed(place?.name), camp = place && stations.find((s) => s.name === place.name), campTale = camp && save && heard !== camp.name ? nextTale(talesAt(camp.id), save.progress) : null;
@@ -483,8 +485,8 @@ export function App({ backend: given }: { backend?: Backend | undefined }) {
       )}
       {o?.kind === 'hearts' && save && <Hearts save={save} today={taipeiDate(new Date())} at={o.at} won={o.won} onAt={(at) => setOverlay({ kind: 'hearts', at, won: false })} onEnter={battle.descend} onClose={() => turn('nest')} />}
       {o?.kind === 'evolve' && <Evolve from={o.from} to={o.to} look={o.look} heart={o.heart} onDone={() => { if (where === 'zone') goZone(zone, world!.zoneScene.where); else goKingdom(); turn('nest'); }} />}
-      {o?.kind === 'part' && save && <PartEnd part={o.part} next={nextStop(journey(save.player.grade), quests, { ...save.progress, flags: [...save.progress.flags, o.part.flag] }, save.player.grade)?.name} save={save} onClose={() => { act({ type: 'flag', flag: o.part.flag }); setOverlay(null); }} />}
-      {o?.kind === 'closed' && <section className="sheet low"><h2>{o.zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p><blockquote>{o.zone.closed}</blockquote>
+      {o?.kind === 'part' && save && <PartEnd part={o.part} sequel={zones.some((z) => !z.home && z.grade === o.part.grade + 1)} next={nextStop(journey(save.player.grade), quests, { ...save.progress, flags: [...save.progress.flags, o.part.flag] }, save.player.grade)?.name} save={save} onClose={() => { act({ type: 'flag', flag: o.part.flag }); setOverlay(null); }} />}
+      {o?.kind === 'closed' && <section className="sheet low"><h2>{o.zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p><blockquote>{o.zone.closed ?? '前面的路還沒有開。先把手邊的事做完，再回來看看。'}</blockquote>
         <button type="button" className="go" onClick={() => setOverlay(null)}>往回走</button></section>}
       {o?.kind === 'again' && save && <Retelling story={scriptOf(o.script)} told={retell(scriptOf(o.script), save.progress.story[o.script])} done="走回小路" onClose={() => setOverlay(null)} />}
       {o?.kind === 'practice' && <Practice save={null} onAnswer={() => { /* 從封面進來的不留紀錄 */ }} onClose={() => setOverlay(null)} />}

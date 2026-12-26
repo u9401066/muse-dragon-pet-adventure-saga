@@ -410,7 +410,9 @@ test('讀的篇幅在序章選，之後能改，不動其他進度', () => {
   expect(r.refused).toBeNull();
   expect(r.save.player.grade).toBe(5);
   expect(r.save.progress.story).toEqual(before.progress.story);
-  expect(() => settleBatch(before, { id: 'g', actions: [{ type: 'grade', grade: 4 }] }, T0, content)).toThrow();
+  expect(() => settleBatch(before, { id: 'g', actions: [{ type: 'grade', grade: 8 }] }, T0, content)).toThrow();
+  // 結尾頁從前不分卷，搬過來記成讀的那一卷
+  expect(parseSave({ ...before, player: { ...before.player, grade: 5 }, progress: { ...before.progress, flags: ['part-one-read'] } }).progress.flags).toEqual(['part-one-read-5']);
 });
 
 test('手札練習只記學習紀錄，伺服器重算不會多送金幣與經驗，喚名仍照常結算', () => {
