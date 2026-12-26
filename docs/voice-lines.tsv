@@ -506,6 +506,7 @@ ch-g5-missing-word/b04.mp3	narrator	Her pen stopped. Nobody had ever asked her t
 ch-g5-missing-word/s01.mp3	narrator	You practised outside the door. Now you only say, "I am very sorry."
 ch-g5-missing-word/s02.mp3	narrator	You give her three letters. You tell her what you did last year.
 ch-g5-missing-word/s03.mp3	apprentice	Next time, ask me first.
+ch-g5-missing-word/s05a.mp3	narrator	Lulu drew a little dragon on the envelope. One wing is too big. Nora tries not to smile.
 ch-g5-missing-word/s05.mp3	narrator	The letters are full of crumbs. Nora tries not to smile.
 ch-g5-missing-word/s07.mp3	narrator	She has a box of old papers too. Nobody has read them yet.
 ch-g5-missing-word/b05.mp3	apprentice	I am counting the words in the old papers. One box is missing a word.
@@ -2675,7 +2676,7 @@ m5-give-back-my-words/h06.mp3	ansel	It is in a book of letters. I copied that bo
 m5-give-back-my-words/h07.mp3	dragon	It stopped biting this afternoon. Now it even says goodbye.
 m5-give-back-my-words/i01.mp3	narrator	Bess puts up a new sign. "Open from morning to evening. Wash your hands first."
 m5-give-back-my-words/i02.mp3	narrator	Nora cannot sleep. She looks at the two letters. One has nine words, one has eight.
-m5-give-back-my-words/i03.mp3	apprentice	Everyone makes mistakes. People say my teacher never does. So how did he lose a word?
+m5-give-back-my-words/i03.mp3	apprentice	My teacher made mistakes when he was young. People say he never does now. So how did he lose a word?
 m5-give-back-my-words/i04.mp3	apprentice	What happened in the writing room that night, sixteen years ago? I want to know.
 m5-give-back-my-words/i04b.mp3	ansel	Do not be angry with him yet. Tomorrow, I will tell you a story.
 m5-give-back-my-words/x01.mp3	narrator	Hannah has a new sign: "Secret Code Pie, two spoons of salt."
@@ -3123,11 +3124,11 @@ m5-thirty-seventh/j04.mp3	girl	The youngest person in the room? Do you mean me?
 m5-thirty-seventh/j05.mp3	narrator	Ansel tells everyone to go to bed. But Nora still has one question.
 m5-thirty-seventh/k01.mp3	apprentice	This is not my teacher's handwriting. Flory saw the mistake that day. Did he ever know about it?
 m5-thirty-seventh/k02.mp3	sylvie	Maybe nobody ever told him. Will you ask him?
-m5-thirty-seventh/k03.mp3	apprentice	A guess is not enough. When he comes again, I will ask him myself.
+m5-thirty-seventh/k03.mp3	apprentice	A guess is not enough. When he comes back tomorrow, I will ask him myself.
 m5-thirty-seventh/k04.mp3	dragon	What if he says it, too? What if he says that he is never wrong?
 m5-thirty-seventh/k05.mp3	narrator	"I will ask him to sit in his old seat," says Nora. "Then he will see number eight."
 m5-thirty-seventh/k05b.mp3	narrator	They hang the old reply on the wall. "Say it again," Flory writes below.
-m5-three-hundred/a01.mp3	narrator	Cyrus is back. He has a basket of eggs. He counts them twice.
+m5-three-hundred/a01.mp3	narrator	Cyrus is back. He has a basket of eggs. He counts all of them.
 m5-three-hundred/a02.mp3	woman	Please change your boots first. I cleaned the hall this morning.
 m5-three-hundred/a03.mp3	apprentice	Teacher, we copied all the letters from that night. Thirty-seven of them.
 m5-three-hundred/a04.mp3	narrator	His hands stop. "Did you finish?" he asks. Nora says yes.
@@ -3144,7 +3145,7 @@ m5-three-hundred/c03.mp3	narrator	He puts three papers in front of you. They are
 m5-three-hundred/c04.mp3	cyrus	These three came at the same time. Which one do you copy first?
 m5-three-hundred/d11.mp3	narrator	The medicine is ready. But people outside are still cold, and the wagons are gone.
 m5-three-hundred/d12.mp3	narrator	The names take half the night. More people get sick, and the wagons are gone.
-m5-three-hundred/d13.mp3	narrator	The order is short and quick. But two people are crying at your door.
+m5-three-hundred/d13.mp3	narrator	The order is short and quick. But two people wait at your door. One is crying.
 m5-three-hundred/d02.mp3	dragon	That is not fair! Somebody always has to wait.
 m5-three-hundred/d03.mp3	cyrus	Yes. So he stopped choosing. He just took the next letter.
 m5-three-hundred/d04a.mp3	narrator	Eleven cold pies in three days! I could eat forty. But not cold ones.
@@ -3152,7 +3153,7 @@ m5-three-hundred/d04.mp3	dragon	Why didn't he ask more people to copy?
 m5-three-hundred/d05.mp3	narrator	Cyrus thinks for a long time. The room is very quiet.
 m5-three-hundred/d06.mp3	cyrus	Other people make mistakes.
 m5-three-hundred/d06b.mp3	dragon	Two papers were wrong. How many papers were right?
-m5-three-hundred/d06c.mp3	narrator	"I don't know," he says. "He only remembers the two wrong ones."
+m5-three-hundred/d06c.mp3	narrator	"I don't know," he says. "He only remembers the wrong ones."
 m5-three-hundred/d07.mp3	narrator	Nobody answers him. Nora looks down at the desk.
 m5-three-hundred/d08.mp3	cyrus	Then one more letter came. He copied it, and he fell asleep. The end.
 m5-three-hundred/d10a.mp3	narrator	He holds a small bundle on his knees. The old letter is inside.
@@ -3160,7 +3161,7 @@ m5-three-hundred/d10b.mp3	narrator	He asks for the old letter. He holds it on hi
 m5-three-hundred/e01.mp3	narrator	"I was there too," says Ansel. "I wrote down what I remember."
 m5-three-hundred/e02.mp3	narrator	"He remembers me," says Flory. "I thought he never saw me."
 m5-three-hundred/e02b.mp3	ansel	I drank the soup later. It was cold. I forgot to leave some for him.
-m5-three-hundred/e02c.mp3	narrator	Hannah makes the same soup. In the evening, there are two bowls on the table.
+m5-three-hundred/e02c.mp3	narrator	Hannah makes the same soup. At noon, there are two bowls on the table.
 m5-three-hundred/e02d.mp3	narrator	"After this letter," says Cyrus. Then he stops. He sits down and drinks the hot soup.
 m5-three-hundred/e02e.mp3	dragon	They drank it all! I was waiting for the rest.
 m5-three-hundred/e03.mp3	apprentice	Why did the army's orders go to our tower first?
@@ -5354,7 +5355,7 @@ q5-empty-shoulders/c05.mp3	kira	Has his hand ever touched the ground?
 q5-empty-shoulders/d04.mp3	bridge-colossus-restored	This side is still empty.
 q5-empty-shoulders/e02.mp3	bridge-colossus-restored	Shh. Walk slowly.
 q5-empty-shoulders/f02.mp3	bridge-colossus-restored	It will not fall down.
-q5-endless-list/m01.mp3	narrator	An old writer sat in the corner. There was a string from her finger to her pen.
+q5-endless-list/m01.mp3	narrator	Granny Ink sleeps in the corner. There is a string from her finger to her pen.
 q5-endless-list/m02.mp3	elder	Every night I write names in my dream. When I wake up, I cannot read any of them.
 q5-endless-list/m03.mp3	narrator	She showed you two small pieces of paper. Each word was only half there.
 q5-endless-list/m03b.mp3	narrator	You find a strange shape on one paper. "What word is this?" "That is my cat," she says.
