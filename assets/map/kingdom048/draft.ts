@@ -2,7 +2,7 @@
  * 無排程器、計時器或額外影格回呼；場景暫停時不會繼續畫。 */
 export class TileDraft {
   private work: { key: string; draw: Generator<void> } | undefined;
-  constructor(private paint: (key: string) => Generator<void>) {}
+  constructor(private paint: (key: string, background: boolean) => Generator<void>) {}
 
   /** 轉彎後仍在預備範圍內的半成品交由 resume 接續，不重複排隊。 */
   keep(keys: string[]) {
@@ -26,12 +26,12 @@ export class TileDraft {
   }
 
   start = (key: string, now: () => number = clock) => {
-    this.work = { key, draw: this.paint(key) };
+    this.work = { key, draw: this.paint(key, true) };
     this.resume(now);
   };
 
   finish(key: string) {
-    const draw = this.work?.key === key ? this.work.draw : this.paint(key);
+    const draw = this.work?.key === key ? this.work.draw : this.paint(key, false);
     if (this.work?.key === key) this.work = undefined;
     for (const _ of draw) { /* 畫面內必須一次補齊 */ }
   }

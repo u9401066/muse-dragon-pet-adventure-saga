@@ -1,0 +1,460 @@
+diff --git a/src/engine/realm.ts b/src/engine/realm.ts
+index fb03a54c..19303f43 100644
+--- a/src/engine/realm.ts
++++ b/src/engine/realm.ts
+@@ -315,9 +315,41 @@ export class Realm {
+       const pts: Pt[] = [], links: number[][] = [], ends: number[] = [];
+       for (const l of [...this.roads.lines, ...this.trails.lines]) { const base = pts.length; l.forEach((p, i) => { pts.push(p); links.push([]); if (i) { links[base + i]!.push(base + i - 1); links[base + i - 1]!.push(base + i); } }); ends.push(base, pts.length - 1); }
+-      // 站口與小路口都在別條路上，把端點接起來
+-      for (const e of ends) { let b = -1, d = 1.6; pts.forEach((p, i) => { if (abs(i - e) < 4) return; const q = hypot(p[0] - pts[e]![0], p[1] - pts[e]![1]); if (q < d) { d = q; b = i; } }); if (b >= 0) { links[e]!.push(b); links[b]!.push(e); } }
++      // 端點只接 1.6 單位內的路。首次按「沿路走」時暫借格網找鄰點，
++      // 同距離仍選原始序號最小的點，建完圖不再保留這份索引。
++      const cells = new Map<number, number[]>(), size = Lines.CELL;
++      for (let i = 0; i < pts.length; i++) {
++        const p = pts[i]!, key = floor(p[0] / size) * 4096 + floor(p[1] / size);
++        const cell = cells.get(key);
++        if (cell) cell.push(i); else cells.set(key, [i]);
++      }
++      for (const e of ends) {
++        const [x, y] = pts[e]!;
++        let b = -1, d = 1.6;
++        for (let u = floor((x - 1.6) / size); u <= floor((x + 1.6) / size); u++) {
++          for (let v = floor((y - 1.6) / size); v <= floor((y + 1.6) / size); v++) {
++            const cell = cells.get(u * 4096 + v);
++            if (!cell) continue;
++            for (const i of cell) {
++              if (abs(i - e) < 4) continue;
++              const p = pts[i]!, q = hypot(p[0] - x, p[1] - y);
++              if (q < d || (q === d && i < b)) { d = q; b = i; }
++            }
++          }
++        }
++        if (b >= 0) { links[e]!.push(b); links[b]!.push(e); }
++      }
+       this.graph = { pts, links };
+     }
+-    const { pts, links } = this.graph, nearest = (p: Pt) => pts.reduce((b, q, i) => (hypot(q[0] - p[0], q[1] - p[1]) < hypot(pts[b]![0] - p[0], pts[b]![1] - p[1]) ? i : b), 0);
++    const { pts, links } = this.graph;
++    const nearest = ([x, y]: Pt) => {
++      let b = 0, d = Infinity;
++      for (let i = 0; i < pts.length; i++) {
++        const p = pts[i]!, dx = p[0] - x, dy = p[1] - y;
++        if (abs(dx) >= d || abs(dy) >= d) continue;
++        const q = hypot(dx, dy);
++        if (q < d) { b = i; d = q; }
++      }
++      return b;
++    };
+     const a = nearest(from), z = nearest(to), dist = new Float64Array(pts.length).fill(Infinity), prev = new Int32Array(pts.length).fill(-1), open = new Set([a]);
+     dist[a] = 0;
+diff --git a/src/ui/App.tsx b/src/ui/App.tsx
+index 78c6852c..072426ea 100644
+--- a/src/ui/App.tsx
++++ b/src/ui/App.tsx
+@@ -41,6 +41,8 @@ const TIP = 'tip-walk';
+ /** 整個畫面的點擊聲；閱讀時換成翻頁聲 */
+ const click = (e: React.MouseEvent) => {
+-  sound.unlock();
+   const b = (e.target as Element).closest('button, label, .novel .tap');
++  // 讀取靜音存檔時，等候讀檔的這次點擊也應保持安靜。
++  if (b?.hasAttribute('data-muted')) return;
++  sound.unlock();
+   if (b) sound.play(b.matches('.bubble, .book .go, .letter .go, .tap') ? 'page' : 'tap');
+ };
+diff --git a/src/ui/Title.tsx b/src/ui/Title.tsx
+index 32e91ebf..9610f85b 100644
+--- a/src/ui/Title.tsx
++++ b/src/ui/Title.tsx
+@@ -71,5 +71,5 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
+                   <button type="button" className="quiet" onClick={() => setDrop(i)}>刪除</button>
+                 </> : <>
+-                  <button type="button" className="go" disabled={!ready} onClick={() => onOpen(i)}>
++                  <button type="button" className="go" data-muted={!(sound.chosen ?? s.save.settings.sound) || undefined} disabled={!ready} onClick={() => onOpen(i)}>
+                     <b>第 {i + 1} 本　{STAGE_NAME[s.save.dragon.stage]} {levelOf(s.save.dragon.xp)} 級</b>
+                     <span>{zones.find((z) => z.id === s.save.player.mapPos?.zone)?.name ?? '洛恩王國'}　{day(s.save.sync.updatedAt)}</span></button>
+diff --git a/src/ui/cover.ts b/src/ui/cover.ts
+index 2b9e4f2f..6db105be 100644
+--- a/src/ui/cover.ts
++++ b/src/ui/cover.ts
+@@ -40,6 +40,6 @@ export function coverOf({ shelf, notice, walk, trip, resume, show }: Desk) {
+     const z = fresh ? homeZone : zones.find((e) => e.id === data.player.mapPos?.zone);
+     if (fresh) await needPacks(zonePacks(homeZone.id));
+-    if (z) await walk.world!.prepare(trip.spritesOf(z));
+-    else await trip.fetchLand();
++    if (z) await walk.world!.prepare(trip.spritesOf(z), z);
++    else await trip.fetchLand(data.player.mapPos?.zone === 'kingdom' ? data.player.mapPos.at : START);
+   }, () => open(slot, data, fresh));
+   return {
+diff --git a/src/ui/useTravel.ts b/src/ui/useTravel.ts
+index f0d7a93f..7ae23ba5 100644
+--- a/src/ui/useTravel.ts
++++ b/src/ui/useTravel.ts
+@@ -11,5 +11,5 @@ import { aheadOf } from './ahead.ts';
+ import { completedOf, freshIn, grow, viewOf, type Aims } from './aims.ts';
+ import { WAYSIDE } from './art-list.ts';
+-import { crops, folkAt, plotAt, FAR, foes, mistOf, quests, traceFiles } from './content.ts';
++import { crops, folkAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles } from './content.ts';
+ import { plotSprites } from '../engine/plots.ts';
+ import { gateOf, home, START, type Overlay } from './flow.ts';
+@@ -19,6 +19,8 @@ import type { Notice } from './useNotice.ts';
+ import type { Shelf } from './useShelf.ts';
+ import { TOWNS, type Walk } from './useWalk.ts';
++import { prepareMist } from '../../assets/map/atlas/Mist.ts';
++import { SCALE, type Pt } from '../engine/realm.ts';
++import { Ground, type Art } from './world/land.ts';
+ import { landArt, type Mark } from './world/country.ts';
+-import type { Art } from './world/land.ts';
+ import { hold } from './world/link.ts';
+ import { bodyOf, settle } from './world/props.ts';
+@@ -52,5 +54,15 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
+   const land = useRef<Art | null>(null);
+   /** 走上大地圖以前：地面樹石，還有走在路上的三個夥伴 */
+-  const fetchLand = async () => { const [art] = await Promise.all([landArt(), world!.prepare([])]); land.current = art; };
++  const first = useRef<Ground | undefined>(undefined);
++  const fetchLand = async (start: Pt = at.current) => {
++    let floor: Ground | undefined;
++    const artReady = landArt(async art => {
++      floor = new Ground(realm(), art);
++      await floor.prime(start);
++    });
++    const [art] = await Promise.all([artReady, world!.prepare([]), prepareMist(kingdom.size, SCALE)]);
++    first.current = floor;
++    land.current = art;
++  };
+   useEffect(() => { hold.on = overlay !== null || wait !== null || where === 'title'; }, [overlay, wait, where]);
+
+@@ -94,8 +106,9 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
+     stops.current = [...TOWNS, ...FAR.filter((f) => f.step <= step)];
+     world!.kingdom({
+-      realm: realm().retreat(step), art: land.current, at: at.current, walked: walked.current, places: stops.current,
++      realm: realm().retreat(step), art: land.current, first: first.current, at: at.current, walked: walked.current, places: stops.current,
+       tales: () => talesIn(book.current!.save.progress),
+       marks: [...marksIn(progress).map((t) => ({ id: t.id, at: t.at, sprite: bodyOf(markObject(t)) })), ...views], big: big(),
+     });
++    first.current = undefined;
+     walk.clear(); show(null); walk.setWhere('kingdom');
+   };
+@@ -125,5 +138,5 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
+     inside.current = z; walk.setZone(z); walk.setPlace(null); show(null); walk.setWhere('zone');
+   };
+-  const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z)); void aheadOf(z.id); };
++  const fetchZone = async (z: Zone) => { await needPacks(zonePacks(z.id)); await world!.prepare(spritesOf(z), z); void aheadOf(z.id); };
+   const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
+   /** 搭驛馬到去過的地方 */
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index 65ff0e29..0dfb3321 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -1,2 +1,3 @@
++import { FOG } from '../../../assets/map/atlas/Mist.ts';
+ import { bankGuard } from '../../../assets/map/banks054/channel.ts';
+ import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
+@@ -12,13 +13,13 @@ import { paceOf, sample, SCALE, STROLL, type Pt, type Realm } from '../../engine
+ import { Country, type Mark, type Tale } from './country.ts';
+ import { ABOVE_DECK, boots, deck, emit, hold, stick, type PlaceMark, type SpotMark } from './link.ts';
+-import type { Art } from './land.ts';
++import type { Art, Ground } from './land.ts';
+ import { Blank, CYCLE, Pace, Party } from './walker.ts';
+
+-const S = SCALE, FOG = 96;
++const S = SCALE;
+ const NAMES: Record<string, string> = { '=': '王國大道', b: '航線', '.': '原野', t: '森林' };
+ /** 五區與王畿的風：雪、林間的光點、草屑、落葉、海風、花瓣。[顏色, 橫風, 落速, 大小] */
+ const AIR: readonly (readonly [number, number, number, number])[] = [[0xffffff, 14, 30, 1.7], [0xf3f28e, 8, -3, 1.4], [0xffebbf, 90, 9, 1.6], [0xdfa346, 40, 13, 1.8], [0xf8f4df, 26, 10, 1.3], [0xfbe3b4, 22, 11, 1.5]];
+
+-export interface KingdomInit { realm: Realm; art: Art; at: [number, number]; walked: [number, number][]; places: PlaceMark[]; tales: () => readonly Tale[]; /** 大道旁的痕跡 */ marks: readonly Mark[]; big: number; dpr: number; still: boolean }
++export interface KingdomInit { realm: Realm; art: Art; first?: Ground | undefined; at: [number, number]; walked: [number, number][]; places: PlaceMark[]; tales: () => readonly Tale[]; /** 大道旁的痕跡 */ marks: readonly Mark[]; big: number; dpr: number; still: boolean }
+
+ export class KingdomScene extends Phaser.Scene {
+@@ -63,5 +64,5 @@ export class KingdomScene extends Phaser.Scene {
+     this.shadows = new Shadows(this, () => this.daylight.light);
+     for (const body of [this.party.hero, this.party.dragon, this.party.guide]) this.shadows.track(body, 'team');
+-    this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party, this.shadows);
++    this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party, this.shadows, data.first);
+     const paths = this.country.paths;
+     [x, y] = paths.restore([x, y]);
+@@ -86,4 +87,5 @@ export class KingdomScene extends Phaser.Scene {
+     cam.startFollow(this.party, false, 0.14, 0.14, 0, 24); this.compose(true);
+     this.country.stream(this.party.x - cam.followOffset.x, this.party.y - cam.followOffset.y, cam.width / cam.zoom, cam.height / cam.zoom);
++    data.first?.finishEntry();
+     this.party.moveTo(this.party.x, this.party.y, 16);
+   }
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 945c0242..71de9f63 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -35,5 +35,6 @@ import { approach, atGate, nearest, doorstep, gatesOf, groundAt, isBlocked, room
+ import { Air, drawAir, frameAir, type Lights } from './air.ts';
+ import { Clues } from './clues.ts';
+-import { drawGround, drawRoom } from './ground.ts';
++import { FloorDraft } from '../../../assets/map/town048/floor.ts';
++import { drawGround, drawRoom, groundLayers } from './ground.ts';
+ import { INK } from './ink.ts';
+ import { ABOVE_DECK, attire, boots, deck, emit, hold, stick, type Near, type Ground } from './link.ts';
+@@ -133,4 +134,12 @@ export class ZoneScene extends Phaser.Scene {
+   constructor() { super('zone'); }
+
++  private readonly draft = new FloorDraft();
++  prepareFloor(zone: Zone | undefined, materials: Promise<void>) {
++    return this.draft.prepare(zone, materials, z => {
++      const { floor, scale } = outskirts(z, SOUTH);
++      return groundLayers(floor, floor.rows.length + SOUTH, scale, new Props(this.textures).draftTile);
++    });
++  }
++
+   create(data: ZoneInit): void {
+     const room = data.room ?? null;
+@@ -150,5 +159,5 @@ export class ZoneScene extends Phaser.Scene {
+     const { floor, scale } = room ? { floor: map, scale: 2 } : outskirts(map, SOUTH);
+     const ground = this.add.image(-side * TILE, -north * TILE, props.make(`${data.zone.id}-${room ?? 'ground'}`, () => {
+-      const el = room ? drawRoom(map, scale, props.tile) : drawGround(floor, floor.rows.length + SOUTH, scale, props.tile);
++      const el = room ? drawRoom(map, scale, props.tile) : this.draft.take(map) ?? drawGround(floor, floor.rows.length + SOUTH, scale, props.tile);
+       return finishFloor(el, map, room, north, this.textures, side, scale);
+     })).setOrigin(0).setScale(1/scale).setDepth(-10);
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index 3050fbd9..2ec99efc 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -58,8 +58,11 @@ export function cityGate(home: boolean) {
+ let held: Art | null = null;
+ /** 地面、樹石與橋：第一次走進王國時載入，之後一直留著 */
+-export async function landArt(): Promise<Art> {
++export async function landArt(prime?: (art: Art) => Promise<void>): Promise<Art> {
+   if (held) return held;
+   const art: Art = {};
+-  await Promise.all(LAND_ART.map(async (k) => { const img = await loadImage(roadFile(k)).catch(() => null); if (img) art[k] = img; }));
++  const load = async (k: string) => { const img = await loadImage(roadFile(k)).catch(() => null); if (img) art[k] = img; };
++  const base = new Set(['ground-grass', 'ground-snow', 'ground-dirt']);
++  const ground = Promise.all([...base].map(load)).then(() => prime?.(art));
++  await Promise.all([ground, ...LAND_ART.filter(k => !base.has(k)).map(load)]);
+   if (!art['ground-grass'] || !art['ground-dirt']) throw new Error('王國的地面沒有下載完整');
+   return (held = art);
+@@ -106,5 +109,5 @@ export class Country {
+   private tiles = new Map<string, Image>();
+   private readonly edge = new EdgeWork();
+-  private readonly draft = new TileDraft(key => this.lay(key));
++  private readonly draft = new TileDraft((key, background) => this.lay(key, background));
+   private readonly layout = new PlantLayout();
+   private groves = new Map<string, Image[]>();
+@@ -127,9 +130,9 @@ export class Country {
+   }
+
+-  constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1], private shadows: Shadows) {
++  constructor(private scene: Phaser.Scene, private realm: Realm, art: Art, tales: () => readonly Tale[], marks: readonly Mark[], private still: boolean, private density: number, party: ConstructorParameters<typeof Sight>[1], private shadows: Shadows, first?: Ground) {
+     this.relief = new Relief(realm, TILE, routeWeight);
+     this.sight = new Sight(scene, party);
+     this.paths = new TownPaths(realm);
+-    this.ground = new Ground(realm, art);
++    this.ground = first ?? new Ground(realm, art);
+     // 地面與岸線由 Ground 直接取原圖烘製，不必再放一份到 Phaser。
+     for (const [k, img] of Object.entries(art)) {
+@@ -238,8 +241,8 @@ export class Country {
+     return frame;
+   }
+-  private *lay(key: string): Generator<void, void> {
++  private *lay(key: string, background: boolean): Generator<void, void> {
+     const [i, j] = key.split('/').map(Number) as [number, number], id = `soil-${key}`, { scene } = this;
+     if (!scene.textures.exists(id)) {
+-      const soil = yield* this.ground.layers(i, j);
++      const soil = yield* this.ground.layers(i, j, background);
+       yield;
+       const projected = this.relief.project(soil, i, j);
+diff --git a/src/ui/world/ground.ts b/src/ui/world/ground.ts
+index 2afa9958..cb10fdc1 100644
+--- a/src/ui/world/ground.ts
++++ b/src/ui/world/ground.ts
+@@ -63,8 +63,23 @@ const flower = (ink: Ink, x: number, y: number, c: string) => { ink.line([[x, y]
+ /** 戶外地面。rows 可以多畫幾列，讓道路與樹林延伸到操作鈕底下 */
+ export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles): HTMLCanvasElement {
++  const work = groundLayers(zone, rows, scale, tiles);
++  let step = work.next();
++  while (!step.done) step = work.next();
++  return step.value;
++}
++
++export function* groundLayers(zone: Zone, rows: number, scale: number, tiles: Tiles): Generator<void, HTMLCanvasElement> {
+   const cols = zone.rows[0]!.length, W = cols * T, H = rows * T;
+   const { is, kinds } = surface(zone, rows);
+   const cell = (c: number, r: number) => tileAt(zone, Math.min(Math.max(c, 0), cols - 1), Math.min(Math.max(r, 0), zone.rows.length - 1));
+-  return canvas(W, H, scale, (ink) => {
++  let brush!: Ink;
++  const el = canvas(W, H, scale, ink => { brush = ink; }, 11);
++  // 先配置整張畫布再讓出主執行緒。材質、路緣與碎石須同一輪畫完，
++  // 否則 Chromium 會在半途先做一次抗鋸齒，石階邊緣會有細微色差。
++  yield;
++  layers(brush);
++  return el;
++
++  function layers(ink: Ink) {
+     const g = ink.g, each = (has: Has, fn: (x: number, y: number, c: number, r: number) => void) => { for (let r = 0; r < rows; r++) for (let c = 0; c < cols; c++) if (has(c, r)) fn(c * T, r * T, c, r); };
+     const snowy = zone.ground === 'snow';
+@@ -119,5 +134,5 @@ export function drawGround(zone: Zone, rows: number, scale: number, tiles: Tiles
+     });
+     each(is('dirt'), (x, y) => { if (ink.rnd() < 0.26) gravel(g, x + ink.rnd(6, T - 6), y + ink.rnd(6, T - 6), ink.rnd(1.2, 2.8)); });
+-  }, 11);
++  }
+ }
+
+diff --git a/src/ui/world/index.ts b/src/ui/world/index.ts
+index b9d80515..c8777ff9 100644
+--- a/src/ui/world/index.ts
++++ b/src/ui/world/index.ts
+@@ -107,8 +107,11 @@ export class World {
+   async dress(suit: string): Promise<void> { attire.suit = suit; if (suit !== 'sylvie') await this.sheets(suitSheets(suit)); }
+   /** 走進地區之前先備好那裡要用的圖 */
+-  async prepare(sprites: readonly string[]): Promise<void> {
++  async prepare(sprites: readonly string[], zone?: ZoneInit['zone']): Promise<void> {
+     const keys = sprites.length ? zoneSheets(sprites) : [];
+     this.towns.plan(keys);
+-    await Promise.all([this.basics, this.sheets(keys, true)]);
++    // 先排五種地面材質，立牌仍並行，不等待整鎮載完才開始繪製。
++    const tiles = this.sheets(keys.filter(k => k.startsWith('ground-')), true);
++    const base = this.zoneScene.prepareFloor(zone, tiles);
++    await Promise.all([this.basics, tiles, base, this.sheets(keys.filter(k => !k.startsWith('ground-')), true)]);
+   }
+   private releasePrevious(): void {
+diff --git a/src/ui/world/land.ts b/src/ui/world/land.ts
+index 76289c0c..42e8b203 100644
+--- a/src/ui/world/land.ts
++++ b/src/ui/world/land.ts
+@@ -1,2 +1,4 @@
++import { paintPause } from '../../../assets/runtime/paintPause.ts';
++import { spans } from '../../../assets/map/kingdom048/segments.ts';
+ import { stationPaths } from '../../../assets/map/banks054/stations.ts';
+ import { stopGround } from '../../../assets/map/banks054/stops.ts';
+@@ -43,4 +45,34 @@ export class Ground {
+   private shore: Path2D | null = null;
+   private patterns = new Map<string, CanvasPattern>();
++  // 只提前鋪中心周圍四塊的底色和地貌。城門、腳印、路肩和迷霧等進場後再讀。
++  private first = new Map<string, Generator<void, HTMLCanvasElement>>();
++  async prime(at: Pt) {
++    const x = Math.floor(at[0] * S / TILE - .5), y = Math.floor(at[1] * S / TILE - .5);
++    for (let j = y; j <= y + 1; j++) for (let i = x; i <= x + 1; i++) {
++      const draw = this.layers(i, j, true);
++      // 這兩段只取三張地表材質與不變的地形。與地圖背景預繪用同一份筆畫。
++      for (let pass = 0; pass < 2; pass++) {
++        draw.next();
++        await paintPause();
++      }
++      this.first.set(i + '/' + j, draw);
++    }
++  }
++  finishEntry() { this.first.clear(); }
++
++  private samplePixel?: Paint | null;
++  /** Chromium 可能等到投影時才把底色與漸層一口氣畫完。背景磚在兩個停筆點
++   * 讓瀏覽器先取一次畫布快照；目標只用一個像素，不讀回像素，也不改原畫布。 */
++  private submit(source: HTMLCanvasElement): void {
++    if (this.samplePixel === undefined) {
++      const scratch = document.createElement('canvas');
++      scratch.width = scratch.height = 1;
++      this.samplePixel = scratch.getContext('2d');
++    }
++    const g = this.samplePixel;
++    if (!g) return;
++    g.drawImage(source, 0, 0, 1, 1, 0, 0, 1, 1);
++    g.clearRect(0, 0, 1, 1);
++  }
+   private mask = document.createElement('canvas');
+   private layer = document.createElement('canvas');
+@@ -149,5 +181,10 @@ export class Ground {
+   /** 只有 el 與 g 隨筆畫跨幀。共用的 mask、layer 必須在同段內建好並貼完，
+    * 這樣縮放或轉向時就能插隊製作另一塊前景地磚。 */
+-  *layers(i: number, j: number): Generator<void, HTMLCanvasElement> {
++  *layers(i: number, j: number, background = false): Generator<void, HTMLCanvasElement> {
++    const key = i + '/' + j, draw = this.first.get(key);
++    if (draw) {
++      this.first.delete(key);
++      return yield* draw;
++    }
+     const el = document.createElement('canvas'); el.width = el.height = TILE + PAD * 2;
+     const g = el.getContext('2d', { alpha: false })!, X = i * TILE, Y = j * TILE, realm = this.realm;
+@@ -184,5 +221,5 @@ export class Ground {
+     g.fillStyle = texture('ground-grass', '#839053'); rect();
+     for (const [index, key] of [[0, 'ground-snow'], [4, 'ground-dirt']] as const) {
+-      if (!near.some((w) => w[index]! > 0.02)) continue;
++      if (!near.some((w) => w[index]! > 0.12)) continue;
+       const h = this.layer.getContext('2d')!; h.setTransform(1, 0, 0, 1, 0, 0); h.clearRect(0, 0, full, full); h.translate(PAD - X, PAD - Y);
+       spread((w) => [0, 0, 0, min(1, max(0, (w[index]! - 0.12) * 1.7)) * (index === 4 ? 0.82 : 1)]); h.globalCompositeOperation = 'source-over'; place(h);
+@@ -192,4 +229,5 @@ export class Ground {
+     spread((w) => { const a = w.reduce((s, n, k) => s + n * LOOK[k]!.tint[3], 0), c = [0, 1, 2].map((q) => w.reduce((s, n, k) => s + n * LOOK[k]!.tint[q]! * LOOK[k]!.tint[3], 0) / (a || 1)); return [c[0]!, c[1]!, c[2]!, a]; });
+     place(g);
++    if (background) this.submit(el);
+     yield;
+     const at = (x: number, y: number) => near[min(N - 1, max(0, floor((y - Y) / step + 1))) * N + min(N - 1, max(0, floor((x - X) / step + 1)))]!;
+@@ -201,4 +239,5 @@ export class Ground {
+     this.grid(X, Y, 46, 110, (x, y, t) => { if (realm.massif(x / S, y / S) > 0.3 + t(3) * 0.2) wash(x, y, 56 + t(4) * 40, 40 + t(5) * 22, at(x, y)[0]! > 0.4 ? '#5c6c80' : '#5a5346', 0.4); });
+
++    if (background) this.submit(el);
+     yield;
+     slopes(g, this.mask, X, Y, TILE);
+@@ -326,7 +365,10 @@ export class Ground {
+   private along(lines: Lines, X: number, Y: number, gap: number, draw: (x: number, y: number, n: number, angle: number) => void): void {
+     const pad = lines === this.realm.roads ? 104 : 80;
+-    lines.lines.forEach((line, k) => {
+-      let rest = 0, n = 0;
+-      for (let i = 1; i < line.length; i++) {
++    // 多留一像素容納浮點誤差，入選後仍逐段用原條件判定。
++    for (const block of spans(lines, gap)) {
++      if (block.right < X - pad - 1 || block.left > X + TILE + pad + 1 || block.bottom < Y - pad - 1 || block.top > Y + TILE + pad + 1) continue;
++      const k = block.line, line = lines.lines[k]!;
++      let { rest, n } = block;
++      for (let i = block.first; i < block.end; i++) {
+         const a = line[i - 1]!, b = line[i]!, len = hypot(b[0] - a[0], b[1] - a[1]) * S, far = a[0] * S < X - pad - len || a[0] * S > X + TILE + pad + len || a[1] * S < Y - pad - len || a[1] * S > Y + TILE + pad + len;
+         const angle = far ? 0 : Math.atan2(b[1] - a[1], b[0] - a[0]);
+@@ -334,5 +376,5 @@ export class Ground {
+         rest -= len;
+       }
+-    });
++    }
+   }
+   private ripples(g: Paint, X: number, Y: number): void {
+diff --git a/src/ui/world/props.ts b/src/ui/world/props.ts
+index 7d2df507..702caf13 100644
+--- a/src/ui/world/props.ts
++++ b/src/ui/world/props.ts
+@@ -239,9 +239,15 @@ export class Props {
+     return key;
+   }
++  /** 等地區立牌時，備用材質只畫進底圖，不提前登記到還在使用的場景。 */
++  readonly draftTile: Tiles = kind => this.material(kind) ?? { img: drawMaterial(kind), unit: 2 };
+   /** 可拼接的地面材質；正式圖登記為 ground-grass 等 */
+-  readonly tile: Tiles = (kind: Material): Tile => {
++  private material(kind: Material): Tile | undefined {
+     const key = `ground-${kind}`, sheet = SHEETS[key];
+     if (sheet && this.textures.exists(key)) return { img: this.textures.get(key).getSourceImage() as HTMLImageElement, unit: 1 / (sheet.scale ?? 0.25) };
+-    return { img: this.textures.get(this.make(key, () => drawMaterial(kind))).getSourceImage() as HTMLCanvasElement, unit: 2 };
++    return undefined;
++  }
++  readonly tile: Tiles = kind => {
++    const key = `ground-${kind}`;
++    return this.material(kind) ?? { img: this.textures.get(this.make(key, () => drawMaterial(kind))).getSourceImage() as HTMLCanvasElement, unit: 2 };
+   };
+   clear(): void { for (const k of this.made) if (this.textures.exists(k)) this.textures.remove(k); this.made.clear(); }
+diff --git a/src/ui/world/walker.ts b/src/ui/world/walker.ts
+index 4d104100..7c111234 100644
+--- a/src/ui/world/walker.ts
++++ b/src/ui/world/walker.ts
+@@ -211,5 +211,5 @@ export class Blank {
+     this.tex = kept ? (scene.textures.get(key) as Phaser.Textures.CanvasTexture) : scene.textures.createCanvas(key, Math.ceil(w / cell), Math.ceil(h / cell))!;
+     const g = this.tex.context;
+-    this.paper = kept ? g.getImageData(0,0,this.tex.width,this.tex.height) : g.createImageData(this.tex.width,this.tex.height);
++    this.paper = kept ? g.getImageData(0,0,this.tex.width,this.tex.height) : this.tex.imageData;
+     this.mist = new Mist(this.paper, kept);
+     this.dirty = !kept;
+@@ -220,7 +220,14 @@ export class Blank {
+     this.last = { x, y, r };
+     const [cx, cy, cr] = [(x - this.image.x) / this.cell, (y - this.image.y) / this.cell, r / this.cell];
++    // 舊足跡累積到最後一筆再整張上色。平常只交回這一步可能擦到的範圍。
++    const full = this.dirty;
+     if (this.mist.clear(cx, cy, cr)) this.dirty = true;
+     if (refresh && this.dirty) {
+-      this.tex.context.putImageData(this.paper,0,0);
++      const g = this.tex.context;
++      if (full) g.putImageData(this.paper, 0, 0);
++      else {
++        const left = Math.floor(cx - cr), top = Math.floor(cy - cr);
++        g.putImageData(this.paper, 0, 0, left, top, Math.ceil(cx + cr) - left, Math.ceil(cy + cr) - top);
++      }
+       this.tex.refresh();
+       this.dirty = false;

@@ -1,6 +1,6 @@
 import { expect, test } from 'bun:test';
 import { realm } from '../../../src/ui/realm.ts';
-import { SCALE } from '../../../src/engine/realm.ts';
+import { Lines, type Pt, SCALE } from '../../../src/engine/realm.ts';
 import { framing, widthOf } from './frame.ts';
 import { stops } from './measure.ts';
 import { sizes } from './sizes.ts';
@@ -27,4 +27,13 @@ test('三十站有兩件小物，主景與隊伍在手機直幅內，走遠後�
       expect(framing(x + 500, y, width, height, gate)).toEqual(framing(x, y, width, height));
     }
   }
+});
+
+test('長路跨段處不漏掉橫穿門前的道路，同分仍先選西側', () => {
+  // 第 33 段的兩端都離屋子很遠，但路從中間穿過，必須一起檢查。
+  const west: Pt[] = Array.from({ length: 33 }, (_, i) => [i - 62, -2]);
+  const map = (road: Pt[]) => Object.assign(Object.create(realm()), { roads: new Lines([road]), trails: new Lines([]) });
+  expect(setback(map(west), 0, 0, 160, 150, true)).toEqual([0, -80]);
+  expect(setback(map([...west, [30, -2]]), 0, 0, 160, 150, true)).toEqual([0, -160]);
+  expect(setback(map([[0, -30], [0, 30]]), 0, 0, 160, 150, true)).toEqual([-144, -32]);
 });

@@ -71,3 +71,15 @@ test('每秒四十幀沿路急轉兩次，預備量足以在進入畫面前鋪�
     expect(urgent).toBe(0);
   }
 });
+
+test('首屏直接畫，背景才分段提交，臨時補圖不重畫已啟動的背景磚', () => {
+  const steps: [string, boolean][] = [];
+  const draft = new TileDraft(function* (key, background) {
+    steps.push([key, background]); yield; yield; yield; yield;
+  });
+  draft.finish('首屏');
+  draft.start('東');
+  draft.finish('北');
+  draft.finish('東');
+  expect(steps).toEqual([['首屏', false], ['東', true], ['北', false]]);
+});
