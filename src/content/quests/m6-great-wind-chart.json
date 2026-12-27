@@ -466,11 +466,51 @@
       "text": "洛克的抹布停在鏡子上。伊蓮看著希爾薇，看了很久，點了一下頭。她把那張空白的籤放回桌上，跟另外九張排在一起。你們上山到現在十天了，這十張籤，她一個字也沒有寫。",
       "en": "Elaine looks at Sylvie for a long time and nods. She puts the empty note back with the other nine. You came ten days ago, and she has not written one word on any of them.",
       "listen": "nods",
+      "next": "d05q"
+    },
+    "d05q": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "那以後都不要送籤了！一張也不要送！叫大家自己抬頭看，看錯了也是自己看錯的，就沒有人會罵老師了！",
+      "en": "Let's stop sending the slips! People can look up at the sky for themselves. Then nobody will be angry with you!",
+      "next": "d05r"
+    },
+    "d05r": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "送籤以前，三燈港有一年翻了三十一條船。送了籤，後來一年翻不到四條。洛克，後來沒有翻船的那些人，現在有些已經當阿公了。",
+      "en": "One year, thirty-one boats went down at Three Lamps. After the slips, it was fewer than four a year. Some of the sailors who came home are grandfathers now.",
+      "next": "d05s"
+    },
+    "d05s": {
+      "type": "narration",
+      "text": "洛克的臉紅了。他掰著手指頭算，一條船坐幾個人，三十幾條是多少人，算到一半就不算了，他把圍巾拉上來蓋住嘴巴。",
+      "en": "Locke's face turns red. He tries to count how many people that is, and then he stops.",
+      "next": "d05t"
+    },
+    "d05t": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "可是老師，我十三歲那年去山腳下送籤，還有人會跟我搶著說，明天要下雨，你看那片雲。現在他們接過去就關門了。他們看您的字，不看天。",
+      "en": "But when I was thirteen, people still told me about the clouds. Now they take the slip and close the door. They read your words. They don't look at the sky.",
+      "next": "d05u"
+    },
+    "d05u": {
+      "type": "narration",
+      "text": "席恩什麼時候上來的，你們都沒有注意。他說完，屋子裡停了一下。船是真的，雲也是真的。伊蓮把十張空白的籤拿起來，像拿著一把牌，不知道要出哪一張。",
+      "en": "You did not hear Cian come in. The boats are true, and the clouds are true, too. Elaine holds the ten empty slips in her hand.",
+      "next": "d05v"
+    },
+    "d05v": {
+      "type": "line",
+      "speaker": "elaine",
+      "text": "……送，他們就不看天。不送，船就翻。我以為只有這兩樣。",
+      "en": "If I send them, people stop looking up. If I don't, boats go down. I thought there were only two ways.",
       "next": "d05a"
     },
     "d05a": {
       "type": "narration",
-      "text": "過了一會兒，你才又開口。你問她，三個答案差了七天，妳怎麼知道要相信中間那一個？伊蓮看了你一眼，好像有一點意外。洛克也停下來聽，他手上的抹布一直在滴水。",
+      "text": "過了一會兒，你才又開口。你問她，三個答案差了七天，妳怎麼知道要相信中間那一個？伊蓮看了你一眼，好像有一點意外。洛克和席恩也停下來聽，洛克的抹布一直在滴水。",
       "en": "\"Your three answers were seven days apart,\" you say. \"How did you know that the middle one was right?\" Elaine looks a little surprised.",
       "listen": "middle",
       "next": "d05b"
@@ -707,11 +747,17 @@
       "text": "可以。三個村子叫三個不一樣的名字都可以，有人叫就好。我會記下來。",
       "en": "Yes. Three villages once had three names for one star. It is fine, as long as somebody calls it something. I will write it down.",
       "listen": "villages",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "為了一顆星吵架",
+      "text": "屋頂上講話太大聲，把底下的人吵醒了。\n\n先是奧斯卡太太開窗，問是誰在上面踩她的瓦。後來隔壁的燈也亮了，約恩揹著凳子出來，問是不是鈴又停了。席恩趕快說沒有沒有，我們在看星星。\n\n「看星星？」約恩抬起頭，脖子喀了一聲，「我好多年沒有看了。瘸腿的鵝還在不在？」\n\n「哪一顆是瘸腿的鵝？」你問。\n\n「就是那一顆嘛！湯匙把手再過去，亮一下，暗一下，走路一跛一跛的。」\n\n「那個哪裡是鵝！」賣蠟燭的老先生今天睡在親戚家，也走出來了，「那是新娘的釦子。她跑得太快，掉在路上，我媽媽教我的。」\n\n「你們南村的人眼睛不好。」奧斯卡太太已經爬上梯子了，身上還披著棉被，「那是一盞燈，小偷的燈。他走走停停，怕人家看見，才會一亮一暗。」\n\n三個人站在屋頂上，指著同一個地方，誰也不讓誰。約恩說他阿公的阿公就叫它鵝。老先生說，釦子的故事裡還有新郎的名字，不會是亂編的，新郎叫奧圖。奧斯卡太太說，有名字又怎麼樣，她們北村的小偷也有名字。他們越吵越大聲，吵到最後，連小偷偷了什麼都說出來了，偷的是一鍋蘿蔔。\n\n席恩坐在旁邊，本來一直在笑。他翻到簿子前面，忽然不笑了，把燈挪近一點。\n\n「二〇〇年。」他念，「北邊有一顆，三個村子叫三個不一樣的名字，吵了一整晚，三個都記下來。」\n\n大家都停下來了。\n\n「兩百多年前就吵過了？」約恩問。\n\n「那時候寫的是哪三個？」老先生問。\n\n席恩把燈再放低。那一行的旁邊，有三個很小的字，一個一個都褪了色，他要用手遮著光才看得見。他念得很慢：「鵝。釦子。燈。」\n\n有好一陣子，屋頂上只聽得到約恩的凳子在風裡輕輕搖。\n\n「我就說是鵝嘛。」約恩說。這一次他說得很小聲。\n\n「那一年寫字的人，也坐在這種地方嗎？」小桶問。\n\n「大概吧。」席恩說，「屋頂上，晚上，旁邊有三個人一直吵，他一句也插不進去。」他把筆尖在舌頭上沾了沾，在今天的日期底下，照著寫了一遍：鵝，釦子，燈。寫完，他抬頭找那顆星，又去找圖上那些已經沒有的，「追不上的羊」「補鍋子的雨」。\n\n「怎麼了？」你問。\n\n「沒有。」他說，「我只是在想，不見的那些，我去山腳下問過。每一顆，都只剩下一個人記得，或是一個也沒有了。有人吵架的，好像都還在。」他停了一下，把這句話也寫下來，寫完又在後面補了幾個字：「有沒有關係，我不知道。照記。」\n\n奧斯卡太太說，那好，明天晚上再來吵。她要下梯子的時候，回頭看了塔頂那扇窗一眼，窗子裡有個影子，靠得很近，好像也抬著頭。\n\n「她小時候放羊的。」奧斯卡太太說，「她們家那邊，叫它什麼？」\n\n沒有人知道。沒有人問過。",
       "next": "d27"
     },
     "d27": {
       "type": "narration",
-      "text": "席恩真的拿出簿子記了。你抬著頭找，脖子都痠了。你沒有問現在還剩幾顆，席恩也沒有說。風一整天都很大，到了晚上，好像慢慢變小了。小桶打了一個噴嚏，大家就回家睡覺。",
+      "text": "席恩把「阿嬤的蘿蔔」也記上去了。你抬著頭找，脖子都痠了。你沒有問現在還剩幾顆，席恩也沒有說。風一整天都很大，到了晚上，好像慢慢變小了。小桶打了一個噴嚏，大家就回家睡覺。",
       "en": "You look up until your neck hurts. You do not ask how many small stars are left, and Cian does not say. The wind was strong all day, but now it is getting weaker.",
       "listen": "weaker",
       "next": "end-a"

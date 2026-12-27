@@ -26,7 +26,8 @@
     "joanna": "喬安",
     "man": "扛空袋子的叔叔",
     "peg": "佩格",
-    "apprentice": "林妮"
+    "apprentice": "林妮",
+    "woman": "七井來的太太"
   },
   "beats": [
     {
@@ -122,8 +123,8 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "九月二十二日傍晚，一輛空糧車從南邊的路上搖搖晃晃地開過來。小龍的耳朵先豎起來，接著整隻龍都站起來了。牠沒有等你，自己跑到路口去，跑到一半想起牠會飛，又飛了起來。",
-      "en": "On the evening of September twenty-second, an empty cart comes up the south road. The dragon runs, and then it remembers that it can fly.",
+      "text": "九月二十二日，剛過中午，一輛空糧車從南邊的路上搖搖晃晃地開過來。小龍的耳朵先豎起來，接著整隻龍都站起來了。牠沒有等你，自己跑到路口去，跑到一半想起牠會飛，又飛了起來。",
+      "en": "Just after noon on September twenty-second, an empty cart comes up the south road. The dragon runs, and then it remembers that it can fly.",
       "listen": "cart",
       "next": "a02"
     },
@@ -274,11 +275,17 @@
       "speaker": "rose",
       "text": "妳剛剛沒看到嗎？核對過了啊，吵了一個下午！",
       "en": "Did you not see? We checked them already! We shouted at each other all afternoon!",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "雙橋鎮，橋西九戶",
+      "text": "「我不是說你們寫錯。」林妮的臉紅了，她把紙捲放在地上，拉開來，用兩顆石頭壓住，「我是說，核對過的，是這個樣子。」\n\n那是她帶在身上的樣本，書塔核對好的，只有一頁，寫的是雙橋鎮橋西那一排的人家。字又小又直，每一個都一樣大。\n\n一　馬丁，二人\n二　老木，五人\n三　老木，五人\n四　鞋匠蓋爾，四人\n五　寡婦琳達，三人\n六　阿克，三人\n七　染布的兄弟，二人\n八　船工老田，六人\n九　艾格，一人\n共九戶，三十一人。\n\n兩位老木剛好在旁邊，一個賣掃把，一個賣畚箕，馬上蹲下來看。他們認得自己的名字，看到兩個寫得一模一樣，很滿意。林妮替他們往下念。\n\n「蓋爾？蓋爾搬走兩年了。」賣掃把的說，「搬去銅鍋，他太太娘家那邊。那間屋子現在養雞。」\n\n「阿克家四個了，春天又生一個，那個哭聲，橋東都聽得見。」賣畚箕的說。\n\n林妮越聽越急。「可是這一頁對過三遍。一個人念，兩個人看，一個錯字也沒有。」\n\n「字都對啊。」賣掃把的說，「是人不對。」\n\n蘿絲在旁邊拍了一下手，麵粉飛起來。「我就說嘛！妳關在塔裡對兩個月，還不如來這裡站一個下午！」\n\n你以為林妮會哭，她的眼睛是有一點紅。可是她把背挺直了。\n\n「那我也要問一句。」她說，「這面牆，下過雨以後還在嗎？」\n\n大家轉過頭去看牆。字是木炭寫的，剛才有個小孩靠在七井的數目上面，背上就印了半個「百」字。\n\n「洗掉了，再寫嘛。」蘿絲說。\n\n「再寫，寫的是明年的。」林妮說，「那今年的呢？我們那裡有一本，一百多年了，翻開來，還看得到那年橋西住了誰，做什麼的。過了一百年，要是有人想知道今天誰站在這裡，誰寫的，要去問這面牆嗎？」\n\n蘿絲張開嘴，這一次，她竟然沒有接上話。葛蘭本來看著地上，這時候抬起頭來看了林妮一眼。\n\n「有道理。」湯瑪坐在他的洋蔥上，慢吞吞地說，「牆上會挨罵，可是活不久。本子活得久，可是沒有人罵。……那就先在牆上挨罵，罵完了，再抄進本子裡嘛。」\n\n林妮沒有說好，也沒有說不好。她跪在地上，把九戶從頭改了一遍。阿克，四人。蓋爾，搬去銅鍋。改到最後一戶，兩位老木都不說話了。\n\n「艾格婆婆，」賣畚箕的說，「走了三年了。」\n\n「那要畫掉。」林妮把筆放在那個名字上，「規矩是，不在的就畫掉，才不會多領。」\n\n「等一下。」\n\n賣畚箕的那隻手很粗，伸過來，擋在筆和紙的中間。「畫掉，就看不到了。橋西的小孩，都是她接生的，我也是，他也是。」他指指賣掃把的，「我們兩個同一天生，同一間屋子，她抱出來一看，忘了哪一個是哪一家的，所以才都叫老木。」\n\n蹲著的人都笑了，笑完，又一起去看那一行。「艾格，一人。」全橋西就她家寫一人。\n\n林妮的筆懸在那裡。「書塔的規矩，格子外面不可以寫字。」她說。她說得很慢，像在等誰來跟她說可以。沒有人說話。她看了看牆，看見那個畫掉的二百三十一，舊的還在，新的寫在旁邊。\n\n她在「艾格，一人」中間畫了一條線，畫得很細，名字還看得清清楚楚。然後她把筆移到格子外面，寫了一行小字：「四二六年走的。橋西的孩子都是她接生的。」\n\n她的手在抖，最後一個字寫歪了。\n\n「她還很會罵人。」賣掃把的探頭說。\n\n「那個不要寫啦。」賣畚箕的說。\n\n「要寫。她罵得很好聽。」",
       "next": "b08d"
     },
     "b08d": {
       "type": "narration",
-      "text": "林妮打開紙捲，好像要記下來，又停住了。她數了數牆上的名字，說她在書塔核對一個鎮，要兩個月。葛蘭在旁邊聽見，沒有說話。他走到牆角最下面，那裡有一小塊空地方，誰也沒有注意過。",
+      "text": "林妮把紙捲捲好，綁上繩子，抱在懷裡。她數了數牆上的名字，說她在書塔核對一個鎮，要兩個月。葛蘭在旁邊聽見，沒有說話。他走到牆角最下面，那裡有一小塊空地方，誰也沒有注意過。",
       "en": "Linnie says it takes her two months to check one town. Glenn hears her. He walks to a small empty place at the bottom of the wall.",
       "next": "b08e"
     },
@@ -472,6 +479,64 @@
       "speaker": "glenn",
       "text": "七粒。……我刮了三十年，都是我自己刮，沒有人說過我刮得不平。",
       "en": "Seven grains. I did this for thirty years, always alone. No one ever told me that I was seven grains wrong.",
+      "next": "c09a"
+    },
+    "c09a": {
+      "type": "line",
+      "speaker": "man",
+      "text": "棍子借我一下！我太太的媽媽每次都說，她給我們的那一桶是滿的。我想請她把桶子翻過來。",
+      "en": "May I borrow that stick? I want to look at the bottom of my mother-in-law's bucket.",
+      "next": "c09b"
+    },
+    "c09b": {
+      "type": "narration",
+      "text": "達克說，棍子可以借，量完了晚上睡哪裡，他不負責。那個人想了一下，把棍子還給他。旁邊的太太伸手接過去，說她去，那是她媽媽，她從小就想知道了。",
+      "en": "Dirk says yes, but the man thinks again and gives it back. His wife takes the stick. \"She is my mother,\" she says. \"I will do it.\"",
+      "next": "c09c"
+    },
+    "c09c": {
+      "type": "narration",
+      "text": "外牆那邊還有人。剛才寫「前面九年，每一袋都少一勺」的那位太太，正在跟達克吵架。達克說，牆上還要再寫一行：「大歉收那年，衡塔送來三十袋。」她不肯把木炭給他。",
+      "en": "The miner's wife is still at the wall. Dirk wants to write one more line about the thirty sacks from the scale tower. She will not give him the charcoal.",
+      "next": "c09d"
+    },
+    "c09d": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "那三十袋，他自己記得，大家也都記得，誰提到都會說他是好人。那一勺，九年沒有人說。先讓它一個人待在牆上，待久一點，不可以嗎？",
+      "en": "Everyone remembers the thirty sacks. Nobody talked about the scoop for nine years. Let that line stay on the wall alone for a while.",
+      "next": "c09e"
+    },
+    "c09e": {
+      "type": "line",
+      "speaker": "dirk",
+      "text": "我也氣那一勺，氣得要命。可是帳只寫一邊，以後看的人會以為我們七井只會記仇。我爸爸教過我，秤要兩邊都放東西，才叫做秤。",
+      "en": "I am angry about the scoop, too. But if we write only one side, it is not fair. A scale has two sides.",
+      "next": "c09f"
+    },
+    "c09f": {
+      "type": "narration",
+      "text": "她看著他，他看著她，後面排了五、六個人在等木炭，沒有人催。葛蘭剛好走過來。達克問他，大人您說，要不要寫？葛蘭說，三十袋不用寫。她馬上說：「為什麼不用？你怕人家說你在討好？」",
+      "en": "They look at each other. Glenn walks by. \"You do not need to write about the thirty sacks,\" he says. \"Why not?\" the woman asks at once.",
+      "next": "c09g"
+    },
+    "c09g": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "……我怕我自己看了，就會覺得，那一勺可以算了。",
+      "en": "I am afraid of something. If I see that line, I may feel better about the scoop.",
+      "next": "c09h"
+    },
+    "c09h": {
+      "type": "narration",
+      "text": "她沒有想到他會這樣說。她把木炭在手上轉了兩圈，最後自己蹲下去，在那一行的下面寫：「大歉收那年，送來三十袋。」又在三十袋的後面，加了幾個比較小的字：「兩樣都要記。」",
+      "en": "She thinks about it. Then she writes the line herself: \"In the hungry year, he sent us thirty sacks.\" After it she adds, \"Remember both.\"",
+      "next": "c09i"
+    },
+    "c09i": {
+      "type": "narration",
+      "text": "木炭用到剩一小塊，她還給湯瑪，手黑黑的，在達克的袖子上擦了兩下。達克問她，妳先生那三根肋骨，現在下雨天還會痛嗎？她說會啊，他現在比湯瑪的膝蓋還準。",
+      "en": "She cleans her black hand on Dirk's sleeve. \"Does your husband still hurt on rainy days?\" he asks. \"Yes,\" she says. \"He always knows when it will rain.\"",
       "next": "d01"
     },
     "d01": {

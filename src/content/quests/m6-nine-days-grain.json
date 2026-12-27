@@ -240,7 +240,7 @@
     "p02": {
       "type": "passage",
       "title": "葛蘭寄給星塔的三封信",
-      "text": "【第一封，兩頁，二月十六日。這是他自己留的底稿。】\n伊蓮：\n我到家了。靴子還沒有刷乾淨，妳的大概也是。\n妳說過大風會再來。糧我算好了，九天，二千七百袋。要先磨、先烤、先送，最快四十天。太早烤會發霉，太晚就來不及，所以我得知道是哪一天。\n不用很準。告訴我是哪一年也可以，哪一季也可以。\n（中間寫了一整頁各鎮磨坊的數目，這裡不抄。）\n另外，那天妳沒有穿外套。山上比我這裡冷。\n（底下還有一行，畫掉了，寄出去的那一封應該沒有：我請人送一車木柴過去，每年都送。）\n\n【第二封，三行，四月三日。】\n伊蓮：我聽說妳下山說了，也聽說橋上的事。\n妳不用再跟大家說。\n跟我一個人說就好。\n\n【第三封，十月二十日。】\n哪一天？\n\n【星塔的回條，三張，釘在一起。】\n第一張：已收。\n第二張：已收。\n第三張：（空白，只蓋了章。章蓋得很正。）",
+      "text": "【第一封，兩頁，二月十六日。這是他自己留的底稿。】\n伊蓮：\n我到家了。靴子還沒有刷乾淨，妳的大概也是。\n妳說過大風會再來。糧我算好了，九天，二千七百袋。要先磨、先烤、先送，最快四十天。太早烤會發霉，太晚就來不及，所以我得知道是哪一天。\n不用很準。告訴我是哪一年也可以，哪一季也可以。\n（中間寫了一整頁各鎮磨坊的數目，這裡不抄。）\n另外，那天妳沒有穿外套。山上比我這裡冷。\n（底下還有一行，寫得很小：我請人送一車木柴過去，每年都送，不用謝。）\n\n【第二封，三行，四月三日。】\n伊蓮：我聽說妳下山說了，也聽說橋上的事。\n妳不用再跟大家說。\n跟我一個人說就好。\n\n【第三封，十月二十日。】\n哪一天？\n\n【星塔的回條，三張，釘在一起。】\n第一張：已收。\n第二張：已收。\n第三張：（空白，只蓋了章。章蓋得很正。）",
       "glossary": [
         {
           "word": "底稿",
@@ -519,6 +519,25 @@
       "speaker": "glenn",
       "text": "……簿子上沒有寫。",
       "en": "It was not in my book.",
+      "next": "d05b"
+    },
+    "d05b": {
+      "type": "narration",
+      "text": "他說完，自己又想了一下。他站起來，走到大秤後面，從架子上拿下一個扁扁的鐵盒，吹掉上面的灰。盒子裡只放著一封信，和一張摺了又摺的舊算紙。",
+      "en": "Glenn thinks about it. Then he takes a flat box from the shelf. There are two pieces of paper in it, an old sum and a letter.",
+      "next": "d05c"
+    },
+    "d05c": {
+      "type": "line",
+      "speaker": "glenn",
+      "text": "簿子上沒有寫。……有人寫過信來。你把這兩張放在一起看。",
+      "en": "It was not in the book. But someone wrote me a letter. Look at these two together.",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "請大人養一隻貓",
+      "text": "兩張紙並排放在大秤的木架上，葛蘭把燈提高。\n\n左邊那一張，是你剛才看著他寫的，墨水已經變成咖啡色了。\n\n「四一五年二月。楊樹鎮第三十一戶，磨刀的，六口。一年多出二十八瓢。一袋收一勺，一年少十二瓢。剩十六瓢，夠下雪多下幾天。」\n\n右邊那一張是一封信，字很大，有的歪左邊，有的歪右邊，像剛學會走路。\n\n「衡塔的大人：\n\n我是楊樹鎮磨刀的，叫尤根。我們家領糧，每一袋都少一勺。我磨刀磨了三十年，手上多一點少一點，我掂得出來，不會錯。\n\n我想，是你們塔裡有老鼠。一袋不多不少，都吃一勺，這隻老鼠很有規矩。\n\n我爸爸前年走了。大女兒嫁了人，女婿的腿不好，帶著兩個孩子搬回來一起吃，所以現在是八個人。八個人，一年就少十六瓢。年底缸裡還剩多少，我不好意思寫。\n\n我不是要跟大人討。我是想，請大人養一隻貓。\n\n四二五年十一月，尤根。」\n\n你把兩張紙來回看了好幾遍。同一家人，左邊寫著剩十六瓢，右邊寫著不好意思寫。你檢查過葛蘭的算式，每一步都對。\n\n「他好會猜。」小龍說，「真的有一隻很有規矩的老鼠。」\n\n葛蘭沒有生氣。他說，那時候一勺已經收到第八年了。他把信看完，坐了一個下午。他不能送糧食去，送了，人家就會問為什麼。後來他叫喬安回信，喬安寫：「來信收到，會留意。」\n\n「就這樣？」希爾薇問。\n\n「我還送了一隻貓去。」\n\n小龍的頭抬起來了。「送去他們家？」牠說，「可是老鼠在你們家啊。」\n\n葛蘭看著牠，嘴巴動了兩下，沒有找到話可以說。他把燈移近一點，照著信的最底下。喬安當年的那句回話，就寫在他這張信紙的下面，寄回去給他。第二年，他在那句話底下又添了兩行，再寄過來。\n\n「貓收到了。貓很好，會坐在磨刀石上。\n貓也要吃。尤根。」\n\n你本來想笑，笑到一半，就笑不出來了。八個人，再加上一隻貓。\n\n「您要是那時候就告訴他呢？」希爾薇問，「跟他說，沒有老鼠，那一勺是您收的，收去做什麼。」\n\n「告訴他，他就睡不著了。」葛蘭說，「他現在頂多氣一隻老鼠，氣完，還會笑。妳要我把那九天的事放到他家的桌子上，讓八個人一起看著它吃飯？」\n\n「他睡不著，說不定會去想辦法。跟鄰居換一點，或者少養一隻雞。他不知道，就只能怪老鼠，再不然，就怪自己的手掂錯了。」希爾薇說，「您有沒有想過，他後來還相不相信自己的手？」\n\n葛蘭把燈換到另外一隻手。「十一個鎮，一萬多個人，每個人都去想辦法。妳今天早上看過兩千個人一起想辦法的樣子。」\n\n「前天。」喬安要是在，一定會這樣改他。他這幾天沒有睡，日子都疊在一起了。\n\n希爾薇看見過。她的盾牌上還有那個凹下去的地方。她沒有再往下說，可是她也沒有點頭。\n\n你看看葛蘭，又看看希爾薇，兩個人說的你都覺得對，你就更不知道要怎麼辦了。你低下頭，再去看那張算紙。葛蘭那個晚上替這一家人算到天亮，算得那麼仔細，紙上寫的是「第三十一戶」「磨刀的」，從頭到尾沒有寫他叫尤根。\n\n「他叫尤根。」你說。\n\n「我知道。」葛蘭說。過了一下，他又說：「……我收到信才知道。」",
       "next": "d05a"
     },
     "d05a": {
@@ -530,8 +549,8 @@
     },
     "d06": {
       "type": "narration",
-      "text": "他把這幾個字說了兩遍。第二遍說完，他回過頭，看著門外面。外面那麼多堆火，每一堆旁邊都有人，你忽然想，那裡面有幾個磨刀的，幾個種麥子的，幾個會算數的，你們誰也不知道。",
-      "en": "He says it two times. Then he looks out at the fires. There are so many people out there. None of you knows what they can do.",
+      "text": "「簿子上沒有寫。」葛蘭又說了一遍。說完，他回過頭，看著門外面。外面那麼多堆火，每一堆旁邊都有人，你忽然想，那裡面有幾個磨刀的，幾個種麥子的，幾個會算數的，你們誰也不知道。",
+      "en": "\"It was not in the book,\" Glenn says again. Then he looks out at the fires. There are so many people out there. None of you knows what they can do.",
       "listen": "people",
       "next": "d07"
     },
@@ -578,6 +597,32 @@
       "type": "narration",
       "text": "你在門口碰見喬安。她抱著一疊新裁好的紙，問你們剛才是不是念了燈座上的字。你說是。她點點頭，好像在想要不要說，後來還是說了。",
       "en": "You meet Joanna at the door. She asks if you read the words on the old lamp. You say yes. She thinks for a moment, and then she speaks.",
+      "next": "d17a"
+    },
+    "d17a": {
+      "type": "line",
+      "speaker": "joanna",
+      "text": "那幾年，常常有人領完糧又走回來，問我秤是不是不準。我說，您太累了，是您眼花。……我那時候真的這樣想，我沒有騙他們。",
+      "en": "In those years, people often came back and asked me, \"Is the scale wrong?\" I told them their eyes were tired. I really believed it.",
+      "next": "d17b"
+    },
+    "d17b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那他們回去以後，有沒有去買眼鏡？",
+      "en": "Did they go and buy glasses?",
+      "next": "d17c"
+    },
+    "d17c": {
+      "type": "narration",
+      "text": "「有一位真的去買了。」喬安說。他存了半年的錢，戴著新眼鏡，又走了三天的路來領糧，站在秤的前面看了好久，跟她說，還是少。她那天說，那大概是眼鏡沒有配好。",
+      "en": "One man did. He put on his new glasses and looked at the scale for a long time. \"It is still not right,\" he said.",
+      "next": "d17d"
+    },
+    "d17d": {
+      "type": "narration",
+      "text": "她想把眼鏡的錢還給他，走遍了整個廣場，才想起來沒有問過他叫什麼名字，只記得是一副圓圓的眼鏡，左邊的腳有一點歪。她停了一下，才說起那雙靴子。",
+      "en": "Joanna wants to give him back the money for the glasses. But she never asked his name. She only remembers the glasses. Then she starts to talk about the boots.",
       "next": "d14"
     },
     "d14": {
@@ -613,6 +658,19 @@
       "type": "narration",
       "text": "她說完就進塔去了，順手把門邊那塊歪掉的木板扶正。你抱著那本厚簿子，走到量糧棚，把長桌擦乾淨，先在第一頁畫好格子。你畫了滿滿一頁，二十五格，畫得又直又漂亮。",
       "en": "She goes in. You carry the thick book to the long table and draw boxes on the first page. There are twenty-five of them, straight and beautiful.",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "narration",
+      "text": "睡覺以前，你又把筆拿起來。明天還沒有人來報，可是有兩個人，你怕自己忘了。你在第一格寫：「尤根，楊樹，八個人，一隻貓。」第二格寫：「漢斯，楊樹，一個人。」",
+      "en": "Before you sleep, you write two names in the new book. The first name is Jurgen. The second name is Hans.",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "貓不領糧。……可是有這隻貓。",
+      "en": "Cats do not get any wheat. But there is a cat.",
       "next": "end"
     },
     "end": {

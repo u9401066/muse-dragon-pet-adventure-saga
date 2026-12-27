@@ -1575,7 +1575,7 @@ ch-g6-whose-order/e14.mp3	rhodes	These need two knots. When a child runs fast, o
 ch-g6-whose-order/e15.mp3	narrator	Hagen looked at you with wide eyes. You both waited. Rhodes looked at the knots for a long, long time. Then he stood up.
 ch-g6-whose-order/e16.mp3	rhodes	Who taught me that? I can't remember. Those names from before, please say them again.
 ch-g6-whose-order/e17.mp3	narrator	Hagen read them again. This time, Rhodes moved his lips, too. At "Jamie," their two voices came together. Then he saluted the boots.
-ch-g6-whose-order/e19a.mp3	hagen	One morning I was sick, so I did not read them. He walked around all day and asked, "Is something missing today?" He did not know what it was. But he knew.
+ch-g6-whose-order/e19a.mp3	hagen	One night I was sick, so I did not read them. The next day he walked around all day and asked, "Is something missing today?" He did not know what it was. But he knew.
 ch-g6-whose-order/e19b.mp3	hagen	I told him, four times. Every time was the first time for him. And every time, he said, "You didn't mean it. Sit down and have some soup." I could not do it again.
 ch-g6-whose-order/e20.mp3	narrator	You looked at your twelve questions. You did not burn the page. The roads were still closed. Tomorrow, people would still have to walk the long way.
 ch-g6-whose-order/e21.mp3	dragon	The man who gave the order is gone. But he is here, making soup. So who is closing the roads now?
@@ -9119,6 +9119,9 @@ m6-broken-leg/d11.mp3	lorren-wife	You sit down. I will go. I will go in the dayt
 m6-broken-leg/d12.mp3	narrator	How long will the leg need? "Four weeks for a sheep," says the woman. "Six for a man." That is when people start to eat their winter grain.
 m6-broken-leg/d13.mp3	lorren	When you have the new lists, will you look for me? Please check that there is no empty box.
 m6-broken-leg/d14.mp3	narrator	You say yes. The tall woman cuts one of her thick sacks and wraps it around the little boy's foot. He says it does not hurt.
+m6-broken-leg/d14b.mp3	narrator	Barry comes in with a big bundle of wood and puts it down by Lorren's bed. He breaks one stick to show them.
+m6-broken-leg/d14c.mp3	man	This wood is dry.
+m6-broken-leg/d14d.mp3	narrator	The dry wood burns brightly. "There is room at our fire tomorrow," Barry says, "if you want to sit with us."
 m6-broken-leg/d15.mp3	dana	You must go back for your scale. It will be cold out there.
 m6-broken-leg/d16.mp3	dragon	No, it can stay there. It is working.
 m6-broken-leg/d17.mp3	narrator	Later you look at Sylvie's shoulder. It is red and purple. She did not feel it when she was carrying him.
@@ -9162,7 +9165,7 @@ m6-burned-soup/bx1.mp3	narrator	The flag says it after you: "Not back yet." It l
 m6-burned-soup/by1.mp3	narrator	The flag thinks. In all its years nobody has ever answered, "I don't know." It leaves her place open, and stands by the road, facing north.
 m6-burned-soup/bz1.mp3	dragon	It will wait for her here! So we don't have to. Right? We can go and do something else. Right?
 m6-burned-soup/bz2.mp3	narrator	You look down the long, wet road. "Right," you say. Then your stomach makes a noise, and so does the dragon's.
-m6-burned-soup/bz2c.mp3	dragon	Do you want to go up? I don't know if I do. He is kind. But we still don't know how to answer him.
+m6-burned-soup/bz2c.mp3	dragon	Do you want to go up to the third floor? I don't know if I do. Cyrus is kind. But we still don't know how to answer him.
 m6-burned-soup/c01.mp3	narrator	In the kitchen you put your bag on the table and open it. It has been there for a week, and you haven't touched it.
 m6-burned-soup/c02.mp3	narrator	There is water, rope, salt, and six dumplings as hard as wood. At the bottom you find a notebook. It is her duty book. She has left it behind.
 m6-burned-soup/c03.mp3	dragon	We made a promise about papers. She wrote this about herself. So are we allowed to look?
@@ -9188,6 +9191,9 @@ m6-burned-soup/d09b.mp3	cyrus	For the road. If you meet Tammy and Norbert, share
 m6-burned-soup/d10.mp3	narrator	"I will," you say. The dragon has already gone ahead. It turns around and stands in the middle of the road, a little crooked, waiting for you.
 m6-eighty-rings/a01.mp3	narrator	It is September twenty-third, and you slept well. You sit by the stone measure and eat a cake. Three good ideas, but something is still missing.
 m6-eighty-rings/a02.mp3	narrator	Across the square, two people begin to shout. You cannot see their faces. You only see many, many hats, all turning to look.
+m6-eighty-rings/a02a.mp3	neighbor-bali	We live far away, up in the hills. Snow will come soon. Why can't we go first?
+m6-eighty-rings/a02b.mp3	round-wife	We live near here. We can finish in two mornings, and then you will have more room. Isn't that faster?
+m6-eighty-rings/a02c.mp3	narrator	People nod at both of them. "They are both right," says the dragon. "Can they both go first?" You say no.
 m6-eighty-rings/a03.mp3	kober	Last night only four people changed places, and one board was enough. For two thousand people, how high must the board be?
 m6-eighty-rings/a04.mp3	narrator	You think about last winter. You all sat around one fire and counted one sack of wheat. There were only twenty-four of you, and you knew everyone.
 m6-eighty-rings/a05.mp3	dragon	I knew the smell of all twenty-four people. I cannot remember two thousand. My nose would get tired.
@@ -9243,6 +9249,13 @@ m6-eighty-rings/d04.mp3	narrator	"That cannot be," you say. "Eighty times twenty
 m6-eighty-rings/d05.mp3	peg	Twenty-four.
 m6-eighty-rings/d06.mp3	narrator	Bart kicks a piece of wood into the empty place by the fire. The people move over a little. Someone takes a pen and walks to the wall.
 m6-eighty-rings/d07.mp3	peg	And the people behind me? Oh, there is no one behind me. All right. Then I will sit for a little while.
+m6-eighty-rings/d07a.mp3	narrator	There is a loud voice at ring forty-six. Everyone in Ham's ring is from the same town, and he signed the paper twice.
+m6-eighty-rings/d07b.mp3	ham	Two years ago, some strangers took eighteen sacks from our town and never paid. I do not cheat. I am afraid of people who do.
+m6-eighty-rings/d07c.mp3	narrator	You wanted to talk about the rules, but now you can't. His story is true, and his number is right, too.
+m6-eighty-rings/d07d.mp3	kober	You counted right. I believe you. But other people do not know you. You are afraid of strangers, and they are afraid of you.
+m6-eighty-rings/d07e.mp3	narrator	Ham thinks. "All right," he says. "Someone else can count, but I will choose." He points at a woman with flour on her hands.
+m6-eighty-rings/d07f.mp3	rose	Me? I am only walking by. All right, where are the sacks? I count very loudly. And who made this soup? It is too salty!
+m6-eighty-rings/d07g.mp3	narrator	Rose counts to fifty, and the whole square can hear her. Ham shouts the last number with her. Then he gives her the pen.
 m6-eighty-rings/d08.mp3	dragon	He looks strange. It is like when you put down something heavy, but your arms are still up in the air.
 m6-eighty-rings/d09.mp3	narrator	You share your blanket with the dragon. People in the square begin to wake up. They say good morning to the family next to them, and they use their names.
 m6-eleven-names/a01.mp3	narrator	On the tenth morning warm breath wakes you. The dragon's nose is right in front of your face. It has waited ten days.
@@ -9517,6 +9530,7 @@ m6-forty-sacks/b03.mp3	elder	I am not with them. I thought they were with you. I
 m6-forty-sacks/b04.mp3	narrator	You ask again and again, and the answer is always the same: "I do not know the person next to me."
 m6-forty-sacks/b04a.mp3	dragon	I smelled everyone! They all smell of grain, because they all touched the sacks yesterday. I do too.
 m6-forty-sacks/b04b.mp3	narrator	You look for grain on the ground. But two thousand pairs of shoes have walked here. There is some grain under your own shoes too.
+m6-forty-sacks/b04c.mp3	narrator	You think about the door book again. Two old men went in, but three old men came out. Who was the third man?
 m6-forty-sacks/b05.mp3	woman	Why do you ask about last night? Is something gone?
 m6-forty-sacks/b06.mp3	narrator	You do not say a word, but she can read your face. The news runs from one person to the next, all the way to the end.
 m6-forty-sacks/b07.mp3	girl	I heard forty sacks. Then they said four hundred. Then they said the left pile was all gone too!
@@ -9549,6 +9563,12 @@ m6-forty-sacks/c15.mp3	glenn	Now you know why I am afraid of open doors. I will 
 m6-forty-sacks/c16.mp3	sylvie	Sir, no one knows when the lists will come back. If you close the door, they can only look at a door again.
 m6-forty-sacks/c17.mp3	narrator	Sylvie gives him a piece of paper. On it are twenty-eight names, and how many people live in each home.
 m6-forty-sacks/c17a.mp3	glenn	Twenty-eight people came to the door. More than one hundred are waiting at home. My board only says two thousand.
+m6-forty-sacks/c17b.mp3	glenn	If the door is open, they will watch their neighbors' sacks every night. Is that good for them?
+m6-forty-sacks/c17c.mp3	sylvie	I do not know. But the man who knocked someone down also helped him up. If the door is closed, they will only blame each other.
+m6-forty-sacks/c17d.mp3	glenn	I kept the door closed for many years, and nobody fell down.
+m6-forty-sacks/c17e.mp3	sylvie	In all those years, did anyone knock on your door and say, "We do not have enough"?
+m6-forty-sacks/c17f.mp3	narrator	Glenn thinks for a long time. Joanna says, "One woman came. She walked for two days. I asked her to wait outside."
+m6-forty-sacks/c17g.mp3	narrator	"Why did nobody tell me?" Glenn asks. "Your door was closed," says Joanna. Tomorrow night, you will learn who the woman was.
 m6-forty-sacks/c18.mp3	narrator	"Please give me some time," you say. "There must be a way to keep the door open and lose nothing." Today you are afraid, but you say it.
 m6-forty-sacks/c19.mp3	glenn	Last year the snow kept us together, so we could count. This time, I will wait until the first snow. After that, the roads will close. If you have no answer by then, I will do it my way.
 m6-forty-sacks/c19a.mp3	dragon	When will the first snow come?
@@ -9557,6 +9577,8 @@ m6-forty-sacks/c20.mp3	narrator	He takes the key out. One door is closed, and on
 m6-forty-sacks/c21.mp3	joanna	I thought about it for a long time. They all know some is gone. If we write it down, it will not grow into four hundred.
 m6-forty-sacks/c22.mp3	narrator	You tie the broken rope again. Two people hold the ends for you. Then one asks the other, "Was it me who ran into you?"
 m6-forty-sacks/c23.mp3	narrator	That night, Joanna sits by the open door again. You sit with her, and Las brings a pot of soup. The three of you watch the fires outside.
+m6-forty-sacks/c23a.mp3	narrator	The square is quiet tonight. People sleep with their empty sacks under their heads. The two women with the comb sit by different fires.
+m6-forty-sacks/c23b.mp3	narrator	One woman gives the comb back and walks away. The other one says, "Your hair is a mess. Sit down. I will comb it for you."
 m6-forty-sacks/c24.mp3	dragon	The people who took the grain are out there now, right? They are drinking soup too.
 m6-forty-sacks/c25.mp3	sylvie	Yes. Maybe they just said good night to us.
 m6-forty-sacks/c26.mp3	narrator	You think about the granary again. The door was open there too, and the number was on the board. Why was it different?
@@ -9681,6 +9703,12 @@ m6-great-wind-chart/d05m.mp3	elaine	Not sure. I wrote that once, and I wrote it 
 m6-great-wind-chart/d05n.mp3	elaine	Don't agree with me so quickly. You were right to be angry. For years nobody has told me to my face that I was wrong. I only saw them from the window.
 m6-great-wind-chart/d05o.mp3	sylvie	Then I will say something too. That night I carried a lamb in the rain. I am not angry about the rain. You had a raincoat in your hands, and you let us think that we were just unlucky.
 m6-great-wind-chart/d05p.mp3	narrator	Elaine looks at Sylvie for a long time and nods. She puts the empty note back with the other nine. You came ten days ago, and she has not written one word on any of them.
+m6-great-wind-chart/d05q.mp3	apprentice	Let's stop sending the slips! People can look up at the sky for themselves. Then nobody will be angry with you!
+m6-great-wind-chart/d05r.mp3	elaine	One year, thirty-one boats went down at Three Lamps. After the slips, it was fewer than four a year. Some of the sailors who came home are grandfathers now.
+m6-great-wind-chart/d05s.mp3	narrator	Locke's face turns red. He tries to count how many people that is, and then he stops.
+m6-great-wind-chart/d05t.mp3	copyist	But when I was thirteen, people still told me about the clouds. Now they take the slip and close the door. They read your words. They don't look at the sky.
+m6-great-wind-chart/d05u.mp3	narrator	You did not hear Cian come in. The boats are true, and the clouds are true, too. Elaine holds the ten empty slips in her hand.
+m6-great-wind-chart/d05v.mp3	elaine	If I send them, people stop looking up. If I don't, boats go down. I thought there were only two ways.
 m6-great-wind-chart/d05a.mp3	narrator	"Your three answers were seven days apart," you say. "How did you know that the middle one was right?" Elaine looks a little surprised.
 m6-great-wind-chart/d05b.mp3	elaine	I didn't know. When you measure, you are always a little early or a little late. If you take the middle one, you will never be too far away. I have worked it out again every year.
 m6-great-wind-chart/d05c.mp3	apprentice	Then why did you keep the other two on the paper?
@@ -9895,6 +9923,8 @@ m6-market-stone/b11.mp3	woman	My mother-in-law is at home, and she cannot walk! 
 m6-market-stone/b12.mp3	narrator	One person begins to run. Then two, then five, then a whole row. You stand on the stone and call, "Wait! I have not finished!"
 m6-market-stone/b13.mp3	sylvie	Come down! Stop shouting, they can't hear you. The bridge! Come with me to the bridge!
 m6-market-stone/c01.mp3	narrator	Yorn sees it first. He breathes on your fingers until the ice lets go. Two of your fingers are white, and they feel like somebody else's hand.
+m6-market-stone/c01a.mp3	yorn	Look at this part of the rail. The wood is newer. It broke fifteen years ago, and people fixed it well. Today it did not break.
+m6-market-stone/c01b.mp3	narrator	There are seven new pieces of wood in the rail. You walked over this bridge in the morning, but you did not see them.
 m6-market-stone/c02.mp3	candle-man	You caught me, child. Without you I would be in the river. But you also scared me onto that bridge. I will not thank you today. Let me think about it first.
 m6-market-stone/c03.mp3	narrator	Nobody fell into the river. Nine people have cuts and scrapes. When they walk past you, their voices become very small.
 m6-market-stone/c03a.mp3	woman	How old is this child? Where is his grown-up? You, knight? You let him stand up there alone and say such things? My mother-in-law fell out of bed!
@@ -9920,6 +9950,12 @@ m6-market-stone/d11b.mp3	apprentice	I put up that paper. I should have told you 
 m6-market-stone/d11c.mp3	narrator	You want to be angry, but you cannot. Cian told you about those people two days ago, and you did not think it could happen to you.
 m6-market-stone/d11d.mp3	sylvie	It was my mistake too. I asked you once, and then I let it go. Next time I will stand in front of the stone until you tell me your plan.
 m6-market-stone/d11e.mp3	narrator	She says "next time." You think there will never be a next time, but you do not say it. You only ask about the woman who fell.
+m6-market-stone/d11d1.mp3	narrator	Cian runs down from the tower. He reads the new paper, then he reads the back of it. He does not look happy.
+m6-market-stone/d11d2.mp3	copyist	If you put this up, they will forget everything tomorrow. Next time, nobody will listen. That is what happened fifteen years ago.
+m6-market-stone/d11d3.mp3	apprentice	I know! But some people wanted to go back on the bridge, and it is all ice. If I did not put it up, who could stop them tonight?
+m6-market-stone/d11d4.mp3	narrator	Cian has no answer. Locke has no answer, either. You understand both of them, and you feel even worse.
+m6-market-stone/d11d5.mp3	copyist	Then don't write the back only for yourself. When the bridge is safe, someone must turn this paper over. Write down the date.
+m6-market-stone/d11d6.mp3	narrator	Locke nods and writes the date on the paper: December 27th.
 m6-market-stone/d12.mp3	narrator	The market ends before sunset. Other years, people stay late and sing. This year nobody sings. You put fourteen hats on the stone by the bridge and wait.
 m6-market-stone/d12a.mp3	narrator	The first to come is a young man. He holds his flat green hat and does not leave. At last he says, "The first person who ran was me."
 m6-market-stone/d12b.mp3	narrator	He did not plan to run. His father cannot walk well and was alone at home. Then he asks very quietly, "The great wind. Is it true?"
@@ -10003,8 +10039,10 @@ m6-nine-days-grain/d02.mp3	glenn	I thought about home nineteen all day. I counte
 m6-nine-days-grain/d03.mp3	narrator	You sit down next to him. You say he did it well. You might have written two scoops. He looks at you to see if you mean it.
 m6-nine-days-grain/d04.mp3	narrator	"But the knife man might have had an idea too," you say. "Maybe he could do more work. Your book could not tell you that."
 m6-nine-days-grain/d05.mp3	glenn	It was not in my book.
+m6-nine-days-grain/d05b.mp3	narrator	Glenn thinks about it. Then he takes a flat box from the shelf. There are two pieces of paper in it, an old sum and a letter.
+m6-nine-days-grain/d05c.mp3	glenn	It was not in the book. But someone wrote me a letter. Look at these two together.
 m6-nine-days-grain/d05a.mp3	sylvie	The woman who raised me made my clothes. She always asked me to stand up and turn around first. She said, "Do not only look at the cloth."
-m6-nine-days-grain/d06.mp3	narrator	He says it two times. Then he looks out at the fires. There are so many people out there. None of you knows what they can do.
+m6-nine-days-grain/d06.mp3	narrator	"It was not in the book," Glenn says again. Then he looks out at the fires. There are so many people out there. None of you knows what they can do.
 m6-nine-days-grain/d07.mp3	dragon	You could ask them. Two thousand people. Ask them one by one, and write it down.
 m6-nine-days-grain/d08.mp3	sylvie	I asked twenty-eight people that morning, and my mouth went dry.
 m6-nine-days-grain/d09.mp3	narrator	You like the dragon's idea. If there are no lists, you can make one. Glenn is too tired. What if someone with good eyes does it?
@@ -10012,11 +10050,17 @@ m6-nine-days-grain/d10.mp3	narrator	It sounds like a very good idea to you. You 
 m6-nine-days-grain/d11.mp3	glenn	The long table is in the weighing shed. Take the thick book from the second drawer. Will you do it alone?
 m6-nine-days-grain/d12.mp3	narrator	"I write fast," you say. Glenn does not say more. When you look back, his lamp is still moving slowly between the two piles.
 m6-nine-days-grain/d13.mp3	narrator	You meet Joanna at the door. She asks if you read the words on the old lamp. You say yes. She thinks for a moment, and then she speaks.
+m6-nine-days-grain/d17a.mp3	joanna	In those years, people often came back and asked me, "Is the scale wrong?" I told them their eyes were tired. I really believed it.
+m6-nine-days-grain/d17b.mp3	dragon	Did they go and buy glasses?
+m6-nine-days-grain/d17c.mp3	narrator	One man did. He put on his new glasses and looked at the scale for a long time. "It is still not right," he said.
+m6-nine-days-grain/d17d.mp3	narrator	Joanna wants to give him back the money for the glasses. But she never asked his name. She only remembers the glasses. Then she starts to talk about the boots.
 m6-nine-days-grain/d14.mp3	joanna	He cleaned those boots for three days. I watched him and did not dare to ask. Then he sent me to cut paper, and he went back to work.
 m6-nine-days-grain/d15.mp3	joanna	I should have asked him. He said, "Do not touch them," so I never did. The boots are still under his bed. I change the cloth every year.
 m6-nine-days-grain/d16.mp3	dragon	Did you ever tell him that you change the cloth?
 m6-nine-days-grain/d17.mp3	joanna	No. I think he believes that cloth never gets dirty.
 m6-nine-days-grain/d18.mp3	narrator	She goes in. You carry the thick book to the long table and draw boxes on the first page. There are twenty-five of them, straight and beautiful.
+m6-nine-days-grain/d19.mp3	narrator	Before you sleep, you write two names in the new book. The first name is Jurgen. The second name is Hans.
+m6-nine-days-grain/d20.mp3	dragon	Cats do not get any wheat. But there is a cat.
 m6-nine-short/a01.mp3	narrator	It is September twenty-fifth, very early. Six sacks stand next to the stone measure. They are in a neat line, and no one knows who put them there.
 m6-nine-short/a02.mp3	joanna	They were not here last night. I washed my cloths here before bed, and there was nothing.
 m6-nine-short/a03.mp3	narrator	Every sack has the mark of the tower on it. One of them had a hole, and someone tried to close it. It is very ugly work, but it is strong.
@@ -10166,7 +10210,7 @@ m6-not-allowed/br2.mp3	narrator	You say that you will. Then you remember that yo
 m6-not-allowed/bs1.mp3	zoe	The sign was green, and there were three steps. Grandma said that our things smelled like rain. Is that enough?
 m6-not-allowed/bs2.mp3	narrator	You say that it is, and you write it on your hand. But was there a green sign in your one hundred and sixty-four pages? You have no idea.
 m6-not-allowed/bt1.mp3	cyrus	Both children are telling the truth. But I can only make one rule for forty people. I chose the one that hurt fewer of them.
-m6-not-allowed/bt2.mp3	narrator	Nora turns around and takes two books from the shelf. Last night she sat here alone and read them.
+m6-not-allowed/bt2.mp3	narrator	Nora turns around and takes two books from the shelf. Every night since the sixth day, she has sat here alone and read them.
 m6-not-allowed/bt4.mp3	narrator	Your finger stops at September, four years ago. One student can still read them, it says. That student was often late.
 m6-not-allowed/bt5.mp3	narrator	You look up at Cyrus. He sees where your finger is, and he nods. Yes, he has read that line many times.
 m6-not-allowed/bt6.mp3	apprentice	Teacher, the first name on the wall is from April, 416. The rule began in April, 416. I don't know if it means anything. I just saw it.
@@ -10253,8 +10297,18 @@ m6-one-list/b10.mp3	narrator	On the corner of her top sack, someone sewed blue w
 m6-one-list/b11.mp3	narrator	You have seen two empty boxes like these before, on many old papers. You can often read lost words, but not these.
 m6-one-list/b12.mp3	sylvie	Peg, you have so many sacks. Who are they for?
 m6-one-list/b13.mp3	peg	Someone's sack always breaks, and then I give them one of mine. I make more every autumn. I always feel there are not enough. For whom, I do not know.
+m6-one-list/b13a.mp3	narrator	She opens her sacks to show you. Each one is different. One has a long handle on the left. One is very small.
+m6-one-list/b13b.mp3	peg	This one is for him, because one of his shoulders is higher. This small one is for the girl. She wants to carry everything by herself.
+m6-one-list/b13c.mp3	dragon	Who is he? And who is the girl?
+m6-one-list/b13d.mp3	narrator	Peg looks at the little sack for a long time. "I do not know them," she says. "My hands make the sacks like this every year."
+m6-one-list/b13e.mp3	narrator	You draw the two sacks in the book, next to her name. She puts them back on top of the others.
 m6-one-list/b14.mp3	narrator	You write, "Peg, White Birch, one person." Then you add, "She said, by the river." Sylvie looks at the blue thread longer than you do.
 m6-one-list/c01.mp3	narrator	On the third evening you check your book from line one. On the second page, your finger stops. You turn back to page one.
+m6-one-list/p01a.mp3	narrator	You pick up your ink bottle. Linnie's note is under it. You check her note against your book, line by line.
+m6-one-list/p01b.mp3	narrator	All eleven people on her note are in your book twice. She was right, and she told you yesterday.
+m6-one-list/p01c.mp3	apprentice	Is it right now? I am not trying to beat you. When I copy a book, I can never see my own mistakes.
+m6-one-list/p01d.mp3	narrator	You tell her that all eleven are right. Last night you did not say good night to her, so you say it now.
+m6-one-list/p01e.mp3	apprentice	Good night. May I sit closer tomorrow? The bucket is not dry, and my skirt is wet.
 m6-one-list/c02.mp3	narrator	You find the boy and show him the book. His ears turn red. "Where are your other two brothers?" you ask.
 m6-one-list/c03.mp3	boy	They are not born yet. I wanted to save a place for them.
 m6-one-list/c04.mp3	narrator	You cannot be angry with him. Some loose papers fall from your book, and the dragon steps on them. Now you must put the pieces together.
@@ -10392,6 +10446,7 @@ m6-oscar-bridge/c06.mp3	little-tub	It was scary, and he didn't say where to go. 
 m6-oscar-bridge/c07.mp3	narrator	The room is quiet. You look at the little boy and remember the people yesterday. They also had to choose for themselves, and they chose the bridge.
 m6-oscar-bridge/c08.mp3	oscar	First you put on the hoop, and then you pour in the water. If there is no hoop, don't blame the water. Here, read this board. I cut the letters myself.
 m6-oscar-bridge/c09.mp3	narrator	You give the board back. The last line is cut very deep. Oscar's wife keeps cutting vegetables with her back to you, and her ears are a little red.
+m6-oscar-bridge/c09a.mp3	narrator	"Are you angry with me, too?" you ask Oscar's wife. She does not answer. She puts an old bucket in front of you.
 m6-oscar-bridge/c10.mp3	oscar	Now take your speech apart, one sentence at a time. Throw away the bad ones. The one about Elaine is not yours to use. Then add the things you forgot.
 m6-oscar-bridge/c11.mp3	narrator	You end up with six sentences. Middle Tub writes each one on a thin piece of wood. Little Tub keeps them from flying away. He sits on one of them.
 m6-oscar-bridge/c12.mp3	narrator	You stand up and say all six sentences to the family. You forget the third one once. When you finish, nobody is crying, and nobody is hiding.
@@ -10424,7 +10479,7 @@ m6-oscar-bridge/d05.mp3	apprentice	It took you seven days. My teacher once knock
 m6-oscar-bridge/d06.mp3	narrator	You think about it. "Go up, now" is Oscar's first line. She knew it once. Then she had to tell people about something they could not see, and she forgot, just like you.
 m6-oscar-bridge/d07.mp3	sylvie	Does your hand still hurt? You only used the good one to knock today. Tomorrow, let's go upstairs. Someone there keeps asking about it.
 m6-oscar-bridge/d08.mp3	narrator	You look up at the lighted window. You wonder if anyone ever asked her to sit down on a small barrel and try again from the first sentence.
-m6-own-walls/a01.mp3	narrator	On the evening of September twenty-second, an empty cart comes up the south road. The dragon runs, and then it remembers that it can fly.
+m6-own-walls/a01.mp3	narrator	Just after noon on September twenty-second, an empty cart comes up the south road. The dragon runs, and then it remembers that it can fly.
 m6-own-walls/a02.mp3	dragon	I smell ink and bread! It is Thomas and Rose! And I smell a very big miner!
 m6-own-walls/a03.mp3	rose	Look at you, so thin! What happened to your hand? Did you eat? No, do not answer yet. Eat this bread first.
 m6-own-walls/a04.mp3	narrator	You tell them everything about the last ten days. Dirk laughs, and then he says he used to dig coal in his dreams too.
@@ -10461,6 +10516,15 @@ m6-own-walls/c07.mp3	dirk	When you measure, make the top flat yourself. Then the
 m6-own-walls/c07a.mp3	rose	Wait! You are all dropping grain on the floor, and no one is cleaning it! That is enough for a small loaf. Where is the broom?
 m6-own-walls/c08.mp3	narrator	Yona goes first. Then the woman behind him makes it flat again, and seven more grains fall off. He turns red, and then they both laugh.
 m6-own-walls/c09.mp3	glenn	Seven grains. I did this for thirty years, always alone. No one ever told me that I was seven grains wrong.
+m6-own-walls/c09a.mp3	man	May I borrow that stick? I want to look at the bottom of my mother-in-law's bucket.
+m6-own-walls/c09b.mp3	narrator	Dirk says yes, but the man thinks again and gives it back. His wife takes the stick. "She is my mother," she says. "I will do it."
+m6-own-walls/c09c.mp3	narrator	The miner's wife is still at the wall. Dirk wants to write one more line about the thirty sacks from the scale tower. She will not give him the charcoal.
+m6-own-walls/c09d.mp3	woman	Everyone remembers the thirty sacks. Nobody talked about the scoop for nine years. Let that line stay on the wall alone for a while.
+m6-own-walls/c09e.mp3	dirk	I am angry about the scoop, too. But if we write only one side, it is not fair. A scale has two sides.
+m6-own-walls/c09f.mp3	narrator	They look at each other. Glenn walks by. "You do not need to write about the thirty sacks," he says. "Why not?" the woman asks at once.
+m6-own-walls/c09g.mp3	glenn	I am afraid of something. If I see that line, I may feel better about the scoop.
+m6-own-walls/c09h.mp3	narrator	She thinks about it. Then she writes the line herself: "In the hungry year, he sent us thirty sacks." After it she adds, "Remember both."
+m6-own-walls/c09i.mp3	narrator	She cleans her black hand on Dirk's sleeve. "Does your husband still hurt on rainy days?" he asks. "Yes," she says. "He always knows when it will rain."
 m6-own-walls/d01.mp3	narrator	After dark, you hear a hammer. Cole is putting up the empty board. He has three nails in his mouth, so he points with his chin.
 m6-own-walls/d02.mp3	narrator	Suddenly there is a loud sound at the tower door. A straw man in armor always stood there. Now it lifts its spear, and no one can go in.
 m6-own-walls/d03.mp3	kober	It has stood there even longer than I did. Look at its knees. No one ever came to take its place.
@@ -10506,6 +10570,10 @@ m6-question-day/c05f.mp3	narrator	Brom nods and goes out. Four more people get u
 m6-question-day/c06.mp3	narrator	Cian copies everything three times, one page for each village. He folds the part with the date. "Should I write the other two dates as well?" he asks. "Yes," says Elaine.
 m6-question-day/c07.mp3	little-tub	If the words turn white, what about my cat's name? I wrote it on the basket. Will it still be called Three Legs?
 m6-question-day/c08.mp3	narrator	Nobody has an answer. Then Little Tub finds one by himself. "I will call it a hundred times every day," he says. "Then my mouth will remember, even if I forget."
+m6-question-day/c08i.mp3	narrator	The woman with the yarn puts up her hand. "My baby will be born in spring. Will his name be gone on that night, too?"
+m6-question-day/c08j.mp3	elaine	I think so. So he needs a name first. Write it in many places, and let many people say it.
+m6-question-day/c08k.mp3	narrator	They don't have a name yet! Everyone in the room wants to help. "It should be loud," says Yorn. "It should be short," says another woman.
+m6-question-day/c08l.mp3	narrator	"Any name is good," says the old candle man. "But tell him why you chose it. If we forget the name, we may still remember the reason."
 m6-question-day/c08a.mp3	woman	Wait a minute. You said that you work it out every year. So when did you first know the day?
 m6-question-day/c08b.mp3	elaine	In the spring of 414.
 m6-question-day/c08c.mp3	narrator	Sixteen years. The woman stands up. After the flood they had to build their house again. Her husband wanted to move up the hill. Then they read the note, "I made a mistake," and they built it by the river again.
@@ -10572,7 +10640,7 @@ m6-ten-days/b18.mp3	narrator	You say yes, and you mean it. On the seventh day yo
 m6-ten-days/b19.mp3	narrator	A bowl of cold pear water waits at your door, beside a stone with a hole in it. You can't think where the stone came from.
 m6-ten-days/c01.mp3	narrator	On the sixth day you meet Nora on the stairs. Her face is worried. Something feels strange, she says.
 m6-ten-days/c02.mp3	apprentice	A girl I know used to talk all day. I asked what she was copying, and she said, "Words." Don't you think that is...
-m6-ten-days/c03.mp3	narrator	One of your feet is already on the next step. "Tell me tonight," you say. But that night you don't go down.
+m6-ten-days/c03.mp3	narrator	One of your feet is already on the next step. "Tell me tonight," you say. You do come down that night, but you eat fast and hurry back up. You remember her words only in bed.
 m6-ten-days/c04.mp3	narrator	On the eighth morning Cyrus waits in the copy hall with a small key. Today he wants to show you where the pages came from.
 m6-ten-days/c05.mp3	narrator	The dragon was waiting for you at the door. It lifts its tail when it sees you, then puts it down quietly.
 m6-ten-days/c06.mp3	narrator	He opens the glass case. The great book of the kingdom is inside, and it takes two people to lift the cover.
@@ -10621,7 +10689,8 @@ m6-thirtieth-name/a12a.mp3	narrator	"Less than half," she said. She looked at he
 m6-thirtieth-name/a12b.mp3	narrator	"You don't know yet," she said kindly. "Take your time. I can wait." She sat where you could see her.
 m6-thirtieth-name/a13.mp3	dragon	How can half a person sit on a ship?
 m6-thirtieth-name/a14.mp3	narrator	"It is only a sum," you said. You took a new sheet of paper. This one was for names.
-m6-thirtieth-name/b01.mp3	narrator	You wrote "Three Lamps Harbour, 24" and drew twenty-four lines. Tilly told you the name of every family.
+m6-thirtieth-name/a15.mp3	dock-worker	Three Lamps is a big town. Other people are writing the lists for the fish market and the hill. You can write the one for the old pier.
+m6-thirtieth-name/b01.mp3	narrator	You wrote "Old Pier, 24" and drew twenty-four lines. Tilly told you the name of every family.
 m6-thirtieth-name/b02.mp3	narrator	At first it was easy. Then Tilly said two names, and both were important. You had only one line.
 m6-thirtieth-name/b04a.mp3	narrator	You wrote Anno's name. You wrote Flo too, and then crossed her out. "She cut my hair last year," said Tilly.
 m6-thirtieth-name/b04b.mp3	narrator	You wrote Flo's name. You wrote Anno too, and then crossed him out. "My brother will say it's fine," said Tilly.
@@ -10895,6 +10964,8 @@ m6-two-fewer/b13.mp3	dragon	I know how it feels! Tell it that we are waiting for
 m6-two-fewer/b14.mp3	narrator	The griffin follows the sheep up the road. The man with the fur hat stands at his door with his arms crossed. His six children look out from behind him. He does not move.
 m6-two-fewer/b15.mp3	man	I wrote my letter, and I am not going. I will close up the house and put the children upstairs. You have told me, and I heard you. Now go to the next house.
 m6-two-fewer/b16.mp3	narrator	You want to ask him again, but you remember Elaine's answer to his letter. "Do you have a strong table?" you say. "If the wind gets bad, go under it." He nods and closes the door.
+m6-two-fewer/b16a.mp3	narrator	The door opens again, just a little. His oldest girl gives you a piece of paper. There are eight names on it.
+m6-two-fewer/b16b.mp3	narrator	"When Locke calls our names, tell him we are all here. We are upstairs," she says. Then she closes the door.
 m6-two-fewer/c01.mp3	narrator	The southeast bell rings first, and then all eight ring together. Elaine closes the window. You have never seen her do that before. She runs up to build a second fire.
 m6-two-fewer/c02.mp3	narrator	The tower shakes all night, and rain hits the walls like buckets of beans. You hold on to the dragon's neck and count between the lightning and the thunder. Soon you can only count to two.
 m6-two-fewer/c03.mp3	narrator	At midnight there is a loud crash from the village. Elaine counts the houses that stayed behind. Then she puts on her raincoat, the one she never opens, and runs downstairs.
@@ -10950,7 +11021,7 @@ m6-who-cried/c08.mp3	narrator	You can see it. A little ink shows through the bac
 m6-who-cried/d01.mp3	narrator	On the morning of February third the north bell is ringing again. You find Locke at a table downstairs. In front of him there is a small pile of torn paper.
 m6-who-cried/d02.mp3	apprentice	Elaine wrote to the old bell keepers, but she tore the letter up. She thinks nobody will come back. I found this in the basket. Help me put it together!
 m6-who-cried/d03.mp3	narrator	You mend the letter, and Cian copies it twenty-four times. Four of the names have a box around them, because those people have died. He will visit their families too.
-m6-who-cried/d04.mp3	copyist	I will visit them one by one. I must also ask Gerda about her sheep bells. She will shout at me for coming so late, so I will clean my feet first.
+m6-who-cried/d04.mp3	copyist	I must also ask Gerda about her sheep bells. She will shout at me for coming so late, so I will clean my feet first.
 m6-who-cried/d05.mp3	narrator	Elaine comes down with something long, wrapped in the old grey cloth. She puts it in Locke's hands. It is the brass star tube from the roof, and it shines.
 m6-who-cried/d06.mp3	apprentice	For me? But what will you use, Teacher?
 m6-who-cried/d07.mp3	elaine	You will look, and you will tell me. I am going to sleep at night.

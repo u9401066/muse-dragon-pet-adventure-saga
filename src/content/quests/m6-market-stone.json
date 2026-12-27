@@ -22,7 +22,8 @@
     "candle-man": "賣蠟燭的老先生",
     "woman": "毛線披肩太太",
     "man": "戴皮帽的人",
-    "molly": "茉莉"
+    "molly": "茉莉",
+    "copyist": "席恩"
   },
   "beats": [
     {
@@ -357,6 +358,19 @@
       "text": "是約恩發現的。他對著你的手指一直呵氣，呵了好久，冰才鬆開。橫木上留下兩個淺淺的印子。兩根手指從指尖白到中間，你摸一摸，像在摸別人的手。",
       "en": "Yorn sees it first. He breathes on your fingers until the ice lets go. Two of your fingers are white, and they feel like somebody else's hand.",
       "listen": "breathes",
+      "next": "c01a"
+    },
+    "c01a": {
+      "type": "line",
+      "speaker": "yorn",
+      "text": "你看這幾根欄杆，木頭的顏色比旁邊淺。那年壓斷了，是奧斯卡他們村子的人重新釘的，釘得很密。今天它有歪，沒有斷。",
+      "en": "Look at this part of the rail. The wood is newer. It broke fifteen years ago, and people fixed it well. Today it did not break.",
+      "next": "c01b"
+    },
+    "c01b": {
+      "type": "narration",
+      "text": "你數了數，淺色的木頭一共有七根。早上走過這座橋的時候，你還在心裡嫌它太窄，沒有看見它有兩種顏色。約恩的凳子掉在橋中間，斷了一隻腳，他撿起來，夾在手臂底下。",
+      "en": "There are seven new pieces of wood in the rail. You walked over this bridge in the morning, but you did not see them.",
       "next": "c02"
     },
     "c02": {
@@ -626,9 +640,48 @@
     },
     "d11e": {
       "type": "narration",
-      "text": "她說「下一次」。你低頭看著包起來的手，心想再也沒有下一次了，這輩子都不要再站上那塊石頭。你沒有說出口。你只問，那個跌倒的太太，下巴還在流血嗎？洛克說，不流了，茉莉給她貼了藥。",
+      "text": "希爾薇說「下一次」。你低頭看著包起來的手，心想再也沒有下一次了，這輩子都不要再站上那塊石頭。你沒有說出口。你只問，那個跌倒的太太，下巴還在流血嗎？洛克說，不流了，茉莉給她貼了藥。",
       "en": "She says \"next time.\" You think there will never be a next time, but you do not say it. You only ask about the woman who fell.",
       "listen": "fell",
+      "next": "d11d1"
+    },
+    "d11d1": {
+      "type": "narration",
+      "text": "席恩從塔上趕下來了，跑得外套都沒有扣。他站在布告板前面，把新貼的那一張看完，又掀開右上角，看了背面。他的臉沉了下來。你沒有看過他用這種臉看洛克。",
+      "en": "Cian runs down from the tower. He reads the new paper, then he reads the back of it. He does not look happy.",
+      "next": "d11d2"
+    },
+    "d11d2": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "你把這張貼上去，明天他們就全部忘了。下一次再有人站上那塊石頭，他們會說，上次那個不是看錯了嗎？十五年前那張就是這樣，一張紙，十五年沒有人再聽。",
+      "en": "If you put this up, they will forget everything tomorrow. Next time, nobody will listen. That is what happened fifteen years ago.",
+      "next": "d11d3"
+    },
+    "d11d3": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我知道啊！可是剛才還有人要回橋上去找小孩，天就要黑了，橋上全是冰！師兄，我不貼，你說，今天晚上誰去橋頭攔他們？",
+      "en": "I know! But some people wanted to go back on the bridge, and it is all ice. If I did not put it up, who could stop them tonight?",
+      "next": "d11d4"
+    },
+    "d11d4": {
+      "type": "narration",
+      "text": "席恩張著嘴，沒有答出來。洛克的鼻子紅紅的，手上的漿糊都乾了。兩個人你看我，我看你。你坐在中間，兩邊都聽懂了，肚子裡像吞了一塊石頭，那張紙是替你貼的。",
+      "en": "Cian has no answer. Locke has no answer, either. You understand both of them, and you feel even worse.",
+      "next": "d11d5"
+    },
+    "d11d5": {
+      "type": "line",
+      "speaker": "copyist",
+      "text": "……那背面那一行，不要只寫給自己看。等橋上的冰化了，等大家睡過一覺，要有人把它翻過來。你記得是哪一天貼的，寫在旁邊。",
+      "en": "Then don't write the back only for yourself. When the bridge is safe, someone must turn this paper over. Write down the date.",
+      "next": "d11d6"
+    },
+    "d11d6": {
+      "type": "narration",
+      "text": "洛克用力點頭，從耳朵後面拿下一截炭筆，在紙邊寫上「十二月二十七日」。寫完，他把毛線帽從布告板底下撿起來，拍了拍，沒有戴，只是抓在手裡。",
+      "en": "Locke nods and writes the date on the paper: December 27th.",
       "next": "d12"
     },
     "d12": {
@@ -671,6 +724,12 @@
       "text": "你說，我知道。你把剩下的帽子一頂一頂重新擺過，擺得很整齊，擺了很久。塔上那扇窗的燈亮起來了，今天亮得比昨天早。",
       "en": "\"I know,\" you say. You put the other hats in a straight line, and you take a long time. High on the mountain, the window lights up earlier than yesterday.",
       "listen": "earlier",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "第一個跑到家的人",
+      "text": "來拿綠帽子的那個人，過了好幾天，才把這一段說給你聽。那天下午，他跑過橋以後，先回了一趟家。\n\n他叫柏森，十九歲，家在南村最靠近河的那一間。他跑下橋，跑過晒魚的架子，跑過兩道田埂，一腳踢開家裡的門，喊：「爸！快走！」\n\n他爸爸坐在矮凳上削馬鈴薯，左腿伸得直直的，地板剛剛擦過，還是溼的。\n\n「把鞋子脫掉。」他爸爸說。\n\n「大風要來了！」\n\n「哪一天？」\n\n柏森喘著氣，回答不出來。\n\n「誰說的？」\n\n「石頭上那個孩子說的，不是，是星塔說的，星塔不肯說……後面的人都在跑！」\n\n「你自己聽見的，是哪一句？」\n\n柏森想了很久。他把聽見的一樣一樣拿出來看，發現自己從頭到尾只聽見三個字，不肯說。前面是什麼，後面是什麼，他都不知道。他低下頭，看見地板上有一排溼溼的鞋印，從門口一直到他的腳底下。\n\n他爸爸把馬鈴薯放下來，用抹布去擦那排鞋印，手搆得到的地方先擦，搆不到的就叫他自己擦。\n\n「橋上人多不多？」他爸爸問。\n\n「很多。」\n\n「有沒有人跌倒？」\n\n柏森擦地板的手停住了。「我沒有看。」他說。\n\n「喔。」他爸爸說。他沒有罵他，又拿起一個馬鈴薯，削了兩刀，「那一年，我跑在中間。有人拉我的褲子，我以為是要跟我搶路，就把他的手撥開。後來我躺在床上養腿，躺了三個月，天天在想，那個人是不是已經倒在地上了。」\n\n屋子裡只有削皮的聲音，一條長長的皮垂到地上。柏森從小就知道爸爸的腿是在橋上壞掉的，可是他不知道有這一段。\n\n「我們家以後不可以再跑第一個。」他爸爸說，「也不要跑第二個。」\n\n「那要跑第幾個？」\n\n「先看一看，再用走的。」\n\n柏森把地板擦完，把抹布擰乾，晾好。他摸摸自己的頭，才發現帽子不見了，那是媽媽生前做的。他穿上鞋子，這一次把鞋帶綁好，走到門口，又回過頭。\n\n「要是有人問我，誰是第一個跑的，我要說嗎？」\n\n「你自己想。」他爸爸說，「馬鈴薯我幫你留著。」\n\n從家裡到橋頭，他剛才跑了不到五分鐘。走回去，他走了半個鐘頭。",
       "next": "end-a"
     },
     "end-a": {
