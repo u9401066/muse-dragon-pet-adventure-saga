@@ -33,7 +33,7 @@ export function paint(canvas:HTMLCanvasElement,d:SheetData,interval:number,r:Rea
   c.drawImage(relief(d),-scale/2,-scale/2,side*scale,side*scale);
   const levels:number[]=[];
   if(!d.intervals.includes(interval))throw Error('未支援的等高距');
-  for(let n=(Math.floor(d.lo/interval)+1)*interval;n<=d.hi;n+=interval)levels.push(n);
+  for(let n=(Math.floor(Math.max(d.lo,0)/interval)+1)*interval;n<=d.hi;n+=interval)levels.push(n);
   const field={elevation:(x:number,y:number)=>d.z[y*side+x]!,slope:()=>0};
   const lines=contours(field,edge,edge,1,levels);
   c.save();
@@ -96,7 +96,7 @@ function annotate(c:CanvasRenderingContext2D,d:SheetData,interval:number,labels:
         const a=d.z[k]!,b=d.z[k+stride]!;
         if(a===b||d.mask[k]||d.mask[k+stride])continue;
         const n=(Math.floor(Math.min(a,b)/step)+1)*step;
-        if(n>Math.max(a,b)||marked.has(n))continue;
+        if(n<=0||n>Math.max(a,b)||marked.has(n))continue;
         const cross=i+(n-a)/(b-a);
         const x=(pass?sideStep:cross)*6,y=(pass?cross:sideStep)*6;
         if(occupied.some(([u,v])=>Math.hypot((x-u!)/1.55,y-v!)<91))continue;

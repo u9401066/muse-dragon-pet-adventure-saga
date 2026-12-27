@@ -31,13 +31,13 @@ test('各山群框住所有編號，各峰圖心和原測點一致，隱藏處�
     expect(fog.mask.includes(2)).toBeTrue();
   }finally{world.retreat(mist);}
 },30000);
-test('三組臺灣和王國對照使用同圖幅、格距和預設等高距',()=>{
+test('四組臺灣和王國對照使用同圖幅、格距和預設等高距',()=>{
   for(const [i] of examples.entries()){
     const a=sample(exampleSheet(i,false)),b=sample(exampleSheet(i,true));
     expect(a.auto).toBe(b.auto);
     expect(a.s.km).toBe(b.s.km);
-    expect(b.s.km/edge).toBe(.0625);
-    expect(b.z.every(h=>Number.isFinite(h)&&h>0&&h<=4000)).toBeTrue();
+    expect(b.s.km/edge).toBe(i===3?.15625:.0625);
+    expect(b.z.every(h=>Number.isFinite(h)&&h>=(i===3?-30:0)&&h<=4000)).toBeTrue();
     expect(b.hi-b.lo).toBeGreaterThan(500);
   }
 });

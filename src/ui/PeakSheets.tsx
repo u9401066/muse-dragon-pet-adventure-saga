@@ -37,7 +37,7 @@ function MapView({data}:{data:SheetData}){
           {scale} 公里<b style={{marginLeft:'auto'}}>↑ 北</b>
         </div>
         圖寬 {s.km} 公里，等高距 {interval} 公尺。
-        <div aria-live="polite">{!point?'點圖量海拔。線愈密，坡愈陡。':data.mask[k]===2?'這裡還有霧。':data.mask[k]?'這裡是水面。':'這裡海拔約 '+Math.round(data.z[k]!)+' 公尺。'}</div>
+        <div aria-live="polite">{!point?'點圖量海拔。線愈密，坡愈陡。':data.mask[k]===2?'這裡還有霧。':data.mask[k]?'這裡是水面。':s.reference!==undefined&&data.z[k]!<=0?'接近海平面，低地讀值有誤差。':'這裡海拔約 '+Math.round(data.z[k]!)+' 公尺。'}</div>
       </figcaption>
     </figure>
     {s.peaks.length>0&&<p>{s.peaks.map((p,i)=><span key={i} style={{display:'inline-block',marginRight:12}}>{i+1}　{p.label} 約 {Math.round(reliefOf(p).altitude)} 公尺</span>)}</p>}

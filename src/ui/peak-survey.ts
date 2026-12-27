@@ -15,6 +15,9 @@ export const examples=[
   ['七井礦場','苗栗出磺坑','礦區丘陵',
     '七井的礦工得把礦石搬到車上。你會把車停在坡上，還是停在山腳那片緩地？',
     '出磺坑在後龍溪旁，當地採的是石油。沿著山腳找找看，哪裡容得下車道？光看等高線，能猜出地下藏著什麼嗎？'],
+  ['雲上牧場','台北盆地','高原與盆地',
+    '牧場在風切高原上。站在牧場，北邊的山還比你高。往西南量幾次，看看哪裡能走到比較低的地方。',
+    '淡水河在關渡一帶穿過山間的缺口。從平地往西北找找看。兩地都有山圍著，平地的海拔差多少？'],
 ] as const;
 
 const unit=kingdom.geo.kmPerUnit;
@@ -32,8 +35,8 @@ export function localSheet(p:Summit,km=8):Sheet{
 export function exampleSheet(i:number,tw:boolean):Sheet{
   const [name,ref]=examples[i]!;
   const at=terraces.find(t=>t.name===name)!.at;
-  const spacing=[50,25,50][i]!;
-  return tw?{name:ref,km:8,center:[0,0],peaks:[],reference:i,spacing}:{name,km:8,center:at,peaks:[],spacing};
+  const [km,spacing]=([[8,50],[8,25],[8,50],[20,50]] as const)[i]!;
+  return tw?{name:ref,km,center:[0,0],peaks:[],reference:i,spacing}:{name,km,center:at,peaks:[],spacing};
 }
 export function decode(i:number){
   const bytes=atob(taiwan[i]!);
@@ -41,8 +44,8 @@ export function decode(i:number){
   let h=0,k=0;
   for(let j=0;j<values.length;j++){
     const d=bytes.charCodeAt(k++);
-    h=d===255?bytes.charCodeAt(k++)*256+bytes.charCodeAt(k++):h+d-127;
-    if(!Number.isFinite(h)||h<0||h>4000)throw Error('地形資料有誤');
+    h=d===255?((bytes.charCodeAt(k++)*256+bytes.charCodeAt(k++))<<16)>>16:h+d-127;
+    if(!Number.isFinite(h)||h< -30||h>4000)throw Error('地形資料有誤');
     values[j]=h;
   }
   if(k!==bytes.length)throw Error('地形資料長度不符');
