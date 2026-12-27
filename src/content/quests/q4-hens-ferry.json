@@ -1,0 +1,62 @@
+{
+  "questId": "q4-hens-ferry",
+  "title": "三隻雞不肯坐船過河",
+  "curriculum": ["數 R-4-4"],
+  "grade": 4,
+  "thread": "daily",
+  "status": "published",
+  "zone": "old-ferry",
+  "giver": "埃德",
+  "note": "趕車的爸爸帶著狗、雞和麥子經過渡口，只問了一句「可以過去嗎」。埃德高興極了，請他們全部上船。",
+  "needs": ["done:ch-g4-grass-boat"],
+  "cast": {"edd": "埃德", "cart-dad": "趕車的爸爸", "pasture-visitor": "趕車家的女孩"},
+  "beats": [
+    {"object": "edd", "at": "a01", "until": "b01", "objective": "埃德站在船邊用力揮手，他說今天來了好多客人。去幫他的忙"},
+    {"object": "grass-boat", "at": "b01", "until": "c01", "objective": "船一次只能載一樣東西。到船邊去，幫埃德想想先載誰"},
+    {"object": "hen-post", "at": "c01", "objective": "籠子是空的，三隻雞不見了。埃德說過，對岸在一百二十步外面。走過去找找看"}
+  ],
+  "adds": [
+    {"id": "hen-post", "kind": "clue", "sprite": "stone", "name": "對岸的木樁", "at": [25, 10], "talk": ["對岸有一根又矮又寬的舊木樁，太陽晒著，摸起來暖暖的。"]}
+  ],
+  "changes": [
+    {"object": "boat-pole", "talk": ["「雞　三隻一枚，籠子蓋緊。飛走的不賠。」下面多了一行新刻的字：「自己走的不收錢。」", "刻痕裡卡著一根白色的羽毛。"]},
+    {"object": "hen-post", "talk": ["木樁上鋪了三小把乾草，剛好坐得下三隻雞。旁邊的沙子上，每天都有新的腳印。"]},
+    {"object": "edd", "talk": ["昨天真忙，一天七趟。客人都說我划得很穩。……雞沒有說，牠們先走了。"]},
+    {"object": "pasture-visitor", "talk": ["我家的雞現在每天早上都過河去對岸睡覺，傍晚再走回來。埃德每次都站起來，跟牠們說慢走。"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "七月二十三日早上，趕車的爸爸帶著女兒，把三隻雞、一條大黃狗和一袋麥子搬下車。他們這次要住幾個星期，撿河蚌殼。他想走到對面去看看，就站在草地旁邊，很有禮貌地問了船上的人一句：「可以過去嗎？」", "en": "The girl's father has three hens, a dog and some wheat. He wants to walk across the grass. \"Can I go across?\" he asks.", "listen": "across", "next": "a02"},
+    "a02": {"type": "line", "speaker": "edd", "expr": "excited", "text": "可以！當然可以！大人一枚，雞三隻一枚。狗跟麥子沒有寫，不收錢。請上船！", "en": "Yes! Of course you can! One coin for you. One coin for the three hens. The dog and the wheat are free. Get on my boat, please!", "listen": "boat", "next": "a03"},
+    "a03": {"type": "narration", "text": "趕車的爸爸看看船。船停在草地中間，草長到船邊那麼高。他又看看你，你點點頭。女孩小聲跟他說：「爸爸，你要坐。他好久沒有這麼多客人了。」他就把帽子戴正，掏出兩枚銅幣。", "en": "The boat is in the middle of the grass. There is no water. \"Dad, you must get on,\" says the girl softly. So he takes out two coins.", "next": "a04"},
+    "a04": {"type": "narration", "text": "埃德高興得把兩支槳擦了又擦。不過他數了數客人，皺起眉頭。船小，除了他自己，一次只能再載一樣。你幫他把牆上那張載貨的規矩拿來，他要一條一條照著做，一條都不可以漏掉。", "en": "Edd is so happy. But his boat is small. He can take only one thing at a time. \"Bring me the rules, please,\" he says.", "next": "p01"},
+    "p01": {"type": "passage", "title": "渡船載貨的規矩", "text": "一、一次載一樣。不要跟船夫說「擠一下就好」。每個說擠一下的人，後來都掉下去了。\n二、一籠算一樣，一袋算一樣，一條狗算一樣。哭的孩子算在媽媽身上，牽狗的人算在狗身上，提籠子的人算在籠子上。\n三、船到了對岸，還要划回來才能載下一樣。去算一趟，回也算一趟。\n四、船夫在哪一邊，哪一邊就不會出事。船夫一划走，就要想清楚，留在岸上的是誰跟誰。\n\n【留在一起會出事的】\n狗跟雞。狗沒有要咬，狗只是要追。雞不這麼想。\n雞跟麥子。不用解釋。\n羊跟新娘的花。（這一條是我結婚那天加的。）\n\n【留在一起沒有事的】\n狗跟麥子。狗聞一聞，就去睡覺了。\n\n【最後】\n載過去的東西，也可以再載回來。很多客人不相信這一句，他們說，哪有人把東西愈載愈回來的。\n請先試試看，再來罵我。", "glossary": [{"word": "船夫", "meaning": "划船載客人過河的人"}], "questions": [{"id": "q4-hens-ferry-p01-1", "level": "infer", "prompt": "照規矩看，埃德把船划走的時候，哪兩樣可以一起留在岸上？", "choices": ["狗和雞", "雞和麥子", "狗和麥子", "三樣都可以"], "answer": 2, "explanation": "規矩上說狗跟雞、雞跟麥子「留在一起會出事」。只有「狗跟麥子」寫在沒有事的那一邊。"}, {"id": "q4-hens-ferry-p01-2", "level": "infer", "prompt": "從第四條看，雞和麥子什麼時候最安全？", "choices": ["麥子袋綁得很緊的時候", "船夫跟牠們在同一邊", "船夫剛剛划到河中間", "有一條狗在旁邊看守"], "answer": 1, "explanation": "第四條寫「船夫在哪一邊，哪一邊就不會出事」。船夫一走，雞才會去吃麥子。"}, {"id": "q4-hens-ferry-p01-3", "level": "interpret", "prompt": "最後那段話，是要提醒客人什麼？", "choices": ["往回走一步，有時候才過得去", "東西載回來，要再付一次錢", "罵船夫的人，下次不可以坐船", "東西太多，就不要坐船過河"], "answer": 0, "explanation": "「載過去的東西，也可以再載回來」，看起來像白忙，可是他說「請先試試看」，表示這樣做真的有用。"}], "next": "b01"},
+    "b01": {"type": "narration", "text": "船停在草地上，划起來一步也沒有動，真的對岸還在一百二十步外面。所以大家說好，船的左邊算這一岸，右邊算對岸。埃德划二十下，大家就把東西從右邊搬下去。狗坐在左邊，隔著一條船，伸長脖子看著右邊，那裡離牠只有三步。", "en": "The boat does not move. So the left side is \"this bank,\" and the right side is \"the other bank.\" The dog sits on the left. The other bank is three steps away.", "next": "b02"},
+    "b02": {"type": "line", "speaker": "cart-dad", "text": "牠過得去吧？繞過去就好了。", "en": "It can just walk around the boat, right?", "next": "b03"},
+    "b03": {"type": "line", "speaker": "edd", "expr": "surprised", "text": "這麼深的水，你讓牠游？", "en": "The water is so deep! You want the dog to swim?", "next": "b04"},
+    "b04": {"type": "narration", "text": "趕車的爸爸趕快把繩子抓緊，說對不起，他沒有想到。狗也沒有動。牠低頭看著草，很小心地把前腳往後收了一步。", "en": "\"I am sorry,\" says the father, and he holds the rope. The dog looks at the grass. It moves its feet back.", "next": "b05"},
+    "b05": {"type": "choice", "prompt": "埃德握好槳，問你：「第一趟，先載誰？」", "options": [{"text": "先載狗，牠一直叫", "next": "b06"}, {"text": "先載麥子，它最重", "next": "b07"}, {"text": "先載雞，牠跟誰都合不來", "next": "b08"}]},
+    "b06": {"type": "narration", "text": "船划走了，岸上只剩下雞跟麥子。女孩蹲在旁邊大聲數槳，一下，兩下。數到二十，大家回頭看，麥子袋破了一個洞，三隻雞的脖子都變粗了。規矩上說「不用解釋」，真的不用。把雞拉開，全部重來。", "en": "The hens and the wheat stay behind. After twenty strokes, you look back. There is a hole in the bag. The hens look very fat. Start again!", "next": "b05b"},
+    "b07": {"type": "narration", "text": "船划走了，岸上只剩下狗跟雞。狗站起來，雞就叫，雞一叫，狗就更想看看牠們怎麼了。雞籠繞著船跑，裡面的雞也跟著跑，趕車的爸爸拉著繩子，被拖著跑了三圈。沒有誰咬誰，可是全部要重來。", "en": "The dog and the hens stay behind. The dog jumps up. The hens run in their cage. The father holds the rope and runs, too. Start again!", "next": "b05b"},
+    "b05b": {"type": "narration", "text": "埃德說沒有關係，他等得起。大家坐在船邊，再想一次。小龍說，狗跟雞吵架，雞跟麥子也吵架，到處都有雞。那就把雞先帶走好了，剩下的兩個，一個會聞，一個不會動。", "en": "You think again. The dog and the hens fight. The hens eat the wheat. It is always the hens! \"Take the hens first,\" says the dragon.", "next": "b08"},
+    "b08": {"type": "narration", "text": "第一趟載雞，岸上的狗聞了聞麥子，躺下來睡了。埃德空著船划回來，再載第二樣過去。可是麻煩來了，不管第二樣是狗還是麥子，都不能跟雞一起留在對岸。大家想到肚子都餓了。", "en": "First, the hens go. The dog sleeps by the wheat. Good! But who goes next? No one can stay with the hens on the other side.", "next": "b09"},
+    "b09": {"type": "narration", "text": "女孩忽然站了起來，她去把那張規矩翻到最後面，用手指點著那一句。「載過去的東西，也可以再載回來。」載狗過去的時候，把雞換回來！大家一起拍手，狗嚇醒了。", "en": "Then the girl jumps up. \"We can bring something back! Take the dog there, and bring the hens back!\" Everyone claps. The dog wakes up.", "listen": "back", "next": "o01"},
+    "o01": {"type": "order", "prompt": "埃德說，狗等得最久，第二樣就先載狗。幫他把今天的船班排好", "hint": "每划走一次，就看看留在岸上的是誰跟誰", "items": ["載雞到對岸", "把船空著划回來", "載狗到對岸", "回來的時候，把雞一起載回來", "換載麥子到對岸，再把船空著划回來", "最後再載一次雞，大家都到齊了"], "explanation": "雞跟狗、雞跟麥子都不能單獨留在一起，所以雞要先走，換狗過去的時候，雞還要跟著回來一次。麥子載過去跟狗在一起，沒有事，最後才回來接雞。", "next": "b09b"},
+    "b09b": {"type": "narration", "text": "雞籠先過去了。輪到狗的時候，狗不肯上船，牠用鼻子頂著船邊，屁股往後坐。小龍跳上去示範，要坐中間，尾巴收好，不可以站起來。埃德低頭查規矩，說龍沒有寫，沒有寫就不算一樣。狗學小龍坐好，一龍一狗都看著前面，坐得直挺挺的。", "en": "The dog does not want to get on. So the dragon shows it. \"Sit in the middle. Hold your tail,\" he says. Edd looks at the rules. There is no rule about dragons. So they both sit up very straight.", "next": "b09c"},
+    "b09c": {"type": "narration", "text": "回來那一趟載雞，雞很不高興。牠們才剛過去，才剛找到一條蟲。最大的那隻對著埃德，從第一下罵到第二十下。埃德一邊划，一邊點頭，說是，是，我知道，請您再忍耐一下。", "en": "Now the hens must go back. They are angry. They just found a worm! The big one shouts at Edd all the way. \"Yes, I know,\" says Edd.", "next": "b10"},
+    "b10": {"type": "narration", "text": "埃德划一趟，你們就搬一次。他每一趟都划二十下，不多也不少，划完還說一聲「到了，小心溼」。搬最後一趟的時候，你抱起雞籠，覺得它比早上輕了好多。你想，大概是力氣變大了吧。", "en": "Edd rows twenty times on every trip. \"Here we are,\" he says. You pick up the hen cage for the last trip. It feels light. Are you strong now?", "next": "b11"},
+    "b11": {"type": "narration", "text": "女孩在手上畫了七條線。去一趟，回一趟，船又回到這一邊，所以兩趟、四趟、六趟，船都還在這裡。要停在對岸，得再多去一趟，趟數一定是單數。七是單數，沒有算錯！埃德說，他划了這麼多年，第一次有人幫他驗算。", "en": "The girl counts seven trips. After two, four or six trips, the boat is back here. One more trip, and it stays on the other bank. So the number must be odd. Seven is right!", "next": "b12"},
+    "b12": {"type": "line", "speaker": "edd", "expr": "smile", "text": "狗，到了。麥子，到了。客人，到了。……七趟，一樣也沒有少。", "en": "The dog is here. The wheat is here. You are all here. Seven trips, and nothing is missing.", "next": "b13"},
+    "b13": {"type": "narration", "text": "小龍一直趴在籠子旁邊。牠把頭伸進去，轉了一圈，又把頭伸出來，鼻子上黏著一根羽毛。", "en": "The dragon puts his head in the cage. He turns around. He comes out with a feather on his nose.", "next": "b14"},
+    "b14": {"type": "line", "speaker": "dragon", "text": "那雞呢？", "en": "Then where are the hens?", "listen": "hens", "next": "c01"},
+    "c01": {"type": "narration", "text": "你們走過乾乾的河床，數到一百二十步，爬上對面的岸。舊木樁上面，三隻雞擠成一團，眼睛閉著，睡得好香。河床的沙子上，有三排細細的腳印，從船邊直直地走過來，一步都沒有繞路。", "en": "You walk across the dry river. It is a hundred and twenty steps. There they are! Three hens sleep on an old post. They just walked here.", "next": "c02"},
+    "c02": {"type": "line", "speaker": "pasture-visitor", "text": "籠子的門沒有扣好！牠們自己過河了！", "en": "The cage door was open! They went across by themselves!", "next": "c03"},
+    "c03": {"type": "narration", "text": "趕車的爸爸想笑，又不敢笑，把整張臉埋在帽子裡。大家都轉頭看著埃德。他站在河床中間，褲管捲得高高的，看看船，看看雞，又看看沙子上的腳印。沒有人知道他會說什麼。", "en": "The father hides his face in his hat. He must not laugh! Everyone looks at Edd. Edd looks at the boat. He looks at the hens. No one says a word.", "next": "c04"},
+    "c04": {"type": "line", "speaker": "edd", "text": "……水不深的時候，牠們是會這樣。", "en": "Hens do that, when the water is not deep.", "listen": "deep", "next": "c05"},
+    "c05": {"type": "narration", "text": "他把一枚銅幣還給趕車的爸爸，說雞坐過去，又坐回來，最後是自己走的，等於沒有過河，不能收錢。趕車的爸爸說狗有坐，麥子有坐，他也有坐，坐得很舒服。說完，他真的把帽子拿下來，跟埃德鞠了一個躬。", "en": "Edd gives one coin back. \"The hens went there and came back. Then they walked,\" he says. \"So they do not pay.\" The father takes off his hat. \"Thank you for the good trip,\" he says.", "next": "c05b"},
+    "c05b": {"type": "line", "speaker": "dragon", "text": "那我呢？我沒有自己走，我一直坐著。", "en": "What about me? I did not walk. I sat in the boat.", "next": "c05c"},
+    "c05c": {"type": "narration", "text": "埃德低頭算了算，說小龍從第三趟開始就坐在船頭，一直沒有下來，一共坐了五趟。小龍馬上爬到舊木樁上，擠進三隻雞的中間，把尾巴收好，閉上眼睛，小聲地「咕」了一下。埃德說，那好吧，四隻雞。", "en": "Edd counts. \"You sat in my boat for five trips,\" he says. The dragon sits down with the hens and closes his eyes. \"All right,\" says Edd. \"Four hens.\"", "next": "c06"},
+    "c06": {"type": "narration", "text": "回去的時候，女孩一手抱一隻雞，第三隻由你抱。走到河床中間，埃德在船上喊，請你們走慢一點，今天水流有點急。大家都停下來，把褲管捲高，一步一步，走得很小心。", "en": "You carry the hens back. \"Walk slowly!\" shouts Edd. \"The river is fast today!\" So you all roll up your pants. You walk very carefully.", "next": "c07"},
+    "c07": {"type": "narration", "text": "傍晚，價錢牌前面傳來敲敲打打的聲音。埃德蹲在那裡刻字，刻好一個，就退後一步看。三隻雞站在旁邊看他刻，等他刻完，才走回籠子裡睡覺。", "en": "In the evening, Edd writes something new on his sign. The three hens stand next to him and watch.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "walkers-pay-nothing", "title": "自己走的不收錢", "entry": "狗會追雞，雞會吃麥子，船一次只能載一樣。我們想了好久，才想到雞載過去以後，還要再載回來。埃德在草地上划了七趟，狗到了，麥子到了，籠子卻是空的。三隻雞早就自己走過河床，在對岸的木樁上睡著了。埃德在價錢牌上多刻了一行字，自己走的不收錢。", "rewards": [{"kind": "coins", "amount": 15}]}
+  }
+}

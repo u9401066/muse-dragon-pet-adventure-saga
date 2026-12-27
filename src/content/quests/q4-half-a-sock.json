@@ -1,0 +1,45 @@
+{
+  "questId": "q4-half-a-sock",
+  "title": "女孩三年只織出半隻襪子",
+  "curriculum": ["綜 Cb-II-1"],
+  "grade": 4,
+  "thread": "daily",
+  "status": "published",
+  "zone": "cloud-pasture",
+  "giver": "撿羊毛的女孩",
+  "note": "女孩撿了三年的羊毛，只夠織半隻襪子。她要送給剛好需要半隻的人，可是找了一圈，沒有人真的需要。",
+  "needs": ["done:m4-dry-the-lambs"],
+  "cast": {"pasture-girl": "撿羊毛的女孩", "pasture-boy": "牧場的男孩", "barken": "巴肯"},
+  "beats": [
+    {"object": "pasture-girl", "at": "a01", "until": "b01", "objective": "撿羊毛的女孩手上拿著一個短短的東西，看起來很得意。去問她那是什麼"},
+    {"object": "pasture-boy", "at": "b01", "until": "c01", "objective": "陪女孩找一個剛好需要半隻襪子的人。先去問牧場的男孩"},
+    {"object": "one-ear-sheep", "at": "c01", "objective": "起風了，有一隻羊歪著頭站在風裡。走過去看看"}
+  ],
+  "adds": [
+    {"id": "one-ear-sheep", "kind": "clue", "sprite": "sheep", "name": "少一隻耳朵的老羊", "at": [25, 14], "talk": ["這隻老羊只有一隻耳朵。風從左邊來，牠就把頭歪到右邊，一直歪著，站了好久。"]}
+  ],
+  "changes": [
+    {"object": "one-ear-sheep", "talk": ["老羊戴著灰白色的半隻襪子，剛好套住沒有耳朵的那一邊。風吹過來，牠沒有歪頭。", "女孩縫了一條軟軟的帶子，下雨的日子，就把襪子拿下來晾。"]},
+    {"object": "pasture-girl", "talk": ["我又開始撿羊毛了。下一個先做爺爺的，他有兩隻手，要做兩個。……等我做好，我大概比阿嬤還高了。"]},
+    {"object": "pasture-boy", "talk": ["我本來要拿那半隻襪子裝石頭的。……好啦，給羊比較好。石頭又不會冷。"]},
+    {"object": "barken", "talk": ["……那隻羊，十四歲了。耳朵是小時候沒有的。……第一次有人，做東西給牠戴。"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "七月二日，女孩跑過來，兩隻手藏在背後，叫你猜。你猜了三次都沒有猜中。她把手攤開，手心裡有一個短短的、灰灰白白的東西，一頭開著，一頭也開著，套在她的手上，剛好露出五根手指頭。", "en": "The girl hides something behind her back. \"Guess!\" she says. Then she opens her hands. It is short and gray. It is open at both ends.", "next": "a02"},
+    "a02": {"type": "line", "speaker": "pasture-girl", "expr": "excited", "text": "是襪子！我撿了三年的羊毛，自己洗，自己紡，自己織！織到這裡，線就沒有了。", "en": "It is a sock! I picked up wool for three years. I washed it and made it by myself! Then I had no more wool.", "listen": "sock", "next": "a03"},
+    "a03": {"type": "line", "speaker": "dragon", "text": "腳趾頭的地方呢？", "en": "Where do the toes go?", "listen": "toes", "next": "a04"},
+    "a04": {"type": "line", "speaker": "pasture-girl", "text": "還要再撿三年。所以這是半隻。我不要把它放在抽屜裡等，我要送給一個剛好需要半隻的人。你們陪我去找！", "en": "That needs three more years. So this is half a sock. I will give it to someone who needs just half. Come and help me!", "next": "b01"},
+    "b01": {"type": "narration", "text": "男孩把半隻襪子拿過去裝石頭。上面裝一顆，底下就掉出來一顆，掉了四顆。他說沒關係，綁起來就好，他正好缺一個放寶貝的袋子。女孩問他，你沒有它的時候，石頭放哪裡？男孩說放口袋啊。女孩就把石頭一顆一顆撿起來，還給他。", "en": "The boy puts stones in it, but they fall out. \"I can tie it!\" he says. \"Where do you put your stones now?\" she asks. \"In my pocket.\" So she takes the sock back.", "listen": "stones", "next": "b02"},
+    "b02": {"type": "narration", "text": "小龍也想試試看。牠把尾巴尖伸進去，大小剛剛好，牠高興得轉了一圈。可是要拿下來的時候，卡住了。女孩拉襪子，你抱著小龍的肚子，三個人一起往後倒，坐在草地上。牠說，牠想起來了，尾巴不會冷。", "en": "The dragon puts his tail in it. It will not come off! You all pull and fall on the grass. \"I do not need it,\" he says.", "next": "b03"},
+    "b03": {"type": "narration", "text": "你們一家一家去問，問了一個下午。每問完一家，女孩就蹲下來，在一塊木板上寫幾個字。她寫的跟人家說的不太一樣。有的人說「好漂亮，我收下好了」，她反而把襪子抱得更緊，說謝謝，再走去下一家。", "en": "You ask every home. The girl writes on her board. Some people say, \"How pretty! I will take it.\" But she says no, thank you.", "next": "p01"},
+    "p01": {"type": "passage", "title": "誰需要半隻襪子", "text": "【男孩】他說要裝石頭。他有口袋，兩個。\n\n【小龍】尾巴剛好。可是牠說尾巴不會冷，只是想要。\n\n【大嬸】她說可以當杯子的外套，奶才不會涼。可是她的奶端出來就喝光了，從來沒有涼過。\n\n【做起司的家】三個人一起說要，又一起說給你給你。吵完了，沒有人記得要做什麼用。\n\n【劈柴的叔叔】他的腳太大，只套得進大腳趾。他沒有說不要。他把襪子拿起來，翻到裡面，看我收線的地方，看了很久，說：「有收好。」\n（這一句我要記著。）\n\n【第四戶的爺爺】他摸了摸，說很暖，叫我自己留著冬天戴手上。他的手比我的還冰。我問他要不要，他說，他要的話，我就沒有了。\n（他不算不需要。可是他有兩隻手，半隻不夠。下一個先做他的。）\n\n【阿嬤】她說好看，每一邊都說好看。她是我阿嬤，她說的不準。\n\n【一共】\n想要的，四個。\n剛好需要的，還沒有。", "glossary": [{"word": "收線", "meaning": "織到最後，把線頭藏好、綁好，才不會鬆開"}], "questions": [{"id": "q4-half-a-sock-p01-1", "level": "infer", "prompt": "女孩為什麼沒有把襪子送給大嬸？", "choices": ["大嬸嫌它太小，不好看", "大嬸拿去裝過石頭了", "大嬸沒有說過她想要", "大嬸的奶不會放到變涼"], "answer": 3, "explanation": "大嬸說可以套在杯子上，「奶才不會涼」，可是女孩寫，她的奶「端出來就喝光了，從來沒有涼過」，所以其實用不到。"}, {"id": "q4-half-a-sock-p01-2", "level": "interpret", "prompt": "爺爺說「他要的話，我就沒有了」。女孩後來寫「下一個先做他的」。她看出了什麼？", "choices": ["爺爺嫌半隻太小，想要兩隻", "爺爺會冷，只是不好意思拿", "爺爺不喜歡灰白色的羊毛", "爺爺的手比別人大，戴不下"], "answer": 1, "explanation": "女孩記下「他的手比我的還冰」，又寫「他不算不需要」。爺爺其實會冷，他沒有拿，是怕女孩自己沒有。"}], "next": "c01"},
+    "c01": {"type": "narration", "text": "你們走到坡上，風大了起來。女孩把木板夾在手臂底下，有一點洩氣。羊圈外面，那隻少了一隻耳朵的老羊站在風裡。風從左邊吹過來，牠把頭歪到右邊，用另外那隻耳朵擋在前面，歪得脖子都斜了，一直沒有放下來。", "en": "The wind is strong on the hill. The old sheep has only one ear. It turns its head away from the wind. It stands like that for a long time.", "listen": "ear", "next": "c02"},
+    "c02": {"type": "narration", "text": "女孩停下來看牠，頭髮被風吹到嘴巴裡，她也沒有發現。你也看出來了。沒有耳朵的那一邊，只剩短短的一小截，毛又剛剪掉，風就直接吹進耳朵洞裡。你們都把領子拉起來，牠沒有領子可以拉。", "en": "The girl looks and looks at the old sheep. You see it, too. There is a small hole with no ear. The wind goes right in.", "next": "c03"},
+    "c03": {"type": "narration", "text": "她先跑去找巴肯。巴肯用手指量了量，說可以，但是要鬆一點，要放得下兩根手指頭，也不可以蓋住眼睛，下雨要拿下來。女孩把自己綁頭髮的帶子拆下來，穿過襪口。她蹲在老羊前面，先給牠聞一聞，等牠聞夠了，才慢慢套上去，帶子從另外那隻耳朵後面繞過來，鬆鬆地打一個結。", "en": "She asks Barken first. \"It must not be tight,\" he says. \"Take it off in the rain.\" She lets the sheep smell the sock. Then she puts it on.", "next": "c04"},
+    "c04": {"type": "narration", "text": "老羊甩了兩下頭，沒有甩掉。風又來了，把草吹得全部倒向一邊。牠等著，等了一下，好像覺得有哪裡不一樣。牠的頭慢慢轉回來，一點一點，轉到正中間，然後低下去，開始吃草。", "en": "The wind comes again. The old sheep waits. Then slowly it turns its head back. It looks down and eats the grass.", "next": "c05"},
+    "c05": {"type": "line", "speaker": "dragon", "text": "牠不用歪頭了！三年剛好做完一個耳朵！", "en": "Its head is not down now! You made an ear in three years!", "next": "c06"},
+    "c06": {"type": "narration", "text": "女孩沒有說話，她拿出木板，把最後一行擦掉，重新寫。寫完，她站起來拍拍裙子，低頭在草裡找，走了幾步，撿起一撮白白的羊毛，放進口袋。", "en": "The girl changes the last line on her board. Then she looks down. She finds a little white wool and puts it in her pocket.", "next": "c07"},
+    "c07": {"type": "narration", "text": "木板上寫著：「剛好需要的，一個。」", "en": "The board says, \"Someone who needs it: one.\"", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "one-ear-warm", "title": "老羊戴上半隻襪子", "entry": "撿羊毛的女孩撿了三年，織出半隻襪子，要送給剛好需要半隻的人。我們問了一個下午，很多人都說想要，她都沒有送。風大的時候，少一隻耳朵的老羊歪著頭站在坡上，她把襪子套在沒有耳朵的那一邊，大小剛好，老羊就不用歪頭了。", "rewards": [{"kind": "coins", "amount": 10}]}
+  }
+}

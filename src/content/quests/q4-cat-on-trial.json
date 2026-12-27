@@ -1,0 +1,400 @@
+{
+  "questId": "q4-cat-on-trial",
+  "title": "貓三年沒抓到老鼠",
+  "grade": 4,
+  "curriculum": [
+    "數 D-4-1",
+    "數 N-4-2",
+    "國 Ab-II-2"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "大學徒",
+  "note": "倉庫的貓領了三年小魚乾，一隻老鼠也沒有抓到。大學徒要開會，請貓自己說明。",
+  "needs": [
+    "done:ch-g4-clean-paper"
+  ],
+  "cast": {
+    "girl": "大學徒",
+    "paper-boy": "小學徒",
+    "mill-master": "紙坊師傅"
+  },
+  "beats": [
+    {
+      "object": "store-cat",
+      "at": "a01",
+      "until": "b01",
+      "objective": "大學徒抱著帳本，在倉庫裡對著一堆稻草大聲念。進去看看"
+    },
+    {
+      "object": "new-copy-desk",
+      "at": "b01",
+      "until": "c01",
+      "objective": "中午開會。到紙坊裡面的長桌，幫貓說話"
+    },
+    {
+      "object": "dorm",
+      "at": "c01",
+      "until": "d01",
+      "objective": "貓冬天到底睡在哪裡？到紙坊旁邊的學徒宿舍找一找"
+    },
+    {
+      "object": "new-copy-desk",
+      "at": "d01",
+      "objective": "找到了！回長桌，把那兩個月的事說給大家聽"
+    }
+  ],
+  "changes": [
+    {
+      "object": "store-cat",
+      "talk": [
+        "稻草上睡著一隻貓。旁邊釘著一塊小木牌：「正在上班，請小聲。」"
+      ]
+    },
+    {
+      "object": "new-copy-desk",
+      "talk": [
+        "帳本攤開在桌上，貓那一欄寫著：「睡覺的。每個月小魚乾兩條。」旁邊有一個灰灰的腳印，算是牠簽過名了。"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "我跟師傅說，我也很會睡覺，我也可以去倉庫上班。師傅說，那我先去抓老鼠。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "三月中的一個早上，大學徒把倉庫的門打開，抱著一本厚厚的帳本，對著角落的稻草大聲念。稻草裡有一團毛毛的東西動了一下，換另外一邊睡。",
+      "en": "The big girl read a book to the cat. The cat slept.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "determined",
+      "text": "「倉庫的貓，每個月領小魚乾兩條。」領了三年！你知道牠抓了幾隻老鼠嗎？",
+      "en": "The cat gets two fish every month. Do you know how many mice it caught?",
+      "listen": "month",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你說不知道。她把帳本轉過來給你看，最後一格寫著一個圓圓的零。大學徒什麼都要比，刮紙比多，喝湯比快。現在輪到貓了。",
+      "en": "The number was zero.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "三年有三十六個月，一共七十二條小魚乾！我三年才領到一雙新鞋子。",
+      "en": "Seventy-two fish! I only got one pair of shoes.",
+      "listen": "shoes",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "她說中午要開會，請貓坐到長桌上，自己把話說清楚。你說貓不會說話呀。她想了一下，用帳本指著你。",
+      "en": "She wanted a meeting. But cats do not talk.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那你幫牠說。你不是很會看以前的字嗎？去找一個理由給我看。",
+      "en": "Then you speak for the cat. Find me a reason.",
+      "listen": "reason",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你還沒有答應，貓就走過來，在你的腳上靠了一下，又走回去躺好。小龍說，這就是請你幫忙的意思。你覺得牠比較像是腳癢。",
+      "en": "The cat touched your leg. Then it went back to sleep.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "中午喝完湯，六個學徒都坐好了，師傅也搬了椅子來聽。貓自己跳上長桌，走到最中間，一屁股坐在打開的帳本上，開始洗臉。大學徒要念的那一行，剛好在牠的屁股底下。",
+      "en": "The cat jumped on the table. It sat on the book.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "請你往旁邊坐一點。",
+      "en": "Please move a little.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "貓換了一隻腳洗。大學徒伸手去抽帳本，貓抬頭看她一眼，她就把手收回來，說沒關係，她會背。三年，七十二條小魚乾，零隻老鼠。",
+      "en": "The cat did not move. So she said it from memory.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "小學徒舉手，說他看過貓追一隻蝴蝶，追了一個下午。大學徒問，那追到了沒有？小學徒就把手放下來了。大家一起轉過來看你。",
+      "en": "The boy saw the cat chase a butterfly. It did not catch it.",
+      "listen": "butterfly",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "prompt": "你要幫貓說話。先去查什麼？",
+      "options": [
+        {
+          "text": "「這三年，倉庫的紙被咬破了多少？」",
+          "next": "b06"
+        },
+        {
+          "text": "「貓都在哪裡睡覺？」",
+          "next": "b07"
+        }
+      ]
+    },
+    "b06": {
+      "type": "narration",
+      "text": "管墨的學徒說，這個有記。每到月底，他都會去數一次，被老鼠咬破的紙有幾張。他抱來一本小簿子，上面都是數字，念到一半，已經有人在打瞌睡了。",
+      "en": "A boy counted the broken paper every month.",
+      "next": "b08"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "沒有人知道。大家都說，倉庫的貓，當然睡在倉庫裡。管墨的學徒說，他只知道哪個月的紙被老鼠咬破得最多，因為他每個月底都會去數。",
+      "en": "Nobody knew. But one boy counted the broken paper.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "小龍去廚房借了一碗黑豆子。破一張紙，就在桌上放一顆，一個月排成一條。排到冬天，豆子從大學徒的手邊，一直排到小學徒的手邊。這樣一看，誰都不用算了。",
+      "en": "You used black beans. One bean was one piece of paper.",
+      "listen": "beans",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "倉庫破紙紀錄",
+      "text": "（一顆豆子是一張破掉的紙）\n\n九月　　●\n十月　　\n十一月　●●\n十二月　●●●●●●●●●●●●●●\n一月　　●●●●●●●●●●●●●●●●●\n二月　　●\n\n十二月十四張，一月十七張。六個月合計三十五張。\n\n【簿子旁邊的小字】\n九月：破在門口那一捆。\n十月：一張也沒有，難得。\n十一月底：大風把倉庫的窗戶吹破了，夜裡冷得要命。木匠說，過完年才有空來修。\n十二月：破了好多，連裝紙的麻袋都咬穿了。老鼠的腳印從東邊的牆走到西邊的牆。\n一月：更多。奇怪，老鼠怎麼變得這麼大膽？\n二月初三：窗戶修好了。\n二月底：只破了一張。老鼠的腳印走到門口就轉彎，回去了。",
+      "questions": [
+        {
+          "id": "q4-cat-on-trial-p01-1",
+          "level": "infer",
+          "prompt": "十二月和一月加起來，比其他四個月加起來多破了幾張？",
+          "choices": [
+            "四張",
+            "二十七張",
+            "三十一張",
+            "三十五張"
+          ],
+          "answer": 1,
+          "explanation": "十二月和一月是十四加十七，三十一張。其他四個月是一、零、二、一，合起來四張。三十一減四，是二十七張。"
+        },
+        {
+          "id": "q4-cat-on-trial-p01-2",
+          "level": "infer",
+          "prompt": "二月底，老鼠「走到門口就轉彎，回去了」。最可能是為什麼？",
+          "choices": [
+            "老鼠找不到倉庫的門在哪裡",
+            "老鼠把紙都咬完了，沒有東西吃",
+            "門口破的那一捆紙擋住了路",
+            "裡面有牠們害怕的東西"
+          ],
+          "answer": 3,
+          "explanation": "腳印已經走到門口，表示牠們想進來。十二月和一月還從東牆走到西牆，二月卻不敢進門，裡面一定有什麼不同了。"
+        },
+        {
+          "id": "q4-cat-on-trial-p01-3",
+          "level": "interpret",
+          "prompt": "只看這本簿子，還有哪一件事不知道？",
+          "choices": [
+            "窗戶是什麼時候修好的",
+            "哪一個月破的紙最多",
+            "貓十二月的時候在哪裡",
+            "老鼠咬了紙，還咬了什麼"
+          ],
+          "answer": 2,
+          "explanation": "窗戶是「二月初三」修好，一月破最多，麻袋也被咬穿，這些都寫了。整本簿子，一次也沒有提到貓。"
+        }
+      ],
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "大家看著那兩條長長的豆子。窗戶是十一月底破的，豆子是十二月開始變多的。「窗戶破了，風會進來，」希爾薇說，「可是簿子上的老鼠腳印，沒有一個是走窗戶的。」",
+      "en": "The window broke. Then the mice came. But why?",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "倉庫好冷，我就不要睡在那裡。我會去找一個有棉被的地方。",
+      "en": "It was so cold there! I would find a warm bed.",
+      "listen": "cold",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "宿舍的窗戶底下，六雙拖鞋排成一排。你們找了床底，找了櫃子上面，都沒有貓來過的樣子。小龍把鼻子伸進第三雙拖鞋，打了一個好大的噴嚏。",
+      "en": "Six pairs of slippers stood in a row. The dragon sneezed.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "拖鞋裡面全部是毛，灰的，白的，壓得扁扁的，都快要變成一雙毛拖鞋了。小學徒說，他知道這是誰的。大家看著大學徒的腳。",
+      "en": "One pair was full of cat hair.",
+      "listen": "hair",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "surprised",
+      "text": "整個冬天，我早上起來一穿，裡面都是暖的。我還以為……這次發的拖鞋特別好。",
+      "en": "All winter, my slippers were warm. I thought they were good slippers.",
+      "listen": "warm",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "管墨的學徒想起來了，他半夜起來喝水，看過一團黑黑的東西從門縫走進來，他以為是自己沒有睡醒。凱雅也想起來，一月的時候，有人踩過她的臉。",
+      "en": "Other people remembered, too. The cat slept here in winter.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "大家扳著手指頭算，貓睡在宿舍裡，剛好是十二月和一月。大學徒說，倉庫的窗戶修好以後，她的拖鞋就不暖了。小龍問：「那牠去哪裡了？」",
+      "en": "After the window was fixed, her slippers were cold. Where did the cat go?",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "回到長桌，貓還坐在帳本上，好像從剛才就沒有動過。大學徒清清喉嚨，她說她還是要問完，因為開會就要開到最後。",
+      "en": "The cat was still on the book. The meeting went on.",
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "girl",
+      "prompt": "大學徒的話，有一句跟簿子上寫的不一樣。拿出那一條給她看。",
+      "claims": [
+        {
+          "text": "貓領了三年小魚乾，一隻老鼠也沒有抓到。"
+        },
+        {
+          "text": "貓在不在倉庫都一樣。二月牠搬回去，老鼠還是想進來就進來。",
+          "evidence": "feb",
+          "reply": "……走到門口就轉彎？那是因為，牠們看到貓睡在裡面？"
+        },
+        {
+          "text": "十二月和一月，倉庫的窗戶是破的。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "sep",
+          "title": "九月的小字",
+          "quote": "破在門口那一捆。"
+        },
+        {
+          "id": "nov",
+          "title": "十一月底的小字",
+          "quote": "大風把倉庫的窗戶吹破了，夜裡冷得要命。"
+        },
+        {
+          "id": "feb",
+          "title": "二月底的小字",
+          "quote": "老鼠的腳印走到門口就轉彎，回去了。"
+        }
+      ],
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "所以牠一隻都抓不到，是因為牠一睡在那裡，老鼠就不敢進來？那牠上班都很認真嘛！",
+      "en": "The mice were afraid. So the cat works when it sleeps!",
+      "listen": "works",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "貓打了一個呵欠。師傅點點頭，說小魚乾照發。不過帳本上寫牠是「抓老鼠的」，抓了三年都是零，看起來很丟臉，應該改一改。",
+      "en": "The master said, \"The cat can keep its fish.\"",
+      "listen": "keep",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "choice",
+      "prompt": "帳本上，貓的工作要改成什麼？",
+      "options": [
+        {
+          "text": "「睡覺的」",
+          "next": "d05"
+        },
+        {
+          "text": "「看門的」",
+          "next": "d06"
+        }
+      ]
+    },
+    "d05": {
+      "type": "narration",
+      "text": "大學徒寫上「睡覺的」。小學徒馬上問，紙坊還缺不缺睡覺的。沒有人回答他。",
+      "en": "She wrote, \"The cat's job is to sleep.\"",
+      "next": "d07"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "你說「看門的」。大家轉頭看貓，牠已經在帳本上睡著了，嘴巴還開開的。舉手的結果是六比一，大學徒寫上了「睡覺的」。",
+      "en": "The cat was asleep again. So she wrote, \"Its job is to sleep.\"",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "她又往前翻，想看看貓是哪一天來的。三年前的三月，那一行是她自己寫的，字還很醜，那時候她十一歲：「今天倉庫門口有一隻貓。不知道是誰留的。」",
+      "en": "Three years ago, somebody left a cat at the door.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "她拿著帳本跑去倉庫，看著門上那張舊字條：「有老鼠，請留貓。」看了一遍，又看一遍，把帳本舉起來遮住臉。",
+      "en": "She looked at the old sign on the door.",
+      "listen": "sign",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "師傅叫我寫的，是「請留心」。那天剛好有一隻貓從牆上走過去，我一直在看牠……",
+      "en": "The master told me to write, \"Please be careful.\"",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "她寫成了「請留貓」。第二天早上，就真的有好心的人留了一隻。師傅說他三年前就看到了，本來要叫她重寫，可是貓已經來了。",
+      "en": "But she wrote, \"Please leave a cat.\" And someone did!",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "那張字條沒有改。下午，大學徒自己拿小魚乾去倉庫，多放了一條，說這一條不用記。第二天早上，她把腳伸進拖鞋，又馬上抽出來，因為裡面躺著半條小魚乾。",
+      "en": "Next morning, she found half a fish in her slipper.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "sleeping-is-its-job",
+      "title": "貓的工作改成睡覺的",
+      "entry": "大學徒說倉庫的貓領了三年小魚乾，一隻老鼠也沒有抓到。我們用豆子排出破掉的紙，貓搬去宿舍的那兩個月破得最多。牠睡在倉庫，老鼠就不敢進門。牠會來紙坊，是因為大學徒把「請留心」寫成「請留貓」。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,349 @@
+{
+  "questId": "q4-letter-on-canvas",
+  "title": "爸爸寫在帆布背面的信",
+  "grade": 4,
+  "curriculum": [
+    "國 Bb-II-6",
+    "英 Ac-II-1"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "evening-bell",
+  "giver": "小水手",
+  "note": "小水手收到爸爸的信，卻只看到第三段就不敢看了，把信藏在枕頭底下。",
+  "needs": [
+    "done:m4-white-line"
+  ],
+  "cast": {
+    "las": "拉斯",
+    "old-sailor": "老水手",
+    "cabin-boy": "小水手"
+  },
+  "beats": [
+    {
+      "object": "cabin-boy",
+      "at": "a01",
+      "until": "b01",
+      "objective": "小水手今天沒有大叫「吃飯了」。去看看他怎麼了"
+    },
+    {
+      "object": "galley-bunk",
+      "at": "b01",
+      "objective": "信藏在船艙的床上。陪小水手把第四段看完"
+    }
+  ],
+  "adds": [
+    {
+      "id": "lc-height",
+      "kind": "clue",
+      "sprite": "detail-charcoal-marks",
+      "name": "量身高的線",
+      "at": [
+        10,
+        7
+      ],
+      "room": "galley",
+      "when": "after",
+      "talk": [
+        "柱子上畫了一條炭筆線，旁邊綁著一段打了結的繩子。線比繩結高，高了四根手指。",
+        "小水手每天早上都來量一次。他說今天沒有長高，可是頭髮有長。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "cabin-boy",
+      "ending": "wrote-scared",
+      "talk": [
+        "我寫了 “I was scared.” 我好怕。寫完以後，反而就不怕了，好奇怪喔。",
+        "你知道嗎？春天只剩下……我不要數了，一數就變得好慢。"
+      ]
+    },
+    {
+      "object": "cabin-boy",
+      "ending": "at-the-door",
+      "talk": [
+        "我現在每天練習開門。門一打開，我要說：“I am fine. How are you?” 練習的時候，都是船長站在外面。",
+        "你知道嗎？春天只剩下……我不要數了，一數就變得好慢。"
+      ]
+    },
+    {
+      "object": "las",
+      "talk": [
+        "那孩子今天喊「吃飯了」，喊得我的鍋子都在跳！好，很好，就是要這樣。"
+      ]
+    },
+    {
+      "object": "old-sailor",
+      "talk": [
+        "在海上寫信，手都是冰的，每一個字都要寫好久。所以沒有一個字是隨便寫的。"
+      ]
+    },
+    {
+      "object": "galley-bunk",
+      "talk": [
+        "床邊掛著一塊舊帆布，當作簾子。有字的那一面朝著裡面，只有躺在床上的人才看得到。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "船上每天的「吃飯了」，都是小水手喊的。他說自己這一項做得最好。可是今天中午，湯都盛好了，甲板上還是安安靜靜。你去找他，他坐在一圈繩子上，貓坐在他的腳上。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "expr": "sad",
+      "text": "我不餓。……你有沒有收過信？信會不會寫到一半，那個人就生氣了？",
+      "en": "I am not hungry. Can a person get angry in the middle of a letter?",
+      "listen": "angry",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "他的爸爸在很遠的船上抓魚，春天才會回來。那邊的船遇到這邊的船，就會把信交給對方，一條船傳過一條船，傳到這裡，要走好久。昨天，大漁船替他帶來了一封。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "他把信分成四段。前面三段，第一句都一樣，都是 “How are you?” 你好嗎？可是第四段沒有。",
+      "en": "There are four parts. Three parts start with \"How are you?\" But part four does not.",
+      "listen": "part",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "他用鞋尖在甲板上畫來畫去。他說，爸爸以前寄來的每一封信，每一段都會先問他好不好，從來沒有漏過。這一次第四段沒有問。他一看到，就把信摺起來，再也沒有打開過。",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "小水手的眼睛紅紅的。你想先跟他說什麼？",
+      "options": [
+        {
+          "text": "「第四段後面，寫了什麼？」",
+          "next": "a06a"
+        },
+        {
+          "text": "「你以為他生你的氣了？」",
+          "next": "a06b"
+        }
+      ]
+    },
+    "a06a": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "我沒有看。我怕看到不好的事。說不定他要說，春天不回來了。",
+      "en": "I did not read it. I was afraid. Maybe he is not coming back in spring.",
+      "next": "a07"
+    },
+    "a06b": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "上次我寫信跟他說，我把他的舊刀子弄丟了。第四段一開始，就是「刀子」兩個字。他一定是生氣了，才不想問我好不好。",
+      "en": "I lost his old knife. I told him in my last letter. Part four starts with \"the knife.\" Maybe he is angry now.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你在他旁邊坐下來。你想起自己有時候也這樣，愈害怕的東西，愈要藏起來，藏好了，還是一直想。你跟他說，你陪他看，你念一句，他念一句。他想看的時候再翻開。老水手提著水桶走過，在你們旁邊停了下來。",
+      "next": "a07a"
+    },
+    "a07a": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "我不看你的信。我只跟你說，在那邊的海上，手拿出來一下就凍僵了。寫一個字，要放回懷裡暖一次。",
+      "en": "I will not read your letter. But it is very cold on that sea. Your father wrote one word, and then he warmed his hands. Every word took a long time.",
+      "next": "a07b"
+    },
+    "a07b": {
+      "type": "narration",
+      "text": "老水手說完就走開了，走到船的另一邊，假裝在找刷子。小水手低下頭，數了數自己的手指。他沒有想過，寫一封信要暖那麼多次手。生氣的人，會不會願意這樣寫四段？",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我坐中間。這樣你們兩個都可以抱我。",
+      "en": "I will sit in the middle. Then you can both hug me.",
+      "listen": "middle",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "信藏在枕頭底下，是一塊帆布，跟你的書包一樣大。遠船上沒有紙，爸爸就把破掉的船帆剪下來，寫在背面，再用針線縫好邊邊。拿在手上硬硬的，還有鹽的味道。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "爸爸的信",
+      "text": "“How are you?”（你好嗎？）\n這裡下了三天雪。網子拉上來，全部都是冰，掉在甲板上，跟你說的拉斯的鍋子一樣吵。\n我一個人笑了出來。我想把這個聲音帶回去給你聽。\n\n“How are you?”（你好嗎？）\n前天抓到一條好大的魚。我口袋裡有一條繩子，上面打了一個結，是你去年的身高。我拿出來一比，魚比你高。\n後來我想，已經過了一年，你一定贏了。\n我很想看看你現在長多高。\n\n“How are you?”（你好嗎？）\n有一天晚上，大家輪流唱歌，輪到我，我唱你小時候愛聽的那一首，才唱到一半就唱不下去了。我跟他們說，風太大。\n其實那天沒有風。\n大家都說我變安靜了。沒有，我是在存話，存了一整個冬天。\n\n刀子不見了沒有關係。它本來就很鈍，我會再磨一把。\n船長說，冰一化，我們就往南邊開。\n“I will not write it here. I will ask you at the door.”（那一句話，我這次不寫在這裡。我要站在門口，親口問你。）\n替我留一盞燈。\n\n爸爸",
+      "glossary": [
+        {
+          "word": "鈍",
+          "meaning": "不夠利，切不動東西"
+        },
+        {
+          "word": "親口",
+          "meaning": "自己當面說"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q4-letter-on-canvas-p01-1",
+          "level": "retrieve",
+          "prompt": "爸爸口袋裡那條打了結的繩子，是做什麼用的？",
+          "choices": [
+            "用來把破掉的漁網補好",
+            "記下小水手去年的身高",
+            "用來量甲板上下了多少雪",
+            "記下一共抓到了幾條魚"
+          ],
+          "answer": 1,
+          "explanation": "信上說：「上面打了一個結，是你去年的身高。」"
+        },
+        {
+          "id": "q4-letter-on-canvas-p01-2",
+          "level": "infer",
+          "prompt": "爸爸說「風太大」，後來又寫「其實那天沒有風」。他為什麼唱不下去？",
+          "choices": [
+            "別的人都笑他唱得很難聽",
+            "他忘了把帽子帶在身上",
+            "他太想念小水手，快要哭了",
+            "他在雪地裡站太久，感冒了"
+          ],
+          "answer": 2,
+          "explanation": "那首歌是小水手小時候愛聽的。他唱不下去，說是風太大，可是那天沒有風。他說不出口的，是心裡的難過。"
+        },
+        {
+          "id": "q4-letter-on-canvas-p01-3",
+          "level": "infer",
+          "prompt": "前面三段，每一段都是照什麼樣子寫的？",
+          "choices": [
+            "說一件生氣的事，再說對不起",
+            "說天氣很冷，再說吃了什麼東西",
+            "說一個人的名字，再說他做什麼",
+            "問你好不好，說一件事，再說心情"
+          ],
+          "answer": 3,
+          "explanation": "三段都從 “How are you?” 開始，接著說網子、大魚、唱歌的事，最後是想帶回去給你聽、很想看看你、把話存了一整個冬天。"
+        },
+        {
+          "id": "q4-letter-on-canvas-p01-4",
+          "level": "infer",
+          "prompt": "第四段為什麼沒有 “How are you?”？",
+          "choices": [
+            "爸爸快回來了，要當面問他",
+            "爸爸寫到那裡，已經沒有帆布了",
+            "爸爸知道刀子不見了，還在生氣",
+            "爸爸每一次寫到第四段都會忘記"
+          ],
+          "answer": 0,
+          "explanation": "第四段寫著：“I will not write it here. I will ask you at the door.” 他要站在門口，親口問。刀子的事，他一開始就說了沒有關係。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "小水手把第四段念了一遍，又念了一遍。念到 “at the door” 的時候，聲音變得很奇怪，像鍋蓋蓋不住湯。他把帆布蓋在自己的頭上，蓋了好一會兒，只看得見兩隻腳在晃。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "……他沒有生氣。他是要回來了，要回來了！我居然把這一段藏了一個晚上！",
+      "en": "He is not angry. He is coming home! And I hid this part all night!",
+      "listen": "home",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "比繩結高四根手指",
+      "text": "小水手把一條繩子從信的邊邊拆下來。那條繩子縫在帆布上，你們剛才都以為是用來綁信的，原來上面打著一個結。\n\n「他把這個寄給我了。」他說，「他本來每天放在口袋裡的。……我去年這麼矮喔？」\n\n他跑到柱子前面站好，背貼著柱子，兩隻腳併攏。小龍飛不高，就站在凳子上，讓希爾薇扶著，把一塊木板平平地放在他的頭上。你拿炭筆畫了一條線。\n\n「腳跟。」希爾薇說。\n\n小水手把偷偷踮起來的腳跟放下去。你重新畫了一條。\n\n拉斯端著冷掉的湯走過來，看見你們在做什麼，沒有說湯會冷。他等了一下，才蹲下去，拉住繩子的下面，壓在地板上。老水手拉住上面，把繩子拉直。\n\n繩結停在炭筆線的下面。中間的地方，剛好放得下小水手的四根手指頭。\n\n「四根。」他說。他把手指放在那裡，換了左手，又換了右手，不管用哪一隻手量，都是四根。\n\n「那條大魚呢？」小龍問，「比結高多少？」\n\n大家都看著小水手。他把信拿起來找，信上沒有寫。\n\n「反正我贏了。」他說，「爸爸說的。」\n\n他回過頭，對著整個船艙，用他最大的聲音喊：\n\n「吃飯了！」\n\n拉斯低頭看看那碗冷湯，走回去，把它倒進鍋子裡，重新熱了一次。",
+      "next": "b03a"
+    },
+    "b03a": {
+      "type": "line",
+      "speaker": "las",
+      "text": "聽好！門要開大一點，湯要熱的，椅子要多一張。春天嘛，很快，我先去看看有沒有豆子！",
+      "en": "Listen! Open the door wide! Hot soup! One more chair! Spring will come soon. I will check the beans!",
+      "listen": "chair",
+      "next": "b03b"
+    },
+    "b03b": {
+      "type": "narration",
+      "text": "拉斯說完就去數豆子，數了兩次。離春天還有兩個月，他已經在牆上寫好那一天要煮什麼。小水手站在旁邊看，用手指偷偷在「湯」的前面加了三個字：不燙的。他說爸爸的舌頭怕燙。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "吃完飯，小水手要寫回信。他也想照爸爸的樣子寫，可是他一次想講太多事，寫得東一句，西一句，自己都看不懂了。他把寫好的四句話剪下來，放在桌上，請你幫忙。",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "照爸爸寫信的樣子，幫小水手把這四句話排好。",
+      "items": [
+        "“How are you?” 你好嗎？",
+        "我搬了六袋馬鈴薯，只掉了一顆，被人坐在屁股下面。",
+        "搬完的時候，我一直往後面看，好希望你有看到。",
+        "“I will open the door.” 我會幫你開門。"
+      ],
+      "hint": "爸爸的每一段，第一句寫什麼？接下來呢？最後再回答他的第四段。",
+      "explanation": "先問好，接著說搬馬鈴薯的事，再說「好希望你有看到」這個心情。爸爸說要站在門口問，所以最後回答：我會幫你開門。",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "小水手問你，他把信藏起來、害怕了一個晚上的事，要不要也寫進去？",
+      "options": [
+        {
+          "text": "寫啊。爸爸也有告訴你，他唱不下去",
+          "next": "c01a"
+        },
+        {
+          "text": "留著，等他站在門口的時候再說",
+          "next": "c01b"
+        }
+      ]
+    },
+    "c01a": {
+      "type": "narration",
+      "text": "他咬著筆想了一下，在最下面加了一行：“I was scared. Then I read it again.” 我好怕，後來我又讀了一次。寫完，他把信交給老水手。大漁船明天會經過，信又要一條船一條船傳回去了。",
+      "next": "z01"
+    },
+    "c01b": {
+      "type": "narration",
+      "text": "他點點頭，把筆放下來。他說，信要在海上走好久，說不定爸爸比信還要早到。這件事他要放在口袋裡，等門一打開，他就拿出來說。他把帆布掛在床邊，有字的那一面朝著自己。",
+      "next": "z02"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "wrote-scared",
+      "title": "小水手在回信裡寫了「我好怕」",
+      "entry": "爸爸的信有四段，前三段都先問「你好嗎」，第四段沒有。小水手以為爸爸生氣了，把信藏了一個晚上。原來爸爸春天就要回來，要站在門口親口問他。他量了身高，比繩結高四根手指，回信也寄出去了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "at-the-door",
+      "title": "小水手把話留到門口再說",
+      "entry": "爸爸在帆布背面寫了四段話，最後一段沒有問好，因為他要回來當面問。小水手量了身高，比去年高四根手指。他說有一件事不寫在信裡，要等爸爸站在門口的時候，再親口告訴他。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    }
+  }
+}

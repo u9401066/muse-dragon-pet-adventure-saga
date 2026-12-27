@@ -1,0 +1,378 @@
+{
+  "questId": "q4-wet-paint",
+  "title": "三個漁夫坐到白漆",
+  "grade": 4,
+  "curriculum": [
+    "英 Ab-II-3",
+    "英 Ac-II-1"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "evening-bell",
+  "giver": "老水手",
+  "note": "老水手明明喊了不要坐，三個漁夫還是坐到剛漆好的箱子上，坐得又直又整齊。",
+  "needs": [
+    "done:m4-white-line"
+  ],
+  "cast": {
+    "old-sailor": "老水手",
+    "cabin-boy": "小水手",
+    "prow-siren": "船首像",
+    "tall-fisher": "高個子漁夫"
+  },
+  "beats": [
+    {
+      "object": "old-sailor",
+      "at": "a01",
+      "until": "b01",
+      "objective": "老水手對著三個漁夫的背後嘆氣。去問他發生了什麼事"
+    },
+    {
+      "object": "figurehead",
+      "at": "b01",
+      "until": "c01",
+      "objective": "風很大，聲音會少掉一半。站到船頭去，聽聽看剩下哪幾個字"
+    },
+    {
+      "object": "wp-crates",
+      "at": "c01",
+      "objective": "第四個漁夫要上船了。去剛漆好的箱子旁邊，幫老水手把話喊清楚"
+    }
+  ],
+  "adds": [
+    {
+      "id": "wp-crates",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "剛漆好的箱子",
+      "at": [
+        13,
+        13
+      ],
+      "talk": [
+        "箱子的每一條邊都漆了白線，亮亮的。有三個地方的線被坐掉了，一個挨著一個，坐得很整齊。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "old-sailor",
+      "talk": [
+        "“Do NOT sit!” 我現在都這樣喊，NOT 喊得最大聲。昨天喊得太好，連貓都站起來了。",
+        "三條褲子都有兩道白線。他們說不洗，說這樣就知道自己可以載多少。"
+      ]
+    },
+    {
+      "object": "cabin-boy",
+      "talk": [
+        "我叫拉斯「不要放蔥」，不要兩個字都喊得很重。結果湯裡真的沒有蔥，連湯都沒有，他以為我不要喝。"
+      ]
+    },
+    {
+      "object": "figurehead",
+      "talk": [
+        "“WAIT for the NEXT BOAT!” 聽見了沒有？我把重的字唱得最響，風就搶不走了。"
+      ]
+    },
+    {
+      "object": "wp-crates",
+      "ending": "big-not",
+      "talk": [
+        "箱子上立著一塊牌子：“WET PAINT. Do NOT sit.” 油漆未乾，不要坐。NOT 寫得比別的字都大。牌子也是剛漆的，上面有一個手印。"
+      ]
+    },
+    {
+      "object": "wp-crates",
+      "ending": "striped-pants",
+      "talk": [
+        "箱子上立著一塊牌子：“WET PAINT.” 油漆未乾。底下畫著一條褲子，褲子上有兩道白線。角落多了一個爪印，小龍說那是牠簽的名。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "老水手替甲板上的木箱漆白線，每一條邊都漆，免得晚上有人踢到。你走過來的時候，他手上還拿著刷子，看著前面三個漁夫的背後。他們每一個人的褲子上，都有兩道白白的線，跟箱子邊邊一樣直。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "我有喊！我站在這裡喊，喊得喉嚨都痛了。他們聽完還跟我說謝謝，然後三個人一起坐下去！",
+      "en": "I shouted! I shouted from here! They heard me. They said, \"Thank you.\" Then they all sat down!",
+      "listen": "shouted",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "三個漁夫是從大漁船過來修網子的，只會說海語。他們一點也不生氣，還站成一排，讓大家看自己的背後。最高的那一個把帽子重新戴正，走過來，很客氣地問了一句話。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "tall-fisher",
+      "expr": "smile",
+      "text": "“Is my picture ready?” 我的畫，畫好了嗎？",
+      "en": "We sat very still. Is my picture ready? Can I see it?",
+      "listen": "picture",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "什麼畫？……老水手，你還會畫畫喔？你畫我好不好？我可以坐很久不動！",
+      "en": "What picture? Old sailor, can you draw? Draw me, please! I can sit still, too!",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "老水手看看自己的刷子，又看看漁夫的帽子。他們三個剛才不只坐得很直，還把鬍子梳過了。最矮的那一個，把手上的魚抱在胸前，露出最漂亮的那一面。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "我喊的是：不要坐在箱子上，油漆還沒有乾！我什麼時候說要幫他們畫畫了？",
+      "en": "I said, \"Do not sit on the box. The paint is wet.\" I did not say anything about a picture!",
+      "listen": "wet",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你請老水手把海語寫下來：“Do not sit on the box. The paint is wet.” 每一個字都對，只有 s 看起來怪怪的。高個子漁夫湊過來一看，嘴巴慢慢張成一個圓圈。他說，他們站在船頭那邊，聽見的可不是這樣。",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "要怎麼知道漁夫聽見了什麼？",
+      "options": [
+        {
+          "text": "請漁夫把聽到的字說一遍",
+          "next": "a09a"
+        },
+        {
+          "text": "站到漁夫剛才站的地方，請老水手再喊一次",
+          "next": "a09b"
+        }
+      ]
+    },
+    "a09a": {
+      "type": "narration",
+      "text": "高個子漁夫伸出三根手指，一個字一個字地說：“Sit. Box. Paint.” 坐，箱子，畫。你在手札上寫好，還是想親耳聽一次。你跑到船頭，請老水手站在原來的地方再喊。",
+      "next": "b01"
+    },
+    "a09b": {
+      "type": "narration",
+      "text": "這個辦法最準。漁夫剛才站在船頭，你也去船頭；老水手剛才站在箱子旁邊，他就回去箱子旁邊。中間隔著整片甲板，風從旁邊吹過來。你揮揮手，請他喊跟剛才一模一樣的話。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "船頭的風好大，吹得你眼睛都瞇起來。你看得見老水手的嘴巴在動，動了好多下，可是傳到耳朵裡的，只剩幾個字：“...SIT... BOX... PAINT...” 後面還有一個，被風整個吹走了。前面應該還有幾個小小的字，一個也沒有傳過來。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "坐……箱子……paint。paint 是油漆，也是畫畫！他們以為老水手要畫他們！",
+      "en": "Sit... box... paint. \"Paint\" can also mean \"make a picture\"! They thought he wanted to paint them!",
+      "listen": "paint",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "高個子漁夫用力點頭。他說，他活到四十歲，第一次有人要替他畫畫，他太高興了，坐下去以前，還把襯衫拉得平平的，釦子全部扣好。那件襯衫現在也有一道白線。老水手把刷子藏到背後，直說對不起。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "prow-siren",
+      "text": "哎呀，風最喜歡吃小聲的字了。我從前也不懂，後來才改過來。你們去看看排船木板的背面。",
+      "en": "The wind eats all the small words. I did not know that, either. Look behind the weigh board.",
+      "listen": "small",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "排船的木板就在箱子旁邊，背面貼著一張舊紙，邊邊都捲起來了。老水手說那是從前一個喊船的人寫的，她的聲音很小，可是在大風裡，每條船都聽得懂她。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "大風天，要怎麼喊話",
+      "text": "【寫給在甲板上喊話的人】\n\n風大的時候，沒有人聽得見整句話。聽得見的，只有你喊得又重又長的那幾個字。所以在開口以前，先想好：這一句話裡，哪幾個字最要緊？\n\n請人來喝湯，我喊：\n“Come and EAT! The SOUP is HOT!”\n對面只聽見 EAT、SOUP、HOT。吃，湯，熱。夠了，他們會跑過來。\n\n船要開了，我喊：\n“The BOAT is LEAVING!”\n對面只聽見 BOAT、LEAVING。船，要走。他們會跑得更快。\n\nthe、is、and 這些小小的字，輕輕帶過去就好，風要吃就給它吃。\n\n只有一個小小的字，千萬不可以給風吃掉，就是 not。少了它，意思就跟我要說的完全相反。\n\n有一次，有人想從船上直接跳到岸上，我喊：“Do not JUMP!” 我把 not 說得又快又小聲。船上的十個人聽見 JUMP，就一起跳了起來，跳了三次，還問我夠不夠高。\n\n後來我都這樣喊：\n“Do NOT jump!”\nNOT 喊得最重。喊完，一個人也沒有跳。",
+      "glossary": [
+        {
+          "word": "最要緊",
+          "meaning": "最重要"
+        },
+        {
+          "word": "帶過去",
+          "meaning": "很快、很輕地說完"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q4-wet-paint-p01-1",
+          "level": "retrieve",
+          "prompt": "照紙上寫的，喊話以前要先想好什麼？",
+          "choices": [
+            "站在哪裡，風才吹不到自己",
+            "哪幾個字最要緊，要喊得重",
+            "對面一共有多少人在聽",
+            "整句話要怎麼喊得更快"
+          ],
+          "answer": 1,
+          "explanation": "紙上寫著：「在開口以前，先想好：這一句話裡，哪幾個字最要緊？」"
+        },
+        {
+          "id": "q4-wet-paint-p01-2",
+          "level": "infer",
+          "prompt": "十個人為什麼一起跳了三次？",
+          "choices": [
+            "他們聽到湯已經煮好了，太高興",
+            "他們想跟喊話的人開玩笑",
+            "他們不喜歡聽別人的話",
+            "他們只聽見 JUMP，以為要跳"
+          ],
+          "answer": 3,
+          "explanation": "not 說得又快又小聲，被風吹走了。對面只聽見 JUMP，就跳了起來，還問夠不夠高。"
+        },
+        {
+          "id": "q4-wet-paint-p01-3",
+          "level": "infer",
+          "prompt": "老水手喊 “Do not SIT on the BOX.”，問題出在哪一個字？",
+          "choices": [
+            "box 喊得太重，聽起來很兇",
+            "the 說得太輕，沒有人聽見",
+            "not 沒有喊重，被風吃掉了",
+            "sit 說得太快，大家聽不懂"
+          ],
+          "answer": 2,
+          "explanation": "紙上說 not 「千萬不可以給風吃掉」。漁夫聽見 SIT 和 BOX，就是沒有聽見 not，意思剛好相反。"
+        },
+        {
+          "id": "q4-wet-paint-p01-4",
+          "level": "interpret",
+          "prompt": "「風要吃就給它吃。」這句話是什麼意思？",
+          "choices": [
+            "小小的字聽不見也沒關係，意思還在",
+            "喊話的時候，嘴巴要張得很大很大",
+            "風大的時候，就不要在甲板上吃東西",
+            "要把小小的字留到風停了才說"
+          ],
+          "answer": 0,
+          "explanation": "前面說 the、is、and 輕輕帶過去就好。對面聽見 SOUP、HOT，還是知道要來喝湯。"
+        }
+      ],
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你們剛把紙貼好，又有一條小船靠過來了。第四個漁夫爬上甲板，手上抱著一捆網子。他走了好遠的路，正在找一個可以坐的地方。他看見一個平平的箱子，高度剛剛好，眼睛都亮了。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "expr": "surprised",
+      "text": "快！你的聲音比我亮。要怎麼喊，你決定！",
+      "en": "Quick! Your voice is better than mine. How do we say it?",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "你和老水手一起喊。哪一個字要喊得最重？",
+      "options": [
+        {
+          "text": "“Do not SIT!” 把 SIT 喊重",
+          "next": "c03a"
+        },
+        {
+          "text": "“Do NOT sit!” 把 NOT 喊重",
+          "next": "c03b"
+        },
+        {
+          "text": "“DO not sit!” 把 DO 喊重",
+          "next": "c03c"
+        }
+      ]
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "漁夫聽見一個 SIT，高興地對你們揮揮手，膝蓋彎下去了。高個子漁夫從後面衝過來，兩隻手比了一個大叉叉。你馬上再喊一次：“Do NOT sit!” 這一次，那個膝蓋停住了。",
+      "next": "c04"
+    },
+    "c03b": {
+      "type": "narration",
+      "text": "“Do NOT sit!” NOT 喊得又重又長，從甲板這一頭傳到那一頭。漁夫的膝蓋才彎到一半，就停住了。他保持那個樣子，轉過頭來看你們，等你們告訴他為什麼。",
+      "next": "c04"
+    },
+    "c03c": {
+      "type": "narration",
+      "text": "漁夫聽見一個 DO，做。做什麼？他把網子放下，捲起袖子，準備來幫忙。這樣也不錯，至少他沒有坐下去。你再喊一次：“Do NOT sit!” 他看看箱子，往後退了一大步。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "老水手接著喊：“The paint is WET!” 他把最後那個字喊得又重又長，風想吃也吃不完。第四個漁夫伸出一根手指，在白線上點了一下，看看白白的指頭，對你們豎起大拇指。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "tall-fisher",
+      "text": "那麼，沒有人要畫我們了？……沒關係，我的背後已經有兩道了。",
+      "en": "So nobody will paint us? That is OK. I already have two lines on my back.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "老水手摸著鬍子，看了那兩道白線很久。他說，船邊也有一道白線，畫了那道線，大家就平安。他請三個漁夫重新坐好，這一次，是坐在乾的長凳上，把帽子戴正，不要動。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "老水手畫的一張圖",
+      "text": "老水手從來沒有畫過人。他畫過船，畫過線，畫過很多很多的線。\n\n三個漁夫坐在長凳上，最高的坐中間。他把下巴抬起來，抬了一會兒，脖子就痠了，可是他沒有動。左邊那一個把鬍子梳成兩邊。右邊那一個抱著他的魚。魚已經放了一個早上，小龍坐得有一點遠。\n\n「可以眨眼睛嗎？」左邊的用海語問。\n\n「可以。」小水手搶著回答，「輪流眨。」\n\n老水手用最小的那枝刷子，在一塊木板上慢慢畫。他先畫一道直直的線，說那是長凳。再畫三個圓圈，說那是頭。畫到帽子的時候，他的舌頭從少掉門牙的地方跑出來一點點，自己也不知道。\n\n畫好了。三個圓圈，三頂帽子，一條魚。每一個人的褲子上，都有兩道很直的白線。\n\n高個子漁夫看了好久，看得老水手一直在擦手。\n\n「我媽媽一定認得出來。」他終於說，「“This is me.” 這是我。」\n\n那條魚也畫得很好，比三個人都像。抱魚的漁夫把木板拿給魚看，然後才想起來，牠看不到了。\n\n「哪一個是你？」小龍問高個子漁夫。三個圓圈看起來一模一樣。\n\n「中間那一個啊。」漁夫說，「你看，他坐得最直。」",
+      "next": "ch3"
+    },
+    "ch3": {
+      "type": "choice",
+      "prompt": "甲板上要立一塊牌子，免得還有人坐下去。牌子上除了 “WET PAINT”，還要寫什麼？",
+      "options": [
+        {
+          "text": "把 NOT 寫得最大",
+          "next": "z01"
+        },
+        {
+          "text": "畫一條有兩道白線的褲子",
+          "next": "z02"
+        }
+      ]
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "big-not",
+      "title": "牌子上的 NOT 寫得最大",
+      "entry": "老水手喊「不要坐」，風把 not 吹走了，三個漁夫只聽見坐、箱子和 paint，以為他要替他們畫畫。後來我們學會把 not 喊得最重。牌子也是剛漆的，小水手去扶了一下，上面就多了一個手印。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "striped-pants",
+      "title": "牌子上畫了一條褲子",
+      "entry": "三個漁夫坐到剛漆好的箱子，因為大風裡只聽得見喊得重的字。老水手替他們畫了一張圖，褲子上都有兩道白線。我們在牌子上也畫了一條褲子，看不懂字的人也知道，坐下去會變成這樣。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    }
+  }
+}

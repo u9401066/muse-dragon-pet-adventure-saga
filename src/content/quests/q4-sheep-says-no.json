@@ -1,0 +1,449 @@
+{
+  "questId": "q4-sheep-says-no",
+  "title": "羊說什麼都是「不」",
+  "grade": 4,
+  "curriculum": [
+    "國 Ac-II-3",
+    "國 Ab-II-6"
+  ],
+  "thread": "companion",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "小學徒",
+  "note": "羊現在問什麼都說「不」。小學徒發現，只要換一個問法，羊什麼都會答應他。",
+  "needs": [
+    "done:m4-scraped-sheep"
+  ],
+  "cast": {
+    "paper-boy": "小學徒",
+    "sheep": "碎皮縫的羊",
+    "girl": "大學徒",
+    "mill-master": "紙坊師傅"
+  },
+  "beats": [
+    {
+      "object": "paper-boy",
+      "at": "a01",
+      "until": "b01",
+      "objective": "小學徒端著空碗跟你招手，他說他發現了一個祕密"
+    },
+    {
+      "object": "scraped-sheep-stay",
+      "at": "b01",
+      "until": "c01",
+      "objective": "好多人都想請羊評理。去晾皮棚南邊的草地，看看隊伍排得多長"
+    },
+    {
+      "object": "donkey-cart",
+      "at": "c01",
+      "until": "d01",
+      "objective": "小龍難過得跑掉了。往南邊找有爪痕的腳印，跟著走，把牠找回來",
+      "trail": {
+        "mark": "paw",
+        "way": [
+          [
+            18,
+            21
+          ],
+          [
+            18,
+            22
+          ],
+          [
+            21,
+            22
+          ],
+          [
+            21,
+            24
+          ],
+          [
+            19,
+            24
+          ]
+        ],
+        "others": [
+          {
+            "mark": "boot",
+            "way": [
+              [
+                18,
+                20
+              ],
+              [
+                17,
+                20
+              ],
+              [
+                17,
+                17
+              ]
+            ],
+            "note": "鞋印旁邊掉了好多餅屑。是小學徒，他想回去看看還有沒有煎餅。"
+          },
+          {
+            "mark": "hoof",
+            "way": [
+              [
+                17,
+                22
+              ],
+              [
+                12,
+                22
+              ]
+            ],
+            "note": "是驢子的蹄印。牠哪裡草多就往哪裡走，沒有看到小龍。"
+          }
+        ]
+      }
+    },
+    {
+      "object": "mill-master",
+      "at": "d01",
+      "objective": "羊的意思，有兩個人弄錯了。拿著紀錄進紙坊，先去告訴師傅"
+    }
+  ],
+  "changes": [
+    {
+      "object": "paper-boy",
+      "talk": [
+        "問羊問題要看耳朵。往前是喜歡，往後是不喜歡，歪一邊就是牠在想吃的。",
+        "我問羊，我會不會長高。牠說「不」，可是耳朵往前！所以我會！"
+      ]
+    },
+    {
+      "object": "scraped-sheep-stay",
+      "talk": [
+        "「不！」羊說。耳朵往前，還用頭頂了你一下。牠想叫你念牠肩膀上的那張藥單。"
+      ]
+    },
+    {
+      "object": "hather",
+      "talk": [
+        "靴子我刷了三次，羊的耳朵還是往後。……好啦，石灰水的味道，我自己是聞不到了。"
+      ]
+    },
+    {
+      "object": "mill-master",
+      "talk": [
+        "那張藥單，我現在會背了。蜂蜜兩匙，薑三片，熱水一碗。念到「熱水」，牠的耳朵就會動一下。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "那是四月中，碎皮縫的羊學會說「不」的第二天。牠覺得這個字最好用，把別的話全部收起來，從早到晚只說這一個。中午喝完湯，小學徒端著空碗，把你拉到牆邊。",
+      "en": "It was April. The sheep had a new word. It was \"No!\"",
+      "listen": "word",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "excited",
+      "text": "我發現一個祕密！羊現在不管聽到什麼，都說「不」。那只要我會問，牠什麼都會答應我！",
+      "en": "The sheep always says no. That can help me!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "他說，他昨天問羊：「我可以再喝一碗湯嗎？」羊說：「不！」他躺在床上想了一個晚上，今天換了一個問法：「你反對我再喝一碗湯嗎？」羊還是說：「不！」不反對，就是可以！他就去盛了第二碗。",
+      "en": "Yesterday he asked for more soup. The sheep said no. Today he asked in a new way.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "海瑟問我是誰答應的，我說是羊。等一下還有煎餅，只剩一塊了。你幫我想，要怎麼問？",
+      "en": "There is one pancake left. What should I ask?",
+      "listen": "pancake",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "choice",
+      "prompt": "小學徒很想吃那一塊煎餅。你教他怎麼問羊？",
+      "options": [
+        {
+          "text": "「我可以多吃一塊煎餅嗎？」",
+          "next": "a06"
+        },
+        {
+          "text": "「我多吃一塊，你會生氣嗎？」",
+          "next": "a07"
+        },
+        {
+          "text": "「這一塊是不是應該給我？」",
+          "next": "a06"
+        }
+      ]
+    },
+    "a06": {
+      "type": "narration",
+      "text": "小學徒跑去問，回來的時候嘴巴扁扁的，因為羊說：「不！」你們蹲在牆邊重新想，改成：「我多吃一塊，你會生氣嗎？」他念了三遍，才又跑出去。",
+      "en": "The sheep said no. You both thought of a new question.",
+      "next": "a08"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "小學徒把這句話念了三遍，怕念錯一個字，羊的意思就會變成相反的。他一面跑，嘴巴還一面動。",
+      "en": "He said it three times. Then he ran to the sheep.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "他回來的時候，嘴邊都是餅屑。「羊說『不』！牠不會生氣！」他太高興了，喊得整個院子都聽得見。晾架後面有六個人轉過頭來。每個人都有一件事，想請羊評理。",
+      "en": "He came back with a happy face. Six people heard him.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "沒有多久，羊的前面就排了一條隊伍。羊躺在草地上晒太陽，一題一題回答，每一題都是「不！」有的人聽完很高興，有的人走到旁邊，說要再想一個問法。",
+      "en": "People stood in a line. The sheep said no to everyone.",
+      "listen": "line",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "最後一個是大學徒。她把辮子盤好，站得直直的，先看了小學徒一眼。小學徒還在舔手指頭，不知道她要問什麼。",
+      "en": "The big girl was the last one. She looked at the boy.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "羊，我問你。小學徒今天可以不掃地嗎？",
+      "en": "Sheep, can he skip the sweeping today?",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sheep",
+      "text": "不！",
+      "en": "No!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "「不算！」小學徒喊，「妳問得不對！」大學徒把掃把塞到他手上，說羊評過理了，羊最公平。掃把一揮，灰塵飛到羊的臉上。羊又喊了一聲「不！」，往後退，兩隻耳朵貼得平平的。",
+      "en": "She gave him the broom. Dust flew in the sheep's face.",
+      "listen": "broom",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你笑得靠在柱子上。小龍沒有笑。牠從頭排到尾，等大家都問完了，才走過去坐在羊的前面。牠問的話很簡單，沒有藏別的意思。",
+      "en": "The dragon had a simple question. It sat down.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你要不要跟我玩？",
+      "en": "Do you want to play with me?",
+      "listen": "play",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "sheep",
+      "text": "不！",
+      "en": "No!",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "小龍「喔」了一聲，尾巴垂到地上。牠轉身走開，走了幾步，變成用跑的，一下子就不見了。羊愣在那裡，站起來，對著牠跑掉的方向又喊了一次：「不！」",
+      "en": "The dragon ran away. The sheep called after it.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "小龍躲在載紙的車底下，鼻子埋在尾巴裡。羊比你還早找到牠，正在車子旁邊繞圈圈，一面繞一面喊：「不！不！不！」牠喊一次，小龍就往裡面縮一點。",
+      "en": "The dragon was under the cart. The sheep ran around it.",
+      "listen": "under",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "我知道了啦。你已經說了十一次了。",
+      "en": "I know. You said it eleven times.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "choice",
+      "prompt": "羊到底要不要跟小龍玩？要看哪裡，才知道牠真正的意思？",
+      "options": [
+        {
+          "text": "看牠的嘴巴",
+          "next": "c04"
+        },
+        {
+          "text": "看牠的耳朵和腳",
+          "next": "c05"
+        }
+      ]
+    },
+    "c04": {
+      "type": "narration",
+      "text": "牠的嘴巴每次都說「不」，看了也沒有用。你往上看，發現兩隻耳朵豎得直直的，全部朝著小龍。四隻腳也一直想往車子底下擠。",
+      "en": "The sheep's ears pointed at the dragon.",
+      "next": "c06"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "牠的兩隻耳朵豎得直直的，全部朝著小龍。四隻腳也一直想往車子底下擠。要是不想玩，牠早就走開了。",
+      "en": "The sheep's ears pointed at the dragon.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你想起剛才的掃把。灰塵飛過來的時候，羊說的也是「不」，那一次耳朵是往後貼的。「小龍，你出來！」你說，「不要聽牠說什麼，看牠的耳朵！」",
+      "en": "\"Do not listen,\" you said. \"Look at its ears!\"",
+      "listen": "ears",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "小龍把頭伸出來，看了一下。羊高興得往前一衝，兩個撞在一起，滾到草堆裡，滾出來的時候，羊的頭上戴著一頂草帽子，耳朵還是朝著前面。",
+      "en": "They rolled in the grass. The sheep's ears were up.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "原來這是想玩的「不」！你早說嘛！",
+      "en": "That was a happy \"No\"! Now I see!",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "sheep",
+      "text": "不！",
+      "en": "No!",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "牠們繞著車子跑了三圈。小學徒拖著掃把走過來看，看著看著，他皺起眉頭：「耳朵往前是喜歡，往後是不喜歡。那今天大家問的那些，會不會有人弄錯了？」",
+      "en": "The boy thought about the other questions.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "大學徒從口袋拿出一張紙。來排隊的人問了什麼，她都記下來了，連羊那時候的樣子都寫在旁邊。她說這樣以後吵架，才有證據。",
+      "en": "The big girl had written the questions down.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "請羊評理的紀錄",
+      "text": "（大學徒記。羊每一題都說「不」，所以只寫問題。）\n\n一、（中午的，後來補記。）小學徒問：「你反對我再喝一碗湯嗎？」他喝了。羊的耳朵往前，他有把碗端過去給牠聞。\n\n二、海瑟問：「我的靴子臭不臭？」她聽了很高興，在羊旁邊坐了很久。耳朵往後，鼻子皺起來。\n\n三、趕驢的人問：「驢子吃了你的草，你還在生牠的氣嗎？」他鬆了一口氣。耳朵往前，那時候驢子正在幫羊趕蒼蠅。\n\n四、師傅問：「你肩膀上那張藥單，要不要我再念一遍？」師傅就站起來走了。耳朵往前，一直朝著師傅。\n\n五、凱雅問：「我可以坐在你背上嗎？」她沒有坐。耳朵往後。\n\n六、諾拉問：「線頭要不要剪掉？……要不要剪掉？」她沒有剪。耳朵往後，兩次都往後。\n\n七、我問：「小學徒今天可以不掃地嗎？」他去掃地了。耳朵沒有看到，因為我在看小學徒的臉。\n\n（班森想問第八題，羊睡著了。）\n\n（小學徒補寫：耳朵往前是喜歡，往後是不喜歡。）",
+      "questions": [
+        {
+          "id": "q4-sheep-says-no-p01-1",
+          "level": "infer",
+          "prompt": "照耳朵來看，哪兩個人弄錯了羊的意思？",
+          "choices": [
+            "小學徒和趕驢的人",
+            "凱雅和諾拉",
+            "師傅和小學徒",
+            "海瑟和師傅"
+          ],
+          "answer": 3,
+          "explanation": "海瑟以為羊說靴子不臭，羊的耳朵卻「往後，鼻子皺起來」。師傅以為羊不想聽，耳朵卻「往前，一直朝著師傅」。"
+        },
+        {
+          "id": "q4-sheep-says-no-p01-2",
+          "level": "infer",
+          "prompt": "第一題，羊說「不」，是什麼意思？",
+          "choices": [
+            "牠不反對小學徒喝湯",
+            "牠不准小學徒喝湯",
+            "牠自己不想喝那碗湯",
+            "牠不喜歡湯的味道"
+          ],
+          "answer": 0,
+          "explanation": "小學徒問的是「你反對我再喝一碗湯嗎」。回答「不」，就是「我不反對」，耳朵也是往前的。"
+        },
+        {
+          "id": "q4-sheep-says-no-p01-3",
+          "level": "retrieve",
+          "prompt": "第七題少記了羊的耳朵，原因是什麼？",
+          "choices": [
+            "羊那時候睡著了",
+            "小學徒擋在前面",
+            "大學徒在看別的地方",
+            "掃地的灰塵太多了"
+          ],
+          "answer": 2,
+          "explanation": "大學徒自己寫了：「耳朵沒有看到，因為我在看小學徒的臉。」睡著是第八題的事。"
+        }
+      ],
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "師傅在紙坊裡擦刮刀。你把紀錄拿給他看，指著第四題。他看到「耳朵往前，一直朝著師傅」，把布放下來，往窗外看了一眼。",
+      "en": "You showed the paper to the master. He read it.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "mill-master",
+      "expr": "surprised",
+      "text": "牠是想聽的啊？我還以為牠聽膩了，不好意思再吵牠。",
+      "en": "It wanted to listen? I thought it was tired of me.",
+      "listen": "tired",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "他脫下圍裙就往外走。太陽已經斜了，羊身上的筆痕看得很清楚。師傅在草地上坐下來，找到肩膀那一塊，念給牠聽：「咳嗽。蜂蜜兩匙，薑三片，熱水一碗。」",
+      "en": "He sat on the grass and read to the sheep.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "sheep",
+      "text": "不！",
+      "en": "No!",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "師傅先看牠的耳朵。往前。他就從頭再念一遍。他一共念了四遍，念到第四遍，羊的耳朵才軟軟地垂下來，睡著了。",
+      "en": "Its ears were up, so he read it four times.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "海瑟請你念第二題給她聽，聽完就把靴子脫下來，提到溪邊去刷。刷完拿去問羊，羊說「不！」，往後退了一步。她又提回去刷。那天傍晚，大家看見她光著腳走了三趟。",
+      "en": "Hather washed her boots. She washed them three times.",
+      "listen": "washed",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "小學徒還有地要掃。他拿著掃把問羊：「你要不要幫我？」羊說：「不！」耳朵往前。牠咬住掃把就跑，灰塵從晾架一路飛到宿舍門口。小學徒掃到天黑，才把牠幫的忙掃完。",
+      "en": "The sheep took the broom and ran. What a mess!",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "watch-the-ears",
+      "title": "問羊問題要看耳朵",
+      "entry": "羊學會說「不」以後，問什麼都說「不」。小學徒靠這個多喝了一碗湯，也多掃了好多地。羊說不跟小龍玩，又一直繞著牠跑，我們才發現要看耳朵。師傅把藥單念了四遍，海瑟的靴子刷了三次，羊還是往後退。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 16
+        }
+      ]
+    }
+  }
+}

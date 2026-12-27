@@ -244,8 +244,8 @@
     "b04a": {
       "type": "line",
       "speaker": "cabin-boy",
-      "text": "第三條是真的！去年有個船主叫我多載六箱魚，我說不要，他就扣我兩個月的工錢。我不敢跟別人說。",
-      "en": "Rule three is true! Last year a man said, \"Take six more boxes.\" I said no. So he did not pay me for two months.",
+      "text": "第三條是真的！去年我去別的船幫忙，船主叫我多載六箱魚，我說不要，他就扣我兩個月的工錢。我不敢跟別人說。",
+      "en": "Rule three is true! Last year I worked on another boat. The man said, \"Take six more boxes.\" I said no. So he did not pay me for two months.",
       "next": "b04b"
     },
     "b04b": {

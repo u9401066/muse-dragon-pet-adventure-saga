@@ -1,0 +1,376 @@
+{
+  "questId": "q4-counting-bowls",
+  "title": "小學徒接著數碗",
+  "grade": 4,
+  "curriculum": [
+    "綜 Bb-II-2",
+    "國 Bb-II-4"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "海瑟",
+  "note": "諾拉走了七天，早餐桌上還是十個碗。小學徒擺的，他數到九，就不肯往下數。",
+  "needs": [
+    "done:m4-empty-racks"
+  ],
+  "cast": {
+    "hather": "海瑟",
+    "paper-boy": "小學徒",
+    "girl": "大學徒",
+    "mill-master": "紙坊師傅"
+  },
+  "beats": [
+    {
+      "object": "hather",
+      "at": "a01",
+      "until": "b01",
+      "objective": "海瑟在溪邊洗一個碗，洗了又洗。過去看看"
+    },
+    {
+      "object": "bowls-shelf",
+      "at": "b01",
+      "until": "c01",
+      "objective": "小學徒在紙坊裡面擺早餐。去碗櫃那裡找他"
+    },
+    {
+      "object": "bowls-table",
+      "at": "c01",
+      "objective": "粥煮好了。到飯桌旁邊，幫小學徒把碗擺好"
+    }
+  ],
+  "adds": [
+    {
+      "id": "bowls-shelf",
+      "kind": "clue",
+      "sprite": "shelf",
+      "name": "碗櫃",
+      "at": [
+        13,
+        5
+      ],
+      "room": "mill-hall",
+      "talk": [
+        "碗一個一個疊好，紅邊的在最上面。門的裡面夾著一張紙條，邊邊對得很齊。"
+      ]
+    },
+    {
+      "id": "bowls-table",
+      "kind": "clue",
+      "sprite": "table",
+      "name": "飯桌",
+      "at": [
+        10,
+        8
+      ],
+      "room": "mill-hall",
+      "talk": [
+        "長長的飯桌，擦得很乾淨。大學徒和小學徒的椅子中間，隔了兩個人。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "bowls-shelf",
+      "ending": "bowl-on-shelf",
+      "talk": [
+        "最右邊倒扣著一個碗，底下墊了一塊乾淨的布。碗邊的缺口磨得圓圓的，摸起來不刮手。",
+        "紙條還夾在門上。下面多了兩個歪歪的字：「我會。」"
+      ]
+    },
+    {
+      "object": "bowls-table",
+      "ending": "bowl-on-shelf",
+      "talk": [
+        "桌上擺了九個碗。小學徒數一遍，大學徒在旁邊幫他數第二遍。"
+      ]
+    },
+    {
+      "object": "bowls-table",
+      "ending": "bowl-on-table",
+      "talk": [
+        "桌上擺了十個碗。最右邊那一個裡面放著一枝筆，旁邊的湯匙每天都有人擦。"
+      ]
+    },
+    {
+      "object": "bowls-shelf",
+      "ending": "bowl-on-table",
+      "talk": [
+        "櫃子最右邊空著一格，沒有人放東西進去。紙條還夾在門上，下面多了兩個歪歪的字：「我會。」"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "我現在擺碗不用看紙條了。……我還是會看一下。",
+        "今天的醬瓜不是我拿的。真的。你聞我的手。"
+      ]
+    },
+    {
+      "object": "hather",
+      "talk": [
+        "這陣子沒有皮可以洗，我就去撿柴。粥要煮熱一點，大家才吃得下。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "五月十六日的早上，諾拉離開紙坊七天了。你去溪邊洗臉，看見海瑟站在那裡，手上沒有皮可以洗，只拿著一個飯碗。她把碗裡裡外外洗了一遍，看見你，才把水倒掉。",
+      "en": "Nora had been gone for seven days. Hather washed a bowl.",
+      "listen": "bowl",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "這個碗沒有人用過，我還是每天洗。桌上擺了十個，吃飯的只有九個人。",
+      "en": "Nobody used this bowl. But I wash it every day.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "她說，擺碗本來是她的工作，這幾天小學徒起得比她早，搶著擺。擺好以後，他學諾拉站在桌子旁邊數，數到九就停了，不肯往下數，也不准別人碰第十個。",
+      "en": "The boy counts to nine. Then he stops.",
+      "listen": "nine",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "hather",
+      "expr": "sad",
+      "text": "多一個碗，大家吃飯都低著頭。我想收起來，又怕他難過。你跟他年紀差不多，去陪陪他好不好？",
+      "en": "I do not want to hurt him. Can you help?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你說好，說完又後悔了。諾拉為什麼會坐上運紙的車，你比誰都清楚。你還是往紙坊走，只是每一步都走得很慢。",
+      "en": "You said yes. But you walked very slowly.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "小學徒踩在木箱上，碗櫃的門開得大大的。他把碗一個一個抱下來，抱到第九個，回頭看見你，馬上用身體擋住櫃子。",
+      "en": "The boy stood on a box in front of the bowls.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "我沒有要搶海瑟的工作。我是怕她把那一個收走。",
+      "en": "I am afraid. She will take that bowl away.",
+      "listen": "afraid",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "櫃子門的裡面夾著一張紙條。你一看就認得那個字，每一筆都站得好好的。小學徒說，這是諾拉寫給他的。三月的時候，他幫海瑟擺過幾天碗，每天都放錯。",
+      "en": "There was a note inside the door. Nora wrote it.",
+      "listen": "note",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "碗要怎麼放",
+      "text": "給擺碗的人：\n\n一、碗有十個。拿下來以前數一遍，放好以後再數一遍。少一個的話，去看爐子旁邊，常常有一個在那裡烤乾。\n\n二、紅邊的是師傅的。拿錯了他不會說，可是他會把碗一直轉，找紅邊。\n\n三、有一個碗，邊邊缺了一小塊。那個給我，我知道缺口在哪裡，不會割到嘴巴。不可以給小學徒，他喝湯太快。\n\n四、大學徒和小學徒的碗要分開，中間隔兩個人。不然醬瓜會不見。\n\n五、湯匙放在碗的右邊。有人還沒有來，也要先幫他放好，他可能只是晚一點。\n\n我怕寫錯，所以寫了兩遍。第二遍在背面，兩遍應該一樣。\n\n（背面的字也一樣，只有最下面多了一行。）\n\n小學徒，你已經放對三天了。不看紙條也可以。……不看也可以。",
+      "questions": [
+        {
+          "id": "q4-counting-bowls-p01-1",
+          "level": "retrieve",
+          "prompt": "缺了一小塊的碗，諾拉為什麼說「給我」？",
+          "choices": [
+            "她最喜歡那個碗的顏色",
+            "她怕別人用了會割到嘴巴",
+            "那個碗比較大，裝得比較多",
+            "師傅規定那個碗要給她用"
+          ],
+          "answer": 1,
+          "explanation": "紙條寫：「我知道缺口在哪裡，不會割到嘴巴。」又說不可以給小學徒，因為「他喝湯太快」。"
+        },
+        {
+          "id": "q4-counting-bowls-p01-2",
+          "level": "infer",
+          "prompt": "第二條說師傅拿錯碗的時候「不會說」。諾拉怎麼知道他想要紅邊的？",
+          "choices": [
+            "師傅寫紙條告訴她",
+            "海瑟告訴過她",
+            "小學徒有一次放錯了",
+            "她看見他一直轉碗"
+          ],
+          "answer": 3,
+          "explanation": "紙條寫著「他會把碗一直轉，找紅邊」。這是她每天吃飯的時候，自己看出來的。"
+        },
+        {
+          "id": "q4-counting-bowls-p01-3",
+          "level": "interpret",
+          "prompt": "背面多了一行字。從這一行看得出什麼？",
+          "choices": [
+            "諾拉每天都在看他有沒有放對",
+            "諾拉要請別人來擺碗了",
+            "諾拉覺得第一遍寫錯了",
+            "諾拉不想再看到這張紙條"
+          ],
+          "answer": 0,
+          "explanation": "「你已經放對三天了」，要每天去看、記住天數，才寫得出來。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "小學徒把紙條夾回去，夾了兩次才夾正。「我早就會放了，」他說，「可是我每天還是會看一遍。」",
+      "en": "\"I know it now,\" he said. \"But I read it every day.\"",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "粥端上來了，冒著熱氣。你幫小學徒把碗抱到飯桌上。他背著紙條上的話，一條一條做，不要你提醒。",
+      "en": "The food was hot. You helped him with the bowls.",
+      "listen": "helped",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "照紙條上寫的，今天早上的碗要怎麼擺？",
+      "items": [
+        "從櫃子拿碗以前，數一遍",
+        "把紅邊的碗放在師傅面前",
+        "大學徒和小學徒的碗分開放",
+        "每個碗的右邊放一枝湯匙",
+        "全部放好了，再數一遍"
+      ],
+      "hint": "一條一條照著做",
+      "explanation": "第一條說拿以前要數，放好以後還要再數一遍。紅邊、分開坐和湯匙，都在兩次數碗的中間。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "他用手指著碗數，數到第九個，手就停了。第十個是有缺口的那一個，擺在諾拉的位子前面，裡面空空的。大家都坐好了，沒有人先拿湯匙。",
+      "en": "He counted nine bowls. He did not count the last one.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "sad",
+      "text": "收起來吧。我每天看到它，粥就吞不下去。",
+      "en": "Put it away. I can't eat when I see it.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "架子上還有位子。……放在桌上，桌子也夠大。",
+      "en": "The shelf has room. The table has room, too.",
+      "listen": "shelf",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "凱雅說留著，班森說收起來，兩個人說完，都沒有再吵。小學徒用兩隻手抱住那個碗，看著你，等你說話。",
+      "en": "He held the bowl with two hands and looked at you.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "prompt": "諾拉的碗怎麼辦？你說說看你的想法。",
+      "options": [
+        {
+          "text": "「收到架子上，等她回來再拿下來。」",
+          "next": "c07"
+        },
+        {
+          "text": "「留在桌上，湯匙也幫她放好。」",
+          "next": "c12"
+        }
+      ]
+    },
+    "c07": {
+      "type": "narration",
+      "text": "小學徒抱著碗，看看架子，又看看桌子。他用乾淨的布把碗擦乾，倒扣在架子上，再往旁邊推，推到最右邊。「她喜歡靠右邊，」他說，「放這裡，她一回來就找得到。」",
+      "en": "He put it on the right side of the shelf.",
+      "listen": "right",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "他走回桌子旁邊，從師傅那裡開始數。「一，二，三……」這一次他沒有停，一直數到最後一個，才小聲地說：「九個。」",
+      "en": "He counted again. \"Nine,\" he said.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "以前這時候，都會有人再說一遍。「……九個。」大學徒說。海瑟和師傅也跟著說了，三個人說得不整齊，有快有慢。小學徒「嗯」了一聲，爬上椅子，開始喝粥。",
+      "en": "\"Nine,\" said the big girl. The others said it, too.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "粥喝到一半，大學徒站起來找她的醬瓜。小學徒的臉鼓鼓的，一直搖頭。明明隔了兩個人，也不知道他是怎麼拿到的。師傅低著頭，把自己那一碟推到桌子中間。",
+      "en": "Then her pickles were gone. The boy's mouth was full.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "吃完早餐，海瑟把有缺口的碗借走一下。她用磨石慢慢磨，把缺口磨得圓圓的，再放回最右邊。她說，下次不管誰用，都不會割到嘴巴了。",
+      "en": "Hather made the bowl smooth. Now it was safe.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "bowl-on-shelf",
+      "title": "諾拉的碗放在架子最右邊",
+      "entry": "諾拉走了七天，小學徒每天還是擺十個碗，數到九就停。他有一張諾拉寫的紙條，上面連師傅喜歡紅邊的碗都有寫。他把諾拉的碗放在架子最右邊，自己數了九個，大學徒他們幫他說第二遍。海瑟把缺口磨圓了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 16
+        }
+      ]
+    },
+    "c12": {
+      "type": "narration",
+      "text": "小學徒抱著碗想了很久。他把碗放回諾拉的位子，湯匙擺在右邊，又從口袋拿出自己的筆，放進碗裡。「這樣它就有事情做了，」他說，「幫我看著筆。」",
+      "en": "He put his pen in the bowl. Now it had a job.",
+      "listen": "pen",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "他站到桌子旁邊，從師傅那裡開始數。「一，二，三……」他數了人，又數了碗，才小聲地說：「九個人，十個碗。」",
+      "en": "\"Nine people,\" he said. \"Ten bowls.\"",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "以前這時候，都會有人再說一遍。小學徒站著等。大學徒看著自己的粥，過了一下才開口：「……九個人，十個碗。」他「嗯」了一聲，爬上椅子，開始喝粥。",
+      "en": "The big girl said it again. \"Nine people, ten bowls.\"",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "粥喝到一半，大學徒站起來找她的醬瓜。小學徒的臉鼓鼓的，一直搖頭。明明隔了兩個人，也不知道他是怎麼拿到的。師傅低著頭，把自己那一碟推到桌子中間。",
+      "en": "Then her pickles were gone. The boy's mouth was full.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "吃完早餐，海瑟把有缺口的碗借走一下。她用磨石慢慢磨，把缺口磨得圓圓的，再把筆放回去。她說，下次不管誰用，都不會割到嘴巴了。",
+      "en": "Hather made the bowl smooth. Now it was safe.",
+      "next": "z02"
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "bowl-on-table",
+      "title": "諾拉的碗裡放了一枝筆",
+      "entry": "吃飯的人有九個，桌上還是擺了十個碗。諾拉走了七天，小學徒每天數到九就停。他有一張諾拉寫的紙條，上面連師傅喜歡紅邊的碗都有寫。他把諾拉的碗留在桌上，裡面放自己的筆，說九個人，十個碗，大學徒幫他說了第二遍。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 16
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,421 @@
+{
+  "questId": "q4-two-line-letters",
+  "title": "大學徒的信只有兩句",
+  "grade": 4,
+  "curriculum": [
+    "國 Bb-II-4",
+    "國 Ad-II-1",
+    "綜 Cb-II-1"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "大學徒",
+  "note": "大學徒寄了五年的信，每一封都只寫「我很好。不用擔心。」家裡回的信，也是兩句。",
+  "needs": [
+    "done:m4-same-word"
+  ],
+  "cast": {
+    "girl": "大學徒",
+    "paper-boy": "小學徒"
+  },
+  "beats": [
+    {
+      "object": "two-line-girl",
+      "at": "a01",
+      "until": "b01",
+      "objective": "大學徒看見你在寫信，搖了搖頭。她有話要跟你說"
+    },
+    {
+      "object": "drying-frame",
+      "at": "b01",
+      "until": "c01",
+      "objective": "她說每天都一樣，沒有什麼好寫。陪她把昨天再走一遍，先去晾紙的架子"
+    },
+    {
+      "object": "dorm",
+      "at": "c01",
+      "until": "d01",
+      "objective": "去宿舍的窗戶旁邊。昨天的最後一件事，是在那裡發生的"
+    },
+    {
+      "object": "two-line-girl",
+      "at": "d01",
+      "objective": "她想好要寫什麼了。回紙坊裡面的長桌旁邊找她"
+    }
+  ],
+  "adds": [
+    {
+      "id": "two-line-girl",
+      "kind": "npc",
+      "sprite": "girl",
+      "name": "大學徒",
+      "at": [
+        5,
+        8
+      ],
+      "room": "mill-hall",
+      "talk": [
+        "寫信要寫那麼長嗎？我都只寫兩句，省紙，也省墨。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "two-line-girl",
+      "talk": [
+        "我這次寫了三面。旁邊的寬邊我沒有寫，要留給他們。",
+        "弟弟說烏龜會爬樓梯了。……你要不要看？他畫得很醜，可是很像。"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "大學徒現在吃飯都坐得好直，眼睛一直看著醬瓜。我完全沒有機會。"
+      ]
+    },
+    {
+      "object": "parcel-desk",
+      "talk": [
+        "桌上放著一封要寄出去的信，很厚。信封上的字往右邊斜，寫得很快，最後一橫拉得好長。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "三月快要過完了。那天下午，你在長桌上寫信回家，除了右邊那條寬邊，整張紙都寫滿了。大學徒坐在你對面，把辮子往頭上盤好，看著你的信，搖搖頭。",
+      "en": "You wrote a long letter home. The big girl looked at it.",
+      "listen": "letter",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "你怎麼有那麼多話可以講？太浪費墨了。我寫信只寫兩句，寫了五年，都沒有問題。",
+      "en": "You write too much! I only write two lines.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "她把剛寫好的信拿給你看，上面真的只有兩句：「我很好。不用擔心。」她九歲來紙坊，一年寄四封信回家，每一封都是這兩句。",
+      "en": "Her letter said, \"I am fine. Do not worry.\"",
+      "listen": "worry",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "家裡回的也一樣，多省事。我拿給你看，不要弄亂，我照先後放好的。",
+      "en": "My family writes the same words. Look.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "她抱來一個餅乾盒，裡面有二十封信，最舊的在最底下。她自己打開，一封一封排在桌上，一排五封，排了四排。每一封都寫：「我們很好。不用擔心。」",
+      "en": "She had twenty letters. All of them said the same thing.",
+      "listen": "twenty",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "那寄一封就好了呀，可以看二十次！",
+      "en": "Then one letter is enough! You can read it twenty times!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "大學徒笑了，說她本來也是這樣想，後來信來了，她都只看一眼就收起來。你沒有笑。你常常看字，看著看著，覺得有地方怪怪的。",
+      "en": "She laughed. But you saw something strange.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "choice",
+      "prompt": "二十封信，字都一樣。你要比哪裡？",
+      "options": [
+        {
+          "text": "比墨的顏色",
+          "next": "a09"
+        },
+        {
+          "text": "比每一筆怎麼寫",
+          "next": "a10"
+        }
+      ]
+    },
+    "a09": {
+      "type": "narration",
+      "text": "墨有深有淺，每次買的都不同，看不出什麼。你把臉靠近一點，改看筆畫，看每一筆從哪裡開始，走到哪裡停下來。小龍也來幫忙，牠負責聞。",
+      "en": "The ink did not help. So you looked at the lines.",
+      "next": "a11"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你把臉靠近一點，看每一筆從哪裡開始，走到哪裡停下來。老先生說過，愈熟的字，愈容易寫錯。小龍也來幫忙，牠負責聞。",
+      "en": "You looked at every line. The dragon smelled the paper.",
+      "listen": "smelled",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "你看到一件就說一件。小學徒跑過來幫你記，遇到寫不出來的字，他就先畫一個圈圈，再請大學徒補上去。",
+      "en": "You told them what you saw. The boy wrote it down.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "二十封信的紀錄",
+      "text": "【第一封到第十八封】\n字往右邊斜，寫得很快。「好」字的最後一橫特別長，一下子就拉過去了。聞起來都有麵包的味道。\n第一封，五年前的春天：紙上有兩個圓圓的水印，乾了，摸起來皺皺的。\n第七封：信紙上有麵粉，拍一拍會掉下來。\n第十二封：墨沾太多，糊了一點，大概在趕時間。\n第十八封，去年夏天：跟前面的一樣。\n\n【第十九封，去年秋天】\n字站得直直的，寫得很慢，很用力，紙的背面都凸起來了。「好」字的最後一橫也很長，可是分成兩次寫，中間有接起來的地方。「擔」字刮掉過一次，又重寫。\n\n【第二十封，去年冬天】\n跟第十九封很像。那一長橫，這次一筆就拉過去了，寫得比上次好。信紙下面有一個沾到墨的指印，很小，只有大學徒的一半大。\n\n【小龍聞到的】\n最後兩封沒有麵包的味道，有藥草的味道。",
+      "questions": [
+        {
+          "id": "q4-two-line-letters-p01-1",
+          "level": "infer",
+          "prompt": "哪一件事最能看出，後來換了一個人寫信？",
+          "choices": [
+            "第一封的紙摸起來皺皺的",
+            "第七封的紙上有麵粉",
+            "第十九封的長橫是接起來的",
+            "第十二封的墨沾得太多"
+          ],
+          "answer": 2,
+          "explanation": "前面十八封的那一橫，都是「一下子就拉過去了」。同一個人寫了十八次，不會忽然要分成兩次寫。"
+        },
+        {
+          "id": "q4-two-line-letters-p01-2",
+          "level": "infer",
+          "prompt": "寫最後兩封信的，最可能是誰？",
+          "choices": [
+            "一個替人寫信的先生",
+            "一個正在學寫字的孩子",
+            "大學徒自己寫了忘記",
+            "手受傷、寫得很慢的媽媽"
+          ],
+          "answer": 1,
+          "explanation": "指印「很小，只有大學徒的一半大」。字寫得慢又用力，第二十封比第十九封好，看得出這個人正在學。"
+        },
+        {
+          "id": "q4-two-line-letters-p01-3",
+          "level": "interpret",
+          "prompt": "寫信的人為什麼要把「好」字的最後一橫寫得那麼長？",
+          "choices": [
+            "想寫得跟以前的信一樣",
+            "覺得長的字比較好看",
+            "紙太大，要把它填滿",
+            "寫字的時候打了瞌睡"
+          ],
+          "answer": 0,
+          "explanation": "前面十八封的特色就是那一長橫。他分成兩次也要寫到那麼長，是不想讓看信的人發現換了人。"
+        }
+      ],
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "大學徒把第十九封拿起來，對著窗戶看。她離開家的時候，弟弟四歲，連筆都不會拿。五年過去了，弟弟現在九歲，跟她來紙坊那一年一樣大。",
+      "en": "Her brother was four when she left. Now he was nine.",
+      "listen": "brother",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "choice",
+      "prompt": "她問你：「他為什麼要學媽媽的字？」你怎麼回答？",
+      "options": [
+        {
+          "text": "「可能媽媽現在不能寫字。」",
+          "next": "a14"
+        },
+        {
+          "text": "「我不知道。寫信去問他們吧。」",
+          "next": "a15"
+        }
+      ]
+    },
+    "a14": {
+      "type": "narration",
+      "text": "她的手把信抓得很緊，抓得紙都皺了。她趕快把它放下來，用手掌壓平。「可是他們寫『我們很好』，」她說，「寫了兩次。」",
+      "en": "\"But they said they were fine,\" she said.",
+      "next": "a16"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "「對，要問。」她說完，又低下頭看信。「可是他們會跟我說嗎？他們寫『我們很好』，寫了兩次，我兩次都沒有看出來。」",
+      "en": "\"I should ask them,\" she said. \"But will they tell me?\"",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "sad",
+      "text": "我也這樣寫過。有一年冬天，我的手指全部裂開，碰到水就痛。那一次我寫的，也是「我很好」。",
+      "en": "One winter, my hands hurt a lot. I wrote, \"I am fine.\"",
+      "listen": "hurt",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "她把剛才那封兩句的信推到旁邊，拿了一張新的紙。坐到茶都冷了，紙上還是只有「媽媽」兩個字。",
+      "en": "She took new paper. She wrote only one word: \"Mom\".",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我不會寫啦。每天都在刮紙，每天都一樣，有什麼好寫的？",
+      "en": "Every day is the same. What can I write?",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "你說，那就把昨天再走一遍，走到哪裡，就想那裡發生過什麼事。她說好傻喔，還是站起來，跟你走出去了。",
+      "en": "You said, \"Let's walk through yesterday.\" She came with you.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "晾紙的架子上，中間那張皮有一條用線縫起來的疤。大學徒說，昨天早上她刮到一半，打了一個呵欠，刀子就穿過去了。師傅沒有罵她，拿針給她，叫她自己縫。",
+      "en": "Yesterday she made a hole in the paper. She fixed it.",
+      "listen": "fixed",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我縫了九針。……你看，這裡縫得還滿直的。",
+      "en": "I made nine stitches. They are quite straight.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "小學徒從旁邊跑過去，身上的圍裙綁得歪歪的。她看見了，又想起兩件事。昨天下午，她教他綁圍裙，他綁成死結。再往前一點，中午吃飯，最後一塊醬瓜，被他搶走了。",
+      "en": "She taught the boy to tie his apron. He took her last pickle.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "他才九歲，手怎麼那麼快？我明天一定要搶回來。",
+      "en": "He is only nine. But his hands are so fast!",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "宿舍的窗戶開著，她的床就在窗戶下面。昨天夜裡下雨，雨打在晾皮棚上，答答答，答答答，她聽了好久，都沒有睡著。",
+      "en": "It rained last night. She could not sleep.",
+      "listen": "rained",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我們家的屋頂會漏水。以前夜裡下雨，都是我起來倒水桶。我在想，現在是誰起來倒。",
+      "en": "Our roof leaked. I got up at night to empty the bucket.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "她說完，自己愣了一下，好像沒有想到，原來昨天有這麼多事。她扳著手指頭，想把它們排好，才知道信要從哪裡寫起。",
+      "en": "So many things happened in one day!",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "幫大學徒把昨天的事照先後排好。",
+      "items": [
+        "刮破了一張皮，自己縫好",
+        "最後一塊醬瓜被小學徒搶走",
+        "教小學徒綁圍裙，他綁成死結",
+        "聽見下雨，一直睡不著"
+      ],
+      "hint": "想想看，哪一件是早上，哪一件是中午",
+      "explanation": "縫皮是早上的事，搶醬瓜是中午吃飯的時候，教綁圍裙是下午，聽見下雨是夜裡。她說話的時候跳來跳去，寫下來就要排好。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "大學徒寫到天黑，中間只抬過一次頭，問你「漏水」的漏怎麼寫。你跟她說，右邊要留一條寬寬的邊，不要寫，讓家裡的人有地方寫回來。她量了三根手指那麼寬。",
+      "en": "She wrote until dark. She left a wide space for them.",
+      "listen": "wide",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "第二天，信跟著驢車出去了。大學徒說她才不急，一天去路口看了四次。過了半個月，四月九日，同一張紙寄回來了，邊邊寫得滿滿的。她自己先看了一遍，才拿給你。",
+      "en": "After two weeks, the same paper came back.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "第二十一封信",
+      "text": "【中間，大學徒寫的】\n媽媽：\n昨天我刮破一張皮。我沒有哭，自己縫好了，縫了九針。中午，最後一塊醬瓜被小學徒搶走。下午我教他綁圍裙，他綁成死結，只好穿著圍裙睡覺。\n\n夜裡下雨，我睡不著。我們家的屋頂還會漏水嗎？現在是誰起來倒水桶？\n\n有一年冬天我的手裂開，我寫「我很好」，其實很痛。現在真的好了，沒有騙你們。\n\n最後兩封信，是不是弟弟寫的？\n\n【右邊的寬邊，字站得直直的】\n是我寫的。媽媽說，叫我照實寫。\n\n去年秋天她摘蘋果，從凳子上跌下來，右手斷了。她怕妳跑回來，路上那麼遠，就叫我學她的字。我練了三天。\n\n冬天快要好的時候，她在結冰的井邊又摔了一次，所以第二封也是我寫的。\n\n現在真的快好了，今天她自己扣了兩顆鈕扣。\n\n屋頂爸爸補好了。水桶拿來養一隻烏龜。\n\n【最下面，字歪歪扭扭，往右邊斜】\n九針很厲害。這一行我用左手寫的。\n\n【背面，字站得直直的】\n姊姊，醬瓜後來有沒有搶回來？",
+      "questions": [
+        {
+          "id": "q4-two-line-letters-p02-1",
+          "level": "infer",
+          "prompt": "「這一行我用左手寫的。」這句話是誰寫的？",
+          "choices": [
+            "弟弟，因為他練了三天",
+            "爸爸，因為他補好了屋頂",
+            "媽媽，因為她的右手斷了",
+            "大學徒，因為她的手裂開過"
+          ],
+          "answer": 2,
+          "explanation": "弟弟的字「站得直直的」，這一行卻「往右邊斜」。右手斷了、要用左手寫的人，是媽媽。"
+        },
+        {
+          "id": "q4-two-line-letters-p02-2",
+          "level": "retrieve",
+          "prompt": "家裡為什麼不早一點說媽媽受傷了？",
+          "choices": [
+            "怕大學徒跑回家，路太遠",
+            "弟弟忘記寫在信上了",
+            "寄信的錢不夠，只能寫兩句",
+            "媽媽的手很快就好了"
+          ],
+          "answer": 0,
+          "explanation": "弟弟寫：「她怕妳跑回來，路上那麼遠，就叫我學她的字。」"
+        },
+        {
+          "id": "q4-two-line-letters-p02-3",
+          "level": "interpret",
+          "prompt": "大學徒冬天寫「我很好」，家裡秋天寫「我們很好」，這兩次有什麼地方一樣？",
+          "choices": [
+            "都是因為紙太貴，寫不下",
+            "都是別人替他們寫的",
+            "都寫錯了，後來才刮掉重寫",
+            "都怕對方擔心，沒有說真的事"
+          ],
+          "answer": 3,
+          "explanation": "大學徒那時候手「其實很痛」，家裡那時候媽媽手斷了。兩邊都叫對方「不用擔心」，都沒有把痛的事寫出來。"
+        }
+      ],
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "大學徒把信摺好，放進餅乾盒，想了一下，又拿出來，念「九針很厲害」那一行給海瑟聽。她念得很大聲，念完假裝在看外面的樹，眼睛紅紅的。",
+      "en": "She read one line to Hather in a loud voice.",
+      "listen": "loud",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "中午的鈴才搖第一下，她就衝到飯桌前面。小學徒還在洗手，她已經把醬瓜夾進嘴巴，咬得喀滋喀滋響。然後她拿出筆，在下一封信的第一行寫：「搶回來了。」",
+      "en": "At noon she ran to the table. She got the pickle!",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "twenty-first-letter",
+      "title": "第二十一封信，連邊邊都寫滿了",
+      "entry": "大學徒寄了五年的信，每次都是兩句。我把家裡的二十封排在一起，看出最後兩封換了人寫。我陪她把前一天走了一遍，她回去寫了一封長信。原來她媽媽跌斷了手，弟弟練了三天，學媽媽的字。媽媽用左手寫：九針很厲害。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        }
+      ]
+    }
+  }
+}

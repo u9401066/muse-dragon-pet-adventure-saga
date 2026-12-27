@@ -1,0 +1,63 @@
+{
+  "questId": "q4-dry-ditch",
+  "title": "晴天的乾溝來了水",
+  "curriculum": ["自 INd-II-5", "健 Ba-II-3"],
+  "grade": 4,
+  "thread": "daily",
+  "status": "published",
+  "zone": "old-ferry",
+  "giver": "歐黛",
+  "note": "頭上是藍天，一朵雲也沒有。歐黛看著很遠的山，小聲說，溝邊的靴子要搬走，現在就要。",
+  "needs": ["done:m4-boot-mender"],
+  "cast": {"odette": "歐黛", "boot-soldier": "補靴子的老兵"},
+  "beats": [
+    {"object": "odette", "at": "a01", "until": "b01", "objective": "歐黛有一本以前守山路時寫的簿子，想請你看看。去河床東邊找她"},
+    {"object": "ditch-mouth", "at": "b01", "until": "c01", "objective": "老兵把十八雙靴子晾在小屋北邊的乾溝旁邊。過去幫他翻面"},
+    {"object": "ditch-pool", "at": "c01", "objective": "第二天，水早就退了，天也晴了。跟大人一起，看看老兵的鍋子到哪裡去了"}
+  ],
+  "adds": [
+    {"id": "ditch-mouth", "kind": "clue", "sprite": "cairn", "name": "乾溝的溝口", "at": [7, 4], "talk": ["一條乾掉的小溝，從北邊的山腳下過來。溝底都是石頭跟沙子，一滴水也沒有。"]},
+    {"id": "ditch-pool", "kind": "clue", "sprite": "stone", "name": "石頭中間的水窪", "at": [3, 6], "talk": ["乾溝的下游，幾塊大石頭圍成一個小小的水窪，底下還有一點水，涼涼的。"]}
+  ],
+  "changes": [
+    {"object": "ditch-mouth", "talk": ["溝口立了一塊牌子，字寫得很大：「山黑就走。不要回頭拿鍋子。」", "溝比以前往旁邊挪了兩步，溝底多了一片新的沙。"]},
+    {"object": "ditch-pool", "talk": ["水窪裡有一條手指長的小魚。小龍每次走過，都問牠付錢了沒有。"]},
+    {"object": "odette", "talk": ["昨天晚上，我練習大聲說話。……「上來！」……埃德在那邊的船上嚇醒了。我有跟他說對不起。"]},
+    {"object": "boot-soldier", "talk": ["鍋子凹了一塊，還能煮。……我現在晾靴子，晾在坡上。歐黛每天走過來看一次。", "她叫我上來，我就上來了。……那一聲，喊得好。"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "七月三十一日中午，太陽很大。歐黛把一本舊簿子放在你手上，封面是藍色的，邊邊被水泡皺了。她到渡口以前，在山裡看守過另一條路，每天看到什麼，就記下什麼。她說，有些字淡了，想請你幫她重抄一份。", "en": "It is noon, and it is very hot. Odette gives you an old blue book. She worked in the mountains before. She wrote in this book every day.", "next": "a02"},
+    "a02": {"type": "line", "speaker": "odette", "text": "……慢慢抄沒有關係。字很小，對不起。", "en": "You can copy it slowly. The words are very small. I am sorry.", "next": "a03"},
+    "a03": {"type": "narration", "text": "小龍說沒關係，牠的字也很小，因為紙太小了。歐黛笑了一下，嘴巴動了動，說了一句話，可是你們都沒有聽見。她晚上要守路，現在要去睡覺了。你跟希爾薇坐在石階上，翻開第一頁。", "en": "Odette says something, but no one can hear it. Her voice is very low. She works at night, so now she goes to bed. You open the book.", "listen": "voice", "next": "p01"},
+    "p01": {"type": "passage", "title": "乾溝來水以前", "text": "【五月九日】晴\n路口有一條乾溝，走過去只要六步。大家都說這是路，不是溝。羊從這裡走，車子也從這裡走。\n我問以前有沒有來過水。他們說沒有。再問一個老人家，他說有，三次。\n沒有人問他，他就沒有說。\n\n【六月二日】我這裡晴，北邊山上黑\n下午，我頭上一朵雲也沒有。\n先是青蛙不叫了。\n然後聽見很遠的地方有車子在走，可是路上沒有車。\n溝裡流來一條細細的水，跟手指一樣寬，上面漂著葉子，綠的，剛掉下來的。\n有兩個人停下來看，說好漂亮。\n我說快上來。我說得太小聲了。我又說了一次。\n第二個人上來的時候，水已經到他的膝蓋了，水裡有石頭。他的鞋子不見了，人沒有事。\n從細細的水到大水，我只數到一百八十。\n\n【六月三日】晴\n溝裡又乾了，跟沒有來過一樣。鞋子在下游，裡面都是沙。\n我想了一個晚上。水不是從我頭上的天來的，是從山上的天來的。\n所以要看的不是頭上，是上游。\n\n【六月四日】\n今天我練習大聲說話，對著山說了十次。\n沒有進步。明天再練。", "glossary": [{"word": "上游", "meaning": "水流過來的那一邊，比較靠近山"}], "questions": [{"id": "q4-dry-ditch-p01-1", "level": "infer", "prompt": "六月二日，歐黛頭上「一朵雲也沒有」，溝裡為什麼會有大水？", "choices": ["前一天下的雨，還留在溝裡沒有乾", "上游的山上下了大雨，水流下來", "這條溝的底下，本來就一直有水", "河裡的水滿了，倒流到溝裡來"], "answer": 1, "explanation": "日期旁邊寫著「北邊山上黑」，她後來也想通了：「水不是從我頭上的天來的，是從山上的天來的。」"}, {"id": "q4-dry-ditch-p01-2", "level": "infer", "prompt": "細細的水剛流過來的時候，水面上的葉子告訴我們什麼？", "choices": ["秋天快到了，葉子開始掉", "水很乾淨，可以拿來喝", "溝邊的樹太久沒有喝水了", "上游剛剛有水沖過"], "answer": 3, "explanation": "葉子是「綠的，剛掉下來的」，表示上游的雨或水剛剛把它打下來，後面的大水可能就快到了。"}, {"id": "q4-dry-ditch-p01-3", "level": "interpret", "prompt": "歐黛寫「我說得太小聲了」，隔兩天又去練習大聲說話。她心裡在想什麼？", "choices": ["她怕下一次，別人又來不及聽見", "她想讓山上的人知道她住在這裡", "她氣那兩個人不聽她的話，想罵人", "她覺得聲音太小，別人會笑她"], "answer": 0, "explanation": "那天有人沒有聽見她的第一聲，水已經「到他的膝蓋了」才上來。她練習，是希望下一次一喊，大家就聽得見。"}], "next": "b01"},
+    "b01": {"type": "narration", "text": "老兵的靴子排在溝岸上，十八雙，三十六隻，一隻一隻張著嘴巴。這裡風大，皮革乾得快。他自己蹲在溝口，用沙子刷那個大鍋。草叢裡的青蛙叫得好吵。你幫忙把靴子翻面，鞋底也要晒到太陽。", "en": "Eighteen pairs of boots stand by the dry ditch. The old man washes his big pot with sand. The frogs are very loud. You turn the boots over.", "listen": "boots", "next": "b02"},
+    "b02": {"type": "narration", "text": "小龍一隻一隻聞過去，牠說這隻走過起司，這隻踩過魚。忽然牠停下來，把耳朵豎起來。草叢裡的青蛙，一聲也沒有了。", "en": "The dragon smells every boot. Then he stops and lifts his ears. The frogs were so loud. Now there is no sound at all.", "next": "b03"},
+    "b03": {"type": "narration", "text": "你抬頭看天空，藍藍的，一朵雲也沒有。這時候，歐黛從小屋那邊走過來了。她應該在睡覺的。她的頭髮沒有綁，光著一隻腳，眼睛沒有看你們，一直看著北邊。很遠很遠的山頭，黑成一片。", "en": "The sky is blue. But here comes Odette! She has only one shoe on. She looks to the north. Far away, the mountain is black.", "listen": "mountain", "next": "b04"},
+    "b04": {"type": "line", "speaker": "odette", "text": "……要搬。現在。", "en": "We must move. Now.", "next": "b05"},
+    "b05": {"type": "narration", "text": "風把她的聲音吹走了。老兵還在刷鍋子，沙沙沙，沒有回頭。她又說了一次，臉都紅了，聲音還是只有一點點。你離她最近，你聽見了。", "en": "The wind takes her words away. The old man does not hear her. She says it again, but her voice is still low. Only you can hear her.", "next": "b06"},
+    "b06": {"type": "choice", "prompt": "你要怎麼做？", "options": [{"text": "替她大聲喊：「山黑了！快搬！」", "next": "b07"}, {"text": "跑到老兵看得見的坡上，指著北邊", "next": "b08"}]},
+    "b07": {"type": "narration", "text": "你把兩隻手圈在嘴邊，用最大的聲音喊。老兵的刷子停了，他抬起頭，先看你，再看山。他沒有問為什麼，馬上把手一揮，叫你跟小龍站到坡上去，不准靠近溝。", "en": "You shout, \"The mountain is black! Move!\" The old man looks at the mountain. He does not ask why. \"Go up the hill!\" he tells you.", "next": "b09"},
+    "b08": {"type": "narration", "text": "你跑上坡，揮著兩隻手，然後指著北邊。老兵看見你，順著你的手看過去，刷子就停了。他沒有問為什麼，馬上叫你跟小龍留在坡上，不准下來，也不准靠近溝。", "en": "You run up the hill and point to the north. The old man sees you. He looks at the mountain. \"Stay up there!\" he tells you.", "next": "b09"},
+    "b09": {"type": "narration", "text": "「聽見聲音，靴子就丟下，馬上上來。」老兵先說好，才開始搬。他站在溝岸上，一次遞四隻，希爾薇接住，再傳給坡上的你。歐黛一邊數，一邊看著北邊。沒有人跑，也沒有人搶，一隻接著一隻，愈傳愈順。", "en": "\"If you hear a sound, drop the boots and come up,\" says the old man. He gives the boots to Sylvie. She gives them to you on the hill. Odette counts and looks to the north.", "next": "b10"},
+    "b10": {"type": "narration", "text": "「三十三，三十四，三十五。」歐黛數到這裡就停了。她又數一次，還是三十五。老兵往溝邊看了一眼，那裡已經空了，一隻靴子也沒有。大家你看我，我看你，還有一隻在哪裡？", "en": "\"Thirty-three, thirty-four, thirty-five.\" Odette stops. There should be one more. But there are no boots by the ditch now. Where is it?", "next": "b11"},
+    "b11": {"type": "line", "speaker": "dragon", "expr": "surprised", "text": "在我腳上！我剛才在試穿！三十六！", "en": "It is on my foot! I was trying it on! Thirty-six!", "next": "b12"},
+    "b12": {"type": "narration", "text": "三十六隻靴子都在坡上了。希爾薇上來，老兵最後一個上來。他站穩，拍拍手上的沙子，忽然想起一件事。大鍋還在溝口。溝底，一條細細的水剛好流過來，跟手指一樣寬，上面漂著兩片綠葉子。", "en": "All the boots are safe. The old man comes up last. But his pot is still down there. Then a little water comes. There are green leaves on it.", "listen": "leaves", "next": "b13"},
+    "b13": {"type": "narration", "text": "水那麼細，鍋子只有十步遠。老兵的腳動了，往回走了一步。", "en": "The water is so small. The pot is only ten steps away. The old man takes one step back to the ditch.", "next": "b14"},
+    "b14": {"type": "line", "speaker": "odette", "expr": "determined", "text": "上來！", "en": "Come up!", "next": "b15"},
+    "b15": {"type": "narration", "text": "你從來沒有聽過歐黛這麼大聲。小屋的窗戶都震了一下，連遠遠船上的埃德也站起來看。老兵的腳停住，馬上轉過身，兩步就跨回坡上，站得直直的。他剛站好，溝裡就傳來轟隆隆的聲音，像好多車子一起來了。", "en": "Her voice is so big! Even Edd stands up in his boat. The old man comes right back. Then there is a loud sound in the ditch. It is like many carts.", "next": "b16"},
+    "b16": {"type": "narration", "text": "水是咖啡色的，裡面有樹枝，還有跟南瓜一樣大的石頭，互相撞得咚咚響。大鍋轉了一圈，翻過去，不見了。水只在溝裡走，離坡上的你們還很遠，可是地一直在抖。小龍躲在歐黛的裙子後面，只露出一隻靴子。", "en": "The water is brown. Big stones hit each other. The pot turns once, and it is gone. You are safe on the hill, but the ground shakes.", "next": "b17"},
+    "b17": {"type": "narration", "text": "不到半個鐘頭，水就變小了。頭上的天從頭到尾都是藍的。老兵一直沒有說話，看著溝口剛才放鍋子的地方，那裡現在堆著三塊大石頭。然後他轉過來，對著歐黛，兩隻腳併攏。", "en": "Soon the water gets small again. The sky is still blue. There are three big stones where the pot was. The old man turns to Odette.", "next": "b18"},
+    "b18": {"type": "line", "speaker": "boot-soldier", "text": "……謝謝。我聽見了。", "en": "Thank you. I heard you.", "next": "b19"},
+    "b19": {"type": "narration", "text": "歐黛張開嘴，想說不客氣，又只剩下一點點聲音了。她自己也嚇了一跳，摸摸喉嚨，不知道剛才那一聲是從哪裡來的。這一次，每個人都靠過去聽。", "en": "Odette wants to answer. But her voice is low again. This time, everyone comes close to hear her.", "next": "o01"},
+    "o01": {"type": "order", "prompt": "晚上，歐黛請你把今天的事記進簿子裡。照發生的先後排好", "hint": "先想想，大水來以前，你們先聽見什麼、看見什麼", "items": ["青蛙忽然都不叫了", "歐黛走過來，小聲說要搬", "大家把三十六隻靴子搬到坡上", "溝裡流來一條細細的水，漂著綠葉子", "轟隆隆的聲音來了，大水帶著石頭衝過溝口"], "explanation": "這次大家看見山黑了就先搬，所以細細的水來的時候，靴子跟人都已經在坡上了。看到水才開始搬，就太晚了。", "next": "c01"},
+    "c01": {"type": "narration", "text": "水昨天就退了。北邊的天也乾淨了，大人先走一遍，說可以，你們才跟過去。乾溝跟昨天不一樣。它往旁邊挪了兩步，轉彎的地方被挖掉一塊，裡面那一邊卻多了一片新沙，又平又細。", "en": "The next day, the sky is clear in the north, too. The grown-ups go first. The ditch is not the same. It moved two steps! There is new sand.", "next": "c02"},
+    "c02": {"type": "choice", "prompt": "半個鐘頭的水，就把溝搬了家。你先蹲下來看哪裡？", "options": [{"text": "被挖掉的那一邊", "next": "c03"}, {"text": "多出新沙的那一邊", "next": "c04"}]},
+    "c03": {"type": "narration", "text": "土被切得直直的，像刀子切蛋糕，一層粗石頭，一層細沙，又一層粗石頭。歐黛數了數，有四層。她說，表示大水來過不只一次，只是每次來，都沒有人記得告訴下一個人。", "en": "The dirt is cut like a cake. You can see big stones, then sand, then big stones again. \"The water came many times before,\" says Odette.", "next": "c05"},
+    "c04": {"type": "narration", "text": "大石頭停在上面，小石頭停在中間，最細的沙子漂得最遠。水愈走愈慢，重的先放下，輕的最後才放下。小龍說牠懂，牠搬東西也是這樣，走到一半就先放下了。", "en": "The big stones stop first. The small ones stop next. The sand goes the farthest. \"I know,\" says the dragon. \"I drop heavy things first, too.\"", "next": "c05"},
+    "c05": {"type": "narration", "text": "往下走三十步，大鍋就在那裡，斜斜地插在沙子裡，凹了一塊。鍋裡還有半鍋水。小龍把臉湊過去，水裡有一個東西也游過來看牠。是一條手指長的小魚，從山上一路坐鍋子下來的。", "en": "The big pot is thirty steps away. There is water in it. And there is a small fish! It came down from the mountain in a pot.", "listen": "fish", "next": "c06"},
+    "c06": {"type": "line", "speaker": "dragon", "text": "牠付錢了嗎？埃德說坐船要一枚！", "en": "Did it pay? Edd says you must pay one coin!", "next": "c07"},
+    "c07": {"type": "narration", "text": "歐黛把手放進水裡，兩手合起來，捧著小魚，走到旁邊一個還有水的石窪，把牠放下去。小魚停了一下，尾巴一甩，鑽到石頭底下。她回來的時候，老兵已經替她找好一塊木板，跟一小罐補船用的黑漆。", "en": "Odette takes the fish to a pool. It swims away. The old man finds a big board for her, and some black paint.", "next": "c08"},
+    "c08": {"type": "narration", "text": "「妳寫。」老兵說，「寫大一點。」她平常的字小得像芝麻，今天她一筆一筆，寫得跟手掌一樣大。寫完，她想起鍋子，又在後面補了一句。小龍站在牌子前面大聲念，念得整個渡口都聽見了。", "en": "\"You write it,\" says the old man. \"Write it big.\" Her words are always so small. Today they are as big as a hand.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "black-mountain-go", "title": "山黑就走", "entry": "頭上是藍天，北邊的山頭卻黑了。青蛙不叫，歐黛小聲說要搬，我們把三十六隻靴子都傳到坡上，水才來。老兵想回去拿鍋子，歐黛喊了好大一聲「上來」，他就上來了。鍋子在下游三十步的地方找到，裡面坐著一條小魚。溝口現在有一塊牌子，寫著山黑就走，不要回頭拿鍋子。", "rewards": [{"kind": "coins", "amount": 15}]}
+  }
+}

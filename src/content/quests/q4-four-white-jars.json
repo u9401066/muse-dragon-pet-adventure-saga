@@ -1,0 +1,409 @@
+{
+  "questId": "q4-four-white-jars",
+  "title": "四個沒有字的白罐子",
+  "grade": 4,
+  "curriculum": [
+    "自 INb-II-1",
+    "自 INb-II-2",
+    "綜 Cd-II-1"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "海瑟",
+  "note": "架子上四罐白粉的字條全部泡掉了。有一罐是石灰，可是沒有人知道是哪一罐。",
+  "needs": [
+    "done:ch-g4-clean-paper"
+  ],
+  "cast": {
+    "hather": "海瑟",
+    "paper-boy": "小學徒",
+    "girl": "大學徒",
+    "mill-master": "紙坊師傅"
+  },
+  "beats": [
+    {
+      "object": "jars-table",
+      "at": "a01",
+      "until": "h01",
+      "objective": "一早紙坊裡就喀喀喀響個不停。進去看看他們在敲什麼"
+    },
+    {
+      "object": "scrap-heap",
+      "at": "h01",
+      "until": "b01",
+      "objective": "昨天擦架子的水，倒在紙坊南邊的碎皮堆旁邊。去找找看，掉下來的字條還在不在"
+    },
+    {
+      "object": "hather",
+      "at": "b01",
+      "until": "c01",
+      "objective": "罐子都搬到外面通風的地方了。去溪邊找海瑟，站在白線後面"
+    },
+    {
+      "object": "jars-table",
+      "at": "c01",
+      "objective": "第二天早上了。回紙坊裡面，看看窗臺上的黑盤子"
+    }
+  ],
+  "adds": [
+    {
+      "id": "jars-table",
+      "kind": "clue",
+      "sprite": "table",
+      "name": "煮飯的桌子",
+      "at": [
+        12,
+        7
+      ],
+      "room": "mill-hall",
+      "when": "before",
+      "talk": [
+        "桌上有一疊白白的煎餅，硬得像盤子。旁邊的架子擦得好乾淨，連一個字也沒有留下。"
+      ]
+    },
+    {
+      "id": "jars-shelf",
+      "kind": "clue",
+      "sprite": "shelf",
+      "name": "放吃的架子",
+      "at": [
+        12,
+        7
+      ],
+      "room": "mill-hall",
+      "when": "after",
+      "talk": [
+        "架子上只剩兩罐。一罐畫麵包，一罐畫一條流汗的魚，因為魚覺得鹽好鹹。",
+        "最上面貼著一張紙：「這裡只放吃的東西。」旁邊畫了一張嘴巴，給不認得字的人看。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "hather",
+      "talk": [
+        "石灰的罐子我鎖起來了，鑰匙在師傅那裡。門上那隻手是我畫的，畫得很像吧？",
+        "看到不知道是什麼的粉，要怎麼做？……對，不碰，不聞，不嚐，來叫我。"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "那塊煎餅還在壓紙。我每天早上去敲一下，它還是沒有破。"
+      ]
+    },
+    {
+      "object": "mill-master",
+      "talk": [
+        "石粉搬回磨紙的桌子了。廚房歸廚房，紙坊歸紙坊，這個我早就該想到。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "你在紙坊住下來的第三天，一早就被吵醒。喀，喀，喀。你跑進紙坊裡面，看見一群學徒圍著煮飯的桌子，每個人手上都拿著一塊煎餅，正在敲桌子。",
+      "en": "A loud noise woke you up. They hit the table with pancakes.",
+      "listen": "noise",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "excited",
+      "text": "你聽！我敲了十下，煎餅沒有破，桌子凹了一個洞！",
+      "en": "Listen! The pancake did not break. The table did!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "煎餅白白的，硬得跟盤子一樣，還好太硬了，沒有人咬得下去。今天輪到裁紙的班森煮早餐。他說他跟平常一樣，從架子上拿了麵粉，加水，下鍋。只是今天怎麼攪都不黏，他就多打了三顆蛋。",
+      "en": "The pancakes were white and very hard. Nobody could bite one.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "管墨的學徒本來笑得最大聲，聽到「架子」兩個字，笑到一半就停了。昨天他大掃除，拿溼布把架子和罐子從頭擦到尾，擦得好乾淨。罐子上的字條全部泡爛，掉下來了。",
+      "en": "Yesterday a boy cleaned the jars. The labels came off.",
+      "listen": "jars",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那上面有四罐，全部都是白白的粉。麵粉，鹽，磨紙的石粉，還有……",
+      "en": "There were four jars of white powder.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "她沒有說完，因為門口有人大喊了一聲。小龍正把鼻子湊過去，嚇得坐在地上。海瑟衝進來，手上還抓著一張滴水的皮。",
+      "en": "Hather ran in. She shouted at everyone.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "hather",
+      "expr": "determined",
+      "text": "不准嚐！也不准聞！還有一罐是刷牆的石灰！你們全部退到牆邊去！",
+      "en": "Do not taste it! Do not smell it! Stand back!",
+      "listen": "taste",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "她叫每個人張開嘴巴，又一個一個看手。大家都還沒有咬下去，不過班森摸過麵團。海瑟馬上拉他去沖水，沖到袖子全溼，班森說手只是冷，不會痛，她才放開。",
+      "en": "She looked at all the hands. Benson washed his hands for a long time.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "看到不知道是什麼的粉，不要碰，不要聞，不要嚐，馬上去叫大人。石灰碰到手會痛，跑進眼睛更糟糕。",
+      "en": "If you do not know it, do not touch it. Call an adult.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "小學徒問，把四罐都倒掉，不就好了嗎？師傅搖搖頭。他戴上厚厚的長手套，把四個罐子的蓋子都蓋緊，一次只搬一罐，搬到外面去。",
+      "en": "The master put on thick gloves. He moved the jars outside.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "倒在院子裡，下雨一淋就會燙人。要知道哪一罐是石灰，才知道怎麼收。",
+      "en": "First we must know which one is lime.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "字條！昨天的髒水是我幫忙倒的，字條一定還在那裡。找到就知道了！",
+      "en": "I know where the labels are! We can find them.",
+      "listen": "labels",
+      "next": "h01"
+    },
+    "h01": {
+      "type": "narration",
+      "text": "碎皮堆旁邊有一片乾掉的白印子。你和小學徒蹲下來翻，希爾薇在旁邊看著，只准你們用樹枝，不准用手。翻到腿都麻了，樹枝底下黏著一小團溼溼的紙。",
+      "en": "You looked with sticks. You found some wet paper.",
+      "listen": "sticks",
+      "next": "h02"
+    },
+    "h02": {
+      "type": "narration",
+      "text": "希爾薇用鑷子把它拉開。四張字條都在！墨糊掉了，可是還看得出來：「麵粉」、「鹽」、「石粉」、「石灰」。小學徒高興得跳起來，喊得全紙坊都聽見。",
+      "en": "All four labels were there! You could still read them.",
+      "next": "h03"
+    },
+    "h03": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "excited",
+      "text": "找到了！全部找到了！我是不是救了大家？",
+      "en": "We found them all! Did I save everyone?",
+      "next": "h04"
+    },
+    "h04": {
+      "type": "narration",
+      "text": "大學徒看看四張字條，又看看遠遠的四個罐子。「那，」她問，「哪一張是哪一罐的？」小學徒的手停在頭上。他抓抓頭，說，他們至少知道裡面真的有石灰。",
+      "en": "\"Which label goes on which jar?\" the big girl asked.",
+      "listen": "which",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "師傅在地上畫了一條白線。大人站在那一邊，你們站在這一邊。小龍站得最遠，還是連打了四個噴嚏。",
+      "en": "The adults stood behind a white line. The dragon sneezed four times.",
+      "listen": "sneezed",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "平常要分鹽和麵粉，舔一下就知道了。今天不可以用舌頭，要用別的辦法。大學徒抱來一塊木板，把炭筆塞到你的手裡。",
+      "en": "Today you could not use your tongue.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "你來記。不可以寫「大概是鹽」，看到什麼就寫什麼。猜的，等一下再說。",
+      "en": "Write what you see. Do not guess yet.",
+      "listen": "guess",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "師傅和海瑟不知道哪一罐會咬手，就把每一罐都當成會咬手的。兩個人用布蒙住嘴巴和鼻子，臉離得遠遠的。海瑟端水，師傅用長湯匙舀一點點，一次只試一罐，試完就換一盆新的水。你睜大眼睛看，一格一格寫下來。",
+      "en": "They covered their mouths and noses. They tested one jar at a time.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "第一罐沉到底。第二罐變成糊，黏在湯匙上，甩都甩不掉。第三罐才攪了兩下，粉就不見了。小學徒喊：「被水喝掉了！」你差一點照著寫下去，大學徒敲敲木板，你才改成：「攪一攪，不見了。」",
+      "en": "The third powder was gone! \"The water drank it!\" said the boy.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "三罐試完了。師傅的湯匙正要伸進第四罐，海瑟伸手攔住他。她看著你手上的木板，請你從頭念一遍給她聽。",
+      "en": "They tested three jars. Then Hather stopped the master.",
+      "listen": "stopped",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "四個罐子的紀錄",
+      "text": "【師傅說的】\n麵粉碰到水，會變成白白的糊，黏在湯匙上。\n鹽碰到水，攪一攪就看不見了。等水晒乾，鹽會再跑出來，變成亮亮的小方塊。\n石粉碰到水，不會糊，也不會不見，全部沉到底。滴一滴醋，會冒小泡泡。\n石灰最怕水，一碰到水就發燙，還會冒白煙。\n\n【看到的】\n一號罐子：沉到底，上面的水還是清的。滴醋，冒泡泡。罐子裡插著一枝木湯匙。\n二號罐子：變成糊，湯匙提起來，會拉出一條長長的絲。\n三號罐子：攪一攪，不見了。水跟沒有放東西一樣清。倒了一點水在黑盤子裡，放在窗臺上晒。\n四號罐子：還沒有試。\n\n【早上的事】\n班森說，他用的是有木湯匙的那一罐。師傅把煎餅拿來，在上面滴了一滴醋，也冒泡泡。\n\n【還沒有確定的】\n三號要等盤子裡的水晒乾，才算數。",
+      "questions": [
+        {
+          "id": "q4-four-white-jars-p01-1",
+          "level": "infer",
+          "prompt": "班森早上做煎餅，用的是哪一種粉？",
+          "choices": [
+            "石粉",
+            "麵粉",
+            "石灰",
+            "鹽"
+          ],
+          "answer": 0,
+          "explanation": "他用的是「有木湯匙的那一罐」，就是一號。一號沉到底，滴醋會冒泡泡，跟師傅說的石粉一樣。"
+        },
+        {
+          "id": "q4-four-white-jars-p01-2",
+          "level": "infer",
+          "prompt": "海瑟為什麼攔住師傅，不讓他試第四罐？",
+          "choices": [
+            "四號罐子已經空了，沒有粉可以試",
+            "四號跟二號一樣，碰到水會變成糊",
+            "她想等水晒乾以後再試一次",
+            "另外三罐都不是，剩下的就是石灰"
+          ],
+          "answer": 3,
+          "explanation": "一號跟石粉一樣，二號跟麵粉一樣，三號跟鹽一樣。四種粉裡，只剩石灰還沒有出現。"
+        },
+        {
+          "id": "q4-four-white-jars-p01-3",
+          "level": "interpret",
+          "prompt": "三號的水「跟沒有放東西一樣清」。那些粉到哪裡去了？",
+          "choices": [
+            "跟著水流到盆子外面了",
+            "還在水裡，只是看不見",
+            "被小龍打噴嚏吹走了",
+            "沉在盆子底下，黏住了"
+          ],
+          "answer": 1,
+          "explanation": "師傅說，鹽「攪一攪就看不見了」，「等水晒乾，鹽會再跑出來」。會再跑出來，就表示它一直在水裡。"
+        }
+      ],
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "四號不用試了，剩下的就是石灰。已經知道會燙人的東西，不要再去惹它。",
+      "en": "Stop. The last one is lime. We do not need to test it.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "她把一隻手套脫下來，翻過手背給你們看。那裡有一小塊皮，比旁邊的白，皺皺的，像一片小葉子。她說那時候她剛來紙坊，袋子破了，她沒有擦乾手就去撿。",
+      "en": "Hather showed an old mark on her hand.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "才一下子，我就好多天不能洗皮。還有一年下大雨，屋頂漏水，滴進石灰桶，桶子冒煙，旁邊的木板都燒黑了。",
+      "en": "One year, rain fell into the lime. The wood turned black.",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "班森看看自己的手，又看看地上的罐子。在架子上，一號的隔壁就是四號。他早上伸手的時候，要是再往右邊一點點，拿到的就是那一罐。他坐到草地上，好久都不想站起來。",
+      "en": "Benson sat down. The lime was next to his jar.",
+      "listen": "next",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第二天，你一起床就去看窗臺。黑盤子裡的水晒乾了，底下有一層亮亮的小顆粒。你靠近一點看，每一顆都方方的，連四個角都很清楚。三號真的是鹽。",
+      "en": "The water was gone. You saw small bright squares of salt.",
+      "listen": "salt",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "四罐都知道了，要寫新的字條。管墨的學徒拿著筆，說這次他要用洗不掉的墨，寫得又大又黑。海瑟在旁邊聽，搖搖頭。",
+      "en": "The boy wanted to write big, black words.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "寫得再大，我也看不懂，我又不認得字。以前哪一罐是什麼，我都是記位子的。",
+      "en": "I can't read. I only remember the places.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "管墨的學徒張大嘴巴。他昨天擦完架子，嫌有一罐缺了角不好看，就把罐子換過位子。他只想把架子弄得漂亮一點，沒有想到，有人是靠位子在認的。",
+      "en": "He had moved the jars. He wanted a pretty shelf.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "要怎麼做，才不會再有人拿錯罐子？",
+      "options": [
+        {
+          "text": "「每一罐都寫字，也畫圖。」",
+          "next": "c06"
+        },
+        {
+          "text": "「不能吃的東西，全部搬出廚房。」",
+          "next": "c07"
+        }
+      ]
+    },
+    "c06": {
+      "type": "narration",
+      "text": "麵粉畫麵包，鹽畫一條流汗的魚。輪到石灰，海瑟說她自己畫。她畫了一隻手，上面打一個大叉叉。師傅看了，說這一罐不應該放在廚房，就把它單獨鎖進外面的櫃子，海瑟在門上又畫了一隻手。石粉也搬回磨紙的桌子。",
+      "en": "You drew pictures. Hather drew a hand with a big X.",
+      "next": "c08"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "師傅把石粉搬回磨紙的桌子，石灰單獨鎖進外面的櫃子。櫃子的門上，海瑟自己畫了一隻手，打一個大叉叉。留在廚房的兩罐，你們寫了字，也畫了圖。麵粉畫麵包，鹽畫一條流汗的魚。",
+      "en": "The lime went into a locked box. You drew pictures, too.",
+      "listen": "locked",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "那塊煎餅，師傅拿去壓紙，風再大也吹不走。小龍繞著它聞了一圈，說這是牠這輩子第一次看到不想吃的煎餅。",
+      "en": "The master put the pancake on his papers. The wind could not move them.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "隔天，班森搶著再煮一次早餐。他先看圖，再看字，再去請海瑟來看一遍。煎餅軟軟的，好香，大家咬了一口，全部跑去喝水。他今天看得太仔細，鹽放了兩次。",
+      "en": "The new pancakes were soft. But he used the salt twice!",
+      "listen": "soft",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "pictures-on-jars",
+      "title": "罐子上有字，也有圖",
+      "entry": "紙坊的早餐煎餅硬得敲不破，因為班森拿錯了罐子。四罐都是白粉，字條被擦掉了，裡面還有一罐是石灰。大人在白線那一邊試，我在這一邊記。試了三罐，剩下的就知道了。海瑟不認得字，所以新的罐子都畫了圖。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        }
+      ]
+    }
+  }
+}

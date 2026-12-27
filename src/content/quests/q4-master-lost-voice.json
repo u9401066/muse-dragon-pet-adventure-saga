@@ -1,0 +1,1075 @@
+{
+  "questId": "q4-master-lost-voice",
+  "title": "師傅三天不能說話",
+  "grade": 4,
+  "curriculum": [
+    "國 Ab-II-2",
+    "國 Ac-II-3"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "小學徒",
+  "note": "師傅的聲音不見了，只好寫字條。每一張大家都看得懂，每一張都看錯。",
+  "needs": [
+    "done:m4-same-word"
+  ],
+  "cast": {
+    "paper-boy": "小學徒",
+    "girl": "大學徒",
+    "mill-master": "紙坊師傅",
+    "hather": "海瑟",
+    "finn": "芬恩",
+    "ink-wraith-restored": "漂亮的字"
+  },
+  "beats": [
+    {
+      "object": "paper-boy",
+      "at": "a01",
+      "until": "b01",
+      "objective": "小學徒拿著一張小紙條，在院子裡又叫又跳。去看看上面寫了什麼"
+    },
+    {
+      "object": "mill-master",
+      "at": "b01",
+      "until": "c01",
+      "objective": "師傅又寫了兩張字條。進紙坊去，幫大家看懂他要什麼"
+    },
+    {
+      "object": "dorm",
+      "at": "c01",
+      "until": "d01",
+      "objective": "第二天，大家把師傅抬到宿舍去了。跟過去看看"
+    },
+    {
+      "object": "voice-wraith",
+      "at": "d01",
+      "until": "e01",
+      "objective": "那團墨從紙上跑掉了。從紙坊門口開始，跟著地上的墨點走",
+      "trail": {
+        "mark": "pad",
+        "way": [
+          [
+            7,
+            9
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            9,
+            13
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            12,
+            17
+          ],
+          [
+            15,
+            17
+          ],
+          [
+            15,
+            20
+          ]
+        ],
+        "others": [
+          {
+            "mark": "boot",
+            "way": [
+              [
+                8,
+                9
+              ],
+              [
+                11,
+                9
+              ],
+              [
+                11,
+                8
+              ]
+            ],
+            "note": "是抬椅子的四個人踩的。腳印東倒西歪，中間還有一個地方，四個人都停下來喘氣。"
+          },
+          {
+            "mark": "hoof",
+            "way": [
+              [
+                15,
+                18
+              ],
+              [
+                16,
+                18
+              ],
+              [
+                16,
+                23
+              ]
+            ],
+            "note": "驢子的蹄印，旁邊掉了一截胡蘿蔔。墨水不吃胡蘿蔔。"
+          }
+        ]
+      }
+    },
+    {
+      "object": "mill-master",
+      "at": "e01",
+      "objective": "第三天早上，師傅的房間燈還亮著。把大家叫到紙坊裡面，聽他「說」"
+    }
+  ],
+  "adds": [
+    {
+      "id": "voice-wraith",
+      "kind": "npc",
+      "sprite": "ink-wraith-blank",
+      "name": "一團墨",
+      "at": [
+        15,
+        21
+      ],
+      "when": "before",
+      "talk": [
+        "一團黑黑的墨縮在路邊，圓圓的，看起來有一點害怕。"
+      ]
+    },
+    {
+      "id": "voice-board",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "字條牆",
+      "at": [
+        2,
+        6
+      ],
+      "room": "mill-hall",
+      "when": "after",
+      "talk": [
+        "牆上貼著十一張字條。每一張旁邊都有兩行小字：「我們以為」和「其實」。",
+        "最長的那一張寫滿了一整面。旁邊只補了一行：「這一張，大家都看懂了。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "mill-master",
+      "talk": [
+        "師傅的腰上掛著一塊木牌，寫著「先問我。」他的聲音好了，木牌還是沒有拿下來。",
+        "……水桶滿了。我是說，外面的，雨水桶。去看一下。對，就是那個意思。"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "我現在看字條都會先問：『什麼的水？』『誰的紙？』師傅說我好吵。可是他有笑。"
+      ]
+    },
+    {
+      "object": "hather",
+      "talk": [
+        "我才出門兩天！兩天！回來看見三條棉被在走路，裡面是師傅。"
+      ]
+    },
+    {
+      "object": "finn",
+      "talk": [
+        "那天坐在椅子上的，真的是師傅？我還跟他鞠躬了。……他有跟我點頭耶，很有國王的樣子。"
+      ]
+    },
+    {
+      "object": "dorm",
+      "talk": [
+        "門邊疊著三條厚棉被，已經晒過了。枕頭旁邊的小碟子裡，還有一顆沒人敢吃的蘿蔔糖。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "四月的第一天，風停了。前兩天的風好大，把晾在架子上的紙吹到溪裡去，雨也下個不停。今天一早，天空乾乾淨淨，屋簷下的大水桶裝得滿滿的，一滴一滴往外流。",
+      "en": "It was the first day of April. The wind stopped. The sun came out.",
+      "listen": "April",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你和小龍走到院子裡，晾架上還是空的。平常這時候，紙坊裡面應該有好多刮皮的聲音，沙，沙，沙。今天一點聲音也沒有，只有小學徒一個人跑過來，手上揮著一張小紙條。",
+      "en": "It was too quiet. The boy ran to you with a note.",
+      "listen": "quiet",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "excited",
+      "text": "放假了！師傅說今天放假！他寫的，你看！",
+      "en": "No work today! The master wrote it! Look!",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "紙條上有四個字：「今天不刮。」真的是師傅的字，又黑又直。刮皮的刀子全部放下來了。班森在草地上翻跟斗，凱雅躺在晾皮棚底下，說她要躺到中午。",
+      "en": "The note said, \"No scraping today.\"",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他為什麼用寫的？他的嘴巴呢？",
+      "en": "Why did he write it? Where is his voice?",
+      "listen": "voice",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "小學徒這才想起來。今天早上師傅走出來，張開嘴巴，裡面只有一點點風的聲音。他試了三次，臉都紅了，最後拿起筆，寫了這張字條。",
+      "en": "The master opened his mouth. No words came out.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "我就跑去問海瑟。她在溪邊收東西，要跟希爾薇去上游拿皮，後天早上才回來。水好大聲，我沒有全部聽到。",
+      "en": "I asked Hather. But the river was very loud.",
+      "listen": "river",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你問他聽到了什麼。小學徒扳著手指頭，很努力地想。「她說……三天……沒有好……看大夫。」他愈說愈慢，自己先嚇到了，手上的紙條都掉下去。",
+      "en": "\"Three days... not well... see a doctor,\" he said.",
+      "listen": "doctor",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "sad",
+      "text": "師傅是不是快要不行了？所以才讓我們放假？",
+      "en": "Is he very sick? Is that why we have no work?",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "班森的跟斗翻到一半，坐在地上不動了。凱雅也爬起來。海瑟和希爾薇已經走遠了，溪邊的路上看不到人。院子裡的八個人和一條幼龍，除了師傅，沒有一個是大人。",
+      "en": "Hather and Sylvie were gone. The only adult was the master.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "choice",
+      "prompt": "小學徒想去看師傅，又不敢一個人去。你怎麼跟他說？",
+      "options": [
+        {
+          "text": "「他剛剛還會寫字，沒有那麼嚴重。」",
+          "next": "a12"
+        },
+        {
+          "text": "「我們去看看他，看他需要什麼。」",
+          "next": "a13"
+        }
+      ]
+    },
+    "a12": {
+      "type": "narration",
+      "text": "「對喔，」小學徒擦擦鼻子，「快要不行的人，字不會寫得那麼直。」他把紙條撿起來，看了又看，彷彿多看幾遍，師傅就會好一點。",
+      "en": "\"You are right,\" he said. \"His writing is very good.\"",
+      "next": "a14"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "小學徒用力點頭。他說師傅平常都不說自己要什麼，喝湯喝到冷的，也不說，要幫他看著才行。他把紙條摺成小小的，放進口袋。",
+      "en": "\"He never tells us what he needs,\" said the boy.",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "紙坊的門開了一條縫，大學徒伸出頭來，對你們招手，要你們安靜。她的手上也有一張字條，墨還是溼的。",
+      "en": "The big girl opened the door. She had a new note.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "紙坊裡，師傅站在長桌旁邊，圍裙綁得好好的，臉色也很好。他看見你們，馬上指指桌上的字條，又指指門外。字條上有兩個字：「紙呢。」",
+      "en": "The master pointed at a note. It said, \"Paper?\"",
+      "listen": "paper",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "他要紙！他不能說話，當然要寫好多好多的字。快，去拿紙！",
+      "en": "He wants paper! He needs to write a lot. Go!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "choice",
+      "prompt": "你也跑去幫忙。你拿哪一種紙給師傅？",
+      "options": [
+        {
+          "text": "最貴的新皮紙",
+          "next": "b04"
+        },
+        {
+          "text": "一大疊寫壞的舊紙",
+          "next": "b05"
+        },
+        {
+          "text": "包醬瓜用的紙",
+          "next": "b06"
+        }
+      ]
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你從架子的最上面抱下一張新皮紙，雪白的，連一根毛都沒有。師傅看到，兩隻手一直揮。大家說，師傅果然捨不得用。",
+      "en": "You brought the best paper. He waved his hands.",
+      "next": "b07"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你抱來一大疊寫壞的紙，背面都還能寫。師傅看到，兩隻手一直揮。大家說，師傅寫字很講究，果然不肯寫在背面。",
+      "en": "You brought old paper. He waved his hands.",
+      "next": "b07"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你在廚房只找得到包醬瓜的紙，上面還有一圈醬油。師傅聞了一下，兩隻手一直揮。大家說，他連吃的都不想聞，真的病了。",
+      "en": "You brought paper from the kitchen. It smelled like pickles!",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "六個學徒跑了六趟，你也跑了一趟。紙愈疊愈高，把師傅的臉都遮住了，只看到一枝筆伸出來，在最上面那張寫了一個字，寫得好大：「水。」",
+      "en": "They brought more and more paper. Then he wrote, \"Water!\"",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "這個大家都懂。小學徒端來一杯，杯子只比雞蛋大一點。班森端來一杯，管墨的學徒怕太燙，端來兩杯，一杯熱的，一杯冷的。師傅喝了一杯，又指門外，又指那個「水」字。",
+      "en": "They all brought him water in small cups. He pointed outside again.",
+      "listen": "outside",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "他還要！他好渴！",
+      "en": "He wants more! He is so thirsty!",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "師傅一共喝了十四小杯水。他每喝完一杯，就用力搖頭，大家看他搖得那麼用力，就趕快再倒一杯。小龍坐在旁邊看，頭也跟著搖過來，搖過去。",
+      "en": "He drank fourteen small cups. He shook his head after every cup.",
+      "listen": "fourteen",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他的脖子會不會很癢？",
+      "en": "Is his neck itchy?",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "喝完第十四杯，師傅很快地走出門去，過了很久才回來。他的袖子溼了一大片，鞋子上都是泥。沒有人問他去做什麼，因為大家都以為自己知道，喝了那麼多水嘛。",
+      "en": "He went out quickly. He came back with mud on his shoes.",
+      "listen": "mud",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "天快黑的時候，他寫了第四張字條，貼在門上，還用手拍了兩下，要大家都看到：「明天早點。」",
+      "en": "That night, he put a note on the door.",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "早點……早點就是早餐啊。他想吃早餐！肚子餓就表示快好了，對不對？",
+      "en": "He wants breakfast! If he is hungry, he will get well!",
+      "listen": "hungry",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "narration",
+      "text": "大家一下子有了精神。凱雅說要做蘿蔔餅，班森說要煮三種粥。諾拉在旁邊把每一張字條都抄了一份，抄完一張，再抄一張一樣的，兩張對一對。她抬起頭，像要說什麼，廚房裡的鍋子已經乒乒乓乓響起來了。",
+      "en": "Everyone ran to the kitchen. Nora copied the notes.",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "大學徒沒有去廚房。她坐在燈下，拿出尺，畫了一張大大的表格。她說，海瑟不在，希爾薇也不在，照顧師傅，就要照規矩來。",
+      "en": "The big girl made a plan to take care of him.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "照顧師傅的值班表",
+      "text": "（大學徒排的，每個人都要簽名。）\n\n天亮：全部的人做早餐。師傅說要吃早點，所以要做很多。\n\n上午：小學徒倒水。看到杯子空了就倒，不要等他開口，因為他開不了口。\n\n中午：凱雅蓋被子。一次蓋一條，蓋到他流汗。\n\n下午：班森念故事給他聽。挑長的念，生病的人最怕無聊。\n\n晚上：管墨的學徒磨墨。墨要多磨一點，師傅今天寫了四張，明天可能更多。\n\n整天：諾拉抄字條。每一張抄兩份。\n\n【規矩】\n一、師傅要什麼，馬上去拿。\n二、不可以讓師傅拿重的東西。\n三、走路要小聲。小龍不可以打噴嚏。\n四、師傅的脾氣大家都知道，他很會客氣。所以他要是搖頭，就是不好意思，我們照做，不用停下來。\n五、三天沒有好，就去鎮上請大夫。\n\n（客人也有工作：幫忙看字條，看不懂的字問他。）\n\n（小學徒寫：我可以連倒水和蓋被子都做嗎？　大學徒寫：不可以，你會跌倒。）",
+      "questions": [
+        {
+          "id": "q4-master-lost-voice-p01-1",
+          "level": "infer",
+          "prompt": "師傅想說「不對」。哪一條規矩，會讓大家都不停下來？",
+          "choices": [
+            "第一條",
+            "第二條",
+            "第三條",
+            "第四條"
+          ],
+          "answer": 3,
+          "explanation": "第四條說，師傅搖頭「就是不好意思，我們照做，不用停下來」。要是他搖頭是說「不對」，照這條規矩，就沒有人會發現。"
+        },
+        {
+          "id": "q4-master-lost-voice-p01-2",
+          "level": "retrieve",
+          "prompt": "大學徒為什麼要排「全部的人做早餐」？",
+          "choices": [
+            "她看字條，覺得師傅想吃早點",
+            "小學徒說他早上肚子會很餓",
+            "海瑟出門以前交代她這樣做",
+            "她怕班森一個人會把粥煮壞"
+          ],
+          "answer": 0,
+          "explanation": "值班表寫：「師傅說要吃早點，所以要做很多。」那是從第四張字條「明天早點」來的。"
+        },
+        {
+          "id": "q4-master-lost-voice-p01-3",
+          "level": "interpret",
+          "prompt": "班森為什麼要挑長的故事來念？",
+          "choices": [
+            "他自己最喜歡長的故事",
+            "他想讓師傅快一點睡著",
+            "他們覺得師傅躺著會無聊",
+            "師傅寫字條說他想聽故事"
+          ],
+          "answer": 2,
+          "explanation": "表上寫：「挑長的念，生病的人最怕無聊。」這是大學徒自己想的，師傅沒有說過。"
+        }
+      ],
+      "next": "b17"
+    },
+    "b17": {
+      "type": "narration",
+      "text": "你也簽了名。小龍不會寫字，就按了一個腳印。燈吹熄了以後，你聽見師傅在外面走來走去，好像在搬什麼東西，還有水嘩啦倒掉的聲音。你想起來看看，翻個身，就睡著了。",
+      "en": "You heard water outside. But you were too sleepy.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第二天，天還沒有亮，長桌就擺滿了。蘿蔔餅、煎餅、三種粥、兩種醬瓜，中間還有一個蒸得歪歪的大饅頭，上面用紅豆排了兩個字：「快好。」",
+      "en": "The next morning, the table was full of food.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "師傅準時走出來，袖子捲得高高的，手上拿著一個布包。他看看外面的天，再看看滿桌子的早餐，站在那裡，眼睛眨了好幾下。",
+      "en": "The master came in. He looked at all the food.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "他坐下來，吃了一碗粥。小學徒把蘿蔔餅推過去，他也吃了。吃到第三種粥，他站起來，把刮刀一把一把收進布包，綁好，背在肩膀上，往門口走。",
+      "en": "He ate a lot. Then he put his knives in a bag.",
+      "listen": "knives",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "surprised",
+      "text": "師傅要走了！他把東西都收好了！",
+      "en": "He is leaving! He has his bag!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "他抱住師傅的腿，坐在他的鞋子上，怎麼拉都拉不開。師傅急得一直指門外的驢車，驢車的旁邊有一塊磨刀石。沒有人看驢車，大家都在看小學徒哭。",
+      "en": "The boy sat on his foot and cried.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "師傅只好把布包放下來，抓起筆，寫得好快。最後一筆還沒有寫完，紙上就跑出一團黑黑的墨，圓圓的一大塊，剛好壓在兩個字上面。你看到的，是這樣的一行：「我沒有要走，喉嚨●●。」",
+      "en": "He wrote a note. A black spot covered two words.",
+      "listen": "spot",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "小學徒一面哭，一面大聲念給後面的人聽：「我、沒、有、要……」他念到這裡，用袖子擦鼻涕，後面就聽不清楚了。",
+      "en": "The boy read it out loud. He was still crying.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "surprised",
+      "text": "沒有藥？他說他沒有藥！",
+      "en": "He has no medicine?",
+      "listen": "medicine",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "「沒有藥！」班森往廚房喊。「師傅沒有藥！」凱雅往院子喊。一句話傳了三個人，傳到管墨的學徒那裡，變成了「師傅沒有救了」。他手上的墨汁灑了一地。",
+      "en": "The words changed again and again.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "師傅拿起筆，寫「不用」。大學徒看了，眼睛都紅了，她說：「他說不用救他了。」師傅睜大眼睛，馬上又寫：「我沒病。」這一次大家看得很清楚，也都很懂。",
+      "en": "He wrote, \"I am not sick.\"",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "sad",
+      "text": "我外公生病的時候，也都這樣說。",
+      "en": "My grandpa said that, too.",
+      "listen": "grandpa",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "大學徒看了看值班表，把袖子捲起來。她說師傅不可以走路，要送到宿舍的床上去。四個人一人抓住一隻椅子腳，喊一、二、三。師傅手上還拿著筆，就這樣離開了地面。",
+      "en": "They put him in a chair. One, two, three, up!",
+      "listen": "chair",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "椅子走過院子",
+      "text": "抬椅子這件事，看起來很簡單。四隻腳，四個人，一人一隻。\n\n可是大學徒長得最高，凱雅長得最矮。椅子一離開地面，就往凱雅那邊斜過去。師傅馬上抱住椅背。班森說，凱雅，妳舉高一點。凱雅說，我已經舉到頭上了。\n\n他們走了七步，停下來換手。再走五步，管墨的學徒踩到自己的鞋帶。椅子轉了半圈，師傅本來對著宿舍，現在對著溪水。沒有人發現，大家又往前走了十步，走到了水桶旁邊。\n\n「不對，回頭！」大學徒喊。\n\n小學徒抱著三條棉被在後面追。他看不到路，只看得到棉被。小龍走在最前面，把尾巴舉得直直的，因為牠聽說，抬人的時候前面要有人舉旗子。\n\n這時候，芬恩剛好背著一捆稻草，從路上走過來。\n\n他看見一條龍舉著尾巴走在前面。後面是一張高高的椅子，四個人抬著，走得又慢又辛苦。椅子上坐著一個人，背挺得很直，手上拿著一枝筆，臉上沒有笑容。最後面還有一個人，抱著三條厚厚的棉被，連臉都不敢露出來。\n\n芬恩想了很久。他想，這一定是哪裡來的國王。\n\n他趕快把稻草放下來，脫掉帽子，彎下腰，頭低得快要碰到膝蓋。\n\n師傅看見了。他不能說話，兩隻手又都抓著椅子，不敢放。他只好對芬恩點了點頭。\n\n芬恩站在路邊，等到椅子轉彎不見了，才敢把帽子戴回去。",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "師傅在椅子上寫了一張字條，字抖得好厲害。到了宿舍，大學徒拿起來看：「放我下……米？」她抬起頭：「他嫌粥太稀，要我們多放一點米！」班森轉身就往廚房跑。",
+      "en": "He wrote a note on the chair. They read it wrong again.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "你覺得那個字怪怪的。「來」跟「米」長得有一點像，要是手抖了，中間那兩個小小的「人」就會黏在一起。你還沒有說完，凱雅已經把第一條棉被蓋上去。第二條。第三條。師傅只剩下一個頭露在外面。",
+      "en": "They put three blankets on him. You could only see his head.",
+      "listen": "blankets",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "師傅從棉被底下伸出一隻手，又寫了三個字：「讓我寫。」大學徒看了，心疼地把筆拿走。她說他寫了一個早上，手都寫到發抖了，不可以再寫。",
+      "en": "He wrote, \"Let me write.\" But she took his pen away.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "棉被動了一下。師傅看著屋頂，把上面的木頭從左邊數到右邊，才伸出一根手指，在床邊的灰塵上慢慢寫：「筆還我。」小學徒正好拿抹布來擦窗臺，一擦，就擦掉了。",
+      "en": "He wrote with his finger. The boy cleaned it away.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "班森開始念故事。那本故事很長，他念到第四頁，自己先睡著了，頭靠在師傅的棉被上。師傅把棉被一條一條推開，把最厚的那一條蓋在班森身上，走出門去，自己走回紙坊了。",
+      "en": "Benson read a story and fell asleep. The master walked back to work.",
+      "listen": "asleep",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "你站在門口，看著他走過去。他走得好快，比抬椅子的人快多了。諾拉把抄好的字條交給你，一共九張，旁邊的格子，是小學徒寫的。",
+      "en": "Nora gave you the nine notes.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "師傅的字條",
+      "text": "（諾拉抄字條。「聽懂的」是小學徒寫的。「後來」是大家一起寫的。）\n\n【第一天】\n第一張　今天不刮\n聽懂的：放假。　後來：師傅自己去晾紙，一個人晾了二十張。\n\n第二張　紙呢\n聽懂的：他要紙。　後來：給他一大疊，他抱出去了。\n\n第三張　水\n聽懂的：他要喝水。　後來：喝了十四小杯，走出去，回來袖子是溼的。\n\n第四張　明天早點\n聽懂的：他要吃早點。　後來：做了一桌，他看著外面的天。\n\n【第二天】\n第五張　我沒有要走，喉嚨●●\n聽懂的：他沒有藥。　後來：他指驢車。\n\n第六張　不用\n聽懂的：不用救他。　後來：哭了四個人。\n\n第七張　我沒病\n聽懂的：生病的人都這樣說。　後來：抬去宿舍。\n\n第八張　放我下來\n聽懂的：多放一點米。　後來：粥太稠，湯匙可以站在裡面。\n\n第九張　讓我寫\n聽懂的：他手痠。　後來：把筆收走。他自己走回紙坊，走得比抬椅子的人還快。\n\n（諾拉寫：第八張是「來」，我抄了兩次，兩次都是「來」。）",
+      "questions": [
+        {
+          "id": "q4-master-lost-voice-p02-1",
+          "level": "infer",
+          "prompt": "看「後來」那一格，第三張的「水」最可能是指什麼？",
+          "choices": [
+            "他覺得杯子裡的水太冷，想喝熱的",
+            "外面有水要處理",
+            "他想把地板上的墨全部洗乾淨",
+            "他要大家去溪邊提水回來煮"
+          ],
+          "answer": 1,
+          "explanation": "他喝了十四小杯，還是「走出去，回來袖子是溼的」。要是他想喝水，喝完就不用出去弄溼袖子了。"
+        },
+        {
+          "id": "q4-master-lost-voice-p02-2",
+          "level": "infer",
+          "prompt": "第一張「今天不刮」，師傅那天卻去晾了二十張紙。想想前兩天的天氣，他少寫了哪個字？",
+          "choices": [
+            "臉",
+            "牆",
+            "風",
+            "鍋"
+          ],
+          "answer": 2,
+          "explanation": "前兩天風好大，把紙吹走了。「今天不刮風」，就可以晾紙，所以師傅自己去晾了二十張。"
+        },
+        {
+          "id": "q4-master-lost-voice-p02-3",
+          "level": "interpret",
+          "prompt": "諾拉在最下面補了一行，她想說什麼？",
+          "choices": [
+            "小學徒聽懂的不對",
+            "她抄字條抄得比別人快",
+            "師傅的字寫得愈來愈漂亮",
+            "粥裡面應該多放一點米"
+          ],
+          "answer": 0,
+          "explanation": "聽懂的是「多放一點米」，諾拉卻寫「兩次都是『來』」。字是「放我下來」，跟米沒有關係。"
+        }
+      ],
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "可是，他要是沒有生病，為什麼不能說話？病得很重的人，才會這樣啊。",
+      "en": "But he can't speak. He must be very sick.",
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "girl",
+      "prompt": "大學徒還是很擔心。她的話，有一句跟字條表上寫的不一樣。",
+      "claims": [
+        {
+          "text": "師傅的喉嚨說不出話，從昨天早上就這樣了。"
+        },
+        {
+          "text": "他一點力氣也沒有，連路都走不動。",
+          "evidence": "walk",
+          "reply": "……比抬椅子的人還快？我們四個人抬他，抬到手都快斷了。那是抬好玩的嗎？"
+        },
+        {
+          "text": "第五張字條，有兩個字看不見。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cry",
+          "title": "第六張",
+          "quote": "哭了四個人。"
+        },
+        {
+          "id": "walk",
+          "title": "第九張",
+          "quote": "他自己走回紙坊，走得比抬椅子的人還快。"
+        },
+        {
+          "id": "rice",
+          "title": "第八張",
+          "quote": "粥太稠，湯匙可以站在裡面。"
+        }
+      ],
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "你們拿著字條回到紙坊。師傅在後面掃地，背對著你們。早上寫的第五張還留在長桌上，大學徒把它拿起來。「喉嚨怎麼了？」她說，「一定是很可怕的兩個字，師傅才會把它塗掉，不讓我們看。」",
+      "en": "You went back to the mill. \"He covered two words,\" she said. \"Are they terrible words?\"",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "narration",
+      "text": "你把字條接過來，對著窗戶一照。那裡什麼都沒有了。早上那一團圓圓的墨，現在變成一塊空白，連一點黑都不剩。墨水乾了會變淡，可是不會自己走掉。",
+      "en": "You looked again. The black spot was gone!",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "地上有！你看，一點，一點，一點，走到門外面去了！",
+      "en": "Look at the floor! Black dots! They go outside!",
+      "listen": "dots",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "墨點走過院子，繞過水坑，在路邊停下來。那一團墨縮得圓圓的，只有一個枕頭那麼大。牠看見你，往後退，退一步，就在草地上留下一個黑印子。牠嚇了一跳，趕快用身體去擦，愈擦愈黑。",
+      "en": "You found a ball of ink. It was afraid of you.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠是失名者。牠一直說對不起，說牠把人家的紙弄髒了。",
+      "en": "It lost its name. It keeps saying sorry.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "希爾薇不在。你回頭看，師傅拿著一枝長掃把，就站在紙坊門口看著你們，對你點了一下頭。你照希爾薇教的，先站遠一點，留一條可以退的路。墨團中間有一片白白的地方，那就是名字掉下來的位置。小龍張開翅膀，擋在你的前面。",
+      "en": "Sylvie was not here. The dragon stood in front of you.",
+      "listen": "front",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "battle",
+      "foe": "ink-wraith",
+      "tune": {
+        "level": 4
+      },
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "「我是一字，並非汙痕。」你念完，墨團停住了。牠把自己拉長，往左邊伸一筆，往右邊伸一筆，中間空出一個小小的門。門裡面，還有一張小嘴巴。",
+      "en": "You read its name. The ink changed its shape.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "牠變成了一個字，是「問」。每一筆都站得好好的，墨色又深又亮，這是你看過最漂亮的「問」。",
+      "en": "It became a word. The word was \"ask\".",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "ink-wraith-restored",
+      "text": "我以前也在一張紙上。有人把我擦掉，擦不乾淨，大家就說我是一塊髒東西。",
+      "en": "I was a word once. Somebody rubbed me out.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "牠說，牠在墨瓶裡躲了好多年。今天早上，牠看見師傅寫了好長的一行，字跟字排得那麼整齊，牠也想進去排隊。牠一靠過去，就壓到兩個字了。",
+      "en": "It wanted to stand with the other words. It sat on two of them.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "ink-wraith-restored",
+      "expr": "sad",
+      "text": "對不起，我把它們帶走了。還剩下一點點，不知道你認不認得。",
+      "en": "I am sorry. I took two words. Can you read them?",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "牠從自己的身體裡，倒出兩個壓壞的字，放在你的紙上。第一個字，左邊有一個「口」，右邊破得很厲害。第二個字很小，筆畫好少，只有一兩筆，彎下來，再一勾。",
+      "en": "The first word had a mouth on the left. The second was very small.",
+      "listen": "mouth",
+      "next": "r01"
+    },
+    "r01": {
+      "type": "recall",
+      "prompt": "師傅早上寫的是：「我沒有要走，喉嚨●●。」把那兩個字填回去。",
+      "answer": "啞了",
+      "tiles": [
+        "啞",
+        "了",
+        "破",
+        "斷",
+        "好",
+        "空"
+      ],
+      "notes": [
+        {
+          "title": "第一個字",
+          "quote": "左邊有一個「口」，右邊破得很厲害。"
+        },
+        {
+          "title": "第二個字",
+          "quote": "很小，筆畫好少。"
+        },
+        {
+          "title": "第一天早上的師傅",
+          "quote": "張開嘴巴，裡面只有一點點風的聲音。"
+        }
+      ],
+      "almost": [
+        {
+          "text": "好了",
+          "reply": "「好」的左邊是「女」。這個字的左邊，明明是一個「口」。"
+        },
+        {
+          "text": "破了",
+          "reply": "「破」的左邊是「石」。再看一次，這個字的左邊是「口」。"
+        }
+      ],
+      "miss": "還不對。先找左邊有「口」的字，再想想，師傅的喉嚨怎麼了。",
+      "explanation": "「啞」的左邊是「口」。喉嚨啞了，就是發不出聲音。休息幾天，少說話，通常就會慢慢好。",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "啞了！就這樣？我上次唱歌唱太久，也啞了，睡兩天就好了！",
+      "en": "Is that all? I lost my voice once. I sang too much!",
+      "listen": "sang",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "你把前面那幾個字連起來，再念一次：「我沒有要走，喉嚨啞了。」你想起那一桌早餐，三條棉被，還有哭了的四個人。你不知道應該先笑，還是先去道歉。",
+      "en": "\"I am not leaving. I lost my voice.\" That was all!",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "choice",
+      "prompt": "「問」字還站在草地上，不知道要去哪裡。你跟牠說什麼？",
+      "options": [
+        {
+          "text": "「你跟我回紙坊，那裡有很多紙。」",
+          "next": "d14"
+        },
+        {
+          "text": "「有一個人，現在很需要你。」",
+          "next": "d15"
+        }
+      ]
+    },
+    "d14": {
+      "type": "narration",
+      "text": "牠想了一下，問你，那裡的人會不會再把牠擦掉。你說，紙坊的人看到寫得好的字，連吃飯都會忘記。牠就捲起來，跳進你的口袋裡，一點也沒有弄髒。",
+      "en": "It jumped into your pocket. Your pocket was still clean.",
+      "next": "d16"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "「需要我？」牠的每一筆都站得更直了。牠說好多年沒有人需要牠了，大家一看到牠就去拿抹布。牠跳進你的口袋裡，一點也沒有弄髒。",
+      "en": "\"Somebody needs me?\" it said. It jumped into your pocket.",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "你跑回紙坊，請大學徒把筆還給師傅。大家圍過來，聽你念完第五張字條，一個一個張大嘴巴。小學徒問：「那……還要不要蓋棉被？」師傅寫了第十張字條，放在桌子中間：「都坐下。」",
+      "en": "You gave the pen back. The master wrote, \"Sit down, all of you.\"",
+      "listen": "pen",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "這一張，沒有人看錯，因為他自己先坐下來了。他一口氣喝掉一碗很稠的粥，拿出一張大紙，寫到你們都去睡覺，還沒有寫完。",
+      "en": "He took a big piece of paper. He wrote until late.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "第三天早上，六個學徒坐成一排，連班森都把頭髮梳好了。師傅的房間亮了一個晚上的燈。他走出來，把第十一張字條貼在牆上，正面寫得滿滿的，連邊邊都轉彎寫上去了。",
+      "en": "On day three, the master put up a very long note.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "師傅的喉嚨還是沒有聲音，大家就推你去念。你站到木箱上，清一清喉嚨，從第一個字開始念。",
+      "en": "He still had no voice. So you read it to everyone.",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "師傅寫滿一整面的那一張",
+      "text": "第一張，我寫「今天不刮」，少寫一個「風」。風停了，可以晾紙。你們去翻跟斗，我去晾紙。晾得還不錯。\n\n第二張「紙呢」，我是問，要晾的紙放在哪裡。你們給我一百多張。謝謝。\n\n第三張「水」，雨水桶滿出來了，快要流到晾皮棚底下。我喝完十四小杯，才出得了門。晚上我又去倒了一次。\n\n第四張，明天要早一點開始工作。早餐很好吃。蘿蔔餅明天可以再做。\n\n第五張，我的喉嚨啞了，前兩天風大，喊你們喊的。布包裡是刮刀，要請驢車的人帶去磨。\n\n第六張，不用哭。\n\n第七張，我沒病。\n\n第八張，是「來」。椅子抬得很好，下次先看路。\n\n第九張，寫字的手一點也不痠。沒有筆，才痠。\n\n字寫太短，是我不對。我平常話少，你們猜了好多年，都猜得很準，我就以為寫一個字也夠。\n\n可是有一件事，我要說。這兩天，我一直搖頭，一直搖頭。你們倒水，我搖頭。你們抬椅子，我搖頭。沒有一個人停下來問我：「師傅，是不是不對？」\n\n你們問一句，我點一下頭，就不用抬椅子了。\n\n不要替我想那麼多。先問我。\n\n還有，三條棉被太重了。",
+      "questions": [
+        {
+          "id": "q4-master-lost-voice-p03-1",
+          "level": "retrieve",
+          "prompt": "師傅的喉嚨為什麼會啞？",
+          "choices": [
+            "他喝了太多冷水，喝了十四小杯",
+            "他晚上去倒水，衣服溼了著涼",
+            "他寫字寫到太晚，沒有睡覺",
+            "風大的時候，他一直喊人"
+          ],
+          "answer": 3,
+          "explanation": "第五張的說明寫：「我的喉嚨啞了，前兩天風大，喊你們喊的。」"
+        },
+        {
+          "id": "q4-master-lost-voice-p03-2",
+          "level": "infer",
+          "prompt": "師傅說「我喝完十四小杯，才出得了門」。他那時候最急著要做什麼？",
+          "choices": [
+            "去把滿出來的雨水倒掉",
+            "去廚房叫大家不要再煮水",
+            "去宿舍躺下來休息",
+            "去溪邊找海瑟和希爾薇"
+          ],
+          "answer": 0,
+          "explanation": "雨水桶「滿出來了，快要流到晾皮棚底下」。他想趕快出去處理，大家卻一直倒水給他喝。"
+        },
+        {
+          "id": "q4-master-lost-voice-p03-3",
+          "level": "interpret",
+          "prompt": "師傅覺得，這兩天最重要的一個錯在哪裡？",
+          "choices": [
+            "學徒認得的字太少，看不懂他寫的字條",
+            "早餐做得太多，大家都吃不完",
+            "看見他搖頭，卻沒有人問他",
+            "刀子沒有拿去磨，皮就刮不乾淨"
+          ],
+          "answer": 2,
+          "explanation": "他寫：「我一直搖頭，一直搖頭……沒有一個人停下來問我。」他也說自己字寫太短，但是只要有人問一句，他點一下頭就好了。"
+        }
+      ],
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "你念完了，沒有人說話。大學徒走到牆邊，把值班表撕下來，看著第四條規矩，耳朵紅紅的。那一條是她自己寫的：「他要是搖頭，就是不好意思。」",
+      "en": "The big girl read her old rule. Her ears turned red.",
+      "listen": "rule",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "sad",
+      "text": "師傅，對不起。我看到你搖頭了，還叫大家不要停。",
+      "en": "I am sorry. I saw you shake your head.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我也有看到！他一直搖，一直搖。我以為他在跳舞。",
+      "en": "I saw it, too! I thought he was dancing.",
+      "listen": "dancing",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "師傅的肩膀抖了起來。大家嚇得站起來，小學徒已經要去拿棉被了，跑了兩步，又停下來。他轉過身，走到師傅前面，抬起頭，很認真地問。",
+      "en": "The master's shoulders moved up and down. The boy stopped and turned around.",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "師傅，你是不舒服，還是在笑？",
+      "en": "Master, are you sick? Or are you laughing?",
+      "listen": "laughing",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "師傅指指自己的嘴巴，點頭。他笑到沒有聲音，笑到要扶著桌子，眼淚都流出來了。小學徒也笑了，接著是班森。最後連諾拉都把臉藏在字條後面，紙一直抖。",
+      "en": "He was laughing! Soon everyone was laughing, too.",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "就在這時候，門碰的一聲打開。海瑟背著一捆皮站在門口，鞋子上都是上游的泥，後面跟著希爾薇。她看看牆上的字條，看看一桌子的蘿蔔餅，再看看笑到流眼淚的六個學徒。",
+      "en": "The door opened. Hather and Sylvie were back.",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "line",
+      "speaker": "hather",
+      "expr": "surprised",
+      "text": "你們在幹嘛？我不是說了，他啞了而已！少講話，多喝水，三天沒有好，再去看大夫！",
+      "en": "He only lost his voice! I told you!",
+      "listen": "told",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "大家慢慢轉過頭，看著小學徒。小學徒想了想，小小聲地說：「水那麼大聲，中間的我沒有聽到。」他停了一下，又說：「可是多喝水，我們有做到。」海瑟說：「是慢慢喝！」",
+      "en": "\"The river was loud,\" said the boy. \"But we gave him a lot of water!\" \"Slowly!\" said Hather.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "海瑟說的話，在紙坊裡愈傳愈奇怪。照先後排好，看看是怎麼變的。",
+      "items": [
+        "海瑟說「啞了而已」，水聲蓋過去",
+        "小學徒只聽到「看大夫」，嚇壞了",
+        "大學徒排好照顧師傅的值班表",
+        "「我沒有要走」，被聽成「沒有藥」",
+        "四個人抬椅子，把師傅送去宿舍"
+      ],
+      "hint": "從海瑟在溪邊說話開始想",
+      "explanation": "海瑟的話先被水聲蓋掉一半。小學徒聽見的只剩「三天、沒有好、看大夫」，大家就以為病得很重。所以看到布包，又聽到「沒有藥」，馬上把師傅抬到床上去。",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "narration",
+      "text": "你想起口袋裡還有一個字。「問」跳出來，在桌上站好，向大家鞠躬。師傅彎下腰，鼻子快要碰到桌子，先看牠的門，再看門裡面那張小嘴巴。他伸出手，又把手停住，先看著牠。",
+      "en": "The word \"ask\" jumped onto the table. The master looked at it.",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "line",
+      "speaker": "ink-wraith-restored",
+      "text": "你是要問我，願不願意留下來嗎？",
+      "en": "Do you want to ask me to stay?",
+      "listen": "stay",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "narration",
+      "text": "師傅點頭。他找來一塊小木牌，貼上一片白白的皮紙。「問」走上去，站在中間。師傅在前面寫了一個「先」，在後面寫了一個「我」，再點上一個圓圓的句號，把木牌掛在腰上。",
+      "en": "The word stood on a small board. Now the board said, \"Ask me first.\"",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "narration",
+      "text": "那天下午，風還是沒有來。大家把紙一張一張夾上晾架，這一次，每個人夾以前都先跑來問一句。師傅點頭，搖頭，點頭，點頭。到了晚上，他說他的脖子比喉嚨還要痠，用寫的。",
+      "en": "They asked him about everything. Now his neck was tired!",
+      "next": "e16"
+    },
+    "e16": {
+      "type": "narration",
+      "text": "第四天早上，你還在喝粥，師傅從外面走進來。他清了清喉嚨，發出一點沙沙的聲音，像在刮一張很乾的皮。大家全部放下湯匙，連小龍都坐直了。師傅說了兩個字。",
+      "en": "On day four, he opened his mouth. Everyone stopped eating.",
+      "next": "e17"
+    },
+    "e17": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "……紙呢？",
+      "en": "...Paper?",
+      "next": "e18"
+    },
+    "e18": {
+      "type": "narration",
+      "text": "六個學徒跳起來，跑了三步，又一起停住。大家轉過頭，看看他腰上的木牌，再看看他的臉。大學徒第一個開口。「師傅，」她說，「你是要紙，還是要問紙在哪裡？」",
+      "en": "They jumped up. Then they stopped and looked at the board.",
+      "next": "e19"
+    },
+    "e19": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "還是……你又要放假了？",
+      "en": "Or is it another day with no work?",
+      "next": "e20"
+    },
+    "e20": {
+      "type": "narration",
+      "text": "師傅看看晾架，看看你們，再看看鍋子。他拉開椅子，坐下來，把最後一塊蘿蔔餅夾到自己碗裡，用沙沙的聲音，把話說完：「先吃飯。紙，等一下再晾。」",
+      "en": "\"Eat first,\" he said. \"The paper can wait.\"",
+      "listen": "wait",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "ask-me-first",
+      "title": "師傅的木牌寫著「先問我」",
+      "entry": "師傅的喉嚨啞了三天，寫了十一張字條，我們前面九張幾乎都看錯。他一直搖頭，我們以為他在客氣，還抬他去宿舍蓋了三條棉被。跑掉的那團墨，原來是一個「問」字。現在它站在師傅的木牌上，前面一個先，後面一個我。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

@@ -28,6 +28,9 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   爸爸: 'william', 媽媽: 'mona', 露露: 'lulu',
   // 第二幕以後的人物；還沒畫好的先用墨線小人與姓名首字（docs/npc-list.md 第 7 節）
   波頓: 'boton', 葛羅: 'garo', 黛恩: 'dayan', 柯提: 'cobbler', 莉芙: 'liv', 貝嬸: 'beth', 葛蕾塔: 'greta', 霍克: 'hawk', 奈德: 'ned', 伯爵夫人: 'goose', 莫里: 'mori', 奧娜: 'ona', 瓦阿嬤: 'granny-wa', 諾姆: 'norm', 珊妮: 'sunny', 諾姆的妻子: 'norm-wife', 達克: 'dirk', 昆恩: 'quinn', 艾文: 'evan', 貝琪: 'becky', 柯爾: 'kole', 薇拉: 'vera', 布莉: 'brie', 古妮: 'gunni', 朵拉: 'dora', 杭特: 'hunt', 提爾: 'tir', 歐麗: 'ollie', 古斯: 'gus', 蒂爾達: 'tilda', 妮娜: 'nina', 佩姬: 'peggy', 胡戈: 'hugo', 巴提: 'barty', 巴尼: 'barney', 瑪姬: 'maggie', 歐格: 'ogg', 抄寫士: 'summer-scribe', 提諾: 'tino', 塔莎: 'tasha', 露薏阿嬤: 'luyi', 諾雅: 'noya', 尼爾: 'niall', 皮貨商人: 'trader',
+  // 四年級支線（docs/npc-list.md）
+  修推車的叔叔: 'cart-man', 第十隻山羊: 'tenth-goat', 小羅: 'luo', 瑪蓮老師: 'teacher-marlen', 皮特: 'pete', 掌舵的人: 'goat-boatman', 高個子漁夫: 'tall-fisher', 第四戶的爺爺: 'fourth-grandpa', 送籤的信差: 'slip-courier', 趕車的爸爸: 'cart-dad', 豆溝村的婆婆: 'bean-granny', 趕車家的女孩: 'pasture-visitor',
+  擋路的老樹: 'old-treant-blank', 坡下的老樹: 'old-treant-restored', 一團墨: 'ink-wraith-blank', 漂亮的字: 'ink-wraith-restored', 土裡的石牛: 'stone-ox-blank', 磨石粉的石牛: 'stone-ox-restored', 到處亂跑的石堆犬: 'cairn-hound-blank', 坐在路口的石堆犬: 'cairn-hound-restored', 石像鬼: 'gate-gargoyle-restored', 蹲著的石像鬼: 'gate-gargoyle-blank', 守雞舍的石像鬼: 'gate-gargoyle-restored', 躲在桶子後面的小妖: 'tankard-imp-blank', 伙房的酒杯小妖: 'tankard-imp-restored',
   石斗: 'grain-measure-restored', 守風的石像鬼: 'gate-gargoyle-restored', 舉著木板的盔甲: 'hollow-armor-blank', 放下手的盔甲: 'hollow-armor-restored', 請假的稻草騎士: 'straw-guard-restored', 北坡的老樹人: 'old-treant-restored', 石牛: 'stone-ox-restored', 小飛龍: 'parchment-wyvern-restored', 船首像: 'prow-siren-restored',
   蘇娜: 'suna', 丹尼: 'danny', 妲雅: 'daya', 老漁夫的太太: 'fisher-wife', 丹尼的太太: 'danny-wife', 補網蟹: 'net-crab-restored', 不肯退房的補網蟹: 'net-crab-restored',
   守著蘆花的老樹人: 'old-treant-restored', 看家的老樹人: 'old-treant-restored',
