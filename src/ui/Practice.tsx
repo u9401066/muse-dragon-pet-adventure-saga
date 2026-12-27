@@ -14,6 +14,7 @@ import { sound } from './audio.ts';
 import { handRound, handUnits, missedIn, practiceQuestions, type Source } from './content.ts';
 import { Hands } from './Hands.tsx';
 import { bankOf, needPacks } from './packs.ts';
+import { Unsent } from './Renewed.tsx';
 import { Ask } from './Ask.tsx';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { Jumps } from './Ribbon.tsx';
@@ -32,12 +33,12 @@ type Any = Question | Hand;
 
 export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手札進來時的分頁列；從封面進來沒有 */ head?: ReactNode; /** 接在選單下面的內容：寫錯的題 */ below?: ReactNode; save: SaveData | null; onAnswer: Answered; /** 回封面 */ onClose?: () => void }) {
   const [subject, setSubject] = useState<Subject>('chinese'), [grade, setGrade] = useState<number>(save ? levelAt(save.progress.subjects.chinese.reach) : 3), [unit, setUnit] = useState<string | null>(null), [source, setSource] = useState<Source>('all');
-  const [ready, setReady] = useState<number | null>(null), [failed, setFailed] = useState(false), [tries, setTries] = useState(0);
+  const [ready, setReady] = useState<number | null>(null), [failed, setFailed] = useState<unknown>(null), [tries, setTries] = useState(0);
   const [round, setRound] = useState<Any[] | null>(null);
   const story = save?.progress.story, offered = SOURCES.filter(([id]) => (id !== 'heard' || subject === 'english') && (id !== 'hand' || handSkills(subject, grade).length > 0)), kind: Source = offered.some(([id]) => id === source) ? source : 'all';
   useEffect(() => {
-    let live = true; setFailed(false);
-    needPacks([bankOf(grade)]).then(() => { if (live) setReady(grade); }, () => { if (live) setFailed(true); });
+    let live = true; setFailed(null);
+    needPacks([bankOf(grade)]).then(() => { if (live) setReady(grade); }, (e: unknown) => { if (live) setFailed(e ?? new Error('沒有說原因')); });
     return () => { live = false; };
   }, [grade, tries]);
   const all = useMemo(() => (ready === grade && kind !== 'hand' ? practiceSet(practiceQuestions(subject, grade, null, kind, story)) : []), [ready, subject, grade, kind, story]);
@@ -64,7 +65,7 @@ export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手�
         {chips('題目', offered, kind, setSource)}
         <label className="pick"><b>單元</b><select value={picked ?? ''} onChange={(e) => setUnit(e.target.value || null)}>
           <option value="">全部單元</option>{units.map(([id]) => <option key={id} value={id}>{UNIT.get(id) ?? id}</option>)}</select></label>
-        {failed ? <p>題目沒有下載成功。<button type="button" className="quiet small" onClick={() => setTries(tries + 1)}>再試一次</button></p>
+        {failed ? <Unsent why={failed} what="題目沒有下載成功。" onRetry={() => setTries(tries + 1)} />
           : ready !== grade ? <p className="soft">正在準備題目……</p>
           : <p className="soft">{count === 0 ? '這一科這個年級，還沒有這種題目。換一種試試看。' : kind === 'heard' && !all.some((q) => heardRef(q.id)) ? '你還沒讀過這個年級的故事，先用現場出的題目練習。讀過以後，故事裡的海語就會來這裡找你。' : kind === 'hand' ? '不選答案，自己動手寫、點、排、配。每次出的題目都不一樣。' : kind === 'lost' || kind === 'made' || kind === 'heard' ? '每次出的題目都不一樣。' : `現在有 ${count} 題可以練。`}</p>}
         {round && !round.length && <p role="status">這次沒有合適的題目。請換個單元再試一次。</p>}

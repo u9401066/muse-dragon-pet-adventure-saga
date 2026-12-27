@@ -1,0 +1,195 @@
+/** 開機與更新：首頁說得出為什麼打不開、換版時安靜提醒、出版前擋得住、出錯退得回去 */
+import { afterEach, describe, expect, test } from 'bun:test';
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Gone, patience, steadyJson, Unread } from '../assets/runtime/steady.ts';
+import { bootBody, LONG, SAY, SLOW } from '../scripts/boot.ts';
+import { heavy } from '../scripts/doctor.ts';
+import { breaks, judge, probes, readBack, shapeOf, type Shape } from '../scripts/release-check.ts';
+import { blockOf, CEILING, said } from '../scripts/weight.ts';
+import { parseSave, saveSchema } from '../src/save/schema.ts';
+import { defaultSave } from '../src/save/types.ts';
+import { editionFrom, faultOf, renewed } from '../src/ui/edition.ts';
+import { insideApp, Outside, outsideUrl } from '../src/ui/Outside.tsx';
+import { needPacks, packsFrom } from '../src/ui/packs.ts';
+import { Renewed } from '../src/ui/Renewed.tsx';
+import { Waiting } from '../src/ui/Sheets.tsx';
+import type { ZodTypeAny } from 'zod';
+
+const root = `${import.meta.dir}/..`;
+
+describe('一打開', () => {
+  const html = bootBody({ css: 'game-a.css', js: 'game-b.js', stamp: '版本 1' }), code = /<script>([\s\S]*?)<\/script>/.exec(html)![1]!;
+  /** 只有這幾樣東西的瀏覽器 */
+  const open = (books: Record<string, string> = {}) => {
+    interface El { id: string; text: string; style: Record<string, string>; onclick?: () => void; innerHTML: string; appendChild: (t: string) => void }
+    const make = (id: string): El => ({ id, text: '', style: {}, set innerHTML(_: string) { this.text = ''; }, get innerHTML() { return this.text; }, appendChild(t: string) { this.text += t; } });
+    const all = ['root', 'boot', 'boot-say', 'boot-kept', 'boot-again', 'boot-why'].map(make), timers: [() => void, number][] = [], heard: ((e: object) => void)[] = [];
+    let reloads = 0;
+    const el = (id: string) => all.find((e) => e.id === id) ?? null, win = { addEventListener: (_: string, f: (e: object) => void) => heard.push(f) } as unknown as { bootLost: () => void; bootOld: () => void };
+    new Function('document', 'localStorage', 'location', 'window', 'setTimeout', code)({ getElementById: el, createTextNode: (t: string) => t }, { getItem: (k: string) => books[k] ?? null }, { reload: () => reloads++ }, win, (f: () => void, ms: number) => timers.push([f, ms]));
+    return { el: (id: string) => el(id)!, win, after: (ms: number) => timers.filter(([, at]) => at === ms).forEach(([f]) => f()), error: (e: object) => heard.forEach((f) => f(e)), started: () => all.splice(1), reloads: () => reloads };
+  };
+  test('舊瀏覽器也看得懂這幾行；樣式擋不住第一句話', () => {
+    expect(code).not.toMatch(/=>|\blet\b|\bconst\b|`|\?\.|\?\?|\bclass\b/);
+    expect(html.indexOf('boot-say')).toBeLessThan(html.indexOf('game-a.css'));
+  });
+  test('太慢先說還在下載，更久才給按鈕；開始玩以後就不再出聲', () => {
+    const p = open(); p.after(SLOW);
+    expect(p.el('boot-say').text).toBe(SAY.slow); expect(p.el('boot-again').style.display).toBe('none');
+    p.after(LONG); expect(p.el('boot-again').style.display).toBe('inline-block');
+    p.el('boot-again').onclick!(); expect(p.reloads()).toBe(1);
+    const q = open(); q.started(); q.after(SLOW); q.error({ filename: 'https://a/game-b.js', message: 'x' });
+  });
+  test('抓不到與跑不動分開說，都有「再試一次」；先壞掉的才算數', () => {
+    const p = open(); p.win.bootLost(); p.after(SLOW);
+    expect(p.el('boot-say').text).toBe(SAY.lost); expect(p.el('boot-again').style.display).toBe('inline-block');
+    const q = open(); q.error({ filename: 'chrome-extension://x/a.js', message: '別人的錯' }); expect(q.el('boot-say').text).toBe('');
+    q.error({ filename: 'https://a.io/g/game-b.js', message: 'SyntaxError' });
+    expect(q.el('boot-say').text).toBe(SAY.old); expect(q.el('boot-why').text).toBe('SyntaxError');
+  });
+  test('真的有書才說「你的書還在」', () => {
+    for (const [books, shown] of [[{}, 'none'], [{ 'dragon-book-2': '{}' }, 'block']] as const) { const p = open(books); p.win.bootLost(); expect(p.el('boot-kept').style.display).toBe(shown); }
+  });
+});
+
+describe('換版', () => {
+  afterEach(() => { editionFrom(null); packsFrom(null); });
+  test('版本不同才算；平常一分鐘看一次，東西抓不到時馬上看；看不到不亂說', async () => {
+    let looks = 0, build: unknown = '開發中';
+    editionFrom(async () => { looks++; return { build }; });
+    expect(await renewed(false, 0)).toBe(false); build = '新的';
+    expect(await renewed(false, 30_000)).toBe(false); expect(looks).toBe(1);
+    expect(await renewed(false, 61_000)).toBe(true);
+    editionFrom(async () => { throw new Error('斷線'); }); expect(await renewed(true)).toBe(false);
+    editionFrom(async () => ({})); expect(await renewed(true)).toBe(false);
+  });
+  test('讀不懂不怪網路；換了版先說換版', async () => {
+    expect(await faultOf(new Error('Failed to fetch'))).toBe('net'); expect(await faultOf(new Gone('404'))).toBe('gone');
+    packsFrom(async () => ({ stories: [{ 新格式: 1 }], quests: [], banks: [], readings: [], tales: [], traces: [], folk: [], heard: [] }));
+    const why = await needPacks(['millstone']).then(() => null, (e: unknown) => e);
+    expect(why).toBeInstanceOf(Unread); expect(await faultOf(why)).toBe('unread');
+    const real = globalThis.fetch, was = { ...patience }; Object.assign(patience, { tries: 1 });
+    globalThis.fetch = (async () => new Response('<html>請先登入</html>')) as unknown as typeof fetch;
+    try { expect(await steadyJson('x').then(() => null, (e: unknown) => e)).toBeInstanceOf(Unread); } finally { globalThis.fetch = real; Object.assign(patience, was); }
+    editionFrom(async () => ({ build: '新的' })); expect(await faultOf(why)).toBe('renewed');
+    const say = (fault: 'renewed' | 'unread' | 'net') => renderToStaticMarkup(createElement(Waiting, { wait: { retry: () => undefined, fault }, onLater: () => undefined, onReopen: () => undefined }));
+    expect(say('renewed')).toContain('書有新的一版'); expect(say('renewed')).toContain('重新打開</button>');
+    expect(say('renewed')).not.toContain('網路'); expect(say('unread')).toContain('不是網路的問題');
+    expect(say('net')).toContain('網路好像斷了');
+  });
+  test('重新打開以前先存檔，存不進去就不重新打開；戰鬥、讀故事和大地圖都不看', () => {
+    const play = readFileSync(`${root}/src/ui/usePlay.ts`, 'utf-8');
+    expect(play).toMatch(/saveNow\(\)\) return tell\([^)]*\);\s+await reopen\(\)/);
+    expect(play).toContain("walk.where === 'zone' && trip.free ? zone.id : ''");
+    expect(renderToStaticMarkup(createElement(Renewed, { onOpen: () => undefined }))).not.toContain('等一下');
+  });
+  test('劇本與題庫的檔名帶內容指紋，程式照著清單拿', () => {
+    expect(readFileSync(`${root}/src/ui/main-packs.ts`, 'utf-8')).toContain('__PACKS__[id]');
+    expect(readFileSync(`${root}/scripts/build-demo.ts`, 'utf-8')).toContain('`${id}-${mark(s)}`');
+  });
+  test('只有在別的 App 裡打開才提醒，網址帶著給 LINE 的參數', () => {
+    const [line, fb, ig, safari, chrome] = ['Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Mobile/15E148 Safari Line/14.0.0', 'Mozilla/5.0 (Linux; Android 14) Chrome/120 Mobile Safari/537.36 [FB_IAB/FB4A;FBAV/440.0;]', 'Mozilla/5.0 (iPhone) AppleWebKit/605.1.15 Mobile/15E148 Instagram 300.0.0.1', 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1', 'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 Chrome/120.0 Mobile Safari/537.36'] as const;
+    expect([line, fb, ig, safari, chrome].map(insideApp)).toEqual([true, true, true, false, false]);
+    expect(outsideUrl('https://a.io/g/?debug=1#x')).toBe('https://a.io/g/?openExternalBrowser=1');
+    expect(renderToStaticMarkup(createElement(Outside, { used: true, agent: safari }))).toBe('');
+    expect(readFileSync(`${root}/README.md`, 'utf-8')).toContain('/?openExternalBrowser=1)');
+  });
+  test('新加的字，字型裡都有', () => {
+    const have = new Set(readFileSync(`${root}/src/ui/fonts/chars.txt`, 'utf-8'));
+    const text = ['Renewed', 'Outside', 'Sheets', 'usePlay'].map((f) => readFileSync(`${root}/src/ui/${f}.${f === 'usePlay' ? 'ts' : 'tsx'}`, 'utf-8')).join('');
+    expect([...new Set(text)].filter((c) => /[\u3400-\u9fff]/.test(c) && !have.has(c))).toEqual([]);
+  });
+});
+
+describe('出版前檢查', () => {
+  const was: Shape = { scripts: { q1: { beats: 2, nodes: { a: null, c: [{ text: '去河邊', next: 'x' }, { text: '回家', next: 'y' }] } } }, items: ['lamp'], foes: ['owl'], places: ['mill'] };
+  const now = (f: (s: Shape) => void): string[] => { const s = structuredClone(was); f(s); return breaks(was, s).map((b) => b.key); };
+  test('少了頁、換了選項順序、少了任務、物品、對手或地點都找得到', () => {
+    expect(now((s) => { delete s.scripts.q1; })).toEqual(['任務/q1']);
+    expect(now((s) => { delete s.scripts.q1!.nodes.a; s.scripts.q1!.beats = 1; })).toEqual(['任務/q1/段落', '任務/q1/a']);
+    expect(now((s) => { s.scripts.q1!.nodes.c!.reverse(); })).toEqual(['任務/q1/c/選項']);
+    expect(now((s) => { s.scripts.q1!.nodes.c!.pop(); })).toEqual(['任務/q1/c/選項']);
+    expect(now((s) => { s.scripts.q1!.nodes.c = [{ text: '回家吧', next: 'y' }, { text: '去河邊走走', next: 'x' }]; })).toEqual(['任務/q1/c/選項']);
+    expect(now((s) => { s.items = []; s.foes = []; s.places = []; })).toEqual(['物品/lamp', '對手/owl', '地點/mill']);
+  });
+  test('改字、改接到哪裡、加在後面都不擋；例外要寫原因和主人哪天同意才算', () => {
+    expect(now((s) => { const c = s.scripts.q1!.nodes.c!; c[0]!.text = '到河邊看看'; c[1]!.next = 'z'; c.push({ text: '等等', next: 'w' }); s.scripts.q1!.beats = 3; s.items.push('rope'); })).toEqual([]);
+    const found = [{ key: '物品/lamp', what: '' }], why = '換成新燈，讀檔時會補';
+    expect(judge(found, []).stop).toHaveLength(1);
+    expect(judge(found, [{ key: '物品/lamp', why, ok: '' }])).toMatchObject({ stop: found, blank: ['物品/lamp'] });
+    expect(judge(found, [{ key: '物品/lamp', why, ok: '主人 2026-12-28' }, { key: '對手/owl', why, ok: '主人 2026-12-28' }])).toMatchObject({ stop: [], idle: ['對手/owl'] });
+  });
+  test('現在的內容讀得出形狀，和自己比沒有差別', () => {
+    const s = shapeOf(root);
+    expect(Object.keys(s.scripts).length).toBeGreaterThan(500); expect(s.items.length).toBeGreaterThan(300); expect(s.places.length).toBeGreaterThan(40);
+    expect(breaks(s, s)).toEqual([]);
+  });
+  test('範例存檔自動放進每個選項與上限：舊的讀檔程式讀不懂或會弄丟的，都說得出是哪一格', () => {
+    const list = probes(saveSchema as unknown as ZodTypeAny, parseSave(defaultSave('小騎士', 3)));
+    expect(readBack(list, parseSave, parseSave)).toMatchObject({ unread: [], lost: [] });
+    // 0.6.14 的讀檔程式：加工最多兩次，也還沒有遇敵頻率
+    const old = (raw: unknown) => { const s = parseSave(raw) as unknown as { progress: { tempered: Record<string, number> }; settings: { encounterRate?: string } }; if (Object.values(s.progress.tempered).some((n) => n > 2)) throw new Error('too_big'); delete s.settings.encounterRate; return s; };
+    expect(readBack(list, parseSave, old)).toMatchObject({ unread: ['progress.tempered.*'], lost: ['settings.encounterRate'] });
+  });
+  test('打開要下載多少，說得出最大的幾塊', () => {
+    expect(blockOf('../node_modules/phaser/dist/phaser.esm.js')).toBe('phaser'); expect(blockOf('src/content/maps/millstone.json')).toBe('src/content/maps'); expect(blockOf('src/ui/art-list.ts')).toBe('src/ui/art-list.ts');
+    expect(said({ first: CEILING + 1, parts: { 主程式: 1024 }, biggest: [['phaser', 2048]] }).join()).toContain('phaser 2 KB');
+    const dir = mkdtempSync(`${tmpdir()}/weight-`), weigh = (first: number) => { writeFileSync(`${dir}/w.json`, JSON.stringify({ first, parts: {}, biggest: [] })); return heavy(`${dir}/w.json`).found; };
+    expect(weigh(CEILING)).toEqual([]); expect(weigh(CEILING + 1)[0]).toMatchObject({ must: true }); expect(heavy(`${dir}/none.json`).found).toEqual([]);
+    rmSync(dir, { recursive: true, force: true });
+  });
+});
+
+/** 在暫存資料夾裡用假的遠端走一次，絕不碰真的 origin */
+describe('出版與退版演練', () => {
+  const dir = mkdtempSync(`${tmpdir()}/publish-`), repo = `${dir}/repo`, far = `${dir}/far.git`;
+  // 提交時 git 會把真的倉庫寫在 GIT_DIR 等變數裡，一定要拿掉，不然會改到真的那一個
+  const clean = Object.fromEntries(Object.entries(process.env).filter(([k]) => !k.startsWith('GIT_'))) as Record<string, string>;
+  const sh = (cmd: string[], env: Record<string, string> = {}, cwd = repo) => { const p = Bun.spawnSync(cmd, { cwd, env: { ...clean, REMOTE: far, ...env } }); return { ok: p.exitCode === 0, out: `${p.stdout}${p.stderr}` }; };
+  const git = (...a: string[]) => sh(['git', ...a]).out.trim(), live = (f: string) => { const p = sh(['git', '-C', far, 'show', `gh-pages:${f}`]); return p.ok ? p.out : null; };
+  const publish = (...a: string[]) => sh(['bash', 'scripts/publish-web.sh', ...a]);
+  const write = (f: string, text: string) => writeFileSync(`${repo}/${f}`, text);
+  /** 打包第 n 版 */
+  const pack = (n: number, manifest = true) => {
+    rmSync(`${repo}/dist/web`, { recursive: true, force: true }); mkdirSync(`${repo}/dist/web/packs`, { recursive: true });
+    const own = manifest ? [`game-v${n}.js`, `part-v${n}.js`, `packs/mill-v${n}.json`, 'packs/same-v1.json'] : [`game-v${n}.js`, `part-v${n}.js`, 'packs/mill.json', 'packs/same.json'];
+    for (const f of own) write(`dist/web/${f}`, f.startsWith('game') ? `import("./part-v${n}.js")` : `${f} 第${n}版`);
+    write('dist/web/index.html', `<script src="game-v${n}.js">`);
+    if (manifest) { write('dist/web/version.json', `{"build":"v${n}"}`); write('dist/web/release.json', JSON.stringify({ commit: git('rev-parse', 'HEAD'), dirty: false, files: own }, null, 1)); }
+  };
+  const bump = (n: number) => { write('package.json', JSON.stringify({ version: `0.0.${n}`, scripts: { doctor: 'true', 'release-check': 'bash check.sh' } }, null, 2)); git('add', '-A'); git('commit', '-qm', `第 ${n} 版`); };
+  test('一版接一版：舊包不出版、上一版的程式與內容多留一版、退得回去、歷史只增不減', () => {
+    mkdirSync(`${repo}/scripts`, { recursive: true });
+    sh(['git', 'init', '-q', '--bare', far], {}, dir); git('init', '-q'); git('config', 'user.name', 't'); git('config', 'user.email', 't@t'); git('config', 'core.hooksPath', '/dev/null');
+    write('scripts/publish-web.sh', readFileSync(`${root}/scripts/publish-web.sh`, 'utf-8')); write('.gitignore', 'dist\nunread\n'); write('check.sh', '[ "$1" != saves ] || [ ! -f unread ] || exit 2\n');
+    // 第一版是還沒有 release.json 的舊格式，直接放上去
+    bump(1); pack(1, false); const env = { GIT_INDEX_FILE: `${dir}/i`, GIT_WORK_TREE: `${repo}/dist/web` };
+    sh(['git', 'add', '-A', '-f', '.'], env); const tree = sh(['git', 'write-tree'], env).out.trim(), first = git('commit-tree', tree, '-m', `網站版：0.0.1（來自 ${git('rev-parse', '--short=8', 'HEAD')}）`);
+    git('push', '-q', far, `${first}:refs/heads/gh-pages`);
+
+    bump(2); pack(2); bump(3); // 打包以後又有新的提交
+    const stale = publish(); expect(stale.ok).toBe(false); expect(stale.out).toContain('先執行 bun run web'); expect(live('index.html')).toContain('v1');
+    pack(3); const good = publish(); expect(good.out).toContain('多留'); expect(good.ok).toBe(true);
+    expect(live('index.html')).toContain('v3'); expect(live('packs/mill.json')).toContain('第1版'); expect(live('part-v1.js')).not.toBeNull();
+    bump(4); pack(4); expect(publish().ok).toBe(true);
+    expect(live('packs/mill-v3.json')).not.toBeNull(); expect(live('packs/mill.json')).toBeNull(); expect(live('part-v1.js')).toBeNull();
+
+    write('unread', ''); const no = publish('rollback'); expect(no.ok).toBe(false); expect(no.out).toContain('沒有退'); expect(live('index.html')).toContain('v4');
+    rmSync(`${repo}/unread`); const tip = sh(['git', '-C', far, 'rev-parse', 'gh-pages']).out.trim();
+    expect(publish('rollback').ok).toBe(true);
+    expect(live('index.html')).toContain('v3'); expect(live('version.json')).toContain('v3'); expect(live('part-v4.js')).not.toBeNull();
+    expect(sh(['git', '-C', far, 'log', '--format=%s', 'gh-pages']).out).toMatch(/^網站版：退回 0\.0\.3（來自 \w{8}）\n網站版：0\.0\.4/);
+    expect(sh(['git', '-C', far, 'merge-base', '--is-ancestor', tip, 'gh-pages']).ok).toBe(true);
+    const twice = publish('rollback'); expect(twice.ok).toBe(false); expect(twice.out).toContain('請從上面選一個');
+    // 再往前退到沒有 version.json 的那一版：也要讓開著的網頁知道換了
+    expect(publish('rollback', first).ok).toBe(true); expect(live('index.html')).toContain('v1'); expect(live('version.json')).toContain('退回');
+    rmSync(dir, { recursive: true, force: true });
+  }, 60_000);
+  test('腳本不強制推送，也不自動加標籤', () => {
+    const text = readFileSync(`${root}/scripts/publish-web.sh`, 'utf-8');
+    expect(text).not.toMatch(/push[^\n]*(--force|-f\b|\+)|git tag/);
+  });
+});

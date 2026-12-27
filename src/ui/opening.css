@@ -107,3 +107,12 @@
 
 /* 封面圖還沒到的時候 */
 .phone .jacket .on-the-way { position: absolute; left: 0; right: 0; top: 46%; margin: 0; text-align: center; color: #ecdcb4; animation: shot-in 1s 1.2s ease-out both; }
+
+/* 書有新的一版、請用手機的瀏覽器打開：小小一張，不擋路（Renewed.tsx、Outside.tsx） */
+.phone .renewed { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; padding: 6px 12px; font: 15px/1.5 var(--sans); color: var(--ink); background: #fff6dcf0; border-radius: 10px; }
+.phone .renewed p { flex: 1 1 150px; margin: 0; }
+.phone .renewed div { display: flex; gap: 8px; margin-left: auto; }
+.phone .renewed button { flex: none; min-height: 44px; padding: 2px 14px; font-size: 15px; box-shadow: none; }
+.phone .renewed input { width: 100%; min-height: 44px; font: 15px var(--sans); user-select: text; -webkit-user-select: text; }
+.phone > .renewed { position: absolute; z-index: 3; top: calc(var(--top) + 94px); left: 8px; right: 108px; }
+.phone:has(> .renewed) > :is(.overheard, .arrive) { visibility: hidden; }

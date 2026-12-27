@@ -189,7 +189,8 @@
 |---|---|
 | [playtest.md](playtest.md) | 試玩版怎麼執行、怎麼裝進 space |
 | [platform.md](platform.md) | 平臺、備用入口與容量 |
-| [packs.md](packs.md) | 走到哪一區才下載哪一區 |
+| [packs.md](packs.md) | 走到哪一區才下載哪一區、換版時怎麼辦、打開要下載多少 |
+| [rollback.md](rollback.md) | 新版出錯時怎麼退，出版前會自動擋下什麼 |
 | [standalone-plan.md](standalone-plan.md) | 能不能變成單機版：離線網頁、電腦版、手機 App 的比較與順序 |
 | [save-vault.md](save-vault.md) | 存檔放在哪裡、留幾份舊的、怎麼搬到別的裝置 |
 | [audit-structure.md](audit-structure.md) | 模組與疊床架屋檢查：現況、重複的地方、目標結構、給 Codex 的交件規則 |

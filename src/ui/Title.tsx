@@ -11,6 +11,8 @@ import { Credits } from './Credits.tsx';
 import { ForParents } from './ForParents.tsx';
 import { zones } from './content.ts';
 import { GAME } from './game.ts';
+import { Outside } from './Outside.tsx';
+import { Renewed } from './Renewed.tsx';
 import { STAMP } from './version.ts';
 import { BookName, COVER, Cover, Opening, SHOTS, useArt } from './Opening.tsx';
 
@@ -69,9 +71,9 @@ function Load({ slots, where, ready, onOpen, onRemove, onCarry }: { slots: Slot[
 /** 存檔關了聲音，按下去就不要先響一聲 */
 const quiet = (save: SaveData) => !(sound.chosen ?? save.settings.sound) || undefined;
 
-export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPractice, onNovel, onRemove, onRetry, onTake }: {
+export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPractice, onNovel, onRemove, onRetry, onTake, onRenew = null }: {
   slots: Slot[] | null; where: Backend['where']; ready: boolean; failed: boolean; error: boolean;
-  onOpen: (slot: number) => void; onNew: (slot: number) => void; onPractice: () => void; /** 翻開電子小說 */ onNovel: () => void; onRemove: (slot: number) => void; onRetry: () => void; onTake: ((slot: number, save: SaveData) => Promise<boolean>) | null;
+  onOpen: (slot: number) => void; onNew: (slot: number) => void; onPractice: () => void; /** 翻開電子小說 */ onNovel: () => void; onRemove: (slot: number) => void; onRetry: () => void; onTake: ((slot: number, save: SaveData) => Promise<boolean>) | null; /** 有新的一版時才有 */ onRenew?: (() => Promise<void>) | null;
 }) {
   /** 開場播完要做什麼：watch 回到選單，new 開新的一本 */
   const [opening, setOpening] = useState<'watch' | 'new' | null>(null);
@@ -122,6 +124,8 @@ export function Title({ slots, where, ready, failed, error, onOpen, onNew, onPra
       <h1 className="book-name"><span><BookName /><small>{GAME.tagline}</small></span></h1>
       <div key={leaf} className={`binding ${leaf}`}>
         {pages[leaf]()}
+        {leaf === 'front' && onRenew && <Renewed onOpen={() => void onRenew()} />}
+        {leaf === 'front' && <Outside used={used} />}
         {leaf === 'front' && <div className="choices">
           {last && !failed && <button type="button" className="quiet" onClick={() => turn('new')}>新遊戲</button>}
           {used && !failed && <button type="button" className="quiet" onClick={() => turn('load')}>讀取存檔</button>}

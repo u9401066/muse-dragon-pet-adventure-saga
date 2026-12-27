@@ -22,6 +22,7 @@
 - 會請瀏覽器把資料標成「不要自動清掉」（`navigator.storage.persist`）。火狐會跳出詢問，所以不主動問。
 - 一本壞掉，另外兩本照常打開；壞掉的原文不刪、不蓋。
 - 臨時出的題，錯題本最多留 500 題，滿了先放掉最舊的；題庫的題不限（`src/save/actions.ts` 的 `MADE_WRONG`）。
+- 存檔跟著瀏覽器走。在 LINE、Facebook、Instagram 裡打開時，封面會用小字提醒「用手機的瀏覽器打開，書才會一直在」，可以複製網址（`src/ui/Outside.tsx`）。那些 App 裡的存檔會留多久，真手機還沒有量過。
 - 規則在 `src/save/keep.ts`，存放在 `src/ui/vault.ts`，畫面在 `src/ui/Carry.tsx`，格式在 `src/save/carry.ts`。
 
 ## 還沒做
