@@ -1,3 +1,4 @@
+import { dimensions } from './dimensions.ts';
 /** 從專案根目錄執行。只寫報表，不會把機器檢查自動升為人眼通過。 */
 import { coverage } from './coverage.ts';
 import { board } from './board.ts';
@@ -71,15 +72,6 @@ function identity(file:string) {
     return {group:'streets/'+area,ref:[scale,streets.get(area),streets.get(id.replace(/-snow$/,'').replace(/-([b-d])$/,'-a'))]};
   }
   return {group:file.split('/').slice(1,3).join('/'),ref:[]};
-}
-// 常用 WebP 檔頭。這是尺寸篩查，完整解碼仍交給遊戲測試。
-function dimensions(data:Buffer){
-  if(data.length<30||data.toString('ascii',0,4)!=='RIFF'||data.toString('ascii',8,12)!=='WEBP')return;
-  switch(data.toString('ascii',12,16)){
-    case 'VP8X':return [1+data.readUIntLE(24,3),1+data.readUIntLE(27,3)];
-    case 'VP8 ':return [data.readUInt16LE(26)&16383,data.readUInt16LE(28)&16383];
-    case 'VP8L':return [1+(data.readUInt16LE(21)&16383),1+((data.readUInt32LE(21)>>>14)&16383)];
-  }
 }
 const bySha=new Map<string,string[]>(), byFamily=new Map<string,string[]>();
 const git=(...a:string[])=>execFileSync('git',a,{encoding:'utf8',maxBuffer:64*1024*1024}).trim().split('\n').filter(Boolean);
