@@ -1,3 +1,4 @@
+import { roomArt } from '../roomart069/art.ts';
 import type { Zone, ZoneObject } from '../../../src/content/schema.ts';
 import { reachable, roomZone, standTiles, TILE } from '../../../src/engine/map.ts';
 import { roomSpot } from '../craft049/workshop.ts';
@@ -10,15 +11,21 @@ export interface Furnishing {
   layer: 'wall' | 'floor' | 'prop'; solid: Cell[];
 }
 
-const aspect: Record<Art, number> = {
-  'rice-sacks': 1.9, 'grain-bin': 1.2, pallet: 2.2, winnow: 1.35, 'grain-spill': 2,
-  fern: 1, orchid: .8, 'herb-bundle': .8, persimmons: 1.3, basket: 1, quills: 1, tools: 1,
+const aspect: Record<Exclude<Art, keyof typeof roomArt>, number> = {
   boots: 104/184, books: 152/136, press: 1, bench: 192/104, rack: 512/384,
   dishes: 160/264, jars: 168/184, ladles: 136/144, winch: 1, paper: 320/256,
   rope: 104/88, sewing: 116/92, shelf: 184/232, mail: 144/168, shoes: 168/96,
   wool: 320/384, basin: 128/120, barrel: 128/176, crate: 168/192, net: 344/308,
   anchor: 188/232, hay: 240/256, lantern: 107/192, cloak: 168/185, bales: 330/217,
-  quilt: 168/166, yarn: 168/160, pots: 168/146, flowers: 168/187,
+  quilt: 168/166, yarn: 168/160, pots: 168/146,
+};
+// 左側量穀，右側記帳。木梯下方及左右麥袋前各留一條相通的走道。
+const granary: Partial<Record<Art, Cell>> = {
+  'rice-sacks': [2,4], 'grain-bin': [1,4], pallet: [1,8], basket: [8,3],
+  winnow: [2,7], 'grain-spill': [3,7], crate: [8,8],
+};
+const cellar: Partial<Record<Art, Cell>> = {
+  winch:[3,2], pallet:[8,5], rope:[3,3], crate:[4,7], 'grain-bin':[3,7], 'grain-spill':[4,6],
 };
 const hanging: Art[] = ['ladles', 'cloak', 'lantern', 'herb-bundle', 'tools', 'net'];
 
@@ -45,6 +52,8 @@ export function furnishings(zone: Zone, room: string): Furnishing[] {
   const { l, right, top, windows } = windowWall(map), bottom = map.rows.length - 2;
   const site = roomSpot(map, zone.id, room);
   const free = reachable(map);
+  const custom = room === 'granary-hall' && map.id === 'millstone' ? granary
+    : room === 'lower-cellar' && map.id === 'silent-granary' ? cellar : undefined;
   const protectedCells = new Set<string>();
   const protect = ([c, r]: Cell, w = 1, h = 1) => {
     for (let i = 0; i < w; i++) for (let j = 0; j < h; j++) protectedCells.add([c+i,r+j].join());
@@ -62,13 +71,15 @@ export function furnishings(zone: Zone, room: string): Furnishing[] {
     Math.abs(c - map.spawn[0]) > 1 && Math.abs(c - door) > 1;
   let walking = map;
   for (const [i, id] of design.items.entries()) {
-    const w = sizes[id], h = w / aspect[id], span = Math.ceil(w/TILE);
+    const w = sizes[id], h = w / (id in roomArt ? roomArt[id as keyof typeof roomArt].aspect : aspect[id as keyof typeof aspect]), span = Math.ceil(w/TILE);
     const west = l, east = right-span;
     const layer = hanging.includes(id) ? 'wall' : id === 'grain-spill' ? 'floor' : 'prop';
     if (layer === 'wall') {
       // 掛鉤貼北牆上樑。避開窗洞、原有高架、木梯及專屬的工坊掛件。
       for (let j = 0; j < right-l; j++) {
-        const c = i % 2 ? east-j : west+j, x = (c+.5)*TILE, y = top*TILE - 80 + h;
+        const lamp = id === 'lantern' && room !== 'throne-hall';
+        const c = lamp ? l + (j + map.spawn[0] - l - 2) % (right-l) : i % 2 ? east-j : west+j;
+        const x = (c+.5)*TILE - (room === 'granary-hall' && id === 'lantern' ? 5 : 0), y = top*TILE - 80 + h;
         if (windows.some(p => Math.abs(p-x) < w/2 + 19) ||
           result.some(p => p.layer === 'wall' && Math.abs(p.x-x) < (p.w+w)/2 + 3) ||
           (site && Math.abs(site.x-x) < (site.width+w)/2 && site.y-y < site.width) ||
@@ -81,7 +92,27 @@ export function furnishings(zone: Zone, room: string): Furnishing[] {
       continue;
     }
     // 南北兩端離主通道最遠。狹窄的房間只留小物，兩格寬的置物架不跨走道。
-    const slots: Cell[] = [];
+    const preferred = custom?.[id];
+    const slots: Cell[] = preferred ? [preferred] : [];
+    // 寬廳把用品挪到工作處旁。桌前仍可對話，入口的三格寬走道不動。
+    if (right - l >= 10 && ['books','paper','quills','sewing','persimmons','yarn','basket','rope','pots','winnow'].includes(id)) {
+      const host = map.objects.find(o => ['desk','table','table-bread','spindle','sacks','boat-hull'].includes(o.sprite));
+      if (host) {
+        const [a,b] = host.at, [cw,rh] = host.size ?? [1,1];
+        slots.push([a-1,b+rh-1],[a+cw,b+rh-1]);
+      }
+    }
+    // 手機只看得到隊伍左右各約四格。寬廳把兩組低矮物件收在入口的兩翼。
+    if (!custom && right-l >= 9 && h < TILE && (i === 1 || i === 2 || id === 'bench')) {
+      const col = i === 1 ? map.spawn[0]+2 : map.spawn[0]-1-span;
+      slots.push([col,bottom-1], [col,bottom]);
+    }
+    // 主線後昆恩和諾拉會站到窖內與書桌旁，兩側也要能走過。
+    for (let j=slots.length-1; j>=0; j--) {
+      const [c,r] = slots[j]!;
+      if (map.objects.some(o => o.kind === 'npc' && Math.abs(o.at[1]-r) <= 1 &&
+        o.at[0] >= c-1 && o.at[0] <= c+span)) slots.splice(j,1);
+    }
     const edge = i%2 ? east : west, other = i%2 ? west : east;
     const south = i%3 !== 0 && h < TILE;
     for (let j=0; j<=bottom-top; j++) {

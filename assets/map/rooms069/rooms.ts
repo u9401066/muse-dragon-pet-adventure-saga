@@ -7,7 +7,7 @@ export const sizes = {
   dishes: 42, jars: 39, ladles: 33, winch: 42, paper: 41, rope: 32, sewing: 29,
   shelf: 43, mail: 42, shoes: 38, wool: 40, basin: 36, barrel: 31, crate: 39,
   net: 43, anchor: 33, hay: 43, lantern: 22, cloak: 35, bales: 82, quilt: 35,
-  yarn: 32, pots: 33, flowers: 37,
+  yarn: 32, pots: 33,
 };
 
 export type Art = keyof typeof sizes;
@@ -19,7 +19,7 @@ export const rooms: Readonly<Record<string, ReturnType<typeof scene>>> = {
   'everlight/classroom': scene('indigo', 'mail', 'books', 'quills', 'orchid', 'paper'),
   'everlight/my-kitchen': scene('reed', 'ladles', 'basket', 'persimmons', 'jars', 'herb-bundle'),
 
-  'millstone/granary-hall': scene('straw', 'rice-sacks', 'grain-bin', 'pallet', 'basket', 'winnow', 'grain-spill', 'lantern', 'tools'),
+  'millstone/granary-hall': scene('straw', 'rice-sacks', 'grain-bin', 'pallet', 'basket', 'winnow', 'grain-spill', 'lantern', 'tools', 'crate'),
   'millstone/rose-home': scene('moss', 'herb-bundle', 'sewing', 'yarn', 'orchid'),
   'millstone/mill-hall': scene('straw', 'grain-bin', 'basket', 'winnow', 'rice-sacks', 'grain-spill', 'tools'),
   'millstone/schoolroom': scene('indigo', 'quills', 'paper', 'books', 'fern'),
@@ -56,7 +56,7 @@ export const rooms: Readonly<Record<string, ReturnType<typeof scene>>> = {
   'silent-granary/cellar': scene('slate', 'grain-bin', 'basket', 'winnow', 'grain-spill', 'lantern'),
   'silent-granary/bunk-hall': scene('reed', 'cloak', 'quilt', 'shoes', 'basin', 'bench', 'dishes'),
   'silent-granary/counting-room': scene('indigo', 'mail', 'quills', 'paper', 'grain-bin', 'lantern'),
-  'silent-granary/lower-cellar': scene('slate', 'winch', 'pallet', 'rope', 'crate', 'grain-bin', 'grain-spill'),
+  'silent-granary/lower-cellar': scene('slate', 'winch', 'pallet', 'rope', 'crate', 'grain-bin', 'grain-spill', 'lantern'),
   'thunder-cliff/stone-home': scene('reed', 'herb-bundle', 'pots', 'sewing', 'quilt'),
   'thunder-cliff/star-room': scene('indigo', 'quills', 'books', 'shoes', 'cloak'),
   'thunder-cliff/fire-house': scene('slate', 'lantern', 'boots', 'pots', 'bench', 'herb-bundle'),
