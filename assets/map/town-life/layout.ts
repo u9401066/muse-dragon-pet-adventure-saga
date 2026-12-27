@@ -13,7 +13,7 @@ export const layout: Record<string, readonly Setting[]> = {
   "parchment-mill": [["paper",288,446,43],["dye",240,852,39],["timber",1152,494,43],["clay",1416,468,32],["herb",648,324,27],["paper",192,782,43]],
   "cloud-pasture": [["wool",1080,804,46],["dye",888,756,39],["grain",120,350,37],["clay",888,420,32],["barrel",1128,324,44],["herb",264,900,27]],
   "old-ferry": [["barrel",312,590,44],["timber",144,638,43],["fish",192,398,53],["lamp",288,1166,27],["clay",432,1236,32]],
-  "north-store": [["grain",648,383,37],["bread",600,564,30],["barrel",96,660,44],["timber",96,756,43],["lamp",336,239,27]],
+  "north-store": [["grain",648,383,37],["bread",600,564,30],["barrel",168,660,35],["timber",96,756,43],["lamp",336,239,27]],
   "silent-granary": [["grain",264,335,30],["barrel",504,767,44],["grain",504,479,30],["timber",600,815,43]],
   "thunder-cliff": [["lamp",216,132,27],["stone",360,516,42],["timber",864,206,43],["barrel",192,638,44]],
   "sealed-library": [["paper",96,516,43],["dye",864,516,39],["lamp",672,350,27],["herb",672,420,27],["clay",840,590,32]],
