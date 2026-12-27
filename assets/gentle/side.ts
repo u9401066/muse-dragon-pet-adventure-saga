@@ -1,5 +1,6 @@
 /** 已核對的支線插圖中，這些畫面在安心模式改用當地遠景。 */
 export const side = new Set([
+  'q5-armor-goes-home--a01', // 小船裡獨坐的空盔甲
   'q5-empty-shoulders--a03', // 石巨人坐在山壁旁，雙手環抱膝蓋
   'q5-armor-goes-home--t02', // 空盔甲托起小鳥
   'q5-third-layer-spoon--b14', // 黑斗篷化成墨線
