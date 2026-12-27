@@ -1,0 +1,76 @@
+diff --git a/assets/map/living049/light.ts b/assets/map/living049/light.ts
+index 8c3147c4..0dddcf21 100644
+--- a/assets/map/living049/light.ts
++++ b/assets/map/living049/light.ts
+@@ -60,7 +60,11 @@ function shaft(scene:Phaser.Scene,map:Zone) {
+       g.quadraticCurveTo(-12,-31,0,-37);g.quadraticCurveTo(12,-31,12,-19);
+       g.lineTo(12,-2);g.closePath();g.fill();g.restore();
+       g.save();g.globalAlpha=strength;
+-      panes(g,floor,x,0,cool || map.ground==='snow',lean);
++      // 上下界已有漸層，左右用半影軟化；只在時辰改變時刷新這條小圖。
++      for (const offset of [-4,0,4]) {
++        g.globalAlpha=strength * (offset === 0 ? .48 : .26);
++        panes(g,floor,x+offset,0,cool || map.ground==='snow',lean);
++      }
+       g.restore();
+     }
+     ink.refresh();
+diff --git a/scripts/art-packs.ts b/scripts/art-packs.ts
+index 85aa59ce..717fa491 100644
+--- a/scripts/art-packs.ts
++++ b/scripts/art-packs.ts
+@@ -1,3 +1,4 @@
++import { catalog } from '../assets/map/rooms069/catalog.ts';
+ import { groupChapters } from '../assets/runtime/capacity/chapters.ts';
+ import { addArtGroups } from '../assets/runtime/capacity/groups.ts';
+ import { blocks } from '../assets/maps/boroughs/streets.ts';
+@@ -48,6 +49,11 @@ export function artPacks(): Record<string, string[]> {
+     const file = resolve(s!.url), used = where.get(key), name = camps.get(key.replace(/^npc-/, '')) ?? (party.has(key) ? 'map-party' : marks.has(key) && (used?.size ?? 0) < 2 ? 'map-marks' : used?.size === 1 ? `map-${[...used][0]}` : used ? 'map-common' : 'map-rest');
+     if (file.startsWith(`${root}/map/`) && !(pack.has(file) && pack.get(file) !== 'map-rest')) pack.set(file, name);
+   }
++  // 散在不同城鎮的舊陳設改放共用包，避免進屋要讀其他鎮的圖。新圖另在進屋才取用。
++  for (const {url} of Object.values(catalog)) {
++    const file = resolve(url);
++    pack.set(file, pack.has(file) ? 'map-common' : 'interiors');
++  }
+   for (const [file, name] of pack) if (!LAND_FILES.includes(file)) put(name, file);
+   // 人物按地區分小包。希爾薇與幼龍還會直接放進龍巢與手札的 img，保留獨立檔。
+   const faces = new Map<string, { part: number; bytes: number }>();
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 00e491a1..b23c7a1d 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -3,6 +3,8 @@ import { lettered, mapFont } from '../../../assets/map/lettering.ts';
+ import type { Move } from '../../engine/react.ts';
+ import { nudge } from './react.ts';
+ import { StreetLight } from '../../../assets/map/living049/light.ts';
++import { finishRoom } from '../../../assets/map/rooms069/floor.ts';
++import { dressRoom } from '../../../assets/map/rooms069/mount.ts';
+ import { dressWorkshop } from '../../../assets/map/craft049/workshop.ts';
+ import { dressAfter } from '../../../assets/map/after049/scene.ts';
+ import { neighbourScale } from '../../../assets/map/town048/people.ts';
+@@ -161,7 +163,9 @@ export class ZoneScene extends Phaser.Scene {
+     const { floor, scale } = room ? { floor: map, scale: 2 } : outskirts(map, SOUTH);
+     const ground = this.add.image(-side * TILE, -north * TILE, props.make(`${data.zone.id}-${room ?? 'ground'}`, () => {
+       const el = room ? drawRoom(map, scale, props.tile) : this.draft.take(map) ?? drawGround(floor, floor.rows.length + SOUTH, scale, props.tile);
+-      return finishFloor(el, map, room, north, this.textures, side, scale);
++      finishFloor(el, map, room, north, this.textures, side, scale);
++      if (room) finishRoom(el, map, room, scale);
++      return el;
+     })).setOrigin(0).setScale(1/scale).setDepth(-10);
+     this.motion = room || data.still ? null : new StreetMotion(this, map);
+     this.sunShadows = !room && pieces[map.id] ? new Shadows(this, () => this.daylight!.light) : null;
+@@ -177,7 +181,12 @@ export class ZoneScene extends Phaser.Scene {
+     if (room) dressWorkshop(this, map, data.zone.id, room);
+     if (room) this.clearAfter = dressAfter(this, map, room, data.completed, this.tinted);
+
+-    const at = safePosition(map, data.at);
++    // 只在移動副本上加家具碰撞。原圖留給開窗、光影和地板。
++    if (room) this.map = dressRoom(this, props, map, room, lights, img => {
++      const { x, y, displayWidth: w, displayHeight: h } = img;
++      this.covers.push({ img, l: x-w/2+5, r: x+w/2-5, t: y-h*img.originY+5, b: img.depth, hide: false, faded: .38 });
++    });
++    const at = safePosition(this.map, data.at);
+     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
+     this.groundTrail = room || data.still ? null : new GroundTrail(this, at[0], at[1], CYCLE.hero / 2, map);
+     this.party.interest = () => {
