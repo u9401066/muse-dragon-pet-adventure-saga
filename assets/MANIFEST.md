@@ -2832,6 +2832,12 @@
 | `scenes/m7-open-granary--a28.webp` | 〈葛蘭開倉煮粥〉a28 | 1080×720 WebP，不透明 | 201180 | `92e1e8d472e0950d55d766e648d1d52952e65b37f838608b2b8abb7ea1d7f53a` | ImageGen 原創、ImageMagick 製版。蘿絲把一塊小木牌擱在麥粥鍋邊，字朝向排隊的人。 |
 | `scenes/m7-read-the-road--c27.webp` | 〈五百個名字寫到天亮〉c27 | 1080×720 WebP，不透明 | 208338 | `ff0af6fa679dd8465853d0363add7e324ac9ba319af11940236237e785d36d9a` | ImageGen 原創、ImageMagick 製版。老梨樹下，希爾薇伸手摸摸頭上紅緞帶的結。 |
 | `scenes/m7-little-boats--b08.webp` | 〈小船名冊對上了門〉b08 | 1080×720 WebP，不透明 | 210034 | `f156f4fbba66eae7003f624cd090bc0a640395a17e1042f1500cc2e90210cfbc` | ImageGen 原創、ImageMagick 製版。晚梨村的長桌上，蒂莉把小船名冊的兩處錯字劃掉，在旁邊畫了一張吐舌頭的臉。 |
+| `scenes/q4-bell-company--a01.webp` | 〈大家輪流陪霧鐘聊天〉a01 | 1080×720 WebP，不透明 | 210226 | `b91a8c7868ed75509ec75a85cce8e79f484c85ffa3325313ef36d4c458a3742b` | ImageGen 原創、ImageMagick 製版。芬恩坐在林投樹下，對著半埋在沙裡的霧鐘講笑話。 |
+| `scenes/q4-bell-company--t01.webp` | 〈大家輪流陪霧鐘聊天〉t01 | 1080×720 WebP，不透明 | 205020 | `c04922bf18e76ff0055ffcd00ace95a790e44c13b0bbe6bd42c4c75bc006c317` | ImageGen 原創、ImageMagick 製版。芬恩剛說完，霧鐘就響了。拉斯笑得連湯匙都掉到草地上。 |
+| `scenes/q4-bottled-fog--b01.webp` | 〈芬恩賣瓶裝的霧〉b01 | 1080×720 WebP，不透明 | 219690 | `d3d4c3ce75a031f6f0f5a7ae3ed25694501dfcb9a13efb8a0a8af90803e21496` | ImageGen 原創、ImageMagick 製版。你湊到木牌前面，仔細瞧那四個大字底下的花邊。 |
+| `scenes/q4-bottled-fog--t01.webp` | 〈芬恩賣瓶裝的霧〉t01 | 1080×720 WebP，不透明 | 198734 | `d23c26a81836d3c42f4f01b54b0a7bc6ec9268d87c2397be638c2018fb6504b2` | ImageGen 原創、ImageMagick 製版。小水手拍了拍倒過來的空瓶子，芬恩伸出雙手接霧，幼龍指著地上。 |
+| `scenes/q4-counting-bowls--c02.webp` | 〈小學徒接著數碗〉c02 | 1080×720 WebP，不透明 | 174842 | `b96e4b17fcf381ff076b0bbf739fcf9f78a828101fac080d259c2a9c56567b41` | ImageGen 原創、ImageMagick 製版。小學徒的手停在第九個碗旁邊。最後那個有缺口的碗，裡面空空的。 |
+| `scenes/q4-bell-company--c02a.webp` | 〈大家輪流陪霧鐘聊天〉c02a | 1080×720 WebP，不透明 | 206814 | `bbee9ecb2dce979ae2936381f5d1ad04cf2751448d9aa3679e6c896c57a76348` | ImageGen 原創、ImageMagick 製版。你緊緊抱住晚鐘，小水手用指節輕輕碰了一下，幼龍張大了嘴。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
