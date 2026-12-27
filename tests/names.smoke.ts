@@ -75,9 +75,10 @@ test('孩子的名字全書只印在尾聲那一格，龍的名字不念出聲�
   expect(at('{dragon}').sort()).toEqual([`${GO}/b11f`, `${TABLE.quest}/n16`]);
   for (const key of [...at('{name}'), ...at('{dragon}')]) { const [id, n] = key.split('/') as [string, string]; expect(silent(undefined, scriptOf(id).nodes[n]!)).toBe(true); }
   expect(voiceLines()).not.toMatch(/\{(name|dragon)\}/);
-  // 除了劇本，畫面只有 desk 拿得到孩子的名字
+  // 除了劇本，畫面只有 desk 和電子小說拿得到孩子的名字；小說只拿來換劇本裡那一格的 {name}
   const ui = [...new Bun.Glob('src/{ui,host,engine}/**/*.{ts,tsx}').scanSync(`${import.meta.dir}/..`)].filter((f) => readFileSync(`${import.meta.dir}/../${f}`, 'utf8').includes('player.name'));
-  expect(ui).toEqual(['src/ui/App.tsx']);
+  expect(ui.sort()).toEqual(['src/ui/App.tsx', 'src/ui/book/Reader.tsx']);
+  expect(readFileSync(`${import.meta.dir}/../src/ui/book/Reader.tsx`, 'utf8').match(/player\.name|names\.name/g)).toEqual(['player.name']);
   // 幼龍叫對名字那一格：不印，也不說有幾個字
   expect(texts(scriptOf(GO).nodes.b03b!)).not.toMatch(/[一二兩三四五六七八九十]個字|\{/);
 });

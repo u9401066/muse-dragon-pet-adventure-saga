@@ -99,7 +99,7 @@ export default function Reader({ save, onClose }: { save: SaveData | null; onClo
   const box = useRef<HTMLDivElement>(null), spotNow = useRef(spot);
   const go = (next: Partial<Place>) => { spotNow.current = { ...spotNow.current, ...next }; keepPlace(spotNow.current); move(spotNow.current); };
   const now = open && spot.at ? spotOf(spot.at) : undefined, line = now ? LINES[now.side ? 1 : 0]! : [], i = now ? line.indexOf(now) : -1;
-  const names = { name: save?.player.name ?? '你的名字', dragon: save?.dragon.name ?? UNNAMED.dragon };
+  const names = { name: save?.player.name || UNNAMED.player, dragon: save?.dragon.name || UNNAMED.dragon };
   const turn = (id: string) => { setState('wait'); setOpen(true); setSide(!!spotOf(id)?.side); go(id === spotNow.current.at ? {} : { at: id, down: 0 }); };
 
   useEffect(() => {

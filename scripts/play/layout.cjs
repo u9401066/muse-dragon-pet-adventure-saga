@@ -75,6 +75,7 @@ if (require.main === module) {
       await p.locator('.book .go').first().click(); await p.locator('canvas').first().waitFor(); await p.waitForTimeout(1500);
       for (let i = 0; i < 6; i++) { const b = p.getByRole('button', { name: /^(接著走|知道了|繼續|出發)$/ }).first(); if (!await b.isVisible().catch(() => false)) break; await see('開場'); await b.click(); await p.waitForTimeout(400); }
       await see('地圖');
+      await p.locator('.dock button').first().waitFor(); // 等不到就算失敗，不可以當成沒有按鈕而少查一大半
       const dock = await p.locator('.dock button').count();
       for (let i = 0; i < dock; i++) {
         const b = p.locator('.dock button').nth(i); if (!await b.isVisible().catch(() => false)) continue;
