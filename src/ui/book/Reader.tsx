@@ -14,6 +14,7 @@ import { SIZES } from '../desk.ts';
 import { GAME } from '../game.ts';
 import { needPacks } from '../packs.ts';
 import { Plate } from '../Plate.tsx';
+import { Unsent } from '../Renewed.tsx';
 import { VOLUME } from '../saga.ts';
 import { keepPlace, place, type Place } from './shelf.ts';
 
@@ -95,7 +96,7 @@ function Contents({ at, side, onSide, onOpen }: { at: string | null; side: boole
 /** save：讀完全書的那一本存檔，照他走過的路排；沒有就走書裡的那一條 */
 export default function Reader({ save, onClose }: { save: SaveData | null; onClose: () => void }) {
   const [spot, move] = useState<Place>(place), [open, setOpen] = useState(false), [side, setSide] = useState(() => !!(spot.at && spotOf(spot.at)?.side));
-  const [state, setState] = useState<'wait' | 'ready' | 'lost'>('wait'), [again, retry] = useState(0);
+  const [state, setState] = useState<'wait' | 'ready' | { lost: unknown }>('wait'), [again, retry] = useState(0);
   const box = useRef<HTMLDivElement>(null), spotNow = useRef(spot);
   const go = (next: Partial<Place>) => { spotNow.current = { ...spotNow.current, ...next }; keepPlace(spotNow.current); move(spotNow.current); };
   const now = open && spot.at ? spotOf(spot.at) : undefined, line = now ? LINES[now.side ? 1 : 0]! : [], i = now ? line.indexOf(now) : -1;
@@ -105,7 +106,7 @@ export default function Reader({ save, onClose }: { save: SaveData | null; onClo
   useEffect(() => {
     if (!now) return;
     let live = true;
-    needPacks([now.leaf.pack]).then(() => { if (live) setState('ready'); }, () => { if (live) setState('lost'); });
+    needPacks([now.leaf.pack]).then(() => { if (live) setState('ready'); }, (e: unknown) => { if (live) setState({ lost: e }); });
     // 下一節先拿好，翻頁不用等
     const next = line[i + 1];
     if (next && next.leaf.pack !== now.leaf.pack) void needPacks([next.leaf.pack]).catch(() => { /* 翻到時會再試 */ });
@@ -116,7 +117,7 @@ export default function Reader({ save, onClose }: { save: SaveData | null; onClo
 
   const link = (to: Spot | undefined, text: string): ReactNode => <button type="button" className="quiet" disabled={!to} onClick={() => to && turn(to.leaf.id)}>{text}</button>;
   return <section className="sheet ebook" data-text={spot.size} data-print={now && now.volume >= 5 ? '' : undefined} aria-label="電子小說">
-    <header><button type="button" className="quiet" onClick={now ? () => setOpen(false) : onClose}>{now ? '目錄' : '闔上'}</button>
+    <header><button type="button" data-back className="quiet" onClick={now ? () => setOpen(false) : onClose}>{now ? '目錄' : '闔上'}</button>
       <h2>{now ? (now.side ? `外傳　${now.section.title}` : now.section.title) : GAME.name}</h2></header>
     <div className="scroll" ref={box} tabIndex={0} onScroll={(e) => {
       const el = e.currentTarget, far = el.scrollHeight - el.clientHeight;
@@ -129,7 +130,7 @@ export default function Reader({ save, onClose }: { save: SaveData | null; onClo
         : <><h1>{show(now.leaf.title)}</h1>
           {state === 'ready' ? <Page key={now.leaf.id} leaf={now.leaf} mine={save?.progress.story[now.leaf.id]?.ending ? save.progress.story[now.leaf.id] : undefined} names={names} proof={spot.proof} />
             : state === 'wait' ? <p className="soft">翻開書頁……</p>
-              : <><p>這一節還沒下載好，請確認網路。</p><button type="button" className="go" onClick={() => { setState('wait'); retry(again + 1); }}>再試一次</button></>}</>}
+              : <Unsent why={state.lost} what="這一節還沒送到。" onRetry={() => { setState('wait'); retry(again + 1); }} />}</>}
     </div>
     {now && <footer className="row">{link(line[i - 1], '上一節')}{link(line[i + 1], '下一節')}</footer>}
   </section>;

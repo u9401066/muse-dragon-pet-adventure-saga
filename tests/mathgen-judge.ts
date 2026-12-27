@@ -210,7 +210,7 @@ const FOUR: Judge = {
   lost: [
     [/由左往右算.*會算成多少/, (_, p) => leftward(sums(p))], [/老闆算/, (_, p) => leftward(sums(p)) - calc(sums(p))],
     [/原來是多少元/, ([a, b]) => a! * 10000 + b!], [/帳本少記/, ([a, b, c]) => a! * 10000 + b! - c!],
-    [/取到萬位，會變成/, ([a]) => a! - (a! % 10000)], [/對齊就相加。\d/, ([a, b]) => stacked(a!, b!)], [/這樣算/, ([a, b]) => a! * b! - stacked(a!, b!)],
+    [/取到萬位，會變成/, ([a]) => a! - (a! % 10000)], [/對齊就相加。還沒回來以前，\d/, ([a, b]) => stacked(a!, b!)], [/這樣算/, ([a, b]) => a! * b! - stacked(a!, b!)],
     [/三座糧倉/, (n) => total(n.slice(0, 3).map((x) => near(x, 10000) - (x - (x % 10000))))],
   ],
 };
@@ -459,8 +459,8 @@ const SEVEN: Judge = {
     [/^四邊形/, ([a, b]) => 2 * (180 - a! - b!)], [/摺痕/, ([a]) => 180 - a! - a!], [/實心長方體/, (_, _p, f) => { const h = heap(f).flat(), top = Math.max(...h); return total(h.map((x) => top - x)); }],
   ],
   lost: [
-    [/「負號」.*會算成多少/, (_, p) => calc(/正數。(.*?) 會/.exec(p)![1]!.replace(/−/g, ''))], [/「指數」/, (_, p) => { const [a, b] = plain(/乘法。(\S+) 會/.exec(p)![1]!).split('^').map(Number); return a! * b!; }],
-    [/「負負得正」/, (_, p) => { const s = /負的。(.*?) 會算成/.exec(p)![1]!, m = /\(−(\d+)\) × \(−(\d+)\)/.exec(s)!; return calc(s.replace(m[0], `(−${Number(m[1]) * Number(m[2])})`)); }],
+    [/「負號」.*會算成多少/, (_, p) => calc(/以前，(.*?) 會/.exec(p)![1]!.replace(/−/g, ''))], [/「指數」/, (_, p) => { const [a, b] = plain(/以前，(\S+) 會/.exec(p)![1]!).split('^').map(Number); return a! * b!; }],
+    [/「負負得正」/, (_, p) => { const s = /以前，(.*?) 會算成/.exec(p)![1]!, m = /\(−(\d+)\) × \(−(\d+)\)/.exec(s)!; return calc(s.replace(m[0], `(−${Number(m[1]) * Number(m[2])})`)); }],
     [/「負號」.*多多少/, (_, p) => { const s = /正數。(.*?) 會/.exec(p)![1]!; return calc(s.replace(/−/g, '')) - calc(s); }],
     [/括號直接擦掉/, (_, p) => calc(/擦掉。(.*?) 會/.exec(p)![1]!.replace(/[()]/g, ''))],
     [/只管括號裡的第一項/, (_, p) => { const m = /第一項。(\d+) − (\d+)\((\d+)x − (\d+)\) 在 x = (\d+)/.exec(p)!, [k, q, a, b, x] = m.slice(1).map(Number) as [number, number, number, number, number]; return k - q * (a * x - b) - (k - q * a * x - q * b); }],

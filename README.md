@@ -6,7 +6,7 @@
 
 給臺灣國小三年級到國一孩子的中古奇幻閱讀冒險 RPG
 
-[**開始玩**](https://u9401066.github.io/muse-dragon-pet-adventure-saga/)　·　[版本紀錄](CHANGELOG.md)　·　[文件總覽](docs/README.md)　·　[製作群](CREDITS.md)
+[**開始玩**](https://u9401066.github.io/muse-dragon-pet-adventure-saga/?openExternalBrowser=1)　·　[版本紀錄](CHANGELOG.md)　·　[文件總覽](docs/README.md)　·　[製作群](CREDITS.md)
 
 用手機直拿，打開網頁就能玩。不必安裝，也不用註冊。
 
@@ -62,12 +62,12 @@
 | 主線 | 201 份劇本 |
 | 支線 | 428 個 |
 | 路邊與小站故事 | 81 則 |
-| 中文文本 | 3,621,707 字 |
+| 中文文本 | 3,622,221 字 |
 | 故事裡的閱讀題 | 4,241 題 |
 | 戰鬥題庫 | 6,103 題，另有現場出題 |
 | 可以走進去的地方 | 32 處 |
 
-0.6.17 版的數字，由 `bun run stats` 更新。完整統計見 [docs/stats.md](docs/stats.md)。
+0.6.18 版的數字，由 `bun run stats` 更新。完整統計見 [docs/stats.md](docs/stats.md)。
 <!-- 統計結束 -->
 
 **已經完成**：三年級到國一的五卷主線，三、五年級的支線，四年級的第一批支線。

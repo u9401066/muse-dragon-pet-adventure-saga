@@ -13,6 +13,8 @@
 | [SPEC.md](../SPEC.md) | 功能規格、數值公式、資料模型 |
 | [ARCHITECTURE.md](../ARCHITECTURE.md) | 技術架構與模組邊界 |
 | [ROADMAP.md](../ROADMAP.md) | 先做什麼、做到什麼算完成 |
+| [`terrain-review.md`](terrain-review.md) | 地形複算：故事對群峰、水文、聚落的要求，和 Codex 的分工 |
+| [`roadmap-gap.md`](roadmap-gap.md) | 全作盤點：缺什麼、該重構什麼、哪一版做、不要做什麼、要主人決定的 |
 | [AGENTS.md](../AGENTS.md) | 協作規範，動手前必讀 |
 | [text-contract.md](text-contract.md) | 文字合約：改了故事的字，要看哪裡、怎麼蓋章、什麼時候擋 |
 | [CHANGELOG.md](../CHANGELOG.md) | 每一版改了什麼 |
@@ -153,7 +155,7 @@
 | [scene-objects.md](scene-objects.md) | 每個場景的人物、物件與觸發（自動產生） |
 | [quest-board.md](quest-board.md) | 任務頁與支線管理 |
 | [sky.md](sky.md) | 日夜、月相與真正的時間 |
-| [leave.md](leave.md) | 每個出題畫面怎麼先離開 |
+| [leave.md](leave.md) | 每個出題畫面怎麼先離開；手機返回與 Esc 怎麼退一層 |
 | [trigger.md](trigger.md) | 同一件事只演一次 |
 | [ui-kit.md](ui-kit.md) | 介面元件清單 |
 | [audio.md](audio.md) | 音效與音樂 |
@@ -167,6 +169,7 @@
 | 文件 | 內容 |
 |---|---|
 | [codex-tasks.md](codex-tasks.md) | 給 Codex 的工作包，先看這一份 |
+| [audit-engine.md](audit-engine.md) | 效能量測、引擎功能清單、畫面效果的做法與路線圖 |
 | [art-tasks.md](art-tasks.md) | 最早的美術任務單 |
 | [production-list.md](production-list.md) 🔒 | 製作總表：怪物、塔主、場景、人物 |
 | [scene-list.md](scene-list.md) 🔒 | 劇情插圖清單 |
@@ -191,9 +194,11 @@
 |---|---|
 | [playtest.md](playtest.md) | 試玩版怎麼執行、怎麼裝進 space |
 | [platform.md](platform.md) | 平臺、備用入口與容量 |
-| [packs.md](packs.md) | 走到哪一區才下載哪一區 |
+| [access.md](access.md) | 用鍵盤或讀屏玩：焦點放哪裡、Esc 關什麼、答完怎麼念 |
+| [packs.md](packs.md) | 走到哪一區才下載哪一區、換版時怎麼辦、打開要下載多少 |
+| [rollback.md](rollback.md) | 新版出錯時怎麼退，出版前會自動擋下什麼 |
 | [standalone-plan.md](standalone-plan.md) | 能不能變成單機版：離線網頁、電腦版、手機 App 的比較與順序 |
-| [save-vault.md](save-vault.md) | 存檔放在哪裡、留幾份舊的、怎麼搬到別的裝置 |
+| [save-vault.md](save-vault.md) | 存檔放在哪裡、留幾份舊的、怎麼搬到別的裝置；寫不進去、讀不出來、地圖出錯時怎麼辦；各版樣本存檔 |
 | [audit-structure.md](audit-structure.md) | 模組與疊床架屋檢查：現況、重複的地方、目標結構、給 Codex 的交件規則 |
 | [audit-assets.md](audit-assets.md) | 素材管理、健康檢查 `bun run doctor`，以及看到怪的地方怎麼回報 |
 | [muse-tasks.md](muse-tasks.md) | 給 Muse 的任務單 |

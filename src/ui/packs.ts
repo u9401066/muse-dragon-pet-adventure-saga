@@ -3,7 +3,7 @@ import { questZones, roadTales } from '../content/catalog.ts';
 import type { Pack } from '../content/pack.ts';
 import type { SaveData } from '../save/types.ts';
 import { levelAt, shares } from '../engine/reach.ts';
-import { again } from '../../assets/runtime/steady.ts';
+import { again, Unread } from '../../assets/runtime/steady.ts';
 import { addPack, towns, zones } from './content.ts';
 
 type Source = (id: string) => Promise<Pack>;
@@ -14,11 +14,13 @@ export const packsFrom = (s: Source | null, tools: (() => Promise<void>) | null 
 let kit: (() => Promise<void>) | null = null, ready: Promise<void> | null = null;
 const makers = (): Promise<void> => (ready ??= again(kit!).catch((e: unknown) => { ready = null; throw e; }));
 
+/** 內容和這一版的程式對不上時，說清楚是讀不懂，不是連不上 */
+const put = (id: string, p: Pack): void => { try { addPack(p); } catch (e) { console.error(`${id} 讀不懂`, e); throw new Unread(`讀不懂 ${id}`); } };
 const jobs = new Map<string, Promise<void>>();
 const one = (id: string): Promise<void> => {
   let job = jobs.get(id);
   // 失敗的不留著，下次可以再試
-  if (!job) jobs.set(id, (job = source!(id).then(addPack).catch((e: unknown) => { jobs.delete(id); throw e; })));
+  if (!job) jobs.set(id, (job = source!(id).then((p) => put(id, p)).catch((e: unknown) => { jobs.delete(id); throw e; })));
   return job;
 };
 export const needPacks = async (ids: readonly string[]): Promise<void> => { if (source) await Promise.all([...[...new Set(ids)].map(one), ...(kit && ids.some((id) => id.startsWith('grade-')) ? [makers()] : [])]); };

@@ -7,6 +7,7 @@ import type { Book } from '../save/book.ts';
 import { sound } from './audio.ts';
 import { foes, places, zones } from './content.ts';
 import { START } from './flow.ts';
+import { gauge } from './gauge.ts';
 import { realm } from './realm.ts';
 import { World } from './world/index.ts';
 import { attire, hold, on, type Near, type PlaceMark, type SpotMark, type Travel } from './world/link.ts';
@@ -91,6 +92,7 @@ export function useWalk({ book, tell }: { book: RefObject<Book | null>; tell: (t
       on('guiding', setGuiding), on('near', setNear), on('place', setPlace), on('spot', setBeside), on('mark', setWayside),
       on('lost', () => { void book.current?.flush(); setLost(true); }),
       on('fps', (f) => {
+        gauge.note(f);
         if (meter.read().fps === Math.round(f)) return;
         meter.fps(f); stopStats?.(); stopStats = watchMedia(meter.read().fps);
       }),

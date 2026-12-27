@@ -16,7 +16,7 @@ function SpellBook({ bout: { round: { duel, rules, live }, clock: { limit, late 
   bout: Bout; choose: (air: Breath) => void; close: () => void;
 }) {
   const rows = spells.map((air) => ({ air, ...forecast(duel, rules, air) })), icons = useUrls(rows.map((row) => SKILL_ART[row.icon]!));
-  return <div className="spellbook" role="group" aria-label="選一種龍息" onKeyDown={(e) => { if (e.key === 'Escape') close(); }}>
+  return <div className="spellbook" role="group" aria-label="選一種龍息">
     <div className="spell-head">選一種龍息 {live && !late && limit !== null && <small>沙漏暫停</small>}<button type="button" onClick={close}>收起</button></div>
     {rows.map(({ air, name, dealt, effect }, i) => <button className="spell-choice" key={air} type="button"
       style={{ borderLeftColor: BREATH[air].color }} onClick={() => choose(air)}>

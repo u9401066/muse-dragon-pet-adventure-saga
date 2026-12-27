@@ -3,7 +3,7 @@ import { expect, test } from 'bun:test';
 import { shipsAt } from '../assets/map/harbor070/plan.ts';
 import { visited } from '../src/engine/chart.ts';
 import { arrival, atGate, gatesOf, isBlocked, reachable, routeTo, TILE } from '../src/engine/map.ts';
-import { closedTo } from '../src/engine/quest.ts';
+import { closedTo, unmet } from '../src/engine/quest.ts';
 import { defaultSave } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
 import { aimsOf, boardOf, viewOf } from '../src/ui/aims.ts';
@@ -23,6 +23,14 @@ test('三燈港有兩個城區，長明城有三個，主線的路線裡只有�
   for (const grade of [3, 4, 5, 6, 7]) expect(journey(grade).filter((z) => z.ward)).toEqual([]);
   expect(towns.length).toBe(zones.length - wards.length);
   for (const host of hosts) for (const w of of(host)) { expect([w.beats.length, w.story, hostOf(w)?.id]).toEqual([0, host.story, host.id]); expect(stopOf(w)).toEqual(stopOf(host)); }
+});
+
+test('序章剛開始、還沒遇見希爾薇：城區和長明城用同一章，不能因此當作早就認識她', () => {
+  const p = fresh().progress;
+  p.story[city.story] = { beat: 0, at: city.beats[0]!.at, ending: null, turns: [] } as never;
+  expect(unmet(city, p, zones)).toBe(true);
+  p.story[port.story] = done as never;
+  expect(unmet(city, p, zones)).toBe(false);
 });
 
 test('從城走進城區，再走回來，站的地方都走得動，也不會一到就又碰到出口', () => {

@@ -22,8 +22,8 @@ function Look({ q, onAnswer, onDone }: { q: Question; onAnswer: (choice: number)
       <p className="count">{memory.away ? '剛才這一題沒答對。再看一次，不用急。' : '「剛才這一題沒答對，我們再看一次。」希爾薇說，「不用急。」'}</p>
       <p className="prompt">{q.prompt}</p>
       {q.figure && <img className="figure" src={dataUri(q.figure)} alt="題目附圖" />}
-      <Choices choices={s.choices} answer={s.answer} picked={picked} done={done} onPick={(i) => { setPicked([...picked, i]); onAnswer(q.choices!.indexOf(s.choices[i]!)); }} />
-      {done && <p className="why">{q.explanation}</p>}
+      <Choices choices={s.choices} answer={s.answer} real={q.real} picked={picked} done={done} onPick={(i) => { setPicked([...picked, i]); onAnswer(q.choices!.indexOf(s.choices[i]!)); }} />
+      <div role="status">{done && <p className="why">{q.explanation}</p>}</div>
     </div>
     {done && <button type="button" className="go" onClick={onDone}>我懂了</button>}
   </>;

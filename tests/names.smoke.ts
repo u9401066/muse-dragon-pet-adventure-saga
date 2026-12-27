@@ -77,9 +77,9 @@ test('孩子的名字全書只印在尾聲那一格，龍的名字不念出聲�
   expect(voiceLines()).not.toMatch(/\{(name|dragon)\}/);
   // 除了劇本，畫面只有 desk 和電子小說拿得到孩子的名字；小說只拿來換劇本裡那一格的 {name}
   const ui = [...new Bun.Glob('src/{ui,host,engine}/**/*.{ts,tsx}').scanSync(`${import.meta.dir}/..`)].filter((f) => readFileSync(`${import.meta.dir}/../${f}`, 'utf8').includes('player.name'));
-  // 檢查面板要知道名字，才能從回報裡遮掉；遮不遮得乾淨由 doctor.smoke.ts 檢查
-  expect(ui.sort()).toEqual(['src/ui/App.tsx', 'src/ui/book/Reader.tsx', 'src/ui/peek.ts']);
-  expect(readFileSync(`${import.meta.dir}/../src/ui/peek.ts`, 'utf8').split('\n').filter((l) => l.includes('player.name')).map((l) => l.slice(0, 14))).toEqual(['const namesIn ']);
+  // 檢查面板和出錯頁的「複製回報」要知道名字，才能從回報裡遮掉；遮不遮得乾淨由 doctor.smoke.ts 檢查
+  expect(ui.sort()).toEqual(['src/ui/App.tsx', 'src/ui/book/Reader.tsx', 'src/ui/mishaps.ts']);
+  expect(readFileSync(`${import.meta.dir}/../src/ui/mishaps.ts`, 'utf8').split('\n').filter((l) => l.includes('player.name')).map((l) => l.slice(0, 22))).toEqual(['export const namesIn =']);
   expect(readFileSync(`${import.meta.dir}/../src/ui/book/Reader.tsx`, 'utf8').match(/player\.name|names\.name/g)).toEqual(['player.name']);
   // 幼龍叫對名字那一格：不印，也不說有幾個字
   expect(texts(scriptOf(GO).nodes.b03b!)).not.toMatch(/[一二兩三四五六七八九十]個字|\{/);

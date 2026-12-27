@@ -124,6 +124,10 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
   3. 增量 smoke + edge test（見下）
 - 題庫 JSON 變更時，額外跑該檔的 schema 驗證（只驗變更的題庫檔）。
 - Hook 總時長目標 < 30 秒；超過就縮小增量範圍，不加機器硬撐。
+  量法：`bun run precommit <檔名…>` 不必真的提交，最後一行印出秒數與 CPU 秒數（電腦忙的時候看後者）。
+  各種改動要幾秒、怎麼縮的，見 `docs/audit-structure.md`「提交檢查要多久」。
+- 一個地區一個地區各查各的檢查，用 `scripts/scope.ts` 的 `touched(地區)` 只看這次受影響的；代號與標題重複、
+  同地點同時幾條這類全書性質的，一律看全部。
 
 ### 增量測試判定方式
 
@@ -136,7 +140,8 @@ pre-commit 的增量 edge case test 與 smoke test，速度優先、抓大放小
 | `src/questions/**` | 該題庫檔 schema 驗證 + 載入 smoke |
 | `src/save/**`、`dev-saves/**`、`server/src/db/**` | 存檔讀寫 smoke + fixtures 載入/遷移 edge |
 | `src/ui/**` | 畫面 smoke（主要頁面能渲染） |
-| `src/content/**`、`assets/**` | 資料載入 smoke |
+| `src/content/**` | 資料載入 smoke；跟地區走的只看受影響的地區 |
+| `assets/**` | 圖有沒有登記 + 離它最近的測試 |
 | 共用型別/schema 變更 | 上述受影響模組全部（仍不跑無關模組） |
 | `scripts/proof*`、`data/canon/**`、`data/proof/**` | 文字合約 smoke |
 | 文件（`*.md`） | 不跑測試；登記過的設定集仍會比對原句 |

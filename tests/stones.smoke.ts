@@ -3,6 +3,7 @@ import { describe, expect, test } from 'bun:test';
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import { checkPlaces, loadWorld } from '../scripts/check-quests.ts';
+import { touched } from '../scripts/scope.ts';
 import { objectsOf } from '../src/engine/map.ts';
 import { choicesOf, pieced, scattered, settled, STONE } from '../src/engine/stones.ts';
 import { apply } from '../src/save/actions.ts';
@@ -51,6 +52,6 @@ describe('名字石', () => {
       expect([s.zone, shown?.at]).toEqual([s.zone, s.at]);
       z.objects.push(shown!);
     }
-    expect(checkPlaces(world).problems.map((p) => `${p.where}：${p.what}`)).toEqual([]);
+    expect(checkPlaces(world, touched).problems.map((p) => `${p.where}：${p.what}`)).toEqual([]);
   }, 120_000);
 });

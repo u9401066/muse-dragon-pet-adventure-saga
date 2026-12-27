@@ -47,8 +47,8 @@ export function FieldBook({zone, points, name, back}: Area & { name: string; bac
       })}
     </div>}
     <div className="row">
-      {entry && <button className="quiet" type="button" onClick={()=>choose(null)}>目錄</button>}
-      <button className="quiet" type="button" onClick={back}>回到地圖</button>
+      {entry && <button data-back className="quiet" type="button" onClick={()=>choose(null)}>目錄</button>}
+      <button data-back={!entry || undefined} className="quiet" type="button" onClick={back}>回到地圖</button>
     </div>
   </section>;
 }

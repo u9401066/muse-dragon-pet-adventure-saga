@@ -7,7 +7,8 @@ import { z } from 'zod';
 import type { WorkEvent } from '../engine/mastery.ts';
 import { reflex } from '../engine/dragon.ts';
 import { NAME_MAX, UNNAMED } from '../engine/names.ts';
-import { apply, SERVER_ONLY, type Content, type GameAction, type Refusal } from './actions.ts';
+import { apply, SERVER_ONLY, settle, type Content, type GameAction, type Refusal } from './actions.ts';
+import { EDITION } from './edition.ts';
 import { parseSave } from './schema.ts';
 import { defaultSave, ENCOUNTER_RATES, PACES, ROOMS, SEA_STEPS, TALK_MODES, TEXT_SIZES, type RoomSlug, type SaveData } from './types.ts';
 
@@ -16,7 +17,7 @@ const bare = <T extends string>(type: T) => z.object({ type: z.literal(type) });
 /** 前端可以送的動作；roam、work 不在這裡，送來會整批退回 */
 const breath = z.enum(BREATHS);
 const actionSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('answer'), id: text, choice: z.number().int().min(0).max(9), drill: z.literal(true).optional() }),
+  z.object({ type: z.literal('answer'), id: text, choice: z.number().int().min(0).max(9), drill: z.literal(true).optional(), strike: z.literal(true).optional() }),
   z.object({ type: z.literal('dictate'), id: text, text: z.string().max(80) }),
   z.object({ type: z.literal('hand'), id: text, text: z.string().max(400), duel: z.boolean().optional() }),
   z.object({ type: z.literal('autoSkills'), on: z.boolean() }),
@@ -52,7 +53,7 @@ export interface Batch { id: string; actions: GameAction[]; fresh?: { name: stri
 
 const KEEP = 20;
 const bump = (save: SaveData, now: Date, batches = save.sync.batches): SaveData =>
-  ({ ...save, sync: { ...save.sync, rev: save.sync.rev + 1, updatedAt: now.toISOString(), batches } });
+  ({ ...save, sync: { ...save.sync, rev: save.sync.rev + 1, updatedAt: now.toISOString(), batches, app: EDITION } });
 
 /** 結算前端送來的一批動作。raw 為資料庫裡的存檔（沒有就給 null）；格式不對會丟出錯誤，資料庫不要寫入 */
 export function settleBatch(raw: unknown, input: unknown, now: Date, content: Content): { save: SaveData; refused: (Refusal | null)[] } {
@@ -73,7 +74,8 @@ export function settleBatch(raw: unknown, input: unknown, now: Date, content: Co
 
 /** 每 30 分鐘排程：結算需求、決定牠去哪個房間（SPEC §2.3） */
 export function roamTick(raw: unknown, now: Date, content: Content, rng: () => number = Math.random): SaveData {
-  const save = apply(parseSave(raw), { type: 'tick' }, now, content).save, { needs, location, locationSince, sleeping } = save.dragon;
+  // 沒有人在玩的時候才輪到這裡，照離開的下限結算
+  const save = apply(settle(parseSave(raw), now, true), { type: 'tick' }, now, content).save, { needs, location, locationSince, sleeping } = save.dragon;
   if (sleeping) return bump(save, now);
   const stayed = now.getTime() - Date.parse(locationSince) >= 85 * 60_000; // 約三次排程
   let room = location;

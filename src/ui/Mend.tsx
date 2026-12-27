@@ -30,9 +30,9 @@ export function MendSheet({ zone, save, act, onClose }: { zone: Zone; save: Save
           <p className="soft">{coins < next.coins ? `這一份要 ${next.coins} 枚，你有 ${coins} 枚。不急，等你哪天想出再來。` : `這一份要 ${next.coins} 枚，你有 ${coins} 枚。不出也沒關係。`}</p></>}
     </div>
     <div className="row">
-      {!fresh && next && coins >= next.coins ? <><button type="button" className="quiet" onClick={onClose}>先不要</button>
+      {!fresh && next && coins >= next.coins ? <><button type="button" data-back className="quiet" onClick={onClose}>先不要</button>
         <button type="button" className="go" onClick={give}>出 {next.coins} 枚</button></>
-        : <button type="button" className="go" onClick={onClose}>{fresh ? '去看看' : '回去走走'}</button>}
+        : <button type="button" data-back className="go" onClick={onClose}>{fresh ? '去看看' : '回去走走'}</button>}
     </div>
   </section>;
 }

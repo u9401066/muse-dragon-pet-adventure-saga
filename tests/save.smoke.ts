@@ -54,7 +54,7 @@ test('落敗會記得：保留三分之一真名，餘燼用過就沒有，贏�
 
 test('立即存檔：沒有新動作也會寫一次', async () => {
   let wrote = 0;
-  const b: Backend = { where: 'device', read: async () => null, write: async () => { wrote += 1; }, remove: async () => {} };
+  const b: Backend = { where: 'device', read: async () => null, write: async () => { wrote += 1; }, remove: async () => {}, aside: null };
   const book = new Book(b, 0, defaultSave('小騎士', 3), content, () => {});
   expect(await book.saveNow()).toBe(true);
   expect(wrote).toBe(1);
@@ -147,8 +147,8 @@ describe('edge：結算', () => {
     for (let i = 0; i < 20; i++) d = run(d, T0, { type: 'pet' });
     expect([d.dragon.needs.bond, d.dragon.needs.mood]).toEqual([15, 100]);
   });
-  test('離線一個月停在下限；時鐘倒退不扣也不補；每日以臺北時間換日', () => {
-    expect(run(s, later(720), { type: 'tick' }).dragon.needs.hunger).toBe(5);
+  test('離線一個月小龍也不餓；時鐘倒退不扣也不補；每日以臺北時間換日', () => {
+    expect(run(s, later(720), { type: 'tick' }).dragon.needs.hunger).toBe(40);
     expect(run(s, later(-50), { type: 'tick' }).dragon.needs).toEqual(s.dragon.needs);
     expect([taipeiDate(new Date('2026-12-24T15:59:00Z')), taipeiDate(new Date('2026-12-24T16:00:00Z'))]).toEqual(['2026-12-24', '2026-12-25']);
   });
@@ -160,7 +160,7 @@ describe('edge：結算', () => {
     for (const type of ['feed', 'play', 'train'] as const) expect(apply(nap, { type }, T0, content).refused).toBe('sleeping');
     expect(run(nap, later(2), { type: 'tick' }).dragon).toMatchObject({ sleeping: true, needs: { energy: 50 } });
     expect(run(nap, later(5.5), { type: 'tick' }).dragon).toMatchObject({ sleeping: false, needs: { energy: 74 } });
-    expect(run(nap, later(720), { type: 'tick' }).dragon.needs.energy).toBe(5);
+    expect(run(nap, later(720), { type: 'tick' }).dragon.needs.energy).toBe(40);
   });
   test('找龍每次停留只加一次親密；工作只進希爾薇且每日封頂', () => {
     const away = run(s, T0, { type: 'roam', room: 'mo-fa-ta', line: '在書架後面探頭' });
@@ -258,7 +258,7 @@ describe('edge：寫入', () => {
   const make = () => {
     const box: { v: unknown; fail: number; ghost: boolean } = { v: null, fail: 0, ghost: false };
     const backend: Backend = {
-      where: 'device', read: async () => box.v, remove: async () => { box.v = null; },
+      where: 'device', aside: null, read: async () => box.v, remove: async () => { box.v = null; },
       write: async (_, d) => { if (box.ghost) { box.ghost = false; box.v = d; throw new Error('逾時'); } if (box.fail-- > 0) throw new Error('斷線'); box.v = JSON.parse(JSON.stringify(d)); },
     };
     let tick = 0;
@@ -334,7 +334,7 @@ describe('edge：伺服器結算（Muse space）', () => {
   });
   test('排程與孩子同時改存檔不衝突；逾時重送不漏也不重複', async () => {
     let row: unknown = null, lost = true;
-    const backend: Backend = { where: 'cloud', read: async () => row, write: async () => { throw new Error('不該整份寫入'); }, remove: async () => {},
+    const backend: Backend = { where: 'cloud', aside: null, read: async () => row, write: async () => { throw new Error('不該整份寫入'); }, remove: async () => {},
       send: async (_, b) => { row = JSON.parse(JSON.stringify(settleBatch(row, b, T0, content).save)); if (lost) { lost = false; throw new Error('逾時'); } return row; } };
     const book = new Book(backend, 0, s, content, () => {}, () => T0, 60_000);
     book.act({ type: 'win', foe: 'ox' }); await book.flush();
@@ -401,7 +401,7 @@ describe('smoke：詛咒物品', () => {
 
 test('存檔頁的時間：寫入成功才更新，失敗時保留上一次', async () => {
   let ok = true, now = new Date('2026-12-25T01:00:00Z');
-  const book = new Book({ where: 'device', read: async () => null, write: async () => { if (!ok) throw new Error('滿了'); }, remove: async () => {} }, 0, defaultSave('測試'), content, () => {}, () => now);
+  const book = new Book({ where: 'device', read: async () => null, write: async () => { if (!ok) throw new Error('滿了'); }, remove: async () => {}, aside: null }, 0, defaultSave('測試'), content, () => {}, () => now);
   const first = book.savedAt;
   expect(await book.saveNow()).toBe(true);
   expect(book.savedAt).toBe(now.toISOString()); expect(book.savedAt).not.toBe(first);

@@ -5,6 +5,8 @@
 export const patience = { tries: 4, stall: 12_000, wait: 500 };
 /** 檔案不在網站上，再試也沒有用 */
 export class Gone extends Error {}
+/** 收到了，內容卻讀不懂：不是連不上 */
+export class Unread extends Error {}
 const rest = (ms: number) => new Promise<void>((ok) => setTimeout(ok, ms));
 
 async function once(url: string): Promise<Blob> {
@@ -39,4 +41,7 @@ export async function again<T>(job: () => Promise<T>): Promise<T> {
     }
   }
 }
-export const steadyJson = async (url: string): Promise<unknown> => JSON.parse(await (await steady(url)).text());
+export const steadyJson = async (url: string): Promise<unknown> => {
+  const text = await (await steady(url)).text();
+  try { return JSON.parse(text); } catch { throw new Unread(`讀不懂 ${url}`); }
+};

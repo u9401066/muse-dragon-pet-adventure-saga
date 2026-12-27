@@ -71,7 +71,7 @@ export function StoneSheet({ stone, save, act, onClose }: { stone: Stone; save: 
     </div>
     {step === 'sort' && <div className="row">{misses > 1 && <button type="button" className="quiet" onClick={() => { setPlaced([0, 1, 2, 3]); sorted(); }}>幫我排好</button>}
       <button type="button" className="go" disabled={placed.length < 4} onClick={check}>排好了</button></div>}
-    {done && <button type="button" className="go" onClick={onClose}>{known ? '回去走走' : '收進手札'}</button>}
+    {done && <button type="button" data-back className="go" onClick={onClose}>{known ? '回去走走' : '收進手札'}</button>}
   </section></>;
 }
 

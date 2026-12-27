@@ -3,23 +3,18 @@ import { useEffect, useRef, useState } from 'react';
 import { levelOf, STAGE_NAME } from '../engine/growth.ts';
 import type { Kept } from '../save/keep.ts';
 import { zones } from './content.ts';
-import { forget, kept } from './vault.ts';
+import { saveFile } from './Take.tsx';
+import { asides, dropAsides, forget, kept, type Aside } from './vault.ts';
 import { packSave, unpackSave } from '../save/carry.ts';
 import type { SaveData } from '../save/types.ts';
 import type { Slot } from './Title.tsx';
 
-/** 檔名只寫第幾本和日期，不寫孩子取的名字 */
-async function saveFile(slot: number, save: SaveData): Promise<void> {
-  const d = new Date(), url = URL.createObjectURL(new Blob([await packSave(save)], { type: 'text/plain' }));
-  const a = Object.assign(document.createElement('a'), { href: url, download: `歸名物語存檔-第${slot + 1}本-${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}.txt` });
-  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 30_000);
-}
 const when = (iso: string) => new Date(iso).toLocaleString('zh-TW', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
 
 export function Carry({ slots, onTake, onBack }: { slots: readonly Slot[]; /** 放進空位；存不進去時回報 false */ onTake: ((slot: number, save: SaveData) => Promise<boolean>) | null; onBack: () => void }) {
   const [code, setCode] = useState<{ slot: number; text: string; copied: boolean } | null>(null), [paste, setPaste] = useState(''), [said, setSaid] = useState<{ good: boolean; text: string } | null>(null), [busy, setBusy] = useState(false);
-  const [old, setOld] = useState<Kept[]>([]), [wipe, setWipe] = useState(false);
-  useEffect(() => { void kept().then(setOld); }, []);
+  const [old, setOld] = useState<Kept[]>([]), [raws, setRaws] = useState<Aside[]>([]), [wipe, setWipe] = useState(false);
+  useEffect(() => { void kept().then(setOld); void asides().then(setRaws); }, []);
   const box = useRef<HTMLTextAreaElement>(null), empty = slots.findIndex((s) => s === null);
   useEffect(() => { if (code && !code.copied) { box.current?.focus(); box.current?.select(); } }, [code]);
   const copy = async (slot: number, save: SaveData) => {
@@ -45,7 +40,7 @@ export function Carry({ slots, onTake, onBack }: { slots: readonly Slot[]; /** �
     <p>把進度變成一段文字，貼到別的手機或網址，就能接著玩；也可以存成檔案，收在安全的地方。原來這一本還會留著。</p>
     {slots.map((s, i) => s && 'save' in s && <div key={i} className="lift"><p>第 {i + 1} 本　{STAGE_NAME[s.save.dragon.stage]} {levelOf(s.save.dragon.xp)} 級</p>
       <button type="button" className="quiet" aria-label={`複製第 ${i + 1} 本`} onClick={() => void copy(i, s.save)}>複製</button>
-      <button type="button" className="quiet" aria-label={`把第 ${i + 1} 本存成檔案`} onClick={() => void saveFile(i, s.save)}>存成檔案</button></div>)}
+      <button type="button" className="quiet" aria-label={`把第 ${i + 1} 本存成檔案`} onClick={() => void packSave(s.save).then((text) => saveFile('存檔', i, text))}>存成檔案</button></div>)}
     {slots.some((s) => s && 'save' in s) && <p className="soft">裡面有你取的名字和答題紀錄，請不要公開貼在網路上。「想一想」寫的字只留在這臺裝置，不會一起帶走。</p>}
     {!slots.some((s) => s && 'save' in s) && <p className="soft">這裡還沒有書可以帶走。</p>}
     {code && <><p role="status"><b>{code.copied ? `第 ${code.slot + 1} 本複製好了。` : '請長按下面這段文字，選「全選」，再按「複製」。'}</b></p>
@@ -56,14 +51,17 @@ export function Carry({ slots, onTake, onBack }: { slots: readonly Slot[]; /** �
         <button type="button" className="go" disabled={busy || !paste.trim()} onClick={() => void take(paste)}>{busy ? '正在搬…' : '搬進來'}</button>
         <label className="quiet file">打開存檔檔案<input type="file" accept=".txt,text/plain" disabled={busy} onChange={(e) => { const f = e.target.files?.[0]; e.target.value = ''; if (f) void f.text().then(take); }} /></label></>}
       {said && <p role="status" className={said.good ? '' : 'note'}>{said.text}</p>}</>}
-    {onTake && old.length > 0 && <><h3>以前的存檔</h3>
-      <p>每一本都會自動留下最近玩過的五天。拿回來會放進空位，不會蓋掉現在的書。</p>
+    {onTake && old.length + raws.length > 0 && <><h3>以前的存檔</h3>
+      {old.length > 0 && <p>每一本都會自動留下最近玩過的五天。拿回來會放進空位，不會蓋掉現在的書。</p>}
       {old.map((k) => <div key={k.book + k.at} className="lift"><p>{when(k.at)}<br />{STAGE_NAME[k.stage]} {k.level} 級　{zones.find((z) => z.id === k.place)?.name ?? '洛恩王國'}</p>
         <button type="button" className="quiet" disabled={busy || empty < 0} onClick={() => void take(k.text)}>拿回來</button></div>)}
-      {wipe ? <div className="lift"><p>要把這些舊存檔全部清掉嗎？正在玩的書不會動到。</p>
-        <button type="button" className="quiet" onClick={() => setWipe(false)}>留著</button>
-        <button type="button" className="quiet danger" onClick={() => { setWipe(false); void Promise.all([...new Set(old.map((k) => k.book))].map(forget)).then(() => kept()).then(setOld); }}>清掉</button></div>
+      {raws.map((r) => <div key={r.at + r.slot} className="lift"><p>{when(r.at)}<br />第 {r.slot + 1} 本　沒辦法翻開，先收起來的原檔</p>
+        <button type="button" className="quiet" onClick={() => saveFile('原檔', r.slot, r.text)}>帶走原檔</button></div>)}
+      {wipe ? <div className="lift"><p>要把這些舊存檔{raws.length > 0 && '和原檔'}全部清掉嗎？正在玩的書不會動到。</p>
+        <button type="button" data-back className="quiet" onClick={() => setWipe(false)}>留著</button>
+        <button type="button" className="quiet danger" onClick={() => { setWipe(false); void Promise.all([...[...new Set(old.map((k) => k.book))].map(forget), dropAsides()]).then(() => Promise.all([kept(), asides()])).then(([k, r]) => { setOld(k); setRaws(r); }); }}>清掉</button></div>
         : <button type="button" className="quiet" onClick={() => setWipe(true)}>清掉舊存檔</button>}</>}
-    <button type="button" className="quiet" onClick={onBack}>回去</button>
+    {/* 正在問要不要清掉：返回先收起這一問 */}
+    <button type="button" data-back={!wipe || undefined} className="quiet" onClick={onBack}>回去</button>
   </div>;
 }

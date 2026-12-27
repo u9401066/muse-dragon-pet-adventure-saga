@@ -8,6 +8,7 @@ import { closedTo } from '../../engine/quest.ts';
 import type { SaveData } from '../../save/types.ts';
 import { kingdom, scriptOf, talesOn, zoneNamed } from '../content.ts';
 import { boots, emit, hold, stick } from '../world/link.ts';
+import { still as calm } from '../motion.ts';
 import type { Zone } from '../../content/schema.ts';
 import { roadSuit, type Art } from './art.ts';
 import { suitOf, wornItems } from '../battle-art.ts';
@@ -33,7 +34,7 @@ export function LongRoad({ trek, art, save, free, hidden, onTown, onTale, onPost
 
   useEffect(() => {
     if (hidden) return;
-    const el = canvas.current!, g = el.getContext('2d', { alpha: false })!, still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || save.settings.reducedMotion;
+    const el = canvas.current!, g = el.getContext('2d', { alpha: false })!, still = calm() || save.settings.reducedMotion;
     const light = new RoadLight();
     const look: Look = { face: '-side', flip: false, gone: 0, walking: false, pet, suit, still };
     const view = { labelFont: `bold 16px ${mapFont('kai')}`, width: 0, height: 0, dpr: Math.min(2, window.devicePixelRatio || 1) };

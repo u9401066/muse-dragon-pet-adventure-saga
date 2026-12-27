@@ -5,14 +5,15 @@ import { remember } from '../../assets/map/memory/echoes.ts';
 import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
 import type { Zone } from '../content/schema.ts';
 import { objectsOf } from '../engine/map.ts';
-import { departure } from '../engine/quest.ts';
+import { departure, unmet } from '../engine/quest.ts';
 import { calmedIn } from '../engine/trigger.ts';
 import { aheadOf } from './ahead.ts';
 import { completedOf, freshIn, gateHint, grow, viewOf, type Aims } from './aims.ts';
-import { crops, folkAt, mendAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles } from './content.ts';
+import { crops, folkAt, mendAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles, zones } from './content.ts';
 import { mendSprites } from '../engine/mends.ts';
 import { plotSprites } from '../engine/plots.ts';
 import { gateOf, home, START, type Overlay } from './flow.ts';
+import { still } from './motion.ts';
 import { needPacks, zonePacks } from './packs.ts';
 import { markObject, marksIn, realm, roadsAt, talesIn, roadPages, traceSheets } from './realm.ts';
 import type { Notice } from './useNotice.ts';
@@ -31,7 +32,7 @@ const plotKeys = (zone: string): string[] => { const p = plotAt(zone); return p 
 /** 走進一個地區以前要先備好的圖 */
 const spritesOf = (z: Zone) => [
   ...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []),
-  ...[...objectsOf(z).flatMap((o) => [o, grow(o)]), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o)),
+  ...[...objectsOf(z).flatMap((o) => [o, grow(o)]), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].flatMap((o) => [bodyOf(o), ...(o.foe ? [`${o.foe}-blank`] : [])]),
   ...(folkAt(z.id)?.chores ?? []).flatMap((c) => c.after.sprite ?? []),
   ...traceSheets(traceFiles.find((t) => t.zone === z.id)?.traces ?? []),
   ...plotKeys(z.id), ...mendSprites(mendAt(z.id)).map(settle),
@@ -65,7 +66,11 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     land.current = art;
   };
   useEffect(() => on('ferry', offer => show({ kind: 'ferry', offer })), [show]);
-  useEffect(() => { hold.on = overlay !== null || wait !== null || where === 'title'; }, [overlay, wait, where]);
+  useEffect(() => {
+    hold.on = overlay !== null || wait !== null || where === 'title';
+    // 地圖被蓋住時停下來；戰鬥和路旁的影子照常，換地方的時候也要動
+    world?.cover(where !== 'title' && wait === null && overlay !== null && overlay.kind !== 'battle' && overlay.kind !== 'road');
+  }, [world, overlay, wait, where]);
 
   /** 走動時每 6 秒記一次位置；離開頁面時立刻寫入 */
   const mark = () => {
@@ -129,11 +134,12 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   /** 劇情走完一段後，把新出現或消失的東西換上 */
   const redress = () => {
     const z = inside.current;
-    if (spot.current === 'zone' && z.home && !departure(z, book.current!.save.progress).alone) world!.zoneScene.befriend();
+    if (spot.current === 'zone' && z.home && !unmet(z, book.current!.save.progress, zones)) world!.zoneScene.befriend();
     const now = looks(z);
     if (spot.current !== 'zone' || now === shown.current) return;
     shown.current = now;
     const v = view(inside.current);
+    world!.stir();
     world!.zoneScene.refresh({ zone: v, completed: completed(), fresh: freshIn(v, book.current!.save.progress), calmed: calmed(inside.current) });
   };
   const goZone = (z: Zone, from: [number, number] | null = null) => {
@@ -142,7 +148,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     shown.current = looks(z);
     world!.zone({
       zone: view(z), explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade,
-      restored: solved || !!z.home, alone: departure(z, progress).alone || later(z), calmed: calmed(z), opened, at: from, big: big(),
+      restored: solved || !!z.home, alone: unmet(z, progress, zones) || later(z), calmed: calmed(z), opened, at: from, big: big(),
     });
     explored.current = [...progress.explored[z.id] ?? []];
     inside.current = z; walk.setZone(z); walk.setPlace(null); show(null); walk.setWhere('zone');
@@ -183,6 +189,8 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   useEffect(() => () => world?.zoneScene.stopWalk(), [world, where, aims?.guide, overlay]);
   /** 沿著大道自動走過去；搖桿一推就停 */
   const walkTo = (to: readonly [number, number]) => { if (!world!.kingdomScene.walkTo(to)) tell('這裡沒有路通往那邊'); };
+  // 在設定裡改了「減少動態」：關掉面板以後，地圖照新的設定重畫。要排在出發前面，重畫會清掉路線
+  useEffect(() => { if (!free) return; if (where === 'zone') world?.zoneScene.redraw(still()); else if (world?.stale && land.current) goKingdom(); }, [free]);
   useEffect(() => { const to = bound.current; if (free && to && where === 'kingdom') { bound.current = null; walkTo(to); } }, [free, where]);
   useEffect(() => { const id = errand.current; if (free && id) { errand.current = null; world!.zoneScene.guideTo(id, true); } }, [free]);
 

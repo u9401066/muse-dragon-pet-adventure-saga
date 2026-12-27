@@ -33,7 +33,7 @@ export function Hearts({ save, today, at, won, onAt, onEnter, onClose }: {
 }) {
   if (at && won) return <section className="sheet hearts">
     <div className="scroll gem"><Stone breath={at} /><h2>{heartOf(at).stone}</h2><p>它躺在你的掌心，一明一滅，和幼龍的呼吸一樣快。幼龍伸長脖子聞了聞，嚥了一口口水。</p><p className="soft">手上有 {save.dragon.hearts[at]} 顆。長大或換樣子的時候，牠會把心石吃掉。每道門睡一晚，就會再結出一顆。</p></div>
-    <div className="row"><button type="button" className="quiet" onClick={() => onAt(null)}>看看別的門</button><button type="button" className="go" onClick={onClose}>回龍巢</button></div></section>;
+    <div className="row"><button type="button" data-back className="quiet" onClick={() => onAt(null)}>看看別的門</button><button type="button" className="go" onClick={onClose}>回龍巢</button></div></section>;
   if (at) {
     const h = heartOf(at), t = trialOf(save, at), door = doorOf(save, at, today);
     return <section className="sheet hearts">
@@ -43,7 +43,7 @@ export function Hearts({ save, today, at, won, onAt, onEnter, onClose }: {
         <p>{gentleText(t.layer ? h.layers[t.layer - 1]!.passed : h.before)}</p>
         <p className="soft">{t.layer === LAYERS - 1 ? '最底下最難，只有難題，也只剩一步。' : '越往下，問題越難。'}輸了也留在原來那一層，不用從頭走。</p>
         {door !== 'open' && door !== 'shut' && <p className="note">{WAIT[door]}</p>}</div>
-      <div className="row"><button type="button" className="quiet" onClick={() => onAt(null)}>{t.layer ? '先休息一下' : '再看看'}</button><button type="button" className="go" disabled={door !== 'open'} onClick={() => onEnter(at)}>{t.layer ? `往下走，到${DEPTH[t.layer]}` : '推開門'}</button></div></section>;
+      <div className="row"><button type="button" data-back className="quiet" onClick={() => onAt(null)}>{t.layer ? '先休息一下' : '再看看'}</button><button type="button" className="go" disabled={door !== 'open'} onClick={() => onEnter(at)}>{t.layer ? `往下走，到${DEPTH[t.layer]}` : '推開門'}</button></div></section>;
   }
   return <section className="sheet hearts">
     <div className="scroll"><h2>塔底的五道門</h2>
@@ -54,5 +54,5 @@ export function Hearts({ save, today, at, won, onAt, onEnter, onClose }: {
           <span>{door === 'shut' ? `幼龍還沒記住${name}。去替${wakes}失名者找回名字，${name}練到 1 級，門就會開` : door === 'open' ? (t.layer ? `停在${DEPTH[t.layer]}` : t.won ? '又結出一顆新的心石' : '門開了一條縫') : WAIT[door]}</span></div>
           <button type="button" className="quiet" disabled={door === 'shut'} onClick={() => onAt(b)}>走近</button></li>; })}</ul>
       <p className="soft">每道門一天最多拿一顆。拿過的門，下次會再難一點。</p></div>
-    <button type="button" className="go" onClick={onClose}>回龍巢</button></section>;
+    <button type="button" data-back className="go" onClick={onClose}>回龍巢</button></section>;
 }

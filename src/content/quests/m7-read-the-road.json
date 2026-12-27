@@ -295,8 +295,8 @@
     "b08": {
       "type": "line",
       "speaker": "dragon",
-      "text": "上個星期，它不會動。……你的名字不重。你爸爸的也不重。是全部加起來。你自己收一張，我就少收一張。",
-      "en": "Last week they didn't move. Your name isn't heavy. Your father's isn't, either. It's all of them together. If you keep one, I have one less.",
+      "text": "前天，它還不會動。……你的名字不重。你爸爸的也不重。是全部加起來。你自己收一張，我就少收一張。",
+      "en": "Two days ago they didn't move. Your name isn't heavy. Your father's isn't, either. It's all of them together. If you keep one, I have one less.",
       "next": "b09"
     },
     "b09": {

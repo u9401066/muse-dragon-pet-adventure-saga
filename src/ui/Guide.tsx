@@ -41,12 +41,12 @@ export function Companions({ save, alone }: { save: SaveData; alone: boolean }) 
   const crest = crestOf(save), habit = habitOf(habits, progress), arts = skillsOf(save, 'dragon').map((x) => x.id);
   const card = (code: string, name: string, lines: ReactNode, face?: ReactNode) => { const art = portraitOf(code); return <article className="mate">{face || (art && <img src={art} alt="" />)}<div><p><b>{name}</b></p>{lines}</div></article>; };
   return <>
-    {card('sylvie', her(), absent('sylvie', save.progress) ? <p className="soft">{memory.gone ? '門關得好好的。' : '不在身邊。她的劍和裝備都帶走了。'}</p> : <><p>騎士　{sylvie.level} 級</p><Gauge label="經驗" have={s.sylvie.have} want={s.sylvie.want} /><p className="soft">找回名字、走完故事，就會升級。</p></>)}
+    {!alone && <>{card('sylvie', her(), absent('sylvie', save.progress) ? <p className="soft">{memory.gone ? '門關得好好的。' : '不在身邊。她的劍和裝備都帶走了。'}</p> : <><p>騎士　{sylvie.level} 級</p><Gauge label="經驗" have={s.sylvie.have} want={s.sylvie.want} /><p className="soft">找回名字、走完故事，就會升級。</p></>)}
     <ul className="powers">
-      <li><span>體力（和{alone ? '你' : '幼龍'}共用）</span><b>{s.hp}</b></li>
+      <li><span>體力（和幼龍共用）</span><b>{s.hp}</b></li>
       {([[1, '簡單'], [2, '普通'], [3, '困難']] as const).map(([d, name]) => <Row key={d} name={`劍技・答對${name}的題`} stat={s.slash[d]} />)}
     </ul>
-    <p className="soft">連續答對，每題再加 5%，最多加到 50%。答得快也會加。劍技列出第一擊，零頭留到下一擊結算。</p>
+    <p className="soft">連續答對，每題再加 5%，最多加到 50%。答得快也會加。劍技列出第一擊，零頭留到下一擊結算。</p></>}
     {!alone && card('dragon', dragon.name || '幼龍', <><p>{STAGE_NAME[dragon.stage]}　{s.dragon.level} 級</p><Gauge label="經驗" have={s.dragon.have} want={s.dragon.want} /><p className="soft">在冒險中答對題目、完成任務，牠就會得到經驗。</p>{habit && <p>{habit}</p>}</>, crest !== 'none' && <DragonFigure stage={dragon.stage} look={dragon.look} crest={crest} />)}
     {!alone && <>
       <Rename dragon={dragon.name} />
@@ -55,9 +55,9 @@ export function Companions({ save, alone }: { save: SaveData; alone: boolean }) 
       <p className="soft">打贏哪一種失名者，就練到哪一種氣息。答對牠們的題，龍息也會更有力。</p>
       <ul className="gifts">{BREATHS.map((b) => <li key={b}><b>{BREATH[b].name}</b>{giftText(arts, b)}</li>)}</ul>
     </>}
-    <article><p><b>你</b>　補頁人</p><p>讀得到別人看不見的字。你每答對一題，兩位旅伴就更強一點。</p></article>
-    <h3>裝備和技能帶來的力量</h3>
-    {powers.length === 0 ? <p className="soft">還沒有穿戴裝備。打開行囊，就能替{her()}和幼龍換上。</p> : <ul className="powers">{powers.map(([name, n, show]) => <li key={name}><span>{name}</span><b>{(show as (n: number) => string)(n)}</b></li>)}</ul>}
+    <article><p><b>你</b>　補頁人</p><p>讀得到別人看不見的字。{!alone && '你每答對一題，兩位旅伴就更強一點。'}</p></article>
+    {!alone && <h3>裝備和技能帶來的力量</h3>}
+    {alone ? null : powers.length === 0 ? <p className="soft">還沒有穿戴裝備。打開行囊，就能替{her()}和幼龍換上。</p> : <ul className="powers">{powers.map(([name, n, show]) => <li key={name}><span>{name}</span><b>{(show as (n: number) => string)(n)}</b></li>)}</ul>}
     {met.length > 0 && <h3>路上認識的人</h3>}
     {met.map(({ z, who }) => <article key={z.id}><p><b>{z.name}</b></p><div className="faces">{who.map(name => <figure key={name}><Face code={PEOPLE[name] ?? ''} name={name} /><figcaption>{name}</figcaption></figure>)}</div></article>)}
   </>;

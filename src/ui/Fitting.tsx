@@ -25,6 +25,6 @@ export function Fitting({ save, act, onDone }: { save: SaveData; act: (a: GameAc
         {items.map((i) => <button type="button" key={i.id} aria-pressed={equipment[slot] === i.id} disabled={stuck} onClick={() => act({ type: 'equip', item: i.id })}>
           <ItemIcon item={i} alt="" /><span>{titleOf(i, lifted)}<small>{describe(i)}</small><small>{compareGear(save, i, itemById, sets)}</small></span><em>{equipment[slot] === i.id ? '穿著' : '換上'}</em></button>)}</section>;
     })}</div>
-    <button type="button" className="go" onClick={onDone}>換好了</button>
+    <button type="button" data-back className="go" onClick={onDone}>換好了</button>
   </>;
 }

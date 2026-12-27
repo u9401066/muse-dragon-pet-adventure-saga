@@ -30,7 +30,7 @@ export type Overlay =
   | { kind: 'evolve'; from: DragonStage; to: DragonStage; look: string; heart: Breath }
   | { kind: 'hearts'; at: Breath | null; won: boolean }
   | { kind: 'part'; part: Part } | { kind: 'closed'; zone: Zone } | { kind: 'wayside'; id: string } | { kind: 'plot' } | { kind: 'mend' } | { kind: 'stone' } | { kind: 'chore'; on: string }
-  | { kind: 'shop'; id: string } | { kind: 'forge' } | { kind: 'dictation'; script: string; /** 從手札進來的，聽完回手札 */ back?: Tab } | { kind: 'bag' } | { /** 四組分頁的面板 */ kind: 'panel'; tab: Tab; /** 剛換好樣子，龍巢先說的一句話 */ say?: string } | { kind: 'recap' } | { kind: 'practice' } | { /** 電子小說；back 是從哪一頁翻開的 */ kind: 'novel'; back?: Tab } | { kind: 'posts' } | { kind: 'again'; script: string };
+  | { kind: 'shop'; id: string } | { kind: 'forge' } | { kind: 'dictation'; script: string; /** 從手札進來的，聽完回手札 */ back?: Tab } | { kind: 'bag' } | { /** 四組分頁的面板 */ kind: 'panel'; tab: Tab; /** 剛換好樣子，龍巢先說的一句話 */ say?: string } | { kind: 'recap'; /** 隔天回來，小龍跑過來 */ hello?: string } | { kind: 'practice' } | { /** 電子小說；back 是從哪一頁翻開的 */ kind: 'novel'; back?: Tab } | { kind: 'posts' } | { kind: 'again'; script: string };
 
 /** 對手跟著龍一起變壯（倍數在 src/engine/growth.ts 的 RIVAL）。試煉與解咒不跟著長 */
 export const rival = (f: Fight, save: SaveData): Foe => {

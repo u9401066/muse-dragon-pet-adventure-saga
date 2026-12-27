@@ -24,6 +24,8 @@ export const questionSchema = z
     /** choice/truefalse 為選項索引；fill 為答案文字 */
     answer: z.union([z.number().int().nonnegative(), z.string().min(1)]),
     explanation: z.string().min(1), // 解析必填（SPEC §4）
+    /** 只有「規則消失以後會算成多少」的題才有：規則回來以後的正確答案，寫法和選項一樣 */
+    real: z.string().min(1).optional(),
     difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     status: z.enum(['draft', 'published']),
     author: z.string().optional(),
@@ -974,6 +976,10 @@ export const ponderFileSchema = z.object({ ponders: z.array(z.object({
 }).strict().refine((p) => p.pages.every((x, i) => !x.if === (i === p.pages.length - 1)), '只有最後一頁可以不寫 if')).min(1) }).strict();
 export type Ponder = z.infer<typeof ponderFileSchema>['ponders'][number];
 export type PonderPage = Ponder['pages'][number];
+
+/** 全書第一場戰鬥的題號，五科各一份（first-fight.json）；題目本身在題庫裡 */
+const firstIds = (subject: string) => z.array(z.string().regex(new RegExp(`^${subject}-g3-`))).min(15);
+export const firstFightSchema = z.object({ math: firstIds('math'), chinese: firstIds('chinese'), english: firstIds('english'), science: firstIds('science'), social: firstIds('social') }).strict();
 
 /** 冒險裡的龍做過一件事以後學到的習慣（src/engine/paths.ts）。只寫牠現在怎麼做，不替孩子下評語 */
 export const habitFileSchema = z.object({ habits: z.array(z.object({

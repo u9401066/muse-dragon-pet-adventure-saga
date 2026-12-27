@@ -2,13 +2,13 @@
 import { useEffect, useState } from 'react';
 import type { Gains } from '../save/actions.ts';
 import { gainText } from './flow.ts';
-import { Gone } from '../../assets/runtime/steady.ts';
+import { faultOf, type Fault } from './edition.ts';
 
 /** 任務的蠟封橫幅 */
 export type Seal = 'accepted' | 'progress' | 'completed';
 
-/** gone：網路是通的，是遊戲少了檔案；why：回報時用得到的原因 */
-export type Wait = { retry: (() => void) | null; gone?: boolean; why?: string };
+/** fault：為什麼沒送到；why：回報時用得到的原因 */
+export type Wait = { retry: (() => void) | null; fault?: Fault; why?: string };
 
 export function useNotice() {
   const [toast, setToast] = useState<{ text: string; id: number; quest?: Seal | undefined } | null>(null);
@@ -21,9 +21,11 @@ export function useNotice() {
   /** 先備好內容與圖再繼續。很快就好的時候不閃出等待畫面 */
   const ready = (job: () => Promise<unknown>, then: () => void) => {
     const slow = setTimeout(() => setWait({ retry: null }), 180);
-    void job().then(() => { clearTimeout(slow); setWait(null); then(); }, (e: unknown) => {
-      clearTimeout(slow); console.error('內容下載失敗', e);
-      setWait({ gone: e instanceof Gone, why: e instanceof Error ? e.message : String(e), retry: () => { setWait({ retry: null }); ready(job, then); } });
+    void job().then(() => { clearTimeout(slow); setWait(null); then(); }, async (e: unknown) => {
+      console.error('內容下載失敗', e);
+      const fault = await faultOf(e);
+      clearTimeout(slow);
+      setWait({ fault, why: e instanceof Error ? e.message : String(e), retry: () => { setWait({ retry: null }); ready(job, then); } });
     });
   };
   return { toast, wait, tell, cheer, ready, hush: () => setToast(null), /** 網路斷了，等一下再說 */ later: () => setWait(null) };

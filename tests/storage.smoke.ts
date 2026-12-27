@@ -1,7 +1,16 @@
 /** 存檔放哪裡：能寫入帳號才用雲端，否則存在裝置上 */
-import { afterEach, expect, test } from 'bun:test';
+import { afterEach, describe, expect, spyOn, test } from 'bun:test';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { Book } from '../src/save/book.ts';
 import { parseSave } from '../src/save/schema.ts';
+import { defaultSave } from '../src/save/types.ts';
+import { content } from '../src/ui/content.ts';
 import { openBackend } from '../src/ui/storage.ts';
+import { Title } from '../src/ui/Title.tsx';
+import { setAside } from '../src/ui/vault.ts';
+
+const none = () => {};
 
 const g = globalThis as unknown as { window?: unknown; localStorage?: unknown };
 const kept = { window: g.window, localStorage: g.localStorage };
@@ -36,6 +45,35 @@ test('平台說不準時先試寫一次；被拒絕就存在裝置上', async ()
   expect((await openBackend()).where).toBe('device');
   visit(undefined);
   expect((await openBackend()).where).toBe('cloud');
+});
+describe('裝置滿到連幾個字都寫不進去', () => {
+  const full = (books: Record<string, unknown>, read = true) => {
+    const { local } = visit(false);
+    for (const [k, v] of Object.entries(books)) local.set(k, JSON.stringify(v));
+    Object.assign(g.localStorage as object, { setItem: () => { throw new Error('滿了'); } }, read ? {} : { getItem: () => { throw new Error('不能用'); } });
+    return local;
+  };
+  test('架上的書照樣看得到、可以繼續；寫不進去會說，原來那本不動', async () => {
+    const save = defaultSave('測試', 3), local = full({ 'dragon-book-1': save }), before = local.get('dragon-book-1'), b = await openBackend();
+    expect(b.where).toBe('device');
+    const slots = await Promise.all([0, 1, 2].map(async (i) => { const raw = await b.read(i); return raw ? { save: parseSave(raw) } : null; }));
+    const page = renderToStaticMarkup(createElement(Title, { slots, where: b.where, ready: true, failed: false, error: false, onOpen: none, onNew: none, onPractice: none, onNovel: none, onRemove: async () => true, onRetry: none, onTake: null }));
+    expect(page).toContain('繼續'); expect(page).toContain('讀取存檔'); expect(page).not.toContain('這裡無法保存進度');
+    const said = spyOn(console, 'warn').mockImplementation(() => {}), book = new Book(b, 0, slots[0]!.save, content, none, undefined, 60_000);
+    for (let i = 0; i < 3; i++) await book.saveNow();
+    book.close(); said.mockRestore();
+    expect([book.state, book.stuck, local.get('dragon-book-1')]).toEqual(['failed', true, before]);
+    // 刪掉一本騰出位置，也做得到
+    await b.remove(0); expect(local.has('dragon-book-1')).toBe(false);
+  });
+  test('一本書都沒有，或連讀都不行：放在記憶體裡，封面先說存不起來', async () => {
+    full({}); expect((await openBackend()).where).toBe('none');
+    full({ 'dragon-book-1': {} }, false); expect((await openBackend()).where).toBe('none');
+  });
+});
+test('帳號和裝置兩種地方，都收得了要蓋過的原文', async () => {
+  visit(true); expect((await openBackend()).aside).toBe(setAside);
+  visit(false); expect((await openBackend()).aside).toBe(setAside);
 });
 test('只是一時連不上，不會把雲端的書換成裝置上的空書架', async () => {
   visit(null, 'unavailable');

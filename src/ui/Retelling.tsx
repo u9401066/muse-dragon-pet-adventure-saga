@@ -63,7 +63,7 @@ export function Retelling({ story, told, latest, done, onClose }: { story: Scrip
       <div className="scroll" ref={box} tabIndex={0}>
         {told.map((t, i) => <div key={i} className={i > 0 && told[i - 1]!.beat !== t.beat ? 'told next' : 'told'}><One t={t} prev={told[i - 1]?.beat === t.beat ? told[i - 1]!.node : undefined} story={story} /></div>)}
       </div>
-      <button type="button" className="go" onClick={onClose}>{done}</button>
+      <button type="button" className="go" data-back onClick={onClose}>{done}</button>
     </section>
   );
 }

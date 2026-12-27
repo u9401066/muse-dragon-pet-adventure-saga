@@ -26,7 +26,7 @@ export function Dictation({ script, grade, seen, onAnswer, onDone }: { script: S
   if (n < 0) return (
     <section className="sheet low">
       <h2>海語聽寫</h2><p>{memory.away ? `手札裡夾著幾句海語，有的字被水暈掉了。聽一聽，把漏掉的字拼回去。只有 ${round.length} 句。` : `希爾薇說：「海港那邊的人都講海語。我念一句，你把漏掉的字拼給我聽。只有 ${round.length} 句。」`}</p>
-      <div className="row"><button type="button" className="quiet" onClick={onDone}>下次再說</button><button type="button" className="go" onClick={() => { setN(0); voice.say(round[0]!); }}>好，開始吧</button></div>
+      <div className="row"><button type="button" data-back className="quiet" onClick={onDone}>下次再說</button><button type="button" className="go" onClick={() => { setN(0); voice.say(round[0]!); }}>好，開始吧</button></div>
     </section>
   );
   const h = round[n];
@@ -34,7 +34,7 @@ export function Dictation({ script, grade, seen, onAnswer, onDone }: { script: S
     <section className="sheet low">
       <h2>{right === round.length ? '全部聽對了' : `聽對了 ${right} 句`}</h2>
       <p>{memory.away ? (right === round.length ? '一句都沒漏。' : '沒聽出來的，都記在你的手札裡了。') : right === round.length ? '「一句都沒漏！」希爾薇說，「比我當年厲害。」' : '「沒聽出來的，我記在你的手札裡了。」希爾薇說，「海語我也學了三年。」'}</p>
-      <button type="button" className="go" onClick={onDone}>繼續走</button>
+      <button type="button" data-back className="go" onClick={onDone}>繼續走</button>
     </section>
   );
   return <><Leave title="先不聽了嗎？" stay="繼續聽" onLeave={onDone} say={<p>聽寫過的句子都記下來了。想再聽的時候，翻開手札的「任務」，按「{memory.away ? '練聽寫' : '和希爾薇練聽寫'}」就好。</p>} /><Ask key={h.id} h={h} count={`第 ${n + 1} 句，共 ${round.length} 句`} typed={grade >= 5} onAnswer={(text, ok) => { onAnswer(h.id, text); if (ok) setRight((r) => r + 1); }}

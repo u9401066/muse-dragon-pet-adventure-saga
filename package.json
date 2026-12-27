@@ -30,11 +30,13 @@
     "novel": "bun run scripts/novel.ts",
     "balance": "bun run scripts/balance.ts",
     "pace": "bun run scripts/pace.ts",
+    "legacy-save": "bun run scripts/legacy-save.ts",
     "volume": "bun run scripts/volume.ts",
     "stretches": "bun run scripts/stretches.ts",
     "stats": "bun run scripts/stats.ts",
     "modules": "bun run scripts/modules.ts",
     "doctor": "bun run scripts/doctor.ts",
+    "release-check": "bun run scripts/release-check.ts",
     "objects": "bun run scripts/scene-objects.ts",
     "lines": "bun run scripts/check-lines.ts",
     "quests": "bun run scripts/check-quests.ts",
@@ -50,5 +52,5 @@
     "pre-merge-commit": "[ ! -f scripts/proof.ts ] || bun run scripts/proof.ts check"
   },
   "type": "module",
-  "version": "0.6.17"
+  "version": "0.6.18"
 }

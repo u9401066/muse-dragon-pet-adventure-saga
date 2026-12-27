@@ -8,6 +8,7 @@ import { crestOf } from '../engine/crest.ts';
 import { absent } from '../engine/company.ts';
 import { visited } from '../engine/chart.ts';
 import type { Start, Team } from '../engine/duel.ts';
+import { firstFight } from '../engine/first.ts';
 import { forged, perksOf } from '../engine/gear.ts';
 import { levelOf } from '../engine/growth.ts';
 import { trialOf } from '../engine/hearts.ts';
@@ -70,7 +71,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
     flush(); clearTools();
     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
     const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !f.bridge && !rite(f) && restored.includes(f.foe) ? null : helper.current, verses: versesIn(f, foe, book.current!.save) };
-    ready(() => needPacks([foe.level, ...nearGrades(progress)].map(bankOf)), () => void world!.battle({ foe, scene: f.bridge ? 'east-bridge' : f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', book.current!.save.progress), stage: dragon.stage, crest: crestOf(book.current!.save), look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
+    ready(() => needPacks([foe.level, ...nearGrades(progress), ...(firstFight(book.current!.save) ? [3] : [])].map(bankOf)), () => void world!.battle({ foe, scene: f.bridge ? 'east-bridge' : f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', book.current!.save.progress), stage: dragon.stage, crest: crestOf(book.current!.save), look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
       .then(started => { if (started) show({ kind: 'battle', fight: f, foe, start, run: ++runs.current }); }));
   };
   /** 走進心石試煉的下一層 */

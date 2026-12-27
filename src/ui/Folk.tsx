@@ -31,9 +31,9 @@ export function ChoreSheet({ zone, on, save, act, onClose }: { zone: Zone; on: s
       </>}
     </div>
     <div className="row">
-      {!begun && <button type="button" className="quiet" onClick={onClose}>先不要</button>}
+      {!begun && <button type="button" data-back className="quiet" onClick={onClose}>先不要</button>}
       {!begun ? <button type="button" className="go" onClick={() => setBegun(true)}>好，我來</button>
-        : done ? <button type="button" className="go" onClick={onClose}>不客氣</button>
+        : done ? <button type="button" data-back className="go" onClick={onClose}>不客氣</button>
         : <>{misses > 1 && <button type="button" className="quiet" onClick={() => finish('ours')}>一起做</button>}
           <button type="button" className="go" disabled={text === null} onClick={give}>做好了</button></>}
     </div>
