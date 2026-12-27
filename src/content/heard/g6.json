@@ -266,6 +266,8 @@
     {"n":263,"at":"m6-who-cried/b05","en":"I was nine that winter.","zh":"那年冬天，我九歲。","w":["nine","九"],"x":[["five","五"],["eleven","十一"],["nineteen","十九"]],"o":["b102134","d301243","b102341"]},
     {"n":264,"at":"m6-who-cried/d01","en":"You find Locke at a table downstairs.","zh":"你在樓下的桌子旁邊找到洛克。","own":true,"w":["downstairs","樓下"],"x":[["upstairs","樓上"],["outside","外面"],["inside","裡面"]],"o":["v10213456","p30124536","d40123546"]},
     {"n":265,"at":"m6-who-cried/d02","en":"She thinks nobody will come back.","zh":"她以為沒有人會回來。","own":true,"w":["nobody","沒有人"],"x":[["everyone","每個人","大家都"],["someone","有人"],["Dad","爸爸"]],"o":["a3012435","v4012354","s1102345"]},
-    {"n":266,"at":"m6-who-cried/d07","en":"I am going to sleep at night.","zh":"我晚上要睡覺。","w":["sleep","睡覺"],"x":[["read","看書"],["work","工作"],["dance","跳舞"]],"o":["b10213456","t30124356","p50123465"]}
+    {"n":266,"at":"m6-who-cried/d07","en":"I am going to sleep at night.","zh":"我晚上要睡覺。","w":["sleep","睡覺"],"x":[["read","看書"],["work","工作"],["dance","跳舞"]],"o":["b10213456","t30124356","p50123465"]},
+    {"n":267,"at":"q6-six-headaches/f01","en":"Molly speaks first at every door.","zh":"茉莉在每一扇門前面都先說話。","own":true,"w":["door","門"],"x":[["window","窗"],["bridge","橋"],["tent","帳篷"]]},
+    {"n":268,"at":"q6-north-is-finn/c07","en":"The pies are hot and full of radish.","zh":"餅很燙，裡面都是蘿蔔。","own":true,"w":["radish","蘿蔔"],"x":[["cheese","乳酪"],["honey","蜂蜜"],["fish","魚"]]}
   ]
 }

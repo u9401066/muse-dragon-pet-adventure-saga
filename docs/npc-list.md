@@ -4822,6 +4822,49 @@
 - 地圖：正面立牌一張（先借用 `sailor`）
 - 外觀：`a dutiful courier rider of forty, neat short beard, pale hat line on his forehead, old cavalry jacket, a sealed document tube on a strap`
 
+## 六年級支線的新人物
+
+### 六年級支線〈星塔〉：3 人
+
+### 皮帽人的太太 `fur-hat-wife`
+
+戴皮帽的人的太太，六個孩子的媽媽。住在市集旁邊。三十七歲，女，1.62 公尺。出場：`q6-six-headaches`、`q6-snow-stall`。
+
+- 臉與髮：方臉，濃眉，黑髮在頭頂盤成一個歪歪的髻，永遠有一撮掉下來
+- 衣著：暗橘色厚羊毛裙，袖子捲到手肘，圍裙口袋露出小孩的襪子
+- 隨身物：大湯勺
+- 姿態與脾氣：動作很快，出了事先怪自己；講起先生忍不住笑
+- 立繪：neutral、sad、smile
+- 地圖：不上地圖，只有臺詞（先借用 `woman`）
+- 外觀：`a brisk mountain mother of thirty-seven, square face, thick eyebrows, black hair in a crooked topknot with one loose strand, dark orange wool dress with rolled sleeves, apron pocket stuffed with small socks, a big soup ladle`
+
+### 六個孩子的大姊 `fur-hat-girl`
+
+戴皮帽的人的大女兒，底下有五個弟妹。十四歲，女，1.55 公尺。出場：`q6-six-headaches`。
+
+- 臉與髮：方臉像媽媽，左邊眉尾往上翹像爸爸，黑髮編成一條粗辮子
+- 衣著：洗到發白的藍上衣，膝蓋補了兩塊不同顏色的布
+- 隨身物：一根插在領口的縫衣針和一隻縫到一半的襪子
+- 姿態與脾氣：習慣先數弟妹有沒有到齊
+- 立繪：neutral、sad
+- 地圖：不上地圖，只有旁白提到（先借用 `girl`）
+- 外觀：`a responsible mountain girl of fourteen, square face, one upturned eyebrow, thick black braid, faded blue tunic, knee patches in two colours, a half-mended sock in her hand`
+
+### 鏟雪的哥登 `gordon`
+
+南岸村子的人，每天第一個到橋上鏟雪。四十六歲，男，1.76 公尺。出場：`q6-whose-snow`（大綱，還沒有寫全文）。
+
+- 臉與髮：長臉，下巴有一道凹，沙褐色頭髮剪得很短，睫毛上常常沾著雪
+- 衣著：墨綠厚外套，腰上綁一條麻繩，兩隻手套不同顏色
+- 隨身物：一把木柄磨得發亮的大雪鏟
+- 姿態與脾氣：講理由一定要伸出手指，講到第三個就忘了第一個
+- 立繪：neutral、determined、smile
+- 地圖：正面立牌一張（先借用 `man`）
+- 外觀：`a stubborn good-natured south-bank villager of forty-six, long face, cleft chin, short sandy hair, snow on his eyelashes, dark green heavy coat tied with rope, mismatched gloves, a big wooden snow shovel with a shiny worn handle`
+
+沿用的角色：`finn`、`cian`、`locke`、`elaine`、`molly`、`oscar`、`oscar-wife`、`little-tub`、`yorn`、`brom`、`shawl-woman`、`fur-hat-man`、`chestnut-girl`、`young-wife`、`sign-man`。
+<!-- 六年級支線〈星塔〉 結束 -->
+
 ## 國一主線的新人物（7 人）
 排幕表在 [`main-g7.md`](main-g7.md)。羅德、伊蓮、瑪芮、珂拉、爸爸、媽媽、露露前面已有設定，國一的地圖還缺他們的正面立牌，先借 `man`、`woman`、`girl`。
 
