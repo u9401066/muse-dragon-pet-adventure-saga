@@ -1,8 +1,9 @@
 /** 搬存檔與備份：複製成一段文字或存成檔案，到別的手機或網址打開；也能拿回前幾天的進度。原來那一本不會消失（docs/save-vault.md） */
 import { useEffect, useRef, useState } from 'react';
-import { levelOf, STAGE_NAME } from '../engine/growth.ts';
+import { STAGE_NAME } from '../engine/growth.ts';
 import type { Kept } from '../save/keep.ts';
 import { zones } from './content.ts';
+import { farOf } from './met.ts';
 import { saveFile } from './Take.tsx';
 import { asides, dropAsides, forget, kept, type Aside } from './vault.ts';
 import { packSave, unpackSave } from '../save/carry.ts';
@@ -38,7 +39,7 @@ export function Carry({ slots, onTake, onBack }: { slots: readonly Slot[]; /** �
   return <div className="carry">
     <h3>帶走一本</h3>
     <p>把進度變成一段文字，貼到別的手機或網址，就能接著玩；也可以存成檔案，收在安全的地方。原來這一本還會留著。</p>
-    {slots.map((s, i) => s && 'save' in s && <div key={i} className="lift"><p>第 {i + 1} 本　{STAGE_NAME[s.save.dragon.stage]} {levelOf(s.save.dragon.xp)} 級</p>
+    {slots.map((s, i) => s && 'save' in s && <div key={i} className="lift"><p>第 {i + 1} 本　{farOf(s.save)}</p>
       <button type="button" className="quiet" aria-label={`複製第 ${i + 1} 本`} onClick={() => void copy(i, s.save)}>複製</button>
       <button type="button" className="quiet" aria-label={`把第 ${i + 1} 本存成檔案`} onClick={() => void packSave(s.save).then((text) => saveFile('存檔', i, text))}>存成檔案</button></div>)}
     {slots.some((s) => s && 'save' in s) && <p className="soft">裡面有你取的名字和答題紀錄，請不要公開貼在網路上。「想一想」寫的字只留在這臺裝置，不會一起帶走。</p>}

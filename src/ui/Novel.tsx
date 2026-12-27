@@ -26,7 +26,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
   onNext: () => void; onBack?: (() => void) | undefined;
 }) {
   const { on, subtitle, sea } = useContext(Speech), desk = useContext(DeskContext), { pace, repace } = desk, whole = pace === 'whole';
-  const box = useRef<HTMLDivElement>(null), born = useRef(0), touched = useRef(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const box = useRef<HTMLDivElement>(null), touched = useRef(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   /** 看得到最後一句的尾巴 */
   const [low, setLow] = useState(true);
   /** 「先聽再看」已經翻開的句子，和剛才念的那一句 */
@@ -63,7 +63,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
     const smooth = mounted.current && !foot;
     reveal(last, smooth ? glide() : 'auto');
     if (!smooth) setLow(atEnd());
-    mounted.current = true; touched.current = false; born.current = performance.now();
+    mounted.current = true; touched.current = false;
   }, [last, whole, !!foot]);
   useEffect(() => { soon(); }, [last, whole, !!foot]);
   useEffect(() => () => clearTimeout(timer.current), []);
@@ -71,8 +71,6 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
   useEffect(() => { if (whole || foot) setSaid(null); else say(last); return () => voice.stop(); }, [whole ? null : last, !!foot]);
 
   const step = () => {
-    // 上一頁的連點不能把剛出現的這句也翻掉
-    if (performance.now() - born.current < 250) return;
     const el = box.current!;
     if (!low) el.scrollBy({ top: el.clientHeight * 0.85, behavior: glide() });
     else if (!whole && veiled(last)) setOpen([...open, last]);
@@ -97,7 +95,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
           {said && <button type="button" className="quiet small" onClick={() => say(said, true)}>慢慢聽</button>}
           {!foot && <button type="button" className="quiet small pace" onClick={() => repace(whole ? 'line' : 'whole')}>{whole ? '一句一句' : '整段展開'}</button>}
         </div>
-        <div className={band ? 'scroll tap' : 'scroll'} ref={box} tabIndex={0} aria-live={band ? 'polite' : undefined} onScroll={soon}
+        <div className={band ? 'scroll tap' : 'scroll'} data-page={band ? last : undefined} ref={box} tabIndex={0} aria-live={band ? 'polite' : undefined} onScroll={soon}
           onPointerDown={() => { touched.current = true; }} onWheel={() => { touched.current = true; }}
           // 插圖晚到會把字往下推，還沒自己捲過就再對一次
           onLoadCapture={() => { if (!touched.current) reveal(last, 'auto'); soon(); }}
@@ -105,7 +103,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
           {shown.map((id, i) => <div key={i} className="told"><Para story={story} id={id} node={story.nodes[id] as Flow} prev={i > 0 ? story.nodes[shown[i - 1]!] : undefined} faces={whole}>
             {words(id)}{heard(id) && <button type="button" className="ear" aria-label="聽這一句" onClick={() => say(id)}><i aria-hidden="true">▶</i></button>}{card(id)}</Para></div>)}
         </div>
-        {foot ? <div className="foot">{foot}</div> : <button type="button" className="go" onClick={step}>{!low ? '往下看' : whole ? '讀完了' : '繼續'}</button>}
+        {foot ? <div className="foot">{foot}</div> : <button type="button" className="go" data-page={last} onClick={step}>{!low ? '往下看' : whole ? '讀完了' : '繼續'}</button>}
       </section>
     </div>
   );

@@ -128,7 +128,8 @@ describe('edge：結算', () => {
     for (const a of again) expect(apply(won, a, T0, content).gains).toMatchObject({ xp: 0, berries: 0, coins: 0 });
     const p1 = apply(won, { type: 'win', foe: 'ox' }, T0, content), p2 = apply(p1.save, { type: 'win', foe: 'ox' }, T0, content);
     expect([p1.gains.berries, p2.gains.berries, p1.gains.xp]).toEqual([1, 0, 0]);
-    expect(apply(p2.save, { type: 'win', foe: 'ox' }, later(24), content).gains.berries).toBe(1);
+    // 隔天是龍巢推薦的那一位：練習 1 顆，久別再加 1 顆
+    expect(apply(p2.save, { type: 'win', foe: 'ox' }, later(24), content).gains.berries).toBe(2);
     expect(apply(s, { type: 'win', foe: '沒有' }, T0, content)).toMatchObject({ refused: 'unknown', save: s });
   });
   test('沒有星莓、吃飽了、條件不足都會拒絕；照顧不給冒險經驗，親密增量每日封頂', () => {
@@ -236,10 +237,11 @@ describe('edge：物品、裝備、商店', () => {
     expect(edge({ ...done.save, player: old.player }, 6).refused).toBe('unknown');
     expect(parseSave(JSON.parse(JSON.stringify(done.save))).progress.tempered).toEqual({ plate: 3 });
   });
-  test('路砧：快到上限時先說只會多一點點；到了上限說沒有差別', () => {
-    // 刻過銘的盾本來要多 6%。全身已經 34% 時只剩 1% 的空間
+  test('路砧：被上限擋住、加不到寫的數字，就說清楚實際加多少；到了上限說沒有差別', () => {
+    // 刻過銘的盾，第三次寫著 33% → 39%。全身已經 34% 時只剩 1% 的空間；32% 時剛好加到一半
     const shield = { ...content.item('blade') as Gear, slot: 'shield', perk: { kind: 'guard', amount: 0.22 } } as Gear, say = (before: number, after: number) => forgeWorth(shield, 2, before, after);
-    expect([say(0.2, 0.26), say(0.32, CAP.guard), say(0.34, CAP.guard), say(CAP.guard, CAP.guard)]).toEqual(['full', 'full', 'little', 'none']);
+    expect([say(0.2, 0.255), say(0.32, CAP.guard), say(0.34, CAP.guard), say(0.348, CAP.guard), say(CAP.guard, CAP.guard)].map((w) => [w.kind, w.gain])).toEqual([['full', 6], ['little', 3], ['little', 1], ['little', 0], ['none', 0]]);
+    expect(say(0.32, CAP.guard).written).toBe(6);
   });
   test('議價一天一次，答對當天九折，隔天恢復原價', () => {
     const won = run(s, T0, { type: 'haggle', choice: 2 });

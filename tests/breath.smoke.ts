@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { gentleName } from '../assets/gentle/display.ts';
-import { awakened, BREATH, breathOf, BREATHS, attuned, forceOf, idlest, LOOKS, mateOf } from '../src/engine/breath.ts';
+import { awakened, BREATH, breathOf, BREATHS, attuned, forceOf, LOOKS, mateOf, restedAirs } from '../src/engine/breath.ts';
 import type { Foe } from '../src/content/schema.ts';
 import { AIR_XP, airLevel } from '../src/engine/growth.ts';
 import { apply, type Content } from '../src/save/actions.ts';
@@ -52,7 +52,7 @@ describe('edge：五種氣息', () => {
   });
   test('龍巢推薦的夥伴一天換一位，今天練過的不再推薦，領過了就不推薦', () => {
     const s = defaultSave('測試', 3, T0), at = (n: number) => day(n).toISOString().slice(0, 10), mates = ['a', 'b', 'c'].map((id) => ({ id, kind: 'stone' }) as unknown as Foe), other = { id: 'x', kind: 'sea' } as unknown as Foe;
-    expect(mateOf(s, mates, at(0))).toBeUndefined(); // 每一種都一樣久
+    expect([mateOf(s, [], at(0)), mateOf(s, mates, at(1))!.id]).toEqual([undefined, mateOf(s, mates, at(4))!.id]); // 還沒有夥伴就沒有推薦；有了就有
     s.progress.breathed = { wood: at(0), ice: at(0), wind: at(0), earth: at(0) };
     expect(new Set([1, 2, 3].map((n) => mateOf(s, [...mates, other], at(n))!.id))).toEqual(new Set(['a', 'b', 'c']));
     const daily = { ...s.daily, date: at(1), practiced: ['a', 'b'] };
@@ -71,8 +71,11 @@ describe('edge：五種氣息', () => {
     try {
       const said = [1, 2, 3].map((n) => { setSystemTime(day(n)); const html = page(s), mate = mateOf(s, friends, day(n).toISOString().slice(0, 10))!; expect(listed(html)).toEqual([mate, ...friends.filter((f) => f !== mate)].map(name)); expect(html).toContain(`找${name(mate)}練一場`); return mate.id; });
       expect(new Set(said).size).toBe(3);
-      s.progress.breathed.fire = '2026-12-24';
-      expect(listed(page(s))).toEqual(friends.map(name)); expect(page(s)).not.toContain('練一場');
+      // 「推薦」記在那一位的按鈕上，而且只有一個
+      const marked = [...page(s).split('找夥伴練習')[1]!.matchAll(/<button[^>]*>([^<]*)<small class="pick">推薦<\/small>/g)].map((m) => m[1]);
+      expect(marked).toEqual([name(mateOf(s, friends, day(3).toISOString().slice(0, 10))!)]);
+      s.daily = { ...s.daily, date: day(3).toISOString().slice(0, 10), rested: true };
+      expect(listed(page(s))).toEqual(friends.map(name)); expect(page(s)).not.toMatch(/練一場|推薦/);
     } finally { setSystemTime(); }
   });
   test('光是答題不長氣息，但會讓龍息更有力；升級時會說一聲', () => {
@@ -92,14 +95,34 @@ describe('edge：五種氣息', () => {
     expect([now.dragon.essence, awakened(now)]).toEqual([{ fire: 150, ice: 80 }, ['fire', 'ice']]);
   });
   test('久別獎勵：一天一次，只給最久沒用的氣息', () => {
-    expect(idlest({})).toEqual([]);
     const first = apply(defaultSave('測試', 3, T0), { type: 'win', foe: 'ox' }, T0, content);
     expect(first.gains.berries).toBe(2);
     const other = apply(first.save, { type: 'win', foe: 'crab' }, T0, content);
     expect(other.gains.berries).toBe(3);
     expect(apply(other.save, { type: 'win', foe: 'kite' }, T0, content).gains.berries).toBe(2);
-    expect(apply(other.save, { type: 'win', foe: 'ox' }, day(1), content).gains.berries).toBe(1);
+    // 隔天：火息和冰息一樣久，找牛練就有；木息從來沒用過，第一次叫回風箏的名字也有。一天只有一次
+    const next = apply(other.save, { type: 'win', foe: 'ox' }, day(1), content);
+    expect([next.gains.berries, apply(next.save, { type: 'win', foe: 'crab' }, day(1), content).gains.berries]).toEqual([2, 1]);
     expect(apply(other.save, { type: 'win', foe: 'kite' }, day(1), content).gains.berries).toBe(3);
+  });
+  test('最久沒用的氣息還沒有夥伴，就推薦有夥伴的裡面最久的；說有獎就真的給，沒說的不給', () => {
+    // 土息最久，可是還沒有認識土息的夥伴；冰息比火息久
+    const s = defaultSave('測試', 3, T0), at = (n: number) => day(n).toISOString().slice(0, 10); s.progress.restored = ['ox', 'crab'];
+    s.progress.breathed = { fire: at(3), ice: at(1), wood: at(0), wind: at(0) };
+    const friends = s.progress.restored.map((id) => ({ id, kind: kinds[id as keyof typeof kinds] }) as unknown as Foe), win = (save: SaveData, foe: string) => apply(save, { type: 'win', foe }, day(5), content);
+    expect([restedAirs(s, friends, at(5)), mateOf(s, friends, at(5))!.id]).toEqual([['ice'], 'crab']);
+    // 兩邊同一條規則：推薦的那位多一顆，另一位照平常
+    expect([win(s, 'crab').gains.berries, win(s, 'ox').gains.berries]).toEqual([2, 1]);
+    // 領過以後，今天不再推薦，也不再多給
+    const after = win(s, 'crab').save; expect(mateOf(after, friends, at(5))).toBeUndefined(); expect(win(after, 'ox').gains.berries).toBe(1);
+    // 先找沒推薦的那位練過：推薦不變，照樣領得到
+    const other = win(s, 'ox').save; expect(mateOf(other, friends, at(5))!.id).toBe('crab'); expect(win(other, 'crab').gains.berries).toBe(2);
+    // 每一種狀態，畫面推薦誰，打贏誰就一定多一顆
+    for (const f of [undefined, at(1), at(4), at(5)]) for (const i of [undefined, at(1), at(4), at(5)]) {
+      const t = structuredClone(s); t.progress.breathed = { ...(f && { fire: f }), ...(i && { ice: i }) };
+      const mate = mateOf(t, friends, at(5)); if (mate) expect([f, i, win(t, mate.id).gains.berries]).toEqual([f, i, 2]);
+      else expect([f, i]).toEqual([at(5), at(5)]);
+    }
   });
   test('龍巢的食物：「飽食 +25」中間不換行，只在兩件事中間換行', () => {
     const save = parseSave(JSON.parse(readFileSync('dev-saves/legacy/0.6.18.json', 'utf-8'))), html = renderToStaticMarkup(h(Nest, { head: null, save, friends: [], act: () => { throw Error('只是看'); }, onPractice: () => {}, onEvolve: () => {}, onDoors: () => {} }));

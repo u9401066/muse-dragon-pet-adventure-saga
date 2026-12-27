@@ -40,12 +40,10 @@ type Passage = Extract<StoryNode, { type: 'passage' }>;
 
 /** 走在路上和人閒聊、看東西：一次一句 */
 export function Bubble({ who, face, text, onNext, below }: { who: string; /** 立繪代號；東西沒有 */ face?: string | undefined; text: string; onNext: () => void; /** 對話框上面多放的一小塊 */ below?: ReactNode }) {
-  // 上一頁的連點不能把剛出現的這句也翻掉
-  const born = useRef(performance.now());
   return (
     <div className="talk">
       {below}
-      <button type="button" className="bubble" onClick={() => { if (performance.now() - born.current >= 250) onNext(); }}>
+      <button type="button" className="bubble" data-page={text} onClick={onNext}>
         {face !== undefined && <Face code={face} name={who} />}
         <span className="words"><b>{who}</b><span>{text}</span></span>
         <i className="more" aria-hidden="true">▾</i>
@@ -105,7 +103,7 @@ export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, 
   const hand = tale ? 'page' : handOf(node.title, node.hand), plate = art && <Plate src={art} />;
   return (
     <section className={`sheet letter${tale ? ' tale' : ''}${sea ? ' sea' : ''} on-${hand}${!sea && printed(hand, grade) ? ' print' : ''}${grade >= 5 && /^[A-Z][a-z]/.test(node.title) ? ' ship' : ''}`}>
-      <div className="heading"><h2 {...here}>{gentleText(node.title)}</h2><button type="button" className="size" aria-label={`字的大小：${SIZES.find(([s]) => s === desk.size)![1]}。按一下換一種`} onClick={() => desk.resize(SIZES[(SIZES.findIndex(([s]) => s === desk.size) + 1) % SIZES.length]![0])}>字<small>{SIZES.find(([s]) => s === desk.size)![1]}</small></button></div>
+      <div className="heading"><h2 {...here}>{gentleText(node.title)}</h2><button type="button" className="size" data-tap="size" aria-label={`字的大小：${SIZES.find(([s]) => s === desk.size)![1]}。按一下換一種`} onClick={() => desk.resize(SIZES[(SIZES.findIndex(([s]) => s === desk.size) + 1) % SIZES.length]![0])}>字<small>{SIZES.find(([s]) => s === desk.size)![1]}</small></button></div>
       {spot !== undefined && <p className="soft" role="status">{spot.by === 'answer' ? '答案在這一段附近。' : '題目說的那句話在這一段，答案不一定也在這裡。'}往上捲，可以從頭看。</p>}
       {from > 0 && <p className="soft">接著上次讀到的地方。往上捲，可以從頭看。</p>}
       {found && <p className="soft">{found}</p>}

@@ -59,7 +59,7 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
         <DragonXP size="companion" xp={dragon.xp} before={before} />
         <Bar label="飽食" value={dragon.needs.hunger} warn /><Bar label="精神" value={dragon.needs.energy} warn /><Bar label="心情" value={dragon.needs.mood} warn /><Bar label="親密" value={dragon.needs.bond} />
         <div className="row">
-          {foods.map(({ i, count, food }) => <button key={i.id} type="button" className="quiet feed" disabled={count < 1 || food.disabled} onClick={() => care('feed', '牠小口小口地吃，還抬頭看了你一眼。', i.id)}><ItemIcon item={i} alt="" />餵{i.name}<small>剩 {count}　{food.text.replaceAll(' ', '\u00a0')}</small></button>)}
+          {foods.map(({ i, count, food }) => <button key={i.id} type="button" className="quiet feed" data-tap={i.id} disabled={count < 1 || food.disabled} onClick={() => care('feed', '牠小口小口地吃，還抬頭看了你一眼。', i.id)}><ItemIcon item={i} alt="" />餵{i.name}<small>剩 {count}　{food.text.replaceAll(' ', '\u00a0')}</small></button>)}
         </div>
         <div className="row">
           <button type="button" className="quiet" onClick={() => care('pet', dragon.sleeping ? '牠在夢裡動了動翅膀。' : '牠閉上眼睛，尾巴輕輕拍著地。')}>摸摸牠</button>
@@ -81,11 +81,11 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
         <div className="grow"><h3>牠的五種氣息</h3>
           <ul className="airs">{BREATHS.map((b) => { const { name, color, wakes } = BREATH[b], v = vigor(save, b), n = dragon.essence[b] ?? 0, to = AIR_AT[v];
             return <li key={b}><b style={{ color }}>{name}</b><span>喚醒{wakes}</span><i role="meter" aria-label={`${name}等級`} aria-valuenow={v} aria-valuemin={0} aria-valuemax={5} style={{ color }}>{[1, 2, 3, 4, 5].map((n) => <u key={n} className={n <= v ? 'on' : ''} />)}</i><small>{to ? `${n}／${to}` : '練滿了'}</small></li>; })}</ul>
-          <p className="soft">打贏哪一種失名者，就練到哪一種氣息。{awake.length ? `牠已經記住了${awake.map((b) => BREATH[b].name).join('、')}。` : '練到 1 級，牠就會記住，塔底的門也會打開。'}{mate && `牠好久沒用${BREATH[breathOf(mate.kind)].name}了，找${gentleName(mate.id, mate.friend)}練一場，會多得 1 顆星莓。`}</p>
+          <p className="soft">打贏哪一種失名者，就練到哪一種氣息。{awake.length ? `牠已經記住了${awake.map((b) => BREATH[b].name).join('、')}。` : '練到 1 級，牠就會記住，塔底的門也會打開。'}{mate && `今天還沒練${BREATH[breathOf(mate.kind)].name}，找${gentleName(mate.id, mate.friend)}練一場，會多得 1 顆星莓。`}</p>
           {looks.length > 1 && <div className="friends">{looks.map((l) => <button key={l.id} type="button" className="quiet" aria-pressed={l.id === dragon.look} onClick={() => act({ type: 'look', look: l.id })}>{l.name}</button>)}</div>}</div>
         {friends.length > 0 && <div className="grow"><h3>找夥伴練習</h3>
           <p className="soft">每位夥伴每天第一次練習贏了，會送你 1 顆星莓。</p>
-          <div className="friends">{(mate ? [mate, ...friends.filter((f) => f !== mate)] : friends).map((f) => <button key={f.id} type="button" className="quiet" onClick={() => onPractice(f)}>{gentleName(f.id, f.friend)}{save.daily.practiced.includes(f.id) && <small>今天練過了</small>}</button>)}</div></div>}
+          <div className="friends">{(mate ? [mate, ...friends.filter((f) => f !== mate)] : friends).map((f) => <button key={f.id} type="button" className="quiet" onClick={() => onPractice(f)}>{gentleName(f.id, f.friend)}{save.daily.practiced.includes(f.id) && <small>今天練過了</small>}{f === mate && <small className="pick">推薦</small>}</button>)}</div></div>}
       </div>
     </section>
   );

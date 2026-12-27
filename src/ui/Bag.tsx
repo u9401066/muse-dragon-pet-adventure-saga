@@ -11,6 +11,7 @@ import { Practice } from '../../assets/items/learning/Practice.tsx';
 import { Figure } from '../../assets/items/pack/Dressing.tsx';
 import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../engine/regalia.ts';
 import { itemById, sets } from './content.ts';
+import { metNoOne } from './met.ts';
 import { ItemIcon } from '../../assets/items/icons/ItemIcon.tsx';
 import { slotIcon } from './item-art.ts';
 import bagArt from '../../assets/items/pack/art/bag.webp';
@@ -31,6 +32,8 @@ export const SLOT_NAME: Record<Slot, string> = { weapon: '劍', shield: '盾', h
 const TABS = [['gear', '裝備'], ['food', '食物'], ['tool', '用品'], ['decor', '擺設'], ['material', '材料'], ['keepsake', '見聞']] as const;
 const USE = { hint: '至少有三個選項才能劃掉一個錯的，每題限用一次。喚名成功才扣。', heal: `喚名時最多恢復 ${HEAL} 點體力，成功才扣。`, home: '回到長明城門外，用完就沒了。' } as const;
 const EMPTY = { gear: '沒有收著的裝備。商店、箱子和幫助過的人，都可能給你一件。', tool: '行囊裡沒有旅途用品。', food: '乾糧袋是空的。', decor: '還沒有擺設。擺出來的東西會出現在龍巢裡。', material: '還沒有材料。想起名字的對手，會留下一點東西給你。', keepsake: '還沒有撿到什麼。在路上多找一找、多看一看。' } as const;
+/** 還沒遇見希爾薇和小龍以前，不提誰能穿、誰能吃、龍巢在哪裡 */
+const EMPTY_ALONE = { gear: '還沒有裝備。', tool: EMPTY.tool, food: EMPTY.food, decor: '還沒有擺設。', material: '還沒有材料。', keepsake: EMPTY.keepsake } as const;
 const RACK: Record<'sylvie' | 'dragon', readonly [readonly Slot[], readonly Slot[]]> = { sylvie: [['helm', 'armor', 'weapon', 'gloves', 'boots'], ['charm', 'ring', 'shield', 'belt']], dragon: [['crest', 'cape'], ['bell']] };
 export const TOTAL: readonly [keyof Perks, string][] = [['slash', '劍技傷害'], ['breath', '龍息傷害'], ['guard', '減少受到的傷害'], ['time', '作答時間'], ['pace', '走路速度'], ['sight', '探路範圍'], ['stars', '開戰的星星'], ['hint', '劃掉錯誤選項'], ['berry', '多得的星莓']];
 const COUNTED: readonly (keyof Perks)[] = ['stars', 'hint', 'berry'];
@@ -57,8 +60,10 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
   const wearing = (s: Slot): Item | undefined => (equipment[s] ? find(equipment[s]) : undefined);
   const worn = (id: string) => Object.values(equipment).includes(id), stuck = (s: Slot) => cursed(wearing(s), lifted);
   const own = save.inventory.flatMap(({ item, count }) => { const i = find(item); return i && count > 0 ? [{ i, count }] : []; });
+  /** 還沒有旅伴：上面不畫人和格子，東西全列在下面，也還不能穿、不能餵 */
+  const alone = metNoOne(save.progress);
   // 穿在身上的看上面的格子，下面只列收著的
-  const list = own.filter(({ i }) => i.kind === tab && !(i.kind === 'gear' && worn(i.id)));
+  const list = own.filter(({ i }) => i.kind === tab && (alone || !(i.kind === 'gear' && worn(i.id))));
   const run = (a: GameAction, slot?: Slot) => { if (act(a).refused === null) { setPanel(null); if (slot) setWho(DRAGON_SLOTS.includes(slot) ? 'dragon' : 'sylvie'); } };
   const swap = () => setWho(who === 'sylvie' ? 'dragon' : 'sylvie'), name = who === 'sylvie' ? her() : pet;
   const state = regaliaState(save.progress), title = state === 'restored' ? TRUE_NAME : '失名的禮甲';
@@ -76,6 +81,8 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
     {state === 'ready' && <div className="actions"><button type="button" className="slab red" onClick={() => onLift(REGALIA)}>挑戰取回真名</button></div>}
   </div>;
 
+  /** 還沒有旅伴時的說明：只說這是什麼、有幾個 */
+  const plain = (i: Item, count: number) => <><div className="focus"><ItemIcon item={i} alt="" /><div><small>{i.kind === 'gear' ? SLOT_NAME[i.slot] : `有 ${count} 個`}</small><h2>{titleOf(i, lifted)}</h2></div></div><p>{i.text}</p>{i.kind === 'keepsake' && <p className="memo">{i.story}</p>}</>;
   const body = (p: Panel) => {
     if (p === 'stats') {
       const sum = perksOf(equipment, find, lifted, sets, save.sylvie), rows = TOTAL.filter(([k]) => sum[k] !== 0), suits = setsWorn(equipment, itemById, sets);
@@ -91,6 +98,7 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
     }
     const i = find(p.item), count = own.find((o) => o.i.id === p.item)?.count ?? 0;
     if (!i) return null;
+    if (alone) return plain(i, count);
     const gear = i.kind === 'gear' ? i : null, on = worn(i.id), old = gear && !on ? wearing(gear.slot) : undefined, bound = cursed(i, lifted);
     // 穿在身上、又沒有別的事要說的時候是空的，不要留一條空格子
     const notes = gear && compareGear(save, gear, itemById, sets);
@@ -98,7 +106,7 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
     const placed = save.nest.includes(i.id), fits = gear && on ? own.filter((o) => o.i.kind === 'gear' && o.i.slot === gear.slot && o.i.id !== i.id).length : 0;
     return <Practice key={i.id} item={i} grade={save.player.grade}>
       <div className="focus"><ItemIcon className={bound ? 'bound' : ''} item={i} alt="" /><div>
-        <small>{gear ? `${DRAGON_SLOTS.includes(gear.slot) ? pet : her()}的${SLOT_NAME[gear.slot]}${on ? '　穿戴中' : ''}${tempered[i.id] ? `　已${FORGE[tempered[i.id]! - 1]!.name}` : ''}` : `有 ${count} 個`}</small>
+        <small className="marks">{gear ? [`${DRAGON_SLOTS.includes(gear.slot) ? pet : her()}的${SLOT_NAME[gear.slot]}`, on && '穿戴中', tempered[i.id] && `已${FORGE[tempered[i.id]! - 1]!.name}`].map((t) => t && <span key={t}>{t}</span>) : `有 ${count} 個`}</small>
         <h2>{titleOf(i, lifted)}</h2>{i.kind !== 'keepsake' && <strong>{food ? food.text : describe(i)}</strong>}</div></div>
       <p>{gear?.curse && !bound ? gear.curse.restored : i.text}</p>
       {i.kind === 'keepsake' && <p className="memo">{i.story}</p>}
@@ -119,15 +127,15 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
   return (
     <section className="pack" style={ART} aria-label="行囊">
       <header><img src={bagArt} alt="" /><h2>行囊</h2><span className="coins" aria-label={`${save.player.coins} 銅幣`}><img src={coins} alt="" />{save.player.coins}</span></header>
-      <div className="stand">
+      {alone ? <div className="stand solo"><img src={bagArt} alt="" /><p>路上撿到的、買來的，都收在這裡。</p></div> : <div className="stand">
         <Figure save={save} dragon={who === 'dragon'} />
         <div className="rack">{RACK[who][0].map(cell)}</div>
         <div className="rack">{RACK[who][1].map(cell)}<button type="button" className="socket stats" aria-label="全身裝備的力量" onClick={() => setPanel('stats')}><i /><i /><i /></button></div>
         <div className="who"><button type="button" aria-label="換一位旅伴" onClick={swap}>◀</button><button type="button" className={[...name].length > 5 ? 'tag long' : 'tag'} aria-label={`正在看${name}，換一位旅伴`} onClick={swap}>{name}</button><button type="button" aria-label="換一位旅伴" onClick={swap}>▶</button></div>
-      </div>
+      </div>}
       <div className="kinds" role="tablist">{TABS.map(([k, t]) => <button key={k} type="button" role="tab" aria-selected={tab === k} onClick={() => { setTab(k); grid.current?.scrollTo(0, 0); }}>{t}</button>)}</div>
       <div className="grid" ref={grid}>
-        {list.length === 0 && <p>{EMPTY[tab]}</p>}
+        {list.length === 0 && <p>{(alone ? EMPTY_ALONE : EMPTY)[tab]}</p>}
         {list.map(({ i, count }) => <button key={i.id} type="button" className="tile" aria-label={`${titleOf(i, lifted)}${count > 1 ? `，${count} 個` : ''}`} onClick={() => setPanel({ item: i.id })}>
           <ItemIcon className={cursed(i, lifted) ? 'bound' : ''} item={i} alt="" />{count > 1 && <span>{count}</span>}{save.nest.includes(i.id) && <em>已擺出</em>}</button>)}
       </div>

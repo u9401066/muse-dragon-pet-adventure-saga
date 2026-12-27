@@ -5,9 +5,10 @@ import { countOf, priceFor, resale, stockOf, taipeiDate, type GameAction, type R
 import { example, purse } from '../../assets/items/economy/advice.ts';
 import { compareGear } from '../../assets/items/checks/compare.ts';
 import { cursed, forged } from '../engine/gear.ts';
-import type { SaveData } from '../save/types.ts';
+import { DRAGON_SLOTS, type SaveData } from '../save/types.ts';
 import { describe, ItemCard } from './Bag.tsx';
 import { content, itemById, nameOf, sets } from './content.ts';
+import { metNoOne } from './met.ts';
 import { Leave } from './Leave.tsx';
 import { Choices, useShuffled } from './Quiz.tsx';
 import { Face } from './Face.tsx';
@@ -24,7 +25,9 @@ export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone:
   const now = new Date(), today = taipeiDate(now);
   const haggled = save.daily.date === today ? save.daily.haggled : null;
   const q = content.haggle(today, save.player.grade), s = useShuffled(q.id, q.choices, q.answer);
-  const stock = stockOf(shop, zone).flatMap((id) => { const i = itemById(id); return i ? [i] : []; });
+  /** 還沒遇見希爾薇和小龍：小龍穿戴的、擺在龍巢裡的先不上架，買了也還沒有人可以穿 */
+  const alone = metNoOne(save.progress), later = (i: Item) => alone && (i.kind === 'decor' || (i.kind === 'gear' && DRAGON_SLOTS.includes(i.slot)));
+  const stock = stockOf(shop, zone).flatMap((id) => { const i = itemById(id); return i && !later(i) ? [i] : []; });
   const kinds = KINDS.filter(([k]) => k === 'all' || stock.some((i) => i.kind === k)), local = shop.local?.[zone] ?? [], { tempered, lifted } = save.progress;
   /** 買之前先看得到身上那件，不必來回翻行囊 */
   const against = (i: Item): string | null => { if (i.kind !== 'gear') return null; const id = save.equipment[i.slot]; if (id === i.id) return '已經穿在身上了。'; const w = id ? forged(itemById(id), tempered) : undefined; return w ? `現在用的是${w.kind === 'gear' && w.curse && !cursed(w, lifted) ? w.curse.trueName : w.name}：${describe(w)}。` : '這個位置還空著。'; };
@@ -51,8 +54,8 @@ export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone:
       <div className="scroll">
         {tab === 'buy' ? stock.filter((i) => kind === 'all' || i.kind === kind).map((i) => {
           const cost = priceFor(save, shop, i, now), have = countOf(save, i.id), sold = i.kind === 'gear' && have > 0;
-          const cloth = i.kind === 'gear' && sold && save.equipment[i.slot] !== i.id;
-          return <ItemCard key={i.id} item={forged(i, tempered)} note={sold ? undefined : purse(save.player.coins, cost, have)} tag={local.includes(i.id) ? '當地才有' : undefined} against={i.kind === 'gear' ? [against(i), compareGear(save, i, itemById, sets), example(save, i)].filter(Boolean).join(' ') : null}>
+          const cloth = !alone && i.kind === 'gear' && sold && save.equipment[i.slot] !== i.id;
+          return <ItemCard key={i.id} item={forged(i, tempered)} note={sold ? undefined : purse(save.player.coins, cost, have)} tag={local.includes(i.id) ? '當地才有' : undefined} against={i.kind === 'gear' && !alone ? [against(i), compareGear(save, i, itemById, sets), example(save, i)].filter(Boolean).join(' ') : null}>
             {cloth ? <button type="button" className="quiet" aria-label={`穿上${i.name}`} onClick={() => run({ type: 'equip', item: i.id }, `${i.name}，看起來很合適。`)}>穿上</button>
               : <button type="button" className="quiet" disabled={sold} aria-label={sold ? `已經有${i.name}` : `買${i.name}，${cost} 銅幣`} onClick={() => run({ type: 'buy', shop: shop.id, item: i.id }, shop.thanks)}>{sold ? '已擁有' : <><b className={save.player.coins < cost ? 'short' : ''}>{cost}</b> 銅幣</>}</button>}
           </ItemCard>;

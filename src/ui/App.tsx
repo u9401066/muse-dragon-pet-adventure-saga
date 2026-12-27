@@ -9,6 +9,7 @@ import type { Backend } from '../save/book.ts';
 import type { SaveData } from '../save/types.ts';
 import { useEffect, useRef } from 'react';
 import { Arrive } from './Arrive.tsx';
+import { useSteadyTaps } from './steady-tap.ts';
 import { sound } from './audio.ts';
 import { useBack } from './back.ts';
 import { content, homeZone, journey, quests, stoneAt, zones } from './content.ts';
@@ -128,7 +129,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
   useSheetFocus(o);
   // 真的離開以前先記下位置、存好
   useBack(!!o || !!wait, () => { notice.tell(parting(play.edition.risky)); trip.mark(); void book.current?.flush(); });
-  const desk = deskOf(play), tipped = !!save && walks(save.progress, homeZone.story);
+  const steady = useSteadyTaps(), desk = deskOf(play), tipped = !!save && walks(save.progress, homeZone.story);
   const rides = useRef(0), quiet = free && !toast && !wait && !handy(walk);
   useEffect(() => { if (where === 'title') rides.current = 0; }, [where]);
   // 帶路走過幾次，也算會走了
@@ -137,7 +138,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
   const hush = !free || !!book.current?.stuck || wait || guiding || toast || scene.alone || scene.early || near?.kind === 'foe' || (near && near.id === aims?.guide) || !tipped;
 
   return (<DeskContext.Provider value={desk}><EditionContext.Provider value={play.edition}>
-    <main className="phone" data-text={desk.size} onClick={click}>
+    <main className="phone" data-text={desk.size} onClickCapture={steady} onClick={click}>
       <div ref={walk.stage} className="stage" />
       {where === 'title' && <Title slots={shelf.slots} where={shelf.backend?.where ?? 'none'} ready={!!world} failed={walk.failed} error={shelf.error}
         onOpen={(i) => { const s = shelf.slots![i]; if (s && 'save' in s) cover.openBook(i, s.save); }} onNew={cover.begin}

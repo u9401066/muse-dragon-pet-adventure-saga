@@ -1,8 +1,9 @@
 /** 測試用的小小網頁：只夠讓 React 把畫面真的排出來、按得下去。要量大小、看樣子，還是得開瀏覽器 */
-import { act, type ReactElement } from 'react';
+import { act, createElement, type ReactElement, type ReactNode } from 'react';
+import { useSteadyTaps } from '../src/ui/steady-tap.ts';
 
 type Hear = (e: Ev) => void;
-interface Ev { type: string; target: El; bubbles: boolean; cancelable: boolean; defaultPrevented: boolean; timeStamp: number; button: number; isTrusted: boolean; stop?: boolean; stopPropagation(): void; preventDefault(): void }
+interface Ev { type: string; target: El; bubbles: boolean; cancelable: boolean; defaultPrevented: boolean; timeStamp: number; button: number; isTrusted: boolean; detail: number; clientX: number; clientY: number; stop?: boolean; stopPropagation(): void; preventDefault(): void }
 class El {
   kids: El[] = []; parentNode: El | null = null; attrs = new Map<string, string>(); hears: [string, Hear, boolean][] = []; style: Record<string, unknown> = { setProperty() {} }; namespaceURI = 'http://www.w3.org/1999/xhtml'; data = '';
   constructor(readonly ownerDocument: Doc, readonly nodeType: number, readonly nodeName: string) {}
@@ -29,6 +30,7 @@ class El {
   getRootNode(): El { return this.parentNode?.getRootNode() ?? this; }
   focus() { this.ownerDocument.activeElement = this; }
   scrollIntoView() {}
+  scrollTo() {}
   /** 畫布：什麼都收下，什麼都不畫 */
   getContext(): unknown { const any: unknown = new Proxy(() => undefined, { get: (_, k) => (k === Symbol.toPrimitive ? () => 1 : any), apply: () => any, set: () => true }); return any; }
   /** 只認得標籤、.樣式、[屬性]、[屬性=值]，和用空白隔開的上下層；[inert] 這類照樣算 */
@@ -41,11 +43,14 @@ class El {
     for (const [list, down] of [[[...up].reverse(), true], [up, false]] as const) for (const n of list) for (const [t, f, first] of [...n.hears]) if (!e.stop && t === e.type && first === down) f(e);
     return !e.defaultPrevented;
   }
-  click() { this.dispatchEvent({ type: 'click', target: this, bubbles: true, cancelable: true, defaultPrevented: false, timeStamp: Date.now(), button: 0, isTrusted: true, stopPropagation() { this.stop = true; }, preventDefault() { this.defaultPrevented = true; } }); }
+  click() { this.dispatchEvent({ type: 'click', target: this, bubbles: true, cancelable: true, defaultPrevented: false, timeStamp: Date.now(), button: 0, isTrusted: true, detail: 1, clientX: 0, clientY: 0, stopPropagation() { this.stop = true; }, preventDefault() { this.defaultPrevented = true; } }); }
 }
 class Doc extends El {
   documentElement: El; head: El; body: El; activeElement: El; defaultView: object = {};
   constructor() { super(null as never, 9, '#document'); this.documentElement = this.appendChild(this.createElement('html')); this.head = this.documentElement.appendChild(this.createElement('head')); this.body = this.documentElement.appendChild(this.createElement('body')); this.activeElement = this.body; }
+  /** 手指停著的地方現在是什麼：量不出位置，由測試自己說 */
+  under: () => El | null = () => null;
+  elementFromPoint() { return this.under(); }
   createElement(tag: string) { return new El(this, 1, tag.toUpperCase()); }
   createElementNS(_: string, tag: string) { return this.createElement(tag); }
   createTextNode(text: unknown) { const t = new El(this, 3, '#text'); t.data = String(text); return t; }
@@ -61,3 +66,8 @@ export async function onPage(page: ReactElement, walk: (doc: Document, step: (f:
   const { createRoot } = await import('react-dom/client'), root = createRoot(doc.body.appendChild(doc.createElement('main')) as never), step = async (f: () => void) => { await act(async () => { f(); await Bun.sleep(0); }); };
   try { await step(() => root.render(page)); await walk(doc as unknown as Document, step); await step(() => root.unmount()); } finally { names.forEach((n, i) => { if (was[i]) Object.defineProperty(all, n, was[i]!); else delete all[n]; }); }
 }
+
+/** 遊戲的最外層：和 App 一樣接上防連點 */
+export const Phone = ({ children }: { children?: ReactNode }) => createElement('div', { onClickCapture: useSteadyTaps() }, children);
+/** 說好手指底下是哪一顆：量不出版面，由測試指定 */
+export const lay = (doc: Document, under: () => Element | null | undefined): void => { (doc as unknown as { under: () => unknown }).under = () => under() ?? null; };

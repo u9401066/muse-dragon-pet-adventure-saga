@@ -1,7 +1,7 @@
 import { townBridge } from '../../engine/bridges.ts';
 import { stance } from '../../../assets/map/aisles/stance.ts';
 import { lettered, mapFont } from './lettering.ts';
-import type { Move } from '../../engine/react.ts';
+import { asleep, type Move } from '../../engine/react.ts';
 import { nudge } from './react.ts';
 import { StreetLight } from '../../../assets/map/living049/light.ts';
 import { finishRoom } from '../../../assets/map/rooms069/floor.ts';
@@ -510,7 +510,7 @@ export class ZoneScene extends Phaser.Scene {
     this.sills = this.gates.map((g) => ({ g, halo: new Halo(this, 'door', 56, this.d.still) }));
     this.halos = this.map.objects.flatMap((o) => {
       const pin = this.pins.find((p) => p.id === o.id);
-      if (this.underground(o) || (o.kind === 'foe' && this.d.calmed.includes(o.id) && !pin)) return [];
+      if (this.underground(o) || asleep(o, this.d.alone) || (o.kind === 'foe' && this.d.calmed.includes(o.id) && !pin)) return [];
       // 進得去的房屋只亮門口；其他房屋亮在牆腳
       if (o.kind === 'building' && this.gates.some((g) => g.id === o.door?.to || g.id === o.id)) return [];
       const kind = pin && !pin.shy ? pin.kind : o.kind === 'foe' ? 'foe' : 'folk';
@@ -626,6 +626,7 @@ export class ZoneScene extends Phaser.Scene {
     this.d.alone = false;
     this.party.dragon.setVisible(!attire.resting);
     this.party.together = true;
+    this.ring();
   }
 
   /** 事件解開：墨線從這裡長回整座鎮 */
@@ -911,7 +912,7 @@ export class ZoneScene extends Phaser.Scene {
   private closest(x: number, y: number): Near | null {
     const priority = this.inspection.size ? this.inspection : this.targets;
     const best = nearest(this.map.objects, this.gates, x, y, priority,
-      (o) => (o.kind === 'foe' && this.d.calmed.includes(o.id) && !this.targets.has(o.id)) || (this.underground(o) && o !== this.scent?.o),
+      (o) => (o.kind === 'foe' && this.d.calmed.includes(o.id) && !this.targets.has(o.id)) || (this.underground(o) && o !== this.scent?.o) || asleep(o, this.d.alone),
       (o) => { const a = this.actors.find((e) => e.o === o); return a && { x: a.img.x, y: a.img.y - 20 }; });
     return besideChest(best, this.map, x, y, priority, this.d.opened);
   }

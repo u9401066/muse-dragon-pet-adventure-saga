@@ -59,8 +59,11 @@ const RULES: Rule[] = [
   { pattern: /^(src\/ui\/(motion|Journal|sand\/|useTravel|Novel|StoryPanel|world\/(ZoneScene|index|nap))|assets\/map\/daylight\/outdoors)/, label: '改設定後重畫地圖', tests: ['./tests/redraw.smoke.ts', './tests/calm.smoke.ts'] },
   { pattern: /^(src\/ui\/(flow|useBattle|Fights|Campfire)|src\/engine\/hearts|src\/save\/actions|tests\/battle-flow)/, label: '戰鬥收尾', tests: ['./tests/battle-flow.smoke.ts'] },
   { pattern: /^(src\/(content|engine|ui)\/([Oo]verheard|knight)|src\/engine\/company|src\/save\/(actions|schema|server|types)|src\/content\/maps\/(everlight|millstone|silent-granary|three-lamps-harbor)|tests\/overheard)/, label: '路上聽見的話', tests: ['./tests/overheard.smoke.ts'] },
-  { pattern: /^(src\/(engine\/gear|ui\/(Forge|Bag|Shop))|assets\/(ui\/(craft|kit)|items\/checks\/compare)|tests\/forge)/, label: '路砧與行囊說的話', tests: ['./tests/forge.smoke.ts'] },
-  { pattern: /^(src\/(engine\/breath|ui\/Nest)|tests\/breath)/, label: '五種氣息與龍巢', tests: ['./tests/breath.smoke.ts'] },
+  { pattern: /^(src\/(engine\/gear|ui\/(Forge|Bag|Shop|Reward|(game|pack)\.css))|assets\/(ui\/(craft|kit)|items\/checks\/compare)|tests\/forge)/, label: '路砧與行囊說的話', tests: ['./tests/forge.smoke.ts'] },
+  // 哪一張畫面都可能換上新的按鈕、多擺一張希爾薇的圖，所以整個 src/ui/ 都看
+  { pattern: /^(src\/ui\/|tests\/(steady-tap|page))/, label: '連點', tests: ['./tests/steady-tap.smoke.ts'] },
+  { pattern: /^(src\/(ui\/|engine\/(quest|react|map)|content\/(shops|maps\/everlight|mends|plots))|tests\/met)/, label: '還沒遇見旅伴以前', tests: ['./tests/met.smoke.ts'] },
+  { pattern: /^(src\/(engine\/breath|save\/actions|ui\/Nest)|tests\/breath)/, label: '五種氣息與龍巢', tests: ['./tests/breath.smoke.ts'] },
   { pattern: /^(src\/ui\/(FoeBook|StoryPanel)|src\/content\/(story|quests|roads|foes)|tests\/foebook)/, label: '證詞關與圖鑑', tests: ['./tests/foebook.smoke.ts'] },
   { pattern: /^(src\/ui\/(BattlePanel|battle\/)|src\/engine\/duel|tests\/(battle-words|duel-hand))/, label: '戰鬥畫面', tests: ['./tests/battle-words.smoke.ts', './tests/architecture.smoke.ts', './tests/duel.smoke.ts', './tests/duel-hand.smoke.ts', './assets/battle/encounters/grade.smoke.ts'] },
   { pattern: /^(assets\/runtime\/capacity|scripts\/art-packs|src\/ui\/(Lineage|useBattle|world\/index))/, label: '圖包與戰鬥貼圖', tests: ['./assets/runtime/capacity/capacity.smoke.ts', './tests/packs.smoke.ts'] },

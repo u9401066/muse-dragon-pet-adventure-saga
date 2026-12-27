@@ -49,10 +49,12 @@ export function forged<T extends Item | undefined>(i: T, tempered: Readonly<Reco
   return times && forgeable(i) ? { ...i, perk: { ...i.perk, amount: Math.round((i.perk.amount + step(i.perk.amount) * times) * 100) / 100 } } as T : i;
 }
 
-/** 這一次打下去，全身真的多得到多少：none 已經到上限；little 加得不到這件本身多出來的一半；其他照算。before、after 是穿上它以後全身的加總 */
-export function forgeWorth(i: Gear, times: number, before: number, after: number): 'none' | 'little' | 'full' {
-  const gain = forged(i, { [i.id]: times + 1 }).perk.amount - forged(i, { [i.id]: times }).perk.amount;
-  return before >= CAP[i.perk.kind] ? 'none' : (after - before) * 2 < gain - 1e-9 ? 'little' : 'full';
+/** 這一次打下去，全身真的多得到多少。before、after 是穿上它以後全身的加總；gain、written 是孩子看得到的整數百分點：全身實際多的，和這件自己寫的 */
+export interface Worth { /** none 已經到上限；little 被上限擋住，加不到寫的數字 */ kind: 'none' | 'little' | 'full'; gain: number; written: number }
+export function forgeWorth(i: Gear, times: number, before: number, after: number): Worth {
+  const at = (n: number) => forged(i, { [i.id]: n }).perk.amount, points = (from: number, to: number) => Math.round(to * 100) - Math.round(from * 100);
+  const gain = points(before, after), written = points(at(times), at(times + 1)), short = after - before < at(times + 1) - at(times) - 1e-9;
+  return { kind: before >= CAP[i.perk.kind] ? 'none' : short && gain < written ? 'little' : 'full', gain, written };
 }
 
 /** 還沒解開的詛咒 */

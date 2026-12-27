@@ -23,16 +23,18 @@ export const awakened = (save: SaveData): Breath[] => BREATHS.filter((b) => save
 /** 龍息的力道 0–100：一半看平常答得好不好，一半看這種氣息練到幾級 */
 export const forceOf = (save: SaveData, b: Breath): number => save.progress.subjects[BREATH[b].subject].mastery / 2 + vigor(save, b) * 10;
 
-/** 最久沒用的氣息；全都一樣久時沒有 */
-export function idlest(breathed: SaveData['progress']['breathed']): Breath[] {
-  const last = (b: Breath) => breathed[b] ?? '', dates = BREATHS.map(last).sort();
-  return dates[0] === dates.at(-1) ? [] : BREATHS.filter((b) => last(b) === dates[0]);
+const doneToday = (save: SaveData, today: string) => (save.daily.date === today ? save.daily.practiced : []);
+/** 今天練了會多給星莓的氣息：有夥伴可以找、今天還沒練過的裡面，最久沒用的那一種；一樣久的都算。今天領過了就沒有。龍巢的推薦和打贏時的獎勵都問這裡 */
+export function restedAirs(save: SaveData, friends: readonly Pick<Foe, 'id' | 'kind'>[], today: string): Breath[] {
+  if (save.daily.date === today && save.daily.rested) return [];
+  const last = (b: Breath) => save.progress.breathed[b] ?? '', done = doneToday(save, today);
+  const can = BREATHS.filter((b) => last(b) !== today && friends.some((f) => breathOf(f.kind) === b && !done.includes(f.id))), oldest = can.map(last).sort()[0];
+  return can.filter((b) => last(b) === oldest);
 }
 
-/** 龍巢推薦今天找誰練習：最久沒用的那幾種氣息裡，今天還沒練過的，照日期一天輪一位。今天領過了、或每一種都一樣久，就不推薦 */
+/** 龍巢推薦今天找誰練習：上面那幾種氣息裡，今天還沒練過的夥伴，照日期一天輪一位 */
 export function mateOf(save: SaveData, friends: readonly Foe[], today: string): Foe | undefined {
-  if (save.daily.date === today && save.daily.rested) return undefined;
-  const idle = idlest(save.progress.breathed), done = save.daily.date === today ? save.daily.practiced : [], can = friends.filter((f) => idle.includes(breathOf(f.kind)) && !done.includes(f.id));
+  const airs = restedAirs(save, friends, today), done = doneToday(save, today), can = friends.filter((f) => airs.includes(breathOf(f.kind)) && !done.includes(f.id));
   return can[Math.floor(Date.parse(today) / 86_400_000) % can.length];
 }
 

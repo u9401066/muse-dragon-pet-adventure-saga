@@ -19,7 +19,8 @@ import { spritesOf } from '../src/ui/sprites.ts';
 import { SHEETS, settle } from '../src/ui/world/props.ts';
 
 const now = new Date('2026-12-27T04:00:00Z'), does = (s: SaveData, a: GameAction) => apply(s, a, now, content);
-const rich = (coins: number): SaveData => { const s = defaultSave(); return { ...s, player: { ...s.player, coins } }; };
+/** 已經認識希爾薇和小龍；還沒遇見以前，長明城還擺不出來（met.smoke.ts） */
+const rich = (coins: number): SaveData => { const s = defaultSave(); s.progress.story['ch-g0-last-line'] = { beat: 5, at: null, ending: null, turns: [] }; return { ...s, player: { ...s.player, coins } }; };
 const give = (s: SaveData, share: number) => does(s, { type: 'mend', zone: 'everlight', share });
 const seen = (s: SaveData) => viewOf(zoneById('everlight'), s.progress).objects.filter((o) => o.id.startsWith(MEND)).map((o) => o.name);
 

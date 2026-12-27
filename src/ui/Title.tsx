@@ -1,7 +1,6 @@
 import { GentleChoice } from '../../assets/gentle/Control.tsx';
 /** 書封：選一本存檔繼續，或翻開新的一本 */
 import { useState, type ReactNode } from 'react';
-import { levelOf, STAGE_NAME } from '../engine/growth.ts';
 import { readAll } from '../engine/novel.ts';
 import type { Reader as Who } from './truth/doors.tsx';
 import type { Backend } from '../save/book.ts';
@@ -11,6 +10,7 @@ import { Carry } from './Carry.tsx';
 import { Credits } from './Credits.tsx';
 import { ForParents } from './ForParents.tsx';
 import { zones } from './content.ts';
+import { farOf } from './met.ts';
 import { GAME } from './game.ts';
 import { Outside } from './Outside.tsx';
 import { Renewed } from './Renewed.tsx';
@@ -67,7 +67,7 @@ export function Load({ slots, where, ready, onOpen, onRemove, onCarry, onBack }:
           {!(stuck.includes(i) && !sure(i)) && <details><summary>不要這一本了</summary><button type="button" className="quiet danger" onClick={() => setDrop(i)}>刪除</button></details>}
         </> : <>
           <button type="button" className="go" data-muted={quiet(s.save)} disabled={!ready} onClick={() => onOpen(i)}>
-            <b>第 {i + 1} 本　{STAGE_NAME[s.save.dragon.stage]} {levelOf(s.save.dragon.xp)} 級</b>
+            <b>第 {i + 1} 本　{farOf(s.save)}</b>
             <span>{placeOf(s.save)}　{day(s.save.sync.updatedAt)}</span></button>
           <button type="button" className="quiet" aria-label={`刪除第 ${i + 1} 本`} onClick={() => setDrop(i)}>刪除</button>
         </>}

@@ -32,6 +32,7 @@ import { type Lead, Tasks } from './Tasks.tsx';
 import { missedCount } from './pages.ts';
 import { voice } from './voice.ts';
 import { memory } from './knight.ts';
+import { metNoOne } from './met.ts';
 import { useReturn } from './focus.ts';
 import { still } from './motion.ts';
 import { SeaShelf } from './SeaCard.tsx';
@@ -79,7 +80,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
     <div className="scroll">
       <button type="button" className="found" onClick={() => setSand(true)}><span><b>水往哪裡流</b><small>沙盤</small></span><span>推高一座山，挖低一條溝，看水自己找路。</span></button>
       <h3 id="to-found">撿到的文字</h3>
-      <p className="soft">{fresh.length > 0 ? memory.away ? '路上撿到的紙頁，都夾在這裡。讀完一張，又會翻出一張。' : '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
+      <p className="soft">{fresh.length > 0 ? memory.away || metNoOne(progress) ? '路上撿到的紙頁，都夾在這裡。讀完一張，又會翻出一張。' : '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
       {fresh.map(row)}
       <h3>寫著海語的</h3>
       {sea ? sea.fresh.map(row) : <p className="soft">海民也會留下紙頁，寫的是海語。走到靠海的地方，就撿得到。</p>}

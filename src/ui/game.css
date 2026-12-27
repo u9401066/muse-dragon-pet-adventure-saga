@@ -137,7 +137,7 @@ blockquote { margin: 0; padding: 10px 14px; border-left: 3px solid var(--red); f
 .item .against { color: var(--soft); border-left: 3px solid var(--line-soft, #c9b68a); padding-left: 8px; }
 .picks { display: flex; gap: 6px; overflow-x: auto; } .picks button { flex: 1 0 auto; min-width: 56px; min-height: 44px; padding: 4px 10px; font-size: 15px; border: var(--line); border-radius: 999px; background: none; } .picks [aria-pressed=true] { background: var(--ink); color: #fbf4dc; }
 .cover { position: absolute; inset: 0; z-index: 30; background: rgb(40 28 16 / .75); } .cover .sheet { inset: auto 16px; top: 28%; }
-.forge .row { margin-top: auto; } .forge .hammer { text-align: center; }
+.forge .row { margin-top: auto; } .forge .lack { margin: 8px 0; } .forge .lack span { display: inline-block; } .forge .hammer { text-align: center; }
 .item .do { display: grid; gap: 6px; } .item .do .quiet { min-width: 64px; padding: 6px 10px; }
 
 .grow .airs li { align-items: center; gap: 10px; } .airs li > b { flex: 0 0 44px; font: 700 18px var(--kai); } .airs span { flex: 1; } .airs i { display: flex; gap: 4px; } .airs u { width: 12px; height: 12px; border: 1.5px solid currentColor; border-radius: 50%; } .airs u.on { background: currentColor; } .friends [aria-pressed=true] { outline: 2px solid var(--ink); }
@@ -384,3 +384,9 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 /* 給家長的說明 */
 .parents { display: grid; gap: 12px; text-align: left; } .parents .grow p { margin: 0; line-height: 1.75; font-size: 16px; } .parents .grow p + p { margin-top: 8px; } .parents h3 { margin: 0 0 6px; font: 700 19px/1.5 var(--kai); }
 .plan { padding: 6px 0; border-bottom: 1px solid #3a281733; } .plan summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; cursor: pointer; } .plan summary b { font-size: 18px; } .plan summary span { font-size: 15px; color: var(--soft); text-align: right; } .plan ul { padding: 0; } .plan li { gap: 12px; } .plan li.part { padding-left: 1em; font-size: 15px; color: var(--soft); } .plan h4 { margin: 12px 0 4px; font: 700 17px var(--kai); } .plan section b { margin-right: 10px; }
+/* 戰果：得到的東西橫著排、放在經驗條上面，名字和「× 2」不用捲就看得到 */
+.battle .after > :is(.c17-xp, .c17-up) { order: 1; }
+.battle .after .c17-item { flex: 0 1 auto; flex-flow: row; align-items: center; gap: 7px; max-width: none; padding: 5px 10px 5px 6px; }
+.battle .after .c17-item img { width: 40px; aspect-ratio: 1; } .battle .after .c17-item > :not(img) { margin: 0; white-space: nowrap; }
+/* 龍巢：今天推薦的那一位 */
+.nest .friends .pick { width: fit-content; margin: 2px auto 0; padding: 0 8px; border-radius: 3px; color: #fff4d2; background: #822f16; font-weight: 700; }

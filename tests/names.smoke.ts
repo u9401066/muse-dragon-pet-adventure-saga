@@ -1,7 +1,7 @@
 /** Smoke：蛋裡聽見的名字、孩子替龍取的名字、沿途的稱呼、牠認定的真名（issue #33 第十、十一題 C） */
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { act, createElement as h, type ReactElement } from 'react';
+import { act, createElement as h, useState, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { voiceLines } from '../scripts/list-voice.ts';
 import { silent, type StoryNode } from '../src/content/schema.ts';
@@ -18,7 +18,6 @@ import { adoptPet, batchSchema, dragonIn, settleBatch } from '../src/save/server
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { PEOPLE } from '../src/ui/art.ts';
 import { stepBack } from '../src/ui/back.ts';
-import { ASK_HOLD } from '../src/ui/Coda.tsx';
 import { content, folkName, lookup, overheard, plateOf, quests, scriptOf, zones } from '../src/ui/content.ts';
 import { TIP_WAIT, flagOfTip } from '../src/ui/first-tips.ts';
 import { useFirstTips } from '../src/ui/FirstTips.tsx';
@@ -27,8 +26,9 @@ import { memory } from '../src/ui/knight.ts';
 import { Recap } from '../src/ui/Recap.tsx';
 import { shotsOf } from '../src/ui/shots.ts';
 import { Status } from '../src/ui/Status.tsx';
+import { HOLD } from '../src/ui/steady-tap.ts';
 import { Telling } from '../src/ui/Telling.tsx';
-import { onPage } from './page.ts';
+import { lay, onPage, Phone } from './page.ts';
 import '../src/ui/packs-all.ts';
 
 const NOW = new Date('2026-12-26T03:00:00Z'), GO = 'ch-g0-last-line', TEN = 'm3-ten-steps', SHIFT = 'm7-last-shift';
@@ -119,12 +119,16 @@ test('取名卡片真的接在〈九點以前〉前面；取過的、讀到一�
 });
 test('取名卡片：連點的第二下不算「先不要」；按返回是先走開，不記旗標，下次再問', async () => {
   const did: unknown[] = [], page = telling(defaultSave(), { kind: 'story', script: TABLE.quest, at: scriptOf(TABLE.quest).beats[0]!.at }, (a) => did.push(a), (o) => did.push(o));
-  await onPage(page, async (doc, step) => {
-    const skip = [...doc.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent === '先不要')!;
-    await step(() => skip.click()); expect(did).toEqual([]);
+  // 先按「查看」，卡片蓋上來，「先不要」剛好在手指底下
+  const Look = () => { const [on, open] = useState(false); return h(Phone, null, on ? page : h('button', { onClick: () => open(true) }, '查看')); };
+  await onPage(h(Look), async (doc, step) => {
+    const skip = () => [...doc.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent === '先不要')!;
+    lay(doc, skip);
+    await step(() => doc.querySelector<HTMLElement>('button')!.click());
+    await step(() => skip().click()); expect(did).toEqual([]);
     await step(() => { expect(stepBack(doc, true)).toBe(true); }); expect(did).toEqual([null]);
-    await Bun.sleep(ASK_HOLD);
-    await step(() => skip.click()); expect(did).toEqual([null, { type: 'flag', flag: ASKED }]);
+    await Bun.sleep(HOLD + 60);
+    await step(() => skip().click()); expect(did).toEqual([null, { type: 'flag', flag: ASKED }]);
   });
 });
 test('每一張會印牠名字的畫面，都印孩子取的那個；還沒取的都寫「小龍」', () => {

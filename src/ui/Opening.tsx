@@ -147,7 +147,7 @@ export function Opening({ onDone }: { onDone: () => void }) {
       {i === at && <p className="say" role="status">{s.say}</p>}
     </div>)}
     {title && <Cover />}
-    <button type="button" className="turn" onClick={() => title ? onDone() : setAt(at + 1)} aria-label={title ? '翻開第一頁' : '下一格'} />
+    <button type="button" className="turn" data-page={at} onClick={() => title ? onDone() : setAt(at + 1)} aria-label={title ? '翻開第一頁' : '下一格'} />
     {title && <div className="name"><h1><BookName /></h1><p>{GAME.tagline}</p>
       <button type="button" className="go" onClick={onDone}>翻開第一頁</button></div>}
     {!title && <button type="button" className="quiet skip" onClick={onDone}>略過</button>}

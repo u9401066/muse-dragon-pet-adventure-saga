@@ -12,7 +12,7 @@ import type { Crop, Foe, GearSet, Haggle, Item, Shop } from '../content/schema.t
 import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
 import { gateOf, skillsOf, type Who } from '../engine/skilltree.ts';
-import { breathOf, BREATHS, idlest, LOOKS, type Breath } from '../engine/breath.ts';
+import { breathOf, BREATHS, LOOKS, restedAirs, type Breath } from '../engine/breath.ts';
 import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, lifted, NEED_FLOOR, REST_FLOOR, REST_HOURS } from '../engine/dragon.ts';
 import { deepEnough, doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
 import { cursed, forgeable, forgeNext, perksOf } from '../engine/gear.ts';
@@ -255,7 +255,9 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       const breath = breathOf(foe.kind), big = foe.inscription?.length === NAME_ROW * 2 ? 2 : 1;
       if (action.road) { breathe(breath, AIR_XP.road); break; }
       delete progress.losses[action.foe];
-      const { level } = foe, rested = !save.daily.rested && idlest(progress.breathed).includes(breath);
+      // 和龍巢的推薦同一條規則。剛叫回名字的也算夥伴，但第一次喚名的時候還沒有夥伴，不算
+      const friends = progress.restored.flatMap((id) => { const f = content.foe(id); return f ? [{ id, kind: f.kind }] : []; });
+      const { level } = foe, rested = restedAirs(save, friends.length ? [...friends, { id: action.foe, kind: foe.kind }] : [], today).includes(breath);
       if (add(progress.restored, action.foe)) {
         breathe(breath, AIR_XP.first * big);
         gains.xp = REWARD.winPerLevel * level;

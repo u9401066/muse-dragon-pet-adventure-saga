@@ -6,6 +6,9 @@ export type Move = 'hop' | 'swing' | 'ripple' | 'rustle' | 'flare' | 'knock' | '
 export type Call = 'baa' | 'meow' | 'woof' | 'cluck' | 'quack' | 'neigh' | 'chirp' | 'chime' | 'splash' | 'rustle' | 'crackle' | 'knock' | 'thud' | 'squeak' | 'drum' | 'pluck';
 export interface Reaction { move: Move; call: Call; /** 連碰三下，小龍會做的事 */ thrice?: string }
 
+/** 路砧的說明裡，動手的是希爾薇：還沒遇見她以前先當成路邊的擺設，不亮，也沒有按鈕（docs/forge.md） */
+export const asleep = (o: Pick<ZoneObject, 'forge'>, alone: boolean): boolean => alone && !!o.forge;
+
 type Thing = Pick<ZoneObject, 'kind' | 'name' | 'sprite'>;
 /** 動物看名字的最後面：「叫『湯匙』的羊」是羊，「羊圈的木柵」不是 */
 const beast = (words: string) => (o: Thing) => new RegExp(`(?:${words})$`).test(o.name) && o.kind !== 'foe' && o.kind !== 'building';
