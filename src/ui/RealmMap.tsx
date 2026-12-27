@@ -6,7 +6,7 @@ import type { Zone } from '../content/schema.ts';
 import { rideTo, visited, type Ride } from '../engine/chart.ts';
 import { onOffer, stateOf, trackedOf, sealed } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
-import { hostOf, inMist, kingdom, quests, stopNamed, zones } from './content.ts';
+import { hostOf, inMist, kingdom, mistOf, quests, stopNamed, zones } from './content.ts';
 import { realm, stampOf } from './realm.ts';
 
 const stopOf = (z: Zone) => stopNamed((hostOf(z) ?? z).name).at;
@@ -19,6 +19,7 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
   const [pick, setPick] = useState<Zone | null>(null), { progress } = save, [W, H] = kingdom.size;
   const me = zone ? stopOf(zone) : at;
   const offers = onOffer(quests, progress).filter((q) => q.thread !== 'main').map((q) => ({ q, state: stateOf(q, progress) }));
+  realm().retreat(mistOf(progress)); // 照這一本存檔算白霧，不沿用前一本，免得地名提早露出來
   const road = !!zone || realm().byRoad(...at);
   // 塔前的幾張圖在長明城裡，城區也在自己的城裡，目標和委託都標在城上
   const goal = target && (hostOf(target) ?? target), inside = (zone: string, z: Zone) => zone === z.id || zones.some((o) => o.id === zone && o.ward === z.id);
