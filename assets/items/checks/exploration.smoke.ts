@@ -60,7 +60,7 @@ for (const i of gear) {
     expect(sight).toBeCloseTo(i.perk.amount);
     const sheet = new Uint8ClampedArray(100 * 100 * 4);
     const img = { x: 0, y: 0, setOrigin() { return this; }, setDisplaySize() { return this; }, setDepth() { return this; }, setAlpha() { return this; } };
-    const canvas = { width: 100, height: 100, context: { createImageData: () => ({ width: 100, height: 100, data: sheet }), putImageData() {} }, refresh() {} };
+    const canvas = { width: 100, height: 100, imageData: { width: 100, height: 100, data: sheet }, source: [], context: { putImageData() {} }, refresh() {} };
     const fog = new Blank({ textures: { exists: () => false, createCanvas: () => canvas }, add: { image: () => img } } as unknown as Phaser.Scene, 'test', 100, 100, 1, .8);
     const shade = () => sheet.reduce((sum, n, k) => sum + (k % 4 === 3 ? n : 0), 0);
     fog.wipe(50, 50, 32);
