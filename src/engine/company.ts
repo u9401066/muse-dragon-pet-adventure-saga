@@ -16,3 +16,5 @@ export const absent = (who: Mate, p: Pick<SaveData['progress'], 'story'>, list: 
   list.some((a) => a.who === who && !!p.story[a.after]?.ending && !(a.until && p.story[a.until]?.ending));
 /** 有旅伴不在身邊：委託和路邊故事都是大家一起走的，先收起來，人回來了再接著做。進度不動 */
 export const apart = (p: Pick<SaveData['progress'], 'story'>): boolean => absent('sylvie', p) || absent('dragon', p);
+/** 這條委託現在是不是先收著：標了 solo 的本來就沒有希爾薇，她不在的時候照樣可以接 */
+export const shelved = (q: { solo?: true | undefined }, p: Pick<SaveData['progress'], 'story'>): boolean => absent('dragon', p) || (absent('sylvie', p) && !q.solo);
