@@ -20,7 +20,7 @@ import { AIR_XP, airOf, levelOf, lightsOf, nextStage } from '../engine/growth.ts
 import { gradeOf, reachAfter } from '../engine/reach.ts';
 import { owedBy, reviewed, schedule, unitAfter } from '../engine/study.ts';
 import { applyAnswer, WORK_XP, workXpGain, type WorkEvent } from '../engine/mastery.ts';
-import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type Subject, type Subtitle, type TalkMode, type TextSize, type TimeMode } from './types.ts';
+import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type SeaStep, type Subject, type Subtitle, type TalkMode, type TextSize, type TimeMode } from './types.ts';
 
 export type GameAction =
   /** choice 為題庫原始的選項索引 */
@@ -94,6 +94,7 @@ export type GameAction =
   /** 長文的書籤；mark 為 null 是讀完了，拿掉 */
   | { type: 'bookmark'; key: string; mark: { q: number; y: number } | null }
   | { type: 'subtitle'; mode: Subtitle }
+  | { type: 'sea'; step: SeaStep }
   | { type: 'tick' };
 
 export const SERVER_ONLY: readonly GameAction['type'][] = ['roam', 'work'];
@@ -475,6 +476,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       break;
     case 'bookmark': if (action.mark) progress.marks[action.key] = action.mark; else delete progress.marks[action.key]; break;
     case 'subtitle': save.settings.subtitle = action.mode; break;
+    case 'sea': save.settings.sea = action.step; break;
     case 'sound': save.settings.sound = action.on; break;
     case 'tick':
       loot({ coins: 0, items: (content.owed?.(Object.keys(progress.story).filter((id) => progress.story[id]!.ending)) ?? []).filter((id) => countOf(save, id) === 0) });

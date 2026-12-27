@@ -2,13 +2,14 @@
 import type { ReactNode } from 'react';
 import { STAMP } from './version.ts';
 import type { GameAction } from '../save/actions.ts';
-import type { SaveData, Subtitle, TalkMode } from '../save/types.ts';
+import type { SaveData, SeaStep, Subtitle, TalkMode } from '../save/types.ts';
 import { PACING, SIZES } from './desk.ts';
 import { SoundChoice, TimeChoice } from './Title.tsx';
 import { GentleChoice } from '../../assets/gentle/Control.tsx';
 import { SkyChoice } from '../../assets/map/daylight/SkyChoice.tsx';
 import { voice } from './voice.ts';
 
+const SEA: readonly [SeaStep, string][] = [['off', '不加'], ['few', '慢慢加'], ['more', '多一點']];
 const SUBTITLES: readonly [Subtitle, string][] = [['zh', '中文'], ['both', '中英對照'], ['en', '只有英文'], ['listen', '先聽再看']];
 
 const TALKS: readonly [TalkMode, string][] = [['quiet', '安靜'], ['normal', '適中'], ['chatty', '健談'], ['off', '關']];
@@ -49,6 +50,9 @@ export function Settings({ head, save, act }: { /** 面板的分頁列 */ head: 
         <fieldset className="wrap"><legend>路上的話</legend>{TALKS.map(([v, t]) => (
           <label key={v}><input type="radio" name="talk" checked={settings.talk === v} onChange={() => act({ type: 'talk', mode: v })} />{t}</label>))}</fieldset>
         <p className="soft">在城鎮裡走路的時候，偶爾會聽見旅伴說一兩句話，不用停下來。聽過的都收在手札的「見聞」裡。</p>
+        <fieldset className="wrap"><legend>海語字卡</legend>{SEA.map(([v, t]) => (
+          <label key={v}><input type="radio" name="sea" checked={settings.sea === v} onChange={() => act({ type: 'sea', step: v })} />{t}</label>))}</fieldset>
+        <p className="soft">讀對話的時候，底下偶爾多一個英文字和它的意思。三、四年級的故事一次一個字，五年級起是一整句。看不懂也不影響故事。</p>
         <fieldset className="wrap"><legend>對話字幕</legend>{SUBTITLES.map(([v, t]) => (
           <label key={v}><input type="radio" name="subtitle" checked={settings.subtitle === v} onChange={() => act({ type: 'subtitle', mode: v })} />{t}</label>))}</fieldset>
         <p className="soft">石磨鎮第一章有錄好的英文配音。其他地方{voice.canSay('') ? '先用這臺裝置的英文語音代替。' : '還沒有配音，這臺裝置也沒有英文語音，所以聽不到聲音。'}長篇的信和故事不配音，讓孩子自己讀；海語的紙頁可以按「念給我聽」。</p>

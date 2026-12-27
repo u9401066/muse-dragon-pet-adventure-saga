@@ -77,6 +77,9 @@ export type Grade = 2 | 3 | 4 | 5 | 6 | 7;
 
 /** 字幕：中文、中英對照、只有英文、先聽再看（docs/english-voice.md） */
 export type Subtitle = 'zh' | 'both' | 'en' | 'listen';
+/** 對話底下的海語字卡：不加、慢慢加、多一點（docs/english-voice.md〈慢慢加〉） */
+export const SEA_STEPS = ['off', 'few', 'more'] as const;
+export type SeaStep = (typeof SEA_STEPS)[number];
 
 /** 作答時間：標準、加長、不限時（家長可調） */
 export type TimeMode = 'standard' | 'relaxed' | 'off';
@@ -215,6 +218,8 @@ export interface SaveData {
     /** 英文配音 */
     voice: boolean;
     subtitle: Subtitle;
+    /** 海語字卡 */
+    sea: SeaStep;
     /** 主人存檔限定 */
     visitor?: {
       sparkDailyCap: number;
@@ -292,7 +297,7 @@ export function defaultSave(playerName: string = UNNAMED.player, grade: Grade = 
     visitorLog: [],
     workXpLog: [],
     daily: { date: '', careXp: 0, careBond: 0, workXp: 0, found: 0, practiced: [], haggled: null, rested: false },
-    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', encounters: true, autoSkills: true, text: 'medium', pace: 'line', talk: 'normal' },
+    settings: { sound: true, reducedMotion: false, zhuyin: grade <= 3, time: 'standard', voice: true, subtitle: 'zh', sea: 'few', encounters: true, autoSkills: true, text: 'medium', pace: 'line', talk: 'normal' },
     sync: { rev: 0, updatedAt: now, deviceId: 'dev', batches: [], book: '' },
   };
 }

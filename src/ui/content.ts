@@ -91,7 +91,7 @@ const { haggles } = haggleFileSchema.parse(haggleJson);
 const banks: QuestionFile[] = [];
 /** 哪些劇本已經讀完一次 */
 type Read = Readonly<Record<string, { ending: string | null }>>;
-/** 聽過的海語：一個年級一份清單，跟著年級題庫下載 */
+/** 聽過的海語：一個年級一份清單；句子跟著它的劇本下載 */
 const heardLists = new Map<number, readonly HeardLine[]>();
 /** 句子的出處。劇本還沒下載，或那一格的英文改掉了，這一句就先不用 */
 const spokenAt = (l: HeardLine): { key: string; speaker: string; told: Told } | undefined => {
@@ -106,6 +106,19 @@ const heardEntry = (id: string): { question: Question; line: { key: string; en: 
   const ref = heardRef(id), l = ref && heardLists.get(ref.grade)?.find((e) => e.n === ref.n), from = l && spokenAt(l), question = from && heardQuestion(ref!.grade, l, ref!.kind, from.told);
   return question && { question, line: { key: from.key, en: l.en, speaker: from.speaker }, listen: ref!.kind === 4 };
 };
+/** 一句話底下的海語字卡：一個字、它的意思、它在的那一句 */
+export interface SeaWord { key: string; word: string; gloss: string; en: string; speaker: string; title: string; grade: number }
+const seaWord = (grade: number, l: HeardLine): SeaWord | undefined => { const s = spokenAt(l); return s && { key: l.at, word: l.w[0], gloss: l.w[1], en: l.en, speaker: s.speaker, title: s.told.title, grade }; };
+export const wordAt = (key: string): SeaWord | undefined => { for (const [grade, list] of heardLists) { const l = list.find((e) => e.at === key); if (l) return seaWord(grade, l); } return undefined; };
+/** 讀完的故事裡遇見過的字，同一個字只留第一次 */
+export function wordsMet(story: Read): SeaWord[] {
+  const met = new Map<string, SeaWord>();
+  for (const [grade, list] of [...heardLists].sort((a, b) => a[0] - b[0])) for (const l of list) {
+    const k = l.w[0].toLowerCase(), w = !met.has(k) && story[l.at.split('/')[0]!]?.ending ? seaWord(grade, l) : undefined;
+    if (w) met.set(k, w);
+  }
+  return [...met.values()];
+}
 /** 「聽一句，選意思」要念的句子；別種題目是 undefined */
 export const toHear = (id: string): { key: string; en: string; speaker: string } | undefined => { const h = heardEntry(id); return h?.listen ? h.line : undefined; };
 /** 答錯過的現出題，由題號找回來 */
@@ -256,7 +269,7 @@ export function addPack(raw: Pack): void {
   const b = raw.banks.map((e) => questionFileSchema.parse(e)).filter((e) => !banks.some((o) => o.grade === e.grade && o.subject === e.subject && o.questions[0]?.id === e.questions[0]?.id)).map((e) => ({ ...e, questions: e.questions.filter((x) => x.status === 'published') }));
   const r = raw.readings.map((e) => readingSchema.parse(e)).filter((e) => e.status === 'verified' && !readings.some((o) => o.readingId === e.readingId));
   const w = raw.tales.map((e) => roadTaleSchema.parse(e)).filter((e) => e.status === 'published' && !tales.some((o) => o.taleId === e.taleId));
-  for (const h of raw.heard.map((e) => heardFileSchema.parse(e))) heardLists.set(h.grade, h.lines);
+  for (const h of raw.heard.map((e) => heardFileSchema.parse(e))) heardLists.set(h.grade, [...new Map([...(heardLists.get(h.grade) ?? []), ...h.lines].map((l) => [l.n, l])).values()].sort((a, b) => a.n - b.n));
   const m = raw.traces.map((e) => traceFileSchema.parse(e)).filter((e) => !traceFiles.some((o) => o.zone === e.zone));
   traceFiles.push(...m); stories.push(...s); quests.push(...q); tales.push(...w); scripts.push(...s, ...q, ...w); banks.push(...b); readings.push(...r);
   b.forEach(indexBank); r.forEach(indexReading);

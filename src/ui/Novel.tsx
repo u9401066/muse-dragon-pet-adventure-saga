@@ -10,6 +10,7 @@ import { named } from '../engine/names.ts';
 import { DeskContext } from './desk.ts';
 import { Face } from './Face.tsx';
 import { Para } from './Retelling.tsx';
+import { cardFor, SeaCard } from './SeaCard.tsx';
 import { Speech, voice, type Spoken } from './voice.ts';
 import { silent } from '../content/schema.ts';
 
@@ -24,7 +25,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
   /** 整段展開時，往下看到 rest 的第幾格 */ onReach: (i: number) => void;
   onNext: () => void; onBack?: (() => void) | undefined;
 }) {
-  const { on, subtitle } = useContext(Speech), desk = useContext(DeskContext), { pace, repace } = desk, whole = pace === 'whole';
+  const { on, subtitle, sea } = useContext(Speech), desk = useContext(DeskContext), { pace, repace } = desk, whole = pace === 'whole';
   const box = useRef<HTMLDivElement>(null), born = useRef(0), touched = useRef(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   /** 看得到最後一句的尾巴 */
   const [low, setLow] = useState(true);
@@ -85,6 +86,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
     const mode: Subtitle = !s ? 'zh' : subtitle === 'listen' ? 'both' : subtitle;
     return <>{mode !== 'zh' && <span lang="en" className={mode === 'en' ? 'en only' : 'en'}>{named(s!.en, desk)}</span>}{mode !== 'en' && text}</>;
   };
+  const card = (id: string) => { const w = !silent(story.quest?.hush, story.nodes[id] as Flow) && cardFor(`${story.id}/${id}`, sea, subtitle); return w && <SeaCard of={w} />; };
   const band = !whole && !foot;
   return (
     <div className="novel">
@@ -101,7 +103,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
           onLoadCapture={() => { if (!touched.current) reveal(last, 'auto'); soon(); }}
           onClick={(e) => { if (band && !(e.target as Element).closest('button')) step(); }}>
           {shown.map((id, i) => <div key={i} className="told"><Para story={story} id={id} node={story.nodes[id] as Flow} prev={i > 0 ? story.nodes[shown[i - 1]!] : undefined} faces={whole}>
-            {words(id)}{heard(id) && <button type="button" className="ear" aria-label="聽這一句" onClick={() => say(id)}><i aria-hidden="true">▶</i></button>}</Para></div>)}
+            {words(id)}{heard(id) && <button type="button" className="ear" aria-label="聽這一句" onClick={() => say(id)}><i aria-hidden="true">▶</i></button>}{card(id)}</Para></div>)}
         </div>
         {foot ? <div className="foot">{foot}</div> : <button type="button" className="go" onClick={step}>{!low ? '往下看' : whole ? '讀完了' : '繼續'}</button>}
       </section>

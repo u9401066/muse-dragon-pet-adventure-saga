@@ -7,7 +7,7 @@ import type { Foe } from '../content/schema.ts';
 import { NAME_MAX, tidy } from '../engine/names.ts';
 import { reachFrom } from '../engine/reach.ts';
 import { volumeFlag } from '../engine/quest.ts';
-import { defaultSave, SLOTS, SUBJECTS, PACES, TALK_MODES, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
+import { defaultSave, SLOTS, SUBJECTS, PACES, SEA_STEPS, TALK_MODES, TEXT_SIZES, type SaveData, type Subject, type SubjectProgress } from './types.ts';
 
 const count = z.number().int().nonnegative();
 const worn = z.string().nullable();
@@ -67,7 +67,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
     encounters: z.boolean().default(true), text: z.enum(TEXT_SIZES).default('medium'), pace: z.enum(PACES).default('line'), talk: z.enum(TALK_MODES).default('normal'),
     sound: z.boolean(), reducedMotion: z.boolean(), zhuyin: z.boolean(), time: z.enum(['standard', 'relaxed', 'off']),
     // 後來才加的設定：舊存檔沒有時補上預設值，不必升版
-    voice: z.boolean().default(true), subtitle: z.enum(['zh', 'both', 'en', 'listen']).default('zh'),
+    voice: z.boolean().default(true), subtitle: z.enum(['zh', 'both', 'en', 'listen']).default('zh'), sea: z.enum(SEA_STEPS).default('few'),
     visitor: z.object({ sparkDailyCap: count, sparkPerVisitorCap: count, leaderboardPublic: z.boolean(), allowGuestSave: z.boolean() }).optional(),
   }),
   sync: z.object({ rev: count, updatedAt: z.string(), deviceId: z.string(), batches: z.array(z.string()), book: z.string().default('') }),

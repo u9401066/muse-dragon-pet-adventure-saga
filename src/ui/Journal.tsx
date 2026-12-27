@@ -25,6 +25,7 @@ import { Jumps } from './Ribbon.tsx';
 import { type Lead, Tasks } from './Tasks.tsx';
 import { voice } from './voice.ts';
 import { memory } from './knight.ts';
+import { SeaShelf } from './SeaCard.tsx';
 import { type Note, NotePage, NoteShelf, notesOf } from './Notes.tsx';
 
 const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信', record: '紀錄', guide: '須知', notice: '告示', ballad: '歌謠', bestiary: '生靈志', debate: '爭論' };
@@ -60,7 +61,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   );
   if (tab === 'tasks') return <Tasks head={head} save={save} here={here} onLead={onLead} reread={reread} listen={listen} onTable={onTable} onAgain={onAgain} />;
   return <section className="sheet">{head}
-    <Jumps list={[['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['note', '小註', notes.length], ['proof', '證物', proofs.length], ...(thinks.length ? [['think', '想一想', 0] as const] : []), ['foes', '失名者', 0], ['road', '足跡', 0]]} />
+    <Jumps list={[['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['note', '小註', notes.length], ['sea', '海語', 0], ['proof', '證物', proofs.length], ...(thinks.length ? [['think', '想一想', 0] as const] : []), ['foes', '失名者', 0], ['road', '足跡', 0]]} />
     <div className="scroll">
       <h3 id="to-found">撿到的文字</h3>
       <p className="soft">{fresh.length > 0 ? memory.away ? '路上撿到的紙頁，都夾在這裡。讀完一張，又會翻出一張。' : '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
@@ -70,6 +71,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       {sea?.fresh.length === 0 && <p className="soft">海語的紙頁都讀完了。</p>}
       {done.length > 0 && <details className="done"><summary><b>讀過的</b>　{done.length} 篇</summary>{done.map(row)}</details>}
       <NoteShelf list={notes} onOpen={setSlip} />
+      <SeaShelf save={save} />
       <h3 id="to-proof">證物</h3>
       <p className="soft">{proofs.length > 0 ? '讀過的信、帳本和抄件都收在這裡。有人說的話和它對不上的時候，再拿出來看。' : '還沒有證物。讀過的信和帳本會收在這裡。'}</p>
       {proofs.map((n) => <button key={n.title} type="button" className="found" onClick={() => setProof(n)}><span><b>{n.title}</b></span><span>{n.text.replaceAll('\n', ' ').slice(0, 34)}……</span></button>)}

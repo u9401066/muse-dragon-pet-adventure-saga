@@ -142,7 +142,25 @@ describe('什麼時候出', () => {
   });
 });
 
-test('清單只放在年級題庫那一包，不跟著首頁下載', () => {
-  for (const [id, p] of Object.entries(packsOf())) expect([id, p.heard.length]).toEqual([id, GRADES.some((g) => id === `grade-${g}`) ? 1 : 0]);
+test('每一句都跟著它的劇本下載，剛好放一次，不跟著首頁下載', () => {
+  type Held = { chapterId?: string; questId?: string; taleId?: string };
+  const packs = Object.entries(packsOf()).map(([id, p]) => ({ id, held: new Set(([...p.stories, ...p.quests, ...p.tales] as Held[]).map((s) => s.chapterId ?? s.questId ?? s.taleId!)), heard: p.heard as { grade: number; lines: { n: number; at: string }[] }[] }));
+  const put = packs.flatMap((p) => p.heard.flatMap((h) => h.lines.map((l) => `${h.grade}/${l.n}`)));
+  expect(new Set(put).size).toBe(put.length);
+  expect(put.length).toBe(GRADES.reduce((n, g) => n + (JSON.parse(readFileSync(`src/content/heard/g${g}.json`, 'utf-8')) as { lines: unknown[] }).lines.length, 0));
+  expect(packs.flatMap((p) => p.heard.flatMap((h) => h.lines.filter((l) => !p.held.has(l.at.split('/')[0]!)).map((l) => `${p.id} ${l.at}`)))).toEqual([]);
   for (const f of ['src/ui/content.ts', 'src/engine/heardgen.ts', 'src/ui/Practice.tsx', 'src/ui/BattlePanel.tsx', 'src/ui/battle/useQuestions.ts']) expect([f, /from '[^']*content\/heard/.test(readFileSync(f, 'utf-8'))]).toEqual([f, false]);
+});
+
+test('海語字卡：每一句都找得回字卡；讀完的故事才收進手札，同一個字只收一次；設定分三階', async () => {
+  const { wordAt, wordsMet } = await import('../src/ui/content.ts'), { cardFor } = await import('../src/ui/SeaCard.tsx');
+  const all = GRADES.flatMap((g) => (JSON.parse(readFileSync(`src/content/heard/g${g}.json`, 'utf-8')) as { lines: { at: string; en: string; w: string[] }[] }).lines);
+  const lost = all.filter((l) => !wordAt(l.at)).map((l) => l.at);
+  expect(lost.length / all.length).toBeLessThan(0.03);
+  expect(wordsMet({})).toEqual([]);
+  const at = 'ch-g0-last-line/a03', met = wordsMet({ 'ch-g0-last-line': { ending: 'first-page' } });
+  expect(met.map((w) => w.word)).toContain('book');
+  expect(new Set(met.map((w) => w.word.toLowerCase())).size).toBe(met.length);
+  expect(cardFor(at, 'few', 'zh')?.gloss).toBe('書');
+  expect([cardFor(at, 'off', 'zh'), cardFor(at, 'few', 'both')]).toEqual([undefined, undefined]);
 });
