@@ -173,6 +173,14 @@ export function settle(save: SaveData, now: Date): SaveData {
   return { ...save, dragon: { ...save.dragon, needs, sleeping, lastTick: now.toISOString() } };
 }
 
+/** 錯題本裡，臨時出的題（每題都不一樣）最多留這麼多，滿了先放掉最舊的；題庫的題不限 */
+export const MADE_WRONG = 500;
+export function noted(book: readonly string[], id: string): string[] {
+  const next = [...book, id], over = next.filter((x) => x.includes('-gen-')).length - MADE_WRONG;
+  let drop = Math.max(0, over);
+  return drop ? next.filter((x) => !(x.includes('-gen-') && drop-- > 0)) : next;
+}
+
 export function apply(before: SaveData, action: GameAction, now: Date, content: Content): Result {
   const save = structuredClone(settle(before, now));
   const { dragon, progress } = save, today = taipeiDate(now);
@@ -229,7 +237,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
         if (times === 0) { if (action.type === 'dictate') gains.berries = 1; else gains.coins = REWARD.answerCoins; }
         if (action.type === 'hand' && !action.duel || action.type === 'answer' && action.drill) { gains.xp = 0; gains.coins = 0; }
         if (missed >= 0) { progress.wrongBook.splice(missed, 1); if (q.again) progress.review = schedule(progress.review, action.id, today); }
-      } else if (missed < 0) progress.wrongBook.push(action.id);
+      } else if (missed < 0) progress.wrongBook = noted(progress.wrongBook, action.id);
       break;
     }
     case 'win': {

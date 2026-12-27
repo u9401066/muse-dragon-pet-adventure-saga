@@ -3,11 +3,11 @@
  * 打包：bun run demo（說明見 docs/packs.md）
  * - dist/game/      分包版：圖片、字型、劇本與題庫各自成檔，走到才下載。正式版用這個
  * - dist/web/       網站版：和分包版一樣，但每張圖都是原檔、各自下載。放一般網站（GitHub Pages）用；`bun run web` 才會產生
- * - dist/demo.html  單一檔案版：全部內嵌，離線也能玩
+ * - dist/demo.html  單一檔案版：全部內嵌。圖多了以後要吃 7 GB 以上的記憶體，只有 `bun run demo single` 才做
  * - dist/server.js  存檔結算與內容，給 Muse space 的 server action 使用（Zod 已包在裡面）
  */
 import { basename, relative, resolve } from 'node:path';
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { packsOf } from './list-content.ts';
 import { artPacks } from './art-packs.ts';
 import { arrivalImages } from '../assets/runtime/arrival.ts';
@@ -50,7 +50,7 @@ async function split(web = false) {
     loader: { '.woff2': 'file', '.ttf': 'file', '.webp': 'file', '.mp3': 'file' }, splitting: true, naming: { entry: 'game-[hash].[ext]', chunk: 'part-[hash].[ext]', asset: 'img/[name]-[hash].[ext]' },
   }));
   const name = (ext: string) => out.outputs.find((o) => o.path.endsWith(ext) && o.kind !== 'chunk')!.path.split('/').at(-1)!;
-  mkdirSync(`${dir}/packs`);
+  mkdirSync(`${dir}/packs`); licences(dir);
   const packs = Object.entries(packsOf()).map(([id, p]) => { const s = JSON.stringify(p); writeFileSync(`${dir}/packs/${id}.json`, s); return `${id} ${(Buffer.byteLength(s) / 1024).toFixed(0)} KB`; });
   if (web) {
     for (const f of home.keys()) cpSync(f, `${dir}/img/${relative('assets', f)}`);
@@ -65,8 +65,17 @@ async function split(web = false) {
   const heavy = (parts: boolean) => out.outputs.filter((o) => /\.(js|css|woff2)$/.test(o.path) && (o.kind === 'chunk') === parts).reduce((n, o) => n + o.size, 0);
   return `${dir}/ 程式與字型 ${mb(heavy(false))}，翻開存檔時再載 ${mb(heavy(true))}，另有圖片 ${out.outputs.filter((o) => o.path.endsWith('.webp')).length} 張、圖包與聲音包 ${Object.keys(art).length} 個\n  ${packs.join('、')}`;
 }
+/** 用到的程式與字型，授權全文要跟著一起散布 */
+function licences(dir: string) {
+  const part = (title: string, file: string) => `${'='.repeat(60)}\n${title}\n${'='.repeat(60)}\n${readFileSync(file, 'utf8').trim()}\n`;
+  const code = [['React', 'react/LICENSE'], ['React DOM', 'react-dom/LICENSE'], ['Scheduler', 'scheduler/LICENSE'], ['Phaser', 'phaser/LICENSE.md'], ['EventEmitter3', 'eventemitter3/LICENSE'], ['Zod', 'zod/LICENSE']] as const;
+  const fonts = readdirSync('src/ui/fonts/licenses').sort();
+  writeFileSync(`${dir}/licenses.txt`, [`《${GAME.name}》用到的程式與字型，授權全文如下。其他來源見專案的 CREDITS.md。\n`,
+    ...code.map(([n, f]) => part(n, `node_modules/${f}`)), part('字型：芫荽 Iansui', 'src/ui/fonts/OFL.txt'), ...fonts.map((f) => part(`字型：${f.replace('.txt', '')}`, `src/ui/fonts/licenses/${f}`))].join('\n'));
+}
 async function server() {
   ok(await Bun.build({ entrypoints: ['src/host/server.ts'], target: 'node', outdir: 'dist', naming: 'server.js' }));
   return 'dist/server.js';
 }
-console.log(process.argv[2] === 'web' ? await split(true) : (await Promise.all([single(), split(), server()])).join('\n'));
+const what = process.argv[2];
+console.log(what === 'web' ? await split(true) : what === 'single' ? await single() : (await Promise.all([split(), server()])).join('\n'));

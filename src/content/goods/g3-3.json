@@ -125,11 +125,11 @@
       "plan": "g3-3-10",
       "id": "satchel-buckle",
       "art": "items/item-satchel-buckle.webp",
-      "name": "信袋舊銅扣",
+      "name": "信袋舊銅釦",
       "kind": "material",
       "price": null,
       "from": "relic",
-      "text": "信袋上的銅扣。平常信不多，一扣就好。到了新年，大家都寫信，信袋鼓鼓的，差點扣不起來。"
+      "text": "信袋上的銅釦。平常信不多，一扣就好。到了新年，大家都寫信，信袋鼓鼓的，差點扣不起來。"
     },
     {
       "plan": "g3-3-11",

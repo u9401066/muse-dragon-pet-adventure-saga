@@ -6,7 +6,7 @@
 
 ```bash
 bun install
-bun run demo      # 產生 dist/demo.html，單一檔案，用瀏覽器打開即可；正式版在 dist/game/
+bun run demo      # 產生 dist/game/，用任何靜態伺服器打開
 ```
 
 ## 裝進 Muse space

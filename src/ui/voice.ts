@@ -17,7 +17,7 @@ const TONE: Record<string, [pitch: number, rate: number]> = { narrator: [1, 0.92
 const synth = typeof window === 'undefined' ? undefined : window.speechSynthesis;
 
 /** 有些瀏覽器念太長會自己停掉，整篇文章要一句一句排隊念。行尾是逗號的詩句接到下一行，跨段也一樣 */
-export const spoken = (en: string): string[] => (en.length <= 200 ? [en] : en.replace(/,\s*\n+/g, ', ').split(/\n+|(?<=[.!?]”?)\s+/).map((s) => s.trim()).filter((s) => /[A-Za-z0-9]/.test(s)));
+export const spoken = (en: string): string[] => (en.length <= 200 ? [en] : en.replace(/,\s*\n+/g, ', ').replace(/([.!?]”?)\s+/g, '$1\n').split(/\n+/).map((s) => s.trim()).filter((s) => /[A-Za-z0-9]/.test(s)));
 
 class Voice {
   on = true;

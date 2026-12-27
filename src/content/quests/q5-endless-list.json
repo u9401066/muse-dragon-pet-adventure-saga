@@ -460,8 +460,8 @@
     },
     "b03b": {
       "type": "narration",
-      "text": "諾拉跑去拿一張單子，是上次從蓋章簿抄下來的，送到書塔核對、還沒有還的簿子，一共一百六十七本。她用手指一行一行找，停在中間：「名冊，一本。」後面該寫是哪裡送來的，那兩格是白的。",
-      "en": "Nora has a list of books that never came back. One line says, \"Town list, one book.\"",
+      "text": "諾拉跑去拿安瑟那本蓋章簿。送到書塔核對、還沒有還的簿子，一共一百六十七本，全記在裡面。她用手指一行一行找，停在中間：「名冊，一本。」後面該寫是哪裡送來的，那兩格是白的。",
+      "en": "Nora gets Ansel's stamp book. It lists the books that never came back. One line says, \"Town list, one book.\"",
       "listen": "never",
       "next": "b03c"
     },

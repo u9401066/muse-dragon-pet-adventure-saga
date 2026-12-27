@@ -114,8 +114,8 @@
     "a02": {
       "type": "line",
       "speaker": "boy",
-      "text": "橋頭有一輛車！不對，是有過一輛車！你們快來看，等一下雪就蓋住了！",
-      "en": "There is a cart by the bridge! No, there was a cart! Come quickly!",
+      "text": "橋頭有一輛車！不對，是有過一輛車！你們快來看，等一下太陽出來，雪就化了！",
+      "en": "There is a cart by the bridge! No, there was a cart! Come quickly! The sun will melt the snow!",
       "next": "a03"
     },
     "a03": {
@@ -584,7 +584,7 @@
     "p02": {
       "type": "passage",
       "title": "牆上的初一單",
-      "text": "【石磨鎮自己的單子　十二月初一，開倉】\n\n原有四百袋。\n\n各家補三十七袋。\n\n從南邊買回四十三袋。\n\n吃掉六十袋。從十一月十六日到三十日，十五天，一天四袋。\n\n現在四百二十袋。\n\n量的人：小布、湯瑪、波頓、葛羅（量了兩次）。\n\n衡塔的單子貼在左邊。\n\n【小布加寫】\n\n這張如果有錯，請告訴我。我會再量，不會生氣。\n\n【不知道是誰，用炭筆寫】\n\n沒有錯。我路過的時候量過了。",
+      "text": "【石磨鎮自己的單子　十二月初一，開倉】\n\n原有四百袋。\n\n各家補三十七袋。\n\n從南邊買回四十三袋。\n\n吃掉六十袋。從十一月十六日到三十日，十五天，一天四袋。\n\n現在四百二十袋。\n\n量的人：小布、湯瑪、波頓、葛羅（量了兩次）。\n\n衡塔的單子貼在左邊。\n\n【小布加寫】\n\n這張如果有錯，請告訴我。我會再量，不會生氣。\n\n【不知道是誰，用炭筆寫】\n\n沒有錯。我路過，也算了一遍。",
       "glossary": [
         {
           "word": "開倉",
@@ -695,8 +695,8 @@
     "d09": {
       "type": "line",
       "speaker": "finn",
-      "text": "三燈港也有一個人，天天多擺一個碗。我問她在等誰，she said, nobody.",
-      "en": "There is a woman at Three Lamps Harbor. Every day, she puts out one more bowl. I asked, \"Who is it for?\" She said, \"Nobody.\"",
+      "text": "有個客人跟我說，三燈港也有一個人，天天多擺一個碗。他問她在等誰，she said, nobody. 是哪一家，他忘了告訴我。",
+      "en": "A man told me this. There is a woman at Three Lamps Harbor. Every day, she puts out one more bowl. He asked, \"Who is it for?\" She said, \"Nobody.\" Which house? He did not tell me.",
       "next": "d10"
     },
     "d10": {

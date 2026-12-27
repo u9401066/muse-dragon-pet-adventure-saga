@@ -92,8 +92,8 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "爐火劈劈啪啪響。貝琪問完，就坐在葛蘭對面不動了：你在秤上動手腳，悄悄多收一勺，為什麼不老實說？二十四個人都醒著，沒有一個人打呼。",
-      "en": "The fire cracks. Becky sits in front of Glenn and waits. \"You took one more scoop from every family,\" she says. \"Why did you not tell us?\"",
+      "text": "你躺下以前，還發生了一件事。爐火劈劈啪啪響。貝琪問完，就坐在葛蘭對面不動了：你在秤上動手腳，悄悄多收一勺，為什麼不老實說？二十四個人都醒著，沒有一個人打呼。",
+      "en": "One more thing happens before you go to bed. The fire cracks. Becky sits in front of Glenn and waits. \"You took one more scoop from every family,\" she says. \"Why did you not tell us?\"",
       "next": "a02"
     },
     "a02": {

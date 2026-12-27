@@ -228,8 +228,8 @@
       "type": "line",
       "speaker": "sylvie",
       "expr": "surprised",
-      "text": "咦，我不記得學過怎麼解這種結。大概是騎士團裡有人教過我，我忘記了。",
-      "en": "I did not know I could do that. Maybe someone showed me.",
+      "text": "咦，我的手又自己動了。這種結，我也不記得學過。大概是騎士團裡有人教過我，我忘記了。",
+      "en": "My hands did it again! I do not know this knot. Maybe someone showed me.",
       "next": "k06"
     },
     "k06": {

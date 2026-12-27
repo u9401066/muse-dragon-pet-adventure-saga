@@ -930,15 +930,15 @@
     "c11b": {
       "type": "line",
       "speaker": "elder",
-      "text": "半夜送麵粉，誰好意思說啊？有人問，我們就說是衡塔送的。這樣大家都不用謝來謝去。",
-      "en": "We gave it at night. We were shy. People asked us. We said, \"The Scale Tower sent it.\"",
+      "text": "半夜送麵粉，誰好意思說啊？聽見有人唱，麥子是衡塔送的，我們就跟著唱。這樣大家都不用謝來謝去。",
+      "en": "We gave it at night. We were shy. Someone sang, \"The Scale Tower sent it.\" So we all sang it, too.",
       "next": "c11c"
     },
     "c11c": {
       "type": "line",
       "speaker": "elder",
-      "text": "說久了，自己也信了。後來要算什麼，大家就說，交給衡塔就好，它那麼會送。",
-      "en": "We said it many, many times. Then we believed it, too.",
+      "text": "唱久了，自己也信了。後來要算什麼，大家就說，交給衡塔就好，它那麼會送。",
+      "en": "We sang it many, many times. Then we believed it, too.",
       "next": "c11d"
     },
     "c11d": {

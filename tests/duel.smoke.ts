@@ -1,4 +1,10 @@
 /** Smoke／edge：回合規則、抽題、打亂選項、測繪題 */
+import { grips } from '../assets/battle/worn/grip.ts';
+import { walkingArms } from '../assets/map/party/arms.ts';
+import { bladeOf, shields } from '../assets/battle/worn/blade.ts';
+import { inherits } from '../assets/battle/worn/templates.ts';
+import { stepMount } from '../assets/battle/worn/placement.ts';
+import { bounds, count } from '../assets/map/party/frames/play.ts';
 import { response } from '../assets/battle/recoil.ts';
 import { stream } from '../assets/battle/stream.ts';
 import { dragonFrame, scaleColors } from '../assets/dragon/battle.ts';
@@ -716,7 +722,11 @@ test('試穿用側面帽沿和短披風，額飾隨龍的三個姿勢移動，�
   for (const crest of crests) {
     expect(mountOf('actor-egg-idle', crest)).toBeUndefined();
     for (const form of ['dragon', 'juvenile-flame', 'young', 'adult', 'ancient']) {
-      const points = ['idle', 'breath', 'hurt'].map(pose => mountOf('actor-' + form + '-' + pose, crest)!.x);
+      // 噴息與受擊的額心可以落在同一條垂線上，兩個座標都要核對。
+      const points = ['idle', 'breath', 'hurt'].map(pose => {
+        const { x, y } = mountOf('actor-' + form + '-' + pose, crest)!;
+        return [x,y].join(',');
+      });
       expect(new Set(points).size).toBe(3);
     }
   }
@@ -755,4 +765,63 @@ test('龍息小額加成第一口就有感，同一場不會每一口都進位',
     d = r.next;
   }
   expect(points).toEqual([19, 18, 19, 18, 18]);
+});
+
+test('行走裝備跟著每格手腕、領扣與額心，轉身收起看不到的胸飾、鈴與額飾', () => {
+  const knight = ['sylvie','road-3-helm','road-3-coat','road-3'];
+  for (const item of wardrobe) {
+    const { slot, id } = item;
+    if (slot!=='weapon' && slot!=='shield' && slot!=='charm' && slot!=='cape' && slot!=='bell' && slot!=='crest') continue;
+    const pet = slot==='cape' || slot==='bell' || slot==='crest';
+    const blade = bladeOf(id);
+    if (slot==='weapon') expect(blade,id).toBeDefined();
+    if (slot==='shield') expect(shields[id] ?? shields[inherits(id) ?? ''],id).toBeDefined();
+    for (const actor of pet ? ['dragon','juvenile'] : knight) for (const face of ['', '-side', '-back']) {
+      const hidden = face==='-back' && (slot==='charm' || slot==='bell' || slot==='crest');
+      const set = new Set<string>(), {left,top,w,h} = bounds(actor);
+      for (let frame=-1; frame<count; frame++) {
+        const m = stepMount(actor,face,frame,slot,id);
+        if (hidden) { expect(m).toBeUndefined(); continue; }
+        if (!m) throw Error([id,actor,face,frame].join('/'));
+        set.add(m.x+','+m.y);
+        expect(m.x>=left && m.x<left+w && m.y>=top && m.y<top+h && m.width>0 && Number.isFinite(m.angle)).toBe(true);
+        if (blade && slot==='weapon') {
+          // 把貼圖的劍尖換回角色座標，檢查不同握柄長度與素材留白。
+          const dx=(blade[2]/512-m.originX)*m.width,dy=(blade[3]/512-m.originY)*m.width;
+          const sx=m.x+dx*Math.cos(m.angle)-dy*Math.sin(m.angle);
+          const sy=m.y+dx*Math.sin(m.angle)+dy*Math.cos(m.angle);
+          const staff = id==='crook-staff';
+          expect(sx>=left && sx<left+w && sy>=top && sy<top+h).toBe(true);
+          expect(staff ? sy<m.y-45 : sy>m.y).toBe(true);
+          const fist = walkingArms(actor,face,frame,'weapon')!;
+          expect([m.x,m.y]).toEqual([fist.x,fist.y]);
+        }
+      }
+      if (!hidden) expect(set.size,id+'/'+actor+face).toBeGreaterThan(1);
+    }
+  }
+});
+
+test('各把武器隨握心換角度，行囊與戰鬥共用同一副手腕，格擋沿胸甲接招', () => {
+  const weapons=wardrobe.filter(i=>i.slot==='weapon');
+  for (const item of weapons) expect(grips[item.id] ?? grips[inherits(item.id) ?? ''],item.id).toBeDefined();
+  for (const actor of ['sylvie','road-3','road-3-coat','road-3-helm']) {
+    const stances=new Set<string>();
+    for (const item of weapons) {
+      const turns=[];
+      for (const pose of suitPoses) {
+        const k=actor+'-'+pose, m=mountOf(k,item)!;
+        expect(mountOf('actor-'+k,item)).toEqual(m);
+        turns.push(m.wrist?.turn ?? 0);
+        if (pose==='guard') expect(m.wrist).toBeUndefined();
+        if (!m.wrist) continue;
+        const {x,y,turn,axis}=m.wrist;
+        // 劍鍔、手和武器軸同轉，不可只移動劍尖。
+        expect(Math.hypot(m.x-x,m.y-y)).toBeWithin(49,51);
+        expect(Math.abs(Math.sin(Math.atan2(m.y-y,m.x-x)-axis!-turn))).toBeLessThan(.02);
+      }
+      stances.add(turns.join(','));
+    }
+    expect(stances.size).toBeGreaterThanOrEqual(16);
+  }
 });

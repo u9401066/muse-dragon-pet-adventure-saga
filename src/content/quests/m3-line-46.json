@@ -300,8 +300,8 @@
     "b04a": {
       "type": "line",
       "speaker": "finn",
-      "text": "Good song! 我叫芬恩，背鹽去海邊賣。我一路走一路唱，三燈港的人都學會了！",
-      "en": "Good song! I am Finn. I sell salt. I sing it on the road. Everyone at the sea can sing it now!",
+      "text": "Good song! 我叫芬恩，從海邊背鹽來賣。我一路走一路唱，三燈港的人都學會了！",
+      "en": "Good song! I am Finn. I sell salt from the sea. I sing it on the road. Everyone at the sea can sing it now!",
       "next": "b04b"
     },
     "b04b": {

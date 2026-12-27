@@ -49,11 +49,11 @@
       "plan": "g3-2-07",
       "id": "mill-watch-brooch",
       "art": "items/item-mill-watch-brooch.webp",
-      "name": "守夜銅扣",
+      "name": "守夜銅釦",
       "kind": "gear",
       "slot": "charm",
       "price": null,
-      "text": "石磨鎮晚上守夜的人，換班的時候就把銅扣交給下一個人，意思是「換你了」。上面的麥穗都快摸平了。",
+      "text": "石磨鎮晚上守夜的人，換班的時候就把銅釦交給下一個人，意思是「換你了」。上面的麥穗都快摸平了。",
       "set": "arms-3",
       "perk": { "kind": "sight", "amount": 0.1 }
     },

@@ -47,7 +47,7 @@
     {
       "object": "mender",
       "at": "d01",
-      "objective": "晚上了。披風扯破了，到洗衣房去拿"
+      "objective": "晚上了。斗篷扯破了，到洗衣房去拿"
     }
   ],
   "changes": [
@@ -76,7 +76,7 @@
       "object": "mender",
       "talk": [
         "你叫做啥物名？……對了。明天我還要再問一次。",
-        "你的披風我在裡面多縫了一層。下次有人要抓住你，才抓得牢。"
+        "你的斗篷我在裡面多縫了一層。下次有人要抓住你，才抓得牢。"
       ]
     }
   ],
@@ -490,15 +490,15 @@
     "c06b": {
       "type": "line",
       "speaker": "dragon",
-      "text": "可是為什麼走進去就會忘記？他又沒有跌倒，也沒有撞到頭。",
-      "en": "But why did he forget? He did not fall, and he did not hit his head.",
+      "text": "可是第六條路那邊的草也是白的，他走了一百步都沒有忘！今天才走十步，為什麼就忘了？",
+      "en": "But the grass on road six was white, too. He took one hundred steps there, and he did not forget! Today he took only ten. Why?",
       "next": "c06c"
     },
     "c06c": {
       "type": "line",
       "speaker": "hagen",
-      "text": "那片白裡面，每一樣東西的名字都不見了。人走進去，也會跟著忘。先忘了自己來做什麼，再忘了自己叫什麼。",
-      "en": "In the white place, all the names are gone. If you walk in, you forget too. First why you came. Then your name.",
+      "text": "你們說過，那邊還有一棵枯樹，還有石頭。這片白裡面不一樣，每一樣東西的名字都不見了。人走進去，也會跟著忘。先忘了自己來做什麼，再忘了自己叫什麼。",
+      "en": "You told me about a dead tree there, and some stones. This white place is not the same. Here, all the names are gone. If you walk in, you forget too. First why you came. Then your name.",
       "next": "c06d"
     },
     "c06d": {
@@ -662,8 +662,8 @@
     },
     "d01": {
       "type": "narration",
-      "text": "晚上，你到洗衣房去拿披風。早上在地上拖，扯破了好大一塊。女人正在縫最後幾針，聽見你的腳步聲，頭也沒有抬，先問了一句。",
-      "en": "At night you go to the laundry for your cloak. It was torn this morning. The mender is sewing. She does not look up.",
+      "text": "晚上，你到洗衣房去拿斗篷。早上在地上拖，扯破了好大一塊，領口的釦子也掉了一顆。女人正在縫最後幾針，聽見你的腳步聲，頭也沒有抬，先問了一句。",
+      "en": "At night you go to the laundry for your cloak. It was torn this morning, and one button is gone. The mender is sewing. She does not look up.",
       "next": "d02"
     },
     "d02": {
@@ -676,8 +676,8 @@
     },
     "d03": {
       "type": "narration",
-      "text": "你把名字說給她聽，說得很慢，一個字也沒有少。她咬斷線頭，把披風遞給你：「對了。可以拿走了。」",
-      "en": "You say your name slowly. She gives you the cloak. \"Right,\" she says. \"Now you can take it.\"",
+      "text": "你把名字說給她聽，說得很慢，一個字也沒有少。她咬斷線頭，把斗篷遞給你：「對了。可以拿走了。釦子我再找一顆。」",
+      "en": "You say your name slowly. She gives you the cloak. \"Right,\" she says. \"Now you can take it. I will find you a button.\"",
       "next": "d03a"
     },
     "d03a": {

@@ -1,3 +1,4 @@
+import { gloved, type Wrist } from './grip.ts';
 /** 依照行囊實物取色。貼身部件沿用姿勢本身的皺褶、盔甲反光與陰影。 */
 import { battleArmor } from './armor/cut.ts';
 import type { Armor } from './armor/atlas.ts';
@@ -88,14 +89,14 @@ function tailor(g: Brush, gear: BattleEquipment, fit: Fit, walking = false, back
 }
 
 /** 僅在換姿勢或換裝時重畫同一張小材質，在角色輪廓內保留底圖明暗。 */
-export function fitBattle(g:Brush, source:CanvasImageSource, key:string, gear:BattleEquipment, armor?:Armor) {
+export function fitBattle(g:Brush, source:CanvasImageSource, key:string, gear:BattleEquipment, armor?:Armor, wrist?:Wrist) {
   const {width,height} = g.canvas;
   g.clearRect(0,0,width,height);
   const pose = key.slice(key.lastIndexOf('-')+1);
   const fit = (key.startsWith('actor-road-3-helm-') || key.startsWith('actor-sylvie-') ? steel : coat)[pose];
   if (!fit) return;
   g.save(); g.scale(width/240,height/204.8);
-  tailor(g,gear,fit,false,false,!!armor);
+  tailor(g,gear,wrist ? {...fit,hands:fit.hands.map(p=>gloved(wrist,p,5))} : fit,false,false,!!armor);
   g.globalCompositeOperation='destination-in'; g.drawImage(source,0,0,240,204.8); g.restore();
   if (armor) battleArmor(g,armor,key,gear.belt ? thread[gear.belt] : undefined);
 }

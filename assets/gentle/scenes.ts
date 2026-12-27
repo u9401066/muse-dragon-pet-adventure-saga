@@ -19,7 +19,7 @@ import reef from '../map/horizon/turnback-reef.webp';
 const horizon = new Map([
   ['evening-bell',chime], ['chime-watch',chime], ['three-lamps-harbor',port], ['millstone',mill], ['thunder-cliff',cliff],
   ['turnback-reef',reef], ['sealed-library',library], ['silent-granary',snow], ['everlight-tower',crown],
-  ['crossroads-inn',inn], ['east-post',post], ['seven-wells',snow], ['east-bridge',bridge], ['old-ferry',bridge],
+  ['crossroads-inn',inn], ['east-post',post], ['seven-wells',snow], ['east-bridge',bridge], ['old-ferry',bridge], ['greyford',bridge], ['pear-pass',cliff], ['late-pear',cliff],
   ['book-tower',library], ['road-tower',bridge], ['tide-tower',port], ['star-tower',snow], ['scale-tower',crown], ['three-lamps',port], ['windcut',chime], ['whisperwood',inn], ['silver-ridge',cliff],
 ]);
 

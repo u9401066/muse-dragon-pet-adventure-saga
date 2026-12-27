@@ -330,7 +330,7 @@
     "b01": {
       "type": "narration",
       "text": "一月二十日，天還沒亮，你又被安靜叫醒。這一次你沒有賴在毯子裡。你跑到塔後面，八個鈴一個也不動，席恩和托維已經站在那裡，兩個人都抬頭看著天。",
-      "en": "On January twentieth the quiet wakes you again. You run behind the tower. The eight bells are still, and Cian and Tovi are already there, looking up.",
+      "en": "On January twentieth the quiet wakes you again. You run behind the tower. The eight bells are still, and Sean and Tovi are already there, looking up.",
       "listen": "twentieth",
       "next": "b02"
     },
@@ -345,7 +345,7 @@
     "b03": {
       "type": "narration",
       "text": "牠們飛得很低，從東南邊過來，一句也不叫，越過塔頂，往山裡面去了。席恩轉身就跑，跑回觀星室去拿那張大表。你想起來了，那張表右邊有好多小字，你們排證據的時候，只看了左邊的數目。",
-      "en": "The birds fly low over the tower and go into the mountains without a sound. Cian runs for the big chart. It has small notes on the right side, and you never really looked at them.",
+      "en": "The birds fly low over the tower and go into the mountains without a sound. Sean runs for the big chart. It has small notes on the right side, and you never really looked at them.",
       "listen": "notes",
       "next": "b04"
     },
@@ -359,7 +359,7 @@
     "b05": {
       "type": "narration",
       "text": "你念，席恩圈。四一三年一月，有。四一八年十二月，有。四二二年十一月，有。四二九年二月，有。一共四行。再看隔天，四一三年來了，四二九年來了，中間那兩次沒有來。",
-      "en": "You read, and Cian draws. There are four lines with seabirds. After two of them a storm came, and after the other two nothing happened.",
+      "en": "You read, and Sean draws. There are four lines with seabirds. After two of them a storm came, and after the other two nothing happened.",
       "listen": "four",
       "next": "b06"
     },
@@ -597,7 +597,7 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "您不可以下去，現在走在路上會被吹走。席恩和托維在橋頭的石屋裡，離那裡最近，他們帶著繩子。……您教過他要靠右邊走。他記得。",
-      "en": "You can't go down now, or the wind will blow you away. Cian and Tovi are near the bridge, and they have ropes. He knows which side of the road to walk on.",
+      "en": "You can't go down now, or the wind will blow you away. Sean and Tovi are near the bridge, and they have ropes. He knows which side of the road to walk on.",
       "listen": "ropes",
       "next": "c05"
     },
@@ -638,7 +638,7 @@
     "d03": {
       "type": "narration",
       "text": "晚上，席恩用沒有包布的那隻手在大表上加了一行：「一月二十日　海鳥往山裡飛。當天夜裡大暴風。」十二次，來了四次。有海鳥的五次，來了三次。伊蓮看了看，叫他把「大約」兩個字寫大一點。",
-      "en": "That night Cian adds one more line to the chart. Now it is twelve stops and four storms. With seabirds, it is five and three. Elaine tells him to write the word \"about\" bigger.",
+      "en": "That night Sean adds one more line to the chart. Now it is twelve stops and four storms. With seabirds, it is five and three. Elaine tells him to write the word \"about\" bigger.",
       "listen": "bigger",
       "next": "d04"
     },

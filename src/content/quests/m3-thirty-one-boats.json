@@ -464,8 +464,8 @@
     "d04": {
       "type": "line",
       "speaker": "dragon",
-      "text": "可是明明就會下雨啊。我們來的路上，籤也寫晴，結果下了一場大雨，我連尾巴都溼了！",
-      "en": "But it does rain! On the way here, the note said sunny. I was wet!",
+      "text": "可是明明就會下雨啊。石磨鎮的籤也是十格都寫晴，結果下了兩天大雨，我連尾巴都溼了！",
+      "en": "But it does rain! In Millstone, the note said sunny, too. It rained for two days. I was wet!",
       "listen": "rain",
       "next": "d05"
     },
