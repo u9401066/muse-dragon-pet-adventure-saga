@@ -26,6 +26,7 @@ import horseBlank from '../../assets/foes/lost-courier-horse-blank.webp';
 import wraithBlank from '../../assets/foes/ink-wraith-blank.webp';
 import oxBlank from '../../assets/foes/stone-ox-blank.webp';
 import houndBlank from '../../assets/foes/cairn-hound-blank.webp';
+import banner from '../../assets/foes/torn-banner-restored.webp';
 import wraith from '../../assets/foes/ink-wraith-restored.webp';
 import harpy from '../../assets/foes/quill-harpy-restored.webp';
 import tomeBlank from '../../assets/foes/chained-tome-blank.webp';
@@ -43,6 +44,7 @@ export const COMPANIONS: Readonly<Record<string, string>> = {
   'river-serpent-restored': riverSerpent,
   'quill-harpy-restored': harpy, 'chained-tome-blank': tomeBlank, 'chained-tome-restored': tome,
   'lost-courier-horse-blank': horseBlank, 'ink-wraith-blank': wraithBlank, 'ink-wraith-restored': wraith, 'stone-ox-blank': oxBlank, 'cairn-hound-blank': houndBlank,
+  'torn-banner-restored': banner,
 };
 export function avatarOf(code: string): string | undefined {
   if (gentle()) {

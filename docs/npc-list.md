@@ -5827,6 +5827,238 @@
 - 外觀：`a small black short-haired doe goat with upright ears and short backswept horns, very round belly, a strip of apron string hanging from her mouth, bold calm stare`
 
 沿用的角色：`kober`、`bart`、`joanna`、`glenn`、`peg`、`ona`、`finn`、`dana`、`granny-wa`、`queue-cook`（煮湯的太太）、`queue-girl`（排隊的小女孩）。
+### 米羅 `miro`
+
+〈方箱和圓桶〉。梨樹村木匠的兒子，坐在第六十四圈。每天隔著火堆假裝不認識羅莎，演得很爛。二十二歲，男，1.75 公尺。注意和岔路旅店那邊的米洛 `milo` 是兩個人，英文寫 Miro。
+
+- 臉與髮：長臉，一緊張耳朵就紅，頭髮上有木屑
+- 衣著：洗得發白的藍上衣，口袋永遠塞著一塊不是他的手帕
+- 姿態與脾氣：老實，走路會走過頭再走回來
+- 立繪：neutral、smile
+- 地圖：正面立牌一張（先借用 `man`）
+- 外觀：`a shy carpenter's son of twenty-two, long friendly face with red ears, wood shavings in his brown hair, faded blue shirt, a crumpled handkerchief in his hand`
+
+### 羅莎 `rosa`
+
+〈方箱和圓桶〉。石碗村箍桶匠的女兒，坐在第六十五圈。二十一歲，女，1.62 公尺。
+
+- 臉與髮：鵝蛋臉，眉毛很有精神，褐色辮子綁得高高的
+- 衣著：深綠布裙，手上拿著一隻縫過的手套；婚禮時頭上戴一圈乾的小白花
+- 姿態與脾氣：話不多，一開口就說到重點
+- 立繪：neutral、smile
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a bright-eyed young woman of twenty-one, oval face, a high brown braid, dark green dress, holding one mended glove, a ring of small dried white flowers in her hair`
+
+### 梨樹村的村長 `pear-chief`
+
+〈方箱和圓桶〉。記了一輩子吃虧簿的人。小時候沒有挨過餓。六十三歲，男，1.71 公尺。
+
+- 臉與髮：方臉，額頭有一小塊舊疤，白頭髮剪得很短
+- 衣著：灰色長外套，腋下夾著一本舊帳本，拿著一頂氈帽
+- 姿態與脾氣：嘴硬，說不出口的話就去開水壺蓋子
+- 立繪：neutral、sad
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a stubborn village chief of sixty-three, square face, a small old scar on his forehead, short white hair, long grey coat, an old account book under his arm, felt hat in hand`
+
+### 石碗村的村長 `bowl-chief`
+
+〈方箱和圓桶〉。和梨樹村的村長同年，小時候隔著田埂丟過泥巴。有一個四歲的孫子在荒年走了。六十三歲，男，1.64 公尺。
+
+- 臉與髮：圓臉，下巴有一道深深的紋，白鬍子修得很短
+- 衣著：褐色背心，袖子補過兩次，掛著一枝短筆
+- 姿態與脾氣：生氣的時候不喊，把帳本翻給人家看
+- 立繪：neutral、sad
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a quiet village chief of sixty-three, round face with a deep line in his chin, short white beard, brown vest over a twice-mended shirt, a stub of pencil on a string`
+
+### 木匠師傅 `carpenter`
+
+〈方箱和圓桶〉。米羅的爸爸。五十歲，男，1.77 公尺。
+
+- 臉與髮：長臉，鼻梁上架著一副小眼鏡，耳朵後面夾鉛筆粗的炭條
+- 衣著：皮圍裙，口袋插著刻刀和木尺
+- 姿態與脾氣：什麼東西都要伸手進去摸一摸
+- 立繪：neutral
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a tall carpenter of fifty, long face with small round spectacles, a charcoal stick behind his ear, leather apron with a carving knife and wooden ruler in the pocket`
+
+### 箍桶師傅 `cooper`
+
+〈方箱和圓桶〉。羅莎的爸爸，曾祖父叫阿賓。五十一歲，男，1.66 公尺。
+
+- 臉與髮：寬臉，灰鬍子捲捲的，手臂很粗
+- 衣著：暗紅上衣，手腕上套著兩個小鐵圈
+- 姿態與脾氣：嗓門大，擤鼻涕也大聲
+- 立繪：neutral
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a broad barrel maker of fifty-one, curly grey beard, thick arms, dark red shirt, two small iron hoops around his wrist, holding a wooden mallet`
+
+### 第六十三圈的圈長 `paper-head`
+
+〈捉迷藏少找到一個〉。捏著五張紙加了一遍又一遍的人。四十四歲，男，1.70 公尺。
+
+- 臉與髮：瘦臉，眉頭有兩條直紋，下巴很尖
+- 衣著：灰色薄外套，手上捏著一疊紙
+- 姿態與脾氣：凡事先懷疑自己加錯
+- 立繪：neutral、weary
+- 地圖：正面立牌一張（先借用 `ewan`）
+- 外觀：`a careful worried man of forty-four, thin face with two lines between his brows, pointed chin, light grey coat, clutching five sheets of paper`
+
+### 第六十一圈的圈長 `sleeve-head`
+
+〈捉迷藏少找到一個〉。有四個小孩的急性子大叔。三十九歲，男，1.79 公尺。
+
+- 臉與髮：方臉，黑短髮，鬍渣很密
+- 衣著：袖子捲到肩膀的土紅上衣，腰上綁一條童鞋帶
+- 姿態與脾氣：聽到一半就要跑；講清楚了就不記仇
+- 立繪：neutral
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a quick-tempered father of thirty-nine, square stubbled face, short black hair, brick-red shirt with sleeves rolled to the shoulders, already half turned to run`
+
+### 豆豆的姊姊 `bean-sister`
+
+〈捉迷藏少找到一個〉。端著兩碗湯等弟弟的人。十歲，女，1.38 公尺。
+
+- 臉與髮：圓臉，眼睛細長，兩條短辮子
+- 衣著：深黃外套，兩隻手圍著一個碗
+- 姿態與脾氣：愈擔心，手愈穩
+- 立繪：neutral、sad
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a steady girl of ten, round face, narrow eyes, two short black braids, mustard coat, holding a bowl of soup with both hands`
+
+### 豆豆 `bean-boy`
+
+〈捉迷藏少找到一個〉。躲得太好的小孩。六歲，男，1.12 公尺。
+
+- 臉與髮：小圓臉，眼睛很小，一笑就不見了，頭髮翹翹的
+- 衣著：姊姊織的紅帽子，大一號的舊鞋
+- 姿態與脾氣：很會想辦法，不喜歡很多人看他
+- 立繪：neutral、sleepy、smile
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a small boy of six, tiny eyes that vanish when he smiles, sticking-up black hair with straw in it, a knitted red hat, shoes too big for him, hugging a stick of firewood`
+
+### 編草蚱蜢的小女孩 `grass-girl`
+
+〈捉迷藏少找到一個〉。第六十二圈的，跑到別圈去學編東西。八歲，女，1.27 公尺。
+
+- 臉與髮：瓜子臉，頭髮用草繩綁著，臉頰有雀斑
+- 衣著：淡綠短衣，口袋裡都是草
+- 姿態與脾氣：專心，不知道自己給人家數進去了
+- 立繪：neutral
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a focused girl of eight, heart-shaped freckled face, hair tied with a grass cord, pale green jacket, pockets full of grass, a woven grasshopper on her palm`
+
+### 撿柴車的車夫 `firewood-driver`
+
+〈捉迷藏少找到一個〉。讓戰旗攔下來報了三十四次數的人。和七井礦場運木頭的車伕 `wood-driver` 是兩個人。四十八歲，男，1.73 公尺。
+
+- 臉與髮：晒黑的方臉，缺一角的眉毛，短白髮
+- 衣著：棕色粗布衣，肩上披著一塊厚毯子
+- 姿態與脾氣：累，可是道歉很認真
+- 立繪：neutral、weary
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a tired firewood carter of forty-eight, tanned square face, a gap in one eyebrow, short white hair, rough brown clothes, a thick blanket over his shoulder`
+
+### 補鞋的大叔 `shoe-uncle`
+
+〈南瓜也來排隊〉。排第七十五位。五十六歲，男，1.65 公尺。
+
+- 臉與髮：頭頂禿得發亮，圓眼鏡推在額頭上
+- 衣著：深褐圍裙，嘴裡含著兩根鞋釘，手上一隻左腳的鞋
+- 姿態與脾氣：認真；沒戴眼鏡會跟南瓜打招呼
+- 立繪：neutral
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a shoe mender of fifty-six, shiny bald head, round spectacles pushed up on his forehead, dark brown apron, holding a single left shoe`
+
+### 單腳站的先生 `one-foot`
+
+〈南瓜也來排隊〉。排第七十七位，名字叫阿穩。四十一歲，男，1.78 公尺。
+
+- 臉與髮：長脖子，小鬍子修得很整齊
+- 衣著：淺灰上衣，右腳穿鞋，左腳只穿條紋襪子縮起來
+- 姿態與脾氣：很有禮貌，什麼都要爭一個道理
+- 立繪：neutral
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a polite long-necked man of forty-one, neat small moustache, light grey jacket, standing on one shoed foot with the other striped-sock foot tucked up like a heron`
+
+### 打瞌睡的阿嬤 `nap-granny`
+
+〈南瓜也來排隊〉。排第七十九位，睡著了還會跟著隊伍走一步。七十六歲，女，1.46 公尺。
+
+- 臉與髮：皺皺的小臉，嘴巴微微張開，白髮髻歪一邊
+- 衣著：暗紫夾襖，一隻手抓著繩子
+- 姿態與脾氣：睜開眼睛說一句很有道理的話，又睡了
+- 立繪：sleepy、neutral
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a tiny dozing grandmother of seventy-six, wrinkled face, lopsided white bun, dark plum padded jacket, one hand holding on to a rope`
+
+### 顧稻草人的男孩 `straw-boy`
+
+〈南瓜也來排隊〉。替哥哥顧稻草人的弟弟，排第八十一位。九歲，男，1.30 公尺。
+
+- 臉與髮：圓下巴，頭髮剪得像蓋了一個碗
+- 衣著：跟稻草人同一種藍色的外套，袖口露出稻草
+- 姿態與脾氣：有問必答，答的都是哥哥教的
+- 立繪：neutral
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a dutiful boy of nine, bowl haircut, round chin, blue coat with bits of straw at the cuffs, standing beside a scarecrow in a matching blue coat`
+
+### 抱嬰兒的太太 `baby-mother`
+
+〈南瓜也來排隊〉。排第八十二位，孩子叫阿圓。二十八歲，女，1.59 公尺。
+
+- 臉與髮：臉有一點瘦，眼睛底下黑黑的，頭髮隨便綁著
+- 衣著：灰色衣服，肩膀上一塊奶漬，背巾裡一個小嬰兒
+- 姿態與脾氣：說話小聲，怕吵醒孩子
+- 立繪：neutral、moved
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a tired young mother of twenty-eight, thin gentle face, loosely tied dark hair, grey dress with a milk stain on the shoulder, a sleeping baby in a sling`
+
+### 種南瓜的大嬸 `pumpkin-aunt`
+
+〈南瓜也來排隊〉。把位子和晚餐一起讓出去的人。五十歲，女，1.61 公尺。
+
+- 臉與髮：紅紅的大臉，眼睛很亮
+- 衣著：花布包頭，手上沾著泥，圍裙口袋裝南瓜子
+- 姿態與脾氣：送出去的東西絕對不收回來
+- 立繪：neutral、surprised
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a hearty pumpkin farmer of fifty, broad red cheeks, bright eyes, flowered headcloth, muddy hands, apron pocket full of pumpkin seeds`
+
+### 磨刀的蓓塔 `beta`
+
+〈葛蘭每天來磨同一把刀〉。楊樹鎮第三十一戶的大女兒，十四年前的紙上寫過她。二十六歲，女，1.68 公尺。
+
+- 臉與髮：黑亮的眼睛，鼻子上有一道淺淺的疤，短髮塞進布巾裡
+- 衣著：袖子捲得高高的紅褐上衣，皮圍裙，腳上一雙厚底鞋
+- 姿態與脾氣：一邊踩一邊罵人不會保養；講到第二排靠窗的位子會停一下
+- 立繪：neutral、smile、sad
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a loud cheerful knife grinder of twenty-six, bright black eyes, a faint scar across her nose, short hair under a kerchief, rust-red shirt with rolled sleeves, leather apron, one foot on the pedal of a grindstone`
+
+### 阿福 `afu`
+
+〈衡塔〉主線登記的時候才取名字，〈阿福聽不慣自己的名字〉說話。松尾鎮，第七圈。三十四歲，男，1.84 公尺。
+
+- 臉與髮：長臉，眉毛往下彎，笑起來很老實
+- 衣著：洗舊的綠上衣，脖子上敷著一塊溫溫的布
+- 姿態與脾氣：誰喊「欸」他都回頭；愛幫人找人，也愛幫東西取名字
+- 立繪：neutral、surprised、smile
+- 地圖：不上地圖，只有臺詞
+- 外觀：`a tall kind man of thirty-four, long face with drooping eyebrows, big hands, faded green shirt, a warm cloth around his stiff neck`
+
+### 阿福的太太 `afu-wife`
+
+〈阿福聽不慣自己的名字〉。松尾鎮。三十二歲，女，1.56 公尺。
+
+- 臉與髮：小臉，嘴角有一顆痣，頭髮盤得很緊
+- 衣著：土黃布衣，手上端著一碗湯
+- 姿態與脾氣：喊到啞了還在喊；真正要說的話用平常的聲音說
+- 立繪：weary、neutral、smile
+- 地圖：正面立牌一張（先借用 `woman`）
+- 外觀：`a small patient woman of thirty-two, a mole beside her mouth, tight dark bun, ochre dress, a bowl of soup in one hand, the other cupped to call out`
+
+第二批沿用的角色：`dirk`、`bart`、`kober`、`joanna`、`glenn`、`thomas`、`las`、`linnie`、`cart-fixer`、`queue-girl`、`queue-boy`（有三個弟弟的男孩）。阿德只在〈帳本邊邊的鴨子〉的說明頁裡提到，不說話。
 <!-- 六年級支線 結束 -->
 <!-- 六年級支線（潮塔、路塔） 開始 -->
 ## 六年級支線（潮塔、路塔）的新人物（12 人）

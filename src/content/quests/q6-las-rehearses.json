@@ -1,0 +1,301 @@
+{
+  "questId": "q6-las-rehearses",
+  "title": "拉斯練習跟瑪芮說話",
+  "curriculum": [
+    "國 Be-III-3",
+    "社 Ce-III-2"
+  ],
+  "grade": 6,
+  "thread": "companion",
+  "status": "published",
+  "zone": "scale-tower",
+  "giver": "拉斯",
+  "note": "明天就要回潮塔了，一千六百袋，拉斯一袋也沒有借到。他在煮湯棚後面，對著一根柱子練習要怎麼說。",
+  "needs": [
+    "done:m6-bread-first"
+  ],
+  "cast": {
+    "las": "拉斯",
+    "bart": "巴特"
+  },
+  "beats": [
+    {
+      "object": "soup-shed",
+      "at": "a01",
+      "objective": "十月六日傍晚，煮湯棚後面有人在跟一根柱子說話。去看看"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "las-bag",
+      "talk": [
+        "帆布袋裡一把大木匙，一包鹽，兩件換洗的衣服，跟來的時候一樣。內側多縫了一塊布，寫著焦香豆子湯的做法，簽名是用木匙蘸湯寫的，聞起來還香香的。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "黃黃的香，黑黑的苦",
+    "kind": "why",
+    "text": "麵包的皮為什麼特別香？食物加熱到很燙的時候，裡面的糖和一種叫胺基酸的東西碰在一起，會變成黃褐色，生出好多新的香味，這叫梅納反應。煎蛋的邊、鍋巴和烤好的吐司都有。可是再烤下去，變黑、變苦，就烤過頭了，像麵包這類的食物，烤得越焦，還會多出一種我們不想吃太多的東西。歐洲管食品安全的單位提到，有的國家就這樣提醒大家，不要燒焦，烤到淡淡的褐色就好。下次在家烤吐司，可以請大人陪你看著它變色，數一數，從白到黃要多久。",
+    "sketch": [
+      "白的",
+      "黃褐色 香",
+      "黑的 苦"
+    ],
+    "sources": [
+      "https://www.efsa.europa.eu/en/topics/topic/acrylamide"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "十月六日傍晚，糧車都套好了，明天一早就要出發。煮湯棚後面傳來說話的聲音，一個人，說給一根柱子聽。拉斯站在那裡，帽子捏在手上，頭髮用水壓過，對著柱子點了點頭，說：「瑪芮大人，沒有借到。」",
+      "en": "It is the evening of October sixth. Tomorrow morning, the grain carts will leave. Behind the soup shed, someone is talking to a post. It is Las, with his hat in his hands and his hair combed flat. He bows to the post. \"Lady Maree, I couldn't get it,\" he says.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "他搖搖頭，重來。「瑪芮大人，那個，沒有借到。」再重來。「瑪芮大人，沒借到。」他越說越快，說到第二十次，前面的字全都掉光了，只剩下一個「沒」。說完，他拿帽子蓋住臉，跟柱子說對不起。",
+      "en": "He shakes his head and starts again. \"Lady Maree, well, I couldn't get it.\" And again. Each time he says it faster, and each time some words fall out. By the twentieth time, there is only one word left. \"No,\" he says. Then he puts his hat over his face and says sorry to the post.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "las",
+      "text": "……你們什麼時候來的？算了。你們說，要怎麼講？一千六百袋，我出來一個月，借到零袋。",
+      "en": "How long have you been there? Oh, never mind. How should I say it? She asked for sixteen hundred sacks. I've been away for a month, and I've got zero.",
+      "listen": "zero",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "你對著柱子講，當然講不好！要有人演瑪芮大人。我來！我最會演很兇的人！",
+      "en": "Of course it's no good if you talk to a post! Somebody has to be Lady Maree. Me! I'm very good at being scary!",
+      "listen": "scary",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "小龍記得的瑪芮大人，跟真的不太一樣，可是牠一點也不擔心。牠把一塊抹布披在頭上，坐到木箱上，下巴抬得好高，叫拉斯從門口走進來。拉斯說這裡沒有門，牠說那你就假裝有，還要敲。拉斯敲了敲空氣。希爾薇搬了一張凳子坐下來看。",
+      "en": "The dragon does not really remember what she is like, but that does not worry him at all. He puts a kitchen towel on his head, sits on a box, and lifts his chin. \"Come in through the door!\" he says. \"There's no door,\" says Las. \"Then knock on it!\" So Las knocks on the air.",
+      "listen": "knocks",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "determined",
+      "text": "你回來了！麥子呢？為什麼你後面沒有麥子？你把全世界的麥子都弄丟了！我要扣你一百年的薪水！",
+      "en": "So you're back! Where's the grain? Why is there no grain behind you? You have lost all the grain in the world! No pay for a hundred years!",
+      "listen": "pay",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "las",
+      "text": "大、大人不會這樣講話……她、她都是先看你，不講話，那個比較可怕。",
+      "en": "She, she doesn't talk like that. She just looks at you and says nothing. That's a lot worse.",
+      "listen": "worse",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "小龍就改成看他。牠把眼睛瞇起來，一句話也不說，看了好一陣子，看到自己鬥雞眼。拉斯忍不住笑了，笑到一半又垮下來。他說你看，他就是這樣，煮飯的時候話很多，一離開鍋子，舌頭就打結，在船上也是，請假都請別人幫他請。",
+      "en": "So the dragon only looks at him. He looks so hard that his eyes cross. Las starts to laugh, but then his face falls. \"You see, I can talk when I cook,\" he says. \"Away from my pot, my tongue ties itself in a knot. On the ship, I even ask a friend to ask for my days off.\"",
+      "listen": "tongue",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "choice",
+      "prompt": "你覺得可以怎麼幫他？",
+      "options": [
+        {
+          "text": "「先把要講的話寫短一點，背起來。」",
+          "next": "a10a"
+        },
+        {
+          "text": "「那你就拿著湯匙講。」",
+          "next": "a10b"
+        }
+      ]
+    },
+    "a10a": {
+      "type": "narration",
+      "text": "拉斯背了三遍，背得很好。輪到對小龍說，他第一個字就卡住，伸手到袋子裡找紙，紙沒有找到，摸出那把大木匙。他把木匙握在手上，忽然不慌了，還順手在空氣裡攪了兩下。你趕快說，不用找紙了，就這樣講。",
+      "en": "Las learns three short lines by heart. But when he stands in front of the dragon, the first word sticks. He puts his hand in his bag to look for the paper, and he pulls out his big wooden spoon. At once, his back gets straighter. \"Don't look for the paper,\" you say. \"Just talk like that!\"",
+      "next": "a11"
+    },
+    "a10b": {
+      "type": "narration",
+      "text": "拉斯看看你，以為你在開玩笑。他還是從帆布袋裡抽出那把大木匙，握在手上。說也奇怪，他的背慢慢直起來了，另一隻手叉到腰上，順便往巴特的鍋子裡看了一眼，說那鍋火太大。你跟小龍使了個眼色，再來一次。",
+      "en": "Las thinks you are joking. But he takes the big wooden spoon out of his bag and holds it. It is strange. His back gets straighter, and his other hand goes to his side. He looks over at Bart's pot. \"Your fire's too high,\" he says. You give the dragon a sign to start again.",
+      "listen": "joking",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "determined",
+      "text": "一袋也沒有！那你這一個月在那裡做什麼？睡覺嗎？你什麼也沒有做！",
+      "en": "Not one sack! Then what did you do there for a whole month? Did you sleep? You did nothing at all!",
+      "listen": "month",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "las",
+      "text": "誰說我什麼也沒有做！我煮了二十六天的湯！妳知道兩千個人有多少嗎？我知道！",
+      "en": "Who says I did nothing? I made soup for twenty-six days! Two thousand people! Do you know how many that is? I do!",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "narration",
+      "text": "廣場這邊的人都回頭了。拉斯自己不知道，他拿著木匙指著小龍，一句接一句，一點也不結巴。他說門本來關著，現在開了，要三個人才開得了。他說有人把袋子拿走，又有人扛回來。他越說越大聲，巴特的鍋子在旁邊咕嚕咕嚕響，沒有人去管。",
+      "en": "People turn around to look. Las does not notice. He points his spoon at the dragon, and the words come pouring out. The door was shut, and now it's open. Some sacks were taken, and people carried them back. His voice gets louder and louder. Behind him, Bart's pot is boiling, and nobody is watching it.",
+      "listen": "pouring",
+      "next": "a13x"
+    },
+    "a13x": {
+      "type": "narration",
+      "text": "他說到有人躺在溪溝裡那一段，聲音低了下來，木匙也放低了。他說那天晚上他煮了熱水，站在路口等，等到門板抬過來，才發現手上的水早就冷了。旁邊有人遞了一塊餅給小龍，小龍拿在手上，忘了吃。這種事情很少見。",
+      "en": "When he gets to the man in the ditch, his voice drops, and so does the spoon. \"I boiled some water that night, and I waited by the road,\" he says. \"By the time they carried him in, it had gone cold, and I hadn't noticed.\" Someone gives the dragon a cake. He holds it and forgets to eat. That almost never happens.",
+      "listen": "ditch",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那、那你怎麼不早說！……我是說，瑪芮大人會這樣問。",
+      "en": "Then, then why didn't you say so before? I mean, that's what she would say.",
+      "listen": "before",
+      "next": "a15"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "拉斯停下來，喘了一口氣，看著手上的木匙。他說，對耶，他要講的不是只有「沒」。他怕明天又忘了，請你寫下來。你去借了紙，他坐在木箱上講，你坐在地上寫，寫完一張又一張，中間他還站起來攪了兩次空氣。",
+      "en": "Las stops and looks at the spoon in his hand. \"You're right,\" he says. \"I have more to tell her than 'no.'\" But he might forget it all by tomorrow, so he asks you to write it down. He talks, and you write, one page after another. Twice, he gets up to stir the air.",
+      "listen": "stir",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "拉斯要說的話",
+      "text": "（一共三張。你寫的，他說的。）\n\n瑪芮大人：\n\n我到的那天，門是關著的。外面有兩千個人，排了六天，繩子繞六圈。我站了三天，沒有敢開口。\n\n後來門開了一扇，大家進去摸麥子。只有摸，摸完就出來了。那天晚上我以為事情就好了。\n\n第二天少了四十袋。\n\n門又關了一半。有人看我，因為我是來借糧的。我把袋子倒出來給他們看。一個小妹妹幫我擦木匙。\n\n後來有人躺在溪溝裡，腿斷了，旁邊有三袋。去找他的人裡面，有前一天罵得最大聲的。他們用門板把他抬回來，走得很慢，怕他痛。\n\n後來袋子一袋一袋回來了，放在石斗旁邊。有的是晚上放的，天亮才看見。到今天還沒有全部回來。每天早上還是有人先去石斗那邊看一眼，看完不說什麼，就去打水。\n\n大人，您算過單子，一千二百人，兩個月，沒有多算，我知道。可是您沒有看過他們怎麼坐下來。\n\n二十五個人一堆火，一共八十堆。大部分的圈，不認識的也坐在一起，數麥子，數錯了就寫上去，寫三個錯的，一個對的。我本來以為他們會打起來。他們是從第一天吵到今天，一邊吵，一邊把碗傳給後面的人。\n\n有一天我煮焦了一鍋。我要倒掉，有四圈的人跑來搶，說焦的比較香。我煮湯二十年，第一次有人搶我煮壞的。\n\n這裡沒有海帶，他們放蘿蔔，放南瓜，放別人給的一根蔥。每一鍋的味道都不一樣，我也不會說那是什麼湯。\n\n我想請您來看。帶碗。",
+      "questions": [
+        {
+          "id": "q6-las-rehearses-p01-1",
+          "level": "infer",
+          "prompt": "這封信寫了三張，有一件最重要的事，拉斯一個字也沒有直接說。那是什麼？",
+          "choices": [
+            "他煮焦了一鍋湯，被人罵了",
+            "一千六百袋，他一袋也沒有借到",
+            "有人把麥子放在石斗旁邊，是晚上放的",
+            "他在門口站了三天，不敢開口"
+          ],
+          "answer": 1,
+          "explanation": "他寫了單子上的一千二百人、兩個月，卻沒有寫「沒有借到」。讀的人看完會知道，可是知道的時候，也看見了那兩千個人。"
+        },
+        {
+          "id": "q6-las-rehearses-p01-2",
+          "level": "interpret",
+          "prompt": "「他們是從第一天吵到今天，一邊吵，一邊把碗傳給後面的人。」拉斯想說的是哪一種情形？",
+          "choices": [
+            "他們吵得太兇，連湯都打翻了",
+            "他們只有喝湯的時候才不吵架",
+            "他們一直合不來，所以才會分成八十圈坐",
+            "他們會吵，可是也會顧到旁邊的人"
+          ],
+          "answer": 3,
+          "explanation": "他沒有說大家變得很和氣。吵是真的，傳碗也是真的，兩件事同時發生，他看了好多天才看懂。"
+        },
+        {
+          "id": "q6-las-rehearses-p01-3",
+          "level": "infer",
+          "prompt": "為什麼拉斯覺得「您算過單子」還不夠？",
+          "choices": [
+            "單子上只有人數和月數",
+            "單子算錯了，應該是兩千人",
+            "單子上沒有寫海帶湯要放多少鹽",
+            "單子是別人寫的，瑪芮大人沒有看過"
+          ],
+          "answer": 0,
+          "explanation": "他先說「沒有多算，我知道」，再說「可是您沒有看過他們怎麼坐下來」。數目是對的，數目以外的東西，要來了才看得到。"
+        }
+      ],
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "最後一張寫完，紙上飄過來一股味道。拉斯鼻子動了一下，跳起來，衝到巴特的鍋子旁邊。豆子湯煮乾了，鍋底黏著一層黃黃褐褐的，還沒有黑。巴特舉著湯杓，臉都綠了，說他剛才忙著聽人家吵架，忘了攪。",
+      "en": "You finish the last page, and then a smell comes drifting over. Las jumps up and runs to Bart's pot. The bean soup has cooked dry, and there is a brown layer on the bottom. \"I was listening to you two fight,\" says Bart, \"and I forgot to stir it!\"",
+      "listen": "layer",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "line",
+      "speaker": "bart",
+      "text": "等一下，不要倒！你上次那鍋，大家搶成那樣，我回去想了好幾天。……黑的不要，苦。這種黃黃的，刮下來。",
+      "en": "Wait, don't throw it out! After people fought over your burned soup, I thought about it for days. We don't want anything black, because that's bitter. But this golden part, we scrape off.",
+      "listen": "bitter",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "巴特把鍋子端離火，請大家往後站，自己拿木鏟刮。刮下來的加熱水，加一把新的豆子，加鹽，再煮到軟。拉斯站在旁邊看，每一步都問為什麼。小龍也問，牠問的每一句都是好了沒有。湯好了，褐色的，有一點像烤麵包的味道。",
+      "en": "Bart takes the pot off the fire and tells everybody to stand back. He scrapes the bottom with a wooden spoon and adds hot water, new beans, and salt. Las asks why at every step. The dragon asks, too, but he only asks if it's ready. In the end the soup is brown, and it smells like toast.",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "line",
+      "speaker": "las",
+      "text": "船上的人一定會罵。罵我怎麼煮焦了。……罵完會再來一碗。",
+      "en": "The men on my ship will shout at me for burning it. And then they'll ask for another bowl.",
+      "listen": "burning",
+      "next": "a19x"
+    },
+    "a19x": {
+      "type": "narration",
+      "text": "巴特笑到鏟子掉進鍋裡。他說那就對了，罵完還來的，才是真的好喝。小龍已經喝了三碗，第三碗喝得很慢，因為牠說牠現在還是瑪芮大人，要有禮貌。牠把抹布重新披好，擦擦嘴，說，這個湯，本大人准了。",
+      "en": "Bart laughs until he drops his spoon into the pot. \"That's how you know it's good,\" he says. The dragon is already on his third bowl. He eats slowly, because he is still Lady Maree, and she has good manners. He fixes the towel on his head. \"We like this soup,\" he says.",
+      "listen": "manners",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "narration",
+      "text": "他把做法寫在一塊布上，縫進帆布袋的裡面，免得路上淋溼。縫好以後要簽名，筆沒有墨了。他就拿木匙蘸了一點湯，在布的角落慢慢寫，褐色的，寫得比用筆還好看。三張信摺成一小包，塞在衣服中間。",
+      "en": "He writes the recipe on a piece of cloth and sews it inside his bag, where the rain can't reach it. When he wants to sign it, the pen is dry. So he dips his wooden spoon into the soup and writes his name in brown. It looks better than it does in ink.",
+      "listen": "recipe",
+      "next": "a21"
+    },
+    "a21": {
+      "type": "narration",
+      "text": "天黑了，人散了，拉斯又走到那根柱子前面。你以為他又要練習。他把手放在柱子上，拍了兩下，說，謝謝你，聽了我二十次。你問他，明天到了船上，第一句要說什麼。他想了很久，沒有拿木匙，也沒有結巴。",
+      "en": "It gets dark, and everyone goes back to the fires. Las walks over to the post again. You think he wants to practice some more, but he only pats it. \"Thanks for listening,\" he says. \"So what will you say to her first?\" you ask. He thinks for a while. This time, he does not need his spoon.",
+      "listen": "pats",
+      "next": "a22"
+    },
+    "a22": {
+      "type": "line",
+      "speaker": "las",
+      "text": "「大人，您吃飽了沒有？」……先問這個。她每次算那張單子，都忘了吃。",
+      "en": "\"Have you eaten yet?\" I'll ask her that first. Whenever she works on those numbers, she forgets to eat.",
+      "listen": "eaten",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "ending",
+      "endingId": "las-three-pages",
+      "title": "拉斯寫了三張紙",
+      "entry": "拉斯一袋也沒有借到，練習了二十次，最後只剩一個「沒」。小龍演瑪芮大人罵他，他拿著木匙罵回去，把這一個月看到的全部說出來了，我幫他寫了三張。巴特教他用鍋底黃黃的地方煮豆子湯。黑的不要，會苦。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}

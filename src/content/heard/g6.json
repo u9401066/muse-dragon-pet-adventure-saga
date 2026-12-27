@@ -324,6 +324,13 @@
     {"n":401,"at":"q6-heave-ho/b04","en":"She laughed so hard!","zh":"她笑得好用力！","own":true,"w":["laughed", "笑"],"x":[["cried", "哭"], ["pushed", "推"], ["worked", "工作"]]},
     {"n":402,"at":"q6-milestone-twelve/c04","en":"The road is hiding under the grass?","zh":"路藏在草底下？","own":true,"w":["road", "路"],"x":[["cat", "貓"], ["key", "鑰匙"], ["frog", "青蛙"]]},
     {"n":403,"at":"q6-two-families-one-cart/a06","en":"Did you cry, too?","zh":"你也哭了嗎？","own":true,"w":["cry","哭"],"x":[["laugh","笑"],["sleep","睡"],["sing","唱歌"]]},
-    {"n":404,"at":"q6-boots-for-spring/a06a","en":"But I remember feet.","zh":"可是我記得腳。","own":true,"w":["feet", "腳"],"x":[["names", "名字"], ["songs", "歌"], ["faces", "臉"]]}
+    {"n":404,"at":"q6-boots-for-spring/a06a","en":"But I remember feet.","zh":"可是我記得腳。","own":true,"w":["feet", "腳"],"x":[["names", "名字"], ["songs", "歌"], ["faces", "臉"]]},
+    {"n":307,"at":"q6-box-and-barrel/d03","en":"He has never looked at the bottom of that one before.","zh":"他從來沒有看過那一個的底部。","own":true,"w":["bottom","底","底部"],"x":[["top","頂","頂部"],["price","價錢"],["color","顏色"]]},
+    {"n":308,"at":"q6-hide-seek/a06x","en":"When you finish, there is still one stone on the ground.","zh":"你做完以後，地上還有一顆石子。","own":true,"w":["stone","石子"],"x":[["leaf","葉子"],["shoe","鞋子"],["bowl","碗"]]},
+    {"n":309,"at":"q6-pumpkin-queue/a04","en":"Only the pumpkin and the stone stay calm.","zh":"只有南瓜和石頭很平靜。","own":true,"w":["calm","平靜"],"x":[["angry","生氣"],["afraid","害怕"],["hungry","餓"]]},
+    {"n":310,"at":"q6-same-knife/a01","en":"A young woman turns the stone with her foot.","zh":"一個年輕的女人用腳轉動石頭。","own":true,"w":["foot","腳"],"x":[["hand","手"],["nose","鼻子"],["elbow","手肘"]]},
+    {"n":311,"at":"q6-ledger-ducks/a05","en":"The last ones are real ducks, and they even have eyelashes.","zh":"最後那幾隻是真的鴨子，還有睫毛。","own":true,"w":["ducks","鴨子"],"x":[["frogs","青蛙"],["goats","山羊"],["horses","馬"]]},
+    {"n":312,"at":"q6-hey-afu/a01","en":"She has almost lost her voice.","zh":"她的聲音都快沒有了。","own":true,"w":["voice","聲音"],"x":[["shoe","鞋子"],["hat","帽子"],["key","鑰匙"]]},
+    {"n":313,"at":"q6-las-rehearses/a20","en":"It looks better than it does in ink.","zh":"看起來比用墨水寫的還要好。","own":true,"w":["better","好","還要好"],"x":[["worse","糟","還要糟"],["smaller","小","還要小"],["older","舊","還要舊"]]}
   ]
 }

@@ -74,6 +74,8 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   修船的哥哥: 'boat-brother', 修船的妹妹: 'boat-sister', 雷夫: 'ralph', 想撐船的男孩: 'pole-boy', 男孩的爸爸: 'pole-father', 數海鷗的女孩: 'gull-girl',
   量東西的酒杯小妖: 'tankard-imp-restored', 外礁的霧鐘: 'fog-bell-restored', 水蛇: 'river-serpent-restored', 會唱歌的船首像: 'prow-siren-restored',
   雪莉: 'shelly', 雪莉的外婆: 'shelly-grandma', 戴貝殼的男孩: 'sea-kid', 雷尼的阿姨: 'renny-aunt', 妮塔: 'nita', 烤麵包的爸爸: 'bread-dad', 種菜的媽媽: 'garden-mom',
+  兩村的小石斗: 'grain-measure-restored', 破破的舊戰旗: 'torn-banner-restored', 飛走的說明頁: 'loose-page-restored',
+  米羅: 'miro', 梨樹村的村長: 'pear-chief', 石碗村的村長: 'bowl-chief', 木匠師傅: 'carpenter', 箍桶師傅: 'cooper', 第六十三圈的圈長: 'paper-head', 第六十一圈的圈長: 'sleeve-head', 豆豆的姊姊: 'bean-sister', 豆豆: 'bean-boy', 編草蚱蜢的小女孩: 'grass-girl', 撿柴車的車夫: 'firewood-driver', 補鞋的大叔: 'shoe-uncle', 單腳站的先生: 'one-foot', 打瞌睡的阿嬤: 'nap-granny', 顧稻草人的男孩: 'straw-boy', 抱嬰兒的太太: 'baby-mother', 種南瓜的大嬸: 'pumpkin-aunt', 磨刀的蓓塔: 'beta', 阿福: 'afu', 阿福的太太: 'afu-wife',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */
