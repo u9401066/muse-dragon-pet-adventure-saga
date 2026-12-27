@@ -128,8 +128,8 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
         {list.map(({ i, count }) => <button key={i.id} type="button" className="tile" aria-label={`${titleOf(i, lifted)}${count > 1 ? `，${count} 個` : ''}`} onClick={() => setPanel({ item: i.id })}>
           <ItemIcon className={cursed(i, lifted) ? 'bound' : ''} item={i} alt="" />{count > 1 && <span>{count}</span>}{save.nest.includes(i.id) && <em>已擺出</em>}</button>)}
       </div>
-      <footer><button type="button" className="slab red" onClick={onClose}>收好行囊</button></footer>
-      {panel && <div className="veil" onClick={(e) => { if (e.target === e.currentTarget) setPanel(null); }}><div className="board" role="dialog" aria-modal="true">{body(panel)}<button type="button" className="close" aria-label="關閉" autoFocus onClick={() => setPanel(null)}>×</button></div></div>}
+      <footer><button type="button" data-back className="slab red" onClick={onClose}>收好行囊</button></footer>
+      {panel && <div className="veil" onClick={(e) => { if (e.target === e.currentTarget) setPanel(null); }}><div className="board" role="dialog" aria-modal="true">{body(panel)}<button type="button" data-back className="close" aria-label="關閉" autoFocus onClick={() => setPanel(null)}>×</button></div></div>}
     </section>
   );
 }

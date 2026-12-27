@@ -9,6 +9,7 @@ import type { SaveData } from '../save/types.ts';
 import { useEffect } from 'react';
 import { Arrive } from './Arrive.tsx';
 import { sound } from './audio.ts';
+import { useBack } from './back.ts';
 import { content, homeZone, journey, quests, stoneAt, zones } from './content.ts';
 import { DeskContext, type Desk } from './desk.ts';
 import { Dock } from './Dock.tsx';
@@ -68,7 +69,7 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
       <h2>橋頭的空石牌</h2>
       <p>守橋人指著石牌。「從前過橋的人，都會念一遍橋名。你看，連最後一個字也淡了。」</p>
       <p className="soft">替這座橋喚回名字，往後就能自由通行。</p>
-      <div className="row"><button type="button" className="quiet" onClick={close}>先回岸上</button>
+      <div className="row"><button type="button" data-back className="quiet" onClick={close}>先回岸上</button>
         <button type="button" className="go" onClick={() => battle.fight({ bridge:o.bridge, foe:'bridge-colossus', object:null, next:null, script:null })}>替橋喚名</button></div>
     </section>;
     case 'wayside': return <Lookout key={o.id} id={o.id} onClose={() => { act({ type: 'flag', flag: lookedAt(o.id) }); close(); }} />;
@@ -85,7 +86,7 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
         <h2 id="ferry-heading">三燈灣航線</h2>
         <p>要搭船往{destination}嗎？{guided ? '船會沿著航線前進，推動搖桿就能自己掌舵。' : '上船後，推動搖桿就能掌舵。'}</p>
         <div className="row">
-          <button type="button" className="quiet" onClick={() => answer(false)}>留在岸上</button>
+          <button type="button" data-back className="quiet" onClick={() => answer(false)}>留在岸上</button>
           <button type="button" className="go" onClick={() => answer(true)}>搭船</button>
         </div>
       </section>;
@@ -117,6 +118,8 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
   const { book, save, act } = shelf, { toast, wait } = notice, { free } = trip, { heed, scene, panel, missed } = pages;
   const { world, where, zone, near, guiding } = walk;
   useEffect(() => onPlay?.(play));
+  // 真的離開以前先記下位置、存好
+  useBack(!!o || !!wait, () => { notice.tell('再按一次就離開'); trip.mark(); void book.current?.flush(); });
   const desk = deskOf(play), tipped = !!save?.progress.flags.includes(TIP);
   // 有提示、帶路、對手或任務就在手邊時，路上的話都讓開
   const hush = !free || wait || guiding || toast || scene.alone || scene.early || near?.kind === 'foe' || (near && near.id === aims?.guide) || !tipped;

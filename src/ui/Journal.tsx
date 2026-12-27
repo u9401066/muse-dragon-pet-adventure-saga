@@ -26,6 +26,7 @@ import { walked } from './road/walk.ts';
 import { Page, Reading } from './StoryPanel.tsx';
 import { Jumps } from './Ribbon.tsx';
 import { type Lead, Tasks } from './Tasks.tsx';
+import { Back } from './Leave.tsx';
 import { voice } from './voice.ts';
 import { memory } from './knight.ts';
 import { SeaShelf } from './SeaCard.tsx';
@@ -46,7 +47,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
 
   if (again) return <Retelling story={scriptOf(again)} told={retell(scriptOf(again), progress.story[again])} done="闔上這一篇" onClose={() => setAgain(null)} />;
   if (think) return <PonderPage of={think} book={save.sync.book} speaks={dragonSpeaks(progress)} onClose={() => setThink(null)} />;
-  if (proof) return <Page node={proof} done="夾回去" onDone={() => setProof(null)} />;
+  if (proof) return <><Page node={proof} done="夾回去" onDone={() => setProof(null)} /><Back to={() => setProof(null)} /></>;
 
   const { fresh, read } = shelf(readings.filter((r) => !isSea(r)), save.player.grade, progress), sea = seaOpen(progress) ? shelf(readings.filter(isSea), save.player.grade, progress) : undefined;
   const done = [...read, ...(sea?.read ?? [])];

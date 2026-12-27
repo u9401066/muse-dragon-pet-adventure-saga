@@ -37,7 +37,7 @@ export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone:
       <h2 className="ask" lang="en">“{q.says}”</h2><p>{q.prompt}</p>
       <Choices choices={s.choices} answer={s.answer} picked={picked} done={picked.length > 0} once onPick={(i) => { act({ type: 'haggle', choice: q.choices.indexOf(s.choices[i]!) }); setPicked([i]); }} />
       {picked.length > 0 && <p className="why">{q.explanation}</p>}
-      {picked.length > 0 && <button type="button" className="go" onClick={() => { setSay(picked[0] === s.answer ? 'You got it! 今天全部算你九折。' : 'Not quite. 沒關係，明天再來聊。'); setDeal(false); }}>看看商品</button>}
+      {picked.length > 0 && <button type="button" data-back className="go" onClick={() => { setSay(picked[0] === s.answer ? 'You got it! 今天全部算你九折。' : 'Not quite. 沒關係，明天再來聊。'); setDeal(false); }}>看看商品</button>}
     </section></>
   );
   return (
@@ -59,7 +59,7 @@ export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone:
         }) : mine.length === 0 ? <p className="soft">沒有可以賣的東西。</p> : mine.map(({ i, count }) => (
           <ItemCard key={i.id} item={i} note={`×${count}`}><button type="button" className="quiet" aria-label={`賣掉${i.name}，${resale(i)} 金幣`} onClick={() => run({ type: 'sell', item: i.id }, `好，我收下了。這是 ${resale(i)} 枚金幣。`)}>賣 {resale(i)}</button></ItemCard>))}
       </div>
-      <button type="button" className="go" onClick={onClose}>離開</button>
+      <button type="button" data-back className="go" onClick={onClose}>離開</button>
     </section>
   );
 }

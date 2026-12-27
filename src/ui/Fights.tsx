@@ -30,7 +30,7 @@ function Ask({ play: { battle, show }, save, o }: Page<'ask'>) {
       {hard && <p className="note">這裡的題目比較深。{absent('sylvie', save.progress)
         ? '龍會迎戰，你在旁邊幫忙念字。'
         : '希爾薇和龍會迎戰，你可以在後方幫忙念字。'}</p>}
-      <div className="row"><button type="button" className="quiet" onClick={() => show(null)}>先繞開</button>
+      <div className="row"><button type="button" data-back className="quiet" onClick={() => show(null)}>先繞開</button>
         <button type="button" className="go" onClick={() => battle.fight({ foe: foe.id, object: o.o.id, next: null, script: null })}>{hard ? '還是想試試看' : '替牠喚名'}</button></div>
     </section>
   );

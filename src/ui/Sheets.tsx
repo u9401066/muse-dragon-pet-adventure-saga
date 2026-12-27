@@ -17,7 +17,7 @@ export function Survey({ play: { shelf: { act }, notice: { cheer }, show }, o }:
       <h2 className="ask">{q.prompt}</h2>
       <Choices choices={q.choices} answer={q.answer} picked={picked} done={done} onPick={(i) => show({ ...o, picked: [...picked, i] })} />
       {done && <p className="why">{q.explanation}</p>}
-      {done && <button type="button" className="go" onClick={() => { cheer(act({ type: 'survey', place }).gains); show(null); }}>記在地圖上</button>}
+      {done && <button type="button" data-back className="go" onClick={() => { cheer(act({ type: 'survey', place }).gains); show(null); }}>記在地圖上</button>}
     </section></>
   );
 }
@@ -25,16 +25,16 @@ export function Survey({ play: { shelf: { act }, notice: { cheer }, show }, o }:
 export const Closed = ({ zone, onClose }: { zone: Zone; onClose: () => void }) =>
   <section className="sheet low"><h2>{zone.name}</h2><p>路口拉著一條麻繩，繩子上掛著一塊木牌：</p>
     <blockquote>{zone.closed ?? '前面的路還沒有開。先把手邊的事做完，再回來看看。'}</blockquote>
-    <button type="button" className="go" onClick={onClose}>往回走</button></section>;
+    <button type="button" data-back className="go" onClick={onClose}>往回走</button></section>;
 
 export const Waiting = ({ wait: { retry, gone, why }, onLater }: { /** 下載失敗了才有 retry */ wait: Wait; onLater: () => void }) =>
-  <section className="sheet low top" role="status">{retry
-    ? <><h2>這一頁還沒送到</h2><p>{gone ? '不是網路的問題，是遊戲少了一份檔案。你的進度都還在。請把這一頁拍下來，拿給大人看。' : '網路好像斷了。你的進度都還在。'}</p>{why && <small className="serial">{why}</small>}<div className="row"><button type="button" className="quiet" onClick={onLater}>等一下再說</button>
+  <section className="sheet low top" role="status" data-back="hold">{retry
+    ? <><h2>這一頁還沒送到</h2><p>{gone ? '不是網路的問題，是遊戲少了一份檔案。你的進度都還在。請把這一頁拍下來，拿給大人看。' : '網路好像斷了。你的進度都還在。'}</p>{why && <small className="serial">{why}</small>}<div className="row"><button type="button" data-back className="quiet" onClick={onLater}>等一下再說</button>
         <button type="button" className="go" onClick={retry}>再試一次</button></div></>
     : <p>翻到下一頁……</p>}</section>;
 
 export const Conflict = ({ mine, other, onMine, onOther }: { mine: SaveData; other: SaveData; onMine: () => void; onOther: () => void }) =>
-  <section className="sheet low top"><h2>另一臺裝置有新的進度</h2>
+  <section className="sheet low top" data-back="hold"><h2>另一臺裝置有新的進度</h2>
     <p>這本書在另一臺裝置上又往後翻了。要從哪一份繼續？沒選的那一份會被蓋掉。</p>
     <p className="soft">這裡：{levelOf(mine.dragon.xp)} 級　另一份：{levelOf(other.dragon.xp)} 級</p>
     <div className="row"><button type="button" className="quiet" onClick={onMine}>用這裡的</button>

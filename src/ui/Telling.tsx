@@ -14,6 +14,7 @@ import { folkAt, foeById, heardIn, quests, scriptOf } from './content.ts';
 import { Sign } from './Folk.tsx';
 import { Dictation } from './Dictation.tsx';
 import { gainText, type Overlay } from './flow.ts';
+import { Back } from './Leave.tsx';
 import { stampOf, stations } from './realm.ts';
 import { Retelling } from './Retelling.tsx';
 import { Bubble, StoryPanel } from './StoryPanel.tsx';
@@ -80,14 +81,15 @@ function Talk({ play, save, o }: Page<'talk'>) {
   const echo = echoes(zone, progress).find((e) => !e.read && e.object === o.o.id);
   const lines = [...(o.hello ? [o.hello] : []), ...(o.o.tended ?? []), ...(o.o.tended && !o.o.changed ? [] : words(o.o)), ...(o.o.left ?? []).flatMap((t) => t.talk ?? []), ...(echo ? [echo.text] : [])];
   const sign = folkAt(zone.id)?.signs.find((s) => s.on === o.o.id);
-  return <Bubble key={o.line} below={sign && o.line === 0 && save.settings.sea !== 'off' ? <Sign sign={sign} /> : undefined} who={gentleText(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
+  // 說到一半離開，不算聽過；再按一次就從頭說
+  return <><Bubble key={o.line} below={sign && o.line === 0 && save.settings.sea !== 'off' ? <Sign sign={sign} /> : undefined} who={gentleText(o.o.name)} face={o.o.kind === 'npc' ? PEOPLE[o.o.name] ?? '' : undefined} text={gentleText(lines[o.line]!)}
     onNext={() => {
       if (o.line + 1 < lines.length) return show({ ...o, line: o.line + 1 });
       if (echo) act({ type: 'flag', flag: echo.flag });
       for (const flag of sawFlags(o.o, progress)) act({ type: 'flag', flag });
       world!.zoneScene.dim(o.o.id);
       show(o.o.shop ? { kind: 'shop', id: o.o.shop } : o.o.forge ? { kind: 'forge' } : null);
-    }} />;
+    }} /><Back to={() => { voice.stop(); show(null); }} /></>;
 }
 
 export function Telling({ play, save }: { play: Play; save: SaveData }) {

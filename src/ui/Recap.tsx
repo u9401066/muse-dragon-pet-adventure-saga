@@ -21,7 +21,7 @@ export function Recap({ save, place, next, onClose }: { save: SaveData; /** 你�
         {why && <p className="why">{gentleText(why)}</p>}
         <p><b>接下來：</b>{gentleText(next)}</p>
       </div>
-      <button type="button" className="go" onClick={onClose}>接著走</button>
+      <button type="button" data-back className="go" onClick={onClose}>接著走</button>
     </section>
   );
 }

@@ -70,7 +70,7 @@ export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手�
         {round && !round.length && <p role="status">這次沒有合適的題目。請換個單元再試一次。</p>}
         {below}
       </div>
-      <div className="row">{onClose && <button type="button" className="quiet" onClick={onClose}>回去</button>}<button type="button" className="go" disabled={ready !== grade || count === 0} onClick={start}>{head ? '開始練習' : '開始'}</button></div>
+      <div className="row">{onClose && <button type="button" data-back className="quiet" onClick={onClose}>回去</button>}<button type="button" className="go" disabled={ready !== grade || count === 0} onClick={start}>{head ? '開始練習' : '開始'}</button></div>
     </section>
   );
 }
@@ -85,7 +85,7 @@ function Round({ questions, voice, onAnswer, onAgain, onBack }: { questions: Any
     <section className="sheet practice">
       <h2>答對 {questions.length - missed.length} 題，共 {questions.length} 題</h2>
       <div className="scroll">{missed.length === 0 ? <p>一題都沒有錯！</p> : missed.map((m) => <article key={m.id}><p className="ask-text">{'accept' in m ? written(m) : m.prompt}</p><p><b>{'accept' in m ? m.shown : m.choices![m.answer as number]}</b></p><p className="soft">{m.explanation}</p><small className="serial">題號 {m.id}</small></article>)}</div>
-      <div className="row"><button type="button" className="quiet" onClick={onBack}>換題目</button><button type="button" className="go" onClick={onAgain}>再來十題</button></div>
+      <div className="row"><button type="button" data-back className="quiet" onClick={onBack}>換題目</button><button type="button" className="go" onClick={onAgain}>再來十題</button></div>
     </section>
   );
 }

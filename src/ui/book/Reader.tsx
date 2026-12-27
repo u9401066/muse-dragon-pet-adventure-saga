@@ -116,7 +116,7 @@ export default function Reader({ save, onClose }: { save: SaveData | null; onClo
 
   const link = (to: Spot | undefined, text: string): ReactNode => <button type="button" className="quiet" disabled={!to} onClick={() => to && turn(to.leaf.id)}>{text}</button>;
   return <section className="sheet ebook" data-text={spot.size} data-print={now && now.volume >= 5 ? '' : undefined} aria-label="電子小說">
-    <header><button type="button" className="quiet" onClick={now ? () => setOpen(false) : onClose}>{now ? '目錄' : '闔上'}</button>
+    <header><button type="button" data-back className="quiet" onClick={now ? () => setOpen(false) : onClose}>{now ? '目錄' : '闔上'}</button>
       <h2>{now ? (now.side ? `外傳　${now.section.title}` : now.section.title) : GAME.name}</h2></header>
     <div className="scroll" ref={box} tabIndex={0} onScroll={(e) => {
       const el = e.currentTarget, far = el.scrollHeight - el.clientHeight;

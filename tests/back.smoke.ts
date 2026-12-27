@@ -1,0 +1,116 @@
+/** Smoke：手機的返回與 Esc 退一層，不會一按就離開遊戲（docs/leave.md） */
+import { afterEach, describe, expect, jest, test } from 'bun:test';
+import { createElement as h, type ReactElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import '../src/ui/packs-all.ts';
+import { AGAIN, stepBack, watchBack } from '../src/ui/back.ts';
+import { zones, scriptOf } from '../src/ui/content.ts';
+import { Dictation } from '../src/ui/Dictation.tsx';
+import { Closed, Waiting } from '../src/ui/Sheets.tsx';
+import { Ribbon } from '../src/ui/Ribbon.tsx';
+import { StoryPanel } from '../src/ui/StoryPanel.tsx';
+
+type Entry = { state: unknown; skip: boolean };
+/** 一個分頁。照 Chrome 的規則：上次返回以後沒有碰過畫面就加的紀錄，下次返回會整個跳過去 */
+function tab(before = 1, kept?: Entry[]) {
+  const on: Record<string, ((e: never) => void)[]> = {}, entries = kept ?? [{ state: null, skip: false }];
+  let at = entries.length - 1, touched = false, left = false;
+  const fire = (type: string, e: object) => [...(on[type] ?? [])].forEach((f) => f(e as never));
+  const move = (to: number) => { if (to < 0) { if (before > 0) { left = true; fire('beforeunload', {}); } return; } if (to < entries.length) { at = to; fire('popstate', {}); } };
+  const win = {
+    history: { get state() { return entries[at]!.state; }, get length() { return before + entries.length; }, go: (n: number) => move(at + n),
+      pushState: (state: unknown) => { entries[at]!.skip = !touched; entries.splice(at + 1, Infinity, { state, skip: false }); at++; } },
+    addEventListener: (t: string, f: never) => { (on[t] ??= []).push(f); }, removeEventListener: (t: string, f: never) => { on[t] = (on[t] ?? []).filter((x) => x !== f); },
+  } as unknown as Window;
+  return { win, entries, get left() { return left; },
+    tap: () => { touched = true; entries.forEach((e) => { e.skip = false; }); fire('click', { isTrusted: true }); },
+    esc: () => fire('keydown', { key: 'Escape' }),
+    /** 手機的返回 */
+    back: () => { touched = false; let to = at - 1; while (entries[to]?.skip) to--; if (to < 0) { left = true; fire('beforeunload', {}); } else move(to); } };
+}
+/** layers：蓋了幾層 */
+function play(t = tab(), layers = 0) {
+  const seen = { layers, warned: 0 };
+  const stop = watchBack(t.win, { step: () => seen.layers > 0 && (seen.layers--, true), warn: () => { seen.warned++; } });
+  return { t, seen, stop };
+}
+
+describe('返回退一層', () => {
+  afterEach(() => { jest.useRealTimers(); });
+  test.each(['back', 'esc'] as const)('連按（%s）：一次關一層，到底先說一句，再按才離開', (way) => {
+    const { t, seen } = play(tab(), 2);
+    t.tap();
+    t[way](); expect(seen).toEqual({ layers: 1, warned: 0 });
+    t[way](); expect(seen).toEqual({ layers: 0, warned: 0 });
+    t[way](); expect(seen.warned).toBe(1); expect(t.left).toBe(false);
+    t[way](); expect(t.left).toBe(true); expect(seen.warned).toBe(1);
+  });
+  test('隔太久再按，重新說一句；返回和 Esc 混著按也一樣', () => {
+    jest.useFakeTimers();
+    const { t, seen } = play();
+    t.tap(); t.back(); jest.advanceTimersByTime(AGAIN + 1);
+    t.back(); expect(t.left).toBe(false); expect(seen.warned).toBe(2);
+    jest.advanceTimersByTime(AGAIN + 1);
+    t.esc(); expect(seen.warned).toBe(3); t.back(); expect(t.left).toBe(true);
+  });
+  test('按了一次又打開面板：先關面板，不會離開', () => {
+    const { t, seen } = play();
+    t.tap(); t.back(); seen.layers = 1; t.tap();
+    t.back(); expect(seen.layers).toBe(0); expect(t.left).toBe(false);
+  });
+  test('紀錄不會越堆越多；重新整理以後照樣能退', () => {
+    const { t, seen, stop } = play();
+    for (let i = 0; i < 30; i++) { seen.layers = 1; t.tap(); t.back(); }
+    expect(t.entries).toHaveLength(2);
+    stop();
+    const next = tab(1, t.entries), again = play(next, 1);
+    next.back(); expect(again.seen.layers).toBe(0); expect(next.left).toBe(false);
+    next.tap(); expect(next.entries).toHaveLength(2);
+  });
+  test('還沒碰過畫面就不動紀錄；分頁裡沒有上一頁時，Esc 不說做不到的話', () => {
+    const { t, seen } = play(tab(0));
+    expect(t.entries).toHaveLength(1);
+    t.tap(); t.esc(); t.esc(); expect(seen.warned).toBe(0); expect(t.left).toBe(false);
+  });
+  test('外層網頁不准改紀錄時，Esc 照樣關得掉面板', () => {
+    const t = tab(), { seen } = play(t, 1);
+    t.win.history.pushState = () => { throw new Error('SecurityError'); };
+    t.tap(); t.esc(); expect(seen.layers).toBe(0);
+  });
+});
+
+describe('每一層怎麼退', () => {
+  const none = () => undefined;
+  /** 畫面上最後一個登記的關閉鈕：上面的字，或 hold */
+  const top = (page: ReactElement) => { const all = [...renderToStaticMarkup(page).matchAll(/<\w+[^>]*data-back="(\w+)"[^>]*>([^<]*)/g)].at(-1); return all && (all[1] === 'hold' ? 'hold' : all[2]); };
+  const story = (type: string) => {
+    for (const z of zones) { const s = scriptOf(z.story), id = Object.keys(s.nodes).find((k) => s.nodes[k]!.type === type); if (id) return h(StoryPanel, { story: s, at: id, hear: false, finder: '', holds: () => false, told: () => [{ id: '前一頁' }] as never, onLeave: none, onAt: none, onAnswer: none, onBattle: none, onFlag: none, onGrade: none, onStop: none, onShut: none, onEnding: none }); }
+    throw new Error(type);
+  };
+  test('故事和題目按「先離開」，結局不能跳過', () => {
+    for (const type of ['narration', 'line', 'tale', 'passage', 'choice']) expect(top(story(type))).toBe('先離開');
+    expect(top(story('ending'))).toBeUndefined();
+  });
+  test('面板、紙條、聽寫按自己的關閉鈕；開場與下載中不動', () => {
+    expect(top(h(Ribbon, { name: '', tabs: [], tab: 'tasks', marks: {}, onTab: none, onClose: none }))).toBe('×');
+    expect(top(h(Closed, { zone: zones[0]!, onClose: none }))).toBe('往回走');
+    expect(top(h(Dictation, { script: scriptOf(zones[0]!.story), grade: 3, seen: {}, onAnswer: none, onDone: none }))).toBe('下次再說');
+    expect(top(h(Waiting, { wait: { retry: null }, onLater: none }))).toBe('hold');
+    expect(top(h(Waiting, { wait: { retry: none }, onLater: none }))).toBe('等一下再說');
+  });
+  test('只按最上面、沒有被蓋住的那一顆；沒登記的畫面不動，也不離開', () => {
+    const pressed: string[] = [], layer = (name: string, back = 'true', inert = false) => ({ dataset: { back }, closest: () => (inert ? {} : null), click: () => pressed.push(name) });
+    const page = (...all: object[]) => ({ querySelectorAll: () => all }) as unknown as ParentNode;
+    expect(stepBack(page(layer('底'), layer('上'), layer('蓋住的', 'true', true)), true)).toBe(true);
+    expect(stepBack(page(layer('底'), layer('過場', 'hold')), true)).toBe(true);
+    expect(pressed).toEqual(['上']);
+    expect(stepBack(page(), true)).toBe(true); expect(stepBack(page(), false)).toBe(false);
+  });
+  test('戰鬥照原本的按鈕退', async () => {
+    const read = (f: string) => Bun.file(`${import.meta.dir}/../src/ui/battle/${f}.tsx`).text();
+    expect(await read('Bars')).toMatch(/className="quit"[^\n]*>離開・重來</);
+    expect(await read('Leave')).toMatch(/ask-quit[^]*className="go"[^\n]*>繼續打</);
+    expect(await read('Moves')).toMatch(/spell-head[^\n]*<button[^\n]*>收起</);
+    expect(await read('Intro')).toMatch(/outfit-row">\s*<button type="button" className="quiet"[^\n]*>先不打</);
+  });
+});

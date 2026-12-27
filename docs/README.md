@@ -153,7 +153,7 @@
 | [scene-objects.md](scene-objects.md) | 每個場景的人物、物件與觸發（自動產生） |
 | [quest-board.md](quest-board.md) | 任務頁與支線管理 |
 | [sky.md](sky.md) | 日夜、月相與真正的時間 |
-| [leave.md](leave.md) | 每個出題畫面怎麼先離開 |
+| [leave.md](leave.md) | 每個出題畫面怎麼先離開；手機返回與 Esc 怎麼退一層 |
 | [trigger.md](trigger.md) | 同一件事只演一次 |
 | [ui-kit.md](ui-kit.md) | 介面元件清單 |
 | [audio.md](audio.md) | 音效與音樂 |

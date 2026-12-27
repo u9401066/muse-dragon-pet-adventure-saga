@@ -21,7 +21,7 @@ import { DeskContext, SIZES } from './desk.ts';
 import { Recall, Write } from './Coda.tsx';
 import { Face } from './Face.tsx';
 import { flourish, handOf, printed, type Hand, type Ink } from './hand.ts';
-import { Leave } from './Leave.tsx';
+import { Back, Leave } from './Leave.tsx';
 import { Veil } from './Veil.tsx';
 import { Remark } from './Notes.tsx';
 import { TowerReply } from '../../assets/battle/masters/TowerReply.tsx';
@@ -126,7 +126,7 @@ export function Reading({ node, grade, ink, art, found, keep, translation, known
   const q = node.questions[Math.max(0, index)]!;
   const s = useShuffled(q.id, q.choices, q.answer);
   const sea = translation === undefined ? undefined : { key: `readings/${keep}`, zh: before || over ? translation : undefined };
-  if (over) return <Page key="over" node={node} grade={grade} sea={{ ...sea!, open: true }} done="夾回手札" onDone={onDone} />;
+  if (over) return <><Page key="over" node={node} grade={grade} sea={{ ...sea!, open: true }} done="夾回手札" onDone={onDone} /><Back to={onDone} /></>;
   const leave = onLeave && <Leave onLeave={onLeave} />;
   if (letter) return <>{leave}<Page node={node} grade={grade} ink={before ? undefined : ink ?? node.ink} art={art} found={found} sea={sea} keep={keep} q={index + 1} done={index < 0 ? '我讀完了' : '回到題目'} onDone={() => { setLetter(false); if (index < 0) { setIndex(0); mark(1); } }} /></>;
   const done = picked.includes(s.answer);
