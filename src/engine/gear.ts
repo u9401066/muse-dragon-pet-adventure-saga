@@ -49,6 +49,12 @@ export function forged<T extends Item | undefined>(i: T, tempered: Readonly<Reco
   return times && forgeable(i) ? { ...i, perk: { ...i.perk, amount: Math.round((i.perk.amount + step(i.perk.amount) * times) * 100) / 100 } } as T : i;
 }
 
+/** 這一次打下去，全身真的多得到多少：none 已經到上限；little 加得不到這件本身多出來的一半；其他照算。before、after 是穿上它以後全身的加總 */
+export function forgeWorth(i: Gear, times: number, before: number, after: number): 'none' | 'little' | 'full' {
+  const gain = forged(i, { [i.id]: times + 1 }).perk.amount - forged(i, { [i.id]: times }).perk.amount;
+  return before >= CAP[i.perk.kind] ? 'none' : (after - before) * 2 < gain - 1e-9 ? 'little' : 'full';
+}
+
 /** 還沒解開的詛咒 */
 export const cursed = (i: Item | undefined, lifted: readonly string[]): boolean => i?.kind === 'gear' && !!i.curse && !lifted.includes(i.id);
 export function sideText({ kind, amount }: Curse['side']): string {

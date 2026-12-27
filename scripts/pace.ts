@@ -37,7 +37,7 @@ import { marksIn, realm, stations, waysides } from '../src/ui/realm.ts';
 import { perksIn, teamFor } from '../src/ui/useBattle.ts';
 import { fight, KIDS, measure, seeded } from './balance.ts';
 import { novel, type Stop } from './novel.ts';
-import { report } from './pace-report.ts';
+import { lucky, report } from './pace-report.ts';
 import { zh } from './volume.ts';
 import { settledIn } from '../src/ui/aims.ts';
 
@@ -69,6 +69,8 @@ export const ASSUME = {
   taste: 300,
   /** 主線算勝率用幾場、支線與其他用幾場 */
   rounds: [400, 160],
+  /** 輸贏、銅幣這些有運氣成分的數字，換幾個亂數種子各走一趟再平均 */
+  seeds: 5,
   /** 輸的那一次念回幾成的真名；第一次勝率到多少就不必再算「輸了再打」 */
   back: 0.5,
   sure: 0.8,
@@ -230,7 +232,7 @@ export interface Chapter {
   legs: Leg[]; notices: number; loss: number; townWalk: number;
 }
 export interface Run { play: Play; kid: Kid; chapters: Chapter[]; save: SaveData; wore: Map<string, [number, number]> }
-export interface Tweak { /** 試算用：上場前改一改對手 */ foe?: (f: Foe, at: { where: Where; grade: number; save: SaveData }) => Foe; /** 試算用：多賣這些東西 */ goods?: readonly Item[]; /** 試算用：換掉貨架 */ shop?: (s: Shop) => Shop }
+export interface Tweak { /** 換一個亂數種子，看哪些數字只是運氣 */ luck?: number; /** 試算用：上場前改一改對手 */ foe?: (f: Foe, at: { where: Where; grade: number; save: SaveData }) => Foe; /** 試算用：多賣這些東西 */ goods?: readonly Item[]; /** 試算用：換掉貨架 */ shop?: (s: Shop) => Shop }
 
 /** 換裝時怎麼比：戰鬥有用的先，趣味的後。比的是換上去以後全身加總差多少，到頂的能力再加也不算 */
 const WORTH: Record<Gear['perk']['kind'], number> = { slash: 1, breath: 0.9, guard: 0.9, stars: 0.12, hint: 0.06, time: 0.35, pace: 0.4, berry: 0.03, sight: 0.1 };
@@ -239,7 +241,7 @@ const FAKE = /^sim-gen-(\w+)-g([3-7])-([123])$/;
 const START = Date.parse('2027-01-01T08:00:00Z');
 
 export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tweak = {}): Run {
-  const which = KIDS.indexOf(kid), rnd = seeded(31 * PLAYS.indexOf(play) + 7 * which + 11), real = kid.name === '普通', watch = new RoadWatch();
+  const which = KIDS.indexOf(kid), rnd = seeded(31 * PLAYS.indexOf(play) + 7 * which + 11 + 1000 * (tweak.luck ?? 0)), real = kid.name === '普通', watch = new RoadWatch();
   const extra = new Map((tweak.goods ?? []).map((i) => [i.id, i])), item = (id: string) => extra.get(id) ?? itemById(id);
   const lib: Content = {
     ...content, item,
@@ -555,7 +557,7 @@ export function runAll(plays: readonly Play[] = PLAYS, kids: readonly Kid[] = KI
   // 抽題用的是 Math.random；換成固定種子，報告每次都一樣。結算每次都整份複製存檔，換成只抄純資料的寫法，結果相同，快四倍
   const was = { random: Math.random, clone: globalThis.structuredClone };
   globalThis.structuredClone = copy as typeof structuredClone;
-  try { return plays.flatMap((p) => kids.map((k) => { Math.random = seeded(20261227); return walkBook(p, k, stops, tweak); })); } finally { Math.random = was.random; globalThis.structuredClone = was.clone; }
+  try { return plays.flatMap((p) => kids.map((k) => { Math.random = seeded(20261227 + (tweak.luck ?? 0)); return walkBook(p, k, stops, tweak); })); } finally { Math.random = was.random; globalThis.structuredClone = was.clone; }
 }
 
 // ── 報告 ─────────────────────────────────────────────
@@ -579,7 +581,14 @@ const sealed = (text: string, stops: readonly Stop[]) => `${text}\n<!-- 量測�
 export const fresh = (stops: readonly Stop[] = stopsOf()): boolean => readFileSync(FILE, 'utf8').includes(`量測依據 ${stamp(stops)} `);
 
 if (import.meta.main) {
-  const stops = stopsOf();
+  const stops = stopsOf(), at = process.argv.indexOf('--luck');
   if (process.argv.includes('--check')) { if (!fresh(stops)) { console.error('docs/pace.md 不是最新的，請執行 bun run pace'); process.exit(1); } }
-  else { writeFileSync(FILE, sealed(report(runAll(PLAYS, KIDS, {}, stops), stops), stops)); console.log('docs/pace.md 已更新'); }
+  // 只走這一個種子，印出有運氣成分的那幾個數字，給下面收
+  else if (at > 0) console.log(JSON.stringify(runAll(PLAYS, KIDS, { luck: Number(process.argv[at + 1]) }, stops).map(lucky)));
+  else {
+    // 一個種子一個行程，同時走
+    const others = Array.from({ length: ASSUME.seeds - 1 }, (_, i) => Bun.spawn([process.execPath, import.meta.path, '--luck', `${i + 1}`], { stdout: 'pipe', stderr: 'inherit' }));
+    const runs = runAll(PLAYS, KIDS, {}, stops), more = await Promise.all(others.map(async (o) => JSON.parse(await new Response(o.stdout).text()) as ReturnType<typeof lucky>[]));
+    writeFileSync(FILE, sealed(report(runs, stops, [runs.map(lucky), ...more]), stops)); console.log('docs/pace.md 已更新');
+  }
 }

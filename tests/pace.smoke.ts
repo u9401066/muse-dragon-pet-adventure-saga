@@ -2,7 +2,8 @@
 import { describe, expect, test } from 'bun:test';
 import { KIDS, measure, TEAMS } from '../scripts/balance.ts';
 import { blankOf, fresh, PLAYS, runAll, scenesOf, stopsOf, within3 } from '../scripts/pace.ts';
-import { gapOf, mid, outdone, outline, runsOf } from '../scripts/pace-report.ts';
+import { gapOf, lucky, mid, outdone, outline, runsOf } from '../scripts/pace-report.ts';
+import { RIVAL } from '../src/engine/growth.ts';
 import { told } from '../scripts/volume.ts';
 import { foes, quests, scriptOf, towns } from '../src/ui/content.ts';
 
@@ -38,6 +39,10 @@ describe('smoke：全書步調', () => {
       expect([c.n, c.hungry]).toEqual([c.n, 0]);
       expect([c.n, (c.plain * 320) / 250 / 60 < 20]).toEqual([c.n, true]);
     }
+    // 對手少長一半，從「只走主線的孩子讀完那一年級」的等級算起。升級變快變慢時，那張表要跟著改
+    for (const [grade, par] of Object.entries(RIVAL.par)) { const end = chapters.filter((c) => c.grade === Number(grade)).at(-1)!.dragon; expect([grade, end, Math.abs(end - par!) <= 2]).toEqual([grade, end, true]); }
+    // 換種子平均用的那幾個數字，和一章一章加起來的一樣
+    expect(lucky(run!)).toMatchObject({ loss: chapters.reduce((n, c) => n + c.loss, 0), coins, same: 0 });
   }, 60_000);
 
   // ── docs/release-0.7.md 的門檻。改劇本、支線的前置、商品或對手時，改壞了會在這裡擋下 ──
@@ -47,12 +52,15 @@ describe('smoke：全書步調', () => {
     expect(all.find((r) => r.grade === 4)!.all).toBeGreaterThanOrEqual(206_000);
   });
 
-  test('國一主線最長沒有戰鬥的那一段，中間接得到四場以上支線戰鬥；灰渡不打', () => {
-    const g7 = stops.filter((s) => s.volume === 7), foe = (s: (typeof stops)[number]) => scenesOf(s).some((e) => e.t === 'fight');
-    let now: typeof stops = [], best: typeof stops = [];
-    const acts = (l: typeof stops) => l.filter((s) => s.kind === 'main').length;
-    for (const s of g7) { now = s.kind === 'main' && foe(s) ? [] : [...now, s]; if (acts(now) > acts(best)) best = now; }
-    expect(best.filter(foe).length).toBeGreaterThanOrEqual(4);
+  test('國一主線最長沒有戰鬥的那一段，前後兩場主線戰鬥中間接得到的支線戰鬥不會變少；灰渡不打', () => {
+    const g7 = stops.filter((s) => s.volume === 7), foe = (s: (typeof stops)[number]) => scenesOf(s).some((e) => e.t === 'fight'), acts = (l: typeof stops) => l.filter((s) => s.kind === 'main').length;
+    // 照走的順序，用主線戰鬥切成一段一段
+    const parts = g7.reduce<(typeof stops)[]>((all, s) => { if (s.kind === 'main' && foe(s)) all.push([]); else all.at(-1)!.push(s); return all; }, [[]]), long = parts.reduce((a, b) => (acts(b) > acts(a) ? b : a));
+    // 目標是四場，現在有七場
+    expect([acts(long), long.filter(foe).length >= 7]).toEqual([17, true]);
+    // 連支線都沒有戰鬥的，最長是第十八章整章加第十九章第一幕，一共十幕；不能再變長。每一幕連同接在它後面的支線一起看，數法和 docs/pace.md 一樣
+    const quiet = g7.reduce<boolean[]>((all, s) => { if (s.kind === 'main') all.push(foe(s)); else all[all.length - 1] ||= foe(s); return all; }, []);
+    expect(gapOf(0, quiet.length, new Set(quiet.flatMap((f, i) => (f ? [i] : []))))).toBeLessThanOrEqual(10);
     const grey = g7.filter((s) => (quests.find((q) => q.questId === s.leaf.id)?.zone ?? towns.find((z) => z.story === s.leaf.id)?.id) === 'greyford');
     expect(grey.length).toBeGreaterThan(9);
     expect(grey.filter(foe).map((s) => s.leaf.id)).toEqual([]);

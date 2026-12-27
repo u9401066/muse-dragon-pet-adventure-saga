@@ -1,7 +1,7 @@
 /** 路砧：用材料加強裝備（docs/forge.md）。規則在 engine/gear.ts 與 save/actions.ts，這裡只負責選東西 */
 import { useState } from 'react';
 import type { Gear } from '../content/schema.ts';
-import { CAP, perksOf, cursed, FORGE, forgeable, forgeMax, forgeNext, forged, perkText } from '../engine/gear.ts';
+import { perksOf, cursed, FORGE, forgeable, forgeMax, forgeNext, forgeWorth, forged, perkText } from '../engine/gear.ts';
 import type { GameAction, Result } from '../save/actions.ts';
 import type { SaveData } from '../save/types.ts';
 import { itemById, sets } from './content.ts';
@@ -25,7 +25,7 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
   const one = gear.find((g) => g.id === id), times = one ? tempered[one.id] ?? 0 : 0, need = one && forgeNext(one, times);
   // 穿上這件以後，全身加起來是多少；n 是這件打過幾次
   const whole = (n: number) => one ? perksOf({ ...save.equipment, [one.slot]: one.id }, (key) => forged(itemById(key), key === one.id ? { [key]: n } : tempered), lifted, sets, save.sylvie)[one.perk.kind] : 0;
-  const before = whole(times), after = need ? whole(times + 1) : before, cap = one && before >= CAP[one.perk.kind], share = (n: number) => `${Math.round(n * 100)}%`;
+  const before = whole(times), after = need ? whole(times + 1) : before, worth = one && need ? forgeWorth(one, times, before, after) : 'full', cap = worth === 'none', share = (n: number) => `${Math.round(n * 100)}%`;
   // 圖還沒下載好就不演，文字和叮叮聲照樣有
   const anvil = done ? urlNow(SHEETS['detail-road-anvil']!.url) : undefined;
   const back = () => { setId(null); setTray([]); setDone(null); };
@@ -41,7 +41,7 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
           {cap && <p className="warn">搭配現在這身裝備，這項能力已達上限。換掉其他裝備後，強化才會有差別，可以先把材料留著。</p>}
           {one.perk.kind === 'time' && save.settings.time === 'off' && <p>開啟計時後才會多出作答時間。</p>}
           <p>{need.name}之後：<b>{perkText(forged(one, { [one.id]: times + 1 }))}</b></p>
-          {!cap && <p className="soft">穿上這件，全身加起來會從 {share(before)} 變成 {share(after)}。</p>}
+          {!cap && <p className="soft">穿上這件，全身加起來會從 {share(before)} 變成 {share(after)}。{worth === 'little' && '快到上限了，這次只會多一點點。可以先打別件，或把材料留著。'}</p>}
           <p className="soft">挑 {need.materials} 份材料放上鐵砧（{tray.length}／{need.materials}），另外要 {need.coins} 銅幣。用掉的材料拿不回來。</p>
           {stuff.map(({ i, count }) => { const used = tray.filter((x) => x === i.id).length; return (
             <article className="item" key={i.id}><ItemIcon item={i} alt="" /><div><b>{i.name}<small>還有 {count - used} 份</small></b><p className="soft">{i.text}</p></div>

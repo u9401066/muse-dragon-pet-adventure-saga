@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { FINALE, GATE, GUARD, REGALIA } from '../assets/battle/worn/regalia.ts';
 import type { Gear, Item } from '../src/content/schema.ts';
 import { storyChapterSchema } from '../src/content/schema.ts';
-import { NO_PERKS, forged, forgeMax, perksOf } from '../src/engine/gear.ts';
+import { CAP, NO_PERKS, forged, forgeMax, forgeWorth, perksOf } from '../src/engine/gear.ts';
 import { levelOf, nextStage, xpAt } from '../src/engine/growth.ts';
 import { apply, berries, countOf, taipeiDate, type Content, type GameAction } from '../src/save/actions.ts';
 import { Book, type Backend } from '../src/save/book.ts';
@@ -235,6 +235,11 @@ describe('edge：物品、裝備、商店', () => {
     expect([edge(old, 4).refused, done.refused, done.save.player.coins, done.save.progress.tempered.plate]).toEqual(['unknown', null, 0, 3]);
     expect(edge({ ...done.save, player: old.player }, 6).refused).toBe('unknown');
     expect(parseSave(JSON.parse(JSON.stringify(done.save))).progress.tempered).toEqual({ plate: 3 });
+  });
+  test('路砧：快到上限時先說只會多一點點；到了上限說沒有差別', () => {
+    // 刻過銘的盾本來要多 6%。全身已經 34% 時只剩 1% 的空間
+    const shield = { ...content.item('blade') as Gear, slot: 'shield', perk: { kind: 'guard', amount: 0.22 } } as Gear, say = (before: number, after: number) => forgeWorth(shield, 2, before, after);
+    expect([say(0.2, 0.26), say(0.32, CAP.guard), say(0.34, CAP.guard), say(CAP.guard, CAP.guard)]).toEqual(['full', 'full', 'little', 'none']);
   });
   test('議價一天一次，答對當天九折，隔天恢復原價', () => {
     const won = run(s, T0, { type: 'haggle', choice: 2 });

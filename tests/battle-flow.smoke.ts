@@ -4,7 +4,7 @@ import { LAYERS } from '../src/engine/hearts.ts';
 import { apply, type GameAction } from '../src/save/actions.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { content, foes, heartOf } from '../src/ui/content.ts';
-import { xpAt } from '../src/engine/growth.ts';
+import { rivalAt, xpAt } from '../src/engine/growth.ts';
 import { against, billOf, gradesFor, nextOf, prizeOf, rival, startOf, type Close, type Fight } from '../src/ui/flow.ts';
 
 const foe = foes[0]!.id, RING = 'clinging-ring';
@@ -56,6 +56,14 @@ test('輸過的對手下一次好打一點，贏了照舊；故事裡再遇到�
   // 找他練習，和故事裡遇到的一樣
   expect(rival(plain, save)).toEqual(first); expect(lose(save, plain)).toEqual(save);
   for (const f of [curse, heart(0)]) expect(rival(f, lose(save, f))).toEqual(rival(f, defaultSave()));
+});
+test('小龍練得比那一年級該有的還高，對手只跟著長一半：真的開打時也照年級算', () => {
+  // 三年級讀完大約 24 級。練到 34 級，對手只長到 29 級的樣子；國一的 34 級還沒超過，照長
+  const at = (level: number, grade: 3 | 7) => { const s = defaultSave('測試', grade); s.player.grade = grade; s.dragon.stage = 'young'; s.dragon.xp = xpAt(level); return rival(story, s); }, base = foes[0]!;
+  const grown = (level: number) => { const g = rivalAt(level, 'young'); return [Math.round(base.hp + g.hp), Math.round(base.power * g.power)]; };
+  const three = at(34, 3), seven = at(34, 7);
+  expect([[three.hp, three.power], [seven.hp, seven.power]]).toEqual([grown(29), grown(34)]);
+  expect(three.hp).toBeLessThan(seven.hp);
 });
 test('贏了只用掉餘燼，戰果各自記到該記的地方', () => {
   for (const f of [plain, story, curse, heart(0)]) expect(billOf(f, true, { ember: true, restored: [], back: 1 })).toEqual([{ type: 'kindle' }]);

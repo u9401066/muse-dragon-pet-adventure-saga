@@ -1,12 +1,17 @@
 /** Smoke／edge：五種氣息、外觀解鎖與久別獎勵（docs/elements.md） */
-import { describe, expect, test } from 'bun:test';
+import { describe, expect, setSystemTime, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
+import { createElement as h } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+import { gentleName } from '../assets/gentle/display.ts';
 import { awakened, BREATH, breathOf, BREATHS, attuned, forceOf, idlest, LOOKS, mateOf } from '../src/engine/breath.ts';
 import type { Foe } from '../src/content/schema.ts';
 import { AIR_XP, airLevel } from '../src/engine/growth.ts';
 import { apply, type Content } from '../src/save/actions.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
+import { foes } from '../src/ui/content.ts';
+import { Nest } from '../src/ui/Nest.tsx';
 
 const T0 = new Date('2026-12-24T04:00:00Z'), day = (n: number) => new Date(T0.getTime() + n * 86400_000);
 const kinds = { ox: 'stone', crab: 'sea', kite: 'paper' } as const;
@@ -56,6 +61,19 @@ describe('edge：五種氣息', () => {
     expect(mateOf({ ...s, daily: { ...daily, rested: true } }, mates, at(1))).toBeUndefined();
     // 昨天領過的，今天重新算
     expect(mateOf({ ...s, daily: { ...daily, rested: true } }, mates, at(2))).toBeDefined();
+  });
+  test('龍巢畫面：說的是推薦的那一位，練習的按鈕也把他排第一個；沒有推薦就照原來的順序', () => {
+    // 最久沒用的是火息。名單第一位不是火息的，火息的也不只一位，所以排錯了看得出來
+    const s = defaultSave('測試', 3, T0), fire = foes.filter((f) => breathOf(f.kind) === 'fire').slice(0, 3), friends = [foes.find((f) => breathOf(f.kind) === 'ice')!, ...fire], none = () => undefined;
+    s.progress.breathed = { wood: '2026-12-24', ice: '2026-12-24', wind: '2026-12-24', earth: '2026-12-24' };
+    const page = (save: SaveData) => renderToStaticMarkup(h(Nest, { head: null, save, friends, act: (() => ({ refused: null })) as never, onPractice: none, onEvolve: none, onDoors: none }));
+    const listed = (html: string) => [...html.split('找夥伴練習')[1]!.matchAll(/<button[^>]*>([^<]*)/g)].map((m) => m[1]!), name = (f: Foe) => gentleName(f.id, f.friend);
+    try {
+      const said = [1, 2, 3].map((n) => { setSystemTime(day(n)); const html = page(s), mate = mateOf(s, friends, day(n).toISOString().slice(0, 10))!; expect(listed(html)).toEqual([mate, ...friends.filter((f) => f !== mate)].map(name)); expect(html).toContain(`找${name(mate)}練一場`); return mate.id; });
+      expect(new Set(said).size).toBe(3);
+      s.progress.breathed.fire = '2026-12-24';
+      expect(listed(page(s))).toEqual(friends.map(name)); expect(page(s)).not.toContain('練一場');
+    } finally { setSystemTime(); }
   });
   test('光是答題不長氣息，但會讓龍息更有力；升級時會說一聲', () => {
     const s = defaultSave('測試', 3, T0), after = apply(s, { type: 'answer', id: 'q', choice: 0 }, T0, content).save;
