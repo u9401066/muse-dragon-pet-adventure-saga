@@ -10,7 +10,10 @@
 Muse space server host，主人與訪客的存檔都存 server 端
 SQLite（Drizzle ORM），同步 API 以 DB 為唯一真相。
 瀏覽器 localStorage 只作離線快取與訪客識別 token 存放，
-不是存檔本體；清掉 localStorage 不遺失進度（訪客憑存檔碼找回）。
+不是存檔本體。
+**目前還不是這樣**（2026-12-27 查證）：主要版本是 GitHub Pages 的網站版，
+沒有伺服器，進度只存在玩家瀏覽器的 localStorage；清掉網站資料，進度
+會一起不見。補救是自己存成檔案，見 `docs/save-vault.md`。訪客存檔碼還沒做。
 前後端共用 Zod schema 與型別，DB schema 見「遊戲架構 DB」。
 
 ## 目錄結構與模組（2026-12-25 依現況更新）

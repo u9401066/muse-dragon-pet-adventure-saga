@@ -27,5 +27,5 @@ Claude、Codex、Muse 是 AI 協作者。名字與致敬的話由作者在 2026-
 | 字型：隸書（名字石） | 中華民國教育部「教育部隸書」3.0 版 | 創用 CC 姓名標示－禁止改作 3.0 臺灣版。遊戲使用教育部提供的完整原檔，沒有縮小或改作；[下載處](https://language.moe.gov.tw/material/info?m=9fe3fb11-c3d5-41f2-b029-6d18a2c2fd0d)，授權說明在 [`src/ui/fonts/licenses/moe-li.txt`](src/ui/fonts/licenses/moe-li.txt) |
 | 美術 | Codex 與 Muse 以 AI 繪圖工具製作 | 逐檔來源見 [`assets/MANIFEST.md`](assets/MANIFEST.md) |
 | 劇本與閱讀題 | 本專案原創 | 引用的古典詩文為公版，出處寫在各檔的 `source` |
-| 題庫 | 自編與授權允許的題庫 | 逐份來源見 [`data/SOURCES.md`](data/SOURCES.md)，授權全文見 [`data/licenses`](data/licenses) |
+| 題庫 | 大部分自編；少數取自 MIT 授權的 congcong-school；約 1,400 題取自 classroom-hub 與 taiwan-exam-bank | **後面這兩份的原作者沒有標示授權**，原作者若有意見會撤下。逐份來源見 [`data/SOURCES.md`](data/SOURCES.md)，授權全文見 [`data/licenses`](data/licenses) |
 | 手札小篆與歸名印 | 維基共享資源[古漢字計畫](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters)《說文解字》字形 | 六字皆屬公有領域。感謝 Richard Sears、中央研究院與數位圖檔作者，詳見[逐字來源與署名](assets/ui/legacy/README.md) |
