@@ -87,7 +87,7 @@
     "a11": {"type": "narration", "text": "鹽是海邊來的。松脂是拿來塗船縫的，水才不會滲進去。你去年冬天在三燈港看過船匠用，手上黏黏的，洗三天都洗不掉。", "en": "Salt comes from the sea. Ship makers use tree gum. You saw that last winter in the harbor. It stays on your hands for three days.", "next": "a11b"},
     "a11b": {"type": "narration", "text": "你想起一個人。冬天的時候，潮塔的採買到三燈港買長木頭，也很有禮貌，也多付了錢。他說塔上的船長交代，木頭越快越好。", "en": "You think of a man. He came to the harbor last winter. He bought long wood for the Tide Tower. He was very polite, too.", "next": "a11c"},
     "a11c": {"type": "line", "speaker": "sylvie", "text": "我也想到他。可是他的收據上畫了一座小塔，這一張是一盞燈，不一樣。還沒有問清楚，不能先說是他。", "en": "I think of him, too. But his paper had a little tower on it. This one has a lamp. We must ask first.", "next": "a12"},
-    "a12": {"type": "line", "speaker": "sylvie", "text": "這個印，我好像在哪裡看過。衡塔的印是一把秤，這個是一盞燈……想不起來。", "en": "I know this mark from somewhere. The Grain Tower has a scale. This one is a lamp. I cannot think of it.", "next": "a13"},
+    "a12": {"type": "line", "speaker": "sylvie", "text": "這個印，我好像在哪裡看過。衡塔的印是一把秤，這個是一盞燈……想不起來。", "en": "I know this mark from somewhere. The Scale Tower has a scale. This one is a lamp. I cannot think of it.", "next": "a13"},
     "a13": {"type": "line", "speaker": "dragon", "text": "他們要蓋多大的船？要坐很多人嗎？", "en": "How big is their ship? Is it for a lot of people?", "next": "a14"},
     "a14": {"type": "line", "speaker": "cook", "text": "船船船！船可以吃嗎？我只剩十二袋麵粉了！", "en": "A ship, a ship! Can we eat a ship? I have only twelve sacks of flour now!", "next": "a15"},
     "a15": {"type": "line", "speaker": "dragon", "text": "有錢就可以再買呀。", "en": "You have money. You can buy more.", "next": "a16"},

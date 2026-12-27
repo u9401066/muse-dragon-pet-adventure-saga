@@ -128,8 +128,8 @@
   "nodes": {
     "a00": {
       "type": "narration",
-      "text": "四月二十八日，諾拉還在趕月底的字帖，手指都黑了。那張只印了半塊的紙收在你的背包裡，等她有空再說。中午的鐘一敲，她把筆插回頭髮上，跟你一起到外面去。",
-      "en": "It was April 28. Nora had so much to write before May. You kept the half picture in your bag. Then the bell rang for lunch, and you went out together.",
+      "text": "四月二十八日，諾拉還在趕月底的字帖，手指都黑了。那張拓了半句話的紙收在你的背包裡，要等她抄完第二遍，才可以拿出來。中午的鐘一敲，她把筆插回頭髮上，跟你一起到外面去。",
+      "en": "It was April 28. Nora had so much to write before May. You kept the paper with the half sentence in your bag. She had to write everything twice first. Then the bell rang for lunch, and you went out together.",
       "next": "a01"
     },
     "a01": {
@@ -825,7 +825,7 @@
     },
     "e12": {
       "type": "narration",
-      "text": "小裙子一件。大家你看我，我看你。大學徒沒有裙子，凱雅也沒有，在紙坊做事，大家都穿褲子。籃子裡還有一個夾子，繩子上還有一個空位，小小的，在兩條大褲子的旁邊。",
+      "text": "小裙子一件。大家你看我，我看你。大學徒沒有裙子，剪紙的學徒凱雅也沒有，在紙坊做事，大家都穿褲子。籃子裡還有一個夾子，繩子上還有一個空位，小小的，在兩條大褲子的旁邊。",
       "en": "But nobody had a small skirt.",
       "listen": "skirt",
       "next": "e13"

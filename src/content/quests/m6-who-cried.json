@@ -634,8 +634,8 @@
     "d13": {
       "type": "line",
       "speaker": "elaine",
-      "text": "那一夜是賽勒斯寫的，他寫，我也簽了名。後面的事，我一個人說不完。你們要是想知道怎麼擋，也得問他。他寫的那一夜，我也簽了名。",
-      "en": "Cyrus wrote it that night, and I signed my name. I can't tell you the rest alone. If you want to know how to stop the white page, you must ask him.",
+      "text": "那一頁是賽勒斯寫回去的，他寫，我也簽了名。後面的事，我一個人說不完。你們要是想知道怎麼擋，也得問他。他寫的那一天，我也簽了名。",
+      "en": "Cyrus wrote that page back, and I signed my name. I can't tell you the rest alone. If you want to know how to stop the white page, you must ask him.",
       "listen": "signed",
       "next": "d14"
     },

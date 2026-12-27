@@ -172,8 +172,8 @@
     },
     "b01": {
       "type": "narration",
-      "text": "有人等不及。第二天下午，煮湯的棚子裡擠滿了人，羅倫坐在他的草床上，背靠著柱子，腿上的樹枝還綁著。巴力蹲在他面前，兩隻手搓來搓去，看起來比羅倫還難過。",
-      "en": "Some people cannot wait. The next afternoon, many of them stand around Lorren's bed. His old neighbor looks even more unhappy than he does.",
+      "text": "有人等不及。那天下午，煮湯的棚子裡擠滿了人，羅倫坐在他的草床上，背靠著柱子，腿上的樹枝還綁著。巴力蹲在他面前，兩隻手搓來搓去，看起來比羅倫還難過。",
+      "en": "Some people cannot wait. That afternoon, many of them stand around Lorren's bed. His old neighbor looks even more unhappy than he does.",
       "next": "b02"
     },
     "b02": {
@@ -310,8 +310,8 @@
     },
     "b17": {
       "type": "narration",
-      "text": "她打開手，手心裡是一片鱗，擦得亮亮的。小龍低下頭聞了聞，聞到石頭的味道，霜的味道，還有兩袋麥子守了十二個晚上的味道。牠把鱗片含在嘴裡，含了一下午，捨不得放下來。",
-      "en": "In her hand is one shining scale. It watched the two sacks for twelve nights. The dragon holds it in its mouth all afternoon.",
+      "text": "她打開手，手心裡是一片鱗，擦得亮亮的。小龍低下頭聞了聞，聞到石頭的味道，霜的味道，還有兩袋麥子守了十三個晚上的味道。牠把鱗片含在嘴裡，含了一下午，捨不得放下來。",
+      "en": "In her hand is one shining scale. It watched the two sacks for thirteen nights. The dragon holds it in its mouth all afternoon.",
       "next": "b18"
     },
     "b18": {

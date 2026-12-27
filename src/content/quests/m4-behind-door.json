@@ -18,7 +18,7 @@
     {"object": "lamp-door", "at": "d01", "objective": "帶一碗熱湯去燈室門口，問她要不要出來看燈"}
   ],
   "changes": [
-    {"object": "lamp-door", "talk": ["你敲兩下，裡面也敲兩下。門縫底下的光，剛好照到你的鞋尖。", "門口的石頭被你坐得好亮。上面放著貓的舊墊子，貓來看過一次，決定算了。"]},
+    {"object": "lamp-door", "talk": ["你敲兩下，裡面也敲兩下。門縫底下的光，剛好照到你的鞋尖。", "門口的石頭被你坐得好亮。上面放著小水手的舊墊子，貓來看過一次，決定算了。"]},
     {"object": "nico", "talk": ["你的 O 三下都一樣長，很好看。我也要改過來。", "今天也打了十五次。南邊那座塔黑黑的，沒有回答。"]},
     {"object": "las", "talk": ["她有把湯喝完嗎？……我沒有問什麼。我是問，杯子有沒有拿回來！", "吃完記得把碗掛起來。船會晃，碗放在桌上，會自己走掉。"]}
   ],
@@ -525,8 +525,8 @@
     },
     "d01a": {
       "type": "narration",
-      "text": "老水手聽見了，從口袋掏出一條乾淨的手帕，叫你墊在杯子底下。小水手把貓最喜歡的那塊舊墊子也交給你，說門口的石頭太冰，坐久了肚子會痛。",
-      "en": "The old sailor gave you a clean cloth for the cup. The cabin boy gave you the cat's old cushion. \"The stone is cold,\" he said.",
+      "text": "老水手聽見了，從口袋掏出一條乾淨的手帕，叫你墊在杯子底下。小水手也把自己坐的那塊舊墊子交給你，說門口的石頭太冰，坐久了肚子會痛。",
+      "en": "The old sailor gave you a clean cloth for the cup. The cabin boy gave you his own old cushion. \"The stone is cold,\" he said.",
       "next": "d02"
     },
     "d02": {

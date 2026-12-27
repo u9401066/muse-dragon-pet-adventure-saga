@@ -548,8 +548,8 @@
     },
     "d10a": {
       "type": "narration",
-      "text": "尼可看見那邊的光熄了，也看了好一會兒。他說他來這裡八年，每年冬天，那條光都亮到天亮，他從來沒有看過它這麼早熄。",
-      "en": "Nico looked at the dark door, too. \"I was here for eight winters,\" he said. \"That light was always on all night. Not today.\"",
+      "text": "尼可看見那邊的光熄了，也看了好一會兒。他說，從你去上課那天算起，快二十個晚上了，他每次打完燈，那條光都還亮著。今天是它第一次先熄。",
+      "en": "Nico looked at the dark door, too. \"You started your lessons almost twenty nights ago,\" he said. \"Every night, that light was still on after my work. Tonight it went out first.\"",
       "next": "d11"
     },
     "d11": {

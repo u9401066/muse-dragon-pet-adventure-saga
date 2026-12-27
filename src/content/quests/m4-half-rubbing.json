@@ -637,8 +637,8 @@
     },
     "c24": {
       "type": "narration",
-      "text": "晚上，你和諾拉坐在宿舍後面的草地上，中間放著那張黏好的紙。你想到一個人。他認得四千多個錯字，他一定知道那三格是什麼。",
-      "en": "At night you sit on the grass. You think of the old man.",
+      "text": "磨完墨，你和諾拉坐在宿舍後面的草地上，中間放著那張黏好的紙。你又想到老先生。剛才你只敢問一半。他認得四千多個錯字，要是讓他看看這張紙，他一定知道那三格是什麼。",
+      "en": "Later, you and Nora sit on the grass. The paper is between you. You think of the old man again. He knows more than four thousand wrong words. Maybe he can read this paper.",
       "next": "ch02"
     },
     "ch02": {

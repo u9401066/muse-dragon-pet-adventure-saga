@@ -376,7 +376,7 @@
     "c02": {
       "type": "line",
       "speaker": "candle-man",
-      "text": "小朋友，是你抓住我的。要是沒有你，我現在就在河裡了。可是把我嚇得跑上橋的，也是你。我今天先不跟你說謝謝，等我想一想。",
+      "text": "孩子，是你抓住我的。要是沒有你，我現在就在河裡了。可是把我嚇得跑上橋的，也是你。我今天先不跟你說謝謝，等我想一想。",
       "en": "You caught me, child. Without you I would be in the river. But you also scared me onto that bridge. I will not thank you today. Let me think about it first.",
       "listen": "scared",
       "next": "c03"

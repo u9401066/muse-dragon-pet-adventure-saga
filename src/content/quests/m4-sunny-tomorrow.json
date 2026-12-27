@@ -68,7 +68,7 @@
     "b14": {"type": "line", "speaker": "passing-woman", "text": "……看久了，就會了。", "en": "I looked at the sky for many years.", "next": "b15"},
     "b15": {"type": "narration", "text": "她把水碗洗乾淨，放回原來的地方，拉了拉帽子，往坡的另一頭走了。她走得不快，走幾步就停下來，看看羊，再走幾步，又停下來。", "en": "She washes the bowl and walks away. She walks slowly. She stops and looks at the sheep. Then she stops again.", "next": "b16"},
     "b16": {"type": "line", "speaker": "dragon", "text": "那件雨衣，她怎麼不穿好，要掛在手上？……喔，因為會放晴，不用穿。", "en": "Why is her rain cape on her arm? Oh, I see. It will be sunny. She does not need it.", "next": "b17"},
-    "b17": {"type": "narration", "text": "每次念到這裡，我都想把手伸進書裡，拉一拉你的袖子。你連問題都問出來了，自己又替她回答掉。", "en": "I want to stop you on this page. You asked the right question. Then you gave the wrong answer. Now it is too late.", "listen": "late", "next": "c01"},
+    "b17": {"type": "narration", "text": "每次念到這裡，我都想把手伸進書裡，拉一拉你的袖子。你們連問題都問出來了，自己又替她回答掉。", "en": "I want to stop you on this page. You asked the right question. Then you gave the wrong answer. Now it is too late.", "listen": "late", "next": "c01"},
     "c01": {"type": "narration", "text": "大家圍在毛線棚子前面，還在吵。有人說聽巴肯的，趕一趟比較安心；有人說籤都寫晴了，何必累壞自己，明天連剪刀都拿不動。剪刀、木板、袋子放了一地，沒有人有力氣收。", "en": "Everyone stands by the wool. Some want to move the sheep. Some want to go to bed. They are all tired.", "next": "c02"},
     "c02": {"type": "line", "speaker": "pasture-people", "text": "你們來得正好！你們走過那麼多地方，見過的事多，你們說，這羊要不要趕？", "en": "Good, you are here! You went to many places. You tell us. Do we move the sheep?", "next": "c03"},
     "c03": {"type": "narration", "text": "大家都轉過來看你。你心裡有一點高興，因為這一次你沒有自己亂猜，你真的去問過了。你正要開口，希爾薇碰了碰你的手臂。", "en": "They all look at you. You feel good. This time you asked someone first. Then Sylvie touches your arm.", "next": "c04"},

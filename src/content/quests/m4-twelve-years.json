@@ -773,8 +773,8 @@
     },
     "c28": {
       "type": "narration",
-      "text": "那天下午你寫了回信。你跟爸爸說，代筆的錢付了。你跟媽媽說，衣服夠。然後你想告訴他們，老師是什麼樣的人。",
-      "en": "You write back. You want to tell them about your teacher.",
+      "text": "吃過午餐，你寫了回信。你跟爸爸說，代筆的錢付了。你跟媽媽說，衣服夠。然後你想告訴他們，老師是什麼樣的人。",
+      "en": "After lunch, you write back. You want to tell them about your teacher.",
       "next": "ch02"
     },
     "ch02": {

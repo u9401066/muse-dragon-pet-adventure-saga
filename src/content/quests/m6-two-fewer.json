@@ -286,8 +286,8 @@
     },
     "a13d": {
       "type": "narration",
-      "text": "兩個人都轉過頭來看你。你想幫披肩太太說話，又想起戴皮帽的人家裡，真的有兩個孩子在咳嗽。你說，我也不知道，你家跟她家不一樣。戴皮帽的人哼了一聲，好像沒有剛才那麼生氣了。",
-      "en": "They both look at you. You want to help her, but his children really are coughing. \"I don't know,\" you say. \"Your two houses are different.\" He seems a little less angry.",
+      "text": "你正想幫披肩太太說話，她自己先停住了。她從籃子裡拿出一小包薑糖，塞到戴皮帽的人手上，說這個給咳嗽的孩子含著，下次你還是應該去。戴皮帽的人哼了一聲，糖倒是收下了。",
+      "en": "You want to help her, but she stops first. She takes a small bag of ginger candy from her basket. \"This is for the children who are coughing,\" she says. \"But next time, you should still go.\" He keeps the candy.",
       "listen": "coughing",
       "next": "a13e"
     },

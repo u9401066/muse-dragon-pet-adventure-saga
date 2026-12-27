@@ -55,7 +55,7 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "賽勒斯說，十五年前那個中午，長明塔的五樓下著一點雪。窗子關不緊，雪從縫裡飄進來，落在桌上，沒有人去撥。兩年前的同一天，五個人在同一張桌子旁邊，把一頁書裁了下來。",
+      "text": "賽勒斯說，十五年前那個中午，長明塔外面下著一點雪。五樓的窗子關不緊，雪從縫裡飄進來，落在桌上，沒有人去撥。兩年前的同一天，五個人在同一張桌子旁邊，把一頁書裁了下來。",
       "en": "It was noon, fifteen years ago, and a little snow came in. Two years before that, five people had cut a page out of the book.",
       "next": "a02"
     },

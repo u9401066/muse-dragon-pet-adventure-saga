@@ -619,8 +619,8 @@
     "d04": {
       "type": "line",
       "speaker": "rhodes",
-      "text": "進去十個，少十個。再進去四個，少四個。這個數目，今天早上有人念給我聽。你們要進去幾個？",
-      "en": "Ten went in, and ten were lost. Then four went in, and four were lost. Someone read it to me this morning. How many of you want to go in?",
+      "text": "進去十個，少十個。再進去四個，少四個。這個數目，剛才吃飯的時候有人念給我聽。你們要進去幾個？",
+      "en": "Ten went in, and ten were lost. Then four went in, and four were lost. Someone read it to me at supper. How many of you want to go in?",
       "listen": "lost",
       "next": "d05"
     },
@@ -754,8 +754,8 @@
     },
     "d12e": {
       "type": "narration",
-      "text": "他找過床底下，找過井邊，找過喝水的木桶，袖子溼到手肘。他找了一整個晚上，沒有叫醒任何人。你的手按在自己胸口，鑰匙就在那裡，被你睡得暖暖的。你差一點說不出話來。",
-      "en": "He had looked under his bed and by the well. He had looked all night, and he had not called anyone for help. The key was warm under your shirt. It was hard to speak.",
+      "text": "他從半夜找到現在。哈根牽著繩子，陪他找過床底下，找過井邊，找過喝水的木桶，兩個人的袖子都溼到手肘。哈根跟他說過好幾次，鑰匙交給誰了，他聽完，又忘了。你的手按在自己胸口，鑰匙就在那裡，被你睡得暖暖的。你差一點說不出話來。",
+      "en": "He had looked under his bed and by the well. Hagen had held the rope and looked with him all night. Hagen had told him who had the key, but he forgot each time. The key was warm under your shirt. It was hard to speak.",
       "listen": "shirt",
       "next": "d12f"
     },
