@@ -2,7 +2,7 @@ import { noticeAt } from './wharf.ts';
 import { expect, test } from 'bun:test';
 import { realm } from '../../../src/ui/realm.ts';
 import { paceOf, SCALE as S } from '../../../src/engine/realm.ts';
-import { bridgeSites } from '../../maps/turns/roadside.ts';
+import { bridgeSites } from '../../../src/engine/bridges.ts';
 import { seaStops } from '../../../src/engine/ferry.ts';
 
 test('各退霧階段，陸站仍接大道，航站仍在海面', () => {

@@ -1,4 +1,4 @@
-import { flagOf, type Crossing } from '../../assets/map/crossings070/bridges.ts';
+import { flagOf, type Crossing } from '../content/crossings.ts';
 /** 畫面之間怎麼接：目前蓋在地圖上的是哪一張面板，以及一場戰鬥的來歷 */
 import type { Encounter } from '../../assets/battle/encounters/road.ts';
 import type { Foe, Question, StoryNode, Zone, ZoneObject } from '../content/schema.ts';

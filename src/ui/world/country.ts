@@ -1,6 +1,5 @@
 import { decks } from '../../../assets/map/crossings070/deck.ts';
 import { inkedCanvas, lettered, mapFont } from './lettering.ts';
-import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
 import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
 import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
 import { atGate } from '../../../assets/map/living049/gate.ts';
@@ -8,7 +7,7 @@ import { TileDraft, groundKeys, groundPlan, nextFrame } from '../../../assets/ma
 import { EdgeWork, fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
 import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
 import { PlantLayout } from '../../../assets/maps/turns/planting.ts';
-import { lowPlant, obscures, storySite } from '../../../assets/maps/turns/roadside.ts';
+import { lowPlant, obscures } from '../../../assets/maps/turns/roadside.ts';
 import { canopy, caption, nearby, smooth, sweep } from '../../../assets/maps/turns/window.ts';
 import { LOOK } from './land-art.ts';
 import { Relief } from '../../../assets/map/route-depth/relief.ts';
@@ -20,9 +19,11 @@ import { boroughs } from '../../../assets/maps/boroughs/index.ts';
 import type Phaser from 'phaser';
 import { objectScale, stops as TOWNS } from '../../../assets/maps/expedition/scale.ts';
 import { textures as RELIEF } from '../../../assets/maps/depth/textures.ts';
+import { storySite } from '../../engine/creeks.ts';
 import { sample, SCALE, type Realm } from '../../engine/realm.ts';
+import { TownPaths, type Gate } from '../../engine/walls.ts';
 import { figureScale, PER_METER, PERSON_FOOT, SHEET_SCALE } from '../../../assets/map/scale.ts';
-import { arrange, framing, widthOf, type Gate } from '../../../assets/maps/station-fit/frame.ts';
+import { arrange, framing, widthOf } from '../../../assets/maps/station-fit/frame.ts';
 import { sizes } from '../../../assets/maps/station-fit/sizes.ts';
 import { setback } from '../../../assets/maps/station-fit/verge.ts';
 import type { Party } from './walker.ts';

@@ -4,7 +4,7 @@ import { realm } from '../../../src/ui/realm.ts';
 import { zones } from '../../../src/ui/content.ts';
 import { SCALE as S, paceOf, type Pt } from '../../../src/engine/realm.ts';
 import { surface } from '../../map/atlas/surface.ts';
-import { bridgeSites } from '../../maps/turns/roadside.ts';
+import { bridgeSites } from '../../../src/engine/bridges.ts';
 
 const r = realm().retreat(3);
 const list = bridgeSites(r);

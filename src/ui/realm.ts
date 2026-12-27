@@ -1,6 +1,5 @@
 import { visits } from '../../assets/maps/ways070/visits.ts';
 import { WAYSIDE } from './art-list.ts';
-import { waterAt } from '../../assets/map/banks054/channel.ts';
 /** 走在王國裡需要的東西：地形、路邊故事，以及舊存檔的位置換算 */
 import shape from '../content/maps/kingdom-shape.json';
 import stationsJson from '../content/maps/kingdom-stations.json';
@@ -8,6 +7,7 @@ import marksJson from '../content/maps/kingdom-traces.json';
 import { type RoadTrace, roadTraceSchema, stationFileSchema, waysideFileSchema, type ZoneObject } from '../content/schema.ts';
 import waysidesJson from '../content/maps/kingdom-waysides.json';
 import { apart } from '../engine/company.ts';
+import { waterAt } from '../engine/creeks.ts';
 import { Realm, type Pt, type Shape } from '../engine/realm.ts';
 import { activeTraces, artOf } from '../engine/trace.ts';
 import type { RoadMark, SaveData } from '../save/types.ts';

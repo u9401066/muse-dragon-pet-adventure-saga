@@ -1,5 +1,9 @@
-import { paceOf, SCALE as S, type Pt, type Realm } from '../../../src/engine/realm.ts';
-import type { Gate, Point } from '../../maps/station-fit/frame.ts';
+/** 王國裡的屋牆：走路時擋住，也把人從屋邊帶到門前。屋子多大、蓋在哪裡由畫面登記 */
+import { paceOf, SCALE as S, type Pt, type Realm } from './realm.ts';
+
+export type Point = { x: number; y: number };
+/** 一座主景：腳點、寬高，以及路口在哪裡 */
+export type Gate = Point & { at: Point; width: number; height: number };
 
 // 大地圖的建築是正面投影。從腳點到屋脊都會把人蓋住，斜屋頂兩旁留給草地。
 // 一律用世界像素，只有進出引擎時才換回王國座標。

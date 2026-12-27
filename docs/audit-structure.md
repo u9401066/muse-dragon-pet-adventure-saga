@@ -90,7 +90,7 @@
 | 人物與走路 | town048 228、folk066 426、party 464、gestures 284、ratio048 85 |
 | 天光與影子 | daylight 536、living049 201、route-depth 404、motion 358 |
 | 山景與遠景 | horizon 487、atlas 500、atlas053 124、watch050 96 |
-| 王國的路與岸 | banks054 366、crossings070 82、footpaths 204、road051 149、kingdom048 238、turns 243、route-land 224、grounding 90 |
+| 王國的路與岸（搬走規則前） | banks054 366、crossings070 82、footpaths 204、road051 149、kingdom048 238、turns 243、route-land 224、grounding 90 |
 | 小站與聚落 | station-fit 415、station-life 404、stations 39、boroughs 52、ways070 264、depth 71、expedition 112 |
 | 戰鬥 | battle 及其下各夾 約 1,800 |
 | 安心顯示 | gentle 1,453 |
@@ -104,7 +104,7 @@
 | 人的身高 | `station-heights`、`scale` 舊表、`people` 的 `metres` 與 `pixels`、`verge/sizing` 的 `heights`、對手的 `height` | 併進同一張人物表 | **真的有害。** `ZoneScene.ts:399` 要試四層；`verge/sizing` 的 23 筆現在一筆都沒生效 |
 | 圖的原始尺寸 | `station-fit/sizes.ts` 自動產生（0.7.0 起） | 已合成一份 | 原本手抄，量測時 65 張裡有 2 張過期。換圖後跑 `bun run content` |
 | 哪張圖給哪個建築或物件 | `details.ts`（190 筆手寫）、errands、old-city、props055、after049、roomart069、rooms069、millstone、ratio048、streets | 照 `streets/catalog` 的做法：每夾一份 `sheet.ts`，由登記程式收齊 | 有害，新增一張要找對表 |
-| 王國裡哪裡不能走 | `footpaths/paths`、`crossings070/bridges`、`banks054/channel` | 併進 `src/engine/`，比照 ferry 的做法 | 有害，這是規則，卻放在美術夾 |
+| 王國裡哪裡不能走 | `src/engine/kingdom-walk.ts` 一個入口（0.7.0 起），依序問地形、屋牆、橋、搭船 | 已併進規則層 | 原本散在三個美術夾，場景自己照順序拼 |
 | 長度與比例尺 | `map/scale`、`expedition/scale`、`station-fit/measure`、`stations/prop-widths` | 比例只留 `map/scale`，其餘是資料 | 看起來亂，還沒有算錯 |
 | 光與影 | 六處各管一段 | 分工合理，都留；改成同一種接法 | 害處在 `ZoneScene` 要逐一接 |
 | 走路 | `gait`、`walker`、`party`、`folk066`、`gestures` | 都留，搬家時放同一夾 | 看起來亂 |
@@ -172,7 +172,7 @@ assets/ref/     參考圖與一次性紀錄，遊戲不能引用
 | 3 尺寸自動量 | **已做（0.7.0）**：`bun run content` 從檔頭量主景寬高，寫進 `station-fit/sizes.ts`；刪掉手抄表、聚落資料和街景 `sheet.ts` 裡的尺寸。圖換過沒重跑，`tests/reading.smoke.ts` 會擋 | 14 | 低 | 30 站與 28 座城鎮主景的落點、取景前後逐字相同 | 值得 |
 | 4 人物一張表 | 圖、別名、身高合併，刪失效的筆數 | 約 8 | 中 | 639 個地圖人物，前後各印一份「圖＋高度」逐筆比對，必須完全相同 | 很值得，加人從四處變一處 |
 | 5 裝飾清單 | 見上 | 約 13 | 中 | 截圖比對、反覆進出 | 值得，也是往後加特效的前提 |
-| 6 移動規則回到規則層 | 三層限制併成一個純函式 | 約 6 | 中 | 王國走路與尋路測試 | 值得 |
+| 6 移動規則回到規則層 | **已做（0.7.0）**：每一步只經過 `kingdom-walk.ts` 的 `walk`，屋牆在 `walls`、橋在 `bridges`、溪水在 `creeks`；以後的窄路也接在這裡 | 25 | 中 | 新舊各走同樣的 52.7 萬步，每步落點、擋橋、提示、問船逐位元相同 | 值得 |
 | 7 逐夾搬家 | 每次一個功能，順序：人物、天光、地面、布景、王國 | 每次 10–25 | 低但繁瑣 | 型別檢查、架構檢查、同夾測試 | 改到那個功能時才搬 |
 | 8 清理 | 補丁、舊長路、試走版 | 多，但都是刪 | 低 | 打包後大小與圖包數不變 | 只為好找，最後做 |
 

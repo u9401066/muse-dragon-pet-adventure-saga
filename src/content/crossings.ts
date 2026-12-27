@@ -1,4 +1,4 @@
-/** 橋的名字與詩句。橋面怎麼走在 assets/map/crossings070/bridges.ts */
+/** 橋的名字與詩句。橋面怎麼走在 engine/bridges.ts */
 export interface Crossing { id: string; name: string; verse: string; material: 'stone' | 'wood' }
 const gate = (id: string, name: string, verse: string, stone = false): Crossing =>
   ({ id, name, verse, material: stone ? 'stone' : 'wood' });

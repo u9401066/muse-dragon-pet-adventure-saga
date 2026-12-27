@@ -1,11 +1,31 @@
-import { SCALE, type Realm } from '../../../src/engine/realm.ts';
-import { TILE } from '../../../src/engine/map.ts';
-import { bridgeSites } from '../../maps/turns/roadside.ts';
-import { sites, towns, type Crossing } from '../../../src/content/crossings.ts';
-export { bridgeFlags, flagOf, towns, type Crossing } from '../../../src/content/crossings.ts';
+/** 王國與鎮上的橋：架在哪裡、橋面多寬、第一次過橋要先喚回名字。名字在 content/crossings.ts */
+import { sites, towns, type Crossing } from '../content/crossings.ts';
+import { TILE } from './map.ts';
+import { SCALE, type Realm } from './realm.ts';
+
+/** 原地標落在河心，不一定落在路心。沿實際路線往兩側找橋頭，湖岸保留連續棧道。 */
+export function bridgeSites(r: Realm) {
+  return r.bridges.flatMap(b => {
+    if (r.rivers.near(...b.at,1)?.line === r.rivers.lines.length - 1) return [];
+    const root = r.roads.near(...b.at,1.5);
+    if (!root) return [];
+    const bank = (dir: number) => {
+      let p = root;
+      for (let i=0; i<60; i++) {
+        const next = r.roads.near(p.at[0]+dir*.08*Math.cos(p.angle),p.at[1]+dir*.08*Math.sin(p.angle),.2);
+        if (!next || next.d > .06) break;
+        p = next;
+        if (!r.rivers.near(...p.at,1.82)) break;
+      }
+      return p.at;
+    };
+    const a = bank(-1), z = bank(1), dx = z[0]-a[0], dy = z[1]-a[1];
+    return [{ x:(z[0]+a[0])*SCALE/2, y:(z[1]+a[1])*SCALE/2, angle:Math.atan2(dy,dx), span:Math.hypot(dx,dy)*SCALE }];
+  });
+}
 
 type Body = { x: number; y: number };
-type Span = ReturnType<typeof bridgeSites>[number] & { gate: Crossing; c: number; s: number };
+export type Span = ReturnType<typeof bridgeSites>[number] & { gate: Crossing; c: number; s: number };
 const cache = new WeakMap<Realm, Span[]>();
 export function spans(r: Realm): Span[] {
   const known = cache.get(r);
@@ -45,6 +65,3 @@ export function walking(r:Realm,from:Body,p:Body,allow:(b:Crossing)=>boolean) {
 export function townBridge(zone:{id:string;rows:readonly string[]},x:number,y:number) {
   return zone.rows[Math.floor(y/TILE)]?.[Math.floor(x/TILE)]==='B' ? towns[zone.id] : undefined;
 }
-/** 一次只由當前開啟的書安裝通行規則，換書即卸下，沒有全域通關清單。 */
-export const passage: { allow?: (b:Crossing)=>boolean } = {};
-export const mayPass = (b:Crossing) => passage.allow?.(b) ?? false;

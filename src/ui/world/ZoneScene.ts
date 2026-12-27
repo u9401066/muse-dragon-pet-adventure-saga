@@ -1,4 +1,4 @@
-import { mayPass, townBridge } from '../../../assets/map/crossings070/bridges.ts';
+import { townBridge } from '../../engine/bridges.ts';
 import { stance } from '../../../assets/map/aisles/stance.ts';
 import { lettered, mapFont } from './lettering.ts';
 import type { Move } from '../../engine/react.ts';
@@ -47,7 +47,7 @@ import { Passers } from './passers.ts';
 import { cleared } from '../../../assets/map/streets/index.ts';
 import { drawRoom, groundLayers, type Tiles } from './ground.ts';
 import { INK } from './ink.ts';
-import { ABOVE_DECK, attire, boots, deck, emit, hold, stick, type Near, type Ground } from './link.ts';
+import { ABOVE_DECK, attire, boots, deck, emit, hold, mayPass, stick, type Near, type Ground } from './link.ts';
 import { overlaps, sheltered } from '../../../assets/map/sightline/view.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
 import { bodyOf, isDrawn, Props, settle, SHEETS, spriteOf } from './props.ts';

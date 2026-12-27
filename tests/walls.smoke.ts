@@ -1,9 +1,9 @@
 import { expect, test } from 'bun:test';
-import { realm } from '../../../src/ui/realm.ts';
-import { SCALE as S, paceOf, type Pt } from '../../../src/engine/realm.ts';
-import { boroughs } from '../../maps/boroughs/index.ts';
-import { setback } from '../../maps/station-fit/verge.ts';
-import { TownPaths } from './paths.ts';
+import { boroughs } from '../assets/maps/boroughs/index.ts';
+import { setback } from '../assets/maps/station-fit/verge.ts';
+import { SCALE as S, paceOf, type Pt } from '../src/engine/realm.ts';
+import { TownPaths } from '../src/engine/walls.ts';
+import { realm } from '../src/ui/realm.ts';
 
 const r = realm();
 function town(name: string) {

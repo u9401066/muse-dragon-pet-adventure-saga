@@ -1,7 +1,7 @@
-import { flagOf, passage } from '../../assets/map/crossings070/bridges.ts';
 /** 一本打開的書怎麼接起來：存檔、提示、走路、進出地區、故事、戰鬥、面板。先接的不必知道後接的；畫面在 App.tsx */
 import { storyTerm } from '../../assets/map/daylight/calendar.ts';
 import { sun } from '../../assets/map/daylight/sun.ts';
+import { flagOf } from '../content/crossings.ts';
 import { folkFiles, quests, scripts, traceFiles, zones } from './content.ts';
 import { useLayoutEffect, useMemo, useState } from 'react';
 import { absent } from '../engine/company.ts';
@@ -19,6 +19,7 @@ import { useShelf } from './useShelf.ts';
 import { useStory } from './useStory.ts';
 import { useTravel } from './useTravel.ts';
 import { useWalk } from './useWalk.ts';
+import { passage } from './world/link.ts';
 
 /** given：由外層提供存檔位置（Muse space）；沒有就自動選帳號或瀏覽器 */
 export function usePlay(given: Backend | undefined) {

@@ -5,7 +5,8 @@ import { stopGround } from '../../../assets/map/banks054/stops.ts';
 import { storyGround } from '../../../assets/map/banks054/banks.ts';
 import { cluster, hill, nearRoute } from '../../../assets/map/road051/bank.ts';
 import { shoulders } from '../../../assets/map/road051/shoulder.ts';
-import { nativeSpan, bridgeSites } from '../../../assets/maps/turns/roadside.ts';
+import { nativeSpan } from '../../../assets/maps/turns/roadside.ts';
+import { bridgeSites } from '../../engine/bridges.ts';
 import { halo, spaced } from '../../../assets/maps/turns/planting.ts';
 /**
  * 王國的地面：依真實地形一塊一塊畫出來。筆法沿用 Codex 的長路（assets/maps/expedition/terrain.ts），

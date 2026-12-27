@@ -1,9 +1,8 @@
 import { PER_METER } from '../../map/scale.ts';
 import { lens } from '../expedition/scale.ts';
+import type { Gate, Point } from '../../../src/engine/walls.ts';
 import { stops } from './measure.ts';
 
-export type Point = { x: number; y: number };
-export type Gate = Point & { at: Point; width: number; height: number };
 const ease = (t: number) => t * t * (3 - 2 * t);
 export const widthOf = (id: string) => (stops[id]?.width ?? 8) * PER_METER;
 
