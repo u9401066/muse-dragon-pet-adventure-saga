@@ -1,3 +1,4 @@
+import { FieldGuide } from './nature/FieldGuide.tsx';
 /** 打開的面板：行囊，或四組分頁中的一頁。翻頁的規則在 pages.ts */
 import { TABLE, tableAt } from '../engine/closing.ts';
 import type { GameAction } from '../save/actions.ts';
@@ -61,6 +62,7 @@ function Page(sheet: Sheet) {
     case 'lineage': return <Leaf head={head}><Lineage save={save} onLook={(look) => act({ type: 'look', look })}
       onReshape={(look, hearts) => { act({ type: 'reshape', look, hearts }); pages.turn('nest', swallowed(hearts[0]!, save.dragon.stage)); }} /></Leaf>;
     case 'tasks': case 'finds': return <Notes {...sheet} tab={tab} />;
+    case 'nature': return <FieldGuide head={head} flags={save.progress.flags} />;
     case 'drill': return <Practice head={head} below={<Missed save={save} />} save={save}
       onAnswer={(id, given) => act(typeof given === 'string' ? { type: 'hand', id, text: given } : { type: 'answer', id, choice: given, drill: true })} />;
     case 'map': return <RealmMap head={head} save={save} at={walk.at.current} zone={where === 'zone' ? zone : null} target={aims?.heading} onRide={trip.ride}

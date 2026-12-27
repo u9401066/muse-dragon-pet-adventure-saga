@@ -378,3 +378,36 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 /* 給家長的說明 */
 .parents { display: grid; gap: 12px; text-align: left; } .parents .grow p { margin: 0; line-height: 1.75; font-size: 16px; } .parents .grow p + p { margin-top: 8px; } .parents h3 { margin: 0 0 6px; font: 700 19px/1.5 var(--kai); }
 .plan { padding: 6px 0; border-bottom: 1px solid #3a281733; } .plan summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; cursor: pointer; } .plan summary b { font-size: 18px; } .plan summary span { font-size: 15px; color: var(--soft); text-align: right; } .plan ul { padding: 0; } .plan h4 { margin: 12px 0 4px; font: 700 17px var(--kai); } .plan section b { margin-right: 10px; }
+
+/* 共用同一捲軸與座標。切換底圖不重設縮放或選取的位置。 */
+.sheet.map.survey { gap: 7px; overflow-y: auto; overflow-x: hidden; }
+@media (max-width: 355px) {
+  .survey .atlas-tools { gap: 2px; }
+  .survey .atlas-tools button { padding-inline: 2px; font-size: 14px; }
+}
+.survey .river-lines { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; font-family: var(--kai); }
+.survey .charts button { flex: 1; min-height: 44px; }
+.survey .charts button[aria-pressed=true] { color: #fff4cf; background: #78311c; }
+.survey .reading { min-height: 4.2em; font: 700 15px/1.4 var(--kai); color: #573c1e; margin: 0; }
+.survey .probe { position: absolute; pointer-events: none; width: 20px; height: 20px; border-radius: 50%; border: 3px solid #153d50; box-shadow: 0 0 0 2px #fffbe7; transform: translate(-50%,-50%) scale(var(--pin)); }
+
+.nature .field-title,.nature .field-search,.nature .field-groups,.nature .field-index { display:flex; align-items:center; justify-content:space-between; gap:5px; }
+.nature .field-title { color:#6f301b; font:700 15px var(--kai); flex-wrap:wrap; }
+.nature .field-search { margin-block:10px 7px; }
+.nature :is(input,select,.field-groups button) { border:1px solid #916638; background:#fff8e7; color:var(--ink); font:700 16px var(--kai); min-width:0; min-height:44px; padding:4px; border-radius:6px; }
+.nature input { flex:1; }
+.nature select { max-width:45%; }
+.nature .field-groups button { flex:1; }
+.nature .field-groups [aria-pressed=true] { color:#fffae5; background:#405435; }
+.nature .scroll > .soft { margin:10px 0; }
+.nature article { padding:0; }
+.nature .field-index { text-align:left; width:100%; padding:12px 3px; background:none; border:0; color:#78532e; font:700 15px/1.5 var(--kai); }
+.nature .field-index b { font-size:21px; color:var(--ink); }
+.nature small { display:block; font-size:15px; font-weight:400; }
+.nature .field-index span:last-child { flex:none; color:#5a5127; }
+.nature .specimen { padding-bottom:16px; }
+.nature figure { margin:0 auto 10px; max-width:276px; text-align:center; color:#6b4a2a; font:15px/1.6 var(--kai); }
+.nature .plate { width:100%; height:auto; margin:0; }
+.nature .ask-field { border-left:3px solid #566843; padding:5px 11px; margin:12px 0; color:#374b2f; background:#d6ddb14d; }
+.nature :is(a, summary) { display:block; min-height:44px; padding:9px 0; color:#564221; cursor:pointer; }
+.nature summary { display:list-item; }

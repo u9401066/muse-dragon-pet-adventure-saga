@@ -7,11 +7,14 @@ const offset = (n: number, sheet: number, frame: number) => sheet <= frame ? (fr
 const span = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
 
 /** 同一張圖。地標仍用百分比定位，只有紙張變大，觸控區和字不跟著放大。 */
-export function ZoomSheet({ children, me, size, kmPerUnit }: {
+export function ZoomSheet({ children, me, size, kmPerUnit, onRead, focus }: {
+  focus?: readonly [number,number] | undefined;
+  onRead?: ((x:number,y:number)=>void) | undefined;
   children: ReactNode; me: readonly [number, number]; size: readonly [number, number]; kmPerUnit: number;
 }) {
   const frame = useRef<HTMLDivElement>(null), paper = useRef<HTMLDivElement>(null), scale = useRef<HTMLSpanElement>(null);
   const act = useRef<(command: Command) => void>(() => {});
+  const centerView = useRef<(x:number,y:number)=>void>(()=>{});
   const [w, h] = size, [mx, my] = me;
   useLayoutEffect(() => {
     const box = frame.current!, page = paper.current!, ruler = scale.current!;
@@ -31,6 +34,10 @@ export function ZoomSheet({ children, me, size, kmPerUnit }: {
     const locate = () => {
       zoom = limit(Math.max(zoom, 800 / w));
       x = width / 2 - mx * zoom; y = height / 2 - my * zoom; paint();
+    };
+    centerView.current = (a,b) => {
+      zoom=limit(Math.max(.68,Math.min(width/280,height/400)));
+      x=width/2-a*zoom; y=height/2-b*zoom; paint();
     };
     const resize = () => {
       const cx = (width / 2 - x) / zoom, cy = (height / 2 - y) / zoom, fitted = zoom === fit, first = !width;
@@ -109,9 +116,14 @@ export function ZoomSheet({ children, me, size, kmPerUnit }: {
     const observer = new ResizeObserver(resize); observer.observe(box);
     return () => { observer.disconnect(); controller.abort(); };
   }, [mx,my,w,h,kmPerUnit]);
+  useLayoutEffect(()=>{ if(focus)centerView.current(...focus); },[focus]);
   return <>
     <div className="atlas-window" ref={frame}>
-      <div className="sheetmap" style={{ aspectRatio: w + '/' + h }} ref={paper}>{children}</div>
+      <div className="sheetmap" style={{ aspectRatio: w + '/' + h }} ref={paper} onClick={e=>{
+        if (!onRead || (e.target as Element).closest('button')) return;
+        const r=e.currentTarget.getBoundingClientRect();
+        onRead((e.clientX-r.left)*w/r.width,(e.clientY-r.top)*h/r.height);
+      }}>{children}</div>
     </div>
     <div role="group" aria-label="地圖大小與位置" className="atlas-tools">
       <button type="button" aria-label="縮小地圖" onClick={() => act.current('out')}>−</button>

@@ -6,13 +6,16 @@ import { createHash } from 'node:crypto';
 import { SCALE, STROLL, type Pt } from '../../../src/engine/realm.ts';
 import { FAR, places } from '../../../src/ui/content.ts';
 import { START } from '../../../src/ui/flow.ts';
-import { realm, roadTraces, waysides } from '../../../src/ui/realm.ts';
+import { journeys } from '../../map/roads074/journeys.ts';
+import { realm, roadTraces, waysides, roadPages } from '../../../src/ui/realm.ts';
 import { visits } from '../../maps/ways070/visits.ts';
 import { nearestMark } from '../../maps/ways070/near.ts';
 import { PER_METER, PERSON_FOOT } from '../../map/scale.ts';
 
 const r = realm().retreat(3), ids = new Set(visits.map(v => v.id));
+const nature=roadPages.filter(p=>p.id.startsWith('nature-'));
 const marks = [
+  ...nature.map(v=>({id:v.id,at:v.at,reach:v.reach,view:{at:v.art}})),
   ...visits.map(v => ({ id: v.id, at: v.at, reach: v.reach, view: { at: v.art } })),
   ...waysides.filter(w => !ids.has(w.id)).map(w => ({ id: w.id, at: w.at })),
   ...roadTraces.map(t => ({ id: t.id, at: t.at })),
@@ -57,14 +60,21 @@ assert(visits.slice(0,-1).every(v=>r.fade(...v.at)<.55 && r.fade(...v.art)<.55))
 r.retreat(3);
 for (const spot of r.spots) assert(!nearestMark(marks,...spot.at,spot.at)?.id.startsWith('roadside-'));
 const stops = [...places,...FAR,...r.stations];
-const pageIds=new Set([...ids,...extras.map(w=>w.id)]);
+const pageIds=new Set(roadPages.map(w=>w.id));
+// 新聯絡道兩端接在大道上，重播從聚落走到聚落，不能在岔口假設有按鈕。
+const routes=r.roads.lines.map(line=>{
+  const link=r.crossroads.find(c=>c.pts===line);
+  return link ? journeys[link.id]!.map(name=>stops.find(s=>s.name===name)!.at) : line;
+});
 for(const fps of [30,60]) for(const reverse of [false,true]) {
   const seen = new Set<string>();
   let longest = 0, shortest = Infinity;
-  for(const line of r.roads.lines) {
+  // 燭市舊道通了之後，玻璃匠村到三燈港改走內陸更快。另經懸筆林重播海岸全線。
+  for(const [index,line] of [...routes, r.roads.lines[r.shore]!].entries()) {
     const src = reverse ? line.at(-1)! : line[0]!, to = reverse ? line[0]! : line.at(-1)!;
     let p: Pt = dist(src,r.k.center.at)<.1 ? START : src;
-    const path = r.route(p,to).filter((_,i)=>i%2===0);
+    const via = index===r.shore ? r.stations.find(s=>s.name==='懸筆林')!.at : undefined;
+    const path = (via ? [...r.route(p,via),...r.route(via,to)] : r.route(p,to)).filter((_,i)=>i%2===0);
     assert(path.length);
     path.push(to);
     let step = 0, last = 0;
@@ -83,7 +93,7 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
             shortest=Math.min(shortest,(step-last)/fps);
           }
           last=step;found.add(id);
-          if(!stop&&ids.has(id))seen.add(id);
+          if(!stop&&pageIds.has(id))seen.add(id);
         }
       }
       const k=speed/dist(p,q), next=r.step(...p,(q[0]-p[0])*k,(q[1]-p[1])*k);
@@ -96,6 +106,6 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
     assert(stops.some(s=>dist(s.at,to)<3.6 && found.has(s.name)), '終點沒有按鈕 '+to);
   }
   console.log(fps,reverse?'回程':'去程',seen.size,'處，間隔秒數',shortest.toFixed(2),longest.toFixed(2));
-  assert.deepEqual(seen,ids);
+  assert.deepEqual(seen,pageIds);
   assert(longest<=30);
 }

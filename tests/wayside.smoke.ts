@@ -45,13 +45,15 @@ test('牌子上不寫臺灣的真實地名，留給手札小註', () => {
 
 import { visits } from '../assets/maps/ways070/visits.ts';
 import { nearestMark } from '../assets/maps/ways070/near.ts';
-import { lookedAt, pageAt, past, pastPages, roadPages } from '../src/ui/realm.ts';
+import { observations } from '../src/ui/nature/marks.ts';
+import { lookedAt, pageAt, originalPages, past, pastPages, roadPages } from '../src/ui/realm.ts';
 
 test('68 處見聞共用地圖和手札的圖。蜂車與招潮蟹沿用原紀錄，沒有第二個按鈕', () => {
   const packs = artPacks();
   expect(visits).toHaveLength(68);
   expect(roadPages.length).toBe(pageAt.size);
-  expect(pageAt.size).toBe(waysides.length + 66);
+  expect(originalPages.length).toBe(waysides.length + 66);
+  expect(pageAt.size).toBe(originalPages.length + observations.length);
   for (const v of visits) {
     const w = pageAt.get(v.id)!;
     expect(w.url).toBe(v.url);

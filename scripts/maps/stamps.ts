@@ -12,7 +12,7 @@ export const STAMPS: Record<string, readonly [number, number]> = {
   'oak-1': [30, 34], 'oak-2': [30, 34], 'oak-3': [30, 34], 'pine-1': [24, 36], 'pine-2': [24, 36],
   'ruin-1': [40, 36], 'ruin-2': [40, 36], 'grass-1': [32, 20], 'grass-2': [32, 20],
   castle: [132, 115], practice: [64, 48],
-  'millstone': [80, 60], 'seven-wells': [80, 60], 'silent-granary': [80, 60], 'scale-tower': [56, 84],
+  'north-store': [80, 60], 'millstone': [80, 60], 'seven-wells': [80, 60], 'silent-granary': [80, 60], 'scale-tower': [56, 84],
   'crossroads-inn': [90, 60], 'parchment-mill': [80, 60], 'sealed-library': [90, 72], 'book-tower': [56, 84],
   'chime-watch': [72, 76], 'cloud-pasture': [80, 66], 'thunder-cliff': [80, 72], 'star-tower': [56, 84],
   'east-post': [72, 76], 'old-ferry': [84, 60], 'east-bridge': [100, 48], 'road-tower': [56, 84],

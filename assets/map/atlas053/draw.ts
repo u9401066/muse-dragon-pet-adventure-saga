@@ -1,3 +1,9 @@
+import { crater, rimRadius, southRidge, saddle } from '../../../src/engine/landform/south.ts';
+import { spurs, benchmarks } from '../../../src/engine/landform/spurs.ts';
+import { heights } from '../../../src/engine/landform/index.ts';
+import { towerHills, beacon } from '../../../src/engine/landform/towers.ts';
+import { topography } from './topography.ts';
+const topo=process.argv.includes('--terrain');
 import { spans } from '../crossings070/bridges.ts';
 import { SCALE } from '../../../src/engine/realm.ts';
 /** 離線製圖。以 Realm 走得到的地點與道路為準，不重新產生地形或改動存檔。 */
@@ -56,6 +62,10 @@ for(const [i,l] of r.roads.lines.slice(0,r.shore+1).entries()){
   roads+=`<g clip-path="url(#land)">`+stroke(d,'#563313',w+4,.38)+stroke(d,'#744625',w+1.9)+stroke(d,'#eed69b',w)+stroke(d,'#fff4ca',w/2,.84)+'</g>';
   if(i===4)roads+=`<g clip-path="url(#water)">`+stroke(d,'#284451',4.7,.46)+stroke(d,'#fff2c6',2.6,1,'5 6')+'</g>';
 }
+for (const {pts} of r.crossroads) {
+  const d=route(pts);
+  roads+=stroke(d,'#f4e7b8',6.3,.9)+stroke(d,'#874127',3.2);
+}
 for(const {x:px,y:py,angle} of spans(r)){
   const x=px/SCALE,y=py/SCALE;
   const a=(angle*180/Math.PI+270)%180-90;
@@ -98,7 +108,16 @@ for (const station of r.stations) {
   const h=Math.min(23,width*dims[1]!/dims[0]!);
   const dy=station.isle?0:-4;
   const dx=station.isle?0:r.verge(x-12,y-7,17)>r.verge(x+12,y-7,17)?-12:12;
-  if(clear(x+dx,y+dy,30)) towns+=shade(x+dx,y+dy,width*.8,5,'glow')+shade(x+dx,y+dy,width*.6,3)+image(file,x+dx,y+dy,width,h);
+  if(!topo && clear(x+dx,y+dy,30)) towns+=shade(x+dx,y+dy,width*.8,5,'glow')+shade(x+dx,y+dy,width*.6,3)+image(file,x+dx,y+dy,width,h);
+}
+// 一座塔的相對高度由周圍地形決定。普通圖以山腳記號表示，等高線圖保留數字。
+for(const {at:[x,y],width:rx,front:ry} of towerHills){
+  if(topo)continue;
+  ridges+=shade(x+3,y+1,rx,ry*.64);
+  for(const sign of [-1,1]){
+    const w=Math.min(rx,33);
+    ridges+=image('maps/stamps/mountain-6',x+sign*rx*.54,y+w*.16,w,w*.5);
+  }
 }
 const symbols=layout.places as Record<string,(number|string)[]>;
 const places=r.stops.map(({name,at:[x,y]})=>{
@@ -110,22 +129,24 @@ const places=r.stops.map(({name,at:[x,y]})=>{
   return {name,x,y,file,w,h};
 });
 for(const {name,x,y,file,w,h} of places){
-  towns+=shade(x+1,y-2,w*.76,13,'glow')+shade(x+3,y-2,w*.63,10)+image(file,x,y,w,h);
+  if(!topo) towns+=shade(x+1,y-2,w*.76,13,'glow')+shade(x+3,y-2,w*.63,10)+image(file,x,y,w,h);
   towns+=`<circle cx="${x}" cy="${y}" r="3.6" fill="#fdf0be" stroke="#582a1c" stroke-width="1.8"/>`;
   if(name==='長明城')labels+=text(600,850,name,34,red,6);
   else if(name==='北倉鎮')labels+=text(638,345,name,18);
+  else if(topo && name==='舊渡口')labels+=text(816,971,name,21);
+  else if(topo && name==='東橋遺址')labels+=text(820,1068,name,21);
   else if(name==='衡塔')labels+=text(521,320,name,21);
   else labels+=text(x,y+26,name,22);
 }
-for(const [d,t,id,size,sp] of [
+if(!topo) for(const [d,t,id,size,sp] of [
   ['M284 421Q516 349 848 411','銀脊山脈','north',46,42],['M105 625Q210 575 338 612','低語林','wood',44,21],
   ['M824 514Q964 486 1104 522','風切高原','wind',36,10],['M806 1168Q955 1200 1095 1146','舊河原','east',40,21],
   ['M675 1302Q798 1342 930 1306','三燈灣','bay',43,17]
 ] as const){
   labels+=`<path id="${id}" d="${d}" fill="none"/><text font-size="${size}" font-weight="700" letter-spacing="${sp}" text-anchor="middle" stroke="${paper}" stroke-width="9" paint-order="stroke" fill="${red}"><textPath href="#${id}" startOffset="50%">${t}</textPath></text>`;
 }
-labels+=text(393,620,'墨水河',19,ink,3,-67)+text(824,762,'灰河',20,ink,5,72)+text(937,925,'故道',19,ink,3,37)+text(278,1047,'鏡湖',18)+text(235,1510,'長風海',25,ink,19,-4)+text(1060,792,'東海',22,ink,9,74);
-frame+=image('maps/stamps/title',330,182,560,120)+`<text x="334" y="125" font-size="51" font-weight="700" fill="${ink}" letter-spacing="12" text-anchor="middle">${k.title}</text><text x="337" y="151" font-size="16" text-anchor="middle" fill="${ink}" letter-spacing="4">長明曆四百二十八年　王室繪圖師重繪</text>`;
+labels+=text(393,620,'墨水河',19,ink,3,-67)+text(topo?792:824,762,'灰河',20,ink,5,72)+text(860,1132,'故道',19,ink,3,83)+text(278,1047,'鏡湖',18)+text(235,1510,'長風海',25,ink,19,-4)+text(1060,792,'東海',22,ink,9,74);
+frame+=image('maps/stamps/title',330,182,560,120)+`<text x="334" y="125" font-size="51" font-weight="700" fill="${ink}" letter-spacing="12" text-anchor="middle">${topo?'洛恩等高線圖':k.title}</text><text x="337" y="151" font-size="16" text-anchor="middle" fill="${ink}" letter-spacing="4">${topo?'低地每五十公尺　二百公尺起每二百公尺':'長明曆四百二十八年　王室繪圖師重繪'}</text>`;
 for(const [edge,size,color] of [[11,19,'#452e1b'],[18,3,'#d1a65a'],[28,14,'#dbc58e'],[39,2,ink]] as const){
   frame+=`<rect x="${edge}" y="${edge}" width="${1200-2*edge}" height="${1680-2*edge}" fill="none" stroke="${color}" stroke-width="${size}"/>`;
 }
@@ -137,6 +158,47 @@ for(let j=0;j<250;j++){
 }
 const fog=shade(1000,1010,131,101,'mist')+'<g opacity=".46">'+haze+'</g>'+text(1000,1018,'此處無圖',20,'#897960',4,0,400);
 const chartArt=chart();
+// 地圖上以山形圖記表現中低山；山口及環形谷南緣刻意斷開。
+function ridge(points:Pt[], width:number) {
+  const path=route(points);
+  ridges+=stroke(path,'#61592c',width*.84,.19);
+  for(let j=1;j<points.length;j++){
+    const [x,y]=points[j-1]!,[u,v]=points[j]!, d=Math.hypot(u-x,v-y);
+    const count=Math.max(1,Math.ceil(d/(width*.64)));
+    for(let i=0;i<count;i++){
+      if(width<15 && j%2)continue;
+      const a=x+(u-x)*(i+.45)/count,b=y+(v-y)*(i+.45)/count;
+      const variant=[6,5,3,6][(j+i)%4]!;
+      const w=(1.31+rnd()*.51)*width,h=w*(variant===3?.79:.54);
+      assets.push({y:b+h*.35,draw:shade(a,b+h*.2,w*.7,h*.32)+image('maps/stamps/mountain-'+variant,a,b+h*.35,w,h)});
+    }
+  }
+}
+for(const chain of spurs) ridge(chain.slice(1,-1).map(([x,y])=>[x,y]),30);
+ridge(southRidge.slice(0,3),26);
+ridge(southRidge.slice(3),26);
+ridge(Array.from({length:49},(_,i)=>{
+  const a=1.88+i*5.65/48,r=rimRadius(a);
+  return [crater.center[0]+r*Math.cos(a),crater.center[1]+r*Math.sin(a)];
+}),12);
+labels+=text(178,530,'西支稜',17)+text(351,904,'湖東山地',17,ink,2,-66)+text(978,819,'東支稜',17,ink,2,48)
+  +text(437,1060,'湖東盆地',16)+text(819,1200,'環形谷',17)+text(366,1151,'南嶺',21,red,4,-29);
+const [sx,sy]=saddle;
+labels+=stroke(`M${sx-6} ${sy-7}l12 14`,paper,6)+stroke(`M${sx-6} ${sy-7}l12 14`,ink,2.2,1,'2 3');
+if(topo){
+  const field=heights();
+  for(const {at:[x,y]} of towerHills) {
+    labels+=text(x+24,y-9,String(Math.round(field.elevation(x,y))),15,ink,0);
+  }
+  const [ix,iy]=beacon;
+  labels+=`<circle cx="${ix}" cy="${iy}" r="3.1" fill="${ink}" stroke="${paper}"/>`+text(ix+17,iy-3,'84',14);
+
+  for(const [x,y] of benchmarks) {
+    labels+=`<path d="M${x} ${y-6}l-6 11h12Z" fill="${ink}" stroke="${paper}" stroke-width="1.4"/>`
+      +text(x+28,y+5,String(Math.round(field.elevation(x,y))),16,ink,0);
+  }
+  labels+=text(512,405,'銀脊山脈',22,red,5)+text(937,513,'風切高原',22,red,4);
+}
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1680" width="2700" height="3780" font-family="Kai, Noto Serif CJK TC, serif" stroke-linejoin="round" stroke-linecap="round">
 <defs>
 <clipPath id="land"><path d="${coast}"/></clipPath>
@@ -149,6 +211,6 @@ ${[...defs.values()].join('')}
 </defs>
 <rect width="1200" height="1680" fill="url(#sea)"/>${sea}${shore}
 <path d="${coast}" fill="#d3be81"/>
-<g clip-path="url(#land)">${landscape()}${ridges}${assets.sort((a,b)=>a.y-b.y).map(o=>o.draw).join('')}</g>
+<g clip-path="url(#land)">${topo?topography():landscape()}${topo?'':ridges}${topo?'':assets.sort((a,b)=>a.y-b.y).map(o=>o.draw).join('')}</g>
 ${stroke(coast,'#5d421e',1.65)}${water}${roads}${mesh}${towns}${fog}${labels}${chartArt}${frame}</svg>`;
 await Bun.write(process.argv[2]??'dist/atlas.svg',svg);

@@ -1,0 +1,86 @@
+import { settlementHeight } from './settlements.ts';
+import { towerHeight, beaconHeight } from './towers.ts';
+import { foothills } from './spurs.ts';
+import { impact, southernHills } from './south.ts';
+import { upland } from './pass.ts';
+import { lakeLevel, valleys } from './valleys.ts';
+import kingdom from '../../content/maps/kingdom.json';
+import geography from '../../content/maps/kingdom-shape.json';
+import terrain from '../../content/maps/kingdom-terrain.json';
+import type { Shape, Pt } from '../realm.ts';
+
+const cell = terrain.cell, unit = kingdom.geo.kmPerUnit * 1000;
+const clamp = (n:number) => Math.max(0,Math.min(1,n));
+const smooth = (n:number) => { const t=clamp(n); return t*t*(3-2*t); };
+const mix = (a:number,b:number,t:number) => a+(b-a)*t;
+
+// 依緯帶分桶。只查會穿過這一帶的岸線，避免規劃時逐一掃過整個王國。
+function inside(polys:Pt[][]) {
+  const bands = new Map<number,[Pt,Pt][]>();
+  for (const path of polys) path.forEach((a,i)=>{
+    const b=path[(i+1)%path.length]!;
+    for(let j=Math.floor(Math.min(a[1],b[1])/cell);j<=Math.floor(Math.max(a[1],b[1])/cell);j++){
+      if(!bands.has(j)) bands.set(j,[]);
+      bands.get(j)!.push([a,b]);
+    }
+  });
+  return (x:number,y:number) => {
+    let land=false;
+    const rows=bands.get(Math.floor(y/cell));
+    if(rows) for(const [a,b] of rows) {
+      if ((a[1]>y)!==(b[1]>y) && x<a[0]+(y-a[1])*(b[0]-a[0])/(b[1]-a[1])) land=!land;
+    }
+    return land;
+  };
+}
+
+export interface Field {
+  /** 推估海拔（公尺）。外海為零。 */
+  elevation(x:number,y:number):number;
+  /** 局部最大坡降率，0.05 表示 5%。 */
+  slope(x:number,y:number):number;
+}
+const cache = new WeakMap<Shape,Field>();
+
+/** 由既有王國的山格、河谷與岸線推演，與行走畫面的局部投影高度分開。 */
+export function heights(shape:Shape = geography as unknown as Shape):Field {
+  const previous=cache.get(shape);
+  if(previous) return previous;
+  const land=inside([shape.land,...shape.isles]), lake=inside([shape.lake]);
+  const {terrain:rows}=terrain, width=rows[0]!.length, values=new Float32Array(width*rows.length);
+  const carve=valleys(shape);
+  const solid=rows.map((row,j)=>Uint8Array.from(row,(_,i)=>Number(land((i+.5)*cell,(j+.5)*cell))));
+  for(let j=0;j<rows.length;j++) for(let i=0;i<width;i++){
+    const x=(i+.5)*cell,y=(j+.5)*cell;
+    if(!solid[j]![i]) continue;
+    // 原圖一格 2.5 公里。山格周圍形成山麓，山口和谷地保留較低的通道。
+    let ridge=0, inland=0;
+    for(let b=-2;b<=2;b++) for(let a=-2;a<=2;a++){
+      const weight=(3-Math.abs(a))*(3-Math.abs(b))/81;
+      if(rows[j+b]?.[i+a]==='^') ridge+=weight;
+      if(solid[j+b]?.[i+a]) inland+=weight;
+    }
+    const north = smooth((720-y)/350)*smooth((x-140)/170)*smooth((925-x)/180);
+    const plateau = smooth((x-740)/135)*smooth((790-y)/190)*smooth((y-295)/120);
+    const swell = Math.sin(x/27+y/39)*.09 + Math.cos(y/18-x/32)*.07;
+    const hills = 24+210*smooth((1160-y)/510)+44*(1+Math.sin(y/30-x/47));
+    const h = hills+1100*north+950*plateau+ridge*(1350+620*north);
+    values[j*width+i]=southernHills(x,y,upland(x,y,h*(1+swell))+foothills(x,y))*smooth((inland-.44)/.56);
+  }
+  const at=(i:number,j:number)=>values[j*width+i] ?? 0;
+  function elevation(x:number,y:number){
+    if(!land(x,y)) return beaconHeight(x,y);
+    if(lake(x,y)) return lakeLevel;
+    const u=x/cell-.5,v=y/cell-.5,i=Math.floor(u),j=Math.floor(v);
+    const z=mix(mix(at(i,j),at(i+1,j),u-i),mix(at(i,j+1),at(i+1,j+1),u-i),v-j);
+    return settlementHeight(x,y,carve(x,y,towerHeight(x,y,impact(x,y,z))));
+  }
+  function slope(x:number,y:number) {
+    const s=cell/5;
+    return Math.hypot(elevation(x+s,y)-elevation(x-s,y),elevation(x,y+s)-elevation(x,y-s))/(2*s*unit);
+  }
+  const field = {elevation,slope};
+  cache.set(shape,field);
+  return field;
+}
+export { contours, type Contour } from './contours.ts';

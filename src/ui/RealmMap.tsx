@@ -1,6 +1,12 @@
 /** 王國全圖：去過的地方、故事與委託在哪裡，以及驛馬（docs/world-map.md） */
 import { useState, type ReactNode } from 'react';
 import { ZoomSheet } from '../../assets/map/atlas053/zoom.tsx';
+import levels from '../../assets/maps/kingdom-height.webp';
+import { beacon, towerHills } from '../engine/landform/towers.ts';
+import { benchmarks } from '../engine/landform/spurs.ts';
+import { riverHistory, riverHint, riverCaption } from './river-history.ts';
+import { mapHint } from './terrain-notes.ts';
+import { heights } from '../engine/landform/index.ts';
 import mapImage from '../../assets/maps/kingdom.webp';
 import type { Zone } from '../content/schema.ts';
 import { rideTo, visited, type Ride } from '../engine/chart.ts';
@@ -8,6 +14,20 @@ import { onOffer, stateOf, trackedOf, sealed } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
 import { inCastle, inMist, kingdom, quests, stopNamed, zones } from './content.ts';
 import { realm, stampOf } from './realm.ts';
+
+const bend = [877,940] as const;
+
+function Channels(){
+  const river=riverHistory();
+  return <svg className="river-lines" viewBox="0 0 1200 1680" role="img" aria-label={river.caption}>
+    <g fill="none" strokeLinejoin="round">
+      <path d={river.old} stroke="#fff3c9" strokeWidth="7" />
+      <path d={river.old} stroke="#a1431c" strokeWidth="4.5" strokeDasharray="9 4" />
+      <path d={river.current} stroke="#fff3c9" strokeWidth="6" />
+      <path d={river.current} stroke="#006c92" strokeWidth="3.5" />
+    </g>
+  </svg>;
+}
 
 const stopOf = (z: Zone) => stopNamed(z.name).at;
 const WHY: Record<Exclude<Ride, 'ok'>, string> = {
@@ -17,6 +37,9 @@ const WHY: Record<Exclude<Ride, 'ok'>, string> = {
 
 export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /** 面板的分頁列 */ head: ReactNode; save: SaveData; at: readonly [number, number]; /** 人在城鎮裡時，是哪一座 */ zone: Zone | null; target: Zone | undefined; onRide: (z: Zone) => void; /** 沿著大道自己走過去；人在城鎮裡時沒有 */ onWalk?: ((z: Zone) => void) | undefined }) {
   const [pick, setPick] = useState<Zone | null>(null), { progress } = save, [W, H] = kingdom.size;
+  const [chart, setChart] = useState<'map'|'terrain'|'river'>('map');
+  const topo=chart!=='map', compare=chart==='river';
+  const [probe, setProbe] = useState<readonly [number,number]>();
   const me = zone ? stopOf(zone) : at;
   const offers = onOffer(quests, progress).filter((q) => q.thread !== 'main').map((q) => ({ q, state: stateOf(q, progress) }));
   const road = !!zone || realm().byRoad(...at);
@@ -29,13 +52,34 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
   }).filter((s) => s.been || s.goal || (s.z.closed && !sealed(s.z, progress)));
   const info = pick && spots.find((s) => s.z.id === pick.id)!, ride = pick && rideTo(pick, zone?.id ?? null, road, progress), following = trackedOf(quests, progress);
   const css = ([x, y]: readonly [number, number]) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
+  const location = pick ? stopOf(pick) : probe ?? me;
+  const hidden = topo && realm().fade(...location) > .01;
+  const height = topo && !hidden && realm().isLand(...location) ? heights().elevation(...location) : 0;
+  const read = (x:number, y:number) => {
+    setPick(null);
+    // 縮成全圖後，一個螢幕像素可能跨過整個三角點。
+    const hill=towerHills.find(t=>Math.hypot(x-t.at[0],y-t.at[1])<=6);
+    const islet = Math.hypot(x-beacon[0],y-beacon[1])<=4;
+    setProbe(hill?.at ?? (islet ? beacon : benchmarks.find(([u,v])=>Math.hypot(x-u,y-v)<=8)) ?? [x,y]);
+  };
   return (
-    <section className="sheet map">{head}
-      <ZoomSheet me={me} size={kingdom.size} kmPerUnit={kingdom.geo.kmPerUnit}><img draggable={false} src={mapImage} alt="洛恩王國全圖" />
+    <section className="sheet map survey">{head}
+      <div className="atlas-tools charts" role="group" aria-label="選擇地圖">
+        <button type="button" aria-pressed={!topo} onClick={()=>setChart('map')}>王國全圖</button>
+        <button type="button" aria-pressed={chart==='terrain'} onClick={()=>setChart('terrain')}>等高線圖</button>
+        <button type="button" aria-pressed={compare} onClick={()=>{setPick(null);setProbe(undefined);setChart('river');}}>河道今昔</button>
+      </div>
+      <ZoomSheet focus={compare ? bend : undefined} onRead={topo ? read : undefined} me={me} size={kingdom.size} kmPerUnit={kingdom.geo.kmPerUnit}><img draggable={false} src={topo ? levels : mapImage} alt={topo ? "洛恩王國等高線圖" : "洛恩王國全圖"} />
+        {compare && <Channels/>}
         {spots.map((s) => <button key={s.z.id} type="button" className={`stop ${s.been ? 'been' : ''} ${pick === s.z ? 'on' : ''}`} style={css(stopOf(s.z))} aria-label={s.z.name} onClick={() => setPick(s.z)}>
           {s.goal ? <b className="main">！</b> : s.taken ? <b className="taken">！</b> : s.open ? <b className="open">？</b> : null}</button>)}
-        {realm().stations.filter((s) => progress.flags.includes(stampOf(s.id))).map((s) => <span key={s.id} className="camp" style={css(s.at)}>{s.name}</span>)}
+        {realm().stations.filter((s) => progress.flags.includes(stampOf(s.id))).map((s) => <span key={s.id} className="camp" style={css(s.isle ?? s.at)}>{s.name}</span>)}
+        {probe && !pick && <span className="probe" aria-label="測量點" style={css(probe)} />}
         <i style={css(me)} aria-label="你在這裡" /></ZoomSheet>
+      <p className="reading" aria-live="polite">{compare && !pick && !probe ? riverCaption : topo ?
+        hidden ? '白霧遮住了這一帶，先到別處量量看。' :
+        <>{pick?.name ?? (probe ? (benchmarks.some(p=>p===probe) ? '三角點' : '測量點') : '目前位置')}　海拔約 {Math.round(height)} 公尺<br/>{compare ? (riverHint(location, progress) ?? riverCaption) : probe || pick ? mapHint(location) : '點圖測高。低地每 50 公尺一條線，從 200 公尺起每 200 公尺一條。'}</> :
+        <>褐線是聯絡道，虛線是航線。<br/>切換等高線圖，看看哪段路沿著山腰走。</>}</p>
       {info && ride ? <div className="picked"><div><p><b>{info.z.name}</b></p><p className="soft">{[
           info.goal && (following?.zone === info.z.id ? `〈${following.title}〉還在等你` : '接下來的故事在這裡'),
           info.taken > 0 && !(info.goal && following?.zone === info.z.id && info.taken === 1) && `答應了 ${info.taken} 件事`, info.open > 0 && `有 ${info.open} 個人想找你幫忙`,

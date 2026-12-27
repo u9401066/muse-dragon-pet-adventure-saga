@@ -1,0 +1,60 @@
+import {expect,test} from 'bun:test';
+import {realm,roadPages,roadTraces} from '../../../src/ui/realm.ts';
+import {paceOf,STROLL,SCALE,type Pt} from '../../../src/engine/realm.ts';
+import {southRidge,saddle,southBasin,crater} from '../../../src/engine/landform/south.ts';
+import {rockFace} from '../../../src/engine/landform/relief.ts';
+
+const r=realm();
+const [x,y]=crater.center;
+const d=(a:Pt,b:Pt)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+
+// 使用手機每秒 30 格的步幅與沿路走轉彎半徑。於第一個路點接回原路網後即可結束。
+function walk(from:Pt,steps:Pt[]){
+  let here=from;
+  const stride=STROLL/SCALE/30;
+  for(const p of steps){
+    for(let n=0;d(here,p)>.55;n++){
+      const t=stride/d(here,p);
+      const next=r.step(...here,(p[0]-here[0])*t,(p[1]-here[1])*t);
+      if((next.x===here[0] && next.y===here[1]) || n>5000) throw Error(`${from} 卡在 ${here}，目的地 ${p}`);
+      here=[next.x,next.y];
+    }
+  }
+  return here;
+}
+
+test('南嶺埡口和環形谷南口雙向可走，兩側岩面阻擋，舊存檔就近落在岩腳',()=>{
+  const passages:[Pt,Pt][]=[[[390,1130],[420,1170]],[crater.center,[x,y+45]]];
+  for(const [a,b] of passages){
+    expect(d(walk(a,[b]),b)).toBeLessThan(.56);
+    expect(d(walk(b,[a]),a)).toBeLessThan(.56);
+  }
+  for(const at of [...southRidge,[x,y-30] as Pt,[x-30,y] as Pt,[x+30,y] as Pt]){
+    expect(r.ground(...at)).toBe('^');
+    const foot=r.settle(...at);
+    expect(d(foot,at)).toBeLessThanOrEqual(8);
+    expect(paceOf(r.ground(...foot))).toBeGreaterThan(0);
+    expect(r.settle(...foot)).toEqual(foot);
+  }
+});
+
+test('同一組山腳輪廓決定岩地、石壁及碰撞，舊路、故事、觀察牌及航道仍在山外',()=>{
+  for(const [a,b] of [[405,1150],[818,1144]] as Pt[]){
+    for(let u=a-32;u<=a+32;u++) for(let v=b-32;v<=b+32;v++)
+      if((r.massif(u,v)>.5)!==(r.ground(u,v)==='^')) throw Error(`岩地與腳點不符 ${u},${v}`);
+  }
+  for(const line of [...r.roads.lines,...r.trails.lines]) expect(line.every(p=>rockFace(...p)===0)).toBe(true);
+  for(const {at} of [...r.stops,...r.stations,...r.spots,...roadPages,...roadTraces])
+    expect(rockFace(...at)).toBe(0);
+});
+
+test('從谷底、山腳、埡口與鏡湖南岸按沿路走，縮減路點後也能走回路上',()=>{
+  for(const p of [crater.center,southBasin,saddle,[420,1115],[322,1115],[350,1080],[393,1065],[305,1133],
+    [x-21,y-3],[x+21,y+1],[x,y-19],[x+4,y+30],...southRidge.map(p=>r.settle(...p))] as Pt[]){
+    const route=r.route(p,[600,800]).filter((_,i)=>i%2===0);
+    const join=route.findIndex(a=>r.ground(...a)==='=');
+    expect(join,String(p)).toBeGreaterThanOrEqual(0);
+    const q=walk(p,route.slice(0,join+1));
+    expect(r.verge(...q)).toBeLessThan(.75);
+  }
+});

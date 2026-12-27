@@ -4,6 +4,7 @@
  * 地點座標唯一來源：src/content/maps/kingdom.json；改地點先改那份資料再重畫。
  * 同時輸出可走動的地形格 src/content/maps/kingdom-terrain.json，圖與碰撞永遠一致。
  * 用法：bun run scripts/maps/draw-kingdom.ts <輸出.svg> [--walk]
+ * bun run scripts/maps/draw-kingdom.ts --old-river 只印出故道點列，供比對 kingdom-shape.json。
  * --walk：行走用的底圖，不印地名（地名由遊戲以固定大小疊上去）
  * 轉成 webp 時需安裝「霞鶩文楷 TC」（OFL 授權），做法見 docs/world-map.md。
  */
@@ -85,10 +86,24 @@ const coasts = [land, ...isles].map((p) => path(p, true)).join('');
 // ── 水系：墨水河、灰河新道與故道、湖 ───────────────
 const ink = curve(rough([[455, 440], [405, 545], [372, 640], [318, 730], [262, 800], [205, 850], [150, 830], [96, 850]], 10, 1));
 const newRiver = curve(rough([[790, 610], [835, 760], [868, 900], [862, 1010], [905, 1075], [985, 1055], [1090, 1040]], 9, 1));
-const oldRiver = curve(rough([[868, 900], [930, 960], [985, 1080], [955, 1160], [900, 1200], [905, 1262]], 9, 1));
+// 兩段故事各有現地證物。故道經過舊渡口的船、東橋斷墩，再向南入海。
+// 保持五段中點位移，避免共用亂數種子讓後面的現河、道路與海岸跟著漂移。
+const plain = K.regions.find(g => g.id === 'old-riverbed')!.stops;
+const [fx, fy] = plain.find(s => s.name === '舊渡口')!.at as P;
+const pier = plain.find(s => s.name === '東橋遺址')!.at as P;
+const oldBanks = rough([[868, 900], [fx + 1, fy], [893, 990], pier, [900, 1200], [905, 1262]], 7, 1);
+oldBanks[1] = [880, 925]; // 分流後向東繞一個彎，與今河錯開
+const oldRiver = curve(oldBanks);
+const flat = (pts: P[]) => pts.map((p) => p.map((n) => Math.round(n * 10) / 10));
+if (process.argv[2] === '--old-river') {
+  console.log(JSON.stringify(flat(oldRiver)));
+  process.exit(0);
+}
 const castleRiver = curve(rough([[620, 470], [680, 600], [668, 720], [690, 800], [645, 900], [660, 1010], [630, 1138]], 10, 1));
 const lakeStream = curve([[318, 730], [330, 860], [300, 960], [300, 1010]]);
 const lake = rough([[235, 1035], [290, 1005], [350, 1022], [372, 1058], [320, 1090], [255, 1082]], 10, 3, true);
+// 玻璃匠村立在東岸。沿著進村路西側收回岸線，不能讓湖水淹過村址。
+lake.splice(19, 14, ...[[355.2,1034],[352,1039],[345.8,1045],[338.4,1051],[332,1054],[326,1059],[324,1065],[321,1071],[321,1076],[319.2,1082],[316,1086]] as P[]);
 const rivers = [ink, newRiver, castleRiver, lakeStream];
 
 // ── 道路：城堡往外，一站一站走深 ─────────────
@@ -278,7 +293,7 @@ const big = (d: string, t: string, id: string, size = 50, sp = 18) =>
 text += big('M300 412Q560 330 830 412', '銀脊山脈', 'n1', 54, 46) + big('M95 640Q200 585 330 618', '低語林', 'n2', 50, 20)
   + big('M842 530Q950 507 1080 534', '風切高原', 'n3', 42, 10) + big('M825 1165Q950 1188 1085 1150', '舊河原', 'n4', 46, 22) + big('M690 1300Q800 1338 915 1306', '三燈灣', 'n5', 48, 18);
 const it = (x: number, y: number, t: string, rot: number, sp = 8) => label(x, y, t, 24, { c: '#5b4a33', sp, rot });
-text += it(398, 622, '墨水河', -66, 2) + it(822, 762, '灰河', 74) + it(926, 928, '故道', 42, 2) + it(300, 1052, '鏡湖', 0, 2) + it(250, 1540, '長風海', -6, 30) + it(1050, 760, '東海', 78, 14);
+text += it(398, 622, '墨水河', -66, 2) + it(822, 762, '灰河', 74) + it(860, 1132, '故道', 83, 2) + it(300, 1052, '鏡湖', 0, 2) + it(250, 1540, '長風海', -6, 30) + it(1050, 760, '東海', 78, 14);
 
 // ── 經緯線 ─────────────────────────────────
 // 1 單位 = 0.25 公里。本初子午線通過長明塔；長明城位於北緯 42 度。
@@ -376,7 +391,6 @@ for (let y = CELL / 2; y < H; y += CELL) {
   rows.push(row);
 }
 // 行走世界（src/engine/realm.ts）用的地理形狀：海岸、河、路與森林的折線，單位和座標都與全圖相同
-const flat = (pts: P[]) => pts.map((p) => p.map((n) => Math.round(n * 10) / 10));
 const shape = { land: flat(land), isles: isles.map(flat), lake: flat(lake), rivers: rivers.map(flat), oldRiver: flat(oldRiver), cliffs: cliffs.map(flat), forest, roads: roads.map((x) => ({ id: x.id, pts: flat(x.pts) })), lanes: lanes.map(flat) };
 writeFileSync('src/content/maps/kingdom-shape.json', '{\n' + Object.entries(shape).map(([k, v]) => `"${k}": ${JSON.stringify(v)}`).join(',\n') + '\n}\n');
 writeFileSync('src/content/maps/kingdom-terrain.json', JSON.stringify({ cell: CELL, terrain: rows }, null, 1) + '\n');

@@ -1,3 +1,7 @@
+import { wind, watercourses } from './landform/wind.ts';
+import { rockFace, nearbyFoot, shoreEntry, approachByPass } from './landform/relief.ts';
+import connectors from '../content/maps/kingdom-crossroads.json';
+import { expandRoad, type Corridor, type Crossroad } from './crossroads.ts';
 import { aroundGate } from './avenue.ts';
 /**
  * 能走進去的王國：由全圖的同一份地理（kingdom-shape.json）算出河岸、路面、山腳與森林。
@@ -32,28 +36,6 @@ export function sample(x: number, y: number, seed: number): number {
   return ((a ^ (a >>> 16)) >>> 0) / 4294967296;
 }
 export const length = (p: readonly Pt[]): number => p.reduce((s, q, i) => (i ? s + hypot(q[0] - p[i - 1]![0], q[1] - p[i - 1]![1]) : 0), 0);
-
-/** 把粗折線補成平滑的彎路：Catmull-Rom 取樣，再加一點蜿蜒；靠近 still 的地方不晃，站口才對得準 */
-function wind(line: readonly Pt[], seed: number, amp: number, still: readonly Pt[], closed = false): Pt[] {
-  // 先抽稀：原圖每 10 單位一點，直接放大會看到折角
-  const src: Pt[] = [line[0]!];
-  for (const p of line) { const q = src.at(-1)!; if (hypot(p[0] - q[0], p[1] - q[1]) > 9) src.push(p); }
-  if (!closed) { if (src.length > 1) src.pop(); src.push(line.at(-1)!); }
-  const n = src.length, at = (i: number) => (closed ? src[(i + n) % n]! : src[clamp(i, 0, n - 1)]!), out: Pt[] = [];
-  let gone = 0;
-  for (let i = 0; i < (closed ? n : n - 1); i++) {
-    const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)], len = hypot(c[0] - b[0], c[1] - b[1]) || 1, steps = Math.ceil(len / 1.1);
-    for (let j = 0; j < steps; j++) {
-      const t = j / steps, q = (k: 0 | 1) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t ** 3);
-      const x = q(0), y = q(1), s = gone + len * t, near = still.length ? min(...still.map((p) => hypot(p[0] - x, p[1] - y))) : 99;
-      const off = amp * smooth(near / 9) * (1.5 * sin(s / 13 + seed) + 0.8 * sin(s / 5.3 + seed * 2.7));
-      out.push([x - ((c[1] - b[1]) / len) * off, y + ((c[0] - b[0]) / len) * off]);
-    }
-    gone += len;
-  }
-  if (!closed) out.push(src.at(-1)!);
-  return out;
-}
 
 interface Seg { a: Pt; b: Pt; line: number }
 export interface Hit { d: number; /** 最近點 */ at: Pt; /** 折線走向（弧度） */ angle: number; line: number }
@@ -121,6 +103,7 @@ export class Realm {
   /** 白霧退到第幾步，見 MIST */
   private mist = 0;
   readonly roads: Lines;
+  readonly crossroads: readonly Crossroad[];
   readonly rivers: Lines;
   readonly coast: Lines;
   readonly trails: Lines;
@@ -139,7 +122,7 @@ export class Realm {
   /** 大道旁的小站；海上的蓋在自己的小島上 */
   readonly stations: readonly (Station & { isle: Pt | null })[];
 
-  constructor(readonly k: Kingdom, shape: Shape, private grid: Terrain, stations: readonly Station[] = [], waterAt?: (r: Realm) => (x: number, y: number) => boolean) {
+  constructor(readonly k: Kingdom, shape: Shape, private grid: Terrain, stations: readonly Station[] = [], waterAt?: (r: Realm) => (x: number, y: number) => boolean, routes: readonly Corridor[] = connectors) {
     const center: Pt = [k.center.at[0], k.center.at[1]];
     this.stops = [k.center, k.practice, ...k.villages, ...k.regions.flatMap((r) => r.stops)].map((s) => ({ name: s.name, at: [s.at[0], s.at[1]] as Pt }));
     this.near = this.stops;
@@ -157,15 +140,17 @@ export class Realm {
     // 往灰渡的路一直都在，只是蓋在白霧底下
     const gate = trunk.near(this.far[0]!.at[0], this.far[0]!.at[1], 60);
     if (gate) lines.push(wind([gate.at, ...this.far.slice(gate.d < 3 ? 1 : 0).map((s) => s.at)], 11, 0.9, [gate.at, ...this.far.map((s) => s.at)]));
-    this.roads = new Lines(lines);
+    // 聯絡道列在所有舊路之後，保留五區大道、海岸線及橋的序號。只建一次完整的格狀索引。
+    this.crossroads = routes.map(expandRoad);
+    this.roads = new Lines([...lines, ...this.crossroads.map(r=>r.pts)]);
     const shores = [shape.land, ...shape.isles].map((p) => wind(p, 3.3, 0.5, [], true)), main = new Area(shores);
     this.stations = stations.map((s) => { const hit = this.roads.near(s.at[0], s.at[1], 12), at: Pt = hit ? hit.at : [s.at[0], s.at[1]]; return { ...s, at: [at[0], at[1]] as [number, number], isle: main.has(at[0], at[1]) ? null : [at[0], at[1] - 8.4] as Pt }; });
     const isles = this.stations.flatMap((s, i) => (s.isle ? [Array.from({ length: 34 }, (_, n) => { const a = (n / 34) * Math.PI * 2, r = 6.6 + 0.7 * sin(a * 3 + i) + 0.4 * sin(a * 5 + i * 2); return [s.isle![0] + Math.cos(a) * r, s.isle![1] + sin(a) * r * 0.72] as Pt; })] : []));
     this.land = new Area([...shores, ...isles]);
     this.coast = new Lines([...shores, ...isles], true);
-    const tarn = wind(shape.lake, 5, 0.35, [], true);
+    const { lake: tarn, rivers } = watercourses(shape);
     this.tarn = new Area([tarn]);
-    this.rivers = new Lines([...shape.rivers.map((r, i) => wind(r, i * 3.1 + 2, 0.8, [])), [...tarn, tarn[0]!]]);
+    this.rivers = new Lines([...rivers, [...tarn, tarn[0]!]]);
     this.dry = new Lines([wind(shape.oldRiver, 6, 0.8, [])]);
     this.cliffs = new Lines(shape.cliffs.map((c, i) => wind(c, i + 5, 0.7, [])));
     this.woods = new Area([wind(shape.forest, 9, 2, [], true)]);
@@ -243,7 +228,7 @@ export class Realm {
   massif(x: number, y: number): number {
     const c = this.grid.cell, u = x / c - 0.5, v = y / c - 0.5, i = floor(u), j = floor(v), at = (a: number, b: number) => (this.grid.terrain[b]?.[a] === '^' ? 1 : 0), s = u - i, t = v - j;
     const m = (at(i, j) * (1 - s) + at(i + 1, j) * s) * (1 - t) + (at(i, j + 1) * (1 - s) + at(i + 1, j + 1) * s) * t;
-    return m && m + 0.1 * sin(x * 1.3) * Math.cos(y * 1.1);
+    return max(rockFace(x,y),m && m + 0.1 * sin(x * 1.3) * Math.cos(y * 1.1));
   }
   /** 驛馬只走大道：路旁、航線上或城鎮邊才叫得到 */
   byRoad(x: number, y: number): boolean { return this.verge(x, y, 4) < 3 || this.ground(x, y) === 'b' || this.stops.some((s) => hypot(s.at[0] - x, s.at[1] - y) < 8); }
@@ -281,6 +266,8 @@ export class Realm {
   /** 站得住的地方；舊存檔可能停在現在的水裡或山裡，挪到最近的路上 */
   settle(x: number, y: number): [number, number] {
     if (paceOf(this.ground(x, y))) return [x, y];
+    const foot=nearbyFoot(x,y);
+    if (foot && paceOf(this.ground(...foot))) return foot;
     let best: Pt = this.stops[0]!.at, d = Infinity;
     for (const l of this.roads.lines) for (const p of l) { const e = hypot(p[0] - x, p[1] - y); if (e < d && paceOf(this.ground(p[0], p[1]))) { d = e; best = p; } }
     return [best[0], best[1]];
@@ -351,7 +338,9 @@ export class Realm {
       }
       return b;
     };
-    const a = nearest(from), z = nearest(to), dist = new Float64Array(pts.length).fill(Infinity), prev = new Int32Array(pts.length).fill(-1), open = new Set([a]);
+    const start=nearest(from),water=(x:number,y:number)=>this.ground(x,y)==='~';
+    const shore=shoreEntry(from,pts[start]!,water);
+    const a = shore ? nearest(shore) : start, z = nearest(to), dist = new Float64Array(pts.length).fill(Infinity), prev = new Int32Array(pts.length).fill(-1), open = new Set([a]);
     dist[a] = 0;
     while (open.size) {
       let i = -1; for (const j of open) if (i < 0 || dist[j]! < dist[i]!) i = j;
@@ -360,6 +349,6 @@ export class Realm {
     }
     if (a !== z && prev[z]! < 0) return [];
     const way: Pt[] = []; for (let i = z; i >= 0; i = prev[i]!) way.push(pts[i]!);
-    return way.reverse();
+    return approachByPass(from,way.reverse(),water);
   }
 }

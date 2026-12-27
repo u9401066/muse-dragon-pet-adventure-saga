@@ -1,3 +1,5 @@
+import { pictures } from './nature/pictures.ts';
+import { onTheRoad } from './nature/trail.ts';
 import { visits } from '../../assets/maps/ways070/visits.ts';
 import { WAYSIDE } from './art-list.ts';
 import { waterAt } from '../../assets/map/banks054/channel.ts';
@@ -22,19 +24,20 @@ export const stations = stationFileSchema.parse(stationsJson).stations;
 export const { waysides, past } = waysideFileSchema.parse(waysidesJson);
 // 追花的蜂車與白夾子的螃蟹沿用舊的手札旗標與小註，地圖各只擺一張圖。
 export interface RoadPage {
-  id: string; name: string; action: string; look: string; topic?: string; note: string; url: string;
+  id: string; region: string; name: string; action: string; look: string; topic?: string; note: string; url: string;
   at: [number, number]; art: [number, number]; tall: number | null; reach?: number;
 }
 const originals = new Map(waysides.map(w => [w.id, w]));
 const visitsById = new Map(visits.map(v => [v.id, v]));
-export const roadPages: RoadPage[] = [
+export const originalPages: RoadPage[] = [
   ...waysides.filter(w => !visitsById.has(w.id)).map(w => ({ ...w, action: '看看' + w.name, url: WAYSIDE[w.id]! })),
   ...visits.map(v => {
     const old = originals.get(v.id);
     return { ...v, name: v.action.slice(1), look: old?.look ?? v.look, note: old?.note ?? v.note ?? '' };
   }),
 ];
-/** 從路上撤下的舊牌子：只給手札用 */
+export const roadPages = [...originalPages, ...onTheRoad(pictures)];
+/** 從路上撤下的舊牌子，只給手札用。 */
 export const pastPages = past.map((w) => ({ ...w, url: WAYSIDE[w.id]! }));
 export const pageAt = new Map(roadPages.map(w => [w.id, w]));
 export const lookedAt = (id: string) => `saw:way-${id}`;
