@@ -1,3 +1,4 @@
+import { bankSurvey } from './bank-survey.ts';
 import { Geology } from './Geology.tsx';
 import { MountainSlip } from './MountainSlip.tsx';
 import { alpineLake, tarnCenter } from '../engine/landform/alpine.ts';
@@ -89,6 +90,10 @@ export function Geography({at,name,locate,summit,peaks}:{peaks:boolean;at:Pt;nam
     <h3>山擋住了路，怎麼過去？</h3>
     {defiles.filter(p=>!r.fade(...p.at)).map(p=><details key={p.name}><summary>{p.name}　{p.kind==='短隧道'?'短隧道勘查':p.kind}</summary>
       <p>{p.note}</p><button type="button" onClick={()=>locate(p.at)}>到圖上找　›</button></details>)}
+    <details><summary>河邊的舊路怎麼斷了？</summary>
+      <p>車夫在崩塌處前面留下了記號。從岸上看，看看山壁或溪水擋住了哪一段路。讀過的線索會收進手札。</p>
+      {bankSurvey.filter(p=>!r.fade(...p.at)).map(p=><button type="button" key={p.id} onClick={()=>locate(p.at)}>{p.name}　›</button>)}
+    </details>
     <h3>湖水往哪裡去？</h3>
     <p>墨水河有一股水往南流進鏡湖。沿著湖岸往西找，兩邊的山坡之間有一道缺口，湖水從這裡流了約 32 公里才到海邊。</p>
     <button type="button" onClick={()=>locate(outletPath[3]!)}>到西岸找出湖口　›</button>

@@ -1,3 +1,5 @@
+import {bankPaths} from '../../map/roads074/bank-paths.ts';
+import {bankSurvey} from '../../../src/ui/bank-survey.ts';
 /** bun assets/ref/ways070/check.ts。以實際圖檔檢查路肩，並依 KingdomScene 的取樣頻率重播沿路走。 */
 import '../../../src/ui/packs-all.ts';
 import { strict as assert } from 'node:assert';
@@ -15,6 +17,7 @@ import { PER_METER, PERSON_FOOT } from '../../map/scale.ts';
 const r = realm().retreat(3), ids = new Set(visits.map(v => v.id));
 const nature=roadPages.filter(p=>p.id.startsWith('nature-'));
 const marks = [
+  ...bankSurvey.map(v=>({id:v.id,at:v.at,reach:v.reach,view:{at:v.art}})),
   ...nature.map(v=>({id:v.id,at:v.at,reach:v.reach,view:{at:v.art}})),
   ...visits.map(v => ({ id: v.id, at: v.at, reach: v.reach, view: { at: v.art } })),
   ...waysides.filter(w => !ids.has(w.id)).map(w => ({ id: w.id, at: w.at })),
@@ -106,6 +109,24 @@ for(const fps of [30,60]) for(const reverse of [false,true]) {
     assert(stops.some(s=>dist(s.at,to)<3.6 && found.has(s.name)), '終點沒有按鈕 '+to);
   }
   console.log(fps,reverse?'回程':'去程',seen.size,'處，間隔秒數',shortest.toFixed(2),longest.toFixed(2));
+  // 野外踏查須自己離開大道，分開重播，不能用支線補大道的互動間隔。
+  for(const site of bankSurvey){
+    assert(!seen.has(site.id),site.name+' 誤觸大道');
+    const legs=bankPaths[site.id]!.slice(0,-1).concat([site.art]);
+    if(reverse)legs.reverse();
+    const speed=STROLL/SCALE/fps;
+    let [x,y]=legs[0]!,frame=0;
+    for(const [a,b] of legs.slice(1)){
+      while(Math.hypot(a-x,b-y)>.05){
+        const d=Math.hypot(a-x,b-y),s=Math.min(speed,d)/d;
+        const p=r.step(x,y,(a-x)*s,(b-y)*s);
+        x=p.x;y=p.y;
+        if(frame%Math.ceil(fps*.14)===0&&nearestMark(marks,x,y)?.id===site.id)seen.add(site.id);
+        assert(++frame<600*fps,site.name+' 無法到達');
+      }
+    }
+    assert(seen.has(site.id),site.name);
+  }
   assert.deepEqual(seen,pageIds);
   assert(longest<=30);
 }

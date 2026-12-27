@@ -1,3 +1,6 @@
+import {bankPaths} from './bank-paths.ts';
+import {bankSurvey} from '../../../src/ui/bank-survey.ts';
+import {paceOf} from '../../../src/engine/realm.ts';
 import {expect,test} from 'bun:test';
 import {kingdom,terrain} from '../../../src/ui/content.ts';
 import shape from '../../../src/content/maps/kingdom-shape.json';
@@ -67,5 +70,30 @@ test('沿線觀察點有足夠路肩，從聚落到聚落的互動間隔不超�
     expect(Math.min(...gaps),name).toBeGreaterThan(15);
     expect(Math.max(...gaps),name).toBeLessThanOrEqual(30);
     expect(Math.max(...gaps)-Math.min(...gaps),name).toBeGreaterThan(1);
+  }
+});
+
+test('河岸崩塌處只在舊路盡頭調查，能從大道走進去也走得回來',()=>{
+
+  const all=[...roadPages.map(w=>({...w,view:{at:w.art}})),...roadTraces];
+  for(const site of bankSurvey){
+    const path=bankPaths[site.id]!,end=path.at(-1)!;
+    expect(current.ground(...path[0]!)).toBe('=');
+    expect(path.at(-2)).toEqual(site.at);
+    expect(current.ground(...end)).toBe(site.id==='bank-ink-scar'?'^':'~');
+    for(const at of [site.at,site.art]){
+      expect(nearestMark(all,...at)?.id).toBe(site.id);
+      expect(paceOf(current.ground(...at))).toBeGreaterThan(0);
+    }
+    const walk=path.slice(0,-1).concat([site.art]);
+    for(const way of [walk,[...walk].reverse()])for(let i=1;i<way.length;i++){
+      const [x,y]=way[i-1]!,[a,b]=way[i]!,n=Math.ceil(20*Math.hypot(a-x,b-y));
+      let pos={x,y};
+      for(let j=1;j<=n;j++){
+        const pace=paceOf(current.ground(pos.x,pos.y));
+        pos=current.step(pos.x,pos.y,(a-x)/(n*pace),(b-y)/(n*pace));
+      }
+      expect(Math.hypot(pos.x-a,pos.y-b),site.name).toBeLessThan(.001);
+    }
   }
 });

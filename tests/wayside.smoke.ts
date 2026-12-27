@@ -45,6 +45,7 @@ test('牌子上不寫臺灣的真實地名，留給手札小註', () => {
 
 import { visits } from '../assets/maps/ways070/visits.ts';
 import { nearestMark } from '../assets/maps/ways070/near.ts';
+import { bankSurvey } from '../src/ui/bank-survey.ts';
 import { observations } from '../src/ui/nature/marks.ts';
 import { lookedAt, pageAt, originalPages, past, pastPages, roadPages } from '../src/ui/realm.ts';
 
@@ -53,7 +54,9 @@ test('68 處見聞共用地圖和手札的圖。蜂車與招潮蟹沿用原紀�
   expect(visits).toHaveLength(68);
   expect(roadPages.length).toBe(pageAt.size);
   expect(originalPages.length).toBe(waysides.length + 66);
-  expect(pageAt.size).toBe(originalPages.length + observations.length);
+  expect(bankSurvey).toHaveLength(3);
+  expect(pageAt.size).toBe(originalPages.length + observations.length + bankSurvey.length);
+  for (const mark of bankSurvey) expect(pageAt.get(mark.id)).toBe(mark);
   for (const v of visits) {
     const w = pageAt.get(v.id)!;
     expect(w.url).toBe(v.url);
