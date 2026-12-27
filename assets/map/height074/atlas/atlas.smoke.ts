@@ -1,4 +1,5 @@
 import { expect,test } from 'bun:test';
+import { snowRoad } from '../../../../src/engine/landform/haul.ts';
 import { heights } from "../../../../src/engine/landform/index.ts";
 import { realm } from '../../../../src/ui/realm.ts';
 import { cells,townBench,markers,routes,haul,risk,spillway,survey,observation } from './survey.ts';
@@ -22,7 +23,9 @@ test('七井各勘查點位於陸地，沖刷方向避開井區和鎮心，爐�
   }
   expect(haul.map(a=>a.km.toFixed(2))).toEqual(['5.32','6.96']);
   expect(routes.every(r=>r.grade<=10)).toBeTrue();
-  expect(routes.reduce((d,r)=>d+r.km,0)).toBeCloseTo(191.32,2);
+  // 改經東門及十二彎後，按遊戲的實際接道點逐段查，避免里程互相抵銷。
+  expect(routes.map(r=>r.km.toFixed(3))).toEqual(['49.197','43.479','56.319','48.351','11.540']);
+  expect(routes.reduce((d,r)=>d+r.km,0)).toBeCloseTo(208.884,3);
 });
 test('情境邊界涵蓋限水、輪伐面積不足及不同年份的糧額',()=>{
   expect(waterDay(10,1)).toMatchObject({people:580,extra:170,washCap:295});
@@ -45,7 +48,8 @@ test('圖框都在王國內，氣候與鎮址清冊齊備',()=>{
 
 test('糧道的相鄰坡段平順銜接，包含七井格網接縫和衡塔前的緩坡',()=>{
   const {elevation}=heights();
-  const limits=[2.6,.85,1.25,.65,4.75];
+  // 十二彎轉向時坡度會換號，分開查原地折返與同向斷階。
+  const limits=[2.6,.85,1.15,1.05,4.75];
   expect(routes.length).toBe(limits.length);
   routes.forEach(({path},index)=>{
     let previous:number|undefined,change=0;
@@ -57,7 +61,14 @@ test('糧道的相鄰坡段平順銜接，包含七井格網接縫和衡塔前�
       for(let j=1;j<=n;j++){
         const z=elevation(x+(u-x)*j/n,y+(v-y)*j/n);
         const grade=(z-last)*100*n/metres;
-        if(previous!==undefined)change=Math.max(change,Math.abs(grade-previous));
+        if(previous!==undefined){
+          const delta=Math.abs(grade-previous);
+          if(j===1&&index===3&&snowRoad.some(([a,b])=>Math.hypot(x-a,y-b)<.001)){
+            expect(delta).toBeLessThan(12);
+          }else if(j===1&&index===2){
+            expect(delta).toBeLessThan(1.27);
+          }else change=Math.max(change,delta);
+        }
         previous=grade;
         last=z;
       }

@@ -16,7 +16,7 @@ export const markers:Record<string,Pt>={
   '瘦羊縫':[792.4,1118.4],'風磨勘查點':[753,701],
   '上坡井區勘查':[449,516],'礦露頭勘查':[458.5,518.5],
   '洗礦回水勘查':[452,525],'爐場勘查':[459,532],'炭林勘查中心':[481,548],
-  '北倉坑口勘查':[565,305],'北倉爐場勘查':[591,344],
+  '北倉坑口勘查':[565,305],'北倉爐場勘查':[596,342],
 };
 const places=[k.center,...k.regions.flatMap(a=>a.stops),...k.villages,k.practice,k.finale,...k.later.filter(p=>!p.within)];
 for(const p of places)markers[p.name]=p.at as unknown as Pt;
