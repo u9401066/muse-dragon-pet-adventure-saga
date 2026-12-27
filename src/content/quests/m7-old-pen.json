@@ -215,8 +215,8 @@
     },
     "b02": {
       "type": "narration",
-      "text": "第三道田埂過去，就沒有了。那裡白得很平，像有人把一張紙的那一半還沒有畫完。二月的時候，它還在山的那一邊，站在這裡看不到。",
-      "en": "After the third path, there's nothing. It's flat and white, as if somebody had stopped halfway through a drawing. In February it was still behind the hills. You couldn't see it from here.",
+      "text": "第三道田埂外面，少了一塊。大概兩間屋子那麼大，白得很平，像一張畫有一塊還沒有畫。上個星期它自己白掉的，不會走，也不會長大。種田的人在四周釘了木樁，拉了繩子。",
+      "en": "Outside the third path, a piece is missing. It's as big as two houses, flat and white, like an empty place in a drawing. It turned white by itself last week. It doesn't move, and it doesn't grow. The farmers have put posts and a rope around it.",
       "listen": "flat",
       "next": "b03"
     },
@@ -390,8 +390,8 @@
     "b14": {
       "type": "line",
       "speaker": "cyrus",
-      "text": "你們的辦法，我想過了，是行得通的。……可是會很累，也不一定寫得完。明天起，我四十個學徒，一個字一個字，念懂了才抄。三個月。八月三十一日以前，我會有一本全對的。",
-      "en": "I've thought about your way, and it can work. But it will wear you out, and you may not finish. From tomorrow I'll have forty pupils copying, and they'll copy nothing they don't understand. It will take three months. Before the thirty-first of August I'll have a whole book, with no mistakes in it.",
+      "text": "你們的辦法，我想過了，是行得通的。……可是會很累，也不一定寫得完。我那一本，從頭來過，本來要抄到十一月。明天起，書塔四十個學徒全部坐下來一起抄，一個字一個字，念懂了才寫。三個月就夠。八月三十一日以前，我會有一本全對的。",
+      "en": "I've thought about your way, and it can work. But it will wear you out, and you may not finish. My book had to start again, and it was going to take until November. From tomorrow all forty pupils will copy it together, and they'll copy nothing they don't understand. Three months will be enough. Before the thirty-first of August I'll have a whole book, with no mistakes in it.",
       "next": "b15"
     },
     "b15": {
@@ -403,7 +403,7 @@
     },
     "b15a": {
       "type": "narration",
-      "text": "他把書翻開給你看。你看了兩頁，三頁，一個錯字也找不到。字的旁邊還用很淡的鉛筆寫著小布問過的問題，寫了又擦掉，他說印乾淨的時候那些不會留。",
+      "text": "他把書翻開給你看。你看了兩頁，三頁，一個錯字也找不到。字的旁邊還用很淡的鉛筆寫著小布問過的問題，寫了又擦掉，他說重抄乾淨的時候，那些不會留。",
       "en": "He opens the book for you. You read two pages, and then a third, and you can't find one mistake. Beside the words, in very light pencil, he has written the questions that Little Bu asked. They won't be in the clean copy, he says.",
       "listen": "pencil",
       "next": "b15b"

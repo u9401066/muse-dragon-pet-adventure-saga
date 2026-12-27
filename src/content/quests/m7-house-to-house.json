@@ -150,8 +150,8 @@
     "a10": {
       "type": "line",
       "speaker": "joyi",
-      "text": "喬依。……上次你說的那個，我沒有照做。我回家以後，跟我媽媽三天沒有說話。",
-      "en": "Joyi. I didn't do what you said last time. I went home, and I didn't speak to my mother for three days.",
+      "text": "喬依。……上次你答的那一題，是我媽媽要問的，不是我要問的。我回家以後，跟我媽媽三天沒有說話。",
+      "en": "Joyi. The question you answered last time was my mother's. It wasn't mine. I went home, and I didn't speak to her for three days.",
       "next": "a11"
     },
     "a11": {

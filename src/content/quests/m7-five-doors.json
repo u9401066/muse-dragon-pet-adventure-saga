@@ -117,8 +117,8 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "text": "你去還炭筆的時候，貓在麵包店門口擦背。就是汀娜家那隻貓，牠把背貼在門板最底下，從左邊擦到右邊，草給牠壓倒了，露出後面一塊木板。木板上還有字。",
-      "en": "You went to give the charcoal back. The town cat was rubbing its back along the bottom of a door. It pushed the grass down, and behind the grass there was more writing.",
+      "text": "你去還炭筆的時候，小龍在麵包店門口學貓。牠找到門板最底下，貓擦背擦得發亮的那一塊，把自己的背貼上去，從左邊擦到右邊，草給牠壓倒了，露出後面一塊木板。木板上還有字。",
+      "en": "You went to give the charcoal back. The dragon was playing cat at the bakery door. It had found the shiny place at the bottom where cats used to rub, so it rubbed its own back there. The grass went down, and behind it there was more writing.",
       "next": "a02"
     },
     "a02": {
@@ -551,8 +551,8 @@
     },
     "d11": {
       "type": "narration",
-      "text": "她替你把五張紙疊好，用自己的手帕包起來。你想了一下，把手帕又打開，拿出渡口那一張，走到柱子旁邊。天快要黑了，羅德元帥還站在那裡，哈根替他點了一盞燈，放在腳邊。",
-      "en": "She wrapped the five papers in her own handkerchief. You thought for a moment, opened it again, and took out the ferry paper. It was almost dark. Marshal Rhodes still stood by the post, with a lamp at his feet.",
+      "text": "她替你把五張紙疊好，用自己的手帕包起來。你想了一下，把手帕又打開，拿出渡口那一張，走到柱子旁邊。太陽斜了，柱子那一邊已經照不到光。羅德元帥還站在那裡，哈根替他點了一盞燈，放在腳邊。",
+      "en": "She wrapped the five papers in her own handkerchief. You thought for a moment, opened it again, and took out the ferry paper. The post was already in shadow. Marshal Rhodes still stood by the post, with a lamp at his feet.",
       "next": "d12"
     },
     "d12": {
@@ -589,8 +589,8 @@
     },
     "d13b": {
       "type": "narration",
-      "text": "你把紙收回手帕裡。他聽見紙的聲音，問你手上是什麼。你說是一封信，二月再給您。「好。」他說，「你叫哈根提醒我。跟他說，不管我那天早上問什麼，都要叫我去。」",
-      "en": "You put it back. He heard the paper and asked what it was. \"A letter,\" you said. \"I will give it to you in February.\" \"Good,\" he said. \"Tell Hagen to remind me. Whatever I say that morning, make me go.\"",
+      "text": "你把紙收回手帕裡。他聽見紙的聲音，問你手上是什麼。你說是一封信，等另外四位也到齊了，再給您。「好。」他說，「你叫哈根提醒我。跟他說，不管我那天早上問什麼，都要叫我去。」",
+      "en": "You put it back. He heard the paper and asked what it was. \"A letter,\" you said. \"I will give it to you when the other four are here.\" \"Good,\" he said. \"Tell Hagen to remind me. Whatever I say that morning, make me go.\"",
       "next": "d14"
     },
     "d14": {
