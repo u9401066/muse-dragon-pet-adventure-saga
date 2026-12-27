@@ -1,3 +1,5 @@
+import { stoneObject } from '../../../src/engine/stones.ts';
+import { stoneAt } from '../../../src/ui/content.ts';
 import { workshops } from '../craft049/workshop.ts';
 import { afterKeys } from '../after049/plan.ts';
 import store from '../semester/relay-house.webp';
@@ -212,6 +214,9 @@ export function sceneryKeys(id: string): string[] {
   if (workshop) keys.push(workshop.key);
   if (vistas[id]) keys.push('town-sky-' + id);
   keys.push(...afterKeys(id));
+  // 名字石在 viewOf 才加入。進城與分包先登記同一組主圖和備圖，交給 zoneSheets 選圖。
+  const stone = stoneAt(id);
+  if (stone) keys.push(stoneObject(stone).sprite);
   return id === 'sealed-library' ? [...keys, ...standKeys] : keys;
 }
 const points: Partial<Record<Art, Partial<Sheet>>> = {
