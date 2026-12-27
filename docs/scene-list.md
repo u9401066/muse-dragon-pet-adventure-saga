@@ -2124,7 +2124,7 @@
 | `q6-walk-straight--t01` | 章回頁 | 雪田中央挖開一個大洞，露出稻草屋頂和一扇矮矮的木門；稻草騎士彎下腰往門裡看，方臉的趕車人扛著鏟子，獨臂的老木匠蹲在門邊 | `wood-man`、`oscar`、`sylvie`、`player`、`dragon`、稻草騎士 |
 | `q6-walk-straight--t03` | 章回頁 | 夜裡的馬房，一盞燈掛在柱子上；趕車的叔叔把額頭靠在馬的脖子上，手裡拿著刷子，孩子坐在乾草上，小龍趴在旁邊抬起頭 | `wood-man`、`player`、`dragon` |
 | `q6-walk-straight--t02` | 章回頁 | 白茫茫的濃霧，六個人牽著同一條繩子，圍著一根綁布的竹竿坐著；很遠的高處有一點黃黃的燈光 | `player`、`sylvie`、`cian`、`dragon`、`wood-man`、`fur-hat-man` |
-| `q6-star-shift--t01` | 章回頁 | 晚上的塔後，小龍坐在雪地上牠坐出來的洞裡，張著嘴仰頭；東邊的山頭像一排牙齒，剛露出一點橘紅色的星光；洛克手上的沙漏還沒有翻 | `dragon`、`locke`、`cian`、`player` |
+| `q6-star-shift--t01` | 章回頁 | 晚上的塔後，小龍坐在雪地上牠坐出來的洞裡，張著嘴仰頭；東邊的山頭像一排牙齒，剛露出一點藍白色的星光（獵戶座先升起的那一邊肩膀）；洛克手上的沙漏還沒有翻 | `dragon`、`locke`、`cian`、`player` |
 | `q6-soup-round--t01` | 章回頁 | 門口掛著兩頂綠帽子的小屋，白煙從雙層木桶裡衝出來；老先生鼓著臉吹湯匙，奧斯卡太太扶著奧斯卡的肩膀笑彎了腰，中桶在旁邊寫字 | `candle-man`、`oscar-wife`、`oscar`、`middle-tub`、`sylvie`、`player`、`dragon` |
 <!-- 六年級支線〈星塔〉 結束 -->
 
