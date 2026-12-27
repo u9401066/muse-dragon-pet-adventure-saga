@@ -4306,7 +4306,7 @@
 - 地圖：正面立牌一張（先借用 `boy`）
 - 外觀：`a lively medieval cabin boy of twelve, short curly hair, peeling sunburnt nose, oversized sailor shirt tied with rope, a grey cat on his shoulder`
 ### 漁村的阿嬤 `village-gran`
-〈晚鐘號〉第 5、6 幕。東邊小漁村三戶人家裡年紀最大的，背著孫子上船。不取名字。六十九歲，女，1.52 公尺。
+〈晚鐘號〉第 5、6 幕，第 7 幕在三燈港念出村子的名字「鹹草尾」。東邊小漁村三戶人家裡年紀最大的，背著孫子上船。不取名字，不認得字。六十九歲，女，1.52 公尺。
 - 臉與髮：圓臉，灰白頭髮盤成一個小髻，被海風吹散了幾綹
 - 衣著：深褐粗布衣裙，背嬰兒的長布巾
 - 隨身物：睡著的嬰兒，只有她抱才不哭

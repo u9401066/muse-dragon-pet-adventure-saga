@@ -4,7 +4,8 @@ import { LAYERS } from '../src/engine/hearts.ts';
 import { apply, type GameAction } from '../src/save/actions.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { content, foes, heartOf } from '../src/ui/content.ts';
-import { against, billOf, nextOf, prizeOf, type Close, type Fight } from '../src/ui/flow.ts';
+import { xpAt } from '../src/engine/growth.ts';
+import { against, billOf, nextOf, prizeOf, rival, type Close, type Fight } from '../src/ui/flow.ts';
 
 const foe = foes[0]!.id, RING = 'clinging-ring';
 const plain: Fight = { foe, object: 'wyvern', next: null, script: null };
@@ -44,6 +45,17 @@ test('輸了記一次，餘燼用掉；沒帶餘燼就不多記', () => {
 test('夥伴陪練輸了不記；解咒與試煉借用同一個樣子，還是要記', () => {
   expect(billOf(plain, false, { ember: false, restored: [foe], back: 0 })).toEqual([]);
   expect(billOf(curse, false, { ember: false, restored: ['ink-wraith'], back: 0 })).toEqual([{ type: 'lose', foe: `curse:${RING}`, back: 0 }]);
+});
+test('輸過的對手下一次好打一點，贏了照舊；故事裡再遇到的老對手輸了也算，試煉與解咒不受影響', () => {
+  const save = defaultSave(); save.dragon.stage = 'young'; save.dragon.xp = xpAt(40); save.progress.restored = [foe];
+  const lose = (s: SaveData, f: Fight) => run(s, billOf(f, false, { ember: false, restored: s.progress.restored, back: 0 })), base = foes[0]!;
+  const first = rival(story, save), again = lose(save, story), once = rival(story, again), more = rival(story, lose(again, story));
+  expect([once.hp - base.hp, more.hp - base.hp]).toEqual([(first.hp - base.hp) / 2, (first.hp - base.hp) / 4].map(Math.round));
+  expect(first.power).toBeGreaterThan(once.power); expect(once.power).toBeGreaterThanOrEqual(more.power);
+  expect(rival(story, run(again, [prizeOf(story)]))).toEqual(first);
+  // 找他練習，和故事裡遇到的一樣
+  expect(rival(plain, save)).toEqual(first); expect(lose(save, plain)).toEqual(save);
+  for (const f of [curse, heart(0)]) expect(rival(f, lose(save, f))).toEqual(rival(f, defaultSave()));
 });
 test('贏了只用掉餘燼，戰果各自記到該記的地方', () => {
   for (const f of [plain, story, curse, heart(0)]) expect(billOf(f, true, { ember: true, restored: [], back: 1 })).toEqual([{ type: 'kindle' }]);

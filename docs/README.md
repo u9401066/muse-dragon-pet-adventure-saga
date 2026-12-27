@@ -124,6 +124,8 @@
 | [battle.md](battle.md) | 喚名戰的設計 |
 | [battle-depth.md](battle-depth.md) | 五、六年級的戰鬥深度 |
 | [balance.md](balance.md) | 戰鬥數值表（自動產生） |
+| [pace.md](pace.md) | 全書步調量測：戰鬥、難度、養成、經濟、物品、走路、題目與時間（自動產生，`bun run pace`） |
+| [pace-plan.md](pace-plan.md) | 照步調量測排出來的調整建議 |
 | [balance-report-muse.md](balance-report-muse.md) | 一次平衡調整的紀錄 |
 | [elements.md](elements.md) | 五種氣息 |
 | [growth.md](growth.md) | 希爾薇與幼龍的升級、技能與數值 |
@@ -170,6 +172,8 @@
 | [side7-art.md](side7-art.md) | 國一支線要畫的物件與痕跡 |
 | [trace-art-list.md](trace-art-list.md) | 世界的痕跡要畫的圖 |
 | [gear-art-list.md](gear-art-list.md) | 裝備圖清單 |
+| [art-goods-g4.md](art-goods-g4.md) | 四年級物品圖清單，104 件，給 Codex |
+| [art-goods-g6.md](art-goods-g6.md) | 六年級物品圖單（五塔，104 件） |
 | [notes-art.md](notes-art.md) | 手札小註的手稿圖清單（自動產生） |
 | [voice-casting.md](voice-casting.md) | 配音定版 |
 

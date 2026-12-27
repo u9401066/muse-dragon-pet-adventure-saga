@@ -233,6 +233,7 @@
 {"id":"m4-moth-lamp","title":"大蛾吃掉一半的燈光","pack":"evening-bell","ending":"moth-by-the-lamp","turns":["a08a/0","b05a/0"]},
 {"id":"m4-half-sentence","title":"學徒半夜打完那句話","pack":"evening-bell","ending":"someone-was-crying","turns":["a08a/0","b07a/0"]},
 {"id":"m4-one-seat","title":"拉斯的船還剩一個位子","pack":"evening-bell","ending":"asked-her","turns":["b16a/0","d06a","e01a/0"]},
+{"id":"m4-salt-grass-end","title":"十九個人的村子叫什麼","pack":"evening-bell","ending":"two-said-the-same","turns":["a08a/0","c08a","d13a/0"]},
 {"id":"q4-knocking-cook","title":"敲船板的廚子","pack":"evening-bell","ending":"cup-on-the-board","turns":["a09a/0","c04a/0","d07a/0","e08a/0","f05a/0","g06a/0"]},
 {"id":"m4-wax-seal","title":"門縫推出一本燈語表","pack":"evening-bell","ending":"keep-it-sealed","turns":["c08a/0"]}
 ]},
@@ -246,7 +247,8 @@
 {"id":"q4-laundry-list","title":"一張洗衣單","pack":"parchment-mill","ending":"read-it-to-her","turns":["a14/0","b05/0","d06/0","e14/0"]},
 {"id":"m4-read-to-him","title":"老先生問空白寫什麼","pack":"parchment-mill","ending":"thank-you","turns":["a09/0","b05/0","c22/0"]},
 {"id":"m4-empty-racks","title":"諾拉坐上運紙的車","pack":"parchment-mill","ending":"three-letters","turns":["c19/0","d08","d19/0"]},
-{"id":"m4-unscraped-sheet","title":"師傅送一張沒刮過的紙","pack":"parchment-mill","ending":"one-clean-sheet","turns":["a03/0","a08","a31","b11/0","b12/1","b13/2","d05/0"]}
+{"id":"m4-unscraped-sheet","title":"師傅送一張沒刮過的紙","pack":"parchment-mill","ending":"one-clean-sheet","turns":["a03/0","a08","a31","b11/0","b12/1","b13/2","d05/0"]},
+{"id":"m4-fifth-letter","title":"湯瑪的第五封信","pack":"parchment-mill","ending":"only-the-first-line","turns":["a07a/0","d04a/0"]}
 ]},
 {"title":"第八章　兩張地圖","sub":"暑假　雲上牧場、舊渡口","leaves":[
 {"id":"ch-g4-unseen-river","title":"羊走到看不見的河邊","pack":"cloud-pasture","ending":"nothing-to-drink","turns":["b06/0","c08/0","d10/0"]},
@@ -303,7 +305,7 @@
 {"id":"q4-captain-storm","title":"史東船長遇到 storm","pack":"evening-bell","ending":"snoring-face","turns":["b04a/0","z01/0"]},
 {"id":"q4-dragon-in-the-fog","title":"霧裡站著一隻大龍","pack":"evening-bell","ending":"letter-in-the-fog","turns":["a09a/0","b08a/0","c02a/0","z01/0"]},
 {"id":"q4-medicine-lock","title":"拉斯切到手，藥櫃打不開","pack":"evening-bell","ending":"red-n","turns":["b05a/0","b06a/0","z01/0"]},
-{"id":"q4-captains-cushion","title":"船長的墊子沒有寄回來","pack":"evening-bell","ending":"gift-for-baby","turns":["b02a/0","z01/0"]},
+{"id":"q4-captains-cushion","title":"船長的墊子沒有寄回來","pack":"evening-bell","ending":"gift-for-baby","turns":["a06","b02a/0","z01/0"]},
 {"id":"q4-moth-day-off","title":"大蛾請假的那一晚","pack":"evening-bell","ending":"dragon-will-sub","turns":["b03a/0","z01/0"]},
 {"id":"q4-nico-night-off","title":"尼可放假的晚上","pack":"evening-bell","ending":"four-oclock","turns":["b04a/0","z01/0"]},
 {"id":"q4-ten-goats","title":"燈船來了十隻山羊","pack":"evening-bell","ending":"coats-and-goats","turns":["a11a/0","b09a/0","d03a/0","g07a/0","e05a/0","f01a/0","z01/0"]}

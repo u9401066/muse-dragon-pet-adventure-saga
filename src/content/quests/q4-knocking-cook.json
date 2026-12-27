@@ -8,14 +8,14 @@
     "英 Ac-II-1"
   ],
   "thread": "main",
-  "act": 7,
+  "act": 8,
   "remark": {"title": "會自己叫賣的茶壺", "kind": "life", "text": "不說話，用敲的，大家也聽得懂。從前臺灣的街上，賣東西的人常常不用開口，聽聲音就知道誰來了。搖鈴鐺的，多半是賣豆花的。賣麵茶的車上，有一個大茶壺，水一滾，壺嘴就「嗚——」地叫，像小火車。麵茶是把麵粉炒香，加上熱水沖成的，喝起來熱熱香香。從前牛奶很貴，有些人家就喝麵茶。水一定要很燙才會香，所以那個茶壺整天都在滾。", "sketch": ["大茶壺", "冒出來的熱氣", "推車", "一碗麵茶"], "sources": ["https://www.thenewslens.com/article/241814", "https://smiletaiwan.cw.com.tw/article/1755"]},
   "status": "published",
   "zone": "evening-bell",
   "giver": "小水手",
   "note": "拉斯每天睡覺以前都要敲船板，敲兩下，停一下，再敲一下。他說他在趕老鼠，可是船上沒有老鼠。",
   "needs": [
-    "done:m4-one-seat"
+    "done:m4-salt-grass-end"
   ],
   "remembers": {
     "name": "拉斯",
@@ -145,7 +145,7 @@
     "a00": {
       "type": "narration",
       "text": "漁村的十九個人送走十天了。那幾天船上有人咳嗽，有嬰兒哭，晚上什麼也聽不清楚。現在船艙空下來，有一種聲音，每天晚上都聽得見，小水手已經忍不住了。",
-      "en": "The people from the village went home ten days ago. When they were here, the ship was loud at night. Now it is quiet, and you can hear one sound every night. The cabin boy wants to know what it is.",
+      "en": "The nineteen people left ten days ago. When they were here, the ship was loud at night. Now it is quiet, and you can hear one sound every night. The cabin boy wants to know what it is.",
       "next": "a01"
     },
     "a01": {

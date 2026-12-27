@@ -24,7 +24,7 @@ export const TEAMS: readonly { name: string; team: Team }[] = [
 export const TARGET = { '還在學': [0.2, 0.75], 普通: [0.7, 0.97], 熟練: [0.95, 1] } as const, LENGTH = [4, 12] as const;
 
 /** 固定種子，每次結果相同 */
-const seeded = (s: number) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+export const seeded = (s: number) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
 function skills(d: Duel, foe: Foe, plans: boolean): Duel {
   const intent = intentOf(d.turn, foe.period), soon = intentOf(d.turn + 1, foe.period);
@@ -35,7 +35,7 @@ function skills(d: Duel, foe: Foe, plans: boolean): Duel {
   if (canUse(d, 'breath') && (!plans || opening(d, foe)?.effect === 'breath' || d.stars >= 4)) return cast(d, 'breath', foe).next;
   return d;
 }
-export function fight(foe: Foe, team: Team, kid: (typeof KIDS)[number], rnd: () => number, /** 只出這些難度的題（心石試煉） */ levels?: readonly Difficulty[]): { won: boolean; asked: number } {
+export function fight(foe: Foe, team: Team, kid: (typeof KIDS)[number], rnd: () => number, /** 只出這些難度的題（心石試煉） */ levels?: readonly Difficulty[], /** 每答一題說一聲 */ heard?: (right: boolean, difficulty: Difficulty) => void): { won: boolean; asked: number } {
   let d = newDuel(foe.hp, team);
   while (d.answered < 60) {
     d = skills(d, foe, kid.plans);
@@ -43,7 +43,9 @@ export function fight(foe: Foe, team: Team, kid: (typeof KIDS)[number], rnd: () 
     const late = rnd() < kid.late;
     if (late) { d = timeout(d, foe).next; if (d.hp <= 0) return { won: false, asked: d.answered }; }
     const difficulty = levels ? levels.reduce((a, b) => (Math.abs(b - d.difficulty) < Math.abs(a - d.difficulty) ? b : a)) : d.difficulty as Difficulty;
-    d = answer(d, rnd() < kid.right[difficulty - 1]!, { difficulty }, foe, late ? 0 : 0.25).next;
+    const right = rnd() < kid.right[difficulty - 1]!;
+    heard?.(right, difficulty);
+    d = answer(d, right, { difficulty }, foe, late ? 0 : 0.25).next;
     if (d.foeHp <= 0) return { won: true, asked: d.answered };
     if (d.hp <= 0) return { won: false, asked: d.answered };
   }

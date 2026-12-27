@@ -1217,7 +1217,7 @@
 
 ## 六、四年級支線小註（2026-12-27 查證）
 
-四年級原本沒有小註的 67 條支線，臺灣 45 則、世界各地 22 則。查證日期都是 2026-12-27。有些網站擋程式讀取（天下、微笑臺灣、關鍵評論網、生命大百科等），那幾頁看的是搜尋摘要，審稿時請再點開看一次。`q4-fourth-bell`（會「汪」的小鹿）原本就有文字，這次只補分類與手稿圖說明。
+四年級原本沒有小註的 67 條支線，臺灣 45 則、世界各地 22 則。後來補寫的兩幕主線各一則，也記在這裡。查證日期都是 2026-12-27。有些網站擋程式讀取（天下、微笑臺灣、關鍵評論網、生命大百科等），那幾頁看的是搜尋摘要，審稿時請再點開看一次。`q4-fourth-bell`（會「汪」的小鹿）原本就有文字，這次只補分類與手稿圖說明。
 
 | 題目 | 用在哪條 | 哪裡的事 | 來源 | 沒把握的點 |
 |---|---|---|---|---|
@@ -1249,6 +1249,8 @@
 | 用耳朵找漏水的人 | 〈牧場的水槽只剩半槽水〉`q4-half-a-trough` | 臺灣 | [1](https://www.businesstoday.com.tw/article/category/80392/post/201503260008/)、[2](https://www.thenewslens.com/article/148550) | 六十七人是 2015 年的報導，正文寫「那時候」。 |
 | 有好多抽屜的藥櫃 | 〈訂單被咬掉一半〉`q4-half-eaten-order` | 臺灣 | [1](https://vocus.cc/article/5bc72dbcfd89780001c54e01)、[2](https://smiletaiwan.cw.com.tw/article/8596) | 抽屜與簡筆字出自一篇個人文章，沒有找到博物館資料。 |
 | 馬要躺下來才會作夢 | 〈信使馬穿四隻襪子〉`q4-horse-socks` | 世界 | [1](https://www.scientificamerican.com/article/horses-stand-up-to-sleep-but-lie-down-perchance-to-dream/)、[2](https://www.petmd.com/horse/do-horses-sleep-standing) | — |
+| 站牌上的尾和寮 | 〈十九個人的村子叫什麼〉`m4-salt-grass-end` | 臺灣 | [1](https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha=%E5%AF%AE)、[2](https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha=%E5%B0%BE)、[3](https://sutian.moe.edu.tw/zh-hant/tshiau/?lui=tai_su&tsha=%E9%B9%B9%E8%8D%89)、[4](https://kmweb.moa.gov.tw/subject/subject.php?id=16970)、[5](https://www.chinatimes.com/hottopic/20200720000038-260818) | 主線。「寮、尾、鹹草」三個詞條和單葉鹹草的用途有辭典與農業部網頁；蚵仔寮的由來只有報導。「澳」找不到有把握的說明，沒有寫。 |
+| 幫對方付好的郵票 | 〈湯瑪的第五封信〉`m4-fifth-letter` | 世界 | [1](https://www.upu.int/en/press-release/2025/end-of-a-chapter-start-of-a-legacy-the-international-reply-coupon-enters-the-history-books)、[2](https://www.post.japanpost.jp/int/service/int_coupon.html) | 主線。起迄年照萬國郵政聯盟新聞稿。臺灣的郵局收不收這種券沒有查到，沒有寫。 |
 | 會自己叫賣的茶壺 | 〈敲船板的廚子〉`q4-knocking-cook` | 臺灣 | [1](https://www.thenewslens.com/article/241814)、[2](https://smiletaiwan.cw.com.tw/article/1755) | — |
 | 樹上長的肥皂 | 〈一張洗衣單〉`q4-laundry-list` | 臺灣 | [1](https://www.forest.gov.tw/File.aspx?fno=18673)、[2](https://student.hlc.edu.tw/hualien/action/report1/608/20181004133915558.pdf) | — |
 | 鹿港的錫師傅 | 〈芬恩的水壺每一個都漏水〉`q4-leaky-kettles` | 臺灣 | [1](https://news.pts.org.tw/article/455020)、[2](https://files.chcg.gov.tw/files/%E9%99%84%E4%BB%B6%E4%B8%80%E3%80%8C%E4%BA%BA%E9%96%93%E5%9C%8B%E5%AF%B6%E8%97%9D%E5%A4%A9%E6%88%90%E3%80%8D-%E5%B7%A5%E8%97%9D%E5%A4%A7%E5%B8%AB%E7%B0%A1%E6%AD%B7%E8%B3%87%E6%96%99_11_1080220.pdf)、[3](https://periodic-table.rsc.org/element/50/tin) | 錫 232°C、鐵 1538°C，查自英國皇家化學會。 |

@@ -69,6 +69,7 @@ export function onOffer(quests: readonly Quest[], p: Progress): Quest[] {
  *
  * 兩種情形要分清楚：
  * - 編號 q 開頭的主線是支線升格的，從前早就可以先做，所以做過它不代表走過它前面那一幕，要看它後面的幕。
+ *   但前面那一幕要是標了 late（升格以後才補寫的），存檔裡有升格的那一幕，就真的已經走過這裡了。
  * - 接在最後面的一幕沒有下一幕可以看，就看這一部的結尾頁讀過了沒（回家演的幕每一卷都有，不這樣看）。
  */
 export function passed(id: string, quests: readonly Quest[], zones: readonly Zone[], p: Pick<Progress, 'story' | 'flags'>, seen: Set<string> = new Set()): boolean {
@@ -79,7 +80,8 @@ export function passed(id: string, quests: readonly Quest[], zones: readonly Zon
     const own = zones.find((z) => z.id === quests.find((q) => q.questId === id)?.zone), i = PARTS.findIndex((x) => (x.terms as readonly string[]).includes(own?.term ?? ''));
     return !!own && !own.home && i >= 0 && p.flags.includes(partFlag(i, own.grade));
   }
-  return next.some((n) => (!!p.story[n] && !n.startsWith('q')) || passed(n, quests, zones, p, seen));
+  const late = quests.find((q) => q.questId === id)?.late;
+  return next.some((n) => (!!p.story[n] && (late || !n.startsWith('q'))) || passed(n, quests, zones, p, seen));
 }
 /** 這個地方接下來的一幕主線；補看的不算 */
 export const actOf = (quests: readonly Quest[], zone: string, p: Progress, zones: readonly Zone[] = []): Quest | undefined =>

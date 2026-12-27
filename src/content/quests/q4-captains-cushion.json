@@ -149,6 +149,21 @@
           "explanation": "她說「我還在喝我們家的那一鍋」，又說「剩下不多了」。那是她從家裡帶出來的，她捨不得喝完。"
         }
       ],
+      "next": "p01b"
+    },
+    "p01b": {
+      "type": "branch",
+      "late": true,
+      "if": {
+        "flag": "done:m4-salt-grass-end"
+      },
+      "then": "a05b",
+      "else": "a06"
+    },
+    "a05b": {
+      "type": "narration",
+      "text": "信紙最底下還有一行，字寫得特別大：「鹹草尾。我們村子的名字。第一個字好多筆，我練了一個晚上。」那個字少了一筆，她在旁邊補上去，補得有點歪。",
+      "en": "At the bottom she wrote one more line: the name of her village. The first word was hard. She practiced it all night.",
       "next": "a06"
     },
     "a06": {

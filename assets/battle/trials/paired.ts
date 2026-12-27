@@ -4,7 +4,7 @@ import { partner } from './partner.ts';
 import { partner as previousPartner } from './partner-035.fixture.ts';
 import { KIDS } from '../../../scripts/balance.ts';
 import { foes, itemById, sets } from '../../../src/ui/content.ts';
-import { GROWN } from '../../../src/ui/flow.ts';
+import { rivalAt } from '../../../src/engine/growth.ts';
 import { answer, canUse, cast, draw, heal, intentOf, newDuel, NEW_TEAM, steady, timeout, type Team } from '../../../src/engine/duel.ts';
 import { breathOf, type Breath } from '../../../src/engine/breath.ts';
 import { KIND_SUBJECT, speedBonus, timeLimit } from '../../../src/engine/foe.ts';
@@ -33,7 +33,8 @@ for (const [i, f] of foes.entries()) {
       guide = answer(guide, right, q, { period: 3, power: 0 }, 0).next;
     }
     for (const stage of ['hatchling', 'juvenile'] as const) {
-      samples.push({ profile: j, turns, stage, foe: { ...f, hp: Math.round(f.hp * GROWN[stage][1]) } });
+      const grown = rivalAt(stage === 'juvenile' ? 16 : 8, stage);
+      samples.push({ profile: j, turns, stage, foe: { ...f, hp: Math.round(f.hp + grown.hp), power: Math.round(f.power * grown.power) } });
     }
   }
 }

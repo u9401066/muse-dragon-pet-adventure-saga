@@ -39,6 +39,7 @@ import m4DryTheLambs from './m4-dry-the-lambs.json';
 import m4EasySums from './m4-easy-sums.json';
 import m4EmptyRacks from './m4-empty-racks.json';
 import m4ExtraBoots from './m4-extra-boots.json';
+import m4FifthLetter from './m4-fifth-letter.json';
 import m4FiveSlips from './m4-five-slips.json';
 import m4HalfRubbing from './m4-half-rubbing.json';
 import m4HalfSentence from './m4-half-sentence.json';
@@ -48,6 +49,7 @@ import m4OneSeat from './m4-one-seat.json';
 import m4OneSpoon from './m4-one-spoon.json';
 import m4ReadAloud from './m4-read-aloud.json';
 import m4ReadToHim from './m4-read-to-him.json';
+import m4SaltGrassEnd from './m4-salt-grass-end.json';
 import m4SameWord from './m4-same-word.json';
 import m4ScrapedSheep from './m4-scraped-sheep.json';
 import m4SunnyTomorrow from './m4-sunny-tomorrow.json';
@@ -630,6 +632,7 @@ export const files: readonly unknown[] = [
   m4EasySums,
   m4EmptyRacks,
   m4ExtraBoots,
+  m4FifthLetter,
   m4FiveSlips,
   m4HalfRubbing,
   m4HalfSentence,
@@ -639,6 +642,7 @@ export const files: readonly unknown[] = [
   m4OneSpoon,
   m4ReadAloud,
   m4ReadToHim,
+  m4SaltGrassEnd,
   m4SameWord,
   m4ScrapedSheep,
   m4SunnyTomorrow,

@@ -10,13 +10,13 @@ import { realm, roadTraces, waysides } from '../src/ui/realm.ts';
 
 const r = realm(), far = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!);
 
-test('十處各有圖，每區兩處，分別給兩種程度，並跟著那一區的圖包下載', () => {
-  expect(new Set(waysides.map((w) => w.id)).size).toBe(10);
+test('二十處各有圖，每區四處：三處給三年級，一處給五年級，並跟著那一區的圖包下載', () => {
+  expect(new Set(waysides.map((w) => w.id)).size).toBe(20);
   const packs = artPacks();
   for (const q of kingdom.regions) {
     const here = waysides.filter((w) => w.region === q.id);
-    expect(here.map((w) => w.grade).sort(), q.name).toEqual([3, 5]);
-    expect(packs[`wayside-${q.id}`]).toHaveLength(2);
+    expect(here.map((w) => w.grade).sort(), q.name).toEqual([3, 3, 3, 5]);
+    expect(packs[`wayside-${q.id}`]).toHaveLength(4);
   }
   for (const w of waysides) expect(existsSync(WAYSIDE[w.id]!), w.id).toBe(true);
 });
@@ -36,9 +36,12 @@ test('離城鎮、小站、路口故事與任務痕跡夠遠，畫面上只會�
     for (const s of r.stops) expect(far(w.at, s.at), `${w.name}與${s.name}`).toBeGreaterThan(9);
     for (const s of r.stations) expect(far(w.at, s.at), `${w.name}與${s.name}`).toBeGreaterThan(9);
     for (const s of r.spots) { expect(far(w.at, s.at), `${w.name}與${s.region}/${s.fork}`).toBeGreaterThan(5); expect(far(w.at, s.mouth)).toBeGreaterThan(4); }
+    for (const o of waysides) if (o !== w) expect(far(w.at, o.at), `${w.name}與${o.name}`).toBeGreaterThan(9);
     for (const t of roadTraces) expect(far(w.at, t.at), `${w.name}與${t.name}`).toBeGreaterThan(5);
   }
 });
 test('牌子上不寫臺灣的真實地名，留給手札小註', () => {
-  for (const w of waysides) { expect(w.look + w.name).not.toMatch(/臺灣|玉山|高雄|茂林|嘉義|雲林|臺南|宜蘭|龜山|新竹|淡水/); expect(w.note).toMatch(/臺灣|玉山|宜蘭|南亞夜鷹/); }
+  for (const w of waysides) { expect(w.look + w.name).not.toMatch(/臺灣|玉山|高雄|茂林|嘉義|雲林|臺南|宜蘭|龜山|新竹|淡水/); expect(w.note).not.toBe(''); }
+  // 看到的東西一半以上講得出臺灣真的有什麼，其餘是路上用得到的小知識
+  expect(waysides.filter((w) => /臺灣|玉山|宜蘭|南亞夜鷹/.test(w.note)).length).toBeGreaterThanOrEqual(14);
 });

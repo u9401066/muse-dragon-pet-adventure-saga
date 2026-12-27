@@ -54,7 +54,7 @@ export interface BreathInput {
 }
 
 /** 每一階段從第幾級開始（進化條件，growth.ts） */
-export const STAGE_LEVEL: Record<DragonStage, number> = { egg: 1, hatchling: 1, juvenile: 10, young: 25, adult: 50, ancient: 80 };
+export const STAGE_LEVEL: Record<DragonStage, number> = { egg: 1, hatchling: 1, juvenile: 10, young: 25, adult: 45, ancient: 60 };
 const ORDER: readonly DragonStage[] = ['egg', 'hatchling', 'juvenile', 'young', 'adult', 'ancient'];
 /** 龍息的基礎：同一階段裡每升一級都長一點，走到下一階段門檻時補上差距的四成；剩下的留給進化那一刻 */
 export function breathBase(stage: DragonStage, level: number = STAGE_LEVEL[stage]): number {

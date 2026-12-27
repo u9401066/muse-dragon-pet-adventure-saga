@@ -40,7 +40,7 @@ describe('edge：五種氣息', () => {
     let s = defaultSave('測試', 3, T0);
     const won = [T0, T0, T0, day(1)].map((at) => { const r = apply(s, { type: 'win', foe: 'ox' }, at, content); s = r.save; return r.gains.air?.xp; });
     expect(won).toEqual([AIR_XP.first, AIR_XP.practice, AIR_XP.again, AIR_XP.practice]);
-    expect([s.dragon.essence, awakened(s)]).toEqual([{ fire: 85 }, ['fire']]);
+    expect([s.dragon.essence, awakened(s)]).toEqual([{ fire: 65 }, ['fire']]);
     const road = apply(s, { type: 'win', foe: 'crab', road: true }, T0, content);
     expect([road.gains.air, road.gains.xp, road.save.progress.restored]).toEqual([{ breath: 'ice', xp: AIR_XP.road, level: null }, 0, ['ox']]);
   });
