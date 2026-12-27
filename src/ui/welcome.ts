@@ -27,7 +27,7 @@ export const HELLOS: readonly ((name: string) => string)[] = [
 export function helloFrom(save: SaveData, now: Date): string | undefined {
   const { progress, dragon, sync } = save, today = taipeiDate(now);
   if (!beenAway(sync.updatedAt, now) || taipeiDate(new Date(sync.updatedAt)) >= today || unmet(homeZone, progress, zones) || absent('dragon', progress)) return undefined;
-  return HELLOS[Math.floor(Date.parse(today) / 86_400_000) % HELLOS.length]!(callOf(dragon.name));
+  return HELLOS[Math.floor(Date.parse(today) / 86_400_000) % HELLOS.length]!(callOf(dragon));
 }
 
 /** 最多兩行，沒有就是空的。先說種的東西，再說石門；人在的地方排前面 */

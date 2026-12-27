@@ -126,6 +126,8 @@ export interface SaveData {
   player: { name: string; grade: Grade; coins: number; /** 離開時的位置；座標單位依地圖而定 */ mapPos: { zone: string; at: [number, number] } | null };
   dragon: {
     name: string;
+    /** 孩子替牠取過名字。沒有這一格的舊存檔，名字不是預設的就算取過 */
+    named: boolean;
     stage: DragonStage;
     /** 目前的外觀（engine/breath.ts 的 LOOKS） */
     look: string;
@@ -269,7 +271,7 @@ export function defaultSave(playerName: string = UNNAMED.player, grade: Grade = 
     version: 3,
     player: { name: playerName, grade, coins: 50, mapPos: null },
     dragon: {
-      name: UNNAMED.dragon,
+      name: UNNAMED.dragon, named: false,
       stage: 'hatchling',
       look: 'silver',
       breaths: [], essence: {}, hearts: {}, forms: [], arts: [],

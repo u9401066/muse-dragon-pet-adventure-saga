@@ -53,14 +53,27 @@ function Sign({ node, back, onDone }: Writing) {
 
 /** 替龍取名字。取過的先放在格子裡，可以照舊，也可以改 */
 function Christen({ node, back, onDone }: Writing) {
-  const { dragon, callDragon } = useContext(DeskContext), had = ownName(dragon, UNNAMED.dragon), [text, setText] = useState(had);
+  const { dragon: had, callDragon } = useContext(DeskContext), [text, setText] = useState(had);
   return (
     <section className="sheet write">
       <h2 className="ask">{node.prompt}</h2>
       {node.hint && <p className="soft">{node.hint}</p>}
       <NameLine label="龍的名字" text={text} onText={setText} empty="你想怎麼叫牠" />
       {!had && <p><button type="button" className="quiet" onClick={onDone}>先叫{DRAGON}</button></p>}
-      <div className="row">{back}<button type="button" className="go" disabled={!text.trim()} onClick={() => { if (text.trim() !== dragon) callDragon(text); onDone(); }}>就叫這個</button></div>
+      <div className="row">{back}<button type="button" className="go" disabled={!text.trim()} onClick={() => { if (text.trim() !== had) callDragon(text); onDone(); }}>就叫這個</button></div>
+    </section>
+  );
+}
+
+/** 走到認名那一幕，還沒替牠取名字的，問這麼一次。取好就翻開故事；先不要也翻開，以後不再問 */
+export function AskName({ onSkip }: { onSkip: () => void }) {
+  const { callDragon } = useContext(DeskContext), [text, setText] = useState('');
+  return (
+    <section className="sheet write">
+      <h2 className="ask">要不要替牠取個名字？</h2>
+      <p className="soft">現在大家都叫牠{DRAGON}。你可以替牠取一個自己的名字，也可以先不要。以後點左下角的旅伴，在「狀態」頁也能取。</p>
+      <NameLine label="龍的名字" text={text} onText={setText} empty="你想怎麼叫牠" />
+      <div className="row"><button type="button" data-back className="quiet" onClick={onSkip}>先不要</button><button type="button" className="go" disabled={!text.trim()} onClick={() => callDragon(text)}>就叫這個</button></div>
     </section>
   );
 }

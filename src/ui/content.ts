@@ -1,6 +1,6 @@
 /** 內容載入：JSON 經 Zod 驗證後才進遊戲。地圖與物品一開始就在，劇本與題庫由 packs.ts 分包加入 */
 import { gentleText } from '../../assets/gentle/display.ts';
-import { beforeNaming, called, callOf, DRAGON } from '../engine/names.ts';
+import { beforeNaming, called, DRAGON, orDragon } from '../engine/names.ts';
 import { memory } from './knight.ts';
 import { REGALIA, regaliaTrial } from '../engine/regalia.ts';
 import { chapters as listed, roadTales } from '../content/catalog.ts';
@@ -272,7 +272,7 @@ const NAMES: Record<string, string> = { thomas: '湯瑪', sylvie: '希爾薇', d
 export const nameOf = (speaker: string, cast?: Readonly<Record<string, string | undefined>>): string => cast?.[speaker] ?? NAMES[speaker] ?? speaker;
 /** 說話的人的名牌。小龍用孩子取的名字，照原樣印；cast 另外寫了名字的照 cast（尾聲的「龍」） */
 export const plateOf = (speaker: string, story?: Script | undefined, node?: string, dragon: string = memory.dragon): string =>
-  speaker === 'dragon' && (story?.cast?.dragon ?? DRAGON) === DRAGON ? (story && node && beforeNaming(story.nodes).has(node) ? DRAGON : callOf(dragon)) : gentleText(nameOf(speaker, story?.cast));
+  speaker === 'dragon' && (story?.cast?.dragon ?? DRAGON) === DRAGON ? (story && node && beforeNaming(story.nodes).has(node) ? DRAGON : orDragon(dragon)) : gentleText(nameOf(speaker, story?.cast));
 /** 地圖上的人叫什麼。小龍自己躺在鎮上的時候，也用孩子取的名字 */
 export const folkName = (name: string): string => (name === DRAGON ? plateOf('dragon') : gentleText(name));
 

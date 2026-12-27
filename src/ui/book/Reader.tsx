@@ -3,7 +3,7 @@ import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState, type R
 import novelJson from '../../content/novel.json';
 import type { StoryNode } from '../../content/schema.ts';
 import { lay, quoted, words, type Leaf, type Para, type Volume } from '../../engine/novel.ts';
-import { named, UNNAMED } from '../../engine/names.ts';
+import { named, petName, UNNAMED } from '../../engine/names.ts';
 import { retell } from '../../engine/retell.ts';
 import { gentle } from '../../../assets/gentle/mode.ts';
 import { gentleName, gentleText } from '../../../assets/gentle/display.ts';
@@ -100,7 +100,7 @@ export default function Reader({ save, onClose }: { save: SaveData | null; onClo
   const box = useRef<HTMLDivElement>(null), spotNow = useRef(spot);
   const go = (next: Partial<Place>) => { spotNow.current = { ...spotNow.current, ...next }; keepPlace(spotNow.current); move(spotNow.current); };
   const now = open && spot.at ? spotOf(spot.at) : undefined, line = now ? LINES[now.side ? 1 : 0]! : [], i = now ? line.indexOf(now) : -1;
-  const names = { name: save?.player.name || UNNAMED.player, dragon: save?.dragon.name ?? '' };
+  const names = { name: save?.player.name || UNNAMED.player, dragon: petName(save?.dragon) };
   const turn = (id: string) => { setState('wait'); setOpen(true); setSide(!!spotOf(id)?.side); go(id === spotNow.current.at ? {} : { at: id, down: 0 }); };
 
   useEffect(() => {

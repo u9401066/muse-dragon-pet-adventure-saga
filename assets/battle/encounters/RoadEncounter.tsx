@@ -65,7 +65,7 @@ export function RoadEncounter({ encounter, world, height, team, save, onAnswer, 
     }
   };
 
-  if (deck) return <><BattlePanel key={run} road growth={{ name: callOf(save.dragon.name), xp: save.dragon.xp }} foe={foe} world={world} team={team} grade={save.player.grade} time={save.settings.time}
+  if (deck) return <><BattlePanel key={run} road growth={{ name: callOf(save.dragon), xp: save.dragon.xp }} foe={foe} world={world} team={team} grade={save.player.grade} time={save.settings.time}
     start={FRESH} friend={false} deck={() => deck} seen={save.progress.seen} wrong={[]} tools={{ hint: 0, heal: 0 }}
     onUse={() => false} onAnswer={(q, choice) => { tips.answered(q, choice); return onAnswer(q, choice); }} onWin={onWin} onEnd={(won) => { world.endBattle(); onLeave(!won); }}
     onQuit={(again) => { if (again) return void begin(); world.endBattle(); onLeave(); }} />{tips.view}</>;

@@ -36,7 +36,7 @@ export function PartEnd({ part, next, sequel, save, onClose }: { part: Part; /**
     ['答應過、也做到的事', `${done(false)} 件`],
     ['仔細讀過的文字', `${evidenceOf(scripts, p).length + readings.filter((r) => finished(r, p)).length} 篇`],
     ['想起自己名字的失名者', `${p.restored.length} 位`],
-    [callOf(dragon.name), STAGE_NAME[dragon.stage]],
+    [callOf(dragon), STAGE_NAME[dragon.stage]],
   ];
   return (
     <section className="sheet part">

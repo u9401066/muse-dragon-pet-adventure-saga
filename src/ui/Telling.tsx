@@ -3,6 +3,7 @@ import { available } from '../../assets/gentle/quiz.ts';
 /** 正在讀的東西：一段故事、聽寫、一句對話、重讀。讀到哪裡由 useStory.ts 記 */
 import { echoes } from '../../assets/map/memory/echoes.ts';
 import type { ZoneObject } from '../content/schema.ts';
+import { ASKED, askName } from '../engine/crest.ts';
 import { hasAgain, marksOf } from '../engine/paths.ts';
 import { objectsOf } from '../engine/map.ts';
 import { changedTalk, has } from '../engine/quest.ts';
@@ -10,6 +11,7 @@ import { beatNow, retell } from '../engine/retell.ts';
 import type { SaveData } from '../save/types.ts';
 import { sawFlags, townOf } from './aims.ts';
 import { PEOPLE } from './art.ts';
+import { AskName } from './Coda.tsx';
 import { folkAt, folkName, foeById, heardIn, quests, scriptOf } from './content.ts';
 import { Sign } from './Folk.tsx';
 import { Dictation } from './Dictation.tsx';
@@ -23,7 +25,11 @@ import { Speech, voice } from './voice.ts';
 
 type Page<K extends Overlay['kind']> = { play: Play; save: SaveData; o: Extract<Overlay, { kind: K }> };
 
-function Tale({ play, save, o }: Page<'story'>) {
+function Tale(page: Page<'story'>) {
+  const { play: { shelf: { act } }, save, o } = page;
+  return !o.again && askName(save, o.script) ? <AskName onSkip={() => act({ type: 'flag', flag: ASKED })} /> : <Pages {...page} />;
+}
+function Pages({ play, save, o }: Page<'story'>) {
   const { shelf: { book, act }, notice: { tell, cheer }, walk: { world, zone }, trip, story, battle, show } = play, { redress } = trip;
   const { stand, keep, resume } = story, script = scriptOf(o.script), { quest, tale } = script;
   const progress = () => book.current!.save.progress;

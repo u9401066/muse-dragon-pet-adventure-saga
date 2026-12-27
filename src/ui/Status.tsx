@@ -18,7 +18,7 @@ export interface Heed { /** 可以學技能的人 */ sylvie: boolean; dragon: bo
 /** 還沒說過「幫我選一招」，現在該說 */
 export const teaching = (save: SaveData, alone: boolean, heed: Heed | null | undefined, open: boolean): boolean => !alone && !!heed?.sylvie && !open && !save.progress.flags.includes(TIP_LEARN);
 export function Status({ save, alone, heed, open, quiet, onOpen, onTold }: { save: SaveData; /** 序章還沒遇見希爾薇和小龍 */ alone: boolean; heed: Heed; /** 「旅伴」正開著 */ open: boolean; /** 旁邊沒有別的事，可以說話 */ quiet: boolean; onOpen: () => void; /** 「幫我選一招」說過了 */ onTold: () => void }) {
-  const away = absent('sylvie', save.progress), { dragon, sylvie } = save, before = useWas(dragon.xp), knight = statsOf(save, { slash: 0, breath: 0 }).sylvie, name = callOf(dragon.name);
+  const away = absent('sylvie', save.progress), { dragon, sylvie } = save, before = useWas(dragon.xp), knight = statsOf(save, { slash: 0, breath: 0 }).sylvie, name = callOf(dragon);
   const news = [heed.sylvie && '希爾薇可以學新技能', heed.dragon && `${name}可以學新技能`, heed.hungry && `${name}肚子餓了`, heed.grow && `${name}可以長大了`].filter(Boolean);
   const tip = teaching(save, alone, heed, open), told = useRef(onTold);
   told.current = onTold;

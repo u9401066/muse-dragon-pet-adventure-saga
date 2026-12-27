@@ -533,7 +533,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     case 'time': save.settings.time = action.mode; break;
     case 'grade': save.player.grade = action.grade; add(progress.flags, volumeFlag(action.grade)); progress.lighthouses = lightsOf(save); break;
     case 'sign': { const name = tidy(action.name); if (name && !(action.first && ownName(save.player.name, UNNAMED.player))) save.player.name = name; break; }
-    case 'callDragon': { const name = tidy(action.name); if (name) save.dragon.name = name; break; }
+    case 'callDragon': { const name = tidy(action.name); if (name) { save.dragon.name = name; save.dragon.named = true; } break; }
     case 'voice': save.settings.voice = action.on; break;
     case 'autoSkills': save.settings.autoSkills = action.on; break;
     case 'encounters':

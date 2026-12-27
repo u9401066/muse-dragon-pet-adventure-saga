@@ -4,7 +4,7 @@ import met from '../content/foes.json' with { type: 'json' };
 import { AIR_AT, AIR_XP, lightsOf } from '../engine/growth.ts';
 import { BREATH, breathOf, BREATHS, looksFor } from '../engine/breath.ts';
 import type { Foe } from '../content/schema.ts';
-import { NAME_MAX, tidy } from '../engine/names.ts';
+import { NAME_MAX, tidy, UNNAMED } from '../engine/names.ts';
 import { newer } from './edition.ts';
 import { reachFrom } from '../engine/reach.ts';
 import { volumeFlag } from '../engine/quest.ts';
@@ -21,7 +21,7 @@ export const saveSchema: z.ZodType<SaveData, z.ZodTypeDef, unknown> = z.object({
   version: z.literal(3),
   player: z.object({ name: z.string().min(1), grade, coins: count, mapPos: z.object({ zone: z.string(), at: point }).nullable() }),
   dragon: z.object({
-    name: z.string().min(1),
+    name: z.string().min(1), named: z.boolean().default(false),
     stage: z.enum(['egg', 'hatchling', 'juvenile', 'young', 'adult', 'ancient']),
     look: z.string().default('silver'), breaths: z.array(z.enum(BREATHS)).default([]), essence: z.record(z.enum(BREATHS), count).default({}), hearts: z.record(z.enum(BREATHS), count).default({}), forms: z.array(z.string()).default([]), arts: z.array(z.string()).default([]),
     needs: z.object({ hunger: pct, energy: pct, mood: pct, bond: pct }),
@@ -139,6 +139,8 @@ export function parseSave(raw: unknown): SaveData {
   }
   // 從前只記最後一個結局：那一個確實走完過，補進走過的路；別的沒有證據，不猜
   for (const [id, { ending }] of Object.entries(save.progress.story)) if (ending && !save.progress.endings[id]?.includes(ending)) save.progress.endings[id] = [...save.progress.endings[id] ?? [], ending];
+  // 「取過名字」那個記號以前的存檔：名字不是預設的，就是孩子取的
+  save.dragon.named ||= save.dragon.name !== UNNAMED.dragon;
   // 名字分開以前的存檔：龍巢那一隻照舊叫原來的名字
   if (!('pet' in data)) save.pet.name = tidy(save.dragon.name);
   // 心石之前的存檔：當時記住氣息就能換的樣子，全部留給孩子

@@ -19,7 +19,7 @@ export function SkillTree({ head, save, alone, act }: { /** 面板的分頁列 *
   const icons = useUrls(skillUrls);
   const [who, setWho] = useState<Who>(alone || canLearn(save, 'sylvie') || !canLearn(save, 'dragon') ? 'sylvie' : 'dragon');
   const [pick, setPick] = useState<string | null>(null), [sure, setSure] = useState(false);
-  const name = { sylvie: her(), dragon: callOf(save.dragon.name) }, left = pointsLeft(save, who), have = skillsOf(save, who);
+  const name = { sylvie: her(), dragon: callOf(save.dragon) }, left = pointsLeft(save, who), have = skillsOf(save, who);
   const branches = TREE[who], open = branches.flatMap((b) => b.skills.map((s, i) => ({ s, b, i })));
   const now = open.find((o) => o.s.id === pick) ?? open.find((o) => gateOf(save, who, o.s.id) === 'ready') ?? open[0]!;
   const gate = gateOf(save, who, now.s.id);

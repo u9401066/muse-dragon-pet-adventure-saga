@@ -2,6 +2,7 @@ import { gentleText } from '../../assets/gentle/display.ts';
 /** 遊戲主畫面：現在顯示哪個畫面。書封 → 大地圖 → 各地區；接線在 usePlay.ts，進度由 src/save 結算與保存 */
 import { QuestBanner } from '../../assets/ui/kit.tsx';
 import { crestOf } from '../engine/crest.ts';
+import { petName } from '../engine/names.ts';
 import { nextStop } from '../engine/quest.ts';
 import { taipeiDate } from '../save/actions.ts';
 import type { Backend } from '../save/book.ts';
@@ -61,7 +62,7 @@ const deskOf = ({ shelf: { save, act, book } }: Play): Desk => ({
   size: save?.settings.text ?? 'medium', resize: (size) => act({ type: 'text', size }),
   pace: save?.settings.pace ?? 'line', repace: (pace) => act({ type: 'pace', pace }),
   name: save?.player.name ?? '', sign: (name, first) => act({ type: 'sign', name, ...(first && { first }) }),
-  dragon: save?.dragon.name ?? '', figure: save?.dragon, callDragon: (name) => act({ type: 'callDragon', name }),
+  dragon: petName(save?.dragon), figure: save?.dragon, callDragon: (name) => act({ type: 'callDragon', name }),
   markOf: (key) => book.current!.save.progress.marks[key], mark: (key, mark) => act({ type: 'bookmark', key, mark }),
 });
 

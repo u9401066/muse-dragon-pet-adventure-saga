@@ -4,7 +4,8 @@ import { readFileSync } from 'node:fs';
 import { voiceLines } from '../scripts/list-voice.ts';
 import { silent, type StoryNode } from '../src/content/schema.ts';
 import { TABLE } from '../src/engine/closing.ts';
-import { called, callOf, named, NAME_MAX, ownName, tidy, UNNAMED } from '../src/engine/names.ts';
+import { ASKED, askName } from '../src/engine/crest.ts';
+import { called, callOf, named, NAME_MAX, orDragon, petName, tidy, UNNAMED } from '../src/engine/names.ts';
 import { has } from '../src/engine/quest.ts';
 import { retell, turnOf } from '../src/engine/retell.ts';
 import { statsOf } from '../src/engine/stats.ts';
@@ -49,7 +50,7 @@ test('新檔：先小聲告訴蛋裡的聲音，再替龍取名字；兩條路�
   expect(names(parseSave(JSON.parse(JSON.stringify(s))))).toEqual(['小魚', '栗子']);
 });
 test('先叫小龍也走得下去；空白、太長、預設的名字都不會蓋掉自己取的', () => {
-  expect(ownName(defaultSave().dragon.name, UNNAMED.dragon)).toBe('');
+  expect(petName(defaultSave().dragon)).toBe('');
   const s = run(defaultSave(), { type: 'callDragon', name: '栗子' });
   expect(run(s, { type: 'callDragon', name: '   ' }).dragon.name).toBe('栗子');
   expect(run(s, { type: 'callDragon', name: '一二三四五六七八九十一二三四' }).dragon.name).toHaveLength(NAME_MAX);
@@ -61,6 +62,40 @@ test('先叫小龍也走得下去；空白、太長、預設的名字都不會�
   expect(signed.player.name).toBe('林小魚');
   // 不留歷次的稱呼
   expect(JSON.stringify(signed).replaceAll('林小魚', '')).not.toContain('小魚');
+});
+test('真的替牠取名「小傢伙」，照樣印出來；還沒取的照舊叫小龍', () => {
+  const s = run(defaultSave(), { type: 'callDragon', name: ' 小傢伙 ' }), again = parseSave(JSON.parse(JSON.stringify(s)));
+  for (const { dragon } of [s, again]) expect([dragon.name, dragon.named, petName(dragon), callOf(dragon)]).toEqual(['小傢伙', true, '小傢伙', '小傢伙']);
+  expect([defaultSave().dragon.named, callOf(run(defaultSave(), { type: 'callDragon', name: '  ' }).dragon)]).toEqual([false, '小龍']);
+  // 前後端一起送的那一條路也記得住
+  const sent = settleBatch(defaultSave(), { id: '1', actions: [{ type: 'callDragon', name: '小傢伙' }] }, NOW, content).save;
+  expect(callOf(parseSave(JSON.parse(JSON.stringify(sent))).dragon)).toBe('小傢伙');
+  // 畫面拿名字一律走 petName 或 callOf，不直接印 dragon.name；mishaps 要遮掉名字，才讀原來那一格
+  const raw = ['src/ui', 'assets/battle'].flatMap((d) => [...new Bun.Glob(`${d}/**/*.{ts,tsx}`).scanSync('.')]).filter((f) => /\bdragon\??\.name\b/.test(readFileSync(f, 'utf8')));
+  expect(raw).toEqual(['src/ui/mishaps.ts']);
+});
+test('沒有「取過名字」那一格的舊存檔：名字不是預設的就算取過，其他都照舊', () => {
+  for (const [name, want] of [['栗子', true], ['小龍', true], [UNNAMED.dragon, false]] as const) {
+    const old = JSON.parse(JSON.stringify(defaultSave())); old.dragon.name = name; delete old.dragon.named;
+    expect(parseSave(old).dragon).toEqual({ ...old.dragon, named: want });
+  }
+  const files = ['v1-midgame', 'v2-midgame', 'v3-first-install', '0.4.0', '0.5.0', '0.6.0', '0.6.9', '0.6.17', '0.6.18'];
+  for (const f of files) { const old = JSON.parse(readFileSync(`dev-saves/legacy/${f}.json`, 'utf8')), s = parseSave(old); expect([f, s.dragon.name, s.dragon.named]).toEqual([f, old.dragon.name, old.dragon.name !== UNNAMED.dragon]); }
+});
+test('認名以前還沒取名字，只問一次；取過的、讀到一半的、走完的都不打斷', () => {
+  const fresh = defaultSave(), ask = TABLE.quest;
+  expect([askName(fresh, ask), askName(fresh, GO), askName(fresh, SHIFT)]).toEqual([true, false, false]);
+  for (const name of ['栗子', '小傢伙']) expect(askName(run(fresh, { type: 'callDragon', name }), ask)).toBe(false);
+  // 先不要：記下來，關掉再打開也不問
+  const later = parseSave(JSON.parse(JSON.stringify(run(fresh, { type: 'flag', flag: ASKED }))));
+  expect([askName(later, ask), callOf(later.dragon)]).toEqual([false, '小龍']);
+  // 舊存檔停在這一幕的任何一格，都直接接著讀
+  for (const at of [null, 'a01', 'n05', 'n16', 'z01']) for (const beat of [0, 1]) {
+    const half = JSON.parse(JSON.stringify(fresh)); delete half.dragon.named; half.progress.story[ask] = { beat, at, ending: null, turns: [] };
+    expect(askName(parseSave(half), ask)).toBe(false);
+  }
+  const over = defaultSave(); over.progress.story[ask] = { beat: 9, at: null, ending: 'z', turns: [] };
+  expect(askName(over, ask)).toBe(false);
 });
 test('伺服器：驗證長度，不收空的；同一批重送不會再改', () => {
   const send = (raw: unknown, id: string, ...actions: unknown[]) => settleBatch(raw, { id, actions }, NOW, content).save;
@@ -95,7 +130,8 @@ test('孩子的名字全書只印在尾聲那一格，龍的名字不念出聲�
   expect(texts(scriptOf(GO).nodes.b03b!)).not.toMatch(/[一二兩三四五六七八九十]個字|\{/);
 });
 test('名牌：取了名字就用名字，還沒取寫「小龍」；取名以前那幾格照舊，尾聲的「龍」不變', () => {
-  for (const none of ['', ' ', UNNAMED.dragon]) expect(callOf(none)).toBe('小龍');
+  for (const none of ['', ' ']) expect(orDragon(none)).toBe('小龍');
+  expect(callOf(defaultSave().dragon)).toBe('小龍');
   const go = scriptOf(GO), before = Object.entries(go.nodes).filter(([, n]) => n.type === 'line' && n.speaker === 'dragon').map(([id]) => id);
   for (const name of ['光', '一二三四五六七八九十一二', '$&{name}', '蜘蛛']) {
     for (const id of before) expect([id, plateOf('dragon', go, id, name)]).toEqual([id, id < 'b11d' ? '小龍' : name]);
@@ -190,7 +226,7 @@ test('名字不影響力氣、進化與進度', () => {
   const a = defaultSave(undefined, 3, NOW), b = run(a, { type: 'sign', name: '小魚', first: true }, { type: 'callDragon', name: '栗子' });
   const stats = (s: SaveData) => statsOf(s, { slash: 0, breath: 0 });
   expect(stats(b)).toEqual(stats(a));
-  expect({ ...b.dragon, name: '' }).toEqual({ ...a.dragon, name: '' });
+  expect({ ...b.dragon, name: '', named: false }).toEqual({ ...a.dragon, name: '' });
   expect([b.progress, b.inventory]).toEqual([a.progress, a.inventory]);
 });
 test('三暑喊名字和國一簽名照舊', () => {

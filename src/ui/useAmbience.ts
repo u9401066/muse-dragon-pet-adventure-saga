@@ -2,6 +2,7 @@
 import { useEffect } from 'react';
 import { signature, travellers } from '../../assets/map/party/appearance.ts';
 import { absent } from '../engine/company.ts';
+import { petName } from '../engine/names.ts';
 import type { SaveData } from '../save/types.ts';
 import { suitOf, wornItems } from './battle-art.ts';
 import { sound } from './audio.ts';
@@ -31,6 +32,6 @@ export function useAmbience({ walk: { world, where }, save, overlay: o, stand }:
   useEffect(() => { void world?.dress(suit); }, [world, suit]);
 
   const perks = save && perksIn(save), away = !!save && absent('sylvie', save.progress);
-  attire.away = away; memory.away = away; memory.gone = !!save && forgottenIn(save.progress); memory.dragon = save?.dragon.name ?? ''; attire.resting = !!save && absent('dragon', save.progress);
+  attire.away = away; memory.away = away; memory.gone = !!save && forgottenIn(save.progress); memory.dragon = petName(save?.dragon); attire.resting = !!save && absent('dragon', save.progress);
   boots.pace = perks?.pace ?? 0; boots.sight = perks?.sight ?? 0;
 }

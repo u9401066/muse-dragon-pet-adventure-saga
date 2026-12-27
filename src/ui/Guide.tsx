@@ -10,7 +10,7 @@ import { visited } from '../engine/chart.ts';
 import { objectsOf } from '../engine/map.ts';
 import { crestOf } from '../engine/crest.ts';
 import { habitOf } from '../engine/paths.ts';
-import { callOf, ownName, UNNAMED } from '../engine/names.ts';
+import { callOf, petName } from '../engine/names.ts';
 import type { SaveData } from '../save/types.ts';
 import { PEOPLE, portraitOf } from './art.ts';
 import { NameLine } from './Coda.tsx';
@@ -28,10 +28,10 @@ const Gauge = ({ label, have, want }: Omit<Progress, 'level'> & { label: string 
 const Row = ({ name, stat }: { name: string; stat: Stat }) => <li><span>{name}</span><b>{stat.now}{stat.now !== stat.base && <small>（裝備和技能 {stat.now > stat.base ? '+' : ''}{stat.now - stat.base}）</small>}</b></li>;
 
 /** 序章先叫小龍，或是後來想換個名字，都在這裡改。只換稱呼，等級和力氣都不變 */
-function Rename({ dragon }: { dragon: string }) {
-  const { callDragon } = useContext(DeskContext), had = ownName(dragon, UNNAMED.dragon), [text, setText] = useState<string | null>(null);
+function Rename({ had }: { /** 現在的名字；還沒取是空字串 */ had: string }) {
+  const { callDragon } = useContext(DeskContext), [text, setText] = useState<string | null>(null);
   if (text === null) return <button type="button" className="quiet small" onClick={() => setText(had)}>{had ? '換個名字叫牠' : '替牠取名字'}</button>;
-  return <div className="write"><NameLine label="龍的名字" text={text} onText={setText} empty="你想怎麼叫牠" /><div className="row"><button type="button" className="quiet" onClick={() => setText(null)}>先不要</button><button type="button" className="go" disabled={!text.trim()} onClick={() => { if (text.trim() !== dragon) callDragon(text); setText(null); }}>就叫這個</button></div></div>;
+  return <div className="write"><NameLine label="龍的名字" text={text} onText={setText} empty="你想怎麼叫牠" /><div className="row"><button type="button" className="quiet" onClick={() => setText(null)}>先不要</button><button type="button" className="go" disabled={!text.trim()} onClick={() => { if (text.trim() !== had) callDragon(text); setText(null); }}>就叫這個</button></div></div>;
 }
 
 export function Companions({ save, alone }: { save: SaveData; alone: boolean }) {
@@ -47,9 +47,9 @@ export function Companions({ save, alone }: { save: SaveData; alone: boolean }) 
       {([[1, '簡單'], [2, '普通'], [3, '困難']] as const).map(([d, name]) => <Row key={d} name={`劍技・答對${name}的題`} stat={s.slash[d]} />)}
     </ul>
     <p className="soft">連續答對，每題再加 5%，最多加到 50%。答得快也會加。劍技列出第一擊，零頭留到下一擊結算。</p></>}
-    {!alone && card('dragon', callOf(dragon.name), <><p>{STAGE_NAME[dragon.stage]}　{s.dragon.level} 級</p><Gauge label="經驗" have={s.dragon.have} want={s.dragon.want} /><p className="soft">在冒險中答對題目、完成任務，牠就會得到經驗。</p>{habit && <p>{habit}</p>}</>, crest !== 'none' && <DragonFigure stage={dragon.stage} look={dragon.look} crest={crest} />)}
+    {!alone && card('dragon', callOf(dragon), <><p>{STAGE_NAME[dragon.stage]}　{s.dragon.level} 級</p><Gauge label="經驗" have={s.dragon.have} want={s.dragon.want} /><p className="soft">在冒險中答對題目、完成任務，牠就會得到經驗。</p>{habit && <p>{habit}</p>}</>, crest !== 'none' && <DragonFigure stage={dragon.stage} look={dragon.look} crest={crest} />)}
     {!alone && <>
-      <Rename dragon={dragon.name} />
+      <Rename had={petName(dragon)} />
       <div className="gauges">{([['飽食', 'hunger'], ['精神', 'energy'], ['心情', 'mood'], ['親密', 'bond']] as const).map(([name, k]) => <Gauge key={k} label={name} have={Math.round(dragon.needs[k])} want={100} />)}</div>
       <ul className="powers">{s.breaths.map((b) => <Row key={b.id} name={`龍息・${b.name}（${b.level} 級${b.own ? '，本命' : ''}）`} stat={b.power} />)}<Row name="合擊・普通題配最強龍息（估計）" stat={s.combo} /></ul>
       <p className="soft">打贏哪一種失名者，就練到哪一種氣息。答對牠們的題，龍息也會更有力。</p>

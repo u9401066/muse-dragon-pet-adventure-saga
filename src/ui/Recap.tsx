@@ -3,7 +3,7 @@ import { gentleText } from '../../assets/gentle/display.ts';
 import { lastRead, lastWords } from '../engine/chart.ts';
 import { boardOf } from './aims.ts';
 import { actNote } from './saga.ts';
-import { called } from '../engine/names.ts';
+import { called, petName } from '../engine/names.ts';
 import { unmet } from '../engine/quest.ts';
 import { retell } from '../engine/retell.ts';
 import type { SaveData } from '../save/types.ts';
@@ -22,7 +22,7 @@ export function Recap({ save, hello, place, here, next, onClose }: { save: SaveD
         {hello && <p>{hello}</p>}
         <p>{alone ? '你' : '你們'}停在{place}。</p>
         {script && <p>{state!.ending ? `上次完成了〈${gentleText(script.title)}〉${end?.type === 'ending' ? `：${gentleText(end.title)}` : ''}。` : `〈${gentleText(script.title)}〉做到一半。`}</p>}
-        {words && !words.text.includes('{name}') && <blockquote>{words.who && <b>{plateOf(words.who, script!, words.id, save.dragon.name)}　</b>}{called(gentleText(words.text), save.dragon.name)}</blockquote>}
+        {words && !words.text.includes('{name}') && <blockquote>{words.who && <b>{plateOf(words.who, script!, words.id, petName(save.dragon))}　</b>}{called(gentleText(words.text), petName(save.dragon))}</blockquote>}
         {why && <p className="why">{gentleText(why)}</p>}
         {next && <p><b>接下來：</b>{gentleText(afterNext(next))}</p>}
         {news.length > 0 && <div className="passing"><b>路過可以看看</b>{news.map((n) => <p key={n}>{n}</p>)}</div>}

@@ -52,7 +52,7 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
   const [tab, setTab] = useState<Item['kind']>('gear');
   const [panel, setPanel] = useState<Panel | null>(null);
   const grid = useRef<HTMLDivElement>(null);
-  const { equipment, dragon } = save, { lifted } = save.progress, pet = callOf(dragon.name);
+  const { equipment, dragon } = save, { lifted } = save.progress, pet = callOf(dragon);
   const { tempered } = save.progress, find = (id: string) => forged(itemById(id), tempered);
   const wearing = (s: Slot): Item | undefined => (equipment[s] ? find(equipment[s]) : undefined);
   const worn = (id: string) => Object.values(equipment).includes(id), stuck = (s: Slot) => cursed(wearing(s), lifted);
