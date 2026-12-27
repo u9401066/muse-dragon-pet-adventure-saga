@@ -1,7 +1,7 @@
 import { expect,test } from 'bun:test';
 import { heights } from "../../../../src/engine/landform/index.ts";
 import { realm } from '../../../../src/ui/realm.ts';
-import { cells,markers,routes,haul,risk,spillway,survey,observation } from './survey.ts';
+import { cells,townBench,markers,routes,haul,risk,spillway,survey,observation } from './survey.ts';
 import { waterDay,bins,fuel } from './budget.ts';
 import { plates } from './plates.ts';
 
@@ -39,7 +39,7 @@ test('圖框都在王國內，氣候與鎮址清冊齊備',()=>{
   for(const {view:[x,y,w]} of plates){
     expect(x>=0&&y>=0&&x+w<=1200&&y+1.4*w<=1680).toBeTrue();
   }
-  expect(survey.sites.length).toBe(39);
+  expect(survey.sites.length).toBe(41);
   for(const site of survey.sites)expect(site.seasons.reduce((s,n)=>s+n,0)).toBeCloseTo(site.rain,6);
 });
 
@@ -64,4 +64,21 @@ test('糧道的相鄰坡段平順銜接，包含七井格網接縫和衡塔前�
     }
     expect(change).toBeLessThan(limits[index]!);
   });
+});
+
+test('北倉坑口與爐場是路旁的候選地，鎮心和衡塔不移動',()=>{
+  expect(markers['北倉鎮']).toEqual([587,337]);
+  expect(markers['衡塔']).toEqual([560,300]);
+  const mine=observation('北倉坑口勘查'),forge=observation('北倉爐場勘查');
+  for(const {p:[x,y],road} of [mine,forge]){
+    expect(road>50&&road<200).toBeTrue();
+    const [left,top,width]=plates[9]!.view;
+    expect(x>left&&x<left+width&&y>top&&y<top+1.4*width).toBeTrue();
+  }
+  expect(forge.slope).toBeLessThan(5);
+  expect(Math.hypot(forge.p[0]-587,forge.p[1]-337)*250).toBeGreaterThan(2000);
+  expect(townBench([587,337]).flat).toBe(49);
+  expect(townBench([558,296.5]).flat).toBe(3);
+  expect(townBench([564.5,305]).flat).toBe(0);
+  expect(townBench([552.5,302.5]).flat).toBe(0);
 });

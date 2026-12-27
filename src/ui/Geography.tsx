@@ -1,3 +1,4 @@
+import { Geology } from './Geology.tsx';
 import { MountainSlip } from './MountainSlip.tsx';
 import { alpineLake, tarnCenter } from '../engine/landform/alpine.ts';
 import { defiles } from '../engine/landform/defiles.ts';
@@ -72,6 +73,7 @@ export function Geography({at,name,locate,summit,peaks}:{peaks:boolean;at:Pt;nam
   return <section className="geo-book" aria-label="洛恩地理誌">
     <h2>洛恩地理誌</h2>
     <MountainSlip valleys/>
+    <Geology/>
     <p className="soft">在等高線圖或水文圖點一處，再翻開地理誌。雨量、氣溫和河寬都是依王國地形推估的。</p>
     <details open={peaks} className="peak-list"><summary>找山群與鞍部　›</summary>
       <MountainBook at={at} locate={summit}/>

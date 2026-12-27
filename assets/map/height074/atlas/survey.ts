@@ -16,6 +16,7 @@ export const markers:Record<string,Pt>={
   '瘦羊縫':[792.4,1118.4],'風磨勘查點':[753,701],
   '上坡井區勘查':[449,516],'礦露頭勘查':[458,518],
   '洗礦回水勘查':[451,524],'爐場勘查':[459,532],'炭林勘查中心':[481,548],
+  '北倉坑口勘查':[565,305],'北倉爐場勘查':[591,344],
 };
 const places=[k.center,...k.regions.flatMap(a=>a.stops),...k.villages,k.practice,k.finale,...k.later.filter(p=>!p.within)];
 for(const p of places)markers[p.name]=p.at as unknown as Pt;
@@ -96,4 +97,18 @@ if(import.meta.main){
   console.log('候選地',cells.length*6.25,'公頃');
   for(const {path,...info} of [...routes,...haul])console.log(JSON.stringify(info));
   for(const step of [.25,.5,1])console.log('地表流線與鎮心最近距離',step*250,risk.map(n=>Math.round(250*Math.min(...spillway(pt(n),step).map(p=>dist(p,pt('七井礦場')))))));
+}
+
+// 只評估鎮址。格距 125 公尺，半徑 500 公尺，包含中心。
+export function townBench([x,y]:Pt){
+  let flat=0,count=0,lo=Infinity,hi=-Infinity;
+  for(let i=-4;i<=4;i++)for(let j=-4;j<=4;j++){
+    if(i*i+j*j>16)continue;
+    const a=x+i/2,b=y+j/2,z=h(a,b);
+    if(t.slope(a,b)<=.05)flat++;
+    lo=Math.min(lo,z);hi=Math.max(hi,z);count++;
+  }
+  const link=road([x,y])!;
+  return {x,y,flat,count,relief:hi-lo,altitude:h(x,y),tower:dist([x,y],pt('衡塔'))/4,
+    link:link.d*250,water:water(x,y)};
 }

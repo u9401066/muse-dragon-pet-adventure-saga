@@ -1,3 +1,4 @@
+import { Geology } from './Geology.tsx';
 /** 手札小註：讀完故事夾進來的一張紙，用現在的話說這件事在真實世界是什麼（docs/notes.md）。有手稿圖就畫在上面，標示的字由程式疊上去 */
 import { useState } from 'react';
 import { MountainSlip, TerrainReference } from './MountainSlip.tsx';
@@ -28,6 +29,7 @@ export const Remark = ({ id, of }: { /** 故事代號，用來找手稿圖 */ id
   {id && of.sketch && <Sketch id={id} labels={of.sketch} />}<p>{gentleText(of.text)}</p>
   {id === 'w5-three-names-one-peak' && <MountainSlip start={1} />}
   {id === 's5-no-stars-no-pay' && <MountainSlip start={2} />}
+  {id && <Geology id={id} />}
   {id && <TerrainReference id={id} />}</aside>;
 
 export interface Note { id: string; from: string; of: Slip }

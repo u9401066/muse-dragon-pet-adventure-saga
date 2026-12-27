@@ -75,9 +75,12 @@ const variants:Record<number,string[]>={
   6:['銀脊主峰','冰斗湖','衡塔','北倉鎮','無聲穀窖','七井礦場','石磨鎮','長明城'],
   7:['七井礦場','礦露頭勘查','上坡井區勘查','洗礦回水勘查','爐場勘查'],
   8:['七井礦場','礦露頭勘查','爐場勘查','炭林勘查中心'],
-  9:['北倉鎮'],10:['長明城','七井礦場','石磨鎮','無聲穀窖','北倉鎮','衡塔','銀脊主峰']
+  9:['北倉鎮','衡塔','北倉坑口勘查','北倉爐場勘查'],10:['長明城','七井礦場','石磨鎮','無聲穀窖','北倉鎮','衡塔','銀脊主峰']
 };
-const offsets:Record<string,Pair>={'銀脊主峰':[-12,-17],'北倉鎮':[12,10],'衡塔':[-12,-13],'上坡井區勘查':[-13,-12],'七井礦場':[-13,-7],'雲上牧場':[-12,0],'路塔':[-12,0],'星塔':[-12,0],'灰渡':[-12,0],'冰斗湖':[12,-22],'炭林勘查中心':[-12,12]};
+const offsets:Record<string,Pair>={'銀脊主峰':[-12,-17],'北倉爐場勘查':[-12,6],'北倉鎮':[12,10],'衡塔':[-12,-13],'上坡井區勘查':[-13,-12],'七井礦場':[-13,-7],'雲上牧場':[-12,0],'路塔':[-12,0],'星塔':[-12,0],'灰渡':[-12,0],'冰斗湖':[12,-22],'炭林勘查中心':[-12,12]};
+const cargo=[
+  [-10,'#673537',6,[],'礦石鐵器下山'],[0,'#09735d',3.5,[],'返程載麥上山'],[10,'#243e98',3.5,[8,4],'另派糧車下山'],
+] as const;
 function map(index:number,season:number,x:number,y:number,w:number,scale:Scale){
   const page=plates[index]!, [a,b,size]=page.view,s=w/size;
   const xy=([u,v]:Pair):Pair=>[(u-a)*s,(v-b)*s];
@@ -125,9 +128,27 @@ function map(index:number,season:number,x:number,y:number,w:number,scale:Scale){
     polylines(atlas.study,'#0b718a',size<100?3.1:2,[6,3]);
     polylines(atlas.rivers,index===1?'#024666':blue,index===1?4:2.3,[],index===1);
   }
-  if(index>=6&&index<=10){
+  if(index>=6&&index<10){
     polylines(atlas.routes.map(u=>u.path),paper,6.1);
-    polylines(atlas.routes.map(u=>u.path),wine,3.3,[],index===10);
+    polylines(atlas.routes.map(u=>u.path),wine,3.3);
+  }
+  if(index===10){
+    // 三趟車共用原車道。圖上的平行線只為辨明方向。
+    const road=atlas.routes.flatMap(r=>r.path.map(xy));
+    for(const [offset,color,weight,dashes] of cargo){
+      const lane=road.map(([u,v],i):Pair=>{
+        const [p,q]=road[Math.max(0,i-5)]!,[x,y]=road[Math.min(road.length-1,i+5)]!;
+        const dist=Math.hypot(x-p,y-q)||1;
+        return [u-offset*(y-q)/dist,v+offset*(x-p)/dist];
+      });
+      if(offset!==0)lane.reverse();
+      line(lane,paper,weight+2);line(lane,color,weight,[...dashes]);
+      let prev=lane[0]!;
+      for(const p of lane)if(Math.hypot(p[0]-prev[0],p[1]-prev[1])>67){
+        ctx.save();ctx.translate(...p);ctx.rotate(Math.atan2(p[1]-prev[1],p[0]-prev[0]));
+        line([[-10,-6],[0,0],[-10,6]],paper,6);line([[-10,-6],[0,0],[-10,6]],color,3.6);ctx.restore();prev=p;
+      }
+    }
   }
   if(index===6){
     polylines([atlas.northDetour],'#583f32',2,[6,5]);
@@ -141,7 +162,7 @@ function map(index:number,season:number,x:number,y:number,w:number,scale:Scale){
   }
   if(index===9){
     const p=xy([587,337]);ctx.beginPath();ctx.arc(...p,s*4,0,2*Math.PI);ctx.strokeStyle=ink;ctx.lineWidth=2;ctx.stroke();
-    text('往衡塔',224,64,22,ink,600,'left',true);text('往無聲穀窖',592,1140,22,ink,600,'left',true);
+    text('往無聲穀窖',592,1140,22,ink,600,'left',true);
   }
   if(index===5){
     box(12,12,92,42,paper);text(['春','夏','秋','冬'][season]+'季',58,34,23,ink,650,'center');
@@ -153,7 +174,7 @@ function map(index:number,season:number,x:number,y:number,w:number,scale:Scale){
   for(const name of variants[index]??(index===5?['北倉鎮','三燈港']:globalNames)){
     const site=atlas.sites.find(p=>p.name===name)!;
     const [u,v]=xy(site.p),[dx,dy]=offsets[name]??[12,-8],special=name.includes('勘查');
-    const label=name.replace('勘查中心','候選區').replace('勘查','候選地')+
+    const label=(name==='爐場勘查'?'小修補爐勘查':name).replace('勘查中心','候選區').replace('勘查','候選地')+
       ([6,7,9,10].includes(index)?' '+Math.round(site.z)+' m':'');
     const n=index===5?15:index<6?18:22;
     const left=u+dx<0||u+dx+label.length*n>w&&dx>0||dx<0&&u>label.length*n;
@@ -216,7 +237,12 @@ function paint(index:number){
     ctx.fillStyle=grad;ctx.fillRect(992,318,534,27);
     for(const [v] of scale)text(String(v),992+534*(v-lo)/span,366,17,ink,500,'center');
   }
-  if([6,10].includes(index))text(index===6?'紅實線　糧道　　　褐虛線　繞山舊徑':'紅色箭頭　收糧方向　　　可沿路回運',992,419,20,oak);
+  if(index===6)text('紅實線　糧道　　　褐虛線　繞山舊徑',992,419,20,oak);
+  if(index===10)cargo.forEach(([,color,weight,dashes,label],i)=>{
+    const x=992+i*182;
+    line([[x,418],[x+38,418]],color,weight,[...dashes]);
+    text(label,x+45,418,18,color,600);
+  });
   if([7,8].includes(index))text('深色圓圈　七井礦場中心一公里範圍',992,419,20,oak);
   if(index===5)text('各幅上北下南　　圖幅寬 300 公里',992,419,20,oak);
   page.notes.forEach(([title,body],j)=>{
@@ -227,7 +253,7 @@ function paint(index:number){
   box(974,1176,570,172,'#e6e8d5');box(974,1176,5,172,green);
   text('換你讀圖',992,1211,22,green,650);paragraph(page.question,1260,514,23,ink);
   line([[44,1374],[1540,1374]],'#af9974',1.3);
-  text('王國地形  a9cbeaf0　　地形每格 250 公尺　 ·　氣候每格 1 公里　 ·　候選地尚未設置',45,1406,19,ink);
+  text('王國地形  c284aca3　　地形每格 250 公尺　 ·　氣候每格 1 公里　 ·　候選地尚未設置',45,1406,19,ink);
   text('環境誌　 /　 '+(index+1)+'　—　'+plates.length,1533,1406,19,oak,550,'right');
   canvas.dataset.page=String(index);
 }
