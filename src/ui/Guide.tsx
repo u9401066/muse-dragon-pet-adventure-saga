@@ -17,7 +17,7 @@ import { NameLine } from './Coda.tsx';
 import { DeskContext } from './desk.ts';
 import { DragonFigure } from './DragonFigure.tsx';
 import { Face } from './Face.tsx';
-import { habits, itemById, sets, zones } from './content.ts';
+import { folkName, habits, itemById, sets, zones } from './content.ts';
 import { her, memory, veil } from './knight.ts';
 
 const percent = (n: number) => `${n > 0 ? "+" : ""}${Math.round(n * 100)}%`;
@@ -59,7 +59,7 @@ export function Companions({ save, alone }: { save: SaveData; alone: boolean }) 
     <h3>裝備和技能帶來的力量</h3>
     {powers.length === 0 ? <p className="soft">還沒有穿戴裝備。打開行囊，就能替{her()}和小龍換上。</p> : <ul className="powers">{powers.map(([name, n, show]) => <li key={name}><span>{name}</span><b>{(show as (n: number) => string)(n)}</b></li>)}</ul>}
     {met.length > 0 && <h3>路上認識的人</h3>}
-    {met.map(({ z, who }) => <article key={z.id}><p><b>{z.name}</b></p><div className="faces">{who.map(name => <figure key={name}><Face code={PEOPLE[name] ?? ''} name={name} /><figcaption>{name}</figcaption></figure>)}</div></article>)}
+    {met.map(({ z, who }) => <article key={z.id}><p><b>{z.name}</b></p><div className="faces">{who.map(name => <figure key={name}><Face code={PEOPLE[name] ?? ''} name={folkName(name)} /><figcaption>{folkName(name)}</figcaption></figure>)}</div></article>)}
   </>;
 }
 

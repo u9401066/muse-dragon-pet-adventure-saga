@@ -12,7 +12,8 @@ import { apply, type GameAction } from '../src/save/actions.ts';
 import { parseSave } from '../src/save/schema.ts';
 import { adoptPet, batchSchema, dragonIn, settleBatch } from '../src/save/server.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
-import { content, lookup, overheard, plateOf, quests, scriptOf, zones } from '../src/ui/content.ts';
+import { PEOPLE } from '../src/ui/art.ts';
+import { content, folkName, lookup, overheard, plateOf, quests, scriptOf, zones } from '../src/ui/content.ts';
 import { memory } from '../src/ui/knight.ts';
 import { shotsOf } from '../src/ui/shots.ts';
 import '../src/ui/packs-all.ts';
@@ -110,6 +111,18 @@ test('名牌：取了名字就用名字，還沒取寫「小龍」；取名以�
   expect([plateOf('dragon'), plateOf('sylvie')]).toEqual(['小龍', '希爾薇']);
   // 旁白不替名牌說破什麼：全書用名字的只有名牌、第 2 節的句子和 n16
   expect(JSON.stringify(scriptOf('m7-pick-up-the-pen').nodes)).not.toContain('{dragon}');
+});
+test('牠躺在晚梨村休息時，名牌和按鈕也用名字；別的東西照原樣', () => {
+  const lying = quests.flatMap((q) => q.adds ?? []).filter((o) => o.kind === 'npc' && PEOPLE[o.name] === 'dragon');
+  expect(lying.map((o) => o.id)).toEqual(['dragon-resting']);
+  for (const name of ['', '光', '一二三四五六七八九十一二']) {
+    memory.dragon = name;
+    expect(lying.map((o) => folkName(o.name))).toEqual([name || '小龍']);
+    expect(folkName('小龍的鼓')).toBe('小龍的鼓');
+  }
+  memory.dragon = '';
+  // 地圖上的人名都要走 folkName，不直接印物件的 name
+  for (const f of ['Telling', 'Nearby', 'Guide', 'TownMap']) expect([f, readFileSync(`src/ui/${f}.tsx`, 'utf-8').includes('folkName(')]).toEqual([f, true]);
 });
 test('聽寫、前情提要、插圖回顧都不會印出 {dragon}', () => {
   memory.dragon = '光';

@@ -262,6 +262,8 @@ export const nameOf = (speaker: string, cast?: Readonly<Record<string, string | 
 /** 說話的人的名牌。小龍用孩子取的名字，照原樣印；cast 另外寫了名字的照 cast（尾聲的「龍」） */
 export const plateOf = (speaker: string, story?: Script | undefined, node?: string, dragon: string = memory.dragon): string =>
   speaker === 'dragon' && (story?.cast?.dragon ?? DRAGON) === DRAGON ? (story && node && beforeNaming(story.nodes).has(node) ? DRAGON : callOf(dragon)) : gentleText(nameOf(speaker, story?.cast));
+/** 地圖上的人叫什麼。小龍自己躺在鎮上的時候，也用孩子取的名字 */
+export const folkName = (name: string): string => (name === DRAGON ? plateOf('dragon') : gentleText(name));
 
 interface Entry { subject: Subject; difficulty: Difficulty; answer: number; /** 所屬單元 */ unit?: string; /** 補對以後，隔幾天會再遇到 */ again?: boolean; prompt: string; right: string; explanation: string; /** 閱讀題的層次 */ level?: ReadingLevel; /** 聽寫題的答案 */ word?: string; /** 動手題判定對錯 */ judge?: (text: string) => boolean }
 const index = new Map<string, Entry>();

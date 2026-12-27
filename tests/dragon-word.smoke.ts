@@ -10,6 +10,7 @@ test('叫牠的句子換掉，說成長階段的留著；再跑一次不會變',
   const stage = "egg: '龍蛋', hatchling: '幼龍', juvenile: '少年龍'";
   expect(misused(stage)).toEqual([]);
   expect(misused('龍蛋 → 幼龍 → 少年龍')).toEqual([]);
+  expect(misused('重養以後變回幼龍，對手血量也照幼龍重算')).toEqual([]);
   const both = '幼龍（幼龍 15/少年 30）很餓';
   expect(mended(both)).toBe('小龍（幼龍 15/少年 30）很餓');
   expect(mended(mended(both))).toBe(mended(both));

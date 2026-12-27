@@ -37,7 +37,7 @@ export function SkillTree({ head, save, alone, act }: { /** 面板的分頁列 *
       <i>{art ? <img src={art} alt="" /> : s.name[0]}</i><span>{s.name}</span></button>;
   };
   return <section className="sheet skilltree">{head}
-    <div className="tabs" role="tablist">{(['sylvie', 'dragon'] as const).filter((w) => w === 'sylvie' || !alone).map((w) => <button key={w} type="button" role="tab" aria-selected={who === w} onClick={() => go(w)}><Face code={w} name={name[w]} />{name[w]}{pointsLeft(save, w) > 0 && canLearn(save, w) && <b className="dot">{pointsLeft(save, w)}</b>}</button>)}</div>
+    <div className="tabs" role="tablist">{(['sylvie', 'dragon'] as const).filter((w) => w === 'sylvie' || !alone).map((w) => <button key={w} type="button" role="tab" className={[...name[w]].length > 4 ? 'long' : undefined} aria-selected={who === w} onClick={() => go(w)}><Face code={w} name={name[w]} /><span className="called">{name[w]}</span>{pointsLeft(save, w) > 0 && canLearn(save, w) && <b className="dot">{pointsLeft(save, w)}</b>}</button>)}</div>
     <p className="soft points">{who === 'sylvie' ? save.sylvie.level : levelOf(save.dragon.xp)} 級　還有 <b>{left}</b> 個技能點　<small>{NEXT[who]}</small></p>
     <div ref={trunk} className={`scroll tree by-${who}`}>{branches.map((b) => <Column key={b.id} b={b} />)}</div>
     <div className="leaf" aria-live="polite"><div key={now.s.id}><p><strong>{now.s.name}</strong></p><p><em>{now.s.does}</em></p><p className="soft">{now.s.text}</p></div>
