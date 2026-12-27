@@ -287,6 +287,7 @@ const pages = [
   's3-ten-empty-shells a04 a06 b02',
   's3-three-wet-steps a09 e01',
   's3-tomorrows-flowers a04 b07',
+  's3-two-hands a08 b03',
   's5-what-a-coincidence a05 e03',
   'w3-a-rope-please a04 b03',
   'w3-broken-tiles-white-salt a05 b07',

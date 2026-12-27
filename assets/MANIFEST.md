@@ -2802,6 +2802,8 @@
 | `scenes/ch-g4-clean-paper--t02.webp` | 〈紙坊把舊紙刮得雪白〉t02 | 1080×720 WebP，不透明 | 191528 | `d24fee1b0578136879bb93ee18720791fd964f2e63c36f54f46f13128f108f1f` | ImageGen 原創、ImageMagick 製版。抽屜裡的六枝筆排好隊，諾拉把小石頭往最短的那枝筆旁挪。 |
 | `scenes/ch-g4-grass-boat--a04.webp` | 〈舊渡口的船停在草地上〉a04 | 1080×720 WebP，不透明 | 217302 | `99d6ce13016aea292402aacefe693bd98385c3ab6945762bae3e0155250a06c5` | ImageGen 原創、ImageMagick 製版。船夫照舊划著槳，槳葉掃過一整片芒花。 |
 | `scenes/ch-g4-grass-boat--d04.webp` | 〈舊渡口的船停在草地上〉d04 | 1080×720 WebP，不透明 | 176598 | `886cc69c6edd77000e4db24b8a6a10b7866b0464575d88a6e09b0e4c71410856` | ImageGen 原創、ImageMagick 製版。歐黛提著一盞燈，孩子和龍停在石階邊，前方只剩一片白。 |
+| `scenes/s3-two-hands--a08.webp` | 〈我有兩隻手〉a08 | 1080×720 WebP，不透明 | 218710 | `11b150ca2fe96de680cb1af2a1b4a6fc12a97e160ab61a1edda1febce7f4a7af` | ImageGen 原創、ImageMagick 製版。大家向岸上合力拉網，幼龍咬住繩尾，老水手用一隻手拉。 |
+| `scenes/s3-two-hands--b03.webp` | 〈我有兩隻手〉b03 | 1080×720 WebP，不透明 | 206716 | `d27e624836936adee3daf5038080c629459fa509f60ca8da07e6a5b62f92689e` | ImageGen 原創、ImageMagick 製版。賣鍋人高舉雙手，幼龍也舉起四隻腳，莫伊拉笑得蹲了下來。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
