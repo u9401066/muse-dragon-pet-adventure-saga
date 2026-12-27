@@ -1,5 +1,5 @@
 diff --git a/src/ui/Plate.tsx b/src/ui/Plate.tsx
-index ee1e99fa..e94a79ec 100644
+index ee1e99fa..0f4160b0 100644
 --- a/src/ui/Plate.tsx
 +++ b/src/ui/Plate.tsx
 @@ -19,12 +19,11 @@ function PageImage({ src }: { src: string }) {
@@ -21,7 +21,7 @@ index ee1e99fa..e94a79ec 100644
 +        {plate.ink}
        </svg>
      </span>;
-@@ -32,2 +31,27 @@ function PageImage({ src }: { src: string }) {
+@@ -32,2 +31,35 @@ function PageImage({ src }: { src: string }) {
    return url ? <img className="plate" src={url} alt="" /> : <div className="plate wait" aria-hidden="true" />;
  }
 +
@@ -48,4 +48,12 @@ index ee1e99fa..e94a79ec 100644
 +    ink: <text x="540" y="273" textAnchor="middle" fill="#36241c" opacity=".9" fontSize="226" fontWeight="bold"
 +      style={{ fontFamily: 'var(--kai)' }}>戴夫</text>,
 +  };
++  if (src.includes('q5-upside-down-boat--e05.')) {
++    // 只在排完句子、船靠近以後顯示。文字取自同篇 m01 的六張紙條。
++    const lines = ['SAM! My half of the boat is finished.', 'First, please stop the ship for one hour.', 'Then Hella and I will come out to you.'];
++    return { alt: '撐起的帆布上寫著「' + lines.join(' ') + '」', ink:
++      <g fill="#352119" textAnchor="middle" fontSize="46" fontWeight="bold" style={{ fontFamily: 'serif' }}>
++        {lines.map((line, i) => <text key={line} x="539" y={378 + 88 * i} textLength={line.length * 20} lengthAdjust="spacingAndGlyphs">{line}</text>)}
++      </g> };
++  }
 +}
