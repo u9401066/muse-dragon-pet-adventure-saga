@@ -6,7 +6,7 @@ import { brooks } from './brooks.ts';
 // 出湖河是獨立河段。放在溪流索引末尾，保留原有的湖岸與八橋編號。
 export const outletChannel=brooks.length;
 export const channels=new Lines([...brooks.map(b=>b.path),outletPath]);
-export const creekHalf=[...brooks.map(b=>.21+.075*Math.sqrt(b.flow)),outletHalf];
+export const creekHalf=[...brooks.map(b=>b.half),outletHalf];
 const widest=Math.max(...creekHalf);
 export function inCreek(x:number,y:number) {
   const hit=channels.near(x,y,widest);

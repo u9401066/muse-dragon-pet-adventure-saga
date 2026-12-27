@@ -20,7 +20,7 @@ test('七井各勘查點位於陸地，沖刷方向避開井區和鎮心，爐�
       expect(Math.hypot(x-a,y-b)*250).toBeGreaterThan(1000);
     }
   }
-  expect(haul.map(a=>a.km.toFixed(2))).toEqual(['5.62','6.96']);
+  expect(haul.map(a=>a.km.toFixed(2))).toEqual(['5.32','6.96']);
   expect(routes.every(r=>r.grade<=10)).toBeTrue();
   expect(routes.reduce((d,r)=>d+r.km,0)).toBeCloseTo(191.32,2);
 });

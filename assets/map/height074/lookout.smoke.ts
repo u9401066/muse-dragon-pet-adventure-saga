@@ -9,17 +9,19 @@ import { paceOf, type Pt } from '../../../src/engine/realm.ts';
 const world=realm(), field=heights(), h=field.elevation;
 test('雷痕崖能看到星塔的火光，風鈴哨塔能望見東南外海',()=>{
   // 以地球半徑估曲率，不加折射。每 12.5 公尺檢查地面是否穿過視線。
-  function sight(a:Pt,b:Pt,eye:number,light:number){
+  function sight(a:Pt,b:Pt,eye:number,light:number,refraction=0){
     const length=Math.hypot(a[0]-b[0],a[1]-b[1])*250;
     const start=h(...a)+eye, end=h(...b)+light;
     let min=Infinity;
     for(let i=12.5;i<length;i+=12.5){
       const u=i/length, z=h(a[0]+u*(b[0]-a[0]),a[1]+u*(b[1]-a[1]));
-      min=Math.min(min,start+(end-start)*u-i*(length-i)/12742000-z);
+      min=Math.min(min,start+(end-start)*u-(1-refraction)*i*(length-i)/12742000-z);
     }
     expect(min).toBeGreaterThan(0);
   }
-  sight([1015,590],[1005,425],2,15);
+  for(const eye of [1,1.6])sight([1015,590],[1005,425],eye,5);
+  expect(h(584,1102)).toBeCloseTo(90);
+  for(const top of [30,45])sight([584,1102],[645,1510],20,top,.13);
   expect(world.isLand(1061,949)).toBeFalse();
   sight([765,690],[1061,949],15,0);
 });
@@ -70,5 +72,25 @@ test('寬湖中央讀檔也會先查鄰近的陸地',()=>{
     const distance=Math.hypot(p[0]-x,p[1]-y);
     expect(distance).toBeLessThan(45);
     expect(world.settle(...p)).toEqual(p);
+  }
+});
+
+test('四一二年石磨鎮上方東南雪坡有起滑段，坡腳留緩臺',()=>{
+  const z=(d:number,s=0)=>h(576+.6*d+.8*s,535+.8*d-.6*s);
+  for(const s of [-1,0,1]){
+    for(let i=0;i<8;i++){
+      const angle=Math.atan((z(i/4,s)-z((i+1)/4,s))/62.5)*180/Math.PI;
+      expect(angle).toBeGreaterThan(32);
+      expect(angle).toBeLessThan(38);
+    }
+    for(let d=4;d<=6;d+=.25)expect((z(d,s)-z(d+.25,s))/62.5).toBeLessThan(.03);
+  }
+});
+
+test('望海谷轉角兩側的地面連續',()=>{
+  for(let i=0;i<=2000;i++){
+    const x=845+i*.05,y=760+i*.05;
+    expect(Math.abs(h(x,790.0001)-h(x,789.9999))).toBeLessThan(.1);
+    expect(Math.abs(h(870.0001,y)-h(869.9999,y))).toBeLessThan(.1);
   }
 });

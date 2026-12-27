@@ -16,8 +16,7 @@ import { SCALE, length, paceOf } from '../../../src/engine/realm.ts';
 test('重新分水，分流只算一次，三條主河與出湖河連同海岸逕流及湖面蒸發的水量吻合',async()=>{
   const d=drainage();
   const root='src/engine/landform/';
-  expect(table(d.stations)).toBe(await Bun.file(root+'reaches.ts').text());
-  expect(tributaryTable(d)).toBe(await Bun.file(root+'brooks.ts').text());
+  expect(table(d.stations)+tributaryTable(d)).toBe(await Bun.file(root+'reaches.ts').text());
   const total=(j:number)=>d.stations.reduce((n,t,i)=>i===3 ? n : n+t.at(-1)![j]!,0);
   expect(Math.abs(total(1)+d.direct-d.land)).toBeLessThan(.003);
   expect(Math.abs(total(3)+d.directWater+d.lakeArea*lakeEvaporation-d.totalWater-d.lakeRain)).toBeLessThan(.003);
@@ -97,4 +96,15 @@ test('南嶺兩端向低丘延伸，東段留林坡，三燈港與山口仍可�
   expect(h(525,1025)).toBeLessThan(1500);
   expect(h(590,1105)).toBeLessThan(100);
   expect(paceOf(realm().ground(...saddle))).toBeGreaterThan(0);
+});
+
+test('奉茶橋量上游，石磨溪匯入後才把兩股水相加',()=>{
+  const line=realm().rivers.lines[2]!;
+  const bridge=crossSection(line,2,[679.36,753.13])!;
+  const downstream=crossSection(line,2,[679.78,754.09])!;
+  expect(bridge.flow).toBeGreaterThan(140);
+  expect(bridge.flow).toBeLessThan(150);
+  expect(downstream.flow-bridge.flow).toBeGreaterThan(59);
+  expect(bridge.width).toBeGreaterThan(55);
+  expect(bridge.width).toBeLessThan(65);
 });

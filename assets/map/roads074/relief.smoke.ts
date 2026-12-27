@@ -58,3 +58,11 @@ test('從谷底、山腳、埡口與鏡湖南岸按沿路走，縮減路點後�
     expect(r.verge(...q)).toBeLessThan(.75);
   }
 });
+
+test('貼著湖岸找不到繞山節點時仍接回原大道',()=>{
+  for(const p of [[338,1020.6],[335,1020.4]] as Pt[]){
+    const path=r.route(p,[600,800]);
+    expect(path.length).toBeGreaterThan(0);
+    expect(d(path.at(-1)!,[600,800])).toBeLessThan(1);
+  }
+});

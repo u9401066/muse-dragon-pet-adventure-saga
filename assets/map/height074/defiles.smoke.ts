@@ -43,7 +43,7 @@ test('東岸岩鼻只評估短洞，兩端可落腳，洞軸不穿過道路或�
   const first=elevation(...a), last=elevation(...b);
   expect(length).toBeCloseTo(61,0);
   expect(Math.abs(first-last)/length).toBeLessThan(.02);
-  expect(elevation(...at)-(first+last)/2).toBeCloseTo(4,0);
+  expect(elevation(...at)-(first+last)/2).toBeCloseTo(18,0);
   for(let i=0;i<=32;i++){
     const t=i/32, p:Pt=[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t];
     expect(world.dryLand(...p,3)).toBe(true);

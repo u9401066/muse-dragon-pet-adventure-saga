@@ -33,8 +33,26 @@ const fork=grey.find(([x,y])=>x>=995 && y>1050)!;
 const estuary:Level[]=[[...fork,7.18],[1000,1043,6.8],[1005,1031,6.3],
   [1002.8,1020,6],[1003,1010,5.8],[1011,1004,5],[1023,987,3.6],[1035,989,2.4],
   [1051,999,1.4],[1060,1000,.7],[1069,1002,0]];
-// 三燈港街面向東南方的碼頭下降。
-const quay:Level[]=[[587,1098,15],[590,1105,9],[593,1112,4],[598,1117,0]];
+// 北海谷東支流穿過北口，南側鞍部留作王城河分水嶺。
+const northGate=valley([[675,407,1677],[668,409,1676],[661,408.75,1674],
+  [652.6,412.6,1660],[646.6,411.6,1622]],6,.8);
+function watershed(x:number,y:number,z:number){
+  if(y<399 || y>428 || x<640 || x>690)return z;
+  const rise=20*Math.max(0,1-((x-683)**2+(y-420.5)**2)/49)**2;
+  // 谷口落在原來下降的北海谷側坡，逐漸收束侵蝕深度，避免谷尾多出橫切斷面。
+  const t=Math.max(0,Math.min(1,(x-647)/5.6));
+  return z+rise+(northGate.cut(x,y,z+rise)-z-rise)*t*t*(3-2*t);
+}
+
+// 哨站西側流入灰河，石磨鎮西南的平原溪匯入石磨溪。
+const east=valley([[755.5,820.5,152.6],[768.5,826.5,151.6],[779.5,835.5,150.5],
+  [792.5,847.5,149.5],[808.5,853.5,148.5],[824.5,864.5,147.4],[831,869,146.9]],7,.8);
+const west=valley([[519.5,688.5,235.4],[535.5,695.5,234.1],[551.5,703.5,232.7],
+  [567.5,710.5,231.5],[573,708,231]],7,.8);
+// 東橋上游改從南側出水，老河床留在橋下。
+const bend=valley([[829,1055,52.5],[840,1072,45],[852,1090,33],[866,1106,18],[878,1116,11.15]],7,.8);
+// 港邊溪往東繞過街面，在碼頭下游出海。
+const quay:Level[]=[[584,1078,34],[588,1088,24],[594,1096,12],[597,1104,6],[599,1111,2.5],[599.5,1119,0]];
 
 // 轉角對座標和高程一起切角，保留溪源、河口；窄平底讓格心略偏離時也排得出去。
 function valley(pins:Level[],width:number,shelf=1) {
@@ -65,7 +83,7 @@ function valley(pins:Level[],width:number,shelf=1) {
   return {path,cut:(x:number,y:number,z:number)=>
     x<left || x>right || y<top || y>bottom ? z : Math.min(z,field.carve(x,y,z))};
 }
-const wheel=valley(mill,8), inn=valley(south,10), bay=valley(estuary,6,.5), port=valley(quay,15,0);
+const wheel=valley(mill,8), inn=valley(south,10), bay=valley(estuary,6,.5), port=valley(quay,34,0);
 
 // 北岸先整片降成緩坡河階，再刻出河道。西北側收坡，留下較高的避難地。
 const plain=bands(41,16,false,.22), floor=bands(9,6.1);
@@ -84,5 +102,7 @@ export const townStreams=[
 ];
 
 export function townwater(x:number,y:number,z:number) {
+  if(y<430)return watershed(x,y,z);
+  z=east.cut(x,y,west.cut(x,y,bend.cut(x,y,z)));
   return wheel.cut(x,y,inn.cut(x,y,greyPlain(x,y,port.cut(x,y,z))));
 }

@@ -100,6 +100,7 @@ function open(a:Pt,b:Pt,water:Water){
 
 /** 只在按「沿路走」且第一段會撞到新地形時，求可看見的下一個山口。 */
 export function approachByPass(from:Pt,road:Pt[],water:Water):Pt[]{
+  if(!road.length) return road;
   const first=road[0]!;
   const bank=westBank(from), plain=southPlain(...from);
   if((!plain && !bank && (from[1]<1020 || from[1]>1260)) || Math.hypot(from[0]-first[0],from[1]-first[1])<3) return road;
@@ -111,7 +112,7 @@ export function approachByPass(from:Pt,road:Pt[],water:Water):Pt[]{
   while(pending.size){
     let i=-1;
     for(const j of pending) if(dist[j]!<(dist[i]??Infinity)) i=j;
-    if(i<0) return [];
+    if(i<0) return road;
     if(i===1) break;
     pending.delete(i);
     const a=nodes[i]!;

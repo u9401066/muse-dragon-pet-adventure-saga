@@ -1,4 +1,4 @@
-import { flank, blendShoulder } from './shoulders.ts';
+import { flank } from './shoulders.ts';
 import { cleft } from './cleft.ts';
 import { divide, gorge, gullies } from './divide.ts';
 import { cirque } from './alpine.ts';
@@ -23,7 +23,10 @@ import type { Shape, Pt } from '../realm.ts';
 const cell = terrain.cell, unit = kingdom.geo.kmPerUnit * 1000;
 const clamp = (n:number) => Math.max(0,Math.min(1,n));
 const smooth = (n:number) => { const t=clamp(n); return t*t*(3-2*t); };
-const mix = (a:number,b:number,t:number) => a+(b-a)*t;
+// Catmull–Rom 雙三次內插。穿過原格心，兩側共用中央差分斜率。
+function cubic(a:number,b:number,c:number,d:number,t:number){
+  return b+.5*t*((c-a)+t*((2*a-5*b+4*c-d)+t*(3*(b-c)+d-a)));
+}
 
 // 依緯帶分桶。只查會穿過這一帶的岸線，避免規劃時逐一掃過整個王國。
 function inside(polys:Pt[][]) {
@@ -84,8 +87,9 @@ export function heights(shape:Shape = geography as unknown as Shape):Field {
     if(lake(x,y)) return lakeLevel+islandRise(x,y);
     const shifted=flank(x,y);
     const u=(shifted?.[0]??x)/cell-.5,v=(shifted?.[1]??y)/cell-.5,i=Math.floor(u),j=Math.floor(v);
-    const z=mix(mix(at(i,j),at(i+1,j),u-i),mix(at(i,j+1),at(i+1,j+1),u-i),v-j);
-    const base=towerHeight(x,y,impact(x,y,blendShoulder(x,y,i,j,u-i,v-j,at,z)));
+    const row=(k:number)=>cubic(at(i-1,k),at(i,k),at(i+1,k),at(i+2,k),u-i);
+    const z=Math.max(0,cubic(row(j-1),row(j),row(j+1),row(j+2),v-j));
+    const base=towerHeight(x,y,impact(x,y,z));
     const ridges=divide(x,y,northernRanges(x,y,base));
     const ground=carve(x,y,gullies(x,y,gorge(x,y,ridges)));
     const shelf=settlementHeight(x,y,outletHeight(x,y,ground));

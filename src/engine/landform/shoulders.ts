@@ -1,4 +1,20 @@
-import { groups } from '../../content/peak-groups.ts';
+// 塑形的控制點固定在原始稜肩，不能用重測後的峰頂反過來移動地形。
+const anchors:[number,number][]=[
+  [465,375],[484,377],[450,355],[524,398],[475,294],[575,425],[405,435],
+  [341,375],[292,410],[265,475],[355,515],[245,595],
+  [685,295],[588,225],[655,395],[579,395],[626,409],[669,420],[560,300],[575,525],
+  [805,365],[705,423],[762,327],
+  [913,475],[895,465],[1041,470],[1005,425],[935,425],
+  [956,659],[819,575],[1027,555],[935,615],[765,635],[765,690],
+  [965,765],[945,885],[887,965],[880,992],[1034,1065],[1037,1028],
+  [140,905],[235,905],[311,825],[195,755],
+  [600,800],[535,755],[695,848],
+  [385,875],[286,1041],[348,1066],
+  [425,1135],[525,1025],[485,1095],[465,1105],[385,1165],[315,1195],
+  [799,1118],[848,1154],[806,1172],
+  [985,1245],[675,1045],
+  [645,1510],[685,1485],[542.181,1411.34],[125,1295],[785,1425],[425,1457],
+];
 
 // 座標單位為 250 公尺。脊線方向用來分開沿稜的短溝與往兩側伸出的支稜。
 const smooth=(v:number)=>v<=0?0:v>=1?1:v*v*(3-2*v);
@@ -17,7 +33,7 @@ const bucket=(x:number,y:number)=>Math.floor(y/48)*64+Math.floor(x/48);
 const areas=new Map<number,Belt[]>();
 // 將具名高點的影響範圍分格索引，避免在坡面重複出現方格狀的起伏。
 const fixed=new Map<number,[number,number][]>();
-for(const {points} of groups)for(const [x,y] of points){
+for(const [x,y] of anchors){
   for(let j=y-9;j<=y+9+48;j+=48)for(let i=x-9;i<=x+9+48;i+=48){
     const k=bucket(i,j);
     if(!fixed.has(k))fixed.set(k,[]);
@@ -58,22 +74,4 @@ export function flank(x:number,y:number){
   let w=.91;
   for(const [a,b] of fixed.get(bucket(x,y))??[])w*=smooth(((x-a)**2+(y-b)**2)/81);
   return [x+w*dx,y+w*dy] as const;
-}
-
-// 用一小段拋物線接上相鄰的兩個坡面，僅在粗格邊界附近取第三個樣點。
-// 一次修整整個山肩，路旁、路面共用同一份高程。
-export function blendShoulder(x:number,y:number,i:number,j:number,u:number,v:number,
-    at:(i:number,j:number)=>number,z:number){
-  const south=y>974&&x>288&&x<553&&y<1238;
-  if(!south&&(x<423||x>607||y<449||y>621))return z;
-  let w=south?smooth((x-288)/27)*smooth((553-x)/26)*smooth((y-974)/30)*smooth((1238-y)/30)
-    :smooth((x-423)/26)*smooth((607-x)/30)*smooth((y-449)/30)*smooth((621-y)/30);
-  if(south)for(const [cx,cy] of fixed.get(bucket(x,y))??[])w*=smooth(((x-cx)**2+(y-cy)**2)/64);
-  const a=u<.5?i:i+1,b=v<.5?j:j+1;
-  const wx=Math.max(0,.18-Math.abs(i+u-a))**2/.72;
-  const wy=Math.max(0,.18-Math.abs(j+v-b))**2/.72;
-  if(!wx&&!wy)return z;
-  const dd=(n:number)=>at(a-1,n)+at(a+1,n)-2*at(a,n);
-  const row=(n:number)=>(1-u)*at(i,n)+u*at(i+1,n)+wx*dd(n);
-  return z+w*((1-v)*wx*dd(j)+v*wx*dd(j+1)+wy*(row(b-1)+row(b+1)-2*row(b)));
 }

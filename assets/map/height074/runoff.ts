@@ -1,3 +1,4 @@
+import { brooks } from '../../../src/engine/landform/brooks.ts';
 import { alpineLake } from '../../../src/engine/landform/alpine.ts';
 // 離線分水。從海、湖與已知河道回填窪地，再往八鄰格中最陡的下坡排水。
 import { outletPath } from '../../../src/engine/landform/outlet.ts';
@@ -13,7 +14,7 @@ export const lakeEvaporation = 800; // 毫米／年，作為比較用的假設�
 
 export type FlowGrid={
   order:number[]; w:number; area:number; owner:Int8Array; parent:Int32Array;
-  runoff:Float64Array; count:Int32Array; offsets:number[];
+  runoff:Float64Array; count:Int32Array; offsets:number[]; levels:Int32Array;
 };
 /** 製圖用的折線會延伸到海中。河段統計只量到實際岸線，保留原河段起點序號。 */
 export function toCoast(line: readonly Pt[]) {
@@ -28,7 +29,7 @@ export function toCoast(line: readonly Pt[]) {
   }
   return [...line.slice(0,i),land];
 }
-export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void) {
+export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void,saddleDrop=0) {
   const world = realm(), { elevation } = heights();
   const [w,h] = kingdom.size.map(s => s / step) as [number,number];
   const size = w*h, area = (step*unit)**2;
@@ -46,6 +47,24 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void) {
       }
     });
     return new Float64Array(line.length);
+  });
+  // 以既有八溪的河心格為排水邊界，流進溪裡的水只在對應匯流口加一次。
+  // 主河已占有的格優先。溪流量獨立統計，不能再把近旁的推估溪流量相加。
+  const branch=new Int8Array(size).fill(-1);
+  const gauges=brooks.map(({name,r,path},id)=>{
+    const [x,y]=path.at(-1)!;
+    const mouth=lines[r]!.findIndex(([u,v])=>x===u && y===v);
+    if(mouth<0)throw Error(name+'未接回主河');
+    for(let i=1;i<path.length;i++){
+      const [a,b]=path[i-1]!,[u,v]=path[i]!;
+      const n=Math.ceil(Math.hypot(u-a,v-b)*4/step);
+      for(let j=0;j<=n;j++){
+        const p=Math.floor((b+(v-b)*j/n)/step)*w+Math.floor((a+(u-a)*j/n)/step);
+        if(owner[p]!==-1)continue;
+        branch[p]=id;owner[p]=r;source[p]=mouth;
+      }
+    }
+    return {name,r,path,area:0,volume:0};
   });
   const water=local.map(a=>new Float64Array(a.length));
   const strongest = new Int32Array(size).fill(-1);
@@ -74,7 +93,8 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void) {
       totalWater+=runoff[p]=(alpineLake(x,y) ? Math.max(0,climate(heights(),x,y).rain-500) : rain.get(id)!)*area;
     }
     else owner[p]=-1;
-    levels[p]=Math.round(elevation(x,y)*10);
+    const cut=saddleDrop ? saddleDrop*Math.max(0,1-((x-683)**2+(y-418)**2)/49)**2 : 0;
+    levels[p]=Math.round((elevation(x,y)-cut)*10);
     if (!dry || owner[p]!>=0 || p<w || p>=size-w || !(p%w) || p%w===w-1) put(p,p);
   }
   // 水位以十分之一公尺分桶。平地沿首條回填路徑流出，避免水流兜圈。
@@ -94,6 +114,8 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void) {
     const p=order[k]!, r=owner[p]!;
     if (parent[p]===p) {
       if(r>=0) {
+        const gauge=gauges[branch[p]!];
+        if(gauge){gauge.area+=count[p]!*area;gauge.volume+=runoff[p]!;}
         local[r]![source[p]!]!+=count[p]!*area;
         water[r]![source[p]!]!+=runoff[p]!;
       } else {
@@ -117,13 +139,15 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void) {
     if(old<0 || runoff[old]!<runoff[p]!) strongest[down]=p;
   }
 
-  inspect?.({order,w,area,owner,parent,runoff,count,offsets});
+  inspect?.({order,w,area,owner,parent,runoff,count,offsets,levels});
 
   // 從每個匯流口逆追流量最大的來水，標記填窪深度。需挖穿山脊的線留待人工審查。
-  const tributaries=[];
+  const tributaries=gauges.filter(g=>g.area>=100).map(g=>({
+    r:g.r,area:g.area,flow:g.volume/31557.6,path:g.path,fill:0
+  }));
   for(let p=0;p<size;p++) {
     const r=owner[p]!, mouth=strongest[p]!;
-    if(r<0 || mouth<0 || count[mouth]!*area<100) continue;
+    if(branch[p]!>=0 || r<0 || mouth<0 || count[mouth]!*area<100) continue;
     const path:[number,number][]=[lines[r]![source[p]!]!.slice() as [number,number]];
     let fill=0;
     for(let k=mouth;k>=0 && count[k]!*area>=12;k=strongest[k]!) {
@@ -145,9 +169,12 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void) {
     const rows: [number,number,number,number][]=[];
     let basin=r===3 ? diverted : 0, volume=r===3 ? transferred : 0;
     if(r===4) { basin=outletLand; volume=outletVolume; }
+    // 遇大支流先結算上游。奉茶橋在石磨溪口以前，不得套用匯入之後的水量。
+    const confluences=new Set(tributaries.filter(t=>t.r===r && t.flow>=10)
+      .map(t=>line.findIndex(([x,y])=>x===t.path.at(-1)![0] && y===t.path.at(-1)![1])));
     for(let start=0;start<line.length;) {
       let end=start;
-      while(end+1<line.length && distance[end+1]!-distance[start]!<5 && !(r===0 && end===fork)) end++;
+      while(end+1<line.length && !confluences.has(end+1) && distance[end+1]!-distance[start]!<5 && !(r===0 && end===fork)) end++;
       if(r===0 && start===fork+1) { diverted=basin*share; basin-=diverted; transferred=volume*share; volume-=transferred; }
       for(let i=start;i<=end;i++) { basin+=local[r]![i]!; volume+=water[r]![i]!; }
       const mid=(start+end)>>1;
@@ -166,7 +193,7 @@ export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void) {
     }
     return rows;
   });
-  return { stations, land, direct, fork, diverted, transferred, totalWater, directWater, lakeLand, lakeWater, lakeRain, lakeArea, outletVolume, outletLand, tributaries };
+  return { gauges, stations, land, direct, fork, diverted, transferred, totalWater, directWater, lakeLand, lakeWater, lakeRain, lakeArea, outletVolume, outletLand, tributaries };
 }
 
 export function table(rows:ReturnType<typeof drainage>['stations']) {
@@ -213,27 +240,14 @@ export function meander(path:[number,number][]) {
   throw Error('支流向上爬，請核對河床');
 }
 
-// 依匯流口認河。鏡湖西北的平坦窪地到坡降穩定處才開始畫溪。
 export function tributaryTable(data:ReturnType<typeof drainage>) {
-  const selections:[string,number,number,number,number][]=[
-    ['銀脊南溪',0,377,626,0],['西稜溪',0,358,663,0],['北鞍溪',2,656,553,0],
-    ['風切山溪',2,669,703,0],['東丘溪',1,869,923,0],['湖西溪',3,313,921,16],['南原溪',2,664,968,0],['西谷溪',4,124,1008,0],
-  ];
-  const rows=selections.map(([name,r,x,y,start])=>{
-    const t=data.tributaries.find(t=>t.r===r && Math.hypot(t.path.at(-1)![0]-x,t.path.at(-1)![1]-y)<1);
-    if(!t)throw Error(name+'的匯流口已變，請重新核對');
-    return {name,r,area:+t.area.toFixed(2),flow:+t.flow.toFixed(2),path:meander(t.path.slice(start))};
-  });
-  return '// 由 assets/map/height074/runoff.ts 產生。流量為匯流前的年平均推估。\n'+
-    'export const brooks: {name:string;r:number;area:number;flow:number;path:[number,number][]}[] = [\n'+
-    rows.map(t=>'  '+JSON.stringify(t)+',').join('\n')+'\n];\n';
+  const readings=data.gauges.map(g=>[g.name,{area:+g.area.toFixed(2),flow:+(g.volume/31557.6).toFixed(2)}]);
+  return 'export const brookGauges:Record<string,{area:number;flow:number}>='+JSON.stringify(Object.fromEntries(readings))+';\n';
 }
+
 if(import.meta.main) {
   const data=drainage();
-  console.log({ ...data, tributaries:data.tributaries.length, stations:data.stations.map(l=>[l.length,l[0],l.at(-1)]) });
-  if(process.argv.includes('--write')) {
-    const creeks=tributaryTable(data);
-    await Bun.write('src/engine/landform/reaches.ts',table(data.stations));
-    await Bun.write('src/engine/landform/brooks.ts',creeks);
-  }
+  console.log({ ...data, gauges:tributaryTable(data),tributaries:data.tributaries.length, stations:data.stations.map(l=>[l.length,l[0],l.at(-1)]) });
+  if(process.argv.includes('--write'))
+    await Bun.write('src/engine/landform/reaches.ts',table(data.stations)+tributaryTable(data));
 }

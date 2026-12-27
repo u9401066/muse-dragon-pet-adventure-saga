@@ -33,7 +33,7 @@ const pages:Page[]=[
   {name:'王國的銀脊',src:art0,pins:[['主峰',299,611],['東峰',818,693],['西北峰',345,95]],
     note:'銀脊是故事裡的山。畫這三座峰時，我們翻了玉山的地圖。沿著稜線從主峰走向東峰，得先下坡，再上坡。中間最低的地方叫鞍部。'},
   {name:'玉山群峰',src:art1,pins:[['主峰',260,385],['北峰',565,142],['東峰',771,443],['南峰',594,826]],
-    note:'台灣的玉山有好幾座峰。從主峰往北、往東，各有一道稜線。換到銀脊看看，哪一座山的主峰和東峰離得比較遠？'},
+    note:'臺灣的玉山有好幾座峰。從主峰往北、往東，各有一道稜線。換到銀脊看看，哪一座山的主峰和東峰離得比較遠？'},
   {name:'合歡山',src:art2,pins:[['主峰',264,464],['北峰',721,114],['東峰',705,675]],
     note:'看星星的時候，山邊一片黑。天亮後，你能看出幾個山頭？找到主峰和東峰，再往北找找看。'},
   {name:'奇萊山',src:art3,pins:[['北峰',734,228],['主峰',266,742]],
@@ -51,7 +51,7 @@ const pages:Page[]=[
 const pairs=[
   ['運糧道','塔塔加',200,200,
     '紅線是北倉鎮通往無聲穀窖的車道，虛線是封閉的舊徑。兩條路挨得近，中間卻隔著深谷。你能找到車道東北邊那片陡坡嗎？',
-    '在塔塔加附近找找看，哪裡有兩座山之間比較低的地方？王國裡的車道也得找緩坡。圖上沒有畫出台灣的登山步道。'],
+    '在塔塔加附近找找看，哪裡有兩座山之間比較低的地方？王國裡的車道也得找緩坡。圖上沒有畫出臺灣的登山步道。'],
   ['南嶺','大雪山西麓',50,200,
     '南嶺從左下往右上延伸。沿著山脊往前走，先下坡，再上坡。你能找到藏在兩邊高處中間的山口嗎？',
     '沿著大雪山西邊的山坡看。試著用手指順著一條支稜走，哪裡分出另一條？畫南嶺的時候，我們也把一條長稜分成好幾支。'],
@@ -92,13 +92,13 @@ export function MountainSlip({start=0,valleys=false}:{start?:number;valleys?:boo
   const list:Page[]=valleys?places:pages;
   const page=list[index]!;
   return <details onToggle={e=>setOpen(e.currentTarget.open)} style={{marginBlock:12}}>
-    <summary style={{paddingBlock:10,cursor:'pointer'}}>讀圖小註　{valleys?'從山道到海岸':'銀脊與台灣十峻'}</summary>
+    <summary style={{paddingBlock:10,cursor:'pointer'}}>讀圖小註　{valleys?'從山道到海岸':'銀脊與臺灣十峻'}</summary>
     {open && <>
       <select aria-label="選一張地形圖" value={index} onChange={e=>setIndex(Number(e.target.value))}
         style={{width:'100%',minHeight:44,font:'inherit',color:'#413221',background:'#fffdf6'}}>
         {list.map(({name},i)=><option key={name} value={i}>{name}</option>)}
       </select>
-      {valleys && <button type="button" style={{width:'100%',minHeight:44}} onClick={()=>setIndex(index^1)}>對照{index%2?'王國':'台灣'}的{places[index^1]!.name}　›</button>}
+      {valleys && <button type="button" style={{width:'100%',minHeight:44}} onClick={()=>setIndex(index^1)}>對照{index%2?'王國':'臺灣'}的{places[index^1]!.name}　›</button>}
       <figure className="sketch" key={page.src}>
         <div role="img" aria-label={page.name+'等高線圖'+(page.pins?'，紅點標出'+page.pins.map(([s])=>s).join('、'):'')} style={{aspectRatio:'1'}}>
           <Plate src={page.src}/>
@@ -107,8 +107,8 @@ export function MountainSlip({start=0,valleys=false}:{start?:number;valleys?:boo
         <figcaption><div style={{display:'flex',alignItems:'center',gap:6,justifyContent:'center'}}><i aria-hidden="true" style={{width:'8.3333%',height:6,border:'2px solid currentColor',borderTop:0,boxSizing:'border-box'}}/>1 公里</div>上方是北，圖寬約 12 公里。相鄰兩條線相差 {page.interval??200} 公尺。線愈密，坡愈陡。</figcaption>
       </figure>
       <p aria-live="polite">{page.note}</p>
-      {valleys ? <p>兩張圖一樣寬，等高線的間隔請看圖下方的數字。顏色依各圖的高低分開畫，不能只比顏色。</p> : <p>登山的人把台灣百岳裡十座山形特別險峻的山合稱「十峻」。玉山東峰、南峰和奇萊北峰都在裡頭。其餘七座，從選單裡的馬博拉斯山往下找就能找齊。</p>}
-      <small>台灣地形取自 Mapzen Terrain Tiles，依高程重繪。{valleys?'水面為示意，不能用來判斷水深。':'圖上的紅點標在山頂附近。'}</small>
+      {valleys ? <p>兩張圖一樣寬，等高線的間隔請看圖下方的數字。顏色依各圖的高低分開畫，不能只比顏色。</p> : <p>登山的人把臺灣百岳裡十座山形特別險峻的山合稱「十峻」。玉山東峰、南峰和奇萊北峰都在裡頭。其餘七座，從選單裡的馬博拉斯山往下找就能找齊。</p>}
+      <small>臺灣地形取自 Mapzen Terrain Tiles，依高程重繪。{valleys?'水面為示意，不能用來判斷水深。':'圖上的紅點標在山頂附近。'}</small>
     </>}
   </details>;
 }
