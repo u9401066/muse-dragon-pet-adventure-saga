@@ -66,6 +66,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/(engine\/(paths|quest|retell|ponder)|save\/|content\/(habits|plots|schema|quests\/q)|ui\/(Paths|Tasks|StoryPanel|content))|tests\/paths)/, label: '同一件事走過的路', tests: ['./tests/paths.smoke.ts'] },
   { pattern: /^(src\/content\/|tests\/wording)/, label: '用詞與年份', tests: ['./tests/wording.smoke.ts'] },
   { pattern: /^(src\/content|assets)\//, label: '內容', tests: ['./tests/content.smoke.ts', './tests/objects.smoke.ts', './tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
+  { pattern: /^(src\/(engine\/mends|content\/(mends|maps\/|traces\/)|ui\/(Mend|aims))|tests\/mends)/, label: '一起蓋', tests: ['./tests/mends.smoke.ts'] },
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
   { pattern: /^(src|assets|scripts\/modules)[/.].*tsx?$/, label: '模組界線', tests: ['./tests/architecture.smoke.ts'] },
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },

@@ -14,7 +14,7 @@ import { describe, expect, test } from 'bun:test';
 import { existsSync, readFileSync } from 'node:fs';
 import { KIDS, measure, table, TEAMS } from '../scripts/balance.ts';
 import { foeFileSchema, itemFileSchema, kingdomSchema, questionFileSchema } from '../src/content/schema.ts';
-import { answer, heal, equippedTime, hintChoice, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, shuffleChoices, spellPower, spellsOf, type Team, timeout } from '../src/engine/duel.ts';
+import { answer, heal, equippedTime, hintChoice, callName, steady, canCall, tilesOf, canUse, cast, clueOf, opening, draw, mixedDraw, inscriptionOf, intentOf, NEW_TEAM, newDuel, stopsOf, verseDone, shuffleChoices, spellPower, spellsOf, type Team, timeout } from '../src/engine/duel.ts';
 import { surveyQuestion } from '../src/engine/survey.ts';
 import { bladeClip, ACTOR_ART, HEIGHT, FOES, foeSkin, FOE_FRAMES, battleBackdrop, battleScale, foeMeasure, bodyPiece, suitOf, suitPoses, lookTextures, dragonArt, mountOf, outfitFromPerks, wardrobe, wornItems } from '../src/ui/battle-art.ts';
 import { NO_PERKS, perksOf } from '../src/engine/gear.ts';
@@ -24,7 +24,7 @@ import { BREATH_BASE, breathBase, breathDamage, slashDamage } from '../src/engin
 import { bareSlots, defaultSave } from '../src/save/types.ts';
 import type { Foe } from '../src/content/schema.ts';
 import { BREATHS, breathOf, type Breath } from '../src/engine/breath.ts';
-import { rivalAt } from '../src/engine/growth.ts';
+import { rivalAt, versesOf } from '../src/engine/growth.ts';
 import { wardFrame } from '../assets/battle/ward.ts';
 import { HIT_MATERIALS } from '../assets/battle/impact.ts';
 import { FINALE, GATE, GUARD, REGALIA, regaliaGuard, regaliaState } from '../assets/battle/worn/regalia.ts';
@@ -824,4 +824,23 @@ test('各把武器隨握心換角度，行囊與戰鬥共用同一副手腕，�
     }
     expect(stances.size).toBeGreaterThanOrEqual(16);
   }
+});
+
+test('真名一句一句念：一招最多念完一句，念完牠重新蓄力；輸過的人少分一句，練習一口氣念完', () => {
+  const foe = { hp: 150, power: 20, period: 4, kind: 'wild' as const, id: 'pass-latch' }, team: Team = { ...NEW_TEAM, stage: 'ancient', level: 80, mastery: 80, arts: ['fire-1', 'fire-2'] };
+  const start = (verses = 1) => ({ ember: false, kept: 0, ally: null, times: 0, verses }), open = (verses = 1) => ({ ...newDuel(foe.hp, team, start(verses)), stars: 5 });
+  const once = cast(open(), 'breath', foe).dealt, two = cast(open(2), 'breath', foe), three = cast({ ...open(3), turn: 3 }, 'breath', foe);
+  expect(once).toBeGreaterThan(75);
+  expect([two.dealt, two.next.foeHp, verseDone(open(2), two.next)]).toEqual([75, 75, true]);
+  expect([three.dealt, intentOf(three.next.turn, foe.period)]).toEqual([50 + 23, 'charge']);
+  // 分三句的，念完一句，下一句開頭先亮一兩個字；下一口還是停在下一句的句尾
+  expect(cast({ ...three.next, stars: 5, acted: false }, 'breath', foe).next.foeHp).toBe(50 - 23);
+  // 最後一句沒有下一道關口，可以直接念完
+  expect(cast({ ...open(2), foeHp: 75 }, 'breath', foe).next.foeHp).toBe(0);
+  // 念完一句的那一題，牠來不及出大招
+  const heavy = { ...open(2), foeHp: 76, turn: 3, stars: 0 };
+  expect(intentOf(3, foe.period)).toBe('heavy'); expect([answer(heavy, true, { difficulty: 1 }, foe, 0).taken, answer({ ...heavy, foeHp: 150 }, true, { difficulty: 1 }, foe, 0).taken > 0]).toEqual([0, true]);
+  expect([...stopsOf('一二三四五六七八', open(2).gates, foe.hp)]).toEqual([3]);
+  expect([...stopsOf('一二三四五六七八九十甲乙丙丁戊己', open(2).gates, foe.hp)]).toEqual([7]);
+  for (const [g, small, big] of [[3, 1, 2], [4, 2, 2], [5, 2, 2], [6, 2, 3], [7, 2, 3]] as const) expect([versesOf(g, false), versesOf(g, true)]).toEqual([small, big]);
 });

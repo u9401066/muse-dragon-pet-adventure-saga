@@ -197,6 +197,8 @@ export interface SaveData {
     helped: Record<string, number>;
     /** 順手幫過的忙：做過幾次、上次做完時一共答過幾題（docs/folk.md） */
     chores: Record<string, { times: number; from: number }>;
+    /** 鎮上一起蓋的東西，每個地方出過幾份（docs/mends.md） */
+    mended: Record<string, number>;
     /** 已解開詛咒的物品 */
     lifted: string[];
     /** 在路砧打過幾次的裝備：1 打磨、2 刻銘 */
@@ -296,7 +298,7 @@ export function defaultSave(playerName: string = UNNAMED.player, grade: Grade = 
       surveyed: [],
       walked: [], roads: {},
       explored: {}, marks: {}, talks: {},
-      opened: [], plots: {}, grown: {}, helped: {}, chores: {},
+      opened: [], plots: {}, grown: {}, helped: {}, chores: {}, mended: {},
       lifted: [], tempered: {},
       losses: {},
       trials: {},

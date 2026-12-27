@@ -37,6 +37,13 @@ export const rivalAt = (level: number, stage: DragonStage, lost = 0): { hp: numb
   return { hp: over * RIVAL.hp * (RIVAL.stage[stage] ?? 1), power: 1 + over * RIVAL.power };
 };
 
+/**
+ * 真名一句一句念：一次出招最多念完一句，下一句牠會重新蓄力。龍再大，也不會一口氣就把故事打完。
+ * 三年級只有大傢伙分成上下兩排；四、五年級每一種都分兩句；六年級的大傢伙分三句，國一每一種都分三句。
+ */
+const VERSES: Partial<Record<number, readonly [small: number, big: number]>> = { 4: [2, 2], 5: [2, 2], 6: [2, 3], 7: [2, 3] };
+export const versesOf = (grade: number, big: boolean): number => (VERSES[grade] ?? [1, 2])[big ? 1 : 0];
+
 export interface Need { label: string; have: number; want: number; ok: boolean }
 export const RULES: Partial<Record<DragonStage, { level: number; /** 要吃下幾顆不同的心石 */ hearts: number; /** 那幾種氣息都要練到第幾級 */ air: number; lights: number }>> = {
   juvenile: { level: STAGE_LEVEL.juvenile, hearts: 1, air: 1, lights: 0 },

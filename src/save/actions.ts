@@ -75,6 +75,8 @@ export type GameAction =
   /** 在這個地方的那一小塊地撒種、收成；把收成送給一個人 */
   | { type: 'plant'; zone: string; crop: string }
   | { type: 'chore'; zone: string; id: string }
+  /** 出一份錢一起蓋東西。share 是第幾份（從 0 算），連按兩下也只收一次 */
+  | { type: 'mend'; zone: string; share: number }
   | { type: 'harvest'; zone: string }
   | { type: 'give'; zone: string; item: string }
   /** 在城堡某個房間找到牠 */
@@ -125,6 +127,8 @@ export interface Content {
   plot?(zone: string): readonly Pick<Crop, 'id' | 'steps'>[] | undefined;
   /** 這個地方有沒有這件可以幫的忙 */
   chore?(zone: string, id: string): boolean;
+  /** 這個地方一起蓋的東西，每一份要幾枚銅幣 */
+  mend?(zone: string): readonly number[] | undefined;
   /** 某一天的議價題 */
   haggle(date: string, grade: number): Haggle;
   /** 對手復名後留下的材料 */
@@ -443,6 +447,15 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       progress.chores[action.id] = { times: (done?.times ?? 0) + 1, from: answered };
       progress.helped[action.zone] = (progress.helped[action.zone] ?? 0) + 1;
       gains.coins += TIP;
+      break;
+    }
+    case 'mend': {
+      const paid = progress.mended[action.zone] ?? 0, cost = content.mend?.(action.zone)?.[paid];
+      if (cost === undefined || action.share !== paid) return refuse('unknown');
+      if (save.player.coins < cost) return refuse('poor');
+      gains.coins = -cost;
+      progress.mended[action.zone] = paid + 1;
+      progress.helped[action.zone] = (progress.helped[action.zone] ?? 0) + 1;
       break;
     }
     case 'pet': care('pet'); break; // 睡著也可以輕輕摸

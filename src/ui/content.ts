@@ -16,7 +16,8 @@ import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
 import type { Pack } from '../content/pack.ts';
-import { type FolkFile, folkFileSchema, findFileSchema, habitFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, plotFileSchema, stoneFileSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Crop, type Plot, type Stone, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type Remark, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
+import { type FolkFile, folkFileSchema, findFileSchema, habitFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, mendFileSchema, type Mend, plotFileSchema, stoneFileSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Crop, type Plot, type Stone, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type Remark, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
+import mendJson from '../content/mends.json';
 import plotJson from '../content/plots.json';
 import stoneJson from '../content/stones.json';
 import { foodOf } from '../engine/plots.ts';
@@ -89,10 +90,12 @@ export const foeById = (id: string): Foe => need(foes.find((f) => f.id === id), 
 
 /** 種一塊地：能種的東西與每個地方的那一塊 */
 export const { crops, places: plots } = plotFileSchema.parse(plotJson);
+export const mends: readonly Mend[] = mendFileSchema.parse(mendJson).mends;
 export const cropById = (id: string): Crop => need(crops.find((c) => c.id === id), `作物 ${id}`);
 /** 名字石：每個地方最多一塊 */
 export const { stones } = stoneFileSchema.parse(stoneJson);
 export const stoneAt = (zone: string): Stone | undefined => stones.find((s) => s.zone === zone);
+export const mendAt = (zone: string): Mend | undefined => mends.find((m) => m.zone === zone);
 export const plotAt = (zone: string): Plot | undefined => plots.find((p) => p.zone === zone);
 const items = new Map<string, Item>([...crops.map(foodOf), ...itemFileSchema.parse(itemJson).items, ...itemFileSchema.parse(gearJson).items, ...goods.flatMap((f) => itemFileSchema.parse(f).items)].map((i) => [i.id, i]));
 export const itemById = (id: string): Item | undefined => items.get(id);
@@ -333,6 +336,7 @@ export const content: Content = {
     return loot && { coins: loot.coins ?? 0, items: loot.items ?? [] };
   },
   plot: (zone) => plotAt(zone)?.crops.map(cropById),
+  mend: (zone) => mendAt(zone)?.steps.map((s) => s.coins),
   chore: (zone, id) => !!folkAt(zone)?.chores.some((c) => c.id === id),
   haggle(date, grade) {
     const list = haggles.filter((h) => h.band === (grade >= 5 ? 'high' : 'low'));

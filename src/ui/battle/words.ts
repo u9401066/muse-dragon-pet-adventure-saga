@@ -1,7 +1,7 @@
 /** 戰鬥裡不碰畫面的判斷：規則借用、這一題的秒數、預告與夥伴說的話。純函式，由 tests/battle-words.smoke.ts 守住 */
 import { gentleName } from '../../../assets/gentle/display.ts';
 import type { Foe, Question } from '../../content/schema.ts';
-import { canUse, cast, costOf, equippedTime, PLAYER_HP, type Duel, type Intent, type opening, type Skill } from '../../engine/duel.ts';
+import { canUse, cast, costOf, equippedTime, PLAYER_HP, verseDone, type Duel, type Intent, type opening, type Skill } from '../../engine/duel.ts';
 import { HAND } from '../../engine/duel-hand.ts';
 import { timeLimit } from '../../engine/foe.ts';
 import type { Hand } from '../../engine/hands-core.ts';
@@ -25,6 +25,9 @@ export function limitOf(q: Question, byHand: boolean, grade: number, time: TimeM
 export const handQuestion = (h: Hand): Question => ({
   id: h.id, unitId: h.unitId, type: 'choice', difficulty: h.difficulty, prompt: h.prompt, choices: [], answer: -1, explanation: h.explanation, status: 'published',
 }) as Question;
+
+/** 念完一句、還有下一句時說的話，寫在對手的預告上面；沒有念完就是空字串。heavy：牠本來正要放大招 */
+export const verseText = (was: Duel, next: Duel, heavy: boolean): string => (!verseDone(was, next) ? '' : heavy ? '這一句念完了！牠的大招停住了，重新蓄力。' : '這一句念完了！牠愣了一下，重新蓄力。');
 
 /** 趁這一回合的破綻能多得到什麼 */
 export function bonusText(chance: ReturnType<typeof opening>, hp: number): string | undefined {

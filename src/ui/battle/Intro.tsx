@@ -18,6 +18,7 @@ export function Intro({ bout: { props, questions, round, moves } }: { bout: Bout
         <Challenge foe={foe} difficulty={difficultyRange(questions.pool)} mixed={rite === 'curse'} />
         <p>{known ? `${companionOf(foe)}想陪你練習。輸贏都沒關係。`
           : opened.times > 0 ? `牠停下來，看了你一眼。牠記得你${opened.kept > 0 ? '，也記得你幫牠找回的那幾個字' : ''}。` : gentleText(foe.intro)}</p>
+        {(opened.verses ?? 1) > 1 && <p className="note">牠的真名要分{opened.verses === 2 ? '兩' : '三'}句念。念完一句，牠會停下來重新蓄力。</p>}
         {opened.ally && <p className="note">{gentleText(opened.ally)}趕來支援：「第一下我幫你們擋。」</p>}
         {opened.ember && <p className="note">帶著營火的餘燼上場，開場多 2 顆星，最多 5 顆。</p>}
         {clue && <p className="foe-clue">{gentleText(clue)}</p>}

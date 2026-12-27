@@ -1027,6 +1027,18 @@ export const stoneFileSchema = z.object({
 }).strict();
 export type Stone = z.infer<typeof stoneFileSchema>['stones'][number];
 
+/** 一起蓋：鎮上的人想做的東西，分三份湊（docs/mends.md） */
+const mendLook = z.object({ /** 現成的圖；想換新圖寫「trace-<代號>|<現成的圖>」 */ sprite: z.string().min(1), name: z.string().min(2).max(10), talk: z.array(z.string().min(6).max(90)).min(1).max(2) });
+export const mendFileSchema = z.object({ mends: z.array(z.object({
+  zone: z.string().min(1), /** 說明頁的標題 */ title: z.string().min(3).max(12), /** 開口的人 */ by: z.string().min(1).max(8), at: pointSchema,
+  before: mendLook.strict(),
+  steps: z.array(mendLook.extend({ coins: z.number().int().min(20).max(600), /** 出錢以前說想做什麼 */ ask: z.string().min(12).max(110), /** 做好以後說的話 */ thanks: z.string().min(12).max(110) }).strict()).length(3),
+  /** 全部做好以後，旁邊多出來的 */
+  extras: z.array(mendLook.extend({ at: pointSchema }).strict()).min(1).max(2),
+}).strict()).min(1) }).strict().refine((f) => new Set(f.mends.map((m) => m.zone)).size === f.mends.length, '一個地方只有一樣');
+type MendEntry = z.infer<typeof mendFileSchema>['mends'][number];
+export type Mend = Omit<MendEntry, 'before'> & { before: MendEntry['before'] & { thanks?: undefined } };
+
 /** 認得你的人、順手幫忙、雙語牌子（docs/folk.md）：src/content/folk/<地方>.json */
 const said = z.string().min(4).max(60);
 /** 幫忙要做的一件小事。排先後與配對都照正確的寫，出題時才打散 */

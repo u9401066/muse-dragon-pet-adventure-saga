@@ -10,7 +10,8 @@ import { artOf } from '../engine/trace.ts';
 import { calmedIn } from '../engine/trigger.ts';
 import { aheadOf } from './ahead.ts';
 import { completedOf, freshIn, gateHint, grow, viewOf, type Aims } from './aims.ts';
-import { crops, folkAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles } from './content.ts';
+import { crops, folkAt, mendAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles } from './content.ts';
+import { mendSprites } from '../engine/mends.ts';
 import { plotSprites } from '../engine/plots.ts';
 import { gateOf, home, START, type Overlay } from './flow.ts';
 import { needPacks, zonePacks } from './packs.ts';
@@ -34,7 +35,7 @@ const spritesOf = (z: Zone) => [
   ...[...objectsOf(z).flatMap((o) => [o, grow(o)]), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o)),
   ...(folkAt(z.id)?.chores ?? []).flatMap((c) => c.after.sprite ?? []),
   ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).flatMap((t) => (t.sprite ? [settle(artOf(t))] : [])),
-  ...plotKeys(z.id),
+  ...plotKeys(z.id), ...mendSprites(mendAt(z.id)).map(settle),
 ];
 
 type Trip = { walk: Walk; shelf: Shelf; notice: Notice; aims: Aims | null; overlay: Overlay | null; show: (o: Overlay | null) => void };

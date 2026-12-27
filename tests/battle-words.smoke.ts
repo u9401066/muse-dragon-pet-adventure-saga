@@ -5,8 +5,10 @@ import type { Question } from '../src/content/schema.ts';
 import { MAX_STARS, newDuel, opening, type Duel } from '../src/engine/duel.ts';
 import { handFor } from '../src/engine/duel-hand.ts';
 import { judge } from '../src/engine/hands-core.ts';
+import { defaultSave } from '../src/save/types.ts';
 import { foeById } from '../src/ui/content.ts';
-import { addGains, adviceText, bonusText, handQuestion, limitOf, NOTHING, priceText, rulesOf, warningText } from '../src/ui/battle/words.ts';
+import { versesIn, type Fight } from '../src/ui/flow.ts';
+import { addGains, adviceText, bonusText, handQuestion, limitOf, NOTHING, priceText, rulesOf, verseText, warningText } from '../src/ui/battle/words.ts';
 
 const ox = foeById('stone-ox'), page = foeById('loose-page'), wyvern = foeById('parchment-wyvern');
 const at = (more: Partial<Duel> = {}): Duel => ({ ...newDuel(100), ...more });
@@ -68,4 +70,13 @@ test('一場得到的東西一直加上去，升到幾級以最後一次為準',
   expect(two).toEqual({ xp: 8, berries: 1, coins: 6, level: 7, items: ['a', 'b'], air: undefined });
   expect(addGains(two, { xp: 0, berries: 0, coins: 0, level: null, items: [] } as never).level).toBe(7);
   expect(NOTHING.items).toEqual([]);
+});
+
+test('故事裡的真名一句一句念；輸過就少一句，練習與分段打的一口氣念完；念完一句會說一聲', () => {
+  const save = defaultSave(), fight: Fight = { foe: ox.id, object: null, next: null, script: 'x' }, at7 = (more = {}) => ({ ...save, player: { ...save.player, grade: 7 as const }, progress: { ...save.progress, ...more } });
+  expect(versesIn(fight, ox, at7())).toBe(3);
+  expect([1, 2, 5].map((times) => versesIn(fight, ox, at7({ losses: { [ox.id]: { times, kept: 0 } } })))).toEqual([2, 1, 1]);
+  expect([versesIn({ ...fight, script: null }, ox, at7({ restored: [ox.id] })), versesIn({ ...fight, tune: { share: 0.5 } }, ox, at7())]).toEqual([1, 1]);
+  const two = at({ gates: [50] });
+  expect([verseText(two, at({ foeHp: 50 }), false).includes('愣了一下'), verseText(two, at({ foeHp: 50 }), true).includes('大招停住了'), verseText(two, at({ foeHp: 60 }), true), verseText(two, at({ foeHp: 0 }), true)]).toEqual([true, true, '', '']);
 });

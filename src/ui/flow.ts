@@ -7,7 +7,7 @@ import type { Passage } from '../engine/ferry.ts';
 import type { Start } from '../engine/duel.ts';
 import type { Part } from '../engine/quest.ts';
 import type { SurveyQuestion } from '../engine/survey.ts';
-import { levelOf, rivalAt } from '../engine/growth.ts';
+import { levelOf, rivalAt, versesOf } from '../engine/growth.ts';
 import { LAYERS } from '../engine/hearts.ts';
 import type { GameAction, Gains } from '../save/actions.ts';
 import type { DragonStage, SaveData } from '../save/types.ts';
@@ -29,7 +29,7 @@ export type Overlay =
   | { kind: 'survey'; q: SurveyQuestion; picked: number[]; place: string }
   | { kind: 'evolve'; from: DragonStage; to: DragonStage; look: string; heart: Breath }
   | { kind: 'hearts'; at: Breath | null; won: boolean }
-  | { kind: 'part'; part: Part } | { kind: 'closed'; zone: Zone } | { kind: 'wayside'; id: string } | { kind: 'plot' } | { kind: 'stone' } | { kind: 'chore'; on: string }
+  | { kind: 'part'; part: Part } | { kind: 'closed'; zone: Zone } | { kind: 'wayside'; id: string } | { kind: 'plot' } | { kind: 'mend' } | { kind: 'stone' } | { kind: 'chore'; on: string }
   | { kind: 'shop'; id: string } | { kind: 'forge' } | { kind: 'dictation'; script: string; /** 從手札進來的，聽完回手札 */ back?: Tab } | { kind: 'bag' } | { /** 四組分頁的面板 */ kind: 'panel'; tab: Tab; /** 剛換好樣子，龍巢先說的一句話 */ say?: string } | { kind: 'recap' } | { kind: 'practice' } | { /** 電子小說；back 是從哪一頁翻開的 */ kind: 'novel'; back?: Tab } | { kind: 'posts' } | { kind: 'again'; script: string };
 
 /** 對手跟著龍一起變壯（倍數在 src/engine/growth.ts 的 RIVAL）。試煉與解咒不跟著長 */
@@ -46,6 +46,9 @@ export const rival = (f: Fight, save: SaveData): Foe => {
   }
   return { ...foe, level: level ?? foe.level, inscription: verse ?? foe.inscription, hp: Math.max(1, Math.round((share ?? 1) * (foe.hp + grown.hp))), power: Math.round(foe.power * grown.power) };
 };
+/** 這一場的真名分幾句念。故事裡的，和鎮上第一次遇到的才分；再來練習、過橋、試煉、解咒，還有本來就分段打的，都一口氣念完。輸過幾次就少分幾句：上回念過的那一句，牠還記得。這件事不告訴孩子 */
+export const versesIn = (f: Fight, foe: Foe, { player, progress }: SaveData): number =>
+  f.bridge || f.heart || f.curse || f.tune?.part || (f.tune?.share ?? 1) < 1 || (!f.script && progress.restored.includes(f.foe)) ? 1 : Math.max(1, versesOf(player.grade, foe.inscription.length > 8) - (progress.losses[against(f)]?.times ?? 0));
 /** 解咒與試煉：借用失名者的樣子，不算在圖鑑裡 */
 export const rite = (f: Fight) => (f.heart ? 'heart' as const : f.curse ? 'curse' as const : undefined);
 /** 落敗紀錄記在誰名下 */

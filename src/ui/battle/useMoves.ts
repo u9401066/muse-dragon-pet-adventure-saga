@@ -10,7 +10,7 @@ import { sound } from '../audio.ts';
 import type { BattleProps } from './props.ts';
 import type { Round } from './useRound.ts';
 import type { Turn } from './useTurn.ts';
-import { adviceText } from './words.ts';
+import { adviceText, verseText } from './words.ts';
 
 export const SKILLS: readonly { id: Skill; name: string }[] = [{ id: 'guard', name: '守護' }, { id: 'breath', name: '龍息' }, { id: 'combo', name: '合擊' }];
 
@@ -23,17 +23,18 @@ export function useMoves({ foe, command, growth: { name: pet } }: BattleProps, r
   const enhanced = charged(duel), ready = SKILLS.some((k) => canUse(duel, k.id));
   const lacks = breathOf(foe.kind), spells = spellsOf(team, lacks);
 
-  /** 放一招。夥伴放的，演完就直接換題 */
+  /** 放一招。夥伴放的，演完就直接換題；念完一句時停下來，讓孩子看清楚，再自己按下一題 */
   const use = (skill: Skill, air: Breath = lacks, byPartner = false) => {
     round.setCasting(false);
     if (playing) return;
     const r = cast(duel, skill, rules, skill === 'breath' ? air : undefined);
     if (r.next === duel) return;
+    const told = verseText(duel, r.next, round.intent === 'heavy');
     round.setChoosing(false);
     if (picked !== null) round.setOrdered(true);
     const show = play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460,
-      byPartner && r.next.foeHp > 0 ? () => { if (auto.current) advance(r.next); } : undefined);
-    round.setDuel(r.next); sound.play(...battleCue(gentle(), skill));
+      byPartner && r.next.foeHp > 0 && !told ? () => { if (auto.current) advance(r.next); } : undefined);
+    round.setDuel(r.next); if (told) round.setTold(told); sound.play(...battleCue(gentle(), skill));
     const hit = () => {
       show(r.next);
       const recovered = r.next.hp - duel.hp;

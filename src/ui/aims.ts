@@ -9,9 +9,10 @@ import { questZones } from '../content/catalog.ts';
 import { actOf, beatOf, closedTo, departure, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, stepOf, trackedOf, volumeFlag } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
 import { answeredOf, growthOf, plotObject } from '../engine/plots.ts';
+import { mendObjects, paidOf } from '../engine/mends.ts';
 import { stoneObject } from '../engine/stones.ts';
 import { tend } from '../engine/folk.ts';
-import { chapterTitle, cropById, folkAt, hostOf, plotAt, stoneAt, towns, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
+import { chapterTitle, cropById, folkAt, hostOf, mendAt, plotAt, stoneAt, towns, inCastle, inMist, journey, quests, traceFiles, zoneById, zones } from './content.ts';
 import type { Pin } from './world/ZoneScene.ts';
 
 type Progress = SaveData['progress'];
@@ -46,11 +47,16 @@ const marked = (z: Zone): Zone => {
   const s = stoneAt(z.id);
   return !s || z.objects.some((o) => o.at[0] === s.at[0] && o.at[1] === s.at[1]) ? z : { ...z, objects: [...z.objects, stoneObject(s)] };
 };
+/** 擺上大家一起蓋的東西；一樣先讓給任務。鎮上的事還沒解決以前，沒有人有心情想這個 */
+const built = (z: Zone, p: Progress): Zone => {
+  const m = settledIn(z, p) ? mendAt(z.id) : undefined, free = ([c, r]: readonly [number, number]) => !z.objects.some((o) => o.at[0] === c && o.at[1] === r);
+  return m && free(m.at) ? { ...z, objects: [...z.objects, ...mendObjects(m, paidOf(m, p.mended)).filter((o) => free(o.at))] } : z;
+};
 export const viewOf = (raw: Zone, p: Progress): Zone => {
   const z = older(raw, p);
   const offer = onOffer(quests, p), goal = stepOf(z.story, z.beats, p);
   const busy = new Set([...(goal ? [goal.object] : []), ...offer.filter((q) => q.zone === z.id && stateOf(q, p) !== 'done').flatMap((q) => { const b = beatOf(q, p); return b ? [b.object] : []; })]);
-  const shown = leaveTraces(marked(tilled(tend(dress(present(z, !!p.story[z.story]?.ending), offer, p), folkAt(z.id), p), p)), townOf(z, p)?.traces ?? [], busy);
+  const shown = leaveTraces(built(marked(tilled(tend(dress(present(z, !!p.story[z.story]?.ending), offer, p), folkAt(z.id), p), p)), p), townOf(z, p)?.traces ?? [], busy);
   // 希爾薇離開的那段日子，鎮上也找不到她；正要去找她的那一幕除外
   // 在空城堡談完以後，她跟在身旁，不再留一位希爾薇站在大廳。
   const joined = z.home && !p.story[z.story]?.ending && !departure(z, p).alone;

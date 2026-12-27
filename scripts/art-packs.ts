@@ -10,13 +10,14 @@ import { readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
 import { roadTales } from '../src/content/catalog.ts';
-import { crops, folkAt, plotAt, traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
+import { crops, folkAt, mendAt, plotAt, traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
 import { SKILL_ART, STATION, WAYSIDE } from '../src/ui/art-list.ts';
 import { markObject, past, roadTraces, stations, waysides } from '../src/ui/realm.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
 import { artOf } from '../src/engine/trace.ts';
+import { mendSprites } from '../src/engine/mends.ts';
 import { plotSprites } from '../src/engine/plots.ts';
 import { bodyOf, partySheets, settle, SHEETS, suitSheets, zoneSheets } from '../src/ui/world/props.ts';
 
@@ -40,7 +41,7 @@ export function artPacks(): Record<string, string[]> {
   const party = new Set([...partySheets(), ...suitSheets()]), where = new Map<string, Set<string>>();
   for (const z of zones) {
     const objects = [...z.objects, ...(z.rooms ?? []).flatMap((r) => r.objects), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])];
-    for (const key of zoneSheets([...sceneryKeys(z.id), ...plotKeys(z.id), ...(folkAt(z.id)?.chores ?? []).flatMap((c) => c.after.sprite ?? []), ...objects.flatMap((o) => [o.sprite, bodyOf(o)]), ...(traceFiles.find((f) => f.zone === z.id)?.traces ?? []).flatMap((x) => (x.sprite ? [settle(artOf(x))] : []))])) where.set(key, (where.get(key) ?? new Set()).add(z.id));
+    for (const key of zoneSheets([...sceneryKeys(z.id), ...plotKeys(z.id), ...mendSprites(mendAt(z.id)).map(settle), ...(folkAt(z.id)?.chores ?? []).flatMap((c) => c.after.sprite ?? []), ...objects.flatMap((o) => [o.sprite, bodyOf(o)]), ...(traceFiles.find((f) => f.zone === z.id)?.traces ?? []).flatMap((x) => (x.sprite ? [settle(artOf(x))] : []))])) where.set(key, (where.get(key) ?? new Set()).add(z.id));
   }
   // 大道旁的痕跡：只有一個鎮用的圖，也收進王國自己的包，走在路上不必下載整個鎮
   const marks = new Set(zoneSheets(roadTraces.map((t) => bodyOf(markObject(t)))).filter((k) => roadTraces.some((t) => bodyOf(markObject(t)) === k)));

@@ -16,7 +16,7 @@ import type { GameAction, Result } from '../save/actions.ts';
 import type { Book } from '../save/book.ts';
 import type { SaveData } from '../save/types.ts';
 import { content, foeById, heartOf, itemById, towns } from './content.ts';
-import { against, billOf, gateOf, nextOf, prizeOf, rite, rival, type Close, type Fight, type Overlay } from './flow.ts';
+import { against, billOf, gateOf, nextOf, prizeOf, rite, rival, versesIn, type Close, type Fight, type Overlay } from './flow.ts';
 import { skillsOf } from '../engine/skilltree.ts';
 import { bankOf, nearGrades, needPacks } from './packs.ts';
 import type { World } from './world/index.ts';
@@ -69,7 +69,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
     // 開戰前先存檔，寫不進去也不擋住孩子，照常會再試
     flush(); clearTools();
     // 開場的幫助在這裡定下來；戰鬥中途關掉不會用掉餘燼
-    const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !f.bridge && !rite(f) && restored.includes(f.foe) ? null : helper.current };
+    const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !f.bridge && !rite(f) && restored.includes(f.foe) ? null : helper.current, verses: versesIn(f, foe, book.current!.save) };
     ready(() => needPacks([foe.level, ...nearGrades(progress)].map(bankOf)), () => void world!.battle({ foe, scene: f.bridge ? 'east-bridge' : f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', book.current!.save.progress), stage: dragon.stage, crest: crestOf(book.current!.save), look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
       .then(started => { if (started) show({ kind: 'battle', fight: f, foe, start, run: ++runs.current }); }));
   };

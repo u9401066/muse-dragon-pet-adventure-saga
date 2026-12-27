@@ -125,8 +125,8 @@ export function report(runs: readonly Run[], stops: readonly Stop[]): string {
     `**一天玩 ${ASSUME.day} 分鐘**。每天的練習、幫忙、心石與食物都照天數算，這個數字會直接影響養成與銅幣。`,
     `**走路**：城外每秒 66 像素、地圖一單位 48 像素，各種路面的快慢照 \`src/engine/realm.ts\`；鎮上每秒 ${ASSUME.town} 像素。去過的地方搭驛馬。`,
     `**看得到的東西**：路線 ${ASSUME.sight} 單位內的城鎮、小站、觀察牌、路旁見聞、路邊故事的路口、做完事留下的痕跡。路樹、房屋、水面這些風景不算。`,
-    '**戰鬥**：普通與熟練的孩子會看預告出招。輸過的對手保留六分之一念回的真名，隨小龍等級長出來的血量與攻擊，第二次剩一半，第三次起剩四分之一（`src/engine/growth.ts` 的 `rivalAt`）。沒有算營火的餘燼、夥伴幫忙和木籤，所以實際會再容易一點。詛咒物品與議價沒有模擬。',
-    `**花費**：先買比身上好的裝備，手上留 30 枚吃飯；材料夠就到路砧打；每章最多買 ${ASSUME.decor.join('／')} 件擺設（三種玩法）；手上有 ${ASSUME.taste} 枚就把新城鎮的吃的各買一份。換裝看全身加總，到頂的能力再加也不算。`,
+    '**戰鬥**：普通與熟練的孩子會看預告出招。輸過的對手保留六分之一念回的真名，隨小龍等級長出來的血量與攻擊，第二次剩一半，第三次起剩四分之一（`src/engine/growth.ts` 的 `rivalAt`）；真名也少分一句（`versesOf`）。沒有算孩子自己猜出整個真名提早打完。沒有算營火的餘燼、夥伴幫忙和木籤，所以實際會再容易一點。詛咒物品與議價沒有模擬。',
+    `**花費**：先買比身上好的裝備，手上留 30 枚吃飯；材料夠就到路砧打；每章最多買 ${ASSUME.decor.join('／')} 件擺設（三種玩法），幫鎮上一起蓋的東西最多出 ${ASSUME.mend.join('／')} 份，出完至少留 ${ASSUME.spare} 枚；手上有 ${ASSUME.taste} 枚就把新城鎮的吃的各買一份。換裝看全身加總，到頂的能力再加也不算。`,
   ));
 
   add('## 戰鬥的數量（第 2 項）', '「路上」是真的打了的影子，只走主線的孩子一場也不理。「練習」是手札裡的再次挑戰。', table(['章', '章名', '主線幕', '主線戰', '支線戰（一半／全部）', '鎮上（全部）', '路上（一半／全部）', '練習（一半／全部）', '最長無戰（主線）', '最長無戰（含支線）'], each((i) => {
@@ -149,7 +149,7 @@ export function report(runs: readonly Run[], stops: readonly Stop[]): string {
   add('## 養成（第 4 項）', '普通的孩子，每章結束時的樣子。「長進」是這一章學會的技能、心石、進化合計幾件。五種氣息是各自練到第幾級，最高 5 級。', table(['章', ...PLAYS.flatMap((p) => [`${p.name}<br>希爾薇／小龍`, '階段', '長進', '五種氣息'])], each((i) => three.flatMap((r) => { const c = r.chapters[i]!; return [`${c.sylvie}／${c.dragon}`, STAGE[c.stage], `${gifts(c)}${c.evolved.length ? '（進化）' : ''}`, c.airs.join('・')]; }))),
     list(...three.map((r) => `${r.play.name}：進化${grown(r)}。心石 ${sum(r.chapters.map((c) => c.hearts))} 顆。五種氣息全滿：${maxed(r)}。只升等級、沒有別的長進也沒有新裝備：${chapters(r.chapters.filter((c) => !gifts(c) && !c.got.length))}。讀完還差：${last(r).waiting.join('、') || '不差'}。`)));
 
-  add('## 經濟（第 5 項）', '普通的孩子。「還想要」是章末買得到、比身上好的裝備與還沒買的擺設，全部買下要幾枚。', table(['章', ...PLAYS.flatMap((p) => [`${p.name}<br>收入`, '花掉', '剩下', '還想要'])], each((i) => three.flatMap((r) => { const c = r.chapters[i]!; return [sum(Object.values(c.coinsIn)), sum(Object.values(c.coinsOut)), c.coins, c.wish.cost]; }))),
+  add('## 經濟（第 5 項）', '普通的孩子。「還想要」是章末買得到、比身上好的裝備、還沒買的擺設，與鎮上一起蓋的東西還沒出的份，全部買下要幾枚。', table(['章', ...PLAYS.flatMap((p) => [`${p.name}<br>收入`, '花掉', '剩下', '還想要'])], each((i) => three.flatMap((r) => { const c = r.chapters[i]!; return [sum(Object.values(c.coinsIn)), sum(Object.values(c.coinsOut)), c.coins, c.wish.cost]; }))),
     list(...three.map((r) => `${r.play.name}：收入 ${total(r, 'coinsIn')}。花費 ${total(r, 'coinsOut')}。沒錢吃飯 ${sum(r.chapters.map((c) => c.hungry))} 次。章末沒有更好的裝備可買：${chapters(r.chapters.filter((c) => !c.wish.gear))}。`)));
 
   const real = (id: string) => { const i = itemById(id); return i?.kind === 'gear' && !i.curse; }, gear = (r: Run) => [...new Set(r.chapters.flatMap((c) => c.got.map((g) => g.id)).filter(real))], life = (r: Run) => [...r.wore.values()].filter(([, b]) => b < Infinity).map(([a, b]) => b - a);
