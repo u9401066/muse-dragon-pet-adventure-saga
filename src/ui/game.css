@@ -1,6 +1,14 @@
 @font-face { font-family: 'Kai Game'; src: url('./fonts/kai-game.woff2') format('woff2'); font-display: swap; }
+/* 介面、章名、喚名與古字：誰用哪一種見 docs/fonts.md，由 scripts/fonts/faces.py 產生 */
+@font-face { font-family: 'Round Game'; src: url('./fonts/round-game.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Song Game'; src: url('./fonts/song-game.woff2') format('woff2'); font-weight: 900; font-display: swap; }
+@font-face { font-family: 'Brush Game'; src: url('./fonts/brush-game.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'Rune Game'; src: url('./fonts/rune-game.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Seal Game'; src: url('./fonts/seal-game.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Uncial Game'; src: url('./fonts/uncial-game.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Black Game'; src: url('./fonts/black-game.woff2') format('woff2'); font-display: swap; }
 :root { --ink: #3a2817; --soft: #6b5234; --paper: #f5ead0; --deep: #ecdcb4; --red: #8f2d1b; --green: #55652c; --line: 2px solid var(--ink);
-  --kai: 'Kai Game', 'BiauKai', 'DFKai-SB', serif; --sans: system-ui, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; color-scheme: light; }
+  --kai: 'Kai Game', 'BiauKai', 'DFKai-SB', serif; --song: 'Song Game', 'Kai Game', 'Noto Serif TC', serif; --brush: 'Brush Game', 'Kai Game', serif; --sans: 'Round Game', system-ui, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; color-scheme: light; }
 * { box-sizing: border-box; }
 html, body { margin: 0; height: 100%; background: #2a1d12; overflow: hidden; overscroll-behavior: none; }
 .phone { position: relative; width: 100%; max-width: 480px; height: 100dvh; margin: 0 auto; overflow: hidden; background: var(--deep); color: var(--ink); font: 17px/1.7 var(--sans); -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
@@ -315,3 +323,5 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .plot .bed { height: 150px; } .plot .bed .plate { max-height: 134px; image-rendering: auto; } .plot .seeds { display: grid; gap: 10px; } .plot .seeds small { display: block; font: 15px/1.5 var(--sans); }
 .talk .sign { margin: 0 0 8px; box-shadow: 0 2px 6px #0004; }
 .made span { display: block; font-weight: 700; }
+/* 章名與地名：正式的宋體，像書背上的字 */
+.arrive h2, .part h2, .letter h2, .intro h2, .ending h2, .town-name h2 { font-family: var(--song); font-weight: 900; }

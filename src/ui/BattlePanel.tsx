@@ -17,7 +17,7 @@ function Desk({ bout }: { bout: Bout }) {
   const { props: { foe, road }, round: { duel, intro, over, playing, calling, setCalling }, turn } = bout;
   if (intro) return <Intro bout={bout} />;
   if (over && !playing) return road ? <RoadEnding bout={bout} /> : <Ending bout={bout} />;
-  if (calling) return <NameCall name={companionOf(foe)} text={foe.inscription} foeHp={duel.foeHp} max={foe.hp} clue={gentleText(foe.intro)} tiles={calling} onCall={turn.shout} onBack={() => setCalling(null)} />;
+  if (calling) return <NameCall foe={foe} name={companionOf(foe)} text={foe.inscription} foeHp={duel.foeHp} max={foe.hp} clue={gentleText(foe.intro)} tiles={calling} onCall={turn.shout} onBack={() => setCalling(null)} />;
   return <><Question bout={bout} /><Moves bout={bout} /></>;
 }
 

@@ -1,9 +1,11 @@
 /** 喊出真名：名字補回一半以後，點空格把剩下的字填滿。喊錯會直接挨打（docs/battle.md） */
 import { useState } from 'react';
+import type { Foe } from '../content/schema.ts';
 import { inscriptionOf, NAME_ROW } from '../engine/duel.ts';
+import { Old } from './battle/Old.tsx';
 
-export function NameCall({ name, text, foeHp, max, clue, tiles, onCall, onBack }: {
-  /** 對手復名後的稱呼 */ name: string; /** 完整的真名 */ text: string; foeHp: number; max: number; clue: string; tiles: readonly string[];
+export function NameCall({ foe, name, text, foeHp, max, clue, tiles, onCall, onBack }: {
+  foe: Pick<Foe, 'id' | 'kind'>; /** 對手復名後的稱呼 */ name: string; /** 完整的真名 */ text: string; foeHp: number; max: number; clue: string; tiles: readonly string[];
   onCall: (said: string) => void; onBack: () => void;
 }) {
   const slots = inscriptionOf(text, foeHp, max), gaps = slots.flatMap((c, i) => (c.known ? [] : [i]));
@@ -24,7 +26,7 @@ export function NameCall({ name, text, foeHp, max, clue, tiles, onCall, onBack }
     <div className="name-grid" aria-label="真名">{slots.map((c, i) => c.known
       ? <b key={i} className="known">{c.char}</b>
       : <button type="button" key={i} className={put[i] ? 'put' : ''} aria-pressed={at === i} aria-label={`第 ${i + 1} 個字${put[i] ? `，現在是${put[i]!.char}` : '，空白'}`}
-        onClick={() => { if (at === i && put[i]) { const { [i]: _, ...rest } = put; setPut(rest); } setAt(i); }}>{put[i]?.char}</button>)}</div>
+        onClick={() => { if (at === i && put[i]) { const { [i]: _, ...rest } = put; setPut(rest); } setAt(i); }}>{put[i]?.char ?? <Old foe={foe} char={c.char} at={i} />}</button>)}</div>
     <div className="tiles">{tiles.map((char, tile) => <button type="button" key={tile} disabled={used.has(tile)} onClick={() => fill([{ char, tile }])}>{char}</button>)}</div>
     <form className="typed" onSubmit={(e) => { e.preventDefault(); type(); }}><input value={typed} onChange={(e) => setTyped(e.target.value)} aria-label="自己打字" placeholder="也可以自己打字" autoComplete="off" maxLength={NAME_ROW * 2} />
       <button type="submit" className="quiet" disabled={!typed}>填進去</button></form>

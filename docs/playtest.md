@@ -42,4 +42,4 @@ const backend = { where: 'cloud', read: readSave, send: sendSave, remove: remove
 
 範圍與檢查表見 [`release-0.1.md`](release-0.1.md)；寫好的章節見 [`quest-progress.md`](quest-progress.md)；還缺的圖見 [`scene-objects.md`](scene-objects.md) 與 [`scene-list.md`](scene-list.md)。
 
-新增劇本後要重跑 `scripts/fonts/subset.py`，否則新的字會變成系統字型。
+新增劇本後要重跑 `scripts/fonts/subset.py`，否則新的字會變成系統字型；有新的標題或真名，再跑 `scripts/fonts/faces.py`。
