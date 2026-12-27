@@ -1,3 +1,4 @@
+import { RubbingBook } from '../../assets/ui/legacy/Legacy.tsx';
 import { gentleText } from '../../assets/gentle/display.ts';
 import { available, practiceSet } from '../../assets/gentle/quiz.ts';
 /** 旅人手札：任務與見聞。見聞收著撿到的文字（書庫短篇，docs/reading.md）、證物、世界的變化、木章與走過的大道 */
@@ -71,6 +72,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
       {sea ? sea.fresh.map(row) : <p className="soft">海民也會留下紙頁，寫的是海語。走到靠海的地方，就撿得到。</p>}
       {sea?.fresh.length === 0 && <p className="soft">海語的紙頁都讀完了。</p>}
       {done.length > 0 && <details className="done"><summary><b>讀過的</b>　{done.length} 篇</summary>{done.map(row)}</details>}
+      <RubbingBook />
       <NoteShelf list={notes} onOpen={setSlip} />
       <SeaShelf save={save} />
       <h3 id="to-proof">證物</h3>

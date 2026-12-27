@@ -1,3 +1,4 @@
+import { NameSeal } from '../../assets/ui/legacy/Legacy.tsx';
 /** 失名者圖鑑：叫回真名的看得到全部，只輸過的留下交手線索，沒遇過的只說還有幾種 */
 import { useState } from 'react';
 import { BREATH, breathOf } from '../engine/breath.ts';
@@ -26,7 +27,7 @@ export function FoeBook({ progress }: { progress: SaveData['progress'] }) {
       {on && <>
         {(calm || FOES[foe.id]) && <div className="looking short"><Plate key={String(calm)} src={calm ? gentleUrl(foe.id) : FOES[foe.id]![named ? 'restored' : 'blank']} /></div>}
         <p>{text(foe.intro)}</p>
-        {named && <><p>{text(foe.restored)}</p>{foe.inscription && <blockquote>{text(foe.inscription)}</blockquote>}</>}
+        {named && <><div style={{display: 'flex', gap: 12, alignItems: 'center'}}><span style={{flexShrink: 0}}><NameSeal size={52} /></span><p>{text(foe.restored)}</p></div>{foe.inscription && <blockquote>{text(foe.inscription)}</blockquote>}</>}
         <p className="soft">牠是{air.wakes}，缺少的是<b style={{ color: air.color }}>{air.name}</b>。</p>
         {clue && <p className="soft">交手時記下的：{text(clue)}</p>}
       </>}</article>; })}

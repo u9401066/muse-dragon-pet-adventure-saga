@@ -26,3 +26,4 @@ Claude、Codex、Muse 是 AI 協作者。名字與致敬的話由作者在 2026-
 | 美術 | Codex 與 Muse 以 AI 繪圖工具製作 | 逐檔來源見 [`assets/MANIFEST.md`](assets/MANIFEST.md) |
 | 劇本與閱讀題 | 本專案原創 | 引用的古典詩文為公版，出處寫在各檔的 `source` |
 | 題庫 | 自編與授權允許的題庫 | 逐份來源見 [`data/SOURCES.md`](data/SOURCES.md)，授權全文見 [`data/licenses`](data/licenses) |
+| 手札小篆與歸名印 | 維基共享資源[古漢字計畫](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters)《說文解字》字形 | 六字皆屬公有領域。感謝 Richard Sears、中央研究院與數位圖檔作者，詳見[逐字來源與署名](assets/ui/legacy/README.md) |
