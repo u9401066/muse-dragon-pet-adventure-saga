@@ -162,8 +162,8 @@
     },
     "a13": {
       "type": "narration",
-      "text": "十七日中午，大家走回路口，臉色都不好看。有人的腳跟磨破了，有人的雞少了一隻。他們不敢說葛妲，就轉過頭去說梅格。",
-      "en": "At noon on the 17th, everyone is back at the crossroads, and they look unhappy. One man lost a chicken. They do not dare to blame Greta, so they blame Meg.",
+      "text": "十七日中午，三戶人家走回路口，臉色都不好看。沒走的鄰居也圍過來，有人說上次磨破的腳跟還沒好，有人說上次跑掉的雞還沒找到。他們不敢說葛妲，就轉過頭去說梅格。",
+      "en": "At noon on the 17th, the three families come back, and they look unhappy. Their neighbors come, too. Some still have sore feet from last time, and one man still cannot find his chicken. They do not dare to blame Greta, so they blame Meg.",
       "next": "a14"
     },
     "a14": {

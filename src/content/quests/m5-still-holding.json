@@ -218,16 +218,16 @@
     "a06b0": {
       "type": "line",
       "speaker": "sylvie",
-      "text": "這些木牌上的字，我見過。山上的穀窖有一本倉門簿，字也是這樣，一筆一筆站得很直。",
-      "en": "I know these letters. I saw the same writing in the granary book.",
+      "text": "這些木牌上的字，我每天經過都覺得眼熟，現在想起來了。山上的穀窖有一本倉門簿，字也是這樣，一筆一筆站得很直。",
+      "en": "I walk past these signs every day, and now I remember. I saw the same writing in the granary book.",
       "next": "a06b"
     },
     "a06b": {
       "type": "line",
       "speaker": "dragon",
       "expr": "excited",
-      "text": "你是寇爾！在山上看守穀窖石門的寇爾！我們一路上老是晚你一步！",
-      "en": "You are Cole! You guarded the stone door! We were always one step behind you!",
+      "text": "你是寇爾！在山上看守穀窖石門的寇爾！在書庫外面，把十七張紙從頭念完的那個人，也是你！我們一路上老是晚你一步！",
+      "en": "You are Cole! You guarded the stone door! You read all the papers outside the library, too! We were always one step behind you!",
       "next": "a06c"
     },
     "a06c": {

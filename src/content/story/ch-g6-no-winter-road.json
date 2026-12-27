@@ -120,7 +120,7 @@
     "b03": {
       "type": "narration",
       "text": "席恩二十一歲離開星塔，到今天九年，一次也沒有走回來過。他把布包打開一角給你看：葛妲家的鈴簿、托維家的火簿、奧登的風向簿，還有一張剛抄好的燈約。他每走一百步，就要摸一下還在不在。",
-      "en": "Cian left the star tower nine years ago and has never come back. He shows you three books of bell records and a copy of the lamp promise.",
+      "en": "Sean left the star tower nine years ago and has never come back. He shows you three books of bell records and a copy of the lamp promise.",
       "listen": "nine",
       "next": "b04"
     },
@@ -150,7 +150,7 @@
     "b05a": {
       "type": "narration",
       "text": "你說，我們先把她試過的辦法數一遍，等一下才不會說錯。去年在石屋裡，你讀過她寫的那幾張紙，也當過一次伊蓮。你推一步，數一件，席恩在車子的另一邊點頭。",
-      "en": "You say, \"Let's count all the ways she tried.\" Last winter you read her old papers in the stone house. You push the cart and count, and Cian nods on the other side.",
+      "en": "You say, \"Let's count all the ways she tried.\" Last winter you read her old papers in the stone house. You push the cart and count, and Sean nods on the other side.",
       "listen": "count",
       "next": "b05b"
     },
@@ -172,7 +172,7 @@
     "b05e": {
       "type": "narration",
       "text": "你從來沒有聽人說過這一件。席恩說，沒有人受傷，所以後來也沒有人拿來講。隔年春天，她就是因為前一次大家都肯聽，才敢一個人走到市集去的。",
-      "en": "You have never heard this story. \"Nobody got hurt, so nobody talks about it,\" says Cian. \"That is why she was brave enough to go to the market the next spring.\"",
+      "en": "You have never heard this story. \"Nobody got hurt, so nobody talks about it,\" says Sean. \"That is why she was brave enough to go to the market the next spring.\"",
       "listen": "brave",
       "next": "b05f"
     },
@@ -209,7 +209,7 @@
       "speaker": "apprentice",
       "expr": "excited",
       "text": "師兄！你真的來了！老師不知道，我沒有跟她說，我說我下來掃雪。她這三天都沒有睡，一直在聽風，我煮了蘿蔔湯，有一點焦，可是底下那一半沒有焦，不對，是上面那一半……",
-      "en": "Cian! You really came! I told her I was going to sweep the snow. She has not slept for three days, and I burned the soup, but only half of it!",
+      "en": "Sean! You really came! I told her I was going to sweep the snow. She has not slept for three days, and I burned the soup, but only half of it!",
       "next": "b09"
     },
     "b09": {
@@ -533,7 +533,7 @@
     "c21": {
       "type": "narration",
       "text": "吃晚餐的時候，五個人和一條龍圍著爐子。席恩喝了三碗蘿蔔湯，每一碗都有焦味，他一個字也沒有提。伊蓮站著喝，喝兩口就往窗邊看一下。洛克說，老師吃飯從來不坐。",
-      "en": "You all eat around the stove. Cian drinks three bowls of burned soup and says nothing about it. Elaine eats standing up, and she keeps looking at the window.",
+      "en": "You all eat around the stove. Sean drinks three bowls of burned soup and says nothing about it. Elaine eats standing up, and she keeps looking at the window.",
       "listen": "bowls",
       "next": "c21a"
     },
@@ -570,7 +570,7 @@
       "type": "line",
       "speaker": "elaine",
       "text": "席恩，火簿放著，我晚上看。你的字變好了。從前你寫「暴」字，底下總是少一點。",
-      "en": "Leave the fire book here, Cian. I will read it tonight. Your writing is better now. You always used to forget one little dot.",
+      "en": "Leave the fire book here, Sean. I will read it tonight. Your writing is better now. You always used to forget one little dot.",
       "next": "c23"
     },
     "c23": {

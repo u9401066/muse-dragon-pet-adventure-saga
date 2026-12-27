@@ -312,7 +312,7 @@
     "b04": {
       "type": "narration",
       "text": "洛克端著一杯熱水走過去，放在伊蓮手邊，沒有說話，也沒有走開。他在她旁邊的地上坐下來。過了一會兒，席恩站起來，把爐子裡的火撥旺，加了兩根柴，也留在那裡。",
-      "en": "Locke puts a cup of hot water next to Elaine's hand. He does not speak, and he does not leave. Cian puts two more pieces of wood on the fire, and then he stays too.",
+      "en": "Locke puts a cup of hot water next to Elaine's hand. He does not speak, and he does not leave. Sean puts two more pieces of wood on the fire, and then he stays too.",
       "listen": "stays",
       "next": "b05"
     },
@@ -415,7 +415,7 @@
     "c05": {
       "type": "narration",
       "text": "你把手指併起來，放上去量。四根手指放完，還露出一小截白的。你說，四指多一點。席恩覺得奇怪，再量一次，還是剛好四指。你們兩個把手並排放在燈下，才看出來，你的手指比他的細。",
-      "en": "You put your own fingers on the page. The line is a little longer than four. Cian tries again and gets four. Then you put your hands side by side, and yours are thinner.",
+      "en": "You put your own fingers on the page. The line is a little longer than four. Sean tries again and gets four. Then you put your hands side by side, and yours are thinner.",
       "listen": "fingers",
       "next": "c06"
     },
@@ -552,7 +552,7 @@
     "d03": {
       "type": "narration",
       "text": "你們拼好一封，席恩照著抄了二十四份。名單上有四個名字畫了框，是已經不在的人。他把那四封也放進背袋，說他們家裡也許還有孩子，知道鈴放在哪裡。",
-      "en": "You mend the letter, and Cian copies it twenty-four times. Four of the names have a box around them, because those people have died. He will visit their families too.",
+      "en": "You mend the letter, and Sean copies it twenty-four times. Four of the names have a box around them, because those people have died. He will visit their families too.",
       "listen": "mend",
       "next": "t03"
     },
@@ -649,7 +649,7 @@
     "d15": {
       "type": "narration",
       "text": "塔門開著，門口站了好多人。小桶抱著籃子，三腳露出一顆頭。約恩來借洛克的梯子。兩頂綠帽子也在，魯本要跟席恩一起回去，老先生送他到橋頭。托維惦記她的火臺，上個月就先走了。",
-      "en": "Many people are waiting at the open door. Little Tub has his cat in the basket. The two green hats are there as well, because Ruben is going home with Cian. Tovi left last month to look after her fire.",
+      "en": "Many people are waiting at the open door. Little Tub has his cat in the basket. The two green hats are there as well, because Ruben is going home with Sean. Tovi left last month to look after her fire.",
       "listen": "waiting",
       "next": "d16"
     },

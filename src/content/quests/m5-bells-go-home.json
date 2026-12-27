@@ -133,8 +133,8 @@
     "a08": {
       "type": "line",
       "speaker": "copyist",
-      "text": "嗯，這幾天路口的人說起星塔，都說伊蓮大人是騙子，可是我認識的她不是那個樣子。我想先讓你們認識她，再說那句話，可以嗎？",
-      "en": "Yes. People at the crossroads call Lady Elaine a liar now. The Elaine I know is different. I want you to meet her first. Then I will tell you.",
+      "text": "嗯，這幾天大家都聽說簿子上有一行被刮掉了，有人說伊蓮大人是騙子。可是我認識的她不是那個樣子。我想先讓你們認識她，再說那句話，可以嗎？",
+      "en": "Yes. Everyone has heard about the missing line, and some people call Lady Elaine a liar. The Elaine I know is different. I want you to meet her first. Then I will tell you.",
       "next": "a09"
     },
     "a09": {

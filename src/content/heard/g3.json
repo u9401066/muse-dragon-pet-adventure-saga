@@ -209,7 +209,7 @@
     {"n":207,"at":"q3-ravens-friend/g04","en":"You really have no river?","zh":"你那裡真的沒有河嗎？","w":["river","河"],"x":[["snow","雪"],["sea","海"],["school","學校"]]},
     {"n":208,"at":"q3-ravens-friend/g07","en":"Twenty steps to the water?","zh":"你走二十步就有水？","w":["Twenty","二十"],"x":[["Two","兩"],["Ten","十"],["Twelve","十二"]]},
     {"n":209,"at":"q3-ravens-friend/g08b","en":"You can build a house with this!","zh":"這個可以拿來蓋房子了！","w":["house","房子"],"x":[["boat","船"],["bridge","橋"],["wall","牆"]]},
-    {"n":210,"at":"q3-ravens-friend/g11","en":"This is my button!","zh":"這是我的扣子！","w":["button","扣子"],"x":[["hat","帽子"],["letter","信"],["shoe","鞋子"]]},
+    {"n":210,"at":"q3-ravens-friend/g11","en":"This is my button!","zh":"這是我的釦子！","w":["button","釦子"],"x":[["hat","帽子"],["letter","信"],["shoe","鞋子"]]},
     {"n":211,"at":"q3-red-cheek/b03","en":"There are no clothes here.","zh":"這裡沒有晒衣服啊。","w":["clothes","衣服"],"x":[["shoes","鞋子"],["fish","魚"],["blankets","毯子"]]},
     {"n":212,"at":"q3-red-cheek/g03","en":"That side is cold.","zh":"那一邊會冷喔。","w":["cold","冷"],"x":[["hot","熱"],["dark","黑"],["wet","溼"]]},
     {"n":213,"at":"q3-reed-broom/b03","en":"I am the judge!","zh":"我來當裁判！","w":["judge","裁判"],"x":[["teacher","老師"],["captain","船長"],["king","國王"]]},

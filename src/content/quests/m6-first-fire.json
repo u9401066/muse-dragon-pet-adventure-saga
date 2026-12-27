@@ -121,7 +121,7 @@
     "a05": {
       "type": "narration",
       "text": "席恩已經在那裡了，外套穿反了也沒有發現。他把手放在東邊那個鈴上，沒有推，只是放著。十七年前的一月六日，他十四歲，也是站在這樣的八個鈴前面，一個也沒有響。",
-      "en": "Cian is already there, with his coat on inside out. His hand is on the east bell. Seventeen years ago he stood in front of eight silent bells just like this.",
+      "en": "Sean is already there, with his coat on inside out. His hand is on the east bell. Seventeen years ago he stood in front of eight silent bells just like this.",
       "listen": "silent",
       "next": "a06"
     },
@@ -202,7 +202,7 @@
       "type": "line",
       "speaker": "elaine",
       "text": "席恩，三個地方的簿子，是你合起來的。十次，來了三次。你告訴我，點了，沒有來呢？",
-      "en": "Cian, you put the three books together. Ten times the bells stopped, and three times a storm came. Tell me, what if I light it and nothing comes?",
+      "en": "Sean, you put the three books together. Ten times the bells stopped, and three times a storm came. Tell me, what if I light it and nothing comes?",
       "next": "b05"
     },
     "b05": {
@@ -641,7 +641,7 @@
     "d11": {
       "type": "narration",
       "text": "回到塔上，席恩翻開三本鈴簿合成的那張表，在最後一行底下接著寫：「四三〇年一月五日　沒有來。」他寫完，把底下的「十次」劃掉，改成「十一次」。「三次」沒有動。",
-      "en": "Back in the tower, Cian adds a new line to the chart: \"January fifth, 430. It did not come.\" He changes ten to eleven. He does not change the three.",
+      "en": "Back in the tower, Sean adds a new line to the chart: \"January fifth, 430. It did not come.\" He changes ten to eleven. He does not change the three.",
       "listen": "adds",
       "next": "d12"
     },

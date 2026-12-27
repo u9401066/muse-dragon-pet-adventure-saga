@@ -155,7 +155,7 @@
     "a06": {
       "type": "narration",
       "text": "你說你知道，你去年就讀過那張紙，路上又跟席恩數過一遍。你的眼睛還看著筆記的第一行。洛克又說了幾句話，提到橋，提到桌子，你聽見了，可是沒有聽進去。",
-      "en": "You say you know. You read her old paper last year, and you counted it all with Cian. Your eyes stay on your notes, and you do not really listen.",
+      "en": "You say you know. You read her old paper last year, and you counted it all with Sean. Your eyes stay on your notes, and you do not really listen.",
       "listen": "notes",
       "next": "a06d"
     },
@@ -626,7 +626,7 @@
     "d11c": {
       "type": "narration",
       "text": "你想跟他生氣，又發現沒有什麼可以氣的。席恩在路上早就數給你聽過，三十幾個人受傷，你還跟自己說，那是十五年前的人。你問洛克，那今天早上，我為什麼沒有聽見你在說什麼？",
-      "en": "You want to be angry, but you cannot. Cian told you about those people two days ago, and you did not think it could happen to you.",
+      "en": "You want to be angry, but you cannot. Sean told you about those people two days ago, and you did not think it could happen to you.",
       "listen": "angry",
       "next": "d11d"
     },
@@ -648,7 +648,7 @@
     "d11d1": {
       "type": "narration",
       "text": "席恩從塔上趕下來了，跑得外套都沒有扣。他站在布告板前面，把新貼的那一張看完，又掀開右上角，看了背面。他的臉沉了下來。你沒有看過他用這種臉看洛克。",
-      "en": "Cian runs down from the tower. He reads the new paper, then he reads the back of it. He does not look happy.",
+      "en": "Sean runs down from the tower. He reads the new paper, then he reads the back of it. He does not look happy.",
       "next": "d11d2"
     },
     "d11d2": {
@@ -668,7 +668,7 @@
     "d11d4": {
       "type": "narration",
       "text": "席恩張著嘴，沒有答出來。洛克的鼻子紅紅的，手上的漿糊都乾了。兩個人你看我，我看你。你坐在中間，兩邊都聽懂了，肚子裡像吞了一塊石頭，那張紙是替你貼的。",
-      "en": "Cian has no answer. Locke has no answer, either. You understand both of them, and you feel even worse.",
+      "en": "Sean has no answer. Locke has no answer, either. You understand both of them, and you feel even worse.",
       "next": "d11d5"
     },
     "d11d5": {

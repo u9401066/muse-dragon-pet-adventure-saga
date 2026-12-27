@@ -318,7 +318,7 @@
     "b07": {
       "type": "narration",
       "text": "席恩抱著掃把走進來，問你簿子可不可以收了。你站起來，擋在圖的前面。你其實很想告訴他。他算得比你快，說不定一眼就能看出你算錯了哪裡。",
-      "en": "Cian comes in and asks if he can put the books away. You stand in front of the chart. You really want to tell him, because he may find a mistake in your work.",
+      "en": "Sean comes in and asks if he can put the books away. You stand in front of the chart. You really want to tell him, because he may find a mistake in your work.",
       "listen": "mistake",
       "next": "b08"
     },
@@ -498,7 +498,7 @@
     "d05u": {
       "type": "narration",
       "text": "席恩什麼時候上來的，你們都沒有注意。他說完，屋子裡停了一下。船是真的，雲也是真的。伊蓮把十張空白的籤拿起來，像拿著一把牌，不知道要出哪一張。",
-      "en": "You did not hear Cian come in. The boats are true, and the clouds are true, too. Elaine holds the ten empty slips in her hand.",
+      "en": "You did not hear Sean come in. The boats are true, and the clouds are true, too. Elaine holds the ten empty slips in her hand.",
       "next": "d05v"
     },
     "d05v": {
@@ -721,7 +721,7 @@
     "d23": {
       "type": "narration",
       "text": "那天晚上沒有月亮。希爾薇先爬上木桶店的屋頂，把雪和冰鏟乾淨，再用繩子把你和小桶綁好，另一頭繫在煙囪上。席恩這才帶著大家坐下來找小星。他先指大湯匙，再教大家從湯匙的把手往旁邊找，找那顆很暗、很暗的「補襪子的阿嬤」。",
-      "en": "There is no moon that night. Sylvie clears the snow and ice off the roof. She ties you and Little Tub to the chimney with a rope. Then Cian sits down with you and shows you how to find a very small star called Grandma Mending Socks.",
+      "en": "There is no moon that night. Sylvie clears the snow and ice off the roof. She ties you and Little Tub to the chimney with a rope. Then Sean sits down with you and shows you how to find a very small star called Grandma Mending Socks.",
       "listen": "roof",
       "next": "d24"
     },
@@ -758,7 +758,7 @@
     "d27": {
       "type": "narration",
       "text": "席恩把「阿嬤的蘿蔔」也記上去了。你抬著頭找，脖子都痠了。你沒有問現在還剩幾顆，席恩也沒有說。風一整天都很大，到了晚上，好像慢慢變小了。小桶打了一個噴嚏，大家就回家睡覺。",
-      "en": "You look up until your neck hurts. You do not ask how many small stars are left, and Cian does not say. The wind was strong all day, but now it is getting weaker.",
+      "en": "You look up until your neck hurts. You do not ask how many small stars are left, and Sean does not say. The wind was strong all day, but now it is getting weaker.",
       "listen": "weaker",
       "next": "end-a"
     },

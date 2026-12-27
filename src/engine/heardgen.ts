@@ -22,7 +22,7 @@ const FILED: Readonly<Record<number, { unitId: string; codes: readonly string[] 
 
 /** 句子裡可以出現的名字，都是孩子在同一份劇本裡已經認識的人 */
 const PEOPLE = new Set(['Teacher', 'Dad', 'Sylvie', 'Finn', 'Martha', 'Tilly', 'Hank', 'Harold', 'Jamie', 'Dorn', 'Garo', 'Luca', 'Arno', 'Gowen', 'Suna', 'Thomas', 'Tully', 'Hagen',
-  'Mom', 'Nico', 'Las', 'Barken', 'Nora', 'Edd', 'Mori', 'Torben', 'Mira', 'Glenn', 'Elaine', 'Rhodes', 'Maree', 'Cyrus', 'Locke', 'Cian', 'Joanna', 'Elsa', 'Leah', 'Rose', 'Tina', 'Linnie']);
+  'Mom', 'Nico', 'Las', 'Barken', 'Nora', 'Edd', 'Mori', 'Torben', 'Mira', 'Glenn', 'Elaine', 'Rhodes', 'Maree', 'Cyrus', 'Locke', 'Sean', 'Joanna', 'Elsa', 'Leah', 'Rose', 'Tina', 'Linnie']);
 const bare = (w: string): string => w.replace(/[.,!?]/g, '').replace(/'s$/, '');
 const words = (en: string): string[] => en.slice(0, -1).split(' ');
 const whole = (w: string): RegExp => new RegExp(`(?<![\\w-])${w}(?![\\w-])`);

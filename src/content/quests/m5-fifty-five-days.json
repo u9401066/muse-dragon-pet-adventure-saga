@@ -270,8 +270,8 @@
     },
     "b04": {
       "type": "narration",
-      "text": "沒有人說話。你本來以為，把紙排好，就會知道是誰的錯。可是你從左邊看到右邊，又從右邊看到左邊，每一條規矩都是為了幫忙，每一張旁邊也都有人小小地寫過一句：這樣好像不太對。",
-      "en": "You wanted to know who was wrong. But every rule was made to help people. And someone had always said, \"Is this right?\"",
+      "text": "沒有人說話。你本來以為，把紙排好，就會知道是誰的錯。可是你從左邊看到右邊，又從右邊看到左邊，每一條規矩都是為了幫忙。每收走一樣東西，也都有人捨不得，只是說得很小聲，沒有人聽見。",
+      "en": "You wanted to know who was wrong. But every rule was made to help people. And every time, someone was sad to lose something. They said it very quietly, and nobody heard.",
       "next": "b05"
     },
     "b05": {
@@ -413,8 +413,8 @@
       "type": "line",
       "speaker": "dragon",
       "expr": "sad",
-      "text": "我也知道。你那天回來，身上有害怕的味道。我問你怎麼了，你說沒有，我就相信你了。",
-      "en": "I smelled something that day. I asked you, and you said, \"Nothing.\" So I believed you.",
+      "text": "我也知道。上次伊達阿嬤來的那天晚上，你的麵包掉了，身上有害怕的味道。我問你怎麼了，你說沒事，我就相信你了。",
+      "en": "The last time Ida came, you dropped your bread, and you smelled afraid. I asked you, and you said, \"Nothing.\" So I believed you.",
       "next": "d04"
     },
     "d04": {

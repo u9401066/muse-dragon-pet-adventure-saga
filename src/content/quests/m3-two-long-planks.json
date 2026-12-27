@@ -590,8 +590,8 @@
     },
     "d01": {
       "type": "narration",
-      "text": "大家都站在碼頭上跟他揮手。你看著那條貨船越開越遠，一直往南邊的塔開去，心裡想：一定是拿去修潮塔的燈！這個人真好。再等一等，燈就會亮了。",
-      "en": "The boat goes south. You think, they will fix the big lamp! He is a good man. Soon there will be light.",
+      "text": "大家都站在碼頭上跟他揮手。你看著那條貨船越開越遠，一直往南邊的塔開去，忍不住說：「一定是拿去修潮塔的燈！這個人真好。再等一等，燈就會亮了。」",
+      "en": "The boat goes south. You say, they will fix the big lamp! He is a good man. Soon there will be light.",
       "next": "d02"
     },
     "d02": {
