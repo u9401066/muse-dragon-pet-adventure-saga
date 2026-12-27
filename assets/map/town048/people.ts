@@ -36,6 +36,8 @@ const cast: Record<string,string> = {
   牧場的大嬸:'apron', 撿羊毛的女孩:'ochre', 來玩的牧場孩子:'braid-girl',
   趕車的大叔:'barlow', 第十七圈的圈長:'hunt', 第六十二圈的圈長:'mona', 第六十三圈的圈長:'ewan', 米羅:'bruno', 磨刀的蓓塔:'emma', 阿福的太太:'pena', 戴草帽的老先生:'old-fisher', 佩格揹來的老婆婆:'granny-ink',
   杜克:'ferryman', 席妮:'pena', 戴夫:'barlow', 凱雅:'emma', 新來的燒水工:'barlow', 做起司的一家:'bess', 守路的人:'hunter', 戴帽子的人:'traveller', 伙房的大嬸:'bess', 送紙來的阿姨:'apron',
+  戴皮帽的人:'hunt', 守牌子的人:'flax',
+  康妮:'mona', 伍德:'percy', 卡斯帕:'dugan', 法蘭:'old-courier', 羅莎:'braid-girl', 騎驢子的醫生:'traveller', 木匠:'ewan',
 };
 const role: Record<string,string> = {
   man:'flax', woman:'apron', elder:'indigo', sailor:'shipwright', girl:'ochre', boy:'bill',
@@ -72,9 +74,10 @@ const metres: Readonly<Record<string,number>> = {
   趕車的大叔:1.7, 第十七圈的圈長:1.74, 第六十二圈的圈長:1.75,
   扛空袋子的叔叔:1.76, 排隊的小女孩:1.18, 煮湯的太太:1.6, 羅倫:1.82, 赫姆:1.66, 艾文:1.72,
   六口人家的爸爸:1.78, 數井的女孩:1.18, 米菈的媽媽:1.62, 趕柴車的叔叔:1.74, 賣熱栗子的女孩:1.36, 披著毛線披肩的太太:1.58,
-  奧斯卡:1.74, 扛木頭的船工:1.8, 從河對岸來的太太:1.63, 數海鷗的女孩:1.24, 里歐:1.8,
+  奧斯卡:1.74, 扛木頭的船工:1.8, 戴皮帽的人:1.80, 守牌子的人:1.73, 從河對岸來的太太:1.63, 數海鷗的女孩:1.24, 里歐:1.8,
   巴納比:1.85, 洛可:1.68, 杜克:1.76, 伊蒂:1.42, 小水手:1.46, 牧場的男孩:1.25,
   小學徒:1.3, 佩里:1.45, 小蘆:1.67, 提燈的人:1.74, 等路的人:1.74, 看鍋婆婆:1.52,
+  康妮:1.63, 伍德:1.7, 卡斯帕:1.88, 法蘭:1.66, 羅莎:1.29, 騎驢子的醫生:1.72, 木匠:1.76,
 };
 export function neighbourScale(o: ZoneObject, body: string): number | undefined {
   if (neighbour(o) !== body) return;

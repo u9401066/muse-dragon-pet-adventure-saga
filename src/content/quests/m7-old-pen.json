@@ -277,7 +277,7 @@
     "b06": {
       "type": "narration",
       "text": "他一說完，另外兩個也搶著說。葛蘭把勺子倒出來給大家比，瑪芮在牆頭上把紙攤開，差點給風吹走，七、八隻手一起按住。寇爾拿出他的換班規矩，請你幫他看看順序對不對。",
-      "en": "The other two can't wait for their turn. Glenn pours out his spoons for everyone to compare. Maree opens her paper on top of the wall, and the wind almost takes it, and eight hands hold it down. Then Kober brings out his rules for changing guards. He wants you to check them.",
+      "en": "The other two can't wait for their turn. Glenn pours out his spoons for everyone to compare. Maree opens her paper on top of the wall, and the wind almost takes it, and eight hands hold it down. Then Cole brings out his rules for changing guards. He wants you to check them.",
       "next": "b06a"
     },
     "b06a": {
@@ -589,7 +589,7 @@
     "c09": {
       "type": "narration",
       "text": "希爾薇點點頭，繼續擦劍。過了一會兒，她把布收起來，站起來走到門邊去看門把。門把上的舊繩子磨斷了，寇爾說要換。她從口袋裡拿出那條紅緞帶，在門把上比了一下，從裡面拉到外面，拉直。",
-      "en": "Sylvie nods and goes on rubbing. After a while she puts the cloth away. She gets up and goes to look at the door. The old rope on the handle is worn through, and Kober wants a new one. She takes the red ribbon out of her pocket. She holds one end against the handle and pulls it straight, from the inside to the outside.",
+      "en": "Sylvie nods and goes on rubbing. After a while she puts the cloth away. She gets up and goes to look at the door. The old rope on the handle is worn through, and Cole wants a new one. She takes the red ribbon out of her pocket. She holds one end against the handle and pulls it straight, from the inside to the outside.",
       "next": "c10"
     },
     "c10": {
@@ -603,7 +603,7 @@
       "type": "line",
       "speaker": "sylvie",
       "text": "繩子啊。要這麼長才夠。……寇爾明天要去買。",
-      "en": "The rope. It has to be this long. Kober's going to buy some tomorrow.",
+      "en": "The rope. It has to be this long. Cole's going to buy some tomorrow.",
       "listen": "rope",
       "next": "c12"
     },

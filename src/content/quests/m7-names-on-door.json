@@ -644,7 +644,7 @@
     "c02": {
       "type": "narration",
       "text": "地上放著一排水桶，蘿絲把麵包撕成一口一口，塞進大家嘴裡，因為沒有人空得出手來。塞到寇爾，他說他在值班，不能吃。蘿絲說，你張嘴。",
-      "en": "Rose is putting small pieces of bread into people's mouths, because nobody has a free hand. “I am on duty. I can't eat,” says Kober. “Open your mouth,” says Rose.",
+      "en": "Rose is putting small pieces of bread into people's mouths, because nobody has a free hand. “I am on duty. I can't eat,” says Cole. “Open your mouth,” says Rose.",
       "next": "c03"
     },
     "c03": {
@@ -1023,7 +1023,7 @@
     "c50": {
       "type": "narration",
       "text": "後來你抱著新的墨瓶上樓，從欄杆往下看了一眼。她站在寇爾那面牆前面，把牆上的字從第一行看到最後一行，又從最後一行看回第一行。",
-      "en": "Later, you go up with a new bottle of ink, and you look down over the rail. She is standing in front of Kober's wall. She reads his list from top to bottom, and then from bottom to top.",
+      "en": "Later, you go up with a new bottle of ink, and you look down over the rail. She is standing in front of Cole's wall. She reads his list from top to bottom, and then from bottom to top.",
       "next": "c51"
     },
     "c51": {

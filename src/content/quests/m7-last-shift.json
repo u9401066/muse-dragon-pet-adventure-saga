@@ -93,7 +93,7 @@
     "a01": {
       "type": "narration",
       "text": "九月一日，中午。大家睡了一個上午，起來到處找東西吃。塔門裡面，大門旁邊的牆上多了一張紙，很大，用八根釘子釘著，畫滿了格子。寇爾站在旁邊，鼻子上有墨。",
-      "en": "It is September first, noon. Inside the tower, on the wall by the great door, there is a very big sheet of paper full of little boxes. Kober stands beside it with ink on his nose.",
+      "en": "It is September first, noon. Inside the tower, on the wall by the great door, there is a very big sheet of paper full of little boxes. Cole stands beside it with ink on his nose.",
       "next": "a02"
     },
     "a02": {
@@ -165,7 +165,7 @@
     "a06": {
       "type": "narration",
       "text": "等路的人從人群裡走出來，走得很慢，拿起粉筆。他把粉筆在手指上轉了轉，在九月一日那一格停住了。他抬起頭，看看寇爾。",
-      "en": "The Waiting Man comes out of the crowd and takes the chalk. He stops at the box for September first and looks up at Kober.",
+      "en": "The Waiting Man comes out of the crowd and takes the chalk. He stops at the box for September first and looks up at Cole.",
       "next": "a07"
     },
     "a07": {
@@ -266,7 +266,7 @@
     "a45": {
       "type": "narration",
       "text": "粉筆寫在紙上，沙沙的。寫完，你把粉筆放回盒子，手指在褲子上擦一擦。寇爾看看那一格，看看你，把你的鼻子也抹了一點墨。",
-      "en": "The chalk makes a soft sound on the paper. You put it back in the box. Kober looks at your name, and then he puts a little ink on your nose, too.",
+      "en": "The chalk makes a soft sound on the paper. You put it back in the box. Cole looks at your name, and then he puts a little ink on your nose, too.",
       "next": "a46"
     },
     "a46": {
@@ -429,7 +429,7 @@
     "b08": {
       "type": "narration",
       "text": "他頂著那根頭髮，走遍了整個廣場。他給蘿絲看，給寇爾看，給石巨人看，石巨人看了很久，說，恭喜。他給葛瑞看，葛瑞用手指摸了摸，說，嗯，是白的。",
-      "en": "He shows it to everyone in the square. Rose looks at it. Kober looks at it. The Stone Giant looks for a long time and says, “Well done.” Grey, who cannot see, feels it with his fingers. “Yes,” he says. “It is white.”",
+      "en": "He shows it to everyone in the square. Rose looks at it. Cole looks at it. The Stone Giant looks for a long time and says, “Well done.” Grey, who cannot see, feels it with his fingers. “Yes,” he says. “It is white.”",
       "next": "t01"
     },
     "t01": {

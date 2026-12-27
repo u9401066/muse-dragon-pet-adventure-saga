@@ -1,0 +1,907 @@
+{
+  "questId": "q6-ten-steps-a-day",
+  "title": "每天鋪十步路",
+  "curriculum": [
+    "數 N-6-7",
+    "數 S-6-1",
+    "國 Ca-III-2"
+  ],
+  "grade": 6,
+  "thread": "greywater",
+  "status": "published",
+  "zone": "road-tower",
+  "giver": "守路的人",
+  "note": "封路的繩子剪掉了，第一個來寫名字的人推著一車石頭。他每天往東邊鋪十步路，隔天早上去看，只會剩下一步。",
+  "needs": [
+    "done:m6-four-villages"
+  ],
+  "cast": {
+    "moved-woman": "洗衣服的太太",
+    "road-keeper": "守路的人",
+    "ralph": "雷夫",
+    "step-girl": "踩石頭的女孩"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "name-table",
+      "at": "a01",
+      "until": "b01",
+      "objective": "路口擺了一張寫名字的小桌子，排了一群人，卻沒有人要當第一個。去看看怎麼回事"
+    },
+    {
+      "object": "grass-path",
+      "at": "b01",
+      "until": "c01",
+      "objective": "雷夫在木欄旁邊的草地上挖土。去幫他把今天的十步路鋪起來"
+    },
+    {
+      "object": "grass-path",
+      "at": "c01",
+      "until": "d01",
+      "objective": "天亮了。回去看看，昨天鋪的十步路還剩下幾步"
+    },
+    {
+      "object": "mile-stone",
+      "at": "d01",
+      "objective": "到路口的里程石旁邊，把雷夫的路畫出來，看看它要通到哪裡"
+    }
+  ],
+  "adds": [
+    {
+      "id": "name-table",
+      "kind": "clue",
+      "sprite": "desk",
+      "name": "寫名字的小桌子",
+      "at": [
+        17,
+        17
+      ],
+      "talk": [
+        "桌上一本新簿子，一欄寫出去，一欄寫回來。旁邊的籃子裡，紅繩剪成一段一段，每段夠兩個人綁腰。",
+        "洗衣服的太太用一根舊釘子壓著紙，風怎麼吹都不會翻。"
+      ]
+    },
+    {
+      "id": "grass-path",
+      "kind": "clue",
+      "sprite": "straw",
+      "name": "木欄旁邊的草地",
+      "at": [
+        18,
+        12
+      ],
+      "when": "before",
+      "talk": [
+        "草被踩出一小條，剛好一個人寬，還有一道很細的車輪印。有人每天都從這裡繞過去。"
+      ]
+    },
+    {
+      "id": "white-stone-one",
+      "kind": "clue",
+      "sprite": "detail-milestone",
+      "name": "雷夫的白石頭",
+      "at": [
+        18,
+        12
+      ],
+      "when": "after",
+      "talk": [
+        "一塊白石頭，嵌在路邊，跟地面一樣平。往東看，每十步就有一塊，越遠越小，最後變成一個一個白點。",
+        "石頭旁邊蹲著兩個人在吵架。踩石頭的女孩說，白的要放在第十步前面。第一村的男孩說，要放在後面。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "road-widow",
+      "talk": [
+        "那個箱子打開了。裡面是湯匙，九支，我找了好久。……會響的是其中一支，柄鬆了。卡洛說他會修。"
+      ]
+    },
+    {
+      "object": "road-block",
+      "talk": [
+        "木欄拆了，剩下兩根柱子。中間補了十步新的路，跟塔前面的舊路接在一起，踩過去，聽得出來聲音不一樣。",
+        "旁邊那條被踩平的草，正在一點一點站起來。"
+      ]
+    },
+    {
+      "object": "rope-guard",
+      "ending": "thirty-steps",
+      "talk": [
+        "今天到第六百三十八塊白石頭！……你看我的簿子，新的一欄，「到哪裡」。我以前寫的都是人家有沒有過去。",
+        "昨天有一段鋪得太高，雷夫罵了一個早上。那一段是我鋪的。"
+      ]
+    },
+    {
+      "object": "rope-guard",
+      "ending": "ten-steps",
+      "talk": [
+        "前面不快，一天十步。後面熱鬧啦，有樹蔭、有水桶，還有一張椅子，是我鋸木欄做的。我現在不擦牌子，擦椅子。"
+      ]
+    },
+    {
+      "object": "road-girl",
+      "ending": "thirty-steps",
+      "talk": [
+        "我負責的那一段最直！你去走走看。……中間彎了一點點的那裡，是我打噴嚏。"
+      ]
+    },
+    {
+      "object": "road-girl",
+      "ending": "ten-steps",
+      "talk": [
+        "我現在會看石頭的臉了。平的那一面是臉，要朝上。雷夫說我學得很快，可是他說話的時候沒有看我，他在看石頭。"
+      ]
+    }
+  ],
+  "remembers": {
+    "name": "雷夫",
+    "note": "東邊那條路是他鋪的，一天十步，鋪了十六年。小時候的師父教過他，每十步放一塊白石頭，給半夜回家的人看。問他路要通到哪裡，他說快到了，可是說不出來。"
+  },
+  "remark": {
+    "title": "用手鋪的山路",
+    "kind": "why",
+    "text": "每天鋪十步、隔天會不見的路是編的。不過用手一塊一塊鋪路的人，現在還有。臺灣的山上有一種「手作步道」，志工拿簡單的工具，用附近的石頭、木頭和土來修。帶頭的步道師會先走一遍，看石頭、土和水是什麼關係，再決定怎麼做。水最麻煩，下雨時水一直順著路流，會把路沖成一條溝，所以要讓水分成一段一段，往旁邊流出去。臺東的嘉明湖步道，從二〇一六年開始就用這種做法，一段一段地修。下次走山路，低頭看看腳底下，說不定有人蹲在那裡很久。",
+    "sketch": [
+      "平的一面朝上",
+      "小石頭塞縫",
+      "水往旁邊流",
+      "每次修一段"
+    ],
+    "sources": [
+      "https://news.pts.org.tw/article/439855",
+      "https://www.cna.com.tw/news/aloc/202601240111.aspx"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "八月十二日下午，封路的紅繩剛剪掉，路口擠滿了人。洗衣服的太太搬來一張小桌子，攤開一本新簿子：往東走的，先寫名字。大家都說好，大家都說等一下，誰也不肯當第一個，害怕寫了第一個就會變成第一個不見的。",
+      "en": "On the afternoon of August 12th, the red rope came down at last. The woman put a table by the road. \"Write your name before you go,\" she said. Everyone waited for someone else to be first.",
+      "listen": "first",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "那我寫！我會寫我的名字，也會寫阿嬤的！……為什麼小孩不能當第一個？小龍也寫了啊，牠蓋了一個腳印，把整頁都蓋滿了！",
+      "en": "Then I'll do it! I can write my name, and Grandma's, too! Why can't a child be first? The dragon did it! It put its foot on the paper, and now the whole page is gone!",
+      "listen": "whole",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "moved-woman",
+      "text": "腳印不算，腳印沒有寫回來的時間。……下一頁。不要急，今天出不去的，明天還可以出去。路不會跑了。",
+      "en": "A footprint doesn't count. It doesn't say when you will be back. Next page, please. There's no hurry. If you don't go today, you can go tomorrow. The road is staying here now.",
+      "listen": "hurry",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "人群後面傳來一陣吱吱嘎嘎的聲音，大家往兩邊讓開。一個男人推著一輛單輪車走過來，五十幾歲，肩膀很寬，靴子和褲管上都是灰。車上是石頭，大的小的，分得整整齊齊，最上面放著一塊白的，用布包著。",
+      "en": "Something squeaked behind the crowd, and people moved out of the way. A man came through with a small cart. His boots were grey with dust. The cart was full of stones, and one of them was white.",
+      "listen": "crowd",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "ralph",
+      "text": "我寫。雷夫。去鋪路，晚上回來。……早上去過了，放了白石頭，石頭不夠，回來裝。以前的要不要補？",
+      "en": "I'll write my name. Ralph. I'm going out to build the road, and I'll be back tonight. I was out there this morning, too, but I needed more stones. Should I write down all the other days as well?",
+      "listen": "build",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "路口靜了一下。洗衣服的太太拿著筆，問他早上是從哪裡過去的，早上繩子還綁著。雷夫指了指木欄旁邊那一小條踩平的草。全部的人一起轉過頭，去看守路的人。守路的人正拿著一塊布，很用力地擦牌子。",
+      "en": "The woman held her pen in the air. \"This morning, the rope was still up,\" she said. Ralph pointed at a thin path in the grass. Then everyone looked at the road keeper. He was cleaning his sign very hard.",
+      "listen": "grass",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牌子上已經沒有字了耶。你擦掉的是「閉」還是「封」？",
+      "en": "There are no words on that sign any more. Which one did you just rub off? Was it \"road\" or \"closed\"?",
+      "listen": "rub",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "road-keeper",
+      "text": "我……我有看到。每天天還沒亮，他就從那邊繞過去。命令上說不准走路上，沒有說不准走草上。我就想，那我擦牌子好了，擦牌子的時候，眼睛要看牌子。",
+      "en": "I did see him, every morning before sunrise. The order said no one could walk on the road. It said nothing about the grass. So I cleaned my sign. When you clean a sign, you have to look at it.",
+      "listen": "order",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "擦牌子的早上",
+      "text": "後來兩個人各說了一遍，你把它們合在一起，差不多是這個樣子。\n\n天還是黑的，路口的燈剛剛熄掉。守路的人從宿舍出來，拿著一塊布、一桶水。遠遠的，有吱吱嘎嘎的聲音。\n\n他就開始擦牌子。\n\n吱吱嘎嘎到了木欄前面，停住。推車的人也不說話。過了一下，車輪壓上草地，聲音變得悶悶的，一點一點繞過去。守路的人擦「前」，再擦「方」。擦到「封」的時候，車輪的聲音又變硬了，走遠了。\n\n他才抬起頭，看一眼。\n\n這是從他爸爸那時候就開始的。爸爸把工作交給他的那一天，教他怎麼剪燈芯，怎麼打結，最後指著木欄旁邊的草，說：「那個，不要問。擦牌子。」他問為什麼。爸爸說：「我問過他要去哪裡，他說不出來，臉色好難看。我就不問了。」\n\n下雪的早上，草不見了，他沒有地方繞。守路的人出來擦牌子以前，先掃雪。他只掃草地那一小條。掃完，再把掃把放回去，假裝是風。\n\n推車的人那天走到木欄前面，停了比較久。\n\n第二天早上，牌子底下放著兩顆烤好的栗子，用樹葉包著，還是熱的。守路的人吃了一顆，留了一顆給爸爸。\n\n這件事，他們兩個也都沒有提過。你念給他們聽的時候，一個在看天，一個在看自己的鞋子。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "雷夫把名字寫好了，寫得又方又正，像砌石頭。洗衣服的太太照新規矩，問他的同伴是誰，一個人不准去。雷夫往後看看，後面沒有人。他說，那今天就不走遠，把木欄這裡缺的一段補起來，反正他想補好久了。",
+      "en": "Ralph's writing was square and neat, like a stone wall. \"Who is going with you?\" asked the woman. \"You can't go alone.\" No one was. \"Then I won't go far,\" he said. \"I'll fix the missing part right here.\"",
+      "listen": "missing",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "road-keeper",
+      "text": "我跟他一組！我就站在木欄這裡，哪裡也不去，可以嗎？……繩子我來綁，這個結我很會打。",
+      "en": "I'll be his partner! I can just stand here by the gate, can't I? And I'll tie the rope. I'm really good at this knot.",
+      "listen": "knot",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "木欄旁邊的草地一挖開，你才看見，從前的大路到這裡就斷了，再過去，草叢裡有一條窄窄的石頭路，一直往東邊伸。每十步，路邊就有一塊白的。站在門柱旁邊往外看，看得見的有二十塊，再過去就是霧。",
+      "en": "You looked past the gate. A narrow stone road ran through the grass to the east. Every ten steps, there was a white stone beside it. You could count twenty of them, and then the mist began.",
+      "listen": "narrow",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "這是你一個人鋪的？全部？……我住在這裡十年，我都不知道後面有一條路！",
+      "en": "Did you make all this by yourself? I've lived here for ten years, and I never knew there was a road back here!",
+      "listen": "yourself",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "他說，一天十步，每天都有鋪。小龍馬上替他算，一年三百六十五天，那你已經鋪到天邊了吧？雷夫搖搖頭，把車停好，挑了一塊石頭在手裡轉。他說，沒有那麼多，鋪十步，隔天早上去看，只會剩一步。",
+      "en": "\"Ten steps every day,\" he said. \"Then you must be at the end of the world by now!\" said the dragon. Ralph shook his head. \"I make ten steps. The next morning, only one is left.\"",
+      "listen": "left",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "剩一步？那九步去哪裡了？誰偷的？",
+      "en": "Only one? Then where did the other nine go? Who stole them?",
+      "listen": "stole",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "ralph",
+      "text": "沒有人偷。早上去，那裡就只有草，跟沒有鋪過一樣。……剩哪一步也不一定。所以十步都要鋪好，一步也不能隨便。",
+      "en": "Nobody stole them. In the morning, there is only grass, as if I had never been there. I never know which step will stay. So I have to make all ten of them well.",
+      "listen": "never",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "他說得很平常，像在說麵包放久了會硬。你和小龍互相看了一眼，誰也沒有接話。雷夫已經蹲下去了，鏟子插進土裡，挖起來，用手指捏一捏，聞一聞，說不行，還黏，再挖。他要你把他說的寫下來，省得他說第二遍。",
+      "en": "He said it in a very ordinary voice. Then he began to dig. He took some earth and felt it with his fingers. \"Still too wet,\" he said. \"Dig more. And write this down, because I won't say it twice.\"",
+      "listen": "ordinary",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "雷夫教人鋪路的五句話",
+      "text": "（雷夫說，我寫。括號裡是我自己加的。他說五句就夠了，再多，鏟子就生鏽了。）\n\n一、先挖。挖到土捏起來不黏手才可以停。\n人家走的是上面，路壞掉，都是從下面先壞。\n（今天挖到我的膝蓋那麼深。小龍掉進去一次，牠說牠是在量深度。）\n\n二、大的放底下，小的放上面，最小的拿來塞縫。\n塞到你用腳去踢，它動也不動，才算好。\n（我踢了，它沒有動，我的腳趾動了。）\n\n三、路的中間要高一點點，高一根手指就夠了。\n下雨的時候，水才知道要往兩邊走。\n（他說完，指著塔前面那條大路，問我是誰鋪的，中間凹，兩邊高，一下雨就變成水溝。我說我不知道，他氣得把鏟子放下來走了一圈。）\n\n四、每塊石頭都有一面最平，那是它的臉。臉要朝上。\n（我有三塊放反了。他沒有說話，把那三塊挖起來，還給我。）\n\n五、每十步，放一塊白的。\n不可以先放。要等前面那十步都留住了，才可以放。\n（我問他為什麼，他說，先放了，路又不見，半夜走路的人會數錯。）\n\n【他沒有算進去的第六句】\n中午要吃飯。吃飽了，石頭會變輕。\n（小龍說這一句最重要，應該排第一。）\n\n【我問他的】\n問：你不知道哪一步會留下來，那鋪的時候，在想什麼？\n答：在想這一塊要放哪裡。",
+      "questions": [
+        {
+          "id": "q6-ten-steps-a-day-p01-1",
+          "level": "retrieve",
+          "prompt": "照這五句話來看，下面哪一段路鋪對了？",
+          "choices": [
+            "大的在底下，臉朝下，中間高一點",
+            "大的在底下，臉朝上，中間低一點",
+            "大的在上面，臉朝上，中間高一點",
+            "大的在底下，臉朝上，中間高一點"
+          ],
+          "answer": 3,
+          "explanation": "第二句說大的放底下，第三句說中間要高一點，第四句說臉要朝上。三句都做到才算對。"
+        },
+        {
+          "id": "q6-ten-steps-a-day-p01-2",
+          "level": "infer",
+          "prompt": "從前十步只會剩下一步。那時候，他大約幾天才放得下一塊白石頭？",
+          "choices": [
+            "十天",
+            "一天",
+            "五天",
+            "一百天"
+          ],
+          "answer": 0,
+          "explanation": "一天留住一步，要留住十步，就要十天，所以十天放一塊。"
+        },
+        {
+          "id": "q6-ten-steps-a-day-p01-3",
+          "level": "interpret",
+          "prompt": "雷夫把放反的三塊挖起來還給「我」，沒有說話。這表示什麼？",
+          "choices": [
+            "他非常生氣，從現在起不想再教下去了",
+            "他要「我」自己重放，一塊都不能隨便",
+            "他覺得石頭放哪一面其實都可以",
+            "他打算等天黑以後自己再偷偷放好"
+          ],
+          "answer": 1,
+          "explanation": "他說過「一步也不能隨便」。他沒有替「我」放好，也沒有算了，是要「我」自己再做一次。"
+        }
+      ],
+      "next": "b06a"
+    },
+    "b06a": {
+      "type": "narration",
+      "text": "真正開始鋪，你才知道十步有多長。挖土的時候背會痛，搬石頭的時候手會痛，蹲著塞縫，兩樣一起痛。你只准搬拳頭大的，大塊的由雷夫和守路的人抬。小龍專門負責最小的那種，牠用兩根爪子夾著塞進縫裡，塞得比誰都快。",
+      "en": "Now you learned how long ten steps really are. Your back hurt when you dug, and your hands hurt when you carried stones. The two men lifted the big ones. The dragon pushed in the smallest ones with its claws.",
+      "listen": "lifted",
+      "next": "b06b"
+    },
+    "b06b": {
+      "type": "line",
+      "speaker": "road-keeper",
+      "text": "我站在這裡看了那麼多年，不知道這麼累。……我爸爸說他每天早上帶兩塊餅，我還以為他一個人吃兩個。",
+      "en": "I watched him for years, and I never knew it was such hard work. My dad said he always carried two flat cakes. I thought he was just very hungry.",
+      "listen": "hungry",
+      "next": "b06c"
+    },
+    "b06c": {
+      "type": "narration",
+      "text": "雷夫聽了，手停了一下。他說，一塊是自己吃的，另一塊是替別人帶的。小龍問替誰帶。雷夫想了想，說忘記了。可是只帶一塊出門，手就覺得太輕，走到半路還會回頭。所以他每天帶兩塊，中午再把兩塊都吃掉。",
+      "en": "Ralph's hands stopped for a moment. \"One is for me, and the other is for someone else,\" he said. \"For who?\" asked the dragon. Ralph had forgotten. \"But with only one,\" he said, \"my bag feels too light.\"",
+      "listen": "forgotten",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "太陽往西邊斜的時候，十步鋪好了。這十步把塔前面的大路和雷夫的石頭路接起來，中間高一根手指。你從這頭走到那頭，十步。踩石頭的女孩跳過去，十四步。小龍一步就跨完了，牠說牠可以替大家省時間。",
+      "en": "Before the sun went down, the ten steps were finished. They joined the big road to Ralph's road. You walked across in ten steps. The girl needed fourteen. The dragon did it in one.",
+      "listen": "joined",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "明天早上，這裡真的會只剩一步嗎？那我今天晚上睡在這裡看！我就不相信我看著它，它還敢不見！",
+      "en": "Will there really be only one step tomorrow? Then I'm going to sleep here tonight and watch it. I don't believe it will go away while I'm looking!",
+      "listen": "believe",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "moved-woman",
+      "text": "不可以。天黑以前全部回來，新規矩第一天，誰也不准破。……想看的，明天天亮，兩個人一起來，我一樣坐在這裡。",
+      "en": "No, you won't. Everyone comes back before dark. This is the first day of the new rule, and nobody is going to break it. Come in pairs tomorrow morning. I'll be right here.",
+      "listen": "dark",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "女孩氣呼呼地回去了，走以前先在十步路的旁邊擺了一排小樹枝，一步一根，免得有人不認帳。雷夫收好鏟子，把那塊白石頭又放回車上。你看見守路的人一直盯著白石頭，嘴巴動了一下，又去找他的布。",
+      "en": "The girl put ten small sticks beside the road, one for each step. Ralph put the white stone back on his cart. The road keeper looked at the stone. He wanted to say something, but he didn't.",
+      "listen": "beside",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "晚上，你們在守路人的宿舍喝湯。雷夫坐在最靠門的位子，一碗喝了很久，因為他一直在看牆。他說這面牆砌得還可以，右邊第三塊要是我來放，會轉半圈。守路的人說，那面牆是他爸爸砌的。雷夫說，喔，那左邊的砌得很好。",
+      "en": "That night, you all had soup in the guard house. Ralph kept looking at the wall. \"I would turn that stone around,\" he said. \"My father built that wall,\" said the keeper. \"Oh,\" said Ralph. \"The left side is very good.\"",
+      "listen": "built",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "學徒，你睡了沒有？……我在想那九步。它們會不會是去別的地方，變成別人的路？",
+      "en": "Apprentice, are you asleep? I'm thinking about the nine steps. Maybe they go somewhere else at night and turn into another person's road.",
+      "listen": "somewhere",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "你還沒有睡。窗戶外面，路口的燈亮著，洗衣服的太太坐在小桌子後面，把簿子上的名字一個一個對過去，出去的，回來的。對到最後一個，她把釘子收進口袋，抬頭看了一眼東邊，才站起來，去把椅子搬進屋裡。",
+      "en": "You were still awake, too. Outside, the woman sat under the lamp and checked every name in her book. Everybody was back. She looked to the east once more, and then she carried her chair inside.",
+      "listen": "awake",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "八月十三日，天剛亮，你的鞋子被露水打溼了。女孩和她阿嬤已經到了，兩個人的腰上綁著同一條繩子。小樹枝還在，一、二、三，你一根一根數過去，再看旁邊的石頭。十根樹枝。十步路。一步也沒有少。",
+      "en": "The next morning, the girl and her grandmother were already there. All the little sticks were in their places. You counted them, and then you counted the stones. Ten sticks. Ten steps. Nothing was missing.",
+      "listen": "counted",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "step-girl",
+      "expr": "excited",
+      "text": "十步！十步都在！你騙人，你說只會剩一步！",
+      "en": "Ten! All ten of them are here! You told us a story! You said there would only be one!",
+      "listen": "story",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "雷夫沒有很高興，也沒有嚇一跳。他蹲下來，用手掌把每一塊石頭都按過一遍。然後他站起來，推車，車上還是有一塊白石頭。他把它嵌在第十步旁邊，用小石頭塞緊，做得很熟，像這個月每天都在做的事。",
+      "en": "Ralph didn't look surprised at all. He pressed every stone with his hand. Then he took the white one from his cart and set it beside the tenth step. His hands moved fast, as if he did this every day.",
+      "listen": "pressed",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "昨天他明明說只會剩一步，今天十步都在，他卻一點也不驚訝。你想問他什麼？",
+      "options": [
+        {
+          "text": "「這不是第一次了，對不對？」",
+          "next": "c04a"
+        },
+        {
+          "text": "「你車上為什麼已經先準備好白石頭？」",
+          "next": "c04b"
+        }
+      ]
+    },
+    "c04a": {
+      "type": "line",
+      "speaker": "ralph",
+      "text": "……我不知道該怎麼算。說給人家聽，人家會說我老了，數錯了。我自己也覺得，大概是數錯了。",
+      "en": "I don't know what to call it. If I told people, they would say I'm old and I counted wrong. I thought so, too. I probably counted wrong.",
+      "listen": "probably",
+      "next": "c05"
+    },
+    "c04b": {
+      "type": "line",
+      "speaker": "ralph",
+      "text": "……這幾天都要用。以前十天才用一塊，撿一塊可以放很久。現在每天一塊，河邊的白石頭都快被我撿光了。",
+      "en": "I need one every day now. Before, I used one in ten days. These days, I have almost no white stones left by the river.",
+      "listen": "almost",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "他從背後的腰帶抽出一根木棍，上面刻滿了痕。有一截用布包起來，綁得很緊，他想了想，沒有解開，又插回去。同一個時候，守路的人在你背後吸了一口氣。他的手按在胸前，那裡塞著一本簿子，也塞得很深。",
+      "en": "He pulled a long stick out of his belt. It was covered with small cuts, but one part was hidden under a cloth. Behind you, the road keeper took a deep breath. He was hiding a notebook.",
+      "listen": "hidden",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你們兩個都藏了東西。……我最會看這個了，我藏餅乾的時候，手也是放在那裡。",
+      "en": "You are both hiding something. I'm very good at this. When I hide a biscuit, I put my hand in exactly the same place.",
+      "listen": "hiding",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "road-keeper",
+      "text": "是我的值班簿。我不敢給人家看。我只記他過去的時候，車上有什麼。東邊我沒有去過，路長成什麼樣子，我不知道。……你們看就好，不要笑我。",
+      "en": "It's my work book. I only wrote down what I saw on his cart. I have never been past this gate, so I don't know what the road looks like. You can read it, but please don't laugh.",
+      "listen": "laugh",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "守路的人的值班簿",
+      "text": "（只抄「繞路的人」那一格。別的格他說沒有什麼好看，都是下雨。）\n\n六月二十日　天沒亮就過去了。車上有白石頭，一塊。我在擦牌子。\n\n六月二十一日　過去了。沒有白的。我在擦牌子。\n\n六月二十二日到二十九日　都一樣，沒有白的。牌子很乾淨。\n\n六月三十日　白石頭，一塊。\n（旁邊有一行小字：又是十天。每次都是十天。我問過爸爸，爸爸說，不要問，擦牌子。）\n\n七月一日到七月四日　沒有白的。\n\n七月五日　沒有白的。\n（塗掉了，改成：他又跑回來，拿了一塊白石頭再過去。）\n（又塗掉了，又寫一次：白石頭一塊。真的。）\n\n七月六日　一塊。\n\n七月七日　一塊。我昨天晚上沒有睡好，可能看錯了。\n\n七月八日　一塊。我先去洗了眼睛才來看的。一塊。\n\n七月九日　一塊。他今天過去的時候，我差一點就問他。他也看了我一眼。我們兩個都看了一眼。我就去擦牌子了。\n\n七月十日　一塊。\n（從這裡開始，字越寫越小。）\n七月十一日　一塊。\n七月十二日　一塊。塔裡來了客人，還有一條龍。\n七月十三日　一塊。我問那條龍，白石頭通常可以拿來做什麼。牠說牠沒有吃過。\n……\n八月十日　一塊。我把從前的簿子也翻出來了。每十天一塊，每十天一塊，一直到我的字變成爸爸的字，還是每十天一塊。\n八月十一日　一塊。\n\n八月十二日　一塊。早上他過去的時候，我在擦牌子。下午，繩子剪掉了。\n我明天早上要擦什麼？",
+      "questions": [
+        {
+          "id": "q6-ten-steps-a-day-p02-1",
+          "level": "retrieve",
+          "prompt": "要是照著六月的樣子，六月三十日以後，下一塊白石頭本來該在哪一天出現？",
+          "choices": [
+            "七月一日",
+            "七月五日",
+            "七月十日",
+            "七月二十日"
+          ],
+          "answer": 2,
+          "explanation": "六月二十日一塊，六月三十日一塊，中間隔十天。再過十天，就是七月十日。"
+        },
+        {
+          "id": "q6-ten-steps-a-day-p02-2",
+          "level": "infer",
+          "prompt": "七月五日那一格，他為什麼塗了又改，最後還加上「真的」？",
+          "choices": [
+            "雷夫請他不要把這件事寫下來",
+            "離上一塊才五天，他不敢相信",
+            "那天下大雨，紙上的字糊掉了",
+            "他寫完才發現日期寫錯一天"
+          ],
+          "answer": 1,
+          "explanation": "上一塊是六月三十日，照從前的樣子，要到七月十日才會再有。他看見了，又怕是自己看錯。"
+        },
+        {
+          "id": "q6-ten-steps-a-day-p02-3",
+          "level": "evaluate",
+          "prompt": "這本簿子可以證明哪一件事？",
+          "choices": [
+            "雷夫的石頭路一共有多少步長",
+            "前一天鋪的石頭是誰拿走的",
+            "東邊的霧，七月五日就散掉了",
+            "七月五日起，他天天帶白石頭"
+          ],
+          "answer": 3,
+          "explanation": "守路的人只看得見車上有什麼。路有多長、東邊怎麼樣，他沒有去過，簿子裡也沒有寫。"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "雷夫聽你念完，坐到車把上，半天沒有動。他說，他還以為只有他自己看到。他把布解開，木棍放在你的腿上。棍子很光滑，拿在手裡很順。一年用一根，這是第十六根，前面的十五根，他捨不得燒，都拿去當瓜棚的架子了。",
+      "en": "Ralph sat down. \"I thought I was the only one who knew,\" he said. Then he took off the cloth and gave you the stick. \"One for every year. This is number sixteen.\"",
+      "listen": "sixteen",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "雷夫的刻棍",
+      "text": "（棍子上沒有字，都是刀痕。我照著畫下來，再把他說的寫在旁邊。）\n\n【怎麼看】\n早上去數，留住幾步，就刻幾道。\n刻滿十道，畫一個圈。畫圈的那一天，放白石頭。\n\n【前面十五根】\n每一根都一樣，一天一道，三百六十五道。他說，他沒有哪一天是兩道，也沒有哪一天沒有。下大雪也是一道。發燒的那天他用爬的，去看，也是一道。\n第九根有一道特別深。他說，那天有一隻不認識的狗跟著他，坐在旁邊看他鋪，看到傍晚。隔天狗不見了，那一步還在。\n\n【第十六根，從去年七月五日到今年七月四日】\n一道，一道，一道……三百六十五道，一道一天。\n\n【再往下，用布包起來的地方】\n七月五日　十道。擠在一起，刻得很淺。\n旁邊有一條橫的刀痕，是他想把它們刮掉，刮了一下，又停住。\n\n七月六日　十道。\n七月七日　十道。\n\n從七月八日起，地方不夠了，他翻到背面，一天只畫一個圈。\n\n我數了圈。到八月十二日為止，每天都有。\n\n【我問他的】\n問：為什麼要包起來？\n答：好的事情，不要太快給別人看。萬一是我看錯了呢？\n問：你怎麼不去問守路的人？\n答：他每天都在忙，他要擦牌子。\n問：那你覺得，以後每天都會留住十步嗎？\n答：不知道。明天早上去數。\n（他說完就去磨刀子，把今天的圈畫上去。）",
+      "questions": [
+        {
+          "id": "q6-ten-steps-a-day-p03-1",
+          "level": "infer",
+          "prompt": "前面十六年，一天留住一道，一共是幾步？（一年照三百六十五天算）",
+          "choices": [
+            "一千六百步",
+            "三千六百五十步",
+            "五千八百四十步",
+            "五萬八千四百步"
+          ],
+          "answer": 2,
+          "explanation": "365 乘以 16，等於 5,840。五萬八千四百步，是十步都留住才會有的。"
+        },
+        {
+          "id": "q6-ten-steps-a-day-p03-2",
+          "level": "interpret",
+          "prompt": "雷夫把刮了一半的刀痕留著，沒有刮掉。他心裡最可能在想什麼？",
+          "choices": [
+            "不敢相信，可是又真的數到了十步",
+            "刀子太鈍了，沒有辦法全部刮乾淨",
+            "刻痕很漂亮，想留著給孩子們看",
+            "怕守路的人發現他把木棍刻壞了"
+          ],
+          "answer": 0,
+          "explanation": "他怕自己看錯，想刮掉，可是十步是他一塊一塊數過的，刮了又不對，就停住了。"
+        },
+        {
+          "id": "q6-ten-steps-a-day-p03-3",
+          "level": "evaluate",
+          "prompt": "值班簿和刻棍，是兩個人分開記的。放在一起看，比只看一份多知道了什麼？",
+          "choices": [
+            "改變是慢慢來的，每天多一點",
+            "改變只有一天，第二天就停了",
+            "改變是因為雷夫換了一種石頭",
+            "改變從同一天開始，不是看錯"
+          ],
+          "answer": 3,
+          "explanation": "兩個人沒有商量過，一個記白石頭，一個記步數，都從七月五日起變了。兩份對得起來，就很難說是眼花。"
+        }
+      ],
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "這一個多月，你們天天都遇到，結果誰也沒有問誰？……大人好奇怪喔。",
+      "en": "You met here every single morning for more than a month, and neither of you asked the other one? Grown-ups are so strange.",
+      "listen": "strange",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "守路的人和雷夫都沒有回答。後來守路的人把那塊布摺好，放進口袋，走過去，伸出手。雷夫看看自己滿手的灰，在褲子上擦了兩下，才握住。那天早上的牌子沒有人擦，上面停著一隻很小的甲蟲。",
+      "en": "The two men said nothing. Then the road keeper put his cloth away and held out his hand. Ralph wiped his own hand on his trousers first. No one cleaned the sign that morning.",
+      "listen": "wiped",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "七月五日。你把自己的手札往前翻。那天早上你在哪裡，你記得很清楚。那天的前一個晚上，潮塔的燈又亮了，碼頭上全是人，你們一直到太陽出來都還沒有睡。你把手札放在那兩份紀錄旁邊，三個一樣的日期，排成一排。",
+      "en": "July 5th. You opened your own notebook. You knew where you were that morning. The night before, the lamp in the Tide Tower had burned again, and nobody had slept. Now you had the same date in three places.",
+      "listen": "date",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "就是我們沒有睡覺的那一天。……那盞燈照得到這裡嗎？",
+      "en": "That was the day we didn't sleep. Could that lamp shine all the way to this place?",
+      "listen": "shine",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "從這裡走到海邊，要好幾天，燈照不到。你想了各種說法，每一種都少了一塊。最後你在紙上寫：日子一樣，不知道為什麼。小龍要你在後面加一句，「牠覺得有關係」，還要你把「牠」圈起來，寫上小龍兩個字。",
+      "en": "The sea was days away, so the light couldn't reach this road. You tried many ideas, but none of them worked. In the end you wrote, \"It was the same day. We don't know why.\"",
+      "listen": "reach",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "雷夫說，十步都在，那就可以走過去了。他指的是你。洗衣服的太太把紅繩拿出來，一段接一段綁好，一共一百二十六公尺。一頭綁在門柱上，她親手拉緊；一頭綁在你和雷夫的腰上。她說，繩子拉直了，就轉身。",
+      "en": "\"All ten are here, so we can walk on them,\" said Ralph. The woman tied the red ropes together, one hundred and twenty-six metres in all. \"When the rope is straight,\" she said, \"you turn around.\"",
+      "listen": "straight",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "兩百天",
+      "text": "昨天鋪的十步很新，石頭縫裡的土還是黑的。踩過去，後面的石頭就舊了，邊邊磨得圓圓的，長著一點青苔。\n\n「這是第一天的。」雷夫說。他沒有低頭，只用腳尖點了一下，「那年夏天很熱。」\n\n再一步。「第二天。手起了水泡。」\n\n再一步。「第三天。」\n\n你忽然知道自己在走什麼了。這裡的一步，是他的一天。你本來走得跟平常一樣快，現在不敢了，每一腳都先看好再放下去。\n\n走到第一塊白石頭，十天。走到第二塊，二十天。有一步比別的都寬，他說那天鋪完了還不想回去，就多敲了幾下。有一步旁邊種著野草莓，他說沒有種，是吃剩下的。走到第十六塊白石頭那裡，天氣已經變冷了，石頭上有淡淡的一道鐵鏟印。\n\n「下雪。土硬得跟鐵一樣。」他說，「這一步，挖了一整個早上。」\n\n小龍走在你們中間，難得一句話也沒有說。牠的尾巴翹得高高的，怕掃到哪一天。\n\n第二十塊舊的白石頭到了。繩子在你的腰上輕輕一緊，拉直了。你回頭看，塔門還在，小小的，像一塊立起來的餅乾，門柱旁邊有一個人站著，手放在繩子上。\n\n再往前，白石頭還有，一塊，一塊，排進霧裡。你往前看，雷夫沒有往前看。他蹲下去，把一塊鬆掉的石頭按緊。\n\n「兩百天。」他說，「走回去吧，早餐要涼了。」\n\n你們又走了兩百天回去。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "吃過早餐，天陰陰的，雨還沒有下來。你們到路口的里程石那裡算帳。石頭上刻著往北到哪裡，往西到哪裡，往東那一格，什麼字也沒有。女孩拿了粉筆，雷夫坐在地上，把鞋子裡的石頭倒出來，說他從來沒有想過要算總共有多長。",
+      "en": "After breakfast, you all went to the old milestone. It showed the way to the north and to the west. But after \"East\", there was nothing at all. \"I never thought about how long my road is,\" said Ralph.",
+      "listen": "milestone",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "先數白石頭。從七月五日到八月十二日，每天早上都放一塊，一共放了幾塊？",
+      "options": [
+        {
+          "text": "三十八塊",
+          "next": "d02a"
+        },
+        {
+          "text": "三十九塊",
+          "next": "d02b"
+        }
+      ]
+    },
+    "d02a": {
+      "type": "narration",
+      "text": "女孩伸出手指幫你數。七月五日那一天自己也要算進去，到七月三十一日是二十七塊，不是二十六塊。八月再加十二塊，一共三十九塊，也就是三百九十步。你把八改成九，她很滿意，說她數路的時候也常常忘記腳底下那一步。",
+      "en": "The girl counted on her fingers. July 5th was a day, too, so there were twenty-seven in July and twelve in August. That made thirty-nine. \"I always forget the step I'm standing on,\" she said.",
+      "listen": "july",
+      "next": "d03"
+    },
+    "d02b": {
+      "type": "narration",
+      "text": "七月有二十七塊，八月有十二塊，加起來三十九塊，也就是三百九十步。女孩用自己的手指再數一遍，也是三十九。她說她數路的時候最常忘記的，就是腳底下已經踩著的那一步，你沒有忘記，所以你可以跟她一起數路。",
+      "en": "Twenty-seven in July and twelve in August made thirty-nine. The girl counted again on her fingers. \"I always forget the step I'm standing on,\" she said, \"but you didn't. You can count roads with me.\"",
+      "listen": "fingers",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "從前的十六年，留下五千八百四十步。這三十九天，三百九十步。再加上昨天那十步，一共六千二百四十步。雷夫走一步，你拿繩子量，六十公分。乘起來是三千七百四十四公尺，三公里又七百多公尺，走過去差不多要一個鐘頭。你早上走的那一段，只是前面的兩百一十步。",
+      "en": "Sixteen years made 5,840 steps. These thirty-nine days made 390, and yesterday made ten more. One of his steps was sixty centimetres long. So the road was more than three and a half kilometres long!",
+      "listen": "kilometres",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "要是每天十步都沒有不見，十六年會有多長？",
+      "en": "What if all ten steps had stayed, every single day? How long would the road be now?",
+      "listen": "stayed",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "你算了，三十五公里。你把數字寫在石頭上，又覺得不應該寫，拿袖子想去擦。雷夫伸手擋住你。他看著那個數字，很認真地看，然後看看另外一個。他用手指把「三千七百四十四」圈了起來，圈得很圓。",
+      "en": "You did the sum. It would be thirty-five kilometres. You wrote it down, and then you wanted to rub it out. Ralph stopped your hand. He looked at both numbers and drew a circle around the shorter one.",
+      "listen": "circle",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "ralph",
+      "text": "這個走得到。那個只有在紙上走得到。……這一塊石頭是誰刻的？字歪成這樣，也敢拿出來立在路口。",
+      "en": "I can walk on this one. I can only walk on that one on paper. By the way, who cut the letters on this milestone? They are so crooked! I would be ashamed to put it by the road.",
+      "listen": "crooked",
+      "next": "d06a"
+    },
+    "d06a": {
+      "type": "narration",
+      "text": "洗衣服的太太提著一籃溼衣服經過，停下來看石頭上的兩個數字。她說她家搬過來的那一年，也是每天晚上整理一點，整理到現在，還有一箱沒有打開。雷夫問她箱子裡是什麼。她說她不記得了，搬家那天太趕，誰都沒有寫字，可是搖一搖，會響。",
+      "en": "The woman stopped to look at the two numbers. \"When we moved here, I opened a few boxes every night,\" she said. \"There is still one left. I don't remember what is in it, but it makes a sound when I shake it.\"",
+      "listen": "shake",
+      "next": "d06b"
+    },
+    "d06b": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "那妳今天晚上打開好不好？我可以去看嗎？……我可以幫忙搖！",
+      "en": "Will you open it tonight? May I come and see? I can help you shake it!",
+      "listen": "tonight",
+      "next": "d06c"
+    },
+    "d06c": {
+      "type": "line",
+      "speaker": "moved-woman",
+      "text": "不要搖。……好吧，吃過飯來。帶妳阿嬤一起來，兩個人，寫簿子。",
+      "en": "No shaking, please. All right, come after dinner. Bring your grandma, and write both your names in the book.",
+      "listen": "names",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "女孩把塔裡借來的大紙鋪在地上，一公里畫一根手指寬。她從路口開始，照著白石頭排的方向往東畫，畫了快四根手指，停下來。前面還有好大一片空白。她把筆遞給雷夫，問他，再來呢？這條路要通到哪裡？",
+      "en": "The girl put a big sheet of paper on the ground. One finger was one kilometre. She drew the road to the east, almost four fingers long. Then she gave Ralph the pencil. \"And then? Where does it go?\"",
+      "listen": "pencil",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "ralph",
+      "text": "快到了。就在前面，過了那個……",
+      "en": "It isn't far now. It's just ahead, after the ...",
+      "listen": "ahead",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "他說得很有把握，手已經把筆往前推了。推到紙上什麼也沒有的地方，筆尖停在那裡，戳出一個小黑點。他看看那個黑點，又把手掌翻過來看，像是答案本來寫在手上，剛剛還在。守路的人把臉轉開了。",
+      "en": "He sounded sure, and the pencil moved forward. Then it stopped in the empty part of the paper and made a small black dot. He looked at his own hand, as if the answer had been there a moment ago.",
+      "listen": "forward",
+      "next": "ch3"
+    },
+    "ch3": {
+      "type": "choice",
+      "prompt": "雷夫還在看自己的手。你想跟他說什麼？",
+      "options": [
+        {
+          "text": "「先不用說。你跟我們說，是誰教你鋪路的？」",
+          "next": "d10a"
+        },
+        {
+          "text": "「你怎麼知道快到了？」",
+          "next": "d10b"
+        }
+      ]
+    },
+    "d10a": {
+      "type": "narration",
+      "text": "雷夫的肩膀鬆下來。這個他會說，他說得很快，好像怕說慢了也會不見。他說那時候他比你還小一點，站著還沒有鏟子高，天天跟在一個人後面撿石頭。說到那個人的脾氣，他還學他吐了一口口水，馬上又跟女孩說對不起。",
+      "en": "Ralph's shoulders came down. This was something he could tell. \"I was smaller than you,\" he said. \"I wasn't even as tall as a shovel, and I followed him every day and picked up stones.\"",
+      "listen": "shovel",
+      "next": "t02"
+    },
+    "d10b": {
+      "type": "line",
+      "speaker": "ralph",
+      "text": "……不是用想的。推車的手知道，這邊會輕一點。走別的方向，車子就重。我說不清楚。……教我的人說過，手比腦袋老實。",
+      "en": "I don't think about it. My hands know it. When I push the cart that way, it feels lighter. I can't explain. My teacher used to say that hands are more honest than heads.",
+      "listen": "honest",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "給半夜回家的人看的",
+      "text": "他是這樣說的。那個鎮有沒有名字，他沒有講，我們也沒有再問。\n\n師父很矮，脖子很粗，罵人的時候會先把帽子摘下來，罵完再戴上。鎮上的路都是師父鋪的，從橋頭鋪到磨坊，從磨坊鋪到廣場，廣場上最大的那一塊石頭，他鋪了三次。\n\n雷夫十歲那年，師父叫他一個人鋪一段，從廣場到水井，四十步。他鋪了整個夏天。鋪好以後，師父從頭走到尾，沒有摘帽子。雷夫高興得要命。\n\n「白的呢？」師父說。\n\n「什麼白的？」\n\n師父等到天黑，叫他再走一遍。那天沒有月亮，雷夫伸出手，連自己的手也看不見。他走到一半，一隻腳踩進水溝裡。\n\n「每十步放一塊白的。」師父的聲音從黑黑的地方傳過來，「看得見的時候，誰都不需要它。這是給半夜才回家的人看的。你數得到白的，就知道還有多遠。」\n\n「誰會半夜才回家？」\n\n「接生的，趕羊的，喝酒的。」師父說，「還有你，你現在就是。」\n\n雷夫把腳從水溝裡拔出來。第二天，他去河邊撿了四塊白石頭。\n\n有一塊後來放在他家門口。下雨的晚上，媽媽會開著門，在門裡面數給他聽，他走一步，她數一步，數到白的那一塊，他就聞到湯了。\n\n他說到這裡停住，問我們有沒有聞到什麼。女孩說有，是塔裡在煮早餐剩下來的豆子。雷夫說，喔。他說不是這一種。",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "女孩把那四根手指長的路看了又看，問雷夫明天還去不去。雷夫說，去啊。守路的人說，那就要有兩個人。他說完，後面一下子圍過來好多人，有昨天不敢寫名字的，有借鏟子來的，還有一個連晚餐都帶好了。",
+      "en": "\"Are you going out again tomorrow?\" asked the girl. \"Of course,\" said Ralph. \"Then you need a partner,\" said the road keeper. Suddenly, many people stood around them. Some had brought their own shovels.",
+      "listen": "partner",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "moved-woman",
+      "text": "大家都來鋪，一天三十步也有。他站在旁邊看就好，他也該休息了。",
+      "en": "If we all help, we can make thirty steps a day. He can just stand and watch us. After all these years, he needs a rest.",
+      "listen": "rest",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "step-girl",
+      "text": "可是你們又不會！剛剛那個人把石頭的臉放到下面去了！……讓他一天十步，慢慢來，我們去弄後面的。後面都沒有樹，熱死了。",
+      "en": "But you don't know how! That man just put a stone with its face down! Let Ralph do ten steps a day. We can work on the part behind him. There are no trees there, and it's so hot!",
+      "listen": "behind",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "雷夫看看圍過來的人，又看看他們手上的鏟子，有兩把是拿來炒菜的。他沒有說好，也沒有說不好，只說要是有人來，石頭不夠。大家轉過來看你，大概是因為筆還在你手上，那張大地圖也還在你腳邊。",
+      "en": "Ralph looked at all the people and their shovels. Two of the shovels were for cooking. He didn't say yes, and he didn't say no. Then everyone looked at you, maybe because you had the map.",
+      "listen": "cooking",
+      "next": "ch4"
+    },
+    "ch4": {
+      "type": "choice",
+      "prompt": "前面那一大片空白，要怎麼鋪過去？",
+      "options": [
+        {
+          "text": "請大家一起來，一天鋪三十步",
+          "next": "e01"
+        },
+        {
+          "text": "照雷夫的步子，一天十步，別人去整理後面那一段",
+          "next": "f01"
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "text": "第一天鋪了三十一步。有的太高，有的歪，有一段像蛇，鋪的人堅持那樣比較好看。雷夫一早就回頭修別人的，修到中午，一塊都還沒有鋪。他把鏟子一插，把大家叫過來，從第一句開始教：先挖。",
+      "en": "On the first day, they made thirty-one steps. Some were too high, and one part looked like a snake. Ralph spent the whole morning fixing them. Then he called everyone over and began to teach. \"First, you dig.\"",
+      "listen": "spent",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "三天以後，每一段都看得出是誰鋪的。烤麵包的人鋪的石頭特別圓，補鞋的人塞縫塞得最密。女孩那一段很直，中間忽然彎了一點，她說那是打噴嚏。白石頭不夠，雷夫就准大家把家裡缺了角的白盤子拿來，整個倒扣著嵌進土裡。",
+      "en": "After three days, you could tell who had made each part. The baker used round stones. The girl's part was very straight, with one small turn in the middle. \"I sneezed,\" she said.",
+      "listen": "sneezed",
+      "next": "e02a"
+    },
+    "e02a": {
+      "type": "narration",
+      "text": "守路的人把值班簿翻到新的一頁，畫了三欄：誰鋪的，幾步，到哪裡。前面兩欄他每天都寫得很滿。最後一欄他先寫「霧」，擦掉，改成「第六百三十三塊白石頭」。他說這樣比較清楚，明天來的人，知道要從哪裡接。",
+      "en": "The road keeper opened a new page in his book. Who made it? How many steps? How far? For the last one, he wrote the number of the newest white stone, so tomorrow's people would know where to begin.",
+      "listen": "newest",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "ralph",
+      "text": "歪成這樣……。算了，這一段不要拆。下雨天踩過去，還滿穩的。是誰鋪的？叫他明天早一點來。",
+      "en": "Look at this! It's so crooked. Well, leave it. It feels quite safe in the rain. Who made this part? Tell him to come a little earlier tomorrow.",
+      "listen": "earlier",
+      "next": "z1"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "雷夫一天還是十步，早上兩個人綁著一條繩子出去，傍晚回來。他鋪過的那一段，慢慢有了別的東西。先是第一百步的地方多了一個水桶，後來多了一棵用木架撐著的小樹，葉子只有八片，影子只夠蓋住一隻貓。",
+      "en": "Ralph still made ten steps a day. But things began to grow on the road behind him. First there was a water bucket, and then a very small tree. Its shadow was just big enough for one cat.",
+      "listen": "shadow",
+      "next": "f01a"
+    },
+    "f01a": {
+      "type": "narration",
+      "text": "踩石頭的女孩每天都來學，後來又多了一個第一村的男孩，他搬石頭很慢，可是每一塊都會先找臉。雷夫給他們一人一根新的木棍，叫他們自己刻。女孩第一天就刻了十道，男孩只刻一道。雷夫看了看那一道，說，這一步可以。",
+      "en": "The girl came to learn every day, and then a boy from the first village came, too. Ralph gave each of them a new stick. The girl cut ten lines on her first day. The boy cut only one. \"That is a good one,\" said Ralph.",
+      "listen": "learn",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "narration",
+      "text": "守路的人把木欄鋸了，做成一張長椅，放在第十塊白石頭旁邊。他每天傍晚坐在那裡，等車輪的聲音回來。有人問他，等人怎麼不看看風景。他說他有在看，那邊就是風景，那個小小的、會動的灰點。",
+      "en": "The road keeper cut up the old gate and made a long seat. Every evening he sat beside the tenth white stone and waited for the sound of a wheel. \"I'm looking at the view,\" he said.",
+      "listen": "view",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "line",
+      "speaker": "ralph",
+      "text": "你這張椅子，左邊那隻腳短了一根頭髮。……不用改。我坐右邊。",
+      "en": "The left leg of this seat is a hair too short. No, don't change it. I'll sit on the right.",
+      "listen": "seat",
+      "next": "z2"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "thirty-steps",
+      "title": "大家一起往東邊鋪了三十一步路",
+      "entry": "八月十七日，天剛亮。路上有一段像蛇，有一段特別圓，有一段走到一半打了一個噴嚏。路邊扣著兩個白盤子，一個畫著藍色的花。雷夫推著車過來，又往旁邊那條草地繞過去，繞到一半，停住，自己笑出來，把車頭轉回路上。守路的人站在旁邊，手上沒有布。他對雷夫說，早。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "ten-steps",
+      "title": "雷夫一天十步，後面種了第一棵樹",
+      "entry": "六千二百四十步，一步六十公分，雷夫把這個數字圈了起來。問他路要通到哪裡，他說快到了，筆停在紙上空白的地方。他收了兩個徒弟，兩個人天天為白石頭該放前面還是後面吵架。他還是照自己的步子走，守路的人傍晚坐在椅子上等他，那塊布他拿來擦椅子了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}

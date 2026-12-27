@@ -1,0 +1,490 @@
+{
+  "questId": "q6-leaf-on-the-bucket",
+  "title": "水桶上要放一片葉子",
+  "curriculum": [
+    "國 Bd-III-2",
+    "自 INd-III-13",
+    "社 Aa-III-2"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "提水的小學徒",
+  "note": "她提水的時候放一片葉子，水就不會灑。大學徒學她，結果洗腳桶、墨水瓶和湯鍋裡都有葉子。",
+  "needs": [
+    "done:m6-burned-soup"
+  ],
+  "cast": {
+    "girl": "提水的小學徒",
+    "teo": "泰歐",
+    "veda": "維達",
+    "lia": "莉亞"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "apprentice-kid",
+      "at": "a01",
+      "until": "b01",
+      "objective": "三月二十日早上，提水的小學徒坐在倒過來的水桶上，誰也不准打水。去問她在氣什麼"
+    },
+    {
+      "object": "veda",
+      "at": "b01",
+      "until": "c01",
+      "objective": "維達在廚房裡大叫，說鍋子裡又有了。去看看"
+    },
+    {
+      "object": "apprentice-kid",
+      "at": "c01",
+      "objective": "帶著泰歐回到井邊，用兩個水桶比一比"
+    }
+  ],
+  "adds": [
+    {
+      "id": "lb-rule",
+      "kind": "clue",
+      "sprite": "detail-notice-new",
+      "name": "提水規矩",
+      "at": [
+        6,
+        16
+      ],
+      "when": "before",
+      "talk": [
+        "「一、桶上須置一葉。」字寫得很漂亮，外面還畫了格子。最後一行有人用炭筆問了一個問題。"
+      ]
+    },
+    {
+      "id": "lb-why",
+      "kind": "clue",
+      "sprite": "detail-notice-new",
+      "name": "補過字的提水規矩",
+      "at": [
+        6,
+        16
+      ],
+      "when": "after",
+      "flag": "q6-leaf-kept",
+      "talk": [
+        "「一、桶上須置一葉。」底下多了一行歪歪的大字：「因為我個子矮，桶子會撞到腿。提了會灑的人才放，不會灑的人不用放。」",
+        "旁邊那張「進門要先咳嗽」底下，今天也有人補了一行：「因為上次開門打到人。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "apprentice-kid",
+      "ending": "taken-down",
+      "talk": [
+        "有人來問我，提水有什麼規矩。我說沒有規矩，你先提一次給我看。",
+        "莉亞今天只灑了半桶！昨天是整桶，連桶子都倒了。"
+      ]
+    },
+    {
+      "object": "apprentice-kid",
+      "ending": "why-added",
+      "talk": [
+        "那張紙我只看得懂最後一行，因為那行是我寫的。",
+        "莉亞今天只灑了半桶！昨天是整桶，連桶子都倒了。"
+      ]
+    },
+    {
+      "object": "veda",
+      "talk": [
+        "那片葉子我洗乾淨，夾在帳本裡了。下次有人說湯鍋是桶子，我就拿出來給他看，這是證據。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "五層泡泡擋住大波浪",
+    "kind": "why",
+    "text": "提水放葉子，是讓水面有東西擋著，波浪才不會愈晃愈高。科學家做過很像的實驗，他們用的是泡泡。美國普林斯頓大學的研究人員端著一杯拿鐵走路，發現上面有奶泡就不太會灑。他們回去做了一個小水箱，在水面鋪泡泡，再用力搖。只要五層泡泡，波浪就矮到原來的十分之一。泡泡擠在箱子的邊邊，跟牆壁摩擦，把晃動的力氣用掉了。這個辦法也許可以用在載液體的大卡車和船上，路上晃得少，就比較安全。你也可以試試看：兩個一樣的塑膠杯裝一樣多的水，其中一杯放一片洗乾淨的葉子，在院子裡端著走同一條路。灑出來的水先擦乾，再走下一趟，才不會滑倒。",
+    "sketch": [
+      "水面的波浪",
+      "五層泡泡",
+      "靠牆的泡泡"
+    ],
+    "sources": [
+      "https://publishing.aip.org/?p=3337",
+      "https://arxiv.org/abs/1411.6542"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the morning of March twentieth, nobody can get water. The youngest water girl is sitting on her bucket, and she is angry.",
+      "listen": "angry",
+      "text": "三月二十日早上，井邊排了一長排人，誰也沒有打到水。提水的小學徒把水桶倒過來，自己坐在上面，兩隻手抱在胸前。她的灰袍太長，用一條繩子綁高，繩子的尾巴跟著她一起發抖，看得出來她很生氣。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "girl",
+      "en": "They copy me! Everybody copies me, and they all do it wrong!",
+      "listen": "copy",
+      "text": "他們學我！每一個人都在學我，而且全部都學錯！",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "Is that bad? I did three somersaults yesterday, and nobody copied me. They just told me to get up.",
+      "text": "有人學妳還不好嗎？我昨天翻了三個跟斗，都沒有人學我，大家只叫我起來。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "en": "Six foot-washing buckets stand by the wall. There is a big leaf in every one. A tall boy puts his feet in, then puts the leaf back.",
+      "text": "她跳下來，拉著你去看。院子的牆邊排著六個洗腳桶，每個桶子裡都漂著一片大葉子。一個高個子學徒捲起褲管，先把葉子拿起來，把兩隻腳放進去，再把葉子放回水面，坐得很端正。他說這樣才合規矩。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "en": "Small leaves cover the ink bottles too. There is even a leaf on the bin, lying on top of the carrot peel.",
+      "text": "窗臺上晾著墨水瓶，每一瓶的口都蓋著一片小葉子，蘸一次筆要掀一次，葉子和手指都黑了。連後門的垃圾桶上也有一片，垃圾桶裡沒有水，那片葉子就躺在蘿蔔皮上面，已經有點捲了。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "girl",
+      "en": "The leaf goes in a water bucket! I only taught you. But Theo was watching, and he went and wrote it all down!",
+      "text": "葉子是放在水桶裡的！我提水的時候才放。我只教過你一個人，可是泰歐站在旁邊看，看完就回去寫了一張紙！",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "en": "The paper is by the well. It started with one line, but it gets longer every day. She asks you to read it.",
+      "text": "那張紙就貼在井邊的木牌上，字很漂亮，格子也畫得很直。紙本來只有一行，後來一天比一天長，愈底下的字愈擠。小學徒說她一看就頭痛，請你念出來。排隊的人也靠過來聽，有兩個還跟著點頭。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "提水規矩",
+      "text": "一、桶上須置一葉。（看見提水的小學徒這樣做，照寫。泰歐）\n\n二、葉須大。小葉不算。問過她葉子多大，她說「很大」，兩手張開，約一個半手掌。\n\n三、洗腳桶也叫桶，垃圾桶也叫桶。寫的是「桶」，沒有寫哪一種桶，所以各置一葉。\n\n四、墨水瓶有底、有口、裝水，跟桶子一樣，只是小。放小葉。這一條跟第二條不合，暫時這樣。\n\n五、湯鍋有底、有口、裝水，也一樣。放葉的時候維達不在，已經替她放好了，不必謝。\n\n六、有人問，葉尖要朝哪一邊。昨天朝門，前天朝井，兩邊的人吵了一個早上。今日起一律朝塔。\n\n七、葉子掉到地上，要回去從頭再提一次。昨天有一個人提了五次，最後在井邊睡著了。\n\n八、手上沒有桶子的人，請先拿著一片葉子等。\n\n九、照第八條等的人太多，擋到廚房的門，維達出不來。請靠牆站，排成一排，葉子舉在左手，讓人看得見。\n\n十、左手痠的人，可以改舉右手。昨天有人為了這個跟我吵，所以寫清楚。\n\n（最底下有人用炭筆寫了一行，字很小。）\n為什麼要放葉子？\n\n（底下有三個人回答，三個人的字都很漂亮。）\n因為第一條說要放。\n第一個人說得對。\n前面兩個人都這麼說，應該是對的。",
+      "glossary": [
+        {
+          "word": "置",
+          "meaning": "放"
+        },
+        {
+          "word": "一律",
+          "meaning": "全部都要一樣"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-leaf-on-the-bucket-p01-1",
+          "level": "infer",
+          "prompt": "泰歐把墨水瓶也算進去，他的理由是什麼？",
+          "choices": [
+            "小學徒叫他每一瓶都要放",
+            "墨水瓶的樣子跟桶子很像",
+            "墨水瓶常常有人打翻",
+            "小葉子沒有地方用很可惜"
+          ],
+          "answer": 1,
+          "explanation": "第四條寫：「墨水瓶有底、有口、裝水，跟桶子一樣，只是小。」他看的是樣子像不像，沒有想到用處。"
+        },
+        {
+          "id": "q6-leaf-on-the-bucket-p01-2",
+          "level": "interpret",
+          "prompt": "三個人的回答，為什麼沒有回答到問題？",
+          "choices": [
+            "他們的字太漂亮，把意思蓋過去了",
+            "他們把別人問的「為什麼」看成了「在哪裡」",
+            "他們只回答了葉子，沒有回答桶子",
+            "他們只說規矩這樣寫，沒說它有什麼用"
+          ],
+          "answer": 3,
+          "explanation": "有人問「為什麼」，他們回答「因為第一條說要放」。規矩怎麼來的、放了有什麼好處，還是沒有人知道。"
+        },
+        {
+          "id": "q6-leaf-on-the-bucket-p01-3",
+          "level": "evaluate",
+          "prompt": "哪一條最能看出，寫規矩的人沒有去問提水的小學徒為什麼？",
+          "choices": [
+            "第七條，葉子掉了要從頭再提一次",
+            "第十條，左手痠的人可以改舉右手",
+            "第六條，為了葉尖朝哪裡吵了一早上",
+            "第八條，請沒有桶子的人先等一等"
+          ],
+          "answer": 2,
+          "explanation": "葉子要是有用處，問一聲就知道葉尖朝哪裡有沒有關係。第六條為了方向吵架，最後自己定了一個「朝塔」。第二條他倒是問了大小，可是沒有問為什麼。"
+        }
+      ],
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "Rule eight is about me! I have no bucket. How long must I stand here with my leaf?",
+      "text": "第八條是在說我！我沒有桶子。那我要拿著葉子等到什麼時候？",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "en": "Before you can answer, someone shouts in the kitchen, and a lid falls on the floor. \"Rule five,\" says the girl.",
+      "text": "你還沒有回答，廚房那邊就傳來一聲大叫，接著是鍋蓋掉在地上的聲音，匡啷匡啷轉了好幾圈。小學徒嘆了好長的一口氣。她說不用看也知道，一定是第五條。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "Veda lifts a leaf out of the hot water. It is the fourth one today. She guards the real soup with three stools and a spare lid.",
+      "listen": "fourth",
+      "text": "維達拿著長木匙站在爐子前面，木匙上掛著一片葉子，熱水沿著葉尖一滴一滴掉下來。她說今天早上這是第四片，還好這一鍋是燒來洗碗的。真正的湯在旁邊那一鍋，她用三張板凳圍起來，自己拿著備用的鍋蓋擋在前面，像在守城門。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "veda",
+      "expr": "determined",
+      "en": "If a strange leaf falls into the soup, I must throw it all away. Nobody can tell if it is safe.",
+      "text": "不認得的葉子掉進湯裡，整鍋都要倒掉。我不知道它有沒有毒，誰也不能喝。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "en": "Theo stands at the door. He is thirteen, and he has one more leaf ready in his hand.",
+      "text": "門口站著泰歐，十三歲，衣領扣得整整齊齊，手上還有一片準備好的葉子。他看看鍋子，再看看木匙，很認真地跟維達說，第四片沒有關係，他這裡還有。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "A soup pot has a bottom, a mouth, and water in it. It is a bucket with another name.",
+      "text": "湯鍋有底，有口，裝水。它只差沒有叫做桶。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "I have a bottom and a mouth, and I drank water this morning. Am I a bucket too? Stay back!",
+      "text": "我也有底，有口，早上還喝了水。那我也是桶子嗎？你不要過來喔。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「這個規矩，是誰定的？」",
+          "next": "b07a"
+        },
+        {
+          "text": "「不放葉子，會怎麼樣？」",
+          "next": "b07b"
+        }
+      ],
+      "prompt": "泰歐真的低頭看了小龍的肚子一眼。你把他手上的葉子先接過來，問他："
+    },
+    "b07a": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "The paper says so. Well, I wrote the paper. I saw her do it, so I wrote it down, very neatly.",
+      "text": "紙上定的。……紙是我寫的。我看見她放，我就寫了。我寫得很清楚，還畫了格子。",
+      "next": "b08"
+    },
+    "b07b": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "I don't know. Nobody has tried it. The rule says to use a leaf, so everyone does.",
+      "text": "不知道，沒有人試過。規矩說要放，大家就都放了，所以沒有一個人是不放的。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "en": "He stops and thinks about that. \"Then go and test it,\" says Veda. \"I'm staying here to guard my soup.\"",
+      "listen": "test",
+      "text": "他說完，自己也停了一下，低頭看著手上的炭筆印子。維達從鍋蓋後面探出頭來，說既然沒有人知道，那就去試試看，試完再決定要不要往她的鍋子裡丟東西。她要留在這裡，繼續守著。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "They fill two small buckets, three fingers below the top. It is eighty steps to the kitchen door. You take the one with the leaf.",
+      "text": "井邊的人聽說要比賽，全部沒有走。大人把水打上來，倒進兩個一樣的小水桶，裝到離桶口三根手指的地方。從井邊到廚房門口，剛好八十步。你提有葉子的那一桶，泰歐提沒有葉子的那一桶，小龍喊開始。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "en": "You lose one finger of water. Theo loses five, and most of it is in his shoes.",
+      "text": "泰歐的腿長，三步就超過你，還回頭問你要不要幫忙。到了門口一量，你的水少了一根手指，他的少了五根，另外那些都在他的鞋子裡。他把鞋子倒過來，倒出好多水，還有一顆小石頭。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "teo",
+      "en": "That isn't fair! I walked faster, and my legs are longer. Maybe it was me, not the leaf.",
+      "text": "這樣不能算！我走得比較快，腿也比較長。灑出來是因為我，不一定是因為葉子。",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "再比一次，這次叫泰歐走慢一點",
+          "next": "x01b"
+        },
+        {
+          "text": "你提有葉子的走一趟，再提沒有葉子的走一趟",
+          "next": "c04"
+        },
+        {
+          "text": "兩桶都放葉子，看誰走得快",
+          "next": "x01c"
+        }
+      ],
+      "prompt": "他鞋子裡還在滴水，可是他說的有道理。要怎麼比，才看得出來是不是葉子的關係？"
+    },
+    "x01b": {
+      "type": "narration",
+      "en": "His legs are still longer than yours. The same person must walk twice, and only the leaf should change.",
+      "text": "泰歐想了想，搖搖頭。走慢了，他的腿還是比你長，手也比你有力氣，灑多灑少還是分不清楚是誰害的。小學徒說，那就叫同一個人走兩次，走一樣快，兩次只差一片葉子。大家一起看著你。",
+      "next": "c04"
+    },
+    "x01c": {
+      "type": "narration",
+      "en": "Then you would only learn who is faster. The same person must walk twice, once with a leaf and once without.",
+      "text": "兩桶都放了，就看不到沒有放的會怎麼樣，比出來的只有誰腿長。小學徒說，叫同一個人走兩次吧，走一樣快，一次放葉子，一次不要放。大家一起看著你，你就把袖子捲起來。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "en": "You walk the same way twice, at the same speed. With the leaf you lose one finger. Without it, you lose four.",
+      "listen": "without",
+      "text": "你一個人走兩趟，每一趟都重新裝到離桶口三根手指。小學徒在旁邊數步子，要你兩趟都踩著她的拍子走。有葉子的那一趟，少了一根手指。沒有葉子的那一趟，少了四根。泰歐拿著尺量了兩次，把數字寫在手背上，沒有再說話。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "en": "She pushes one bucket, and the water jumps out. In the other, the wide wet leaf holds the water down.",
+      "text": "小學徒叫大家蹲下來，看水面。她把沒有葉子的桶子推一下，水從這邊晃到那邊，愈晃愈高，最後跳出來。她再推另外一桶，水也晃，可是那片又大又溼的葉子貼在上面，壓著它，晃兩下就平了。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "girl",
+      "en": "The old milk woman taught me. I'm small, so the bucket hits my leg at every step. When I grow, I won't need a leaf.",
+      "text": "送牛奶的阿嬤教我的。我個子小，走一步，桶子就撞到我的腿一次，撞一次就灑一次。她說等我長高，就不用放了。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "teo",
+      "expr": "surprised",
+      "en": "Then what about the foot buckets? They stay on the ground. Why do they need a leaf?",
+      "text": "那洗腳桶呢？它放在地上，誰也沒有提。它為什麼要放葉子？",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "en": "Everyone looks at the six foot buckets. The tall boy hides his leaf in his pocket. Then they all start to laugh, even Theo.",
+      "text": "沒有人回答他，排隊的人一個一個轉頭去看牆邊那六個洗腳桶。那個高個子學徒慢慢把腳邊的葉子撿起來，放進口袋。過了一會兒，有人先笑出來，笑到後來，連泰歐也坐在地上笑，一邊笑一邊倒另外一隻鞋子的水。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "lia",
+      "expr": "excited",
+      "en": "I want to carry water too! I can take a very small bucket. How many leaves do I get?",
+      "text": "我也要提！我可以提很小的桶子！葉子要給我幾片？",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "en": "It is Leah, who is six. The water girl has never taught anyone smaller than herself. She hides the leaf behind her back.",
+      "text": "是六歲的莉亞，她從人群的腿中間鑽出來，兩隻手已經抓住桶子的把手。小學徒九歲，從來沒有教過比自己小的人。她把葉子拿起來，看了一下，藏到自己背後，再把背挺得很直。",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "smile",
+      "en": "First, carry it by yourself. If you spill it, then we will talk about the leaf.",
+      "text": "妳先自己提一次，灑了再放。",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "en": "Leah takes seven steps and spills it all into Theo's shoe. \"I spilled it!\" she shouts proudly. Now she gets her leaf, a clean one from a cabbage.",
+      "listen": "proudly",
+      "text": "莉亞走了七步，水全部灑在泰歐剛剛倒乾的那隻鞋子裡。她抬起頭，好得意地大喊：「灑了！」喊得連維達都從廚房裡問，是誰灑了，灑在哪裡，要不要拖把。小學徒這才把葉子交給她，說這是洗乾淨的高麗菜葉，路邊撿的不可以放進喝的水裡。",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "把那張紙拿下來，想學的人直接去問小學徒",
+          "next": "d01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-leaf-gone"
+            }
+          ]
+        },
+        {
+          "text": "紙留著，請小學徒在第一條底下補寫「為什麼」",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-leaf-kept"
+            }
+          ]
+        }
+      ],
+      "prompt": "泰歐走到木牌前面，看著自己畫的格子，問你這張紙該怎麼辦。你說："
+    },
+    "d01": {
+      "type": "narration",
+      "en": "Theo folds the paper and puts it in his wet shoe. Now, if you want to learn, you must ask the girl.",
+      "text": "泰歐把紙拿下來，摺了三摺，墊在自己溼掉的鞋子裡。木牌空了，第一個來問的是那個高個子學徒，他問提水有什麼規矩。小學徒說沒有規矩，把桶子推給他，說：「你先提一次給我看。」他照做，只灑了一點點。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "en": "By noon, only two buckets still have leaves. Veda puts her lid down at last. Her arm is too tired to hold a spoon.",
+      "text": "到了中午，洗腳桶裡的葉子全部收走了，墨水瓶也擦乾淨了。只有井邊那兩個小水桶還漂著葉子，一片是小學徒的，一片是莉亞的。維達把三張板凳搬回桌子旁邊，備用的鍋蓋舉了一個早上，她的手痠得連湯匙都拿不動。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "ending",
+      "endingId": "taken-down",
+      "title": "小學徒收了第一個學生",
+      "entry": "提水的小學徒只教過我放葉子，泰歐看見就寫成規矩，連洗腳桶都放了。我一個人提兩趟，有葉子少一指，沒有葉子少四指，因為葉子壓得住水的波浪。擺在地上的桶子根本用不到。紙拿掉了，莉亞是第一個自己來拜師的，第一課是把水灑光。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    },
+    "e01": {
+      "type": "narration",
+      "en": "She writes under rule one: \"I am short, and the bucket hits my leg. If you spill, use a leaf. If you don't spill, you don't need one.\"",
+      "listen": "short",
+      "text": "小學徒不太會寫長的句子，她握著炭筆，寫一個字，念一個字：「因為我個子矮，桶子會撞到腿。提了會灑的人才放，不會灑的人不用放。」字很大，把第二條和第三條都蓋住了。泰歐說蓋住沒關係，那兩條他本來就想擦掉。",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "en": "In the afternoon, people stop at an older rule: \"Cough before you come in.\" Why? Theo asks around, and writes the reason under it.",
+      "text": "下午，那張紙前面還是站著人。有人指著旁邊另外一張舊的，上面寫「進門要先咳嗽」，問這一張又是為什麼。問了一圈，都說不知道，最後去問了煮茶的伯伯。他說，有一次他開門，打到一個人的鼻子。泰歐馬上把這一句補上去。",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "ending",
+      "endingId": "why-added",
+      "title": "規矩底下多了一行為什麼",
+      "entry": "「桶上須置一葉」，泰歐看見小學徒放葉子，就這樣寫，後來連湯鍋裡都有。我同一條路走兩趟，放葉子少一指，不放少四指。她個子矮，桶子一直撞到腿，才需要葉子。她在紙上補了為什麼，字大得蓋掉兩條。莉亞也來學，先灑了一桶。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    }
+  }
+}

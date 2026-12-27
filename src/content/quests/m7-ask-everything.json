@@ -449,7 +449,7 @@
     "c03": {
       "type": "narration",
       "text": "寇爾站在塔門外面，正在釘一張表。他從衡塔一路走來，說塔門以後要有人守，守門的事他懂。那張表很奇怪，每一格左邊空著，右邊先寫好了名字。",
-      "en": "Kober is outside the tower door, putting up a list. He has come all the way from the Scale Tower to help, because he knows about guarding doors. It's a strange kind of list. On the left it's all empty. The names are on the right.",
+      "en": "Cole is outside the tower door, putting up a list. He has come all the way from the Scale Tower to help, because he knows about guarding doors. It's a strange kind of list. On the left it's all empty. The names are on the right.",
       "next": "c04"
     },
     "c04": {
@@ -512,7 +512,7 @@
     "c12": {
       "type": "narration",
       "text": "寇爾的臉一下子變白了。木槌跳得愈來愈急，敲地板，敲牆，敲他剛釘好的那張表，敲得整條街都是叩叩叩的聲音。你把手伸過去，牠從你的手指中間溜走了。",
-      "en": "Kober's face goes white. The hammer is jumping about now, hitting the ground, and the wall, and his new list, until the whole street is full of knocking. You try to catch it, and it slides away between your fingers.",
+      "en": "Cole's face goes white. The hammer is jumping about now, hitting the ground, and the wall, and his new list, until the whole street is full of knocking. You try to catch it, and it slides away between your fingers.",
       "next": "bt1"
     },
     "bt1": {
@@ -530,19 +530,19 @@
       "type": "line",
       "speaker": "kober",
       "text": "那我再說一次。……那天的麥子，不夠。我算了三遍，都不夠。我叫寇爾，我是看門的。",
-      "en": "Then I'll say it again. That day, there was not enough wheat. I counted three times. My name is Kober, and I was at the gate.",
+      "en": "Then I'll say it again. That day, there was not enough wheat. I counted three times. My name is Cole, and I was at the gate.",
       "next": "c15"
     },
     "c15": {
       "type": "narration",
       "text": "木槌靜靜躺在你的手上，一次也沒有敲。寇爾說完，過了一會兒才把帽子戴回去。他說他沒有事，只是這句話比他記得的還要短。",
-      "en": "The hammer lies still in your hand. It doesn't make a sound. When he has finished, Kober waits a moment before he puts his hat back on. \"It's shorter than I remembered,\" he says.",
+      "en": "The hammer lies still in your hand. It doesn't make a sound. When he has finished, Cole waits a moment before he puts his hat back on. \"It's shorter than I remembered,\" he says.",
       "next": "c16"
     },
     "c16": {
       "type": "narration",
       "text": "你把木槌送回樓上，放在圓桌中間。葛蘭剛好從衡塔回來，聽你說完，把木槌放在寇爾的手裡。他說，以後誰拿著牠，誰就慢慢說，別人等他說完。樓下又有人叫你，你沒有留下來聽。",
-      "en": "You take it upstairs. Glenn has just come back. He listens to your story. Then he picks up the hammer and puts it in Kober's hand. \"From now on,\" he says, \"whoever holds it can talk, and the rest of us will wait.\" But somebody is calling you from downstairs, and you don't stay to hear.",
+      "en": "You take it upstairs. Glenn has just come back. He listens to your story. Then he picks up the hammer and puts it in Cole's hand. \"From now on,\" he says, \"whoever holds it can talk, and the rest of us will wait.\" But somebody is calling you from downstairs, and you don't stay to hear.",
       "next": "c16e"
     },
     "c16e": {

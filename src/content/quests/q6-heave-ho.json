@@ -1,0 +1,380 @@
+{
+  "questId": "q6-heave-ho",
+  "title": "芬恩要賣一個新的字",
+  "curriculum": [
+    "英 Ab-III-2",
+    "綜 Cc-III-4"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "tide-tower",
+  "giver": "芬恩",
+  "note": "全碼頭都在喊「嘿侯」。芬恩翻遍了字典，沒有這個字，所以他決定搶先賣它。只有一個小問題，他不知道那是什麼意思。",
+  "needs": [
+    "done:m6-first-hello"
+  ],
+  "cast": {
+    "finn": "芬恩",
+    "captain": "船長",
+    "dock-worker": "扛木頭的船工",
+    "las": "拉斯",
+    "gull-girl": "數海鷗的女孩",
+    "sea-kid": "戴貝殼的男孩"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "finn",
+      "at": "a01",
+      "until": "b01",
+      "objective": "芬恩在碼頭上賣字，一張一枚銅幣。去看看他賣的是什麼字"
+    },
+    {
+      "object": "word-cards",
+      "at": "b01",
+      "objective": "五個人說了五種意思。回到芬恩的攤子，把每個人第一次聽見的時候排出來"
+    }
+  ],
+  "adds": [
+    {
+      "id": "word-cards",
+      "kind": "clue",
+      "sprite": "detail-basket",
+      "name": "芬恩賣字的籃子",
+      "at": [
+        18,
+        13
+      ],
+      "talk": [
+        "籃子裡都是小卡片。「早安」一枚銅幣，「借過」一枚銅幣，「我不是故意的」兩枚銅幣，因為比較長，也比較常用。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "finn",
+      "ending": "five-meanings",
+      "talk": [
+        "今天賣了十九張。有個人回來說，他學會第六種了。……我把卡片收回來，替他加上去，多收一枚。他說那個字是他想的，為什麼是他付錢。我還在想要怎麼回答。"
+      ]
+    },
+    {
+      "object": "finn",
+      "ending": "empty-card",
+      "talk": [
+        "空白的卡片賣得比有字的好。……我爸要是知道，有人付錢買一張沒有字的紙，他一定會搬來這裡住。"
+      ]
+    },
+    {
+      "object": "count-board",
+      "talk": [
+        "木板的角落寫著一個新的字，寫了兩種樣子，「嘿侯」，“heyho”，誰也沒有把誰擦掉。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "寫錯字寫出來的 OK",
+    "kind": "word",
+    "text": "OK 大概是全世界最多人聽得懂的字，它的來歷很好笑。一八三〇年代，美國波士頓的報紙流行一種玩笑，故意把字拼錯，再縮成幾個字母。all correct 的意思是「全部正確」，有人偏偏寫成 oll korrect，縮成 o.k.，一八三九年三月二十三日印在報紙上。同一批玩笑大多被忘記了，只有它留下來。新的字就是這樣來的，有人先用，別人覺得好用，也跟著用。嘿侯也有一個很像的親戚，英語裡的 heigh-ho，是從前的人嘆氣時說的，芬恩的字典太薄，沒有收。你們班上有沒有一個字，只有你們班才懂？",
+    "sketch": [
+      "o.k.",
+      "舊報紙",
+      "全部正確",
+      "大家都懂"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/OK"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "七月五日早上，碼頭比平常還要吵。搬箱子的人喊「嘿侯」，盛湯的人喊「嘿侯」，連兩隻搶魚的海鷗，都好像在喊「嘿侯」。芬恩站在籃子後面，抱著一本厚厚的字典，眼睛很亮，是他算錢的時候的那種亮。",
+      "en": "On the morning of July 5th, the pier was very noisy. People with boxes shouted \"Heyho!\" People with soup shouted \"Heyho!\" Finn stood behind his basket with a thick dictionary, and his eyes were shining.",
+      "listen": "noisy",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "你有沒有聽見？嘿侯！我查過了，海語的字典沒有，華語的字典也沒有。這是一個全新的字，還沒有人賣！",
+      "en": "Did you hear that? Heyho! I've looked in both dictionaries, and it isn't in either of them. It's a brand-new word, and nobody is selling it yet!",
+      "listen": "either",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那是什麼意思？",
+      "en": "What does it mean?",
+      "listen": "mean",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "……這個部分，我還在做。",
+      "en": "Well, I'm still working on that part.",
+      "listen": "part",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "他昨天晚上已經寫了四十張卡片，正面都是「嘿侯」，背面都是空的。有人來買，翻過去一看，又放回來了。哈維船長坐在旁邊的木箱上喝茶，他要等潮水，閒著也是閒著，說他可以陪你們去問一圈。",
+      "en": "Last night, he had made forty cards. \"Heyho\" was on the front of each one, but the back was empty. Captain Harvey was waiting for the tide. \"I've got time,\" he said. \"Let's go and ask.\"",
+      "listen": "tide",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dock-worker",
+      "text": "嘿侯？就是「拉」啊！大家一起拉！很簡單嘛。你看，嘿侯！……你怎麼沒有過來幫忙拉？",
+      "en": "Heyho? It means \"pull\"! Everybody pull together! Look, heyho! Hey, why aren't you coming to help me pull?",
+      "listen": "together",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "las",
+      "text": "亂講，是「開飯」。那天我端著湯走過來，他們喊了一聲嘿侯，全部的人就跑過來拿碗。我這兩天中午都這樣喊，一喊就來，比敲鍋子還快。",
+      "en": "Nonsense! It means \"food is ready\". I came along with my soup, they shouted \"Heyho!\", and everyone ran over with a bowl. I shouted it at noon yesterday, too. It works better than a bell.",
+      "listen": "ready",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "gull-girl",
+      "text": "才不是！是「等我一下」！我在後面，腳比較短，我一喊，他們真的就停下來等我了。",
+      "en": "No, it doesn't! It means \"wait for me\". I was at the back because my legs are short. I shouted it, and they really stopped and waited!",
+      "listen": "short",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "sea-kid",
+      "text": "是「你好笨」！我拉錯邊了，他們就對著我喊，每一個人都在笑。……我阿姨也喊了。她是我阿姨耶。",
+      "en": "It means \"you're so silly\"! I was pulling the wrong way, and they all shouted it at me and laughed. Even my aunt did it. My own aunt!",
+      "listen": "silly",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "我還以為，是「天亮了」。我那天還在睡，聽見好大一聲「嘿侯」，睜開眼睛，天就亮了。",
+      "en": "I thought it meant \"good morning\". I was asleep that day. I heard a loud \"Heyho!\", I opened my eyes, and the sun was up.",
+      "listen": "asleep",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "五個人，五種意思，每個人都很有把握。芬恩問你怎麼辦。",
+      "options": [
+        {
+          "text": "選最多人說的那一種",
+          "next": "a11a"
+        },
+        {
+          "text": "去問第一個喊的人是誰",
+          "next": "a11b"
+        }
+      ]
+    },
+    "a11a": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "可是一種只有一個人說啊！拉，一票。開飯，一票。……這樣我要印五種卡片，誰也不會買別人的那一種！",
+      "en": "But each one has only one vote! \"Pull\" has one, and \"food is ready\" has one. Then I need five different cards, and nobody will buy the other four!",
+      "listen": "vote",
+      "next": "a12"
+    },
+    "a11b": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "好，第一個喊的是誰？……不是我。不是你。也不是他。大家都說是跟著別人喊的！那總有一個人沒有跟著別人吧！",
+      "en": "Good idea. So who shouted it first? It wasn't me, and it wasn't you. Everybody says they heard it from somebody else! But somebody must have been first!",
+      "listen": "first",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "哈維船長把茶喝完，把杯底對著天空看了看，說，開船的人找不到路，不會問大家覺得在哪裡，會問大家，最後一次看見岸是什麼時候。芬恩眨了眨眼睛，把字典放下來，去拿他的帳本。",
+      "en": "Captain Harvey finished his tea. \"When a ship is lost,\" he said, \"we don't ask people where they think we are. We ask when they last saw land.\" Finn put down the dictionary and picked up his notebook.",
+      "listen": "lost",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你們回到籃子旁邊，五個人也跟過來了，每個人都是來證明別人說錯的。芬恩把問題改了，他不問意思，改問那天的事：什麼時候聽見的，站在哪裡，手上拿著什麼。他一個一個問，問得很快，寫得很慢，因為每個人說到一半，都要站起來表演一次。",
+      "en": "You went back to the basket. This time, Finn didn't ask what the word meant. He asked when they first heard it, where they were standing, and what was in their hands. Everyone jumped up to show him.",
+      "listen": "standing",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "第一次聽見嘿侯",
+      "text": "（芬恩的帳本。這一頁不收錢。）\n\n【扛木頭的船工】\n七月三日，天剛亮。站在碼頭邊，手上是繩子，最粗的那一條。潮水頂著小船，船歪歪的，要拉才會正。喊完，繩子就動了。\n\n【哈維船長】\n七月三日。躺著，手上是被子。那一聲把我叫醒。我出去的時候，已經有好多人在拉繩子。\n\n【數海鷗的女孩】\n七月三日，早上。在繩子的最後面，手上是繩子尾巴，還有一隻靴子，因為跑掉了。我喊完，前面的人都吸一口氣，停了一下。\n\n【拉斯】\n七月三日，早餐以前。站在石階上面，手上是一鍋湯。他們喊完一聲特別大的，船就正了，大家放下繩子跑過來。\n\n【戴貝殼的男孩】\n七月三日，跟大家一樣。手上是繩子，我面向另外一邊。\n\n男孩說，要問他阿姨，她也在。他阿姨從船上寫了一張紙條來，字很漂亮，她的手邊只有海語：\n\n“That morning, we shouted ‘Heave ho!’ Heave means pull hard, and ho tells everyone when. The people next to us were shouting something else. After a while, I couldn't tell which one was coming out of my mouth.”\n\n芬恩在底下寫：\n旁邊的人喊的是「嘿咻」。我也有喊。我喊得很大聲，我站在後面加油。",
+      "questions": [
+        {
+          "id": "q6-heave-ho-p01-1",
+          "level": "infer",
+          "prompt": "拉斯以為是「開飯」，他是怎麼弄錯的？",
+          "choices": [
+            "他聽見大家餓了，所以先喊了一聲",
+            "船正了，大家放下繩子跑來喝湯",
+            "他每天中午喊，大家就跟著他學會了",
+            "他把「嘿咻」聽成了一種湯的名字"
+          ],
+          "answer": 1,
+          "explanation": "那一聲是在拉船。喊完船正了，大家才跑來。兩件事接得太緊，看起來就像湯叫來的。"
+        },
+        {
+          "id": "q6-heave-ho-p01-2",
+          "level": "infer",
+          "prompt": "阿姨的紙條說了一件事，是船工他們五個人都不知道的。哪一件？",
+          "choices": [
+            "那天早上，潮水把小船都頂歪了",
+            "那天大家喊的時候，手上都有繩子",
+            "有一半是海語的「用力拉，一起來」",
+            "這個字以前就寫在海民的字典裡"
+          ],
+          "answer": 2,
+          "explanation": "她寫 heave 是用力拉，ho 是告訴大家什麼時候拉。五個人只聽過混在一起以後的樣子。"
+        },
+        {
+          "id": "q6-heave-ho-p01-3",
+          "level": "interpret",
+          "prompt": "她說「分不出嘴裡跑出來的是哪一個」。這個新的字是怎麼來的？",
+          "choices": [
+            "芬恩為了賣卡片，把兩個字接起來",
+            "岸上的人聽不懂海語，隨便亂喊的",
+            "海民的孩子拉錯邊，喊錯了一個字",
+            "兩邊的人一起出力，越喊越像"
+          ],
+          "answer": 3,
+          "explanation": "岸上喊「嘿咻」，海民喊 Heave ho，手上是同一條繩子，喊到後來，兩個聲音就混成一個了。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "五個人，五種意思，全部指著同一個早上。小龍把前爪擺成拉繩子的樣子，先喊一聲嘿咻，再喊一聲 Heave ho，越喊越快，越喊越快，喊到第十次，牠自己停下來，摸摸嘴巴，說，它自己跑出來了。女孩也試，船工也試，坐在箱子上的哈維船長也偷偷試，試到咳嗽。",
+      "en": "Five people, five meanings, and all of them came from the same morning. The dragon tried it. It shouted the two words faster and faster. The tenth time, it stopped and touched its mouth. \"Heyho came out by itself,\" it said.",
+      "listen": "faster",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "captain",
+      "text": "拉繩子喊的啊。……那我要在床邊綁一條繩子。叫得醒我的字，全碼頭就這一個。",
+      "en": "So it's for pulling ropes. Then I'll tie a rope beside my bed. No other word on this pier can wake me up.",
+      "listen": "wake",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sea-kid",
+      "text": "那我的呢？「你好笨」也算嗎？……我昨天對我阿姨喊了。她把鞋子穿反了。她笑得好大聲。",
+      "en": "What about mine? Does \"you're so silly\" count, too? I shouted it at my aunt yesterday. Her shoes were on the wrong feet. She laughed so hard!",
+      "listen": "count",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "算！全部都算！一個字五種用法，這樣我要賣多少錢？五枚？……不行，這樣沒有人買。",
+      "en": "It counts! They all count! One word that does five jobs! So how much is that? Five coins? No, nobody would pay that much.",
+      "listen": "jobs",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "卡片的背面，要寫什麼？",
+      "options": [
+        {
+          "text": "五種意思全部寫上去，字小一點",
+          "next": "c01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-five-meanings"
+            }
+          ]
+        },
+        {
+          "text": "只寫一半，留幾行空白，讓買的人自己加",
+          "next": "d01"
+        }
+      ]
+    },
+    "c01": {
+      "type": "narration",
+      "text": "五種意思擠在一張小小的卡片上，最後那一種寫到邊邊，轉了一個彎，字倒過來了。芬恩說這是贈送的，客人要自己轉紙，等於運動。價錢還是一枚銅幣。船工先買了一張，他說他要把別人的四種也學起來。",
+      "en": "Five meanings had to fit on one little card. The last one went around the corner and was upside down. \"That's free exercise,\" said Finn. It still cost one coin. The worker bought the first one.",
+      "listen": "corner",
+      "next": "e01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "芬恩寫了「拉」，寫了「開飯」，寫到這裡，把筆收起來，底下畫了三條空空的線。女孩說你偷懶。芬恩說這叫做留位子。第一個買的人站在那裡想了半天，借了炭筆，在第一條線上寫：我好想你，趕快下來吃飯。",
+      "en": "Finn wrote \"pull\" and \"food is ready\". Then he drew three empty lines. \"You're just lazy,\" said the girl. \"I'm saving a place,\" said Finn. The first person to buy one thought for a long time and added her own.",
+      "listen": "lazy",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "下午，幾條船要走了。有人把芬恩的箱子也當成貨物，扛起來就往船上搬。芬恩追在後面，喊站住，喊那是我的，喊那裡面是字典，風很大，沒有人聽見。他停下來，吸一口氣，把兩隻手圍在嘴巴旁邊。",
+      "en": "In the afternoon, some of the ships were leaving. Somebody picked up Finn's box by mistake and carried it away. Finn ran after him. \"Stop! That's mine!\" he shouted, but nobody could hear him in the wind.",
+      "listen": "mistake",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "嘿──侯──！",
+      "en": "Heyho!",
+      "listen": "heyho",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "碼頭上的人全部停下來了。有人伸手找繩子，有人伸手找碗，搬箱子的人回過頭，看見他，把箱子放下了。芬恩抱住他的箱子，喘得說不出話。他拿出筆，看樣子，是想到了第六種。",
+      "en": "Everybody on the pier stopped. Some looked for a rope, and some looked for a bowl. The man turned around, saw Finn, and put the box down. Finn hugged it. Then he took out his pen. He had a sixth meaning.",
+      "listen": "sixth",
+      "next": "br"
+    },
+    "br": {
+      "type": "branch",
+      "if": {
+        "flag": "q6-five-meanings"
+      },
+      "then": "z1",
+      "else": "z2"
+    },
+    "z1": {
+      "type": "ending",
+      "endingId": "five-meanings",
+      "title": "嘿侯，一張一枚，五種意思",
+      "entry": "拉，開飯，等我一下，你好笨，天亮了。卡片背面全部寫滿，第五種是倒著的。有個外地來的人買了一張，站在碼頭中間試，喊了一聲，跑過來十一個人，兩個拿繩子，八個拿碗，還有一個是哈維船長，頭髮翹翹的，問天亮了嗎。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "z2": {
+      "type": "ending",
+      "endingId": "empty-card",
+      "title": "芬恩賣空白的卡片賣光了",
+      "entry": "有人寫「魚咬鉤了」，有人寫「我在這裡」，還有一張被風吹到我的腳邊，上面寫著「生日快樂」。芬恩把每一張都借回來抄，抄到手痠。他發現墨水要錢，紙更貴，算了一算，這門生意賺了三枚銅幣，全部拿去買拉斯的麵包了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}
