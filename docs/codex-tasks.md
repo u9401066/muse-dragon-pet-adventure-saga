@@ -7,7 +7,12 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 **每個場景有哪些人、物件、觸發什麼、還缺哪張圖，看 [`scene-objects.md`](scene-objects.md)**（程式產生，永遠是最新的）。
 **整部作品要畫什麼，看 [`production-list.md`](production-list.md)**（怪物、塔主、場景、人物四張總表，分七批）。本檔是目前這一批的細節。
 
-## 0.6.5（2026-12-27，最新）
+## 0.7.0 街景（2026-12-27，最新，請先做第一批）
+
+- **城鎮要看起來真的住了人**：154 張不能進去的房子、圍牆、田地和人群。圖單、規格、先後順序在 [`street-art-list.md`](street-art-list.md)，為什麼這樣定在 [`world-scale.md`](world-scale.md)。分支 `agent/codex/streets-070`。
+- 先交長明城、銀脊山脈和路人，共 52 張。位置資料和程式由 Claude 接，不必附補丁。
+
+## 0.6.5（2026-12-27）
 
 - **名字石兩張圖**：[`word-stones.md`](word-stones.md)〈要畫的圖〉。圖上不要有字。
 
