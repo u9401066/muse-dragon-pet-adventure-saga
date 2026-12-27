@@ -45,7 +45,8 @@ export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play
         {where === 'kingdom' && travel &&
           <small>北緯 {degree(travel.lat)}　{travel.lon < 0 ? '西' : '東'}經 {degree(travel.lon)}　{travel.terrain}</small>}
         <output className="fps">
-          {book.current && book.current.state !== 'saved' ? SAVING[book.current.state] : <SaveMark key={book.current?.savedAt} />}{gauged && `　${fps} FPS`}</output></div>
+          {/* 書只放在記憶體裡，寫入也會說成功，不能印「已存檔」 */}
+          {book.current?.where === 'none' ? '這裡存不起來' : book.current && book.current.state !== 'saved' ? SAVING[book.current.state] : <SaveMark key={book.current?.savedAt} />}{gauged && `　${fps} FPS`}</output></div>
     </header>
   );
 }
