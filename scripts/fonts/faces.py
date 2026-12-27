@@ -1,10 +1,11 @@
 """其他字型的小份：介面、章名、喚名、古字。照 docs/fonts.md。正文與題目仍是芫荽（subset.py）。
 
 用法：uv run --no-project --with fonttools --with brotli python scripts/fonts/faces.py <放原始字型的資料夾> [只做哪幾種]
-資料夾裡要有 Huninn.ttf、Song.ttf（Noto Serif TC 可變字重）、Brush.woff2（正風毛筆粗體）、Runic.ttf、Uncial.ttf、Black.ttf、Seal.ttf（霞鶩篆書）。
-下載：Google Fonts 的 huninn、notoseriftc、notosansrunic、uncialantiqua、unifrakturmaguntia
+資料夾裡要有 Huninn.ttf、Song.ttf（Noto Serif TC 可變字重）、Brush.woff2（正風毛筆粗體）、Runic.ttf、Uncial.ttf、Black.ttf、Seal.ttf（霞鶩篆書）、
+GoRound.ttf（昭源環方，可變字重）、ChenYu.ttf（辰宇落雁體）、Vibes.ttf、Quint.ttf。
+下載：Google Fonts 的 huninn、chirongoroundtc、notoseriftc、notosansrunic、uncialantiqua、unifrakturmaguntia、greatvibes、quintessential
 （https://github.com/google/fonts/tree/main/ofl ），正風毛筆 https://github.com/max32002/masafont ，
-霞鶩篆書 https://github.com/lxgw/LxgwSeal 。來源與授權見 CREDITS.md，授權全文在 src/ui/fonts/licenses/。新增標題或真名以後要重跑；漏掉的字會退回芫荽。
+霞鶩篆書 https://github.com/lxgw/LxgwSeal ，辰宇落雁體 https://github.com/Chenyu-otf/chenyuluoyan_thin 。來源與授權見 CREDITS.md，授權全文在 src/ui/fonts/licenses/。新增標題或真名以後要重跑；漏掉的字會退回芫荽。
 """
 import json
 import re
@@ -41,13 +42,37 @@ titles = {c for d in data for s in pick(d, TITLES) for c in s} & every
 names = {c for d in data for s in pick(d, NAMES) for c in s} & every
 regalia = han(Path('src/engine/regalia.ts').read_text(encoding='utf-8'))
 ui = han(code)
+# 粉圓的「真」和用到它的字是舊字形，跟課本不同，換成昭源環方的（game.css 用 unicode-range 接起來）
+OLD_FORMS = set('真鎮填慎顛嗔滇縝巔癲')
+grade = lambda p: int(m[1]) if (m := re.search(r'(?:ch-g|/[a-z])(\d)', str(p))) else 0
+pages, letters = set(), set()
+for p in sorted(Path('src/content').rglob('*.json')):
+    def walk(v):
+        if isinstance(v, dict):
+            if isinstance(v.get('text'), str) and 'title' in v and (v.get('type') in ('passage', 'tale') or 'readingId' in v):
+                (pages if grade(p) >= 5 else set()).update(v['text'])
+                # 署名：最後兩行裡不太長、沒有標點的一行（src/ui/hand.ts）
+                for line in v['text'].split('\n'):
+                    if re.fullmatch(r'[\u4e00-\u9fff\u3000 ]{1,14}', line.strip(' \u3000')):
+                        letters.update(line)
+            for x in v.values():
+                walk(x)
+        elif isinstance(v, list):
+            for x in v:
+                walk(x)
+    walk(json.loads(p.read_text(encoding='utf-8')))
 names |= regalia
 FACES = {
-    'round-game': ('Huninn.ttf', every | latin, None),
+    'round-game': ('Huninn.ttf', (every | latin) - OLD_FORMS, None),
+    'round-fix': ('GoRound.ttf', OLD_FORMS, {'wght': 470}),
     'song-game': ('Song.ttf', titles | names | ui | latin, {'wght': 900}),
+    'song-text': ('Song.ttf', (pages & every) | latin | set('‘’“”—…'), {'wght': 500}),
+    'sign-game': ('ChenYu.ttf', (letters & every) | latin, None),
+    'vibes-game': ('Vibes.ttf', latin | {'’'}, None),
+    'quint-game': ('Quint.ttf', latin | {'’'}, None),
     'brush-game': ('Brush.woff2', names | han(''.join(p.read_text(encoding='utf-8') for p in Path('src/ui/battle').rglob('*.ts*'))) | latin, None),
     'rune-game': ('Runic.ttf', {chr(c) for c in range(0x16A0, 0x16F9)}, None),
-    'seal-game': ('Seal.ttf', names, None),
+    'seal-game': ('Seal.ttf', every, None),
     'uncial-game': ('Uncial.ttf', latin, None),
     'black-game': ('Black.ttf', latin, None),
 }
@@ -68,9 +93,11 @@ for name, (file, chars, axis) in FACES.items():
     font.save(str(out))
     if name == 'seal-game':
         # 篆書字不齊，程式照這份清單決定哪幾個字有篆書可以看
-        (OUT / 'seal.txt').write_text(''.join(sorted(have & names)) + '\n', encoding='utf-8')
+        (OUT / 'seal.txt').write_text(''.join(sorted(have & every)) + '\n', encoding='utf-8')
     lost = sorted(c for c in chars - have if not c.isspace())
     print(f'{name} {len(have)} 字 {out.stat().st_size // 1024} KB' + (f'，缺 {len(lost)}：{"".join(lost[:40])}' if lost else ''))
 # 給 tests/font.smoke.ts 核對真名與標題有沒有漏字
 (OUT / 'names.txt').write_text(''.join(sorted(names)) + '\n', encoding='utf-8')
+(OUT / 'pages.txt').write_text(''.join(sorted((pages & every) | latin)) + '\n', encoding='utf-8')
+(OUT / 'signs.txt').write_text(''.join(sorted((letters & every) | latin)) + '\n', encoding='utf-8')
 (OUT / 'titles.txt').write_text(''.join(sorted(titles | names)) + '\n', encoding='utf-8')

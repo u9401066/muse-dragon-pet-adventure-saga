@@ -533,6 +533,7 @@
     },
     "p2": {
       "type": "passage",
+      "hand": "stone",
       "title": "石頭上的兩行字",
       "text": "人的名字，我背不動了。\n還有人讀到這裡，就請把我叫醒。",
       "questions": [

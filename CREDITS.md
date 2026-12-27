@@ -21,6 +21,7 @@ Claude、Codex、Muse 是 AI 協作者。名字與致敬的話由作者在 2026-
 | 沒有錄音的英文台詞 | 玩家裝置內建的英文語音 | 只在播放時產生，不收進專案 |
 | 音樂與音效 | 本專案原創 | 由程式即時合成，沒有第三方素材，見 [`docs/audio.md`](docs/audio.md) |
 | 字型：正文 | 芫荽 Iansui（ButTaiwan） | SIL Open Font License 1.1；遊戲只收錄用到的字，以下各套相同 |
+| 字型：書頁、署名、海語 | 思源宋體 Noto Serif TC、辰宇落雁體（王立宇、劉韋辰）、Great Vibes、Quintessential（Astigmatic）、昭源環方 Chiron GoRound TC | SIL Open Font License 1.1，授權全文在 [`src/ui/fonts/licenses`](src/ui/fonts/licenses) |
 | 字型：介面、章名、喚名 | 粉圓 Huninn（justfont）、思源宋體 Noto Serif TC、正風毛筆 Masa Font（改作自青柳衡山的毛筆字） | SIL Open Font License 1.1，授權全文在 [`src/ui/fonts/licenses`](src/ui/fonts/licenses) |
 | 字型：古字 | 霞鶩篆書 LXGW Seal、Noto Sans Runic、Uncial Antiqua、UnifrakturMaguntia | 同上 |
 | 美術 | Codex 與 Muse 以 AI 繪圖工具製作 | 逐檔來源見 [`assets/MANIFEST.md`](assets/MANIFEST.md) |

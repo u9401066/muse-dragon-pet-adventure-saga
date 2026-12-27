@@ -40,7 +40,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   const [again, setAgain] = useState<string | null>(null);
   const [think, setThink] = useState<Pondering | null>(null);
   const { progress } = save;
-  if (open) return <Reading key={open.readingId} keep={open.readingId} node={open} found={open.found} translation={open.translation} known={finished(open, progress)} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => { if (open.remark && !finished(open, progress)) setSlip({ id: open.readingId, from: open.title, of: open.remark }); setOpen(null); }} />;
+  if (open) return <Reading key={open.readingId} keep={open.readingId} node={{ ...open, hand: open.genre === 'letter' || open.genre === 'notice' ? open.genre : 'page' }} grade={open.grade} ink={open.readingId.startsWith('e') ? 'east' : undefined} found={open.found} translation={open.translation} known={finished(open, progress)} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => { if (open.remark && !finished(open, progress)) setSlip({ id: open.readingId, from: open.title, of: open.remark }); setOpen(null); }} />;
   if (slip) return <NotePage note={slip} onClose={() => setSlip(null)} />;
 
   if (again) return <Retelling story={scriptOf(again)} told={retell(scriptOf(again), progress.story[again])} done="闔上這一篇" onClose={() => setAgain(null)} />;

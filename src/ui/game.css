@@ -1,6 +1,12 @@
 @font-face { font-family: 'Kai Game'; src: url('./fonts/kai-game.woff2') format('woff2'); font-display: swap; }
 /* 介面、章名、喚名與古字：誰用哪一種見 docs/fonts.md，由 scripts/fonts/faces.py 產生 */
 @font-face { font-family: 'Round Game'; src: url('./fonts/round-game.woff2') format('woff2'); font-display: swap; }
+/* 粉圓的「真」是舊字形，這幾個字用昭源環方 */
+@font-face { font-family: 'Round Game'; src: url('./fonts/round-fix.woff2') format('woff2'); font-display: swap; unicode-range: U+5861, U+55D4, U+5DD4, U+614E, U+6EC7, U+771F, U+7672, U+7E1D, U+93AE, U+985B; }
+@font-face { font-family: 'Song Text'; src: url('./fonts/song-text.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Sign Game'; src: url('./fonts/sign-game.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Vibes Game'; src: url('./fonts/vibes-game.woff2') format('woff2'); font-display: swap; }
+@font-face { font-family: 'Quint Game'; src: url('./fonts/quint-game.woff2') format('woff2'); font-display: swap; }
 @font-face { font-family: 'Song Game'; src: url('./fonts/song-game.woff2') format('woff2'); font-weight: 900; font-display: swap; }
 @font-face { font-family: 'Brush Game'; src: url('./fonts/brush-game.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 @font-face { font-family: 'Rune Game'; src: url('./fonts/rune-game.woff2') format('woff2'); font-display: swap; }
@@ -325,3 +331,22 @@ details.done { margin-top: 14px; } details.done summary { cursor: pointer; min-h
 .made span { display: block; font-weight: 700; }
 /* 章名與地名：正式的宋體，像書背上的字 */
 .arrive h2, .part h2, .letter h2, .intro h2, .ending h2, .town-name h2 { font-family: var(--song); font-weight: 900; }
+
+/* 問題和題目一樣，用課本的字形 */
+.phone h2.ask { font-family: var(--kai); font-weight: 700; }
+/* 誰寫的、寫在什麼上面（src/ui/hand.ts、docs/fonts.md） */
+.letter.print .scroll p { font-family: 'Song Text', var(--kai); font-weight: 500; }
+.letter .sign { display: block; text-align: right; text-indent: 0; padding-right: .4em; font: calc(29px * var(--t))/1.5 'Sign Game', var(--kai); color: #3b2a4a; }
+.letter .script { display: block; text-indent: 0; font: calc(30px * var(--t))/1.35 'Vibes Game', Georgia, serif; color: #2c3f63; } .letter p:last-of-type .script { padding-left: 30%; }
+.letter.ship h2 { font-family: 'Quint Game', var(--song); font-weight: 400; font-size: 27px; }
+.veil { flex: 1; min-height: 0; display: flex; flex-direction: column; position: relative; }
+.on-notice .veil { padding: 9px 11px; background: linear-gradient(100deg, #7a5532, #936a41 40%, #6d4a2a); border-radius: 5px; box-shadow: inset 0 0 0 1px #4d3219; } .on-notice .veil .scroll { padding: 8px 10px; background: #f6e8c4; border-radius: 2px; }
+.on-stone .veil { padding: 8px 14px; background: linear-gradient(160deg, #dcd8cc, #c6c1b3 55%, #d5d0c2); border: 1px solid #8d887a; border-radius: 12px 9px 14px 8px; } .on-stone .veil p { color: #35322b; text-shadow: 0 1px 0 #fffb; }
+.on-slate .veil { padding: 8px 14px; background: linear-gradient(170deg, #3a4344, #2c3435); border: 6px solid #8a6237; border-radius: 6px; } .on-slate .veil p { color: #f3f1e6; } .on-slate .veil .verse { border-color: #f3f1e666; } .on-slate .veil .term { color: #ffe2a0; }
+/* 讀懂的瞬間：由上往下，看不懂的字退掉，讀得懂的浮上來 */
+.old-ink { position: absolute; inset: 0; pointer-events: none; overflow: hidden; } .old-ink b { font-family: 'Seal Game'; font-weight: 400; color: #6d3a26; } .old-ink span { filter: blur(3.5px); opacity: .6; }
+.veil.east .scroll, .veil.lost .scroll { -webkit-mask: linear-gradient(#000 0 38%, #0000 62%) 0 100%/100% 300% no-repeat; mask: linear-gradient(#000 0 38%, #0000 62%) 0 100%/100% 300% no-repeat; animation: read-in 2.4s .5s ease-in-out both; }
+.veil.east .old-ink { -webkit-mask-image: linear-gradient(#0000 0 38%, #000 62%); mask-image: linear-gradient(#0000 0 38%, #000 62%); }
+@keyframes read-in { to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+/* 章名：上下兩條金線，像書背 */
+.intro h2, .part h2, .ending h2 { padding: 9px 0; text-align: center; background: linear-gradient(90deg, #0000, #b98a35 18% 82%, #0000) 0 0/100% 1.5px no-repeat, linear-gradient(90deg, #0000, #b98a35 18% 82%, #0000) 0 100%/100% 1.5px no-repeat; }

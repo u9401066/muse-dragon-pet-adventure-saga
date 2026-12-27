@@ -149,6 +149,10 @@ const storyNodeSchema = z.discriminatedUnion('type', [
   /** 殘卷：推動劇情的閱讀測驗文本 */
   z.object({
     type: z.literal('passage'),
+    /** 寫在什麼上面。平常由頁名判斷（src/ui/hand.ts），判斷不出來的才寫 */
+    hand: z.enum(['letter', 'notice', 'stone', 'slate', 'page']).optional(),
+    /** 只有主角讀得到的字：別人看是空白，或淡得快沒了；第一次打開會慢慢浮出來 */
+    ink: z.literal('lost').optional(),
     title: z.string().min(1),
     text: z.string().min(1),
     glossary: z.array(z.object({ word: z.string().min(1), meaning: z.string().min(1) })).optional(),
