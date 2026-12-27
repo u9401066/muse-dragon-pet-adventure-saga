@@ -440,6 +440,13 @@ import q5WindowDesk from './q5-window-desk.json';
 import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
+import q6BlanketsForBooks from './q6-blankets-for-books.json';
+import q6DrawABean from './q6-draw-a-bean.json';
+import q6LeafOnTheBucket from './q6-leaf-on-the-bucket.json';
+import q6MovingCommas from './q6-moving-commas.json';
+import q6OneLineMore from './q6-one-line-more.json';
+import q6SoupEveryTenDays from './q6-soup-every-ten-days.json';
+import q6TenWrongWords from './q6-ten-wrong-words.json';
 export const files: readonly unknown[] = [
   m3BankedFire,
   m3BlackWhite,
@@ -882,4 +889,11 @@ export const files: readonly unknown[] = [
   q5WormHiccups,
   q5WorstDish,
   q5YouAreLate,
+  q6BlanketsForBooks,
+  q6DrawABean,
+  q6LeafOnTheBucket,
+  q6MovingCommas,
+  q6OneLineMore,
+  q6SoupEveryTenDays,
+  q6TenWrongWords,
 ];

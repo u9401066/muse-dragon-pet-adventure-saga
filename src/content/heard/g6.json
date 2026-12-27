@@ -266,6 +266,13 @@
     {"n":263,"at":"m6-who-cried/b05","en":"I was nine that winter.","zh":"那年冬天，我九歲。","w":["nine","九"],"x":[["five","五"],["eleven","十一"],["nineteen","十九"]],"o":["b102134","d301243","b102341"]},
     {"n":264,"at":"m6-who-cried/d01","en":"You find Locke at a table downstairs.","zh":"你在樓下的桌子旁邊找到洛克。","own":true,"w":["downstairs","樓下"],"x":[["upstairs","樓上"],["outside","外面"],["inside","裡面"]],"o":["v10213456","p30124536","d40123546"]},
     {"n":265,"at":"m6-who-cried/d02","en":"She thinks nobody will come back.","zh":"她以為沒有人會回來。","own":true,"w":["nobody","沒有人"],"x":[["everyone","每個人","大家都"],["someone","有人"],["Dad","爸爸"]],"o":["a3012435","v4012354","s1102345"]},
-    {"n":266,"at":"m6-who-cried/d07","en":"I am going to sleep at night.","zh":"我晚上要睡覺。","w":["sleep","睡覺"],"x":[["read","看書"],["work","工作"],["dance","跳舞"]],"o":["b10213456","t30124356","p50123465"]}
+    {"n":266,"at":"m6-who-cried/d07","en":"I am going to sleep at night.","zh":"我晚上要睡覺。","w":["sleep","睡覺"],"x":[["read","看書"],["work","工作"],["dance","跳舞"]],"o":["b10213456","t30124356","p50123465"]},
+    {"n":360,"at":"q6-blankets-for-books/e07","en":"When I read on my chair, my neck hurts.","zh":"我坐在椅子上看書，脖子會痛。","own":true,"w":["neck","脖子"],"x":[["arm","手臂"],["back","背"],["foot","腳"]]},
+    {"n":361,"at":"q6-draw-a-bean/d01","en":"There is mud on its cover.","zh":"它的封面上有泥巴。","own":true,"w":["mud","泥巴"],"x":[["snow","雪"],["ink","墨水"],["butter","奶油"]]},
+    {"n":362,"at":"q6-leaf-on-the-bucket/c09","en":"I want to carry water too!","zh":"我也要提水！","own":true,"w":["water","水"],"x":[["milk","牛奶"],["soup","湯"],["flour","麵粉"]]},
+    {"n":363,"at":"q6-moving-commas/a04","en":"There are feathers in every bowl.","zh":"每個碗裡都有羽毛。","own":true,"w":["feathers","羽毛"],"x":[["chestnuts","栗子"],["beans","豆子"],["apples","蘋果"]]},
+    {"n":364,"at":"q6-one-line-more/c01","en":"Its tail is still outside.","zh":"牠的尾巴還在外面。","own":true,"w":["tail","尾巴"],"x":[["nose","鼻子"],["foot","腳"],["head","頭"]]},
+    {"n":365,"at":"q6-soup-every-ten-days/d15","en":"They all have two bowls of soup.","zh":"他們每個人都喝了兩碗湯。","own":true,"w":["soup","湯"],"x":[["tea","茶"],["milk","牛奶"],["water","水"]]},
+    {"n":366,"at":"q6-ten-wrong-words/b03","en":"You turn the letter over.","zh":"你把信翻過來。","own":true,"w":["letter","信"],"x":[["plate","盤子"],["box","盒子"],["book","書"]]}
   ]
 }

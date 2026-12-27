@@ -1,0 +1,816 @@
+{
+  "questId": "q6-blankets-for-books",
+  "title": "替書蓋被子的人",
+  "curriculum": [
+    "藝 表 A-III-1",
+    "國 Cc-III-1",
+    "綜 Cb-III-3"
+  ],
+  "grade": 6,
+  "thread": "greywater",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "卡斯帕",
+  "note": "燈油少了，桌布也少了。守夜人卡斯帕說，半夜的還書間裡有人在講話，講的是「腳伸進去」。",
+  "needs": [
+    "done:m6-burned-soup"
+  ],
+  "cast": {
+    "caspar": "卡斯帕",
+    "veda": "維達",
+    "connie": "康妮",
+    "liss": "莉絲",
+    "lia": "莉亞",
+    "girl": "提水的小學徒"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "bb-caspar",
+      "at": "a01",
+      "until": "b01",
+      "objective": "三月二十九日傍晚，守夜人卡斯帕在院子裡跟廚房的人吵架。去聽聽看"
+    },
+    {
+      "object": "bb-stairs",
+      "at": "b01",
+      "until": "c01",
+      "objective": "晚上，抄寫廳角落往底層的樓梯口。跟卡斯帕一起躲在轉角"
+    },
+    {
+      "object": "bb-stairs",
+      "at": "c01",
+      "until": "d01",
+      "objective": "三月三十日白天，下去還書間看看那些被蓋起來的書"
+    },
+    {
+      "object": "bb-stairs",
+      "at": "d01",
+      "until": "e01",
+      "objective": "第二個晚上。提著燈跟在莉絲後面，記下她說的話"
+    },
+    {
+      "object": "bb-liss",
+      "at": "e01",
+      "objective": "三月三十一日，莉絲在抄寫廳擦桌子。帶著手札去找她"
+    }
+  ],
+  "adds": [
+    {
+      "id": "bb-caspar",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "卡斯帕",
+      "at": [
+        6,
+        11
+      ],
+      "talk": [
+        "我不怕黑，我是守夜的。我只是膝蓋會自己抖。"
+      ]
+    },
+    {
+      "id": "bb-stairs",
+      "kind": "clue",
+      "sprite": "ladder",
+      "name": "往底層的樓梯",
+      "at": [
+        2,
+        9
+      ],
+      "room": "copy-hall",
+      "when": "before",
+      "talk": [
+        "樓梯往下走十二級，就是還書間。還回來的書先放在那裡，還沒有登記。"
+      ]
+    },
+    {
+      "id": "bb-room",
+      "kind": "clue",
+      "sprite": "ladder",
+      "name": "往還書間的樓梯",
+      "at": [
+        2,
+        9
+      ],
+      "room": "copy-hall",
+      "when": "after",
+      "talk": [
+        "樓梯口多了一塊小木牌，字很大：「鞋子放外面，腳要洗過。」底下排著四雙小鞋子，鞋尖都朝外。",
+        "門口的燈掛得很低，低到莉亞伸手就摸得到。"
+      ]
+    },
+    {
+      "id": "bb-liss",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "莉絲",
+      "at": [
+        5,
+        9
+      ],
+      "room": "copy-hall",
+      "talk": [
+        "走路小聲一點，書才剛躺下。……我是說，才剛擺好。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "bb-liss",
+      "ending": "sit-with-children",
+      "talk": [
+        "晚上有兩個小的躺在底下看書，看著看著就睡著了。我先替她們蓋，再去蓋書。",
+        "書照樣要蓋。你問我為什麼，我說不上來，不蓋，我躺下去也閉不上眼睛。"
+      ]
+    },
+    {
+      "object": "bb-liss",
+      "ending": "low-lamp-stays",
+      "talk": [
+        "昨天晚上，有人在底下跟母雞說話，說的話我好像聽過。她說得真好。",
+        "那盞小燈不知道是誰掛的，剛剛好，再高一點就太亮了。"
+      ]
+    },
+    {
+      "object": "bb-caspar",
+      "talk": [
+        "燈油的帳對上了，三十個晚上，三十小杯，剛好一罐。我在帳上寫的是「小燈，要用」。",
+        "我值班睡著的事，你可不要說出去。……大家都知道了？"
+      ]
+    }
+  ],
+  "remembers": {
+    "name": "莉絲",
+    "note": "書塔夜裡打掃的人。她不認得字，卻每天晚上替還回來的書蓋毯子，跟高的書說一種話，跟矮的書說另外一種話。她只想起來，孩子都睡在底下。"
+  },
+  "remark": {
+    "title": "刷牙、看書、上床",
+    "kind": "life",
+    "text": "莉絲每天晚上照著一樣的順序做事，現在的兒科醫生也教爸爸媽媽這樣哄孩子。美國的兒科醫學會給這件事取了一個好記的名字，叫「刷牙、看書、上床」。先由大人幫忙刷牙，再一起念一本書，最後在差不多一樣的時間躺下來。每天晚上的步驟都一樣，小小孩的身體就會知道，接下來要睡覺了，不必一直問還可不可以再玩一下。念的書不用很長，醫生說，故事自己編也可以，用好笑的聲音念也可以。家裡要是有弟弟妹妹，你可以負責念書那一步。你也可以替自己排一個順序，看看照著做一個禮拜以後，會不會比較好睡。",
+    "sketch": [
+      "第一步刷牙",
+      "第二步看書",
+      "第三步上床"
+    ],
+    "sources": [
+      "https://www.healthychildren.org/English/healthy-living/oral-health/Pages/Brush-Book-Bed.aspx"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the evening of March twenty-ninth, three people are shouting in the yard. Caspar, the night guard, is holding up an empty oil can.",
+      "listen": "oil",
+      "text": "三月二十九日傍晚，院子裡吵成一團。守夜人卡斯帕站在中間，手上舉著一個空油罐，臉漲得跟甜菜一樣紅。維達兩手扠腰，站在他的左邊。舍監康妮拿著一本帳，站在他的右邊。三個人同時在說話，誰也聽不見誰。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "veda",
+      "expr": "determined",
+      "en": "I'm missing three tablecloths! Three! Last week I saw him walk up from the cellar with one around his shoulders!",
+      "text": "廚房少了三條桌布！三條！上個禮拜我看見他拿一條包在身上，從地窖那邊走出來！",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "caspar",
+      "en": "I didn't take it! It came to me! I woke up, and there it was!",
+      "text": "我沒有拿！是它自己跑到我身上的！我醒來它就在那裡了！",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "connie",
+      "en": "You are the night guard. What do you mean, you \"woke up\"?",
+      "text": "守夜的人，怎麼會「醒來」？",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "en": "Caspar is fifty-eight, and as wide as a door. \"A thief would run away from you,\" says the dragon. He asks you to come closer.",
+      "text": "卡斯帕的嘴巴張著，沒有聲音出來。他五十八歲，肩膀跟門一樣寬，腰上掛著一根短棍子，鬍子編成一條粗辮子。小龍繞著他走一圈，說他這麼大，賊看到他一定先跑。卡斯帕把聲音壓低，叫你們靠近一點。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "caspar",
+      "en": "It isn't a thief. At midnight, someone talks in the book return room downstairs. I heard it say, \"Put your feet in.\"",
+      "listen": "midnight",
+      "text": "那不是賊。半夜，底下的還書間有人在說話。我聽得很清楚，說的是：「腳伸進去。」",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "Whose feet? And into what?",
+      "text": "……把誰的腳？伸進哪裡去？",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "en": "Nobody wants to answer that. The room has no windows, and nobody should be there at night. Caspar went to look once. He got as far as the fourth step.",
+      "text": "沒有人想回答這一題。維達往後退了一步，康妮把帳本抱在胸前。底層的還書間沒有窗戶，還回來的書先堆在那裡，等著登記。晚上應該一個人也沒有。卡斯帕說他下去看過一次，走到第四級樓梯，就想起來院子的門還沒有關。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「我們陪你去看。」",
+          "next": "a10a"
+        },
+        {
+          "text": "「你有沒有把少掉的東西記下來？」",
+          "next": "a10b"
+        }
+      ],
+      "prompt": "卡斯帕把棍子插回腰上，看著你，又看看小龍，想說什麼又不好意思說。你說："
+    },
+    "a10a": {
+      "type": "line",
+      "speaker": "caspar",
+      "expr": "smile",
+      "en": "Good! You go first, then. I mean, I go first, and you go just a little bit in front of me.",
+      "text": "好！那你們走前面。……我是說，我走前面，你們走前面一點點。",
+      "next": "a11"
+    },
+    "a10b": {
+      "type": "line",
+      "speaker": "caspar",
+      "en": "I did! A guard writes everything down. There's just one thing in there. When you see it, don't read it out loud.",
+      "text": "有！守夜的人什麼都要記。我只有一件事沒有寫進去，等一下你看到，不要念出聲音。",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "en": "He takes out a small piece of paper. You read it by the wall, while he stands in front of Connie so that she can't see.",
+      "text": "他從外套裡面拿出一張摺得小小的紙，叫你帶到牆邊去看，還用自己的身體把康妮擋住。紙上的字又大又圓，每一條前面都打了一個勾，看得出來他寫的時候很認真，有幾個地方還擦破了紙。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "守夜人的失物單",
+      "text": "【油】\n二月底，滿滿一罐。三月二十八日，空了。\n查過，罐子沒有破，地上沒有油。每天早上看，都少一點點，一點點而已，大概一小杯。\n昨天少一杯，前天也少一杯。沒有哪一天多，也沒有哪一天少。\n我問過廚房，廚房說沒有拿。我問過老鼠洞，老鼠沒有出來。\n\n【布】\n三月五日，廚房少一條桌布，藍格子。\n三月十二日，再少一條，白的。\n三月二十一日，再少一條，邊邊有葡萄。\n另外，倉庫的舊毯子少了十幾條，破的，本來要拿去擦地板。\n\n【聲音】\n都是半夜。都在還書間。聽到過四次：\n「腳伸進去。」\n「不可以踢。」\n「大的讓小的先睡。」\n還有一次沒有說話，只有很慢很慢的走路聲，沒有鞋子的聲音。\n聲音不兇，有一點像我媽媽。可是我媽媽住在很遠的地方，她也不會來搬我們的油。\n\n【不要念出來的】\n三月五日半夜，我坐在還書間外面的樓梯口，休息一下。只有一下。醒來的時候，身上蓋著一條桌布，藍格子的，下巴這裡還替我塞好了。鞋子也給人家脫掉，排在旁邊，鞋尖朝外。\n三月十二日，也是。白的。\n三月二十一日，也是。有葡萄。\n我把桌布摺好，藏在床底下，不敢還。這要怎麼跟維達說？",
+      "questions": [
+        {
+          "id": "q6-blankets-for-books-p01-1",
+          "level": "infer",
+          "prompt": "燈油的樣子，最不像是被賊偷走的，是哪一點？",
+          "choices": [
+            "二月底的時候是滿滿的一罐",
+            "每天都少一小杯，不多也不少",
+            "油罐沒有破，也沒有倒在地上",
+            "三月二十八日才發現它空了"
+          ],
+          "answer": 1,
+          "explanation": "賊會整罐抱走，或是有時多、有時少。每天剛好少一小杯，比較像有人每天晚上固定點一盞小燈。"
+        },
+        {
+          "id": "q6-blankets-for-books-p01-2",
+          "level": "infer",
+          "prompt": "把【布】和【不要念出來的】放在一起看，拿走桌布的人想做什麼？",
+          "choices": [
+            "嚇卡斯帕，讓他不敢再守夜",
+            "把髒掉的桌布拿到地窖去洗",
+            "替在樓梯口睡著的人蓋上",
+            "藏在床底下，不讓維達找到"
+          ],
+          "answer": 2,
+          "explanation": "少桌布的三個日期，跟卡斯帕醒來身上有桌布的日期一樣。下巴塞好，鞋子脫掉排好，都是照顧人睡覺才會做的事。"
+        },
+        {
+          "id": "q6-blankets-for-books-p01-3",
+          "level": "interpret",
+          "prompt": "卡斯帕把最後一段寫下來，又請你不要念出來。他是什麼心情？",
+          "choices": [
+            "怕賊看到這張紙，會來報仇",
+            "想騙維達說桌布是風吹走的",
+            "覺得別人都不會相信有聲音",
+            "覺得不好意思，可是又想說實話"
+          ],
+          "answer": 3,
+          "explanation": "他寫「休息一下。只有一下」，又寫桌布藏在床底下、不敢還。守夜的人睡著了，他不好意思，可是還是照實寫。"
+        }
+      ],
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "en": "This thief tucks people in and puts their shoes away. \"Maybe you don't need the stick,\" you say. Caspar takes it anyway.",
+      "text": "你把紙摺好還給他。這個賊會替人塞被角，還會把鞋子排整齊。你跟卡斯帕說，也許不用帶棍子去。他想了想，把棍子交給康妮，走了三步，又回來拿，說他抓著棍子，膝蓋比較不會抖。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "At ten o'clock you sit where the stairs turn. Caspar covers his lamp. \"I won't fall asleep,\" he says. \"But step on my foot now and then.\"",
+      "text": "晚上十點，學徒都睡了。往還書間的樓梯在抄寫廳的角落，十二級，轉一個彎。你們坐在轉彎的地方，卡斯帕把燈罩拉低，只留一條縫。他說這次絕對不會睡著，為了保險，他請小龍每隔一會兒就踩一下他的腳。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "沒有穿鞋的人",
+      "text": "第一次踩的時候，卡斯帕說謝謝。第二次踩的時候，他說小力一點。第三次，他抓住小龍的腳，叫牠不要動。\n\n有人下來了。\n\n不是從你們這邊下來的。還書間另外一頭有一扇小門，通往洗衣房，門開了一條縫，先伸進來一隻手，手上提著一盞很小的燈，再伸進來一隻腳。腳上沒有鞋，只穿著厚厚的毛襪。那隻腳先用腳尖點一點地，才整個踩下去。\n\n「是莉絲。」卡斯帕用氣音說，「打掃的莉絲。她在這裡十幾年了。她來打掃嗎？」\n\n她沒有拿掃把。\n\n她把鞋子排在門邊，鞋尖朝外，把小燈放在最矮的那一個架子旁邊，離書遠遠的。然後她彎下腰，從牆角抱出一大疊舊毯子，那疊毯子比她的頭還高。你認出最上面那一條，是倉庫拿來擦地板的，已經洗過了，補過了，摺得四四方方。\n\n她從最高的架子開始。\n\n還回來的書一本一本躺在架子上，還沒有立起來。她拉開一條毯子，鋪上去，沿著書的邊緣往下按，按平，再把底下的角摺進去。她做得很快，手一點也不停，像做過一萬次。鋪完一層，她站在那裡看一看，用手背碰一碰最邊邊的那一本，又把毯子往上拉了一點。\n\n「你們大的，」她輕輕說，「讓小的先睡。」\n\n卡斯帕的手抓住你的手臂，抓得好緊。\n\n她走到靠牆的那一排。「不可以踢。」她說。她等了一下，好像在等誰把腳收回去，才繼續往下鋪。\n\n最後她蹲下來，蹲在最矮的那個架子前面，待得最久。她把小燈往前移了一點點，再退回來一點點，移到剛剛好的地方。\n\n「不怕，」她說，「燈在這裡。」\n\n小龍忘了要小聲。\n\n「她在跟誰講話？」牠問。\n\n莉絲抬起頭來，往樓梯這邊看。卡斯帕一把將燈罩整個拉下來，四周全黑了。你們三個在黑暗裡擠成一團，聽見毛襪子踩在石板上，一步，一步，走到樓梯底下。\n\n「是誰還沒有睡？」她說。\n\n沒有人敢出聲。過了一下，有一樣軟軟的東西從底下丟上來，蓋在你們三個人的頭上。\n\n「腳伸進去。」莉絲說完，就走了。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "en": "It is a blanket, and it smells of sunshine. Caspar looks at his feet. Without a word, he puts them in too.",
+      "listen": "blanket",
+      "text": "那是一條毯子，聞起來有太陽的味道。你們在底下等到小門關上了，才敢把頭伸出來。卡斯帕的腳還露在外面，他看了看自己的腳，默默把它收進毯子裡。小龍早就全身都在裡面了，只剩下鼻孔。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "caspar",
+      "en": "I have been a guard here for nine years. I caught two cats and one boy who walks in his sleep. Nobody ever tucked me in.",
+      "text": "……我在這裡守了九年的夜，抓過兩隻貓、一個夢遊的學徒。沒有人替我蓋過被子。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "The next morning, Veda gets her tablecloths back, clean and folded. \"Who took them?\" she asks. \"The cold weather,\" says Caspar.",
+      "text": "三月三十日早上，維達拿回了三條桌布，每一條都洗過、摺過。她問是誰偷的，卡斯帕說是天氣冷。你、小龍和卡斯帕白天再下去一次，這一次走得很大聲。還書間的毯子已經收乾淨，疊在牆角，一條也沒有少。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "caspar",
+      "en": "I know! There are no windows here, so it gets damp. Books hate that. She covers them to keep them dry. That's all!",
+      "text": "我想通了！底下沒有窗戶，會潮。書最怕潮，她怕書發霉，才拿毯子去蓋。就是這樣，沒有什麼好怕的！",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "en": "It sounds right, so you touch every shelf. The tallest shelf is warm and dry, but it got two blankets. The damp shelf by the door got only a thin one.",
+      "listen": "damp",
+      "text": "聽起來很有道理。你也這樣想，就去摸一摸每一個架子。最高的架子靠著爐子的煙囪，木板乾乾的，還有一點暖，昨天晚上卻蓋了兩條毯子。靠小門的那一排，木板摸起來溼溼的，牆角有一塊黑黑的霉，她只蓋了一條薄的。",
+      "next": "x01"
+    },
+    "x01": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "合，她把最怕潮的書蓋得最厚",
+          "next": "x01b"
+        },
+        {
+          "text": "不合，最乾的地方反而蓋得最多",
+          "next": "c04"
+        },
+        {
+          "text": "看不出來，要等下雨天再摸一次",
+          "next": "x01c"
+        }
+      ],
+      "prompt": "卡斯帕的說法，跟你摸到的合不合？"
+    },
+    "x01b": {
+      "type": "narration",
+      "en": "You touch them again. The dry shelf has two blankets, and the damp one has only one. If she was afraid of damp, it would be the other way round.",
+      "text": "你再摸一次。溼的那一排是靠小門的，她蓋一條，薄薄的。乾的那一排靠著煙囪，她蓋兩條，還壓了邊。要是怕潮，應該倒過來才對。卡斯帕也摸了一遍，摸完把手在鬍子上擦一擦，說這下又要開始怕了。",
+      "next": "c04"
+    },
+    "x01c": {
+      "type": "narration",
+      "en": "You don't have to wait. She comes every night, so she knows which shelf is damp. She must be thinking about something else.",
+      "text": "不必等。煙囪邊的木板現在就是乾的，小門邊的木板現在就是溼的，牆角的霉也長了好多年了。她每天晚上來，早就知道哪裡溼，哪裡乾。知道了還把乾的蓋得最厚，那她想的一定是別的事。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "Then I know! She looks at the titles! A book about carrots lives in the ground, so it's cold, and it needs two blankets!",
+      "text": "那我知道了！她是看書名！種蘿蔔的書住在土裡，會冷，所以要蓋兩條！",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "en": "Caspar shakes his head. Liss can't read. But maybe someone told her about the books. You look at the titles on each shelf.",
+      "text": "卡斯帕搖頭，說莉絲不認得字，連自己的薪水單都是請他念的。可是你想，也許有人告訴過她。你看了看最高的那一層，上面有一本《種蘿蔔的方法》，一本《如何跟鵝做朋友》。最矮的那一層，是一本磨破的字書。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "把兩本書交換架子，聽她今晚說什麼",
+          "next": "c07"
+        },
+        {
+          "text": "把全部的書都搬走，看她還來不來",
+          "next": "x02b"
+        },
+        {
+          "text": "把書名蓋起來，看她認不認得",
+          "next": "x02c"
+        }
+      ],
+      "prompt": "今天晚上她還會來。有什麼辦法，可以看出她的話是跟著書，還是跟著架子？"
+    },
+    "x02b": {
+      "type": "line",
+      "speaker": "caspar",
+      "en": "No, no. If the books are gone, she'll search the whole tower. She even puts my shoes in a line.",
+      "text": "不行，不行。書不見了，她會急得把整個塔都翻過來。她連我的鞋子都要排好。",
+      "next": "c07a"
+    },
+    "x02c": {
+      "type": "narration",
+      "en": "She can't read the titles anyway, so that won't help. \"Move the books,\" says Caspar. \"Then we'll see if her words move with them.\"",
+      "text": "她本來就不認得書名，蓋起來跟沒有蓋一樣，看不出什麼。卡斯帕說，不如讓書搬家。書換了地方，架子沒有換，她今晚說的話要是跟著書走，那就是書的關係，要是留在原地，那就是架子的關係。",
+      "next": "c07"
+    },
+    "c07a": {
+      "type": "narration",
+      "en": "You will move only two books. If her words go with the books, it's about the books. If they stay, it's about the shelves.",
+      "text": "你說那就只搬兩本，不要讓她急。書換了地方，架子沒有換。她今晚說的話要是跟著書走，那就是書的關係，要是留在原地，那就是架子的關係。卡斯帕聽完，把這句話念了兩遍，還寫在手背上。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "en": "You put the carrot book on the lowest shelf, and the old word book on the highest. The dragon helps, and leaves a tooth mark.",
+      "listen": "highest",
+      "text": "你把《種蘿蔔的方法》從最高的架子拿下來，放到最矮的那一層，再把磨破的字書放到最高的地方去。小龍也想搬一本，牠咬著書角走了兩步，書頁上多了一個洞。牠說那是記號，這樣才知道是哪一本。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "en": "Then you step back. There are four shelves, from very tall to very low. You draw four boxes in your notebook and leave space for her words.",
+      "text": "搬完以後，你退到門口看。四個架子，四種高度，最高的要大人才拿得到，最矮的只到你的膝蓋。你在手札上畫了四個方塊，由高到矮，旁邊留了空位，等著晚上把她說的話填進去。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "caspar",
+      "en": "One more thing. We have to follow her without a sound. That's what a night guard does best. Watch me walk.",
+      "text": "還有一件事。跟在人家後面，不可以有聲音。我當守夜人，最會的就是這個。你看我走。",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "en": "He takes three steps. The floor cries out. His keys ring. Then someone upstairs asks, \"Are you moving a cupboard?\"",
+      "text": "他走了三步。第一步，地板叫了一聲。第二步，腰上的鑰匙叫了一聲。第三步，樓上有人打開窗戶，問底下是不是在搬櫃子。卡斯帕站在原地不動，說這三步不算，他還沒有開始。",
+      "next": "t05"
+    },
+    "t05": {
+      "type": "tale",
+      "title": "卡斯帕學走路",
+      "text": "小龍決定教他。牠說全書塔最會偷偷走路的就是牠，因為廚房每天晚上都有剩下的栗子。\n\n「先把會響的東西拿掉。」小龍說。\n\n卡斯帕拿下鑰匙、哨子、一把剪鬍子的剪刀、兩個銅鈕扣，還有一個小鈴鐺。小龍問他為什麼帶鈴鐺。他說，怕自己走路太安靜，嚇到人。\n\n「然後想你是一隻貓。」\n\n卡斯帕想了一下。他把肩膀縮起來，兩隻手彎在胸前，屁股翹得高高的，往前跨了一步。樓上的窗戶又打開了，問底下的櫃子是不是倒了。\n\n「你比較像一隻走路的牛。」小龍說。\n\n你想起昨天晚上看到的那一隻腳，就叫他們兩個先不要動。你把鞋子脫掉，穿著襪子站在石板上，先伸出腳尖，點一點地，確定底下是平的，再讓腳跟慢慢放下來，身體才跟過去。換另外一隻腳，也是這樣。走完一整排架子，一點聲音也沒有。\n\n「就是這樣，」卡斯帕說，「她就是這樣走的。」\n\n他學你。腳尖，腳跟，再換一隻。他走得滿頭大汗，走到第五步，膝蓋不抖了，地板也不叫了。那麼大的一個人，從架子這一頭走到另外一頭，連鬍子都沒有晃。\n\n走到最矮的架子前面，他停下來，回頭看看自己走過的地方。\n\n「這種走法，要練很多年。」他說，「我學的是抓賊的，要走得快，走得重，賊才會怕。她這種是怕把人吵醒的。」\n\n小龍說，也有可能是去偷栗子的。",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "這屋子裡有人睡著了，不可以吵醒",
+          "next": "c12"
+        },
+        {
+          "text": "這屋子裡有人在看守，不可以被抓到",
+          "next": "c11b"
+        }
+      ],
+      "prompt": "你也覺得，走路的樣子會說出一件事。她這樣走，心裡想的是什麼？"
+    },
+    "c11b": {
+      "type": "narration",
+      "en": "Caspar shakes his head. \"People who are afraid stay near the wall and look back. She walks in the middle, with a lamp.\"",
+      "text": "卡斯帕搖頭。怕被抓到的人，會貼著牆走，會躲開燈光，還會一直回頭看。莉絲走在正中間，自己提著燈，一次也沒有回頭。她只低頭看兩邊的架子，走到最矮的那裡，腳步放得最輕。",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "en": "Above the four boxes you write, \"Who is she trying not to wake?\" Caspar puts his keys away and gives the dragon his little bell.",
+      "text": "你把「怕吵醒誰」四個字寫在四個方塊的上面，後面打了一個問號。卡斯帕把鑰匙和哨子收進盒子裡，那個小鈴鐺他拿在手上看了半天，最後送給小龍。小龍戴上去，走一步響一聲，馬上又還給他。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "en": "On the second night you take off your shoes and follow her. You write, the dragon listens, and Caspar holds the lamp.",
+      "text": "第二個晚上，莉絲準時來了。這一次你們沒有躲在樓梯上，卡斯帕帶著你和小龍，脫了鞋，躲在洗衣房的門後面，等她走過去，再一步一步跟在後面。你寫，小龍替你聽，卡斯帕提燈，還要記得呼吸。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "en": "You write each line on a strip of paper, and the dragon holds them in its mouth. Then its nose starts to itch.",
+      "text": "她走得慢，你寫得更慢。燈光只有一點點，你每寫好一句就撕下一條，交給小龍咬著，免得弄亂。最後一句寫完，小龍的鼻子癢了起來。牠忍，牠再忍，牠把臉塞進卡斯帕的鬍子裡，打了一個很悶很悶的噴嚏。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "en": "\"Cover up, or you'll catch a cold,\" says Liss, and she walks on. The strips are all over the floor, and they are wet.",
+      "text": "莉絲停下來聽了聽，說：「蓋好，不要著涼。」又走下去了。紙條從小龍的嘴裡噴得到處都是，還沾了口水。等她走了，你們趴在地上，把紙條一張一張撿回來。她是從最高的架子，走到最矮的那一個。",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "mend",
+      "prompt": "照她走路的順序，從最高的架子到最矮的架子，把紙條排回去。",
+      "title": "莉絲說的話",
+      "cols": 1,
+      "pieces": [
+        "你們大的，",
+        "讓小的先睡。",
+        "靠牆的不可以踢，",
+        "踢了牆會痛。",
+        "要上廁所的，",
+        "現在就去。",
+        "不怕，不怕，",
+        "燈在這裡。"
+      ],
+      "explanation": "最高的架子先蓋，她叫大的讓小的。再來是靠牆的那一排和靠門的那一排，最後才蹲到最矮的架子前面，把小燈移好。",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "en": "You copy the strips into your four boxes. One strip is still in Caspar's beard. It says, \"Don't catch a cold,\" and he wants to keep it.",
+      "text": "你把排好的紙條抄進方塊裡，剛剛好，一個架子一句。抄完再翻回前一天晚上記的，兩邊放在一起。卡斯帕湊過來看，他的鬍子上還黏著一條，上面寫著「不要著涼」，那一條他說他要自己留著。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "兩個晚上的紀錄",
+      "text": "【最高的架子】大人才拿得到\n二十九日，放著《種蘿蔔的方法》。她說：「你們大的，讓小的先睡。」蓋兩條。\n三十日，換成磨破的字書。她說的一樣，蓋的也一樣。\n\n【靠牆的一排】到你的肩膀\n二十九日，她說：「不可以踢。」\n三十日，她說：「靠牆的不可以踢，踢了牆會痛。」說完把最外面那本往裡面推一點。書沒有動，她還是推。\n\n【靠門的一排】到你的腰\n二十九日，沒有聽見。\n三十日，她說：「要上廁所的，現在就去。」說完，她把門打開，等了一會兒，才關起來。毯子只蓋一條薄的。卡斯帕說，也許是這樣比較好起來。\n\n【最矮的架子】到你的膝蓋\n二十九日，磨破的字書。她說：「不怕，燈在這裡。」\n三十日，《種蘿蔔的方法》。她說：「不怕，不怕，燈在這裡。」留小燈，一整夜。她一開始就把手放在書上面，一直到蓋完。\n\n【還有】\n每個架子蓋完，她都用手背碰一碰，摸的是最上面那一角。\n她蓋最高的那一層時，伸手拍了三下，拍得很輕，拍完才走開。小龍說那是在叫書閉上眼睛。\n全部蓋好以後，她從最矮的走回最高的，用食指一個一個點過去，嘴巴在動。點完才穿鞋。\n昨天點了一遍。今天點了兩遍，因為小龍打噴嚏。",
+      "questions": [
+        {
+          "id": "q6-blankets-for-books-p02-1",
+          "level": "infer",
+          "prompt": "兩本書換了架子，莉絲說的話沒有跟著書走。這表示什麼？",
+          "choices": [
+            "她是聽別人念了書名才說話",
+            "她是看架子的高矮在說話",
+            "她每天說的話都是隨便想的",
+            "她最喜歡那本磨破的字書"
+          ],
+          "answer": 1,
+          "explanation": "字書搬到最高層，她說的是「你們大的」。種蘿蔔的書搬到最矮層，她說的是「不怕」。同一層架子，兩天說的話一樣，跟放什麼書沒有關係。"
+        },
+        {
+          "id": "q6-blankets-for-books-p02-2",
+          "level": "infer",
+          "prompt": "她「用手背碰一碰，摸的是最上面那一角」。這個動作，平常是用來做什麼的？",
+          "choices": [
+            "摸額頭，看孩子有沒有發燒",
+            "摸木板，看架子有沒有發霉",
+            "擦灰塵，看書有沒有弄髒",
+            "量高度，看毯子夠不夠長"
+          ],
+          "answer": 0,
+          "explanation": "用手背、碰最上面，這是大人摸孩子額頭的樣子。前面摸過木板，最溼的她反而蓋得最少，所以不是在看潮不潮。"
+        },
+        {
+          "id": "q6-blankets-for-books-p02-3",
+          "level": "interpret",
+          "prompt": "靠門的那一排，她只蓋一條薄的，還把門打開等一會兒。她把架子上的書當成了誰？",
+          "choices": [
+            "喜歡聽故事、不肯睡的孩子",
+            "怕黑、要點一盞燈的孩子",
+            "半夜要起來上廁所的孩子",
+            "個子最大、要讓別人的孩子"
+          ],
+          "answer": 2,
+          "explanation": "她說「要上廁所的，現在就去」，還開門等人出去再回來。蓋得薄，起來才方便。"
+        }
+      ],
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "caspar",
+      "expr": "surprised",
+      "en": "She is putting children to bed. There are no children down there, and she has done it for more than ten years.",
+      "listen": "children",
+      "text": "……她在哄孩子睡覺。底下一個孩子也沒有，她哄了十幾年。",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "en": "The dragon wants to say something, but it sees Caspar's face and stops. That night, he doesn't write the little lamp on his list.",
+      "text": "小龍本來想說什麼，看看卡斯帕的臉，就沒有說了。你們把還書間的門關好，走上樓梯。卡斯帕走到轉彎的地方，回頭看了一下最矮的那盞燈，那天晚上，他沒有把它寫進失物單裡。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "Who is she waiting for? It has been so long. Maybe the children got lost.",
+      "text": "她在等誰來睡呀？等了這麼久，他們會不會是迷路了？",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "en": "On the morning of March thirty-first, you read your old notebook. Over the years, you wrote down what some people remembered. Three lines sound like Liss.",
+      "text": "三月三十一日早上，你睡不著，把手札從頭翻到尾。這幾年在路上，你遇到過一些人，他們忘了自己從哪裡來，有一天又想起一小塊。你把他們說的話，都抄在最後面那幾頁。有三句話，你昨天晚上聽莉絲說話的時候，就覺得在哪裡聽過。",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "手札最後面的三段話",
+      "text": "【羊皮紙坊，溪邊洗皮的海瑟】\n她每天晚上數夾子，一定要數到最後一個，肩膀才鬆開。我問她為什麼，她說：「少一個我就睡不著，不知道為什麼。」\n（小龍：她數的是夾子，不是羊。我問過了。）\n\n【東邊的橋，莎妲阿嬤說補鞋的諾南】\n那年冬天，有一個補鞋的老人睡在她家靠牆的床上。她本來忘了他的名字，摸著小被子上的補丁，就想起來了。她說：「他的腳好長好長，每天晚上都伸在被子外面。」\n她說完，把那條小被子的被角摺了進去。裡面沒有人。\n（小龍：我的腳也很長。沒有人理我。）\n\n【高原的石堆，洛伊說看燈的莫利】\n他小時候替莫利提油。莫利把燈放在矮石頭上，不肯放高。莫利說：「高的燈，人家一看見，心裡會跳一下。這是要讓人睡覺的燈，你不要嚇他們。」\n\n【今天早上加的】\n三個人住在三個很遠的地方，誰也不認識誰。\n海瑟洗皮，諾南補鞋，莫利看燈。他們沒有一個人是帶孩子的。\n可是把三句話放在一起，剛好是同一件事的三個地方：腳要蓋好，燈要放低，最後再數一次，一個也不能少。\n莉絲每天晚上，把這三件事全部做一遍。\n會不會他們從前住的那裡，到了晚上，大家都是這樣睡覺的？",
+      "questions": [
+        {
+          "id": "q6-blankets-for-books-p03-1",
+          "level": "retrieve",
+          "prompt": "莫利不肯把燈放高，他的理由是什麼？",
+          "choices": [
+            "怕看見的人心裡跳一下，睡不著",
+            "怕風太大，會把高的燈吹熄",
+            "高的地方太遠，提油很不方便",
+            "矮石頭比較平，燈不容易倒"
+          ],
+          "answer": 0,
+          "explanation": "莫利說：「高的燈，人家一看見，心裡會跳一下。這是要讓人睡覺的燈，你不要嚇他們。」"
+        },
+        {
+          "id": "q6-blankets-for-books-p03-2",
+          "level": "infer",
+          "prompt": "你寫了「三個人住在三個很遠的地方，誰也不認識誰」。這一句對後面的想法，有什麼用處？",
+          "choices": [
+            "他們說的話都不能當真，要再問清楚",
+            "他們都不會帶孩子，所以跟莉絲沒有關係",
+            "他們住得太遠，沒有辦法來書塔幫忙",
+            "他們不是互相學來的，可能來自同一個地方"
+          ],
+          "answer": 3,
+          "explanation": "要是他們認識，像就不奇怪。互相不認識，說的卻像同一件事的三個部分，才會讓人想到，他們從前也許住在一起。"
+        },
+        {
+          "id": "q6-blankets-for-books-p03-3",
+          "level": "evaluate",
+          "prompt": "「從前那裡的人，晚上都是這樣睡覺的。」只靠這一頁，這句話站得穩嗎？",
+          "choices": [
+            "很穩，三個人說的話一個字都沒有差",
+            "還不夠穩，只有三句話，要再問莉絲",
+            "不穩，海瑟數的是夾子，那跟睡覺無關",
+            "很穩，莎妲阿嬤當時就睡在同一間房"
+          ],
+          "answer": 1,
+          "explanation": "三句話很像，可是人不多，說的事也不完全一樣。你自己寫的也是「會不會」，是一個猜想，要再找人問。"
+        }
+      ],
+      "next": "x03"
+    },
+    "x03": {
+      "type": "order",
+      "items": [
+        "鞋子脫下來排好，鞋尖朝外",
+        "洗腳，把腳擦乾",
+        "躺下去，肚子和腳都蓋進被子裡",
+        "在最矮的地方，留一盞小燈",
+        "從頭到尾，再數一次"
+      ],
+      "hint": "想想看，躺下去以後就不能再做哪些事",
+      "explanation": "鞋子脫了才能洗腳，腳乾淨了才能躺下去。蓋好了，她才移燈。最後數的時候，每一個都要已經躺好，不然數不準。她點完了，才去穿自己的鞋。",
+      "prompt": "把莉絲每天晚上做的事，和手札上的三句話排在一起。一屋子的孩子要睡覺，從頭到尾的順序是什麼？",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "en": "Only one step, washing the feet, is a guess. You find Liss in the big hall. She touches your hand and tells you to stand in the sun.",
+      "text": "只有洗腳那一步，你是猜的。莉絲沒有洗過書的腳。你帶著手札下樓，她正在抄寫廳擦桌子，大圍裙有四個口袋，每一個都鼓鼓的，灰棕色的頭髮用一條舊毛巾包著。她看見你，先摸摸你的手，說太冷了，叫你過去站在有太陽的那一邊。",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "先問她，睡覺以前要不要洗腳",
+          "next": "e04a"
+        },
+        {
+          "text": "先謝謝她那天晚上的毯子",
+          "next": "e04b"
+        }
+      ],
+      "prompt": "卡斯帕站在門口，不敢進來。你決定怎麼開口？"
+    },
+    "e04a": {
+      "type": "line",
+      "speaker": "liss",
+      "en": "Of course. If you don't, there's sand in the bed. The big ones can do it themselves. Then you wash the little ones. Now, who hasn't washed yet?",
+      "text": "當然要洗啊。不洗，被子裡都是沙，睡不好。先洗大的，大的自己會洗，再洗小的。……哪一個還沒有洗？",
+      "next": "e05"
+    },
+    "e04b": {
+      "type": "line",
+      "speaker": "liss",
+      "en": "So that was you three! I did wonder about the one with the beard. Did you wash your feet? If you don't, there's sand in the bed.",
+      "text": "原來那三個是你們啊！我想說，怎麼有一個留鬍子的。腳有沒有洗過？不洗，被子裡都是沙，會睡不好。",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "en": "Now you have every step. You ask her to sit down. Then you read her own words to her, slowly, without saying whose they are.",
+      "text": "洗腳那一步也有了。你請她坐下來，說你抄了一段話，想念給她聽。她把抹布摺好，坐在凳子邊上，兩隻手放在膝蓋中間。你照著順序念，念得很慢，沒有說是誰說的，也沒有說是在哪裡聽見的。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "念給莉絲聽",
+      "text": "「鞋子脫下來，排在門口，鞋尖朝外。腳洗過，擦乾了，才可以上去。」你念。\n\n莉絲點點頭，好像在說，對，本來就該這樣。\n\n「你們大的，讓小的先睡。」\n\n她又點頭。\n\n「靠牆的不可以踢，踢了牆會痛。要上廁所的，現在就去。」\n\n她的手動了一下，像要去開門。抄寫廳的門本來就是開的，卡斯帕站在那裡，趕快往旁邊讓。\n\n「不怕，不怕，燈在這裡。」\n\n你念到這裡停下來。桌子旁邊的架子剛好很矮，上面放著一本字書，封面磨破了，就是你搬過來又搬過去的那一本。莉絲的手已經伸出去了。手背朝外，慢慢地，碰在那本書最上面的一角。\n\n她碰著它，等了一下。\n\n「沒有發燒。」她說。\n\n說完，她低頭看自己的手，看見手底下是一本書。她把手拿起來，看看手背，又看看書。小龍靠過來，把自己的額頭放到她的手底下。\n\n「那是我，」小龍說，「我也沒有發燒。」\n\n莉絲笑了，笑的時候，眼睛先彎下去。她摸著小龍的額頭，摸了好多下。\n\n「我以為我是怕書著涼。」她說，「我想，書有什麼好怕的呢？可是我不去蓋，躺下去，腳就自己站起來了。」她停了停，「他們睡得很好喔。一個挨一個，我走過去，一個也沒有醒。」\n\n「在哪裡？」你問。\n\n她張開嘴，像有一個字已經到了舌頭上。她往上面看，看著抄寫廳高高的天花板，看了好久。\n\n「孩子都睡在底下。」她說。\n\n「什麼的底下？」\n\n她搖搖頭。那個字又走掉了。",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "en": "You write it in your notebook: \"Liss. The children all sleep below.\" You leave three empty lines. Then she gets up to finish her tables.",
+      "text": "卡斯帕把臉轉向牆壁，用鬍子擦眼睛。你在手札寫下「莉絲，孩子都睡在底下」，後面留了三行空白。她沒有再往下想，站起來把抹布洗乾淨，說中午以前要擦完二十張桌子，叫你們腳抬起來。",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "lia",
+      "en": "Can I lie on those blankets too? When I read on my chair, my neck hurts.",
+      "listen": "neck",
+      "text": "那底下的毯子，我可以躺嗎？我躺在椅子上看書，脖子好痛。",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "en": "That afternoon Caspar carries six boards downstairs. In a dry corner he makes a low, wide bed for reading. Four children can lie on it.",
+      "text": "莉亞和提水的小學徒不知道什麼時候來了，一個抱著母雞，一個提著空桶子。卡斯帕看看她們，再看看你，像想到了什麼。他下午扛來六塊木板，在還書間的角落釘了一個矮矮的平臺，鋪上毯子，大小剛好躺四個小孩。",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "excited",
+      "en": "I'll be in charge here! Rule one: shoes outside, clean feet only! I'm still thinking about rule two!",
+      "text": "這裡我來管！第一條，鞋子放外面，腳要洗過！第二條我還在想！",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "先告訴莉絲，昨天的話是我們在門後聽到的",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-liss-told"
+            }
+          ]
+        },
+        {
+          "text": "不說破，只在門口掛一盞矮矮的小燈",
+          "next": "g01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-liss-quiet"
+            }
+          ]
+        }
+      ],
+      "prompt": "平臺離最矮的架子只有三步。晚上莉絲會照樣來蓋書，還不知道這裡會有人。你要怎麼做？"
+    },
+    "f01": {
+      "type": "narration",
+      "en": "You tell her about both nights. She isn't angry. \"Were you wearing socks?\" she asks. Then you tell her that two real children will be there tonight.",
+      "text": "你把兩個晚上的事都告訴她了，連小龍打噴嚏那一次也說了。莉絲聽完，沒有生氣，只問你們那天躲在門後面，有沒有穿襪子，石板很冰的。你說，今天晚上底下有兩個真的孩子，她要是願意，可以先去看看她們。",
+      "next": "t03"
+    },
+    "t03": {
+      "type": "tale",
+      "title": "先哄孩子再蓋書",
+      "text": "那天晚上，還書間的平臺上躺著兩個小孩和一隻母雞。莉亞看有圖的書，看圖就好。提水的小學徒負責翻頁，她說她認識的字比較多，翻頁應該由她來。\n\n小門開了。莉絲提著小燈走進來，鞋子已經脫在外面。\n\n她看見平臺，站住了。她的手抱著那疊毯子，沒有放下來，也沒有往前走。你和卡斯帕、小龍坐在樓梯上，這一次燈罩是打開的，她一抬頭就看得見。\n\n「腳洗了沒有？」莉絲問。\n\n「洗了！」提水的小學徒把兩隻腳舉得高高的，「母雞也洗了！」\n\n「母雞不用洗。」\n\n「牠自己要洗的。」莉亞說。\n\n莉絲走過去，在平臺邊上坐下來。她把最上面那條毯子抖開，那是她補得最好的一條，從下巴蓋到腳。她把底下的角摺進去，按平，再用手背碰碰莉亞的額頭，又碰碰小學徒的。\n\n「你們大的，」她開口說，然後看了看，兩個人，一個九歲，一個六歲。她改了，「妳大的，讓小的先睡。」\n\n「我還不想睡。」提水的小學徒說，說完打了一個呵欠，嘴巴張得看得見喉嚨。\n\n「阿姨，」莉亞問，「妳在這裡有沒有小孩？」\n\n莉絲想了一下。她把小燈放低，移過來一點，又移過去一點。\n\n「有一屋子呢。」她說，「我想不起來他們叫什麼名字，可是我記得哪一個會踢。」\n\n莉亞覺得這樣很好，就把眼睛閉起來了。\n\n書翻到一半，掉在毯子上。莉絲把它撿起來，合好，夾了一根羽毛當記號，放回架子。然後她抱起剩下的毯子，從最高的架子開始，一本一本蓋。該說的話，她還是一句一句說，只是說得比平常更小聲。\n\n底下有人在睡覺。",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "ending",
+      "endingId": "sit-with-children",
+      "title": "莉絲先哄孩子再蓋書",
+      "entry": "半夜在還書間說「腳伸進去」的，是打掃的莉絲。她不認得字，書放高放矮，她說的話就不一樣，因為她是在哄一屋子的孩子睡覺。她只想起孩子都睡在底下。我們把聽到的事告訴她。現在莉亞她們躺在底下看書，她先替她們蓋，再去蓋書。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    },
+    "g01": {
+      "type": "narration",
+      "en": "Caspar hangs the smallest lamp by the door. It hangs so low that Leah can touch it. In his book he writes, \"One small lamp. We need it.\"",
+      "text": "卡斯帕從倉庫找來一盞最小的燈，玻璃罩子擦得乾乾淨淨。他比了半天，掛在還書間的門口，掛得很低，低到莉亞伸手就摸得到，他自己進出要側著身體，不然會撞到膝蓋。帳上那一欄，他寫：「小燈，要用。」",
+      "next": "t04"
+    },
+    "t04": {
+      "type": "tale",
+      "title": "門外面聽見的話",
+      "text": "那天晚上你們沒有躲。你和卡斯帕坐在上面的抄寫廳，門開著，小龍趴在樓梯口，下巴放在第一級，替你們聽。\n\n底下，提水的小學徒已經睡著了，她睡著的時候會說「一桶，兩桶」。莉亞還沒有睡。她在哄母雞。\n\n「腳伸進去。」莉亞說。\n\n「咕。」母雞說。\n\n「不可以踢，踢了牆會痛。」\n\n「咕。」\n\n「要上廁所的，現在就去。……你去過了？好。」\n\n小龍回頭看你，用嘴形說，她學得好像。你也不知道她是什麼時候學的。她住走廊有燈的那一邊，怕黑，常常半夜睡不著，也許她早就聽過了，聽了一整個冬天。\n\n小門的門縫底下，有一點光停在那裡，沒有再往前移。\n\n莉絲站在門外。她抱著毯子，一隻腳已經踏進來了，另外一隻還在外面。她沒有出聲，就這樣聽著，聽一個六歲的小孩，把那些話從頭說到尾，一句也沒有漏。\n\n「不怕，不怕，」莉亞最後說，「燈在這裡。」\n\n她說完，伸手摸了摸門口那盞矮矮的燈，躺下去，兩下就睡著了。\n\n卡斯帕本來要說話，小龍用尾巴把他的嘴巴摀住了。\n\n門縫底下的光，待了喝完一碗熱湯那麼久，才慢慢移進來。莉絲沒有去看架子。她先走到平臺旁邊，把莉亞的一隻腳放回毯子裡，再把母雞的一隻腳也放進去。\n\n然後她用手指頭，一個一個點過去。\n\n一，二，母雞。\n\n她從頭又點了一次。",
+      "next": "g02"
+    },
+    "g02": {
+      "type": "ending",
+      "endingId": "low-lamp-stays",
+      "title": "還書間門口掛了一盞矮燈",
+      "entry": "燈油每天少一小杯，賊還會替睡著的守夜人蓋桌布。我們跟了兩個晚上，把兩本書換了架子，才知道莉絲看的是高矮，書名她不認得。她把矮的當成怕黑的孩子。我沒有說破，只多掛了一盞燈。莉亞學她的話哄母雞，莉絲在門外聽見了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        }
+      ]
+    }
+  }
+}
