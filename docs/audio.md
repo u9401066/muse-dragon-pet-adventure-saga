@@ -4,6 +4,7 @@
 
 - `src/ui/audio-songs.ts`：六首曲子的樂譜（純資料）
 - `src/ui/audio.ts`：音色、音效、排程與開關，對外只有 `sound`
+- `src/ui/audio-instruments.ts`：交響樂團音色庫規格（木管／銅管／弦樂／豎琴／打擊共 20 件），編曲總綱見 `docs/music-timbre-plan.md`
 - `tests/audio.smoke.ts`：檢查拍數、音域、調式、和聲，以及沒有聲音裝置時不丟錯
 
 ## 用法
