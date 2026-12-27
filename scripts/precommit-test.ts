@@ -42,7 +42,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/(content|engine)|data\/(questions|knowledge)|scripts\/fonts|src\/ui\/fonts)\//, label: '字型', tests: ['./tests/font.smoke.ts'] },
   // 動手題沿用各科的句型與字詞表，戰鬥抽題也要確認沒有混進來
   { pattern: /^(src\/engine\/(hands|gen\.ts|made|mathgen|chinesegen-(words|lines)|englishgen-(core|words))|src\/save\/(actions|server)|src\/ui\/(Hands|Practice|content)|data\/knowledge\/|tests\/hands)/, label: '動手題', tests: ['./tests/hands.smoke.ts'] },
-  { pattern: /^(src\/content\/(foes|gear|items|shops|finds|sets|hearts|plots|goods\/|quests\/|story\/|roads\/|maps\/kingdom)|src\/engine\/(battle|breath|bridges|duel|foe|gear|growth|hearts|reach|realm|skilltree)\.ts|src\/save\/actions|src\/ui\/flow|assets\/battle\/encounters\/road|docs\/(pace\.md|quests-g7)|scripts\/(pace|balance|novel)|tests\/pace)/, label: '全書步調', tests: ['./tests/pace.smoke.ts'] },
+  { pattern: /^(src\/content\/(foes|gear|items|shops|finds|sets|hearts|plots|mends|crossings|goods\/|quests\/|story\/|roads\/|maps\/kingdom)|src\/engine\/(battle|breath|bridges|duel|foe|gear|growth|hearts|mends|reach|realm|skilltree)\.ts|src\/save\/actions|src\/ui\/flow|assets\/battle\/encounters\/road|assets\/maps\/ways070\/visits|docs\/(pace\.md|quests-g7)|scripts\/(pace|balance|novel)|tests\/pace)/, label: '全書步調', tests: ['./tests/pace.smoke.ts'] },
   { pattern: /^src\/engine\/made\.ts/, label: '現出的題目', tests: ['./tests/pool.smoke.ts'] },
   { pattern: /^(src\/(engine|ui)\/sand\/|tests\/sand)/, label: '沙盤', tests: ['./tests/sand.smoke.ts'] },
   { pattern: /^src\/dragon\//, label: '養成', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts'] },
