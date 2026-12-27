@@ -40,7 +40,7 @@ function Ahead({ src }: { src: string }) { useArt(src); return null; }
 /** 首頁翻到哪一頁。front 是一打開看到的，其他都從那裡進去 */
 type Leaf = 'front' | 'new' | 'load' | 'carry' | 'menu' | 'credits' | 'parents';
 type Kept = { slot: number; save: SaveData };
-const placeOf = (save: SaveData) => zones.find((z) => z.id === save.player.mapPos?.zone)?.name ?? '洛恩王國';
+export const placeOf = (save: SaveData): string => zones.find((z) => z.id === save.player.mapPos?.zone)?.name ?? '洛恩王國';
 const keptIn = (slots: Slot[] | null): Kept[] => (slots ?? []).flatMap((s, slot) => (s && 'save' in s ? [{ slot, save: s.save }] : []));
 /** 最近玩的那一本 */
 export const latest = (slots: Slot[] | null): Kept | undefined => keptIn(slots).sort((a, b) => b.save.sync.updatedAt.localeCompare(a.save.sync.updatedAt))[0];

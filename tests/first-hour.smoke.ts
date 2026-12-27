@@ -20,7 +20,7 @@ import { Status } from '../src/ui/Status.tsx';
 import { afterNext, HELLOS, helloFrom, passingBy, recapDue } from '../src/ui/welcome.ts';
 import { practiceSet } from '../assets/gentle/quiz.ts';
 import { flagOfTip, tipNow, TIPS } from '../src/ui/first-tips.ts';
-import { lookOf, pass, REST_MS, SHOW_MS, START, type Hint } from '../src/ui/walk-tip.ts';
+import { lookOf, pass, REST_MS, SHOW_MS, START, TIP, walks, type Hint } from '../src/ui/walk-tip.ts';
 import { gauge } from '../src/ui/gauge.ts';
 import '../src/ui/packs-all.ts';
 
@@ -115,6 +115,10 @@ test('走路提示十秒淡掉，站著不動一陣子才再說一次，之後�
   h = run(run(h, REST_MS - 1000), 500, true); expect(lookOf(run(h, REST_MS - 1000))).toBeNull();
   h = run(h, REST_MS); expect(lookOf(h)).toBe('show');
   expect(lookOf(run(h, SHOW_MS + REST_MS * 5))).toBeNull();
+});
+test('自己走過，或序章讀完了，就不再教走路；剛翻開的書還要教', () => {
+  const p = fresh().progress, first = homeZone.story, read = (ending: string | null) => ({ ...p, story: { [first]: { beat: 0, at: null, ending, turns: [] } } });
+  expect([walks(p, first), walks({ ...p, flags: [TIP] }, first), walks(read(null), first), walks(read('end'), first)]).toEqual([false, true, false, true]);
 });
 test('第一場的提示最多三句，各說一次；贏過以後就沒有', () => {
   const s = fresh(), say = (save: SaveData, answers: number, right: number) => tipNow(save, 4, { answers, right })?.id;

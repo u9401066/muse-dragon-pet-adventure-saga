@@ -1,6 +1,12 @@
 /** 「手指按住畫面拖動」什麼時候出現：十秒後淡掉；之後站著不動一陣子，再提醒一次，就不再說（docs/ui-kit.md「走路介面」） */
 import { useEffect, useRef, useState } from 'react';
+import type { SaveData } from '../save/types.ts';
 import { on, stick } from './world/link.ts';
+
+/** 走過路的旗標；讓帶路走過幾次也算會走 */
+export const TIP = 'tip-walk', RIDES = 3;
+/** 不必再教走路：自己走過、帶路走過幾次，或第一段主線（first）讀完了 */
+export const walks = ({ flags, story }: Pick<SaveData['progress'], 'flags' | 'story'>, first: string): boolean => flags.includes(TIP) || !!story[first]?.ending;
 
 export const SHOW_MS = 10_000, REST_MS = 40_000, FADE_MS = 700, TIMES = 2;
 export interface Hint { /** 出現過幾次 */ times: number; /** 這一次出現了多久 */ shown: number; /** 站著不動多久 */ still: number; on: boolean }

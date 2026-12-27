@@ -10,7 +10,7 @@ import { her } from './knight.ts';
 
 export interface Keeping { where: Backend['where']; slot: number; state: BookState; /** 手上這一份有一格不對，寫不進去 */ flawed: boolean; savedAt: string; onSave: () => Promise<boolean>; onLeave: () => void }
 const WHERE = { cloud: '你的帳號，換手機也能接著玩', device: '這臺裝置的瀏覽器', none: '這裡無法保存，關掉頁面就會重來' };
-const STATE = { saved: '已存好', saving: '正在寫…', failed: '還沒存好，會自動再試', conflict: '另一臺裝置有新的進度', newer: '這一頁還是舊版的遊戲，先不寫進去' };
+const STATE = { saved: '已存好', saving: '正在寫…', failed: '還沒存好，會自動再試', conflict: '另一份有新的進度', newer: '這一頁還是舊版的遊戲，先不寫進去' };
 
 const FLAWED = '有一個地方記錯了，先不寫進去';
 

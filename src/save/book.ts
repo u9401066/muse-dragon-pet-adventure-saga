@@ -11,8 +11,8 @@ export interface Backend {
   read(slot: number): Promise<unknown>;
   write(slot: number, save: SaveData): Promise<void>;
   remove(slot: number): Promise<void>;
-  /** 要蓋過讀不懂或較新的原文以前，先把它另外收好；收不好要丟出錯誤，就不會蓋過去 */
-  aside?(slot: number, raw: unknown): Promise<void>;
+  /** 要蓋過讀不懂或較新的原文以前，先把它另外收好；收不好要丟出錯誤，就不會蓋過去。沒有地方收的要明白寫 null */
+  aside: ((slot: number, raw: unknown) => Promise<void>) | null;
   /** 有這個方法時就不用 write：送出一批動作，回傳伺服器結算後的存檔（settleBatch） */
   send?(slot: number, batch: Batch): Promise<unknown>;
 }
@@ -30,6 +30,10 @@ export class Book {
   savedAt: string;
   /** 別台裝置存下的版本，等玩家選擇 */
   other: SaveData | null = null;
+  /** 選過「用這裡的」，還沒寫進去，另一份又往後翻了：要請孩子再選一次 */
+  again = false;
+  /** 孩子答應蓋過的那一份，是哪一本書；寫成功就清掉 */
+  private over: string | null = null;
   /** 手上這一份有哪幾格不合格；不合格就不寫，存著的還是上一次好的那份 */
   flaws: string[] = [];
   /** 連續幾次沒存進去 */
@@ -104,7 +108,7 @@ export class Book {
       if (this.flaws.length) throw new Error(`這幾格不合格，沒有蓋掉上一次存好的：${this.flaws.join('；')}`);
       this.sent = sent;
       await this.backend.write(this.slot, next);
-      this.rev++; this.savedAt = sent; this.wrote = true; this.missed = 0;
+      this.rev++; this.savedAt = sent; this.wrote = true; this.missed = 0; this.over = null;
       this.set('saved');
     } catch (e) {
       console.warn('存檔失敗，稍後重試', e);
@@ -124,12 +128,17 @@ export class Book {
       await this.backend.aside(this.slot, raw);
     }
     if (!stored) this.rev = Math.max(this.rev, tag.rev);
+    // 這一格換成另一本書了（在別的分頁刪掉再開新的）：新書的 rev 比較小，光比 rev 會默默蓋掉
+    else if (this.replaced(stored) && stored.sync.book !== this.over) return this.ask(stored);
     else if (stored.sync.rev > this.rev) {
       if (stored.sync.updatedAt === this.sent) this.rev = stored.sync.rev;
-      else { this.other = stored; this.set('conflict'); return false; }
+      else return this.ask(stored);
     }
     return true;
   }
+  /** 存著的那一份是另一本書，不是這一本的別的進度 */
+  replaced(stored: SaveData): boolean { return !!stored.sync.book && !!this.save.sync.book && stored.sync.book !== this.save.sync.book; }
+  private ask(stored: SaveData): false { this.again = this.over !== null; this.other = stored; this.set('conflict'); return false; }
   /** 重新整理過還是舊版時，孩子可以用這一版接著寫；較新的那一份會先收好 */
   async goOn(): Promise<void> {
     if (this.state !== 'newer') return;
@@ -139,7 +148,7 @@ export class Book {
   /** 衝突時選擇保留這台裝置的進度，蓋過另一份 */
   async keepMine(): Promise<void> {
     if (!this.other) return;
-    this.rev = this.other.sync.rev; this.other = null; this.dirty = true; this.state = 'saving';
+    this.rev = this.other.sync.rev; this.over = this.other.sync.book; this.other = null; this.dirty = true; this.state = 'saving';
     await this.flush();
   }
   close(): void { clearTimeout(this.timer); }

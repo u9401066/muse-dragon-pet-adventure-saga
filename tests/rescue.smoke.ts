@@ -1,5 +1,6 @@
 /** 出錯以後：地圖跳過壞掉的一格、出錯頁先存再說話、原文收得好、錯誤只留在這臺裝置（docs/save-vault.md） */
 import { afterEach, describe, expect, spyOn, test } from 'bun:test';
+import { readFileSync } from 'node:fs';
 import { createElement as h } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Book, type Backend } from '../src/save/book.ts';
@@ -25,7 +26,7 @@ for (const m of mute) m.mockImplementation(() => {});
 
 const shelf = (how: 'ok' | 'full' | 'hang', where: Backend['where'] = 'device') => {
   const wrote: SaveData[] = [];
-  const book = new Book({ where, read: async () => null, remove: async () => {}, write: async (_, s) => { if (how === 'full') throw new Error('滿了'); if (how === 'hang') await new Promise(() => {}); wrote.push(s); } }, 1, defaultSave(), content, () => {}, undefined, 60_000);
+  const book = new Book({ where, aside: null, read: async () => null, remove: async () => {}, write: async (_, s) => { if (how === 'full') throw new Error('滿了'); if (how === 'hang') await new Promise(() => {}); wrote.push(s); } }, 1, defaultSave(), content, () => {}, undefined, 60_000);
   return { book, wrote };
 };
 
@@ -58,6 +59,13 @@ describe('遊戲迴圈', () => {
     for (let t = 0; t < 5; t++) loop.callback(t, 16);
     expect(drawn).toBe(4);
   });
+  test('遊戲一做出來就接上保護，真的放棄時會叫出錯頁', () => {
+    const code = readFileSync('src/ui/world/index.ts', 'utf-8'), made = code.indexOf('new Phaser.Game('), on = code.search(/^ *guardLoop\(game\.loop\b.*emit\('lost'\)\);$/m);
+    expect(made).toBeGreaterThan(0); expect(on).toBeGreaterThan(made);
+    // 中間不能等別的事，等的時候已經在畫了
+    expect(code.slice(made, on)).not.toContain('await');
+    expect(readFileSync('src/ui/useWalk.ts', 'utf-8')).toMatch(/on\('lost', .*setLost\(true\)/);
+  });
 });
 
 describe('出錯頁', () => {
@@ -70,7 +78,7 @@ describe('出錯頁', () => {
   });
   test('另一個分頁先存了：照實說，也不會說成「再存一次」就好', async () => {
     let stored: SaveData | null = null;
-    const b: Backend = { where: 'device', read: async () => stored, write: async (_, s) => { stored = structuredClone(s); }, remove: async () => {} };
+    const b: Backend = { where: 'device', read: async () => stored, write: async (_, s) => { stored = structuredClone(s); }, remove: async () => {}, aside: null };
     const open = () => new Book(b, 0, defaultSave(), content, () => {}, undefined, 60_000), mine = open(), theirs = open();
     await theirs.saveNow(); mine.act({ type: 'sound', on: false });
     expect([await lastSave(mine), mine.state, await lastSave(mine)]).toEqual(['conflict', 'conflict', 'conflict']);
@@ -118,7 +126,7 @@ test('重新整理過還是同一版，才給「先用這一版」；換了版�
 
 describe('原文', () => {
   test('原文收不起來就不刪；帶走以後說要刪才真的刪。好的書照刪', async () => {
-    const gone: number[] = [], b: Backend = { where: 'device', read: async () => null, write: async () => {}, remove: async (n) => { gone.push(n); } };
+    const gone: number[] = [], b: Backend = { where: 'device', read: async () => null, write: async () => {}, remove: async (n) => { gone.push(n); }, aside: null };
     const torn = { broken: true as const, raw: '{"player":', later: false };
     plug(true);
     expect([await dropBook(b, 0, torn), gone]).toEqual([false, []]);

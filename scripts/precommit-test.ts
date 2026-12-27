@@ -47,6 +47,9 @@ const RULES: Rule[] = [
   { pattern: /^(src\/questions|data\/questions|data\/examples)\//, label: '題庫', tests: ['./tests/content.smoke.ts'], validateJson: true },
   { pattern: /^(src\/save|dev-saves|server\/src\/db)\//, label: '存檔', tests: ['./tests/save.smoke.ts', './tests/save-safety.smoke.ts', './tests/engine.edge.ts'] },
   { pattern: /^(src\/(save\/|engine\/(retell|quest|trigger)|ui\/(Safe|Sheets|Title|Carry|Take|Record|mishaps|peek|loop-guard|held|vault|storage|useShelf|useStory))|scripts\/legacy-save|tests\/(rescue|save-safety))/, label: '存檔安全與出錯頁', tests: ['./tests/save-safety.smoke.ts', './tests/rescue.smoke.ts', './tests/storage.smoke.ts'] },
+  { pattern: /^src\/ui\/world\/index/, label: '遊戲迴圈的保護', tests: ['./tests/rescue.smoke.ts'] },
+  { pattern: /^(src\/(save\/|ui\/(vault|Carry|storage)|content\/questions)|dev-saves\/midgame|tests\/(carry|keep))/, label: '搬存檔與保險箱', tests: ['./tests/carry.smoke.ts', './tests/keep.smoke.ts'] },
+  { pattern: /^(src\/(ui\/(realm|world\/props)|engine\/trace)\.ts|src\/content\/traces\/)/, label: '後來才出現的鎮民', tests: ['./tests/faces.smoke.ts'] },
   { pattern: /^(assets\/map\/(daylight|memory|motion|horizon|atlas|continuity)|assets\/items\/learning|src\/ui\/world)\//, label: '天色、回音與地景', tests: ['./assets/map/daylight/daylight.smoke.ts', './assets/map/memory/echoes.smoke.ts', './assets/map/motion/shore.smoke.ts', './assets/map/horizon/terrain.smoke.ts', './assets/map/atlas/atlas.smoke.ts', './assets/map/continuity/set.smoke.ts', './assets/items/learning/practice.smoke.ts'] },
   { pattern: /^(src\/ui\/(aims|Tasks|Journal|Practice|content|realm|Changes)|src\/engine\/(quest|steady|made)|data\/curriculum\.json|tests\/(board|practice))/, label: '任務頁與練習', tests: ['./tests/board.smoke.ts', './tests/practice.smoke.ts'] },
   { pattern: /^(src\/ui\/(aims|content|realm)|src\/engine\/(quest|steady|made))/, label: '世界的痕跡', tests: ['./tests/trace.smoke.ts'] },
@@ -88,6 +91,13 @@ const RULES: Rule[] = [
   // 共用型別/schema 變更：受影響模組全部（仍不跑無關模組）
   { pattern: /^(package\.json|tsconfig\.json)$/, label: '共用設定', tests: ['./tests/engine.smoke.ts', './tests/save.smoke.ts'] },
 ];
+
+/** 還沒登記在哪條規則裡、只有改到測試本身才會跑的。只可以變少：登記好就從這裡拿掉 */
+const LOOSE = new Set(`bank breath chart check-quests closing clues coda company crest curriculum docs ferry-motion finds folk gait hearts layout names notes novel
+  plots reach react road sky study trigger voice`.split(/\s+/));
+/** tests/ 裡沒有登記的測試：沒有登記，改壞了也沒有人知道 */
+const listed = new Set(RULES.flatMap((r) => r.tests));
+const stray = readdirSync('tests').filter((f) => /\.(smoke|edge)\.ts$/.test(f) && LOOSE.has(f.split('.')[0]!) === listed.has(`./tests/${f}`));
 
 /**
  * 不必登記就會跑的測試：改到的測試檔本身，以及 assets/ 裡離那個檔最近的測試（同一夾，沒有就往上找）。
@@ -157,6 +167,9 @@ function dangling(files: readonly string[]): string[] {
     }
   }
   return [...out];
+}
+if (stray.length && codeFiles.some((f) => /^(tests\/|scripts\/precommit-test)/.test(f))) {
+  console.error(`[precommit] 沒過：這幾支測試要登記在 scripts/precommit-test.ts 的一條規則裡，改到哪些檔才會跑；已經登記的，從 LOOSE 拿掉\n  ${stray.join('\n  ')}`); process.exit(1);
 }
 const broken = dangling(codeFiles);
 if (broken.length) { console.error(`[precommit] 沒過：檔案刪掉或改名了，還有程式引用舊檔名\n  ${broken.join('\n  ')}`); process.exit(1); }

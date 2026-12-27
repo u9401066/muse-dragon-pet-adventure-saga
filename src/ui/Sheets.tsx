@@ -11,6 +11,7 @@ import { UNKEPT, type Fault } from './edition.ts';
 import { useReopen } from './Renewed.tsx';
 import { refreshing, tried as triedOnce } from './stale-page.ts';
 import { Take } from './Take.tsx';
+import { placeOf } from './Title.tsx';
 import type { Wait } from './useNotice.ts';
 import type { Play } from './usePlay.ts';
 
@@ -51,12 +52,19 @@ export function Waiting({ wait: { retry, fault = 'net', why }, onLater }: { /** 
     {open && <div className="row"><button type="button" className="go" onClick={press}>重新打開</button></div>}</section>;
 }
 
-export const Conflict = ({ mine, other, onMine, onOther }: { mine: SaveData; other: SaveData; onMine: () => void; onOther: () => void }) =>
-  <section className="sheet low top" data-back="hold"><h2>另一臺裝置有新的進度</h2>
-    <p>這本書在另一臺裝置上又往後翻了。要從哪一份繼續？沒選的那一份會被蓋掉。</p>
-    <p className="soft">這裡：{levelOf(mine.dragon.xp)} 級　另一份：{levelOf(other.dragon.xp)} 級</p>
-    <div className="row"><button type="button" className="quiet" onClick={onMine}>用這裡的</button>
+const whenOf = (iso: string) => new Date(iso).toLocaleString('zh-TW', { month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+/** 存著的那一份比較新，或根本是另一本書：讓孩子看清楚兩份各在哪裡，再選 */
+export function Conflict({ book, here, onOther }: { book: Book; /** 現在在哪裡 */ here: string; onOther: () => void }) {
+  const { save, other } = book;
+  if (!other) return null;
+  const swapped = book.replaced(other), line = (s: SaveData, place: string, at: string) => <>{levelOf(s.dragon.xp)} 級，在{place}，<span style={{ whiteSpace: 'nowrap' }}>{whenOf(at)}存的</span></>;
+  return <section className="sheet low top" data-back="hold"><h2>{swapped ? '這個位置換成另一本書了' : '另一份有新的進度'}</h2>
+    {book.again && <p role="status"><b>另一份剛剛又往後翻了，請再選一次。</b></p>}
+    <p>{swapped ? '這一格後來放了另一本書。要留下哪一本？' : '這本書在另一個分頁或另一臺裝置上又往後翻了。要從哪一份繼續？'}沒選的那一份會被蓋掉。</p>
+    <p className="soft">這裡：{line(save, here, book.savedAt)}<br />另一份：{line(other, placeOf(other), other.sync.updatedAt)}</p>
+    <div className="row"><button type="button" className="quiet" onClick={() => void book.keepMine()}>用這裡的</button>
       <button type="button" className="go" onClick={onOther}>用另一份</button></div></section>;
+}
 
 /** 這一頁是舊版，存著的那一本是新版寫的：先不寫，請人重新整理。整理過還是一樣，才讓孩子選擇接著寫 */
 export function Newer({ onGoOn }: { onGoOn: () => void }) {

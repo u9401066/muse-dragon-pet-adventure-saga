@@ -38,7 +38,10 @@ async function cloud(host: Host): Promise<Backend | null> {
 function device(): Backend | null {
   try {
     localStorage.setItem('dragon-test', '1'); localStorage.removeItem('dragon-test');
-  } catch { return null; }
+  } catch {
+    // 滿到連幾個字都寫不進去，架上的書還讀得到：照樣用裝置，寫不進去由紙條說。讀也讀不到、或一本書都沒有，才放在記憶體裡，封面會先說存不起來
+    try { if (Array.from({ length: SLOTS }, (_, i) => localStorage.getItem(key(i))).every((t) => t === null)) return null; } catch { return null; }
+  }
   return {
     where: 'device',
     read: async (slot) => { const t = localStorage.getItem(key(slot)); if (t === null) return null; /* 壞掉的原文照樣交出去，由讀檔那一步認出來，不拖累另外兩本 */ try { return JSON.parse(t) as unknown; } catch { return t; } },
@@ -52,7 +55,7 @@ function device(): Backend | null {
 }
 function memory(): Backend {
   const m = new Map<number, unknown>();
-  return { where: 'none', read: async (s) => m.get(s) ?? null, write: async (s, v) => { m.set(s, plain(v)); }, remove: async (s) => { m.delete(s); } };
+  return { where: 'none', read: async (s) => m.get(s) ?? null, write: async (s, v) => { m.set(s, plain(v)); }, remove: async (s) => { m.delete(s); }, aside: null };
 }
 
 export async function openBackend(): Promise<Backend> {

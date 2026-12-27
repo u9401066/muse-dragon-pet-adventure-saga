@@ -15,6 +15,7 @@ import { flawsOf, parseSave, tagOf } from '../src/save/schema.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { crops, quests, scriptOf, tales, zones } from '../src/ui/content.ts';
 import { Recap } from '../src/ui/Recap.tsx';
+import { Conflict } from '../src/ui/Sheets.tsx';
 import { helloFrom, passingBy, recapDue } from '../src/ui/welcome.ts';
 import '../src/ui/packs-all.ts';
 
@@ -45,7 +46,7 @@ function shelf(start: unknown = null, keepsAside = true) {
   const backend: Backend = {
     where: 'device', read: async () => box.v, remove: async () => { box.v = null; },
     write: async (_, d) => { if (box.fail-- > 0) throw new Error('滿了'); box.writes++; box.v = copy(d); },
-    ...(keepsAside ? { aside: async (_: number, raw: unknown) => { box.aside.push(raw); } } : {}),
+    aside: keepsAside ? async (_, raw) => { box.aside.push(raw); } : null,
   };
   let tick = 1;
   const open = (s: SaveData) => new Book(backend, 0, s, none, () => {}, () => new Date(T0 + 1000 * tick++), 60_000);
@@ -145,6 +146,51 @@ describe('最後由哪一版寫的', () => {
     const s = full(); expect(await unpackSave(JSON.stringify(s))).toEqual(parseSave(copy(s)));
     hush(); await expect(unpackSave('{"player":')).rejects.toThrow('打不開');
   });
+});
+
+describe('同一格換成另一本書', () => {
+  /** 分頁甲刪掉第 1 本再開新的一本，分頁乙還開著原來那本 */
+  const swap = async () => {
+    const { box, open } = shelf(), old = open(full());
+    for (let i = 0; i < 5; i++) { old.act({ type: 'tick' }); await old.saveNow(); }
+    box.v = null;
+    const fresh = open(defaultSave('新書', 3, new Date(T0))); await fresh.saveNow();
+    return { box, old, fresh };
+  };
+  test('舊分頁再存：不管 rev 誰大，都先問，新書還在；選了才蓋過去，換新書那一頁來問', async () => {
+    const { box, old, fresh } = await swap();
+    old.act({ type: 'sound', on: false });
+    expect([await old.saveNow(), old.state, old.replaced(old.other!), old.again, parseSave(box.v).player.name, parseSave(box.v).sync.rev]).toEqual([false, 'conflict', true, false, '新書', 1]);
+    await old.keepMine();
+    expect([old.state, parseSave(box.v).player.name]).toEqual(['saved', '測試']);
+    expect([await fresh.saveNow(), fresh.state]).toEqual([false, 'conflict']);
+    // 上次答應過的不算數：又換成新書，要再問一次
+    await fresh.keepMine();
+    expect([await old.saveNow(), old.state]).toEqual([false, 'conflict']);
+    old.close(); fresh.close();
+  });
+  test('答應蓋過以後一時寫不進去：再試的時候不重問', async () => {
+    hush();
+    const { box, old, fresh } = await swap();
+    await old.saveNow(); box.fail = 1; await old.keepMine();
+    expect([old.state, await old.saveNow(), parseSave(box.v).player.name]).toEqual(['failed', true, '測試']);
+    old.close(); fresh.close();
+  });
+});
+
+test('按「用這裡的」以前另一份又往後翻：先不蓋過去，說清楚請再選一次；紙條寫得出兩份各在哪裡、什麼時候存的', async () => {
+  const { box, open } = shelf(copy(full())), mine = open(full()), theirs = open(full());
+  await theirs.saveNow(); await mine.saveNow();
+  const page = () => renderToStaticMarkup(h(Conflict, { book: mine, here: '石磨鎮', onOther: () => {} }));
+  expect([mine.state, mine.again]).toEqual(['conflict', false]);
+  expect(page()).not.toContain('請再選一次');
+  expect(page()).toMatch(/這裡：\d+ 級，在石磨鎮，.*12月24日.*存的.*另一份：\d+ 級，在長明城，.*12月24日.*存的/);
+  await theirs.saveNow(); await mine.keepMine();
+  expect([mine.state, mine.again, parseSave(box.v).sync.rev]).toEqual(['conflict', true, 2]);
+  expect(page()).toContain('另一份剛剛又往後翻了，請再選一次');
+  await mine.keepMine();
+  expect([mine.state, parseSave(box.v).sync.rev]).toEqual(['saved', 3]);
+  mine.close(); theirs.close();
 });
 
 test('連續三次存不進去才算卡住，一存成功就解除', async () => {
