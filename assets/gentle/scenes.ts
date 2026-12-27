@@ -17,7 +17,7 @@ import reef from '../map/horizon/turnback-reef.webp';
 
 // 避免借別頁的人物、道具或結局當插圖，改看故事發生地。直接沿用城鎮遠景，沒有新增圖檔。
 const horizon = new Map([
-  ['chime-watch',chime], ['three-lamps-harbor',port], ['millstone',mill], ['thunder-cliff',cliff],
+  ['evening-bell',chime], ['chime-watch',chime], ['three-lamps-harbor',port], ['millstone',mill], ['thunder-cliff',cliff],
   ['turnback-reef',reef], ['sealed-library',library], ['silent-granary',snow], ['everlight-tower',crown],
   ['crossroads-inn',inn], ['east-post',post], ['seven-wells',snow], ['east-bridge',bridge], ['old-ferry',bridge],
   ['road-tower',bridge], ['tide-tower',port], ['star-tower',snow], ['scale-tower',crown], ['three-lamps',port], ['windcut',chime], ['whisperwood',inn], ['silver-ridge',cliff],

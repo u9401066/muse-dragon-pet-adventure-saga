@@ -1,5 +1,8 @@
 /** 已核對的支線插圖中，這些畫面在安心模式改用當地遠景。 */
 export const side = new Set([
+  'q5-nobody-crosses--t02', // 巨人的臉懸在橋上
+  'q4-moth-day-off--t01', // 月光下張開雙翅的大蛾
+  'q5-nobody-crosses--t01', // 客棧內的空盔甲
   'q6-house-with-no-door--a01', // 屋頂上被風吹起的空衣服像無頭人影
   'q5-empty-shoulders--t01', // 石巨人俯身靠近孩子
   'q3-griffin-landing--t01', // 大樹長出人臉，靠近孩子們

@@ -1,5 +1,5 @@
 diff --git a/src/ui/Plate.tsx b/src/ui/Plate.tsx
-index ee1e99fa..31838196 100644
+index ee1e99fa..e94a79ec 100644
 --- a/src/ui/Plate.tsx
 +++ b/src/ui/Plate.tsx
 @@ -19,12 +19,11 @@ function PageImage({ src }: { src: string }) {
@@ -21,7 +21,7 @@ index ee1e99fa..31838196 100644
 +        {plate.ink}
        </svg>
      </span>;
-@@ -32,2 +31,22 @@ function PageImage({ src }: { src: string }) {
+@@ -32,2 +31,27 @@ function PageImage({ src }: { src: string }) {
    return url ? <img className="plate" src={url} alt="" /> : <div className="plate wait" aria-hidden="true" />;
  }
 +
@@ -42,5 +42,10 @@ index ee1e99fa..31838196 100644
 +    alt: '妮可摸著椅背補板上刻得很深的「妮可」兩字。',
 +    ink: <text transform="matrix(1 -.09 -.2 1.35 693 372)" textAnchor="middle" fontSize="44" fontWeight="bold"
 +      fill="#402016" style={{ fontFamily: 'var(--kai)', textShadow: '1px 2px 1px #ffda9a' }}>妮可</text>,
++  };
++  if (src.includes('q4-thirty-seven-names--d02.')) return {
++    alt: '戴夫歪著頭看車篷，整面只寫著「戴夫」兩字。',
++    ink: <text x="540" y="273" textAnchor="middle" fill="#36241c" opacity=".9" fontSize="226" fontWeight="bold"
++      style={{ fontFamily: 'var(--kai)' }}>戴夫</text>,
 +  };
 +}
