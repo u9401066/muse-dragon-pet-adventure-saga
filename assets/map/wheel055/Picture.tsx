@@ -1,3 +1,5 @@
+import { useEffect, useState } from 'react';
+import { urlNow, urlOf } from '../../../src/ui/bundle.ts';
 import loose from './loose.webp';
 import mended from './mended.webp';
 import rain0 from './rain0.webp';
@@ -37,13 +39,20 @@ export const pictures: Readonly<Partial<Record<string, readonly [string, string]
   'three-lamps-harbor/nets/2': [nets2, '削好的木片放在漁網旁，寬度剛好是一格。'],
 };
 
-export function Picture({ id, book = false }: { id: string; book?: boolean }) {
-  const picture = pictures[id];
-  if (!picture) return null;
+export function Picture({ id }: { id: string; book?: boolean }) {
+  const picture = pictures[id], src = picture?.[0], [shown, setShown] = useState<{ src: string; url: string | null }>();
+  useEffect(() => {
+    if (!src) return;
+    let live = true;
+    // 十七張合成一包；圖沒送到就不放，話照樣讀得到
+    urlOf(src).then((url) => { if (live) setShown({ src, url }); }, () => { if (live) setShown({ src, url: null }); });
+    return () => { live = false; };
+  }, [src]);
+  if (!picture || !src) return null;
+  const url = shown?.src === src ? shown.url : urlNow(src);
+  if (url === null) return null;
   return <div className="talk-picture">
-    <img src={picture[0]} width={640} height={320} alt={picture[1]}
-      loading={book ? 'lazy' : 'eager'} decoding="async"
-      onError={e => { e.currentTarget.parentElement!.hidden = true; }} />
-    {id === 'millstone/wheel/0' && <span aria-hidden="true">喀！</span>}
+    {url ? <img src={url} width={640} height={320} alt={picture[1]} decoding="async" /> : <div className="wait" style={{ aspectRatio: '2 / 1' }} aria-hidden="true" />}
+    {url && id === 'millstone/wheel/0' && <span aria-hidden="true">喀！</span>}
   </div>;
 }
