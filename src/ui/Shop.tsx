@@ -27,7 +27,7 @@ export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone:
   const stock = stockOf(shop, zone).flatMap((id) => { const i = itemById(id); return i ? [i] : []; });
   const kinds = KINDS.filter(([k]) => k === 'all' || stock.some((i) => i.kind === k)), local = shop.local?.[zone] ?? [], { tempered, lifted } = save.progress;
   /** 買之前先看得到身上那件，不必來回翻行囊 */
-  const against = (i: Item): string | null => { if (i.kind !== 'gear') return null; const id = save.equipment[i.slot]; if (id === i.id) return '已經穿在身上了。'; const w = id ? forged(itemById(id), tempered) : undefined; return w ? `現在用的是${w.kind === 'gear' && w.curse && !cursed(w, lifted) ? w.curse.trueName : w.name}：${describe(w)}` : '這個位置還空著。'; };
+  const against = (i: Item): string | null => { if (i.kind !== 'gear') return null; const id = save.equipment[i.slot]; if (id === i.id) return '已經穿在身上了。'; const w = id ? forged(itemById(id), tempered) : undefined; return w ? `現在用的是${w.kind === 'gear' && w.curse && !cursed(w, lifted) ? w.curse.trueName : w.name}：${describe(w)}。` : '這個位置還空著。'; };
   const mine = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i?.price && count > 0 ? [{ i, count }] : []; });
   const run = (a: GameAction, done: string) => { const { refused } = act(a); setSay(refused ? NO[refused] ?? '現在還不能這樣做。' : done); };
   if (deal) return (<>

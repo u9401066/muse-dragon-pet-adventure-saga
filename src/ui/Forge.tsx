@@ -11,8 +11,13 @@ import { urlNow } from './bundle.ts';
 import { SHEETS } from './world/props.ts';
 import { memory } from './knight.ts';
 
-/** 外框看得出做到哪一步：平常方框、打磨削角、刻銘盾尖 */
-const FINISH = ['plain', 'polished', 'engraved', 'engraved'] as const;
+/** 外框看得出做到哪一步：平常方框、打磨削角、刻銘盾尖、鑲邊多一圈寬金邊 */
+export const FINISH = ['plain', 'polished', 'engraved', 'edged'] as const;
+/** 剛打完第幾次，鐵砧就演哪一種 */
+export const WORK = ['polish', 'engrave', 'edge'] as const;
+/** 這一件打到哪裡了，還能不能再打 */
+export const standing = (g: Gear, times: number): string =>
+  times === 0 ? '還沒有打磨過。' : times === 1 ? '打磨過一次，還可以刻銘。' : forgeNext(g, times) ? '刻過銘了。這件的料子厚，還可以鑲一道邊。' : times === 3 ? '邊也鑲好了。已經是最好的樣子了。' : '刻過銘了。已經是最好的樣子了。';
 
 export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAction) => Result; onClose: () => void }) {
   const [id, setId] = useState<string | null>(null);
@@ -34,9 +39,9 @@ export function Forge({ save, act, onClose }: { save: SaveData; act: (a: GameAct
     <section className="sheet bag forge">
       <div className="top"><h2>{nameOf(one)}</h2><span className="coins">{save.player.coins} 銅幣</span></div>
       <div className="scroll">
-        {done && anvil && <p className="hammer"><AnvilWork action={times === 1 ? 'polish' : 'engrave'} anvil={anvil} /></p>}
+        {done && anvil && <p className="hammer"><AnvilWork action={WORK[times - 1]!} anvil={anvil} /></p>}
         <article className="item"><ItemFrame state={FINISH[times]!} name={nameOf(one)}><ItemIcon item={one} /></ItemFrame><div><b>{perkText(forged(one, tempered))}</b>
-          <p className="soft">{done ?? (times === 0 ? '還沒有打磨過。' : times === 1 ? '打磨過一次，還可以刻銘。' : need ? '刻過銘了。這件的料子厚，還可以鑲一道邊。' : times === 3 ? '邊也鑲好了。已經是最好的樣子了。' : '刻過銘了。已經是最好的樣子了。')}</p></div></article>
+          {done && <p className="soft">{done}</p>}<p className="soft">{standing(one, times)}</p></div></article>
         {need && !done && <>
           {cap && <p className="warn">搭配現在這身裝備，這項能力已達上限。換掉其他裝備後，強化才會有差別，可以先把材料留著。</p>}
           {one.perk.kind === 'time' && save.settings.time === 'off' && <p>開啟計時後才會多出作答時間。</p>}

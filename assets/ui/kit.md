@@ -55,11 +55,11 @@ import { AnvilWork, BuffIcon, ChapterCard, Combo, CompareMark, ItemFrame, Loadin
 
 | 元件 | 接法 |
 |---|---|
-| `ItemFrame` | 放入 `.item` 首欄，包住原有的 `ItemIcon` 或 `img`。平常 `plain` 方框、打磨 `polished` 削角、刻銘 `engraved` 盾尖、詛咒 `cursed` 棘齒、當地 `local` 圓徽。預設 44px，大圖可在父層設定 `--c17-item-size`。 |
+| `ItemFrame` | 放入 `.item` 首欄，包住原有的 `ItemIcon` 或 `img`。平常 `plain` 方框、打磨 `polished` 削角、刻銘 `engraved` 盾尖、鑲邊 `edged` 盾尖加寬金邊、詛咒 `cursed` 棘齒、當地 `local` 圓徽。預設 44px，大圖可在父層設定 `--c17-item-size`。 |
 | `CompareMark` | 同欄位裝備比較，由宿主傳入 `better`、`worse`、`same`。空位或無法直接比較時不放。 |
 | `BuffIcon` | 32×32，餘燼 `ember`、夥伴幫忙 `friend`、肚子餓 `hungry`、吃飽 `full`、詛咒 `curse`。在旅伴牌現有圖欄或開戰說明旁使用，不另佔地圖上的操作區。 |
 | `Combo` | 只傳 2、3、5。放在 `.battle` 的直接子層，作答演出時掛上，演出結束時移除。徽章置於戰場內，不攔截觸控。 |
-| `AnvilWork` | `polish` 打磨、`engrave` 刻銘。確認動作成功後與 `clang` 同時開始，三次接觸在 0、320、640 毫秒。使用 `map/prop-road-anvil.webp`，一秒後保留靜態結果，重播時換 `key`。 |
+| `AnvilWork` | `polish` 打磨、`engrave` 刻銘、`edge` 鑲邊。確認動作成功後與 `clang` 同時開始，三次接觸在 0、320、640 毫秒。使用 `map/prop-road-anvil.webp`，一秒後保留靜態結果，重播時換 `key`。 |
 | `ChapterCard` | 放在有高度的獨立頁內，由宿主負責前進。地標用 `maps/depth/<地點>.webp` 的透明建築圖。 |
 | `Loading` | 使用 `map/dragon-side.webp` 原尺寸與腳底留白。預設畫墨線地圖，有已載入的地圖分塊可傳 `mapTile`。諺語由劇本傳入。 |
 

@@ -59,7 +59,7 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
         <DragonXP size="companion" xp={dragon.xp} before={before} />
         <Bar label="飽食" value={dragon.needs.hunger} warn /><Bar label="精神" value={dragon.needs.energy} warn /><Bar label="心情" value={dragon.needs.mood} warn /><Bar label="親密" value={dragon.needs.bond} />
         <div className="row">
-          {foods.map(({ i, count, food }) => <button key={i.id} type="button" className="quiet feed" disabled={count < 1 || food.disabled} onClick={() => care('feed', '牠小口小口地吃，還抬頭看了你一眼。', i.id)}><ItemIcon item={i} alt="" />餵{i.name}<small>剩 {count}　{food.text}</small></button>)}
+          {foods.map(({ i, count, food }) => <button key={i.id} type="button" className="quiet feed" disabled={count < 1 || food.disabled} onClick={() => care('feed', '牠小口小口地吃，還抬頭看了你一眼。', i.id)}><ItemIcon item={i} alt="" />餵{i.name}<small>剩 {count}　{food.text.replaceAll(' ', '\u00a0')}</small></button>)}
         </div>
         <div className="row">
           <button type="button" className="quiet" onClick={() => care('pet', dragon.sleeping ? '牠在夢裡動了動翅膀。' : '牠閉上眼睛，尾巴輕輕拍著地。')}>摸摸牠</button>

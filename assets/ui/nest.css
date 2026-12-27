@@ -72,6 +72,8 @@
   text-wrap: balance;
 }
 .nest .row .feed:not(:only-child) img { margin: 0; }
+/* 「飽食 +25」不拆成兩行，只在全形空格換行 */
+.nest .row .feed small { word-break: keep-all; }
 .nest .scroll > .quiet, .nest .grow > .quiet { width: 100%; }
 .phone .nest .grow { padding: 10px; border-color: var(--nest-metal); }
 .nest .grow ul { padding: 0; }

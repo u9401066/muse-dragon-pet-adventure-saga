@@ -6,6 +6,8 @@ const { volumes } = planJson as Plan;
 const GRADE: Record<number, string> = { 3: '三年級', 4: '四年級', 5: '五年級', 6: '六年級', 7: '國一' };
 const wan = (n: number) => `${(n / 10000).toFixed(1)} 萬字`;
 const sum = (f: (v: Plan['volumes'][number]) => number) => volumes.reduce((n, v) => n + f(v), 0);
+/** 四種閱讀題，一種一行：名字和題數擺在一起，不用自己數第幾個 */
+const LEVELS = [['retrieve', '找出訊息'], ['infer', '推論'], ['interpret', '說明理由'], ['evaluate', '判斷好壞']] as const;
 /** 一段故事平均讀多久：每分鐘 250 字 */
 const minutes = Math.round(sum((v) => v.told) / sum((v) => v.acts) / 250 / 5) * 5;
 
@@ -20,7 +22,7 @@ export function Parents({ onTruth }: { /** 打開「真的有這種事」 */ onT
         <ul>
           <li><span>主線大約要玩</span><b>{v.hours[0]} 到 {v.hours[1]} 小時</b></li>
           <li><span>文章裡的閱讀題</span><b>{v.main.questions} 題</b></li>
-          <li><span>找訊息、推論、說明理由、判斷好壞</span><b>{v.levels.retrieve}、{v.levels.infer}、{v.levels.interpret}、{v.levels.evaluate} 題</b></li>
+          {LEVELS.map(([k, name]) => <li key={k} className="part"><span>{name}</span><b>{v.levels[k]} 題</b></li>)}
           <li><span>主線的戰鬥</span><b>{v.main.fights} 場</b></li>
           {v.sides > 0 && <li><span>自己選要不要做的故事</span><b>{v.sides} 篇・約 {wan(v.side.chars)}</b></li>}
           {v.books > 0 && <li><span>書庫裡的短文</span><b>{v.books} 篇</b></li>}

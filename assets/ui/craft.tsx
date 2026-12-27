@@ -1,7 +1,7 @@
 /** C17 第二批，動作與數值由呼叫端決定，這裡只呈現當下狀態。 */
 import type { ReactElement } from 'react'
 
-const frames = { plain: '平常', polished: '打磨過', engraved: '刻銘過', cursed: '詛咒', local: '當地才有' }
+const frames = { plain: '平常', polished: '打磨過', engraved: '刻銘過', edged: '鑲過邊', cursed: '詛咒', local: '當地才有' }
 type Finish = keyof typeof frames
 
 /** 包住原來的 ItemIcon，保留分包與墨線替代圖。 */
@@ -45,7 +45,8 @@ export function Combo({ count }: { count: 2 | 3 | 5 }) {
   </span>
 }
 
-export function AnvilWork({ action, anvil }: { action: 'polish' | 'engrave'; anvil: string }) {
+const works = { polish: '打磨', engrave: '刻銘', edge: '鑲邊' } as const
+export function AnvilWork({ action, anvil }: { action: keyof typeof works; anvil: string }) {
   return <span className="c17-work" role="status" data-work={action} key={action}>
     <svg viewBox="0 -24 164 154" aria-hidden="true">
       <image href={anvil} x="24" y="51" width="78" height="78"/>
@@ -64,8 +65,9 @@ export function AnvilWork({ action, anvil }: { action: 'polish' | 'engrave'; anv
         <circle cx="30" cy="31" r="2"/><circle cx="103" cy="39" r="1.6"/>
       </g>
       {action === 'engrave' && <path className="c17-glyph" d="m93 71 7 9-7 9-7-9Z M93 65v30" fill="#674124" stroke="#ffe595" strokeWidth="2"/>}
+      {action === 'edge' && <path className="c17-glyph" d="M87 68h20v13q0 8-10 13-10-5-10-13Z" fill="#1f3c37" stroke="#ffd76a" strokeWidth="3.5" strokeLinejoin="round"/>}
     </svg>
-    <strong>{action === 'polish' ? '打磨' : '刻銘'}</strong>
+    <strong>{works[action]}</strong>
   </span>
 }
 

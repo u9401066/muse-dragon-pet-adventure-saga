@@ -13,7 +13,7 @@ const goods = [
 
 const blade = '../items/item-breakwater-blade.webp'
 const anvil = '../map/prop-road-anvil.webp'
-const frames = [['plain','平常'], ['polished','打磨過'], ['engraved','刻銘過'], ['cursed','詛咒'], ['local','當地才有']] as const
+const frames = [['plain','平常'], ['polished','打磨過'], ['engraved','刻銘過'], ['edged','鑲過邊'], ['cursed','詛咒'], ['local','當地才有']] as const
 const effects = [['ember','餘燼'], ['friend','夥伴幫忙'], ['hungry','肚子餓'], ['full','吃飽'], ['curse','詛咒']] as const
 
 function Gallery() {
@@ -67,6 +67,7 @@ function Gallery() {
             <div className="pair works">
               <AnvilWork action="polish" anvil={anvil}/>
               <AnvilWork action="engrave" anvil={anvil}/>
+              <AnvilWork action="edge" anvil={anvil}/>
             </div>
             <button type="button" data-repeat="">再敲三下</button>
           </section>

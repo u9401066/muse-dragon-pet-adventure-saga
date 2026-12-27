@@ -101,6 +101,13 @@ describe('edge：五種氣息', () => {
     expect(apply(other.save, { type: 'win', foe: 'ox' }, day(1), content).gains.berries).toBe(1);
     expect(apply(other.save, { type: 'win', foe: 'kite' }, day(1), content).gains.berries).toBe(3);
   });
+  test('龍巢的食物：「飽食 +25」中間不換行，只在兩件事中間換行', () => {
+    const save = parseSave(JSON.parse(readFileSync('dev-saves/legacy/0.6.18.json', 'utf-8'))), html = renderToStaticMarkup(h(Nest, { head: null, save, friends: [], act: () => { throw Error('只是看'); }, onPractice: () => {}, onEvolve: () => {}, onDoors: () => {} }));
+    const lines = [...html.matchAll(/<small>(剩 .+?)<\/small>/g)].map(([, t]) => t!.split('　').slice(1));
+    expect(lines.length).toBeGreaterThan(3);
+    for (const parts of lines) for (const p of parts) expect(p).not.toContain(' ');
+    expect(readFileSync('assets/ui/nest.css', 'utf-8')).toContain('.nest .row .feed small { word-break: keep-all; }');
+  });
   test('沒有新欄位的舊存檔照常載入', () => {
     const old = JSON.parse(readFileSync('dev-saves/legacy/v2-midgame.json', 'utf-8')), now = parseSave(old);
     expect(now.dragon).toMatchObject({ name: old.dragon.name, look: 'silver', breaths: ['fire', 'wood', 'ice'], essence: { fire: 150, wood: 150, ice: 60 } });

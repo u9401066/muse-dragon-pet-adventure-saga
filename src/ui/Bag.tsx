@@ -92,6 +92,8 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
     const i = find(p.item), count = own.find((o) => o.i.id === p.item)?.count ?? 0;
     if (!i) return null;
     const gear = i.kind === 'gear' ? i : null, on = worn(i.id), old = gear && !on ? wearing(gear.slot) : undefined, bound = cursed(i, lifted);
+    // 穿在身上、又沒有別的事要說的時候是空的，不要留一條空格子
+    const notes = gear && compareGear(save, gear, itemById, sets);
     const food = i.kind === 'food' ? meal(dragon, i) : null;
     const placed = save.nest.includes(i.id), fits = gear && on ? own.filter((o) => o.i.kind === 'gear' && o.i.slot === gear.slot && o.i.id !== i.id).length : 0;
     return <Practice key={i.id} item={i} grade={save.player.grade}>
@@ -101,7 +103,7 @@ export function Bag({ save, act, onHome, homeNearby, onLift, onClose }: { save: 
       <p>{gear?.curse && !bound ? gear.curse.restored : i.text}</p>
       {i.kind === 'keepsake' && <p className="memo">{i.story}</p>}
       {bound && <p className="warn">這件裝備受了詛咒。打贏解咒戰才能找回原名。</p>}
-      {gear && <p className="compare">{compareGear(save, gear, itemById, sets)}</p>}
+      {gear && notes && <p className="compare">{notes}</p>}
       {gear?.slot === 'armor' && (on || !old) && regalia}
       {old && <p className="compare">現在穿的是{titleOf(old, lifted)}<br />{describe(old)}</p>}
       <div className="actions">
