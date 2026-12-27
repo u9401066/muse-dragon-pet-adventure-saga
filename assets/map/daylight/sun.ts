@@ -1,3 +1,4 @@
+import { lightHour, type Term } from './calendar.ts';
 /** 天色只管光影，與答題限時、存檔、失名事件各自獨立。 */
 export const skies = [
   ['auto', '跟著旅程變'], ['dawn', '清晨'], ['day', '白天'], ['dusk', '黃昏'], ['night', '夜晚'], ['real', '跟著真正的時間'],
@@ -12,6 +13,7 @@ const smooth = (n: number) => {
 
 export class Sun {
   mode: Sky = 'auto';
+  term: Term | undefined;
   /** 最近一次算出的鐘點，右上角的小天空照這個畫 */
   now: number = hours.dawn;
   private elapsed = 0;
@@ -24,7 +26,8 @@ export class Sun {
     if (this.mode !== 'auto') return hours[this.mode];
     if (still || this.reduced) return hours.day;
     if (!paused && ms > 0) this.elapsed = (this.elapsed + Math.min(100, ms)) % (24 * hourMs);
-    return (hours.dawn + this.elapsed / hourMs) % 24;
+    const hour = (hours.dawn + this.elapsed / hourMs) % 24;
+    return this.term ? lightHour(hour, this.term) : hour;
   }
 }
 export const sun = new Sun();

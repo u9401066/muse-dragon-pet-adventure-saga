@@ -1,5 +1,8 @@
 /** 一本打開的書怎麼接起來：存檔、提示、走路、進出地區、故事、戰鬥、面板。先接的不必知道後接的；畫面在 App.tsx */
-import { useState } from 'react';
+import { storyTerm } from '../../assets/map/daylight/calendar.ts';
+import { sun } from '../../assets/map/daylight/sun.ts';
+import { zones } from './content.ts';
+import { useLayoutEffect, useState } from 'react';
 import type { Backend } from '../save/book.ts';
 import { aimsOf } from './aims.ts';
 import { coverOf } from './cover.ts';
@@ -21,6 +24,11 @@ export function usePlay(given: Backend | undefined) {
   const notice = useNotice(), { tell, ready } = notice;
   const walk = useWalk({ book, tell }), { world, stage, zone, at, road } = walk;
   const aims = save ? aimsOf(save, zone) : null;
+  const term = save ? storyTerm(zones, save.progress, aims?.mainStop) : undefined;
+  useLayoutEffect(() => {
+    sun.term = term;
+    return () => { sun.term = undefined; };
+  }, [term]);
   const trip = useTravel({ walk, shelf, notice, aims, overlay, show }), { mark, goZone, fetchZone } = trip;
   const story = useStory({ shelf, notice, aims, free: trip.free, place: walk.place?.name, show }), { stand, resume } = story;
   const battle = useBattle({ world, stage, book, zone, at, road, act, tell, mark, show, goZone, fetchZone, ready, stand, resume });
