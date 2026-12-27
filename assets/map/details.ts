@@ -1,3 +1,4 @@
+import { props055 } from './props055/sheets.ts';
 import fleeceTurn from './town048/fleece-turn.webp';
 import fleeceRest from './town048/fleece-rest.webp';
 import galleyHouse from './ratio048/galley-house.webp';
@@ -204,6 +205,7 @@ export const details: Readonly<Record<string, Sheet>> = {
   'detail-galley-house': { url: galleyHouse, foot: .95, windows: [[-32, 42], [32,42]], chimney: [-45,102] },
   ...scenerySheets,
   ...errandSheets,
+  ...props055,
   // 多地仍共用早期線稿代號，依場景中的用途借用相應物件，保留原始調查點。
   'detail-sheepdog': { url: pastureDog, foot: .94 },
   'detail-sheep-a': { url: artSheepOld, scale:.226 },
@@ -421,6 +423,8 @@ export const details: Readonly<Record<string, Sheet>> = {
 
 // 同一物件取物前後或任務前後的造型都放在同一區，切換時不發新請求。
 const after: Record<string, readonly [string, string]> = {
+  'qb-cage': ['q4-quiet-bird', 'singing'],
+  'qb-vent': ['q4-quiet-bird', 'clear'],
   post: ['m3-sign-gone', 'hung'],
   'boot-armor': ['q3-left-boot-guest', 'after'],
   'big-scale': ['q3-mill-scale', 'hung'],
@@ -434,7 +438,7 @@ const after: Record<string, readonly [string, string]> = {
   'old-millstone': ['q3-not-flour', 'cross'],
 };
 export const normalKey = (key: string): string => key
-  .replace(/^detail-(mill-scale|toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor|roof-mound|glow-grass|lm-cover)-(fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1')
+  .replace(/^detail-(qb-cage|qb-vent|mill-scale|toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor|roof-mound|glow-grass|lm-cover)-(singing|clear|fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1')
   .replace(/^detail-(watch-tower|bridge-inn)-(free|soft|turned)$/, 'detail-$1');
 
 export function detailOf(o: ZoneObject, done: readonly string[] = []): string | undefined {

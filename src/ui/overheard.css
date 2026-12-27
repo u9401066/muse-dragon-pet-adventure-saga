@@ -14,3 +14,17 @@
 
 .talks details { border-top: 1px dotted rgba(75,52,22,.35); } .talks details summary { padding: .6em 0; } .talks details p { margin: .35em 0; } .talks details b { margin-right: 6px; }
 .talks summary small { margin-right: 8px; color: var(--soft); } .talks details p { padding-left: 1.1em; }
+
+/* 旅途小景和手札共用同一幅畫。矮螢幕留位置給隊伍和操作鈕。 */
+.talk-picture { position: relative; overflow: hidden; border-radius: 5px; margin: 0; }
+.talk-picture img { display: block; width: 100%; height: auto; }
+.talk-picture span { position: absolute; left: 73%; bottom: 21%; transform: rotate(-9deg); color: #ffefbd; font: bold 19px var(--kai); text-shadow: -1px -1px 1px #45260f, 1px 1px 2px #24150d, 0 0 5px #24150d; }
+.talks .talk-picture { margin: 0 auto; max-width: 460px; }
+.overheard .talk-picture { width: min(100%, 24dvh); margin-inline: auto; }
+@media (max-height: 670px), (max-height: 760px) and (max-width: 355px) {
+  .overheard .talk-picture { width: min(100%, 120px); }
+  .overheard .talk-picture span { font-size: 16px; bottom: 12%; left: calc(50% + 26px); }
+}
+@media (max-height: 520px) {
+  .overheard .talk-picture { display: none; }
+}

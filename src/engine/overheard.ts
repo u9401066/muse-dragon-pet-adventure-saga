@@ -14,11 +14,12 @@ export const TALK = {
   /** 剛走進一個地方、剛關掉面板或說到一半被打斷，先安靜一會兒 */
   settle: 6_000,
   /** 一句停在畫面上的時間：底數加上每個字 */
-  line: 1_600, perChar: 130,
+  line: 2_300, perChar: 180, minimum: 4_000, picture: 2_500,
 } as const;
 
-/** 一句話要留多久，第二句才接上（或收起來） */
-export const lineTime = (text: string): number => TALK.line + text.length * TALK.perChar;
+/** 短句也能讀完。有圖時只在第一句多留一次看圖的時間。 */
+export const lineTime = (text: string, picture = false): number =>
+  Math.max(TALK.minimum, TALK.line + text.length * TALK.perChar) + (picture ? TALK.picture : 0);
 
 /** 選定版本以後的一段話；version 是空字串時就是沒有分支的那一種 */
 export interface Said { id: string; version: string; zone: string; spot: string; lines: Talk['lines']; note?: string | undefined }

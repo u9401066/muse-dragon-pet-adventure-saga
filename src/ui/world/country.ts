@@ -388,8 +388,8 @@ export class Country {
       }
       item.court?.update(this.sight);
       if (!name?.visible) continue;
-      if (f.main) {
-        name.setScale(Math.max(1, 0.75 / (cam.zoom / this.density)));
+      if (f.main || /^r\d-/.test(f.key)) {
+        if (f.main) name.setScale(Math.max(1, 0.75 / (cam.zoom / this.density)));
         const pos = caption(view, f.x, name.displayWidth / 2 + 10, img.displayWidth);
         name.x = pos.x; name.setAlpha(pos.alpha * img.alpha);
       } else name.setAlpha(img.alpha);

@@ -1,0 +1,165 @@
+diff --git a/src/engine/realm.ts b/src/engine/realm.ts
+index 01b17f19..d24fb870 100644
+--- a/src/engine/realm.ts
++++ b/src/engine/realm.ts
+@@ -115,6 +115,7 @@ export class Realm {
+   readonly rivers: Lines;
+   readonly coast: Lines;
+   readonly trails: Lines;
++  private readonly creek: ((x: number, y: number) => boolean) | undefined;
+   readonly cliffs: Lines;
+   readonly dry: Lines;
+   readonly spots: readonly Spot[];
+@@ -129,7 +130,7 @@ export class Realm {
+   /** 大道旁的小站；海上的蓋在自己的小島上 */
+   readonly stations: readonly (Station & { isle: Pt | null })[];
+
+-  constructor(readonly k: Kingdom, shape: Shape, private grid: Terrain, stations: readonly Station[] = []) {
++  constructor(readonly k: Kingdom, shape: Shape, private grid: Terrain, stations: readonly Station[] = [], waterAt?: (r: Realm) => (x: number, y: number) => boolean) {
+     const center: Pt = [k.center.at[0], k.center.at[1]];
+     this.stops = [k.center, k.practice, ...k.villages, ...k.regions.flatMap((r) => r.stops)].map((s) => ({ name: s.name, at: [s.at[0], s.at[1]] as Pt }));
+     this.near = this.stops;
+@@ -178,6 +179,7 @@ export class Realm {
+     });
+     this.spots = spots; this.trails = new Lines(trails);
+     this.bridges = this.crossings();
++    this.creek = waterAt?.(this);
+   }
+
+   /** 在路旁找一塊放得下故事的乾地：先試 Codex 訂的那一側，不行再換邊或換長度 */
+@@ -189,7 +191,22 @@ export class Realm {
+       const clear = [0.35, 0.7, 1, 1.35].every((t) => { const x = p[0] + (end[0] - p[0]) * t, y = p[1] + (end[1] - p[1]) * t; return this.dryLand(x, y, 3.2) && (t < 0.6 || (this.roads.near(x, y, 4) === null)); });
+       if (clear) return { mouth: p, end };
+     }
+-    const i = at(s); return { mouth: line[i]!, end: [line[i]![0], line[i]![1] + side * 6] };
++    const mouth = line[at(s)]!, end: Pt = [mouth[0], mouth[1] + side * 6];
++    // 谷地南北兩側都塞滿時，不能讓支路收在另一座城的門內。沿路另找橫向空地。
++    const towns = [...this.near, ...this.far];
++    if (towns.some(q => hypot(q.at[0]-end[0], q.at[1]-end[1]) < 8)) {
++      for (const shift of [0, 6, -6, 12, -12, 18, -18, 24, -24, 30, -30]) {
++        const p = line[at(s+shift)]!;
++        for (const dx of [-9,9,-7,7]) for (const dy of [0,5,-5,8,-8]) {
++          const x = p[0]+dx, y = p[1]+dy;
++          if (towns.some(q => hypot(q.at[0]-x,q.at[1]-y)<12 || hypot(q.at[0]-p[0],q.at[1]-p[1])<9)) continue;
++          if ([...this.stations,...taken].some(q => hypot(q.at[0]-x,q.at[1]-y)<12)) continue;
++          if ([.2,.4,.6,.8,1,1.2].every(t => this.dryLand(p[0]+dx*t,p[1]+dy*t,1.4) &&
++            (t<.6 || !this.roads.near(p[0]+dx*t,p[1]+dy*t,3)))) return { mouth:p, end:[x,y] };
++        }
++      }
++    }
++    return { mouth, end };
+   }
+   /** 離水至少 margin 的陸地，不在白蝕裡 */
+   dryLand(x: number, y: number, margin = 0): boolean { return this.dryGround(x, y, margin) && this.fade(x, y) < 0.02; }
+@@ -238,7 +255,7 @@ export class Realm {
+     }
+     const v = this.verge(x, y, 5);
+     if (v < 0.12) return '=';
+-    if (this.tarn.has(x, y) || this.rivers.near(x, y, HALF.river)) return '~';
++    if (this.tarn.has(x, y) || this.rivers.near(x, y, HALF.river) || this.creek?.(x, y)) return '~';
+     if (this.stops.some((s) => hypot(s.at[0] - x, s.at[1] - y) < 5) || this.stations.some((s) => !s.isle && hypot(s.at[0] - x, s.at[1] - y) < 2.6)) return '=';
+     if (v > 2.4 && (this.massif(x, y) > 0.5 || this.cliffs.near(x, y, 0.8))) return '^';
+     return this.woods.has(x, y) ? 't' : '.';
+diff --git a/src/ui/realm.ts b/src/ui/realm.ts
+index 6b35f004..05a01e2e 100644
+--- a/src/ui/realm.ts
++++ b/src/ui/realm.ts
+@@ -1,3 +1,4 @@
++import { waterAt } from '../../assets/map/banks054/channel.ts';
+ /** 走在王國裡需要的東西：地形、路邊故事，以及舊存檔的位置換算 */
+ import shape from '../content/maps/kingdom-shape.json';
+ import stationsJson from '../content/maps/kingdom-stations.json';
+@@ -20,7 +21,7 @@ export const waysides = waysideFileSchema.parse(waysidesJson).waysides;
+ export const lookedAt = (id: string) => `saw:way-${id}`;
+ let built: Realm | null = null;
+ /** 第一次用到時才算，之後共用 */
+-export const realm = (): Realm => (built ??= new Realm(kingdom, shape as unknown as Shape, terrain, stations));
++export const realm = (): Realm => (built ??= new Realm(kingdom, shape as unknown as Shape, terrain, stations, waterAt));
+
+ /** 大道旁的痕跡：做完的事，走在路上也看得到（docs/traces.md） */
+ export const roadTraces: RoadTrace[] = marksJson.traces.map((t) => roadTraceSchema.parse(t));
+diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
+index b26da95e..aa93fdd8 100644
+--- a/src/ui/world/KingdomScene.ts
++++ b/src/ui/world/KingdomScene.ts
+@@ -1,3 +1,4 @@
++import { bankGuard } from '../../../assets/map/banks054/channel.ts';
+ import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
+ import { routeWeight } from '../../../assets/maps/route-land/route.ts';
+ /** 王國：五個大區、海岸與王畿連成一片，每區從這頭走到那頭約五分鐘（docs/world-map.md） */
+@@ -64,7 +65,7 @@ export class KingdomScene extends Phaser.Scene {
+     this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party, this.shadows);
+     const paths = this.country.paths;
+     [x, y] = paths.restore([x, y]);
+-    this.party.constrain = paths.constrain;
++    this.party.constrain = bankGuard(realm, this.party, paths.constrain);
+     const dx = x*S - this.party.x, dy = y*S - this.party.y;
+     for (const p of [this.party, this.party.hero, this.party.guide, this.party.dragon]) { p.x += dx; p.y += dy; }
+     this.groundTrail = still ? null : new GroundTrail(this, this.party.x, this.party.y, CYCLE.hero / 2, realm);
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index 4463be3d..881f07bf 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -388,8 +388,8 @@ export class Country {
+       }
+       item.court?.update(this.sight);
+       if (!name?.visible) continue;
+-      if (f.main) {
+-        name.setScale(Math.max(1, 0.75 / (cam.zoom / this.density)));
++      if (f.main || /^r\d-/.test(f.key)) {
++        if (f.main) name.setScale(Math.max(1, 0.75 / (cam.zoom / this.density)));
+         const pos = caption(view, f.x, name.displayWidth / 2 + 10, img.displayWidth);
+         name.x = pos.x; name.setAlpha(pos.alpha * img.alpha);
+       } else name.setAlpha(img.alpha);
+diff --git a/src/ui/world/land.ts b/src/ui/world/land.ts
+index ef0636bb..5336476e 100644
+--- a/src/ui/world/land.ts
++++ b/src/ui/world/land.ts
+@@ -1,3 +1,6 @@
++import { stationPaths } from '../../../assets/map/banks054/stations.ts';
++import { stopGround } from '../../../assets/map/banks054/stops.ts';
++import { storyGround } from '../../../assets/map/banks054/banks.ts';
+ import { cluster, hill, nearRoute } from '../../../assets/map/road051/bank.ts';
+ import { shoulders } from '../../../assets/map/road051/shoulder.ts';
+ import { nativeSpan, bridgeSites } from '../../../assets/maps/turns/roadside.ts';
+@@ -207,12 +210,13 @@ export class Ground {
+     }
+     const dry = strokes(realm.dry, X, Y, 160);
+     line(dry, '#6a4f2a38', 190); line(dry, '#d8c08a66', 168); line(dry, '#a58a5a5c', 104); line(dry, '#7f673f30', 46);
++    const lakeGrain = () => this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#15384e' : '#8fd0c0', 0.3));
+     if (realm.rivers.near(cx, cy, 12)) {
+       const w = HALF.river * S * 2, river = strokes(realm.rivers, X, Y, 150), lake = realm.rivers.lines.at(-1)!, pond = new Path2D();
+       const banks = (p: Path2D) => { line(p, '#382c1b61', w + 24); line(p, '#ab9777', w + 13); line(p, '#dfd7b3', w + 6); };
+       banks(river); line(river, water, w - 2);
+       const tarn = lake.some((q) => abs(q[0] - cx) < 60 && abs(q[1] - cy) < 60);
+-      if (tarn) { lake.forEach((q, n) => (n ? pond.lineTo(q[0] * S, q[1] * S) : pond.moveTo(q[0] * S, q[1] * S))); pond.closePath(); g.fillStyle = water; g.fill(pond); }
++      if (tarn) { lake.forEach((q, n) => (n ? pond.lineTo(q[0] * S, q[1] * S) : pond.moveTo(q[0] * S, q[1] * S))); pond.closePath(); g.fillStyle = water; g.fill(pond); g.save(); g.clip(pond); lakeGrain(); g.restore(); }
+       for (let width = w - 6; width > 10; width -= 9) line(river, '#15384e16', width);
+       this.along(realm.rivers, X, Y, 22, (x, y, n) => { wash(x, y, 52, 38, sample(n, 6, 9) > 0.5 ? '#20617e' : '#a0d1b3', 0.24); });
+       this.ripples(g, X, Y);
+@@ -225,7 +229,7 @@ export class Ground {
+           if (sample(n, d, 83) > 0.45 && at(u, v)[0]! < 0.4) stamp(sample(n, d, 84) > 0.5 ? 'reed' : 'fern', u - sin(a) * d * 8, v + cos(a) * d * 8 + 8, size * 0.8, size * 0.74, d < 0);
+         }
+       });
+-    } else if (realm.isLake(cx, cy)) { g.fillStyle = water; rect(); this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#15384e' : '#8fd0c0', 0.3)); this.ripples(g, X, Y); }
++    } else if (realm.isLake(cx, cy)) { g.fillStyle = water; rect(); lakeGrain(); this.ripples(g, X, Y); }
+
+     // ── 路 ──
+     const land = realm.roads.near(cx, cy, 10) || realm.trails.near(cx, cy, 9);
+@@ -259,6 +263,7 @@ export class Ground {
+     }
+     for (const entry of this.entries) if (abs(entry.x / S - cx) < 24 && abs(entry.y / S - cy) < 24) {
+       court(g, entry, realm);
++      stopGround(g, entry, realm);
+       footing(entry, realm, LOOK[realm.biomeAt(entry.x / S, entry.y / S, .5)]!, wash, stamp);
+     }
+     if (land && (realm.isLake(cx, cy) || realm.rivers.near(cx, cy, 10))) this.along(realm.roads, X, Y, 12, (x, y, n, a) => {
+@@ -277,6 +282,8 @@ export class Ground {
+         g.stroke();
+       });
+     }
++    stationPaths(g, realm, X, Y, TILE);
++    storyGround(g, realm, X, Y, TILE, texture('ground-dirt', '#c39a6d'), stamp);
+     // 舊河原霧邊兩處鹽堆、漂流木用棧板托住，避開交岔的道路。
+     for (const dock of this.docks) if (abs(dock.x-X-TILE/2)<TILE/2+110 && abs(dock.y-Y-TILE/2)<TILE/2+100) {
+       for (let k=-6; k<=6; k++) jetty(g, dock.x+12*k, dock.y-21, k+6, 0);

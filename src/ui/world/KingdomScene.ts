@@ -1,3 +1,4 @@
+import { bankGuard } from '../../../assets/map/banks054/channel.ts';
 import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
 import { routeWeight } from '../../../assets/maps/route-land/route.ts';
 /** 王國：五個大區、海岸與王畿連成一片，每區從這頭走到那頭約五分鐘（docs/world-map.md） */
@@ -64,7 +65,7 @@ export class KingdomScene extends Phaser.Scene {
     this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party, this.shadows);
     const paths = this.country.paths;
     [x, y] = paths.restore([x, y]);
-    this.party.constrain = paths.constrain;
+    this.party.constrain = bankGuard(realm, this.party, paths.constrain);
     const dx = x*S - this.party.x, dy = y*S - this.party.y;
     for (const p of [this.party, this.party.hero, this.party.guide, this.party.dragon]) { p.x += dx; p.y += dy; }
     this.groundTrail = still ? null : new GroundTrail(this, this.party.x, this.party.y, CYCLE.hero / 2, realm);

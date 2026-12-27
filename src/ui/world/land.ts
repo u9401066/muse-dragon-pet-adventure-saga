@@ -1,3 +1,6 @@
+import { stationPaths } from '../../../assets/map/banks054/stations.ts';
+import { stopGround } from '../../../assets/map/banks054/stops.ts';
+import { storyGround } from '../../../assets/map/banks054/banks.ts';
 import { cluster, hill, nearRoute } from '../../../assets/map/road051/bank.ts';
 import { shoulders } from '../../../assets/map/road051/shoulder.ts';
 import { nativeSpan, bridgeSites } from '../../../assets/maps/turns/roadside.ts';
@@ -207,12 +210,13 @@ export class Ground {
     }
     const dry = strokes(realm.dry, X, Y, 160);
     line(dry, '#6a4f2a38', 190); line(dry, '#d8c08a66', 168); line(dry, '#a58a5a5c', 104); line(dry, '#7f673f30', 46);
+    const lakeGrain = () => this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#15384e' : '#8fd0c0', 0.3));
     if (realm.rivers.near(cx, cy, 12)) {
       const w = HALF.river * S * 2, river = strokes(realm.rivers, X, Y, 150), lake = realm.rivers.lines.at(-1)!, pond = new Path2D();
       const banks = (p: Path2D) => { line(p, '#382c1b61', w + 24); line(p, '#ab9777', w + 13); line(p, '#dfd7b3', w + 6); };
       banks(river); line(river, water, w - 2);
       const tarn = lake.some((q) => abs(q[0] - cx) < 60 && abs(q[1] - cy) < 60);
-      if (tarn) { lake.forEach((q, n) => (n ? pond.lineTo(q[0] * S, q[1] * S) : pond.moveTo(q[0] * S, q[1] * S))); pond.closePath(); g.fillStyle = water; g.fill(pond); }
+      if (tarn) { lake.forEach((q, n) => (n ? pond.lineTo(q[0] * S, q[1] * S) : pond.moveTo(q[0] * S, q[1] * S))); pond.closePath(); g.fillStyle = water; g.fill(pond); g.save(); g.clip(pond); lakeGrain(); g.restore(); }
       for (let width = w - 6; width > 10; width -= 9) line(river, '#15384e16', width);
       this.along(realm.rivers, X, Y, 22, (x, y, n) => { wash(x, y, 52, 38, sample(n, 6, 9) > 0.5 ? '#20617e' : '#a0d1b3', 0.24); });
       this.ripples(g, X, Y);
@@ -225,7 +229,7 @@ export class Ground {
           if (sample(n, d, 83) > 0.45 && at(u, v)[0]! < 0.4) stamp(sample(n, d, 84) > 0.5 ? 'reed' : 'fern', u - sin(a) * d * 8, v + cos(a) * d * 8 + 8, size * 0.8, size * 0.74, d < 0);
         }
       });
-    } else if (realm.isLake(cx, cy)) { g.fillStyle = water; rect(); this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#15384e' : '#8fd0c0', 0.3)); this.ripples(g, X, Y); }
+    } else if (realm.isLake(cx, cy)) { g.fillStyle = water; rect(); lakeGrain(); this.ripples(g, X, Y); }
 
     // ── 路 ──
     const land = realm.roads.near(cx, cy, 10) || realm.trails.near(cx, cy, 9);
@@ -259,6 +263,7 @@ export class Ground {
     }
     for (const entry of this.entries) if (abs(entry.x / S - cx) < 24 && abs(entry.y / S - cy) < 24) {
       court(g, entry, realm);
+      stopGround(g, entry, realm);
       footing(entry, realm, LOOK[realm.biomeAt(entry.x / S, entry.y / S, .5)]!, wash, stamp);
     }
     if (land && (realm.isLake(cx, cy) || realm.rivers.near(cx, cy, 10))) this.along(realm.roads, X, Y, 12, (x, y, n, a) => {
@@ -277,6 +282,8 @@ export class Ground {
         g.stroke();
       });
     }
+    stationPaths(g, realm, X, Y, TILE);
+    storyGround(g, realm, X, Y, TILE, texture('ground-dirt', '#c39a6d'), stamp);
     // 舊河原霧邊兩處鹽堆、漂流木用棧板托住，避開交岔的道路。
     for (const dock of this.docks) if (abs(dock.x-X-TILE/2)<TILE/2+110 && abs(dock.y-Y-TILE/2)<TILE/2+100) {
       for (let k=-6; k<=6; k++) jetty(g, dock.x+12*k, dock.y-21, k+6, 0);

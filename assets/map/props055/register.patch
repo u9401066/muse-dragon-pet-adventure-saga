@@ -1,0 +1,72 @@
+diff --git a/assets/map/details.ts b/assets/map/details.ts
+index b42da0ab..6a180010 100644
+--- a/assets/map/details.ts
++++ b/assets/map/details.ts
+@@ -1,3 +1,4 @@
++import { props055 } from './props055/sheets.ts';
+ import fleeceTurn from './town048/fleece-turn.webp';
+ import fleeceRest from './town048/fleece-rest.webp';
+ import galleyHouse from './ratio048/galley-house.webp';
+@@ -204,6 +205,7 @@ export const details: Readonly<Record<string, Sheet>> = {
+   'detail-galley-house': { url: galleyHouse, foot: .95, windows: [[-32, 42], [32,42]], chimney: [-45,102] },
+   ...scenerySheets,
+   ...errandSheets,
++  ...props055,
+   // 多地仍共用早期線稿代號，依場景中的用途借用相應物件，保留原始調查點。
+   'detail-sheepdog': { url: pastureDog, foot: .94 },
+   'detail-sheep-a': { url: artSheepOld, scale:.226 },
+@@ -421,6 +423,8 @@ export const details: Readonly<Record<string, Sheet>> = {
+
+ // 同一物件取物前後或任務前後的造型都放在同一區，切換時不發新請求。
+ const after: Record<string, readonly [string, string]> = {
++  'qb-cage': ['q4-quiet-bird', 'singing'],
++  'qb-vent': ['q4-quiet-bird', 'clear'],
+   post: ['m3-sign-gone', 'hung'],
+   'boot-armor': ['q3-left-boot-guest', 'after'],
+   'big-scale': ['q3-mill-scale', 'hung'],
+@@ -434,7 +438,7 @@ const after: Record<string, readonly [string, string]> = {
+   'old-millstone': ['q3-not-flour', 'cross'],
+ };
+ export const normalKey = (key: string): string => key
+-  .replace(/^detail-(mill-scale|toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor|roof-mound|glow-grass|lm-cover)-(fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1')
++  .replace(/^detail-(qb-cage|qb-vent|mill-scale|toll-sign|tiny-ox|old-millstone|goose-cache|post|straw-stones|straw-pile|boot-armor|roof-mound|glow-grass|lm-cover)-(singing|clear|fixed|hat|cross|open|hung|after|missing)$/, 'detail-$1')
+   .replace(/^detail-(watch-tower|bridge-inn)-(free|soft|turned)$/, 'detail-$1');
+
+ export function detailOf(o: ZoneObject, done: readonly string[] = []): string | undefined {
+diff --git a/assets/map/props055/props.smoke.ts b/assets/map/props055/props.smoke.ts
+new file mode 100644
+index 00000000..3555cb15
+--- /dev/null
++++ b/assets/map/props055/props.smoke.ts
+@@ -0,0 +1,31 @@
++import { expect, test } from 'bun:test';
++import '../../../src/ui/packs-all.ts';
++import { markObject, roadTraces } from '../../../src/ui/realm.ts';
++import { quests } from '../../../src/ui/content.ts';
++import { bodyOf, SHEETS, zoneSheets } from '../../../src/ui/world/props.ts';
++import { detailOf } from '../details.ts';
++import { artPacks } from '../../../scripts/art-packs.ts';
++
++test('百塘田使用木碗和泥洞專圖，兩種借圖都不會蓋過它', () => {
++  const packs=artPacks();
++  for (const id of ['tr-r-row-of-bowls','tr-r-twenty-steps']) {
++    const trace=roadTraces.find(t=>t.id===id)!;
++    const key=bodyOf(markObject(trace));
++    expect(key).toBe('detail-'+id);
++    expect(packs['map-marks']).toContain(SHEETS[key]!.url);
++  }
++});
++test('四年級雞舍、水尺、腳印、黃鳥與通風口跟著支線進度換圖，立牌都在原區圖包', () => {
++  const packs=artPacks();
++  for (const id of ['os-coop','os-coop-bare','ss-board','cl-gauge','qb-cage','qb-vent']) {
++    const q=quests.find(e=>e.adds?.some(a=>a.id===id))!;
++    const o=q.adds!.find(a=>a.id===id)!;
++    const first=bodyOf(o), last=detailOf(o,[q.questId])!;
++    expect(first).toBe('detail-'+id);
++    expect(last).toBe(first+(id==='qb-cage'?'-singing':id==='qb-vent'?'-clear':''));
++    for (const k of [first,last]) {
++      expect(zoneSheets([first])).toContain(k);
++      expect(packs['map-g4-stops']).toContain(SHEETS[k]!.url);
++    }
++  }
++});

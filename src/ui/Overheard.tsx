@@ -1,4 +1,5 @@
 /** 路上聽見的話：在城鎮裡自由走動，經過合適的地方，畫面角落淡出一兩句。不用按、不擋手指（規則在 src/engine/overheard.ts） */
+import { Picture, pictures } from '../../assets/map/wheel055/Picture.tsx';
 import { useEffect, useRef, useState } from 'react';
 import { heardTalks, lineTime, nextTalk, quietLeft, TALK, type Said } from '../engine/overheard.ts';
 import type { GameAction } from '../save/actions.ts';
@@ -42,13 +43,16 @@ export function Overheard({ zone, open, indoors, save, act }: { /** 不在城鎮
       s.left = quietLeft(s.left, dt, true, mode);
       if (s.left > 0 || !s.at || t - s.moved > 500) return;
       const said = nextTalk(overheard, zone, save.progress, s.at);
-      if (said) show({ said, shown: 1, fading: false }, lineTime(said.lines[0]!.text));
+      if (said) show({ said, shown: 1, fading: false }, lineTime(said.lines[0]!.text, !!pictures[said.id]));
     }, TICK);
     return () => { clearInterval(beat); off.forEach((f) => f()); };
   }, []);
   // 面板一打開就讓位，不等下一拍
   if (!talk || !zone || (!open && !talk.fading)) return null;
-  return <aside className={talk.fading ? 'overheard fading' : 'overheard'} aria-live="polite">{talk.said.lines.slice(0, talk.shown).map((l) => <p key={l.text}><Words line={l} /></p>)}</aside>;
+  return <aside className={talk.fading ? 'overheard fading' : 'overheard'} aria-live="polite">
+    <Picture key={talk.said.id} id={talk.said.id} />
+    {talk.said.lines.slice(0, talk.shown).map((l) => <p key={l.text}><Words line={l} /></p>)}
+  </aside>;
 }
 
 /** 手札：聽過的話可以再看一次。沒聽過的不提，也不寫還差幾段 */
@@ -58,6 +62,7 @@ export function HeardBook({ save }: { save: SaveData }) {
   return <details className="changes talks"><summary><b>路上聽見的話</b></summary>
     {zones.filter((z) => list.some((t) => t.zone === z.id)).map((z) => <article key={z.id}><p><b>{z.name}</b></p>
       {list.filter((t) => t.zone === z.id).map((t) => <details key={t.id}><summary><small>{t.spot}</small><Words line={t.lines[0]!} /></summary>
+        <Picture id={t.id} book />
         <p><Words line={t.lines[1]!} /></p>{t.note && <p className="soft">{t.note}</p>}</details>)}
     </article>)}</details>;
 }

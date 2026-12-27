@@ -3418,7 +3418,34 @@
 | `map/town048/villager-indigo.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 10956 | `2733bd8611d200de5326d287dc190c7c5aee6cf3e6d7569b53c3a8e836a35c73` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
 | `map/town048/villager-indigo-back.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 10834 | `f9d93fc6abd7f37f3bbde403053875a50c9a62f1ffbf912b91c267c0478ef3b5` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
 | `map/town048/villager-apron-side.webp` | 城鎮共用住民三向立牌 | 144×256 WebP，透明背景 | 8484 | `2b9071f82357556d1d9db82d9fe882da858833ade7095e054bd6bc3316bebba5` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，ImageMagick 分切與轉檔 |
+| `map/qb-cage-singing.webp` | 黃鳥高棲，籠底留一根羽毛 | 104×196 WebP，透明背景 | 14606 | `16c08e53540fcf25ae4600152fa732335caee5c46629c7c0fe89510c3e460f46` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/qb-cage.webp` | 坑口的黃鳥不唱歌，木箱上的鳥籠 | 104×196 WebP，透明背景 | 13642 | `c265333f7ec3e886fdc68f908282b43d7303f3c6c43d8c81c7656913553ab9d4` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/qb-vent.webp` | 枯葉堵住的通風口 | 172×127 WebP，透明背景 | 8278 | `8a92596bc32c852d8f9ba0923cb030b5fc57050639fe1ffeba4f7b109fdfff29` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/qb-vent-clear.webp` | 清理後的通風口，斜竹簾下冒著白霧 | 172×127 WebP，透明背景 | 9762 | `9e86ebcfb41d926eec17ca81aedf5f04fa51ff521b9ad4e175580e5f3f13b112` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/os-coop.webp` | 七層被子蓋住的小雞舍 | 168×168 WebP，透明背景 | 15182 | `6ad63b5f54ff9725559b5d96ac00f3fd6e0d14e49f060fae30deed70a21b10d8` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/os-coop-bare.webp` | 公雞站在雞舍門前，綠毯掛在旁邊 | 168×168 WebP，透明背景 | 13714 | `6c63a3ea65bc45b44209bb72b976b0809a33e23470235a5f4774b03bc7ec89d4` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/ss-board.webp` | 六雙腳印，由大到小的炭筆輪廓 | 240×80 WebP，透明背景 | 10906 | `8a6f45fc40fb77f7a80196a1497cb6566e5a706cad5726a3b3402dffe7484785` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/cl-gauge.webp` | 井邊的水尺，由下數第五格黃色 | 180×270 WebP，透明背景 | 18020 | `5b2053e64d65aeb12292eac0c856cdc8f1e0401fe4e304d9e6490c157114cccc` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/props055/burping-mud.webp` | 百塘田，臺灣泥火山啟發的冒泡泥洞 | 224×149 WebP，透明背景 | 15904 | `9f3063b36447f34c706fe7771091122e72fda56c707885e9805b05e8d166e816` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/props055/row-of-bowls.webp` | 百塘田，欄杆上的倒扣碗與一根新齒的木耙 | 330×165 WebP，透明背景 | 23352 | `80672772614c3c64b072a2ab09cdfb867b9201771935862491fa9289e6e4f38d` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
 | `map/craft049/coast.webp` | 城鎮工坊與生活器具九件 | 480×480 WebP，透明背景 | 101944 | `7e97a2acf4b773fd2988d9d0dbba55ac4ed00ee35e24f198ae9ab35a3e015e8b` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，分切與轉檔 |
 | `map/craft049/hills.webp` | 城鎮工坊與生活器具九件 | 480×480 WebP，透明背景 | 103112 | `b68e09d65c65fa010d95868d58987dc05cbf9b05f942ae618a41a9c2cf7f120e` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，分切與轉檔 |
 | `map/craft049/peaks.webp` | 城鎮工坊與生活器具九件 | 480×480 WebP，透明背景 | 92334 | `2fcf20772088cf1208534d9c95b1001f636145eab339743b73b862bcc51ab39e` | Codex 使用 OpenAI 影像生成工具繪製專案原創圖，分切與轉檔 |
 | `map/living049/exit.jpg` | 長明城進出比較，僅供驗收 | 880×472 JPEG | 114255 | `765a930acdad81aa21efe4896185b3bee86172594bf2e77393fc448f68c6884c` | Codex 擷取本專案的 Phaser 實景，未納入遊戲載入清單 |
+| `map/wheel055/loose.webp` | 石磨鎮水車初訪，裂板拍水 | 640×320 WebP | 76612 | `8df27d4543cab86eeec2c6188f654df501f1eafb0e4d64afe59e773864323845` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/wheel055/mended.webp` | 石磨鎮水車回訪，換上淺色新木板 | 640×320 WebP | 75540 | `e9b458fb3e05c07d4d84ece53d7d6e59b92f3b89603e2b2ece19daa3109b16f8` | Codex 以 ImageGen 原創，依遊戲劇情繪製並轉為 WebP |
+| `map/wheel055/rain0.webp` | 街道一邊是乾的，另一邊的石板上還積著水。 | 640×320 WebP | 54352 | `a4e60c94902293ae89c0e60da04155f85de1daeb243d90f5fb5dd4a7c71c82a5` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/rain1.webp` | 屋簷下的靴子一雙挨著一雙，鞋尖都朝著街。 | 640×320 WebP | 45296 | `108801a96ca3964c6b984f63ac3c5e94a8812806b2c760566494c3ca25cabd19` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/blue0.webp` | 三隻長尾藍鵲排成一列，飛過溪谷。 | 640×320 WebP | 51570 | `e6fc80a3dae8a43c69f4bca38e48f48e11d45316ee6496d80c935cec71da838f` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/blue1.webp` | 兩隻長尾藍鵲停在矮枝上，其中一隻正餵短尾的小鳥。 | 640×320 WebP | 54010 | `40daf94c8dc843a8421974ba57ff8aa46b615f3a0580c3906c81732ce9159b2d` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/blue2.webp` | 藍鵲歪著頭，長長的尾羽拖過樹枝。 | 640×320 WebP | 50826 | `6e07dc1275c377ea981d40f90bf5cc8e55165194e62b45d7f9efcade6bfd1a3c` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/measure1.webp` | 碗裡的麥子堆得尖尖的，直木條抵著碗口。 | 640×320 WebP | 53318 | `888e183f26d51824516007bf10d2d6267f8f009f6e823bbfaeaf71b98c638406` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/measure2.webp` | 麥子刮得跟碗口一樣平，一隻小手把木條遞給大人。 | 640×320 WebP | 52906 | `4e60c3959117832b90c1b09b15e9f7e458270217fc2c7d55fee25080fe8a9036` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/boots0.webp` | 石門外的兩隻靴子裡，各有一顆圓石頭。 | 640×320 WebP | 53526 | `03fbac7e32a03973740538231c1c3139d1d2c6fd26fef0f19f90a6c6475291ef` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/boots2.webp` | 同一雙靴子還在門外，裡頭空了。 | 640×320 WebP | 53068 | `cfca4d0d8ff054a619f8a413fbb262f0bb5c1232304479aa4b20512e4557a941` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/dust0.webp` | 陽光從門縫照進來，一粒粒灰塵在光裡飄。 | 640×320 WebP | 42750 | `bf31916a690874f94f3f264ad5203c76462b0fba1c41642f0b0f5be48dfbc03c` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/dust1.webp` | 門縫還在，光暗了下來，看不見剛才的灰塵了。 | 640×320 WebP | 34832 | `6367515ade8f60a041c76edffa3ac0f5904deaee8b26556c7eb0d744355f2931` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/salt1.webp` | 岩石上的小水窪乾了，留下幾圈白邊。 | 640×320 WebP | 59780 | `1c108003b32c18471047a5fa8cfce8af456ddd9243ab8543a3c3d41b4e60e0a2` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/salt2.webp` | 海水又漫過岩石，白邊不見了。 | 640×320 WebP | 57682 | `de003a2dc74c62e6c16ba94d4684d5538f37ae15e45638e93a50f6179d0544f0` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/nets0.webp` | 一格格網眼中間有幾條斷線，露出一個大洞。 | 640×320 WebP | 61810 | `95fa9df471afb6f6471600414cb960e2368b578b5ddebe13d840a9c0e61592bc` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |
+| `map/wheel055/nets2.webp` | 削好的木片放在漁網旁，寬度剛好是一格。 | 640×320 WebP | 54896 | `68a84fc28b904f63ef7d050daae4063c60b98f42ef9a2b1c46c8f65b3ff8fd07` | Codex 依遊戲劇情以 ImageGen 原創，轉為 WebP |

@@ -1,0 +1,13 @@
+diff --git a/src/content/maps/kingdom-traces.json b/src/content/maps/kingdom-traces.json
+index d46ecd8b..bbe9add6 100644
+--- a/src/content/maps/kingdom-traces.json
++++ b/src/content/maps/kingdom-traces.json
+@@ -41,7 +41,7 @@
+     {"id": "tr-r-post-fire", "from": "done:ch-g3-never-out", "kind": "prop", "near": "大榕集市", "place": "banyan-market", "at": [825.5, 877.3], "sprite": "brazier", "name": "看得見的火", "talk": ["天黑以後，哨站會先生起一堆火，這裡看見了，也跟著生火。晚上趕路的人走在中間，前後都看得見火光，就不會那麼怕了。"], "art": null},
+     {"id": "tr-r-lost-buttons", "from": "done:q3-extra-button", "kind": "prop", "near": "東境哨站", "place": "east-post", "at": [789.7, 834.1], "sprite": "detail-basket", "name": "裝釦子的籃子", "talk": ["籃子上寫著：「釦子掉了嗎？請拿一顆。」這是學哨站那位補衣服的女人，她每件衣服都多縫一顆備用的。有人拿走一顆藍的，又放進兩顆木頭的。"], "art": "button-dish：淺木碟裡裝著十來顆大小不一的釦子，一條白線垂在外面（1×1 格）"},
+     {"id": "tr-r-two-carry-pail", "from": "done:q3-dry-cloth", "kind": "prop", "near": "東境哨站", "place": "east-post", "at": [808, 843.7], "sprite": "detail-river-cloth", "name": "晾在路邊的抹布", "talk": ["哨站的人把手帕塞進杯子，倒過來壓進水裡，手帕居然沒有溼。這家的孩子也想試，結果杯子拿歪了，只好把溼答答的抹布晾在這裡。"], "art": null},
+-    {"id": "tr-r-twenty-steps", "from": "done:q5-burping-neighbor", "kind": "prop", "near": "百塘田", "place": "hundred-ponds", "at": [848.3, 912.6], "sprite": "detail-loft-pebbles", "name": "圍起來的小洞", "talk": ["這堆泥巴會冒泡泡，發出打嗝的聲音，旁邊很軟，人踩下去會陷住，所以大家用石頭圍起來。三個人站在二十步外聽，嗝！三個人都笑了。"], "art": null},
++    {"id": "tr-r-twenty-steps", "from": "done:q5-burping-neighbor", "kind": "prop", "near": "百塘田", "place": "hundred-ponds", "at": [848.8, 914.3], "sprite": "detail-loft-pebbles", "name": "圍起來的小洞", "talk": ["這堆泥巴會冒泡泡，發出打嗝的聲音，旁邊很軟，人踩下去會陷住，所以大家用石頭圍起來。三個人站在二十步外聽，嗝！三個人都笑了。"], "art": "burping-mud：灰泥翻起一個大泡泡，四周圍著卵石（1×1 格）"},
+     {"id": "tr-r-hiding-man", "from": "done:q3-hide-the-boot", "kind": "npc", "near": "沙洲瓜田", "place": "melon-sandbar", "at": [872.1, 983.8], "sprite": "hunter", "name": "蹲著的旅人", "talk": ["「噓，我在玩捉迷藏。」他小聲說，「旅店的空盔甲當鬼，牠數一個數字要好久，我蹲到腳都麻了，牠才數到四！」"], "art": null},
+     {"id": "tr-r-ten-year-stakes", "from": "done:ch-g5-river-moved", "ending": "ten-years-only", "kind": "prop", "near": "東橋遺址", "place": "east-bridge", "at": [877.2, 1067.6], "sprite": "detail-milestone", "name": "寫了日期的石頭", "talk": ["這條河會慢慢換位置，舊地圖用久了就不準。所以石頭上寫著這次量河的日期，底下留了一塊空白，十年以後的人要再量一次，寫在這裡。"], "art": "stake-row：乾河床上三根矮木樁排成一列，頂端綁著白布條（1×1 格）"},
+     {"id": "tr-r-ask-the-old", "from": "done:ch-g5-river-moved", "ending": "ask-the-riverside", "kind": "npc", "near": "東橋遺址", "place": "east-bridge", "at": [877.2, 1067.6], "sprite": "old-fisher", "name": "被問過的老人", "talk": ["「畫地圖的人來問我，以前河在哪裡。」他用枴杖敲敲地上，「我說，就在你站的地方！我小時候還在這裡抓過魚呢。」"], "art": null},

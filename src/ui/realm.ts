@@ -1,3 +1,4 @@
+import { waterAt } from '../../assets/map/banks054/channel.ts';
 /** 走在王國裡需要的東西：地形、路邊故事，以及舊存檔的位置換算 */
 import shape from '../content/maps/kingdom-shape.json';
 import stationsJson from '../content/maps/kingdom-stations.json';
@@ -20,7 +21,7 @@ export const waysides = waysideFileSchema.parse(waysidesJson).waysides;
 export const lookedAt = (id: string) => `saw:way-${id}`;
 let built: Realm | null = null;
 /** 第一次用到時才算，之後共用 */
-export const realm = (): Realm => (built ??= new Realm(kingdom, shape as unknown as Shape, terrain, stations));
+export const realm = (): Realm => (built ??= new Realm(kingdom, shape as unknown as Shape, terrain, stations, waterAt));
 
 /** 大道旁的痕跡：做完的事，走在路上也看得到（docs/traces.md） */
 export const roadTraces: RoadTrace[] = marksJson.traces.map((t) => roadTraceSchema.parse(t));

@@ -115,6 +115,7 @@ export class Realm {
   readonly rivers: Lines;
   readonly coast: Lines;
   readonly trails: Lines;
+  private readonly creek: ((x: number, y: number) => boolean) | undefined;
   readonly cliffs: Lines;
   readonly dry: Lines;
   readonly spots: readonly Spot[];
@@ -129,7 +130,7 @@ export class Realm {
   /** 大道旁的小站；海上的蓋在自己的小島上 */
   readonly stations: readonly (Station & { isle: Pt | null })[];
 
-  constructor(readonly k: Kingdom, shape: Shape, private grid: Terrain, stations: readonly Station[] = []) {
+  constructor(readonly k: Kingdom, shape: Shape, private grid: Terrain, stations: readonly Station[] = [], waterAt?: (r: Realm) => (x: number, y: number) => boolean) {
     const center: Pt = [k.center.at[0], k.center.at[1]];
     this.stops = [k.center, k.practice, ...k.villages, ...k.regions.flatMap((r) => r.stops)].map((s) => ({ name: s.name, at: [s.at[0], s.at[1]] as Pt }));
     this.near = this.stops;
@@ -178,6 +179,7 @@ export class Realm {
     });
     this.spots = spots; this.trails = new Lines(trails);
     this.bridges = this.crossings();
+    this.creek = waterAt?.(this);
   }
 
   /** 在路旁找一塊放得下故事的乾地：先試 Codex 訂的那一側，不行再換邊或換長度 */
@@ -189,7 +191,22 @@ export class Realm {
       const clear = [0.35, 0.7, 1, 1.35].every((t) => { const x = p[0] + (end[0] - p[0]) * t, y = p[1] + (end[1] - p[1]) * t; return this.dryLand(x, y, 3.2) && (t < 0.6 || (this.roads.near(x, y, 4) === null)); });
       if (clear) return { mouth: p, end };
     }
-    const i = at(s); return { mouth: line[i]!, end: [line[i]![0], line[i]![1] + side * 6] };
+    const mouth = line[at(s)]!, end: Pt = [mouth[0], mouth[1] + side * 6];
+    // 谷地南北兩側都塞滿時，不能讓支路收在另一座城的門內。沿路另找橫向空地。
+    const towns = [...this.near, ...this.far];
+    if (towns.some(q => hypot(q.at[0]-end[0], q.at[1]-end[1]) < 8)) {
+      for (const shift of [0, 6, -6, 12, -12, 18, -18, 24, -24, 30, -30]) {
+        const p = line[at(s+shift)]!;
+        for (const dx of [-9,9,-7,7]) for (const dy of [0,5,-5,8,-8]) {
+          const x = p[0]+dx, y = p[1]+dy;
+          if (towns.some(q => hypot(q.at[0]-x,q.at[1]-y)<12 || hypot(q.at[0]-p[0],q.at[1]-p[1])<9)) continue;
+          if ([...this.stations,...taken].some(q => hypot(q.at[0]-x,q.at[1]-y)<12)) continue;
+          if ([.2,.4,.6,.8,1,1.2].every(t => this.dryLand(p[0]+dx*t,p[1]+dy*t,1.4) &&
+            (t<.6 || !this.roads.near(p[0]+dx*t,p[1]+dy*t,3)))) return { mouth:p, end:[x,y] };
+        }
+      }
+    }
+    return { mouth, end };
   }
   /** 離水至少 margin 的陸地，不在白蝕裡 */
   dryLand(x: number, y: number, margin = 0): boolean { return this.dryGround(x, y, margin) && this.fade(x, y) < 0.02; }
@@ -238,7 +255,7 @@ export class Realm {
     }
     const v = this.verge(x, y, 5);
     if (v < 0.12) return '=';
-    if (this.tarn.has(x, y) || this.rivers.near(x, y, HALF.river)) return '~';
+    if (this.tarn.has(x, y) || this.rivers.near(x, y, HALF.river) || this.creek?.(x, y)) return '~';
     if (this.stops.some((s) => hypot(s.at[0] - x, s.at[1] - y) < 5) || this.stations.some((s) => !s.isle && hypot(s.at[0] - x, s.at[1] - y) < 2.6)) return '=';
     if (v > 2.4 && (this.massif(x, y) > 0.5 || this.cliffs.near(x, y, 0.8))) return '^';
     return this.woods.has(x, y) ? 't' : '.';
