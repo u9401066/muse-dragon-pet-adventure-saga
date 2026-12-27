@@ -35,7 +35,7 @@ export const notesOf = (p: SaveData['progress']): Note[] => [
 
 export const NotePage = ({ note, onClose }: { note: Note; onClose: () => void }) => <section className="sheet">
   <div className="scroll"><Remark id={note.id} of={note.of} /><p className="soft">夾在〈{gentleText(note.from)}〉後面。</p></div>
-  <button type="button" className="go" onClick={onClose}>夾回去</button></section>;
+  <button type="button" className="go" data-esc onClick={onClose}>夾回去</button></section>;
 
 export function NoteShelf({ list, onOpen }: { list: readonly Note[]; onOpen: (n: Note) => void }) {
   const [kind, setKind] = useState<Slip['kind'] | null>(null), shown = kind ? list.filter((n) => n.of.kind === kind) : list;

@@ -1,0 +1,42 @@
+/** 換版：網站上是不是已經有新的一版、東西沒送到是為什麼（docs/packs.md「換版」） */
+import { Gone, Unread } from '../../assets/runtime/steady.ts';
+import { BUILD } from './version.ts';
+
+type Look = () => Promise<{ build?: unknown }>;
+let look: Look | null = null, last = -Infinity, known = false;
+/** 只有網站版會設定來源（main-packs.ts）；其他地方永遠當作沒有新版 */
+export const editionFrom = (l: Look | null): void => { look = l; last = -Infinity; known = false; };
+
+const PATIENCE = 4000, GAP = 60_000;
+const within = <T,>(job: Promise<T>): Promise<T> => Promise.race([job, new Promise<never>((_, no) => setTimeout(() => no(new Error('太久沒有回應')), PATIENCE))]);
+/** 看一眼 version.json；看不到就是 null，不知道有沒有新版 */
+async function see(now: number): Promise<boolean | null> {
+  if (!look) return null;
+  last = now;
+  try { const { build } = await look(); return known = typeof build === 'string' && build !== BUILD; } catch { return null; }
+}
+/** 封面和鎮上的小紙條用：一分鐘最多看一次，看不到就下次再說。沒有人在等，慢一點回來也算數（剛打開時手機很忙） */
+export async function renewed(now = Date.now()): Promise<boolean> {
+  if (!known && now - last >= GAP) await see(now);
+  return known;
+}
+
+/** renewed：網站換了新的一版；gone：網站少了檔案；unread：收到了卻讀不懂；net：連不上 */
+export type Fault = 'renewed' | 'gone' | 'unread' | 'net';
+/** 東西剛抓不到，馬上再看一次，不拿以前看到的來猜：早就有新版，這一次也可能只是斷線 */
+export const faultOf = async (e: unknown): Promise<Fault> => (await within(see(Date.now())).catch(() => null) ? 'renewed' : e instanceof Gone ? 'gone' : e instanceof Unread ? 'unread' : 'net');
+
+/** 重新打開。先把首頁拿一份新的，免得瀏覽器又端出留著的舊首頁；拿不到就不動，不然還能玩的遊戲會變成瀏覽器的錯誤頁 */
+export async function reopen(): Promise<boolean> {
+  try { if (!(await within(fetch(location.pathname + location.search, { cache: 'reload' }))).ok) return false; } catch { return false; }
+  location.reload();
+  return true;
+}
+
+export const UNKEPT = '這裡存不起來。重新打開，這本書就會不見。', UNSAVED = '現在存不進去，等一下再按一次。', AWAY = '現在連不上，等一下再試。';
+/** 換上新的一版：先存檔再重新打開。不能重新打開就回傳原因。risky：書只放在記憶體裡（存檔位置是 none，寫入也會說成功） */
+export async function changeover(risky: boolean, save: (() => Promise<boolean>) | null, open = reopen): Promise<string | null> {
+  if (risky) return UNKEPT;
+  if (save && !await save()) return UNSAVED;
+  return await open() ? null : AWAY;
+}

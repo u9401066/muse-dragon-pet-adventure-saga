@@ -9,7 +9,7 @@ export function Leave({ title = '先停在這裡嗎？', say, stay = '繼續', o
   const [asking, setAsking] = useState(false);
   return (
     <>
-      <button type="button" className="leave" onClick={() => (say ? setAsking(true) : onLeave())}>先離開</button>
+      <button type="button" className="leave" data-esc onClick={() => (say ? setAsking(true) : onLeave())}>先離開</button>
       {asking && <div className="leave-ask"><section className="sheet low" role="dialog" aria-modal="true" aria-labelledby="leave">
         <h2 id="leave">{title}</h2>{say}
         <div className="row"><button type="button" className="quiet" onClick={onLeave}>先離開</button><button type="button" className="go" onClick={() => setAsking(false)}>{stay}</button></div>

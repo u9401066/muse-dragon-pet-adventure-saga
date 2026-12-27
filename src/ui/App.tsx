@@ -13,6 +13,7 @@ import { content, homeZone, journey, quests, stoneAt, zones } from './content.ts
 import { DeskContext, type Desk } from './desk.ts';
 import { Dock } from './Dock.tsx';
 import { Fights } from './Fights.tsx';
+import { useSheetKeys } from './focus.ts';
 import { Forge } from './Forge.tsx';
 import { Hearts } from './Hearts.tsx';
 import { Hud, routeOf } from './Hud.tsx';
@@ -25,6 +26,7 @@ import { PartEnd } from './PartEnd.tsx';
 import { Practice } from './Practice.tsx';
 import { lookedAt } from './realm.ts';
 import { Recap } from './Recap.tsx';
+import { EditionContext, Renewed } from './Renewed.tsx';
 import { Broken } from './Safe.tsx';
 import { Closed, Conflict, Survey, Waiting } from './Sheets.tsx';
 import { Shop } from './Shop.tsx';
@@ -117,16 +119,18 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
   const { book, save, act } = shelf, { toast, wait } = notice, { free } = trip, { heed, scene, panel, missed } = pages;
   const { world, where, zone, near, guiding } = walk;
   useEffect(() => onPlay?.(play));
+  useSheetKeys(o);
   const desk = deskOf(play), tipped = !!save?.progress.flags.includes(TIP);
   // 有提示、帶路、對手或任務就在手邊時，路上的話都讓開
   const hush = !free || wait || guiding || toast || scene.alone || scene.early || near?.kind === 'foe' || (near && near.id === aims?.guide) || !tipped;
 
-  return (<DeskContext.Provider value={desk}>
+  return (<DeskContext.Provider value={desk}><EditionContext.Provider value={play.edition}>
     <main className="phone" data-text={desk.size} onClick={click}>
       <div ref={walk.stage} className="stage" />
       {where === 'title' && <Title slots={shelf.slots} where={shelf.backend?.where ?? 'none'} ready={!!world} failed={walk.failed} error={shelf.error}
         onOpen={(i) => { const s = shelf.slots![i]; if (s && 'save' in s) cover.openBook(i, s.save); }} onNew={cover.begin}
-        onPractice={() => show({ kind: 'practice' })} onNovel={() => play.novel()} onRetry={shelf.list} onRemove={shelf.remove} onTake={shelf.take} />}
+        onPractice={() => show({ kind: 'practice' })} onNovel={() => play.novel()} onRetry={shelf.list} onRemove={shelf.remove} onTake={shelf.take} fresh={play.edition.fresh} />}
+      {free && play.edition.fresh && !toast && <Renewed onLater={play.edition.later} />}
 
       {free && <Hud play={play} />}
       {free && <button type="button" className="cog" aria-label="系統：存檔、設定、說明" onClick={() => pages.openPanel('system')} />}
@@ -154,6 +158,6 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
       {where !== 'title' && book.current?.state === 'conflict' &&
         <Conflict mine={save!} other={book.current.other!} onMine={() => void book.current!.keepMine()} onOther={cover.backToTitle} />}
       <small className="stamp" aria-hidden="true">{VERSION}・{BUILD}</small>
-    </main></DeskContext.Provider>
+    </main></EditionContext.Provider></DeskContext.Provider>
   );
 }

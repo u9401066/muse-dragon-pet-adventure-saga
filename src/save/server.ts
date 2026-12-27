@@ -16,7 +16,7 @@ const bare = <T extends string>(type: T) => z.object({ type: z.literal(type) });
 /** 前端可以送的動作；roam、work 不在這裡，送來會整批退回 */
 const breath = z.enum(BREATHS);
 const actionSchema = z.discriminatedUnion('type', [
-  z.object({ type: z.literal('answer'), id: text, choice: z.number().int().min(0).max(9), drill: z.literal(true).optional() }),
+  z.object({ type: z.literal('answer'), id: text, choice: z.number().int().min(0).max(9), drill: z.literal(true).optional(), strike: z.literal(true).optional() }),
   z.object({ type: z.literal('dictate'), id: text, text: z.string().max(80) }),
   z.object({ type: z.literal('hand'), id: text, text: z.string().max(400), duel: z.boolean().optional() }),
   z.object({ type: z.literal('autoSkills'), on: z.boolean() }),

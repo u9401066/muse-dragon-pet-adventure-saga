@@ -6,7 +6,7 @@
 
 給臺灣國小三年級到國一孩子的中古奇幻閱讀冒險 RPG
 
-[**開始玩**](https://u9401066.github.io/muse-dragon-pet-adventure-saga/)　·　[版本紀錄](CHANGELOG.md)　·　[文件總覽](docs/README.md)　·　[製作群](CREDITS.md)
+[**開始玩**](https://u9401066.github.io/muse-dragon-pet-adventure-saga/?openExternalBrowser=1)　·　[版本紀錄](CHANGELOG.md)　·　[文件總覽](docs/README.md)　·　[製作群](CREDITS.md)
 
 用手機直拿，打開網頁就能玩。不必安裝，也不用註冊。
 

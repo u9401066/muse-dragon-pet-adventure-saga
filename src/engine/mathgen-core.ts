@@ -10,6 +10,8 @@ export interface Draft {
   q: string;
   a: Value;
   w: Value[];
+  /** 問的是「規則消失以後會算成多少」時，規則還在的正確答案。題目、解析和畫面都會把兩個分開說 */
+  real?: Value;
   /** 解析：算法與常見錯誤 */
   s: string;
   /** 答案的單位 */
@@ -74,7 +76,7 @@ const isFrac = (v: Value): v is Frac => typeof v === 'object';
 const size = (v: Value): number | null => (typeof v === 'number' ? v : isFrac(v) ? v[0] / v[1] : null);
 
 /** 整理成四個選項；錯誤選項不夠三個就回傳 null，不用沒有道理的數字湊 */
-export function arrange(d: Draft, grade: number, r: Rng): { choices: string[]; answer: number } | null {
+export function arrange(d: Draft, grade: number, r: Rng): { choices: string[]; answer: number; real?: string } | null {
   const show = (v: Value): string => {
     if (typeof v === 'string') return v;
     // 三年級還沒學約分與帶分數，照算出來的樣子寫；四年級不約分
@@ -98,7 +100,7 @@ export function arrange(d: Draft, grade: number, r: Rng): { choices: string[]; a
   }
   if (choices.length < 4) return null;
   const order = r.mix(choices);
-  return { choices: order, answer: order.indexOf(choices[0]!) };
+  return { choices: order, answer: order.indexOf(choices[0]!), ...(d.real !== undefined && { real: show(d.real) }) };
 }
 
 // ── 常見錯誤 ─────────────────────────────

@@ -6,11 +6,10 @@ import { Bag } from './Bag.tsx';
 import { foes, zoneById } from './content.ts';
 import { stopOf, type Overlay } from './flow.ts';
 import { Companions, Guide } from './Guide.tsx';
-import { Journal, Missed } from './Journal.tsx';
+import { Drill, Journal } from './Journal.tsx';
 import { Lineage } from './Lineage.tsx';
 import { Nest, swallowed } from './Nest.tsx';
 import { PANELS, tabsOf } from './panels.ts';
-import { Practice } from './Practice.tsx';
 import { RealmMap } from './RealmMap.tsx';
 import { Record } from './Record.tsx';
 import { Report } from './Report.tsx';
@@ -61,8 +60,8 @@ function Page(sheet: Sheet) {
     case 'lineage': return <Leaf head={head}><Lineage save={save} onLook={(look) => act({ type: 'look', look })}
       onReshape={(look, hearts) => { act({ type: 'reshape', look, hearts }); pages.turn('nest', swallowed(hearts[0]!, save.dragon.stage)); }} /></Leaf>;
     case 'tasks': case 'finds': return <Notes {...sheet} tab={tab} />;
-    case 'drill': return <Practice head={head} below={<Missed save={save} />} save={save}
-      onAnswer={(id, given) => act(typeof given === 'string' ? { type: 'hand', id, text: given } : { type: 'answer', id, choice: given, drill: true })} />;
+    case 'drill': return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle, sea: save.settings.sea }}><Drill head={head} save={save}
+      onAnswer={(id, given, strike) => act(typeof given === 'string' ? { type: 'hand', id, text: given } : { type: 'answer', id, choice: given, drill: true, ...(strike && { strike }) })} /></Speech.Provider>;
     case 'map': return <RealmMap head={head} save={save} at={walk.at.current} zone={where === 'zone' ? zone : null} target={aims?.heading} onRide={trip.ride}
       onWalk={where === 'kingdom' ? (z) => { trip.bound.current = stopOf(z).at; show(null); } : undefined} />;
     case 'town': return world && <TownMap head={head} zone={trip.view(zone)} points={trip.explored.current} pins={trip.pins} here={world.zoneScene.where}

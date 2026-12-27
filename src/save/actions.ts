@@ -28,7 +28,8 @@ import { ROOMS, type DragonStage, type Pace, type RoomSlug, type SaveData, type 
 export type GameAction =
   /** choice 為題庫原始的選項索引 */
   /** drill：學科練習，只記學習紀錄與錯題，不給經驗和金幣 */
-  | { type: 'answer'; id: string; choice: number; drill?: true }
+  /** strike：從「寫錯的題」翻回去，第二次才答對。只劃掉那一條，不再記一次 */
+  | { type: 'answer'; id: string; choice: number; drill?: true; strike?: true }
   /** 聽寫：id 為「listen:<劇本>/<節點>」 */
   | { type: 'dictate'; id: string; text: string }
   /** 動手題（docs/practice.md）：text 是把作答寫成的文字。只有學科練習會送，一律不給經驗和金幣 */
@@ -218,6 +219,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
       if (!q || action.type !== (q.judge ? 'hand' : q.word !== undefined ? 'dictate' : 'answer')) return refuse('unknown');
       dragon.sleeping = false; // 要出門就會醒來
       const right = action.type === 'hand' ? q.judge!(action.text) : action.type === 'dictate' ? spelled(action.text) === spelled(q.word!) : action.choice === q.answer, times = progress.seen[action.id] ?? 0, missed = progress.wrongBook.indexOf(action.id);
+      if (action.type === 'answer' && action.strike) { if (right && missed >= 0) progress.wrongBook.splice(missed, 1); break; }
       const mine = progress.subjects[q.subject], depth = gradeOf(action.id);
       // 沒看過的題才拿來估程度；重做同一題不算
       const reach = depth && !times && missed < 0 ? reachAfter(mine.reach, mine.answered, right, depth, q.difficulty, action.type === 'answer' ? 0.25 : 0) : mine.reach;

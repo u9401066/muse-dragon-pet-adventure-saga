@@ -2,7 +2,9 @@ import { gentleText } from '../../assets/gentle/display.ts';
 import { gentle } from '../../assets/gentle/mode.ts';
 /** 劇情：旁白、對話、殘卷與閱讀題、選擇。逐節點走完一段劇本 */
 import { actNote, actTitle } from './saga.ts';
+import { spotOf, type Spot } from '../engine/spot.ts';
 import { steady } from '../engine/steady.ts';
+import { logged, tried } from '../engine/tries.ts';
 import { DialogueImages, upcoming } from '../../assets/runtime/dialogue.ts';
 import { Plate } from './Plate.tsx';
 import { cluesFrom } from './clues.ts';
@@ -20,6 +22,7 @@ import { Speech, voice } from './voice.ts';
 import { DeskContext, SIZES } from './desk.ts';
 import { Recall, Write } from './Coda.tsx';
 import { Face } from './Face.tsx';
+import { useHere, useNext } from './focus.ts';
 import { flourish, handOf, printed, type Hand, type Ink } from './hand.ts';
 import { Leave } from './Leave.tsx';
 import { glide } from './motion.ts';
@@ -66,7 +69,7 @@ function Prose({ text, terms, zh, en, letter, grade, onWord }: { text: string; /
   }) : p);
   const lines = letter ? flourish(text, grade) : undefined;
   return <>{text.split('\n\n').map((p, i) => (
-    <Fragment key={i}><p lang={en ? 'en' : undefined} className={p.includes('\n') ? 'verse' : undefined}>{lines?.[i]?.some((l) => l.style) ? lines[i].map((l, k, all) => <Fragment key={k}>{l.style ? <span className={l.style}>{l.text}</span> : plain(l.text)}{k < all.length - 1 && !l.style && !all[k + 1]!.style && '\n'}</Fragment>) : plain(p)}</p>{zh?.[i] && <p className="zh">{gentleText(zh[i])}</p>}</Fragment>
+    <Fragment key={i}><p data-p={i} lang={en ? 'en' : undefined} className={p.includes('\n') ? 'verse' : undefined}>{lines?.[i]?.some((l) => l.style) ? lines[i].map((l, k, all) => <Fragment key={k}>{l.style ? <span className={l.style}>{l.text}</span> : plain(l.text)}{k < all.length - 1 && !l.style && !all[k + 1]!.style && '\n'}</Fragment>) : plain(p)}</p>{zh?.[i] && <p className="zh">{gentleText(zh[i])}</p>}</Fragment>
   ))}</>;
 }
 
@@ -81,14 +84,14 @@ function ReadAloud({ id, text }: { id: string; text: string }) {
   return <><button type="button" className="quiet small" onClick={() => voice.say(line)}>念給我聽</button><button type="button" className="quiet small" onClick={() => voice.say(line, true)}>慢慢念</button><button type="button" className="quiet small" onClick={() => voice.stop()}>停</button></>;
 }
 
-/** 書籤與字的大小。keep：記住讀到哪一段的代號；q：正在答第幾題 */
-export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, q = 0, onDone }: { /** 這一篇是寫給幾年級的 */ grade?: number; ink?: Ink | undefined; keep?: string | undefined; q?: number; found?: string | undefined; node: { title: string; text: string; glossary?: Term[] | undefined; hand?: Hand | undefined }; art?: string | undefined; tale?: boolean; sea?: Sea | undefined; done: string; onDone: () => void }) {
+/** 書籤與字的大小。keep：記住讀到哪一段的代號；q：正在答第幾題；spot：答錯一次，翻到哪一段 */
+export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, q = 0, spot, esc, onDone }: { spot?: Spot | undefined; /** 在面板裡，按 Esc 等於按最下面的按鈕 */ esc?: boolean; /** 這一篇是寫給幾年級的 */ grade?: number; ink?: Ink | undefined; keep?: string | undefined; q?: number; found?: string | undefined; node: { title: string; text: string; glossary?: Term[] | undefined; hand?: Hand | undefined }; art?: string | undefined; tale?: boolean; sea?: Sea | undefined; done: string; onDone: () => void }) {
   const [beside, setBeside] = useState(!!sea?.open), zh = beside ? sea?.zh?.split('\n\n') : undefined;
   const [word, setWord] = useState<Term | null>(null);
-  const desk = useContext(DeskContext), box = useRef<HTMLDivElement>(null), [from] = useState(() => (keep && desk.markOf(keep)?.y) || 0);
+  const desk = useContext(DeskContext), box = useRef<HTMLDivElement>(null), [from] = useState(() => (spot === undefined && keep && desk.markOf(keep)?.y) || 0), here = useHere<HTMLHeadingElement>();
   const paras = () => [...box.current!.querySelectorAll<HTMLElement>('p:not(.zh)')], touched = useRef(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   /** 回到上次讀到的那一段；插圖晚到會把字往下推，所以載入後再對一次 */
-  const back = () => { const p = from && !touched.current ? paras()[from] : undefined; if (p) box.current!.scrollTop = p.offsetTop - box.current!.offsetTop; };
+  const back = () => { const p = touched.current ? undefined : spot !== undefined ? box.current!.querySelector<HTMLElement>(`[data-p="${spot.at}"]`) : from ? paras()[from] : undefined; if (p) box.current!.scrollTop = p.offsetTop - box.current!.offsetTop; };
   useEffect(() => { back(); return () => clearTimeout(timer.current); }, []);
   const note = () => {
     if (!keep) return;
@@ -102,49 +105,52 @@ export function Page({ node, grade = 3, ink, found, art, tale, sea, done, keep, 
   const hand = tale ? 'page' : handOf(node.title, node.hand), plate = art && <Plate src={art} />;
   return (
     <section className={`sheet letter${tale ? ' tale' : ''}${sea ? ' sea' : ''} on-${hand}${!sea && printed(hand, grade) ? ' print' : ''}${grade >= 5 && /^[A-Z][a-z]/.test(node.title) ? ' ship' : ''}`}>
-      <div className="heading"><h2>{gentleText(node.title)}</h2><button type="button" className="size" aria-label={`字的大小：${SIZES.find(([s]) => s === desk.size)![1]}。按一下換一種`} onClick={() => desk.resize(SIZES[(SIZES.findIndex(([s]) => s === desk.size) + 1) % SIZES.length]![0])}>字<small>{SIZES.find(([s]) => s === desk.size)![1]}</small></button></div>
+      <div className="heading"><h2 {...here}>{gentleText(node.title)}</h2><button type="button" className="size" aria-label={`字的大小：${SIZES.find(([s]) => s === desk.size)![1]}。按一下換一種`} onClick={() => desk.resize(SIZES[(SIZES.findIndex(([s]) => s === desk.size) + 1) % SIZES.length]![0])}>字<small>{SIZES.find(([s]) => s === desk.size)![1]}</small></button></div>
+      {spot !== undefined && <p className="soft" role="status">{spot.by === 'answer' ? '答案在這一段附近。' : '題目說的那句話在這一段，答案不一定也在這裡。'}往上捲，可以從頭看。</p>}
       {from > 0 && <p className="soft">接著上次讀到的地方。往上捲，可以從頭看。</p>}
       {found && <p className="soft">{found}</p>}
       {sea && <div className="aids"><ReadAloud id={sea.key} text={gentleText(node.text)} />{sea.zh && <button type="button" className={beside ? 'quiet small on' : 'quiet small'} aria-pressed={beside} onClick={() => setBeside(!beside)}>中文對照</button>}</div>}
-      <Veil ink={ink} text={gentleText(node.text)} art={plate} again={q > 0 || from > 0}><div className="scroll" ref={box} onScroll={note} onLoadCapture={back} onPointerDown={() => { touched.current = true; }} onWheel={() => { touched.current = true; }}>
+      <Veil ink={ink} text={gentleText(node.text)} art={plate} again={q > 0 || from > 0 || spot !== undefined}><div className="scroll" ref={box} onScroll={note} onLoadCapture={back} onPointerDown={() => { touched.current = true; }} onWheel={() => { touched.current = true; }}>
         {plate}
         <Prose text={gentleText(node.text)} terms={(node.glossary ?? []).map(({word,meaning}) => ({word: gentleText(word), meaning: gentleText(meaning)}))} onWord={setWord} zh={zh} en={!!sea} letter={hand === 'letter'} grade={grade} />
       </div></Veil>
       {word && <p className="gloss" role="status"><b>{word.word}</b>　{word.meaning}</p>}
-      <button type="button" className="go" onClick={onDone}>{done}</button>
+      <button type="button" className="go" {...(esc && { 'data-esc': true })} onClick={onDone}>{done}</button>
     </section>
   );
 }
 
 /** 一篇文字與它的題目。found、onLeave 只有手札裡的短篇會用到 */
-export function Reading({ node, grade, ink, art, found, keep, translation, known, back, onDone, onLeave, onAnswer }: { grade: number; /** 沒有指定時看頁面自己寫的 */ ink?: Ink | undefined; /** 回去看故事前面說了什麼 */ back?: React.ReactNode; /** 海語讀物的中文對照，答完才給看 */ translation?: string | undefined; /** 以前就讀完過 */ known?: boolean; /** 書籤的代號 */ keep: string; art?: string | undefined; node: Pick<Passage, 'title' | 'text' | 'glossary' | 'questions' | 'hand' | 'ink'>; found?: string; onLeave?: () => void; onDone: () => void; onAnswer: (id: string, choice: number) => void }) {
-  const desk = useContext(DeskContext), [start] = useState(() => Math.min(desk.markOf(keep)?.q ?? 0, node.questions.length));
+export function Reading({ node, grade, ink, art, found, keep, translation, known, alone, back, onDone, onLeave, onAnswer }: { /** 從「寫錯的題」翻回來，只再答這一題；不動那一頁的書籤 */ alone?: boolean; grade: number; /** 沒有指定時看頁面自己寫的 */ ink?: Ink | undefined; /** 回去看故事前面說了什麼 */ back?: React.ReactNode; /** 海語讀物的中文對照，答完才給看 */ translation?: string | undefined; /** 以前就讀完過 */ known?: boolean; /** 書籤的代號 */ keep: string; art?: string | undefined; node: Pick<Passage, 'title' | 'text' | 'glossary' | 'questions' | 'hand' | 'ink'>; found?: string; onLeave?: () => void; onDone: () => void; /** strike：只劃掉錯題，不列入紀錄 */ onAnswer: (id: string, choice: number, strike?: true) => void }) {
+  const desk = useContext(DeskContext), [start] = useState(() => alone ? 0 : Math.min(desk.markOf(keep)?.q ?? 0, node.questions.length));
   const [index, setIndex] = useState(start - 1);
   /** 第 n 題（從 1 起算），0 是還在讀 */
-  const mark = (n: number) => desk.mark(keep, { q: n, y: desk.markOf(keep)?.y ?? 0 });
+  const mark = (n: number) => !alone && desk.mark(keep, { q: n, y: desk.markOf(keep)?.y ?? 0 });
   const [picked, setPicked] = useState<number[]>([]);
   const [letter, setLetter] = useState(start === 0), [over, setOver] = useState(false), [before] = useState(!!known);
   const q = node.questions[Math.max(0, index)]!;
-  const s = useShuffled(q.id, q.choices, q.answer);
+  const s = useShuffled(q.id, q.choices, q.answer), { missed, right, done } = tried(picked, s.answer);
+  const spot = useMemo(() => spotOf(node.text, q), [q]), hint = missed > 0 ? spot : undefined;
+  const here = useHere<HTMLHeadingElement>(`${index}${letter}`), next = useNext(done), again = useNext(missed > 0 && !done);
   const sea = translation === undefined ? undefined : { key: `readings/${keep}`, zh: before || over ? translation : undefined };
-  if (over) return <Page key="over" node={node} grade={grade} sea={{ ...sea!, open: true }} done="夾回手札" onDone={onDone} />;
+  if (over) return <Page key="over" node={node} grade={grade} sea={{ ...sea!, open: true }} done="夾回手札" esc onDone={onDone} />;
   const leave = onLeave && <Leave onLeave={onLeave} />;
-  if (letter) return <>{leave}<Page node={node} grade={grade} ink={before ? undefined : ink ?? node.ink} art={art} found={found} sea={sea} keep={keep} q={index + 1} done={index < 0 ? '我讀完了' : '回到題目'} onDone={() => { setLetter(false); if (index < 0) { setIndex(0); mark(1); } }} /></>;
-  const done = picked.includes(s.answer);
+  if (letter) return <>{leave}<Page node={node} grade={grade} ink={before ? undefined : ink ?? node.ink} art={art} found={found} sea={sea} keep={alone ? undefined : keep} q={index + 1} spot={hint} done={index >= 0 ? '回到題目' : alone ? '再答一次' : '我讀完了'} onDone={() => { setLetter(false); if (index < 0) { setIndex(0); mark(1); } }} /></>;
   return (<>{leave}
     <section className="sheet">
       <p className="count">〈{gentleText(node.title)}〉第 {index + 1} 題，共 {node.questions.length} 題</p>
-      <h2 className="ask">{gentleText(q.prompt)}</h2>
+      <h2 className="ask" {...here}>{gentleText(q.prompt)}</h2>
       <Choices choices={s.choices.map(gentleText)} answer={s.answer} picked={picked} done={done} onPick={(i) => {
-        // 只有第一次作答列入學習紀錄，之後可以一直試到對
-        if (picked.length === 0) onAnswer(q.id, q.choices.indexOf(s.choices[i]!));
+        const log = logged(picked, i, s.answer, !!alone), given = q.choices.indexOf(s.choices[i]!);
+        if (log === 'first') onAnswer(q.id, given); else if (log) onAnswer(q.id, given, true);
         setPicked((p) => [...p, i]);
       }} />
-      {done && <p className="why">{gentleText(q.explanation)}</p>}
+      <div className="told" role="status">{done ? <p className="why"><b>{right ? '答對了' : `一起看看為什麼。答案是：${gentleText(q.choices[q.answer]!)}`}</b>{gentleText(q.explanation)}</p>
+        : missed > 0 && <p className="why">再想想。按「再讀一次文章」，{!spot ? '回去找一找。' : spot.by === 'answer' ? '會翻到答案附近的那一段。' : '會翻到題目說的那句話。'}</p>}</div>
       <div className="row">
-        {!done && back}<button type="button" className="quiet again" onClick={() => setLetter(true)}>再讀一次文章</button>
-        {done && <button type="button" className="go" onClick={() => {
-          if (index + 1 >= node.questions.length) { desk.mark(keep, null); return sea ? setOver(true) : onDone(); }
+        {!done && back}<button type="button" className="quiet again" {...again} onClick={() => setLetter(true)}>再讀一次文章</button>
+        {done && <button type="button" className="go" {...next} onClick={() => {
+          if (index + 1 >= node.questions.length) { if (!alone) desk.mark(keep, null); return sea ? setOver(true) : onDone(); }
           setIndex(index + 1); setPicked([]); mark(index + 2);
         }}>{index + 1 < node.questions.length ? '下一題' : sea ? '看中文對照' : '讀完了'}</button>}
       </div>

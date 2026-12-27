@@ -24,6 +24,8 @@ export const questionSchema = z
     /** choice/truefalse 為選項索引；fill 為答案文字 */
     answer: z.union([z.number().int().nonnegative(), z.string().min(1)]),
     explanation: z.string().min(1), // 解析必填（SPEC §4）
+    /** 只有「規則消失以後會算成多少」的題才有：規則回來以後的正確答案，寫法和選項一樣 */
+    real: z.string().min(1).optional(),
     difficulty: z.union([z.literal(1), z.literal(2), z.literal(3)]),
     status: z.enum(['draft', 'published']),
     author: z.string().optional(),
