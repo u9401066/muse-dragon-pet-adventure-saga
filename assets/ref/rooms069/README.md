@@ -23,3 +23,9 @@ bun run web
 ![蘿絲家的爐臺、蘭花和紡輪](mobile-millstone-rose-home.jpg)
 ![無聲穀窖下層](mobile-silent-granary-lower-cellar.jpg)
 ![書塔抄寫廳](mobile-book-tower-copy-hall.jpg)
+
+## 網站整合實測
+
+本輪另以 84368e2b 疊加 #181 至 #187 的接線，打包網站。以 390 × 844 的 Chromium 行動版視窗開啟測試存檔，從石磨鎮糧倉外點「走進糧倉」，走到矮桌旁，再向南走回鎮上。一般、減少動態兩次都成功出門，沒有 JavaScript 例外。圖中保留正式操作列。角色移動採方向鍵，尚未在實體手機上操作搖桿。
+
+![石磨鎮糧倉含主線、小地圖、時間及操作列](granary-hud.jpg)
