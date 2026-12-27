@@ -12,6 +12,16 @@ export function drawGear(g: CanvasRenderingContext2D, img: HTMLImageElement, m: 
   g.save();
   if ((slot === 'shield' && face !== '') || (slot === 'cape' && face === ''))
     g.globalCompositeOperation = 'destination-over';
+  if (slot==='weapon' && m.wrist?.turn && face !== '-back') {
+    // 原圖的手套於貼圖合成時旋轉。背面被披風蓋住，不能把披風當作手掌。
+    const {x,y,turn}=m.wrist, {e,f}=g.getTransform();
+    g.save();
+    g.translate(x,y);
+    g.beginPath(); g.arc(0,0,5,0,Math.PI*2); g.clip();
+    g.rotate(turn);
+    g.drawImage(g.canvas,e+x-7,f+y-7,14,14,-7,-7,14,14);
+    g.restore();
+  }
   g.translate(m.x,m.y);
   g.rotate(m.angle);
   if (side && slot === 'shield') g.scale(.68,1);

@@ -1,3 +1,4 @@
+import { radius, turnWrist, type Wrist } from '../../../assets/battle/worn/grip.ts';
 /** 等身戰鬥演出（docs/battle.md）：左右對戰、同一條地面線、依公尺縮放。勝負由 src/engine/duel.ts 決定 */
 import { actions, dragonFrame, grown, muzzle, paintScales, scaleColors } from '../../../assets/dragon/battle.ts';
 import { crestTextures } from '../../../assets/dragon/crest/index.ts';
@@ -51,6 +52,8 @@ export class BattleScene extends Phaser.Scene {
   private ward: Ward | null = null;
   private crest: Phaser.GameObjects.Image | undefined;
   private aura: Phaser.Tweens.Tween | null = null;
+  private hand?: Phaser.GameObjects.Image;
+  private cutFilter?: Phaser.Filters.Mask;
   private cut?: { path: Phaser.GameObjects.Graphics; mask: Phaser.Display.Masks.GeometryMask; pose: string };
   private helmPose = '';
   private layers = new Map<string, Phaser.GameObjects.Image>();
@@ -227,16 +230,36 @@ export class BattleScene extends Phaser.Scene {
   }
 
   /** 只在替換武器已到圖後遮住原劍。每場只建一個遮罩，換姿勢才更新輪廓。 */
-  private trimBlade(img: Phaser.GameObjects.Image): void {
-    const pose = img.texture.key;
+  private trimBlade(img: Phaser.GameObjects.Image, wrist?: Wrist): void {
+    const key = img.texture.key.replace(/^actor-/, '');
+    const pose = key + '/' + (wrist?.turn ?? 0);
     if (this.cut?.pose !== pose) {
-      const line = bodyOutline(pose.replace(/^actor-/, ''));
-      if (!line) { img.clearMask(); return; }
+      const line = bodyOutline(key,false,wrist);
+      if (!line) { this.unmask(); return; }
       if (!this.cut) {
         const path = this.make.graphics({ add: false });
         const mask = path.createGeometryMask();
         this.cut = { path, mask, pose };
+        // Phaser 4 的 setMask 只支援 Canvas。WebGL 要在相機座標系套用同一條輪廓。
+        if (this.game.renderer.type === Phaser.WEBGL) {
+          this.cutFilter = img.enableFilters().filters!.external.addMask(path,false,this.cameras.main);
+          this.events.once('shutdown', () => { delete this.cutFilter; });
+        }
         this.events.once('shutdown', () => { mask.destroy(); path.destroy(); delete this.cut; });
+      }
+      if (wrist) {
+        // 每姿一格手腕，只在第一次用到時合成，離場釋放。
+        const texture = 'wrist-' + pose;
+        if (!this.textures.exists(texture)) {
+          const source = img.texture.getSourceImage() as CanvasImageSource;
+          this.textures.addCanvas(texture, canvas(radius*2,radius*2,1,({g}) =>
+            turnWrist(g,source,bodyOutline(key)!,wrist)));
+          this.events.once('shutdown', () => this.textures.remove(texture));
+        }
+        if (!this.hand) {
+          this.hand = this.add.image(0,0,texture);
+          this.events.once('shutdown', () => { delete this.hand; });
+        } else this.hand.setTexture(texture);
       }
       const { path } = this.cut;
       this.cut.pose = pose;
@@ -244,23 +267,26 @@ export class BattleScene extends Phaser.Scene {
       for (const [x,y] of line) path.lineTo(x - img.displayOriginX, y - img.displayOriginY);
       path.closePath().fillPath();
     }
+    if (this.hand && wrist) {
+      const x=(wrist.x-img.displayOriginX)*img.scaleX, y=(wrist.y-img.displayOriginY)*img.scaleY;
+      const c=Math.cos(img.rotation),s=Math.sin(img.rotation);
+      this.hand.setPosition(img.x+x*c-y*s,img.y+x*s+y*c).setScale(img.scaleX,img.scaleY)
+        .setRotation(img.rotation).setDepth(img.depth+.005).setAlpha(img.alpha).setVisible(img.visible);
+    } else this.hand?.setVisible(false);
     const { path, mask } = this.cut;
     path.setPosition(img.x, img.y).setRotation(img.rotation).setScale(img.scaleX, img.scaleY);
-    if (img.mask !== mask) img.setMask(mask);
+    if (this.cutFilter) this.cutFilter.active = true;
+    else if (img.mask !== mask) img.setMask(mask);
+  }
+
+  private unmask(): void {
+    this.hand?.setVisible(false);
+    if (this.cutFilter) this.cutFilter.active = false;
+    else if (this.cut && this.sylvie.img.mask === this.cut.mask) this.sylvie.img.clearMask();
   }
 
   /** 裝備和身體共用腳底原點。每次換姿勢、移動或呼吸，都從當下的角色座標換算。 */
   update(): void {
-    if (this.cloth && this.hasFabric) {
-      const { layer, texture } = this.cloth, img = this.sylvie.img;
-      if (this.cloth.pose !== img.texture.key) {
-        this.cloth.pose = img.texture.key;
-        fitBattle(texture.context, img.texture.getSourceImage() as CanvasImageSource, this.cloth.pose, this.fabric, this.armor);
-        texture.refresh();
-      }
-      layer.setVisible(img.visible).setPosition(img.x,img.y).setOrigin(img.originX,img.originY).setDepth(img.depth+.02)
-        .setDisplaySize(img.displayWidth,img.displayHeight).setRotation(img.rotation).setAlpha(img.alpha);
-    }
     if (this.nameLines) {
       const img = this.dragon.img, layer = this.nameLines, key = this.lineKeys.get(img.texture.key);
       layer.setVisible(img.visible && !!key);
@@ -272,7 +298,7 @@ export class BattleScene extends Phaser.Scene {
       }
     }
     for (const [actor, shadow] of this.shadows) shadow.x = actor.img.x;
-    let armed = false;
+    let armed = false, wrist: Wrist | undefined;
     for (const [id, layer] of this.layers) {
       const item = this.wearing.get(id);
       if (!item) continue;
@@ -281,7 +307,7 @@ export class BattleScene extends Phaser.Scene {
       const actor = DRAGON_SLOTS.includes(slot) ? this.dragon : this.sylvie;
       const img = actor.img, mount = mountOf(img.texture.key, item);
       if (!mount) { layer.setVisible(false); continue; }
-      if (slot === 'weapon') { this.trimBlade(img); armed = true; }
+      if (slot === 'weapon') { wrist = mount.wrist; this.trimBlade(img, wrist); armed = true; }
       if (slot === 'helm' && this.helmPose !== img.texture.key) {
         this.helmPose = img.texture.key;
         // 只在首次舉劍時裁一張 128 像素的小圖，換姿勢後直接切換快取。
@@ -314,7 +340,18 @@ export class BattleScene extends Phaser.Scene {
       layer.setRotation(img.rotation + Math.atan2(Math.sin(mount.angle) * img.scaleY, Math.cos(mount.angle) * img.scaleX));
       layer.setScale(mount.width * img.scaleX / layer.width, mount.width * img.scaleY / layer.width);
     }
-    if (!armed && this.cut && this.sylvie.img.mask === this.cut.mask) this.sylvie.img.clearMask();
+    if (!armed && this.cut) this.unmask();
+    if (this.cloth && this.hasFabric) {
+      const { layer, texture } = this.cloth, img = this.sylvie.img;
+      const pose = img.texture.key + (wrist?.turn ?? 0);
+      if (this.cloth.pose !== pose) {
+        this.cloth.pose = pose;
+        fitBattle(texture.context, img.texture.getSourceImage() as CanvasImageSource, img.texture.key, this.fabric, this.armor, wrist);
+        texture.refresh();
+      }
+      layer.setVisible(img.visible).setPosition(img.x,img.y).setOrigin(img.originX,img.originY).setDepth(img.depth+.02)
+        .setDisplaySize(img.displayWidth,img.displayHeight).setRotation(img.rotation).setAlpha(img.alpha);
+    }
   }
 
   /** 問題長短、喊名、鍵盤與轉向都可能改變可用高度，不重建物件或重啟回合。 */

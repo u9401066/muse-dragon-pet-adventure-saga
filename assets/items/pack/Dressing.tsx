@@ -1,8 +1,9 @@
+import { radius, turnWrist, gloved, type Wrist } from '../../battle/worn/grip.ts';
 /** 行囊正式版只讀主線存檔，與獨立負重試玩沒有相依。 */
 import { bodyOutline } from '../../battle/worn/blade.ts';
 import { GUARD, REGALIA, TRUE_NAME, regaliaState } from '../../battle/worn/regalia.ts';
 import { ArmorPreview } from './ArmorPreview.tsx';
-import { useState } from 'react';
+import { useState, useRef, useLayoutEffect } from 'react';
 import { DRAGON_SLOTS, type SaveData, type Slot } from '../../../src/save/types.ts';
 import { STAGE_NAME } from '../../../src/engine/growth.ts';
 import { bladeClip, ACTOR_ART, dragonActor, lookTextures, mountOf, suitOf, wornItems } from '../../../src/ui/battle-art.ts';
@@ -41,7 +42,7 @@ const detailFit: Record<string, Fit> = {
   'road-3': { belt: [496,468], farHand: [539,534], nearHand: [492,515], frontFoot: [363,995], sideFoot: [643,978] },
 };
 
-function Details({ suit, equipment }: { suit: string; equipment: SaveData['equipment'] }) {
+function Details({ suit, equipment, wrist }: { wrist: Wrist | undefined; suit: string; equipment: SaveData['equipment'] }) {
   const fit = detailFit[suit];
   if (!fit) return null;
   const { belt, gloves, boots } = equipment;
@@ -57,8 +58,8 @@ function Details({ suit, equipment }: { suit: string; equipment: SaveData['equip
   const front = short ? ropeFront : boots === 'stamping-boots' ? detail('stamping-front') : undefined;
   return <>
     {layer(belt, detail(belt), fit.belt, 155, 111)}
-    {layer(gloves, detail(gloves), fit.farHand, 73, 137, 68)}
-    {layer(gloves, detail(gloves), fit.nearHand, 85, 137, 12)}
+    {layer(gloves, detail(gloves), gloved(wrist,fit.farHand), 73, 137, 68+(wrist?.turn??0)*180/Math.PI)}
+    {layer(gloves, detail(gloves), gloved(wrist,fit.nearHand), 85, 137, 12+(wrist?.turn??0)*180/Math.PI)}
     {layer(boots, front, fit.frontFoot, short ? 184 : 200, short ? 221 : 239, 6)}
     {layer(boots, detail(boots), fit.sideFoot, short ? 177 : 202, short ? 233 : 238, -4)}
   </>;
@@ -77,13 +78,27 @@ export function Figure({ save, dragon }: { save: SaveData; dragon: boolean }) {
   // 穿靴時隱藏底裝的鞋尖，避免鞋底穿出新靴子。保留兩腳之間的衣襬。
   const { boots } = save.equipment;
   const coverFeet = !dragon && (boots === 'quay-rope-boots' || boots === 'stamping-boots');
-  const outline = !dragon && items.some(i => i.slot === 'weapon') ? bodyOutline(shown + '-idle', coverFeet) : undefined;
+  const weapon = !dragon && items.find(i => i.slot === 'weapon');
+  const wrist = weapon ? mountOf(shown+'-idle',weapon)?.wrist : undefined;
+  const outline = weapon ? bodyOutline(shown + '-idle', coverFeet, wrist) : undefined;
+  const body = useRef<HTMLImageElement>(null), hand = useRef<HTMLCanvasElement>(null);
+  useLayoutEffect(() => {
+    const source=body.current, g=hand.current?.getContext('2d');
+    if (!wrist || !source || !g) return;
+    const draw = () => turnWrist(g, source, bodyOutline(shown+'-idle')!, wrist);
+    if (source.complete && source.naturalWidth) draw();
+    else source.addEventListener('load',draw);
+    return () => source.removeEventListener('load',draw);
+  },[shown, skin, wrist?.x, wrist?.y, wrist?.turn]);
   const clipPath = outline && 'polygon(' + outline.map(([x,y]) => x / 12 + '% ' + y / 10.24 + '%').join(',') + ')';
   const scale = ACTOR_ART.sylvie!.perMeter / ACTOR_ART[actor]!.perMeter;
   return <div className={'dressed ' + actor} aria-hidden="true" style={{ width: 'calc(var(--figure-width) * ' + scale + ')' }}>
-    <img style={{ clipPath }} className={coverFeet ? 'body booted' : 'body'} alt="" src={skin !== failed ? skin ?? base : base} onError={() => setFailed(skin)} />
+    <img ref={body} style={{ clipPath }} className={coverFeet ? 'body booted' : 'body'} alt="" src={skin !== failed ? skin ?? base : base} onError={() => setFailed(skin)} />
+    {wrist && <canvas ref={hand} width={radius*2} height={radius*2} style={{
+      left:(wrist.x-radius)/12+'%',top:(wrist.y-radius)/10.24+'%',width:radius*2/12+'%',
+    }}/>}
     {!dragon && <ArmorPreview suit={shown} id={save.equipment.armor}/>}
-    {!dragon && <Details suit={shown} equipment={save.equipment}/>}
+    {!dragon && <Details wrist={wrist} suit={shown} equipment={save.equipment}/>}
     {items.map(item => {
       const m = mountOf(shown + '-idle', item);
       if (!m) return null;

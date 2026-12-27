@@ -1,3 +1,4 @@
+import { carry, type Wrist } from './grip.ts';
 import { walkingHead } from '../../map/party/head.ts';
 import { fitHelm } from './headwear.ts';
 import { walkingArms } from '../../map/party/arms.ts';
@@ -5,7 +6,7 @@ import { walkingTack } from '../../map/party/trappings.ts';
 import { fitBlade, fitShield } from './blade.ts';
 import saved from './pins.ts';
 
-export type Mount = {x:number; y:number; width:number; angle:number; originX:number; originY:number};
+export type Mount = {x:number; y:number; width:number; angle:number; originX:number; originY:number; wrist?:Wrist};
 export type Shift = {x:number; y:number; scale:number; turn:number};
 export type PinFile = Record<string, Record<string,Shift>>;
 export const equipped:PinFile = saved;
@@ -33,8 +34,9 @@ export function stepMount(actor:string, face:string, frame:number, slot:Layer, i
   if(!arm) return;
   if(slot==='shield') return fitShield(id,arm);
   if(slot==='charm') return arm;
-  // 地圖人物手中沒有固定的劍柄。從拳心向前留 8 像素給手指，劍尖仍在原定位置。
-  const m = fitBlade(id,{...arm,width:arm.width-8});
-  const grip = arm.angle-m.angle;
-  return { ...m, originX:m.originX-8*Math.cos(grip)/m.width, originY:m.originY-8*Math.sin(grip)/m.width };
+  const { angle, handle, width, turn } = carry(id,face,arm);
+  const m = fitBlade(id,{...arm,width,angle});
+  const grip = angle-m.angle;
+  return { ...m, wrist:{x:arm.x,y:arm.y,turn},
+    originX:m.originX-handle*Math.cos(grip)/m.width, originY:m.originY-handle*Math.sin(grip)/m.width };
 }

@@ -1,3 +1,4 @@
+import { wield } from '../../assets/battle/worn/grip.ts';
 import { fitHelm } from '../../assets/battle/worn/headwear.ts';
 import { bladeOf, fitBlade, fitShield } from '../../assets/battle/worn/blade.ts';
 export { bladeOf } from '../../assets/battle/worn/blade.ts';
@@ -448,7 +449,11 @@ export function baseMount(key: string, item: Worn): Mount | undefined {
     return hangs ? { ...mount, originY: .73, width: 86 } : mount;
   }
   if (mount && slot === 'helm') return fitHelm(item.id, mount);
-  if (mount && slot === 'weapon') return fitBlade(item.id, mount);
+  if (mount && slot === 'weapon') {
+    const {blade,wrist} = wield(item.id,key,mount);
+    const fitted = fitBlade(item.id, blade);
+    return wrist.turn ? {...fitted,wrist} : fitted;
+  }
   if (mount && slot === 'shield') return fitShield(item.id, mount);
   return mount;
 }

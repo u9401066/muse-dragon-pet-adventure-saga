@@ -1,3 +1,4 @@
+import { radius, type Wrist } from './grip.ts';
 import { inherits, templates } from './templates.ts';
 import type { Mount } from './placement.ts';
 
@@ -61,10 +62,18 @@ export function fitShield(id: string, mount: Mount): Mount {
 
 /** 原畫已經握著劍。只收掉伸出輪廓的銀刃，保留手指、劍鍔、髮尾與靴尖。
  * 格擋時銀刃跨過胸甲，僅裁掉伸出肩膀的劍尖。座標沿用 1200 × 1024 原畫。 */
-export function bodyOutline(key: string, booted = false): [number, number][] | undefined {
+export function bodyOutline(key: string, booted = false, wrist?: Wrist): [number, number][] | undefined {
   const h = booted ? 942 : 1024;
   const match = /^(sylvie|road-3(?:-coat|-helm)?)-(idle|windup|attack|guard|hurt)$/.exec(key);
   if (!match) return;
+  // 有轉腕時由共用手部圖塊補回這一格，不能在下方再露出原來的手。
+  if (wrist) {
+    const l=wrist.x-radius, r=wrist.x+radius, t=wrist.y-radius, b=wrist.y+radius;
+    if (match[2]==='windup') return [[l,0],[1200,0],[1200,h],[0,h],[0,448],[l,b],[r,b],[r,t],[l,t]];
+    if (match[2]==='attack') return [[0,0],[r,0],[r,t],[l,t],[l,b],[810,b],[810,791],[927,931],[1200,931],[1200,h],[0,h]];
+    if (match[2]==='hurt') return [[0,0],[687,0],[687,t],[l,t],[l,b],[687,b],[687,h],[0,h]];
+    return [[0,0],[1200,0],[1200,t],[l,t],[l,b],[630,b],[630,710],[1200,710],[1200,h],[0,h]];
+  }
   switch (match[2]) {
     case 'idle': return [[0,0],[1200,0],[1200,430],[630,430],[630,710],[1200,710],[1200,h],[0,h]];
     case 'windup': return [[397,0],[1200,0],[1200,h],[0,h],[0,448],[397,207]];

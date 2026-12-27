@@ -1,3 +1,4 @@
+import { radius, turnWrist } from '../../battle/worn/grip.ts';
 import { bodyOutline } from '../../battle/worn/blade.ts';
 import { drawGear, walkingDetail } from '../../map/party/layers.ts';
 import { helmClip } from '../../battle/worn/headwear.ts';
@@ -39,14 +40,21 @@ function paint(v:View,offset:Shift,only=false,bare=false){
   if(!only){
     if(!mode){
       g.save();
-      const outline=!bare&&item.slot==='weapon'&&bodyOutline(key(v));
+      const wrist = bare ? undefined : base(v)?.wrist;
+      const outline=!bare&&item.slot==='weapon'&&bodyOutline(key(v),false,wrist);
       if(outline){
         g.beginPath();
         for(const [x,y] of outline)g.lineTo(x,y);
         g.closePath();g.clip();
       }
-      g.drawImage(original(actor+actions(item.slot)[at]),0,0);
+      const actorArt = original(actor+actions(item.slot)[at]);
+      g.drawImage(actorArt,0,0);
       g.restore();
+      if(wrist){
+        const hand=canvas(radius*2,radius*2);
+        turnWrist(hand.getContext('2d')!,actorArt,bodyOutline(key(v))!,wrist);
+        g.drawImage(hand,wrist.x-radius,wrist.y-radius);
+      }
     }
     else if(!at){
       const still=original(actor+face+'-still');

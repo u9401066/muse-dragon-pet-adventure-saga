@@ -1,4 +1,6 @@
 /** Smoke／edge：回合規則、抽題、打亂選項、測繪題 */
+import { grips } from '../assets/battle/worn/grip.ts';
+import { walkingArms } from '../assets/map/party/arms.ts';
 import { bladeOf, shields } from '../assets/battle/worn/blade.ts';
 import { inherits } from '../assets/battle/worn/templates.ts';
 import { stepMount } from '../assets/battle/worn/placement.ts';
@@ -788,10 +790,38 @@ test('行走裝備跟著每格手腕、領扣與額心，轉身收起看不到�
           const dx=(blade[2]/512-m.originX)*m.width,dy=(blade[3]/512-m.originY)*m.width;
           const sx=m.x+dx*Math.cos(m.angle)-dy*Math.sin(m.angle);
           const sy=m.y+dx*Math.sin(m.angle)+dy*Math.cos(m.angle);
-          expect(sx>=left && sx<left+w && sy>m.y && sy<top+h).toBe(true);
+          const staff = id==='crook-staff';
+          expect(sx>=left && sx<left+w && sy>=top && sy<top+h).toBe(true);
+          expect(staff ? sy<m.y-45 : sy>m.y).toBe(true);
+          const fist = walkingArms(actor,face,frame,'weapon')!;
+          expect([m.x,m.y]).toEqual([fist.x,fist.y]);
         }
       }
       if (!hidden) expect(set.size,id+'/'+actor+face).toBeGreaterThan(1);
     }
+  }
+});
+
+test('各把武器隨握心換角度，行囊與戰鬥共用同一副手腕，格擋沿胸甲接招', () => {
+  const weapons=wardrobe.filter(i=>i.slot==='weapon');
+  for (const item of weapons) expect(grips[item.id] ?? grips[inherits(item.id) ?? ''],item.id).toBeDefined();
+  for (const actor of ['sylvie','road-3','road-3-coat','road-3-helm']) {
+    const stances=new Set<string>();
+    for (const item of weapons) {
+      const turns=[];
+      for (const pose of suitPoses) {
+        const k=actor+'-'+pose, m=mountOf(k,item)!;
+        expect(mountOf('actor-'+k,item)).toEqual(m);
+        turns.push(m.wrist?.turn ?? 0);
+        if (pose==='guard') expect(m.wrist).toBeUndefined();
+        if (!m.wrist) continue;
+        const {x,y,turn,axis}=m.wrist;
+        // 劍鍔、手和武器軸同轉，不可只移動劍尖。
+        expect(Math.hypot(m.x-x,m.y-y)).toBeWithin(49,51);
+        expect(Math.abs(Math.sin(Math.atan2(m.y-y,m.x-x)-axis!-turn))).toBeLessThan(.02);
+      }
+      stances.add(turns.join(','));
+    }
+    expect(stances.size).toBeGreaterThanOrEqual(16);
   }
 });
