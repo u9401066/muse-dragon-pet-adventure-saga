@@ -1,4 +1,5 @@
 import { expect,test } from 'bun:test';
+import { heights } from "../../../../src/engine/landform/index.ts";
 import { realm } from '../../../../src/ui/realm.ts';
 import { cells,markers,routes,haul,risk,spillway,survey,observation } from './survey.ts';
 import { waterDay,bins,fuel } from './budget.ts';
@@ -40,4 +41,27 @@ test('圖框都在王國內，氣候與鎮址清冊齊備',()=>{
   }
   expect(survey.sites.length).toBe(39);
   for(const site of survey.sites)expect(site.seasons.reduce((s,n)=>s+n,0)).toBeCloseTo(site.rain,6);
+});
+
+test('糧道的相鄰坡段平順銜接，包含七井格網接縫和衡塔前的緩坡',()=>{
+  const {elevation}=heights();
+  const limits=[2.6,.85,1.25,.65,4.75];
+  expect(routes.length).toBe(limits.length);
+  routes.forEach(({path},index)=>{
+    let previous:number|undefined,change=0;
+    for(let i=1;i<path.length;i++){
+      const [x,y]=path[i-1]!,[u,v]=path[i]!;
+      const metres=250*Math.hypot(u-x,v-y);
+      const n=Math.ceil(metres/62.5);
+      let last=elevation(x,y);
+      for(let j=1;j<=n;j++){
+        const z=elevation(x+(u-x)*j/n,y+(v-y)*j/n);
+        const grade=(z-last)*100*n/metres;
+        if(previous!==undefined)change=Math.max(change,Math.abs(grade-previous));
+        previous=grade;
+        last=z;
+      }
+    }
+    expect(change).toBeLessThan(limits[index]!);
+  });
 });

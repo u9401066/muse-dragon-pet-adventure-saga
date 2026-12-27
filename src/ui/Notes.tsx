@@ -1,6 +1,6 @@
 /** 手札小註：讀完故事夾進來的一張紙，用現在的話說這件事在真實世界是什麼（docs/notes.md）。有手稿圖就畫在上面，標示的字由程式疊上去 */
 import { useState } from 'react';
-import { MountainSlip } from './MountainSlip.tsx';
+import { MountainSlip, TerrainReference } from './MountainSlip.tsx';
 import { gentleText } from '../../assets/gentle/display.ts';
 import marksJson from '../../assets/notes/marks.json';
 import type { Remark as Slip } from '../content/schema.ts';
@@ -27,7 +27,8 @@ function Sketch({ id, labels }: { id: string; labels: readonly string[] }) {
 export const Remark = ({ id, of }: { /** 故事代號，用來找手稿圖 */ id?: string; of: Pick<Slip, 'title' | 'text' | 'sketch'> }) => <aside className="remark"><small>手札小註</small><b>{of.title}</b>
   {id && of.sketch && <Sketch id={id} labels={of.sketch} />}<p>{gentleText(of.text)}</p>
   {id === 'w5-three-names-one-peak' && <MountainSlip start={1} />}
-  {id === 's5-no-stars-no-pay' && <MountainSlip start={2} />}</aside>;
+  {id === 's5-no-stars-no-pay' && <MountainSlip start={2} />}
+  {id && <TerrainReference id={id} />}</aside>;
 
 export interface Note { id: string; from: string; of: Slip }
 /** 收到的小註：故事走完、短篇讀完才會夾進來 */

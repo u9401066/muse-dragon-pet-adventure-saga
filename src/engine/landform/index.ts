@@ -1,3 +1,4 @@
+import { flank, blendShoulder } from './shoulders.ts';
 import { cleft } from './cleft.ts';
 import { divide, gorge, gullies } from './divide.ts';
 import { cirque } from './alpine.ts';
@@ -81,9 +82,10 @@ export function heights(shape:Shape = geography as unknown as Shape):Field {
   function elevation(x:number,y:number){
     if(!land(x,y)) return beaconHeight(x,y);
     if(lake(x,y)) return lakeLevel+islandRise(x,y);
-    const u=x/cell-.5,v=y/cell-.5,i=Math.floor(u),j=Math.floor(v);
+    const shifted=flank(x,y);
+    const u=(shifted?.[0]??x)/cell-.5,v=(shifted?.[1]??y)/cell-.5,i=Math.floor(u),j=Math.floor(v);
     const z=mix(mix(at(i,j),at(i+1,j),u-i),mix(at(i,j+1),at(i+1,j+1),u-i),v-j);
-    const base=towerHeight(x,y,impact(x,y,z));
+    const base=towerHeight(x,y,impact(x,y,blendShoulder(x,y,i,j,u-i,v-j,at,z)));
     const ridges=divide(x,y,northernRanges(x,y,base));
     const ground=carve(x,y,gullies(x,y,gorge(x,y,ridges)));
     const shelf=settlementHeight(x,y,outletHeight(x,y,ground));

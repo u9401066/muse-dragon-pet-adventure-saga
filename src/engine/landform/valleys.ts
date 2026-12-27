@@ -4,9 +4,31 @@ import type { Pt, Shape } from '../realm.ts';
 
 type Run = { a: Pt; dx: number; dy: number; d2: number; h: number; dh: number };
 type Profile = (t:number) => number;
+// 在既有水線外調整坡面。兩端的一階斜率都為零，遇到湖口或河口時保留淺灘。
+const ease=(v:number)=>v<=0?0:v>=1?1:v*v*(3-2*v);
+function shoulder(kind:'sea'|'lake'|'river',x:number,y:number,t:number,base:number){
+  if(t<=0||t>=1)return t;
+  const blend=16*t*t*(1-t)*(1-t);
+  if(kind==='river'){
+    // 中游的河階有較平的階面和較陡的階邊。下游接到感潮平原以前收尾。
+    const w=ease((base-110)/180)*ease((780-base)/210)
+      *(x<500 ? ease((595-y)/38) : 1);
+    const ledge=.43+.075*Math.sin(x*.18+y*.12);
+    return t+w*blend*(.047*Math.tanh((t-ledge)*11)+.018*Math.sin(.16*x-.14*y));
+  }
+  if(kind==='lake'){
+    // 湖東的山嘴與低谷相間，西側天然出湖口、南岸村落保留低緩坡地。
+    const w=ease((x-307)/22)*ease((1090-y)/28);
+    return t+blend*w*(.048+.085*Math.sin(.41*y-.11*x)+.043*Math.sin(.72*y+.23*x));
+  }
+  // 海岬處的山腳更靠近海岸。東岸留風切岩鼻，西岸與灣底仍為緩坡。
+  const east=ease((x-1015)/31)*ease((674-y)/73)*ease((y-350)/54);
+  const north=ease((x-310)/57)*ease((522-x)/47)*ease((290-y)/51);
+  return t+blend*(east+north)*(.113+.066*Math.sin(.36*y+.21*x)+.036*Math.cos(.57*y-.41*x));
+}
 
 /** 求最接近的河段，在兩端高程間內插。把常用查詢距離也排進索引，沿路查詢只需看一格。 */
-export function bands(reach:number, shelf=0, channel=false, rise=0, bend=0) {
+export function bands(reach:number, shelf=0, channel=false, rise=0, bend=0, kind?:Parameters<typeof shoulder>[0]) {
   const cells = new Map<number,Run[]>();
   const bin = (x:number) => Math.floor(x/reach);
   function add(points:Pt[], profile:Profile) {
@@ -63,7 +85,8 @@ export function bands(reach:number, shelf=0, channel=false, rise=0, bend=0) {
       }
     }
     const d=Math.sqrt(closest);
-    const t=Math.max(0,d-shelf)/(reach-shelf);
+    const u=Math.max(0,d-shelf)/(reach-shelf);
+    const t=kind ? shoulder(kind,x,y,u,level) : u;
     const bank=channel ? Math.min(2,(.11+.0038*level)*Math.max(0,(d-1.15))) : d*rise*factor;
     return level+bank+(elevation-level-bank)*t*t*(3-2*t);
   }
@@ -89,7 +112,7 @@ export const greyBed = (t:number) => interpolate(beds[1]!, t);
 export function valleys(shape:Shape){
   const {rivers,lake}=watercourses(shape);
   // 鏡湖岸外一公里每格升 .75 公尺（3‰），再平順接回底圖。
-  const shore=bands(14),river=bands(19,2.1,true,0,.005),tarn=bands(18,4,false,.75);
+  const shore=bands(14,0,false,0,0,'sea'),river=bands(19,2.1,true,0,.005,'river'),tarn=bands(18,4,false,.75,0,'lake');
   for(const path of [shape.land,...shape.isles]) {
     const ring=wind(path,3.3,.5,[],true);
     shore.add([...ring,ring[0]!],()=>0);

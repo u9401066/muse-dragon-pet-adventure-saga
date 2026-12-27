@@ -30,10 +30,10 @@ function granarySpur(x:number,y:number){
   const side=smooth((Math.abs(v)-2)/9);
   const scale=offset<0?1.43:1.11+(.08+.23*Math.sin(u/6))*smooth((u+7)/13);
   const d=Math.hypot(u<0?u*.64:u,v+side*(offset*scale-v));
-  const a=Math.max(0,d-.45);
-  // 塔前 70 公尺與山腳 1 公里的縱坡線性漸變，中段漸緩。
-  const run=Math.min(39.14,a);
-  const fall=run<.28 ? run*run/.56 : run-.14-Math.max(0,run-35.14)**2/8;
+  const a=Math.max(0,d-.4);
+  // 塔前 100 公尺與山腳 1,000 公尺的縱坡線性漸變，中段漸緩。
+  const run=Math.min(39.2,a);
+  const fall=run<.4 ? run*run/.8 : run-.2-Math.max(0,run-35.2)**2/8;
   return 890*(1-fall/37)-4*Math.sin(Math.PI*fall/37);
 }
 
@@ -114,15 +114,23 @@ export function north(x:number,y:number,z:number) {
     // 穀窖西北方的短稜，面向車道的一坡在中央最陡，向兩端逐漸收窄。
     const gully=along-86;
     const toe=4+smooth(Math.abs(gully)/7)*(1.2*Math.sin(side*.36+along*.18)+.9*Math.cos(along*.5));
+    // 北側稜沿中央雪槽向下，近稜頂和雪槽底逐漸收束，保留起滑坡。
+    const wing=smooth((-gully-1)/6)*smooth((side-4)/7)*smooth((24-side)/7);
+    const runout=gully+wing*(1.24*Math.sin(side*.46+along*.23)+.52*Math.cos(side*.72-along*.52));
     const snow=2410*smooth((side-toe)/(21-toe))*smooth((39-side)/18)*
-      smooth((16-Math.abs(gully))/14);
+      smooth((16-Math.abs(runout))/14);
     const ground=base+snow;
     const margin=(3.4*Math.sin(along/9)+2.1*Math.cos(along/4.5+side*.16))
       *smooth((along-5)/16)*smooth((82-along)/18);
     // 山嘴循支溝伸向盆地，越接近谷底起伏越緩。
     const fingers=(54*Math.sin(.26*along+.11*side)+22*Math.sin(.53*along-.08*side))
       *smooth((side-4)/13)*smooth((38-side)/14)*smooth((along+23)/20)*smooth((76-along)/27);
-    h+=(ground+fingers-h)*smooth((51-r+margin)/36);
+    // 兩側支溝分別通往低地，東岸在雪坡前停下，西岸不越過封閉舊徑。
+    const wall=smooth((Math.abs(side)-14)/9)*smooth((45-Math.abs(side))/13);
+    const ravine=Math.sin(.32*along-.19*side+.6*Math.sin(.3*side));
+    const cuts=wall*smooth((along+14)/25)*smooth((77-along)/26)
+      *(34+22*Math.cos(.15*side+.18*along))/(1+5*ravine*ravine);
+    h+=(ground+fingers-cuts-h)*smooth((51-r+margin)/36);
   }
   h=east(x,y,h);
   const floor=upper.carve(x,y,h);
