@@ -8,6 +8,7 @@ import type { WorkEvent } from '../engine/mastery.ts';
 import { reflex } from '../engine/dragon.ts';
 import { NAME_MAX, UNNAMED } from '../engine/names.ts';
 import { apply, SERVER_ONLY, type Content, type GameAction, type Refusal } from './actions.ts';
+import { EDITION } from './edition.ts';
 import { parseSave } from './schema.ts';
 import { defaultSave, ENCOUNTER_RATES, PACES, ROOMS, SEA_STEPS, TALK_MODES, TEXT_SIZES, type RoomSlug, type SaveData } from './types.ts';
 
@@ -52,7 +53,7 @@ export interface Batch { id: string; actions: GameAction[]; fresh?: { name: stri
 
 const KEEP = 20;
 const bump = (save: SaveData, now: Date, batches = save.sync.batches): SaveData =>
-  ({ ...save, sync: { ...save.sync, rev: save.sync.rev + 1, updatedAt: now.toISOString(), batches } });
+  ({ ...save, sync: { ...save.sync, rev: save.sync.rev + 1, updatedAt: now.toISOString(), batches, app: EDITION } });
 
 /** 結算前端送來的一批動作。raw 為資料庫裡的存檔（沒有就給 null）；格式不對會丟出錯誤，資料庫不要寫入 */
 export function settleBatch(raw: unknown, input: unknown, now: Date, content: Content): { save: SaveData; refused: (Refusal | null)[] } {

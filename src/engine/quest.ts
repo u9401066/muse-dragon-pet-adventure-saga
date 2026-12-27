@@ -2,6 +2,7 @@
 import { apart, shelved } from './company.ts';
 import type { Quest, StoryNode, Zone, ZoneObject } from '../content/schema.ts';
 import type { SaveData } from '../save/types.ts';
+import { beatNow } from './retell.ts';
 
 type Progress = Pick<SaveData['progress'], 'flags' | 'story' | 'seen' | 'wrongBook'>;
 
@@ -27,8 +28,8 @@ export function stateOf(q: Quest, p: Progress): QuestState {
   return (q.needs ?? []).every((f) => has(p, f)) ? 'open' : 'hidden';
 }
 export const beatOf = (q: Quest, p: Progress) => stepOf(q.questId, q.beats, p);
-/** 現在走到哪一步；走完的沒有下一步。改版後步數可能變多，舊存檔只記得當時的步數 */
-export function stepOf<T>(id: string, beats: readonly T[], p: Pick<Progress, 'story'>): T | undefined { const s = p.story[id]; return s?.ending ? undefined : beats[s?.beat ?? 0]; }
+/** 現在走到哪一步；走完的沒有下一步。改版後步數可能變多或變少，舊存檔只記得當時的步數 */
+export function stepOf<T>(id: string, beats: readonly T[], p: Pick<Progress, 'story'>): T | undefined { const s = p.story[id]; return s?.ending ? undefined : beats[beatNow(beats.length, s)]; }
 
 /** 初次離開王都。與希爾薇談完就開始同行，等家人送行才開城門。
  * 使用正式進度，重讀的 again 和其他支線都不影響隊伍。 */

@@ -11,11 +11,13 @@ import { Credits } from './Credits.tsx';
 import { ForParents } from './ForParents.tsx';
 import { zones } from './content.ts';
 import { GAME } from './game.ts';
+import { saveFile } from './Take.tsx';
+import { textOf } from './vault.ts';
 import { STAMP } from './version.ts';
 import { BookName, COVER, Cover, Opening, SHOTS, useArt } from './Opening.tsx';
 
-/** broken：讀不懂的存檔，原檔保留 */
-export type Slot = { save: SaveData } | { broken: true } | null;
+/** broken：讀不懂的存檔，原檔保留；later：是更新的遊戲寫的 */
+export type Slot = { save: SaveData } | { broken: true; raw: unknown; later: boolean } | null;
 export const TIMES: readonly (readonly [TimeMode, string])[] = [['standard', '標準'], ['relaxed', '加長'], ['off', '不限時']];
 const KEPT = { cloud: '進度存在你的帳號，換手機也能接著玩', device: '進度存在這臺裝置的瀏覽器', none: '這裡無法保存進度，關掉頁面就會重來' };
 const day = (iso: string) => new Date(iso).toLocaleDateString('zh-TW', { month: 'long', day: 'numeric' });
@@ -42,18 +44,20 @@ const keptIn = (slots: Slot[] | null): Kept[] => (slots ?? []).flatMap((s, slot)
 export const latest = (slots: Slot[] | null): Kept | undefined => keptIn(slots).sort((a, b) => b.save.sync.updatedAt.localeCompare(a.save.sync.updatedAt))[0];
 
 /** 讀取存檔：三本書排在一起，可以打開、刪掉，也能搬到別的裝置 */
-function Load({ slots, where, ready, onOpen, onRemove, onCarry }: { slots: Slot[]; where: Backend['where']; ready: boolean; onOpen: (slot: number) => void; onRemove: (slot: number) => void; onCarry: () => void }) {
+export function Load({ slots, where, ready, onOpen, onRemove, onCarry }: { slots: Slot[]; where: Backend['where']; ready: boolean; onOpen: (slot: number) => void; onRemove: (slot: number) => void; onCarry: () => void }) {
   const [drop, setDrop] = useState<number | null>(null);
   return <>
     {slots.map((s, i) => s && (
-      <div key={i} className="book">
+      <div key={i} className={s && 'broken' in s ? 'book torn' : 'book'}>
         {drop === i ? <>
-          <p><b>要刪掉這本書嗎？</b>{where === 'device' ? '進度還會在「搬存檔與備份」裡留三十天，「想一想」寫的字會馬上刪掉。' : '刪掉後無法復原。'}</p>
+          <p><b>要刪掉這本書嗎？</b>{'broken' in s ? '原檔會移到「搬存檔與備份」最下面。最好先按「帶走原檔」，以後還有機會救回來。' : where === 'device' ? '進度還會在「搬存檔與備份」裡留三十天，「想一想」寫的字會馬上刪掉。' : '刪掉後無法復原。'}</p>
           <button type="button" className="quiet" onClick={() => setDrop(null)}>留著</button>
           <button type="button" className="quiet danger" onClick={() => { setDrop(null); onRemove(i); }}>刪掉</button>
         </> : 'broken' in s ? <>
-          <p><b>這本書讀不出來</b>原本的內容還留著，沒有被改動。可以到「搬存檔與備份」，拿回前幾天的進度。</p>
-          <button type="button" className="quiet" onClick={() => setDrop(i)}>刪除</button>
+          <p><b>第 {i + 1} 本{s.later ? '是新版的遊戲寫的' : '讀不出來'}</b>{s.later ? '這一頁還是舊的。重新整理，就能翻開。' : '原本的內容還留著，沒有被改動。先帶走原檔，再到「搬存檔與備份」拿回前幾天的進度。'}</p>
+          <div className="row">{s.later && <button type="button" className="go" onClick={() => location.reload()}>重新整理</button>}
+            <button type="button" className="quiet" onClick={() => saveFile('原檔', i, textOf(s.raw))}>帶走原檔</button></div>
+          <details><summary>不要這一本了</summary><button type="button" className="quiet danger" onClick={() => setDrop(i)}>刪除</button></details>
         </> : <>
           <button type="button" className="go" data-muted={quiet(s.save)} disabled={!ready} onClick={() => onOpen(i)}>
             <b>第 {i + 1} 本　{STAGE_NAME[s.save.dragon.stage]} {levelOf(s.save.dragon.xp)} 級</b>

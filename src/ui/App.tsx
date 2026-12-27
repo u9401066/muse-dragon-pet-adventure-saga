@@ -26,7 +26,7 @@ import { Practice } from './Practice.tsx';
 import { lookedAt } from './realm.ts';
 import { Recap } from './Recap.tsx';
 import { Broken } from './Safe.tsx';
-import { Closed, Conflict, Survey, Waiting } from './Sheets.tsx';
+import { Closed, Conflict, Newer, Stuck, Survey, Waiting } from './Sheets.tsx';
 import { Shop } from './Shop.tsx';
 import { Status } from './Status.tsx';
 import { Stick } from './Stick.tsx';
@@ -119,7 +119,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
   useEffect(() => onPlay?.(play));
   const desk = deskOf(play), tipped = !!save?.progress.flags.includes(TIP);
   // 有提示、帶路、對手或任務就在手邊時，路上的話都讓開
-  const hush = !free || wait || guiding || toast || scene.alone || scene.early || near?.kind === 'foe' || (near && near.id === aims?.guide) || !tipped;
+  const hush = !free || !!book.current?.stuck || wait || guiding || toast || scene.alone || scene.early || near?.kind === 'foe' || (near && near.id === aims?.guide) || !tipped;
 
   return (<DeskContext.Provider value={desk}>
     <main className="phone" data-text={desk.size} onClick={click}>
@@ -153,6 +153,8 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
       {wait && <Waiting wait={wait} onLater={notice.later} />}
       {where !== 'title' && book.current?.state === 'conflict' &&
         <Conflict mine={save!} other={book.current.other!} onMine={() => void book.current!.keepMine()} onOther={cover.backToTitle} />}
+      {where !== 'title' && book.current?.state === 'newer' && <Newer onGoOn={() => void book.current!.goOn()} />}
+      {where !== 'title' && book.current?.stuck && <Stuck book={book.current} show={free} />}
       <small className="stamp" aria-hidden="true">{VERSION}・{BUILD}</small>
     </main></DeskContext.Provider>
   );

@@ -7,6 +7,7 @@ import { activeTraces, leaveTraces, kingdomShare, shareOf, stageOf } from '../en
 import { questZones } from '../content/catalog.ts';
 import { actOf, beatOf, closedTo, departure, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, stepOf, trackedOf, volumeFlag } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
+import { beatNow } from '../engine/retell.ts';
 import { answeredOf, growthOf, plotObject } from '../engine/plots.ts';
 import { stoneObject } from '../engine/stones.ts';
 import { tend } from '../engine/folk.ts';
@@ -127,7 +128,7 @@ const taskOf = (q: Quest, p: Progress): Task => {
 const actTask = (z: Zone, p: Progress): Task | undefined => {
   const s = p.story[z.story];
   if (s?.ending) { const q = actOf(quests, z.id, p, zones); return q && taskOf(q, p); }
-  const step = s?.beat ?? 0, b = z.beats[step];
+  const step = beatNow(z.beats.length, s), b = z.beats[step];
   return { id: z.story, title: chapterTitle(z.story), zone: z.id, place: z.name, ...(b ? { next: b.objective } : {}), step, steps: z.beats.length, ...(b && !b.trail ? { object: b.object } : {}) };
 };
 const zoneOfTable = () => quests.find((q) => q.questId === TABLE.quest)?.zone;

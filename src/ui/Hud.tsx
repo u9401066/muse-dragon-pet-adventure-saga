@@ -11,7 +11,7 @@ import { MiniMap } from './TownMap.tsx';
 import type { Play } from './usePlay.ts';
 import type { Travel } from './world/link.ts';
 
-const SAVING = { saving: '存檔中…', failed: '還沒存好，會自動再試', conflict: '別臺裝置有新的進度' } as const;
+const SAVING = { saving: '存檔中…', failed: '還沒存好，會自動再試', conflict: '別臺裝置有新的進度', newer: '遊戲更新了，請重新整理' } as const;
 const degree = (v: number) => { const m = Math.round(Math.abs(v) * 60); return `${Math.floor(m / 60)}°${String(m % 60).padStart(2, '0')}′`; };
 /** 從腳下到下一站：方向與公里數 */
 const wayFrom = (travel: Travel | null, aims: Aims | null) => (travel ? bearing(kingdom.geo, travel.at, stopOf(aims?.heading ?? zones[0]!).at) : null);

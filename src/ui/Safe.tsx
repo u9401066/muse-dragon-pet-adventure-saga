@@ -1,19 +1,52 @@
-/** 畫面出錯時的最後一道保護：不讓孩子看到一片白，先存檔再重新打開 */
-import { Component, type ReactNode } from 'react';
+/** 畫面出錯時的最後一道保護：不讓孩子看到一片白。先真的再存一次，照結果說話，再請人重新打開 */
+import { Component, useEffect, useState, type ReactNode } from 'react';
+import type { Book } from '../save/book.ts';
+import { held } from './held.ts';
+import { hide, mishapLines, namesIn, noteMishap } from './mishaps.ts';
+import { Take } from './Take.tsx';
 import { STAMP } from './version.ts';
 
 export class Safe extends Component<{ children: ReactNode }, { broken: boolean }> {
   override state = { broken: false };
   static getDerivedStateFromError() { return { broken: true }; }
-  override componentDidCatch(e: unknown) { console.error('畫面出錯', e); }
+  override componentDidCatch(e: unknown) { console.error('畫面出錯', e); noteMishap('畫面', e); }
   override render() { return this.state.broken ? <Broken /> : this.props.children; }
 }
-/** 也給繪圖資源被手機收走時使用 */
-export const Broken = () => (
-  <div className="cover"><section className="sheet" role="alert">
+
+/** none：沒有翻開書；nowhere：這裡本來就存不了；flaw：手上這份有一格不對；newer：這一頁是舊版 */
+export type Kept = 'saved' | 'none' | 'nowhere' | 'flaw' | 'newer' | 'lost';
+/** 最後再存一次。等太久就當作沒存好，不讓孩子一直等 */
+export async function lastSave(book: Book | null, wait = 6000): Promise<Kept> {
+  if (!book) return 'none';
+  if (book.where === 'none') return 'nowhere';
+  const ok = await Promise.race([book.saveNow().catch(() => false), new Promise<false>((no) => setTimeout(() => no(false), wait))]);
+  return ok ? 'saved' : book.state === 'newer' ? 'newer' : book.flaws.length ? 'flaw' : 'lost';
+}
+const SAY: Record<Kept, string> = {
+  saved: '進度存好了。重新打開，就能從剛才的地方接著玩。',
+  none: '書架上的書都還在。重新打開就好。',
+  nowhere: '這裡沒有地方存進度。先帶走這本書，再重新打開。',
+  flaw: '最後這一小段沒有存進去。上次存好的還在，重新打開，會從那裡接著玩。',
+  newer: '遊戲更新了，這一頁還是舊的，剛才這一小段沒有存進去。重新打開，就會換成新的。',
+  lost: '剛才的進度還沒有存進去。先帶走這本書，再重新打開。',
+};
+
+/** 也給繪圖資源被手機收走、地圖一直畫不出來時使用 */
+export function Broken() {
+  const [book] = useState(() => held.book), [kept, setKept] = useState<Kept | null>(null), [said, setSaid] = useState('');
+  const again = () => { setKept(null); void lastSave(book).then(setKept); };
+  useEffect(again, []);
+  const report = () => {
+    void (navigator.clipboard?.writeText(hide(`【遊戲回報】${STAMP}\n${mishapLines()}\n哪裡怪：`, namesIn([book?.save]))) ?? Promise.reject(new Error('不能複製'))).then(() => setSaid('複製好了，可以貼給做遊戲的人。'), () => setSaid('這臺裝置不能自動複製，請把這一頁拍下來。'));
+  };
+  return <div className="cover"><section className="sheet" role="alert">
     <h2>畫面出了一點問題</h2>
-    <p>進度已經存好了。重新打開，就能從剛才的地方繼續。</p>
-    <button type="button" className="go" autoFocus onClick={() => location.reload()}>重新打開</button>
+    <p role="status">{kept ? SAY[kept] : '正在把進度存好……'}</p>
+    {book && (kept === 'lost' || kept === 'nowhere') && <Take slot={book.slot} save={book.save} />}
+    {kept === 'lost' && <button type="button" className="quiet" onClick={again}>再存一次</button>}
+    {kept && <button type="button" className={kept === 'lost' || kept === 'nowhere' ? 'quiet' : 'go'} onClick={() => location.reload()}>重新打開</button>}
+    <button type="button" className="quiet" onClick={report}>複製回報</button>
+    {said && <p className="soft" role="status">{said}</p>}
     <p className="soft">{STAMP}</p>
-  </section></div>
-);
+  </section></div>;
+}

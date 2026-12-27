@@ -191,7 +191,7 @@
 | [platform.md](platform.md) | 平臺、備用入口與容量 |
 | [packs.md](packs.md) | 走到哪一區才下載哪一區 |
 | [standalone-plan.md](standalone-plan.md) | 能不能變成單機版：離線網頁、電腦版、手機 App 的比較與順序 |
-| [save-vault.md](save-vault.md) | 存檔放在哪裡、留幾份舊的、怎麼搬到別的裝置 |
+| [save-vault.md](save-vault.md) | 存檔放在哪裡、留幾份舊的、怎麼搬到別的裝置；寫不進去、讀不出來、地圖出錯時怎麼辦；各版樣本存檔 |
 | [audit-structure.md](audit-structure.md) | 模組與疊床架屋檢查：現況、重複的地方、目標結構、給 Codex 的交件規則 |
 | [audit-assets.md](audit-assets.md) | 素材管理、健康檢查 `bun run doctor`，以及看到怪的地方怎麼回報 |
 | [muse-tasks.md](muse-tasks.md) | 給 Muse 的任務單 |
