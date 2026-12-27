@@ -1,0 +1,294 @@
+diff --git a/src/engine/quest.ts b/src/engine/quest.ts
+index 89ece7c5..8ea91d28 100644
+--- a/src/engine/quest.ts
++++ b/src/engine/quest.ts
+@@ -31,4 +31,14 @@ export const beatOf = (q: Quest, p: Progress) => stepOf(q.questId, q.beats, p);
+ export function stepOf<T>(id: string, beats: readonly T[], p: Pick<Progress, 'story'>): T | undefined { const s = p.story[id]; return s?.ending ? undefined : beats[s?.beat ?? 0]; }
+
++/** 初次離開王都。與希爾薇談完就開始同行，等家人送行才開城門。
++ * 使用正式進度，重讀的 again 和其他支線都不影響隊伍。 */
++export function departure(z: Zone, p: Pick<Progress, 'story'>) {
++  const first = p.story[z.story];
++  if (!z.home || first?.ending) return { alone: false, locked: false, next: undefined };
++  const meeting = z.beats.findIndex(b => b.object === 'sylvie');
++  const alone = meeting < 0 || (first?.beat ?? 0) <= meeting;
++  return { alone, locked: true, next: stepOf(z.story, z.beats, p) };
++}
++
+ /** 一個地方同時進行（等人接或已接下）的支線上限。再多，孩子就不知道該先找誰 */
+ export const AT_ONCE = 4;
+@@ -93,5 +103,7 @@ export const trackedOf = (quests: readonly Quest[], p: Progress & Pick<SaveData[
+ export const nextStop = (route: readonly Zone[], quests: readonly Quest[], p: Progress, grade: number): Zone | undefined => {
+   // 序章是後來才加的：已經上路的舊存檔不必回頭補，但後面幾卷在長明城的戲照走
+-  const home = route.find((z) => z.home), begun = Object.keys(p.story).some((id) => id !== home?.story);
++  const home = route.find((z) => z.home);
++  // 已在走序章時，手上多一件委託也不能把下一站提前指到城外。
++  const begun = home && !p.story[home.story] && Object.keys(p.story).length > 0;
+   return route.find((z) => z.grade <= grade && !closedTo(z, p) && (z.home && begun ? !!actOf(quests, z.id, p, route) : unfinished(z, quests, p, route)));
+ };
+diff --git a/src/ui/Guide.tsx b/src/ui/Guide.tsx
+index f1509579..036fc735 100644
+--- a/src/ui/Guide.tsx
++++ b/src/ui/Guide.tsx
+@@ -17,12 +17,9 @@ import { DeskContext } from './desk.ts';
+ import { DragonFigure } from './DragonFigure.tsx';
+ import { Face } from './Face.tsx';
+-import { habits, homeZone, itemById, sets, zones } from './content.ts';
++import { habits, itemById, sets, zones } from './content.ts';
+ import { her, memory, veil } from './knight.ts';
+
+ const percent = (n: number) => `${n > 0 ? "+" : ""}${Math.round(n * 100)}%`;
+
+-/** 序章裡還沒遇見幼龍以前，不先洩漏 */
+-export const aloneIn = ({ progress: { story } }: SaveData): boolean => { const first = story[homeZone.story]; return !!first && !first.ending && Object.keys(story).length === 1; };
+-
+ /** 一條看得到數字的進度 */
+ const Gauge = ({ label, have, want }: Omit<Progress, 'level'> & { label: string }) => <div className="gauge" role="meter" aria-label={label} aria-valuenow={have} aria-valuemin={0} aria-valuemax={want}><span>{label}</span><i><b style={{ width: `${Math.min(100, (have / Math.max(1, want)) * 100)}%` }} /></i><small>{have}／{want}</small></div>;
+@@ -37,9 +34,9 @@ function Rename({ dragon }: { dragon: string }) {
+ }
+
+-export function Companions({ save }: { save: SaveData }) {
++export function Companions({ save, alone }: { save: SaveData; alone: boolean }) {
+   const { progress, dragon, sylvie } = save, p = perksOf(save.equipment, (id) => forged(itemById(id), progress.tempered), progress.lifted, sets, sylvie), s = statsOf(save, p);
+   const powers = ([['劍技', p.slash, percent], ['龍息', p.breath, percent], ['受到的傷害', p.guard, (n: number) => percent(-n)], ['作答時間', p.time, percent], ['走路速度', p.pace, percent], ['探路範圍', p.sight, percent], ['額外星莓', p.berry, String], ['開場星星', p.stars, String], ['每場可劃掉選項', p.hint, (n: number) => `${n} 次`]] as const).filter(([, n]) => n !== 0);
+   const met = zones.filter((z) => progress.story[z.story]).map((z) => ({ z, who: [...new Set(objectsOf(z).filter((o) => o.kind === 'npc' && o.name !== '希爾薇').map((o) => o.name))] })).filter((m) => m.who.length > 0);
+-  const crest = crestOf(save), alone = aloneIn(save), habit = habitOf(habits, progress), arts = skillsOf(save, 'dragon').map((x) => x.id);
++  const crest = crestOf(save), habit = habitOf(habits, progress), arts = skillsOf(save, 'dragon').map((x) => x.id);
+   const card = (code: string, name: string, lines: ReactNode, face?: ReactNode) => { const art = portraitOf(code); return <article className="mate">{face || (art && <img src={art} alt="" />)}<div><p><b>{name}</b></p>{lines}</div></article>; };
+   return <>
+diff --git a/src/ui/Nearby.tsx b/src/ui/Nearby.tsx
+index 26d32249..20e137e5 100644
+--- a/src/ui/Nearby.tsx
++++ b/src/ui/Nearby.tsx
+@@ -1,2 +1,3 @@
++import { departure } from '../engine/quest.ts';
+ import { gentleName, gentleText } from '../../assets/gentle/display.ts';
+ /** 走路時底下的行動按鈕：腳邊有什麼就做什麼。鎮上看手邊的物件，大地圖上依序是影子、路旁的東西、小站、城鎮、小路 */
+@@ -37,5 +38,5 @@ const helloFrom = (zone: Zone, npc: string, p: SaveData['progress']): string | u
+ const lidded = (o: Near, zone: Zone, save: SaveData) => o.kind === 'chest' && !save.progress.opened.includes(`${zone.id}/${o.id}`);
+ const nameOf = (near: Near, zone: Zone, save: SaveData) =>
+-  near.kind === 'gate' ? near.label
++  near.kind === 'gate' ? near.to === 'kingdom' && departure(zone, save.progress).locked ? '出城前還要做什麼？' : near.label
+     : near.kind === 'npc' ? `和${gentleText(near.name)}說話`
+     : near.kind === 'foe' ? `靠近${gentleName(near.foe ?? near.id, near.name)}`
+diff --git a/src/ui/Panels.tsx b/src/ui/Panels.tsx
+index af87c36b..e7a81e96 100644
+--- a/src/ui/Panels.tsx
++++ b/src/ui/Panels.tsx
+@@ -56,5 +56,5 @@ function Page(sheet: Sheet) {
+   const { shelf, walk, trip, cover, pages, aims, show } = play, { act, book } = shelf, { world, where, zone } = walk;
+   switch (tab) {
+-    case 'party': return <Leaf head={head}><Companions save={save} /></Leaf>;
++    case 'party': return <Leaf head={head}><Companions save={save} alone={pages.scene.alone} /></Leaf>;
+     case 'nest': return <Home {...sheet} />;
+     case 'skills': return <SkillTree head={head} save={save} alone={pages.scene.alone} act={act} />;
+diff --git a/src/ui/Telling.tsx b/src/ui/Telling.tsx
+index 46976bc6..b41debf8 100644
+--- a/src/ui/Telling.tsx
++++ b/src/ui/Telling.tsx
+@@ -47,5 +47,5 @@ function Tale({ play, save, o }: Page<'story'>) {
+     if (tale) world!.kingdomScene.relabel(); // 路邊故事不改變城鎮，只換上讀過的記號
+     else if (quest) redress();
+-    else if (zone.home) { world!.zoneScene.befriend(); redress(); }
++    else if (zone.home) redress();
+     else world!.zoneScene.restore(redress);
+     show(test ? { kind: 'dictation', script: o.script } : null);
+diff --git a/src/ui/aims.ts b/src/ui/aims.ts
+index 3c9272fd..12350df4 100644
+--- a/src/ui/aims.ts
++++ b/src/ui/aims.ts
+@@ -6,5 +6,5 @@ import { TABLE, shutOn } from '../engine/closing.ts';
+ import { activeTraces, leaveTraces, kingdomShare, shareOf, stageOf } from '../engine/trace.ts';
+ import { questZones } from '../content/catalog.ts';
+-import { actOf, beatOf, closedTo, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, stepOf, trackedOf, volumeFlag } from '../engine/quest.ts';
++import { actOf, beatOf, closedTo, departure, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, stepOf, trackedOf, volumeFlag } from '../engine/quest.ts';
+ import type { SaveData } from '../save/types.ts';
+ import { answeredOf, growthOf, plotObject } from '../engine/plots.ts';
+@@ -15,4 +15,19 @@ import type { Pin } from './world/ZoneScene.ts';
+
+ type Progress = SaveData['progress'];
++// 城門只提醒手邊這一件事。依當前主線對象取句子，不用段落編號，也不透露後面的任務。
++const errands: Readonly<Record<string, string>> = {
++  bell: '先聽聽早課的鐘聲吧。',
++  'my-desk': '先去左邊的學徒庭，找找你的書桌。',
++  tower: '先去長明塔下看看吧。那個聲音，好像在等你。',
++  sylvie: '跟著蛋殼走，去塔旁邊的空城堡看看。',
++  father: '小龍已經跟上來了。先去燭火商鋪找爸爸吧。',
++  teacher: '能不能出城，先回學徒庭問問老師吧。',
++  bran: '希爾薇還得找人接班。先去找老騎士布蘭吧。',
++  mother: '出發前，先回東門邊的家。媽媽在廚房等你們。',
++};
++export function gateHint(next: Zone['beats'][number] | undefined): string {
++  return next ? errands[next.object] ?? next.objective : '先把長明城的故事讀完，再出城吧。';
++}
++
+ /** 這個地區現在該擺出來的東西：主線解開前後不同，支線也會添上人和物件 */
+ /** 家裡的妹妹會長大：讀到六年級以後，鎮上站著的是大一點的她 */
+@@ -37,6 +52,9 @@ export const viewOf = (raw: Zone, p: Progress): Zone => {
+   const shown = leaveTraces(marked(tilled(tend(dress(present(z, !!p.story[z.story]?.ending), offer, p), folkAt(z.id), p), p)), townOf(z, p)?.traces ?? [], busy);
+   // 希爾薇離開的那段日子，鎮上也找不到她；正要去找她的那一幕除外
+-  const gone = absent('sylvie', p), here = (o: ZoneObject) => !(gone && o.name === '希爾薇' && !busy.has(o.id));
+-  const left = gone ? { ...shown, objects: shown.objects.filter(here), rooms: shown.rooms?.map((r) => ({ ...r, objects: r.objects.filter(here) })) } : shown;
++  // 在空城堡談完以後，她跟在身旁，不再留一位希爾薇站在大廳。
++  const joined = z.home && !p.story[z.story]?.ending && !departure(z, p).alone;
++  const gone = absent('sylvie', p);
++  const here = (o: ZoneObject) => busy.has(o.id) || !((gone && o.name === '希爾薇') || (joined && o.id === 'sylvie'));
++  const left = gone || joined ? { ...shown, objects: shown.objects.filter(here), rooms: shown.rooms?.map((r) => ({ ...r, objects: r.objects.filter(here) })) } : shown;
+   // 通往別張圖的門，時候到了才看得到
+   return { ...left, exits: left.exits?.filter((e) => !e.to || zones.some((q) => q.id === e.to && !closedTo(q, p))) };
+diff --git a/src/ui/pages.ts b/src/ui/pages.ts
+index ea1a250e..be52d7f1 100644
+--- a/src/ui/pages.ts
++++ b/src/ui/pages.ts
+@@ -7,6 +7,6 @@ import { missedIn } from './content.ts';
+ import type { DockKey } from './Dock.tsx';
+ import type { Overlay } from './flow.ts';
+-import { aloneIn } from './Guide.tsx';
+-import { calling, panelOf, PANELS, type PanelId, type Tab } from './panels.ts';
++import { departure } from '../engine/quest.ts';
++import { calling, panelOf, PANELS, tabsOf, type PanelId, type Tab } from './panels.ts';
+ import type { Shelf } from './useShelf.ts';
+ import type { Travel } from './useTravel.ts';
+@@ -21,5 +21,6 @@ export function pagesOf({ shelf: { save, act }, walk: { where, zone }, trip, ove
+     hungry: save.dragon.needs.hunger < 30, grow: !!nextStage(save)?.ready,
+   };
+-  const scene = { alone: !save || aloneIn(save), early: where === 'zone' && trip.early(zone), town: where === 'zone' };
++  const town = where === 'zone', gate = town && save ? departure(zone, save.progress) : null;
++  const scene = { alone: gate?.alone ?? !save, early: !!gate?.locked, town };
+   const learn = !!heed && (heed.sylvie || (!scene.alone && heed.dragon)), care = !!heed && !scene.alone && !scene.early && (heed.hungry || heed.grow);
+   const missed = save ? practiceSet(missedIn(save.progress.wrongBook)).length : 0;
+@@ -27,4 +28,5 @@ export function pagesOf({ shelf: { save, act }, walk: { where, zone }, trip, ove
+   /** 打開面板的一頁。面板開著時也用它換頁 */
+   const turn = (tab: Tab, say?: string) => {
++    if (!tabsOf(panelOf(tab), scene).some(([id]) => id === tab)) return;
+     if (tab === 'nest') act({ type: 'tick' }); else if (panelOf(tab) === 'atlas') trip.mark();
+     show({ kind: 'panel', tab, ...(say ? { say } : {}) });
+diff --git a/src/ui/useTravel.ts b/src/ui/useTravel.ts
+index 7ae23ba5..db1c3ade 100644
+--- a/src/ui/useTravel.ts
++++ b/src/ui/useTravel.ts
+@@ -6,8 +6,9 @@ import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
+ import type { Zone } from '../content/schema.ts';
+ import { objectsOf } from '../engine/map.ts';
++import { departure } from '../engine/quest.ts';
+ import { artOf } from '../engine/trace.ts';
+ import { calmedIn } from '../engine/trigger.ts';
+ import { aheadOf } from './ahead.ts';
+-import { completedOf, freshIn, grow, viewOf, type Aims } from './aims.ts';
++import { completedOf, freshIn, gateHint, grow, viewOf, type Aims } from './aims.ts';
+ import { WAYSIDE } from './art-list.ts';
+ import { crops, folkAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles } from './content.ts';
+@@ -96,8 +97,13 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
+     return z.id === 'tower-square' && !!s?.['m7-last-shift']?.ending && !s['m7-pick-up-the-pen']?.ending;
+   };
+-  /** 剛開始的早晨：還沒有遇見幼龍和希爾薇，也還不能出城 */
+-  const early = (z: Zone) => !!z.home && !book.current?.save.progress.story[z.story]?.ending;
++  /** 按城門、按離開和搭驛馬都在動身以前確認，讀取最新進度。 */
++  const blocked = () => {
++    if (spot.current !== 'zone' || !book.current) return false;
++    const gate = departure(inside.current, book.current.save.progress);
++    if (gate.locked) tell(gateHint(gate.next));
++    return gate.locked;
++  };
+   const goKingdom = () => {
+-    if (spot.current === 'zone' && early(inside.current)) { tell('先去長明塔下看看吧。那個聲音，好像在等你。'); return; }
++    if (blocked()) return;
+     if (!land.current) return ready(fetchLand, goKingdom);
+     if (spot.current === 'zone') marker.current();
+@@ -121,5 +127,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
+   /** 劇情走完一段後，把新出現或消失的東西換上 */
+   const redress = () => {
+-    const now = looks(inside.current);
++    const z = inside.current;
++    if (spot.current === 'zone' && z.home && !departure(z, book.current!.save.progress).alone) world!.zoneScene.befriend();
++    const now = looks(z);
+     if (spot.current !== 'zone' || now === shown.current) return;
+     shown.current = now;
+@@ -133,5 +141,5 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
+     world!.zone({
+       zone: view(z), explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade,
+-      restored: solved || !!z.home, alone: early(z) || later(z), calmed: calmed(z), opened, at: from, big: big(),
++      restored: solved || !!z.home, alone: departure(z, progress).alone || later(z), calmed: calmed(z), opened, at: from, big: big(),
+     });
+     explored.current = [...progress.explored[z.id] ?? []];
+@@ -142,4 +150,5 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
+   /** 搭驛馬到去過的地方 */
+   const ride = (z: Zone) => {
++    if (blocked()) return;
+     marker.current();
+     at.current = gateOf(z);
+@@ -178,5 +187,5 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
+   return {
+     /** 沒有蓋著任何東西，可以走路 */ free, pins, explored, errand, bound, homeNearby, returnHome,
+-    mark: () => marker.current(), later, early, view, redress, goKingdom, goZone, fetchZone, fetchLand, spritesOf, enter, ride, walkTo,
++    mark: () => marker.current(), later, view, redress, goKingdom, goZone, fetchZone, fetchLand, spritesOf, enter, ride, walkTo,
+   };
+ }
+diff --git a/src/ui/world/ZoneScene.ts b/src/ui/world/ZoneScene.ts
+index 00e491a1..3f31fbe5 100644
+--- a/src/ui/world/ZoneScene.ts
++++ b/src/ui/world/ZoneScene.ts
+@@ -547,5 +547,10 @@ export class ZoneScene extends Phaser.Scene {
+
+   /** 幼龍從這一刻起跟著走 */
+-  befriend(): void { this.d.alone = false; this.party.dragon.setVisible(true); this.party.together = true; }
++  befriend(): void {
++    if (!this.d.alone) return;
++    this.d.alone = false;
++    this.party.dragon.setVisible(!attire.resting);
++    this.party.together = true;
++  }
+
+   /** 事件解開：墨線從這裡長回整座鎮 */
+diff --git a/tests/trigger.smoke.ts b/tests/trigger.smoke.ts
+index 6aa1c748..2aa1e7dd 100644
+--- a/tests/trigger.smoke.ts
++++ b/tests/trigger.smoke.ts
+@@ -3,10 +3,11 @@ import { describe, expect, test } from 'bun:test';
+ import { objectsOf } from '../src/engine/map.ts';
+ import { apart } from '../src/engine/company.ts';
+-import { has, nextTale, stateOf, trackedOf } from '../src/engine/quest.ts';
++import { departure, has, nextTale, stateOf, trackedOf } from '../src/engine/quest.ts';
+ import { land, turnOf } from '../src/engine/retell.ts';
+ import { calmedIn, mayEnd, mayMark, momentsOf, playable, scriptAt } from '../src/engine/trigger.ts';
+ import { apply, type GameAction } from '../src/save/actions.ts';
+ import { defaultSave, type SaveData } from '../src/save/types.ts';
+-import { aimsOf, boardOf, viewOf } from '../src/ui/aims.ts';
++import { tabsOf } from '../src/ui/panels.ts';
++import { aimsOf, boardOf, gateHint, viewOf } from '../src/ui/aims.ts';
+ import { content, quests, scriptOf, zones } from '../src/ui/content.ts';
+ import '../src/ui/packs-all.ts';
+@@ -116,2 +117,33 @@ test('旅伴不在身邊的那幾幕：委託和路邊故事先收著，進度
+   }
+ });
++
++test('長明城每段的城門、旅伴、主線與帶路一致，重讀不會拆隊', () => {
++  const fresh = defaultSave(), home = zones.find(z => z.home)!, p = fresh.progress;
++  const before = departure(home, p);
++  expect(before.locked && before.alone).toBe(true);
++  const meet = home.beats.findIndex(b => b.object === 'sylvie');
++  expect(meet).toBeGreaterThan(0);
++  const hints = ['鐘聲', '書桌', '長明塔', '空城堡', '爸爸', '老師', '布蘭', '媽媽'];
++  expect(home.beats.length).toBe(hints.length);
++  for (const [beat, b] of home.beats.entries()) {
++    p.story[home.story] = { beat, at: b.at, ending: null, turns: [] };
++    const gate = departure(home, p), aim = aimsOf(fresh, home);
++    expect(gate.locked).toBe(true);
++    expect(gate.alone).toBe(beat <= meet);
++    expect(gate.next).toBe(aim.goal);
++    expect(gateHint(gate.next)).toContain(hints[beat]!);
++    expect(aim.guide).toBe(b.object);
++    expect(objectsOf(viewOf(home,p)).some(o => o.id === 'sylvie')).toBe(beat <= meet);
++    const scene = { alone:gate.alone, early:gate.locked, town:true };
++    expect(tabsOf('atlas', scene).map(([id]) => id)).toEqual(['town']);
++    expect(tabsOf('mates', scene).some(([id]) => id === 'nest')).toBe(false);
++    const extra = 'q3-error-wall';
++    p.story[extra] = { beat:1, at:null, ending:null, turns:[] };
++    expect(departure(home,p)).toEqual(gate);
++    expect(aimsOf(fresh,home).mainStop?.id).toBe(home.id);
++    delete p.story[extra];
++  }
++  p.story[home.story] = { beat: home.beats.length, at: null, ending:'first-page', turns:[], again:{ beat:0, at:null, turns:[], flags:[] } };
++  expect(departure(home,p)).toMatchObject({locked:false,alone:false});
++  expect(departure(zones.find(z=>!z.home)!,defaultSave().progress)).toMatchObject({locked:false,alone:false});
++});
