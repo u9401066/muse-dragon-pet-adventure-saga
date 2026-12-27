@@ -1,7 +1,8 @@
 /** Smoke／edge：五種氣息、外觀解鎖與久別獎勵（docs/elements.md） */
 import { describe, expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
-import { awakened, BREATH, breathOf, BREATHS, attuned, forceOf, idlest, LOOKS } from '../src/engine/breath.ts';
+import { awakened, BREATH, breathOf, BREATHS, attuned, forceOf, idlest, LOOKS, mateOf } from '../src/engine/breath.ts';
+import type { Foe } from '../src/content/schema.ts';
 import { AIR_XP, airLevel } from '../src/engine/growth.ts';
 import { apply, type Content } from '../src/save/actions.ts';
 import { parseSave } from '../src/save/schema.ts';
@@ -43,6 +44,18 @@ describe('edge：五種氣息', () => {
     expect([s.dragon.essence, awakened(s)]).toEqual([{ fire: 65 }, ['fire']]);
     const road = apply(s, { type: 'win', foe: 'crab', road: true }, T0, content);
     expect([road.gains.air, road.gains.xp, road.save.progress.restored]).toEqual([{ breath: 'ice', xp: AIR_XP.road, level: null }, 0, ['ox']]);
+  });
+  test('龍巢推薦的夥伴一天換一位，今天練過的不再推薦，領過了就不推薦', () => {
+    const s = defaultSave('測試', 3, T0), at = (n: number) => day(n).toISOString().slice(0, 10), mates = ['a', 'b', 'c'].map((id) => ({ id, kind: 'stone' }) as unknown as Foe), other = { id: 'x', kind: 'sea' } as unknown as Foe;
+    expect(mateOf(s, mates, at(0))).toBeUndefined(); // 每一種都一樣久
+    s.progress.breathed = { wood: at(0), ice: at(0), wind: at(0), earth: at(0) };
+    expect(new Set([1, 2, 3].map((n) => mateOf(s, [...mates, other], at(n))!.id))).toEqual(new Set(['a', 'b', 'c']));
+    const daily = { ...s.daily, date: at(1), practiced: ['a', 'b'] };
+    expect(mateOf({ ...s, daily }, mates, at(1))!.id).toBe('c');
+    expect(mateOf({ ...s, daily: { ...daily, practiced: ['a', 'b', 'c'] } }, mates, at(1))).toBeUndefined();
+    expect(mateOf({ ...s, daily: { ...daily, rested: true } }, mates, at(1))).toBeUndefined();
+    // 昨天領過的，今天重新算
+    expect(mateOf({ ...s, daily: { ...daily, rested: true } }, mates, at(2))).toBeDefined();
   });
   test('光是答題不長氣息，但會讓龍息更有力；升級時會說一聲', () => {
     const s = defaultSave('測試', 3, T0), after = apply(s, { type: 'answer', id: 'q', choice: 0 }, T0, content).save;

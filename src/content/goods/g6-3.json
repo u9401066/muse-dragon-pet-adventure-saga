@@ -18,7 +18,7 @@
       "slot": "charm",
       "price": 260,
       "text": "半顆磨得很亮的水晶，平的那一面壓在紙上，字就變大了。只有一個缺點，寫錯的字也會變大。",
-      "perk": { "kind": "sight", "amount": 0.17 }
+      "perk": { "kind": "sight", "amount": 0.24 }
     },
     {
       "plan": "g6-3-03",

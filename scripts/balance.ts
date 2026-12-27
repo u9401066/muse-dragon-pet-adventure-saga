@@ -7,10 +7,10 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { foeFileSchema, type Foe } from '../src/content/schema.ts';
 import type { Difficulty } from '../src/engine/battle.ts';
 import { NO_PERKS } from '../src/engine/gear.ts';
-import { answer, canUse, cast, clueOf, FRESH, intentOf, newDuel, NEW_TEAM, opening, timeout, type Duel, type Team } from '../src/engine/duel.ts';
+import { answer, canUse, cast, clueOf, FRESH, intentOf, newDuel, NEW_TEAM, timeout, type Duel, type Team } from '../src/engine/duel.ts';
 
 const FILE = new URL('../docs/balance.md', import.meta.url), ROUNDS = 1500;
-/** 答對率：簡單、中等、困難。late 為沙漏流完才作答的比例 */
+/** 答對率：簡單、中等、困難。late 為沙漏流完才作答的比例；plans 是大招那一題會不會先看預告 */
 export const KIDS = [
   { name: '還在學', right: [0.65, 0.5, 0.35], late: 0.25, plans: false },
   { name: '普通', right: [0.85, 0.72, 0.55], late: 0.12, plans: true },
@@ -26,16 +26,18 @@ export const TARGET = { '還在學': [0.2, 0.75], 普通: [0.7, 0.97], 熟練: [
 /** 固定種子，每次結果相同 */
 export const seeded = (s: number) => () => { s = (s + 0x6d2b79f5) | 0; let t = Math.imul(s ^ (s >>> 15), 1 | s); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
 
+/** 星星夠就出招：合擊先，再來是龍息 */
+const strike = (d: Duel, foe: Foe): Duel => (canUse(d, 'combo') ? cast(d, 'combo', foe).next : canUse(d, 'breath') ? cast(d, 'breath', foe).next : d);
+/**
+ * 不看預告的孩子有星星就出招。會看預告的孩子也一樣，只有大招那一題多想一步：這一招能打完、或能念完一句讓牠重新蓄力，就出招；不能就先立盾。
+ * 0.7.0 以前的寫法是把星星存到四、五顆才出招，比完全不看預告還容易輸，量出來的難度偏高。
+ */
 function skills(d: Duel, foe: Foe, plans: boolean): Duel {
-  const intent = intentOf(d.turn, foe.period), soon = intentOf(d.turn + 1, foe.period);
-  // 會看預告的孩子：大招前先立盾；其餘時候星星夠就出招。不看預告的孩子有星星就吐龍息
-  if (plans && intent === 'heavy' && canUse(d, 'guard')) return cast(d, 'guard', foe).next;
-  if (plans && intent === 'charge' && soon === 'heavy' && d.stars < 5) return d;
-  if (canUse(d, 'combo')) return cast(d, 'combo', foe).next;
-  if (canUse(d, 'breath') && (!plans || opening(d, foe)?.effect === 'breath' || d.stars >= 4)) return cast(d, 'breath', foe).next;
-  return d;
+  const hit = strike(d, foe);
+  if (!plans || intentOf(d.turn, foe.period) !== 'heavy' || !canUse(d, 'guard') || hit.foeHp <= 0 || intentOf(hit.turn, foe.period) !== 'heavy') return hit;
+  return strike(cast(d, 'guard', foe).next, foe);
 }
-export function fight(foe: Foe, team: Team, kid: (typeof KIDS)[number], rnd: () => number, /** 只出這些難度的題（心石試煉） */ levels?: readonly Difficulty[], /** 每答一題說一聲 */ heard?: (right: boolean, difficulty: Difficulty) => void, /** 真名分幾句 */ verses = 1): { won: boolean; asked: number } {
+export function fight(foe: Foe, team: Team, kid: Fighter, rnd: () => number, /** 只出這些難度的題（心石試煉） */ levels?: readonly Difficulty[], /** 每答一題說一聲 */ heard?: (right: boolean, difficulty: Difficulty) => void, /** 真名分幾句 */ verses = 1): { won: boolean; asked: number } {
   let d = newDuel(foe.hp, team, { ...FRESH, verses });
   while (d.answered < 60) {
     d = skills(d, foe, kid.plans);
@@ -51,7 +53,9 @@ export function fight(foe: Foe, team: Team, kid: (typeof KIDS)[number], rnd: () 
   }
   return { won: false, asked: 60 };
 }
-export function measure(foe: Foe, team: Team, kid: (typeof KIDS)[number], rounds = ROUNDS, levels?: readonly Difficulty[], verses = 1) {
+/** 出招的習慣可以換：同一個孩子看不看預告，差多少 */
+export type Fighter = { readonly right: readonly [number, number, number]; readonly late: number; readonly plans: boolean };
+export function measure(foe: Foe, team: Team, kid: Fighter, rounds = ROUNDS, levels?: readonly Difficulty[], verses = 1) {
   const rnd = seeded([...foe.id].reduce((n, c) => n * 31 + c.charCodeAt(0), 7) | 0), all = Array.from({ length: rounds }, () => fight(foe, team, kid, rnd, levels, undefined, verses));
   return { win: all.filter((x) => x.won).length / rounds, asked: all.map((x) => x.asked).sort((a, b) => a - b)[rounds >> 1]! };
 }

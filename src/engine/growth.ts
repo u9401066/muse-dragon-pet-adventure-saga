@@ -29,17 +29,18 @@ export const airsAt = (e: Essence, level: number): Breath[] => (Object.keys(e) a
  * 對手跟著龍一起長：滿 from 級以後，龍每升一級，對手多 hp 點血量，攻擊多原本的 power 倍。
  * 成年龍與古龍的龍息重很多，血量再多加一點（stage），但少於龍自己變強的份，進化還是划算。
  * 第一次遇到和找回名字以後再來練習，長得一樣多。怎麼量出來的見 docs/growth.md
+ * par 是只走主線的孩子讀完那一年級時，小龍大約幾級。多做支線練上去的那幾級，對手只跟著長 past 倍，多練的才感覺得到變強。
  */
-export const RIVAL = { from: 10, hp: 10, power: 0.015, stage: { adult: 1.25, ancient: 1.6 } as Partial<Record<DragonStage, number>> };
-/** 對手這一次長了多少：多幾點血量、攻擊乘幾倍。lost 是輸給牠幾次：輸過一次，長出來的部分只剩一半，再輸就只剩四分之一。這件事不告訴孩子 */
-export const rivalAt = (level: number, stage: DragonStage, lost = 0): { hp: number; power: number } => {
-  const over = Math.max(0, level - RIVAL.from) / [1, 2, 4][Math.min(lost, 2)]!;
+export const RIVAL = { from: 10, hp: 10, power: 0.015, stage: { adult: 1.25, ancient: 1.6 } as Partial<Record<DragonStage, number>>, par: { 3: 24, 4: 32, 5: 40, 6: 46, 7: 50 } as Partial<Record<number, number>>, past: 0.5 };
+/** 對手這一次長了多少：多幾點血量、攻擊乘幾倍。lost 是輸給牠幾次：輸過一次，長出來的部分只剩一半，再輸就只剩四分之一。這件事不告訴孩子。grade 是現在讀到哪一年級，不給就照等級全長 */
+export const rivalAt = (level: number, stage: DragonStage, lost = 0, grade?: number): { hp: number; power: number } => {
+  const par = Math.min(level, RIVAL.par[grade ?? 0] ?? level), over = Math.max(0, par + (level - par) * RIVAL.past - RIVAL.from) / [1, 2, 4][Math.min(lost, 2)]!;
   return { hp: over * RIVAL.hp * (RIVAL.stage[stage] ?? 1), power: 1 + over * RIVAL.power };
 };
 
 /**
  * 真名一句一句念：一次出招最多念完一句，下一句牠會重新蓄力。龍再大，也不會一口氣就把故事打完。
- * 三年級只有大傢伙分成上下兩排；四、五年級每一種都分兩句；六年級的大傢伙分三句，國一每一種都分三句。
+ * 三年級只有大傢伙分成上下兩排；四、五年級每一種都分兩句；六年級和國一的大傢伙分三句，其他的分兩句。
  */
 const VERSES: Partial<Record<number, readonly [small: number, big: number]>> = { 4: [2, 2], 5: [2, 2], 6: [2, 3], 7: [2, 3] };
 export const versesOf = (grade: number, big: boolean): number => (VERSES[grade] ?? [1, 2])[big ? 1 : 0];

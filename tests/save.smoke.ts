@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { FINALE, GATE, GUARD, REGALIA } from '../assets/battle/worn/regalia.ts';
 import type { Gear, Item } from '../src/content/schema.ts';
 import { storyChapterSchema } from '../src/content/schema.ts';
-import { NO_PERKS, forged, perksOf } from '../src/engine/gear.ts';
+import { NO_PERKS, forged, forgeMax, perksOf } from '../src/engine/gear.ts';
 import { levelOf, nextStage, xpAt } from '../src/engine/growth.ts';
 import { apply, berries, countOf, taipeiDate, type Content, type GameAction } from '../src/save/actions.ts';
 import { Book, type Backend } from '../src/save/book.ts';
@@ -226,7 +226,9 @@ describe('edge：物品、裝備、商店', () => {
     expect(go(two.save, { type: 'sell', item: 'blade' }).refused).toBe('marked');
     expect(parseSave(JSON.parse(JSON.stringify(two.save))).progress.tempered).toEqual({ blade: 2 });
   });
-  test('路砧：四、六年級和國一的裝備可以多鑲一次邊，鑲完就到底', () => {
+  test('路砧：各地做的裝備可以多鑲一次邊，鑲完就到底；最早那幾件兩次就到底', () => {
+    const blade = content.item('blade') as Gear;
+    expect([forgeMax(blade), ...['g3-1-01', 'g5-4-02', 's3-1-01', 'g7-4-09'].map((plan) => forgeMax({ ...blade, plan }))]).toEqual([2, 3, 3, 3, 3]);
     const plate = { ...content.item('blade') as Gear, id: 'plate', plan: 'g6-1-01' }, world: Content = { ...content, item: (id) => (id === 'plate' ? plate : content.item(id)) };
     const old = { ...s, player: { ...s.player, coins: 200 }, inventory: [{ item: 'plate', count: 1 }, { item: 'flint', count: 12 }], progress: { ...s.progress, tempered: { plate: 2 } } };
     const edge = (x: SaveData, n: number) => apply(x, { type: 'temper', item: 'plate', with: Array(n).fill('flint') }, T0, world), done = edge(old, 6);

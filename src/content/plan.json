@@ -1,5 +1,4 @@
 {
- "perHour": 6000,
  "volumes": [
   {
    "grade": 3,
@@ -8,6 +7,17 @@
     "chars": 261057,
     "fights": 21,
     "questions": 362
+   },
+   "told": 228265,
+   "hours": [
+    18,
+    25
+   ],
+   "levels": {
+    "retrieve": 93,
+    "infer": 168,
+    "interpret": 88,
+    "evaluate": 13
    },
    "sides": 137,
    "side": {
@@ -284,6 +294,17 @@
     "fights": 11,
     "questions": 195
    },
+   "told": 221854,
+   "hours": [
+    17,
+    23
+   ],
+   "levels": {
+    "retrieve": 55,
+    "infer": 70,
+    "interpret": 45,
+    "evaluate": 25
+   },
    "sides": 90,
    "side": {
     "chars": 283362,
@@ -533,6 +554,17 @@
     "chars": 317255,
     "fights": 16,
     "questions": 415
+   },
+   "told": 269192,
+   "hours": [
+    21,
+    28
+   ],
+   "levels": {
+    "retrieve": 79,
+    "infer": 132,
+    "interpret": 111,
+    "evaluate": 93
    },
    "sides": 133,
    "side": {
@@ -787,6 +819,17 @@
     "fights": 19,
     "questions": 260
    },
+   "told": 279409,
+   "hours": [
+    21,
+    29
+   ],
+   "levels": {
+    "retrieve": 51,
+    "infer": 89,
+    "interpret": 73,
+    "evaluate": 47
+   },
    "sides": 83,
    "side": {
     "chars": 373732,
@@ -981,6 +1024,17 @@
     "chars": 309646,
     "fights": 8,
     "questions": 234
+   },
+   "told": 289376,
+   "hours": [
+    21,
+    29
+   ],
+   "levels": {
+    "retrieve": 61,
+    "infer": 77,
+    "interpret": 63,
+    "evaluate": 33
    },
    "sides": 66,
    "side": {

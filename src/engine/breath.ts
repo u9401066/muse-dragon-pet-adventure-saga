@@ -29,6 +29,13 @@ export function idlest(breathed: SaveData['progress']['breathed']): Breath[] {
   return dates[0] === dates.at(-1) ? [] : BREATHS.filter((b) => last(b) === dates[0]);
 }
 
+/** 龍巢推薦今天找誰練習：最久沒用的那幾種氣息裡，今天還沒練過的，照日期一天輪一位。今天領過了、或每一種都一樣久，就不推薦 */
+export function mateOf(save: SaveData, friends: readonly Foe[], today: string): Foe | undefined {
+  if (save.daily.date === today && save.daily.rested) return undefined;
+  const idle = idlest(save.progress.breathed), done = save.daily.date === today ? save.daily.practiced : [], can = friends.filter((f) => idle.includes(breathOf(f.kind)) && !done.includes(f.id));
+  return can[Math.floor(Date.parse(today) / 86_400_000) % can.length];
+}
+
 export interface Look { id: string; name: string; from: DragonStage; /** 指定的氣息；數字表示任意幾種 */ needs: readonly Breath[] | number }
 const one = (id: string, name: string, b: Breath): Look => ({ id, name, from: 'juvenile', needs: [b] });
 const two = (id: string, name: string, a: Breath, b: Breath): Look => ({ id, name, from: 'young', needs: [a, b] });

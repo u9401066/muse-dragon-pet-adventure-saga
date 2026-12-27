@@ -854,9 +854,9 @@ export const curseSchema = z.object({
   trueName: z.string().min(1).max(8), restored: z.string().min(1).max(90), text: z.string().min(1).max(60),
 });
 export type Curse = z.infer<typeof curseSchema>;
-/** 裝備能力，一件只有一種。數值為小幅加成，不取代答題（docs/items.md） */
+/** 裝備能力，一件只有一種。數值為小幅加成，單件最多 25%，不取代答題；全身加總另有上限（docs/items.md） */
 export const perkSchema = z.discriminatedUnion('kind', [
-  z.object({ kind: z.enum(['slash', 'breath', 'guard', 'time', 'pace', 'sight']), amount: z.number().min(0.01).max(0.2) }),
+  z.object({ kind: z.enum(['slash', 'breath', 'guard', 'time', 'pace', 'sight']), amount: z.number().min(0.01).max(0.25) }),
   z.object({ kind: z.enum(['stars', 'hint', 'berry']), amount: z.number().int().min(1).max(2) }),
 ]);
 export type Perk = z.infer<typeof perkSchema>;

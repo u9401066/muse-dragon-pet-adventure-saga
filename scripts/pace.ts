@@ -11,7 +11,7 @@ import { onBridge, townBridge } from '../src/engine/bridges.ts';
 import { visits } from '../assets/maps/ways070/visits.ts';
 import { englishWords, type Foe, type Gear, type Item, type ReadingLevel, type Shop, type Zone, type ZoneObject } from '../src/content/schema.ts';
 import type { Difficulty } from '../src/engine/battle.ts';
-import { awakened, BREATH, BREATHS, type Breath } from '../src/engine/breath.ts';
+import { awakened, BREATH, BREATHS, mateOf, type Breath } from '../src/engine/breath.ts';
 import { absent, apart } from '../src/engine/company.ts';
 import { cast, draw, FRESH, MAX_STARS, newDuel } from '../src/engine/duel.ts';
 import { handTurn } from '../src/engine/duel-hand.ts';
@@ -216,15 +216,15 @@ export function blankOf(path: readonly Pace[], sights: readonly Pt[]): { things:
 
 export type Where = 'main' | 'side' | 'road' | 'town' | 'practice' | 'heart' | 'bridge';
 export type Use = 'read' | 'fight' | 'walk' | 'care';
-export interface Bout { where: Where; act: number; script: string | null; foe: string; name: string; level: number; big: boolean; part: boolean; /** 模擬出來的勝率與題數；練習與試煉不另外算 */ win: number; asked: number; /** 一口龍息打掉對手滿血的幾成，超過 1 就是一口打完 */ bite: number; /** 這一次真的打了幾場才過 */ tries: number; won: boolean; /** 主線：輸過一次、兩次以後再打的勝率；第一次就很穩的不另外算 */ again: number[] }
+export interface Bout { where: Where; act: number; script: string | null; foe: string; name: string; level: number; big: boolean; part: boolean; /** 模擬出來的勝率與題數；練習與試煉不另外算 */ win: number; asked: number; /** 一口龍息打掉對手滿血的幾成，超過 1 就是一口打完 */ bite: number; /** 這一次真的打了幾場才過 */ tries: number; won: boolean; /** 主線：輸過一次、兩次以後再打的勝率；第一次就很穩的不另外算 */ again: number[]; /** 普通的孩子打主線：同一場，完全不看預告、有星星就吐，勝率多少 */ blind?: number }
 /** 前三次裡至少贏一次的機會 */
 export const within3 = (b: Pick<Bout, 'win' | 'again'>): number => 1 - [b.win, b.again[0] ?? b.win, b.again[1] ?? b.win].reduce((n, p) => n * (1 - p), 1);
 export interface Got { id: string; from: 'main' | 'side' | 'chest' | 'buy'; /** 拿到的那一刻，換上去全身加總會不會變好（到頂的不算） */ up: boolean }
 export interface Chapter {
   n: number; title: string; grade: number; acts: number; sides: number; tales: number; days: number;
-  bouts: Bout[]; seconds: Record<Use, number>; streak: Record<Use, number>; /** 只有讀，中間沒有題目、選擇、動手、戰鬥或走路，最久幾秒 */ plain: number;
+  bouts: Bout[]; seconds: Record<Use, number>; streak: Record<Use, number>; /** 只有讀，中間沒有題目、選擇、動手、戰鬥或走路，最久幾秒 */ plain: number; /** 沒有動手、也沒有戰鬥或別的事（題目和選擇不算），一段一段各幾秒，從哪一篇到哪一篇；跨章的記在結束的那一章 */ calm: { sec: number; from: string; to: string }[];
   coinsIn: Record<string, number>; coinsOut: Record<string, number>; coins: number; hungry: number;
-  /** 這一章結束時還買得到、還想要的：更好的裝備與沒買過的擺設 */ wish: { gear: number; decor: number; cheapest: number | null; /** 這些東西全部買下來要多少 */ cost: number };
+  /** 這一章結束時還買得到、還想要的：更好的裝備與沒買過的擺設 */ wish: { gear: number; decor: number; cheapest: number | null; /** 這些東西全部買下來、身上的裝備在路砧打到底，一共要多少 */ cost: number };
   sylvie: number; dragon: number; stage: DragonStage; air: number; airs: number[]; learned: string[]; hearts: number; evolved: DragonStage[]; waiting: string[]; perks: Record<string, number>;
   got: Got[]; asks: { battle: Partial<Record<Subject, number>>; hand: number; story: Partial<Record<ReadingLevel, number>>; work: number; /** 普通孩子在故事戰鬥裡真的抽了幾題；同一章裡重複的；答錯以後刻意再出的；出自人工題庫的 */ drawn: number; repeat: number; back: number; bank: number };
   legs: Leg[]; notices: number; loss: number; townWalk: number;
@@ -263,11 +263,15 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
     if (FAKE.test(id)) save.progress.wrongBook = save.progress.wrongBook.filter((x) => x !== id);
     book(r.gains.coins, label);
   };
-  let daily = false, still = 0;
+  let daily = false, still = 0, scene = '';
+  /** 上一次動手、打一場或做別的事以後，一直在讀的那一段 */
+  let calm = { sec: 0, from: '' };
+  const stir = () => { if (calm.sec) ch().calm.push({ ...calm, to: scene }); calm = { sec: 0, from: '' }; };
   const pass = (sec: number, use: Use) => {
     ch().seconds[use] += sec; now += sec * 1000; spent += sec;
     if (streak.use === use) streak.sec += sec; else if (sec >= ASSUME.blink) { streak.use = use; streak.sec = sec; }
     ch().streak[streak.use] = Math.max(ch().streak[streak.use], streak.sec);
+    if (use === 'read') { calm.from ||= scene; calm.sec += sec; } else if (sec >= ASSUME.blink) stir();
     if (!daily && spent >= ASSUME.day * 60) { spent = 0; now += 86_400_000 - ASSUME.day * 60_000; ch().days++; daily = true; morning(); daily = false; }
   };
 
@@ -309,6 +313,7 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
       const then = { ...save, progress: { ...save.progress, losses: { ...save.progress.losses, [id]: { times, kept: ASSUME.back / 3 } } } }, f = harder(at(then));
       return measure({ ...f, hp: Math.max(1, Math.round(f.hp * (1 - ASSUME.back / 3))) }, teamFor(save, id), kid, ASSUME.rounds[0], levels, versesAt(then)).win;
     });
+    if (real && where === 'main') bout.blind = measure(strong, teamFor(save, id), { ...kid, plans: false }, ASSUME.rounds[0], levels, verses).win;
     ch().bouts.push(bout);
     for (;;) {
       // 輸過的對手，上次念回的真名亮著一部分
@@ -383,11 +388,12 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
       if (!save.progress.plots[here]) act_({ type: 'plant', zone: here, crop: crop.id });
       pass(ASSUME.chore, 'care');
     }
-    // 找最缺的那種氣息練習
+    // 先找龍巢推薦的那一位；沒有推薦的時候，找最缺的那種氣息練習
     if (!apart(save.progress)) for (let i = 0; i < play.practice; i++) {
       const left = save.progress.restored.filter((id) => !save.daily.practiced.includes(id)).map((id) => foes.find((f) => f.id === id)!);
       const least = left.sort((a, b) => (save.dragon.essence[BREATHS.find((x) => BREATH[x].subject === KIND_SUBJECT[a.kind])!] ?? 0) - (save.dragon.essence[BREATHS.find((x) => BREATH[x].subject === KIND_SUBJECT[b.kind])!] ?? 0) || a.level - b.level)[0];
-      if (least) battle('practice', known({ foe: least.id }));
+      const pick = mateOf(save, save.progress.restored.map((id) => foes.find((f) => f.id === id)!), today()) ?? least;
+      if (pick) battle('practice', known({ foe: pick.id }));
     }
     learn(); trials();
   };
@@ -483,12 +489,12 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
     Object.assign(c, {
       coins: save.player.coins, sylvie: save.sylvie.level, dragon: levelOf(save.dragon.xp), stage: save.dragon.stage, airs: BREATHS.map((b) => airOf(save.dragon.essence, b)), air: BREATHS.reduce((n, b) => n + airOf(save.dragon.essence, b), 0),
       waiting: nextStage(save)?.needs.filter((n) => !n.ok).map((n) => `${n.label} ${n.have}／${n.want}`) ?? [], perks: perksIn(save),
-      wish: { gear: all.length, decor: pretty.length, cheapest: all.length ? Math.min(...all.map((x) => x.item.price!)) : null, cost: [...all, ...pretty].reduce((n, x) => n + x.item.price!, 0) + pledges().reduce((n, x) => n + x.rest, 0) },
+      wish: { gear: all.length, decor: pretty.length, cheapest: all.length ? Math.min(...all.map((x) => x.item.price!)) : null, cost: [...all, ...pretty].reduce((n, x) => n + x.item.price!, 0) + pledges().reduce((n, x) => n + x.rest, 0) + SLOTS.reduce((n, slot) => { const g = save.equipment[slot] ? item(save.equipment[slot]!) : undefined; return n + (g && forgeable(g) ? FORGE.slice(save.progress.tempered[g.id] ?? 0, forgeMax(g)).reduce((m, f) => m + f.coins, 0) : 0); }, 0) },
     });
   };
   const open = (s: Stop) => {
     asked.clear();
-    chapter = { n: s.chapter, title: s.title, grade: s.volume, acts: 0, sides: 0, tales: 0, days: 0, bouts: [], seconds: { read: 0, fight: 0, walk: 0, care: 0 }, streak: { read: 0, fight: 0, walk: 0, care: 0 }, plain: 0, coinsIn: {}, coinsOut: {}, coins: 0, hungry: 0, wish: { gear: 0, decor: 0, cheapest: null, cost: 0 }, sylvie: 1, dragon: 1, stage: 'hatchling', air: 0, airs: [], learned: [], hearts: 0, evolved: [], waiting: [], perks: {}, got: [], asks: { battle: {}, hand: 0, story: {}, work: 0, drawn: 0, repeat: 0, back: 0, bank: 0 }, legs: [], notices: 0, loss: 0, townWalk: 0 };
+    chapter = { n: s.chapter, title: s.title, grade: s.volume, acts: 0, sides: 0, tales: 0, days: 0, bouts: [], seconds: { read: 0, fight: 0, walk: 0, care: 0 }, streak: { read: 0, fight: 0, walk: 0, care: 0 }, plain: 0, calm: [], coinsIn: {}, coinsOut: {}, coins: 0, hungry: 0, wish: { gear: 0, decor: 0, cheapest: null, cost: 0 }, sylvie: 1, dragon: 1, stage: 'hatchling', air: 0, airs: [], learned: [], hearts: 0, evolved: [], waiting: [], perks: {}, got: [], asks: { battle: {}, hand: 0, story: {}, work: 0, drawn: 0, repeat: 0, back: 0, bank: 0 }, legs: [], notices: 0, loss: 0, townWalk: 0 };
     chapters.push(chapter);
     if (save.player.grade !== s.volume || !save.progress.flags.includes(`volume-${s.volume}`)) act_({ type: 'grade', grade: s.volume as 3 });
   };
@@ -507,11 +513,11 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
       const hub = gateOf(zoneById(nearest(spot)!)), mist = mistOf(save.progress), from = road && lasts(pathOf(road, spot, mist)) < lasts(pathOf(hub, spot, mist)) ? road : hub;
       stroll(from, spot); road = spot;
     } else enter(q ? zoneById(q.zone) : towns.find((z) => z.story === id)!);
-    still = 0;
+    still = 0; scene = s.leaf.title;
     for (const e of scenesOf(s)) { if (e.t !== 'read') still = 0; switch (e.t) {
       case 'read': { const sec = (e.zh / ASSUME.speed[which]! + e.sea / ASSUME.sea) * 60; still += sec; ch().plain = Math.max(ch().plain, still); pass(sec, 'read'); break; }
       case 'pick': pass((e.zh / ASSUME.speed[which]!) * 60 + ASSUME.pick, 'read'); break;
-      case 'work': ch().asks.work++; pass((e.zh / ASSUME.speed[which]!) * 60 + ASSUME.work, 'read'); break;
+      case 'work': ch().asks.work++; pass((e.zh / ASSUME.speed[which]!) * 60 + ASSUME.work, 'read'); stir(); break;
       case 'ask': {
         pass((e.zh / ASSUME.speed[which]!) * 60 + e.ids.length * ASSUME.ask, 'read');
         for (const x of e.ids) { const l = lookup(x)!; ch().asks.story[l.level!] = (ch().asks.story[l.level!] ?? 0) + 1; answered(x, rnd() < kid.right[l.difficulty - 1]!); }
@@ -532,7 +538,7 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
     dress(); learn(); grow();
     if (s.kind === 'main' && !q) strays(zoneById(town.zone));
   }
-  close();
+  stir(); close();
   return { play, kid, chapters, save, wore };
 }
 /** 走這一篇的時候，選擇會立下的旗標 */

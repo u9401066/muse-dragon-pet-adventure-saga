@@ -2,12 +2,12 @@
 import planJson from '../content/plan.json';
 import type { Plan } from '../content/plan.ts';
 
-const { perHour, volumes } = planJson as Plan;
+const { volumes } = planJson as Plan;
 const GRADE: Record<number, string> = { 3: '三年級', 4: '四年級', 5: '五年級', 6: '六年級', 7: '國一' };
-const wan = (n: number) => `${(n / 10000).toFixed(1)} 萬字`, hours = (n: number) => `${Math.round(n / perHour)} 小時`;
+const wan = (n: number) => `${(n / 10000).toFixed(1)} 萬字`;
 const sum = (f: (v: Plan['volumes'][number]) => number) => volumes.reduce((n, v) => n + f(v), 0);
 /** 一段故事平均讀多久：每分鐘 250 字 */
-const minutes = Math.round(sum((v) => v.main.chars) / sum((v) => v.acts) / 250 / 5) * 5;
+const minutes = Math.round(sum((v) => v.told) / sum((v) => v.acts) / 250 / 5) * 5;
 
 export function Parents({ onTruth }: { /** 打開「真的有這種事」 */ onTruth: () => void }) {
   return <>
@@ -16,10 +16,11 @@ export function Parents({ onTruth }: { /** 打開「真的有這種事」 */ onT
       <p>五個年級是同一個故事，從三年級讀到國一。愈往後，要讀的愈長，要想的也愈多。每個孩子都從第一章開始，不用先選年級。</p>
       <p>這一頁只說安排，不說劇情，可以放心看。</p></div>
     <div className="grow"><h3>五個年級的份量</h3>
-      {volumes.map((v) => <details key={v.grade} className="plan"><summary><b>{GRADE[v.grade]}</b><span>主線 {v.acts} 段・約 {wan(v.main.chars)}</span></summary>
+      {volumes.map((v) => <details key={v.grade} className="plan"><summary><b>{GRADE[v.grade]}</b><span>主線 {v.acts} 段・約 {wan(v.told)}</span></summary>
         <ul>
-          <li><span>主線大約要玩</span><b>{hours(v.main.chars)}</b></li>
+          <li><span>主線大約要玩</span><b>{v.hours[0]} 到 {v.hours[1]} 小時</b></li>
           <li><span>文章裡的閱讀題</span><b>{v.main.questions} 題</b></li>
+          <li><span>找訊息、推論、說明理由、判斷好壞</span><b>{v.levels.retrieve}、{v.levels.infer}、{v.levels.interpret}、{v.levels.evaluate} 題</b></li>
           <li><span>主線的戰鬥</span><b>{v.main.fights} 場</b></li>
           {v.sides > 0 && <li><span>自己選要不要做的故事</span><b>{v.sides} 篇・約 {wan(v.side.chars)}</b></li>}
           {v.books > 0 && <li><span>書庫裡的短文</span><b>{v.books} 篇</b></li>}
@@ -27,7 +28,7 @@ export function Parents({ onTruth }: { /** 打開「真的有這種事」 */ onT
         {v.terms.map((t) => <section key={t.term}><h4>{t.term}　{t.acts} 段</h4>
           {t.skills.map((s) => <p key={s.subject}><b>{s.subject}</b>{s.list.join('、')}</p>)}</section>)}
       </details>)}
-      <p className="soft">時數是用字數算的估計，還沒有很多孩子實測過。讀得慢一點、快一點都很正常。學期底下列的，是故事裡會用到的本領。整理時參考 108 課綱，不是官方教材。</p></div>
+      <p className="soft">時數是用字數和題數算的估計，前面是讀得順的孩子，後面是還在練習的孩子，還沒有很多孩子實測過。停下來想、重讀和聽朗讀都沒有算，所以久一點很正常。學期底下列的，是故事裡會用到的本領。整理時參考 108 課綱，不是官方教材。</p></div>
     <div className="grow"><h3>一次玩多久</h3>
       <p>一段主線光是讀，大約 {minutes} 分鐘，再加上走路和戰鬥。隨時可以停，下次會從同一頁接著讀。</p>
       <p>沒有每天簽到，也不會因為幾天沒來就少東西。沒有廣告，也沒有要花錢的地方。</p></div>

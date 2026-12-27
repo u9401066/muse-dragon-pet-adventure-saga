@@ -8,7 +8,7 @@
       "slot": "shield",
       "price": 360,
       "text": "衡塔的大秤換下來的銅盤，底下補過一塊鉛，補到兩邊一樣重。背著它走路，會忍不住把背挺直。",
-      "perk": { "kind": "guard", "amount": 0.17 }
+      "perk": { "kind": "guard", "amount": 0.21 }
     },
     {
       "plan": "g6-1-02",

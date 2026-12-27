@@ -37,7 +37,7 @@ export type Overlay =
 export const rival = (f: Fight, save: SaveData): Foe => {
   if (f.heart) return heartFoe(f.heart.breath, f.heart.layer, f.heart.won);
   if (f.curse) return curseFoe(f.curse);
-  const foe = foeById(f.foe), { level, share, verse } = f.tune ?? {}, grown = rivalAt(levelOf(save.dragon.xp), save.dragon.stage, save.progress.losses[against(f)]?.times);
+  const foe = foeById(f.foe), { level, share, verse } = f.tune ?? {}, grown = rivalAt(levelOf(save.dragon.xp), save.dragon.stage, save.progress.losses[against(f)]?.times, save.player.grade);
   if (f.bridge) {
     const b = f.bridge;
     // 第一次過橋只是一小段喚名：跟著小龍長、輸了會好打一點，最多多 45 點血量

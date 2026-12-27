@@ -15,7 +15,7 @@
 | `material` | 材料：在各地的路砧加強裝備（[`forge.md`](forge.md)），也可以收藏 |
 | `keepsake` | 見聞：沒有能力，附一段小故事 |
 
-裝備能力都很小（傷害加成最高 20%），**不能取代答題**：`slash` 劍技、`breath` 龍息、`guard` 減傷、`time` 作答時間、`stars` 開戰星星、`hint` 每場提示、`berry` 多得星莓、`pace` 走路速度、`sight` 探路範圍。
+裝備能力都很小（百分比的能力，一件最高 25%），**不能取代答題**：`slash` 劍技、`breath` 龍息、`guard` 減傷、`time` 作答時間、`stars` 開戰星星、`hint` 每場提示、`berry` 多得星莓、`pace` 走路速度、`sight` 探路範圍。
 
 - 全身加總有上限（`gear.ts` 的 `CAP`）。套裝湊滿件數另加一份能力，資料在 `sets.json`。
 

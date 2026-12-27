@@ -33,12 +33,12 @@ export function perksOf(equipment: SaveData['equipment'], item: (id: string) => 
   return sum;
 }
 
-/** 路砧（docs/forge.md）：第一次打磨、第二次刻銘，四、六年級和國一的裝備料子厚，還能再鑲邊。只加強百分比的能力，不會失敗，也不會弄壞 */
+/** 路砧（docs/forge.md）：第一次打磨、第二次刻銘；各地做的裝備料子厚，還能再鑲邊，只有最早那幾件（沒有總表編號的）打兩次就到底。只加強百分比的能力，不會失敗，也不會弄壞 */
 export const FORGE = [{ name: '打磨', materials: 2, coins: 20 }, { name: '刻銘', materials: 4, coins: 60 }, { name: '鑲邊', materials: 6, coins: 200 }] as const;
 const WHOLE: readonly Perk['kind'][] = ['stars', 'hint', 'berry'];
 export const forgeable = (i: Item | undefined): i is Gear => i?.kind === 'gear' && !WHOLE.includes(i.perk.kind);
 /** 這一件最多可以打幾次 */
-export const forgeMax = (i: Gear): number => /^g[467]-/.test(i.plan ?? '') ? 3 : 2;
+export const forgeMax = (i: Gear): number => i.plan ? 3 : 2;
 /** 下一次要什麼；已經是最好的樣子就沒有 */
 export const forgeNext = (i: Gear, times: number): typeof FORGE[number] | undefined => times < forgeMax(i) ? FORGE[times] : undefined;
 /** 每一次加原本的四分之一，至少 1% */

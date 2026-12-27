@@ -5,10 +5,10 @@ import { NestDragon } from '../../assets/dragon/NestDragon.tsx';
 import { grown } from '../../assets/dragon/battle.ts';
 import { useState, type ReactNode } from 'react';
 import type { Foe } from '../content/schema.ts';
-import { awakened, BREATH, breathOf, BREATHS, idlest, vigor, type Breath } from '../engine/breath.ts';
+import { awakened, BREATH, breathOf, BREATHS, mateOf, vigor, type Breath } from '../engine/breath.ts';
 import { deepEnough, formOf, formsOf, heartsFor } from '../engine/hearts.ts';
 import { AIR_AT, levelOf, nextStage, STAGE_NAME } from '../engine/growth.ts';
-import { berries, type GameAction, type Refusal, type Result } from '../save/actions.ts';
+import { berries, taipeiDate, type GameAction, type Refusal, type Result } from '../save/actions.ts';
 import type { DragonNeeds, DragonStage, SaveData } from '../save/types.ts';
 import type { Crest } from '../engine/crest.ts';
 import { portraitOf } from './art.ts';
@@ -43,7 +43,7 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
   const [chosen, setChosen] = useState<Breath[]>([]);
   const { dragon } = save, level = levelOf(dragon.xp), before = useWas(dragon.xp), next = nextStage(save), food = berries(save);
   const [expr, line] = say ?? mood(dragon.needs, dragon.sleeping);
-  const awake = awakened(save), idle = idlest(save.progress.breathed), mate = save.daily.rested ? undefined : friends.find((f) => idle.includes(breathOf(f.kind)));
+  const awake = awakened(save), mate = mateOf(save, friends, taipeiDate(new Date()));
   const looks = formsOf(save).filter((l) => l.id === 'silver' || grown(dragon.stage) || LOOK[`${l.id}-idle`]);
   const foods = save.inventory.flatMap(({ item, count }) => { const i = itemById(item); return i?.kind === 'food' && (count > 0 || item === 'star-berry') ? [{ i, count, food: meal(dragon, i) }] : []; });
   const care = (type: 'feed' | 'pet' | 'play' | 'sleep' | 'wake', done: string, item?: string) => {
@@ -85,7 +85,7 @@ export function Nest({ head, first, save, friends, act, onPractice, onEvolve, on
           {looks.length > 1 && <div className="friends">{looks.map((l) => <button key={l.id} type="button" className="quiet" aria-pressed={l.id === dragon.look} onClick={() => act({ type: 'look', look: l.id })}>{l.name}</button>)}</div>}</div>
         {friends.length > 0 && <div className="grow"><h3>找夥伴練習</h3>
           <p className="soft">每位夥伴每天第一次練習贏了，會送你 1 顆星莓。</p>
-          <div className="friends">{friends.map((f) => <button key={f.id} type="button" className="quiet" onClick={() => onPractice(f)}>{gentleName(f.id, f.friend)}{save.daily.practiced.includes(f.id) && <small>今天練過了</small>}</button>)}</div></div>}
+          <div className="friends">{(mate ? [mate, ...friends.filter((f) => f !== mate)] : friends).map((f) => <button key={f.id} type="button" className="quiet" onClick={() => onPractice(f)}>{gentleName(f.id, f.friend)}{save.daily.practiced.includes(f.id) && <small>今天練過了</small>}</button>)}</div></div>}
       </div>
     </section>
   );

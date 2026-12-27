@@ -20,7 +20,7 @@
       "slot": "belt",
       "price": 80,
       "text": "白線從帶頭一路縫到帶尾。中間有一針縫歪了，趕車人摸到那一針在肚子正中央，就知道腰帶沒有繫歪。",
-      "perk": { "kind": "guard", "amount": 0.03 }
+      "perk": { "kind": "guard", "amount": 0.04 }
     },
     {
       "plan": "g5-1-03",
@@ -31,7 +31,7 @@
       "slot": "bell",
       "price": 180,
       "text": "掛在雪地馬車上的鈴鐺。紅繩打了一個大大的結，戴著厚手套也解得開。",
-      "perk": { "kind": "berry", "amount": 1 }
+      "perk": { "kind": "berry", "amount": 2 }
     },
     {
       "plan": "g5-1-04",

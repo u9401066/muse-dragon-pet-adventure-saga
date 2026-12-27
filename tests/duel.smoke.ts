@@ -24,7 +24,7 @@ import { BREATH_BASE, breathBase, breathDamage, slashDamage } from '../src/engin
 import { bareSlots, defaultSave } from '../src/save/types.ts';
 import type { Foe } from '../src/content/schema.ts';
 import { BREATHS, breathOf, type Breath } from '../src/engine/breath.ts';
-import { rivalAt, versesOf } from '../src/engine/growth.ts';
+import { RIVAL, rivalAt, versesOf } from '../src/engine/growth.ts';
 import { wardFrame } from '../assets/battle/ward.ts';
 import { HIT_MATERIALS } from '../assets/battle/impact.ts';
 import { FINALE, GATE, GUARD, REGALIA, regaliaGuard, regaliaState } from '../assets/battle/worn/regalia.ts';
@@ -654,6 +654,14 @@ test('輸過以後，長出來的部分先剩一半，再剩四分之一；小�
   expect(once.power - 1).toBeCloseTo((full.power - 1) / 2); expect(more.power - 1).toBeCloseTo((full.power - 1) / 4);
   for (const lost of [0, 1, 5]) expect(rivalAt(10, 'juvenile', lost)).toEqual({ hp: 0, power: 1 });
   for (let l = 11; l <= 90; l++) expect(rivalAt(l, 'young').hp).toBeGreaterThan(rivalAt(l - 1, 'young').hp);
+});
+test('多做支線練上去的等級，對手只跟著長一半；還沒超過的一點都不變，也不會練得愈高牠反而愈弱', () => {
+  for (const [grade, par] of Object.entries(RIVAL.par) as [string, number][]) {
+    expect(rivalAt(par, 'adult', 0, Number(grade))).toEqual(rivalAt(par, 'adult'));
+    expect(rivalAt(par + 10, 'adult', 0, Number(grade))).toEqual(rivalAt(par + 5, 'adult'));
+    for (let l = 11; l <= 90; l++) expect(rivalAt(l, 'adult', 0, Number(grade)).hp).toBeGreaterThan(rivalAt(l - 1, 'adult', 0, Number(grade)).hp);
+  }
+  const pars = Object.values(RIVAL.par); expect(pars).toEqual([...pars].sort((a, b) => a! - b!));
 });
 
 test('邊界：五種龍息和合擊跳幀時不補發舊粒子，收招不留刻紋和飛屑', () => {

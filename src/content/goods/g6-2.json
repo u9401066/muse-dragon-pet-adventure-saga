@@ -18,7 +18,7 @@
       "slot": "belt",
       "price": 150,
       "text": "有三個小口袋，出門以前各放一顆烤熱的石頭。涼掉一顆，就知道走了多久。三顆都涼了，就該回頭。",
-      "perk": { "kind": "guard", "amount": 0.04 }
+      "perk": { "kind": "guard", "amount": 0.05 }
     },
     {
       "plan": "g6-2-03",
@@ -28,7 +28,7 @@
       "slot": "bell",
       "price": 330,
       "text": "搖一下，剛出爐。搖兩下，最後一鍋。搖三下，有一顆跳出去了，請大家低頭。",
-      "perk": { "kind": "berry", "amount": 1 }
+      "perk": { "kind": "berry", "amount": 2 }
     },
     {
       "plan": "g6-2-04",

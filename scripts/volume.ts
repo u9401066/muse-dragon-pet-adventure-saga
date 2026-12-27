@@ -1,5 +1,8 @@
 #!/usr/bin/env bun
-/** 份量統計：bun run volume。照 docs/volume-plan.md 的算法，看每一年級離目標還有多遠。書庫的草稿還沒進遊戲，不算 */
+/**
+ * 份量統計：bun run volume。照 docs/volume-plan.md 的算法，看每一年級離目標還有多遠。書庫的草稿還沒進遊戲，不算。
+ * 後半是沿著主線真的走一遍讀到的字（電子小說那條路，沒走到的岔路和地圖對話不算），愈往上的年級有沒有愈長看這一段。
+ */
 import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { englishWords } from '../src/content/schema.ts';
@@ -28,6 +31,16 @@ export function volume(): { grade: number; main: number; side: number; chapters:
   });
 }
 
+export interface Told { grade: number; acts: number; /** 旁白、對話、信、小說頁、結局 */ prose: number; /** 再加題目、選項與動手題 */ all: number }
+/** 沿著主線讀到的字，序章另計不算。走法與內容跟 bun run pace 用同一份（只在用到時才載入，免得繞圈引用） */
+export async function told(): Promise<Told[]> {
+  const { scenesOf, stopsOf } = await import('./pace.ts'), main = stopsOf().filter((s) => s.kind === 'main' && s.chapter > 0);
+  return [3, 4, 5, 6, 7].map((grade) => {
+    const mine = main.filter((s) => s.volume === grade), sum = (f: (e: ReturnType<typeof scenesOf>[number]) => number) => mine.flatMap(scenesOf).reduce((n, e) => n + f(e), 0);
+    return { grade, acts: mine.length, prose: sum((e) => (e.t === 'read' ? e.zh : 0)), all: sum((e) => ('zh' in e ? e.zh : 0)) };
+  });
+}
+
 if (import.meta.main) {
   const h = (n: number) => (n / CHARS_PER_HOUR).toFixed(1).padStart(5), all = volume();
   console.log('年級  主線幕  主線字數  主線時數/目標   支線  書庫  支線字數  支線時數/目標');
@@ -35,4 +48,6 @@ if (import.meta.main) {
   console.log(`海語讀物（已含在書庫裡）：${all.filter((r) => r.sea).map((r) => `${r.grade} 年級 ${r.sea} 篇、英文 ${r.words} 字`).join('；')}`);
   const main = all.reduce((n, r) => n + r.main, 0), side = all.reduce((n, r) => n + r.side, 0);
   console.log(`合計  主線 ${h(main)} / ${TARGET.main * 5} 小時，支線與書庫 ${h(side)} / ${TARGET.side * 5} 小時，還差約 ${Math.round(((TARGET.main + TARGET.side) * 5 * CHARS_PER_HOUR - main - side) / 10000)} 萬字`);
+  console.log('\n沿著主線讀到的字（不含序章）\n年級  幕數  故事文字  平均一幕  連題目與選項');
+  for (const r of await told()) console.log(`${r.grade === 7 ? '國一' : `${r.grade} 年`}  ${String(r.acts).padStart(4)}  ${String(r.prose).padStart(8)}  ${String(Math.round(r.prose / r.acts)).padStart(8)}  ${String(r.all).padStart(12)}`);
 }
