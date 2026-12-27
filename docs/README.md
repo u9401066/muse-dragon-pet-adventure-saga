@@ -84,6 +84,7 @@
 
 | 文件 | 內容 |
 |---|---|
+| [fonts.md](fonts.md) | 字型規劃：哪一種字用在哪裡、授權、容量與先後（待主人選定） |
 | [style.md](style.md) | 中古世紀奇幻文學的風格準則 |
 | [first-principles.md](first-principles.md) | 故事為什麼存在，內部審查表 |
 | [dialogue.md](dialogue.md) | 臺詞要看得懂的規則，附改寫前後 |
