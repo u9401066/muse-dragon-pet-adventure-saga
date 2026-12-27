@@ -1,3 +1,7 @@
+import { radius, turnWrist } from '../../battle/worn/grip.ts';
+import { bodyOutline } from '../../battle/worn/blade.ts';
+import { drawGear, walkingDetail } from '../../map/party/layers.ts';
+import { helmClip } from '../../battle/worn/headwear.ts';
 import { fitting } from '../../battle/worn/templates.ts';
 /** 美術端與遊戲共用掛點。只在離線試衣間載入原畫與控制面板。 */
 import { adjust, equipped, stepMount, walkingKey, zero, type Layer, type PinFile, type Shift } from '../../battle/worn/placement.ts';
@@ -17,8 +21,9 @@ const fields=Object.keys(fNames) as Field[];
 const key=(v:View)=>v.mode?walkingKey(v.actor,faces[v.mode-1]!):v.actor+'-'+actions(parts[v.id]!.slot)[v.at];
 const length=(v:View)=>v.mode?count+1:actions(parts[v.id]!.slot).length;
 const title=(v:View)=>v.mode?v.at?'步伐 '+v.at:'站姿':captions[actions(parts[v.id]!.slot)[v.at]!]!;
-const base=(v:View)=>v.mode?stepMount(v.actor,faces[v.mode-1]!,v.at-1,parts[v.id]!.slot,v.id):parts[v.id]!.points[key(v)];
-const art=(v:View)=>(v.mode&&original('walk-'+v.id))||original('battle-'+v.id);
+const pairOf=(v:View)=>(v.mode===1||v.mode===3) && original('pair-'+v.id);
+const base=(v:View)=>v.mode?stepMount(v.actor,faces[v.mode-1]!,v.at-1,parts[v.id]!.slot,v.id,!!pairOf(v)):parts[v.id]!.points[key(v)];
+const art=(v:View)=>pairOf(v)||(v.mode&&!walkingDetail(parts[v.id]!.slot,faces[v.mode-1]!)&&original('walk-'+v.id))||original('battle-'+v.id);
 const clamp=(field:Field,n:number,v:View)=>{
   const [lo,hi]=limits(key(v))[field];
   return Math.max(lo,Math.min(hi,Math.round(n)));
@@ -29,11 +34,28 @@ const save=(blob:Blob,name:string)=>{
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
 };
 
-function paint(v:View,offset:Shift,only=false){
+function paint(v:View,offset:Shift,only=false,bare=false){
   const {actor,at,mode,id}=v,item=parts[id]!,face=['','front','side','back'][mode]!;
   const c=mode?canvas(size,size):canvas(1200,1024), g=c.getContext('2d')!;
   if(!only){
-    if(!mode)g.drawImage(original(actor+actions(item.slot)[at]),0,0);
+    if(!mode){
+      g.save();
+      const wrist = bare ? undefined : base(v)?.wrist;
+      const outline=!bare&&item.slot==='weapon'&&bodyOutline(key(v),false,wrist);
+      if(outline){
+        g.beginPath();
+        for(const [x,y] of outline)g.lineTo(x,y);
+        g.closePath();g.clip();
+      }
+      const actorArt = original(actor+actions(item.slot)[at]);
+      g.drawImage(actorArt,0,0);
+      g.restore();
+      if(wrist){
+        const hand=canvas(radius*2,radius*2);
+        turnWrist(hand.getContext('2d')!,actorArt,bodyOutline(key(v))!,wrist);
+        g.drawImage(hand,wrist.x-radius,wrist.y-radius);
+      }
+    }
     else if(!at){
       const still=original(actor+face+'-still');
       g.drawImage(still,128-still.width/2,226-Math.round(.94*still.height));
@@ -42,13 +64,19 @@ function paint(v:View,offset:Shift,only=false){
       g.drawImage(original(actor+face),frame%columns*size+left,Math.floor(frame/columns)*size+top,w,h,left,top,w,h);
     }
   }
+  if(bare)return c;
   const mount=adjust(base(v)!,offset), img=art(v);
+  if(mode){
+    drawGear(g,img,mount,item.slot,faces[mode-1]!,!!pairOf(v));
+    return c;
+  }
   const {width:w,originX,originY,angle}=mount;
-  const h=mode?w:w*img.height/img.width;
+  const h=w*img.height/img.width;
   g.translate(mount.x,mount.y);g.rotate(angle);g.translate(-w*originX,-h*originY);
-  if(!mode&&item.clip){
+  const clip = item.slot==='helm' ? helmClip('actor-'+key(v),mount) : item.clip;
+  if(clip){
     g.beginPath();
-    for(const [x,y] of item.clip)g.lineTo(x*w,y*h);
+    for(const [x,y] of clip)g.lineTo(x*w,y*h);
     g.closePath();g.clip();
   }
   g.drawImage(img,0,0,w,h);
@@ -58,9 +86,9 @@ function paint(v:View,offset:Shift,only=false){
 /** 控制點在原畫座標系內。旋轉時讓武器沿劍身轉，握點留在掌心。 */
 function handles(v:View,delta:Shift){
   const p=adjust(base(v)!,delta);
-  const blade=!v.mode ? parts[v.id]!.blade : undefined;
-  const dx=blade ? (blade[2]!-blade[0]!)/512 : .55;
-  const dy=blade ? (blade[3]!-blade[1]!)/512 : 0;
+  const blade=parts[v.id]!.blade;
+  const dx=blade ? blade[2]!/512-p.originX : .55;
+  const dy=blade ? blade[3]!/512-p.originY : 0;
   const heading=p.angle+Math.atan2(dy,dx), radius=p.width*Math.hypot(dx,dy);
   return {p,heading,radius};
 }
@@ -134,8 +162,10 @@ export function setupTools(stopArmor:()=>void){
     get('chosen').textContent=parts[v.id]!.name+(prior?' · 原版':'');
     get('stance').textContent=names[v.actor]+'　／　'+title(v);
     get('undoPin').disabled=!stack.length;
-    get('mountLabel').textContent=!v.mode&&parts[v.id]!.slot==='weapon'?'握點與劍身':'掛點與外緣';
-    get('rules').textContent=v.mode?'同一面共用校正值，站姿和八格步態保留原來的起伏。大龍行走沿用少年龍。':'只調整目前的裝備、角色與姿勢。行囊會沿用待機的掛點。';
+    const hat=parts[v.id]!.slot==='helm';
+    get('hatProof').textContent=hat?'匯出戴帽前後對照':'匯出穿戴前後對照';
+    get('mountLabel').textContent=hat?'額頭與帽沿':parts[v.id]!.slot==='weapon'?'握點與劍身':'掛點與外緣';
+    get('rules').textContent=hat&&v.mode?'綠點對準額頭，紅點調整帽沿。這個方向的站姿與八格步伐各有頭部位置，微調會套用到這九格。':v.mode?'同一面共用校正值，站姿和八格步態保留原來的起伏。大龍行走沿用少年龍。':'只調整目前的裝備、角色與姿勢。行囊會沿用待機的掛點。';
     press(get('before'),prior);
     for(const update of controls)update();
     if(rebuild)strip();
@@ -254,6 +284,35 @@ export function setupTools(stopArmor:()=>void){
         at:walk?0:Math.max(0,actions(slot).findIndex(action=>actor+'-'+action===k))});
       note('已載入 '+Object.keys(data).length+' 件裝備的掛點。');
     }catch(e){note(e instanceof SyntaxError?'請選擇試衣間匯出的 JSON 檔。':e instanceof Error?e.message:String(e));}
+  };
+  // 以原畫掛點為中心。微調後的裝備即使偏離身體，取景範圍也不跟著跑。
+  get('hatProof').onclick=()=>{
+    stop();
+    const slot=parts[v.id]!.slot;
+    const size=slot==='weapon'?230:166, row=2*size+34;
+    const c=canvas(9*size,row*4), g=c.getContext('2d')!;
+    g.fillStyle='#efe3cb'; g.fillRect(0,0,c.width,c.height);
+    g.font='16px system-ui'; g.fillStyle='#2e4238'; g.textAlign='center';
+    for(let mode=0;mode<=3;mode++){
+      const actor=mode&&!bodies(slot,true).includes(v.actor)?'juvenile':v.actor;
+      const span=slot==='weapon'?(mode?180:1050):slot==='cape'?(mode?182:820):slot==='shield'?(mode?126:560):(mode?88:342);
+      for(let at=0;at<length({...v,mode});at++){
+        const q={...v,mode,at,actor}, x=at*size,y=row*mode, m=base(q);
+        if(!m){
+          g.fillText(labels[mode]+'看不到'+slotNames[slot],size*.5,y+size);
+          break;
+        }
+        for(const bare of [true,false]){
+          const pic=paint(q,delta(q),false,bare);
+          const left=slot==='cape'&&(!mode||mode===2)?.7:.5;
+          g.drawImage(pic,m.x-span*left,m.y-span*.46,span,span,x,y+(bare?0:size),size,size);
+          pic.width=0;
+        }
+        g.fillText((actor!==v.actor?'少年龍 ':'')+labels[mode]+' · '+title(q),x+size/2,y+row-10);
+      }
+    }
+    const filename=v.id+'-'+v.actor+'-'+slot+'.png';
+    c.toBlob(b=>{if(b)save(b,filename);});
   };
   get('proof').onclick=()=>{
     stop();
