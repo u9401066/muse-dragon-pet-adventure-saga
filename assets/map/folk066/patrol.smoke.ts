@@ -2,7 +2,7 @@ import { test, expect } from 'bun:test';
 import { questSchema, zoneSchema } from '../../../src/content/schema.ts';
 import { dress } from '../../../src/engine/quest.ts';
 import { defaultSave } from '../../../src/save/types.ts';
-import { present, step, TILE } from '../../../src/engine/map.ts';
+import { isBlocked, present, step, TILE } from '../../../src/engine/map.ts';
 import { bodyOf, zoneSheets } from '../../../src/ui/world/props.ts';
 import { advance, fitOf, footFrame, STEPS } from './step.ts';
 import { patrol } from './route.ts';
@@ -88,7 +88,17 @@ test('長椅、分湯桌或滾輪子的空地占住停靠點時，保留巡路�
     const stops = patrol(town,home,o.path).filter(s => !s.bend);
     expect(stops.length).toBe(1+o.path!.length);
     const [x,y] = o.path!.at(-1)!, last = stops.at(-1)!;
-    expect(Math.abs(last.x/TILE-.5-x)+Math.abs(last.y/TILE-.5-y)).toBe(1);
+    // 潮塔長椅已北移一格，拉斯現在可以直達。仍重播長椅擋住終點的舊場面。
+    const blocked = isBlocked(town,x,y);
+    expect(blocked,name).toBe(name !== 'tide-tower');
+    expect(Math.abs(last.x/TILE-.5-x)+Math.abs(last.y/TILE-.5-y)).toBe(blocked ? 1 : 0);
+    if (name === 'tide-tower') {
+      const old = { ...town, objects: town.objects.map(a=>a.id === 'pot-helmet' ? {...a, at:[x,y] as [number,number]} : a) };
+      expect(isBlocked(old,x,y)).toBe(true);
+      const alt = patrol(old,home,o.path).filter(s=>!s.bend).at(-1)!;
+      expect(alt).not.toEqual(home);
+      expect(Math.abs(alt.x/TILE-.5-x)+Math.abs(alt.y/TILE-.5-y)).toBe(1);
+    }
     expect(last).not.toEqual(home);
   }
 });

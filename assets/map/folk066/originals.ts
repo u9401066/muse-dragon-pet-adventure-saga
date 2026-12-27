@@ -1,15 +1,8 @@
 import type Phaser from 'phaser';
 import { PERSON_FOOT } from '../scale.ts';
 import { STEPS } from './step.ts';
-import bram from './bram.webp';
-import rose from './rose.webp';
-import glenn from './glenn.webp';
+import { sheets } from './atlas.ts';
 
-const sheets = new Map([
-  ['npc-bram', { url: bram, w: 124, h: 176 }],
-  ['npc-rose', { url: rose, w: 164, h: 220 }],
-  ['npc-glenn', { url: glenn, w: 188, h: 240 }],
-]);
 const views = ['-side', '', '-back'];
 const columns = 6;
 const suffix = '~folk~walk';
