@@ -174,6 +174,7 @@
 | [gear-art-list.md](gear-art-list.md) | 裝備圖清單 |
 | [art-goods-g4.md](art-goods-g4.md) | 四年級物品圖清單，104 件，給 Codex |
 | [art-goods-g6.md](art-goods-g6.md) | 六年級物品圖單（五塔，104 件） |
+| [art-goods-g7.md](art-goods-g7.md) | 國一物品圖清單（104 件） |
 | [notes-art.md](notes-art.md) | 手札小註的手稿圖清單（自動產生） |
 | [voice-casting.md](voice-casting.md) | 配音定版 |
 
