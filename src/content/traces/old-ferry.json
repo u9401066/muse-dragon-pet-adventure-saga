@@ -1,0 +1,35 @@
+{
+ "zone": "old-ferry",
+ "stages": [
+  {"share": 0, "text": "河不見了，船停在草地上。埃德每天還是划二十下，划到對岸，再划回來。老兵的火堆一直沒有熄，風裡有湯的味道。", "see": ["女孩和三隻雞在草地上跑", "火堆旁邊擺了好多塊石頭", "芬恩扛著一條船，到處問河在哪裡", "小屋的牆上，一天多刻一條小船"]},
+  {"share": 0.34, "text": "趕車的一家本來只想停一晚，現在鍋子、棉被都搬下車了。沒有人住的房子旁邊，冒出兩片好大的葉子。", "see": ["牆腳的絲瓜苗", "晾在風裡的小衣服", "老馬自己找到最好吃的那塊草", "早上有雞叫，晚上有青蛙叫"]},
+  {"share": 0.67, "text": "渡口一天比一天吵。有人唱歌，有人罵船，雞在旁邊跟著叫。輪到歐黛睡覺的時候，大家就一起把手指放在嘴巴前面，連雞也被噓。", "see": ["絲瓜開了黃花", "用石頭排出來的小河", "問路的人坐下來喝湯", "老馬背上停著一隻小鳥"]},
+  {"share": 1, "text": "船裡開滿了花。絲瓜從架子上垂下來，要吃的人自己摘。天黑以後，火堆亮著，守路的燈也亮著，走遠了還看得見。", "see": ["架子上的三條絲瓜", "船裡黃的白的花", "舊門板架起來的飯桌", "從前坐過船的人回來看船", "小屋的門開著，杯子都洗好了"]}
+ ],
+ "traces": [
+  {"id": "tr-luffa", "from": "stage:1", "kind": "prop", "sprite": "detail-floor-sprout", "name": "牆腳的絲瓜苗", "at": [5, 13], "size": [1, 1], "talk": ["沒有人住的房子，牆腳冒出一棵絲瓜苗，兩片葉子比你的手還大。", "女孩替它插了一根樹枝，又把雞抱到旁邊，一隻一隻講清楚，這個不可以吃。"], "art": "luffa-1：木屋牆腳冒出一棵絲瓜苗，兩片大葉子，旁邊插一根細樹枝（1×1 格）"},
+  {"id": "tr-cart-laundry", "from": "stage:1", "kind": "prop", "sprite": "detail-q37-line", "name": "趕車人家的衣服", "at": [9, 20], "size": [1, 1], "talk": ["爸爸的襯衫，女孩的裙子，一件一件晾在老兵的棚子旁邊。最右邊三塊小小的布，是雞的圍巾，雞一次也沒有肯戴。"], "art": "laundry-line：兩根木樁拉一條麻繩，夾著床單和襪子，衣角往右飄（1×1 格）"},
+  {"id": "tr-luffa-flowers", "from": "stage:2", "kind": "swap", "sprite": "detail-window-pot", "name": "開花的絲瓜", "at": [5, 13], "size": [1, 1], "replaces": "tr-luffa", "talk": ["絲瓜藤爬到窗戶上，把釘住的木板都遮起來了。黃花開得比杯子還大，蜜蜂鑽進去，出來的時候，全身都是黃的。"], "art": "luffa-2：絲瓜藤沿著木架往上爬，開著幾朵大黃花，一隻蜜蜂停在花上（1×1 格）"},
+  {"id": "tr-pebble-river", "from": "stage:2", "kind": "prop", "sprite": "detail-loft-pebbles", "name": "石頭排的小河", "at": [9, 16], "size": [1, 1], "talk": ["孩子用石頭在地上排出一條河。要過河的人先划二十下，再喊「到了」，才可以上岸。小龍每次都直接走過去，牠說牠是從水底下走的。"], "art": null},
+  {"id": "tr-soup-asker", "from": "stage:2", "kind": "npc", "sprite": "man", "name": "羅伊德", "at": [13, 9], "size": [1, 1], "talk": ["「我只是來問路的。」他手上捧著一個空碗，「老兵說，喝完再說。我喝了三碗，還不知道路怎麼走，可是我現在不急了。」"], "art": null},
+  {"id": "tr-luffa-fruit", "from": "stage:3", "kind": "swap", "sprite": "detail-window-pot", "name": "垂下來的絲瓜", "at": [5, 13], "size": [1, 1], "replaces": "tr-luffa", "talk": ["架子上垂著三條絲瓜，最長的一條快要碰到地了。藤上綁著一張紙：「要吃的自己摘。」", "底下有人補了一行：「最長的那一條，我們要看它還會不會長。」"], "art": "luffa-3：木架上垂下三條長短不同的絲瓜，藤上綁著一張空白紙條（1×1 格）"},
+  {"id": "tr-door-table", "from": "stage:3", "kind": "prop", "sprite": "table-bread", "name": "舊門板的飯桌", "at": [8, 19], "size": [1, 1], "talk": ["老兵把一塊舊門板架在兩個木箱上，用手壓了四次，才肯說它不會晃。桌上擺著八個碗，每一個都不一樣，有一個是河蚌殼。"], "art": "plank-table：舊門板架在兩個木箱上，擺著幾個碗和一鍋湯，倒過來的桶子當凳子（1×1 格）"},
+  {"id": "tr-boat-rider", "from": "stage:3", "kind": "npc", "sprite": "woman", "name": "佩特拉", "at": [14, 20], "size": [1, 1], "talk": ["「我小時候坐過這條船。」她把手放在船邊，拍了兩下，「那時候它是溼的。」", "她說她只是路過，想看一眼。那一眼，她已經看了一個下午。"], "art": null},
+  {"id": "tr-shoe-boat", "from": "done:ch-g4-grass-boat", "kind": "prop", "sprite": "boat-hull", "name": "放鞋子的小船", "at": [5, 9], "size": [1, 1], "on": "ferry-hut", "talk": ["芬恩的小船擺在門邊當鞋櫃，船頭寫著：“Shoes only!” 只可以放鞋子！", "有一隻鞋裡睡著一隻小青蛙。牠看不懂字，大家就讓牠睡。"], "art": "boat-shoes：巴掌寬的小木船擺在門邊，裡面塞著五、六隻大小不同的鞋（1×1 格）"},
+  {"id": "tr-plantain-ring", "from": "done:m4-boot-mender", "kind": "prop", "sprite": "detail-cabbage-patch", "name": "圓圈裡的車前草", "at": [27, 12], "size": [1, 1], "on": "hilltop", "talk": ["坡頂踩平的那一圈泥土，長出了矮矮的車前草，一棵挨著一棵。老兵現在罵船，都站到圓圈外面罵。"], "art": null},
+  {"id": "tr-curled-fern", "from": "done:m4-two-maps", "kind": "prop", "sprite": "detail-breathing-grass", "name": "白石頭後面的蕨葉", "at": [25, 22], "size": [1, 1], "on": "white-stone", "talk": ["石頭後面冒出一叢蕨葉，葉尖捲得像蝸牛殼。地面是乾的，用手指挖一挖，底下的土卻又涼又溼。"], "art": null},
+  {"id": "tr-coin-grass", "from": "done:m4-five-slips", "kind": "prop", "sprite": "detail-floor-sprout", "name": "種銅幣的地方", "at": [15, 22], "size": [1, 1], "on": "riverbank", "talk": ["埋銅幣的地方，長出一根細細的草。小龍每天來看，牠說這根是零錢，大的還在後面。"], "art": null},
+  {"id": "tr-hen-sign", "from": "done:q4-crab-sign", "kind": "prop", "sprite": "detail-boat-tag", "name": "雞的牌子", "at": [27, 15], "size": [1, 1], "on": "crab-sign", "talk": ["女孩也做了一塊牌子，畫的是雞。頭朝上，是可以找她玩；頭朝下，是不要叫她洗碗。今天吃完飯，雞的頭就朝下了。"], "art": null},
+  {"id": "tr-sound-map", "from": "done:q4-dragon-map", "kind": "prop", "sprite": "detail-notice-new", "name": "第三張地圖", "at": [5, 4], "size": [1, 1], "room": "ferry-room", "on": "ferry-table", "talk": ["桌上多了第三張地圖，是女孩畫的，叫「聽得見的時候」。青蛙畫得最大，老兵的打呼第二大，歐黛說話的聲音，畫得比螞蟻還小。"], "art": null},
+  {"id": "tr-pot-lid-gong", "from": "done:q4-dry-ditch", "kind": "prop", "sprite": "bell", "name": "掛起來的鍋蓋", "at": [7, 4], "size": [1, 1], "on": "ditch-mouth", "talk": ["溝口掛了一個舊鍋蓋，旁邊綁著一支鐵湯匙。山一黑，歐黛就敲這個，不用喊。昨天她試敲一下，三隻雞馬上排隊走到坡上去了。"], "art": null},
+  {"id": "tr-hen-eggs", "from": "done:q4-fourteen-seats", "kind": "prop", "sprite": "straw", "name": "坐在石頭上的雞", "at": [10, 20], "size": [1, 1], "on": "soldier-fire", "talk": ["最小的雞坐在第十四塊石頭上，怎麼叫都不下來。牠的肚子底下有三顆蛋。老兵看了很久，說：「……先不算。」"], "art": "hen-on-eggs：石頭上鋪著乾草，坐著一隻小小的白母雞，肚子底下露出三顆蛋（1×1 格）"},
+  {"id": "tr-hush-board", "from": "done:q4-fourth-bell", "kind": "prop", "sprite": "tally", "name": "請小聲的牌子", "at": [24, 8], "size": [1, 1], "on": "lookout-grass", "talk": ["草叢邊插了一塊木牌，是女孩寫的：「天黑以後請小聲。有人在忍耐。」底下畫了一隻鹿，兩隻腳摀著嘴巴。"], "art": null},
+  {"id": "tr-hen-road", "from": "done:q4-hens-ferry", "kind": "prop", "sprite": "detail-loft-pebbles", "name": "雞走的小路", "at": [25, 10], "size": [1, 1], "on": "hen-post", "talk": ["兩排小石頭排成一條窄窄的路，一直排到木樁前面。路口寫著：「雞先走。」昨天老馬也站在後面排隊。"], "art": null},
+  {"id": "tr-tiny-radish", "from": "done:q4-leaky-kettles", "kind": "prop", "sprite": "detail-basket", "name": "第一次收的蘿蔔", "at": [8, 8], "size": [1, 1], "on": "radish-bed", "talk": ["小籃子裡有三根蘿蔔，跟大拇指一樣大，洗得好紅。旁邊的紙條是芬恩寫的：“Not for sale!” 不賣！第一次種出來的，要先給大家看。"], "art": null},
+  {"id": "tr-bean-post", "from": "done:q4-missing-post", "kind": "prop", "sprite": "detail-sprout-pot", "name": "石柱下的豆苗", "at": [15, 15], "size": [1, 1], "on": "post-zero", "talk": ["不知道誰掉了一顆豆子，在石柱下面發了芽。老兵插了一根樹枝給它爬，還量了一下，不可以遮到路名。"], "art": null},
+  {"id": "tr-kid-net", "from": "done:q4-net-nest", "kind": "prop", "sprite": "net", "name": "女孩織的小網", "at": [13, 7], "size": [1, 1], "on": "net-old", "talk": ["舊網旁邊掛著一張小網，是女孩學著織的，洞有大有小。她拿去撈蝌蚪，蝌蚪一隻一隻從大洞游走，她說這張是給牠們練習的。"], "art": null},
+  {"id": "tr-butterfly-fare", "from": "done:q4-oar-goes-west", "kind": "prop", "sprite": "detail-window-pot", "name": "船上的客人", "at": [17, 12], "size": [1, 1], "on": "grass-boat", "talk": ["一隻蝴蝶停在船裡的黃花上。趕車的爸爸提著水站在旁邊，先問牠要不要過河，等牠飛走了，才開始澆水。"], "art": null},
+  {"id": "tr-new-shells", "from": "done:q4-shells-for-hens", "kind": "prop", "sprite": "detail-loft-pebbles", "name": "新撿的河蚌殼", "at": [20, 20], "size": [1, 1], "on": "shell-pile", "talk": ["石頭旁邊又排了一排新撿的河蚌殼，每一個前面都插著名牌。最後一塊名牌上寫著：「還在想。」"], "art": null},
+  {"id": "tr-new-song", "from": "done:q4-song-fare", "kind": "prop", "sprite": "detail-song-sheet", "name": "渡口的新歌", "at": [12, 14], "size": [1, 1], "on": "cup-box", "talk": ["歌單上多了一首新歌，一句海語，一句渡口話，輪流唱。", "中間有一個音誰也聽不懂，是小龍那天打噴嚏。現在每個孩子唱到那裡，都會跟著打一個噴嚏。"], "art": null}
+ ]
+}
