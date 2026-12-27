@@ -43,7 +43,7 @@
 
 ## 怎麼加一處
 
-寫進 `src/content/mends.json`。`by` 要是真的住在那裡的人；`at` 與 `extras` 的位置不可以碰到任務、痕跡、那塊地、名字石和街景的房子，`tests/mends.smoke.ts` 會檢查，也會檢查走不走得過去。街景的房子由 `scripts/streets.ts` 避開。城鎮翻新換地圖以後要重跑這個測試。
+寫進 `src/content/mends.json`。`by` 要是真的住在那裡的人；`at` 與 `extras` 的位置不可以碰到任務、痕跡、那塊地、名字石和街景的房子，`tests/mends.smoke.ts` 會檢查，也會檢查走不走得過去、站在旁邊按鈕會不會被別的東西搶走（四邊至少要有兩邊選得到）。街景的房子由 `scripts/streets.ts` 避開。城鎮翻新換地圖以後要重跑這個測試。
 
 ## 圖（給 Codex）
 

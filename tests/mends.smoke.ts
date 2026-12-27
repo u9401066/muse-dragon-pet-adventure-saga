@@ -5,7 +5,7 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { checkPlaces, loadWorld } from '../scripts/check-quests.ts';
 import '../src/ui/packs-all.ts';
 import { MEND, mendObjects, mendSprites } from '../src/engine/mends.ts';
-import { objectsOf } from '../src/engine/map.ts';
+import { gatesOf, isBlocked, nearest, objectsOf, TILE } from '../src/engine/map.ts';
 import { apply, type GameAction } from '../src/save/actions.ts';
 import { saveSchema } from '../src/save/schema.ts';
 import { batchSchema } from '../src/save/server.ts';
@@ -45,10 +45,10 @@ describe('smoke：一起蓋', () => {
     const z = zoneById('millstone'), p = defaultSave().progress;
     expect([settledIn(z, p), viewOf(z, p).objects.some((o) => o.id === MEND)]).toEqual([false, false]);
   });
-  test('錢不夠只有「回去走走」；夠了才有「出一份」；出過的列在手札', () => {
+  test('錢不夠只有「回去走走」；夠了才有「出 60 枚」；出過的列在手札', () => {
     const sheet = (s: SaveData) => renderToStaticMarkup(createElement(MendSheet, { zone: zoneById('everlight'), save: s, act: () => true, onClose: () => {} }));
-    expect([sheet(rich(10)).includes('回去走走'), sheet(rich(10)).includes('出一份・')]).toEqual([true, false]);
-    expect([sheet(rich(500)).includes('先不要'), sheet(rich(500)).includes('出一份・60 枚')]).toEqual([true, true]);
+    expect([sheet(rich(10)).includes('回去走走'), sheet(rich(10)).includes('先不要')]).toEqual([true, false]);
+    expect([sheet(rich(500)).includes('先不要'), sheet(rich(500)).includes('出 60 枚')]).toEqual([true, true]);
     const list = (mended: Record<string, number>) => renderToStaticMarkup(createElement(MendList, { mended }));
     expect([list({}), list({ everlight: 2 }).includes('商鋪門口的故事角')]).toEqual(['', true]);
   });
@@ -57,6 +57,13 @@ describe('smoke：一起蓋', () => {
       expect([m.zone, objectsOf(zoneById(m.zone)).some((o) => o.name === m.by)]).toEqual([m.zone, true]);
       expect(mendSprites(m).filter((s) => !SHEETS[settle(s)])).toEqual([]);
       expect([...m.steps].sort((a, b) => a.coins - b.coins)).toEqual([...m.steps]);
+    }
+  });
+  test('走到旁邊真的選得到它：四邊至少兩邊，不會被地、石頭或旁邊的人搶走', () => {
+    for (const m of mends) for (const paid of [0, 3]) {
+      const z = zoneById(m.zone), near = [plotAt(z.id), stoneAt(z.id)].filter((e) => !!e).map((e, i) => ({ id: 'near' + i, kind: 'clue' as const, name: '旁邊', sprite: 'x', at: e.at as [number, number], talk: ['…'] })), here = { ...z, objects: [...z.objects, ...near, ...mendObjects(m, paid)] };
+      const sides = [[0, 1], [-1, 0], [1, 0], [0, -1]].map(([c, r]) => [m.at[0] + c!, m.at[1] + r!] as const).filter(([c, r]) => !isBlocked(here, c, r) && (nearest(here.objects, gatesOf(z, null), (c + .5) * TILE, (r + .5) * TILE, new Set()) as { id?: string } | null)?.id === MEND);
+      expect([m.zone, paid, sides.length >= 2]).toEqual([m.zone, paid, true]);
     }
   });
   test('擺在每個地方都不擋路、不擋門，也不和任務、痕跡、地、石頭搶位子', () => {

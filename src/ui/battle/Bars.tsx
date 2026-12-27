@@ -8,7 +8,7 @@ import { Old } from './Old.tsx';
 import { bonusText, warningText } from './words.ts';
 
 export function Bars({ bout: { props: { foe }, questions, round, turn: { nameable, openName }, was } }: { bout: Bout }) {
-  const { duel, bars, rules, intent, q, intro, over, playing, ended, calling, setLeaving } = round, { solo } = duel.team;
+  const { duel, bars, rules, intent, q, told, intro, over, playing, ended, calling, setLeaving } = round, { solo } = duel.team;
   const text = inscriptionOf(foe.inscription, bars.foeHp, foe.hp), stops = stopsOf(foe.inscription, duel.gates, foe.hp);
   const warning = warningText(duel, intent, shownMoves(foe.id, foe.moves), timeout(duel, rules).taken), bonus = bonusText(opening(duel, rules), duel.hp);
   return (
@@ -22,9 +22,9 @@ export function Bars({ bout: { props: { foe }, questions, round, turn: { nameabl
         <div className="bar foe"><span>{gentleName(foe.id, foe.name)}</span>
           <button type="button" className={text.length > NAME_ROW ? 'words two' : 'words'} disabled={!nameable} onClick={openName}
             aria-label={`真名還差 ${text.filter((c) => !c.known).length} 個字${nameable ? '，點這裡喊出真名' : ''}`}>
-            {text.map((c, i) => <b key={i} className={[c.known && 'known', stops.has(i) && 'stop'].filter(Boolean).join(' ')}>{c.known ? c.char : <Old foe={foe} char={c.char} at={i} />}</b>)}{nameable && <em>點空格，喊出真名</em>}</button>
+            {text.map((c, i) => <b key={i} className={[c.known && 'known', stops.has(i) && 'verse-end'].filter(Boolean).join(' ')}>{c.known ? c.char : <Old foe={foe} char={c.char} at={i} />}</b>)}{nameable && <em>點空格，喊出真名</em>}</button>
           <VitalBar compact state="true" value={foe.hp - bars.foeHp} before={foe.hp - was.foeHp} max={foe.hp} /></div>
-        {!intro && !over && <p key={warning} className={playing ? 'warn wait' : intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{warning}{bonus && <small>{bonus}</small>}
+        {!intro && !over && <p key={warning} className={playing ? 'warn wait' : intent === 'attack' || duel.acted ? 'warn' : 'warn hot'} role="status">{told && <b className="verse-note">{told}</b>}{warning}{bonus && <small>{bonus}</small>}
           {(bars.burn > 0 || bars.chill > 0) && <small className="lingering">
             {[bars.burn ? '餘火 ' + bars.burn + ' 題' : '', bars.chill ? '冰霜減傷 ' + bars.chill + ' 次' : ''].filter(Boolean).join(' · ')}</small>}</p>}
       </div>

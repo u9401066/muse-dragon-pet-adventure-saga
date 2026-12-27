@@ -37,7 +37,8 @@
 /* 喊出真名 */
 .bar button.words { flex-wrap: wrap; width: 100%; padding: 0; border: 0; background: none; color: inherit; text-align: left; opacity: 1; } .bar button.words em { width: 100%; margin: 3px 0 0; padding: 1px 0; text-align: center; font-size: 13px; background: var(--red); color: #fff6dd; border-radius: 3px; }
 .bar .words.two { display: grid; grid-template-columns: repeat(8, 1fr); } .bar .words.two b { height: 20px; font: 700 15px/19px var(--kai); } .bar .words.two em { grid-column: 1 / -1; }
-.bar .words b.stop { border-right: 3px solid var(--red); }
+.battle .warn .verse-note { display: block; margin-bottom: 2px; padding-bottom: 2px; border-bottom: 1px dashed currentColor; }
+.bar .words b.verse-end { border-right: 3px solid var(--red); }
 .bar button.words:enabled b:not(.known) { border-color: var(--red); background: #fbe3a4; }
 .name-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; } .name-grid > * { height: 44px; padding: 0; text-align: center; font: 700 25px/42px var(--kai); color: var(--ink); border: 1.5px dashed #a47237; border-radius: 4px; background: #fffaea; } .name-grid .known { border-style: solid; background: #ecdcae; } .name-grid .put { border-style: solid; color: var(--red); } .name-grid [aria-pressed=true] { border: 2.5px solid var(--red); background: #fbe3a4; }
 .tiles { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; } .tiles button { min-height: 44px; font: 700 23px/1.2 var(--kai); color: var(--ink); background: #fff3cf; border: 1.5px solid #79502b; border-radius: 6px; } .tiles button:disabled { opacity: .3; }

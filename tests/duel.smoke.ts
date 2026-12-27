@@ -763,7 +763,9 @@ test('真名一句一句念：一招最多念完一句，念完牠重新蓄力�
   const once = cast(open(), 'breath', foe).dealt, two = cast(open(2), 'breath', foe), three = cast({ ...open(3), turn: 3 }, 'breath', foe);
   expect(once).toBeGreaterThan(75);
   expect([two.dealt, two.next.foeHp, verseDone(open(2), two.next)]).toEqual([75, 75, true]);
-  expect([three.dealt, intentOf(three.next.turn, foe.period)]).toEqual([50, 'charge']);
+  expect([three.dealt, intentOf(three.next.turn, foe.period)]).toEqual([50 + 23, 'charge']);
+  // 分三句的，念完一句，下一句開頭先亮一兩個字；下一口還是停在下一句的句尾
+  expect(cast({ ...three.next, stars: 5, acted: false }, 'breath', foe).next.foeHp).toBe(50 - 23);
   // 最後一句沒有下一道關口，可以直接念完
   expect(cast({ ...open(2), foeHp: 75 }, 'breath', foe).next.foeHp).toBe(0);
   // 念完一句的那一題，牠來不及出大招
@@ -771,5 +773,5 @@ test('真名一句一句念：一招最多念完一句，念完牠重新蓄力�
   expect(intentOf(3, foe.period)).toBe('heavy'); expect([answer(heavy, true, { difficulty: 1 }, foe, 0).taken, answer({ ...heavy, foeHp: 150 }, true, { difficulty: 1 }, foe, 0).taken > 0]).toEqual([0, true]);
   expect([...stopsOf('一二三四五六七八', open(2).gates, foe.hp)]).toEqual([3]);
   expect([...stopsOf('一二三四五六七八九十甲乙丙丁戊己', open(2).gates, foe.hp)]).toEqual([7]);
-  for (const [g, small, big] of [[3, 1, 2], [4, 2, 2], [5, 2, 2], [6, 2, 3], [7, 3, 3]] as const) expect([versesOf(g, false), versesOf(g, true)]).toEqual([small, big]);
+  for (const [g, small, big] of [[3, 1, 2], [4, 2, 2], [5, 2, 2], [6, 2, 3], [7, 2, 3]] as const) expect([versesOf(g, false), versesOf(g, true)]).toEqual([small, big]);
 });

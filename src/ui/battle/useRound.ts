@@ -22,6 +22,8 @@ export function useRound({ foe, team, road, friend, rite, start, world }: Battle
   /** 用提示劃掉的選項 */
   const [struck, setStruck] = useState<number[]>([]);
   const [note, setNote] = useState('');
+  /** 剛念完一句時，寫在對手預告上面的話；換下一題就收起來 */
+  const [told, setTold] = useState('');
   const [intro, setIntro] = useState(!road), [over, setOver] = useState<'won' | 'lost' | null>(null);
   /** 正在挑要吐哪一種氣息；答題中停下來選招；這一回已經出過招 */
   const [casting, setCasting] = useState(false), [choosing, setChoosing] = useState(false), [ordered, setOrdered] = useState(false);
@@ -59,7 +61,7 @@ export function useRound({ foe, team, road, friend, rite, start, world }: Battle
 
   return {
     scene, rules, known, opened, duel, setDuel, bars, setShown, playing, play, live, ended, intent, dressed,
-    q, setQ, options, task, setTask, draft, setDraft, picked, setPicked, struck, setStruck, note, setNote, intro, setIntro, over, setOver,
+    q, setQ, options, task, setTask, draft, setDraft, picked, setPicked, struck, setStruck, note, setNote, told, setTold, intro, setIntro, over, setOver,
     casting, setCasting, choosing, setChoosing, ordered, setOrdered, leaving, setLeaving, calling, setCalling,
   };
 }

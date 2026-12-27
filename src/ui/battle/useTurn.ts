@@ -34,7 +34,7 @@ export function useTurn({ foe, rite, onAnswer, onWin }: BattleProps, questions: 
     // 營火邊回頭看的是四選一；動手題已經記進錯題本
     if (!right && !task) missed.current.push(q);
     round.setCasting(false);
-    round.setPicked(i); round.setDuel(r.next); round.setNote(verseText(duel, r.next));
+    round.setPicked(i); round.setDuel(r.next); round.setNote(''); round.setTold(verseText(duel, r.next, intent === 'heavy'));
     gain(task ? onAnswer(q, -1, draft!) : onAnswer(q, q.choices!.indexOf(options.choices[i]!)));
     const counter = r.taken || r.blocked;
     const show = play(right && counter ? 1040 : 480);
@@ -52,7 +52,7 @@ export function useTurn({ foe, rite, onAnswer, onWin }: BattleProps, questions: 
   const submit = () => pick(judge(task!, draft!) ? options.answer : 0);
   const advance = (d: Duel) => {
     const h = questions.byHand(d);
-    refill(); round.setPicked(null); round.setStruck([]); round.setNote(''); round.setCasting(false); round.setOrdered(false); round.setTask(h); round.setDraft(null);
+    refill(); round.setPicked(null); round.setStruck([]); round.setNote(''); round.setTold(''); round.setCasting(false); round.setOrdered(false); round.setTask(h); round.setDraft(null);
     round.setQ(h ? handQuestion(h) : questions.next(d));
   };
 

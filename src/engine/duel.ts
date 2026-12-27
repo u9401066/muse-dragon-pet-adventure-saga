@@ -64,6 +64,8 @@ export interface Duel {
   correct: number;
   /** 真名一句一句念：每一句念完時還剩幾點，由大到小。一次出招最多念完一句（growth.ts 的 versesOf） */
   gates?: readonly number[];
+  /** 念完一句時，下一句先亮起來的那一兩個字，換算成點數。只有分三句的才有 */
+  spark?: number;
 }
 
 /** 開場時已經有的幫助：全部由孩子看得見的事得來，不悄悄降低難度 */
@@ -71,10 +73,12 @@ export interface Start { /** 營火的餘燼 */ ember: boolean; /** 上次念回
 export const FRESH: Start = { ember: false, kept: 0, ally: null, times: 0 };
 export const EMBER_STARS = 2;
 
+/** 分三句的大戰，念完一句，下一句開頭的一兩個字也跟著亮（十六個字缺十個，一個字是十分之一）。不然一場要答到十六題 */
+export const SPARK = { from: 3, share: 0.15 };
 /** 每一句念完時還剩幾點 */
 const gatesOf = (hp: number, verses = 1): number[] => Array.from({ length: verses - 1 }, (_, i) => Math.round(hp * (verses - 1 - i) / verses));
 export const newDuel = (foeHp: number, team: Team = NEW_TEAM, start: Start = FRESH): Duel => ({
-  gates: gatesOf(foeHp, start.verses), team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, chill: 0, burn: 0, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), chain: 0, streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
+  gates: gatesOf(foeHp, start.verses), spark: (start.verses ?? 1) >= SPARK.from ? Math.ceil(foeHp * SPARK.share) : 0, team, foeHp: Math.max(1, Math.round(foeHp * (1 - start.kept))), hp: PLAYER_HP, turn: 0, acted: false, shield: start.ally !== null, chill: 0, burn: 0, stars: Math.min(MAX_STARS, team.perks.stars + (start.ember ? EMBER_STARS : 0)), chain: 0, streak: 0, wrongStreak: 0, difficulty: 1, answered: 0, correct: 0,
 });
 
 /** 對手預告：普通攻擊……蓄力、大招，依 period 循環 */
@@ -85,8 +89,11 @@ export function intentOf(turn: number, period: number): Intent {
 
 /** 這一句念完時還剩幾點 */
 const gateOf = (d: Duel): number => d.gates?.find((at) => at < d.foeHp) ?? 0;
-/** 一次出招真的打掉幾點：念完這一句就停，多的不算 */
-const landed = (d: Duel, power: number): number => Math.min(d.foeHp - gateOf(d), power);
+/** 一次出招真的打掉幾點：念完這一句就停，多的不算；分三句的，下一句開頭先亮一兩個字 */
+const landed = (d: Duel, power: number): number => {
+  const gate = gateOf(d), left = d.foeHp - gate;
+  return power < left ? power : left + (gate ? d.spark ?? 0 : 0);
+};
 /** 念完一句，牠會重新蓄力：原本要打出來的那一招不算了。turn 是下一回合最早從哪裡算起 */
 export const verseDone = (was: Duel, next: Pick<Duel, 'foeHp'>): boolean => next.foeHp > 0 && next.foeHp <= gateOf(was) && gateOf(was) > 0;
 const rally = (turn: number, period: number): number => { while (intentOf(turn, period) !== 'charge') turn++; return turn; };

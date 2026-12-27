@@ -27,11 +27,11 @@ export function MendSheet({ zone, save, act, onClose }: { zone: Zone; save: Save
       {lines.map((t) => <p key={t}>{gentleText(t)}</p>)}
       {fresh ? <p className="sample" role="status"><b>{gentleText(m.by)}</b>：「{gentleText(look.thanks!)}」</p>
         : next && <><p className="sample"><b>{gentleText(m.by)}</b>：「{gentleText(next.ask)}」</p>
-          <p className="soft">{coins < next.coins ? `這一份要 ${next.coins} 枚銅幣，你有 ${coins} 枚。不急，等你哪天想出再來。` : `這一份要 ${next.coins} 枚銅幣，你有 ${coins} 枚。不出也沒關係。`}</p></>}
+          <p className="soft">{coins < next.coins ? `這一份要 ${next.coins} 枚，你有 ${coins} 枚。不急，等你哪天想出再來。` : `這一份要 ${next.coins} 枚，你有 ${coins} 枚。不出也沒關係。`}</p></>}
     </div>
     <div className="row">
       {!fresh && next && coins >= next.coins ? <><button type="button" className="quiet" onClick={onClose}>先不要</button>
-        <button type="button" className="go" onClick={give}>出一份・{next.coins} 枚</button></>
+        <button type="button" className="go" onClick={give}>出 {next.coins} 枚</button></>
         : <button type="button" className="go" onClick={onClose}>{fresh ? '去看看' : '回去走走'}</button>}
     </div>
   </section>;

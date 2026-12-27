@@ -23,17 +23,18 @@ export function useMoves({ foe, command, growth: { name: pet } }: BattleProps, r
   const enhanced = charged(duel), ready = SKILLS.some((k) => canUse(duel, k.id));
   const lacks = breathOf(foe.kind), spells = spellsOf(team, lacks);
 
-  /** 放一招。夥伴放的，演完就直接換題 */
+  /** 放一招。夥伴放的，演完就直接換題；念完一句時停下來，讓孩子看清楚，再自己按下一題 */
   const use = (skill: Skill, air: Breath = lacks, byPartner = false) => {
     round.setCasting(false);
     if (playing) return;
     const r = cast(duel, skill, rules, skill === 'breath' ? air : undefined);
     if (r.next === duel) return;
+    const told = verseText(duel, r.next, round.intent === 'heavy');
     round.setChoosing(false);
     if (picked !== null) round.setOrdered(true);
     const show = play(skill === 'combo' ? 1350 : skill === 'breath' ? 780 : 460,
-      byPartner && r.next.foeHp > 0 ? () => { if (auto.current) advance(r.next); } : undefined);
-    round.setDuel(r.next); sound.play(...battleCue(gentle(), skill));
+      byPartner && r.next.foeHp > 0 && !told ? () => { if (auto.current) advance(r.next); } : undefined);
+    round.setDuel(r.next); if (told) round.setTold(told); sound.play(...battleCue(gentle(), skill));
     const hit = () => {
       show(r.next);
       const recovered = r.next.hp - duel.hp;
@@ -47,13 +48,13 @@ export function useMoves({ foe, command, growth: { name: pet } }: BattleProps, r
       case 'breath': {
         const preview = forecast(duel, rules, air);
         scene.breath(r.dealt, hit, air, enhanced);
-        round.setNote(`${enhanced ? '加強' : ''}${preview.name}打了 ${r.dealt} 點。${preview.effect}。${verseText(duel, r.next)}`);
+        round.setNote(`${enhanced ? '加強' : ''}${preview.name}打了 ${r.dealt} 點。${preview.effect}。`);
         break;
       }
       case 'combo': {
         const airs = team.attuned ?? [];
         scene.combo(r.dealt, hit, airs, enhanced);
-        round.setNote(`${team.solo ? (gentle() ? `你喊一聲，${pet}使出合擊，` : `你喊一聲，和${pet}一起衝過去，`) : `希爾薇和${pet}使出${enhanced ? '加強' : ''}合擊，`}打了 ${r.dealt} 點！` + (airs.length ? airs.map((b) => BREATH[b].name).join('、') + '一起發動。' : '') + verseText(duel, r.next));
+        round.setNote(`${team.solo ? (gentle() ? `你喊一聲，${pet}使出合擊，` : `你喊一聲，和${pet}一起衝過去，`) : `希爾薇和${pet}使出${enhanced ? '加強' : ''}合擊，`}打了 ${r.dealt} 點！` + (airs.length ? airs.map((b) => BREATH[b].name).join('、') + '一起發動。' : ''));
       }
     }
     if (r.next.foeHp <= 0) round.setOver('won');

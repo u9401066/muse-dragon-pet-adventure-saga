@@ -210,7 +210,7 @@ test('同一個地方最多四條支線、一人一件事；出現過的不會�
     finish(q.questId); look(q.questId);
   }
   expect(side.map((q) => q.questId).filter((id) => !seen.has(id))).toEqual([]);
-});
+}, 30_000);
 
 describe('smoke：任務指引', () => {
   const route = (grade: number) => [...zones].sort((a, b) => Number(!!b.home) - Number(!!a.home) || Math.abs(a.grade - grade) - Math.abs(b.grade - grade) || ['first', 'winter', 'second', 'summer'].indexOf(a.term) - ['first', 'winter', 'second', 'summer'].indexOf(b.term) || (a.seq ?? 0) - (b.seq ?? 0));

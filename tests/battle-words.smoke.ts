@@ -78,5 +78,5 @@ test('故事裡的真名一句一句念；輸過就少一句，練習與分段�
   expect([1, 2, 5].map((times) => versesIn(fight, ox, at7({ losses: { [ox.id]: { times, kept: 0 } } })))).toEqual([2, 1, 1]);
   expect([versesIn({ ...fight, script: null }, ox, at7({ restored: [ox.id] })), versesIn({ ...fight, tune: { share: 0.5 } }, ox, at7())]).toEqual([1, 1]);
   const two = at({ gates: [50] });
-  expect([verseText(two, at({ foeHp: 50 })) !== '', verseText(two, at({ foeHp: 60 })), verseText(two, at({ foeHp: 0 }))]).toEqual([true, '', '']);
+  expect([verseText(two, at({ foeHp: 50 }), false).includes('愣了一下'), verseText(two, at({ foeHp: 50 }), true).includes('大招停住了'), verseText(two, at({ foeHp: 60 }), true), verseText(two, at({ foeHp: 0 }), true)]).toEqual([true, true, '', '']);
 });
