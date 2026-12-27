@@ -1,4 +1,4 @@
-import { lettered, mapFont } from '../../../assets/map/lettering.ts';
+import { inkedCanvas, lettered, mapFont } from '../../../assets/map/lettering.ts';
 import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
 import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
 import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
@@ -249,7 +249,7 @@ export class Country {
       yield;
       const projected = this.relief.project(soil, i, j);
       yield nextFrame;
-      fixedCanvas(scene.textures, id, projected);
+      inkedCanvas(scene.textures, id, projected, () => this.relief.project(this.ground.tile(i, j), i, j), soil);
     }
     const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setDepth(-10);
     this.tiles.set(key, img);

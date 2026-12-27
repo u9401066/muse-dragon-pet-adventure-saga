@@ -13,7 +13,7 @@ import { attire, hold, on, type Near, type PlaceMark, type SpotMark, type Travel
 
 const WALLED: Record<string, string> = {
   '^': '山壁太陡，翻不過去。沿著大道找路口吧。',
-  '~': '前面是水，走不過去。找一座橋，或到三燈港沿著航線走。',
+  '~': '前面是水，走不過去。找一座橋，或到三燈港搭船。',
   '?': '前面白茫茫的，什麼也沒有。幼龍咬住你的衣角，不讓你再往前。',
 };
 /** 走到旁邊會停下來的地方：城鎮、村子與小站 */

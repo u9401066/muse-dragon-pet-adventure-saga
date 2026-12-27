@@ -2,6 +2,7 @@
 import type { Encounter } from '../../assets/battle/encounters/road.ts';
 import type { Foe, Question, StoryNode, Zone, ZoneObject } from '../content/schema.ts';
 import { BREATH, type Breath } from '../engine/breath.ts';
+import type { Passage } from '../engine/ferry.ts';
 import type { Start } from '../engine/duel.ts';
 import type { Part } from '../engine/quest.ts';
 import type { SurveyQuestion } from '../engine/survey.ts';
@@ -22,6 +23,7 @@ export type Overlay =
   | { kind: 'battle'; fight: Fight; /** 開打那一刻定下來的對手；打到一半升級也不會變 */ foe: Foe; start: Start; /** 第幾次開打，重來時整個畫面換新的 */ run: number }
   | { kind: 'camp'; fight: Fight; missed: Question[] }
   | { kind: 'road'; encounter: Encounter }
+  | { kind: 'ferry'; offer: Passage }
   | { kind: 'survey'; q: SurveyQuestion; picked: number[]; place: string }
   | { kind: 'evolve'; from: DragonStage; to: DragonStage; look: string; heart: Breath }
   | { kind: 'hearts'; at: Breath | null; won: boolean }

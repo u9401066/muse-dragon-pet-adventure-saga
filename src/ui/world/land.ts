@@ -265,7 +265,19 @@ export class Ground {
       yield;
       this.ripples(g, X, Y);
       g.restore();
-      if (coast) this.along(realm.coast, X, Y, 34, (x, y, n) => { if (sample(n, 77, 5) < 0.4) stamp('tideline', x, y + 9, 84, 23, sample(n, 32, 5) > 0.5); });
+      // 礁石沿岸線成簇散開，石頭本身維持直立。以整條岸線的編號取樣，換磚仍接得上。
+      if (coast) this.along(realm.coast, X, Y, 78, (x, y, n, angle) => {
+        const t = (seed: number) => sample(n, 77, seed);
+        if (t(5) > .52 || realm.roads.near(x/S,y/S,2.6)) return;
+        const size = 13 + t(6)*24, count = 2 + floor(t(7)*4), drift = (t(8)-.5)*30;
+        for (let k=0; k<count; k++) {
+          const along = drift + (k-(count-1)/2)*12, across = (t(10+k)-.5)*23;
+          const u = x + along*cos(angle) - across*sin(angle), v = y + along*sin(angle) + across*cos(angle);
+          const w = size*(.3+.7*t(20+k));
+          wash(u,v,w*.72,w*.34,'#233834',.55);
+          stamp(t(30+k)<.5?'rock-a':'rock-b',u,v+w*.18,w,w*.59,t(40+k)<.5);
+        }
+      });
     }
     yield;
     const dry = strokes(realm.dry, X, Y, 160);

@@ -1,8 +1,9 @@
+import { noticeAt } from './wharf.ts';
 import { expect, test } from 'bun:test';
 import { realm } from '../../../src/ui/realm.ts';
 import { paceOf, SCALE as S } from '../../../src/engine/realm.ts';
 import { bridgeSites } from '../../maps/turns/roadside.ts';
-import { wharf } from './stops.ts';
+import { seaStops } from '../../../src/engine/ferry.ts';
 
 test('各退霧階段，陸站仍接大道，航站仍在海面', () => {
   const r = realm();
@@ -27,12 +28,18 @@ test('八處跨河橋頭與橋心皆能通行', () => {
   }
 });
 
-test('三燈港從岸上銜接航線，玻璃匠村兩船之間仍是湖水', () => {
+test('三燈港與潮塔從岸上銜接航線，玻璃匠村兩船之間仍是湖水', () => {
   const r = realm().retreat(4);
-  const dock = wharf(r,590*S,1105*S)!;
-  const at = (k:number) => r.ground((dock.x+k*Math.cos(dock.angle))/S,(dock.y+k*Math.sin(dock.angle))/S);
-  expect(at(-144)).toBe('=');
-  expect(at(48)).toBe('b');
+  const docks = seaStops(r);
+  expect(docks.map(d => d.destination)).toEqual(['晚鐘號', '回頭礁']);
+  for (const dock of docks) {
+    const at = (k:number) => r.ground((dock.x+k*Math.cos(dock.angle))/S,(dock.y+k*Math.sin(dock.angle))/S);
+    expect(at(-144)).toBe('=');
+    expect(at(48)).toBe('b');
+    const sign = noticeAt(dock);
+    expect(r.isLand(sign.x/S,sign.y/S)).toBe(true);
+    expect(Math.abs(sign.x-dock.x)+54).toBeLessThan(170);
+  }
   expect(r.ground(330,1075)).toBe('=');
   expect(r.ground(330,1079)).toBe('~');
   expect(r.dryLand(330+60/S,1075+448/S,.24)).toBe(true);

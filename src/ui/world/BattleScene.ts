@@ -1,4 +1,5 @@
 /** 等身戰鬥演出（docs/battle.md）：左右對戰、同一條地面線、依公尺縮放。勝負由 src/engine/duel.ts 決定 */
+import { lettered, mapFont } from '../../../assets/map/lettering.ts';
 import { actions, dragonFrame, grown, muzzle, paintScales, scaleColors } from '../../../assets/dragon/battle.ts';
 import { crestTextures } from '../../../assets/dragon/crest/index.ts';
 import type { Crest } from '../../engine/crest.ts';
@@ -436,7 +437,7 @@ export class BattleScene extends Phaser.Scene {
   }
   private label(x: number, y: number, text: string, color: string, size = 32): void {
     if (this.calm) size = Math.min(size, 26, (this.w - 20) / text.length);
-    const t = this.add.text(x, y, text, { fontFamily: "'Kai Game', serif", fontSize: `${size}px`, fontStyle: 'bold', color, stroke: '#fbf4dc', strokeThickness: 7, resolution: this.d.dpr }).setOrigin(0.5).setDepth(9);
+    const t = lettered(this.add.text(x, y, text, { fontFamily: mapFont('kai'), fontSize: `${size}px`, fontStyle: 'bold', color, stroke: '#fbf4dc', strokeThickness: 7, resolution: this.d.dpr }).setOrigin(0.5).setDepth(9));
     if (this.quiet) { this.time.delayedCall(800, () => t.destroy()); return; }
     this.tweens.add({ targets: t, y: y - 38, duration: 950, ease: 'Quad.out' });
     this.tweens.add({ targets: t, alpha: 0, delay: 600, duration: 350, onComplete: () => t.destroy() });

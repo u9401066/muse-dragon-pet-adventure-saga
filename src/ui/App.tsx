@@ -70,6 +70,18 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
     case 'shop': return <Shop shop={content.shop(o.id)!} zone={zone.id} save={save} onClose={close}
       act={(a) => { const r = act(a); if (a.type === 'haggle') cheer(r.gains); return r; }} />;
     case 'forge': return <Forge save={save} act={act} onClose={close} />;
+    case 'ferry': {
+      const { destination, guided, choose } = o.offer;
+      const answer = (board: boolean) => { choose(board); close(); };
+      return <section className="sheet low" role="dialog" aria-labelledby="ferry-heading">
+        <h2 id="ferry-heading">三燈灣航線</h2>
+        <p>要搭船往{destination}嗎？{guided ? '船會沿著航線前進，推動搖桿就能自己掌舵。' : '上船後，推動搖桿就能掌舵。'}</p>
+        <div className="row">
+          <button type="button" className="quiet" onClick={() => answer(false)}>留在岸上</button>
+          <button type="button" className="go" onClick={() => answer(true)}>搭船</button>
+        </div>
+      </section>;
+    }
     case 'survey': return <Survey play={play} o={o} />;
     case 'hearts': return <Hearts save={save} today={taipeiDate(new Date())} at={o.at} won={o.won} onAt={(at) => show({ kind: 'hearts', at, won: false })}
       onEnter={battle.descend} onClose={() => turn('nest')} />;

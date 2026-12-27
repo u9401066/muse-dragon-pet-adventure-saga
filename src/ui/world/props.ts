@@ -1,4 +1,4 @@
-import { fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
+import { inkedCanvas, mapInk } from '../../../assets/map/lettering.ts';
 import { neighbour, neighbours } from '../../../assets/map/town048/people.ts';
 /**
  * 小地圖立牌登記表：有正式圖就用圖，沒有就用程式畫。
@@ -224,7 +224,7 @@ export class Props {
     return this.make(`${key}-${w.text}${anew ? `-${anew.text}` : ''}`, () => {
       const el = document.createElement('canvas'); el.width = img.width; el.height = img.height;
       const g = el.getContext('2d')!; g.drawImage(img, 0, 0);
-      const put = (text: string, y: number, size: number, ink: string) => { g.font = `700 ${size}px 'Kai Game','BiauKai','DFKai-SB',serif`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.fillText(text, w.x, y); };
+      const put = (text: string, y: number, size: number, ink: string) => { mapInk(g, size, text); g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillStyle = ink; g.fillText(text, w.x, y); };
       if (!anew) { put(w.text, w.y, w.size, '#1f140a'); return el; }
       // 舊字往上挪一點，騰出位置給新寫的
       const old = w.size * 0.8, y = w.y - w.size * 0.55;
@@ -235,7 +235,7 @@ export class Props {
     });
   }
   make(key: string, draw: () => HTMLCanvasElement): string {
-    if (!this.textures.exists(key)) { fixedCanvas(this.textures, key, draw()); this.made.add(key); }
+    if (!this.textures.exists(key)) { inkedCanvas(this.textures, key, draw(), draw); this.made.add(key); }
     return key;
   }
   /** 等地區立牌時，備用材質只畫進底圖，不提前登記到還在使用的場景。 */

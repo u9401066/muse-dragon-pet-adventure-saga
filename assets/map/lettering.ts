@@ -1,18 +1,50 @@
-/** Canvas 不會跟著 CSS 的字型載入重畫。沿用遊戲實際登記的名稱，地名用芫荽，小標籤跟介面。 */
-const fallback = { kai: "'Kai Game', 'BiauKai', 'DFKai-SB', serif", sans: "system-ui, 'PingFang TC', 'Microsoft JhengHei', sans-serif" };
+import type Phaser from 'phaser';
+import { fixedCanvas } from './kingdom048/edge.ts';
+
+/** Canvas 不會跟著 CSS 的字型載入重畫。地名用芫荽，小標籤跟介面。 */
+const fallback = { kai: "'Kai Game', 'BiauKai', 'DFKai-SB', serif", sans: "'Round Game', system-ui, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" };
 export function mapFont(role: keyof typeof fallback) {
   if (typeof document === 'undefined') return fallback[role];
   return getComputedStyle(document.documentElement).getPropertyValue('--' + role).trim() || fallback[role];
 }
 
-/** 只處理新建且尚缺字型的標籤。先讓玩家走，字型沒下載完就換地圖也安全。 */
-export function lettered<T extends { active: boolean; text: string; style: { fontFamily: string }; updateText(): unknown }>(label: T): T {
+/** 只處理新建且尚缺字型的標籤。重算字高和基線，先換地圖或戰鬥字幕已消失時跳過。 */
+export function lettered<T extends Phaser.GameObjects.Text>(label: T): T {
   if (typeof document === 'undefined' || !document.fonts) return label;
-  const font = '16px ' + label.style.fontFamily;
+  const { fontStyle, fontSize, fontFamily } = label.style;
+  const font = `${fontStyle} ${fontSize} ${fontFamily}`.trim();
   if (!document.fonts.check(font, label.text)) {
     void document.fonts.load(font, label.text).then(() => {
-      if (label.active) label.updateText();
+      if (label.active) label.style.update(true);
     }, () => { /* 離線繼續使用系統字型 */ });
   }
   return label;
+}
+
+// 地磚可能分幀投影和上傳，必須記住落筆當下缺的字。中途捨棄的草稿可直接回收。
+const missing = new WeakMap<HTMLCanvasElement, string>();
+export function mapInk(g: CanvasRenderingContext2D, size: number, text: string) {
+  g.font = `700 ${size}px ${mapFont('kai')}`;
+  if (typeof document !== 'undefined' && document.fonts && !document.fonts.check(g.font, text)) {
+    missing.set(g.canvas, (missing.get(g.canvas) ?? '') + text);
+  }
+}
+
+/** 先用備用字型顯示，等字到齊只重畫這張貼圖。保留原圖框，換區後不碰同名的新圖。 */
+export function inkedCanvas(textures: Phaser.Textures.TextureManager, key: string, canvas: HTMLCanvasElement,
+  redraw: () => HTMLCanvasElement, original = canvas) {
+  fixedCanvas(textures, key, canvas);
+  const text = missing.get(original);
+  if (!text) return;
+  const texture = textures.get(key);
+  void document.fonts.load(`700 16px ${mapFont('kai')}`, text).then(() => {
+    if (!textures.exists(key) || textures.get(key) !== texture) return;
+    const g = canvas.getContext('2d')!;
+    g.save();
+    g.resetTransform();
+    g.globalCompositeOperation = 'copy';
+    g.drawImage(redraw(), 0, 0);
+    g.restore();
+    texture.source[0]!.update();
+  }, () => { /* 離線保留原圖 */ });
 }
