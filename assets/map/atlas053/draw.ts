@@ -1,3 +1,5 @@
+import { outletPath } from '../../../src/engine/landform/outlet.ts';
+import { lakeIsland, islandContours, islandPeak } from '../../../src/engine/landform/island.ts';
 import { brooks } from '../../../src/engine/landform/brooks.ts';
 import { crater, rimRadius, southRidge, saddle } from '../../../src/engine/landform/south.ts';
 import { spurs, benchmarks } from '../../../src/engine/landform/spurs.ts';
@@ -54,6 +56,16 @@ for(const [i,p] of r.rivers.lines.entries()){
   const d=route(p),w=[6,6,5,3,2][i]!;
   water+=stroke(d,'#795936',w+4,.8)+stroke(d,'#f0d794',w+2)+stroke(d,'#357077',w)+stroke(d,'#93cace',w*.48,.75);
   if(i===4) water+=`<path d="${d}Z" fill="#559998"/>`;
+}
+// 以西岸水口銜接原湖岸，避免岸線把分流與出湖口封死。
+const west=route(outletPath);
+water+=stroke(west,'#efd89e',6)+stroke(west,'#256973',4)+stroke(west,'#a4d5cb',1.6);
+for(const [x,y] of [outletPath[0]!,r.rivers.lines[3]!.at(-1)!])
+  water+='<circle cx="'+x+'" cy="'+y+'" r="2.4" fill="#559998"/>';
+water+='<path d="'+route(lakeIsland)+'Z" fill="#8b994f" stroke="#f1dc98" stroke-width=".9"/>';
+if(topo) {
+  for(const {points} of islandContours) water+=stroke(route(points)+'Z','#714221',.24);
+  labels+=text(islandPeak[0]+11,islandPeak[1]-3,'68',8);
 }
 for(const l of r.cliffs.lines){
   ridges+=stroke(route(l),'#7d4e2c',1.4);
@@ -150,7 +162,7 @@ if(!topo) for(const [d,t,id,size,sp] of [
 ] as const){
   labels+=`<path id="${id}" d="${d}" fill="none"/><text font-size="${size}" font-weight="700" letter-spacing="${sp}" text-anchor="middle" stroke="${paper}" stroke-width="9" paint-order="stroke" fill="${red}"><textPath href="#${id}" startOffset="50%">${t}</textPath></text>`;
 }
-labels+=text(393,620,'墨水河',19,ink,3,-67)+text(topo?792:824,762,'灰河',20,ink,5,72)+text(860,1132,'故道',19,ink,3,83)+text(278,1047,'鏡湖',18)+text(235,1510,'長風海',25,ink,19,-4)+text(1060,792,'東海',22,ink,9,74);
+labels+=text(393,620,'墨水河',19,ink,3,-67)+text(topo?792:824,762,'灰河',20,ink,5,72)+text(860,1132,'故道',19,ink,3,83)+text(278,1065,'鏡湖',17)+text(235,1510,'長風海',25,ink,19,-4)+text(1060,792,'東海',22,ink,9,74);
 frame+=image('maps/stamps/title',330,182,560,120)+`<text x="334" y="125" font-size="51" font-weight="700" fill="${ink}" letter-spacing="12" text-anchor="middle">${topo?'洛恩等高線圖':k.title}</text><text x="337" y="151" font-size="16" text-anchor="middle" fill="${ink}" letter-spacing="4">${topo?'低地每五十公尺　二百公尺起每二百公尺':'長明曆四百二十八年　王室繪圖師重繪'}</text>`;
 for(const [edge,size,color] of [[11,19,'#452e1b'],[18,3,'#d1a65a'],[28,14,'#dbc58e'],[39,2,ink]] as const){
   frame+=`<rect x="${edge}" y="${edge}" width="${1200-2*edge}" height="${1680-2*edge}" fill="none" stroke="${color}" stroke-width="${size}"/>`;

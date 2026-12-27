@@ -1,5 +1,8 @@
+import { paintIsland } from './island.ts';
+import { onIsland } from '../../engine/landform/island.ts';
 import { riparian } from './riparian.ts';
-import { shallows } from './riverbed.ts';
+import { outletPath, outletHalf } from '../../engine/landform/outlet.ts';
+import { shallows, mouth } from './riverbed.ts';
 import { paintBridgeBanks } from './bridge-banks.ts';
 import { channels, creekHalf } from '../../engine/landform/streams.ts';
 import { reachAt } from '../../engine/landform/river.ts';
@@ -127,7 +130,7 @@ export class Ground {
     this.grid(X, Y, 88, halo, (x, y, t) => {
       if (!mine(x, y) || cultivated(fields, x, y)) return;
       const u = x / S, v = y / S, g = this.realm.ground(u, v);
-      if (onBank(u, v, 1.4)) return;
+      if (onIsland(u,v) || onBank(u, v, 1.4)) return;
       if (g === '^') {
         const cold = this.realm.biomes(u, v)[0]! > 0.4, key = t(3) < 0.2 ? (cold ? 'fir-snow' : 'cypress') : cold ? (t(4) < 0.16 ? 'crag' : 'snow-rock') : t(4) < 0.4 ? 'basalt' : 'crag';
         return put(key, x, y, 118 + t(5) * 118, t(6) > 0.5);
@@ -319,7 +322,7 @@ export class Ground {
         if(block.right<X-90 || block.left>X+TILE+90 || block.bottom<Y-90 || block.top>Y+TILE+90) continue;
         const points=realm.rivers.lines[block.line]!;
         for(let j=block.first;j<block.end;j++) {
-          const a=points[j-1]!, b=points[j]!, section=reachAt(block.line,j-1);
+          const a=points[j-1]!, b=points[j]!, section=block.line<4 ? reachAt(block.line,j-1) : undefined;
           const width=section ? Math.min(104,Math.round((25+8*Math.sqrt(section.width))/4)*4) : 104;
           if(!runs.has(width)) runs.set(width,new Path2D());
           const path=runs.get(width)!;
@@ -334,7 +337,12 @@ export class Ground {
       this.along(realm.rivers,X,Y,20,(x,y,n,a,k)=>shallows(g,realm,wash,x,y,n,a,w/2,k===4));
       if(tarn)this.ripples(g,X,Y,true);
     } else if (creek) { feeder(); }
-    else if (realm.isLake(cx, cy)) { g.fillStyle = water; rect(); lakeGrain(); this.ripples(g, X, Y); }
+    else if (realm.isLake(cx, cy) || onIsland(cx,cy)) { g.fillStyle = water; rect(); lakeGrain(); this.ripples(g, X, Y); }
+    if (creek) for(const sea of [false,true]) {
+      const [u,v]=sea ? outletPath.at(-1)! : outletPath[0]!;
+      if (abs(u-cx)<9 && abs(v-cy)<9) mouth(g,outletPath,outletHalf,sea);
+    }
+    paintIsland(g,X,Y,TILE,this.art);
 
     yield;
     // ── 路 ──

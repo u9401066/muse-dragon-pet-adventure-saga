@@ -1,4 +1,4 @@
-import { channels, creekHalf } from '../../../src/engine/landform/streams.ts';
+import { channels, creekHalf, outletChannel } from '../../../src/engine/landform/streams.ts';
 import { reachAt, streams } from '../../../src/engine/landform/river.ts';
 import { HALF, SCALE, sample, type Realm } from '../../../src/engine/realm.ts';
 import { spans } from './segments.ts';
@@ -31,7 +31,7 @@ function sweep(world: Realm, block: Block, creek: boolean) {
         world.verge(x,y,pad) < pad || world.bridges.some(q=>hypot(q.at[0]-x,q.at[1]-y)<pad+1.5) ||
         !world.isLand(x,y) || world.isLake(x,y)) continue;
     const dx = (u-a)/len, dy = (v-b)/len;
-    const section = creek ? undefined : reachAt(line,i-1);
+    const section = !creek ? reachAt(line,i-1) : line===outletChannel ? reachAt(4,i-1) : undefined;
     // 大河依斷面流速、縱坡調整。小溪以可見河寬估計，速度只作畫面提示。
     const speed = section?.speed ?? (half/20);
     const foam = section ? min(1,section.slope*72) : .5;

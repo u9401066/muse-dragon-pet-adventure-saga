@@ -1,5 +1,6 @@
+import { outletPath } from '../../../src/engine/landform/outlet.ts';
 import { test,expect } from 'bun:test';
-import { drainage, table, tributaryTable, share } from './runoff.ts';
+import { drainage, table, tributaryTable, share, lakeEvaporation } from './runoff.ts';
 import { reaches } from '../../../src/engine/landform/reaches.ts';
 import { section, crossSection } from '../../../src/engine/landform/river.ts';
 import { heights } from '../../../src/engine/landform/index.ts';
@@ -12,17 +13,21 @@ import { coastalSpur,easternSpur } from '../../../src/engine/landform/spurs.ts';
 import { southRidge,saddle } from '../../../src/engine/landform/south.ts';
 import { SCALE, length, paceOf } from '../../../src/engine/realm.ts';
 
-test('重新分水，分流只算一次，四條水路連同直接排入湖海的水量吻合',async()=>{
+test('重新分水，分流只算一次，三條主河與出湖河連同海岸逕流及湖面蒸發的水量吻合',async()=>{
   const d=drainage();
   const root='src/engine/landform/';
   expect(table(d.stations)).toBe(await Bun.file(root+'reaches.ts').text());
   expect(tributaryTable(d)).toBe(await Bun.file(root+'brooks.ts').text());
-  const total=(j:number)=>d.stations.reduce((n,t)=>n+t.at(-1)![j]!,0);
+  const total=(j:number)=>d.stations.reduce((n,t,i)=>i===3 ? n : n+t.at(-1)![j]!,0);
   expect(Math.abs(total(1)+d.direct-d.land)).toBeLessThan(.003);
-  expect(Math.abs(total(3)+d.directWater-d.totalWater)).toBeLessThan(.003);
+  expect(Math.abs(total(3)+d.directWater+d.lakeArea*lakeEvaporation-d.totalWater-d.lakeRain)).toBeLessThan(.003);
   const upstream=d.stations[0]!.filter(row=>row[0]<=d.fork).at(-1)!;
   expect(d.lakeArea).toBeCloseTo(404,0);
-  expect(d.lakeWater).toBeLessThan(d.directWater);
+  expect(d.stations).toHaveLength(5);
+  expect(d.outletVolume).toBeCloseTo(d.stations[3]!.at(-1)![3]+d.lakeWater+d.lakeRain-d.lakeArea*lakeEvaporation,2);
+  expect(d.stations[4]![0]![3]).toBeGreaterThanOrEqual(d.outletVolume-.001);
+  expect(spill().level).toBeCloseTo(28,0);
+  expect(d.lakeWater).toBeGreaterThan(0);
   expect(d.lakeRain).toBeGreaterThan(0);
   expect(spill().level).toBeCloseTo(spill(2).level,0);
   expect(d.transferred).toBeCloseTo(upstream[3]*share,2);
@@ -48,11 +53,11 @@ test('河寬、水深、平均流速與梯形斷面流量一致，八橋都找�
   }
 });
 
-test('六溪從山上流到河心，路肩與聚落可通行，舊存檔會移出水面',()=>{
+test('八溪從山上流到河心，路肩與聚落可通行，舊存檔會移出水面',()=>{
   const world=realm(),h=heights().elevation;
-  expect(brooks).toHaveLength(6);
+  expect(brooks).toHaveLength(8);
   for(const {name,path,r} of brooks) {
-    expect(world.rivers.lines[r]).toContainEqual(path.at(-1)!);
+    expect(r===4 ? outletPath : world.rivers.lines[r]).toContainEqual(path.at(-1)!);
     let prev=h(...path[0]!);
     for(const [i,p] of path.entries()){
       expect(world.ground(...p),name).toBe('~');

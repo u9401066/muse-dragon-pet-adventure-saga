@@ -398,8 +398,8 @@
 | `maps/wayside/estuary-sketch.webp` | 五境行旅，河口圖亭 | 768×640 WebP，透明背景 | 117664 | `8b76f612eaefe8078e49adf6f179b1882d8fdf3e5f6a84ac53525613ff2aff72` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/white-claw.webp` | 五境行旅，白鉗潮坪 | 768×640 WebP，透明背景 | 93590 | `a5e130d6c7129ac16006a64de923f0f1c3c420092fc432f9ae33bcf2acfbca9c` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
 | `maps/wayside/turtle-lookout.webp` | 五境行旅，龜背望台 | 768×640 WebP，透明背景 | 97750 | `575fb254981a4e0855ad1b2ad90bb851aab406b7407fd3f7011398cc148f7e4b` | ImageGen 原創，ImageMagick 切圖轉檔，洛恩地景與觀察小圖 |
-| `maps/kingdom.webp` | 洛恩王國全圖，含四條聯絡道 | 2400×3360 WebP | 490254 | `3f9fb0dd75c14ee88bfe8e6b36ae508995206088192b713cf8d685b1f7065154` | [Codex 原創製圖](map/atlas053/README.md) |
-| `maps/kingdom-height.webp` | 洛恩等高線圖，低地五十公尺、二百公尺以上每二百公尺 | 2400×3360 WebP | 498554 | `9dbbb2576147ebd755e3b8440312d848e66a22b4ce90b79498cb31caa6ebb97a` | [Codex 原創製圖](map/atlas053/README.md) |
+| `maps/kingdom.webp` | 洛恩王國全圖，含四條聯絡道 | 2400×3360 WebP | 491920 | `84af3edcb58a095c52bf1ff4568d2875362f6d5f88d32f34bc9c308679ed6595` | [Codex 原創製圖](map/atlas053/README.md) |
+| `maps/kingdom-height.webp` | 洛恩等高線圖，低地五十公尺、二百公尺以上每二百公尺 | 2400×3360 WebP | 494808 | `dbe55e4327e1d7fadf5e527323dcce3a07212457ef3134c61ea7d46185e3bd7d` | [Codex 原創製圖](map/atlas053/README.md) |
 | `nature074/plates/muntjac.webp` | 生態圖鑑・山羌 示意圖 | 362×362 WebP | 45548 | `8ec8e66252db53b089e30b6fef7a7ef1a53bef7b3da1e4acfad357ad7b7b85b1` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
 | `nature074/plates/paper-mulberry.webp` | 生態圖鑑・構樹 示意圖 | 362×362 WebP | 35778 | `d4367ba40a8f2b0ecbb8c2ce31e2800241cba2f671dd53fe6f9c95428e25cc64` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |
 | `nature074/plates/civet.webp` | 生態圖鑑・白鼻心 示意圖 | 362×362 WebP | 44522 | `912d2c06fb687743b47d87357eac2b2f6604e6b917ce9e2de471ce9388708f8f` | OpenAI ImageGen 原創自然史圖版，ImageMagick 分切轉檔 |

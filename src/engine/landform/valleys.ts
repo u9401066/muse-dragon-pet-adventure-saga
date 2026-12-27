@@ -6,7 +6,7 @@ type Run = { a: Pt; dx: number; dy: number; d2: number; h: number; dh: number };
 type Profile = (t:number) => number;
 
 /** 求最接近的河段，在兩端高程間內插。把常用查詢距離也排進索引，沿路查詢只需看一格。 */
-function bands(reach:number, shelf=0, channel=false) {
+export function bands(reach:number, shelf=0, channel=false) {
   const cells = new Map<number,Run[]>();
   const bin = (x:number) => Math.floor(x/reach);
   function add(points:Pt[], profile:Profile) {

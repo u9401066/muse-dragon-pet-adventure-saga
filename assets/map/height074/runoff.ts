@@ -1,4 +1,5 @@
 // 離線分水。從海、湖與已知河道回填窪地，再往八鄰格中最陡的下坡排水。
+import { outletPath } from '../../../src/engine/landform/outlet.ts';
 import { climate } from '../../../src/engine/landform/climate.ts';
 import { heights } from '../../../src/engine/landform/index.ts';
 import { realm } from '../../../src/ui/realm.ts';
@@ -6,13 +7,19 @@ import { kingdom } from '../../../src/ui/content.ts';
 
 const unit = kingdom.geo.kmPerUnit;
 export const share = .2;
+export const lakeEvaporation = 800; // 毫米／年，作為比較用的假設值
 
-export function drainage(step = 1) {
+export type FlowGrid={
+  order:number[]; w:number; area:number; owner:Int8Array; parent:Int32Array;
+  runoff:Float64Array; count:Int32Array; offsets:number[];
+};
+export function drainage(step = 1, inspect?:(grid:FlowGrid)=>void) {
   const world = realm(), { elevation } = heights();
   const [w,h] = kingdom.size.map(s => s / step) as [number,number];
   const size = w*h, area = (step*unit)**2;
   const lines = world.rivers.lines.slice(0,4), fork = lines[0]!.indexOf(lines[3]![0]!);
   if (fork < 0) throw Error('分流點未接回主河');
+  lines.push(outletPath);
   const source = new Int32Array(size).fill(-1), owner = new Int8Array(size).fill(-1);
   const local = lines.map((line,r) => {
     line.forEach(([x,y],i) => {
@@ -31,7 +38,7 @@ export function drainage(step = 1) {
   const levels = new Int32Array(size), parent = new Int32Array(size).fill(-1);
   const order: number[] = [], queue: number[][] = [];
   const offsets = [-1,1,-w,w,-w-1,-w+1,w-1,w+1];
-  let land=0, direct=0, totalWater=0, directWater=0, lakeWater=0, lakeRain=0, lakeArea=0;
+  let land=0, direct=0, totalWater=0, directWater=0, lakeLand=0, lakeWater=0, lakeRain=0, lakeArea=0;
   function put(p:number, from:number) {
     parent[p]=from;
     const z=levels[p]=Math.max(levels[p]!,levels[from]!);
@@ -74,8 +81,11 @@ export function drainage(step = 1) {
         local[r]![source[p]!]!+=count[p]!*area;
         water[r]![source[p]!]!+=runoff[p]!;
       } else {
-        direct+=count[p]!*area; directWater+=runoff[p]!;
-        if(world.isLake((p%w+.5)*step,(Math.floor(p/w)+.5)*step)) lakeWater+=runoff[p]!;
+        if(world.isLake((p%w+.5)*step,(Math.floor(p/w)+.5)*step)) {
+          lakeLand+=count[p]!*area; lakeWater+=runoff[p]!;
+        } else {
+          direct+=count[p]!*area; directWater+=runoff[p]!;
+        }
       }
       continue;
     }
@@ -84,11 +94,14 @@ export function drainage(step = 1) {
       const q=p+offsets[j]!, fall=(levels[p]!-levels[q]!)/(j<4?1:Math.SQRT2);
       if(fall>best) { best=fall; down=q; }
     }
+    parent[p]=down;
     count[down]!+=count[p]!;
     runoff[down]!+=runoff[p]!;
     const old=strongest[down]!;
     if(old<0 || runoff[old]!<runoff[p]!) strongest[down]=p;
   }
+
+  inspect?.({order,w,area,owner,parent,runoff,count,offsets});
 
   // 從每個匯流口逆追流量最大的來水，標記填窪深度。需挖穿山脊的線留待人工審查。
   const tributaries=[];
@@ -105,7 +118,7 @@ export function drainage(step = 1) {
     tributaries.push({r,area:count[mouth]!*area,flow:runoff[mouth]!/31557.6,fill,path:path.reverse()});
   }
   tributaries.sort((a,b)=>b.flow-a.flow);
-  let diverted=0, transferred=0;
+  let diverted=0, transferred=0, outletLand=0, outletVolume=0;
   const stations=lines.map((line,r)=>{
     const distance=[0], bed=line.map(p=>elevation(...p));
     for(let i=1;i<line.length;i++) {
@@ -115,6 +128,7 @@ export function drainage(step = 1) {
     // 把每約五公里收到的水歸到同一段。分流前後分開計，沿程坡降用前後各五公里。
     const rows: [number,number,number,number][]=[];
     let basin=r===3 ? diverted : 0, volume=r===3 ? transferred : 0;
+    if(r===4) { basin=outletLand; volume=outletVolume; }
     for(let start=0;start<line.length;) {
       let end=start;
       while(end+1<line.length && distance[end+1]!-distance[start]!<5 && !(r===0 && end===fork)) end++;
@@ -128,9 +142,15 @@ export function drainage(step = 1) {
       rows.push([start,+basin.toFixed(3),+slope.toFixed(5),+volume.toFixed(3)]);
       start=end+1;
     }
+    // 分流水量只通過湖一次。其他流進湖裡的水與直接降水扣掉蒸發，交給西側出湖河。
+    if(r===3) {
+      outletLand=basin+lakeLand;
+      outletVolume=volume+lakeWater+lakeRain-lakeArea*lakeEvaporation;
+      if(outletVolume<=0) throw Error('鏡湖無足夠水量維持出流');
+    }
     return rows;
   });
-  return { stations, land, direct, fork, diverted, transferred, totalWater, directWater, lakeWater, lakeRain, lakeArea, tributaries };
+  return { stations, land, direct, fork, diverted, transferred, totalWater, directWater, lakeLand, lakeWater, lakeRain, lakeArea, outletVolume, outletLand, tributaries };
 }
 
 export function table(rows:ReturnType<typeof drainage>['stations']) {
@@ -138,7 +158,7 @@ export function table(rows:ReturnType<typeof drainage>['stations']) {
     'export const reaches: [number,number,number,number][][] = [\n'+rows.map(line=>'  '+JSON.stringify(line)+',').join('\n')+'\n];\n';
 }
 /** 先磨掉八方向格網的折角。河彎若使局部水流倒轉，收回偏移量再驗。 */
-function meander(path:[number,number][]) {
+export function meander(path:[number,number][]) {
   const h=heights().elevation;
   const base=path.flatMap(([x,y],i):[number,number][]=>{
     if(!i) return [[x,y]];
@@ -181,7 +201,7 @@ function meander(path:[number,number][]) {
 export function tributaryTable(data:ReturnType<typeof drainage>) {
   const selections:[string,number,number,number,number][]=[
     ['銀脊南溪',0,377,626,0],['西稜溪',0,358,663,0],['北鞍溪',2,656,553,0],
-    ['風切山溪',2,669,703,0],['東丘溪',1,869,908,0],['湖西溪',3,313,921,16],
+    ['風切山溪',2,669,703,0],['東丘溪',1,869,908,0],['湖西溪',3,313,921,16],['南原溪',2,664,968,0],['西谷溪',4,124,1008,0],
   ];
   const rows=selections.map(([name,r,x,y,start])=>{
     const t=data.tributaries.find(t=>t.r===r && Math.hypot(t.path.at(-1)![0]-x,t.path.at(-1)![1]-y)<1);

@@ -1,5 +1,6 @@
 import type { Pt } from '../realm.ts';
 import { crater, saddle as pass, southRidge, rimRadius } from './south.ts';
+import { outletPath } from './outlet.ts';
 
 const [cx,cy]=crater.center;
 // 只把稜線的岩面視為絕壁。中段埡口沿山脊的法線跨越，兩側仍然有山腳。
@@ -51,14 +52,37 @@ const ridgeTurns:Pt[]=[[374,1066],[340,1095],[308,1104],pass,[390,1130],[420,117
 
 type Water=(x:number,y:number)=>boolean;
 
+// 南原溪向東匯入王城河。只處理王城河西岸，南北兩側都能從溪源西邊繞回大道。
+const southPlain=(x:number,y:number)=>x>=610 && x<=663.4 && y>=955 && y<=980;
+const plainTurns:Pt[]=[[620,960],[620,970],[640,960],[640,970],[660,960],[660,970]];
+
+// 出湖河道由東往西，兩岸沒有橋。北岸接書塔，南岸接海岸大道。
+function westBank([x,y]:Pt) {
+  if(x<95 || x>285 || y<920 || y>1120) return;
+  const i=outletPath.findIndex(([u])=>u<=x);
+  if(i<0) return 'north';
+  const [a,b]=outletPath[Math.max(i-1,0)]!,[u,v]=outletPath[i]!;
+  return y<(i ? b+(v-b)*(x-a)/(u-a) : b) ? 'north' : 'south';
+}
+const westTurns:Record<'north'|'south',Pt[]>={
+  // 西谷溪由北方流入。東岸從溪源上方繞回書塔。
+  north:[[170,920],[151,927],[116,975],[150,978],[180,996],[222,1010],[271,992]],
+  south:[[140,1021],[165,1030],[190,1041],[217,1048],[237,1078],[246,1096]],
+};
+
 /** 在鏡湖南側下山時，從岸上接回棧道。直接投影到最近的路點常會落在湖中央。 */
 export function shoreEntry(from:Pt,stop:Pt,water:Water){
   const [x,y]=from;
-  if(x<255 || x>475 || y<1040 || y>1175 || stop[1]>1160 || water(x,y)) return;
+  // 近匯流口時，直線最近的路點可能在王城河對面。
+  if(southPlain(x,y) && stop[0]>664) return [588,964] as Pt;
+  const bank=westBank(from);
+  if((!bank && (x<255 || x>475 || y<1040 || y>1175 || stop[1]>1160)) || water(x,y)) return;
   const dx=stop[0]-x,dy=stop[1]-y,n=Math.ceil(2*Math.hypot(dx,dy));
   if(n<3) return;
   for(let i=1;i<=n;i++){
-    if(water(x+dx*i/n,y+dy*i/n)) return (x<326?[284,1099]:x<372?[342,1066]:[384,1028]) as Pt;
+    if(!water(x+dx*i/n,y+dy*i/n)) continue;
+    if(bank) return (bank==='north' ? [140,905] : [265,1118]) as Pt;
+    return (x<326?[284,1099]:x<372?[342,1066]:[384,1028]) as Pt;
   }
 }
 
@@ -68,6 +92,8 @@ function open(a:Pt,b:Pt,water:Water){
   for(let i=1;i<n;i++){
     const u=a[0]+x*i/n,v=a[1]+y*i/n;
     if((u<385 && v<1160 && water(u,v)) || rockFace(u,v)>.5-.12*Math.min(1,i/4)) return false;
+    // 近乎平行溪岸的路段留半步餘裕，避免取樣間擦過彎曲的溪頭。
+    if(southPlain(u,v) && (water(u,v) || (i>1 && (water(u,v-.25) || water(u,v+.25))))) return false;
   }
   return true;
 }
@@ -75,8 +101,9 @@ function open(a:Pt,b:Pt,water:Water){
 /** 只在按「沿路走」且第一段會撞到新地形時，求可看見的下一個山口。 */
 export function approachByPass(from:Pt,road:Pt[],water:Water):Pt[]{
   const first=road[0]!;
-  if(from[1]<1020 || from[1]>1260 || Math.hypot(from[0]-first[0],from[1]-first[1])<3) return road;
-  const via=from[0]<580 ? ridgeTurns : valley;
+  const bank=westBank(from), plain=southPlain(...from);
+  if((!plain && !bank && (from[1]<1020 || from[1]>1260)) || Math.hypot(from[0]-first[0],from[1]-first[1])<3) return road;
+  const via=plain ? plainTurns : bank ? westTurns[bank] : from[0]<580 ? ridgeTurns : valley;
   if(open(from,first,water)) return road;
   const nodes=[from,first,...via],dist=nodes.map(()=>Infinity),prev=nodes.map(()=>-1);
   const pending=new Set(nodes.keys());

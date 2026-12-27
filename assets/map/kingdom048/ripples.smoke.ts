@@ -29,11 +29,11 @@ test('河岸折返、跨負座標、縮放和白蝕退去，逐筆水光與每�
   expect(calls).toBeLessThan(old / 4);
 });
 
-test('十條水道各有順流浪花，退霧前後均不爬上橋面、河岸或白蝕', () => {
+test('含出湖河的各條水道都有順流浪花，退霧前後均不爬上橋面、河岸或白蝕', () => {
   const world = new Realm(kingdom,shape as unknown as Shape,terrain,[],()=>inCreek);
   const ripples = new Ripples();
   const paths = [...world.rivers.lines.slice(0,4),...channels.lines];
-  expect(paths).toHaveLength(10);
+  expect(paths).toHaveLength(13);
   for (const mist of [0,4]) {
     world.retreat(mist);
     for (const [index,path] of paths.entries()) {

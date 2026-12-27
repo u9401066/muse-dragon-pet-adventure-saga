@@ -142,6 +142,7 @@
 | 文件 | 內容 |
 |---|---|
 | [world-map.md](world-map.md) | 大地圖設計 |
+| [鏡湖與湖心島](../assets/map/height074/island.md) 🔒 | 高度、面積與水下遺跡預留位置 |
 | [world-scale.md](world-scale.md) | 世界多大、各地多少人、城鎮地圖要多大、街景怎麼擺才夠密 |
 | [town-renewal.md](town-renewal.md) | 全部城鎮翻新表：27 張地圖與 30 個小站各該多大，長明城與三燈港怎麼加城區 |
 | [street-art-list.md](street-art-list.md) | 給 Codex 的街景素材單：154 張不能進去的房子、圍牆、田地與人群 |

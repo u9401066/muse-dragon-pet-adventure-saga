@@ -66,3 +66,30 @@ export function shallows(g:Paint,r:Realm,wash:Wash,x:number,y:number,n:number,a:
   }
   g.restore();
 }
+
+/** 溪口覆蓋圓形筆端與橫過水面的岸線，順著河段漸寬，接回原有海色與湖色。 */
+export function mouth(g:CanvasRenderingContext2D, path:readonly (readonly [number,number])[], half:number, sea:boolean) {
+  const [x,y]=sea ? path.at(-1)! : path[0]!;
+  const [a,b]=sea ? path.at(-2)! : path[1]!;
+  g.save();
+  g.translate(x*S,y*S);
+  g.rotate(Math.atan2(y-b,x-a));
+  const h=half*S;
+  const blend=g.createLinearGradient(-2*h,0,2.7*h,0);
+  blend.addColorStop(0,'#417e8000');
+  blend.addColorStop(.39,'#427e80');
+  blend.addColorStop(.64,'#438888');
+  blend.addColorStop(1,'#499d9900');
+  g.beginPath();
+  g.moveTo(-2*h,-.83*h);
+  g.quadraticCurveTo(.88*h,-.83*h,2.7*h,-1.68*h);
+  g.lineTo(2.7*h,1.68*h);
+  g.quadraticCurveTo(.88*h,.83*h,-2*h,.83*h);
+  g.fillStyle=blend; g.fill(); g.lineWidth=1;
+  for(let n=0;n<34;n++) {
+    const u=(sample(n,1,23)-.45)*4*h,v=(sample(n,4,17)-.5)*h*1.6;
+    g.strokeStyle=n%3?'#b1d9c553':'#16454e52';
+    g.beginPath();g.moveTo(u,v);g.lineTo(u+6+sample(n,2,11)*13,v+v*.035);g.stroke();
+  }
+  g.restore();
+}

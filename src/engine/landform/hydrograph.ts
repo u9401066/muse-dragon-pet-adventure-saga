@@ -1,0 +1,48 @@
+import type { Pt, Realm } from '../realm.ts';
+import { brooks } from './brooks.ts';
+import { channels, outletChannel } from './streams.ts';
+import { outletPath } from './outlet.ts';
+import { onIsland } from './island.ts';
+import { crossSection, streams } from './river.ts';
+
+// 行走地圖的第五條線是湖岸。水文表的第五條是出湖河，不能把它當成環湖水流。
+export const courseNames=[...streams,'鏡湖出湖河'];
+export const courses=(r:Realm)=>[...r.rivers.lines.slice(0,streams.length),outletPath];
+
+export function channelAt(r:Realm,p:Pt) {
+  if (r.fade(...p) || onIsland(...p) || r.isLake(...p)) return;
+  const main=r.rivers.near(...p,6), side=channels.near(...p,4);
+  if(side && (!main || side.d<main.d || main.line===streams.length)) {
+    if (r.fade(...side.at)) return;
+    if (side.line===outletChannel)
+      return {name:courseNames[4]!,at:side.at,section:crossSection(outletPath,4,side.at)};
+    const brook=brooks[side.line]!;
+    return {name:brook.name,at:side.at,brook};
+  }
+  if(!main || main.line>=streams.length || r.fade(...main.at)) return;
+  return {name:streams[main.line]!,at:main.at,section:crossSection(r.rivers.lines[main.line]!,main.line,main.at)};
+}
+
+/** 河線從上游排到下游。白霧中斷後另起一筆，不在尚未露出的地方連線。 */
+export function waterPaths(r:Realm) {
+  return [...courses(r),...brooks.map(b=>b.path)].map((path,i)=>{
+    const minor=i>=courseNames.length;
+    let d='', marks='', run=0, last:Pt|undefined;
+    for(const p of path){
+      const [x,y]=p;
+      if(r.fade(x,y)) {last=undefined;run=0;continue;}
+      d+=(last?'L':'M')+x.toFixed(1)+' '+y.toFixed(1);
+      if(last) {
+        const a=x-last[0], b=y-last[1], len=Math.hypot(a,b);
+        run+=len;
+        if(len && run>(minor?21:58)) {
+          const w=minor?4.4:6, u=w*a/len, v=w*b/len;
+          marks+='M'+(x-u-v*.76).toFixed(1)+' '+(y-v+u*.76).toFixed(1)+'l'+(2*u+v*.76).toFixed(1)+' '+(2*v-u*.76).toFixed(1)+'l'+(-2*u+v*.76).toFixed(1)+' '+(-2*v-u*.76).toFixed(1)+'Z';
+          run=0;
+        }
+      }
+      last=p;
+    }
+    return {d,marks,minor};
+  });
+}

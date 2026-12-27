@@ -4,6 +4,8 @@ import { foothills } from './spurs.ts';
 import { impact, southernHills } from './south.ts';
 import { upland } from './pass.ts';
 import { lakeLevel, valleys } from './valleys.ts';
+import { islandRise } from './island.ts';
+import { outletHeight } from './outlet.ts';
 import kingdom from '../../content/maps/kingdom.json';
 import geography from '../../content/maps/kingdom-shape.json';
 import terrain from '../../content/maps/kingdom-terrain.json';
@@ -70,10 +72,11 @@ export function heights(shape:Shape = geography as unknown as Shape):Field {
   const at=(i:number,j:number)=>values[j*width+i] ?? 0;
   function elevation(x:number,y:number){
     if(!land(x,y)) return beaconHeight(x,y);
-    if(lake(x,y)) return lakeLevel;
+    if(lake(x,y)) return lakeLevel+islandRise(x,y);
     const u=x/cell-.5,v=y/cell-.5,i=Math.floor(u),j=Math.floor(v);
     const z=mix(mix(at(i,j),at(i+1,j),u-i),mix(at(i,j+1),at(i+1,j+1),u-i),v-j);
-    return settlementHeight(x,y,carve(x,y,towerHeight(x,y,impact(x,y,z))));
+    const ground=carve(x,y,towerHeight(x,y,impact(x,y,z)));
+    return settlementHeight(x,y,outletHeight(x,y,ground));
   }
   function slope(x:number,y:number) {
     const s=cell/5;
