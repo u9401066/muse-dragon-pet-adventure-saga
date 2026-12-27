@@ -28,6 +28,7 @@ function rows(text:string){
 }
 const goods=rows(list('docs/art-goods-*.md').map(read).join('\n')), scenes=rows(read('docs/scene-list.md'));
 const streets=rows(read('docs/street-art-list.md'));
+const landmarkSpecs=read("docs/town-renewal.md").split("\n").filter(row=>row.startsWith("|"));
 const actors=new Map<string,string>();
 for(const block of read('docs/npc-list.md').split(/^### /m)){
   const id=block.split('\n')[0]?.match(/\x60([\w-]+)\x60/)?.[1];
@@ -66,6 +67,7 @@ function identity(file:string) {
   if(file.startsWith('assets/items/item-'))return {group:'goods/'+id.slice(5),ref:[goods.get(id.slice(5))]};
   if(file.startsWith('assets/map/streets/')){
     const area=file.split('/')[3]!;
+    if(area==="landmark")return {group:"streets/landmark",ref:[scale,landmarkSpecs.filter(row=>row.includes("\x60"+id+"\x60"))]};
     return {group:'streets/'+area,ref:[scale,streets.get(area),streets.get(id.replace(/-snow$/,'').replace(/-([b-d])$/,'-a'))]};
   }
   return {group:file.split('/').slice(1,3).join('/'),ref:[]};

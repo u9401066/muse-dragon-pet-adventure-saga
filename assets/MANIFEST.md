@@ -684,7 +684,7 @@
 | `foes/straw-guard-restored.webp` | 稻草衛士復名 | 1024×800 WebP，透明背景 | 55740 | `171becda30ed273080c72e7cdad878f47cdfee6ed244fbae5e4810dac53c5d08` | ImageGen、ImageMagick，歐洲中古失名者，稻草衛士復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/grain-measure-blank.webp` | 石斗失名 | 1024×912 WebP，透明背景 | 109298 | `c6f1f9852543ead5f8ead0af0fddd4bfaeff2e72f735836967342f587176de3f` | ImageGen、ImageMagick，歐洲中古失名者，石斗失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/grain-measure-charge.webp` | 石斗蓄力 | 1024×912 WebP，透明背景 | 107590 | `1c0dd82584d8ebc1dd80a007f4a67b0f2b671c3c8a35f6169ae8adc9ffe86641` | ImageGen、ImageMagick，歐洲中古失名者，石斗蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
-| `foes/grain-measure-restored.webp` | 石斗復名 | 1024×912 WebP，透明背景 | 111242 | `fb749e678ec68bbfd13bd658b1767911231ee981b9e5070d0e87a4656ad3db8e` | ImageGen、ImageMagick，歐洲中古失名者，石斗復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
+| `foes/grain-measure-restored.webp` | 石斗復名 | 1024×912 WebP，透明背景 | 127266 | `2223b40e4537be304f3da3a691e28dffcd9ba334005d7efc1da206489aad8ba8` | Codex 以 ImageGen 參考原圖重繪，平斗闔眼，保留舊鐵箍與雕花石腳 |
 | `foes/loose-page-blank.webp` | 帳頁失名 | 1024×840 WebP，透明背景 | 93836 | `911e5097870282c26e69037ba43c9f161ee37f2fd90683535c137e8918cd0c71` | ImageGen、ImageMagick，歐洲中古失名者，帳頁失名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/loose-page-charge.webp` | 帳頁蓄力 | 1024×840 WebP，透明背景 | 80800 | `33417ff5c5837d7900c4cbf5ed383e2ef9726966f8040798fa3a01afbd0af6af` | ImageGen、ImageMagick，歐洲中古失名者，帳頁蓄力、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
 | `foes/loose-page-restored.webp` | 帳頁復名 | 1024×840 WebP，透明背景 | 69130 | `a49e8f21bc05ed5ebaab50b1f870a7cf448696d0caa6856292967be57e3c5859` | ImageGen、ImageMagick，歐洲中古失名者，帳頁復名、向左，石雕、羊皮紙與騎士手抄本裝飾，光從左上來 |
@@ -819,7 +819,7 @@
 | `map/house-b.webp` | 石磨鎮民宅乙 | 576×640 WebP，透明背景 | 83022 | `ebb725f04cbe6d62ab2aa105776c269817aeac3351e781df0abbfd6533a504cc` | ImageGen、ImageMagick，中古歐洲奇幻，藍灰石板屋頂、苔綠窗板與紫花，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
 | `map/house-c.webp` | 石磨鎮民宅丙 | 576×640 WebP，透明背景 | 83978 | `0235ad82c3acd07cef5075f9d44d63e0743b5953a59564b9965683ff04a6aafb` | ImageGen、ImageMagick，中古歐洲奇幻，金黃茅草屋頂、紅窗板與閣樓，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
 | `map/inn.webp` | 岔路旅店 | 576×696 WebP，透明背景 | 84252 | `55f6d616cafa41b887b1d9d5c16b05aebec05e521e99483b2d50d2f7b1e75762` | ImageGen、ImageMagick，中古歐洲奇幻，雙層紅瓦旅店，木杯招牌與暖窗，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
-| `map/smithy.webp` | 鐵匠鋪 | 576×698 WebP，透明背景 | 72248 | `4a679efa2b555dfc1c38fa98eae1045e2187dcf9b0cbff0e5043a78da8d43a62` | ImageGen、ImageMagick，中古歐洲奇幻，灰瓦石煙囪、馬蹄鐵、鐵砧與爐火，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
+| `map/smithy.webp` | 鐵匠鋪 | 576×698 WebP，透明背景 | 96486 | `131fc4a57854f03c7df83fe958eff3da7366aae9169db3bd1768e5c0db8af565` | Codex 以 ImageGen 參考原圖重繪，保留門階與原屋形，改繪爐火、木樑與石牆 |
 | `map/mill.webp` | 水磨坊 | 768×648 WebP，透明背景 | 114722 | `82090953798405199330cd91cadcda5db05b5c918c79b8ca4d76134a599e45cd` | ImageGen、ImageMagick，中古歐洲奇幻，紅瓦木桁架磨坊、圓磨盤、吊索與大型木水車，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
 | `map/granary.webp` | 石磨鎮糧倉 | 1152×544 WebP，透明背景 | 125136 | `652858c11ddc5bfa86b02e1287735994dace8fda5bfba2af42b428a145a05110` | ImageGen、ImageMagick，中古歐洲奇幻，陶瓦屋頂、鐵門釘與空白石灰牆，牆面預留文字位置，正面微俯、左上光、深褐粗輪廓，無地面陰影 |
 | `map/ground-dirt.webp` | 泥路材質 | 512×512 WebP | 182030 | `7185adde542ded5aa53c1167600002919df955b48869e1681dac0602eb9b5bfb` | ImageGen、ImageMagick，Node.js，俯視四公尺見方低對比手繪，淡赭色乾土、細沙與稀疏碎石，雙軸最小色差接縫與餘弦混合，四邊逐像素對齊，無損 WebP |
@@ -831,9 +831,9 @@
 | `map/in-bookshelf.webp` | 橡木書架 | 188×344 WebP，透明背景 | 23770 | `24c53a8dfd2106fc800d29302781bd6e35f545830e1d61b469590694ed69029b` | ImageGen、ImageMagick，中古奇幻室內立牌，四層精裝書、紅繩卷軸與百合木雕，正面略俯視、左上光、無地面陰影 |
 | `map/in-desk.webp` | 書桌 | 192×188 WebP，透明背景 | 12250 | `bb47dfdd39ce017187d1ba3ebf1e67d9f4e118f29ee9a22078a54d5aaae82019` | ImageGen、ImageMagick，中古奇幻室內立牌，攤開的帳冊、紅書籤、墨水壺、鵝毛筆與兩截殘燭，正面略俯視、左上光、無地面陰影 |
 | `map/in-bed.webp` | 拼布床鋪 | 160×304 WebP，透明背景 | 18108 | `f5c1e9a5bd6bf5d52b808bf2423e1d7f960e24fee0174a387c29582b1f29b37a` | ImageGen、ImageMagick，中古奇幻室內立牌，奶白枕頭與紅金藍綠舊布被，長向朝下，正面略俯視、左上光、無地面陰影 |
-| `map/in-table.webp` | 矮桌和凳子 | 364×232 WebP，透明背景 | 30258 | `ec70f0a66fbaa54f6628f5991719faefa267dd2bc5e822341ff5c1cc5d26f4d9` | ImageGen、ImageMagick，中古奇幻室內立牌，長桌下收著矮凳，燭淚從桌角垂到桌腳，正面略俯視、左上光、無地面陰影 |
-| `map/in-ladder.webp` | 閣樓木梯 | 168×440 WebP，透明背景 | 24600 | `ea4dc086b5cc29d48d585657116d3da9f8ae56f320e26e6f07c79c8e6310d069` | ImageGen、ImageMagick，中古奇幻室內立牌，麻繩綁住兩端的九級木梯，踏板間鏤空，正面略俯視、左上光、無地面陰影 |
-| `map/in-sacks.webp` | 麥袋與空麻袋 | 324×236 WebP，透明背景 | 28124 | `a228d493b46ca8338ab0c7cd99944108da29ee0b23cc32e96e84568fb40068af` | ImageGen、ImageMagick，中古奇幻室內立牌，兩個草繩結與折好的空麻袋，布上織著雙紅條，正面略俯視、左上光、無地面陰影 |
+| `map/in-table.webp` | 矮桌和凳子 | 364×232 WebP，透明背景 | 25832 | `f01e66446bd1c3576488b5e9fc950962c0f9858d88580eaa267a19a877bc184b` | ImageGen、ImageMagick，中古奇幻室內立牌，長桌下收著矮凳，燭淚從桌角垂到桌腳，正面略俯視、左上光、無地面陰影，Codex 依 roomart069 寫實木紋與麻布質感重繪 |
+| `map/in-ladder.webp` | 閣樓木梯 | 168×440 WebP，透明背景 | 20694 | `1837935474ec932119ef33af49f6ba7d5d19d62b94f6f45ca3d077d79a839fee` | ImageGen、ImageMagick，中古奇幻室內立牌，麻繩綁住兩端的九級木梯，踏板間鏤空，正面略俯視、左上光、無地面陰影，Codex 依 roomart069 寫實木紋與麻布質感重繪 |
+| `map/in-sacks.webp` | 麥袋與空麻袋 | 324×236 WebP，透明背景 | 23282 | `76ab35f0fb08dd5f562c7e3274c874b2f256b594f2793c489d143c2a2bb1c35e` | ImageGen、ImageMagick，中古奇幻室內立牌，兩個草繩結與折好的空麻袋，布上織著雙紅條，正面略俯視、左上光、無地面陰影，Codex 依 roomart069 寫實木紋與麻布質感重繪 |
 | `map/in-door.webp` | 石拱木門 | 232×328 WebP，透明背景 | 29040 | `a00a487568f8ed60f829fbaae6733f496a51b8d8d171b1af7c702f99b85f1ced` | ImageGen、ImageMagick，中古奇幻室內立牌，圓拱石框、直木板、兩道鍛鐵鉸鏈與圓門環，正面略俯視、左上光、無地面陰影 |
 | `map/prop-barrel.webp` | 木桶 | 128×176 WebP，透明背景 | 9422 | `4c5dc59afb3afee1355e6ea0792573abcb8eecd1f9e391e1b962169c66ff6efe` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，三道鐵箍、木塞與橡木桶板 |
 | `map/prop-crate.webp` | 木箱 | 168×192 WebP，透明背景 | 12404 | `25e82e97b62771c7d5845c59b89a41aebf51dbddace97efcbd1dcc177147d658` | ImageGen、ImageMagick，中古歐洲村鎮地圖物件，正面略俯視、左上光、無地面投影，交叉木撐、鐵護角 |
@@ -1115,7 +1115,7 @@
 | `map/in-tally.webp` | 刻著記號的石板 | 176×236 WebP，透明背景 | 16408 | `2a552ebef826038828c31a513624882c4a3c1cac083890546885a126edc3da47` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，石面上只刻劃計數記號，無文字 |
 | `map/in-spindle.webp` | 蘿絲的紡車 | 188×196 WebP，透明背景 | 11070 | `9b75660d29243a27e53cdf038cbb6488c4a31d44152acd23b02e395abba1567c` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，木輪與纏著羊毛線的紡錘 |
 | `map/in-brushes.webp` | 牆邊的一罐刷子 | 116×140 WebP，透明背景 | 5006 | `a0dc8884a210936c06d3d0701c47f56f62a2b8eee538cf07f6d535bd5dc791b8` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，有磨損痕跡的寬頭木刷與鐵箍木罐 |
-| `map/in-measure-box.webp` | 量麥的方斗 | 128×132 WebP，透明背景 | 6358 | `24460a6818af6e953b516204f7e4143532a9047e6e7e1b4b8cf4582f148e7b7c` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，裝滿麥粒的木斗，斗口光亮，兩道鐵箍固定 |
+| `map/in-measure-box.webp` | 量麥的方斗 | 128×132 WebP，透明背景 | 7186 | `3157208ac2b5435eda2495bc3ec1e51e9248e9ac180ca22870869d6d21902beb` | ImageGen、ImageMagick，小地圖室內立牌，略俯視、左上光、無地面投影，裝滿麥粒的木斗，斗口光亮，兩道鐵箍固定，Codex 依 roomart069 寫實木紋與麻布質感重繪 |
 | `map/roomart069/rice-sacks.webp` | 一排五袋紮緊的糧食 | 400×166 WebP，透明背景 | 26300 | `e3c8d1b90c99b25eca932b51c4306081926fd46add4933a2af52b706c0d094d6` | ImageGen 原創、ImageMagick 分切轉檔。提示：中古奇幻寫實室內物件，正面俯視 30 度，左上光，一排五袋紮緊的糧食，無地影、無文字 |
 | `map/roomart069/grain-bin.webp` | 裝滿麥子的木斗和木杓 | 360×372 WebP，透明背景 | 49190 | `9136efb82d9a51d30cb363551ed3c4530ce98eaa73b2dafc6aa068fba7e5d725` | ImageGen 原創、ImageMagick 分切轉檔。提示：中古奇幻寫實室內物件，正面俯視 30 度，左上光，裝滿麥子的木斗和木杓，無地影、無文字 |
 | `map/roomart069/pallet.webp` | 架高的木棧板 | 400×180 WebP，透明背景 | 20046 | `747cda529e2c163de16c3634314a26942b2abdf2f03668382a349502830c727d` | ImageGen 原創、ImageMagick 分切轉檔。提示：中古奇幻寫實室內物件，正面俯視 30 度，左上光，架高的木棧板，無地影、無文字 |
