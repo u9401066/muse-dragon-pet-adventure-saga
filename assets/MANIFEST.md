@@ -2873,6 +2873,14 @@
 | `scenes/q4-cart-race--t02.webp` | 〈推車大賽〉t02 | 1080×720 WebP，不透明 | 212020 | `d204b2249b5a82394c832d9d1f84b4a647343cef12c11a0680863e4847ca84fe` | ImageGen 原創、ImageMagick 製版。夕陽照在鍋蓋上，托本幫米菈一戴，就蓋到了她的鼻子。 |
 | `scenes/q4-cart-race--b13.webp` | 〈推車大賽〉b13 | 1080×720 WebP，不透明 | 206308 | `49c6f05b77d8d47d095b4b8c91d85e13d81cc773d7b1b335efebe08622ba4095` | ImageGen 原創、ImageMagick 製版。空推車一頭鑽進稻草堆，只剩車軸和兩個輪子露在外面。 |
 | `scenes/q4-cart-race--d16.webp` | 〈推車大賽〉d16 | 1080×720 WebP，不透明 | 212542 | `48b624b4c79e5a98d1331e4cbd05227167047e1809ab14450049734366863209` | ImageGen 原創、ImageMagick 製版。太太把七塊石頭排成一排，拍拍手上的灰。杭特低著頭，只看得見帽子。 |
+| `scenes/q4-cheese-race--t01.webp` | 〈起司滾了一圈又回來〉t01 | 1080×720 WebP，不透明 | 218848 | `58b916edba5de8939ea77098f4e60a5ccc9ae910c3288fdf6bf94935482ae23e` | ImageGen 原創、ImageMagick 製版。歪歪的起司轉回起跑線，第四戶的爺爺也把腳抬了起來。 |
+| `scenes/q4-cheese-race--c15.webp` | 〈起司滾了一圈又回來〉c15 | 1080×720 WebP，不透明 | 206706 | `d57918ec622f98b1759b961a232c7c907ba2ca02162196af570f9027f56b56de` | ImageGen 原創、ImageMagick 製版。巴肯牽著羊走開，做起司的一家人看見牠鬍子上那一小塊起司。 |
+| `scenes/q4-follow-the-donkey--c03.webp` | 〈跟著驢子去送紙〉c03 | 1080×720 WebP，不透明 | 217636 | `532acf2e16bef271e4fe5ded84aa577d7c804a44bf588a6d3b199c1905fc0b33` | ImageGen 原創、ImageMagick 製版。一整塊草地滑進溪裡，希爾薇伸手攔住大家。 |
+| `scenes/q4-follow-the-donkey--t01.webp` | 〈跟著驢子去送紙〉t01 | 1080×720 WebP，不透明 | 199076 | `813adfdf891f906a55c0dbf47c281fef82ee0de575a71f4b04514326d76ef75d` | ImageGen 原創、ImageMagick 製版。瑪蓮老師摸摸紙上縫過的小洞。驢子也進了教室，站在黑板旁邊。 |
+| `scenes/q4-follow-the-donkey--e10.webp` | 〈跟著驢子去送紙〉e10 | 1080×720 WebP，不透明 | 184272 | `d75ba113cf0052650dd0b0f960745551a1b8480ad0ec3533ee9d57708bb44ed4` | ImageGen 原創、ImageMagick 製版。師傅攤開手，溪裡濺起兩朵小小的水花。小學徒看得嘴都合不攏。 |
+| `scenes/q4-follow-the-donkey--c18.webp` | 〈跟著驢子去送紙〉c18 | 1080×720 WebP，不透明 | 178912 | `1103d2ab8cd6d3dcc77cc03c40b561e661024037425494bd8df0ad5c294bd250` | ImageGen 原創、ImageMagick 製版。驢子終於抬起頭來，耳朵上、背上，連牙齒上都是花瓣。 |
+| `scenes/q4-follow-the-donkey--a09.webp` | 〈跟著驢子去送紙〉a09 | 1080×720 WebP，不透明 | 199334 | `4041b4c91aa8b59dec8977cf14de40358a71b78ef574c21ba219193705296f31` | ImageGen 原創、ImageMagick 製版。趕驢的人在膝蓋上畫圖，驢子湊過去，剛好滴了一滴口水。 |
+| `scenes/q4-follow-the-donkey--p02.webp` | 〈跟著驢子去送紙〉p02 | 1080×720 WebP，不透明 | 201646 | `3c438c4d1bd2402885d77d586fe407ed5ccc83e5beff45da410ca929cf0e59d2` | ImageGen 原創、ImageMagick 製版。老樹樁旁，牠兩隻耳朵往後貼，腳站得開開的，連胡蘿蔔也不肯吃。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
