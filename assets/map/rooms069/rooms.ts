@@ -18,6 +18,11 @@ export const rooms: Readonly<Record<string, ReturnType<typeof scene>>> = {
   'everlight/throne-hall': scene('wine', 'lantern', 'lantern'),
   'everlight/classroom': scene('indigo', 'mail', 'books', 'quills', 'orchid', 'paper'),
   'everlight/my-kitchen': scene('reed', 'ladles', 'basket', 'persimmons', 'jars', 'herb-bundle'),
+  // 四家人共用的樓下：洗的、煮的、曬的都擠在一起。長棚裡是攤子：布、陶罐、蘿蔔乾、秤旁邊的麻繩
+  'everlight-eastgate/stair-room': scene('reed', 'dishes', 'shoes', 'pots', 'basin', 'herb-bundle'),
+  'everlight-market/long-hall': scene('straw', 'crate', 'pots', 'yarn', 'rice-sacks', 'jars', 'rope', 'lantern'),
+  // 主人收得乾乾淨淨才離開，只留下帶不走的兩樣
+  'everlight-oldwall/quiet-room': scene('reed', 'cloak', 'crate'),
 
   'millstone/granary-hall': scene('straw', 'rice-sacks', 'grain-bin', 'pallet', 'basket', 'winnow', 'grain-spill', 'lantern', 'tools', 'crate'),
   'millstone/rose-home': scene('moss', 'herb-bundle', 'sewing', 'yarn', 'orchid'),

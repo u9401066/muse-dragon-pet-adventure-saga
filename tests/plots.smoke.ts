@@ -5,7 +5,7 @@ import { objectsOf } from '../src/engine/map.ts';
 import { apply, countOf } from '../src/save/actions.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { viewOf } from '../src/ui/aims.ts';
-import { content, crops, itemById, plots, quests, traceFiles, zones } from '../src/ui/content.ts';
+import { content, crops, homeZone, itemById, plots, quests, traceFiles, zones } from '../src/ui/content.ts';
 import '../src/ui/packs-all.ts';
 import { checkPlaces, loadWorld } from '../scripts/check-quests.ts';
 
@@ -44,11 +44,15 @@ describe('種一塊地', () => {
     expect(new Set(plots.map((p) => p.zone)).size).toBe(plots.length);
   });
   test('擺在每個地方都不擋路、不擋門，也不和任務或痕跡搶位子', () => {
-    const world = loadWorld();
+    const world = loadWorld(), met = defaultSave().progress;
+    // 自己家那塊地，遇見小龍以後才看得到
+    met.story[homeZone.story] = { beat: homeZone.beats.length, at: null, ending: 'e', turns: [] };
     for (const p of plots) {
       const z = world.zones.find((e) => e.id === p.zone)!, others = [...z.objects, ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? []), ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).filter((t) => t.at)].filter((o) => !('room' in o && o.room));
       expect([p.zone, others.filter((o) => { const [w, h] = o.size ?? [1, 1], [c, r] = o.at!; return p.at[0] >= c && p.at[0] < c + w && p.at[1] >= r && p.at[1] < r + h; }).map((o) => o.id)]).toEqual([p.zone, []]);
-      z.objects.push(viewOf(zones.find((e) => e.id === p.zone)!, defaultSave().progress).objects.find((o) => o.id === PLOT)!);
+      const mine = viewOf(zones.find((e) => e.id === p.zone)!, met).objects.find((o) => o.id === PLOT);
+      expect([p.zone, mine?.at]).toEqual([p.zone, p.at]);
+      z.objects.push(mine!);
     }
     expect(checkPlaces(world).problems.map((p) => `${p.where}：${p.what}`)).toEqual([]);
   }, 60_000);
