@@ -38,8 +38,15 @@ export function riverHistory() {
 export function riverHint(at: Pt, progress: Pick<SaveData['progress'], 'story'>): string | undefined {
   const r = realm();
   if (r.fade(...at) > 0) return;
-  if (progress.story['ch-g4-grass-boat']?.ending && near(at, stopNamed('舊渡口').at, 10))
-    return '還記得舊渡口那艘船嗎？埃德的槳一划，草尖就倒了。看看今天的河在船的哪一邊。';
+  if (near(at, stopNamed('舊渡口').at, 10)) {
+    // 舊圖用大路為準。畫面上的今日河線不能代替 413 年草稿。
+    const boat = progress.story['ch-g4-grass-boat']?.ending;
+    if (progress.story['m4-two-maps']?.ending) {
+      const maps = '舊圖上，393 年冬天河在大路東邊 1 公里，413 年春天在東邊 6 公里。';
+      return boat ? '舊渡口的乾河床寬約 60 公尺。' + maps : maps;
+    }
+    if (boat) return '埃德的船停在草地上。你走了 120 步，每步 50 公分，量出舊渡口的乾河床寬約 60 公尺。';
+  }
   if (progress.story['ch-g5-river-moved']?.ending && near(at, stopNamed('東橋遺址').at, 10))
     return '羅恩家的門板記著，393 年有人來畫渡口，407 年才蓋橋。413 年 1 月 8 日，橋已經斷了。';
   const old = r.dry.near(...at, 8), now = r.rivers.near(...at, 8);

@@ -62,7 +62,7 @@ test('兩條線分別貼合實際河道，五段退霧均不穿過霧區，退�
 test('船和門板分別等讀完自己的章節才出現，別處不蓋過地形提示', () => {
   const p = defaultSave().progress;
   const ferry = stopNamed('舊渡口').at, bridge = stopNamed('東橋遺址').at;
-  expect(riverHint(ferry,p)).not.toContain('埃德');
+  expect(riverHint(ferry,p)).not.toMatch(/埃德|60 公尺|393 年|413 年/);
   expect(riverHint(bridge,p)).not.toContain('羅恩');
   p.story['ch-g4-grass-boat'] = {beat:1, at:null, ending:'done', turns:[]};
   expect(riverHint(ferry,p)).toContain('埃德');
@@ -71,4 +71,23 @@ test('船和門板分別等讀完自己的章節才出現，別處不蓋過地�
   expect(riverHint(bridge,p)).toContain('407 年');
   expect(riverHint([903,1220],p)).toContain('臺江內海');
   expect(riverHint([600,800],p)).toBeUndefined();
+});
+
+test('舊渡口先量乾河床，再讀兩張歷史草稿。未讀完時不揭露各題答案', () => {
+  const p = defaultSave().progress, ferry = stopNamed('舊渡口').at;
+  const boat = 'ch-g4-grass-boat', maps = 'm4-two-maps';
+  p.story[boat] = {beat:1, at:'b13', ending:null, turns:[]};
+  expect(riverHint(ferry,p)).not.toContain('60 公尺');
+  p.story[boat].ending = 'twenty-strokes';
+  p.story[maps] = {beat:1, at:'p01', ending:null, turns:[]};
+  expect(riverHint(ferry,p)).toContain('乾河床寬約 60 公尺');
+  expect(riverHint(ferry,p)).not.toMatch(/393 年|413 年/);
+  p.story[maps].ending = 'asked-everyone';
+  const history = riverHint(ferry,p);
+  expect(history).toContain('乾河床寬約 60 公尺');
+  expect(history).toMatch(/舊圖.*393 年冬天.*東邊 1 公里.*413 年春天.*東邊 6 公里/);
+  const hidden = realm().dry.lines[0]!.find(pt => realm().fade(...pt) > .8)!;
+  expect(riverHint(hidden,p)).toBeUndefined();
+  delete p.story[boat];
+  expect(riverHint(ferry,p)).not.toContain('60 公尺');
 });
