@@ -125,7 +125,7 @@
     {
       "object": "sign",
       "talk": [
-        "「石磨鎮。往南，搭車半日，長明城。」",
+        "「石磨鎮。往南，搭車一天，長明城。」",
         "木牌的東側有一排舊釘孔。有人在旁邊用炭筆寫著：「知道這裡掛過什麼的人，請來告訴湯瑪。」"
       ]
     },
@@ -1172,8 +1172,8 @@
     },
     "f01": {
       "type": "narration",
-      "text": "吃過飯，雪停了一下。大家順著馬蹄印走過橋，來到路標前面。薄薄的雪把木牌上凹下去的字都填白了，看得比平常還清楚：「石磨鎮。往南，搭車半日，長明城。」",
-      "en": "You follow the horse over the bridge. There is snow on the signs. Now the words are easy to read. \"Millstone. Everlight, half a day south by cart.\"",
+      "text": "吃過飯，雪停了一下。大家順著馬蹄印走過橋，來到路標前面。薄薄的雪把木牌上凹下去的字都填白了，看得比平常還清楚：「石磨鎮。往南，搭車一天，長明城。」",
+      "en": "You follow the horse over the bridge. There is snow on the signs. Now the words are easy to read. \"Millstone. Everlight, one day south by cart.\"",
       "next": "f01b"
     },
     "f01b": {
