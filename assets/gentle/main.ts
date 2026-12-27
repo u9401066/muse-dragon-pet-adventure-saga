@@ -1,5 +1,7 @@
-/** 已逐張檢查 assets/scenes 下檔名不以 q 開頭的 388 張插圖。安心顯示略過以下 36 張。 */
+/** 主線與長路插圖中，經過審圖後在安心模式改用遠景的段落。 */
 export const main = new Set([
+  'm6-market-stone--t02', // 老人險些從結冰的橋上摔下去
+  'm4-two-maps--c03', // 巨大的水蛇從乾河床探出頭
   'ch-g3-eleventh-chime--h11', // 暮色中山稜上有帶翅膀的獸影
   'ch-g3-harbor-bowl--g01', // 提燈人面前的巨鐘懸在濃霧裡
   'ch-g3-millstone-wall--n08', // 石牛衝破磨坊，木門朝街上飛出
