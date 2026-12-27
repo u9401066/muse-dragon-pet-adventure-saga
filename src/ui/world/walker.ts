@@ -108,6 +108,28 @@ export class Party {
   }
   /** 站著時看向上（-1）或下（1） */
   look(dy: number): void { this.toward = [0, dy]; face(this.hero, 'player', 0, dy); }
+  /** 乘船時只移動隊伍座標，不累計步距，也不把海上路線記入跟隨足跡。 */
+  sailTo(x: number, y: number): void {
+    if (this.hero.visible) {
+      this.trail.length = 0;
+      this.rest = this.went = this.dragonWent = this.guideWent = 0;
+      this.pause.reset();
+      this.hero.setVisible(false);
+      this.dragon.setAlpha(0).setOrigin(.5, this.dragon.originY);
+      this.guide.setAlpha(0);
+      for (const shade of this.shades) shade.setVisible(false);
+      for (const ring of this.rings) ring.update(x, y, y, false, false, 0);
+    }
+    this.x = x; this.y = y;
+  }
+  /** 靠岸就地重新排隊，讓下一次 moveTo 套用當前衣裝、地勢和同行狀態。 */
+  land(x: number, y: number): void {
+    this.hero.setVisible(true);
+    this.toward = [x - this.x, y - this.y];
+    face(this.hero, 'player', ...this.toward);
+    this.dragon.setPosition(x - this.separation, y + 6).setAlpha(1).setVisible(!attire.resting);
+    this.guide.setPosition(x + 26, y + 2).setAlpha(1);
+  }
   moveTo(x: number, y: number, dt: number, held = false): void {
     this.skins.sync(this.guide, this.dragon, this.pet);
     const pet = this.skins.pet || this.pet, shape = this.skins.shape, stride = shape?.stride ?? 1;

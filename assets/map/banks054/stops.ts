@@ -18,16 +18,7 @@ function punt(g: Paint, x: number, y: number, turn: number) {
   g.restore();
 }
 
-// 三燈港前往晚鐘號的路在岸邊轉為航線。沿同一路線往陸地回鋪，不在海上畫長橋。
-export function wharf(realm: Realm, x: number, y: number) {
-  for (let i = 0; i <= 21; ++i) {
-    const a = realm.roads.near(x/S, (y + i*44)/S, 4);
-    if (!a || realm.isLand(...a.at)) continue;
-    return { x: a.at[0]*S, y: a.at[1]*S, angle: a.angle };
-  }
-}
-
-/** 烘入地磚。三處例外依王國座標判斷，其他城鎮沿用原本的石板路。 */
+/** 烘入地磚。兩處例外依王國座標判斷，其他城鎮沿用原本的石板路。 */
 export function stopGround(g: Paint, entry: Entrance, realm: Realm) {
   const {x,y,doorX,doorY} = entry;
   if (x === 330*S && y === 1075*S) {
@@ -35,11 +26,6 @@ export function stopGround(g: Paint, entry: Entrance, realm: Realm) {
     for (let i = 0; i < 7; i++) jetty(g, x+66-12*i, y+440, i, 0);
     punt(g, x+27, y+62, -.54);
     punt(g, x+4, y+371, -.12);
-  } else if (x === 590*S && y === 1105*S) {
-    const dock = wharf(realm,x,y);
-    if (!dock) return;
-    const a = dock.angle;
-    for (let i=-12; i<=4; ++i) jetty(g, dock.x+12*i*Math.cos(a), dock.y+12*i*Math.sin(a), i, a);
   } else if (x === 880*S && y === 1078*S) {
     // 東橋在改道後的舊河床。橋墩下的殘水到礫灘為止，留出西側道路與入口。
     g.save();
