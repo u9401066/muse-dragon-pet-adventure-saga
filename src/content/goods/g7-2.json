@@ -177,6 +177,7 @@
       "name": "蘆葉裹飯",
       "kind": "food",
       "price": 22,
+      "after": "done:ch-g7-bread-still-hot",
       "text": "蘆葉包著糯米、栗子和鹹肉，煮一個下午，米上印著葉子的紋路。蕾雅綁的結很好認，全部往左邊倒。",
       "effect": {
         "hunger": 43,

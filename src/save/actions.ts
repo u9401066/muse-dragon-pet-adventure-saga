@@ -18,7 +18,7 @@ import { deepEnough, doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS
 import { cursed, forgeable, forgeNext, perksOf } from '../engine/gear.ts';
 import { NAME_ROW } from '../engine/duel.ts';
 import { ownName, tidy, UNNAMED } from '../engine/names.ts';
-import { volumeFlag } from '../engine/quest.ts';
+import { onShelf, volumeFlag } from '../engine/quest.ts';
 import { AIR_XP, airOf, levelOf, lightsOf, nextStage } from '../engine/growth.ts';
 import { gradeOf, reachAfter } from '../engine/reach.ts';
 import { owedBy, reviewed, schedule, unitAfter } from '../engine/study.ts';
@@ -344,7 +344,7 @@ export function apply(before: SaveData, action: GameAction, now: Date, content: 
     }
     case 'buy': {
       const shop = content.shop(action.shop), item = content.item(action.item);
-      if (!shop || !stockOf(shop).includes(action.item) || !item?.price) return refuse('unknown');
+      if (!shop || !stockOf(shop).includes(action.item) || !item?.price || !onShelf(item, progress)) return refuse('unknown');
       if (item.kind === 'gear' && countOf(save, item.id) > 0) return refuse('owned');
       const cost = priceFor(save, shop, item, now);
       if (save.player.coins < cost) return refuse('poor');

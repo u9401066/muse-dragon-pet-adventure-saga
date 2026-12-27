@@ -2,7 +2,7 @@
 
 分工：**Codex 負責商品（`src/content/items.json` 與圖）；Claude 負責買賣規則、銅幣來源與商店畫面。**
 
-芬恩到每個地方會多擺當地貨，寫在 `shops.json` 的 `local`；其他東西從哪裡來，寫在 `finds.json`（見 [`items.md`](items.md)）。
+芬恩到每個地方會多擺當地貨，寫在 `shops.json` 的 `local`；其他東西從哪裡來，寫在 `finds.json`（見 [`items.md`](items.md)）。貨的說明會說破後面的事時，在那一件寫 `after`（例如 `done:ch-g7-bread-still-hot`），走完那一幕店裡才擺；已經買的不受影響。
 
 ## 商品要怎麼設計
 

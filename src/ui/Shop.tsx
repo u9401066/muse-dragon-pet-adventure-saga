@@ -5,6 +5,7 @@ import { countOf, priceFor, resale, stockOf, taipeiDate, type GameAction, type R
 import { example, purse } from '../../assets/items/economy/advice.ts';
 import { compareGear } from '../../assets/items/checks/compare.ts';
 import { cursed, forged } from '../engine/gear.ts';
+import { onShelf } from '../engine/quest.ts';
 import { DRAGON_SLOTS, type SaveData } from '../save/types.ts';
 import { describe, ItemCard } from './Bag.tsx';
 import { content, itemById, nameOf, sets } from './content.ts';
@@ -27,7 +28,7 @@ export function Shop({ shop, zone, save, act, onClose }: { shop: ShopData; zone:
   const q = content.haggle(today, save.player.grade), s = useShuffled(q.id, q.choices, q.answer);
   /** 還沒遇見希爾薇和小龍：小龍穿戴的、擺在龍巢裡的先不上架，買了也還沒有人可以穿 */
   const alone = metNoOne(save.progress), later = (i: Item) => alone && (i.kind === 'decor' || (i.kind === 'gear' && DRAGON_SLOTS.includes(i.slot)));
-  const stock = stockOf(shop, zone).flatMap((id) => { const i = itemById(id); return i && !later(i) ? [i] : []; });
+  const stock = stockOf(shop, zone).flatMap((id) => { const i = itemById(id); return i && !later(i) && onShelf(i, save.progress) ? [i] : []; });
   const kinds = KINDS.filter(([k]) => k === 'all' || stock.some((i) => i.kind === k)), local = shop.local?.[zone] ?? [], { tempered, lifted } = save.progress;
   /** 買之前先看得到身上那件，不必來回翻行囊 */
   const against = (i: Item): string | null => { if (i.kind !== 'gear') return null; const id = save.equipment[i.slot]; if (id === i.id) return '已經穿在身上了。'; const w = id ? forged(itemById(id), tempered) : undefined; return w ? `現在用的是${w.kind === 'gear' && w.curse && !cursed(w, lifted) ? w.curse.trueName : w.name}：${describe(w)}。` : '這個位置還空著。'; };
