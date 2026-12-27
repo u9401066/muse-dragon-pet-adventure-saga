@@ -11,10 +11,16 @@ export const SAY = {
   slow: '還在下載，網路比較慢。請再等一下。',
   long: '還在下載，網路很慢。可以再等一下，也可以再試一次。',
   lost: '書頁沒有送到。可能是網路斷了，或書剛換了新的一版。再試一次看看。',
-  old: '這個瀏覽器打不開這本書，可能是太舊了。請更新它，或換一個瀏覽器。',
+  old: '這個瀏覽器太舊了，打不開這本書。請更新它，或換一個瀏覽器。',
+  /** 書存在這個瀏覽器裡，換一個就看不到了 */
+  oldKept: '這個瀏覽器太舊了，打不開這本書。書存在這個瀏覽器裡，請先更新它，不要換。',
+  broke: '打開的時候出了一點問題。再試一次看看；還是不行，就把這一頁拍下來，拿給大人看。',
   kept: '你的書還在。',
   retry: '再試一次',
 } as const;
+
+/** 遊戲程式裡最新的幾種寫法（打包時不會改成舊的） */
+export const NEWEST = 'var a = {}; a.b ??= 1; a.b ||= 1; a?.b; try {} catch {} class C { d = 1 }';
 
 const START = `(function () {
   var say = ${JSON.stringify(SAY)}, done = false;
@@ -31,13 +37,15 @@ const START = `(function () {
     el('boot-again').style.display = button ? 'inline-block' : 'none';
     if (why) { el('boot-why').innerHTML = ''; el('boot-why').appendChild(document.createTextNode(why)); }
   }
+  // 遊戲用到的新寫法。看不懂才是真的太舊；只是出錯或只收到一半，不可以叫人換瀏覽器
+  function old() { try { new Function(${JSON.stringify(NEWEST)}); return false; } catch (e) { return !!e && e.name === 'SyntaxError'; } }
   function stop(text, why) { if (done) return; done = true; show(text, true, why); }
   el('boot-again').onclick = function () { location.reload(); };
   // 樣式沒來、程式來了，會畫出一個沒有樣子的遊戲。把 #root 改名，遊戲就不會開始，讓人重新打開
   window.bootLost = function () { if (el('root')) el('root').id = 'root-lost'; stop(say.lost, ''); };
-  window.bootOld = function () { stop(say.old, ''); };
+  window.bootOld = function (why) { stop(kept() ? say.oldKept : say.old, why || ''); };
   window.addEventListener('error', function (e) {
-    if (e.filename && /\\/(game|part)-[^\\/]*\\.js/.test(e.filename)) stop(say.old, String(e.message || '').slice(0, 120));
+    if (e.filename && /\\/(game|part)-[^\\/]*\\.js/.test(e.filename)) { var why = String(e.message || '').slice(0, 120); if (old()) window.bootOld(why); else stop(say.broke, why); }
   });
   setTimeout(function () { if (!done) show(say.slow, false, ''); }, ${SLOW});
   setTimeout(function () { if (!done) show(say.long, true, ''); }, ${LONG});

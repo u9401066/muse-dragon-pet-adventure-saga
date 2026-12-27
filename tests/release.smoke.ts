@@ -2,20 +2,23 @@
 import { afterEach, describe, expect, test } from 'bun:test';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { createElement } from 'react';
+import { createElement, type ReactElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { Gone, patience, steadyJson, Unread } from '../assets/runtime/steady.ts';
-import { bootBody, LONG, SAY, SLOW } from '../scripts/boot.ts';
+import { bootBody, LONG, NEWEST, SAY, SLOW } from '../scripts/boot.ts';
 import { heavy } from '../scripts/doctor.ts';
 import { breaks, judge, probes, readBack, shapeOf, type Shape } from '../scripts/release-check.ts';
 import { blockOf, CEILING, said } from '../scripts/weight.ts';
 import { parseSave, saveSchema } from '../src/save/schema.ts';
 import { defaultSave } from '../src/save/types.ts';
-import { editionFrom, faultOf, renewed } from '../src/ui/edition.ts';
+import { AWAY, changeover, editionFrom, type Fault, faultOf, renewed, reopen, UNKEPT, UNSAVED } from '../src/ui/edition.ts';
 import { insideApp, Outside, outsideUrl } from '../src/ui/Outside.tsx';
 import { needPacks, packsFrom } from '../src/ui/packs.ts';
-import { Renewed } from '../src/ui/Renewed.tsx';
+import { EditionContext, NEWER, Renewed, UnsentLine } from '../src/ui/Renewed.tsx';
 import { Waiting } from '../src/ui/Sheets.tsx';
+import { openBackend } from '../src/ui/storage.ts';
+import { Book } from '../src/save/book.ts';
+import { content } from '../src/ui/content.ts';
 import type { ZodTypeAny } from 'zod';
 
 const root = `${import.meta.dir}/..`;
@@ -23,17 +26,19 @@ const root = `${import.meta.dir}/..`;
 describe('一打開', () => {
   const html = bootBody({ css: 'game-a.css', js: 'game-b.js', stamp: '版本 1' }), code = /<script>([\s\S]*?)<\/script>/.exec(html)![1]!;
   /** 只有這幾樣東西的瀏覽器 */
-  const open = (books: Record<string, string> = {}) => {
+  const open = (books: Record<string, string> = {}, reads: object = Function) => {
     interface El { id: string; text: string; style: Record<string, string>; onclick?: () => void; innerHTML: string; appendChild: (t: string) => void }
     const make = (id: string): El => ({ id, text: '', style: {}, set innerHTML(_: string) { this.text = ''; }, get innerHTML() { return this.text; }, appendChild(t: string) { this.text += t; } });
     const all = ['root', 'boot', 'boot-say', 'boot-kept', 'boot-again', 'boot-why'].map(make), timers: [() => void, number][] = [], heard: ((e: object) => void)[] = [];
     let reloads = 0;
     const el = (id: string) => all.find((e) => e.id === id) ?? null, win = { addEventListener: (_: string, f: (e: object) => void) => heard.push(f) } as unknown as { bootLost: () => void; bootOld: () => void };
-    new Function('document', 'localStorage', 'location', 'window', 'setTimeout', code)({ getElementById: el, createTextNode: (t: string) => t }, { getItem: (k: string) => books[k] ?? null }, { reload: () => reloads++ }, win, (f: () => void, ms: number) => timers.push([f, ms]));
+    new Function('document', 'localStorage', 'location', 'window', 'setTimeout', 'Function', code)({ getElementById: el, createTextNode: (t: string) => t }, { getItem: (k: string) => books[k] ?? null }, { reload: () => reloads++ }, win, (f: () => void, ms: number) => timers.push([f, ms]), reads);
     return { el: (id: string) => el(id)!, win, after: (ms: number) => timers.filter(([, at]) => at === ms).forEach(([f]) => f()), error: (e: object) => heard.forEach((f) => f(e)), started: () => all.splice(1), reloads: () => reloads };
   };
   test('舊瀏覽器也看得懂這幾行；樣式擋不住第一句話', () => {
-    expect(code).not.toMatch(/=>|\blet\b|\bconst\b|`|\?\.|\?\?|\bclass\b/);
+    // 試試看懂不懂新寫法的那一句包在字串裡，舊瀏覽器不會先被它絆倒
+    expect(code).toContain(JSON.stringify(NEWEST));
+    expect(code.replace(JSON.stringify(NEWEST), '')).not.toMatch(/=>|\blet\b|\bconst\b|`|\?\.|\?\?|\bclass\b/);
     expect(html.indexOf('boot-say')).toBeLessThan(html.indexOf('game-a.css'));
   });
   test('太慢先說還在下載，更久才給按鈕；開始玩以後就不再出聲', () => {
@@ -47,8 +52,15 @@ describe('一打開', () => {
     const p = open(); p.win.bootLost(); p.after(SLOW);
     expect(p.el('boot-say').text).toBe(SAY.lost); expect(p.el('boot-again').style.display).toBe('inline-block');
     const q = open(); q.error({ filename: 'chrome-extension://x/a.js', message: '別人的錯' }); expect(q.el('boot-say').text).toBe('');
-    q.error({ filename: 'https://a.io/g/game-b.js', message: 'SyntaxError' });
-    expect(q.el('boot-say').text).toBe(SAY.old); expect(q.el('boot-why').text).toBe('SyntaxError');
+    q.error({ filename: 'https://a.io/g/game-b.js', message: 'boom' });
+    expect(q.el('boot-say').text).toBe(SAY.broke); expect(q.el('boot-why').text).toBe('boom');
+  });
+  test('真的看不懂新寫法才說太舊；只是出錯，或只收到一半，不叫人換瀏覽器；有書就不要換', () => {
+    const old = class { constructor() { throw new SyntaxError('Unexpected token'); } }, e = { filename: 'https://a.io/g/game-b.js', message: 'SyntaxError: Unexpected end of input' }, books = { 'dragon-book-1': '{}' };
+    const said = (...a: Parameters<typeof open>) => { const p = open(...a); p.error(e); return p.el('boot-say').text; };
+    expect([said(), said(books), said({}, old), said(books, old)]).toEqual([SAY.broke, SAY.broke, SAY.old, SAY.oldKept]);
+    const p = open(books); p.win.bootOld(); expect(p.el('boot-say').text).toBe(SAY.oldKept);
+    for (const text of [SAY.broke, SAY.oldKept]) expect(text).not.toContain('換一個');
   });
   test('真的有書才說「你的書還在」', () => {
     for (const [books, shown] of [[{}, 'none'], [{ 'dragon-book-2': '{}' }, 'block']] as const) { const p = open(books); p.win.bootLost(); expect(p.el('boot-kept').style.display).toBe(shown); }
@@ -57,14 +69,63 @@ describe('一打開', () => {
 
 describe('換版', () => {
   afterEach(() => { editionFrom(null); packsFrom(null); });
-  test('版本不同才算；平常一分鐘看一次，東西抓不到時馬上看；看不到不亂說', async () => {
+  test('版本不同才算；一分鐘看一次；看不到不亂說', async () => {
     let looks = 0, build: unknown = '開發中';
     editionFrom(async () => { looks++; return { build }; });
-    expect(await renewed(false, 0)).toBe(false); build = '新的';
-    expect(await renewed(false, 30_000)).toBe(false); expect(looks).toBe(1);
-    expect(await renewed(false, 61_000)).toBe(true);
-    editionFrom(async () => { throw new Error('斷線'); }); expect(await renewed(true)).toBe(false);
-    editionFrom(async () => ({})); expect(await renewed(true)).toBe(false);
+    expect(await renewed(0)).toBe(false); build = '新的';
+    expect(await renewed(30_000)).toBe(false); expect(looks).toBe(1);
+    expect(await renewed(61_000)).toBe(true);
+    editionFrom(async () => { throw new Error('斷線'); }); expect(await renewed()).toBe(false);
+    editionFrom(async () => ({})); expect(await renewed()).toBe(false);
+  });
+  test('看過有新版以後斷線，還是說斷線', async () => {
+    let on = true;
+    editionFrom(async () => { if (!on) throw new Error('斷線'); return { build: '新的' }; });
+    expect(await renewed()).toBe(true); on = false;
+    expect(await faultOf(new Error('Failed to fetch'))).toBe('net'); expect(await renewed()).toBe(true);
+    on = true; expect(await faultOf(new Error('404'))).toBe('renewed');
+    // 紙條沒有人在等，手機忙的時候慢一點回來也算數
+    editionFrom(() => new Promise((ok) => setTimeout(() => ok({ build: '新的' }), 4300))); expect(await renewed()).toBe(true);
+  }, 30_000);
+  test('拿不到新的首頁就不重新整理', async () => {
+    const real = { fetch: globalThis.fetch, location: globalThis.location }; let reloads = 0;
+    const with_ = async (f: () => Promise<Response>) => { globalThis.fetch = f as unknown as typeof fetch; return reopen(); };
+    (globalThis as { location: unknown }).location = { pathname: '/', search: '', reload: () => { reloads++; } };
+    try {
+      expect(await with_(async () => { throw new TypeError('Failed to fetch'); })).toBe(false);
+      expect(await with_(async () => new Response('', { status: 503 }))).toBe(false); expect(reloads).toBe(0);
+      expect(await with_(async () => new Response('<!doctype html>'))).toBe(true); expect(reloads).toBe(1);
+    } finally { Object.assign(globalThis, real); }
+  });
+  test('先存檔再重新打開；存不進去、連不上都留在原地', async () => {
+    let opened = 0; const open = (ok: boolean) => async () => { opened++; return ok; };
+    expect(await changeover(false, async () => false, open(true))).toBe(UNSAVED); expect(opened).toBe(0);
+    expect(await changeover(false, async () => true, open(false))).toBe(AWAY);
+    expect(await changeover(false, null, open(true))).toBeNull(); expect(opened).toBe(2);
+  });
+  test('瀏覽器不能存檔時，書只在記憶體裡：寫入說成功，也不可以重新打開', async () => {
+    const g = globalThis as { window?: unknown; localStorage?: unknown }, was = { window: g.window, localStorage: Object.getOwnPropertyDescriptor(g, 'localStorage') };
+    g.window = {}; Object.defineProperty(g, 'localStorage', { configurable: true, get() { throw new Error('SecurityError'); } });
+    const backend = await openBackend().finally(() => { g.window = was.window; if (was.localStorage) Object.defineProperty(g, 'localStorage', was.localStorage); else delete g.localStorage; });
+    expect(backend.where).toBe('none');
+    const book = new Book(backend, 0, defaultSave('小騎士', 3), content, () => undefined); let opened = 0;
+    expect(await book.saveNow()).toBe(true); book.close();
+    expect(await changeover(true, () => book.saveNow(), async () => { opened++; return true; })).toBe(UNKEPT); expect(opened).toBe(0);
+    const play = readFileSync(`${root}/src/ui/usePlay.ts`, 'utf-8');
+    expect(play).toContain("risky = shelf.backend?.where === 'none' && (!!book.current || !!shelf.slots?.some(Boolean))");
+    expect(play).toContain('fresh: seen.fresh && !risky');
+  });
+  test('存不起來時，每一張紙條都不說進度還在，也沒有「重新打開」；換了版一律留著「再試一次」', () => {
+    const at = (risky: boolean, page: ReactElement) => renderToStaticMarkup(createElement(EditionContext.Provider, { value: { risky, renew: async () => null } }, page));
+    const wait = (risky: boolean, fault: Fault) => at(risky, createElement(Waiting, { wait: { retry: () => undefined, fault }, onLater: () => undefined }));
+    const line = (risky: boolean, newer: boolean) => at(risky, createElement(UnsentLine, { newer, what: '沒送到。', onRetry: () => undefined }));
+    for (const html of [...(['renewed', 'gone', 'unread', 'net'] as const).map((f) => wait(true, f)), line(true, true)]) {
+      expect(html).toContain(UNKEPT); expect(html).toContain('再試一次</button>');
+      expect(html).not.toContain('進度都還在'); expect(html).not.toContain('重新打開</button>'); expect(html).not.toContain('先重新打開');
+    }
+    for (const html of [wait(false, 'renewed'), line(false, true)]) { expect(html).toContain('再試一次</button>'); expect(html).toContain('重新打開</button>'); }
+    expect(line(false, true)).toContain(NEWER); expect(line(false, false)).not.toContain('重新打開');
+    for (const f of ['renewed', 'gone', 'unread', 'net'] as const) expect(wait(false, f)).toContain('你的進度都還在');
   });
   test('讀不懂不怪網路；換了版先說換版', async () => {
     expect(await faultOf(new Error('Failed to fetch'))).toBe('net'); expect(await faultOf(new Gone('404'))).toBe('gone');
@@ -75,16 +136,14 @@ describe('換版', () => {
     globalThis.fetch = (async () => new Response('<html>請先登入</html>')) as unknown as typeof fetch;
     try { expect(await steadyJson('x').then(() => null, (e: unknown) => e)).toBeInstanceOf(Unread); } finally { globalThis.fetch = real; Object.assign(patience, was); }
     editionFrom(async () => ({ build: '新的' })); expect(await faultOf(why)).toBe('renewed');
-    const say = (fault: 'renewed' | 'unread' | 'net') => renderToStaticMarkup(createElement(Waiting, { wait: { retry: () => undefined, fault }, onLater: () => undefined, onReopen: () => undefined }));
+    const say = (fault: 'renewed' | 'unread' | 'net') => renderToStaticMarkup(createElement(Waiting, { wait: { retry: () => undefined, fault }, onLater: () => undefined }));
     expect(say('renewed')).toContain('書有新的一版'); expect(say('renewed')).toContain('重新打開</button>');
     expect(say('renewed')).not.toContain('網路'); expect(say('unread')).toContain('不是網路的問題');
     expect(say('net')).toContain('網路好像斷了');
   });
-  test('重新打開以前先存檔，存不進去就不重新打開；戰鬥、讀故事和大地圖都不看', () => {
-    const play = readFileSync(`${root}/src/ui/usePlay.ts`, 'utf-8');
-    expect(play).toMatch(/saveNow\(\)\) return tell\([^)]*\);\s+await reopen\(\)/);
-    expect(play).toContain("walk.where === 'zone' && trip.free ? zone.id : ''");
-    expect(renderToStaticMarkup(createElement(Renewed, { onOpen: () => undefined }))).not.toContain('等一下');
+  test('戰鬥、讀故事和大地圖都不看', () => {
+    expect(readFileSync(`${root}/src/ui/usePlay.ts`, 'utf-8')).toContain("walk.where === 'zone' && trip.free ? zone.id : ''");
+    expect(renderToStaticMarkup(createElement(Renewed))).not.toContain('等一下');
   });
   test('劇本與題庫的檔名帶內容指紋，程式照著清單拿', () => {
     expect(readFileSync(`${root}/src/ui/main-packs.ts`, 'utf-8')).toContain('__PACKS__[id]');
@@ -99,7 +158,7 @@ describe('換版', () => {
   });
   test('新加的字，字型裡都有', () => {
     const have = new Set(readFileSync(`${root}/src/ui/fonts/chars.txt`, 'utf-8'));
-    const text = ['Renewed', 'Outside', 'Sheets', 'usePlay'].map((f) => readFileSync(`${root}/src/ui/${f}.${f === 'usePlay' ? 'ts' : 'tsx'}`, 'utf-8')).join('');
+    const text = ['Renewed.tsx', 'Outside.tsx', 'Sheets.tsx', 'edition.ts'].map((f) => readFileSync(`${root}/src/ui/${f}`, 'utf-8')).join('');
     expect([...new Set(text)].filter((c) => /[\u3400-\u9fff]/.test(c) && !have.has(c))).toEqual([]);
   });
 });

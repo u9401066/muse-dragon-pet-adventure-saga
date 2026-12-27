@@ -26,7 +26,7 @@ import { PartEnd } from './PartEnd.tsx';
 import { Practice } from './Practice.tsx';
 import { lookedAt } from './realm.ts';
 import { Recap } from './Recap.tsx';
-import { Renewed } from './Renewed.tsx';
+import { EditionContext, Renewed } from './Renewed.tsx';
 import { Broken } from './Safe.tsx';
 import { Closed, Conflict, Survey, Waiting } from './Sheets.tsx';
 import { Shop } from './Shop.tsx';
@@ -124,13 +124,13 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
   // 有提示、帶路、對手或任務就在手邊時，路上的話都讓開
   const hush = !free || wait || guiding || toast || scene.alone || scene.early || near?.kind === 'foe' || (near && near.id === aims?.guide) || !tipped;
 
-  return (<DeskContext.Provider value={desk}>
+  return (<DeskContext.Provider value={desk}><EditionContext.Provider value={play.edition}>
     <main className="phone" data-text={desk.size} onClick={click}>
       <div ref={walk.stage} className="stage" />
       {where === 'title' && <Title slots={shelf.slots} where={shelf.backend?.where ?? 'none'} ready={!!world} failed={walk.failed} error={shelf.error}
         onOpen={(i) => { const s = shelf.slots![i]; if (s && 'save' in s) cover.openBook(i, s.save); }} onNew={cover.begin}
-        onPractice={() => show({ kind: 'practice' })} onNovel={() => play.novel()} onRetry={shelf.list} onRemove={shelf.remove} onTake={shelf.take} onRenew={play.edition.fresh ? play.renew : null} />}
-      {free && play.edition.fresh && !toast && <Renewed onOpen={() => void play.renew()} onLater={play.edition.later} />}
+        onPractice={() => show({ kind: 'practice' })} onNovel={() => play.novel()} onRetry={shelf.list} onRemove={shelf.remove} onTake={shelf.take} fresh={play.edition.fresh} />}
+      {free && play.edition.fresh && !toast && <Renewed onLater={play.edition.later} />}
 
       {free && <Hud play={play} />}
       {free && <button type="button" className="cog" aria-label="系統：存檔、設定、說明" onClick={() => pages.openPanel('system')} />}
@@ -154,10 +154,10 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
       {save && <Overlays play={play} save={save} />}
       {o?.kind === 'practice' && <Practice save={null} onAnswer={() => { /* 從封面進來的不留紀錄 */ }} onClose={() => show(null)} />}
       {o?.kind === 'novel' && <Novel save={save ? (readAll(save.progress) ? save : null) : finishedOf(shelf.slots)} onClose={() => show(o.back ? { kind: 'panel', tab: o.back } : null)} />}
-      {wait && <Waiting wait={wait} onLater={notice.later} onReopen={() => void play.renew()} />}
+      {wait && <Waiting wait={wait} onLater={notice.later} />}
       {where !== 'title' && book.current?.state === 'conflict' &&
         <Conflict mine={save!} other={book.current.other!} onMine={() => void book.current!.keepMine()} onOther={cover.backToTitle} />}
       <small className="stamp" aria-hidden="true">{VERSION}・{BUILD}</small>
-    </main></DeskContext.Provider>
+    </main></EditionContext.Provider></DeskContext.Provider>
   );
 }

@@ -117,7 +117,7 @@ export function Missed({ save, onOpen }: { save: SaveData; /** 翻回那一頁 *
 }
 
 /** 手札的「練習」，和從寫錯的題翻回去的那一頁 */
-export function Drill({ head, save, onAnswer }: { head: ReactNode; save: SaveData; onAnswer: (id: string, given: number | string) => void }) {
+export function Drill({ head, save, onAnswer }: { head: ReactNode; save: SaveData; onAnswer: (id: string, given: number | string, strike?: true) => void }) {
   const [id, setId] = useState<string | null>(null), page = id ? pageOf(id) : undefined, close = () => setId(null);
   useReturn(!!page);
   // 回到剛才那一條；答對劃掉了，就停在「寫錯的題」開頭

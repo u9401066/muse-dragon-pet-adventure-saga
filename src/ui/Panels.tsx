@@ -61,7 +61,7 @@ function Page(sheet: Sheet) {
       onReshape={(look, hearts) => { act({ type: 'reshape', look, hearts }); pages.turn('nest', swallowed(hearts[0]!, save.dragon.stage)); }} /></Leaf>;
     case 'tasks': case 'finds': return <Notes {...sheet} tab={tab} />;
     case 'drill': return <Speech.Provider value={{ on: save.settings.voice, subtitle: save.settings.subtitle, sea: save.settings.sea }}><Drill head={head} save={save}
-      onAnswer={(id, given) => act(typeof given === 'string' ? { type: 'hand', id, text: given } : { type: 'answer', id, choice: given, drill: true })} /></Speech.Provider>;
+      onAnswer={(id, given, strike) => act(typeof given === 'string' ? { type: 'hand', id, text: given } : { type: 'answer', id, choice: given, drill: true, ...(strike && { strike }) })} /></Speech.Provider>;
     case 'map': return <RealmMap head={head} save={save} at={walk.at.current} zone={where === 'zone' ? zone : null} target={aims?.heading} onRide={trip.ride}
       onWalk={where === 'kingdom' ? (z) => { trip.bound.current = stopOf(z).at; show(null); } : undefined} />;
     case 'town': return world && <TownMap head={head} zone={trip.view(zone)} points={trip.explored.current} pins={trip.pins} here={world.zoneScene.where}

@@ -116,3 +116,4 @@
 .phone .renewed input { width: 100%; min-height: 44px; font: 15px var(--sans); user-select: text; -webkit-user-select: text; }
 .phone > .renewed { position: absolute; z-index: 3; top: calc(var(--top) + 94px); left: 8px; right: 108px; }
 .phone:has(> .renewed) > :is(.overheard, .arrive) { visibility: hidden; }
+.phone > .sheet.low.top > .row { align-self: stretch; margin-top: 0; }

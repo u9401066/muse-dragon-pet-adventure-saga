@@ -9,20 +9,34 @@ export const editionFrom = (l: Look | null): void => { look = l; last = -Infinit
 
 const PATIENCE = 4000, GAP = 60_000;
 const within = <T,>(job: Promise<T>): Promise<T> => Promise.race([job, new Promise<never>((_, no) => setTimeout(() => no(new Error('太久沒有回應')), PATIENCE))]);
-/** 看一眼 version.json。平常一分鐘最多一次；urgent：東西剛抓不到，馬上要知道原因。看不到就當作沒有新版 */
-export async function renewed(urgent = false, now = Date.now()): Promise<boolean> {
-  if (!look || known || (!urgent && now - last < GAP)) return known;
+/** 看一眼 version.json；看不到就是 null，不知道有沒有新版 */
+async function see(now: number): Promise<boolean | null> {
+  if (!look) return null;
   last = now;
-  try { const { build } = await within(look()); known = typeof build === 'string' && build !== BUILD; } catch { /* 網路斷了，下次再看 */ }
+  try { const { build } = await look(); return known = typeof build === 'string' && build !== BUILD; } catch { return null; }
+}
+/** 封面和鎮上的小紙條用：一分鐘最多看一次，看不到就下次再說。沒有人在等，慢一點回來也算數（剛打開時手機很忙） */
+export async function renewed(now = Date.now()): Promise<boolean> {
+  if (!known && now - last >= GAP) await see(now);
   return known;
 }
 
 /** renewed：網站換了新的一版；gone：網站少了檔案；unread：收到了卻讀不懂；net：連不上 */
 export type Fault = 'renewed' | 'gone' | 'unread' | 'net';
-export const faultOf = async (e: unknown): Promise<Fault> => (await renewed(true) ? 'renewed' : e instanceof Gone ? 'gone' : e instanceof Unread ? 'unread' : 'net');
+/** 東西剛抓不到，馬上再看一次，不拿以前看到的來猜：早就有新版，這一次也可能只是斷線 */
+export const faultOf = async (e: unknown): Promise<Fault> => (await within(see(Date.now())).catch(() => null) ? 'renewed' : e instanceof Gone ? 'gone' : e instanceof Unread ? 'unread' : 'net');
 
-/** 重新打開。先把首頁拿一份新的，免得瀏覽器又端出留著的舊首頁 */
-export async function reopen(): Promise<void> {
-  try { await within(fetch(location.pathname + location.search, { cache: 'reload' })); } catch { /* 拿不到也照樣重新打開 */ }
+/** 重新打開。先把首頁拿一份新的，免得瀏覽器又端出留著的舊首頁；拿不到就不動，不然還能玩的遊戲會變成瀏覽器的錯誤頁 */
+export async function reopen(): Promise<boolean> {
+  try { if (!(await within(fetch(location.pathname + location.search, { cache: 'reload' }))).ok) return false; } catch { return false; }
   location.reload();
+  return true;
+}
+
+export const UNKEPT = '這裡存不起來。重新打開，這本書就會不見。', UNSAVED = '現在存不進去，等一下再按一次。', AWAY = '現在連不上，等一下再試。';
+/** 換上新的一版：先存檔再重新打開。不能重新打開就回傳原因。risky：書只放在記憶體裡（存檔位置是 none，寫入也會說成功） */
+export async function changeover(risky: boolean, save: (() => Promise<boolean>) | null, open = reopen): Promise<string | null> {
+  if (risky) return UNKEPT;
+  if (save && !await save()) return UNSAVED;
+  return await open() ? null : AWAY;
 }
