@@ -35,7 +35,7 @@ const cast: Record<string,string> = {
   唱歌的女孩:'ochre', 排隊的小女孩:'braid-girl', 綁辮子的女孩:'braid-girl',
   牧場的大嬸:'apron', 撿羊毛的女孩:'ochre', 來玩的牧場孩子:'braid-girl',
   杜克:'ferryman', 席妮:'pena', 戴夫:'barlow', 凱雅:'emma', 新來的燒水工:'barlow', 做起司的一家:'bess', 守路的人:'hunter', 戴帽子的人:'traveller', 伙房的大嬸:'bess', 送紙來的阿姨:'apron',
-  康妮:'mona', 伍德:'percy', 卡斯帕:'dugan', 法蘭:'old-courier', 羅莎:'braid-girl', 騎驢子的醫生:'traveller', 木匠:'ewan',
+  康妮:'mona', 伍德:'percy', 卡斯帕:'dugan', 法蘭:'old-courier', 羅莎:'braid-girl', 騎驢子的醫生:'traveller', 木匠:'ewan', 送牛奶的阿嬤:'bess', 桃麗:'apron',
 };
 const role: Record<string,string> = {
   man:'flax', woman:'apron', elder:'indigo', sailor:'shipwright', girl:'ochre', boy:'bill',
@@ -74,7 +74,7 @@ const metres: Readonly<Record<string,number>> = {
   奧斯卡:1.74, 扛木頭的船工:1.8, 從河對岸來的太太:1.63, 數海鷗的女孩:1.24, 里歐:1.8,
   巴納比:1.85, 洛可:1.68, 杜克:1.76, 伊蒂:1.42, 小水手:1.46, 牧場的男孩:1.25,
   小學徒:1.3, 佩里:1.45, 小蘆:1.67, 提燈的人:1.74, 等路的人:1.74, 看鍋婆婆:1.52,
-  康妮:1.63, 伍德:1.7, 卡斯帕:1.88, 法蘭:1.66, 羅莎:1.29, 騎驢子的醫生:1.72, 木匠:1.76,
+  康妮:1.63, 伍德:1.7, 卡斯帕:1.88, 法蘭:1.66, 羅莎:1.29, 騎驢子的醫生:1.72, 木匠:1.76, 送牛奶的阿嬤:1.52, 桃麗:1.61,
 };
 export function neighbourScale(o: ZoneObject, body: string): number | undefined {
   if (neighbour(o) !== body) return;

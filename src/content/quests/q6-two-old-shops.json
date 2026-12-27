@@ -1,0 +1,637 @@
+{
+  "questId": "q6-two-old-shops",
+  "title": "兩家都說自己是老店",
+  "curriculum": [
+    "自 INb-III-2",
+    "國 Ab-III-6",
+    "社 Aa-III-3"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "book-tower",
+  "giver": "桃麗",
+  "note": "桃麗和魯迪都賣栗子糕，招牌一塊寫老店，一塊寫真老店。兩個人抱著食譜來，要書塔評評看，誰的才是真的。",
+  "needs": [
+    "done:q6-verse-by-the-well"
+  ],
+  "cast": {
+    "taffy": "桃麗",
+    "rudy": "魯迪",
+    "wood": "伍德",
+    "apprentice": "諾拉",
+    "ink-wraith-restored": "找回來的借字"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "ts-taffy",
+      "at": "a01",
+      "until": "b01",
+      "objective": "五月二十日早上，塔門口有兩個人在對罵，一人抱著一籃栗子糕。去看看"
+    },
+    {
+      "object": "map-table",
+      "at": "b01",
+      "until": "c01",
+      "objective": "兩張食譜攤在抄寫廳的桌子上。跟伍德找到的簿子對一對"
+    },
+    {
+      "object": "map-table",
+      "at": "c01",
+      "until": "d01",
+      "objective": "天黑了，桃麗的食譜還留在桌上。去看那塊墨漬"
+    },
+    {
+      "object": "ts-taffy",
+      "at": "d01",
+      "objective": "五月二十一日早上。兩家的糕都蒸好了，去吃吃看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ts-taffy",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "桃麗",
+      "at": [
+        12,
+        13
+      ],
+      "when": "before",
+      "talk": [
+        "你吃，你吃。吃完跟我說，哪一家才是老店。"
+      ]
+    },
+    {
+      "id": "ts-stall",
+      "kind": "clue",
+      "sprite": "stall",
+      "name": "兩個徒弟的攤子",
+      "at": [
+        12,
+        13
+      ],
+      "when": "after",
+      "talk": [
+        "一張矮桌子，舖著一塊格子布。桌上只剩三塊糕，上面軟軟的，下面都是栗子。後面的兩個徒弟正在數銅幣，數得很小聲。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "ts-stall",
+      "ending": "two-short-signs",
+      "talk": [
+        "桌腳旁邊靠著兩塊拆下來的舊招牌，墊在底下剛剛好。一塊寫「真正老店」，一塊寫「最早的真正老店」。",
+        "兩個徒弟說，新招牌很短，一塊寫「味道沒有變」，一塊寫「栗子加倍，從四一二年起」。"
+      ]
+    },
+    {
+      "object": "ts-stall",
+      "ending": "third-cake",
+      "talk": [
+        "布簾上寫著糕的名字：「不要吵」。字有兩種，前面兩個是桃麗寫的，後面一個是魯迪寫的。",
+        "買一塊的人都會說：「老闆，不要吵。」徒弟就笑著包起來。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "紙為什麼會變黃",
+    "kind": "why",
+    "text": "把一張舊報紙和一張新報紙擺在一起，舊的那張黃黃的，摺一下還會裂開。報紙是用木頭做的，裡面留著一種叫木質素的東西，加上紙自己有一點酸，日子久了就變黃、變脆，晒到太陽或是放在很熱的地方，還會更快。後來造紙的人在紙裡加了碳酸鈣，跟石灰石、貝殼是同一類的東西，可以把酸慢慢抵掉，紙就放得比較久。要留給一百年以後的人看的書，用的就是這種紙。你可以把一張報紙剪成兩半，一半貼在有太陽的窗邊，一半夾在書裡，過兩個禮拜拿出來比一比。畫圖想留很久，記得不要貼在晒得到太陽的牆上。",
+    "sketch": [
+      "晒太陽的一半",
+      "夾書裡的一半",
+      "過兩個禮拜"
+    ],
+    "sources": [
+      "https://en.wikipedia.org/wiki/Acid-free_paper"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "en": "On the morning of May twentieth, a woman and a man are shouting at the tower door. Each has a basket of hot chestnut cakes. The dragon's head follows the baskets.",
+      "listen": "baskets",
+      "text": "五月二十日早上，塔門口站著一位太太和一位先生，兩個人都抱著籃子，都漲紅了臉，都在講話，誰也聽不見誰。籃子裡是栗子糕，剛蒸好的，一邊冒煙，一邊給人舉在半空中揮來揮去，小龍的頭也跟著轉來轉去。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "taffy",
+      "expr": "determined",
+      "en": "We're the old shop! Here's our recipe, from the year 401! My grandfather wrote it himself!",
+      "text": "我們家才是老店！食譜在這裡，四〇一年，我外公親手寫的！",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "rudy",
+      "expr": "determined",
+      "en": "Three hundred and ninety-eight! That's my grandfather's! It's older than yours. Any three-year-old can count that!",
+      "text": "三九八年！我阿公的！三九八比四〇一早，三歲小孩都會算！",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "en": "Taffy and Rudy sell cakes on two sides of one street. Last year her sign said \"Old Shop.\" So his said \"Real Old Shop.\" The signs keep getting longer.",
+      "listen": "longer",
+      "text": "太太叫桃麗，先生叫魯迪，兩家隔著一條街賣糕。本來都沒有寫老不老。去年桃麗的招牌加了「老店」，魯迪就加了「真老店」。桃麗改成「真正老店」，上個月，魯迪換了一塊更長的木板：「最早的真正老店」。",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "en": "Soon the signs will be bigger than the shops! Then how will people get in?",
+      "text": "再寫下去，招牌會比店還大！到時候，客人要從第幾個字走進去？",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "taffy",
+      "en": "There are many clever people in this tower. Tell us which recipe is real. The other shop must take down its sign.",
+      "text": "書塔有學問的人多，你們評評看，哪一張是真的。假的那一張，招牌要拆下來。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「我們先看過兩張紙，再說誰是真的。」",
+          "next": "a08a"
+        },
+        {
+          "text": "「要是兩張都是真的呢？」",
+          "next": "a08b"
+        }
+      ],
+      "prompt": "魯迪點頭點得很用力，看起來很有把握。桃麗沒有點頭，她抱著籃子，手指在籃子邊上摳來摳去。你說："
+    },
+    "a08a": {
+      "type": "line",
+      "speaker": "rudy",
+      "expr": "smile",
+      "en": "Take all the time you like! My paper has nothing to hide. I don't know about hers.",
+      "text": "慢慢看，儘管看！我的紙不怕人家看。她的，我就不知道了。",
+      "next": "a09"
+    },
+    "a08b": {
+      "type": "line",
+      "speaker": "rudy",
+      "en": "Both of them, real? Then why have we been fighting for a year? No, one of them must be a fake.",
+      "text": "兩張都是真的？那我們吵了一年，是在吵什麼？不可能，一定有一張是假的。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "en": "Nora washes her hands and takes both recipes. There's a big black stain at the bottom of Taffy's. \"It used to be very small,\" Taffy says quietly. \"Please be careful.\"",
+      "listen": "stain",
+      "text": "諾拉把手洗乾淨，用兩塊乾淨的布墊著，把兩張食譜接過去。桃麗交出來的時候，停了一下才放手。她的那一張，最底下有一大塊黑黑的墨漬，她小聲說，那個從前只有指甲那麼大，請妳小心一點。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "en": "The two recipes lie side by side on the big table. They're both as brown as tea. \"Don't look at the years first,\" says Nora.",
+      "text": "抄寫廳最大的桌子清空了，兩張紙並排躺在上面，都黃得像茶。兩個大人站在桌子兩邊，中間隔著伍德，他把帳本抱在胸前當盾牌。諾拉說，先不要看年份，她從前就是一眼看到年份，就不看別的了。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "兩張栗子糕食譜",
+      "text": "【桃麗家的】\n（紙發黃。摸摸紙邊，有一個壓出來的印子，是兩片葉子。）\n\n四〇一年，春天。栗子糕。\n米粉兩碗，栗子一碗，蜂蜜半碗，水看著放。\n栗子先泡一個晚上，煮軟，壓碎。不可以壓得太碎，牙齒要找得到它。\n一層粉，一層栗子，再一層粉。\n大火蒸。把〈買鴨子〉唱三遍，就好了。\n掀開蓋子以前不可以罵人，糕會塌下去。\n（底下是一塊墨漬，巴掌那麼大，摸起來是乾的。後面還有沒有字，看不出來。桃麗說，以前沒有這麼大。）\n\n【魯迪家的】\n（紙發黃，摺過的地方快要斷了，魯迪用米糊黏過。摸摸紙邊，也有印子，是一片葉子。）\n\n三九八年，秋天。栗子糕。\n米粉兩碗，栗子一碗，蜂蜜半碗，水看著放。\n栗子先泡一個晚上，煮軟，壓碎。不可以壓得太碎，牙齒要找得到它。\n一層粉，一層栗子，再一層粉。\n大火蒸。把〈買鴨子〉唱三遍，就好了。\n掀開蓋子以前不可以罵人，糕會塌下去。\n（下面還有一行，墨比較黑，字比較小，是另外一個人寫的，寫到最後還打翻過茶。）\n四一二年，栗子加倍。客人說好。\n\n（小龍的意見：兩張都沒有寫要做幾塊。這很重要。寫食譜的人應該不是龍，龍一定會先寫這個。）",
+      "glossary": [
+        {
+          "word": "巴掌",
+          "meaning": "手掌"
+        },
+        {
+          "word": "加倍",
+          "meaning": "變成兩倍"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-two-old-shops-p01-1",
+          "level": "infer",
+          "prompt": "兩張食譜，連「不可以罵人」都寫得一個字不差。最可能是為什麼？",
+          "choices": [
+            "兩家的阿公都很愛罵人，所以都要提醒自己",
+            "做栗子糕的人，本來就一定會寫這一句話",
+            "很早以前，兩家的做法是從同一個地方來的",
+            "諾拉把兩張紙放在一起，字就變得一樣了"
+          ],
+          "answer": 2,
+          "explanation": "米粉、栗子碰巧一樣還有可能，連唱哪一首歌、不可以罵人都一樣，就不像碰巧了。應該是同一個人教的，或是一張照著另一張寫。"
+        },
+        {
+          "id": "q6-two-old-shops-p01-2",
+          "level": "retrieve",
+          "prompt": "只看紙上寫的字，兩家的做法有哪一個地方不同？",
+          "choices": [
+            "魯迪家後來多寫一行，把栗子加了一倍",
+            "桃麗家的米粉比較多，魯迪家的比較少",
+            "桃麗家的蒸得比較久，歌要多唱一遍",
+            "魯迪家的不用先把栗子泡一個晚上"
+          ],
+          "answer": 0,
+          "explanation": "前面每一行都一樣，只有魯迪家的最後多了「四一二年，栗子加倍」。桃麗家的那個地方，給墨漬蓋住了，有沒有字還不知道。"
+        },
+        {
+          "id": "q6-two-old-shops-p01-3",
+          "level": "evaluate",
+          "prompt": "兩張紙都發黃。只看黃不黃，能不能知道哪一張比較老？",
+          "choices": [
+            "能，兩張一樣黃，就是同一年寫出來的",
+            "能，紙發黃了，就一定有三十年以上",
+            "不能，因為墨漬把紙的顏色都染黑了",
+            "不能，晒過太陽、放得熱，紙都會快一點黃"
+          ],
+          "answer": 3,
+          "explanation": "紙放在哪裡、晒不晒太陽，都會有影響。要比年紀，得找別的東西，例如摸得到的印子，還有另外一本不會吵架的紀錄。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "wood",
+      "en": "The marks will help us. We write it down every time we buy paper. One leaf, two leaves. I'll look it up.",
+      "text": "有印子就好辦。書塔每一次進紙，都有寫下來。一片葉子的，兩片葉子的，我去查。",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "en": "Wood brings up an old book from the cellar. Rudy is humming. Taffy keeps looking at the stain. \"I think it moved,\" says the dragon, behind your leg.",
+      "listen": "moved",
+      "text": "伍德從地窖搬上來一本進紙的簿子，邊走邊翻。魯迪在旁邊哼歌，哼的就是〈買鴨子〉。桃麗沒有哼，她一直看著自己那張紙底下的墨漬。小龍把鼻子靠過去，又縮回來，躲到你的腿後面，說那一塊剛才好像動了一下。",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "書塔進紙的簿子",
+      "text": "三九八年，秋。\n進紙四十綁。紙坊說，從今年起，每一張的紙邊都壓一片葉子，拿別家的紙來充數，一摸就知道。\n\n三九九年，夏。\n進紙四十綁。紙邊，一片葉子。學徒說葉子像小船，紙坊說是葉子。\n\n四〇一年，冬。\n進紙三十綁。紙邊，一片葉子。\n三年前買的，已經黃得像茶了，摺一下會裂。寫信去問。\n紙坊回信：紙自己會變酸，酸了就黃，就脆。我們正在想辦法。\n\n四〇四年，春。\n紙坊來信：想到辦法了。紙漿裡加了磨得很細的白石粉，紙比較白，也放得比較久。新的紙，紙邊改壓兩片葉子。\n（信上還說，要知道裡面有沒有白石粉，剪一小角空白的地方，滴一滴醋，會冒小泡泡。請大人來做，不要滴在字上。）\n\n四〇四年，夏。\n剪了一角，滴醋。真的冒了。叫大家來看，看到湯都冷了。\n\n四一〇年，春。\n有人拿一張紙來賣，說是一百年前的寶貝。滴了醋，冒泡。\n他說不可能，又說，那是因為紙看到我很高興。\n沒有買。他後來拿那張紙包了一條魚。\n\n（最後一頁。）\n兩片葉子，一直用到現在。\n沒有冒泡的，只能說裡面沒有石粉，不能說一定很老。隔壁鎮的紙坊，到今天也沒有加。這一句我寫大一點，免得後面的人太高興。",
+      "glossary": [
+        {
+          "word": "充數",
+          "meaning": "拿不好的假裝成好的，湊數目"
+        },
+        {
+          "word": "紙漿",
+          "meaning": "做紙用的，溼溼爛爛的東西"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-two-old-shops-p02-1",
+          "level": "infer",
+          "prompt": "桃麗的食譜寫著四〇一年，紙邊卻有兩片葉子。這表示什麼？",
+          "choices": [
+            "這張紙是四〇一年做的，剛好壓了兩次",
+            "這張紙，最早也要到四〇四年才做得出來",
+            "這張紙不是紙坊做的，是她自己做的",
+            "這張紙比魯迪的老，因為葉子比較多"
+          ],
+          "answer": 1,
+          "explanation": "簿子上寫，四〇四年春天，新的紙才「改壓兩片葉子」。四〇一年進的紙，紙邊還是一片。所以年份和紙，有一個地方對不起來。"
+        },
+        {
+          "id": "q6-two-old-shops-p02-2",
+          "level": "evaluate",
+          "prompt": "魯迪的紙滴了醋，要是沒有冒泡，最多只能說什麼？",
+          "choices": [
+            "一定是三九八年的，因為他自己這樣寫",
+            "一定比桃麗的老，不必再看別的東西",
+            "是假的，因為真的紙碰到醋都會冒泡",
+            "裡面沒有白石粉，老不老要另外找證據"
+          ],
+          "answer": 3,
+          "explanation": "最後一頁寫著：「只能說裡面沒有石粉，不能說一定很老。」隔壁鎮的新紙也不會冒泡。還好他的紙另外有一片葉子的印子。"
+        },
+        {
+          "id": "q6-two-old-shops-p02-3",
+          "level": "interpret",
+          "prompt": "「免得後面的人太高興」，寫字的人在擔心什麼？",
+          "choices": [
+            "有人看到冒了泡泡，高興得忘了喝湯",
+            "有人買到便宜的紙，高興得到處去說",
+            "有人看到沒有冒泡，就急著說那是古董",
+            "有人把整張舊紙剪光，拿去滴醋來玩"
+          ],
+          "answer": 2,
+          "explanation": "沒有冒泡，有好幾種原因。人很想聽到「很老」的時候，就容易忘記別的可能，所以他故意寫得大一點。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "en": "Nobody speaks. Wood puts on gloves and cuts a tiny corner from each paper. He uses a chopstick to pick up one drop of vinegar. \"Stand back,\" he says.",
+      "listen": "vinegar",
+      "text": "簿子念完，沒有人說話，大家都去看那兩片葉子。伍德戴上手套，從兩張紙的空白邊邊，各剪下指甲尖那麼大的一角，放在兩個盤子裡。他用筷子沾了一滴醋，請大家往後站，不要湊過去聞。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "en": "The first drop falls on Rudy's paper. Nothing happens. The second drop falls on Taffy's. Tiny bubbles come up around the edge. Everyone can hear them.",
+      "listen": "bubbles",
+      "text": "第一滴，滴在魯迪的紙角上，紙溼了，就這樣。第二滴，滴在桃麗的紙角上。很小很小的泡泡從紙的邊邊冒出來，排成一圈，嘶的一聲，輕得要閉氣才聽得到。每個人都閉著氣，所以每個人都聽到了。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "rudy",
+      "expr": "excited",
+      "en": "Bubbles! They didn't have that paper in 401! Hers is a fake! That's what I've been saying all year!",
+      "text": "冒泡了！四〇一年還沒有這種紙！她的是假的！我就說嘛，我說了一年了！",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "taffy",
+      "expr": "sad",
+      "en": "It isn't a fake. Grandfather gave it to me when I came home from another town. He said he never changed a word. I don't know why it did that.",
+      "text": "不是假的。我去別的鎮學了六年，回來的時候，外公把它交給我，說一個字都沒有改過。……我不知道它為什麼會冒泡。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「紙是後來的，這個看得出來。可是為什麼，我們還不知道。」",
+          "next": "b09a"
+        },
+        {
+          "text": "「桃麗阿姨，那塊墨漬，是什麼時候開始變大的？」",
+          "next": "b09b"
+        }
+      ],
+      "prompt": "你本來也覺得很清楚了，年份是假的，紙是新的，她在騙人。可是她說話的時候，眼睛看著的不是泡泡，是那塊墨漬。你說："
+    },
+    "b09a": {
+      "type": "line",
+      "speaker": "wood",
+      "en": "Right. When a number looks wrong, you ask about it first. You don't blame people. I was too quick once myself.",
+      "text": "對。帳上多了一筆，要先問是什麼錢，不可以先抓人。我上次就是算得太快。",
+      "next": "b10"
+    },
+    "b09b": {
+      "type": "line",
+      "speaker": "taffy",
+      "en": "Last year, after his sign went up. Every time people said we were fakes, it was a little bigger the next morning.",
+      "text": "去年。招牌寫上「真老店」以後。每次有人說我們家是假的，隔天早上，它就大一點。",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "en": "\"Let's leave it here tonight, under glass,\" says Nora. Rudy looks back from the door. Taffy's cakes are cold. She wants to sleep in the guest room, to be near her recipe.",
+      "text": "諾拉說，這張紙今天晚上留在桌上，她拿玻璃罩蓋起來。魯迪把自己的食譜捲好，抱在懷裡，他走到門口，又回頭看了一眼。桃麗還站在桌子旁邊，籃子裡的糕都涼了。她說她今天不回去，要睡客房，離那張紙近一點。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "en": "After dark, you go back with Nora, Wood and a lamp. The hall is empty. Drip, drip. Ink is running out from under the glass, and it's getting taller.",
+      "listen": "ink",
+      "text": "天黑以後，你和諾拉拿著有罩子的燈，跟伍德一起回抄寫廳。四十張桌子都空了，只聽見一種很細的聲音，滴，滴。玻璃罩還蓋著，可是墨從罩子底下流出來，沿著桌邊往下，在地上積成一灘，愈來愈高。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "en": "It's eating the words! \"Two bowls of rice flour\" is gone! Now the chestnuts are gone too! Don't eat the chestnuts!",
+      "text": "牠在吃字！「米粉兩碗」不見了！「栗子一碗」也不見了！不可以吃栗子！",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "en": "The ink stands up like a black coat with no face. It holds the recipe tightly. \"It isn't stealing it,\" says Nora. \"It's hiding something.\" You take out the heartstone.",
+      "listen": "hiding",
+      "text": "墨站了起來，披著一件往下滴的黑斗篷，沒有臉。牠用袖子蓋住那張食譜，愈抱愈緊，紙角都彎了。伍德舉著燈站在門口，叫大家後面留一條路。諾拉說，牠看起來不像要偷，像怕給人看見。你握住心石。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "battle",
+      "foe": "ink-wraith",
+      "tune": {
+        "level": 6
+      },
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "en": "The true name is spoken. The black coat goes back into the paper, and the lost words return. The stain becomes one small word. It says \"borrow.\"",
+      "listen": "borrow",
+      "text": "「我是一字，並非汙痕。」真名念完，斗篷一筆一筆收回紙上。米粉回來了，栗子也回來了，最後，巴掌大的墨漬縮成一個字，底下的三行露了出來。那是一個「借」字，左邊站著一個人。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "mend",
+      "prompt": "墨漬底下的字露出來了，有幾處給墨泡得連不起來。照事情的先後，把它接好。",
+      "title": "桃麗外公的字",
+      "cols": 1,
+      "pieces": [
+        "四〇一年寫的那一張，",
+        "沾了蜂蜜，",
+        "給螞蟻搬走半張。",
+        "四〇五年，買新紙重抄。",
+        "少掉的那一半，",
+        "跟對街的師兄借來補。",
+        "做法一個字也沒有改。"
+      ],
+      "explanation": "先有四〇一年的舊紙，沾到蜂蜜，螞蟻才來搬。舊紙剩半張，四〇五年才買新的紙來抄，那時候的紙已經有白石粉了。缺的半張，是跟師兄借的。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "ink-wraith-restored",
+      "en": "I am \"borrow.\" They said this paper was a fake, so I didn't want anyone to see me. But the more I hid, the bigger I got.",
+      "text": "我是「借」。他們說這張是假的，我就想，那不要讓人家看見我好了。我愈蓋，愈大塊。",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "en": "\"Across the street\" can only mean one shop. Nora wakes Taffy, and she comes in with a blanket around her. \"Does Rudy know?\" she asks.",
+      "text": "伍德把那三行念了又念，手指停在「對街的師兄」上面。桃麗家的對街，只有一家店。諾拉去客房把桃麗叫起來，她披著毯子站在桌子前面，看著那個「借」字，問，那魯迪知不知道？沒有人知道他知不知道。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "en": "On May twenty-first, they both come back, each with an apprentice and a basket. Wood asks if chestnuts or honey make anyone sick. Then he cuts the cakes.",
+      "text": "五月二十一日早上，兩個人都來了，還各帶了一個徒弟，一大籃糕。桌子搬到塔門口的大樹底下。伍德先問，誰不能吃栗子，誰不能吃蜂蜜，都沒有，才把糕切開。諾拉把兩張食譜放在糕的後面，一張對一籃。",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "en": "Taffy's cake is soft, and there's a chestnut in every third bite. Rudy's cake is full of chestnuts. The dragon needs one more of each to remember.",
+      "text": "桃麗的糕軟軟的，咬到第三口，牙齒才碰到一塊栗子。魯迪的糕一口咬下去，全部都是栗子，米粉只是把它們黏在一起。小龍各吃了兩塊，然後閉上眼睛，說牠要先回想一下，請再給牠一塊，不然想不起來。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "rudy",
+      "en": "You see? Ours is better! It has tasted just like this since the year 398!",
+      "text": "看吧，還是我們家的好吃！從三九八年到現在，都是這個味道！",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "testify",
+      "speaker": "rudy",
+      "prompt": "魯迪說得很高興，連說了四句。哪幾句，跟紙上寫的對不起來？",
+      "claims": [
+        {
+          "text": "我們家這張紙，是三九八年的舊紙，紙邊有一片葉子。"
+        },
+        {
+          "text": "我們的做法，從第一天到現在都沒有變過。",
+          "evidence": "double",
+          "reply": "四一二年……是我爸爸的字。啊，對，他有一年賣不好，就把栗子加倍。我還跟他吵過，說這樣會賠錢。……我怎麼忘得這麼乾淨？"
+        },
+        {
+          "text": "她家的食譜，跟我們家一點關係也沒有。",
+          "evidence": "across",
+          "reply": "對街的師兄？對街……對街就是我們家啊！那是我阿公？"
+        },
+        {
+          "text": "兩家的糕，今天都是用晒乾的栗子做的。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "double",
+          "title": "魯迪家食譜的最後一行",
+          "quote": "四一二年，栗子加倍。客人說好。"
+        },
+        {
+          "id": "across",
+          "title": "墨漬底下的字",
+          "quote": "跟對街的師兄借來補。"
+        }
+      ],
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "en": "Rudy holds one recipe over the other, up to the sun. The first five lines match. Even the crooked words are crooked in the same way.",
+      "text": "魯迪把自己的食譜拿過來，跟桃麗的疊在一起，對著太陽看。前面五行，一行貼著一行，連寫歪的地方都歪得一樣。他的籃子還抱在手上，抱了一下，放到桌上，放在桃麗的籃子旁邊。那兩個籃子也長得差不多。",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "apprentice",
+      "en": "So Taffy has a newer paper and the older taste. Rudy has the older paper and a newer taste. Which kind of \"old\" are you fighting about?",
+      "text": "所以，桃麗阿姨的紙比較晚，做法是早的。魯迪叔叔的紙比較早，做法是後來改的。……你們要比的，是哪一種老？",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "en": "Nobody answers. Taffy tries Rudy's cake. \"So many chestnuts! Do you lose money on every one?\" \"Yes,\" says Rudy. \"My father said so too.\" Then he tries hers.",
+      "text": "兩個大人都沒有回答。桃麗伸手拿了一塊魯迪的糕，魯迪看著她咬，等她說話。她說栗子放這麼多，做一塊不就虧一塊？魯迪說對，他爸爸也這樣講，所以他們家到現在還沒有發財。說完，換他拿了一塊她的。",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "rudy",
+      "expr": "gentle",
+      "en": "This is how my grandfather's cake tasted. I haven't had it for eighteen years. I thought I was remembering it wrong.",
+      "text": "……這個是我阿公的味道。我十八年沒有吃到了。我一直以為，是我自己記錯。",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "en": "At the other end of the table, nobody is watching the two apprentices. They haven't talked for a year. Now their heads are close together, and their hands are busy.",
+      "listen": "apprentices",
+      "text": "桌子另外一頭，兩個徒弟從剛才就沒有人管。他們一個十四歲，一個十三歲，大人吵了一年，他們也一年沒有講話，今天坐在同一張板凳上，無聊得要命。現在兩個人的頭靠在一起，手在動，背對著大家。",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "en": "I smell a third one! There are two kinds of cake here, but I can smell a third!",
+      "text": "我聞到第三種！有兩種糕，可是我聞到第三種！",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "en": "The two apprentices have put Rudy's chestnuts inside Taffy's soft cake. Half of it is gone already. \"What are you doing?\" shout Taffy and Rudy, at the same time.",
+      "text": "兩個徒弟嚇了一跳，轉過身來。他們把桃麗的糕橫著切開，把魯迪的栗子餡挖出來，夾在中間，又蓋回去。上面軟，中間滿滿都是栗子，切成小塊，已經吃掉一半。桃麗和魯迪一起喊：「你們在做什麼！」喊得一樣大聲。",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "choice",
+      "options": [
+        {
+          "text": "「兩家都把長招牌拆下來，各寫一句自己做得到的實話。」",
+          "next": "e01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-shops-signs"
+            }
+          ]
+        },
+        {
+          "text": "「先不要管招牌。這種新的糕還沒有名字，你們兩個一起取。」",
+          "next": "f01",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q6-shops-cake"
+            }
+          ]
+        }
+      ],
+      "prompt": "喊完，兩個人都伸手拿了一塊，然後就沒有聲音了，因為嘴巴裡有東西。招牌的事，總要有個結果。大家看著你，你說："
+    },
+    "e01": {
+      "type": "narration",
+      "en": "Wood gives them two boards, and he picks short ones on purpose. They write on two sides of the tree. Nora counts to three, and they both show their boards.",
+      "listen": "boards",
+      "text": "伍德借出兩塊短短的木板，一人一塊，故意選短的，寫不下「真正」。兩個人蹲在樹的兩邊寫，寫一個字，偷看對面一眼。桃麗寫好了，用手蓋著。魯迪也蓋著。諾拉喊一、二、三，兩個人才一起把手拿開。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "兩塊很短的招牌",
+      "text": "桃麗寫的是：「味道沒有變。」\n\n魯迪寫的是：「栗子加倍，從四一二年起。」\n\n「你為什麼要寫四一二年？」桃麗說，「你可以寫老店啊，你的紙是真的。」\n\n「紙是我阿公的。」魯迪說，「我每天在做的，是我爸爸的。我寫他的那一年。」\n\n桃麗看看自己那五個字，想要補什麼，板子已經沒有地方了。\n\n舊的長招牌沒有丟，兩個徒弟說要。他們在塔門口借了一張矮桌子，桌腳一高一低，長招牌剛好墊在下面，「真正老店」在左邊，「最早的真正老店」在右邊，墊得很平。桌上鋪一塊格子布，擺的是夾在一起的那種糕。\n\n「叫什麼名字？」第一個客人問。\n\n兩個徒弟互相看，他們只想到要賣，沒有想到名字。\n\n「還沒有。」十四歲的那個說，「先賣沒有名字的，便宜一枚。」\n\n那是他們第一次自己擺攤。十三歲的那個負責收錢，手一直抖，把找的錢多給了人家，又跑出去追回來。半個早上，賣到只剩三塊，桃麗和魯迪站在後面看，看得比自己賣還緊張，想教，又不敢教，兩個人的手都背在後面，自己抓著自己。\n\n「栗子不要壓太碎。」魯迪終於忍不住了。\n\n「牙齒要找得到它。」桃麗說。\n\n說完，兩個人都愣了一下。\n\n傍晚收攤，魯迪先走。走到街口，他停下來等，等桃麗走到了，才開口問她，那個蜂蜜，後來螞蟻有沒有再來過。\n\n「每年夏天都來。」桃麗說，「你們家呢？」\n\n「也來。」魯迪說，「說不定是同一窩。」",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "ending",
+      "endingId": "two-short-signs",
+      "title": "招牌短到寫不下老店",
+      "entry": "桃麗的紙比較新，做法卻是最早的，因為舊紙給螞蟻搬走了，是跟魯迪的阿公借來補的。魯迪的紙很舊，栗子卻加了一倍。滴醋只看得出紙，看不出誰比較老。兩塊招牌都改短，寫的是自己做得到的事。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    },
+    "f01": {
+      "type": "narration",
+      "en": "\"Call it Taffy Cake,\" says Taffy. \"Call it Rudy's Chestnuts,\" says Rudy. They're fighting again! The apprentices take the cake to the other side of the tree.",
+      "text": "桃麗說，叫「桃麗糕」。魯迪說，栗子是他的，應該叫「魯迪栗子」。桃麗說糕是她的。魯迪說那把糕還她。兩個徒弟把剩下的糕抱走，抱到樹的另外一邊，一邊吃，一邊聽，小龍也跟過去，牠說牠在這裡比較中立。",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "第三種糕叫什麼",
+      "text": "名字取了一個早上。\n\n「老桃栗。」桃麗說。\n\n「為什麼妳在前面？」\n\n「那老栗桃。」\n\n「聽起來像水果。」\n\n伍德坐在旁邊記，記了十九個，每一個都有一個人不要。他說照這個樣子，明年春天可以取好。維達送茶出來，把茶放在兩個人中間，說她在廚房都聽得見，你們是要取名字，還是要拆房子？\n\n這時候來了一個買糕的客人，是個趕路的先生。他聞著味道走過來，看見樹下有糕，也看見兩個漲紅了臉的人，嚇得站在三步外。\n\n「老闆，」他很小心地說，「不要吵。」\n\n「好，不要吵，」十四歲的徒弟馬上包了一塊給他，「一塊兩枚。」\n\n客人付了錢，走了。過了一下，後面的人也來了，他只聽到前面那個人說的話，就指著桌子說：「我也要一塊不要吵。」\n\n桃麗和魯迪停下來了。\n\n「這個名字，」魯迪慢慢地說，「我沒有意見。」\n\n「我也沒有。」桃麗說。\n\n那是他們一年來，第一次說一樣的話。伍德在十九個名字的最下面，寫上第二十個，打了一個勾。\n\n布簾由兩個人一起寫。桃麗寫了「不要」，把筆遞過去，魯迪寫「吵」，寫得特別大，因為他說這是最重要的一個字。那天是兩個徒弟第一次自己擺攤，半個早上，賣得只剩三塊。\n\n隔天，街上的人都看見了，桃麗的店和魯迪的店，招牌還沒有拆，可是中間的街上多了一張矮桌子，擺在正中間，不靠哪一邊。量過的，桃麗量一次，魯迪再量一次。\n\n「你靠我這邊了。」桃麗說。\n\n「半根手指頭而已。」\n\n路過的人聽見了，都笑著說：「老闆，兩塊不要吵。」",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "ending",
+      "endingId": "third-cake",
+      "title": "有一種糕叫做不要吵",
+      "entry": "兩家都說自己是老店。桃麗的紙會冒泡，不是假的，是舊紙給螞蟻搬走以後，跟對街借來重抄的。魯迪的紙是真的，做法改過。兩個徒弟把兩種糕夾在一起，客人說老闆不要吵，新的糕就叫這個名字。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        }
+      ]
+    }
+  }
+}

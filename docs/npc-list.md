@@ -5370,7 +5370,7 @@
 <!-- 四年級支線 結束 -->
 
 <!-- 六年級支線 書塔 開始 -->
-## 六年級支線的新人物：書塔（11 人，加 1 位只有名字）
+## 六年級支線的新人物：書塔（15 人，加 1 位只有名字）
 
 ### 泰歐 `teo`
 
@@ -5491,4 +5491,49 @@
 ### 咬袖子的書 `chained-tome-blank`
 
 〈借了三十一年的書〉。書名《一年要做的事》，書背有兩個從前釘鐵鍊的小洞，第四十頁有牛的口水印。名字想起來以後叫「想起名字的書」（`chained-tome-restored`）。圖沿用 `chained-tome`。
+### 送牛奶的阿嬤 `milk-granny`
+
+〈起司招牌寫得太好了〉〈井邊的詩每天多一句〉，主線〈一百份告示〉也提過她。六十四歲，女，1.52 公尺。
+- 臉與髮：晒紅的圓臉，灰白短捲髮，用一條藍格子頭巾包著，下巴有一顆痣
+- 衣著：米白厚襯衫，深藍圍裙，圍裙上有一塊一塊牛奶乾掉的印子，膠底木鞋
+- 隨身物：擦起司用的鹽水小桶和一塊布；拉車的是她家的驢子
+- 姿態與脾氣：不認得字，用耳朵記；有什麼說什麼，被退錢也不生氣，先問人家吃到第幾口
+- 立繪：需要，三種表情（平常、嚇一跳、笑）
+- 地圖：戶外，正面立牌一張（先借用 `bess`）
+- 外觀：`a plain-spoken medieval dairy grandmother of sixty-four, round sunburned face, short curly grey hair under a blue checked kerchief, a mole on her chin, cream shirt, dark blue apron with dried milk stains, wooden shoes, a small bucket and cloth in one hand`
+
+### 等發光的客人 `moon-waiter`
+
+〈起司招牌寫得太好了〉。買了一塊起司，坐在路邊等它發光，等了一夜；後來變成最老的老客人。四十一歲，男，1.79 公尺。
+- 臉與髮：瘦長臉，下垂的眼角，黑髮睡得翹起來一撮
+- 衣著：灰綠長外套，圍巾繞了三圈，褲子上沾著草
+- 隨身物：捲好的毯子，一把溼的傘，用布墊著的一塊圓起司
+- 姿態與脾氣：非常有耐心，說話像怕吵醒東西；不肯說起司的壞話
+- 立繪：需要，三種表情（平常、溫柔、嚇一跳）
+- 地圖：不上地圖
+- 外觀：`a dreamy patient medieval man of forty-one, long thin face, drooping eyes, black hair sticking up on one side, grey-green long coat with grass on it, scarf wound three times, rolled blanket and wet umbrella beside him, gazing at a round orange cheese on a cloth`
+
+### 桃麗 `taffy`
+
+〈兩家都說自己是老店〉。賣栗子糕的，外公傳下來的店。四十九歲，女，1.61 公尺。
+- 臉與髮：心形臉，兩頰很紅，栗色頭髮編成一圈盤在頭上，沾著米粉
+- 衣著：磚紅色上衣，奶油色大圍裙，袖子用布帶綁高
+- 隨身物：蓋著布的蒸糕籃子
+- 姿態與脾氣：聲音大，一急就先拿糕給人吃；知道一件不好意思的事，會一直摳籃子邊
+- 立繪：需要，三種表情（平常、生氣、難過）
+- 地圖：戶外，正面立牌一張（先借用 `apron`）
+- 外觀：`a warm hot-tempered medieval cake seller of forty-nine, heart-shaped face, very red cheeks, chestnut hair braided in a crown dusted with rice flour, brick-red blouse with sleeves tied up, large cream apron, holding a cloth-covered steaming basket`
+
+### 魯迪 `rudy`
+
+〈兩家都說自己是老店〉。對街也賣栗子糕，阿公的紙他摺了又摺，用米糊黏過。五十二歲，男，1.68 公尺。
+- 臉與髮：方下巴，兩道很粗的黑眉毛，頭頂的頭髮很少，兩邊剪得很短
+- 衣著：芥末黃背心，白襯衫，圍裙口袋插著一把木尺
+- 隨身物：另外一籃栗子糕，和一張用油紙包著的食譜
+- 姿態與脾氣：什麼都要量，一點也不肯輸；說到爸爸會停下來
+- 立繪：需要，三種表情（平常、生氣、難過）
+- 地圖：不上地圖
+- 外觀：`a stubborn medieval cake seller of fifty-two, square jaw, very thick black eyebrows, thinning short hair, mustard yellow waistcoat over a white shirt, apron with a wooden ruler in the pocket, holding a basket of chestnut cakes`
+
+同一個寫法的失名者：〈五十一個人搬一車紙〉最前面的一頁（`loose-page-restored`，圖沿用 `loose-page`，頁角磨圓，四個線孔，後面拖半截鐵鍊）；〈兩家都說自己是老店〉找回來的借字（`ink-wraith-restored`，圖沿用 `ink-wraith`）。
 <!-- 六年級支線 書塔 結束 -->

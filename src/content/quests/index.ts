@@ -441,6 +441,7 @@ import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
 import q6BlanketsForBooks from './q6-blankets-for-books.json';
+import q6CheeseLikeTheMoon from './q6-cheese-like-the-moon.json';
 import q6DoctorsHand from './q6-doctors-hand.json';
 import q6DrawABean from './q6-draw-a-bean.json';
 import q6FifthUpFifthDown from './q6-fifth-up-fifth-down.json';
@@ -449,11 +450,15 @@ import q6LeafOnTheBucket from './q6-leaf-on-the-bucket.json';
 import q6LeavesInSpring from './q6-leaves-in-spring.json';
 import q6LentToEveryone from './q6-lent-to-everyone.json';
 import q6MovingCommas from './q6-moving-commas.json';
+import q6NobodyLikesIt from './q6-nobody-likes-it.json';
+import q6OneCartOfPaper from './q6-one-cart-of-paper.json';
 import q6OneLineMore from './q6-one-line-more.json';
 import q6SoupEveryTenDays from './q6-soup-every-ten-days.json';
 import q6SpareBoard from './q6-spare-board.json';
 import q6TenEqualPens from './q6-ten-equal-pens.json';
 import q6TenWrongWords from './q6-ten-wrong-words.json';
+import q6TwoOldShops from './q6-two-old-shops.json';
+import q6VerseByTheWell from './q6-verse-by-the-well.json';
 export const files: readonly unknown[] = [
   m3BankedFire,
   m3BlackWhite,
@@ -897,6 +902,7 @@ export const files: readonly unknown[] = [
   q5WorstDish,
   q5YouAreLate,
   q6BlanketsForBooks,
+  q6CheeseLikeTheMoon,
   q6DoctorsHand,
   q6DrawABean,
   q6FifthUpFifthDown,
@@ -905,9 +911,13 @@ export const files: readonly unknown[] = [
   q6LeavesInSpring,
   q6LentToEveryone,
   q6MovingCommas,
+  q6NobodyLikesIt,
+  q6OneCartOfPaper,
   q6OneLineMore,
   q6SoupEveryTenDays,
   q6SpareBoard,
   q6TenEqualPens,
   q6TenWrongWords,
+  q6TwoOldShops,
+  q6VerseByTheWell,
 ];

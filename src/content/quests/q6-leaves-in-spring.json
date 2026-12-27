@@ -25,7 +25,7 @@
   "solo": true,
   "beats": [
     {
-      "object": "gardener",
+      "object": "stone-bench",
       "at": "a01",
       "until": "b01",
       "objective": "三月三十日早上，老先生舉著掃帚，追著泰歐在院子裡跑。去看看"

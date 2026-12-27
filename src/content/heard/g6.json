@@ -280,6 +280,11 @@
     {"n":370,"at":"q6-fifth-up-fifth-down/a06","en":"The wheels have blocks under them, and the mule is eating grass.","zh":"輪子底下墊著木塊，騾子在吃草。","own":true,"w":["grass","草"],"x":[["bread","麵包"],["fish","魚"],["soup","湯"]]},
     {"n":371,"at":"q6-doctors-hand/a08","en":"Sylvie comes in with some water for the donkey.","zh":"希爾薇帶著要給驢子喝的水走進來。","own":true,"w":["donkey","驢子"],"x":[["hen","母雞"],["dragon","小龍"],["cat","貓"]]},
     {"n":372,"at":"q6-ten-equal-pens/a03","en":"Finn measures them again.","zh":"芬恩又量了一次。","own":true,"w":["measures","量"],"x":[["counts","數"],["washes","洗"],["paints","塗"]]},
-    {"n":373,"at":"q6-spare-board/a03","en":"He can't burn it.","zh":"他捨不得燒它。","own":true,"w":["burn","燒"],"x":[["sell","賣"],["cut","切"],["carry","搬"]]}
+    {"n":373,"at":"q6-spare-board/a03","en":"He can't burn it.","zh":"他捨不得燒它。","own":true,"w":["burn","燒"],"x":[["sell","賣"],["cut","切"],["carry","搬"]]},
+    {"n":374,"at":"q6-one-cart-of-paper/c01","en":"The first bundle is dry and warm.","zh":"第一綁是乾的，熱熱的。","own":true,"w":["dry","乾"],"x":[["heavy","重"],["old","舊"],["small","小"]]},
+    {"n":375,"at":"q6-cheese-like-the-moon/a04","en":"The dragon hides under a cart.","zh":"龍躲到車子底下。","own":true,"w":["hides","躲"],"x":[["sings","唱歌"],["sleeps","睡覺"],["eats","吃東西"]]},
+    {"n":376,"at":"q6-verse-by-the-well/a03","en":"Outside the rail there's a big black stone.","zh":"欄杆外面有一塊黑色的大石頭。","own":true,"w":["stone","石頭"],"x":[["cup","杯子"],["horse","馬"],["lamp","燈"]]},
+    {"n":377,"at":"q6-two-old-shops/a04","en":"The signs keep getting longer.","zh":"招牌一直變長。","own":true,"w":["longer","長"],"x":[["darker","暗"],["cheaper","便宜"],["older","舊"]]},
+    {"n":378,"at":"q6-nobody-likes-it/b01","en":"Now the kitchen is empty, and the jar is full.","zh":"現在廚房空了，罐子滿了。","own":true,"w":["full","滿"],"x":[["hot","燙"],["small","小"],["broken","破"]]}
   ]
 }

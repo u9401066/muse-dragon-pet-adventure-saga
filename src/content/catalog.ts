@@ -499,6 +499,7 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q5-worst-dish","zone":"silent-granary"},
   {"id":"q5-you-are-late","zone":"turnback-reef"},
   {"id":"q6-blankets-for-books","zone":"book-tower"},
+  {"id":"q6-cheese-like-the-moon","zone":"book-tower"},
   {"id":"q6-doctors-hand","zone":"book-tower"},
   {"id":"q6-draw-a-bean","zone":"book-tower"},
   {"id":"q6-fifth-up-fifth-down","zone":"book-tower"},
@@ -507,11 +508,15 @@ export const questZones: readonly { id: string; zone: string; /** 只有主線 *
   {"id":"q6-leaves-in-spring","zone":"book-tower"},
   {"id":"q6-lent-to-everyone","zone":"book-tower"},
   {"id":"q6-moving-commas","zone":"book-tower"},
+  {"id":"q6-nobody-likes-it","zone":"book-tower"},
+  {"id":"q6-one-cart-of-paper","zone":"book-tower"},
   {"id":"q6-one-line-more","zone":"book-tower"},
   {"id":"q6-soup-every-ten-days","zone":"book-tower"},
   {"id":"q6-spare-board","zone":"book-tower"},
   {"id":"q6-ten-equal-pens","zone":"book-tower"},
   {"id":"q6-ten-wrong-words","zone":"book-tower"},
+  {"id":"q6-two-old-shops","zone":"book-tower"},
+  {"id":"q6-verse-by-the-well","zone":"book-tower"},
 ];
 /** 長路上的路邊故事：在哪一條路的第幾個路口 */
 export const roadTales: readonly { id: string; title: string; region: string; stop?: number; station?: string; grade: number; note: string; needs?: readonly string[]; /** 讀完會得到的東西 */ gifts?: readonly string[] }[] = [
