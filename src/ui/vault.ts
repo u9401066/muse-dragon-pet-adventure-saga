@@ -3,6 +3,7 @@ import { levelOf } from '../engine/growth.ts';
 import { packSave } from '../save/carry.ts';
 import { keyOf, stale, type Kept } from '../save/keep.ts';
 import type { SaveData } from '../save/types.ts';
+import { metNoOne } from './met.ts';
 
 const STORE = 'days';
 let opened: Promise<IDBDatabase | null> | null = null;
@@ -36,7 +37,7 @@ export async function keep(save: SaveData, live: readonly string[], now = Date.n
     last.set(book, now);
     const db = await open();
     if (!db) return;
-    const row: Kept = { book, at: save.sync.updatedAt, level: levelOf(save.dragon.xp), stage: save.dragon.stage, place: zone, text: await packSave(save) };
+    const row: Kept = { book, at: save.sync.updatedAt, level: levelOf(save.dragon.xp), stage: save.dragon.stage, unmet: metNoOne(save.progress), place: zone, text: await packSave(save) };
     await done(store(db, 'readwrite').put(row, keyOf(row)));
     const old = stale(await done(store(db, 'readonly').getAll() as IDBRequest<Kept[]>), new Date(now), live);
     for (const k of old) await done(store(db, 'readwrite').delete(k));

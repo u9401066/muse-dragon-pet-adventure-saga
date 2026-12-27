@@ -98,7 +98,7 @@ function Tiles({ h, voiced, done, onChange }: Props<'tiles'> & { voiced: boolean
     <>
       {h.hear && <Listen word={h.hear} id={h.id} hint={h.hint!} letters={need} twin={!!h.twin} on={voiced} done={done} />}
       {h.hear ? <p className="hand-built letters" lang="en" role="status" aria-label={`拼好的：${picked.map((i) => h.tiles[i]).join(' ') || '還沒有'}`}>{Array.from({ length: need }, (_, i) => <i key={i}>{h.tiles[picked[i]!] ?? ''}</i>)}</p> : <p className="hand-built" lang={lang} role="group" aria-label="排好的">
-        {picked.map((i) => <button key={i} type="button" disabled={done} aria-label={`收回 ${h.tiles[i]}`} onClick={() => setPicked(picked.filter((x) => x !== i))}>{h.tiles[i]}</button>)}
+        {picked.map((i) => <button key={i} type="button" data-tap="back" disabled={done} aria-label={`收回 ${h.tiles[i]}`} onClick={() => setPicked(picked.filter((x) => x !== i))}>{h.tiles[i]}</button>)}
         {h.slots ? Array.from({ length: need - picked.length }, (_, i) => <i key={i} />) : null}{h.end && <span>{h.end}</span>}</p>}
       {!done && <div className="hand-tiles" lang={lang}>{h.tiles.map((t, i) => <button key={i} type="button" disabled={picked.includes(i) || picked.length >= need} onClick={() => setPicked([...picked, i])}>{t}</button>)}
         {h.hear && <button type="button" className="undo" lang="zh-Hant" disabled={picked.length === 0} onClick={() => setPicked(picked.slice(0, -1))}>擦掉</button>}</div>}

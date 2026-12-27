@@ -7,4 +7,5 @@ import { homeZone, zones } from './content.ts';
 /** 還沒有旅伴。去過城外的舊存檔早就認識了，不會退回來 */
 export const metNoOne = (p: SaveData['progress']): boolean => unmet(homeZone, p, zones);
 /** 這一本玩到多大了：看小龍長到哪裡；還沒遇見牠就不說 */
-export const farOf = ({ progress, dragon }: SaveData): string => metNoOne(progress) ? '才剛翻開' : `${STAGE_NAME[dragon.stage]} ${levelOf(dragon.xp)} 級`;
+export const JUST = '才剛翻開';
+export const farOf = ({ progress, dragon }: SaveData): string => metNoOne(progress) ? JUST : `${STAGE_NAME[dragon.stage]} ${levelOf(dragon.xp)} 級`;

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'react';
 import { STAGE_NAME } from '../engine/growth.ts';
 import type { Kept } from '../save/keep.ts';
 import { zones } from './content.ts';
-import { farOf } from './met.ts';
+import { farOf, JUST } from './met.ts';
 import { saveFile } from './Take.tsx';
 import { asides, dropAsides, forget, kept, type Aside } from './vault.ts';
 import { packSave, unpackSave } from '../save/carry.ts';
@@ -54,7 +54,7 @@ export function Carry({ slots, onTake, onBack }: { slots: readonly Slot[]; /** �
       {said && <p role="status" className={said.good ? '' : 'note'}>{said.text}</p>}</>}
     {onTake && old.length + raws.length > 0 && <><h3>以前的存檔</h3>
       {old.length > 0 && <p>每一本都會自動留下最近玩過的五天。拿回來會放進空位，不會蓋掉現在的書。</p>}
-      {old.map((k) => <div key={k.book + k.at} className="lift"><p>{when(k.at)}<br />{STAGE_NAME[k.stage]} {k.level} 級　{zones.find((z) => z.id === k.place)?.name ?? '洛恩王國'}</p>
+      {old.map((k) => <div key={k.book + k.at} className="lift"><p>{when(k.at)}<br />{k.unmet ? JUST : `${STAGE_NAME[k.stage]} ${k.level} 級`}　{zones.find((z) => z.id === k.place)?.name ?? '洛恩王國'}</p>
         <button type="button" className="quiet" disabled={busy || empty < 0} onClick={() => void take(k.text)}>拿回來</button></div>)}
       {raws.map((r) => <div key={r.at + r.slot} className="lift"><p>{when(r.at)}<br />第 {r.slot + 1} 本　沒辦法翻開，先收起來的原檔</p>
         <button type="button" className="quiet" onClick={() => saveFile('原檔', r.slot, r.text)}>帶走原檔</button></div>)}

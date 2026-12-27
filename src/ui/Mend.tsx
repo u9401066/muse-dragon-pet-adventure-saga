@@ -32,7 +32,7 @@ export function MendSheet({ zone, save, act, onClose }: { zone: Zone; save: Save
     <div className="row">
       {!fresh && next && coins >= next.coins ? <><button type="button" data-back className="quiet" onClick={onClose}>先不要</button>
         <button type="button" className="go" onClick={give}>出 {next.coins} 枚</button></>
-        : <button type="button" data-back className="go" onClick={onClose}>{fresh ? '去看看' : '回去走走'}</button>}
+        : <button type="button" data-back data-linger={fresh || undefined} className="go" onClick={onClose}>{fresh ? '去看看' : '回去走走'}</button>}
     </div>
   </section>;
 }

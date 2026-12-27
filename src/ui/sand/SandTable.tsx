@@ -154,7 +154,7 @@ export function SandTable({ still, onClose }: { still: boolean; onClose: () => v
       <div className={`sand-aim ${won ? 'won' : ''}`} role="status">{won ? doneLine : goalLine}{!free && <div aria-hidden>{won ? goalLine : doneLine}</div>}</div>
       <p className={`sand-meter ${TWO.includes(task.id) ? 'two' : ''}`}>{meter}</p>
       <div className="sand-box" ref={box}><div>
-        <canvas ref={map} tabIndex={0} role="application" aria-label="沙盤。方向鍵移動，空白鍵推高或挖低" onPointerDown={down} onPointerMove={drag} onPointerUp={up} onPointerCancel={up} onKeyDown={keys} onContextMenu={(e) => e.preventDefault()} />
+        <canvas ref={map} data-tap="sand" data-press tabIndex={0} role="application" aria-label="沙盤。方向鍵移動，空白鍵推高或挖低" onPointerDown={down} onPointerMove={drag} onPointerUp={up} onPointerCancel={up} onKeyDown={keys} onContextMenu={(e) => e.preventDefault()} />
         <p className="sand-lip">{task.id === 'ridge' ? <><span>▼ 左邊</span><span>右邊 ▼</span></> : <span>▼ 水從這裡流出去 ▼</span>}</p>
         <p className="sand-said" role="status">{said.text}</p>
       </div></div>

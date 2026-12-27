@@ -1,7 +1,7 @@
 /** 舊存檔留哪幾份：純規則，不碰瀏覽器（存放在 src/ui/vault.ts，說明在 docs/save-vault.md） */
 import type { DragonStage } from './types.ts';
 
-export interface Kept { /** 哪一本 */ book: string; /** 那天最後一次存檔的時間 */ at: string; level: number; stage: DragonStage; place: string; /** packSave 的文字 */ text: string }
+export interface Kept { /** 哪一本 */ book: string; /** 那天最後一次存檔的時間 */ at: string; level: number; stage: DragonStage; /** 那時候還沒遇見小龍；以前留的沒有記 */ unmet?: boolean; place: string; /** packSave 的文字 */ text: string }
 
 /** 每一本留最近玩過的幾天 */
 export const DAYS = 5;

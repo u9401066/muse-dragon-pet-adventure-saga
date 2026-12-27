@@ -9,6 +9,7 @@ import { calmedIn } from '../engine/trigger.ts';
 import { aheadOf } from './ahead.ts';
 import { completedOf, freshIn, gateHint, viewOf, type Aims } from './aims.ts';
 import { FAR, foes, kingdom, mistOf, zones } from './content.ts';
+import { metNoOne } from './met.ts';
 import { gateOf, home, START, type Overlay } from './flow.ts';
 import { spritesOf } from './sprites.ts';
 import { still } from './motion.ts';
@@ -137,7 +138,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     shown.current = looks(z);
     world!.zone({
       zone: view(z), explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade,
-      restored: solved || !!z.home, alone: unmet(z, progress, zones) || later(z), calmed: calmed(z), opened, at: from, big: big(),
+      restored: solved || !!z.home, alone: unmet(z, progress, zones) || later(z), unmet: metNoOne(progress), calmed: calmed(z), opened, at: from, big: big(),
     });
     explored.current = [...progress.explored[z.id] ?? []];
     inside.current = z; walk.setZone(z); walk.setPlace(null); show(null); walk.setWhere('zone');

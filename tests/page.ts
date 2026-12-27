@@ -9,6 +9,7 @@ class El {
   constructor(readonly ownerDocument: Doc, readonly nodeType: number, readonly nodeName: string) {}
   get tagName() { return this.nodeName; }
   get childNodes() { return this.kids; }
+  get children() { return this.kids.filter((k) => k.nodeType === 1); }
   get firstChild(): El | null { return this.kids[0] ?? null; }
   get lastChild(): El | null { return this.kids.at(-1) ?? null; }
   get nextSibling(): El | null { return this.parentNode?.kids[this.parentNode.kids.indexOf(this) + 1] ?? null; }
@@ -31,6 +32,7 @@ class El {
   focus() { this.ownerDocument.activeElement = this; }
   scrollIntoView() {}
   scrollTo() {}
+  scrollBy() {}
   /** 畫布：什麼都收下，什麼都不畫 */
   getContext(): unknown { const any: unknown = new Proxy(() => undefined, { get: (_, k) => (k === Symbol.toPrimitive ? () => 1 : any), apply: () => any, set: () => true }); return any; }
   /** 只認得標籤、.樣式、[屬性]、[屬性=值]，和用空白隔開的上下層；[inert] 這類照樣算 */
@@ -43,7 +45,9 @@ class El {
     for (const [list, down] of [[[...up].reverse(), true], [up, false]] as const) for (const n of list) for (const [t, f, first] of [...n.hears]) if (!e.stop && t === e.type && first === down) f(e);
     return !e.defaultPrevented;
   }
-  click() { this.dispatchEvent({ type: 'click', target: this, bubbles: true, cancelable: true, defaultPrevented: false, timeStamp: Date.now(), button: 0, isTrusted: true, detail: 1, clientX: 0, clientY: 0, stopPropagation() { this.stop = true; }, preventDefault() { this.defaultPrevented = true; } }); }
+  /** 送出一個事件；沒寫的都照手指點一下 */
+  fire(more: object = {}) { this.dispatchEvent({ type: 'click', target: this, bubbles: true, cancelable: true, defaultPrevented: false, timeStamp: Date.now(), button: 0, isTrusted: true, detail: 1, clientX: 0, clientY: 0, stopPropagation() { this.stop = true; }, preventDefault() { this.defaultPrevented = true; }, ...more }); }
+  click() { this.fire(); }
 }
 class Doc extends El {
   documentElement: El; head: El; body: El; activeElement: El; defaultView: object = {};
@@ -58,16 +62,20 @@ class Doc extends El {
 }
 
 /** 排出 page，交給 walk 去按；做完把借用的名字都還回去 */
-export async function onPage(page: ReactElement, walk: (doc: Document, step: (f: () => void) => Promise<void>) => Promise<void>): Promise<void> {
-  const doc = new Doc(), names = ['window', 'document', 'HTMLIFrameElement', 'CSS', 'IS_REACT_ACT_ENVIRONMENT', 'ResizeObserver', 'Path2D', 'requestAnimationFrame', 'cancelAnimationFrame'] as const, all = globalThis as unknown as Record<string, unknown>, was = names.map((n) => Object.getOwnPropertyDescriptor(globalThis, n));
+export async function onPage(page: ReactElement, walk: (doc: Document, step: (f: () => unknown) => Promise<void>) => Promise<void>): Promise<void> {
+  const doc = new Doc(), names = ['window', 'document', 'HTMLIFrameElement', 'CSS', 'IS_REACT_ACT_ENVIRONMENT', 'ResizeObserver', 'Path2D', 'requestAnimationFrame', 'cancelAnimationFrame', 'getComputedStyle', 'Image'] as const, all = globalThis as unknown as Record<string, unknown>, was = names.map((n) => Object.getOwnPropertyDescriptor(globalThis, n));
   const win = { document: doc, addEventListener() {}, removeEventListener() {}, navigator, HTMLIFrameElement: class {}, getSelection: () => null, event: undefined, matchMedia: () => ({ matches: false }), innerHeight: 844 };
   doc.defaultView = win;
-  for (const [n, v] of Object.entries({ window: win, document: doc, HTMLIFrameElement: win.HTMLIFrameElement, CSS: { escape: (s: string) => s }, IS_REACT_ACT_ENVIRONMENT: true, ResizeObserver: class { observe() {} disconnect() {} }, Path2D: class {}, requestAnimationFrame: (): number => 0, cancelAnimationFrame: (): void => undefined })) Object.defineProperty(all, n, { value: v, configurable: true, writable: true });
-  const { createRoot } = await import('react-dom/client'), root = createRoot(doc.body.appendChild(doc.createElement('main')) as never), step = async (f: () => void) => { await act(async () => { f(); await Bun.sleep(0); }); };
+  for (const [n, v] of Object.entries({ window: win, document: doc, HTMLIFrameElement: win.HTMLIFrameElement, CSS: { escape: (s: string) => s }, IS_REACT_ACT_ENVIRONMENT: true, ResizeObserver: class { observe() {} disconnect() {} }, Path2D: class {}, requestAnimationFrame: (): number => 0, cancelAnimationFrame: (): void => undefined, getComputedStyle: () => ({}), Image: class {} })) Object.defineProperty(all, n, { value: v, configurable: true, writable: true });
+  const { createRoot } = await import('react-dom/client'), root = createRoot(doc.body.appendChild(doc.createElement('main')) as never), step = async (f: () => unknown) => { await act(async () => { await f(); await Bun.sleep(0); }); };
   try { await step(() => root.render(page)); await walk(doc as unknown as Document, step); await step(() => root.unmount()); } finally { names.forEach((n, i) => { if (was[i]) Object.defineProperty(all, n, was[i]!); else delete all[n]; }); }
 }
 
 /** 遊戲的最外層：和 App 一樣接上防連點 */
-export const Phone = ({ children }: { children?: ReactNode }) => createElement('div', { onClickCapture: useSteadyTaps() }, children);
+export const Phone = ({ children }: { children?: ReactNode }) => createElement('div', useSteadyTaps(), children);
 /** 說好手指底下是哪一顆：量不出版面，由測試指定 */
 export const lay = (doc: Document, under: () => Element | null | undefined): void => { (doc as unknown as { under: () => unknown }).under = () => under() ?? null; };
+/** 手指點一下以外的事：程式代按（isTrusted: false）、手指剛碰到（type: 'pointerdown'）、正在捲（type: 'scroll'） */
+export const fire = (el: Element | null | undefined, more: object): void => (el as unknown as El).fire(more);
+/** 用鍵盤按現在停著的那一顆；按 Enter 會連帶按下去 */
+export const key = (doc: Document, name: string): void => { const on = doc.activeElement; fire(on, { type: 'keydown', key: name }); if (name === 'Enter') fire(on, { detail: 0 }); };

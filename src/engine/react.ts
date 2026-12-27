@@ -7,7 +7,7 @@ export type Call = 'baa' | 'meow' | 'woof' | 'cluck' | 'quack' | 'neigh' | 'chir
 export interface Reaction { move: Move; call: Call; /** 連碰三下，小龍會做的事 */ thrice?: string }
 
 /** 路砧的說明裡，動手的是希爾薇：還沒遇見她以前先當成路邊的擺設，不亮，也沒有按鈕（docs/forge.md） */
-export const asleep = (o: Pick<ZoneObject, 'forge'>, alone: boolean): boolean => alone && !!o.forge;
+export const asleep = (o: Pick<ZoneObject, 'forge'>, unmet: boolean): boolean => unmet && !!o.forge;
 
 type Thing = Pick<ZoneObject, 'kind' | 'name' | 'sprite'>;
 /** 動物看名字的最後面：「叫『湯匙』的羊」是羊，「羊圈的木柵」不是 */

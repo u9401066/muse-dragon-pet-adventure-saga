@@ -29,6 +29,8 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
   const box = useRef<HTMLDivElement>(null), touched = useRef(false), timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   /** 看得到最後一句的尾巴 */
   const [low, setLow] = useState(true);
+  /** 按「往下看」捲了幾次；moving：還在捲，再按不算 */
+  const [rolled, setRolled] = useState(0), moving = useRef(false);
   /** 「先聽再看」已經翻開的句子，和剛才念的那一句 */
   const [open, setOpen] = useState<readonly string[]>(lines.slice(0, -1)), [said, setSaid] = useState<string | null>(null);
   const shown = [...lines, ...rest], last = lines.at(-1)!, now = story.nodes[last] as Flow;
@@ -49,7 +51,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
   const settle = () => {
     const el = box.current;
     if (!el) return;
-    setLow(atEnd());
+    moving.current = false; setLow(atEnd());
     const end = el.scrollTop + el.clientHeight + PAD, at = [...el.children].filter((p) => (p as HTMLElement).offsetTop + (p as HTMLElement).offsetHeight <= end).length - 1;
     if (at >= lines.length) onReach(at - lines.length);
   };
@@ -72,7 +74,8 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
 
   const step = () => {
     const el = box.current!;
-    if (!low) el.scrollBy({ top: el.clientHeight * 0.85, behavior: glide() });
+    if (moving.current) return;
+    if (!low) { moving.current = true; setRolled(rolled + 1); el.scrollBy({ top: el.clientHeight * 0.85, behavior: glide() }); soon(); }
     else if (!whole && veiled(last)) setOpen([...open, last]);
     else onNext();
   };
@@ -85,7 +88,8 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
     return <>{mode !== 'zh' && <span lang="en" className={mode === 'en' ? 'en only' : 'en'}>{named(s!.en, desk)}</span>}{mode !== 'en' && text}</>;
   };
   const card = (id: string) => { const w = !silent(story.quest?.hush, story.nodes[id] as Flow) && cardFor(`${story.id}/${id}`, sea, subtitle); return w && <SeaCard of={w} />; };
-  const band = !whole && !foot;
+  // 往下捲一段、捲到底了，都算換了一頁：剛捲好的，第二下不會又翻過去
+  const band = !whole && !foot, page = `${last}/${rolled}/${low}`;
   return (
     <div className="novel">
       {band && <div className="band">{now.type === 'line' && <Face key={now.speaker} large code={faceOf(now.speaker, story.cast)} name={plateOf(now.speaker, story, last, desk.dragon)} expr={now.expr} />}</div>}
@@ -95,7 +99,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
           {said && <button type="button" className="quiet small" onClick={() => say(said, true)}>慢慢聽</button>}
           {!foot && <button type="button" className="quiet small pace" onClick={() => repace(whole ? 'line' : 'whole')}>{whole ? '一句一句' : '整段展開'}</button>}
         </div>
-        <div className={band ? 'scroll tap' : 'scroll'} data-page={band ? last : undefined} ref={box} tabIndex={0} aria-live={band ? 'polite' : undefined} onScroll={soon}
+        <div className={band ? 'scroll tap' : 'scroll'} data-page={band ? page : undefined} ref={box} tabIndex={0} aria-live={band ? 'polite' : undefined} onScroll={soon}
           onPointerDown={() => { touched.current = true; }} onWheel={() => { touched.current = true; }}
           // 插圖晚到會把字往下推，還沒自己捲過就再對一次
           onLoadCapture={() => { if (!touched.current) reveal(last, 'auto'); soon(); }}
@@ -103,7 +107,7 @@ export function Novel({ story, lines, rest, foot, onReach, onNext, onBack }: {
           {shown.map((id, i) => <div key={i} className="told"><Para story={story} id={id} node={story.nodes[id] as Flow} prev={i > 0 ? story.nodes[shown[i - 1]!] : undefined} faces={whole}>
             {words(id)}{heard(id) && <button type="button" className="ear" aria-label="聽這一句" onClick={() => say(id)}><i aria-hidden="true">▶</i></button>}{card(id)}</Para></div>)}
         </div>
-        {foot ? <div className="foot">{foot}</div> : <button type="button" className="go" data-page={last} onClick={step}>{!low ? '往下看' : whole ? '讀完了' : '繼續'}</button>}
+        {foot ? <div className="foot">{foot}</div> : <button type="button" className="go" data-page={page} onClick={step}>{!low ? '往下看' : whole ? '讀完了' : '繼續'}</button>}
       </section>
     </div>
   );

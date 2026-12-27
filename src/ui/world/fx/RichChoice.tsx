@@ -10,6 +10,6 @@ export function RichChoice() {
         <input type="radio" name="rich" checked={value === selected} onChange={() => { setRich(value); choose(value); }} />{label}
       </label>)}
     </fieldset>
-    <p className="soft">夜裡的燈光、水波、雲影和龍息的火星。自動：手機跑不順時會自己關掉。省電：一直關著，比較不會發燙。</p>
+    <p className="soft">夜裡的燈光、水波、雲影和火星。自動：手機跑不順時會自己關掉。省電：一直關著，比較不會發燙。</p>
   </>;
 }

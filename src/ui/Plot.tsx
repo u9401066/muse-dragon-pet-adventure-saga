@@ -42,7 +42,7 @@ export function PlotSheet({ zone, save, act, onClose }: { zone: Zone; save: Save
     {!picked && !said && spare.length > 0 && people.map((g) => <button key={g.name} type="button" className="quiet" onClick={() => { if (act({ type: 'give', zone: zone.id, item: cropItem(spare[0]!.id) })) setSaid(g); }}>
       送一份{spare[0]!.name}給{gentleText(g.name)}</button>)}
     {crop && stage === RIPE && !picked && !said ? <button type="button" className="go" onClick={() => { const c = crop; if (act({ type: 'harvest', zone: zone.id })) { sound.play('chest'); setPicked(c); } }}>收成</button>
-      : <button type="button" data-back className="go" onClick={() => { if (picked || said) { setPicked(null); setSaid(null); } else onClose(); }}>{picked || said ? '好' : '回去走走'}</button>}
+      : <button type="button" data-back data-linger={!!(picked || said) || undefined} className="go" onClick={() => { if (picked || said) { setPicked(null); setSaid(null); } else onClose(); }}>{picked || said ? '好' : '回去走走'}</button>}
   </section>;
 }
 

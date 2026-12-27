@@ -32,12 +32,14 @@ const Act = ({ up, story, onClick, children }: { /** 疊在另一顆的上面 */
 const pats = new Map<string, number>();
 /** 這次開著遊戲和誰說過幾次話；招呼輪流說 */
 const met = new Map<string, number>();
-const helloFrom = (zone: Zone, npc: string, p: SaveData['progress']): string | undefined => {
+export const helloFrom = (zone: Zone, npc: string, p: SaveData['progress']): string | undefined => {
   if (!settledIn(zone, p)) return undefined;
   const key = `${zone.id}/${npc}`, turn = met.get(key) ?? 0; met.set(key, turn + 1);
   // 熟了以後說的話會提到小龍；還沒遇見牠以前，先用平常的招呼
   return greeting(folkAt(zone.id), npc, metNoOne(p) ? { helped: {} } : p, partNow(), turn);
 };
+/** 連碰三下，小龍會做的事。還沒遇見牠，或牠不在身邊，就什麼也不說 */
+export const trick = (thrice: string | undefined, times: number, p: SaveData['progress']): string | undefined => (times === 3 && !metNoOne(p) && dragonSpeaks(p) ? thrice : undefined);
 const lidded = (o: Near, zone: Zone, save: SaveData) => o.kind === 'chest' && !save.progress.opened.includes(`${zone.id}/${o.id}`);
 const nameOf = (near: Near, zone: Zone, save: SaveData) =>
   near.kind === 'gate' ? near.to === 'kingdom' && departure(zone, save.progress).locked ? '出城前還要做什麼？' : near.label
@@ -46,7 +48,7 @@ const nameOf = (near: Near, zone: Zone, save: SaveData) =>
     : lidded(near, zone, save) ? near.buried ? '跟小龍一起挖' : '打開箱子' : `查看${gentleText(near.name)}`;
 
 function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }) {
-  const { shelf: { act }, notice: { tell, cheer }, walk: { world, zone }, trip, story: { resume }, show, pages: { scene: { alone } } } = play;
+  const { shelf: { act }, notice: { tell, cheer }, walk: { world, zone }, trip, story: { resume }, show } = play;
   /** 這一下會讀哪個故事：寫在按鈕上，才分得出是新的一段，還是做完以後的閒聊 */
   const script = scriptAt(quests, zone, near.id, save.progress, zones), quest = quests.find((q) => q.questId === script);
   const story = script && (quest ? `${quest.thread === 'main' ? '主線' : '委託'}〈${quest.title}〉` : '主線') + (save.progress.story[script] ? '接著讀' : '');
@@ -71,7 +73,8 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
     if (echo) {
       world!.zoneScene.touch(near.id, echo.move); sound.play(echo.call);
       const key = `${zone.id}/${near.id}`; pats.set(key, (pats.get(key) ?? 0) + 1);
-      if (echo.thrice && pats.get(key) === 3 && !script && !alone && dragonSpeaks(save.progress)) tell(echo.thrice);
+      const does = script ? undefined : trick(echo.thrice, pats.get(key)!, save.progress);
+      if (does) tell(does);
     }
     if (script) return show(resume(script));
     if (near.id === PLOT) return show({ kind: 'plot' });

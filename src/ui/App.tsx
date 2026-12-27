@@ -138,7 +138,7 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** æª
   const hush = !free || !!book.current?.stuck || wait || guiding || toast || scene.alone || scene.early || near?.kind === 'foe' || (near && near.id === aims?.guide) || !tipped;
 
   return (<DeskContext.Provider value={desk}><EditionContext.Provider value={play.edition}>
-    <main className="phone" data-text={desk.size} onClickCapture={steady} onClick={click}>
+    <main className="phone" data-text={desk.size} {...steady} onClick={click}>
       <div ref={walk.stage} className="stage" />
       {where === 'title' && <Title slots={shelf.slots} where={shelf.backend?.where ?? 'none'} ready={!!world} failed={walk.failed} error={shelf.error}
         onOpen={(i) => { const s = shelf.slots![i]; if (s && 'save' in s) cover.openBook(i, s.save); }} onNew={cover.begin}
