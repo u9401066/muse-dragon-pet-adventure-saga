@@ -1,0 +1,44 @@
+diff --git a/CREDITS.md b/CREDITS.md
+index 598bdbc5..0b4d01d7 100644
+--- a/CREDITS.md
++++ b/CREDITS.md
+@@ -26,3 +26,4 @@ Claude、Codex、Muse 是 AI 協作者。名字與致敬的話由作者在 2026-
+ | 美術 | Codex 與 Muse 以 AI 繪圖工具製作 | 逐檔來源見 [`assets/MANIFEST.md`](assets/MANIFEST.md) |
+ | 劇本與閱讀題 | 本專案原創 | 引用的古典詩文為公版，出處寫在各檔的 `source` |
+ | 題庫 | 自編與授權允許的題庫 | 逐份來源見 [`data/SOURCES.md`](data/SOURCES.md)，授權全文見 [`data/licenses`](data/licenses) |
++| 手札小篆與歸名印 | 維基共享資源[古漢字計畫](https://commons.wikimedia.org/wiki/Commons:Ancient_Chinese_characters)《說文解字》字形 | 六字皆屬公有領域。感謝 Richard Sears、中央研究院與數位圖檔作者，詳見[逐字來源與署名](assets/ui/legacy/README.md) |
+diff --git a/src/ui/FoeBook.tsx b/src/ui/FoeBook.tsx
+index 2ba724f1..6b51eb02 100644
+--- a/src/ui/FoeBook.tsx
++++ b/src/ui/FoeBook.tsx
+@@ -1,3 +1,4 @@
++import { NameSeal } from '../../assets/ui/legacy/Legacy.tsx';
+ /** 失名者圖鑑：叫回真名的看得到全部，只輸過的留下交手線索，沒遇過的只說還有幾種 */
+ import { useState } from 'react';
+ import { BREATH, breathOf } from '../engine/breath.ts';
+@@ -26,7 +27,7 @@ export function FoeBook({ progress }: { progress: SaveData['progress'] }) {
+       {on && <>
+         {(calm || FOES[foe.id]) && <div className="looking short"><Plate key={String(calm)} src={calm ? gentleUrl(foe.id) : FOES[foe.id]![named ? 'restored' : 'blank']} /></div>}
+         <p>{text(foe.intro)}</p>
+-        {named && <><p>{text(foe.restored)}</p>{foe.inscription && <blockquote>{text(foe.inscription)}</blockquote>}</>}
++        {named && <><div style={{display: 'flex', gap: 12, alignItems: 'center'}}><span style={{flexShrink: 0}}><NameSeal size={52} /></span><p>{text(foe.restored)}</p></div>{foe.inscription && <blockquote>{text(foe.inscription)}</blockquote>}</>}
+         <p className="soft">牠是{air.wakes}，缺少的是<b style={{ color: air.color }}>{air.name}</b>。</p>
+         {clue && <p className="soft">交手時記下的：{text(clue)}</p>}
+       </>}</article>; })}
+diff --git a/src/ui/Journal.tsx b/src/ui/Journal.tsx
+index 45a2c06a..df8ce470 100644
+--- a/src/ui/Journal.tsx
++++ b/src/ui/Journal.tsx
+@@ -1,3 +1,4 @@
++import { RubbingBook } from '../../assets/ui/legacy/Legacy.tsx';
+ import { gentleText } from '../../assets/gentle/display.ts';
+ import { available, practiceSet } from '../../assets/gentle/quiz.ts';
+ /** 旅人手札：任務與見聞。見聞收著撿到的文字（書庫短篇，docs/reading.md）、證物、世界的變化、木章與走過的大道 */
+@@ -71,6 +72,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
+       {sea ? sea.fresh.map(row) : <p className="soft">海民也會留下紙頁，寫的是海語。走到靠海的地方，就撿得到。</p>}
+       {sea?.fresh.length === 0 && <p className="soft">海語的紙頁都讀完了。</p>}
+       {done.length > 0 && <details className="done"><summary><b>讀過的</b>　{done.length} 篇</summary>{done.map(row)}</details>}
++      <RubbingBook />
+       <NoteShelf list={notes} onOpen={setSlip} />
+       <SeaShelf save={save} />
+       <h3 id="to-proof">證物</h3>
