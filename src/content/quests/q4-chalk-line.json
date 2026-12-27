@@ -2,7 +2,7 @@
   "questId": "q4-chalk-line",
   "title": "床腳的粉筆線",
   "grade": 4,
-  "curriculum": ["自 INb-II-3", "數 D-4-1", "社 Ac-II-2"],
+  "curriculum": ["自 INb-II-3", "數 D-4-1", "社 Ac-II-2", "國 Bc-II-3", "國 Be-II-4"],
   "thread": "main",
   "act": 7,
   "remark": {"title": "河邊的一級警戒", "kind": "place", "text": "赫姆在床腳畫線看水漲多高，真的河邊也有這種線，叫警戒水位，一共三級。這裡數字越小越嚴重，很多大人都會猜反。三級，河邊的人和車要離開。二級，防汛的人動員起來。水到了一級，縣市政府就會勸住在附近的人搬到安全的地方。所以新聞說「降到三級」是好消息。颱風天看河，請在家裡用螢幕看。", "sketch": ["三級", "二級", "一級", "水尺"], "sources": ["https://data.gov.tw/dataset/36692"]},
