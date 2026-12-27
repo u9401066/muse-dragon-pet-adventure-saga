@@ -73,3 +73,19 @@ export const margin = {
   read: (): string => { try { return localStorage.getItem(MARGIN) ?? ''; } catch { return ''; } },
   write: (text: string): void => { try { if (text) localStorage.setItem(MARGIN, text); else localStorage.removeItem(MARGIN); } catch { /* 存不了就只留在心裡 */ } },
 };
+
+/** 每一本上次存成檔案的時間：只記在這臺裝置，不進存檔。跟著書的代號走，刪掉再開新的一本不會接到舊日期 */
+const FILED = 'dragon-filed', MOST = 12;
+const filedAll = (): Record<string, string> => { try { const v: unknown = JSON.parse(localStorage.getItem(FILED) ?? '{}'); return v && typeof v === 'object' && !Array.isArray(v) ? v as Record<string, string> : {}; } catch { return {}; } };
+export const filed = {
+  /** 幾月幾日；沒有存過是 null。不是今年的才寫年份 */
+  day: (book: string, now = new Date()): string | null => {
+    const at = new Date(filedAll()[book] ?? NaN);
+    return Number.isNaN(at.getTime()) ? null : at.toLocaleDateString('zh-TW', { ...(at.getFullYear() === now.getFullYear() ? {} : { year: 'numeric' }), month: 'long', day: 'numeric' });
+  },
+  note: (book: string, now = new Date()): void => {
+    if (!book) return;
+    const { [book]: _, ...rest } = filedAll();
+    try { localStorage.setItem(FILED, JSON.stringify(Object.fromEntries([...Object.entries(rest), [book, now.toISOString()]].slice(-MOST)))); } catch { /* 沒地方記，檔案照樣存 */ }
+  },
+};
