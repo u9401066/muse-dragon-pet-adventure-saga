@@ -6,7 +6,7 @@
   ],
   "grade": 3,
   "thread": "greywater",
-  "remark": {"title": "風的零到十七級", "kind": "why", "text": "阿嬤替風取名字，氣象署也有一份風的名單，從零級一直排到十七級。零級的時候，煙直直往上走。二級，臉上覺得有風，樹葉會動。三級，樹葉和小樹枝動個不停，旗子飄起來。六級，電線呼呼叫，傘很難撐。這個辦法是兩百多年前一位英國海軍的人蒲福想出來的，不用機器，看東西怎麼動就好。照這樣看，「愛翻書」大概是幾級？站在窗邊，看看樹葉，猜今天的風是幾級。", "sketch": ["煙直直上", "樹葉動", "旗子飄", "撐不住傘"], "sources": ["https://www.cwa.gov.tw/V8/C/K/Encyclopedia/nous/overview-09.txt"]},
+  "remark": {"title": "風的零到十七級", "kind": "why", "text": "阿嬤替風取名字，氣象署也有一份風的名單，從零級一直排到十七級。零級的時候，煙直直往上走。二級，臉上覺得有風，樹葉會動。三級，樹葉和小樹枝動個不停，旗子飄起來。六級，電線呼呼叫，傘很難撐。這個辦法是兩百多年前一位英國海軍的人蒲福想出來的，他看的是船帆；看樹葉和雨傘，是一百年後的人加上去的。不用機器，看東西怎麼動就好。照這樣看，「愛翻書」大概是幾級？站在窗邊，看看樹葉，猜今天的風是幾級。", "sketch": ["煙直直上", "樹葉動", "旗子飄", "撐不住傘"], "sources": ["https://www.cwa.gov.tw/V8/C/K/Encyclopedia/nous/overview-09.txt", "https://www.hko.gov.hk/en/education/weather/meteorology-basics/00112-beaufort-wind-scale.html"]},
   "status": "published",
   "zone": "chime-watch",
   "giver": "守塔的阿嬤",

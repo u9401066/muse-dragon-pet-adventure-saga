@@ -258,7 +258,7 @@
 - 畫面：中間畫一間小屋，裡面排著三個方方的機櫃，上面各有一個圓鐘面，指針指著同一個時間。從小屋拉出幾條細線，分別連到一臺電視、一座機場塔臺、一支電話和一臺電腦。鐘面只畫刻度，不寫數字。
 - prompt: A small laboratory house in cutaway with three cabinet-like atomic clocks showing matching dials without numerals, thin lines radiating out to a television, an airport control tower, a telephone and a computer. One naturalist-notebook sketch, ink and pale watercolour on cream paper, no text.
 
-### ⬜ `s3-008`　漂了一百三十二年的信
+### ⬜ `s3-008`　等了一百三十二年的信
 
 - 故事：〈A Letter in a Bottle〉
 - 標示：1. 從船上丟下去、2. 跟著海水漂、3. 埋在沙子裡、4. 捲起來的紙
@@ -1914,9 +1914,9 @@
 ### ⬜ `e5-003`　留一句話報平安
 
 - 故事：〈只帶兩個字〉
-- 標示：1. 先約好號碼、2. 留下一句話、3. 共用的信箱、4. 家人來聽
-- 畫面：中間畫一個大信箱，信箱口飄著一個空白的對話框。左邊有一支手機，用虛線箭頭把一句話送進信箱；右邊有一臺家用電話和另一支手機，箭頭從信箱出來，送到它們那裡。信箱下面掛著一把鑰匙，代表約好的號碼。
-- prompt: Concept diagram: a large mailbox in the centre holding a blank speech bubble, a mobile phone on the left sending a dotted arrow in, a home telephone and another phone on the right receiving arrows out, a key hanging below. One naturalist-notebook sketch, ink and pale watercolour on cream paper, no text.
+- 標示：1. 約好會合的地方、2. 外縣市的親戚、3. 說一句「我沒事」、4. 請大人先裝好
+- 畫面：一張攤開的簡單社區圖，上面一棵大樹畫了小圈，是約好會合的地方。圖的左邊有一支手機，螢幕空白，虛線連到遠處山另一邊的一棟小房子，那是親戚家；虛線中間飄著一個空白的對話框。圖的右下角放著另一支比較大的手機，旁邊擺一副眼鏡。所有螢幕和對話框都不寫字。
+- prompt: Naturalist-notebook ink and light watercolor sketch, a simple hand-drawn neighbourhood map with one big tree circled as a meeting place, a mobile phone with a blank screen on the left sending a dotted line over hills to a small distant house, a blank speech bubble on the line, a second larger phone beside a pair of spectacles in the lower right, no people, no text in image
 
 ### ⬜ `m3-blank-column`　船身上寫著家在哪裡
 
@@ -1967,10 +1967,10 @@
 - 畫面：房子的切面圖：左邊屋外空地上放著一個有紅炭的爐子，煙往天上散；右邊是陽臺，牆上掛著一臺沒有商標的熱水器，窗子打開，箭頭表示空氣流過去，沒有掛衣服擋住。標示指到炭爐、窗、熱水器、通風箭頭。
 - prompt: Naturalist-notebook ink and light watercolor sketch, cutaway of a small house: a charcoal brazier glowing outside in the open yard with smoke drifting away, a balcony with an unbranded gas water heater, open windows and arrows showing fresh air flowing through, no people, no text in image
 
-### ⬜ `m5-snowbound`　三天份的準備
+### ⬜ `m5-snowbound`　避難包裡放什麼
 
 - 故事：〈大雪封山〉
-- 標示：1. 三天的水、2. 罐頭餅乾、3. 手電筒、4. 保暖衣物
+- 標示：1. 裝水的瓶子、2. 罐頭餅乾、3. 手電筒、4. 保暖衣物
 - 畫面：把一個打開的背包放在中間，裡面要裝的東西在四周排開，用虛線連到背包：幾瓶水、罐頭和餅乾、手電筒和收音機、摺好的毛衣、小藥盒。所有包裝空白沒有商標。標示指到水、罐頭餅乾、手電筒、保暖衣物。
 - prompt: Naturalist-notebook ink and light watercolor sketch, an open backpack in the center with its contents laid out around it linked by dotted lines: water bottles, plain cans and crackers, flashlight and small radio, folded sweater, little medicine box, all unlabeled, no people, no text in image
 

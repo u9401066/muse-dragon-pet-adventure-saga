@@ -9,7 +9,7 @@
   "grade": 3,
   "thread": "main",
   "act": 3,
-  "remark": {"title": "一英里是一千步", "kind": "word", "text": "用腳步量路，兩千年前的羅馬人就在做。他們從左腳踩下去算起，等左腳再踩下去，才算一步，等於我們的兩步。這樣走一千步，就是一「哩」。英文的 mile，就是從拉丁文的「一千步」來的。臺灣的公路用公里，路邊的里程牌告訴你，離這條路的起點有多遠。想量路不必等馬來：從教室走到操場，你要走幾步？換老師來走，數字會變多還是變少？", "sketch": ["左腳", "右腳", "羅馬一步", "里程石"], "sources": ["https://www.merriam-webster.com/dictionary/mile", "https://en.wikipedia.org/wiki/Mile", "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"]},
+  "remark": {"title": "一英里是一千步", "kind": "word", "text": "用腳步量路，兩千年前的羅馬人就在做。他們從左腳踩下去算起，等左腳再踩下去，才算一步，等於我們的兩步。這樣走一千步，就是羅馬人的一「哩」，比現在的一哩短一點。英文的 mile，就是從拉丁文的「一千步」來的。臺灣的公路用公里，路邊的里程牌告訴你，離這條路的起點有多遠。想量路不必等馬來：從教室走到操場，你要走幾步？換老師來走，數字會變多還是變少？", "sketch": ["左腳", "右腳", "羅馬一步", "里程石"], "sources": ["https://www.merriam-webster.com/dictionary/mile", "https://en.wikipedia.org/wiki/Mile", "https://law.moj.gov.tw/LawClass/LawAll.aspx?PCode=K0040014"]},
   "status": "published",
   "zone": "crossroads-inn",
   "giver": "老信使",

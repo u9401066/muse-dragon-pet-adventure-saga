@@ -72,8 +72,8 @@
   "prompt": "Four-step diagram: a pot of thick black paste beside pine soot and lumps of glue; a hammer beating a soft black lump; an open carved wooden mould holding an ink stick; rows of ink sticks drying slowly on a shaded rack, sun kept outside the window. One naturalist-notebook sketch, ink and pale watercolour on cream paper, no text."
  },
  "e5-003": {
-  "draw": "中間畫一個大信箱，信箱口飄著一個空白的對話框。左邊有一支手機，用虛線箭頭把一句話送進信箱；右邊有一臺家用電話和另一支手機，箭頭從信箱出來，送到它們那裡。信箱下面掛著一把鑰匙，代表約好的號碼。",
-  "prompt": "Concept diagram: a large mailbox in the centre holding a blank speech bubble, a mobile phone on the left sending a dotted arrow in, a home telephone and another phone on the right receiving arrows out, a key hanging below. One naturalist-notebook sketch, ink and pale watercolour on cream paper, no text."
+  "draw": "一張攤開的簡單社區圖，上面一棵大樹畫了小圈，是約好會合的地方。圖的左邊有一支手機，螢幕空白，虛線連到遠處山另一邊的一棟小房子，那是親戚家；虛線中間飄著一個空白的對話框。圖的右下角放著另一支比較大的手機，旁邊擺一副眼鏡。所有螢幕和對話框都不寫字。",
+  "prompt": "Naturalist-notebook ink and light watercolor sketch, a simple hand-drawn neighbourhood map with one big tree circled as a meeting place, a mobile phone with a blank screen on the left sending a dotted line over hills to a small distant house, a blank speech bubble on the line, a second larger phone beside a pair of spectacles in the lower right, no people, no text in image"
  },
  "m3-banked-fire": {
   "draw": "切面圖：石頭爐膛從中間剖開，看得到厚厚一層灰底下藏著一小堆紅炭。左上角一個小圈，畫一口正在搖的晚鐘。標示依序指到鐘、灰層、灰底下的紅炭、靠在爐邊的小鏟子。",
