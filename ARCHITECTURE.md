@@ -35,7 +35,9 @@ tests/          # 規則與內容測試
 - 例外只有 `save/types.ts`：存檔的型別與欄位名稱，`engine` 可以讀。
 - 執行期不可循環引用。
 - `engine`、`save` 不碰 `window`、`document`、`localStorage`；時間由呼叫端傳入。
+- `assets/` 的新資料夾只放圖和 `sheet.ts`，不再加新的程式夾；遊戲不引用 `assets/ref/`。現況與搬家步驟見 [`docs/audit-structure.md`](docs/audit-structure.md)。
 - 上面幾條由 `tests/architecture.smoke.ts` 檢查，違反就擋提交。
+- `bun run modules` 列出哪些程式會進遊戲、哪些沒人用；後面加檔案路徑，可以看它被誰用到。
 
 **一個動作怎麼走：** 畫面送出 `GameAction` → `save/actions.ts` 結算出新存檔（拒絕會附理由）→ `Book` 排隊寫入。Muse space 用同一份 `actions.ts` 在伺服器重算，所以畫面不能自己加金幣。
 

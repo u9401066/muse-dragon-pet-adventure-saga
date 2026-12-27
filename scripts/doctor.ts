@@ -1,0 +1,149 @@
+#!/usr/bin/env bun
+/**
+ * 健康檢查：bun run doctor。素材、劇本、地圖、圖包一次看完，約半分鐘，只讀不改。
+ * 分「一定要修」（孩子會看到，或打包會壞）和「要看一下」。--list 列出每一筆。
+ * 原有的檢查直接拿來跑（CHECKS、scripts/check-quests.ts、assets/ref/scene-check071/scan.ts），這裡只補它們沒看的，再把結果翻成白話。
+ */
+import { existsSync, mkdtempSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { faceless, faultOf, idle, MB, registered, root, scanned, sharedFaces, speeches, unnamed, wiring, type Scan } from './assets.ts';
+import { artIndex, bankIndex, indexOf, LISTS } from './list-content.ts';
+
+/** what：發生什麼事；at：在哪裡；fix：怎麼修 */
+export interface Finding { must: boolean; what: string; at: string[]; fix: string }
+
+/** 現有的檢查：檔名 → 壞了代表什麼、怎麼修。痕跡、名字石與菜圃的擺放，check-quests 已經一起看了 */
+const CHECKS: Record<string, readonly [what: string, fix: string]> = {
+  content: ['劇本、題庫、物品或對手的資料寫錯', '照下面寫的檔名與欄位改，再執行 bun run content'],
+  zone: ['地圖有問題：走不到、門通錯地方，或目標不見了', '改 src/content/maps/ 裡那張地圖'],
+  objects: ['地圖上有東西沒有圖或沒有話說，或場景物件總表過期', '先執行 bun run objects；還有的話，補圖或改 sprite'],
+  packs: ['分包有問題：目錄過期、同一張圖進了兩包，或圖太多', '先執行 bun run content；還有的話，看 scripts/art-packs.ts'],
+  faces: ['有人沒有臉、沒有立牌，或用了別人的臉', '在 src/ui/art.ts 的 PEOPLE 把名字對到他自己的代號；圖還沒畫就寫進 docs/npc-list.md'],
+  font: ['有字不在字型裡，畫面會缺字或變成別的字體', '執行 python3 scripts/fonts/subset.py；標題、真名、書頁與署名再執行 scripts/fonts/faces.py'],
+  reading: ['書庫的文章或題目有問題', '改 src/content/readings/ 裡那一篇'],
+  notes: ['手札小註的題目重複，或手稿圖的標示對不上', '改小註，或 assets/notes/marks.json'],
+  opening: ['開場動畫的圖或時間對不上', '看 src/ui/Opening.tsx'],
+  voice: ['錄音和台詞對不上', '看 assets/voice/register.ts'],
+  layout: ['樣式表會讓字被切到', '照下面寫的樣式改'],
+  streets: ['街景的房子擋到路、門口或任務', '執行 bun run scripts/streets.ts 重排，或改 src/content/maps/streets/'],
+};
+const plain = (s: string) => s.replace(/\u001b\[[0-9;]*m/g, '');
+
+/** 把 bun test 的輸出翻成白話：哪一項壞了、實際拿到什麼 */
+export function failures(text: string): Finding[] {
+  const out: Finding[] = [];
+  let file = '', notes: string[] = [];
+  for (const line of plain(text).split('\n')) {
+    const head = /(?:^|\/)([\w-]+)\.smoke\.ts:$/.exec(line);
+    if (head) { file = head[1]!; notes = []; continue; }
+    if (/^\(pass\)/.test(line)) { notes = []; continue; }
+    const got = /^\+\s+(.*[^\s[\]{},].*)$/.exec(line)?.[1] ?? /^(?:error: (?!expect\()|Received: )(.*)$/.exec(line)?.[1];
+    if (got && !/^(\d+|Received\s+\+.*)$/.test(got)) notes.push(got.trim().replace(/,$/, ''));
+    // 超時寫在失敗的下一行：是電腦忙，不是遊戲壞
+    if (/timed out after/.test(line) && out.length) out.push({ must: false, what: '電腦太忙，這一項沒有檢查完', at: [/（(.*)）$/.exec(out.pop()!.what)?.[1] ?? file], fix: `等一下執行 bun test ./tests/${file}.smoke.ts` });
+    const failed = /^\(fail\) (.*?)(?: \[[\d.]+ms\])?$/.exec(line);
+    if (!failed) continue;
+    const [what, fix] = CHECKS[file] ?? ['檢查沒有通過', `執行 bun test ./tests/${file}.smoke.ts 看細節`];
+    out.push({ must: true, what: `${what}（${failed[1]}）`, at: notes.length ? notes : [`tests/${file}.smoke.ts`], fix });
+    notes = [];
+  }
+  return out;
+}
+async function run(cmd: string[]): Promise<{ text: string; ok: boolean }> {
+  const p = Bun.spawn(cmd, { cwd: root, stdout: 'pipe', stderr: 'pipe', env: { ...process.env, NO_COLOR: '1' } });
+  const [a, b] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text()]);
+  return { text: `${a}\n${b}`, ok: await p.exited === 0 };
+}
+async function tested(names: readonly string[], only?: string): Promise<Finding[]> {
+  const { text, ok } = await run(['bun', 'test', '--timeout', '60000', ...(only ? ['-t', only] : []), ...names.map((n) => `./tests/${n}.smoke.ts`)]), found = failures(text);
+  return ok || found.length ? found : [{ must: true, what: '檢查自己跑不起來，多半是有檔案不見了或寫壞了', at: plain(text).split('\n').filter((l) => /error|Cannot find/i.test(l)).slice(0, 5), fix: '先執行 bun run typecheck' }];
+}
+/** 走路、擺放、觸發：scripts/check-quests.ts 已經會說人話，也會建議搬到哪裡 */
+async function walked(): Promise<Finding[]> {
+  const { text, ok } = await run(['bun', 'run', 'scripts/check-quests.ts']), lines = text.split('\n'), out: Finding[] = [];
+  lines.forEach((l, i) => { if (l.startsWith('✗ ')) out.push({ must: true, what: '任務或地圖走不通', at: [l.slice(2)], fix: /^\s+→ (.*)/.exec(lines[i + 1] ?? '')?.[1] ?? '照這一行改任務檔' }); });
+  return ok || out.length ? out : [{ must: true, what: '任務總檢查跑不起來', at: lines.filter((l) => /error/i.test(l)).slice(0, 5), fix: '執行 bun run quests 看細節' }];
+}
+
+/** 自動產生的清單和資料夾對不上：圖放進來了遊戲不知道，或圖刪了清單還在 */
+export function stale(): Finding[] {
+  const out: Finding[] = [], read = (f: string) => readFileSync(`${root}/${f}`, 'utf-8');
+  const links = (text: string) => new Set([...text.matchAll(/from '\.\.\/\.\.\/([^']+)'/g)].map((m) => m[1]!)), was = links(read('src/ui/art-list.ts')), now = links(artIndex());
+  const fresh = [...now].filter((f) => !was.has(f)), gone = [...was].filter((f) => !now.has(f));
+  if (fresh.length) out.push({ must: true, what: '圖已經放進資料夾，遊戲還不知道，畫面不會出現', at: fresh, fix: '執行 bun run content' });
+  if (gone.length) out.push({ must: true, what: '清單上有這張圖，檔案卻不見了，打包會失敗', at: gone, fix: '檔案是誤刪就救回來；真的不要就執行 bun run content' });
+  const lists = [...LISTS.map((d) => [`src/content/${d}/index.ts`, indexOf(d)] as const), ['src/content/banks.ts', bankIndex()] as const].filter(([f, text]) => read(f) !== text).map(([f]) => f);
+  if (lists.length) out.push({ must: true, what: '新增或刪掉了內容檔，載入清單還是舊的', at: lists, fix: '執行 bun run content' });
+  return out;
+}
+const pages = (dir: string): string[] => [...new Bun.Glob('**/*.{js,css,json}').scanSync(dir)];
+/** 打包好的網站：程式裡寫的每一張圖都真的在 */
+export function built(dir = 'dist/web'): Finding[] {
+  if (!existsSync(`${root}/${dir}/index.html`)) return [];
+  const lost = new Map<string, string>();
+  for (const f of pages(`${root}/${dir}`)) for (const m of readFileSync(`${root}/${dir}/${f}`, 'utf-8').matchAll(/["'(](?:\.\/)?(img\/[^"'()?\s]+\.(?:webp|mp3|woff2|ttf))/g)) if (!existsSync(`${root}/${dir}/${m[1]!}`)) lost.set(m[1]!, f);
+  return lost.size ? [{ must: true, what: `打包好的網站（${dir}）少了檔案，出版後那張圖會消失`, at: [...lost].map(([to, from]) => `${to}（${from} 要用）`), fix: '重跑 bun run web，還是少就先不要出版' }] : [];
+}
+
+const LIMIT = { ask: 800 * MB, stop: 900 * MB };
+/** 會放上網站的部分：接了線的圖音字型，加上程式與內容約 31 MB（docs/audit-assets.md 的量測） */
+const CODE = 31 * MB;
+/** scan 是 null 表示圖的清冊沒跑成，只看其他的 */
+export function ours(scan: Scan | null): { found: Finding[]; site: number; /** 有代號、還在等圖的人，不算問題 */ waiting: string[] } {
+  const said = speeches(), { used, broken } = wiring(), rows = registered(), out: Finding[] = [], images = scan?.images ?? [];
+  const add = (must: boolean, what: string, at: readonly string[], fix: string) => { if (at.length) out.push({ must, what, at: [...at], fix }); };
+  const game = images.filter((a) => !a.file.startsWith('assets/ref/') || used.has(a.file));
+  const site = [...used].reduce((n, f) => n + statSync(`${root}/${f}`).size, CODE);
+
+  add(true, '程式要用的檔案不存在', broken.map((b) => `${b.from} 要用 ${b.to}`), '把檔案補回來，或拿掉那一行引用');
+  add(true, '檔案壞了，畫面會破圖或沒有聲音', [...[...used].flatMap((f) => { const fault = faultOf(f, readFileSync(`${root}/${f}`)); return fault ? [`${f}：${fault}`] : []; }), ...images.filter((a) => a.alert === '檔頭異常').map((a) => `${a.file}：不是真的 WebP`)], '從交件的分支重新拿一次原檔');
+  add(true, '說話的人在畫面上是英文代號，不是名字', unnamed(said).map((l) => `${l.file} 的 ${l.node}：${l.speaker}${l.want ? `，要在 cast 補 "${l.speaker}": "${l.want}"` : ''}`), '在那個檔案的 cast 補上中文名字');
+  if (site > LIMIT.stop) add(true, '整站超過 900 MB，publish-web 會停下來', [`${Math.round(site / MB)} MB`], '先問主人怎麼處理，不可以自己縮圖或刪圖');
+  else if (site > LIMIT.ask) add(false, '整站超過 800 MB，快到上限', [`${Math.round(site / MB)} MB`], '告訴主人，由主人決定');
+
+  add(false, '同一篇裡，兩個名字用同一張臉', sharedFaces(said).map((f) => `${f.file}：${f.names.join('、')} 都是 ${f.code}`), '是同一個人就不必改；不是的話，在 src/ui/art.ts 的 PEOPLE 分開');
+  add(false, '圖和登記的指紋不同，可能換了圖沒有重新登記', game.filter((a) => rows.get(a.file) && rows.get(a.file) !== a.sha).map((a) => a.file), '看過新圖沒問題，就更新 assets/MANIFEST.md 那一列');
+  add(false, 'MANIFEST 有登記，檔案不在', [...rows.keys()].filter((f) => !existsSync(`${root}/${f}`)), '檔案搬家就改那一列；誤刪就救回來');
+  add(false, '遊戲在用，MANIFEST 沒有登記來源', game.filter((a) => used.has(a.file) && !rows.has(a.file)).map((a) => a.file), '在 assets/MANIFEST.md 補一列，寫清楚來源');
+  const lone = idle(said);
+  for (const why of new Set(lone.map((i) => i.why))) add(why === '沒有名字對到這張臉', `圖畫好了，遊戲沒有用到：${why}`, lone.filter((i) => i.why === why).map((i) => i.file), '先查是不是忘了接；確定不用再問主人，不要直接刪');
+  add(false, '圖放在 assets，沒有接進遊戲', game.filter((a) => !used.has(a.file) && !a.file.startsWith('assets/maps/stamps/')).map((a) => a.file), '還要用就接上；只是參考圖就搬到 assets/ref/');
+  add(false, '兩個檔名，內容一模一樣', (scan?.same ?? []).map((v) => v.join(' ＝ ')), '確認是不是交錯圖；故意共用可以不改');
+  add(false, '圖的尺寸或容量和規格不同', images.filter((a) => a.alert && a.alert !== '檔頭異常').map((a) => `${a.file}：${Math.round(a.bytes / 1024)} KB`), '看過畫面清楚就不必改；下一次重畫時照規格出圖');
+  add(false, '審圖的人說還要再看', images.filter((a) => a.state === 'review').map((a) => `${a.file}：${a.note}`), '照意見改，再重新審一次');
+  add(false, '審過以後又換了圖', images.filter((a) => a.state === 'image-changed').map((a) => a.file), '看一次新圖，照 assets/ref/art-review070/README.md 重簽');
+  add(false, '審過的圖不見了', scan?.lost ?? [], '誤刪就救回來；真的不要，就拿掉審查紀錄');
+  const none = [...faceless(said)];
+  add(false, '說話的人沒有代號，圖交來也接不上，現在顯示姓名第一個字', none.filter(([, p]) => !p.code).map(([n, p]) => `${n}（${p.script}）`), '在 src/ui/art.ts 的 PEOPLE 加上代號，並寫進 docs/npc-list.md');
+  return { found: out, site, waiting: none.filter(([, p]) => p.code).map(([n, p]) => `${n} ${p.code}`) };
+}
+/** 圖的清冊與每個場景的擺位：Codex 的 scan.ts，約 9 秒。報表寫在暫存資料夾，看完就刪 */
+async function album(): Promise<Scan | string> {
+  const dir = mkdtempSync(`${tmpdir()}/doctor-`);
+  try {
+    const { text, ok } = await run(['bun', 'assets/ref/scene-check071/scan.ts', dir]);
+    return ok ? scanned(dir) : text.split('\n').find((l) => /error/i.test(l)) ?? '沒有說原因';
+  } finally { rmSync(dir, { recursive: true, force: true }); }
+}
+
+const SHOW = 4, SHOW_MUST = 20;
+const most = (f: Finding, all: boolean) => (all ? Infinity : f.must ? SHOW_MUST : SHOW);
+export function print(found: readonly Finding[], all = false): string {
+  const part = (title: string, list: readonly Finding[]) => (list.length ? [`\n${title}（${list.length} 件）`, ...list.flatMap((f, i) => [
+    `${i + 1}. ${f.what}${f.at.length > 1 ? `，共 ${f.at.length} 筆` : ''}`,
+    ...f.at.slice(0, most(f, all)).map((a) => `     ${a}`), ...(f.at.length > most(f, all) ? [`     ……還有 ${f.at.length - most(f, all)} 筆（加 --list 全部列出）`] : []),
+    `   怎麼修：${f.fix}`])] : []);
+  return [...part('一定要修', found.filter((f) => f.must)), ...part('要看一下', found.filter((f) => !f.must))].join('\n');
+}
+
+if (import.meta.main) {
+  const began = performance.now(), names = Object.keys(CHECKS), rest = names.filter((n) => n !== 'streets');
+  // 三組一起跑，四核心的電腦約半分鐘。街景只看排好的結果；重排全國要多花十五秒，改排法時提交前會跑
+  const later = [walked(), tested(['streets'], '背景房屋|間數|代號都有圖|路人不擋路'), tested(rest)], scan = await album(), { found, site, waiting } = ours(typeof scan === 'string' ? null : scan);
+  if (typeof scan === 'string') found.push({ must: true, what: '圖的清冊跑不起來', at: [scan], fix: '執行 bun assets/ref/scene-check071/scan.ts 看細節' });
+  const all = [...stale(), ...built(), ...found, ...(await Promise.all(later)).flat()], must = all.filter((f) => f.must).length;
+  if (all.length) console.log(print(all, process.argv.includes('--list')));
+  if (process.argv.includes('--list') && waiting.length) console.log(`\n還在等圖、先顯示姓名第一個字的人（${waiting.length}）\n     ${waiting.join('、')}`);
+  console.log(`\n${must ? `✗ 有 ${must} 件一定要修` : '✓ 沒有一定要修的'}。還在等臉的有 ${waiting.length} 人，整站約 ${Math.round(site / MB)} MB（上限 900），${Math.round((performance.now() - began) / 1000)} 秒`);
+  if (must) process.exitCode = 1;
+}

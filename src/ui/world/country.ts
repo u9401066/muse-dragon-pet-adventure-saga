@@ -1,5 +1,5 @@
 import { decks } from '../../../assets/map/crossings070/deck.ts';
-import { inkedCanvas, lettered, mapFont } from '../../../assets/map/lettering.ts';
+import { inkedCanvas, lettered, mapFont } from './lettering.ts';
 import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
 import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
 import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';

@@ -1,5 +1,5 @@
 import type Phaser from 'phaser';
-import { fixedCanvas } from './kingdom048/edge.ts';
+import { fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
 
 /** Canvas 不會跟著 CSS 的字型載入重畫。地名用芫荽，小標籤跟介面。 */
 const fallback = { kai: "'Kai Game', 'BiauKai', 'DFKai-SB', serif", sans: "'Round Game', system-ui, 'PingFang TC', 'Noto Sans TC', 'Microsoft JhengHei', sans-serif" };

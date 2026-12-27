@@ -21,7 +21,7 @@
   "needs": [
     "done:m4-walking-beam"
   ],
-  "cast": {
+  "cast": { "evan": "艾文",
     "cook": "伙房的大嬸",
     "quinn": "昆恩",
     "hunt": "杭特",

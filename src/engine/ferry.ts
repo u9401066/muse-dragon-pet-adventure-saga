@@ -2,13 +2,14 @@
 import { SCALE, type Pt, type Realm } from './realm.ts';
 
 interface Pier { x: number; y: number; angle: number; destination: string }
+const bayOf = (realm: Realm) => realm.k.regions.findIndex((r) => r.id === 'three-lamps');
 const cached = new WeakMap<Realm, readonly Pier[]>();
 
 /** 沿實際航線找陸海交界，船頭朝海。兩座小島在航線旁，不在主航線上。 */
 export function seaStops(realm: Realm) {
   const existing = cached.get(realm);
   if (existing) return existing;
-  const { pts } = realm.ways[4]!, { stops } = realm.k.regions[4]!;
+  const { pts } = realm.ways[bayOf(realm)]!, { stops } = realm.k.regions[bayOf(realm)]!;
   const piers: Pier[] = [];
   let onLand = realm.isLand(...pts[0]!);
   for (let i = 1; i < pts.length; i++) {
@@ -55,7 +56,7 @@ export class Boarding {
     const crossing = { ...next };
     next.x = x; next.y = y;
     if (this.waiting || (this.declined && !goal)) return;
-    const bay = realm.k.regions[4]!;
+    const bay = realm.k.regions[bayOf(realm)]!;
     const target = goal && [...bay.stops, ...realm.stations].find(s => s.at[0] === goal[0] && s.at[1] === goal[1]);
     const island = realm.stations.find(s => s.isle && Math.hypot(x - s.isle[0], y - s.isle[1]) < 9);
     const distance = (p: Pier) => Math.hypot(x * SCALE - p.x, y * SCALE - p.y);

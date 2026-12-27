@@ -15,7 +15,7 @@
   "needs": [
     "done:m7-three-days"
   ],
-  "cast": {
+  "cast": { "linnie": "林妮",
     "glenn": "葛蘭",
     "elaine": "伊蓮",
     "maree": "瑪芮",

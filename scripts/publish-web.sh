@@ -5,6 +5,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 [ -f dist/web/index.html ] || { echo '先執行 bun run web'; exit 1; }
 [ -z "$(git status --porcelain -uno)" ] || { echo '還有沒提交的改動'; exit 1; }
+# 有一定要修的就不出版（docs/audit-assets.md）
+bun run doctor || { echo '先修好「一定要修」的，再出版'; exit 1; }
 # 主人 2026-12-27 定：整站大小上限 900 MB～1 GB，接近時先告訴主人，由主人決定怎麼處理
 size=$(du -sm --apparent-size dist/web | cut -f1); echo "整站 $size MB（上限 900 MB）"
 [ "$size" -lt 900 ] || { echo '到上限了，先問主人怎麼處理'; exit 1; }

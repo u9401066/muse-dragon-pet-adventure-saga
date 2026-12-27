@@ -1,4 +1,4 @@
-import { mapFont } from '../../map/lettering.ts';
+import { mapFont } from '../../../src/ui/world/lettering.ts';
 import { WIDTH, roadY, branches, SPEED } from './route.ts';
 import {exploredDepths,reveal,mist} from './mist.ts';
 import { drawTerrain } from './terrain.ts';

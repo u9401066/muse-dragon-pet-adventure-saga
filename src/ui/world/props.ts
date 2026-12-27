@@ -1,4 +1,4 @@
-import { inkedCanvas, mapInk } from '../../../assets/map/lettering.ts';
+import { inkedCanvas, mapInk } from './lettering.ts';
 import { neighbour, neighbours } from '../../../assets/map/town048/people.ts';
 /**
  * 小地圖立牌登記表：有正式圖就用圖，沒有就用程式畫。

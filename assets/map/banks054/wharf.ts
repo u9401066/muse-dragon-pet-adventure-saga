@@ -1,4 +1,4 @@
-import { mapInk } from '../lettering.ts';
+import { mapInk } from '../../../src/ui/world/lettering.ts';
 import { seaStops } from '../../../src/engine/ferry.ts';
 import { sample, SCALE, type Realm } from '../../../src/engine/realm.ts';
 import { jetty } from '../../maps/station-fit/court.ts';

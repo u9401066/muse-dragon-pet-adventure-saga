@@ -1,5 +1,5 @@
 /** 等身戰鬥演出（docs/battle.md）：左右對戰、同一條地面線、依公尺縮放。勝負由 src/engine/duel.ts 決定 */
-import { lettered, mapFont } from '../../../assets/map/lettering.ts';
+import { lettered, mapFont } from './lettering.ts';
 import { actions, dragonFrame, grown, muzzle, paintScales, scaleColors } from '../../../assets/dragon/battle.ts';
 import { crestTextures } from '../../../assets/dragon/crest/index.ts';
 import type { Crest } from '../../engine/crest.ts';

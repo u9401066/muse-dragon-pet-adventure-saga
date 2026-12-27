@@ -1,5 +1,5 @@
 /** 戶外立牌：房屋、糧倉、磨坊、樹、山壁與小物件。全部用程式畫一次後重複使用；有正式圖時由 props.ts 換掉 */
-import { mapInk } from '../../../assets/map/lettering.ts';
+import { mapInk } from './lettering.ts';
 import { canvas, Ink, INK, PAPER, RED, WASH, type Pt } from './ink.ts';
 
 const pick = <V,>(ink: Ink, list: readonly V[]): V => list[Math.min(list.length - 1, Math.floor(ink.rnd(0, list.length)))]!;

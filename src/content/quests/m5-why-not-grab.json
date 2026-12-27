@@ -12,7 +12,7 @@
   "needs": [
     "done:m5-count-together"
   ],
-  "cast": {
+  "cast": { "mori": "莫里",
     "becky": "貝琪",
     "sailor": "柯爾",
     "messenger": "尼爾",

@@ -1,6 +1,6 @@
 /** 長路：城鎮之間要走上幾分鐘的大道，路旁有十條小路（docs/long-roads.md） */
 import { useEffect, useRef, useState } from 'react';
-import { mapFont } from '../../../assets/map/lettering.ts';
+import { mapFont } from '../world/lettering.ts';
 import { SPEED, WIDTH, branches } from '../../../assets/maps/expedition/route.ts';
 import { media } from '../../../assets/runtime/media.ts';
 import { taleArt } from '../art.ts';

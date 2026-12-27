@@ -33,6 +33,8 @@
     "volume": "bun run scripts/volume.ts",
     "stretches": "bun run scripts/stretches.ts",
     "stats": "bun run scripts/stats.ts",
+    "modules": "bun run scripts/modules.ts",
+    "doctor": "bun run scripts/doctor.ts",
     "objects": "bun run scripts/scene-objects.ts",
     "lines": "bun run scripts/check-lines.ts",
     "quests": "bun run scripts/check-quests.ts",
