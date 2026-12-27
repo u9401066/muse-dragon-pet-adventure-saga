@@ -38,7 +38,7 @@ const quay:Level[]=[[587,1098,15],[590,1105,9],[593,1112,4],[598,1117,0]];
 
 // 轉角對座標和高程一起切角，保留溪源、河口；窄平底讓格心略偏離時也排得出去。
 function valley(pins:Level[],width:number,shelf=1) {
-  const field=bands(width,shelf);
+  const field=bands(width,shelf,false,0,.005);
   let line=pins;
   for(let k=0;k<2;k++){
     const next=[line[0]!];

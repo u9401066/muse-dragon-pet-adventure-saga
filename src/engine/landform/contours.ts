@@ -4,7 +4,7 @@ export interface Contour { meters:number; path:string }
 const levels = [500,1000,1500,2000,2500,3000,3500,4000,4500,5000,5500,6000] as const;
 
 /** 等高線沿相鄰格子共用的邊內插。回傳王國座標，SVG 及 Canvas Path2D 都能直接描線。 */
-export function contours(field:Field, width:number, height:number, step=12,
+export function contours(field:Field, width:number, height:number, step=5,
     meters:readonly number[]=levels): Contour[] {
   if (![width,height,step].every(n=>Number.isFinite(n) && n>0)) throw new RangeError('地圖尺寸及取樣間隔須為正數');
   const cols=Math.ceil(width/step), rows=Math.ceil(height/step);

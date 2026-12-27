@@ -1,5 +1,7 @@
 # 洛恩王國環境誌　銀脊的糧與火
 
+[台灣十峻與銀脊圖版](ranges.pdf)　·　[圖源、比例與讀法](ranges.md)
+
 [地質誌第一卷與北境對照圖](geology.pdf)　·　[文字稿與地質設定交班](geology.md)
 
 [十三張審查圖 PDF](review.pdf)　·　[39 處取樣表](sites.csv)　·　[全境水文與高程](../README.md)

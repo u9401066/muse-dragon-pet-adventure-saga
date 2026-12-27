@@ -167,3 +167,24 @@ test('塔台能望見要守的地點，近十二公里的道路或航線也有�
     expect(nearby.filter(clear).length/nearby.length,name).toBeGreaterThan(.95);
   }
 });
+
+test('細查全境車道，溪彎兩側換河段時也沒有短距離陡坎',()=>{
+  // 長路段兩端的高差會抵銷路中的短坎。逐公尺檢查，失敗時報出路線和座標。
+  const {elevation}=heights();
+  const unit=kingdom.geo.kmPerUnit*1000;
+  for(const [id,line] of realm().roads.lines.entries()){
+    let steep=0,at='';
+    for(let i=1;i<line.length;i++){
+      const [x,y]=line[i-1]!,[a,b]=line[i]!;
+      const meters=Math.hypot(a-x,b-y)*unit,n=Math.ceil(meters);
+      let z=elevation(x,y);
+      for(let j=1;j<=n;j++){
+        const u=x+(a-x)*j/n,v=y+(b-y)*j/n,next=elevation(u,v);
+        const grade=Math.abs(next-z)*n/meters;
+        if(grade>steep){steep=grade;at=u.toFixed(3)+','+v.toFixed(3);}
+        z=next;
+      }
+    }
+    expect(steep,'道路 '+id+' 在 '+at).toBeLessThanOrEqual(.10);
+  }
+},30000);

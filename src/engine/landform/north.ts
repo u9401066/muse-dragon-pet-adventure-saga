@@ -41,9 +41,9 @@ function granarySpur(x:number,y:number){
 export const northValley:Pt[]=[[587,337],[577,339],[568,343],[562,344],[558,343],[555,340],
   [552,334],[547,328],[540,317],[536,305],[528,294],[525,285],
   [515,249],[508,228],[507,217],[502,203],[499,187]];
-const drain=bands(15,2,false,0,true);
+const drain=bands(15,2,false,0,1);
 drain.add(northValley,t=>1140*(1-t));
-const upper=bands(7,1.5,false,0,true);
+const upper=bands(7,1.5,false,0,1);
 upper.add(northValley,t=>1140*(1-t));
 
 // 只供勘查的繞山線。避開東北雪坡，跟糧道一樣從北倉鎮到穀窖，不加入路網。

@@ -19,8 +19,38 @@ const lines=ridges.flatMap(path=>path.slice(1).map(([u,v,k],i)=>{
     top:Math.min(y,v)-34,bottom:Math.max(y,v)+34};
 }));
 const smooth=(v:number)=>v<=0?0:v>=1?1:v*v*(3-2*v);
+// 銀脊的岩層走向在山肩分岔。長波改變整條山肩的方向，短波只切出側溝。
+// 峰頂與兩道主鞍留在原位。外緣平順接回下方地形，不改北倉一側的谷線。
+const anchors=[[465,375],[484,377],[450,355],[475,379],[457,362]] as const;
+function shoulder(x:number,y:number){
+  let w=smooth((x-412)/21)*smooth((518-x)/20)*smooth((y-313)/24)*smooth((416-y)/18);
+  if(!w)return 0;
+  for(const [u,v] of anchors)w*=smooth(((x-u)**2+(y-v)**2)/25);
+  return w;
+}
+function join(a:number,b:number,width:number){
+  const gap=width-Math.abs(a-b);
+  return Math.max(a,b)+(gap>0?gap*gap/(4*width):0);
+}
 export function divide(x:number,y:number,z:number) {
   if(x<255 || x>612 || y<265 || y>470)return z;
+  const w=shoulder(x,y);
+  let cut=0;
+  if(w){
+    const dx=1.4*Math.sin(y*.19+x*.06)+.64*Math.sin(y*.46-x*.23);
+    const dy=1.3*Math.sin(x*.18-y*.12)+.53*Math.sin(x*.32+y*.34);
+    x+=w*dx;
+    y+=w*dy;
+    // 支谷在下坡處逐漸加深，短支溝從兩翼匯入，山脊只留小起伏。
+    const a=x*.27+y*.21+.7*Math.sin(y*.43)+.3*Math.sin(x*.72-y*.47);
+    const b=y*.38-x*.17+.65*Math.cos(x*.52+y*.24);
+    const branch=.55*Math.sin(2.3*a-b)+.28*Math.sin(2.7*b+x*.47);
+    const ravine=1/(1+6*Math.sin(a+branch*.4)**2);
+    const relief=92*Math.cos(b+branch)+44*branch+18*Math.sin(x*1.23+y*.43+2*branch)
+      +10*Math.sin(x*1.78-y*1.53+b)+6*Math.cos(y*3+x*1.91);
+    cut=.47*w*smooth(Math.hypot(x-465,y-375)/17)*(135*ravine-relief);
+    z-=cut+w*(145+146*smooth(Math.hypot(x-465,y-375)/21)+38*Math.sin(a*.75));
+  }
   let ridge=0;
   for(const a of lines){
     if(x<a.lo || x>a.hi || y<a.top || y>a.bottom)continue;
@@ -28,10 +58,10 @@ export function divide(x:number,y:number,z:number) {
     const d=Math.hypot(u-a.dx*t,v-a.dy*t);
     if(d>34)continue;
     const drop=d*d/(d+1.1)*(102+16*Math.sin(x*.23-y*.12)+11*Math.cos(y*.37+x*.08));
-    const high=a.h+a.dz*t-drop;
-    ridge=Math.max(ridge,high*smooth((34-d)/12));
+    const high=a.h+a.dz*t-drop-cut*(smooth(d/5));
+    ridge=join(ridge,high*smooth((34-d)/12),w*140);
   }
-  return Math.max(ridge,z);
+  return join(ridge,z,w*215);
 }
 
 // 谷底往西北降至北倉，西側是舊徑翻過的稜肩。車道依原座標走東岸窄臺地。
@@ -58,11 +88,11 @@ export function gorge(x:number,y:number,z:number){
 }
 
 // 稜線兩側分頭出水。谷線按弧長遞降，下游若遇更低的原地面就順勢接回。
-const westFork=bands(14,1,false,0,true), coastFork=bands(15,1,false,0,true), eastFork=bands(18,1,false,0,true);
+const westFork=bands(14,1,false,0,1), coastFork=bands(15,1,false,0,1), eastFork=bands(18,1,false,0,1);
 westFork.add([[355,405],[344,400],[322,381],[316,368],[292,349],[264,347]], t=>2290-1500*t);
 coastFork.add([[295,465],[283,460],[275,448],[251,433],[225,429]], t=>2140-1380*t);
 eastFork.add([[725,355],[723,371],[709,384],[713,399],[705,409],[684,415]], t=>2820-960*t);
-const spurs=bands(10,.75,false,0,true);
+const spurs=bands(10,.75,false,0,1);
 spurs.add([[340,415],[330,426],[315,437],[300,457]],t=>2650-370*t);
 spurs.add([[565,265],[554,265],[542,259],[528,261],[520,267]],t=>1308-360*t);
 spurs.add([[355,485],[347,476],[328,462],[303,461]],t=>2525-243*t);
