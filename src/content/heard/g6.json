@@ -272,6 +272,12 @@
     {"n":332,"at":"q6-sign-duty/b06a","en":"Her feet are cold.","zh":"她的腳很冰。","own":true,"w":["feet","腳"],"x":[["hands","手"],["ears","耳朵"],["knees","膝蓋"]]},
     {"n":333,"at":"q6-bronze-rim/e08","en":"I told people to go the wrong way.","zh":"我叫大家走錯的路。","own":true,"w":["wrong","錯的"],"x":[["right","對的"],["short","短的"],["new","新的"]]},
     {"n":334,"at":"q6-snow-stall/c11","en":"The dragon opens the chestnut, and it is burnt.","zh":"小龍打開栗子，是焦的。","own":true,"w":["burnt","焦的"],"x":[["sweet","甜的"],["cold","冷的"],["empty","空的"]]},
-    {"n":335,"at":"q6-two-suppers/a10","en":"Then please tell him that his dinner is still warm.","zh":"那請告訴他，他的晚餐還是熱的。","own":true,"w":["warm","熱的"],"x":[["cold","冷的"],["small","小的"],["salty","鹹的"]]}
+    {"n":335,"at":"q6-two-suppers/a10","en":"Then please tell him that his dinner is still warm.","zh":"那請告訴他，他的晚餐還是熱的。","own":true,"w":["warm","熱的"],"x":[["cold","冷的"],["small","小的"],["salty","鹹的"]]},
+    {"n":336,"at":"q6-half-burnt/a02","en":"The left side is mine!","zh":"左邊是我的！","own":true,"w":["left","左邊"],"x":[["right","右邊"],["back","後面"],["other","另一邊"]]},
+    {"n":337,"at":"q6-jumping-chestnuts/a04","en":"Yesterday her table fell over, but today she is back.","zh":"昨天她的桌子倒了，可是今天她回來了。","own":true,"w":["table","桌子"],"x":[["chair","椅子"],["tent","帳篷"],["ladder","梯子"]]},
+    {"n":338,"at":"q6-walk-straight/d15","en":"Bring him inside and call me.","zh":"帶他到裡面，然後叫我。","own":true,"w":["inside","裡面"],"x":[["outside","外面"],["upstairs","樓上"],["downstairs","樓下"]]},
+    {"n":339,"at":"q6-star-shift/c03","en":"I was not lazy, and the star did not cheat!","zh":"我沒有偷懶，星星也沒有作弊！","own":true,"w":["star","星星"],"x":[["dog","狗"],["cook","廚師"],["teacher","老師"]]},
+    {"n":340,"at":"q6-soup-round/a12","en":"It must be the same person and the same bowl every time.","zh":"每次都要是同一個人和同一個碗。","own":true,"w":["bowl","碗"],"x":[["spoon","湯匙"],["chair","椅子"],["hat","帽子"]]},
+    {"n":341,"at":"q6-snowman-coat/a05","en":"The snowman can wait, but you cannot.","zh":"雪人可以等，可是你不行。","own":true,"w":["wait","等"],"x":[["dance","跳舞"],["read","看書"],["sing","唱歌"]]}
   ]
 }
