@@ -1,5 +1,7 @@
 import { test, expect } from 'bun:test';
-import { zoneSchema } from '../../../src/content/schema.ts';
+import { questSchema, zoneSchema } from '../../../src/content/schema.ts';
+import { dress } from '../../../src/engine/quest.ts';
+import { defaultSave } from '../../../src/save/types.ts';
 import { present, step, TILE } from '../../../src/engine/map.ts';
 import { bodyOf, zoneSheets } from '../../../src/ui/world/props.ts';
 import { advance, fitOf, footFrame, STEPS } from './step.ts';
@@ -45,4 +47,27 @@ test('城鎮巡路有三面圖、步伐對得上距離，任務前後都能繞�
   }
   expect(names.size).toBeGreaterThanOrEqual(38);
   expect(bodies.size).toBeGreaterThanOrEqual(27);
+});
+
+test('十一頭驢子上場後，葛蘭能繞過蒂爾達到西側，再走回原位', async () => {
+  const raw = zoneSchema.parse(await Bun.file('src/content/maps/silent-granary.json').json());
+  const quest = questSchema.parse(await Bun.file('src/content/quests/q5-eleven-donkeys.json').json());
+  const p = defaultSave().progress;
+  p.story[raw.story] = { beat: 9, at: null, ending: 'restored', turns: [] };
+  const town = dress(present(raw,true),[quest],p);
+  expect(town.objects.some(o => o.id === 'tilda')).toBe(true);
+  const glenn = town.objects.find(o => o.id === 'glenn')!;
+  const home = {x:(glenn.at[0]+.5)*TILE, y:(glenn.at[1]+.5)*TILE};
+  const stops = patrol(town,home,glenn.path);
+  expect(stops.filter(s => !s.bend).map(s => [s.x/TILE-.5,s.y/TILE-.5])).toEqual([glenn.at,...glenn.path!]);
+  let pos = home;
+  for (const end of [...stops.slice(1),home]) {
+    for (let i=0; i<600; i++) {
+      const dx = end.x-pos.x, dy = end.y-pos.y, d = Math.hypot(dx,dy);
+      if (d < .01) break;
+      const v = Math.min(d,1.2);
+      pos = step(town,pos.x,pos.y,dx*v/d,dy*v/d);
+    }
+    expect(Math.hypot(end.x-pos.x,end.y-pos.y)).toBeLessThan(.01);
+  }
 });
