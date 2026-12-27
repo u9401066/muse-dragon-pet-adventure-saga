@@ -33,7 +33,9 @@ import { missedCount } from './pages.ts';
 import { voice } from './voice.ts';
 import { memory } from './knight.ts';
 import { useReturn } from './focus.ts';
+import { still } from './motion.ts';
 import { SeaShelf } from './SeaCard.tsx';
+import { Sand } from './sand/Door.tsx';
 import { type Note, NotePage, NoteShelf, notesOf } from './Notes.tsx';
 
 const GENRE: Record<Text['genre'], string> = { tale: '傳說', letter: '書信', record: '紀錄', guide: '須知', notice: '告示', ballad: '歌謠', bestiary: '生靈志', debate: '爭論' };
@@ -45,8 +47,11 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   const [slip, setSlip] = useState<Note | null>(null);
   const [again, setAgain] = useState<string | null>(null);
   const [think, setThink] = useState<Pondering | null>(null);
+  /** 沙盤〈水往哪裡流〉開著 */
+  const [sand, setSand] = useState(false);
   const { progress } = save;
-  useReturn(!!(open ?? slip ?? again ?? think ?? proof));
+  useReturn(sand || !!(open ?? slip ?? again ?? think ?? proof));
+  if (sand) return <Sand still={still() || save.settings.reducedMotion} onClose={() => setSand(false)} />;
   if (open) return <Reading key={open.readingId} keep={open.readingId} node={{ ...open, hand: handIn(open) }} grade={open.grade} ink={open.readingId.startsWith('e') ? 'east' : undefined} found={open.found} translation={open.translation} known={finished(open, progress)} onAnswer={onAnswer} onLeave={() => setOpen(null)} onDone={() => { if (open.remark && !finished(open, progress)) setSlip({ id: open.readingId, from: open.title, of: open.remark }); setOpen(null); }} />;
   if (slip) return <NotePage note={slip} onClose={() => setSlip(null)} />;
 
@@ -72,6 +77,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
   return <section className="sheet">{head}
     <Jumps list={[['found', '紙頁', fresh.length + (sea?.fresh.length ?? 0)], ['note', '小註', notes.length], ['sea', '海語', 0], ['proof', '證物', proofs.length], ...(thinks.length ? [['think', '想一想', 0] as const] : []), ['foes', '失名者', 0], ['road', '足跡', 0]]} />
     <div className="scroll">
+      <button type="button" className="found" onClick={() => setSand(true)}><span><b>水往哪裡流</b><small>沙盤</small></span><span>推高一座山，挖低一條溝，看水自己找路。</span></button>
       <h3 id="to-found">撿到的文字</h3>
       <p className="soft">{fresh.length > 0 ? memory.away ? '路上撿到的紙頁，都夾在這裡。讀完一張，又會翻出一張。' : '路上撿到的紙頁，希爾薇都替你夾在這裡。讀完一張，又會翻出一張。' : '夾著的紙頁都讀完了。再往前走，還會撿到新的。'}</p>
       {fresh.map(row)}

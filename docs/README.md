@@ -119,6 +119,7 @@
 | [vanished.md](vanished.md) | 消失的知識：從少了什麼去想 |
 | [difficulty.md](difficulty.md) | 難度怎麼分 |
 | [practice.md](practice.md) | 學科練習 |
+| [sand.md](sand.md) | 沙盤〈水往哪裡流〉：怎麼算、哪些是簡化的、五個挑戰、怎麼接真的地形 |
 | [ebook.md](ebook.md) | 電子小說：整個故事排成一本書 |
 | [parents.md](parents.md) | 給家長的說明頁：寫什麼、不寫什麼 |
 | [english-voice.md](english-voice.md) | 英文配音與聽寫 |

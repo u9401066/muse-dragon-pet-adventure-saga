@@ -16,6 +16,7 @@ import { MendSheet } from '../src/ui/Mend.tsx';
 import { NotePage } from '../src/ui/Notes.tsx';
 import { Practice } from '../src/ui/Practice.tsx';
 import { Renewed } from '../src/ui/Renewed.tsx';
+import { SandTable } from '../src/ui/sand/SandTable.tsx';
 import Truths from '../src/ui/truth/Book.tsx';
 import { Retelling } from '../src/ui/Retelling.tsx';
 import { Dictation } from '../src/ui/Dictation.tsx';
@@ -169,6 +170,16 @@ describe('每一層怎麼退', () => {
       expect(doc.body.textContent).toContain('這會離開遊戲');
       await back(); expect(doc.body.textContent).not.toContain('這會離開遊戲'); expect(shut).toBe(0);
       expect(doc.activeElement).toBe(doc.querySelector('[data-url]'));
+      await back(); expect(shut).toBe(1);
+    });
+  });
+  test('沙盤的「試試看」開著：第一次返回只收那張單子，第二次才闔上沙盤', async () => {
+    let shut = 0;
+    await onPage(h(SandTable, { still: false, onClose: () => { shut++; } }), async (doc, step) => {
+      const back = () => step(() => { expect(stepBack(doc, true)).toBe(true); });
+      await step(() => [...doc.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent === '試試看')!.click());
+      expect(doc.querySelectorAll('.leave-ask').length).toBe(1);
+      await back(); expect(doc.querySelectorAll('.leave-ask').length).toBe(0); expect(shut).toBe(0);
       await back(); expect(shut).toBe(1);
     });
   });

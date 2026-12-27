@@ -15,7 +15,7 @@ export const sites: [number, number, Crossing][] = [
 ];
 export const towns: Partial<Record<string, Crossing>> = {
   millstone: gate('mill','石磨橋','水車轉動石磨響',true),
-  'parchment-mill': gate('pulp','漉紙橋','日頭曬暖一院紙'),
+  'parchment-mill': gate('pulp','漉紙橋','日頭晒暖一院紙'),
   'star-tower': gate('frost','霜星橋','橋上結霜慢慢走'),
 };
 export const flagOf = (b: Crossing) => 'bridge:'+b.id;

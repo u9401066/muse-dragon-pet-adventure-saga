@@ -29,6 +29,8 @@ class El {
   getRootNode(): El { return this.parentNode?.getRootNode() ?? this; }
   focus() { this.ownerDocument.activeElement = this; }
   scrollIntoView() {}
+  /** 畫布：什麼都收下，什麼都不畫 */
+  getContext(): unknown { const any: unknown = new Proxy(() => undefined, { get: (_, k) => (k === Symbol.toPrimitive ? () => 1 : any), apply: () => any, set: () => true }); return any; }
   /** 只認得標籤、.樣式、[屬性]、[屬性=值]，和用空白隔開的上下層；[inert] 這類照樣算 */
   matches(css: string): boolean { return css.split(',').some((one) => { const parts = one.trim().split(/\s+/), fits = (e: El, p: string) => [...p.replace(/:[\w-]+(\(.*\))?/g, '').matchAll(/\[([\w-]+)(?:="([^"]*)")?\]|\.([\w-]+)|([\w-]+)/g)].every(([, a, v, c, tag]) => (a ? e.attrs.has(a) && (v === undefined || e.attrs.get(a) === v) : c ? (e.attrs.get('class') ?? '').split(' ').includes(c) : e.nodeName.toLowerCase() === tag)); if (this.nodeType !== 1 || !fits(this, parts.pop()!)) return false; for (let e = this.parentNode; parts.length; e = e.parentNode) { if (!e || e.nodeType !== 1) return false; if (fits(e, parts.at(-1)!)) parts.pop(); } return true; }); }
   closest(css: string): El | null { return this.nodeType !== 1 ? null : this.matches(css) ? this : this.parentNode?.closest(css) ?? null; }
@@ -52,10 +54,10 @@ class Doc extends El {
 
 /** 排出 page，交給 walk 去按；做完把借用的名字都還回去 */
 export async function onPage(page: ReactElement, walk: (doc: Document, step: (f: () => void) => Promise<void>) => Promise<void>): Promise<void> {
-  const doc = new Doc(), names = ['window', 'document', 'HTMLIFrameElement', 'CSS', 'IS_REACT_ACT_ENVIRONMENT'] as const, all = globalThis as unknown as Record<string, unknown>, was = names.map((n) => Object.getOwnPropertyDescriptor(globalThis, n));
-  const win = { document: doc, addEventListener() {}, removeEventListener() {}, navigator, HTMLIFrameElement: class {}, getSelection: () => null, event: undefined };
+  const doc = new Doc(), names = ['window', 'document', 'HTMLIFrameElement', 'CSS', 'IS_REACT_ACT_ENVIRONMENT', 'ResizeObserver', 'Path2D', 'requestAnimationFrame', 'cancelAnimationFrame'] as const, all = globalThis as unknown as Record<string, unknown>, was = names.map((n) => Object.getOwnPropertyDescriptor(globalThis, n));
+  const win = { document: doc, addEventListener() {}, removeEventListener() {}, navigator, HTMLIFrameElement: class {}, getSelection: () => null, event: undefined, matchMedia: () => ({ matches: false }), innerHeight: 844 };
   doc.defaultView = win;
-  for (const [n, v] of Object.entries({ window: win, document: doc, HTMLIFrameElement: win.HTMLIFrameElement, CSS: { escape: (s: string) => s }, IS_REACT_ACT_ENVIRONMENT: true })) Object.defineProperty(all, n, { value: v, configurable: true, writable: true });
+  for (const [n, v] of Object.entries({ window: win, document: doc, HTMLIFrameElement: win.HTMLIFrameElement, CSS: { escape: (s: string) => s }, IS_REACT_ACT_ENVIRONMENT: true, ResizeObserver: class { observe() {} disconnect() {} }, Path2D: class {}, requestAnimationFrame: (): number => 0, cancelAnimationFrame: (): void => undefined })) Object.defineProperty(all, n, { value: v, configurable: true, writable: true });
   const { createRoot } = await import('react-dom/client'), root = createRoot(doc.body.appendChild(doc.createElement('main')) as never), step = async (f: () => void) => { await act(async () => { f(); await Bun.sleep(0); }); };
   try { await step(() => root.render(page)); await walk(doc as unknown as Document, step); await step(() => root.unmount()); } finally { names.forEach((n, i) => { if (was[i]) Object.defineProperty(all, n, was[i]!); else delete all[n]; }); }
 }

@@ -44,6 +44,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/engine\/(hands|gen\.ts|made|mathgen|chinesegen-(words|lines)|englishgen-(core|words))|src\/save\/(actions|server)|src\/ui\/(Hands|Practice|content)|data\/knowledge\/|tests\/hands)/, label: '動手題', tests: ['./tests/hands.smoke.ts'] },
   { pattern: /^(src\/content\/(foes|gear|items|shops|finds|sets|hearts|plots|goods\/|quests\/|story\/|roads\/|maps\/kingdom)|src\/engine\/(battle|breath|bridges|duel|foe|gear|growth|hearts|reach|realm|skilltree)\.ts|src\/save\/actions|src\/ui\/flow|assets\/battle\/encounters\/road|docs\/(pace\.md|quests-g7)|scripts\/(pace|balance|novel)|tests\/pace)/, label: '全書步調', tests: ['./tests/pace.smoke.ts'] },
   { pattern: /^src\/engine\/made\.ts/, label: '現出的題目', tests: ['./tests/pool.smoke.ts'] },
+  { pattern: /^(src\/(engine|ui)\/sand\/|tests\/sand)/, label: '沙盤', tests: ['./tests/sand.smoke.ts'] },
   { pattern: /^src\/dragon\//, label: '養成', tests: ['./tests/engine.smoke.ts', './tests/engine.edge.ts'] },
   { pattern: /^(src\/questions|data\/questions|data\/examples)\//, label: '題庫', tests: ['./tests/content.smoke.ts'], validateJson: true },
   { pattern: /^(src\/save|dev-saves|server\/src\/db)\//, label: '存檔', tests: ['./tests/save.smoke.ts', './tests/save-safety.smoke.ts', './tests/engine.edge.ts'] },
