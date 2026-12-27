@@ -155,6 +155,7 @@
 | [trigger.md](trigger.md) | 同一件事只演一次 |
 | [ui-kit.md](ui-kit.md) | 介面元件清單 |
 | [audio.md](audio.md) | 音效與音樂 |
+| [`audio-bible.md`](audio-bible.md) | 音訊總設定：配樂、配音、特效、環境音的規劃與審查關卡（Muse） |
 | [music-timbre-plan.md](music-timbre-plan.md) | 配樂的樂器音色與編曲總綱（Muse） |
 
 ## 美術與配音清單
