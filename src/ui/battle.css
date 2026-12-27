@@ -178,3 +178,7 @@
 .phone .whole { font-family: var(--brush); font-weight: 700; font-size: 29px; line-height: 1.35; }
 /* 題目和選項的字形要跟課本一樣 */
 .phone .prompt, .phone .choice { font-family: var(--kai); }
+/* 窄手機：真名排得進一行，字牌不超出邊界，「大聲喊出來」看得到 */
+.bar .words b, .name-grid > *, .tiles button { min-width: 0; }
+@media (max-width: 340px) { .bar .words:not(.two) b { font-size: 16px; } }
+@media (max-height: 620px) { .desk:has(.name-grid) { gap: 5px; padding-top: 7px; padding-bottom: calc(7px + env(safe-area-inset-bottom)); } .desk:has(.name-grid) h2 { font-size: 20px; } .desk:has(.name-grid) p.soft:not(.risk) { display: none; } .desk:has(.name-grid) .name-grid > * { height: 38px; line-height: 35px; } }
