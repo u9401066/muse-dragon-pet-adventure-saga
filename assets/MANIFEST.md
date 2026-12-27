@@ -6,6 +6,24 @@
 
 | 檔案 | 用途 | 尺寸 / 格式 | 位元組 | SHA-256 | 來源與授權 |
 |---|---|---|---|---|---|
+| `portraits/angie-determined.webp` | 國一支線 安琪 堅定 | 331×345 WebP，透明背景 | 31244 | `93ed9129befd4131ec3ecb38b368df166d4d2e7a34de896e667007cb4ffde1f0` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/angie-excited.webp` | 國一支線 安琪 興奮 | 332×344 WebP，透明背景 | 32044 | `2299b84b515ead45d19586cd833f87b46defac2322f1918245c3ee74b0808639` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/annie-excited.webp` | 國一支線 安妮 興奮 | 345×346 WebP，透明背景 | 33236 | `e542ed920959b0657d0bbea79191aabc706e7224dfaa462be850575c5b8358f2` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/bena-surprised.webp` | 國一支線 貝娜 驚訝 | 361×325 WebP，透明背景 | 39292 | `aefd74695bc8ce906c6817b6ff6e33a0b7d11da33a0336daa75355427eb4f894` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/didi-surprised.webp` | 國一支線 迪迪 驚訝 | 342×349 WebP，透明背景 | 32640 | `7d8c739e49702e84cd7a4294e9f14d15483b6c052f9a1891479ea5da64914237` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/gavin-smile.webp` | 國一支線 蓋文 微笑 | 363×342 WebP，透明背景 | 31270 | `d5f1c5d590cae5bddc95a887604ac3a66023b737c28fb4f44f91ae97ac6dd4f6` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/gib-surprised.webp` | 國一支線 吉博 驚訝 | 381×325 WebP，透明背景 | 36488 | `dde668cb405456488278dbb910220c11164d0eb7b5011d7683427c0b5ebfa7bb` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/jep-smile.webp` | 國一支線 傑普 微笑 | 375×330 WebP，透明背景 | 30468 | `aa210bd308c45f6137b6f2cd899508ac11cf341555b98b64a6ca01cd14d7be3a` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/lotta-sad.webp` | 國一支線 蘿塔 難過 | 356×342 WebP，透明背景 | 33370 | `b0f2e19700c3dc3afef1f429dc7faed5aa1f040f3daf0bcecc2bdd0d9c384dac` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/mia-determined.webp` | 國一支線 米雅 堅定 | 348×326 WebP，透明背景 | 27940 | `399d724fb9895f29d58484f7423c6b77e08487bcb24c53f8231550fd88047b8c` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/noen-determined.webp` | 國一支線 諾恩 堅定 | 362×317 WebP，透明背景 | 28764 | `a393b66865df791d36cafbdbf7f86abc6c6816a73eaeb029d9b588cffefff2b1` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/noen-sad.webp` | 國一支線 諾恩 難過 | 351×318 WebP，透明背景 | 27554 | `5619197b04d547ad621ee697f3a375e4d0381f417ddaaaaaf9d9c0d732538410` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/noen-surprised.webp` | 國一支線 諾恩 驚訝 | 356×336 WebP，透明背景 | 29586 | `35193f51052c8f4d02a798b7b8f5d814fa1eb3d1d543d87215762a9f9334d989` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/ollie-boy-determined.webp` | 國一支線 奧利 堅定 | 350×351 WebP，透明背景 | 27226 | `1477d9a5b3ac16fb58f44ebc246293486d30d3b0a14de7e2c748d98961e09dc3` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/ollie-boy-smile.webp` | 國一支線 奧利 微笑 | 346×356 WebP，透明背景 | 27960 | `9ad879d42eac43918274aed42d7421c34bf2692b67ceea210ab9ce59aea50c72` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/payne-sad.webp` | 國一支線 培恩 難過 | 374×318 WebP，透明背景 | 30906 | `2c00608233dd0b3799e1841450bd7b864fd4cf2dd3f6f4c6eaf1e4930ab94edb` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/wynn-sad.webp` | 國一支線 柯林 難過 | 349×346 WebP，透明背景 | 24508 | `c3c17417f49d36e190f6c9f39da1a9c106aefa59dc49de2575d56a16535887cc` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
+| `portraits/flo-gentle.webp` | 國一支線 芙洛阿嬤 溫和 | 361×324 WebP，透明背景 | 29394 | `097affe5e1e6179064f62630f2e8ae8a4bbfea8f7814b840f284e7e4714042ad` | OpenAI ImageGen 原創，依原角色換表情，ImageMagick 分切轉檔 |
 | `portraits/chalk-aunt-neutral.webp` | 國一支線 排隊的阿姨 對話立繪 | 340×321 WebP，透明背景 | 32212 | `0df9c82afb5f052c8be20bc633762b228a2e1755ddec12a36423155c2526da1d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-chalk-aunt.webp` | 國一支線 排隊的阿姨 正面立牌 | 512×768 WebP，透明背景 | 10788 | `23ecc2a0846c4ddf54dcde736242456bb7c09315b6303fc835938d10a0d2519f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-chalk-aunt-side.webp` | 國一支線 排隊的阿姨 朝右側面立牌 | 512×768 WebP，透明背景 | 9704 | `9218cf840de509a6b42fb36d83ebc5cfd060f3306e27b4ceb4eb243fb02a2cb6` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
@@ -43,7 +61,7 @@
 | `map/npc-box-man-side.webp` | 國一支線 背著長箱子的先生 朝右側面立牌 | 512×768 WebP，透明背景 | 10880 | `19641eb87e52f0a5338785b0eca9d01ae9fc6b2bd316c44c61c32f30b58219e9` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-box-man-back.webp` | 國一支線 背著長箱子的先生 背面立牌 | 512×768 WebP，透明背景 | 9660 | `9fbd6d93c1b2d63201425a7901f57716ac9f5685b7501b71a1dcfcc3a0ab4cdb` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `portraits/randy-neutral.webp` | 國一支線 藍迪 對話立繪 | 317×319 WebP，透明背景 | 27650 | `a9408202febbcdbebf9e9dbff03a2845dcee3f45441548cb928b79e2ff14bfc2` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
-| `map/npc-randy.webp` | 國一支線 藍迪 正面立牌 | 512×768 WebP，透明背景 | 8968 | `e65c2fad66302772d6bb16bb6c29f40d9bfe56808341a469e8db82615f18e332` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-randy.webp` | 國一支線 藍迪 正面立牌 | 512×768 WebP，透明背景 | 11794 | `350134e29bdf0890292bc9da3c501b37dcb9e5772b77834521b77b84629637a1` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-randy-side.webp` | 國一支線 藍迪 朝右側面立牌 | 512×768 WebP，透明背景 | 9646 | `9084939af327da0d0493a3f4a8596ce3871975a24d4eb2cff573fd88cd2fa763` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-randy-back.webp` | 國一支線 藍迪 背面立牌 | 512×768 WebP，透明背景 | 9346 | `866d14fc8d81d5467f665b68a5848c29658cbab9a5efacdd8260a1bdc62381f7` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `portraits/ribbon-woman-neutral.webp` | 國一支線 蕾雅 對話立繪 | 343×313 WebP，透明背景 | 30860 | `a1bc705ca7d2de15fd7f2404722dc59547042036eef026e90ce8721d94edb09d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
@@ -82,7 +100,7 @@
 | `map/npc-grinder-grey.webp` | 國一支線 磨刀的葛瑞 正面立牌 | 512×768 WebP，透明背景 | 9740 | `a655cbed1b3166ad3867628bb56095942a6d578c59f186056f9e34d31a0af35d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-grinder-grey-side.webp` | 國一支線 磨刀的葛瑞 朝右側面立牌 | 512×768 WebP，透明背景 | 11258 | `2cc0b55112c5c176075dcac25e321f80b7f8d0a1bc934568183425624cd4715f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-grinder-grey-back.webp` | 國一支線 磨刀的葛瑞 背面立牌 | 512×768 WebP，透明背景 | 9602 | `227fe3d76954b67c5e00a68645a7078691e2acb8aa552d4148310e63c5a78bfe` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
-| `portraits/chalk-boy-neutral.webp` | 國一支線 畫地圖的男孩 對話立繪 | 342×320 WebP，透明背景 | 29310 | `b8d7d9b0420dbc1b9c272ee488fde3227222fd6c3cca079e044896c2c2185cb8` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `portraits/chalk-boy-neutral.webp` | 國一支線 畫地圖的男孩 對話立繪 | 365×377 WebP，透明背景 | 33468 | `152426bb8a4138263d9ce4749ab275a1fa228863b227af7d90a542aafdd97655` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-chalk-boy.webp` | 國一支線 畫地圖的男孩 正面立牌 | 512×768 WebP，透明背景 | 7452 | `320d16e2c4b58acdcb7107f22c707aa3a8d90d124f922474226f5b70c0764fce` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-chalk-boy-side.webp` | 國一支線 畫地圖的男孩 朝右側面立牌 | 512×768 WebP，透明背景 | 7772 | `3b318fb94133aeda8e82d14e99254fac1e82d29cde78e796d944bb466b50c60f` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-chalk-boy-back.webp` | 國一支線 畫地圖的男孩 背面立牌 | 512×768 WebP，透明背景 | 7660 | `9bcab6cd0c711457f21cbac6e9aa119b37dd6cc81df9ea288aa643b4edb88e4b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
@@ -91,7 +109,7 @@
 | `map/npc-olaf-side.webp` | 國一支線 奧拉夫 朝右側面立牌 | 512×768 WebP，透明背景 | 10994 | `febffa883a7732817ec27c474ddf975b9a735626317b1392ef2acd0a139c9622` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-olaf-back.webp` | 國一支線 奧拉夫 背面立牌 | 512×768 WebP，透明背景 | 11522 | `25194e771118976431f2263111f2187f1c3ece22d054e90cfae14c087b9ba02d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `portraits/payne-neutral.webp` | 國一支線 培恩 對話立繪 | 378×311 WebP，透明背景 | 34852 | `3f8c8c85ae487c30db493c9bf8035f7bb1a2f5ceea41a4aac7321254e1cbb6cd` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
-| `map/npc-payne.webp` | 國一支線 培恩 正面立牌 | 512×768 WebP，透明背景 | 10386 | `685830045febec42720b8d6df6f0672fc09f98bf382a7f4b8007f15b8e53ab2b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-payne.webp` | 國一支線 培恩 正面立牌 | 512×768 WebP，透明背景 | 13682 | `a07067309add50ffe5e1171f822ee2d9e9ca04cdbfb884c9729eaaec9bf8aede` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-payne-side.webp` | 國一支線 培恩 朝右側面立牌 | 512×768 WebP，透明背景 | 11452 | `cfab130d6026948fca9977e1a1206410b4b6bfb342b08f1ddf76c8d4dbff1e03` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-payne-back.webp` | 國一支線 培恩 背面立牌 | 512×768 WebP，透明背景 | 10610 | `0ceb6b1a62d9533c9948d40a654a4e45afad29fe8882e52ab8b53416b9fa023d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `portraits/flour-aunt-neutral.webp` | 國一支線 北倉鎮的太太 對話立繪 | 351×313 WebP，透明背景 | 30272 | `506eb4a3c76db3e69524e36eebb470d9cb1e22d28cf01b173bbafb4ac4798f82` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
@@ -117,7 +135,7 @@
 | `portraits/angie-neutral.webp` | 國一支線 安琪 對話立繪 | 300×314 WebP，透明背景 | 28054 | `c211d22ace519c19a01a037d80f6beba5948b4404b23da09a0d7a52d0b444c96` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-angie.webp` | 國一支線 安琪 正面立牌 | 512×768 WebP，透明背景 | 6036 | `6b462f039c87dc8f344e42010d3248b818d253496a609cc47c12783ba0b62fa5` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-angie-side.webp` | 國一支線 安琪 朝右側面立牌 | 512×768 WebP，透明背景 | 6320 | `537a89ceb0953e0f47e0d6864733411dcd45dbc94cd22a816f15fedcbc7cca93` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
-| `map/npc-angie-back.webp` | 國一支線 安琪 背面立牌 | 512×768 WebP，透明背景 | 5586 | `a6c9488f41c02b44d125ccd5a461bd191a179e46232de666b5f7c6e05b771ec7` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-angie-back.webp` | 國一支線 安琪 背面立牌 | 512×768 WebP，透明背景 | 5380 | `ac2188ea2e9e1e209ef31fd7f452f67d5e42e0259cddfccaaebb0368131f41ad` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `portraits/first-boy-neutral.webp` | 國一支線 要當第一名的弟弟 對話立繪 | 307×319 WebP，透明背景 | 26802 | `bbe49abcc17ba489a36bae8550fee734f8a76205e60c2d0db32ab502d9f7d4d8` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-first-boy.webp` | 國一支線 要當第一名的弟弟 正面立牌 | 512×768 WebP，透明背景 | 6334 | `e6362bfc5319c12548e70423b5af5a422ff88f8c72ecfbae8e501a98d3f27227` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-first-boy-side.webp` | 國一支線 要當第一名的弟弟 朝右側面立牌 | 512×768 WebP，透明背景 | 6622 | `6391e96123f1b93402a8491531cba0ae2cdf31b1933ead47de6a290dcdd4142a` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
@@ -128,10 +146,10 @@
 | `map/npc-didi-back.webp` | 國一支線 迪迪 背面立牌 | 512×768 WebP，透明背景 | 5102 | `8e2a2b9114d67669a3395dc20079a103ab3f144d2f8fade037fc0806eca899e0` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `portraits/noen-neutral.webp` | 國一支線 諾恩 對話立繪 | 366×318 WebP，透明背景 | 31078 | `bcd45f0429fb94817bd1351a3e4e17a70095b4ef41ea5015098b1d289a10bd5b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-noen.webp` | 國一支線 諾恩 正面立牌 | 512×768 WebP，透明背景 | 9442 | `5ae84e9a5f103723b96a11f4e23502db14fd3cb17c24b0fb36dc85cd4da8b290` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
-| `map/npc-noen-side.webp` | 國一支線 諾恩 朝右側面立牌 | 512×768 WebP，透明背景 | 10342 | `ffab369f866a9cfc09a2c4e5038ddbdc2ccfc38b3058b7947da670ee3df5bada` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-noen-side.webp` | 國一支線 諾恩 朝右側面立牌 | 512×768 WebP，透明背景 | 13782 | `b90ddbb984c5175479446ff5c8280230d80862ec9010f2f1ef728aa65ecd68b5` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-noen-back.webp` | 國一支線 諾恩 背面立牌 | 512×768 WebP，透明背景 | 8236 | `497ecdb7f29591fbf549dffbff76eab48f2842c5ce5e6c06eb1d558ce122fb12` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `portraits/burn-neutral.webp` | 國一支線 伯恩 對話立繪 | 348×318 WebP，透明背景 | 30000 | `4d954553d8a2e6ef981ce446fddac1dac582bb627deac27c4fb35c3107592425` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
-| `map/npc-burn.webp` | 國一支線 伯恩 正面立牌 | 512×768 WebP，透明背景 | 10612 | `4573a1fdddf7538185353f9238e2452d386ec3bcec4de729bf0c009ea9cfe6ab` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-burn.webp` | 國一支線 伯恩 正面立牌 | 512×768 WebP，透明背景 | 14246 | `39c2677c48b722c78688d22c7baa82c3ab35f77c4c6f4022d8a9f030eacba82d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-burn-side.webp` | 國一支線 伯恩 朝右側面立牌 | 512×768 WebP，透明背景 | 11496 | `d0073a4245502bed8c646ccf7d1575445558158ecb1ea3d1bcfbae326010a153` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-burn-back.webp` | 國一支線 伯恩 背面立牌 | 512×768 WebP，透明背景 | 9562 | `fdb92bd4109edc127ff4110f698841db9d08b8880d101a7fa528a7ae66ca0fad` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `portraits/mimi-neutral.webp` | 國一支線 米米 對話立繪 | 309×303 WebP，透明背景 | 27446 | `d4682134f042f0199c075f89dd296feb843030d45b6b27375f1e0c8d426c1d50` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
@@ -187,8 +205,8 @@
 | `map/npc-olsen-side.webp` | 國一支線 歐森 朝右側面立牌 | 512×768 WebP，透明背景 | 9708 | `adf55a4e57936f1abb545d1f6800301b20ff68799823faa1376aeda28a60e382` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-olsen-back.webp` | 國一支線 歐森 背面立牌 | 512×768 WebP，透明背景 | 10156 | `d547ee7fb6112c53eddf6d6d2b7744400b6cfcc10f2ebc8f560197fa2c6acfe4` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `portraits/orly-neutral.webp` | 國一支線 歐利 對話立繪 | 317×314 WebP，透明背景 | 24490 | `0af7f5d953b32d4e0d6129c60a7eab92c8eec4aa189ce30b75de3f9d53bc0d81` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
-| `map/npc-orly.webp` | 國一支線 歐利 正面立牌 | 512×768 WebP，透明背景 | 7786 | `d499e3501df1bfb0fdabe8ca2aa5ecf15431f9958af6a23e7aedebb9558d58e6` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
-| `map/npc-orly-side.webp` | 國一支線 歐利 朝右側面立牌 | 512×768 WebP，透明背景 | 7890 | `291142c02464c2b57cdbd752dd8fdce9718b34504ed27de117b84f038f280091` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-orly.webp` | 國一支線 歐利 正面立牌 | 512×768 WebP，透明背景 | 10090 | `fbce03aa38c6962e99de72459d16fbc09fed7520774800418789c3239b9bbacc` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-orly-side.webp` | 國一支線 歐利 朝右側面立牌 | 512×768 WebP，透明背景 | 10210 | `433191e5f6d7c3e9c9e7dfa509ba6b2d0e9629329c70be9cbc5d4ccb0462ca0c` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-orly-back.webp` | 國一支線 歐利 背面立牌 | 512×768 WebP，透明背景 | 7414 | `8af59021ef37a5c132d9eb2e3d9b0476c934c2e980a9109d8704e5ac031e17b3` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `portraits/sea-aunt-neutral.webp` | 國一支線 海民阿姨 對話立繪 | 346×315 WebP，透明背景 | 33222 | `59314cc8b32bb10b01061c458e68076c8515b654000dcb0830466b006212a66a` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-sea-aunt.webp` | 國一支線 海民阿姨 正面立牌 | 512×768 WebP，透明背景 | 9890 | `a914e282fba093051d10ae396b02d9ebfb67ae9f3f2744b366c71348026287b6` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
@@ -221,7 +239,7 @@
 | `portraits/jep-neutral.webp` | 國一支線 傑普 對話立繪 | 378×319 WebP，透明背景 | 31848 | `edfc20dea036ecbf2640655bd609a913269eb7a2b2f53abcb021c40df6e0f32e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-jep.webp` | 國一支線 傑普 正面立牌 | 512×768 WebP，透明背景 | 12296 | `f101c680f0b7298d6bb906a54407d8e40779504051b8bfa3de12c699839de9ca` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-jep-side.webp` | 國一支線 傑普 朝右側面立牌 | 512×768 WebP，透明背景 | 10466 | `e0e427d80c2ae687105ed73a3c86da6fee351c18273c3d8f90367b468ac34ee3` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
-| `map/npc-jep-back.webp` | 國一支線 傑普 背面立牌 | 512×768 WebP，透明背景 | 11758 | `d02196d2c1147d94c418d04a29251e0ab01ff28cf4d4c3cf59134929f5ddc6c5` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-jep-back.webp` | 國一支線 傑普 背面立牌 | 512×768 WebP，透明背景 | 11156 | `df9f4299de4361d47bdc66cd9f2aa56f63c78fd222303db7600e19799ecc06ee` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `portraits/young-carpenter-neutral.webp` | 國一支線 提默 對話立繪 | 357×315 WebP，透明背景 | 28198 | `fc460e5de7c3b014d581c6b1d4b56d5ea36497c69e3c1e8ec684277d1d58cdcd` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-young-carpenter.webp` | 國一支線 提默 正面立牌 | 512×768 WebP，透明背景 | 9052 | `c61f8ddc3068ad242b4d87087c93fe51af3eb8aeec86f17b8e1083909c5fbe9b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-young-carpenter-side.webp` | 國一支線 提默 朝右側面立牌 | 512×768 WebP，透明背景 | 9066 | `6dfd5cc3207037e6f58ab6a27d7839a342252a69ac18df5e9679247ce83d0b3e` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
@@ -273,7 +291,7 @@
 | `portraits/guy-neutral.webp` | 國一支線 小貴 對話立繪 | 335×307 WebP，透明背景 | 27520 | `5cf6742c327006d9e1bb73dec5f0103df6924cc69621275f4c4786cb014ca9ab` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-guy.webp` | 國一支線 小貴 正面立牌 | 512×768 WebP，透明背景 | 5458 | `3d0dde3e67cd1240d4ec5d405c937c8069e31dab0b319caf1ec255d432ef1783` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-guy-side.webp` | 國一支線 小貴 朝右側面立牌 | 512×768 WebP，透明背景 | 5538 | `266f6ed1a7e80228809809c9a550c1750bdef28dc870f2b3835aa35fa4c9f552` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
-| `map/npc-guy-back.webp` | 國一支線 小貴 背面立牌 | 512×768 WebP，透明背景 | 5038 | `9d0d782d234b0918d0e6019d557bd77be75a68ae5d5b1d767d0ad06d2e1bafa6` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
+| `map/npc-guy-back.webp` | 國一支線 小貴 背面立牌 | 512×768 WebP，透明背景 | 4760 | `50e9ebe230fb92b6dd29e16517f26ffae6df2fae6b4e875e846b4deef82c2885` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `portraits/pelle-neutral.webp` | 國一支線 培力 對話立繪 | 343×317 WebP，透明背景 | 32026 | `3c597b63340390adca1976cab0cc16849e338566d3cc4508e754ff2d50cb4ac2` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-pelle.webp` | 國一支線 培力 正面立牌 | 512×768 WebP，透明背景 | 9822 | `194ffc293970b3cc742ec859190605438257611bfeea12db6173fd58b023277d` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |
 | `map/npc-pelle-side.webp` | 國一支線 培力 朝右側面立牌 | 512×768 WebP，透明背景 | 10698 | `bb1fa104d016a7a718a2953b863213eb4f16b6b62cff459bd76bc902eda0a60b` | OpenAI ImageGen 原創，依人物表繪製，中古奇幻寫實服飾與臺灣苧麻織物，ImageMagick 分切轉檔 |

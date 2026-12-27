@@ -3,6 +3,7 @@ import { readFileSync } from 'node:fs';
 import { strict as assert } from 'node:assert';
 import '../../../src/ui/packs-all.ts';
 import { quests } from '../../../src/ui/content.ts';
+import { PORTRAIT } from '../../../src/ui/art-list.ts';
 import { PEOPLE, faceOf, portraitOf } from '../../../src/ui/art.ts';
 import { bodyOf, SHEETS } from '../../../src/ui/world/props.ts';
 
@@ -12,6 +13,7 @@ const people = new Set(chapters.flatMap(text => Array.from(text.matchAll(/^### [
 assert.equal(people.size,80);
 const codeOf = (id: string) => id === 'ollie' ? 'ollie-boy' : id;
 const artOnly = new Set(['nobi','feig']);
+const expressions = new Set<string>();
 const active = new Set<string>(), speaking = new Set<string>(), standing = new Set<string>();
 const q7 = quests.filter(q => q.questId.startsWith('q7-'));
 for(const k of people){
@@ -25,6 +27,11 @@ assert.equal(PEOPLE['歐麗'],'ollie');
 assert.equal(PEOPLE['奧利'],'ollie-boy');
 assert.notEqual(portraitOf('ollie'),portraitOf('ollie-boy'));
 for (const q of q7) {
+  for (const n of Object.values(q.nodes)) if (n.type === 'line' && n.expr && people.has(n.speaker)) {
+    const key = codeOf(n.speaker) + '-' + n.expr;
+    assert.ok(PORTRAIT[key], q.questId+' 缺表情 '+key);
+    if (n.expr !== 'neutral') expressions.add(key);
+  }
   for (const [k,name] of Object.entries(q.cast ?? {})) {
     if (!people.has(k) || artOnly.has(k)) continue;
     assert.equal(faceOf(k,q.cast),codeOf(k),q.questId+' '+name);
@@ -36,3 +43,4 @@ for (const q of q7) {
   }
 }
 console.log('國一支線共 '+q7.length+' 篇，已核對 '+active.size+' 組四圖。劇本人物表對到 '+speaking.size+' 個代號，任務新增地圖人物對到 '+standing.size+' 個代號。');
+console.log('另有 '+expressions.size+' 組表情指定', [...expressions].sort());
