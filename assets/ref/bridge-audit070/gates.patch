@@ -36,17 +36,17 @@ index 3a798f26..267a8485 100644
      case 'wayside': return <Lookout key={o.id} id={o.id} onClose={() => { act({ type: 'flag', flag: lookedAt(o.id) }); close(); }} />;
      case 'plot': return <PlotSheet zone={trip.view(zone)} save={save} act={(a) => { const r = act(a); if (a.type !== 'plant') cheer(r.gains); trip.redress(); return !r.refused; }} onClose={close} />;
 diff --git a/src/ui/Fights.tsx b/src/ui/Fights.tsx
-index 35bb2642..bfc1c25f 100644
+index 9d50b88b..5a2af38e 100644
 --- a/src/ui/Fights.tsx
 +++ b/src/ui/Fights.tsx
-@@ -57,5 +57,5 @@ function Battle({ play, save, o, world }: Page<'battle'> & { world: World }) {
+@@ -56,5 +56,5 @@ function Battle({ play, save, o, world }: Page<'battle'> & { world: World }) {
      command={{ auto: settings.autoSkills, change: (on) => act({ type: 'autoSkills', on }) }} dress={{ save, act }}
      growth={{ name: save.dragon.name || '幼龍', xp: save.dragon.xp }} regalia={fight.curse === REGALIA} rite={rite(fight)} part={fight.tune?.part}
 -    friend={!rite(fight) && !fight.tune && progress.restored.includes(fight.foe)}
 +    friend={!fight.bridge && !rite(fight) && !fight.tune && progress.restored.includes(fight.foe)}
      grade={save.player.grade} reach={progress.subjects[KIND_SUBJECT[foe.kind]].reach} time={settings.time} voice={settings.voice}
      seen={progress.seen} wrong={progress.wrongBook} story={progress.story} study={{ units: progress.units, review: progress.review, today: taipeiDate(new Date()) }}
-@@ -74,5 +74,5 @@ function Camp({ play, save, o: { fight, missed } }: Page<'camp'>) {
+@@ -73,5 +73,5 @@ function Camp({ play, save, o: { fight, missed } }: Page<'camp'>) {
      onAnswer={(q, choice) => cheer(act({ type: 'answer', id: q.id, choice }).gains)} onEmber={() => act({ type: 'ember' })}
      onAlly={battle.call} onSlower={() => act({ type: 'time', mode: time === 'standard' ? 'relaxed' : 'off' })}
 -    town={rite(fight) ? null : zone.name} spent={battle.spent} onLeave={(again) => battle.depart(fight, again)} />;
@@ -54,14 +54,14 @@ index 35bb2642..bfc1c25f 100644
  }
 
 diff --git a/src/ui/flow.ts b/src/ui/flow.ts
-index 838a70cc..1017fe55 100644
+index ecdc5aff..43d780bb 100644
 --- a/src/ui/flow.ts
 +++ b/src/ui/flow.ts
 @@ -1,2 +1,3 @@
 +import { flagOf, type Crossing } from '../../assets/map/crossings070/bridges.ts';
  /** 畫面之間怎麼接：目前蓋在地圖上的是哪一張面板，以及一場戰鬥的來歷 */
  import type { Encounter } from '../../assets/battle/encounters/road.ts';
-@@ -14,9 +15,10 @@ import type { Tab } from './panels.ts';
+@@ -15,9 +16,10 @@ import type { Tab } from './panels.ts';
  export type Tune = Extract<StoryNode, { type: 'battle' }>['tune'];
  /** object：鎮上的對手；next：劇情戰勝利後的節點；script：正在走的主線或支線 */
 -export type Fight = { /** 開戰前走過、還沒存的岔路；贏了才記 */ turns?: readonly string[]; foe: string; /** 劇本只替這一場改的條件 */ tune?: Tune; object: string | null; next: string | null; script: string | null; /** 正在解咒的物品 */ curse?: string; /** 心石試煉的哪一層；開戰時就定下來 */ heart?: { breath: Breath; layer: number; won: number } };
@@ -71,42 +71,44 @@ index 838a70cc..1017fe55 100644
    | { kind: 'talk'; o: ZoneObject; line: number; /** 見面先說的一句 */ hello?: string | undefined }
    | { kind: 'ask'; o: ZoneObject }
 +  | { kind: 'bridge'; bridge: Crossing }
-   | { kind: 'battle'; fight: Fight; start: Start; /** 第幾次開打，重來時整個畫面換新的 */ run: number }
+   | { kind: 'battle'; fight: Fight; /** 開打那一刻定下來的對手；打到一半升級也不會變 */ foe: Foe; start: Start; /** 第幾次開打，重來時整個畫面換新的 */ run: number }
    | { kind: 'camp'; fight: Fight; missed: Question[] }
-@@ -34,4 +36,10 @@ export const rival = (f: Fight, save: SaveData) => {
+@@ -34,4 +36,12 @@ export const rival = (f: Fight, save: SaveData): Foe => {
    if (f.curse) return curseFoe(f.curse);
-   const foe = foeById(f.foe);
+   const foe = foeById(f.foe), { level, share, verse } = f.tune ?? {}, grown = rivalAt(levelOf(save.dragon.xp), save.dragon.stage, save.progress.losses[against(f)]?.times);
 +  if (f.bridge) {
-+    const b=f.bridge;
-+    return { ...foe, name:'忘了橋名的守橋人', level:save.player.grade, hp:45, power:7,
++    const b = f.bridge;
++    // 首次攔路只是一小段喚名，沿用成長與落敗緩和，最多多 45 點體力。
++    return { ...foe, name:'忘了橋名的守橋人', level:save.player.grade,
++      hp:45 + Math.min(45, Math.round(grown.hp * .2)), power:Math.round(7 * Math.min(1.5, grown.power)),
 +      inscription:b.name+b.verse, intro:'橋頭只剩一塊空白的石牌。你能幫我念出上面的字嗎？',
 +      restored:'石牌上浮出「'+b.name+'」三個字。守橋人讓開一步，往後來回都能走了。' };
 +  }
-   const { level, share, verse } = f.tune ?? {};
-   return { ...foe, level: level ?? foe.level, inscription: verse ?? foe.inscription, hp: Math.max(1, Math.round((share ?? 1) * foe.hp * GROWN[save.dragon.stage][!f.tune && save.progress.restored.includes(f.foe) ? 1 : 0])) };
-@@ -40,5 +48,5 @@ export const rival = (f: Fight, save: SaveData) => {
+   return { ...foe, level: level ?? foe.level, inscription: verse ?? foe.inscription, hp: Math.max(1, Math.round((share ?? 1) * (foe.hp + grown.hp))), power: Math.round(foe.power * grown.power) };
+ };
+@@ -39,5 +49,5 @@ export const rival = (f: Fight, save: SaveData): Foe => {
  export const rite = (f: Fight) => (f.heart ? 'heart' as const : f.curse ? 'curse' as const : undefined);
  /** 落敗紀錄記在誰名下 */
 -export const against = (f: Fight) => (f.heart ? `heart:${f.heart.breath}` : f.curse ? `curse:${f.curse}` : f.foe);
 +export const against = (f: Fight) => (f.bridge ? flagOf(f.bridge) : f.heart ? `heart:${f.heart.breath}` : f.curse ? `curse:${f.curse}` : f.foe);
 
  /** 一場戰鬥怎麼收尾：贏了、輸了、打到一半離開、從頭再打、在營火邊選重來、在營火邊選休息 */
-@@ -53,4 +61,5 @@ export function nextOf(f: Fight, how: Close, saved: boolean): Next {
+@@ -52,4 +62,5 @@ export function nextOf(f: Fight, how: Close, saved: boolean): Next {
    if (how === 'lost') return { to: 'camp' };
    if (how === 'left' && !rite(f)) return { to: 'map' };
 +  if (how === 'rest' && f.bridge) return { to: 'map' };
    if (how === 'rest' && !rite(f)) return { to: 'town' };
    if (how === 'retry' && !f.script) return { to: 'fight' };
-@@ -64,9 +73,9 @@ export function nextOf(f: Fight, how: Close, saved: boolean): Next {
+@@ -63,9 +74,9 @@ export function nextOf(f: Fight, how: Close, saved: boolean): Next {
  export const billOf = (f: Fight, won: boolean, { ember, restored, back }: { ember: boolean; restored: readonly string[]; /** 念回的真名比例 */ back: number }): GameAction[] => [
    ...(ember ? [{ type: 'kindle' } as const] : []),
--  ...(!won && (rite(f) || !restored.includes(f.foe)) ? [{ type: 'lose', foe: against(f), back } as const] : []),
-+  ...(!won && (f.bridge || rite(f) || !restored.includes(f.foe)) ? [{ type: 'lose', foe: against(f), back } as const] : []),
+-  ...(!won && (rite(f) || f.script || !restored.includes(f.foe)) ? [{ type: 'lose', foe: against(f), back } as const] : []),
++  ...(!won && (f.bridge || rite(f) || f.script || !restored.includes(f.foe)) ? [{ type: 'lose', foe: against(f), back } as const] : []),
  ];
  /** 贏的那一刻記下的戰果 */
  export const prizeOf = (f: Fight): GameAction =>
 -  f.heart ? { type: 'layer', breath: f.heart.breath } : f.curse ? { type: 'lift', item: f.curse } : { type: 'win', foe: f.foe, ...(f.tune?.part && { road: true }) };
-+  f.bridge ? { type:'flag', flag:flagOf(f.bridge) } : f.heart ? { type: 'layer', breath: f.heart.breath } : f.curse ? { type: 'lift', item: f.curse } : { type: 'win', foe: f.foe, ...(f.tune?.part && { road: true }) };
++  f.bridge ? { type: 'flag', flag: flagOf(f.bridge) } : f.heart ? { type: 'layer', breath: f.heart.breath } : f.curse ? { type: 'lift', item: f.curse } : { type: 'win', foe: f.foe, ...(f.tune?.part && { road: true }) };
 
  export const home = kingdom.center;
 diff --git a/src/ui/road/art.ts b/src/ui/road/art.ts
@@ -125,7 +127,7 @@ index 88a91458..00a212ca 100644
    ...ROAD, ...LANDMARK,
  };
 diff --git a/src/ui/useBattle.ts b/src/ui/useBattle.ts
-index 162110cf..0b6b5292 100644
+index 849c45ef..bae4115c 100644
 --- a/src/ui/useBattle.ts
 +++ b/src/ui/useBattle.ts
 @@ -70,6 +70,6 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
@@ -135,7 +137,7 @@ index 162110cf..0b6b5292 100644
 -    ready(() => needPacks([foe.level, ...nearGrades(progress)].map(bankOf)), () => void world!.battle({ foe, scene: f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', book.current!.save.progress), stage: dragon.stage, crest: crestOf(book.current!.save), look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
 +    const start: Start = { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !f.bridge && !rite(f) && restored.includes(f.foe) ? null : helper.current };
 +    ready(() => needPacks([foe.level, ...nearGrades(progress)].map(bankOf)), () => void world!.battle({ foe, scene: f.bridge ? 'east-bridge' : f.heart ? 'tower-deep' : zone.id, height: Math.round(stage.current!.clientHeight * 0.45), solo: absent('sylvie', book.current!.save.progress), stage: dragon.stage, crest: crestOf(book.current!.save), look: dragon.look, vigor: vigor(book.current!.save, breathOf(foe.kind)) })
-       .then(started => { if (started) show({ kind: 'battle', fight: f, start, run: ++runs.current }); }));
+       .then(started => { if (started) show({ kind: 'battle', fight: f, foe, start, run: ++runs.current }); }));
    };
 @@ -93,5 +93,7 @@ export function useBattle({ world, stage, book, zone, at, road, act, tell, mark,
      for (const item of reservations.current) act({ type: 'use', item });
@@ -172,16 +174,16 @@ index 25f71ece..2e17e945 100644
    useAmbience({ walk, save, overlay, stand });
    const cover = coverOf({ shelf, notice, walk, trip, resume, show }), pages = pagesOf({ shelf, walk, trip, overlay, show });
 diff --git a/src/ui/world/KingdomScene.ts b/src/ui/world/KingdomScene.ts
-index 86b894e0..feafdb87 100644
+index 0c9ef42d..72697510 100644
 --- a/src/ui/world/KingdomScene.ts
 +++ b/src/ui/world/KingdomScene.ts
-@@ -8,4 +8,5 @@ import { Halo } from './halo.ts';
+@@ -9,4 +9,5 @@ import { Halo } from './halo.ts';
  import Phaser from 'phaser';
  import { Trail as GroundTrail } from '../../../assets/map/atlas/Trail.ts';
 +import { align, mayPass, onBridge, walking } from '../../../assets/map/crossings070/bridges.ts';
  import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
  import { lens } from '../../../assets/maps/expedition/scale.ts';
-@@ -69,6 +70,13 @@ export class KingdomScene extends Phaser.Scene {
+@@ -71,6 +72,13 @@ export class KingdomScene extends Phaser.Scene {
      const paths = this.country.paths;
      [x, y] = paths.restore([x, y]);
 -    this.party.constrain = bankGuard(realm, this.party, paths.constrain);
@@ -197,7 +199,7 @@ index 86b894e0..feafdb87 100644
 +    const dx = restored.x - this.party.x, dy = restored.y - this.party.y;
      for (const p of [this.party, this.party.hero, this.party.guide, this.party.dragon]) { p.x += dx; p.y += dy; }
      this.groundTrail = still ? null : new GroundTrail(this, this.party.x, this.party.y, CYCLE.hero / 2, realm);
-@@ -155,5 +163,16 @@ export class KingdomScene extends Phaser.Scene {
+@@ -160,5 +168,16 @@ export class KingdomScene extends Phaser.Scene {
      const want = hold.on ? { x: 0, y: 0 } : this.path.length ? this.steer() : stick;
      const go = assist ?? (still || this.path.length ? want : this.pace.toward(want.x, want.y, dt));
 -    const v = hold.on ? 0 : (STROLL * (1 + boots.pace) * dt) / 1000 / S, p = paths.step(x, y, go.x * v, go.y * v), went = Math.hypot(p.x - x, p.y - y);
@@ -215,7 +217,7 @@ index 86b894e0..feafdb87 100644
 +    const went = Math.hypot(p.x - x, p.y - y);
      if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
      else this.stuck = 0;
-@@ -169,5 +188,5 @@ export class KingdomScene extends Phaser.Scene {
+@@ -174,5 +193,5 @@ export class KingdomScene extends Phaser.Scene {
      const ground = realm.ground(p.x, p.y), sea = ground === 'b';
      this.groundTrail?.update(this.party.x, this.party.y, ground, dt);
 -    if (!sea && (this.stepped += went * S) > CYCLE.hero / 2) { this.stepped %= CYCLE.hero / 2; emit('step', ground === '=' ? 'stone' : 'grass'); }
@@ -251,7 +253,7 @@ index 6743f54b..6e5b146b 100644
      if (this.d.room) return 'stone';
      const g = groundAt(this.map, c, r);
 diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
-index 9f6a485a..17f0b566 100644
+index f508059e..b155399d 100644
 --- a/src/ui/world/country.ts
 +++ b/src/ui/world/country.ts
 @@ -1,2 +1,3 @@

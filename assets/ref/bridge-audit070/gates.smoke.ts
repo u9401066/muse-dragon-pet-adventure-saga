@@ -64,3 +64,21 @@ test('每座單獨存檔。戰敗、退出不開橋，成功後讀檔與重試�
     expect(apply(read,prizeOf(f),now,content).save.progress.flags.filter(k=>bridgeFlags.has(k))).toEqual([id]);
   }
 });
+
+import { xpAt } from '../../../src/engine/growth.ts';
+test('橋頭沿用成長與重試緩和，短戰有上限，輸過的主線對手依舊會記住',()=>{
+  const save=defaultSave(), bridge=towns.millstone!;
+  const fight:Fight={bridge,foe:'bridge-colossus',script:null,object:null,next:null};
+  const key=against(fight);
+  save.dragon.xp=xpAt(3);
+  expect(rival(fight,save).hp).toBe(45);
+  save.dragon.xp=xpAt(24);
+  const hp=rival(fight,save).hp;
+  expect(hp).toBeGreaterThan(45);
+  save.progress.losses[key]={times:1,kept:0};
+  expect(rival(fight,save).hp).toBeLessThan(hp);
+  save.dragon.xp=xpAt(80);
+  expect(rival(fight,save).hp).toBeLessThanOrEqual(90);
+  const story:Fight={foe:fight.foe,script:'m6-four-villages',object:null,next:null};
+  expect(billOf(story,false,{restored:[story.foe],ember:false,back:.1})[0]).toMatchObject({type:'lose',foe:story.foe});
+});
