@@ -1,0 +1,85 @@
+/**
+ * 版型檢查：在真的瀏覽器裡看目前這個畫面有沒有跑版。
+ * 別的試玩腳本可以 require 進來，走到哪一頁就查哪一頁；單獨執行則打開常用畫面，換幾種手機尺寸各看一遍。
+ *   GAME=http://localhost:4180/ node scripts/play/layout.cjs [寬x高[:large] …]，一種尺寸約半分鐘
+ */
+
+/** 在頁面裡執行，回傳看到的問題 */
+const look = () => {
+  const out = [], W = innerWidth, seen = (e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return s.visibility !== 'hidden' && s.display !== 'none' && +s.opacity > 0.05 && r.width > 1 && r.height > 1; };
+  const name = (e) => `${e.tagName.toLowerCase()}${[...e.classList].slice(0, 2).map((c) => '.' + c).join('')}「${(e.textContent || e.getAttribute('aria-label') || '').trim().slice(0, 14)}」`;
+  const root = document.querySelector('.phone') ?? document.body, all = [...root.querySelectorAll('*')].filter((e) => !(e instanceof SVGElement) && seen(e));
+  // 被捲動區遮住的部分不算
+  const shown = (e) => { let r = e.getBoundingClientRect(), b = { l: r.left, t: r.top, r: r.right, b: r.bottom }; for (let p = e.parentElement; p; p = p.parentElement) { if (getComputedStyle(p).overflow !== 'visible') { const q = p.getBoundingClientRect(); b = { l: Math.max(b.l, q.left), t: Math.max(b.t, q.top), r: Math.min(b.r, q.right), b: Math.min(b.b, q.bottom) }; } } return b; };
+  for (const e of all) {
+    const s = getComputedStyle(e), r = e.getBoundingClientRect(), own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+    // 一、字超出自己的格子
+    if (own && s.display !== 'inline' && s.textOverflow !== 'ellipsis' && !['auto', 'scroll'].includes(s.overflowX)) {
+      const over = [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => { const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()]; }).some((q) => q.right > r.right + 2 || q.left < r.left - 2);
+      if (over && s.transform === 'none') out.push(`字超出格子 ${name(e)}`);
+    }
+    // 二、跑到手機外面
+    if (own && !e.closest('canvas,.sheetmap,.chartbox') && (r.left < -2 || r.right > W + 2)) { const b = shown(e); if (b.r - b.l > 4 && (b.l < -2 || b.r > W + 2)) out.push(`超出手機 ${name(e)}`); }
+    // 三、橫的格線要畫在內文自己身上，行高要和格子一樣高
+    const at = s.backgroundImage.indexOf('repeating-linear-gradient('), g = at >= 0 && !/^repeating-linear-gradient\([\d.]+deg/.test(s.backgroundImage.slice(at)) && s.backgroundImage.slice(at);
+    if (g) {
+      const step = Math.max(...[...g.matchAll(/([\d.]+)px/g)].map((m) => +m[1]));
+      if (!own) out.push(`格線畫在外框上，會切到字 ${name(e)}`);
+      else if (Math.abs(step - parseFloat(s.lineHeight)) > 0.1) out.push(`格線和行高不一樣 ${name(e)} ${step}／${s.lineHeight}`);
+    }
+    // 四、整張紙自己在捲，框線又畫在裡面，字會蓋到框
+    if (e.classList.contains('sheet') && e.scrollHeight > e.clientHeight + 2 && ['auto', 'scroll'].includes(s.overflowY)) {
+      if (/inset 0px 0px 0px [1-9]/.test(s.boxShadow) || /px 0px 0px [1-9][\d.]*px inset/.test(s.boxShadow)) out.push(`捲動的字會蓋到框 ${name(e)}`);
+      const go = [...e.querySelectorAll('.go')].at(-1); if (go && go.getBoundingClientRect().top > e.getBoundingClientRect().bottom - 20) out.push(`主要按鈕要捲到底才看得到 ${name(go)}`);
+    }
+    // 五、按鈕：太小，或被別的東西蓋住
+    if (e.matches('button:not(:disabled):not(.term)')) {
+      const b = shown(e), w = b.r - b.l, h = b.b - b.t; if (w < 6 || h < 6 || b.b < 0 || b.t > innerHeight) continue;
+      if (Math.min(r.width, r.height) < 32) out.push(`按鈕太小 ${name(e)} ${Math.round(r.width)}×${Math.round(r.height)}`);
+      if (h < r.height - 3) continue; // 只露出一半的，捲一下就看得到
+      const top = document.elementFromPoint((b.l + b.r) / 2, (b.t + b.b) / 2);
+      if (top && !e.contains(top) && !top.contains(e) && !top.closest('.toast')) { const sheet = top.closest('.sheet,.cover,.veil,.novel,.talk,.panel'); if (!sheet || sheet.contains(e)) out.push(`按鈕被蓋住 ${name(e)} ← ${name(top)}`); }
+    }
+  }
+  return [...new Set(out)];
+};
+
+/** 走到哪裡查到哪裡；同一個問題只說一次 */
+const told = new Set();
+const inspect = async (page, where = '') => {
+  const list = await page.evaluate(look).catch(() => []), fresh = list.filter((x) => !told.has(x.replace(/「.*?」|[\d.]+/g, '')));
+  for (const x of fresh) { told.add(x.replace(/「.*?」|[\d.]+/g, '')); console.log(`跑版 ${where}：${x}`); }
+  return fresh.length;
+};
+module.exports = { inspect, look };
+
+if (require.main === module) {
+  const { chromium } = require('playwright'), fs = require('fs'), root = __dirname + '/../../', game = process.env.GAME ?? 'http://localhost:4180/';
+  const sizes = (process.argv.length > 2 ? process.argv.slice(2) : ['320x568', '360x740', '412x800', '430x932', '740x360']).flatMap((x) => { const [box, text] = x.split(':'), at = box.split('x').map(Number); return (text !== undefined || process.argv.length > 2 ? [text ?? ''] : ['', 'large']).map((t) => [...at, t]); });
+  (async () => {
+    const browser = await chromium.launch(); let bad = 0, n = 0;
+    for (const [width, height, text] of sizes) {
+      told.clear();
+      const c = await browser.newContext({ viewport: { width, height }, isMobile: true, hasTouch: true }), p = await c.newPage(), at = `${width}×${height}${text ? ' 大字' : ''}`;
+      p.on('pageerror', (e) => { bad++; console.log('ERR', at, e.message.slice(0, 200)); });
+      const d = JSON.parse(fs.readFileSync(root + 'dev-saves/midgame.json', 'utf-8')); d.settings.encounters = false; if (text) d.settings.text = text; d.sync.updatedAt = d.dragon.lastTickAt = new Date().toISOString();
+      const see = async (t) => { await p.waitForTimeout(450); n++; bad += await inspect(p, `${at} ${t}`); if (process.env.SHOT) await p.screenshot({ path: `${width}${text}-${String(n).padStart(3, '0')}-${t}.png` }); };
+      await p.goto(game); await p.evaluate((d) => localStorage.setItem('dragon-book-1', JSON.stringify(d)), d); await p.reload();
+      await p.locator('.book .go').first().waitFor(); await see('封面'); await p.locator('.book .go').first().click(); await p.locator('canvas').first().waitFor(); await p.waitForTimeout(1500);
+      for (let i = 0; i < 6; i++) { const b = p.getByRole('button', { name: /^(接著走|知道了|繼續|出發)$/ }).first(); if (!await b.isVisible().catch(() => false)) break; await see('開場'); await b.click(); await p.waitForTimeout(400); }
+      await see('地圖');
+      const dock = await p.locator('.dock button').count();
+      for (let i = 0; i < dock; i++) {
+        const b = p.locator('.dock button').nth(i); if (!await b.isVisible().catch(() => false)) continue;
+        const t = (await b.textContent()).trim().slice(0, 4); await b.click({ timeout: 3000 }).catch(() => {}); await see(t);
+        const tabs = p.locator('.panel [role=tab], .panel .tabs button'), k = await tabs.count();
+        for (let j = 0; j < k; j++) { const x = tabs.nth(j); if (await x.isVisible().catch(() => false)) { const label = (await x.textContent()).trim().slice(0, 5); await x.click({ timeout: 2000 }).catch(() => {}); await see(`${t}-${label}`); } }
+        // 一頁裡的長內容，捲到中間和底下再各看一次
+        for (const f of [0.5, 1]) { const moved = await p.evaluate((f) => { const e = [...document.querySelectorAll('.panel .scroll, .panel .sheet')].find((e) => e.scrollHeight > e.clientHeight + 20); if (e) e.scrollTop = e.scrollHeight * f; return !!e; }, f); if (moved) await see(`${t} 捲動`); }
+        await b.click({ timeout: 1500 }).catch(() => {}); await p.waitForTimeout(200); if (await p.locator('.panel').count()) await p.getByRole('button', { name: /^(闔上|收好|回去走走)/ }).first().click({ timeout: 1500 }).catch(() => {});
+      }
+      await c.close();
+    }
+    await browser.close(); console.log(`看了 ${n} 個畫面，跑版 ${bad} 處`); process.exit(bad ? 1 : 0);
+  })().catch((e) => { console.log('ERR', e.message.slice(0, 400)); process.exit(1); });
+}

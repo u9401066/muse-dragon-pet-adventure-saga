@@ -1,5 +1,5 @@
 // 通用自動試玩：node q.cjs <劇本id> [W H] [選第幾個分支]。每段開頭用存檔把人放到目標旁邊
-const {chromium}=require('playwright');const fs=require('fs');const R=require('path').resolve(__dirname,'../..')+'/';
+const {chromium}=require('playwright');const {inspect}=require('./layout.cjs');const fs=require('fs');const R=require('path').resolve(__dirname,'../..')+'/';
 const id=process.argv[2],W=+(process.argv[3]||390),H=+(process.argv[4]||844),pick=+(process.argv[5]||0);
 const J=f=>JSON.parse(fs.readFileSync(f));const isQ=/^[qm]/.test(id);const script=J(R+`src/content/${isQ?'quests':'story'}/${id}.json`);
 const zones=fs.readdirSync(R+'src/content/maps').filter(f=>f.endsWith('.json')).map(f=>J(R+'src/content/maps/'+f)).filter(z=>z.rows&&z.story);
@@ -34,6 +34,7 @@ for(let i=0;i<beats.length;i++){const t=find(beats[i].object);if(!t){console.log
  console.log(`第 ${i+1} 段`,beats[i].objective,ok?'':'✗ 走不到');if(!ok){await s();bad++;break}
  await s();await p.locator('.act:not(.up)').click();await p.waitForTimeout(250);let last='',same=0,seen={};
  for(let k=0;k<400;k++){
+  await inspect(p,id);
   const st=await p.evaluate(()=>{const q=x=>document.querySelector(x),T=x=>q(x)?.textContent??'';return{bubble:T('.bubble')||(q('.novel .foot')?'':T('.novel .scroll')+T('.novel .go')+(q('.novel .scroll')?.scrollTop??'')),letter:!!q('.letter:not(.novel *)'),count:T('.count'),ask:T('.ask'),go:T('.sheet .go:not([disabled])'),end:!!q('.ending'),mend:!!q('.mend'),battle:T('.prompt'),act:!!q('.act'),hud:!!q('.hud'),h2:T('.sheet h2'),skills:!!q('.skills .go'),any:[...document.querySelectorAll('button')].map(b=>b.textContent).join('|').slice(0,200)}});
   const key=JSON.stringify(st);same=key===last?same+1:0;last=key;if(same>12){console.log('卡住',key.slice(0,400));await s();bad++;break}
   if(st.hud){break}

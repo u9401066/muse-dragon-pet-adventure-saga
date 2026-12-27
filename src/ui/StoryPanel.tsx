@@ -357,12 +357,12 @@ export function StoryPanel({ story, again, hear, onLeave, finder, at, until, hol
     }
     case 'ending': return (
       <section className="sheet low ending"><p className="count">{story.quest || story.tale ? gentleText(story.title) : `${gentleText(story.title)}　完`}</p><h2><Phrases text={gentleText(node.title)} /></h2>
-        <Entry text={node.entry} />
+        <div className="scroll"><Entry text={node.entry} />
         {remark && <Remark id={story.id} of={remark} />}
         {story.quest?.remembers && <p><b>想起來的人：{gentleText(story.quest.remembers.name)}</b><br />{gentleText(story.quest.remembers.note)}</p>}
         {!again && gifts(story.id, node.endingId).map((i) => <div key={i.id} className="gift"><ItemIcon item={i} alt="" /><p><b>得到{i.name}</b>{i.text}</p></div>)}
         {act && <p className="still"><b>還要再查</b>{act.still}</p>}
-        {!again && cluesFrom(story.id).map((c) => <p key={c.id} className="soft">手札「線索」多了一條：{c.title}</p>)}
+        {!again && cluesFrom(story.id).map((c) => <p key={c.id} className="soft">手札「線索」多了一條：{c.title}</p>)}</div>
         {hear && <button type="button" className="quiet" onClick={() => onEnding(node.endingId, true)}>先聽寫幾句海語</button>}
         <button type="button" className="go" onClick={() => onEnding(node.endingId, false)}>{story.quest || story.tale ? '完成' : '繼續'}</button></section>
     );

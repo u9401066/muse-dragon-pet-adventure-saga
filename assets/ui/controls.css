@@ -18,7 +18,9 @@
   border-radius: 8px;
   box-shadow: var(--brass), inset 0 0 16px #9d641f55;
 }
-.phone .sheet { box-shadow: var(--brass), inset 0 0 22px #84502166, 0 0 0 100vmax #2312085c; }
+/* 會捲動的紙，金框畫在捲動區外面，捲上去的字才不會蓋到框 */
+.phone .sheet { border-color: #9b672f; box-shadow: 0 0 0 1px #ffe199, 0 0 0 3px #482512, 0 2px 6px 3px #1b0e0966, inset 0 0 22px #84502166, 0 0 0 100vmax #2312085c; }
+.phone .novel > .sheet { border-color: #482512; box-shadow: var(--brass), inset 0 0 22px #84502166, 0 0 0 100vmax #2312085c; }
 .phone :is(.go,.guide-walk,.act) {
   background: var(--studs), var(--hide);
   border-color: #32160e; box-shadow: var(--brass);

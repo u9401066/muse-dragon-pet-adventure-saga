@@ -1,6 +1,6 @@
 // 五種戰鬥的進出：開打、先不打、切手動、繼續打、從頭再打、離開、輸到營火、贏。另有一種是五年級，一定要遇到動手題
 // node battle.cjs [種類…]，種類是 map story road curse heart hand；不寫就全部都走
-const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), hands = require('./hands.cjs');
+const {chromium} = require('playwright'), fs = require('fs'), path = require('path'), hands = require('./hands.cjs'), {inspect} = require('./layout.cjs');
 const R = path.resolve(__dirname, '../..') + '/', KEY = 'dragon-book-1', OPEN = /^(開始喚名|開始試煉|開始解開詛咒)$/;
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const told = {beat: 9, at: null, ending: 'e1', turns: []};
@@ -82,7 +82,7 @@ async function play(browser, id) {
   const k = {
     p, wait: ms => p.waitForTimeout(ms), b: name => p.getByRole('button', {name}).first(), open: () => p.getByRole('button', {name: OPEN}).first(),
     text: async s => (await p.locator(s).allTextContents()).join('｜'), act: () => k.text('.act:not(.up)'),
-    shot: tag => p.screenshot({path: `battle-${id}-${String(++shots).padStart(2, '0')}-${tag}.png`}),
+    shot: async tag => { await inspect(p, `${id} ${tag}`); return p.screenshot({path: `battle-${id}-${String(++shots).padStart(2, '0')}-${tag}.png`}); },
   };
   /** ok 可以是正在問的事：畫面慢一點就多等幾次，等到成立為止 */
   const check = async (what, ok) => { for (let i = 0; typeof ok === 'function' && i < 12; i++) { const now = await ok(); if (now || i === 11) ok = now; else await k.wait(300); } marks[ok ? 'ok' : 'bad']++; console.log(ok ? '  ✓' : '  ✗', kind.name, what); if (!ok) await k.shot('fail'); };

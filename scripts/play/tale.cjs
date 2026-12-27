@@ -1,5 +1,5 @@
 // 路邊故事自動試玩：node tale.cjs <故事id>…；從長路走進小路，讀到結局
-const {chromium}=require('playwright');const fs=require('fs');const R=require('path').resolve(__dirname,'../..')+'/';const U=process.env.GAME||'http://localhost:4180/';const pick=0;
+const {chromium}=require('playwright');const {inspect}=require('./layout.cjs');const fs=require('fs');const R=require('path').resolve(__dirname,'../..')+'/';const U=process.env.GAME||'http://localhost:4180/';const pick=0;
 const SPOTS=JSON.parse(require('child_process').execFileSync('bun',['-e',"const {realm}=await import('./src/ui/realm.ts');console.log(JSON.stringify(realm().spots))"],{cwd:R,encoding:'utf8'}));
 const J=f=>JSON.parse(fs.readFileSync(f)),K=J(R+'src/content/maps/kingdom.json');const bank={};
 (async()=>{const b=await chromium.launch({args:['--use-gl=swiftshader','--enable-unsafe-swiftshader']});
@@ -14,6 +14,7 @@ await p.goto('about:blank');await p.goto(U);await p.evaluate(d=>localStorage.set
 const on=p.getByRole('button',{name:'接著走'});if(await on.count())await on.click();await p.locator('.act').waitFor({timeout:40000});await p.waitForTimeout(600);await s();await p.locator('.act').click();await p.waitForTimeout(500);
 let last='',same=0,seen={},end='';
 for(let k=0;k<400;k++){
+  await inspect(p,id);
   const st=await p.evaluate(()=>{const q=x=>document.querySelector(x),T=x=>q(x)?.textContent??'';return{bubble:T('.bubble')||(q('.novel .foot')?'':T('.novel .scroll')+T('.novel .go')+(q('.novel .scroll')?.scrollTop??'')),letter:!!q('.letter:not(.novel *)'),count:T('.count'),ask:T('.ask'),go:T('.sheet .go:not([disabled])'),end:!!q('.ending'),mend:!!q('.mend'),battle:T('.prompt'),act:!!q('.act'),hud:!!q('.hud'),h2:T('.sheet h2'),skills:!!q('.skills .go'),any:[...document.querySelectorAll('button')].map(b=>b.textContent).join('|').slice(0,200)}});
   const key=JSON.stringify(st);same=key===last?same+1:0;last=key;if(same>12){console.log('卡住',key.slice(0,400));await s();bad++;break}
   if(st.hud&&!st.bubble&&!st.h2&&!st.count){if(end||same>6)break;await p.waitForTimeout(200);continue}

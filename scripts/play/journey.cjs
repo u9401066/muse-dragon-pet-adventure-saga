@@ -1,5 +1,5 @@
 // 整趟連續試玩：node journey.cjs <年級> ；從新存檔開始，只靠上方文字與「帶路」走。PART=1/2/3 走到第幾部，VOLUME=4 從第四卷開始
-const {chromium}=require('playwright');const fs=require('fs');const R=require('path').resolve(__dirname,'../..')+'/';
+const {chromium}=require('playwright');const {inspect}=require('./layout.cjs');const fs=require('fs');const R=require('path').resolve(__dirname,'../..')+'/';
 const grade=+process.argv[2],pick=+(process.argv[3]||0),id='full'+grade,W=390,H=844;const J=f=>JSON.parse(fs.readFileSync(f));
 // 新書一律從三年級讀起，要走後面的卷就把前面當作讀完
 if(grade>3)process.env.VOLUME??=String(grade);
@@ -19,6 +19,7 @@ const save=async()=>{await p.evaluate(()=>{Object.defineProperty(document,'hidde
 const reopen=async(pos)=>{const d=await save();if(pos)d.player.mapPos=pos;await p.goto('about:blank');await p.goto(process.env.GAME);await p.evaluate(d=>localStorage.setItem('dragon-book-1',JSON.stringify(d)),d);await p.reload();await p.locator('.book .go').first().click();await p.waitForTimeout(2500);await p.locator('.act:not(.up)').first().waitFor({timeout:4000}).catch(()=>{})};
 const talk=async()=>{let seen={};let last='',same=0;
  for(let k=0;k<400;k++){
+  await inspect(p,id);
   const st=await p.evaluate(()=>{const q=x=>document.querySelector(x),T=x=>q(x)?.textContent??'';return{bubble:T('.bubble')||(q('.novel .foot')?'':T('.novel .scroll')+T('.novel .go')+(q('.novel .scroll')?.scrollTop??'')),letter:!!q('.letter:not(.novel *)'),count:T('.count'),ask:T('.ask'),go:T('.sheet .go:not([disabled])'),end:!!q('.ending'),mend:!!q('.mend'),battle:T('.prompt'),act:!!q('.act'),hud:!!q('.hud'),h2:T('.sheet h2'),skills:!!q('.skills .go'),any:[...document.querySelectorAll('button')].map(b=>b.textContent).join('|').slice(0,200)}});
   const key=JSON.stringify(st);same=key===last?same+1:0;last=key;if(same>12){console.log('卡住',key.slice(0,400));await s();return false}
   if(st.hud||/^(第[一二三]部|全書)完/.test(st.h2))return true
