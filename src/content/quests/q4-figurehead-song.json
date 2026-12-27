@@ -1,0 +1,260 @@
+{
+  "questId": "q4-figurehead-song",
+  "title": "船首像練新歌",
+  "grade": 4,
+  "curriculum": [
+    "藝 音 A-II-3"
+  ],
+  "thread": "companion",
+  "status": "published",
+  "zone": "evening-bell",
+  "giver": "拉斯",
+  "note": "船首像換了一首新歌，白天練，晚上也練。全船的人，已經四天沒有睡好了。",
+  "needs": [
+    "done:m4-white-line"
+  ],
+  "cast": {
+    "las": "拉斯",
+    "prow-siren": "船首像"
+  },
+  "beats": [
+    {
+      "object": "las",
+      "at": "a01",
+      "until": "b01",
+      "objective": "今天早餐好安靜，連拉斯都沒有喊。去問他怎麼了"
+    },
+    {
+      "object": "figurehead",
+      "at": "b01",
+      "objective": "船首像又開始練歌了。去船頭聽聽看，她的新歌哪裡怪怪的"
+    }
+  ],
+  "adds": [
+    {
+      "id": "fs-sheet",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "新歌的歌詞",
+      "at": [
+        10,
+        23
+      ],
+      "talk": [
+        "歌詞釘在木板上，旁邊畫滿了黑點和小勾勾。黑點是踏步，小勾勾是吸氣。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "figurehead",
+      "ending": "good-night-line",
+      "talk": [
+        "“Wait for the next boat!” 踏，踏，踏，吸氣。你看，來靠岸的漁船，槳都跟著我一起划呢！",
+        "晚鐘響過以後，我只唱最後一句，當作說晚安。唱完就睡，我也是現在才知道，睡覺好舒服。"
+      ]
+    },
+    {
+      "object": "figurehead",
+      "ending": "tail-drummer",
+      "talk": [
+        "“Wait for the next boat!” 踏，踏，踏，吸氣。你看，來靠岸的漁船，槳都跟著我一起划呢！",
+        "晚鐘一響，小龍就過來替我打最後三下。牠說尾巴停了，我就要停。牠好嚴格喔。"
+      ]
+    },
+    {
+      "object": "las",
+      "talk": [
+        "我站著也能睡，這是本事！……我真的有打呼？還打在拍子上？那我也算會唱歌了！"
+      ]
+    },
+    {
+      "object": "nico",
+      "talk": [
+        "她現在每一拍都一樣長。我聽著她數，一次也沒有錯。"
+      ]
+    },
+    {
+      "object": "old-sailor",
+      "talk": [
+        "划槳最怕兩個人不一樣快。現在漁夫聽她唱，四枝槳一起進水，像一條大蜈蚣。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "拉斯把鹽巴當成糖，加了三大匙到茶裡，喝下去，一點也沒有發現。小水手的頭愈來愈低，最後額頭碰到碗，叩的一聲。尼可吃完早餐本來應該去睡了，卻睜著兩隻紅紅的眼睛，坐著不動。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "las",
+      "expr": "weary",
+      "text": "她昨天唱到半夜兩點！前天也是！同一句，唱了兩百次！",
+      "en": "She sang until two in the morning! She sang the same line two hundred times!",
+      "listen": "same",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "船首像以前只會一首歌，唱了很多很多年。現在她有了新歌，一定要唱到最好，白天練，晚上也練。老水手說，她那麼用功，誰也不好意思去講。大家說完，都低下頭吃早餐，吃一口，就偷偷看你一眼。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "船首像在船頭唱得正高興，舊木頭臉都亮起來了。歌詞釘在旁邊的木板上，畫了好多黑點和小勾勾。她沒有手，那是老水手替她抄的。木板的背面也寫了字，她在正面唱，看不到。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "新歌的歌詞",
+      "text": "【歌詞】\n“Wait for the next boat!”（等下一條！）\n“The next boat will come!”（下一條會來接你！）\n\n【怎麼唱】\n黑點是重的字，踏一步。小勾勾是吸氣，腳不要動。\nWAIT ● for the NEXT ● BOAT ● ˇ\nThe NEXT ● BOAT ● will COME ● ˇ\n每踏一步的時間都要一樣長，不可以一步長，一步短。吸氣的時間，也跟踏一步一樣長。\n\n【寫在木板背面的話】\n第一天。她怕忘記，愈唱愈快，快到沒有吸氣。我一邊聽一邊掃地，掃到掃把都斷了，地上還是髒的。（小水手）\n\n第二天。她怕太快，改唱得很慢。我切一根蘿蔔，切了一個鐘頭，手自己停下來等她，湯都等到冷掉。（拉斯）\n\n第三天。快一句，慢一句，中間還會停下來想。我躺在床上，一直等下一個字。等到了，天也亮了。（老水手）\n我替她數。同一句，一次數到四下，一次數到十一下。我數到頭暈。（尼可）\n我跟著跳舞，跳到尾巴抽筋。（小龍）\n\n第四天。拜託，晚上不要唱。我們很喜歡妳的歌，可是我們也很喜歡睡覺。（大家一起寫的）",
+      "questions": [
+        {
+          "id": "q4-figurehead-song-p01-1",
+          "level": "retrieve",
+          "prompt": "木板上的小勾勾（ˇ）是什麼意思？",
+          "choices": [
+            "這裡要踏一步",
+            "這裡要吸氣",
+            "這裡的字要唱得最大聲",
+            "這裡唱錯了，要重唱"
+          ],
+          "answer": 1,
+          "explanation": "上面寫著：「小勾勾是吸氣，腳不要動。」"
+        },
+        {
+          "id": "q4-figurehead-song-p01-2",
+          "level": "infer",
+          "prompt": "把兩句歌詞從頭到尾唱完一次，一共要踏幾步？",
+          "choices": [
+            "兩步",
+            "三步",
+            "八步",
+            "六步"
+          ],
+          "answer": 3,
+          "explanation": "一個黑點踏一步。每一句有三個黑點，兩句一共六步。"
+        },
+        {
+          "id": "q4-figurehead-song-p01-3",
+          "level": "infer",
+          "prompt": "看完大家寫的話，她的新歌最大的問題是什麼？",
+          "choices": [
+            "有時候太快，有時候太慢",
+            "她唱得太小聲，船尾的人聽不清楚",
+            "她把歌詞記錯了好幾個字",
+            "大家都不喜歡這首新歌"
+          ],
+          "answer": 0,
+          "explanation": "第一天太快，第二天太慢，第三天快一句慢一句。踏步的時間應該要一樣長。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "prow-siren",
+      "text": "我沒有腳，打不出拍子。你們替我踏，好不好？“Wait for the next boat!”",
+      "en": "I do not have feet, so I cannot keep the beat. Please step for me! Wait for the next boat!",
+      "listen": "step",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "甲板中間最寬，離欄杆也遠，大家都被叫來了，反正沒有人睡得著。一個人站一塊木板，聽到重的字就踏一步。小龍站在最前面，把尾巴舉得高高的，說今天的鼓由牠來打。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "整條船一起踏步",
+      "text": "第一次，她唱得太快。\n\n“Waitforthenextboat!”\n\n踏步變成小跑步，小跑步變成快跑，老水手抓住自己的帽子。小龍的尾巴打得太用力，把自己打翻了。\n\n「停！」拉斯喊，「我還沒有吸氣！」\n\n第二次，她小心了一點。\n\n“Wait……for……the……next……”\n\n每個人都有一隻腳舉在半空中，等著。船往左邊晃，大家一起往左邊歪。船往右邊晃，大家一起往右邊歪。\n\n“……boat.”\n\n腳總算可以放下來了。只有拉斯沒有放。他用一隻腳站著，睡著了，還在打呼。\n\n誰也不敢推他。小水手推來一袋麵粉，放在他的後面，他就坐下去了，沒有醒。\n\n「到底要多快才對？」小龍的尾巴停在半空中。\n\n你也不知道。你站在甲板上聽。浪推過來，船抬高一點。浪退下去，船放低一點。推過來，退下去。你在船上這麼多天，每天都跟著它晃，從來沒有想過，它就是一個拍子。\n\n「浪推過來，就踏一步。」你說。\n\nWAIT，左腳。NEXT，右腳。BOAT，左腳。吸一口氣。\n\n船晃過來的時候，剛好有一隻腳在那裡等它。這是第一次，甲板在晃，沒有一個人伸手去扶東西。\n\n拉斯坐在麵粉袋上打呼。他的呼，也打在拍子上。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "line",
+      "speaker": "prow-siren",
+      "expr": "lit",
+      "text": "我聽到了！三步，吸一口氣，再三步！原來海一直在替我打拍子！",
+      "en": "I hear it! Three steps, then breathe! The sea was keeping the beat for me!",
+      "listen": "breathe",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "一條漁船正要靠過來，四個漁夫划得亂七八糟，槳打在一起，喀啦喀啦響。她對著他們又唱了一次。四枝槳同時進水，同時出來，小船直直地滑到晚鐘號旁邊，漁夫自己都嚇了一跳。",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "白天的歌練好了。晚上的事，還是要有人告訴她。你想怎麼說？",
+      "options": [
+        {
+          "text": "直接跟她說：「晚上聽到歌，大家睡不著。」",
+          "next": "c03a"
+        },
+        {
+          "text": "請她看看坐在麵粉袋上的拉斯",
+          "next": "c03b"
+        }
+      ]
+    },
+    "c03a": {
+      "type": "narration",
+      "text": "她的嘴巴張得圓圓的，好一會兒沒有聲音。她說她是木頭，沒有睡過覺，不知道睡覺要安靜。她還以為大家半夜把枕頭蓋在頭上，是因為冷。她問你們，怎麼不早一點說。你把木板翻過來，念給她聽。",
+      "next": "c04"
+    },
+    "c03b": {
+      "type": "narration",
+      "text": "她低頭看了看拉斯。拉斯的頭歪在一邊，手上還拿著湯匙。她說她是木頭，沒有睡過覺，不知道人不睡覺就會變成這樣。她問你們，怎麼不早一點說。你把木板翻過來，念給她聽。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "prow-siren",
+      "text": "聽到晚鐘，我就不練了。可是一整天的歌，最後要怎麼收呢？",
+      "en": "I will stop when I hear the evening bell. How can I end my song each day?",
+      "listen": "end",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "晚鐘響過以後，船頭要怎麼說晚安？",
+      "options": [
+        {
+          "text": "她輕輕唱最後一句，唱一次就好",
+          "next": "z01"
+        },
+        {
+          "text": "小龍用尾巴打三下，她吸一口氣，就收工",
+          "next": "z02"
+        }
+      ]
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "good-night-line",
+      "title": "船首像跟著浪唱新歌",
+      "entry": "船首像的新歌一下太快，一下太慢，大家跟著踏步，踏到差一點摔倒。後來我們跟著浪踏，三步，吸一口氣，就對了，連划槳的漁夫都跟著她的拍子。她晚上只輕輕唱最後一句。隔天早上，全船的人都睡過頭了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "tail-drummer",
+      "title": "小龍替船首像打拍子",
+      "entry": "木頭做的船首像不知道人要睡覺，半夜也在練歌。大家不好意思說，忍了四天。跟她說了，她就不唱了。浪推過來踏一步，三步吸一口氣，她的歌現在很整齊。小龍每天去打最後三下，牠自己說，牠是船上的鼓手。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 10
+        }
+      ]
+    }
+  }
+}

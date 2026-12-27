@@ -1,0 +1,536 @@
+{
+  "questId": "q4-one-and-half-bowls",
+  "title": "鍋子裡少了一碗半",
+  "grade": 4,
+  "curriculum": [
+    "數 N-4-5",
+    "數 N-4-6"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "海瑟",
+  "note": "十個人，煮十碗湯，盛到最後兩個人卻不夠。大家都說自己只喝一碗，就怪碗櫃裡的酒杯小妖。",
+  "needs": [
+    "done:m4-same-word"
+  ],
+  "cast": {
+    "hather": "海瑟",
+    "mill-master": "紙坊師傅",
+    "girl": "大學徒",
+    "paper-boy": "小學徒",
+    "apprentice": "諾拉",
+    "tankard-imp-blank": "酒杯小妖",
+    "tankard-imp-restored": "酒杯小妖"
+  },
+  "beats": [
+    {
+      "object": "hather",
+      "at": "a01",
+      "until": "b01",
+      "objective": "海瑟拿著湯勺，站在溪邊刮一個空鍋子。去問她怎麼了"
+    },
+    {
+      "object": "soup-imp",
+      "at": "b01",
+      "until": "c01",
+      "objective": "紙坊的碗櫃在丟湯匙！進去看看，頭要低一點"
+    },
+    {
+      "object": "mill-hearth",
+      "at": "c01",
+      "until": "d01",
+      "objective": "小妖說牠沒有偷喝。跟牠到爐子旁邊，一杯一杯量給大家看"
+    },
+    {
+      "object": "mill-master",
+      "at": "d01",
+      "objective": "算出來了，有兩個人一直沒有吃飽。去找其中一個"
+    }
+  ],
+  "adds": [
+    {
+      "id": "soup-imp",
+      "kind": "npc",
+      "sprite": "tankard-imp-blank",
+      "name": "碗櫃裡的酒杯小妖",
+      "at": [
+        11,
+        9
+      ],
+      "room": "mill-hall",
+      "when": "before",
+      "talk": [
+        "碗櫃底下伸出三個疊在一起的錫杯。最上面那一個轉過來瞪你，手上還抓著一把木湯匙。"
+      ]
+    },
+    {
+      "id": "soup-imp-friend",
+      "kind": "npc",
+      "sprite": "tankard-imp-restored",
+      "name": "站在鍋邊的酒杯小妖",
+      "at": [
+        11,
+        9
+      ],
+      "room": "mill-hall",
+      "when": "after",
+      "talk": [
+        "「新碗，五杯！舊碗，四杯！」小妖踮著腳喊，「師傅，你的呢？端過來！」",
+        "小妖把三個杯子朝下抖一抖，證明裡面一滴湯也沒有。「我只有聞。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "hather",
+      "talk": [
+        "鍋子上多刮了一條線，我就煮到那條線。洗鍋子的時候，一點湯都不剩，這樣最好洗。"
+      ]
+    },
+    {
+      "object": "mill-master",
+      "talk": [
+        "現在是我第一個盛。我說不用，那隻小妖就把湯匙舉起來。……我就乖乖端碗了。",
+        "皮帶又扣回原來那一格了。海瑟每天都在看，我不敢少喝。"
+      ]
+    },
+    {
+      "object": "mill-hearth",
+      "talk": [
+        "爐子上的大鍋子有兩條線。下面那一條磨得很淺了，上面那一條是新刮的，亮亮的，旁邊畫了六個小杯子。"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "我的碗裝五杯，海瑟的裝四杯。……所以我多喝了十五天。醬瓜我真的有還師傅，半片。"
+      ]
+    },
+    {
+      "object": "apprentice",
+      "talk": [
+        "十個碗。……新的六個，舊的四個。現在我分開數，數完就睡得著了。"
+      ]
+    },
+    {
+      "object": "dorm",
+      "talk": [
+        "門板上貼著一張小妖寫的帳：「大學徒道歉，一次。小學徒道歉，三次。帳已經結清。」"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "刮，刮，刮。四月八日的中午，海瑟坐在溪邊，用湯勺刮一個空空的大鍋子。鍋子早就乾淨了，她還是伸長手臂，刮到最底下，想看看裡面是不是藏了什麼。",
+      "en": "Scrape, scrape, scrape. Hather was cleaning an empty pot.",
+      "listen": "empty",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "不對呀。我每天煮到這條線，剛剛好十碗。十個人，十碗！",
+      "en": "Ten people, ten bowls of soup! Something is wrong.",
+      "listen": "ten",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "她說，從兩個星期以前開始，湯就不夠了。盛到最後兩個人，勺子伸下去，只撈得到一點點。她以為是蒸發了，就蓋上蓋子煮；以為是鍋子漏了，就把鍋子裝滿水，在旁邊看了一個晚上。沒有漏。",
+      "en": "For two weeks, there was not enough soup for the last two people.",
+      "listen": "enough",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "今天喝完湯，她請大家不要走，問誰喝了兩碗。沒有人舉手。她請大家發誓，學徒們一個一個把手舉起來，說只喝一碗，要是說謊，就罰他洗一百張皮。諾拉發了兩次誓。",
+      "en": "\"Who had two bowls?\" asked Hather. Everyone said, \"Not me!\"",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "我每天都數碗，十個。……十個。數目是對的。我昨天晚上又起來數了一次。",
+      "en": "I count the bowls every day. Ten. ...Ten.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "諾拉的眼睛下面黑黑的，她已經好幾天沒有睡好了。你還沒有想到要說什麼，紙坊裡面就傳來匡啷一聲，接著又一聲，小學徒抱著頭跑出來，頭髮上插著一枝木湯匙。",
+      "en": "Crash! The boy ran out. There was a spoon in his hair!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "我只是問牠是不是牠喝的！牠就生氣了！",
+      "en": "I only asked, \"Did you drink it?\" Now it is angry!",
+      "listen": "drink",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "上個月，運貨的車子送來六個新碗。箱子裡還躲著一隻酒杯小妖，三個錫杯疊成一個人，跟新碗一起住進了碗櫃。牠不太說話，每次吃飯，就從門縫裡看大家喝湯，看得好認真。",
+      "en": "Last month, a cup imp came in a box with six new bowls.",
+      "listen": "month",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "所以湯一少，大家第一個就想到牠。大學徒說，牠的身體就是三個杯子，要偷喝，誰比牠方便？你低著頭走進去，一枝木湯匙從你的耳朵旁邊飛過去，釘在麵團上。",
+      "en": "\"Its body is three cups! It is the thief,\" said the big girl.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "tankard-imp-blank",
+      "text": "沒有喝！沒有喝！你們每次都說是我！帳呢？我的帳呢？",
+      "en": "I did not drink it! Where is my book?",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "牠翻過自己的杯子來看杯底，那裡白白的一片，什麼也沒有。牠急得在櫃子上跳來跳去，跳一下，杯子就空空地響一聲。希爾薇把鍋蓋遞給你，自己拿了一個更大的。",
+      "en": "The words on its cups were gone. Sylvie gave you a pot lid.",
+      "listen": "lid",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "牠把自己的字弄丟了。擋住湯匙，看牠的杯底，把字念回來！",
+      "en": "It lost its words. Block the spoons and read them back!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "battle",
+      "foe": "tankard-imp",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "「誰喝幾杯，都記在心。」最後一枝湯匙掉在地上。小妖站住了，把三個杯子從頭摸到腳，又把杯底翻過來。上面密密麻麻，都是刻好的小字。牠抱住自己，抱得匡啷匡啷響。",
+      "en": "The little words came back. The imp was so happy!",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "tankard-imp-restored",
+      "text": "在這裡！都在這裡！十五天，每一碗，我都有記！你們自己看！",
+      "en": "Here it is! Fifteen days! I wrote down every bowl!",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "牠把一本用藥單縫起來的小帳本，啪的一聲放在桌上。字小得像芝麻。大家圍過來，你站在最前面，一行一行念。小妖扠著腰站在旁邊，你念對一行，牠就點一次頭。",
+      "en": "It put a small book on the table. You read it to everyone.",
+      "listen": "book",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "小妖記的湯帳",
+      "text": "（第一頁）\n三月二十五日。我和六個新碗一起到。新碗很漂亮，有一個在路上撞缺了邊，叫諾拉的說給她，她會小心。\n學徒六個人，今天開始用新碗。別人用舊碗。\n\n（第二頁）\n中午的湯，照盛的順序記：\n大學徒，一碗。喝得很快。\n小學徒，一碗。更快，燙到了。\n班森，一碗。喝到一半睡著了，醒來接著喝。\n凱雅，一碗。管墨的學徒，一碗，裡面掉了一滴墨。\n諾拉，一碗。喝以前數碗，喝完再數一次。\n海瑟，一碗。\n新來的小孩，一碗。旁邊那隻龍，舔了碗。\n希爾薇，半碗都不到。\n師傅，半碗都不到。他說：「夠了夠了，我不餓。」\n\n（第三頁到第十五頁）\n每天都一樣。只有三月三十日，小學徒說湯太燙，要吹一吹，吹了半碗在班森身上。那半碗不算喝。\n四月一日，師傅的肚子叫了三次。他說是水車。我沒有記水車的欄位，先寫在這裡。\n\n（最後一頁）\n四月八日。我沒有喝。我只有聞。\n蘿蔔湯比較好聞，洋蔥湯會打噴嚏。\n他們說我偷喝。我找不到自己的字，沒有辦法證明，只好丟湯匙。湯匙一共丟了十一枝，我會自己撿。",
+      "questions": [
+        {
+          "id": "q4-one-and-half-bowls-p01-1",
+          "level": "retrieve",
+          "prompt": "從哪一天開始，最後兩個人的湯不夠？",
+          "choices": [
+            "四月八日，海瑟請大家發誓的那一天",
+            "小妖第一次丟湯匙的那一天",
+            "三月二十五日，新碗送來的那一天",
+            "班森喝到睡著的那一天"
+          ],
+          "answer": 2,
+          "explanation": "帳本第一天就是三月二十五日。那天學徒開始用新碗，師傅和希爾薇也從那天起「半碗都不到」，後面「每天都一樣」。"
+        },
+        {
+          "id": "q4-one-and-half-bowls-p01-2",
+          "level": "infer",
+          "prompt": "六個學徒都說自己只喝一碗。照帳本看，他們有沒有說謊？",
+          "choices": [
+            "沒有，帳本上每個人都是一碗",
+            "有，有人喝完又偷偷去盛第二碗",
+            "有，因為最後的湯真的不夠",
+            "沒有，因為他們一口也沒喝"
+          ],
+          "answer": 0,
+          "explanation": "帳本照順序記，學徒六個人，每個人後面都寫著「一碗」。他們沒有說謊，湯不夠是別的原因。"
+        },
+        {
+          "id": "q4-one-and-half-bowls-p01-3",
+          "level": "infer",
+          "prompt": "這兩個星期，有什麼東西跟以前不一樣？",
+          "choices": [
+            "鍋子換了一個小的",
+            "多了一個人來吃飯",
+            "海瑟換了煮湯的方法",
+            "學徒換了新的碗"
+          ],
+          "answer": 3,
+          "explanation": "帳本寫「學徒六個人，今天開始用新碗。別人用舊碗。」吃飯的還是十個人，鍋子也還是煮到同一條線。"
+        }
+      ],
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "girl",
+      "prompt": "大學徒還是覺得怪怪的。她說的話裡，有一句跟帳本不一樣，把帳本拿給她看。",
+      "claims": [
+        {
+          "text": "我每天中午只喝一碗，我發過誓的。"
+        },
+        {
+          "text": "師傅自己說他不餓呀，所以他盛得比較少。"
+        },
+        {
+          "text": "湯一定是小妖偷喝的，牠自己都不敢說。",
+          "evidence": "smell",
+          "reply": "「我沒有喝。我只有聞。」……牠每天都寫，寫得比我還老實。小妖，對不起啦。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "new",
+          "title": "第一頁",
+          "quote": "學徒六個人，今天開始用新碗。別人用舊碗。"
+        },
+        {
+          "id": "smell",
+          "title": "最後一頁",
+          "quote": "我沒有喝。我只有聞。"
+        },
+        {
+          "id": "same",
+          "title": "第二頁",
+          "quote": "新來的小孩，一碗。旁邊那隻龍，舔了碗。"
+        }
+      ],
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "大學徒彎下腰，跟小妖說對不起。小妖很大方，說沒關係，然後拿出帳本，把「大學徒道歉，一次」記了下來，旁邊還寫了幾點鐘。",
+      "en": "The big girl said sorry. The imp wrote that down, too.",
+      "listen": "sorry",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "沒有人說謊，也沒有人偷喝，湯還是少了。大家又看著那個空鍋子。小學徒說鍋子有鬼。諾拉一直搖頭，她說碗的數目是對的，她數過了，她真的數過了。",
+      "en": "Nobody lied. Nobody took it. So where did the soup go?",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "choice",
+      "prompt": "碗的數目沒有錯。還有什麼可以量量看？",
+      "options": [
+        {
+          "text": "一個碗裡面，裝得下多少湯",
+          "next": "c03"
+        },
+        {
+          "text": "一個人喝湯，喝得有多快",
+          "next": "c04"
+        }
+      ]
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你把一個新碗和一個舊碗放在一起。看起來差不多高，可是新碗的肚子圓一點，胖一點。小妖從櫃子上跳下來，把自己最上面的那個小杯子拿下來，遞給你。",
+      "en": "You put a new bowl next to an old one. The new one was fatter!",
+      "next": "c05"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "大學徒說她喝最快，小學徒說他才是。兩個人馬上要比，海瑟說，喝得快，碗裡的湯也不會變多。你低頭看他們兩個的碗，都是新的，肚子圓圓的。小妖把自己最上面的小杯子拿下來，遞給你。",
+      "en": "Fast or slow, a bowl is a bowl. But look at the new bowls! They were fatter.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "tankard-imp-restored",
+      "text": "用我量！我最準了！不可以喝，喝了要記帳！",
+      "en": "Use my cup! It is always right!",
+      "listen": "cup",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你舀水，小妖數。舊碗，一杯，兩杯，三杯，四杯，滿了。新碗，一杯，兩杯，三杯，四杯，還沒有滿。大家都不說話了。第五杯倒進去，水剛好碰到碗邊，一滴也沒有掉出來。",
+      "en": "An old bowl took four cups. A new bowl took five!",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "四杯裝滿一個舊碗，所以一杯就是四分之一碗。新碗裝五杯，每盛一碗，就多盛了四分之一碗。你把小妖的杯子還給牠，大學徒拿炭筆在地板上畫，一個學徒畫一行，一杯畫一個圈圈。",
+      "en": "One cup was one quarter of an old bowl. So each new bowl took one more cup.",
+      "listen": "quarter",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "choice",
+      "prompt": "以前大家都用舊碗。現在六個學徒換成新碗，湯一共多盛了幾杯？",
+      "options": [
+        {
+          "text": "一碗五杯，一共多三十杯",
+          "next": "c09"
+        },
+        {
+          "text": "一人多一杯，一共多六杯",
+          "next": "c10"
+        }
+      ]
+    },
+    "c09": {
+      "type": "narration",
+      "text": "「三十杯是全部。」諾拉小聲說，指指地板上的圈圈。用舊碗的時候，一個人本來就有四杯，只有第五杯才是多出來的。你把每一行的第五個圈圈點過去，數一數，是六杯。",
+      "en": "\"Thirty is all of it,\" said Nora. Only the last cup in each line was extra. That made six cups.",
+      "next": "c11"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "地板上有六行，一行五個圈圈。前面四個，用舊碗也裝得下，第五個才是多出來的。你一行一行點過去，六杯，沒有錯。大學徒看看自己圓圓的碗，把它往旁邊推了一點。",
+      "en": "Six students, one more cup each. That was six more cups than before!",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "四杯是一碗。六杯，就是一碗，再加兩杯。兩杯是四分之二碗，也就是半碗。所以是一碗半。海瑟把手放在腰上，看著地板。她找了兩個星期的湯，全部在六個胖胖的碗裡面，一人多一杯。",
+      "en": "Six cups were one and a half bowls of soup. The new bowls took it all!",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "那麼，最後盛湯的兩個人呢？他們本來有兩碗，就是八杯。大學徒在地板上畫了八個圈圈，擦掉六個。她的手停了下來。剩下兩杯，兩個人分，一個人只有一杯。",
+      "en": "Only two cups were left for two people.",
+      "listen": "left",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "四分之一碗。你抬起頭，看看希爾薇。希爾薇正在看窗戶外面的一隻鳥，看得好仔細。小龍走過去，把耳朵貼在她的肚子上，她的肚子就在這時候，咕嚕嚕地叫了一聲。",
+      "en": "You looked at Sylvie. Her stomach made a noise!",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "……我以為大家都一樣少。",
+      "en": "...I thought everyone had only a little.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "師傅在刮皮，背對著大家。你走過去，才看見他的皮帶。原來扣的那一格，已經磨得黑黑的了，現在他扣在往裡面兩格的地方，多出來的皮帶垂下來，像一條舌頭。",
+      "en": "You looked at the master's belt. It was much too long now.",
+      "listen": "belt",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "choice",
+      "prompt": "你要怎麼跟他說？",
+      "options": [
+        {
+          "text": "「師傅，你餓不餓？」",
+          "next": "d03"
+        },
+        {
+          "text": "「師傅，你十五天都沒有吃飽。」",
+          "next": "d04"
+        }
+      ]
+    },
+    "d03": {
+      "type": "narration",
+      "text": "「不餓。」師傅說得很快，連頭都沒有回，「我年紀大了，喝一點就飽……」他還沒有說完，肚子就說話了，說得又長又大聲，還拐了一個彎。木槌剛好停下來，全紙坊都聽見。",
+      "en": "\"I am not hungry,\" he said. But his stomach said something else!",
+      "listen": "hungry",
+      "next": "d05"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "師傅的刮刀停住了。他把刀子放回架子上，說沒有的事，他只是想少喝一點，喝多了，晚上要起來上廁所。這時候，他的肚子叫了，又長又大聲，還拐了一個彎。",
+      "en": "\"I just don't want much,\" he said. Then his stomach made a long noise.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "……是水車。",
+      "en": "...That was the water wheel.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "沒有人相信。海瑟把勺子放在桌上，放得很大聲，問他為什麼不早說。師傅搓搓手，說學徒們拿到新碗那麼高興，喝得那麼香，他看著看著，覺得要是說了，大家喝湯就會看他的臉。",
+      "en": "\"The children were so happy with their new bowls,\" he said.",
+      "listen": "happy",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "小學徒低頭看著自己的碗。他跑去拿下來，放在師傅面前，說給他，他還可以把醬瓜也給他，半片。大學徒也放下來了，一個接一個，六個胖胖的新碗在師傅前面圍成一圈。",
+      "en": "All six students put their new bowls in front of him.",
+      "listen": "front",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "我只有一張嘴，你們要我用六個碗喝？",
+      "en": "I have only one mouth!",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "碗不用還，湯多煮一點就好。海瑟問要多煮多少，大家一起看著你。你想起地板上擦掉的那六個圈圈。少了六杯，就多煮六杯。「六杯！一碗半！」小妖說完，趕快寫在帳本上。",
+      "en": "\"Six more cups,\" you said. That was one and a half bowls.",
+      "listen": "half",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "水先倒到鍋子裡的舊線。小妖坐在鍋子邊邊數，海瑟用牠的小杯子，一杯一杯地加。加到第六杯，她拿起釘子，照著水面的地方，刮了一條新的線。小妖伸出手，在線上摸了一下，說很直。",
+      "en": "Hather put in six more cups of water. Then she made a new line on the pot.",
+      "listen": "line",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "諾拉在旁邊看完了。她沒有去數碗，她在門邊的椅子上坐下來，靠著牆，說她只坐一下。等到湯煮好，她已經睡著了，嘴巴開開的，手指頭還勾著那個缺了邊的新碗。",
+      "en": "Nora sat down. At last, she fell asleep.",
+      "listen": "asleep",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "傍晚的湯是洋蔥湯。第一個盛的是師傅，這是小妖規定的，牠舉著一枝湯匙，站在鍋子旁邊看。師傅端著碗，喝了一口，停一下，把整碗都喝完，用麵包把碗底也擦乾淨了。",
+      "en": "That evening, the master ate first. He finished it all.",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "tankard-imp-restored",
+      "text": "師傅，一碗，四杯！喝光！麵包，兩塊！皮帶，鬆一格！哈啾！",
+      "en": "Master, one bowl, four cups! Belt, one hole! Achoo!",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "belt-one-hole-looser",
+      "title": "師傅的皮帶鬆了一格",
+      "entry": "海瑟每天煮十碗湯，最後兩個人卻喝不飽。大家怪酒杯小妖，牠氣得丟湯匙。我們用牠的小杯子量，新碗裝五杯，舊碗裝四杯，六個新碗多盛了一碗半。師傅餓了十五天都沒有說。現在他第一個盛。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        }
+      ]
+    }
+  }
+}

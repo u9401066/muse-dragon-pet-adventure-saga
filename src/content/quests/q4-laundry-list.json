@@ -1,0 +1,987 @@
+{
+  "questId": "q4-laundry-list",
+  "title": "一張洗衣單",
+  "grade": 4,
+  "curriculum": [
+    "國 Ad-II-1",
+    "國 Cb-II-2",
+    "國 Ab-II-7"
+  ],
+  "thread": "greywater",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "紙坊師傅",
+  "note": "海瑟的圍裙裡藏著一張舊羊皮。她不識字，每天晚上照著上面念：四、三、十二、二、六，念了二十年。",
+  "needs": [
+    "done:m4-waiting-cabinet"
+  ],
+  "remembers": {
+    "name": "海瑟",
+    "note": "在溪裡洗皮的人。二十三歲離開家，圍裙裡一直帶著媽媽寫的洗衣單。她數夾子，一定要數到二十七個，才覺得安心。"
+  },
+  "cast": {
+    "mill-master": "紙坊師傅",
+    "hather": "海瑟",
+    "girl": "大學徒",
+    "paper-boy": "小學徒",
+    "apprentice": "諾拉"
+  },
+  "beats": [
+    {
+      "object": "mill-master",
+      "at": "a01",
+      "until": "b01",
+      "objective": "大家中午念舊紙給羊聽，海瑟卻抓著圍裙不肯坐下。去問問師傅"
+    },
+    {
+      "object": "hather",
+      "at": "b01",
+      "until": "c01",
+      "objective": "師傅請你去問海瑟。去溪邊找她，先幫她收夾子"
+    },
+    {
+      "object": "stream-stone",
+      "at": "c01",
+      "until": "d01",
+      "objective": "海瑟說太陽下山的時候，要在溪邊的大石頭旁邊等你"
+    },
+    {
+      "object": "hather",
+      "at": "d01",
+      "until": "e01",
+      "objective": "最後一行還沒有念。海瑟一個人跑去洗皮了，去找她"
+    },
+    {
+      "object": "yard-line-poles",
+      "at": "e01",
+      "objective": "天亮了。帶著麻繩去院子裡，那個挖錯的洞剛好用得上"
+    }
+  ],
+  "adds": [
+    {
+      "id": "yard-line-poles",
+      "kind": "clue",
+      "sprite": "detail-air-rack",
+      "name": "院子裡的木柱子",
+      "at": [
+        9,
+        12
+      ],
+      "when": "before",
+      "talk": [
+        "兩根木柱子靠在一起，是蓋晾皮棚的時候剩下的，還沒有人想到要拿來做什麼。"
+      ]
+    },
+    {
+      "id": "yard-line",
+      "kind": "clue",
+      "sprite": "detail-yard-rack",
+      "name": "紙坊的晒衣繩",
+      "at": [
+        9,
+        12
+      ],
+      "when": "after",
+      "talk": [
+        "繩子從這一頭拉到那一頭，風一來，枕頭套全部鼓起來。第一個夾子上，夾著一張舊羊皮。",
+        "今天輪到小學徒念。「渡船夫家，大褲子兩條，小裙子一件。」他念完，對著繩子鞠了一個躬。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "hather",
+      "talk": [
+        "四、三、十二、二、六。床單四條，褲子兩條，裙子一件，枕頭套十二個……你不要笑，我快背完了。",
+        "「井」我會寫了。兩條橫的，兩條直的。我媽媽要是看到，會說我寫得像晒衣架。"
+      ]
+    },
+    {
+      "object": "mill-master",
+      "talk": [
+        "那張皮，我的刀子永遠不會碰。她在圍裙上縫了一個新的口袋，有扣子的。"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "貓把襪子還給我了！……在牠的枕頭套裡面。上面有一點點洞，我還是穿。",
+        "晚上我會從窗戶喊「襪子一隻」，海瑟就會喊「知道了」。這樣我比較好睡。"
+      ]
+    },
+    {
+      "object": "dorm",
+      "talk": [
+        "大學徒的枕頭套上繡著「第一名」。她說那是比誰先睡著，班森每次都贏，只有一次輸給她。",
+        "最裡面那扇窗戶關不緊了。小學徒每天晚上推得太用力。"
+      ]
+    },
+    {
+      "object": "apprentice",
+      "talk": [
+        "單子上的字，我描了一份。沒有描在上面，是描在另外一張紙。……另外一張紙。原來的那張，留給她。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "羊來了以後，紙坊的中午變熱鬧了。大家端著碗坐在草地上，一個人念一張舊紙給羊聽，念完再送去刮。今天輪到大學徒，她念一張買蘿蔔的收據，念得跟打了勝仗一樣大聲。",
+      "en": "At noon, everyone read old papers to the sheep.",
+      "listen": "papers",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "羊沒有聽蘿蔔。牠站起來，鼻子往前伸，聞聞師傅，聞聞班森，最後走到海瑟旁邊，把鼻子塞進她的圍裙口袋裡。海瑟正在喝湯，整個人跳起來，湯灑了一地。",
+      "en": "The sheep put its nose in Hather's pocket. She jumped up!",
+      "listen": "pocket",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "口袋裡露出一張小小的舊羊皮，黃黃的，摺得四四方方。小學徒蹲在旁邊撿湯匙，剛好看見露在外面的那一半。上面有一排黑黑的數字，描得很粗：四、三、十二。",
+      "en": "He saw an old skin with numbers on it. Four, three, twelve.",
+      "listen": "numbers",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "excited",
+      "text": "是密碼！海瑟有密碼！",
+      "en": "It is a secret code!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "舊紙要送去刮呀。海瑟，給我，我順便拿進去。",
+      "en": "Old skins go to the master. Give it to me, please.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "hather",
+      "expr": "determined",
+      "text": "誰敢刮這一張，我就跟誰拚命！",
+      "en": "Nobody touches this one! Nobody!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "海瑟平常講話也很大聲，可是這一次不一樣。大學徒的手縮了回去，羊往後退了兩步。海瑟把那張皮塞回口袋，兩隻手壓在上面，壓得圍裙都皺了，轉身走回溪邊。",
+      "en": "Hather was very angry. She walked back to the river.",
+      "listen": "angry",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "大家看著地上的湯。大學徒的臉紅了，她說她不知道，她只是想順便。羊看看海瑟走掉的地方，又看看大家，說：「不。」這一次，每個人都覺得牠說得對。",
+      "en": "\"No,\" said the sheep. Everyone thought it was right.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "師傅把你叫到牆邊。他說，那張皮，海瑟來紙坊的第一天就帶著，算一算二十年了。有一次他看見露出來的角角，問她要不要換一張新的，她三天沒有跟他說話。",
+      "en": "\"She came here with it twenty years ago,\" said the master.",
+      "listen": "twenty",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "她說那是她家保平安的話。她不認得字，只看得懂數字。每天晚上，她在溪邊照著念一遍，才去睡覺。",
+      "en": "She can't read. But every night, she says the numbers.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "師傅念給你聽，念得很小聲，他聽了二十年，也會背了：「四、三、十二、二、六。」後面還有好多字，海瑟不知道那些字在說什麼，她從來沒有問過別人。",
+      "en": "Four, three, twelve, two, six. There were words, too. She never asked about them.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "每年春天，她用炭把數字描一遍，字就讓它淡掉。再過幾年，就沒有人念得出來了。……你去問問她，要不要給你看。",
+      "en": "The words are going away. Please ask her.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "choice",
+      "prompt": "師傅把聲音壓得更低。你要怎麼跟海瑟說？",
+      "options": [
+        {
+          "text": "「我去跟她說，那張皮快要壞了。」",
+          "next": "a14"
+        },
+        {
+          "text": "「她要是說不要呢？」",
+          "next": "a15"
+        }
+      ]
+    },
+    "a14": {
+      "type": "narration",
+      "text": "師傅搖搖頭，說這個不用說，她比誰都清楚。她描數字的時候，手抖得很厲害，因為怕描破。你只要讓她知道，有人願意念，就好了。她說不要，就不要。",
+      "en": "\"She knows that,\" he said. \"If she says no, it is no.\"",
+      "next": "a16"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "「那就不要。」師傅說得很快，「她說不要，就是不要。你回來喝湯，我們當作沒有這件事。東西是她的，要不要打開，也是她的事。」",
+      "en": "\"Then it is no,\" he said. \"It is hers.\"",
+      "next": "a16"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "你答應了。走出去的時候，你看見小學徒和班森在院子裡，一個人拿鏟子，一個人數步伐：「往前四步，往左三步，再十二步……」他們要照密碼去挖寶藏。",
+      "en": "The boy and Benson had a shovel. They were looking for gold!",
+      "listen": "gold",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "海瑟在收晾皮用的夾子。她看見你來，沒有趕你走，也沒有跟你說話，只把一個空籃子推到你的腳邊。你就跟在她旁邊收，收一個，丟一個，籃子裡叩叩叩地響。",
+      "en": "Hather was busy with the clips. You helped her.",
+      "listen": "clips",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "今天晾了十張皮，一張用兩個夾子，架子上一共二十個，很快就收完了。你把籃子提起來要走，海瑟說等一下。她從圍裙的另外一個口袋，又掏出一把夾子，放進籃子裡。",
+      "en": "There were twenty clips. But she put in some more.",
+      "listen": "more",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "然後她開始數。「一，二，三，四……」數到二十，她沒有停。「二十一，二十二……二十六，二十七。」數到二十七，她的肩膀放鬆了，把蓋子蓋好，這才看了你一眼。",
+      "en": "She counted to twenty-seven. Then she looked happy.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "工作只要二十個。你要問她嗎？",
+      "options": [
+        {
+          "text": "「為什麼要數到二十七？」",
+          "next": "b05"
+        },
+        {
+          "text": "不問，陪她再數一次",
+          "next": "b06"
+        }
+      ]
+    },
+    "b05": {
+      "type": "narration",
+      "text": "「我也不知道呀。」海瑟說，「少一個，我晚上就睡不著，躺在床上，一直覺得有什麼東西還在外面，忘記收進來。」她有一次夾子斷了，半夜爬起來，削了一個新的。",
+      "en": "\"I don't know,\" she said. \"But I can't sleep if one is missing.\"",
+      "next": "b07"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你把蓋子打開，從頭數起。海瑟的嘴巴跟著你動。數到二十，你沒有停，她轉過頭來看你，笑了一下。數到二十七，她說：「少一個我就睡不著，不知道為什麼。」",
+      "en": "You counted again with her. \"I can't sleep if one is missing,\" she said.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "兩個人坐在石頭上。溪水流過去，她的靴子還在滴水。你說，師傅叫你來問一件事，妳可以說不要。你說你認得字，要是她想知道那張皮上寫什麼，你可以幫她念。",
+      "en": "\"I can read,\" you said. \"I can read it to you. But you can say no.\"",
+      "listen": "read",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "海瑟沒有說要，也沒有說不要。她把手伸進圍裙，按著那個口袋，看著溪水。你沒有催她。院子那邊傳來小學徒的聲音：「寶藏好硬！」班森說：「那是我的腳！」",
+      "en": "She said nothing. You waited.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "我跟你說它是怎麼來的。你聽完，再說要不要念。",
+      "en": "First, I will tell you where it came from.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "二十三歲那天早上",
+      "text": "天還沒有亮，海瑟就把包袱背好了。\n\n那年她二十三歲，跟人家約好，要到很遠的地方做工。她一個晚上都沒有睡，怕睡過頭，也怕睡著了，就捨不得走。\n\n媽媽比她更早起來。她走到門口的時候，媽媽已經在外面了，袖子捲得高高的，手指頭上黑黑的，沾了水也擦不掉。海瑟以為她在洗鍋子。海瑟說我要走了，媽媽說好。海瑟說鍋子裡有粥，媽媽說她知道，粥是她煮的。\n\n兩個人站在那裡，誰也沒有說話。海瑟在等媽媽說一句什麼。媽媽也在等她。\n\n後面有人喊，車子要開了。\n\n媽媽在圍裙上擦擦手，忽然從口袋裡拿出一張小小的羊皮，塞進海瑟的手裡，把她的手指頭一根一根按下去，按得緊緊的。\n\n「帶著，」媽媽說，「不要弄丟。寬寬仔行，不要跑。」\n\n那是她家那邊的話，意思是慢慢走，不用急。海瑟點點頭，就跑了起來，因為車子真的要開了。\n\n跑到轉彎的地方，她回頭看。媽媽還站在那裡，手舉得高高的，不知道是在跟她揮手，還是在叫她不要跑。\n\n在車上，她把羊皮打開。有字，有數字。字她看不懂。她想，媽媽平常那麼省，寫一張皮給她，一定是很重要的話。\n\n一定是保平安的話。",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "海瑟說到這裡，就不說了。過了一會兒，她補了一句：「後來就沒有再回去了。」你問她家在哪裡，她張開嘴巴，又閉起來，皺著眉頭看溪水。她說，本來就在嘴巴邊邊的，每次要說，就沒有了。",
+      "en": "\"I never went back,\" she said. She could not remember where her home was.",
+      "listen": "home",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "……你先看。你一個人看。要是不好的話，不要告訴我。",
+      "en": "...You read it first. If it is bad, don't tell me.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "你說好。她要等大家都收工了再拿出來，太陽下山的時候，在大石頭那邊。她站起來，走了幾步又回頭，問你一件事：「很醜的字，你也看得懂嗎？我媽媽說她寫字很醜。」",
+      "en": "\"My mother's words are not pretty,\" she said. \"Can you still read them?\"",
+      "listen": "pretty",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "太陽落到山的後面，溪水變成橘子的顏色。海瑟坐在大石頭上，靴子刷得很乾淨。你才發現，她把頭髮也重新綁過了，圍裙也換了一條乾淨的。小龍也學她，舔了舔前腳，把頭上的毛壓平。",
+      "en": "The sun went down. Hather sat on the big stone.",
+      "listen": "sun",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "她先看看四周。希爾薇在不遠的地方整理水桶，諾拉坐在門口。樹後面有兩個人，一個露出鞋子，一個露出鏟子。海瑟嘆了一口氣，說出來吧，躲得那麼爛。",
+      "en": "Two people were behind a tree. \"Come out,\" she said.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "小學徒走出來，手上都是土。他說他們照密碼走，挖了一個到膝蓋那麼深的洞，什麼也沒有。大學徒站在最後面，手背在後面，說她是來說對不起的，說完還是站在那裡，沒有走。",
+      "en": "The boy found nothing in his hole. \"I am sorry,\" said the big girl.",
+      "listen": "sorry",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "要聽就坐好。……反正保平安的話，多幾個人聽，應該也可以。",
+      "en": "Sit down and listen, then. Everyone can hear it.",
+      "listen": "listen",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "她把羊皮打開，放在你的手心。皮很薄，摺痕快要斷了。數字又黑又粗，旁邊的字卻淡得跟水痕一樣，要把臉靠過去，斜斜地看，才看得到筆畫。有三個字，只剩下一半。",
+      "en": "The numbers were black. But the words were very, very light.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你把羊皮轉過來，對著最後一點夕陽。一個字的左邊是「女」，一個字的上面有兩個「口」，還有一個字，左邊是衣服的「衣」。旁邊的人都沒有出聲，小龍把尾巴捲起來，怕碰到你的手。",
+      "en": "You held it up to the light. Three words were half gone.",
+      "listen": "light",
+      "next": "r01"
+    },
+    "r01": {
+      "type": "recall",
+      "prompt": "三個字只剩一半。照順序補回去，才念得出整句話。井邊的大●，床●四條，小●子一件。",
+      "answer": "嬸單裙",
+      "tiles": [
+        "嬸",
+        "妹",
+        "單",
+        "哭",
+        "裙",
+        "初",
+        "褲",
+        "罩"
+      ],
+      "notes": [
+        {
+          "title": "第一個字",
+          "quote": "左邊是「女」，右邊剩下一點點，念起來跟「審」很像"
+        },
+        {
+          "title": "第二個字",
+          "quote": "上面有兩個「口」，前面的字是「床」"
+        },
+        {
+          "title": "第三個字",
+          "quote": "左邊是衣服的「衣」，右邊剩下一個「君」"
+        }
+      ],
+      "almost": [
+        {
+          "text": "嬸單褲",
+          "reply": "左邊是「衣」沒有錯。可是右邊剩下的是「君」，再找找看。"
+        },
+        {
+          "text": "妹單裙",
+          "reply": "左邊有「女」，也念得通。可是右邊要念起來像「審」。"
+        },
+        {
+          "text": "嬸罩裙",
+          "reply": "上面要有兩個「口」。鋪在床上，算「一條、兩條」的，是什麼？"
+        }
+      ],
+      "miss": "先看剩下的那一半是什麼，再把整句話念出來，聽聽看通不通。",
+      "explanation": "「嬸」有女，念起來像審。「單」上面有兩個口，跟床放在一起，就是床單。「裙」是衣服，所以是衣字旁，右邊的君告訴你怎麼念。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "床單。你以為自己看錯了，又看了一遍。真的是床單。你抬起頭，海瑟正看著你的臉，兩隻手抓著膝蓋，抓得好用力。她問，是不好的話嗎？你搖搖頭。她說，那你念吧，大聲一點。",
+      "en": "Bed sheets? You looked again. \"Is it bad?\" she asked. You said no.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "海瑟圍裙裡的單子",
+      "text": "井邊的大嬸　　四\n　　床單四條。有一條破一個洞，不是我弄的，拿來就有。她家小孩很愛躲在床單裡玩，收的時候先拍一拍，看裡面有沒有人。\n\n渡船夫家　　三\n　　大褲子兩條，小裙子一件。褲子的口袋要先翻出來看，上次有一條活的魚，下水以後，牠很高興，我不高興。褲子要多擰一次，不然穿起來會走不動。\n\n旅店　　十二\n　　枕頭套十二個。有一個客人流口水，那個多搓兩下。要翻過來洗，裡面常常有東西，上次洗到兩顆牙和一封信，信我晒乾了，壓平還他。\n\n裁縫　　二\n　　白襯衫兩件。他自己會縫，不會洗，很好笑。釦子不可以搓掉，他會數。領子朝上，不要摺到，他看到摺痕會嘆氣，嘆到隔壁都聽得見。\n\n麵包店　　六\n　　圍裙六條。麵粉先拍掉再下水，不然會變成漿糊。上個月我忘了，晒乾以後，圍裙自己站起來，我還跟它說早安。\n\n攏總二十七件。\n早上收，太陽下山以前送回去。送去的時候，在門口喊一聲，不要放了就走。人家請吃東西，說謝謝，吃一個就好。錢可以下次再拿，衣服不可以拿錯。",
+      "glossary": [
+        {
+          "word": "攏總",
+          "meaning": "全部加起來。海瑟家那邊的人這樣說。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q4-laundry-list-p01-1",
+          "level": "infer",
+          "prompt": "這張單子，本來是做什麼用的？",
+          "choices": [
+            "替人洗衣服，記下哪一家有幾件",
+            "到旅店買枕頭套，記下要付的錢",
+            "搬家的時候，記下自己的衣服",
+            "教海瑟認字，每天念一遍"
+          ],
+          "answer": 0,
+          "explanation": "單子上寫一家一家的名字和幾件，「早上收，太陽下山以前送回去」。收了又要送回去，是幫別人洗的。"
+        },
+        {
+          "id": "q4-laundry-list-p01-2",
+          "level": "infer",
+          "prompt": "「四、三、十二、二、六」這幾個數字，說的是什麼？",
+          "choices": [
+            "每一家住了幾個人",
+            "每一家離水井有幾步",
+            "每一家要付幾個銅板",
+            "每一家有幾件衣服"
+          ],
+          "answer": 3,
+          "explanation": "四是床單四條，三是大褲子兩條加小裙子一件，十二是枕頭套，二是襯衫，六是圍裙。加起來就是二十七件。"
+        },
+        {
+          "id": "q4-laundry-list-p01-3",
+          "level": "interpret",
+          "prompt": "從寫的話來看，海瑟的媽媽是怎樣的人？",
+          "choices": [
+            "怕麻煩，東西放在門口就走",
+            "做事仔細，也很愛說笑",
+            "不喜歡裁縫，不想幫他洗",
+            "只在意錢有沒有收到"
+          ],
+          "answer": 1,
+          "explanation": "她提醒「釦子不可以搓掉」、「衣服不可以拿錯」，很仔細。她又寫圍裙自己站起來、口袋裡有活的魚，看得出很會說笑。錢她說「可以下次再拿」。"
+        }
+      ],
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "你念完了，沒有人說話。小學徒第一個開口，他很小聲地問：「所以，保平安的話是……枕頭套？」大學徒咬著嘴唇，臉愈來愈紅，肩膀開始抖。她用兩隻手摀住嘴巴，「噗」的一聲，還是漏出來了。",
+      "en": "\"So the secret words are... pillow covers?\" asked the boy.",
+      "listen": "secret",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "她馬上低下頭，說對不起，對不起。可是有另外一個人也笑了。海瑟張著嘴巴，先「哈」了一聲，像打嗝，接著又「哈」了一聲，然後她往後一倒，躺在石頭上，笑得靴子在空中亂踢。",
+      "en": "Then Hather laughed, too. She laughed and laughed!",
+      "listen": "laughed",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "hather",
+      "expr": "excited",
+      "text": "床單！我念了二十年的床單！那個流口水的客人，我每天晚上都在幫他保平安！",
+      "en": "Bed sheets! For twenty years, I said good night to bed sheets!",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "大家都笑了，班森笑到坐在鏟子上。小學徒說他挖了一個下午，挖的是枕頭套。羊從後面走過來，看大家在笑什麼，說了一聲「不」，大家笑得更厲害，連諾拉都把臉埋在膝蓋裡。",
+      "en": "Everybody laughed. The sheep said, \"No!\" and they laughed even more.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "海瑟笑著笑著，用手背去擦眼睛。擦了一下，又擦一下。她站起來，說皮還泡在水裡，要去翻一翻，再不翻就要爛了。她走得很快，靴子踩在水裡，啪，啪，啪。",
+      "en": "She wiped her eyes. Then she stood up and walked to the river.",
+      "listen": "wiped",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "其實皮早就收好了，是你們下午一起收的，一張也沒有剩。沒有人叫她。大學徒看著她的背影，不笑了，臉上白一塊紅一塊，她說：「我是不是不應該笑？」",
+      "en": "There was no more work to do. \"Was it wrong to laugh?\" asked the big girl.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "羊皮還在你的手上。她忘了拿走。二十年來，她第一次把它忘在別人手上。你低頭看，在最下面，摺痕的旁邊，還有一行字，比別的字都小。你剛才沒有看到，也沒有念。",
+      "en": "There was one more line at the bottom. It was very small.",
+      "listen": "bottom",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "希爾薇把裝夾子的籃子蓋好，放到你的手上。「她等一下會要這個，」她說，「你帶過去。走慢一點，先不要說話。」說完，她去提她的水桶。",
+      "en": "Sylvie gave you the basket of clips. \"Take it to her,\" she said. \"Go slowly.\"",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "溪邊只剩下一點點光。海瑟蹲在水邊，手上拿著一塊抹布，洗了擰，擰了又洗。抹布本來就是乾淨的。你走過去，在白線的後面坐下來，沒有先開口。小龍也坐下來，把尾巴收好。",
+      "en": "It was almost dark. Hather was washing a clean cloth.",
+      "listen": "dark",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "我沒有在哭。水噴的。",
+      "en": "I am not crying. It is only water.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "你說你知道。她又洗了一下，說她想到圍裙自己站起來，就想笑，想到是媽媽寫的，鼻子又酸了，兩個一起來，她都不知道該先做哪一個。小龍說，牠吃太多的時候也這樣。",
+      "en": "She wanted to laugh. She also wanted to cry.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "海瑟真的又笑了一下，把抹布掛在肩膀上。她說，那天早上媽媽大概太忙了，手上只有那一張，就塞給她了。「她忘了我是要走，不是要去送衣服。」她把手伸過來，要拿那張皮。",
+      "en": "\"Maybe she was too busy that day,\" said Hather.",
+      "listen": "busy",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "choice",
+      "prompt": "最下面還有一行，她不知道。你怎麼說？",
+      "options": [
+        {
+          "text": "「下面還有一行，我還沒有念。」",
+          "next": "d06"
+        },
+        {
+          "text": "把單子放在她手上，指給她看",
+          "next": "d07"
+        }
+      ]
+    },
+    "d06": {
+      "type": "narration",
+      "text": "她的手縮了一下。「還有？」她問，「又是誰家的褲子嗎？」你說，這一行沒有數字。她看著你，在圍裙上把手擦乾，擦了兩遍，在你旁邊坐了下來。",
+      "en": "\"There is one more line,\" you said. She sat down next to you.",
+      "next": "d08"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "你的手指放在最下面。海瑟彎下腰，看了又看。「沒有數字，」她說，「我以為那是畫歪的線。」這一行，她一次也沒有用炭描過。她把手擦乾，在你旁邊坐了下來。",
+      "en": "\"I thought it was only a line,\" she said. She sat down.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "你把羊皮轉到有光的那一邊。這一行寫得很小，可是比別的字都整齊，每一筆都寫得很用力。你念給她聽：「海瑟不識字，請幫她念一念。謝謝。」",
+      "en": "\"Hather can't read. Please read this to her. Thank you.\"",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "溪水一直流。海瑟的嘴巴動了一下，沒有聲音。她把單子拿過去，看著那一行她看不懂的字，用大拇指在上面摸，從第一個字摸到最後一個字，又從頭摸了一次。",
+      "en": "Hather touched the words with her finger.",
+      "listen": "touched",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "……再念一次。",
+      "en": "...Read it again.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "你又念了一次。第三次的時候，小龍也跟著念。念完了，牠問，這是寫給誰看的？海瑟搖搖頭。過了一下，她說她想起一件事，想起來的時候，自己也嚇了一跳。",
+      "en": "You read it three times. Then she remembered something.",
+      "listen": "remembered",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "從前她去送衣服，手上抱著一塊木板，媽媽用粉筆把哪一家、有幾件，都寫在上面。她從井邊一家一家走，木板拿給人家看，人家就念給她聽，還請她吃東西。晚上，木板洗一洗，明天再寫新的。",
+      "en": "Her mother used to write on a board. Every night, she washed it clean.",
+      "listen": "board",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "我以為他們就是愛念。……寫在木板上，洗了就沒有了。這一張，她寫在皮上。",
+      "en": "I thought they just liked to read. ...But this one, she wrote on skin.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "寫在皮上的字，水洗不掉，走很遠的路也不會掉。海瑟看著自己的手指頭。她說，那天早上媽媽的手上黑黑的，她一直以為，那是鍋子的灰。",
+      "en": "Water could not wash these words away.",
+      "listen": "wash",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "她吸了吸鼻子，把籃子拉過來，放在腿上，抱著。你看著那個籃子，想起一件事。攏總二十七件。你跟她說了。她沒有聽懂，你就打開蓋子，指指裡面的夾子。",
+      "en": "Twenty-seven clothes... and twenty-seven clips!",
+      "listen": "clothes",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "一件衣服，一個夾子。收了二十七個，衣服就全部進屋子裡了，沒有一件還在外面。海瑟把手放在籃子裡，讓夾子從手指中間漏下去，叩，叩，叩。她說：「我的手還在幫她收衣服。」",
+      "en": "One clip for each thing. Her hands never forgot.",
+      "listen": "hands",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "希爾薇提著燈走過來，照在羊皮上。光從後面透過來，你看見背面也有字，被摺痕切成好幾塊。海瑟說，那是背面呀，她以為是髒掉。大學徒、小學徒、諾拉，不知道什麼時候都過來了，坐在白線的後面。",
+      "en": "Sylvie brought a lamp. There were words on the back, too!",
+      "listen": "back",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "晒衣繩要怎麼掛",
+      "text": "（單子的背面。字擠在一起，寫到最後沒有地方了，拐彎寫到旁邊去。）\n\n繩子從水井綁起，拉到麵包店的門口。五戶人家，五段，不要混在一起，一混就是一整天在找褲子。\n\n床單最重，剛洗好一直滴水。第一段就掛，靠著水井，才不會抱著它滴了一整條路。\n\n圍裙掛最後一段，在麵包店門口。反正麵粉會飛出來，掛哪裡都會白，不如掛在自己家。\n\n枕頭套掛正中間。那裡風最大，十二個一起鼓起來，像十二個人在笑。我每次累了就看一下，看完就不好意思再累了。\n\n大褲子很厚，最難乾。掛在圍裙的前一段，麵包店的煙囪會暖它。補過的那一塊要朝裡面，坐船的人都在看。小裙子跟褲子掛在一起，不要讓它一個人掛。\n\n白襯衫最怕煙，離煙囪遠一點。剩下的那一段，剛好給它。\n\n繩子要是垂下來，中間拿竹竿撐一下，不要叫人去站著撐。上次叫了一個，他撐到睡著，還站著打呼。\n\n夾子一件用一個。收的時候數一數，夠了，就可以回家了。\n\n海瑟，要下雨了，先收枕頭套。",
+      "questions": [
+        {
+          "id": "q4-laundry-list-p02-1",
+          "level": "infer",
+          "prompt": "「夠了，就可以回家了」。這句話最能說明海瑟的哪一個習慣？",
+          "choices": [
+            "晚上念數字才睡覺",
+            "用炭把數字描黑",
+            "數到二十七個才安心",
+            "不准別人刮那張舊皮"
+          ],
+          "answer": 2,
+          "explanation": "媽媽教的是「夾子一件用一個。收的時候數一數」。二十七件衣服用二十七個夾子，海瑟忘了原因，還是照著數。"
+        },
+        {
+          "id": "q4-laundry-list-p02-2",
+          "level": "infer",
+          "prompt": "為什麼白襯衫那一段，不用寫在第幾段也知道？",
+          "choices": [
+            "別的四段都有位子了，只剩一段",
+            "白襯衫只有兩件，隨便掛都可以",
+            "裁縫會自己來掛",
+            "襯衫要跟床單掛在一起"
+          ],
+          "answer": 0,
+          "explanation": "水井旁邊、正中間、圍裙的前一段、最後一段都有人了，五段扣掉四段，「剩下的那一段，剛好給它」。"
+        },
+        {
+          "id": "q4-laundry-list-p02-3",
+          "level": "interpret",
+          "prompt": "最後一行寫了「海瑟」，這張背面最可能是寫來做什麼的？",
+          "choices": [
+            "給客人看，讓他們知道衣服在哪裡",
+            "請人念給海瑟聽，教她怎麼做",
+            "提醒麵包店的人要關窗戶",
+            "記下媽媽自己做錯的事"
+          ],
+          "answer": 1,
+          "explanation": "前面都在教怎麼掛，最後直接叫她的名字，可見是要說給海瑟聽的。她不識字，所以正面才寫了「請幫她念一念」。"
+        }
+      ],
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "照媽媽寫的，把五戶人家掛上繩子。從水井那一頭開始。",
+      "items": [
+        "井邊的大嬸，床單",
+        "裁縫，白襯衫",
+        "旅店，枕頭套",
+        "渡船夫家，褲子和裙子",
+        "麵包店，圍裙"
+      ],
+      "hint": "先放水井、麵包店和正中間",
+      "explanation": "床單靠著水井，圍裙在麵包店門口，枕頭套在正中間。大褲子要在圍裙的前一段，所以是第四段。剩下第二段，離煙囪比較遠，給裁縫的白襯衫。",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "你念，小學徒用石頭在地上排，一塊石頭是一家。排好了，一條街就在那裡，從水井到麵包店。海瑟看著五塊石頭，說這裡走過去要小心，地上有一塊石板會翹起來。說完，她自己愣住了。",
+      "en": "Five stones made one long street. Hather knew that street.",
+      "listen": "street",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "narration",
+      "text": "你們都等著她再說下去。她用力想，想得額頭都皺了，只多想起一件事：麵包店的阿嬤每次都給她麵包邊，因為她喜歡吃硬的。她說沒關係，今天想起來的，已經比二十年加起來還多。",
+      "en": "She remembered the bread shop, too. That was all.",
+      "listen": "bread",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "我們做一條好不好？真的。從這頭，拉到那頭。洞已經挖好了！",
+      "en": "Let's make one! A real one! I already have a hole!",
+      "listen": "hole",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "第二天早上，小學徒挖錯的那個洞，剛好立一根柱子。班森在另外一頭又挖了一個，師傅把兩根木柱立起來，用腳把土踩緊。海瑟拉緊麻繩，打了一個結，彈一下，嗡嗡響。",
+      "en": "The next morning, they put up two poles and a rope.",
+      "listen": "rope",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "可是要掛什麼？井邊大嬸的床單、裁縫的襯衫，都在很遠的地方。海瑟說，掛紙坊的就好。大家都跑回屋子裡去翻。你和小龍負責點數，一戶一戶湊，要湊到二十七件。",
+      "en": "They needed twenty-seven things. Everyone ran to look.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "床單四條，有了。白襯衫兩件，是師傅的，一件過年穿，一件袖子上有醬瓜印。圍裙六條最快，六個學徒站成一排，一起解開，一起丟進籃子裡，諾拉的摺得最整齊。",
+      "en": "Four sheets. Two shirts. Six aprons from six students.",
+      "listen": "six",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "枕頭套要十二個，難了。學徒六個，師傅一個，海瑟一個，你一個，希爾薇一個，這樣是十個。小龍把牠的也叼來了，裡面塞著半塊餅乾。還差一個。大家找了半天，最後一起看著貓。",
+      "en": "They needed one more pillow cover. Everyone looked at the cat.",
+      "listen": "cat",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "貓睡的那個墊子，也有套子，上面的毛比布還要厚。小學徒跟貓談了很久，用一塊魚乾換到了。床單和枕頭套洗好，擰乾，抱到院子裡，太陽剛好爬到屋頂上面。",
+      "en": "The cat wanted some fish for it. That was fair.",
+      "listen": "fish",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "床單擰完皺成一團，要兩個人先拉平，摺好，才抱得過去掛。海瑟拿起一頭，希爾薇走過去，拿起另外一頭。兩個人都沒有說話。往後退，拉直，抖一下。手往左，再往右，往前走三步，手指碰到手指，角對著角，再退開。",
+      "en": "Hather and Sylvie folded a sheet. Nobody spoke.",
+      "listen": "folded",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "你看過媽媽摺床單，不是這樣摺的，中間沒有那個翻過來的地方。可是她們兩個人都翻了，一起翻的，像照鏡子一樣。摺完第一條，海瑟看著希爾薇的手，希爾薇也看著自己的手。",
+      "en": "They moved in just the same way, like one person in a mirror.",
+      "listen": "same",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "這個翻過來的……是誰教妳的？",
+      "en": "Who taught you to do that?",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "不知道。手自己會。",
+      "en": "I don't know. My hands just know.",
+      "listen": "know",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "narration",
+      "text": "海瑟張開嘴巴，還沒有說出話來，風把第二條床單吹起來，整條蓋在小龍的頭上。小龍看不見，往前撞到柱子，往後撞到班森，大家忙著去抓牠。等到抓住了，兩個人已經在摺第三條了，還是一起翻過來。",
+      "en": "Then the wind put a sheet on the dragon. It ran into everyone!",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "開始掛了。水井那一頭用水桶代替，麵包店那一頭，放了一塊煎餅，師傅叫小學徒不可以吃。床單，襯衫，枕頭套，圍裙，一段一段掛好，只剩第四段，渡船夫家。褲子兩條，班森和管墨的學徒各借了一條。",
+      "en": "They put up the clothes, one house at a time.",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "narration",
+      "text": "小裙子一件。大家你看我，我看你。大學徒沒有裙子，凱雅也沒有，在紙坊做事，大家都穿褲子。籃子裡還有一個夾子，繩子上還有一個空位，小小的，在兩條大褲子的旁邊。",
+      "en": "But nobody had a small skirt.",
+      "listen": "skirt",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "choice",
+      "prompt": "繩子上空了一個位子。你要怎麼辦？",
+      "options": [
+        {
+          "text": "「拿一塊布，剪成裙子的樣子。」",
+          "next": "e14"
+        },
+        {
+          "text": "「先空著，等找到再說。」",
+          "next": "e15"
+        }
+      ]
+    },
+    "e14": {
+      "type": "narration",
+      "text": "大學徒說她去拿剪刀，才走了兩步，希爾薇就說不用剪。她從袖子裡拿出自己的手帕，抖開來，藍藍的，洗得很軟。「這個我來夾。」她說。",
+      "en": "\"No, don't cut anything,\" said Sylvie. \"I will do this one.\"",
+      "next": "e16"
+    },
+    "e15": {
+      "type": "narration",
+      "text": "大家說好，那就空著。風吹過來，那個位子的繩子一直抖，看起來好冷。希爾薇從袖子裡拿出自己的手帕，抖開來，藍藍的，洗得很軟。「這個我來夾。」她說。",
+      "en": "The empty place looked cold. \"I will do this one,\" said Sylvie.",
+      "next": "e16"
+    },
+    "e16": {
+      "type": "narration",
+      "text": "她把手帕夾在兩條大褲子的旁邊，拉一拉，拉平，站在那裡看了一下，就去幫忙提籃子了。沒有人問她。海瑟數了一遍，二十七件，二十七個夾子，籃子空了。這一次，籃子空了她也不怕。",
+      "en": "She put up her blue handkerchief. Now there were twenty-seven.",
+      "listen": "blue",
+      "next": "e17"
+    },
+    "e17": {
+      "type": "narration",
+      "text": "風來了。床單鼓起來，枕頭套一個接一個鼓起來，十二個胖胖的，擠來擠去，貓的那個一面飛一面掉毛。小學徒說，真的有十二個人在笑。海瑟站在繩子下面，頭抬得高高的，她今天還沒有喊累。",
+      "en": "The wind came. The twelve pillow covers looked like laughing people.",
+      "listen": "wind",
+      "next": "e18"
+    },
+    "e18": {
+      "type": "narration",
+      "text": "她說，她想學寫字。不用多，先學一個。諾拉拿來一塊木板，大學徒說她來教，她教得最快。海瑟說，她要學井邊大嬸的「井」，因為是第一個，而且看起來沒有幾筆。",
+      "en": "\"I want to write one word,\" she said. \"The first one.\"",
+      "listen": "word",
+      "next": "e19"
+    },
+    "e19": {
+      "type": "narration",
+      "text": "諾拉先寫一個給她看，寫得很小，寫完馬上把手拿開。大學徒嫌太小，在旁邊又寫了一個，跟臉盆一樣大。海瑟看看小的，看看大的，說她家那口井，差不多在這兩個的中間。",
+      "en": "Nora wrote a small one. The big girl wrote a very big one.",
+      "listen": "small",
+      "next": "e20"
+    },
+    "e20": {
+      "type": "narration",
+      "text": "兩條橫的，兩條直的。海瑟洗了二十年皮的手，拿著一枝細細的筆，比拿一桶水還要用力。第一個寫得像圍籬，第二個像棋盤，第三個歪歪的，可是每個人都看得出來，那是一口井。",
+      "en": "Two lines this way, two lines that way. It was a well!",
+      "listen": "well",
+      "next": "e21"
+    },
+    "e21": {
+      "type": "line",
+      "speaker": "hather",
+      "expr": "excited",
+      "text": "我會了！來，再寫一張新的！我說，你寫。這條繩子是我的，要照我的規矩！",
+      "en": "I did it! Now let's make a new list! I will talk, and you write.",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "新的洗衣單",
+      "text": "（海瑟說，你寫。她說照她說的寫，一句都不可以改。）\n\n井\n（這個字是我自己寫的。）\n\n師傅　　三\n　　白襯衫兩件，圍裙一條。醬瓜印洗不掉，叫他吃醬瓜的時候，把袖子捲起來。他說他有捲。他沒有。\n\n大學徒　　二\n　　圍裙一條，枕頭套一個。枕頭套上寫了「第一名」，不知道是在比什麼。\n\n班森　　一\n　　褲子一條。口袋先翻出來看，有三個夾子、一塊餅、還有一張紙寫「不要忘記」，沒有寫是什麼事。\n\n小龍　　一\n　　枕頭套一個，咬破兩個洞。牠說拿來就有。我媽媽也寫過這一句，我知道是什麼意思。\n\n貓　　一\n　　枕頭套一個。洗完了，毛還是比布多。晒的時候牠坐在下面看，一步也不肯走，怕我們不還。\n\n趕驢的人　　一\n　　帽子一頂。少一塊，是驢子吃的，洗也洗不回來。\n\n諾拉　　一\n　　手套一隻。食指的地方有墨，她說洗不掉沒有關係。我洗掉了。她說謝謝，說了兩次。\n\n小學徒　　一\n　　襪子一隻。另外一隻，他說在貓那裡。貓不承認。\n\n今天先洗到這裡，攏總十一件。\n\n「井」海瑟會了，其他的還是請幫她念。謝謝。",
+      "questions": [
+        {
+          "id": "q4-laundry-list-p03-1",
+          "level": "retrieve",
+          "prompt": "小學徒的另外一隻襪子，為什麼沒有寫在單子上？",
+          "choices": [
+            "已經洗好收起來了",
+            "他說襪子在貓那裡",
+            "被風吹到溪裡去了",
+            "他只有一隻腳要穿"
+          ],
+          "answer": 1,
+          "explanation": "單子上寫：「另外一隻，他說在貓那裡。貓不承認。」所以只有一隻可以洗。"
+        },
+        {
+          "id": "q4-laundry-list-p03-2",
+          "level": "infer",
+          "prompt": "新的單子有哪一個地方，跟媽媽那張很像？",
+          "choices": [
+            "都把衣服的錢寫在最前面",
+            "都只寫數字，沒有寫字",
+            "都記了幾件，也都會說笑",
+            "都是從旅店開始寫"
+          ],
+          "answer": 2,
+          "explanation": "媽媽寫圍裙「自己站起來」，海瑟說貓的枕頭套「毛還是比布多」。兩張都是一家一家記幾件，再補一句自己想說的。"
+        },
+        {
+          "id": "q4-laundry-list-p03-3",
+          "level": "interpret",
+          "prompt": "最後一行，海瑟把媽媽的話改了一點。她現在的心情最可能是怎樣？",
+          "choices": [
+            "很丟臉，不想讓人知道她不識字",
+            "很生氣，因為大家笑她",
+            "很著急，想把所有的字學完",
+            "有一點得意，也願意請人幫忙"
+          ],
+          "answer": 3,
+          "explanation": "她先說「『井』海瑟會了」，再說「其他的還是請幫她念」。會的那個字她很高興地說出來，不會的，她也敢請別人念。"
+        }
+      ],
+      "next": "e22"
+    },
+    "e22": {
+      "type": "narration",
+      "text": "舊的那張羊皮，她沒有收起來。她把它夾在第一個夾子上，讓它跟床單一起晒太陽。天黑以前，她才收進圍裙。從那天開始，每天有一個人來念一戶，念完要鞠躬，這是小學徒規定的。",
+      "en": "The old list hung on the first clip. Every day, someone read one line to her.",
+      "listen": "list",
+      "next": "e23"
+    },
+    "e23": {
+      "type": "narration",
+      "text": "第一天是大學徒念的。她把枕頭套那一戶念得字正腔圓，念到「那個多搓兩下」，自己先噴了出來，趕快補鞠了三個躬。海瑟坐在籃子上聽，叫她再念一次，流口水的那個客人，她認識他二十年了。",
+      "en": "The big girl read first. She laughed, so she had to bow three times.",
+      "next": "e24"
+    },
+    "e24": {
+      "type": "narration",
+      "text": "晚上，你躺在床上，聽見溪邊有人在念。還是那幾個數字，還是那個聲音，跟師傅說的一樣：「四，三，十二，二，六。」念完了，停了一下，你以為她要去睡了。",
+      "en": "That night, you heard her voice again. \"Four, three, twelve, two, six.\"",
+      "listen": "voice",
+      "next": "e25"
+    },
+    "e25": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "床單四條。褲子兩條，裙子一件。枕頭套十二個，流口水的多搓兩下。……",
+      "en": "Four sheets. Two pants and one skirt. Twelve pillow covers...",
+      "next": "e26"
+    },
+    "e26": {
+      "type": "narration",
+      "text": "宿舍的窗戶「啪」的一聲打開了。小學徒把頭伸出去，睡衣的領子歪到一邊，用全部的力氣，對著溪邊大喊：「還有襪子一隻！」溪邊安靜了一下，接著傳來一陣好大的笑聲，連石橋下面都有回聲。",
+      "en": "The boy opened the window. \"And one sock!\" he shouted.",
+      "listen": "sock",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "read-it-to-her",
+      "title": "海瑟的晒衣繩上有二十七個夾子",
+      "entry": "海瑟念了二十年保平安的話，原來是一張洗衣單。大學徒笑了，海瑟也笑了。最後一行寫著：「海瑟不識字，請幫她念一念。」我們拉了一條晒衣繩，每天有人念一戶給她聽。她會寫「井」了。晚上小學徒從窗戶喊：「還有襪子一隻！」",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

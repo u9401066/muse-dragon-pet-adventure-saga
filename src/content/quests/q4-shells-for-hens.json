@@ -1,0 +1,52 @@
+{
+  "questId": "q4-shells-for-hens",
+  "title": "女孩不肯敲碎河蚌殼",
+  "curriculum": ["自 INg-II-2"],
+  "grade": 4,
+  "thread": "daily",
+  "status": "published",
+  "zone": "old-ferry",
+  "giver": "趕車家的女孩",
+  "note": "撿回來的二十七個河蚌殼要敲碎了餵雞。女孩抱著袋子不放，因為她已經替每一個取好名字了。",
+  "needs": ["done:ch-g4-grass-boat"],
+  "cast": {"pasture-visitor": "趕車家的女孩", "cart-dad": "趕車的爸爸"},
+  "beats": [
+    {"object": "pasture-visitor", "at": "a01", "until": "b01", "objective": "女孩抱著一個布袋，誰來都不給。去問她袋子裡是什麼"},
+    {"object": "shell-pile", "at": "b01", "objective": "她說，要到河床的石頭上才肯介紹。過去幫她把河蚌殼一個一個排開"}
+  ],
+  "changes": [
+    {"object": "shell-pile", "talk": ["石頭上留著一圈白白的粉，是敲河蚌殼的地方。爸爸每次敲完，都會把碎片掃乾淨，才准大家走過去。"]},
+    {"object": "pasture-visitor", "talk": ["口袋裡這三個不敲。這是中午，這是歪歪，這是……你等一下，我想得起來。", "是餅乾！"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "七月二十四日下午，趕車的爸爸在地上鋪了一塊布，手上拿著一顆圓石頭，等著。他要把洗乾淨、晒乾的河蚌殼敲得碎碎的，拌在麥子裡給雞吃。他等了很久，因為殼都在女兒手上，女兒抱著袋子，坐在十步外面。", "en": "The girl's father has a cloth and a round stone. He wants to break some shells for the hens. But the girl holds the bag, and she sits ten steps away.", "listen": "stone", "next": "a02"},
+    "a02": {"type": "line", "speaker": "cart-dad", "text": "雞下蛋，要用很多東西去做蛋殼。牠們最近下的蛋，殼薄薄的，一碰就破。吃一點河蚌殼，過幾天就會好。", "en": "Hens need something hard to make eggshells. Their eggs break too easily now. Some shell will help, but it takes a few days.", "next": "a03"},
+    "a03": {"type": "narration", "text": "女孩點點頭，這個她知道，本來就是她自己說要來撿的。二十七個，三隻雞，一隻九個，一個也不會剩。她連怎麼分都算好了。可是她還是抱著袋子，抱得比剛才更緊。", "en": "The girl knows that. She picked up twenty-seven shells for three hens. That is nine for each hen. But she still holds the bag.", "next": "a04"},
+    "a04": {"type": "line", "speaker": "pasture-visitor", "expr": "sad", "text": "可是我昨天晚上睡不著，就幫它們取名字了。……每一個都有。", "en": "But I could not sleep last night, so I gave them names. All of them.", "next": "a05"},
+    "a05": {"type": "narration", "text": "三隻雞站在旁邊，看看爸爸手上的石頭，又看看袋子。小龍的心很軟，牠跑去屋子裡，抱了一個盤子出來，放在布上。牠說，敲這個吧，這個也白白的，也硬硬的。", "en": "The three hens wait. The dragon runs into the house. He comes back with a plate. \"It is white and hard,\" he says. \"Break this!\"", "next": "a06"},
+    "a06": {"type": "narration", "text": "盤子上還黏著早餐的麵包屑。希爾薇伸手把盤子拿起來。那是埃德家的盤子，而且盤子不是殼，雞吃了會受傷。小龍說，那牠可以少吃一頓早餐，看有沒有幫助。大家都說，沒有幫助，不過謝謝你。", "en": "Sylvie takes the plate away. It is Edd's plate, and hens can't eat it. \"Then I will not eat breakfast,\" says the dragon. \"Does that help?\" No, but thank you.", "next": "a07"},
+    "a07": {"type": "choice", "prompt": "爸爸看著石頭，女孩看著袋子。你坐到她旁邊，要說什麼？", "options": [{"text": "「它們叫什麼名字？介紹給我認識。」", "next": "a08"}, {"text": "「妳是怎麼幫二十七個取名字的？」", "next": "a09"}]},
+    "a08": {"type": "narration", "text": "女孩抬起頭，她沒有想到有人會想認識它們。她說，要介紹可以，可是不能在這裡，這裡有拿石頭的人。要到河床上，把它們排好，一個一個來，不可以插隊。", "en": "She looks up. No one asked her that before. \"All right,\" she says. \"But not here. Let us go to the river stones. They must wait in a line.\"", "listen": "line", "next": "b01"},
+    "a09": {"type": "narration", "text": "女孩說，很簡單啊，看它像什麼，就叫什麼。看不出來像什麼的，就看它是什麼時候撿的。說到一半，她站起來了，拉著你往河床走。她說這種事坐著講不清楚，要排好，一個一個看。", "en": "\"It is easy,\" she says. \"I look at them, and I know.\" Then she stands up and pulls your arm. \"Come and see! They must be in a line.\"", "next": "b01"},
+    "b01": {"type": "narration", "text": "河床的大石頭又平又寬。二十七個河蚌殼排成三排，一排九個。外面灰灰黑黑的，裡面亮亮的，有一點粉紅，有一點綠。你排得很小心，因為有幾個的邊已經裂了，很利，女孩都用布包著。", "en": "You put the shells on a big flat stone. There are three lines, with nine in each line. They are gray outside and pink and green inside.", "next": "b02"},
+    "b02": {"type": "narration", "text": "「一號，中午。」她拿起第一個，「我是中午撿到它的。」二號叫早上。三號叫歪歪。四號叫餅乾，小龍聞了一下，說不是。五號叫小龍，小龍聽了好高興，把它抱起來，親了一口，親到一嘴沙子。", "en": "\"Number one is Noon,\" she says. \"I found it at noon. Number four is Cookie.\" Number five is Dragon! The dragon kisses it. Now he has sand in his mouth.", "next": "b03"},
+    "b03": {"type": "narration", "text": "每介紹一個，她都說一件事。六號被埋得只剩一個角角。八號裡面住過一隻螞蟻。九號有兩圈特別深的線，她爸爸說，河蚌一年長一點，長得慢的時候，線就會擠在一起，那兩年，河裡大概沒有什麼東西可以吃。", "en": "She tells a story about each one. An ant lived in number eight. Number nine has two dark lines. \"Maybe it was hungry for two years,\" she says.", "next": "b04"},
+    "b04": {"type": "narration", "text": "介紹到第十一個，她拿起來，張開嘴巴，停住了。她把它轉過來，又轉過去，放到耳朵旁邊聽。它沒有說。", "en": "Then she picks up number eleven. She opens her mouth. She turns it around. She puts it by her ear. It does not say its name.", "next": "b05"},
+    "b05": {"type": "line", "speaker": "pasture-visitor", "expr": "surprised", "text": "……它叫……它昨天有名字的！", "en": "It is... It had a name yesterday!", "next": "b06"},
+    "b06": {"type": "narration", "text": "大家都不說話，等她想。她先放下，說等一下再回來問它。第十二、十三、十四，都很順利。第十五個叫月亮，第十六個，也叫月亮。她把兩個放在一起，左邊看看，右邊看看，換了位置，她自己也分不出來了。", "en": "You all wait. She puts it down and goes on. Number fifteen is Moon. Number sixteen is Moon, too! Now she does not know which one is which.", "next": "b07"},
+    "b07": {"type": "line", "speaker": "dragon", "text": "妳可以叫它們大月亮跟小月亮！", "en": "You can call them Big Moon and Little Moon!", "next": "b08"},
+    "b08": {"type": "narration", "text": "它們一樣大。女孩坐在石頭上，托著下巴，想了很久。你沒有替她出主意，小龍本來要出，你把一片餅乾放進牠嘴裡。爸爸也走過來了，他把石頭放在很遠的地方，手空空的，自己找了一塊地方坐下。", "en": "But they are the same size. The girl sits and thinks. You do not tell her what to do. Her father sits down, too. He left his stone far away.", "next": "b09"},
+    "b09": {"type": "narration", "text": "「爸爸，」女孩問，「殼沒有敲碎，放在這裡，以後會怎麼樣？」爸爸說，會慢慢裂開，變成小片，再變成粉，跟沙子混在一起。要好多好多年。它們本來就是從河裡的東西長出來的，最後也是回到這裡。", "en": "\"What happens to them if we leave them here?\" she asks. \"They will slowly break,\" says her father. \"In many years, they will be part of the sand.\"", "next": "b10"},
+    "b10": {"type": "narration", "text": "「那給雞吃呢？」爸爸說，那就會變成蛋殼。女孩聽到這裡，眼睛亮了一下。她轉過頭，去看那三隻雞。三隻雞站成一排，也在看她，最瘦的那隻把頭歪到一邊。", "en": "\"And if the hens eat them?\" \"Then they will be eggshells,\" he says. The girl turns and looks at her hens. The hens look at her.", "next": "b11"},
+    "b11": {"type": "narration", "text": "她又走過去，從第一排慢慢看到最後一排。每看一個，就在手札的空白頁上寫幾個字，字寫得好擠。這本手札是你的，你把筆也借給她了。", "en": "She looks at every shell again. You give her your notebook and your pen. She writes something about each one.", "listen": "pen", "next": "p01"},
+    "p01": {"type": "passage", "title": "二十七個河蚌殼的名單", "text": "（趕車家的女孩寫。要敲以前，先寫下來。）\n\n一　中午。中午撿到的。\n二　早上。其實也是中午撿到的，可是不能兩個都叫中午。\n三　歪歪。它站不起來，躺著也歪。\n四　餅乾。它聞起來不像，可是看起來很像。\n五　小龍。邊邊有一個缺口，跟牠掉牙齒的時候一樣。\n六　角角。埋在沙子裡，只露出一個角。我挖了好久，結果下面沒有寶藏，只有它。\n七　爸爸。因為最大，而且有鬍子（是乾掉的水草）。\n八　螞蟻的家。螞蟻已經搬走了，我有等牠回來拿東西，等到吃點心的時候。\n九　餓兩年。\n十　亮亮。放在太陽底下，牆上會有一小塊彩虹。\n十一　（空著）\n十二、十三、十四　三兄弟。撿到的時候靠在一起，我就讓它們一直靠在一起。\n十五、十六　月亮。\n十七　媽媽。它裡面最漂亮。媽媽在牧場，這次沒有來。我本來想帶它回去給她看，後來想，她看我就好了。\n十八到二十六　不要急。它們排在後面，每個都說「我呢我呢」，我就說，不要急。後來就都叫不要急。\n二十七　最後一個。撿到它的時候天黑了，爸爸在喊我吃飯。\n\n【我想過了】\n最記得的，留三個。\n剩下的分給三隻雞，一隻八個，還是剛剛好。\n變成蛋殼以後，會有新的東西住在裡面。這樣比放在袋子裡好。\n謝謝大家。", "glossary": [{"word": "水草", "meaning": "長在水裡的草"}, {"word": "缺口", "meaning": "東西的邊邊少掉的一小塊"}], "questions": [{"id": "q4-shells-for-hens-p01-1", "level": "retrieve", "prompt": "二號明明是中午撿到的，為什麼叫「早上」？", "choices": ["她記錯了撿到它的時間", "它的顏色跟早上的天空一樣", "已經有一個叫中午了", "爸爸替它取了這個名字"], "answer": 2, "explanation": "她寫著：「其實也是中午撿到的，可是不能兩個都叫中午。」一號已經叫中午了。"}, {"id": "q4-shells-for-hens-p01-2", "level": "infer", "prompt": "從十八號到二十六號，可以看出她取名字的時候怎麼了？", "choices": ["取到後來，想不出那麼多了", "愈取愈高興，一個比一個長", "她最喜歡的都排在後面", "她怕吵醒爸爸，不敢出聲"], "answer": 0, "explanation": "九個殼全都叫「不要急」。她寫得很有道理，其實是二十七個太多，後面的來不及一個一個想了。"}], "next": "b12"},
+    "b12": {"type": "narration", "text": "女孩留下來的，是中午、歪歪，還有餅乾。她把三個放進口袋，拍一拍。其他的，她一個一個拿給爸爸，每拿一個，就跟它說一聲謝謝。拿到第十一個，她說，謝謝，對不起，我還是想不起來。", "en": "She keeps Noon, Cookie, and the one that can't stand up. She gives the others to her father. \"Thank you,\" she says to each one. \"Thank you\" to number eleven, too.", "next": "b13"},
+    "b13": {"type": "narration", "text": "爸爸請大家退到石頭外面，等他說好才可以過來。他用布把殼包起來，一下，一下，敲得很輕，敲完再把碎片倒在手心裡挑，太尖的，再敲一次。三隻雞伸長了脖子。小龍也伸長了，牠說牠只是看一看。", "en": "Everyone stands back. Her father puts the shells in the cloth. He hits them softly. He takes out the sharp ones and hits them again.", "next": "b14"},
+    "b14": {"type": "narration", "text": "第二天早上，草堆裡多了一顆蛋，是最瘦的那隻下的。爸爸拿到碗邊敲，一下，沒有破。兩下，還是沒有破。敲到第三下，才裂開一條縫。女孩跳起來，說是河蚌殼，一定是河蚌殼！", "en": "The next morning, there is an egg! Her father hits it on a bowl. It does not break. He hits it three times. \"It is the shells!\" shouts the girl.", "next": "b15"},
+    "b15": {"type": "line", "speaker": "cart-dad", "text": "哪有那麼快，昨天晚上才吃的。一顆蛋，要在肚子裡做一整天。……這一顆，是牠自己本來就很會下。", "en": "Not so fast! They only ate the shells last night. It takes a whole day to make an egg. This hen is just good at it.", "next": "b16"},
+    "b16": {"type": "narration", "text": "女孩低頭看那隻雞，很有禮貌地說，對不起，妳好厲害。雞沒有理她。她又看看那顆蛋，看它圓圓的，有一個小黑點，站在碗邊晃了一下。爸爸正要把它倒進鍋子裡，聽見她吸了一口氣。", "en": "\"Sorry,\" she says to the hen. \"You are very good.\" Then she looks at the egg. It has one little black spot. Her father takes out his pan.", "listen": "spot", "next": "b17"},
+    "b17": {"type": "line", "speaker": "pasture-visitor", "expr": "excited", "text": "等一下！它叫點點！", "en": "Wait! Its name is Spot!", "next": "b18"},
+    "b18": {"type": "narration", "text": "爸爸拿著裂了一條縫的點點，站在爐子前面，火燒得正旺。他看看女兒，看看蛋，歎了一口氣，把它輕輕放在一個空碗裡。那天的早餐是麵包，沒有蛋。小龍本來有一點難過，後來牠分到兩塊。", "en": "Her father looks at Spot. He looks at his girl. Then he puts Spot in a bowl, very gently. There are no eggs for breakfast today. There is only bread.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "names-first", "title": "謝謝中午和不要急", "entry": "二十七個河蚌殼都有名字，不過有九個都叫不要急，還有一個，她怎麼樣都想不起來。她把最記得的三個放進口袋，剩下二十四個，一隻雞八個，每個都說了謝謝。隔天有一顆蛋，敲了三下才破。爸爸說不是殼的功勞，是那隻雞很厲害。那顆蛋叫點點，所以我們早餐吃麵包。", "rewards": [{"kind": "coins", "amount": 10}]}
+  }
+}

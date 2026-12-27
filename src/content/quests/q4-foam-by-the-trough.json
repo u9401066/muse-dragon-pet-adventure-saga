@@ -1,0 +1,455 @@
+{
+  "questId": "q4-foam-by-the-trough",
+  "title": "水槽邊的白泡泡",
+  "grade": 4,
+  "curriculum": [
+    "自 INa-II-7",
+    "自 INf-II-7",
+    "自 INc-II-8"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "小學徒",
+  "note": "接雨水的石槽上面，草葉掛著一團白泡泡。大學徒要刮掉它，晚上卻有人在旁邊敲小鼓。",
+  "needs": [
+    "done:m4-same-word"
+  ],
+  "cast": {
+    "paper-boy": "小學徒",
+    "girl": "大學徒",
+    "hather": "海瑟",
+    "mill-master": "紙坊師傅"
+  },
+  "beats": [
+    {
+      "object": "paper-boy",
+      "at": "a01",
+      "until": "b01",
+      "objective": "小學徒被大學徒罵了，說他亂倒東西。他說不是他。去聽他怎麼說"
+    },
+    {
+      "object": "foam-trough",
+      "at": "b01",
+      "until": "c01",
+      "objective": "去宿舍南邊看看那個石槽。只用眼睛看，手放在背後"
+    },
+    {
+      "object": "hather",
+      "at": "c01",
+      "until": "d01",
+      "objective": "天黑了，水槽那邊又有鼓聲。找海瑟帶路，她有遮光的燈"
+    },
+    {
+      "object": "new-copy-desk",
+      "at": "d01",
+      "until": "e01",
+      "objective": "大學徒明天就要刷水槽。回紙坊的長桌，跟大家一起想辦法"
+    },
+    {
+      "object": "foam-trough",
+      "at": "e01",
+      "objective": "下了一個晚上的雨。有人在喊大家快去看水槽"
+    }
+  ],
+  "adds": [
+    {
+      "id": "foam-trough",
+      "kind": "clue",
+      "sprite": "detail-wash-basin",
+      "name": "接雨水的石槽",
+      "at": [
+        12,
+        9
+      ],
+      "talk": [
+        "石槽裝著屋簷流下來的雨水，到你的膝蓋那麼高。旁邊的長草彎下來，葉尖快要碰到水。",
+        "葉子上掛著一團白泡泡，軟軟的。手放在背後，看一看就好。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "foam-trough",
+      "talk": [
+        "槽底有好多小黑點，尾巴搖呀搖。有一隻特別大，小學徒說牠是班長。",
+        "牌子換了新的：「有人在用。請不要洗筆，不要伸手，也不要唱歌。」最後那一項，是寫給小龍看的。"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "有一隻長出後腳了！兩隻腳！我每天早上去看，手都放在背後。背後有一點痠。"
+      ]
+    },
+    {
+      "object": "hather",
+      "talk": [
+        "晚上我把窗戶開一條縫，就聽得見牠們敲鼓。這邊好幾年沒有這麼吵了。……吵得好。"
+      ]
+    },
+    {
+      "object": "new-copy-desk",
+      "talk": [
+        "桌上貼著一張提水的輪值表。大學徒的名字後面，畫了好多個正字，比別人都多。她說她只是手比較長。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "四月上旬，天氣暖起來了，早上的草都是溼的。小學徒坐在門檻上，把下巴放在膝蓋上，面前放著三枝洗到一半的毛筆。筆尖上的墨，一滴一滴，在石板上滴成一條黑色的毛毛蟲。",
+      "en": "It was a warm morning in April. The boy sat alone with three dirty brushes.",
+      "listen": "dirty",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "sad",
+      "text": "不是我倒的。真的不是我。每次有東西髒了，大家都先看我。",
+      "en": "I didn't do it. When something is dirty, everyone looks at me.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "他說，宿舍南邊有一個接雨水的石槽，大家洗筆的水都從那裡舀。今天早上，大學徒看到槽邊的草葉上，黏著一大團白色的泡泡，像有人把洗桶子的水潑在上面。她說一定是石灰水。",
+      "en": "There was white foam on the grass by the water.",
+      "listen": "foam",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "石灰水會咬手，不可以靠近洗筆的水。她先問小學徒，再問班森，問完一圈，每個人都說沒有。她氣得把圍裙綁得好緊，說明天要把那一團刮掉，把石槽從頭刷到底。",
+      "en": "The big girl asked everyone. Nobody did it. She was angry.",
+      "listen": "angry",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "choice",
+      "prompt": "小學徒要你相信他。你怎麼說？",
+      "options": [
+        {
+          "text": "「我相信你。我們去找是誰。」",
+          "next": "a06"
+        },
+        {
+          "text": "「我還不知道。先去看看那是什麼。」",
+          "next": "a07"
+        }
+      ]
+    },
+    "a06": {
+      "type": "narration",
+      "text": "他馬上跳起來，筆滾到地上去了。他說他要查出來，查到以後，他要叫那個人站在石槽前面，說三次「不是小學徒」，要說得很大聲。",
+      "en": "He jumped up. \"Let's find out who did it!\"",
+      "next": "a08"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "他點點頭，把筆排好。他說「還不知道」很好，比「一定是你」好聽多了。他要去看，而且要把手放在背後，免得等一下又說是他摸的。",
+      "en": "\"You don't know yet? That is fine,\" he said.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "還有一件怪事。晚上那邊有人在敲小鼓。答，答答，答答答。我不敢去看。",
+      "en": "One more thing. At night, somebody plays a small drum there.",
+      "listen": "drum",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "石槽很舊了，到你的膝蓋那麼高，裡面的雨水很清楚，看得到底。旁邊的長草彎下腰，葉尖離水只有一個手掌遠。白泡泡就掛在葉子上，跟小學徒的拳頭一樣大。",
+      "en": "The foam was on the grass, just above the water.",
+      "listen": "above",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你們蹲在兩步遠的地方看，把手放在背後。小龍也把前腳放在背後，差一點往前倒。師傅用長夾子夾著一塊沾過石灰水的布來比，叫大家不要靠近。布上的石灰水早就乾了，剩下一層白白的粉。",
+      "en": "You looked with your hands behind you. The dragon did, too.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "可是這一團沒有變成粉。小學徒說，它早上就在了，現在太陽這麼大，它還是軟軟的，只有外面一層乾乾的，像布丁的皮。你慢慢往旁邊移，換一個地方，讓光從後面照過來。",
+      "en": "It was still soft. It did not turn into powder.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "泡泡裡面有東西。一粒一粒，白白黃黃的，比米還小，散在泡泡中間，好像有人把一把小珠子包在棉花裡。你數到四十，眼睛就花了。",
+      "en": "There were very small balls inside. You counted to forty.",
+      "listen": "inside",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "prompt": "那是什麼？你看到的，哪一點最能說明它不是石灰水？",
+      "options": [
+        {
+          "text": "它是白色的，黏在草上",
+          "next": "b06"
+        },
+        {
+          "text": "它乾了沒有變成粉，裡面還有小顆粒",
+          "next": "b07"
+        }
+      ]
+    },
+    "b06": {
+      "type": "narration",
+      "text": "「石灰水也是白的呀。」小學徒說。你再看一次師傅夾著的布，布上的都變成粉了，泡泡卻還軟軟的。而且，誰會在石灰水裡面，放那麼多小珠子？",
+      "en": "Lime is white, too. But this had little balls in it.",
+      "next": "b08"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "師傅把布收起來，點點頭，說他做了四十年的紙，石灰水什麼樣子都看過，沒有看過會包小珠子的。他往後退了一步，連走路都放輕了。",
+      "en": "The master looked again. \"This is not lime,\" he said.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "「好像是蛋。」小龍說。牠說得很小聲，因為牠自己也是從蛋裡出來的，這種事，牠覺得牠應該知道。小學徒的眼睛張得好大，馬上又把手往背後藏得更深一點。",
+      "en": "\"I think they are eggs,\" said the dragon.",
+      "listen": "eggs",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "天黑以後，海瑟提著一盞燈來了，燈的外面包著一塊紅布，只漏出一點點光。她說水邊的東西怕亮，看一下就好，不可以一直照。她走前面，你們踩著她的腳印走。",
+      "en": "That night, Hather took you there. She covered her lamp.",
+      "listen": "covered",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "走到我說停的地方，就蹲下來。誰想打噴嚏，現在先打。",
+      "en": "Stop when I say stop. If you need to sneeze, do it now.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "小龍真的先打了一個。然後大家蹲在草叢旁邊，等著。一開始，什麼聲音也沒有。你聽得見自己的肚子在叫，還聽得見小學徒叫他的肚子不要叫。",
+      "en": "You waited. It was very quiet.",
+      "listen": "quiet",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "答。你抓住海瑟的袖子。答答。就在石槽旁邊，好近。答答答，答答答。聲音又乾又脆，真的像有人用手指頭，敲一個小小的鼓。",
+      "en": "Tap. Tap-tap. Tap-tap-tap! It was so near.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "海瑟把紅布掀開一個角。石槽邊上坐著一隻蛙，褐色的，跟你的掌心差不多長，四隻腳的指頭尖尖都是圓的，抓得牢牢的。牠的下巴一鼓，一鼓，像小皮袋吹飽了氣，鼓一次，就敲一下。",
+      "en": "It was a little brown frog!",
+      "listen": "frog",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "hather",
+      "expr": "surprised",
+      "text": "是打鼓蛙。我小時候，河邊的草上都是這種白泡泡。媽媽叫它「蛙的棉被」。",
+      "en": "A drum frog! When I was small, I saw this foam by the river.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "她說，蛙媽媽把蛋生在泡泡裡，掛在水的上面。泡泡外面乾成一層皮，裡面還是溼的，水裡的東西也吃不到。等到小寶寶孵出來，牠們會自己把泡泡化成水，再下一場雨，就一隻一隻掉進水裡去。",
+      "en": "The eggs stay in the wet foam. Later, the babies fall into the water.",
+      "listen": "babies",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "她把紅布蓋回去，沒有站起來。「溪就在那邊，」她說，「那麼大一條溪，牠們不去。」石灰水倒進去的那一年，魚走了，蛙也走了。這個石槽接的是天上的雨，跟溪不相通，從來沒有倒過石灰。",
+      "en": "The river had lime in it. This was only rain. So the frogs came here.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "石槽邊的蛙又敲了起來。草叢的另外一邊，也有一隻跟著敲，敲得慢一點。小學徒把嘴巴靠在你的耳朵旁邊，用氣說：「所以，不是我。」",
+      "en": "\"So it wasn't me,\" the boy whispered.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "大家坐在長桌旁邊，大學徒聽完了，沒有說話，先把她的四枝筆擺到桌上，筆毛都黏在一起，硬得像小樹枝。她說她知道蛙很可愛。可是大家要用筆，筆要洗，洗筆就要水。",
+      "en": "\"Frogs are nice,\" said the big girl. \"But we need water, too.\"",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "溪水有石灰，洗了筆會壞。我們就只有這一槽雨水。……我也不想刮牠們，你們說，那要怎麼辦？",
+      "en": "River water is bad for our brushes. This is our only clean water. What can we do?",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "沒有人答得出來。她說的是真的，班森手上那枝筆，已經借用兩天了。小學徒舉手，說他可以不洗筆，洗臉也可以不用。海瑟看了他一眼，說臉還是要洗。",
+      "en": "Nobody had an answer. She was right.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "choice",
+      "prompt": "蛙要用水，紙坊也要用水。你有什麼辦法？",
+      "options": [
+        {
+          "text": "到上游，石灰水流不到的地方去提",
+          "next": "d05"
+        },
+        {
+          "text": "再找一個桶子，接別的屋簷的雨水",
+          "next": "d06"
+        }
+      ]
+    },
+    "d05": {
+      "type": "narration",
+      "text": "海瑟說，往上游走三百步，水就乾淨了，她可以提。大學徒說不可以都叫海瑟一個人提，要輪流。她拿出尺來畫格子，畫到一半，又多畫一格，把自己的名字寫了兩次。",
+      "en": "They could take clean water from up the river. Everyone would help.",
+      "next": "d07"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "師傅說倉庫後面有兩個空木桶，沒有裝過石灰，可以接屋簷的水。可是還要等下雨。下雨以前，要到上游去提，走三百步。大學徒拿出尺來畫輪值表，把自己的名字寫了兩次。",
+      "en": "They could use two more buckets. Until it rained, they would carry water.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "牌子是小學徒做的，立在石槽旁邊，寫著：「有人在用。」大學徒又釘了一本小簿子在牆上，說既然要看，就要好好看，一天一個人，不可以只寫「很可愛」。",
+      "en": "They made a sign. It said, \"Somebody is using this.\"",
+      "listen": "sign",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "水槽值班簿",
+      "text": "（一天一個人。只可以看，不可以摸。）\n\n【第一天】\n泡泡一團。外面乾，裡面溼。提水兩桶，灑出來半桶。明天會更少。我說的是灑出來的。\n\n【第二天】\n一樣。……我又看了一次，還是一樣。泡泡左邊有四十三顆，右邊看不清楚，所以我沒有寫。左邊有四十三顆。\n\n【第三天】\n今天輪到我，我帶了椅子。看著看著，覺得泡泡好像枕頭。醒來的時候太陽已經下山了。泡泡有沒有變，請去問下一位。我只記得牠們沒有打呼。\n\n【第四天】\n上一位的椅子還在，枕頭也在，已經收好。泡泡變黃了一點，也變小了。蛋裡面有黑黑的一條，彎彎的，像沒有寫好的小逗點。是不是筆滴到了？不是，我查過了。\n\n【第五天】\n牠們會ㄉㄨㄥˋ！我沒有摸！是牠們自己ㄉㄨㄥˋ的！我叫了三個人來看，都說真的有！\n\n【第六天】\n昨天寫字的人，「動」不會寫，可以問。問我就可以。\n泡泡軟軟的，往下垂，快要碰到水了。海瑟說，要下雨了，雨會幫忙。今天提水四桶，一滴都沒有灑。",
+      "questions": [
+        {
+          "id": "q4-foam-by-the-trough-p01-1",
+          "level": "infer",
+          "prompt": "第二天最可能是誰寫的？",
+          "choices": [
+            "諾拉，因為她什麼都要說兩遍",
+            "班森，因為他很會睡覺",
+            "小學徒，因為他不會寫「動」",
+            "管墨的學徒，因為他會想到筆"
+          ],
+          "answer": 0,
+          "explanation": "第二天寫「我又看了一次」，「左邊有四十三顆」也寫了兩遍。看不清楚的地方，她就不寫。這是諾拉平常做事的樣子。"
+        },
+        {
+          "id": "q4-foam-by-the-trough-p01-2",
+          "level": "infer",
+          "prompt": "從第一天到第六天，蛋有什麼變化？",
+          "choices": [
+            "愈來愈多，泡泡也愈來愈大",
+            "被太陽晒乾，變成黃色的粉",
+            "長出黑黑彎彎的，後來會動",
+            "一顆一顆掉到草地上不見了"
+          ],
+          "answer": 2,
+          "explanation": "第四天寫「蛋裡面有黑黑的一條，彎彎的」，第五天寫「牠們會動」。泡泡變小、變軟，是因為快要化開了。"
+        },
+        {
+          "id": "q4-foam-by-the-trough-p01-3",
+          "level": "infer",
+          "prompt": "第一天和第六天都有寫提了幾桶、灑了多少。這兩天最可能是同一個人，是誰？",
+          "choices": [
+            "海瑟，因為她天天都在溪邊",
+            "大學徒，因為她什麼都要比",
+            "師傅，因為他不喜歡浪費",
+            "班森，因為他搬了椅子來"
+          ],
+          "answer": 1,
+          "explanation": "第一天說「明天會更少」，第六天說「一滴都沒有灑」，跟自己比，比到贏為止。她還會叫別人不會寫就要問。"
+        }
+      ],
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "雨在半夜下起來，敲在晾皮棚上，敲在石槽上，草叢裡的小鼓也跟著敲，敲了一個晚上，誰也不輸誰。雨下下停停，過了幾天，雨停的那個早上，小學徒站在院子裡大喊，喊到聲音都分岔了。",
+      "en": "It rained for days. Then one morning, the boy shouted.",
+      "listen": "rained",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "excited",
+      "text": "快來！牠們要下來了！快來！手要放背後！",
+      "en": "Come quick! They are coming down! Hands behind your backs!",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "全紙坊的人都跑來了，蹲成一圈，手都放在背後。泡泡化得差不多了，變成一條亮亮的、長長的水，從葉尖垂下來。裡面有好多小黑點，擠來擠去。",
+      "en": "Everyone sat around the water. The foam was almost gone.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "第一隻滑到葉尖，停住了。牠搖了搖尾巴，好像在看下面有多高。沒有人敢吸氣。啵，牠掉下去了，水面上只有一個小圈圈。小圈圈還沒有散開，第二隻也下來了，第三隻，第四隻，後來就來不及數了。",
+      "en": "Plop! The first one fell into the water. Then two, three, four...",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "八十六，八十七……不要擠！一個一個來！",
+      "en": "Eighty-six, eighty-seven... Don't push! One at a time!",
+      "listen": "push",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "師傅蹲得腿都麻了，站不起來，要班森扶。海瑟沒有蹲，她站在最後面，手上的皮滴著水，她也忘了。她看看石槽，又轉過去，看看那條什麼都沒有的溪。",
+      "en": "Hather stood at the back. She looked at the empty river.",
+      "listen": "empty",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "我以為這附近，早就沒有誰肯住了。",
+      "en": "I thought nobody wanted to live here anymore.",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "她把皮掛在肩膀上，走去看那個放石灰水的池子，繞著走了一圈，用手拍拍旁邊的土，看它結不結實。然後她戴上長手套，把漏水的那一角，又補了一層泥。",
+      "en": "She went to the lime pool and fixed one side.",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "小學徒要幫每一隻取名字，取到第十一隻，發現第一隻跟第八隻分不出來。他很乾脆，全部都叫「不是我」。那天晚上，石槽邊的小鼓又敲了起來，小龍躺在床上，用尾巴敲著床板。答，答答，答答答。",
+      "en": "He gave them all the same name: \"Not Me.\"",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "frog-blanket",
+      "title": "小蝌蚪全部都叫「不是我」",
+      "entry": "石槽旁邊的白泡泡不是小學徒倒的石灰水，是打鼓蛙的蛋。溪裡有石灰，牠們就選了接雨水的石槽。大學徒也沒有水可以洗筆，大家就輪流走三百步去提。雨停的早上，小蝌蚪一隻一隻掉進水裡，她數到八十七。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        }
+      ]
+    }
+  }
+}

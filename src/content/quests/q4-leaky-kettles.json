@@ -1,0 +1,49 @@
+{
+  "questId": "q4-leaky-kettles",
+  "title": "芬恩的水壺每一個都漏水",
+  "curriculum": ["自 INd-II-9"],
+  "grade": 4,
+  "thread": "daily",
+  "status": "published",
+  "zone": "old-ferry",
+  "giver": "芬恩",
+  "note": "芬恩進了一批便宜的水壺，每一個都漏水。旁邊的埃德正在煩惱蘿蔔籽被水沖跑了。",
+  "needs": ["done:m4-two-maps"],
+  "cast": {"finn": "芬恩", "edd": "埃德", "boot-soldier": "補靴子的老兵"},
+  "beats": [
+    {"object": "kettle-row", "at": "a01", "until": "b01", "objective": "滴，答，滴，答。芬恩的攤子旁邊，水壺排了一長排。過去看看"},
+    {"object": "radish-bed", "at": "b01", "objective": "埃德蹲在小屋旁邊的菜畦前面，對著泥巴道歉。去問他怎麼了"}
+  ],
+  "adds": [
+    {"id": "kettle-row", "kind": "clue", "sprite": "barrel", "name": "排成一排的水壺", "at": [12, 10], "talk": ["芬恩的水壺，一個一個排得很整齊，每一個都擦得亮亮的。"]},
+    {"id": "radish-bed", "kind": "clue", "sprite": "detail-cabbage-patch", "name": "小屋旁邊的菜畦", "at": [8, 8], "talk": ["一小塊鬆鬆的土，剛剛翻過，旁邊插著一根小樹枝。"]}
+  ],
+  "changes": [
+    {"object": "kettle-row", "talk": ["牌子上寫著：「下雨壺。原價。」底下有一行很小的字：「請不要拿來泡茶。」"]},
+    {"object": "radish-bed", "talk": ["菜畦旁邊掛著一把底下有很多洞的水壺。土平平的，一個坑也沒有。", "綠綠的小芽排成一排，兩片葉子，圓圓的，像蓋了小印章。"]},
+    {"object": "finn", "talk": ["“Rain for sale!” 賣雨喔！想下的時候才下，不會下到你的頭！", "補好的那一把，老兵送我喝茶。敲洞很快，補洞很慢。"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "八月十七日，芬恩的攤子前面排了十二把水壺，亮晶晶的。他請你看一場表演，拿起水瓢，一把一把裝水，裝到第十二把，第一把已經空了。滴答，滴答，十二把一起漏，地上長出一條小小的河，從他的靴子中間流過去。", "en": "Finn has twelve new kettles. He puts water in all of them. When he gets to the last one, the first one is empty. They all leak!", "listen": "kettles", "next": "a02"},
+    "a02": {"type": "line", "speaker": "finn", "expr": "sad", "text": "“So cheap, so shiny!” 我就覺得奇怪，怎麼會這麼便宜！", "en": "So cheap, so shiny! I knew something was wrong!", "listen": "cheap", "next": "a03"},
+    "a03": {"type": "narration", "text": "他拿泥巴補，泥巴泡了水，又變成泥巴流出來。他拿麵包補，才塞進去，小龍就說牠可以幫忙檢查，檢查完，麵包沒有了。他再塞一塊，又檢查掉了。補到第四把，芬恩看著空空的麵包袋，坐在地上。", "en": "He puts mud in the holes. The mud comes out. He tries bread. \"I will check it,\" says the dragon. Now the bread is gone, too.", "listen": "mud", "next": "a04"},
+    "a04": {"type": "narration", "text": "老兵路過，停下來拿起一把，對著太陽看。他說這個洞可以補，要用錫，要燒火，一把要補半天，十二把就是六天。芬恩算了算，賣一把的錢，還不夠買補它的錫。老兵把水壺放下，拍拍他的肩膀，拍得他往旁邊倒。", "en": "The old soldier looks at one. \"I can fix it,\" he says. \"It takes half a day.\" Twelve kettles will take six days! It costs more than the kettles do.", "next": "a05"},
+    "a05": {"type": "narration", "text": "水壺後面靠著一塊大木板，是芬恩的招牌。他從早上寫到現在，寫一次，劃掉一次，字愈來愈多。小龍從第一行開始念，念給水壺聽，牠說水壺有權利知道自己怎麼了。", "en": "Behind the kettles, there is a big sign. Finn wrote it again and again this morning. The dragon reads it to the kettles.", "next": "p01"},
+    "p01": {"type": "passage", "title": "芬恩寫了七次的招牌", "text": "【第一次】早上\n新水壺！又輕又亮！裝得多，提得動，一把五枚！\n（劃掉了。旁邊寫：第一位客人裝了水，走到馬車那邊，又走回來，褲子溼了一半。裝得多，可是留不住。錢還他了。）\n\n【第二次】\n新水壺！三枚！買回家，馬上就會自己把水倒出來，不用您動手！\n（劃掉了。旁邊寫：埃德問我，那茶要怎麼泡。我說，要泡快一點。他說他喝茶都要看完一次太陽下山。）\n\n【第三次】\n水壺，附贈杯子一個，請放在水壺下面。\n（劃掉了。旁邊寫：杯子也會滿。我又送了一個碗，很漂亮的碗。碗也會滿。再送下去，我就要送桶子了，桶子比水壺貴多了。）\n\n【第四次】\n水壺，很會漏。兩枚。\n（劃掉了。旁邊寫：希爾薇說這樣寫很老實。可是老實寫了，更沒有人買。）\n\n【第五次】\n帽子！鐵的！兩枚！\n（劃掉了。旁邊寫：小龍戴了一個，拿不下來，大家拉了好久。牠說裡面回音很好聽，還想再戴一次。不可以。）\n\n【第六次】\n請把我的水壺帶走。不用錢。\n（這一次沒有劃掉，只是搬了三把水壺擋在前面，不想讓人看見。旁邊寫：等到中午。等到現在。沒有人來，連免費的都沒有人要。）\n\n【第七次】\n（只寫了一個字，後面的還沒有想到。你來的時候，他正咬著筆，看著地上那條小小的河。）\n「下", "glossary": [{"word": "附贈", "meaning": "買一樣東西，另外送的東西，不用多付錢"}], "questions": [{"id": "q4-leaky-kettles-p01-1", "level": "retrieve", "prompt": "芬恩第幾次寫招牌的時候，把水壺當成帽子賣？", "choices": ["第三次", "第四次", "第五次", "第六次"], "answer": 2, "explanation": "第五次寫著「帽子！鐵的！兩枚！」，旁邊還寫小龍戴了一個，拿不下來。"}, {"id": "q4-leaky-kettles-p01-2", "level": "infer", "prompt": "從第一次到第六次，價錢一直在變。芬恩的心情是怎麼變的？", "choices": ["愈來愈沒有信心，快要放棄了", "愈來愈有把握，覺得一定可以賣光", "從頭到尾都很生氣，不想理客人", "愈來愈喜歡水壺，捨不得賣掉"], "answer": 0, "explanation": "五枚，三枚，兩枚，最後不用錢，還搬水壺把字擋住。他一次比一次沒有信心。"}, {"id": "q4-leaky-kettles-p01-3", "level": "interpret", "prompt": "希爾薇說第四次「寫得很老實」。跟第二次比，差在哪裡？", "choices": ["第二次的字比較大，也比較漂亮", "第二次有送客人杯子，第四次什麼都沒有送", "第四次的價錢寫得比較貴一點", "第二次把漏水說成好處，第四次照實說"], "answer": 3, "explanation": "第二次說水「自己會倒出來，不用您動手」，是把漏水說得像優點。第四次只寫「很會漏」，買的人看得懂。"}], "next": "b01"},
+    "b01": {"type": "narration", "text": "小屋旁邊也有人在煩惱。埃德新撒了一排蘿蔔籽，比小米大一點點，牌子上寫「請輕輕澆」。他很輕了，可是水瓢一斜，水就整坨掉下去，啪，土上多了一個坑，種子跟著水跳出來，漂到菜畦外面去了。", "en": "Edd has a problem, too. He planted some very small seeds. When he pours water, it falls hard and makes a hole. The seeds jump out.", "listen": "seeds", "next": "b02"},
+    "b02": {"type": "line", "speaker": "edd", "text": "對不起，對不起。……你們又要重新爬回去了。", "en": "I am sorry, I am sorry. Now you must go back in again.", "next": "b03"},
+    "b03": {"type": "narration", "text": "他用兩根手指頭把蘿蔔籽一顆一顆夾回來，放好，蓋土，再舀一瓢，舉得低低的。啪。又是一個坑。小龍趴在旁邊數，牠說有一顆已經游出來三次了，那一顆以後一定是很會游泳的蘿蔔。", "en": "He puts the seeds back, one by one. He tries again. Splash! \"That one came out three times,\" says the dragon. \"It will be a good swimmer.\"", "next": "b04"},
+    "b04": {"type": "choice", "prompt": "同樣是一瓢水，怎麼樣才不會把土打出坑？", "options": [{"text": "分成很多小滴，慢慢落下來", "next": "b05"}, {"text": "把水瓢舉高一點，再倒下去", "next": "b06"}]},
+    "b05": {"type": "narration", "text": "你把手指張開，放在水瓢下面，水從指縫漏下去，分成好幾條，坑就變小了。可是你的手只有五根手指，還是太少。小水滴力氣小，土接得住；一大坨一起掉下來，土就被推開了。要是有好多好多個小洞就好了。", "en": "You put your fingers under the water. Now it falls in small lines. The hole is not so big. Small drops do not push so hard. You need many, many small holes.", "next": "b07"},
+    "b06": {"type": "narration", "text": "埃德把水瓢舉到頭上，倒下去。啪！這一次坑大得可以讓小龍坐進去，整排蘿蔔籽一起搬家。你趕快說對不起，跟他一起蹲著撿。一大坨水，愈高掉下來，力氣愈大；分成一滴一滴，力氣就小。要是有好多好多個小洞就好了。", "en": "Edd holds the water up high. Splash! Now the hole is as big as the dragon. \"Sorry!\" you say. A lot of water pushes hard. Small drops do not. You need many, many small holes.", "next": "b07"},
+    "b07": {"type": "narration", "text": "希爾薇說，小雨就是這樣下的，從那麼高的天上掉下來，因為一滴一滴分開，連蒲公英都打不倒。去哪裡找一個有很多洞的東西呢？篩子太平，裝不住水。帽子太軟，會垂下來。大家坐在菜畦旁邊想，四周安安靜靜的，只有一個聲音。", "en": "\"Rain is like that,\" says Sylvie. \"It falls from very high, but the drops are small.\" You need something with many holes. You all sit and think. It is very quiet. There is only one sound.", "next": "b07b"},
+    "b07b": {"type": "narration", "text": "滴，答。滴，答。你轉過頭，看著芬恩那一排水壺。小龍也轉過頭。埃德也轉過頭。芬恩坐在水壺中間，被三個人看得很不自在，把手舉起來，說他真的沒有麵包了。", "en": "Drip, drip, drip. You look at Finn's kettles. The dragon looks, too. Edd looks, too. Finn puts up his hands. \"I have no more bread!\" he says.", "next": "b08"},
+    "b08": {"type": "narration", "text": "你把想法告訴他。芬恩聽了一半，眼睛就亮了。老兵拿來鐵釘和小鎚子，先把水壺倒過來，底下墊一塊木頭，叫你們站開。芬恩敲，叮，叮，叮，在壺底敲出一圈小洞。洞的邊邊翹起來，會割手，老兵用石頭把它磨平。", "en": "You tell him your idea. \"Stand back,\" says the soldier. Finn makes more holes in the kettle with a nail. The soldier rubs them with a stone. Now they are not sharp.", "next": "b09"},
+    "b09": {"type": "narration", "text": "埃德把水壺提到菜畦上面，你一瓢一瓢把水倒進去。水細細地落下來，沙沙沙，跟小雨一模一樣，土的顏色慢慢變深，一個坑也沒有。最會游泳的那一顆，乖乖躺在土裡，沒有再出來。埃德抬頭看天空，又看看水壺，很小聲地說，下雨了。", "en": "Edd holds it up, and you put water in it. It falls softly, just like rain. There is no hole in the ground. The seeds stay in their beds. \"It is raining,\" says Edd.", "next": "b10"},
+    "b10": {"type": "narration", "text": "芬恩已經跑回去了。他把擋在前面的水壺搬開，在「下」後面補了兩個字，「下雨壺」！再在旁邊寫上「十枚」。大家都看著他。老兵也看著他，沒有說話。芬恩拿起抹布擦掉，改成「五枚」。", "en": "Finn runs to his sign and writes a new name: Rain Kettle! He writes \"ten coins\". Everyone looks at him. The soldier looks at him, too. So he writes \"five coins\".", "next": "b11"},
+    "b11": {"type": "line", "speaker": "dragon", "text": "你早上說免費的！第六次！我有念給水壺聽！", "en": "This morning you said it was free! I read it to the kettles!", "next": "b12"},
+    "b12": {"type": "narration", "text": "芬恩抓抓頭，說那是早上的水壺，現在的水壺多了十八個洞，每一個洞都是他自己敲的。不過他拿起敲得最好的那一把，走過去，掛在埃德的菜畦旁邊。他說這一把不算，這一把是試用的，要試用很久。", "en": "\"That was this morning,\" says Finn. \"Now it has eighteen more holes, and I made them all.\" But he gives the best one to Edd. \"You can try it,\" he says. \"Try it for a long time.\"", "next": "b13"},
+    "b13": {"type": "narration", "text": "傍晚，賣掉了三把。趕車的爸爸要拿回去澆豆子，歐黛要一把，她說白天太熱，想掛在棚子上面，睡覺的時候下一點雨。老兵也付了錢，買一把沒有多敲洞的。他叫芬恩看著，慢慢教他怎麼補。補好了，他把水壺放到芬恩手上，自己走了。", "en": "By evening, he sells three. The cart driver wants one for his beans. Odette wants one, too. The soldier buys the third one. \"Watch,\" he tells Finn, and he shows him how to fix it. Then he gives the kettle to Finn.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "rain-kettle", "title": "漏水壺變成下雨壺", "entry": "十二把水壺都漏水，芬恩的招牌寫了七次。埃德的蘿蔔籽一直被水沖出來，因為一大坨水掉下去，力氣太大。我們請芬恩把洞敲多一點，水就變成細細的小雨，土上一個坑也沒有。壞掉的地方不夠多，才會賣不出去，這句話是芬恩說的。", "rewards": [{"kind": "coins", "amount": 10}]}
+  }
+}

@@ -47,6 +47,9 @@ const words: [string,string][] = [
   ['都結了蜘蛛網','都積了灰'],['結了蜘蛛網','積了灰'],['都有蜘蛛網了','都積了一層灰了'],
   ['茶樹上的小蜘蛛','茶樹上的小幫手'],['看到小蜘蛛','看到這些小幫手'],['捕食小綠葉蟬的蜘蛛','捕食小綠葉蟬的天敵'],
   ['a spider that has walked over the thread','a tangle of thread'],['a spider web','a fine thread'],['have spider webs','are dusty'],
+  // 四年級〈達克門口最小的靴子〉〈小龍要養一朵雲〉
+  ['住了一隻蜘蛛！很大！有毛！','住了一隻壁虎！很大！眼睛很圓！'],['A big spider lives in there! It has hair!','A big gecko lives in there! It has big eyes!'],['Where is the spider?','Where is the gecko?'],['There is no spider.','There is no gecko.'],
+  ['結在鈴鐺旁邊的那張蜘蛛網最奇怪','掛在鈴鐺旁邊的那片細絲最奇怪'],["a spider's web",'a net of fine thread'],['蜘蛛沒有追，也沒有罐子。為什麼它的網子','細絲沒有追，也沒有罐子。為什麼它'],['蜘蛛網黏黏的','細絲黏黏的'],['頭上頂著一片蜘蛛網','頭上頂著一團灰塵'],
   ['蜘蛛網','細絲'],['蛛網','細絲'],['蜘蛛','壁虎'],['蛛絲','細線'],
 ];
 export function gentleText(text: string): string {

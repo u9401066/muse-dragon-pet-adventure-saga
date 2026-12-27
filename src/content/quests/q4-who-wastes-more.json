@@ -1,0 +1,1020 @@
+{
+  "questId": "q4-who-wastes-more",
+  "title": "誰浪費得多",
+  "grade": 4,
+  "curriculum": [
+    "數 N-4-6",
+    "數 S-4-6",
+    "數 S-4-8",
+    "自 INg-II-3"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "凱雅和班森",
+  "note": "凱雅說班森浪費，班森說凱雅浪費，兩個人吵了三天。第四天早上，剪剩的皮紙全部不見了。",
+  "needs": [
+    "done:m4-same-word"
+  ],
+  "cast": {"kaya": "凱雅", "benson": "班森", "paper-boy": "小學徒", "girl": "大學徒", "mill-master": "紙坊師傅", "apprentice": "諾拉", "parchment-wyvern": "羊皮飛龍"},
+  "beats": [
+    {
+      "object": "cut-kaya",
+      "at": "a01",
+      "until": "b01",
+      "objective": "紙坊裡有人拿湯匙量湯，量完又吵起來了。進去看看兩個裁紙的學徒"
+    },
+    {
+      "object": "drying-frame",
+      "at": "b01",
+      "until": "t01",
+      "objective": "剪剩的皮紙一夜全不見了。外面的晾架上好像勾著什麼，過去找一找"
+    },
+    {
+      "object": "hide-straw",
+      "at": "t01",
+      "until": "d01",
+      "objective": "天黑了。跟希爾薇一起，到煙囪下面守著，看看是誰來拿"
+    },
+    {
+      "object": "new-copy-desk",
+      "at": "d01",
+      "until": "e01",
+      "objective": "把翅膀上的洞描下來了。拿回長桌，找出可以補的皮紙"
+    },
+    {
+      "object": "drying-frame",
+      "at": "e01",
+      "objective": "飛龍飛走以後，過了幾天，晾架上每天早上都多了一樣東西"
+    }
+  ],
+  "adds": [
+    {
+      "id": "cut-kaya",
+      "kind": "npc",
+      "sprite": "girl",
+      "name": "凱雅",
+      "at": [
+        10,
+        5
+      ],
+      "room": "mill-hall",
+      "talk": [
+        "我剪紙以前會先想三次。班森只想一次，想的還是午餐。"
+      ]
+    },
+    {
+      "id": "cut-benson",
+      "kind": "npc",
+      "sprite": "boy",
+      "name": "班森",
+      "at": [
+        10,
+        6
+      ],
+      "room": "mill-hall",
+      "talk": [
+        "凱雅說我慢。我不是慢，我是在跟紙商量，要從哪裡剪。"
+      ]
+    },
+    {
+      "id": "hide-straw",
+      "kind": "clue",
+      "sprite": "haystack",
+      "name": "煙囪旁邊的大草堆",
+      "at": [
+        8,
+        10
+      ],
+      "talk": [
+        "草堆比人高，乾乾的，香香的。躲在後面，剛好看得見紙坊的煙囪。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "hide-straw",
+      "talk": [
+        "草堆上有三個凹下去的印子，兩個大的靠在一起，一個小的是圓的，那是小龍的屁股。"
+      ]
+    },
+    {
+      "object": "cut-kaya",
+      "talk": [
+        "我們現在用同一塊裁板。中間畫了一條線，左邊是我的，右邊是他的。邊角都放進同一個盒子。",
+        "盒子裡的邊角，小的可以當書籤，再小的可以煮成膠。什麼都不用丟，飛龍也不用半夜來拿了。"
+      ]
+    },
+    {
+      "object": "cut-benson",
+      "talk": [
+        "我每天早上會先摸一下口袋。……沒有，今天沒有尺。",
+        "凱雅問我，尺為什麼會在我的口袋。我也想知道。它可能喜歡我。"
+      ]
+    },
+    {
+      "object": "drying-frame",
+      "talk": [
+        "晾架的橫桿上掛著一排尺，長的，短的，彎的，旁邊貼著一張紙條：「十一把。要借要說，用完要還。」"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "他們和好了，我就沒有醬瓜可以賺了。那三天，我傳了二十六句話，賺了二十六片。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "三月二十七日中午，班森的湯碗裡插著一根湯匙，直直地站在正中間。凱雅彎著腰，用一隻眼睛瞄，拿指甲在湯匙柄上劃了一條線，再把湯匙拔起來，插進自己的碗裡。",
+      "en": "Kaya put a spoon in Benson's soup. She was measuring it!",
+      "listen": "spoon",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "kaya",
+      "expr": "determined",
+      "text": "你看！他的湯比我的高！高一個指甲！",
+      "en": "Look! His soup is higher than mine!",
+      "listen": "higher",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "班森馬上把碗端起來，咕嚕咕嚕喝了一大口，再放回去。「現在，」他說，「妳的比較高了。」可是這句話，他沒有對著凱雅說。他轉過頭去，對著小學徒說。",
+      "en": "Benson drank some. \"Now hers is higher,\" he told the boy.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "班森說，現在妳的比較高了。",
+      "en": "Benson says, now yours is higher.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "小學徒說完，伸出手，班森就給他一片醬瓜。凱雅和班森已經三天不講話了。有事要說，都請小學徒傳話，一句話一片醬瓜。小學徒說，這是他這輩子最好的三天。",
+      "en": "They did not speak for three days. The boy carried their words.",
+      "listen": "carried",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "你問他們在吵什麼。這一次兩個人倒是一起回答了，手指著對方的鼻子，說的話一模一樣：「浪費！」說完又一起閉上嘴巴，因為不小心說到話了。",
+      "en": "\"What is wrong?\" you asked. They pointed at each other.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "師傅給他們一人一張皮紙，兩張一樣大，連邊邊都對得齊齊的，要他們剪成小標籤，給藥鋪綁在袋子上用。標籤什麼形狀都可以，只要省著剪，剩下的留到下次。",
+      "en": "The master gave them two sheets. They were the same size.",
+      "listen": "same",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "凱雅把她那一張分成一樣大的六塊，用掉四塊。班森把他那一張分成一樣大的九塊，用掉六塊。兩個人都覺得自己剪得最聰明。吵架就是從這裡開始的。",
+      "en": "Kaya cut six pieces and used four. Benson cut nine and used six.",
+      "listen": "pieces",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "kaya",
+      "text": "我才用四塊！他用了六塊！六比四多！誰浪費，連小龍都算得出來！",
+      "en": "I used four! He used six! Six is more than four!",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "benson",
+      "text": "可是我還剩三塊。她才剩兩塊。三比二多呀，誰比較省？",
+      "en": "But I have three left. She has only two. So I saved more!",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "等一下……你們兩個，都對嗎？",
+      "en": "Wait... are you both right?",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "牠看看自己的爪子，先伸出四根，再伸出六根，發現不夠用，只好借了你的手指頭。算來算去，兩邊都很有道理，牠氣得把尾巴拍在地上。",
+      "en": "The dragon counted on its toes. It got angry.",
+      "listen": "counted",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "choice",
+      "prompt": "要怎麼比，才知道誰剩得多？",
+      "options": [
+        {
+          "text": "數剩下的有幾塊",
+          "next": "a14"
+        },
+        {
+          "text": "看剩下的一塊有多大",
+          "next": "a15"
+        },
+        {
+          "text": "把剩下的疊在原來的皮紙上看",
+          "next": "a16"
+        }
+      ]
+    },
+    "a14": {
+      "type": "narration",
+      "text": "凱雅兩塊，班森三塊。班森笑了。可是凱雅把她的一塊放在他的一塊上面，她的大多了，把他的整個蓋住。只數有幾塊，不看一塊有多大，數了也沒有用。",
+      "en": "Two and three. But Kaya's pieces were bigger!",
+      "next": "a17"
+    },
+    "a15": {
+      "type": "narration",
+      "text": "凱雅的一塊比較大，她得意地揚起下巴。班森不慌不忙，把他的三塊也排出來，三塊小的加在一起，看起來一點也不輸。只看大小，也比不出來。",
+      "en": "Kaya's piece was bigger. But Benson had more pieces!",
+      "next": "a17"
+    },
+    "a16": {
+      "type": "narration",
+      "text": "你請師傅再拿一張一樣大的皮紙來，鋪在桌上當底。兩個人都把剩下的東西交出來，凱雅交得很快，班森摸了一下口袋，說口袋裡沒有東西，也交了出來。",
+      "en": "You asked for one more sheet. They gave you what was left.",
+      "next": "a17"
+    },
+    "a17": {
+      "type": "narration",
+      "text": "師傅拿來一張一樣大的皮紙，你把它摺成三等分，攤開來，紙上有兩條摺痕，分成三條長長的帶子。大家都把頭湊過來，連不講話的那兩個，頭髮都碰在一起了。",
+      "en": "You folded a new sheet into three long parts.",
+      "listen": "folded",
+      "next": "a18"
+    },
+    "a18": {
+      "type": "narration",
+      "text": "先放凱雅的。一條帶子剛好是六塊裡面的兩塊，她用掉四塊，就是用掉兩條，剩下的兩塊，都有一邊是斜的，一塊頭朝上，一塊頭朝下，斜的邊靠在一起，剛好蓋滿一條帶子。",
+      "en": "Kaya's two pieces covered one part.",
+      "listen": "covered",
+      "next": "a19"
+    },
+    "a19": {
+      "type": "narration",
+      "text": "再放班森的。一條帶子剛好是九塊裡面的三塊，他用掉六塊，也是用掉兩條。剩下的三塊，兩塊尖的，一塊歪的，他把歪的擺中間，尖的擺兩頭，轉了好幾次，也剛好蓋滿一條帶子。",
+      "en": "Benson's three pieces covered one part, too!",
+      "next": "a20"
+    },
+    "a20": {
+      "type": "choice",
+      "prompt": "三條帶子裡，兩個人各用掉兩條，各剩一條。這代表什麼？",
+      "options": [
+        {
+          "text": "六塊用四塊，和九塊用六塊，是一樣多",
+          "next": "a21"
+        },
+        {
+          "text": "班森用得比較多，因為他剪了比較多刀",
+          "next": "a22"
+        }
+      ]
+    },
+    "a21": {
+      "type": "narration",
+      "text": "「一樣多！」你說。都是三條裡面的兩條，誰也沒有多用，誰也沒有少用。你把凱雅剩的那條搬到班森剩的那條上面，疊好，四個邊，一點都沒有露出來。",
+      "en": "\"They are the same!\" you said.",
+      "next": "a23"
+    },
+    "a22": {
+      "type": "narration",
+      "text": "大學徒說不對，剪幾刀不算，剪十刀也不會讓紙變大。她把凱雅剩的那條，疊在班森剩的那條上面，四個邊剛好對齊，一點都沒有露出來。一樣多。",
+      "en": "More cuts do not make more paper. They were the same!",
+      "next": "a23"
+    },
+    "a23": {
+      "type": "narration",
+      "text": "紙坊裡安安靜靜的。你以為他們會笑，會握手，會說對不起。結果凱雅的嘴巴嘟起來，班森的眉毛垂下去。吵了三天，誰也沒有贏，這比輸掉還要難受。",
+      "en": "Nobody won. That was even worse than losing.",
+      "next": "a24"
+    },
+    "a24": {
+      "type": "line",
+      "speaker": "kaya",
+      "text": "一定是他剪歪了。……我是跟小學徒說的，不是跟他說。",
+      "en": "He cut it badly. ...I am telling the boy, not him.",
+      "next": "a25"
+    },
+    "a25": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "她說你剪歪了。一片，謝謝。",
+      "en": "She says you cut it badly. One pickle, please.",
+      "next": "a26"
+    },
+    "a26": {
+      "type": "narration",
+      "text": "剩下的皮紙放回窗臺，凱雅的放左邊，班森的放右邊，中間用粉筆畫了一條線。大學徒把剪刀和裁刀收進她的箱子，鎖起來。天黑了，誰也沒有跟誰說晚安。",
+      "en": "They put the pieces by the window. A white line was in the middle.",
+      "listen": "window",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "「小偷！」第二天早上，整個紙坊都聽見這兩個字，而且是兩個人一起喊的。窗臺上空空的，只剩下一條粉筆線。左邊沒有了，右邊也沒有了。",
+      "en": "\"Thief!\" they both shouted. All the pieces were gone!",
+      "listen": "thief",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "凱雅說是班森拿去丟掉的，班森說是凱雅拿去藏起來的。小學徒兩邊跑，跑到喘不過氣，後來他說，漲價了，喊得這麼大聲的，一句要兩片。",
+      "en": "They both said, \"You did it!\" The boy was very busy.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你去看窗戶，窗戶關得好好的，昨天晚上的門閂也沒有人動過。只有一個地方沒有關，是煙囪。煙囪下面的爐臺上，灰裡面掉了一小片皮紙，跟指甲一樣大，邊邊捲捲的。",
+      "en": "The window was closed. But a small piece was under the chimney.",
+      "listen": "chimney",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你跑到外面。晾架上也勾著一片，再過去一點，草上還有一片，一片一片，都在煙囪的附近。有的上面有凱雅畫的星星，有的上面有班森蓋的手指印，兩個人的都有。",
+      "en": "Outside, you found more. Some were Kaya's. Some were Benson's.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "小偷兩邊都拿。他很公平耶。",
+      "en": "The thief took from both. He is very fair.",
+      "listen": "fair",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你把找到的小片排在石板上，照位置排。最遠的一片在草地正中間，離紙坊二十步；最近的一片就在牆腳下，牆上還有幾道細細的刮痕，從下面一直往上，高到大學徒跳起來也摸不到。",
+      "en": "The marks went up the wall. They were very high.",
+      "listen": "high",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "「會爬牆，會鑽煙囪，還要很瘦。」小龍說。大家一起轉過去看貓。貓正躺在石階上晒太陽，肚子攤得像一塊餅。大家又一起轉回來。不是牠，牠連門縫都要別人幫牠推一下。",
+      "en": "Was it the cat? No. The cat was much too fat!",
+      "listen": "fat",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "管墨的學徒拿著他的本子跟出來。他說，這三天的吵架他都記下來了，連昨天晚上的事也有寫，因為他睡不著，睡不著的原因，也寫在裡面。",
+      "en": "The ink boy had a book. He wrote down everything about the fight.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "凱雅和班森的吵架紀錄",
+      "text": "（左邊是凱雅，右邊是班森。我坐中間。）\n\n【第一天】\n凱雅：他用了六塊，浪費。\n班森：她只剩兩塊，浪費。\n尺不見了，這是紙坊的最後一把。凱雅說是班森弄丟的，班森說他沒有。兩個人都改用手量。凱雅量出來是五根手指，班森量出來是四根，又吵了一次，因為手不一樣大。\n\n【第二天】\n凱雅把椅子往左邊搬。班森把椅子往右邊搬。中間空出來的地方，貓睡了一個下午。\n吃飯的時候，兩個人都要小學徒幫他們傳鹽巴。鹽巴就在他們兩個的正中間。\n\n【第三天】\n量湯。剩下的皮紙也疊起來比過了，一樣多。兩個人都不高興。\n皮紙放在窗臺。凱雅的兩塊，都是梯形。班森的三塊，兩塊三角形，一塊平行四邊形。\n\n【第三天晚上】\n班森一躺下就睡著了，打呼的聲音像鋸木頭。凱雅拿枕頭蓋住耳朵，翻身翻了三十一次。我數的。\n半夜，屋頂上有聲音，沙沙，沙沙，像有人拿紙在瓦片上拖。我不敢看，我把棉被拉到頭上。\n天亮以前，班森還在打呼，凱雅還在翻身。\n\n（我的結論：我需要睡覺。）",
+      "questions": [
+        {
+          "id": "q4-who-wastes-more-p01-1",
+          "level": "infer",
+          "prompt": "昨天晚上，班森和凱雅有沒有去拿窗臺上的皮紙？",
+          "choices": [
+            "班森有，因為他想贏過凱雅",
+            "沒有，兩個人整晚都在床上",
+            "凱雅有，因為她一直沒有睡著",
+            "兩個人都有，一起約好去拿的"
+          ],
+          "answer": 1,
+          "explanation": "紀錄上寫，班森「一躺下就睡著了」，天亮以前還在打呼。凱雅整個晚上都在翻身，管墨的學徒一直聽得見他們兩個。"
+        },
+        {
+          "id": "q4-who-wastes-more-p01-2",
+          "level": "infer",
+          "prompt": "「屋頂上有聲音，沙沙，沙沙」。配上爐臺灰裡的那一小片，皮紙最可能從哪裡出去的？",
+          "choices": [
+            "從煙囪",
+            "從窗戶",
+            "從大門",
+            "從地窖"
+          ],
+          "answer": 0,
+          "explanation": "窗戶關著，門也有閂。聲音在屋頂上，爐臺的灰裡又掉了一片，屋頂和爐臺中間，就是煙囪。"
+        },
+        {
+          "id": "q4-who-wastes-more-p01-3",
+          "level": "retrieve",
+          "prompt": "凱雅量出五根手指，班森量出四根，為什麼不一樣？",
+          "choices": [
+            "凱雅數錯了一根",
+            "皮紙被貓睡過，變短了",
+            "兩個人的手不一樣大",
+            "班森少量了一邊"
+          ],
+          "answer": 2,
+          "explanation": "紀錄上寫：「又吵了一次，因為手不一樣大。」用手量，每個人量出來的數目都會不同。"
+        }
+      ],
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "kaya",
+      "prompt": "凱雅還是覺得是班森。她的話，有一句跟紀錄上寫的不一樣，拿給她看。",
+      "claims": [
+        {
+          "text": "剩下的皮紙，昨天放在窗臺上。"
+        },
+        {
+          "text": "半夜大家都睡了，班森一個人爬起來，把我的丟掉。",
+          "evidence": "snore",
+          "reply": "……天亮以前還在打呼？對喔，我聽了一整個晚上，我怎麼會忘記。"
+        },
+        {
+          "text": "紙坊的最後一把尺，三天前就不見了。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "cat",
+          "title": "第二天",
+          "quote": "中間空出來的地方，貓睡了一個下午。"
+        },
+        {
+          "id": "snore",
+          "title": "第三天晚上",
+          "quote": "天亮以前，班森還在打呼，凱雅還在翻身。"
+        },
+        {
+          "id": "hand",
+          "title": "第一天",
+          "quote": "兩個人都改用手量。"
+        }
+      ],
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "凱雅看看班森，班森看看凱雅，兩個人都把臉轉開。可是這一次，轉得比較慢。班森想撿草上的一小片，彎到一半，「唉喲」一聲，又站直了。他脫掉鞋子，用腳趾頭把它夾起來，上面有一顆星星，他用袖子擦一擦，放在凱雅的旁邊。",
+      "en": "Benson found a piece with a star. He put it next to Kaya.",
+      "listen": "star",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "line",
+      "speaker": "benson",
+      "text": "這個是妳的。……小學徒，你跟她說，這個是她的。",
+      "en": "This is yours. ...Boy, tell her it is hers.",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "她聽到了啦！",
+      "en": "She heard you!",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "希爾薇站在旁邊，一直抬著頭。你也跟著看。煙囪上，那隻紙摺的飛龍還在繞圈子，今天繞得好奇怪，一邊高，一邊低，繞著繞著，就往左邊歪過去，像一輛少了一個輪子的車。",
+      "en": "Sylvie looked up. The paper dragon was flying badly today.",
+      "listen": "flying",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "你舉起手指，照著牠飛的路在天上畫了一圈。圈圈畫不圓，每次畫到左邊，就要掉下來一截，再很用力地爬上去。你問希爾薇，牠是不是受傷了。希爾薇沒有回答，她在數牠拍了幾下翅膀。",
+      "en": "You followed it with your finger. It always fell to the left.",
+      "listen": "left",
+      "next": "b14"
+    },
+    "b14": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "今天晚上，我們來守。穿厚一點，不要說話，也不要帶會響的東西。",
+      "en": "Tonight, we will wait and see. Wear warm clothes. Be quiet.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "躲在草堆後面的人",
+      "text": "希爾薇選了一個大草堆，離煙囪二十步。提燈放在石頭上，外面蓋一塊布，漏出來的光只有一條線那麼細。她叫你和小龍趴在她的左邊，不要動。\n\n你趴好了。草堆的右邊，忽然有人吸鼻子。\n\n希爾薇把草撥開。凱雅趴在那裡，頭上插著兩根樹枝，臉上塗了兩條炭灰。\n\n「我是來抓小偷的，」凱雅用氣說，「抓到了，班森就要跟我說對不起。」\n\n希爾薇還沒有回答，草堆的後面，有人打了一個呵欠。\n\n大家一起轉過頭。班森像一根木頭，直挺挺地躺在那裡，身上蓋著棉被，手上抱著枕頭。凱雅問希爾薇，他為什麼不趴下來躲好。班森說，他今天腰不能彎，不知道為什麼。他也是來抓小偷的，抓到了，凱雅就要跟他說對不起。至於枕頭，那是要拿來丟小偷的，丟完了還可以睡。\n\n他們兩個，看見對方了。\n\n「你跟他說，」凱雅對你說，「這個草堆是我先來的。」\n\n「你跟她說，」班森對小龍說，「草堆很大。」\n\n「都不要說話。」希爾薇說。\n\n風從溪邊吹過來，很冷。凱雅出門太急，沒有穿外套，牙齒開始喀喀喀地響。喀喀喀。喀喀喀。在這麼安靜的晚上，聽起來像有人在切菜。\n\n班森看著前面，把棉被解下來，往旁邊一推。他推得很隨便，好像棉被自己滑過去的。\n\n凱雅看著前面，把棉被拉起來，蓋住自己的肩膀，再拉一拉，蓋住他的膝蓋。\n\n喀喀喀的聲音沒有了。\n\n「小學徒不在，」小龍很小聲地問你，「這樣要給誰醬瓜？」",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "月亮走到紙坊的屋頂上面。沙沙。沙沙。煙囪的邊邊，伸出一個尖尖的、白白的頭，左邊看一看，右邊看一看，然後，一團又大又薄的東西，從屋頂上滑下來，落在草地上，沒有一點聲音。",
+      "en": "A white head came out of the chimney. Something landed on the grass.",
+      "listen": "landed",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "是那隻紙飛龍。你每天看牠在天上飛，從來沒有這麼近地看過。牠的身上全部是摺痕，一條一條，左邊的翅膀破了一個好大的洞，月光從洞裡穿過去，照在草上。",
+      "en": "It was the paper dragon! There was a big hole in its wing.",
+      "listen": "hole",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "牠的嘴巴裡叼著一塊皮紙，是凱雅的梯形。牠低下頭，把皮紙塞進洞裡，用鼻子推一推，再動一下翅膀。皮紙掉了下來。牠撿起來，再塞一次，又掉了。",
+      "en": "It put a piece in the hole. The piece fell out. It tried again and again.",
+      "listen": "again",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "旁邊的草地上已經有一小堆了，三角形的，歪歪的，都是牠試過的。牠試了那麼多次，每一塊的邊邊都磨得捲起來。凱雅的手抓著棉被，沒有喊小偷。班森的枕頭，也一直沒有丟。",
+      "en": "Kaya did not shout \"Thief!\" Benson did not throw his pillow.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "你要怎麼靠近牠？",
+      "options": [
+        {
+          "text": "把手舉起來，走過去",
+          "next": "c06"
+        },
+        {
+          "text": "先把手上的小片皮紙放在草地上",
+          "next": "c07"
+        }
+      ]
+    },
+    "c06": {
+      "type": "narration",
+      "text": "你站起來，兩隻手舉高，讓牠看見你手上是空的。你走了三步。牠轉過頭，看見你，又看見你後面的草堆裡站起來三個人，牠整張紙都豎了起來。",
+      "en": "You showed your empty hands. But then three people stood up!",
+      "next": "c08"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你把早上撿到的小片，一片一片排在草地上，再退回來。牠往前走了一步，低頭聞。就在這時候，班森的鼻子癢了，「哈啾！」飛龍嚇得整張紙都豎了起來。",
+      "en": "You put the small pieces on the grass. Then Benson sneezed!",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "parchment-wyvern",
+      "expr": "surprised",
+      "text": "不可以拿走！翅膀！不可以拿走！",
+      "en": "Don't take it! My wing! Don't take it!",
+      "listen": "wing",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "牠以為我們要來搶翅膀。我擋住牠，你找找看，牠身上還有沒有看得見的字！",
+      "en": "It thinks we want its wing. I will hold it. Look for words!",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "風被牠搧得呼呼響，草堆都飛起來了。牠胸口本來應該有名字的地方，白白的一片，什麼也讀不出來。可是左邊的翅膀上，靠近破洞的摺痕旁邊，還有一行好小的字。",
+      "en": "Its name was gone. But there was a small line on its wing.",
+      "listen": "line",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "battle",
+      "foe": "parchment-wyvern",
+      "tune": {
+        "verse": "沿線摺好才能再飛",
+        "part": "翅膀上的摺線讀出來了。牠的名字還是一片空白，要等以後再說。"
+      },
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "「沿線摺好，才能再飛。」你念出來。飛龍的翅膀本來要打下來，離你的頭只剩一根手指那麼遠，忽然不動了，然後一節一節收了起來。那一行字，應該是很久以前，把牠摺出來的人寫的。牠聽過這句話。",
+      "en": "You read the line. The dragon knew those words. It closed its wings.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "有人從宿舍那邊走過來，手上拿著一枝小蠟燭，外套的釦子扣得整整齊齊。是諾拉。她看看那個洞，看看草地上那一堆，又看看飛龍，蹲了下來。",
+      "en": "Nora came with a candle. She looked at the hole.",
+      "listen": "candle",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "沒有要丟。……沒有要丟。",
+      "en": "We won't throw you away. ...We won't throw you away.",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "她說，紙坊每天刮掉好多字，剪掉好多邊，車子來來去去，牠在上面都看得到。牠的翅膀破了，牠怕自己也變成剪剩的那一種。飛龍把頭放在她的鞋子旁邊，沙沙地響了一聲。",
+      "en": "It saw all the paper go away every day. It was afraid.",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "希爾薇把提燈拿近一點。翅膀展開來，在光裡，你看見破洞旁邊的字，不只一行，是一整段，教人怎麼把一張紙摺成一隻飛龍。有幾個地方，剛好就在洞的邊邊。",
+      "en": "There were more words around the hole. They told people how to make the dragon.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "飛龍翅膀上的摺法",
+      "text": "（寫在左邊的翅膀上。字很小，有的在摺痕的背面。）\n\n給撿到牠的人：\n\n要是牠破了，請不要丟。紙破了可以補，照下面的線，再摺一次，牠還會飛。我摺壞了十九張，才摺出這一隻，所以我知道每一個會壞的地方。\n\n翅膀分成三個地方。\n\n【前面】風先碰到這裡，要用最大的紙。上面和下面兩條邊，要互相平行，可是一條長，一條短。左邊是直的，右邊是斜的。用兩張，一張頭朝上，一張頭朝下，斜的邊靠在一起，合起來才會牢。\n\n【中間】這裡會彎，紙太大就摺不動。放一張斜斜的，對面的邊都一樣長，也都互相平行。拍翅膀的時候，它會跟著歪過來，歪過去，不會破。\n\n【尾巴】最窄，風從這裡出去。放尖尖的，只有三個邊。一共兩個尖角，左邊一個，右邊一個，要一樣大。要是不一樣大，它就會一直往旁邊飛，飛成一個圈圈。\n\n摺的時候，先貼前面，再貼中間，最後貼尾巴。膠不可以太多，太重就飛不高。\n\n等膠乾，再教牠飛。不要急，牠比你還怕掉下來。第一次飛，請站在下面，手張開，牠看到有人要接，膽子就會大一點。",
+      "questions": [
+        {
+          "id": "q4-who-wastes-more-p02-1",
+          "level": "infer",
+          "prompt": "飛龍這幾天為什麼一直往旁邊歪，繞著圈子飛？",
+          "choices": [
+            "煙囪的煙太熱了",
+            "天上的風太大了",
+            "膠塗得太多，太重了",
+            "尾巴兩邊不一樣大"
+          ],
+          "answer": 3,
+          "explanation": "摺法上寫，兩個尖角「要是不一樣大，它就會一直往旁邊飛，飛成一個圈圈」。牠左邊的翅膀破了，兩邊當然就不同了。"
+        },
+        {
+          "id": "q4-who-wastes-more-p02-2",
+          "level": "infer",
+          "prompt": "「對面的邊都一樣長，也都互相平行」，這是哪一種形狀？",
+          "choices": [
+            "三角形",
+            "平行四邊形",
+            "圓形",
+            "梯形"
+          ],
+          "answer": 1,
+          "explanation": "兩雙對面的邊都一樣長，也都平行，就是平行四邊形。梯形只有一雙邊是平行的，三角形只有三個邊。"
+        },
+        {
+          "id": "q4-who-wastes-more-p02-3",
+          "level": "infer",
+          "prompt": "補好這個翅膀，一共要幾張紙？",
+          "choices": [
+            "三張",
+            "四張",
+            "五張",
+            "六張"
+          ],
+          "answer": 2,
+          "explanation": "前面「用兩張」，中間「放一張」，尾巴「一共兩個尖角」。二加一再加二，是五張。"
+        }
+      ],
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "五張。凱雅和班森同時抬起頭來。兩張梯形。一張平行四邊形。兩張三角形。凱雅剩了兩塊，班森剩了三塊。兩個人都沒有說話，草地上那一小堆皮紙，他們又數了一次。",
+      "en": "Five pieces! Kaya had two. Benson had three!",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "五塊都拿回來了，可是邊邊都捲起來，有的還少了一小角，難怪牠塞進去就掉。大學徒被叫起來，頭髮睡得翹翹的，打開箱子拿出裁刀。諾拉用薄紙貼在翅膀上，把破洞的邊描下來。",
+      "en": "They took the five pieces home. The corners were soft.",
+      "listen": "corners",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "你用碗底把五塊皮紙壓平。凱雅把尖尖的、歪歪的分成一堆，上下平平的分成另外一堆，分完以後，她站在兩堆的中間，看了很久。兩堆都不夠補一個翅膀，合起來剛剛好。",
+      "en": "You pressed them flat. Two pieces here, three pieces there.",
+      "listen": "flat",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "裁刀我來拿。你們兩個看清楚，要修哪裡，修多少。……還有，沒有尺，你們要怎麼把邊修直？",
+      "en": "I will cut. You tell me where. But we have no ruler!",
+      "listen": "ruler",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "凱雅把桌上那張摺成三條的皮紙拉過來。紙摺過的地方，有一條很直很直的邊。她把一塊邊角靠上去，歪掉的地方，馬上就看出來了。",
+      "en": "Kaya used the folded sheet. It had a very straight side.",
+      "listen": "straight",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "kaya",
+      "text": "用這個當尺。這兩塊是我的，這三塊是他的。……是你的。",
+      "en": "Use this. These two are mine. Those three are his. ...Yours.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "「是你的。」她是看著班森說的。小學徒從棉被裡被挖起來，正好走進門口，聽見這一句，知道他的生意完了，嘆了一口長長的氣。",
+      "en": "She spoke to Benson! The small boy sighed. No more pickles.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "你把描下來的洞鋪在長桌上。前面一塊大的，中間一塊斜的，後面兩個尖的。大家圍過來，你先指前面那一塊。",
+      "en": "You put the drawing on the desk. First, the front.",
+      "listen": "front",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "choice",
+      "prompt": "【前面】「上面和下面互相平行，一條長，一條短。」要用什麼？",
+      "options": [
+        {
+          "text": "兩張梯形，一張朝上，一張朝下",
+          "next": "d09"
+        },
+        {
+          "text": "兩張一樣的三角形",
+          "next": "d10"
+        },
+        {
+          "text": "一張平行四邊形",
+          "next": "d11"
+        }
+      ]
+    },
+    "d09": {
+      "type": "narration",
+      "text": "凱雅拿起她的兩塊。上面短，下面長，兩條邊互相平行，是梯形。大學徒照她畫的線，把毛毛的邊修掉。她把其中一塊轉過來，頭朝下，斜的邊靠著斜的邊，剛好填滿。",
+      "en": "Kaya made two pieces. She turned one, and they fit!",
+      "listen": "turned",
+      "next": "d12"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "班森把三角形放上去，尖尖的地方蓋不滿，左右兩邊都漏風。小龍對著洞吹了一口氣，三角形就飛走了。風是從正面來的，要大塊的才擋得住。凱雅說，她有兩塊梯形，讓她來。",
+      "en": "The triangles were too small. \"I have two,\" said Kaya.",
+      "next": "d12"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "平行四邊形放上去，一邊突出來，一邊凹進去，像門裝歪了。平行的兩條邊，要一條長、一條短才對。凱雅把它拿起來，說這裡要梯形，她剛好有兩塊。",
+      "en": "It did not fit. \"I have two,\" said Kaya.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "接下來是中間。中間好窄，凱雅拿她的梯形去試，太大了，摺不動。她又試了一次，紙角翹起來，彈到她的鼻子。她把紙放下，往旁邊讓了一步，空出一個位子。",
+      "en": "The middle was too small for Kaya. She moved to one side.",
+      "listen": "middle",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "choice",
+      "prompt": "【中間】「對面的邊都一樣長，也都互相平行。拍翅膀的時候，會跟著歪過來，歪過去。」要用什麼？",
+      "options": [
+        {
+          "text": "再剪一塊小一點的梯形",
+          "next": "d14"
+        },
+        {
+          "text": "平行四邊形",
+          "next": "d15"
+        }
+      ]
+    },
+    "d14": {
+      "type": "narration",
+      "text": "大學徒說，再剪就要用新的紙了。班森先用薄紙剪一塊小梯形試試看，拿著翅膀的邊搖一下，薄紙皺成一團。他換上自己那塊歪歪的平行四邊形，再搖，左邊，右邊，都平平的，沒有皺。",
+      "en": "Benson tried thin paper first. Not good. Then he used his own piece.",
+      "next": "d16"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "班森把他那塊歪歪的放上去，拿著翅膀的邊搖一下。往左邊歪，它跟著歪；往右邊歪，它也跟著歪，對面的兩條邊，一直都是平行的。班森搖得很高興，搖了十幾次，大學徒叫他不要玩了。",
+      "en": "Benson put it in. It moved left and right. It did not break!",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "最後是尾巴的兩個尖角。班森還剩兩個三角形，修好了邊，正要貼上去，凱雅抓住他的手，說等一下。她把兩個疊起來，離蠟燭遠遠的，對著光看。",
+      "en": "Last, the two points. \"Wait,\" said Kaya. She held them up to the light.",
+      "listen": "points",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "narration",
+      "text": "一個比另外一個，多出一條線那麼細的邊。凱雅說，不一樣大，牠又會飛成圈圈。班森臉紅了一下，把多的那一條修掉，再疊，再照。兩個三角形合成了一個，轉過來，翻過去，邊都對得齊齊的。",
+      "en": "One was a little bigger. Benson fixed it. Now they were just the same.",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "line",
+      "speaker": "benson",
+      "text": "要是妳沒有看，牠就要一直繞圈圈，繞到明年了。",
+      "en": "Without you, it would fly in circles until next year!",
+      "listen": "circles",
+      "next": "d19"
+    },
+    "d19": {
+      "type": "line",
+      "speaker": "kaya",
+      "text": "要是你沒有剪小的，中間那裡，我補到明年也補不起來。",
+      "en": "Without you, I could never fix the middle!",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "narration",
+      "text": "師傅披著外套，站在門口看了一會兒。他拿起那張描下來的翅膀，比一比，說他們剪標籤的時候，要是兩個人剪得一模一樣，今天晚上就少了一種。說完他打了一個呵欠，叫大家不要忘了吹蠟燭。",
+      "en": "\"If you two always cut the same way, you could not fix this wing,\" said the master.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "五塊都有了。照翅膀上寫的，要怎麼補？",
+      "items": [
+        "兩張梯形，貼在翅膀的前面",
+        "一張平行四邊形，貼在中間",
+        "兩個三角形，貼在尾巴的兩邊",
+        "等膠乾，先不要動牠",
+        "站在下面，把手張開，看牠飛"
+      ],
+      "hint": "摺法的最後面，有寫先後",
+      "explanation": "摺法上說「先貼前面，再貼中間，最後貼尾巴」。等膠乾了，才可以教牠飛，不然一拍翅膀就會掉下來。第一次飛，要有人站在下面，手張開等牠。",
+      "next": "d21"
+    },
+    "d21": {
+      "type": "narration",
+      "text": "外面的風停了。飛龍趴在草地上，把翅膀攤開。凱雅把膠塗得薄薄的，班森貼，貼一塊，壓一塊，數到一百。補到中間的時候，飛龍怕癢，沙沙沙地抖了起來，小龍只好把下巴放在牠的背上，叫牠忍一忍。",
+      "en": "They fixed the wing on the grass. The paper dragon felt ticklish.",
+      "next": "d22"
+    },
+    "d22": {
+      "type": "narration",
+      "text": "等膠乾的時候，沒有人想回去睡。班森直直地躺著，凱雅坐在旁邊，兩個人蓋著同一條棉被，中間沒有粉筆線。他們說起小時候各自剪壞過什麼，愈說愈大聲，被諾拉「噓」了一聲。",
+      "en": "They waited together under one blanket.",
+      "listen": "together",
+      "next": "d23"
+    },
+    "d23": {
+      "type": "narration",
+      "text": "天邊開始亮了。飛龍站起來，把左邊的翅膀打開，又合起來。沒有掉。牠往前跑，一步，兩步，風從牠的肚子下面鑽進去，牠就離開地面了，比屋頂高，比煙囪高。",
+      "en": "The sun came up. The dragon ran and jumped into the sky!",
+      "listen": "sky",
+      "next": "d24"
+    },
+    "d24": {
+      "type": "narration",
+      "text": "牠在紙坊上面繞了一圈，這一次，兩邊的翅膀一樣高。牠的胸口還是白白的，名字沒有回來，可是牠飛得很穩。牠飛過大家的頭上，翅膀上有五塊顏色比較新的地方，兩塊是凱雅的，三塊是班森的，從下面看，已經分不出來是誰的了。",
+      "en": "It did not fly in a bad circle anymore. Its wings were level.",
+      "next": "d25"
+    },
+    "d25": {
+      "type": "narration",
+      "text": "牠飛到最高的地方，忽然把翅膀收起來，往下掉。凱雅和班森同時張開雙手跑過去，跑到一半撞在一起，坐在地上。飛龍在煙囪上面翻了一個身，又飛上去了。牠只是想試試看。",
+      "en": "It dropped, and they both ran to catch it. But it was only playing!",
+      "listen": "playing",
+      "next": "d26"
+    },
+    "d26": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "飛得好直喔！喂！掉下來我會接！",
+      "en": "It flies so well! Hey! I will catch you!",
+      "listen": "catch",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "過了幾天，你去晾架幫忙，發現橫桿上放著一把尺。木頭的，舊舊的，邊邊有一點缺角，端端正正地擺在正中間。大家問了一圈，沒有人知道是誰放的。",
+      "en": "A few days later, there was an old ruler on the rack.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "narration",
+      "text": "第二天早上，又有一把。第三天，還有。小學徒爬到草堆上去看，看見紙飛龍停在屋簷旁邊，把尖尖的嘴巴伸進瓦片的縫裡，叼出一根沾滿灰塵的東西，在自己的肚子上擦了又擦。",
+      "en": "Every morning, the paper dragon found one more ruler on the roof!",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "原來紙坊的尺都在那裡。這麼多年，大家量完瓦片，量完煙囪，隨手一放，一滑，就滾進屋簷的縫裡去了。下面的人找不到，就說是別人拿走的。",
+      "en": "Many rulers fell into the roof long ago.",
+      "listen": "roof",
+      "next": "p03"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "晾架上的尺",
+      "text": "（管墨的學徒記。我現在睡得很好，所以早上起得來。）\n\n第一天　木尺。背面刻著「大學徒的，不要動」。她說她三年前為了這把尺，跟凱雅吵了一個月。凱雅說，她那時候就說沒有拿。\n\n第二天　竹尺，彎的。量出來的東西都會比較長。\n\n第三天　木尺，只有半把。\n\n第四天　鐵尺，生鏽了，海瑟拿去溪邊刷。\n\n第五天　短短的尺，用小孩子的字刻著「師傅說不可以弄丟」。大家問是誰的。師傅拿起來看，看了很久，放進自己的圍裙口袋。他說，是他的。那時候他十五歲，找了三天，後來跟他師傅說，被老鼠咬走了。\n\n第六天　木尺。背面畫了一隻貓，貓的旁邊寫著「今天量了三次尾巴，三次都不一樣」。\n\n第七天　沒有人認得的尺。刻度比我們的大一點，可能是從前的磨坊留下來的。\n\n第八、九天　一次一把，都是木尺。\n\n第十天　晾衣服的竹片。牠大概看錯了。我們還是跟牠說謝謝，不算在裡面。\n\n第十一、十二天　又是木尺，兩天兩把。\n\n第十三天　沒有了。\n\n（一共十一把。每一把，從前都有人因為它吵過架。）",
+      "questions": [
+        {
+          "id": "q4-who-wastes-more-p03-1",
+          "level": "infer",
+          "prompt": "十三天裡，為什麼一共是十一把尺，不是十三把？",
+          "choices": [
+            "師傅偷偷收起來兩把，沒有告訴別人",
+            "有兩把斷掉了，不能算進去",
+            "第十天是竹片，第十三天沒有東西",
+            "凱雅和班森各拿走了一把"
+          ],
+          "answer": 2,
+          "explanation": "第十天的是「晾衣服的竹片」，「不算在裡面」。第十三天寫著「沒有了」。十三天扣掉這兩天，是十一把。"
+        },
+        {
+          "id": "q4-who-wastes-more-p03-2",
+          "level": "infer",
+          "prompt": "師傅十五歲的時候，跟他的師傅說尺「被老鼠咬走了」。真正發生了什麼事？",
+          "choices": [
+            "尺滾進屋簷的縫裡了",
+            "他把尺拿去跟人家換東西",
+            "老鼠真的把尺咬走了",
+            "他的師傅把尺藏起來了"
+          ],
+          "answer": 0,
+          "explanation": "飛龍的尺都是從屋簷的縫裡叼出來的，師傅那一把也在裡面。他當年找了三天找不到，就猜是老鼠。"
+        },
+        {
+          "id": "q4-who-wastes-more-p03-3",
+          "level": "interpret",
+          "prompt": "管墨的學徒寫「每一把，從前都有人因為它吵過架」，他想到了什麼？",
+          "choices": [
+            "紙坊的尺都做得不夠好",
+            "吵架的人都喜歡刻自己的名字",
+            "尺多一點，大家就會更愛吵架",
+            "東西不見，不一定是別人拿的"
+          ],
+          "answer": 3,
+          "explanation": "大學徒從前也怪過凱雅，凱雅說「就說沒有拿」。後來才知道，尺是自己滾到屋簷裡去的，沒有人拿走。"
+        }
+      ],
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "大學徒看完紀錄，走到凱雅前面，站了一下，把那把木尺放在她的手上，說送給她。凱雅問，那妳用什麼？大學徒說，跟妳借。",
+      "en": "The big girl gave Kaya her ruler. \"I will borrow it from you,\" she said.",
+      "listen": "borrow",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "裁紙的桌子換了新的樣子。凱雅和班森用同一塊裁板，一人站一邊。剪剩的邊角，不分是誰的，都放進同一個木盒子，大的補東西，小的做書籤，更小的煮成膠，盒子從來沒有滿過。",
+      "en": "Now they shared one table and one box. They wasted nothing.",
+      "listen": "shared",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "只有一件事，還沒有弄清楚。飛龍叼回來十一把尺，可是吵架那幾天不見的那一把，紙坊的最後一把，不在裡面。大家把屋簷找了一遍，連煙囪都看過了。",
+      "en": "But where was the last ruler? Nobody could find it.",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "kaya",
+      "text": "算了啦，現在有這麼多把。……班森，你站直，你的褲子怎麼怪怪的？",
+      "en": "Never mind. ...Benson, stand up. What is wrong with your pants?",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "班森本來就站得很直。凱雅伸手一摸，他的褲子旁邊，有一個硬硬的、長長的東西，從膝蓋一直頂到腰。他把手伸進口袋，口袋底下有一個破洞，手指頭穿過去，摸到了，往上一拉，拉出來好長好長的一根。",
+      "en": "Something long was in his pocket. He pulled it out slowly.",
+      "listen": "pocket",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "narration",
+      "text": "班森自己也嚇了一跳。他看著手上那把尺，看了又看，好像它是剛剛才從天上掉下來的。他把尺立在地上，彎下腰，再站直，再彎下腰，彎得好順。",
+      "en": "It was the ruler! It was there all the time!",
+      "listen": "time",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "line",
+      "speaker": "benson",
+      "expr": "surprised",
+      "text": "……難怪我這二十天，都不能彎腰。",
+      "en": "...So that is why I couldn't bend down.",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "凱雅的臉愈來愈紅。小學徒的眼睛亮了起來，馬上伸出手，準備收醬瓜。可是凱雅沒有找他。她抓起桌上最長的那一把尺，自己追了出去，一面追，一面大聲喊，每一句都是直接喊給班森聽的。",
+      "en": "Kaya ran after Benson. This time, she told him everything herself!",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "eleven-rulers-and-one",
+      "title": "第十二把尺在班森的口袋裡",
+      "entry": "凱雅六塊用四塊，班森九塊用六塊，吵了三天，其實一樣多。剩下的五塊，剛好補好紙飛龍的翅膀，大的補前面，小的補中間和尾巴。牠的名字還是空白的。飛龍叼回來十一把尺。不見的那一把，從班森口袋的破洞掉進褲管裡，他說難怪不能彎腰。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

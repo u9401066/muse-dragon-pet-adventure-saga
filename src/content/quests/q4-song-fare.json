@@ -1,0 +1,60 @@
+{
+  "questId": "q4-song-fare",
+  "title": "小龍用唱歌付船錢",
+  "curriculum": ["社 Bc-II-1", "藝 音 A-II-3"],
+  "grade": 4,
+  "thread": "companion",
+  "status": "published",
+  "zone": "old-ferry",
+  "giver": "小龍",
+  "note": "錢不夠的孩子，唱一首歌就可以坐船。小龍唱得太長，埃德很老實，要找錢給牠。",
+  "needs": ["done:m4-boot-mender"],
+  "cast": {"edd": "埃德", "finn": "芬恩", "odette": "歐黛", "boot-soldier": "補靴子的老兵", "cart-dad": "趕車的爸爸", "tankard-imp-restored": "酒杯小妖"},
+  "beats": [
+    {"object": "grass-boat", "at": "a01", "until": "b01", "objective": "草地上的船裡，小龍還在唱歌。去看牠到底要唱多久"},
+    {"object": "cup-box", "at": "b01", "until": "c01", "objective": "芬恩攤子旁邊的箱子裡，有東西在罵人。過去看看"},
+    {"object": "soldier-fire", "at": "c01", "objective": "沒有人要唱歌了，草地上安靜得好奇怪。到火堆旁邊，把大家找來"}
+  ],
+  "adds": [
+    {"id": "cup-box", "kind": "clue", "sprite": "crate", "name": "芬恩收來的舊箱子", "at": [12, 14], "talk": ["箱子上寫著：「舊錫杯，三個，便宜賣。」你碰一碰，裡面匡啷匡啷響。"]}
+  ],
+  "changes": [
+    {"object": "boat-pole", "talk": ["「孩子　不夠一枚的，唱一首歌。」底下多刻了一行：「太長的歌，請分兩天唱。」"]},
+    {"object": "cup-box", "talk": ["酒杯小妖坐在箱子上，三個杯子疊得直直的。「今天唱了六首！誰唱的，從哪裡來的，我都有寫！」", "「有沒有欠？沒有欠。唱歌不用還。我現在知道了。」"]},
+    {"object": "soldier-fire", "talk": ["石頭上放著一張歌單，寫著誰唱的，從哪裡來。最後一行空著，留給還沒有唱的人。"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "七月三十一日傍晚，太陽下山了，小龍還在船上唱歌。價錢牌上寫，孩子的錢不夠一枚，可以唱一首歌。牠從來沒有錢，所以每天都要坐八趟。這是今天的第八趟，唱的是一首新歌，叫做〈湯〉。", "en": "The sun is going down. The dragon is still singing on the boat. He has no money. The sign says he can pay with a song.", "listen": "pay", "next": "a02"},
+    "a02": {"type": "line", "speaker": "dragon", "expr": "excited", "text": "湯啊湯，你有豆子，湯啊湯，你有鹹肉，湯啊湯，你還有豆子！", "en": "Soup, oh soup, you have beans! Soup, oh soup, you have meat! Soup, oh soup, you have more beans!", "next": "a03"},
+    "a03": {"type": "narration", "text": "埃德坐得很端正，每聽一句，就在槳上放一顆小石頭。他聽到第二十句，肚子叫了。聽到第三十句，芬恩把耳朵塞起來。聽到第四十七句，歌唱完了，槳上再也放不下石頭了。", "en": "Edd listens. He puts one small stone down for every line. Finn puts his hands over his ears. At last, the song is over. It has forty-seven lines!", "next": "a04"},
+    "a04": {"type": "line", "speaker": "edd", "text": "謝謝。……可是太多了。一首歌是四句，您付了四十七句。我要找您錢。", "en": "Thank you. But this is too much. One song is four lines. You gave me forty-seven. I must give some back.", "next": "a05"},
+    "a05": {"type": "choice", "prompt": "埃德很認真地看著你。他要找小龍幾句？", "options": [{"text": "四十三句", "next": "a06"}, {"text": "四十七句", "next": "a07"}, {"text": "十一句", "next": "a08"}]},
+    "a06": {"type": "narration", "text": "「四十七減四，四十三句。」你說。埃德點點頭，清一清喉嚨。划船哼的那一首，他每次哼到第三句就沒有了，不能拿來找錢。他改哼叫雞回家的歌，是趕車的爸爸教他的，沒有歌詞，剛好四句。十遍是四十句，再加三句。", "en": "\"Forty-three lines,\" you say. Edd's boat song always stops after three lines, so he can't use it. He uses a song for calling hens. It has four lines and no words. He must sing it ten times, and then three more lines.", "next": "a09"},
+    "a07": {"type": "narration", "text": "「船錢還是要收的，要先拿掉一首。」埃德說，「四十七句拿掉四句，剩四十三句。」他清一清喉嚨。划船哼的那一首，他每次哼到第三句就沒有了，不能拿來找錢。他改哼叫雞回家的歌，是趕車的爸爸教他的，沒有歌詞，剛好四句。十遍是四十句，再加三句。", "en": "\"He must pay for the boat, so I keep four lines,\" says Edd. \"I give back forty-three.\" Edd's boat song always stops after three lines, so he can't use it. He uses a song for calling hens. It has four lines and no words. He must sing it ten times, and then three more lines.", "next": "a09"},
+    "a08": {"type": "narration", "text": "你算的是四十七句可以分成幾首。十一首，還剩三句。埃德說，可是他要找的是句，不是首。四十七句拿掉四句船錢，剩四十三句。划船哼的那一首，他每次哼到第三句就沒有了，不能拿來找錢。他改哼叫雞回家的歌，是趕車的爸爸教他的，沒有歌詞，剛好四句。十遍是四十句，再加三句。", "en": "You are counting songs, but Edd is counting lines. He keeps four, and he gives back forty-three. Edd's boat song always stops after three lines, so he can't use it. He uses a song for calling hens. It has four lines and no words. He must sing it ten times, and then three more lines.", "next": "a09"},
+    "a09": {"type": "narration", "text": "天黑了，埃德坐在船上哼歌，一遍，兩遍，三遍。哼到第十一遍的第三句，他停住了，四十三句，找完了。他把嘴巴閉起來。整個草地都在等第四句，三隻雞的腳抬在半空中，連青蛙也在等。小龍的耳朵一直抖，尾巴也一直抖。", "en": "It is dark. Edd sings and sings. At line forty-three, he stops. It is the third line of his song! Everyone waits for the last line. The hens stand on one foot. Even the frogs are waiting.", "listen": "waiting", "next": "a10"},
+    "a10": {"type": "line", "speaker": "dragon", "text": "不可以停在這裡！好癢！我的耳朵好癢！……啦啦啦，啦——！", "en": "You cannot stop there! My ears itch! La la la, la!", "next": "a11"},
+    "a11": {"type": "narration", "text": "小龍替他把第四句唱完了。大家都鬆了一口氣，只有埃德沒有。他說，這樣您又多付了一句，我要還您。他還了一句。小龍說，還得真好聽，又唱了一首謝謝他，四句。埃德說，那我要再找您四句。", "en": "The dragon sings the last line for him. \"That is one more line,\" says Edd. \"I must give it back.\" So he does. The dragon sings a thank-you song. That is four more lines!", "next": "a12"},
+    "a12": {"type": "narration", "text": "希爾薇把毯子蓋在你頭上。「先睡吧，」她說，「他們兩個都太有禮貌了，今天不會結束的。」你睡著的時候，船那邊還是你一句，我一句。", "en": "Sylvie puts a blanket over your head. \"Go to sleep,\" she says. \"They are both too polite. This will not end tonight.\"", "listen": "polite", "next": "b01"},
+    "b01": {"type": "narration", "text": "半夜，匡啷匡啷的聲音把你吵醒。芬恩攤子旁邊的箱子自己打開了，三個舊錫杯跳出來，歪歪地疊在一起，變成一個小人。牠跑來跑去，指著每一個人，叫聲比鍋子還響。", "en": "A loud noise wakes you up. The old box is open. Three cups jump out and make a little man. He runs around and points at everyone.", "next": "b02"},
+    "b02": {"type": "narration", "text": "牠說每個人都沒有付錢！小龍欠歌！埃德欠歌！老兵剛才打呼，也要算半首！牠跳到老兵的肚子上，要他把下半首交出來。老兵睜開一隻眼睛，看看牠，翻了個身，牠就滾進草裡去了，爬起來更生氣。", "en": "No one has paid, he shouts! The dragon must pay! Edd must pay! The old soldier made noises in his sleep. That is half a song!", "next": "b03"},
+    "b03": {"type": "narration", "text": "你提著燈蹲下來。希爾薇說，這是替人記帳的酒杯小妖，帳本來都刻在杯子底下。你把燈舉高，照到最下面那個杯子的底，那裡被塗得黑黑的，只露出半個字。牠忘了怎麼數，才會看到誰都說欠。", "en": "You hold up the lamp. He is a counting imp. He writes everything under his cups. But the words under the cups are black now. He forgot how to count.", "next": "b04"},
+    "b04": {"type": "battle", "foe": "tankard-imp", "tune": {"level": 4}, "next": "b05"},
+    "b05": {"type": "narration", "text": "「誰喝幾杯都記在心。」你念完，三個杯子叮、叮、叮，疊得直直的。小妖把手放在腰上，看看小龍，看看埃德，深深吸了一大口氣。牠從昨天下午開始，躲在箱子裡，每一句都聽見了。", "en": "You read his name. Cling, cling, cling! The three cups stand up straight. He looks at the dragon and Edd. He was in the box all day, and he heard every line.", "next": "b06"},
+    "b06": {"type": "line", "speaker": "tankard-imp-restored", "expr": "excited", "text": "第八趟，四十七句！找錢，四十三句！通通記得！拿紙來！", "en": "Trip eight, forty-seven lines! And forty-three lines back! I remember it all! Give me some paper!", "next": "p01"},
+    "p01": {"type": "passage", "title": "酒杯小妖的帳單", "text": "七月三十一日，第八趟船。\n船錢，一首歌。牌子上沒有寫一首要多長。我問埃德，埃德說，叫雞的歌四句，划船的歌本來也是四句，只是第四句不知道放到哪裡去了。那就四句。\n\n【有來有往的】\n一、小龍唱〈湯〉。四十七句。\n二、埃德找錢，叫雞回家的歌，沒有歌詞。四十三句。\n三、小龍替埃德唱完第四句。一句。（小龍說這是因為耳朵癢。）\n四、埃德還牠。一句。\n五、小龍唱〈謝謝你還我〉。四句。\n六、埃德唱回去。四句。\n七、小龍又唱〈不客氣〉。四句。\n八、埃德又唱回去。四句。\n（後面他們兩個都睡著了，一個睡船頭，一個睡船尾。睡著以前，兩個人都說：「明天再找您。」這是講話，不是唱歌，沒有算。）\n\n【我不知道要算在哪裡的】\n九、芬恩說：“No pay, no play!” 他說這是講話，意思是沒有付錢，就不能玩。可是句子有押韻。\n十、老兵打呼。很長。有高有低。我叫他付半首，他翻身，我滾下來，滾到草裡面。\n十一、青蛙，三百零二聲。沒有坐船。我問了牠們，牠們就跳走了。\n十二、歐黛，半夜，一個人在路上，對著她的燈唱的。四句，很小聲。唱完，她看看旁邊有沒有人。沒有人。\n　　她沒有坐船，也沒有要找誰錢。\n　　我想了很久很久，不知道這是要付給誰的。\n\n【算算看】\n小龍唱的，全部加起來：五十六句。\n埃德唱的，全部加起來：五十二句。\n差四句。", "glossary": [{"word": "押韻", "meaning": "句子最後一個字的聲音很像，念起來很好聽"}], "questions": [{"id": "q4-song-fare-p01-1", "level": "infer", "prompt": "小龍比埃德多唱了四句。這四句是什麼？", "choices": ["埃德少找的，還欠小龍一首", "剛好是坐一趟船的船錢", "小龍替青蛙多唱的一首歌", "小妖加錯了，要重新算一次"], "answer": 1, "explanation": "一首歌四句，船錢是一首。五十六減五十二，差四句，剛好付清一趟船，誰也沒有欠誰。"}, {"id": "q4-song-fare-p01-2", "level": "retrieve", "prompt": "哪一件事，小妖寫在「不知道要算在哪裡」？", "choices": ["埃德唱沒有歌詞的歌找錢", "小龍唱了一首〈不客氣〉", "小龍替埃德唱完第四句", "老兵睡覺的時候打呼"], "answer": 3, "explanation": "第十條寫「老兵打呼。很長。有高有低。」打呼跟船錢沒有關係，牠不知道怎麼算。"}, {"id": "q4-song-fare-p01-3", "level": "interpret", "prompt": "小妖為什麼想了很久，還是不知道第十二條要付給誰？", "choices": ["歐黛唱得太小聲，牠沒有聽清楚", "歐黛唱歌，不是為了付什麼錢", "歐黛忘了把船錢拿給埃德", "歐黛的歌太短，不能算一首"], "answer": 1, "explanation": "她「沒有坐船，也沒有要找誰錢」。前面的歌都是拿來付、拿來還的，只有她是自己想唱。"}], "next": "b07"},
+    "b07": {"type": "narration", "text": "「差四句，就是船錢。」你說，「你們兩個，誰也不欠誰。」小龍和埃德同時嘆了一口氣，同時說了對不起，又同時閉上嘴巴，怕這一句也要還。", "en": "\"Four lines. That is the fare for the boat,\" you say. \"No one has to pay.\" The dragon and Edd both say, \"I am sorry.\" Then they both stop. Must they pay for that, too?", "next": "c01"},
+    "c01": {"type": "narration", "text": "八月一日，船照樣划，可是沒有人唱歌了。小龍想到一句新的，嘴巴一張，小妖就把筆拿起來，牠趕快閉上。埃德划船，也不哼了，他怕有人要找他錢。到了晚上，草地上只聽得見火燒木頭的聲音。", "en": "The next day, no one sings. The dragon opens his mouth, and the imp picks up his pen. So the dragon closes it again. At night, you can only hear the fire.", "next": "c02"},
+    "c02": {"type": "narration", "text": "小妖坐在石頭上，帳本翻開來，一個字也沒有。牠等了一整天，把筆拿起來，又放下。牠小聲問你，是不是牠把大家的歌都算完了，用光了。", "en": "The imp sits with his empty book. He waited all day. \"Did I count all the songs?\" he asks you. \"Are there no more?\"", "listen": "empty", "next": "c03"},
+    "c03": {"type": "choice", "prompt": "你想起帳單上的第十二條。你要怎麼跟大家說？", "options": [{"text": "「今天晚上唱的，都不收錢，也不用還」", "next": "c04"}, {"text": "「一個人唱一首家裡的歌，讓小妖寫是誰唱的」", "next": "c05"}]},
+    "c04": {"type": "narration", "text": "大家你看我，我看你。小妖的筆停在半空中，問，那牠要寫什麼？你想了一下，請牠把句數那一格劃掉，改寫名字，還有那首歌是從哪裡來的。小妖從來沒有這樣記過帳，牠把帳本轉了一個方向。", "en": "\"Tonight, the songs are free,\" you say. \"Then what do I write?\" asks the imp. \"Write who sings,\" you tell him, \"and where the song comes from.\"", "next": "c06"},
+    "c05": {"type": "narration", "text": "小妖問，那句數呢？你說不用寫句數，寫名字，還有那首歌是從哪裡來的，寫這兩樣就好，因為不收錢，也不用還。小妖從來沒有這樣記過帳，牠把帳本轉了一個方向。", "en": "\"Everyone sings one song from home,\" you say. \"The songs are free.\" The imp must write who sings, and where the song comes from. He has never done that before.", "next": "c06"},
+    "c06": {"type": "narration", "text": "趕車的爸爸先來。他唱的是剪羊毛的歌，每唱一句，就要假裝抓住一隻羊的腳，女孩當羊。芬恩唱的是賣魚的歌：“Fish today, fish today, buy it now or walk away!” 小妖問這是從哪裡來的，芬恩說，從每一個魚沒有賣完的下午來的。", "en": "The cart driver sings a song about cutting wool. His daughter is the sheep. Finn sings, \"Fish today, fish today, buy it now or walk away!\"", "next": "t01"},
+    "t01": {"type": "tale", "title": "不用還的歌", "text": "輪到埃德了。\n\n他說叫雞的那一首，大家昨天已經聽了四十三句，不好意思再唱。划船的那一首，他又只有三句。不過，有人趕著要坐船的時候，有兩句渡口話，他的嘴巴會自己喊出來。是誰教他的，他想不起來了。\n\n他站起來，兩隻手圈在嘴巴旁邊，對著黑黑的草地，唱：「渡船欲開矣——」\n\n聲音拉得好長，長到最後面，彎了一下。\n\n「這是說，船要開了。」他說，「趕路的人聽到了，會跑。所以後面還要再唱一句，叫他們不要跑，會跌倒。」他又唱：「寬寬仔行——」\n\n「寬寬仔行。」小龍跟著念，念得歪歪的，「是慢慢走，對不對？你叫我們不要急！」\n\n埃德高興得臉都紅了。他說，對，就是慢慢走，船會等。\n\n這一句很短，大家都學會了。埃德唱前面那一句，你們就一起唱後面那一句，連希爾薇也唱了。唱到第三次，草地的東邊有一盞燈停下來。歐黛站在那裡，不知道聽了多久。\n\n「換妳！」小龍喊。\n\n歐黛搖搖頭，說她唱得太小聲了，大家聽不到。\n\n沒有人說話。老兵拿鐵夾子，把會啪啪響的那根木頭夾出來，放到旁邊的沙子上。女孩把最愛叫的那隻雞，塞進爸爸的外套裡。青蛙還在叫，小龍轉過去，對青蛙「噓」了一聲，青蛙真的停了。\n\n大家都不敢用力呼吸。然後你聽見了，很細的一條聲音，在唱月亮，唱一條馬路，唱一隻螃蟹走得好慢，後面還有好多隻，唱說不要急，不要急，車子都停下來了。\n\n唱完了，還是沒有人說話。\n\n「聽到了。」老兵說。", "next": "c07"},
+    "c07": {"type": "narration", "text": "後來輪到老兵。他說他不會唱。……真的不會。小妖沒有逼他，只把筆放在他的名字旁邊等。你跟小龍又唱了一次〈湯〉，這次只唱四句。唱到第二句，火堆那邊傳來咚、咚、咚的聲音，是老兵的手在拍鍋蓋，每一下都準得不得了。", "en": "\"I cannot sing,\" says the old soldier. No one asks again. You sing the soup song with the dragon. Then you hear something. The soldier's hand is hitting the pot, right on time.", "next": "c08"},
+    "c08": {"type": "narration", "text": "小妖寫得滿頭大汗，墨水沾到最上面的那個杯子。牠問你，今天晚上這樣，總共算多少？你說，沒有多少，不用算。牠把這句話也寫了上去，還在旁邊打了一個勾。", "en": "The imp writes and writes. \"How much is it?\" he asks you. \"Nothing,\" you say. He writes that down, too.", "next": "c09"},
+    "c09": {"type": "line", "speaker": "tankard-imp-restored", "expr": "smile", "text": "好！通通沒有欠！……明天還有嗎？", "en": "Good! No one has to pay! Can we do it again tomorrow?", "next": "c10"},
+    "c10": {"type": "narration", "text": "第二天早上，小龍又去坐船了。價錢牌底下多了一行新刻的字，牠從頭到尾念了兩遍，念完，很小心地問埃德，那牠可不可以今天唱前面的二十句，明天再唱後面的二十七句？", "en": "The next morning, there is a new line on the sign. Long songs take two days now. The dragon thinks about it. \"Twenty lines today,\" he says, \"and twenty-seven tomorrow!\"", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "free-songs", "title": "唱歌不用找錢", "entry": "小龍坐船唱了四十七句，埃德說一首只有四句，唱了四十三句找還給牠，找來找去，找到半夜。酒杯小妖一算，差四句，剛好是船錢，誰也沒有欠誰。隔天就沒有人敢唱了。晚上我們說好，一個人唱一首家裡的歌，不收錢。歐黛唱的時候，連青蛙也停下來。", "rewards": [{"kind": "coins", "amount": 15}]}
+  }
+}

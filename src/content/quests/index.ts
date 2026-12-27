@@ -254,37 +254,97 @@ import q3WetPrints from './q3-wet-prints.json';
 import q3WhoGoesFirst from './q3-who-goes-first.json';
 import q3WindCakes from './q3-wind-cakes.json';
 import q3WindNames from './q3-wind-names.json';
+import q4AskTheCaptain from './q4-ask-the-captain.json';
+import q4BellCompany from './q4-bell-company.json';
+import q4BottledFog from './q4-bottled-fog.json';
+import q4BoxDelivers from './q4-box-delivers.json';
+import q4CaptainFish from './q4-captain-fish.json';
+import q4CaptainStorm from './q4-captain-storm.json';
 import q4CaptainsCushion from './q4-captains-cushion.json';
+import q4CartRace from './q4-cart-race.json';
 import q4CatOnTrial from './q4-cat-on-trial.json';
 import q4ChalkLine from './q4-chalk-line.json';
+import q4CheeseRace from './q4-cheese-race.json';
+import q4CloudHome from './q4-cloud-home.json';
 import q4CountingBowls from './q4-counting-bowls.json';
+import q4CrabSign from './q4-crab-sign.json';
+import q4DentedPots from './q4-dented-pots.json';
+import q4DirkBoots from './q4-dirk-boots.json';
+import q4DragonInTheFog from './q4-dragon-in-the-fog.json';
+import q4DragonMap from './q4-dragon-map.json';
+import q4DragonReceipt from './q4-dragon-receipt.json';
 import q4DragonSheep from './q4-dragon-sheep.json';
 import q4DryDitch from './q4-dry-ditch.json';
+import q4EarlyBell from './q4-early-bell.json';
+import q4EvanPractices from './q4-evan-practices.json';
+import q4FigureheadSong from './q4-figurehead-song.json';
+import q4FoamByTheTrough from './q4-foam-by-the-trough.json';
 import q4FollowTheDonkey from './q4-follow-the-donkey.json';
 import q4FourWhiteJars from './q4-four-white-jars.json';
 import q4FourteenSeats from './q4-fourteen-seats.json';
+import q4FourthBell from './q4-fourth-bell.json';
+import q4FrontTooth from './q4-front-tooth.json';
+import q4GargoyleRiddles from './q4-gargoyle-riddles.json';
 import q4GrannyByEar from './q4-granny-by-ear.json';
 import q4GrindingStones from './q4-grinding-stones.json';
 import q4HalfASock from './q4-half-a-sock.json';
+import q4HalfATrough from './q4-half-a-trough.json';
+import q4HalfEatenOrder from './q4-half-eaten-order.json';
 import q4HensFerry from './q4-hens-ferry.json';
+import q4HorseSocks from './q4-horse-socks.json';
+import q4KnockingCook from './q4-knocking-cook.json';
+import q4LaundryList from './q4-laundry-list.json';
+import q4LeakyKettles from './q4-leaky-kettles.json';
 import q4LetterOnCanvas from './q4-letter-on-canvas.json';
+import q4LineBoy from './q4-line-boy.json';
 import q4MasterLostVoice from './q4-master-lost-voice.json';
+import q4MastersDrawer from './q4-masters-drawer.json';
 import q4MedicineLock from './q4-medicine-lock.json';
+import q4MinersCook from './q4-miners-cook.json';
+import q4MissingDictionary from './q4-missing-dictionary.json';
 import q4MissingPost from './q4-missing-post.json';
 import q4MothDayOff from './q4-moth-day-off.json';
+import q4NamePictures from './q4-name-pictures.json';
+import q4NetNest from './q4-net-nest.json';
 import q4NewSailorTest from './q4-new-sailor-test.json';
+import q4NicoNightOff from './q4-nico-night-off.json';
+import q4NightChess from './q4-night-chess.json';
+import q4NoticeDonkey from './q4-notice-donkey.json';
+import q4OarGoesWest from './q4-oar-goes-west.json';
+import q4OneAndHalfBowls from './q4-one-and-half-bowls.json';
+import q4OneBucket from './q4-one-bucket.json';
 import q4Overslept from './q4-overslept.json';
 import q4OxSixtyYearsLate from './q4-ox-sixty-years-late.json';
+import q4PaperForTheWall from './q4-paper-for-the-wall.json';
 import q4QuietBird from './q4-quiet-bird.json';
+import q4QuietShepherd from './q4-quiet-shepherd.json';
 import q4RainBarrel from './q4-rain-barrel.json';
+import q4RainWords from './q4-rain-words.json';
+import q4RingTwice from './q4-ring-twice.json';
+import q4RockingBed from './q4-rocking-bed.json';
+import q4RopeShedCrab from './q4-rope-shed-crab.json';
 import q4SameRope from './q4-same-rope.json';
 import q4SheepSaysNo from './q4-sheep-says-no.json';
+import q4SheepdogWords from './q4-sheepdog-words.json';
+import q4SheepproofHat from './q4-sheepproof-hat.json';
+import q4ShellsForHens from './q4-shells-for-hens.json';
 import q4SixOneShoe from './q4-six-one-shoe.json';
+import q4SleepyEwe from './q4-sleepy-ewe.json';
+import q4SockFire from './q4-sock-fire.json';
+import q4SongFare from './q4-song-fare.json';
 import q4SpoonTail from './q4-spoon-tail.json';
+import q4StitchedDonkeys from './q4-stitched-donkeys.json';
 import q4TenGoats from './q4-ten-goats.json';
+import q4ThirtySevenNames from './q4-thirty-seven-names.json';
+import q4ThisSideUp from './q4-this-side-up.json';
+import q4ToothInBeans from './q4-tooth-in-beans.json';
+import q4TorbenMorning from './q4-torben-morning.json';
+import q4TwelveCombs from './q4-twelve-combs.json';
 import q4TwoLineLetters from './q4-two-line-letters.json';
+import q4WagesInTheNet from './q4-wages-in-the-net.json';
 import q4WalkingStar from './q4-walking-star.json';
 import q4WetPaint from './q4-wet-paint.json';
+import q4WhoWastesMore from './q4-who-wastes-more.json';
 import q4WoolTree from './q4-wool-tree.json';
 import q5AcrossTheStreet from './q5-across-the-street.json';
 import q5AlreadyPaid from './q5-already-paid.json';
@@ -636,37 +696,97 @@ export const files: readonly unknown[] = [
   q3WhoGoesFirst,
   q3WindCakes,
   q3WindNames,
+  q4AskTheCaptain,
+  q4BellCompany,
+  q4BottledFog,
+  q4BoxDelivers,
+  q4CaptainFish,
+  q4CaptainStorm,
   q4CaptainsCushion,
+  q4CartRace,
   q4CatOnTrial,
   q4ChalkLine,
+  q4CheeseRace,
+  q4CloudHome,
   q4CountingBowls,
+  q4CrabSign,
+  q4DentedPots,
+  q4DirkBoots,
+  q4DragonInTheFog,
+  q4DragonMap,
+  q4DragonReceipt,
   q4DragonSheep,
   q4DryDitch,
+  q4EarlyBell,
+  q4EvanPractices,
+  q4FigureheadSong,
+  q4FoamByTheTrough,
   q4FollowTheDonkey,
   q4FourWhiteJars,
   q4FourteenSeats,
+  q4FourthBell,
+  q4FrontTooth,
+  q4GargoyleRiddles,
   q4GrannyByEar,
   q4GrindingStones,
   q4HalfASock,
+  q4HalfATrough,
+  q4HalfEatenOrder,
   q4HensFerry,
+  q4HorseSocks,
+  q4KnockingCook,
+  q4LaundryList,
+  q4LeakyKettles,
   q4LetterOnCanvas,
+  q4LineBoy,
   q4MasterLostVoice,
+  q4MastersDrawer,
   q4MedicineLock,
+  q4MinersCook,
+  q4MissingDictionary,
   q4MissingPost,
   q4MothDayOff,
+  q4NamePictures,
+  q4NetNest,
   q4NewSailorTest,
+  q4NicoNightOff,
+  q4NightChess,
+  q4NoticeDonkey,
+  q4OarGoesWest,
+  q4OneAndHalfBowls,
+  q4OneBucket,
   q4Overslept,
   q4OxSixtyYearsLate,
+  q4PaperForTheWall,
   q4QuietBird,
+  q4QuietShepherd,
   q4RainBarrel,
+  q4RainWords,
+  q4RingTwice,
+  q4RockingBed,
+  q4RopeShedCrab,
   q4SameRope,
   q4SheepSaysNo,
+  q4SheepdogWords,
+  q4SheepproofHat,
+  q4ShellsForHens,
   q4SixOneShoe,
+  q4SleepyEwe,
+  q4SockFire,
+  q4SongFare,
   q4SpoonTail,
+  q4StitchedDonkeys,
   q4TenGoats,
+  q4ThirtySevenNames,
+  q4ThisSideUp,
+  q4ToothInBeans,
+  q4TorbenMorning,
+  q4TwelveCombs,
   q4TwoLineLetters,
+  q4WagesInTheNet,
   q4WalkingStar,
   q4WetPaint,
+  q4WhoWastesMore,
   q4WoolTree,
   q5AcrossTheStreet,
   q5AlreadyPaid,

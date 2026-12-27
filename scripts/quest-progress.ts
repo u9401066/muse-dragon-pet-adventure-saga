@@ -23,7 +23,7 @@ const RENAMED: Record<string, string> = { 元帥的十六雙靴底: '元帥的�
 export function outlines(grade: number): Outline[] {
   const out: Outline[] = [];
   let chapter = '';
-  // 四、六、國一還沒有支線大綱，先讀主線的排幕表
+  // 國一還沒有支線大綱，先讀主線的排幕表
   const file = [`docs/quests-g${grade}.md`, `docs/main-g${grade}.md`].find((f) => existsSync(root + f));
   if (!file) return out;
   for (const part of text(file).split(/^(?=##+ )/m)) {
@@ -43,7 +43,7 @@ const row = (...c: (string | number)[]) => `| ${c.join(' | ')} |\n`;
 const head = (...c: string[]) => row(...c) + row(...c.map(() => '---'));
 
 export function progress(): string {
-  let out = '# 任務進度與課綱對照\n\n自動產生，請勿手改：`bun run progress`。大綱在 `quests-g3.md`、`quests-g4.md`、`quests-g5.md`，課綱條目在 `data/curriculum-map.json`。含劇情祕密，不放進遊戲。\n\n**給寫手：** 從「還沒寫的大綱」領任務，寫完跑 `bun run quests`（觸發、擺放、課綱）和 `bun run progress`。\n';
+  let out = '# 任務進度與課綱對照\n\n自動產生，請勿手改：`bun run progress`。大綱在 `quests-g3.md`、`quests-g4.md`、`quests-g5.md`、`quests-g6.md`，課綱條目在 `data/curriculum-map.json`。含劇情祕密，不放進遊戲。\n\n**給寫手：** 從「還沒寫的大綱」領任務，寫完跑 `bun run quests`（觸發、擺放、課綱）和 `bun run progress`。\n';
   for (const grade of [3, 4, 5, 6, 7]) {
     const list = outlines(grade), done = new Map(scripts.filter((s) => gradeOf(s) === grade && s.status !== 'draft').map((s) => [s.title, s]));
     out += `\n## ${['三年級', '四年級', '五年級', '六年級', '國一'][grade - 3]}\n\n${head('章節', '主線', '長支線', '短支線', '鎮民故事')}`;

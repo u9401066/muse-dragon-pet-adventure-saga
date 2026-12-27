@@ -1,0 +1,377 @@
+{
+  "questId": "q4-captain-storm",
+  "title": "史東船長遇到 storm",
+  "grade": 4,
+  "curriculum": [
+    "英 D-II-1",
+    "英 Ac-II-1"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "evening-bell",
+  "giver": "尼可",
+  "note": "小水手撿到七張寫著 Storm 的舊卡片。他說那是一個怪物，有三面帆，晚上八點就要睡覺。",
+  "needs": [
+    "done:m4-moth-lamp"
+  ],
+  "cast": {
+    "las": "拉斯",
+    "nico": "尼可",
+    "old-sailor": "老水手",
+    "cabin-boy": "小水手"
+  },
+  "beats": [
+    {
+      "object": "nico",
+      "at": "a01",
+      "until": "b01",
+      "objective": "尼可做了一個有三格的木盒，手上拿著一疊舊卡片。去問他要不要幫忙"
+    },
+    {
+      "object": "night-log",
+      "at": "b01",
+      "until": "c01",
+      "objective": "七張卡片都有 Storm 這個字。去船艙的桌子旁邊，一張一張攤開來看"
+    },
+    {
+      "object": "old-sailor",
+      "at": "c01",
+      "objective": "卡片背面有年份。拿去甲板上，問問老水手認不認識史東船長"
+    }
+  ],
+  "adds": [
+    {
+      "id": "cs-box",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "有三格的木盒",
+      "at": [
+        10,
+        2
+      ],
+      "room": "galley",
+      "talk": [
+        "木盒分成三格：“PEOPLE” 人，“SHIPS” 船，“WEATHER” 天氣。每張卡片只能住一格。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "nico",
+      "talk": [
+        "七張都放好了，三張，兩張，兩張。……我數了四次。第四次是因為前三次都很開心。"
+      ]
+    },
+    {
+      "object": "cabin-boy",
+      "ending": "snoring-face",
+      "talk": [
+        "史東船長的臉是我畫的！他的嘴巴裡有一條船，船上的人都摀著耳朵。"
+      ]
+    },
+    {
+      "object": "cabin-boy",
+      "ending": "three-hats",
+      "talk": [
+        "我現在看到大寫的 S，就會先問它：「請問，你是人，還是船？」"
+      ]
+    },
+    {
+      "object": "old-sailor",
+      "talk": [
+        "史東船長後來活到八十幾歲，身體很好，每天都睡得很飽。"
+      ]
+    },
+    {
+      "object": "las",
+      "talk": [
+        "有三面帆，很吵，十點才起床？哼，我每天五點就起來了！吵的那一個才是我！"
+      ]
+    },
+    {
+      "object": "cs-box",
+      "ending": "snoring-face",
+      "talk": [
+        "「人」那一格的外面，有一張打呼的臉，嘴巴張得好大。小龍把一塊餅乾放進第四格，可是沒有第四格。"
+      ]
+    },
+    {
+      "object": "cs-box",
+      "ending": "three-hats",
+      "talk": [
+        "三格都貼了圖：一頂帽子，一條船，一朵黑黑的雲。小龍把一塊餅乾放進第四格，可是沒有第四格。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "大蛾撞翻櫃子以後，掉出來的不只有舊簿子，還有一大疊卡片。小水手全部撿起來，用繩子綁好，綁得很緊，順序全部亂了。尼可做了一個木盒來裝，裡面隔成三格。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "人放一格，船放一格，天氣放一格。別的都分好了。剩下七張，我分了三天，還是分不出來。",
+      "en": "People go here. Ships go here. Weather goes here. I put away all the other cards. But these seven are too hard.",
+      "listen": "weather",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "七張卡片排在他的膝蓋上，張張都寫著同一個字：Storm。storm 是大風暴，又颳風，又下大雨。那不就是天氣嗎？尼可指著其中一張，叫你念念看：“Captain Storm went to bed.”",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "大風暴去睡覺了？那外面就不會下雨了嘛！真是一個好風暴！",
+      "en": "The storm went to bed? Then the rain will stop! What a nice storm!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "小水手說他早就看完了，他知道那是什麼。他把卡片拿過去，清了清喉嚨，兩隻手張得好大，像在說一個很可怕的故事。船長聽到「船長」兩個字，也走過來坐下。",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "小水手說的怪物",
+      "text": "「從前，海上有一個怪物。」小水手說，「牠的名字叫做 Storm。」\n\n「多大？」小龍問。\n\n「很大。牠有三面帆。」他拿起一張卡片拍了拍，「這裡有寫。」\n\n「長在哪裡？」\n\n小水手想了一下。「背上兩面，頭上一面。」他說，「牠很吵，吵到大家都睡不著。可是牠自己睡得著，牠每天晚上八點就上床睡覺。」\n\n「好乖喔。」小龍說。\n\n「牠戴帽子，喜歡喝熱茶。」\n\n「怪物喝熱茶？」\n\n「卡片上寫的！」小水手又拍了一張，「然後，有一天，黑黑的雲來了，牠也來了。可是牠沒有離開港口。」\n\n「等一下。」你說，「牠來了，可是牠沒有離開？那牠到底是在外面，還是在裡面？」\n\n小水手把兩張卡片拿起來，看看左邊這張，看看右邊這張，又把它們換過來看了一次。\n\n「牠很大。」他說，「頭在外面，屁股在裡面。」\n\n小龍的眼睛睜得好圓。牠拿起炭筆，把怪物畫下來。背上兩面帆，頭上一面帆，帽子戴在帆的上面，手裡一杯熱茶，躺在床上，床放在港口裡，頭伸到大海上，天上下著雨。\n\n你們四個一起看著這張圖，看了好久。\n\n拉斯端著一盆馬鈴薯走過去，也停下來看。\n\n「很吵，愛喝茶，還戴帽子。」他說，「你們在畫誰？」他把圖拿高一點，瞇起眼睛，「……我沒有三面帆！」",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "尼可沒有笑。他把寫著「港口」的那一張拿起來，看了又看。他說，不管 Storm 是什麼，這一張只寫到半夜十二點。十二點以後呢？後面沒有寫，他就會一直想，想到睡不著。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "有寫開始，沒有寫結束。……我最怕這種紀錄。你們幫我弄清楚，好不好？",
+      "en": "It says how it started. It does not say how it ended. I do not like that. Can you help me find out?",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "桌子上有燈，卡片攤開來，剛好排成一排。這一次你們不要一口氣念過去，一張一張慢慢看。最上面還有一張說明，是從前管卡片的人寫的，小水手綁繩子的時候，把它綁在最外面當紙板。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "七張卡片和一張說明",
+      "text": "【寫給找卡片的人】\n每一張卡片，只寫一件事。掉到地上不要怪我，順序看時間就知道。\n名字的第一個字母要大寫。人的名字這樣寫，船的名字也這樣寫。天氣不是名字，用小寫。\n有一次，我把大風暴放到「人」那一格。有一位先生來找他失散的表哥，拿著那張卡片，在港口問了一整天。這都是我的錯。\n要是還分不出來，就看前面和後面站著哪些字。有 Captain，那是人。會睡覺，會說話，那也是人。有帆，停在港口裡，那是船。\n\n【卡片】\n（甲）“Captain Storm likes hot tea. He went to bed at eight.”（Captain Storm 喜歡熱茶。他八點上床睡覺。）\n（乙）“The Storm is a good ship. She has three sails.”（The Storm 是一條好船，有三面帆。）\n（丙）“Six in the evening. Look at the black clouds! A storm is coming.”（傍晚六點。看那些黑雲！storm 要來了。）\n（丁）“It was nine at night. The storm was very loud. Nobody could sleep.”（晚上九點。storm 好吵，沒有人睡得著。）\n（戊）“But Captain Storm could sleep.”（可是 Captain Storm 睡得著。）\n（己）“The Storm did not leave the harbor that night. At twelve, she was still there.”（那一晚，The Storm 沒有離開港口。半夜十二點，還在那裡。）\n（庚）“It was ten in the morning. Captain Storm got up. ‘What storm?’ he asked.”（早上十點，Captain Storm 起床了。他問：「什麼 storm？」）",
+      "glossary": [
+        {
+          "word": "港口",
+          "meaning": "船停的地方"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q4-captain-storm-p01-1",
+          "level": "retrieve",
+          "prompt": "照說明，天氣的 storm 要怎麼寫？",
+          "choices": [
+            "每一個字母都要大寫",
+            "前面要加上 Captain",
+            "第一個字母用小寫",
+            "後面要畫一朵黑雲"
+          ],
+          "answer": 2,
+          "explanation": "說明上寫著：「天氣不是名字，用小寫。」人和船的名字，第一個字母才要大寫。"
+        },
+        {
+          "id": "q4-captain-storm-p01-2",
+          "level": "infer",
+          "prompt": "卡片（己）的 Storm 是什麼？",
+          "choices": [
+            "一條船，因為它停在港口裡",
+            "一個人，因為第一個字母是大寫",
+            "天氣，因為那天晚上在颳大風",
+            "一隻怪物，因為牠的頭在外面"
+          ],
+          "answer": 0,
+          "explanation": "說明上說，「停在港口裡，那是船」。人的名字也用大寫，所以只看大寫還不夠，要看旁邊的字。"
+        },
+        {
+          "id": "q4-captain-storm-p01-3",
+          "level": "retrieve",
+          "prompt": "晚上九點，誰睡得著？",
+          "choices": [
+            "港口裡的每一個人",
+            "寫卡片的人",
+            "船上所有的水手",
+            "史東船長一個人"
+          ],
+          "answer": 3,
+          "explanation": "卡片（丁）說沒有人睡得著，（戊）馬上接著說：“But Captain Storm could sleep.” 可是史東船長睡得著。"
+        },
+        {
+          "id": "q4-captain-storm-p01-4",
+          "level": "infer",
+          "prompt": "卡片（庚）裡有兩個 storm。它們有什麼不一樣？",
+          "choices": [
+            "兩個都是人的名字",
+            "前面是人，後面是天氣",
+            "前面是船，後面才是人的名字",
+            "兩個都是大風暴"
+          ],
+          "answer": 1,
+          "explanation": "前面有 Captain，又會起床，是人。後面是他問的「什麼 storm？」，用小寫，是外面那場大風暴。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "expr": "surprised",
+      "text": "所以沒有怪物！是一個叫史東的船長，開著一條叫史東的船，遇到一個 storm！",
+      "en": "So there is no monster! Captain Storm has a ship. The ship is the Storm. And then, a storm came!",
+      "listen": "monster",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "小龍把牠畫的圖拿回來，在怪物旁邊寫上「沒有」。寫完牠捨不得，又把「沒有」圈起來，寫上「不過很可愛」。現在只剩下七張卡片，要送它們回自己的格子裡去。",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "（己）“The Storm did not leave the harbor that night.” 要放進哪一格？",
+      "options": [
+        {
+          "text": "“PEOPLE” 人",
+          "next": "b04a"
+        },
+        {
+          "text": "“SHIPS” 船",
+          "next": "b04b"
+        },
+        {
+          "text": "“WEATHER” 天氣",
+          "next": "b04c"
+        }
+      ]
+    },
+    "b04a": {
+      "type": "narration",
+      "text": "你正要放進「人」那一格，小水手說等一下。前面沒有 Captain，寫的是 The Storm。說明上說，停在港口裡的是船。你把它拿起來，放進「船」那一格，跟有三面帆的那一張放在一起。",
+      "next": "b05"
+    },
+    "b04b": {
+      "type": "narration",
+      "text": "它大寫，前面沒有 Captain，又停在港口裡，是船。你把它放進「船」那一格，跟有三面帆的那一張放在一起。兩張卡片靠著，剛剛好。小龍說，船也有朋友了。",
+      "next": "b05"
+    },
+    "b04c": {
+      "type": "narration",
+      "text": "你正要放進「天氣」那一格，小水手說等一下。天氣用小寫，這一張的 S 好大。說明上說，停在港口裡的是船。你把它拿起來，放進「船」那一格，跟有三面帆的那一張放在一起。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "甲、戊、庚，有 Captain，放「人」。乙和己，放「船」。丙和丁，小寫的，放「天氣」。三張，兩張，兩張，七張都有家了。尼可走下來看，他數了一次，又數了一次，可是他還沒有鬆一口氣。",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "nico",
+      "text": "分好了。可是那天晚上，船到底有沒有出事？",
+      "en": "They are all in the right place. But what about that night? Was the ship OK?",
+      "listen": "night",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "照卡片上的時間，把那天晚上的事從頭排好。",
+      "items": [
+        "傍晚六點，黑雲從天邊過來，大風暴快要到了",
+        "晚上八點，史東船長喝完熱茶，上床睡覺",
+        "晚上九點，風暴好吵，大家都睡不著，只有船長睡得著",
+        "半夜十二點，史東號還停在港口裡，沒有出去",
+        "早上十點，船長起床，問大家：「什麼風暴？」"
+      ],
+      "hint": "找找看卡片上的六點、八點、九點、十二點，最後才是早上十點。",
+      "explanation": "六點黑雲先來，八點船長去睡覺，九點風暴好吵，半夜十二點，船還停在港口裡。到了早上十點，船長才起床，風暴已經過去了。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "排好以後，沒有人說話，大家都在心裡把這件事想了一遍。風最大的時候，船在港口裡，船長在床上，一直睡到早上十點。船長沒有起來，船就開不出去。那麼，全部的人應該都好好的，連衣服都沒有溼。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他因為愛睡覺，救了一整條船的人！我也要當這種英雄！",
+      "en": "He saved everyone because he was asleep! I want to be a hero like him!",
+      "listen": "hero",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "卡片翻過來，背面都寫著 389 年，那是三十九年前的事了。尼可說，「應該」還不夠，他要問清楚。你們拿去甲板上找老水手，他一看到 Captain Storm 兩個字就笑了，笑得連少一顆門牙的那個洞都看得見。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "expr": "smile",
+      "text": "史東船長！我認識他！那時候我在隔壁的漁船上，大家都叫他「打雷的」。",
+      "en": "Captain Storm! I knew him! I worked on the next boat. We called him \"Thunder.\"",
+      "listen": "boat",
+      "next": "t02"
+    },
+    "t02": {
+      "type": "tale",
+      "title": "叫不醒的史東船長",
+      "text": "「因為他很兇？」小水手問。\n\n「因為他打呼。」老水手說，「隔著兩條船都聽得見。有新來的水手半夜跑到甲板上收衣服，以為要下大雨了。」\n\n他把帽子往後推，在水桶上坐下來。你知道，這個故事會很長。\n\n「那天晚上，他說要出海去送貨，九點半開船，叫大家在船上等。天邊有黑雲，他說那是人家在煮飯。他說他先去躺一下，躺一下就好。後來風來了，雨也來了，旗子都被吹到對面的屋頂上。船員去敲他的門。」\n\n「他有沒有起來？」\n\n「沒有。他們用手敲，用鍋子敲，三個人一起唱歌。有人把他的帽子拿走，有人把他的被子拿走。他翻了一個身，說：『再五分鐘。』」\n\n「然後呢？」\n\n「然後就早上十點了。」老水手說，「他走出來，伸一個懶腰，看到碼頭上到處都是樹枝，問人家是不是昨天晚上有辦活動。」\n\n尼可一直站在旁邊聽。你看見他的肩膀慢慢放下來了。\n\n「所以那條船沒有出去。」尼可說。\n\n「沒有出去。」\n\n「一個人也沒有少。」\n\n「一個也沒有少。」老水手看了他一眼，把聲音放輕了，「那條船後來又開了二十年，才拿去拆掉，木頭做成了兩張床。你可以放心睡覺了。」\n\n尼可點點頭。他把木盒的蓋子蓋上，又打開，拿出炭筆，在最後一張卡片底下補了一行很小的字：「結束：大家平安。」\n\n寫完，他打了一個好大的呵欠。那是你第一次看到他打呵欠。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "他說要去躺一下，躺一下就好。你們三個互相看了看，誰也沒有說話。離打燈的時間還有好幾個鐘頭，老水手把鍋子拿過來，放在他的門口，說等一下可能用得到。",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "木盒上只寫海語，看不懂的人還是會放錯。你想在三格的外面加上什麼？",
+      "options": [
+        {
+          "text": "在「人」那一格，畫一張打呼的臉",
+          "next": "z01"
+        },
+        {
+          "text": "每一格都畫一樣東西：帽子、船、黑雲",
+          "next": "z02"
+        }
+      ]
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "snoring-face",
+      "title": "史東船長的臉畫在木盒上",
+      "entry": "七張卡片都寫著 Storm，有的是船長，有的是船，有的是大風暴。看第一個字母是不是大寫，再看旁邊站著哪些字，就分得出來。那天晚上沒有人出事，因為史東船長睡過頭，船根本沒有開。小水手把他打呼的臉畫在盒子上。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 13
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "three-hats",
+      "title": "木盒的三格都畫了圖",
+      "entry": "史東船長有一條船，叫做史東號，有一天遇到了 storm。小水手一開始以為是一隻有三面帆的怪物。我們把卡片分成人、船和天氣，再照時間排好，才知道大家都平安。尼可在最後補了一行字，那天他睡得很好。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 13
+        }
+      ]
+    }
+  }
+}

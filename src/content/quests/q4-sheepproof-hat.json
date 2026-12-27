@@ -1,0 +1,53 @@
+{
+  "questId": "q4-sheepproof-hat",
+  "title": "芬恩做了一頂羊不吃的帽子",
+  "curriculum": ["數 D-4-1"],
+  "grade": 4,
+  "thread": "daily",
+  "status": "published",
+  "zone": "cloud-pasture",
+  "giver": "芬恩",
+  "note": "芬恩的新草帽被羊吃得只剩一圈。他編了四頂帽子，要找出羊不吃的那一種。",
+  "needs": ["done:ch-g4-unseen-river"],
+  "cast": {"finn": "芬恩", "barken": "巴肯", "pasture-people": "牧場的大嬸", "pasture-boy": "牧場的男孩"},
+  "beats": [
+    {"object": "finn", "at": "a01", "until": "b01", "objective": "芬恩蹲在貨車後面編草，旁邊有一圈東西在風裡滾。去問他怎麼了"},
+    {"object": "hat-stones", "at": "b01", "objective": "四頂帽子排在平平的石頭上了。帶著沙漏過去，看哪一頂最耐吃"}
+  ],
+  "adds": [
+    {"id": "hat-stones", "kind": "clue", "sprite": "stone", "name": "一排平平的石頭", "at": [14, 17], "talk": ["四塊石頭，一樣高，一樣平。大嬸平常在上面拍打地毯。"]}
+  ],
+  "changes": [
+    {"object": "finn", "talk": ["“No sheep! No sheep all day!” 帽子掛在貨車後面，羊離得遠遠的。……客人也離得有點遠，所以我把帽子往後面再移了一點。", "四頂新的？都吃完了。羊說好吃。生意就是這樣。"]},
+    {"object": "hat-stones", "talk": ["石頭上貼著那張長條圖。最後一條一直畫到紙的外面，畫到石頭上去了。"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "六月十六日早上，草還是溼的。一個草編的圓圈從你腳邊滾過去，芬恩追在後面，追到了，把它戴在頭上。圓圈從他的額頭掉到鼻子，再從鼻子掉到脖子。那是他上個月才買的新草帽，現在中間沒有了，旁邊也沒有了。", "en": "A ring of straw rolls past your feet. Finn runs after it. He puts it on, and it falls down to his neck. It was his new hat.", "listen": "straw", "next": "a02"},
+    "a02": {"type": "line", "speaker": "finn", "expr": "sad", "text": "“First the corner, then the top!” 先吃角，再吃頂，昨天晚上連繩子旁邊都吃了！我的頭現在是空的！我是說，上面！", "en": "First the corner, then the top! Last night they ate the rest. My head has nothing on it!", "next": "a03"},
+    "a03": {"type": "narration", "text": "帶頭羊站在貨車旁邊嚼東西，嚼得很慢，眼睛看著芬恩脖子上的那一圈。芬恩用兩隻手把它蓋住。他越想越氣，氣到一半，眼睛亮了起來。做生意的人都是這樣，他說，哪裡有麻煩，哪裡就有東西可以賣。", "en": "The first sheep is still eating. It looks at the ring on Finn's neck. Finn is angry. Then his eyes get big. He has an idea.", "next": "a04"},
+    "a04": {"type": "line", "speaker": "finn", "expr": "excited", "text": "羊不吃的帽子！一百二十三隻羊，幾個牧羊人？每個人都要買！“I will be rich!” 我要發財了！", "en": "A hat that sheep do not eat! Every shepherd will want one. I will be rich!", "listen": "rich", "next": "a05"},
+    "a05": {"type": "narration", "text": "他說做就做，找來四種草，坐下來編了四頂。一頂稻草的，一頂長草的，一頂苜蓿的，一頂黑麥草的。每一種他都先聞一聞，點點頭。小龍也跟著聞，牠說這四頂聞起來都像菜單。芬恩請牠不要亂說。", "en": "He finds four kinds of grass and makes four hats. The dragon smells them. \"They all smell like lunch,\" he says.", "next": "a06"},
+    "a06": {"type": "narration", "text": "巴肯走過來，把四頂帽子拿起來，翻過來，翻過去，用手指一圈一圈摸。他從第二頂上面解下一條紅緞帶，又從第四頂裡面抽出一段縫線，放進自己的口袋。", "en": "Barken comes and looks at every hat. He takes off a red ribbon. He pulls out a piece of thread. He puts them in his pocket.", "next": "a07"},
+    "a07": {"type": "line", "speaker": "barken", "text": "草，可以。……線、布、繩子，羊吃下去，會卡在肚子裡。……不可以拿來試。", "en": "Grass is all right. Thread, cloth and rope are not. They can make a sheep very sick.", "next": "b01"},
+    "b01": {"type": "narration", "text": "石頭有四塊，帽子有四頂。男孩借來大嬸煮蛋的沙漏，沙子漏完一次，剛好一分鐘。芬恩牽了帶頭羊過來，要牠從第一頂吃到第四頂。你覺得這樣好像不太對。", "en": "There are four stones and four hats. The boy has a sand clock. It runs for one minute. Finn wants one sheep to try all four hats.", "next": "b02"},
+    "b02": {"type": "choice", "prompt": "要知道哪一頂帽子最耐吃，怎麼試才公平？", "options": [{"text": "帶頭羊最會吃，讓牠從第一頂吃到第四頂", "next": "b03"}, {"text": "找四隻差不多大的羊，一隻吃一頂，一起開始", "next": "b04"}]},
+    "b03": {"type": "narration", "text": "「牠吃到第四頂，肚子已經飽了。」男孩說，「我吃到第四碗，也會吃得很慢。」這樣第四頂就占便宜了。你們趕快換個辦法，找來四隻差不多大的羊，一隻站一塊石頭，沙漏倒過來才可以開始吃。", "en": "\"By the fourth hat, it will be full,\" says the boy. That is not fair. So you find four sheep. Every sheep gets one hat.", "next": "b05"},
+    "b04": {"type": "narration", "text": "男孩說這樣好，不然吃到第四頂，肚子早就飽了，一定吃得慢。你們找來四隻差不多大的羊，一隻站一塊石頭。帶頭羊沒有被選上，牠走到貨車旁邊，背對著大家。", "en": "You find four sheep. Every sheep gets one hat. They all start together. The first sheep is not in the test. It is not happy.", "listen": "test", "next": "b05"},
+    "b05": {"type": "narration", "text": "沙漏倒過來，四隻羊一起低頭。芬恩也蹲下去，蹲在苜蓿那一頂前面，小聲說不好吃，不好吃，拜託你，這個很苦。羊看著他，嘴巴一直動。小龍負責喊時間，你負責記。沙子才漏完第一次，苜蓿那一頂就不見了。", "en": "You turn the sand clock. Four sheep start to eat. \"It is not good! Please stop!\" Finn says to them. After one minute, the first hat is gone.", "next": "b06"},
+    "b06": {"type": "narration", "text": "你把紙橫著放，一格算一分鐘，一頂畫一條，愈畫愈長。小龍高興得在旁邊替每一條加油。芬恩站在後面看，每多一條，他的肩膀就低一點。", "en": "You draw a chart. One box is one minute. The dragon cheers for every hat. Finn looks at the chart, and he gets sadder and sadder.", "next": "p01"},
+    "p01": {"type": "passage", "title": "羊不吃的帽子，實驗報告", "text": "【題目】哪一種草編的帽子，羊不吃？\n【做實驗的人】芬恩。【記的人】你。【喊時間的】小龍。【管羊的】牧場的男孩。\n\n【為什麼要做】\n芬恩來牧場九天，帽子被吃了四次。第一次少一個角，第二次少兩個角，第三次剩下頂，第四次剩下邊。他說再這樣下去，他要把鍋子戴在頭上了。\n大嬸說鍋子不可以借。\n\n【怎麼做】\n四隻羊差不多大，早上都還沒有吃過東西。\n四頂帽子一樣大，一起放下去，沙漏一起倒過來。\n看它多久會被吃完。一根草也沒有剩，才算吃完。\n\n【結果】（一格是一分鐘）\n苜蓿帽：一格。\n（芬恩說：這一頂只是羊剛好很餓。）\n稻草帽：兩格。\n（芬恩說：這一頂只是太陽太大。）\n長草帽：三格。\n（芬恩說：……）\n黑麥草帽：四格。\n（芬恩本來跳起來了，說有進步！後來小龍告訴他，那隻羊吃到一半，停下來打了一個嗝，又跟旁邊的羊聊了一下天。）\n\n【最快和最慢】差三分鐘。\n\n【發現】\n一、四頂都被吃完了，連掉在石頭縫裡的那幾根，羊也用舌頭挑出來吃了。\n二、羊吃苜蓿最快，吃黑麥草最慢。\n三、吃完以後，四隻羊一起看著芬恩，在等第五頂。\n\n【羊的意見】（小龍翻譯，牠說牠聽得懂）\n「第一頂可以再甜一點。」\n「明天還有嗎？」\n\n【結論】\n（這裡空著。芬恩說他要去坐一下。）", "glossary": [{"word": "實驗", "meaning": "動手試一試，看看自己想的對不對"}, {"word": "苜蓿", "meaning": "一種葉子像三葉草的牧草，牛跟羊都很愛吃"}], "questions": [{"id": "q4-sheepproof-hat-p01-1", "level": "retrieve", "prompt": "吃長草帽比吃苜蓿帽多花了幾分鐘？", "choices": ["一分鐘", "兩分鐘", "三分鐘", "四分鐘"], "answer": 1, "explanation": "長草帽是三格，苜蓿帽是一格，一格是一分鐘。三減一，多了兩分鐘。"}, {"id": "q4-sheepproof-hat-p01-2", "level": "infer", "prompt": "報告上寫「芬恩說：……」，那時候他最可能在想什麼？", "choices": ["長草帽編得最漂亮，他想留下來", "他在算四頂帽子可以賣多少錢", "帽子又被吃光，他想不出理由了", "他忘記長草是在哪裡割的了"], "answer": 2, "explanation": "前面兩頂他都馬上說一個理由，一次怪羊餓，一次怪太陽。到了第三頂，他說不出話，因為又被吃完了。"}, {"id": "q4-sheepproof-hat-p01-3", "level": "interpret", "prompt": "小龍說的打嗝和聊天，為什麼重要？", "choices": ["表示那隻羊沒有禮貌，不可以再用", "表示黑麥草吃了會讓羊的肚子痛", "表示小龍真的聽得懂羊在說什麼", "表示四分鐘裡，有一段沒有在吃"], "answer": 3, "explanation": "那隻羊停下來做別的事，沙漏還在漏。四格裡面有一段是停下來的時間，不能說黑麥草真的那麼耐吃。"}], "next": "c01"},
+    "c01": {"type": "narration", "text": "芬恩坐在最旁邊的石頭上，把脖子上的草圈拿下來，捏在手裡。太陽愈來愈熱，他從貨車座位底下翻出一頂舊的，戴了三個夏天，到現在還沒有洗過。他戴著擦了一會兒汗，又把它拿下來，放在旁邊的石頭上。", "en": "Finn sits down on a stone. The sun is hot. He finds his old hat in his cart. He has worn it for three summers. He has never washed it.", "listen": "washed", "next": "c02"},
+    "c02": {"type": "narration", "text": "「不要放那裡！」男孩喊。來不及了，帶頭羊等了一個早上，終於輪到牠了。牠大步走過來，把頭伸進帽子裡，用力吸了一大口氣。", "en": "\"Not there!\" shouts the boy. Too late. The first sheep walks up. It puts its face in the hat. It takes a big breath.", "next": "c03"},
+    "c03": {"type": "narration", "text": "哈啾！羊的四隻腳一起離開了地上。牠落下來，往後退一步，再退一步，再退一步，眼睛瞇成一條線，鼻子皺成一團。旁邊那四隻羊也抬起頭，往這邊聞一聞，四隻一起轉身走了。", "en": "Ah-choo! The sheep jumps. It goes back one step, two steps, three steps. The other four sheep smell the hat, too. They all turn around and walk away.", "next": "c05"},
+    "c05": {"type": "narration", "text": "沙漏倒過來，漏完了。再倒，又漏完了。你在紙上多畫一條，畫到第十格，紙不夠長了，只好畫到石頭上去。芬恩張著嘴巴，慢慢站起來。羊不吃的帽子做出來了！它一直躺在他的座位底下！", "en": "One minute. Two minutes. Ten minutes! No sheep will eat it. Your paper is too short for the chart. Finn stands up slowly. He had it all the time!", "next": "c06"},
+    "c06": {"type": "choice", "prompt": "大嬸走過來問，這頂跟早上那四頂，到底差在哪裡？", "options": [{"text": "差在草，舊帽子的草比較特別", "next": "c07"}, {"text": "差在味道，草其實是一樣的稻草", "next": "c08"}]},
+    "c07": {"type": "narration", "text": "你蹲過去看，編帽子的草黃黃空空的，是稻草，跟第二頂一模一樣，那一頂兩分鐘就吃光了。草沒有差，差的就是別的東西。你又靠近一點，眼淚馬上流了下來。這下你知道了。", "en": "You look at the old hat. It is straw, too. The straw hat was gone in two minutes. So it is not the grass. You go closer, and your eyes start to water.", "next": "c09"},
+    "c08": {"type": "narration", "text": "「稻草帽兩分鐘就吃光了，這一頂也是稻草。」你說，「草一樣，只剩味道不一樣。」大嬸不相信，彎下腰去聞。她直起來的時候，用圍裙蓋著臉，往上風的地方走了十步，才開口說話。", "en": "\"This is straw, too,\" you say. \"Only the smell is different.\" The woman smells it. She puts her apron over her face and walks ten steps away.", "next": "c09"},
+    "c09": {"type": "narration", "text": "三個夏天的汗，加上一箱一箱的魚乾，還有一次掉進羊油裡。芬恩才不管這些，他把舊帽子高高舉起來，當場就開始賣。「羊不吃！十分鐘都不吃！誰要買？」草坡上的人一個一個往後退，跟羊退得差不多遠。", "en": "Three summers of sweat, and a lot of dried fish! Finn holds up the hat. \"Sheep will not eat it! Who wants to buy one?\" Everyone steps back.", "listen": "sweat", "next": "c10"},
+    "c10": {"type": "line", "speaker": "pasture-people", "text": "羊不吃，我也不戴！", "en": "Sheep will not eat it, and I will not wear it!", "next": "c11"},
+    "c11": {"type": "narration", "text": "只有男孩舉手。他很想要一頂，他問這種帽子要怎麼做。芬恩說很簡單，買一頂草帽，天天戴，戴三個夏天，不要洗，頭也最好不要洗。男孩聽到這裡，轉過頭，看見他媽媽站在草坡上。他媽媽沒有說話，他就把手放下來了。", "en": "Only the boy puts up his hand. \"How do you make it?\" he asks. \"Wear it for three summers,\" says Finn. \"Never wash it. Never wash your hair.\" The boy looks at his mother and puts his hand down.", "next": "c12"},
+    "c12": {"type": "line", "speaker": "dragon", "text": "一頂要做三年！那你做四頂，要做十二年喔！", "en": "One hat takes three years! Four hats take twelve years!", "next": "c13"},
+    "c13": {"type": "narration", "text": "芬恩想說可以四頂一起戴，嘴巴張開，又閉上了。他把報告翻過來，在「結論」後面寫了一行字，寫完，自己先笑了出來。他把舊帽子掛在貨車最後面。羊走到那裡，都會繞一個好大的圈。", "en": "Finn laughs at last. He writes something on your paper. Then he hangs the old hat on the back of his cart. Now every sheep walks around it.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "nobody-buys-it", "title": "羊不吃，也沒有人買", "entry": "芬恩用四種草編帽子，苜蓿的一分鐘就被吃完，黑麥草的撐了四分鐘。最後帶頭羊聞到他三年沒洗的舊帽子，打了噴嚏，退後三步。羊不吃的帽子成功了，一頂也賣不出去。報告的結論是芬恩自己寫的：「回去以後，先洗頭。」", "rewards": [{"kind": "coins", "amount": 10}]}
+  }
+}

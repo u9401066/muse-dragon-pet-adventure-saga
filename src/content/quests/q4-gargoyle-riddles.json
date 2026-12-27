@@ -1,0 +1,534 @@
+{
+  "questId": "q4-gargoyle-riddles",
+  "title": "石像鬼出字謎",
+  "grade": 4,
+  "curriculum": [
+    "國 Ab-II-3",
+    "國 Ab-II-7"
+  ],
+  "thread": "companion",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "趕驢的人",
+  "note": "兩排晾架中間蹲著一隻石像鬼。牠說這裡是門，想過去要先猜字謎，猜錯的人要倒著繞三圈。",
+  "needs": [
+    "done:m4-same-word"
+  ],
+  "cast": {
+    "carter": "趕驢的人",
+    "mill-master": "紙坊師傅",
+    "hather": "海瑟",
+    "gate-gargoyle": "石像鬼",
+    "gate-gargoyle-restored": "石像鬼"
+  },
+  "beats": [
+    {
+      "object": "carter",
+      "at": "a01",
+      "until": "b01",
+      "objective": "紙車堵在路上過不去，師傅在草地上倒著走。去問趕驢的人出了什麼事"
+    },
+    {
+      "object": "riddle-gargoyle",
+      "at": "b01",
+      "until": "c01",
+      "objective": "到晾架中間找石像鬼。看清楚字謎，再開口猜"
+    },
+    {
+      "object": "lime-gate",
+      "at": "c01",
+      "objective": "石像鬼想找一扇真的需要人守的門。海瑟在北邊的溪旁釘柵門，去看看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "riddle-gargoyle",
+      "kind": "npc",
+      "sprite": "gate-gargoyle-blank",
+      "name": "擋路的石像鬼",
+      "at": [
+        14,
+        11
+      ],
+      "when": "before",
+      "talk": [
+        "石像鬼蹲在兩排晾架的中間，翅膀張得開開的。「這是門。要過去，先猜字謎。」"
+      ]
+    },
+    {
+      "id": "lime-gate",
+      "kind": "clue",
+      "sprite": "fence",
+      "name": "石灰池的柵門",
+      "at": [
+        22,
+        6
+      ],
+      "talk": [
+        "新釘的木柵，把放石灰水的池子圍起來。門上畫了一隻手，手上打了大叉叉。小孩不可以進去。"
+      ]
+    },
+    {
+      "id": "gate-friend",
+      "kind": "npc",
+      "sprite": "gate-gargoyle-restored",
+      "name": "守柵門的石像鬼",
+      "at": [
+        21,
+        6
+      ],
+      "when": "after",
+      "talk": [
+        "「左邊是太陽，右邊是月亮，猜一個字。」你說「明」。石像鬼點點頭：「對了。不准進去。」",
+        "「昨天那個很會猜的女生來了三次。三次都猜對。三次都沒有進去。」石像鬼說完，很滿意。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "mill-master",
+      "talk": [
+        "那三個字我現在都會了。坐，告，問。……我還是比較喜歡刮皮。皮不會問我問題。"
+      ]
+    },
+    {
+      "object": "carter",
+      "talk": [
+        "驢子那一題也猜了，牠叫了一聲。石像鬼說不對，牠就真的倒著走了三圈。牠比師傅走得直。"
+      ]
+    },
+    {
+      "object": "drying-frame",
+      "talk": [
+        "架子中間又是一條空空的路了。草地上還看得到一圈一圈的腳印，都歪歪的，有一圈繞到花圃裡去了。"
+      ]
+    },
+    {
+      "object": "hather",
+      "talk": [
+        "牠比木柵有用。昨天牠連我都要考，我說我不識字，牠想了半天，說那我一定是海瑟，可以進去。"
+      ]
+    },
+    {
+      "object": "dorm",
+      "talk": [
+        "門板上貼滿了字謎，都是大學徒寫的，她說要考倒石像鬼。目前是石像鬼贏，十二比零。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "師傅在草地上倒著走。他兩隻手張開，頭一直往後面看，走一步，停一下，班森扶著他的手臂，在旁邊數：「七圈了，師傅，再兩圈。」今天是四月四日，太陽很好，沒有人敢笑。",
+      "en": "The master was walking backwards in circles. Nobody laughed.",
+      "listen": "circles",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "路上堵了兩輛紙車。前面那輛的驢子已經把路邊的花都吃完了，後面那輛的馬，正在吃前面那輛的繩子。趕驢的人坐在車輪上，帽子拿下來搧風，看見你，嘆了一口氣。",
+      "en": "Two wagons were stuck on the road.",
+      "listen": "stuck",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "carter",
+      "text": "不要問我。那邊多了一扇門。昨天還沒有。",
+      "en": "Don't ask me. There is a gate over there. It was not there yesterday!",
+      "listen": "gate",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你往晾架那邊看。兩排架子中間，本來是一條空空的路，大家搬紙都從那裡走。現在路的正中間，蹲著一隻石像鬼，灰灰的，比師傅還高，翅膀往兩邊張開，剛好碰到兩邊的架子。",
+      "en": "A gargoyle sat between the drying racks. It was as tall as the master!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "趕驢的人說，天還沒有亮，牠就在那裡了。誰要過去，牠就說這是門，先猜字謎，猜錯了，倒著繞三圈。師傅第一個去，猜錯了，不服氣，又猜，又錯，再猜。一次三圈，現在走到第八圈。",
+      "en": "\"Guess its riddles,\" said the carter. \"If you are wrong, you walk backwards.\"",
+      "listen": "riddles",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "我做了四十年的紙！字我看得多了！……班森，不要放手，我頭暈。",
+      "en": "I have made paper for forty years! ...Benson, hold me. I feel dizzy.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "choice",
+      "prompt": "你要先做什麼？",
+      "options": [
+        {
+          "text": "先去看清楚字謎寫什麼",
+          "next": "a08"
+        },
+        {
+          "text": "先問師傅，他是怎麼猜的",
+          "next": "a09"
+        }
+      ]
+    },
+    "a08": {
+      "type": "narration",
+      "text": "趕驢的人說好主意，看看又不用錢。小龍也要去，牠說牠很會猜謎，上次希爾薇問牠晚餐吃什麼，牠一次就猜對了。其實那天的湯，全紙坊都聞得到。",
+      "en": "\"Good idea,\" he said. \"Just look first.\"",
+      "next": "a10"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "師傅一面倒著走，一面說，第一題有兩個人，有土，他想，兩個人在土上面，一定是在種菜，就猜「菜」。說到這裡，他撞到一棵樹，跟樹說了一聲對不起。",
+      "en": "\"Two people and some earth... I said 'vegetables'!\" said the master.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "大學徒已經抄了一張謎題貼在架子的柱子上，好讓大家排隊的時候先想。旁邊寫滿了別人猜過的答案，每一個都打了叉，叉叉的旁邊，還註明了繞幾圈。",
+      "en": "The big girl wrote down all the riddles for everyone.",
+      "listen": "wrote",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "line",
+      "speaker": "gate-gargoyle",
+      "text": "站住。這是門。我在這裡守門。",
+      "en": "Stop. This is a gate. I am the guard.",
+      "listen": "guard",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "牠的聲音像兩塊石頭在磨。你問牠，門在哪裡？牠用爪子點點兩邊的架子，說架子就是門邊，中間就是門。胸口本來刻著字的地方，蒙著一層白白的灰，看不清楚。",
+      "en": "You looked left and right. There was no door at all.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "石像鬼的三個字謎",
+      "text": "（猜錯的人請寫在下面，不要讓別人再錯一次。）\n\n【第一題】\n兩個人，肩膀靠著肩膀，在土上面。他們走累了。\n師傅猜「菜」。錯。繞三圈。\n凱雅猜「墳」。錯，而且大家都不敢靠近她了。繞三圈。\n小學徒猜「架」，因為兩個人靠太近，一定會吵架。錯。\n\n【第二題】\n一口咬掉牛尾巴。牛很生氣，要去跟大家說。\n師傅猜「痛」。錯。又三圈。\n班森猜「吃」。錯。他說他餓了，不是認真的。\n\n【第三題】\n門裡站著一張嘴。它有事不知道，才站在那裡。\n師傅猜「吵」。錯。再三圈。\n趕驢的人猜「餓」。錯。\n驢子也猜了，叫了一聲。石像鬼說聽不懂，算錯。\n\n海瑟沒有猜。她說她很忙，就從架子後面繞過去了。石像鬼說那樣不算，可是牠也沒有追，因為牠要守門，不可以離開。\n\n（規則：字謎的每一句都要用到。前半句說字長什麼樣子，後半句說它是什麼意思。只猜對一半，不算。）\n\n（班森寫：倒著走的時候，請找人扶。草地上有一個地方是溼的，師傅已經找到了。）",
+      "questions": [
+        {
+          "id": "q4-gargoyle-riddles-p01-1",
+          "level": "retrieve",
+          "prompt": "規則說，字謎的前半句和後半句，各在說什麼？",
+          "choices": [
+            "前半句說字的聲音，後半句說字的筆畫有幾畫",
+            "前半句說怎麼寫，後半句說誰寫的",
+            "前半句說字的樣子，後半句說字的意思",
+            "前半句是真的，後半句是騙人的"
+          ],
+          "answer": 2,
+          "explanation": "規則寫：「前半句說字長什麼樣子，後半句說它是什麼意思。只猜對一半，不算。」"
+        },
+        {
+          "id": "q4-gargoyle-riddles-p01-2",
+          "level": "infer",
+          "prompt": "凱雅猜「墳」，為什麼不對？",
+          "choices": [
+            "「墳」沒有人，也不是走累了要做的事",
+            "「墳」裡面沒有土，跟謎題的前半句完全不合",
+            "石像鬼沒有聽清楚她說的話",
+            "她沒有找人扶，不能算"
+          ],
+          "answer": 0,
+          "explanation": "「墳」的左邊有土，可是找不到兩個人，意思也跟「走累了」對不上。謎題的每一句都要用到。"
+        },
+        {
+          "id": "q4-gargoyle-riddles-p01-3",
+          "level": "infer",
+          "prompt": "第二題，「牛很生氣，要去跟大家說」。這半句在幫你猜什麼？",
+          "choices": [
+            "答案裡面有一頭完整的牛",
+            "答案的意思跟「說給人家聽」有關",
+            "答案的念法跟「牛」一樣",
+            "答案是牛最喜歡吃的東西"
+          ],
+          "answer": 1,
+          "explanation": "後半句說的是意思。「要去跟大家說」，所以答案和說給別人聽有關。牛的尾巴被咬掉了，字裡的牛也不會是完整的。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你拿一根樹枝，在地上把字拆開來寫。兩個「人」，一個「土」。一個「牛」，把下面那一豎的尾巴擦掉，再放一個「口」。一個「門」，裡面也放一個「口」。小龍在旁邊幫你把寫錯的踩掉。",
+      "en": "You wrote the parts of the words on the ground.",
+      "listen": "ground",
+      "next": "r01"
+    },
+    "r01": {
+      "type": "recall",
+      "prompt": "三個字謎的答案，照順序放上去。",
+      "answer": "坐告問",
+      "tiles": [
+        "坐",
+        "告",
+        "問",
+        "座",
+        "吃",
+        "間",
+        "聞",
+        "喊",
+        "牢"
+      ],
+      "notes": [
+        {
+          "title": "第一題",
+          "quote": "兩個人，肩膀靠著肩膀，在土上面。他們走累了。"
+        },
+        {
+          "title": "第二題",
+          "quote": "一口咬掉牛尾巴。牛很生氣，要去跟大家說。"
+        },
+        {
+          "title": "第三題",
+          "quote": "門裡站著一張嘴。它有事不知道，才站在那裡。"
+        }
+      ],
+      "almost": [
+        {
+          "text": "坐告間",
+          "reply": "「間」的門裡面是「日」，沒有嘴巴。"
+        },
+        {
+          "text": "坐告聞",
+          "reply": "「聞」的門裡面是一隻耳朵。耳朵是用來聽的，嘴巴呢？"
+        },
+        {
+          "text": "座告問",
+          "reply": "「座」的上面多了一個「广」。字謎裡沒有房子呀。"
+        },
+        {
+          "text": "坐牢問",
+          "reply": "「牢」裡面的牛，尾巴還在。"
+        }
+      ],
+      "miss": "先用樹枝畫出字的樣子，再看後半句的意思，兩邊都要對。",
+      "explanation": "兩個人在土上面，走累了要「坐」。牛少了尾巴，下面一個口，去跟大家說，是「告」。門裡有一張嘴，不知道才要「問」。",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "「坐。告。問。」你說。石像鬼的眼睛轉了一圈，又轉了一圈。大家都站起來了，趕驢的人已經把韁繩握在手上。師傅剛好走完第九圈，停下來，扶著班森的頭，說原來是「坐」，他現在就想坐。",
+      "en": "\"Sit. Tell. Ask.\" You got all three words right!",
+      "listen": "right",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "gate-gargoyle",
+      "text": "都對了。……可是，你還是不能過去。",
+      "en": "All correct. ...But you still cannot pass.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "carter",
+      "expr": "surprised",
+      "text": "什麼？那猜對要做什麼？",
+      "en": "What? Then why did we guess?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "石像鬼沒有回答。牠看看左邊的架子，看看右邊的架子，再低頭看看自己的腳。牠蹲下來，把頭靠到你的耳朵旁邊，聲音壓得好低，低到只剩下石頭磨石頭的沙沙聲。",
+      "en": "The gargoyle put its big head near your ear.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "gate-gargoyle",
+      "text": "我問你一件事，不要跟別人說。……這裡，真的是門嗎？",
+      "en": "Can I ask you something? ...Is this really a gate?",
+      "listen": "really",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "choice",
+      "prompt": "牠的爪子抓著地面，抓得很緊。你怎麼回答？",
+      "options": [
+        {
+          "text": "「不是。這是晾紙的架子。」",
+          "next": "b10"
+        },
+        {
+          "text": "「你在找門嗎？找多久了？」",
+          "next": "b11"
+        }
+      ]
+    },
+    "b10": {
+      "type": "narration",
+      "text": "牠的翅膀垂下來了。這時候，風把架子上的紙吹得啪啪響，牠聽見了，全身一抖，又站起來，把翅膀張到最開。「有聲音！有人要闖進來！這是門！這是門！」",
+      "en": "Its wings fell down. Then the wind made a noise. \"Somebody is coming!\"",
+      "next": "b12"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "「很久。很久。」牠說，「狗洞，我守過。兩棵樹中間，我守過。有一次，我守了一雙褲子。」風把架子上的紙吹得啪啪響，牠全身一抖，又站起來。「有聲音！有人要闖進來！」",
+      "en": "\"A long time,\" it said. \"I once guarded a pair of pants.\" Then the wind made a noise!",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "退到我後面！牠忘了自己守的是什麼，才會看到什麼都怕。把胸口的字念給牠聽！",
+      "en": "Get behind me! Read the words on its chest!",
+      "listen": "chest",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "battle",
+      "foe": "gate-gargoyle",
+      "tune": {
+        "level": 4
+      },
+      "next": "b14"
+    },
+    "b14": {
+      "type": "narration",
+      "text": "「守此門者，不眠不休。」灰從牠的胸口掉下來，掉了一地。石像鬼收起翅膀，站得直直的，看了看四周。牠看到晾架，看到紙，看到路上兩輛車，看到草地上一圈一圈歪歪的腳印，不好意思地往旁邊挪了一步。",
+      "en": "The dust fell off. Now it saw the racks and the wagons. It moved to one side.",
+      "next": "b15"
+    },
+    "b15": {
+      "type": "line",
+      "speaker": "gate-gargoyle-restored",
+      "text": "對不起。……原來我是守門的，可是我的門不在這裡。那座城，很早就沒有了。",
+      "en": "I am sorry. My gate is not here. My city is gone.",
+      "listen": "city",
+      "next": "b16"
+    },
+    "b16": {
+      "type": "narration",
+      "text": "紙車骨碌碌地過去了。趕驢的人經過的時候，還是低著頭，快快走，怕牠再出一題。石像鬼蹲在路邊，看著車子，兩隻爪子放在膝蓋上，不知道要做什麼。小龍陪牠蹲著，也把爪子放在膝蓋上。",
+      "en": "The wagons went past. The gargoyle had nothing to do.",
+      "listen": "nothing",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你們帶著石像鬼，從紙坊的門口開始找。牠看看大門，搖搖頭，說太多人要進去，守了大家會餓肚子。牠看看貓鑽的那個洞，把頭伸進去，卡住了，花了好大的力氣才拔出來。",
+      "en": "You looked for a gate. The mill's door? No. The cat's hole? No!",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "走到北邊的溪旁，叩，叩，叩，海瑟正在釘木頭。放石灰水的池子今天剛圍好木柵，留了一個小小的柵門。她嘴裡咬著三根釘子，說話的時候，釘子跟著上下動。大家都站在白線的後面。",
+      "en": "Hather was making a new gate around the lime pool.",
+      "listen": "pool",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "小的愛跑，大的愛看。我總不能整天站在這裡吧？皮誰洗？",
+      "en": "Children run. Big ones come to look. I can't stand here all day!",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "池子裡的水白白的，靜靜的，看起來像牛奶。小學徒上個星期還說，看起來好好喝。石灰水碰到手會痛，跑進眼睛很危險，喝下去更危險，所以誰都不可以靠近。可是柵門那麼矮，連小龍都跨得過去。",
+      "en": "The water looked like milk. But it could hurt you.",
+      "listen": "hurt",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "石像鬼沒有說話。牠看看左邊，是木柵。看看右邊，是木柵。中間有兩根門柱，有一塊會動的木板，有一個鐵鉤，推一下，會「咿」的一聲。牠伸出一根爪子，推了一下，又推了一下。",
+      "en": "Left, a fence. Right, a fence. And in the middle...",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "gate-gargoyle-restored",
+      "text": "是門。……裡面有危險的東西。外面有要保護的人。這是門！",
+      "en": "It is a gate! ...There is danger inside, and people outside!",
+      "listen": "danger",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "牠自己走到柵門外面，把落葉掃開，轉過身，坐下來。大小剛剛好，翅膀一張開，整個池子都擋住了。海瑟把嘴裡的釘子拿下來，繞著牠走了一圈，拍拍牠的背，說比木頭牢。",
+      "en": "It sat down in front of the gate. It was just the right size.",
+      "listen": "size",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "choice",
+      "prompt": "石像鬼問，守門可不可以出字謎。你說什麼？",
+      "options": [
+        {
+          "text": "「可以。猜錯的就不准進去。」",
+          "next": "c09"
+        },
+        {
+          "text": "「猜對了，也不可以讓他們進去喔。」",
+          "next": "c10"
+        }
+      ]
+    },
+    "c09": {
+      "type": "narration",
+      "text": "「那猜對的呢？」石像鬼問。大家都愣住了。海瑟說，猜對的也不准，誰都不准，只有她跟師傅可以。石像鬼點點頭，把「誰都不准」念了三遍，刻在自己的腳邊。",
+      "en": "\"And if they are right?\" it asked. \"Still no!\" said Hather.",
+      "next": "c11"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "石像鬼點點頭，說這個牠會，牠今天早上就是這樣做的。海瑟說那就對了，除了她跟師傅，誰都不准。石像鬼把「誰都不准」念了三遍，刻在自己的腳邊。",
+      "en": "\"I can do that,\" it said. \"Nobody goes in.\"",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "第一個來試的是大學徒。石像鬼問她，一個十，下面一張嘴巴，說的是很久很久以前，猜一個字。大學徒馬上說：「古！」她高興得跳起來。石像鬼說，對了，很厲害，不准進去。大學徒氣得在外面走來走去，說再來一題。",
+      "en": "\"Right,\" said the gargoyle. \"You are very smart. You can't come in.\"",
+      "listen": "smart",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "太陽快要下山的時候，師傅提著桶子來了。他要拿石灰水，明天泡皮要用。他走到柵門前面，很高興地跟石像鬼點點頭，伸手去推門。石像鬼的翅膀，唰的一聲，張開了。",
+      "en": "In the evening, the master came with a bucket.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "line",
+      "speaker": "gate-gargoyle-restored",
+      "text": "兩個一樣的字，肩膀靠著肩膀，就是「朋」。走掉一個，剩下的那一個，晚上會出來。猜一個字。",
+      "en": "Two friends stand side by side. One goes away. The other one comes out at night.",
+      "listen": "night",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "我是師傅！這是我的池子！",
+      "en": "I am the master! This is my pool!",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "「剩下一個……晚上會出來……貓頭鷹？」師傅把桶子放下來，低著頭，用手指頭在手心寫字。他的頭頂上，月亮剛好從樹的後面露出來。你張開嘴巴，海瑟馬上把手指放在嘴唇上。過了一會兒，遠遠的草地上，傳來班森的聲音：「師傅，慢一點，還有兩圈。」",
+      "en": "The moon was over his head, but he did not look up. Soon, Benson was counting again. \"Two more circles, master!\"",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "half-a-friend",
+      "title": "師傅又倒著繞了三圈",
+      "entry": "石像鬼忘了自己守哪一扇門，蹲在晾架中間出字謎。我猜對了坐、告、問，牠還是不讓我過去，還偷偷問我這裡是不是門。後來牠去守石灰池的柵門，猜對的人也不准進去。連師傅要提石灰水，都被牠考倒了。（是「月」，那時候就掛在他頭上。）",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        }
+      ]
+    }
+  }
+}

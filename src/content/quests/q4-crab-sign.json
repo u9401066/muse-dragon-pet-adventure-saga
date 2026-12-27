@@ -1,0 +1,50 @@
+{
+  "questId": "q4-crab-sign",
+  "title": "歐黛的螃蟹牌子掛反了",
+  "curriculum": ["自 INc-II-8"],
+  "grade": 4,
+  "thread": "daily",
+  "status": "published",
+  "zone": "old-ferry",
+  "giver": "歐黛",
+  "note": "歐黛白天睡覺，門口掛一塊螃蟹木牌。小龍覺得螃蟹倒過來很可憐，替牠轉正了。",
+  "needs": ["done:ch-g4-grass-boat"],
+  "cast": {"odette": "歐黛", "edd": "埃德", "finn": "芬恩"},
+  "beats": [
+    {"object": "crab-sign", "at": "a01", "until": "b01", "objective": "歐黛睡覺的帆布棚外面，今天怎麼有那麼多人？過去看看"},
+    {"object": "odette", "at": "b01", "objective": "月亮出來了，歐黛提著燈站在路上，一動也不動。到她旁邊去"}
+  ],
+  "adds": [
+    {"id": "crab-sign", "kind": "clue", "sprite": "sign", "name": "燈架上的螃蟹木牌", "at": [27, 15], "talk": ["一塊木頭刻成的螃蟹，掛在燈架上，兩隻眼睛長長的。後面有一張小小的帆布棚。"]}
+  ],
+  "changes": [
+    {"object": "crab-sign", "talk": ["螃蟹的眼睛朝下。底下貼著小龍畫的圖：眼睛朝上，畫一個太陽打叉；眼睛朝下，畫三個 Z。", "繩子換過了，一頭綁著一顆小石頭。風再大，螃蟹也不會自己轉過來。"]},
+    {"object": "odette", "talk": ["今天睡得很好。……六個鐘頭，沒有人來借鹽。", "月亮圓的晚上，我還是會想起海邊。牠們今年，應該也過完馬路了。"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "七月二十九日，小龍一大早就在做好事。牠幫青蛙讓路，幫石頭翻身。走到歐黛的帆布棚外面，牠看見燈架上掛著一隻木頭螃蟹，眼睛朝下，八隻腳朝天。牠覺得好可憐，就把牠轉過來，還拍拍牠的背，叫牠不用謝。", "en": "The dragon is helping everyone today. He sees a crab made of wood. It is upside down! \"Poor thing,\" he says. He turns it around.", "listen": "crab", "next": "a02"},
+    "a02": {"type": "narration", "text": "這件事牠沒有告訴你。所以到了中午，你只覺得奇怪，歐黛的棚子平常靜悄悄的，今天怎麼進進出出，好像在開市集。", "en": "He does not tell you. At noon, you see something strange. Odette's tent is always quiet. Today, people go in and out all the time.", "next": "a03"},
+    "a03": {"type": "line", "speaker": "finn", "text": "“Good morning, good morning!” 我來問路！我把水壺放在……我自己的攤子在哪裡？", "en": "Good morning, good morning! Can you help me? Where did I put my shop?", "next": "a04"},
+    "a04": {"type": "narration", "text": "帆布掀開一條縫，歐黛坐起來，頭髮亂亂的，眼睛只有一半打開。她很小聲地跟他說，往西走六十步。芬恩謝了她，還坐下來跟她聊了一會兒魚。她說沒關係。他一走，她就倒下去。", "en": "Odette sits up. Her eyes are only half open. \"Sixty steps that way,\" she says softly. Finn sits down and talks about fish. \"It is all right,\" she says.", "next": "a05"},
+    "a05": {"type": "narration", "text": "才過一會兒，埃德來借鹽。歐黛坐起來，把鹽給他。又過一會兒，埃德來還鹽，她又坐起來。後來三隻雞排成一排走進去，在裡面繞了一圈，又排成一排走出來，走最後面的那一隻，嘴上咬著她的襪子。", "en": "Edd comes for some salt. She sits up. Then he brings the salt back. She sits up again. Then three hens walk in, one by one. The last one comes out with her sock.", "listen": "salt", "next": "a06"},
+    "a06": {"type": "line", "speaker": "odette", "expr": "sleepy", "text": "……沒關係。……請進。……沒關係。", "en": "It is all right. Please come in. It is all right.", "next": "a07"},
+    "a07": {"type": "narration", "text": "你問埃德，為什麼今天大家都來找她。埃德指一指螃蟹說，牌子上寫的啊，眼睛朝上，就是可以進去。燈架後面釘著一張紙，字小得要把鼻子貼上去看，邊邊還夾著一頁更舊的。小龍念到第一行，尾巴就垂下來了。", "en": "You ask Edd why everyone is here. \"Look at the crab,\" he says. \"Its eyes are up, so we can go in.\" There is a paper behind it. The words are very small. The dragon reads the first line, and his tail goes down.", "next": "p01"},
+    "p01": {"type": "passage", "title": "螃蟹木牌的看法", "text": "眼睛朝上：醒著。有事請進來。\n眼睛朝下：在睡。沒有事請不要進來。有事，也請進來。\n真的有事，不用管螃蟹，直接叫我的名字。\n\n（牌子是從前海邊的小孩刻的。他們說我說話太小聲，要有一個東西替我說。）\n\n【夾在後面的一頁　海邊的守路簿】\n八月，月亮圓。\n媽媽們晚上從林子裡下來，肚子底下抱著好多卵。路的另外一邊就是海，牠們要走到水邊，把孩子放進水裡，再走回來。\n路寬，我走八步。牠們要走好久。\n今晚過路的媽媽，一共五十三隻。有大的，有小的，有一隻只剩七隻腳，走得一樣直。\n\n第一輛車。我站到路中間，舉燈。趕車的說他趕時間。我說，對不起，一下下就好。他看到牠們，把帽子拿下來了。\n第二輛車。載西瓜的。等了很久，下來，坐在路邊看。後來分我一片西瓜。他說他天天走這條路，從來不知道晚上這麼熱鬧。\n第三輛車。趕車的人在睡覺，牛自己停的。\n有一隻走到一半，不走了。我蹲在旁邊，也不知道要說什麼。我說，妳慢慢來。牠就走了。\n天快亮的時候，最後一隻回到林子裡。路上空了。\n\n受傷的：無。\n等的人裡面罵人的：一個。後來也不罵了。\n\n明天也要來。白天要睡飽，不然晚上舉不高。", "glossary": [{"word": "卵", "meaning": "螃蟹、魚和很多蟲的蛋"}], "questions": [{"id": "q4-crab-sign-p01-1", "level": "retrieve", "prompt": "照牌子的意思，歐黛睡覺的時候，螃蟹的眼睛要朝哪裡？", "choices": ["朝上面", "朝下面", "朝著海", "朝著門口"], "answer": 1, "explanation": "紙上寫「眼睛朝下：在睡」。朝上是醒著，誰都可以進去。"}, {"id": "q4-crab-sign-p01-2", "level": "infer", "prompt": "守路簿最後說「白天要睡飽」，是為了什麼？", "choices": ["白天太熱，沒有辦法做別的事", "海邊的小孩規定她要這樣做", "她怕趕車的人又來罵她", "晚上要一直舉著燈，擋住車子"], "answer": 3, "explanation": "她寫「不然晚上舉不高」。沒有睡飽，燈舉不高，車子看不見，過路的螃蟹就危險了。"}, {"id": "q4-crab-sign-p01-3", "level": "interpret", "prompt": "牌子上寫「有事，也請進來」。歐黛是一個怎麼樣的人？", "choices": ["自己很睏，還是怕別人需要她", "白天太無聊，希望大家來找她", "常常寫錯字，後面忘記擦掉", "她不相信別人看得懂牌子"], "answer": 0, "explanation": "她在睡覺，還特別寫有事可以進來，今天被吵醒那麼多次，也都說沒關係。她把別人的事看得比自己的睡覺重要。"}], "next": "a08"},
+    "a08": {"type": "line", "speaker": "dragon", "expr": "surprised", "text": "……是我轉的。我以為牠跌倒了，爬不起來。", "en": "I turned it around. I thought it fell and could not get up.", "next": "a09"},
+    "a09": {"type": "narration", "text": "太陽已經偏西。小龍趕快把螃蟹轉回去，自己坐在燈架底下當門神，誰走過來，牠就把爪子放在嘴巴前面。可是才坐了一會兒，天就暗了，歐黛的起床時間到了。她掀開帆布，謝謝牠替她看門，然後把燈點起來。", "en": "The dragon turns the crab again. He sits down by the tent and lets no one in. But it is too late. The sun is going down. It is time for Odette to get up.", "next": "b01"},
+    "b01": {"type": "narration", "text": "月亮只差一天就圓了，草地照得亮亮的，連你的影子都很清楚。歐黛提著燈站在路上，背挺得好直。你走到她面前，跟她說晚安。她沒有回答。你又靠近一點，聽見一聲很小、很小的呼嚕。", "en": "The moon is big and bright. Odette stands on the road with her lamp. \"Good evening,\" you say. She says nothing. Then you hear a very small sound. She is asleep!", "next": "b02"},
+    "b02": {"type": "narration", "text": "她站著睡著了。燈還提得好好的，跟平常一樣高，只有頭低了一點點。希爾薇伸手過去，輕輕把燈接下來。歐黛的手空了，還停在半空中，手指彎彎的，照樣提著一盞看不見的燈。", "en": "She is asleep on her feet. Sylvie takes the lamp from her hand. Odette's hand stays up in the air. She is still holding a lamp in her dream.", "listen": "dream", "next": "b03"},
+    "b03": {"type": "choice", "prompt": "路還是要有人看。希爾薇拿著燈，看看你。你們要怎麼做？", "options": [{"text": "叫醒歐黛，扶她去棚子裡睡", "next": "b04"}, {"text": "搬凳子來，讓她坐在旁邊睡，大家替她守", "next": "b05"}]},
+    "b04": {"type": "narration", "text": "你輕輕碰她的袖子。歐黛的眼睛馬上張開，說了一句沒關係，手往前伸，要拿燈。伸到一半，眼睛又閉起來了。希爾薇搖搖頭，說這樣叫她，她只會站得更直。你們搬來凳子，扶她坐下，替她蓋上斗篷。", "en": "You touch her arm. Her eyes open. \"It is all right,\" she says. Then they close again. So you get a chair for her, and put a cloak over her.", "next": "b06"},
+    "b05": {"type": "narration", "text": "你把凳子放在她後面，希爾薇扶著她的肩膀，慢慢往下坐。她坐下去了，手還舉著，小龍把自己的尾巴放進她的手裡，她就握住了，手才放下來。你替她蓋上斗篷，她小聲說，西瓜，謝謝。", "en": "You put a chair behind her. She sits down slowly. Her hand is still up, so the dragon puts his tail in it. \"Watermelon, thank you,\" she says in her sleep.", "next": "b06"},
+    "b06": {"type": "narration", "text": "你們站在她平常站的地方。歐黛說過規矩，只能站在燈下，不可以往白的那邊走，希爾薇守在最外面。燈比你想的重。你用兩隻手舉，舉到數完一百下，手就開始抖，換希爾薇，再換你。歐黛每天晚上，都是一個人舉到天亮。", "en": "You stand in the light with Sylvie. The lamp is heavy! You hold it up with both hands. You count to one hundred, and your arms are shaking. Odette does this every night, alone.", "listen": "heavy", "next": "b07"},
+    "b07": {"type": "narration", "text": "半夜，草裡有東西在動。你的心跳得好快，把燈舉高。有人從船那邊慢慢走過來，光著腳，眼睛閉著。是埃德！他兩隻手捧著，捧得好小心，手裡什麼也沒有。他走到歐黛的棚子前面，彎下腰說：「我來還鹽。」", "en": "At midnight, something moves in the grass. Someone comes from the boat. His eyes are closed. It is Edd! He is asleep, too. His hands are empty, but he holds them up. \"I am bringing back the salt,\" he says.", "next": "b08"},
+    "b08": {"type": "line", "speaker": "dragon", "text": "怎麼大家今天都站著睡覺！", "en": "Why is everyone asleep on their feet today?", "next": "b09"},
+    "b09": {"type": "narration", "text": "希爾薇小聲說，不要搖他，不要抓他，先去找大人。小龍跑去把芬恩叫來。芬恩用手掌輕輕扶著埃德的背，你學歐黛的樣子，把燈放低，照在他的腳前面，說：「這邊走。對不起，一下下就好。」埃德點點頭，跟著那團光走回船上，躺好了。芬恩替他蓋毯子，從頭到尾一個字也沒有說，臉都憋紅了。", "en": "\"Do not shake him,\" says Sylvie softly. \"Get a grown-up.\" The dragon gets Finn. Finn puts a hand on Edd's back, very lightly. You hold the lamp low. \"This way, please,\" you say. Edd follows the light back to bed. And Finn does not say one word!", "next": "b10"},
+    "b10": {"type": "narration", "text": "月亮走到西邊的時候，歐黛醒了。她先看自己的手，手裡是小龍的尾巴。再看路，路上有一盞燈，燈下站著兩個人。她馬上要站起來，說對不起。小龍坐在她腳上，不讓她站。", "en": "The moon is in the west now. Odette wakes up. She sees the dragon's tail in her hand. She sees you with her lamp. \"I am sorry,\" she says. The dragon sits on her feet, so she cannot get up.", "next": "b11"},
+    "b11": {"type": "line", "speaker": "dragon", "text": "該說對不起的是我！妳的螃蟹，是我轉的。今天晚上，我們是妳的眼睛朝上。", "en": "I am sorry! I turned your crab around. So tonight, we are the crab with its eyes up.", "next": "b12"},
+    "b12": {"type": "narration", "text": "歐黛沒有生氣，她把斗篷分了一半蓋在小龍身上。她說在海邊的時候，她舉了一個晚上的燈，都是替別人看路。她想了想，又說，第一次有人替她看。說完，她把臉轉到有月亮的那一邊去。", "en": "Odette is not angry. She puts half of her cloak over the dragon. \"I always watched the road for others,\" she says. \"No one watched it for me before.\"", "next": "b13"},
+    "b13": {"type": "narration", "text": "第二天，三隻雞把襪子還回來了，放在棚子門口。埃德問大家，他的腳底怎麼都是泥巴。小龍在牌子下面貼了一張說明圖，還找來一顆小石頭，要綁在繩子的一頭。綁在螃蟹眼睛那一邊，要翻過來，得先把石頭解開。小龍說這樣最好，因為牠不會解結。", "en": "The next day, the hens bring the sock back. The dragon draws a picture and puts it under the crab. You tie a small stone to the crab. Now it is hard to turn. \"Good,\" says the dragon. \"I am bad at knots.\"", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "eyes-down", "title": "換我們替她舉燈", "entry": "歐黛的螃蟹牌子，眼睛朝上是醒著，朝下是在睡。小龍好心把牠轉正，結果整天都有人進去找她，連雞也去了。晚上她提著燈，站著就睡著。我和希爾薇輪流替她舉燈，舉到月亮偏西。燈很重，一百下手就抖了。明天起，看到眼睛朝下，走路要小聲。", "rewards": [{"kind": "coins", "amount": 10}]}
+  }
+}

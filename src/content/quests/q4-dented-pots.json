@@ -1,0 +1,52 @@
+{
+  "questId": "q4-dented-pots",
+  "title": "芬恩的湯鍋敲凹了",
+  "grade": 4,
+  "curriculum": ["英 Ac-II-1"],
+  "thread": "daily",
+  "status": "published",
+  "zone": "seven-wells",
+  "giver": "芬恩",
+  "note": "昨天大家敲著芬恩的新湯鍋上街，今天還回來八個，每一個都凹了。他的牌子要全部換過。",
+  "needs": ["done:m4-read-aloud"],
+  "cast": {"finn": "芬恩", "cook": "伙房的大嬸", "quinn": "昆恩", "luo": "小羅"},
+  "beats": [
+    {"object": "finn", "at": "a01", "until": "b01", "objective": "芬恩笑得好大聲，可是他的手一直在摸鍋子。去看看他的攤子"},
+    {"object": "dp-pots", "at": "b01", "objective": "八個鍋子排在木架上，牌子都不對了。幫芬恩把英文牌子換好"}
+  ],
+  "adds": [
+    {"id": "dp-pots", "kind": "clue", "sprite": "detail-soup-stall", "name": "八個凹掉的湯鍋", "at": [22, 20], "when": "before", "talk": ["八個鍋子排成兩排，每一個都有凹洞，有的大，有的小。敲一下，聲音是「噗」。"]},
+    {"id": "dp-keep", "kind": "clue", "sprite": "detail-dish-prize", "name": "芬恩不賣的那個鍋子", "at": [22, 20], "when": "after", "talk": ["牌子上寫著 NOT FOR SALE。鍋子上有三個凹洞，兩個小的，一個大的，看起來像一張在笑的臉。", "你敲一下，噗。芬恩在後面說：“That is Dirk!” 他說大的那個洞是達克敲的。達克昨天敲了兩個鍋子，只換回去一個。"]}
+  ],
+  "changes": [
+    {"object": "finn", "talk": ["“Old pot, good soup!” 舊鍋子，好湯！我現在每一個鍋子都先敲一個凹洞。……開玩笑的！", "“Not for sale!” 那個不賣！你要的話，我給你看，看不用錢。"]},
+    {"object": "cook", "talk": ["這個凹的地方剛好放湯匙，湯匙就不會滑進湯裡。做鍋子的人怎麼都沒有想到？"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "「沒關係！沒關係！“No problem!”」芬恩笑得很大聲，笑得比平常快。他的攤子前面放著八個湯鍋，昨天早上還亮得可以照臉，今天全部都凹了。他每說一次沒關係，手就伸過去，摸一摸其中一個，摸完再摸下一個。", "next": "a02"},
+    "a02": {"type": "line", "speaker": "dragon", "text": "這個凹洞是我敲的！我用尾巴敲的！……啊。對不起。", "en": "I made this one with my tail! ...Oh. I am sorry.", "listen": "tail", "next": "a03"},
+    "a03": {"type": "narration", "text": "昨天停收的信來了，大家高興得到處跑，芬恩把新鍋子一個一個發下去，讓每個人都有東西可以敲。他自己也敲了，敲得最用力。今天早上，鍋子一個一個還回來，有人放下就跑，有人說它本來就長這樣。", "next": "a04"},
+    "a04": {"type": "line", "speaker": "finn", "text": "“They were happy. I was happy, too.” 大家很高興，我也很高興。……可是，誰要買凹的鍋子呢？", "en": "They were happy. I was happy, too. But who will buy these pots?", "listen": "happy", "next": "a05"},
+    "a05": {"type": "narration", "text": "他的攤子上有五塊小木牌，四塊寫著英文，一塊還是空白的。有客人來，他就指給人家看。昨天夜裡風大，牌子全部吹倒了，他撿起來亂插。爐子上那個鍋子正滾著湯，旁邊插著 NOT FOR SALE，誰也不知道它會燙。", "next": "p01"},
+    "p01": {"type": "passage", "title": "芬恩的牌子說明", "text": "（芬恩說，學徒寫，貼在攤子旁邊。芬恩說得很快，手也一直比，比的那些寫不下來。）\n\nNEW：新的。沒有人用過，沒有人敲過，昨天以前，我所有的鍋子都是這個。我每天早上擦一遍，擦到看得見自己的牙齒。有人早上買了新的，下午拿回來說不要，裡面還有一顆豆子。那個就不可以再寫 NEW 了。\n\nOLD：舊的。有人用過，便宜一點。舊的鍋子不一定不好，我媽媽的鍋子比我還老，煮出來的湯最好喝，她誰也不借。\n\nHOT：很燙。不可以摸。上次有人問我，HOT 是不是「很紅」的意思，我還沒有說完，他摸了，後來他就會這個字了。\n\nNOT FOR SALE：不賣。你一直看也不賣。給我很多錢也不賣。說「拜託」也不賣，說很多次「拜託」也一樣。（目前沒有東西插這塊牌子，可是一定要準備一塊，做生意的人都有。）\n\n還有一塊牌子空白的，我還沒有想好要寫什麼。它是給「說不出來是新的還是舊的」那種東西用的。\n\n買東西不一定要用錢，拿東西來換也可以。要是我不知道你拿來的是什麼，我會先聞一聞。\n\n有問題請問我。我聽不懂的時候，會一直點頭，那不是答應的意思。我要是真的答應，會跟你握手，握很久。", "questions": [{"id": "q4-dented-pots-p01-1", "level": "retrieve", "prompt": "正在煮湯的鍋子，旁邊應該插哪一塊牌子？", "choices": ["NEW", "OLD", "HOT", "NOT FOR SALE"], "answer": 2, "explanation": "說明上寫：「HOT：很燙。不可以摸。」正在煮湯的鍋子會燙手。"}, {"id": "q4-dented-pots-p01-2", "level": "infer", "prompt": "「他摸了，後來他就會這個字了」，那個人發生了什麼事？", "choices": ["他被燙到，就記住了", "他請芬恩教他念了好多遍", "他把那塊牌子買回家看", "他覺得紅色的鍋子很漂亮"], "answer": 0, "explanation": "HOT 是「很燙」。他以為是「很紅」，伸手去摸，燙了一下，從此就不會忘記。"}, {"id": "q4-dented-pots-p01-3", "level": "infer", "prompt": "跟芬恩講價的時候，看到他一直點頭，表示什麼？", "choices": ["他答應賣你便宜一點", "他可能聽不懂你的話", "他想請你坐下來喝湯", "他覺得你說得很有道理"], "answer": 1, "explanation": "他自己說：「我聽不懂的時候，會一直點頭，那不是答應的意思。」"}], "next": "b01"},
+    "b01": {"type": "narration", "text": "你先把 HOT 插到有湯的那個鍋子旁邊，請小龍站遠一點，再把拔下來的 NOT FOR SALE 還給芬恩。然後是那八個凹的。它們排成兩排，前面還插著 NEW。芬恩站在旁邊看著你，手放在口袋裡，好像在等醫生說話。", "next": "b02"},
+    "b02": {"type": "choice", "prompt": "這八個鍋子不能再插 NEW 了。應該插哪一塊？", "options": [{"text": "OLD", "next": "b03"}, {"text": "HOT", "next": "b03x"}, {"text": "NEW 插著就好，不要說", "next": "b03y"}]},
+    "b03x": {"type": "narration", "text": "小龍馬上把爪子縮到背後。芬恩伸手拿起一個，笑著說它一點也不燙，它只是凹。你把 HOT 插回煮湯的鍋子，換成 OLD。芬恩看了那三個字母好久，說它們昨天早上還是小寶寶。", "next": "b04"},
+    "b03y": {"type": "narration", "text": "昆恩剛好走過來，看了一眼牌子，敲敲鍋子，噗。他說新的鍋子不是這個聲音。芬恩把 NEW 拔起來，說不行，他不騙朋友。他自己插上 OLD，插得很慢，說它們昨天早上還是小寶寶。", "next": "b04"},
+    "b03": {"type": "narration", "text": "芬恩看著那三個字母，嘆了一口氣，說它們昨天早上還是小寶寶，今天就變老了。他把 NEW 收進懷裡，拍一拍。八個鍋子插著 OLD，擺了一個上午，走過去的人都不敢看，因為每個人都認得自己敲的那個洞。", "next": "b04"},
+    "b04": {"type": "narration", "text": "大嬸來買鹽，拿起最左邊的一個，翻過來看，又翻回去。她從圍裙口袋裡抽出湯匙，放在鍋子邊邊凹下去的地方。湯匙躺在那裡，穩穩的，沒有滑進去。她把鍋子搖一搖，湯匙還是沒有掉。", "next": "b05"},
+    "b05": {"type": "line", "speaker": "cook", "text": "我的湯匙每天掉進湯裡三次！這個我要了！誰敲的？敲得真好！", "en": "My spoon falls into the soup three times a day! I want this pot! Who hit it? Good job!", "listen": "spoon", "next": "b06"},
+    "b06": {"type": "line", "speaker": "dragon", "text": "我！我敲的！是我的尾巴！", "en": "Me! I did it! It was my tail!", "next": "b07"},
+    "b07": {"type": "narration", "text": "大嬸這樣一喊，走過去的人又走回來了。沒有人帶錢，可是大家都想要自己敲的那一個。芬恩聽不懂那麼多人一起說話，就一直點頭。你趕快站到他前面，請大家排隊，一個一個說，拿什麼來換。", "next": "b08"},
+    "b08": {"type": "choice", "prompt": "小羅說，他要用一隻襪子換一個鍋子。芬恩看著你。", "options": [{"text": "「一隻太少了，要一雙。」", "next": "b09a"}, {"text": "「芬恩，你需要什麼？」", "next": "b09b"}]},
+    "b09a": {"type": "line", "speaker": "luo", "text": "一雙？……我沒有一雙的。我有兩隻不一樣的，還有一雙手套，幾乎是新的！", "en": "Two socks? ...Mine do not match. But I have some gloves, and they are almost new!", "next": "b10"},
+    "b09b": {"type": "line", "speaker": "finn", "text": "“My hands are cold!” 我的手很冷！擦鍋子的時候最冷！", "en": "My hands are cold! I clean pots every day!", "listen": "cold", "next": "b10"},
+    "b10": {"type": "narration", "text": "小羅的手套，再加上赫姆的一雙，換走兩個鍋子。大嬸用一個大南瓜換走一個，達克用五個小南瓜換走一個，他每拿出一個，就跟它說一次再見。有人拿來一包醃蘿蔔的鹽巴，芬恩看看自己背後那一大袋鹽，還是收下了。", "next": "b11"},
+    "b11": {"type": "narration", "text": "昆恩說他沒有東西，可是他會剪頭髮。芬恩坐在木箱上，脖子圍著布，剪刀喀嚓喀嚓。剪完他拿鍋子來照，鍋子是凹的，照出來的頭髮一邊高一邊低。他嚇了一大跳，換到另一個鍋子再照，那一個更可怕。", "next": "b12"},
+    "b12": {"type": "line", "speaker": "quinn", "text": "是鍋子凹，不是我剪歪。……應該是吧。", "en": "The pot is bent. Your hair is fine. ...I think.", "next": "b13"},
+    "b13": {"type": "narration", "text": "太陽下山，南瓜、手套、鹽巴排成一排，鍋子剩下兩個。一個換給了第一天就來敲鍋子的小孩，他拿來一顆很漂亮的石頭。石頭是新的還是舊的，誰也說不出來，芬恩就把空白的牌子插在它旁邊。最後一個，有人出兩個大南瓜要換。芬恩拿起那個鍋子，看著上面三個凹洞，沒有點頭。", "next": "b14"},
+    "b14": {"type": "narration", "text": "他從懷裡拿出 NOT FOR SALE，這塊牌子從來沒有用對過。他把鍋子掛在自己的架子最上面，牌子插在旁邊，退後兩步，敲了它一下。噗。他笑了起來，這一次，沒有笑得很快。", "next": "b15"},
+    "b15": {"type": "line", "speaker": "finn", "text": "“Not for sale. This was a good day.” 這個不賣。昨天是很好的一天。", "en": "This pot is not for sale. Yesterday was a good day.", "listen": "Yesterday", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "not-for-sale", "title": "八個凹鍋換走七個，留下一個", "entry": "芬恩的八個新鍋子，被大家敲著上街，全部都凹了，不能再寫 NEW。我替他換上 OLD。大嬸發現凹的地方剛好放湯匙，大家就拿南瓜、手套、鹽巴、一顆石頭和一次理髮來換。最後一個他不換，掛在架子最上面，寫著 NOT FOR SALE。", "rewards": [{"kind": "coins", "amount": 10}]}
+  }
+}

@@ -21,6 +21,7 @@ import { canvas, INK, WASH } from './ink.ts';
 import { spell, warmSpells } from '../../../assets/battle/spells/paint.ts';
 import { chainLight } from '../../../assets/battle/trials/light.ts';
 import { stream } from '../../../assets/battle/stream.ts';
+import { fitBattle, thread } from '../../../assets/battle/worn/thread.ts';
 import { finish, reflects } from '../../../assets/battle/worn/surface.ts';
 
 export interface BattleInit { foe: Foe; dpr: number; still: boolean; height: number; scene: string; stage: DragonStage; crest?: Crest; look?: string; /** 龍息旺度 0–5 */ vigor: number; /** 希爾薇不在，她的動作都由龍做 */ solo?: boolean }
@@ -52,12 +53,17 @@ export class BattleScene extends Phaser.Scene {
   private shadows = new Map<Actor, Phaser.GameObjects.Ellipse>();
   private movement = new Map<Actor, Phaser.Tweens.Tween>();
   private generation = 0;
+  private cloth?: { layer: Phaser.GameObjects.Image; texture: Phaser.Textures.CanvasTexture; pose: string };
+  private hasFabric = false;
+  private fabric: Partial<Record<Worn['slot'], string>> = {};
   private nameLines: Phaser.GameObjects.Image | undefined;
   private lineKeys = new Map<string, string>();
   constructor() { super('battle'); }
 
   create(data: BattleInit): void {
     this.generation++;
+    this.fabric = {};
+    delete this.cloth;
     this.calm = gentle();
     this.nameLines = undefined;
     this.lineKeys.clear();
@@ -129,6 +135,20 @@ export class BattleScene extends Phaser.Scene {
     const gen = this.generation;
     this.wearing = new Map(items.map((item) => [item.id, item]));
     void this.changeSuit(suitOf(items), this.wearing);
+    this.fabric = Object.fromEntries(items.filter(i => thread[i.id]).map(i => [i.slot,i.id]));
+    if (this.cloth) {
+      this.cloth.pose = '';
+      this.cloth.layer.setVisible(false);
+    }
+    this.hasFabric = !this.d.solo && Object.keys(this.fabric).length > 0;
+    if (!this.cloth && this.hasFabric) {
+      const key = 'battle-tailor';
+      const texture = this.textures.createCanvas(key,480,410);
+      if (texture) {
+        this.cloth = { layer:this.add.image(0,0,key).setVisible(false), texture, pose:'' };
+        this.events.once('shutdown', () => this.textures.remove(key));
+      }
+    }
     for (const [slot, img] of this.layers) img.setVisible(this.wearing.has(slot));
     for (const item of items) {
       if (bodyPiece(item)) continue;
@@ -186,6 +206,16 @@ export class BattleScene extends Phaser.Scene {
 
   /** 裝備和身體共用腳底原點。每次換姿勢、移動或呼吸，都從當下的角色座標換算。 */
   update(): void {
+    if (this.cloth && this.hasFabric) {
+      const { layer, texture } = this.cloth, img = this.sylvie.img;
+      if (this.cloth.pose !== img.texture.key) {
+        this.cloth.pose = img.texture.key;
+        fitBattle(texture.context, img.texture.getSourceImage() as CanvasImageSource, this.cloth.pose, this.fabric);
+        texture.refresh();
+      }
+      layer.setVisible(img.visible).setPosition(img.x,img.y).setOrigin(img.originX,img.originY).setDepth(img.depth+.02)
+        .setDisplaySize(img.displayWidth,img.displayHeight).setRotation(img.rotation).setAlpha(img.alpha);
+    }
     if (this.nameLines) {
       const img = this.dragon.img, layer = this.nameLines, key = this.lineKeys.get(img.texture.key);
       layer.setVisible(img.visible && !!key);

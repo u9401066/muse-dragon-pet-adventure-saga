@@ -1,0 +1,441 @@
+{
+  "questId": "q4-missing-dictionary",
+  "title": "字書少了一本",
+  "grade": 4,
+  "curriculum": [
+    "國 Ab-II-3",
+    "國 Ab-II-10",
+    "綜 Cb-II-1"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "管墨的學徒",
+  "note": "三十本字書少了女部那一本。空位上插的木片沒有名字，只畫了一個水車。管墨的學徒要抓人洗桶子。",
+  "needs": [
+    "done:m4-same-word"
+  ],
+  "cast": {
+    "ink-boy": "管墨的學徒",
+    "apprentice": "諾拉",
+    "pete": "皮特"
+  },
+  "beats": [
+    {
+      "object": "dictionary-shelf",
+      "at": "a01",
+      "until": "b01",
+      "objective": "管墨的學徒站在字書架子前面數，數了四遍都少一本。過去看看"
+    },
+    {
+      "object": "wheel-hut",
+      "at": "b01",
+      "until": "c01",
+      "objective": "天黑了。跟希爾薇去水車小屋，從窗戶外面看一看"
+    },
+    {
+      "object": "dictionary-shelf",
+      "at": "c01",
+      "until": "d01",
+      "objective": "你知道是誰借的了。回到字書架子前面，想一想要怎麼幫他"
+    },
+    {
+      "object": "dictionary-shelf",
+      "at": "d01",
+      "objective": "隔天早上，空位上的木片換了一面。快去看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "wheel-hut",
+      "kind": "clue",
+      "sprite": "detail-mill-door",
+      "name": "水車小屋",
+      "at": [
+        3,
+        4
+      ],
+      "talk": [
+        "小屋的窗戶擦得很乾淨。窗臺上放著一把小刻刀，用布包得好好的，還有一堆捲捲的木屑。",
+        "門邊立著一塊木片，上面畫著水車。皮特爺爺要去借書的時候，就帶著它走。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "dictionary-shelf",
+      "talk": [
+        "三十本，一本也沒有少。架子旁邊掛著一塊舊舊的木片，畫著水車，誰看了都知道是誰。",
+        "口部那一本不在。空位上插著水車。管墨的學徒說，他這次連數都不用數。"
+      ]
+    },
+    {
+      "object": "new-copy-desk",
+      "talk": [
+        "桌上有一張撕了一半的紙：「偷書的人要洗桶子一個月。」後面被人劃掉，改成：「桶子大家一起洗。」"
+      ]
+    },
+    {
+      "object": "apprentice",
+      "talk": [
+        "牆上那個「妮」字，是我寫的。……寫得有一點擠。幸好他刻得很大。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "line",
+      "speaker": "ink-boy",
+      "expr": "determined",
+      "text": "二十八，二十九。……二十九！又是二十九！",
+      "en": "Twenty-eight, twenty-nine... Twenty-nine again!",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "三月二十四日的早上，管墨的學徒站在字書架子前面，手指頭一本一本點過去，點得每一本的書背都有一個小黑點。字書一共有三十本，照部首排，少的那一本是女部。",
+      "en": "There should be thirty books on the shelf. One was gone.",
+      "listen": "thirty",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "紙坊的規矩，拿走一本，就要在空位插一塊小木片，寫上自己的名字。空位上有木片，已經插三天了，可是上面沒有名字，只畫了一個圓圈，圓圈裡有一根一根的線。",
+      "en": "Somebody left a piece of wood there. It had a picture, but no name.",
+      "listen": "name",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "ink-boy",
+      "text": "這是什麼？太陽？車輪？切開的橘子？沒有寫名字，就是偷！",
+      "en": "Is it the sun? A wheel? An orange? No name means a thief!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "他很生氣，因為字書歸他管，書上的墨淡了，也是他一筆一筆補回去的。他已經寫好一張布告，貼在長桌上：「偷書的人要洗桶子一個月。」他洗了兩年的桶子，等這一天等很久了。",
+      "en": "\"The thief will wash the buckets for a month!\" he said.",
+      "listen": "wash",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "apprentice",
+      "text": "要借女部的書，為什麼不說呢？……為什麼不說呢？寫名字又不難。",
+      "en": "Why didn't they just say so? ...Why not?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "諾拉說完，把那塊木片拿起來，又放回原來的位置，放得很正。你和小龍蹲下來看。木片的邊邊溼過，又乾了。地板上有三個淡淡的鞋印，每一個鞋印的旁邊，都黏著幾片捲捲的木屑。",
+      "en": "You found some shoe marks and small pieces of wood.",
+      "listen": "shoe",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "choice",
+      "prompt": "鞋印是溼鞋子踩的，木屑是新削的。你先去查哪一樣？",
+      "options": [
+        {
+          "text": "聞聞看鞋印是什麼水",
+          "next": "a09"
+        },
+        {
+          "text": "比一比木屑是哪一種木頭",
+          "next": "a10"
+        }
+      ]
+    },
+    "a09": {
+      "type": "narration",
+      "text": "小龍趴下去聞。牠說不是湯，也不是石灰，是溪水，裡面有一點油，就是抹在輪子上，讓輪子不要吱吱叫的那一種。說完牠打了一個噴嚏，把木屑吹到架子底下去了。",
+      "en": "\"River water,\" said the dragon. \"And some oil.\"",
+      "listen": "oil",
+      "next": "a11"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "你撿起一片木屑，薄薄的，黃黃的，一捏就碎。跟架子的木頭不一樣，跟門也不一樣。小龍聞了聞，說有溪水的味道，還有油，抹在輪子上的那一種。",
+      "en": "The wood was thin and yellow. It smelled of river water and oil.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "圓圈，溪水，油。你把木片轉過來，又看了一次那個圖。圓圈外面還有一點一點的小短線，原來是水，正在往下滴。你忽然看懂了。你去找希爾薇，沒有先跟管墨的學徒說。",
+      "en": "Now you knew the picture. It was the water wheel!",
+      "listen": "water",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "晚上，水車還是咕嚕咕嚕地轉。希爾薇走在最前面，帶你們從屋子後面繞過去，離輪子遠遠的。小屋的窗戶亮著，地上印著一塊黃黃的光，光裡面，有一個影子彎著腰。",
+      "en": "That night, Sylvie took you to the small house by the water wheel.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "先看清楚。看清楚以前，不要敲門。",
+      "en": "Look first. Don't knock yet.",
+      "listen": "knock",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你踮起腳。看水車的皮特爺爺蹲在地板上，前面鋪了一層沙，他拿著一根樹枝，在沙上面寫字。寫一個，歪著頭看，用手掌抹掉，再寫一個。女部的字書就攤在他的膝蓋旁邊。",
+      "en": "Old Pete was writing in the sand with a stick.",
+      "listen": "sand",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他的書放倒了。",
+      "en": "His book is upside down.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "真的。字書的上面朝下，下面朝上。皮特翻一頁，把臉靠近，看好久，又翻一頁。他翻得很小心，手指頭先在褲子上擦過，才去碰紙角。海瑟也不認得字，她都大聲跟大家說。皮特卻把窗簾拉了一半，好像怕被人看見。",
+      "en": "Pete could not read. He never told anyone.",
+      "listen": "told",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "他的後面有一把小椅子，矮矮的，新新的，椅腳削得很圓。椅背上已經刻了兩個字，刻得很深。皮特轉過去看椅子，抓抓耳朵，又轉回來看字書，嘆了一口氣。椅背上刻的是「呢可」。",
+      "en": "Behind him was a small new chair with two words on it.",
+      "listen": "chair",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "大學徒前幾天說過，皮特有一個孫女，住在山腳下，名字是他取的，叫妮可，三月二十七日就滿五歲了。他每天跟人家說，他要自己做生日禮物，從木頭開始，什麼都不要別人幫忙。",
+      "en": "Pete had a granddaughter, Nicole. She would be five in three days.",
+      "listen": "five",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "皮特拿起一張買布的單子，上面寫著：「毛呢一塊。」毛呢就是厚厚的毛布，他買過，記得店裡的人怎麼念。他用粗粗的手指頭，指著第二個字：「毛……ㄋㄧˊ。是這個吧？可是人家說，女孩子的字，都住在女部呀。」他把字書又翻了一頁，還是倒的。",
+      "en": "\"This word sounds like her name,\" he said. \"But they told me to look in this book.\"",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "choice",
+      "prompt": "你要怎麼做？",
+      "options": [
+        {
+          "text": "敲門，告訴他寫錯了",
+          "next": "b10"
+        },
+        {
+          "text": "不要讓他知道有人看見，再想辦法",
+          "next": "b11"
+        }
+      ]
+    },
+    "b10": {
+      "type": "narration",
+      "text": "你的手才碰到門，屋子裡就砰的一聲。從窗戶看進去，皮特把書塞進被子，把沙踢散，坐在椅子前面，用背擋住那兩個字，臉紅得像胡蘿蔔。希爾薇拉住你，搖搖頭。你們退回草叢裡。",
+      "en": "You touched the door. Pete quickly hid everything! You went back.",
+      "next": "b12"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "你把手放下來。皮特又在沙上寫了一個，這一次連「口」都寫歪了。他用手掌抹掉，抹得很輕，好像怕沙會痛。你們退回草叢裡，小龍連尾巴都捲起來走路。",
+      "en": "You did not knock. You walked away very quietly.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "他沒有要偷。他是不好意思。……我們幫他，不要讓他更不好意思。",
+      "en": "He is not a thief. He is only shy. Let's help him in a quiet way.",
+      "listen": "shy",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你們回到字書架子前面，點了一枝蠟燭。皮特看不懂字，寫信給他也沒有用。可是他會看圖，他自己就畫了一個很好的水車。你從空位上拿起那塊木片，翻到沒有畫的那一面。",
+      "en": "Pete could not read words. But he could read pictures!",
+      "listen": "pictures",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "要告訴他哪裡錯了，先要自己弄清楚。希爾薇把口部的字書拿下來，翻到「呢」。女部的那一本在皮特那裡，不過「妮」這個字，諾拉有寫過，就貼在牆上。你把兩個字抄在一起看。",
+      "en": "You wrote the two words side by side.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "要讓不認得字的人看懂，木片要怎麼畫？排好先後。",
+      "items": [
+        "畫他刻的那個字「呢」",
+        "旁邊畫一張嘴巴，打一個叉",
+        "再寫一個「妮」",
+        "旁邊畫一個綁辮子的小女孩",
+        "最下面畫五個點：右邊那一半，一共五畫"
+      ],
+      "hint": "先說哪裡錯，再說怎麼改",
+      "explanation": "先讓他看到自己刻的字，再告訴他，旁邊有嘴巴的這個不對。接著才畫對的字和小女孩，最後用黑點告訴他有幾畫，刻的時候才不會少。順序一亂，他就不知道哪一個才是對的。",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你畫嘴巴，小龍伸出舌頭讓你照著畫。小女孩你沒有見過，就照著凱雅畫，再幫她加兩條辮子。畫好了，希爾薇在旁邊寫下兩個字的意思。她說，總有一天他會看得懂的。",
+      "en": "You drew a mouth and a little girl. Sylvie wrote some words, too.",
+      "listen": "mouth",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "半夜，你們把木片放在水車小屋的門口，用石頭壓住。你想到書放倒了，又在木片的角角畫了一本書，畫一個箭頭，指著天空。小龍敲了一下門，大家拔腿就跑。",
+      "en": "You left it by his door. Knock! Then you all ran.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "早上，你還沒有穿好鞋子，就聽見管墨的學徒在喊。他站在架子前面，手上拿著那塊木片，翻過來，翻過去，不知道該不該生氣。女部的書還沒有回來，可是木片回來了。",
+      "en": "In the morning, the piece of wood was back on the shelf!",
+      "listen": "shelf",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "同一塊木片，後來兩天，來來回回了好幾次。大學徒把每一次的樣子都抄在紙上，貼成一排。大家經過，都要站在那裡看一下，看著看著，沒有人再說「小偷」了，也沒有人說那是誰。大家都說，不知道，真的不知道。",
+      "en": "For two days, the piece of wood went back and forth.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "木片來回寫了四次",
+      "text": "【第一次　插在空位上】\n只有一個圓圈，裡面有八根線，外面有水滴。沒有名字。\n\n【第二次　半夜放在小屋門口】\n左邊：「呢」，一張嘴巴，一個叉叉。\n右邊：「妮」，一個綁辮子的小女孩。\n最下面是五個黑點：右邊那一半，一共五畫，不要少刻了。\n（綁辮子的小女孩是照凱雅畫的。凱雅說她的鼻子沒有那麼大。）\n下面有小字：口字旁的「呢」，是一塊毛呢的「呢」。女字旁的「妮」，才是女孩子的名字。兩個字的右邊一樣，所以念起來一樣。\n角角：一本書，箭頭朝上。\n\n【第三次　隔天早上，回到架子上】\n一個好大的大拇指。\n旁邊畫了一把椅子，椅背上有一個洞。洞的旁邊畫了一個人，嘴巴張得大大的，頭髮站起來。地上畫了好多木屑，像下雪一樣，還有一隻被嚇跑的老鼠。\n再過去，是一個問號，畫得像釣魚鉤。\n\n【第四次　那天晚上，管墨的學徒寫的】\n一塊方方的小木板，塗了膠，蓋在洞上面。\n木板上空空的，畫了一枝刻刀。\n下面有一行字，他知道對方看不懂，還是寫了：\n「書不用急著還。刻壞一塊沒關係，我第一次補字，把整頁都塗黑了。」",
+      "questions": [
+        {
+          "id": "q4-missing-dictionary-p01-1",
+          "level": "infer",
+          "prompt": "「妮」和毛呢的「呢」念起來一樣，是因為哪個部分？",
+          "choices": [
+            "兩個字的右邊都是「尼」",
+            "兩個字的左邊都是「口」",
+            "兩個字都是五畫",
+            "兩個字都有小女孩"
+          ],
+          "answer": 0,
+          "explanation": "木片上寫：「兩個字的右邊一樣，所以念起來一樣。」左邊不同，一個是口字旁，一個是女字旁，女孩子的名字用的是女字旁。"
+        },
+        {
+          "id": "q4-missing-dictionary-p01-2",
+          "level": "infer",
+          "prompt": "第三次的圖，皮特想說什麼？",
+          "choices": [
+            "他要把椅子送給管墨的學徒",
+            "椅背挖破了一個洞，他不知道怎麼辦",
+            "他釣魚釣到一把椅子",
+            "他不喜歡你們畫的圖，請你們重畫"
+          ],
+          "answer": 1,
+          "explanation": "大拇指是謝謝。椅背上有一個洞，旁邊的人嘴巴張大、頭髮站起來，是嚇了一跳。後面的問號，是在問要怎麼辦。"
+        },
+        {
+          "id": "q4-missing-dictionary-p01-3",
+          "level": "interpret",
+          "prompt": "管墨的學徒為什麼寫了自己把整頁塗黑的事？",
+          "choices": [
+            "他想讓大家知道，他補字補得很好",
+            "他要皮特賠一本新的字書",
+            "他怕皮特把字書也塗黑了",
+            "他想讓皮特知道，做壞了不丟臉"
+          ],
+          "answer": 3,
+          "explanation": "他前面說「刻壞一塊沒關係」，後面就說自己也做壞過。他已經不生氣了，還想辦法讓對方好過一點。"
+        }
+      ],
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "ink-boy",
+      "text": "……我只是怕他把書弄髒。我才沒有要幫他。",
+      "en": "I just want my book clean. I am not helping him!",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "可是大家都看見了，那天晚上，就是他自己把木片送去水車小屋的，走得很快，怕有人問他要去哪裡。長桌上的布告撕了一半，又貼回去，「偷書的人」被劃掉了，後面改了幾個字。",
+      "en": "But that night, he walked to Pete's house. He changed his notice, too.",
+      "listen": "walked",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "三月二十七日的早上，女部的字書回來了，正正地插在空位上，書皮外面多包了一層乾淨的布。皮特站在門口，沒有進來。他的背後有一把小椅子，椅子上坐著一個小女孩，兩隻腳搖呀搖。",
+      "en": "On the third morning, the book came home. A little girl came, too!",
+      "listen": "morning",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "pete",
+      "text": "她今天生日，吵著要來看水車。……順便，順便坐一下。",
+      "en": "It is her birthday. She wanted to see the wheel.",
+      "listen": "birthday",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "大家都圍過去看椅子。椅背中間補了一塊方方的木板，上面刻著「妮可」，兩個字好大，差點就刻出去了。女字旁刻得最深，用手摸，可以摸到底。妮可用手指頭，順著筆畫走了一次。",
+      "en": "The chair said \"Nicole.\" The words were big and deep.",
+      "listen": "deep",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "「這個是我！」妮可說。她從椅子上滑下來，跑進紙坊，跑到字書架子前面，抬頭找了一圈，指著剛剛回來的那一本。書背上有一個大大的「女」。「這個也是我！爺爺教我的！」",
+      "en": "\"This is me!\" she said. \"Grandpa taught me!\"",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "皮特的臉又紅成胡蘿蔔了。管墨的學徒咳了一聲，問他，那塊木片還要不要。他拿出來的，就是畫水車的那一塊，已經擦乾淨了，鑽了一個洞，穿了繩子。他說，這樣下次比較好找。",
+      "en": "The ink boy gave Pete his piece of wood. \"For next time,\" he said.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "皮特把木片拿在手上，看看架子，又看看你，看了很久。你假裝在綁鞋帶。你的鞋子沒有鞋帶。他笑了起來，走到架子前面，伸出手，從口部那裡抽出一本，把水車插進去。",
+      "en": "Pete smiled at you. Then he took another book from the shelf.",
+      "listen": "another",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "line",
+      "speaker": "pete",
+      "text": "我想看看，那個「呢」到底是誰。我跟它也算認識了。",
+      "en": "I want to meet that other word. I know it a little now.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "走到門口，他又停下來，把書轉了一圈，上面朝上，下面朝下，夾在手臂底下。他問管墨的學徒，桶子在哪裡。他聽說借書不寫名字，要洗一個月。",
+      "en": "At the door, he asked, \"Where are the buckets?\"",
+      "listen": "buckets",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "chair-with-a-name",
+      "title": "妮可坐在自己的名字前面",
+      "entry": "女部的字書不見了三天，木片上只畫著水車。皮特爺爺不認得字，想刻孫女的名字，把「妮」刻成了「呢」。我們沒有說破，用圖畫告訴他。椅子補好了，他又借走口部那一本，還問桶子在哪裡。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        }
+      ]
+    }
+  }
+}

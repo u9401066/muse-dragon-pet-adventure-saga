@@ -1,0 +1,63 @@
+{
+  "questId": "q4-cloud-home",
+  "title": "小弟弟要帶一朵雲回家",
+  "curriculum": ["自 INf-II-3", "國 Be-II-1"],
+  "grade": 4,
+  "thread": "companion",
+  "status": "published",
+  "zone": "cloud-pasture",
+  "giver": "四歲的弟弟",
+  "note": "小龍說牠抓過好幾朵雲。四歲的弟弟聽了，抱著一個空罐子，天沒亮就來等牠。",
+  "needs": ["done:m4-dry-the-lambs"],
+  "cast": {"little-brother": "四歲的弟弟", "pasture-girl": "撿羊毛的女孩", "elder": "紡羊毛的阿嬤"},
+  "beats": [
+    {"object": "pasture-sign", "at": "a01", "until": "b01", "objective": "牧場的路牌底下，坐著一個抱著空罐子的小孩。去問他在等誰"},
+    {"object": "cliff-fence", "at": "b01", "until": "c01", "objective": "罐子裡什麼也沒有。到欄杆旁邊，看看別的東西是怎麼碰到雲的"},
+    {"object": "cloud-posts", "at": "c01", "objective": "天亮了，雲剛剛走過去。跟弟弟一起，去看看昨天晚上放的碗"}
+  ],
+  "adds": [
+    {"id": "cloud-posts", "kind": "clue", "sprite": "fence", "name": "兩根晒被單的木樁", "at": [27, 15], "talk": ["兩根木樁，中間以前拉過繩子。大嬸說這裡晒的被單，晚上收回去，比早上掛出來的時候還溼。"]}
+  ],
+  "changes": [
+    {"object": "cloud-posts", "talk": ["兩根木樁中間拉著一張細細的毛線網，底下放著一個碗。沒有雲的時候，碗是空的。", "弟弟每天早上來看一次。碗裡有水，他就說：「早安。」"]},
+    {"object": "weather-post", "talk": ["天氣籤的旁邊釘著一張海報：「找雲。白色，很大，不咬人。」底下多貼了一張小的：「找到了。在碗裡。」"]},
+    {"object": "pasture-girl", "talk": ["我弟弟說雲住在碗裡。我本來要跟他說不是，後來我看了看碗，就沒有說了。"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "七月九日，天才剛亮，路牌底下坐著撿羊毛的女孩的弟弟。他四歲，懷裡抱著一個醃菜的空罐子，膝蓋上放著蓋子，頭髮翹起來一撮，上面都是霧水。他說他沒有在等你，他在等小龍。", "en": "It is early morning. A little boy is sitting under the sign. He is four. He has an empty jar in his arms. He is waiting for the dragon.", "listen": "jar", "next": "a02"},
+    "a02": {"type": "line", "speaker": "little-brother", "text": "牠說要帶我去抓雲。", "en": "He said we can catch a cloud.", "listen": "cloud", "next": "a03"},
+    "a03": {"type": "narration", "text": "你轉頭看小龍。小龍忽然對路牌上的字很有興趣，一個字一個字念，念完正面又去念背面，背面沒有字。弟弟很認真地告訴你，小龍抓過好幾朵，大的、小的，還有一朵會打嗝的，抓雲很簡單。", "en": "You look at the dragon. The dragon is very busy with the sign. \"He has caught many clouds,\" the boy tells you. \"One of them had hiccups. He says it is easy.\"", "next": "a04"},
+    "a04": {"type": "line", "speaker": "dragon", "expr": "surprised", "text": "……我是說，比抓魚簡單。……魚很滑嘛。", "en": "I said it was easier than fish. Fish are very hard to hold!", "next": "a05"},
+    "a05": {"type": "narration", "text": "你問弟弟，為什麼要抓雲。他看看旁邊，站起來，小聲告訴你一個大祕密。媽媽天天洗被單，晒了三天都不會乾，媽媽說，都是雲害的。所以他要帶一朵回家，給它坐在椅子上，好好跟它說。", "en": "\"Why do you want a cloud?\" you ask. \"Mother's sheets never get dry,\" he says. \"She says the clouds do it. I will take one home. I will give it a chair, and we will talk.\"", "listen": "sheets", "next": "a06"},
+    "a06": {"type": "narration", "text": "一片雲剛好從崖那邊爬上來，矮矮的，貼著草走，走到你們的膝蓋。弟弟大叫一聲，抱著罐子就衝過去。希爾薇跟在他旁邊，先跟大家說好，只能在欄杆裡面的草坡追，看不到她的手了，就停下來站好。", "en": "A low cloud comes up over the grass. The boy runs to it with his jar. \"Stay on this side of the fence,\" says Sylvie. \"If you cannot see my hand, stop.\"", "next": "a07"},
+    "a07": {"type": "choice", "prompt": "雲從你的腳邊流過去，白白的，涼涼的。要用什麼抓？", "options": [{"text": "用罐子舀，舀滿了馬上蓋起來", "next": "a08"}, {"text": "把帽子拿下來，從上面蓋住它", "next": "a09"}, {"text": "大家拉著被單，把它整個包起來", "next": "a10"}]},
+    "a08": {"type": "narration", "text": "你跟弟弟一人拿罐子，一人拿蓋子。他喊一二三，喊到二你就蓋下去了。罐子裡面白白的！弟弟抱著它跑到太陽底下，把蓋子打開一條縫，把眼睛貼上去看。裡面沒有白的。只有一點點醃菜的味道。", "en": "He holds the jar, and you hold the lid. One, two, three! It is white in there! He runs to the sun and opens it. The white is gone. It only smells like old vegetables.", "next": "a11"},
+    "a09": {"type": "narration", "text": "你撲過去，帽子蓋在草上。小龍坐在帽子上面，不讓它跑掉。弟弟蹲下來，把手伸進帽子底下摸，摸到一個軟軟涼涼的東西，嚇得把手收回來。帽子掀開一看，是一隻青蛙。青蛙瞪了你們一眼，自己跳走了，看起來比你們還要生氣。", "en": "You put your hat over it. The dragon sits on the hat. The boy puts his hand under it. Something is soft and cold! It is a frog. It is angry, and it jumps away.", "listen": "frog", "next": "a11"},
+    "a10": {"type": "narration", "text": "希爾薇抓兩個角，你跟女孩抓兩個角，大家一起跑，被單鼓得好大好大。弟弟在旁邊跳，喊著抓到了，抓到一朵胖的！大家慢慢把被單放下來，一層一層打開，最裡面，坐著小龍。", "en": "You all hold a sheet and run. It gets big and round. \"We got a fat one!\" shouts the boy. You open the sheet. The dragon is sitting in it.", "next": "a11"},
+    "a11": {"type": "narration", "text": "太陽爬上來，雲往崖那邊走，愈走愈薄，後來就看不見了。罐子、帽子、被單，大家全部試過一次，三樣都是空的。弟弟沒有哭，他說可能是雲不知道有人在找它，要貼一張海報。他不會寫字，他說一句，你寫一句。", "en": "The sun comes up. The cloud gets thinner and thinner, and then it is gone. You have nothing. The boy does not cry. \"Maybe it does not know we are looking for it,\" he says. He wants to make a poster. You write for him.", "next": "p01"},
+    "p01": {"type": "passage", "title": "找雲的海報和抓雲方法", "text": "【海報】（弟弟說，你寫）\n找雲。\n白色，很大，不咬人。\n最後一次看到它，是今天早上，在草坡上，它往崖那邊走了。\n它沒有穿鞋子。\n它走路沒有聲音，所以要用看的，不要用聽的。\n要是看到很多朵，請找最矮的那一朵。太高的不是，我搆不到。\n找到的人，可以摸我的罐子一下。起司也可以分他一半，小的那一半。\n看到的人請告訴它，我家有椅子，有起司，不會罵它，只是要講被單的事。\n（他說要畫一張圖，才認得出來。他畫了一個圓圈，看了看，在旁邊又加了一句：「不是羊。」）\n\n【小龍的抓雲方法】（小龍說，你寫。牠本來不想說，弟弟一直拜託牠。）\n一、要很早起床。\n二、要安靜。雲聽到聲音會跑。\n三、跟它說你好。\n（弟弟問，你好要說很大聲還是很小聲。小龍說都可以。弟弟問，那第二條呢？）\n四、它跑，你就追。它不跑，你就假裝沒有在追。\n五、然後就抓到了。很簡單。\n（弟弟問，第四條跟第五條中間，要做什麼？）\n（小龍沒有回答。牠說牠要去喝水。）\n（弟弟說，師傅都是這樣，最重要的那一條，不會隨便告訴人家。他叫我把第四條跟第五條中間留大一點，等小龍回來再寫。）\n\n（我留了三行。到現在還是空的。弟弟每走過來一次，就看一次有沒有長出字來。）", "glossary": [{"word": "海報", "meaning": "貼在牆上或木板上，告訴大家一件事的紙"}], "questions": [{"id": "q4-cloud-home-p01-1", "level": "retrieve", "prompt": "弟弟要雲去他家，是想做什麼？", "choices": ["請雲幫忙把被單洗乾淨", "跟雲講被單晒不乾的事", "把雲放在椅子上當枕頭", "問雲為什麼沒有穿鞋子"], "answer": 1, "explanation": "海報上寫「不會罵它，只是要講被單的事」。前面他也說過，媽媽的被單晒不乾，都是雲害的。"}, {"id": "q4-cloud-home-p01-2", "level": "infer", "prompt": "小龍為什麼說牠要去喝水？", "choices": ["追了一個早上的雲，牠真的很渴", "牠聽見有人在水槽旁邊叫牠", "牠要去問別人怎麼把字寫好看", "牠沒有抓過，說不出要怎麼抓"], "answer": 3, "explanation": "「然後就抓到了」中間空了一大段，弟弟一問，小龍就走開了。真的抓過的人，會說得出中間做了什麼。"}, {"id": "q4-cloud-home-p01-3", "level": "interpret", "prompt": "弟弟把空著的三行，想成什麼？", "choices": ["小龍忘了寫，等一下要罵牠", "雲太快了，沒有人寫得出來", "很厲害的祕訣，要等牠肯說", "你寫字太慢，沒有寫完"], "answer": 2, "explanation": "他說「最重要的那一條，不會隨便告訴人家」。他完全相信小龍，所以替牠想了一個好理由。"}], "next": "b01"},
+    "b01": {"type": "narration", "text": "小龍沒有去喝水。你在欄杆旁邊找到牠，希爾薇陪牠坐著，牠把頭塞在翅膀底下。你在旁邊坐下，不小心把手放在欄杆上，馬上又拿起來。欄杆是溼的，摸起來冰冰的，可是昨天晚上沒有下雨。", "en": "The dragon did not go for a drink. You find him by the fence. You put your hand on the wood. It is wet! But it did not rain last night.", "next": "b02"},
+    "b02": {"type": "narration", "text": "雲從這裡走過去，留下了水。你跟小龍一樣一樣摸過去。大石頭只有上面溼了一點點。欄杆溼一條一條的。結在鈴鐺旁邊的那張蜘蛛網最奇怪，它細得快要看不見，上面卻掛滿水珠，重得往下彎。", "en": "The cloud left water here. The big stone is only a little wet. The fence is wetter. But a spider's web is full of water! It is so thin, and it has the most.", "listen": "web", "next": "b03"},
+    "b03": {"type": "choice", "prompt": "蜘蛛沒有追，也沒有罐子。為什麼它的網子抓到最多水？", "options": [{"text": "線又細又密，雲穿過去會留下水", "next": "b04"}, {"text": "網子掛得高，比石頭跟欄杆都靠近雲", "next": "b05"}, {"text": "蜘蛛網黏黏的，換成別的線就沒有用", "next": "b06"}]},
+    "b04": {"type": "narration", "text": "小龍往網子上輕輕吹了一口氣，白白的氣穿過去，線上又多了幾顆小小的水珠。石頭再大，雲只會從旁邊繞過去；網子有好多條細線，雲穿過去，每一條都留住一點點。", "en": "The dragon breathes on the web. His breath goes through, and there are more drops. A cloud goes around a stone. But it goes through a web, and every thread keeps a little water.", "next": "b07"},
+    "b05": {"type": "narration", "text": "旁邊有一根柱子比它還高，柱子頂上只溼了一點點。所以高不高，差得不多。小龍往網子上輕輕吹了一口氣，白白的氣穿過去，每一條細線上，都多了幾顆小小的水珠。原來是這些細線把水留下來的。", "en": "But a taller post is only a little wet. So high is not the answer. The dragon breathes on the web. His breath goes through, and every thread keeps a little water.", "next": "b07"},
+    "b06": {"type": "narration", "text": "小龍的尾巴上勾著一根羊毛線，不知道在哪裡勾到的，一點也不黏，上面也掛著一排水珠。牠往網子上吹一口氣，白白的氣穿過去，線上又多了幾顆。黏不黏沒有關係，要又細又多，水才停得住。", "en": "There is a wool thread on the dragon's tail. It is not sticky, but it has drops on it, too. So any thin thread is good. You just need many of them.", "next": "b07"},
+    "b07": {"type": "narration", "text": "「那我們也織一張網！」小龍的頭一下子從翅膀底下拔出來，耳朵翻過去一隻，也忘了翻回來。你們去找紡羊毛的阿嬤。她有一把紡壞的線，太細了，織襪子會破，她捨不得丟，在抽屜裡放了一年。", "en": "\"Let's make a web!\" says the dragon. You go to the old woman who makes wool thread. She has some bad thread. It is too thin for socks.", "next": "b08"},
+    "b08": {"type": "line", "speaker": "elder", "expr": "smile", "text": "拿去，拿去。我就說嘛，總有一天，會有人來要紡壞的。", "en": "Take it, take it. I knew it! One day, someone would want my bad thread.", "next": "b09"},
+    "b09": {"type": "narration", "text": "女孩最會打結，她照著蜘蛛網的樣子，在大嬸以前晒被單的兩根木樁中間拉線，一條直的，一條橫的，愈拉愈密。你在網子底下放一個大碗。弟弟把他的罐子也放在旁邊，怕碗不夠大。", "en": "The girl is good at knots. She makes a web between two posts. You put a big bowl under it. The boy puts his jar there, too. \"The bowl may be too small,\" he says.", "next": "b10"},
+    "b10": {"type": "narration", "text": "天黑了，雲還沒有來。小龍一直沒有去睡，牠走到弟弟旁邊，又走回來，走過去，再走回來。第四次，牠坐下來，兩隻前腳抱著尾巴，眼睛看著地上。", "en": "It is night. There are no clouds yet. The dragon walks to the boy and back, again and again. The fourth time, he sits down. He looks at the ground.", "next": "b11"},
+    "b11": {"type": "line", "speaker": "dragon", "expr": "sad", "text": "……我沒有抓過。一朵也沒有。打嗝的那朵，是我自己在打嗝。", "en": "I never caught one. Not one. The cloud with hiccups was me.", "next": "b12"},
+    "b12": {"type": "narration", "text": "弟弟看著牠。你在旁邊，手心都是汗。他把頭歪到左邊想，又歪到右邊想，想完了，伸手拍拍小龍的頭，拍得有點太用力。", "en": "The boy looks at him. He thinks about it for a while. Then he pats the dragon's head, a little too hard.", "next": "b13"},
+    "b13": {"type": "line", "speaker": "little-brother", "text": "沒關係。我也沒有抓過。那我們一樣。", "en": "It is okay. I never caught one. You never caught one. We are the same!", "next": "b14"},
+    "b14": {"type": "narration", "text": "小龍把頭放在他的膝蓋上，兩個人看著那張空空的網子。過了一會兒，弟弟問，那魚呢？魚有抓過嗎？小龍說，魚有，一條，在盤子裡。弟弟笑到往後倒，女孩把他背回家的時候，他已經睡著了。", "en": "The dragon puts his head on the boy's knees. \"What about fish?\" asks the boy. \"One,\" says the dragon. \"It was on a plate.\" The boy laughs and laughs. Then he falls asleep.", "next": "c01"},
+    "c01": {"type": "narration", "text": "七月十日，天剛亮，弟弟光著一隻腳，拉著希爾薇的手跑在最前面。雲才走過去，草坡上到處都是溼的。晒被單的地方，那張網子變成白的了，每一條線上都排滿亮晶晶的珠子，網子重得垂下來，尖尖的地方正在滴水。", "en": "The next morning, the boy holds Sylvie's hand and runs in front of you. The cloud was just here. The web is white now. There are drops on every thread. They fall down, one by one.", "listen": "drops", "next": "t01"},
+    "t01": {"type": "tale", "title": "碗裡的雲", "text": "滴。\n\n過了一會兒，又一滴。\n\n碗裡有半碗水。罐子裡也有，淺淺的一層，剛好蓋住底。弟弟趴在草地上，把下巴放在碗的旁邊，看著它。水很清楚，看得到碗底那朵藍色的花。\n\n女孩本來要說話。她昨天晚上就想好了，要跟弟弟說，這個是水，雲抓不回來，你不要難過。她蹲下來，嘴巴都張開了，看見他的臉，又閉上了。\n\n「它走好久喔。」弟弟說，「從山那邊，走到這邊。它又沒有鞋子。」\n\n「嗯。」小龍說。\n\n「它累了，」弟弟說，「就坐下來了。」\n\n滴。網子上又有一滴掉下來，碗裡的水晃了晃，圈圈一個推一個，推到碗邊，不見了。\n\n你想了想，覺得他說的，好像也沒有錯。昨天你們抱著罐子跑，跑了一整個早上，什麼都沒有抓到。昨天晚上大家都睡了，只有一張網子站在這裡，沒有追，也沒有喊，雲就從中間走過去，留下了這麼多。\n\n弟弟坐起來，把兩隻手放在膝蓋上，坐得很端正。他說過要好好跟它說的。\n\n「你好。」他對碗說，「你可以來玩。可是不要坐在我媽媽的被單上。那個是要晒乾的。」\n\n碗裡沒有回答。\n\n「你可以坐這裡。」他把碗往網子底下推了推，推到正中間，「這個是你的椅子。」\n\n小龍把臉轉到另外一邊去。牠說牠的眼睛裡有雲。", "next": "c02"},
+    "c02": {"type": "choice", "prompt": "弟弟小心地捧起碗，問你這朵雲要放在哪裡。", "options": [{"text": "澆給大嬸窗臺上的花，它就會跟花住在一起", "next": "c03"}, {"text": "把碗放在太陽下，讓它飛回去", "next": "c04"}]},
+    "c03": {"type": "narration", "text": "弟弟捧著碗，走了三十步，走得比誰都慢，一滴也沒有灑出來。水澆下去，土變成深深的顏色。他對花說，它走了很遠的路，你們要小聲一點。罐子裡的那一點點，他留在太陽下，中午去看，也不見了，他說那一半回家了。", "en": "He carries the bowl very slowly. He gives the water to the flowers. The water in the jar goes away in the sun. \"That half went home,\" he says.", "next": "c05"},
+    "c04": {"type": "narration", "text": "你們把碗放在石頭上晒太陽。弟弟坐在旁邊陪它，到了中午，碗裡只剩下淺淺一點，再過一會兒，連碗底的藍花都乾了。他抬頭往天上找，指著一朵很小的雲說，那一朵是他的。罐子裡剩下的，就拿去澆大嬸的花。", "en": "You put the bowl in the sun. At noon, there is no water in it. The boy looks up. \"That small one is mine,\" he says. You give the water in the jar to the flowers.", "next": "c05"},
+    "c05": {"type": "narration", "text": "阿嬤說這個水從空中下來，沾過羊毛，也沾過灰塵，澆花很好，不要拿來喝。小龍正要伸出舌頭，趕快收回去。女孩的媽媽聽完整件事，把家裡的被單改到牧舍後面去晒，那裡早上沒有雲。", "en": "\"It is good for flowers,\" says the old woman. \"But do not drink it.\" The dragon puts his tongue back in his mouth. The mother moves her sheets to a drier place.", "next": "c06"},
+    "c06": {"type": "narration", "text": "弟弟走去貼天氣籤的木板那裡，站在昨天的海報前面。他請你再寫一張小的，貼在下面。小龍也拿出那張抓雲方法，牠請你在空著的那三行，把字填進去。", "en": "The boy goes to his poster. He asks you to write one more line. The dragon takes out his paper, too. You can write the missing part now.", "next": "c07"},
+    "c07": {"type": "line", "speaker": "dragon", "text": "第四條跟第五條中間：拉一張網，然後回去睡覺。", "en": "Between four and five: make a web, and go to bed.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "it-sat-down", "title": "雲累了，坐在碗裡", "entry": "罐子、帽子、被單都抓不到雲，蜘蛛網上卻掛滿水珠。我們用阿嬤紡壞的細線織了一張網，放一個晚上，早上接到半碗水。小龍說了實話，牠一朵也沒有抓過。弟弟說沒關係，他也沒有。新的海報上寫著：「找到了。在碗裡。」", "rewards": [{"kind": "coins", "amount": 15}]}
+  }
+}

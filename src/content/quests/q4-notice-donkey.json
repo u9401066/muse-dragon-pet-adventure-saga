@@ -1,0 +1,461 @@
+{
+  "questId": "q4-notice-donkey",
+  "title": "布告說要捉驢子",
+  "grade": 4,
+  "curriculum": [
+    "國 Ab-II-10",
+    "國 Ab-II-6",
+    "國 Be-II-1"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "小學徒",
+  "note": "小學徒看了南橋的布告，一路哭回來，說管橋的人要捉驢子。大家只好把驢子藏起來。",
+  "needs": [
+    "done:m4-same-word"
+  ],
+  "cast": {
+    "paper-boy": "小學徒",
+    "carter": "趕驢的人",
+    "girl": "大學徒",
+    "bridge-keeper": "管橋的人"
+  },
+  "beats": [
+    {
+      "object": "paper-boy",
+      "at": "a01",
+      "until": "b01",
+      "objective": "小學徒從南邊的路上跑回來，一面跑一面哭。快問他怎麼了"
+    },
+    {
+      "object": "store-barn",
+      "at": "b01",
+      "until": "c01",
+      "objective": "大家要把驢子藏起來。到放舊紙的倉庫去，看看藏不藏得下"
+    },
+    {
+      "object": "dorm",
+      "at": "c01",
+      "until": "d01",
+      "objective": "倉庫不行，晾皮棚也不行。剩下學徒的宿舍了，快去幫忙"
+    },
+    {
+      "object": "dictionary-shelf",
+      "at": "d01",
+      "until": "e01",
+      "objective": "你手上有一張一模一樣的布告。去紙坊的字書架子，把不認得的字查出來"
+    },
+    {
+      "object": "bridge-notice",
+      "at": "e01",
+      "objective": "原來是大家看錯了。到南邊的路口，找管橋的人"
+    }
+  ],
+  "adds": [
+    {
+      "id": "bridge-notice",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "南橋的布告",
+      "at": [
+        17,
+        26
+      ],
+      "when": "before",
+      "talk": [
+        "一張好大的布告，漿糊還沒有乾。上面的字又多又小，最後一行寫著：「敬請配合」。"
+      ]
+    },
+    {
+      "id": "bridge-notice-new",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "重寫過的布告",
+      "at": [
+        17,
+        26
+      ],
+      "when": "after",
+      "talk": [
+        "「載滿東西的驢車，過橋收一枚。空車不用錢，走路也不用錢。收來的錢，全部拿去買木板。」",
+        "最下面多了一行，字比較歪：「驢子不會被捉。」旁邊有人畫了一頭在笑的驢子。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "paper-boy",
+      "talk": [
+        "「酌」我會寫了，左邊是「酉」，右邊是「勺」。……意思是看情形，跟勺子沒有關係。我本來以為要拿勺子舀驢子。"
+      ]
+    },
+    {
+      "object": "carter",
+      "talk": [
+        "那頂帽子，牠戴了就不肯還。上次過橋，管橋的人還跟牠說：「阿姨慢走。」"
+      ]
+    },
+    {
+      "object": "dorm",
+      "talk": [
+        "大學徒的床邊多了一張椅子，椅子上放著一頂有花的帽子。她說，等阿姨下次來玩。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "sad",
+      "text": "快！快把驢子藏起來！他們要來捉牠了！",
+      "en": "Hide the donkey! They are coming to take it!",
+      "listen": "hide",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "三月二十四日早上，小學徒從南邊的路上跑回來，跑掉了一隻鞋，眼淚鼻涕糊在一起。他抱住驢子的脖子，抱得好緊，驢子以為他要玩，咬了一下他的領子。",
+      "en": "The small boy ran home. He was crying. He held the donkey's neck.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "他說，南橋旁邊貼了一張好大的布告，上面蓋著紅紅的章。有好幾個字他不認得，可是他認得「驢」，認得「滿」，認得「收」，還有一個字，旁邊是一個勺子的「勺」。",
+      "en": "There was a big notice at the south bridge. He could read some words.",
+      "listen": "notice",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "滿的驢子，用勺子，收走！他們要把吃飽的驢子收走！",
+      "en": "Full donkeys... a spoon... take! They will take full donkeys!",
+      "listen": "spoon",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "趕驢的人低頭看他的驢子。驢子剛剛吃完兩捆草，肚子圓滾滾的，這輩子沒有這麼飽過。趕驢的人趕快把剩下的半捆草藏到背後。",
+      "en": "The donkey was very, very full.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "choice",
+      "prompt": "你覺得怪怪的。你先說什麼？",
+      "options": [
+        {
+          "text": "「你有幾個字不認得？」",
+          "next": "a07"
+        },
+        {
+          "text": "「我們去橋那邊再看一次。」",
+          "next": "a08"
+        }
+      ]
+    },
+    "a07": {
+      "type": "narration",
+      "text": "小學徒扳著手指頭數，數完一隻手，換另外一隻手。「七個，」他說，「可是重要的我都看懂了！」他還沒有說完，院子裡已經開始傳了。",
+      "en": "\"Seven words,\" he said. \"But I know the important ones!\"",
+      "next": "a09"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "「不可以去！」小學徒拉住你，「管橋的人就在那裡，手上還提著一個桶子！」提桶子做什麼？沒有人敢往下想。你還沒有開口，院子裡已經開始傳了。",
+      "en": "\"No! The bridge man is there with a bucket!\" he said.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "班森告訴凱雅，要收驢子。凱雅告訴管墨的學徒，要用勺子收。管墨的學徒想了一下，勺子，桶子，吃飽的驢子。到了中午，全紙坊都知道，他們要捉驢子去煮湯。",
+      "en": "By noon, everyone thought they wanted donkey soup!",
+      "listen": "soup",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "大學徒捲起袖子，說先藏倉庫。驢子走進去，走到第二個彎就卡住了，前面是紙，後面是門，尾巴露在外面甩來甩去。貓從稻草上抬起頭，看了一眼，把眼睛閉起來。",
+      "en": "First, they hid it in the store room. But its tail was outside!",
+      "listen": "tail",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "把尾巴塞進去！……不行，牠又甩出來了！",
+      "en": "Put the tail in! ...No, it came out again!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "小學徒自己站到門口，把驢子的尾巴放在自己的背後，假裝是他的。有人從路上走過，看了他一眼，又看了一眼。他很有禮貌地說，他天生就這樣。",
+      "en": "The boy stood there. \"It is my tail,\" he said.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "趕驢的人在後面，用一根胡蘿蔔，把驢子倒退著引出來。大家改藏晾皮棚，那裡的皮又大又白，一張一張繃在架子上，蹲在後面，外面一點也看不見。",
+      "en": "Next, they hid it behind the big white skins.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "藏得很好，連你都找不到。海瑟從溪邊走過來，問大家在做什麼。大家一起說：「沒有啊。」晾皮棚的後面，也有一個聲音跟著說：「呃——啊——」",
+      "en": "\"Nothing,\" everyone said. \"Hee-haw,\" said a voice.",
+      "listen": "voice",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "整個上游跟下游都聽見了。大學徒摀住自己的臉。就在這時候，南邊的路上走來一個人，戴著高帽子，一手提著桶子，一手拿著刷子。",
+      "en": "Then a man came up the road. He had a bucket!",
+      "listen": "bucket",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你們七手八腳，把驢子推進學徒的宿舍。大學徒打開她的箱子，拿出一頂有花的帽子，是她媽媽寄來的，她從來沒有戴過。凱雅拿來一條床單，班森搬來椅子。",
+      "en": "They pushed the donkey into the bedroom. The girl took out a hat with flowers.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "敲門的時候，驢子已經坐好了，床單從脖子蓋到地上，帽子戴得端端正正，兩隻耳朵從花的旁邊伸出來。大學徒站在旁邊，手放在牠的肩膀上，笑得臉都僵了。",
+      "en": "Now the donkey sat in a chair with a hat on. Knock, knock!",
+      "listen": "knock",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "bridge-keeper",
+      "text": "打擾了。我是南橋管橋的。……午安，這位太太。",
+      "en": "Hello. I look after the south bridge. ...Good afternoon, madam.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "surprised",
+      "text": "這是我阿姨！從很遠的地方來的！她……她不太會說這裡的話！",
+      "en": "This is my aunt! She comes from far away!",
+      "listen": "aunt",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "趕驢的人站在床單後面，手上握著胡蘿蔔，準備阿姨一站起來就塞過去。小龍坐在阿姨的腳上，因為床單短了一點，蹄子會露出來。小學徒站在門邊，嘴巴一直動，在練習說「她是阿姨」。",
+      "en": "The dragon sat on the aunt's feet. Donkey feet are not like people's feet!",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "管橋的人馬上把帽子脫下來，彎腰，對阿姨又說了一次午安，這一次說得很慢，很大聲。阿姨看著他，嘴巴動來動去，還在嚼中午的草。",
+      "en": "The man took off his hat. \"GOOD AFTERNOON,\" he said slowly.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "carter",
+      "text": "呃，她感冒了！",
+      "en": "Um, she has a cold!",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "「呃——啊——」阿姨說。管橋的人聽了，很擔心，從口袋裡找出一顆喉糖，雙手拿著，放在阿姨的腿上。他說這種感冒他也得過，聲音就是這樣，要多休息。",
+      "en": "\"Hee-haw,\" said the aunt. The man gave her a candy for her throat.",
+      "listen": "candy",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "他說他來，是要把多抄的布告拿一張給紙坊，請大家幫忙告訴別人。這三天好奇怪，車子來到橋頭，停下來看看布告，抓抓頭，就掉頭回去了，一輛也沒有過橋。他坐在橋頭等，等到都睡著了。",
+      "en": "He gave you a notice. For three days, the carts stopped, turned around, and did not use his bridge.",
+      "listen": "bridge",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "他把布告交給你，提起桶子，又跟阿姨說了一聲再見。你看了一眼桶子裡面。白白的，黏黏的，是漿糊。門一關上，阿姨就把喉糖連紙一起吃掉了。",
+      "en": "You looked into the bucket. It was only paste!",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你把布告攤在字書架子前面的地板上。小學徒說的沒有錯，「驢」、「滿」、「收」都在。可是這幾個字的中間，還有好多字，他念的時候全部跳過去了。",
+      "en": "The boy was right about some words. But he missed the others.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "最奇怪的是那個「勺」。勺的左邊，還有半個字，是「酉」。你沒有看過這個字，不知道怎麼念，也不知道它的意思，只好去查字書。",
+      "en": "There was one word you did not know.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "字書有三十本，要怎麼找到這個字？照先後排好。",
+      "items": [
+        "把字拆開，看出左邊的部首是「酉」",
+        "從架子上拿出酉部的那一本",
+        "翻到剩下三畫的那幾頁",
+        "一個字一個字看，找到「酌」",
+        "讀「酌」旁邊的解釋"
+      ],
+      "hint": "字書是照部首排的，先決定找哪一本",
+      "explanation": "先把字拆開，認出部首是「酉」，才知道要拿哪一本。同一個部首的字很多，剩下的「勺」有三畫，就翻到三畫那幾頁，一個一個看，找到了再讀解釋。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "酉部三畫，有好幾個字排在一起：酌，配，酒。就是第一個！你把字書放在布告旁邊，讓大家一起看。",
+      "en": "You found it! You put the two papers side by side.",
+      "listen": "found",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "布告和字書",
+      "text": "【南橋的布告】\n　　查南橋年久失修，橋板鬆動，行人不便。茲訂於三月二十一日起動工，至六月二十日止。\n\n　　施工期間，驢車滿載者，酌收過橋錢一枚，以充修橋之用。空車免收。步行者免收。\n\n　　橋面狹窄，請依序通行，切勿爭先。牽引牲畜者，務請緊握韁繩，以免落水。\n\n　　老弱婦孺，如需協助，請搖橋頭之鈴。\n\n　　過橋錢請投入箱中，恕不找零。\n\n　　敬請配合。\n　　　　　　　　　　　　　　南橋管理人\n\n【字書　酉部　三畫】\n　　酌　ㄓㄨㄛˊ\n　　「酉」本來是裝酒的罈子，「勺」是舀東西的勺子。拿勺子從罈子裡舀酒，倒進杯子，就是酌。\n　　倒酒的人要看杯子有多大，客人能喝多少，不可以一直倒。所以後來，「看情形決定」也叫做酌。\n\n【字書　車部　六畫】\n　　載　ㄗㄞˋ\n　　用車子或船裝東西。「滿載」，車上裝得滿滿的，再也放不下了。\n\n【字書　艸部　六畫】\n　　茲　ㄗ\n　　現在，這個時候。布告和公文很喜歡用這個字，平常說話沒有人用。要是對著朋友說「我茲在吃飯」，朋友會以為你咬到舌頭。\n\n（小學徒用鉛筆寫：可是牠吃得很滿。）",
+      "questions": [
+        {
+          "id": "q4-notice-donkey-p01-1",
+          "level": "infer",
+          "prompt": "「驢車滿載者，酌收過橋錢一枚」，誰要付錢？",
+          "choices": [
+            "剛剛吃飽的驢子",
+            "空著車子過橋的人",
+            "每一個走路過橋的人",
+            "車上裝滿東西的人"
+          ],
+          "answer": 3,
+          "explanation": "字書說「滿載」是車上裝滿東西。布告也寫「空車免收」、「步行者免收」。要付的是錢，沒有要把驢子收走。"
+        },
+        {
+          "id": "q4-notice-donkey-p01-2",
+          "level": "retrieve",
+          "prompt": "「酌」本來是什麼意思？",
+          "choices": [
+            "用勺子把酒舀進杯子",
+            "把裝酒的罈子洗乾淨",
+            "把驢子綁在橋邊",
+            "看看杯子裡還有沒有酒"
+          ],
+          "answer": 0,
+          "explanation": "字書寫：「拿勺子從罈子裡舀酒，倒進杯子，就是酌。」後來才多了「看情形決定」的意思。"
+        },
+        {
+          "id": "q4-notice-donkey-p01-3",
+          "level": "infer",
+          "prompt": "為什麼這三天，沒有一輛車敢過橋？",
+          "choices": [
+            "橋已經壞掉，整座不能走了",
+            "大家都到別的地方去玩了",
+            "車夫看不懂布告，就掉頭了",
+            "管橋的人睡著了，沒有人收錢"
+          ],
+          "answer": 2,
+          "explanation": "布告上寫，修理的時候橋還是可以走。車子卻都「停下來看看布告，抓抓頭」就回去了。小學徒看錯了，車夫大概也看不懂，不敢過橋。"
+        }
+      ],
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "所以……是收錢。沒有要收驢子。也沒有湯？",
+      "en": "So they want money. They don't want the donkey. And no soup?",
+      "listen": "money",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "大家轉過頭，看著坐在椅子上的阿姨。阿姨已經把帽子上的一朵花吃掉了，正在吃第二朵。大學徒「啊」了一聲，跑過去搶救她的帽子。",
+      "en": "The \"aunt\" was eating the flowers on her hat!",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "管橋的人坐在布告下面，下巴靠在桶子上。聽你說完，他站起來，把自己寫的布告從頭看到尾，又從尾看到頭，好像第一次看到它。",
+      "en": "You told the man everything. He read his notice again.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "bridge-keeper",
+      "expr": "surprised",
+      "text": "捉驢子？我連雞都不敢捉！這個……不是都這樣寫的嗎？我照以前的抄的。",
+      "en": "Take donkeys? I can't even catch a chicken! I copied an old notice.",
+      "listen": "copied",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "他說，寫得難一點，看起來比較像布告。小學徒已經把紙鋪好了，四個角用石頭壓住。管橋的人把刷子遞給你。大家說好，先說橋怎麼了，修到什麼時候，再說誰要付錢，誰不用付，錢拿去做什麼，要人幫忙的話放最後。",
+      "en": "He gave you his brush. \"Please write a new one,\" he said.",
+      "next": "m01"
+    },
+    "m01": {
+      "type": "mend",
+      "prompt": "重寫布告。照順序拼好，讓走過去的人一看就懂。",
+      "title": "南橋要修理了",
+      "cols": 1,
+      "pieces": [
+        "南橋的木板鬆了，要修理。",
+        "從三月二十一日，修到六月二十日。",
+        "載滿東西的驢車，過橋收一枚。",
+        "空車不用錢，走路也不用錢。",
+        "收來的錢，全部拿去買木板。",
+        "走不動的人請搖鈴，我來扶你。"
+      ],
+      "explanation": "先說發生什麼事，再說什麼時候，接著說誰要付錢、誰不用付，然後說錢用在哪裡，最後才說可以怎麼幫忙。",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "新的布告貼上去，漿糊還沒有乾，第一輛驢車就來了。車夫本來想掉頭，看了看布告，念出聲音來，念完，笑了一下，付了一枚，過去了。後面跟著第二輛，第三輛。",
+      "en": "The new notice was easy. Soon, many carts came.",
+      "listen": "carts",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "管橋的人高興得一直鞠躬。最後，他自己拿起刷子，在最下面加了一行，寫得歪歪的：「驢子不會被捉。」小學徒看了，這才去路邊找他掉的那隻鞋。",
+      "en": "He wrote one more line: \"Nobody will take your donkey.\"",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "大學徒把帽子洗乾淨，少了兩朵花的地方，她用紅色的碎布補上去。她說她要寫信跟媽媽說，帽子有人戴過了，大家都說好看。至於是誰戴的，信裡可以不用寫得那麼清楚。",
+      "en": "The girl fixed her hat. She did not tell her mom who wore it.",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "傍晚，趕驢的人牽著驢子過橋。車子是空的，不用錢。管橋的人摸摸驢子的頭，忽然停住，低下頭，看了看牠的耳朵，再看了看牠的嘴巴。",
+      "en": "That evening, the man looked at the donkey for a long time.",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "bridge-keeper",
+      "text": "你們家的阿姨……感冒好一點了嗎？",
+      "en": "How is your aunt? Is her cold better?",
+      "listen": "better",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "aunt-with-a-hat",
+      "title": "大學徒的阿姨吃掉兩朵花",
+      "entry": "小學徒看錯了南橋的布告，以為要捉吃飽的驢子。我們把驢子藏在倉庫、晾皮棚，最後讓牠戴帽子，假裝是大學徒的阿姨。查了字書才知道，「酌」是看情形，要收的是錢。新的布告寫得很清楚，橋上又有車了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        }
+      ]
+    }
+  }
+}

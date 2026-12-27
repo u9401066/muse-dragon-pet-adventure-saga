@@ -1,0 +1,52 @@
+{
+  "questId": "q4-quiet-shepherd",
+  "title": "劈柴的叔叔第一天看羊",
+  "curriculum": ["綜 Bb-II-2"],
+  "grade": 4,
+  "thread": "daily",
+  "status": "published",
+  "zone": "cloud-pasture",
+  "giver": "劈柴的叔叔",
+  "note": "今天整個下午，羊都歸劈柴的叔叔一個人管。他的聲音太小，叫羊回來，只有一隻抬頭。",
+  "needs": ["done:m4-extra-boots"],
+  "cast": {"quiet-uncle": "劈柴的叔叔", "barken": "巴肯", "pasture-boy": "牧場的男孩", "pasture-girl": "撿羊毛的女孩"},
+  "beats": [
+    {"object": "barken", "at": "a01", "until": "b01", "objective": "巴肯今天不看羊，他說要在屋裡坐著。去問他，羊要交給誰"},
+    {"object": "wood-pile", "at": "b01", "objective": "太陽快下山了，羊還散在坡上，叫不回來。到第五戶的柴堆旁邊，陪著劈柴的叔叔"}
+  ],
+  "adds": [
+    {"id": "wood-pile", "kind": "clue", "sprite": "crate", "name": "第五戶的柴堆", "at": [25, 19], "talk": ["柴疊得整整齊齊，每一根都一樣長。前面的地上用石灰畫了一條白線，不可以站進去。"]}
+  ],
+  "changes": [
+    {"object": "wood-pile", "talk": ["傍晚，咚，咚，咚。劈到第三根，羊就都回來了。", "白線外面多了一排蹄印，排得很整齊，牠們也知道不可以站進去。"]},
+    {"object": "weather-post", "talk": ["看羊的本子掛在這裡。七月十四日，第五戶，整頁只有一個字：「齊。」", "女孩在旁邊寫：「這樣就夠了。」"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "七月十四日中午，巴肯把長杖靠在牆上，把門關起來，一個人坐在屋子裡。今天下午，羊歸劈柴的叔叔管，只有他一個人。巴肯說，他不可以看，也不可以幫忙，他看了就會想說話。", "en": "Today Barken stays in his house. The quiet man from the fifth house will watch the sheep, all alone. \"I must not look,\" says Barken.", "listen": "alone", "next": "a02"},
+    "a02": {"type": "line", "speaker": "barken", "text": "……怎麼樣了？", "en": "How is it going?", "next": "a03"},
+    "a03": {"type": "narration", "text": "叔叔才剛走出去三步。你從窗戶告訴巴肯，他走了三步了。巴肯點點頭，坐好。過了一會兒，屋子裡又傳來一聲「怎麼樣了」。小龍在窗戶跟草坡中間跑來跑去，今天牠是送消息的。", "en": "The man took only three steps! You tell Barken through the window. Soon he asks again. The dragon runs between the hill and the window all day.", "next": "a04"},
+    "a04": {"type": "narration", "text": "其實一整個下午都很好。叔叔坐在石頭上，安安靜靜地看羊。羊吃草，他看草；羊看天，他也看天。女孩說，他坐得真好，羊都忘記他在那裡了。後來大家才知道，問題就是這個。", "en": "The afternoon goes well. The man sits on a stone and watches the sheep. He is so quiet that the sheep forget him. And that is the problem.", "next": "b01"},
+    "b01": {"type": "narration", "text": "太陽碰到山頂，該收羊了。一百二十三隻羊散在整片坡上，吃得正高興。叔叔站起來，清了清喉嚨，把手圍在嘴巴旁邊。大家都把耳朵伸長了。", "en": "The sun is low. It is time to go home. The sheep are all over the hill. The man stands up and puts his hands around his mouth.", "next": "b02"},
+    "b02": {"type": "line", "speaker": "quiet-uncle", "text": "……回來。", "en": "Come back.", "next": "b03"},
+    "b03": {"type": "narration", "text": "只有最近的那一隻抬起頭，左邊看看，右邊看看，找不到是誰在說話，又低下去了。男孩急得在原地跳。巴肯說過，今天誰都不准幫忙叫。可是巴肯沒有說，不可以教。", "en": "Only one sheep looks up. It can't see who is talking, so it eats again. The boy jumps up and down. No one can call for him. But they can teach him!", "listen": "teach", "next": "b04"},
+    "b04": {"type": "line", "speaker": "pasture-boy", "expr": "determined", "text": "用肚子喊！先吸氣，吸到這裡，再一次全部推出來！像這樣！喂——！", "en": "Shout from your belly! Take a big breath, and push it all out! Hey!", "next": "b05"},
+    "b05": {"type": "narration", "text": "三隻羊嚇得坐下來。叔叔認真地看著男孩的肚子，點點頭。他吸氣，吸了好長一口，肩膀愈抬愈高，臉愈來愈紅，外套的扣子「啵」的一聲飛出去一顆。你們都捂住耳朵。", "en": "Three sheep sit down in fear. The man takes a big, big breath. His face gets red. A button flies off his coat! You all cover your ears.", "listen": "button", "next": "b06"},
+    "b06": {"type": "line", "speaker": "quiet-uncle", "text": "……喂。", "en": "Hey.", "next": "b07"},
+    "b07": {"type": "narration", "text": "你們把手放下來，還以為他還沒有喊。小龍跑去跟窗戶說，喊過了。窗戶問，怎麼樣了。小龍想了一下，說，扣子很大聲。", "en": "\"Did he shout?\" you ask. Yes, he did. The dragon runs to the window. \"How is it going?\" asks Barken. \"His button was very loud,\" says the dragon.", "next": "b08"},
+    "b08": {"type": "choice", "prompt": "叔叔蹲在地上找扣子，耳朵紅紅的。你走過去，要跟他說什麼？", "options": [{"text": "「我們一起找。這片草很會藏東西。」", "next": "b09"}, {"text": "「我第一次叫小龍，牠也沒有過來。」", "next": "b10"}]},
+    "b09": {"type": "narration", "text": "你們兩個人趴在草裡找。他找左邊，你找右邊，找得很專心。扣子卡在一叢苜蓿中間，你撿起來給他。他把扣子放進口袋，拍了兩下，站起來的時候，肩膀沒有剛才那麼高了。", "en": "You look for the button together. No one talks. It is in the clover. He puts it in his pocket. Now his shoulders are not so high.", "next": "b11"},
+    "b10": {"type": "narration", "text": "「牠在睡覺，我喊了十幾次。」你說，「後來我打開餅乾罐，牠就來了。」叔叔抬起頭看你。他沒有笑，可是他把「餅乾罐」三個字，很小聲地又說了一遍，好像在想一件事。", "en": "\"It was asleep, and I called ten times,\" you say. \"Then I opened the cookie jar, and it came.\" The man looks up. \"The cookie jar,\" he says softly.", "next": "b11"},
+    "b11": {"type": "narration", "text": "風涼了，羊愈走愈遠。女孩把看羊的本子拿來，翻到前面，說裡面寫了好多叫羊的方法，每一戶都不一樣，說不定有一個他可以用。", "en": "It is getting cold, and the sheep walk away. The girl brings a book. Every family wrote how they call the sheep.", "next": "p01"},
+    "p01": {"type": "passage", "title": "看羊的本子：怎麼叫羊回來", "text": "（七戶人家輪流寫。）\n\n第一戶　拍手。拍得很慢，一下，一下。羊以為又要剪毛，全部跑到坡底下去了。不要用這個。\n\n第二戶　唱歌。羊會來，可是來了就不肯走，一定要聽到最後一句。那首歌有十一段。\n\n第三戶　三個人一起喊。羊會來。牠們大概是想叫我們不要喊了。\n\n第四戶的爺爺　我眼睛不好，用鈴鐺。羊聽了我的鈴鐺幾十年，知道搖鈴的人口袋有鹽。有一次我口袋裡沒有鹽，搖了，牠們也來了，站在我前面等，一隻也不肯走。從那天起，我口袋都要有鹽，不可以騙牠們。\n\n第六戶　大家怎麼叫，我們就怎麼叫。拍手也拍了，唱歌也唱了，搖鈴鐺也搖了，羊不知道要聽哪一個。\n\n第七戶　……坐著等。　巴肯\n（女孩寫）等多久？\n（巴肯寫）等到牠們想回來。\n（男孩寫）那天等到月亮出來，我晚餐都涼了。\n\n【男孩整理的重點】\n一、聲音要大。\n（女孩把這一條劃掉了。）爺爺的鈴鐺很小聲，羊也會來。\n二、要讓羊聽過很多次，而且每次聽到，都有一樣的好事情。\n\n第五戶　（這一格是空的。女孩去問過，他想了一天，第二天早上才來敲門，說，他沒有叫過羊。他每天傍晚就是劈柴，劈完了，拿乾草去餵牠們，天天都一樣。這個應該不算吧。）", "glossary": [{"word": "整理", "meaning": "把很多東西排好，留下有用的"}], "questions": [{"id": "q4-quiet-shepherd-p01-1", "level": "infer", "prompt": "女孩為什麼把「聲音要大」那一條劃掉？", "choices": ["爺爺的鈴鐺很小聲，羊也會來", "男孩的字寫得太大，看不清楚", "羊的耳朵不好，聽不見大聲的", "巴肯不喜歡別人大聲說話"], "answer": 0, "explanation": "她在旁邊寫了原因：「爺爺的鈴鐺很小聲，羊也會來。」羊認的是聽過很多次的聲音，不是大聲。"}, {"id": "q4-quiet-shepherd-p01-2", "level": "infer", "prompt": "女孩寫「這個應該不算吧」。照重點那一條來看，第五戶那一格，其實是什麼？", "choices": ["一個不能讓羊聽見的祕密", "一個羊每天都聽到的聲音", "一種比較省乾草的方法", "一件跟羊沒有關係的事"], "answer": 1, "explanation": "他每天傍晚劈柴，「劈完了，拿乾草去餵牠們，天天都一樣」。劈柴的聲音，羊聽過很多次，每次聽到，後面都有乾草。"}], "next": "b12"},
+    "b12": {"type": "narration", "text": "你把那一格指給叔叔看。他讀了一遍，又讀了一遍。然後他把本子還給女孩，走到柴堆前面，踏進白線裡，把斧頭拿起來。他回頭看了一眼，確定你們四個都站在線的外面。", "en": "You show him the page. He reads it twice. Then he goes to his wood and picks up his ax. He looks back. You are all behind the white line.", "next": "b13"},
+    "b13": {"type": "narration", "text": "咚。", "en": "Thump.", "next": "b14"},
+    "b14": {"type": "narration", "text": "木頭裂成兩半。坡上最近的那隻羊，嘴巴停了。咚。帶頭羊把頭抬起來。咚。遠遠的坡頂上，一個一個白點，全部轉過來了。沒有人喊，沒有人追，羊一隻接著一隻，往柴堆這邊走。", "en": "The wood breaks in two. One sheep stops eating. Thump. The first sheep looks up. Thump. All over the hill, white heads turn. Then they start to walk.", "next": "b15"},
+    "b15": {"type": "narration", "text": "一百二十三隻羊走到白線前面就停住，一排一排站好。每一隻都看著叔叔，等他放下斧頭。小羊渡口擠到最前面，嘴巴已經先動起來了，牠還沒有吃到，牠只是先準備。", "en": "A hundred and twenty-three sheep stop at the white line. They all look at him. One lamb is moving its mouth already. It is ready for dinner!", "listen": "dinner", "next": "b16"},
+    "b16": {"type": "line", "speaker": "pasture-girl", "text": "叔叔，你叫了好多年了！是我們不知道那是在叫！", "en": "You called them every day, for years! We just did not know it!", "next": "b17"},
+    "b17": {"type": "narration", "text": "叔叔把斧頭收好，掛到牆上最高的地方，才出來抱乾草。女孩從左邊數，男孩從右邊數，數到中間，兩個人碰在一起，一隻也沒有少。小龍跑去窗戶那邊，跑到一半，巴肯已經站在門口了。", "en": "He puts the ax away, high on the wall. Then he brings the hay. The girl and the boy count the sheep. They are all here!", "next": "b18"},
+    "b18": {"type": "line", "speaker": "barken", "text": "……我沒有看。我用聽的。", "en": "I did not look. I only listened.", "next": "b19"},
+    "b19": {"type": "narration", "text": "巴肯走到叔叔旁邊，兩個人一起看著羊吃草，誰也沒有開口。小龍坐在他們中間，等著聽他們要說什麼，等了好久，等到羊都吃完了。牠後來跟你說，那兩個人聊得很開心。", "en": "The two men stand and watch the sheep eat. They do not say a word. \"They had a very good talk,\" the dragon tells you later.", "next": "b20"},
+    "b20": {"type": "narration", "text": "晚上，本子輪到第五戶寫。叔叔握著筆，坐在燈下，寫一個字，花的時間跟劈一堆柴一樣久。你們湊過去看，整頁白白的，只有正中間一個字。那顆掉了的扣子，他也縫回去了，縫得很緊。", "en": "At night, he writes in the book. He writes only one word. It means, \"All here.\" He puts the button back on his coat, too.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "all-here", "title": "咚，咚，咚", "entry": "劈柴的叔叔第一次一個人看羊。他的聲音好小，喊出來的時候，扣子比他還大聲。後來他不喊了，走到柴堆那裡劈柴。羊天天聽他劈柴，劈完就有乾草吃，所以咚、咚、咚三聲，全部自己走回來了。看羊的本子上，他寫了一個字：齊。", "rewards": [{"kind": "coins", "amount": 10}]}
+  }
+}

@@ -4,6 +4,7 @@
  */
 import type { GameAction, Result } from '../save/actions.ts';
 import { compile, SCORES, songBeats, type Note, type SongName, type Voice } from './audio-songs.ts';
+import { BUFFERED, INSTRUMENTS, type InstrumentName } from './audio-instruments.ts';
 
 export type Sfx = 'right' | 'wrong' | 'slash' | 'guard' | 'breath' | 'combo' | 'hurt' | 'naming' | 'chest' | 'coin' | 'page' | 'tap'
   | 'feed' | 'pet' | 'level' | 'evolve' | 'step-grass' | 'step-stone' | 'step-wood' | 'dig' | 'tear' | 'bell' | 'clang';
@@ -18,7 +19,7 @@ const KEY = 'dragon-sound';
 /** 一個 AudioContext 上的混音臺與音色快取 */
 export interface Desk {
   ctx: BaseAudioContext; music: GainNode; sfx: GainNode;
-  cache: Map<string, AudioBuffer>; waves: Record<'flute' | 'organ' | 'strings' | 'reed' | 'brass', PeriodicWave>;
+  cache: Map<string, AudioBuffer>; waves: Record<string, PeriodicWave>;
   /** 正在發聲的音源；結束就移除 */
   live: Set<AudioScheduledSourceNode>;
 }
@@ -89,8 +90,9 @@ export function openDesk(ctx: BaseAudioContext): Desk {
   return {
     ctx, music, sfx, cache: new Map(), live: new Set(),
     waves: { flute: wave([1, 0.16, 0.12, 0.03, 0.02]), organ: wave([1, 0.55, 0.3, 0.28, 0.06, 0.12, 0, 0.05]),
-      // 弦樂群：鋸齒泛音衰減；簧管：奇次泛音；銅管：中泛音飽滿
-      strings: wave([1, 0.5, 0.33, 0.25, 0.2, 0.16, 0.13, 0.1]), reed: wave([1, 0.1, 0.45, 0.08, 0.25, 0.05, 0.12]), brass: wave([1, 0.7, 0.5, 0.35, 0.2, 0.1]) },
+      // 舊粗分音色保留（既有曲子用）；新樂器泛音譜來自 audio-instruments.ts
+      strings: wave([1, 0.5, 0.33, 0.25, 0.2, 0.16, 0.13, 0.1]), reed: wave([1, 0.1, 0.45, 0.08, 0.25, 0.05, 0.12]), brass: wave([1, 0.7, 0.5, 0.35, 0.2, 0.1]),
+      ...Object.fromEntries(Object.entries(INSTRUMENTS).map(([k, v]) => [k, wave([...v.harmonics])])) },
   };
 }
 
@@ -100,17 +102,90 @@ function run(d: Desk, src: AudioScheduledSourceNode, at: number, until: number, 
   src.onended = () => { d.live.delete(src); src.disconnect(); for (const n of chain) n.disconnect(); };
   src.start(at); src.stop(until);
 }
+
+/** 打擊／撥奏緩衝：逐取樣合成，每個音高只算一次（定音鼓、鐘琴有音高，其餘忽略 pitch） */
+function struck(d: Desk, voice: InstrumentName, pitch: number): AudioBuffer {
+  const secs = { pizz: 1.1, timpani: 1.6, bassdrum: 0.9, snare: 0.35, triangle: 1.8, cymbal: 2.6, glockenspiel: 2, harp: 2.2 }[voice as 'pizz'] ?? 1;
+  return sample(d, `hit${voice}${pitch}`, secs, (data) => {
+    const f = hz(pitch);
+    for (let i = 0; i < data.length; i++) {
+      const t = i / RATE, r = Math.random() * 2 - 1;
+      let v = 0;
+      if (voice === 'timpani') v = (Math.sin(2 * Math.PI * f * t) + 0.6 * Math.sin(2 * Math.PI * f * 1.5 * t) * Math.exp(-t * 6) + 0.3 * Math.sin(2 * Math.PI * f * 2.02 * t) * Math.exp(-t * 9)) * Math.exp(-t * 3.2) + r * 0.12 * Math.exp(-t * 60);
+      else if (voice === 'bassdrum') v = Math.sin(2 * Math.PI * (52 + 40 * Math.exp(-t * 25)) * t) * Math.exp(-t * 7) + r * 0.2 * Math.exp(-t * 50);
+      else if (voice === 'snare') v = r * 0.75 * Math.exp(-t * 22) + Math.sin(2 * Math.PI * 185 * t) * 0.4 * Math.exp(-t * 35);
+      else if (voice === 'triangle') v = [5230, 7610, 10440, 13900].reduce((a, hz2, k) => a + Math.sin(2 * Math.PI * hz2 * t) * 0.3 / (k + 1) * Math.exp(-t * (2.5 + k)), 0);
+      else if (voice === 'cymbal') v = (r - (data[i - 1] ?? 0) * 0.7) * Math.exp(-t * 1.8) * Math.min(1, t / 0.004);
+      else if (voice === 'glockenspiel') v = [1, 2.76, 5.4, 8.9].reduce((a, m, k) => a + Math.sin(2 * Math.PI * f * m * t) * 0.5 / (k + 1) ** 1.4 * Math.exp(-t * (2 + k * 1.6)), 0);
+      else if (voice === 'pizz') v = [1, 2, 3, 4].reduce((a, m, k) => a + Math.sin(2 * Math.PI * f * m * t) * 0.55 / (k + 1) ** 1.6 * Math.exp(-t * (5 + k * 3)), 0) + r * 0.06 * Math.exp(-t * 80);
+      data[i] = v * Math.min(1, t / 0.002, (secs - t) / 0.08);
+    }
+    normalize(data, 0.8);
+  });
+}
+/** 新樂器：泛音譜振盪器（合奏微失諧）＋動態低通＋噪聲層＋顫音＋座位定位 */
+function playInstrument(d: Desk, out: AudioNode, voice: InstrumentName, pitch: number, at: number, len: number, vol: number): void {
+  const { ctx } = d, spec = INSTRUMENTS[voice];
+  const pan = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+  if (pan) { pan.pan.value = spec.pan; pan.connect(out); }
+  const dest: AudioNode = pan ?? out;
+  if (BUFFERED.has(voice)) {
+    const src = ctx.createBufferSource(), g = ctx.createGain(), stop = at + Math.max(len, spec.release) + 0.4;
+    src.buffer = voice === 'harp' ? string(d, 'harp', pitch) : struck(d, voice, pitch);
+    g.gain.setValueAtTime(vol * spec.loud, at); g.gain.linearRampToValueAtTime(0, stop);
+    src.connect(g); g.connect(dest); return run(d, src, at, stop + 0.02, pan ? [g, pan] : [g]);
+  }
+  const f = hz(pitch), hold = Math.max(spec.attack, len - 0.05), end = at + hold + spec.release;
+  const filter = ctx.createBiquadFilter(), g = ctx.createGain();
+  filter.type = 'lowpass'; filter.Q.value = spec.filter.q;
+  // 動態濾波：起音亮、持續暗一點，力度越大越亮（銅管尤其明顯）
+  const bright = Math.min(12000, f * spec.filter.mult * (0.55 + vol));
+  filter.frequency.setValueAtTime(bright * 0.6, at);
+  filter.frequency.linearRampToValueAtTime(bright, at + spec.attack + 0.04);
+  filter.frequency.linearRampToValueAtTime(bright * 0.72, at + hold);
+  g.gain.setValueAtTime(0, at);
+  g.gain.linearRampToValueAtTime(vol * spec.loud, at + spec.attack);
+  g.gain.linearRampToValueAtTime(vol * spec.loud * 0.82, at + hold);
+  g.gain.linearRampToValueAtTime(0, end);
+  filter.connect(g); g.connect(dest);
+  for (const cents of spec.ensemble) {
+    const o = ctx.createOscillator();
+    o.setPeriodicWave(d.waves[voice]!); o.frequency.value = f; o.detune.value = cents;
+    o.connect(filter);
+    if (spec.vibrato.depth > 0 && len > 0.55) {
+      const lfo = ctx.createOscillator(), deep = ctx.createGain();
+      lfo.frequency.value = spec.vibrato.rate;
+      deep.gain.setValueAtTime(0, at + spec.vibrato.delay);
+      deep.gain.linearRampToValueAtTime(f * spec.vibrato.depth, at + spec.vibrato.delay + 0.4);
+      lfo.connect(deep); deep.connect(o.frequency);
+      run(d, lfo, at, end, [deep]);
+    }
+    run(d, o, at, end + 0.02, cents === spec.ensemble[0] ? [filter, g, ...(pan ? [pan] : [])] : []);
+  }
+  if (spec.noise.level > 0) { // 弓毛／氣息／簧片噪聲，起音最明顯
+    const src = ctx.createBufferSource(), bp = ctx.createBiquadFilter(), ng = ctx.createGain();
+    src.buffer = noiseOf(d); src.loop = true;
+    bp.type = 'bandpass'; bp.Q.value = 0.9; bp.frequency.value = Math.min(9000, f * spec.noise.mult);
+    ng.gain.setValueAtTime(0, at);
+    ng.gain.linearRampToValueAtTime(vol * spec.loud * spec.noise.level, at + Math.min(0.08, spec.attack));
+    ng.gain.linearRampToValueAtTime(vol * spec.loud * spec.noise.level * 0.4, at + hold);
+    ng.gain.linearRampToValueAtTime(0, end);
+    src.connect(bp); bp.connect(ng); ng.connect(dest);
+    run(d, src, at, end + 0.02, [bp, ng]);
+  }
+}
 /** 用某個音色演奏一個音。at、len 為秒 */
 function sing(d: Desk, out: AudioNode, voice: Voice, pitch: number, at: number, len: number, vol: number): void {
+  if (voice in INSTRUMENTS && voice !== 'flute' && voice !== 'harp') return playInstrument(d, out, voice as InstrumentName, pitch, at, len, vol);
   const { ctx } = d, g = ctx.createGain(), chain: AudioNode[] = [g];
   g.connect(out);
   if (voice !== 'lute' && voice !== 'harp' && voice !== 'drum') {
     const o = ctx.createOscillator(), flute = voice === 'flute',
-      rise = { flute: 0.07, organ: 0.3, strings: 0.12, reed: 0.05, brass: 0.09 }[voice],
-      fall = { flute: 0.12, organ: 0.5, strings: 0.25, reed: 0.15, brass: 0.2 }[voice],
+      rise = { flute: 0.07, organ: 0.3, strings: 0.12, reed: 0.05, brass: 0.09 }[voice as 'flute'],
+      fall = { flute: 0.12, organ: 0.5, strings: 0.25, reed: 0.15, brass: 0.2 }[voice as 'flute'],
       hold = Math.max(rise, len - (flute ? 0.05 : 0.1)),
-      loud = vol * { flute: 0.17, organ: 0.2, strings: 0.11, reed: 0.13, brass: 0.12 }[voice];
-    o.setPeriodicWave(d.waves[voice]); o.frequency.value = hz(pitch);
+      loud = vol * { flute: 0.17, organ: 0.2, strings: 0.11, reed: 0.13, brass: 0.12 }[voice as 'flute'];
+    o.setPeriodicWave(d.waves[voice]!); o.frequency.value = hz(pitch);
     g.gain.setValueAtTime(0, at); g.gain.linearRampToValueAtTime(loud, at + rise); g.gain.linearRampToValueAtTime(loud * 0.8, at + hold); g.gain.linearRampToValueAtTime(0, at + hold + fall);
     o.connect(g);
     if ((flute || voice === 'strings' || voice === 'reed') && len > 0.6) {

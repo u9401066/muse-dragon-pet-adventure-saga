@@ -1,0 +1,448 @@
+{
+  "questId": "q4-twelve-combs",
+  "title": "十二把羊毛梳子",
+  "grade": 4,
+  "curriculum": [
+    "國 Ab-II-2",
+    "自 INe-II-5"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "紙坊師傅",
+  "note": "師傅要的是刷子，車上搬下來的是十二把梳子，還有一整箱薑。話是在哪裡走歪的？",
+  "needs": [
+    "done:m4-same-word"
+  ],
+  "cast": {
+    "mill-master": "紙坊師傅",
+    "paper-boy": "小學徒",
+    "hather": "海瑟",
+    "carter": "趕驢的人",
+    "girl": "大學徒"
+  },
+  "beats": [
+    {
+      "object": "carter",
+      "at": "a01",
+      "until": "b01",
+      "objective": "師傅等了三天的東西送到了！到南邊的車子旁邊，幫忙搬箱子"
+    },
+    {
+      "object": "mill-master",
+      "at": "b01",
+      "until": "c01",
+      "objective": "每個人都說自己沒有聽錯。從第一個說話的人開始，請師傅站回原來的地方"
+    },
+    {
+      "object": "hather",
+      "at": "c01",
+      "until": "d01",
+      "objective": "話從紙坊傳到溪邊了。去海瑟洗皮的地方，在白線後面聽聽看"
+    },
+    {
+      "object": "combs-board",
+      "at": "d01",
+      "objective": "找到三個走歪的地方了。海瑟在溪邊立了一塊板子，過去看看"
+    }
+  ],
+  "adds": [
+    {
+      "id": "combs-board",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "溪邊的木板",
+      "at": [
+        21,
+        12
+      ],
+      "talk": [
+        "一塊舊木板，斜斜地靠在溪邊，跟小學徒一樣高。背面長了一點青苔。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "combs-board",
+      "talk": [
+        "一塊黑漆漆的板子，旁邊綁著一截粉筆。最上面寫著：「要傳的話，寫這裡。」",
+        "今天寫的是：「小學徒，回來洗碗。」下面有另外一種字：「風太大，聽不到。」"
+      ]
+    },
+    {
+      "object": "mill-master",
+      "talk": [
+        "刷子後來買到了，十二把，毛硬硬的，很好用。單子是我自己寫的，寫完還念了三遍。"
+      ]
+    },
+    {
+      "object": "hather",
+      "talk": [
+        "我不認得字，他們就在黑板上畫圖給我。昨天畫了一條魚，我以為是有魚了，跑去看。……是晚餐要吃魚乾。"
+      ]
+    },
+    {
+      "object": "carter",
+      "talk": [
+        "現在我會把聽到的話再講一遍給人家聽。人家說對，我才走。驢子要是插嘴，就重來。"
+      ]
+    },
+    {
+      "object": "parcel-desk",
+      "talk": [
+        "桌子上方的牆上，十二把木梳子排成一排，每一把都雕了一隻小羊。暫時還沒有人想到可以拿來做什麼。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "四月九日，驢車回來了，帶著兩個大箱子。三天前，師傅託人去買東西，今天早上他已經跑出來看了五次。他把袖子捲好，拿著撬蓋子的鐵棒，大家圍成一圈，連羊皮都先不刮了。",
+      "en": "The cart came back with two big boxes. Everyone came to see.",
+      "listen": "boxes",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "第一個箱子打開，裡面是十二把木頭梳子，每一把都雕了一隻小羊。第二個箱子打開，一股辣辣的味道衝出來。是薑，滿滿一箱，胖的，瘦的，還有一塊長得像小龍的腳。",
+      "en": "One box had twelve combs. The other box was full of ginger!",
+      "listen": "combs",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那是我的腳嗎？……喔，我的還在。",
+      "en": "Is that my foot? ...Oh, mine is still here.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "mill-master",
+      "expr": "surprised",
+      "text": "這是什麼？",
+      "en": "What is this?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "carter",
+      "text": "你要的呀！「十二把梳子，要羊毛的，薑一箱。」我一個字都沒有漏。羊毛的梳子好難買，我走了三個村子！",
+      "en": "It is what you wanted! Twelve wool combs and a box of ginger!",
+      "listen": "wanted",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "他說，賣梳子的人也沒有聽過羊毛做的梳子，兩個人想了半天，最後挑了有雕小羊的。趕驢的人擦擦汗，等著師傅說謝謝。師傅拿起一把梳子，翻過來，又翻過去。",
+      "en": "The shop did not have wool combs. So he got combs with little sheep on them.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "我要的是刷子。洗皮的硬毛刷，舊的都禿了。……薑，我從頭到尾沒有說過薑。",
+      "en": "I wanted brushes. I never said ginger!",
+      "listen": "brushes",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "話是師傅交代小學徒的，小學徒跑去溪邊告訴海瑟，海瑟再喊給路上的趕驢的人聽。四個人你看我，我看你，每一個人都說：「我說的，就是我聽到的。」",
+      "en": "The master told the boy. The boy told Hather. Hather told the cart man.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "choice",
+      "prompt": "四個人都覺得自己沒有錯。要從哪裡找起？",
+      "options": [
+        {
+          "text": "請四個人把聽到的話，各自說一遍",
+          "next": "a10"
+        },
+        {
+          "text": "請四個人站回原來的地方，再傳一次",
+          "next": "a11"
+        }
+      ]
+    },
+    "a10": {
+      "type": "narration",
+      "text": "四個人搶著說，大學徒叫他們一個一個來，她拿筆記。記完她看了一遍，笑到把筆都弄掉了，說四個人說的，根本是四張不一樣的單子。",
+      "en": "They all told you. The big girl wrote it down.",
+      "next": "a12"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "大學徒說好，可是站回去以前，要先把每個人現在記得的寫下來，免得等一下大家互相學。她拿了紙，一個一個問，問到最後，筆在她手上抖個不停。",
+      "en": "First, the big girl wrote down four stories.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "她把那張紙貼在箱子上，請大家自己看。圍在旁邊的人愈來愈多，薑的味道也愈來愈重，凱雅已經打了三個噴嚏。",
+      "en": "She put the paper on the box.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "買東西的四種說法",
+      "text": "【師傅　站在紙坊裡，水車旁邊】\n我說的是：「買十二把刷子，要硬毛的，裝一箱。」\n那時候木槌正在敲。它每一下都很大聲，不過我說話的時候沒有停下來等它。\n\n【小學徒　先站在師傅前面，再跑到溪邊】\n我聽到的是：「買十二把梳子，要硬毛的，裝一箱。」\n我也覺得硬毛的梳子很奇怪，頭會痛。可是師傅很忙，我就沒有問。我跑得很快，邊跑邊念，一個字都沒有忘記。\n\n【海瑟　站在溪水裡】\n我聽到的是：「買十二把梳子，要羊毛的，裝一箱。」\n前一天下過雨，水很大。小學徒站在白線後面喊，我看他的嘴巴，猜是羊毛。羊毛我天天看，很合理呀。\n\n【趕驢的人　站在路上，手上牽著驢子】\n我聽到的是：「買十二把梳子，要羊毛的，薑一箱。」\n海瑟喊到一半，驢子叫了。叫完，後面剩下「……ㄤ一箱」。我想，天氣還有點冷，他們大概要煮薑湯。我還覺得師傅很會照顧徒弟。\n\n（大學徒寫：四個人都沒有說謊。四個人也都覺得有一點奇怪。沒有一個人回頭問。）",
+      "questions": [
+        {
+          "id": "q4-twelve-combs-p01-1",
+          "level": "retrieve",
+          "prompt": "「刷子」變成「梳子」，是在哪兩個人中間變的？",
+          "choices": [
+            "小學徒和海瑟",
+            "海瑟和趕驢的人",
+            "師傅和小學徒",
+            "趕驢的人和賣梳子的人"
+          ],
+          "answer": 2,
+          "explanation": "師傅說的是「刷子」，小學徒聽到的已經是「梳子」。後面的人都照著說「梳子」，所以是第一次傳話就變了。"
+        },
+        {
+          "id": "q4-twelve-combs-p01-2",
+          "level": "infer",
+          "prompt": "趕驢的人為什麼會聽成「薑一箱」？",
+          "choices": [
+            "他本來就很想喝薑湯",
+            "驢子叫，蓋掉了前面的聲音",
+            "海瑟故意跟他開玩笑",
+            "他把前一天的單子跟這張弄混了"
+          ],
+          "answer": 1,
+          "explanation": "他說：「海瑟喊到一半，驢子叫了。」字的前面被蓋住，只剩下後面的聲音，「裝」和「薑」後面的聲音很像，他就自己猜了。"
+        },
+        {
+          "id": "q4-twelve-combs-p01-3",
+          "level": "interpret",
+          "prompt": "小學徒、海瑟、趕驢的人，三個人有一個地方一樣，是什麼？",
+          "choices": [
+            "都覺得合理，或是怪怪的，卻沒有問",
+            "都把話念得太快，後面的人聽不懂",
+            "都不喜歡師傅交代的工作，想早點做完",
+            "都知道師傅要刷子，故意不說出來"
+          ],
+          "answer": 0,
+          "explanation": "小學徒覺得頭會痛，海瑟覺得很合理，趕驢的人猜要煮湯。大學徒也寫：「沒有一個人回頭問。」"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "光看紙，還不知道聲音是怎麼變的。大家決定照原來的樣子，再傳一次。師傅站到水車旁邊，小學徒站在他前面。水車轉一圈，木槌就往下敲：咚！",
+      "en": "They tried it again. The wheel turned. Boom!",
+      "listen": "wheel",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你和小學徒站在一起聽。師傅說：「買十二把……」咚！「……子，要硬毛的。」那一聲咚，剛剛好敲在那個字上面，一點也不早，一點也不晚。小學徒的手指著師傅的嘴巴，跳起來。",
+      "en": "\"Twelve...\" Boom! \"...with hard hair,\" said the master.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "就是那個咚！它把字打扁了！",
+      "en": "It was that boom! It hit the word!",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "師傅把手放在木架子最旁邊，離木槌很遠。木槌每敲一下，他的手指就跟著麻一下，連桌上的水杯都起了一圈一圈的波浪。你的手也放在他旁邊，那個咚從手心一路走到牙齒裡。",
+      "en": "You touched the wood. You could feel the sound in your teeth.",
+      "listen": "feel",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "choice",
+      "prompt": "要怎麼試，才知道真的是木槌害的？",
+      "options": [
+        {
+          "text": "等木槌敲完的那一下，再說一次",
+          "next": "b06"
+        },
+        {
+          "text": "走遠一點，到門外面再說一次",
+          "next": "b07"
+        }
+      ]
+    },
+    "b06": {
+      "type": "narration",
+      "text": "師傅等木槌敲完，馬上說：「刷子！」清清楚楚。再等一下，咚的時候說：「刷子！」小學徒聽了搖頭，說這次比較像「鴨子」。",
+      "en": "He waited. \"Brush!\" Now it was very clear.",
+      "listen": "clear",
+      "next": "b08"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你們走到門外面，把門關起來，師傅又說了一次：「刷子！」清清楚楚。回到木槌旁邊再說，小學徒聽了搖頭，說這次比較像「鴨子」。",
+      "en": "They went outside. \"Brush!\" Now it was very clear.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "我在它旁邊站了四十年，早就聽不見它了。我以為，你們也聽不見。",
+      "en": "I don't hear it anymore. I thought you didn't, too.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "第二站在溪邊。海瑟自己走到水裡，站在三天前的那塊石頭旁邊，水從她的靴子兩邊嘩啦啦地流過去。小學徒站在白線後面，用手圈住嘴巴，喊得脖子都紅了。",
+      "en": "Hather stood in the river. The boy shouted from behind the white line.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "海瑟把手放在耳朵旁邊，聽了一會兒，喊回來：「楊、桃、的？」小學徒急得跺腳。小龍蹲在溪邊，把一邊耳朵貼在石頭上，說石頭裡面也是嘩啦啦，水的聲音到處都是。",
+      "en": "She heard something different again! The river was too loud.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你請他們靠近一點。小學徒沿著白線，走到離海瑟最近的地方，不用喊的，用平常的聲音說：「硬毛。」這一次她聽到了，眉毛抬得好高。",
+      "en": "The boy walked closer. \"Hard hair,\" he said. She heard him!",
+      "listen": "closer",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "硬毛！對嘛，刷子才要硬毛！我這三天一直在想，誰會拿羊毛去梳頭？",
+      "en": "Hard hair! Of course! Brushes have hard hair!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "第三站在路上。趕驢的人牽著驢子，海瑟對著他喊：「裝一箱！」驢子安安靜靜地站著，沒有出聲。再喊一次，還是沒有出聲。大家等了又等，驢子打了一個呵欠。",
+      "en": "Now it was the donkey's turn. But it said nothing.",
+      "listen": "turn",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "carter",
+      "text": "牠平常不是這樣的！平常人家一說話，牠就插嘴！",
+      "en": "It always talks when people talk! Why not now?",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "小學徒從口袋拿出一小截胡蘿蔔，舉得高高的。驢子一看見，馬上張開嘴巴：「呃——啊——」海瑟趕快喊，那一句話，就這樣從頭到尾，被驢子蓋過去了，只剩一條尾巴露在外面：「……ㄤ一箱！」",
+      "en": "The boy held up a carrot. \"Hee-haw!\" went the donkey.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "大家都聽見了，真的好像薑。凱雅說她聽起來是「槍」，班森說是「香」。趕驢的人摸摸驢子的脖子，說原來這箱薑，是牠點的。",
+      "en": "It really sounded like ginger!",
+      "listen": "sounded",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "把這句話走過的路排好。它本來是「刷子、硬毛、裝一箱」。",
+      "items": [
+        "木槌敲下去，「刷子」成了「梳子」",
+        "小學徒一路念著「梳子」跑到溪邊",
+        "溪水太吵，「硬毛」成了「羊毛」",
+        "驢子叫一聲，「裝一箱」成了「薑一箱」",
+        "趕驢的人走了三個村子，才買齊"
+      ],
+      "hint": "從師傅開口的地方開始，一站一站走",
+      "explanation": "木槌的聲音先蓋住「刷子」，水的聲音再蓋住「硬毛」，最後驢子蓋住「裝」。每多一站，就多錯一個地方，前面的錯也一直跟著走。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "海瑟把溪邊那塊舊木板洗乾淨，師傅刷上黑漆，立起來。以後要傳的話，都寫在上面。海瑟說她不認得字，大家就在每個字的旁邊，多畫一張小圖。",
+      "en": "They made a blackboard. Now they can write the words.",
+      "listen": "write",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "choice",
+      "prompt": "黑板上的第一句話，要請你來寫。你寫什麼？",
+      "options": [
+        {
+          "text": "刷子十二把，硬毛，裝一箱",
+          "next": "d03"
+        },
+        {
+          "text": "聽不清楚，就問一聲",
+          "next": "d04"
+        }
+      ]
+    },
+    "d03": {
+      "type": "narration",
+      "text": "你寫得好大，小學徒在旁邊畫刷子。他畫了一根柄，很多毛，海瑟看了，說這隻刺蝟真可愛。小學徒擦掉重畫，這一次，他畫了一隻手拿著刺蝟在刷皮。",
+      "en": "The boy drew a brush. Hather thought it was an animal.",
+      "next": "d05"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "小學徒在旁邊畫圖。他畫了一隻耳朵，又畫了一個問號，問號太大了，把耳朵都勾住。海瑟看了，說她懂，這是耳朵痛要去看醫生。小學徒把粉筆放下來，去喝水。",
+      "en": "The boy drew an ear. Hather thought it hurt.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "剩下的事，就是那一箱薑。退不回去，丟掉又可惜，師傅說，煮湯。第一天，大家都說好喝，喝得鼻尖冒汗。第二天，大家說，還不錯。第三天，班森問，今天有沒有別的湯。",
+      "en": "They could not send the ginger back. So they made soup.",
+      "listen": "soup",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "第五天，小學徒把薑湯偷偷倒給羊皮喝，被海瑟看見了。第七天，小龍一打嗝，旁邊的人就流眼淚。喝到第八天，鍋子終於見底了，一塊薑也沒有剩。大家抱在一起，又叫又跳。",
+      "en": "On day eight, the ginger was all gone. Everyone jumped for joy!",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "海瑟高興得忘了黑板，站在溪水裡，對著路上的趕驢的人大喊：「薑，不要了！」就在喊「不」的時候，驢子看見了小學徒口袋裡的胡蘿蔔。「呃——啊——」",
+      "en": "Hather forgot the board. \"No more ginger!\" she shouted.",
+      "listen": "shouted",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "趕驢的人把手放在耳朵旁邊，點點頭，揮揮手，表示他知道了，駕著車子走遠了。三天以後，他回來了，滿頭大汗，笑得好開心，從車上搬下一個大箱子。",
+      "en": "The cart man nodded and drove away. Three days later, he came back with a big box.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "carter",
+      "text": "你們喝得真快！我聽到了，「薑，……要了」！這次我買了大的！",
+      "en": "You drank it so fast! \"More ginger!\" I heard you!",
+      "listen": "heard",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "沒有人說話。過了一會兒，師傅走到溪邊，拿起粉筆，放在海瑟的手上。海瑟在黑板的正中間，畫了一塊好大好大的薑，再打上一個比薑還要大的叉叉。",
+      "en": "Nobody spoke. Hather drew a very big X on the board.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "say-it-again",
+      "title": "海瑟在黑板上畫了一個大叉叉",
+      "entry": "師傅要刷子，買回來十二把梳子和一箱薑。我們照原來的位置再傳一次，才知道木槌、溪水和驢子各蓋掉了一個字。四個人都覺得有一點奇怪，可是沒有人回頭問。薑湯喝了八天才喝完，然後又來了一箱大的。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        }
+      ]
+    }
+  }
+}

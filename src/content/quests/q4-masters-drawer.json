@@ -1,0 +1,335 @@
+{
+  "questId": "q4-masters-drawer",
+  "title": "師傅留著一抽屜小東西",
+  "grade": 4,
+  "curriculum": [
+    "綜 Cb-II-1",
+    "數 N-4-4"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "紙坊師傅",
+  "note": "最下面的抽屜塞滿了小紙包，有鈕扣，有乾掉的花，還有一根貓鬍子。師傅說：「沒有什麼，關起來。」",
+  "needs": [
+    "done:m4-scraped-sheep"
+  ],
+  "cast": {
+    "mill-master": "紙坊師傅",
+    "girl": "大學徒",
+    "paper-boy": "小學徒"
+  },
+  "beats": [
+    {
+      "object": "mill-master",
+      "at": "a01",
+      "until": "b01",
+      "objective": "師傅兩隻手都是膠，請你幫他找一塊擦刀的布"
+    },
+    {
+      "object": "masters-drawer",
+      "at": "b01",
+      "until": "c01",
+      "objective": "師傅說可以看了。到牆邊的矮櫃前面，把小紙包一個一個排出來"
+    },
+    {
+      "object": "drying-frame",
+      "at": "c01",
+      "objective": "有一包你認得出是誰的。大學徒在外面夾紙，拿去問她"
+    }
+  ],
+  "adds": [
+    {
+      "id": "masters-drawer",
+      "kind": "clue",
+      "sprite": "detail-not-drawer",
+      "name": "師傅的矮櫃",
+      "at": [
+        13,
+        8
+      ],
+      "room": "mill-hall",
+      "talk": [
+        "矮櫃有三個抽屜。上面兩個很好拉，最下面那一個卡卡的，要用一點力氣。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "masters-drawer",
+      "talk": [
+        "最下面的抽屜空了一半。旁邊的小盒子寫著：「夾在紙裡的，請來拿。」有人放了一塊餅乾進去，好像是來換東西的。"
+      ]
+    },
+    {
+      "object": "mill-master",
+      "talk": [
+        "昨天有個太太來拿鈕扣。九顆都是她的。她說外套早就不在了，鈕扣她還是要。",
+        "花還沒有人來拿。……沒關係，它比我有耐心。"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "我也有東西夾在紙裡！是一片醬瓜。師傅說那個不用留。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "「不要拉最下面那一個！」師傅喊得太晚了。你已經把抽屜拉開，喀啦一聲，裡面的東西彈起來，撒了你一腳。那是四月十九日的傍晚，師傅的兩隻手都黏著膠，不能自己找擦刀的布。",
+      "en": "\"Not that one!\" said the master. But the drawer was open.",
+      "listen": "drawer",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "掉出來的都是小紙包，每一個摺得一樣大，像一顆一顆的餛飩。有的輕，有的重，有一個搖起來會喀啦喀啦響。小龍馬上把鼻子湊過去。",
+      "en": "Many small paper bags fell on your feet. One made a noise.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "這個有花的味道！這個有貓！這個……有牙齒？",
+      "en": "This one smells like a flower! This one is a cat! This one is... a tooth?",
+      "listen": "tooth",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "沒有什麼。都是垃圾。……關起來，關起來。",
+      "en": "It is nothing. Close it, please.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "他說是垃圾，可是他舉著兩隻黏黏的手，彎著腰，眼睛一直跟著地上的小紙包跑。小龍的腳往旁邊移一步，他的肩膀就縮一下，深怕牠踩到哪一包。",
+      "en": "He said it was nothing. But he watched every little bag.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "choice",
+      "prompt": "你蹲在地上，要怎麼辦？",
+      "options": [
+        {
+          "text": "一包一包撿起來，放回抽屜",
+          "next": "a07"
+        },
+        {
+          "text": "問他：「我可以知道這是什麼嗎？」",
+          "next": "a08"
+        }
+      ]
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你一包一包撿，先吹掉灰塵，再放回去，大的放後面，小的放前面。撿到第十包，師傅在你後面說話了，說得很小聲：「那一包要平放，裡面的花很薄。」",
+      "en": "You put them back, one by one. \"That one has a flower,\" he said.",
+      "listen": "flower",
+      "next": "a09"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "師傅看著自己的手，兩根手指黏在一起，他慢慢把它們拉開。「說出來，你會覺得我很奇怪。」他說。你說你口袋裡有一顆石頭，已經帶了兩年，也不知道要做什麼。",
+      "en": "\"You may think I am strange,\" he said. You showed him an old stone.",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "師傅去把手洗乾淨，洗了很久。他回來的時候，自己搬了一張凳子，坐在矮櫃旁邊，拍拍地板，叫你也坐。「大約四十包，」他說，「每一包，都是舊紙裡面掉出來的。」",
+      "en": "\"There are about forty,\" he said. \"They all fell out of old paper.\"",
+      "listen": "forty",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "全國的舊紙都送來紙坊，有的一直夾著東西，寄的人不知道，收的人也不知道。紙一泡水，一抖，東西就掉在桌上。師傅說，紙上的字他從來不看，可是東西掉在他面前，他沒有辦法裝作沒看見。",
+      "en": "Things hide in old paper. He never read the words. But he saw the things.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "字，刮掉就好。一顆鈕扣，要從哪裡開始刮？……我想不出來，就先放著。放了四十年。",
+      "en": "I can scrape words. But how do I scrape a button?",
+      "listen": "button",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你把小紙包排在地板上，十包一排，排了四排，還多一包，是四十一包。「大約四十」，說得很準。每一包都只寫了日期，還有「一顆」、「一片」。有幾包破了，師傅請你抄一張新的單子。",
+      "en": "You counted forty-one. He asked you to write a list.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "抽屜裡的小紙包",
+      "text": "（四十一包，先抄九包。師傅只寫日期和幾個，「從哪裡掉出來」是他今天想起來的。）\n\n四十年前，春天。乾掉的花，一朵，藍色。從一封信裡掉出來。信很短，只有一行。\n\n三十二年前，秋天。鈕扣，九顆，一樣大。從一張帳單裡掉出來。帳單上有剪刀的圖。\n\n二十八年前，冬天。貓鬍子，一根。從一張租房子的契約裡掉出來。契約上有兩個腳印。\n\n二十一年前，夏天。魚鱗，三片，亮亮的。紙聞起來很鹹。\n\n十三年前，春天。紙摺的船，一艘，跟指甲一樣大。從一本算錢的練習簿裡掉出來，那一頁的錢都算錯了。\n\n九年前，夏天。西瓜子，六顆。從一張很重要的公文裡掉出來。公文上蓋了三個章。\n\n六年前，冬天。酸梅核，一顆，吃得很乾淨。從一封道歉的信裡掉出來。寫的人大概一面寫，一面吃。\n\n五年前，春天。牙齒，一顆，很小。信封上的地址寫錯，被退回來，後來跟舊紙放在一起。\n\n去年，秋天。鬆餅屑，一小撮。紙是我自己的，那天我肚子餓。\n\n（師傅說，最後一包不用抄。我抄好了才聽到。）",
+      "questions": [
+        {
+          "id": "q4-masters-drawer-p01-1",
+          "level": "infer",
+          "prompt": "九顆鈕扣，最可能是誰夾在紙裡的？",
+          "choices": [
+            "寄信給朋友的小孩",
+            "幫人做衣服的裁縫",
+            "出海捕魚的漁夫",
+            "租房子給人的房東"
+          ],
+          "answer": 1,
+          "explanation": "鈕扣是從一張帳單裡掉出來的，「帳單上有剪刀的圖」。會用到剪刀、又有一樣大的鈕扣，最可能是做衣服的人。"
+        },
+        {
+          "id": "q4-masters-drawer-p01-2",
+          "level": "infer",
+          "prompt": "夾著小紙船的那一頁，「錢都算錯了」。可能發生過什麼事？",
+          "choices": [
+            "老師把紙船當成獎品送給他",
+            "船是別人放進去，要害他算錯",
+            "寫的人算到一半，跑去摺船了",
+            "紙太小了，寫不下正確的錢數"
+          ],
+          "answer": 2,
+          "explanation": "船摺得很小，藏在算錢的練習簿裡，那一頁又剛好都算錯，寫的人那時候大概沒有專心在算。"
+        },
+        {
+          "id": "q4-masters-drawer-p01-3",
+          "level": "interpret",
+          "prompt": "師傅把「肚子餓」那一包也留著，看得出他是怎樣的人？",
+          "choices": [
+            "掉出來的東西，他都捨不得丟",
+            "他很會記自己吃過的每一樣東西",
+            "他想把這些東西拿去賣錢",
+            "他覺得鬆餅屑比花還要漂亮"
+          ],
+          "answer": 0,
+          "explanation": "鈕扣、貓鬍子，連自己掉的餅屑，他都照樣包好寫上日期。他說過，想不出來要怎麼辦的，「就先放著」。"
+        },
+        {
+          "id": "q4-masters-drawer-p01-4",
+          "level": "infer",
+          "prompt": "四十一包，師傅說「大約四十包」。照他的說法，下面哪一個數也可以說成「大約四十」？",
+          "choices": [
+            "三十四",
+            "四十六",
+            "五十一",
+            "三十八"
+          ],
+          "answer": 3,
+          "explanation": "看後面一位，四捨五入。三十八的八要進上去，是四十。三十四會變成三十，四十六和五十一都會變成五十。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你念到公文夾著西瓜子，師傅的嘴角動了一下。念到貓鬍子，他說：「那兩個腳印，一個是貓的，一個是房東追貓的時候踩的。」你問他怎麼知道，他說，他有時候會想一想，刀子拿在手上的時候。",
+      "en": "He liked to think about these people when he worked.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你的手停在那一包牙齒上面。五年前，春天，寄信的時候寫錯了地址。小龍把紙包聞了一遍，抬起頭，轉向門口，外面有人在夾紙，一面夾，一面跟自己比快。",
+      "en": "Five years ago, spring. A tooth in a letter. Who sent it?",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "大學徒正在夾紙，嘴巴裡咬著三個夾子。你把小紙包放在手心給她看。她瞄了一眼，再瞄一眼，三個夾子一個接一個，從嘴巴裡掉出來。",
+      "en": "The big girl saw the little bag. She forgot her work.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "surprised",
+      "text": "這是我的！這是我來這裡以後，掉的第一顆牙！",
+      "en": "This is mine! It was the first tooth I lost here!",
+      "listen": "mine",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "她說，她們家掉了牙齒，都要丟到自己家的屋頂上，新牙才會長得又快又直。那時候她九歲，剛來紙坊，屋頂不是她家的屋頂。她就把牙齒包好，寄回去，請弟弟幫她丟。",
+      "en": "At home, they throw old teeth on the roof. So she sent it to her brother.",
+      "listen": "roof",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "後來信退回來了，我把地址寫錯一個字。我好氣，信揉一揉就丟進舊紙堆。我以為牙齒早就不見了。",
+      "en": "I wrote the wrong address. The letter came back, and I threw it away.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "師傅站在門口，手上沾著水。大學徒跑過去，問他為什麼不早說。師傅說，他每次看見那一包都在想，這個孩子不知道長新牙了沒有。他不知道那個孩子就在院子裡，天天跟他搶湯喝。",
+      "en": "The master did not know it was hers.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "妳笑一個，我看看。……喔。長得很好。",
+      "en": "Smile for me. ...Oh. Your new teeth are good.",
+      "listen": "smile",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "大學徒本來想再寄一次，信封都拿出來了，又放回去，說不用了。她在這裡住了五年，紙坊的屋頂漏水是她去接的，瓦片是她幫忙遞上去的。她捲起袖子，往後退了五步，把牙齒往上一丟。",
+      "en": "She lived here now. So she threw it on the mill's roof.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "叩，叩，叩。牙齒在瓦片上跳了三下，滾下來，剛好掉進小學徒的湯裡。第二次，她丟得太高，飛過屋頂，要到後面去找。第三次，牙齒停在煙囪旁邊，不動了。大家都說好，拍了手。",
+      "en": "The first time, it fell into the boy's soup!",
+      "listen": "soup",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "師傅回到矮櫃前面，坐了一下，找出一個空的木盒子。你幫他寫字，他念一句，你寫一句：「夾在紙裡的，請來拿。」你都放下筆了，他又請你加上一行：「不急。」",
+      "en": "He made a box. The sign said, \"Is this yours? Please take it.\"",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "趕驢的人答應到每個村子都說一聲。那一天晚上，師傅沒有再把抽屜關緊，留了一條縫。他說沒有為什麼，木頭會脹，關太緊，下次又拉不開。",
+      "en": "That night, he did not close the drawer all the way.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "第二天一早，大學徒去收紙，晾架的橫桿上，端端正正放著一顆小小的牙齒。她抬頭看天空。煙囪上那隻紙做的飛龍，正慢慢地繞圈子，看起來很滿意，好像剛剛幫人把掉的東西撿了回來。",
+      "en": "Next morning, the tooth was back! The paper dragon looked very proud.",
+      "listen": "proud",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "determined",
+      "text": "……我再丟一次。這一次，我用膠黏。",
+      "en": "I will throw it again. This time, I will use glue.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "tooth-on-the-roof",
+      "title": "大學徒的牙齒丟了四次",
+      "entry": "師傅最下面的抽屜有四十一個小紙包，都是舊紙裡掉出來的東西。他想不出來該怎麼刮，就先放著，放了四十年。有一包是大學徒九歲掉的牙齒。她丟到紙坊的屋頂上，第二天被紙飛龍撿回來，只好再丟第四次。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 16
+        }
+      ]
+    }
+  }
+}

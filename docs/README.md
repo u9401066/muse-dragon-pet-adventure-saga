@@ -66,6 +66,7 @@
 | [quests-g3.md](quests-g3.md) 🔒 | 三年級任務大綱 |
 | [quests-g4.md](quests-g4.md) 🔒 | 四年級任務大綱 |
 | [quests-g5.md](quests-g5.md) 🔒 | 五年級任務大綱 |
+| [quests-g6.md](quests-g6.md) 🔒 | 六年級任務大綱 |
 | [quest-progress.md](quest-progress.md) | 寫到哪裡、連續任務、課綱涵蓋（自動產生） |
 | [long-roads.md](long-roads.md) | 長路與路邊故事 |
 | [stations.md](stations.md) | 王國三十個小站 |
@@ -139,6 +140,7 @@
 | [trigger.md](trigger.md) | 同一件事只演一次 |
 | [ui-kit.md](ui-kit.md) | 介面元件清單 |
 | [audio.md](audio.md) | 音效與音樂 |
+| [music-timbre-plan.md](music-timbre-plan.md) | 配樂的樂器音色與編曲總綱（Muse） |
 
 ## 美術與配音清單
 
@@ -169,6 +171,7 @@
 | [muse-tasks.md](muse-tasks.md) | 給 Muse 的任務單 |
 | [muse-report.md](muse-report.md) | Muse 的實機回報 |
 | [release-0.5.md](release-0.5.md) | 0.5.0 檢查表 |
+| [release-0.6.md](release-0.6.md) | 0.6.0 檢查表：和世界互動 |
 | [release-0.4.md](release-0.4.md) | 0.4.0 檢查表 |
 | [release-0.3.md](release-0.3.md) | 0.3.0 檢查表 |
 | [release-0.2.md](release-0.2.md) | 0.2.0 檢查表與版本編號規則 |

@@ -3,7 +3,10 @@ import { describe, expect, test } from 'bun:test';
 import { sound, SFX_NAMES } from '../src/ui/audio.ts';
 import { barsOf, compile, pitchOf, SCORES, songBeats, spread, type SongName, type Voice } from '../src/ui/audio-songs.ts';
 
-const RANGE: Record<Exclude<Voice, 'drum'>, [string, string]> = { lute: ['G2', 'A5'], harp: ['G2', 'C6'], flute: ['G4', 'C6'], organ: ['G2', 'E4'], strings: ['G2', 'C6'], reed: ['G3', 'C6'], brass: ['G2', 'C6'] };
+const RANGE: Record<Exclude<Voice, 'drum'>, [string, string]> = { lute: ['G2', 'A5'], harp: ['G2', 'C6'], flute: ['G4', 'C6'], organ: ['G2', 'E4'], strings: ['G2', 'C6'], reed: ['G3', 'C6'], brass: ['G2', 'C6'],
+  oboe: ['A#3', 'C6'], clarinet: ['D3', 'C6'], bassoon: ['A#1', 'C5'], horn: ['F2', 'C6'], trumpet: ['F#3', 'C6'], trombone: ['E2', 'C6'], tuba: ['C1', 'F4'],
+  violin: ['G3', 'C7'], viola: ['C3', 'C6'], cello: ['C2', 'C6'], bass: ['C1', 'C5'], pizz: ['C1', 'C7'],
+  timpani: ['D2', 'F4'], bassdrum: ['C1', 'C7'], snare: ['C1', 'C7'], triangle: ['C1', 'C7'], cymbal: ['C1', 'C7'], glockenspiel: ['C5', 'C8'] };
 
 describe('smoke：曲子', () => {
   for (const [name, song] of Object.entries(SCORES)) {
