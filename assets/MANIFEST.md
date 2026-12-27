@@ -6,6 +6,9 @@
 
 | 檔案 | 用途 | 尺寸 / 格式 | 位元組 | SHA-256 | 來源與授權 |
 |---|---|---|---|---|---|
+| `map/daylight/river-life.webp` | 溪魚、鳳蝶與臺灣藍鵲 | 640×336 WebP | 47142 | `5783a93a8120cdde547bddb55b7e414f9ff9e69abed0f2bb3aeea4329dfedcf9` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `map/traces/word-stone.webp` | 名字石立牌 | 244×118 WebP | 11932 | `f65b7dcfb93abff9330eb6f1961b2b7cdf67522ad605f0e68576570299caf987` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
+| `ui/stone-shards.webp` | 名字石碎片四面 | 1280×220 WebP | 103368 | `ea2b588d3a9c845c0dac860d18b9c166a74c14630072fbb91dcd1c789c00d513` | OpenAI ImageGen 原創，依專案設定製作及轉檔 |
 | `maps/stations/thousand-steps-stamp.webp` | 千階田旅行木章 | 256×256 WebP，單色透明背景 | 25820 | `a60a19fa802da803c2a9be360d2aecad8b887b4a82a61b731e8654cdd896ccca` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
 | `maps/stations/switchback-stamp.webp` | 之字坡旅行木章 | 256×256 WebP，單色透明背景 | 25866 | `794180635a5d12bb85902da8f124ff78f17163f5642b5653373a42793924f230` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
 | `maps/stations/smoking-vale-stamp.webp` | 冒煙谷旅行木章 | 256×256 WebP，單色透明背景 | 24422 | `e282aadfac7c7aad222228af58d9a74195fae12ed5cf0461ff1580a84ba1f1d5` | 原創向量刻紋，Inkscape 與 ImageMagick 轉檔 |
