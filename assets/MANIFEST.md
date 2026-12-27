@@ -527,6 +527,15 @@
 | `map/traces/plot-strawberry-1.webp` | 菜圃・草莓・冒芽 | 192×184 WebP，透明背景 | 13922 | `d9e0c6ae50fad6678386cb5441e5d3e4a31eff5dac88a5ecc6b0a454f09bd78b` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-strawberry-2.webp` | 菜圃・草莓・長大 | 192×184 WebP，透明背景 | 16764 | `6332d2494bd78d00bdd3c6ac761abfcfe62e446ad0d816074029a92dd1b24e43` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
 | `map/traces/plot-strawberry-3.webp` | 菜圃・草莓・可收成 | 192×184 WebP，透明背景 | 17248 | `fed6435627c36e8972dbc9cac3f71bfdcd333df5842081b59ee9da384c50ceff` | ImageGen 原創植株，沿用 plot-0 木框，ImageMagick 合成與轉檔 |
+| `map/traces/crumbs-sill.webp` | 書塔・窗臺的麵包屑 | 168×99 WebP，透明背景 | 9520 | `46f84fdd28e7294e0b545dd8e34f4b36574d3f6236cc9b72a2c4c0d77ff9b675` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/narrow-prints.webp` | 書塔・路口的靴印 | 168×212 WebP，透明背景 | 22508 | `a7730d88a352da68812dd22a8b91a0457372367318989f7311a6f048cffeb36d` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/two-sticks.webp` | 書塔・兩根小樹枝 | 168×147 WebP，透明背景 | 9932 | `1900e3386a466fead2718e18cc8ce38822260e9ce9e073c32c8447415434cb00` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/question-jar.webp` | 書塔・問問題的罐子 | 168×184 WebP，透明背景 | 13320 | `2ebd37000b4676b12d23eeba38d72f4fa20a23093f42c98746d8f264cff3e52c` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/hen-nest.webp` | 書塔・不肯起來的母雞 | 168×118 WebP，透明背景 | 11562 | `a67e5b24b8b988068d6640f0b24f66b7a12a7f2d9a4105210b4969cdb6714511` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/chicks-three.webp` | 書塔・剛出殼的小雞 | 168×97 WebP，透明背景 | 9444 | `e28df2cb9c1ebbeae9d40d3cce3525f0c76933d46bf45a40aceb64b3aff6b9b7` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/chicks-line.webp` | 書塔・母雞和小雞 | 168×59 WebP，透明背景 | 5842 | `12e645f2f40e91b01075d89deabe5e3c3ef181e36bfa9163e57f66417ca1702f` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/ink-flowers.webp` | 書塔・洗筆井邊的花 | 168×167 WebP，透明背景 | 19632 | `1e84b791aa08e103f0946176a8915b6c04690fdeee7939bf1e0c5f9f80f4ffe4` | ImageGen 原創，ImageMagick 分切與轉檔 |
+| `map/traces/strawberry-basket.webp` | 書塔・紙車上的草莓 | 168×132 WebP，透明背景 | 14086 | `665b1d9160665590934bde41e7e588d33c4e8f52a628d45aaf4a007504abd393` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/bird-nest.webp` | 世界的痕跡・空巢 | 168×111 WebP，透明背景 | 13928 | `c19906ed970759e6718433577d20bfca669552dbbd3f02532d0d907835b36436` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/bread-basket.webp` | 世界的痕跡・蓋布的餅籃 | 168×137 WebP，透明背景 | 14550 | `d4d734a6a73861e351ad40acc6b70a92e76b150751ef4caa434bc1ec8ac7813b` | ImageGen 原創，ImageMagick 分切與轉檔 |
 | `map/traces/bunting.webp` | 世界的痕跡・拉起來的彩旗 | 330×104 WebP，透明背景 | 17378 | `38e1eaae9cb9f775bd5c15b18820602dbbc167834844939901c9d37ce14c8071` | ImageGen 原創，ImageMagick 分切與轉檔 |
