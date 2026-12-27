@@ -4,10 +4,13 @@ import type { Zone } from '../content/schema.ts';
 import { apart } from '../engine/company.ts';
 import { TILE } from '../engine/map.ts';
 import { PLOT } from '../engine/plots.ts';
+import { dragonSpeaks } from '../engine/ponder.ts';
 import { closedTo, nextTale } from '../engine/quest.ts';
+import { reactionOf } from '../engine/react.ts';
 import { surveyQuestion } from '../engine/survey.ts';
 import { scriptAt } from '../engine/trigger.ts';
 import type { SaveData } from '../save/types.ts';
+import { townOf } from './aims.ts';
 import { sound } from './audio.ts';
 import { foundAt, kingdom, quests, talesAt, zoneById, zoneNamed, zones } from './content.ts';
 import { home } from './flow.ts';
@@ -19,6 +22,8 @@ import { attire, type Near } from './world/link.ts';
 const Act = ({ up, story, onClick, children }: { /** 疊在另一顆的上面 */ up?: boolean; /** 按下去會讀的故事；沒有就只是聊天或看看 */ story?: string | undefined; onClick: () => void; children: React.ReactNode }) =>
   <button type="button" className={up ? 'act up' : 'act'} data-story={story} onClick={onClick}>{children}</button>;
 
+/** 這次開著遊戲碰過幾下；不存檔 */
+const pats = new Map<string, number>();
 const lidded = (o: Near, zone: Zone, save: SaveData) => o.kind === 'chest' && !save.progress.opened.includes(`${zone.id}/${o.id}`);
 const nameOf = (near: Near, zone: Zone, save: SaveData) =>
   near.kind === 'gate' ? near.label
@@ -46,6 +51,12 @@ function InTown({ play, near, save }: { play: Play; near: Near; save: SaveData }
       if (near.buried) sound.play('dig');
       cheer(act({ type: 'open', zone: zone.id, object: near.id }).gains);
       world!.zoneScene.openChest(near.id);
+    }
+    const echo = !shut && reactionOf(near, zone.id, townOf(zone, save.progress)?.stage);
+    if (echo) {
+      world!.zoneScene.touch(near.id, echo.move); sound.play(echo.call);
+      const key = `${zone.id}/${near.id}`; pats.set(key, (pats.get(key) ?? 0) + 1);
+      if (echo.thrice && pats.get(key) === 3 && !script && dragonSpeaks(save.progress)) tell(echo.thrice);
     }
     if (script) return show(resume(script));
     if (near.id === PLOT) return show({ kind: 'plot' });
