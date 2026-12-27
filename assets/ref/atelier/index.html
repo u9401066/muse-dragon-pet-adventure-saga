@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>希爾薇的試衣間 ｜ 歸名物語</title>
+<style>/*css*/</style>
+<header>
+  <svg viewBox="0 0 40 46" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M20 2 37 8v15Q35 35 20 44 5 35 3 23V8Z M20 8 32 12v10Q30 31 20 38 10 31 8 22V12Z"/><path fill="currentColor" d="m20 12 2 8 6 2-6 2-2 8-2-8-6-2 6-2z"/></svg>
+  <h1>希爾薇的試衣間</h1><span>歸名物語　／　美術工坊</span>
+  <nav><button id="undo" title="復原上一個步驟" disabled>↶ 復原</button><button id="open">載入校正</button><button id="save" class="gold">匯出校正檔 ↓</button></nav>
+</header>
+<main>
+  <aside>
+    <h2>鎧甲櫃 <small id="total"></small></h2>
+    <div id="rack"></div>
+    <button id="replace">＋ 匯入四面原畫</button>
+    <p>單件透明圖，依序為正面、斜面、側面、背面。</p>
+  </aside>
+  <section>
+    <div class="bar">
+      <div id="modes" class="group"></div>
+      <label><input id="hat" type="checkbox">雨盔</label>
+      <label><input id="guide" type="checkbox" checked>控制點</label>
+    </div>
+    <div class="stage">
+      <div class="tag"><b id="garment"></b><span id="position"></span></div>
+      <div id="zoom"><button id="out" aria-label="縮小">−</button><output id="scale"></output><button id="in" aria-label="放大">＋</button></div>
+      <canvas width="960" height="820" id="hero" aria-label="角色預覽，拖曳領口、肩線、下襬進行校正"></canvas>
+      <div class="help">拖曳控制點調整衣料　·　按住空白處移動畫面</div>
+    </div>
+    <div id="strip"></div>
+    <div class="bar bottom"><button id="play">▶ 播放</button><span id="part"></span><button id="origin">對照原版</button><button id="sheet">匯出動作表</button></div>
+  </section>
+  <article>
+    <h2>裁片校正 <button id="reset">重設此姿勢</button></h2>
+    <canvas width="768" height="244" id="atlas" aria-label="四面鎧甲圖"></canvas>
+    <div id="faces"><span>正面</span><span>斜面</span><span>側面</span><span>背面</span></div>
+    <div id="controls"></div>
+    <p id="scope"></p>
+    <button id="inspect">檢查全部姿勢</button>
+    <button id="texture">下載四面 WebP</button>
+    <output id="status" role="status"></output>
+  </article>
+</main>
+<input type="file" id="art" accept="image/webp,image/png" hidden>
+<input type="file" id="json" accept=".json" hidden>
+<script type="module">/*script*/</script>
+</html>
