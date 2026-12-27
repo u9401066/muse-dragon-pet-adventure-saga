@@ -1,0 +1,247 @@
+diff --git a/src/ui/world/country.ts b/src/ui/world/country.ts
+index 70bd868d..3050fbd9 100644
+--- a/src/ui/world/country.ts
++++ b/src/ui/world/country.ts
+@@ -3,6 +3,7 @@ import { TownPaths } from '../../../assets/map/footpaths/paths.ts';
+ import { prepareTerrace, takeTerrace, terrace } from '../../../assets/map/watch050/terrace.ts';
+ import { sheet as watchSheet } from '../../../assets/map/watch050/layout.ts';
+ import { atGate } from '../../../assets/map/living049/gate.ts';
++import { TileDraft, groundKeys } from '../../../assets/map/kingdom048/draft.ts';
+ import { EdgeWork, fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
+ import { MapTextures } from '../../../assets/map/kingdom048/residency.ts';
+ import { PlantLayout } from '../../../assets/maps/turns/planting.ts';
+@@ -104,6 +105,7 @@ export class Country {
+   private ground: Ground;
+   private tiles = new Map<string, Image>();
+   private readonly edge = new EdgeWork();
++  private readonly draft = new TileDraft(key => this.lay(key));
+   private readonly layout = new PlantLayout();
+   private groves = new Map<string, Image[]>();
+   private span = 0;
+@@ -235,17 +237,18 @@ export class Country {
+     }
+     return frame;
+   }
+-  private want(x: number, y: number, w: number, h: number, pad: number): string[] {
+-    const out: [string, number][] = [];
+-    for (let j = Math.floor((y - h / 2 - pad) / TILE); j <= Math.floor((y + h / 2 + pad) / TILE); j++) for (let i = Math.floor((x - w / 2 - pad) / TILE); i <= Math.floor((x + w / 2 + pad) / TILE); i++) out.push([`${i}/${j}`, Math.hypot((i + 0.5) * TILE - x, (j + 0.5) * TILE - y)]);
+-    return out.sort((a, b) => a[1] - b[1]).map(([k]) => k);
+-  }
+-  private lay = (key: string): void => {
++  private *lay(key: string): Generator<void, void> {
+     const [i, j] = key.split('/').map(Number) as [number, number], id = `soil-${key}`, { scene } = this;
+-    if (!scene.textures.exists(id)) fixedCanvas(scene.textures, id, this.relief.project(this.ground.tile(i, j), i, j));
++    if (!scene.textures.exists(id)) {
++      const soil = yield* this.ground.layers(i, j);
++      yield;
++      const projected = this.relief.project(soil, i, j);
++      yield;
++      fixedCanvas(scene.textures, id, projected);
++    }
+     const img = scene.add.image(i * TILE + TILE / 2, j * TILE + TILE / 2, id).setDepth(-10);
+     this.tiles.set(key, img);
+-  };
++  }
+   private plant = (key: string): void => {
+     const [i, j] = key.split('/').map(Number) as [number, number], { scene } = this;
+     const growth = this.layout.get(key, () => {
+@@ -283,13 +286,13 @@ export class Country {
+     for (const [key, trees] of this.groves) if (!roots.has(key)) {
+       trees.forEach(g => g.destroy()); this.groves.delete(key);
+     }
+-    for (const k of this.want(x, y, w, h, 80)) if (!this.tiles.has(k)) this.lay(k);
++    for (const k of groundKeys(x, y, w, h, 80, TILE)) if (!this.tiles.has(k)) this.draft.finish(k);
+     // 每次查視野時，地磚和一整排樹可能同時要補。保留必畫範圍，外圍改分幀準備。
+     this.edge.plan(
+       canopy(box, this.span, TILE, 96).filter(k => !this.groves.has(k)),
+-      this.want(x, y, w, h, 330).filter(k => !this.tiles.has(k)),
++      this.draft.keep(groundKeys(x, y, w, h, 330, TILE).filter(k => !this.tiles.has(k))),
+     );
+-    const keep = new Set(this.want(x, y, w, h, 800));
++    const keep = new Set(groundKeys(x, y, w, h, 800, TILE));
+     for (const k of [...this.tiles.keys()]) if (!keep.has(k)) this.drop(k);
+     for (const f of this.fixtures) {
+       const close = nearby(box, f, this.wanted.has(f));
+@@ -386,7 +389,7 @@ export class Country {
+   }
+   /** 樹梢隨風輕擺；遮擋只淡化在人物輪廓內 */
+   update(time: number, party: Party): void {
+-    this.edge.step(this.plant, this.lay);
++    if (!this.draft.resume()) this.edge.step(this.plant, this.draft.start);
+     const cam = this.scene.cameras.main, view = cam.worldView;
+     for (const [f, item] of this.built) {
+       const { img, name } = item;
+@@ -413,5 +416,5 @@ export class Country {
+     for (const { img } of this.built.values()) this.sight.check(img);
+     this.sight.paint();
+   }
+-  destroy(): void { this.gone = true; this.edge.plan([], []); this.layout.clear(); this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
++  destroy(): void { this.gone = true; this.edge.plan([], []); this.draft.keep([]); this.layout.clear(); this.groves.clear(); this.wanted.clear(); for (const k of [...this.tiles.keys()]) this.drop(k); this.built.clear(); this.local.clear(); }
+ }
+diff --git a/src/ui/world/index.ts b/src/ui/world/index.ts
+index bc57c20d..b9d80515 100644
+--- a/src/ui/world/index.ts
++++ b/src/ui/world/index.ts
+@@ -1,3 +1,6 @@
++import { towns } from '../../../assets/map/millstone/scenery.ts';
++import { steady } from '../../../assets/runtime/steady.ts';
++import { urlOf } from '../bundle.ts';
+ import { fixedCanvas } from '../../../assets/map/kingdom048/edge.ts';
+ import { cityGate } from './country.ts';
+ import { compact, ImageQueue, TownSheets } from '../../../assets/map/town048/stream.ts';
+@@ -15,9 +18,37 @@ import { ZoneScene, type ZoneInit } from './ZoneScene.ts';
+
+ type Rest<T> = Omit<T, 'dpr' | 'still'>;
+
++// 只預解碼第一幀會投影的屋舍和樹木，避免地面合成時一次補解整鎮原圖。
++const casters = new Set(Object.values(towns).flatMap(t =>
++  [...Object.values(t.houses), ...t.trees].map(id => 'town-' + id)));
++
++async function shadowSource(from: string): Promise<HTMLCanvasElement | HTMLImageElement> {
++  if (typeof createImageBitmap !== 'function') return loadImage(from);
++  const src = await urlOf(from);
++  if (/^(data|blob):/.test(src)) return loadImage(src);
++  const canvas = document.createElement('canvas');
++  const ctx = canvas.getContext('bitmaprenderer');
++  if (!ctx) return loadImage(src);
++  const blob = await steady(src);
++  try {
++    const bitmap = await createImageBitmap(blob);
++    try {
++      canvas.width = bitmap.width;
++      canvas.height = bitmap.height;
++      ctx.transferFromImageBitmap(bitmap);
++      return canvas;
++    } finally { bitmap.close(); }
++  } catch {
++    // 部分裝置只支援用 Image 讀 WebP，沿用同一份下載。
++    const url = URL.createObjectURL(blob);
++    try { return await loadImage(url); } finally { URL.revokeObjectURL(url); }
++  }
++}
++
+ export class World {
+   /** 一個鎮約兩百張圖。一次只抓六張要排三十幾輪，進鎮會從三秒變成六秒 */
+   private readonly images = new ImageQueue(loadImage, 24);
++  private readonly shadows = new ImageQueue(shadowSource, 5);
+   private readonly towns = new TownSheets();
+   private readonly battleImages = new BattleImages();
+   /** 戰鬥前所在的場景，結束後回到原地 */
+@@ -63,9 +94,10 @@ export class World {
+   private async sheets(keys: readonly string[], local = false): Promise<void> {
+     const { textures } = this.game;
+     await Promise.all(keys.filter((k) => !textures.exists(k)).map(async (key) => {
+-      const ink = FIGURES[key], img = await this.images.get(SHEETS[key]!.url).catch(() => (ink ? loadImage(dataUri(ink)).catch(() => null) : null));
++      const queue = local && casters.has(key) ? this.shadows : this.images;
++      const ink = FIGURES[key], img = await queue.get(SHEETS[key]!.url).catch(() => (ink ? loadImage(dataUri(ink)).catch(() => null) : null));
+       if (!img || textures.exists(key)) return;
+-      const body = compact(key,img);
++      const body = img instanceof HTMLCanvasElement ? img : compact(key, img);
+       if (body instanceof HTMLCanvasElement) fixedCanvas(textures, key, body);
+       else textures.addImage(key,body);
+       if (local) this.towns.added(key);
+diff --git a/src/ui/world/land.ts b/src/ui/world/land.ts
+index 4d6e5fe6..76289c0c 100644
+--- a/src/ui/world/land.ts
++++ b/src/ui/world/land.ts
+@@ -140,6 +140,15 @@ export class Ground {
+
+   /** 畫一塊地面，邊緣多畫 PAD 像素，拼起來沒有縫 */
+   tile(i: number, j: number): HTMLCanvasElement {
++    const draft = this.layers(i, j);
++    let part = draft.next();
++    while (!part.done) part = draft.next();
++    return part.value;
++  }
++
++  /** 只有 el 與 g 隨筆畫跨幀。共用的 mask、layer 必須在同段內建好並貼完，
++   * 這樣縮放或轉向時就能插隊製作另一塊前景地磚。 */
++  *layers(i: number, j: number): Generator<void, HTMLCanvasElement> {
+     const el = document.createElement('canvas'); el.width = el.height = TILE + PAD * 2;
+     const g = el.getContext('2d', { alpha: false })!, X = i * TILE, Y = j * TILE, realm = this.realm;
+     g.translate(PAD - X, PAD - Y); g.lineJoin = g.lineCap = 'round';
+@@ -182,6 +191,7 @@ export class Ground {
+     }
+     spread((w) => { const a = w.reduce((s, n, k) => s + n * LOOK[k]!.tint[3], 0), c = [0, 1, 2].map((q) => w.reduce((s, n, k) => s + n * LOOK[k]!.tint[q]! * LOOK[k]!.tint[3], 0) / (a || 1)); return [c[0]!, c[1]!, c[2]!, a]; });
+     place(g);
++    yield;
+     const at = (x: number, y: number) => near[min(N - 1, max(0, floor((y - Y) / step + 1))) * N + min(N - 1, max(0, floor((x - X) / step + 1)))]!;
+     const lookAt = (x: number, y: number, t: number): Look => { const w = at(x, y); let s = 0; for (let k = 0; k < 6; k++) if ((s += w[k]!) > t) return LOOK[k]!; return LOOK[5]!; };
+     const here = lookAt(X + TILE / 2, Y + TILE / 2, 0.5);
+@@ -190,12 +200,14 @@ export class Ground {
+     // 山腳的碎石坡，往山裡越來越深
+     this.grid(X, Y, 46, 110, (x, y, t) => { if (realm.massif(x / S, y / S) > 0.3 + t(3) * 0.2) wash(x, y, 56 + t(4) * 40, 40 + t(5) * 22, at(x, y)[0]! > 0.4 ? '#5c6c80' : '#5a5346', 0.4); });
+
++    yield;
+     slopes(g, this.mask, X, Y, TILE);
+
+     if (nearRoute(realm, X, Y, TILE, 164)) this.grid(X, Y, 134, 164, (x, y) => hill(realm, x, y, lookAt(x, y, .5), wash));
+     const fields = plotsAt(realm, X, Y, TILE);
+     terraces(g, this.layer, fields, this.art);
+
++    yield;
+     // ── 水 ──
+     const cx = (X + TILE / 2) / S, cy = (Y + TILE / 2) / S, coast = realm.coast.near(cx, cy, 14), wet = coast || !realm.isLand(cx, cy), water = here.water;
+     const deep = LOOK[4]!.water;
+@@ -211,10 +223,12 @@ export class Ground {
+       for (let width = 300; coast && width > 20; width -= 28) line(rim, '#98d7c316', width);
+       this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#10384b' : '#6dbfbc', coast ? 0.3 : 0.4));
+       if (coast) { line(rim, '#b1dacdaa', 34); line(rim, '#fffae88c', 8); }
++      yield;
+       this.ripples(g, X, Y);
+       g.restore();
+       if (coast) this.along(realm.coast, X, Y, 34, (x, y, n) => { if (sample(n, 77, 5) < 0.4) stamp('tideline', x, y + 9, 84, 23, sample(n, 32, 5) > 0.5); });
+     }
++    yield;
+     const dry = strokes(realm.dry, X, Y, 160);
+     line(dry, '#6a4f2a38', 190); line(dry, '#d8c08a66', 168); line(dry, '#a58a5a5c', 104); line(dry, '#7f673f30', 46);
+     const lakeGrain = () => this.grid(X, Y, 91, 175, (x, y, t) => wash(x, y, 107 + t(3) * 65, 47, t(4) > 0.45 ? '#15384e' : '#8fd0c0', 0.3));
+@@ -226,6 +240,7 @@ export class Ground {
+       if (tarn) { lake.forEach((q, n) => (n ? pond.lineTo(q[0] * S, q[1] * S) : pond.moveTo(q[0] * S, q[1] * S))); pond.closePath(); g.fillStyle = water; g.fill(pond); g.save(); g.clip(pond); lakeGrain(); g.restore(); }
+       for (let width = w - 6; width > 10; width -= 9) line(river, '#15384e16', width);
+       this.along(realm.rivers, X, Y, 22, (x, y, n) => { wash(x, y, 52, 38, sample(n, 6, 9) > 0.5 ? '#20617e' : '#a0d1b3', 0.24); });
++      yield;
+       this.ripples(g, X, Y);
+       this.along(realm.rivers, X, Y, 30, (x, y, n, a) => {
+         for (const d of [-1, 1]) {
+@@ -238,6 +253,7 @@ export class Ground {
+       });
+     } else if (realm.isLake(cx, cy)) { g.fillStyle = water; rect(); lakeGrain(); this.ripples(g, X, Y); }
+
++    yield;
+     // ── 路 ──
+     const land = realm.roads.near(cx, cy, 10) || realm.trails.near(cx, cy, 9);
+     if (land && !(wet && !coast)) {
+@@ -261,13 +277,16 @@ export class Ground {
+       for (const extra of [24, 14, 6]) line(trail, here.edge + '1c', thin + extra);
+       for (const [p, w] of lanes) line(p, soil, w);
+       for (const [p, w] of lanes) { line(p, here.road + '44', w); line(p, here.dust + '20', w * .8); }
++      yield;
+       verge.dress();
++      yield;
+       this.grid(X, Y, 11, 8, (x, y, t) => {
+         const v = realm.verge(x / S, y / S, 0.3); if (v > 0.18 || (v < -0.22 && t(3) < 0.86)) return;
+         const r = 0.45 + t(4) * 2.5; g.fillStyle = here.edge + '6d'; g.beginPath(); g.ellipse(x, y, r, 0.64 * r, t(5), 0, PI * 2); g.fill(); g.fillStyle = here.dust + 'aa'; g.fillRect(x - r * 0.6, y - 0.5 * r, r, 1);
+       });
+       g.restore();
+     }
++    yield;
+     for (const entry of this.entries) if (abs(entry.x / S - cx) < 24 && abs(entry.y / S - cy) < 24) {
+       court(g, entry, realm);
+       stopGround(g, entry, realm);
+@@ -278,6 +297,7 @@ export class Ground {
+     });
+
+
++    yield;
+     // ── 草與花 ──
+     if (!wet || coast) {
+       // ground 已排除離路緣不到 0.12 的點，草地所需的 0.1 不必再次搜尋整片道路。
+@@ -290,6 +310,7 @@ export class Ground {
+         g.stroke();
+       });
+     }
++    yield;
+     stationPaths(g, realm, X, Y, TILE);
+     storyGround(g, realm, X, Y, TILE, texture('ground-dirt', '#c39a6d'), stamp);
+     // 舊河原霧邊兩處鹽堆、漂流木用棧板托住，避開交岔的道路。
