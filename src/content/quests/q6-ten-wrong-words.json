@@ -11,7 +11,7 @@
   "status": "published",
   "zone": "book-tower",
   "giver": "掃落葉的老先生",
-  "note": "掃落葉的老先生每天念舊信給太太聽。今天琴恩生氣了，說他念的那一封是假的。",
+  "note": "掃落葉的老先生每天念舊信給太太聽。昨天琴恩生氣了，說他念的那一封是假的。",
   "needs": [
     "done:m6-name-by-name"
   ],
@@ -78,8 +78,8 @@
       "type": "line",
       "speaker": "leaf-sweeper",
       "expr": "sad",
-      "en": "Jean is angry with me. She says the letter I read to her is false. But I wrote it myself, fifty years ago!",
-      "text": "琴恩生我的氣了。她說我念的信是假的。那是我自己寫的，寫了五十年了，怎麼會是假的？",
+      "en": "Jean is angry with me. She says the letter I read last night is false. But I wrote it myself, fifty years ago!",
+      "text": "琴恩生我的氣了。她說我昨天晚上念的信是假的。那是我五十年前自己寫的，怎麼會是假的？",
       "next": "a04"
     },
     "a04": {
@@ -91,8 +91,8 @@
     "a05": {
       "type": "line",
       "speaker": "apprentice",
-      "en": "Which letter was it today? Could you read it to us first?",
-      "text": "今天念的是哪一封？您可以先念給我們聽聽看嗎？",
+      "en": "Which letter was it last night? Could you read it to us first?",
+      "text": "昨天晚上念的是哪一封？您可以先念給我們聽聽看嗎？",
       "next": "a06"
     },
     "a06": {
@@ -160,16 +160,16 @@
         },
         {
           "id": "q6-ten-wrong-words-p01-2",
-          "level": "retrieve",
-          "prompt": "數一數，第一行「我很相你，今夭又下大兩」，十個字裡錯了幾個？",
+          "level": "infer",
+          "prompt": "最後一行「月低我就回加，門不要所」，哪三個字寫錯了？",
           "choices": [
-            "三個，相、夭、兩",
-            "兩個，相、兩",
-            "一個，兩",
-            "四個，很、相、夭、兩"
+            "低、加、所",
+            "月、回、門",
+            "低、就、要",
+            "我、加、不"
           ],
           "answer": 0,
-          "explanation": "應該寫成「我很想你，今天又下大雨」。相和想、夭和天、兩和雨，剛好三個。後面三行，每一行也剛好錯三個。"
+          "explanation": "他想寫的是「月底我就回家，門不要鎖」。低和底、加和家、所和鎖，聲音都很像。琴恩在背面說，這一行她一下子就看懂了。"
         },
         {
           "id": "q6-ten-wrong-words-p01-3",
@@ -256,7 +256,7 @@
       "type": "narration",
       "en": "After dinner you tie a rope to Jean's bed. The other end goes out of the window to a small bell. Now she can call him when she wants a letter.",
       "listen": "bell",
-      "text": "晚餐吃了蘿蔔，小龍吃了兩碗。吃飯的時候，琴恩說她白天一個人躺著，想聽信，喊了他又聽不見，他在外面掃得沙沙響。你們找來一根粗繩子，一頭綁在床頭，一頭從窗戶拉出去，掛上一個小鈴鐺。",
+      "text": "晚餐是隔壁幫他們燉的蘿蔔，小龍吃了兩碗。吃飯的時候，琴恩說她白天一個人躺著，想聽信，喊了他又聽不見，他在外面掃得沙沙響。你們找來一根粗繩子，一頭綁在床頭，一頭從窗戶拉出去，掛上一個小鈴鐺。",
       "next": "c03"
     },
     "c03": {

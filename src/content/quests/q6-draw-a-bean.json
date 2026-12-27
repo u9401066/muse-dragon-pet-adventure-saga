@@ -12,7 +12,7 @@
   "status": "published",
   "zone": "book-tower",
   "giver": "艾咪",
-  "note": "同一個人寄來三封海語信。艾咪每一封都抄得很漂亮，又寄回去給她。信差飛龍氣得栽進水桶。",
+  "note": "同一個人寄來三封海語信。前兩封，艾咪都抄得很漂亮，又寄回去給她。信差飛龍氣得栽進水桶。",
   "needs": [
     "done:m6-burned-soup"
   ],
@@ -29,7 +29,7 @@
       "object": "db-bucket",
       "at": "a01",
       "until": "b01",
-      "objective": "三月二十五日早上，井邊撲通一聲。去看看是誰栽進水桶裡"
+      "objective": "四月四日早上，井邊撲通一聲。去看看是誰栽進水桶裡"
     },
     {
       "object": "amy",
@@ -41,12 +41,12 @@
       "object": "db-bucket",
       "at": "c01",
       "until": "d01",
-      "objective": "三月二十六日。第三封信少了幾個字，去問那隻飛龍"
+      "objective": "四月五日。第三封信少了幾個字，去問那隻飛龍"
     },
     {
       "object": "shelf-back",
       "at": "d01",
-      "objective": "三月二十七日。到書架後面找種豆子的書，替她寫一封回信"
+      "objective": "四月六日。到書架後面找種豆子的書，替她寫一封回信"
     }
   ],
   "adds": [
@@ -136,9 +136,9 @@
   "nodes": {
     "a01": {
       "type": "narration",
-      "en": "On the morning of March twenty-fifth, something falls into the bucket with a big splash. It is a mail wyvern, and it is upside down.",
+      "en": "On the morning of April fourth, something falls into the bucket with a big splash. It is a mail wyvern, and it is upside down.",
       "listen": "bucket",
-      "text": "三月二十五日早上，井邊撲通一聲，水濺得比屋簷還高。你跑過去，水桶裡倒插著一條尾巴，還有兩片溼透的翅膀，翅膀是用舊羊皮紙摺成的。這是一隻送信的飛龍，從天上直直飛下來，連煞車都沒有煞。",
+      "text": "四月四日早上，井邊撲通一聲，水濺得比屋簷還高。你跑過去，水桶裡倒插著一條尾巴，還有兩片溼透的翅膀，翅膀是用舊羊皮紙摺成的。這是一隻送信的飛龍，從天上直直掉下來，連翅膀都沒有張開。",
       "next": "a02"
     },
     "a02": {
@@ -192,13 +192,13 @@
     "a08a": {
       "type": "narration",
       "en": "Amy sits down at once. \"Where do I begin?\" she asks. You start with what you know. She knows two things, a dot and a question mark.",
-      "text": "艾咪馬上把椅子拉過來，又停住了，問要從哪一個字開始。她抄過一萬個字，都是從第一筆開始的。佩里說，那就從她看得懂的開始。三個人找了半天，看得懂的有兩個，一個是點，一個是問號。",
+      "text": "艾咪馬上把椅子拉過來，又停住了，問要從哪一個字開始。她抄過一萬個字，都是從第一筆開始的。佩里說，那就從她看得懂的開始。三個人從第一行找到最後一行，看得懂的有兩個，一個是點，一個是問號。",
       "next": "a09"
     },
     "a08b": {
       "type": "narration",
       "en": "Perry shows you. He opens a letter, smiles, looks at the back, and then stops smiling. \"Now do the second time,\" says the dragon.",
-      "text": "佩里學給你看。他假裝打開信，很高興，看一看，翻到後面，再翻回來，眉毛慢慢皺在一起。他學得太像了，艾咪把臉埋進袖子裡。小龍說還有第二次，叫他再演一次，第二次眉毛要更皺。",
+      "text": "佩里學給你看。他假裝打開信，很高興，看一看，翻到後面，再翻回來，眉毛慢慢皺在一起。他學得太像了，艾咪抓起一張紙擋在臉前面。小龍說還有第二次，叫他再演一次，第二次眉毛要更皺。",
       "next": "a09"
     },
     "a09": {
@@ -224,7 +224,33 @@
     "p01": {
       "type": "passage",
       "title": "繩子上的三封信",
-      "text": "（從左到右，照繩子上的位置。三封都沒有寫日期。）\n\n【左邊】\nHello again,\nYou sent my letter back. It is very pretty. Thank you.\nBut where is the answer?\nI still have no book, and my beans are still in the box.\nTansy\n\n【中間】\nCan ________ read this?\nIf you ________, please draw a bean.\nTansy\n\n【右邊】\nHello, Book Tower!\nMy name is Tansy. I live on a small island. It is all sand, and the wind is strong.\nI want to grow beans here. Do you have a book about beans?\nI can't read your words, so I like books with pictures.\nHow many days do I have to wait for beans? I ask because I am hungry.\nThank you!\nTansy\n\n（艾咪寫在旁邊：中間那一封有兩個地方是空的。不是我漏掉，紙上本來就沒有字，只有兩塊比較白的地方，形狀像剛剛有字睡過。三封最後面都是同一個字，T 開頭，這應該是她的名字。）\n（佩里寫在旁邊：左邊那一封說「很漂亮」嗎？艾咪一直叫我問。）\n（小龍寫在旁邊：hungry，我認得，這個字很重要。）",
+      "text": "（從左到右，照繩子上的位置。三封都沒有寫日期。）\n\n【左邊】\nHello again,\nYou sent my letter back. It is very pretty. Thank you.\nBut where is the answer?\nI still have no book, and my beans are still in the box.\nTansy\n\n【中間】\nCan ________ read this?\nIf you ________, please draw a bean.\nTansy\n\n【右邊】\nHello, Book Tower!\nMy name is Tansy. I live on a small island. It is all sand, and the wind is strong.\nI want to grow beans here. Do you have a book about beans?\nI can't read your words, so I like books with pictures.\nHow many days do I have to wait for the beans? I ask because I am hungry.\nThank you!\nTansy\n\n（艾咪寫在旁邊：中間那一封有兩個地方是空的。不是我漏掉，紙上本來就沒有字，只有兩塊比較白的地方，形狀像剛剛有字睡過。三封最後面都是同一個字，T 開頭，這應該是她的名字。）\n（佩里寫在旁邊：左邊那一封說「很漂亮」嗎？艾咪一直叫我問。）\n（小龍寫在旁邊：hungry，我認得，這個字很重要。）",
+      "glossary": [
+        {
+          "word": "island",
+          "meaning": "小島"
+        },
+        {
+          "word": "sand",
+          "meaning": "沙子"
+        },
+        {
+          "word": "wind",
+          "meaning": "風"
+        },
+        {
+          "word": "grow",
+          "meaning": "種、長大"
+        },
+        {
+          "word": "answer",
+          "meaning": "回答"
+        },
+        {
+          "word": "hungry",
+          "meaning": "肚子餓"
+        }
+      ],
       "questions": [
         {
           "id": "q6-draw-a-bean-p01-1",
@@ -409,8 +435,8 @@
     "c05": {
       "type": "line",
       "speaker": "parchment-wyvern-restored",
-      "en": "I'm sorry. I was so angry when I flew that I bit the letter, and two words came off.",
-      "text": "對不起。我飛得太生氣，嘴巴咬太緊，就把字咬下來了。",
+      "en": "I'm sorry. I got so angry on the way that I bit the letter, and two words came off.",
+      "text": "對不起。我飛到一半，愈想愈氣，咬了信一口，就把兩個字咬下來了。",
       "next": "c06"
     },
     "c06": {
@@ -442,7 +468,7 @@
     "c07": {
       "type": "narration",
       "en": "Amy slowly takes out one more page. She has already copied the third letter. \"Please draw a bean\" looks lovely, but there is no bean.",
-      "text": "沒有人笑。艾咪從抽屜裡拿出一張紙，很慢很慢地推到桌子中間。是第三封的抄本，她昨天晚上抄好的，準備今天寄回去。最後一行，“please draw a bean”，每個字都圓圓的，尾巴翹得一樣高，旁邊空空的，沒有豆子。",
+      "text": "沒有人笑。艾咪從抽屜裡拿出一張紙，很慢很慢地推到桌子中間。是第三封的抄本。昨天信一晾乾，她順手就抄好了，那時候大家還沒有開始讀。最後一行，“please draw a bean”，每個字都圓圓的，尾巴翹得一樣高，旁邊空空的，沒有豆子。",
       "next": "c08"
     },
     "c08": {
@@ -463,14 +489,14 @@
       "type": "line",
       "speaker": "finn",
       "expr": "smile",
-      "en": "Good! Now she knows. Somebody can read!",
-      "text": "“Good! Now she knows. Somebody can read!” 很好，現在她就知道，這裡有人會讀！",
+      "en": "Good! Now she will know. Somebody can read!",
+      "text": "“Good! Now she will know. Somebody can read!” 很好，現在她就知道，這裡有人會讀！",
       "next": "d01"
     },
     "d01": {
       "type": "narration",
-      "en": "On March twenty-seventh, you look for the book she needs. Theo finds a thin one between two cookbooks. There is mud on its cover.",
-      "text": "三月二十七日，光有一顆豆子還不夠，人家等的是書。抄寫廳後面的架子又高又長，種蘿蔔的、養鵝的、修屋頂的，擠了一整排。泰歐爬到最上面，從兩本食譜中間抽出一本薄薄的，封面上沾著土，書角給什麼蟲子咬了一個半圓。",
+      "en": "On April sixth, you look for the book she needs. Theo finds a thin one between two cookbooks. There is mud on its cover.",
+      "text": "四月六日，光有一顆豆子還不夠，人家等的是書。抄寫廳後面的架子又高又長，種蘿蔔的、養鵝的、修屋頂的，擠了一整排。泰歐爬到最上面，從兩本食譜中間抽出一本薄薄的，封面上沾著土，書角給什麼蟲子咬了一個半圓。",
       "next": "p02"
     },
     "p02": {
@@ -530,12 +556,12 @@
     "d03": {
       "type": "narration",
       "en": "You write back in English, in short lines. Say hello first. Show her that you can read. Then tell her what to do.",
-      "text": "回信要用海語寫。你和艾咪湊出六句，每一句都很短，寫在紙條上，芬恩在旁邊聽，聽到對的就點頭。寫完以後，信要從打招呼開始，先讓她知道你們讀懂了，再告訴她怎麼做，最後才問她一個問題。",
+      "text": "回信要用海語寫。你和艾咪湊出六句，每一句都很短，寫在紙條上，芬恩在旁邊聽，聽到對的就點頭。寫完以後，信要從打招呼開始，先讓她知道你們讀懂了，再告訴她怎麼做，最後說再見。",
       "next": "d04"
     },
     "d04": {
       "type": "mend",
-      "prompt": "把回信的句子排好。先打招呼，再說你讀懂了，然後照種豆子的先後，最後說再見。",
+      "prompt": "把回信的句子排好。先打招呼，說你讀懂了，再把她要的豆子給她，然後照種豆子的先後，最後說再見。",
       "title": "給坦西的回信",
       "cols": 1,
       "pieces": [
@@ -545,7 +571,7 @@
         "Put old leaves in the sand.",
         "Plant the beans in it.",
         "Water them every day.",
-        "Flowers come in 40 days.",
+        "They will flower in 40 days.",
         "Good luck! Book Tower"
       ],
       "explanation": "她問的第一件事是有沒有人讀得懂，所以先回答 “Yes”。再來，先把葉子拌進沙裡，才種豆子，種下去才要天天澆水，澆了四十天，才看得到花。",
@@ -599,7 +625,7 @@
     "t01": {
       "type": "tale",
       "title": "坦西的七個問題",
-      "text": "五月中，你回書塔過夜的那一天，飛龍剛好也到了。牠這次停得很漂亮，先繞一圈，再落在水桶的邊上，請大家看清楚，牠沒有掉進去。\n\n信好厚。艾咪一個人就讀了一半，讀到不會的字，才跑來問你。\n\n“They have flowers now!” 第一行就這樣寫，下面畫了一排豆苗，歪歪的，有的高，有的矮，每一棵上面都有一朵白花，花比葉子還大。艾咪說那是因為她太高興了，高興的時候，花會畫得比較大。\n\n下面還有七個問題。坦西看不懂書上的字，就看圖猜，猜完了，每一張都有話要問。\n\n“Page 5. Why is the man dancing? Do I have to dance?”\n\n「要。」小龍說，「妳回她，要。」\n\n“Page 6. I put sticks in the sand. A bird sat on them. Is the bird part of the plan?”\n\n“Page 12. Who is the man in big boots? Is he the bean's father?”\n\n讀到這裡，連隔壁桌的人都把筆放下來了。艾咪一邊讀，一邊用袖子擦眼淚，她從來不知道讀一封信會這麼忙。第七題寫得最小，擠在紙邊：\n\n“Page 7. The man is eating. I am hungry again. When can I eat?”\n\n你們翻到第七頁。花謝了，才有豆莢，豆莢滿了，煮熟了才可以吃。艾咪拿起筆，先想了一想，自己寫：“Soon. Cook them first. Please dance.”\n\n信封裡還有一樣東西，用乾海草包著，是一顆種子。坦西寫，這是她盒子裡最胖的一顆，她本來要留給自己。",
+      "text": "五月二十日傍晚，你還住在書塔，飛龍來了。牠這次停得很漂亮，先繞一圈，再落在水桶的邊上，請大家看清楚，牠沒有掉進去。\n\n信好厚。艾咪一個人就讀了一半，讀到不會的字，才跑來問你。\n\n“They have flowers now!” 第一行就這樣寫，下面畫了一排豆苗，歪歪的，有的高，有的矮，每一棵上面都有一朵白花，花比葉子還大。艾咪說那是因為她太高興了，高興的時候，花會畫得比較大。\n\n下面還有七個問題。坦西看不懂書上的字，就看圖猜，猜完了，每一張都有話要問。\n\n“Page 5. Why is the man dancing? Do I have to dance?”\n\n「要。」小龍說，「她問要不要跟著跳舞，妳回她，要。」\n\n“Page 6. I put sticks in the sand. A bird sat on one. Is the bird part of the plan?”\n\n她照書上插了一排樹枝擋風，有一隻鳥停在上面。她問，那隻鳥算不算在裡面。大家商量了一下，決定算。\n\n“Page 12. Who is the man in big boots? Is he the bean's father?”\n\n第十二頁那個穿靴子的人，只是在澆水。\n\n讀到豆子的爸爸，連隔壁桌的人都把筆放下來了。艾咪一邊讀，一邊用袖子擦眼淚，她從來不知道讀一封信會這麼忙。第七題寫得最小，擠在紙邊：\n\n“Page 7. The man is eating. I am hungry again. When can I eat?”\n\n你們翻到第七頁。花謝了，才有豆莢，豆莢滿了，煮熟了才可以吃。艾咪拿起筆，先想了一想，自己寫：“Soon. Cook them first. Please dance.”\n\n信封裡還有一樣東西，用乾海草包著，是一顆種子。坦西寫，這是她盒子裡最胖的一顆，她本來要留給自己。",
       "next": "e02"
     },
     "e02": {
@@ -623,14 +649,14 @@
     },
     "f01": {
       "type": "narration",
-      "en": "You and Amy make one page of your own, with a small picture for every line. You aren't sure how to spell \"leaves.\" Finn is at the well. \"It feels right,\" says Amy.",
-      "text": "書先留在架子上，給下一個要種豆子的人看。你和艾咪趴在桌上寫了一整個下午，寫一句，畫一張小圖。寫到「葉子」，兩個人各有各的拼法，芬恩剛好去井邊打水，沒有人可以問。艾咪說她抄過很多字，憑感覺，應該是這樣。",
+      "en": "You and Amy make one page of your own, with a small picture for every line. Amy looks at \"leaves.\" \"One leaf, two leafs!\" she says. She has never changed a word before, but she changes this one.",
+      "text": "書先留在架子上，給下一個要種豆子的人看。你和艾咪趴在桌上寫了一整個下午，寫一句，畫一張小圖。抄到 leaves，艾咪覺得怪怪的。她說一片是 leaf，好多片當然是 leafs，信上那個一定寫錯了。她抄了三年，第一次動手改一個字。",
       "next": "t02"
     },
     "t02": {
       "type": "tale",
       "title": "豆子不在意",
-      "text": "五月中，你回書塔過夜的那一天，飛龍剛好也到了。牠先繞一圈，再落在水桶的邊上，請大家看清楚，牠這次沒有掉進去。\n\n艾咪搶著拆信。她看見第一行，就把信舉到頭上，在抄寫廳裡跑了一圈。\n\n“They have flowers now!”\n\n下面畫了一排豆苗，歪歪的，每一棵都有一朵花。最旁邊畫了一個小小的人，兩隻手舉起來，頭髮給風吹成一條線。這是你們第一次看見坦西長什麼樣子。\n\n你把信接過來，跟艾咪一人念一句。\n\n“Thank you for your page. It is on my wall. I read it every morning.”\n\n艾咪停下來，叫你再念一次。她抄過的東西送去過很多地方，沒有人告訴過她，後來放在哪裡。\n\n“One word is wrong.”\n\n念到這裡，兩個人都不動了。\n\n“You wrote, ‘Put old leafs in the sand.’ The word is ‘leaves.’ But I put them in, and the beans don't mind.”\n\n「拼錯了！」艾咪摀住嘴巴，「我寫錯一個字，寄到海那邊去了！」\n\n「可是她看懂了。」佩里說，「豆子也開花了。」\n\n艾咪把那張信又看了一遍。有人看見她寫錯了，還好好地告訴她對的是哪一個。她去拿了一張新的紙，把 leaves 寫了三次，一次比一次大，最後一次在旁邊畫了三片葉子。\n\n信封裡還掉出一樣東西，用乾海草包著，是一顆胖胖的種子。最後一行寫著：“This one is for you. Please draw it when it grows.”",
+      "text": "五月二十日傍晚，你還住在書塔，飛龍來了。牠先繞一圈，再落在水桶的邊上，請大家看清楚，牠這次沒有掉進去。\n\n艾咪搶著拆信。她看見第一行，就把信舉到頭上，在抄寫廳裡跑了一圈。\n\n“They have flowers now!”\n\n下面畫了一排豆苗，歪歪的，每一棵都有一朵花。最旁邊畫了一個小小的人，兩隻手舉起來，頭髮給風吹成一條線。這是你們第一次看見坦西長什麼樣子。\n\n你把信接過來，跟艾咪一人念一句。\n\n“Thank you for your page. It is on my wall. I read it every morning.”\n\n艾咪停下來，叫你再念一次。她抄過的東西送去過很多地方，沒有人告訴過她，後來放在哪裡。\n\n“One word is wrong.”\n\n念到這裡，兩個人都不動了。\n\n“You wrote, ‘Put old leafs in the sand.’ The word is ‘leaves.’ But I put them in, and the beans don't mind.”\n\n「它本來是對的！」艾咪摀住嘴巴，「是我改錯的！我把錯的字寄到海那邊去了！」\n\n「可是她看懂了。」佩里說，「豆子也開花了。」\n\n艾咪把那張信又看了一遍。有人看見她寫錯了，還好好地告訴她對的是哪一個。她去拿了一張新的紙，把 leaves 寫了三次，一次比一次大，最後一次在旁邊畫了三片葉子。\n\n信封裡還掉出一樣東西，用乾海草包著，是一顆胖胖的種子。最後一行寫著：“This one is for you. Please draw it when it grows.” 這一顆送給艾咪，等它長大，要畫下來寄給她看。",
       "next": "f02"
     },
     "f02": {

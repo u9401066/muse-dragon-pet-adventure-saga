@@ -92,7 +92,7 @@
       "room": "guest-room",
       "when": "after",
       "talk": [
-        "小木板，用粉筆寫，十天換一個字。最上面寫著：「小心這個字：走。從前是跑。」底下畫了一隻撞到木樁的兔子。"
+        "小木板，用粉筆寫，十天換一個字。最上面寫著：「小心這個字：走。從前是跑。」底下畫了一隻撞到樹頭的兔子。"
       ]
     },
     {
@@ -255,7 +255,7 @@
     "b01": {
       "type": "narration",
       "en": "The sign hangs by the stove. Wood found it in the cellar this morning. It was made in the year when they built the tower.",
-      "text": "牌子就掛在爐子旁邊，木頭黑黑的，字刻得很深，比你的手掌還大。伍德說，他今天早上清地窖，在最裡面的架子後面找到的，背面刻著蓋塔的那一年。他高興得連早餐都沒有吃，扛了三趟樓梯，才把它扛上來。",
+      "text": "牌子就掛在爐子旁邊，木頭黑黑的，字刻得很深，比你的手掌還大。伍德說，他今天早上清地窖，在最裡面的架子後面找到的，背面刻著蓋塔的那一年。他高興得連早餐都沒有吃，從地窖一級一級扛上來，路上歇了三次。",
       "next": "b02"
     },
     "b02": {
@@ -288,16 +288,16 @@
     },
     "b06": {
       "type": "narration",
-      "en": "It starts to rain, and Finn brings his shelf inside. A small sign says: \"SOAP. Very good soap. This month I sold zero. Why?\" He looks at Wood and covers his nose.",
+      "en": "It starts to rain, and Finn brings his shelf inside. A small sign says: \"SOAP. Very good soap. This winter I sold zero. Why?\" He looks at Wood and covers his nose.",
       "listen": "soap",
-      "text": "外面下起雨來，芬恩把貨架搬進廚房躲雨。架上擺滿用油紙包著的東西，前面插一塊小木牌：“SOAP. Very good soap. This month I sold zero. Why?” 他看看大家，又看看伍德，用頭巾把鼻子蓋起來，坐到離他最遠的地方。",
+      "text": "外面下起雨來，芬恩把貨架搬進廚房躲雨。架上擺滿用油紙包著的肥皂，前面插一塊小木牌：“SOAP. Very good soap. This winter I sold zero. Why?” 他看看大家，又看看伍德，用頭巾把鼻子蓋起來，坐到離他最遠的地方。",
       "next": "b07"
     },
     "b07": {
       "type": "line",
       "speaker": "finn",
       "en": "Nice soup. Hot soup. Why does nobody eat it?",
-      "text": "“Nice soup. Hot soup. Why no eat?” 湯很好，還很熱，為什麼不喝？",
+      "text": "“Nice soup. Hot soup. Why does nobody eat it?” 湯很好，還很熱，為什麼不喝？",
       "next": "b08"
     },
     "b08": {
@@ -497,7 +497,7 @@
     "d08": {
       "type": "narration",
       "en": "You tell them about the rabbit, the bath, and the swollen knee. Wood checks every line. Then he touches his own shiny hair.",
-      "text": "你把抄好的三段字貼在牌子旁邊，從兔子開始說，說到曼尼的手指，再說到摔腫的膝蓋。聽到「走」是跑，滾進來的那個學徒慢慢把臉轉向牆壁。伍德一句一句對，對到最後，伸手去摸自己亮亮的頭髮。",
+      "text": "你把抄好的三段字貼在牌子旁邊，從兔子開始說，說到曼尼的手指，再說到摔腫的膝蓋。聽到「走」是跑，滾進來的那個學徒慢慢蹲到桌子底下去了。伍德一句一句對，對到最後，伸手去摸自己亮亮的頭髮。",
       "next": "d09"
     },
     "d09": {
@@ -513,7 +513,7 @@
       "speaker": "wood",
       "expr": "surprised",
       "en": "Well, it was cold this winter. I wanted to wait for a warmer day. So I am the one who didn't follow the rule.",
-      "text": "……我以為是柴燒得少。冬天冷，我就想，等天氣好一點再洗。原來我才是沒有照規矩的那一個。",
+      "text": "……冬天冷，我就想，等天氣好一點再洗。原來我才是沒有照規矩的那一個。",
       "next": "d11"
     },
     "d11": {
@@ -540,7 +540,7 @@
       "type": "line",
       "speaker": "finn",
       "en": "Soap! I sold ten! Good day! Very good day!",
-      "text": "“Soap! I sold ten! Good day! Very good day!” 賣了十塊，今天真是好日子！",
+      "text": "“Soap! I sold ten! Good day! Very good day!” 肥皂賣了十塊，今天真是好日子！",
       "next": "d15"
     },
     "d15": {
