@@ -103,13 +103,20 @@ const RULES: Rule[] = [
   { pattern: /^daemon\//, label: 'daemon', tests: ['./tests/engine.smoke.ts'] },
   { pattern: /^(scripts\/(doctor|assets)|src\/ui\/([Pp]eek|main|App)|assets\/(runtime\/monitor|ref\/(scene-check071|art-review070))|tests\/doctor)/, label: '健康檢查與檢查面板', tests: ['./tests/doctor.smoke.ts', './assets/runtime/monitor.smoke.ts'] },
   { pattern: /^(scripts\/(publish-web|release|boot|build-demo|weight)|src\/ui\/(edition|Renewed|Outside|Sheets|useNotice|usePlay|packs|main-packs|Title)|src\/save\/(schema|types)|assets\/runtime\/steady|tests\/release)/, label: '開機與更新', tests: ['./tests/release.smoke.ts'] },
+  // 走完整部作品要十來秒，只在改到「碰到什麼會演哪一段」的程式時跑；臺詞怎麼改都不影響
+  { pattern: /^(src\/(engine\/(trigger|quest|retell|company)|ui\/aims)\.ts|tests\/trigger)/, label: '同一件事不演兩次', tests: ['./tests/trigger.smoke.ts'] },
+  { pattern: /^(src\/(engine\/plots|content\/(plots|maps\/))|scripts\/check-quests|tests\/plots)/, label: '種一塊地', tests: ['./tests/plots.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(chart|closing|retell)|save\/(actions|schema|server|types)|ui\/(aims|content|realm)|content\/(schema|story\/ch-g0-|quests\/m7-(nine-oclock|last-shift|pick-up-the-pen)))|tests\/(chart|closing|coda))/, label: '地圖任務、闔書與尾聲', tests: ['./tests/chart.smoke.ts', './tests/closing.smoke.ts', './tests/coda.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(hearts|breath|growth|reach|study|made|foe)|save\/(actions|schema|server|types)|ui\/content|content\/(hearts|catalog|foes))|dev-saves\/midgame|tests\/(hearts|study|reach))/, label: '星星、複習與各科程度', tests: ['./tests/hearts.smoke.ts', './tests/study.smoke.ts', './tests/reach.smoke.ts'] },
+  { pattern: /^(src\/(engine\/(folk|hands-core|map)|save\/(actions|types)|ui\/(aims|content)|content\/(folk\/|finds|shops|maps\/|schema))|tests\/(folk|finds))/, label: '順手幫忙與地上撿到的東西', tests: ['./tests/folk.smoke.ts', './tests/finds.smoke.ts'] },
   // 共用型別/schema 變更：受影響模組全部（仍不跑無關模組）
   { pattern: /^(package\.json|tsconfig\.json)$/, label: '共用設定', tests: ['./tests/engine.smoke.ts', './tests/save.smoke.ts'] },
 ];
 
+/** 最久的一支：型別查完以後，接在那一條線上跑，另一條線不必等它 */
+const LONG = './tests/trigger.smoke.ts';
 /** 還沒登記在哪條規則裡、只有改到測試本身才會跑的。只可以變少：登記好就從這裡拿掉 */
-const LOOSE = new Set(`bank chart check-quests closing coda company crest curriculum docs ferry-motion finds folk gait hearts layout notes
-  plots reach react road sky study trigger voice`.split(/\s+/));
+const LOOSE = new Set(`bank check-quests company crest curriculum docs ferry-motion gait layout notes react road sky voice`.split(/\s+/));
 /** tests/ 裡沒有登記的測試：沒有登記，改壞了也沒有人知道 */
 const listed = new Set(RULES.flatMap((r) => r.tests));
 const stray = readdirSync('tests').filter((f) => /\.(smoke|edge)\.ts$/.test(f) && LOOSE.has(f.split('.')[0]!) === listed.has(`./tests/${f}`));
@@ -236,10 +243,11 @@ if (failed.length) process.exit(1);
 //    增量 smoke + edge test：跟地區走的檢查只看受影響的地區。不必查型別時，測試檔分成兩份跑。
 const zones = zonesOf(files), types = files.some(typed);
 if (zones?.length) console.log(`[precommit] 跟地區走的檢查只看：${zones.join('、')}`);
+const long = types ? [LONG].filter((t) => tests.delete(t)) : [], env = { PRECOMMIT_ZONES: zones?.join(',') };
 await Promise.all([
-  types ? run('型別', ['bun', 'scripts/typecheck.ts'], true) : null,
+  types ? run('型別', ['bun', 'scripts/typecheck.ts'], true).then(() => (long.length ? run('走完全書', ['bun', 'test', '--timeout', '120000', ...long], true, env) : undefined)) : null,
   // 好幾個人同時用一臺電腦時，走遍全書的檢查會超過預設的 5 秒；放寬等候，檢查的內容不變
-  tests.size > 0 ? run('測試', ['bun', 'test', '--timeout', '120000', ...(types || tests.size < 4 ? [] : ['--parallel=2', '--no-isolate']), ...tests], false, { PRECOMMIT_ZONES: zones?.join(',') }) : null,
+  tests.size > 0 ? run('測試', ['bun', 'test', '--timeout', '120000', ...(types || tests.size < 4 ? [] : ['--parallel=2', '--no-isolate']), ...tests], false, env) : null,
 ]);
 
 // 3) 只重跑這次有改地圖、任務或痕跡的地區，不寫回資料。

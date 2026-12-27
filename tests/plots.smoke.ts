@@ -8,6 +8,7 @@ import { viewOf } from '../src/ui/aims.ts';
 import { content, crops, homeZone, itemById, plots, quests, traceFiles, zones } from '../src/ui/content.ts';
 import '../src/ui/packs-all.ts';
 import { checkPlaces, loadWorld } from '../scripts/check-quests.ts';
+import { touched } from '../scripts/scope.ts';
 
 const now = new Date('2026-12-27T04:00:00Z');
 const does = (s: SaveData, a: Parameters<typeof apply>[1]) => apply(s, a, now, content);
@@ -54,6 +55,7 @@ describe('種一塊地', () => {
       expect([p.zone, mine?.at]).toEqual([p.zone, p.at]);
       z.objects.push(mine!);
     }
-    expect(checkPlaces(world).problems.map((p) => `${p.where}：${p.what}`)).toEqual([]);
+    // 沒有地的地方由任務總檢查去看，這裡不重走
+    expect(checkPlaces(world, (id) => touched(id) && plots.some((p) => p.zone === id)).problems.map((p) => `${p.where}：${p.what}`)).toEqual([]);
   }, 60_000);
 });
