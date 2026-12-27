@@ -13,9 +13,9 @@ const look = () => {
   const shown = (e) => { let r = e.getBoundingClientRect(), b = { l: r.left, t: r.top, r: r.right, b: r.bottom }; for (let p = e.parentElement; p; p = p.parentElement) { if (getComputedStyle(p).overflow !== 'visible') { const q = p.getBoundingClientRect(); b = { l: Math.max(b.l, q.left), t: Math.max(b.t, q.top), r: Math.min(b.r, q.right), b: Math.min(b.b, q.bottom) }; } } return b; };
   for (const e of all) {
     const s = getComputedStyle(e), r = e.getBoundingClientRect(), own = [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
-    // 一、字超出自己的格子
+    // 一、字超出自己的格子。行尾的全形空格會掛在外面，只看真的有字的地方
     if (own && s.display !== 'inline' && s.textOverflow !== 'ellipsis' && !['auto', 'scroll'].includes(s.overflowX)) {
-      const over = [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => { const g = document.createRange(); g.selectNodeContents(n); return [...g.getClientRects()]; }).some((q) => q.right > r.right + 2 || q.left < r.left - 2);
+      const over = [...e.childNodes].filter((n) => n.nodeType === 3 && n.textContent.trim()).flatMap((n) => [...n.textContent.matchAll(/\S+/g)].flatMap((m) => { const g = document.createRange(); g.setStart(n, m.index); g.setEnd(n, m.index + m[0].length); return [...g.getClientRects()]; })).some((q) => q.right > r.right + 2 || q.left < r.left - 2);
       if (over && s.transform === 'none') out.push(`字超出格子 ${name(e)}`);
     }
     // 二、跑到手機外面
