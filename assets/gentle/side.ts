@@ -1,5 +1,8 @@
 /** 已核對的支線插圖中，這些畫面在安心模式改用當地遠景。 */
 export const side = new Set([
+  'q4-wages-in-the-net--t02', // 補網蟹近景與安心模式的補網籃不同
+  'q4-net-nest--d06', // 鳥窩旁伸出大螯
+  'q4-rope-shed-crab--d10', // 南瓜下揮動的大螯
   'q5-nobody-crosses--t02', // 巨人的臉懸在橋上
   'q4-moth-day-off--t01', // 月光下張開雙翅的大蛾
   'q5-nobody-crosses--t01', // 客棧內的空盔甲
