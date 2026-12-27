@@ -5,10 +5,10 @@ import { NAME_MAX, ownName, UNNAMED } from '../engine/names.ts';
 import { DeskContext } from './desk.ts';
 import { margin } from './storage.ts';
 
-type Node<T extends StoryNode['type']> = Extract<StoryNode, { type: T }>;
+export type Node<T extends StoryNode['type']> = Extract<StoryNode, { type: T }>;
 
 /** 點字卡填進空格。填錯沒有懲罰，字卡退回來再試 */
-export function Recall({ node, back, onDone }: { node: Node<'recall'>; back?: ReactNode; onDone: () => void }) {
+export function Recall({ node, top, back, onDone }: { node: Node<'recall'>; /** 放在空格上面的圖 */ top?: ReactNode; back?: ReactNode; onDone: () => void }) {
   const size = [...node.answer].length, [put, setPut] = useState<number[]>([]), [says, setSays] = useState<string | null>(null), [done, setDone] = useState(false);
   const said = put.map((i) => node.tiles[i]).join('');
   const check = () => {
@@ -18,7 +18,7 @@ export function Recall({ node, back, onDone }: { node: Node<'recall'>; back?: Re
   return (
     <section className="sheet recall">
       <h2 className="ask">{node.prompt}</h2>
-      <div className="scroll">
+      <div className="scroll">{top}
         <div className="name-grid" aria-label="要填回去的名字">{Array.from({ length: size }, (_, i) => (
           <button key={i} type="button" className={put[i] === undefined ? '' : 'put'} disabled={done} aria-label={`第 ${i + 1} 個字${put[i] === undefined ? '，空白' : `，現在是${node.tiles[put[i]!]}`}`} onClick={() => setPut(put.slice(0, i))}>{node.tiles[put[i] ?? -1]}</button>))}</div>
         {!done && <div className="tiles">{node.tiles.map((c, i) => <button key={i} type="button" disabled={put.includes(i) || put.length === size} onClick={() => { setSays(null); setPut([...put, i]); }}>{c}</button>)}</div>}

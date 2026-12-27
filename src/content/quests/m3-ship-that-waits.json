@@ -1066,21 +1066,66 @@
     },
     "d18": {
       "type": "narration",
-      "text": "等飛龍飛走，蒂莉從貨架上借了一枝銅鏡筒，想看看羊有沒有乖乖的。她東看西看，鏡筒忽然往南邊停住了。「我看見塔了！」她喊，「好高，好細，像一根針插在海上！」",
-      "en": "Tilly looks through a long glass. She looks to the south. I see the tower! she says.",
+      "text": "蒂莉從貨架上借了一枝銅鏡筒，想看看羊有沒有乖乖的。她東看西看，鏡筒忽然往南邊停住了。「太遠了，看不見塔。」她說，「走，小山丘上有更大的！」",
+      "en": "Tilly looks through a long glass. She looks to the south. It is too far! There is a big one on the hill.",
+      "next": "d18a"
+    },
+    "d18a": {
+      "type": "narration",
+      "text": "她帶大家爬上港口西北邊的小山丘。山丘頂上有一個好舊的石座，刻滿了浪花，上面架著一支好大的鏡筒。蒂莉湊上去看，只看見白白的一片。她用袖子擦了三次，鏡片還是白的。",
+      "en": "You go up the hill. There is a very big glass. Tilly looks in. It is all white!",
+      "next": "d18b"
+    },
+    "d18b": {
+      "type": "recall",
+      "show": "lookout",
+      "prompt": "銅環上有三個字，中間那個被銅鏽蓋住了，只剩下「望□鏡」。石座上刻滿了浪花，它的名字是什麼？",
+      "answer": "望海鏡",
+      "tiles": [
+        "山",
+        "鏡",
+        "遠",
+        "海",
+        "林",
+        "望",
+        "燈"
+      ],
+      "notes": [
+        {
+          "title": "石座",
+          "quote": "每一面都刻著浪花，一道接著一道。"
+        },
+        {
+          "title": "蒂莉說的",
+          "quote": "我們都叫它大鏡筒。夏天我用它看過漁船，看得好清楚！"
+        }
+      ],
+      "almost": [
+        {
+          "text": "望山鏡",
+          "reply": "鏡片還是白的。幼龍繞著石座走了一圈：「這裡沒有山，都是浪花耶。」"
+        },
+        {
+          "text": "望遠鏡",
+          "reply": "鏡片還是白的。蒂莉說：「它是看得很遠。可是，它看的是哪裡？」"
+        }
+      ],
+      "miss": "鏡片還是白的。再摸摸石座，上面刻的是什麼？",
+      "explanation": "望、海、鏡。你一個字一個字念給它聽。銅環輕輕響了一聲，銅鏽掉下來，中間那個「海」字亮了。",
       "next": "d19"
     },
     "d19": {
       "type": "line",
       "speaker": "girl",
       "expr": "surprised",
-      "text": "塔頂有一扇窗，窗戶裡面有一盞好大的燈，沒有亮。……咦？有人！燈的旁邊站著一個人！",
-      "en": "There is a window. There is a big lamp. And there is a person!",
+      "text": "我看見塔了！好高，好細，像一根針插在海上！塔頂有一扇窗，窗戶裡面有一盞好大的燈，沒有亮。……咦？有人！燈的旁邊站著一個人！",
+      "en": "I see the tower! There is a window. There is a big lamp. And there is a person!",
       "next": "d20"
     },
     "d20": {
       "type": "narration",
-      "text": "你接過鏡筒。海面上的霧氣飄來飄去，等了好久，才清楚了一下子。真的有一個人影，就站在那盞大燈旁邊，手垂在兩邊，一動也不動，好像正看著港口。",
+      "show": "lookout",
+      "text": "換你湊上去看。海面上的霧氣飄來飄去，等了好久，才清楚了一下子。真的有一個人影，就站在那盞大燈旁邊，手垂在兩邊，一動也不動，好像正看著港口。",
       "en": "You look, too. Someone stands next to the big lamp. The person does not move.",
       "next": "d21"
     },
@@ -1110,25 +1155,31 @@
       "speaker": "sylvie",
       "text": "告示上也是這樣寫的。那盞燈那麼大，一定很難修。說不定再過幾天就好了。",
       "en": "The sign says so, too. It is a very big lamp. Maybe it is hard work.",
-      "next": "d24"
+      "next": "d23c"
     },
     "d23b": {
       "type": "line",
       "speaker": "sylvie",
       "text": "要是這樣，就要有人去幫他。可惜那裡太遠，漢克的小船划不到。我們先等等看。",
       "en": "Then he needs help. The island is too far for Hank.",
+      "next": "d23c"
+    },
+    "d23c": {
+      "type": "narration",
+      "text": "你們走下小山丘，回到碼頭。蒂莉把小鏡筒還給芬恩，告訴他塔裡有人。芬恩聽了一點也不驚訝，還在數那兩個羅盤。",
+      "en": "You go back to the quay. Tilly gives the small glass to Finn. She tells him about the person.",
       "next": "d24"
     },
     "d24": {
       "type": "line",
       "speaker": "finn",
-      "text": "“Every winter.” 每年冬天，窗裡都看得見一個人。來買鏡筒的客人，都會先看那座塔。可是沒有一個人看過他點燈。",
+      "text": "“Every winter.” 每年冬天，窗裡都看得見一個人。爬上山丘的客人，都會先看那座塔。可是沒有一個人看過他點燈。",
       "en": "Every winter, someone is in that window. But nobody sees the light.",
       "next": "d25"
     },
     "d25": {
       "type": "narration",
-      "text": "蒂莉走到第一根燈柱旁邊，把鏡筒靠在柱子上，還想再看清楚一點。幼龍等得好無聊，用爪子去刮底座上的青苔。青苔掉下來，底下露出幾個海語字母：LONG L。",
+      "text": "蒂莉走到第一根燈柱旁邊，踮起腳往南邊看，還想再看清楚一點。幼龍等得好無聊，用爪子去刮底座上的青苔。青苔掉下來，底下露出幾個海語字母：LONG L。",
       "en": "The dragon plays by lamp number one. It cleans the stone. Look! LONG L.",
       "next": "d26"
     },

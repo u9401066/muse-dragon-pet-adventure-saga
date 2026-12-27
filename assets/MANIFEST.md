@@ -6884,3 +6884,6 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `map/party/caps/snowpass-helm.webp` | 晒麥草帽（正面、背面） | 192×96 WebP | 4904 | `fb36ad77f7205c9d05c07308c09afbf75be9c91cab36648cfa5c3be1e786f9c4` |
 | `map/party/caps/threshing-hat.webp` | 晒麥草帽（正面、背面） | 192×96 WebP | 6062 | `a8570411abc94649c9631170a4436d8034b8ef023bf9f3a2b76a8892065a35b0` |
 | `map/party/caps/tunnel-leather-helm.webp` | 坑道硬皮盔（正面、背面） | 192×96 WebP | 4626 | `b04b55d2f959f47b7111429db94f9e853166e800bcb7c56feb1354b18d74cec2` |
+| `map/height074/optic/hill.webp` | 三燈港西北山丘上的望海鏡，〈不靠岸的船〉d18a 與透鏡小註共用 | 1080×720 WebP，不透明 | 185184 | `301b594208891d3d5ed9d61c42dd207a29b599cd52777caf43f535172e9aeec9` | OpenAI ImageGen 原創，ImageMagick 轉檔 |
+| `map/height074/optic/instrument.webp` | 望海鏡與石座，喚名那一頁 | 640×427 WebP，透明背景 | 56592 | `0ad0a4ff4a8f7c4bc4f8e3bd624105f60b3929870a64a9692b9c42f655d7035f` | OpenAI ImageGen 原創，ImageMagick 轉檔 |
+| `map/height074/optic/lenses.webp` | 透鏡小註的手稿 | 960×640 WebP | 40920 | `9093cadb04c38ed6f54dbcbf66cd1ed1ae55e01a09ffa4776434b27a8ff5b058` | OpenAI ImageGen 原創，ImageMagick 轉檔 |

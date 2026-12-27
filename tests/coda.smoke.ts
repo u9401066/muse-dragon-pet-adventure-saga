@@ -59,3 +59,12 @@ test('尾聲重念的第一句，和序章的第一頁一字不差', () => {
   const first = scriptOf('ch-g0-last-line').nodes.t00, again = scriptOf(BACK).nodes.d31;
   expect(JSON.stringify(first)).toContain((again as { text: string }).text);
 });
+test('望海鏡：先喚名才看得見塔；舊存檔停在哪一格，都走得到第一根燈柱', () => {
+  const { nodes } = scriptOf('m3-ship-that-waits');
+  const after = (id: string): string | undefined => { const n = nodes[id]!; return 'next' in n ? n.next : 'options' in n ? n.options[0]!.next : undefined; };
+  const on = (id: string) => { const seen = [id]; while (seen.at(-1) !== 'd26' && seen.length < 20) seen.push(after(seen.at(-1)!)!); return seen; };
+  for (const id of ['d18', 'd19', 'd20', 'd21', 'd22', 'd23a', 'd23b', 'd24', 'd25']) expect([id, on(id).at(-1)]).toEqual([id, 'd26']);
+  const walk = on('d18'), call = nodes.d18b!;
+  expect([call.type, 'show' in call && call.show, 'answer' in call && call.answer]).toEqual(['recall', 'lookout', '望海鏡']);
+  expect(walk.indexOf('d18b')).toBeLessThan(walk.indexOf('d19'));
+});
