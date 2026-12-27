@@ -61,7 +61,7 @@
       "ending": "knife-tell",
       "talk": [
         "他後來又來了一次，沒有帶刀。他說，他是來敲門的。我說我這裡哪有門，他就敲了敲我的水桶。",
-        "慢一點，再慢一點。你踩那麼快，是要飛去哪裡？……好，今天的字認完了沒有？"
+        "我才踩到三十，你怎麼已經數到四十了？石頭追不上你啦！……好，今天的字認完了沒有？"
       ]
     },
     {
@@ -69,13 +69,13 @@
       "ending": "knife-walk",
       "talk": [
         "大人踩得有比昨天好一點點。真的只有一點點。",
-        "慢一點，再慢一點。你踩那麼快，是要飛去哪裡？……好，今天的字認完了沒有？"
+        "我才踩到三十，你怎麼已經數到四十了？石頭追不上你啦！……好，今天的字認完了沒有？"
       ]
     },
     {
       "object": "road-anvil",
       "talk": [
-        "路砧旁邊多了一張矮凳子，凳腳鋸得剛好讓小孩踩得到地。凳子底下用刀尖刻著：「先認十個字，再踩一百下。」"
+        "路砧旁邊多了一張矮凳子，就放在線的外面，是給數圈數的人坐的。凳子底下刻著：「先認十個字，再數一百圈。」"
       ]
     }
   ],
@@ -118,9 +118,9 @@
     },
     "a03x": {
       "type": "narration",
-      "text": "排隊的人都說她罵得有道理。有一位大叔拿剪刀來，她問他剪過什麼，他說布。她把剪刀舉起來聞了一下，說，這是魚。大叔的耳朵紅了，低頭承認是魚，還是很鹹的那一種。後面的人自己把自己的刀看了一遍，有兩個悄悄走掉了。",
-      "en": "Everyone says that she is right to shout. One man tells her that his scissors have only cut cloth. She smells them. \"Fish,\" she says. His ears turn red. Yes, it was fish. The people behind him look at their own knives, and two of them quietly walk away.",
-      "listen": "quietly",
+      "text": "線旁邊還插著一塊小牌子，是她自己畫的，一隻大腳，一隻小腳，小腳上打了一個叉。磨刀和踩石頭都是大人的事，小孩可以站在線外面看，也可以幫她把水桶裝滿。排隊的人都說她罵得有道理。有一位大叔拿剪刀來，她問他剪過什麼，他說布。她聞了一下，說，這是魚。大叔的耳朵紅了。",
+      "en": "Next to the line is a little sign with two feet on it. The big foot is fine, but the small one is crossed out. Only grown-ups may turn the stone or touch the knives. Children can watch, or fill the water bucket. A man tells Beta that his scissors have only cut cloth. She smells them. \"Fish,\" she says. His ears turn red.",
+      "listen": "grown-ups",
       "next": "a04"
     },
     "a04": {
@@ -425,8 +425,8 @@
     },
     "d04b": {
       "type": "narration",
-      "text": "葛蘭坐下來，照她說的踩。磨刀石往前轉半圈，又往後轉半圈，水噴了他一臉。她說，不要用腿，用腳踝。他很認真地說「好」，又噴了一次。踩到第二十八下，石頭終於順順地轉了一圈。他沒有擦臉上的水，轉過頭來說，是我算的。她說，我知道，看你踩成這樣，就知道你只會算。",
-      "en": "Glenn sits down and pushes with his foot. The stone goes forward, and then it goes back, and the water flies into his face. \"Not your whole leg!\" she says. He tries again and again. The twenty-eighth time, it goes all the way around. \"I was the one who counted,\" he says. \"I know,\" says Beta. \"You can't do anything else.\"",
+      "text": "她先把刀都收好，葛蘭才坐下來踩。磨刀石往前轉半圈，又往後轉半圈，水噴了他一臉。她說，不要用腿，用腳踝。他很認真地說「好」，又噴了一次。踩到第二十八下，石頭終於順順地轉了一圈。他沒有擦臉上的水，轉過頭來說，是我算的。她說，我知道，看你踩成這樣，就知道你只會算。",
+      "en": "She puts all the knives away first. Then Glenn sits down and pushes with his foot. The stone goes forward, and then it goes back, and the water flies into his face. \"Not your whole leg!\" she says. He tries again and again. The twenty-eighth time, it goes all the way around. \"I was the one who counted,\" he says. \"I know,\" says Beta. \"You can't do anything else.\"",
       "listen": "forward",
       "next": "e01"
     },
@@ -447,22 +447,29 @@
     "e02": {
       "type": "line",
       "speaker": "queue-boy",
-      "text": "那個……我可不可以試一下？我只要踩，刀我不會碰。",
-      "en": "Um, can I try it, too? I'll only use my foot. I won't touch the knives.",
+      "text": "那個……我可不可以幫忙？我不會越過線。刀我也不會碰。",
+      "en": "Um, can I help you, too? I won't step over the line, and I won't touch the knives.",
       "next": "e03"
     },
     "e03": {
       "type": "narration",
-      "text": "說話的是一個頭髮亂亂的男孩，你記得他，他是楊樹鎮的，在長桌說自己有三個弟弟。他今天不排隊，已經站在線後面看了一個下午。蓓塔看看他的腳，把一塊木頭墊在踏板底下，叫他把袖子捲起來，刀她先收走，石頭上什麼也不放。他踩了一下，踩得到。",
-      "en": "It is a boy with messy hair. You know him. He once told you that he had three little brothers. He has stood behind the line and watched all afternoon. Beta puts all the knives away, and she puts a piece of wood under his foot. \"Roll up your sleeves,\" she says. He pushes, and the stone turns.",
+      "text": "說話的是一個頭髮亂亂的男孩，你記得他，他是楊樹鎮的，在長桌說自己有三個弟弟。他今天不排隊，已經站在線後面看了一個下午。蓓塔說，磨刀和踩石頭都是她的事，誰家的小孩都一樣，連看都要站在線外面。男孩的頭低下去了。她又說，不過她踩的時候沒有空數，常常忘記踩了幾圈。",
+      "en": "It is a boy with messy hair. You know him. He once told you that he had three little brothers. He has stood behind the line and watched all afternoon. \"The knives and the stone are my work,\" says Beta. \"No child touches them.\" The boy looks down at his feet. \"But I can never remember how many times it has gone around,\" she says.",
       "listen": "messy",
+      "next": "e03x"
+    },
+    "e03x": {
+      "type": "narration",
+      "text": "男孩把背挺直，站在線外面，眼睛盯著石頭上的一塊小黑點。大人踩，他數。黑點轉過去一次，算一圈，一圈，兩圈，三圈，數得比煮湯的太太敲鍋子還大聲。菜刀磨到第四十圈，他喊停，蓓塔擦乾一看，剛好。她從來沒有這麼早就停過，她說省下來的力氣，可以多罵兩個人。",
+      "en": "The boy stands up straight behind the line and keeps his eyes on a small black spot on the stone. Beta pushes, and he counts. Each time the spot comes around, he shouts a number. \"Forty! Stop!\" he shouts. Beta looks at the knife, and it is just right. She usually does far too many.",
+      "listen": "spot",
       "next": "e04"
     },
     "e04": {
       "type": "line",
       "speaker": "beta",
-      "text": "可以。上午先去跟你們圈裡會寫字的那個人，認十個字，認完再來踩。……不准跟我說下個月。",
-      "en": "All right. But in the morning, you find someone in your ring who can write, and you learn ten words. Then you can come and push. And don't you ever tell me \"next month.\"",
+      "text": "你明天來，坐在線外面幫我數。上午先去跟你們圈裡會寫字的那個人，認十個字，認完再來。……不准跟我說下個月。",
+      "en": "Come back tomorrow, and you can sit behind the line and count for me. But in the morning, you find someone in your ring who can write, and you learn ten words. And don't you ever tell me \"next month.\"",
       "listen": "month",
       "next": "e05"
     },
