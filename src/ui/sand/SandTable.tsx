@@ -1,6 +1,6 @@
 /** 沙盤〈水往哪裡流〉：推高、挖低、下雨，看水自己找路。規則在 src/engine/sand/，畫法在 paint.ts（docs/sand.md） */
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
-import { advance, begin, inTray, rainOf, shower, taskOf, TASKS, WAIT, type Id, type Run } from '../../engine/sand/tasks.ts';
+import { advance, begin, inTray, LEAD, rainOf, shower, taskOf, TASKS, WAIT, type Id, type Run } from '../../engine/sand/tasks.ts';
 import { DT, H, press, stroke, W } from '../../engine/sand/tray.ts';
 import { kept, keep, mine, pack, packWater } from './keep.ts';
 import { painter, side } from './paint.ts';
@@ -8,7 +8,7 @@ import { painter, side } from './paint.ts';
 /** 筆刷半徑幾格；劃一筆大約改變幾公分；停著不動每秒幾公分 */
 const WIDE = 4, PASS = 1.5, HOLD = 4;
 /** 換一盤時先快轉幾步，讓水流到定位；減少動態時一次算完幾秒 */
-const HEAD = Math.round(5 / DT), SETTLE = 24, BACK = 10;
+const HEAD = LEAD, SETTLE = 24, BACK = 10;
 /** 盤子下緣寫著水往哪裡出去的那一條，要留多高（和 sand.css 一樣） */
 const LIP = 18;
 const FLOWING = '水正在流，等一下就看得到結果……';
@@ -80,8 +80,9 @@ export function SandTable({ still, onClose }: { still: boolean; onClose: () => v
       }
       const was = r.done;
       let paint = !still || !!h || fresh.current || !shown;
-      // 照真的時間往前走；算超過 5 毫秒就先畫，水流得慢一點，結果不變
-      if (!still && head.current > 0) { const t0 = performance.now(); while (head.current > 0 && performance.now() - t0 < 10) { advance(r); head.current--; } }
+      // 新的一場先倒掉水、讓溪水流到定位：在背後快轉，畫面等流好了才換。其他時候照真的時間往前走；算超過 5 毫秒就先畫，水流得慢一點，結果不變
+      if (r.lead > 0) { const t0 = performance.now(); while (r.lead > 0 && performance.now() - t0 < 10) advance(r); if (r.lead > 0) paint = !!h; }
+      else if (!still && head.current > 0) { const t0 = performance.now(); while (head.current > 0 && performance.now() - t0 < 10) { advance(r); head.current--; } }
       else if (!still) { const t0 = performance.now(); for (let n = Math.max(1, Math.round(gone / DT)); n-- && performance.now() - t0 < 5;) advance(r); }
       else if (todo.current > 0 && !h) { for (let n = Math.min(60, todo.current); n--; todo.current--) advance(r); if (todo.current <= 0) paint = true; }
       if (r.wash && tick % 12 === 0 && (!still || todo.current > 0)) fresh.current = true;
@@ -133,7 +134,11 @@ export function SandTable({ still, onClose }: { still: boolean; onClose: () => v
   const lay = (id: Id, z?: ArrayLike<number>, w?: ArrayLike<number>) => { save(); run.current = begin(taskOf(id), z, w); run.current.wash = wash; head.current = w ? 0 : HEAD; fresh.current = true; setWon(false); say(''); setMeter(still ? FLOWING : gauge(run.current)); setRaining(false); stir(); };
   const over = () => { lift(); remember(Float32Array.from(run.current.t.z)); lay(run.current.task.id); say('倒回一開始的樣子。想要剛才的沙，按「退一步」'); };
   const pick = (id: Id) => { lift(); past.current = []; setUndo(0); save(); lay(id, ...(id === 'free' ? mine(store.current) : [])); shut(); };
-  const rain = () => { shower(run.current); setRaining(run.current.left > 0); stir(); };
+  const rain = () => {
+    const r = run.current, again = r.left <= 0 && r.showers > 0 && r.task.id in WAIT;
+    shower(r); if (r.lead > 0) head.current = 0;
+    setRaining(r.left > 0); stir(); if (again) say(`先倒掉上一場的水，再${r.task.shower.name}`);
+  };
   const open = (p: Panel) => { opener.current = document.activeElement as HTMLElement; setPanel(p); }, shut = () => setPanel(null);
   // 紙條收起來以後，焦點回到打開它的那一顆
   useEffect(() => { if (!panel) opener.current?.focus(); }, [panel]);

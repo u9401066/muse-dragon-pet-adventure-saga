@@ -101,10 +101,17 @@ describe('挑戰', () => {
     for (const secs of [.5, 7]) {
       const r = go(begin(taskOf(id)), 6); WAYS[id]!.good(r); go(r, 6); shower(r); go(r, secs); shower(r); go(r, 20);
       expect(r.cut).toBe(true); expect(r.done).toBe(false);
-      // 把大水變小：凹地已經先裝了水，再下一場不一定過得了，所以只看另外兩個
-      if (secs === 7 && id !== 'slow') { shower(r); go(r, 30); expect(r.done).toBe(true); }
+      if (secs === 7) { shower(r); go(r, 30); expect(r.done).toBe(true); }
     }
   }, 20_000);
+  test.each(['huts', 'ridge', 'slow'] as const)('%s：先試一次、看到結果才動手，和先動手的結果一模一樣；水照樣對得上', (id) => {
+    const after = (secs: number, job: (r: Run) => void) => { const r = go(begin(taskOf(id)), 6); shower(r); go(r, r.lead * DT + taskOf(id).shower.secs + secs); job(r); go(r, 1); shower(r); return go(r, 32); };
+    const first = go(begin(taskOf(id)), 6); WAYS[id]!.good(first); shower(first); go(first, 32);
+    for (const secs of [0, 2, 10]) {
+      const r = after(secs, WAYS[id]!.good); expect([secs, r.done, r.peak, r.sides]).toEqual([secs, true, first.peak, first.sides]); expect(lost(r.t)).toBeLessThan(1);
+    }
+    for (const job of [WAYS[id]!.weak, () => {}]) expect(after(2, job).done).toBe(false);
+  }, 60_000);
   test('自己玩的那一盤沒有過關這回事；凹地會自己積滿再溢出去', () => {
     const r = go(begin(taskOf('free')), 8); expect(r.flow).toBeLessThan(1); expect(inTray(r)).toBeGreaterThan(300);
     go(r, 12); expect(r.flow).toBeGreaterThan(40); expect(r.done).toBe(false);

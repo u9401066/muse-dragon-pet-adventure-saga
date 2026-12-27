@@ -60,7 +60,7 @@ export function fromLand(meters: (x: number, y: number) => number, [left, top, w
 }
 
 export interface Run {
-  task: Task; t: Tray; /** 走了幾步 */ steps: number; /** 這一場還要下幾步 */ left: number; /** 下過幾場 */ showers: number; /** 這一場還沒下完就按了停，不算數 */ cut: boolean;
+  task: Task; t: Tray; /** 走了幾步 */ steps: number; /** 倒掉上一場的水以後，溪水還要先流幾步才開始下 */ lead: number; /** 這一場還要下幾步 */ left: number; /** 下過幾場 */ showers: number; /** 這一場還沒下完就按了停，不算數 */ cut: boolean;
   /** 沙會被水帶走 */ wash: boolean;
   /** 盤尾每秒流出幾毫升（取約四分之一秒的平均） */ flow: number; /** 這一場最大的一股 */ peak: number;
   /** 水車那裡每秒幾毫升 */ wheel: number; /** 湖裡有幾毫升 */ lake: number; /** 每間小屋門口的水深 */ wet: number[]; /** 這一場裡進過水的小屋 */ hit: boolean[];
@@ -74,11 +74,20 @@ export function begin(task: Task, z?: ArrayLike<number>, h?: ArrayLike<number>):
   const huts = task.props.filter((p) => p.kind === 'hut');
   const t = tray(z?.length === N ? (x, y) => z[at(x, y)]! : task.shape);
   if (h?.length === N) { t.h.set(h); t.poured = total(t.h); }
-  return { task, t, steps: 0, left: 0, showers: 0, cut: false, wash: false, flow: 0, peak: 0, wheel: 0, lake: 0, wet: huts.map(() => 0), hit: huts.map(() => false), sides: [0, 0], from: [0, 0], held: 0, done: false };
+  return { task, t, steps: 0, lead: 0, left: 0, showers: 0, cut: false, wash: false, flow: 0, peak: 0, wheel: 0, lake: 0, wet: huts.map(() => 0), hit: huts.map(() => false), sides: [0, 0], from: [0, 0], held: 0, done: false };
 }
+/** 要看整場結果的挑戰，每一場都從同樣的水開始：先把盤子裡的水倒掉，只留溪水。不然上一場的水關在剛圍好的堤防裡，做對了也過不了 */
+const pour = (r: Run): void => {
+  const { t, task } = r;
+  t.h.fill(0); t.qx.fill(0); t.qy.fill(0); t.out.fill(0); t.poured = 0; r.flow = 0;
+  r.lead = task.springs.length ? LEAD : 0;
+};
+/** 溪水流到定位要幾步（5 秒） */
+export const LEAD = Math.round(5 / DT);
 /** 下一場雨；正在下就停，這一場就不算 */
 export function shower(r: Run): void {
   if (r.left > 0) { r.left = 0; r.cut = true; return; }
+  if (r.task.id in WAIT) pour(r);
   r.left = Math.round(r.task.shower.secs / DT); r.showers++; r.cut = false; r.peak = 0; r.from = half(r.t); r.sides = [0, 0]; r.hit = r.hit.map(() => false); r.held = 0;
 }
 
@@ -87,6 +96,7 @@ export const WET = .25;
 /** 往前走一步，順便看挑戰做到了沒有 */
 export function advance(r: Run): void {
   const { t, task } = r, raining = r.left > 0, { rain, surge } = task.shower;
+  if (r.lead > 0) { step(t, 0, task.springs); if (!--r.lead) r.from = half(t); return; }
   step(t, raining ? rain : 0, raining && surge ? task.springs.map(([p, q]) => [p, q * (1 + surge)] as const) : task.springs);
   if (r.wash) wash(t);
   const [a, b] = half(t), past = r.from[0] + r.sides[0] + r.from[1] + r.sides[1], now = (a + b - past) / DT;
