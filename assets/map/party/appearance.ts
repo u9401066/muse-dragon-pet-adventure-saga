@@ -1,7 +1,8 @@
 /** 隊伍行走圖。玩家仍穿黃斗篷，盾與劍掛在希爾薇身上。和戰鬥、行囊讀同一份實際穿戴。 */
 import { dragonProfile } from '../../dragon/growth.ts';
 import egg from '../../dragon/egg.webp';
-import type { DragonStage, SaveData } from '../../../src/save/types.ts';
+import { fitWalk } from '../../battle/worn/thread.ts';
+import { bareSlots, SLOTS, type DragonStage, type SaveData } from '../../../src/save/types.ts';
 import { suitOf, wornItems } from '../../../src/ui/battle-art.ts';
 import { ITEM } from '../../../src/ui/art-list.ts';
 import { SHEETS } from '../../../src/ui/world/props.ts';
@@ -20,7 +21,7 @@ export interface Company {
   pet: SetOfViews;
 }
 export const signature = ({ stage, look, gear }: Dress) =>
-  [stage, look, gear.helm, gear.armor, gear.weapon, gear.shield, gear.charm, gear.cape, gear.bell, gear.crest].join('|');
+  [stage, look, ...SLOTS.map(s => gear[s])].join('|');
 
 /** 地圖上的頭盔與旅衣各有三面。任何一面失效，整組改用禮甲。 */
 export const mapSuit = (gear: Wear) => suitOf(wornItems(gear));
@@ -44,17 +45,21 @@ const bodies = async (paths: readonly string[], read: typeof loadImage) => Promi
 const sheet = (key: string) => views.map(face => SHEETS[key + face]!.url);
 const cut = (g: Painter, img: HTMLImageElement) => g.drawImage(img,128-img.width/2,226-Math.round(.94*img.height));
 
-export async function compose({stage, look, gear}: Dress, read = loadImage): Promise<Company> {
-  const shape = dragonProfile(stage), isEgg = stage === 'egg', suit = mapSuit(gear), outfit = suits[suit];
-  const layers = ['weapon', 'shield', 'charm', 'cape', 'bell', 'crest'] as const;
+export async function compose({stage, look, gear: equipped}: Dress, read = loadImage): Promise<Company> {
+  // 和戰鬥、數值一樣，略過舊檔裡放錯欄位的裝備。
+  const worn = wornItems(equipped), gear = bareSlots();
+  for (const item of worn) gear[item.slot] = item.id;
+  const shape = dragonProfile(stage), isEgg = stage === 'egg', suit = suitOf(worn), outfit = suits[suit];
+  const layers = ['helm', 'weapon', 'shield', 'charm', 'cape', 'bell', 'crest'] as const;
+  const hat = worn.find(i => i.slot === 'helm' && i.id !== 'rain-brim-helm');
   const icons: Partial<Record<typeof layers[number], HTMLImageElement>> = {};
   let body = suit;
   const [knight, pet] = await Promise.all([
     outfit ? bodies(outfit,read).catch(() => { body = 'sylvie'; return bodies(sheet(body),read); }) : bodies(sheet('sylvie'),read),
     isEgg ? bodies([egg],read) : bodies(sheet(shape.sprite),read),
     Promise.all(layers.map(async slot => {
-      const id = gear[slot], url = id && ITEM[id];
-      if (url && (!isEgg || slot === 'weapon' || slot === 'shield' || slot === 'charm')) {
+      const id = gear[slot], url = slot === 'helm' ? hat?.url : id && ITEM[id];
+      if (url && (!isEgg || slot === 'helm' || slot === 'weapon' || slot === 'shield' || slot === 'charm')) {
         try { icons[slot] = await read(url); } catch { /* 單一掛件缺圖仍能上路 */ }
       }
     })),
@@ -66,6 +71,8 @@ export async function compose({stage, look, gear}: Dress, read = loadImage): Pro
     // 金屬配件與身體分層，手臂後擺時讓盾跟著手走。站姿與步態共用穿戴判定。
     const knightGear = (g: Painter, frame = -1) => {
       const t = frame * Math.PI / 4, sway = frame < 0 ? 0 : Math.cos(t), drop = frame < 0 ? 0 : Math.sin(t*2)*2;
+      fitWalk(g,gear,face,frame);
+      stamp(g, icons.helm, side ? 133 : 128, (frame < 0 ? 43 : 41) + drop, 54, side ? .13 : 0);
       stamp(g, icons.weapon, side ? 111 : back ? 146 : 90, (back ? 108 : 155) + drop, 99, back ? -.2 : side ? -1.25 : 2.65);
       stamp(g, icons.shield, side ? 128 + sway*10 : back ? 123 : 161, (back ? 99 : 124) + drop, 68, side ? -.18 + sway*.12 : .04);
       if (!back) stamp(g,icons.charm,side ? 148 : 128,82 + drop,19);
