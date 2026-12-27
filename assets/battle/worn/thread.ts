@@ -20,6 +20,16 @@ export const thread: Record<string,string> = {
   'mill-watch-ring':'#737d88', 'granary-wheat-signet':'#ecc065', 'page-holder-ring':'#dca25a',
   'tight-knot-ring':'#efdbb5', 'little-dot-ring':'#d9edff', 'too-shiny-ring':'#ffdb4d',
   'too-real-ring':'#afa49c', 'coincidence-ring':'#ec4844',
+  'pit-bark-vest':'#765139', 'short-red-smock':'#b8422b', 'timber-shoulder-vest':'#6d412a',
+  'carry-back-vest':'#4f3424', 'let-down-gown':'#263659', 'six-sheet-armor':'#e6be7d',
+  'granny-soft-shoes':'#635653', 'flat-nail-boots':'#5b361e', 'stream-tall-boots':'#493e2b',
+  'cart-walker-boots':'#8b5931', 'rag-top-boots':'#886f6c', 'scholar-soft-shoes':'#1f263b',
+  'fifteen-dot-ring':'#c6bcac', 'two-tone-offcut-ring':'#d3a276', 'bell-rope-ring':'#c57939',
+  'knife-test-ring':'#948888', 'five-notch-ring':'#dcd29a', 'twelve-step-ring':'#9b8a71',
+  'two-buckle-belt':'#864c29', 'masters-old-belt':'#653d28', 'ferry-rope-belt':'#c4a067',
+  'hot-stone-belt':'#573a2b', 'cinch-belt':'#824c27', 'one-house-belt':'#394459',
+  'clapping-gloves':'#bf8637', 'lamp-shutter-gloves':'#76584a', 'red-palm-gloves':'#b63823',
+  'three-finger-mitts':'#283761', 'road-mender-gloves':'#9d582a', 'scallion-gloves':'#889065',
 };
 type Point = [number,number];
 type Fit = { waist: Point; lean: number; hands: Point[]; feet: Point[] };
