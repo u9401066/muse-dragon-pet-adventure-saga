@@ -10,6 +10,8 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   伊蓮: 'elaine', 瑪芮: 'maree',
   // 小站的人（docs/stations.md）
   老西奧: 'st-banyan-market', 朗納: 'st-melon-sandbar', 約拿: 'jonah', 莫伊拉: 'st-long-net-beach', 賣鍋人: 'pot-seller', 奧菲婆婆: 'st-oyster-racks', 葛倫: 'glen', 費南: 'st-spoonbill-marsh', 菈菈: 'lala', 麥斯: 'st-turtle-back-isle', 尼克: 'nick', 傑克: 'st-free-tea', 烤串阿嬤: 'st-lantern-market', 凱西: 'casey',
+  // 長明城的南門市集、東門街、城根（docs/npc-list.md）
+  寶琳: 'pauline', 南恩: 'nan', 提姆: 'tim', 戈登: 'gordon', 漢森: 'hansen', 柏妮: 'bernie', 蓓絲: 'bess-gran', 尤金: 'eugene', 諾兒: 'noelle', 魯夫: 'rolf', 海倫: 'helen', 妮爾: 'nell', 裘蒂: 'judy', 柏德: 'burt', 貝蒂: 'betty', 傑可: 'jacko',
   // 小站的人（docs/stations.md）
   賈斯伯: 'st-thousand-steps', 佐伊: 'st-swaying-bridge', 艾伯特: 'st-cloud-sea-hut', 梅爾文: 'st-flower-carts', 艾格妮婆婆: 'st-jelly-well', 裘德: 'st-covered-walk', 芭芭拉阿嬤: 'st-persimmon-racks', 瑪歌: 'st-gold-lily-slope', 亨利: 'st-switchback', 庫伯: 'st-smoking-vale', 史坦: 'st-seashell-pass', 威瑪: 'st-green-bamboo', 凱特: 'st-oldest-tree', 達芙: 'st-walled-garden', 魯道: 'st-marble-gorge', 歐嘉: 'st-lights-out-hill', 崔佛: 'st-hundred-ponds', 寶拉: 'st-ox-sugar-mill', 喬治: 'st-moon-gullies', 溫斯頓: 'st-hanging-pencils', 克萊兒: 'st-dark-beach', 維吉爾: 'st-seven-storey-light',
   // 三燈港的魚市大街與坡上街（docs/npc-list.md）

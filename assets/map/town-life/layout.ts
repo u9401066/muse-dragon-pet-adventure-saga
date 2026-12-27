@@ -4,6 +4,9 @@ import type { Setting } from './atlas.ts';
 export const layout: Record<string, readonly Setting[]> = {
   "everlight": [["bread",480,1380,30],["herb",984,1343,27],["lamp",1128,1262,27],["paper",456,1262,43]],
   "millstone": [["grain",24,863,37],["clay",648,830,32],["herb",120,335,27]],
+  "everlight-market": [["lamp",1272,431,27],["dye",312,431,39],["clay",600,431,26],["bread",600,1439,30],["barrel",1416,1439,44]],
+  "everlight-eastgate": [["dye",168,494,39],["timber",1428,1535,43],["barrel",1560,1535,44],["bread",648,1007,30],["wool",936,479,46],["smith",1428,479,37]],
+  "everlight-oldwall": [["stone",996,383,42],["timber",408,815,43],["herb",264,815,27],["grain",1560,1343,30],["clay",1080,815,26]],
   "three-lamps-harbor": [["fish",576,276,53],["barrel",792,276,44],["salt",96,302,46],["bread",24,671,30]],
   "lamp-harbor-quay": [["salt",936,719,46],["barrel",1476,767,44],["timber",1608,767,43],["fish",1896,767,42],["tea",504,767,36]],
   "lamp-harbor-hill": [["tea",1128,420,36],["clay",168,1247,32],["herb",1224,1247,27],["bread",504,1631,30]],

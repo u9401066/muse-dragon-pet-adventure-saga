@@ -1,0 +1,51 @@
+{
+  "zone": "everlight-market",
+  "houses": [
+    {"art":"city/shed","at":[22,-1],"flip":true},
+    {"art":"city/empty-b","at":[-1,7]},
+    {"art":"city/side-a","at":[2,6]},
+    {"art":"city/front-d","at":[4,7]},
+    {"art":"city/side-b","at":[10,6],"flip":true},
+    {"art":"city/side-a","at":[15,6]},
+    {"art":"city/side-b","at":[28,6]},
+    {"art":"city/side-a","at":[33,6]},
+    {"art":"city/empty-a","at":[35,7]},
+    {"art":"city/field-a","at":[38,6]},
+    {"art":"city/row-b","at":[8,15]},
+    {"art":"city/side-a","at":[14,14]},
+    {"art":"city/side-b","at":[16,14]},
+    {"art":"city/side-a","at":[31,14]},
+    {"art":"city/side-a","at":[6,17],"flip":true},
+    {"art":"city/side-b","at":[32,17],"flip":true},
+    {"art":"city/field-b","at":[-2,27]},
+    {"art":"city/side-a","at":[2,27]},
+    {"art":"city/side-b","at":[7,27],"flip":true},
+    {"art":"city/side-b","at":[14,27]},
+    {"art":"city/shed","at":[16,28]},
+    {"art":"city/front-a","at":[23,28]},
+    {"art":"city/empty-a","at":[29,28]},
+    {"art":"city/side-b","at":[32,27],"flip":true},
+    {"art":"city/side-a","at":[36,27]}
+  ],
+  "folk": [
+    {"look":"flax","at":[35,31],"path":[[28,31],[35,24]]},
+    {"look":"apron","at":[2,31],"path":[[9,31]]},
+    {"look":"indigo","at":[21,33],"path":[[21,27],[18,33]]},
+    {"look":"apron","at":[11,31],"path":[[18,31],[4,31]]},
+    {"look":"ochre","at":[17,9],"path":[[24,9],[10,9]]},
+    {"look":"flax","at":[7,9],"path":[[14,9],[2,9]]},
+    {"look":"indigo","at":[31,9],"path":[[24,9],[37,9]]},
+    {"look":"flax","at":[25,17],"path":[[25,20]]},
+    {"look":"apron","at":[16,18],"path":[[22,18],[16,21]]},
+    {"look":"indigo","at":[5,21],"path":[[5,14],[5,28]]},
+    {"look":"apron","at":[35,19],"path":[[35,12],[35,26]]}
+  ],
+  "groups": [
+    {"art":"common/folk-10","at":[2,32]},
+    {"art":"common/folk-07","at":[35,32],"flip":true},
+    {"art":"common/folk-08","at":[22,32],"flip":true},
+    {"art":"common/folk-12","at":[27,19],"flip":true},
+    {"art":"common/folk-11","at":[2,11],"flip":true},
+    {"art":"common/folk-04","at":[16,22]}
+  ]
+}

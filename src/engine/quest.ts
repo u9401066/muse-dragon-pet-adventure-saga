@@ -125,7 +125,8 @@ export const tooEarly = (z: Zone, p: Progress): boolean => {
   const i = PARTS.findIndex((x) => (x.terms as readonly string[]).includes(z.term));
   return sealed(z, p) || (i > 0 && !VOLUMES.some((g) => g >= z.grade && p.flags.includes(partFlag(i - 1, g))));
 };
-export const closedTo = (z: Zone, p: Progress): boolean => !z.home && !p.story[z.story] && (tooEarly(z, p) || (!!z.after && !p.story[z.after]?.ending));
+/** 城區寫了 after，就等那一幕整個走完才開；只看有沒有開始，序章走到一半就會走進去 */
+export const closedTo = (z: Zone, p: Progress): boolean => z.ward && z.after ? !p.story[z.after]?.ending : !z.home && !p.story[z.story] && (tooEarly(z, p) || (!!z.after && !p.story[z.after]?.ending));
 /** 這個地方還有主線沒走完 */
 export const unfinished = (z: Zone, quests: readonly Quest[], p: Progress, zones: readonly Zone[] = []): boolean => (!p.story[z.story]?.ending && !passed(z.story, quests, zones, p)) || !!actOf(quests, z.id, p, zones);
 /** 正在跟著走的支線：接下後自動跟著，做完或改走主線就放開 */

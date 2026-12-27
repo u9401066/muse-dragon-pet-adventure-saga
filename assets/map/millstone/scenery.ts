@@ -67,6 +67,9 @@ import nightHeron from './night-heron.webp';
 import otter from './otter.webp';
 import roots from './roots.webp';
 import type { Sheet } from '../../../src/ui/world/props.ts';
+import { landmark } from '../streets/landmark/sheet.ts';
+
+const [gateArt, hallArt] = landmark;
 
 const files = {
   ...cityFiles,
@@ -112,6 +115,8 @@ const files = {
   'night-heron': nightHeron,
   otter,
   roots,
+  // 長明城三個城區的地標（docs/town-renewal.md 第六節）：城門、長棚是正式圖；榕樹、矮屋還沒畫好，先放大現有的圖頂著
+  'great-gate': gateArt.url, 'market-hall': hallArt.url, 'banyan-square': camphor, 'wall-houses': cityFiles.wall,
 };
 type Art = keyof typeof files;
 type Town = {
@@ -185,6 +190,18 @@ export const towns: Record<string, Town> = {
     houses: { 'palace-7': 'palace', 'last-tower': 'beacon', 'last-school': 'academy', 'last-candle-shop': 'candles', 'last-bread-shop': 'bakery' },
     trees: ['cypress', 'camphor'], rock: 'crag', ledges: ['marble'], edges: ['tea', 'lily'], extras: ['paving'],
   },
+  'everlight-market': {
+    houses: { 'great-gate': 'great-gate', 'market-hall': 'market-hall', banyan: 'banyan-square', 'south-inn': 'quayinn', 'cloth-shop': 'home', 'pot-shop': 'herbs', 'broom-shop': 'binder', 'noodle-house': 'bakery', 'honey-shop': 'candles' },
+    trees: ['cypress', 'camphor', 'rain-tree'], edges: ['tea', 'lily'], extras: ['pots', 'paving'],
+  },
+  'everlight-eastgate': {
+    houses: { 'dye-yard': 'ivyinn', smithy: 'smithy', cooperage: 'store', 'stacked-house': 'home', 'cake-house': 'bakery', 'cobbler-shop': 'binder', 'east-gatehouse': 'ivy', 'weaver-house': 'rose', 'comb-house': 'herbs', 'milk-house': 'vacant', 'button-house': 'candles' },
+    trees: ['cypress', 'camphor', 'rain-tree'], edges: ['tea', 'lily'], extras: ['pots', 'paving'],
+  },
+  'everlight-oldwall': {
+    houses: { 'wall-row-west': 'wall-houses', 'wall-row-east': 'wall-houses', 'keep-garden': 'roofless', 'quiet-house': 'vacant', 'odds-shop': 'binder', 'sweep-house': 'rose', 'empty-a': 'vacant', 'empty-b': 'vacant', 'goat-house': 'herbs', 'bean-house': 'home' },
+    trees: ['cypress', 'camphor', 'fern-tree'], edges: ['fern', 'reed'], extras: ['pots', 'paving'],
+  },
   'three-lamps-harbor': {
     houses: { 'net-house': 'fisher', 'boat-shed': 'shipyard', inn: 'quayinn' },
     trees: ['fern-tree', 'camphor', 'cypress'], rock: 'crag', ledges: ['basalt','marble'], edges: ['reed', 'fern'],
@@ -248,6 +265,7 @@ const points: Partial<Record<Art, Partial<Sheet>>> = {
   rose: { foot:.942, chimney:[-37,136], windows:[[-37,43],[38,43],[3,89]] },
   vacant: { foot:.94 }, school: { foot:.938, windows:[[-39,37],[39,37]] },
   ...cityPoints,
+  'great-gate': { scale:gateArt.scale, foot:gateArt.foot, windows:gateArt.windows }, 'market-hall': { scale:hallArt.scale, foot:hallArt.foot }, 'banyan-square': { scale:.9, foot:.97 }, 'wall-houses': { scale:.68, foot:.985 },
   fisher: { scale:.45 },
   shipyard: { scale:.44 }, quayinn: { scale:.4, windows:[[-46,27],[48,27]], chimney:[-28,114] },
   cottage: { scale:.46, windows:[[-35,35]] }, dome: { scale:.45,windows:[[-44,30]] },

@@ -1,0 +1,405 @@
+{
+  "questId": "q3-board-in-the-wall",
+  "title": "牆裡的木頭板子",
+  "curriculum": [
+    "自 INa-II-3",
+    "社 Cb-II-1",
+    "國 Bc-II-2"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-eastgate",
+  "giver": "蓓絲",
+  "note": "餅鋪的牆裡面藏了一塊刻著母雞的木板，旁邊的字全部是反的。蓓絲阿嬤請你們拿去街上問問看，這是做什麼用的。",
+  "needs": [
+    "done:ch-g3-harbor-bowl"
+  ],
+  "cast": {
+    "elder": "蓓絲",
+    "girl": "諾兒",
+    "woman": "柏妮",
+    "olaf": "奧拉夫",
+    "wash-nelda": "奈達"
+  },
+  "beats": [
+    {
+      "object": "bess-gran",
+      "at": "a01",
+      "until": "b01",
+      "objective": "餅鋪今天沒有香味，去問問蓓絲阿嬤怎麼了"
+    },
+    {
+      "object": "bernie",
+      "at": "b01",
+      "until": "c01",
+      "objective": "染坊的柏妮用木頭印布，拿去給她看看"
+    },
+    {
+      "object": "olaf",
+      "at": "c01",
+      "until": "d01",
+      "objective": "奧拉夫會把鐵燒軟，去問問他"
+    },
+    {
+      "object": "oven-hole",
+      "at": "d01",
+      "objective": "快回餅鋪的牆洞旁邊，告訴蓓絲阿嬤，那是麵粉"
+    }
+  ],
+  "adds": [
+    {
+      "id": "oven-hole",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "牆上掉下來的磚",
+      "at": [
+        10,
+        21
+      ],
+      "talk": [
+        "爐子旁邊的牆掉了一塊磚，後面有一個黑黑的洞，剛好放得下一塊木板。"
+      ],
+      "when": "before"
+    }
+  ],
+  "changes": [
+    {
+      "object": "bess-gran",
+      "talk": [
+        "有人家裡生了小孩，就來跟我說一聲。我把板子拿下來，撒麵粉，壓下去，翻過來，叩叩兩下。",
+        "用完我就放回牆裡面。桃莉說那裡最乾，我試過了，她說得對。"
+      ]
+    },
+    {
+      "object": "nelda",
+      "talk": [
+        "你問我那個餅好不好吃？……我只吃過一隻小雞。很好吃。",
+        "我跟你說，不可以學我。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "反著刻，才會印出正的",
+    "kind": "life",
+    "text": "臺灣人做紅龜粿，也會用刻了花紋的木板，叫做「粿印」。師傅把龜殼或桃子的圖案往下挖，挖得凹凹的。做粿的人把軟軟的粿放上去，用手壓一壓，再翻過來，輕輕敲一敲，或是慢慢剝下來，花紋就凸起來了。用木板印出來的東西，左右會相反，所以要印字，就要先把字反著刻。家裡生小孩、做生日、拜拜，常常會做紅龜粿。你也可以試試看：在黏土上寫一個自己的名字，再拿另一塊黏土壓上去，看看會變成怎樣。",
+    "sketch": [
+      "凹下去的花",
+      "壓一壓",
+      "輕輕敲一敲",
+      "凸出來了"
+    ],
+    "sources": [
+      "https://www.ceramics.ntpc.gov.tw/files/file_pool/2/0M248538707299937817/%E6%A9%A1%E7%9A%AE%E6%93%A6%E5%8D%B0%E7%AB%A0DIY%E5%AD%B8%E7%BF%92%E5%96%AE.pdf",
+      "https://collections.culture.tw/kmh_collectionsweb/collection.aspx?GID=M1MHMW",
+      "https://collections.culture.tw/Object.aspx?SYSUID=105&RNO=MjAwNEwwNjAwNDY%3D",
+      "https://pedia.cloud.edu.tw/Entry/Detail?title=%E9%9B%95%E7%89%88%E5%8D%B0%E5%88%B7%E8%A1%93",
+      "https://www.iseetaiwan.org/feature/%E4%B8%BB%E9%A1%8C%E6%8E%A2%E7%B4%A2/fo8iExIiY5",
+      "https://jamesdiscover.tw/blog/2347",
+      "https://homeeconomics.pixnet.net/blog/posts/7066280233"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "餅鋪今天沒有香味。爐子停了一天，因為旁邊的牆掉了一塊磚，後面黑黑的，是一個洞。諾兒把手伸進去摸，摸出一個用油布包得緊緊的東西。",
+      "en": "There is no smell of cakes today. There is a hole in the wall. Noel puts her hand in and finds something.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "我在這裡烤了二十六年的餅，從來不知道牆裡還藏了東西！快打開，看看是不是吃的。",
+      "en": "Twenty-six years! I never saw this. Open it! Can we eat it?",
+      "listen": "open",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "油布裡包著一塊厚木板，比兩個手掌還大，邊邊磨得圓圓的。板子中間挖了一個大圓圈，圓圈裡刻著一隻母雞，後面跟著五隻小雞，全部都是凹下去的。",
+      "en": "It is a wooden board. There is a big circle in it. In the circle, there is a hen with five chicks.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "圓圈裡還有兩個字！……咦，好奇怪，我好像看過，又好像沒看過。",
+      "en": "There are two words, too. But they look strange!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你看，這個字的「木」應該在左邊，它跑到右邊去了。兩個字全部都是反過來的。",
+      "en": "The words are the wrong way round.",
+      "listen": "wrong",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "寫字的人，是不是站在板子的後面寫？",
+      "en": "Did he write it from behind?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "這塊板子到底是做什麼用的？你們拿去街上問問，那裡做什麼的人都有。",
+      "en": "What is this board for? Please go and ask on the street.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "染坊的柏妮一看就笑了。她說這個簡單，布上的花，都是用刻花的木頭印出來的。她怕弄髒板子，先不用染料，只刷上薄薄一層清水，再拿一塊乾布蓋上去，用力壓。",
+      "en": "Bernie smiles. \"We use wood like this to print on cloth,\" she says. She puts water on the board and presses a dry cloth on it.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "布掀起來，大家都不說話了。布上溼了一大片，只有中間一個大圓圈是乾的。母雞不見了，小雞也不見了，看起來像有人把一個餅拿走了。",
+      "en": "The cloth is wet, but there is a dry circle in the middle. Where is the hen? Where are the chicks?",
+      "listen": "hen",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "怪了。……喔，我知道了。印布的木頭，花是凸起來的，才碰得到布。這塊的花是凹下去的。",
+      "en": "Oh, I see! On my wood, the flowers stand up. On this one, the hen goes down.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那麼，要用什麼東西，才碰得到凹下去的地方？",
+      "en": "What can go down into the board?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "要軟的，會自己鑽進去的。你們去問奧拉夫，他天天把鐵燒得軟軟的。",
+      "en": "Something soft. Ask Olaf. He makes iron soft every day.",
+      "listen": "soft",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "去打鐵鋪的路上，補鞋的尤金也跑出來看。他說凹下去的東西，不就是給腳踩的嗎？他拿出一隻做鞋子用的木頭腳，放上去比一比，木頭腳趾剛好卡在母雞的尾巴裡，花了一點時間才拿出來。",
+      "en": "On the way, Eugene the shoe man looks at it. \"It is for feet!\" he says. He puts a wooden foot on it, and the toe cannot come out.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "不是鞋子。鞋子裡面不會有小雞。",
+      "en": "It is not a shoe. Shoes have no chicks in them.",
+      "listen": "shoe",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "奧拉夫站在白線裡面，兩隻手比鍋蓋還大。他沒有馬上碰板子，先把手擦了三次。他左邊的眉毛只剩一半，看東西的時候，那一半會往上跑。",
+      "en": "Olaf has very big hands. He cleans them three times. Then he takes the board.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "倒鐵水的模子，也是凹下去的，你們沒有想錯。可是模子要用沙子做。這是木頭，鐵水一倒，轟，就沒有了。",
+      "en": "We make iron things like this, too. But this is wood. Hot iron will burn it!",
+      "listen": "burn",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "他把板子翻過來，靠近鼻子聞了一下，又用指甲在母雞的肚子裡輕輕刮。指甲縫裡多了一點點白白的粉。他把手指頭伸到你們面前。",
+      "en": "He smells the board. Then he looks inside the hen. There is something white on his finger.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "你們看，這不是灰。灰是苦的。……不要舔，我替你們舔過了，是麵粉。",
+      "en": "This is not dust. Do not eat it! I did. It is flour.",
+      "listen": "flour",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "麵粉！軟軟的！會鑽進去！……快回去，快，我快要餓昏了！",
+      "en": "Flour! Something soft! Go back, quick!",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "你們跑回餅鋪。蓓絲阿嬤把油布整個攤開，才發現最裡面還夾著一張紙。紙摺了四摺，油油的，聞起來真的有一點甜。",
+      "en": "You run back to the cake shop. There is an old piece of paper in the cloth. It smells sweet.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "hand": "letter",
+      "title": "給修爐子的人",
+      "text": "這塊板子是我放在牆裡的。爐子旁邊最乾，木頭才不會裂。爐子用久了，總有一天要修，所以找到它的人，一定是修爐子的人，也一定會做餅。\n\n【怎麼用】\n一、先撒麵粉。每個凹下去的地方都要撒到。忘了撒，麵糰就會黏在裡面，不肯出來。\n二、放一團麵糰，用手掌慢慢壓，從中間往外面壓。\n三、把板子翻過來，在桌子邊邊敲兩下。敲一下不會掉，敲三下會掉到地上。\n四、放進爐子以前，先數一數，小雞有沒有五隻。\n\n【什麼時候用】\n街上有小孩出生，就做這種餅，一家送一個。收到餅的人就知道，這條街又多了一個人，以後說話要小聲一點，走路要看腳下。\n\n【不可以做的事】\n不可以用水泡它。用乾的刷子把麵粉刷掉就好。也不可以借給小孩當船，我的木板本來有兩塊，另外一塊就是這樣漂走的。\n\n我的手現在敲不動了，請你拿去用。不要掛在牆上看，它是拿來敲的。\n\n旁邊那兩個字是我的名字。我刻錯了兩次，第三次才刻對。",
+      "glossary": [
+        {
+          "word": "麵糰",
+          "meaning": "麵粉加水揉成的一團"
+        },
+        {
+          "word": "出生",
+          "meaning": "小孩生下來"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-board-in-the-wall-p01-1",
+          "level": "retrieve",
+          "prompt": "寫字條的人，為什麼把板子放在爐子旁邊的牆裡？",
+          "choices": [
+            "她不想讓別人找到它",
+            "那裡最乾，木頭才不會裂",
+            "那裡離桌子近，敲起來方便",
+            "她的手太痛，拿不到高的地方"
+          ],
+          "answer": 1,
+          "explanation": "字條上寫著：「爐子旁邊最乾，木頭才不會裂。」她知道修爐子的人會找到，也希望那個人拿去用。"
+        },
+        {
+          "id": "q3-board-in-the-wall-p01-2",
+          "level": "infer",
+          "prompt": "板子上的字看起來是反的，為什麼她說「刻對」了？",
+          "choices": [
+            "她不太會寫字，不知道刻反了",
+            "她故意刻反，不讓人看懂名字",
+            "板子放在牆裡太久，字才變反的",
+            "印在餅上，左右會反過來，就變成正的"
+          ],
+          "answer": 3,
+          "explanation": "母雞在板子上是凹的，印在餅上變成凸的；字也一樣，印出來左右會相反。所以要先刻成反的，餅上的字才會是正的。"
+        },
+        {
+          "id": "q3-board-in-the-wall-p01-3",
+          "level": "infer",
+          "prompt": "要是餅上只有四隻小雞，最可能是哪一步沒有做好？",
+          "choices": [
+            "第一步，有一隻小雞的地方沒撒到麵粉",
+            "第二步，麵糰放得太多了",
+            "第三步，在桌子邊邊敲了兩下",
+            "第四步，忘記數一數小雞"
+          ],
+          "answer": 0,
+          "explanation": "字條上說，沒撒到麵粉的地方，「麵糰就會黏在裡面，不肯出來」。敲兩下是對的。第四步只是數數看，不會讓小雞不見。"
+        }
+      ],
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "有小孩出生就送餅……我搬來的時候，已經沒有人這樣做了，連聽都沒有聽過。",
+      "en": "A cake for every new baby? I never heard of that.",
+      "listen": "baby",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "蓓絲阿嬤捲起袖子，請你念給她聽。照字條上的順序排好。",
+      "items": [
+        "每個凹下去的地方都撒上麵粉",
+        "放上麵糰，從中間往外面壓",
+        "翻過來，在桌子邊邊敲兩下",
+        "數一數小雞有沒有五隻"
+      ],
+      "hint": "想一想，要是最後才撒麵粉，會發生什麼事",
+      "explanation": "先撒麵粉，麵糰才不會黏住；壓好了才能翻過來敲；敲下來以後，才數得到小雞。",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "叩，叩。一個圓圓的餅掉在桌上。母雞凸出來了，五隻小雞也凸出來了，一隻都沒有少。旁邊的兩個字，也全部轉正了。",
+      "en": "Knock, knock! A round cake comes out. The hen is here. One, two, three, four, five chicks! And now you can read the words.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "桃……莉。桃莉！她叫做桃莉！",
+      "en": "Dolly! Her name is Dolly!",
+      "listen": "name",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "奈達的椅子",
+      "text": "諾兒把磚塞回牆上，蓓絲阿嬤重新生火。第一爐餅烤好了，香味從窗戶跑出去，一直跑到井邊。\n\n第一個來的是奈達。她抱著一籃溼衣服，嘴巴本來在罵人，走到窗戶前面，突然不罵了。\n\n「這隻雞，」她說，「我看過。」\n\n她把籃子放下來，放在泥巴上面。奈達洗了三十年的衣服，從來沒有把籃子放在泥巴上面過。\n\n「我四歲的時候，我弟弟出生。」她說，「有一個人來敲門，送來一個餅，餅上有一隻母雞。我媽媽說還不可以吃，要先放在櫃子上，給弟弟看一天。」她用手比了比櫃子的高度，「我就搬了一張椅子，坐在櫃子前面，看了一整天。」\n\n「然後呢？」幼龍問。\n\n「然後天黑了，」奈達說，「我站到椅子上，吃掉一隻小雞。只有一隻。」\n\n第二天，大人數來數去，只有四隻小雞。她媽媽拿著餅去問送餅的人，是不是印壞了。奈達躲在媽媽的裙子後面，嘴巴閉得緊緊的。\n\n「她怎麼說？」\n\n奈達自己先笑出來了，笑得臉都皺在一起。「她蹲下來，看看我的嘴巴，再看看我媽媽，說：『對，是我忘了撒麵粉。』」\n\n諾兒把桌上的餅轉過來，讓她看旁邊的字。\n\n「桃莉。」奈達慢慢念了一遍。她看著那五隻小雞，聲音變得好小。「桃莉阿姨，妳那天有撒麵粉。少的那一隻，是我吃掉的。」",
+      "glossary": [
+        {
+          "word": "突然",
+          "meaning": "一下子，沒有想到就發生了"
+        }
+      ],
+      "next": "d04a"
+    },
+    "d04a": {
+      "type": "line",
+      "speaker": "wash-nelda",
+      "text": "後來我就去學洗衣服了。她的爐子什麼時候熄的，我也沒有注意到。",
+      "en": "Then I grew up. One day, her shop was closed. I did not even see it.",
+      "next": "d04b"
+    },
+    "d04b": {
+      "type": "narration",
+      "text": "桌上的餅被切成六塊。奈達分到有母雞的那一塊，她沒有馬上吃，先放在窗臺上。蓓絲阿嬤問她要放多久，她說，等一下就好，今天不用等一天。",
+      "en": "They cut the cake. Nelda gets the hen. She puts it on the window. \"Not for one day,\" she says. \"Just for a minute.\"",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "阿嬤！我們四樓昨天晚上多了一個妹妹！哭得好大聲，整棟樓都知道了！",
+      "en": "There is a new baby in my house! She cried all night!",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "那還等什麼？火再燒大一點，麵粉拿過來！諾兒，這條街有幾家，妳數給我聽。",
+      "en": "Then let us start! How many houses are there on this street?",
+      "listen": "houses",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "那天下午，蓓絲阿嬤做了二十三個餅。諾兒一家一家去送，奈達跟在後面，一家一家告訴人家，這個餅要先看一天。小龍走在最後面，牠每一個都數過了，都有五隻小雞。",
+      "en": "They make twenty-three cakes. Noel takes them to every house. \"Look at it for one day first!\" says Nelda.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我只是問一下。……看一天，是從早上開始算，還是從剛剛開始算？",
+      "en": "One day? When does it start?",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "five-chicks",
+      "title": "桃莉的餅又送到每一家",
+      "entry": "蓓絲阿嬤的牆裡藏著一塊木板，刻著母雞、五隻小雞和兩個反過來的字。它不是印布的，也不是倒鐵水的，是壓餅用的。印出來，字就正了，寫的是「桃莉」。從前街上有小孩出生，桃莉就一家送一個餅。奈達小時候吃掉過一隻小雞，桃莉替她說，是忘了撒麵粉。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        },
+        {
+          "kind": "item",
+          "id": "star-tart"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,618 @@
+{
+  "questId": "q6-what-stones-did",
+  "title": "每一塊石頭的工作",
+  "curriculum": [
+    "國 Bd-III-1",
+    "自 INc-III-1",
+    "社 Ca-III-2"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-oldwall",
+  "giver": "海倫",
+  "note": "城牆拆開來修，裡面有五塊不像城牆的石頭。海倫想知道它們以前是做什麼的，才知道該不該照樣放回去。",
+  "needs": [
+    "done:ch-g6-no-winter-road"
+  ],
+  "cast": {
+    "shipwright": "海倫",
+    "girl": "妮爾",
+    "elder": "魯夫",
+    "man": "柏德"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "helen",
+      "at": "a01",
+      "until": "b01",
+      "objective": "海倫圍了一圈繩子，去問問她城牆怎麼了"
+    },
+    {
+      "object": "stone-pile",
+      "at": "b01",
+      "until": "c01",
+      "objective": "看看第三堆石頭，海倫說它們不一樣"
+    },
+    {
+      "object": "odd-wall",
+      "at": "c01",
+      "until": "d01",
+      "objective": "五塊石頭都是從這一段牆拆出來的，去看看牆"
+    },
+    {
+      "object": "rolf",
+      "at": "d01",
+      "until": "e01",
+      "objective": "魯夫爺爺在這裡住得最久，去問他記不記得"
+    },
+    {
+      "object": "helen",
+      "at": "e01",
+      "objective": "回去找海倫，她要把牆補起來了"
+    }
+  ],
+  "adds": [
+    {
+      "id": "rope-line",
+      "kind": "clue",
+      "sprite": "detail-wall-low",
+      "name": "拆開的那一段牆",
+      "at": [
+        22,
+        8
+      ],
+      "talk": [
+        "牆外面的那一層拆掉了，一直拆到地上，裡面用木頭撐著。繩子圍了一圈，綁著紅布條：「大人也不可以進來。」"
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "when": "before"
+    },
+    {
+      "id": "left-gate",
+      "kind": "clue",
+      "sprite": "stone-wall",
+      "name": "看得出門的牆",
+      "at": [
+        22,
+        8
+      ],
+      "talk": [
+        "牆補好了。顏色淺的石頭圍成一個門的樣子，兩條縫直直的，從地上一直到比大人高的地方。門檻的石頭在最底下，凹的那一面朝外，偏左邊。",
+        "右邊有一塊方石頭可以坐，旁邊的圓窩裡裝著水。"
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "when": "after"
+    },
+    {
+      "id": "three-line-board",
+      "kind": "clue",
+      "sprite": "detail-shift-board",
+      "name": "三行字的木板",
+      "at": [
+        24,
+        8
+      ],
+      "talk": [
+        "「看到的：兩條直直的縫，一塊左邊凹下去的門檻，一塊磨得很滑的方石頭。燈的黑痕離地八十公分。」",
+        "「猜的：這裡有過一扇門，兩塊石頭都這樣說。右邊常常有人坐著，帶著一隻動物。燈掛得很低，好讓晚回家的人看得到路。」",
+        "「不知道的：他叫什麼名字。」後面留了一大塊空白。"
+      ],
+      "when": "after"
+    }
+  ],
+  "changes": [
+    {
+      "object": "helen",
+      "talk": [
+        "你坐過那塊石頭了沒有？坐一下，下雨天都不會冷，它記得太陽。……好啦，是牆擋住風。",
+        "有人問我，牆就牆，為什麼要留一個門的樣子。我說，因為本來就有。"
+      ]
+    },
+    {
+      "object": "odd-wall",
+      "talk": [
+        "露出來的牆心補起來了。海倫故意留了一塊沒有抹灰泥，讓你看得到裡面。"
+      ]
+    },
+    {
+      "object": "stone-pile",
+      "talk": [
+        "第三堆不見了，都放回牆上去了。剩下的兩堆，一堆可以用，一堆要再敲一敲。"
+      ]
+    },
+    {
+      "object": "rolf",
+      "talk": [
+        "我現在喊羊回家，也喊「走左邊」。羊不聽，都走中間。",
+        "孫子問我，為什麼要走左邊？我說，你去坐在右邊那塊石頭上，等一個晚上，就知道了。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "拆下來的城牆去了哪裡",
+    "kind": "place",
+    "text": "石頭很耐用，房子拆了，石頭常常會去做別的工作。臺北從前有一圈城牆，一百多年前，日治時期陸續拆掉了。切得長長方方的石頭沒有丟，有很多搬去蓋監獄的圍牆，也有的拿去鋪地基、砌地下的水道。監獄後來搬走了，現在臺北的金山南路附近，還留著兩邊的老石牆，是臺北市的古蹟；附近的水溝施工，也挖出過當年的城牆石。看到老石頭，你也可以先看它的樣子、縫和磨損的地方，再去找紀錄。看得到的寫一欄，猜的另外寫，別人才知道哪些可以相信。",
+    "sketch": [
+      "長方形的石頭",
+      "監獄的圍牆",
+      "地下水道",
+      "現在的古蹟"
+    ],
+    "sources": [
+      "https://zh.wikipedia.org/zh-tw/%E8%87%BA%E5%8C%97%E7%9B%A3%E7%8D%84%E5%9C%8D%E7%89%86%E9%81%BA%E8%B9%9F",
+      "https://e-info.org.tw/node/97369",
+      "https://www.peopo.org/news/287539",
+      "https://zh.wikipedia.org/zh-tw/%E8%87%BA%E5%8C%97%E5%9F%8E",
+      "https://www.storm.mg/lifestyle/11179606",
+      "https://spectralcodex.com/daan-taipei-prison-wall/",
+      "https://www.ettoday.net/news/20230803/2553132.htm"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "城牆的肚子鼓起來了。走在牆腳的小路上，遠遠就看得見，有一段牆往外凸，好像吃得太飽。海倫拉了一圈繩子，不准人靠近，已經從上面往下拆了三天，拆下來的石頭在草地上分成三堆。",
+      "en": "The old wall had a fat belly. One part of it was pushing out over the lane. Helen had put a rope around it, and she had been taking it down from the top for three days. The stones lay on the grass in three piles.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "水跑進牆裡面，冬天結冰，就把石頭往外撐。現在不拆，明年它就自己倒下來。",
+      "en": "Water got in, and it turned to ice in winter and pushed the stones out. If I don't take the wall down, it will fall by itself.",
+      "listen": "ice",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "每一塊我都編了號，怎麼拆，就怎麼放回去。只有第三堆不行。",
+      "en": "I've given every stone a number, so I can put it back just as it was. But not the third pile.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "蓋城牆的石頭，六面都有鑿子的痕跡。這五塊不一樣，有一塊燻黑了，其他的都有地方是滑的。",
+      "en": "Wall stones have chisel marks on all six sides. These five are different. One is black with smoke, and the others are smooth in places.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "滑滑的不好嗎？坐起來比較舒服。",
+      "en": "What's wrong with smooth? It's nicer to sit on.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "滑，就表示有東西在上面磨過，磨了好多年。它們來城牆以前，做過別的工作。",
+      "en": "Smooth means that something rubbed it for years. These stones had another job before they came here.",
+      "listen": "job",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "本來怎麼放，我都記了。可是我要先弄清楚它們以前做什麼，才知道該不該照樣塞回去。你們眼睛好，過來幫我看。",
+      "en": "I wrote down where each one was. But I need to know what it was for before I put it back. You have good eyes. Come and help me.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "海倫先把五塊石頭一塊一塊放穩，用木頭卡住，才准你們走近。妮爾也來了，帶著她的本子。海倫從口袋裡拿出一張摺了又摺的紙，是她師傅留給她的，邊邊都起毛了。",
+      "en": "Helen made sure that none of the stones could roll before she let you come near. Nil was there with her notebook. Then Helen took a soft old paper out of her pocket. Her teacher had left it to her.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "hand": "page",
+      "title": "怎麼看一塊舊石頭",
+      "text": "先不要猜它是什麼。先看它哪裡少了一塊，再想，是什麼東西把那裡磨掉的。\n\n【繩子】會磨出一條一條的溝，又細又深，溝裡面很光滑。常常在井邊看到。\n\n【腳】磨出來的地方很寬，中間低，兩邊高。大家走路，多半走正中間。要是凹下去的地方偏一邊，就要想，另外一邊是不是有東西擋著。\n\n【門】門的軸站在石頭上轉，會磨出一個圓圓的洞，洞底是亮的。雨水也會滴出圓洞，可是洞底是粗的。看到洞，先摸洞底，不要太早高興。\n\n【火】煙往上走，越上面越寬。所以火或燈放在哪裡，要看黑痕的最下面，不是最上面。\n\n【手】最難看出來。手摸過的地方不會凹，只會比旁邊亮一點。\n\n還有三件事：\n第一，一塊石頭自己說的話，先記下來就好。要有兩塊以上說一樣的話，才可以相信。\n第二，寫的時候，看到的寫一邊，猜的寫另外一邊，中間畫一條線。我年輕的時候沒有畫線，十年以後再看，自己也分不出來哪些是真的。\n第三，猜錯了不要擦掉，在旁邊寫上，為什麼錯。",
+      "glossary": [
+        {
+          "word": "軸",
+          "meaning": "門或輪子轉動時，中間的那一根"
+        },
+        {
+          "word": "洞底",
+          "meaning": "洞最裡面的地方"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-what-stones-did-p01-1",
+          "level": "retrieve",
+          "prompt": "石頭上有一個圓洞，要怎麼分辨是門軸磨的，還是雨水滴的？",
+          "choices": [
+            "看大小，門軸磨的比較大，雨滴的比較小",
+            "摸洞底，門軸磨的是亮的，雨滴的是粗的",
+            "看形狀，門軸磨的是圓的，雨滴的是方的",
+            "看位置，在門邊的是門軸，在牆上的是雨"
+          ],
+          "answer": 1,
+          "explanation": "紙上寫著，門軸的洞「洞底是亮的」，雨水滴的「洞底是粗的」。兩種洞都是圓的。"
+        },
+        {
+          "id": "q6-what-stones-did-p01-2",
+          "level": "infer",
+          "prompt": "牆上有一片燈燻出來的黑痕，上面寬，下面尖。燈以前掛在哪裡？",
+          "choices": [
+            "黑痕最上面、最寬的地方",
+            "黑痕的正中間，最黑的地方",
+            "看不出來，煙會到處飄",
+            "黑痕最下面、尖尖的地方"
+          ],
+          "answer": 3,
+          "explanation": "紙上說「煙往上走，越上面越寬」，所以火或燈的位置「要看黑痕的最下面」。"
+        },
+        {
+          "id": "q6-what-stones-did-p01-3",
+          "level": "infer",
+          "prompt": "為什麼「看到的」和「猜的」，中間要畫一條線？",
+          "choices": [
+            "以後的人才知道哪些確定，哪些還要再查",
+            "猜的不重要，畫了線就可以撕掉",
+            "看到的比較多，要留大一點的位置",
+            "老師傅規定，沒有畫線不能領工錢"
+          ],
+          "answer": 0,
+          "explanation": "師傅說他年輕時沒有畫線，十年以後「自己也分不出來哪些是真的」。猜的也要留著，猜錯了還要寫下為什麼錯。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那我寫看到的，你寫猜的！線我來畫，我帶了尺。",
+      "en": "I'll write what we see, and you write what we guess! I'll draw the line. I brought a ruler.",
+      "listen": "guess",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "第一塊又長又扁，中間凹下去，可是凹的地方不在正中間，偏左邊。第二塊有一個拳頭大的圓洞，你把手指頭伸進去摸，底下滑得像碗底，湊近一看，還照得出一點光。",
+      "en": "The first stone was long and flat, and it was worn down on the left side. The second one had a round hole in it. You put your finger in, and the bottom was as smooth as a bowl.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "一個是給腳踩的，一個是給門轉的。兩塊說一樣的話了，這是一個門口！",
+      "en": "One is for feet, and one is for a door. That's two stones saying the same thing. It's a doorway!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "第三塊有一片黑痕，上面寬，下面尖。第四塊是方的，朝上的那一面又平又滑。第五塊最小，中間挖了一個淺淺的圓窩，旁邊有好多短短的刮痕，三條三條排在一起。",
+      "en": "The third stone had a black mark that was wide at the top and narrow at the bottom. The fourth was square and smooth on top. The fifth was the smallest. There was a shallow bowl in it, and there were short scratches beside it, always three together.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "編號我查過了，五塊都是從同一段牆裡拆出來的。哪一塊在哪一邊，離地多高，紙上都有。……牆裡面，怎麼會有一個門口？",
+      "en": "I've checked my notes. All five came from the same part of the wall. I wrote down where each one was and how high. But what is a doorway doing inside a wall?",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "海倫叫你們站在繩子外面，自己戴好帽子走進去，用刷子把牆上的灰泥掃掉。掃著掃著，她的手停了。石頭和石頭的縫，本來都是錯開的，這裡卻直直的一條，從地上一直往上。隔一公尺半，又有一條。",
+      "en": "Helen told you to stay behind the rope. She went in alone and brushed the old plaster away. Suddenly her hand stopped. There was a straight line between the stones, all the way up from the ground. A meter and a half away, there was another one.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "砌牆的縫一定要錯開，才不會裂。會有兩條直直的縫，只有一個原因。",
+      "en": "You never put the joints of a wall in a straight line. It would crack. There's only one reason for these two.",
+      "listen": "reason",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "中間這一塊，是後來才塞起來的。",
+      "en": "The part in the middle was filled in later.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "這裡以前有一扇門！城牆上有一扇門，我住在這裡，我都不知道！",
+      "en": "There used to be a door here! I live right here, and I never knew!",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "他們把門塞起來，門檻、椅子、碗都懶得搬，全部留在肚子裡。難怪它會鼓起來。",
+      "en": "They filled in the door, and they were too lazy to move the step, the seat or the bowl. No wonder it got a fat belly.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "海倫翻開她拆牆時記的紙，拿出繩尺，在牆上把原來的位置一樣一樣找出來，量一次，念一次，再量一次。妮爾在本子中間畫了一條直直的線。左邊很快就寫滿了，右邊還是空的，因為海倫說，還不急。",
+      "en": "Helen took out her notes and found the old place of each stone on the wall. She measured everything twice and read the numbers aloud. Nil drew a straight line down the middle of the page. The left side was soon full. The right side was still empty. \"There's no hurry,\" said Helen.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "hand": "page",
+      "title": "妮爾的本子",
+      "text": "【看到的】\n\n一、兩條直縫，中間隔一公尺半。海倫推石頭的車也量了，從左輪到右輪一公尺七，過不去。\n\n二、門檻的石頭，左邊凹下去三公分，右邊幾乎沒有磨到。\n\n三、圓洞的石頭只有一塊，在左邊。右邊找過了，沒有。\n\n四、方石頭放在右邊，剛剛好，它的高度到我的膝蓋。朝上的那一面很滑。\n\n五、黑痕在右邊的牆上，在方石頭旁邊。最下面離地八十公分。海倫說，現在的街燈，都掛兩公尺以上。\n\n六、有圓窩的石頭放在地上，在方石頭的腳邊。窩裡有一圈一圈白白的水垢。\n\n七、刮痕很短，三條三條，離地很近。我把手放上去，太大了。\n\n【猜的】\n\n（海倫說，先不要寫。先去問魯夫爺爺，他八十二歲，在這裡住得最久。說不定他記得，那就不用猜了。）",
+      "glossary": [
+        {
+          "word": "水垢",
+          "meaning": "水乾掉以後，留下來的白白的東西"
+        },
+        {
+          "word": "門檻",
+          "meaning": "門口地上橫著的那一塊"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-what-stones-did-p02-1",
+          "level": "infer",
+          "prompt": "門檻只有左邊凹下去。照師傅的紙，最可能的原因是什麼？",
+          "choices": [
+            "右邊有東西擋著，大家都從左邊走",
+            "左邊的石頭比較軟，自己凹下去",
+            "下雨的時候，水都從左邊流",
+            "門從左邊轉開，把石頭磨凹了"
+          ],
+          "answer": 0,
+          "explanation": "師傅說凹的地方偏一邊，「就要想，另外一邊是不是有東西擋著」。右邊正好有一塊讓人坐的方石頭。門轉動磨出來的，是圓洞。"
+        },
+        {
+          "id": "q6-what-stones-did-p02-2",
+          "level": "infer",
+          "prompt": "有圓窩的石頭，以前最可能是做什麼的？",
+          "choices": [
+            "讓走路的人洗手",
+            "接屋頂滴下來的雨水",
+            "裝水給一隻小動物喝",
+            "放油，用來點燈"
+          ],
+          "answer": 2,
+          "explanation": "圓窩裡有「水垢」，表示裝過水；它放在地上，旁邊的刮痕「很短，三條三條，離地很近」，像是小動物的爪子。燈的黑痕在牆上，不在窩裡。"
+        },
+        {
+          "id": "q6-what-stones-did-p02-3",
+          "level": "retrieve",
+          "prompt": "從本子上，可以確定那盞燈的什麼事？",
+          "choices": [
+            "點燈的人個子很矮",
+            "它掛得比現在的街燈低很多",
+            "它是全城最亮的一盞燈",
+            "它每天晚上都點到天亮"
+          ],
+          "answer": 1,
+          "explanation": "本子上只有寫，黑痕最下面「離地八十公分」，現在的街燈「掛兩公尺以上」。其他三個都沒有寫，是猜的。"
+        },
+        {
+          "id": "q6-what-stones-did-p02-4",
+          "level": "interpret",
+          "prompt": "下面哪一句，應該寫在「猜的」那一邊？",
+          "choices": [
+            "方石頭的高度到妮爾的膝蓋",
+            "黑痕在右邊的牆上，靠近方石頭",
+            "圓洞的石頭只有一塊，在左邊",
+            "有一個人每天晚上坐在門邊等人"
+          ],
+          "answer": 3,
+          "explanation": "另外三句都是量得到、看得到的。方石頭很滑，只能猜有人常常坐，看不出是不是同一個人，也看不出他在等人。"
+        }
+      ],
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "魯夫蹲在高麗菜中間，聽妮爾從第一條念到第七條。他手上的鏟子一直沒有動，一隻蝸牛爬到他的靴子上，他也沒有發現。念完了，他搖搖頭。",
+      "en": "Rolf sat among his cabbages while Nil read him all seven lines. A snail climbed onto his boot, and he didn't notice. When she had finished, he shook his head.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "我八十二歲。我生下來的時候，牆就是牆，沒有門。我爺爺也沒有說過。",
+      "en": "I'm eighty-two. There was no door when I was born, and my grandfather never talked about one.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那就沒有人記得了。",
+      "en": "Then nobody remembers.",
+      "listen": "remembers",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "等一下。我爺爺晚上叫我回家，都站在巷子裡喊：「走左邊！走左邊！」",
+      "en": "Wait. When my grandfather called me home at night, he always shouted, \"Keep left! Keep left!\"",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "巷子那麼寬，一輛車都過得去。我問他為什麼要走左邊，他說，本來就要走左邊。",
+      "en": "The lane is wide enough for a cart. I asked him why, and he said, \"Because we always do.\"",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "因為右邊有人坐著！",
+      "en": "Because somebody was sitting on the right!",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "魯夫把鏟子插進土裡，慢慢站起來。他走到巷子裡，先走右邊，走了五步，停下來，又走到左邊去。他說他走了八十年的左邊，走右邊，肩膀會覺得怪怪的。",
+      "en": "Rolf stood up slowly and went out into the lane. He took five steps on the right side. Then he stopped and crossed over to the left. \"I've kept left for eighty years,\" he said. \"The other side feels wrong.\"",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "那個人不在了，門也不在了，大家還是讓開他的位子。這個要寫哪一邊？",
+      "en": "He's gone, and the door is gone, but people still leave room for him. Which side do I write that on?",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "我走左邊，是真的，寫左邊。為什麼走左邊，寫右邊。……晚上我也過去看看。",
+      "en": "I keep left. That's true, so write it on the left. Why I do it goes on the right. I'll come and see for myself tonight.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "先坐下來，天黑再看",
+      "text": "傍晚，海倫把五塊石頭搬到草地上，照妮爾本子上的數字，一塊一塊排好。門檻在中間，圓洞在左邊，方石頭在右邊，圓窩在方石頭的腳邊。她把自己的提燈掛在一根木頭上，離地八十公分。\n\n看起來很奇怪。沒有牆，沒有門，草地上只有一個門口的樣子。\n\n「我先猜。」柏德說，他剛掃完煙囪，臉是黑的，「燈掛這麼低，那個人一定很矮。」\n\n「也可能是他懶。」裘蒂說，「坐著就搆得到，不用站起來。」\n\n「也可能是怕風。」魯夫說，「低的地方風小。」\n\n妮爾全部寫在線的右邊，一條一條，寫完了抬起頭。「怎麼知道誰猜對？」\n\n「去坐坐看。」海倫說。\n\n妮爾在方石頭上坐下來。天越來越暗，提燈就在她的肩膀旁邊，她轉頭看燈，馬上又轉回來。「好刺眼。」她說，「坐在這裡，看不到遠的地方，反而看不清楚誰來了。」\n\n「那他把燈掛在這裡，不是為了看人。」你說。\n\n「小龍，你走過來。」海倫說，「像剛回家那樣，走進門。」\n\n小龍退到巷子另一頭，慢慢走過來。天已經全黑了。牠走到門口，低下頭，停了一下。\n\n「我看得到我的腳。」牠說。\n\n大家都往地上看。燈光貼著地面照過去，門檻的每一個高低，都有一小塊影子。左邊凹下去的地方，像一個亮亮的碗。\n\n「把燈舉高。」海倫說。\n\n你把提燈舉到頭上。門口變亮了，大家的臉都看得見了，可是門檻的影子不見了，凹下去的地方看起來是平的。小龍往前走，絆了一下。\n\n沒有人說話。你把燈掛回原來的地方，影子又出來了。\n\n「他不是要看是誰回來。」魯夫說，「他是要讓人家看路。」\n\n小龍低頭喝了一口圓窩裡的水，那是妮爾剛剛倒的。牠喝水的時候，肩膀剛好靠著方石頭，靠著妮爾的腳。\n\n「這個位子很好，」牠說，「我也會想待在這裡。」",
+      "glossary": [
+        {
+          "word": "搆得到",
+          "meaning": "伸手碰得到"
+        },
+        {
+          "word": "刺眼",
+          "meaning": "太亮，眼睛不舒服"
+        },
+        {
+          "word": "絆",
+          "meaning": "腳碰到東西，差一點跌倒"
+        }
+      ],
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "第二天早上，海倫站在牆前面，手叉著腰。城牆一定要補起來，不能留洞，這是規定，也是為了大家好。她看看石頭，又看看那兩條直直的縫，想了很久。",
+      "en": "The next morning, Helen stood in front of the wall with her hands on her hips. The hole had to be closed. That was the rule, and it was a good one. She looked at the stones and at the two straight lines for a long time.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "門不能開，可是我可以讓人看得出來，這裡有過一扇門。",
+      "en": "I can't open the door again. But I can let people see that there was one.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "shipwright",
+      "text": "兩條直縫留著，中間用顏色淺的石頭。門檻放在最底下，凹的那一面朝外。",
+      "en": "I'll keep the two straight lines and use lighter stones in between. The step goes at the bottom, with the worn side out.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "choice",
+      "prompt": "方石頭和圓窩不必塞回牆裡了。海倫問你，要怎麼放？",
+      "options": [
+        {
+          "text": "放在原來的位子，靠著牆的右邊",
+          "next": "e05a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "stones-old-place"
+            }
+          ]
+        },
+        {
+          "text": "先問問住在這條巷子的人",
+          "next": "e05b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "stones-ask-lane"
+            }
+          ]
+        }
+      ]
+    },
+    "e05a": {
+      "type": "narration",
+      "text": "方石頭搬回門的右邊，圓窩放在它的腳邊。石頭剛放好，妮爾還沒有坐下去，一隻不知道從哪裡來的黃狗就走過來，喝了兩口水，趴在旁邊睡著了，好像這個位子一直是牠的。",
+      "en": "The square stone went back to the right side of the door, with the bowl at its foot. Before Nil could sit down, a yellow dog came out of nowhere. It drank some water, lay down and fell asleep, as if it had always slept there.",
+      "next": "e06"
+    },
+    "e05b": {
+      "type": "narration",
+      "text": "巷子裡的人來了十幾個，每個人都有意見。說到最後，大家要的都一樣：放在右邊，靠著牆。魯夫說，不然他走左邊走了八十年，不是白走了嗎？一隻黃狗不等他們說完，先去喝了兩口水。",
+      "en": "More than ten people came, and they all had something to say. In the end, they all wanted the same thing. It should go on the right, against the wall. \"Or why have I kept left for eighty years?\" said Rolf. A yellow dog didn't wait. It was already drinking.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "妮爾在木板上寫了三行字。第一行是看到的，第二行是猜的。寫到第三行，她停下來。她說師傅的紙上只有兩邊，可是還有一種，不是看到的，也不是猜的，她不知道要寫在哪裡。",
+      "en": "Nil wrote on a wooden board. The first line was what they had seen, and the second was what they had guessed. Then she stopped. \"There's a third kind,\" she said, \"and I don't know where to put it.\"",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "他叫什麼名字，我們不知道。這個要不要寫？",
+      "en": "We don't know his name. Should I write that down?",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "要寫。寫「不知道」，後面留大一點。以後有人知道了，才有地方可以填。",
+      "en": "Yes. Write \"We don't know,\" and leave a lot of space. If anyone finds out, they'll need somewhere to put it.",
+      "listen": "space",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "還要寫他的狗。牠喝水都喝得很乾淨。……我聞得出來，是狗。這個可以寫左邊嗎？",
+      "en": "Write about his dog, too. It always finished its water. I can smell that it was a dog. Does that go on the left?",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "你聞到的，只有你聞得到。……先寫右邊，等我也聞到，再搬過去。",
+      "en": "You're the only one who can smell it. I'll put it on the right. When I can smell it, too, I'll move it.",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "narration",
+      "text": "那天晚上下了一點雨，巷子裡黑黑的。魯夫從菜圃回來，走到牆邊，看見右邊的方石頭上放著一盞提燈，不知道是誰先點的，低低的，照著地上的水窪。他繞過去，走左邊，一腳也沒有踩溼。",
+      "en": "It rained a little that night, and the lane was dark. When Rolf came home, someone had left a lamp on the square stone. It was very low, and it shone on the puddles. He kept left, and his feet stayed dry.",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "ending",
+      "endingId": "keep-left",
+      "title": "城牆上留著一扇門的樣子",
+      "entry": "城牆裡有五塊不像城牆的石頭。照海倫師傅的方法看，一塊是腳踩的，一塊是門軸轉的，一塊燻過燈，一塊給人坐，一塊裝水給小動物喝。這裡有過一扇門，右邊的石頭坐得滑滑的。燈為什麼掛得那麼低？大家試了一晚，猜是要照亮別人的腳。魯夫走了八十年的左邊，也許是在讓那個位子。那個人的名字不知道，木板上留了空白。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "court-carrots"
+        }
+      ]
+    }
+  }
+}

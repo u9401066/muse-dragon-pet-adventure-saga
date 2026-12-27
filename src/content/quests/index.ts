@@ -167,6 +167,7 @@ import q3AlwaysEast from './q3-always-east.json';
 import q3BackwardKnot from './q3-backward-knot.json';
 import q3BigBear from './q3-big-bear.json';
 import q3BlackGrain from './q3-black-grain.json';
+import q3BoardInTheWall from './q3-board-in-the-wall.json';
 import q3CheapRope from './q3-cheap-rope.json';
 import q3CoughSong from './q3-cough-song.json';
 import q3CrabSchool from './q3-crab-school.json';
@@ -200,6 +201,7 @@ import q3HatNotLost from './q3-hat-not-lost.json';
 import q3HeldHand from './q3-held-hand.json';
 import q3HideTheBoot from './q3-hide-the-boot.json';
 import q3HighSill from './q3-high-sill.json';
+import q3HoleInTheRoof from './q3-hole-in-the-roof.json';
 import q3HomeThreeTimes from './q3-home-three-times.json';
 import q3HonestNeedle from './q3-honest-needle.json';
 import q3HoneyAtBottom from './q3-honey-at-bottom.json';
@@ -260,6 +262,7 @@ import q3WindCakes from './q3-wind-cakes.json';
 import q3WindNames from './q3-wind-names.json';
 import q4AskTheCaptain from './q4-ask-the-captain.json';
 import q4BellCompany from './q4-bell-company.json';
+import q4BorrowedEmbers from './q4-borrowed-embers.json';
 import q4BottledFog from './q4-bottled-fog.json';
 import q4BoxDelivers from './q4-box-delivers.json';
 import q4CaptainFish from './q4-captain-fish.json';
@@ -395,6 +398,7 @@ import q5NoSuchPlace from './q5-no-such-place.json';
 import q5NobodyCrosses from './q5-nobody-crosses.json';
 import q5NotForSale from './q5-not-for-sale.json';
 import q5NotOneMissing from './q5-not-one-missing.json';
+import q5NumbersOnThePost from './q5-numbers-on-the-post.json';
 import q5OneKnot from './q5-one-knot.json';
 import q5OneMoreHandful from './q5-one-more-handful.json';
 import q5OneSmallDot from './q5-one-small-dot.json';
@@ -467,6 +471,7 @@ import q6GarlicSprout from './q6-garlic-sprout.json';
 import q6GlennAsleep from './q6-glenn-asleep.json';
 import q6GoatShed from './q6-goat-shed.json';
 import q6HalfBurnt from './q6-half-burnt.json';
+import q6HammerClapping from './q6-hammer-clapping.json';
 import q6HeaveHo from './q6-heave-ho.json';
 import q6HenInTheHall from './q6-hen-in-the-hall.json';
 import q6HeyAfu from './q6-hey-afu.json';
@@ -527,6 +532,7 @@ import q6TwoSchools from './q6-two-schools.json';
 import q6TwoSuppers from './q6-two-suppers.json';
 import q6VerseByTheWell from './q6-verse-by-the-well.json';
 import q6WalkStraight from './q6-walk-straight.json';
+import q6WhatStonesDid from './q6-what-stones-did.json';
 import q6WhoIsInTheMiddle from './q6-who-is-in-the-middle.json';
 import q6WhoseSnow from './q6-whose-snow.json';
 import q7AfraidOfDark from './q7-afraid-of-dark.json';
@@ -764,6 +770,7 @@ export const files: readonly unknown[] = [
   q3BackwardKnot,
   q3BigBear,
   q3BlackGrain,
+  q3BoardInTheWall,
   q3CheapRope,
   q3CoughSong,
   q3CrabSchool,
@@ -797,6 +804,7 @@ export const files: readonly unknown[] = [
   q3HeldHand,
   q3HideTheBoot,
   q3HighSill,
+  q3HoleInTheRoof,
   q3HomeThreeTimes,
   q3HonestNeedle,
   q3HoneyAtBottom,
@@ -857,6 +865,7 @@ export const files: readonly unknown[] = [
   q3WindNames,
   q4AskTheCaptain,
   q4BellCompany,
+  q4BorrowedEmbers,
   q4BottledFog,
   q4BoxDelivers,
   q4CaptainFish,
@@ -992,6 +1001,7 @@ export const files: readonly unknown[] = [
   q5NobodyCrosses,
   q5NotForSale,
   q5NotOneMissing,
+  q5NumbersOnThePost,
   q5OneKnot,
   q5OneMoreHandful,
   q5OneSmallDot,
@@ -1064,6 +1074,7 @@ export const files: readonly unknown[] = [
   q6GlennAsleep,
   q6GoatShed,
   q6HalfBurnt,
+  q6HammerClapping,
   q6HeaveHo,
   q6HenInTheHall,
   q6HeyAfu,
@@ -1124,6 +1135,7 @@ export const files: readonly unknown[] = [
   q6TwoSuppers,
   q6VerseByTheWell,
   q6WalkStraight,
+  q6WhatStonesDid,
   q6WhoIsInTheMiddle,
   q6WhoseSnow,
   q7AfraidOfDark,

@@ -7406,3 +7406,215 @@
 - 立繪：neutral、smile
 - 地圖：不用，只有說話時的立繪
 - 外觀：`a round-faced medieval pancake seller of about forty, flour on his chin, short black hair, ochre tunic with high rolled sleeves, floury apron, wooden spatula, storybook style`
+
+## 長明城三個新城區的新人物（16 人）
+
+南門市集、東門街、城根，2026-12-27。十六個人都還沒有圖，先用通用外貌頂著。畫好以後照代號放，`src/ui/art.ts` 已經登記，不用改程式。奧拉夫、奈達用現有的圖。只提到名字、不必畫的人：朵芙、桃莉、梅西、崔伊、戴格、瑞娜、潔恩、布蘭登。
+
+### 寶琳 `pauline`
+
+南門市集雜貨攤的老闆。四十四歲，女，1.62 公尺。
+
+- 臉與髮：寬臉，濃眉，深棕色頭髮用布條綁起來
+- 衣著：暗紅色厚裙，圍裙上有八個口袋
+- 隨身物：一串鑰匙和一個漏斗
+- 姿態與脾氣：手很快，一面說話一面把東西排整齊
+- 關係：外公是挑貨的人
+- 立繪：neutral、smile、surprised
+- 地圖：要
+- 外觀：`a brisk medieval general-goods stall woman of forty-four, broad face, thick eyebrows, dark brown hair tied with a strip of cloth, dark red wool dress, apron with many pockets, a ring of keys and a tin funnel at her belt`
+
+### 南恩 `nan`
+
+看公秤的人。五十八歲，女，1.58 公尺。
+
+- 臉與髮：長臉，灰白短髮，眼睛細細的
+- 衣著：灰色長袍，袖子用繩子綁住
+- 隨身物：一個小銅砝碼
+- 姿態與脾氣：話少，盯著別人的手看
+- 關係：在公秤旁邊站了十九年
+- 立繪：neutral、gentle
+- 地圖：要
+- 外觀：`a watchful medieval keeper of the public scale, woman of fifty-eight, long face, short grey hair, narrow sharp eyes, plain grey robe with sleeves tied back by cord, holding a small brass weight`
+
+### 提姆 `tim`
+
+替大家跑腿的男孩。十歲，男，1.36 公尺。
+
+- 臉與髮：瘦臉，雀斑，沙色頭髮亂亂的
+- 衣著：補過的綠色短上衣，綁腿
+- 隨身物：一個斜揹的布袋，三個小鈴鐺
+- 姿態與脾氣：站不住，說話像在跑步
+- 關係：市集的狗都認識他
+- 立繪：neutral、smile、surprised
+- 地圖：要（會走路）
+- 外觀：`a restless medieval errand boy of ten, thin freckled face, messy sandy hair, patched green tunic, leg wraps, cloth satchel across the shoulder with three tiny bells`
+
+### 戈登 `gordon`
+
+長棚的管理人。七十一歲，男，1.66 公尺。
+
+- 臉與髮：圓臉，頭頂光光的，白鬍子短短的
+- 衣著：土黃色背心，長圍裙
+- 隨身物：一把長掃把
+- 姿態與脾氣：慢慢的，愛說從前的事
+- 關係：媽媽從前在長棚賣雞蛋
+- 立繪：neutral、gentle、surprised
+- 地圖：要
+- 外觀：`an elderly medieval market-hall caretaker of seventy-one, round face, bald crown, short white beard, ochre vest, long apron, leaning on a long broom`
+
+### 漢森 `hansen`
+
+停車場的人。三十九歲，男，1.80 公尺。
+
+- 臉與髮：方臉，黑色短髮，下巴有一道凹
+- 衣著：藍灰色厚上衣，高筒靴
+- 隨身物：兩面小旗子
+- 姿態與脾氣：聲音很大，對馬比對人溫柔
+- 關係：管停車場十年
+- 立繪：neutral、smile
+- 地圖：要
+- 外觀：`a tall medieval wagon-yard attendant of thirty-nine, square face with a cleft chin, short black hair, blue-grey thick tunic, high boots, holding two small plain flags`
+
+### 柏妮 `bernie`
+
+染坊的老闆。四十七歲，女，1.67 公尺。
+
+- 臉與髮：長臉，黑髮夾著白髮，盤在後面
+- 衣著：白色厚裙，上面都是藍色的印子
+- 隨身物：一根長木棍；兩隻手到手肘都是藍的
+- 姿態與脾氣：對布很溫柔，對亂摸的手很兇
+- 關係：女兒會畫花樣
+- 立繪：neutral、smile、surprised
+- 地圖：要
+- 外觀：`a medieval indigo dyer woman of forty-seven, long face, black hair with grey strands in a low bun, off-white heavy dress splashed with indigo, both hands and forearms stained blue, holding a long wooden stirring pole`
+
+### 蓓絲 `bess-gran`
+
+餅鋪的阿嬤。六十九歲，女，1.52 公尺。
+
+- 臉與髮：臉圓圓的，紅紅的，白頭髮用巾子包起來
+- 衣著：米色長裙，圍裙鼓鼓的
+- 隨身物：一根擀麵棍
+- 姿態與脾氣：愛請人吃東西，算數很快
+- 關係：在東門街烤了二十六年的餅
+- 立繪：neutral、smile、surprised、gentle
+- 地圖：要
+- 外觀：`a plump rosy medieval baker grandmother of sixty-nine, white hair under a cream headscarf, cream long dress, floury apron, holding a rolling pin`
+
+### 尤金 `eugene`
+
+補鞋的人。五十三歲，男，1.70 公尺。
+
+- 臉與髮：窄臉，棕色鬍子，眼鏡掛在鼻尖
+- 衣著：皮圍裙，深棕色上衣
+- 隨身物：一把小鎚，嘴角咬著兩根線
+- 姿態與脾氣：先看你的鞋，再看你的臉
+- 關係：被奧拉夫叫去掄大鎚
+- 立繪：neutral、surprised、smile
+- 地圖：要
+- 外觀：`a medieval cobbler of fifty-three, narrow face, brown beard, round spectacles low on his nose, dark brown tunic, leather apron, small shoe hammer in hand`
+
+### 諾兒 `noelle`
+
+住四層屋的女孩。九歲，女，1.30 公尺。
+
+- 臉與髮：圓臉，兩條黑辮子，缺一顆虎牙
+- 衣著：藍色圍裙洋裝，襪子一高一低
+- 隨身物：一條跳繩
+- 姿態與脾氣：大方，愛當裁判
+- 關係：有兩個妹妹，住第三層
+- 立繪：neutral、smile、surprised
+- 地圖：要
+- 外觀：`a lively medieval girl of nine, round face, two black braids, one missing canine tooth, faded blue pinafore dress, mismatched socks, holding a skipping rope`
+
+### 魯夫 `rolf`
+
+在城堡遺蹟裡種菜的老人。八十二歲，男，1.60 公尺。
+
+- 臉與髮：瘦瘦的，背彎，白眉毛很長
+- 衣著：褐色舊上衣，膝蓋兩塊補丁
+- 隨身物：一把小鏟子
+- 姿態與脾氣：講話慢，跟羊吵架
+- 關係：一輩子住在城根
+- 立繪：neutral、gentle、surprised
+- 地圖：要
+- 外觀：`a bent thin medieval gardener of eighty-two, long white eyebrows, weathered kind face, old brown tunic with patched knees, holding a small trowel`
+
+### 海倫 `helen`
+
+修城牆的石匠。四十一歲，女，1.74 公尺。
+
+- 臉與髮：寬肩膀，短短的紅棕色頭髮，臉上有石粉
+- 衣著：灰色厚上衣，皮手套
+- 隨身物：一把抹刀，一把短鎚
+- 姿態與脾氣：站得穩，先想再說
+- 關係：師傅留給她一張紙
+- 立繪：neutral、determined、gentle、surprised
+- 地圖：要
+- 外觀：`a sturdy medieval stonemason woman of forty-one, broad shoulders, short auburn hair, stone dust on her cheeks, thick grey tunic, leather gloves, trowel and short mallet in her belt`
+
+### 妮爾 `nell`
+
+數煙囪的女孩。十歲，女，1.35 公尺。
+
+- 臉與髮：尖下巴，棕色短髮，鼻子上有煙灰
+- 衣著：土綠色上衣，短斗篷
+- 隨身物：一本小簿子和半截炭筆
+- 姿態與脾氣：認真，什麼都要數
+- 關係：每天記下城根哪一家在冒煙
+- 立繪：neutral、smile、surprised、sad
+- 地圖：要（會走路）
+- 外觀：`an earnest medieval girl of ten, pointed chin, short brown hair, a smudge of soot on her nose, moss-green tunic, short cape, hugging a small notebook with a charcoal stub`
+
+### 裘蒂 `judy`
+
+舊貨鋪的老闆。五十歲，女，1.60 公尺。
+
+- 臉與髮：高顴骨，捲捲的灰棕色頭髮
+- 衣著：好幾件舊衣服疊著穿，顏色都不一樣
+- 隨身物：一條擦東西的布
+- 姿態與脾氣：看到舊東西眼睛就亮
+- 關係：城根最晚搬來的人之一
+- 立繪：neutral、smile、surprised
+- 地圖：要
+- 外觀：`a medieval second-hand shopkeeper woman of fifty, high cheekbones, curly grey-brown hair, layered mismatched old garments in warm colors, polishing cloth in hand`
+
+### 柏德 `burt`
+
+掃煙囪的人。三十三歲，男，1.68 公尺。
+
+- 臉與髮：瘦臉，臉上永遠有一塊黑
+- 衣著：黑灰色上衣，脖子上綁溼布
+- 隨身物：一把長長的圓刷子
+- 姿態與脾氣：愛笑，會跟鳥說話
+- 關係：替空屋看煙囪
+- 立繪：neutral、smile
+- 地圖：要
+- 外觀：`a cheerful medieval chimney sweep of thirty-three, lean soot-smudged face, dark grey clothes, damp cloth tied around his neck, long round brush over the shoulder`
+
+### 貝蒂 `betty`
+
+剛搬進空屋的媽媽。三十四歲，女，1.65 公尺。
+
+- 臉與髮：瓜子臉，栗色頭髮綁低馬尾
+- 衣著：補過的帆布外套，深色長裙
+- 隨身物：一根很粗的針
+- 姿態與脾氣：客氣，手停不下來
+- 關係：從前補船帆，現在縫帳篷；傑可的媽媽
+- 立繪：neutral、gentle、smile
+- 地圖：要
+- 外觀：`a medieval sailmaker mother of thirty-four, oval face, chestnut hair in a low ponytail, patched canvas jacket, dark long skirt, thick needle and thread tucked in her collar`
+
+### 傑可 `jacko`
+
+貝蒂的兒子。七歲，男，1.18 公尺。
+
+- 臉與髮：圓臉，栗色頭髮蓋住耳朵
+- 衣著：太大的灰色毛衣，靴子也太大
+- 隨身物：沒有
+- 姿態與脾氣：怕冷，話不多，看得很仔細
+- 關係：貝蒂的兒子
+- 立繪：neutral、surprised、smile
+- 地圖：要
+- 外觀：`a shy medieval boy of seven, round face, chestnut hair over his ears, oversized grey knitted sweater, oversized boots, holding his own elbows against the cold`

@@ -1,0 +1,610 @@
+{
+  "id": "everlight-oldwall",
+  "name": "城根",
+  "grade": 3,
+  "term": "first",
+  "seq": 10,
+  "story": "ch-g0-last-line",
+  "ward": "everlight",
+  "after": "ch-g0-last-line",
+  "epigraph": "牆很老了，牆腳下的菜是今年的",
+  "spawn": [
+    30,
+    17
+  ],
+  "lamp": [
+    14,
+    19
+  ],
+  "exits": [
+    {
+      "at": [
+        33,
+        17
+      ],
+      "dir": "east",
+      "label": "往東，回長明城的大街",
+      "to": "everlight"
+    }
+  ],
+  "beats": [],
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTHHHHHHHHTTTTTTHHHHHHHHTTTTTTTT",
+    "TTTTHHHHHHHHTTTTTTHHHHHHHHTTTTTTTT",
+    "TTTTHHHHHHHHTTTTTTHHHHHHHHTTTTTTTT",
+    "TTTTHHHHHHHHTTTTTTHHHHHHHHTTTTTTTT",
+    "TT==============================TT",
+    "TT==============================TT",
+    "TTT==.........T==T..........==TTTT",
+    "TTT==TTTTTTTTTT==T..........==TTTT",
+    "TTT==TTTTTTTTTT==T..........==TTTT",
+    "TTT==TTTTTTTTTT==TTTTTTTTTTT==TTTT",
+    "TTT==TTTTTTTTTT==TTTTTTTTTTT==TTTT",
+    "TTT==HHHTHHHTTT==TTTHHHTHHHT==TTTT",
+    "TTT==HHHTHHHTTT==TTTHHHTHHHT==TTTT",
+    "TTT===============================",
+    "TTT===============================",
+    "TTT==..........==...........==TTTT",
+    "TTT==..........==...........==TTTT",
+    "TTT==THHHHHH...==TTTTTTTTTTT==TTTT",
+    "TTT==THHHHHH...==TTTTTTTTTTT==TTTT",
+    "TTT==THHHHHH...==TTTTTTTTTTT==TTTT",
+    "TTT==THHHHHH...==TTTTTTTTTTT==TTTT",
+    "TTT==THHHHHH...==TTTTTTTTTTT==TTTT",
+    "TTT==..........==TTHHHTHHHTT==HHHT",
+    "TTT==..........==TTHHHTHHHTT==HHHT",
+    "TTT==============================T",
+    "TTT==============================T",
+    "TTTTT.......................TTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "objects": [
+    {
+      "id": "wall-row-west",
+      "kind": "building",
+      "sprite": "ruin-wall",
+      "name": "牆腳的矮屋",
+      "at": [
+        4,
+        4
+      ],
+      "size": [
+        8,
+        4
+      ],
+      "talk": [
+        "一整排矮屋靠著舊城牆，牆就是它們的後牆。冬天牆擋著風，夏天石頭涼涼的，貓都趴在牆頭上睡覺。",
+        "屋頂比城牆矮好多。要是站在城牆上往下看，看到的全是煙囪。"
+      ]
+    },
+    {
+      "id": "wall-row-east",
+      "kind": "building",
+      "sprite": "ruin-wall",
+      "name": "補過的城牆",
+      "at": [
+        18,
+        4
+      ],
+      "size": [
+        8,
+        4
+      ],
+      "talk": [
+        "這一段牆什麼顏色的石頭都有，黑的、灰的、黃的，大大小小擠在一起。沒有兩塊一樣，可是沒有一塊會搖。",
+        "牆縫裡長出一棵小樹。海倫說，根還細，先不要拔，她每天來看一次。"
+      ]
+    },
+    {
+      "id": "keep-garden",
+      "kind": "building",
+      "sprite": "ruin-keep",
+      "name": "長菜的城堡",
+      "at": [
+        6,
+        21
+      ],
+      "size": [
+        6,
+        5
+      ],
+      "talk": [
+        "屋頂早就沒有了，太陽直直照進來。從前的大廳種高麗菜，從前的廚房種蘿蔔。",
+        "最高的一扇窗子上爬著南瓜藤，結了一顆南瓜。沒有人知道要怎麼拿下來。"
+      ]
+    },
+    {
+      "id": "quiet-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "關著窗的屋子",
+      "at": [
+        19,
+        26
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "窗板關得好好的，門前的石階掃得很乾淨。沒有人住，鄰居還是輪流來掃。"
+      ],
+      "door": {
+        "at": [
+          20,
+          27
+        ],
+        "to": "quiet-room",
+        "label": "推開門看看"
+      }
+    },
+    {
+      "id": "odds-shop",
+      "kind": "building",
+      "sprite": "house",
+      "name": "裘蒂的舊貨鋪",
+      "at": [
+        20,
+        15
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "門口堆著椅子腳、壺蓋和一隻木馬。牌子上寫著：「缺了一塊的，都有人在找另外一塊。」"
+      ]
+    },
+    {
+      "id": "sweep-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "掃煙囪人家",
+      "at": [
+        9,
+        15
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "牆是白的，門是黑的。柏德回家的時候都用同一隻手推門，所以黑的只有右半邊。"
+      ]
+    },
+    {
+      "id": "empty-a",
+      "kind": "building",
+      "sprite": "house",
+      "name": "沒有人住的屋子",
+      "at": [
+        24,
+        15
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "門上了閂。門縫塞著一把乾掉的薄荷，是鄰居放的，屋子裡才不會有霉味。"
+      ]
+    },
+    {
+      "id": "empty-b",
+      "kind": "building",
+      "sprite": "house",
+      "name": "空著的矮屋",
+      "at": [
+        23,
+        26
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "窗臺上的花盆還有土，沒有花。有人每次下雨前，都把花盆搬進屋簷底下。"
+      ]
+    },
+    {
+      "id": "goat-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "養羊人家",
+      "at": [
+        5,
+        15
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "羊站在屋頂上吃草。屋頂的草長得比院子裡的好，羊早就知道了。"
+      ]
+    },
+    {
+      "id": "bean-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "晒豆子的人家",
+      "at": [
+        30,
+        26
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "屋頂上鋪著一張草蓆，晒著紅的、白的、花的豆子。太陽走到哪裡，草蓆就跟著移到哪裡。"
+      ]
+    },
+    {
+      "id": "rolf",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "魯夫",
+      "at": [
+        13,
+        23
+      ],
+      "talk": [
+        "我種菜的地方，從前是一座城堡的大廳。誰蓋的？不知道。我只知道這裡的土很好，蘿蔔長得跟我的手臂一樣長。",
+        "羊來過一次，吃了半排。第二天牠又來了，我就在邊邊多種了一排，寫上：「羊的」。"
+      ]
+    },
+    {
+      "id": "helen",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "海倫",
+      "at": [
+        22,
+        11
+      ],
+      "talk": [
+        "我修城牆。一天修一個人躺下來那麼長，修到冬天，剛好修到那棵樹。",
+        "你敲敲看，聲音清清脆脆的石頭是好的，聲音悶悶的，裡面有裂縫。人不可以這樣敲喔。"
+      ]
+    },
+    {
+      "id": "nil",
+      "kind": "npc",
+      "sprite": "girl",
+      "name": "妮爾",
+      "at": [
+        18,
+        20
+      ],
+      "talk": [
+        "我在數有幾間屋子的煙囪在冒煙。昨天十一間，今天十二間！多的那一間，是柏德把溼木頭放進去了，嗆得他跑出來。",
+        "晚上我從窗戶也會數一次。有燈的，我就在心裡說晚安。沒有燈的也說，只是說小聲一點。"
+      ],
+      "path": [
+        [
+          26,
+          20
+        ]
+      ]
+    },
+    {
+      "id": "jodie",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "裘蒂",
+      "at": [
+        23,
+        19
+      ],
+      "talk": [
+        "新的東西我不賣，新的東西還沒有故事。這把椅子坐過三個當阿公的人，一點也不搖。",
+        "有人來找一個壺蓋，找了四年。我說我這裡有，他還不相信。蓋上去的時候，叩一聲，剛剛好。"
+      ],
+      "shop": "old-wall"
+    },
+    {
+      "id": "birk",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "柏德",
+      "at": [
+        9,
+        19
+      ],
+      "talk": [
+        "我掃煙囪。臉黑沒有關係，肺不可以黑，所以我一定綁著溼布。",
+        "住人的煙囪有黑灰，沒有人住的煙囪有鳥窩。鳥窩我不掃，等小鳥飛走再說。"
+      ]
+    },
+    {
+      "id": "wall-well",
+      "kind": "clue",
+      "sprite": "well",
+      "name": "城根的井",
+      "at": [
+        18,
+        19
+      ],
+      "talk": [
+        "井邊放著三個不一樣大的桶子，一個給大人，一個給小孩，最小的那個給羊。"
+      ]
+    },
+    {
+      "id": "stone-pile",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "等著用的石頭",
+      "at": [
+        25,
+        11
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "talk": [
+        "海倫把石頭分成三堆：可以用的、要再敲一敲的，還有她自己也說不出來的。第三堆最小，可是她看得最久。"
+      ]
+    },
+    {
+      "id": "wall-ladder",
+      "kind": "clue",
+      "sprite": "ladder",
+      "name": "靠著牆的梯子",
+      "at": [
+        20,
+        10
+      ],
+      "talk": [
+        "梯子綁在牆上的鐵環裡，不會滑。第三格纏著布條，海倫每天在那一格休息。"
+      ]
+    },
+    {
+      "id": "odd-wall",
+      "kind": "clue",
+      "sprite": "layer-wall",
+      "name": "露出來的牆心",
+      "at": [
+        24,
+        10
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "talk": [
+        "外面一層拆掉了，看得見裡面的石頭。海倫用粉筆在牆上畫了五個圈，每個圈旁邊都寫著號碼和高度。"
+      ]
+    },
+    {
+      "id": "patch-cabbage",
+      "kind": "clue",
+      "sprite": "trace-plot-cabbage-3",
+      "name": "高麗菜圃",
+      "at": [
+        12,
+        21
+      ],
+      "talk": [
+        "四顆高麗菜排得很整齊。最大的那一顆葉子上，有一個一口咬下去的形狀，不是人咬的。"
+      ]
+    },
+    {
+      "id": "patch-radish",
+      "kind": "clue",
+      "sprite": "trace-plot-radish-3",
+      "name": "蘿蔔圃",
+      "at": [
+        12,
+        25
+      ],
+      "talk": [
+        "蘿蔔把白白的肩膀露在土外面。魯夫說，這樣是可以拔了；妮爾說，它們是探頭出來看。"
+      ]
+    },
+    {
+      "id": "patch-goat",
+      "kind": "clue",
+      "sprite": "trace-plot-scallion-2",
+      "name": "羊的那一排",
+      "at": [
+        14,
+        25
+      ],
+      "talk": [
+        "木牌上寫著「羊的」。羊不識字，還是只吃這一排。魯夫很得意，說是他字寫得好。"
+      ]
+    },
+    {
+      "id": "road-anvil",
+      "kind": "clue",
+      "sprite": "anvil",
+      "name": "路砧",
+      "at": [
+        27,
+        11
+      ],
+      "talk": [
+        "海倫磨鑿子用的鐵砧，旁邊放著水桶和磨石。她說，工具鈍了還硬要敲，手會先壞掉。"
+      ],
+      "forge": true
+    },
+    {
+      "id": "wall-lamp",
+      "kind": "clue",
+      "sprite": "lamp-lit",
+      "name": "牆角的燈",
+      "at": [
+        14,
+        16
+      ],
+      "talk": [
+        "這盞燈照著三條小路。爸爸說，城根的燈他都多加半勺油，因為這裡的屋子，亮的比較少。"
+      ]
+    },
+    {
+      "id": "odd-pile",
+      "kind": "clue",
+      "sprite": "trace-borrowed-chairs",
+      "name": "舊貨堆",
+      "at": [
+        24,
+        19
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "talk": [
+        "一張搖椅、一個矮凳、一個桶子，都等著人來帶走。搖椅上綁著一條藍布，表示已經有人喜歡它了，正在回家問媽媽。"
+      ]
+    },
+    {
+      "id": "goat-fence",
+      "kind": "clue",
+      "sprite": "fence",
+      "name": "擋羊的柵欄",
+      "at": [
+        12,
+        30
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "talk": [
+        "柵欄修了七次。羊每次都從最左邊那一根旁邊擠出去，所以那裡乾脆做了一扇小門。"
+      ]
+    },
+    {
+      "id": "step-stones",
+      "kind": "clue",
+      "sprite": "detail-sill-bench",
+      "name": "牆腳的石凳",
+      "at": [
+        6,
+        10
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "talk": [
+        "長長的石頭放在太陽底下，中午會熱熱的。三隻貓、一個老人，誰先來誰坐。"
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "quiet-room",
+      "name": "關著窗的屋子",
+      "rows": [
+        "WWWWWWWWWWWW",
+        "WWWWWWWWWWWW",
+        "W__________W",
+        "W__________W",
+        "W__________W",
+        "W__________W",
+        "W__________W",
+        "W__________W",
+        "WWWWWWDWWWWW"
+      ],
+      "spawn": [
+        6,
+        7
+      ],
+      "door": [
+        6,
+        8
+      ],
+      "objects": [
+        {
+          "id": "quiet-hearth",
+          "kind": "clue",
+          "sprite": "hearth",
+          "name": "冷掉的爐子",
+          "at": [
+            4,
+            2
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "talk": [
+            "爐子掃得很乾淨，一點灰也沒有。旁邊放著三根劈好的木柴，用繩子綁著，好像隨時可以點火。"
+          ]
+        },
+        {
+          "id": "quiet-table",
+          "kind": "clue",
+          "sprite": "table",
+          "name": "擦過的桌子",
+          "at": [
+            6,
+            5
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "talk": [
+            "桌面上有刀痕、杯子的圓印，還有一小塊蠟。有人在這裡吃過很多頓晚餐。"
+          ]
+        },
+        {
+          "id": "quiet-bed",
+          "kind": "clue",
+          "sprite": "bed",
+          "name": "捲起來的床墊",
+          "at": [
+            9,
+            3
+          ],
+          "size": [
+            1,
+            2
+          ],
+          "talk": [
+            "床墊捲得緊緊的，用布條綁好，才不會被老鼠咬。"
+          ]
+        },
+        {
+          "id": "quiet-shelf",
+          "kind": "clue",
+          "sprite": "detail-home-shelf",
+          "name": "空架子",
+          "at": [
+            2,
+            2
+          ],
+          "talk": [
+            "架子上一個杯子也沒有，只留下幾圈淺淺的印子。最大的那一圈，是放湯鍋的地方。"
+          ]
+        },
+        {
+          "id": "quiet-window",
+          "kind": "clue",
+          "sprite": "trace-window-hat",
+          "name": "窗邊的帽子",
+          "at": [
+            8,
+            2
+          ],
+          "talk": [
+            "一頂舊草帽掛在窗邊。灰塵不多，鄰居來掃地的時候，大概連帽子也一起撢過了。"
+          ]
+        }
+      ]
+    }
+  ]
+}

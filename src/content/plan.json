@@ -9,11 +9,11 @@
     "fights": 21,
     "questions": 362
    },
-   "sides": 135,
+   "sides": 137,
    "side": {
-    "chars": 398470,
+    "chars": 403288,
     "fights": 17,
-    "questions": 608
+    "questions": 614
    },
    "books": 28,
    "terms": [
@@ -284,11 +284,11 @@
     "fights": 11,
     "questions": 195
    },
-   "sides": 89,
+   "sides": 90,
    "side": {
-    "chars": 280822,
+    "chars": 283368,
     "fights": 24,
-    "questions": 347
+    "questions": 351
    },
    "books": 0,
    "terms": [
@@ -534,11 +534,11 @@
     "fights": 16,
     "questions": 415
    },
-   "sides": 132,
+   "sides": 133,
    "side": {
-    "chars": 437323,
+    "chars": 440598,
     "fights": 20,
-    "questions": 657
+    "questions": 663
    },
    "books": 28,
    "terms": [
@@ -787,11 +787,11 @@
     "fights": 19,
     "questions": 260
    },
-   "sides": 81,
+   "sides": 83,
    "side": {
-    "chars": 366585,
+    "chars": 373738,
     "fights": 24,
-    "questions": 440
+    "questions": 454
    },
    "books": 0,
    "terms": [

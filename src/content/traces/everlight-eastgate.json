@@ -1,0 +1,219 @@
+{
+  "zone": "everlight-eastgate",
+  "by": "kingdom",
+  "stages": [
+    {
+      "share": 0,
+      "text": "招牌上的字淡了，這條街的人照樣走得到。聞到鐵味是打鐵鋪，聞到餅味是餅鋪，踩到藍色的水，就是染坊。",
+      "see": [
+        "每一家的門口都貼著手寫的紙",
+        "晒衣繩上掛滿了床單",
+        "有兩個人為了誰先裝水在吵架",
+        "巷子裡的貓都很胖"
+      ]
+    },
+    {
+      "share": 0.34,
+      "text": "染坊的人把招牌重新染了一次，染得太藍，字更看不清楚了。大家說，這樣也很好認。",
+      "see": [
+        "新的木屑堆在桶匠門口",
+        "四層屋的樓梯換了兩格",
+        "小孩在井邊跳格子",
+        "餅鋪前面有人在等第二爐"
+      ]
+    },
+    {
+      "share": 0.67,
+      "text": "外地來的人在巷子裡迷路，問了三個人，三個人指三個方向，都走得到。",
+      "see": [
+        "多了一間做釦子的學徒的房間",
+        "井邊的長凳加長了",
+        "有人在窗口學拉琴，拉得很慢",
+        "晒衣繩多了一條"
+      ]
+    },
+    {
+      "share": 1,
+      "text": "東門開到很晚。最後一輛車進來以前，巷口的燈一直亮著，餅鋪也留著一個餅。",
+      "see": [
+        "每一扇窗戶都亮著",
+        "四層屋的人搬椅子到樓下坐",
+        "打鐵鋪的門口晾著六副手套",
+        "外地的孩子也會拍這裡的拍手歌"
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "id": "tr-east-open",
+      "from": "done:ch-g0-last-line",
+      "kind": "prop",
+      "sprite": "trace-chalk-game|detail-floor-marks",
+      "name": "藍色的腳印",
+      "at": [
+        11,
+        10
+      ],
+      "talk": [
+        "大染缸總算搬過去了，路上留下一排藍色的腳印，一直走到染坊門口。中間有一段，變成一隻貓的。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-hen-cake",
+      "from": "done:q3-board-in-the-wall",
+      "kind": "prop",
+      "sprite": "trace-bread-basket|detail-basket",
+      "name": "送餅的籃子",
+      "at": [
+        13,
+        21
+      ],
+      "on": "cake-house",
+      "talk": [
+        "窗臺上放著一個大籃子，墊著乾淨的布。旁邊的紙上寫著：「四樓的妹妹，二十三個，送完了。下一個是誰？」"
+      ],
+      "art": "hen-cakes：墊著布的竹籃，裡面疊著圓餅，餅面凸起一隻母雞和五隻小雞（1×1 格）"
+    },
+    {
+      "id": "tr-red-nail-reply",
+      "from": "done:q6-hammer-clapping",
+      "kind": "prop",
+      "sprite": "trace-paper-pinned|detail-note-stack",
+      "name": "海邊來的回信",
+      "at": [
+        33,
+        10
+      ],
+      "on": "smithy",
+      "talk": [
+        "門邊釘著一張紙，鹽巴的味道很重。上面沒有字，畫著兩把鎚子，都是躺著的，底下按了一個很大的拇指印。",
+        "奧拉夫在旁邊按了自己的。兩個拇指印差不多大。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-sill-flowers-1",
+      "from": "stage:1",
+      "kind": "prop",
+      "sprite": "trace-sprout-cup|detail-sprout-pot",
+      "name": "窗臺的小苗",
+      "at": [
+        6,
+        30
+      ],
+      "on": "stacked-house",
+      "talk": [
+        "三樓的窗臺上有一個破杯子，長出兩片小葉子。諾兒說她不知道那是什麼，是掃樓梯的時候掃到的種子。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-sill-flowers-2",
+      "from": "stage:2",
+      "kind": "prop",
+      "sprite": "trace-flower-sill|detail-window-pot",
+      "name": "三樓的花",
+      "at": [
+        5,
+        30
+      ],
+      "on": "stacked-house",
+      "talk": [
+        "小葉子變成一整排紅花，從三樓垂到二樓。二樓的人把窗戶打開，好讓花也伸進他們家。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-sill-flowers-3",
+      "from": "stage:3",
+      "kind": "prop",
+      "sprite": "trace-flower-pots|detail-window-pot",
+      "name": "門口的花盆",
+      "at": [
+        2,
+        32
+      ],
+      "on": "stacked-house",
+      "talk": [
+        "種子分給了每一家，現在整棟樓都是同一種花。還是沒有人知道它叫什麼，諾兒說，那就叫掃樓梯花。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-chalk-lane",
+      "from": "stage:1",
+      "kind": "prop",
+      "sprite": "trace-chalk-game|detail-floor-marks",
+      "name": "地上的格子",
+      "at": [
+        15,
+        30
+      ],
+      "talk": [
+        "井邊畫了一排跳房子的格子。最後一格寫著「家」，跳到這裡就可以休息。奈達提著籃子走過去，也偷偷跳了兩格。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-swallow-dye-1",
+      "from": "stage:2",
+      "kind": "prop",
+      "sprite": "trace-swallow-nest|detail-basket",
+      "name": "染坊屋簷的燕子窩",
+      "at": [
+        7,
+        10
+      ],
+      "on": "dye-yard",
+      "talk": [
+        "燕子在屋簷下做了窩，泥巴裡混了藍線，整個窩是藍色的。柏妮這一個月都不在那裡晾布，寧願走遠一點。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-swallow-dye-2",
+      "from": "stage:3",
+      "kind": "swap",
+      "sprite": "trace-swallow-chicks|detail-basket",
+      "name": "五隻小燕子",
+      "replaces": "tr-swallow-dye-1",
+      "talk": [
+        "五張嘴巴一起張開。柏妮的女兒畫了一張，把小燕子也塗成藍色的，她說，因為是在我們家出生的。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-east-real-cake",
+      "from": "done:ch-g6-whose-order",
+      "kind": "prop",
+      "sprite": "trace-crumbs-sill|detail-bread-board",
+      "name": "掛在門口的餅",
+      "at": [
+        14,
+        21
+      ],
+      "on": "cake-house",
+      "talk": [
+        "招牌上的字又淡了一點，這次是從靠近東門的那幾家開始的。蓓絲阿嬤不描了，她在門口掛了一個真的餅。",
+        "第二天，餅被鳥吃掉了，她就再掛一個。鳥每天都來，客人也每天都找得到。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-east-travellers",
+      "from": "done:ch-g6-whose-order",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "進城的人",
+      "at": [
+        29,
+        23
+      ],
+      "talk": [
+        "「我們從東邊的村子來。」她牽著一個很小的孩子，車上綁著一張桌子，「有人說進了城門，先聞到餅的味道，就在那裡停下來問路。我們就停下來了。」"
+      ],
+      "art": null
+    }
+  ]
+}

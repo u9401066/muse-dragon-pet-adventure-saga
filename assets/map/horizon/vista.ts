@@ -26,6 +26,7 @@ export const vistas: Record<string, [string, number]> = {
   // 同一幅畫換取景中心。原圖留在原地區圖包，後續章節讀取同一個網址。
   'book-tower': [library,.17], 'parchment-mill': [library,.78],
   'everlight-tower': [crown,.25], 'tower-square': [crown,.56],
+  'everlight-market': [crown,.72], 'everlight-eastgate': [crown,.86], 'everlight-oldwall': [crown,.12],
   'cloud-pasture': [chime,.68], 'late-pear': [inn,.72], 'pear-pass': [post,.64],
   'old-ferry': [bridge,.68], 'road-tower': [inn,.46], 'scale-tower': [mill,.63],
   'seven-wells': [post,.85], 'evening-bell': [port,.69], 'lamp-harbor-quay': [port,.58], 'lamp-harbor-hill': [port,.24], 'tide-tower': [reef,.82],

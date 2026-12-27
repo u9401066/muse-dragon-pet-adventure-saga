@@ -1,25 +1,31 @@
-/** Smoke：城區（三燈港的魚市大街、坡上街）接得上原來的城，也不影響主線（docs/small-map.md） */
+/** Smoke：城區（三燈港的魚市大街、坡上街，長明城的南門市集、東門街、城根）接得上原來的城，也不影響主線（docs/small-map.md） */
 import { expect, test } from 'bun:test';
 import { shipsAt } from '../assets/map/harbor070/plan.ts';
 import { visited } from '../src/engine/chart.ts';
 import { arrival, atGate, gatesOf, isBlocked, reachable, routeTo, TILE } from '../src/engine/map.ts';
+import { closedTo } from '../src/engine/quest.ts';
 import { defaultSave } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
-import { aimsOf, boardOf } from '../src/ui/aims.ts';
+import { aimsOf, boardOf, viewOf } from '../src/ui/aims.ts';
 import { hostOf, journey, quests, towns, zoneById, zones } from '../src/ui/content.ts';
 import { stopOf } from '../src/ui/flow.ts';
 
-const wards = zones.filter((z) => z.ward), port = zoneById('three-lamps-harbor');
+const wards = zones.filter((z) => z.ward), port = zoneById('three-lamps-harbor'), city = zoneById('everlight');
+const of = (host: typeof city) => wards.filter((z) => z.ward === host.id), hosts = [port, city];
+const fresh = () => defaultSave('測試', 3, new Date('2026-12-27T04:00:00Z'));
+const done = { beat: 9, at: null, ending: 'done', turns: [] };
 
-test('三燈港有兩個城區，主線的路線裡只有三燈港', () => {
-  expect(wards.map((z) => z.name).sort()).toEqual(['坡上街', '魚市大街']);
+test('三燈港有兩個城區，長明城有三個，主線的路線裡只有城', () => {
+  expect(of(port).map((z) => z.name).sort()).toEqual(['坡上街', '魚市大街']);
+  expect(of(city).map((z) => z.name).sort()).toEqual(['南門市集', '城根', '東門街'].sort());
+  expect(wards).toHaveLength(5);
   for (const grade of [3, 4, 5, 6, 7]) expect(journey(grade).filter((z) => z.ward)).toEqual([]);
   expect(towns.length).toBe(zones.length - wards.length);
-  for (const w of wards) { expect([w.beats.length, w.story, hostOf(w)?.id]).toEqual([0, port.story, port.id]); expect(stopOf(w)).toEqual(stopOf(port)); }
+  for (const host of hosts) for (const w of of(host)) { expect([w.beats.length, w.story, hostOf(w)?.id]).toEqual([0, host.story, host.id]); expect(stopOf(w)).toEqual(stopOf(host)); }
 });
 
 test('從城走進城區，再走回來，站的地方都走得動，也不會一到就又碰到出口', () => {
-  for (const w of wards) for (const [from, to] of [[port, w], [w, port]] as const) {
+  for (const host of hosts) for (const w of of(host)) for (const [from, to] of [[host, w], [w, host]] as const) {
     const at = arrival(to, from.id)!;
     expect(at).not.toBeNull();
     expect(isBlocked(to, Math.floor(at[0] / TILE), Math.floor(at[1] / TILE))).toBe(false);
@@ -27,32 +33,47 @@ test('從城走進城區，再走回來，站的地方都走得動，也不會�
   }
 });
 
-test('穿過城區，從另一頭就走到大地圖；老碼頭西邊的出口還是直接出去', () => {
-  for (const w of wards) {
-    const at = arrival(w, port.id)!, far = w.exits!.filter((e) => !e.to);
-    expect(far).toHaveLength(1);
-    const way = routeTo(w, ...at, [far[0]!.at]);
-    expect(way.length).toBeGreaterThan(0);
-    expect(reachable(w).has(far[0]!.at.join(','))).toBe(true);
+test('穿過城區，從另一頭就走到大地圖；城根靠著舊城牆，只能走回大街；城裡原來的出口還是直接出去', () => {
+  for (const host of hosts) for (const w of of(host)) {
+    const at = arrival(w, host.id)!, far = w.exits!.filter((e) => !e.to);
+    expect([w.id, far.length]).toEqual([w.id, w.id === 'everlight-oldwall' ? 0 : 1]);
+    for (const e of far) {
+      expect(routeTo(w, ...at, [e.at]).length).toBeGreaterThan(0);
+      expect(reachable(w).has(e.at.join(','))).toBe(true);
+    }
   }
-  expect(port.exits!.filter((e) => !e.to).map((e) => e.dir)).toEqual(['west']);
+  expect(hosts.map((h) => h.exits!.filter((e) => !e.to).map((e) => e.dir))).toEqual([['west'], ['south']]);
 });
 
-test('去過老碼頭不算去過城區；委託在城區時，路標指得到那個出口', () => {
-  const save = defaultSave('測試', 3, new Date('2026-12-27T04:00:00Z')), p = save.progress;
-  p.story[port.story] = { beat: 9, at: null, ending: 'lamp-at-door', turns: [] };
-  for (const w of wards) {
-    expect([visited(port, p), visited(w, p)]).toEqual([true, false]);
-    const q = quests.find((e) => e.zone === w.id && e.needs?.every((n) => n === `done:${port.story}`))!;
-    const mine = structuredClone(save);
-    // 老碼頭自己的主線還沒做完時，帶路先指主線；這裡只看委託
-    for (const m of quests) if (m.zone === port.id && m.thread === 'main') mine.progress.story[m.questId] = { beat: 9, at: null, ending: 'done', turns: [] };
-    mine.progress.story[q.questId] = { beat: 1, at: null, ending: null, turns: [] };
-    mine.progress.tracked = q.questId;
-    const aims = aimsOf(mine, port);
-    expect([aims.heading?.id, aims.guide]).toEqual([w.id, `exit-${port.exits!.findIndex((e) => e.to === w.id)}`]);
+test('長明城的城區等序章走完才開；三燈港的跟著老碼頭', () => {
+  const p = fresh().progress;
+  p.story[city.story] = { beat: 1, at: null, ending: null, turns: [] };
+  expect(of(city).map((w) => closedTo(w, p))).toEqual([true, true, true]);
+  for (const w of of(city)) p.story[w.after!] = { ...done };
+  expect(of(city).map((w) => closedTo(w, p))).toEqual([false, false, false]);
+  p.story[port.story] = { beat: 1, at: null, ending: null, turns: [] };
+  expect(of(port).map((w) => closedTo(w, p))).toEqual([false, false]);
+});
+
+test('去過城裡不算去過城區；委託在城區時，路標指得到那個出口', () => {
+  for (const host of hosts) {
+    const save = fresh(), p = save.progress;
+    p.story['ch-g0-last-line'] = { ...done };
+    p.story[host.story] = { ...done };
+    p.explored[host.id] = [[0, 0]];
+    for (const w of of(host)) {
+      expect([visited(host, p), visited(w, p)]).toEqual([true, false]);
+      const mine = structuredClone(save), q = quests.find((e) => e.zone === w.id)!;
+      // 城裡自己的主線還沒做完時，帶路先指主線；這裡只看委託
+      for (const m of quests) if (m.zone === host.id && m.thread === 'main') mine.progress.story[m.questId] = { ...done };
+      for (const n of q.needs ?? []) if (n.startsWith('done:')) mine.progress.story[n.slice(5)] = { ...done };
+      mine.progress.story[q.questId] = { beat: 1, at: null, ending: null, turns: [] };
+      mine.progress.tracked = q.questId;
+      const aims = aimsOf(mine, host);
+      expect([aims.heading?.id, aims.guide]).toEqual([w.id, `exit-${viewOf(host, mine.progress).exits!.findIndex((e) => e.to === w.id)}`]);
+    }
+    expect(() => boardOf(save, host.id)).not.toThrow();
   }
-  expect(() => boardOf(save, port.id)).not.toThrow();
 });
 
 test('船白天出海，傍晚回來', () => {

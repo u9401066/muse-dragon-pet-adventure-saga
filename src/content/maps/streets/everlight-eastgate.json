@@ -1,0 +1,50 @@
+{
+  "zone": "everlight-eastgate",
+  "houses": [
+    {"art":"city/side-a","at":[7,1]},
+    {"art":"city/side-b","at":[9,1]},
+    {"art":"city/side-b","at":[12,1]},
+    {"art":"city/side-a","at":[14,1]},
+    {"art":"city/row-a","at":[16,2]},
+    {"art":"city/side-a","at":[23,1]},
+    {"art":"city/side-b","at":[25,1]},
+    {"art":"city/side-a","at":[27,1],"flip":true},
+    {"art":"city/side-b","at":[23,7]},
+    {"art":"city/field-a","at":[33,7]},
+    {"art":"city/side-a","at":[1,18],"flip":true},
+    {"art":"city/side-b","at":[3,18]},
+    {"art":"city/side-a","at":[5,18]},
+    {"art":"city/empty-b","at":[14,19]},
+    {"art":"city/side-b","at":[19,18]},
+    {"art":"city/side-b","at":[28,18]},
+    {"art":"city/field-c","at":[10,24],"flip":true},
+    {"art":"city/empty-a","at":[14,25]},
+    {"art":"city/shed","at":[19,25]},
+    {"art":"city/side-a","at":[21,24]},
+    {"art":"city/side-a","at":[10,31]},
+    {"art":"city/wall-a","at":[12,33]},
+    {"art":"city/front-d","at":[23,32]}
+  ],
+  "folk": [
+    {"look":"flax","at":[30,32],"path":[[26,32],[33,32]]},
+    {"look":"apron","at":[21,35],"path":[[14,35],[27,35]]},
+    {"look":"indigo","at":[8,40],"path":[[15,40],[8,35]]},
+    {"look":"apron","at":[8,31],"path":[[8,24]]},
+    {"look":"ochre","at":[27,5],"path":[[27,12],[20,5]]},
+    {"look":"flax","at":[9,5],"path":[[16,5],[9,12]]},
+    {"look":"indigo","at":[17,10],"path":[[17,17],[24,10]]},
+    {"look":"flax","at":[26,14],"path":[[26,21],[26,7]]},
+    {"look":"apron","at":[9,17],"path":[[9,10],[9,24]]},
+    {"look":"indigo","at":[21,22],"path":[[28,22],[14,22]]},
+    {"look":"apron","at":[31,22],"path":[[24,22]]},
+    {"look":"ochre","at":[27,40],"path":[[27,33],[20,40]]}
+  ],
+  "groups": [
+    {"art":"common/folk-03","at":[16,29]},
+    {"art":"common/folk-04","at":[15,12],"flip":true},
+    {"art":"common/folk-06","at":[7,34],"flip":true},
+    {"art":"common/folk-05","at":[24,23],"flip":true},
+    {"art":"common/folk-12","at":[7,12]},
+    {"art":"common/folk-01","at":[22,12],"flip":true}
+  ]
+}

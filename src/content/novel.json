@@ -79,6 +79,12 @@
 {"id":"q3-sill-guest","title":"飛龍送字條","pack":"millstone","ending":"three-yous","turns":["a07a/0","b10x/0","c04a/0"]},
 {"id":"q3-held-hand","title":"老樹人手上的鳥巢","pack":"millstone","ending":"light-as-spring","turns":["a11a/0","b06a/0","c03a/0"]}
 ]},
+{"title":"南門市集","sub":"everlight-market","leaves":[
+{"id":"q3-hole-in-the-roof","title":"沒有人要補的洞","pack":"everlight-market","ending":"forty-three-nails","turns":[]}
+]},
+{"title":"東門街","sub":"everlight-eastgate","leaves":[
+{"id":"q3-board-in-the-wall","title":"牆裡的木頭板子","pack":"everlight-eastgate","ending":"five-chicks","turns":[]}
+]},
 {"title":"三燈港","sub":"three-lamps-harbor","leaves":[
 {"id":"q3-unsold-boat","title":"歐文不肯賣船","pack":"three-lamps-harbor","ending":"last-nail","turns":[]},
 {"id":"q3-forty-second-boat","title":"第四十二條船","pack":"three-lamps-harbor","ending":"bowl-forty-two","turns":["c10a/0"]},
@@ -295,6 +301,9 @@
 {"id":"q4-grinding-stones","title":"米菈的媽媽磨石頭","pack":"seven-wells","ending":"three-lamps","turns":["b03/0","b10a/0"]},
 {"id":"q4-rope-shed-crab","title":"繩子房裡有螃蟹","pack":"seven-wells","ending":"not-the-dock","turns":["a09x/0","c05/0","c07x/0","d05/0"]}
 ]},
+{"title":"城根","sub":"everlight-oldwall","leaves":[
+{"id":"q4-borrowed-embers","title":"借來的火","pack":"everlight-oldwall","ending":"lid-name","turns":[]}
+]},
 {"title":"晚鐘號","sub":"evening-bell","leaves":[
 {"id":"q4-ask-the-captain","title":"不要摸船長的頭","pack":"evening-bell","ending":"high-five","turns":["b03a/0","b08a/0","z01/0"]},
 {"id":"q4-bottled-fog","title":"芬恩賣瓶裝的霧","pack":"evening-bell","ending":"make-your-own","turns":["b02a/0","z01/0"]},
@@ -449,6 +458,9 @@
 {"id":"q5-three-ladles","title":"三支勺子","pack":"silent-granary","ending":"fifteen-lines","turns":["d01/0","end"]},
 {"id":"q5-two-hinge-recipes","title":"穀窖的門又叫了","pack":"silent-granary","ending":"was-it-cold-that-day","turns":[]},
 {"id":"q5-worst-dish","title":"最難吃的餅","pack":"silent-granary","ending":"one-there-one-back","turns":["d01/0"]}
+]},
+{"title":"南門市集","sub":"everlight-market","leaves":[
+{"id":"q5-numbers-on-the-post","title":"柱子上的怪數目","pack":"everlight-market","ending":"egg-for-troy","turns":["c05a/0","e07a/0"]}
 ]},
 {"title":"雷痕崖","sub":"thunder-cliff","leaves":[
 {"id":"q5-brothers-wall","title":"兩兄弟的牆","pack":"thunder-cliff","ending":"gate-between","turns":[]},
@@ -653,6 +665,9 @@
 {"id":"q6-eleven-gifts","title":"十一鎮的回禮","pack":"scale-tower","ending":"gift-tonight","turns":["b10x/0","b10y/2","b10/1","e01a/0","f01a"]},
 {"id":"q6-opposite-stool","title":"老婆婆要找對面的凳子","pack":"scale-tower","ending":"stool-west","turns":["a16x/0","b03x/0","c01a/0","x01"]}
 ]},
+{"title":"東門街","sub":"everlight-eastgate","leaves":[
+{"id":"q6-hammer-clapping","title":"兩把鎚子的拍子","pack":"everlight-eastgate","ending":"bud-put-it-down","turns":[]}
+]},
 {"title":"星塔","sub":"star-tower","leaves":[
 {"id":"q6-half-burnt","title":"洛克的湯每次只焦一半","pack":"star-tower","ending":"turn-the-pot","turns":["a08/0","b05/0"]},
 {"id":"q6-north-is-finn","title":"芬恩的指北針都指著他","pack":"star-tower","ending":"red-line","turns":["a14/0"]},
@@ -670,6 +685,9 @@
 {"id":"q6-whose-snow","title":"布告上的雪該堆哪一邊","pack":"star-tower","ending":"low-field","turns":["a08/0","c03/0","d01/0","d05"]},
 {"id":"q6-snowman-coat","title":"幫雪人穿外套會不會融","pack":"star-tower","ending":"straw-belly","turns":["a14/0","d01/0"]},
 {"id":"q6-garlic-sprout","title":"牆角的蒜頭自己發芽了","pack":"star-tower","ending":"cut-green","turns":["a08/0","d01/0","z01"]}
+]},
+{"title":"城根","sub":"everlight-oldwall","leaves":[
+{"id":"q6-what-stones-did","title":"每一塊石頭的工作","pack":"everlight-oldwall","ending":"keep-left","turns":["e05a/0"]}
 ]},
 {"title":"書塔","sub":"book-tower","leaves":[
 {"id":"q6-doctors-hand","title":"醫生看不懂自己的字","pack":"book-tower","ending":"boxes-for-the-doctor","turns":["b06a/0"]},

@@ -1,0 +1,225 @@
+{
+  "zone": "everlight-oldwall",
+  "by": "kingdom",
+  "stages": [
+    {
+      "share": 0,
+      "text": "矮屋有一半的門關著。鄰居輪流去掃地，掃完把門帶上，跟空屋子說一聲再見。",
+      "see": [
+        "十二根煙囪在冒煙",
+        "城牆拆了一小段在修",
+        "羊站在別人的屋頂上",
+        "魯夫的高麗菜被咬了一口"
+      ]
+    },
+    {
+      "share": 0.34,
+      "text": "有一間空屋的窗板打開了。妮爾跑了三條巷子，去告訴每一個人，跑到第三條，大家都已經知道了。",
+      "see": [
+        "多了一根煙囪在冒煙",
+        "舊貨鋪賣掉兩張床",
+        "南瓜開了第一朵花",
+        "石頭堆變矮了"
+      ]
+    },
+    {
+      "share": 0.67,
+      "text": "傍晚的時候，巷子裡有炒菜的聲音，有罵小孩的聲音，也有小孩回嘴的聲音。",
+      "see": [
+        "空著的屋子剩下一間",
+        "井邊要排隊了",
+        "南瓜結了一顆，掛在破窗戶上",
+        "柏德要掃的煙囪多了三根"
+      ]
+    },
+    {
+      "share": 1,
+      "text": "妮爾的本子畫滿了。沒有一格是空的，她只好自己多畫一根煙囪，留給還沒有來的人。",
+      "see": [
+        "每一間屋子都點著燈",
+        "大家坐在牆腳吃晚餐",
+        "羊有了自己的門牌",
+        "城牆修到了那棵小樹旁邊"
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "id": "tr-wall-open",
+      "from": "done:ch-g0-last-line",
+      "kind": "prop",
+      "sprite": "detail-shed-bench",
+      "name": "用車板做的長凳",
+      "at": [
+        27,
+        9
+      ],
+      "talk": [
+        "翻倒的石頭車修好了，多出來的一塊車板，柏德拿來做成長凳。坐下去會往左邊斜，大家就輪流坐左邊。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-maisie-pot",
+      "from": "done:q4-borrowed-embers",
+      "kind": "prop",
+      "sprite": "trace-iron-pot|barrel",
+      "name": "門口的黑罐子",
+      "at": [
+        22,
+        27
+      ],
+      "on": "quiet-house",
+      "talk": [
+        "黑罐子放在門口，蓋子上綁了一條繩子，繩子上打了三個結。傑可說，一個結，就是有一家來借過火，都還了。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-gate-dog",
+      "from": "done:q6-what-stones-did",
+      "kind": "prop",
+      "sprite": "trace-yellow-dog|crate",
+      "name": "牆腳的黃狗",
+      "at": [
+        21,
+        8
+      ],
+      "talk": [
+        "一隻黃狗趴在方石頭旁邊，圓窩裡的水剛剛換過。你走右邊，牠不讓；你走左邊，牠搖一下尾巴。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-house-a-1",
+      "from": "stage:1",
+      "kind": "swap",
+      "name": "有人住的屋子",
+      "replaces": "empty-a",
+      "talk": [
+        "門漆成了綠色，還沒有乾，門把上綁著一條布。搬來的是瑞娜和潔恩，兩姊妹，做籃子的。她們的籃子掛滿了屋簷，風一吹就互相碰來碰去。",
+        "那把乾掉的薄荷她們沒有丟，插在門口的罐子裡。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-house-a-early",
+      "from": "done:ch-g3-missing-sign",
+      "kind": "swap",
+      "name": "有人住的屋子",
+      "replaces": "empty-a",
+      "talk": [
+        "門漆成了綠色，還沒有乾，門把上綁著一條布。搬來的是瑞娜和潔恩，兩姊妹，做籃子的。",
+        "她們說，本來只想住一個冬天。結果籃子掛太多，要搬走，好麻煩。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-house-a-basket",
+      "from": "stage:1",
+      "kind": "prop",
+      "sprite": "trace-basket-boat|detail-basket",
+      "name": "掛著的籃子",
+      "at": [
+        27,
+        16
+      ],
+      "on": "empty-a",
+      "talk": [
+        "一個籃子編歪了，姊姊說要拆掉，妹妹說不要。現在裡面睡著一隻貓，誰也不能拆了。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-house-b-1",
+      "from": "stage:2",
+      "kind": "swap",
+      "name": "學徒的屋子",
+      "replaces": "empty-b",
+      "talk": [
+        "海倫的學徒布蘭登住進來了。他把窗臺上的花盆搬回太陽底下，澆了兩天水，土裡冒出一根綠綠的東西。",
+        "他問過每一個鄰居，這本來是什麼花。大家都說不記得，等它開了就知道。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-house-b-lamp",
+      "from": "stage:3",
+      "kind": "prop",
+      "sprite": "trace-hanging-lantern-iron|detail-hanging-lamp",
+      "name": "新的提燈",
+      "at": [
+        26,
+        27
+      ],
+      "on": "empty-b",
+      "talk": [
+        "花開了，是黃色的。布蘭登每天晚上把提燈掛在花盆旁邊，說這樣花也看得到路。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-keep-pumpkin-1",
+      "from": "stage:1",
+      "kind": "prop",
+      "sprite": "trace-melon-flower|detail-sprout-pot",
+      "name": "破窗上的花",
+      "at": [
+        12,
+        24
+      ],
+      "on": "keep-garden",
+      "talk": [
+        "南瓜藤從大廳爬上那扇沒有玻璃的窗戶，開了一朵黃花。魯夫說，種在下面的那幾株，反而一朵都沒有。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-keep-pumpkin-2",
+      "from": "stage:2",
+      "kind": "prop",
+      "sprite": "trace-plot-pumpkin-3|barrel",
+      "name": "掛在半空的南瓜",
+      "at": [
+        13,
+        22
+      ],
+      "on": "keep-garden",
+      "talk": [
+        "南瓜越長越大，魯夫怕它掉下來，用一件舊襯衫做了吊床。襯衫的鈕釦扣得好好的，看起來像有一個人很胖，掛在窗戶上。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-keep-pumpkin-3",
+      "from": "stage:3",
+      "kind": "prop",
+      "sprite": "trace-warm-bowl|detail-pot-beans",
+      "name": "南瓜湯",
+      "at": [
+        13,
+        23
+      ],
+      "on": "keep-garden",
+      "talk": [
+        "南瓜終於拿下來了，用了三把梯子、五個大人和一隻羊。整條街每一家都分到一碗湯，種子洗乾淨，也是一家分幾顆。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-east-family",
+      "from": "done:ch-g6-whose-order",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "東邊來的木匠",
+      "at": [
+        24,
+        20
+      ],
+      "talk": [
+        "「我們的村子在東邊，車子走了九天。」他一面說，一面把屋簷的木板翻過來看，「這塊該換了。我先住下來，明天就換。」"
+      ],
+      "art": null
+    }
+  ]
+}

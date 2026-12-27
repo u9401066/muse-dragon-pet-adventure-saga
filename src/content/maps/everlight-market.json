@@ -1,0 +1,791 @@
+{
+  "id": "everlight-market",
+  "name": "南門市集",
+  "grade": 3,
+  "term": "first",
+  "seq": 8,
+  "story": "ch-g0-last-line",
+  "ward": "everlight",
+  "after": "ch-g0-last-line",
+  "epigraph": "忘了帶什麼，走到這裡就會想起來",
+  "spawn": [
+    19,
+    3
+  ],
+  "lamp": [
+    17,
+    17
+  ],
+  "exits": [
+    {
+      "at": [
+        19,
+        0
+      ],
+      "dir": "north",
+      "label": "往北，回長明城的大街",
+      "to": "everlight"
+    },
+    {
+      "at": [
+        19,
+        39
+      ],
+      "dir": "south",
+      "label": "穿過南城門，走出城外"
+    }
+  ],
+  "beats": [],
+  "rows": [
+    "TTTTTTTTTTTTTTTTTT====TTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTT.::::.TTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTT.::::.TTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTT.::::.TTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTT.::::.TTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTT.::::.TTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTT.::::.TTTTTTTTTTTTTTTTT",
+    "TTTTTTTHHHTTHHHTT.::::.THHHTTTHHHTTTTTTT",
+    "TTTTTTTHHHTTHHHTT.::::.THHHTTTHHHTTTTTTT",
+    "TT::==::::::::::::::::::::::::::::==::TT",
+    "TT::==::::::::::::::::::::::::::::==::TT",
+    "TT..==............::::............==..TT",
+    "TTTT==TTTTTTTTTTTT::::TTTTTTTTTTTT==TTTT",
+    "TTTT==TTTTTTTTTTTT::::HHHHHHHHHTTT==TTTT",
+    "TTTT==TTTTTTTTTTTT::::HHHHHHHHHTTT==TTTT",
+    "TTTT==TTTTTTTTTTTT::::HHHHHHHHHTTT==TTTT",
+    "TTTT==TTTTTTTTTTTT::::HHHHHHHHHTTT==TTTT",
+    "TTTT==TT:HHHHHH:::::::::::::::::TT==TTTT",
+    "TTTT==TT:HHHHHH:::::::::::::::::TT==TTTT",
+    "TTTT==TT:HHHHHH:::::::::::::::::TT==TTTT",
+    "TTTT:::::HHHHHH:::::::::::::::::::::TTTT",
+    "TTTT:::::HHHHHH:::::::::::::::::::::TTTT",
+    "TTTT==TT::::::::::::::::::::::::TT==TTTT",
+    "TTTT==TT::::::::::::::::::::::::TT==TTTT",
+    "TTTT==TT::::::::::::::::::::::::TT==TTTT",
+    "TTTT==TT..........::::..........TT==TTTT",
+    "TTTT==TTTTTTTTTTTT::::TTTTTTTTTTTT==TTTT",
+    "TTTT==TTTTTTTTTTTT::::TTTTTTTTTTTT==TTTT",
+    "TTTT==TTTTHHHTTTTT::::TTTTHHHTTTTT==TTTT",
+    "TTTT==TTTTHHHTTTTT::::TTTTHHHTTTTT==TTTT",
+    "TT================::::================TT",
+    "TT================::::================TT",
+    "TT................::::..===========...TT",
+    "TTTTTTTTTTTTTTTT..::::....=========TTTTT",
+    "TTTTTTTTTTTTTTTTHHH::HHH..=========TTTTT",
+    "TTTTTTTTTTTTTTTTHHH::HHH..=========TTTTT",
+    "TTTTTTTTTTTTTTTTHHH::HHH..=========TTTTT",
+    "TTTTTTTTTTTTTTTTHHH::HHHTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTHHH::HHHTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTT.::::.TTTTTTTTTTTTTTTTT"
+  ],
+  "objects": [
+    {
+      "id": "market-hall",
+      "kind": "building",
+      "sprite": "granary",
+      "name": "長棚",
+      "at": [
+        22,
+        13
+      ],
+      "size": [
+        9,
+        4
+      ],
+      "talk": [
+        "長長的一條屋頂，底下就是街。中間那一格沒有放東西，門口點著一盞燈，從那裡走進去。下雨天，全城的人都說要來買東西，其實有一半是來躲雨的。",
+        "屋頂是一塊一塊的木板拼起來的，新的淺，舊的深，遠遠看像一件補過的衣服。"
+      ],
+      "door": {
+        "at": [
+          26,
+          16
+        ],
+        "to": "long-hall",
+        "label": "走進長棚"
+      }
+    },
+    {
+      "id": "banyan",
+      "kind": "building",
+      "sprite": "house",
+      "name": "大榕樹",
+      "at": [
+        9,
+        17
+      ],
+      "size": [
+        6,
+        5
+      ],
+      "talk": [
+        "樹很大，十個人手拉手才圍得住。樹枝上垂下一條一條的鬚，碰到地就變成新的樹幹。",
+        "樹下的石椅坐滿了人。這裡有一條沒有寫出來的規矩：吵架的人要坐下來吵，站著的不算。"
+      ]
+    },
+    {
+      "id": "great-gate",
+      "kind": "building",
+      "sprite": "castle-twin",
+      "name": "南城門",
+      "at": [
+        16,
+        34
+      ],
+      "size": [
+        8,
+        5
+      ],
+      "talk": [
+        "城門兩邊的塔不一樣高。守門的人說，蓋到一半石頭用完了；賣麵包的說，高的那一座是給高的人看守的。",
+        "門洞裡很涼，說話會有回音。小孩走到這裡，都要喊一聲自己的名字。"
+      ]
+    },
+    {
+      "id": "south-inn",
+      "kind": "building",
+      "sprite": "inn",
+      "name": "南門客店",
+      "at": [
+        24,
+        7
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "門口掛著一塊畫了床的木牌。床上畫著兩個人，中間躺著一隻羊。",
+        "老闆說，那年客人太多，羊真的睡在床上，客人說很暖，還多付了錢。"
+      ]
+    },
+    {
+      "id": "cloth-shop",
+      "kind": "building",
+      "sprite": "house",
+      "name": "布行",
+      "at": [
+        7,
+        7
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "櫥窗裡的布從淺的排到深的。最深的那一匹摺角翹起來了，因為每個人經過都要摸一下。"
+      ]
+    },
+    {
+      "id": "pot-shop",
+      "kind": "building",
+      "sprite": "house",
+      "name": "陶器行",
+      "at": [
+        12,
+        7
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "門外疊著陶碗，一疊二十個。最上面那個底下壓著字條：「先敲敲看，聲音悶悶的不要買。」"
+      ]
+    },
+    {
+      "id": "broom-shop",
+      "kind": "building",
+      "sprite": "house",
+      "name": "掃帚鋪",
+      "at": [
+        30,
+        7
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "屋簷下倒掛著一排掃帚，像一群睡覺的蝙蝠。",
+        "店主人說，掃帚要倒著放，草才不會彎。人不用倒著睡，他試過了。"
+      ]
+    },
+    {
+      "id": "noodle-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "湯麵鋪",
+      "at": [
+        10,
+        28
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "門一開，白白的熱氣先走出來，客人才走出來。"
+      ]
+    },
+    {
+      "id": "honey-shop",
+      "kind": "building",
+      "sprite": "house",
+      "name": "蜂蜜鋪",
+      "at": [
+        26,
+        28
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "門口放著一碟糖水，旁邊寫著：「請蜜蜂在這裡吃，不要進來。」蜜蜂看不懂，還是進去了。"
+      ]
+    },
+    {
+      "id": "polin",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "寶琳",
+      "at": [
+        23,
+        18
+      ],
+      "talk": [
+        "我賣鍋子、繩子、鹽，還有各種忘了帶的東西。出門的人走到城門口，才會想起自己忘了什麼。",
+        "下雨天生意最好。大家躲在長棚裡沒事做，看著看著，就買了一個根本不需要的漏斗。"
+      ],
+      "shop": "south-market"
+    },
+    {
+      "id": "nann",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "南恩",
+      "at": [
+        22,
+        23
+      ],
+      "talk": [
+        "我看這臺秤，看了十九年。秤不會騙人，手指頭會。你看，他的小指頭又靠上去了。",
+        "誰覺得斤兩不對，都可以拿來這裡再秤一次，不收錢。我只收一樣東西：對不起。秤錯的人要自己去說。"
+      ]
+    },
+    {
+      "id": "timm",
+      "kind": "npc",
+      "sprite": "boy",
+      "name": "提姆",
+      "at": [
+        16,
+        11
+      ],
+      "talk": [
+        "我替大家跑腿，一趟一枚小錢。跑到榕樹是一趟，跑到城門算一趟半，因為回來是上坡。",
+        "我記得每一攤在賣什麼，也記得每一攤的狗叫什麼。狗比較重要。"
+      ],
+      "path": [
+        [
+          8,
+          11
+        ]
+      ]
+    },
+    {
+      "id": "gordon",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "戈登",
+      "at": [
+        17,
+        19
+      ],
+      "talk": [
+        "我從小在長棚裡長大。我媽媽在裡面賣雞蛋，我就睡在雞蛋籃子旁邊。所以我到現在，睡覺都不敢翻身。",
+        "現在我只管掃地、開門、關門。關門以前我會喊三聲，因為每次都有人在裡面睡著。"
+      ]
+    },
+    {
+      "id": "hansen",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "漢森",
+      "at": [
+        25,
+        34
+      ],
+      "talk": [
+        "車子停好，馬先喝水，人再喝。我當這裡的停車人十年了，從來沒有一匹馬跟我抱怨過。",
+        "每輛車都要靠左邊停。左邊滿了，就靠剩下的那一邊。"
+      ]
+    },
+    {
+      "id": "public-scale",
+      "kind": "clue",
+      "sprite": "detail-big-scale",
+      "name": "公秤",
+      "at": [
+        21,
+        23
+      ],
+      "talk": [
+        "兩個銅盤掛在木架上，比大人還高。柱子上有一排磨得發亮的手印，都是來再秤一次的人扶出來的。",
+        "架子底下寫著：「買的人、賣的人，都站在白線外面。」"
+      ]
+    },
+    {
+      "id": "stall-greens",
+      "kind": "clue",
+      "sprite": "stall",
+      "name": "菜攤",
+      "at": [
+        23,
+        20
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "talk": [
+        "菜用稻草一把一把綁好，葉子上灑了水。賣菜的人說，早上五點的菜最漂亮，五點半的他自己。"
+      ]
+    },
+    {
+      "id": "stall-cloth",
+      "kind": "clue",
+      "sprite": "detail-goods",
+      "name": "布攤",
+      "at": [
+        28,
+        20
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "talk": [
+        "剩下的布頭一塊一枚小錢。有人拿來補褲子，有人拿來做娃娃，提姆拿來擦桌子，擦完還賣給別人。"
+      ]
+    },
+    {
+      "id": "stall-pots",
+      "kind": "clue",
+      "sprite": "detail-soup-stall",
+      "name": "陶器攤",
+      "at": [
+        10,
+        23
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "talk": [
+        "陶鍋的蓋子都換過了，沒有一個跟自己的鍋子同色。賣鍋子的人說，合得起來就好，跟人一樣。"
+      ]
+    },
+    {
+      "id": "stall-hot",
+      "kind": "clue",
+      "sprite": "detail-pot-beans",
+      "name": "熱食攤",
+      "at": [
+        14,
+        23
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "talk": [
+        "一大鍋豆子咕嚕咕嚕響。旁邊寫著：「自己帶碗，便宜一枚。帶鍋子來的，不要太過分。」"
+      ]
+    },
+    {
+      "id": "stall-bread",
+      "kind": "clue",
+      "sprite": "trace-market-stall",
+      "name": "麵包攤",
+      "at": [
+        26,
+        23
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "talk": [
+        "麵包按照硬不硬排成一排。最左邊的今天早上烤的，最右邊的可以拿來敲釘子，也有人買。"
+      ]
+    },
+    {
+      "id": "stall-baskets",
+      "kind": "clue",
+      "sprite": "detail-lastboat-stall",
+      "name": "籃子攤",
+      "at": [
+        30,
+        22
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "talk": [
+        "籃子一個套一個，疊得比人還高。買最底下那一個的人，要幫忙把上面的全部拿下來，再疊回去。"
+      ]
+    },
+    {
+      "id": "story-wagon",
+      "kind": "clue",
+      "sprite": "detail-peggy-cart",
+      "name": "說故事的篷車",
+      "at": [
+        29,
+        17
+      ],
+      "size": [
+        2,
+        2
+      ],
+      "talk": [
+        "門上掛著布條：「一個故事一枚，沒聽完可以退錢。」到現在，還沒有人在中間站起來過。"
+      ]
+    },
+    {
+      "id": "hat-pole",
+      "kind": "clue",
+      "sprite": "trace-feather-pole-hats",
+      "name": "帽子攤",
+      "at": [
+        16,
+        23
+      ],
+      "talk": [
+        "一根桿子上掛滿帽子，底下沒有人。老闆說他去吃飯了，要買的人自己戴走，錢放在最大的那頂裡面。"
+      ]
+    },
+    {
+      "id": "toy-dragon",
+      "kind": "clue",
+      "sprite": "trace-toy-dragon",
+      "name": "木頭小龍",
+      "at": [
+        30,
+        19
+      ],
+      "talk": [
+        "一隻木頭刻的龍，坐在小板凳上賣。你們家那一隻繞著它走了兩圈，聞了聞，說：「他都不講話，沒有禮貌。」"
+      ]
+    },
+    {
+      "id": "flower-pots",
+      "kind": "clue",
+      "sprite": "trace-flower-pots",
+      "name": "賣花的盆子",
+      "at": [
+        16,
+        26
+      ],
+      "talk": [
+        "花連盆子一起賣。賣花的人說，澆水澆在土上，不要澆在臉上，花跟人一樣。"
+      ]
+    },
+    {
+      "id": "season-basket",
+      "kind": "clue",
+      "sprite": "detail-basket",
+      "name": "這個月的籃子",
+      "at": [
+        25,
+        21
+      ],
+      "talk": [
+        "現在是南瓜和栗子的季節。最大的那顆南瓜下面墊著稻草，因為昨天有人把它當成椅子。",
+        "賣菜的人在籃子上插了一面小旗子，誰家先種出這個月的第一個，旗子就給誰。"
+      ]
+    },
+    {
+      "id": "market-well",
+      "kind": "clue",
+      "sprite": "well",
+      "name": "市集的井",
+      "at": [
+        12,
+        12
+      ],
+      "talk": [
+        "井邊排著六個水桶，沒有人在。桶子代替人排隊，誰也不會插隊，因為每個桶子大家都認得。"
+      ]
+    },
+    {
+      "id": "market-board",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "市集的布告板",
+      "at": [
+        23,
+        11
+      ],
+      "talk": [
+        "「今天開市。會漏水的、會咬人的、會自己走掉的，請先跟客人說。」",
+        "底下有人補了一句：「我家的羊三樣都會。」"
+      ]
+    },
+    {
+      "id": "hall-lamp",
+      "kind": "clue",
+      "sprite": "lamp-lit",
+      "name": "長棚門口的燈",
+      "at": [
+        27,
+        17
+      ],
+      "talk": [
+        "燈桿上釘著一塊木板，畫了一個屋頂，屋頂底下站著一個人。旁邊寫著：「躲雨的，買東西的，都從這裡進去。」"
+      ]
+    },
+    {
+      "id": "wagon-yard",
+      "kind": "clue",
+      "sprite": "cart",
+      "name": "停車場",
+      "at": [
+        27,
+        33
+      ],
+      "size": [
+        6,
+        3
+      ],
+      "talk": [
+        "場子裡停著一輛車，馬牽去喝水了。旁邊的地上有好幾排輪子印，都是今天早上走掉的車留下來的。"
+      ]
+    },
+    {
+      "id": "road-anvil",
+      "kind": "clue",
+      "sprite": "anvil",
+      "name": "路砧",
+      "at": [
+        26,
+        36
+      ],
+      "talk": [
+        "修車輪的鐵砧。旁邊的木桶裡全是撿來的馬蹄釘，直的在左邊，彎的在右邊。"
+      ],
+      "forge": true
+    },
+    {
+      "id": "hay",
+      "kind": "clue",
+      "sprite": "haystack",
+      "name": "草料堆",
+      "at": [
+        33,
+        35
+      ],
+      "talk": [
+        "給馬吃的乾草，堆得比人高。側面有一個凹洞，剛好是一個小孩躺下去的樣子。"
+      ]
+    },
+    {
+      "id": "gate-lamp",
+      "kind": "clue",
+      "sprite": "lamp-lit",
+      "name": "城門前的燈",
+      "at": [
+        18,
+        32
+      ],
+      "talk": [
+        "天還沒黑，燈就先點了。趕車的人說，從山坡上看到這盞燈，馬就會自己走快一點。"
+      ]
+    },
+    {
+      "id": "door-bench",
+      "kind": "clue",
+      "sprite": "detail-door-bench",
+      "name": "量腳的長凳",
+      "at": [
+        22,
+        11
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "talk": [
+        "長凳邊上刻著一格一格的短線。買鞋的人把腳放上去量，買襪子的人也放上去，大家都脫了鞋，貓就走了。"
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "long-hall",
+      "name": "長棚裡",
+      "rows": [
+        "WWWWWWWWWWWWWWWWWWW",
+        "WWWWWWWWWWWWWWWWWWW",
+        "W:::::::::::::::::W",
+        "W:::::::::::::::::W",
+        "W:::::::::::::::::W",
+        "W:::::::::::::::::W",
+        "W:::::::::::::::::W",
+        "W:::::::::::::::::W",
+        "W:::::::::::::::::W",
+        "W:::::::::::::::::W",
+        "W:::::::::::::::::W",
+        "WWWWWWWWWDWWWWWWWWW"
+      ],
+      "spawn": [
+        9,
+        10
+      ],
+      "door": [
+        9,
+        11
+      ],
+      "objects": [
+        {
+          "id": "hall-post-a",
+          "kind": "clue",
+          "sprite": "trace-mill-post-notches",
+          "name": "左邊的柱子",
+          "at": [
+            4,
+            5
+          ],
+          "talk": [
+            "一根粗木柱，摸起來滑滑的。從膝蓋到肩膀，刻著一組一組的短線，有直的，有橫的，還有圓圈。",
+            "這不是花紋，每一組都不一樣。刻的人很用力，也很整齊。"
+          ]
+        },
+        {
+          "id": "hall-post-b",
+          "kind": "clue",
+          "sprite": "trace-mill-post-notches",
+          "name": "中間的柱子",
+          "at": [
+            9,
+            5
+          ],
+          "talk": [
+            "這根柱子上刻的最多，一共七組。最高的那一組，大人要舉起手才摸得到。"
+          ]
+        },
+        {
+          "id": "hall-post-c",
+          "kind": "clue",
+          "sprite": "trace-mill-post-notches",
+          "name": "右邊的柱子",
+          "at": [
+            14,
+            5
+          ],
+          "talk": [
+            "這根柱子上只有四組短線。最底下還有一組，刻得很淺，要蹲下來才看得到。"
+          ]
+        },
+        {
+          "id": "hall-eggs",
+          "kind": "clue",
+          "sprite": "detail-basket",
+          "name": "雞蛋攤",
+          "at": [
+            2,
+            3
+          ],
+          "talk": [
+            "雞蛋埋在麥殼裡，露出一點點圓圓的頭。籃子上寫著：「不可以坐。」"
+          ]
+        },
+        {
+          "id": "hall-shelf",
+          "kind": "clue",
+          "sprite": "shelf",
+          "name": "香料架",
+          "at": [
+            6,
+            2
+          ],
+          "talk": [
+            "罐子上沒有字，畫著鼻子。鼻子越皺，裡面的味道越嗆。"
+          ]
+        },
+        {
+          "id": "hall-table",
+          "kind": "clue",
+          "sprite": "table",
+          "name": "裁布桌",
+          "at": [
+            11,
+            2
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "talk": [
+            "桌邊釘著一把木尺，量過太多布，前面三格都磨平了，所以大家都從第四格開始量。"
+          ]
+        },
+        {
+          "id": "hall-barrel",
+          "kind": "clue",
+          "sprite": "barrel",
+          "name": "醃菜桶",
+          "at": [
+            16,
+            3
+          ],
+          "talk": [
+            "蓋子上壓著一塊石頭。掀開聞一下，會想吃飯；再聞一下，會想開窗。"
+          ]
+        },
+        {
+          "id": "hall-rule",
+          "kind": "clue",
+          "sprite": "detail-shift-board",
+          "name": "長棚的規矩",
+          "at": [
+            8,
+            9
+          ],
+          "talk": [
+            "「一、地是大家的，各掃各的，走道一起掃。二、屋頂是大家的，誰的板子壞了，誰補。三、關門以前，看看桌子底下有沒有小孩。」"
+          ]
+        },
+        {
+          "id": "hall-bench",
+          "kind": "clue",
+          "sprite": "detail-hall-bench",
+          "name": "歇腳椅",
+          "at": [
+            3,
+            9
+          ],
+          "talk": [
+            "椅子放在兩攤中間，是給走累的人坐的。坐太久，左邊的攤子會問你要不要買蛋，右邊的會問你要不要買桶子。"
+          ]
+        },
+        {
+          "id": "hall-tools",
+          "kind": "clue",
+          "sprite": "ladder",
+          "name": "靠牆的長梯",
+          "at": [
+            16,
+            8
+          ],
+          "talk": [
+            "梯子很長，一直伸到屋頂的梁上。最下面一格綁著紅布：「大人才可以爬，要有人扶。」"
+          ]
+        }
+      ]
+    }
+  ]
+}

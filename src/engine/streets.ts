@@ -93,6 +93,8 @@ export function faults(zone: Zone, houses: readonly House[], keep: readonly Cell
 export interface Plan { region: 'city' | 'ridge' | 'wood' | 'wind' | 'river' | 'bay'; snow?: true; /** 連原有的建築一共幾間 */ goal?: number; /** 或在原有的建築以外再加幾間 */ more?: number; /** 空屋佔幾成 */ empty: number; /** 一個畫面多幾個路人 */ folk: number }
 export const PLANS: Readonly<Record<string, Plan>> = {
   everlight: { region: 'city', goal: 60, empty: 0.3, folk: 5 },
+  // 長明城的三個城區
+  'everlight-market': { region: 'city', goal: 32, empty: 0.12, folk: 5 }, 'everlight-eastgate': { region: 'city', goal: 32, empty: 0.12, folk: 4 }, 'everlight-oldwall': { region: 'city', goal: 26, empty: 0.3, folk: 1.5 },
   'everlight-tower': { region: 'city', more: 6, empty: 0.3, folk: 0 }, 'tower-square': { region: 'city', more: 6, empty: 0.3, folk: 0 },
   millstone: { region: 'ridge', goal: 37, empty: 0.12, folk: 2.5 }, 'seven-wells': { region: 'ridge', goal: 30, empty: 0.12, folk: 2.5 },
   'north-store': { region: 'ridge', snow: true, goal: 40, empty: 0.12, folk: 2.5 }, greyford: { region: 'ridge', snow: true, goal: 40, empty: 0.3, folk: 0 },

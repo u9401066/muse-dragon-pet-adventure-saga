@@ -19,7 +19,7 @@ const NOW = new Date('2026-12-26T03:00:00Z'), GO = 'ch-g0-last-line', TEN = 'm3-
 const run = (save: SaveData, ...actions: GameAction[]) => actions.reduce((s, a) => apply(s, a, NOW, content).save, save);
 const names = (s: SaveData) => [s.player.name, s.dragon.name];
 const texts = (n: StoryNode) => ('text' in n ? n.text : '');
-const all = [...zones.filter((z) => z.id !== 'x').map((z) => z.story), ...quests.map((q) => q.questId)].map((id) => scriptOf(id));
+const all = [...new Set(zones.filter((z) => z.id !== 'x').map((z) => z.story)), ...quests.map((q) => q.questId)].map((id) => scriptOf(id));
 /** 照進度從 at 一路往下走，選擇走 pick */
 const walk = (id: string, at: string, p: SaveData['progress'], pick = 0, stop?: string): string[] => {
   const { nodes } = scriptOf(id), out: string[] = [];
