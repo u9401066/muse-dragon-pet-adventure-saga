@@ -19,12 +19,12 @@ test('一擊會倒下時先保護，能復名就不必挨打，也不重疊護�
   expect(partner({ ...heavy, stars: 5, team: { ...NEW_TEAM, attuned: ['earth'] } }, foe)).toEqual({ skill: 'combo' });
 });
 
-test('蓄力時預留守護，兩星半血先立盾。答錯掉一星，大招仍能擋', () => {
-  expect(partnerTurn(charge, foe)).toBe('留星星擋大招');
-  const miss = answer(charge, false, { difficulty: 1 }, foe, 0).next;
-  expect(miss.stars).toBe(2);
-  expect(partner(miss, foe)).toEqual({ skill: 'guard' });
-  const weak = { ...charge, hp: 50, stars: 2 };
+test('蓄力時吐完龍息，答對一題就來得及立盾。只剩一星又半血，就先立盾', () => {
+  expect(partner(charge, foe)).toEqual({ skill: 'breath', air: 'fire' });
+  const ready = answer(cast(charge, 'breath', foe).next, true, { difficulty: 1 }, foe, 0).next;
+  expect(ready.stars).toBe(1);
+  expect(partner(ready, foe)).toEqual({ skill: 'guard' });
+  const weak = { ...charge, hp: 50, stars: 1 };
   expect(partner(weak, foe)).toEqual({ skill: 'guard' });
   const protectedTurn = answer(cast(weak, 'guard', foe).next, false, { difficulty: 1 }, foe, 0);
   expect(protectedTurn.next.shield).toBe(true);

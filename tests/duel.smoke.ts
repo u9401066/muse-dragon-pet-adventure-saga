@@ -583,6 +583,8 @@ test('技能樹學到的本事，戰鬥裡真的有用', () => {
   expect([combo([]), combo(['full-moon'])]).toEqual([false, true]);
   const guard = { ...newDuel(500, team('shield-wall')), shield: true };
   expect([timeout(guard, foe).next.stars, callName(guard, '錯', '對', foe).next.stars]).toEqual([1, 1]);
+  // 立盾只要一顆星：一顆也沒有還答錯，擋下來也不會剩一顆。不然一直答錯、一直立盾，永遠不會受傷
+  expect([0, 1, 2, 5].map((stars) => { const r = answer({ ...guard, stars }, false, q, foe, 0); return [r.blocked, r.next.stars]; })).toEqual([[true, 0], [true, 1], [true, 2], [true, 5]]);
   const slip = (arts: string[]) => { const d = answer({ ...newDuel(500, team(...arts)), streak: 4, answered: 4, correct: 4 }, false, q, foe, 0).next; return [d.streak, answer({ ...d, turn: 0 }, false, q, foe, 0).next.streak]; };
   expect([slip([]), slip(['try-again'])]).toEqual([[0, 0], [4, 0]]);
   const gift = (kind: Foe['kind'], ...arts: string[]) => cast({ ...newDuel(500, team(...arts)), hp: 50, stars: 3 }, 'breath', { period: 3, kind });

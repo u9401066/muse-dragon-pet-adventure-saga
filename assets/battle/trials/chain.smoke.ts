@@ -36,7 +36,7 @@ test('三種技能都不推進回合、不多挨打。加強只扣一次，剩�
     const r = cast(ready, skill, foe);
     expect(r.next).toMatchObject({ turn: ready.turn, answered: 3, correct: 3, hp: ready.hp, acted: false, chain: 0, difficulty: ready.difficulty });
     expect(r.dealt - plain.dealt).toBe(skill === 'guard' ? 0 : skill === 'breath' ? 4 : 12);
-    expect(r.next.stars).toBe(skill === 'guard' ? 4 : skill === 'breath' ? 2 : 0);
+    expect(r.next.stars).toBe(skill === 'guard' ? 5 : skill === 'breath' ? 2 : 0);
   }
   const guard = cast(ready, 'guard').next;
   expect(cast(guard, 'breath', foe).dealt).toBe(18);

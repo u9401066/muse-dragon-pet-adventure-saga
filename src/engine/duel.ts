@@ -21,8 +21,8 @@ export function difficultyRange(pool: readonly Question[]): string {
 }
 
 export const MAX_STARS = 5;
-/** 技能需要的星星 */
-export const COST = { guard: 2, breath: 3, combo: 5 } as const;
+/** 技能需要的星星。改守護要連畫面上的字一起改：first-tips.ts、Campfire.tsx、Guide.tsx */
+export const COST = { guard: 1, breath: 3, combo: 5 } as const;
 export type Skill = keyof typeof COST;
 /** 三題都要親自答對。守護還星，其餘增加命中點數。 */
 export const CHAIN = { need: 3, guard: 1, breath: 4, combo: 12 } as const;
@@ -220,7 +220,9 @@ export function answer(d: Duel, right: boolean, q: Pick<Question, 'difficulty'>,
   if (d.burn > 0) mid = { ...mid, foeHp: mid.foeHp - burnt, burn: d.burn - 1 };
   const done = verseDone(d, mid), hit = mid.foeHp > 0 && !done && (!right || intent === 'heavy') ? foeActs(mid, foe, chance) : { next: mid, taken: 0, blocked: false };
   const turn = done ? rally(d.turn + 1, foe.period) : d.turn + 1;
-  return { dealt, burnt, taken: hit.taken, blocked: hit.blocked, next: { ...hit.next, turn, acted: false } };
+  // 答錯要扣的那顆星先算。一顆也沒有的時候，盾還回來的剛好抵掉，不然學會「守住大家」以後，一直答錯也永遠不會受傷
+  const stars = !right && hit.blocked ? Math.min(hit.next.stars, d.stars) : hit.next.stars;
+  return { dealt, burnt, taken: hit.taken, blocked: hit.blocked, next: { ...hit.next, stars, turn, acted: false } };
 }
 
 /** 逾時：對手照預告先行動一次，不算答錯、不影響連對與星星 */

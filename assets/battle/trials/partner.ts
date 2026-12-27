@@ -1,12 +1,12 @@
 import { breathOf, type Breath } from '../../../src/engine/breath.ts';
-import { answer, canUse, cast, intentOf, timeout, PLAYER_HP, spellsOf, type Duel } from '../../../src/engine/duel.ts';
+import { answer, canUse, cast, COST, intentOf, timeout, PLAYER_HP, spellsOf, type Duel } from '../../../src/engine/duel.ts';
 import type { Foe } from '../../../src/content/schema.ts';
 
 type Plan = { skill: 'guard' | 'combo' } | { skill: 'breath'; air: Breath };
 type Opponent = Pick<Foe, 'kind' | 'period' | 'power'> & Partial<Pick<Foe, 'id'>>;
 
 /** 只看已答完時能看見的狀態。試算用當下難度和零速度加成，不讀下一題、正解或道具。 */
-export function partnerTurn(d: Duel, foe: Opponent): Plan | '留星星擋大招' | '留星星等合擊' | undefined {
+export function partnerTurn(d: Duel, foe: Opponent): Plan | '留星星等合擊' | undefined {
   if (!d.answered || d.hp <= 0 || d.foeHp <= 0) return;
   const lacks = breathOf(foe.kind);
   const airs = canUse(d, 'breath') ? spellsOf(d.team, lacks) : [];
@@ -43,12 +43,11 @@ export function partnerTurn(d: Duel, foe: Opponent): Plan | '留星星擋大招'
   if (strike && close(strike)) return together;
   if (d.hp <= PLAYER_HP / 2 && airs.includes('wood')) return breath('wood');
   if (strike) return together;
-  // 蓄力時若只有兩星，答錯會掉到一星。體力不足時先架盾，蓄力不耗盾。
+  // 蓄力時若星星剛好只夠立盾，答錯就立不起來。體力不足時先架盾，蓄力不耗盾。
   if (exposed && intent === 'charge') {
     if (earth) return breath('earth');
     if (best && close(best.next)) return breath(best.air);
-    if (canUse(d, 'guard') && d.stars === 2 && d.hp <= PLAYER_HP / 2) return guard;
-    if (best && d.stars === 3 && d.streak < 2) return '留星星擋大招';
+    if (canUse(d, 'guard') && d.stars === COST.guard && d.hp <= PLAYER_HP / 2) return guard;
   }
   if (!best) return;
   if (!close(best.next)) {
