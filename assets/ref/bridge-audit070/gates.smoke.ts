@@ -6,7 +6,8 @@ import { defaultSave, type SaveData } from '../../../src/save/types.ts';
 import { apply } from '../../../src/save/actions.ts';
 import { realm } from '../../../src/ui/realm.ts';
 import { against, billOf, nextOf, prizeOf, rival, type Fight } from '../../../src/ui/flow.ts';
-import { bridgeFlags, flagOf, spans, townBridge, towns, walking } from '../../map/crossings070/bridges.ts';
+import { bridgeFlags, flagOf, towns } from '../../../src/content/crossings.ts';
+import { spans, townBridge, walking } from '../../../src/engine/bridges.ts';
 import { surface } from '../../map/atlas/surface.ts';
 import { SCALE } from '../../../src/engine/realm.ts';
 

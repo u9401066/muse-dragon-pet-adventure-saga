@@ -54,7 +54,7 @@ const all = graph(), game = [...reach(all, ENTRIES)].sort();
 /** 已經有遊戲程式的資料夾。只可以變少：改行為就改原來那一份，不要在旁邊再開一層 */
 const HOMES = new Set(`battle battle/encounters battle/masters battle/spells battle/trials battle/worn battle/worn/armor dragon dragon/crest gentle
   items/checks items/economy items/icons items/learning items/pack map map/after049 map/aisles map/atlas map/atlas053 map/banks054 map/continuity map/craft049
-  map/crossings070 map/daylight map/errands map/folk066 map/footpaths map/gestures map/gestures/dragon map/harbor070 map/horizon map/kingdom048 map/living049
+  map/crossings070 map/daylight map/errands map/folk066 map/gestures map/gestures/dragon map/harbor070 map/horizon map/kingdom048 map/living049
   map/memory map/millstone map/motion map/old-city map/party map/party/frames map/paths049 map/props055 map/ratio048 map/road051 map/roomart069 map/roomqa069
   map/rooms069 map/route-depth map/sightline map/streets map/streets/city map/streets/common map/streets/ridge map/terrain048 map/town-life map/town048 map/verge
   map/watch050 map/wheel055 maps/boroughs maps/depth maps/expedition maps/grounding maps/route-land maps/station-fit maps/station-life maps/stations maps/turns
@@ -68,8 +68,6 @@ test('遊戲不引用草稿與稽核（assets/ref）', () => {
   expect(game.filter((f) => f.startsWith('assets/ref/'))).toEqual([]);
 });
 
-test('遊戲用到的 assets 程式也沒有新的循環引用', () => {
-  // 山景的底圖表和城鎮布景互相借資料，拆出資料表之後把這裡清空
-  const known = ['assets/map/horizon/foothills.ts', 'assets/map/horizon/terrain.ts', 'assets/map/horizon/vista.ts', 'assets/map/millstone/scenery.ts'];
-  expect(loops(all, game).filter((ring) => !ring.split(' → ').every((f) => known.includes(f)))).toEqual([]);
+test('遊戲用到的 assets 程式也沒有循環引用', () => {
+  expect(loops(all, game)).toEqual([]);
 });

@@ -5,33 +5,7 @@ import { TILE } from '../../../src/engine/map.ts';
 import type { Props } from '../../../src/ui/world/props.ts';
 import { partKey } from '../../../src/ui/world/board.ts';
 import { NORTH, SKYLINE } from './bounds.ts';
-import mill from './millstone.webp';
-import port from './three-lamps-harbor.webp';
-import snow from './silent-granary.webp';
-import cliff from './thunder-cliff.webp';
-import crown from './everlight.webp';
-import library from './sealed-library.webp';
-import inn from './crossroads-inn.webp';
-import chime from './chime-watch.webp';
-import post from './east-post.webp';
-import bridge from './east-bridge.webp';
-import reef from './turnback-reef.webp';
-
-// 每張長卷選一處主景，避開右上角的地圖。
-export const vistas: Record<string, [string, number]> = {
-  millstone: [mill,.28], 'three-lamps-harbor': [port,.39], 'silent-granary': [snow,.29],
-  'thunder-cliff': [cliff,.38], everlight: [crown,.36], 'sealed-library': [library,.33],
-  'crossroads-inn': [inn,.28], 'chime-watch': [chime,.32], 'east-post': [post,.30],
-  'east-bridge': [bridge,.5], 'turnback-reef': [reef,.4],
-  // 同一幅畫換取景中心。原圖留在原地區圖包，後續章節讀取同一個網址。
-  'book-tower': [library,.17], 'parchment-mill': [library,.78],
-  'everlight-tower': [crown,.25], 'tower-square': [crown,.56],
-  'everlight-market': [crown,.72], 'everlight-eastgate': [crown,.86], 'everlight-oldwall': [crown,.12],
-  'cloud-pasture': [chime,.68], 'late-pear': [inn,.72], 'pear-pass': [post,.64],
-  'old-ferry': [bridge,.68], 'road-tower': [inn,.46], 'scale-tower': [mill,.63],
-  'seven-wells': [post,.85], 'evening-bell': [port,.69], 'lamp-harbor-quay': [port,.58], 'lamp-harbor-hill': [port,.24], 'tide-tower': [reef,.82],
-  greyford: [snow,.72], 'north-store': [snow,.45], 'star-tower': [cliff,.63],
-};
+import { vistas } from './vistas.ts';
 
 /** 霧帶順著林冠高低消散。只在進城時畫一次。 */
 function soften(img: HTMLImageElement) {

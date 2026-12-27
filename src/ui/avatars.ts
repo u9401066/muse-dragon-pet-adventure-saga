@@ -42,6 +42,15 @@ import beam from '../../assets/foes/beam-giant-restored.webp';
 import harpyBlank from '../../assets/foes/quill-harpy-blank.webp';
 import measureBlank from '../../assets/foes/grain-measure-blank.webp';
 import fogBellBlank from '../../assets/foes/fog-bell-blank.webp';
+import sheepBlank from '../../assets/foes/scraped-sheep-blank.webp';
+import sheep from '../../assets/foes/scraped-sheep-restored.webp';
+import barnacleBlank from '../../assets/foes/barnacle-knight-blank.webp';
+import barnacle from '../../assets/foes/barnacle-knight-restored.webp';
+import colossusBlank from '../../assets/foes/bridge-colossus-blank.webp';
+import colossus from '../../assets/foes/bridge-colossus-restored.webp';
+import griffinBlank from '../../assets/foes/windless-griffin-blank.webp';
+import griffin from '../../assets/foes/windless-griffin-restored.webp';
+import footprint from '../../assets/foes/last-footprint-restored.webp';
 import { gentle } from '../../assets/gentle/mode.ts';
 import { gentleUrl } from './battle-art.ts';
 import { AVATARS } from './art-list.ts';
@@ -58,6 +67,7 @@ export const COMPANIONS: Readonly<Record<string, string>> = {
   'lamp-moth-restored': lampMoth, 'torn-banner-restored': tornBanner,
   'lost-courier-horse-blank': horseBlank, 'ink-wraith-blank': wraithBlank, 'ink-wraith-restored': wraith, 'stone-ox-blank': oxBlank, 'cairn-hound-blank': houndBlank,
   'bookworm-blank': bookwormBlank, 'bookworm-restored': bookworm, 'scale-sentinel-blank': sentinelBlank, 'scale-sentinel-restored': sentinel, 'beam-giant-blank': beamBlank, 'beam-giant-restored': beam, 'quill-harpy-blank': harpyBlank, 'grain-measure-blank': measureBlank, 'fog-bell-blank': fogBellBlank,
+  'scraped-sheep-blank': sheepBlank, 'scraped-sheep-restored': sheep, 'barnacle-knight-blank': barnacleBlank, 'barnacle-knight-restored': barnacle, 'bridge-colossus-blank': colossusBlank, 'bridge-colossus-restored': colossus, 'windless-griffin-blank': griffinBlank, 'windless-griffin-restored': griffin, 'last-footprint-restored': footprint,
 };
 export function avatarOf(code: string): string | undefined {
   if (gentle()) {

@@ -6,7 +6,6 @@ import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
 import type { Zone } from '../content/schema.ts';
 import { objectsOf } from '../engine/map.ts';
 import { departure } from '../engine/quest.ts';
-import { artOf } from '../engine/trace.ts';
 import { calmedIn } from '../engine/trigger.ts';
 import { aheadOf } from './ahead.ts';
 import { completedOf, freshIn, gateHint, grow, viewOf, type Aims } from './aims.ts';
@@ -15,7 +14,7 @@ import { mendSprites } from '../engine/mends.ts';
 import { plotSprites } from '../engine/plots.ts';
 import { gateOf, home, START, type Overlay } from './flow.ts';
 import { needPacks, zonePacks } from './packs.ts';
-import { markObject, marksIn, realm, roadsAt, talesIn, roadPages } from './realm.ts';
+import { markObject, marksIn, realm, roadsAt, talesIn, roadPages, traceSheets } from './realm.ts';
 import type { Notice } from './useNotice.ts';
 import type { Shelf } from './useShelf.ts';
 import { TOWNS, type Walk } from './useWalk.ts';
@@ -34,7 +33,7 @@ const spritesOf = (z: Zone) => [
   ...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []),
   ...[...objectsOf(z).flatMap((o) => [o, grow(o)]), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].map((o) => bodyOf(o)),
   ...(folkAt(z.id)?.chores ?? []).flatMap((c) => c.after.sprite ?? []),
-  ...(traceFiles.find((t) => t.zone === z.id)?.traces ?? []).flatMap((t) => (t.sprite ? [settle(artOf(t))] : [])),
+  ...traceSheets(traceFiles.find((t) => t.zone === z.id)?.traces ?? []),
   ...plotKeys(z.id), ...mendSprites(mendAt(z.id)).map(settle),
 ];
 

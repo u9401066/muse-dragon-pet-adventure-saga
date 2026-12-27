@@ -12,8 +12,8 @@ import { ridge } from './ridge/sheet.ts';
 import houseA from '../house-a.webp';
 import type { Sheet } from '../../../src/ui/world/props.ts';
 
-/** sheet.ts 的一筆：佔幾格、原圖寬高、腳底在圖高的比例、縮放。門窗已經關著、顏色已經淡一點，直接貼上去 */
-export interface Drawn { url: string; id: string; tiles: readonly [number, number]; size: readonly [number, number]; foot: number; scale: number }
+/** sheet.ts 的一筆：佔幾格、腳底在圖高的比例、縮放。門窗已經關著、顏色已經淡一點，直接貼上去 */
+export interface Drawn { url: string; id: string; tiles: readonly [number, number]; foot: number; scale: number }
 const sheets: Readonly<Record<string, readonly Drawn[]>> = { common, city, ridge };
 export const drawn: Readonly<Record<string, Drawn>> = Object.fromEntries(Object.entries(sheets).flatMap(([region, list]) => list.map((d) => [`${region}/${d.id}`, d])));
 

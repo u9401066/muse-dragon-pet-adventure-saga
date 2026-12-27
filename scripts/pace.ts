@@ -6,7 +6,8 @@
  */
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { RoadWatch } from '../assets/battle/encounters/road.ts';
-import { flagOf, onBridge, townBridge, type Crossing } from '../assets/map/crossings070/bridges.ts';
+import { flagOf, type Crossing } from '../src/content/crossings.ts';
+import { onBridge, townBridge } from '../src/engine/bridges.ts';
 import { visits } from '../assets/maps/ways070/visits.ts';
 import { englishWords, type Foe, type Gear, type Item, type ReadingLevel, type Shop, type Zone, type ZoneObject } from '../src/content/schema.ts';
 import type { Difficulty } from '../src/engine/battle.ts';
@@ -558,7 +559,7 @@ const FILE = new URL('../docs/pace.md', import.meta.url);
 const RULE_FILES = [
   ...['foes', 'gear', 'items', 'mends', 'shops', 'finds', 'sets', 'hearts', 'plots', 'maps/kingdom', 'maps/kingdom-stations', 'maps/kingdom-waysides'].map((f) => `src/content/${f}.json`),
   ...['battle', 'breath', 'duel', 'foe', 'gear', 'growth', 'hearts', 'mends', 'reach', 'realm', 'skilltree'].map((f) => `src/engine/${f}.ts`),
-  'src/save/actions.ts', 'src/ui/flow.ts', 'assets/battle/encounters/road.ts', 'assets/map/crossings070/bridges.ts', 'src/content/crossings.ts', 'assets/maps/ways070/visits.ts', 'docs/quests-g7.md', 'scripts/pace.ts', 'scripts/pace-report.ts', 'scripts/balance.ts',
+  'src/save/actions.ts', 'src/ui/flow.ts', 'assets/battle/encounters/road.ts', 'src/engine/bridges.ts', 'src/content/crossings.ts', 'assets/maps/ways070/visits.ts', 'docs/quests-g7.md', 'scripts/pace.ts', 'scripts/pace-report.ts', 'scripts/balance.ts',
 ];
 /** 這份報告是用哪一版的規則與劇本算的 */
 export function stamp(stops: readonly Stop[]): string {

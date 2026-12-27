@@ -1,7 +1,6 @@
 import { nearestMark } from '../../../assets/maps/ways070/near.ts';
 import { Ripples } from '../../../assets/map/kingdom048/ripples.ts';
 import { FOG } from '../../../assets/map/atlas/Mist.ts';
-import { bankGuard } from '../../../assets/map/banks054/channel.ts';
 import { Shadows } from '../../../assets/map/route-depth/shadows.ts';
 import { routeWeight } from '../../../assets/maps/route-land/route.ts';
 /** 王國：五個大區、海岸與王畿連成一片，每區從這頭走到那頭約五分鐘（docs/world-map.md） */
@@ -9,14 +8,15 @@ import { Ferry } from './ferry.ts';
 import { Halo } from './halo.ts';
 import Phaser from 'phaser';
 import { Trail as GroundTrail } from '../../../assets/map/atlas/Trail.ts';
-import { align, mayPass, onBridge, walking } from '../../../assets/map/crossings070/bridges.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { lens } from '../../../assets/maps/expedition/scale.ts';
+import { onBridge } from '../../engine/bridges.ts';
 import { Boarding } from '../../engine/ferry.ts';
+import { follow, ontoDeck, walk } from '../../engine/kingdom-walk.ts';
 import { latLon } from '../../engine/map.ts';
 import { paceOf, sample, SCALE, STROLL, type Pt, type Realm } from '../../engine/realm.ts';
 import { Country, type Mark, type Tale } from './country.ts';
-import { ABOVE_DECK, boots, deck, emit, hold, stick, type PlaceMark, type SpotMark } from './link.ts';
+import { ABOVE_DECK, boots, deck, emit, hold, mayPass, stick, type PlaceMark, type SpotMark } from './link.ts';
 import type { Art, Ground } from './land.ts';
 import { Blank, CYCLE, Pace, Party } from './walker.ts';
 
@@ -73,14 +73,9 @@ export class KingdomScene extends Phaser.Scene {
     this.country = new Country(this, realm, data.art, data.tales, data.marks, still, data.dpr, this.party, this.shadows, data.first);
     const paths = this.country.paths;
     [x, y] = paths.restore([x, y]);
-    const bank = bankGuard(realm, this.party, paths.constrain);
-    this.party.constrain = (p) => {
-      bank(p);
-      const deck = onBridge(realm,p.x,p.y);
-      if (deck) align(deck,p);
-    };
-    const restored = {x:x*S,y:y*S}, span = onBridge(realm,restored.x,restored.y);
-    if (span) align(span,restored);
+    this.party.constrain = follow(realm, paths, this.party);
+    const restored = { x: x * S, y: y * S };
+    ontoDeck(realm, restored);
     const dx = restored.x - this.party.x, dy = restored.y - this.party.y;
     for (const p of [this.party, this.party.hero, this.party.guide, this.party.dragon]) { p.x += dx; p.y += dy; }
     this.groundTrail = still ? null : new GroundTrail(this, this.party.x, this.party.y, CYCLE.hero / 2, realm);
@@ -168,18 +163,10 @@ export class KingdomScene extends Phaser.Scene {
     if (assist) this.pace.stop();
     const want = hold.on ? { x: 0, y: 0 } : this.path.length ? this.steer() : stick;
     const go = assist ?? (still || this.path.length ? want : this.pace.toward(want.x, want.y, dt));
-    const v = hold.on ? 0 : (STROLL * (1 + boots.pace) * dt) / 1000 / S, p = paths.step(x, y, go.x * v, go.y * v);
-    if (p.x !== x || p.y !== y) {
-      const next = { x:p.x*S, y:p.y*S };
-      if (!walking(realm,this.party,next,mayPass)) {
-        this.halt(); this.pace.stop(); paths.release(); p.x=x; p.y=y;
-      } else {
-        const bridge=onBridge(realm,next.x,next.y);
-        if (bridge && !onBridge(realm,this.party.x,this.party.y)) emit('hint',bridge.gate.name);
-        p.x=next.x/S; p.y=next.y/S;
-      }
-    }
-    const offer = !hold.on && this.boarding.step(realm, x, y, p, pushed, this.path.at(-1));
+    const v = hold.on ? 0 : (STROLL * (1 + boots.pace) * dt) / 1000 / S;
+    const p = walk(realm, paths, this.party, go.x * v, go.y * v, mayPass, hold.on ? undefined : { boarding: this.boarding, pushing: pushed, goal: this.path.at(-1) }), { offer } = p;
+    if (p.barred) { this.halt(); this.pace.stop(); paths.release(); }
+    if (p.entered) emit('hint', p.entered.gate.name);
     const went = Math.hypot(p.x - x, p.y - y);
     if (!assist && !this.path.length) this.feel(dt, went, v * Math.hypot(go.x, go.y), x, y);
     else this.stuck = 0;

@@ -1,4 +1,4 @@
-import { spans } from '../crossings070/bridges.ts';
+import { spans } from '../../../src/engine/bridges.ts';
 import { SCALE } from '../../../src/engine/realm.ts';
 /** 離線製圖。以 Realm 走得到的地點與道路為準，不重新產生地形或改動存檔。 */
 import {readFileSync} from 'node:fs';

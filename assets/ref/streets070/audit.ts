@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { city } from '../../map/streets/city/sheet.ts';
 import { ridge } from '../../map/streets/ridge/sheet.ts';
 import { common } from '../../map/streets/common/sheet.ts';
+import { dimensions } from '../../../scripts/webp.ts';
 
 const names = ['front-a', 'front-b', 'front-c', 'front-d', 'side-a', 'side-b', 'row-a', 'row-b',
   'back-a', 'back-b', 'empty-a', 'empty-b', 'shed', 'alley', 'wall-a', 'wall-b', 'field-a', 'field-b', 'field-c', 'far'];
@@ -15,10 +16,10 @@ for (const [area, list] of Object.entries({ city, ridge, common })) {
   for (const item of list) {
     const path = 'map/streets/' + area + '/' + item.id + '.webp';
     const file = Bun.file('assets/' + path);
-    const sha = new Bun.CryptoHasher('sha256').update(await file.bytes()).digest('hex');
+    const data = Buffer.from(await file.bytes()), sha = new Bun.CryptoHasher('sha256').update(data).digest('hex');
     assert(!seen.has(sha) && manifest.includes(sha), path);
     seen.add(sha);
-    const [w,h] = item.size;
+    const [w,h] = dimensions(data)!;
     assert(w === item.tiles[0] * 96 && item.scale === .5 && item.foot === 1, path);
     if ('door' in item) assert((item.door[1] - item.door[0]) * item.scale === 61 && item.door[1] <= h, path);
     const { exitCode, stdout } = Bun.spawnSync(['magick', '-limit', 'thread', '1', 'assets/' + path, '-alpha', 'extract', '-depth', '8', 'gray:-']);

@@ -1,6 +1,48 @@
-import { paceOf, SCALE as S, sample, type Realm, type Spot } from '../../../src/engine/realm.ts';
-import { storySite } from '../../maps/turns/roadside.ts';
-import { kind } from './kinds.ts';
+/** 路邊故事旁的溪、池與海灣：在哪裡、多寬、哪裡會踩到水。畫岸和走路讀同一份 */
+import { SCALE as S, sample, type Realm, type Spot } from './realm.ts';
+
+type Kind = 'bridge' | 'stream' | 'pond' | 'shore' | 'dry' | 'sea';
+
+// 與 Realm.spots 一樣從 0 起算。只列需要接水或鋪沙岸的地標，逐點對照見 assets/map/banks054/tales.md。
+// 麥田裡的碼頭已離水，老石橋正在清圳，船夫告狀在路口。井、染桶和紙槽只留器物內的水。
+const waters: readonly Readonly<Partial<Record<number, Kind>>>[] = [
+  { 0:'stream', 1:'bridge' },
+  {},
+  { 3:'pond', 6:'stream' },
+  { 0:'stream', 2:'stream', 4:'pond', 5:'stream' },
+  { 0:'shore', 1:'sea', 3:'shore', 4:'shore', 5:'sea', 6:'shore', 7:'shore', 8:'shore', 9:'sea' },
+];
+
+function kind(region: number, fork: number): Kind {
+  return waters[region]?.[fork] ?? 'dry';
+}
+
+/** 故事只移動圖，路尾的光圈與觸發點保持不動。以 12 像素網格核對完整圖幅。
+ * 位置只算一次，所以看的是土地本身，不看白霧退到哪裡。 */
+const positions = new WeakMap<Realm, Map<Spot, ReturnType<typeof locate>>>();
+function locate(r: Realm, s: Spot) {
+  const x = s.at[0] * S, y = s.at[1] * S;
+  const dry = r.dryGround(...s.at,.15);
+  const width = dry ? 168 : 112;
+  const offsets = [0,-24,24,-48,48,-72,72,-96,96,-112,112,-128,128,-144,144,-160,160];
+  for (const dy of [-56,-72,-88,-40,-24,0,16,32,-104]) for (const dx of offsets) {
+    const u = x + dx, v = y + dy;
+    if (dry && ![-66,0,66].every(a => r.dryGround((u+a)/S,v/S,.05))) continue;
+    let clear = true;
+    for (let i = 0; clear && i <= 14; i++) for (let j = 0; clear && j <= 12; j++)
+      clear = r.verge((u+width*(i/14-.5))/S, (v+4-j*width/14)/S,1)*S >= 14;
+    if (clear) return { x:u, y:v, width, dock:!dry };
+  }
+  return { x, y:y-56, width, dock:false };
+}
+
+export function storySite(r: Realm, s: Spot) {
+  let sites = positions.get(r);
+  if (!sites) positions.set(r,sites=new Map());
+  let site = sites.get(s);
+  if (!site) sites.set(s,site=locate(r,s));
+  return site;
+}
 
 export type Bed = { x:number; y:number; radius:number };
 const { sin, cos, hypot, PI } = Math;
@@ -86,22 +128,4 @@ export function waterAt(r:Realm) {
   };
   queries.set(r,wet);
   return wet;
-}
-
-type Feet = { x:number;y:number };
-/** 轉角時夥伴偶爾會切進水裡。先沿岸找隊形空位，實在太窄才靠攏。 */
-export function bankGuard(r:Realm, leader:Feet, wall:(p:Feet)=>void) {
-  const wet=waterAt(r);
-  return (p:Feet) => {
-    wall(p);
-    if (!wet(p.x/S,p.y/S)) return;
-    const dx=p.x-leader.x, dy=p.y-leader.y;
-    for (const a of [PI/4,-PI/4,PI/2,-PI/2,PI]) {
-      const x=leader.x+dx*cos(a)-dy*sin(a), y=leader.y+dx*sin(a)+dy*cos(a);
-      if (wet(x/S,y/S) || !r.dryGround(x/S,y/S) || !paceOf(r.ground(x/S,y/S))) continue;
-      p.x=x; p.y=y; wall(p);
-      return;
-    }
-    p.x=leader.x; p.y=leader.y;
-  };
 }

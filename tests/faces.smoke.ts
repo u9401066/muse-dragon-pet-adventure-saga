@@ -6,9 +6,10 @@ import { renderToStaticMarkup } from 'react-dom/server';
 import { files as maps } from '../src/content/maps/index.ts';
 import { files as quests } from '../src/content/quests/index.ts';
 import { files as stories } from '../src/content/story/index.ts';
+import { files as traces } from '../src/content/traces/index.ts';
 import millstone from '../src/content/maps/millstone.json';
 import everlight from '../src/content/maps/everlight.json';
-import { questSchema, storyChapterSchema, zoneSchema } from '../src/content/schema.ts';
+import { questSchema, storyChapterSchema, traceFileSchema, zoneSchema } from '../src/content/schema.ts';
 import { objectsOf } from '../src/engine/map.ts';
 import { PEOPLE, faceOf, avatarOf, portraitOf } from '../src/ui/art.ts';
 import { Bubble } from '../src/ui/StoryPanel.tsx';
@@ -17,9 +18,11 @@ import { bodyOf, isDrawn, SHEETS, zoneSheets } from '../src/ui/world/props.ts';
 import { FIGURES } from '../src/ui/world/figures.ts';
 import { foes } from '../src/content/foes.json';
 import { volumeFlag } from '../src/engine/quest.ts';
+import { leaveTraces } from '../src/engine/trace.ts';
 import { defaultSave } from '../src/save/types.ts';
 import { viewOf } from '../src/ui/aims.ts';
 import { zones } from '../src/ui/content.ts';
+import { traceSheets } from '../src/ui/realm.ts';
 
 test('石磨鎮閒聊共用小布的立繪，劇本保留表情，皮普不借小布的臉', () => {
   const boy = objectsOf(zoneSchema.parse(millstone)).find(o => o.id === 'bram')!;
@@ -88,6 +91,34 @@ test('每一位鎮民在地圖上都畫得出來，不會變成黑色方框', ()
   }).map((o) => `${o.name}：${bodyOf(o)}`);
   expect(blank).toEqual([]);
 }, 30_000);
+
+test('做完事才出現的人和東西，擺出來要用的立牌都先備好了，不會變成黑色方塊', () => {
+  const missing = traces.map((f) => traceFileSchema.parse(f)).flatMap((f) => f.traces.filter((t) => t.kind !== 'swap' && t.kind !== 'move' && !t.on).flatMap((t) => {
+    const town = zones.find((z) => z.id === f.zone)!, bare = { ...town, objects: [], exits: [], rooms: town.rooms?.map((r) => ({ ...r, objects: [] })) };
+    const ready = traceSheets([t]);
+    return objectsOf(leaveTraces(bare, [t])).filter((o) => !ready.includes(bodyOf(o))).map((o) => `${o.name}：${bodyOf(o)}`);
+  }));
+  expect(missing).toEqual([]);
+});
+
+test('孩子和大人不共用名字：臉、立牌和身高都照名字找，同名就會變成同一個人', () => {
+  const cast = [
+    ...maps.flatMap((f) => objectsOf(zoneSchema.parse(f))),
+    ...quests.flatMap((q) => questSchema.parse(q).adds ?? []),
+    ...traces.flatMap((f) => traceFileSchema.parse(f).traces),
+  ].flatMap((o) => o.kind === 'npc' && o.sprite && o.name ? [{ id: o.id, name: o.name, looks: o.sprite.split('|') }] : []);
+  const child = (looks: readonly string[]) => looks.some((l) => l === 'boy' || l === 'girl');
+  const GROWNUP = new Set(['man', 'woman', 'elder', 'sailor', 'smith', 'merchant', 'messenger', 'copyist', 'hunter', 'innkeeper', 'shipwright']);
+  // 有自己立牌的大人不用通用的樣子，改看人物表寫的年紀：二十歲以上算大人
+  const listed = readFileSync('docs/npc-list.md', 'utf-8');
+  const grownup = (name: string) => {
+    const about = listed.split(` \`${PEOPLE[name] ?? '-'}\`\n`)[1]?.split('\n### ')[0]?.split('\n- ')[0] ?? '';
+    return /^[二三四五六七八九]十/.test(/[一二三四五六七八九十]+多?歲/.exec(about)?.[0] ?? '');
+  };
+  const adults = new Set(cast.filter((o) => o.looks.some((l) => GROWNUP.has(l))).map((o) => o.name));
+  expect(cast.some((o) => o.id === 'tr-counting-boy')).toBe(true);
+  expect(cast.filter((o) => child(o.looks) && (adults.has(o.name) || grownup(o.name))).map((o) => `${o.name}（${o.id}）`)).toEqual([]);
+});
 
 test('升級橫幅與旅伴頁用得到幼龍和希爾薇的臉', () => {
   for (const [who, expr] of [['dragon', 'excited'], ['sylvie', 'neutral'], ['sylvie', 'gentle']] as const) expect(portraitOf(who, expr)).toContain(who);

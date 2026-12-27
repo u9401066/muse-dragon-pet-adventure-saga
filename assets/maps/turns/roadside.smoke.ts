@@ -2,7 +2,9 @@ import { expect, test } from 'bun:test';
 import { realm } from '../../../src/ui/realm.ts';
 import { SCALE } from '../../../src/engine/realm.ts';
 import { lens } from '../expedition/scale.ts';
-import { bridgeSites, nativeSpan, obscures, storySite } from './roadside.ts';
+import { bridgeSites } from '../../../src/engine/bridges.ts';
+import { storySite } from '../../../src/engine/creeks.ts';
+import { nativeSpan, obscures } from './roadside.ts';
 import { PlantLayout, spaced } from './planting.ts';
 
 test('五十個支路故事的畫面在路肩外，光圈和互動座標維持原位', () => {

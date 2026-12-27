@@ -25,7 +25,8 @@
     "girl": "大學徒",
     "hather": "海瑟",
     "old-penman": "練字的老先生",
-    "sheep": "碎皮縫的羊"
+    "sheep": "碎皮縫的羊",
+    "scraped-sheep-blank": "碎皮縫的羊"
   },
   "beats": [
     {
@@ -119,7 +120,7 @@
     {
       "id": "scraped-sheep-run",
       "kind": "clue",
-      "sprite": "sheep",
+      "sprite": "scraped-sheep-blank",
       "name": "背對著你的羊",
       "at": [
         23,
@@ -133,7 +134,7 @@
     {
       "id": "scraped-sheep-stay",
       "kind": "clue",
-      "sprite": "sheep",
+      "sprite": "scraped-sheep-restored",
       "name": "碎皮縫的羊",
       "at": [
         19,
@@ -278,7 +279,7 @@
     },
     "b04": {
       "type": "line",
-      "speaker": "sheep",
+      "speaker": "scraped-sheep-blank",
       "text": "讓開！桶子裡沒有水，我去溪裡找！大家倒的白水都在那裡！",
       "en": "Move! I want the white water in the stream!",
       "next": "b05"
@@ -292,7 +293,7 @@
     },
     "b06": {
       "type": "line",
-      "speaker": "sheep",
+      "speaker": "scraped-sheep-blank",
       "expr": "sad",
       "text": "破掉也比較白。",
       "en": "But then I will be white.",
@@ -306,7 +307,7 @@
     },
     "b08": {
       "type": "line",
-      "speaker": "sheep",
+      "speaker": "scraped-sheep-blank",
       "expr": "excited",
       "text": "你來刮！快！刮這裡！刮乾淨！",
       "en": "You do it! Quick! Make me clean!",

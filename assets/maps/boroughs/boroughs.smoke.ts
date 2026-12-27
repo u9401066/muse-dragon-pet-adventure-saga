@@ -18,8 +18,7 @@ test('聚落入口、燈位、貼圖與圖幅都對應同一把尺', () => {
     expect(textures[b.id], b.name).toBeTruthy();
     expect(file.size, b.name).toBeGreaterThan(0);
     expect(file.size, b.name).toBeLessThanOrEqual(500000);
-    const [w, h] = b.size, [x, y, high] = b.door, view = boroughs[b.name]!;
-    expect(sizes[view.key]).toEqual(b.size);
+    const view = boroughs[b.name]!, [w, h] = sizes[view.key]!, [x, y, high] = b.door;
     expect(w / view.width, b.name).toBeGreaterThan(2);
     expect(high * view.height / h).toBeCloseTo(b.clearance * PER_METER);
     expect(b.clearance).toBeGreaterThanOrEqual(1.95);

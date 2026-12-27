@@ -2,15 +2,16 @@
 import { strict as assert } from 'node:assert';
 import { routeTo, step, TILE } from '../../../src/engine/map.ts';
 import type { Zone } from '../../../src/content/schema.ts';
+import { dimensions } from '../../../scripts/webp.ts';
 import { landmark } from '../../map/streets/landmark/sheet.ts';
 
 const manifest=await Bun.file('assets/MANIFEST.md').text();
 let total=0, pixels=0, walks=0;
 const ids=new Set<string>();
 for (const item of landmark) {
-  const {id,tiles:[w,h],size:[width,height],lane,windows}=item;
+  const {id,tiles:[w,h],lane,windows}=item;
   const file='assets/map/streets/landmark/'+id+'.webp';
-  const bytes=await Bun.file(file).bytes();
+  const bytes=await Bun.file(file).bytes(), [width,height]=dimensions(Buffer.from(bytes))!;
   const sha=new Bun.CryptoHasher('sha256').update(bytes).digest('hex');
   assert(manifest.split('\n').some(line=>line.includes(file.slice(7))&&line.includes(sha)&&line.includes(String(bytes.length))),id);
   assert(!ids.has(id)); ids.add(id);

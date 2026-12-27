@@ -1,7 +1,9 @@
 import { expect, test } from 'bun:test';
-import { paceOf, SCALE as S } from '../../../src/engine/realm.ts';
-import { realm } from '../../../src/ui/realm.ts';
-import { approaches, bankGuard, waterAt } from './channel.ts';
+import { approaches, waterAt } from '../src/engine/creeks.ts';
+import { follow } from '../src/engine/kingdom-walk.ts';
+import { paceOf, SCALE as S } from '../src/engine/realm.ts';
+import { TownPaths } from '../src/engine/walls.ts';
+import { realm } from '../src/ui/realm.ts';
 
 test('五十條支路從大道到故事圈都有路，圈到圖腳的步道不跳進溪裡', () => {
   const r=realm().retreat(4), list=approaches(r), wet=waterAt(r);
@@ -46,7 +48,7 @@ test('缺板橋下有上、下游，清圳的橋下無水，兩道海灣接海�
   }
   const friend={x:arch.x+16,y:arch.y};
   expect(wet(friend.x/S,friend.y/S)).toBe(true);
-  bankGuard(r,{x:arch.x+47,y:arch.y},()=>{})(friend);
+  follow(r,new TownPaths(r),{x:arch.x+47,y:arch.y})(friend);
   expect(wet(friend.x/S,friend.y/S)).toBe(false);
   r.retreat(0);
 });

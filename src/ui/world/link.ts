@@ -1,4 +1,5 @@
 /** React 與 Phaser 的唯一接點：搖桿輸入、靠近的物件、手機效能 */
+import type { Crossing } from '../../content/crossings.ts';
 import type { ZoneObject } from '../../content/schema.ts';
 import type { Passage } from '../../engine/ferry.ts';
 import type { Gate } from '../../engine/map.ts';
@@ -49,6 +50,9 @@ export const deck = { height: 66 };
 export const ABOVE_DECK = 84;
 /** 對話或面板開啟時為 true，世界暫停接受移動 */
 export const hold = { on: false };
+/** 哪些橋過得去。由打開的那本書安裝，換書就卸下，沒有全域的通關清單 */
+export const passage: { allow?: (b: Crossing) => boolean } = {};
+export const mayPass = (b: Crossing): boolean => passage.allow?.(b) ?? false;
 /** 裝備對走路的加成，例如 0.15 為快 15% */
 export const boots = { pace: 0, sight: 0 };
 /** 希爾薇身上的行裝：立牌的名字（world/props.ts）；圖還沒到時畫面沿用平常的盔甲 */

@@ -3,6 +3,7 @@
 import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import type { Pack } from '../src/content/pack.ts';
+import { dimensions } from './webp.ts';
 
 const root = resolve(import.meta.dir, '..');
 export const LISTS = ['readings', 'story', 'quests', 'maps', 'maps/streets', 'goods', 'roads', 'traces', 'folk', 'heard', 'narration', 'clues', 'ponder'] as const;
@@ -68,11 +69,19 @@ export const artIndex = (): string => {
   const imports = lists.flatMap((l) => l.files.map(({ f }, i) => `import ${l.name.toLowerCase()}${i} from '../../assets/${l.dir}/${f}';\n`)).join('');
   return `/** 自動產生，請勿手改：bun run content */\n${imports}${lists.map((l) => `export const ${l.name}: Readonly<Record<string, string>> = {\n${l.files.map(({ key }, i) => `  '${key}': ${l.name.toLowerCase()}${i},\n`).join('')}};\n`).join('')}`;
 };
+/** 王國裡當主景的圖：代號開頭、資料夾、檔名。城鎮 relief-、小站 st-、五座塔與暫借的房子用原名 */
+const SIGHTS = [['relief-', 'maps/depth', /^([a-z-]+)\.webp$/], ['st-', 'maps/stations', /^([a-z-]+(?<!-a|-b|-stamp))\.webp$/], ['', 'map/millstone', /^([a-z-]+)\.webp$/], ['', 'map', /^(bld-[a-z-]+)\.webp$/], ['', 'ref/expedition', /^(tower-[a-z]+)\.webp$/]] as const;
+/** 主景的原圖寬高，從檔頭量 */
+export const sizeIndex = (): string => {
+  const rows = SIGHTS.flatMap(([prefix, dir, re]) => readdirSync(`${root}/assets/${dir}`).sort().flatMap((f) => { const id = re.exec(f)?.[1]; return id ? [`  '${prefix}${id}': [${dimensions(readFileSync(`${root}/assets/${dir}/${f}`))!.join(', ')}],\n`] : []; }));
+  return `/** 自動產生，請勿手改：bun run content。主景原圖的寬高；圖片下載前就能算出佔地，到站時鏡頭不會突然移動 */\nexport const sizes: Readonly<Record<string, readonly [number, number]>> = {\n${rows.join('')}};\n`;
+};
 if (import.meta.main) {
   for (const d of LISTS) writeFileSync(`${root}/src/content/${d}/index.ts`, indexOf(d));
   writeFileSync(`${root}/src/content/banks.ts`, bankIndex());
   writeFileSync(`${root}/src/content/catalog.ts`, catalogIndex());
   writeFileSync(`${root}/src/ui/art-list.ts`, artIndex());
+  writeFileSync(`${root}/assets/maps/station-fit/sizes.ts`, sizeIndex());
   // 電子小說的目錄要照整個故事走一遍，最後才排
   writeFileSync(`${root}/src/content/novel.json`, (await import('./novel.ts')).novelIndex());
   writeFileSync(`${root}/src/content/plan.json`, await (await import('./plan.ts')).planText());

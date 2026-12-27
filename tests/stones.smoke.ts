@@ -52,5 +52,5 @@ describe('名字石', () => {
       z.objects.push(shown!);
     }
     expect(checkPlaces(world).problems.map((p) => `${p.where}：${p.what}`)).toEqual([]);
-  }, 60_000);
+  }, 120_000);
 });

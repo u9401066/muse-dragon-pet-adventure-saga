@@ -1,4 +1,4 @@
-import { mayPass, townBridge } from '../../../assets/map/crossings070/bridges.ts';
+import { townBridge } from '../../engine/bridges.ts';
 import { stance } from '../../../assets/map/aisles/stance.ts';
 import { lettered, mapFont } from './lettering.ts';
 import type { Move } from '../../engine/react.ts';
@@ -27,7 +27,7 @@ import { BED, NORTH, SIDE, SOUTH, outskirts, outcrop } from '../../../assets/map
 import { mountVista } from '../../../assets/map/horizon/vista.ts';
 import { Outdoors } from '../../../assets/map/daylight/outdoors.ts';
 import { mountRoom } from '../../../assets/map/verge/room.ts';
-import { borrowedScale, stepPin } from '../../../assets/map/verge/sizing.ts';
+import { stepPin } from '../../../assets/map/verge/sizing.ts';
 import { SIGHT } from '../../engine/chart.ts';
 import type { Foe, Trail, Zone, ZoneObject } from '../../content/schema.ts';
 import { foes } from '../content.ts';
@@ -47,7 +47,7 @@ import { Passers } from './passers.ts';
 import { cleared } from '../../../assets/map/streets/index.ts';
 import { drawRoom, groundLayers, type Tiles } from './ground.ts';
 import { INK } from './ink.ts';
-import { ABOVE_DECK, attire, boots, deck, emit, hold, stick, type Near, type Ground } from './link.ts';
+import { ABOVE_DECK, attire, boots, deck, emit, hold, mayPass, stick, type Near, type Ground } from './link.ts';
 import { overlaps, sheltered } from '../../../assets/map/sightline/view.ts';
 import { detailOf, openedKey } from '../../../assets/map/details.ts';
 import { bodyOf, isDrawn, Props, settle, SHEETS, spriteOf } from './props.ts';
@@ -404,8 +404,7 @@ export class ZoneScene extends Phaser.Scene {
       const resting = o.id === 'king-dog' && this.d.completed?.includes('q5-king-retires') && this.textures.exists('npc-king-dog-rest');
       const pose = !o.path && gestureFrame(o.id, false, this.time.now, this.d.still, this.d.completed);
       const body = resting ? 'npc-king-dog-rest' : pose && this.textures.exists(pose) ? pose : bodyOf(o), drawn = !this.textures.exists(body) && isDrawn(body) ? this.props.look(body) : null, img = this.add.image(x, y - 4, body).setOrigin(0.5, SHEETS[body]?.foot ?? 0.95).setDepth(y - 4);
-      const borrowed = SHEETS[body] ? undefined : borrowedScale(o.name, body, img.height);
-      img.setScale(neighbourScale(o, body) ?? borrowed ?? drawn?.scale ?? stature(img, body, 64)); this.tinted.push(img);
+      img.setScale(neighbourScale(o, body) ?? drawn?.scale ?? stature(img, body, 64)); this.tinted.push(img);
       const was = /^(.+)-(blank|restored)$/.exec(o.sprite), foe = was && foes.find(f => f.id === was[1]);
       if (!(foe && gentle()) && !o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
       const actor: Actor = { o, img, home: foot, goal: foot };

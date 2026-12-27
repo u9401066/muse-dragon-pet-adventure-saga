@@ -5,7 +5,7 @@ import { zoneSchema } from '../../../src/content/schema.ts';
 import { TILE } from '../../../src/engine/map.ts';
 import { sceneryKeys, towns } from '../millstone/scenery.ts';
 import { BED, NORTH, SIDE, SKYLINE, SOUTH, outcrop, outskirts } from './terrain.ts';
-import { vistas } from './vista.ts';
+import { vistas } from './vistas.ts';
 
 test('城邊只擴畫面，原來的道路、河道與出入口仍對齊，含暑假地圖', () => {
   const zones = files.map(file => zoneSchema.parse(file));

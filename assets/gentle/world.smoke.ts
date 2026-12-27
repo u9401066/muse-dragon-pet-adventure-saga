@@ -2,7 +2,7 @@ import { expect, test } from 'bun:test';
 import type Phaser from 'phaser';
 import { gentleBody } from './display.ts';
 import { gentle, setGentle } from './mode.ts';
-import { mapBody, mapFigure } from './world.ts';
+import { mapBody, mapFacing, mapFigure } from './world.ts';
 
 function stand(base: string) {
   const history: string[] = [];
@@ -55,6 +55,23 @@ test('專用線索立牌在切回一般顯示時保留原比例、落腳和圖�
     expect(prop.image.texture.key).toBe('detail-duck-treant');
     expect(prop.image.scaleX).toBe(.51);
     expect(prop.image.originY).toBe(.91);
+  } finally {
+    prop.destroy();
+    setGentle(original);
+  }
+});
+
+test('正式圖載好以後，轉身不換回墨線圖，呼吸也照新的大小', async () => {
+  const original = gentle(), id = 'hollow-armor', prop = stand(id + '-restored');
+  let moves: { scaleY: number }[] = [{ scaleY: 9 }];
+  Object.assign(prop.image.scene, { tweens: { getTweensOf: () => moves, killTweensOf: () => { moves = []; }, add: (t: { scaleY: number }) => { moves.push(t); } } });
+  try {
+    setGentle(false);
+    mapFigure(prop.image, id, 'east-post', 1.8, 'restored');
+    await Promise.resolve();
+    expect(mapFacing(prop.image, id + '-restored')).toBe('map-hollow-armor-restored');
+    expect(moves).toHaveLength(1);
+    expect(moves[0]!.scaleY).toBeCloseTo(prop.image.scaleX * 1.02);
   } finally {
     prop.destroy();
     setGentle(original);

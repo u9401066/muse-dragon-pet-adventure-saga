@@ -99,7 +99,7 @@
 | `herb-drawer` | 藥鋪的舊抽屜 | `crate` | 舊木抽屜，角落一個圓圓的洞，洞口木頭很新，掉出紙屑；1 格 |
 | `light-hammer` | 長柄的鎚子 | `anvil` | 兩支鎚子靠在一起，一支頭大，一支柄長，柄長的木頭有一點黑；1 格 |
 | `stair-plan` | 樓梯施工圖 | `noticeboard` | 一張長長的紙，畫二十四條橫線，幾條旁邊打叉；1 格 |
-| `stair-dark` | 樓梯底下的小門 | `crate` | 一扇很矮的木門，門縫裡流出沙子；1 格 |
+| `stair-dark` | 樓梯底下的小門 | `crate` | 一扇很矮的木門，門縫裡流出沙子；1 格（先用 `map/in-door`，縮小） |
 | `why-board` | 諾拉的記事板 | `noticeboard` | 木板上釘一長條紙，拖到地上又往前捲兩圈，字不可讀；1 格 |
 | `not-yet-board` | 還不知道 | `noticeboard` | 同一塊木板，換成整齊的一張紙，最上面一行字特別大；1 格 |
 | `straw-cushion` | 牆角的草編坐墊（`lent-cushion` 共用） | `straw` | 新的草編圓坐墊，旁邊立一塊歪歪的小牌子；`lent-cushion` 中間凹下去，放一張紙條；1 格 |

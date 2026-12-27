@@ -12,7 +12,7 @@ import { relative } from 'node:path';
 import { texture } from './contract.ts';
 import { questSchema, traceFileSchema, zoneSchema } from '../../../src/content/schema.ts';
 import { present } from '../../../src/engine/map.ts';
-import { dimensions } from '../art-review070/dimensions.ts';
+import { dimensions } from '../../../scripts/webp.ts';
 import { digest, inspect, ruler } from './contract.ts';
 
 const refs=process.argv.slice(3).filter(s=>s.startsWith('--branch='));

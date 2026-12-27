@@ -1673,6 +1673,19 @@
 - 地圖：雷痕崖，第五幕結束後站在路口木板西邊（目前借用 `apprentice`）。輪廓是短罩袍加斜背皮袋，主色灰藍配芥末黃
 - 外觀：`a thin earnest seventeen-year-old medieval tower apprentice, freckled nose, short dark brown curly hair sticking out under a mustard-yellow knitted cap, knee-length grey-blue hooded robe, dark brown leg wraps and sturdy boots, white parchment dust on his cuffs, old leather satchel worn crosswise, small wooden whistle on a cord around his neck, holding a little notebook wrapped in waxed cloth`
 
+### 柯迪 `cody`
+
+雷痕崖數雷聲的男孩。八歲，男，1.25 公尺。（原本也叫羅倫，跟衡塔斷了腿的爸爸 `lorren` 撞名；兩人不同，2026-12-27 改。）
+
+- 臉與髮：圓臉，耳朵凍得紅紅的，淺棕色短髮被風吹得往後翹
+- 衣著：深綠色厚毛衣，灰色圍巾繞兩圈，羊毛綁腿，舊皮靴
+- 隨身物：沒有；兩隻手扳著指頭
+- 姿態與脾氣：抬頭看遠遠的雲，嘴裡一直在數，跟他說話也不會停
+- 關係：住在雷痕崖，沒有任務
+- 立繪：neutral
+- 地圖：雷痕崖的路邊，痕跡物件 `tr-counting-boy`（目前借用 `boy`）
+- 外觀：`a medieval mountain boy of eight, round face, ears red from the cold, short light brown hair blown back by the wind, thick dark green sweater, grey scarf wrapped twice, wool leg wraps and old leather boots, counting on his fingers and gazing up at distant clouds`
+
 ### 蘇娜 `suna`
 
 三燈港賣掃帚的，掃帚一掃就掉白絮。四十六歲，女，1.60 公尺。劇本暫用通用小人 `woman`。
@@ -4435,14 +4448,14 @@
 - 衣著：灰藍裙子，腰上綁著裝羊毛的袋子
 - 地圖：正面立牌一張（先借用 `girl`）
 - 外觀：`a patient medieval highland girl of nine, long braid, freckled nose, grey-blue dress, a pouch full of wool tufts at her waist`
-### 紡羊毛的阿嬤（說話時用 `elder`）
-〈雲上牧場〉。牧場最老的人，第一雙留給過河的人的靴子是從她家拿出去的。撿羊毛的女孩是她的孫女。七十八歲，女，1.46 公尺。
+### 紡羊毛的阿嬤 `wool-granny`
+〈雲上牧場〉。牧場最老的人，第一雙留給過河的人的靴子是從她家拿出去的。撿羊毛的女孩是她的孫女。七十八歲，女，1.46 公尺。（以前跟別的老人家共用 `elder`，2026-12-27 起有自己的代號。）
 - 臉與髮：白髮編成一條細辮子盤在頭上，眼皮垂垂的
 - 衣著：灰藍圍巾，圍裙上黏著羊毛
 - 地圖：不單獨放人物，只在 `m4-extra-boots` 說話
 - 外觀：`a tiny medieval highland grandmother of seventy-eight, thin white braid wound around her head, heavy eyelids, grey-blue shawl, apron dusted with wool tufts, a drop spindle in her hand`
 ### 來玩的牧場孩子 `pasture-visitor`
-〈舊渡口〉。跟爸爸來撿河蚌殼。七歲，女，1.20 公尺。
+〈舊渡口〉。跟爸爸來撿河蚌殼。七歲，女，1.20 公尺。就是〈趕車家的女孩〉那一位，同一個代號、同一張圖；年紀和樣子以那一段（九歲、兩條短辮子）為準，這裡只補隨身物。
 - 臉與髮：短髮，耳朵旁邊插一根草
 - 衣著：綠背心，口袋鼓鼓的都是殼
 - 地圖：正面立牌一張（先借用 `girl`）
@@ -4602,8 +4615,8 @@
 - 地圖：第八幕上地圖（先借用 `woman`）
 - 外觀：`a small resolute village mother of thirty-six, wide forehead, dark brown hair tied tightly back, shadows under her eyes, dark brown dress with a damp hem, a piece of sackcloth over her shoulders`
 
-### 丹娜 `dana`
-〈衡塔〉。羅倫家最大的女兒。十歲，女，1.32 公尺。
+### 丹娜 `lorren-dana`
+〈衡塔〉。羅倫家最大的女兒。十歲，女，1.32 公尺。（原本寫 `dana`，跟三燈港的黛娜撞在一起；兩人不同，2026-12-27 改。）
 - 臉與髮：瘦臉，深棕色短辮子，一邊的辮子鬆了
 - 衣著：改小的灰外套，光著一隻腳，另一隻腳穿著太大的鞋
 - 隨身物：一根撿來的樹枝
@@ -4652,7 +4665,7 @@
 - 外觀：`a tiny grandmother in plum-red wool with a very long grey scarf, her round-faced son in a faded brick-red coat behind her, and a serious nine-year-old boy standing on a wooden crate with a sheet of paper stuck to his hat`
 ### 天平衛士 `scale-sentinel`
 〈衡塔〉。喚回名字以後留在塔底的石衛士，不必另畫：用 `monster-list.md` 批次六 `scale-sentinel` 的復名圖。
-- 地圖：先借用 `stone`，復名圖到了改成 `scale-sentinel-restored`
+- 地圖：已用 `scale-sentinel-restored`。圖上兩個秤盤都垂在手邊、各有一隻麻雀，地圖上的短句已改成一樣（2026-12-27），不必為地圖重畫。戰鬥結束那句還是「放到地上、左邊一隻」（`foes.json` 的 `restored`），要一起改
 ### 從長明城來的爺爺 `city-grandpa`
 〈衡塔〉。四一二年冬天在長明城吃過那些麥子的人。七十多歲，男，1.66 公尺。
 - 臉與髮：寬臉，眼皮很厚，鬍子剪得整齊
@@ -4872,9 +4885,9 @@
 - 地圖：不上地圖，只有旁白提到（先借用 `girl`）
 - 外觀：`a responsible mountain girl of fourteen, square face, one upturned eyebrow, thick black braid, faded blue tunic, knee patches in two colours, a half-mended sock in her hand`
 
-### 鏟雪的哥登 `gordon`
+### 鏟雪的哥登 `snow-gordon`
 
-南岸村子的人，每天第一個到橋上鏟雪。四十六歲，男，1.76 公尺。出場：`q6-whose-snow`，`q6-soup-round`、`q6-attic-table` 用旁白提到。
+南岸村子的人，每天第一個到橋上鏟雪。四十六歲，男，1.76 公尺。出場：`q6-whose-snow`，`q6-soup-round`、`q6-attic-table` 用旁白提到。（原本寫 `gordon`，跟長明城的戈登撞在一起；兩人不同，2026-12-27 改。）
 
 - 臉與髮：長臉，下巴有一道凹，沙褐色頭髮剪得很短，睫毛上常常沾著雪
 - 衣著：墨綠厚外套，腰上綁一條麻繩，兩隻手套不同顏色
@@ -5928,7 +5941,7 @@
 - 地圖：正面立牌一張（先借用 `sheep`），小羊「一袋」「兩袋」各一張
 - 外觀：`a small black short-haired doe goat with upright ears and short backswept horns, very round belly, a strip of apron string hanging from her mouth, bold calm stare`
 
-沿用的角色：`kober`、`bart`、`joanna`、`glenn`、`peg`、`ona`、`finn`、`dana`、`granny-wa`、`queue-cook`（煮湯的太太）、`queue-girl`（排隊的小女孩）。
+沿用的角色：`kober`、`bart`、`joanna`、`glenn`、`peg`、`ona`、`finn`、`lorren-dana`、`granny-wa`、`queue-cook`（煮湯的太太）、`queue-girl`（排隊的小女孩）。
 ### 米羅 `miro`
 
 〈方箱和圓桶〉。梨樹村木匠的兒子，坐在第六十四圈。每天隔著火堆假裝不認識蘿拉，演得很爛。二十二歲，男，1.75 公尺。注意和岔路旅店那邊的米洛 `milo` 是兩個人，英文寫 Miro。
@@ -6271,7 +6284,7 @@
 - 地圖：正面立牌一張（先借用 `elder`）
 - 外觀：`a sharp-tongued tiny grandmother of seventy-four, small face with very bright eyes, thin white braid coiled on her head, dark green padded coat, bare feet in a tub of warm water, holding a bundle of old letters tied with a blue strip`
 
-第三批沿用的角色：`bart`、`afu`、`afu-wife`、`dana`、`lorren`、`joanna`、`niall`、`kettle-smith`（銅鍋鎮的老鐵匠）、`dirk`、`peg`、`joseph`、`queue-boy`、`broom-mu`、圍藍布巾的巴力（長坡來的鄰居）、約拿（扛空袋子的叔叔）。
+第三批沿用的角色：`bart`、`afu`、`afu-wife`、`lorren-dana`、`lorren`、`joanna`、`niall`、`kettle-smith`（銅鍋鎮的老鐵匠）、`dirk`、`peg`、`joseph`、`queue-boy`、`broom-mu`、圍藍布巾的巴力（長坡來的鄰居）、約拿（扛空袋子的叔叔）。
 <!-- 六年級支線 結束 -->
 <!-- 六年級支線（潮塔、路塔） 開始 -->
 ## 六年級支線（潮塔、路塔）的新人物（12 人）

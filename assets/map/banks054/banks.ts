@@ -1,6 +1,6 @@
 import { ferryGround } from './wharf.ts';
 import { sample, type Realm } from '../../../src/engine/realm.ts';
-import { approaches, type Approach, type Bed } from './channel.ts';
+import { approaches, type Approach, type Bed } from '../../../src/engine/creeks.ts';
 
 type Paint = CanvasRenderingContext2D;
 type Stamp = (key:string,x:number,y:number,w:number,h:number,flip:boolean)=>void;

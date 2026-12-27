@@ -18,7 +18,7 @@ import { atlas, pieces } from '../route-depth/banks.ts';
 import trades from '../town-life/trades.webp';
 import { sheet } from '../town-life/atlas.ts';
 import { layout } from '../town-life/layout.ts';
-import { vistas } from '../horizon/vista.ts';
+import { vistas } from '../horizon/vistas.ts';
 import { harborKeys } from '../harbor070/index.ts';
 import { standKeys } from '../errands/stands.ts';
 import { cityFiles, cityPoints, cityClues } from '../old-city/sheets.ts';

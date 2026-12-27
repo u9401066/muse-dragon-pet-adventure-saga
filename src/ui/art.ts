@@ -93,6 +93,27 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   背著長箱子的先生: 'box-man', 背箱子那家的女孩: 'box-girl', 門框家的女孩: 'box-girl', 發棚位的阿姨: 'tent-aunt', 貼花的師傅: 'roof-man', 排第一個的先生: 'loud-man',
   畫地圖的男孩: 'chalk-boy', 跳地圖的孩子: 'chalk-boy', 旅店的女孩: 'inn-girl', 校場的男孩: 'drill-boy', 排隊的阿姨: 'chalk-aunt', 抱嬰兒的媽媽: 'tent-mother', 養鵝的杜恩: 'duen', 牧場的男孩: 'pasture-boy', 沒有聲音的老先生: 'hoarse-man',
   畢利: 'duty-boy', 畢利的爸爸: 'boy-father', 明天值日的太太: 'next-aunt', 送雞湯的阿姨: 'late-aunt', 打鐵的師傅: 'hoop-smith', 不認識的小孩: 'small-kid',
+  // 2026-12-27 補登記：劇本裡會說話、還沒有代號的人（docs/npc-list.md）。立牌多半先借通用的樣子，立繪交件後不必再改這裡
+  // 七井礦場
+  六口人家的爸爸: 'four-family', 數井的女孩: 'well-girl', 伙房的大嬸: 'cook', 米菈的媽媽: 'mira-mother', 艾文的阿嬤: 'evan-granny', 書吏: 'grain-scribe', 運木頭的車伕: 'wood-driver', 小弟弟: 'small-boy', 掉了兩顆牙的男孩: 'tooth-boy', 新來的燒水工: 'boiler', 戴紅帽的礦工: 'red-hat', 戴藍帽的礦工: 'blue-hat', 杭特的太太: 'hunt-wife', 杭特家的老大: 'hunt-son',
+  // 晚鐘號
+  老水手: 'old-sailor', 小水手: 'cabin-boy', 門後的女人: 'door-voice', 抱鍋子的女孩: 'pot-girl', 漁村的阿嬤: 'village-gran', 划船的女人: 'rower',
+  // 羊皮紙坊
+  小學徒: 'paper-boy', 大學徒: 'big-apprentice', 紙坊師傅: 'mill-master', 趕驢的人: 'carter', 練字的老先生: 'old-penman', 席妮: 'sini', 戴夫: 'dave', 凱雅: 'kaya', 班森: 'benson', 管墨的學徒: 'ink-boy', 管橋的人: 'bridge-keeper', 擺攤的媽媽: 'scribe-mother', 擺攤的爸爸: 'scribe-father', 寄信的大嬸: 'hen-letter-woman', 左岸的村長: 'left-bank-head', 右岸的村長: 'right-bank-head',
+  // 雲上牧場、舊渡口。來玩的牧場孩子就是趕車家的女孩
+  牧場的大嬸: 'pasture-people', 撿羊毛的女孩: 'pasture-girl', 紡羊毛的阿嬤: 'wool-granny', 路過的女人: 'passing-woman', 劈柴的叔叔: 'quiet-uncle', 做起司的一家: 'cheese-family', 四歲的弟弟: 'little-brother', 來玩的牧場孩子: 'pasture-visitor', 補靴子的老兵: 'boot-soldier',
+  // 三年級與五年級主線。班諾就是旅店的老客人
+  班諾: 'benno', 韋德: 'wade', 潮塔的採買: 'tide-buyer', 喬安: 'joanna', 諾頓: 'norton', 路易: 'louis', 老亨: 'old-heng', 補網的老婆婆: 'net-granny', 伊達阿嬤: 'granny-ida', 雷尼: 'renny', 戴帽子的人: 'slip-hat',
+  // 衡塔。丹娜和三燈港的黛娜是兩個人
+  扛空袋子的叔叔: 'queue-man', 排隊的小女孩: 'queue-girl', 煮湯的太太: 'queue-cook', 有三個弟弟的男孩: 'queue-boy', 從長明城來的爺爺: 'city-grandpa', 長坡來的鄰居: 'neighbor-bali', 羅倫: 'lorren', 羅倫的太太: 'lorren-wife', 丹娜: 'lorren-dana', 漢姆: 'ham', 七井來的太太: 'well-wife', 銅鍋鎮的老鐵匠: 'kettle-smith', 圈長們: 'ring-leaders',
+  // 雷痕崖數雷聲的男孩，原本也叫羅倫，和衡塔斷了腿的爸爸撞名
+  柯迪: 'cody',
+  // 星塔。鏟雪的哥登和長明城的戈登是兩個人；提燈的人就是奧斯卡
+  趕柴車的叔叔: 'wood-carter', 守牌子的人: 'sign-man', 賣熱栗子的女孩: 'chestnut-girl', 披著毛線披肩的太太: 'shawl-woman', 毛線披肩太太: 'shawl-woman', 披肩太太的婆婆: 'shawl-mother', 戴皮帽的人: 'fur-hat-man', 皮帽人的太太: 'fur-hat-wife', 賣蠟燭的老先生: 'candle-man', 奧斯卡太太: 'oscar-wife', 提燈的人: 'oscar', 大桶: 'big-tub', 中桶: 'middle-tub', 小桶: 'little-tub', 磨刀的布洛: 'brom', 織毛線的太太: 'young-wife', 織毛線太太的先生: 'young-husband', 學人說話的年輕人: 'mimic', 鏟雪的哥登: 'snow-gordon',
+  // 書塔、潮塔、路塔、長明塔
+  維達: 'veda', 艾咪: 'amy', 柔伊: 'zoe', 提水的小學徒: 'water-apprentice', 扛木頭的船工: 'dock-worker', 從河對岸來的太太: 'far-bank-woman', 守路的人: 'road-keeper', 送命令的騎士: 'order-rider', 洗衣服的太太: 'moved-woman', 踩石頭的女孩: 'step-girl', 來聽消息的人: 'tower-listener', 布告板旁邊的人: 'luka', 走音的小羊: 'tune-lamb',
+  // 會說話的失名者。還沒喚回名字的那幾句，劇本的說話者直接寫 -blank
+  沒有人的腳印: 'last-footprint-restored', 碎皮縫的羊: 'scraped-sheep-restored', 紙摺的飛龍: 'parchment-wyvern-restored', 藤壺騎士: 'barnacle-knight-restored', 坐在渡船邊的藤壺騎士: 'barnacle-knight-restored', 石橋巨人: 'bridge-colossus-restored', 塞壬像: 'prow-siren-restored', 天平衛士: 'scale-sentinel-restored', 走路的獅鷲: 'windless-griffin-blank', 小獅鷲: 'windless-griffin-restored', 坐在鍋子裡的獅鷲: 'windless-griffin-restored',
   龍: 'old-dragon', // 尾聲的大龍，圖還沒到以前顯示「龍」字，不借小龍的臉
 };
 /** 沒有這個表情時，依序改用相近的 */

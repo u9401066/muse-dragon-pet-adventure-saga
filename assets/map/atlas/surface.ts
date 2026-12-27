@@ -1,4 +1,4 @@
-import { onBridge } from '../crossings070/bridges.ts';
+import { onBridge } from '../../../src/engine/bridges.ts';
 import type { Zone } from '../../../src/content/schema.ts';
 import { groundAt, TILE } from '../../../src/engine/map.ts';
 import { SCALE, type Realm } from '../../../src/engine/realm.ts';
