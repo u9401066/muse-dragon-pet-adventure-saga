@@ -16,6 +16,7 @@ import siren from '../../assets/foes/prow-siren-restored.webp';
 import crab from '../../assets/foes/net-crab-restored.webp';
 import crabBlank from '../../assets/foes/net-crab-blank.webp';
 import fogBell from '../../assets/foes/fog-bell-restored.webp';
+import riverSerpent from '../../assets/foes/river-serpent-restored.webp';
 import thunderbird from '../../assets/foes/half-thunderbird-restored.webp';
 import mimicBlank from '../../assets/foes/chest-mimic-blank.webp';
 import mimic from '../../assets/foes/chest-mimic-restored.webp';
@@ -38,6 +39,7 @@ export const COMPANIONS: Readonly<Record<string, string>> = {
   'chest-mimic-blank': mimicBlank, 'loose-page-restored': page, 'chest-mimic-restored': mimic, 'old-treant-blank': treantBlank, 'parchment-wyvern-blank': wyvernBlank,
   'old-treant-restored': treant, 'stone-ox-restored': ox, 'parchment-wyvern-restored': wyvern, 'prow-siren-restored': siren, 'net-crab-restored': crab, 'net-crab-blank': crabBlank, 'fog-bell-restored': fogBell, 'half-thunderbird-restored': thunderbird,
   'quill-harpy-restored': harpy,
+  'river-serpent-restored': riverSerpent,
   'lost-courier-horse-blank': horseBlank, 'ink-wraith-blank': wraithBlank, 'ink-wraith-restored': wraith, 'stone-ox-blank': oxBlank, 'cairn-hound-blank': houndBlank,
 };
 export function avatarOf(code: string): string | undefined {

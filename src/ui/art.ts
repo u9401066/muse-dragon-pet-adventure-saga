@@ -70,6 +70,9 @@ export const PEOPLE: Readonly<Record<string, string>> = {
   汀娜: 'granny-ink', 赫姆: 'hemm', 尼可: 'nico', 珂拉: 'cora', 埃德: 'edd', 佩格: 'peg', 羅德: 'rhodes', 約恩: 'yorn', 炘妮: 'bread-girl', 莉絲: 'sitter-liss', 葛瑞: 'grinder-grey', 小蘆: 'ribbon-woman', 小八: 'little-eight', 哈維: 'captain',
   // 六年級支線（docs/npc-list.md）
   大鬍子的大哥: 'big-beard', 修車的大叔: 'cart-fixer', 賣掃把的老木: 'broom-mu', 賣畚箕的老木: 'pan-mu', 趕車的大叔: 'birch-driver', 管糧車的大哥: 'cart-boss', 第十七圈的圈長: 'ring-head', 說話小聲的太太: 'soft-wife', 第六十二圈的圈長: 'other-head', 帶蘿蔔的阿嬤: 'radish-granny', 放石子的小男孩: 'stone-boy', 新婚的先生: 'groom', 新婚的太太: 'bride', 養羊的阿伯: 'goat-uncle', 黑山羊: 'black-goat', 很有學問的先生: 'arrow-man', 小栗: 'little-chestnut',
+  // 六年級支線（潮塔、路塔；docs/npc-list.md）
+  修船的哥哥: 'boat-brother', 修船的妹妹: 'boat-sister', 雷夫: 'ralph', 想撐船的男孩: 'pole-boy', 男孩的爸爸: 'pole-father', 數海鷗的女孩: 'gull-girl',
+  量東西的酒杯小妖: 'tankard-imp-restored', 外礁的霧鐘: 'fog-bell-restored', 水蛇: 'river-serpent-restored',
   布蘭: 'bran', 茉莉: 'molly', 老師: 'teacher', 皮普: 'pip', 希爾薇: 'sylvie',
 };
 /** 沒有這個表情時，依序改用相近的 */

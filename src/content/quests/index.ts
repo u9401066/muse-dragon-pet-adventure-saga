@@ -440,23 +440,31 @@ import q5WindowDesk from './q5-window-desk.json';
 import q5WormHiccups from './q5-worm-hiccups.json';
 import q5WorstDish from './q5-worst-dish.json';
 import q5YouAreLate from './q5-you-are-late.json';
+import q6BeansInTheWall from './q6-beans-in-the-wall.json';
 import q6BlanketsForBooks from './q6-blankets-for-books.json';
 import q6BronzeRim from './q6-bronze-rim.json';
 import q6DrawABean from './q6-draw-a-bean.json';
 import q6EmptySacks from './q6-empty-sacks.json';
+import q6FiftyCups from './q6-fifty-cups.json';
 import q6GlennAsleep from './q6-glenn-asleep.json';
 import q6GoatShed from './q6-goat-shed.json';
 import q6LeafOnTheBucket from './q6-leaf-on-the-bucket.json';
 import q6MovingCommas from './q6-moving-commas.json';
 import q6NorthIsFinn from './q6-north-is-finn.json';
 import q6OneLineMore from './q6-one-line-more.json';
+import q6OneOldPlank from './q6-one-old-plank.json';
+import q6PoleAcross from './q6-pole-across.json';
 import q6RingSnore from './q6-ring-snore.json';
+import q6SandRoadBell from './q6-sand-road-bell.json';
 import q6SignDuty from './q6-sign-duty.json';
 import q6SixHeadaches from './q6-six-headaches.json';
 import q6SnowStall from './q6-snow-stall.json';
 import q6SoupEveryTenDays from './q6-soup-every-ten-days.json';
+import q6TailStuck from './q6-tail-stuck.json';
+import q6TenStepsADay from './q6-ten-steps-a-day.json';
 import q6TenWrongWords from './q6-ten-wrong-words.json';
 import q6ThreeLeft from './q6-three-left.json';
+import q6TwelveCups from './q6-twelve-cups.json';
 import q6TwentyOne from './q6-twenty-one.json';
 import q6TwoOldMu from './q6-two-old-mu.json';
 import q6TwoSuppers from './q6-two-suppers.json';
@@ -902,23 +910,31 @@ export const files: readonly unknown[] = [
   q5WormHiccups,
   q5WorstDish,
   q5YouAreLate,
+  q6BeansInTheWall,
   q6BlanketsForBooks,
   q6BronzeRim,
   q6DrawABean,
   q6EmptySacks,
+  q6FiftyCups,
   q6GlennAsleep,
   q6GoatShed,
   q6LeafOnTheBucket,
   q6MovingCommas,
   q6NorthIsFinn,
   q6OneLineMore,
+  q6OneOldPlank,
+  q6PoleAcross,
   q6RingSnore,
+  q6SandRoadBell,
   q6SignDuty,
   q6SixHeadaches,
   q6SnowStall,
   q6SoupEveryTenDays,
+  q6TailStuck,
+  q6TenStepsADay,
   q6TenWrongWords,
   q6ThreeLeft,
+  q6TwelveCups,
   q6TwentyOne,
   q6TwoOldMu,
   q6TwoSuppers,
