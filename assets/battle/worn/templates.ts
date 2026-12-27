@@ -8,7 +8,7 @@ export type EquipmentTemplate = {
 };
 export const templates: Readonly<Record<string, EquipmentTemplate>> = {
   'ice-tapping-blade': { blade: [185, 333, 472, 18] },
-  'crook-staff': { blade: [119, 375, 440, 44] },
+  'crook-staff': { blade: [131, 400, 453, 55] },
   'left-aboard-blade': { blade: [194, 306, 472, 17] },
   'quiet-watch-blade': { blade: [124, 392, 493, 16] },
   'ship-nail-sword': { blade: [143, 356, 486, 17] },

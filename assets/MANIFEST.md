@@ -6286,6 +6286,8 @@
 | `battle/worn/detail-snow-rim-helm.webp` | 羊皮沿盔穿戴圖 | 256×256 WebP | 7390 | `13c4f04b67daf855da7c5473e569734c6dddd6f6ce7d9db3e6e99bae25e5a598` | ImageGen 依原創裝備圖另繪，ImageMagick 製版。右向三分之二側面，帽沿以下透明，額頭統一定位 |
 | `battle/worn/detail-snowpass-helm.webp` | 雪嶺護耳盔穿戴圖 | 256×256 WebP | 10632 | `2b8be2b1a7c96a77fda8bd2bd63a4309e56292ad6cc3b3a4fda85a3d7343d4f5` | ImageGen 依原創裝備圖另繪，ImageMagick 製版。右向三分之二側面，帽沿以下透明，額頭統一定位 |
 | `battle/worn/detail-threshing-hat.webp` | 晒麥草帽穿戴圖 | 256×256 WebP | 8194 | `a1fb12abb2e31d925ed36eaf792ebed1044fe6dbe46b5a0fefcab506216ee345` | ImageGen 依原創裝備圖另繪，ImageMagick 製版。右向三分之二側面，帽沿以下透明，額頭統一定位 |
+| `battle/worn/detail-cliff-rail-bell.webp` | 崖邊欄杆鈴穿戴圖 | 256×256 WebP | 10844 | `1e84d7905e8f523b9ab092706bfd787630769751f546932f3626e4088d40a32c` | ImageGen 依原創裝備圖另繪，保留掛環與鈴身，移除周圍景物 |
+| `battle/worn/detail-wandering-bell.webp` | 找不到在哪裡的鈴穿戴圖 | 256×256 WebP | 10630 | `a2243b5105c1c071fbc5856a4d759c30e4b5185f8ab2de03ec6848814943dcae` | ImageGen 依原創裝備圖另繪，保留掛環與鈴身，移除周圍景物 |
 | `battle/worn/detail-wool-cape.webp` | 雲羊毛披風穿戴圖 | 256×256 WebP | 11584 | `b19a585dec377ee6f9ac17292971465368c1723945b936870d83dee98715a600` | ImageGen 依原創裝備圖另繪，ImageMagick 製版。龍背側面短披風，右側領扣，衣襬朝尾部飄動 |
 | `battle/worn/detail-sail-cape.webp` | 風帆披風穿戴圖 | 256×256 WebP | 13582 | `6d4261f261e029e1116ebde38f342c7cb3850808cff272a4c5a3c6f8c3c44bfb` | ImageGen 依原創裝備圖另繪，ImageMagick 製版。龍背側面短披風，右側領扣，衣襬朝尾部飄動 |
 | `battle/worn/detail-oat-sack-cape.webp` | 麥袋小披風穿戴圖 | 256×256 WebP | 14588 | `02cf0e0dcd8fe1afd9691085bd077fb49af022417dcde0a718d64626e19ec3d2` | ImageGen 依原創裝備圖另繪，ImageMagick 製版。龍背側面短披風，右側領扣，衣襬朝尾部飄動 |
@@ -6818,3 +6820,24 @@ OpenAI ImageGen 原創，Sharp 分切與編碼。六件鎧甲依序為正面、�
 | `battle/worn/armor/carry-back-vest.webp` | 背人的皮甲 | 768×244 WebP | 56928 | `36bfe43abaa8a006e6d3b6f85bb8be8f727649ed7702aaa675523f3ccaeead8d` |
 | `battle/worn/armor/let-down-gown.webp` | 放長的學士袍 | 768×244 WebP | 52312 | `26e94e32c2eef1c1acd21e922b62f3cc76da7eda16691fd7fb373a6dfc4fdbcd` |
 | `battle/worn/armor/six-sheet-armor.webp` | 六層紙甲 | 768×244 WebP | 68876 | `43e91bf790e2c45f18e5090f9bd7c00bc9f46c113ce087949b71656796d4ac59` |
+
+## 地圖上戴的頭盔（2026-12-27，Codex `headwear071`）
+
+一張兩格：左正面、右背面。
+
+| 檔案 | 內容 | 規格 | 位元組 | SHA-256 |
+|---|---|---|---|---|
+| `map/party/caps/ask-way-cap.webp` | 問路皮盔（正面、背面） | 192×96 WebP | 4556 | `1f5224f41b4b9092f2d9f9512d2782a9e0dcdcbb41683955e7fa3ac10146a31e` |
+| `map/party/caps/barrel-hoop-helm.webp` | 箍桶頭盔（正面、背面） | 192×96 WebP | 4832 | `089bd65727c8b5b59bacde42f52c625bfa322c20ab7b0edf503154e033a92e9e` |
+| `map/party/caps/bread-tin-helm.webp` | 麵包烤模盔（正面、背面） | 192×96 WebP | 4004 | `0b80984c2ee04d77aa7c5f9f3c2ea291d3d12df7efc5ca364a8acbfc339d80c4` |
+| `map/party/caps/clanging-helm.webp` | 愛敲鐘的頭盔（正面、背面） | 192×96 WebP | 5454 | `c185db0199cb3d75d75885b03f11e483835e13651763aa920668a8f02d5579ff` |
+| `map/party/caps/lanolin-felt-helm.webp` | 羊油氈帽盔（正面、背面） | 192×96 WebP | 4144 | `335fb5b480dae4727a6b3ccd1944144578d1bf2807c9d59ef8fe84c7077db02d` |
+| `map/party/caps/las-pot-helm.webp` | 拉斯的鍋子盔（正面、背面） | 192×96 WebP | 4726 | `00dfd52b385299a6543f9c854ad6d2ad31499695267afbc787e0ec8787feb5d1` |
+| `map/party/caps/look-back-helm.webp` | 往後看的頭盔（正面、背面） | 192×96 WebP | 4486 | `37c66872e77c407d4bae8f544f0f7b3bc074bba77f32be1f9d5f2a87dc111013` |
+| `map/party/caps/map-scholar-cap.webp` | 學士量圖帽（正面、背面） | 192×96 WebP | 4102 | `3b2f0b42418b73beaca72534f1d309d5c7d68bcb563a4851546d7710c962def2` |
+| `map/party/caps/night-market-cap.webp` | 夜市檢查帽（正面、背面） | 192×96 WebP | 5378 | `fa6d1e4945c4b30563b287a9aa2f077f9dde64d6b7bfb8d9ba5925e479ffdc35` |
+| `map/party/caps/red-vane-helm.webp` | 紅風旗頭盔（正面、背面） | 192×96 WebP | 5464 | `be998e350a5db5057451990e9ac39458f0a0480a5bd08f799a94064dc87e7d2b` |
+| `map/party/caps/snow-rim-helm.webp` | 晒麥草帽（正面、背面） | 192×96 WebP | 3708 | `de09ce253c4795a0f817ca3af609915186c6502f381c8d1d7aaaebb60346bdd0` |
+| `map/party/caps/snowpass-helm.webp` | 晒麥草帽（正面、背面） | 192×96 WebP | 4904 | `fb36ad77f7205c9d05c07308c09afbf75be9c91cab36648cfa5c3be1e786f9c4` |
+| `map/party/caps/threshing-hat.webp` | 晒麥草帽（正面、背面） | 192×96 WebP | 6062 | `a8570411abc94649c9631170a4436d8034b8ef023bf9f3a2b76a8892065a35b0` |
+| `map/party/caps/tunnel-leather-helm.webp` | 坑道硬皮盔（正面、背面） | 192×96 WebP | 4626 | `b04b55d2f959f47b7111429db94f9e853166e800bcb7c56feb1354b18d74cec2` |

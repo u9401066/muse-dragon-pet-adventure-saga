@@ -1,3 +1,5 @@
+import { drawGear, walkingDetail } from './layers.ts';
+import { hatPair } from './caps/sheet.ts';
 import { fitting } from '../../battle/worn/templates.ts';
 import { adjust, equipped as pins, stepMount, walkingKey, type Layer } from '../../battle/worn/placement.ts';
 /** 隊伍行走圖。玩家仍穿黃斗篷，盾與劍掛在希爾薇身上。和戰鬥、行囊讀同一份實際穿戴。 */
@@ -52,26 +54,31 @@ export async function compose({stage, look, gear: equipped}: Dress, read = loadI
   const layers = ['helm', 'weapon', 'shield', 'charm', 'cape', 'bell', 'crest'] as const;
   const hat = worn.find(i => i.slot === 'helm' && i.id !== 'rain-brim-helm');
   const icons: Partial<Record<typeof layers[number], HTMLImageElement>> = {};
+  const cape = worn.find(i => i.slot === 'cape');
+  const pair = hat && hatPair(hat.id);
   let body = suit;
-  const [knight, pet, armor] = await Promise.all([
+  const [knight, pet, armor, hats, profile] = await Promise.all([
     outfit ? bodies(outfit,read).catch(() => { body = 'sylvie'; return bodies(sheet(body),read); }) : bodies(sheet('sylvie'),read),
     isEgg ? bodies([egg],read) : bodies(sheet(shape.sprite),read),
     armorFor(gear.armor, read),
+    pair ? read(pair).catch(() => undefined) : undefined,
+    !isEgg && cape && cape.url !== ITEM[cape.id] ? read(cape.url).catch(() => undefined) : undefined,
     Promise.all(layers.map(async slot => {
-      const id = gear[slot], url = slot === 'helm' ? hat?.url : id && ITEM[id];
+      const id = gear[slot], url = slot === 'helm' ? hat?.url :
+        walkingDetail(slot,'') ? worn.find(i => i.slot === slot)?.url : id && ITEM[id];
       if (url && (!isEgg || slot === 'helm' || slot === 'weapon' || slot === 'shield' || slot === 'charm')) {
         try { icons[slot] = await read(url); } catch { /* 單一掛件缺圖仍能上路 */ }
       }
     })),
   ]);
   const stamp = (g: Painter, slot: Layer, actor: string, face: View, frame: number) => {
-    const img = icons[slot], id = gear[slot];
+    const pair = slot === 'helm' && face !== '-side' ? hats : undefined;
+    const img = pair ?? (slot === 'cape' && walkingDetail(slot,face) ? profile : undefined) ?? icons[slot], id = gear[slot];
     if (!id || !img) return;
-    const original = stepMount(actor, face, frame, slot, id);
+    const original = stepMount(actor, face, frame, slot, id, !!pair);
     if (!original) return;
     const m = adjust(original, fitting(pins, id, walkingKey(actor, face)));
-    g.save(); g.translate(m.x,m.y); g.rotate(m.angle);
-    g.drawImage(img,-m.width/2,-m.width/2,m.width,m.width); g.restore();
+    drawGear(g,img,m,slot,face,!!pair);
   };
   const result: Company = {stage, knight: {} as SetOfViews, pet: {} as SetOfViews};
   for (const [index,face] of views.entries()) {

@@ -1,5 +1,9 @@
-import { fitting, inherits, templates } from '../../assets/battle/worn/templates.ts';
-import { adjust, equipped } from '../../assets/battle/worn/placement.ts';
+import { wield } from '../../assets/battle/worn/grip.ts';
+import { fitHelm } from '../../assets/battle/worn/headwear.ts';
+import { bladeOf, fitBlade, fitShield } from '../../assets/battle/worn/blade.ts';
+export { bladeOf } from '../../assets/battle/worn/blade.ts';
+import { fitting, inherits } from '../../assets/battle/worn/templates.ts';
+import { adjust, equipped, type Mount } from '../../assets/battle/worn/placement.ts';
 import { thread } from '../../assets/battle/worn/thread.ts';
 import { gentle } from '../../assets/gentle/mode.ts';
 import { familiar } from '../../assets/gentle/display.ts';
@@ -364,80 +368,63 @@ export function outfitFromPerks(perks: Perks): BattleEquipment {
 }
 
 // 每張姿勢共用 1200 × 1024 畫布。座標量到劍鍔、劍尖、胸針、盾心或頸扣。
-type Mount = { x: number; y: number; width: number; angle: number; originX: number; originY: number };
 // 額心和帽沿在每個姿勢分別量測，不能跟著胸針或龍頸平移。
-function brim(x: number, y: number, angle: number): Mount {
-  return { x, y, angle, width: 216, originX: .5, originY: .64 };
+function brim(x: number, y: number, width: number, angle: number): Mount {
+  return { x, y, angle, width, originX: .5, originY: .5 };
 }
 function knight(x: number, y: number, tx: number, ty: number, cx: number, cy: number, sx: number, sy: number, raised = false) {
   return {
     weapon: { x, y, width: Math.hypot(tx-x, ty-y) + 8, angle: Math.atan2(ty-y, tx-x), originX: 0, originY: .5 },
     charm: { x: cx, y: cy, width: 57, angle: 0, originX: .5, originY: .5 },
-    shield: { x: sx, y: sy, width: 234, angle: raised ? .16 : -.24, originX: .5, originY: .5 },
+    shield: { x: sx, y: sy, width: 202, angle: raised ? .16 : -.24, originX: .5, originY: .5 },
   };
 }
+/** 各姿勢的金扣中心、領口斜度、角根及其傾角，單位為 1200 × 1024 原畫像素。 */
 function neck(x: number, y: number, angle: number, browX: number, browY: number, tilt: number) {
   return {
-    crest: { x: browX, y: browY, width: 105, angle: tilt, originX: .5, originY: .55 },
-    cape: { x: x + 20, y, width: 393, angle: angle - .10, originX: .885, originY: .4 },
-    scarf: { x: x - 16, y: y - 24, width: 292, angle, originX: .64, originY: .32 },
-    bell: { x: x + 21, y: y + 25, width: 115, angle: 0, originX: .5, originY: .12 },
+    crest: { x: browX, y: browY, width: 98, angle: tilt, originX: .5, originY: .55 },
+    cape: { x, y, width: 393, angle: angle - .10, originX: .885, originY: .4 },
+    scarf: { x: x - 36, y: y - 24, width: 292, angle, originX: .64, originY: .32 },
+    bell: { x, y: y + 18, width: 115, angle: 0, originX: .5, originY: .12 },
   };
 }
 const mounts: Record<string, Partial<Record<Slot | 'scarf', Mount>>> = {
-  'road-3-coat-idle': { ...knight(585,535,933,674,510,357,421,459), helm: brim(474,205,0.14) },
-  'road-3-coat-windup': { ...knight(464,151,87,322,568,401,448,254), helm: brim(575,287,0.36) },
-  'road-3-coat-attack': { ...knight(765,630,1022,866,615,445,691,508), helm: brim(649,319,0.36) },
-  'road-3-coat-guard': { ...knight(438,408,749,289,518,412,743,405,true), helm: brim(513,279,0.24) },
-  'road-3-coat-hurt': { ...knight(610,644,886,838,563,456,504,559), helm: brim(550,319,0.21) },
-  'road-3-idle': knight(583,553,916,699,502,371,419,465),
-  'road-3-windup': knight(444,157,79,325,560,405,436,258),
-  'road-3-attack': knight(746,645,994,871,588,469,675,532),
-  'road-3-guard': knight(432,425,742,300,516,427,742,413,true),
-  'road-3-hurt': knight(604,654,874,844,552,468,500,572),
-  'road-3-helm-idle': knight(583,538,932,728,513,365,412,456),
-  'road-3-helm-windup': knight(424,151,63,362,577,419,424,248),
-  'road-3-helm-attack': knight(765,661,992,892,591,452,662,549),
-  'road-3-helm-guard': knight(408,452,743,315,526,438,732,428,true),
-  'road-3-helm-hurt': knight(631,664,874,856,535,473,486,565),
-  'sylvie-idle': { ...knight(599,525,1004,666,498,348,410,473), helm: brim(471,205,0.14) },
-  'sylvie-windup': { ...knight(416,171,79,362,580,445,440,248), helm: brim(550,308,0.33) },
-  'sylvie-attack': { ...knight(759,658,994,862,562,464,533,506), helm: brim(606,325,0.33) },
-  'sylvie-guard': { ...knight(395,404,766,262,490,414,742,378,true), helm: brim(489,265,0.21) },
-  'sylvie-hurt': { ...knight(650,653,918,822,535,450,443,565), helm: brim(513,304,0.03) },
-  'dragon-idle': neck(548,640,.04,649,350,0.25),
-  'dragon-breath': neck(596,714,.20,814,442,-0.13),
-  'dragon-hurt': neck(554,740,-.06,807,542,0.92),
-  'juvenile-idle': neck(748,488,-.06,754,218,0.29),
-  'juvenile-breath': neck(743,624,.39,892,363,-0.18),
-  'juvenile-hurt': neck(652,710,.2,815,482,0.87),
-  'young-idle': neck(966,507,.05,920,232,0.31),
-  'young-breath': neck(882,630,.35,1040,280,-0.16),
-  'young-hurt': neck(858,516,.28,1125,421,1.03),
-  'adult-idle': neck(972,531,.09,915,229,0.27),
-  'adult-breath': neck(879,666,.38,1057,306,-0.22),
-  'adult-hurt': neck(861,639,.25,1115,493,0.99),
-  'ancient-idle': neck(927,585,.11,914,260,0.25),
-  'ancient-breath': neck(888,636,.38,1059,330,-0.17),
-  'ancient-hurt': neck(852,588,.37,1066,471,1.17),
+  'road-3-coat-idle': { ...knight(584,537,933,674,510,357,436,468), helm: brim(482,208,136,.16) },
+  'road-3-coat-windup': { ...knight(469,149,87,322,568,401,455,288), helm: brim(577,284,124,.29) },
+  'road-3-coat-attack': { ...knight(766,634,1022,866,615,445,624,532), helm: brim(652,320,141,.28) },
+  'road-3-coat-guard': { ...knight(439,409,749,289,518,412,744,405,true), helm: brim(518,279,132,.20) },
+  'road-3-coat-hurt': { ...knight(611,646,886,838,563,456,489,565), helm: brim(548,318,137,.04) },
+  'road-3-idle': knight(581,552,916,699,502,371,434,466),
+  'road-3-windup': knight(450,151,79,325,560,405,431,292),
+  'road-3-attack': knight(748,648,994,871,588,469,609,541),
+  'road-3-guard': knight(433,425,742,300,516,427,744,413,true),
+  'road-3-hurt': knight(603,655,874,844,552,468,491,575),
+  'road-3-helm-idle': knight(580,538,932,728,513,365,419,462),
+  'road-3-helm-windup': knight(433,146,63,362,577,419,431,279),
+  'road-3-helm-attack': knight(764,663,992,892,591,452,615,558),
+  'road-3-helm-guard': knight(410,452,743,315,526,438,735,428,true),
+  'road-3-helm-hurt': knight(630,664,874,856,535,473,476,570),
+  'sylvie-idle': { ...knight(579,512,1004,666,498,348,420,469), helm: brim(474,214,141,.16) },
+  'sylvie-windup': { ...knight(438,157,79,362,580,445,431,280), helm: brim(555,310,129,.29) },
+  'sylvie-attack': { ...knight(741,641,994,862,562,464,577,518), helm: brim(608,328,141,.28) },
+  'sylvie-guard': { ...knight(378,410,766,262,490,414,744,378,true), helm: brim(490,268,138,.24) },
+  'sylvie-hurt': { ...knight(634,637,918,822,535,450,450,562), helm: brim(505,308,148,-.035) },
+  'dragon-idle': neck(546,637,0.04,644,341,0.24),
+  'dragon-breath': neck(605,698,0.2,805,436,-0.13),
+  'dragon-hurt': neck(566,680,-0.06,809,530,0.92),
+  'juvenile-idle': neck(775,516,-0.06,760,222,0.29),
+  'juvenile-breath': neck(756,647,0.39,879,352,-0.18),
+  'juvenile-hurt': neck(664,641,0.2,816,478,0.87),
+  'young-idle': neck(958,504,0.05,917,223,0.28),
+  'young-breath': neck(870,617,0.35,1024,275,-0.16),
+  'young-hurt': neck(849,507,0.28,1119,413,1.03),
+  'adult-idle': neck(961,533,0.09,913,226,0.26),
+  'adult-breath': neck(862,656,0.38,1036,302,-0.21),
+  'adult-hurt': neck(845,633,0.25,1110,483,0.99),
+  'ancient-idle': neck(922,581,0.11,905,255,0.25),
+  'ancient-breath': neck(885,634,0.38,1033,313,-0.19),
+  'ancient-hurt': neck(843,582,0.37,1060,463,1.17),
 };
-// 以商品圖的 512 × 512 參考座標記下劍鍔中心、劍尖。
-const blades: Readonly<Record<string, [number, number, number, number]>> = {
-  'ember-poker-blade': [181, 331, 465, 30],
-  'melon-vine-blade': [206, 339, 446, 29],
-  'hollow-bamboo-sword': [171, 345, 456, 37],
-  'green-pencil-sword': [188, 314, 453, 29],
-  'breakwater-blade': [144, 363, 476, 32],
-  'mill-blade': [151, 363, 470, 32],
-  'mill-watch-blade': [145, 356, 479, 28],
-  'ridge-sword': [145, 361, 476, 32],
-  'debt-sword': [188, 307, 497, 21],
-  'granary-watch-blade': [146, 354, 493, 13],
-};
-export function bladeOf(id: string) {
-  const parent = inherits(id);
-  return templates[id]?.blade ?? blades[id] ?? (parent ? templates[parent]?.blade ?? blades[parent] : undefined);
-}
 /** 原畫的手指與握柄留在前景。沿著劍鍔朝握柄留一小段，僅顯示替換的劍身和護手。
  * 戰鬥畫布與行囊 CSS 共用同一組邊界，座標為商品圖寬高的比例。 */
 export function bladeClip(item: Worn): readonly (readonly [number, number])[] | undefined {
@@ -453,14 +440,22 @@ export function baseMount(key: string, item: Worn): Mount | undefined {
   if (bodyPiece(item)) return undefined;
   const slot = (inherits(item.id) ?? item.id) === 'guard-scarf' ? 'scarf' : item.slot;
   const mount = mounts[key]?.[slot];
-  if (!mount || slot !== 'weapon') return mount;
-  // 商品圖上劍身朝右上方，旋轉後讓劍鍔到劍尖對準底圖。
-  const [gx, gy, tx, ty] = bladeOf(item.id) ?? [145, 361, 476, 32];
-  const dx = tx - gx, dy = ty - gy;
-  return {
-    ...mount, originX: gx / 512, originY: gy / 512,
-    angle: mount.angle - Math.atan2(dy, dx), width: mount.width * 512 / Math.hypot(dx, dy),
-  };
+  if (mount && slot === 'crest') {
+    // 羽毛、垂墜額帶留在眼睛後上方，低頭受擊時跟著額頭的角度轉。
+    const id = inherits(item.id) ?? item.id;
+    // 風向額飾的細繩在圖框上緣，若套用墜飾的中心，繩子會懸在龍角上方。
+    if (id === 'wind-feather-crest') return { ...mount, originX: .67, originY: .39, width: 82 };
+    const hangs = ['nodding-crest','spoonbill-crest','no-glow-crest','worn-quill-crest'].includes(id);
+    return hangs ? { ...mount, originY: .73, width: 86 } : mount;
+  }
+  if (mount && slot === 'helm') return fitHelm(item.id, mount);
+  if (mount && slot === 'weapon') {
+    const {blade,wrist} = wield(item.id,key,mount);
+    const fitted = fitBlade(item.id, blade);
+    return wrist.turn ? {...fitted,wrist} : fitted;
+  }
+  if (mount && slot === 'shield') return fitShield(item.id, mount);
+  return mount;
 }
 
 /** 校正以完整原畫為準，戰鬥和行囊共用；著色龍最後才縮成一半。 */
