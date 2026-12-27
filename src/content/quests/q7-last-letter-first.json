@@ -1,0 +1,749 @@
+{
+  "questId": "q7-last-letter-first",
+  "title": "瑪莎從最後一封開始讀",
+  "curriculum": [
+    "健 Fa-IV-2",
+    "國 Ba-IV-1",
+    "英 Ae-IV-4"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "greyford",
+  "giver": "瑪莎",
+  "note": "瑪莎大老遠趕來，一見面就罵人。四十封信她照塞進門縫的順序讀，讀到一半就不讀了。",
+  "needs": [
+    "done:m7-late-ferry",
+    "done:m7-two-sheets"
+  ],
+  "cast": {
+    "innkeeper": "瑪莎",
+    "cora": "珂拉",
+    "finn": "芬恩"
+  },
+  "beats": [
+    {
+      "object": "martha-grey",
+      "at": "a01",
+      "until": "b01",
+      "objective": "二月底，瑪莎的車到了灰渡。她站在渡口，手插著腰。過去看看"
+    },
+    {
+      "object": "cora-grey",
+      "at": "b01",
+      "until": "c01",
+      "objective": "珂拉躲在燈的後面。問她要不要出來"
+    },
+    {
+      "object": "roll-desk",
+      "at": "c01",
+      "until": "d01",
+      "objective": "四十封信散在名冊人家的桌上，都沒有寫日子。去排一排"
+    },
+    {
+      "object": "martha-grey",
+      "at": "d01",
+      "until": "e01",
+      "objective": "把那兩封信照先後拿給瑪莎看"
+    },
+    {
+      "object": "salt-ledger",
+      "at": "e01",
+      "until": "f01",
+      "objective": "鹽販的車停在碼頭邊，帳本攤開著。去看看他每年記了什麼"
+    },
+    {
+      "object": "ferry-post",
+      "at": "f01",
+      "objective": "渡口的柱子旁邊多了一個木箱。她們都在那裡等你"
+    }
+  ],
+  "adds": [
+    {
+      "id": "martha-grey",
+      "kind": "npc",
+      "sprite": "innkeeper",
+      "name": "瑪莎",
+      "at": [
+        16,
+        23
+      ],
+      "when": "before",
+      "talk": [
+        "「我沒有在生氣。我是在擦東西。這根柱子上次是誰擦的？」"
+      ]
+    },
+    {
+      "id": "salt-ledger",
+      "kind": "clue",
+      "sprite": "cart",
+      "name": "鹽販的車",
+      "at": [
+        5,
+        25
+      ],
+      "when": "before",
+      "talk": [
+        "車上堆著鹽袋，袋子上攤著一本帳本，用一塊石頭壓著。鹽販去麵包店了，他說誰要看都可以看。"
+      ]
+    },
+    {
+      "id": "grey-mailbox",
+      "kind": "clue",
+      "sprite": "detail-letter-bag",
+      "name": "渡口的郵箱",
+      "at": [
+        16,
+        23
+      ],
+      "when": "after",
+      "talk": [
+        "一個木箱，蓋子用鉸鏈釘著，一打開就嘎吱叫。上面寫著：「往三燈港，每月初五收。沒有寫完的也可以寄。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "cora-grey",
+      "ending": "read-aloud",
+      "talk": [
+        "「我每天念一封給她聽。她每一封都要插嘴。昨天那一封，她插了十一次。」",
+        "「她說我現在的腳，跟她織的第三雙一樣大。那後面的十五雙，她不知道是織給誰的。」"
+      ]
+    },
+    {
+      "object": "cora-grey",
+      "ending": "one-by-one",
+      "talk": [
+        "「第一封回信到了。她把我的信改了四個錯字，寄回來給我看。」",
+        "「她說我現在的腳，跟她織的第三雙一樣大。那後面的十五雙，她不知道是織給誰的。」"
+      ]
+    },
+    {
+      "object": "ferry-post",
+      "talk": [
+        "柱子旁邊釘了一個郵箱。珂拉每天早上打開來看，看完再關上。有時候裡面是信，有時候是一隻襪子。"
+      ]
+    },
+    {
+      "object": "finn-grey",
+      "talk": [
+        "“First in, first out.” 先放進去的，先拿出來。我現在送信，都用繩子綁成一疊，掉到河裡也不會亂。我沒有掉到河裡過，我只是說說。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "信封上那個圓圓的印子",
+    "kind": "life",
+    "text": "故事裡的信沒有寫日子，先後就亂了。真的世界裡，信封上多半還有另外一個人替你記著：郵局的郵戳。寄信的時候，郵局會在郵票上蓋一個圓印，讓這張郵票不能再用第二次，也記下這封信是哪一天、從哪裡寄出來的。寫信的人忘了寫日期，看郵戳就查得到。家裡要是收著以前的舊信，可以把信封和信紙放在一起，不要分開。信紙上寫著說了什麼，信封上寫著是什麼時候。",
+    "sketch": [
+      "郵票",
+      "郵戳",
+      "收信的地址"
+    ],
+    "sources": [
+      "https://news.ltn.com.tw/news/life/paper/1631407"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "二月二十二日，你又回到灰渡了。這一次是給人拉來的。瑪莎的馬車經過長明城，停在你家門口，她說她要去罵一個人，路上需要一個幫她拿東西的。東西一共四包，三包是襪子。",
+      "en": "It is February twenty-second, and you are back in Greyford. This time somebody brought you. Martha stopped her wagon at your door. \"I am going to scold someone,\" she said, \"and I need help with my bags.\" There were four bags. Three were full of socks.",
+      "listen": "socks",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "tale",
+      "title": "十八年沒見，先擦柱子",
+      "text": "珂拉站在渡口的石階上等。她從早上就站在那裡了，頭髮用水梳過，梳得平平的，手上拿著燈，雖然是大白天。\n\n馬車停下來。瑪莎先下來一隻腳，再下來一隻腳，然後就不動了。\n\n她們兩個的眼睛一樣，嘴巴也一樣，都閉不太起來。你站在中間，拿著一包襪子，不知道該放下來，還是該繼續拿著。你想，現在一定會有一個人先跑過去。芬恩也這樣想，他已經把手帕拿出來了。\n\n「妳瘦了。」瑪莎說。\n\n「妳胖了。」珂拉說。\n\n「我都五十幾歲了！妳有沒有在吃飯？妳的外套怎麼少一個扣子？妳站在那裡做什麼，風那麼大，妳不知道要戴帽子嗎？」\n\n「我在等妳啊。」\n\n「妳等我？」瑪莎說，聲音忽然變得很高，「妳等我？是誰在等誰？」\n\n珂拉不說話了。\n\n瑪莎看看四周，好像在找一樣東西。她找到了柱子，就從圍裙口袋裡拿出一條抹布，走過去，開始擦那根刻著十七道的柱子。她擦得很用力，從上面擦到下面，又從下面擦到上面。\n\n「十八年。」她對著柱子說，「我煮了十八年的湯，每天晚上多煮一碗。我織了十八雙襪子。我連妳叫什麼都忘記了，我還是多煮一碗。好，我現在想起來了，妳在哪裡？妳就坐在這裡。妳就坐在河邊，寫信。四十封！」\n\n「我有寫……」\n\n「寫了不寄，叫什麼信！」\n\n抹布掉在地上。她撿起來，換一面，繼續擦。\n\n「還有，」她說，這一次小聲了很多，「妳說那是最後一次。」\n\n「最後一次什麼？」珂拉問。\n\n「妳說不會再來了！妳自己寫的字，妳自己不知道！」瑪莎說，「好啊，不來就不來。我讀到那裡，我就把信放下了。我放得很輕，我沒有丟。我去廚房，把所有的鍋子都洗了一遍，連沒有用的也洗了。漢克問我怎麼了，我說沒有怎麼，水好冷。」\n\n珂拉張著嘴，看著她姊姊的背。過了一會兒，她把燈提起來，轉身走進燈臺，把門關上了。關到一半，她又打開一條縫，伸手把門口的墊子擺正，再關上。\n\n你和小龍站在那裡，誰也不敢動。芬恩把手帕摺好，慢慢地，放回口袋。",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“I did not know.” 我不知道會這樣。……瑪莎開門的時候，是有哭的。後來她坐下來讀信，讀到一半，就去打包襪子了。",
+      "en": "I did not know it would go like this. When she opened the door, she was crying. Then she sat down and read. And then she started to pack socks.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "她在擦第三遍了。柱子會不會變細？",
+      "en": "She is on her third time around. Will the post get thinner?",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "芬恩把事情說給你聽。那天他把信一封一封從門縫底下塞進去，瑪莎在門後面，一聲也不出。塞到第三十一封，門開了，剩下的九封他是用手交給她的。她照那個順序，一封一封讀下去。",
+      "en": "Finn tells you how it was. He pushed the letters under her door, one by one. Behind the door there was not a sound. After the thirty-first, it opened. He gave her the last nine by hand. So that was the order she read them in.",
+      "listen": "order",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "我從盒子最上面拿的。……路上下雨，盒子掉過一次，全部散開了。我撿起來，有擦乾，沒有排。",
+      "en": "I took them from the top of the box. But I had dropped it once in the rain. I picked them all up. I dried them. I did not put them in order.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "燈臺裡面，珂拉坐在第三級樓梯上。她沒有在哭，她在剝指甲。你坐在她下面一級，小龍坐在再下面一級。隔著門，還聽得見外面有人在擦東西，現在好像輪到水井了。",
+      "en": "Inside the lamp tower, Cora sits on the third step. She is not crying. You sit down one step below her, and the dragon sits below you. Through the door you can still hear someone rubbing something. It must be the well now.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "cora",
+      "text": "她從小就這樣。難過的時候，家裡就變得好乾淨。……爸爸說，看地板就知道姊姊今天好不好。",
+      "en": "She was always like this. When she is sad, the house gets very clean. Dad used to look at the floor to see how she was.",
+      "next": "b02b"
+    },
+    "b02b": {
+      "type": "tale",
+      "title": "爸爸媽媽的屋子",
+      "text": "瑪莎這次回來，還沒有進過家門。\n\n水邊街最尾端的那一間，門是開著的。珂拉把它打開以後，就沒有關過，她用一塊石頭頂著門。兩邊的鄰居看見她來，都把窗戶推開，又都沒有出聲。瑪莎走到門口，抬起腳，又放下來。她說，她先看看門檻乾不乾淨。\n\n門檻很乾淨。\n\n她在門口站了好久，看屋子裡面。桌上放著兩個碗，已經洗好了，還是擺在原來的地方，一個在左邊，一個在右邊。凳子上搭著一條圍裙，屋梁底下掛著一個空空的鉤子，以前是掛燈的。\n\n「她把碗洗了？」瑪莎小聲問你。\n\n你說，珂拉第一天就洗了，洗好了又擺回去。\n\n「圍裙沒有動？」\n\n「沒有動。」\n\n瑪莎點點頭。她走進去，沒有坐，從左邊走到右邊，把手放在每一樣東西上面，放一下就拿開。鹽罐子。菜刀的木柄。牆上有一排鉛筆畫的線，一條比一條高，旁邊寫著歲數，畫到十五就沒有了。她把手指頭放在最上面那一條，比了比自己的下巴，又回頭看看裡面那道牆，好像在算現在應該畫到哪裡。\n\n「才這麼高。」她說。\n\n然後她看見門後面還有另外一排線，比較舊，顏色淡了，畫到二十六，那年她嫁去三燈港。\n\n「這是我的。」瑪莎說，「我二十歲以後就沒有長了。爸爸還是每年都要畫，他說說不定。一條一條，都疊在一起，疊得好黑。」\n\n小龍跑過去，背靠著牆站好，要你替牠畫一條。你看看瑪莎。\n\n「畫吧。」瑪莎說，「不要畫在爸爸的線上面就好。」\n\n那條線好低，低到要趴下來才寫得到字。瑪莎蹲在那裡，看著那條新的線，忽然吸了一口氣，站起來，把袖子捲得高高的。\n\n「地板！」她說，「這個地板是誰擦的？角落都沒有擦到！」\n\n牆的那一頭，有人很大聲地說：「我擦的！我擦了三次！我昨天晚上聽說妳要來，擦到半夜！」\n\n「擦三次還這樣！」",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "tale",
+      "title": "替她們傳話",
+      "text": "接下來那一天，你走了好多路。\n\n她們就這樣住在同一間屋子裡。一個在廚房，一個在裡面的房間，中間只隔著一道薄薄的木板牆。可是她們兩個都不跟對方說話，要說話，就叫你。\n\n「你去跟她說，湯在桌上。」瑪莎說。\n\n你走六步，推開門，跟珂拉說，湯在桌上。\n\n「你跟她說，我不餓。」珂拉說。\n\n你走六步回來。你還沒有開口，瑪莎就說：「你跟她說，她的肚子在叫，我這裡都聽到了。」\n\n「我這裡也聽到妳說的了！」珂拉在牆後面喊。\n\n「你跟她說，不要喊那麼大聲，嗓子都啞了！」\n\n「你跟她說，她自己先喊的！」\n\n到了下午，事情更麻煩了。她們兩個都忙著做一樣的事，瑪莎把椅子搬出去擦，珂拉把椅子搬回來，瑪莎又搬出去。椅子在你面前來來回回走了四趟。最後兩個人各抓著椅子的一邊，誰也不放手，都看著你。\n\n「你跟她說，」她們一起說，說完又一起閉上嘴巴。小龍看看左邊，再看看右邊，把自己的尾巴收好，怕等一下也有人來搶。\n\n你說，我想坐一下，我好累。她們就一起放手了。\n\n小龍本來跟著你一起走，走到第五趟，牠就坐在門口不走了，誰說話，牠的頭就轉到誰那邊。後來連頭也懶得轉，牠直接替她們說。\n\n「她說不餓。」小龍說，「妳說餓。她說不餓。妳說拿去。好了，碗給我，我去送。」\n\n牠把碗頂在頭上送進去。碗出來的時候是空的。\n\n「你跟她說，」瑪莎看著那個空碗，用抹布擦了一下，又擦一下，「鍋子裡還有。」\n\n晚上，兩個人各自把棉被鋪好。隔著那道牆，你聽見瑪莎翻身，也聽見珂拉翻身。後來有人敲牆壁，很輕，兩下。過了好久，另外一邊也敲了兩下。你以為她們和好了，爬起來要去看。\n\n「你去跟她說，」瑪莎的聲音從黑暗裡傳過來，「枕頭底下有襪子。穿了再睡。」\n\n你還沒有走到，就聽見牆那邊有人在床上翻來翻去找東西。過了一會兒，珂拉說話了，聲音悶在棉被裡面。\n\n「好小。」她說，「你跟她說，好小喔。這是幾歲的？」\n\n瑪莎沒有回答。你等了好一會兒，才聽見她很小聲地說：「十五。」",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "cora",
+      "text": "我什麼時候說過不去她那裡？四十封我都記得。……沒有，我不記得每一封。你幫我找出來好不好？",
+      "en": "When did I ever say I would not come? I remember all forty letters. No, I do not. Will you find it for me?",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "你去跟瑪莎借信。她把餅乾盒往你手上一放，說拿去，拿去，她不要看了，看了只會生氣。你拿到手上，才發現盒子外面包了一層布，布的角打了一個很漂亮的結。生氣的人不會打這種結。",
+      "en": "You go and ask Martha for the letters. \"Take them,\" she says. \"They only make me angry.\" She puts the cookie box in your hands. It is wrapped in a clean cloth with a very neat knot. Angry people do not tie such knots.",
+      "listen": "knot",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "四十封信在汀娜的大桌子上攤開，桌子不夠大，椅子和地上也用了。麻煩的是，除了最早的一封，珂拉都沒有寫日子。她說，她那時候覺得日子都是一樣的，寫了也不知道是哪一天。",
+      "en": "You spread the forty letters over Tina's big desk, and then over the chairs and the floor. There is one problem. Only the first letter has a date. \"All the days were the same,\" says Cora. \"I did not know which one to write.\"",
+      "listen": "date",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "小龍說，那就看字，字醜的先，字漂亮的後。你試了，不行，珂拉冷的時候字就醜，跟哪一年沒有關係。你又想看紙的顏色，也不行，有的泡過水。你只好坐下來，一封一封讀，看信裡面有什麼東西是會長大的。",
+      "en": "\"Ugly writing first,\" says the dragon. That does not work. Her writing is ugly whenever she is cold. The color of the paper does not help, either. So you sit down and read them one by one. You look for things that grow.",
+      "listen": "grow",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "passage",
+      "title": "四封沒有寫日子的信",
+      "text": "（這四封，你讀了三遍。左上角的記號是你自己畫的。）\n\n【圓圈】\n親愛的姊姊：\nThe boy can run now. 鹽販的小孩會跑了，跑得好快，追燕子追到水裡去。他叫我 Auntie。他昨天問我，阿姨，妳為什麼一個人住這裡？\nI said, “I am waiting for a boat.” 他說，那我陪妳等。他等了一碗湯那麼久，就睡著了。\n我們一起念 “boat”，他念成 “goat”，我就在水邊笑，笑到魚都跑掉了。\n窗戶的木頭裂了一條縫，我塞了布。這扇窗也老了。冬天風從那裡進來，吹在脖子上，像有人在後面吹氣。\n我今年抓到一條好大的魚，I ate it for three days.\n\n【三角形】\n親愛的姊姊：\nI have a house now! It has three walls. 還差一面。有一面是紅的，一面是藍的，一面是什麼都有。\n春天撿到一塊好大的板子，我滾了兩天，滾進來當床。睡起來會頂到背。\n沒有牆的那一面，我掛了一張破掉的帆。晚上風一吹，啪，啪，啪，我就跟它說，知道了，知道了。\n晚上冷，我就想，妳那裡的爐子一定很熱。\n每天都看對面，看了又看，只有白的。I look and look. It is only white.\n\n【方塊】\n親愛的姊姊：\nThe salt man has a wife now. 還有一個娃娃，才這麼大，裝在鹽籃子裡帶來的。\nThe baby slept in my bed. 我不敢動，一個晚上都坐在椅子上看他。他的手指頭好小，像蝦子。\n他媽媽問我有沒有家人。我說，有一個姊姊，她很會罵人。She laughed. 她說那一定是很好的姊姊。\n窗臺上的油漬擦不掉了，一圈一圈的，我都放同一個地方。\n燕子還是在老位子。They never forget.\n\n【星星】\n親愛的姊姊：\nI cut a hole in the wall. 妳不要罵我。第四面牆我蓋好好幾年了，今天我把它鋸掉一半，做了一扇大窗戶，看得到整條河。\n我每天晚上都要跑到水邊去看，腳都溼了。現在坐在床上就看得到。\n冬天會很冷，我知道。I know, I know. 我多撿一點柴就好。\n今年有燕子來了！第一次！牠們在屋簷底下轉了好久，好像在問，這裡有沒有人住？\nI said, “Yes. Me.”\n鹽販說他明年要成親了。I gave him a fish.",
+      "hand": "letter",
+      "questions": [
+        {
+          "id": "q7-last-letter-first-c03-1",
+          "level": "infer",
+          "prompt": "哪一封最早寫？根據是什麼？",
+          "choices": [
+            "星星，因為燕子是第一次來做窩",
+            "方塊，因為娃娃還裝在籃子裡面",
+            "圓圈，因為窗戶的木頭裂了一條縫",
+            "三角形，那時候房子還只有三面牆"
+          ],
+          "answer": 3,
+          "explanation": "三面牆的時候，還沒有第四面牆，也就沒有後來在第四面牆上鋸出來的窗戶。別的三封，都有窗戶。"
+        },
+        {
+          "id": "q7-last-letter-first-c03-2",
+          "level": "retrieve",
+          "prompt": "In the circle letter, what did Cora say to the boy?",
+          "choices": [
+            "She was looking for a house.",
+            "She was waiting for a boat.",
+            "She was cutting a window.",
+            "She was writing to her sister."
+          ],
+          "answer": 1,
+          "explanation": "“I am waiting for a boat.” 她跟小孩說，她在等船。小孩就說要陪她等。"
+        },
+        {
+          "id": "q7-last-letter-first-c03-3",
+          "level": "infer",
+          "prompt": "從「星星」到「圓圈」，中間至少過了好幾年。哪一個線索最可靠？",
+          "choices": [
+            "星星裡面有燕子，圓圈裡面也有燕子",
+            "鹽販的小孩從還沒有出生，長到會跑",
+            "兩封信都是冬天寫的，冬天都很冷",
+            "寫圓圈的時候，她的海語寫得比較多"
+          ],
+          "answer": 1,
+          "explanation": "星星那封沒有提到小孩，方塊有娃娃，圓圈裡娃娃已經會跑。燕子每年都來，不能拿來算。海語寫多寫少，看她那天的心情。"
+        },
+        {
+          "id": "q7-last-letter-first-c03-4",
+          "level": "interpret",
+          "prompt": "四封信照先後排好再讀，會讀出哪一件照亂的順序不容易讀出來的事？",
+          "choices": [
+            "她越來越想念爐子，所以一直想搬去三燈港",
+            "她每一年都在等同一個人來替她蓋房子",
+            "她一開始很快樂，後來就變得越來越難過",
+            "一個人，慢慢把日子過得有人來、有鳥來"
+          ],
+          "answer": 3,
+          "explanation": "先是三面牆，再來有窗、有燕子，再來有娃娃睡在床上，再來有小孩陪她等船。一封一封單獨看，都只是一件小事。"
+        }
+      ],
+      "next": "c04"
+    },
+    "c04": {
+      "type": "order",
+      "prompt": "四個記號，照寫信的先後排好",
+      "items": [
+        "三角形：房子有三面牆，還差一面",
+        "星星：鋸出大窗戶，燕子第一次來",
+        "方塊：鹽販的娃娃裝在籃子裡",
+        "圓圈：娃娃會跑了，窗戶裂了縫"
+      ],
+      "hint": "找會長大、會變舊的東西",
+      "explanation": "牆先有，才鋸得出窗戶。窗戶先有，窗臺上才會有油漬，木頭才會裂。娃娃先裝在籃子裡，後來才會跑。別的信，你也照這樣一封一封接上去。",
+      "next": "c04b"
+    },
+    "c04b": {
+      "type": "tale",
+      "title": "四十封信裡的一個人",
+      "text": "排信的時候，你和小龍常常停下來。因為有的信實在太好笑了。\n\n有一封，整張只寫了一件事。珂拉抓到一隻螃蟹，煮了，煮好了打不開，用石頭敲，敲到螃蟹飛出去，掉回河裡。最後一行寫著：“It swam away. 我覺得它是死掉的，可是它游走了。”\n\n有一封是罵人的，罵風。風把她晒的魚全部吹走，她追了半個早上，追回來四條，裡面有一條不是她的。\n\n有一封是講聲音的。她說她又忘記了一個字，想了三天，叫不出來，就是那個放在鍋子上面、圓圓的、有一個把手的東西。過了兩行，她自己寫：“Lid! 鍋蓋！我想起來了！我今天好高興！”後面畫了七個鍋蓋。瑪莎要是讀到這一封，你想，她一定會去買一個新的鍋蓋寄過來。\n\n有一封畫了一張圖，是她做的帽子。旁邊寫，像不像？小龍看了很久，說像一個鍋子。你把紙翻過來，背面寫著：「不是鍋子。」\n\n有好幾封，開頭都是一樣的句子，今天吃魚。小龍替她算過了，四十封裡面，有二十九封吃魚，五封吃魚乾，兩封吃蛤蜊，有一封她說她不餓。\n\n你把那一封放在膝蓋上，多看了一會兒。那一封很短，只有兩行。\n\n「親愛的姊姊：I am not hungry today. 今天是我的生日，我想不起來我幾歲。」\n\n芬恩也在幫忙。他把每一封都拿起來，用袖子擦一擦邊邊上的泥，再放到你說的地方去。他一直沒有說話，後來他拿著最早的那幾封，坐在地上。\n\n「這一年，」他說，「她一個冬天寫了五封。」\n\n那一年他十四歲。珂拉跳過船去以前，託他帶一封信給姊姊，他說好，包在我身上。\n\n「那封信一直在我這裡。」芬恩說，「她在對岸寫這五封的時候，我那一封，還沒有送到。」\n\n「你後來有送到。」小龍說。\n\n「後來有。」芬恩說，「我在想，她寫第一封的那天晚上，我在做什麼。我可能在睡覺。然後她又寫了一封。然後又一封。都沒有人來拿。」\n\n他把那幾封疊好，放在最左邊，輕輕拍一拍。\n\n他站起來，走到門口去，把信差的背包拿下來，把裡面的東西全部倒在地上，襪子，乾糧，一顆不知道放了多久的洋蔥。他用抹布把背包裡面擦乾淨，從左邊開始，一封一封，照著順序放進去，一個角都沒有摺到。\n\n「這次我用繩子綁。」他說，“First in, first out.”",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "全部排好，天已經黑了，你的膝蓋跪得都是紅印子。瑪莎說的那一封找到了，在第三十八的位子。你把它抽出來讀，讀到前三行，心裡也涼了一下。難怪她會生氣。",
+      "en": "It is dark when all forty are in line. Your knees are red from the floor. And there it is, the one that made Martha angry. It is number thirty-eight. You read the first three lines and feel cold inside. No wonder.",
+      "listen": "line",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "「這是最後一次。我不會再去了。」……她真的有寫！",
+      "en": "\"This is the last time. I will not go again.\" She did write it!",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "你本來要把信放回去了。可是你剛剛排了一整天，手已經有了習慣，看見一封，就會去看它左邊那一封。你把第三十七封拿起來。兩封都是同一年的，一封夏天，一封冬天。你讀完，站了起來，椅子倒了都沒有去扶。",
+      "en": "You almost put it back in the box. But after a whole day of this, your hand has a habit. It reaches for the letter on the left. Number thirty-seven, from the summer before. You read it and jump up. Your chair falls over.",
+      "listen": "habit",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "瑪莎在麵包店門口擦窗臺。炘妮說她已經擦過了，瑪莎說，那我再擦一次。你站到她旁邊，把兩封信拿出來，一封拿在左手，一封拿在右手。你說，請妳照這個順序，再讀一次就好。",
+      "en": "Martha is cleaning the bakery window. \"I did that already,\" says Shinny. \"Then I will do it again,\" says Martha. You hold out the two letters, one in each hand. \"Please read them once more,\" you say. \"This one first.\"",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "passage",
+      "title": "第三十七封和第三十八封",
+      "text": "【第三十七封】　夏天\n親愛的姊姊：\nI did it again. 我又去了。每年夏天我都去一次，妳不要罵我。\n我把繩子一頭綁在門上，一頭綁在腰上，走到白的裡面去。I walk into the white. One step, two steps. 今年走了三十步。\n裡面沒有聲音。我連自己的手都看不見。我就喊，喊我記得的那幾個字，姊姊，吃飯了，等一下。\n沒有人回答。我唱半首歌，留半首，明年再唱。I pull the rope and come back.\n出來的時候，太陽還在原來的地方，好像我只進去了一下子。可是我的鞋子裡都是水。\n繩子有一個地方磨得很細了，明年要換。\n我每次都是挑天氣最好的那天去，這樣出來的時候，鞋子比較快乾。\n鹽販的小孩站在門口看我。他說，阿姨，妳去哪裡？我說，我去看看家在不在。\n\n【第三十八封】　冬天\n親愛的姊姊：\nThis is the last time. 這是最後一次。\nI will not go again. 我不會再去了。\n（瑪莎就是讀到這裡，把信放下的。後面還有半張。）\n昨天小孩來了。我在煮魚，沒有看他。我轉過頭，門上綁著那條繩子，另外一頭，沒有人。\nHe is only five. 他才五歲。他學我。\n我拉著繩子跑進去，跑了多少步，我沒有數。我聽到有人在哭，就往那邊撲過去。他坐在地上，繩子早就鬆了，他還抓著，說，阿姨，我幫妳看，妳家不在這裡。\n他媽媽抱著他，一句重話都沒有跟我說。She made me tea. 我寧願她罵我。\n我把他抱出來的時候，手一直抖，抖到湯匙都拿不住。\nI was so afraid. 我從來沒有那麼怕過。\n繩子我拿去燒掉了。以後我都用看的，不走進去了。\n可是我還是會等。I will wait here, by the river. And I will write to you.",
+      "hand": "letter",
+      "questions": [
+        {
+          "id": "q7-last-letter-first-d02-1",
+          "level": "infer",
+          "prompt": "「這是最後一次」，珂拉說的是哪一件事？",
+          "choices": [
+            "綁著繩子走進白的裡面",
+            "一個人在冬天寫信給她的姊姊",
+            "每年夏天坐船去三燈港",
+            "替鹽販照顧他五歲的小孩"
+          ],
+          "answer": 0,
+          "explanation": "第三十七封說「我又去了，每年夏天我都去一次」。第三十八封接著說「這是最後一次，我不會再去了」。去，是走進白的裡面去。"
+        },
+        {
+          "id": "q7-last-letter-first-d02-2",
+          "level": "infer",
+          "prompt": "瑪莎先讀到第三十八封的前三行，她以為「我不會再去了」是什麼意思？",
+          "choices": [
+            "珂拉不要再走進白的裡面了",
+            "珂拉不要再去河邊點燈了",
+            "珂拉不要再來三燈港找她了",
+            "珂拉不要再跟鹽販換米了"
+          ],
+          "answer": 2,
+          "explanation": "她沒有讀過第三十七封，也沒有往下讀。她等的是妹妹來，所以看見「去」，想到的就是自己家。"
+        },
+        {
+          "id": "q7-last-letter-first-d02-3",
+          "level": "retrieve",
+          "prompt": "What did Cora do with the rope?",
+          "choices": [
+            "She gave it to the boy.",
+            "She tied it to the boat.",
+            "She sent it to Martha.",
+            "She burned it."
+          ],
+          "answer": 3,
+          "explanation": "「繩子我拿去燒掉了。」She did not want anyone to do that again."
+        },
+        {
+          "id": "q7-last-letter-first-d02-4",
+          "level": "evaluate",
+          "prompt": "有人說：「都怪珂拉沒寫清楚。」把兩封信放在一起看，怎麼說比較公平？",
+          "choices": [
+            "她寫得清楚，是順序亂了，又只讀了開頭",
+            "她故意寫得很嚇人，想讓姊姊快點來",
+            "瑪莎不該讀別人的信，才會看錯意思",
+            "芬恩應該先把每一封信都讀過，再送出去"
+          ],
+          "answer": 0,
+          "explanation": "照先後讀，前一封說去哪裡，後一封說不再去，很清楚。芬恩把信弄亂了，瑪莎讀了三行就停，兩件事加在一起，意思就反過來了。"
+        }
+      ],
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "瑪莎讀得很慢。讀到「門上綁著那條繩子，另外一頭，沒有人」，她的手一把抓住窗臺。她讀完了，把信翻到背面，看看還有沒有，又翻回來。抹布從她的手上掉下去，這一次她沒有撿。",
+      "en": "Martha reads slowly. At the part about the empty rope, she grabs the window ledge. When she comes to the end, she turns the paper over to see if there is more. The cloth falls from her hand. This time she leaves it there.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "每年夏天。……一個人，一條繩子。要是繩子斷了呢？要是她，要是，她這個人，她……",
+      "en": "Every summer. All alone, on a rope. And what if it broke? What if she, what if, oh, that girl.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "她往水邊街走，走得很快，你和小龍在後面追。你以為她要去抱珂拉。她推開門，走六步，站在裡面那個房間的門口，深深吸一口氣，用全鎮都聽得見的聲音罵了起來。",
+      "en": "She walks down Water Street, so fast that you have to run. You think she is going to hug her sister. She opens the door, takes six steps and stops. Then she takes a deep breath and shouts so loudly that the whole town can hear.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "tale",
+      "title": "罵完再說",
+      "text": "「三十步！」瑪莎喊，「妳走進去三十步！妳知不知道裡面有什麼！妳知不知道有多少人走進去就沒有出來！妳還喊！妳喊吃飯了！妳喊給誰聽！」\n\n珂拉從床上站起來，頭撞到了屋梁。「妳不是說不讀了嗎！」\n\n「我讀了！我照順序讀的！」\n\n「那妳還罵！」\n\n「我就是照順序讀了才罵！」\n\n兩個人都喘著氣，臉一樣紅。小龍躲到你的後面，只露出兩隻耳朵。隔壁有人把窗戶打開，聽了一下，又輕輕關上。\n\n「我在三燈港，」瑪莎說，「我每年冬天站在碼頭上，風把我的臉都吹裂了。我不知道我在等誰，漢克問我，我就罵他。我想，那個人一定很懶，一定在哪裡睡覺，睡到忘記了。結果妳，」她的聲音卡住了，「妳在走三十步。」\n\n「有一年走了四十。」珂拉小聲說。\n\n「妳不要說！」\n\n「那年繩子比較長。」\n\n瑪莎拿起枕頭丟過去。珂拉接住了，看了看，枕頭底下掉出一隻襪子，她彎腰去撿，撿起來，拿在手上，忽然就蹲在那裡，不起來了。她的肩膀一抖一抖的。你以為她在哭，後來才聽出來，她是在笑，笑到打嗝。\n\n外面的狗叫了兩聲，也不叫了。小龍從你後面探出頭，小聲問，現在是吵完了，還是在休息？你也不知道。\n\n「妳襪子織這麼大。」珂拉說，「這是誰的腳啊？」\n\n那是第十六雙。瑪莎把它拿過來看，襪子那麼長，可以從腳趾頭一直套到膝蓋上面。\n\n「每年冬天我都多加兩圈。」瑪莎說，「我也不知道我在加給誰。我就想，這個人應該會一直長高。」\n\n「我三十三歲了！」\n\n「我又不知道妳什麼時候會停！」\n\n這下子兩個人都蹲在地上了。瑪莎笑到眼淚流出來，用襪子去擦，擦著擦著就不是在笑了。珂拉把另外一隻襪子遞給她。她們頭碰著頭，在床跟牆壁中間那塊小小的地方，擠了好久。\n\n「好醜喔，」珂拉說，鼻音很重，「藍色的，配黃色。」\n\n「妳小時候說妳喜歡的。」\n\n「我小時候是說，我喜歡妳那條圍巾。」",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "那天晚上沒有人叫你傳話。可是飯吃到一半，瑪莎把筷子放下來，又想起了一件事。她說話的聲音很平，一點也不大聲，你反而坐直了。這一次，她沒有在擦東西。",
+      "en": "That night nobody needs you to carry messages. But halfway through dinner, Martha puts down her chopsticks. She has thought of something else. Her voice is quiet, and you sit up straight. She is not cleaning anything now.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "那個賣鹽的，每年都來，對不對？妳每年都有信。……妳為什麼不請他帶？",
+      "en": "That salt man came every year, didn't he? And every year you had a letter. Why didn't you give it to him?",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "珂拉的筷子停在半空中。她看看魚，看看燈，看看小龍，最後看著自己的碗，說，沒有人可以送啊，誰會要送。她說得很快，說完就去洗碗了，碗裡還有半碗飯。",
+      "en": "Cora stops with her chopsticks in the air. She looks at the fish, the lamp and the dragon. \"Nobody could take them,\" she says quickly. \"Who would?\" Then she gets up to wash her bowl. It is still half full.",
+      "listen": "half",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "隔天早上，鹽販的車剛好到了。對岸不白了以後，他改走這一邊的路，車上坐著一個七歲的小孩，一下車就跑去抱珂拉的腿。鹽販聽你問完，抓抓頭，把帳本翻開，用石頭壓住。他說，他不會說謊，可是他也不想害人家挨罵。",
+      "en": "The next morning the salt man arrives. A boy of seven jumps down and runs to hug Cora's legs. You ask about the letters. The man scratches his head and opens his account book. \"I do not tell lies,\" he says. \"But I do not want to get her into trouble.\"",
+      "listen": "trouble",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "passage",
+      "title": "三張紙放在一起",
+      "text": "【鹽販的帳本】（只抄河東岸這一家）\n四二七年冬。換米兩斗，魚乾十二條。她交給我一封信，寄三燈港，付兩銅。我走到蘆葦那邊，她追上來，要回去了。退她兩銅。\n四二八年夏。交信一封，付兩銅。走到大石頭，追上來，要回去了。退兩銅。\n四二九年夏。沒有交信。她的鞋子是溼的，天氣那麼好。我沒有問。\n四二九年冬。沒有交信。她抱著我兒子坐了一個晚上，燒掉一條好好的繩子。米算她便宜。\n四三〇年夏。交信一封。我說，我走慢一點，妳要追就早一點追。她笑了。走到大石頭，追上來。退兩銅。\n四三〇年冬。我兒子會寫自己的名字了，她教的，不收錢。我說，信呢？她說，沒有船。我說，我有車啊。她說，下次。\n（旁邊用很小的字）下次我把車停遠一點，她跑起來才不會喘。\n\n【珂拉的第三十九封信】　四三〇年夏天\n親愛的姊姊：\nI gave your letter to the salt man. Then I ran after him. 我又拿回來了。\n他人很好，沒有問我為什麼。我的腳自己跑的，I did not tell them to.\n要是妳收到了，不記得我是誰呢？要是妳說，哪一個妹妹？我沒有妹妹。\nNow I can say, “My sister will read this one day.” 信在盒子裡，我就可以這樣想，每天想，煮魚的時候也想。\n寄出去，就不能這樣想了。\n\n【灰渡渡船的紙】　四一三年一月十日，埃德記的\n繩子斷了。往西的船不能開。\n這邊有一個女孩，揮手揮了一天，要坐船回去。她扶了二十幾個老人家下船，每一趟都說她坐下一趟，自己沒有坐到。\n燈臺打燈過來，說，知道了，去高的地方，不要站在水邊。她不肯走，我拉她走的。",
+      "questions": [
+        {
+          "id": "q7-last-letter-first-e02-1",
+          "level": "retrieve",
+          "prompt": "鹽販三次收了珂拉的信，結果都一樣。是什麼結果？",
+          "choices": [
+            "走到三燈港，找不到收信的人",
+            "下雨把信弄溼了，只好退回去",
+            "走了一段路，珂拉追上來要回去",
+            "珂拉付的錢不夠，他沒有替她送"
+          ],
+          "answer": 2,
+          "explanation": "蘆葦那邊一次，大石頭兩次，都是「追上來，要回去了」，每次都退兩銅。"
+        },
+        {
+          "id": "q7-last-letter-first-e02-2",
+          "level": "infer",
+          "prompt": "晚餐的時候珂拉說「沒有人可以送」。把帳本和第三十九封放在一起，真正的原因是什麼？",
+          "choices": [
+            "她怕鹽販會先偷看信裡的話",
+            "她怕瑪莎已經不記得她是誰了",
+            "她覺得兩銅太貴了，捨不得",
+            "她不知道瑪莎住在哪一個港口"
+          ],
+          "answer": 1,
+          "explanation": "帳本寫著「我有車啊」，所以不是沒有人送。她自己在信裡說：「要是妳收到了，不記得我是誰呢？」信留在盒子裡，她就還可以盼望。"
+        },
+        {
+          "id": "q7-last-letter-first-e02-3",
+          "level": "interpret",
+          "prompt": "鹽販說：「我走慢一點，妳要追就早一點追。」這句話讓你看見他是怎樣的人？",
+          "choices": [
+            "嫌她麻煩，想要快一點離開那裡",
+            "想多賺她兩銅，所以故意走很慢",
+            "看得出她會後悔，替她留了餘地",
+            "不相信她真的會寫信給自己的姊姊"
+          ],
+          "answer": 2,
+          "explanation": "他已經退過兩次錢了，沒有罵她，也沒有問為什麼，只是走慢一點，讓她追得上。"
+        },
+        {
+          "id": "q7-last-letter-first-e02-4",
+          "level": "evaluate",
+          "prompt": "三張紙放在一起，哪一件事，珂拉再怎麼做也改變不了？",
+          "choices": [
+            "那年冬天她沒有坐上船，回不了家",
+            "她把信交出去，又追上去拿回來",
+            "晚餐的時候，她說沒有人可以送",
+            "她把信放在盒子裡，十八年沒有寄"
+          ],
+          "answer": 0,
+          "explanation": "繩子斷了，船不能開，她還扶了二十幾個人，那是誰也沒辦法的事。信要不要交出去，要不要拿回來，晚餐的時候怎麼說，放在盒子裡多久，這幾件都是她自己決定的。"
+        }
+      ],
+      "next": "e03"
+    },
+    "e03": {
+      "type": "testify",
+      "speaker": "cora",
+      "prompt": "珂拉把帳本闔起來，一口氣說了好多對不起。哪幾句她說錯了？",
+      "claims": [
+        {
+          "text": "對不起，都是我慢吞吞，才沒有坐到那天的船。",
+          "evidence": "ferry",
+          "reply": "……繩子斷了。我那天很快，我扶了二十幾個。好，這一句不算我的。"
+        },
+        {
+          "text": "對不起，我們家在哪裡我都忘記了，一定是我沒有用心找。",
+          "evidence": "white",
+          "reply": "我看了又看，對面就只有白的。大家都忘了，連姊姊也忘了。好，這一句也不算。"
+        },
+        {
+          "text": "對不起，我說沒有人可以送。其實有。"
+        },
+        {
+          "text": "對不起，信我拿回來三次。我怕妳不認得我了。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "ferry",
+          "title": "渡船的紙，一月十日",
+          "quote": "繩子斷了。往西的船不能開。"
+        },
+        {
+          "id": "white",
+          "title": "三角形那一封",
+          "quote": "每天都看對面，看了又看，只有白的。"
+        },
+        {
+          "id": "salt",
+          "title": "鹽販的帳本",
+          "quote": "她說，沒有船。我說，我有車啊。"
+        },
+        {
+          "id": "swallow",
+          "title": "方塊那一封",
+          "quote": "燕子還是在老位子。"
+        }
+      ],
+      "next": "e04"
+    },
+    "e04": {
+      "type": "narration",
+      "text": "對不起本來有四句，現在剩下兩句。珂拉站在瑪莎面前，手抓著衣服的邊邊，把那兩句又說了一次。她說得很慢，沒有慢半拍，每一個字都說完了，才說下一個字。",
+      "en": "There were four sorries. Now there are two. Cora stands in front of her sister and says them again. She does not hurry. She finishes one word before she starts the next.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "tale",
+      "title": "門後面的瑪莎",
+      "text": "瑪莎很久沒有說話。\n\n她把手伸進口袋，拿出抹布，看了看，又放回去。\n\n「芬恩第一天來的時候，」她說，「敲門，說，有珂拉的信。我站在門後面。我手上還拿著湯勺。我聽見了，我聽得很清楚。我就沒有開。」\n\n「我知道。」芬恩在旁邊小聲說，“It was raining.” 那天在下雨。\n\n「我想，會寄信來的，都是人不能來了，才寄信來的。」瑪莎說，「上一次也是這樣啊。上一次他也是送一封信來，人呢？人沒有來。我想，要是我打開了，裡面寫，她已經，」她停下來，揮了揮手，好像要把那幾個字揮開，「我不開，我就可以想，信還沒有到。」\n\n珂拉抬起頭來看她。\n\n「他就塞進來了。」瑪莎說，「一封。咻的一聲，從門縫底下，滑到我的腳旁邊。我沒有撿。又一封。我就站在那裡數。我想，怎麼那麼多，一個人要是不在了，不會寫這麼多吧？塞到二十幾封，我的腳旁邊都是信，我不敢動，怕踩到。塞到三十一封，我聽見他在外面打噴嚏。」\n\n「我打了四個。」芬恩說，「第一個我有忍住，後面三個忍不住。」\n\n「我那時候想，這個孩子在外面淋雨，他在淋雨，還在送。我就去拿毛巾。」瑪莎說，「我是去開門給他毛巾的。我一直跟漢克說，我是因為毛巾。」\n\n「所以，」瑪莎吸了吸鼻子，「妳把信拿回去三次。我站在門後面，三十一封。妳說，誰比較膽小？」\n\n珂拉低著頭，扳著手指頭算了一下。小龍也在算，牠算出來是三十四，後來才發現那是兩個加在一起。\n\n「妳。」她說。\n\n「我也覺得是我。」瑪莎說，「對不起。」\n\n她伸出手，把珂拉外套上那個掉了扣子的地方拉過來，看了一看，從衣領上拔下一根針，又從自己的圍裙上拆下一顆扣子，當場就縫起來。她低著頭，縫得很密，一直縫，扣子早就牢了，她還在繞線。\n\n「還有呢？」她問，「還有沒有什麼事，妳要自己先跟我說的？」\n\n珂拉想了想。\n\n「那年妳的藍圍巾，」她說，「其實我有剪一塊下來。剪角落的。妳都沒有發現。」\n\n瑪莎的針停住了。\n\n「我就說！」她喊，「我就說怎麼少一個角！我罵了漢克好幾年！」",
+      "next": "e05b"
+    },
+    "e05b": {
+      "type": "tale",
+      "title": "搖三下",
+      "text": "傍晚，珂拉說她去燈臺看一下油，馬上就回來。\n\n瑪莎在廚房煮魚。她往鍋子裡丟了一把蔥，蓋上鍋蓋，又打開，又蓋上。天一點一點暗下來，隔壁的窗戶亮了，對面的窗戶也亮了。她走到門口看了一次，回來，又走到門口看了一次。\n\n「她說馬上。」瑪莎說，「她從小就說馬上。她八歲的時候，馬上就是天黑。」\n\n屋梁底下的鉤子還是空的。珂拉在對岸用了十八年的那盞燈，放在窗臺上，她從搬回來那天就放在那裡，每次抬頭看到鉤子，就說，那是爸爸掛的。瑪莎用圍裙把手擦乾，伸手把燈拿下來，點亮了。\n\n「爸爸都怎麼搖？」小龍問。\n\n「你怎麼知道爸爸會搖？」\n\n「珂拉說的。」\n\n瑪莎沒有回答。她提著燈走出去，站在門檻外面，兩隻腳踩穩了，把手舉高。她一開始搖得太快，搖了兩下就停住，搖搖頭，把燈放低，又重新舉起來。這一次慢了很多。左邊，右邊。一下。她等一等。兩下。再等一等。三下。\n\n「小時候我每天站在他旁邊。」她說，「我嫌他慢。我說，爸爸，你用喊的比較快。他說，風大，喊了會給吹走，燈不會。」\n\n街上的人不多。約恩牽著空車子走過去，看見燈，把帽子拿下來，拿在手上，站在路邊。貝琪本來在跟誰吵架，也停了。\n\n你往街的那一頭看。珂拉正從燈臺那邊走回來，頭低低的，一面走一面踢一顆小石頭。她踢了一下，石頭滾到旁邊去，她抬起頭來找。\n\n她站住了。\n\n水邊街最尾端，有一盞燈，提得高高的，左右搖，搖三下，停一停，又搖三下。\n\n她沒有喊，也沒有揮手。她站在那裡看，看它又搖了一次，從頭到尾，一下也沒有少。然後她跑起來了。她跑步也慢半拍，外套只扣了一顆扣子，就是剛剛縫上去的那一顆，兩隻手亂甩，跑過雜貨鋪，跑過粉紅色的門，鞋子在石頭路上啪啪啪地響。\n\n瑪莎還舉著燈，手舉得都痠了，不肯放下來。她用一句渡口話喊她，從前這條街上，每一家到了這個時候都這樣喊。\n\n「來食飯！」\n\n珂拉跑到門口，喘得說不出話，兩隻手撐在膝蓋上。\n\n「我，」她說，「我沒有遲到吧？」\n\n瑪莎把燈放低，照照她的臉，照照她的鞋子，鞋子是乾的。然後她走進屋子，踮起腳，把燈掛到屋梁底下的鉤子上。燈晃了兩下，停住了，不高不低，剛好照到兩個碗。\n\n「魚還是熱的。」她說，「快去洗手。」",
+      "glossary": [
+        {
+          "word": "來食飯",
+          "meaning": "渡口話，就是臺語，念作 lâi tsia̍h-pn̄g，來吃飯的意思"
+        }
+      ],
+      "next": "e06"
+    },
+    "e06": {
+      "type": "narration",
+      "text": "那天的魚，一口也沒有涼掉。桌上還有三十幾封信，瑪莎只照順序讀了兩封。她明天一早就得走，旅店裡只有漢克，他只會煮一種湯。她把餅乾盒往珂拉那邊推，珂拉又推回來，兩個人都在等對方先說。",
+      "en": "That night the fish is eaten while it is hot. There are still more than thirty letters on the table, and Martha must leave tomorrow. At home there is only Hank, and he can cook just one kind of soup. The sisters push the box back and forth. Each waits for the other to speak.",
+      "listen": "push",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "choice",
+      "prompt": "剩下的信，你覺得怎麼讀比較好？",
+      "options": [
+        {
+          "text": "「多住幾天吧。從第一封開始，珂拉念，瑪莎聽。」",
+          "next": "e08a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-letters-aloud"
+            }
+          ]
+        },
+        {
+          "text": "「帶回去。一次讀一封，讀完一封，回一封。」",
+          "next": "e08b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-letters-reply"
+            }
+          ]
+        }
+      ]
+    },
+    "e08a": {
+      "type": "narration",
+      "text": "瑪莎說不行不行，一邊說一邊把行李又打開了。芬恩說他先回三燈港，去跟漢克說，順便教他煮第二種湯。那天晚上珂拉從第一封念起，念到「鞋子溼溼的」，瑪莎就站起來，去把她現在的鞋子拿來摸了一遍。",
+      "en": "\"No, no, I can't,\" says Martha, and she opens her bags again. Finn will go and tell Hank. That night Cora reads the first letter aloud. When she comes to \"My shoes are wet,\" Martha gets up. She feels the shoes Cora is wearing now.",
+      "next": "f01"
+    },
+    "e08b": {
+      "type": "narration",
+      "text": "瑪莎把信照順序疊好，用繩子綁起來，綁了兩道。她說她睡覺以前讀一封，早上起來回一封，不多不少。珂拉說那要四十天。瑪莎說，妳寫了十八年，我四十天就回完，妳看，還是我比較快。",
+      "en": "Martha puts the letters in order and ties them with string, twice around. One letter every night, and one answer every morning. \"That will take forty days,\" says Cora. \"And you took eighteen years,\" says Martha. \"So I am still faster.\"",
+      "listen": "answer",
+      "next": "f01"
+    },
+    "f01": {
+      "type": "narration",
+      "text": "二月二十六日早上，渡口的柱子旁邊多了一個木箱。那是從前的郵箱，埃德在糧倉後面找到的，裡面住了一家老鼠，牠們已經搬走了。他換了鉸鏈，釘上去，蓋子一打開就嘎吱叫。芬恩說，很好，這樣有人偷看就會聽見。",
+      "en": "On the morning of February twenty-sixth there is a wooden box beside the ferry post. It is the old mailbox. Edd found it behind the granary and put it up again. The lid creaks. \"Good,\" says Finn. \"Now we will hear if anyone peeks.\"",
+      "listen": "lid",
+      "next": "f02"
+    },
+    "f02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "每個月初五，我來收。“I will not be late.” ……好，我會早一點出門。",
+      "en": "I will come for the letters on the fifth of every month. I will not be late. All right, I will leave home early.",
+      "next": "f03"
+    },
+    "f03": {
+      "type": "narration",
+      "text": "大家圍著那個箱子，誰也不好意思當第一個。後來有人從後面擠過來，把一張摺好的紙放進去，蓋子嘎吱一聲關上。是瑪莎。她放完，拍拍手，走到旁邊站著，好像跟她沒有關係。",
+      "en": "Everyone stands around the box, and nobody wants to be first. Then someone pushes through from the back. She drops in a folded paper and shuts the lid. It is Martha. She walks away and looks at the river, as if it had nothing to do with her.",
+      "next": "f04"
+    },
+    "f04": {
+      "type": "line",
+      "speaker": "cora",
+      "text": "寫給我的？可是妳就站在這裡啊！",
+      "en": "For me? But you are standing right here!",
+      "next": "f05"
+    },
+    "f05": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "信就是信。妳打開來看，不要看我。",
+      "en": "A letter is a letter. Open it, and do not look at me.",
+      "next": "f06"
+    },
+    "f06": {
+      "type": "narration",
+      "text": "珂拉打開箱子，把信拿出來，才發現它是撕成幾片的。瑪莎說她寫了又撕，撕了又後悔，就全部放進去了，反正妳會排。珂拉看看你，你就把手札墊在膝蓋上，跟她一起拼。",
+      "en": "Cora opens the box and takes out the letter. It is in pieces. \"I wrote it and tore it up,\" says Martha. \"Then I was sorry, so I put it all in. You two are good at this.\" You put your notebook on your knees, and you help Cora.",
+      "listen": "pieces",
+      "next": "f07"
+    },
+    "f07": {
+      "type": "mend",
+      "prompt": "把瑪莎的第一封信拼回去",
+      "title": "郵箱裡的第一封信",
+      "cols": 1,
+      "pieces": [
+        "Dear Cora, I am right",
+        "behind you. I am not angry",
+        "now. Only a little. There",
+        "is soup in the pot. Eat it",
+        "while it is hot. You are",
+        "late, but you are home.",
+        "Your sister, Martha"
+      ],
+      "explanation": "Dear Cora 開頭，Your sister, Martha 結尾，中間照一句一句的意思接。「我就在妳後面。我不生氣了。好啦，還有一點點。鍋子裡有湯，趁熱喝。妳遲到了，可是妳到家了。」",
+      "next": "f08"
+    },
+    "f08": {
+      "type": "narration",
+      "text": "珂拉讀完，沒有回頭。她把那幾片紙疊好，放進胸前的口袋，跟你借了筆，在箱子上趴著寫了好久。寫完，她把信摺起來，放進郵箱，嘎吱一聲關上，再走到瑪莎旁邊，跟她並排看河。",
+      "en": "Cora does not turn around. She puts the pieces in her pocket and asks for your pen. She writes for a long time, bending over the box. Then she drops her own letter in and closes the lid. She goes to stand beside Martha, and they both look at the river.",
+      "next": "f09"
+    },
+    "f09": {
+      "type": "narration",
+      "text": "「寫什麼？」瑪莎問。「妳自己去拿。」珂拉說。瑪莎走過去，打開蓋子。小龍已經把鼻子伸進去了，牠說，裡面有兩封，還有一隻襪子，是剛剛鹽販的小孩丟進去的，他說他也要寄。",
+      "en": "\"What did you write?\" asks Martha. \"Go and get it,\" says Cora. The dragon already has its nose in the box. \"There are two letters,\" it says, \"and a sock.\" The salt man's boy had put it in. He wanted to send something, too.",
+      "next": "f10"
+    },
+    "f10": {
+      "type": "line",
+      "speaker": "innkeeper",
+      "text": "襪子寄給誰啊？……第三雙！剛好她現在的腳。那後面的十五雙，我是織給誰的？",
+      "en": "Who is the sock for? The third pair! It fits her now. Then who were the other fifteen pairs for?",
+      "next": "f11"
+    },
+    "f11": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-letters-aloud"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "read-aloud",
+      "title": "從第一封開始念給她聽",
+      "entry": "瑪莎照塞進門縫的順序讀信，讀到「這是最後一次」，氣得不讀了。我把四十封照先後排好，前一封放在左邊，意思就不一樣了。珂拉說了四句對不起，有兩句不必說。瑪莎也說了一句。她多住了幾天，每天晚上聽珂拉念一封，每一封都插嘴。渡口的郵箱重新開了，第一封信是瑪莎寫的，寄給站在她前面的人。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 55
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "one-by-one",
+      "title": "讀完一封，回一封",
+      "entry": "瑪莎把四十封信綁成一疊，帶回三燈港去了，一天讀一封，一天回一封。這一次她會照順序讀。上次她從後面讀起，讀到「這是最後一次」，氣得把鍋子全部洗了一遍。前一封放在左邊，意思就不一樣了。珂拉說了四句對不起，有兩句不必說。渡口的郵箱重新開了，第一封信是瑪莎寫的，寄給站在她前面的人。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 55
+        }
+      ]
+    }
+  }
+}

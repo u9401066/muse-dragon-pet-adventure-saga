@@ -1,0 +1,469 @@
+{
+  "questId": "q7-only-child",
+  "title": "全鎮只有一個小孩",
+  "curriculum": [
+    "數 D-7-2",
+    "社 地Ad-IV-1"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "greyford",
+  "giver": "米米",
+  "note": "有人說我們平均四十歲。米米找遍了全鎮，想看看那個四十歲的人長什麼樣子。",
+  "needs": [
+    "done:m7-before-daybreak"
+  ],
+  "cast": {
+    "mimi": "米米",
+    "pien": "皮恩",
+    "yorn": "約恩",
+    "edd": "埃德"
+  },
+  "beats": [
+    {
+      "object": "mimi",
+      "at": "a01",
+      "until": "b01",
+      "objective": "河邊有一個小孩，把每個人都看了一遍，好像在找人"
+    },
+    {
+      "object": "bakery-oven",
+      "at": "b01",
+      "until": "c01",
+      "objective": "昨天吃飯的九個人，還沒有問完。去麵包店問炘妮"
+    },
+    {
+      "object": "mimi",
+      "at": "c01",
+      "objective": "米米在石階上面堆石頭，一堆一堆，好多堆"
+    }
+  ],
+  "adds": [
+    {
+      "id": "mimi",
+      "kind": "npc",
+      "sprite": "girl",
+      "name": "米米",
+      "at": [
+        10,
+        27
+      ],
+      "when": "before",
+      "talk": [
+        "「你幾歲？你也不是四十歲。」"
+      ]
+    },
+    {
+      "id": "pien",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "皮恩",
+      "at": [
+        11,
+        27
+      ],
+      "when": "before",
+      "talk": [
+        "「她在數石頭，我在數她。河邊的規矩，小孩子在石階上，大人就在石階下。」"
+      ]
+    },
+    {
+      "id": "mimi-after",
+      "kind": "npc",
+      "sprite": "girl",
+      "name": "米米",
+      "at": [
+        10,
+        27
+      ],
+      "when": "after",
+      "talk": [
+        "「我現在三下了。約恩說，十下以前都算在練習。」"
+      ]
+    },
+    {
+      "id": "pien-after",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "皮恩",
+      "at": [
+        11,
+        27
+      ],
+      "when": "after",
+      "talk": [
+        "「我們從前三個小孩站在這裡丟，丟到天黑。我媽媽來叫，叫一個，走掉三個。」"
+      ]
+    },
+    {
+      "id": "child-wanted",
+      "kind": "clue",
+      "sprite": "noticeboard",
+      "name": "旗桿邊的小木板",
+      "at": [8, 24],
+      "when": "after",
+      "talk": [
+        "小木板上釘著一張紙，字有大有小，寫錯的地方塗成一朵一朵黑色的雲。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "child-wanted",
+      "ending": "want-children",
+      "talk": [
+        "「徵小孩。會跑的最好，不會跑的也可以。來了就教你打水漂。　　米米（八歲）」",
+        "紙的底下有人加了一行：「我孫子六歲，春天帶來。」字寫得很用力。"
+      ]
+    },
+    {
+      "object": "child-wanted",
+      "ending": "want-players",
+      "talk": [
+        "「徵會玩的人，幾歲都可以。每天下午在石階。　　米米（八歲）」",
+        "底下已經有五個名字，最老的六十八歲，最年輕的二十六歲。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "打水漂的世界紀錄",
+    "kind": "wild",
+    "text": "把扁石頭斜斜丟出去，石頭會在水面上一跳一跳往前走，這叫做打水漂。世界紀錄是八十八下，二〇一三年在美國的一個水庫丟出來的，因為跳得太快，得看錄影一格一格慢慢數。研究的人做過實驗，石頭跟水面夾大約二十度，最容易跳起來。要玩的話，找水淺、沒有人也沒有船的地方，跟大人一起去，站在乾的地上丟，不要為了撿石頭走進水裡。",
+    "sketch": [
+      "扁石頭",
+      "二十度",
+      "一下",
+      "兩下"
+    ],
+    "sources": [
+      "https://www.guinnessworldrecords.jp/world-records/most-skips-of-a-skimming-stone",
+      "https://www.nature.com/articles/427029a"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一月二十日，出太陽了。你走到河邊，有一個小女孩坐在石階最上面，綁著一條歪歪的辮子，手裡拿著一截炭筆。每一個走過去的人，她都抬起頭，從頭看到腳，再搖搖頭，在紙上畫一個叉。",
+      "en": "January twentieth. The sun is out. A small girl with a crooked braid is sitting at the top of the stone steps. She has a bit of charcoal in her hand. She looks hard at everyone who walks by. Then she shakes her head and puts a cross on her paper.",
+      "listen": "cross",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "mimi",
+      "text": "你幾歲？……十三。不是你。牠幾歲？",
+      "en": "How old are you? Thirteen. No, it is not you. And how old is the dragon?",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我不告訴妳！……其實我也沒有數過。",
+      "en": "I will not tell you! Well, I have never counted.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "tale",
+      "title": "那個四十歲的人",
+      "text": "她叫米米，八歲，跟著阿公從很遠的地方搬回來，前天才到。\n\n阿公叫皮恩，六十歲，坐在下面一級的石階上補一隻襪子。他說話的時候，眼睛看著襪子，耳朵聽著米米，米米的腳往前伸一點，他的手就伸過去，把她的鞋子推回來。他一次也沒有抬頭，一次也沒有推錯。他說他就是在這裡長大的，那年上船的時候四十二歲，坐第三趟，手上抱著別人家的一個鍋子。\n\n「昨天晚上，」米米說，「我們在麵包店吃飯，九個人坐一桌。大家在說幾歲，那個磨麵粉的老爺爺算了一下，他說，我們這一桌，平均四十歲，剛剛好，不老也不小，是一個很會做事的年紀。」\n\n「那很好啊。」小龍說。\n\n「所以有一個人是四十歲。」米米說，「我要找他。」\n\n「找他做什麼？」\n\n米米低下頭，用炭筆在石階上點來點去，點了一排小黑點。\n\n「我到這裡兩天了。」她說，「我從這一頭走到那一頭，每一家的門都是開著的，我都進去看過了。沒有小孩。一個也沒有。有一個很小的，可是他還不會走路，他的媽媽帶他回去看外婆了。」她數給你聽，「大人都說，米米乖，自己去玩。我自己玩過了。我跟我自己玩捉迷藏，我都找得到。」\n\n你忍著，沒有笑。\n\n「我想，八歲沒有人，那四十歲好了。」米米說，「老爺爺說四十歲剛剛好，不老也不小。不老，那他應該還跑得動。不小，他就不會哭。我想請他跟我玩。」\n\n她把那張紙拿給你看。紙上畫了好多人頭，大的小的，有鬍子的，沒有鬍子的，每一個上面都打了叉。\n\n「我都問過了。」她很小聲地說，「他是不是躲起來了？」",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "你跟她說，我們幫妳找。小龍說牠也幫忙，牠找東西最厲害了，連埋在雪底下的蘿蔔都聞得出來。米米問，四十歲是什麼味道？小龍閉上眼睛想了很久，說，應該有一點點像舊外套。",
+      "en": "\"We will help you,\" you tell her. \"I can find anything,\" says the dragon. \"I can smell a radish under the snow.\" \"What does forty smell like?\" asks Mimi. The dragon shuts its eyes and thinks. \"Like an old coat,\" it says.",
+      "listen": "coat",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "炘妮正在把麵包從爐子裡拿出來，手上沒有空，用下巴指了指昨天那張長桌。她說對，昨天是九個人，椅子只有八張，米米坐在麵粉袋上面。她二十六歲，不是四十歲，對不起。米米說沒關係，畫了一個叉。",
+      "en": "Shinny is taking bread out of the oven. Her hands are full, so she points to the long table with her chin. Yes, there were nine of them. There were only eight chairs, so Mimi sat on a flour bag. Shinny is twenty-six. She is sorry. \"That is all right,\" says Mimi.",
+      "listen": "flour",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "passage",
+      "title": "米米問到的",
+      "text": "（字是米米寫的，有的是你幫她寫的。）\n\n我　八歲。會跑，會爬樹，會學貓叫。我有空，每天都有空。\n炘妮　二十六歲。她說她要揉麵，明天也要揉麵。麵在發的時候她有空，可是那時候她都在打瞌睡。她給我一塊麵團，叫我捏一隻羊。我捏好了，牠現在熟了。\n尼可　三十歲。他可以玩，可是太陽下山就要去擦燈，太陽很早就下山。他會看雲，他說那一朵像烏龜，我說像麵包，後來它散掉了，我們都不算輸。\n艾妲　三十二歲。她抱著一個小書包，她說學堂雪化了就開，問我會不會寫字。我說會。我走很快。\n　　（第二次）她在後面喊，她小時候也不喜歡寫字，她只喜歡畫船。我有停下來聽。\n珂拉　三十三歲。她陪我玩了捉迷藏。她數到一百，數得好慢，我睡著了。\n小蘆　四十二歲。她說四十二跟四十很近，可不可以算？我說不可以。她把我的辮子拆掉重綁，綁得好緊，我的眼睛都變細了。\n阿公　六十歲。他的膝蓋會響。他每天都陪我，可是他一玩就喘，我就說我累了。\n埃德　六十一歲。他說等他把船做好。我問什麼時候做好，他說春天。我問春天是幾天以後，他就去釘釘子了。\n約恩　六十八歲。他說他太老了，不要找他。他說完，站在那裡看河。他的手指頭很粗，有一根彎彎的，我問他怎麼了，他說給石磨咬過。\n\n【九個人加起來】　三百六十\n【三百六十分給九個人】　一個人四十\n\n【你寫在旁邊】\n沒有人躲起來。昨天那一桌，九個人都問到了。",
+      "questions": [
+        {
+          "id": "q7-only-child-b02-1",
+          "level": "retrieve",
+          "prompt": "九個人裡面，有沒有人剛好四十歲？",
+          "choices": [
+            "有，就是小蘆，她說可以算",
+            "沒有，最近的是四十二歲的小蘆",
+            "有，可是他太陽下山就去擦燈了",
+            "沒有，因為還有一個人沒問到"
+          ],
+          "answer": 1,
+          "explanation": "一個一個看，八、二十六、三十、三十二、三十三、四十二、六十、六十一、六十八。四十歲，一個也沒有。"
+        },
+        {
+          "id": "q7-only-child-b02-2",
+          "level": "infer",
+          "prompt": "那約恩說的「平均四十歲」是從哪裡來的？",
+          "choices": [
+            "九個人站成一排，最中間的那個人的年紀",
+            "九個人的年紀加起來，再平分成九份",
+            "九個人裡面，跟最多人一樣大的那個年紀",
+            "最老的和最小的加起來，再分成兩份"
+          ],
+          "answer": 1,
+          "explanation": "三百六十分給九個人，一個人四十。排成一排，最中間的是第五個，三十三歲的珂拉，那是另外一種算法。"
+        },
+        {
+          "id": "q7-only-child-b02-3",
+          "level": "interpret",
+          "prompt": "米米以為「平均四十歲」就是「有一個人四十歲」。她會這樣想，是把什麼當成什麼了？",
+          "choices": [
+            "把別人的年紀，當成她自己的年紀",
+            "把很會做事的人，當成很會玩的人",
+            "把一桌的人，當成全鎮所有的人",
+            "把算出來的數，當成一個真的人"
+          ],
+          "answer": 3,
+          "explanation": "四十是大家的年紀混在一起再分平的數。像是九碗湯倒在一起再分，每一碗都一樣多，可是原來沒有一碗是那麼多。"
+        }
+      ],
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "mimi",
+      "text": "所以沒有這個人？……那老爺爺為什麼說有？",
+      "en": "So there is no such person? Then why did the old man say there was?",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你想講給她聽，講了一半，自己也打結了。你拿起一塊麵包，想切給她看，切成九塊，小龍把其中兩塊吃掉了，剩下的怎麼分都不對。米米看著麵包屑，忽然跳下椅子，說，石頭好了，牠不吃石頭。",
+      "en": "You try to explain, but halfway through you are lost yourself. You cut some bread into nine pieces to show her. The dragon eats two of them. Mimi looks at the crumbs. Then she jumps off her chair. \"Let us use stones,\" she says. \"It does not eat stones.\"",
+      "listen": "crumbs",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "皮恩已經把帽子戴好，等在門口了。他說，要去河邊可以，三件事先說好，她站在石階最上面那一級，他站在下面那一級，石頭他來撿。米米說，那小龍呢？皮恩看了看小龍，說，也站上面。",
+      "en": "Pien is waiting at the door with his hat on. They may go to the river, he says, but there are three rules. She stays on the top step. He stands on the step below. And he will pick up the stones. \"And the dragon?\" asks Mimi. \"Top step, too,\" says Pien.",
+      "listen": "rules",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "tale",
+      "title": "三百六十顆石頭",
+      "text": "一歲一顆石頭。\n\n這件事聽起來很容易，做起來做了一個早上。皮恩把乾的河灘上的小石頭一籃一籃提上來，米米一顆一顆數。她自己的八顆最快，擺在最左邊，小小一堆。炘妮二十六顆，尼可三十顆，艾妲三十二顆，珂拉三十三顆。數到小蘆，小龍問晚上吃什麼，大家都忘記數到哪裡，又從頭來。\n\n約恩的那一堆最高，六十八顆，一直滑下來，要用手圍著。\n\n九堆石頭，在石階上排成一排，從矮到高，好像一座山的一半。米米退後兩步看。\n\n「阿公比埃德少一顆。」她說。\n\n「我看起來比較老。」皮恩說，「我補襪子補老的。」\n\n「好。」你捲起袖子，「現在，我們把高的搬給矮的，搬到每一堆都一樣高。」\n\n一開始大家都搬得很高興。約恩那堆搬二十八顆出去，埃德的搬二十一顆，皮恩的搬二十顆，小蘆的搬兩顆，全部往左邊送。送給尼可十顆，艾妲八顆，珂拉七顆，炘妮十四顆。剩下的，一把一把，都放到米米那一堆上面。\n\n米米那一堆越來越高。八顆，十五顆，二十顆。她蹲在那裡看，手放在膝蓋上，眼睛越睜越大。最後一把放上去，三十二顆，加上她自己的八顆。\n\n你數了一遍，小龍數了一遍。九堆，每一堆，都是四十顆。\n\n「四十！」小龍喊，「找到了！四十在這裡！」\n\n每一堆都一樣高，整整齊齊，看不出來哪一堆是誰的了。\n\n米米站起來，從第一堆走到最後一堆，又走回來。她伸出一根手指頭，摸摸最左邊那一堆，再摸摸最右邊那一堆。\n\n「可是這樣，」她說，「我就不見了。」\n\n她又看了一下。\n\n「老爺爺也不見了。」",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "皮恩手上的襪子停住了，針插在那裡。米米蹲下來，開始把石頭搬回去，三十二顆，一把一把搬回約恩那裡，搬回埃德那裡，搬回阿公那裡。她搬得很仔細，每一堆都重新數過。你也蹲下去幫她搬。",
+      "en": "Pien's needle stops. Then Mimi kneels down and begins to carry the stones back. Some go to Yorn, some to Edd and some to her grandfather. She counts every pile again. You kneel beside her and help.",
+      "listen": "pile",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "order",
+      "prompt": "把這幾堆石頭放回原來的樣子，從最矮的排到最高的",
+      "items": [
+        "米米，學得會貓叫",
+        "炘妮，要揉麵",
+        "珂拉，數得很慢",
+        "小蘆，說四十二也可以算",
+        "皮恩，膝蓋會響",
+        "約恩，說不要找他"
+      ],
+      "hint": "看米米問到的那張紙",
+      "explanation": "八，二十六，三十三，四十二，六十，六十八。放回去以後，每一堆又看得出來是誰了。最中間的是珂拉那一堆，左邊有四個人，右邊也有四個人。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "最後一堆放好的時候，後面有人咳了一聲。約恩站在那裡，兩隻手放在背後，也不知道看了多久。他說，我那一堆怎麼那麼高，擋路嘛。他彎下腰，從最上面拿起一顆石頭，扁扁的，用大拇指摸了一下，又拿起一顆。",
+      "en": "As the last pile is finished, somebody coughs behind you. It is Yorn. Who knows how long he has been there? \"My pile is much too high,\" he says. \"It is in the way.\" He bends down and takes a flat stone from the top. He feels it with his thumb. Then he takes another.",
+      "listen": "thumb",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "tale",
+      "title": "扁的那一顆",
+      "text": "約恩把石頭放在手心上，掂了掂。\n\n「這顆不錯。」他說。\n\n他走下兩級石階，站在皮恩旁邊，看看河面。河上沒有船，也沒有人。他把外套的扣子解開，把身體歪到一邊去，手往後面拉，好像一扇很舊的門慢慢打開，你都聽得見嘎吱嘎吱的聲音。\n\n「老爺爺，你要做什麼？」米米問。\n\n石頭飛出去了。\n\n它沒有掉下去。它在水面上點了一下，跳起來，又點一下，又跳起來，後面拖著一圈一圈的水紋，一直往河中間跑，越跑步子越小，最後像在水上面滑，滑了好遠，才咚的一聲不見了。\n\n米米的嘴巴張得開開的。小龍的也是。\n\n「九下。」皮恩說。他手上的襪子掉到石階上了，他沒有撿，「約恩，你的手還在。」\n\n「差多了。」約恩說，他把手翻過來，看看自己的手心，「以前十二下。」\n\n「你以前最多十下。」皮恩說。\n\n「十二。」\n\n「十下。我站在旁邊數的，就站在這裡。」\n\n米米一下看這個，一下看那個。她伸出手，拉拉約恩的袖子，拉得很輕。\n\n「你說你太老了，不要找你。」\n\n約恩低下頭看她。他那個樣子，好像剛剛才看見這裡有一個人，只到他的皮帶那麼高。\n\n「我以為妳是要找人跑步。」他說。\n\n「我是要找人玩。」米米說。\n\n約恩把手伸進口袋，掏了半天，掏出一條手帕，一個磨坊的鑰匙，一把麥子。都掏完了，他才說，那妳要先學會挑石頭。要扁的，要圓的，跟妳的手心一樣大，不可以太輕，太輕會飄。丟以前先看前面，有人不可以丟，有船不可以丟，有鴨子也不可以丟。丟的時候，手要低，像在摸一隻很矮的狗。\n\n「多矮？」米米問。\n\n小龍馬上趴了下去，把肚子貼在地上。\n\n「這麼矮。」牠說。",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "米米丟了第一顆，咚，直直掉下去。第二顆，咚。丟到第十一顆，石頭在水面上點了一下，才沉下去。她站在石階最上面，兩隻手舉得高高的，喊得連對岸的燕子窩都聽得見。一下！我一下！",
+      "en": "Mimi throws her first stone. Plop. It goes straight down. The second does the same. But the eleventh touches the water, hops once, and then sinks. She stands on the top step with both arms in the air and shouts, \"One! I did one!\"",
+      "listen": "sinks",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "約恩蹲下去替她找石頭，忽然不動了。他用袖子擦一擦石階旁邊的石牆，擦掉一層乾掉的河泥，底下有字，是用釘子刻的，一行一行，歪歪扭扭，高度剛好到米米的胸口。",
+      "en": "Yorn bends down to look for another stone, and then he stops. He rubs the wall beside the steps with his sleeve. Under the dry mud there is writing. Someone cut it with a nail, line after line. It is just as high as Mimi's chest.",
+      "listen": "chest",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "passage",
+      "title": "石牆上刻的字",
+      "text": "（有的字太淺，看不清楚，皮恩一面看一面念給你抄。）\n\n【石牆】\n　　打水漂　最多的寫在最上面　不可以騙人\n洛姆　十一下　（有三個人看到）\n約恩　十下　（他說十二，沒有人看到）\n皮恩　七下\n溫妮　六下\n溫德　六下，跟溫妮一樣，不分先後，不要再吵了\n炘妮　三下，最後一下是青蛙自己跳的，不算。（旁邊又刻了一行：我哥哥說可以算。）\n達里老師　二下\n珂拉　一下，可是那一下很遠\n還有好多小孩，刻不下了，刻到旁邊那塊石頭去了\n　　新的紀錄，要先擦掉舊的，才可以刻。洛姆的不要擦。\n\n【皮恩說的】\n下午鈴一響，學堂放學，大家就往這裡跑。鈴樓那張紙上寫四十六個小孩，有五個還不會走路，別的四十一個，每一個都來過。擠不下，要排隊，一個人丟三顆。\n大的帶小的。水來那年，最大的十二歲，最小的三歲，三歲的只會把石頭丟到自己的腳上。\n輪到自己以前，不可以催，也不可以在後面學青蛙叫。催的人，要去撿石頭。\n有一次溫德拿一個硬掉的麵包來丟，丟了四下。大家吵了一個下午，最後說好，麵包不算石頭，而且要跟烤麵包的燁利道歉。\n洛姆十歲就丟到十一下。後來他長大了，會划船了，還是會來。他說，這個不能輸。\n\n【你算的】\n從前在石階上排隊的小孩，四十一個，平均七歲。（歲數是皮恩一個一個念給你的，念了好久。）\n昨天吃飯的，九個人，平均四十歲。",
+      "questions": [
+        {
+          "id": "q7-only-child-c08-1",
+          "level": "infer",
+          "prompt": "「四十一個小孩，平均七歲」，皮恩說最大的十二歲，最小的三歲。能不能知道裡面有幾個人剛好七歲？",
+          "choices": [
+            "不能，平均只說分平以後的數，沒說誰幾歲",
+            "能，四十一個裡面，應該有一半左右是七歲的",
+            "能，至少有一個人剛好七歲，不然算不出七來",
+            "不能，因為三歲的小孩還太小，不應該算進去"
+          ],
+          "answer": 0,
+          "explanation": "昨天那一桌平均四十歲，一個四十歲的人也沒有。七歲的小孩可能很多，也可能一個都沒有，要去看每一個人的年紀才知道。"
+        },
+        {
+          "id": "q7-only-child-c08-2",
+          "level": "retrieve",
+          "prompt": "石牆上，約恩那一行寫了什麼？",
+          "choices": [
+            "十二下，有三個人看到",
+            "九下，跟皮恩說的一樣",
+            "十下，他說十二，沒有人看到",
+            "十一下，寫在最上面"
+          ],
+          "answer": 2,
+          "explanation": "「約恩　十下　（他說十二，沒有人看到）」。皮恩記得沒有錯，石牆也沒有錯。"
+        },
+        {
+          "id": "q7-only-child-c08-3",
+          "level": "interpret",
+          "prompt": "把「平均七歲」和「平均四十歲」放在一起看，這個鎮現在是什麼樣子？",
+          "choices": [
+            "從前的人都比較矮，現在的人比較高",
+            "從前吃飯的人多，現在吃飯的人比較少",
+            "從前的小孩都不用做事，現在都要做事",
+            "從前小孩多，現在回來的幾乎都是大人"
+          ],
+          "answer": 3,
+          "explanation": "兩個平均算的不是同一群人，不能說鎮上的人老了三十三歲。可是從前一到下午，石階上排滿了小孩，現在只有米米一個。"
+        },
+        {
+          "id": "q7-only-child-c08-4",
+          "level": "evaluate",
+          "prompt": "要讓米米知道誰可以陪她玩，哪一種紀錄最有用？",
+          "choices": [
+            "她問的那張紙，寫著每個人會什麼",
+            "「平均四十歲」，因為只有一個數字，最好記",
+            "三百六十，因為每個人的年紀都算進去了",
+            "最高的那一堆石頭，因為年紀最大的最會玩"
+          ],
+          "answer": 0,
+          "explanation": "平均把每個人都抹平了。她的紙上有珂拉數得很慢，尼可太陽下山要擦燈。連約恩說「不要找他」，也要寫下來，才會有人再去問一次。"
+        }
+      ],
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "「洛姆十一下。」米米把那一行念了兩遍，問，他現在幾歲？約恩和皮恩都沒有馬上回答。河水流過石階，把一小片冰推到岸邊。後來皮恩說，他二十歲。米米想了想，說，那他手很長。",
+      "en": "\"Lom, eleven,\" Mimi reads, twice. \"How old is he now?\" The two old men do not answer at once. The river pushes a small piece of ice against the steps. \"He is twenty,\" says Pien at last. Mimi thinks about it. \"Then he has long arms,\" she says.",
+      "listen": "arms",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "約恩把找到的扁石頭一顆一顆疊起來，疊在石牆底下，最大的放最下面。他說，這是給下一個來的人用的，從前也是這樣，誰先到，誰先撿。米米也疊了一疊，疊得歪歪的，才五顆，她用手扶著，不讓它倒。",
+      "en": "Yorn piles up the flat stones under the wall, the biggest at the bottom. They are for whoever comes next. That was always the custom: first come, first to gather. Mimi makes a pile, too. It has only five stones, and she holds it up with one hand.",
+      "listen": "gather",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "mimi",
+      "text": "下一個來的人，會是小孩嗎？……我可以寫一張紙叫他們來嗎？",
+      "en": "Will the next one be a child? Can I write a paper and ask them to come?",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "choice",
+      "prompt": "她把紙鋪在石階上，炭筆拿好了，抬頭問你，要寫徵什麼人？",
+      "options": [
+        {
+          "text": "「寫徵小孩。妳想要有人跟妳一樣高，就說出來。」",
+          "next": "c13a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-child-children"
+            }
+          ]
+        },
+        {
+          "text": "「寫徵會玩的人，幾歲都可以。先不要寫歲數。」",
+          "next": "c13b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-child-players"
+            }
+          ]
+        }
+      ]
+    },
+    "c13a": {
+      "type": "narration",
+      "text": "米米一個字一個字寫，徵小孩。寫完她看了看約恩，又看了看你，問，那我寫這樣，你們會不會難過？約恩說不會，他說他也想看看，這個石階再擠一次是什麼樣子。他說他會站後面，他高，看得到。",
+      "en": "Mimi writes slowly: \"Children wanted.\" Then she looks at Yorn, and at you. \"Will you be sad if I write that?\" \"No,\" says Yorn. He would like to see these steps full again. He will stand at the back. He is tall enough to see.",
+      "listen": "wanted",
+      "next": "c14"
+    },
+    "c13b": {
+      "type": "narration",
+      "text": "米米寫完，紙還沒有釘上去，約恩就把炭筆拿過去，在底下寫了自己的名字。小蘆走過來看了一下，也寫了。她問，四十二歲可以嗎？米米很大方地說，可以，這次可以，這次什麼歲都可以。",
+      "en": "Before the paper is even up, Yorn takes the charcoal and writes his name at the bottom. Reed comes over, reads it and writes hers. \"Is forty-two all right?\" she asks. \"Yes,\" says Mimi grandly. \"This time any number is all right.\"",
+      "listen": "number",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "tale",
+      "title": "排隊",
+      "text": "那天下午，石階上排了一條隊伍。\n\n排第一個的是米米，因為她最小。第二個是小龍，牠說牠沒有數過自己幾歲，也有可能比她小。第三個是尼可，他要趕在太陽下山以前丟完。珂拉站在他後面，手已經舉起來了，還沒有輪到她。埃德說他是來找鉋子的，手裡面握著三顆石頭。\n\n一個人丟三顆，丟完到後面去排。\n\n尼可四下。埃德五下，丟完他一直甩手，說好久沒有用這塊肉了。小蘆的石頭一下也沒有跳，可是飛得很高，掉下來的時候，水花像一朵花。珂拉丟出去，大家等了一會兒，石頭點了一下，才沉下去，很遠很遠。\n\n「一下。」皮恩說，「很遠。跟石牆上寫的一樣。」\n\n輪到小龍，牠不要用手，牠用尾巴。牠轉了一圈，尾巴一甩，石頭往後面飛，飛過大家的頭頂，叩的一聲，打在牠自己剛剛坐的那個地方。所有的人都抱著頭蹲在地上。約恩說，以後尾巴的，要去沒有人的地方練。\n\n約恩今天丟了十下。他自己沒有說話，只是咳了一聲，看看皮恩。\n\n「十下。」皮恩說，「這一次有七個人看到。」\n\n約恩點點頭，說，十二下的那次，真的沒有人看到。他說得很小聲，好像在跟那面牆說。\n\n太陽慢慢低了，水面變成橘色的，一圈一圈的水紋，還沒有散開，又疊上去一圈。皮恩在石階下面數，誰的他都數，數得喉嚨都啞了。\n\n「米米。」他喊，「回家吃飯了！」\n\n米米沒有動。她手上還有一顆。她把手放得低低的，像在摸一隻很矮的狗。\n\n石頭飛出去，一下，兩下。\n\n「兩下！」全部的人一起喊。\n\n皮恩又喊了一次回家吃飯。這一次，石階上有七個人，一起回過頭來。",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-child-children"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "want-children",
+      "title": "旗桿旁邊貼著徵小孩",
+      "entry": "九個人平均四十歲，可是沒有人四十歲。我們用三百六十顆石頭搬給米米看，搬平了，每一堆都一樣高，她說，這樣她就不見了。最會打水漂的是六十八歲的約恩，他本來叫米米不要找他。石牆上最多的是洛姆，十一下。旗桿旁邊貼了一張紙，徵小孩。扁石頭疊好了，等下一個人來。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "want-players",
+      "title": "旗桿旁邊貼著徵會玩的人",
+      "entry": "徵會玩的人，幾歲都可以，紙上是這樣寫的。約恩第一個簽名，他六十八歲，本來叫米米不要找他。昨天那一桌平均四十歲，可是沒有人四十歲。我們用三百六十顆石頭搬給米米看，搬到每一堆都一樣高，她說，這樣她就不見了，又一顆一顆搬回去。石牆上最多的是洛姆，十一下。小龍排在第二個。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,452 @@
+{
+  "questId": "q7-missing-pot",
+  "title": "不鎖門的鎮丟了一隻鍋",
+  "curriculum": [
+    "社 公Bc-IV-1",
+    "社 公Bc-IV-3"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "greyford",
+  "giver": "炘妮",
+  "note": "麵包店的大鍋不見了。大家才搬回來九天，就有人說要裝鎖。",
+  "needs": [
+    "done:m7-before-daybreak"
+  ],
+  "cast": {
+    "bread-girl": "炘妮",
+    "hemm": "赫姆",
+    "liss": "莉絲",
+    "cora": "珂拉"
+  },
+  "beats": [
+    {
+      "object": "bakery-oven",
+      "at": "a01",
+      "until": "b01",
+      "objective": "炘妮站在麵包店的爐子前面，爐子上空空的"
+    },
+    {
+      "object": "bakery-door-book",
+      "at": "b01",
+      "until": "c01",
+      "objective": "門沒有壞，鎖也沒有，因為本來就沒有鎖。去看看門"
+    },
+    {
+      "object": "bell-tower7",
+      "at": "c01",
+      "until": "d01",
+      "objective": "大烏龜往鈴樓那邊去了。跟過去看"
+    },
+    {
+      "object": "bakery-table",
+      "at": "d01",
+      "objective": "大家在麵包店裡坐好了，要談門鎖的事"
+    }
+  ],
+  "adds": [
+    {
+      "id": "inside-board",
+      "kind": "clue",
+      "sprite": "detail-notice",
+      "name": "門裡面的小木板",
+      "at": [
+        6,
+        6
+      ],
+      "room": "bakery-room",
+      "when": "after",
+      "talk": [
+        "小木板掛在門的裡面，用細繩綁著一小段炭筆。最上面刻著兩個字：借去。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "bakery-oven",
+      "talk": [
+        "大鍋回到爐子上了，蓋子也有了。水滾得比從前快，炘妮每次都忘記，每次都嚇一跳。"
+      ]
+    },
+    {
+      "object": "inside-board",
+      "ending": "names-board",
+      "talk": [
+        "「借去：大鍋一個。莉絲、珮娜。洗毯子。明天還。」後面打了一個勾。",
+        "「借去：擀麵棍一枝。貝琪。」後面還沒有打勾，旁邊畫了一隻等得很生氣的老鼠。"
+      ]
+    },
+    {
+      "object": "inside-board",
+      "ending": "things-board",
+      "talk": [
+        "「大鍋，在鈴樓。」這一行擦掉了，看得出來寫過。",
+        "「擀麵棍，在紅門那一家。」底下有人加了一行：「我知道是誰。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "路邊的一壺茶",
+    "kind": "life",
+    "text": "故事裡的門不上鎖，誰需要，誰就進去。從前的臺灣也有一種放在路邊、不用問主人的東西。鄉下的路口、廟前或大樹底下，有人每天早上煮好一大壺茶，擺幾個杯子，壺上寫著「奉茶」兩個字，過路的人走累了，自己倒來喝，喝完把杯子放回去。煮茶的人多半不知道是誰喝的，喝的人也多半不知道是誰煮的。小朋友看到了，要先問過大人再喝。現在有些廟口和老街上，還看得到這樣的茶壺。",
+    "sketch": [
+      "大茶壺",
+      "杯子",
+      "奉茶",
+      "樹蔭"
+    ],
+    "sources": [
+      "https://news.pts.org.tw/article/497019"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一月二十二日，雨下了一整個晚上，到早上還沒有停。你走進麵包店，炘妮站在爐子前面，兩隻手在空中圍成一個大圓圈，好像抱著一個看不見的胖子。爐子上什麼也沒有，只有一圈圓圓的黑印子。",
+      "en": "January twenty-second. It has rained all night, and it is still raining. In the bakery, Shinny is standing at the stove. She holds out her arms in a big circle, as if she were hugging a fat man nobody can see. The stove is empty.",
+      "listen": "stove",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "bread-girl",
+      "text": "這麼大！我爸爸的鍋！昨天晚上還在這裡，我去後面睡了一下，它就不見了！",
+      "en": "It was this big! My father's pot! It was here last night. I went to the back to sleep for a while, and now it is gone!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "tale",
+      "title": "誰偷得動那個鍋",
+      "text": "那個鍋是黑鐵的，有兩個耳朵，重得要命。炘妮的爸爸燁利用它煮了二十年的糖水。水來的那幾天，鍋子搬到二樓，後來就一直在那裡，炘妮回來的第一天，跟約恩兩個人才把它抬下來，抬到樓梯轉彎的地方，還卡住了。\n\n「它本來有蓋子的。」炘妮說，「我回來第一天就在找蓋子，樓上樓下都找過了，沒有。沒有蓋子，煮個水要煮半天。現在好了，連鍋子也沒有了。」\n\n消息傳得很快。不到半個鐘頭，麵包店裡擠滿了人，每個人的衣服都在滴水，地上踩得都是泥。\n\n「會不會是昨天晚上來了外面的人？」柯爾說。\n\n「門又沒有鎖。」有人說。\n\n「門從來都沒有鎖啊。」\n\n「從前沒有鎖，從前大家都認識。」\n\n然後就沒有人說話了。大家看看門，又互相看了看，看一眼，馬上又看別的地方。這裡的人搬回來才九天，有的人連隔壁叫什麼名字都還要想一下。\n\n小龍忽然說：「赫姆會藏東西。」\n\n牠不是故意的。牠只是剛好想到，赫姆從前把水桶藏在麵粉缸裡，全鎮都知道，笑了好幾天。可是這句話一說出來，每個人的頭都轉過去了。\n\n赫姆站在門邊，帽子上的水一滴一滴掉下來。\n\n「我藏的是我自己的水桶。」他說。\n\n「我知道，我只是說……」小龍的耳朵垂下去了。\n\n「你們要不要去我家看？」赫姆說，「門沒有鎖，自己去看。麵粉缸也可以看，床底下也可以看。」\n\n沒有人動。炘妮急得一直搖手，說不用不用，我沒有說是你。\n\n赫姆把帽子拿下來，擰乾，又戴上去。\n\n「裝鎖吧。」他說。他的聲音很平，「每一家都裝一個。我會做，今天就可以開始做。裝了鎖，東西就不會不見，也不會有人一不見東西，就想到誰。」\n\n說完他就走出去了。他走的時候，還是把門關好了，關得很輕，因為貓會跑。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "小龍一個早上都沒有說話，連炘妮給牠的麵包都只吃了一半。你跟牠說，那我們去把鍋子找出來。你先去問有沒有人看見，天剛亮的時候，下那麼大的雨，還真的有三個人看見了。只是他們看見的，都不是鍋子。",
+      "en": "The dragon is silent all morning. It eats only half its bread. \"Then let us find the pot,\" you say. Did anyone see anything at dawn, in all that rain? Three people did. But what they saw was not a pot.",
+      "listen": "dawn",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "passage",
+      "title": "三個人看見的",
+      "text": "【柯爾】　天剛亮，從廚房的窗戶\n我看見一隻大烏龜，黑的，站起來跟我一樣高，沒有頭。\n牠朝著我的窗戶走過來，走得很慢，越來越大。\n兩隻腳。穿靴子。\n我就把窗簾拉起來了。\n我昨天晚上沒有喝酒。\n\n【小蘆】　天剛亮，在旗桿底下收布條\n有一隻烏龜從我旁邊過去，差一點撞到旗桿。\n四隻腳。前面兩隻穿靴子，後面兩隻穿草鞋。\n牠會說話。牠自己跟自己吵架。\n前面說，左邊，左邊。後面說，我看不到左邊在哪裡。\n後來兩邊一起笑，笑到走不動，停下來好久。\n\n【尼可】　天剛亮，在燈臺上擦玻璃\n雨很大，看不清楚。我只看見一個圓圓的黑點。\n它從麵包店出來，經過旗桿，往坡上去，到鈴樓就不見了。\n一共停了三次。第一次停在麵包店門口，停得最久，那時候它在地上。\n從上面看，沒有腳。\n我在燈臺的簿子上寫：天剛亮，雨，烏龜一隻。\n\n【你自己去看的】\n麵包店門口的泥，已經給很多人踩過了，看不出來。\n門是關好的。門閂沒有壞。\n炘妮的爐子旁邊有一個小鍋子，裝得滿滿的糖水。她說不是她倒的。\n旗桿旁邊的泥裡，有一個草鞋的印子，很深，好像背著很重的東西。",
+      "questions": [
+        {
+          "id": "q7-missing-pot-a05-1",
+          "level": "infer",
+          "prompt": "柯爾說兩隻腳，小蘆說四隻腳。怎麼想，兩個人就都沒有看錯？",
+          "choices": [
+            "柯爾看見的跟小蘆看見的，是兩隻不同的烏龜",
+            "柯爾很快就把窗簾拉起來，所以腳是他編出來的",
+            "烏龜走到旗桿的時候，又多了兩隻腳出來",
+            "柯爾從前面看，後面的兩隻腳給擋住了"
+          ],
+          "answer": 3,
+          "explanation": "同一個東西，站的地方不一樣，看見的就不一樣。尼可從上面看，連一隻腳也沒有看見。"
+        },
+        {
+          "id": "q7-missing-pot-a05-2",
+          "level": "infer",
+          "prompt": "把三個人的話合起來，「大烏龜」最可能是什麼？",
+          "choices": [
+            "一個很高的人，揹著很重的麵粉袋子",
+            "兩個人把大鍋倒過來，頂在頭上一起走",
+            "兩個人抬著一張圓桌子，要送去鈴樓",
+            "一個人穿著黑色的雨衣，自己跟自己說話"
+          ],
+          "answer": 1,
+          "explanation": "黑的，圓的，沒有頭，四隻腳，前後會吵架，從麵包店出來。下大雨，把鍋子倒過來頂著，剛好擋雨。"
+        },
+        {
+          "id": "q7-missing-pot-a05-3",
+          "level": "evaluate",
+          "prompt": "哪一件事，最讓人覺得這兩個人不像在偷東西？",
+          "choices": [
+            "他們天剛亮就來，那時候大家都在睡",
+            "他們在路上大聲說話，還笑到走不動",
+            "他們穿的鞋子不一樣，一個靴子，一個草鞋",
+            "他們走的時候下大雨，腳印會給水沖掉"
+          ],
+          "answer": 1,
+          "explanation": "要偷東西的人，會怕人家聽見。另外，門也關好了，他們在門口還停了好久，不知道在做什麼。"
+        }
+      ],
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "「停在麵包店門口，停得最久。」你念了兩遍。停在那裡做什麼？你走到門外面，雨斜斜地打在門板上。門是咖啡色的，摸起來粗粗的。小龍的鼻子貼著門，從上面聞到下面，忽然打了一個噴嚏。",
+      "en": "It stopped longest at the bakery door. Why? You go out and look. The rain is blowing against the brown wood. The dragon puts its nose to the door and sniffs from top to bottom. Suddenly it sneezes.",
+      "listen": "sneezes",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "粉粉的！不是麵粉，麵粉比較好吃。",
+      "en": "It is powder! But not flour. Flour tastes better.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "門板最底下，有好幾條白白的水痕，一條一條往下流，流到門檻上，積成一小灘牛奶色的水。你往上看。最高的地方有屋簷擋著，還乾乾的，留下一個字的頂端，一橫，兩小豎，好像戴著一頂草做的帽子。",
+      "en": "White streaks run down to the bottom of the door and end in a small milky puddle. You look up. Under the roof the wood is still dry. The very top of one word is left there: a short line with two little strokes across it.",
+      "listen": "puddle",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "bread-girl",
+      "text": "「誰家冷，去誰家。」從前大家都寫在門上的。……有人在我的門上寫了字，雨把它洗掉了！",
+      "en": "\"If you are cold, go to any house.\" People always wrote on the doors. Someone wrote on mine, and the rain washed it off!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "窗臺上放著一小段粉筆，溼溼的，只剩下指甲那麼長。你想起來，在這個鎮上，每一扇門都是可以寫字的。寫的人一定寫得很用力，才會把粉筆寫到剩下這麼一點點。你抬起頭，往鈴樓看。",
+      "en": "A little bit of chalk lies on the window ledge. It is wet, and no longer than your fingernail. In this town, people write on doors. Whoever wrote this pressed hard. You look up the hill, at the bell tower.",
+      "listen": "chalk",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "鈴樓的一樓都是白白的熱氣，窗戶和門全部打開著。大鍋在屋子正中間，底下生著火，水咕嘟咕嘟滾，一條一條的毯子在裡面翻身。莉絲站在三步以外，袖子捲得高高的，拿著一根很長的木棍在攪。珮娜的草鞋放在旁邊烤乾。",
+      "en": "The bell tower is full of steam, and every window is open. The big pot stands in the middle of the floor, with a fire under it. Blankets turn over and over in the hot water. Liss is stirring them with a very long stick. Penna's straw shoes are drying beside the fire.",
+      "listen": "steam",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "liss",
+      "text": "小心，站在那條線後面，水很燙。……鍋子？我們寫了啊，寫得好大，整扇門都是。",
+      "en": "Careful, stay behind that line. The water is hot. The pot? But we wrote it down, in big letters, all over the door.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "tale",
+      "title": "門上寫了什麼",
+      "text": "下午會有十一個人搬回來，是昨天有人騎馬來說的。從東橋那邊走過來，路上還要淋雨。鈴樓的毯子有是有，都是十八年前的，灰塵厚得可以在上面畫圖。莉絲半夜睡不著，起來抖毯子，抖到自己一直咳嗽，抖到珮娜也醒了。\n\n「要用滾水煮。」珮娜說，「我在旅店洗了十八年被單，我知道，這種的，不煮不行。」\n\n可是鈴樓只有小鍋子，一次只煮得下一個枕頭套。她們兩個就去麵包店借。\n\n「我們有敲門。」莉絲說，「記得敲門嘛。敲了，沒有人來。我們就進去了，敲了沒有人在，還是進去。」\n\n「我在後面睡覺。」炘妮說。\n\n「我們有看到妳。妳睡得好熟，嘴巴開開的。」珮娜說，「她說不要叫，妳三點就起來揉麵了。」\n\n所以她們就寫在門上。莉絲說她寫，珮娜幫忙念，寫了五行，一整枝粉筆都用掉了。寫好以後，兩個人站在那裡從頭到尾檢查一遍，看有沒有漏掉。\n\n「寫什麼？」你問。\n\n莉絲閉起眼睛，一個字一個字念出來。\n\n「炘妮，妳的大鍋我們借走了。在鈴樓。要洗毯子，下午有人要來。明天中午以前還妳。灶上那一鍋糖水，我們倒在小鍋子裡了，沒有灑出來。莉絲，珮娜。」\n\n炘妮的嘴巴慢慢張開。\n\n「糖水！」她說，「我就想說，我的糖水怎麼會自己跑到小鍋子裡去！」\n\n「門也有關。」珮娜說，「貓會跑。」\n\n小龍聽著外面的雨，臉皺成一團。\n\n「都寫了。」牠說，「敲門，關門，寫字，還有什麼時候還。你們每一樣都做了。」牠用尾巴把自己圍起來，圍得很緊，「可是大家今天早上都在想，是誰偷的。我還說了赫姆。」\n\n火劈啪響了一聲。莉絲手上的木棍停下來，毯子在水裡翻了一個身，冒出一個大泡泡。\n\n「赫姆說要裝鎖？」她問。\n\n「他已經在做了。」你說，「每一家一個。」",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "小龍站起來，說牠有事，要先走。牠走到門口，又走回來，問你，對不起要怎麼說，才不會越說越糟？你說，說你做了什麼就好，不要說你不是故意的。牠點點頭，一面走一面小聲練習，走進雨裡面去了。",
+      "en": "The dragon stands up. It has something to do. At the door it turns around. How do you say sorry without making things worse? \"Just say what you did,\" you tell it. \"Do not say you did not mean to.\" It walks off into the rain, practicing in a low voice.",
+      "listen": "practicing",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "傍晚雨停了。鍋子還回來了，十一條毯子掛在鈴樓裡，一整排，又乾淨又暖。赫姆把他做好的第一個鎖放在麵包店的桌上，亮亮的，做得很好。小龍坐在他旁邊，靠得很近。你沒有問牠是怎麼說的。",
+      "en": "The rain stops in the evening. The pot is back, and eleven clean blankets hang in the bell tower. Hemm puts his first lock on the bakery table. It shines. It is a very good lock. The dragon sits close beside him. You do not ask what it said.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "hemm",
+      "text": "鍋子是找到了。可是下一次再下雨呢？再不見一樣東西，又要先想到誰？",
+      "en": "We found the pot. But what about the next time it rains? Something will be missing again. Who will you think of first?",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "沒有人回答得出來。炘妮把鍋子放回爐子上，轉身去關門，她的頭碰到一樣東西，「哎喲」一聲。門的裡面，差不多跟她眉毛一樣高的地方，有一根彎彎的釘子。她說，這個釘子從小就在這裡，也不知道是掛什麼的。",
+      "en": "Nobody can answer. Shinny goes to shut the door, and she bumps her head. \"Ouch!\" There is a bent nail on the inside, as high as her eyebrows. \"It has always been there,\" she says. \"I never knew what it was for.\"",
+      "listen": "bent",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "鈴樓的門裡面也有！藍門那一家也有！我鼻子的高度，每一家都有，我都勾到過！",
+      "en": "There is one in the bell tower, too! And in the blue house! They are all as high as my nose. I have been caught on every one of them!",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "tale",
+      "title": "墊桌腳的木板",
+      "text": "「每一家都有釘子。」赫姆說，「那就是掛東西的。」\n\n他在礦場管過水，看東西喜歡先看順序，先有釘子，才有東西掛上去，東西沒有了，釘子還在。大家就在麵包店裡面找，找一塊有洞的、這麼高的東西。櫃子底下找過了，麵粉袋後面找過了，約恩把頭伸進爐子裡，出來的時候整個臉是黑的，說沒有。\n\n是小龍找到的。牠因為早上的事，不好意思擠在前面，一個人趴在桌子底下。桌子晃了一下，牠就看見了，有一隻桌腳比較短，底下墊著一塊小木板，墊了好多年，壓得扁扁的，跟地板黏在一起。\n\n赫姆把桌子抬起來，你把木板抽出來。木板的頂端有一個洞，洞裡面還有半截爛掉的繩子。\n\n炘妮用圍裙去擦，擦掉一層灰，再擦掉一層麵粉。最上面有兩個字，是用刀子刻的，刻得很深。\n\n「借去。」她念。\n\n底下密密麻麻，都是炭筆的字，有的擦掉了，有的疊在一起。她一看到第一行，手就停住了。\n\n「這是我哥哥的字。」炘妮說，「他寫字都往右邊跑，跑到沒有地方，再轉彎。」\n\n她用手指頭跟著那行字走，走到木板的邊邊，轉了一個彎，又往下走。\n\n「他一定是嫌桌子一直搖。」她說，「那幾天桌子搬上搬下的，桌腳都撞壞了。他手邊剛好有這個，就塞進去了。」她吸了吸鼻子，又笑了一下，「他就是這樣，什麼東西都拿來塞。他還拿我的鞋子塞過窗戶。」",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "passage",
+      "title": "借去",
+      "text": "（炭筆寫的。炘妮說，字往右邊跑的，是燁安。）\n\n【正面】　借去\n溫德　擀麵棍一枝。　還了\n溫妮　擀麵棍一枝，因為溫德借到了不分她。　還了\n沐恩　一銅。買麵包少一銅。　還了，還了兩次，退他一銅\n浦恩　梯子。　還了，多一隻貓在上面，貓也還了\n浦恩　水桶。　忘了還。我去問，喝了兩杯茶，桶子也忘了拿回來。再去一次，再喝兩杯。　還了\n貝琪　鹽一罐。　還了，還來的是空罐子。再去問一次。　還了\n柯爾　麵包鏟一把，要上屋頂鏟雪。　還了，洗過了，我爸爸說還是不要拿來烤麵包比較好\n橋恩　麵粉一碗，要黏東西。　不用還\n湘娜　大鍋的蓋子。一月十日。我煮湯給石階上的人喝，他們泡在水裡，手都凍僵了，蓋了蓋子，水滾得比較快。明天還。\n\n（這一行後面，空空的。）\n\n【背面】　我爸爸說的，我寫下來，貼在門裡面，不要再有人來問了。　燁安\n寫在門外面的，是給路過的人看的。寫什麼都好，會沖掉也沒有關係。\n借東西，寫在門裡面，自己家的人才看得到，雨也淋不到。\n寫三樣：借什麼，誰借的，什麼時候還。\n還了，自己來打勾。\n忘了還也不要緊，看到了，就去問他一聲，喝一杯茶再回來。",
+      "questions": [
+        {
+          "id": "q7-missing-pot-d06-1",
+          "level": "retrieve",
+          "prompt": "照燁安寫的，借東西應該寫在哪裡？為什麼？",
+          "choices": [
+            "門外面，路過的人看到了，可以幫忙記得",
+            "公告板上，全鎮的人都知道是誰借走的",
+            "紙條上，放在爐子上，才不會給風吹走",
+            "門裡面，家裡的人看得到，雨也淋不到"
+          ],
+          "answer": 3,
+          "explanation": "「借東西，寫在門裡面，自己家的人才看得到，雨也淋不到。」門外面寫的，會沖掉也沒有關係。"
+        },
+        {
+          "id": "q7-missing-pot-d06-2",
+          "level": "interpret",
+          "prompt": "莉絲和珮娜照著規矩做了，為什麼還是出了事？把早上的事和這塊木板放在一起想。",
+          "choices": [
+            "規矩還記得，可是門裡面的木板不見了",
+            "規矩是新的，她們沒有聽人家說清楚",
+            "她們寫得太少，漏了最重要的那幾個字",
+            "炘妮早就看到門上的字，忘了告訴大家"
+          ],
+          "answer": 0,
+          "explanation": "敲門、關門、寫清楚，她們都做了。可是她們不知道從前還有一塊木板，只好寫在門外面。釘子還在，也沒有人看得懂它。"
+        },
+        {
+          "id": "q7-missing-pot-d06-3",
+          "level": "infer",
+          "prompt": "炘妮回來第一天就在找鍋蓋，樓上樓下都沒有。照木板看，十八年前蓋子到哪裡去了？",
+          "choices": [
+            "溫妮那裡，因為溫德借到了都不肯分給她",
+            "橋恩那裡，他借的東西寫著不用還",
+            "湘娜那裡，一月十日借的，還沒有還",
+            "沐恩那裡，他還了兩次，所以弄錯了"
+          ],
+          "answer": 2,
+          "explanation": "只有湘娜那一行後面空著。她寫「明天還」，隔天就是一月十一日。"
+        },
+        {
+          "id": "q7-missing-pot-d06-4",
+          "level": "evaluate",
+          "prompt": "有人說：「這塊木板證明，從前的人從來不會忘記還東西。」這句話對嗎？",
+          "choices": [
+            "對，因為每一行的後面都寫著還了",
+            "對，因為從前的人都很窮，借了不敢忘",
+            "不對，因為木板上只記了借麵粉的那一個人",
+            "不對，它還寫了忘記的時候，該怎麼辦"
+          ],
+          "answer": 3,
+          "explanation": "浦恩就忘過一次，連去問的人也忘了一次。燁安還寫了「忘了還也不要緊，去問他一聲」。規矩裡面，本來就留了忘記的地方。"
+        }
+      ],
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "珂拉本來坐在最後面。炘妮念到一半，她就站起來，走出去了，燈也沒有拿。大家等著，爐子上的水都涼了，門才又打開。她抱著一個圓圓黑黑的東西進來，用袖子擦過，還是有灰。她把它放到大鍋上面，轉了一下，喀，剛剛好。",
+      "en": "Cora was sitting at the back. While Shinny was reading, she got up and went out. She left her lamp behind. Everyone waits, and the water on the stove gets cold. At last the door opens. Cora has something round and black in her arms. She puts it on the pot and turns it a little. Click. It fits.",
+      "listen": "fits",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "cora",
+      "text": "掛在我們家的牆上。我還以為，那是盾牌。……上面還有湯。",
+      "en": "It was hanging on our wall. I thought it was a shield. There is still some soup on it.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "炘妮把炭筆遞給她。珂拉在湘娜那一行的後面，寫了兩個字，還了。寫完，她又在底下補了三個小字，對不起，想一想，把那三個字擦掉，畫了一個勾。赫姆看著那個勾，把桌上的鎖拿起來，放進自己的口袋。",
+      "en": "Shinny hands her the charcoal. After her mother's line, Cora writes one word: returned. Under it she writes sorry. She thinks for a moment, and wipes that out. She makes a check mark instead. Hemm looks at it. He takes his lock off the table and puts it in his pocket.",
+      "listen": "check",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "hemm",
+      "text": "這個拿去鎖工具箱好了。裡面有刀，小孩子不可以碰。……木板要幾塊？我來鋸。",
+      "en": "I will use it for my toolbox. There are knives inside, and children must not touch them. How many boards do we need? I will saw them.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "一家一塊，掛在門裡面，那根舊釘子上。大家都說好。可是要寫什麼，又有兩種說法。約恩說，照從前那樣，借什麼，誰借的，什麼時候還，都要寫。小蘆小聲說，有的人借東西，會不好意思。",
+      "en": "One board for each house, on the old nail inside the door. Everyone agrees. But what should people write? \"What, who, and when,\" says Yorn, \"the same as before.\" Then Reed speaks softly. \"Some people feel shy about borrowing,\" she says.",
+      "listen": "borrowing",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "choice",
+      "prompt": "「像是米。」小蘆說，「借兩次以後，就不敢再借了。」大家看著你手上那塊木板。",
+      "options": [
+        {
+          "text": "照從前寫三樣。名字寫清楚，就不會有人亂猜是誰。",
+          "next": "d13a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-pot-names"
+            }
+          ]
+        },
+        {
+          "text": "寫東西在哪裡就好，不寫名字。要用的時候，知道去哪裡找。",
+          "next": "d13b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-pot-things"
+            }
+          ]
+        }
+      ]
+    },
+    "d13a": {
+      "type": "narration",
+      "text": "赫姆點點頭，說名字寫清楚好，今天早上要是有名字，就沒有他的事了。莉絲說，那借米的，可以自己來跟我說，我幫你寫，我就寫我的名字。小蘆看了她一眼，沒有說話，把椅子往她那邊挪了一點。",
+      "en": "\"Names are good,\" says Hemm. \"With a name on it, nobody would have looked at me.\" \"And if you need rice,\" says Liss, \"come to me. I will write my own name.\" Reed looks at her. She says nothing, but she moves her chair a little closer.",
+      "next": "d13c"
+    },
+    "d13b": {
+      "type": "narration",
+      "text": "赫姆想了一下，說也對，今天早上要是寫著「鍋在鈴樓」，走過去就看到了，也不必猜。約恩問，那要是有人一直借，都不還呢？莉絲說，那表示他家裡沒有，我們就要去看看他，喝一杯茶再回來。",
+      "en": "Hemm thinks it over. \"True. If it had said, the pot is in the bell tower, we would have walked there and found it.\" \"And if someone never brings things back?\" asks Yorn. \"Then they have none at home,\" says Liss. \"So we should go and see them.\"",
+      "next": "d13c"
+    },
+    "d13c": {
+      "type": "tale",
+      "title": "二十六塊",
+      "text": "赫姆鋸，約恩磨，你和小龍負責送。木頭只夠二十六塊，還有十四塊，赫姆說明天再鋸。\n\n一塊木板，一截細繩，一小段炭筆。你們提著燈，一家一家敲門。敲了，有人來開，就把木板掛上去，跟他說寫在哪裡。每一家門裡面都有釘子，有的彎了，有的生鏽了，貝琪家的釘子上掛著她的圍巾，她說，我就想說這個釘子怎麼這麼剛好。\n\n木匠巷最裡面那一家，敲了很久，門才開了一條縫。是一位老先生，叫費格，前天搬回來的，搬回來以後，沒有人看過他出門。\n\n「我不用。」他隔著門縫說，「我什麼都有，不用跟人家借。」\n\n赫姆剛好鋸完了趕過來，頭髮上都是木屑。他看看那條門縫，說，外面好冷，可不可以進去坐一下？\n\n這樣一問，費格就只好把門打開了。他請大家坐，屋子裡有兩張椅子，一張給赫姆，一張給小龍。他說喝茶，喝茶，拿起茶壺，又放下，說茶葉剛好喝完了。小龍聞了聞，小聲跟你說，這裡聞起來沒有晚餐。灶裡的灰是白的，冷的，鍋子洗得很乾淨，倒過來蓋著，上面有一層薄薄的灰。\n\n赫姆什麼也沒有問。他把木板掛上去，敲了敲，看看牢不牢。\n\n「我家的鍋子太大。」他說，「一個人煮，每次都剩。你能不能幫我吃一點？不然會壞掉。」\n\n費格低頭想了一會兒。\n\n「那鍋子我來洗。」他說。\n\n「好。」赫姆說，「我最不喜歡洗鍋子。」\n\n門關上以後，他走得很快，說他要先回去煮飯。\n\n也有的門，敲了沒有人。\n\n水邊街有好幾間，窗戶是黑的，門打得開，裡面乾乾淨淨，椅子靠在桌子旁邊。你站在門口，看看手上的木板，不知道要不要掛。\n\n「進去啊。」小龍說，「敲了，沒有人在，還是進去。」\n\n牠自己先進去了。牠用鼻子去找釘子，找到了，把頭低下來，讓你踩著牠的背，把木板掛上去。木板輕輕敲了一下門，喀。\n\n你們一共掛了二十六塊，有九塊掛在沒有人的屋子裡。回去的時候，赫姆端著鍋子從對面走過來，鍋子冒著煙。他問你們木板夠不夠，小龍說夠了，然後牠說，有一家的木板上，牠先寫了一行。\n\n「寫什麼？」赫姆問。\n\n「借去，椅子一張，坐了一下。小龍。」牠說，「我真的有坐。我寫明天還，」牠想了想，「可是我沒有搬走，那要還什麼？」\n\n赫姆把鍋子換到另外一隻手，很認真地替牠想了一會兒。\n\n「那你明天再去坐一下好了。」他說。",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "木板掛完，十一個人才到。橋那邊的路給水沖壞了，他們繞了半天，鞋子褲子全是溼的，走進鈴樓，毯子還是溫的。炘妮煮了一大鍋糖水送過去，蓋著蓋子。她本來算好要煮一個鐘頭，去揉了一下麵，回頭一看，蓋子在跳，喀啦喀啦，水早就滾了。",
+      "en": "The eleven people arrive at last. Water had washed away the road by the bridge, so they walked for hours. They are wet through. The blankets are still warm. Shinny makes sweet water for them, with the lid on. She thinks it will take an hour, so she goes to work on her dough. When she looks around, the lid is dancing. It has been boiling for some time.",
+      "listen": "dough",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-pot-names"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "names-board",
+      "title": "每扇門裡面掛一塊小木板",
+      "entry": "鍋子沒有人偷。莉絲和珮娜敲了門，關了門，還寫了五行字，只是寫在門外面，給雨洗掉了。從前每一家門裡面都掛著小木板，雨淋不到。現在又掛回去了，寫三樣，借什麼，誰借的，什麼時候還。鍋蓋也回來了。小龍跟赫姆說了對不起，牠練習了一路。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "things-board",
+      "title": "每扇門裡面掛一塊小木板",
+      "entry": "小木板掛在門裡面，只寫東西在哪裡，不寫是誰借的。鍋子沒有人偷，莉絲和珮娜敲了門，關了門，還寫了五行字，只是寫在門外面，給雨洗掉了。今天掛了二十六塊，還有十四塊。鍋蓋也回來了，上面還有湯。小龍跟赫姆說了對不起，牠練習了一路。明天牠要再去坐一下那張椅子。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        }
+      ]
+    }
+  }
+}

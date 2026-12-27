@@ -1,0 +1,460 @@
+{
+  "questId": "q7-ferry-calendar",
+  "title": "渡口有自己的年分",
+  "curriculum": [
+    "社 歷A-IV-1",
+    "數 A-7-3"
+  ],
+  "grade": 7,
+  "thread": "daily",
+  "status": "published",
+  "zone": "greyford",
+  "giver": "歐利",
+  "note": "新來的抄寫員說渡口的小帳本年分全部寫錯了，拿起筆就要改。",
+  "needs": [
+    "done:m7-before-daybreak"
+  ],
+  "cast": {
+    "orly": "歐利",
+    "edd": "埃德",
+    "kole": "柯爾",
+    "becky": "貝琪"
+  },
+  "beats": [
+    {
+      "object": "ollie-clerk",
+      "at": "a01",
+      "until": "b01",
+      "objective": "名冊人家來了一個新的抄寫員，桌上排著六枝筆。去看看他在忙什麼"
+    },
+    {
+      "object": "ed7",
+      "at": "b01",
+      "until": "c01",
+      "objective": "渡口的人怎麼過年？去問埃德"
+    },
+    {
+      "object": "ollie-clerk",
+      "at": "c01",
+      "objective": "回名冊人家去，趁歐利還沒有開始改"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ollie-clerk",
+      "kind": "npc",
+      "sprite": "apprentice",
+      "name": "歐利",
+      "at": [
+        7,
+        3
+      ],
+      "room": "roll-room",
+      "when": "before",
+      "talk": [
+        "「請不要碰左邊第三枝筆。它是用來寫數字的。」"
+      ]
+    },
+    {
+      "id": "ollie-after",
+      "kind": "npc",
+      "sprite": "apprentice",
+      "name": "歐利",
+      "at": [
+        7,
+        3
+      ],
+      "room": "roll-room",
+      "when": "after",
+      "talk": [
+        "「我把那枝改錯字的筆收起來了。沒有丟，只是收起來。要用以前，先去問兩個人。」"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "roll-desk",
+      "ending": "ferry-first",
+      "talk": [
+        "牆上貼著長長的年表。左邊寫開河第幾年，右邊寫長明曆第幾年，中間隔著一條藍線，像一條河。",
+        "歐利在最上面寫了一行字：「三月初一以後，加一百九十九。一月、二月，加兩百。」"
+      ]
+    },
+    {
+      "object": "roll-desk",
+      "ending": "tower-first",
+      "talk": [
+        "牆上貼著長長的年表。左邊寫長明曆第幾年，右邊寫開河第幾年，中間隔著一條藍線，像一條河。",
+        "歐利在最上面寫了一行字：「三月初一以後，加一百九十九。一月、二月，加兩百。」"
+      ]
+    },
+    {
+      "object": "ed7",
+      "talk": [
+        "「三月初一過年，漆船！藍的漆已經調好了。潘恩寫的，要漆兩層，他自己都漆四層。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "民國幾年，西元幾年",
+    "kind": "life",
+    "text": "故事裡兩本簿子說的是同一年，數字卻不一樣，在臺灣每天都遇得到。身分證上的生日寫民國幾年，有的瓶子和書上寫西元幾年。民國元年是西元一九一二年，所以民國的年分加一千九百一十一，就是西元的年分。阿公阿嬤的老照片背面，還可能寫著昭和或大正，那是日治時期用的年號，起點又不一樣。看到舊東西上面的數字，先不要說它寫錯，先問它是從哪一年開始數的。",
+    "sketch": [
+      "老照片",
+      "昭和",
+      "民國",
+      "西元"
+    ],
+    "sources": [
+      "https://holidays-calendar.net/2023/calendar_zh_tw/conversiontable_zh_tw.html"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一月十九日早上，名冊人家的桌子變得好整齊。六枝筆排成一排，一樣長，頭都朝同一邊。桌子後面坐著一個很瘦的人，衣領扣到最上面，正在用尺量紙和桌子邊邊的距離。他叫歐利，從石磨鎮過來，雪堵了路，他繞東橋走，昨天晚上才到。",
+      "en": "January nineteenth. The desk in the roll house has become very tidy. Six pens lie in a row, all pointing the same way. A thin young man sits behind them. He is measuring how far the paper is from the edge. His name is Ollie. He came last night, the long way, over the east bridge.",
+      "listen": "tidy",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "orly",
+      "text": "請等一下，還差一點點。……好了。汀娜前輩寫信說，這裡的事要接進年表，要一個仔細的人。我很仔細。",
+      "en": "Just a moment, please. A little more. There. Tina wrote that the town needs a careful person for the year table. I am very careful.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "tale",
+      "title": "全部都錯了",
+      "text": "歐利做事真的很仔細。他昨天晚上到的時候，已經快要半夜了，他沒有先吃東西，先把架子上的簿子從高到矮排了一次。排完想一想，又照原來的順序排回去，因為汀娜的字條寫著，不可以動順序。\n\n年表是一張很長的紙，要貼滿一面牆。最上面寫著長明曆，一年一格，全王國每個鎮上發生過什麼事，都抄在格子裡。別的鎮都有，只有灰渡那一欄，從頭到尾都是空的，空了十八年。\n\n「石磨鎮的人每天看著那一欄。」歐利說，「大家都不知道它為什麼空在那裡，也沒有人把它刪掉。我每次擦桌子，都會擦到那邊去。」\n\n現在可以填了。大水的年分，《渡口簿》寫得很清楚，他一個晚上就填好了。可是渡口還有很多別的事，哪一年換繩子，哪一年碼頭往前接，哪一年誰家多了一個小孩，那些都記在另外一本薄薄的小帳本裡。那本是渡口的人自己記著用的，字寫得很擠，封面上有一塊藍色的漆，還有半個手印。\n\n「你看。」歐利把小帳本翻開，用尺指著給你看，「開河二百一十年，碼頭往前接。二百一十年！」\n\n「怎麼了？」小龍問。\n\n「長明曆二百年，這裡才開始搭碼頭。」歐利說，「搭好十年就往前接？而且我問過埃德先生了，他說接碼頭的那一年，他快四十歲。長明曆二百一十年，他快四十歲，那他現在，」他停下來算，「兩百六十幾歲。」\n\n你們一起轉頭，從窗戶看出去。埃德在碼頭上，正在追一頂給風吹走的帽子，跑得很快。\n\n「不像。」小龍說。\n\n「所以是寫錯了。」歐利說，「不只這一條，整本都錯，從第一頁錯到最後一頁。記的人一定弄錯了一次，後面的就跟著一直錯下去。」他拿起左邊第一枝筆，那枝筆的墨水是紅的，「不要緊，我都改過來就好了。今天就可以改完。」\n\n紅色的筆尖，離紙只剩下一根手指頭那麼寬。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "筆先放下！……我也不知道為什麼，可是先放下！",
+      "en": "Put the pen down! I do not know why. Just put it down!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "歐利的手停在半空中。他說他不喜歡等，等的時候墨水會乾。你跟他要了一張紙，說你先抄幾條下來，跟年表比一比，要是真的寫錯，也得先知道差多少，才知道怎麼改。這句話他聽得進去，他把紅筆放回原位，對齊。",
+      "en": "Ollie's hand stops in the air. \"The ink will dry,\" he says. You ask for a sheet of paper. If the book is wrong, you must first know by how much. He thinks that is sensible. He puts the red pen back and makes the row straight again.",
+      "listen": "sensible",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "passage",
+      "title": "小帳本和年表",
+      "text": "【渡口的小帳本】　潘恩記。前面還有七個人，他爸爸，他阿公，再上去他也不認得\n\n開河元年三月初一　碼頭好了。第一天，過河三個人，一隻羊。\n開河二十二年秋　大水，十一級。碼頭沒有了。繩子還在。\n開河二十三年三月初一　過年。沒有船可以漆，大家漆石頭。漆到太陽出來，推不下水，坐在旁邊看。\n開河一百三十年秋　大水，十級。先搬羊，再搬人，羊比較不聽話。\n開河一百八十四年十月　柯爾家多一個男孩，叫柯爾，哭聲很大，對岸聽得見。\n開河二百一十年夏　碼頭往前接。松尼少了一張床，他自己說沒有關係，睡地上比較涼。\n開河二百一十三年十一月　繩子換新。橋恩說可以用十年，叫他寫下來，他不肯，我幫他寫。\n開河二百一十三年一月九日　水九級。船都出去了，沒有時間寫。\n\n（最後一行的字很斜，墨水滴到旁邊。再後面，都是空白的。）\n\n【年表，歐利從《渡口簿》抄的】\n\n長明曆二百年春　灰渡搭碼頭，立界石。\n長明曆二百二十一年秋　大水，十一級。\n長明曆三百二十九年秋　大水，十級。\n長明曆四百零九年夏　碼頭往前接。\n長明曆四百一十三年一月九日　水九級。\n\n【歐利寫在旁邊】\n記的人不認得長明曆？\n每一條都少了一百多、兩百。",
+      "questions": [
+        {
+          "id": "q7-ferry-calendar-a06-1",
+          "level": "retrieve",
+          "prompt": "小帳本的最後一條，記的是什麼？",
+          "choices": [
+            "水漲到九級，船都出去了",
+            "三月初一過年，沒有船可以漆",
+            "橋恩把渡船的繩子換成新的",
+            "碼頭往前接，松尼少了一張床"
+          ],
+          "answer": 0,
+          "explanation": "「開河二百一十三年一月九日　水九級。船都出去了，沒有時間寫。」那以後就沒有字了。"
+        },
+        {
+          "id": "q7-ferry-calendar-a06-2",
+          "level": "infer",
+          "prompt": "拿「大水，十一級」這一件事對兩邊，開河的年分要加多少，才是長明曆？",
+          "choices": [
+            "二百",
+            "二百二十一",
+            "二十二",
+            "一百九十九"
+          ],
+          "answer": 3,
+          "explanation": "同一次大水，小帳本寫開河二十二年，年表寫長明曆二百二十一年。二十二加多少等於二百二十一？加一百九十九。"
+        },
+        {
+          "id": "q7-ferry-calendar-a06-3",
+          "level": "infer",
+          "prompt": "再拿「一月九日，水九級」這一件事來對，加的數字變了嗎？",
+          "choices": [
+            "沒有變，也是加一百九十九",
+            "變了，要加二百，跟剛才差一",
+            "變了，要加二百零一，差了二",
+            "不能對，兩邊記的不是同一天"
+          ],
+          "answer": 1,
+          "explanation": "開河二百一十三年，長明曆四百一十三年，中間差二百。前一件差一百九十九，這一件差二百，差了一年。先記下來，不要急著說誰錯。"
+        },
+        {
+          "id": "q7-ferry-calendar-a06-4",
+          "level": "evaluate",
+          "prompt": "歐利說「記的人弄錯了一次，後面就跟著一直錯」。哪一件事最能讓人懷疑他的說法？",
+          "choices": [
+            "最後一行的字很斜，看得出來寫的人心裡很急",
+            "開河元年碼頭好了，年表那一年也剛好搭碼頭",
+            "封面上有藍色的漆，可見他常常一面漆船一面寫",
+            "前後有八個人記過，八個人的字都寫得一樣擠"
+          ],
+          "answer": 1,
+          "explanation": "元年就是第一年。渡口的人從碼頭好了的那一天開始數，所以每一條都少一百多、兩百年。那是起點不一樣。"
+        }
+      ],
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "「一件差一百九十九，一件差兩百。」歐利把這兩個數字看了三遍，臉都亮起來了，「你看！前後不一致！就算起點不一樣，也該每一條都差一樣多。他還是寫錯了，只是錯得比較少。」他的手又往紅筆那邊去了。",
+      "en": "\"One is one hundred and ninety-nine, and the other is two hundred!\" Ollie's face lights up. \"You see? Even if he started from another year, the difference should always be the same. So there is still a mistake.\" His hand moves to the red pen.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "潘恩船都漆得那麼厚，他記東西會這麼隨便嗎？去問埃德！",
+      "en": "Pan put four coats of paint on his boat. Would he be careless with a book? Let us ask Edd!",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "埃德的帽子追回來了，溼溼的，掛在柱子上滴水。你問他，開河二百多年是什麼意思。他愣了一下，慢慢放下手上的鉋子，好像聽見有人從很遠的地方叫他的小名。",
+      "en": "Edd has caught his hat. It hangs on a post and drips. You ask him about the Year of the Open River. He puts his tool down slowly. He looks like someone who hears his childhood name from far away.",
+      "listen": "childhood",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "開河……對啊。我們渡口的人不說長明曆，我們說開河。我怎麼到現在才想起來？",
+      "en": "The Open River. Yes. On the quay we never used the Tower years. How did I not think of it until now?",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "tale",
+      "title": "三月初一漆船",
+      "text": "「冬天的河是關著的。」埃德說。\n\n從前的冬天比現在還冷，灰河靠岸的地方會結冰，船都拉到岸上，翻過來，肚子朝天，蓋上草蓆。渡口的人沒有事做，補網，搓繩子，吵架。一直要等到二月底，冰一塊一塊裂開，晚上在床上都聽得見，喀，喀，好像有人在外面折樹枝。\n\n「等河開了，就是新的一年。」埃德說，「坡上的人一月初一過年，吃餅，點一整個晚上的燈。我們不理他們，我們還在冬天裡。我們三月初一才過。」\n\n「怎麼過？」\n\n「漆船啊！」他的聲音大了起來，手也開始比，「天還沒有亮，全渡口的人都到河邊來，一家一桶漆。漆好了，太陽剛好出來，把船推下去，誰的船先碰到水，誰家今年的魚最多。小孩子的臉都是藍的。我爸爸說，臉上沒有漆的人，表示他在偷懶。」\n\n他說著說著，用手去摸自己的臉，摸完看看手心，手心上什麼也沒有。\n\n「潘恩每次都漆四層。」他說，「大家都下水了，他還在漆。我們在船上喊他，潘恩，過年了！他說，等一下，我還在去年。」\n\n小龍笑到打滾，滾到一半停下來，坐直了。\n\n「所以，」牠說，「一月、二月，坡上的人已經過完年了，你們還沒有？」\n\n「還沒有啊。」埃德說，「我們還在舊的那一年。」\n\n你站在那裡，忽然覺得腦子裡有一塊冰，喀的一聲，裂開了。\n\n「那年一月九日，」你慢慢說，「水九級的那天，長明曆已經是新的一年，四百一十三年。可是渡口還是，」\n\n「還是舊的那年。」埃德說，「還有五十一天才過年。」他說得很快，說完自己愣住了，「你看，我還記得。那時候我們每天早上都會數，還有幾天。那天早上，沒有人數。」\n\n他把帽子拿下來，擰了一下，水滴在石階上。\n\n「潘恩那年的漆已經買好了。」埃德說，「藍的，兩桶。他藏在床底下，天天跑去看，怕它乾掉。」",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你問埃德，那後來的十八年，河還是每年都開嗎？他看看河，河在石階底下慢慢地流，靠岸的地方有一圈薄薄的冰，白白的，像盤子的邊。",
+      "en": "You ask him about the last eighteen years. Did the river still open every spring? He looks down at the water. Near the bank there is a thin white ring of ice, like the edge of a plate.",
+      "listen": "edge",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "edd",
+      "text": "河又不看簿子。……我猜它每年都開的。今年是開河二百三十一年，再四十一天過年。",
+      "en": "The river does not read books. I think it opened every year. This is still Year 231. Forty-one more days until the new one.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "四十一天！那我要練習早起。漆要是滴在鱗片上，洗得掉嗎？",
+      "en": "Forty-one days! I must practice getting up early. If the paint falls on my scales, will it wash off?",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "埃德說洗不掉，要等它自己掉，他小時候有一年藍到五月。說完，他走到水邊，蹲下來，用手指頭推推那一圈薄冰，冰裂開一個角，漂走了。他看著它漂，數了一下，嘴巴動了動，沒有發出聲音。",
+      "en": "It will not, says Edd. One year his face was blue until May. He goes down to the water and pushes the thin ice with one finger. A corner breaks and floats away. He watches it go. His lips move, as if he is counting.",
+      "listen": "floats",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你們跑回名冊人家。歐利已經把紅筆拿在手上了，他說他只改了一條，用很淡的墨水，寫在旁邊。你低頭一看，他把「開河一百八十四年十月，柯爾家多一個男孩」加了兩百，寫成長明曆三百八十四年。",
+      "en": "You run back to the roll house. Ollie has the red pen in his hand. \"Only one so far,\" he says. \"In very pale ink.\" You look down. A boy was born to the Cole family in October of Year 184. Beside it Ollie has written 384.",
+      "listen": "pale",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "tale",
+      "title": "柯爾年輕了一歲",
+      "text": "事情就是有這麼剛好，柯爾來借尺。\n\n他要修屋頂，尺借了，看見自己的名字，就彎下腰來看。看完他把背挺直了，走到窗戶旁邊去，用窗玻璃照照自己的臉。\n\n「三百八十四年十月？」他說，「我以為是三百八十三年。那我現在才四十六歲，不是四十七歲。」他摸摸下巴，越想越高興，「難怪！我就覺得我的膝蓋還很好。」\n\n他尺也忘了拿，跑出去了。過了一會兒，外面傳來貝琪的聲音。\n\n「你四十六？我都四十七了！你明明比我大！小時候你都說你比我大三個月，要我把鞦韆讓給你！」\n\n「我現在知道了，是妳比較大！大九個月！」\n\n「那你把鞦韆還我！」\n\n歐利站在窗戶旁邊，用袖子把自己寫的那個淡淡的數字遮起來。\n\n「我只改了一條。」他小聲說。\n\n你把潘恩過年的事講給他聽。你在紙上畫了兩條線，一條是長明曆，一月初一切一刀，一條是開河，三月初一切一刀。兩條線並排放，切開的地方沒有對齊，中間差了兩個月。\n\n「這兩個月裡面，」你用手指按著，「長明曆已經換了，開河還沒有換。所以三月以後加一百九十九，一月、二月要加兩百。他沒有寫錯，他每一條都寫對了。」\n\n歐利沒有說話。他把尺拿起來，放在紙上，對著那兩個月量了一下，又放下。他從小帳本第一頁開始，一條一條用手指頭點，嘴巴一直動。點完一個人的，再點下一個人的，字換了七次，才點到潘恩的最後一行。你跟小龍坐在旁邊等，誰也不敢動那六枝筆。\n\n他點完了，抬起頭來。\n\n「兩百一十三年。」歐利說，「八個人。一條都沒有錯。」他把那枝紅筆拿起來，好像很重，「我在石磨鎮，一年大概會錯兩條。」\n\n外面又有人喊：「大三個月就大三個月！反正鞦韆是我先坐的！」",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "passage",
+      "title": "汀娜的字條和潘恩的最後一頁",
+      "text": "（歐利去把架子搬開，想擦後面的灰。小帳本的封底掉下來一頁，跟一張字條夾在一起。）\n\n【汀娜的字條】　長明曆四三一年一月\n後面的人：\n這本小帳本，我第一天就看到了。我也看不懂它的年分，本來想在旁邊寫一個「？」，想想又沒有寫。\n我請柯爾和貝琪說他們的生日，他們說，他們是同一年生的，都是開河一百八十四年，柯爾十月，貝琪一月。\n我說，那是貝琪大。他們兩個都說，不對，柯爾大，大三個月。\n十月怎麼會在一月前面？我聽了頭昏，問他們是不是在跟我開玩笑，他們說沒有啊，大家都是這樣算的。先去晚梨村，回來再想。\n在我想通以前，不要改它。\n\n【潘恩的最後一頁】\n再五十四天過年。漆兩桶，藍的。今年漆兩層就好，不要漆四層，埃德說太重了，撐船的人是他。\n要叫醒的人：埃德（叫三次）、橋恩（他會自己醒）、松尼（不要叫，他會從床上掉下來，自己醒）、洛姆（他第一次漆自己的船，要替他留好的刷子）。\n不要叫醒的人：沒有。都要叫。\n開河二百一十四年三月初一。\n　　（這一行先寫好了，底下還沒有寫。）",
+      "questions": [
+        {
+          "id": "q7-ferry-calendar-c03-1",
+          "level": "infer",
+          "prompt": "柯爾和貝琪都生在開河一百八十四年，為什麼十月生的柯爾，比一月生的貝琪大？",
+          "choices": [
+            "貝琪記錯了自己的生日，她其實是十月生的",
+            "柯爾小時候想要玩鞦韆，才騙她說自己比較大",
+            "開河那一年特別長，一共有十五個月，所以月分亂了",
+            "渡口的一年從三月開始，十月在前，一月在後"
+          ],
+          "answer": 3,
+          "explanation": "柯爾十月，三月以後，加一百九十九，是長明曆三百八十三年。貝琪一月，加二百，是三百八十四年。在渡口是同一年，在坡上是兩年，柯爾早三個月。"
+        },
+        {
+          "id": "q7-ferry-calendar-c03-2",
+          "level": "infer",
+          "prompt": "「再五十四天過年。」潘恩寫這一頁的那天，是長明曆哪一天？（一月有三十一天，那一年二月有二十八天。）",
+          "choices": [
+            "四百一十三年一月六日",
+            "四百一十三年一月九日",
+            "四百一十二年一月六日",
+            "四百一十三年三月一日"
+          ],
+          "answer": 0,
+          "explanation": "從三月初一往回數，二月二十八天，還剩二十六天，三十一減二十六，再加一，是一月六日。埃德說一月九日還有五十一天，往前三天，也對得上。"
+        },
+        {
+          "id": "q7-ferry-calendar-c03-3",
+          "level": "interpret",
+          "prompt": "潘恩把「開河二百一十四年三月初一」先寫好了，底下空著。把歐利原來的打算放在一起想，要是他全部改掉，會少掉什麼？",
+          "choices": [
+            "新的渡船要漆幾層，用什麼顏色",
+            "那一年一月的大水，漲到了第幾級",
+            "渡口的人怎麼數日子，在等哪一天",
+            "抄年表的人，一年會錯幾條"
+          ],
+          "answer": 2,
+          "explanation": "改成長明曆，事情都還在，可是三月初一就變成很普通的一天。沒有人會知道，渡口的人從那一天開始數新的一年，也不知道他們在等什麼。"
+        },
+        {
+          "id": "q7-ferry-calendar-c03-4",
+          "level": "evaluate",
+          "prompt": "汀娜看不懂，她寫：「在我想通以前，不要改它。」歐利看不懂，他先動筆改。兩個人都很仔細，差在哪裡？",
+          "choices": [
+            "一個懂得算數，一個完全不懂得怎麼算數",
+            "一個年紀大了懶得改，一個年輕，做事比較快",
+            "一個不喜歡這本小帳本，一個很喜歡它",
+            "一個先懷疑自己沒懂，一個先懷疑別人寫錯"
+          ],
+          "answer": 3,
+          "explanation": "兩個人都看見年分怪怪的。汀娜把它留著，去問人。歐利排得整齊，算得也快，只是太早拿起那枝紅筆。"
+        }
+      ],
+      "next": "c04"
+    },
+    "c04": {
+      "type": "order",
+      "prompt": "歐利要把五件事照真正的先後，抄進年表。最早的先選",
+      "items": [
+        "開河一百八十四年十月，柯爾出生",
+        "開河一百八十四年一月，貝琪出生",
+        "開河二百一十年夏，碼頭往前接",
+        "開河二百一十三年十一月，繩子換新",
+        "開河二百一十三年一月，大水"
+      ],
+      "hint": "渡口的一年，從三月排到第二年二月",
+      "explanation": "渡口的同一年裡，十月、十一月在前面，一月在後面。換成長明曆，柯爾是三百八十三年十月，貝琪是三百八十四年一月，繩子是四百一十二年十一月，大水是四百一十三年一月。",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "歐利拿了一張新的紙，用尺畫好格子，忽然停下來。他說，每一格要寫兩個年分了，一個開河，一個長明曆，哪一個寫在前面？他說這個不能隨便，前面的那一個，大家會以為是真的，後面的，會以為是註解。",
+      "en": "Ollie takes a new sheet and rules the lines. Then he stops. Every box must hold two years now. Which one goes first? \"It matters,\" he says. \"People think the first one is real, and the second is only a note.\"",
+      "listen": "matters",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "choice",
+      "prompt": "你看著那張空白的紙。你會怎麼排？",
+      "options": [
+        {
+          "text": "開河寫在前面。這是渡口的事，渡口的人先看得懂。",
+          "next": "c07a",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-calendar-ferry"
+            }
+          ]
+        },
+        {
+          "text": "長明曆寫在前面。別的鎮來的人才找得到，再告訴他們什麼是開河。",
+          "next": "c07b",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "q7-calendar-tower"
+            }
+          ]
+        }
+      ]
+    },
+    "c07a": {
+      "type": "narration",
+      "text": "歐利點點頭，又搖搖頭，說總院的人看到會寫信來罵他。小龍說那你就回信啊，你的字那麼漂亮。他想了一會兒，把開河兩個字寫得端端正正，寫完退後一步，說，其實滿好看的。",
+      "en": "Ollie nods. Then he shakes his head. \"The head office will write me an angry letter.\" \"Then write back,\" says the dragon. \"You have lovely writing.\" He writes Open River very neatly in the first box. \"It does look rather nice,\" he says.",
+      "listen": "neatly",
+      "next": "c08"
+    },
+    "c07b": {
+      "type": "narration",
+      "text": "歐利鬆了一口氣，說這樣跟別的鎮就對得齊了。埃德剛好進來，看了一眼，說，喔，我們排後面。歐利的筆又停住了。他想了想，把開河那一欄加寬一倍，說，排後面，可是位子比較大。埃德說這樣還差不多。",
+      "en": "Ollie looks relieved. Now it will match the other towns. Then Edd walks in. \"Oh,\" he says. \"We come second.\" The pen stops again. Ollie thinks, and he makes the Open River column twice as wide. \"Second,\" he says, \"but with more room.\" Edd says that will do.",
+      "listen": "column",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "年表貼上去了，灰渡那一欄不再是空的。只有最底下那一段，十八格，一個字也沒有。歐利說，那十八年鎮上沒有人住，沒有人，就沒有事。他打算畫一條斜線，從第一格畫到最後一格，整整齊齊的。",
+      "en": "The year table is on the wall, and Greyford's column is not empty any more. Only eighteen boxes near the bottom have nothing in them. \"Nobody lived here in those years,\" says Ollie. \"So nothing happened.\" He will draw one straight line through them all.",
+      "next": "c08b"
+    },
+    "c08b": {
+      "type": "tale",
+      "title": "那十八格",
+      "text": "尺已經壓在紙上了，門口有人說話。\n\n「那十八年，我有事啊。」\n\n是珮娜。她抱著一疊枕頭套，要送去鈴樓，經過窗戶，看見牆上有字，就進來了。她把枕頭套放在椅子上，走到年表前面，從最底下往上數，數了四格。\n\n「這裡。旅店的井結冰，我用雪洗了三天被單。」\n\n「可是那是在三燈港。」歐利說，「這一欄是灰渡。」\n\n「我是灰渡的啊。」珮娜說。\n\n歐利張開嘴，又把嘴巴閉起來。他把尺從紙上拿開，用它量了一下那個格子的寬，說，寫得下。\n\n過了一會兒，名冊人家的門口排了一排人，每個人都帶了一件事來。歐利趕快訂規矩，一個人一件，要說得出是哪一年，不可以吵架。第三條馬上就沒有用了。\n\n「開河二百二十年，」柯爾說，「我替人家修屋頂，修了兩天，修好才發現修錯一家。」\n\n「這有什麼好寫的！」貝琪說。\n\n「那一家請我吃了一頓飯。」\n\n歐利寫了。輪到貝琪，她站在那裡，手扠著腰，反而說不出來。後來她說，有一年冬天很冷，有個人睡在路邊，她就丟了一條毯子給他。她沒有問他叫什麼名字，現在想想，應該問一下。\n\n「寫冬天很冷就好。」她說。\n\n歐利寫，冬天很冷。他想了想，又加上，毯子一條。\n\n最後進來的是一個年輕的媽媽，手上抱著一個包得緊緊的小孩。東橋那邊的車子在等，她要帶他回去看外婆。\n\n「他是去年十月生的。」她說，「在路上生的，那時候我們還不知道要回哪裡去。這樣可以算嗎？」\n\n歐利沒有馬上回答。他把小帳本翻開，翻到柯爾那一行，看了一遍，問，他叫什麼名字？\n\n「諾比。」\n\n歐利在最底下那一格，一筆一筆地寫：開河二百三十一年十月，多一個男孩，叫諾比。寫到這裡，他的筆停住了。\n\n「他哭得大聲嗎？」他問。這不是年表上要問的事，他問完，自己也愣了一下。\n\n諾比看著他，看著他扣到最上面的衣領，嘴巴一點一點往下彎，然後哇的一聲。小龍整隻貼到地上去，左邊第三枝筆從桌子上滾下來，骨碌骨碌，滾到櫃子底下。\n\n歐利沒有去撿。他拿了別的筆，在那一行後面加了四個字，寫得比前面都大，最後一個字擠到格子外面去了。\n\n哭聲很大。\n\n「你寫出去了。」小龍說。\n\n「我知道。」歐利說。\n\n到了中午，十八格填了十一格。剩下的七格，他沒有畫斜線。他說，人還沒有到齊。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "orly",
+      "text": "還有一格，我自己就可以寫。",
+      "en": "There is one more line, and I can write this one myself.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "他在最後一格的底下，用剛從櫃子底下找回來的那枝筆，寫了一行很小的字：開河二百三十二年三月初一。寫完，他把筆擦乾淨，放回去，對齊。小龍伸出一根爪子，把那枝筆推歪了一點點。歐利的手伸過去，伸到一半，又收回來，沒有去弄正。",
+      "en": "Under the last box Ollie writes one small line: \"Year 232 of the Open River, March the first.\" He wipes the pen and puts it back in the row. The dragon pushes it a little crooked with one claw. Ollie reaches for it. Then he takes his hand back, and leaves it that way.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "branch",
+      "if": {
+        "flag": "q7-calendar-ferry"
+      },
+      "then": "x01",
+      "else": "x02"
+    },
+    "x01": {
+      "type": "ending",
+      "endingId": "ferry-first",
+      "title": "年表上，開河寫在前面",
+      "entry": "渡口的人三月初一過年，因為那時候河上的冰開了。所以三月以後加一百九十九，一月、二月加兩百。八個人記了兩百一十三年，一條也沒有錯。柯爾還是比貝琪大三個月，可是他把鞦韆讓給她了。年表上並排寫兩個年分，開河在前面。歐利已經準備好要回總院的信。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        }
+      ]
+    },
+    "x02": {
+      "type": "ending",
+      "endingId": "tower-first",
+      "title": "年表上並排寫兩個年分",
+      "entry": "長明曆寫在前面，開河寫在後面，位子比較大，寫得下誰家的小孩哭得很大聲。渡口的人三月初一過年，因為那時候河上的冰開了。所以三月以後加一百九十九，一月、二月加兩百。八個人記了兩百一十三年，一條也沒有錯。柯爾還是比貝琪大三個月，他把鞦韆讓給她了。十八格還剩七格，等人回來。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 35
+        }
+      ]
+    }
+  }
+}
