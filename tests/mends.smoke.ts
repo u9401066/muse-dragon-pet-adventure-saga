@@ -1,5 +1,6 @@
 /** 一起蓋：出一份錢、樣子跟著換、舊存檔讀得進來，擺在街上也不擋路（docs/mends.md） */
 import { describe, expect, test } from 'bun:test';
+import { resolve } from 'node:path';
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { checkPlaces, loadWorld } from '../scripts/check-quests.ts';
@@ -11,8 +12,10 @@ import { saveSchema } from '../src/save/schema.ts';
 import { batchSchema } from '../src/save/server.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { settledIn, viewOf } from '../src/ui/aims.ts';
-import { content, mends, plotAt, quests, stoneAt, traceFiles, zoneById } from '../src/ui/content.ts';
+import { content, mends, plotAt, quests, stoneAt, traceFiles, zoneById, zones } from '../src/ui/content.ts';
 import { MendList, MendSheet } from '../src/ui/Mend.tsx';
+import { artPacks } from '../scripts/art-packs.ts';
+import { spritesOf } from '../src/ui/sprites.ts';
 import { SHEETS, settle } from '../src/ui/world/props.ts';
 
 const now = new Date('2026-12-27T04:00:00Z'), does = (s: SaveData, a: GameAction) => apply(s, a, now, content);
@@ -59,6 +62,16 @@ describe('smoke：一起蓋', () => {
       expect([...m.steps].sort((a, b) => a.coins - b.coins)).toEqual([...m.steps]);
     }
   });
+  test('進鎮以前，每一階段的圖都在要載的清單和圖包裡，不會少一張', () => {
+    const packs = Object.entries(artPacks()), towns = new Set(zones.map((z) => `map-${z.id}`)), lost: string[] = [];
+    for (const m of mends) {
+      const near = spritesOf(zoneById(m.zone)), sheets = mendSprites(m).map(settle);
+      lost.push(...sheets.filter((s) => !near.includes(s)).map((s) => `${m.zone} 進鎮沒有載 ${s}`));
+      // 圖包要知道這個鎮也會用到；不知道的話，圖會只放在別的鎮那一包，為了一張凳子得下載整個別的鎮
+      lost.push(...sheets.filter((s) => !packs.some(([name, files]) => name !== 'map-rest' && (name === `map-${m.zone}` || !towns.has(name)) && files.includes(resolve(SHEETS[s]!.url)))).map((s) => `${m.zone} 的 ${s} 放錯圖包`));
+    }
+    expect(lost).toEqual([]);
+  }, 60_000);
   test('走到旁邊真的選得到它：四邊至少兩邊，不會被地、石頭或旁邊的人搶走', () => {
     for (const m of mends) for (const paid of [0, 3]) {
       const z = zoneById(m.zone), near = [plotAt(z.id), stoneAt(z.id)].filter((e) => !!e).map((e, i) => ({ id: 'near' + i, kind: 'clue' as const, name: '旁邊', sprite: 'x', at: e.at as [number, number], talk: ['…'] })), here = { ...z, objects: [...z.objects, ...near, ...mendObjects(m, paid)] };

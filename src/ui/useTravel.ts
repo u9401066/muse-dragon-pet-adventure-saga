@@ -2,20 +2,18 @@
 import { useEffect, useRef } from 'react';
 import { journeyHome } from '../../assets/items/checks/consumables.ts';
 import { remember } from '../../assets/map/memory/echoes.ts';
-import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
 import type { Zone } from '../content/schema.ts';
 import { objectsOf } from '../engine/map.ts';
 import { departure, unmet } from '../engine/quest.ts';
 import { calmedIn } from '../engine/trigger.ts';
 import { aheadOf } from './ahead.ts';
-import { completedOf, freshIn, gateHint, grow, viewOf, type Aims } from './aims.ts';
-import { crops, folkAt, mendAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles, zones } from './content.ts';
-import { mendSprites } from '../engine/mends.ts';
-import { plotSprites } from '../engine/plots.ts';
+import { completedOf, freshIn, gateHint, viewOf, type Aims } from './aims.ts';
+import { FAR, foes, kingdom, mistOf, zones } from './content.ts';
 import { gateOf, home, START, type Overlay } from './flow.ts';
+import { spritesOf } from './sprites.ts';
 import { still } from './motion.ts';
 import { needPacks, zonePacks } from './packs.ts';
-import { markObject, marksIn, realm, roadsAt, talesIn, roadPages, traceSheets } from './realm.ts';
+import { markObject, marksIn, realm, roadsAt, talesIn, roadPages } from './realm.ts';
 import type { Notice } from './useNotice.ts';
 import type { Shelf } from './useShelf.ts';
 import { TOWNS, type Walk } from './useWalk.ts';
@@ -24,19 +22,10 @@ import { SCALE, type Pt } from '../engine/realm.ts';
 import { Ground, type Art } from './world/land.ts';
 import { landArt, type Mark } from './world/country.ts';
 import { hold, on } from './world/link.ts';
-import { bodyOf, settle } from './world/props.ts';
+import { bodyOf } from './world/props.ts';
 
 /** 大道旁的觀察牌：圖擺在路外，走在路上就讀得到 */
 const views: Mark[] = roadPages.map((w) => ({ id: w.id, at: w.at, reach: w.reach, view: { url: w.url, at: w.art, tall: w.tall } }));
-const plotKeys = (zone: string): string[] => { const p = plotAt(zone); return p ? plotSprites(p, crops).map(settle) : []; };
-/** 走進一個地區以前要先備好的圖 */
-const spritesOf = (z: Zone) => [
-  ...sceneryKeys(z.id), ...(z.ground ? [`ground-${z.ground}`] : []),
-  ...[...objectsOf(z).flatMap((o) => [o, grow(o)]), ...quests.filter((q) => q.zone === z.id).flatMap((q) => q.adds ?? [])].flatMap((o) => [bodyOf(o), ...(o.foe ? [`${o.foe}-blank`] : [])]),
-  ...(folkAt(z.id)?.chores ?? []).flatMap((c) => c.after.sprite ?? []),
-  ...traceSheets(traceFiles.find((t) => t.zone === z.id)?.traces ?? []),
-  ...plotKeys(z.id), ...mendSprites(mendAt(z.id)).map(settle),
-];
 
 type Trip = { walk: Walk; shelf: Shelf; notice: Notice; aims: Aims | null; overlay: Overlay | null; show: (o: Overlay | null) => void };
 

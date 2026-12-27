@@ -10,22 +10,20 @@ import { readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import '../src/ui/packs-all.ts';
 import { roadTales } from '../src/content/catalog.ts';
-import { crops, folkAt, mendAt, plotAt, traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
+import { folkAt, mendAt, traceFiles, itemById, kingdom, quests, zones } from '../src/ui/content.ts';
 import { SKILL_ART, STATION, WAYSIDE } from '../src/ui/art-list.ts';
 import { markObject, past, roadTraces, stations, traceSheets, waysides } from '../src/ui/realm.ts';
 import { roadFile, roadKeys } from '../src/ui/road/art.ts';
 import { LAND_ART } from '../src/ui/world/land-art.ts';
 import { COMPANIONS } from '../src/ui/avatars.ts';
 import { mendSprites } from '../src/engine/mends.ts';
-import { plotSprites } from '../src/engine/plots.ts';
+import { plotKeys } from '../src/ui/sprites.ts';
 import { bodyOf, partySheets, settle, SHEETS, suitSheets, zoneSheets } from '../src/ui/world/props.ts';
 
 const root = resolve(import.meta.dir, '..', 'assets');
 const LAND_FILES = LAND_ART.map((k) => resolve(roadFile(k)));
 /** 頭像與插圖一包多大。試玩頁最多 512 個檔案，五個年級的圖要放得下，包就不能切太小 */
 const PACK = 3 * 1024 * 1024;
-/** 那一小塊地每一階的圖 */
-const plotKeys = (zone: string): string[] => { const p = plotAt(zone); return p ? plotSprites(p, crops).map(settle) : []; };
 export function artPacks(): Record<string, string[]> {
   // 也當對話頭像的圖要留成單獨的檔案，<img> 才能直接用
   const alone = new Set(Object.values(COMPANIONS).map((f) => resolve(f)));
@@ -46,9 +44,12 @@ export function artPacks(): Record<string, string[]> {
   const marks = new Set(zoneSheets(roadTraces.map((t) => bodyOf(markObject(t)))).filter((k) => roadTraces.some((t) => bodyOf(markObject(t)) === k)));
   const camps = new Map(stations.map(s => ['st-' + s.id, 'stations-' + s.region]));
   const pack = new Map<string, string>();
+  // 同一張圖可能有兩個名字（港邊的小船，也是老渡口一起蓋的船），要把用到的地方加在一起，不然只會放進其中一個鎮的包。遠景很大，照舊跟著自己的鎮，共用包才不會變胖
+  const users = new Map<string, Set<string>>();
+  for (const [key, s] of Object.entries(SHEETS)) for (const z of where.get(key) ?? []) users.set(s!.url, (users.get(s!.url) ?? new Set()).add(z));
   for (const [key, s] of Object.entries(SHEETS)) {
     // 街景一區一包：各區的檔名相同（front-a…），同一區的城鎮也只下載一次
-    const file = resolve(s!.url), used = where.get(key), street = /\/map\/streets\/([^/]+)\//.exec(file)?.[1], name = street ? `streets-${street}` : camps.get(key.replace(/^npc-/, '')) ?? (party.has(key) ? 'map-party' : marks.has(key) && (used?.size ?? 0) < 2 ? 'map-marks' : used?.size === 1 ? `map-${[...used][0]}` : used?.size === 2 ? 'map-shared' : used ? 'map-common' : 'map-rest');
+    const file = resolve(s!.url), used = file.includes('/map/horizon/') ? where.get(key) : users.get(s!.url), street = /\/map\/streets\/([^/]+)\//.exec(file)?.[1], name = street ? `streets-${street}` : camps.get(key.replace(/^npc-/, '')) ?? (party.has(key) ? 'map-party' : marks.has(key) && (used?.size ?? 0) < 2 ? 'map-marks' : used?.size === 1 ? `map-${[...used][0]}` : used?.size === 2 ? 'map-shared' : used ? 'map-common' : 'map-rest');
     if (file.startsWith(`${root}/map/`) && !(pack.has(file) && pack.get(file) !== 'map-rest')) pack.set(file, name);
   }
   // 散在不同城鎮的舊陳設改放共用包，避免進屋要讀其他鎮的圖。新圖另在進屋才取用。

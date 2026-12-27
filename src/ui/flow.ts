@@ -8,6 +8,7 @@ import type { Start } from '../engine/duel.ts';
 import type { Part } from '../engine/quest.ts';
 import type { SurveyQuestion } from '../engine/survey.ts';
 import { levelOf, rivalAt, versesOf } from '../engine/growth.ts';
+import { firstFight } from '../engine/first.ts';
 import { LAYERS } from '../engine/hearts.ts';
 import type { GameAction, Gains } from '../save/actions.ts';
 import type { DragonStage, SaveData } from '../save/types.ts';
@@ -51,6 +52,13 @@ export const versesIn = (f: Fight, foe: Foe, { player, progress }: SaveData): nu
   f.bridge || f.heart || f.curse || f.tune?.part || (f.tune?.share ?? 1) < 1 || (!f.script && progress.restored.includes(f.foe)) ? 1 : Math.max(1, versesOf(player.grade, foe.inscription.length > 8) - (progress.losses[against(f)]?.times ?? 0));
 /** 解咒與試煉：借用失名者的樣子，不算在圖鑑裡 */
 export const rite = (f: Fight) => (f.heart ? 'heart' as const : f.curse ? 'curse' as const : undefined);
+/** 開場的條件：餘燼、上次念回多少、輸過幾次、幫手、真名分幾句。念回名字的朋友自己不必再有人幫 */
+export const startOf = (f: Fight, foe: Foe, save: SaveData, helper: string | null): Start => {
+  const { ember, losses, restored } = save.progress, past = losses[against(f)];
+  return { ember, kept: past?.kept ?? 0, times: past?.times ?? 0, ally: !f.bridge && !rite(f) && restored.includes(f.foe) ? null : helper, verses: versesIn(f, foe, save) };
+};
+/** 開打前要先載哪幾個年級的題庫。near：孩子現在做得到的年級。全書第一場一定有三年級，先出一看就會的題 */
+export const gradesFor = (foe: Pick<Foe, 'level'>, near: readonly number[], save: SaveData): number[] => [...new Set([foe.level, ...near, ...(firstFight(save) ? [3] : [])])];
 /** 落敗紀錄記在誰名下 */
 export const against = (f: Fight) => (f.bridge ? flagOf(f.bridge) : f.heart ? `heart:${f.heart.breath}` : f.curse ? `curse:${f.curse}` : f.foe);
 

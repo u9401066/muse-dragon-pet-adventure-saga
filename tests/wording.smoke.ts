@@ -79,3 +79,8 @@ test('三年級讀得到的內容，都照十四年寫', () => {
   }
   expect(bad).toEqual([]);
 });
+
+test('遊戲裡的錢一律叫「銅幣」：畫面的程式裡不出現「金幣」。故事裡箱子的金幣、題目裡的換算不受影響', () => {
+  const bad = readdirSync(`${root}/src/ui`, { recursive: true }).map(String).filter((f) => /\.tsx?$/.test(f) && readFileSync(`${root}/src/ui/${f}`, 'utf8').includes('金幣'));
+  expect(bad).toEqual([]);
+});

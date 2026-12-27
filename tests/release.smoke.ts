@@ -185,6 +185,9 @@ describe('出版前檢查', () => {
     const s = shapeOf(root);
     expect(Object.keys(s.scripts).length).toBeGreaterThan(500); expect(s.items.length).toBeGreaterThan(300); expect(s.places.length).toBeGreaterThan(40);
     expect(breaks(s, s)).toEqual([]);
+    // 城區的檔名排在城的前面，也寫著同一章；要從城那一份算，不然序章會變成 0 段，少了段落也查不出來
+    const city = JSON.parse(readFileSync(`${root}/src/content/maps/everlight.json`, 'utf-8')) as { story: string; beats: unknown[] };
+    expect(city.beats.length).toBeGreaterThan(0); expect([city.story, s.scripts['ch-g0-last-line']!.beats]).toEqual(['ch-g0-last-line', city.beats.length]);
   });
   test('範例存檔自動放進每個選項與上限：舊的讀檔程式讀不懂或會弄丟的，都說得出是哪一格', () => {
     const list = probes(saveSchema as unknown as ZodTypeAny, parseSave(defaultSave('小騎士', 3)));

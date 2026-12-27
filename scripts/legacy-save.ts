@@ -99,7 +99,9 @@ async function play(dir: string): Promise<unknown> {
   act({ type: 'move', zone: zones[0]!.id, at: [320, 480], explored: [[4, 4], [8, 6]] });
   console.log([...did].map(([k, n]) => `${k} ${n}`).join('、'));
   const s = save as { sync: Record<string, unknown> };
-  return { ...s, sync: { ...s.sync, rev: 120, updatedAt: day(6).toISOString(), ...('book' in s.sync ? { book: '00112233445566778899aabb' } : {}) } };
+  return { ...s, sync: { ...s.sync, rev: 120, updatedAt: day(6).toISOString(), ...('book' in s.sync ? { book: '00112233445566778899aabb' } : {}),
+    // 記得是哪一版寫的版本，照樣記下來；空著會被當成更舊的存檔，打開時走另一條路
+    ...(has('src/save/edition.ts') ? { app: json<{ version: string }>('package.json').version } : {}) } };
 }
 
 const dir = mkdtempSync(join(tmpdir(), 'legacy-'));

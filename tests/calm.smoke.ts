@@ -1,8 +1,13 @@
 /** 減少動態的選擇，以及面板蓋住地圖時停下來、拿開就接上 */
 import { afterEach, expect, test } from 'bun:test';
+import { createElement as h } from 'react';
+import '../src/ui/packs-all.ts';
+import { defaultSave } from '../src/save/types.ts';
+import { Journal } from '../src/ui/Journal.tsx';
 import { always, setStill, still } from '../src/ui/motion.ts';
 import { Nap } from '../src/ui/world/nap.ts';
 import { foeReady } from '../src/ui/world/foe-map.ts';
+import { onPage } from './page.ts';
 
 afterEach(() => { setStill(false); });
 
@@ -11,6 +16,16 @@ test('減少動態預設跟著手機，選了一律減少就算手機沒開也�
   expect([always(), still()]).toEqual([false, false]);
   setStill(true);
   expect([always(), still()]).toEqual([true, true]);
+});
+
+test.each([[true, '等一下就看得到結果'], [false, '盤子裡有水']] as const)('從手札打開沙盤：一律減少是 %p，就照著做', async (on, words) => {
+  setStill(on);
+  const none = () => undefined, page = h(Journal, { head: null, tab: 'finds', here: '', save: defaultSave(), onGo: none, onLead: none, onAnswer: none, onDictate: none, onTable: none, onAgain: none } as never);
+  await onPage(page, async (doc, step) => {
+    await step(() => [...doc.querySelectorAll<HTMLElement>('button')].find((b) => b.textContent!.includes('水往哪裡流'))!.click());
+    for (let i = 0; i < 100 && !doc.querySelector('.sand-meter'); i++) await step(() => undefined);
+    expect(doc.querySelector('.sand-meter')!.textContent).toContain(words);
+  });
 });
 
 function stage(busy = false) {

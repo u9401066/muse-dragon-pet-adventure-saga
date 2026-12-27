@@ -5,7 +5,7 @@ import { apply, type GameAction } from '../src/save/actions.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
 import { content, foes, heartOf } from '../src/ui/content.ts';
 import { xpAt } from '../src/engine/growth.ts';
-import { against, billOf, nextOf, prizeOf, rival, type Close, type Fight } from '../src/ui/flow.ts';
+import { against, billOf, gradesFor, nextOf, prizeOf, rival, startOf, type Close, type Fight } from '../src/ui/flow.ts';
 
 const foe = foes[0]!.id, RING = 'clinging-ring';
 const plain: Fight = { foe, object: 'wyvern', next: null, script: null };
@@ -66,4 +66,18 @@ test('贏了只用掉餘燼，戰果各自記到該記的地方', () => {
   const part = run(defaultSave(), [prizeOf({ ...story, tune: { part: '還差一半。' } as Fight['tune'] })]);
   expect(part.progress.restored).toEqual([]);
   expect(run(defaultSave(), [prizeOf(story)]).progress.restored).toEqual([foe]);
+});
+
+test('開場的條件：國一的大戰分三句念，輸過就少一句；餘燼、上次念回的字和幫手都帶上場', () => {
+  const save = defaultSave(), big = { ...story, foe: foes.find((f) => f.inscription.length > 8)!.id }, open = (s: SaveData) => startOf(big, rival(big, s), s, '湯瑪');
+  save.player.grade = 7;
+  expect(open(save)).toEqual({ ember: false, kept: 0, times: 0, ally: '湯瑪', verses: 3 });
+  save.progress.ember = true; save.progress.losses = { [against(big)]: { times: 1, kept: .2 } };
+  expect(open(save)).toEqual({ ember: true, kept: .2, times: 1, ally: '湯瑪', verses: 2 });
+  save.progress.restored = [big.foe]; expect(open(save).ally).toBeNull();
+});
+test('第一場一定先載三年級的題庫，贏過以後只載做得到的；同一個年級不重複', () => {
+  const save = defaultSave();
+  expect(gradesFor({ level: 5 }, [4, 5], save)).toEqual([5, 4, 3]); expect(gradesFor({ level: 3 }, [3], save)).toEqual([3]);
+  save.progress.restored = [foe]; expect(gradesFor({ level: 5 }, [4, 5], save)).toEqual([5, 4]);
 });
