@@ -1,0 +1,399 @@
+{
+  "questId": "q4-medicine-lock",
+  "title": "拉斯切到手，藥櫃打不開",
+  "grade": 4,
+  "curriculum": [
+    "數 S-4-2",
+    "英 Ac-II-1"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "evening-bell",
+  "giver": "拉斯",
+  "note": "拉斯切魚的時候切到手指。紗布鎖在藥櫃裡，門上有一個轉盤，字條上寫的是海語。",
+  "needs": [
+    "done:m4-moth-lamp"
+  ],
+  "cast": {
+    "las": "拉斯",
+    "old-sailor": "老水手",
+    "cabin-boy": "小水手"
+  },
+  "beats": [
+    {
+      "object": "las",
+      "at": "a01",
+      "until": "b01",
+      "objective": "廚房裡傳來「哎喲」一聲。快去看看拉斯"
+    },
+    {
+      "object": "mk-cabinet",
+      "at": "b01",
+      "objective": "念字條給老水手聽，幫他轉對方向，把藥櫃打開"
+    }
+  ],
+  "adds": [
+    {
+      "id": "mk-cabinet",
+      "kind": "clue",
+      "sprite": "shelf",
+      "name": "有轉盤的藥櫃",
+      "at": [
+        2,
+        6
+      ],
+      "room": "galley",
+      "talk": [
+        "櫃門上有一個圓圓的轉盤，寫著 N、E、S、W 四個字母。要兩個人一起才可以打開，其中一個要是大人。"
+      ]
+    },
+    {
+      "id": "mk-gauze",
+      "kind": "clue",
+      "sprite": "detail-basket",
+      "name": "放紗布的籃子",
+      "at": [
+        4,
+        3
+      ],
+      "room": "galley",
+      "when": "after",
+      "flag": "lock-gauze-basket",
+      "talk": [
+        "籃子裡放著乾淨的布和紗布，一捲一捲排好。上面寫著 “For cuts.” 包傷口用的。籃子離爐子兩步遠，火燒不到，拉斯轉個身就拿得到。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "las",
+      "talk": [
+        "手好多了！老水手叫我這三天不要碰水，所以碗你們洗。……我沒有很高興，真的。",
+        "切魚的時候，眼睛看魚，不要看貓。這句話我要貼在牆上。"
+      ]
+    },
+    {
+      "object": "old-sailor",
+      "talk": [
+        "往右是時鐘走的方向，往左就是反過來。你們念，我轉，我們三個合起來就是一把鑰匙。"
+      ]
+    },
+    {
+      "object": "cabin-boy",
+      "talk": [
+        "我現在看到瓶子，都先去問大人。……上次睡了一天一夜，連晚餐都沒有吃到，一點也不划算。"
+      ]
+    },
+    {
+      "object": "mk-cabinet",
+      "ending": "red-n",
+      "talk": [
+        "轉盤上的 N 塗成了紅色。底下多了一行小字：“Look first. Then turn.” 先看，再轉。"
+      ]
+    },
+    {
+      "object": "mk-cabinet",
+      "ending": "gauze-basket",
+      "talk": [
+        "紗布搬到廚房的籃子裡去了，藥還鎖在裡面。貓坐在櫃子前面磨爪子，轉盤又被牠轉到 S 了。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一月底的一個傍晚，船艙裡傳來「哎喲」一聲，接著是菜刀掉進水盆的聲音。你跑下去，看見拉斯用右手握著左手，站得直直的。一條魚躺在砧板上，只切了一半。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "las",
+      "text": "沒事！小傷！你們出去，湯會冷！",
+      "en": "I am fine! It is just a small cut! Go away! The soup will get cold!",
+      "listen": "cut",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "小傷的人，臉不會這麼白。希爾薇已經拿了一塊乾淨的布，壓在他的手指上，叫他坐下來，把手舉高，舉得比胸口還要高。拉斯不肯坐，希爾薇看了他一眼，他就坐下來了。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "手指還會動，傷口不深。我要這樣壓著，不可以放開。你們去藥櫃，拿紗布過來。",
+      "en": "He can move his finger. The cut is not deep. I must press it and not let go. Please get the gauze.",
+      "listen": "finger",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "藥櫃在船艙的角落，是真船長做的，門上沒有鑰匙孔，只有一個圓圓的轉盤。老水手抓住櫃門，用力拉了兩下，門一動也不動。真船長去三燈港了，春天才會回來。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "text": "門上有字條，可是我的眼睛，一到晚上就看不清楚。你來念，我來轉。",
+      "en": "There is a note on the door. But my eyes are bad at night. You read it, and I will turn.",
+      "listen": "turn",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "小龍跳上拉斯的膝蓋，說牠來負責跟他講話，讓他忘記手會痛。牠問的第一個問題是：「那條魚還要不要煮？」拉斯的眼睛總算離開了自己的手指，瞪著牠。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "小水手提著燈，你踮起腳尖。字條貼在轉盤的上面，是真船長寫的，每一句海語旁邊都畫了一塊圓圓的餅。看得出來，他寫這張字條的時候，肚子很餓。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "貼在藥櫃上的字條",
+      "text": "【打開櫃子的方法】\n\n一、“Start at N.”（從 N 開始。）\n二、“Turn right a quarter.”（畫著一塊餅，切成四份，只塗了一份。）\n三、“Turn left a half.”（畫著一塊餅，切成兩份，塗了一份。）\n四、“Turn right, one full turn.”（畫著一整塊餅，全部塗滿。）\n做完這四步，門就會開。\n\n轉盤上有四個字母，N 在上面，E 在右邊，S 在下面，W 在左邊。往右，就是時鐘走的方向。轉一整圈是 360 度。\n\n【為什麼要上鎖】\n\n因為有人把咳嗽的藥當成糖水，喝了一大口，睡了一天一夜。我不說是誰，反正他很小，養了一隻貓。\n\n我知道你現在很急。急的時候，更要從第一句開始看，一句一句慢慢做。\n\n【櫃子裡的東西】\n\n白布包：“For cuts.” 包傷口。\n藍瓶子：“For coughs. One spoon.” 咳嗽的時候喝，一湯匙。\n黑瓶子：“For lamps. Do not drink!” 點燈用的，不可以喝！\n\n拿不定主意，就先不要拿。去找一個大人，兩個人一起把字看清楚。",
+      "glossary": [
+        {
+          "word": "拿不定主意",
+          "meaning": "不知道該選哪一個"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q4-medicine-lock-p01-1",
+          "level": "retrieve",
+          "prompt": "真船長為什麼要把藥櫃鎖起來？",
+          "choices": [
+            "他怕船會搖晃，瓶子掉下來打破",
+            "有人把藥當成糖水，喝了一大口",
+            "他怕貓爬進去，把紗布抓壞了",
+            "有人把點燈用的瓶子拿去煮湯了"
+          ],
+          "answer": 1,
+          "explanation": "字條上寫著：「因為有人把咳嗽的藥當成糖水，喝了一大口，睡了一天一夜。」"
+        },
+        {
+          "id": "q4-medicine-lock-p01-2",
+          "level": "infer",
+          "prompt": "“Turn left a half.” 是往左轉幾度？",
+          "choices": [
+            "90 度",
+            "360 度",
+            "180 度",
+            "45 度"
+          ],
+          "answer": 2,
+          "explanation": "一整圈是 360 度。旁邊的餅切成兩份，塗了一份，就是半圈，360 度的一半是 180 度。"
+        },
+        {
+          "id": "q4-medicine-lock-p01-3",
+          "level": "retrieve",
+          "prompt": "拉斯切到手指，現在要拿哪一樣？",
+          "choices": [
+            "藍瓶子",
+            "黑瓶子",
+            "藍瓶子和黑瓶子",
+            "白布包"
+          ],
+          "answer": 3,
+          "explanation": "白布包上面寫著 “For cuts.”，是包傷口用的。藍瓶子治咳嗽，黑瓶子點燈。"
+        },
+        {
+          "id": "q4-medicine-lock-p01-4",
+          "level": "interpret",
+          "prompt": "「拿不定主意，就先不要拿。」真船長最擔心什麼？",
+          "choices": [
+            "拿錯了，會讓人更不舒服",
+            "拿太慢了，大家會等得生氣",
+            "東西被拿光，下次就沒有得用",
+            "小孩學會海語，就會自己來開"
+          ],
+          "answer": 0,
+          "explanation": "前面說有人喝錯藥，睡了一天一夜。瓶子裡的東西不一樣，拿錯會出事，所以要找大人一起看清楚。"
+        }
+      ],
+      "next": "b01a"
+    },
+    "b01a": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "right 我知道，是「對」！“That is right!” 所以第二句是說，要轉對？",
+      "en": "I know \"right\"! \"That is right!\" So it says, \"Turn it the right way\"?",
+      "listen": "right",
+      "next": "b01b"
+    },
+    "b01b": {
+      "type": "narration",
+      "text": "老水手說，那不是廢話嗎，誰會叫人家轉錯。你指著下面那一行：「往右，就是時鐘走的方向。」right 是「對」，也是「右邊」。跟轉有關係的時候，多半是右邊。left 就是另外一邊，左邊。",
+      "next": "b01c"
+    },
+    "b01c": {
+      "type": "narration",
+      "text": "小水手把右手舉起來，又把左手舉起來，想了一下，在右手的手背上畫了一個 R。小龍的兩隻前腳也要畫。牠站在拉斯的膝蓋上伸長了腳，害拉斯沾到一點炭粉，拉斯居然沒有罵人。",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你念，老水手轉。往右四分之一圈，喀。往左半圈，喀喀。往右一整圈，喀喀喀喀。你們三個一起看著門。門沒有開。老水手把指針轉回剛才的地方，準備再來一次。拉斯在後面喊：「還沒有好嗎？牠在問我魚的眼睛好不好吃！」",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "是不是要用力一點？船上的東西，有時候打一下就好了。",
+      "en": "Do we need to push it? On this ship, we hit things, and then they work.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "老水手用力再轉一次，結果還是一樣，只好又把指針轉回去。你把字條從第一個字開始看。剛才太急，你是從 Turn 開始念的。上面還有一句很短的：“Start at N.”。你抬起頭，看看轉盤上的小指針。",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "指針現在指著 S。S 在下面，N 在上面。應該怎麼辦？",
+      "options": [
+        {
+          "text": "先把指針轉到 N，再照字條做",
+          "next": "b05a"
+        },
+        {
+          "text": "不管它，照字條再轉一次就好",
+          "next": "b05b"
+        }
+      ]
+    },
+    "b05a": {
+      "type": "narration",
+      "text": "老水手把指針轉回最上面，對準 N。「誰把它轉到下面去的？」他問。轉盤的邊邊上有幾條細細的爪痕。貓坐在牆角，正在磨爪子，牠磨到一半，換了一塊木頭磨。",
+      "next": "ch2"
+    },
+    "b05b": {
+      "type": "narration",
+      "text": "老水手照字條又轉了一次。從 S 往右四分之一圈，停在 W；往左半圈，停在 E。每一步都跟字條差了半圈，門當然不開。你們把指針轉回 N。轉盤邊邊上，有幾條細細的爪痕。",
+      "next": "ch2"
+    },
+    "ch2": {
+      "type": "choice",
+      "prompt": "指針在 N 了。往右四分之一圈，往左半圈，再往右一整圈。最後應該停在哪裡？",
+      "options": [
+        {
+          "text": "E，右邊",
+          "next": "b06a"
+        },
+        {
+          "text": "W，左邊",
+          "next": "b06b"
+        },
+        {
+          "text": "N，上面",
+          "next": "b06c"
+        }
+      ]
+    },
+    "b06a": {
+      "type": "narration",
+      "text": "你用手指在空中畫。往右四分之一圈，會到 E。接下來往左半圈，是 180 度，要經過 N，一直走到對面去。對面是 W。最後那一整圈，轉了好久，又回到原來的地方。應該是 W。",
+      "next": "b07"
+    },
+    "b06b": {
+      "type": "narration",
+      "text": "你用手指在空中畫。往右 90 度，到 E。往左 180 度，經過 N，到對面的 W。最後往右 360 度，繞一大圈，還是回到 W。你跟老水手說，等一下停在 W，就對了。",
+      "next": "b07"
+    },
+    "b06c": {
+      "type": "narration",
+      "text": "你用手指在空中畫。往右四分之一圈，到 E。要是往左也是四分之一圈，就會回到 N；可是字條上寫的是半圈，要再多走一段，走到 W。最後繞一整圈，還是 W。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "小水手把燈舉高。老水手一步一步轉，你一步一步念。“A quarter.” 指針到 E。“A half.” 指針到 W。“One full turn.” 指針慢慢走，走過 N，走過 E，走過 S，回到 W。喀噠。",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "old-sailor",
+      "expr": "smile",
+      "text": "開了！剛才那一聲，跟前面的都不一樣！",
+      "en": "It is open! That sound was different!",
+      "listen": "open",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "白布包和一根很大的手指",
+      "text": "櫃子裡有三樣東西，排得整整齊齊。老水手伸手進去，你先念一遍給他聽：“For cuts.” 他拿起白布包，再念一遍給你聽：“For cuts.” 兩個人都點頭，他才拿出來。\n\n你們走回爐子旁邊。小龍還坐在拉斯的膝蓋上，已經問到第十四個問題了。前面十三個，拉斯每一個都有回答，而且愈答愈大聲。\n\n「要是我的手指也切到了，」牠說，「你會不會煮魚給我吃？」\n\n「你沒有手指。」拉斯說，「你有爪子。」\n\n「那爪子呢？」\n\n拉斯正在想，沒有注意到希爾薇已經把布拿開了。血早就停了。她用乾淨的水把傷口洗一洗，老水手把紗布一圈一圈繞上去，繞得不緊也不鬆，最後打了一個平平的水手結。\n\n「好了。」\n\n拉斯把手舉起來看。那根手指變得又白又圓，比別的手指大了兩倍。\n\n「像一顆饅頭。」小水手說。\n\n「湯冷了。」拉斯說。他站起來要去拿鍋子，三個人一起把他按回椅子上。\n\n那天晚上，湯是老水手煮的。他五十幾年沒有煮過飯，把切好的魚、沒有切好的魚、還有一整顆洋蔥，全部放進同一個鍋子。\n\n拉斯喝了一口，臉上的表情動了好幾次，最後他說：「……是熱的。」\n\n這是他能說的最好聽的一句話了。",
+      "next": "b08a"
+    },
+    "b08a": {
+      "type": "line",
+      "speaker": "las",
+      "text": "……你們剛才在那邊喊右邊左邊，我都聽到了。要是沒有人看得懂那張紙，我的手怎麼辦？",
+      "en": "I heard you. Right, left, right. What if nobody could read that note?",
+      "next": "b08b"
+    },
+    "b08b": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "那就一直壓著，去喊別的大人來。切到手，先壓住，再舉高，然後叫人。櫃子是後面的事。",
+      "en": "Then keep pressing and call another adult. First, press the cut. Next, hold up your hand. Then call for help. The cabinet comes later.",
+      "next": "b08c"
+    },
+    "b08c": {
+      "type": "narration",
+      "text": "小水手把這三件事寫在手背上那個 R 的旁邊：壓住，舉高，叫人。寫到手腕，手背就滿了。他說他今天不洗手。拉斯看了他一眼，他馬上改口，說抄到紙上再去洗。",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "narration",
+      "text": "吃完晚餐，大家回去看那個藥櫃。藥一定要鎖著，可是拿一塊紗布，不應該讓人等這麼久。真船長不在，老水手說，先照你們想的改，春天再跟他說明。",
+      "next": "ch3"
+    },
+    "ch3": {
+      "type": "choice",
+      "prompt": "明天開始，要改哪一個地方？",
+      "options": [
+        {
+          "text": "把 N 塗成紅色，提醒大家先看指針在哪裡",
+          "next": "z01"
+        },
+        {
+          "text": "把紗布放進籃子，擺在離爐子兩步遠的地方，藥還是鎖著",
+          "next": "z02",
+          "effects": [
+            {
+              "kind": "flag",
+              "flag": "lock-gauze-basket"
+            }
+          ]
+        }
+      ]
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "red-n",
+      "title": "轉盤上的 N 塗成了紅色",
+      "entry": "拉斯切到手，希爾薇替他壓住傷口，我負責念字條，老水手轉轉盤。轉了好幾次都不開，因為字條的第一句「從 N 開始」，我太急，漏掉了。最後停在 W，門才開。藥還是要跟大人一起拿。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "gauze-basket",
+      "title": "紗布搬出了藥櫃",
+      "entry": "藥櫃的轉盤要從 N 開始，往右四分之一圈，往左半圈，再往右一整圈。貓把指針轉到了 S，害我們多轉了好幾次。現在紗布放在籃子裡，離爐子兩步遠，轉個身就有。藥還鎖在櫃子裡，要大人在才可以開。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 12
+        }
+      ]
+    }
+  }
+}

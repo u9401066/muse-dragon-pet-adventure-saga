@@ -1,0 +1,445 @@
+{
+  "questId": "q4-ox-sixty-years-late",
+  "title": "石牛遲到了六十年",
+  "grade": 4,
+  "curriculum": [
+    "社 Cb-II-1",
+    "數 N-4-2",
+    "自 INg-II-3"
+  ],
+  "thread": "companion",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "希爾薇",
+  "note": "挖池子挖到一頭石牛。牠一睜開眼睛就說自己睡過頭了，早餐要來不及了。",
+  "needs": [
+    "done:m4-same-word"
+  ],
+  "cast": {
+    "hather": "海瑟",
+    "mill-master": "紙坊師傅",
+    "pete": "皮特",
+    "stone-ox-blank": "石牛",
+    "stone-ox-restored": "石牛"
+  },
+  "beats": [
+    {
+      "object": "ox-pit",
+      "at": "a01",
+      "until": "b01",
+      "objective": "希爾薇在北邊的溪旁挖池子，鏟子碰到了硬硬的東西。過去看，站在白線後面"
+    },
+    {
+      "object": "ox-pete",
+      "at": "b01",
+      "until": "c01",
+      "objective": "看水車的皮特爺爺在這裡住最久。他在水車旁邊，拿木牌去問他"
+    },
+    {
+      "object": "ox-pit",
+      "at": "c01",
+      "objective": "知道過了多久了。跟皮特爺爺一起，回溪邊去告訴石牛"
+    }
+  ],
+  "adds": [
+    {
+      "id": "ox-pit",
+      "kind": "npc",
+      "sprite": "stone-ox-blank",
+      "name": "土裡的石牛",
+      "at": [
+        21,
+        5
+      ],
+      "when": "before",
+      "talk": [
+        "挖到一半的池子。土裡露出一個彎彎的石頭角，旁邊畫了一條白線。"
+      ]
+    },
+    {
+      "id": "ox-pete",
+      "kind": "npc",
+      "sprite": "old-courier",
+      "name": "皮特",
+      "at": [
+        3,
+        7
+      ],
+      "talk": [
+        "水車每天要上兩次油，不然它會叫。它叫起來，跟我孫女哭的聲音一模一樣。",
+        "我？我七十歲了。這條溪什麼時候大、什麼時候小，你問我就對了。"
+      ]
+    },
+    {
+      "id": "ox-home",
+      "kind": "npc",
+      "sprite": "stone-ox-restored",
+      "name": "磨石粉的石牛",
+      "at": [
+        3,
+        10
+      ],
+      "when": "after",
+      "talk": [
+        "「早安。我今天有沒有遲到？」石牛每天早上都這樣問，問完就開始推磨。",
+        "兩個磨盤靠在牆邊，一個刻著紙，一個刻著麥子。麥子那一個，上面蓋著乾淨的布。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "ox-pete",
+      "talk": [
+        "我每天早上去叫牠。左邊的耳朵，輕輕叫一聲就好。",
+        "昨天牠問我，明天要不要吃餅。我說要。我都七十歲了，牠還怕我長不高。"
+      ]
+    },
+    {
+      "object": "hather",
+      "talk": [
+        "池子往旁邊挪了三步。石牛說牠可以幫忙挖，牠挖了一下，就挖到對面去了。"
+      ]
+    },
+    {
+      "object": "mill-master",
+      "talk": [
+        "石牛磨的石粉，比我們磨的還要細。徒弟的手不痠了，現在輪到嘴巴很忙，天天問哪一天吃煎餅。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "放石灰水的池子快要挖好了。三月二十三日早上，希爾薇的鏟子碰到一塊硬硬的東西，噹的一聲。她往左邊挪一步，還是噹。再往左邊，還是噹。",
+      "en": "Sylvie dug a hole. Her tool hit something hard.",
+      "listen": "hard",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "你和小龍站在白線後面。海瑟拿掃把一掃，土裡露出一個彎彎的石頭角，再來是一隻耳朵，再來是半張臉。臉的旁邊白白一大片，刻的字都不見了。",
+      "en": "You saw a horn, an ear, and half a face.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "surprised",
+      "text": "海瑟，往後退！這是石牛魔像，是失名者。牠睡在土裡，不知道睡了多久。",
+      "en": "Step back! It is a stone ox. It lost its name.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "話才說完，石牛的眼睛睜開了。牠看見頭上的太陽，全身抖了起來，泥土一塊一塊往下掉。",
+      "en": "The ox opened its eyes. It saw the sun.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "stone-ox-blank",
+      "expr": "surprised",
+      "text": "天亮了！天亮了！麥子呢？我睡過頭了！",
+      "en": "It is morning! Where is the wheat? I am late!",
+      "listen": "late",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "牠從土裡爬出來，低著頭，推著空氣轉圈圈。那裡沒有磨，牠還是一直轉，在草地上踩出一個圓。希爾薇請牠停一下，牠說不可以，早餐還沒有好。",
+      "en": "It walked in a circle. It could not stop.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "narration",
+      "text": "名字掉了一大半，牠只記得要趕快，不記得可以停。眼看牠愈轉愈快，就要撞到晾架了，希爾薇舉起盾，把你擋在後面。「你來念！」",
+      "en": "Sylvie held up her shield. \"Read its name!\"",
+      "listen": "shield",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "battle",
+      "foe": "stone-ox",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "「負磨而行，日落則息。麥碾成粉，不誤晨炊。」你念完，石牛的腳慢下來，停在圓圈的中間。牠看看沒有磨的草地，又看看你們，很有禮貌地低下頭。",
+      "en": "You read its name. The ox stopped.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "stone-ox-restored",
+      "expr": "sad",
+      "text": "對不起，我平常不會這樣的。請問，我遲到多久了？",
+      "en": "I am sorry. How late am I?",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "沒有人答得出來。你看見牠的背上綁著一塊木牌，外面包著油布，繩子一碰就斷了。海瑟把泥土拍掉，交給你。你沒有念出聲音，先自己看了一遍。",
+      "en": "There was a wooden board on its back. You read it first.",
+      "listen": "board",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "綁在石牛背上的木牌",
+      "text": "給叫醒牠的人：\n\n磨坊今天停了。三個夏天沒有下雨，溪水推不動水車，也沒有人送麥子來。我們要搬到東邊去，找有水的地方。\n\n這頭石牛推了三十年的磨，沒有一天遲到。天還沒有亮，牠就站在磨旁邊等。今天下午，牠推完最後一袋麥子，轉過頭來找下一袋。我們說，沒有了。牠等了一會兒，就走到後院躺下來，睡著了。\n\n我認識牠這麼多年，第一次看見牠睡覺。\n\n本來應該叫醒牠，跟牠說一聲再走。可是牠睡得好熟。牠要是醒來，一定會問，明天的早餐怎麼辦？我答不出來。\n\n等溪水回來，新的主人會帶麥子來。到時候請輕輕叫牠，牠左邊的耳朵比較靈。\n\n牠要是問起，請跟牠說，牠沒有做錯什麼。\n\n　　　　　　　　　　磨坊主人　留",
+      "questions": [
+        {
+          "id": "q4-ox-sixty-years-late-p01-1",
+          "level": "infer",
+          "prompt": "磨坊主人為什麼沒有叫醒石牛？",
+          "choices": [
+            "他怕石牛醒來會生氣，追著他跑",
+            "他想讓石牛明天早一點起來",
+            "他忘記石牛還睡在後院裡",
+            "他不知道怎麼回答牠會問的事"
+          ],
+          "answer": 3,
+          "explanation": "他寫：「牠要是醒來，一定會問，明天的早餐怎麼辦？我答不出來。」"
+        },
+        {
+          "id": "q4-ox-sixty-years-late-p01-2",
+          "level": "interpret",
+          "prompt": "石牛說牠「睡過頭了」。照木牌上寫的，真的是這樣嗎？",
+          "choices": [
+            "是，因為牠每天都起得很晚",
+            "不是，因為磨坊停了，沒有麥子要磨",
+            "是，因為主人叫了牠，牠沒有聽見",
+            "不是，因為牠根本沒有睡著"
+          ],
+          "answer": 1,
+          "explanation": "木牌上寫「磨坊今天停了」，最後一袋麥子也推完了。沒有麥子要磨，牠就沒有睡過頭，也沒有遲到。"
+        },
+        {
+          "id": "q4-ox-sixty-years-late-p01-3",
+          "level": "retrieve",
+          "prompt": "磨坊為什麼停下來？",
+          "choices": [
+            "水車壞了，沒有人會修",
+            "石牛太累，推不動磨了",
+            "好久沒有下雨，溪水太小",
+            "主人搬去東邊找新的石牛"
+          ],
+          "answer": 2,
+          "explanation": "木牌上寫：「三個夏天沒有下雨，溪水推不動水車，也沒有人送麥子來。」"
+        }
+      ],
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "木牌上沒有寫日期。石牛還在等你回答。希爾薇看了你一眼，走過去，在牠旁邊坐下來。",
+      "en": "There was no date on the board.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我們陪牠等。看水車的皮特爺爺在這裡住最久，你去問他，這是多久以前的事。",
+      "en": "We will wait here. Go and ask old Pete.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "皮特爺爺正在幫水車上油。你把木牌拿給他，他把手在褲子上擦了擦，沒有接。他說老了，眼睛花，請你念。你念到「牠左邊的耳朵比較靈」，他手上的油壺歪了，油滴了一鞋子。",
+      "en": "Old Pete listened. Then he dropped some oil on his shoe.",
+      "listen": "dropped",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "pete",
+      "expr": "surprised",
+      "text": "這是我爸爸說的話！我爸爸就是磨坊的主人。那年，我十歲。",
+      "en": "That was my father! I was ten years old.",
+      "listen": "father",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "pete",
+      "text": "石牛早上磨好第一碗麵粉，會等我吃到餅，才去推下一袋。我問爸爸，石牛呢？他說牠在休息。",
+      "en": "Every morning, the ox waited for me to eat.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "他想到什麼就說什麼。說到他二十歲又回來找工作，院子早就平平的，房子已經在做紙了。說到他們走了以後，溪水又大起來，每年春天都帶來一層泥，有人看見水回來了，才搬進來做紙。你聽得有一點亂，拿樹枝在地上寫下來，再重新排。",
+      "en": "He told you many things. You wrote them on the ground.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "幫皮特爺爺把這間房子的事照先後排好。",
+      "items": [
+        "三個夏天沒有下雨，溪水變得好小",
+        "石牛在後院睡著，磨坊主人搬走",
+        "溪水又大起來，泥土一年蓋上一層",
+        "有人搬進空房子，改成羊皮紙坊",
+        "皮特二十歲回來，幫忙看水車"
+      ],
+      "hint": "磨麥子要用水，做紙也要用水",
+      "explanation": "沒有水，磨坊才會停，主人才會搬走。洗皮做紙也要用好多水，所以溪水先回來，才有人搬進來改成紙坊。皮特二十歲回來的時候，裡面已經在做紙了。",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "皮特今年七十歲，那時候十歲，中間過了六十年。石牛一天磨一次早餐，一年三百六十五天。你想先算好，等一下才說得清楚。",
+      "en": "It was sixty years ago!",
+      "listen": "sixty",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "choice",
+      "prompt": "六十年，石牛少磨了幾次早餐？",
+      "options": [
+        {
+          "text": "兩千一百九十次",
+          "next": "b07"
+        },
+        {
+          "text": "兩萬一千九百次",
+          "next": "b08"
+        },
+        {
+          "text": "二十一萬九千次",
+          "next": "b07"
+        }
+      ]
+    },
+    "b07": {
+      "type": "narration",
+      "text": "你覺得怪怪的，又算了一遍。一年三百六十五次，十年是三千六百五十次。六十年有六個十年，三千六百五十乘以六，是兩萬一千九百次。",
+      "en": "You counted again. It was twenty-one thousand nine hundred.",
+      "next": "b09"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "一年三百六十五次，十年是三千六百五十次。六十年有六個十年，剛好兩萬一千九百次。皮特聽了，坐在水車旁邊的石頭上，油壺還抱在手上。",
+      "en": "It was twenty-one thousand nine hundred.",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "pete",
+      "text": "我以為牠跟別人走了。原來牠一直在後院，我天天從牠頭上走過去。……你等我，我也要去。",
+      "en": "I walked over it every day! Wait. I will come with you.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "你告訴石牛，過了六十年，兩萬一千九百次早餐。石牛站起來，開始道歉。牠跟希爾薇道歉，跟海瑟道歉，跟小龍道歉，又走到晾皮棚，跟柱子道歉。",
+      "en": "The ox said sorry to everyone.",
+      "listen": "sorry",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那是柱子啦！",
+      "en": "That is a pole!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "stone-ox-restored",
+      "text": "它好瘦。一定也很久沒有吃早餐了。",
+      "en": "It is so thin. It needs breakfast, too.",
+      "listen": "breakfast",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你把木牌轉過來，走到牠的左邊，對著比較靈的那隻耳朵，從頭念給牠聽。念到最後一句，你念得特別大聲：「牠沒有做錯什麼。」",
+      "en": "You read the board into its left ear.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "石牛聽完，把頭轉過來，又轉過去。牠問了一個問題，問得好小聲，不像一頭那麼大的牛。「那天……沒有人叫我嗎？」",
+      "en": "\"Nobody called me?\" it asked.",
+      "listen": "called",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "pete",
+      "expr": "sad",
+      "text": "沒有。我應該來叫你的。我那時候想，大人一定跟你說過了。",
+      "en": "No. I thought the adults told you.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "石牛走到皮特前面，聞聞他的頭髮，聞聞他的手，聞到油壺的時候，鼻子皺了一下，又回去聞他的頭髮。牠的眼睛亮了起來。",
+      "en": "The ox smelled his hair and his hands.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "stone-ox-restored",
+      "expr": "excited",
+      "text": "你是等餅的那個小孩！你怎麼變得這麼老？",
+      "en": "You are the little boy! Why are you so old?",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "pete",
+      "text": "你還說我！你的耳朵都長草了！",
+      "en": "Look at you! You have grass in your ears!",
+      "listen": "grass",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "大家笑成一團，連石牛也笑了，笑得地上的石頭跳了兩下。笑完，牠聽見紙坊裡木槌咚、咚的聲音，問現在磨什麼麥子。師傅走過來，跟牠說，這裡不磨麥子了，這裡做紙。石牛低下頭看自己的腳。",
+      "en": "The mill made paper now. It did not need wheat.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "不過，磨平紙要用石粉，我們都用手磨，粗粗的，徒弟天天喊手痠。你……願不願意來看看？",
+      "en": "But we need stone powder for the paper. Can you help us?",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "希爾薇和海瑟又挖了一個下午，從土裡挖出兩個舊磨盤，洗一洗，還好好的。一個刻上紙，專門磨石粉。另外一個刻上麥子，十天用一次。兩個分開放，不可以混在一起。",
+      "en": "They found two old stones. One was for powder. One was for wheat.",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "那天的第一碗麥子，磨到太陽快要下山。海瑟煎了一塊餅，大家都沒有動，讓皮特先吃。石牛站在旁邊看著他，等他把整塊吃完，才小聲地問：「有沒有遲到？」",
+      "en": "Pete ate the first pancake. \"Am I late?\" asked the ox.",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "pete",
+      "expr": "smile",
+      "text": "剛剛好，我現在才餓。",
+      "en": "Just in time. I am hungry now.",
+      "listen": "hungry",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "breakfast-at-sunset",
+      "title": "石牛磨的早餐，太陽下山才吃到",
+      "entry": "希爾薇挖池子，挖到一頭石牛。牠以為自己睡過頭，一直跟人道歉，連柱子也不放過。木牌上寫，那天主人不知道怎麼跟牠說，就沒有叫牠。皮特爺爺就是等餅的那個小孩，他以為大人說過了。隔了六十年，他終於吃到第一塊餅，說剛剛好。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        }
+      ]
+    }
+  }
+}

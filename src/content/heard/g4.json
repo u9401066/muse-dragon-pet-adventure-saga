@@ -264,6 +264,22 @@
     {"n":261,"at":"m4-white-line/b15","en":"The next day, he gave us some cloth.","zh":"隔天，他給了我們一些布。","own":true,"w":["cloth","布"],"x":[["bread","麵包"],["money","錢"],["fish","魚"]]},
     {"n":262,"at":"m4-white-line/c01","en":"Some fishermen came to your ship in a small boat.","zh":"有些漁夫坐小船來到你們的船邊。","own":true,"w":["fishermen","漁夫"],"x":[["farmers","農夫"],["children","孩子"],["soldiers","士兵"]]},
     {"n":263,"at":"m4-white-line/c13","en":"Wait for the next boat!","zh":"等下一艘船！","own":true,"w":["boat","船","下一艘船"],"x":[["cart","車","下一輛車"],["bell","鐘","下一次鐘聲"],["song","歌","下一首歌"]],"o":["p102341","a301243","d201324"]},
-    {"n":264,"at":"m4-white-line/c15","en":"The wooden woman sang all night.","zh":"那個木頭女人唱了一整晚。","own":true,"w":["sang","唱"],"x":[["danced","跳舞","跳"],["cried","哭"],["slept","睡"]],"o":["a1021345","s3301245","a4012354"]}
+    {"n":264,"at":"m4-white-line/c15","en":"The wooden woman sang all night.","zh":"那個木頭女人唱了一整晚。","own":true,"w":["sang","唱"],"x":[["danced","跳舞","跳"],["cried","哭"],["slept","睡"]],"o":["a1021345","s3301245","a4012354"]},
+    {"n":265,"at":"q4-captains-cushion/a02","en":"The captain waited for ten days!","zh":"船長等了十天！","own":true,"w":["captain","船長"],"x":[["cook","廚師"],["doctor","醫生"],["teacher","老師"]]},
+    {"n":266,"at":"q4-cat-on-trial/a02","en":"The cat gets two fish every month.","zh":"那隻貓每個月領兩條魚。","own":true,"w":["month","月","每個月"],"x":[["day","天","每天"],["week","星期","每個星期"],["year","年","每年"]]},
+    {"n":267,"at":"q4-chalk-line/a02","en":"Hemm did not come to eat for four days.","zh":"赫姆四天沒有來吃飯。","own":true,"w":["eat","吃飯"],"x":[["work","工作"],["play","玩"],["read","讀書"]]},
+    {"n":268,"at":"q4-counting-bowls/a02","en":"But I wash it every day.","zh":"但是我每天都洗它。","own":true,"w":["wash","洗"],"x":[["break","打破"],["draw","畫"],["buy","買"]]},
+    {"n":269,"at":"q4-dry-ditch/a02","en":"The words are very small.","zh":"那些字很小。","own":true,"w":["small","小"],"x":[["long","長"],["old","舊"],["clean","乾淨"]]},
+    {"n":270,"at":"q4-follow-the-donkey/a02","en":"I stepped on an apple.","zh":"我踩到一顆蘋果。","own":true,"w":["apple","蘋果"],"x":[["egg","蛋"],["orange","橘子"],["onion","洋蔥"]]},
+    {"n":271,"at":"q4-four-white-jars/a01","en":"A loud noise woke you up.","zh":"一個很大的聲音把你吵醒。","own":true,"w":["loud","很大"],"x":[["soft","很輕"],["funny","好笑"],["strange","奇怪"]]},
+    {"n":272,"at":"q4-half-a-sock/a02","en":"I picked up wool for three years.","zh":"我撿了三年的羊毛。","own":true,"w":["wool","羊毛"],"x":[["paper","紙"],["grass","草"],["stones","石頭"]]},
+    {"n":273,"at":"q4-letter-on-canvas/a06a","en":"I did not read it.","zh":"我沒有讀它。","own":true,"w":["read","讀"],"x":[["write","寫"],["open","打開"],["find","找到"]]},
+    {"n":274,"at":"q4-medicine-lock/a02","en":"The soup will get cold!","zh":"湯會變冷！","own":true,"w":["soup","湯"],"x":[["milk","牛奶"],["rice","飯"],["tea","茶"]]},
+    {"n":275,"at":"q4-missing-post/a01","en":"It is three in the afternoon.","zh":"現在是下午三點。","own":true,"w":["afternoon","下午"],"x":[["morning","早上"],["evening","晚上"],["night","半夜"]]},
+    {"n":276,"at":"q4-moth-day-off/a04","en":"I can do the job tonight!","zh":"今天晚上我可以做這份工作！","own":true,"w":["tonight","今天晚上"],"x":[["tomorrow","明天"],["now","現在"],["today","今天白天"]]},
+    {"n":277,"at":"q4-sheep-says-no/a02","en":"The sheep always says no.","zh":"那隻羊總是說不。","own":true,"w":["always","總是"],"x":[["never","從來不"],["sometimes","有時候"],["often","常常"]]},
+    {"n":278,"at":"q4-spoon-tail/a02","en":"Who took my eleven spoons?","zh":"誰拿走我的十一支湯匙？","own":true,"w":["eleven","十一"],"x":[["seven","七"],["twelve","十二"],["twenty","二十"]]},
+    {"n":279,"at":"q4-ten-goats/a02","en":"We gave them the blankets.","zh":"我們把毯子給了他們。","own":true,"w":["blankets","毯子"],"x":[["shoes","鞋子"],["books","書"],["cups","杯子"]]},
+    {"n":280,"at":"q4-walking-star/a01","en":"It is a dark night.","zh":"那是一個很黑的夜晚。","own":true,"w":["dark","很黑"],"x":[["cold","很冷"],["bright","很亮"],["windy","風很大"]]}
   ]
 }

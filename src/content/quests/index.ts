@@ -254,6 +254,38 @@ import q3WetPrints from './q3-wet-prints.json';
 import q3WhoGoesFirst from './q3-who-goes-first.json';
 import q3WindCakes from './q3-wind-cakes.json';
 import q3WindNames from './q3-wind-names.json';
+import q4CaptainsCushion from './q4-captains-cushion.json';
+import q4CatOnTrial from './q4-cat-on-trial.json';
+import q4ChalkLine from './q4-chalk-line.json';
+import q4CountingBowls from './q4-counting-bowls.json';
+import q4DragonSheep from './q4-dragon-sheep.json';
+import q4DryDitch from './q4-dry-ditch.json';
+import q4FollowTheDonkey from './q4-follow-the-donkey.json';
+import q4FourWhiteJars from './q4-four-white-jars.json';
+import q4FourteenSeats from './q4-fourteen-seats.json';
+import q4GrannyByEar from './q4-granny-by-ear.json';
+import q4GrindingStones from './q4-grinding-stones.json';
+import q4HalfASock from './q4-half-a-sock.json';
+import q4HensFerry from './q4-hens-ferry.json';
+import q4LetterOnCanvas from './q4-letter-on-canvas.json';
+import q4MasterLostVoice from './q4-master-lost-voice.json';
+import q4MedicineLock from './q4-medicine-lock.json';
+import q4MissingPost from './q4-missing-post.json';
+import q4MothDayOff from './q4-moth-day-off.json';
+import q4NewSailorTest from './q4-new-sailor-test.json';
+import q4Overslept from './q4-overslept.json';
+import q4OxSixtyYearsLate from './q4-ox-sixty-years-late.json';
+import q4QuietBird from './q4-quiet-bird.json';
+import q4RainBarrel from './q4-rain-barrel.json';
+import q4SameRope from './q4-same-rope.json';
+import q4SheepSaysNo from './q4-sheep-says-no.json';
+import q4SixOneShoe from './q4-six-one-shoe.json';
+import q4SpoonTail from './q4-spoon-tail.json';
+import q4TenGoats from './q4-ten-goats.json';
+import q4TwoLineLetters from './q4-two-line-letters.json';
+import q4WalkingStar from './q4-walking-star.json';
+import q4WetPaint from './q4-wet-paint.json';
+import q4WoolTree from './q4-wool-tree.json';
 import q5AcrossTheStreet from './q5-across-the-street.json';
 import q5AlreadyPaid from './q5-already-paid.json';
 import q5ArmorFitting from './q5-armor-fitting.json';
@@ -604,6 +636,38 @@ export const files: readonly unknown[] = [
   q3WhoGoesFirst,
   q3WindCakes,
   q3WindNames,
+  q4CaptainsCushion,
+  q4CatOnTrial,
+  q4ChalkLine,
+  q4CountingBowls,
+  q4DragonSheep,
+  q4DryDitch,
+  q4FollowTheDonkey,
+  q4FourWhiteJars,
+  q4FourteenSeats,
+  q4GrannyByEar,
+  q4GrindingStones,
+  q4HalfASock,
+  q4HensFerry,
+  q4LetterOnCanvas,
+  q4MasterLostVoice,
+  q4MedicineLock,
+  q4MissingPost,
+  q4MothDayOff,
+  q4NewSailorTest,
+  q4Overslept,
+  q4OxSixtyYearsLate,
+  q4QuietBird,
+  q4RainBarrel,
+  q4SameRope,
+  q4SheepSaysNo,
+  q4SixOneShoe,
+  q4SpoonTail,
+  q4TenGoats,
+  q4TwoLineLetters,
+  q4WalkingStar,
+  q4WetPaint,
+  q4WoolTree,
   q5AcrossTheStreet,
   q5AlreadyPaid,
   q5ArmorFitting,

@@ -1,0 +1,1066 @@
+{
+  "questId": "q4-follow-the-donkey",
+  "title": "跟著驢子去送紙",
+  "grade": 4,
+  "curriculum": [
+    "數 N-4-9",
+    "自 INc-II-4",
+    "綜 Bb-II-2"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "趕驢的人",
+  "note": "趕驢的人扭到腳了，明天有二十個孩子等著用紙。他畫了一張圖，驢子也認得路。圖和驢子說的不一樣。",
+  "needs": [
+    "done:m4-half-rubbing"
+  ],
+  "cast": {
+    "carter": "趕驢的人",
+    "girl": "大學徒",
+    "mill-master": "紙坊師傅", "paper-boy": "小學徒",
+    "teacher-marlen": "瑪蓮老師",
+    "old-treant-blank": "老樹人",
+    "old-treant-restored": "老樹人"
+  },
+  "beats": [
+    {
+      "object": "carter",
+      "at": "a01",
+      "until": "b01",
+      "objective": "趕驢的人坐在路邊，抱著一隻腳。過去問他怎麼了"
+    },
+    {
+      "object": "old-stump",
+      "at": "b01",
+      "until": "c01",
+      "objective": "驢子自己先走了！跟著牠的蹄印過橋，到溪的東邊去",
+      "trail": {
+        "mark": "hoof",
+        "way": [
+          [
+            17,
+            22
+          ],
+          [
+            16,
+            22
+          ],
+          [
+            16,
+            12
+          ],
+          [
+            24,
+            12
+          ],
+          [
+            27,
+            12
+          ],
+          [
+            28,
+            13
+          ]
+        ],
+        "others": [
+          {
+            "mark": "boot",
+            "way": [
+              [
+                17,
+                22
+              ],
+              [
+                17,
+                24
+              ],
+              [
+                15,
+                24
+              ]
+            ],
+            "note": "左腳深，右腳淺。是趕驢的人，他一拐一拐走回來坐下的。"
+          },
+          {
+            "mark": "hoof",
+            "way": [
+              [
+                16,
+                17
+              ],
+              [
+                13,
+                17
+              ]
+            ],
+            "note": "是昨天的舊蹄印，邊邊都乾掉了，還掉了一根胡蘿蔔的葉子。"
+          }
+        ]
+      }
+    },
+    {
+      "object": "follow-pier",
+      "at": "c01",
+      "until": "d01",
+      "objective": "照著圖往南走，去找橋邊的石墩。希爾薇走在最前面"
+    },
+    {
+      "object": "follow-treant",
+      "at": "d01",
+      "until": "e01",
+      "objective": "天快黑了。過了蘋果園，沿著老路往東走，去找學校"
+    },
+    {
+      "object": "mill-master",
+      "at": "e01",
+      "objective": "從學校回來了。口袋裡有兩枚銅板，要親手交給師傅"
+    }
+  ],
+  "adds": [
+    {
+      "id": "follow-pier",
+      "kind": "clue",
+      "sprite": "stone",
+      "name": "石墩",
+      "at": [
+        28,
+        25
+      ],
+      "when": "before",
+      "talk": [
+        "一塊方方的大石頭，從前是一座小橋的橋頭。地上有好多裂開的縫，不要再往前走了。"
+      ]
+    },
+    {
+      "id": "follow-treant",
+      "kind": "npc",
+      "sprite": "old-treant-blank",
+      "name": "擋路的老樹",
+      "at": [
+        30,
+        17
+      ],
+      "when": "before",
+      "talk": [
+        "一棵光禿禿的老樹站在路上，一片葉子也沒有。"
+      ]
+    },
+    {
+      "id": "follow-treant-green",
+      "kind": "npc",
+      "sprite": "old-treant-restored",
+      "name": "老樹人",
+      "at": [
+        30,
+        17
+      ],
+      "when": "after",
+      "talk": [
+        "「早。」老樹人說。牠一天只說這個字，早上說，晚上也說。",
+        "牠的樹枝往東邊伸得長長的，葉子最多的那一枝，指的就是去學校的路。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "carter",
+      "talk": [
+        "我的腳好了。驢子現在走過蘋果園，都走得特別慢，也不知道在想什麼。",
+        "圖我重畫了。往南那條路，我打了一個大叉叉。驢子看了一眼，好像在說：早就跟你講了。"
+      ]
+    },
+    {
+      "object": "old-stump",
+      "talk": [
+        "樹樁上綁著一條紅布，旁邊插著一塊木牌：「往南的路塌了，請走東邊。」下面還有一個蹄印，蓋得很用力。"
+      ]
+    },
+    {
+      "object": "mill-master",
+      "talk": [
+        "學校又來訂紙了，四十張。這一次，我請她讓孩子自己寫訂單。有一個字寫錯了，我沒有改。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "四月二十八日，中午剛吃飽。趕驢的人坐在路邊的石頭上，抱著右腳，嘴巴裡一直「嘶，嘶」地吸氣。驢子站在他旁邊，背上綁著兩個方方的包袱，正在吃他的帽子。",
+      "en": "The donkey man sat by the road. He held his foot.",
+      "listen": "foot",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "carter",
+      "text": "我踩到一顆蘋果，扭到腳了。蘋果是牠吐出來的。",
+      "en": "I stepped on an apple. The donkey spat it out.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "海瑟幫他看過了，骨頭好好的，不過腫得像一個饅頭，今天和明天都不可以走路。趕驢的人看看驢子背上的包袱，又看看太陽，急得想站起來，馬上又坐回去。",
+      "en": "Hather looked at his foot. He could not walk today.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "carter",
+      "expr": "sad",
+      "text": "林子另外一邊有一間學校，明天早上要考試。二十個孩子，一人兩張紙，四十張全在這裡。",
+      "en": "There is a school past the woods. They need this paper tomorrow.",
+      "listen": "school",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "他說，沒有紙，孩子們就只好像從前那樣，用樹枝在地上寫。要是考到一半下雨，寫得再對，也會流到水溝裡去。",
+      "en": "No paper? Then they must write on the ground.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "determined",
+      "text": "我去送。我走得比驢子快。",
+      "en": "I will go. I am faster than a donkey.",
+      "listen": "faster",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我帶你們去。來不及回來，就在學校睡一個晚上。",
+      "en": "I will take you. We can sleep at the school.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "你也要去，小龍當然也要去。諾拉站在門口聽，手指上還包著布。月底的字帖還差好多張，她走不開。她拿來一塊油布，把包袱多包了一層，邊邊摺得很整齊。",
+      "en": "Nora could not come. She put a cloth over the paper.",
+      "listen": "cloth",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "趕驢的人從腰帶裡抽出一張紙，在膝蓋上畫了起來。他說他不太會寫字，會寫的寫字，不會寫的畫圖。驢子靠過來看，在紙上滴了一滴口水。",
+      "en": "The man drew a map for you.",
+      "listen": "map",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "去學校的路",
+      "text": "（趕驢的人畫的。畫圈圈的地方是口水，不是湖。）\n\n紙坊　→　老樹樁\n過橋，往東走，兩公里六百公尺。樹樁很大，三個人可以坐。\n\n老樹樁　→　石墩\n往南，沿著溪走，一公里八百公尺。很平，沒有上坡。\n\n石墩　→　學校\n過小橋，兩公里九百公尺。看到煙囪就是了。\n\n【另外一條，老路】\n老樹樁往東，一公里五百公尺，到蘋果園。蘋果園到學校，三公里四百公尺，有一點上坡。平常我都走這條。冬天草枯了，走過幾次溪邊，好走。開春以後，還沒有去過學校。\n\n【驢子】\n牠認得路，走過一次就不會忘記。\n牠也很愛吃，看到什麼都想吃一口。\n牠要是不走，不要站在牠後面，也不要用力拉。先看牠的嘴巴，再看牠的腳，再看地上。我不會寫為什麼，你們看了就知道。\n\n【紙】\n怕水，怕風，怕驢子。",
+      "questions": [
+        {
+          "id": "q4-follow-the-donkey-p01-1",
+          "level": "infer",
+          "prompt": "從紙坊到學校，走溪邊比走老路近多少？",
+          "choices": [
+            "兩百公尺",
+            "一公里八百公尺",
+            "三百公尺",
+            "七公里三百公尺"
+          ],
+          "answer": 0,
+          "explanation": "溪邊是兩公里六百、一公里八百、兩公里九百，合起來七公里三百公尺。老路是兩公里六百、一公里五百、三公里四百，合起來七公里五百公尺，相差兩百公尺。"
+        },
+        {
+          "id": "q4-follow-the-donkey-p01-2",
+          "level": "infer",
+          "prompt": "趕驢的人最後一次走溪邊那條路，最可能是什麼時候？",
+          "choices": [
+            "昨天早上",
+            "夏天的時候",
+            "剛過去的冬天",
+            "他從來沒有走過"
+          ],
+          "answer": 2,
+          "explanation": "他寫「冬天草枯了，走過幾次溪邊」，又寫「開春以後，還沒有去過學校」。現在是四月底，他說的是冬天看到的樣子，後來路有沒有變，紙上沒有寫。"
+        },
+        {
+          "id": "q4-follow-the-donkey-p01-3",
+          "level": "retrieve",
+          "prompt": "驢子不肯走的時候，第一件事要做什麼？",
+          "choices": [
+            "繞到牠後面推一推",
+            "看牠的嘴巴有沒有動",
+            "拿繩子用力往前拉",
+            "先去看地上有沒有東西"
+          ],
+          "answer": 1,
+          "explanation": "紙上寫：「先看牠的嘴巴，再看牠的腳，再看地上。」站在後面和用力拉，他都說不可以。"
+        }
+      ],
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "大學徒把數字加了兩遍，用指甲在溪邊那條路上劃了一下。「走這條，」她說，「近兩百公尺，又沒有上坡。天黑以前一定到。」她伸手去拿驢子的繩子，抓到的是空氣。",
+      "en": "\"This way is shorter,\" she said. But the donkey was gone!",
+      "listen": "shorter",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "carter",
+      "text": "啊，牠聽到「學校」就先走了。學校的孩子會餵牠吃蘿蔔。",
+      "en": "It heard the word \"school\". The children give it carrots.",
+      "listen": "carrots",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你們在老樹樁旁邊追上驢子。樹樁真的好大，中間長了一圈小香菇。你們有一半的路是用跑的，大學徒的辮子掉下來一條，她用鉛筆把它插回頭上去。",
+      "en": "You caught the donkey at a big old stump.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "路在這裡分成兩邊。往南是平平的溪邊，風吹過來涼涼的。往東是一條窄窄的老路，彎進樹林裡，看不到前面。大學徒牽著繩子往南走。走了三步，繩子拉直了。",
+      "en": "The road went two ways. The girl went south. The donkey stopped.",
+      "listen": "south",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "走啊，這邊比較近。",
+      "en": "Come on. This way is shorter.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "驢子沒有動。牠的四隻腳站得開開的，像釘在地上。大學徒拿出胡蘿蔔，放在牠的鼻子前面，晃過來，晃過去。驢子連看都沒有看，兩隻耳朵往後貼，往後退了一步，又退一步。",
+      "en": "It did not look at the carrot. Its ears went back.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠連胡蘿蔔都不要耶。牠是不是生病了？",
+      "en": "It does not want the carrot! Is it sick?",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "希爾薇蹲下來，摸摸地上的草，又抬頭看看溪水。這幾天沒有下雨，溪水看起來也很安靜。「我聽不出來，」她說，「牠聽得比我們遠。」",
+      "en": "Sylvie looked at the river. It was very quiet.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "太陽已經有一點斜了。大學徒把圖攤在樹樁上，指著那兩條路給大家看，她指得很用力，紙都戳出一個小洞。",
+      "en": "The girl put the map on the stump.",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "圖上寫得很清楚。二十個孩子在等，我們不可以聽一頭驢子的話！",
+      "en": "The map is very clear. We can't listen to a donkey!",
+      "listen": "clear",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "choice",
+      "prompt": "往南，還是往東？你怎麼說？",
+      "options": [
+        {
+          "text": "「先照圖走，圖上寫的比較近。」",
+          "next": "b10"
+        },
+        {
+          "text": "「我覺得驢子有話要說。」",
+          "next": "b11"
+        }
+      ]
+    },
+    "b10": {
+      "type": "narration",
+      "text": "大學徒對你點點頭。她把圖摺好，走回來站在驢子旁邊，用很小的力氣，一下一下拉。驢子看看她，又看看你，低著頭走了一步，像一個不想起床的人。",
+      "en": "The girl was glad. The donkey walked, but very slowly.",
+      "listen": "slowly",
+      "next": "b12"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "「牠會說什麼？」大學徒問。你說你也不知道，你只是覺得，連胡蘿蔔都不看，很不像牠。大學徒看看太陽，咬著嘴唇。「我們去看一眼，」她說，「看一眼就好，不行就回來。」",
+      "en": "\"I don't know,\" you said. \"Let's take one look,\" said the girl.",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "可以去看。我走第一個，你們離我十步。我說停，就停。",
+      "en": "We can look. I go first. When I say stop, stop!",
+      "next": "b13"
+    },
+    "b13": {
+      "type": "narration",
+      "text": "你們排成一排，希爾薇在最前面，手上拿著一根長樹枝，每走幾步，就往地上戳一下。驢子走在最後面，走一步，停一下，嘆一口好長的氣。",
+      "en": "Sylvie went first with a long stick. The donkey was last.",
+      "listen": "stick",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "走了一公里八百公尺，你看見那個石墩了，方方的，站在溪邊，跟圖上畫的一樣。大學徒回過頭，對驢子揚起眉毛。「你看，」她說，「到了吧？什麼事也沒……」",
+      "en": "You saw the big stone. \"See?\" said the girl.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "停！",
+      "en": "Stop!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "希爾薇的樹枝插進草地，一直往下，往下，整根都不見了。草還是綠的，花還開著，可是草的下面是空的。她往後退，一塊跟桌子一樣大的草地，在她前面歪了一下，滑進溪裡去了。",
+      "en": "The stick went down and down. Then the ground fell into the river!",
+      "listen": "ground",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "噗通。水花噴得比人還高。你們一起往後跑，跑到樹旁邊才敢停下來。石墩還站在那裡，小橋不見了。溪水從底下，把岸邊的土一點一點挖走，從上面一點也看不出來。",
+      "en": "The little bridge was gone. The river had cut the bank.",
+      "listen": "bridge",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "surprised",
+      "text": "剛才那邊！我本來想去那邊摘花的！",
+      "en": "I wanted to pick flowers there!",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "大學徒站著，手上還抓著那張圖。圖上寫：「很平，沒有上坡。」真的很平。她本來想用跑的，要不是希爾薇叫大家離十步，她已經站在那塊草地上了。她的手抖得紙沙沙響。",
+      "en": "The girl's hands were shaking.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "sad",
+      "text": "圖沒有寫錯。……是溪自己改的。",
+      "en": "The map was not wrong. The river changed.",
+      "listen": "changed",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "冬天還好好的，春天水大，路就變了。所以我們要用眼睛再看一次。",
+      "en": "It was fine in winter. In spring the water is strong.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "希爾薇撕下一條紅布，遠遠地綁在兩棵樹中間，攔住往南的路。後面的人走到這裡，就會先停下來。大學徒走到驢子旁邊，站了一下，把那根胡蘿蔔放在手心，伸過去。",
+      "en": "Sylvie tied a red cloth between two trees.",
+      "listen": "red",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "對不起。你剛剛就知道了，對不對？",
+      "en": "I am sorry. You knew, didn't you?",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "驢子一口就把胡蘿蔔吃掉了，連她的袖子也咬了一下。這一次，牠自己先轉過身，往回走，尾巴甩得好高。",
+      "en": "The donkey ate the carrot. Then it turned around.",
+      "next": "c12"
+    },
+    "c12": {
+      "type": "narration",
+      "text": "回到老樹樁，太陽又低了一點。你們在石墩那邊白走了一趟，去一公里八百公尺，回來也是一公里八百公尺。大學徒把繩子放鬆，讓驢子走在最前面。「你帶路，」她說。",
+      "en": "Back at the stump, the girl said, \"You lead the way.\"",
+      "listen": "lead",
+      "next": "c13"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "老路彎彎曲曲，兩旁都是樹。驢子走得很快，哪裡有石頭，哪裡有水坑，牠都先繞過去。走了一公里五百公尺，樹林打開了，前面是一大片蘋果園，白白粉粉的花開得滿滿的。然後，驢子停下來了。",
+      "en": "Then you came to many apple trees. The donkey stopped again!",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "narration",
+      "text": "大學徒馬上舉起手。「停！」她喊，「大家都不要動！」三個人站得直直的。小龍一隻腳還抬在空中，慢慢放下來，放在自己的另外一隻腳上。",
+      "en": "\"Stop!\" said the girl. Nobody moved.",
+      "listen": "moved",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "這次我聽牠的。前面一定有事。你們看，牠一步都不肯走！",
+      "en": "This time I will listen. Something is wrong!",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "你們等了好久。希爾薇去前面看，地很硬。她去左邊看，沒有水。她去右邊看，也沒有野獸。太陽又往下掉了一點。大學徒還是不敢動，連蚊子停在她的鼻子上，她都只用吹的。",
+      "en": "You waited and waited. Sylvie found nothing.",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "narration",
+      "text": "你想起趕驢的人寫的：先看牠的嘴巴，再看牠的腳，再看地上。你拿出紙筆，把兩次停下來的樣子，一樣一樣寫在一起。",
+      "en": "You wrote about the two stops.",
+      "listen": "wrote",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "title": "驢子停下來的紀錄",
+      "text": "【第一次，在老樹樁】\n頭：抬得高高的。\n嘴巴：閉著。胡蘿蔔在鼻子前面，不吃，也不看。\n耳朵：往後貼。\n腳：站得開開的，後來往後退了兩步。\n眼睛：一直看著南邊的路。\n後來怎麼了：岸邊塌下去，小橋也不見了。\n\n【第二次，在蘋果園】\n頭：靠在籬笆上。\n嘴巴：一直在動，嘴邊有一片白白的東西。\n耳朵：一隻往前，一隻往旁邊，很輕鬆的樣子。\n腳：沒有後退。左前腳還往籬笆那邊偷偷挪了一小步。\n眼睛：半閉著。\n後來怎麼了：還不知道。\n\n【希爾薇看到的】\n第二次停下來的地方，地很硬，用樹枝戳不下去。前面沒有水，也沒有塌。\n\n【小龍聞到的】\n第一次：泥巴的味道，溼溼的，很新。\n第二次：花的味道，很甜。驢子的嘴巴也是花的味道。\n\n【大學徒說的】\n牠兩次都不走，所以兩次都一樣危險。",
+      "questions": [
+        {
+          "id": "q4-follow-the-donkey-p02-1",
+          "level": "infer",
+          "prompt": "第二次，驢子為什麼停下來？",
+          "choices": [
+            "牠聞到新的泥巴味",
+            "牠走太久，腳受傷了",
+            "牠怕籬笆後面有野獸",
+            "牠在吃籬笆那邊的花"
+          ],
+          "answer": 3,
+          "explanation": "牠的嘴巴「一直在動」，嘴邊有白白的東西，小龍也聞到「驢子的嘴巴也是花的味道」。"
+        },
+        {
+          "id": "q4-follow-the-donkey-p02-2",
+          "level": "infer",
+          "prompt": "哪一個地方最能看出，兩次停下來的原因不一樣？",
+          "choices": [
+            "一次停在樹樁旁邊，一次停在果園旁邊",
+            "一次往後退，一次往籬笆挪",
+            "兩次都有大學徒在旁邊牽著繩子",
+            "第一次天還很亮，第二次天快要黑了"
+          ],
+          "answer": 1,
+          "explanation": "害怕的時候，牠連胡蘿蔔都不看，一直後退。嘴饞的時候，牠的嘴巴在吃，腳還往好吃的那邊挪。"
+        },
+        {
+          "id": "q4-follow-the-donkey-p02-3",
+          "level": "interpret",
+          "prompt": "大學徒說「兩次都一樣危險」，她漏掉了什麼？",
+          "choices": [
+            "她忘記自己已經走了多遠的路",
+            "她不知道驢子也會停下來休息",
+            "她沒有看牠停下來的樣子",
+            "她沒有聽到希爾薇叫大家停下來"
+          ],
+          "answer": 2,
+          "explanation": "兩次都是「不走」，可是嘴巴、耳朵和腳都不一樣，希爾薇也看過了，第二次的地很硬。"
+        }
+      ],
+      "next": "v01"
+    },
+    "v01": {
+      "type": "testify",
+      "speaker": "girl",
+      "prompt": "大學徒還是不敢動。她說的話，有一句跟紀錄不一樣，拿給她看。",
+      "claims": [
+        {
+          "text": "第一次，牠連胡蘿蔔都不看。"
+        },
+        {
+          "text": "這一次牠也很害怕，怕得一動也不敢動。",
+          "evidence": "mouth",
+          "reply": "嘴巴在動？嘴邊還有白白的……那是蘋果花！牠在吃點心！"
+        },
+        {
+          "text": "希爾薇看過了，前面沒有水。"
+        }
+      ],
+      "evidence": [
+        {
+          "id": "mud",
+          "title": "小龍聞到的",
+          "quote": "泥巴的味道，溼溼的，很新。"
+        },
+        {
+          "id": "mouth",
+          "title": "第二次的嘴巴",
+          "quote": "一直在動，嘴邊有一片白白的東西。"
+        },
+        {
+          "id": "step",
+          "title": "第一次的腳",
+          "quote": "站得開開的，後來往後退了兩步。"
+        }
+      ],
+      "next": "c18"
+    },
+    "c18": {
+      "type": "narration",
+      "text": "驢子把頭轉過來。牠的嘴巴鼓鼓的，頭上，耳朵上，背上，全部都是花瓣，像一頭剛剛結完婚的驢子。牠看看你們，又把頭伸進籬笆裡去了。",
+      "en": "The donkey's head was full of flowers!",
+      "listen": "flowers",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我站了那麼久！蚊子咬了我三個包！你在吃花！",
+      "en": "I stood here so long! And you were eating flowers!",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "果園的主人聽到聲音，提著籃子走過來。大學徒彎下腰，說了三次對不起。主人看看那根光光的樹枝，擺擺手，說那一枝本來就要剪，花太多了，蘋果會長不大。他還多給驢子一把草。",
+      "en": "The farmer was not angry. He gave the donkey some grass.",
+      "listen": "farmer",
+      "next": "c21"
+    },
+    "c21": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "我第一次不聽你的，錯了。第二次全部聽你的，也錯了。那我到底要聽誰的？",
+      "en": "First I didn't listen. Then I listened too much. What should I do?",
+      "next": "c22"
+    },
+    "c22": {
+      "type": "choice",
+      "prompt": "你怎麼回答大學徒？",
+      "options": [
+        {
+          "text": "「聽牠說，也自己看一看。」",
+          "next": "c23"
+        },
+        {
+          "text": "「看牠的嘴巴有沒有在吃。」",
+          "next": "c24"
+        }
+      ]
+    },
+    "c23": {
+      "type": "narration",
+      "text": "大學徒把這句話念了一遍，伸手把驢子頭上的花瓣拿掉。「自己看，」她說，「好，我看到了，你的牙齒上還有兩片。」",
+      "en": "\"Listen, and look, too,\" the girl said.",
+      "next": "c25"
+    },
+    "c24": {
+      "type": "narration",
+      "text": "大學徒彎下腰，很認真地看驢子的嘴巴。驢子也很認真地看她，然後打了一個嗝，噴了她一臉花瓣。她說她知道了，她以後會站遠一點看。",
+      "en": "The donkey blew flowers on her face!",
+      "next": "c25"
+    },
+    "c25": {
+      "type": "narration",
+      "text": "你們又上路了。還有三公里四百公尺，太陽已經碰到山頂了。大學徒點起提燈，走在驢子的旁邊。小龍追著驢子掉下來的花瓣跑，一片一片撿，說要拿來做床。",
+      "en": "It was late now. The girl lit the lamp.",
+      "listen": "lamp",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "樹林愈來愈暗，路也愈來愈細。走到一個路口，驢子又停下來了。你們三個人一起彎下腰，先看牠的嘴巴。嘴巴閉著。再看牠的腳。牠往後退了一步。",
+      "en": "The donkey stopped again. You all looked at its mouth.",
+      "listen": "mouth",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "都到我後面來。",
+      "en": "Everyone, behind me.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "路的中間站著一棵樹，沒有葉子，連一個芽也沒有，樹枝縮得緊緊的，像一個人抱著自己的手。大學徒把提燈舉高，光照在驢子的背上。油布鬆開了一角，露出裡面白白的紙。",
+      "en": "A big tree stood on the road. It had no leaves.",
+      "listen": "leaves",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "old-treant-blank",
+      "expr": "surprised",
+      "text": "雪！又下雪了！我就知道，冬天還沒有過完！",
+      "en": "Snow! It is still winter!",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "樹根從土裡拔出來，發出咔啦咔啦的聲音。樹枝往下彎，想把那四十張白白的紙全部掃掉。牠身上刻的字都不見了，只要看到白白的東西，牠就想躲回去睡覺。",
+      "en": "The tree tried to push the white paper away.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "determined",
+      "text": "牠是失名者！你抱好紙，站在我的盾後面念！",
+      "en": "It lost its name! Stay behind my shield and read!",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "battle",
+      "foe": "old-treant",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "「冬眠一季，逢春發芽。」你念完，樹枝停在驢子的頭上，離那兩個包袱只有一根手指頭遠。老樹人把樹枝收回去，低下頭，樹皮皺成一張很不好意思的臉。",
+      "en": "You read its name. The branches stopped.",
+      "listen": "branches",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "old-treant-restored",
+      "text": "逢春發芽……那是春天的事。你們不要騙我，我每一次問，都沒有人回答。",
+      "en": "Spring? Don't lie to me. I always ask, but nobody answers.",
+      "listen": "answers",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "牠說，牠站在這裡，路上的人都低著頭趕路。牠只好用看的。看見白白的羊毛，牠以為是雪。看見人家晒的被子，牠也以為是雪。牠每看到一次，就再睡一次。",
+      "en": "It saw white sheep. It saw white beds. It always thought of snow.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "choice",
+      "prompt": "要怎麼告訴牠，現在真的是春天？",
+      "options": [
+        {
+          "text": "「你摸摸看，這是紙，不冰。」",
+          "next": "d12"
+        },
+        {
+          "text": "「你聞聞看驢子的頭。」",
+          "next": "d13"
+        }
+      ]
+    },
+    "d12": {
+      "type": "narration",
+      "text": "你把一張紙舉到牠的樹枝前面。牠用最細的一根樹枝碰了一下，縮回去，又碰了一下。不冰，也不會化掉。可是牠還是不相信，牠說，那也可能是很乾的雪。這時候，小龍跑過來了。",
+      "en": "It touched the paper. The paper was not cold.",
+      "next": "d14"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "驢子的頭上還有好多花瓣。老樹人彎下來聞，聞得太用力，有一片黏在牠的鼻子上，怎麼吹都吹不掉。小龍從後面擠過來，喊著牠也有，牠還有更多。",
+      "en": "The tree smelled the donkey's head. A flower stuck to its nose!",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "narration",
+      "text": "小龍把牠撿了一路的花瓣，全部倒在老樹人的腳邊。那是牠本來要做床的。白白粉粉的一堆，軟軟的，香香的，風一吹，有幾片黏在樹皮上。",
+      "en": "The dragon gave all its flowers to the tree.",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "你看，這種白白的，是香的。冬天才沒有這種。",
+      "en": "Look. This white is sweet. Winter does not have this.",
+      "listen": "sweet",
+      "next": "d16"
+    },
+    "d16": {
+      "type": "narration",
+      "text": "老樹人沒有說話。你聽見一個小小的聲音，啵。大學徒把提燈舉高，你看見最上面那一枝，冒出一個綠色的小點。啵，啵，啵，一個接著一個，跟著光一路往下跑。",
+      "en": "Pop! You saw one small green spot. Then there were many.",
+      "listen": "green",
+      "next": "d17"
+    },
+    "d17": {
+      "type": "line",
+      "speaker": "old-treant-restored",
+      "expr": "smile",
+      "text": "……早。",
+      "en": "...Good morning.",
+      "next": "d18"
+    },
+    "d18": {
+      "type": "narration",
+      "text": "天已經全部黑了，大家還是跟牠說了早。牠往旁邊挪了三步，讓出路來，伸出一根長長的樹枝，指著東邊。那個方向，有一扇小小的窗戶亮著。",
+      "en": "It showed you the way. You saw a light.",
+      "listen": "light",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "窗戶裡的人",
+      "text": "學校只有一間房間，一塊黑板，還有一根冒煙的煙囪。\n\n門打開，一個很瘦的老阿嬤拿著蠟燭站在那裡。她先數人，一，二，三。再數龍，一。再數驢子，一。數完了才說：「外面冷，都進來。驢子也進來，牠每次都自己進來。」\n\n她是瑪蓮老師，今年七十一歲。她把紙一張一張拿出來，放在燈下看。四十張，一張也沒有少，一張也沒有溼。看到最後一張，她用手指摸了一下，那裡有一個小洞，用細線縫得很整齊。\n\n「這是誰縫的？」她問。\n\n「我縫的，」大學徒說，「我們師傅教的。」\n\n「你們師傅，」老師慢慢地說，「是不是常常忘記把刀放下來？」\n\n大家都愣住了。她笑起來，說四十一年前，她去紙坊買紙，有個十五歲的孩子出來幫她包。他送她到門口，她走到轉彎的地方回頭看，他還站在那裡，手上拿著刀，忘了放下來。\n\n你想起羊的背上有一封信。師傅說過，信本來是寄給老師的，老師把它轉給了紙坊，自己就再也沒有看過。\n\n你把手放在膝蓋上，一個字一個字，背給她聽。\n\n「老師好。我現在在鎮上，替人寫信。弟弟和妹妹，都有鞋子穿了。」\n\n蠟燭的火動了一下。瑪蓮老師把眼鏡拿下來，擦了很久。\n\n「寫這封信的孩子，八歲的時候把自己的名字寫錯，哭了一個中午。」她說，「我跟他說，沒關係，明天的你，會寫對。」",
+      "glossary": [
+        {
+          "word": "轉給",
+          "meaning": "自己收到以後，再交給另外一個人"
+        }
+      ],
+      "next": "d19"
+    },
+    "d19": {
+      "type": "narration",
+      "text": "那天晚上，你們睡在教室的地板上，蓋著老師的大衣。驢子睡在黑板的前面，尾巴把昨天寫的字擦掉了一半。大學徒翻來翻去，忽然坐起來，問你今天一共走了多遠。",
+      "en": "That night you slept on the school floor.",
+      "next": "d20"
+    },
+    "d20": {
+      "type": "choice",
+      "prompt": "去樹樁兩公里六百公尺。石墩來回各一公里八百公尺。再到果園一公里五百公尺，到學校三公里四百公尺。一共走了多遠？",
+      "options": [
+        {
+          "text": "七公里五百公尺",
+          "next": "d21"
+        },
+        {
+          "text": "九公里三百公尺",
+          "next": "d22"
+        },
+        {
+          "text": "十一公里一百公尺",
+          "next": "d23"
+        }
+      ]
+    },
+    "d21": {
+      "type": "narration",
+      "text": "「那是沒有走錯路的人。」大學徒說。你把去石墩和回來的路也加上去，多了三公里六百公尺，一共是十一公里一百公尺。難怪腳那麼痠。",
+      "en": "You forgot the wrong way. It was eleven kilometers!",
+      "next": "d24"
+    },
+    "d22": {
+      "type": "narration",
+      "text": "「我們有走回來喔。」大學徒說。你只算了去石墩的路，忘了還要走回來，再加一公里八百公尺，一共是十一公里一百公尺。難怪腳那麼痠。",
+      "en": "You forgot the way back. It was eleven kilometers!",
+      "next": "d24"
+    },
+    "d23": {
+      "type": "narration",
+      "text": "「我為了少走兩百公尺，」大學徒躺回去，看著屋頂，「多走了三公里六百公尺。」她把大衣拉起來蓋住臉。大衣底下傳出聲音：「不可以告訴小學徒。」",
+      "en": "\"Don't tell the small boy,\" she said from under her coat.",
+      "listen": "coat",
+      "next": "d24"
+    },
+    "d24": {
+      "type": "narration",
+      "text": "第二天早上，二十個孩子從山坡上跑下來，先跟驢子說早安，才跟老師說早安。瑪蓮老師說，考試以前，要先請送紙來的人把昨天的路畫給大家看。大學徒走到黑板前面，把粉筆握得好緊。",
+      "en": "The next morning, twenty children came. Marlen asked the big girl to draw your way.",
+      "next": "o01"
+    },
+    "p03": {
+      "type": "passage",
+      "title": "瑪蓮老師的考試",
+      "text": "（寫在黑板上，就在路線圖的旁邊，每個人自己抄。）\n\n一、今天的紙是誰送來的？請把他們寫下來，不可以漏掉驢子。\n\n二、我們班有二十個人，一個人發兩張紙，一共發了五十張。發完以後，如果一人再發一張，還要多少張？\n\n三、從紙坊到學校，有兩條路，你們剛才都聽過了。請寫一段話，告訴下一次送紙的人，應該走哪一條，為什麼。寫得讓沒有去過的人也看得懂。\n\n四、你今天的字，跟去年的字放在一起，有哪裡不一樣？\n\n【黑板旁邊，孩子們舉手說的話，老師都記下來】\n最前面的女孩：「老師，要寫驢子的名字嗎？」\n窗邊的男孩：「第二題怪怪的，二十個人，一個人兩張，應該是四十張。」\n後面的男孩：「老師寫的，怎麼會錯？我照抄了。」\n窗邊的男孩：「可是我數過了，真的是四十張。」\n\n【老師寫在最下面，用紅色的粉筆】\n窗邊的，加一顆星星。後面的，下次要數一數。我每一次都會放一個錯的進去，看看誰敢跟我說。這一次，花了不到喝一杯茶的時間。",
+      "questions": [
+        {
+          "id": "q4-follow-the-donkey-p03-1",
+          "level": "retrieve",
+          "prompt": "老師為什麼要在第二題寫一個錯的數字？",
+          "choices": [
+            "她年紀大了，會算錯",
+            "她想看誰敢跟她說",
+            "她想多訂十張紙",
+            "她不小心抄錯了別人的字"
+          ],
+          "answer": 1,
+          "explanation": "老師用紅色粉筆寫：「我每一次都會放一個錯的進去，看看誰敢跟我說。」"
+        },
+        {
+          "id": "q4-follow-the-donkey-p03-2",
+          "level": "infer",
+          "prompt": "後面的男孩，跟在老樹樁的大學徒有什麼地方很像？",
+          "choices": [
+            "都想第一個寫完、第一個走到",
+            "都很怕被老師罵",
+            "都很喜歡這頭驢子",
+            "都覺得寫下來的東西不會錯"
+          ],
+          "answer": 3,
+          "explanation": "男孩說：「老師寫的，怎麼會錯？」大學徒說：「圖上寫得很清楚。」兩個人都相信寫好的字，沒有先去數、去看。"
+        },
+        {
+          "id": "q4-follow-the-donkey-p03-3",
+          "level": "infer",
+          "prompt": "第三題，要怎麼寫，下一次送紙的人才最用得到？",
+          "choices": [
+            "走老路，溪邊的橋塌了",
+            "走溪邊，近兩百公尺",
+            "兩條都可以，看你喜歡",
+            "跟著驢子走，牠停就停"
+          ],
+          "answer": 0,
+          "explanation": "往南的岸邊塌了，小橋也不見了，所以要走老路，還要寫出為什麼。光寫「跟著驢子」，牠停下來也可能只是在吃花。"
+        }
+      ],
+      "next": "d26"
+    },
+    "d25": {
+      "type": "narration",
+      "text": "大學徒把兩條路都畫了，塌掉的岸邊畫了，連自己走錯的那一段也畫了。講完，紙發下去，一人兩張。教室裡安靜下來，只聽到筆的聲音，還有驢子吃蘿蔔的聲音。",
+      "en": "She drew the wrong way, too. Then each child got two pieces of paper.",
+      "next": "p03"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "大學徒要在黑板上畫昨天的路。照走過的先後排好。",
+      "items": [
+        "過橋，走到老樹樁，驢子不肯往南",
+        "走到石墩，岸邊塌了",
+        "走回老樹樁，換驢子帶路",
+        "到了蘋果園，驢子停下來吃花",
+        "路口的老樹人醒過來，指路給大家"
+      ],
+      "hint": "記得，有一個地方你們經過了兩次",
+      "explanation": "從紙坊到老樹樁，先往南走到石墩，再走回老樹樁，然後往東到蘋果園，最後才遇到老樹人。老樹樁經過了兩次。",
+      "next": "d25"
+    },
+    "d26": {
+      "type": "narration",
+      "text": "考試的時候，大學徒趴在窗戶外面看，看到第二題，也跟著小聲數了一遍。要回去了，瑪蓮老師送你們到門口，從圍裙口袋拿出一個小布包，打開來，裡面是兩枚銅板，很舊，邊邊都磨圓了。",
+      "en": "After the test, Marlen gave you two old coins.",
+      "listen": "coins",
+      "next": "d27"
+    },
+    "d27": {
+      "type": "line",
+      "speaker": "teacher-marlen",
+      "text": "四十一年前，我買紙，數了三遍，就是差兩枚。那個孩子收了錢，看都沒看，跟我說：「剛剛好。」",
+      "en": "I did not have enough. The boy said, \"It is just right.\"",
+      "next": "d28"
+    },
+    "d28": {
+      "type": "line",
+      "speaker": "teacher-marlen",
+      "text": "我一直想還。可是每次存到兩枚，就有別的孩子也差兩枚。……這兩枚，請你一定要拿給他。",
+      "en": "I always wanted to pay him back. Please give him these.",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "你們走老路回來，沒有走錯，也沒有人站著等驢子吃花。大學徒先把牠的嘴巴用胡蘿蔔塞滿了，才走過蘋果園。趕驢的人坐在門口等，看見驢子，比看見你們還高興。",
+      "en": "You came home on the old road. Nobody got lost.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "carter",
+      "text": "牠乖不乖？有沒有亂吃東西？",
+      "en": "Was it good? Did it eat anything bad?",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "大學徒說牠很乖，說完，一片花瓣從驢子的耳朵裡掉出來。你走進紙坊，師傅正在磨刀。你把手打開，兩枚銅板躺在手心，被你握得熱熱的。",
+      "en": "You opened your hand. The master saw the two coins.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "這是什麼？",
+      "en": "What is this?",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "你說，瑪蓮老師請你帶回來的，她說她數了三遍，那一次真的差兩枚。師傅的刀停下來了。他把手擦乾淨，拿起銅板，翻過來看，又翻過去看，看了很久。",
+      "en": "\"Marlen gave them to me,\" you said. \"They are for you.\"",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "mill-master",
+      "expr": "surprised",
+      "text": "她知道啊？",
+      "en": "She knew?",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "narration",
+      "text": "小學徒跑過來，問師傅在看什麼。師傅把那年的事又說了一次：他的師傅問錢怎麼少了兩枚，他說，掉到溪裡去了。這是他這輩子對師傅說過的，唯一一句謊話。",
+      "en": "Long ago, he told his own master a lie.",
+      "listen": "lie",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "那你師傅有相信嗎？",
+      "en": "Did he believe you?",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "他說，那條溪好貴。",
+      "en": "He said, \"That is an expensive stream.\"",
+      "next": "e10"
+    },
+    "e10": {
+      "type": "narration",
+      "text": "師傅站起來，走到外面去。大家跟在他後面，連趕驢的人也扶著班森，單腳跳過來。師傅站在溪邊，看了看水，把手伸出去，張開。噗通，噗通。兩個小小的水花，一下子就不見了。",
+      "en": "He walked to the river. He dropped the two coins into the water.",
+      "listen": "dropped",
+      "next": "e11"
+    },
+    "e11": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "expr": "surprised",
+      "text": "師傅！那是錢！你幹嘛丟掉！",
+      "en": "Master! That was money!",
+      "next": "e12"
+    },
+    "e12": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "掉到溪裡了。……好了，這樣就沒有騙他了。",
+      "en": "They fell into the river. Now it is true.",
+      "listen": "true",
+      "next": "e13"
+    },
+    "e13": {
+      "type": "narration",
+      "text": "師傅拍拍手，走回去繼續磨刀。小學徒指著水花不見的地方，問海瑟可不可以下去撈。海瑟說不可以，那是師傅的師傅的錢。",
+      "en": "The boy wanted the coins. Hather said no.",
+      "next": "e14"
+    },
+    "e14": {
+      "type": "narration",
+      "text": "晚上，大學徒在燈下幫趕驢的人重新畫圖。溪邊那條路，她打了一個大叉叉。蘋果園的旁邊，她畫了一個驢子的頭，寫上：「牠在這裡會停。沒事，牠在吃花。」",
+      "en": "She drew a new map. It said, \"The donkey stops here. It is eating flowers.\"",
+      "next": "e15"
+    },
+    "e15": {
+      "type": "narration",
+      "text": "她畫完了，拿去給驢子看。驢子聞一聞，咬掉了一個角。大學徒看看牠的嘴巴，再看看牠的腳，點點頭。「嘴饞。」她說，又拿出一張新的紙。",
+      "en": "The donkey bit the map. \"Hungry,\" she said.",
+      "listen": "bit",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "two-coins-in-the-stream",
+      "title": "兩枚銅板真的掉進溪裡了",
+      "entry": "我們去學校送四十張紙。驢子不肯走溪邊，我們沒有聽，結果岸邊塌了。第二次牠停下來，我們聽了，牠在吃花。老樹人看到花，才知道春天來了。瑪蓮老師還了兩枚銅板，師傅拿到溪邊丟下去，說這樣就沒有騙他的師傅了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        }
+      ]
+    }
+  }
+}

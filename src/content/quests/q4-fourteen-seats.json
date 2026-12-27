@@ -1,0 +1,57 @@
+{
+  "questId": "q4-fourteen-seats",
+  "title": "老兵的十四塊石頭坐滿了",
+  "curriculum": ["綜 Bb-II-2"],
+  "grade": 4,
+  "thread": "daily",
+  "status": "published",
+  "zone": "old-ferry",
+  "giver": "補靴子的老兵",
+  "note": "老兵煮湯，一次就煮十四個人的份，每次都剩下半鍋。小龍數了數火堆旁邊那一圈石頭，想到一個辦法。",
+  "needs": ["done:m4-two-maps"],
+  "cast": {"boot-soldier": "補靴子的老兵", "edd": "埃德", "odette": "歐黛", "cart-dad": "趕車的爸爸", "pasture-visitor": "趕車家的女孩"},
+  "beats": [
+    {"object": "boot-soldier", "at": "a01", "until": "b01", "objective": "老兵又煮了一大鍋湯，正在看著鍋子發愁。去問他怎麼了"},
+    {"object": "edd", "at": "b01", "until": "c01", "objective": "要把十四塊石頭坐滿。先去請埃德，看他肯不肯下船"},
+    {"object": "odette", "at": "c01", "until": "d01", "objective": "歐黛剛睡醒，提著燈站在河床東邊。去請她一起吃晚餐"},
+    {"object": "soldier-fire", "at": "d01", "objective": "天快黑了，湯也好了。回到火堆旁邊，數數看坐了幾塊石頭"}
+  ],
+  "adds": [
+
+  ],
+  "changes": [
+    {"object": "soldier-fire", "talk": ["大鍋洗得乾乾淨淨，倒扣在石頭上。十四塊石頭排成一圈，最邊邊那塊上面，鋪了一小把乾草。"]},
+    {"object": "boot-soldier", "talk": ["……昨天，十四。……我算過了，沒有錯。蛋也算。", "雞今天又坐在那塊石頭上。……我沒有趕牠。"]},
+    {"object": "edd", "talk": ["昨天的湯真好喝。我只坐了一下，船就在旁邊，我有一直看著它。"]},
+    {"object": "odette", "talk": ["我分到一片蛋。……好薄，拿起來看得見太陽。我捨不得吃，看到你們都吃完了才吃。"]},
+    {"object": "pasture-visitor", "talk": ["生蛋的是最小的那隻！牠以前從來沒有生過蛋，牠一定是覺得少一個人很可惜！"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "八月十一日傍晚，老兵的大鍋又咕嘟咕嘟響了。他一次就煮十四個人的份，少一把豆子他都不會煮。昨天煮好了，他自己喝兩碗，你們幫忙喝三碗，小龍喝四碗，鍋子裡還有好多。", "en": "The old man makes soup for fourteen people. He cannot make less. Yesterday you all drank a lot, but there was still so much soup.", "listen": "soup", "next": "a02"},
+    "a02": {"type": "line", "speaker": "boot-soldier", "text": "……今天，又會剩。明天，煮滾了再喝。後天，再煮滾一次。", "en": "There will be too much again. I must cook it again tomorrow. And again the next day.", "next": "a03"},
+    "a03": {"type": "line", "speaker": "dragon", "expr": "excited", "text": "不是湯太多，是人太少！這裡有十四塊石頭，把它坐滿就好了！", "en": "There is not too much soup! There are not enough people! You have fourteen stones. We can fill them all!", "next": "a04"},
+    "a04": {"type": "narration", "text": "老兵拿著湯匙，看著那一圈石頭。他說這裡沒有那麼多人。不過他沒有說不要，還把鍋蓋翻過來，讓你看上面寫的字，請你先幫他確定一下，豆子有沒有放夠。", "en": "The old man looks at the stones. He does not say no. He shows you the words on the pot lid. \"Read it,\" he says. \"Did I put in enough beans?\"", "next": "p01"},
+    "p01": {"type": "passage", "title": "鍋蓋上的字", "text": "十四個人的湯。\n\n豆子，十四把。用自己的手抓。手大手小都沒有關係，抓的時候要想著一個人，抓一把，想一個。\n鹹肉，七塊，切一半。切不一樣大，大的給說不餓的人。\n水，加到第三顆釘子。\n不要一直掀鍋蓋。掀一次，要多等一會兒。\n\n【盛湯】\n第一碗，給手最冰的。\n有人說吃飽了，先看他的碗。碗是乾的，就是客氣。\n有人說等一下再吃，幫他蓋著，不要倒回去。他等一下真的會吃。\n有人吃得很快，不要笑他，再給他一碗。他可能很久沒有坐下來吃東西了。\n剛來的人不知道要坐哪裡，跟他說，你旁邊那塊石頭是空的。\n最後一碗，煮湯的人喝。\n\n【常常有人問我的】\n可不可以少煮一點？不可以。少煮了，就會有人說他剛好不餓。\n剩下來怎麼辦？明天煮滾了再喝。\n\n【底下補的，字比較新】\n最後一碗常常沒有。\n這樣很好。", "questions": [{"id": "q4-fourteen-seats-p01-1", "level": "infer", "prompt": "「大的給說不餓的人」，為什麼要這樣分？", "choices": ["他們牙齒好，咬得動大塊的肉", "他們說不餓，可能只是客氣", "他們等一下還要做很重的工作", "他們會把肉分給旁邊的人吃"], "answer": 1, "explanation": "後面寫「有人說吃飽了，先看他的碗。碗是乾的，就是客氣」。嘴上說不餓的人，不一定真的不餓。"}, {"id": "q4-fourteen-seats-p01-2", "level": "interpret", "prompt": "煮湯的人自己常常喝不到，他為什麼還寫「這樣很好」？", "choices": ["他煮得太累，已經喝不下了", "鍋子空空的，洗起來比較快", "大家都吃到了，他就很高興", "他想把鹹肉留給自己吃"], "answer": 2, "explanation": "「最後一碗常常沒有」，就是前面的人把湯都喝完了。大家都吃到了，他就覺得很好。"}], "next": "b01"},
+    "b01": {"type": "narration", "text": "埃德正在划船。你站在草地上跟他說，老兵請大家喝湯，只要坐在石頭上就可以，不用做別的事。埃德很想去，可是他說，船上不能沒有人，他要先把這一趟划完，不然船會停在河中間。", "en": "Edd is rowing. \"Please come and have some soup,\" you say. Edd wants to come. But first, he must finish this trip.", "next": "b02"},
+    "b02": {"type": "choice", "prompt": "他還有十二下要划。你要怎麼等他？", "options": [{"text": "坐上船，幫他數完剩下的十二下", "next": "b03"}, {"text": "先敲一下鐘，跟他說等一下見", "next": "b04"}]},
+    "b03": {"type": "narration", "text": "你坐在船頭數，一，二，三。數到十二，埃德把船綁好，打了兩個結，還拍拍船身，叫它乖乖在這裡等。他走上岸的時候，走了幾步就回頭看一次，怕船自己漂走。", "en": "You sit in the boat and count to twelve. Edd ties the boat with two knots. \"Wait here,\" he tells it. Then he comes with you.", "next": "b05"},
+    "b04": {"type": "narration", "text": "你敲了一下鐘，埃德馬上坐直，划得比平常快一點點。他後來自己走過來了，走幾步就回頭看一次。他說船綁了兩個結，還請它乖乖在那裡等，應該不會漂走。", "en": "You ring the bell. Edd rows a little faster. Soon he walks over to you. \"I tied two knots,\" he says. \"I hope my boat will wait for me.\"", "next": "b05"},
+    "b05": {"type": "narration", "text": "芬恩也在旁邊。他正在擦水壺，一聽見有湯，馬上問要多少錢。你說不用錢。他把水壺放下，又問，那要買什麼才送湯？你說什麼都不用買。芬恩站在那裡，他做了這麼多年生意，沒有聽過這種話。過了一會兒，趕快把攤子收起來。", "en": "\"How much is the soup?\" asks Finn. \"It is free,\" you say. \"What must I buy?\" Nothing! Finn cannot believe it. He closes his shop at once.", "listen": "free", "next": "c01"},
+    "c01": {"type": "narration", "text": "歐黛說她吃過早餐了。天快要黑了，可是她晚上才工作，所以剛剛那一頓真的是早餐。小龍說那太好了，湯可以當她的午餐。她說不出哪裡不對，就把燈交給希爾薇拿，跟你們走了。", "en": "Odette says, \"I just had breakfast.\" She works at night, so she gets up late. \"Then this is your lunch!\" says the dragon. She comes, too.", "listen": "lunch", "next": "c02"},
+    "c02": {"type": "narration", "text": "走回去的路上，趕車的爸爸跟他女兒也加進來了。他們本來在煮豆子湯，煮焦了，正在想晚餐要吃什麼。女孩一邊走一邊扳手指，愈算臉愈皺。", "en": "On the way back, the girl and her father come, too. The girl counts everyone. She does not look happy.", "next": "c03"},
+    "c03": {"type": "line", "speaker": "pasture-visitor", "text": "你、希爾薇、小龍、埃德、歐黛、芬恩、爸爸、我，還有老兵爺爺。才九個！還少五個！", "en": "You, Sylvie, the dragon, Edd, Odette, Finn, Dad, me, and the old man. That is only nine! We need five more!", "next": "d01"},
+    "d01": {"type": "narration", "text": "大家圍著火堆坐下，離火都有兩步遠，有五塊石頭空空的。女孩跑回車子旁邊，抱了三隻雞來，一隻放一塊。雞坐得很好，比小龍還好。十二了。", "en": "Everyone sits by the fire. Five stones have no one. So the girl brings her three hens. Each hen gets a stone. Now there are twelve!", "next": "d02"},
+    "d02": {"type": "narration", "text": "拉車的老馬本來在吃草，牠看看這邊的火，看看這邊的人，自己慢慢走過來，站在第十三塊石頭後面。趕車的爸爸說牠不會坐。老兵說沒關係，站著也算。", "en": "The old cart horse walks over. It stands by the next stone. \"It cannot sit,\" says the father. \"It can stand,\" says the old man. \"Thirteen.\"", "next": "d03"},
+    "d03": {"type": "narration", "text": "只剩下最後一塊了。趕車家的大黃狗搖著尾巴跑來，可是牠一坐下，三隻雞就全部站起來，只好請牠回去顧馬車。小龍跑到草叢裡問青蛙，青蛙不肯。芬恩把他的水壺放上去，說水壺也算客人，大家都說不算。湯愈來愈涼，老兵拿起湯匙，敲了敲鍋子。", "en": "One stone is left. The yellow dog sits on it, but all the hens jump up! So the dog goes back to the cart. The dragon asks a frog. The frog says no. Finn puts a water bottle on it. \"That is not a guest!\" everyone says.", "next": "d04"},
+    "d04": {"type": "line", "speaker": "boot-soldier", "text": "……十三，夠多了。吃。", "en": "Thirteen is a lot. Eat.", "next": "d05"},
+    "d05": {"type": "narration", "text": "第一碗給手最冰的，是歐黛。埃德說他不餓，碗裡就多了一塊大的鹹肉。芬恩喝到第三碗，還在問是不是真的不用錢。大家低著頭喝湯，誰也沒有說話，只聽得見火的聲音，跟小龍的舌頭。", "en": "Odette's hands are cold, so she gets the first bowl. Edd says, \"I am not hungry.\" So he gets a big piece of meat.", "next": "d06"},
+    "d06": {"type": "narration", "text": "最小的那隻雞從牠的石頭上跳下來。牠繞過鍋子，走得遠遠的，走到最後那塊空石頭前面，跳上去，轉了一圈，坐下來。大家都停住湯匙看牠。牠坐了好久，然後站起來，拍拍翅膀，又走回自己的石頭上去了。", "en": "The smallest hen jumps down. It walks to the last stone and sits there for a long time. Then it goes back to its own stone.", "next": "d07"},
+    "d07": {"type": "narration", "text": "那塊石頭上，有一顆蛋。", "en": "On the last stone, there is an egg.", "listen": "egg", "next": "d08"},
+    "d08": {"type": "narration", "text": "老兵看著那顆蛋。他用湯匙指著，從左邊開始，一個一個數過去，數到馬，點一下頭，再指著蛋。他數完了，又從頭數一遍，嘴巴動得很慢，好像怕數錯。大家都不敢動，連馬也沒有動。", "en": "The old man counts everyone with his spoon. He counts the hens and the horse. He counts the egg. Then he counts again.", "next": "d09"},
+    "d09": {"type": "line", "speaker": "boot-soldier", "expr": "surprised", "text": "……十四。", "en": "Fourteen.", "next": "d10"},
+    "d10": {"type": "narration", "text": "他的肩膀開始抖。你以為他哭了，趕快站起來。結果他在笑，一點聲音也沒有，笑到眼淚都流出來，要扶著膝蓋才坐得住。小龍也跟著笑，笑到從石頭上掉下去，老兵馬上指著牠：「坐好，少一個了。」", "en": "His shoulders shake. Is he crying? No, he is laughing! The dragon laughs, too, and falls off his stone. \"Sit down,\" says the old man. \"Now we are thirteen!\"", "next": "d11"},
+    "d11": {"type": "narration", "text": "那天的湯喝完了。這是第一次。老兵把鍋子倒過來給大家看，裡面乾乾淨淨，一顆豆子也沒有。他自己那一碗，是從大家的碗裡一人倒一點湊出來的，剛好是滿滿的一碗。", "en": "They finish all the soup. It is the first time! The old man has no soup. Everyone gives him a little. Now his bowl is full.", "next": "d12"},
+    "d12": {"type": "narration", "text": "第二天早上，那顆蛋煮好了。他用補靴子的線，把它切成九片，一人一片，薄得看得見光。雞沒有分到。女孩說，那是牠們自己請客，不可以吃。", "en": "In the morning, the old man cooks the egg. He cuts it into nine pieces, one for each of you. They are so thin!", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "the-egg-is-fourteen", "title": "第十四個是一顆蛋", "entry": "老兵的湯每次都煮十四個人的份，每次都剩下。我們去請埃德、歐黛、芬恩和趕車的一家，只有九個。三隻雞也來坐，老馬站著，還是少一個。後來最小的雞在最後那塊石頭上生了一顆蛋，老兵數了兩遍，笑到眼淚流出來。湯第一次喝得乾乾淨淨。", "rewards": [{"kind": "coins", "amount": 10}]}
+  }
+}

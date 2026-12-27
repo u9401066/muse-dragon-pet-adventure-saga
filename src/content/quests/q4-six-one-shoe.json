@@ -1,0 +1,48 @@
+{
+  "questId": "q4-six-one-shoe",
+  "title": "六個人找一隻鞋",
+  "grade": 4,
+  "curriculum": ["社 Ba-II-1"],
+  "thread": "daily",
+  "status": "published",
+  "zone": "seven-wells",
+  "giver": "六口人家的爸爸",
+  "note": "六口人家的爸爸少了一隻鞋，單腳跳了一個早上。全家人都說看過，說的地方都不一樣。",
+  "needs": ["done:m4-easy-sums"],
+  "cast": {"four-family": "六口人家的爸爸"},
+  "beats": [
+    {"object": "four-family", "at": "a01", "until": "b01", "objective": "六口人家的爸爸單腳站在路邊。去問他怎麼了"},
+    {"object": "ss-step", "at": "b01", "objective": "鞋子走了一大圈。去他家門口的踏腳石旁邊找找看"}
+  ],
+  "adds": [
+    {"id": "ss-step", "kind": "clue", "sprite": "detail-door-bench", "name": "門口的踏腳石", "at": [28, 18], "when": "before", "talk": ["石頭上有好多溼溼的腳印，每一個都是左腳。"]},
+    {"id": "ss-board", "kind": "clue", "sprite": "detail-spare-boots", "name": "畫了腳的木板", "at": [28, 18], "when": "after", "talk": ["木板上畫著六雙腳，從大到小，誰的鞋子就放在誰的腳上。最小的那一雙，現在放的是布娃娃。", "爸爸的那一雙旁邊寫著：「溼的也放這裡。拜託。」"]}
+  ],
+  "changes": [
+    {"object": "four-family", "talk": ["鞋子兩隻都在。我現在脫鞋子，會先大聲說：「我放在這裡喔！」", "家裡有六個人幫你，東西反而很難找。……不是不好，就是很難找。"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "十月五日早上，六口人家的爸爸站在路邊，左腳穿著鞋，右腳光光的，縮在半空中。他看見你，很高興地跳過來，跳了三下，扶住井邊的小椅子喘氣。他嗓門那麼大，整條路都知道他少了一隻鞋。", "next": "a02"},
+    "a02": {"type": "line", "speaker": "four-family", "text": "有沒有看到我的鞋？右邊的！跟左邊這隻長得一樣，可是是右邊的！", "en": "Did you see my shoe? The right one! It looks like this one, but it is the right one!", "listen": "shoe", "next": "a03"},
+    "a03": {"type": "line", "speaker": "dragon", "text": "我可以幫忙聞！……我聞到了，好濃！啊，是左邊那隻。", "en": "I can smell it! ...I found it! It is so strong! Oh. That is the left one.", "next": "a04"},
+    "a04": {"type": "narration", "text": "他說，昨天下過雨，路上都是泥巴，他把溼鞋子脫在家門口，就進屋吃飯了。今天要上工，門口只剩左邊那一隻。他問了家裡每一個人，每一個人都說看過，說的地方卻沒有兩個一樣。", "next": "a05"},
+    "a05": {"type": "line", "speaker": "four-family", "text": "一隻鞋，五個地方！它是會走路嗎？再找不到，我就要跳去坑裡了！", "en": "One shoe, five places! Can it walk? If I do not find it, I must hop to work!", "next": "a06"},
+    "a06": {"type": "narration", "text": "大兒子會寫字，已經把大家的話都抄下來了。誰先開口，他就先抄誰，沒有照鞋子走過的先後。爸爸不認得字，拿著那張紙正著看，倒著看，看完遞給你，順便靠在你肩膀上休息一下腳。", "next": "p01"},
+    "p01": {"type": "passage", "title": "大兒子抄的話", "text": "【弟弟】水桶蓋子冰冰的，鞋子會感冒。我把它抱去床上，蓋好被子，還拍了幾下，它就睡著了。\n\n【媽媽】天一亮，我要去井邊提水，看見門口有一隻溼鞋子，誰踩到都會滑倒。我就拿去窗臺上晾。\n\n【最小的】「搭！」\n\n（最小的還不會說話，也不會走路，只會爬。我們問鞋子在哪裡，手指頭就一直指著外面，笑得口水都流下來。我不知道這算不算看過，先抄起來。）\n\n【妹妹】柴堆上有蜘蛛，好大一隻。鞋子會怕。我把它放到水桶的蓋子上。\n\n【我】窗臺風很大，鞋子一直晃。掉下來會打到貓。我把它放到柴堆上，那裡很穩。（我們家沒有貓。可是隔壁的貓會來。）\n\n每一個人都說，自己放的地方最好，爸爸一定找得到。", "questions": [{"id": "q4-six-one-shoe-p01-1", "level": "retrieve", "prompt": "媽媽為什麼要拿走門口的鞋子？", "choices": ["鞋子已經破了", "怕有人踩到滑倒", "怕鞋子被貓咬走", "想把鞋子洗乾淨"], "answer": 1, "explanation": "媽媽說，門口有一隻溼鞋子，「誰踩到都會滑倒」。"}, {"id": "q4-six-one-shoe-p01-2", "level": "infer", "prompt": "弟弟替鞋子蓋被子，還拍了幾下。他把鞋子當成什麼？", "choices": ["弄丟的寶物", "要送人的禮物", "需要照顧的小孩", "還沒洗的衣服"], "answer": 2, "explanation": "他說鞋子「會感冒」，抱去床上，蓋被子，拍一拍，「它就睡著了」，就像在哄小孩睡覺。"}, {"id": "q4-six-one-shoe-p01-3", "level": "interpret", "prompt": "四個人都把鞋子搬走，他們的想法有什麼地方一樣？", "choices": ["都以為這樣做比較好", "都不想讓爸爸上工", "都嫌鞋子有臭味", "都想跟爸爸開玩笑"], "answer": 0, "explanation": "媽媽怕人滑倒，其他人怕鞋子掉下來、害怕、感冒。最後還寫著，「每一個人都說，自己放的地方最好」。"}], "next": "o01"},
+    "o01": {"type": "order", "prompt": "鞋子今天早上走過哪些地方？從爸爸脫下鞋子的地方開始，照先後排好。", "items": ["家門口", "窗臺上", "柴堆上", "水桶的蓋子上", "床上的被子裡"], "explanation": "媽媽從門口拿到窗臺，哥哥從窗臺拿到柴堆，妹妹從柴堆拿到水桶蓋，弟弟再從水桶蓋抱到床上。每個人都從上一個人放的地方拿走。", "hint": "看看每個人是從哪裡把鞋子拿走的。", "next": "a07"},
+    "a07": {"type": "line", "speaker": "four-family", "text": "最後在床上！我去看過了，床上只有一條被子，裡面是空的！", "en": "The bed was the last place! But I looked there. The blanket was empty!", "listen": "empty", "next": "a08"},
+    "a08": {"type": "narration", "text": "弟弟聽見了，哇的一聲哭出來，說鞋子一定是睡醒以後自己走掉了。你再看一次那張紙。還有一個人說的話，大家都沒有當真。那個人現在坐在門口的草墊上，手指頭還是指著外面。", "next": "b01"},
+    "b01": {"type": "narration", "text": "他們家的床是鋪在地上的草墊，不用爬上爬下。你跟小龍趴下來看，地板上有兩條溼溼的線，從被子旁邊一直拖到門口，跨過門檻，停在踏腳石後面。那裡塞著一隻很大的鞋子。", "next": "b02"},
+    "b02": {"type": "narration", "text": "爸爸一個早上跳進跳出，每一次都踩這塊踏腳石。他低頭看看鞋子，鞋子離他的光腳，只有一個手掌遠。他摸摸後腦，嘴巴張開，難得沒有發出聲音。", "next": "b03"},
+    "b03": {"type": "line", "speaker": "dragon", "text": "「搭！」就是「在這裡！」最小的說對了，你們都沒有聽！", "en": "\"Da!\" means \"Here!\" The baby was right! Nobody listened!", "listen": "baby", "next": "b04"},
+    "b04": {"type": "narration", "text": "爸爸高興地把腳伸進去，又馬上縮回來。鞋子裡面有東西，軟軟的。他把鞋子拿起來看，裡面躺著一個布娃娃，蓋著一塊手帕，只露出頭。最小的一看見，就拍起手來。", "next": "b05"},
+    "b05": {"type": "narration", "text": "大兒子說，那是最小的最喜歡的娃娃，晚上沒有它就不肯睡。原來鞋子從溼的地方搬到乾的地方，又從冷的地方搬到熱的地方，最後，有人覺得它剛剛好，可以當一張床。", "next": "b06"},
+    "b06": {"type": "choice", "prompt": "爸爸單腳站著，手上拿著鞋子。鞋子裡有人在睡覺。他小聲問你，該怎麼辦？", "options": [{"text": "跟最小的換，拿別的東西當床", "next": "b07a"}, {"text": "今天先讓娃娃睡，穿別的去上工", "next": "b07b"}]},
+    "b07a": {"type": "narration", "text": "全家一起去找。帽子，最小的搖頭。湯碗，也搖頭。弟弟把自己的枕頭抱來，挖了一個洞，把娃娃放進去。最小的看了一會兒，把鞋子往爸爸那邊推過去，推不動，就用頭頂。", "next": "b08"},
+    "b07b": {"type": "narration", "text": "爸爸把鞋子放回踏腳石後面，手帕也蓋好，跟媽媽借了一隻花布鞋。那天，他左腳穿靴子，右腳穿花布鞋，站在坑口搬了一天木頭。一整天沒有人敢笑，因為他的嗓門真的很大。後來笑的是他自己。", "next": "b08"},
+    "b08": {"type": "narration", "text": "那天晚上，大兒子搬來一塊木板，叫每個人把腳放上去，用炭筆沿著邊邊畫。六雙腳，從大到小。以後誰的鞋子，就放在誰的腳上。最小的不肯站好，畫出來的腳，一隻有七個腳趾頭。", "next": "b09"},
+    "b09": {"type": "line", "speaker": "four-family", "text": "溼的也放這裡！會晃的也放這裡！怕蜘蛛的、會感冒的，通通放這裡！", "en": "Put wet shoes here! Put all shoes here! Even shoes that are afraid of spiders!", "listen": "spiders", "next": "b10"},
+    "b10": {"type": "narration", "text": "大家都說好。說完，媽媽看見地上有一頂帽子，怕被踩到，順手拿起來掛到門後面。沒多久，屋裡又傳來爸爸的聲音，大得連第五口井那邊都聽得見：「有沒有看到我的帽子？」", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "six-pairs-of-feet", "title": "門口的木板畫了六雙腳", "entry": "六口人家的爸爸少了一隻鞋，家裡每個人都說看過，地方都不一樣。我照他們說的話排先後，才知道是大家好心，一個接一個搬走的，最後被最小的拖回門口，當成娃娃的床。他一個早上跳進跳出，鞋子就在他腳邊。", "rewards": [{"kind": "coins", "amount": 10}]}
+  }
+}

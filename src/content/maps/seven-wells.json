@@ -110,7 +110,7 @@
       {"id": "mira-buckets", "kind": "clue", "sprite": "barrel", "name": "排好的水桶", "at": [1, 6], "talk": ["十個水桶從左排到右，空的放左邊，裝滿的放右邊。"]}
     ]},
     {"id": "hemm-room", "name": "赫姆的工寮", "rows": ["WWWWWWWWWWW", "WWWWWWWWWWW", "W_________W", "W_________W", "W_________W", "W_________W", "W_________W", "W_________W", "WWWWWDWWWWW"], "spawn": [5, 7], "door": [5, 8], "objects": [
-      {"id": "chalk-line", "kind": "clue", "sprite": "tally", "name": "床腳的粉筆線", "at": [2, 2], "talk": ["床腳和牆上都有粉筆畫的線，旁邊寫著日期。水淹到哪裡，線就畫到哪裡。"]},
+      {"id": "chalk-line", "kind": "clue", "sprite": "tally", "name": "床腳的粉筆線", "at": [2, 2], "talk": ["床腳和牆上都有粉筆畫的線，旁邊寫著日期。床腳那幾條是這幾天新畫的。"]},
       {"id": "hemm-bed", "kind": "clue", "sprite": "bed", "name": "墊高的床", "at": [8, 2], "size": [1, 2], "talk": ["床底下墊了四塊石頭，還有兩塊放在旁邊備用。"]},
       {"id": "hemm-desk", "kind": "clue", "sprite": "desk", "name": "記水位的桌子", "at": [4, 3], "talk": ["一本又一本的水位簿，字歪歪的，可是一天也沒有漏掉。"], "later": ["新的一頁最上面，赫姆寫了「第八口」，後面空著。"]}
     ]},

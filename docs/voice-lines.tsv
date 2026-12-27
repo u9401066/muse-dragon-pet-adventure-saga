@@ -6726,7 +6726,7 @@ m4-white-line/b01.mp3	narrator	Las was so happy. He made bread. You ate three pi
 m4-white-line/b02.mp3	narrator	The next morning, the old sailor sat by the small boat. He had a little brush and white paint. He painted the line again.
 m4-white-line/b03.mp3	narrator	You sat down, too. "What if someone must go home fast?" you asked. "What if there is no next boat? Do you still say no?"
 m4-white-line/b04.mp3	old-sailor	I still say no. Read this. Every boat with a line has this board.
-m4-white-line/b04a.mp3	cabin-boy	Rule three is true! Last year a man said, "Take six more boxes." I said no. So he did not pay me for two months.
+m4-white-line/b04a.mp3	cabin-boy	Rule three is true! Last year I worked on another boat. The man said, "Take six more boxes." I said no. So he did not pay me for two months.
 m4-white-line/b04b.mp3	cabin-boy	Then I read this board. I went and rang the bell. Everyone came, even the cooks! The man gave me my money.
 m4-white-line/b05.mp3	dragon	It says "no one". So if I get fat, I cannot get in?
 m4-white-line/b06.mp3	old-sailor	If you get fat, we take fewer potatoes.
@@ -15540,6 +15540,903 @@ q3-wind-names/b10b.mp3	elder	Little Sneeze! I will stand far away.
 q3-wind-names/b12.mp3	elder	Come back.
 q3-wind-names/b14.mp3	dragon	It is here now. Why do you say that?
 q3-wind-names/b17.mp3	elder	Not you! But stay. There is too much soup.
+q4-captains-cushion/a02.mp3	cabin-boy	It is the cushion! The captain waited for ten days! Every day, it sat on the hard floor.
+q4-captains-cushion/a05.mp3	cabin-boy	It is not here. Can you read the letter for me? I will sound angry.
+q4-captains-cushion/a07.mp3	cabin-boy	I write "I am fine" to my father, too. One time is enough. Four times means... not so fine.
+q4-captains-cushion/b02a.mp3	cabin-boy	I have two more shirts. The captain only has the floor.
+q4-captains-cushion/b02b.mp3	cabin-boy	OK. Hold this corner. The captain's head goes here. It must be soft.
+q4-captains-cushion/b04.mp3	dragon	Draw a bigger cat! This one is too small. She will think the captain is thin!
+q4-cat-on-trial/a01.mp3	narrator	The big girl read a book to the cat. The cat slept.
+q4-cat-on-trial/a02.mp3	girl	The cat gets two fish every month. Do you know how many mice it caught?
+q4-cat-on-trial/a03.mp3	narrator	The number was zero.
+q4-cat-on-trial/a04.mp3	girl	Seventy-two fish! I only got one pair of shoes.
+q4-cat-on-trial/a05.mp3	narrator	She wanted a meeting. But cats do not talk.
+q4-cat-on-trial/a06.mp3	girl	Then you speak for the cat. Find me a reason.
+q4-cat-on-trial/a07.mp3	narrator	The cat touched your leg. Then it went back to sleep.
+q4-cat-on-trial/b01.mp3	narrator	The cat jumped on the table. It sat on the book.
+q4-cat-on-trial/b02.mp3	girl	Please move a little.
+q4-cat-on-trial/b03.mp3	narrator	The cat did not move. So she said it from memory.
+q4-cat-on-trial/b04.mp3	narrator	The boy saw the cat chase a butterfly. It did not catch it.
+q4-cat-on-trial/b06.mp3	narrator	A boy counted the broken paper every month.
+q4-cat-on-trial/b07.mp3	narrator	Nobody knew. But one boy counted the broken paper.
+q4-cat-on-trial/b08.mp3	narrator	You used black beans. One bean was one piece of paper.
+q4-cat-on-trial/b09.mp3	narrator	The window broke. Then the mice came. But why?
+q4-cat-on-trial/b10.mp3	dragon	It was so cold there! I would find a warm bed.
+q4-cat-on-trial/c01.mp3	narrator	Six pairs of slippers stood in a row. The dragon sneezed.
+q4-cat-on-trial/c02.mp3	narrator	One pair was full of cat hair.
+q4-cat-on-trial/c03.mp3	girl	All winter, my slippers were warm. I thought they were good slippers.
+q4-cat-on-trial/c04.mp3	narrator	Other people remembered, too. The cat slept here in winter.
+q4-cat-on-trial/c05.mp3	narrator	After the window was fixed, her slippers were cold. Where did the cat go?
+q4-cat-on-trial/d01.mp3	narrator	The cat was still on the book. The meeting went on.
+q4-cat-on-trial/d02.mp3	girl	The mice were afraid. So the cat works when it sleeps!
+q4-cat-on-trial/d03.mp3	narrator	The master said, "The cat can keep its fish."
+q4-cat-on-trial/d05.mp3	narrator	She wrote, "The cat's job is to sleep."
+q4-cat-on-trial/d06.mp3	narrator	The cat was asleep again. So she wrote, "Its job is to sleep."
+q4-cat-on-trial/d07.mp3	narrator	Three years ago, somebody left a cat at the door.
+q4-cat-on-trial/d08.mp3	narrator	She looked at the old sign on the door.
+q4-cat-on-trial/d09.mp3	girl	The master told me to write, "Please be careful."
+q4-cat-on-trial/d10.mp3	narrator	But she wrote, "Please leave a cat." And someone did!
+q4-cat-on-trial/d11.mp3	narrator	Next morning, she found half a fish in her slipper.
+q4-chalk-line/a02.mp3	cook	Hemm did not come to eat for four days. I took him soup, but he did not touch it.
+q4-chalk-line/a03.mp3	dragon	Not one bite? What soup was it? ...Is he sick, or is the soup sick?
+q4-chalk-line/a05.mp3	cook	He got down and drew a line on the leg of his bed. Then he measured it. He did it more than ten times!
+q4-chalk-line/a07.mp3	cook	He likes to talk with you. Please go and see him. Do not drop the soup.
+q4-chalk-line/b02.mp3	dragon	Wow, your bed stands on stones! Is it afraid of wet feet?
+q4-chalk-line/b03.mp3	hemm	I do not know why. When it rains, I want to make the bed higher. The water cannot come up here. I know that.
+q4-chalk-line/b06.mp3	hemm	I must draw it every night. If I do not, I cannot sleep. When I do, I still cannot sleep.
+q4-chalk-line/b08a.mp3	hemm	I measure water. But what water? I cannot say. That is a good question.
+q4-chalk-line/b08b.mp3	hemm	...Yes. You measure, and I will write. For twenty years, I did both alone.
+q4-chalk-line/b14.mp3	dragon	Who drew this one? It is so straight. It goes all the way around!
+q4-chalk-line/b15.mp3	sylvie	Nobody drew this. Water stood here for a long time. When it went away, the sand stayed.
+q4-chalk-line/b17.mp3	sylvie	Did you make this bed here?
+q4-chalk-line/b18.mp3	hemm	It has been with me for a long time. I carried it here on my back. Everyone laughed at me.
+q4-chalk-line/b21.mp3	hemm	It sounds so strange. I draw on my own bed. Why does the water come up in the mine?
+q4-chalk-line/b22.mp3	sylvie	What do you do before you draw the line?
+q4-chalk-line/b23.mp3	hemm	First I measure the well. I write it in my book. Then my hand takes the chalk.
+q4-chalk-line/c05.mp3	hemm	I did not count. I really did not. My hand did it.
+q4-chalk-line/c07.mp3	dragon	What does my hand remember? ...It says it remembers bread.
+q4-chalk-line/c16.mp3	hemm	There will be people in the mine tomorrow morning.
+q4-chalk-line/d02.mp3	dirk	The water is still six fingers below the tools. Everyone is tired. Six men will go down in the morning and move them!
+q4-chalk-line/d04.mp3	hemm	The line... on my bed... it will go up. It was there before. I do not know where. But it was.
+q4-chalk-line/d11.mp3	luo	So... when we go down there, the water will still be coming up?
+q4-chalk-line/d13.mp3	dirk	"Early" means now. ...Hemm, next time, keep talking. Keep talking until I understand.
+q4-chalk-line/d15.mp3	dirk	You did that for your lunch! Next time, I will lock you up with it!
+q4-chalk-line/d16.mp3	hunt	...I was wrong. My wife is right there. Please do not shout.
+q4-chalk-line/d19.mp3	dragon	Then do not draw tonight. Sleep in the kitchen. The benches are very good. I tried them five times.
+q4-chalk-line/e02.mp3	dirk	It rained harder last night! The rack is under water! I cannot even see it! Six men were going to walk in there today!
+q4-chalk-line/e04.mp3	hemm	It was not me. It was the line. I did not know anything. I just could not sleep.
+q4-chalk-line/e05.mp3	sylvie	But you did know something. You measured every day. You filled eleven books.
+q4-chalk-line/e11.mp3	luo	Dirk always tells us if we get paid. But what if he says nothing? If I come up, do I lose my money for that day?
+q4-chalk-line/e13.mp3	dirk	...Write it down. Make it clear. And write one about me.
+q4-chalk-line/e17.mp3	hemm	I think I looked at a ruler every day, a long time ago. I do not remember where.
+q4-chalk-line/e18.mp3	sylvie	That is all right. Tell us when you remember.
+q4-counting-bowls/a01.mp3	narrator	Nora had been gone for seven days. Hather washed a bowl.
+q4-counting-bowls/a02.mp3	hather	Nobody used this bowl. But I wash it every day.
+q4-counting-bowls/a03.mp3	narrator	The boy counts to nine. Then he stops.
+q4-counting-bowls/a04.mp3	hather	I do not want to hurt him. Can you help?
+q4-counting-bowls/a05.mp3	narrator	You said yes. But you walked very slowly.
+q4-counting-bowls/b01.mp3	narrator	The boy stood on a box in front of the bowls.
+q4-counting-bowls/b02.mp3	paper-boy	I am afraid. She will take that bowl away.
+q4-counting-bowls/b03.mp3	narrator	There was a note inside the door. Nora wrote it.
+q4-counting-bowls/b04.mp3	narrator	"I know it now," he said. "But I read it every day."
+q4-counting-bowls/c01.mp3	narrator	The food was hot. You helped him with the bowls.
+q4-counting-bowls/c02.mp3	narrator	He counted nine bowls. He did not count the last one.
+q4-counting-bowls/c03.mp3	girl	Put it away. I can't eat when I see it.
+q4-counting-bowls/c04.mp3	mill-master	The shelf has room. The table has room, too.
+q4-counting-bowls/c05.mp3	narrator	He held the bowl with two hands and looked at you.
+q4-counting-bowls/c07.mp3	narrator	He put it on the right side of the shelf.
+q4-counting-bowls/c08.mp3	narrator	He counted again. "Nine," he said.
+q4-counting-bowls/c09.mp3	narrator	"Nine," said the big girl. The others said it, too.
+q4-counting-bowls/c10.mp3	narrator	Then her pickles were gone. The boy's mouth was full.
+q4-counting-bowls/c11.mp3	narrator	Hather made the bowl smooth. Now it was safe.
+q4-counting-bowls/c12.mp3	narrator	He put his pen in the bowl. Now it had a job.
+q4-counting-bowls/c13.mp3	narrator	"Nine people," he said. "Ten bowls."
+q4-counting-bowls/c14.mp3	narrator	The big girl said it again. "Nine people, ten bowls."
+q4-counting-bowls/c15.mp3	narrator	Then her pickles were gone. The boy's mouth was full.
+q4-counting-bowls/c16.mp3	narrator	Hather made the bowl smooth. Now it was safe.
+q4-dragon-sheep/a01.mp3	narrator	It is evening. Barken counts the sheep. Two by two, they walk through the gate. The last two go in. But he does not close the gate.
+q4-dragon-sheep/a02.mp3	barken	That is not right. Today, no sheep walks in alone.
+q4-dragon-sheep/a03.mp3	narrator	There are a hundred and twenty-three sheep. They walk two by two, so the last one always walks in alone. It is the same every day. But not today.
+q4-dragon-sheep/a04.mp3	pasture-boy	Then one sheep is missing! The last one is gone! Let us go and find it!
+q4-dragon-sheep/a06.mp3	narrator	You draw lines on the ground. With a hundred and twenty-two sheep, no one is alone. With a hundred and twenty-four, no one is alone, too! So is it one less, or one more?
+q4-dragon-sheep/a07.mp3	narrator	You draw lines on the ground. With a hundred and twenty-two sheep, no one is alone. With a hundred and twenty-four, no one is alone, too! We cannot just guess.
+q4-dragon-sheep/a08.mp3	narrator	One stone is two sheep. There are sixty-two stones. That makes a hundred and twenty-four. No one is missing. There is one more sheep!
+q4-dragon-sheep/a09.mp3	barken	I saw something. One of them nodded to me. Sheep do not nod.
+q4-dragon-sheep/a10.mp3	narrator	Sylvie tries not to laugh. "Did you see our dragon today?" she asks. You cannot remember. And a big basket of old wool is gone, too.
+q4-dragon-sheep/b01.mp3	narrator	The round marks stop here. This sheep looks strange. Its wool comes off. It has a long green tail. Its mouth is full of grass.
+q4-dragon-sheep/b02.mp3	narrator	"Dragon?" you say. The sheep looks left and right. A little smoke comes out of its nose. It waves the smoke away.
+q4-dragon-sheep/b03.mp3	dragon	Baa.
+q4-dragon-sheep/b04.mp3	narrator	You cannot run after it. The sheep will be scared. The boy has a better idea. He writes a test. A real sheep can do it all!
+q4-dragon-sheep/b05.mp3	narrator	The boy says, "You did not pass." The strange sheep looks sad. Then Barken comes. He reads the test slowly. He puts it in his pocket.
+q4-dragon-sheep/b06.mp3	barken	It is dark. All the sheep, go in and sleep. This one, too.
+q4-dragon-sheep/c01.mp3	narrator	Barken writes in his sheep book. One line every day. He writes the date. Then he stops. What number will he write?
+q4-dragon-sheep/c03.mp3	narrator	You write a hundred and twenty-three. Barken nods. "Numbers must be true," he says. Then he writes some small words. "And one dragon."
+q4-dragon-sheep/c04.mp3	narrator	You write a hundred and twenty-four. Barken nods. "It walked through my gate, so it counts," he says. Then he writes some small words. "One is a dragon."
+q4-dragon-sheep/c05.mp3	narrator	Someone is at the door. It is the strange sheep. It looks at the book. Half of its wool is on the door now.
+q4-dragon-sheep/c06.mp3	dragon	You are always busy. I walked past you three times. You said, "Wait." But Barken nods to every sheep.
+q4-dragon-sheep/c07.mp3	narrator	You remember now. It is true. You did not look up. You hug him. Now there is wool all over your face, too.
+q4-dragon-sheep/c08.mp3	barken	Sheep are the same. One of them waits for me to nod. It will not go in. So I always wait for it.
+q4-dragon-sheep/c09.mp3	narrator	Sylvie takes off the last wool. She looks at the dragon and nods. "What about tomorrow?" he asks. "Tomorrow, too," she says.
+q4-dragon-sheep/d01.mp3	narrator	In the morning, there are nineteen lambs in the kitchen! One is on a chair. One has its head in the milk.
+q4-dragon-sheep/d02.mp3	pasture-people	They came in a line! I thought they were children! Who showed them the way to my kitchen?
+q4-dragon-sheep/d03.mp3	narrator	The first one in the line is not a sheep. He is green. He takes one step to the left. Nineteen lambs take one step to the left.
+q4-dragon-sheep/d04.mp3	dragon	I just wanted some breakfast. I said, "Do not follow me." They said, "Baa."
+q4-dragon-sheep/d05.mp3	narrator	They push the lambs out, but the lambs come back. Then the dragon walks out slowly. All nineteen follow him up the hill.
+q4-dragon-sheep/d06.mp3	narrator	He stops by the big sheep. He bites the grass. The lambs bite the grass, too. This time he does not eat it. He puts it under his foot.
+q4-dragon-sheep/d07.mp3	narrator	It is evening again. Two by two, the sheep go in. The last one walks in alone. Then the dragon comes in by a little hole. He looks up.
+q4-dragon-sheep/d08.mp3	narrator	Barken looks at him. Slowly, he nods.
+q4-dragon-sheep/d09.mp3	barken	Everyone is here.
+q4-dry-ditch/a01.mp3	narrator	It is noon, and it is very hot. Odette gives you an old blue book. She worked in the mountains before. She wrote in this book every day.
+q4-dry-ditch/a02.mp3	odette	You can copy it slowly. The words are very small. I am sorry.
+q4-dry-ditch/a03.mp3	narrator	Odette says something, but no one can hear it. Her voice is very low. She works at night, so now she goes to bed. You open the book.
+q4-dry-ditch/b01.mp3	narrator	Eighteen pairs of boots stand by the dry ditch. The old man washes his big pot with sand. The frogs are very loud. You turn the boots over.
+q4-dry-ditch/b02.mp3	narrator	The dragon smells every boot. Then he stops and lifts his ears. The frogs were so loud. Now there is no sound at all.
+q4-dry-ditch/b03.mp3	narrator	The sky is blue. But here comes Odette! She has only one shoe on. She looks to the north. Far away, the mountain is black.
+q4-dry-ditch/b04.mp3	odette	We must move. Now.
+q4-dry-ditch/b05.mp3	narrator	The wind takes her words away. The old man does not hear her. She says it again, but her voice is still low. Only you can hear her.
+q4-dry-ditch/b07.mp3	narrator	You shout, "The mountain is black! Move!" The old man looks at the mountain. He does not ask why. "Go up the hill!" he tells you.
+q4-dry-ditch/b08.mp3	narrator	You run up the hill and point to the north. The old man sees you. He looks at the mountain. "Stay up there!" he tells you.
+q4-dry-ditch/b09.mp3	narrator	"If you hear a sound, drop the boots and come up," says the old man. He gives the boots to Sylvie. She gives them to you on the hill. Odette counts and looks to the north.
+q4-dry-ditch/b10.mp3	narrator	"Thirty-three, thirty-four, thirty-five." Odette stops. There should be one more. But there are no boots by the ditch now. Where is it?
+q4-dry-ditch/b11.mp3	dragon	It is on my foot! I was trying it on! Thirty-six!
+q4-dry-ditch/b12.mp3	narrator	All the boots are safe. The old man comes up last. But his pot is still down there. Then a little water comes. There are green leaves on it.
+q4-dry-ditch/b13.mp3	narrator	The water is so small. The pot is only ten steps away. The old man takes one step back to the ditch.
+q4-dry-ditch/b14.mp3	odette	Come up!
+q4-dry-ditch/b15.mp3	narrator	Her voice is so big! Even Edd stands up in his boat. The old man comes right back. Then there is a loud sound in the ditch. It is like many carts.
+q4-dry-ditch/b16.mp3	narrator	The water is brown. Big stones hit each other. The pot turns once, and it is gone. You are safe on the hill, but the ground shakes.
+q4-dry-ditch/b17.mp3	narrator	Soon the water gets small again. The sky is still blue. There are three big stones where the pot was. The old man turns to Odette.
+q4-dry-ditch/b18.mp3	boot-soldier	Thank you. I heard you.
+q4-dry-ditch/b19.mp3	narrator	Odette wants to answer. But her voice is low again. This time, everyone comes close to hear her.
+q4-dry-ditch/c01.mp3	narrator	The next day, the sky is clear in the north, too. The grown-ups go first. The ditch is not the same. It moved two steps! There is new sand.
+q4-dry-ditch/c03.mp3	narrator	The dirt is cut like a cake. You can see big stones, then sand, then big stones again. "The water came many times before," says Odette.
+q4-dry-ditch/c04.mp3	narrator	The big stones stop first. The small ones stop next. The sand goes the farthest. "I know," says the dragon. "I drop heavy things first, too."
+q4-dry-ditch/c05.mp3	narrator	The big pot is thirty steps away. There is water in it. And there is a small fish! It came down from the mountain in a pot.
+q4-dry-ditch/c06.mp3	dragon	Did it pay? Edd says you must pay one coin!
+q4-dry-ditch/c07.mp3	narrator	Odette takes the fish to a pool. It swims away. The old man finds a big board for her, and some black paint.
+q4-dry-ditch/c08.mp3	narrator	"You write it," says the old man. "Write it big." Her words are always so small. Today they are as big as a hand.
+q4-follow-the-donkey/a01.mp3	narrator	The donkey man sat by the road. He held his foot.
+q4-follow-the-donkey/a02.mp3	carter	I stepped on an apple. The donkey spat it out.
+q4-follow-the-donkey/a03.mp3	narrator	Hather looked at his foot. He could not walk today.
+q4-follow-the-donkey/a04.mp3	carter	There is a school past the woods. They need this paper tomorrow.
+q4-follow-the-donkey/a05.mp3	narrator	No paper? Then they must write on the ground.
+q4-follow-the-donkey/a06.mp3	girl	I will go. I am faster than a donkey.
+q4-follow-the-donkey/a07.mp3	sylvie	I will take you. We can sleep at the school.
+q4-follow-the-donkey/a08.mp3	narrator	Nora could not come. She put a cloth over the paper.
+q4-follow-the-donkey/a09.mp3	narrator	The man drew a map for you.
+q4-follow-the-donkey/a10.mp3	narrator	"This way is shorter," she said. But the donkey was gone!
+q4-follow-the-donkey/a11.mp3	carter	It heard the word "school". The children give it carrots.
+q4-follow-the-donkey/b01.mp3	narrator	You caught the donkey at a big old stump.
+q4-follow-the-donkey/b02.mp3	narrator	The road went two ways. The girl went south. The donkey stopped.
+q4-follow-the-donkey/b03.mp3	girl	Come on. This way is shorter.
+q4-follow-the-donkey/b04.mp3	narrator	It did not look at the carrot. Its ears went back.
+q4-follow-the-donkey/b05.mp3	dragon	It does not want the carrot! Is it sick?
+q4-follow-the-donkey/b06.mp3	narrator	Sylvie looked at the river. It was very quiet.
+q4-follow-the-donkey/b07.mp3	narrator	The girl put the map on the stump.
+q4-follow-the-donkey/b08.mp3	girl	The map is very clear. We can't listen to a donkey!
+q4-follow-the-donkey/b10.mp3	narrator	The girl was glad. The donkey walked, but very slowly.
+q4-follow-the-donkey/b11.mp3	narrator	"I don't know," you said. "Let's take one look," said the girl.
+q4-follow-the-donkey/b12.mp3	sylvie	We can look. I go first. When I say stop, stop!
+q4-follow-the-donkey/b13.mp3	narrator	Sylvie went first with a long stick. The donkey was last.
+q4-follow-the-donkey/c01.mp3	narrator	You saw the big stone. "See?" said the girl.
+q4-follow-the-donkey/c02.mp3	sylvie	Stop!
+q4-follow-the-donkey/c03.mp3	narrator	The stick went down and down. Then the ground fell into the river!
+q4-follow-the-donkey/c04.mp3	narrator	The little bridge was gone. The river had cut the bank.
+q4-follow-the-donkey/c05.mp3	dragon	I wanted to pick flowers there!
+q4-follow-the-donkey/c06.mp3	narrator	The girl's hands were shaking.
+q4-follow-the-donkey/c07.mp3	girl	The map was not wrong. The river changed.
+q4-follow-the-donkey/c08.mp3	sylvie	It was fine in winter. In spring the water is strong.
+q4-follow-the-donkey/c09.mp3	narrator	Sylvie tied a red cloth between two trees.
+q4-follow-the-donkey/c10.mp3	girl	I am sorry. You knew, didn't you?
+q4-follow-the-donkey/c11.mp3	narrator	The donkey ate the carrot. Then it turned around.
+q4-follow-the-donkey/c12.mp3	narrator	Back at the stump, the girl said, "You lead the way."
+q4-follow-the-donkey/c13.mp3	narrator	Then you came to many apple trees. The donkey stopped again!
+q4-follow-the-donkey/c14.mp3	narrator	"Stop!" said the girl. Nobody moved.
+q4-follow-the-donkey/c15.mp3	girl	This time I will listen. Something is wrong!
+q4-follow-the-donkey/c16.mp3	narrator	You waited and waited. Sylvie found nothing.
+q4-follow-the-donkey/c17.mp3	narrator	You wrote about the two stops.
+q4-follow-the-donkey/c18.mp3	narrator	The donkey's head was full of flowers!
+q4-follow-the-donkey/c19.mp3	girl	I stood here so long! And you were eating flowers!
+q4-follow-the-donkey/c20.mp3	narrator	The farmer was not angry. He gave the donkey some grass.
+q4-follow-the-donkey/c21.mp3	girl	First I didn't listen. Then I listened too much. What should I do?
+q4-follow-the-donkey/c23.mp3	narrator	"Listen, and look, too," the girl said.
+q4-follow-the-donkey/c24.mp3	narrator	The donkey blew flowers on her face!
+q4-follow-the-donkey/c25.mp3	narrator	It was late now. The girl lit the lamp.
+q4-follow-the-donkey/d01.mp3	narrator	The donkey stopped again. You all looked at its mouth.
+q4-follow-the-donkey/d02.mp3	sylvie	Everyone, behind me.
+q4-follow-the-donkey/d03.mp3	narrator	A big tree stood on the road. It had no leaves.
+q4-follow-the-donkey/d04.mp3	old-treant-blank	Snow! It is still winter!
+q4-follow-the-donkey/d05.mp3	narrator	The tree tried to push the white paper away.
+q4-follow-the-donkey/d06.mp3	sylvie	It lost its name! Stay behind my shield and read!
+q4-follow-the-donkey/d08.mp3	narrator	You read its name. The branches stopped.
+q4-follow-the-donkey/d09.mp3	old-treant-restored	Spring? Don't lie to me. I always ask, but nobody answers.
+q4-follow-the-donkey/d10.mp3	narrator	It saw white sheep. It saw white beds. It always thought of snow.
+q4-follow-the-donkey/d12.mp3	narrator	It touched the paper. The paper was not cold.
+q4-follow-the-donkey/d13.mp3	narrator	The tree smelled the donkey's head. A flower stuck to its nose!
+q4-follow-the-donkey/d14.mp3	narrator	The dragon gave all its flowers to the tree.
+q4-follow-the-donkey/d15.mp3	dragon	Look. This white is sweet. Winter does not have this.
+q4-follow-the-donkey/d16.mp3	narrator	Pop! You saw one small green spot. Then there were many.
+q4-follow-the-donkey/d17.mp3	old-treant-restored	...Good morning.
+q4-follow-the-donkey/d18.mp3	narrator	It showed you the way. You saw a light.
+q4-follow-the-donkey/d19.mp3	narrator	That night you slept on the school floor.
+q4-follow-the-donkey/d21.mp3	narrator	You forgot the wrong way. It was eleven kilometers!
+q4-follow-the-donkey/d22.mp3	narrator	You forgot the way back. It was eleven kilometers!
+q4-follow-the-donkey/d23.mp3	narrator	"Don't tell the small boy," she said from under her coat.
+q4-follow-the-donkey/d24.mp3	narrator	The next morning, twenty children came. Marlen asked the big girl to draw your way.
+q4-follow-the-donkey/d25.mp3	narrator	She drew the wrong way, too. Then each child got two pieces of paper.
+q4-follow-the-donkey/d26.mp3	narrator	After the test, Marlen gave you two old coins.
+q4-follow-the-donkey/d27.mp3	teacher-marlen	I did not have enough. The boy said, "It is just right."
+q4-follow-the-donkey/d28.mp3	teacher-marlen	I always wanted to pay him back. Please give him these.
+q4-follow-the-donkey/e01.mp3	narrator	You came home on the old road. Nobody got lost.
+q4-follow-the-donkey/e02.mp3	carter	Was it good? Did it eat anything bad?
+q4-follow-the-donkey/e03.mp3	narrator	You opened your hand. The master saw the two coins.
+q4-follow-the-donkey/e04.mp3	mill-master	What is this?
+q4-follow-the-donkey/e05.mp3	narrator	"Marlen gave them to me," you said. "They are for you."
+q4-follow-the-donkey/e06.mp3	mill-master	She knew?
+q4-follow-the-donkey/e07.mp3	narrator	Long ago, he told his own master a lie.
+q4-follow-the-donkey/e08.mp3	paper-boy	Did he believe you?
+q4-follow-the-donkey/e09.mp3	mill-master	He said, "That is an expensive stream."
+q4-follow-the-donkey/e10.mp3	narrator	He walked to the river. He dropped the two coins into the water.
+q4-follow-the-donkey/e11.mp3	paper-boy	Master! That was money!
+q4-follow-the-donkey/e12.mp3	mill-master	They fell into the river. Now it is true.
+q4-follow-the-donkey/e13.mp3	narrator	The boy wanted the coins. Hather said no.
+q4-follow-the-donkey/e14.mp3	narrator	She drew a new map. It said, "The donkey stops here. It is eating flowers."
+q4-follow-the-donkey/e15.mp3	narrator	The donkey bit the map. "Hungry," she said.
+q4-four-white-jars/a01.mp3	narrator	A loud noise woke you up. They hit the table with pancakes.
+q4-four-white-jars/a02.mp3	paper-boy	Listen! The pancake did not break. The table did!
+q4-four-white-jars/a03.mp3	narrator	The pancakes were white and very hard. Nobody could bite one.
+q4-four-white-jars/a04.mp3	narrator	Yesterday a boy cleaned the jars. The labels came off.
+q4-four-white-jars/a05.mp3	girl	There were four jars of white powder.
+q4-four-white-jars/a06.mp3	narrator	Hather ran in. She shouted at everyone.
+q4-four-white-jars/a07.mp3	hather	Do not taste it! Do not smell it! Stand back!
+q4-four-white-jars/a08.mp3	narrator	She looked at all the hands. Benson washed his hands for a long time.
+q4-four-white-jars/a09.mp3	hather	If you do not know it, do not touch it. Call an adult.
+q4-four-white-jars/a10.mp3	narrator	The master put on thick gloves. He moved the jars outside.
+q4-four-white-jars/a11.mp3	mill-master	First we must know which one is lime.
+q4-four-white-jars/a12.mp3	paper-boy	I know where the labels are! We can find them.
+q4-four-white-jars/h01.mp3	narrator	You looked with sticks. You found some wet paper.
+q4-four-white-jars/h02.mp3	narrator	All four labels were there! You could still read them.
+q4-four-white-jars/h03.mp3	paper-boy	We found them all! Did I save everyone?
+q4-four-white-jars/h04.mp3	narrator	"Which label goes on which jar?" the big girl asked.
+q4-four-white-jars/b01.mp3	narrator	The adults stood behind a white line. The dragon sneezed four times.
+q4-four-white-jars/b02.mp3	narrator	Today you could not use your tongue.
+q4-four-white-jars/b03.mp3	girl	Write what you see. Do not guess yet.
+q4-four-white-jars/b04.mp3	narrator	They covered their mouths and noses. They tested one jar at a time.
+q4-four-white-jars/b05.mp3	narrator	The third powder was gone! "The water drank it!" said the boy.
+q4-four-white-jars/b06.mp3	narrator	They tested three jars. Then Hather stopped the master.
+q4-four-white-jars/b07.mp3	hather	Stop. The last one is lime. We do not need to test it.
+q4-four-white-jars/b08.mp3	narrator	Hather showed an old mark on her hand.
+q4-four-white-jars/b09.mp3	hather	One year, rain fell into the lime. The wood turned black.
+q4-four-white-jars/b10.mp3	narrator	Benson sat down. The lime was next to his jar.
+q4-four-white-jars/c01.mp3	narrator	The water was gone. You saw small bright squares of salt.
+q4-four-white-jars/c02.mp3	narrator	The boy wanted to write big, black words.
+q4-four-white-jars/c03.mp3	hather	I can't read. I only remember the places.
+q4-four-white-jars/c04.mp3	narrator	He had moved the jars. He wanted a pretty shelf.
+q4-four-white-jars/c06.mp3	narrator	You drew pictures. Hather drew a hand with a big X.
+q4-four-white-jars/c07.mp3	narrator	The lime went into a locked box. You drew pictures, too.
+q4-four-white-jars/c08.mp3	narrator	The master put the pancake on his papers. The wind could not move them.
+q4-four-white-jars/c09.mp3	narrator	The new pancakes were soft. But he used the salt twice!
+q4-fourteen-seats/a01.mp3	narrator	The old man makes soup for fourteen people. He cannot make less. Yesterday you all drank a lot, but there was still so much soup.
+q4-fourteen-seats/a02.mp3	boot-soldier	There will be too much again. I must cook it again tomorrow. And again the next day.
+q4-fourteen-seats/a03.mp3	dragon	There is not too much soup! There are not enough people! You have fourteen stones. We can fill them all!
+q4-fourteen-seats/a04.mp3	narrator	The old man looks at the stones. He does not say no. He shows you the words on the pot lid. "Read it," he says. "Did I put in enough beans?"
+q4-fourteen-seats/b01.mp3	narrator	Edd is rowing. "Please come and have some soup," you say. Edd wants to come. But first, he must finish this trip.
+q4-fourteen-seats/b03.mp3	narrator	You sit in the boat and count to twelve. Edd ties the boat with two knots. "Wait here," he tells it. Then he comes with you.
+q4-fourteen-seats/b04.mp3	narrator	You ring the bell. Edd rows a little faster. Soon he walks over to you. "I tied two knots," he says. "I hope my boat will wait for me."
+q4-fourteen-seats/b05.mp3	narrator	"How much is the soup?" asks Finn. "It is free," you say. "What must I buy?" Nothing! Finn cannot believe it. He closes his shop at once.
+q4-fourteen-seats/c01.mp3	narrator	Odette says, "I just had breakfast." She works at night, so she gets up late. "Then this is your lunch!" says the dragon. She comes, too.
+q4-fourteen-seats/c02.mp3	narrator	On the way back, the girl and her father come, too. The girl counts everyone. She does not look happy.
+q4-fourteen-seats/c03.mp3	pasture-visitor	You, Sylvie, the dragon, Edd, Odette, Finn, Dad, me, and the old man. That is only nine! We need five more!
+q4-fourteen-seats/d01.mp3	narrator	Everyone sits by the fire. Five stones have no one. So the girl brings her three hens. Each hen gets a stone. Now there are twelve!
+q4-fourteen-seats/d02.mp3	narrator	The old cart horse walks over. It stands by the next stone. "It cannot sit," says the father. "It can stand," says the old man. "Thirteen."
+q4-fourteen-seats/d03.mp3	narrator	One stone is left. The yellow dog sits on it, but all the hens jump up! So the dog goes back to the cart. The dragon asks a frog. The frog says no. Finn puts a water bottle on it. "That is not a guest!" everyone says.
+q4-fourteen-seats/d04.mp3	boot-soldier	Thirteen is a lot. Eat.
+q4-fourteen-seats/d05.mp3	narrator	Odette's hands are cold, so she gets the first bowl. Edd says, "I am not hungry." So he gets a big piece of meat.
+q4-fourteen-seats/d06.mp3	narrator	The smallest hen jumps down. It walks to the last stone and sits there for a long time. Then it goes back to its own stone.
+q4-fourteen-seats/d07.mp3	narrator	On the last stone, there is an egg.
+q4-fourteen-seats/d08.mp3	narrator	The old man counts everyone with his spoon. He counts the hens and the horse. He counts the egg. Then he counts again.
+q4-fourteen-seats/d09.mp3	boot-soldier	Fourteen.
+q4-fourteen-seats/d10.mp3	narrator	His shoulders shake. Is he crying? No, he is laughing! The dragon laughs, too, and falls off his stone. "Sit down," says the old man. "Now we are thirteen!"
+q4-fourteen-seats/d11.mp3	narrator	They finish all the soup. It is the first time! The old man has no soup. Everyone gives him a little. Now his bowl is full.
+q4-fourteen-seats/d12.mp3	narrator	In the morning, the old man cooks the egg. He cuts it into nine pieces, one for each of you. They are so thin!
+q4-granny-by-ear/a02.mp3	evan	I... I hid Granny's boot! But she is going out with only one boot!
+q4-granny-by-ear/a04.mp3	granny	Evan, your shoes squeak when you run. I always know where you are.
+q4-granny-by-ear/a05.mp3	evan	Granny, there is no road behind the hill! Nobody walks there now! And you cannot see!
+q4-granny-by-ear/a06.mp3	granny	I cannot see. But I can walk very well.
+q4-granny-by-ear/a08.mp3	dragon	She is right! He said, "Water! Water!" I thought he was singing.
+q4-granny-by-ear/a10.mp3	granny	The water is still there. Last night, the wind stopped, and I heard it drip.
+q4-granny-by-ear/a11.mp3	evan	It is so far! How can you hear it?
+q4-granny-by-ear/a15.mp3	evan	Granny, you bit a stone? You never told me!
+q4-granny-by-ear/a16.mp3	granny	You always tell me to sit down and rest. I had no time to tell you.
+q4-granny-by-ear/b02.mp3	hemm	I did that twenty years ago. I was new here. I measured everything, even the cook's pot!
+q4-granny-by-ear/b05.mp3	hemm	I wrote what I saw. She remembers what she heard. Now we have both.
+q4-granny-by-ear/b07.mp3	dragon	I do not have a hat. Will my ears fly away?
+q4-granny-by-ear/b08.mp3	sylvie	I will hold them for you. Now, who knows about the piles of stones?
+q4-granny-by-ear/c02.mp3	hunt	The first one looks like a hen on her eggs! The second one is a man in a big hat! The third one is my wife when she is angry!
+q4-granny-by-ear/c04.mp3	hunt	The hen is by the two big rocks. The hat man is by the round stone. My wife... I mean number three, is under the pine tree!
+q4-granny-by-ear/c06.mp3	evan	I tied that one! We walked in a circle!
+q4-granny-by-ear/c07.mp3	granny	Every pile said, "Turn right." We turned right three times. Of course we are back.
+q4-granny-by-ear/c12.mp3	hunt	Somebody moved my stones! I knew it! I am never wrong!
+q4-granny-by-ear/c15.mp3	evan	I thought it was good for her to sit down and rest.
+q4-granny-by-ear/d03.mp3	dragon	He says, "Is it this hill? Or that hill? They all look the same!"
+q4-granny-by-ear/d05.mp3	hunt	That is my wife! Give me back my wife!
+q4-granny-by-ear/d07.mp3	sylvie	Everyone, stand behind me. Read slowly. It can hear you.
+q4-granny-by-ear/d10.mp3	cairn-hound	I wanted to help. I took the road to every hill. ...And you all got lost.
+q4-granny-by-ear/d11.mp3	granny	I was lost once, too. When you are lost, stop walking. Sit down and listen.
+q4-granny-by-ear/d18.mp3	granny	Do not try it. It really is a stone.
+q4-granny-by-ear/d20.mp3	sylvie	Do not just walk in. The grass is too high, and there are holes. We must follow the sound of the water.
+q4-granny-by-ear/d21.mp3	granny	Then everyone must do a hard thing. Please be quiet.
+q4-granny-by-ear/d22.mp3	dragon	...You are welcome.
+q4-granny-by-ear/d25.mp3	granny	It is still so slow. I was angry at it every day.
+q4-granny-by-ear/d28.mp3	evan	Granny, why did you not tell your mother?
+q4-granny-by-ear/d29.mp3	granny	Because then I must go and take it back.
+q4-granny-by-ear/e02.mp3	dirk	Now we have a spring! How much water is there? One hundred buckets? Two hundred?
+q4-granny-by-ear/e05.mp3	dirk	...For thirty years, I thought they were angry at me.
+q4-granny-by-ear/e11.mp3	granny	Listen. "Gulp, gulp, ahh." When it says "ahh," it has enough.
+q4-granny-by-ear/e12.mp3	evan	Granny, next time you go out... tell me. I will tie your boots for you.
+q4-granny-by-ear/e13.mp3	granny	All right. And put some oil on your shoes. They are too loud!
+q4-granny-by-ear/e15.mp3	hunt	Pile number three... do not change it. My wife says it looks just like her.
+q4-grinding-stones/a02.mp3	mira-mother	Did you eat? Close the door, please. The wind will blow out the light.
+q4-grinding-stones/a05.mp3	mira-mother	Two stones are ready. This one is still too heavy. It is eighteen spoons too heavy.
+q4-grinding-stones/a07.mp3	mira	Twenty-three, twenty-four, twenty-five. Twenty-five times, one spoon less.
+q4-grinding-stones/b06.mp3	quinn	I have too much oil. I cannot use it all. ...Can I sit here? I will just make my rope.
+q4-grinding-stones/b12.mp3	mira-mother	That is all for tonight. I will finish it in the morning. I cannot see well by this light.
+q4-grinding-stones/b14.mp3	mira-mother	This is one spoon. I will not use it. I just feel better with it in my pocket.
+q4-grinding-stones/b16.mp3	quinn	The stones are done. But tomorrow night... I still have some oil.
+q4-grinding-stones/b17.mp3	mira-mother	The chair will still be here. Walk slowly.
+q4-half-a-sock/a01.mp3	narrator	The girl hides something behind her back. "Guess!" she says. Then she opens her hands. It is short and gray. It is open at both ends.
+q4-half-a-sock/a02.mp3	pasture-girl	It is a sock! I picked up wool for three years. I washed it and made it by myself! Then I had no more wool.
+q4-half-a-sock/a03.mp3	dragon	Where do the toes go?
+q4-half-a-sock/a04.mp3	pasture-girl	That needs three more years. So this is half a sock. I will give it to someone who needs just half. Come and help me!
+q4-half-a-sock/b01.mp3	narrator	The boy puts stones in it, but they fall out. "I can tie it!" he says. "Where do you put your stones now?" she asks. "In my pocket." So she takes the sock back.
+q4-half-a-sock/b02.mp3	narrator	The dragon puts his tail in it. It will not come off! You all pull and fall on the grass. "I do not need it," he says.
+q4-half-a-sock/b03.mp3	narrator	You ask every home. The girl writes on her board. Some people say, "How pretty! I will take it." But she says no, thank you.
+q4-half-a-sock/c01.mp3	narrator	The wind is strong on the hill. The old sheep has only one ear. It turns its head away from the wind. It stands like that for a long time.
+q4-half-a-sock/c02.mp3	narrator	The girl looks and looks at the old sheep. You see it, too. There is a small hole with no ear. The wind goes right in.
+q4-half-a-sock/c03.mp3	narrator	She asks Barken first. "It must not be tight," he says. "Take it off in the rain." She lets the sheep smell the sock. Then she puts it on.
+q4-half-a-sock/c04.mp3	narrator	The wind comes again. The old sheep waits. Then slowly it turns its head back. It looks down and eats the grass.
+q4-half-a-sock/c05.mp3	dragon	Its head is not down now! You made an ear in three years!
+q4-half-a-sock/c06.mp3	narrator	The girl changes the last line on her board. Then she looks down. She finds a little white wool and puts it in her pocket.
+q4-half-a-sock/c07.mp3	narrator	The board says, "Someone who needs it: one."
+q4-hens-ferry/a01.mp3	narrator	The girl's father has three hens, a dog and some wheat. He wants to walk across the grass. "Can I go across?" he asks.
+q4-hens-ferry/a02.mp3	edd	Yes! Of course you can! One coin for you. One coin for the three hens. The dog and the wheat are free. Get on my boat, please!
+q4-hens-ferry/a03.mp3	narrator	The boat is in the middle of the grass. There is no water. "Dad, you must get on," says the girl softly. So he takes out two coins.
+q4-hens-ferry/a04.mp3	narrator	Edd is so happy. But his boat is small. He can take only one thing at a time. "Bring me the rules, please," he says.
+q4-hens-ferry/b01.mp3	narrator	The boat does not move. So the left side is "this bank," and the right side is "the other bank." The dog sits on the left. The other bank is three steps away.
+q4-hens-ferry/b02.mp3	cart-dad	It can just walk around the boat, right?
+q4-hens-ferry/b03.mp3	edd	The water is so deep! You want the dog to swim?
+q4-hens-ferry/b04.mp3	narrator	"I am sorry," says the father, and he holds the rope. The dog looks at the grass. It moves its feet back.
+q4-hens-ferry/b06.mp3	narrator	The hens and the wheat stay behind. After twenty strokes, you look back. There is a hole in the bag. The hens look very fat. Start again!
+q4-hens-ferry/b07.mp3	narrator	The dog and the hens stay behind. The dog jumps up. The hens run in their cage. The father holds the rope and runs, too. Start again!
+q4-hens-ferry/b05b.mp3	narrator	You think again. The dog and the hens fight. The hens eat the wheat. It is always the hens! "Take the hens first," says the dragon.
+q4-hens-ferry/b08.mp3	narrator	First, the hens go. The dog sleeps by the wheat. Good! But who goes next? No one can stay with the hens on the other side.
+q4-hens-ferry/b09.mp3	narrator	Then the girl jumps up. "We can bring something back! Take the dog there, and bring the hens back!" Everyone claps. The dog wakes up.
+q4-hens-ferry/b09b.mp3	narrator	The dog does not want to get on. So the dragon shows it. "Sit in the middle. Hold your tail," he says. Edd looks at the rules. There is no rule about dragons. So they both sit up very straight.
+q4-hens-ferry/b09c.mp3	narrator	Now the hens must go back. They are angry. They just found a worm! The big one shouts at Edd all the way. "Yes, I know," says Edd.
+q4-hens-ferry/b10.mp3	narrator	Edd rows twenty times on every trip. "Here we are," he says. You pick up the hen cage for the last trip. It feels light. Are you strong now?
+q4-hens-ferry/b11.mp3	narrator	The girl counts seven trips. After two, four or six trips, the boat is back here. One more trip, and it stays on the other bank. So the number must be odd. Seven is right!
+q4-hens-ferry/b12.mp3	edd	The dog is here. The wheat is here. You are all here. Seven trips, and nothing is missing.
+q4-hens-ferry/b13.mp3	narrator	The dragon puts his head in the cage. He turns around. He comes out with a feather on his nose.
+q4-hens-ferry/b14.mp3	dragon	Then where are the hens?
+q4-hens-ferry/c01.mp3	narrator	You walk across the dry river. It is a hundred and twenty steps. There they are! Three hens sleep on an old post. They just walked here.
+q4-hens-ferry/c02.mp3	pasture-visitor	The cage door was open! They went across by themselves!
+q4-hens-ferry/c03.mp3	narrator	The father hides his face in his hat. He must not laugh! Everyone looks at Edd. Edd looks at the boat. He looks at the hens. No one says a word.
+q4-hens-ferry/c04.mp3	edd	Hens do that, when the water is not deep.
+q4-hens-ferry/c05.mp3	narrator	Edd gives one coin back. "The hens went there and came back. Then they walked," he says. "So they do not pay." The father takes off his hat. "Thank you for the good trip," he says.
+q4-hens-ferry/c05b.mp3	dragon	What about me? I did not walk. I sat in the boat.
+q4-hens-ferry/c05c.mp3	narrator	Edd counts. "You sat in my boat for five trips," he says. The dragon sits down with the hens and closes his eyes. "All right," says Edd. "Four hens."
+q4-hens-ferry/c06.mp3	narrator	You carry the hens back. "Walk slowly!" shouts Edd. "The river is fast today!" So you all roll up your pants. You walk very carefully.
+q4-hens-ferry/c07.mp3	narrator	In the evening, Edd writes something new on his sign. The three hens stand next to him and watch.
+q4-letter-on-canvas/a02.mp3	cabin-boy	I am not hungry. Can a person get angry in the middle of a letter?
+q4-letter-on-canvas/a04.mp3	cabin-boy	There are four parts. Three parts start with "How are you?" But part four does not.
+q4-letter-on-canvas/a06a.mp3	cabin-boy	I did not read it. I was afraid. Maybe he is not coming back in spring.
+q4-letter-on-canvas/a06b.mp3	cabin-boy	I lost his old knife. I told him in my last letter. Part four starts with "the knife." Maybe he is angry now.
+q4-letter-on-canvas/a07a.mp3	old-sailor	I will not read your letter. But it is very cold on that sea. Your father wrote one word, and then he warmed his hands. Every word took a long time.
+q4-letter-on-canvas/a08.mp3	dragon	I will sit in the middle. Then you can both hug me.
+q4-letter-on-canvas/b03.mp3	cabin-boy	He is not angry. He is coming home! And I hid this part all night!
+q4-letter-on-canvas/b03a.mp3	las	Listen! Open the door wide! Hot soup! One more chair! Spring will come soon. I will check the beans!
+q4-master-lost-voice/a01.mp3	narrator	It was the first day of April. The wind stopped. The sun came out.
+q4-master-lost-voice/a02.mp3	narrator	It was too quiet. The boy ran to you with a note.
+q4-master-lost-voice/a03.mp3	paper-boy	No work today! The master wrote it! Look!
+q4-master-lost-voice/a04.mp3	narrator	The note said, "No scraping today."
+q4-master-lost-voice/a05.mp3	dragon	Why did he write it? Where is his voice?
+q4-master-lost-voice/a06.mp3	narrator	The master opened his mouth. No words came out.
+q4-master-lost-voice/a07.mp3	paper-boy	I asked Hather. But the river was very loud.
+q4-master-lost-voice/a08.mp3	narrator	"Three days... not well... see a doctor," he said.
+q4-master-lost-voice/a09.mp3	paper-boy	Is he very sick? Is that why we have no work?
+q4-master-lost-voice/a10.mp3	narrator	Hather and Sylvie were gone. The only adult was the master.
+q4-master-lost-voice/a12.mp3	narrator	"You are right," he said. "His writing is very good."
+q4-master-lost-voice/a13.mp3	narrator	"He never tells us what he needs," said the boy.
+q4-master-lost-voice/a14.mp3	narrator	The big girl opened the door. She had a new note.
+q4-master-lost-voice/b01.mp3	narrator	The master pointed at a note. It said, "Paper?"
+q4-master-lost-voice/b02.mp3	girl	He wants paper! He needs to write a lot. Go!
+q4-master-lost-voice/b04.mp3	narrator	You brought the best paper. He waved his hands.
+q4-master-lost-voice/b05.mp3	narrator	You brought old paper. He waved his hands.
+q4-master-lost-voice/b06.mp3	narrator	You brought paper from the kitchen. It smelled like pickles!
+q4-master-lost-voice/b07.mp3	narrator	They brought more and more paper. Then he wrote, "Water!"
+q4-master-lost-voice/b08.mp3	narrator	They all brought him water in small cups. He pointed outside again.
+q4-master-lost-voice/b09.mp3	paper-boy	He wants more! He is so thirsty!
+q4-master-lost-voice/b10.mp3	narrator	He drank fourteen small cups. He shook his head after every cup.
+q4-master-lost-voice/b11.mp3	dragon	Is his neck itchy?
+q4-master-lost-voice/b12.mp3	narrator	He went out quickly. He came back with mud on his shoes.
+q4-master-lost-voice/b13.mp3	narrator	That night, he put a note on the door.
+q4-master-lost-voice/b14.mp3	girl	He wants breakfast! If he is hungry, he will get well!
+q4-master-lost-voice/b15.mp3	narrator	Everyone ran to the kitchen. Nora copied the notes.
+q4-master-lost-voice/b16.mp3	narrator	The big girl made a plan to take care of him.
+q4-master-lost-voice/b17.mp3	narrator	You heard water outside. But you were too sleepy.
+q4-master-lost-voice/c01.mp3	narrator	The next morning, the table was full of food.
+q4-master-lost-voice/c02.mp3	narrator	The master came in. He looked at all the food.
+q4-master-lost-voice/c03.mp3	narrator	He ate a lot. Then he put his knives in a bag.
+q4-master-lost-voice/c04.mp3	paper-boy	He is leaving! He has his bag!
+q4-master-lost-voice/c05.mp3	narrator	The boy sat on his foot and cried.
+q4-master-lost-voice/c06.mp3	narrator	He wrote a note. A black spot covered two words.
+q4-master-lost-voice/c07.mp3	narrator	The boy read it out loud. He was still crying.
+q4-master-lost-voice/c08.mp3	girl	He has no medicine?
+q4-master-lost-voice/c09.mp3	narrator	The words changed again and again.
+q4-master-lost-voice/c10.mp3	narrator	He wrote, "I am not sick."
+q4-master-lost-voice/c11.mp3	girl	My grandpa said that, too.
+q4-master-lost-voice/c12.mp3	narrator	They put him in a chair. One, two, three, up!
+q4-master-lost-voice/c13.mp3	narrator	He wrote a note on the chair. They read it wrong again.
+q4-master-lost-voice/c14.mp3	narrator	They put three blankets on him. You could only see his head.
+q4-master-lost-voice/c15.mp3	narrator	He wrote, "Let me write." But she took his pen away.
+q4-master-lost-voice/c16.mp3	narrator	He wrote with his finger. The boy cleaned it away.
+q4-master-lost-voice/c17.mp3	narrator	Benson read a story and fell asleep. The master walked back to work.
+q4-master-lost-voice/c18.mp3	narrator	Nora gave you the nine notes.
+q4-master-lost-voice/c19.mp3	girl	But he can't speak. He must be very sick.
+q4-master-lost-voice/c20.mp3	narrator	You went back to the mill. "He covered two words," she said. "Are they terrible words?"
+q4-master-lost-voice/c21.mp3	narrator	You looked again. The black spot was gone!
+q4-master-lost-voice/c22.mp3	dragon	Look at the floor! Black dots! They go outside!
+q4-master-lost-voice/d01.mp3	narrator	You found a ball of ink. It was afraid of you.
+q4-master-lost-voice/d02.mp3	dragon	It lost its name. It keeps saying sorry.
+q4-master-lost-voice/d03.mp3	narrator	Sylvie was not here. The dragon stood in front of you.
+q4-master-lost-voice/d05.mp3	narrator	You read its name. The ink changed its shape.
+q4-master-lost-voice/d06.mp3	narrator	It became a word. The word was "ask".
+q4-master-lost-voice/d07.mp3	ink-wraith-restored	I was a word once. Somebody rubbed me out.
+q4-master-lost-voice/d08.mp3	narrator	It wanted to stand with the other words. It sat on two of them.
+q4-master-lost-voice/d09.mp3	ink-wraith-restored	I am sorry. I took two words. Can you read them?
+q4-master-lost-voice/d10.mp3	narrator	The first word had a mouth on the left. The second was very small.
+q4-master-lost-voice/d11.mp3	dragon	Is that all? I lost my voice once. I sang too much!
+q4-master-lost-voice/d12.mp3	narrator	"I am not leaving. I lost my voice." That was all!
+q4-master-lost-voice/d14.mp3	narrator	It jumped into your pocket. Your pocket was still clean.
+q4-master-lost-voice/d15.mp3	narrator	"Somebody needs me?" it said. It jumped into your pocket.
+q4-master-lost-voice/d16.mp3	narrator	You gave the pen back. The master wrote, "Sit down, all of you."
+q4-master-lost-voice/d17.mp3	narrator	He took a big piece of paper. He wrote until late.
+q4-master-lost-voice/e01.mp3	narrator	On day three, the master put up a very long note.
+q4-master-lost-voice/e02.mp3	narrator	He still had no voice. So you read it to everyone.
+q4-master-lost-voice/e03.mp3	narrator	The big girl read her old rule. Her ears turned red.
+q4-master-lost-voice/e04.mp3	girl	I am sorry. I saw you shake your head.
+q4-master-lost-voice/e05.mp3	dragon	I saw it, too! I thought he was dancing.
+q4-master-lost-voice/e06.mp3	narrator	The master's shoulders moved up and down. The boy stopped and turned around.
+q4-master-lost-voice/e07.mp3	paper-boy	Master, are you sick? Or are you laughing?
+q4-master-lost-voice/e08.mp3	narrator	He was laughing! Soon everyone was laughing, too.
+q4-master-lost-voice/e09.mp3	narrator	The door opened. Hather and Sylvie were back.
+q4-master-lost-voice/e10.mp3	hather	He only lost his voice! I told you!
+q4-master-lost-voice/e11.mp3	narrator	"The river was loud," said the boy. "But we gave him a lot of water!" "Slowly!" said Hather.
+q4-master-lost-voice/e12.mp3	narrator	The word "ask" jumped onto the table. The master looked at it.
+q4-master-lost-voice/e13.mp3	ink-wraith-restored	Do you want to ask me to stay?
+q4-master-lost-voice/e14.mp3	narrator	The word stood on a small board. Now the board said, "Ask me first."
+q4-master-lost-voice/e15.mp3	narrator	They asked him about everything. Now his neck was tired!
+q4-master-lost-voice/e16.mp3	narrator	On day four, he opened his mouth. Everyone stopped eating.
+q4-master-lost-voice/e17.mp3	mill-master	...Paper?
+q4-master-lost-voice/e18.mp3	narrator	They jumped up. Then they stopped and looked at the board.
+q4-master-lost-voice/e19.mp3	paper-boy	Or is it another day with no work?
+q4-master-lost-voice/e20.mp3	narrator	"Eat first," he said. "The paper can wait."
+q4-medicine-lock/a02.mp3	las	I am fine! It is just a small cut! Go away! The soup will get cold!
+q4-medicine-lock/a04.mp3	sylvie	He can move his finger. The cut is not deep. I must press it and not let go. Please get the gauze.
+q4-medicine-lock/a06.mp3	old-sailor	There is a note on the door. But my eyes are bad at night. You read it, and I will turn.
+q4-medicine-lock/b01a.mp3	cabin-boy	I know "right"! "That is right!" So it says, "Turn it the right way"?
+q4-medicine-lock/b03.mp3	cabin-boy	Do we need to push it? On this ship, we hit things, and then they work.
+q4-medicine-lock/b08.mp3	old-sailor	It is open! That sound was different!
+q4-medicine-lock/b08a.mp3	las	I heard you. Right, left, right. What if nobody could read that note?
+q4-medicine-lock/b08b.mp3	sylvie	Then keep pressing and call another adult. First, press the cut. Next, hold up your hand. Then call for help. The cabinet comes later.
+q4-missing-post/a01.mp3	narrator	It is three in the afternoon. A cart stops by the stone post. The girl's father is going to Bean Village. There is room for you.
+q4-missing-post/a02.mp3	cart-dad	It is only two kilometers away! I go there twice a year. I never get lost. I can go there with my eyes closed!
+q4-missing-post/a03.mp3	pasture-visitor	Dad, last time you closed your eyes, we fell into a ditch.
+q4-missing-post/a04.mp3	narrator	He pats the post. One side says "Bean Village 2." The other side says "Ferry 0." There is a post every quarter of a kilometer.
+q4-missing-post/a05.mp3	narrator	The old man who fixes boots walks around the cart. He looks at the wheels. He looks at your shoes. Then he points to the south.
+q4-missing-post/a06.mp3	boot-soldier	Follow the stone posts. If there is no post, do not go.
+q4-missing-post/a07.mp3	narrator	He goes back and sits on a long flat stone. It has old leather and dry mud on it. The dragon wants to sit there, too. "No," says the old man. "This one is the best."
+q4-missing-post/a08.mp3	narrator	The horse needs some water first. "Walk to the next post," says the girl. "Write down all the words on it. I want to count the posts."
+q4-missing-post/b01.mp3	narrator	You find the next post. The north side says "Bean Village 1 3/4." You walk around it. The south side says "Ferry 1/4."
+q4-missing-post/b03.mp3	narrator	You walk south, so Bean Village is nearer. The number gets smaller. "My number gets bigger!" says the dragon. He is looking at the other side.
+q4-missing-post/b04.mp3	narrator	Two and zero make two. One and three quarters and one quarter make two, too. The road is two kilometers. So the two sides always make two.
+q4-missing-post/b05.mp3	narrator	You get on the cart and go south. The dry river is on your left. The sun is on your right.
+q4-missing-post/b06.mp3	sylvie	Wait. The sun was on our right side. But on that wide road, the sun was on our left.
+q4-missing-post/b08.mp3	narrator	You point to the sun with your left hand. That is west. So you are facing north! The wide road goes in a big circle.
+q4-missing-post/b09.mp3	narrator	The girl says, "Try it. Point to the sun with your left hand." Now you are facing the ferry. That is north! The wide road goes in a big circle.
+q4-missing-post/b10.mp3	narrator	You go to the left this time. Then a horse runs out! It has an old mail bag. It runs around and around the hole. Father pulls the cart back.
+q4-missing-post/b11.mp3	cart-dad	Nobody gets off the cart! That horse is scared, and it may kick. The sun is low, too. We will come back tomorrow morning.
+q4-missing-post/b12.mp3	narrator	You look back at the horse. Its feet made a deep ring in the ground. It stops at the left road. It stops at the right road. Then it runs again.
+q4-missing-post/c01.mp3	narrator	In Edd's hut, there are many old papers on the wall. "Yes!" says Edd. "People always asked the way. So someone wrote it down."
+q4-missing-post/c02.mp3	dragon	It is not angry. It is looking for its post!
+q4-missing-post/c02b.mp3	narrator	The girl uses beans for the posts. She leaves one place empty and draws a very small horse there. Her father stands at the door and looks at it.
+q4-missing-post/c02c.mp3	cart-dad	Today I only looked for the wide road. So I was wrong. It is good that you looked at the sun.
+q4-missing-post/c02d.mp3	dragon	You were right about one thing! You said it was near. It is near! We were next to it all day!
+q4-missing-post/c03.mp3	narrator	You copy the paper. Outside, the old man is still on his flat stone, with a small lamp. "Take some water tomorrow," he says. "And never stand behind that horse."
+q4-missing-post/d01.mp3	narrator	It is morning. The sun is on your left now, and you go south. You pass the middle post. "We will see you only two times today," the dragon tells it.
+q4-missing-post/d02.mp3	narrator	The horse is still running in a ring. Father stops the cart far away. There is a tag on the horse's neck. But there is no name on it.
+q4-missing-post/d03.mp3	sylvie	It may run into us. I will stand in front, so stay behind my shield. Read its name to it.
+q4-missing-post/d05.mp3	narrator	You read the last word. The horse stops at last. It goes to the hole and puts out its neck. But there is no post there. It almost falls.
+q4-missing-post/d06.mp3	narrator	The dragon and the horse talk for a long time. Then the dragon sits down on the grass. He tells you the story.
+q4-missing-post/d07.mp3	narrator	The mail bag is still closed. There are seven letters in it. They are all for Bean Village. They went around and around here since spring.
+q4-missing-post/d08.mp3	cart-dad	Let us go! We take the small road on the left! And we will help it bring the letters!
+q4-missing-post/d10.mp3	narrator	The wheel goes three meters each time. So you count. Eighty-four times! There is a post in the grass. "Bean Village, one half!" shouts the dragon.
+q4-missing-post/d11.mp3	narrator	The morning sun stays on your left all the way. Good. Then you see a post in the grass. "Bean Village, one half!" shouts the dragon.
+q4-missing-post/d12.mp3	narrator	You see the village. There are eleven houses. But there is no smoke, no dog and no goose. Father calls. No one answers.
+q4-missing-post/d13.mp3	pasture-visitor	Where is everybody? Last year there were so many people here.
+q4-missing-post/d14.mp3	narrator	You hold hands and walk to the first house. There is a paper on the door. It is full of words. Many people wrote on it.
+q4-missing-post/d15.mp3	narrator	You go west to the big road. Now you smell bean soup! There are eleven new houses. A woman sits by the well. She sees the horse.
+q4-missing-post/d16.mp3	bean-granny	It is the mail horse! It is here! Come out, everyone! It is really here!
+q4-missing-post/d17.mp3	narrator	All the doors open. People pat the horse and give it carrots. "We had no letters since spring," says the woman. "We thought people forgot us."
+q4-missing-post/d18.mp3	dragon	No one forgot you! The letters went around and around! We did, too, three times!
+q4-missing-post/d19.mp3	narrator	The woman brings a box, and you stand on it. She asks you to read the letters out loud. You read all seven. The people ask you to read three of them again.
+q4-missing-post/d20.mp3	narrator	Who wrote the third letter? Everyone wants to know. The girl looks at her father. His ears are very red.
+q4-missing-post/d21.mp3	cart-dad	Well... that man writes very nicely.
+q4-missing-post/d22.mp3	narrator	Honk! A big white goose comes out. Six young geese walk behind her. She sees the father. She puts her neck down. All six put their necks down, too.
+q4-missing-post/d23.mp3	bean-granny	She is a mother this year. Run fast. The little ones bite, too.
+q4-missing-post/d24.mp3	narrator	The father runs around his cart two times. Then he jumps on it. The girl puts the bags of beans on it, too. Seven homes write back.
+q4-missing-post/d24b.mp3	narrator	The woman gives you bean soup, bean rice and bean cakes. "Do you have anything with no beans?" asks the dragon. She thinks. "Yes," she says. "Salt."
+q4-missing-post/d24c.mp3	pasture-visitor	We will tell everyone that you live here. Then the letters will come next year!
+q4-missing-post/d25.mp3	narrator	"That post is so heavy," says the woman. "Who took it away? You cannot eat it." No one knows. The horse goes back to the ferry with you.
+q4-missing-post/e01.mp3	narrator	The horse is at the old man's hut. The old man sits on his long flat stone. He looks at the horse. The horse looks at him.
+q4-missing-post/e02.mp3	boot-soldier	Does it want new shoes? I cannot make shoes for a horse.
+q4-missing-post/e03.mp3	narrator	The horse pushes his back, very gently. So the old man stands up. Then the horse puts its neck on the stone. It closes its eyes. It feels so good!
+q4-missing-post/e04.mp3	narrator	"Rule four!" shouts the girl. You remember it, too. The dragon puts his head under the stone. You can only see his tail.
+q4-missing-post/e05.mp3	dragon	Bean Village, three quarters! And there is an arrow! And there is a bean. Can I eat it?
+q4-missing-post/e06.mp3	narrator	Everyone looks at the old man. He takes off the leather and the dry mud. "Ferry 1 1/4," it says. Then he turns the stone over. "Bean Village 3/4," says the other side.
+q4-missing-post/e08.mp3	boot-soldier	At the fork in the road. It was spring. It was down in the grass, and it had mud all over it. I thought it was just a stone. I wanted a place to sit.
+q4-missing-post/e09.mp3	boot-soldier	Because you helped. What if no one did? It was spring. It was down in the grass, and it had mud all over it. I thought it was just a stone.
+q4-missing-post/e10.mp3	boot-soldier	I sat on it, all spring and all summer. And I told people, "If there is no post, do not go."
+q4-missing-post/e11.mp3	narrator	You remember his story. He put up signs in every place he went. Now he looks at his hands. The dragon sits next to him. The bean is gone.
+q4-missing-post/e12.mp3	dragon	You did not know! It was face down. I sit on things, too. I sat on Sylvie's hat. The hat did not tell me.
+q4-missing-post/e13.mp3	narrator	The old man gets his shovel. He wants to go now. "It is almost dark," says Sylvie. "Someone may get hurt." So he waits. But he sleeps in his boots.
+q4-missing-post/e14.mp3	narrator	The people from Bean Village come, too. They add new words to the posts. "The village has moved. Take the big road." They draw a goose, too.
+q4-missing-post/e15.mp3	narrator	The old man has no seat now. He finds a round stone. He finds a square one. Before he sits, he always turns the stone over to look.
+q4-missing-post/e16.mp3	narrator	The dragon does it, too. Before he eats, he turns his plate over to look. All the cookies fall on the ground.
+q4-moth-day-off/a02.mp3	nico	The moth is not here. It came to work for twenty-seven days. It was never late.
+q4-moth-day-off/a04.mp3	dragon	Do not worry! I can do the job tonight! I have wings, too!
+q4-moth-day-off/b02.mp3	dragon	Is it sick? Or did it find a new ship?
+q4-moth-day-off/c02.mp3	nico	For eight years, I watched the lamp. I forgot to watch the moon.
+q4-moth-day-off/c03.mp3	old-sailor	It gets no money, and it never takes a day off. Give it a rest! I will tell the fishing boats.
+q4-new-sailor-test/a02.mp3	cabin-boy	Come here! There are words under the bell! I never cleaned under here before!
+q4-new-sailor-test/a04.mp3	cabin-boy	Pick up a lamp, new sailor. Look behind the rain barrel!
+q4-new-sailor-test/a06.mp3	old-sailor	I do not know it. The words are ugly. Some boy did this at night.
+q4-new-sailor-test/a08.mp3	cabin-boy	Nobody told me how to be a sailor. Maybe this is the test. I want to try it. Will you come with me?
+q4-new-sailor-test/a11.mp3	dragon	OK! Let us go and get the "behind." Is it a big one?
+q4-new-sailor-test/b02.mp3	dragon	I will go! I am small. I will read it and come back.
+q4-new-sailor-test/b04.mp3	sylvie	Do not push. Let your breath out slowly. Good. I have you now.
+q4-new-sailor-test/b06.mp3	cabin-boy	"Look under the table." There is only one table on this ship!
+q4-new-sailor-test/c05.mp3	las	Soup first! See? This person is very smart. Sit down, all of you!
+q4-new-sailor-test/c08.mp3	cabin-boy	On my first day, I sat on the rope, too.
+q4-new-sailor-test/d02.mp3	cabin-boy	Beside means next to it. I see a stone, some grass, a button... Here! This piece of wood!
+q4-new-sailor-test/d05a.mp3	cabin-boy	The words did not go away! They were hiding in the wood. Put the lamp down low, and they all come out!
+q4-new-sailor-test/d06.mp3	dragon	One stone, two stones, three stones... This island is all stones!
+q4-new-sailor-test/e02.mp3	sylvie	First, look between the stones with the lamp. Check for crabs. Do not move any stones.
+q4-new-sailor-test/e07.mp3	finn	Good evening! What are you doing by the stones? Do you want to buy a new one? I do not have any today.
+q4-new-sailor-test/f03.mp3	old-sailor	Do not think too much. It is a box. Tell it to open. OPEN!
+q4-new-sailor-test/f07.mp3	cabin-boy	Please. Please open.
+q4-new-sailor-test/f09.mp3	sylvie	This box forgot its name. It heard you say please. Now read its name. Keep your hands off the lid.
+q4-new-sailor-test/f13.mp3	old-sailor	When I was sixteen, I was tall. After that, I stopped growing.
+q4-new-sailor-test/f18.mp3	cabin-boy	It is OK. You are talking to me now. And I passed the test!
+q4-new-sailor-test/g02a.mp3	old-sailor	This is better than mine. The S is right. Wait, let me look again. Yes, it is right.
+q4-new-sailor-test/g02b.mp3	dragon	Say "please," and you are "pleased." The word got bigger!
+q4-overslept/a03.mp3	dirk	Where is the rooster? Why did he not crow? In thirty years, he never forgot!
+q4-overslept/a04.mp3	dragon	Wow, is that rooster thirty years old?
+q4-overslept/a06.mp3	cook	I slept too long! I never slept so well in eight years! I am so angry!
+q4-overslept/a07.mp3	dirk	The rooster is sick. Or he is gone. Or he is broken!
+q4-overslept/a08.mp3	dragon	Can a rooster break? How do you fix it?
+q4-overslept/a10.mp3	sylvie	It sounds like a rooster, but it is so quiet. Let us follow it. It will get louder.
+q4-overslept/b02.mp3	dragon	He says he started before the sun came up! His neck hurts! Nobody got up! He says you are very rude!
+q4-overslept/b05.mp3	dragon	It is morning already! Look, the sun is so big!
+q4-overslept/b06.mp3	gate-gargoyle	No rooster, no morning. That is the rule.
+q4-overslept/b08.mp3	sylvie	It is a good guard. But this is the wrong gate. Read its name. I will stand in front.
+q4-overslept/b11.mp3	gate-gargoyle	...This is not a city gate.
+q4-overslept/b12.mp3	gate-gargoyle	Last night, I saw people here. They came one by one. They were so quiet. I thought they wanted to break in.
+q4-overslept/b17.mp3	dragon	I heard it! The blankets ate his voice! Each one took a bite!
+q4-overslept/b18.mp3	dirk	Good. The rooster is not broken. So who put seven blankets on him?
+q4-overslept/c02.mp3	cook	You went there, too? I thought it was only me! I was afraid they were cold!
+q4-overslept/c05.mp3	dirk	Whose is this one? I do not know! I stayed home last night! Is there a bear on it? I do not know that, either!
+q4-overslept/c08a2.mp3	dirk	...I found it. I was three years old.
+q4-overslept/c10.mp3	gate-gargoyle	When the sun comes up, I knock three times. Then he crows. Then it is morning.
+q4-overslept/c11.mp3	dragon	What if he does not crow?
+q4-overslept/c12.mp3	gate-gargoyle	Then I will do it. I practiced. Cluck.
+q4-overslept/c14.mp3	luo	Well... can we do it again next month? Just for one morning?
+q4-overslept/c15.mp3	dirk	No! Do not even think about it!
+q4-overslept/c17.mp3	dirk	...Which day?
+q4-ox-sixty-years-late/a01.mp3	narrator	Sylvie dug a hole. Her tool hit something hard.
+q4-ox-sixty-years-late/a02.mp3	narrator	You saw a horn, an ear, and half a face.
+q4-ox-sixty-years-late/a03.mp3	sylvie	Step back! It is a stone ox. It lost its name.
+q4-ox-sixty-years-late/a04.mp3	narrator	The ox opened its eyes. It saw the sun.
+q4-ox-sixty-years-late/a05.mp3	stone-ox-blank	It is morning! Where is the wheat? I am late!
+q4-ox-sixty-years-late/a06.mp3	narrator	It walked in a circle. It could not stop.
+q4-ox-sixty-years-late/a07.mp3	narrator	Sylvie held up her shield. "Read its name!"
+q4-ox-sixty-years-late/a09.mp3	narrator	You read its name. The ox stopped.
+q4-ox-sixty-years-late/a10.mp3	stone-ox-restored	I am sorry. How late am I?
+q4-ox-sixty-years-late/a11.mp3	narrator	There was a wooden board on its back. You read it first.
+q4-ox-sixty-years-late/a12.mp3	narrator	There was no date on the board.
+q4-ox-sixty-years-late/a13.mp3	sylvie	We will wait here. Go and ask old Pete.
+q4-ox-sixty-years-late/b01.mp3	narrator	Old Pete listened. Then he dropped some oil on his shoe.
+q4-ox-sixty-years-late/b02.mp3	pete	That was my father! I was ten years old.
+q4-ox-sixty-years-late/b03.mp3	pete	Every morning, the ox waited for me to eat.
+q4-ox-sixty-years-late/b04.mp3	narrator	He told you many things. You wrote them on the ground.
+q4-ox-sixty-years-late/b05.mp3	narrator	It was sixty years ago!
+q4-ox-sixty-years-late/b07.mp3	narrator	You counted again. It was twenty-one thousand nine hundred.
+q4-ox-sixty-years-late/b08.mp3	narrator	It was twenty-one thousand nine hundred.
+q4-ox-sixty-years-late/b09.mp3	pete	I walked over it every day! Wait. I will come with you.
+q4-ox-sixty-years-late/c01.mp3	narrator	The ox said sorry to everyone.
+q4-ox-sixty-years-late/c02.mp3	dragon	That is a pole!
+q4-ox-sixty-years-late/c03.mp3	stone-ox-restored	It is so thin. It needs breakfast, too.
+q4-ox-sixty-years-late/c04.mp3	narrator	You read the board into its left ear.
+q4-ox-sixty-years-late/c05.mp3	narrator	"Nobody called me?" it asked.
+q4-ox-sixty-years-late/c06.mp3	pete	No. I thought the adults told you.
+q4-ox-sixty-years-late/c07.mp3	narrator	The ox smelled his hair and his hands.
+q4-ox-sixty-years-late/c08.mp3	stone-ox-restored	You are the little boy! Why are you so old?
+q4-ox-sixty-years-late/c09.mp3	pete	Look at you! You have grass in your ears!
+q4-ox-sixty-years-late/c10.mp3	narrator	The mill made paper now. It did not need wheat.
+q4-ox-sixty-years-late/c11.mp3	mill-master	But we need stone powder for the paper. Can you help us?
+q4-ox-sixty-years-late/c12.mp3	narrator	They found two old stones. One was for powder. One was for wheat.
+q4-ox-sixty-years-late/c13.mp3	narrator	Pete ate the first pancake. "Am I late?" asked the ox.
+q4-ox-sixty-years-late/c14.mp3	pete	Just in time. I am hungry now.
+q4-quiet-bird/a02.mp3	torben	No song, no work. Nobody goes in.
+q4-quiet-bird/a04.mp3	luo	It is losing its old feathers! My grandpa had birds. They stop singing for weeks. Do we stop for weeks, too?
+q4-quiet-bird/a06.mp3	torben	...I did not say he is wrong. I said, we do not know yet.
+q4-quiet-bird/b01a.mp3	luo	See? Last October it lost its feathers! It is October again. It must be the same!
+q4-quiet-bird/b03.mp3	luo	Then... take it away from the mine. If it sings there, it is not the feathers.
+q4-quiet-bird/b03a.mp3	quinn	If it is the feathers, it will not sing anywhere. That is a fair test.
+q4-quiet-bird/b05.mp3	dragon	It says the sun is nice! It says the air in there is bad! Its head feels heavy!
+q4-quiet-bird/b07a.mp3	dirk	We stop today. You will still get your money. But what about tomorrow?
+q4-quiet-bird/b07b.mp3	dirk	Good. We look for the reason. You will still get your money. But where do we start? We cannot go in.
+q4-quiet-bird/b09.mp3	dragon	Is there a fire?
+q4-quiet-bird/b10.mp3	torben	That is air from the mine. It is warm inside. On a cold day, you can see it. ...There must be three.
+q4-quiet-bird/c02a.mp3	dragon	Does the mountain breathe, too? Then it has a stuffy nose!
+q4-quiet-bird/c05.mp3	luo	...What if we went in this morning?
+q4-quiet-bird/c07.mp3	luo	My grandpa's birds really did stop for weeks.
+q4-quiet-bird/c08.mp3	torben	I know. Your grandpa was right. So I had to think, too. Then I stopped you.
+q4-quiet-bird/c09a.mp3	cook	So noisy! ...But do not tell it to stop, or there is no breakfast tomorrow!
+q4-quiet-bird/c11.mp3	torben	Now you can go.
+q4-rain-barrel/a02.mp3	las	Yesterday afternoon, the rain barrel was full. I saw it! This morning, more than half of the water was gone!
+q4-rain-barrel/b02.mp3	dragon	There is more water, not less! This barrel makes water! Let us wait. It will be full soon!
+q4-rain-barrel/b06.mp3	tankard-imp	You did not pay! You did not pay! Nobody paid!
+q4-rain-barrel/b07.mp3	sylvie	It is a cup imp. There is one at the inn. This one lives on the ship. The rain washed its name away.
+q4-rain-barrel/c02.mp3	las	Wait! I took water only once! This morning, I... Oh. I washed an apron.
+q4-rain-barrel/c04.mp3	old-sailor	Next time, tell us first! You can wash any socks you like. But save some water for the soup.
+q4-same-rope/a02.mp3	dragon	This is radish soup. Why is there no radish in it?
+q4-same-rope/a03.mp3	cook	Good question! When the thief stands up, the radish will come back!
+q4-same-rope/a05.mp3	cook	There are no pumpkins in that garden! You three did not take anything! You just want good soup! Sit down!
+q4-same-rope/a07.mp3	cook	The ropes are the same. So the gardens are the same. So the radishes must be the same. Someone took the rest!
+q4-same-rope/a09.mp3	dragon	I do not think he lied. He even wrote about his shaky hands.
+q4-same-rope/b02.mp3	quinn	I have ninety-eight. Evan's grandma counted them with her hands. She never misses one.
+q4-same-rope/b03.mp3	luo	I only have forty-eight! Hunt helped me. He shouted every number. Everyone heard him!
+q4-same-rope/b07.mp3	luo	Then where did my radishes go?
+q4-same-rope/b12.mp3	luo	I did not lose any! My garden is just smaller! ...Wait. So I did a good job all this time!
+q4-same-rope/b13.mp3	quinn	The ropes are the same. How can the gardens be different? I made those ropes. They are not too short.
+q4-same-rope/c02.mp3	tankard-imp	Ninety-eight! Forty-eight! I was right! You all owe me something!
+q4-same-rope/c03.mp3	cook	It was you? I thought the barrel just cracked!
+q4-same-rope/c05.mp3	sylvie	It remembers everyone's soup. But nobody remembers it. You read. Cook, give me that lid, please.
+q4-same-rope/c09.mp3	cook	I never said sorry to a cup before. ...What do I say first?
+q4-same-rope/c11a.mp3	cook	You... you counted right. You were right every time. I did not go and look. I am sorry.
+q4-same-rope/c11b.mp3	cook	I called you a liar. That was wrong. You never lied to me. I am sorry.
+q4-same-rope/c12.mp3	tankard-imp	The cook. Sorry, one time. I got it. I will write it down.
+q4-same-rope/c17.mp3	tankard-imp	Number one, three radishes. Number two, five radishes. Number three, one pumpkin. You said you took them. I wrote it down.
+q4-same-rope/c18.mp3	cook	Did you hear that? You three wash the bowls tonight!
+q4-sheep-says-no/a01.mp3	narrator	It was April. The sheep had a new word. It was "No!"
+q4-sheep-says-no/a02.mp3	paper-boy	The sheep always says no. That can help me!
+q4-sheep-says-no/a03.mp3	narrator	Yesterday he asked for more soup. The sheep said no. Today he asked in a new way.
+q4-sheep-says-no/a04.mp3	paper-boy	There is one pancake left. What should I ask?
+q4-sheep-says-no/a06.mp3	narrator	The sheep said no. You both thought of a new question.
+q4-sheep-says-no/a07.mp3	narrator	He said it three times. Then he ran to the sheep.
+q4-sheep-says-no/a08.mp3	narrator	He came back with a happy face. Six people heard him.
+q4-sheep-says-no/b01.mp3	narrator	People stood in a line. The sheep said no to everyone.
+q4-sheep-says-no/b02.mp3	narrator	The big girl was the last one. She looked at the boy.
+q4-sheep-says-no/b03.mp3	girl	Sheep, can he skip the sweeping today?
+q4-sheep-says-no/b04.mp3	sheep	No!
+q4-sheep-says-no/b05.mp3	narrator	She gave him the broom. Dust flew in the sheep's face.
+q4-sheep-says-no/b06.mp3	narrator	The dragon had a simple question. It sat down.
+q4-sheep-says-no/b07.mp3	dragon	Do you want to play with me?
+q4-sheep-says-no/b08.mp3	sheep	No!
+q4-sheep-says-no/b09.mp3	narrator	The dragon ran away. The sheep called after it.
+q4-sheep-says-no/c01.mp3	narrator	The dragon was under the cart. The sheep ran around it.
+q4-sheep-says-no/c02.mp3	dragon	I know. You said it eleven times.
+q4-sheep-says-no/c04.mp3	narrator	The sheep's ears pointed at the dragon.
+q4-sheep-says-no/c05.mp3	narrator	The sheep's ears pointed at the dragon.
+q4-sheep-says-no/c06.mp3	narrator	"Do not listen," you said. "Look at its ears!"
+q4-sheep-says-no/c07.mp3	narrator	They rolled in the grass. The sheep's ears were up.
+q4-sheep-says-no/c08.mp3	dragon	That was a happy "No"! Now I see!
+q4-sheep-says-no/c09.mp3	sheep	No!
+q4-sheep-says-no/c10.mp3	narrator	The boy thought about the other questions.
+q4-sheep-says-no/c11.mp3	narrator	The big girl had written the questions down.
+q4-sheep-says-no/d01.mp3	narrator	You showed the paper to the master. He read it.
+q4-sheep-says-no/d02.mp3	mill-master	It wanted to listen? I thought it was tired of me.
+q4-sheep-says-no/d03.mp3	narrator	He sat on the grass and read to the sheep.
+q4-sheep-says-no/d04.mp3	sheep	No!
+q4-sheep-says-no/d05.mp3	narrator	Its ears were up, so he read it four times.
+q4-sheep-says-no/d06.mp3	narrator	Hather washed her boots. She washed them three times.
+q4-sheep-says-no/d07.mp3	narrator	The sheep took the broom and ran. What a mess!
+q4-six-one-shoe/a02.mp3	four-family	Did you see my shoe? The right one! It looks like this one, but it is the right one!
+q4-six-one-shoe/a03.mp3	dragon	I can smell it! ...I found it! It is so strong! Oh. That is the left one.
+q4-six-one-shoe/a05.mp3	four-family	One shoe, five places! Can it walk? If I do not find it, I must hop to work!
+q4-six-one-shoe/a07.mp3	four-family	The bed was the last place! But I looked there. The blanket was empty!
+q4-six-one-shoe/b03.mp3	dragon	"Da!" means "Here!" The baby was right! Nobody listened!
+q4-six-one-shoe/b09.mp3	four-family	Put wet shoes here! Put all shoes here! Even shoes that are afraid of spiders!
+q4-spoon-tail/a02.mp3	cook	Thirteen! I counted three times. There were twenty-four this morning. Who took my eleven spoons?
+q4-spoon-tail/a05.mp3	dragon	Why is everyone so quiet? Is somebody in trouble?
+q4-spoon-tail/a06.mp3	cook	Somebody took eleven of my spoons.
+q4-spoon-tail/a07.mp3	dragon	A spoon thief! I will catch him! He must be near. Be quiet and listen for his steps!
+q4-spoon-tail/a11.mp3	dragon	I did not take them! They followed me!
+q4-spoon-tail/a13.mp3	sylvie	Try to pull one. It is tight, but it comes off.
+q4-spoon-tail/a16.mp3	dragon	"He may not know it." That is a good line! That is me!
+q4-spoon-tail/a19.mp3	sylvie	It is a lodestone. It pulls iron. I saw one in the city, but it was very small. This one is huge.
+q4-spoon-tail/a20.mp3	dragon	So they like the stone. They do not like me.
+q4-spoon-tail/a21.mp3	cook	Never mind who likes who. Where did you get this stone?
+q4-spoon-tail/b02.mp3	mira	It is still there! I tied it three times. Is it pretty?
+q4-spoon-tail/b04.mp3	dragon	But she was cutting a pumpkin. She did not look at me. So I turned around and around by the spoons.
+q4-spoon-tail/b05.mp3	mira	Then you walked back. Did you not hear the noise?
+q4-spoon-tail/b06.mp3	dragon	I did. I thought pretty things always sound like that.
+q4-spoon-tail/c02.mp3	cart-man	Forty-one, forty-two... Do not talk to me. I will forget the number. ...See? I forgot.
+q4-spoon-tail/c04.mp3	cart-man	No! The nails are sharp! They will hurt you!
+q4-spoon-tail/c09.mp3	cart-man	One hundred and eighteen. The box says one hundred and twenty. Two are missing!
+q4-spoon-tail/c11.mp3	cart-man	No wonder! I felt taller on the right side today!
+q4-spoon-tail/c17.mp3	cook	This one will not stick to you. You must hold it yourself.
+q4-spoon-tail/c18.mp3	dragon	So if it stays with me, it really likes me!
+q4-spoon-tail/c19.mp3	cook	If you say so. Now eat.
+q4-ten-goats/a02.mp3	cabin-boy	The village people took our blankets. We gave them the blankets. I am not sorry. I am just cold.
+q4-ten-goats/a04.mp3	nico	A big boat will go to Three Lamps Harbor. I will send a message tonight. We need some old coats. Thick coats.
+q4-ten-goats/a06.mp3	las	Seven is not enough! Last time, people came up all wet. We need three more. Anyone can wear them!
+q4-ten-goats/a08.mp3	nico	You read, and I send. The last word starts with C. Long, short, long, short. Do not hurry.
+q4-ten-goats/a13.mp3	dragon	I want a big pocket. A pancake must fit in it. Two pancakes are better.
+q4-ten-goats/b02.mp3	cabin-boy	That coat... did it just say something?
+q4-ten-goats/b04.mp3	goat-boatman	Ten warm goats! They are all here! We asked you. You said, "Yes. Cold."
+q4-ten-goats/b06.mp3	goat-boatman	She said, "Sleep with the goats. You will be warm." And read the signs first, please.
+q4-ten-goats/b10.mp3	dragon	Watch me! I go first, and they go after me. Follow me!
+q4-ten-goats/b12.mp3	dragon	Who can tell them to stop? My feet hurt! I need to go to the bathroom!
+q4-ten-goats/c02.mp3	sylvie	She was hungry. Next time, we will look for seaweed first.
+q4-ten-goats/c04.mp3	dragon	She only said "please." And the goat came! That is a good word.
+q4-ten-goats/d06.mp3	cabin-boy	It is the captain! It is his tail! He walks here every night!
+q4-ten-goats/d08.mp3	nico	They asked us, and we answered. But I did not ask, "What did you read?"
+q4-ten-goats/d09.mp3	sylvie	After a big message, say, "Read it back." Then we can find the wrong word.
+q4-ten-goats/g02.mp3	las	Stand still! I need your milk! Everyone is waiting!
+q4-ten-goats/g04.mp3	las	...Please.
+q4-ten-goats/g09.mp3	cabin-boy	Yesterday, ten goats were too many. Today, I know all of them. Ten is just right.
+q4-ten-goats/e03.mp3	old-sailor	The weight is fine. But ten goats may run to one side. Then what?
+q4-ten-goats/e08.mp3	goat-boatman	The cat goes out, and the goat goes in. I will read it back: ten goats. We do not want a cat!
+q4-ten-goats/e10.mp3	las	Holes are fine! They are warm! Seven are for us. Where do the other three go?
+q4-two-line-letters/a01.mp3	narrator	You wrote a long letter home. The big girl looked at it.
+q4-two-line-letters/a02.mp3	girl	You write too much! I only write two lines.
+q4-two-line-letters/a03.mp3	narrator	Her letter said, "I am fine. Do not worry."
+q4-two-line-letters/a04.mp3	girl	My family writes the same words. Look.
+q4-two-line-letters/a05.mp3	narrator	She had twenty letters. All of them said the same thing.
+q4-two-line-letters/a06.mp3	dragon	Then one letter is enough! You can read it twenty times!
+q4-two-line-letters/a07.mp3	narrator	She laughed. But you saw something strange.
+q4-two-line-letters/a09.mp3	narrator	The ink did not help. So you looked at the lines.
+q4-two-line-letters/a10.mp3	narrator	You looked at every line. The dragon smelled the paper.
+q4-two-line-letters/a11.mp3	narrator	You told them what you saw. The boy wrote it down.
+q4-two-line-letters/a12.mp3	narrator	Her brother was four when she left. Now he was nine.
+q4-two-line-letters/a14.mp3	narrator	"But they said they were fine," she said.
+q4-two-line-letters/a15.mp3	narrator	"I should ask them," she said. "But will they tell me?"
+q4-two-line-letters/a16.mp3	girl	One winter, my hands hurt a lot. I wrote, "I am fine."
+q4-two-line-letters/a17.mp3	narrator	She took new paper. She wrote only one word: "Mom".
+q4-two-line-letters/a18.mp3	girl	Every day is the same. What can I write?
+q4-two-line-letters/a19.mp3	narrator	You said, "Let's walk through yesterday." She came with you.
+q4-two-line-letters/b01.mp3	narrator	Yesterday she made a hole in the paper. She fixed it.
+q4-two-line-letters/b02.mp3	girl	I made nine stitches. They are quite straight.
+q4-two-line-letters/b03.mp3	narrator	She taught the boy to tie his apron. He took her last pickle.
+q4-two-line-letters/b04.mp3	girl	He is only nine. But his hands are so fast!
+q4-two-line-letters/c01.mp3	narrator	It rained last night. She could not sleep.
+q4-two-line-letters/c02.mp3	girl	Our roof leaked. I got up at night to empty the bucket.
+q4-two-line-letters/c03.mp3	narrator	So many things happened in one day!
+q4-two-line-letters/d01.mp3	narrator	She wrote until dark. She left a wide space for them.
+q4-two-line-letters/d02.mp3	narrator	After two weeks, the same paper came back.
+q4-two-line-letters/d03.mp3	narrator	She read one line to Hather in a loud voice.
+q4-two-line-letters/d04.mp3	narrator	At noon she ran to the table. She got the pickle!
+q4-walking-star/a01.mp3	narrator	It is a dark night. There is no moon yet. Grandpa sits outside. His eyes are closed. The boy next to him jumps up and down.
+q4-walking-star/a02.mp3	pasture-boy	It is true! A yellow star is walking in the north! It was by the sign. Now it is on the left!
+q4-walking-star/a03.mp3	narrator	Grandpa cannot see the stars now. So every night, the boy tells him about them. One night he said, "A star fell!" It was a firefly.
+q4-walking-star/a04.mp3	fourth-grandpa	All stars move. But they move very slowly. You say this one runs. That is strange. Go and measure it. Then tell me.
+q4-walking-star/a05.mp3	narrator	He gives you an old book. He wrote it when he was young. He did not sleep that night. "Please read it to us," he says. Sylvie holds the lamp for you.
+q4-walking-star/a06.mp3	fourth-grandpa	One and a half fists in one hour. If it goes faster, or if it stops, then think again. Is it a star?
+q4-walking-star/b01.mp3	narrator	You sit by the sign. There it is! The yellow light is very low. You put your fist up and start to measure.
+q4-walking-star/b02.mp3	narrator	First, it is two fists from the sign. Then it is two and a half. Then it stops. It goes back a little. Then it is gone!
+q4-walking-star/b03.mp3	pasture-boy	It went out! The wind blew out the star!
+q4-walking-star/b04.mp3	narrator	Then it comes back. It is on the left of the small hill now. It did not go out. It went behind the hill!
+q4-walking-star/b06.mp3	narrator	The hill is not high, but the light went behind it. So it is not in the sky. "That is a lamp," says Sylvie. "Someone is walking with it."
+q4-walking-star/b07.mp3	narrator	Stars do not stop. They do not go back. "That is a lamp," says Sylvie. "Someone is walking with it."
+q4-walking-star/b08.mp3	narrator	The boy finds two yellow stars in the sky. So it is not the color. But this one stops and goes back. "That is a lamp," says Sylvie.
+q4-walking-star/b09.mp3	sylvie	The road goes south to us. But that person goes more and more to the west. There is no road there. We must tell the grown-ups.
+q4-walking-star/c01.mp3	narrator	Three grown-ups will go. They hold a long rope. "You stay here," says Barken. "But we need your eyes. Tell us where the light is."
+q4-walking-star/c02.mp3	narrator	You point a long board at the light. It moves, so you move the board. "Left! More left!" shouts Grandpa. The bells go left in the dark.
+q4-walking-star/c03.mp3	narrator	There is one more problem. That person must see our lamps. But there are so many lights in the sky. How will he know?
+q4-walking-star/c05.mp3	narrator	Sylvie puts the three lamps together. But from far away, they look like one big star. So she puts them in a line.
+q4-walking-star/c06.mp3	narrator	Sylvie puts the three lamps in a line. The boy runs away to look. "Good!" he says. "Stars never stand in a line like that!"
+q4-walking-star/c07.mp3	narrator	The yellow light stops. Then it turns. It comes to us in a straight line! The bells go to it. Now they are together.
+q4-walking-star/d01.mp3	narrator	It is the man from the Star Tower. He brings ten weather notes every ten days. His legs are wet. "I was not lost," he says.
+q4-walking-star/d02.mp3	slip-courier	I have done this job for twelve years. I never get lost. I was... I was measuring your hill. Yes.
+q4-walking-star/d03.mp3	dragon	Are you done? How big is it?
+q4-walking-star/d04.mp3	narrator	He drinks some hot milk. Then he tells the truth. At eight, it was dark. He saw a big light in the south. "The pasture lamp!" he thought.
+q4-walking-star/d05.mp3	slip-courier	So I walked to it. I walked for two hours, but it was still far away. I thought, "What a good lamp they have!"
+q4-walking-star/d06.mp3	narrator	The boy opens Grandpa's book. At eight, the star was in the south. But in two hours, it moves three fists to the west. So the man went west, too!
+q4-walking-star/d07.mp3	narrator	He puts ten notes on the board. "Please do not tell the Star Tower," he says. Grandpa calls him. "Sit here and look north," he says.
+q4-walking-star/d08.mp3	fourth-grandpa	Up there is one star that does not walk. Can you see it? Look at that one next time. Do not follow the brightest one.
+q4-walking-star/d09.mp3	narrator	It is late. The boy tells Grandpa about the stars again. "And here we have three more," he says. "They are yellow. They do not walk."
+q4-walking-star/d10.mp3	narrator	Grandpa turns his face to the lamps. He opens his eyes. In the dark, there are three soft lights. Left, middle, right.
+q4-walking-star/d11.mp3	fourth-grandpa	These three... I can see them.
+q4-walking-star/d12.mp3	narrator	The boy sits down again. The lamps stay on that night. After that, they are on every night.
+q4-wet-paint/a02.mp3	old-sailor	I shouted! I shouted from here! They heard me. They said, "Thank you." Then they all sat down!
+q4-wet-paint/a04.mp3	tall-fisher	We sat very still. Is my picture ready? Can I see it?
+q4-wet-paint/a05.mp3	dragon	What picture? Old sailor, can you draw? Draw me, please! I can sit still, too!
+q4-wet-paint/a07.mp3	old-sailor	I said, "Do not sit on the box. The paint is wet." I did not say anything about a picture!
+q4-wet-paint/b02.mp3	cabin-boy	Sit... box... paint. "Paint" can also mean "make a picture"! They thought he wanted to paint them!
+q4-wet-paint/b04.mp3	prow-siren	The wind eats all the small words. I did not know that, either. Look behind the weigh board.
+q4-wet-paint/c02.mp3	old-sailor	Quick! Your voice is better than mine. How do we say it?
+q4-wet-paint/c05.mp3	tall-fisher	So nobody will paint us? That is OK. I already have two lines on my back.
+q4-wool-tree/a01.mp3	narrator	The sheep are dry at last. Today everyone will cut the wool. The wool cart comes in two days.
+q4-wool-tree/a02.mp3	narrator	Barken sits on the grass. A sheep sits in front of him. Its four feet are in the air. It looks very happy.
+q4-wool-tree/a03.mp3	barken	You are here. Only grown-ups hold the scissors. You take the wool. And talk to the sheep. Then it will not kick.
+q4-wool-tree/a04.mp3	narrator	You tell the sheep about your breakfast. Snip, snip. The wool comes off in one big piece. It looks like a coat.
+q4-wool-tree/a05.mp3	narrator	The sheep stands up. It is so thin now! Today we cut the wool of a hundred and four sheep. The nineteen lambs just watch.
+q4-wool-tree/a06.mp3	pasture-boy	The lambs are crying! They do not know their mothers now. They all hide behind me! I am not their mother!
+q4-wool-tree/a07.mp3	narrator	All the lambs cry. Then a thin sheep says, "Baa." The smallest lamb stops. It knows that voice! It runs to its mother.
+q4-wool-tree/a08.mp3	dragon	My turn! I waited in line. I want a haircut, too!
+q4-wool-tree/a09.mp3	narrator	The dragon sits like a sheep. Barken hides the scissors. He makes a sound with his fingers. "Done," he says. "I feel much cooler," says the dragon.
+q4-wool-tree/a11.mp3	narrator	Four sheep fill one bag. You push the wool in. It comes up again! Soon there is wool all over your hair.
+q4-wool-tree/a12.mp3	narrator	You count the sheep at the gate. One sheep goes back and walks by again. So you start again. A hundred and four. Good.
+q4-wool-tree/a13.mp3	narrator	The last sheep is done. The bags are in the wool shed. There is an old board on the post. It tells you how to cut wool.
+q4-wool-tree/b01.mp3	narrator	A cold wind comes from the cliff. The sheep have no wool now. They stand close and shake. "I am cold, too," says the dragon.
+q4-wool-tree/b02.mp3	pasture-people	Rule five! All seven homes, come here! Six homes take fifteen sheep. One home takes fourteen. Hide your tablecloths first!
+q4-wool-tree/b03.mp3	narrator	The barn has no dry straw. So the sheep must sleep in the houses. The clouds are up to your knees. You can only see the sheep's backs.
+q4-wool-tree/b04.mp3	sylvie	The clouds are here. Do not run. We will walk with Barken's sheep. Put your hand on the last one. Do not let go.
+q4-wool-tree/b05.mp3	narrator	The quiet man takes two sheep in his arms. The cheese family shouts, so the sheep run away. Grandpa touches each sheep and counts.
+q4-wool-tree/b06.mp3	narrator	The wind is strong. The last door closes. You feel you forgot something. But a sheep is getting into Barken's bed! You run to stop it.
+q4-wool-tree/b07.mp3	narrator	In the morning, Barken's neighbor comes with a board. "We did not count the sheep again!" she says. Each home wrote a number.
+q4-wool-tree/b08.mp3	pasture-people	Four homes said, "Fourteen? That is us." I did not ask. Three sheep were outside all night! And they have no wool!
+q4-wool-tree/b09.mp3	barken	Do not be angry with yourself. It is light now. Let us look. Cold sheep find a place with no wind.
+q4-wool-tree/b10.mp3	narrator	Everyone takes a dry blanket. Then the boy shouts from the wool shed. He is so loud. The sheep gets out of bed at last.
+q4-wool-tree/c01.mp3	narrator	All twenty-six bags are here. But they are empty! Someone folded them. The ropes are on top. All the wool is gone.
+q4-wool-tree/c02.mp3	pasture-boy	A thief! It was like this when I came. But why did the thief fold the bags for us?
+q4-wool-tree/c03.mp3	dragon	I think his mother taught him well.
+q4-wool-tree/c04.mp3	narrator	No cart came last night. No bell rang by the fence. You look at the ground. Something moved under it. The soil is up in long lines.
+q4-wool-tree/c06.mp3	narrator	You follow the line with your finger. You find a small root. It is still wet. But there is no tree here! The nearest tree is far down the hill.
+q4-wool-tree/c07.mp3	narrator	Bits of wool hang on the grass. They are low, by your knees. No one carried this wool. Something pulled it down the hill.
+q4-wool-tree/c08.mp3	narrator	Then you see the marks of three sheep. They walked close together. They went down the hill, too. Three! Sylvie sees it, too.
+q4-wool-tree/c09.mp3	sylvie	Three sheep and all the wool went the same way. Let us follow the marks. If you see something, do not run to it.
+q4-wool-tree/d01.mp3	narrator	The marks stop at an old tree. But the tree is all white! It is wearing the wool of a hundred and four sheep!
+q4-wool-tree/d02.mp3	dragon	It has so many clothes on! But it is summer! It will be too hot!
+q4-wool-tree/d03.mp3	narrator	She pulls the wool. It gets longer and longer. Then it jumps back. The tree takes it and ties one more knot.
+q4-wool-tree/d04.mp3	narrator	Three people pull. The tree ties three more knots. There is a white place on the tree. Its name is gone. So it does not know who it is.
+q4-wool-tree/d05.mp3	old-treant	Cold... so cold. The snow is still falling. Do not take it. You will freeze...
+q4-wool-tree/d06.mp3	narrator	There is no snow. The sun is up. But this tree has no leaves. At its feet, the wool is very thick. There are three big round balls.
+q4-wool-tree/d07.mp3	dragon	It is snoring! The sound is down there. I can hear three different snores!
+q4-wool-tree/d08.mp3	sylvie	It is afraid. If we pull, it will hold on. Everyone, let go and step back. I will stop the branches. You read its name.
+q4-wool-tree/d10.mp3	narrator	You read the last word. The name on the tree is bright again. The tree bends down. It looks at you like a person who just woke up.
+q4-wool-tree/d11.mp3	old-treant	Good morning. Did the snow stop?
+q4-wool-tree/d12.mp3	pasture-boy	It is June thirtieth! The snow stopped a long time ago. You slept all spring!
+q4-wool-tree/d12b.mp3	narrator	"I sleep too long, too," says the dragon. "One time I missed two snacks." The tree asks, "What is a snack?"
+q4-wool-tree/d13.mp3	narrator	The old tree speaks very slowly. Everyone sits down on the grass. It starts with yesterday evening. It was almost awake then.
+q4-wool-tree/d14.mp3	old-treant	Then people came and pulled. I could not let go. They would be cold. So I tied knots.
+q4-wool-tree/d16.mp3	old-treant	Me? I am a tree. I am not cold. I did not say that I was cold.
+q4-wool-tree/d17.mp3	old-treant	I know. I heard them sleep in the houses. They stopped shaking. But three of them did not go in.
+q4-wool-tree/d18.mp3	narrator	The tree opens the wool at its feet. Warm air comes out. There is a sheep inside! It is sleeping. And here is another one. And another!
+q4-wool-tree/d19.mp3	narrator	The three sheep are safe. They are too hot! One drinks some water and wants to go back in. The woman puts the wool back on the tree.
+q4-wool-tree/d20.mp3	pasture-people	You were looking after our sheep. And I called you a thief. Thank you. You kept them safe.
+q4-wool-tree/d21.mp3	narrator	The tree is not angry. It has a question. "It is not winter," it says. "Then why did the sheep take off their wool?"
+q4-wool-tree/d22.mp3	dragon	Because summer is hot! I had a haircut, too! Look at my head!
+q4-wool-tree/e01.mp3	narrator	It takes a long time to untie the wool. The girl and her grandma help. The cart comes tomorrow. There are twenty-six bags to fill again.
+q4-wool-tree/e02.mp3	narrator	The wool is too big for the bags now! The boy steps on it. It goes down. He lifts his foot. It comes up again. He falls into the wool.
+q4-wool-tree/e03.mp3	narrator	The grown-ups move the stones. You pull the ropes. Then the tree puts a big root on a bag. It is flat in one second!
+q4-wool-tree/e04.mp3	narrator	Now it is easy. The tree pushes. You tie. At last there is only one bag. Then Grandma puts her hand on it. "Wait," she says.
+q4-wool-tree/e05.mp3	elder	Wait. Rule seven. We must keep a little wool from the last bag. I saw the white on that tree, and I remembered.
+q4-wool-tree/e06.mp3	pasture-girl	Grandma, you know rule seven! What is the wool for? No one else knows!
+q4-wool-tree/e07.mp3	elder	We put it on the highest tree. We sang on the way. People from across the river could see it. Then they knew the wool was ready.
+q4-wool-tree/e08.mp3	narrator	Which river? Grandma opens her mouth. She knows the song. She knows the knot. But she cannot remember the river.
+q4-wool-tree/e09.mp3	elder	My mother taught me. I looked at her hands, and I did not ask. So my hands know it. My head does not.
+q4-wool-tree/e11.mp3	narrator	"Yes, we will tie it," says the girl. "If someone sees it, they may come and ask." But first she writes Grandma's words on the board. She leaves one empty box.
+q4-wool-tree/e12.mp3	narrator	You write it on the board. "Keep some wool. Tie it on the highest tree. It is for the people across the river." You leave one empty box for the name.
+q4-wool-tree/e13.mp3	narrator	Grandma says there is a song, too. She sings it slowly. She claps her hands to remember the words. The girl writes them down.
+q4-wool-tree/e13b.mp3	narrator	Every home brings one thing, just like in the song. A bell, some cheese, some thread. They put the things next to the extra boots.
+q4-wool-tree/e13c.mp3	narrator	Everyone sings and walks down the hill. "What is your name?" they sing. Then they wait. No one answers. "I am the dragon," says a little voice.
+q4-wool-tree/e13d.mp3	narrator	The old tree does not need a ladder. It bends its highest branch down to Grandma.
+q4-wool-tree/e14.mp3	narrator	Grandma ties the knot. The branch goes up again. Then a green leaf comes out. One, two, three! "Good morning!" says the boy.
+q4-wool-tree/e15.mp3	old-treant	Next year, when spring comes, please wake me up. I sleep very well.
+q4-wool-tree/e16.mp3	pasture-girl	I will wake you! And if someone is cold in winter, please tell us. You can just say, "Hmm."
+q4-wool-tree/e17.mp3	narrator	In the morning, the cart takes the wool away. You look down the hill. The little white wool is still on the highest branch. It waves in the wind.
 q5-across-the-street/a02.mp3	joseph	Good day to you, over there.
 q5-across-the-street/a04.mp3	dragon	Who are you talking to? I see no one.
 q5-across-the-street/a08.mp3	dragon	Where is number two? You lost half of them!

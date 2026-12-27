@@ -5083,3 +5083,146 @@
 - 姿態與脾氣：聽不懂就笑，笑完遞東西給人家
 - 地圖：正面立牌一張（先借用 `sailor`）
 - 外觀：`a very tall medieval travelling rope seller of thirty-five, long sun-dark face, short black beard, dark hair tied back with a bit of cord, faded blue long shirt with rolled sleeves, three loops of rope around his waist, leading a small grey donkey loaded with coils of rope, puzzled friendly smile`
+
+<!-- 四年級支線 開始 -->
+## 四年級支線的新人物（12 人）
+
+### 修推車的叔叔 `cart-man`
+
+〈湯匙全黏在小龍身上〉〈推車大賽〉〈杭特的床會唱歌〉。礦場修推車的人，沒有名字。四十五歲，男，1.70 公尺。
+- 臉與髮：圓臉，禿頂，耳朵上面留著一圈灰褐色短髮，鼻子旁邊沾著黑油
+- 衣著：灰褐粗布衫，厚皮圍裙，兩個膝蓋磨得發白
+- 隨身物：一盒鐵釘，一雙厚手套，右腳鞋底扎著兩根釘子
+- 姿態與脾氣：常常跪在地上找東西；一說話就忘記數到哪裡
+- 地圖：正面立牌一張（先借用 `man`）
+- 外觀：`a round-faced medieval cart mender of forty-five, bald on top with a ring of short grey-brown hair, smudge of black grease beside his nose, grey-brown rough shirt, thick leather apron, knees worn pale, holding a small wooden box of iron nails and thick gloves`
+
+### 小羅 `luo`
+
+〈全礦場睡過頭〉〈坑口的黃鳥不唱歌〉〈床腳的粉筆線〉等。礦工裡最年輕的大人，坑口名牌上有他的名字。二十歲，男，1.72 公尺。
+- 臉與髮：瘦長臉，黑色短髮，右邊有一撮睡翹
+- 衣著：深綠粗布衫，褲子膝蓋補過，左右襪子不同顏色，靴子前面開了一個口
+- 隨身物：一團補襪子的線
+- 姿態與脾氣：愛講話，愛睡；說錯了會自己走過去承認
+- 立繪：需要，兩種表情（平常、害怕）
+- 地圖：這一批不上地圖
+- 外觀：`a lanky medieval miner of twenty, long thin face, short black hair with a sleepy tuft on the right side, dark green rough shirt, patched trousers, mismatched socks, boots with a hole at the toe, a ball of darning yarn`
+
+六口人家的其他人（媽媽、大兒子約十歲、妹妹約八歲、弟弟約五歲、最小的還在爬）只在插圖出現，不寫名字。髮色跟爸爸一樣是深棕色。
+
+### 掌舵的人 `goat-boatman`
+
+〈燈船來了十隻山羊〉。大漁船的舵手，只說海語。五十歲上下，男，1.74 公尺。
+
+- 臉與髮：圓臉，晒得很紅，短短的灰棕捲髮，濃眉毛，耳朵很大
+- 衣著：鐵鏽紅的厚毛線衣，深灰防水背心，捲到膝蓋的褲子，防水長靴；毛線衣下襬被羊咬掉一小塊
+- 隨身物：一本用繩子綁著的燈語簿
+- 姿態與脾氣：做事認真，抱羊像抱小孩；弄錯了會抓後腦杓，抓完馬上去改
+- 關係：認識三燈港養羊的阿嬤
+- 立繪：neutral、smile
+- 地圖：只在劇情裡出場，不放立牌。輪廓圓、鐵鏽紅，和老水手（瘦、深藍）分開
+- 外觀：`a stocky helmsman of about fifty, round sunburnt face, short curly grey-brown hair, thick eyebrows, big ears, rust-red heavy knit sweater with a small bite missing from the hem, dark grey oilskin vest, trousers rolled to the knees, tall sea boots, a small notebook tied with string`
+
+### 高個子漁夫 `tall-fisher`
+
+〈三個漁夫坐到白漆〉。三個漁夫裡最高的，只說海語。四十歲，男，1.88 公尺。
+
+- 臉與髮：長臉，黑色短鬍子梳得很整齊，眼睛彎彎的
+- 衣著：特地換上的米白襯衫、墨綠背心、深棕長褲，褲子後面兩道直直的白漆；扁帽戴得很正
+- 隨身物：帽子
+- 姿態與脾氣：很有禮貌，坐得筆直，不生氣
+- 關係：另外兩個漁夫（一個鬍子梳成兩邊，一個矮的抱著魚）沒有台詞，只在插圖裡出現
+- 立繪：neutral、smile
+- 地圖：只在劇情裡出場，不放立牌。瘦長、墨綠
+- 外觀：`a very tall polite fisherman of forty, long face, neatly combed short black beard, crescent-shaped smiling eyes, clean cream shirt, dark green vest, dark brown trousers with two straight stripes of white paint on the back, flat cap worn perfectly straight`
+
+### 瑪蓮老師 `teacher-marlen`
+
+林子另一邊那間學校的老師，每次考試都故意放一個錯，看誰敢說。七十一歲，女，1.55 公尺。
+
+- 臉與髮：瘦長的臉，笑起來眼角的皺紋很深，銀白頭髮在腦後盤成一個小小的髻，圓框眼鏡用細繩掛在脖子上
+- 衣著：深灰藍羊毛長裙，袖口沾著白粉筆灰，外面罩一件舊舊的駝色大衣，圍裙有兩個大口袋
+- 隨身物：一截紅粉筆；裝著兩枚舊銅板的小布包
+- 姿態與脾氣：什麼都先數一遍；說話慢，看人的時候很專心
+- 地圖：不擺立牌（學校不在地圖上）
+- 立繪：neutral、smile、sad
+- 外觀：`an elderly village schoolteacher, woman of seventy-one, slim, narrow kind face with deep smile lines, silver-white hair in a small bun, round spectacles on a thin cord, dark grey-blue wool dress with chalk dust on the cuffs, old camel coat, apron with two large pockets, a stub of red chalk, a tiny cloth pouch`
+
+### 皮特 `pete`
+
+看水車的爺爺，磨坊主人的兒子。七十歲，男，1.63 公尺。
+
+- 臉與髮：圓臉晒得發紅，白眉毛很長，頭頂沒有頭髮，耳朵邊一圈白色捲毛
+- 衣著：褪色的橄欖綠背心，米色襯衫袖子捲起來，褲子膝蓋有油漬，一隻鞋的鞋面有一大塊油印
+- 隨身物：長嘴油壺；塞在腰帶上的抹布
+- 姿態與脾氣：想到什麼說什麼，說話順序很亂，愛笑
+- 地圖：`q4-ox-sixty-years-late` 的 `ox-pete`，先借用 `old-courier`
+- 立繪：neutral、surprised、sad、smile
+- 外觀：`a cheerful old water-wheel keeper, man of seventy, round sun-reddened face, long white eyebrows, bald crown with a ring of white curls, faded olive vest, cream shirt with rolled sleeves, trousers with oil stains on the knees, one shoe splashed with oil, a long-spouted oil can, a rag tucked in his belt`
+
+### 第四戶的爺爺 `fourth-grandpa`
+
+牧場第四戶，牧場男孩的爺爺。七十六歲，男，1.66 公尺。出場：`q4-walking-star`（`m4-extra-boots` 提過他，沒有立繪）。
+
+- 臉與髮：圓臉，眼睛常常閉著或瞇成一條線，瞳色淡淡的；短白鬍子，頭頂一圈白髮
+- 衣著：灰綠色厚羊毛外套，膝蓋蓋一塊格子毯，軟底羊皮鞋
+- 隨身物：一本封面捲起來的舊本子，字不要畫出來
+- 姿態與脾氣：坐在矮凳上，臉朝著天空；愛打賭，說話得意，笑起來先抖肩膀
+- 關係：眼睛白天看得見影子，晚上看不見；每晚聽孫子說星星
+- 立繪：neutral、smile、surprised（看見三盞燈）
+- 地圖：雲上牧場 [7,13]，坐著，不走動；現在借 `man`
+- 外觀：`a round-faced shepherd grandfather of seventy-six with nearly closed pale eyes, short white beard, a ring of white hair, thick grey-green wool coat, checked blanket over his knees, soft sheepskin shoes, sitting on a low stool with his face turned up to the sky, holding an old notebook with a curled cover`
+
+### 送籤的信差 `slip-courier`
+
+替星塔送天氣籤，每十天一趟，每趟十張。四十二歲，男，1.78 公尺。出場：`q4-walking-star`。
+
+- 臉與髮：瘦長臉，下巴尖，兩撇梳得很整齊的細鬍子，棕髮
+- 衣著：深藍短斗篷、尖頂小帽，帽子上插著一根不小心勾到的草；褲管溼到膝蓋，一雙走壞了的好鞋
+- 隨身物：抱在懷裡的皮背包，一點也沒有溼
+- 姿態與脾氣：站得很直，愛面子，心虛時會去摸帽子
+- 關係：芬恩、洛克都不認識他；只是送信的人，不知道籤的內容有什麼問題
+- 立繪：neutral、surprised
+- 地圖：不放在地圖上，只在對話出現
+- 外觀：`a thin courier of forty-two with a narrow face, pointed chin and two neat thin moustaches, brown hair, short dark blue cloak, small peaked cap with one stray blade of grass stuck in it, trousers wet to the knee, hugging a dry leather satchel, standing stiffly and trying to look dignified`
+
+### 趕車的爸爸 `cart-dad`
+
+`pasture-visitor`（來玩的牧場孩子）的爸爸，趕車收豆子、撿河蚌殼。三十八歲，男，1.76 公尺。出場：`q4-missing-post`、`q4-hens-ferry`、`q4-fourteen-seats`。
+
+- 臉與髮：寬臉，晒得紅紅的，眉毛很濃，鬍渣，和女兒一樣的捲髮
+- 衣著：寬邊草帽、磚紅色背心、捲起袖子的米色襯衫；棕色褲子的小腿後面有三塊補丁，是鵝咬的
+- 隨身物：韁繩、空麻袋
+- 姿態與脾氣：什麼都說「我知道」，錯了會自己承認；怕鵝
+- 立繪：neutral、determined、sad
+- 地圖：不放在地圖上（三條支線同時開著時，免得同一個人重複出現）
+- 外觀：`a broad sunburnt cart driver of thirty-eight, thick eyebrows, stubble, curly brown hair under a wide straw hat, brick-red waistcoat over a cream shirt with rolled sleeves, brown trousers with three small patches on the calves, holding reins and an empty sack, confident friendly posture`
+
+### 豆溝村的婆婆 `bean-granny`
+
+豆溝村十一戶裡最會說話的一位。七十歲，女，1.52 公尺。出場：`q4-missing-post`。
+
+- 臉與髮：小圓臉，笑紋很深，白髮用綠頭巾包起來
+- 衣著：深綠頭巾、土黃色長裙、大圍裙，圍裙裡兜著豆莢
+- 姿態與脾氣：手一直在剝豆子；高興時會先擦手；喜歡敲鑿子
+- 立繪：neutral、surprised
+- 地圖：不放在地圖上
+- 外觀：`a small round-faced village grandmother of seventy with deep smile lines, white hair under a dark green headscarf, ochre long skirt, large apron gathered up full of bean pods, sturdy little hands always shelling beans`
+
+沿用的角色：`barken`、`pasture-people`、`pasture-boy`、`pasture-girl`、`elder`、`edd`、`odette`、`boot-soldier`、`pasture-visitor`（本批顯示「趕車家的女孩」）、`old-treant`、`lost-courier-horse`。
+
+### 第十隻山羊 `tenth-goat`
+
+〈船上來了十隻羊〉裡不愛出聲的那一隻，不是失名者。
+- 外觀：灰白短毛的小山羊，短角、小鬍子，常常在嚼海帶，看人一眼就轉回去
+- 地圖：正面立牌一張（先借用 `sheep`）；頭像一張就好
+- 外觀：`a small grey-white short-haired goat with short horns and a tiny beard, chewing a ribbon of kelp, calm sideways glance`
+
+### 趕車家的女孩 `pasture-visitor`
+
+趕車的爸爸的女兒，暑假跟著爸爸到處跑。九歲，女，1.28 公尺。
+- 臉與髮：圓臉，晒得有點紅，兩條短辮子綁得一高一低
+- 衣著：淡黃棉布裙，外面套爸爸的舊背心，口袋鼓鼓的
+- 立繪：neutral、smile、surprised
+- 外觀：`a cheerful medieval carter's daughter of nine, round sun-flushed face, two short uneven braids, pale yellow cotton dress under her father's oversized old vest with bulging pockets`
+<!-- 四年級支線 結束 -->
