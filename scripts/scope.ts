@@ -5,6 +5,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { graph, reach } from './modules.ts';
 
 const picked = process.env.PRECOMMIT_ZONES;
 const zones = picked === undefined ? null : new Set(picked.split(',').filter(Boolean));
@@ -12,11 +13,25 @@ const zones = picked === undefined ? null : new Set(picked.split(',').filter(Boo
 export const touched = (zone: string): boolean => !zones || zones.has(zone);
 
 const PLACED = /^src\/content\/(maps\/(?!kingdom)|quests\/|story\/|traces\/)[^/]+\.json$/;
-/** 地圖、任務、痕跡擺得好不好，和這些檔無關：圖與聲音、文件、產生的清單，以及不擺東西的文字 */
-const APART = /\.(md|webp|png|jpe?g|svg|mp3|ogg|opus|m4a)$|^src\/content\/(.+\/index\.ts|catalog\.ts|plan\.json|novel\.json|(heard|readings|narration|clues|goods|ponder|roads|folk)\/[^/]+\.json)$|^src\/ui\/art-list\.ts$/;
+/** 地圖、任務、痕跡擺得好不好，和這些檔無關：文件（含錄音清單）、字型與字表、圖與聲音、產生的清單，以及不擺東西的文字 */
+const APART = /^(docs|src\/ui\/fonts)\/|\.(md|webp|png|jpe?g|svg|mp3|ogg|opus|m4a)$|^src\/content\/(.+\/index\.ts|catalog\.ts|plan\.json|novel\.json|(heard|readings|narration|clues|goods|ponder|roads|folk)\/[^/]+\.json)$|^src\/ui\/art-list\.ts$/;
 
 /** 自動產生的載入清單匯出的都是 unknown[]，knowledge.ts 一拿到就交給 zod；它們帶進來的 JSON 長什麼樣子不影響型別 */
 export const LIST = /^src\/content\/(?:.+\/index|banks|knowledge)\.ts$/;
+
+/** 引用到這裡就停：streets.smoke.ts 只在不分地區的項目用它們，那些項目每次都全查 */
+const WHOLE = ['assets/map/millstone/scenery.ts', 'assets/map/streets/index.ts'];
+let used: { all: ReadonlySet<string>; placing: ReadonlySet<string> } | undefined;
+/** 這個程式檔和擺設無關：用到 touched 的測試，一路引用都碰不到它。提交檢查自己的程式、刪掉的檔不算無關 */
+function idle(file: string): boolean {
+  if (!/\.(tsx?|css)$/.test(file) || /^scripts\/(precommit-test|typecheck|modules|scope)\b/.test(file) || !existsSync(file)) return false;
+  if (!used) {
+    const g = new Map(graph());
+    for (const f of WHOLE) g.delete(f);
+    used = { all: new Set([...g.keys(), ...WHOLE]), placing: reach(g, [...g].filter(([f, to]) => f.startsWith('tests/') && to.includes('scripts/scope.ts')).map(([f]) => f)) };
+  }
+  return used.all.has(file) && !used.placing.has(file);
+}
 
 type Script = { questId?: string; chapterId?: string; zone?: string; id?: string; story?: string; needs?: string[]; nodes?: Record<string, { type: string; endingId?: string }> };
 const parse = (text: string): Script | null => { try { return JSON.parse(text) as Script; } catch { return null; } };
@@ -26,11 +41,11 @@ const nameOf = (s: Script | null): string => s?.questId ?? s?.chapterId ?? '';
 const outside = (s: Script | null): string => (s ? JSON.stringify([nameOf(s), s.zone, s.needs, Object.values(s.nodes ?? {}).flatMap((n) => (n.type === 'ending' ? [n.endingId] : []))]) : '');
 const flagsOf = (s: Script | null): string => (s?.needs ?? []).filter((f) => !f.startsWith('done:')).sort().join();
 
-/** 這些檔改了，哪些地區要重查；回傳 null 是全部（改到程式、共用資料，或刪了檔） */
+/** 這些檔改了，哪些地區要重查；回傳 null 是全部（改到擺設用的程式、共用資料，或刪了檔） */
 export function zonesOf(files: readonly string[]): string[] | null {
   const out = new Set<string>(), told = new Set<string>(), names = new Set<string>();
   for (const file of files) {
-    if (APART.test(file)) continue;
+    if (APART.test(file) || idle(file)) continue;
     if (!PLACED.test(file) || !existsSync(file)) return null;
     const now = parse(readFileSync(file, 'utf-8')), was = before(file), isMap = file.startsWith('src/content/maps/');
     // 旗標是全書共用的，先決條件換了旗標就全部重查

@@ -7,9 +7,9 @@
  * 量時間不必真的提交：`bun run precommit <檔名…>`，最後一行印出實際秒數與 CPU 秒數（電腦忙的時候看後者）。
  * 新增模組時同步更新下方對照表（先做後報標記）。
  */
-import { execSync } from 'node:child_process';
+import { execSync, spawnSync } from 'node:child_process';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
-import { basename, dirname } from 'node:path';
+import { basename, dirname, extname, join } from 'node:path';
 import { checkChanged } from '../assets/map/aisles/changed.ts';
 import { graph, reach } from './modules.ts';
 import { LIST, zonesOf } from './scope.ts';
@@ -60,7 +60,7 @@ const RULES: Rule[] = [
   { pattern: /^(assets\/(gentle\/|foes\/gentle-|scenes\/|battle\/masters\/|runtime\/capacity\/battle)|src\/content\/(foes|story\/|quests\/|roads\/)|src\/engine\/(duel\.ts|hearts|regalia)|src\/ui\/(art|avatars|battle-art|battle\/|BattlePanel|content\.ts|world\/(foe-map|ZoneScene|BattleScene)))/, label: '安心顯示', tests: ['gentle', 'review', 'trials', 'world'].map((n) => `./assets/gentle/${n}.smoke.ts`) },
   { pattern: /^(assets\/(map\/(atlas|kingdom048|route-depth|town048|folk066)|maps\/station-fit|runtime\/paintPause)|src\/ui\/world|src\/content\/maps)[/.]/, label: '分段鋪地與鎮民巡路', tests: ['./assets/map/atlas/fogUpload.smoke.ts', './assets/map/atlas/mist-start.smoke.ts', './assets/map/kingdom048/ripples.smoke.ts', './assets/map/kingdom048/segments.smoke.ts', './assets/map/route-depth/steps.smoke.ts', './assets/map/town048/floor.smoke.ts', './assets/maps/station-fit/frame.smoke.ts', './assets/map/folk066/patrol.smoke.ts', './assets/map/town-life/layout.smoke.ts', './assets/items/checks/exploration.smoke.ts'] },
   { pattern: /^src\/ui\//, label: '畫面', tests: ['./tests/engine.smoke.ts', './tests/leave.smoke.ts'] },
-  { pattern: /^(src\/ui\/(Wayside|realm|world\/country)|src\/engine\/realm|src\/content\/maps\/kingdom|assets\/maps\/wayside\/|tests\/wayside)/, label: '王國大道', tests: ['./tests/wayside.smoke.ts', './tests/realm.smoke.ts'] },
+  { pattern: /^(src\/ui\/(Wayside|realm|world\/country)|src\/engine\/realm|src\/content\/maps\/kingdom|assets\/maps\/(wayside|ways070)\/|tests\/wayside)/, label: '王國大道', tests: ['./tests/wayside.smoke.ts', './tests/realm.smoke.ts'] },
   { pattern: /^src\/ui\/audio/, label: '聲音', tests: ['./tests/audio.smoke.ts'] },
   { pattern: /^data\/[^/]+\.json$/, label: '課綱與 schema', tests: ['./tests/content.smoke.ts'] },
   { pattern: /^(src\/content\/(narration|story|quests|schema)|src\/ui\/(saga|Tasks|StoryPanel)|tests\/saga)/, label: '主線旁白', tests: ['./tests/saga.smoke.ts'] },
@@ -70,7 +70,7 @@ const RULES: Rule[] = [
   { pattern: /^(src\/(engine\/(paths|quest|retell|ponder)|save\/|content\/(habits|plots|schema|quests\/q)|ui\/(Paths|Tasks|StoryPanel|content))|tests\/paths)/, label: '同一件事走過的路', tests: ['./tests/paths.smoke.ts'] },
   { pattern: /^(src\/content\/|tests\/wording)/, label: '用詞與年份', tests: ['./tests/wording.smoke.ts'] },
   { pattern: /^src\/content\//, label: '內容', tests: ['./tests/content.smoke.ts', './tests/objects.smoke.ts', './tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
-  // 圖有沒有登記、少了哪一張；地圖、任務與痕跡的測試不看圖檔
+  // 圖有沒有登記。地圖、任務與痕跡的測試只引用圖的檔名，不看內容；圖刪了、改名了還有人引用，由 dangling 擋
   { pattern: /^assets\//, label: '素材', tests: ['./tests/content.smoke.ts', './tests/objects.smoke.ts', './tests/reading.smoke.ts'], validateJson: true },
   { pattern: /^assets\/.*\.tsx?$/, label: '素材的程式', tests: ['./tests/zone.smoke.ts', './tests/quest.smoke.ts', './tests/trace.smoke.ts'] },
   { pattern: /^src\/content\/(readings\/|schema)/, label: '書庫', tests: ['./tests/reading.smoke.ts'] },
@@ -97,9 +97,8 @@ function nearby(file: string): string[] {
 
 function stagedFiles(): string[] {
   try {
-    return execSync('git diff --cached --name-only', { encoding: 'utf-8' })
-      .split('\n')
-      .map((s) => s.trim())
+    return execSync('git diff --cached --name-only --no-renames -z', { encoding: 'utf-8' }) // 改名要看得到舊檔名
+      .split('\0')
       .filter(Boolean);
   } catch {
     return [];
@@ -134,6 +133,25 @@ function typed(file: string): boolean {
     return users.some((f) => !LIST.test(f));
   } catch { return false; } // 沒有程式直接引用
 }
+
+/** 圖、聲音、字型刪了或改名了，程式還寫著舊檔名的地方。一次性的稽核（assets/ref）不算 */
+function dangling(files: readonly string[]): string[] {
+  const gone = files.filter((f) => !existsSync(f) && !/\.(tsx?|md)$/.test(f)), kinds = new Set(gone.map((f) => extname(f) || basename(f)));
+  if (!gone.length) return [];
+  const found = spawnSync('git', ['grep', '-FI', '--null', '-f', '-', '--', '*.ts', '*.tsx', '*.css', '*.html', ':!assets/ref'], { input: [...kinds].join('\n'), encoding: 'utf-8', maxBuffer: 1 << 28 });
+  if (found.status !== 0 && found.status !== 1) throw new Error(`找不出誰還引用刪掉的檔：${found.stderr}`);
+  const lost = new Set(gone), out = new Set<string>();
+  for (const line of found.stdout.split('\n').filter(Boolean)) {
+    const [from, text] = line.split('\0') as [string, string];
+    for (const [, path] of text.matchAll(/(?<=['"`(])([^'"`()\s?#]+)(?=['"`)?#])/g)) {
+      const hit = [join(dirname(from), path!), join(path!)].find((f) => lost.has(f));
+      if (hit) out.add(`${from} 還在用 ${hit}`);
+    }
+  }
+  return [...out];
+}
+const broken = dangling(codeFiles);
+if (broken.length) { console.error(`[precommit] 沒過：檔案刪掉或改名了，還有程式引用舊檔名\n  ${broken.join('\n  ')}`); process.exit(1); }
 
 const tests = new Set<string>();
 const labels = new Set<string>();
