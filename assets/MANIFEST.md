@@ -2929,6 +2929,14 @@
 | `scenes/q4-dragon-sheep--p01.webp` | 〈小龍說牠是一隻羊〉p01 | 1080×720 WebP，不透明 | 219642 | `02699c491726ddfb8b7cd8b2d1ea0815a90517a3d53394514719f68ed8f9b609` | ImageGen 原創、ImageMagick 製版。小龍伸出爪子和牧羊犬握手。羊群早就走遠了。 |
 | `scenes/q4-evan-practices--b04.webp` | 〈艾文練習說不要〉b04 | 1080×720 WebP，不透明 | 217654 | `b9009cc6d43ca49a8a8e730cdfb751e903dac74e84fa80f1607a3682f16332d8` | ImageGen 原創、ImageMagick 製版。你躲在木樁後面喊「先吃南瓜」，艾文馬上伸手去拿小龍背上的石頭。 |
 | `scenes/q4-evan-practices--t01.webp` | 〈艾文練習說不要〉t01 | 1080×720 WebP，不透明 | 195116 | `5f02b4ee7bccbe09dd6845047f830f1cb642d994630eac0f35679ae54da7475e` | ImageGen 原創、ImageMagick 製版。布告板旁，達克拿著南瓜，靜靜地聽艾文說話。那頂插著羽毛的帽子擱在小龍背上。 |
+| `scenes/q4-fourteen-seats--d07.webp` | 〈老兵的十四塊石頭坐滿了〉d07 | 1080×720 WebP，不透明 | 217888 | `254384400e6fb0b36922f36fdc773c151939ee0104e8b25446a3d076b817b21d` | ImageGen 原創、ImageMagick 製版。火堆旁，老兵的湯匙指著最後一塊石頭。石頭上有一顆蛋。 |
+| `scenes/q4-fourteen-seats--p01.webp` | 〈老兵的十四塊石頭坐滿了〉p01 | 1080×720 WebP，不透明 | 174928 | `cf6b8e9f2592c0d51a8c49084405f908ee618a6cdf8d3df4649b738e4eefabba` | ImageGen 原創、ImageMagick 製版。鍋裡的豆子和鹹肉煮好了，第一碗湯要端給手最冰的人。 |
+| `scenes/q4-front-tooth--p01.webp` | 〈老水手少一顆門牙〉p01 | 1080×720 WebP，不透明 | 212424 | `bfd566623358324fb47dae62b7e4a8870b912f15bf57000d7d4250c402563274` | ImageGen 原創、ImageMagick 製版。老水手說，國王拿一匹馬跟他換了一顆牙。他就這樣騎著馬回到船上。 |
+| `scenes/q4-front-tooth--t01.webp` | 〈老水手少一顆門牙〉t01 | 1080×720 WebP，不透明 | 216316 | `c4e3688a472ee11e63f187732a5775dcd9698922c35e9cb856ac08a9655d00cd` | ImageGen 原創、ImageMagick 製版。拉斯捧著那塊硬麵包，老水手站在船艙門口，手裡攥著一隻襪子。 |
+| `scenes/q4-fourth-bell--c04.webp` | 〈敲第四下鐘，對岸有狗叫〉c04 | 1080×720 WebP，不透明 | 198672 | `55e03126a3e06f0861dd187f22b0edd5e76cab42df9fed7f5f06af5c7c0eac8c` | ImageGen 原創、ImageMagick 製版。你和大家躲在草叢裡。月光下，一隻小鹿低頭咬了一片葉子。 |
+| `scenes/q4-fourth-bell--c10.webp` | 〈敲第四下鐘，對岸有狗叫〉c10 | 1080×720 WebP，不透明 | 181478 | `75304c32e61921ce6b0968deb765b301412abf67e7bc5c60d42c1a27f1a8a946` | ImageGen 原創、ImageMagick 製版。小鹿翹起白尾巴跳進樹叢，趕車家的女孩在頭頂比出兩隻短短的角。 |
+| `scenes/q4-fourth-bell--p01.webp` | 〈敲第四下鐘，對岸有狗叫〉p01 | 1080×720 WebP，不透明 | 211432 | `1dbdfe42fd0a0b4c1fcc34c949393b8b5455697fba33b117097f6a596fc4def9` | ImageGen 原創、ImageMagick 製版。泥地上有一排小腳印，每個印子都分成兩半，旁邊的樹枝只剩葉柄。 |
+| `scenes/q4-front-tooth--b02.webp` | 〈老水手少一顆門牙〉b02 | 1080×720 WebP，不透明 | 217826 | `a409c4917e747d433acb6315c7e6cf7e97c62344b075cca1b4edac10d7163dca` | ImageGen 原創、ImageMagick 製版。手帕打開了。方麵包邊上有一排牙印，中間有一格特別深。 |
 | `scenes/ch-g3-millstone-wall--p01.webp` | 三上〈牆縫裡的信〉閱讀頁 | 1080×720 WebP，不透明 | 210122 | `7f5b42d8bc3a6842094ccdcd83c7efb99a477671f3a6bc29114396cd3d0367a0` | ImageGen 原創、ImageMagick 製版。孩子拿到的信，右上角覆灰泥，信文由遊戲排版 |
 | `scenes/ch-g3-millstone-wall--n08.webp` | 三上〈牆上的數字〉轉折 | 1080×720 WebP，不透明 | 216292 | `ab45c23350dca05ed44fd357b2e797f91e3d90cb915f3e144146bcd1045794c0` | ImageGen 原創、Sharp 製版。半邊褪白的石牛踏出磨坊，蘿絲護著小布躲到屋簷下 |
 | `scenes/ch-g3-millstone-wall--n12d.webp` | 三上〈牆上的數字〉結局 | 1080×720 WebP，不透明 | 217458 | `78bd32c9e9844ff714d1ad71a5635d1a3307645440db4368cb6a9f695b7ede87` | ImageGen 原創、Sharp 製版。石階午餐，湯瑪捧碗，蘿絲看著小布分半塊麵包給幼龍 |
