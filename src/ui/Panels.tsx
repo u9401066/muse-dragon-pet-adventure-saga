@@ -55,7 +55,7 @@ function Page(sheet: Sheet) {
   const { play, save, o: { tab }, head } = sheet;
   const { shelf, walk, trip, cover, pages, aims, show } = play, { act, book } = shelf, { world, where, zone } = walk;
   switch (tab) {
-    case 'party': return <Leaf head={head}><Companions save={save} /></Leaf>;
+    case 'party': return <Leaf head={head}><Companions save={save} alone={pages.scene.alone} /></Leaf>;
     case 'nest': return <Home {...sheet} />;
     case 'skills': return <SkillTree head={head} save={save} alone={pages.scene.alone} act={act} />;
     case 'lineage': return <Leaf head={head}><Lineage save={save} onLook={(look) => act({ type: 'look', look })}

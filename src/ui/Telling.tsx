@@ -46,7 +46,7 @@ function Tale({ play, save, o }: Page<'story'>) {
     if (tale?.station) { act({ type: 'flag', flag: stampOf(tale.station) }); story.setHeard(stations.find((s) => s.id === tale.station)?.name ?? null); }
     if (tale) world!.kingdomScene.relabel(); // 路邊故事不改變城鎮，只換上讀過的記號
     else if (quest) redress();
-    else if (zone.home) { world!.zoneScene.befriend(); redress(); }
+    else if (zone.home) redress();
     else world!.zoneScene.restore(redress);
     show(test ? { kind: 'dictation', script: o.script } : null);
   };

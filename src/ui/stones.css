@@ -18,3 +18,15 @@
 .runes { display: flex; flex-wrap: wrap; gap: 6px; } .runes span { display: grid; justify-items: center; min-width: 44px; padding: 4px 8px; background: #d9d2c2; border-radius: 6px; font: 18px 'Song Text', serif; } .runes b { font: 28px/1.2 'Rune Game', serif; }
 .stoneshelf { margin-block: 10px; border-block: 1px solid #9a6a38; } .stoneshelf > summary { cursor: pointer; line-height: 44px; color: var(--red); font: 700 1em/44px var(--kai); }
 @media (min-width: 480px) { .shards, .stonerow { grid-template-columns: repeat(4, minmax(0, 1fr)); } .shard [class*=sea], .stonerow [class*=sea] { font-size: 24px; } }
+
+/* 裂邊只跟著位置，不能從圖案猜出年代。保留字型、空格與鍵盤焦點。 */
+.shards .shard, .slots .slot:not(:disabled), .stonerow li {
+  background: var(--rock) var(--edge,0%) 50% / 400% 100% no-repeat;
+  border-color: transparent;
+  box-shadow: none;
+  text-shadow: 0 1px 2px #fff7d8;
+}
+.shards .shard, .stonerow li { padding: 13px 10px; }
+.shards > :nth-child(2), .slots > :nth-child(2), .stonerow > :nth-child(2) { --edge: 33.3333%; }
+.shards > :nth-child(3), .slots > :nth-child(3), .stonerow > :nth-child(3) { --edge: 66.6667%; }
+.shards > :nth-child(4), .slots > :nth-child(4), .stonerow > :nth-child(4) { --edge: 100%; }

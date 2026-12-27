@@ -1,3 +1,4 @@
+import { departure } from '../engine/quest.ts';
 import { gentleName, gentleText } from '../../assets/gentle/display.ts';
 /** 走路時底下的行動按鈕：腳邊有什麼就做什麼。鎮上看手邊的物件，大地圖上依序是影子、路旁的東西、小站、城鎮、小路 */
 import type { Zone } from '../content/schema.ts';
@@ -36,7 +37,7 @@ const helloFrom = (zone: Zone, npc: string, p: SaveData['progress']): string | u
 };
 const lidded = (o: Near, zone: Zone, save: SaveData) => o.kind === 'chest' && !save.progress.opened.includes(`${zone.id}/${o.id}`);
 const nameOf = (near: Near, zone: Zone, save: SaveData) =>
-  near.kind === 'gate' ? near.label
+  near.kind === 'gate' ? near.to === 'kingdom' && departure(zone, save.progress).locked ? '出城前還要做什麼？' : near.label
     : near.kind === 'npc' ? `和${gentleText(near.name)}說話`
     : near.kind === 'foe' ? `靠近${gentleName(near.foe ?? near.id, near.name)}`
     : lidded(near, zone, save) ? near.buried ? '跟幼龍一起挖' : '打開箱子' : `查看${gentleText(near.name)}`;

@@ -9,6 +9,8 @@ import { stones } from './content.ts';
 import liFont from './fonts/moe-li.ttf';
 import { Leave } from './Leave.tsx';
 import { voice } from './voice.ts';
+import shards from '../../assets/ui/stone-shards.webp';
+const rock = { '--rock': 'url(' + shards + ')' } as React.CSSProperties;
 
 /** 教育部隸書不能縮小，整套有 5 MB，看到東方的石頭才下載 */
 let li: Promise<boolean> | undefined;
@@ -26,7 +28,7 @@ const Carved = ({ stone, at, li: ready }: { stone: Stone; at: number; li: Ready 
 };
 /** 排好的一整排 */
 function Row({ stone, li: ready }: { stone: Stone; li: Ready }) {
-  return <ol className="stonerow" aria-label="從最早到最晚">{STYLES[stone.line].map(([name, look], i) => <li key={name}><Carved stone={stone} at={i} li={ready} /><b>{name}</b><small>{look}</small></li>)}</ol>;
+  return <ol className="stonerow" style={rock} aria-label="從最早到最晚">{STYLES[stone.line].map(([name, look], i) => <li key={name}><Carved stone={stone} at={i} li={ready} /><b>{name}</b><small>{look}</small></li>)}</ol>;
 }
 const Note = ({ stone }: { stone: Stone }) => <aside className="remark"><small>手札小註</small><b>{stone.note.title}</b><p>{stone.note.text}</p>
   {stone.en && <p><button type="button" className="seaword" onClick={() => voice.say({ key: '', en: stone.en!, speaker: '' })}><span><b lang="en">{stone.en}</b>　{stone.word}</span></button></p>}</aside>;
@@ -54,10 +56,10 @@ export function StoneSheet({ stone, save, act, onClose }: { stone: Stone; save: 
       {!done && <><Told stone={stone} /><hr /></>}
       {step === 'sort' && <>
         <p className="ask-text">讀完故事，把四片石頭從最早排到最晚。</p>
-        <div className="slots" role="group" aria-label="排好的石頭，點一下可以拿下來">{[0, 1, 2, 3].map((i) => { const p = placed[i]; return <button key={i} type="button" className="slot" disabled={p === undefined}
+        <div className="slots" style={rock} role="group" aria-label="排好的石頭，點一下可以拿下來">{[0, 1, 2, 3].map((i) => { const p = placed[i]; return <button key={i} type="button" className="slot" disabled={p === undefined}
           aria-label={p === undefined ? `第 ${i + 1} 格，空的` : `第 ${i + 1} 格：${looks[p]![1]}`} onClick={() => setPlaced(placed.filter((q) => q !== p))}>
           {p === undefined ? <i>{i === 0 ? '最早' : i === 3 ? '最晚' : i + 1}</i> : <Carved stone={stone} at={p} li={ready} />}</button>; })}</div>
-        <div className="shards">{order.map((p) => <button key={p} type="button" className="shard" disabled={placed.includes(p)} onClick={() => { sound.play('tap'); setPlaced([...placed, p]); }}>
+        <div className="shards" style={rock}>{order.map((p) => <button key={p} type="button" className="shard" disabled={placed.includes(p)} onClick={() => { sound.play('tap'); setPlaced([...placed, p]); }}>
           <Carved stone={stone} at={p} li={ready} /><small>{looks[p]![1]}</small></button>)}</div>
         {ready === 'none' && <p className="soft">有一片的字沒有載下來。看下面的說明，一樣排得出來。</p>}</>}
       {step === 'ask' && <><Row stone={stone} li={ready} /><p className="ask-text">{stone.ask!.prompt}</p>

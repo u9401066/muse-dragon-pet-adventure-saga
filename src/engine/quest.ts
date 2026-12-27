@@ -30,6 +30,16 @@ export const beatOf = (q: Quest, p: Progress) => stepOf(q.questId, q.beats, p);
 /** 現在走到哪一步；走完的沒有下一步。改版後步數可能變多，舊存檔只記得當時的步數 */
 export function stepOf<T>(id: string, beats: readonly T[], p: Pick<Progress, 'story'>): T | undefined { const s = p.story[id]; return s?.ending ? undefined : beats[s?.beat ?? 0]; }
 
+/** 初次離開王都。與希爾薇談完就開始同行，等家人送行才開城門。
+ * 使用正式進度，重讀的 again 和其他支線都不影響隊伍。 */
+export function departure(z: Zone, p: Pick<Progress, 'story'>) {
+  const first = p.story[z.story];
+  if (!z.home || first?.ending) return { alone: false, locked: false, next: undefined };
+  const meeting = z.beats.findIndex(b => b.object === 'sylvie');
+  const alone = meeting < 0 || (first?.beat ?? 0) <= meeting;
+  return { alone, locked: true, next: stepOf(z.story, z.beats, p) };
+}
+
 /** 一個地方同時進行（等人接或已接下）的支線上限。再多，孩子就不知道該先找誰 */
 export const AT_ONCE = 4;
 /** 前面排了幾件事：淺的先出現，後來才開放的不會把先出現的擠掉 */
@@ -100,7 +110,9 @@ export const trackedOf = (quests: readonly Quest[], p: Progress & Pick<SaveData[
 /** 接下來的主線在哪裡；route 依建議順序排好。太難的、還封著的不算 */
 export const nextStop = (route: readonly Zone[], quests: readonly Quest[], p: Progress, grade: number): Zone | undefined => {
   // 序章是後來才加的：已經上路的舊存檔不必回頭補，但後面幾卷在長明城的戲照走
-  const home = route.find((z) => z.home), begun = Object.keys(p.story).some((id) => id !== home?.story);
+  const home = route.find((z) => z.home);
+  // 已在走序章時，手上多一件委託也不能把下一站提前指到城外。
+  const begun = home && !p.story[home.story] && Object.keys(p.story).length > 0;
   return route.find((z) => z.grade <= grade && !closedTo(z, p) && (z.home && begun ? !!actOf(quests, z.id, p, route) : unfinished(z, quests, p, route)));
 };
 /** 自己這一卷的主線走完了哪幾部。前一部沒走完，後一部不算；還封著的地方也不算。看過結尾頁的，之後補了新的幕也算走完 */

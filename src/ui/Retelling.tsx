@@ -47,7 +47,7 @@ function One({ t: { id, node, chosen }, prev, story }: { t: Told; prev?: StoryNo
       return <p className="soft">你在這裡遇上了{gentle() ? gentleName(foe.id, foe.name) : foe.name}。</p>;
     }
     case 'close': return <><h3>{display(node.title)}</h3><Entry text={display(node.entry)} /></>;
-    case 'ending': return <><h3>{display(node.title)}</h3><Entry text={display(node.entry)} /></>;
+    case 'ending': return <><h3>{display(node.title)}</h3>{art && <Plate src={art} />}<Entry text={display(node.entry)} /></>;
     default: return null;
   }
 }

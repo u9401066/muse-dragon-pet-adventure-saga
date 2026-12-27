@@ -16,13 +16,10 @@ import { NameLine } from './Coda.tsx';
 import { DeskContext } from './desk.ts';
 import { DragonFigure } from './DragonFigure.tsx';
 import { Face } from './Face.tsx';
-import { habits, homeZone, itemById, sets, zones } from './content.ts';
+import { habits, itemById, sets, zones } from './content.ts';
 import { her, memory, veil } from './knight.ts';
 
 const percent = (n: number) => `${n > 0 ? "+" : ""}${Math.round(n * 100)}%`;
-
-/** 序章裡還沒遇見幼龍以前，不先洩漏 */
-export const aloneIn = ({ progress: { story } }: SaveData): boolean => { const first = story[homeZone.story]; return !!first && !first.ending && Object.keys(story).length === 1; };
 
 /** 一條看得到數字的進度 */
 const Gauge = ({ label, have, want }: Omit<Progress, 'level'> & { label: string }) => <div className="gauge" role="meter" aria-label={label} aria-valuenow={have} aria-valuemin={0} aria-valuemax={want}><span>{label}</span><i><b style={{ width: `${Math.min(100, (have / Math.max(1, want)) * 100)}%` }} /></i><small>{have}／{want}</small></div>;
@@ -36,11 +33,11 @@ function Rename({ dragon }: { dragon: string }) {
   return <div className="write"><NameLine label="龍的名字" text={text} onText={setText} empty="你想怎麼叫牠" /><div className="row"><button type="button" className="quiet" onClick={() => setText(null)}>先不要</button><button type="button" className="go" disabled={!text.trim()} onClick={() => { if (text.trim() !== dragon) callDragon(text); setText(null); }}>就叫這個</button></div></div>;
 }
 
-export function Companions({ save }: { save: SaveData }) {
+export function Companions({ save, alone }: { save: SaveData; alone: boolean }) {
   const { progress, dragon, sylvie } = save, p = perksOf(save.equipment, (id) => forged(itemById(id), progress.tempered), progress.lifted, sets, sylvie), s = statsOf(save, p);
   const powers = ([['劍技', p.slash, percent], ['龍息', p.breath, percent], ['受到的傷害', p.guard, (n: number) => percent(-n)], ['作答時間', p.time, percent], ['走路速度', p.pace, percent], ['探路範圍', p.sight, percent], ['額外星莓', p.berry, String], ['開場星星', p.stars, String], ['每場可劃掉選項', p.hint, (n: number) => `${n} 次`]] as const).filter(([, n]) => n !== 0);
   const met = zones.filter((z) => progress.story[z.story]).map((z) => ({ z, who: [...new Set(objectsOf(z).filter((o) => o.kind === 'npc' && o.name !== '希爾薇').map((o) => o.name))] })).filter((m) => m.who.length > 0);
-  const crest = crestOf(save), alone = aloneIn(save), habit = habitOf(habits, progress), arts = skillsOf(save, 'dragon').map((x) => x.id);
+  const crest = crestOf(save), habit = habitOf(habits, progress), arts = skillsOf(save, 'dragon').map((x) => x.id);
   const card = (code: string, name: string, lines: ReactNode, face?: ReactNode) => { const art = portraitOf(code); return <article className="mate">{face || (art && <img src={art} alt="" />)}<div><p><b>{name}</b></p>{lines}</div></article>; };
   return <>
     {card('sylvie', her(), absent('sylvie', save.progress) ? <p className="soft">{memory.gone ? '門關得好好的。' : '不在身邊。她的劍和裝備都帶走了。'}</p> : <><p>騎士　{sylvie.level} 級</p><Gauge label="經驗" have={s.sylvie.have} want={s.sylvie.want} /><p className="soft">找回名字、走完故事，就會升級。</p></>)}

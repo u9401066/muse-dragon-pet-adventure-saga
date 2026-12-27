@@ -2,12 +2,13 @@
 import { describe, expect, test } from 'bun:test';
 import { objectsOf } from '../src/engine/map.ts';
 import { apart } from '../src/engine/company.ts';
-import { has, nextTale, stateOf, trackedOf } from '../src/engine/quest.ts';
+import { departure, has, nextTale, stateOf, trackedOf } from '../src/engine/quest.ts';
 import { land, turnOf } from '../src/engine/retell.ts';
 import { calmedIn, mayEnd, mayMark, momentsOf, playable, scriptAt } from '../src/engine/trigger.ts';
 import { apply, type GameAction } from '../src/save/actions.ts';
 import { defaultSave, type SaveData } from '../src/save/types.ts';
-import { aimsOf, boardOf, viewOf } from '../src/ui/aims.ts';
+import { tabsOf } from '../src/ui/panels.ts';
+import { aimsOf, boardOf, gateHint, viewOf } from '../src/ui/aims.ts';
 import { content, quests, scriptOf, zones } from '../src/ui/content.ts';
 import '../src/ui/packs-all.ts';
 
@@ -114,4 +115,35 @@ test('旅伴不在身邊的那幾幕：委託和路邊故事先收著，進度�
     p.story[until] = end;
     expect([stateOf(side, p), p.story[side.questId]!.beat]).toEqual(['taken', 1]);
   }
+});
+
+test('長明城每段的城門、旅伴、主線與帶路一致，重讀不會拆隊', () => {
+  const fresh = defaultSave(), home = zones.find(z => z.home)!, p = fresh.progress;
+  const before = departure(home, p);
+  expect(before.locked && before.alone).toBe(true);
+  const meet = home.beats.findIndex(b => b.object === 'sylvie');
+  expect(meet).toBeGreaterThan(0);
+  const hints = ['鐘聲', '書桌', '長明塔', '空城堡', '爸爸', '老師', '布蘭', '媽媽'];
+  expect(home.beats.length).toBe(hints.length);
+  for (const [beat, b] of home.beats.entries()) {
+    p.story[home.story] = { beat, at: b.at, ending: null, turns: [] };
+    const gate = departure(home, p), aim = aimsOf(fresh, home);
+    expect(gate.locked).toBe(true);
+    expect(gate.alone).toBe(beat <= meet);
+    expect(gate.next).toBe(aim.goal);
+    expect(gateHint(gate.next)).toContain(hints[beat]!);
+    expect(aim.guide).toBe(b.object);
+    expect(objectsOf(viewOf(home,p)).some(o => o.id === 'sylvie')).toBe(beat <= meet);
+    const scene = { alone:gate.alone, early:gate.locked, town:true };
+    expect(tabsOf('atlas', scene).map(([id]) => id)).toEqual(['town']);
+    expect(tabsOf('mates', scene).some(([id]) => id === 'nest')).toBe(false);
+    const extra = 'q3-error-wall';
+    p.story[extra] = { beat:1, at:null, ending:null, turns:[] };
+    expect(departure(home,p)).toEqual(gate);
+    expect(aimsOf(fresh,home).mainStop?.id).toBe(home.id);
+    delete p.story[extra];
+  }
+  p.story[home.story] = { beat: home.beats.length, at: null, ending:'first-page', turns:[], again:{ beat:0, at:null, turns:[], flags:[] } };
+  expect(departure(home,p)).toMatchObject({locked:false,alone:false});
+  expect(departure(zones.find(z=>!z.home)!,defaultSave().progress)).toMatchObject({locked:false,alone:false});
 });

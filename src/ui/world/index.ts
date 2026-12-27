@@ -1,3 +1,4 @@
+import { releaseWalk } from '../../../assets/map/folk066/originals.ts';
 import { towns } from '../../../assets/map/millstone/scenery.ts';
 import { steady } from '../../../assets/runtime/steady.ts';
 import { urlOf } from '../bundle.ts';
@@ -118,6 +119,7 @@ export class World {
     const {textures} = this.game;
     this.game.events.once('postrender', this.towns.afterSwitch(key => {
       forgetBounds(key);
+      releaseWalk(textures, key);
       for (const id of [key + '~quiet~walk',key + '~walk',key]) if (textures.exists(id)) textures.remove(id);
     }));
   }

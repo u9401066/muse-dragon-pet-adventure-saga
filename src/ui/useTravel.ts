@@ -5,10 +5,11 @@ import { remember } from '../../assets/map/memory/echoes.ts';
 import { sceneryKeys } from '../../assets/map/millstone/scenery.ts';
 import type { Zone } from '../content/schema.ts';
 import { objectsOf } from '../engine/map.ts';
+import { departure } from '../engine/quest.ts';
 import { artOf } from '../engine/trace.ts';
 import { calmedIn } from '../engine/trigger.ts';
 import { aheadOf } from './ahead.ts';
-import { completedOf, freshIn, grow, viewOf, type Aims } from './aims.ts';
+import { completedOf, freshIn, gateHint, grow, viewOf, type Aims } from './aims.ts';
 import { WAYSIDE } from './art-list.ts';
 import { crops, folkAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles } from './content.ts';
 import { plotSprites } from '../engine/plots.ts';
@@ -95,10 +96,15 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     const s = book.current?.save.progress.story;
     return z.id === 'tower-square' && !!s?.['m7-last-shift']?.ending && !s['m7-pick-up-the-pen']?.ending;
   };
-  /** 剛開始的早晨：還沒有遇見幼龍和希爾薇，也還不能出城 */
-  const early = (z: Zone) => !!z.home && !book.current?.save.progress.story[z.story]?.ending;
+  /** 按城門、按離開和搭驛馬都在動身以前確認，讀取最新進度。 */
+  const blocked = () => {
+    if (spot.current !== 'zone' || !book.current) return false;
+    const gate = departure(inside.current, book.current.save.progress);
+    if (gate.locked) tell(gateHint(gate.next));
+    return gate.locked;
+  };
   const goKingdom = () => {
-    if (spot.current === 'zone' && early(inside.current)) { tell('先去長明塔下看看吧。那個聲音，好像在等你。'); return; }
+    if (blocked()) return;
     if (!land.current) return ready(fetchLand, goKingdom);
     if (spot.current === 'zone') marker.current();
     road.current?.arrive(at.current);
@@ -120,7 +126,9 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   const shown = useRef('');
   /** 劇情走完一段後，把新出現或消失的東西換上 */
   const redress = () => {
-    const now = looks(inside.current);
+    const z = inside.current;
+    if (spot.current === 'zone' && z.home && !departure(z, book.current!.save.progress).alone) world!.zoneScene.befriend();
+    const now = looks(z);
     if (spot.current !== 'zone' || now === shown.current) return;
     shown.current = now;
     const v = view(inside.current);
@@ -132,7 +140,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
     shown.current = looks(z);
     world!.zone({
       zone: view(z), explored: progress.explored[z.id] ?? [], completed: completed(), fresh: freshIn(view(z), progress), foes, childGrade: player.grade,
-      restored: solved || !!z.home, alone: early(z) || later(z), calmed: calmed(z), opened, at: from, big: big(),
+      restored: solved || !!z.home, alone: departure(z, progress).alone || later(z), calmed: calmed(z), opened, at: from, big: big(),
     });
     explored.current = [...progress.explored[z.id] ?? []];
     inside.current = z; walk.setZone(z); walk.setPlace(null); show(null); walk.setWhere('zone');
@@ -141,6 +149,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   const enter = (z: Zone, from: [number, number] | null = null) => ready(() => fetchZone(z), () => goZone(z, from));
   /** 搭驛馬到去過的地方 */
   const ride = (z: Zone) => {
+    if (blocked()) return;
     marker.current();
     at.current = gateOf(z);
     road.current?.arrive(at.current);
@@ -177,7 +186,7 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
 
   return {
     /** 沒有蓋著任何東西，可以走路 */ free, pins, explored, errand, bound, homeNearby, returnHome,
-    mark: () => marker.current(), later, early, view, redress, goKingdom, goZone, fetchZone, fetchLand, spritesOf, enter, ride, walkTo,
+    mark: () => marker.current(), later, view, redress, goKingdom, goZone, fetchZone, fetchLand, spritesOf, enter, ride, walkTo,
   };
 }
 export type Travel = ReturnType<typeof useTravel>;

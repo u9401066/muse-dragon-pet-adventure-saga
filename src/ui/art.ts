@@ -100,6 +100,12 @@ export const GROWN: ReadonlySet<string> = new Set(['lulu-grown', 'lulu-old']);
 /** 劇情插圖：assets/scenes/<章節編號>--<節點>.webp。小說頁、閱讀、旁白與臺詞都能放，沒有圖就只顯示文字 */
 /** 分支結尾共用構圖，將來有單獨插圖時優先使用。 */
 const shared: Record<string, string> = {
+  // 同一個告別場景，不畫出玩家選哪一條路。分支有自己的圖時優先用。
+  'm3-lamps-by-turns--end2': 'm3-lamps-by-turns--end1',
+  'm3-home-lamps--z02': 'm3-home-lamps--z01',
+  'm5-why-not-grab--e02': 'm5-why-not-grab--e01',
+  'm5-is-there-wind--z02': 'm5-is-there-wind--z01',
+  'm5-window-room--z02': 'm5-window-room--z01',
   // 問題本身不放插圖。第一次攤開物證時，先讓孩子看清楚再選或拼。
   'ch-g5-river-moved--b09': 'ch-g5-river-moved--m01',
   'm3-sign-gone--c09': 'm3-sign-gone--c10',

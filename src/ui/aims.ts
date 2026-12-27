@@ -5,7 +5,7 @@ import { absent, apart, shelved } from '../engine/company.ts';
 import { TABLE, shutOn } from '../engine/closing.ts';
 import { activeTraces, leaveTraces, kingdomShare, shareOf, stageOf } from '../engine/trace.ts';
 import { questZones } from '../content/catalog.ts';
-import { actOf, beatOf, closedTo, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, stepOf, trackedOf, volumeFlag } from '../engine/quest.ts';
+import { actOf, beatOf, closedTo, departure, sealed, tooEarly, turnTo, dress, nextStop, onOffer, partsDone, passed, stateOf, stepOf, trackedOf, volumeFlag } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
 import { answeredOf, growthOf, plotObject } from '../engine/plots.ts';
 import { stoneObject } from '../engine/stones.ts';
@@ -14,6 +14,21 @@ import { chapterTitle, cropById, folkAt, plotAt, stoneAt, inCastle, inMist, jour
 import type { Pin } from './world/ZoneScene.ts';
 
 type Progress = SaveData['progress'];
+// 城門只提醒手邊這一件事。依當前主線對象取句子，不用段落編號，也不透露後面的任務。
+const errands: Readonly<Record<string, string>> = {
+  bell: '先聽聽早課的鐘聲吧。',
+  'my-desk': '先去左邊的學徒庭，找找你的書桌。',
+  tower: '先去長明塔下看看吧。那個聲音，好像在等你。',
+  sylvie: '跟著蛋殼走，去塔旁邊的空城堡看看。',
+  father: '小龍已經跟上來了。先去燭火商鋪找爸爸吧。',
+  teacher: '能不能出城，先回學徒庭問問老師吧。',
+  bran: '希爾薇還得找人接班。先去找老騎士布蘭吧。',
+  mother: '出發前，先回東門邊的家。媽媽在廚房等你們。',
+};
+export function gateHint(next: Zone['beats'][number] | undefined): string {
+  return next ? errands[next.object] ?? next.objective : '先把長明城的故事讀完，再出城吧。';
+}
+
 /** 這個地區現在該擺出來的東西：主線解開前後不同，支線也會添上人和物件 */
 /** 家裡的妹妹會長大：讀到六年級以後，鎮上站著的是大一點的她 */
 export const grow = (o: ZoneObject): ZoneObject => (o.id === 'lulu' ? { ...o, sprite: 'npc-lulu-grown|girl' } : o);
@@ -36,8 +51,11 @@ export const viewOf = (raw: Zone, p: Progress): Zone => {
   const busy = new Set([...(goal ? [goal.object] : []), ...offer.filter((q) => q.zone === z.id && stateOf(q, p) !== 'done').flatMap((q) => { const b = beatOf(q, p); return b ? [b.object] : []; })]);
   const shown = leaveTraces(marked(tilled(tend(dress(present(z, !!p.story[z.story]?.ending), offer, p), folkAt(z.id), p), p)), townOf(z, p)?.traces ?? [], busy);
   // 希爾薇離開的那段日子，鎮上也找不到她；正要去找她的那一幕除外
-  const gone = absent('sylvie', p), here = (o: ZoneObject) => !(gone && o.name === '希爾薇' && !busy.has(o.id));
-  const left = gone ? { ...shown, objects: shown.objects.filter(here), rooms: shown.rooms?.map((r) => ({ ...r, objects: r.objects.filter(here) })) } : shown;
+  // 在空城堡談完以後，她跟在身旁，不再留一位希爾薇站在大廳。
+  const joined = z.home && !p.story[z.story]?.ending && !departure(z, p).alone;
+  const gone = absent('sylvie', p);
+  const here = (o: ZoneObject) => busy.has(o.id) || !((gone && o.name === '希爾薇') || (joined && o.id === 'sylvie'));
+  const left = gone || joined ? { ...shown, objects: shown.objects.filter(here), rooms: shown.rooms?.map((r) => ({ ...r, objects: r.objects.filter(here) })) } : shown;
   // 通往別張圖的門，時候到了才看得到
   return { ...left, exits: left.exits?.filter((e) => !e.to || zones.some((q) => q.id === e.to && !closedTo(q, p))) };
 };

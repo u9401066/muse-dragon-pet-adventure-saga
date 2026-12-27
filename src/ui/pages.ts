@@ -6,8 +6,8 @@ import { canLearn } from '../engine/skilltree.ts';
 import { missedIn } from './content.ts';
 import type { DockKey } from './Dock.tsx';
 import type { Overlay } from './flow.ts';
-import { aloneIn } from './Guide.tsx';
-import { calling, panelOf, PANELS, type PanelId, type Tab } from './panels.ts';
+import { departure } from '../engine/quest.ts';
+import { calling, panelOf, PANELS, tabsOf, type PanelId, type Tab } from './panels.ts';
 import type { Shelf } from './useShelf.ts';
 import type { Travel } from './useTravel.ts';
 import type { Walk } from './useWalk.ts';
@@ -20,12 +20,14 @@ export function pagesOf({ shelf: { save, act }, walk: { where, zone }, trip, ove
     sylvie: !absent('sylvie', save.progress) && canLearn(save, 'sylvie'), dragon: canLearn(save, 'dragon'),
     hungry: save.dragon.needs.hunger < 30, grow: !!nextStage(save)?.ready,
   };
-  const scene = { alone: !save || aloneIn(save), early: where === 'zone' && trip.early(zone), town: where === 'zone' };
+  const town = where === 'zone', gate = town && save ? departure(zone, save.progress) : null;
+  const scene = { alone: gate?.alone ?? !save, early: !!gate?.locked, town };
   const learn = !!heed && (heed.sylvie || (!scene.alone && heed.dragon)), care = !!heed && !scene.alone && !scene.early && (heed.hungry || heed.grow);
   const missed = save ? practiceSet(missedIn(save.progress.wrongBook)).length : 0;
   const panel = o?.kind === 'panel' ? panelOf(o.tab) : null;
   /** 打開面板的一頁。面板開著時也用它換頁 */
   const turn = (tab: Tab, say?: string) => {
+    if (!tabsOf(panelOf(tab), scene).some(([id]) => id === tab)) return;
     if (tab === 'nest') act({ type: 'tick' }); else if (panelOf(tab) === 'atlas') trip.mark();
     show({ kind: 'panel', tab, ...(say ? { say } : {}) });
   };

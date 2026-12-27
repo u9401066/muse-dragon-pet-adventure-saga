@@ -60,7 +60,11 @@ function shaft(scene:Phaser.Scene,map:Zone) {
       g.quadraticCurveTo(-12,-31,0,-37);g.quadraticCurveTo(12,-31,12,-19);
       g.lineTo(12,-2);g.closePath();g.fill();g.restore();
       g.save();g.globalAlpha=strength;
-      panes(g,floor,x,0,cool || map.ground==='snow',lean);
+      // 上下界已有漸層，左右用半影軟化；只在時辰改變時刷新這條小圖。
+      for (const offset of [-4,0,4]) {
+        g.globalAlpha=strength * (offset === 0 ? .48 : .26);
+        panes(g,floor,x+offset,0,cool || map.ground==='snow',lean);
+      }
       g.restore();
     }
     ink.refresh();

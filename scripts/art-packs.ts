@@ -1,3 +1,4 @@
+import { catalog } from '../assets/map/rooms069/catalog.ts';
 import { groupChapters } from '../assets/runtime/capacity/chapters.ts';
 import { addArtGroups } from '../assets/runtime/capacity/groups.ts';
 import { blocks } from '../assets/maps/boroughs/streets.ts';
@@ -47,6 +48,11 @@ export function artPacks(): Record<string, string[]> {
   for (const [key, s] of Object.entries(SHEETS)) {
     const file = resolve(s!.url), used = where.get(key), name = camps.get(key.replace(/^npc-/, '')) ?? (party.has(key) ? 'map-party' : marks.has(key) && (used?.size ?? 0) < 2 ? 'map-marks' : used?.size === 1 ? `map-${[...used][0]}` : used ? 'map-common' : 'map-rest');
     if (file.startsWith(`${root}/map/`) && !(pack.has(file) && pack.get(file) !== 'map-rest')) pack.set(file, name);
+  }
+  // 散在不同城鎮的舊陳設改放共用包，避免進屋要讀其他鎮的圖。新圖另在進屋才取用。
+  for (const {url} of Object.values(catalog)) {
+    const file = resolve(url);
+    pack.set(file, pack.has(file) ? 'map-common' : 'interiors');
   }
   for (const [file, name] of pack) if (!LAND_FILES.includes(file)) put(name, file);
   // 人物按地區分小包。希爾薇與幼龍還會直接放進龍巢與手札的 img，保留獨立檔。

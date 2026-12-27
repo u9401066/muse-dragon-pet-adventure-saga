@@ -1,3 +1,4 @@
+import { useWalk } from '../../../assets/map/folk066/originals.ts';
 import { fitOf, paint, STEPS } from '../../../assets/map/folk066/step.ts';
 import { apprenticeFrames } from '../../../assets/map/party/apprentice.ts';
 import { drawnFrames } from '../../../assets/map/party/frames/play.ts';
@@ -141,6 +142,7 @@ function drawFront(g: CanvasRenderingContext2D, src: HTMLImageElement, b: Box, k
 }
 /** 換上這一格；沒有步伐可用時回傳 false，由呼叫的人保留原來的朝向圖 */
 export function stepTo(img: Phaser.GameObjects.Image, key: string, frame: number, quiet = false): boolean {
+  if (!quiet && useWalk(img, key, frame)) return true;
   const name = strides(img.scene.textures, key, quiet);
   if (!name) return false;
   if (img.texture.key !== name || Number(img.frame.name) !== frame) img.setTexture(name, frame);

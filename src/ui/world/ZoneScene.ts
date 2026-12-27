@@ -3,6 +3,8 @@ import { lettered, mapFont } from '../../../assets/map/lettering.ts';
 import type { Move } from '../../engine/react.ts';
 import { nudge } from './react.ts';
 import { StreetLight } from '../../../assets/map/living049/light.ts';
+import { finishRoom } from '../../../assets/map/rooms069/floor.ts';
+import { dressRoom } from '../../../assets/map/rooms069/mount.ts';
 import { dressWorkshop } from '../../../assets/map/craft049/workshop.ts';
 import { dressAfter } from '../../../assets/map/after049/scene.ts';
 import { neighbourScale } from '../../../assets/map/town048/people.ts';
@@ -32,7 +34,8 @@ import { gentleName } from '../../../assets/gentle/display.ts';
 import { gentle } from '../../../assets/gentle/mode.ts';
 import { isTooHard } from '../../engine/foe.ts';
 import { Halo } from './halo.ts';
-import { approach, atGate, nearest, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
+import { leaving } from '../../../assets/map/roomqa069/exit.ts';
+import { approach, nearest, doorstep, gatesOf, groundAt, isBlocked, roomZone, routeTo, safePosition, standTiles, step, TILE, type Gate } from '../../engine/map.ts';
 import { Air, drawAir, frameAir, type Lights } from './air.ts';
 import { Clues } from './clues.ts';
 import { FloorDraft } from '../../../assets/map/town048/floor.ts';
@@ -45,8 +48,11 @@ import { bodyOf, isDrawn, Props, settle, SHEETS, spriteOf } from './props.ts';
 import { artOf } from '../../engine/trace.ts';
 import { gestureFrame } from '../../../assets/map/gestures/index.ts';
 import { CYCLE as VISIT_CYCLE, errand, turnTo, type Turn } from '../../../assets/map/gestures/revisits.ts';
-import { patrol as patrolStops, type Stop } from '../../../assets/map/folk066/route.ts';
-import { advance, footFrame } from '../../../assets/map/folk066/step.ts';
+import { Resident, type Traffic } from '../../../assets/map/folk066/travel.ts';
+import { restPose } from '../../../assets/map/folk066/routine.ts';
+import { sun } from '../../../assets/map/daylight/sun.ts';
+import { requestWalk, standingView } from '../../../assets/map/folk066/originals.ts';
+import { loadImage } from './figures.ts';
 import { Blank, CYCLE, face as turnFigure, footShade, Pace, Party, stature } from './walker.ts';
 
 /** 鎮上現在的樣子；劇情走完一段、對手復名以後換上 */
@@ -68,7 +74,7 @@ export interface Pin { id: string; kind: 'main' | 'taken' | 'open'; /** 要自�
 /** 主線是火漆印，支線是藍灰信紙；還沒接下的支線多一個問號 */
 const PIN = { main: ['！', '#8f2d1b', 'icon-pin-main'], taken: ['！', '#2f5d7c', 'icon-pin-quest'], open: ['？', '#2f5d7c', 'icon-pin-quest'] } as const;
 /** 會動的角色：對手在原地徘徊，有 path 的鎮民在幾個點之間走動 */
-interface Actor { setPose?: ReturnType<typeof mapFigure>; visit?: Turn; shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; stops: Stop[]; leg: number; rest: number; /** 步伐週期進度，轉向時沿用 */ turns?: number; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
+interface Actor { setPose?: ReturnType<typeof mapFigure>; visit?: Turn; shade?: Phaser.GameObjects.Image; o: ZoneObject; img: Phaser.GameObjects.Image; home: { x: number; y: number }; goal: { x: number; y: number }; resident?: Resident; tag?: Phaser.GameObjects.Text; /** 名牌離腳底的高度 */ rise?: number }
 // 借用失名者立牌的角色轉身時沿用當前貼圖，不能由走路畫格換回舊模樣。
 const face: typeof turnFigure = (img, who, dx, dy, frame, still) => turnFigure(img, mapFacing(img, who), dx, dy, frame, still);
 /** 人走到後面會變半透明的立牌 */
@@ -100,6 +106,7 @@ export class ZoneScene extends Phaser.Scene {
   private sunShadows: Shadows | null = null;
   private blank: Blank | null = null;
   private actors: Actor[] = [];
+  private residents: Resident[] = [];
   private covers: Cover[] = [];
   private sight: Phaser.GameObjects.Image[] = [];
   private gates: Gate[] = [];
@@ -147,7 +154,7 @@ export class ZoneScene extends Phaser.Scene {
     const room = data.room ?? null;
     this.inspection.clear();
     this.d = data; this.map = room ? roomZone(data.zone, room) : data.zone;
-    this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.bodies.clear(); this.near = null; this.marks = []; this.halos = []; this.sills = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
+    this.residents = []; this.actors = []; this.covers = []; this.tinted = []; this.chests.clear(); this.bodies.clear(); this.near = null; this.marks = []; this.halos = []; this.sills = []; this.blank = null; this.lamp = null; this.torch = null; this.busy = false; this.passing = false; this.tick = 0; this.scent = null; this.sniff = null;
     this.sight.length = 0;
     this.props ??= new Props(this.textures);
     this.props.make('air', drawAir); frameAir(this.textures);
@@ -161,7 +168,9 @@ export class ZoneScene extends Phaser.Scene {
     const { floor, scale } = room ? { floor: map, scale: 2 } : outskirts(map, SOUTH);
     const ground = this.add.image(-side * TILE, -north * TILE, props.make(`${data.zone.id}-${room ?? 'ground'}`, () => {
       const el = room ? drawRoom(map, scale, props.tile) : this.draft.take(map) ?? drawGround(floor, floor.rows.length + SOUTH, scale, props.tile);
-      return finishFloor(el, map, room, north, this.textures, side, scale);
+      finishFloor(el, map, room, north, this.textures, side, scale);
+      if (room) finishRoom(el, map, room, scale);
+      return el;
     })).setOrigin(0).setScale(1/scale).setDepth(-10);
     this.motion = room || data.still ? null : new StreetMotion(this, map);
     this.sunShadows = !room && pieces[map.id] ? new Shadows(this, () => this.daylight!.light) : null;
@@ -177,7 +186,12 @@ export class ZoneScene extends Phaser.Scene {
     if (room) dressWorkshop(this, map, data.zone.id, room);
     if (room) this.clearAfter = dressAfter(this, map, room, data.completed, this.tinted);
 
-    const at = safePosition(map, data.at);
+    // 只在移動副本上加家具碰撞。原圖留給開窗、光影和地板。
+    if (room) this.map = dressRoom(this, props, map, room, lights, img => {
+      const { x, y, displayWidth: w, displayHeight: h } = img;
+      this.covers.push({ img, l: x-w/2+5, r: x+w/2-5, t: y-h*img.originY+5, b: img.depth, hide: false, faded: .38 });
+    });
+    const at = safePosition(this.map, data.at);
     this.party = new Party(this, at[0], at[1], 64, data.still, data.big);
     this.groundTrail = room || data.still ? null : new GroundTrail(this, at[0], at[1], CYCLE.hero / 2, map);
     this.party.interest = () => {
@@ -209,7 +223,7 @@ export class ZoneScene extends Phaser.Scene {
     }
     this.clearAir = undefined;
     this.streetAir(lights, W, H);
-    this.daylight = room ? null : new Outdoors(this, data.still, this.party, lights, map.id);
+    this.daylight = room ? null : new Outdoors(this, data.still, this.party, lights, map.id, map);
     this.frame(W, H, !!room);
     if (room) mountRoom(this, map, room, dpr, HUD_TOP, below());
     else if (this.daylight) this.daylight.setHorizon(mountVista(this, map, dpr, props));
@@ -352,7 +366,7 @@ export class ZoneScene extends Phaser.Scene {
   }
   /** 人物與對手 */
   private cast(o: ZoneObject, x: number, y: number): void {
-    const foot = { x, y: y - TILE / 2 }, stops = patrolStops(this.map, foot, o.path);
+    const foot = { x, y: y - TILE / 2 };
     if (o.kind === 'npc') {
       // 還沒有正式圖、只用程式畫的動物（牧羊犬）要先畫出來
       const resting = o.id === 'king-dog' && this.d.completed?.includes('q5-king-retires') && this.textures.exists('npc-king-dog-rest');
@@ -362,7 +376,11 @@ export class ZoneScene extends Phaser.Scene {
       img.setScale(neighbourScale(o, body) ?? borrowed ?? drawn?.scale ?? stature(img, body, 64)); this.tinted.push(img);
       const was = /^(.+)-(blank|restored)$/.exec(o.sprite), foe = was && foes.find(f => f.id === was[1]);
       if (!(foe && gentle()) && !o.path && !this.d.still) this.tweens.add({ targets: img, scaleY: img.scaleY * 1.02, duration: 900 + x, yoyo: true, repeat: -1, ease: 'Sine.inOut' });
-      const actor: Actor = { o, img, home: foot, goal: foot, stops, leg: stops.length > 1 ? 1 : 0, rest: 900 + (x % 1500) };
+      const actor: Actor = { o, img, home: foot, goal: foot };
+      if (o.path) {
+        actor.resident = new Resident(o.id, body, foot, this.map, o.path);
+        this.residents.push(actor.resident);
+      }
       // 以失名者模樣站在地圖上的角色（信使馬、酒杯小妖）用戰鬥的正式圖
       if (foe) actor.setPose = mapFigure(img, foe.id, this.d.zone.id, o.height ?? foe.height,
         o.sprite.endsWith('blank') ? 'blank' : 'restored', body.startsWith('detail-') && this.textures.exists(body));
@@ -373,7 +391,7 @@ export class ZoneScene extends Phaser.Scene {
     }
     const foe = this.d.foes.find((f) => f.id === o.foe)!, calm = this.d.calmed.includes(o.id);
     const pose = calm ? 'restored' : 'blank', hard = isTooHard(foe.level, this.d.childGrade);
-    const img = this.add.image(x, y, mapBody(this.textures, foe.id, pose)).setOrigin(0.5, 0.95).setScale(0.13).setDepth(y), actor: Actor = { o, img, home: foot, goal: foot, stops, leg: 0, rest: 0 };
+    const img = this.add.image(x, y, mapBody(this.textures, foe.id, pose)).setOrigin(0.5, 0.95).setScale(0.13).setDepth(y), actor: Actor = { o, img, home: foot, goal: foot };
     this.tinted.push(img);
     if (!calm) {
       actor.tag = lettered(this.add.text(x, y - 62, hard ? '困難' : gentleName(foe.id, foe.name), { fontFamily: mapFont('sans'), fontSize: '13px', fontStyle: 'bold', color: hard ? '#fff6e0' : INK, backgroundColor: hard ? '#8f2d1b' : '#f7eed6', padding: { x: 6, y: 2 }, resolution: this.d.dpr }).setOrigin(0.5, 1).setDepth(95000));
@@ -492,7 +510,16 @@ export class ZoneScene extends Phaser.Scene {
       id => { this.glints.delete(id); this.chests.delete(id); });
     this.actors = this.actors.filter(a => a.img.active);
     const current = new Map(this.map.objects.map(o => [o.id, o]));
-    for (const a of this.actors) a.o = current.get(a.o.id)!;
+    this.residents.length = 0;
+    for (const a of this.actors) {
+      const next = current.get(a.o.id)!;
+      if (next.path && next.kind === 'npc') {
+        a.resident ??= new Resident(next.id, bodyOf(next), a.home, this.map, next.path);
+        if (this.ready) a.resident.refresh(this.map, next.path);
+        this.residents.push(a.resident);
+      } else delete a.resident;
+      a.o = next;
+    }
     this.covers = this.covers.filter(c => c.img.active);
     this.sight = this.sight.filter(img => img.active);
     this.tinted = this.tinted.filter(img => img.active);
@@ -546,7 +573,12 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   /** 幼龍從這一刻起跟著走 */
-  befriend(): void { this.d.alone = false; this.party.dragon.setVisible(true); this.party.together = true; }
+  befriend(): void {
+    if (!this.d.alone) return;
+    this.d.alone = false;
+    this.party.dragon.setVisible(!attire.resting);
+    this.party.together = true;
+  }
 
   /** 事件解開：墨線從這裡長回整座鎮 */
   restore(redress?: () => void): void {
@@ -594,7 +626,7 @@ export class ZoneScene extends Phaser.Scene {
   }
 
   /** 鎮民：玩家靠近就停下來轉身，走遠了再繼續走 */
-  private stroll(a: Actor, dt: number, time: number): void {
+  private stroll(a: Actor, dt: number, time: number, flow: Traffic): void {
     const { img } = a, dx = this.party.x - img.x, dy = this.party.y - (img.y - 20);
     if (img.texture.key === 'npc-king-dog-rest') { img.setFlipX(dx < 0); return; }
     const near = Math.hypot(dx, dy) < (this.inspection.has(a.o.id) ? 82 : 70);
@@ -603,53 +635,41 @@ export class ZoneScene extends Phaser.Scene {
       if (img.texture.key !== pose) img.setTexture(pose);
       return;
     }
-    const patrol = a.o.path;
-    if (!near && !this.d.room && !this.d.still && !this.targets.has(a.o.id) && (!patrol || a.rest > 0)) {
+    const patrol = a.resident;
+    if (!near && !this.d.room && !this.d.still && !this.targets.has(a.o.id) && (!patrol || patrol.rest > 0)) {
       const col = img.x / TILE - .5, row = (img.y - 20) / TILE - .5;
       const local = time + a.home.x * 7;
-      const cue = errand(this.map, a.o.id, col, row, local + (patrol ? a.rest : 0));
+      const cue = errand(this.map, a.o.id, col, row, local + (patrol ? patrol.rest : 0));
       if (cue) {
         const turn = a.visit ??= { dx: 0, dy: 1, rotation: 0 };
-        const elapsed = patrol ? 3300 - a.rest * 1.5 : local % VISIT_CYCLE;
+        const elapsed = patrol ? 3300 * (1 - patrol.rest / patrol.duration) : local % VISIT_CYCLE;
         turnTo(turn, cue, col, row, elapsed);
         face(img, bodyOf(a.o), turn.dx, turn.dy);
         img.setRotation(turn.rotation);
-        if (patrol) a.rest -= dt;
+        if (patrol) patrol.rest -= dt;
         return;
       }
     }
     if (a.visit) { delete a.visit; img.setRotation(0); face(img, bodyOf(a.o), 0, 1); }
-    if (near) { face(img, bodyOf(a.o), dx, dy); if (patrol) { img.setRotation(0); delete a.turns; } return; }
-    if (!patrol) return;
-    // 帶路或任務鎖定時不留下抬著的腳。減少動態時仍會走路，但不搖晃。
-    const stop = () => {
-      if (a.turns !== undefined) {
-        const view = img.texture.key.replace(/(?:~quiet)?~walk$/, '');
-        if (img.scene.textures.exists(view)) img.setTexture(view);
-        delete a.turns;
-      }
-      img.setRotation(0);
-    };
-    if (this.targets.has(a.o.id) || this.walk?.target === a.o.id) { stop(); return; }
-    if (a.rest > 0) { a.rest -= dt; return; }
-    const cx = img.x, cy = img.y - 20;
-    let to = a.stops[a.leg]!;
-    if (to.bend && Math.hypot(to.x-cx,to.y-cy) < .01) {
-      a.leg = (a.leg + 1) % a.stops.length;
-      to = a.stops[a.leg]!;
+    if (!patrol) { if (near) face(img, bodyOf(a.o), dx, dy); return; }
+    const locked = this.targets.has(a.o.id) || this.walk?.target === a.o.id;
+    if (!this.d.still && !locked && !patrol.requested) {
+      requestWalk(this.textures, patrol.body, loadImage);
+      patrol.requested = true;
     }
-    const ex = to.x - cx, ey = to.y - cy, d = Math.hypot(ex, ey);
-    if (d < .01) { a.leg = (a.leg + 1) % a.stops.length; a.rest = 1800 + ((a.leg * 977 + time) % 2600); stop(); return; }
-    const v = Math.min(d, dt * .036);
-    if (!v) return;
-    const q = step(this.map, cx, cy, (ex / d) * v, (ey / d) * v);
-    const mx = q.x - cx, my = q.y - cy, moved = Math.hypot(mx, my);
-    if (moved < v * .2) { a.leg = (a.leg + 1) % a.stops.length; stop(); return; }
-    // 碰到牆時可能只有一軸能移動，以實際走過的方向與長度踏步。
-    const body = bodyOf(a.o);
-    a.turns = advance(a.turns ?? 0, moved, body, img.scaleX, mx, my);
-    face(img, body, mx, my, footFrame(body, a.turns), this.d.still);
-    img.setPosition(q.x, q.y + 20).setDepth(q.y + 20).setRotation(0);
+    patrol.tick(this.map, dt, sun.now, img.scaleX, flow, near, locked);
+    if (patrol.dx || patrol.dy) {
+      face(img, patrol.body, patrol.dx, patrol.dy, patrol.frame, this.d.still);
+      img.setPosition(patrol.x, patrol.y + 20).setDepth(patrol.y + 20).setRotation(0);
+      return;
+    }
+    if (near) face(img, patrol.body, dx, dy);
+    else if (img.texture.key.endsWith('~walk')) {
+      const view = standingView(img.texture.key, img.frame.name);
+      if (this.textures.exists(view)) img.setTexture(view);
+    }
+    img.setRotation(near || locked || this.d.still || patrol.rest <= 0 ? 0
+      : restPose(patrol.role.job, 1 - patrol.rest / patrol.duration, sun.now));
   }
   /** 失名者：在原地附近徘徊 */
   private roam(a: Actor, dt: number): void {
@@ -757,6 +777,7 @@ export class ZoneScene extends Phaser.Scene {
   override update(time: number, delta: number): void {
     const dt = Math.min(delta, 50), { map, party } = this, held = hold.on || this.busy, v = held ? 0 : (136 * (1 + boots.pace) * dt) / 1000;
     const [dx, dy] = this.movement(v, held, dt);
+    const attemptedY = party.y + dy;
     const move = this.walk || held ? step : cornerStep;
     const p = move(map, party.x, party.y, dx, dy);
     // 鎮民見人就停下來，剛好站在窄路上會永遠擋著：先試著貼身繞過，持續往前就讓路
@@ -774,8 +795,11 @@ export class ZoneScene extends Phaser.Scene {
     this.groundTrail?.update(p.x, p.y, '', dt);
     this.torch?.setPosition(p.x, p.y - 26);
     if (this.blank?.image.alpha) this.blank.wipe(p.x, p.y, 230 * (1 + boots.sight));
+    const flow: Traffic = { player: party, peers: this.residents, dx, dy };
+    if (party.guide.visible) flow.guide = party.guide;
+    if (party.dragon.visible) flow.pet = party.dragon;
     for (const a of this.actors) {
-      if (!held && !this.d.calmed.includes(a.o.id)) { if (a.o.kind === 'npc') this.stroll(a, dt, time); else this.roam(a, dt); }
+      if (!held && !this.d.calmed.includes(a.o.id)) { if (a.o.kind === 'npc') this.stroll(a, dt, time, flow); else this.roam(a, dt); }
       a.shade?.setPosition(a.img.x, a.img.y).setDepth(a.img.depth - 1).setVisible(a.img.visible).setAlpha(a.img.alpha);
       a.tag?.setPosition(a.img.x, a.img.y - (a.rise ?? 62) + (this.d.still ? 0 : Math.sin(time / 400) * 2));
     }
@@ -792,7 +816,7 @@ export class ZoneScene extends Phaser.Scene {
     if (this.busy) return;
     if (this.owed) { const now = this.owed; this.owed = null; return this.refresh(now); }
     // 走到房間門口的最外緣，直接走出去
-    if (this.d.room && !held && stick.y > 0.3 && atGate(this.gates[0]!, p.x, p.y) && p.y > this.gates[0]!.y + 6) return this.pass(this.gates[0]!);
+    if (this.d.room && !held && stick.y > 0.3 && leaving(this.gates[0]!, p.x, p.y, attemptedY)) return this.pass(this.gates[0]!);
     if ((this.tick += dt) < 100) return;
     this.tick = 0;
     const view = this.cameras.main.worldView;
