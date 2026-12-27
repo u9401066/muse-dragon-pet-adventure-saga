@@ -1,0 +1,378 @@
+{
+  "questId": "q4-stitched-donkeys",
+  "title": "誰縫了油布上的小驢子",
+  "grade": 4,
+  "curriculum": [
+    "藝 視 E-II-2"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "趕驢的人",
+  "note": "車上那塊油布的四個角，各縫了一隻小驢子。趕驢的人說是買來就有的，耳朵卻愈來愈紅。",
+  "needs": [
+    "done:m4-empty-racks"
+  ],
+  "cast": {
+    "carter": "趕驢的人",
+    "hather": "海瑟",
+    "paper-boy": "小學徒"
+  },
+  "beats": [
+    {
+      "object": "carter",
+      "at": "a01",
+      "until": "b01",
+      "objective": "油布被風吹跑了！到南邊的路上，幫趕驢的人把它抓回來"
+    },
+    {
+      "object": "donkey-cart",
+      "at": "b01",
+      "until": "c01",
+      "objective": "油布蓋回車上了。繞著車子走一圈，把四個角都看清楚"
+    },
+    {
+      "object": "hather",
+      "at": "c01",
+      "until": "d01",
+      "objective": "海瑟天天刷布洗皮，去溪邊問她認不認得這種針腳"
+    },
+    {
+      "object": "carter",
+      "at": "d01",
+      "objective": "你想你知道是誰縫的了。回去找趕驢的人"
+    }
+  ],
+  "changes": [
+    {
+      "object": "carter",
+      "talk": [
+        "你看我的帽子，前面這一隻。眼睛是有一點歪啦。……你不要說歪，你說牠在看路。",
+        "線又用掉半團了。小學徒要一隻，海瑟也要一隻。海瑟那一隻，她說要穿靴子。"
+      ]
+    },
+    {
+      "object": "donkey-cart",
+      "talk": [
+        "油布的四個角綁得很緊。四隻小驢子排在一起看，一隻比一隻像。最後那一隻的旁邊，還空著一點位子。"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "我的圍裙上也有一隻！在口袋旁邊，嘴巴剛好對著口袋。我放什麼進去，牠都吃得到。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "五月二十二日，風好大。架子上沒有紙可以吹，風就去吹別的東西。你剛走到路上，一塊油布啪啦啪啦地飛過來，貼著地面跑得比驢子還快，後面追著趕驢的人，再後面追著他的帽子。",
+      "en": "It was a very windy day in May. A big cloth flew down the road!",
+      "listen": "windy",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "carter",
+      "expr": "surprised",
+      "text": "抓住它！抓角角！那是蓋車子的油布！",
+      "en": "Catch it! Catch the corner! It is for my cart!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "小龍跳上去，用屁股坐住一邊。你撲過去抓住另外一邊，被油布拖著滑了三步，褲子都綠了。趕驢的人最後才到，他壓住剩下的兩個角，趴在那裡喘氣，鬍子上都是草。",
+      "en": "The dragon sat on it. You held on, and your pants turned green.",
+      "listen": "pants",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你低頭看自己的手。你抓的那個角上，縫著一隻小驢子，跟你的手掌一樣大。線黃黃黑黑的，四條腿，一隻耳朵長，一隻耳朵短，看起來好像在想等一下要吃什麼。",
+      "en": "There was a small donkey in the corner. Somebody made it with thread.",
+      "listen": "thread",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "我這邊也有一隻！我坐到牠的臉了！",
+      "en": "I have one, too! I am sitting on its face!",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "四個角，四隻小驢子。你問趕驢的人，是誰縫的？他本來在找帽子，聽到這句話，馬上轉過身去看天空，看了好一會兒。",
+      "en": "Four corners, four donkeys. Who made them?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "carter",
+      "text": "喔，那個啊。買來就有的，布店都這樣。……今天風很大喔。",
+      "en": "The shop made them. They were always there. ...What a wind!",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "他說得太快了，連驢子都抬起頭來看他。他把油布捲成一團，抱在胸前往車子走，四隻小驢子全部捲在裡面，一隻也看不到。",
+      "en": "He spoke too fast. Even the donkey looked at him.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "油布要攤開才蓋得回去，所以他藏不了多久。你幫他拉平，一個角一個角綁緊，順便一隻一隻看過去。小學徒聽說有四隻小驢子，也跑來了，手上還拿著掃把。",
+      "en": "You helped him with the cloth. You looked at every donkey.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "這隻的腳跟桌子一樣！那一隻是羊吧！",
+      "en": "This one has legs like a table! That one looks like a sheep!",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "趕驢的人咳了一聲，說他要去看輪子，就蹲到車子的另外一邊去了。你拿出紙筆，學紙坊的人記帳，一隻寫一段，看到什麼就寫什麼。",
+      "en": "The man went away to look at the wheels. You took out your pen.",
+      "listen": "wheels",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "四隻驢子的樣子",
+      "text": "【左前角　第一隻】\n線有粗有細，針腳有的長，有的短，還有一針跑到肚子外面去了。四條腿一樣直，像桌子腳。沒有尾巴。眼睛是一個叉叉。\n\n【右前角　第二隻】\n有尾巴了，可是縫得太長，拖到地上。兩隻耳朵都往前，一樣高。脖子歪歪的，看起來拆掉重縫過，布上還有舊的針洞。\n\n【右後角　第三隻】\n針腳變短了，一針接一針，排得很整齊。前腳彎起來，正在走路。嘴巴咬著一根胡蘿蔔，胡蘿蔔是用紅線縫的，葉子只有兩針。\n\n【左後角　第四隻】\n最好看。一隻耳朵往前，一隻往旁邊，背上有兩個方方的包袱。肚子的地方，針腳故意縫得密一點，摸起來毛毛的，跟真的毛一樣。\n\n【四隻都一樣的地方】\n線都是黃黑色的，用兩股搓成一條，聞起來像麻袋。\n收尾的結都打在背面，先繞三圈，再往下穿。\n每一隻的旁邊，都縫了一朵小小的雪花。第一隻的雪花像一隻蜘蛛。\n\n【不一樣的地方】\n第一隻的線頭被咬掉一截，旁邊有兩個牙印，印子很大，牙齒是方的。\n\n（小龍說，第三隻的胡蘿蔔舔起來沒有味道。）",
+      "questions": [
+        {
+          "id": "q4-stitched-donkeys-p01-1",
+          "level": "infer",
+          "prompt": "從針腳和樣子來看，這四隻最可能是怎麼縫出來的？",
+          "choices": [
+            "四個人比賽，一個人縫一隻",
+            "同一天，一個人一口氣縫完四隻",
+            "布店照著一張圖，縫了四隻一樣的",
+            "同一個人分好幾次縫，愈縫愈好"
+          ],
+          "answer": 3,
+          "explanation": "線和結四隻都一樣，像是同一個人的手。可是針腳從有長有短，變成排得很整齊，第四隻連毛都縫出來了，中間一定練習了很久。"
+        },
+        {
+          "id": "q4-stitched-donkeys-p01-2",
+          "level": "interpret",
+          "prompt": "四隻旁邊都縫了雪花。雪花最可能要告訴我們什麼？",
+          "choices": [
+            "這塊油布很怕冷",
+            "縫的時候是冬天",
+            "驢子最喜歡吃雪",
+            "布店的店名叫雪花"
+          ],
+          "answer": 1,
+          "explanation": "四隻縫的時間不一樣，旁邊卻都有雪花，可能每一次都在下雪的時候縫。油布怕不怕冷、店名叫什麼，紀錄裡都沒有寫。"
+        },
+        {
+          "id": "q4-stitched-donkeys-p01-3",
+          "level": "retrieve",
+          "prompt": "哪一隻有拆掉重縫的樣子？",
+          "choices": [
+            "左前角的第一隻",
+            "右後角的第三隻",
+            "右前角的第二隻",
+            "左後角的第四隻"
+          ],
+          "answer": 2,
+          "explanation": "第二隻「脖子歪歪的，看起來拆掉重縫過，布上還有舊的針洞」。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "你看著那個結，繞三圈，再往下穿。你一定在哪裡看過，就是想不起來。車子的另外一邊，趕驢的人還蹲在那裡看輪子，看的是同一個輪子。",
+      "en": "You knew that knot. But where did you see it?",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "海瑟這幾天都在溪邊，溪邊沒有皮，她就洗靴子，洗水桶，洗昨天洗過的抹布。聽到你要問針腳，她很高興，手在圍裙上擦了又擦，跟著你走回來看。",
+      "en": "Hather had no work these days. She was happy to help.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "布店縫的？才怪。布店縫的四隻會一模一樣，像雙胞胎。這是人坐在那裡，一針一針縫的。",
+      "en": "A shop? No way! Shop donkeys all look the same.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "她把油布翻過來，看背面的線頭，忽然「咦」了一聲。她說，前年春天，趕驢的人請她刷過這塊布，她一個角一個角刷，那時候只有兩隻，她記得很清楚。",
+      "en": "Two years ago she washed this cloth. It had only two donkeys then.",
+      "listen": "washed",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "「去年是三隻！」小學徒舉手，「我第一天來的時候數的！我那時候只會數到三，剛好夠用。」他說完很得意，又把今年的四隻數了一遍。",
+      "en": "\"Last year there were three,\" said the boy.",
+      "listen": "year",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "choice",
+      "prompt": "前年兩隻，去年三隻，今年四隻。你再回頭看看趕驢的人，要看哪裡？",
+      "options": [
+        {
+          "text": "看他拿韁繩的手",
+          "next": "c06"
+        },
+        {
+          "text": "看他頭上的帽子",
+          "next": "c07"
+        }
+      ]
+    },
+    "c06": {
+      "type": "narration",
+      "text": "他正把韁繩綁在欄杆上，先繞三圈，再往下穿，拉緊。跟小驢子背面的結一模一樣。他的手指頭粗粗的，食指上有一圈細細的印子，像是被線繞出來的。",
+      "en": "He tied the rope. It was the same knot!",
+      "listen": "rope",
+      "next": "c08"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "他的帽子上有一塊補丁，縫補丁的線黃黃黑黑的，兩股搓成一條。他拿著帽子搧風，食指上有一圈細細的印子，像是被線繞出來的。他把韁繩綁在欄杆上，先繞三圈，再往下穿。",
+      "en": "His hat had the same thread. His rope had the same knot.",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "海瑟也看見了。她用手肘碰碰你，嘴巴閉得緊緊的，肩膀一直抖。然後她拉著小學徒的領子，說溪邊還有一個水桶要洗，把他拖走了。",
+      "en": "Hather saw it, too. She took the boy away with her.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "風小了一點。趕驢的人坐在路邊，一隻手伸進帽子裡面，摸著什麼東西。看見你和小龍走過來，他馬上把帽子戴回去，戴得太快，前面跟後面都反了，口袋裡還露出一截線頭。",
+      "en": "He put on his hat too fast. It was the wrong way around!",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "choice",
+      "prompt": "旁邊沒有別的人。你要怎麼跟他說？",
+      "options": [
+        {
+          "text": "「第四隻好像真的，連毛都有。」",
+          "next": "d03"
+        },
+        {
+          "text": "「你的口袋裡，是針包嗎？」",
+          "next": "d04"
+        }
+      ]
+    },
+    "d03": {
+      "type": "narration",
+      "text": "「真的嗎？」他的眼睛亮了一下，「那個毛，我拆了三次……」他說到這裡，發現自己說出來了，嘴巴還開著，臉一路紅到耳朵。",
+      "en": "\"Really? I made that part three times,\" he said. Oh no!",
+      "listen": "three",
+      "next": "d05"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "他把口袋裡的東西拿出來。是一個圓圓的針包，跟李子一樣大，針一根一根插得好好的，旁邊捲著一團線。他看看針包，又看看你，只好笑了，笑得很小聲。",
+      "en": "He took out a small bag for needles. He laughed quietly.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "carter",
+      "text": "不要跟別人說喔。車夫的手是拿韁繩的，拿針，人家會笑。",
+      "en": "Don't tell anyone. A cart man should hold a rope, not a needle.",
+      "listen": "needle",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "他說，每年冬天，山上的路都會被雪蓋住，他跟驢子要在路邊的馬房裡等，等雪化，有時候等十天，有時候等二十天。沒有人可以講話，他就拆一條舊麻袋，搓成線，看著驢子，縫一隻。",
+      "en": "Every winter, snow closes the road. He waits with his donkey and sews.",
+      "listen": "snow",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "carter",
+      "text": "第一年不會縫，牠的腳好硬。我一面縫，一面跟牠說對不起，牠還把線頭吃掉。",
+      "en": "My first donkey was bad. I said sorry to the real one.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "他把帽子翻過來給你看。裡面藏著一塊碎布，布上有第五隻，才縫了一半。今年雪早就化了，可是車上沒有紙可以載，他和驢子已經在這裡坐了快兩個星期，他就把針線拿出來了。",
+      "en": "Inside his hat was a small cloth with number five. It was only half done.",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "這一隻縫得很好，毛也有，耳朵也有，就是兩個眼睛一高一低，一個看左邊，一個看右邊。他說他昨天縫的時候風太大，手滑了，晚上就要把眼睛拆掉。",
+      "en": "One eye looked left. The other eye looked right.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "不可以拆！這隻最像！牠每次都一個眼睛看你，一個眼睛看胡蘿蔔！",
+      "en": "Don't change it! The real one looks at you and at the carrot!",
+      "listen": "carrot",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "趕驢的人轉過頭去看驢子。驢子站在車子旁邊，一個眼睛看著他，另外一個眼睛，看著他口袋裡露出來的胡蘿蔔葉子。他笑得往後倒，倒在草地上，帽子蓋在臉上，笑到爬不起來。",
+      "en": "The man looked at his donkey. He laughed and fell on the grass.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "narration",
+      "text": "眼睛就這樣留下來了。他坐直身體，把剩下的半隻縫完，最後在旁邊縫一朵小花，因為已經五月了。這一隻，他沒有縫在布的角角，也沒有再藏進帽子裡面，他縫在帽子的正前面。",
+      "en": "He sewed it on the front of his hat.",
+      "listen": "front",
+      "next": "d13"
+    },
+    "d13": {
+      "type": "narration",
+      "text": "縫好了，他把針插回針包，站起來，從紙坊的門口一路走到溪邊，又走回來，頭抬得好高。小學徒從掃把後面探出頭來看。你有一點緊張，趕驢的人更緊張。",
+      "en": "He walked past everyone with his head up.",
+      "next": "d14"
+    },
+    "d14": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "哇！我也要一隻！我要會咬東西的！",
+      "en": "Wow! I want one, too!",
+      "next": "d15"
+    },
+    "d15": {
+      "type": "narration",
+      "text": "最後，他走到驢子前面，低下頭，把帽子伸過去給牠看。你趕快閉上眼睛，這頭驢子吃過他三頂帽子。沒有聽到咬東西的聲音。你張開眼睛，驢子正用鼻子去碰那隻小驢子，碰得很輕，連口水都沒有滴。",
+      "en": "The donkey looked at the hat. This time, it did not eat it.",
+      "listen": "hat",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "fifth-donkey-on-the-hat",
+      "title": "第五隻縫在帽子前面",
+      "entry": "油布上的小驢子不是買來就有的，是趕驢的人自己縫的。每年冬天路被雪蓋住，他就在馬房裡縫一隻。第五隻的眼睛一個看左邊，一個看右邊，小龍說最像。他把牠縫在帽子前面。驢子吃過三頂帽子，這一頂沒有吃。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 16
+        }
+      ]
+    }
+  }
+}

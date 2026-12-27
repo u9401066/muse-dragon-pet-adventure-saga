@@ -1,0 +1,500 @@
+{
+  "questId": "q4-thirty-seven-names",
+  "title": "車伕的名字寫了三十七次",
+  "grade": 4,
+  "curriculum": [
+    "國 Cb-II-2",
+    "數 R-4-2"
+  ],
+  "thread": "greywater",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "小學徒",
+  "note": "運新紙的戴夫每天早上在車篷的灰上寫自己的名字，寫到第三十七個就停。他自己也不知道為什麼。",
+  "needs": [
+    "done:m4-waiting-cabinet"
+  ],
+  "remembers": {
+    "name": "戴夫",
+    "note": "載新紙的車伕。八歲那年要把名字寫一百遍，寫到第三十七個，船回來了，他跑去幫爸爸拉繩子。剩下的六十三個，四十年後才寫完。"
+  },
+  "cast": {
+    "dave": "戴夫",
+    "paper-boy": "小學徒",
+    "mill-master": "紙坊師傅",
+    "scraped-sheep": "碎皮縫的羊"
+  },
+  "beats": [
+    {
+      "object": "dave-wagon",
+      "at": "a01",
+      "until": "b01",
+      "objective": "小學徒躲在運新紙的大車後面偷數東西。過去看他在數什麼"
+    },
+    {
+      "object": "scraped-sheep-stay",
+      "at": "b01",
+      "until": "c01",
+      "objective": "中午了，大家念舊紙給羊聽。今天輪到你，去羊旁邊抽一張"
+    },
+    {
+      "object": "dave",
+      "at": "c01",
+      "until": "d01",
+      "objective": "那張字帖上的名字，你早上才看過。拿去給戴夫"
+    },
+    {
+      "object": "dave-wagon",
+      "at": "d01",
+      "objective": "隔天早上，去看看戴夫的車篷"
+    }
+  ],
+  "adds": [
+    {
+      "id": "dave",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "戴夫",
+      "at": [
+        13,
+        22
+      ],
+      "talk": [
+        "我載新紙，趕驢的載舊紙。他的車比較重，我的車比較怕雨。",
+        "我的手痠到現在。你有沒有寫過一百次自己的名字？沒有就不要笑。"
+      ]
+    },
+    {
+      "id": "dave-wagon",
+      "kind": "clue",
+      "sprite": "cart",
+      "name": "運新紙的大車",
+      "at": [
+        12,
+        21
+      ],
+      "talk": [
+        "車篷上厚厚的一層灰，只有一個地方是乾淨的，寫著「戴夫」，一個字有臉盆那麼大。旁邊按著一個小爪印。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "paper-boy",
+      "talk": [
+        "我也想寫一百次。我寫到第十二個，就忘記我要寫什麼了。……我叫什麼名字，我當然知道！"
+      ]
+    },
+    {
+      "object": "paper-stack",
+      "talk": [
+        "最上面那一張小孩的字帖不見了。師傅說，它已經有人收，不用再等。",
+        "舊紙一捆一捆疊著。有人在旁邊放了一塊小墊子，讓人可以坐下來慢慢念。"
+      ]
+    },
+    {
+      "object": "scraped-sheep-stay",
+      "talk": [
+        "羊把下巴放在前腳上。昨天有人念了三十七個一樣的字給牠聽，牠聽到睡著，今天還想再聽。"
+      ]
+    },
+    {
+      "object": "hather",
+      "talk": [
+        "那罐羊油，他抹掉半罐。寫字寫到手腫，我還是第一次看到。"
+      ]
+    },
+    {
+      "object": "mill-master",
+      "talk": [
+        "我做了這麼多年的紙，每一張都有人寫過。……這一張，是第一次有人回來領。"
+      ]
+    },
+    {
+      "object": "dorm",
+      "talk": [
+        "床邊的牆上，小學徒貼了一張紙：「功課今天寫。」下面有八個「紙」字，左邊都沒有少。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "四月二十八日，天才剛剛亮。小學徒趴在大車的輪子後面，只露出一隻眼睛。他看見你，馬上把手指放在嘴唇上，另外一隻手拉你的袖子，把你也拉到輪子後面。",
+      "en": "Early in the morning, the small boy was hiding behind a big wagon.",
+      "listen": "morning",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "三十四，三十五，三十六……你看，他要停了！",
+      "en": "Thirty-four, thirty-five, thirty-six... Look! Now he will stop!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "運新紙的戴夫站在車子的另外一邊，背對著你們。車篷上積了一層灰，他伸出一根手指頭，在灰上寫字，寫得很快，連看都不用看。寫完一個，又寫一個，排得整整齊齊的。",
+      "en": "Dave was writing in the dust on his wagon.",
+      "listen": "dust",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "寫到第三十七個，他的手停了。他拍拍手上的灰，爬上車去整理繩子，嘴裡哼著歌。他寫的每一個都一樣，都是「戴夫」，都是他自己的名字。",
+      "en": "He wrote his own name thirty-seven times. Then he stopped.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "我數了三天！每天都是三十七個！不多，也不少！",
+      "en": "I counted for three days! It is always thirty-seven!",
+      "listen": "always",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "小學徒說，他本來以為戴夫怕自己忘記。後來又想，可能是在數紙，可能是在許願，可能是欠了人家三十七塊錢。他想得睡不著，又不敢問，因為戴夫長得很高，鬍子很多。",
+      "en": "The boy had many ideas. But he was too shy to ask.",
+      "listen": "ideas",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "choice",
+      "prompt": "你從輪子後面站起來。你要怎麼問戴夫？",
+      "options": [
+        {
+          "text": "「你為什麼寫自己的名字？」",
+          "next": "a08"
+        },
+        {
+          "text": "「再寫一個會怎麼樣？」",
+          "next": "a09"
+        }
+      ]
+    },
+    "a08": {
+      "type": "narration",
+      "text": "「喔，這個啊。」戴夫看看車篷，一點也沒有不好意思，「從小就這樣。看到灰，看到沙，看到雪，手就會自己去寫。我太太都不讓我擦桌子，擦一次要擦半天。」",
+      "en": "\"I always do it,\" said Dave. \"Sand, snow, dust... I write my name.\"",
+      "next": "a10"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "戴夫伸出手指頭，想寫第三十八個。手指頭放在灰上，過了一會兒，又收回來了。他自己也覺得奇怪，甩甩手，說寫不下去，到這裡就是該走了。",
+      "en": "He tried to write one more. But his finger did not move.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "dave",
+      "text": "三十七。為什麼是三十七，我也不知道。寫到那裡，我就覺得有人在叫我。",
+      "en": "I don't know why it is thirty-seven. I just feel that somebody is calling me.",
+      "listen": "calling",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "他說完，抬起頭聽了一下。路上沒有人。樹上有一隻鳥，溪那邊有水車的聲音，海瑟在罵小龍不可以坐在皮上面。戴夫笑一笑，說你看，就是這樣，每次都沒有人。",
+      "en": "He listened. There was nobody on the road.",
+      "listen": "nobody",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "中午，大家端著碗，圍著羊坐下來。今天要念的舊紙倒在一個大籃子裡，是從倉庫最上面那一堆拿來的，輪到你念。羊把頭放在你的膝蓋上，等著，耳朵往前。",
+      "en": "At noon, it was your turn to read to the sheep.",
+      "listen": "turn",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "narration",
+      "text": "你閉上眼睛，把手伸進籃子，抽到一張摺起來的紙。黃黃的，邊邊被老鼠咬過，灰好厚，你拍了一下，旁邊的人全部打噴嚏。露在外面的那一半是小孩寫的，字有大有小：「我今天學會寫自己的名字。」",
+      "en": "You took out an old paper. A child wrote it a long time ago.",
+      "listen": "child",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "scraped-sheep",
+      "text": "不。",
+      "en": "No.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "羊用鼻子頂了頂紙的下面。牠不是說不要，牠是說，你還沒有念完。下半張摺了進去，被灰黏住了。海瑟拿來一塊溼布，在外面按一按，你用指甲從角角開始，一點一點打開。",
+      "en": "The sheep pushed the paper. There was more inside!",
+      "listen": "inside",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "打開的那一下，大學徒的湯匙掉進碗裡。下半張寫滿了，一排又一排，全部是同樣的兩個字。小學徒站起來，指著那張紙，嘴巴張開，一句話也說不出來。",
+      "en": "The same name was there, again and again and again!",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "我今天學會寫自己的名字",
+      "text": "我今天學會寫自己的名字。老師說寫一百次，就不會忘記。\n\n戴夫　戴夫　戴夫　戴夫　戴夫　戴夫　戴夫　戴夫\n戴夫　戴夫　戴夫　戴夫　戴夫　戴夫　戴夫　戴夫\n戴夫　戴夫　戴夫　戴夫　戴夫　戴夫　戴夫　戴夫\n戴夫　戴夫　戴夫　戴夫　戴夫　戴夫　戴夫　戴夫\n戴夫　戴夫　戴夫　戴夫　戴夫\n\n「戴」好難寫，筆畫好多，寫到後面，我的「戴」都胖起來了。「夫」比較好寫，我喜歡「夫」。\n\n我本來可以寫很快，可是我妹妹一直來看，她把手按在紙上，按了一個手印。\n\n第二十個寫錯了，我一直擦，擦到紙破了一個洞。你從洞裡看過去，可以看到我的桌子。\n\n媽媽說，寫完才可以吃餅。我先吃了一個，還剩一個。餅掉在紙上，油油的那一點就是餅，它現在很扁，老師不要吃。\n\n我寫到這裡，船回來了。我聽見爸爸在叫我，我要去幫爸爸拉繩子。今天的繩子一定很重，因為昨天下雨。\n\n剩下的明天寫。\n\n老師，我有寫到這裡，不是偷懶。\n\n姓名：戴夫　　八歲\n學校：〔　　　　　〕\n\n（學校那一格沒有字。拿到太陽底下斜斜地看，也沒有字，只有白白的一塊。）",
+      "questions": [
+        {
+          "id": "q4-thirty-seven-names-p01-1",
+          "level": "infer",
+          "prompt": "不要一個一個數，怎麼樣可以算出紙上有幾個「戴夫」？",
+          "choices": [
+            "一排八個，有五排，八乘以五",
+            "一排八個，有四排，再加最後五個",
+            "一排五個，有八排，五乘以八",
+            "一排八個，有四排，再減掉五個"
+          ],
+          "answer": 1,
+          "explanation": "前面四排，一排八個，是三十二個。最後一排只有五個，加起來是三十七個。"
+        },
+        {
+          "id": "q4-thirty-seven-names-p01-2",
+          "level": "retrieve",
+          "prompt": "小孩寫到那裡，為什麼停了？",
+          "choices": [
+            "他覺得「戴」太難寫，不想寫了",
+            "妹妹把手印按在紙上",
+            "船回來，爸爸在叫他去幫忙",
+            "老師說寫三十七個就好"
+          ],
+          "answer": 2,
+          "explanation": "紙上寫：「我寫到這裡，船回來了。我聽見爸爸在叫我，我要去幫爸爸拉繩子。」"
+        },
+        {
+          "id": "q4-thirty-seven-names-p01-3",
+          "level": "interpret",
+          "prompt": "「老師，我有寫到這裡，不是偷懶。」他為什麼要寫這一句？",
+          "choices": [
+            "他怕老師以為他不認真",
+            "他想要老師幫他寫完",
+            "他想告訴老師他有妹妹",
+            "他寫錯了，要跟老師道歉"
+          ],
+          "answer": 0,
+          "explanation": "老師說要寫一百次，他還沒有寫完就要走了。他先解釋，因為他很在意老師怎麼想，也真的打算「剩下的明天寫」。"
+        }
+      ],
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "沒有人說話。連羊都沒有說不。小學徒早上數了三天的數字，就在這張紙上，一個也不多，一個也不少。大學徒算了一下，還差六十三個。小學徒小聲問：「他後來，有沒有寫完？」",
+      "en": "Thirty-seven! It was the same number.",
+      "listen": "number",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "……這一張不用刮了。你拿去吧。今天它有人領。",
+      "en": "...I won't scrape this one. Take it to him.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "戴夫正在綁車子後面的繩子。馬已經解開了，在旁邊吃草。你把紙遞過去，他以為是送貨的單子，拿得遠遠地看，再拿近一點看。他的鬍子動了一下，然後整張臉都不動了。",
+      "en": "You gave Dave the paper. He looked at it for a long time.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "dave",
+      "text": "這是誰寫的？……字怎麼這麼醜？",
+      "en": "Who wrote this? ...These words are ugly!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "他說完，自己笑了一下，笑到一半就沒有了。他把手指頭放在第一個「戴」上面，一個一個往下點，點得很慢。點到最後一個，他的手停住，跟早上停在灰上的樣子一模一樣。",
+      "en": "He put his finger on every name. At the last one, he stopped.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "choice",
+      "prompt": "戴夫沒有說話。你要做什麼？",
+      "options": [
+        {
+          "text": "坐在他旁邊，不出聲",
+          "next": "c05"
+        },
+        {
+          "text": "問他：「船是什麼樣子？」",
+          "next": "c06"
+        }
+      ]
+    },
+    "c05": {
+      "type": "narration",
+      "text": "你在車子的踏板上坐下來。小龍也擠上來，把頭靠在戴夫的膝蓋上。戴夫看著自己的手掌，把手打開，又握起來，握起來，又打開。後來，他自己說話了。",
+      "en": "You sat down next to him. He opened his hand and closed it.",
+      "next": "c07"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "戴夫張開嘴巴，又搖搖頭。「船……我不知道有船。」他說，「我一輩子都在趕車。」可是他一面說，一面看著自己的手掌，把手打開，又握起來，握得好緊。",
+      "en": "\"I don't know any boat,\" he said. But he looked at his hands.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "dave",
+      "text": "繩子很粗。比我的手腕還粗。溼溼的，很重，拉到後來，手會很燙。",
+      "en": "The rope was big and wet. It was so heavy. My hands were hot.",
+      "listen": "heavy",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "他說，有一個人站在他後面，跟他一起拉，那個人喊一聲，他就拉一下。那個人的肚子靠著他的背，熱熱的。他記得肚子，記得聲音，可是想不起來臉，也想不起來，那是哪一條河。",
+      "en": "Somebody stood behind him and pulled, too. He could not remember the face.",
+      "listen": "behind",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "他指著學校那一格，問你上面是什麼字。你把紙轉到陽光底下，斜著看，用燈照，拿到背面看，都看過了。你從來沒有看過這麼乾淨的地方。你搖搖頭，跟他說，那裡真的沒有字。",
+      "en": "The school's name was gone. Even you could not see it.",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "narration",
+      "text": "戴夫點點頭，沒有再問。他把那張紙看了一遍又一遍，最後停在「剩下的明天寫」那一行，看了好一陣子。他用手背擦擦鼻子，皺起眉頭，算了起來。",
+      "en": "He looked at one line again. \"I will write the rest tomorrow.\"",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "choice",
+      "prompt": "一百個，寫了三十七個。戴夫問你，還剩下幾個？",
+      "options": [
+        {
+          "text": "一百減三十七，六十三個",
+          "next": "c12"
+        },
+        {
+          "text": "一百減三十，再加七，七十七個",
+          "next": "c13"
+        }
+      ]
+    },
+    "c12": {
+      "type": "narration",
+      "text": "「六十三。」你說。小學徒從輪子後面探出頭來，說他早就算好了，他沒有說，是怕戴夫難過。戴夫看看自己的手指頭，一根一根彎了彎，像要去做很重的工作。",
+      "en": "\"Sixty-three,\" you said. Dave moved his fingers.",
+      "next": "c14"
+    },
+    "c13": {
+      "type": "narration",
+      "text": "「不對不對！」小學徒從輪子後面跳出來，「三十七要全部減掉！減三十，再減七，六十三！」減掉的時候，後面那個七也要減，加回去就變多了。戴夫說，好險，差一點要多寫十四個。",
+      "en": "\"No!\" said the boy. \"Take away seven more! It is sixty-three!\"",
+      "next": "c14"
+    },
+    "c14": {
+      "type": "line",
+      "speaker": "dave",
+      "expr": "determined",
+      "text": "我說明天寫。……都過了四十年了，老師一定等得很生氣。給我一枝筆！",
+      "en": "I said tomorrow. That was forty years ago! Give me a pen!",
+      "next": "c15"
+    },
+    "c15": {
+      "type": "narration",
+      "text": "師傅拿來一張新紙，黏在字帖的下面。戴夫坐在車子的踏板上，把紙放在膝蓋上寫。他寫字的時候，舌頭會伸出來一點點，大家都看見了，沒有人說。小學徒坐在旁邊幫他數。",
+      "en": "Dave sat down and began to write. The boy counted.",
+      "listen": "began",
+      "next": "c16"
+    },
+    "c16": {
+      "type": "narration",
+      "text": "四十個。五十個。寫到第五十八個，戴夫說筆太細。寫到第七十個，他說踏板太硬。寫到第八十一個，他甩著手，問小學徒，「戴」這個字，是誰想出來的，筆畫這麼多，那個人一定不用趕車。",
+      "en": "At eighty-one, he said, \"My name is too hard to write!\"",
+      "listen": "hard",
+      "next": "c17"
+    },
+    "c17": {
+      "type": "line",
+      "speaker": "dave",
+      "text": "我那時候為什麼不先寫完再去？才六十三個！偷懶！",
+      "en": "Why didn't I finish it then? What a lazy boy I was!",
+      "listen": "lazy",
+      "next": "c18"
+    },
+    "c18": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "你自己寫的，你說你不是偷懶。",
+      "en": "You wrote here, \"I am not lazy.\"",
+      "next": "c19"
+    },
+    "c19": {
+      "type": "narration",
+      "text": "戴夫低頭把那一行字又讀了一遍，沒有話可以說。太陽下山以前，他寫完了第一百個。最後一個特別胖，因為筆上的墨太多了。小龍要在旁邊按一個爪印，說妹妹也有按。",
+      "en": "He wrote number one hundred before the sun went down.",
+      "next": "c20"
+    },
+    "c20": {
+      "type": "narration",
+      "text": "他把手放進溪水裡泡。海瑟給他一罐羊油，他抹在手上，一面抹，一面唉唉叫，說比搬一整車的紙還累。他跟每個經過的人抱怨，連趕驢的人的驢子，都聽他講了一遍。",
+      "en": "His hand hurt. He told everyone about it, even the donkey!",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "第二天早上，小學徒又趴在輪子後面。他把你也叫來了，一人看一邊。戴夫走過來，看看車篷上新的灰，伸出手指頭，開始寫。小學徒把兩隻手都伸出來，準備要數。",
+      "en": "The next morning, you hid behind the wagon again.",
+      "listen": "again",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "只有一個。他寫得好大，要踮起腳才寫得到上面，彎下腰才寫得到下面。一個「戴夫」，把整面車篷都占滿了。寫完了，他拍拍手，退後兩步看一看，把頭歪到左邊，再歪到右邊。",
+      "en": "He wrote one very big name. Only one!",
+      "listen": "only",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "就這樣？一個？我連兩隻手都還沒有用到！",
+      "en": "That's all? One? I didn't even use my fingers!",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "narration",
+      "text": "戴夫嚇了一跳，說你們又在這裡。他說，今天寫到一個，手就停了，一點也不想再寫。而且他的手腕腫起來了，拿韁繩都會痛，要怪就怪他八歲的時候，不把功課寫完。",
+      "en": "\"I am finished now,\" said Dave. \"And my hand still hurts!\"",
+      "listen": "finished",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "那張字帖，師傅沒有刮。他把它捲起來，外面包一層最好的皮，綁上繩子，送給戴夫。戴夫把它插在車篷的裡面，貼著頭的地方，說這樣下雨也淋不到，睡覺的時候還可以當枕頭。",
+      "en": "The master gave him the old paper to keep.",
+      "listen": "keep",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "車子走了。走到路口，戴夫從車上探出頭來，對著小學徒喊，說功課要今天寫完，不要拖。小學徒揮揮手，大聲說好，等車子轉過彎，才想起來，他昨天的「紙」字，還有八個沒有寫。",
+      "en": "\"Do your homework today!\" Dave shouted. Oh no! The boy forgot his own!",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "last-sixty-three",
+      "title": "戴夫寫完剩下的六十三個名字",
+      "entry": "運新紙的戴夫每天寫三十七次自己的名字。羊聽到一張舊字帖，是他八歲寫的，寫到第三十七個，爸爸叫他去拉船的繩子。他隔了四十年，把剩下的六十三個寫完，手痠了兩天，一直說小時候的自己偷懶。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        }
+      ]
+    }
+  }
+}

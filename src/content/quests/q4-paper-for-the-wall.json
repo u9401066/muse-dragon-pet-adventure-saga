@@ -1,0 +1,375 @@
+{
+  "questId": "q4-paper-for-the-wall",
+  "title": "客人要買沒刮過的紙",
+  "grade": 4,
+  "curriculum": [
+    "國 Cb-II-2",
+    "國 Ab-II-6"
+  ],
+  "thread": "greywater",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "席妮",
+  "note": "別的客人都要最白的紙。席妮每年來，都要刮得最不乾淨的。今年她說，沒有刮過的更好。",
+  "needs": [
+    "done:m4-waiting-cabinet"
+  ],
+  "remembers": {
+    "name": "席妮",
+    "note": "每年春天來買十張紙的客人。小時候家家用舊信糊窗縫，她躺在床上，看著牆上的字學會了認字。她記得風，不記得地名。"
+  },
+  "cast": {
+    "sini": "席妮",
+    "mill-master": "紙坊師傅",
+    "hather": "海瑟"
+  },
+  "beats": [
+    {
+      "object": "sini",
+      "at": "a01",
+      "until": "b01",
+      "objective": "倉庫外面有一位客人，抱著一塊好大的蜂蠟。去問她要買什麼紙"
+    },
+    {
+      "object": "paper-stack",
+      "at": "b01",
+      "until": "c01",
+      "objective": "陪席妮到倉庫裡，挑那些小孩寫壞的字帖"
+    },
+    {
+      "object": "mill-master",
+      "at": "c01",
+      "objective": "紙挑好了。去問師傅，願不願意跟她換"
+    }
+  ],
+  "adds": [
+    {
+      "id": "sini",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "席妮",
+      "at": [
+        8,
+        17
+      ],
+      "talk": [
+        "那張畫貓的，我貼在枕頭旁邊。早上一睜開眼睛，貓就看著我。",
+        "我家的牆現在很吵。有一張一直說他的椅子不高，椅子不高。我說好啦，我聽到了，我起床了。"
+      ]
+    },
+    {
+      "id": "patched-window",
+      "kind": "clue",
+      "sprite": "detail-notice-new",
+      "name": "糊了字帖的窗縫",
+      "at": [
+        5,
+        2
+      ],
+      "room": "mill-hall",
+      "when": "after",
+      "talk": [
+        "窗縫上糊著一張小孩的字帖，寫著「大小多少」。風吹過來，紙鼓起來一下，又平了，好像在呼吸。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "mill-master",
+      "talk": [
+        "那個窗縫漏了八年的風，我以為是我的膝蓋不好。",
+        "「大小多少」，每天早上刮皮，抬頭就看到。……第一個字的那一捺，寫得還可以。"
+      ]
+    },
+    {
+      "object": "hather",
+      "talk": [
+        "我不認得牆上寫什麼，席妮念給我聽了。現在只要有人經過，我就叫他再念一次，看看有沒有人念錯。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "四月二十四日，倉庫門口來了一位客人。她的圍巾打了三個結，懷裡抱著一塊黃黃的蜂蠟，比小龍的頭還大。小龍繞著她走，一直聞，聞到打噴嚏，鼻涕黏在蜂蠟上。",
+      "en": "A woman came with a big yellow block of wax.",
+      "listen": "yellow",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "sini",
+      "text": "沒關係，擦一擦就好。我叫席妮，我來買紙。要最不乾淨的。",
+      "en": "I'm Sinnie. I want to buy paper. Please give me the worst!",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "你以為你聽錯了。來紙坊買紙的人，都把紙舉到太陽底下看，有一個小點就不要。席妮說，她每年春天都來買十張，專門挑刮得不好的，還看得到一點點字的。師傅很高興，那種紙本來都賣不掉。",
+      "en": "Other people want clean white paper. She wants the bad ones.",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "今年，她在路上聽趕驢的人說，紙坊最近有一疊紙，一直放在旁邊，沒有刮。她半夜就把家裡最大的一塊蜂蠟找出來，天還沒亮就出門，走到現在。她說，要是有完全沒有刮過的，那就更好了。",
+      "en": "\"Do you have any paper with all the words on it?\" she asked.",
+      "listen": "words",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "旁邊那一疊不賣。那是人家的信，人家的帳單，說不定有人會來拿。",
+      "en": "Those are letters. They are not for sale.",
+      "listen": "letters",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "sini",
+      "text": "我不要信。別人的事，我不能貼在家裡看。……有沒有小孩寫壞的？",
+      "en": "I don't want letters. Do you have any homework by children?",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "choice",
+      "prompt": "師傅抓抓下巴，說規矩裡沒有這一條。你要怎麼幫忙？",
+      "options": [
+        {
+          "text": "「寫壞的字帖，本來就是要丟的呀。」",
+          "next": "a08"
+        },
+        {
+          "text": "「先讓她挑挑看，再決定換不換。」",
+          "next": "a09"
+        }
+      ]
+    },
+    "a08": {
+      "type": "narration",
+      "text": "「誰說要丟？」師傅說，「要刮掉，重新用。刮一張要半天。」說到這裡，他自己停了，算了算倉庫裡有多少張，又摸摸自己的手腕。他揮揮手，說去看看也好。",
+      "en": "\"It takes half a day to clean one,\" said the master. \"All right, go and look.\"",
+      "next": "a10"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "師傅看見席妮的鞋底都是泥巴，厚厚的一層。他說，看看不用錢。可是要先說好，信不可以，帳單不可以，有大人名字的都不可以，只能挑小孩的字帖。",
+      "en": "\"You can look,\" said the master. \"But only children's work!\"",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "narration",
+      "text": "席妮把蜂蠟交給你抱。好重，而且真的很香。她把圍巾拉緊，走進倉庫，走得很快，在門口差一點絆倒，手上還不忘拍拍門框，像在跟老朋友打招呼。",
+      "en": "You carried the wax. She went into the store room.",
+      "listen": "carried",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "倉庫的地上鋪了一塊布，字帖一疊一疊，全部攤開來。小龍負責把壓平的紙角吹開。你拿起一張寫得最好的，每個字都一樣大，一點墨也沒有滴到。席妮看了一眼，就放到旁邊去了。",
+      "en": "You showed her the best one. She did not want it.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "sini",
+      "text": "太安靜了。這個小孩寫的時候，旁邊一定有人在看。",
+      "en": "It's too quiet. Someone was watching that child.",
+      "listen": "quiet",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "她要的是別的。她拿起一張，把頭歪過來，把紙轉過去，噗一聲笑出來，放進籃子。下一張，她看了好久，看得鼻子都皺起來了，也放進籃子。你把她挑的，一張一張念給她聽。她自己也看得懂，可是她說，用聽的比較熱鬧。",
+      "en": "She laughed at one paper and put it in her basket.",
+      "listen": "laughed",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "席妮挑的十二張字帖",
+      "text": "（這裡抄四張。）\n\n【第三張】\n「我的媽媽很高，我的爸爸也很高，我的椅子不高，我坐在椅子上，就跟媽媽的肚子一樣高。」\n（「椅」字寫了四次，四次都不一樣。最後一次多了一隻腳，大概是怕它站不穩。）\n\n【第五張】\n「貓貓貓貓貓」\n（紙的上面寫著：每個字寫五次。寫到第三個，就不想寫了，後面兩個用畫的。最後一隻有鬍子，沒有腳，尾巴畫到隔壁那一行去了。）\n\n【第八張】\n「今天老師問，大家長大要做什麼。我寫：我要做老師，因為老師不用寫字帖。」\n（老師在旁邊用紅筆寫：老師也要寫，每天寫三十張。）\n（小孩在下面又寫：那我要做船長，船上沒有紙。）\n\n【第十張】\n「大小多少。大小多少。大小多少。」\n（一共十排，每個字都排得直直的。只有最後一排的「少」，那一撇飛出去，飛到紙的外面，一定是有人叫他去吃飯了。）\n\n（席妮數一數，只能買十張，她放下兩張，又拿起來。拿起來，再放下。最後她坐在地上，十二張都抱著，說讓她再想一想。）",
+      "questions": [
+        {
+          "id": "q4-paper-for-the-wall-p01-1",
+          "level": "infer",
+          "prompt": "席妮挑的字帖，有什麼地方一樣？",
+          "choices": [
+            "字都寫得又直又漂亮",
+            "都是同一個小孩寫的",
+            "看得出小孩在想什麼",
+            "都有老師寫的紅字"
+          ],
+          "answer": 2,
+          "explanation": "有一張「椅」字寫了四次都不一樣，有一張不想寫就畫貓，有一張的「少」飛到紙外面。看著紙，就看得到那個小孩。"
+        },
+        {
+          "id": "q4-paper-for-the-wall-p01-2",
+          "level": "retrieve",
+          "prompt": "第十張的最後一個字，為什麼飛出去？抄的人怎麼猜？",
+          "choices": [
+            "小孩不會寫「少」",
+            "有人叫小孩去吃飯",
+            "紙被風吹走了",
+            "老師叫他重寫"
+          ],
+          "answer": 1,
+          "explanation": "第十張下面寫著：「那一撇飛出去，飛到紙的外面，一定是有人叫他去吃飯了。」這是抄的人猜的。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "席妮抱著十二張紙，坐在地上。你想問她什麼？",
+      "options": [
+        {
+          "text": "「這些要拿來做什麼？」",
+          "next": "b05"
+        },
+        {
+          "text": "「你不想要新的、白白的紙嗎？」",
+          "next": "b06"
+        }
+      ]
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "sini",
+      "text": "糊牆壁呀。貼滿一整面，從地板貼到天花板。",
+      "en": "I put them on my wall, from the floor to the top!",
+      "listen": "wall",
+      "next": "b07"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "sini",
+      "text": "白的，我家有。四面牆都是白的。太白了，晚上安靜得睡不著。",
+      "en": "My walls are white. At night, it's too quiet to sleep.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "她說，她小時候住的地方，風好大。每戶人家的窗縫都會漏風，大家就調一碗麵粉漿，把看過的舊信糊上去，一層一層，糊到牆壁上都是字。買新的紙太貴了，沒有人那樣做。",
+      "en": "When she was small, the wind was strong. People put old letters on the walls.",
+      "listen": "wind",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "早上醒來，棉被外面很冷，她不想起床，就躺著看牆壁。「魚」是她認得的第一個字，在枕頭旁邊。第二個是「冷」。有一封信寫著「不要告訴媽媽」，她看了一整個冬天，都不知道是什麼事。",
+      "en": "Every morning, she lay in bed and read the wall.",
+      "listen": "read",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "sini",
+      "text": "我就是那樣學會認字的。沒有人教我。是牆壁教我的。",
+      "en": "That was how I learned to read. The wall taught me.",
+      "listen": "taught",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "你問她，那是哪裡。席妮把圍巾上的結打開，又打回去。她說，風大，窗戶很小，枕頭在左邊。她全都記得。她把兩隻手張開來，比一面牆那麼寬，比到後來，手放下來了，沒有說出地名。",
+      "en": "\"Where was it?\" you asked. She could not remember the name.",
+      "listen": "remember",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "師傅在刮皮。他聽你說完，把刮刀放回架子上，用布擦手，擦了左手，擦右手。席妮站在旁邊，十二張紙抱在胸前，說她知道只能十張，她等一下就選好，再等一下。",
+      "en": "The master listened. Sinnie held all twelve papers.",
+      "listen": "twelve",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "choice",
+      "prompt": "師傅問你，蜂蠟換十張，還是十二張？",
+      "options": [
+        {
+          "text": "「蜂蠟很大塊，十二張也不會吃虧。」",
+          "next": "c03"
+        },
+        {
+          "text": "「她兩張都放不下，每一張都放不下。」",
+          "next": "c04"
+        }
+      ]
+    },
+    "c03": {
+      "type": "narration",
+      "text": "師傅拿起蜂蠟，在手上掂一掂，又聞一聞。這麼一塊，可以擦一年的木架。他說，好像是他占了便宜。海瑟在旁邊說，什麼好像，就是。師傅咳了一聲。",
+      "en": "\"This wax is worth more than ten papers,\" said the master.",
+      "next": "c05"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "師傅看看那疊紙。席妮的手指頭夾在第五張跟第八張中間，一張都不敢放掉。他沒有說話，轉過去把蜂蠟搬上秤，假裝看了一下，其實秤都還沒有停。",
+      "en": "The master looked at her hands. She could not let go.",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "十張是賣的。那兩張……是包裝紙。包東西總要有紙吧。",
+      "en": "Ten are for you to buy. The other two are... to wrap them in.",
+      "listen": "wrap",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "他說完，自己先走開，假裝去找繩子。席妮把臉埋進那疊紙裡，肩膀動了動。等她抬起頭來，鼻子上沾了墨，是貓的鬍子。海瑟指給她看，她摸了摸，說不要擦，帶回家再擦。",
+      "en": "Sinnie had some ink on her nose. \"Don't clean it,\" she said.",
+      "listen": "nose",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "她要走的時候，在門口站住了。咻，咻，角落的窗縫在漏風，牆上的〈一張好紙〉被吹得一掀一掀的。席妮把籃子放下，跟海瑟要了一碗麵粉，加水，用手指頭攪了起來。",
+      "en": "Before she left, she heard the wind. The window had a hole!",
+      "listen": "window",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "海瑟扶著椅子，席妮站上去，塗一層漿，貼上一張紙，用手掌從中間往外面推，推得平平的。咻的聲音沒有了。大家抬頭看，是第十張，十排的字，「大小多少，大小多少」。",
+      "en": "She put one paper over it. The wind stopped!",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "妳不是最喜歡這一堆嗎？怎麼捨得？",
+      "en": "Don't you love them all? Why give one to us?",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "sini",
+      "text": "這一張寫得太整齊了。你們留著吧。",
+      "en": "This one is too neat. You can keep it.",
+      "next": "c11"
+    },
+    "c11": {
+      "type": "narration",
+      "text": "她抱著剩下的十一張，圍巾打了三個結，走了。師傅站在窗戶下面，把那張字帖從第一排看到第十排，看到飛出去的那一撇，伸出手指頭，在空中，跟著往外面撇了一下。",
+      "en": "The master looked at the last word. His finger moved in the air, too.",
+      "listen": "finger",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "too-neat-for-my-wall",
+      "title": "這一張寫得太整齊了",
+      "entry": "席妮拿一大塊蜂蠟，來換小孩寫壞的字帖。她小時候，大家用舊信糊窗縫，她躺在床上看牆壁學認字，可是不記得那是哪裡。師傅多給她兩張，說是包裝紙。她把「大小多少」糊在我們漏風的窗縫上，嫌它太整齊。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 16
+        }
+      ]
+    }
+  }
+}

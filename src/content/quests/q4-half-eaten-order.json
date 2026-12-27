@@ -1,0 +1,473 @@
+{
+  "questId": "q4-half-eaten-order",
+  "title": "訂單被咬掉一半",
+  "grade": 4,
+  "curriculum": [
+    "國 Ab-II-3",
+    "國 Ab-II-8"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "趕驢的人",
+  "note": "藥鋪的訂單送到了，右邊那一半在驢子的肚子裡。上面寫著：「還要一個金」。",
+  "needs": [
+    "done:ch-g4-clean-paper"
+  ],
+  "cast": {
+    "carter": "趕驢的人",
+    "paper-boy": "小學徒",
+    "girl": "大學徒",
+    "hather": "海瑟",
+    "finn": "芬恩"
+  },
+  "beats": [
+    {
+      "object": "carter",
+      "at": "a01",
+      "until": "b01",
+      "objective": "趕驢的人抓著驢子的嘴巴，在跟牠搶一張紙。快過去看看"
+    },
+    {
+      "object": "new-copy-desk",
+      "at": "b01",
+      "until": "c01",
+      "objective": "把剩下的半張訂單拿到紙坊的長桌上，請大家一起猜"
+    },
+    {
+      "object": "mill-hearth",
+      "at": "c01",
+      "until": "d01",
+      "objective": "訂單下半張被口水黏住了，正在爐子旁邊烤乾。去看看下面寫了什麼"
+    },
+    {
+      "object": "finn",
+      "at": "d01",
+      "objective": "知道藥鋪要的是什麼了。芬恩的背包裡也許有，去問問他"
+    }
+  ],
+  "changes": [
+    {
+      "object": "carter",
+      "talk": [
+        "訂單現在都放在鐵筒裡，蓋子要轉兩圈才打得開。驢子還沒有學會轉。……牠在練習了。"
+      ]
+    },
+    {
+      "object": "parcel-desk",
+      "talk": [
+        "桌上立著一個鐵筒，外面畫了一張驢子的嘴巴，打了一個大叉叉。大叉叉的上面，有一塊溼溼的口水印。"
+      ]
+    },
+    {
+      "object": "finn",
+      "talk": [
+        "“Ding-ding!” 我的鈴賣掉了。現在有人喊 “Ding-ding!” 我還是會回頭，以為是客人。"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "我學驢子叫，學得最像。我一叫，驢子就會回答我。我不知道我跟牠說了什麼。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "line",
+      "speaker": "carter",
+      "expr": "surprised",
+      "text": "吐出來！那個不是草！吐出來！",
+      "en": "Spit it out! That is not grass!",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "三月中的早上，趕驢的人站在路邊，抓著一張紙的左邊。驢子站在他對面，咬著同一張紙的右邊。兩邊都不肯放。紙愈拉愈長，中間的字也愈拉愈胖，然後嘶的一聲，兩邊都贏了。",
+      "en": "The man pulled one side of the paper. The donkey pulled the other side.",
+      "listen": "pulled",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "驢子抬起頭，嚼了三下，吞下去，舔舔鼻子。趕驢的人看著手上剩下的左半張，上面都是口水，亮晶晶的，往下滴。他的帽子也歪了，像剛剛跟人打過一架。",
+      "en": "The donkey ate its half. The other half was very wet.",
+      "listen": "half",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "carter",
+      "text": "這是山腳下藥鋪的訂單！老闆娘昨天才寫的，她說很急，叫我今天就要帶東西回去。",
+      "en": "It is an order from the medicine shop. She needs it today!",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "他要把驢子的嘴巴扳開來找，海瑟從溪邊跑過來，叫你們都往後站。她說驢子的牙齒咬得斷木頭，手不可以伸進去。她從旁邊看了一眼，搖搖頭，早就沒有了。",
+      "en": "Hather looked into its mouth. The paper was gone.",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "我可以等！明天早上我跟在牠後面，說不定會出來！",
+      "en": "I can wait! Maybe it will come out tomorrow!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "hather",
+      "text": "出來了，你敢拿起來念嗎？",
+      "en": "Then who will read it? Will you?",
+      "listen": "read",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "小學徒認真想了一下，臉慢慢皺起來，像吃到一顆很酸的梅子。他說，還是用猜的好了。趕驢的人把剩下的半張交給你，用兩根手指拿著。",
+      "en": "The boy thought about it. \"Let's guess,\" he said.",
+      "listen": "guess",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "choice",
+      "prompt": "你先看那半張紙。你最先看到什麼？",
+      "options": [
+        {
+          "text": "每一行最後的字，都只有左邊一半",
+          "next": "a10"
+        },
+        {
+          "text": "紙的下面摺起來，黏得緊緊的",
+          "next": "a11"
+        }
+      ]
+    },
+    "a10": {
+      "type": "narration",
+      "text": "「白紙三十」的後面，有一個「弓」。再下一行，最後面是「土」。藥鋪要弓做什麼？要土做什麼？你把紙轉過來看，背面只有口水。下半張摺了起來，黏得緊緊的，打不開。",
+      "en": "The end of every line was gone. The bottom was stuck, too.",
+      "next": "a12"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "口水把下半張黏成一塊，用指甲摳也摳不開，再摳紙就要破了。看得見的只有上面三行，每一行最後的字，都只剩左邊一半，像被切開的蘋果。",
+      "en": "The bottom was stuck. You could only read three lines.",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "趕驢的人說，他中午以前一定要出發。小龍聞了聞那張紙，說牠幫不上忙，牠只聞得到驢子早餐吃了什麼。",
+      "en": "He had to leave before noon.",
+      "listen": "noon",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "你們把半張訂單放在長桌上，下面墊一塊布。學徒們全部擠過來，頭碰著頭。看得見的三行是這樣的：「一、包藥粉的白紙三十弓。」「二、墨五土。」「三、還要一個金。」",
+      "en": "Everyone looked at the three lines.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "第一行我知道！紙是一張一張的，三十張！「張」的左邊就是弓！",
+      "en": "I know the first one! Thirty sheets of paper!",
+      "listen": "paper",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "第二行也不難。墨一塊一塊地買，「塊」的左邊是土。大學徒兩題都搶到了，下巴抬得高高的。大家一起低頭看第三行，這一次，連她的下巴也放下來了。",
+      "en": "The second one was easy, too. But the third one was hard.",
+      "listen": "third",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "左邊是金的字，好多好多。不管是什麼，都是鐵做的，銅做的，硬硬的東西。你們拿筆在桌上寫，很快就寫滿了一整排：針，釘，鎖，鍋，錢，鐘，鏡，鐵……",
+      "en": "Many words have the metal part. You wrote a long list.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "是針！藥鋪的人要幫病人縫傷口！",
+      "en": "A needle! For the sick people!",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "班森說是釘，藥鋪的架子一定壞了。大學徒說是鎖，藥很貴，當然要鎖起來。凱雅說是鍋，沒有鍋，藥要用什麼煮？管墨的學徒說是錢，誰都想要錢。每個人都覺得自己對，愈說愈大聲。",
+      "en": "A nail? A lock? A pot? Everyone was very sure.",
+      "listen": "lock",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "不要吵！用押的！押錯的人，到院子裡學驢子叫，三聲，要叫得很像！",
+      "en": "Let's bet! If you are wrong, you must sing like a donkey!",
+      "listen": "wrong",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "choice",
+      "prompt": "除了諾拉，大家都押了。諾拉說還沒有看完的東西，她不敢猜。你押哪一個？",
+      "options": [
+        {
+          "text": "押針，跟小學徒一起",
+          "next": "b09"
+        },
+        {
+          "text": "押鎖，跟大學徒一起",
+          "next": "b10"
+        },
+        {
+          "text": "押鍋，跟凱雅一起",
+          "next": "b11"
+        }
+      ]
+    },
+    "b09": {
+      "type": "narration",
+      "text": "小學徒好高興，拉著你的手一直搖，說你們兩個人一隊。他把「針」寫在桌上，寫得好大，寫完發現左邊少了一撇，又補上去。",
+      "en": "The boy was very happy. You were on his team!",
+      "next": "b12"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "大學徒說你有眼光。她用手指敲著桌子，已經開始想，等一下誰來學驢子叫，叫得最難聽。她覺得應該是班森。",
+      "en": "\"Good choice,\" said the big girl.",
+      "next": "b12"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "凱雅跟你擊掌，擊得好用力，你的手都麻了。她說她昨天才幫海瑟刷過鍋子，刷了一個下午，她對鍋子很有感覺。",
+      "en": "Kaya gave you a high five. Ouch!",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "narration",
+      "text": "「你也要押！」小學徒跑到窗戶旁邊，把五張寫了字的紙舉給驢子看。驢子看了很久，伸出舌頭。海瑟從後面一把將小學徒拉回來，說牠不是要押，牠是餓了。",
+      "en": "The boy asked the donkey, too. But it was only hungry.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "下半張在爐子旁邊烤了一會兒，海瑟守著，不准別人靠近。口水乾了，紙變得硬硬的，捲起來像一片餅乾。師傅用刮刀的背面，順著邊，一點一點挑開。",
+      "en": "Hather dried the paper near the fire. The master opened it.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "裡面的字比較小，擠在一起。右邊還是缺了一塊，可是每一行都看得懂。你站在爐子前面，念給大家聽。",
+      "en": "There were more words inside.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "藥鋪的訂單",
+      "text": "羊皮紙坊：\n\n　　上次的紙很好用，藥粉不會漏出來。這次請給我：\n　　一、包藥粉的白紙三十〔弓〕\n　　二、墨五〔土〕，寫藥袋用\n　　三、還要一個〔金〕\n\n【下半張，剛剛打開的】\n\n　　第三樣東西，你們紙坊不賣，我知道。可是送貨的人什麼都買得到，請幫我找一找。\n\n　　我的耳朵不好。我在後面磨藥，磨藥的聲音很大，客人站在前面喊，我都聽不見。上個月有一位阿嬤，站了半個早上，腳都痠了，才等到我出來倒水。\n\n　　所以我要把它掛在門上。門一開，它就會動，客人來了，我在後面也聽得見。\n\n　　我試過掛一串貝殼，才掛三天，就被貓打破了。我也試過掛一個鐵湯匙，門一開，它撞到客人的額頭，那個人本來只是咳嗽，後來還要多拿一包藥。\n\n　　不要太大。來我這裡的人都不舒服，太大聲會嚇到他們。也不要太小，太小的話，我就白掛了。\n\n　　像一顆橘子那麼大，剛剛好。\n\n　　墨請不要買有花香的。上次的墨太香，有個小孩把藥袋舔了一遍。\n\n　　　　　　　　　　山腳下的藥鋪\n\n　　又：上次那頭驢子好可愛，請代我摸摸牠。",
+      "questions": [
+        {
+          "id": "q4-half-eaten-order-p01-1",
+          "level": "infer",
+          "prompt": "第三樣東西掛在門上，門一開就怎麼樣？老闆娘為什麼需要它？",
+          "choices": [
+            "門會自己鎖起來，藥才不會被人偷走",
+            "會發出聲音，她就知道有客人",
+            "會照出客人的臉，她才認得出是誰",
+            "門會變重，風才不會把它吹開"
+          ],
+          "answer": 1,
+          "explanation": "她寫：「門一開，它就會動，客人來了，我在後面也聽得見。」她磨藥的時候聽不見有人喊，所以要一個會響的東西。"
+        },
+        {
+          "id": "q4-half-eaten-order-p01-2",
+          "level": "infer",
+          "prompt": "訂單上寫的是「一個」。從這個字，可以先把哪兩個猜法拿掉？",
+          "choices": [
+            "鍋和鏡，因為都太大、太重了",
+            "釘和鍋，因為都不可以掛起來",
+            "針和鎖，因為不說「一個」",
+            "鍋和鎖，因為都不是鐵做的"
+          ],
+          "answer": 2,
+          "explanation": "針要說「一根針」，鎖要說「一把鎖」。會說「一個」的，要到別的東西裡面找。"
+        },
+        {
+          "id": "q4-half-eaten-order-p01-3",
+          "level": "retrieve",
+          "prompt": "老闆娘為什麼不要太大的？",
+          "choices": [
+            "怕嚇到不舒服的客人",
+            "怕掛在門上會掉下來",
+            "怕價錢太貴，買不起",
+            "怕驢子載不動"
+          ],
+          "answer": 0,
+          "explanation": "「來我這裡的人都不舒服，太大聲會嚇到他們。」"
+        }
+      ],
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "你念完了，抬起頭。小學徒的嘴巴開開的，班森看著地板，凱雅看著天花板。大學徒把手上那張寫著「鎖」的紙，慢慢地，一點一點地，塞到桌子底下。",
+      "en": "Nobody was right! The big girl hid her paper.",
+      "next": "r01"
+    },
+    "r01": {
+      "type": "recall",
+      "prompt": "把三行最後的字補回去，照順序填。白紙三十●，墨五●，還要一個●。",
+      "answer": "張塊鈴",
+      "tiles": [
+        "張",
+        "引",
+        "塊",
+        "地",
+        "鈴",
+        "針",
+        "鎖",
+        "鍋",
+        "鏡"
+      ],
+      "notes": [
+        {
+          "title": "第一行",
+          "quote": "包藥粉的白紙三十〔弓〕"
+        },
+        {
+          "title": "第二行",
+          "quote": "墨五〔土〕，寫藥袋用"
+        },
+        {
+          "title": "下半張",
+          "quote": "門一開，它就會動，客人來了，我在後面也聽得見。"
+        }
+      ],
+      "almost": [
+        {
+          "text": "張塊鍋",
+          "reply": "鍋子是說「一個」，沒有錯。可是門上掛一個鍋子，客人的頭會先聽見。"
+        },
+        {
+          "text": "張塊鏡",
+          "reply": "鏡子掛在門上會動，可是不會響。她在後面還是聽不見。"
+        },
+        {
+          "text": "張塊針",
+          "reply": "針要說一根。而且一根針掛在門上，誰聽得見呢？"
+        },
+        {
+          "text": "張塊鎖",
+          "reply": "鎖要說一把。門鎖起來，客人就進不來了。"
+        }
+      ],
+      "miss": "先看左邊剩下的那一半，再把整句話念一遍，看看通不通。",
+      "explanation": "紙說一張，左邊是弓。墨說一塊，左邊是土。掛在門上會響、說「一個」的，是鈴，左邊是金。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "是鈴。沒有一個人押鈴。師傅數了數，押錯的一共有七個，他自己也算進去，因為他剛剛偷偷押了「鐘」，押在圍裙的口袋裡，誰也沒有告訴。",
+      "en": "It was a bell! Nobody was right. The master was wrong, too.",
+      "listen": "bell",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "芬恩正在樹下排他的東西。你問他有沒有鈴，掛在門上的那一種。他的眼睛亮了起來，把背包打開，一樣一樣拿出來。",
+      "en": "Finn opened his bag. \"Do you have a bell?\" you asked.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "finn",
+      "text": "“This is a needle. This is a lock. This is a pot.” 針，鎖，鍋。你要哪一個？",
+      "en": "This is a needle. This is a lock. This is a pot.",
+      "listen": "needle",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "真奇怪，每一樣都有，就是沒有鈴。小學徒急得要哭了，用兩隻手比了一個橘子那麼大的圓，又搖了搖。芬恩看著他的手，恍然大悟，往自己的腰上一拍。叮鈴。",
+      "en": "The boy shook his hands. Finn understood! Ding-ding!",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "excited",
+      "text": "“Oh, a bell! Ding-ding!” 掛在我身上，我忘了！",
+      "en": "Oh, a bell! Ding-ding! It was on me!",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "narration",
+      "text": "他把鈴解下來，搖一搖給你聽，聲音不大也不小，圓圓的，像一顆會唱歌的橘子。他只收了十枚銅板，說藥鋪的老闆娘上次幫他包過腳，沒有收錢。",
+      "en": "He did not ask for much money. The shop lady once helped him.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "三十張紙，五塊墨，一個鈴，全部綁上車。離中午還有一點時間，大學徒清清喉嚨，說她說話算話。七個人在院子裡站成一排，師傅站在最旁邊，圍裙拉得很直。",
+      "en": "Seven people stood in a line. It was time to pay.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "line",
+      "speaker": "girl",
+      "expr": "determined",
+      "text": "一，二，三！",
+      "en": "One, two, three!",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "narration",
+      "text": "「呃——啊！呃——啊！呃——啊！」樹上的鳥全部飛起來了。海瑟笑到蹲在溪邊，芬恩把兩隻耳朵都摀起來。趕驢的人從路上衝過來，鞋子掉了一隻，他以為有七頭驢子在打架。",
+      "en": "Hee-haw! Hee-haw! All the birds flew away.",
+      "listen": "birds",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "narration",
+      "text": "真的那一頭驢子站在車子前面，看著他們，耳朵豎得直直的。等到大家都叫完了，牠才抬起頭，叫了一聲。只有一聲，又長又響，中間還轉了一個彎。大家聽完，都覺得自己輸了。",
+      "en": "Then the real donkey sang once. It was the best.",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "narration",
+      "text": "師傅找來一個鐵筒，請趕驢的人以後把訂單放在裡面。小學徒在外面畫了一張驢子的嘴巴，打上大叉叉。驢子靠過來看，很仔細地，把那個大叉叉舔了一遍。",
+      "en": "Now the orders go in an iron tube. The donkey licked it.",
+      "next": "d11"
+    },
+    "d11": {
+      "type": "narration",
+      "text": "過了幾天，鐵筒帶回一張新的訂單，每一個字都好好的，連一個角都沒有少。小學徒從頭看到尾，有一點失望。大學徒叫他看最下面，那裡空了一格，是老闆娘故意留的。",
+      "en": "A few days later, a new order came. There was one empty space.",
+      "next": "d12"
+    },
+    "d12": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "「鈴很好用。再要二十張白紙。聽說你們會學驢子●，下次大聲一點，我在後面也想聽。猜猜看。」……啊！我知道！",
+      "en": "\"Twenty more sheets, please. I hear you can sing like a donkey!\" I know the missing word!",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "seven-donkeys",
+      "title": "七個人站成一排學驢子叫",
+      "entry": "驢子把藥鋪的訂單吃掉一半，大家猜「還要一個金」是什麼。有人押針，有人押鎖，連師傅都偷偷押了鐘，七個人全部押錯。原來老闆娘要一個掛在門上的鈴。我們照約定學驢子叫了三聲，真的驢子只叫一聲，就贏了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 24
+        }
+      ]
+    }
+  }
+}

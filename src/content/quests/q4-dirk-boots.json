@@ -1,0 +1,61 @@
+{
+  "questId": "q4-dirk-boots",
+  "title": "達克最小的那雙靴子",
+  "grade": 4,
+  "curriculum": ["社 Cb-II-1"],
+  "thread": "daily",
+  "status": "published",
+  "zone": "seven-wells",
+  "giver": "達克",
+  "note": "小弟弟的鞋子破了，達克門口最小的那雙，他說不定穿得下。達克說不能借，理由換了三個。",
+  "needs": ["done:m4-easy-sums"],
+  "cast": {"dirk": "達克", "small-boy": "小弟弟"},
+  "beats": [
+    {"object": "db-boy", "at": "a01", "until": "b01", "objective": "達克家附近，有個小弟弟把腳伸到一排靴子旁邊比來比去。去問他"},
+    {"object": "rope-coil", "at": "b01", "objective": "達克叫你們進屋說話。去看看牆上那捆打了結的繩子"}
+  ],
+  "adds": [
+    {"id": "db-boy", "kind": "npc", "sprite": "boy", "name": "小弟弟", "at": [23, 12], "when": "before", "talk": ["他的鞋子前面開了一個大口，五個腳趾頭都看得見。中間那一個對你動了兩下。"]},
+    {"id": "db-knot", "kind": "clue", "sprite": "detail-rope-ends", "name": "空位上的繩子", "at": [23, 12], "when": "after", "talk": ["靴子排到最後面，空了一格，放著一小段打了結的繩子。結打得很小，小孩的腳那麼小。", "遠遠的，有人踩著重重的步子走過來：碰、碰、碰。達克在屋裡喊：「聽到了！」"]}
+  ],
+  "changes": [
+    {"object": "dirk", "talk": ["我的靴子一雙都沒有少。有一雙出去走路了，傍晚就回來。……不是我在等，是我剛好站在門口。", "買大兩號沒有關係。塞塊布，走個三年，就剛剛好了。"]},
+    {"object": "rope-coil", "talk": ["你從最外面數過來，有一個結特別小，比別的都舊。現在你知道它是哪一天打的了。"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "達克家門口的靴子從大排到小，一共七雙，最大的可以給小龍當床。排在最後面的那一雙好小，紅土早就刷乾淨了，鞋頭磨得圓圓的。有個小弟弟蹲在前面，把自己的腳伸過去，比一比，又趕快縮回來。", "next": "a02"},
+    "a02": {"type": "line", "speaker": "small-boy", "text": "我沒有要偷。我只是讓它們認識一下。", "en": "I am not taking them. I just want my feet to meet them.", "listen": "feet", "next": "a03"},
+    "a03": {"type": "narration", "text": "他住在坡上，是米菈家隔壁的孩子。他的鞋子前面開了一個大口，走一步，鞋子就張開嘴巴咬一口泥巴。媽媽說要等十五天才修得好，因為修鞋的人前面排了好長的隊。這幾天早上，地上已經很冷了。", "next": "a04"},
+    "a04": {"type": "line", "speaker": "dragon", "text": "你穿得下耶！你的腳只比它短一點點！達克，借他！", "en": "You can wear these! They are only a little too long! Dirk, please lend him the boots!", "next": "a05"},
+    "a05": {"type": "narration", "text": "達克剛好從屋子裡出來。他看見小弟弟的腳，臉馬上軟下來，說等一下拿南瓜給他吃。再看見小龍指著的那雙小靴子，臉又硬回去了。他站到靴子前面，張開手，把整排擋住。", "next": "a06"},
+    "a06": {"type": "line", "speaker": "dirk", "text": "這一雙不行。……它、它會漏水。", "en": "Not those. ...They let the water in.", "next": "a07"},
+    "a07": {"type": "choice", "prompt": "達克說靴子會漏水。你要怎麼知道是不是真的？", "options": [{"text": "把靴子放進水盆裡站著，看裡面溼不溼", "next": "a08"}, {"text": "不用試了，靴子那麼舊，一定會漏水", "next": "a08x"}]},
+    "a08x": {"type": "narration", "text": "小龍說，達克也很舊了，可是他不會漏。你覺得也有道理，就借來一個水盆，讓靴子站在水裡。三個人蹲在旁邊等，數到一百，拿起來倒一倒，裡面一滴水也沒有。", "next": "a09"},
+    "a08": {"type": "narration", "text": "你借來一個水盆，讓靴子站在水裡。三個人蹲在旁邊等，數到一百，再拿起來。鞋底滴滴答答的，小弟弟把靴子倒過來，裡面一滴水也沒有跑出來。小龍想喝盆子裡的水，希爾薇把盆子拿走了。", "next": "a09"},
+    "a09": {"type": "line", "speaker": "dirk", "text": "……好，不會漏。可是它的鞋帶是古董！三百年前的！一拉就斷！", "en": "All right. But the laces are three hundred years old! They will break!", "listen": "laces", "next": "a10"},
+    "a10": {"type": "narration", "text": "小龍聽了，立刻把爪子收到背後。你蹲下去看，鞋帶是麻繩搓的，新新的，尾巴上還塗著蠟。這種搓法，全礦場只有昆恩會。昆恩今年六十歲，他剛好從旁邊走過，停下來看了一眼。", "next": "a11"},
+    "a11": {"type": "line", "speaker": "dragon", "text": "昆恩，你三百歲了喔？你看起來好年輕！", "en": "Quinn, are you three hundred years old? You look so young!", "next": "a12"},
+    "a12": {"type": "narration", "text": "「上個月搓的，」昆恩說，「他說要最牢的那種。」說完，他用手摀著嘴巴，很快地走掉了。達克把帽子往下拉，蓋住一半的臉。過了一下，帽子底下又跑出第三個理由。", "next": "a13"},
+    "a13": {"type": "line", "speaker": "dirk", "text": "裡面住了一隻蜘蛛！很大！有毛！牠住很久了，我不好意思趕牠走！", "en": "A big spider lives in there! It has hair! I cannot ask it to leave!", "next": "a14"},
+    "a14": {"type": "narration", "text": "小弟弟往後退了三步。希爾薇請大家站遠一點，拿一根長樹枝伸進去，輕輕撥。裡面真的有東西，軟軟的，毛毛的。她把它勾出來，掉在地上。達克的手伸出去，又停下來。", "next": "a15"},
+    "a15": {"type": "narration", "text": "那不是蜘蛛，是一團布，灰灰的，捲得很緊，硬得像一顆小石頭，剛好是鞋頭的形狀。另一隻靴子裡也有一團，一樣大。小弟弟拿起來聞了聞，說有南瓜的味道。", "next": "a16"},
+    "a16": {"type": "line", "speaker": "dragon", "text": "蜘蛛呢？搬家了嗎？", "en": "Where is the spider? Did it move out?", "next": "a17"},
+    "a17": {"type": "line", "speaker": "dirk", "text": "……沒有蜘蛛。進來坐。外面冷，他的腳都紅了。", "en": "...There is no spider. Come in. It is cold, and his feet are red.", "next": "b01"},
+    "b01": {"type": "narration", "text": "達克家裡很暖，爐子上烤著南瓜。他讓小弟弟把腳伸到毯子底下，自己站在牆邊，看著那捆打滿結的舊麻繩。他不認得字，每一件不想忘記的事，就打一個結。他從最外面摸過來，摸到一個很小的結。", "next": "b02"},
+    "b02": {"type": "line", "speaker": "dirk", "text": "這個。……你會寫字，我說，你寫。寫好了念給他聽，我就不用再說第二遍。", "en": "This one. I will tell you, and you write it down. Then I do not have to say it again.", "listen": "write", "next": "p01"},
+    "p01": {"type": "passage", "title": "達克說，學徒寫", "text": "我十三歲那年開始推礦車。推了一個月，領到第一次工錢。\n\n那時候我沒有靴子，腳上綁著麻布。走在前面的人都不用回頭，看地上的腳印，就知道後面的是我，因為別人的有鞋跟，我的沒有。\n\n領錢那天，我一個人走去山下的鎮上，走了兩天。晚上睡在稻草堆裡，把錢壓在肚子下面。鞋匠拿出三雙。我挑了最貴的那一雙，大兩號。鞋匠說，孩子，你穿不住。我說，我會長大。\n\n錢不夠，差兩個銅幣。他看了看我腳上的布，說，那兩個銅幣，等你長到合腳那天再來還。\n\n回來以後，每天早上塞兩團布進去，才走得動。走起路來「碰、碰、碰」，全礦場都知道我來了。大家沒有笑我，只有那頭驢子每次都往旁邊讓。大嬸那時候還是小姑娘，她說，聽見那個聲音，就知道今天的車有人推，可以開飯了。\n\n塞了三年。第四年春天，有一天早上，我把布拿出來，腳放進去，剛剛好。\n\n我又走了兩天去鎮上，還那兩個銅幣。鞋匠不在了，他的兒子在。他兒子說，爸爸交代過，會有一個走路很大聲的人來。", "questions": [{"id": "q4-dirk-boots-p01-1", "level": "retrieve", "prompt": "達克為什麼要在靴子裡塞布？", "choices": ["靴子底下破了洞", "靴子比他的腳大", "鞋匠叫他塞的", "冬天腳會很冷"], "answer": 1, "explanation": "他買了「大兩號」的靴子，「每天早上塞兩團布進去，才走得動」。"}, {"id": "q4-dirk-boots-p01-2", "level": "infer", "prompt": "鞋匠看了看他腳上的布，就讓他先欠兩個銅幣。鞋匠心裡在想什麼？", "choices": ["這個孩子很會講價", "這雙靴子賣不出去", "兩個銅幣掉了沒關係", "這個孩子很需要靴子"], "answer": 3, "explanation": "鞋匠看見他沒有鞋子，腳上只綁著布，才說錢可以「等你長到合腳那天再來還」。"}, {"id": "q4-dirk-boots-p01-3", "level": "infer", "prompt": "過了三年多，鞋匠的兒子怎麼認出達克？", "choices": ["聽他走路的聲音", "看他手上的銅幣", "看靴子上的名字", "聽他說話的口音"], "answer": 0, "explanation": "他爸爸交代過，「會有一個走路很大聲的人來」。達克塞著布的靴子，走起來「碰、碰、碰」。"}], "next": "b03"},
+    "b03": {"type": "narration", "text": "你念完，屋子裡只有南瓜在爐子上滋滋響。小弟弟把毯子掀開一個角，看看自己的腳，再看看門口。他沒有說要借，也沒有說不要。他問了一個別的問題。", "next": "b04"},
+    "b04": {"type": "line", "speaker": "small-boy", "text": "那兩團布，三年都是同一團嗎？", "en": "Was it the same cloth for three years?", "next": "b05"},
+    "b05": {"type": "line", "speaker": "dirk", "text": "同一團。我每天早上叫它們起床，晚上叫它們睡覺。……這句不用寫。", "en": "Yes. I said good morning to it every day. ...Do not write that down.", "next": "b06"},
+    "b06": {"type": "choice", "prompt": "達克把布團拿在手裡，捏了又捏。他看著你，好像在等誰幫他說一句話。", "options": [{"text": "「借出去，它們又可以走路了。」", "next": "b07a"}, {"text": "「還會還回來的，可以打一個結。」", "next": "b07b"}]},
+    "b07a": {"type": "narration", "text": "達克轉頭看門口。靴子擺在那裡，每個星期刷一次，刷了三十幾年，沒有再走過一步。「它們以前最愛走路，」他說，「走得比我還快。」他把布團塞進小弟弟手裡，說這個也一起帶去。", "next": "b08"},
+    "b07b": {"type": "narration", "text": "達克馬上從口袋裡摸出一截繩子。他這輩子什麼都怕忘記，只要打了結，就不怕。他低著頭打，打得很小很小，拉緊，再拉一次。然後他把布團塞進小弟弟手裡，說這個也一起帶去。", "next": "b08"},
+    "b08": {"type": "narration", "text": "小弟弟的腳短了一截，一隻靴子塞一團布，剛剛好。他站起來走了一步：碰。他嚇了一跳，看看達克。達克點點頭。他又走一步，再走一步，碰、碰、碰，從爐子走到門口，從門口走回來，愈走愈大聲。", "next": "b09"},
+    "b09": {"type": "line", "speaker": "dirk", "text": "左腳那隻，鞋跟會歪向外面。那是我踩歪的。你要是踩得回來，就踩回來。", "en": "The left one leans out a little. I did that. See if you can walk it straight again.", "listen": "straight", "next": "b10"},
+    "b10": {"type": "narration", "text": "靴子出門以後，那一排就空了一格。達克把一小段打了結的繩子放在空位上，退後兩步看，又走過去，把它擺正。他說這樣他就記得是誰借的，不會以為弄丟了，半夜起來找。", "next": "b11"},
+    "b11": {"type": "narration", "text": "從那天起，坡上每天早上和傍晚都有聲音：碰、碰、碰。小弟弟上哪裡去都要繞過達克家門口，走到那裡，還會特別用力踩。走過頭了，他就轉回來，再走一次。", "next": "b12"},
+    "b12": {"type": "line", "speaker": "small-boy", "text": "達克伯伯！我今天走了兩百步！它們說很好玩！", "en": "Dirk! We walked two hundred steps today! The boots had fun!", "next": "b13"},
+    "b13": {"type": "narration", "text": "達克坐在屋子裡，手上拿著一塊南瓜，本來要咬，聽見聲音就停了。等到那個聲音走遠了，聽不見了，他才把南瓜放進嘴巴裡。他說今天的南瓜特別甜，你吃了一塊，覺得跟昨天的一樣。", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "boots-walk-again", "title": "最小的那雙靴子又出門走路了", "entry": "小弟弟的鞋子開了口，達克門口最小的靴子，塞了布就穿得住。他說會漏水，說鞋帶三百歲，說裡面有蜘蛛，都不是真的。那是他十三歲領到第一次工錢買的，大了兩號，塞著布走了三年。現在小弟弟穿著它，每天碰、碰、碰地走過他家門口。空位上放著一個很小的結。", "rewards": [{"kind": "coins", "amount": 10}]}
+  }
+}

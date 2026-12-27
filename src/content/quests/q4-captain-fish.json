@@ -1,0 +1,389 @@
+{
+  "questId": "q4-captain-fish",
+  "title": "船長一天吃幾條魚",
+  "grade": 4,
+  "curriculum": [
+    "英 Ac-II-1",
+    "國 Ac-II-3"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "evening-bell",
+  "giver": "小水手",
+  "note": "貓卡在小船的座位底下，出不來了。真船長留的字條上，剛好有一塊墨漬蓋住了數字。",
+  "needs": [
+    "done:m4-white-line"
+  ],
+  "cast": {
+    "las": "拉斯",
+    "old-sailor": "老水手",
+    "cabin-boy": "小水手",
+    "ink-wraith": "墨漬鬼影"
+  },
+  "beats": [
+    {
+      "object": "small-boat",
+      "at": "a01",
+      "until": "b01",
+      "objective": "船邊的小船裡傳來悶悶的貓叫聲。去看看船長怎麼了"
+    },
+    {
+      "object": "cf-bowl",
+      "at": "b01",
+      "until": "c01",
+      "objective": "去看看貓的碗，再把船上每個人說的話記下來"
+    },
+    {
+      "object": "old-sailor",
+      "at": "c01",
+      "objective": "晚餐以後，把記下來的話念給大家聽。老水手拿著一塊溼布在等你"
+    }
+  ],
+  "adds": [
+    {
+      "id": "cf-bowl",
+      "kind": "clue",
+      "sprite": "detail-wash-tub",
+      "name": "船長的碗",
+      "at": [
+        11,
+        13
+      ],
+      "talk": [
+        "碗是空的，舔得亮亮的，照得出你的臉。旁邊釘著真船長留的字條。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "cf-bowl",
+      "ending": "fish-tags",
+      "talk": [
+        "碗旁邊掛著一排木頭小魚。餵過一條，就翻一片。每個禮拜拿掉一片，拿到只剩一片為止。",
+        "有一片木頭小魚正在搖。貓坐在旁邊看海，一隻前腳還沒有放下來。"
+      ]
+    },
+    {
+      "object": "cf-bowl",
+      "ending": "five-small-shares",
+      "talk": [
+        "碗旁邊放著一個有五格的木盒，一格寫一個名字。貓的魚分成五小塊，一人餵一塊。",
+        "盒子空了。貓把鼻子伸進每一格，檢查了一遍，從拉斯那一格又重新開始。"
+      ]
+    },
+    {
+      "object": "las",
+      "talk": [
+        "牠今天又昏倒了。我跟牠說，你的份已經吃過了。牠馬上就好了，自己走出去。"
+      ]
+    },
+    {
+      "object": "old-sailor",
+      "talk": [
+        "牠今天拐左腳。我問牠，昨天不是右腳嗎？牠想了一下，換成右腳。"
+      ]
+    },
+    {
+      "object": "cabin-boy",
+      "talk": [
+        "叩，叩。你聽，牠又在推碗了。我現在聽得懂了，牠在說 “One more!” 再一條！"
+      ]
+    },
+    {
+      "object": "finn",
+      "talk": [
+        "“Poor captain!” 牠從箱子上滑下來，愈滑愈好看。牠今天的份吃過了，我就給牠拍拍手。"
+      ]
+    },
+    {
+      "object": "nico",
+      "talk": [
+        "一點半，牠還是會來。有沒有魚，牠都坐到我寫完簿子才走。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "一月的一個下午，船邊的小船裡傳來「喵」的一聲，聽起來悶悶的。老水手坐在小船上，低頭看自己的座位底下。那裡露出一條灰色的尾巴和兩隻後腳，前面的部分全部卡在裡面。",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "expr": "surprised",
+      "text": "船長去年也鑽進去過，一下子就出來了！這一次怎麼會卡住？",
+      "en": "The captain went under that seat last year. He came out so fast! Why is he stuck now?",
+      "listen": "under",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "narration",
+      "text": "小水手急得想跳下去，希爾薇拉住他的衣服，不讓他靠到船邊。老水手推了推貓的屁股，推不動，只好拿工具把座位的木板拆下來。貓走出來，抖抖毛，看起來一點也不覺得丟臉。",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠沒有變胖！牠只是毛很多！……你們量完牠，不要來量我喔。",
+      "en": "He is not fat! He just has a lot of hair! Please do not measure me next.",
+      "listen": "hair",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "老水手拿手比了比。座位底下的洞有兩個手掌寬，貓的肚子有三個手掌寬。小水手把牠抱回甲板上，抱得背都往後彎。他說好奇怪，餵貓是他的工作，真船長出門以前，還寫了字條給他。",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "字條釘在船艙外面，底下就是貓的碗。上面寫著：“Feed the captain ▇ fish a day.” 餵船長，一天，幾條魚。寫著幾條的那個地方，剛好蓋著一塊黑黑的墨漬，旁邊還有半個小小的腳印。",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "text": "上個月就髒掉了。我每天餵一條……應該是一條吧？還是兩條？牠是船長，兩條也很合理。",
+      "en": "It got dirty last month. I feed him one fish. Maybe it says two? He is the captain, after all.",
+      "listen": "dirty",
+      "next": "ch1"
+    },
+    "ch1": {
+      "type": "choice",
+      "prompt": "墨漬底下是哪一個數字？你想從哪裡開始找？",
+      "options": [
+        {
+          "text": "看看墨漬有多寬，裝得下幾個字母",
+          "next": "a08a"
+        },
+        {
+          "text": "看後面的 fish，猜猜前面是幾條",
+          "next": "a08b"
+        }
+      ]
+    },
+    "a08a": {
+      "type": "narration",
+      "text": "你拿旁邊的字來比。墨漬跟 the 一樣寬，裝得下三個字母。小水手扳著手指頭念：one、two、six、ten，這四個都是三個字母。小龍說一定是 ten，十條，牠說船長長得就像會吃十條的樣子。",
+      "next": "a09"
+    },
+    "a08b": {
+      "type": "narration",
+      "text": "一條是 one fish，兩條是 two fish，十條也是 ten fish，後面的 fish 長得都一樣，看不出來。你改拿旁邊的 the 來比，墨漬剛好裝得下三個字母。one、two、six、ten，都是三個字母。小龍說，那就選最多的。",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "字條上找不到答案，只好先弄清楚，牠現在一天到底吃多少。小水手說，不用問，會餵貓的只有他一個人。這時候拉斯從船艙探出頭，看看貓，又看看你們，把手上的東西很快地藏到背後去了。",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "碗是空的，舔得比拉斯洗過的還乾淨。你和小龍拿著手札，從船頭問到船尾，再走過棧道去問芬恩。每個人開口以前，都先看看旁邊有沒有別人，然後把聲音放得低低的。",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "五個人說的話",
+      "text": "【尼可】\n我打完燈，寫好簿子，差不多是半夜一點半。牠坐在燈架底下等我，冷得縮成一團，連叫的力氣都沒有。我給牠一條魚，牠才走得動。半夜不會有人想到牠，只有我記得。\n\n【芬恩】\n“One fish, at noon. Poor captain! He looks so thin!”（中午，一條魚。可憐的船長！牠看起來好瘦！）牠走那麼長的棧道過來找我，你們一定都忘記餵牠了。\n\n【拉斯】\n天還沒有亮，我才剛要生火，牠就倒在廚房門口，四隻腳伸得直直的，舌頭都吐出來了！我嚇了一大跳！吃了一條魚，牠就好了。你們不要告訴小水手，他會以為我嫌他沒有照顧好。\n\n【小水手】\n每天敲完晚鐘，我就去餵牠，一條。那是我的工作，兩年來我一次也沒有忘記。牠看到我，會把空碗推過來，叩、叩，推兩下，好可憐。\n\n【老水手】\n吃完早餐，大概九點，我去漆欄杆，牠就一拐一拐地走過來。我看了心裡難過，把我那條魚的鹹味洗掉，留給牠。這條船上，好像只有我看見牠腳痛。\n\n【小龍寫在最後面】\n我沒有餵牠，因為我的魚我自己吃掉了。牠有來找過我。我們互相看了一下，牠就走了。",
+      "glossary": [
+        {
+          "word": "嫌",
+          "meaning": "覺得不夠好，不滿意"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q4-captain-fish-p01-1",
+          "level": "retrieve",
+          "prompt": "芬恩說的 “at noon” 是什麼時候？",
+          "choices": [
+            "天還沒有亮的時候",
+            "中午",
+            "傍晚敲完鐘以後",
+            "半夜打完燈以後"
+          ],
+          "answer": 1,
+          "explanation": "noon 是中午。後面的括號裡也寫著：「中午，一條魚。」"
+        },
+        {
+          "id": "q4-captain-fish-p01-2",
+          "level": "infer",
+          "prompt": "從拉斯生火的時候開始算，貓一天吃到的第二條魚，是誰給的？",
+          "choices": [
+            "拉斯",
+            "芬恩",
+            "小水手",
+            "老水手"
+          ],
+          "answer": 3,
+          "explanation": "照時間排：拉斯在天亮以前，老水手在九點，芬恩在中午，小水手在晚鐘以後，尼可在半夜。第二條是老水手給的。"
+        },
+        {
+          "id": "q4-captain-fish-p01-3",
+          "level": "infer",
+          "prompt": "為什麼五個人都以為，只有自己記得餵貓？",
+          "choices": [
+            "因為小水手叫大家都不可以說出去",
+            "因為他們餵貓的時間都不一樣",
+            "因為貓只吃自己喜歡的人給的魚",
+            "因為他們都看過字條，也都看懂了"
+          ],
+          "answer": 1,
+          "explanation": "五個人分開在五個時間餵，誰也沒有看見別人餵，就以為沒有人餵牠。"
+        },
+        {
+          "id": "q4-captain-fish-p01-4",
+          "level": "interpret",
+          "prompt": "拉斯看見牠倒在地上，老水手看見牠腳痛，芬恩看見牠很瘦。把這些話放在一起看，最可能是怎麼一回事？",
+          "choices": [
+            "牠一天之內生了三種不一樣的病",
+            "三個人看到的是三隻不同的貓",
+            "牠在每個人面前裝可憐",
+            "牠太久沒有吃東西，快要不行了"
+          ],
+          "answer": 2,
+          "explanation": "牠一天吃了五條魚，肚子還胖得卡住，不可能是餓壞了。每次吃完魚牠就好了，應該是裝的。"
+        }
+      ],
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "excited",
+      "text": "一、二、三、四、五！牠一天吃五條！……我可以拜牠做老師嗎？",
+      "en": "One, two, three, four, five! He eats five fish a day! Can he be my teacher?",
+      "listen": "teacher",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "cabin-boy",
+      "expr": "sad",
+      "text": "船長不會騙人！牠每次看到我，都餓得一直推碗。不相信，我們跟著牠看一天！",
+      "en": "The captain does not lie! He is always hungry when I see him. Let us follow him for a day!",
+      "listen": "follow",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "非常準時的貓",
+      "text": "第二天，拉斯還沒有生火，貓已經在廚房門口坐好了。你和小水手、小龍躲在一堆繩子後面。貓坐得很端正，看著那扇門，像在等一家店開門。\n\n門裡傳來拿鍋子的聲音。貓倒下去，四隻腳伸直，舌頭吐出來一小截。\n\n「又昏倒了！可憐喔！」拉斯拿著一條魚跑出來。\n\n吃完魚，貓往外面走。走到拉斯看不見的地方，牠停下來，把鬍子洗乾淨，尾巴翹得高高的，輕輕鬆鬆走向船尾。快到老水手那裡，牠又停下來，舉起左邊的前腳，開始一拐一拐。\n\n老水手嘆了一口氣，把自己盤子裡的魚用清水洗過，放到地上。貓吃完，走的時候，拐的是右腳。\n\n「拐錯邊了。」小龍說，聲音裡都是佩服。\n\n中午，牠走完長長的棧道，靠著芬恩的木箱往下滑，一直滑到地上。芬恩把帽子拿下來，按在胸口。\n\n下午牠睡了一覺，肚子朝天。晚鐘敲到第三下，牠的眼睛就打開了。\n\n平常這個時候，小水手已經拿著魚過去了。今天他敲完鐘，馬上跑回來蹲在繩子後面，沒有動。貓走到空碗旁邊，把碗推了一下。叩。牠看看四周，沒有人。牠又推了一下。叩。\n\n這個聲音，小水手聽了兩年，每一次都丟下手上的事情跑過去。\n\n「牠是推給我聽的。」他說。他不知道應該生氣，還是應該覺得牠好聰明。\n\n他抓了抓頭，還是站起來，把那條魚拿過去了。\n\n半夜的那一頓，你們沒有等到，三個人都靠在繩子上睡著了，是希爾薇一個一個叫回床上去的。尼可替你們記在簿子裡：一點半，牠來了，縮成一團，發抖。拿到魚，就不抖了。",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "隔天晚餐以後，五個人都到了甲板上。你先問，寫下來的話可不可以念。大家都說好，每個人都以為要念的是別人。你才念到一半，拉斯就說：「可是只有我……」他看看老水手，老水手看看芬恩，芬恩看看尼可。大家一起低頭看貓，貓在洗臉。",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "las",
+      "expr": "surprised",
+      "text": "五條？！我還以為牠是餓到昏倒！牠昏倒得那麼漂亮！",
+      "en": "Five fish? I thought he fell down because he was hungry! He is a very good actor!",
+      "listen": "hungry",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "narration",
+      "text": "那麼，真船長到底說幾條？老水手早就看那塊墨漬不順眼，他拿著溼布說，髒東西擦掉就好了。布剛碰到紙的邊邊，墨漬往旁邊一躲，從紙上鼓起來，愈鼓愈高，站成一個黑黑的影子，兩隻手還插著腰。",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "ink-wraith",
+      "text": "不要擦我！我不是髒東西！我是……我是……我是什麼？",
+      "en": "Do not wash me away! I am not dirt! I am... I am... What am I?",
+      "listen": "wash",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "是墨漬鬼影。牠本來是一個字，被墨水蓋住了。把布收起來，念牠的名字。",
+      "en": "It is an ink wraith. It was a word before. Put the cloth away, and call its name.",
+      "listen": "word",
+      "next": "b99"
+    },
+    "b99": {
+      "type": "battle",
+      "foe": "ink-wraith",
+      "tune": {
+        "level": 3
+      },
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "「我是一字，並非汙痕。」黑影一筆一筆縮小，跳回紙上去。牠先站成一個圓圈，再彎成一座小橋，最後多繞了一下，尾巴收在裡面。o，n，e。整張字條，就數這個字寫得最漂亮。",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "ink-wraith",
+      "text": "One！我就是 one！我在這裡站了一個月，沒有人問我是哪一個字！",
+      "en": "One! I am one! I was here for a month, and nobody asked me!",
+      "listen": "month",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "one 還說，墨水不是牠打翻的。上個月有一天晚上，字條還放在桌上，小水手寫信寫到睡著了。有一條灰色的尾巴走過去，掃到了墨水瓶。尾巴的主人回頭看了一眼，踩了半個腳印，就走了。大家又一起低頭看貓。",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "「一天一條，那我以後不餵了。」老水手說。「我也不餵了！」拉斯說。芬恩和尼可也點點頭。小水手本來要跟著點頭，點到一半停住了。大家都不餵，那明天船長不就一條也沒有了？貓不洗臉了，抬起頭看著他們。",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "expr": "gentle",
+      "text": "也不能一下子從五條變成一條，牠會生病。這個禮拜四條，下個禮拜三條，一次少一點。",
+      "en": "Do not go from five to one in a day. He will get sick. Four fish this week, and three next week.",
+      "listen": "sick",
+      "next": "ch3"
+    },
+    "ch3": {
+      "type": "choice",
+      "prompt": "五個人都還想餵牠。要怎麼做，才不會又餵太多？",
+      "options": [
+        {
+          "text": "碗旁邊掛一排木頭小魚，餵一條就翻一片",
+          "next": "z01"
+        },
+        {
+          "text": "把一天的魚分成五小塊，一個人餵一塊",
+          "next": "z02"
+        }
+      ]
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "fish-tags",
+      "title": "貓的碗旁邊掛了一排木頭小魚",
+      "entry": "貓胖得卡在座位底下，因為五個人都以為只有自己記得餵。墨漬底下的字是 one，一天一條。木頭小魚先掛四片，每個禮拜少一片。貓已經會把木片翻回來了。希爾薇說，家裡的貓不能只吃魚，該吃什麼、吃多少，要問大人和動物醫生。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 13
+        }
+      ]
+    },
+    "z02": {
+      "type": "ending",
+      "endingId": "five-small-shares",
+      "title": "五個人一起餵貓吃一條魚",
+      "entry": "貓一天吃五頓，每一頓都裝可憐，裝得都不一樣。墨漬站起來說，牠本來是 one。現在一天的魚分成五小塊，誰也不用偷偷餵，總共的魚每個禮拜少一點，減到一條。希爾薇說，家裡的貓不能只吃魚，該吃什麼、吃多少，要問大人和動物醫生。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 13
+        }
+      ]
+    }
+  }
+}

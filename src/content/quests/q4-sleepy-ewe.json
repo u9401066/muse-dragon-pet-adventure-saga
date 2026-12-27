@@ -1,0 +1,45 @@
+{
+  "questId": "q4-sleepy-ewe",
+  "title": "牧舍那隻羊白天都在睡",
+  "curriculum": ["自 INf-II-3", "綜 Bb-II-2"],
+  "grade": 4,
+  "thread": "daily",
+  "status": "published",
+  "zone": "cloud-pasture",
+  "giver": "牧場的大嬸",
+  "note": "牧舍裡有一隻羊，白天去看，都在睡覺。小龍想拜牠當師父，請大家陪牠守一個晚上。",
+  "needs": ["done:ch-g4-unseen-river"],
+  "cast": {"pasture-people": "牧場的大嬸", "pasture-boy": "牧場的男孩"},
+  "beats": [
+    {"object": "pasture-people", "at": "a01", "until": "b01", "objective": "大嬸提著奶桶，站在牧舍門口搖頭。問她在看什麼"},
+    {"object": "barn-sheep", "at": "b01", "objective": "天黑了，帶著毯子走進牧舍，輪流看那隻羊有沒有醒過來"}
+  ],
+  "changes": [
+    {"object": "barn-sheep", "talk": ["羊的旁邊掛著一塊小木牌：「夜班。小聲。」你踮著腳尖走過去，牠的耳朵還是動了一下。"]},
+    {"object": "pasture-people", "talk": ["噓，小聲一點，牠才剛下班。……我以前還罵過牠懶呢。", "現在擠完奶，我第一碗豆子先給牠。"]},
+    {"object": "sick-lambs", "talk": ["稻草鋪得又厚又軟。每天早上來看，每一隻小羊身上的稻草，都蓋得好好的。"]}
+  ],
+  "nodes": {
+    "a01": {"type": "narration", "text": "六月十七日，羊下午全部擠在一起，大家忙著收衣服，結果一滴雨也沒有。跑來跑去的人裡面，只有一個完全沒有動。大嬸指給你看，牧舍的角落，有一隻羊閉著眼睛，睡得肚子一上一下。", "en": "This afternoon, everyone ran in and out. But no rain came. Only one sheep did not run. It is sleeping in the corner of the barn.", "listen": "corner", "next": "a02"},
+    "a02": {"type": "line", "speaker": "pasture-people", "text": "早上睡，中午睡，擠奶也在睡！我養羊三十年，沒有看過這麼懶的！", "en": "It sleeps in the morning. It sleeps at noon. I have never seen such a lazy sheep!", "listen": "lazy", "next": "a03"},
+    "a03": {"type": "narration", "text": "大嬸說，別的羊白天都在吃草，累了瞇一下，馬上又站起來，一天加起來也沒有睡幾個鐘頭。只有這一隻，叫牠，牠抬一下頭，草送到嘴邊，牠閉著眼睛吃完，繼續睡。", "en": "Other sheep sleep only a little. They close their eyes, and then they get up to eat. This one eats with its eyes closed. Then it sleeps again.", "next": "a04"},
+    "a04": {"type": "narration", "text": "小龍聽得好佩服。牠走過去，在那隻羊前面坐好，把尾巴收好，很有禮貌地低下頭，跟第一天進作坊的學徒一樣。", "en": "The dragon thinks this is wonderful. He sits down in front of the sheep and bows his head.", "next": "a05"},
+    "a05": {"type": "line", "speaker": "dragon", "expr": "excited", "text": "請妳教我！我每天早上都會醒過來，一直學不會！", "en": "Please teach me! I wake up every morning. I cannot stop!", "next": "a06"},
+    "a06": {"type": "narration", "text": "師父沒有回答。小龍說牠懂了，這就是第一課，馬上在旁邊躺下來。過了一會兒牠睜開一隻眼睛，說牠的背癢。又過了一會兒，牠說牠想到一件事。再過一會兒，牠說牠餓了。師父從頭到尾，只動了一下耳朵。", "en": "The sheep says nothing. \"This is lesson one,\" says the dragon. He lies down. Soon his back itches. Then he is hungry. The sheep moves only one ear.", "next": "a07"},
+    "a07": {"type": "narration", "text": "男孩也很好奇，他說不可能有人整天都不醒，晚上一定會起來上廁所。大嬸笑了，說那你們今天晚上就來看，她陪你們睡牧舍。燈掛在門外的鉤子上，裡面都是稻草，一點火都不可以帶進來。", "en": "\"Does it ever wake up?\" asks the boy. The woman laughs. \"Come and see tonight. I will sleep here, too. But no lamps inside. There is a lot of straw.\"", "next": "b01"},
+    "b01": {"type": "narration", "text": "天黑了，燈光從門縫照進來，在地上畫了一條黃黃的線。大嬸把毯子鋪在門邊，躺下去就打呼了。男孩拿來一塊木板，說看羊的人要輪班，醒著的人要寫下看到什麼。他第一班，小龍第二班，你第三班。", "en": "It is dark now. A little light comes in under the door. The woman is already asleep. You will take turns. The boy is first, the dragon is next, and then you.", "listen": "turns", "next": "b02"},
+    "b02": {"type": "narration", "text": "「我不會睡著的。」男孩說。他說得很大聲，坐得很直，還把眼睛張得圓圓的給你看。你躺下來，稻草刺刺的，十九隻小羊的呼吸，呼，呼，呼，一下子就把你推到夢裡去了。", "en": "\"I will not sleep,\" says the boy. His eyes are wide open. You lie down in the straw. Nineteen lambs are breathing. Soon you are asleep, too.", "next": "b03"},
+    "b03": {"type": "narration", "text": "有人用鼻子頂你的臉。輪到你了。小龍說牠都有看，一秒鐘也沒有休息，說完倒在你的腿上，嘴巴還開著。你把木板拿到有光的那條線上，看看前面兩個人寫了什麼。", "en": "Something pushes your face. It is your turn. \"I watched all the time,\" says the dragon. Then he falls asleep on your legs. You take the board to the light and read it.", "next": "p01"},
+    "p01": {"type": "passage", "title": "看羊睡覺的木板", "text": "【規矩】（大嬸說，你寫）\n一、門外那盞燈的油分成三格。從門縫看出去，少了一格，就叫醒下一個人。\n二、看到什麼寫什麼。沒有看到，就寫沒有。\n三、不可以把牠搖醒，也不可以拿豆子放在牠鼻子前面。\n\n【第一班　牧場的男孩】\n牠在睡。\n牠還在睡。\n牠真的還在睡。\n渡口把稻草踢開了，肚子露出來。我等一下再去幫牠蓋。\n牠在睡。\n我沒有睡，我只是把眼睛閉起來，這樣比較省力，牠還在\n（下面是一條線，從木板中間一直畫到旁邊，掉下去了。）\n\n【第二班　小龍】\n我來了。第一班的人在打呼，我把他的木板撿起來。\n師父在睡。姿勢跟白天一樣，好厲害。\n我學牠。我學了一下。我沒有睡著，我只是學得很像。\n後來我睜開眼睛，稻草在走路。\n真的。角落裡有一堆稻草，自己走過去，停在渡口的肚子上，就不走了。\n我沒有叫，因為我很勇敢，而且我用尾巴蓋住臉了。\n師父還在睡。可是牠換邊了。本來頭朝牆壁，現在頭朝小羊。\n牠的鼻子上黏了三根稻草，剛才沒有。\n我想問牠，牠在睡，不可以吵。\n\n【現在數到幾隻】\n第一班：踢開稻草的小羊，四隻。\n第二班：踢開稻草的小羊，一隻也沒有。\n（我沒有去蓋。第一班的人也沒有去蓋，他在流口水。）\n\n【交班】\n第三班請小心會走路的稻草。", "glossary": [{"word": "交班", "meaning": "把工作交給下一個來接手的人"}], "questions": [{"id": "q4-sleepy-ewe-p01-1", "level": "retrieve", "prompt": "第一班的時候，有幾隻小羊踢開了稻草？", "choices": ["一隻", "三隻", "四隻", "十九隻"], "answer": 2, "explanation": "木板最後寫著：「第一班：踢開稻草的小羊，四隻。」十九隻是牧舍裡全部的小羊。"}, {"id": "q4-sleepy-ewe-p01-2", "level": "infer", "prompt": "男孩寫的最後一句，為什麼沒有寫完？", "choices": ["他寫到一半睡著了", "木板上沒有地方可以寫了", "大嬸叫他趕快去蓋稻草", "小龍把他的筆拿走了"], "answer": 0, "explanation": "他說「我只是把眼睛閉起來」，字就停了，後面是一條往下掉的線。第二班來的時候，他在打呼。"}, {"id": "q4-sleepy-ewe-p01-3", "level": "interpret", "prompt": "把木板上的事放在一起想，稻草最可能是怎麼走過去的？", "choices": ["門沒有關好，被外面的風吹過去", "稻草底下躲著一隻會跑的小老鼠", "大嬸半夜起來，一隻一隻蓋好的", "那隻一直在睡的羊推過去的"], "answer": 3, "explanation": "稻草走過以後，羊換了邊，鼻子上黏了三根稻草，四隻小羊也都蓋好了。大嬸一直在門邊打呼。"}], "next": "t01"},
+    "t01": {"type": "tale", "title": "夜班的羊", "text": "你把背靠在柱子上，決定眼睛不看稻草，只看羊。\n\n牠在睡。牠的肚子一上，一下。門外的燈晃了一下，那條黃線也晃了一下。\n\n然後牠站起來了。\n\n牠站得一點聲音也沒有。你從來沒有看過牠的腳，現在看到了，四隻都很細，走路的時候，輕輕放下一隻，停一下，再放下一隻，跟你半夜去廚房找東西吃的樣子一模一樣。\n\n牠走到第一隻小羊旁邊，低下頭，聞一聞。聞完，走到下一隻，再聞一聞。每一隻都聞，沒有漏掉。有一隻睡到稻草外面去了，牠用鼻子把乾草拱回去，拱一下，停一下，拱到只剩一個小鼻子在外面。\n\n第十一隻在做惡夢。牠的腿一直踢，嘴裡發出很小的聲音。羊沒有叫醒牠，只是站到牠旁邊，靠得很近，讓牠踢到自己的肚子。小羊踢到軟軟的東西，踢得慢了一點，再慢一點，後來就不踢了。羊還站在那裡，多站了好一會兒。\n\n十九隻都看完了，你以為牠要回去睡覺。\n\n牠轉過頭，往你們這邊走過來。\n\n你趕快閉上眼睛，留一條縫。一股熱熱的草味吹在你的臉上，吹完了，移到小龍那裡，再移到男孩那裡。男孩的毯子掉在旁邊，肚子露在外面。牠看了看毯子，大概不會用，就去推了一堆乾草來，堆在他的肚子上，堆得好高。\n\n牠還走到門邊，聞了大嬸。大嬸翻了一個身，說夢話：「懶羊。」\n\n羊把她腳邊的稻草也推了推。", "next": "c01"},
+    "c01": {"type": "narration", "text": "天亮以前，牠又繞了兩圈。公雞叫第一聲的時候，牠走回角落，轉一圈，躺下去，眼睛一閉，跟昨天你看到的一模一樣。男孩醒過來，發現自己變成了一個草堆，他大叫一聲，說他被埋起來了。", "en": "It walks around two more times. Then it goes back to its corner. It closes its eyes. The boy wakes up under a hill of hay. \"Help!\" he shouts.", "next": "c02"},
+    "c02": {"type": "narration", "text": "你把看到的事告訴大嬸。她先是笑，說羊哪會這樣。你帶她去看，十九隻小羊，十九堆稻草，每一堆都只露出一個鼻子。她又低頭看看自己的腳，腳上也有。她不笑了。", "en": "You tell the woman what you saw. She laughs at first. Then she sees the lambs. She looks at her own feet. There is hay on them, too.", "next": "c03"},
+    "c03": {"type": "line", "speaker": "pasture-people", "expr": "surprised", "text": "難怪這兩年，半夜都沒有小羊著涼……我還到處跟人家說牠懶！我說了兩年！", "en": "The lambs were never cold at night. Now I know why! And I called it lazy for two years!", "listen": "cold", "next": "c04"},
+    "c04": {"type": "choice", "prompt": "大嬸蹲在羊的前面，兩隻手在圍裙上擦來擦去。你要幫她做什麼？", "options": [{"text": "陪她去拿最好的豆子", "next": "c05"}, {"text": "幫她做一塊牌子，讓白天的人小聲一點", "next": "c06"}]},
+    "c05": {"type": "narration", "text": "大嬸把留給客人吃的黑豆倒了一小碗，放在羊的嘴邊，小聲說對不起。羊閉著眼睛把豆子吃光，一顆也沒有掉。你想，白天有人在旁邊喊牠懶，牠大概也都聽見了。大嬸說不夠，還要做一塊牌子。", "en": "The woman brings a small bowl of beans. \"I am sorry,\" she says. The sheep eats them all with its eyes closed. \"It needs a sign, too,\" she says.", "next": "c07"},
+    "c06": {"type": "narration", "text": "大嬸說這個好。她本來想寫「這隻羊不懶」，你說這樣大家還是會站在旁邊看。她又想寫一長串，把兩年來的事都寫上去。羊的耳朵動了動，她趕快閉上嘴巴，想了一個最短的。", "en": "\"Yes, a sign!\" says the woman. She wants to write a very long one. The sheep moves its ear. She stops talking. She thinks of a short one.", "next": "c07"},
+    "c07": {"type": "narration", "text": "牌子掛好以後，走進牧舍的人都踮著腳尖。男孩問小龍，那你還要拜師嗎？小龍看看睡著的羊，再看看十九隻小羊，扳著爪子算了好久。", "en": "The sign goes up. Now everyone walks softly. \"Do you still want to be its student?\" the boy asks the dragon. The dragon looks at the nineteen lambs and thinks.", "next": "c08"},
+    "c08": {"type": "line", "speaker": "dragon", "expr": "sleepy", "text": "不要了。師父的功課，原來都在晚上做……我太累了，我要去睡覺。", "en": "No, thank you. My teacher works all night. I am too tired. I am going to bed.", "next": "x01"},
+    "x01": {"type": "ending", "endingId": "night-shift", "title": "夜班，請小聲", "entry": "大嬸說牧舍有一隻最懶的羊。我們三個人輪班看牠，只有我那一班沒有睡著。半夜牠站起來，十九隻小羊一隻一隻聞，踢開的稻草都推回去，連大嬸的腳也蓋了。牠白天睡覺，是因為晚上要上班。現在旁邊有牌子：「夜班。小聲。」", "rewards": [{"kind": "coins", "amount": 10}]}
+  }
+}

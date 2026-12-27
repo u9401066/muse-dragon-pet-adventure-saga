@@ -1,0 +1,344 @@
+{
+  "questId": "q4-dragon-receipt",
+  "title": "小龍想要一張收條",
+  "grade": 4,
+  "curriculum": [
+    "國 Ab-II-7",
+    "綜 Bb-II-2"
+  ],
+  "thread": "companion",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "幼龍",
+  "note": "門口的木箱又會開收條了。小龍也想要一張。牠投石頭，投餅乾，投半根蠟燭，箱子都吐出來還牠。",
+  "needs": [
+    "done:ch-g4-clean-paper"
+  ],
+  "cast": {"sylvie": "希爾薇", "paper-boy": "小學徒", "chest-mimic-restored": "會開收條的木箱"},
+  "beats": [
+    {
+      "object": "paper-box-tame",
+      "at": "a01",
+      "until": "b01",
+      "objective": "小龍蹲在門口的木箱前面，一直往裡面丟東西。去看看牠要做什麼"
+    },
+    {
+      "object": "parcel-desk",
+      "at": "b01",
+      "until": "c01",
+      "objective": "到收信的桌子，跟希爾薇一起替小龍寫一張收條"
+    },
+    {
+      "object": "paper-box-tame",
+      "at": "c01",
+      "objective": "收條寫好了。拿去請木箱蓋章"
+    }
+  ],
+  "adds": [],
+  "changes": [
+    {
+      "object": "paper-box-tame",
+      "talk": [
+        "箱子吐出一張收條：「小龍一隻，已經有人收了。今天也是。」",
+        "你投了一張舊紙。箱子吐出收條：「舊紙一張，收到了。」後面多印了一個小爪子，是印章的新花樣。"
+      ]
+    },
+    {
+      "object": "parcel-desk",
+      "talk": [
+        "桌上的羽毛筆插回去了。旁邊有一張寫壞的收條：「小龍兩隻」。兩個字劃掉，改成一隻。"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "我的鞋子有收條，兩張。小龍丟了兩次。我都留著，一隻腳一張。"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "咚。呸。咚。呸。三月十一日的早上，你被門口的聲音吵醒。小龍坐在收舊紙的木箱前面，腳邊排了一排東西。牠撿起一顆石頭，放進箱子裡。箱子嚼一嚼，把石頭吐出來。",
+      "en": "Bump! Pah! The little dragon put a stone in the box. The box threw it out.",
+      "listen": "stone",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "石頭後面還黏著一張小紙條，紙條上的字圓圓的：「石頭一顆。不是舊紙，還你。」小龍把紙條翻過來看，再翻回去看，嘆了一口氣，把石頭排回原來的位置，去拿下一樣。",
+      "en": "There was a small note. \"One stone. Not old paper.\"",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "sad",
+      "text": "每個人都有。只有我沒有。",
+      "en": "Everyone has one. I don't.",
+      "listen": "everyone",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "牠說的是收條。箱子昨天才想起來怎麼寫收條，大家都好高興，排著隊去投舊紙。小學徒有一張，大學徒有一張，連諾拉都有一張，她把它夾在本子裡，夾得平平的。小龍沒有舊紙。",
+      "en": "Yesterday, everyone got a receipt from the box.",
+      "listen": "yesterday",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "牠從天亮就開始丟了。我把箱子吐出來的都撿起來了，你看，這麼多張！",
+      "en": "It started before breakfast. Look at all these notes!",
+      "listen": "breakfast",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "箱子開過的收條",
+      "text": "（小學徒撿的，照時間排。）\n\n石頭一顆。不是舊紙，還你。\n餅乾一塊，有牙齒印。不是舊紙，還你。\n半根蠟燭。不是舊紙，還你。\n樹枝一根。不是舊紙，還你。上面的螞蟻也還你。\n石頭一顆。剛剛來過了，還你。\n左腳的鞋子一隻。不是舊紙，還你。這是小學徒的，請拿去還他。\n\n左腳的鞋子，又一次。我說過了，請拿去還他。他剛剛一隻腳跳過來找。\n麵包一塊。不是舊紙，還你。少了一口，那一口不是我吃的，是你自己吃的。\n\n（這時候，牠去找了一片很像紙的東西。）\n葉子一片。很像，可是不是。還你。\n\n（這時候，牠坐在地上，想了很久很久，沒有投東西。箱子自己吐了一張。）\n口水一灘。不還，已經乾了。\n\n（下面幾張，是別人的。）\n舊紙三張，小學徒投的。收到了，謝謝。有一張黏著糖果，糖果還你。\n舊信一封，寄信的人叫大學徒，她說寫壞了。收到了，沒有偷看。\n舊布告一大張，師傅拿來的。太大了，我的嘴巴塞不下，放在旁邊的籃子裡。也算收到了。\n藥單半張，諾拉投的。收到了。她等了一下，問我真的收到了嗎？真的收到了。真的。",
+      "questions": [
+        {
+          "id": "q4-dragon-receipt-p01-1",
+          "level": "infer",
+          "prompt": "小龍投的東西，為什麼全部都被吐出來？",
+          "choices": [
+            "因為箱子只收舊紙",
+            "因為箱子不喜歡小龍",
+            "因為東西上面都有牙齒印",
+            "因為小龍投得太用力"
+          ],
+          "answer": 0,
+          "explanation": "每一張都寫著「不是舊紙，還你」。連很像紙的葉子也不行。小學徒和大學徒投的是舊紙和舊信，箱子就收了。"
+        },
+        {
+          "id": "q4-dragon-receipt-p01-2",
+          "level": "interpret",
+          "prompt": "諾拉那一張，箱子回答的時候，為什麼連說兩次「真的」？",
+          "choices": [
+            "箱子忘記自己寫過了",
+            "諾拉投了三張藥單",
+            "諾拉不放心，箱子想安慰她",
+            "箱子在跟諾拉開玩笑"
+          ],
+          "answer": 2,
+          "explanation": "收條寫：「她等了一下，問我真的收到了嗎？」諾拉怕弄錯，箱子就多說一次，好讓她不用擔心。"
+        }
+      ],
+      "next": "a06"
+    },
+    "a06": {
+      "type": "choice",
+      "prompt": "小龍看著地上那一排東西。你要幫牠想什麼辦法？",
+      "options": [
+        {
+          "text": "「我給你一張舊紙，你拿去投。」",
+          "next": "a07"
+        },
+        {
+          "text": "「你想要收條上面寫什麼？」",
+          "next": "a08"
+        }
+      ]
+    },
+    "a07": {
+      "type": "narration",
+      "text": "小龍搖搖頭，搖得口水都飛出去了。那樣，收條上就會寫「舊紙一張」。牠想要的收條，上面要寫牠。箱子的旁邊放著一個大籃子，矮矮的，沒有蓋子，是用來放大張舊紙的。小龍看著籃子，眼睛亮了起來。",
+      "en": "\"No! I don't want a receipt for paper,\" said the dragon. Then it saw a big basket.",
+      "next": "a09"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "「寫我。」小龍說。牠用爪子指指自己的鼻子，再指一次，怕你沒有看清楚。箱子的旁邊放著一個大籃子，矮矮的，沒有蓋子，是用來放大張舊紙的。小龍看著籃子，眼睛亮了起來。",
+      "en": "\"I want it to say my name,\" it said. Then it saw a big basket.",
+      "listen": "name",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "你還來不及說話，小龍已經爬進籃子裡了，把師傅的舊布告壓得沙沙響。牠轉了一圈，坐下來，把頭抬得高高的，看著箱子。箱子太驚訝了，嘴巴開開的，忘記要嚼。",
+      "en": "The dragon climbed into the basket and looked at the box. The box was very surprised!",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "坐好，不可以咬籃子。上一個籃子，就是你咬壞的。",
+      "en": "Sit still, and don't bite the basket. You broke the last one!",
+      "listen": "basket",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "narration",
+      "text": "小龍在籃子裡坐得端端正正，等。中午過了，牠還在等。你把湯分牠一半，牠喝完了，繼續等。太陽從紙坊的左邊走到右邊，小龍睡著了，呼嚕聲愈來愈大，箱子的臉愈來愈為難。",
+      "en": "The dragon waited all afternoon. It fell asleep in the basket.",
+      "listen": "afternoon",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "narration",
+      "text": "傍晚，喀啦喀啦，箱子終於吐出一張收條。小龍馬上醒過來，兩隻前腳趴在籃子邊邊，請你念。你看了一遍，又看了一遍，不知道要不要念。上面寫的是：「小龍一隻，沒有收到。」",
+      "en": "At last, a note came out. \"One dragon. Not received.\"",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "chest-mimic-restored",
+      "text": "尾巴。……在外面。",
+      "en": "The tail. ...It is outside.",
+      "listen": "tail",
+      "next": "a14"
+    },
+    "a14": {
+      "type": "narration",
+      "text": "真的，小龍的尾巴一直掛在籃子外面，一整個下午，還有一隻蝴蝶停在上面。箱子說，收東西要全部收到，才可以寫收到，這是規矩。小龍把尾巴往裡面塞，塞進去，屁股就跑出來了。",
+      "en": "The dragon pushed its tail in. Then its bottom came out!",
+      "listen": "pushed",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "小龍自己爬了出來，走進紙坊，走到收信的桌子底下，趴著，不說話。希爾薇蹲下來，把牠背上的碎紙一片一片拿掉。你也鑽到桌子底下去。那裡剛好坐得下你們三個。",
+      "en": "The dragon went under the desk. You went there, too.",
+      "listen": "under",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "choice",
+      "prompt": "你想問牠一件事。",
+      "options": [
+        {
+          "text": "「為什麼一定要有收條？」",
+          "next": "b03"
+        },
+        {
+          "text": "不問，先摸摸牠的背",
+          "next": "b04"
+        }
+      ]
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "dragon",
+      "expr": "exposed",
+      "text": "有收條的東西，就有人記得，是誰的。",
+      "en": "If you have a receipt, somebody remembers whose you are.",
+      "next": "b05"
+    },
+    "b04": {
+      "type": "narration",
+      "text": "小龍把下巴放在你的腳上，很重，熱熱的。過了一會兒，牠自己說了，說得很小聲，你要把頭低下來才聽得到。牠說，有收條的東西，就有人記得，是誰的。",
+      "en": "\"If you have a receipt, somebody remembers whose you are,\" it said.",
+      "listen": "remembers",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "narration",
+      "text": "希爾薇的手停了一下，又繼續拿碎紙，拿得更輕了。外面有人推著車子經過，輪子的聲音走遠了。你想起箱子吐出來的那一大堆紙條，石頭，餅乾，蠟燭，樹枝，一張一張，都寫著「還你」。",
+      "en": "You thought about the notes. They all said, \"Take it back.\"",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "你從桌子底下爬出來，拿了一張乾淨的紙，拿了那枝長長的羽毛筆。箱子沒有辦法收，又不是只有箱子可以收。希爾薇把墨水瓶推過來，小龍的鼻子從桌子邊邊冒出來，只有鼻子。",
+      "en": "The box can't take the dragon. But you can! You got a pen.",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "收條要寫得清楚，別人才看得懂。照著箱子的寫法，排好順序。",
+      "items": [
+        "什麼東西：小龍",
+        "有幾個：一隻",
+        "收到了沒有：收到了",
+        "要不要還：不還",
+        "誰收的：寫上你們兩個的名字"
+      ],
+      "hint": "先看「石頭一顆。不是舊紙，還你。」的順序，名字簽在最下面",
+      "explanation": "箱子的收條，都是先寫什麼東西，再寫有幾個，接著寫收到了沒有，後面才寫要不要還。最後由收的人寫上名字，才知道是誰收的。",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "寫到「幾隻」的時候，你太緊張，寫成了兩隻。小龍認得的字不多，可是牠看得懂希爾薇在笑，也擠過來看，鼻子碰到墨水，在紙的角角上印了一個圓圓的黑點。你重新寫一張。",
+      "en": "You made a mistake and wrote it again. The dragon got ink on its nose.",
+      "listen": "ink",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "新的收條寫好了，字很大，每一筆都很清楚：「小龍一隻，收到了。不還。」下面有兩個名字。小龍用兩隻前腳捧著，走得比平常慢，走到木箱前面，把紙放進箱子的嘴巴。",
+      "en": "\"One dragon. We got it. We won't give it back.\"",
+      "listen": "back",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "箱子沒有嚼。它含著那張紙，看了好久，久到小龍開始用爪子抓地。你也有一點擔心，這張不是舊紙，墨水都還沒有乾。箱子的眼睛往下看，看看小龍，再看看那條尾巴。",
+      "en": "The box looked at the paper for a long time.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "牠要吐出來了。牠要寫「還你」了。",
+      "en": "It will say no again.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "narration",
+      "text": "喀。喀啦。咚！箱子的肚子裡發出一聲好重的聲音，跟以前的都不一樣。紙慢慢吐出來了，還是那一張，還是你寫的字。最下面多了一個紅紅的章，蓋得很用力，印泥都從旁邊擠出來了。",
+      "en": "Boom! The paper came out. Now it had a red stamp on it!",
+      "listen": "stamp",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "chest-mimic-restored",
+      "text": "小龍一隻。尾巴也有。……收條沒有錯。",
+      "en": "One dragon, with its tail. ...This receipt is correct.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "小龍沒有叫，也沒有噴火。牠把那張紙咬在嘴巴最前面，只用嘴唇，不敢用牙齒，繞著你跑了一圈，繞著希爾薇跑了一圈，跑到紙坊後面去了。你們等了好久，牠才回來，嘴巴是空的。",
+      "en": "The dragon ran away with it. It came back with nothing in its mouth.",
+      "listen": "mouth",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "你把它藏在哪裡？",
+      "en": "Where did you put it?",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "不說。說了就不是藏了。",
+      "en": "I won't tell you.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "narration",
+      "text": "晚上，牠睡在你的腳邊，跟平常一樣，把尾巴收得好好的，一點也沒有露在被子外面。你問牠會不會熱。牠閉著眼睛說，不會，要全部進來才算。你把被子又往下拉了一點。",
+      "en": "That night, the dragon put its whole tail under your blanket.",
+      "listen": "blanket",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "all-of-me-is-in",
+      "title": "小龍一隻，尾巴也有",
+      "entry": "門口的木箱只收舊紙，小龍投什麼都被吐出來。牠坐進收紙的大籃子，等了一個下午，尾巴掛在外面，箱子說沒有收到。我和希爾薇替牠寫了一張：「小龍一隻，收到了。不還。」箱子蓋了章。小龍把它藏起來，不肯告訴我們在哪裡。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 16
+        }
+      ]
+    }
+  }
+}

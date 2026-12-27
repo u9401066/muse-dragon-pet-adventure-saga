@@ -5085,7 +5085,7 @@
 - 外觀：`a very tall medieval travelling rope seller of thirty-five, long sun-dark face, short black beard, dark hair tied back with a bit of cord, faded blue long shirt with rolled sleeves, three loops of rope around his waist, leading a small grey donkey loaded with coils of rope, puzzled friendly smile`
 
 <!-- 四年級支線 開始 -->
-## 四年級支線的新人物（12 人）
+## 四年級支線的新人物（28 人）
 
 ### 修推車的叔叔 `cart-man`
 
@@ -5109,6 +5109,43 @@
 - 外觀：`a lanky medieval miner of twenty, long thin face, short black hair with a sleepy tuft on the right side, dark green rough shirt, patched trousers, mismatched socks, boots with a hole at the toe, a ball of darning yarn`
 
 六口人家的其他人（媽媽、大兒子約十歲、妹妹約八歲、弟弟約五歲、最小的還在爬）只在插圖出現，不寫名字。髮色跟爸爸一樣是深棕色。
+
+### 戴紅帽的礦工 `red-hat`
+
+〈棋子半夜自己走〉。兩個每天吵架、每天一起下棋的礦工，都沒有名字。四十歲上下，男，身高一樣。只在插圖和對話框出現，不上地圖。
+- 紅帽：方臉，濃眉毛，紅色毛線帽；藍帽：瘦臉，下巴有短鬍子，藍色毛線帽。衣服都是礦工的灰褐粗布衫
+- 立繪：各一張（平常）
+
+### 戴藍帽的礦工 `blue-hat`
+
+〈棋子半夜自己走〉。兩個每天吵架、每天一起下棋的礦工，都沒有名字。四十歲上下，男，身高一樣。只在插圖和對話框出現，不上地圖。
+- 紅帽：方臉，濃眉毛，紅色毛線帽；藍帽：瘦臉，下巴有短鬍子，藍色毛線帽。衣服都是礦工的灰褐粗布衫
+- 立繪：各一張（平常）
+
+### 掉了兩顆牙的男孩 `tooth-boy`
+
+主線已有的孩子，這次第一次有台詞。男孩七歲，門牙缺三顆；小弟弟五歲，住在米菈家隔壁，鞋頭開口。兩個都先借用 `boy`。
+
+### 小弟弟 `small-boy`
+
+主線已有的孩子，這次第一次有台詞。男孩七歲，門牙缺三顆；小弟弟五歲，住在米菈家隔壁，鞋頭開口。兩個都先借用 `boy`。
+
+### 新來的燒水工 `boiler`
+
+〈托本跟人說早安〉。礦工長屋燒熱水的人，沒有名字。二十六歲，男，1.83 公尺。
+- 臉與髮：長臉，淺棕色短髮，臉頰常被熱氣蒸得粉粉的
+- 衣著：米色粗布衫，袖子捲起來，灰藍色圍裙
+- 隨身物：一個木水桶，一塊墊手的布
+- 姿態與脾氣：個子很高，老是縮著肩膀讓路；說話以前嘴巴會先動一下
+- 立繪：一張（平常）；地圖：正面立牌一張（先借用 `man`）
+
+### 杭特家的老大 `hunt-son`
+
+〈杭特要一張會搖的床〉。太太這次有台詞，外觀照前面寫的；需要立繪一張（平常）。老大十一歲，男，1.45 公尺，深棕色亂髮，眉毛跟爸爸一樣濃，穿爸爸改小的灰褐外套；立繪一張（平常），不上地圖。阿嬤和另外兩個孩子只在插圖出現。
+
+### 杭特的太太 `hunt-wife`
+
+〈杭特要一張會搖的床〉。太太這次有台詞，外觀照前面寫的；需要立繪一張（平常）。老大十一歲，男，1.45 公尺，深棕色亂髮，眉毛跟爸爸一樣濃，穿爸爸改小的灰褐外套；立繪一張（平常），不上地圖。阿嬤和另外兩個孩子只在插圖出現。
 
 ### 掌舵的人 `goat-boatman`
 
@@ -5160,6 +5197,75 @@
 - 立繪：neutral、surprised、sad、smile
 - 外觀：`a cheerful old water-wheel keeper, man of seventy, round sun-reddened face, long white eyebrows, bald crown with a ring of white curls, faded olive vest, cream shirt with rolled sleeves, trousers with oil stains on the knees, one shoe splashed with oil, a long-spouted oil can, a rag tucked in his belt`
 
+### 凱雅 `kaya`
+
+羊皮紙坊裁紙的學徒，剪之前一定先想三次。十三歲，女，1.44 公尺。
+
+- 臉與髮：尖下巴，眉毛很有精神，黑色短髮剪到耳朵下面，左邊用一個木夾子夾住
+- 衣著：芥末黃短衫，袖子捲得很高，深綠圍裙，圍裙邊用炭筆畫了一排小星星
+- 隨身物：一小截炭筆；常把手指當尺，量完會在空中停一下
+- 姿態與脾氣：嘴快，不肯認輸；關心人的時候會假裝在看別的地方
+- 地圖：`q4-who-wastes-more` 的 `cut-kaya`，先借用 `girl`
+- 立繪：neutral、determined、surprised、smile
+- 外觀：`a quick-tempered parchment-cutting apprentice, girl of thirteen, pointed chin, lively dark eyebrows, short black hair to below the ears pinned with a wooden peg, mustard short tunic with sleeves rolled high, dark green apron with little charcoal stars along the hem, a stub of charcoal`
+
+### 班森 `benson`
+
+羊皮紙坊裁紙的學徒，動作慢，很容易睡著。十三歲，男，1.50 公尺。
+
+- 臉與髮：圓臉，眼皮有一點垂，栗色頭髮後面永遠翹起一撮
+- 衣著：灰藍襯衫，赭紅圍裙，寬寬的褲子，右邊口袋破了一個洞
+- 隨身物：一個舊枕頭；從口袋破洞掉進褲管的尺（〈誰浪費得多〉結尾才看得見）
+- 姿態與脾氣：不慌不忙，說話像還沒睡醒，做細小的東西卻很準
+- 地圖：`q4-who-wastes-more` 的 `cut-benson`，先借用 `boy`
+- 立繪：neutral、surprised、sleepy、smile
+- 外觀：`a slow and sleepy parchment-cutting apprentice, boy of thirteen, round face, heavy eyelids, chestnut hair with one tuft always sticking up at the back, grey-blue shirt, russet apron, baggy trousers with a torn right pocket, standing oddly straight`
+
+### 管橋的人 `bridge-keeper`
+
+看守南橋的人，布告都照舊的抄，連雞也不敢捉。四十六歲，男，1.78 公尺。
+
+- 臉與髮：長臉，八字鬍有一邊沾著乾掉的漿糊，淺棕頭髮被帽子壓得扁扁的
+- 衣著：深藍舊制服，銅釦子少一顆，高高的黑帽子
+- 隨身物：一桶漿糊、一把寬刷子、口袋裡的喉糖
+- 姿態與脾氣：很有禮貌，見人就脫帽彎腰；怕寫得太簡單不像布告
+- 地圖：不擺立牌，只有立繪
+- 立繪：neutral、surprised、smile
+- 外觀：`a polite and timid bridge keeper, man of forty-six, long face, drooping moustache with a dab of dried paste, flattened light-brown hair, tall black hat, worn navy uniform coat missing one brass button, a paste bucket and a wide brush`
+
+### 戴夫 `dave`
+
+載新紙的車伕，每天早上在車篷的灰上寫三十七次自己的名字。四十八歲，男，1.86 公尺。失去家鄉名字的人（remembers：戴夫）。
+
+- 臉與髮：寬臉，很多很密的深棕鬍子，笑的時候只看得到鬍子在動；頭髮有幾絲灰
+- 衣著：沾著灰的橄欖綠短外套，袖口磨白，寬皮帶，膝蓋補過的長褲
+- 隨身物：右手食指永遠黑黑的；寫字的時候舌頭會伸出來一點點
+- 姿態與脾氣：好脾氣，愛哼歌，也愛抱怨；偶爾抬頭，聽有沒有人在叫他
+- 地圖：`dave`，路口大車旁邊，先借用 `man`
+- 立繪：neutral、surprised、determined、smile
+- 外觀：`a good-natured new-paper wagon driver, tall man of forty-eight, broad face, thick dark-brown beard, a few grey strands, dusty olive short coat with worn cuffs, wide leather belt, patched trousers, one dusty black index finger`
+
+### 席妮 `sini`
+
+每年春天來買十張紙，專挑刮得最不乾淨的。四十五歲，女，1.60 公尺。失去家鄉名字的人（remembers：席妮）。
+
+- 臉與髮：小小的臉，眼角有笑紋，淺棕色頭髮隨便挽起來，有一撮一直掉下來
+- 衣著：洋蔥紫的厚裙子，鞋底都是泥巴，灰色長圍巾打三個結
+- 隨身物：提籃；懷裡抱著一大塊黃蜂蠟（只在開場）
+- 姿態與脾氣：走路快，常常差一點絆倒；喜歡把頭歪過來看紙；嫌太整齊的東西太安靜
+- 地圖：`sini`，倉庫外面，先借用 `woman`
+- 立繪：neutral、smile、sad、gentle
+- 外觀：`a warm and quirky customer, woman of forty-five, small face with smile lines, light-brown hair loosely pinned with one falling strand, long grey scarf tied in three knots, onion-purple thick skirt, muddy shoes, a wicker basket`
+
+### 管墨的學徒 `ink-boy`
+
+管墨和字書的學徒，第一次有台詞。十一歲，男，1.40 公尺。外觀照第一批交件檔，再加幾點。
+
+- 隨身物：一本小登記簿；手指頭碰過的地方都會留下一個小黑點
+- 姿態與脾氣：愛生氣，其實心軟；做了好事會說自己沒有
+- 地圖：不擺立牌，只有立繪
+- 立繪：neutral、determined、surprised、smile
+
 ### 第四戶的爺爺 `fourth-grandpa`
 
 牧場第四戶，牧場男孩的爺爺。七十六歲，男，1.66 公尺。出場：`q4-walking-star`（`m4-extra-boots` 提過他，沒有立繪）。
@@ -5188,7 +5294,7 @@
 
 ### 趕車的爸爸 `cart-dad`
 
-`pasture-visitor`（來玩的牧場孩子）的爸爸，趕車收豆子、撿河蚌殼。三十八歲，男，1.76 公尺。出場：`q4-missing-post`、`q4-hens-ferry`、`q4-fourteen-seats`。
+`pasture-visitor`（來玩的牧場孩子）的爸爸，趕車收豆子、撿河蚌殼。三十八歲，男，1.76 公尺。出場：`q4-missing-post`、`q4-hens-ferry`、`q4-fourteen-seats`、`q4-dragon-map`、`q4-song-fare`。
 
 - 臉與髮：寬臉，晒得紅紅的，眉毛很濃，鬍渣，和女兒一樣的捲髮
 - 衣著：寬邊草帽、磚紅色背心、捲起袖子的米色襯衫；棕色褲子的小腿後面有三塊補丁，是鵝咬的
@@ -5208,6 +5314,42 @@
 - 立繪：neutral、surprised
 - 地圖：不放在地圖上
 - 外觀：`a small round-faced village grandmother of seventy with deep smile lines, white hair under a dark green headscarf, ochre long skirt, large apron gathered up full of bean pods, sturdy little hands always shelling beans`
+
+### 劈柴的叔叔 `quiet-uncle`
+
+牧場第五戶。四十六歲，男，1.82 公尺。出場：`q4-half-a-trough`、`q4-quiet-shepherd`（`m4-extra-boots`、`q4-wool-tree` 提過他，沒有立繪）。
+
+- 臉與髮：長方臉，下巴很寬，深棕短髮，兩道直直的濃眉，耳朵容易紅
+- 衣著：深綠色厚外套，胸前一排木扣（其中一顆的縫線顏色不同），捲起袖子，皮護腕
+- 隨身物：工具袋、一捆繩子、一本磨白的窄本子；斧頭只在柴堆旁邊拿
+- 姿態與脾氣：站在後面，手比嘴快；一天說不到十句話；笑的時候只有肩膀動
+- 關係：爸爸從前修木溝，兩個人用敲木頭「講話」
+- 立繪：neutral、surprised、smile（嘴巴沒有動，眉毛鬆開）
+- 地圖：不放在地圖上（兩條支線可能同時開著）
+- 外觀：`a tall quiet woodcutter of forty-six with a long square face, broad chin, short dark brown hair and two straight thick eyebrows, dark green heavy jacket with wooden buttons, rolled sleeves, leather wrist guards, a tool bag and a coil of rope over his shoulder, one finger bent as if about to knock on wood, calm shy posture`
+
+### 做起司的一家 `cheese-family`
+
+牧場第三戶，三個人一起說話。媽媽四十歲、爸爸四十三歲、大哥十六歲。出場：`q4-cheese-race`（`q4-wool-tree` 提過）。
+
+- 臉與髮：三個人都是圓鼻子、麥色捲髮，從高到矮排成一排；媽媽在中間
+- 衣著：一樣的奶油白圍裙、一樣的小圓帽，圍裙上有黃色的起司印
+- 姿態與脾氣：同時張開嘴巴，手勢各比各的
+- 立繪：三個人畫在同一張立繪；neutral、excited
+- 地圖：雲上牧場 [15,8]，一張三人立牌（現在借 `woman`）
+- 外觀：`three members of a cheese-making family standing shoulder to shoulder, mother of forty in the middle, tall father of forty-three, sixteen-year-old son, all with round noses and wheat-coloured curls, matching cream aprons and small round caps, all speaking at the same time with different hand gestures`
+
+### 四歲的弟弟 `little-brother`
+
+牧場第六戶，撿羊毛的女孩的弟弟。四歲，男，1.00 公尺。出場：`q4-cheese-race`、`q4-cloud-home`（`m4-extra-boots` 提過）。
+
+- 臉與髮：圓臉，臉頰鼓鼓的，跟姊姊一樣有雀斑，頭髮翹起一撮
+- 衣著：太長的藍色舊毛衣，袖子蓋住手指，短褲，光腳穿木底鞋
+- 隨身物：起司或手帕；`q4-cloud-home` 裡抱著醃菜的空罐子
+- 姿態與脾氣：很認真地替東西擔心；說祕密的時候，嘴巴貼在人家耳朵上
+- 立繪：neutral、excited、sleepy
+- 地圖：不放在地圖上
+- 外觀：`a serious round-cheeked boy of four with freckles and one tuft of hair standing up, an oversized old blue sweater with sleeves past his fingers, short trousers, small wooden-soled shoes, hugging a small lopsided wheel of cheese with his chin resting on it`
 
 沿用的角色：`barken`、`pasture-people`、`pasture-boy`、`pasture-girl`、`elder`、`edd`、`odette`、`boot-soldier`、`pasture-visitor`（本批顯示「趕車家的女孩」）、`old-treant`、`lost-courier-horse`。
 

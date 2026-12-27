@@ -1,0 +1,376 @@
+{
+  "questId": "q4-this-side-up",
+  "title": "芬恩的箱子放反了",
+  "grade": 4,
+  "curriculum": [
+    "英 Ac-II-1",
+    "英 D-II-1"
+  ],
+  "thread": "daily",
+  "status": "published",
+  "zone": "parchment-mill",
+  "giver": "芬恩",
+  "note": "芬恩寄放了一個大木箱，上面有字，有箭頭。沒有人看得懂。凱雅說，箭頭指的那一邊，就是要放地上。",
+  "needs": [
+    "done:m4-empty-racks"
+  ],
+  "cast": {
+    "finn": "芬恩",
+    "paper-boy": "小學徒",
+    "kaya": "凱雅",
+    "mill-master": "紙坊師傅"
+  },
+  "beats": [
+    {
+      "object": "finn",
+      "at": "a01",
+      "until": "b01",
+      "objective": "芬恩指著一個大木箱又叫又跳。去看看他的箱子怎麼了"
+    },
+    {
+      "object": "finn-crate",
+      "at": "b01",
+      "until": "c01",
+      "objective": "看清楚箱子上的字和圖，弄懂芬恩在說什麼"
+    },
+    {
+      "object": "mill-master",
+      "at": "c01",
+      "objective": "隔天早上，紙坊裡到處都是箭頭。去看看師傅"
+    }
+  ],
+  "adds": [
+    {
+      "id": "finn-crate",
+      "kind": "clue",
+      "sprite": "crate",
+      "name": "芬恩的大木箱",
+      "at": [
+        12,
+        15
+      ],
+      "talk": [
+        "箱子已經放正了，箭頭指著天空。蓋子上多了一行炭筆字：「上面在上面。」",
+        "小學徒把箱子旁邊的草也畫了箭頭。草本來就是往上長的。"
+      ]
+    }
+  ],
+  "changes": [
+    {
+      "object": "finn",
+      "talk": [
+        "“This side up!” 現在整個紙坊都懂了。我的魚都站得好好的，謝謝你們！"
+      ]
+    },
+    {
+      "object": "paper-boy",
+      "talk": [
+        "“Up!” 你看，雲！“Up!” 鳥！“Up!” 你的眉毛！",
+        "“Up!” ……我不用彎腰就看得到的，都可以說。我會說海語了！"
+      ]
+    },
+    {
+      "object": "mill-master",
+      "talk": [
+        "有人在我的背上畫箭頭，畫了一整天，沒有人告訴我。……算了，留著吧。朝上，總比朝下好。"
+      ]
+    },
+    {
+      "object": "hather",
+      "talk": [
+        "我現在也懂了。雨傘就是不可以碰水。那我的湯鍋上面，到底是誰畫的雨傘？"
+      ]
+    }
+  ],
+  "nodes": {
+    "a01": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "surprised",
+      "text": "“Up! Up! Up!”",
+      "en": "Up! Up! Up!",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "narration",
+      "text": "五月二十六日，芬恩一走進晒紙場就大叫。他兩隻手往天上比，跳起來，落下去，又跳起來。晒紙場上的人全部停下手，抬起頭，往天上看。天很藍，有兩朵雲。",
+      "en": "Finn jumped and pointed. Everyone looked at the sky.",
+      "listen": "sky",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "在哪裡？在哪裡？是飛龍嗎？",
+      "en": "Where? Where? Is it a flying dragon?",
+      "listen": "flying",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "班森說他看到了，像一隻豬。大學徒說那是雲。海瑟丟下刷子就跑，去收晾著的皮，她以為要下雨了。連師傅都走到門口，用手遮著太陽，看了好久，說，那隻鳥是滿漂亮的。",
+      "en": "Benson saw a cloud. The master saw a bird.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "narration",
+      "text": "只有小龍沒有看天空。牠趴在地上，用鼻子頂著芬恩腳邊的大木箱，頂一下，聞一下，口水流到箱子上。箱子裡有一股鹹鹹的味道。芬恩看見口水，叫得更大聲了。",
+      "en": "But the dragon looked at Finn's box. It smelled good!",
+      "listen": "box",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "choice",
+      "prompt": "芬恩還在跳。你要怎麼做？",
+      "options": [
+        {
+          "text": "也跟他一起跳",
+          "next": "a07"
+        },
+        {
+          "text": "看他的手，到底在比哪裡",
+          "next": "a08"
+        }
+      ]
+    },
+    "a07": {
+      "type": "narration",
+      "text": "你跳，芬恩也跳，小學徒也跑來跳。跳了十幾下，芬恩先沒有力氣了，坐在地上喘氣，用一根手指頭指著箱子，再指著天空。你看懂了。他一直在說的，就是這個箱子。",
+      "en": "You jumped, too. Then Finn pointed at the box, and up.",
+      "next": "a09"
+    },
+    "a08": {
+      "type": "narration",
+      "text": "他的手先碰箱子，再往上比。碰箱子，往上比。每一次都一樣。大家都只看到後面那一半。你走到箱子旁邊，學他碰一下，再往上比，芬恩用力點頭，點得帽子都掉了。",
+      "en": "His hand touched the box first. Then it went up.",
+      "listen": "touched",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "determined",
+      "text": "“This side up!” 這個箱子！是我昨天早上放在這裡的！我放得好好的！",
+      "en": "This side up! I put it here yesterday. It was fine!",
+      "listen": "yesterday",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "箱子放在晒紙場的邊邊，跟凱雅一樣高。兩面有字，一面有圖。圖上畫了兩個大箭頭，箭頭底下還有一條線。現在，兩個箭頭都指著地上。凱雅站在旁邊，雙手扠腰，很有把握。",
+      "en": "There were two arrows on the box. They pointed down!",
+      "listen": "arrows",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "kaya",
+      "text": "我看過了，箭頭指著哪裡，就放哪裡。它本來指著天空，天空怎麼放？所以我幫它倒過來。",
+      "en": "The arrows pointed at the sky. We can't put it there! So I turned it over.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "她說得太有道理，昨天大家都點頭了，還有人幫她推。大學徒看見箱子上的字很好看，就抄下來貼在旁邊，請大家猜是什麼意思。猜的人很多，連晚上起來上廁所的人，都順便猜了一個。",
+      "en": "Everyone tried to guess the words.",
+      "listen": "guess",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "title": "芬恩箱子上的字",
+      "text": "（大學徒抄的，貼在箱子旁邊，請用炭筆寫。會的人請寫意思。不會的人也可以寫。）\n\n【第一面】\nTHIS SIDE UP\n旁邊有兩個大箭頭，底下畫一條線。\n凱雅猜：箭頭這一邊放地上。\n師傅猜：這是一家店的名字。兩個箭頭，是兩棵樹。\n小學徒猜：有兩個人在比賽跳高，下面那一條是繩子。左邊的那個人快要贏了。\n\n【第二面】\nKEEP DRY\n旁邊有一把打開的雨傘，傘上有三滴水。\n師傅猜：這是一朵大香菇，上面有露水。裡面一定都是香菇。\n班森猜：下雨天才可以打開箱子。現在是晴天，所以大家不要亂開。\n大學徒猜：這是一首歌的名字，旁邊畫的是歌裡面的天氣。\n海瑟猜：裡面是雨傘。這麼大一箱，可以分我一把嗎？我那一把，被驢子坐壞了。\n\n（後來有人在最下面加了一行，字很小：\n同一個箱子，同一個意思，都是在請搬的人幫忙。\n一句說「怎麼放」，一句說「怕什麼」。）\n（再下面還有一行：是誰寫的？怎麼不早說？）\n（再下面：我也是昨天晚上才想到的。班森。）",
+      "questions": [
+        {
+          "id": "q4-this-side-up-p01-1",
+          "level": "infer",
+          "prompt": "KEEP DRY 的旁邊畫了雨傘，傘上有水滴。這句話最可能是什麼意思？",
+          "choices": [
+            "裡面裝的是雨傘",
+            "不要讓箱子弄溼",
+            "要等下雨天才打開",
+            "裡面裝的是大香菇"
+          ],
+          "answer": 1,
+          "explanation": "最下面有人寫：「一句說『怎麼放』，一句說『怕什麼』。」雨傘把水擋在外面，所以這個箱子怕水，要保持乾乾的。"
+        },
+        {
+          "id": "q4-this-side-up-p01-2",
+          "level": "infer",
+          "prompt": "THIS SIDE UP 的箭頭，原來應該指著哪裡？",
+          "choices": [
+            "地上",
+            "門口",
+            "天空",
+            "旁邊的兩棵樹"
+          ],
+          "answer": 2,
+          "explanation": "這一句在說「怎麼放」。芬恩一直喊 “Up!”，手往天上比，up 就是往上，所以有箭頭的這一面，箭頭要朝上。"
+        },
+        {
+          "id": "q4-this-side-up-p01-3",
+          "level": "retrieve",
+          "prompt": "海瑟猜箱子裡面是什麼？",
+          "choices": [
+            "雨傘",
+            "小魚乾",
+            "兩棵樹",
+            "比賽用的繩子"
+          ],
+          "answer": 0,
+          "explanation": "第二面的下面寫著：「海瑟猜：裡面是雨傘。」她是看圖猜的，因為旁邊畫了一把打開的雨傘。"
+        }
+      ],
+      "next": "b04"
+    },
+    "b04": {
+      "type": "choice",
+      "prompt": "芬恩請大家幫忙。你跟大家說，這個箱子要怎麼搬？",
+      "options": [
+        {
+          "text": "轉過來，箭頭朝上，不要碰到水",
+          "next": "b05"
+        },
+        {
+          "text": "不用轉，把箭頭改畫成朝上就好",
+          "next": "b06"
+        }
+      ]
+    },
+    "b05": {
+      "type": "narration",
+      "text": "凱雅看著箭頭，看著天空，再看著箭頭，臉慢慢紅了。她小聲說，喔，是它的頭要在上面，不是要放到天上去。芬恩拍拍她的肩膀，說沒關係，上一個鎮的人，把箱子掛在樹上。",
+      "en": "\"Oh! The top goes on top,\" said Kaya.",
+      "next": "b07"
+    },
+    "b06": {
+      "type": "narration",
+      "text": "「好方法！」小學徒已經把炭筆拿出來了。芬恩抱住箱子，一直搖頭。箭頭改了，箱子裡面的東西還是倒的呀。凱雅喔了一聲，臉慢慢紅了。",
+      "en": "\"No! No!\" said Finn. \"The things inside are still upside down!\"",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "narration",
+      "text": "箱子很重。師傅抬一邊，芬恩抬一邊，叫小孩都退到架子後面去。「一，二，“Up!”」這一次，沒有人抬頭看天空了。箱子抬起來，轉了半圈，咚，箭頭指著天空。芬恩指指畫的那把雨傘，“Keep dry!”，叫小龍把箱子上的口水擦掉。",
+      "en": "The master and Finn turned the box over. One, two, up! \"Keep dry!\" said Finn to the wet dragon.",
+      "listen": "turned",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "narration",
+      "text": "芬恩拿鐵撬把蓋子打開。大家一起探頭進去看。裡面有好多層小架子，架子上站滿了小魚乾，一排一排，從頭排到尾。每一條都用頭頂著架子，尾巴翹得高高的，全部在倒立。",
+      "en": "Inside were many dried fish. They were all standing on their heads!",
+      "listen": "heads",
+      "next": "b09"
+    },
+    "b09": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "牠們在練功夫！",
+      "en": "They are doing kung fu!",
+      "next": "b10"
+    },
+    "b10": {
+      "type": "narration",
+      "text": "芬恩說，他排了一個晚上，本來每一條都抬著頭，眼睛看客人，好像在說，買我，買我。他拿起一條，把牠轉正，一放手，咚，牠又倒下去，頭朝下。站了一天一夜，已經習慣了。",
+      "en": "He turned one fish over. It fell back on its head again!",
+      "next": "b11"
+    },
+    "b11": {
+      "type": "narration",
+      "text": "不知道是誰先笑的。大學徒笑到蹲下去，班森笑到打嗝，師傅轉過去面對牆壁，肩膀抖個不停。海瑟抱著收了一半的皮，坐在地上，說她的雨傘呢？諾拉走了以後，紙坊好久沒有這麼吵了。",
+      "en": "Everyone laughed and laughed. The mill was not quiet today.",
+      "listen": "laughed",
+      "next": "b12"
+    },
+    "b12": {
+      "type": "line",
+      "speaker": "finn",
+      "expr": "excited",
+      "text": "倒立的小魚乾！別的地方沒有賣！一條兩塊錢，會倒立的，三塊！",
+      "en": "Dried fish on their heads! You can't buy this anywhere else!",
+      "listen": "buy",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "小學徒學會 “Up!” 了。他睡覺以前說了二十幾次，看到什麼都說。天花板，“Up!” 煙，“Up!” 大學徒的頭髮，“Up!” 第二天早上，你一起床，就看見枕頭上畫了一個箭頭。",
+      "en": "The boy learned a new word. He said \"Up!\" to everything.",
+      "listen": "learned",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "narration",
+      "text": "不只是枕頭。杯子有箭頭，椅子有箭頭，掃把有箭頭，湯鍋有兩個箭頭，旁邊還畫了一把傘。海瑟說，湯鍋怎麼可能不碰水。貓的背上本來也要畫，畫到一半，貓走掉了，所以牠只有一條線。",
+      "en": "There were arrows on the cups, the chairs, and the soup pot!",
+      "listen": "chairs",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "choice",
+      "prompt": "師傅站在刮紙的木架前面。他還不知道一件事。你看見了，你要怎麼辦？",
+      "options": [
+        {
+          "text": "告訴他：「師傅，你的背上……」",
+          "next": "c04"
+        },
+        {
+          "text": "先跟他說早安",
+          "next": "c05"
+        }
+      ]
+    },
+    "c04": {
+      "type": "narration",
+      "text": "你才說到「背上」，小學徒就在師傅的後面一直搖手。師傅問，背上怎麼樣？你說，背上……挺得很直。師傅很高興，說那當然，刮紙的人，背一定要直，說完，挺得更直了。",
+      "en": "\"Your back...\" you said. \"...is very straight!\" The master was pleased.",
+      "next": "c06"
+    },
+    "c05": {
+      "type": "narration",
+      "text": "「很好。」師傅說，「奇怪，今天每個人看到我都在笑。連趕驢的人都笑。我想是因為天氣好。」他轉過去拿刀子，你看見他的背，馬上咬住嘴唇，小龍咬住你的袖子。",
+      "en": "\"Everyone smiles at me today,\" he said. \"The weather must be good.\"",
+      "listen": "weather",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "narration",
+      "text": "師傅的圍裙背面，有兩個好大的箭頭，指著他的頭。箭頭底下畫了一條線。旁邊是十個歪歪的字母，全部都是大寫，其中一個寫反了：THIS SIDE UP。",
+      "en": "On his back, there were two big arrows. THIS SIDE UP!",
+      "listen": "back",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "line",
+      "speaker": "paper-boy",
+      "text": "師傅，“Up!”",
+      "en": "Master, up!",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "narration",
+      "text": "小學徒指著師傅的眉毛。眉毛真的往上跑了，兩邊都跑到額頭中間。過了一會兒，師傅把手伸到背後，摸了一摸，手指頭黑黑的。他把圍裙脫下來，攤開，從左邊看到右邊，看了很久。",
+      "en": "The master's eyebrows went up, up, up. He looked at his apron.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "mill-master",
+      "text": "……難怪到現在，都沒有人把我倒過來放。",
+      "en": "...So that's why nobody put me upside down.",
+      "next": "z01"
+    },
+    "z01": {
+      "type": "ending",
+      "endingId": "fish-on-their-heads",
+      "title": "師傅這一面朝上",
+      "entry": "芬恩的箱子畫著箭頭，凱雅以為箭頭指的那一邊要放地上，就把它倒過來。芬恩喊 “Up!”，大家都去看天空。箱子打開，小魚乾全部在倒立。小學徒學會了 up，在每樣東西上畫箭頭，連師傅的背上也有。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 16
+        }
+      ]
+    }
+  }
+}
