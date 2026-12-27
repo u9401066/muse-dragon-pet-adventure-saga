@@ -2,7 +2,10 @@
  * 六首原創循環曲的樂譜（docs/audio.md）。純資料，不碰 Web Audio。
  * 寫法：每小節用 | 分開，「音名:拍數」，r 為休止；和弦每小節一個。
  */
-export type Voice = 'lute' | 'harp' | 'organ' | 'flute' | 'drum' | 'strings' | 'reed' | 'brass';
+export type Voice = 'lute' | 'harp' | 'organ' | 'flute' | 'drum' | 'strings' | 'reed' | 'brass'
+  | 'oboe' | 'clarinet' | 'bassoon' | 'horn' | 'trumpet' | 'trombone' | 'tuba'
+  | 'violin' | 'viola' | 'cello' | 'bass' | 'pizz'
+  | 'timpani' | 'bassdrum' | 'snare' | 'triangle' | 'cymbal' | 'glockenspiel';
 export type SongName = 'road' | 'town' | 'quiet' | 'battle' | 'boss' | 'roadFull';
 /** at、len 以拍為單位，從曲首算起；pitch 為 MIDI 音高 */
 export interface Note { voice: Voice; at: number; pitch: number; len: number; vol: number }
