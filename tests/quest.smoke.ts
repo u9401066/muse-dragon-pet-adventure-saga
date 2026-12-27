@@ -212,6 +212,14 @@ test('同一個地方最多四條支線、一人一件事；出現過的不會�
   expect(side.map((q) => q.questId).filter((id) => !seen.has(id))).toEqual([]);
 }, 30_000);
 
+test('走到新的地方才下載那裡的任務：先算過一次委託，再加進同一個陣列，新的支線照樣看得到', () => {
+  const late = quests.find((q) => q.thread !== 'main' && zones.find((z) => z.id === q.zone)?.ward)!, had = quests.filter((q) => q.zone !== late.zone), p = defaultSave().progress;
+  for (const n of late.needs ?? []) if (n.startsWith('done:')) p.story[n.slice(5)] = { beat: 9, at: null, ending: 'done', turns: [] };
+  expect(onOffer(had, p).filter((q) => q.zone === late.zone)).toEqual([]);
+  had.push(...quests.filter((q) => q.zone === late.zone));
+  expect(onOffer(had, p).filter((q) => q.zone === late.zone).length).toBeGreaterThan(0);
+});
+
 describe('smoke：任務指引', () => {
   const route = (grade: number) => [...zones].sort((a, b) => Number(!!b.home) - Number(!!a.home) || Math.abs(a.grade - grade) - Math.abs(b.grade - grade) || ['first', 'winter', 'second', 'summer'].indexOf(a.term) - ['first', 'winter', 'second', 'summer'].indexOf(b.term) || (a.seq ?? 0) - (b.seq ?? 0));
   for (const [grade, places] of [[3, ['millstone', 'three-lamps-harbor']], [5, ['north-store', 'silent-granary', 'thunder-cliff']]] as const)
