@@ -54,6 +54,7 @@ Git 名稱與信箱用匿名設定；commit 用繁體中文；圖檔規格見 `d
 | 4 | 石磨鎮 `ridge/front-b`、`ridge/side-a` | 門前的樹根和樹蕨會擋住門，請往旁邊移 |
 | 5 | `ways070/01.webp`、`22.webp` | 重新看過再簽核 |
 | 6 | 手機實測裝備 | 牧羊杖、敲冰短劍、只會往前的劍：換裝、連續格擋、卸下各試一次 |
+| 7 | 國一插圖 `m7-old-pen--b01` 修改 | 人物、城牆、麥田都很好，請保留。只改遠方：現在的白一直鋪到天邊，看起來像海。文字是第三道田埂外面有**兩間屋子大的一塊**平平的白，四周釘了木樁、拉了繩子，再遠還是綠色的田 |
 
 **先不要動的檔**：`src/engine/duel.ts`、`src/ui/battle/*`、`battle.css`、`docs/battle.md`（Claude 在改真名分句念與難度）；`src/ui/world/ZoneScene.ts`、`KingdomScene.ts`（在接夜燈、水光、雲影）。
 
