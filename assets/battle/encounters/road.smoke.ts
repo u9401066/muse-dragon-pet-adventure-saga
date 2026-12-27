@@ -12,15 +12,15 @@ function journey(grade: Grade = 3) {
   watch.arrive([0, 0]);
   const step = (n: number, ground = '=', roll = 0, now = 0, stops = places) =>
     watch.advance([n, 0], ground, stops, save, foes, now, () => roll);
-  for (let n = 1; n <= 26; n++) expect(step(n)).toBeUndefined();
+  for (let n = 1; n <= 36; n++) expect(step(n)).toBeUndefined();
   return { save, step };
 }
 
 for (const grade of [3, 4, 5, 6, 7] as const) test(`${grade} 年級每種地形都有適齡對手與選擇題`, () => {
-  for (const [ground, rate] of Object.entries({ '=': .065, '.': .09, b: .075, t: .115 })) {
+  for (const ground of ['=', '.', 'b', 't']) {
     const { save, step } = journey(grade), before = structuredClone(save);
-    expect(step(27, ground, 1 - (1 - rate) ** .1 + .0001)).toBeUndefined();
-    const e = step(28, ground, 1 - (1 - rate) ** .1 - .0001)!;
+    expect(step(37, ground, .9999)).toBeUndefined();
+    const e = step(38, ground, 0)!;
     expect(e).toBeDefined();
     expect(e.foe.level).toBe(grade < 5 ? 3 : 5);
     expect(e.foe.hp).toBeLessThanOrEqual(54);
@@ -31,17 +31,25 @@ for (const grade of [3, 4, 5, 6, 7] as const) test(`${grade} 年級每種地形�
   }
 });
 
-test('保護城鎮，停步、傳送不觸發，每次相遇後需要時間和步程兩者都足夠', () => {
+test('保護城鎮，停下再久也不補抽，瞬移不算腳程', () => {
   const { step } = journey();
-  expect(step(26)).toBeUndefined();
-  expect(step(27, '=', 0, 0, [{ ...places[0]!, at: [27, 10] }])).toBeUndefined();
-  expect(step(31)).toBeUndefined();
-  expect(step(32)).toBeDefined();
-  expect(step(33, '=', 0, 36_000)).toBeUndefined();
-  const { step: again } = journey();
-  expect(again(27)).toBeDefined();
-  for (let n = 28; n <= 133; n++) expect(again(n, '=', 0, 34_999, [])).toBeUndefined();
-  expect(again(134, '=', 0, 35_000, [])).toBeDefined();
+  expect(step(36)).toBeUndefined();
+  expect(step(37, '=', 0, 0, [{ ...places[0]!, at: [37, 10] }])).toBeUndefined();
+  expect(step(41)).toBeUndefined();
+  expect(step(42)).toBeDefined();
+  for (let i = 0; i < 30; i++) expect(step(42, '=', 0, 120000)).toBeUndefined();
+  for (let n = 43; n <= 78; n++) expect(step(n, '=', 0, 121000, [])).toBeUndefined();
+  expect(step(79, '=', 0, 122000, [])).toBeDefined();
+});
+
+test('選擇影子頻率會改變保護腳程，未設定等同適中', () => {
+  for (const [rate, first] of [['rare', 68], ['normal', 37], ['often', 25]] as const) {
+    const save = defaultSave('旅人', 3), w = new RoadWatch();
+    Object.assign(save.settings, {encounterRate:rate});
+    w.arrive([0,0]);
+    for(let i=1;i<first;i++) expect(w.advance([i,0],'=',[],save,foes,i*600,()=>0)).toBeUndefined();
+    expect(w.advance([first,0],'=',[],save,foes,first*600,()=>0)).toBeDefined();
+  }
 });
 
 test('站前、島心、岔路與故事點安全，兩站中間仍可遇見影子', () => {
@@ -54,22 +62,22 @@ test('站前、島心、岔路與故事點安全，兩站中間仍可遇見影�
   expect(sheltered([20, 0], pair)).toBe(false);
   const { save, step } = journey();
   save.settings.encounters = false;
-  expect(step(27)).toBeUndefined();
+  expect(step(37)).toBeUndefined();
   save.settings.encounters = true;
-  expect(step(28)).toBeDefined();
+  expect(step(38)).toBeDefined();
 });
 
 test('未孵化及低年級不遇敵，已復名的對手也不可超過年級', () => {
-  expect(journey(2).step(27)).toBeUndefined();
+  expect(journey(2).step(37)).toBeUndefined();
   const { step, save } = journey();
   save.dragon.stage = 'egg';
-  expect(step(27)).toBeUndefined();
+  expect(step(37)).toBeUndefined();
   save.dragon.stage = 'hatchling';
   save.progress.restored.push('prow-siren');
-  expect(step(28, 'b')?.foe.id).toBe('parchment-wyvern');
+  expect(step(38, 'b')?.foe.id).toBe('parchment-wyvern');
   const high = journey(5);
   high.save.progress.restored.push('prow-siren', 'loose-page', 'grain-measure');
-  const sea = high.step(27, 'b')!;
+  const sea = high.step(37, 'b')!;
   expect(sea.foe.id).toBe('prow-siren');
   expect(sea.maxDifficulty).toBe(3);
 });
@@ -80,7 +88,7 @@ test('陸路每輪四種氣息，先碰平常練得少的，不會因為某種�
   for (const p of Object.values(save.progress.subjects)) p.answered = 25;
   save.progress.subjects.social.answered = 1;
   const before = structuredClone(save);
-  expect(step(27, '=', 0, 0, [])?.foe.kind).toBe('relic');
+  expect(step(37, '=', 0, 0, [])?.foe.kind).toBe('relic');
   const road = new RoadWatch();
   road.arrive([0, 0]);
   const kinds = [];
@@ -88,8 +96,8 @@ test('陸路每輪四種氣息，先碰平常練得少的，不會因為某種�
     const hit = road.advance([i, 0], '=', [], save, foes, 500 * i, () => 0);
     if (hit) kinds.push(hit.foe.kind);
   }
-  expect(kinds).toHaveLength(12);
-  for (let i = 0; i < 12; i += 4) expect(kinds.slice(i, i + 4).sort()).toEqual(['paper', 'relic', 'stone', 'wild']);
+  expect(kinds).toHaveLength(32);
+  for (let i = 0; i < 32; i += 4) expect(kinds.slice(i, i + 4).sort()).toEqual(['paper', 'relic', 'stone', 'wild']);
   expect(save).toEqual(before);
 });
 
@@ -115,6 +123,6 @@ test('五境沿路走，離開保護區後確實有遇敵機會，不會整條�
       }
     }
     expect(hits, region.id).toBeGreaterThan(0);
-    expect(hits, region.id).toBeLessThanOrEqual(6);
+    expect(hits, region.id).toBeLessThanOrEqual(Math.floor(frame * .05 / 20) + 1);
   }
 });
