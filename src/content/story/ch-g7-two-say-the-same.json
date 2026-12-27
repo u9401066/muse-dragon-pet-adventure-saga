@@ -221,7 +221,7 @@
     "a22": {
       "type": "line",
       "speaker": "waiting-man",
-      "text": "牠找的是名字。我沒有，牠就走過去了。",
+      "text": "它找的是名字。我沒有，它就走過去了。",
       "en": "It looks for names. I haven't got one, so it walks past me.",
       "next": "a23"
     },
@@ -310,8 +310,8 @@
     },
     "a30": {
       "type": "narration",
-      "text": "最後那兩百步，沒有人記得地上有什麼。身上那條繩子綁著八個人，不能解。大家把自己的腰帶、圍裙和芬恩的圍巾接成一條，一頭綁在桌腳上，一頭接在你們的繩子後面，才往前走。",
-      "en": "Nobody remembers the last two hundred steps. You can't take off the rope that holds the eight of you. So you tie your belts, Bart's apron and Finn's scarf together. One end goes on the table, and the other on your rope.",
+      "text": "最後那兩百步，沒有人記得地上有什麼。身上那條繩子綁著八個人，不能解。芬恩把圍巾解下來，綁在桌腳上，這樣你們回頭，遠遠就認得出那張桌子。",
+      "en": "Nobody remembers the last two hundred steps. You can't take off the rope that holds the eight of you. So Finn takes off his scarf and ties it to a leg of the table. When you look back, you will know the table by its scarf.",
       "next": "a31"
     },
     "a31": {

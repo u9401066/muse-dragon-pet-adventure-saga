@@ -13,6 +13,7 @@ import { completedOf, freshIn, gateHint, grow, viewOf, type Aims } from './aims.
 import { crops, folkAt, plotAt, FAR, foes, kingdom, mistOf, quests, traceFiles } from './content.ts';
 import { plotSprites } from '../engine/plots.ts';
 import { gateOf, home, START, type Overlay } from './flow.ts';
+import { still } from './motion.ts';
 import { needPacks, zonePacks } from './packs.ts';
 import { markObject, marksIn, realm, roadsAt, talesIn, roadPages } from './realm.ts';
 import type { Notice } from './useNotice.ts';
@@ -188,9 +189,9 @@ export function useTravel({ walk, shelf: { book, act }, notice: { tell, ready, w
   useEffect(() => () => world?.zoneScene.stopWalk(), [world, where, aims?.guide, overlay]);
   /** 沿著大道自動走過去；搖桿一推就停 */
   const walkTo = (to: readonly [number, number]) => { if (!world!.kingdomScene.walkTo(to)) tell('這裡沒有路通往那邊'); };
+  // 在設定裡改了「減少動態」：關掉面板以後，地圖照新的設定重畫。要排在出發前面，重畫會清掉路線
+  useEffect(() => { if (!free) return; if (where === 'zone') world?.zoneScene.redraw(still()); else if (world?.stale && land.current) goKingdom(); }, [free]);
   useEffect(() => { const to = bound.current; if (free && to && where === 'kingdom') { bound.current = null; walkTo(to); } }, [free, where]);
-  // 在設定裡改了「減少動態」：關掉面板以後，地圖照新的設定重畫
-  useEffect(() => { if (free && world?.stale) { if (where === 'zone') goZone(zone, world.zoneScene.where); else if (land.current) goKingdom(); } }, [free]);
   useEffect(() => { const id = errand.current; if (free && id) { errand.current = null; world!.zoneScene.guideTo(id, true); } }, [free]);
 
   return {

@@ -22,6 +22,7 @@ import { Recall, Write } from './Coda.tsx';
 import { Face } from './Face.tsx';
 import { flourish, handOf, printed, type Hand, type Ink } from './hand.ts';
 import { Leave } from './Leave.tsx';
+import { glide } from './motion.ts';
 import { Veil } from './Veil.tsx';
 import { Remark } from './Notes.tsx';
 import { TowerReply } from '../../assets/battle/masters/TowerReply.tsx';
@@ -160,7 +161,7 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node: 
   const code = faceOf(node.speaker, cast);
   const thinking = (code === 'maree' || code === 'rhodes') && !node.unmoved && solved.length > 0;
   const expression = thinking ? (left === 0 ? 'exposed' : 'weary') : 'neutral';
-  const pick = (i: number) => { setSays(null); setClaim(i === claim ? null : i); if (i !== claim) requestAnimationFrame(() => records.current?.scrollIntoView({ block: 'start', behavior: 'smooth' })); };
+  const pick = (i: number) => { setSays(null); setClaim(i === claim ? null : i); if (i !== claim) requestAnimationFrame(() => records.current?.scrollIntoView({ block: 'start', behavior: glide() })); };
   const show = (id: string) => {
     if (claim === null) { setSays({ hit: false, text: `先從上面點一句${name}說的話，再拿這張紀錄來比。` }); return; }
     const c = node.claims[claim]!, hit = c.evidence === id;
@@ -169,7 +170,7 @@ function Testimony({ node, cast, back, onDone }: { back: React.ReactNode; node: 
     // 每試錯兩次，就把一句沒有問題的話劃掉
     else if (++misses.current % 2 === 0) { setFine([...fine, claim]); setClaim(null); setSays({ hit, text: '這句話和紀錄一樣，沒有說錯，已經幫你劃掉了。換一句看看。' }); }
     else { setClaim(null); setSays({ hit, text: '這句話和紀錄沒有衝突。換一句看看。' }); }
-    top.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    top.current?.scrollIntoView({ block: 'start', behavior: glide() });
   };
   return (
     <section className="sheet testify">

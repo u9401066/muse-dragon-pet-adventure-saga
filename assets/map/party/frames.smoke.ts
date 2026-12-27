@@ -1,6 +1,7 @@
 import { expect, test } from 'bun:test';
 import { readFileSync } from 'node:fs';
 import { cycles } from './frames/files.ts';
+import { setStill } from '../../../src/ui/motion.ts';
 import { bounds, columns, count, drawRoadFrame, prepare, size } from './frames/play.ts';
 
 test('四套穿戴和兩種龍各有三面八格透明原圖，裁切框保留腳點', () => {
@@ -36,4 +37,16 @@ test('實際起步才讀取該面一次，缺檔、錯誤尺寸或龍蛋不會�
     expect(step()).toBe(false);
   }
   expect(calls).toEqual([cycles.dragon![1],cycles.sylvie![1]]);
+});
+
+test('一律減少動態時不下載，中途改回來，下一步就去抓原畫', () => {
+  const calls: string[] = [], standing = {} as HTMLCanvasElement;
+  const step = () => drawRoadFrame({} as CanvasRenderingContext2D,standing,20,50,1);
+  try {
+    setStill(true);
+    prepare(standing,'sylvie','-side',url => { calls.push(url); return new Promise(() => {}); }, () => {});
+    expect([step(),calls.length]).toEqual([false,0]);
+    setStill(false);
+    expect([step(),calls]).toEqual([false,[cycles.sylvie![1]]]);
+  } finally { setStill(false); }
 });

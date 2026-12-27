@@ -40,7 +40,6 @@ function draw(source: HTMLImageElement, actor: string, paint: Attach): Cell {
 
 /** 各方向獨立完成，網路慢或單張缺圖時保留原步態。舊存檔的圖不會寫到新的立牌上。 */
 export function prepare(standing: HTMLCanvasElement, actor: string, face: View, read: Read, attach: Attach) {
-  if (still()) return;
   const file = cycles[actor]?.[face === '' ? 0 : face === '-side' ? 1 : 2];
   if (!file) return;
   const pose: Pose = {};
@@ -53,7 +52,9 @@ export function prepare(standing: HTMLCanvasElement, actor: string, face: View, 
   poses.set(standing,pose);
 }
 
+/** 減少動態時不下載；中途改回來，下一次起步就會去抓 */
 function ready(standing: CanvasImageSource) {
+  if (still()) return undefined;
   const pose = poses.get(standing);
   if (pose?.fetch) { pose.fetch(); delete pose.fetch; }
   if (pose?.paint) {

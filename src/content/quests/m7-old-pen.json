@@ -215,16 +215,16 @@
     },
     "b02": {
       "type": "narration",
-      "text": "第三道田埂外面，少了一塊。大概兩間屋子那麼大，白得很平，像一張畫有一塊還沒有畫。上個星期它自己白掉的，不會走，也不會長大。種田的人在四周釘了木樁，拉了繩子。",
-      "en": "Outside the third path, a piece is missing. It's as big as two houses, flat and white, like an empty place in a drawing. It turned white by itself last week. It doesn't move, and it doesn't grow. The farmers have put posts and a rope around it.",
+      "text": "第三道田埂外面，少了一塊。大概兩間屋子那麼大，白得很平，像一張畫，漏了一塊沒有畫。上個星期它自己白掉的，到今天沒有動，也沒有變大。種田的人在四周釘了木樁，拉了繩子。",
+      "en": "Outside the third path, a piece is missing. It's as big as two houses, flat and white, like an empty place in a drawing. It turned white by itself last week. Since then it hasn't moved, and it hasn't grown. The farmers have put posts and a rope around it.",
       "listen": "flat",
       "next": "b03"
     },
     "b03": {
       "type": "line",
       "speaker": "dragon",
-      "text": "田埂上有一隻牛。牠一半在吃草，另外一半……沒事，牠走出來了，牠有四隻腳。",
-      "en": "There's a cow on the path. Half of it's eating grass, and the other half... Oh, good. It's walked out. It's got four legs.",
+      "text": "有一隻牛鑽到繩子裡面去了。只剩下屁股在外面……沒事，牠退出來了，牠有四隻腳。",
+      "en": "A cow has gone under the rope! I can only see its back half... Oh, good. It's come out again. It's got four legs.",
       "next": "b04"
     },
     "b04": {
@@ -390,8 +390,8 @@
     "b14": {
       "type": "line",
       "speaker": "cyrus",
-      "text": "你們的辦法，我想過了，是行得通的。……可是會很累，也不一定寫得完。我那一本，從頭來過，本來要抄到十一月。明天起，書塔四十個學徒全部坐下來一起抄，一個字一個字，念懂了才寫。三個月就夠。八月三十一日以前，我會有一本全對的。",
-      "en": "I've thought about your way, and it can work. But it will wear you out, and you may not finish. My book had to start again, and it was going to take until November. From tomorrow all forty pupils will copy it together, and they'll copy nothing they don't understand. Three months will be enough. Before the thirty-first of August I'll have a whole book, with no mistakes in it.",
+      "text": "你們的辦法，我想過了，是行得通的。……可是會很累，也不一定寫得完。我那本書，又從頭抄起了。照原來的算法，要抄到十一月。明天起，書塔四十個學徒全部坐下來一起抄，一個字一個字，念懂了才寫。三個月就夠。八月三十一日以前，我會有一本全對的。",
+      "en": "I've thought about your way, and it can work. But it will wear you out, and you may not finish. I had to start my book all over again, and it was going to take me until November. From tomorrow all forty pupils will copy it together, and they'll copy nothing they don't understand. Three months will be enough. Before the thirty-first of August I'll have a whole book, with no mistakes in it.",
       "next": "b15"
     },
     "b15": {

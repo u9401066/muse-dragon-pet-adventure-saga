@@ -9,6 +9,8 @@ mark();
 export const always = (): boolean => less;
 /** 現在要不要減少動態。網頁、地圖、長路與戰鬥都問這裡 */
 export const still = (): boolean => less || (typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+/** 頁面自己捲動時要不要滑過去 */
+export const glide = (): ScrollBehavior => (still() ? 'auto' : 'smooth');
 export function setStill(on: boolean): boolean {
   less = on; mark();
   try { localStorage.setItem(KEY, on ? '1' : '0'); return true; } catch { return false; }

@@ -638,8 +638,8 @@
     },
     "b13a": {
       "type": "narration",
-      "text": "康拉一邊洗碗一邊說，書塔這次抄回九千一百二十個人的名字，老師一個晚上自己核對兩百個。芬恩借了你的筆，在桌角算。四十五個晚上是九千，還剩一百二十個，要再加一個晚上。他吹了一聲口哨，說四十六個晚上，一天也沒有休息。",
-      "en": "The Book Tower copied 9,120 names, says Conrad, and his teacher checked two hundred a night. Finn borrows your pen. Forty-five nights make nine thousand. The last hundred and twenty take one more night. He whistles.",
+      "text": "巴特問康拉，書塔這次抄回多少名字。康拉低著頭洗碗，說九千一百二十個，老師自己核對，一個晚上兩百個。芬恩借了你的筆，在桌角算。四十五個晚上是九千，還剩一百二十個，要再加一個晚上。他吹了一聲口哨，說四十六個晚上，一天也沒有休息。",
+      "en": "Bart asks how many names the Book Tower has copied. \"9,120,\" says Conrad over the dishes. \"My teacher checks two hundred a night.\" Finn borrows your pen. In forty-five nights, that is nine thousand. The last hundred and twenty take one more night. He whistles.",
       "next": "b13b"
     },
     "b13b": {

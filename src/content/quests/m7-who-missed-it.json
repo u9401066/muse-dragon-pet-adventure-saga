@@ -193,7 +193,7 @@
     "a31": {
       "type": "narration",
       "text": "正中間寫的是灰渡那幾天，一人補一段，字跡都不一樣。一月六日有了，七日有了，八日開始用船，九日，十日，十一日，都有了。可是七日和八日中間空著一行，剛好一行。",
-      "en": "In the middle are those days in Greyford. Each part is in a different hand. All the days are there. But between the seventh and the eighth, one line is empty.",
+      "en": "In the middle is the story of Greyford, day by day. Each part is in a different hand. All the days are there. But between the seventh and the eighth, one line is empty.",
       "next": "a32"
     },
     "a32": {
@@ -206,14 +206,14 @@
     "a33": {
       "type": "line",
       "speaker": "bread-girl",
-      "text": "後來呢？信有沒有送到？要寫啊，不然後面的人看不懂。我們為什麼等了那麼久？",
-      "en": "And then? Did the letter get here? We have to write it. If we don't, nobody will understand. Why did we wait so long?",
+      "text": "後來呢？信不是送到了嗎？那我們為什麼還等那麼久？要寫啊，不然後面的人看不懂。",
+      "en": "And then? The letter got here, didn't it? So why did we wait so long? We have to write it. If we don't, nobody will understand.",
       "next": "a34"
     },
     "a34": {
       "type": "narration",
-      "text": "埃德搖搖頭。珂拉也搖搖頭。灰渡的人都在這裡了，信送出去以後的事，在河那一邊的人，沒有一個知道。大家看來看去，屋子裡慢慢安靜了。",
-      "en": "Edd shakes his head. So does Cora. All the people from Greyford are here, but nobody on that side of the river knows what happened to the letter. The room becomes quiet.",
+      "text": "埃德搖搖頭。珂拉也搖搖頭。灰渡的人都在這裡了，信送到以後的事，在河那一邊的人，沒有一個知道。大家看來看去，屋子裡慢慢安靜了。",
+      "en": "Edd shakes his head. So does Cora. All the people from Greyford are here, but nobody on that side of the river knows what happened after the letter got here. The room becomes quiet.",
       "next": "a35"
     },
     "a35": {

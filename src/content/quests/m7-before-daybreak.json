@@ -501,13 +501,13 @@
     "b12": {
       "type": "tale",
       "title": "羅德念火字邊的人",
-      "text": "船去了，又回來。有人從後面走過來，走得很重。\n\n羅德站到你面前，伸出手。他沒有說話，手上沒有戴手套，手掌黑黑的，今天下午他在渡口的柱子上貼了好久。你把簿子交給他。他翻到火字邊的那一疊，把簿子拿得很遠，他老花了，又不肯說。\n\n「燁利。燁娜。」\n\n麵包店的兩盞燈走出來，一盞沾著白白的東西，是麵粉，另一盞伸過去，替它拍了拍。\n\n「燁安。」\n\n炘妮兩手插腰。「船上沒有老鼠！」她說，「我找了一個晚上！」那盞燈抖個不停，她看了一下，才看出來，他在笑。她罵不下去了，用手背壓著嘴巴，壓了很久。\n\n「炳恩。炳娜。」炳恩那盞燈有一邊高，他是故意的。大家說他的兒子提諾還在，會寫信給他。「炘達。」炘達是燒窯的裡面唯一怕燙的，大家都笑他，叫他吹氣，他吹了三十年。\n\n「炯恩，炯特。煒恩，煒娜。燦德，燦莎。」\n\n羅德念名字，像在操場上點名，一個一個都很響。念完一個，他等，等到燈熄了才念下一個。每一個他都等。哈根從前跟過他二十年，說元帥點名從來不等人的。\n\n拉斯在旁邊說，燦德和燦莎那年冬天每天推一車熱磚頭上坡，給老人家放在腳邊。推到第五天，手推車的輪子掉了，他們就用抱的。",
+      "text": "船去了，又回來。船長把簿子放回你手上。有人從後面走過來，走得很重。\n\n羅德站到你面前，伸出手。他沒有說話，手上沒有戴手套，手掌黑黑的，今天下午他在渡口的柱子上貼了好久。你把簿子交給他。他翻到火字邊的那一疊，把簿子拿得很遠，他老花了，又不肯說。\n\n「燁利。燁娜。」\n\n麵包店的兩盞燈走出來，一盞沾著白白的東西，是麵粉，另一盞伸過去，替它拍了拍。\n\n「燁安。」\n\n炘妮兩手插腰。「船上沒有老鼠！」她說，「我找了一個晚上！」那盞燈抖個不停，她看了一下，才看出來，他在笑。她罵不下去了，用手背壓著嘴巴，壓了很久。\n\n「炳恩。炳娜。」炳恩那盞燈有一邊高，他是故意的。大家說他的兒子提諾還在，會寫信給他。「炘達。」炘達是燒窯的裡面唯一怕燙的，大家都笑他，叫他吹氣，他吹了三十年。\n\n「炯恩，炯特。煒恩，煒娜。燦德，燦莎。」\n\n羅德念名字，像在操場上點名，一個一個都很響。念完一個，他等，等到燈熄了才念下一個。每一個他都等。哈根從前跟過他二十年，說元帥點名從來不等人的。\n\n拉斯在旁邊說，燦德和燦莎那年冬天每天推一車熱磚頭上坡，給老人家放在腳邊。推到第五天，手推車的輪子掉了，他們就用抱的。",
       "next": "b13"
     },
     "b12k": {
       "type": "narration",
-      "text": "船去了，又回來。羅德走過來，站到你面前，伸出手。他手上沒有戴手套，手掌黑黑的，今天下午他在渡口的柱子上貼了好久。你把簿子交給他。他念一個，等一個，等到燈熄了，才念下一個。",
-      "en": "The boat went away and came back. Rhodes stood in front of you and held out his bare hand. It was black from the ferry post. You gave him the book. He read one name, waited until its lamp went out, and only then read the next.",
+      "text": "船去了，又回來。船長把簿子放回你手上。羅德走過來，站到你面前，伸出手。他手上沒有戴手套，手掌黑黑的，今天下午他在渡口的柱子上貼了好久。你把簿子交給他。他念名字像在操場上點名，一個一個都很響。念完一個，他等，等到燈熄了，才念下一個。",
+      "en": "The boat went away and came back. The captain put the book back in your hands. Then Rhodes stood in front of you and held out his bare hand. It was black from the ferry post. You gave him the book. He read the names in a loud, clear voice, as if he were calling soldiers. After each one he waited until the lamp went out, and only then read the next.",
       "next": "b13"
     },
     "b13": {
@@ -532,8 +532,8 @@
     },
     "b15k": {
       "type": "narration",
-      "text": "最薄的那一疊，只剩下最後幾個名字。佩格說她來。她住坡上，這些人的門她每天經過。羅德把簿子交給她，退到旁邊去。",
-      "en": "Only a few names were left in the thinnest pile. \"Let me,\" said Peg. She lived on the hill and walked past those doors every day. Rhodes gave her the book and stepped back.",
+      "text": "最薄的那一疊，前面的你都念過了，只剩下最後幾個。佩格說她來，她住坡上，這些人的門她每天經過。羅德把簿子交給她，退到旁邊去。",
+      "en": "You had already read most of the thinnest pile, and only a few names were left. \"Let me,\" said Peg. She lived on the hill and walked past those doors every day. Rhodes gave her the book and stepped back.",
       "next": "b16"
     },
     "b16": {
@@ -752,15 +752,15 @@
     },
     "v01": {
       "type": "narration",
-      "text": "四十三個碗在石階上排成一排，炘妮一個一個放麵包。放到伯恩那一碗，她停下來。林妮昨天說過，他在白石頭那邊等，大家一忙就忘了。他在界石外面站了一整夜，天亮了才有人去叫他。",
-      "en": "Forty-three bowls stood in a row on the steps, and Shinny put bread in each one. At Bern's bowl, she stopped. Linnie had told them he was waiting there, but everyone forgot. He had stood outside the boundary stone all night.",
+      "text": "四十三個碗在石階上排成一排，炘妮一個一個放麵包。放到伯恩那一碗，她停下來。林妮昨天說過，他在界石外面等。大家一忙，就忘了。他在那裡站了一整夜，天亮了才有人去叫他。",
+      "en": "Forty-three bowls stood in a row on the steps, and Shinny put bread in each one. At Bern's bowl, she stopped. Linnie had told them he was waiting outside the boundary stone, but they were busy, and everyone forgot. He had stood there all night.",
       "next": "v02"
     },
     "v02": {
       "type": "line",
       "speaker": "grinder-grey",
-      "text": "跟我那次一樣。我把船屋的門關起來，也沒有人知道我在裡面。",
-      "en": "\"It was the same with me,\" said Gray. \"I closed the boathouse door, and nobody knew that I was in there.\"",
+      "text": "跟我那次差不多。我把船屋的門關起來，也是等了好久，才有人想到我。",
+      "en": "\"It was a bit like that with me,\" said Gray. \"I closed the boathouse door, and it was a long time before anyone thought of me.\"",
       "next": "v03"
     },
     "v03": {

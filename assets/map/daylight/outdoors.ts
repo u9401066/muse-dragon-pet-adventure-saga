@@ -34,6 +34,8 @@ export class Outdoors {
   private pools = new Map<Image, Image | undefined>();
   /** 支援 WebGL 時由這裡算燈光；沒有就照舊用小畫布挖洞 */
   private rich: NightLight | null;
+  /** 上一格是不是華麗版。換了版本，小畫布上的洞也要跟著換 */
+  private wasRich = false;
   /** 誰會被路燈照出影子 */
   bodies: readonly Image[] = [];
 
@@ -109,6 +111,8 @@ export class Outdoors {
     const fresh = this.sky.refresh(hour);
     const { lamps, night, dawn, dusk } = this.sky.light;
     const rich = this.rich?.on ? this.rich : null, dim = night + dawn + dusk > 0;
+    const swapped = !!rich !== this.wasRich;
+    this.wasRich = !!rich;
     this.tint.setVisible(dim && !rich).setPosition(cam.width / 2, cam.height / 2)
       .setDisplaySize(cam.width / cam.zoom + 2, cam.height / cam.zoom + 2);
     this.torch.setPosition(party.x, party.y - 19).setAlpha(night * (rich ? .12 : .25));
@@ -116,7 +120,7 @@ export class Outdoors {
     // 讓隊伍周圍保有原圖對比。鏡頭跟上後，走路也不重畫這張小圖。
     const w = cam.width / cam.zoom, h = cam.height / cam.zoom, view = cam.worldView;
     const x = party.x - view.x, y = party.y - view.y - 19;
-    if (fresh || (night > 0 && (this.stations?.moved(view.x, view.y) || w !== this.last.w || h !== this.last.h ||
+    if (fresh || swapped || (night > 0 && (this.stations?.moved(view.x, view.y) || w !== this.last.w || h !== this.last.h ||
         Math.abs(x - this.last.x) > 8 || Math.abs(y - this.last.y) > 8))) {
       this.last = { x, y, w, h };
       const g = this.frame.getContext('2d')!, size = this.frame.width;

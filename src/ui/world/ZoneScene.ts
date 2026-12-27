@@ -567,11 +567,21 @@ export class ZoneScene extends Phaser.Scene {
     });
   }
 
+  /** 「減少動態」改過了：照新的設定重畫，人留在原地，在屋裡的還在屋裡 */
+  redraw(still: boolean): void {
+    if (!this.ready || this.passing || this.d.still === still) return;
+    this.d = { ...this.d, still };
+    // 正在開門：門開了自然照新的設定畫
+    if (this.busy) return;
+    this.passing = true;
+    this.scene.restart({ ...this.d, back: true, quiet: true, at: [this.party.x, this.party.y] } satisfies ZoneInit);
+  }
+
   /** 街上交任務只替換有變化的物件，保留鏡頭、隊伍、行走中的鎮民與探索霧。 */
   refresh(now: Town): void {
     if (now.zone.id !== this.d.zone.id) return;
     // 正在開門或換場：先記著，畫面好了再換，不能丟掉
-    if (!this.ready || this.busy) { this.owed = now; return; }
+    if (!this.ready || this.busy || this.passing) { this.owed = now; return; }
     const { zone, completed, fresh, calmed } = now;
     if (this.d.room) {
       this.passing = true;
@@ -735,6 +745,8 @@ export class ZoneScene extends Phaser.Scene {
     if (!this.ready || this.busy || hold.on || !(any || this.pins.some(p => p.id === id && p.kind !== 'open' && !p.shy))) return;
     this.inspection.clear();
     this.any = any;
+    // 正要重畫：畫好了再出發
+    if (this.passing) { this.wanted = id; return; }
     const object = this.map.objects.find(o => o.id === id);
     const room = this.d.zone.rooms?.find(r => r.objects.some(o => o.id === id));
     // 跨房間一次只到門口，進出後依眼前的地圖重新計算。
