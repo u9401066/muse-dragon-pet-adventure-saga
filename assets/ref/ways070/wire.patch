@@ -1,5 +1,5 @@
 diff --git a/scripts/art-packs.ts b/scripts/art-packs.ts
-index 717fa491..36832845 100644
+index 3ad290e7..953d92dc 100644
 --- a/scripts/art-packs.ts
 +++ b/scripts/art-packs.ts
 @@ -1,2 +1,3 @@
@@ -223,11 +223,11 @@ index 9f6a485a..f508059e 100644
  interface Fixture { /** 地圖物件的立牌（world/props.ts） */ sheet?: Sheet; key: string; url: string; x: number; y: number; /** 指定寬度；沒有時照門的高度換算 */ width?: number; label?: () => string; main?: boolean; resident?: boolean; gate?: Gate; /** 觀察牌：幾公尺高，null 是裱在木牌上。前面的樹要讓開 */ tall?: number | null }
  interface Landmark { court?: ReturnType<typeof terrace>; parts: Phaser.GameObjects.GameObject[]; img: Image; shade?: Image; name?: Phaser.GameObjects.Text; rise: number }
 diff --git a/tests/wayside.smoke.ts b/tests/wayside.smoke.ts
-index 5f229b5e..a2718b44 100644
+index 48de042c..187c8816 100644
 --- a/tests/wayside.smoke.ts
 +++ b/tests/wayside.smoke.ts
-@@ -43,2 +43,31 @@ test('牌子上不寫臺灣的真實地名，留給手札小註', () => {
-   for (const w of waysides) { expect(w.look + w.name).not.toMatch(/臺灣|玉山|高雄|茂林|嘉義|雲林|臺南|宜蘭|龜山|新竹|淡水/); expect(w.note).toMatch(/臺灣|玉山|宜蘭|南亞夜鷹/); }
+@@ -46,2 +46,31 @@ test('牌子上不寫臺灣的真實地名，留給手札小註', () => {
+   expect(waysides.filter((w) => /臺灣|玉山|宜蘭|南亞夜鷹/.test(w.note)).length).toBeGreaterThanOrEqual(14);
  });
 +
 +import { visits } from '../assets/maps/ways070/visits.ts';
