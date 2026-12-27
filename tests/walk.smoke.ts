@@ -52,7 +52,7 @@ describe('面板', () => {
     for (const p of ids) { expect(tabsOf(p, { alone: false, early: false, town: true }).length).toBe(PANELS[p].tabs.length); for (const [id] of PANELS[p].tabs) expect(panelOf(id)).toBe(p); }
   });
   test('還沒遇見、還去不了的不洩漏；每個面板至少剩一頁', () => {
-    expect(names('mates', { alone: true, early: true, town: true })).toEqual(['狀態', '技能樹']);
+    expect(names('mates', { alone: true, early: true, town: true })).toEqual(['狀態']);
     expect(names('atlas', { alone: false, early: true, town: true })).toEqual(['小鎮圖']);
     expect(names('atlas', { alone: false, early: false, town: false })).toEqual(['全圖']);
     for (const alone of [true, false]) for (const early of [true, false]) for (const town of [true, false]) for (const p of ids) expect(names(p, { alone, early, town }).length).toBeGreaterThan(0);

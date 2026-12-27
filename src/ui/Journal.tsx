@@ -26,6 +26,7 @@ import { walked } from './road/walk.ts';
 import { Page, Reading } from './StoryPanel.tsx';
 import { Jumps } from './Ribbon.tsx';
 import { type Lead, Tasks } from './Tasks.tsx';
+import { missedCount } from './pages.ts';
 import { voice } from './voice.ts';
 import { memory } from './knight.ts';
 import { SeaShelf } from './SeaCard.tsx';
@@ -104,7 +105,7 @@ export function Journal({ head, tab, here, onGo, save, onLead, onAnswer, onDicta
 /** 接在「練習」下面：寫錯的題 */
 export function Missed({ save }: { save: SaveData }) {
   const missed = practiceSet(missedIn(save.progress.wrongBook));
-  return <><h3 id="to-missed">寫錯的題{missed.length > 0 && <small>　{missed.length} 題</small>}</h3>
+  return <><h3 id="to-missed">寫錯的題{missedCount(save) > 0 && <small>　{missed.length} 題</small>}</h3>
     {missed.length === 0 ? <p>第一頁寫著：「錯了，就寫下來。」後面的羊皮紙還是空白的。</p> : <>
       <p className="soft">再遇到同一題並答對，這一條就會劃掉。過幾天，它會換個樣子再來找你。</p>
       {missed.map((q) => <article key={q.id}><p>{gentleText(q.prompt)}</p><p><b>{gentleText(q.right)}</b></p><p className="soft">{gentleText(q.explanation)}</p></article>)}</>}</>;

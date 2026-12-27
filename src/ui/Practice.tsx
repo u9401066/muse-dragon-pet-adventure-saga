@@ -11,8 +11,9 @@ import { mix } from '../engine/steady.ts';
 import { Leave } from './Leave.tsx';
 import type { SaveData, Subject } from '../save/types.ts';
 import { sound } from './audio.ts';
-import { handRound, handUnits, missedIn, practiceQuestions, type Source } from './content.ts';
+import { handRound, handUnits, practiceQuestions, type Source } from './content.ts';
 import { Hands } from './Hands.tsx';
+import { missedCount } from './pages.ts';
 import { bankOf, needPacks } from './packs.ts';
 import { Ask } from './Ask.tsx';
 import { Choices, useShuffled } from './Quiz.tsx';
@@ -55,7 +56,7 @@ export function Practice({ head, below, save, onAnswer, onClose }: { /** 從手�
   return (
     <section className="sheet practice">
       {head ?? <h2>學科練習</h2>}
-      {head && <Jumps list={[['pick', '自己挑題目', 0], ['missed', '寫錯的題', save ? practiceSet(missedIn(save.progress.wrongBook)).length : 0]]} />}
+      {head && <Jumps list={[['pick', '自己挑題目', 0], ['missed', '寫錯的題', missedCount(save)]]} />}
       <div className="scroll">
         {head && <h3 id="to-pick">自己挑題目</h3>}
         <p className="soft">一次十題，不計時，答完馬上看解說。{save ? '練習不會得到經驗和金幣，答錯的題目會記進手札。' : '從封面進來的練習不會留下紀錄。'}</p>

@@ -3,6 +3,7 @@ import { REGALIA, regaliaTrial } from '../engine/regalia.ts';
 import { chapters as listed, roadTales } from '../content/catalog.ts';
 import findJson from '../content/finds.json';
 import foeJson from '../content/foes.json';
+import firstJson from '../content/first-fight.json';
 import overheardJson from '../content/overheard.json';
 import habitJson from '../content/habits.json';
 import { overheardFileSchema } from '../content/overheard.ts';
@@ -16,7 +17,7 @@ import kingdomJson from '../content/maps/kingdom.json';
 import terrainJson from '../content/maps/kingdom-terrain.json';
 import { files as zoneFiles } from '../content/maps/index.ts';
 import type { Pack } from '../content/pack.ts';
-import { type FolkFile, folkFileSchema, findFileSchema, habitFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, plotFileSchema, stoneFileSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Crop, type Plot, type Stone, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type Remark, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
+import { firstFightSchema, type FolkFile, folkFileSchema, findFileSchema, habitFileSchema, foeFileSchema, haggleFileSchema, heardFileSchema, heartFileSchema, isSea, itemFileSchema, kingdomSchema, plotFileSchema, stoneFileSchema, questionFileSchema, questSchema, readingSchema, ROAD_STOPS, roadTaleSchema, setFileSchema, shopFileSchema, storyChapterSchema, traceFileSchema, terrainSchema, zoneSchema, type Crop, type Plot, type Stone, type Foe, type HeardLine, type Heart, type Item, type Quest, type Question, type QuestionFile, type Reading, type ReadingLevel, type Remark, type RoadTale, type StoryChapter, type StoryNode, type TraceFile, type Zone } from '../content/schema.ts';
 import plotJson from '../content/plots.json';
 import stoneJson from '../content/stones.json';
 import { foodOf } from '../engine/plots.ts';
@@ -163,6 +164,14 @@ export const questionsFor = (foe: Foe, seen: Readonly<Record<string, number>>, w
   }
   for (const { pool } of parts) for (const q of pool) if (wrong.includes(q.id)) out.set(q.id, q);
   return out.size >= 20 ? [...out.values()] : levelPool(subject, foe.level, seen, wrong, story);
+};
+
+const firstIds: Partial<Record<Subject, string[]>> = firstFightSchema.parse(firstJson);
+/** 全書第一場戰鬥：人工挑過、一看就會的三年級基礎題（src/content/first-fight.json）。先出沒答對過的，剩不到十二題才放回來 */
+export const firstQuestions = (foe: Foe, seen: Readonly<Record<string, number>>): Question[] => {
+  const subject = KIND_SUBJECT[foe.kind], picked = new Set(firstIds[subject]);
+  const all = banks.filter((b) => b.subject === subject && b.grade === 3).flatMap((b) => b.questions).filter((q) => picked.has(q.id)), fresh = all.filter((q) => !seen[q.id]);
+  return fresh.length >= 12 ? fresh : all;
 };
 
 /** 補對過、今天該再遇到的題，這個對手這一科的，換個樣子出現。題庫還沒下載的先跳過 */

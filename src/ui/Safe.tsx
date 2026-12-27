@@ -1,6 +1,7 @@
 /** 畫面出錯時的最後一道保護：不讓孩子看到一片白。先真的再存一次，照結果說話，再請人重新打開 */
 import { Component, useEffect, useState, type ReactNode } from 'react';
 import type { Book } from '../save/book.ts';
+import { gauge } from './gauge.ts';
 import { held } from './held.ts';
 import { hide, mishapLines, namesIn, noteMishap } from './mishaps.ts';
 import { Take } from './Take.tsx';
@@ -37,7 +38,7 @@ export function Broken() {
   const again = () => { setKept(null); void lastSave(book).then(setKept); };
   useEffect(again, []);
   const report = () => {
-    void (navigator.clipboard?.writeText(hide(`【遊戲回報】${STAMP}\n${mishapLines()}\n哪裡怪：`, namesIn([book?.save]))) ?? Promise.reject(new Error('不能複製'))).then(() => setSaid('複製好了，可以貼給做遊戲的人。'), () => setSaid('這臺裝置不能自動複製，請把這一頁拍下來。'));
+    void (navigator.clipboard?.writeText(hide(`【遊戲回報】${STAMP}\n${gauge.line()}\n${mishapLines()}\n哪裡怪：`, namesIn([book?.save]))) ?? Promise.reject(new Error('不能複製'))).then(() => setSaid('複製好了，可以貼給做遊戲的人。'), () => setSaid('這臺裝置不能自動複製，請把這一頁拍下來。'));
   };
   return <div className="cover"><section className="sheet" role="alert">
     <h2>畫面出了一點問題</h2>

@@ -6,6 +6,7 @@ import { bearing } from '../engine/map.ts';
 import { type Aims, wayTo } from './aims.ts';
 import { kingdom, zones } from './content.ts';
 import { stopOf } from './flow.ts';
+import { useGauge } from './gauge.ts';
 import { SkyDial } from './SkyDial.tsx';
 import { MiniMap } from './TownMap.tsx';
 import type { Play } from './usePlay.ts';
@@ -20,7 +21,7 @@ export const routeOf = (travel: Travel | null, aims: Aims | null) => (aims ? way
 
 export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play: Play }) {
   const { book, save, refresh } = shelf, { world, where, zone, near, place, guiding, meter } = walk, { explored, pins } = trip, { turn } = pages;
-  const { travel, fps } = useSyncExternalStore(meter.subscribe, meter.read, meter.read);
+  const gauged = useGauge(), { travel, fps } = useSyncExternalStore(meter.subscribe, meter.read, meter.read);
   const { aim, guide, heading, about } = aims ?? {}, way = wayFrom(travel, aims);
   const town = <>{about && <i className={about.side ? 'tag side' : 'tag'}>{about.side ? '委託' : '主線'}</i>}{gentleText(aim?.objective ?? aims?.onward ?? '')}</>;
   const open = <>
@@ -44,7 +45,7 @@ export function Hud({ play: { shelf, notice, walk, trip, pages, aims } }: { play
         {where === 'kingdom' && travel &&
           <small>北緯 {degree(travel.lat)}　{travel.lon < 0 ? '西' : '東'}經 {degree(travel.lon)}　{travel.terrain}</small>}
         <output className="fps">
-          {book.current && book.current.state !== 'saved' ? SAVING[book.current.state] : <SaveMark key={book.current?.savedAt} />}　{fps} FPS</output></div>
+          {book.current && book.current.state !== 'saved' ? SAVING[book.current.state] : <SaveMark key={book.current?.savedAt} />}{gauged && `　${fps} FPS`}</output></div>
     </header>
   );
 }

@@ -28,7 +28,7 @@ import { Recap } from './Recap.tsx';
 import { Broken } from './Safe.tsx';
 import { Closed, Conflict, Newer, Stuck, Survey, Waiting } from './Sheets.tsx';
 import { Shop } from './Shop.tsx';
-import { Status } from './Status.tsx';
+import { Status, TIP_LEARN } from './Status.tsx';
 import { Stick } from './Stick.tsx';
 import { Telling } from './Telling.tsx';
 import { Title } from './Title.tsx';
@@ -105,7 +105,7 @@ function Overlays({ play, save }: { play: Play; save: SaveData }) {
         }} />;
     }
     case 'closed': return <Closed zone={o.zone} onClose={close} />;
-    case 'recap': return <Recap save={save} place={where === 'zone' ? zone.name : '路上'} onClose={close}
+    case 'recap': return <Recap save={save} hello={o.hello} here={where === 'zone' ? zone.id : null} place={where === 'zone' ? zone.name : '路上'} onClose={close}
       next={where === 'zone' ? aims?.aim?.objective ?? aims?.onward ?? '' : routeOf(travel, aims) ?? '四處走走，看看還有誰想找你幫忙'} />;
     default: return null;
   }
@@ -145,7 +145,8 @@ export function App({ backend, onPlay }: { backend?: Backend | undefined; /** �
       {save && (o?.kind === 'bag' || o?.kind === 'panel') && <Panels play={play} save={save} o={o} />}
       {save && heed && (free || o?.kind === 'bag' || o?.kind === 'panel') && !(scene.town && trip.later(zone)) &&
         <Dock open={o?.kind === 'bag' ? 'bag' : panel} leave={scene.town && !scene.early} missed={missed} onPress={pages.press}>
-          <Status save={save} alone={scene.alone} heed={scene.early ? { ...heed, hungry: false, grow: false } : heed} open={panel === 'mates'}
+          <Status save={save} alone={scene.alone} heed={scene.early ? { ...heed, hungry: false, grow: false } : heed} open={panel === 'mates'} quiet={free && !toast && !wait}
+            onTold={() => act({ type: 'flag', flag: TIP_LEARN })}
             onOpen={() => pages.openPanel('mates')} /></Dock>}
       {save && <Overlays play={play} save={save} />}
       {o?.kind === 'practice' && <Practice save={null} onAnswer={() => { /* 從封面進來的不留紀錄 */ }} onClose={() => show(null)} />}

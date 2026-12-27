@@ -13,7 +13,7 @@ import type { Difficulty } from '../engine/battle.ts';
 import { sylvieLevel } from '../engine/battle.ts';
 import { gateOf, skillsOf, type Who } from '../engine/skilltree.ts';
 import { breathOf, BREATHS, idlest, LOOKS, type Breath } from '../engine/breath.ts';
-import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, NEED_FLOOR } from '../engine/dragon.ts';
+import { applyInteraction, clampNeeds, DECAY_PER_HOUR, decayNeeds, lifted, NEED_FLOOR, REST_FLOOR, REST_HOURS } from '../engine/dragon.ts';
 import { deepEnough, doorOf, formOf, formsOf, grownFor, heartsFor, holds, LAYERS, spend, trialOf } from '../engine/hearts.ts';
 import { cursed, forgeable, forgeNext, perksOf } from '../engine/gear.ts';
 import { NAME_ROW } from '../engine/duel.ts';
@@ -157,21 +157,24 @@ export const priceFor = (save: SaveData, shop: Shop, item: Item, now: Date): num
 export const resale = (item: Item): number => Math.floor((item.price ?? 0) / 2);
 
 /** 依離開的時間結算需求；不足 15 分鐘先不算，免得四捨五入誤差累積。時鐘倒退時只重設起點 */
-export function settle(save: SaveData, now: Date): SaveData {
-  const hours = (now.getTime() - Date.parse(save.dragon.lastTick)) / 3600_000;
+export function settle(save: SaveData, now: Date, away = now.getTime() - Date.parse(save.dragon.lastTick) >= REST_HOURS * 3600_000): SaveData {
+  const hours = (now.getTime() - Date.parse(save.dragon.lastTick)) / 3600_000, floor = away ? REST_FLOOR : NEED_FLOOR;
   if (hours >= 0 && hours < 0.25) return save;
   let { needs, sleeping } = save.dragon;
   if (hours > 0) {
     const { energy } = needs, nap = sleeping ? Math.min(hours, Math.max(0, CARE.wakeAt - energy) / CARE.sleepPerHour) : 0;
-    needs = decayNeeds(needs, hours);
+    needs = decayNeeds(needs, hours, floor);
     if (sleeping) {
       // 睡著時回復精力，睡飽自動醒來，之後才開始消耗
-      needs = clampNeeds({ ...needs, energy: energy + nap * CARE.sleepPerHour - (hours - nap) * DECAY_PER_HOUR.energy }, NEED_FLOOR);
+      needs = lifted(clampNeeds({ ...needs, energy: energy + nap * CARE.sleepPerHour - (hours - nap) * DECAY_PER_HOUR.energy }, NEED_FLOOR), floor);
       sleeping = nap === hours;
     }
   }
   return { ...save, dragon: { ...save.dragon, needs, sleeping, lastTick: now.toISOString() } };
 }
+
+/** 打開一本存檔時：0.6.17 以前寫的（沒記版本）可能餓到底了，先照顧好，只有這一次。讀檔本身不改動任何一項 */
+export const tended = (save: SaveData): SaveData => (save.sync.app ? save : { ...save, dragon: { ...save.dragon, needs: lifted(save.dragon.needs) } });
 
 /** 錯題本裡，臨時出的題（每題都不一樣）最多留這麼多，滿了先放掉最舊的；題庫的題不限 */
 export const MADE_WRONG = 500;

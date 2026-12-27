@@ -5,6 +5,7 @@
 import { media } from '../../assets/runtime/media.ts';
 import type { frameSummary } from '../../assets/runtime/monitor.ts';
 import { TILE } from '../engine/map.ts';
+import { gauge } from './gauge.ts';
 import { hide, mishapLines, namesIn, plain, wordsOf } from './mishaps.ts';
 import type { Play } from './usePlay.ts';
 import { STAMP } from './version.ts';
@@ -84,7 +85,8 @@ export function look(play: Play | null): Line[] {
   }
   const m = media.snapshot(), f = (window as Window & { museFrameStats?: () => ReturnType<typeof frameSummary> }).museFrameStats?.();
   out.push(['圖包', m.downloads ? `下載 ${m.downloads}、失敗 ${m.failures}、包裡少圖 ${m.missing}、還在等 ${m.pending}` : '網站版，圖一張一張下載']);
-  if (f?.samples) out.push(['畫格', `每秒約 ${play?.walk.fps ?? 0} 格，慢的 ${f.p95ms} 毫秒，最慢 ${f.worstMs} 毫秒，卡頓 ${f.over50ms}／${f.samples}`]);
+  out.push(['FPS', gauge.fps ? String(gauge.fps) : '還沒量到']);
+  if (f?.samples) out.push(['畫格', `慢的 ${f.p95ms} 毫秒，最慢 ${f.worstMs} 毫秒，卡頓 ${f.over50ms}／${f.samples}`]);
   out.push(['缺圖', recent(missing)], ['錯誤', recent(errors)], ['之前的錯', mishapLines() || NONE]);
   const mine = names(play);
   return out.map(([label, text]) => [label, hide(text, mine)] as const);
