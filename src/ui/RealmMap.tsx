@@ -6,10 +6,10 @@ import type { Zone } from '../content/schema.ts';
 import { rideTo, visited, type Ride } from '../engine/chart.ts';
 import { onOffer, stateOf, trackedOf, sealed } from '../engine/quest.ts';
 import type { SaveData } from '../save/types.ts';
-import { inCastle, inMist, kingdom, quests, stopNamed, zones } from './content.ts';
+import { hostOf, inMist, kingdom, quests, stopNamed, zones } from './content.ts';
 import { realm, stampOf } from './realm.ts';
 
-const stopOf = (z: Zone) => stopNamed(z.name).at;
+const stopOf = (z: Zone) => stopNamed((hostOf(z) ?? z).name).at;
 const WHY: Record<Exclude<Ride, 'ok'>, string> = {
   here: '你現在就在這裡。', unknown: '還沒去過。第一次要自己走，走到了，驛馬才認得路。',
   closed: '時候還沒到，路口封著。', wild: '這裡沒有大道，驛馬走不進來。先走回大道上，再叫牠。',
@@ -20,10 +20,10 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
   const me = zone ? stopOf(zone) : at;
   const offers = onOffer(quests, progress).filter((q) => q.thread !== 'main').map((q) => ({ q, state: stateOf(q, progress) }));
   const road = !!zone || realm().byRoad(...at);
-  // 塔前的幾張圖在長明城裡，目標標在城上
-  const goal = target && inCastle(target) ? zones.find((z) => z.home) : target;
-  const spots = zones.filter((z) => !inCastle(z) && !inMist(z, progress)).map((z) => {
-    const been = visited(z, progress), here = offers.filter((o) => o.q.zone === z.id);
+  // 塔前的幾張圖在長明城裡，城區也在自己的城裡，目標和委託都標在城上
+  const goal = target && (hostOf(target) ?? target), inside = (zone: string, z: Zone) => zone === z.id || zones.some((o) => o.id === zone && o.ward === z.id);
+  const spots = zones.filter((z) => !hostOf(z) && !inMist(z, progress)).map((z) => {
+    const been = visited(z, progress), here = offers.filter((o) => inside(o.q.zone, z));
     // 沒去過的地方只標出下一站，其餘留給孩子自己發現
     return { z, been, goal: goal?.id === z.id, taken: here.filter((o) => o.state === 'taken').length, open: been ? here.filter((o) => o.state === 'open').length : 0 };
   }).filter((s) => s.been || s.goal || (s.z.closed && !sealed(s.z, progress)));
@@ -37,8 +37,8 @@ export function RealmMap({ head, save, at, zone, target, onRide, onWalk }: { /**
         {realm().stations.filter((s) => progress.flags.includes(stampOf(s.id))).map((s) => <span key={s.id} className="camp" style={css(s.at)}>{s.name}</span>)}
         <i style={css(me)} aria-label="你在這裡" /></ZoomSheet>
       {info && ride ? <div className="picked"><div><p><b>{info.z.name}</b></p><p className="soft">{[
-          info.goal && (following?.zone === info.z.id ? `〈${following.title}〉還在等你` : '接下來的故事在這裡'),
-          info.taken > 0 && !(info.goal && following?.zone === info.z.id && info.taken === 1) && `答應了 ${info.taken} 件事`, info.open > 0 && `有 ${info.open} 個人想找你幫忙`,
+          info.goal && (following && inside(following.zone, info.z) ? `〈${following.title}〉還在等你` : '接下來的故事在這裡'),
+          info.taken > 0 && !(info.goal && following && inside(following.zone, info.z) && info.taken === 1) && `答應了 ${info.taken} 件事`, info.open > 0 && `有 ${info.open} 個人想找你幫忙`,
           ride !== 'ok' && WHY[ride]].filter(Boolean).join('　') || '去過的地方。'}</p></div>
           {onWalk && ride !== 'here' && ride !== 'closed' && <button type="button" className="quiet" onClick={() => onWalk(info.z)}>沿路走</button>}
           {ride === 'ok' && <button type="button" className="go" onClick={() => onRide(info.z)}>搭驛馬</button>}</div>

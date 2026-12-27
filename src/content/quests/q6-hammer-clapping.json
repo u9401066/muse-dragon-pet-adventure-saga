@@ -1,0 +1,589 @@
+{
+  "questId": "q6-hammer-clapping",
+  "title": "兩把鎚子的拍子",
+  "curriculum": [
+    "藝 音 P-III-2",
+    "社 Cc-III-1",
+    "國 Ac-III-4"
+  ],
+  "grade": 6,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-eastgate",
+  "giver": "奧拉夫",
+  "note": "東門的門閂裂了，要兩個人一起打鐵才修得好。兩個鄰居輪流來試，都跟不上奧拉夫的拍子。從前跟得上的那個人，他想不起名字。",
+  "needs": [
+    "done:ch-g6-open-tower"
+  ],
+  "cast": {
+    "olaf": "奧拉夫",
+    "man": "尤金",
+    "woman": "柏妮",
+    "girl": "諾兒",
+    "elder": "蓓絲"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "olaf",
+      "at": "a01",
+      "until": "b01",
+      "objective": "打鐵鋪今天的聲音很奇怪，站在白線外面看一看"
+    },
+    {
+      "object": "noel",
+      "at": "b01",
+      "until": "c01",
+      "objective": "井邊有人在玩拍手歌，去聽一聽"
+    },
+    {
+      "object": "bess-gran",
+      "at": "c01",
+      "until": "d01",
+      "objective": "拍手歌是蓓絲阿嬤教的，去問她是跟誰學的"
+    },
+    {
+      "object": "olaf",
+      "at": "d01",
+      "until": "e01",
+      "objective": "把寫下來的拍手歌拿給奧拉夫看"
+    },
+    {
+      "object": "road-anvil",
+      "at": "e01",
+      "objective": "門閂修好了，奧拉夫坐在門外的舊砧旁邊"
+    }
+  ],
+  "adds": [
+    {
+      "id": "gate-bar",
+      "kind": "clue",
+      "sprite": "fence",
+      "name": "裂掉的門閂",
+      "at": [
+        32,
+        10
+      ],
+      "talk": [
+        "東門的門閂，比大人還高，中間裂了一條手指頭長的縫。旁邊立著一塊板子：「還沒修好。燙不燙，問了再摸。」"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "big-hammer",
+      "kind": "clue",
+      "sprite": "detail-shed-bench",
+      "name": "放大鎚的木架",
+      "at": [
+        32,
+        10
+      ],
+      "talk": [
+        "十二斤的大鎚橫放在架子上，柄磨得發亮，靠近手的地方，新刻了兩個字：戴格。",
+        "旁邊還有一把小鎚，躺著放。"
+      ],
+      "when": "after"
+    }
+  ],
+  "changes": [
+    {
+      "object": "olaf",
+      "talk": [
+        "夾子？在我手上。鎚子？躺著呢。今天不打了，鐵也要休息。",
+        "海邊有人回信了，上面沒有寫字，只畫了兩把鎚子，一大一小，都是躺著的。底下按了一個大拇指印。我也按了一個，比比看，差不多大。手跟我一樣大的，只有他。"
+      ]
+    },
+    {
+      "object": "noel",
+      "talk": [
+        "我們現在最後一句會念得比較慢。因為真的有這個人，不可以隨便亂念過去。",
+        "妹妹還是覺得他是一匹馬。我跟她說，他是一個很大的人。她說，那他有沒有騎馬？"
+      ]
+    },
+    {
+      "object": "road-anvil",
+      "talk": [
+        "奧拉夫放在門外的舊砧。旁邊的地上，有兩個很深的腳印，是一個人站了六年站出來的。以前大家都以為那是水坑。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "小鎚子帶路，大鎚子出力",
+    "kind": "life",
+    "text": "打大件的鐵器，一個人力氣不夠，常常要兩個人以上合作。師傅拿小鎚，敲一下燒紅的鐵，意思是「打這裡」，助手就舉起大鎚，往那個地方打下去。桃園大溪有一家老打鐵鋪，老闆說從前就是這樣：師傅用小鎚告訴徒弟打哪裡，徒弟再用大鎚用力打。所以打鐵鋪的聲音會一小一大，一輕一重，像在打拍子。鐵要趁燒紅的時候打，涼一點、變黑了就不好打，卻還是燙得會傷人。去參觀打鐵，要站在師傅說的線外面，也要戴護目鏡保護眼睛。",
+    "sketch": [
+      "小鎚指路",
+      "大鎚出力",
+      "燒紅的鐵",
+      "站在線外面"
+    ],
+    "sources": [
+      "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Invisible&id=276180",
+      "https://daxiculture.tycg.gov.tw/search/detail/O20220523027",
+      "https://en.wikipedia.org/wiki/Blacksmith",
+      "https://vita.tw/%E4%B8%89%E7%A7%80%E6%89%93%E9%90%B5%E5%BA%97-%E5%82%B3%E6%89%BF%E8%88%87%E5%89%B5%E6%96%B0%E4%B8%AD%E7%9A%84%E5%8C%A0%E4%BA%BA%E7%B2%BE%E7%A5%9E/",
+      "https://abana.org/wp-content/uploads/2025/08/ABANA-Safety-Policy-1.pdf",
+      "https://sites.google.com/site/badgerblacksmiths/Resources/safety",
+      "https://stormthecastle.com/blacksmithing/blacksmithing-safety.htm"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "東門的門閂裂了。兩個守門的人把它抬到打鐵鋪，鐵做的，立起來比奧拉夫還高，中間有一條手指頭長的縫。奧拉夫繞著它走了三圈，一句話也沒有說，連夾子都忘了找。",
+      "en": "The bar of the East Gate had a crack in it. Two guards carried it to the smithy, and it was longer than Olaf was tall. He walked around it three times and said nothing. He even forgot to look for his tongs.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "天黑以前要裝回去。這麼大一根，燒紅了，一個人打不動。",
+      "en": "It has to go back before dark. It's too big for one man, even when it's red-hot.",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "要兩個人。我拿小鎚，另一個人掄大鎚。大鎚十二斤重，力氣夠的人很多，跟得上的沒有幾個。",
+      "en": "I need two people, one with a small hammer and one with a big one. Many people are strong enough. Not many can keep up.",
+      "listen": "hammer",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "narration",
+      "text": "你戴好罩子，站在白線外面。沒有小龍戴得下的罩子，牠就躲在你背後，用聽的。尤金掄一鎚，奧拉夫敲一下。尤金又掄一鎚，奧拉夫想要翻面，大鎚卻又下來了。咚，叮，咚咚，叮。聽起來像有人從樓梯上滾下來。",
+      "en": "You put on your goggles and stood behind the white line. There were none to fit the dragon, so it hid behind you and listened. Eugene swung the big hammer. Olaf wanted to turn the iron, but the hammer came down again. It sounded like someone falling down the stairs.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "停！停！……你的腳有沒有事？",
+      "en": "Stop! Stop! Is your foot all right?",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "man",
+      "text": "腳沒事，鞋子有事。我自己補。可是你什麼時候要停，要先跟我說一聲啊！",
+      "en": "My foot is fine, but my shoe isn't. You have to tell me before you stop!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "我說了，鎚子的聲音那麼大，你聽不到。",
+      "en": "I did tell you. You can't hear anything over the hammers.",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "換我來。……不行，我一看到他舉起來，眼睛就閉起來了。染布不用這麼勇敢。",
+      "en": "Let me try. No, I can't. I close my eyes every time he lifts it. Nobody has to be this brave to dye cloth.",
+      "listen": "brave",
+      "next": "a09"
+    },
+    "a09": {
+      "type": "narration",
+      "text": "奧拉夫把門閂推回火裡，坐在水桶上喘氣。他左邊的眉毛只有一半，上面都是汗。他的手自己在膝蓋上輕輕敲，敲一下，停一下，好像在等旁邊的人接下去。",
+      "en": "Olaf pushed the bar back into the fire and sat down. His hand was tapping on his knee. It tapped once and stopped, as if it were waiting for someone to answer.",
+      "next": "a10"
+    },
+    "a10": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "從前有一個人，我什麼都不用說，他就知道。他幫我掄了六年大鎚。",
+      "en": "There used to be a man who always knew. I never had to say a word. He swung the big hammer for me for six years.",
+      "next": "a11"
+    },
+    "a11": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "後來他去海邊打船錨了。他的手、他的靴子我都記得，就是想不起他叫什麼。",
+      "en": "Then he went to the sea to make anchors. I remember his hands and his boots. I just can't remember his name.",
+      "listen": "anchors",
+      "next": "a12"
+    },
+    "a12": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "鎚子上面有沒有寫？我的碗底下就有寫我的。",
+      "en": "Isn't it on the hammer? My name is under my bowl.",
+      "next": "a13"
+    },
+    "a13": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "有寫，刻在柄上。後面的人握來握去，磨平了。……這也是我不好，那時候應該收起來的。",
+      "en": "It was cut into the handle. Then other people used it, and it wore away. I should have kept it safe.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "鐵還要燒好一陣子，奧拉夫叫你們去井邊等。井邊有三個女孩在玩拍手歌，兩個人面對面，手指碰手指，手掌拍手掌，拍到一半全部停住，誰先動，誰就輸。小龍下去玩，連輸了七次。",
+      "en": "The iron needed time, so you went to wait by the well. Three girls were playing a clapping game. In the middle, everyone had to stop, and whoever moved first lost. The dragon played, and it lost seven times.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "你的尾巴也算喔，尾巴動了就是動了。最難的就是停的地方，要停得剛剛好。",
+      "en": "Your tail counts, too! The hardest part is the stop. You have to stop at just the right time.",
+      "listen": "stop",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "諾兒跟妹妹又拍了一遍。小指頭碰一下，手掌拍一下；小指頭碰一下，手掌拍一下。你本來在看她們的手，後來把眼睛閉起來，只用聽的。一輕，一重，一輕，一重，膝蓋兩下，停。",
+      "en": "Noel and her sister did it again. First the little fingers touched, and then the hands clapped. You closed your eyes and only listened. Light, heavy, light, heavy, two taps on the knee, and stop.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "咦？我肚子剛剛跳了一下。這個我聽過。",
+      "en": "Hey, my stomach just jumped. I've heard this before.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "不可能，這是我們四層屋的歌。你要學的話，我念，你寫。",
+      "en": "You can't have. It's our own song. If you want to learn it, I'll say it and you write it down.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "hand": "page",
+      "title": "井邊的拍手歌",
+      "text": "（諾兒念的，你寫的。每一句後面，是手的動作。）\n\n小的先走，大的跟上，\n——小指頭先碰一下，手掌再拍一下。做四次。\n\n小的走哪裡，大的走哪裡，\n——換另外一邊，再做四次。小指頭碰輕輕的，手掌也要拍輕輕的。\n\n敲敲桌子，等一等，\n——拍自己的膝蓋兩下，兩個人都停住，不可以動。\n\n翻一個身，換一邊，\n——轉一圈，再從頭開始。\n\n紅紅的臉變黑了，\n——兩個人都把臉轉開，不可以再拍。\n\n戴格戴格，手放下。\n——慢慢把手放到地上，不可以有聲音。有聲音的人輸。\n\n（諾兒說，戴格是一隻狗，這句是叫牠把前腳放下來。妹妹說，戴格是一匹馬，因為牠很大。她們為了這件事，已經吵過三次。媽媽說她也不知道，她小時候就這樣念了。）",
+      "glossary": [
+        {
+          "word": "手掌",
+          "meaning": "手心的那一面，連手指頭"
+        },
+        {
+          "word": "前腳",
+          "meaning": "動物前面的兩隻腳"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-hammer-clapping-p01-1",
+          "level": "retrieve",
+          "prompt": "念到「敲敲桌子，等一等」的時候，手要做什麼？",
+          "choices": [
+            "在桌子上敲兩下，然後轉圈",
+            "小指頭碰一下，手掌拍一下",
+            "拍自己的膝蓋兩下，然後停住",
+            "慢慢放到地上，不發出聲音"
+          ],
+          "answer": 2,
+          "explanation": "紙上寫著：「拍自己的膝蓋兩下，兩個人都停住，不可以動。」歌裡說的是桌子，手拍的是膝蓋。"
+        },
+        {
+          "id": "q6-hammer-clapping-p01-2",
+          "level": "infer",
+          "prompt": "整首歌裡，小指頭和手掌是什麼關係？",
+          "choices": [
+            "小指頭先動，手掌照著它的地方和輕重跟上",
+            "手掌先拍，小指頭再輕輕碰回去",
+            "兩個同時動，誰比較大聲誰贏",
+            "各做各的，念到停的時候才一起停"
+          ],
+          "answer": 0,
+          "explanation": "歌裡說「小的先走，大的跟上」、「小的走哪裡，大的走哪裡」，而且小指頭碰得輕，手掌也要拍得輕。"
+        },
+        {
+          "id": "q6-hammer-clapping-p01-3",
+          "level": "infer",
+          "prompt": "戴格到底是誰？看完這一頁，可以確定什麼？",
+          "choices": [
+            "戴格是一隻狗，所以才要把前腳放下",
+            "戴格是一匹很大的馬，妹妹說得對",
+            "戴格是諾兒的媽媽小時候的朋友",
+            "只知道有人叫戴格把手放下，狗和馬都是猜的"
+          ],
+          "answer": 3,
+          "explanation": "歌裡只有「戴格戴格，手放下」。狗和馬是兩個女孩自己猜的，媽媽也說「她也不知道」。"
+        }
+      ],
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "是蓓絲阿嬤教我媽媽的。你要問，就去問她，順便說我有乖，看她會不會給我餅。",
+      "en": "Grandma Bess taught my mother. Go and ask her. And tell her I've been good, so I'll get a cake.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "蓓絲阿嬤站在窗戶裡面揉麵糰。你在窗臺上拍了一遍給她看。拍到第二句，她的手就自己跟上來了，沾著麵粉的手掌，一下一下，拍得比諾兒還準。",
+      "en": "Grandma Bess was at her window. You clapped the song for her on the sill. By the second line, her own hands had joined in, and they kept better time than Noel's.",
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "好多年沒拍了，手還記得。……這不是我編的，是一個打鐵的大個子教的。",
+      "en": "I haven't done that for years, but my hands remember. I didn't make it up. A big man from the smithy taught us.",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "他收工了不回家，就坐在打鐵鋪門口，跟小孩拍手玩。叫什麼名字？我們都叫他大個子。他的手掌，有兩個餅那麼大。",
+      "en": "After work, he used to sit outside and clap with the children. His name? We just called him the Big Man. His hands were as big as two cakes.",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "他很少講話。我本來以為他脾氣不好，後來才知道，他耳朵幾乎聽不到。",
+      "en": "He hardly ever spoke. I thought he was bad-tempered. Then I found out that he could hardly hear.",
+      "listen": "hear",
+      "next": "c05"
+    },
+    "c05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "聽不到，怎麼打拍子？我聽得到，還輸了七次。",
+      "en": "If he couldn't hear, how did he keep time? I can hear, and I lost seven times.",
+      "next": "c06"
+    },
+    "c06": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "我也問過他。他拉我往前走一步，站到門口的石頭上，再指一指裡面。",
+      "en": "I asked him that, too. He pulled me one step closer, onto the stone by the door, and pointed inside.",
+      "next": "c07"
+    },
+    "c07": {
+      "type": "narration",
+      "text": "蓓絲阿嬤用沾滿麵粉的手，在桌上輕輕敲了一下。你把手放在桌子的另一頭，手心麻了一下。她說，那天奧拉夫在裡面敲鐵，她站在門口的石頭上，每敲一下，腳底就跳一下。",
+      "en": "She tapped the table with one white finger. You put your hand on the other end of it, and you felt the tap. \"That's how it was,\" she said. \"Every time Olaf hit the iron, the stone jumped under my feet.\"",
+      "next": "c08"
+    },
+    "c08": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "他用腳聽，用眼睛聽。那幾年，整條街沒有人比他聽得更清楚。",
+      "en": "He listened with his feet and with his eyes. Nobody on this street could hear better than he did.",
+      "next": "c09"
+    },
+    "c09": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那他知道小孩把他教的歌一直唱到現在嗎？",
+      "en": "Does he know that children still sing his song?",
+      "next": "c10"
+    },
+    "c10": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "我想他不知道。我也不知道歌裡在講什麼。你拿去給奧拉夫看看吧。……諾兒的餅，拿著。",
+      "en": "I don't think so. I never knew what it was about, either. Go and show Olaf. And here, take Noel's cake.",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "奧拉夫在圍裙上擦了手，擦了很久，才把那張紙接過去。他看了第一行，沒有說話，轉身從牆上拿下一本黑黑的本子，翻到最前面，放在你的手上。",
+      "en": "Olaf wiped his hands on his apron for a long time before he took the paper. He read the first line. Then, without a word, he took an old black notebook from the wall and gave it to you.",
+      "next": "p02"
+    },
+    "p02": {
+      "type": "passage",
+      "hand": "page",
+      "title": "兩個人打一塊鐵",
+      "text": "（奧拉夫的本子，第三頁。那一年他剛開店，字寫得很大。）\n\n一、我拿小鎚，他拿大鎚。小鎚不是用來打扁鐵的，是用來指路的。我敲哪裡，他就打哪裡。我敲得輕，他就打得輕。\n\n二、我一下，他一下。不可以搶。兩把鎚子要是撞在一起，鎚頭會飛出去，那是會打死人的。\n\n三、要翻面以前，我不敲鐵，改敲鐵砧，敲兩下。他就要停住，等我翻好。\n\n四、鐵燒紅了才可以打，變黑了就不可以。黑的鐵還是很燙，可是已經硬了，再打會裂。要送回火裡。\n\n五、要收工的時候，我把小鎚放倒，躺在鐵砧上。小鎚躺下來，就是停。不管他的大鎚舉得多高，都要慢慢放下來。\n\n六、今天來了一個助手，耳朵聽不太到。大家都叫我不要用他，說太危險。我把上面五條做給他看，做了一遍。他打了一整個下午，一下也沒有錯。\n錯的是我。第三條，我多敲了一下。他還是停住了，抬頭看我，好像在說，你今天是不是累了。",
+      "glossary": [
+        {
+          "word": "鐵砧",
+          "meaning": "打鐵時墊在底下的大鐵塊"
+        },
+        {
+          "word": "助手",
+          "meaning": "幫忙做事的人"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q6-hammer-clapping-p02-1",
+          "level": "retrieve",
+          "prompt": "照本子上寫的，小鎚的用處是什麼？",
+          "choices": [
+            "把燒紅的鐵打扁",
+            "指出要打哪裡、打多重",
+            "把裂開的鐵敲回去",
+            "叫助手把火燒大一點"
+          ],
+          "answer": 1,
+          "explanation": "第一條寫著：「小鎚不是用來打扁鐵的，是用來指路的。」"
+        },
+        {
+          "id": "q6-hammer-clapping-p02-2",
+          "level": "infer",
+          "prompt": "拍手歌裡的「敲敲桌子」，說的「桌子」是什麼？",
+          "choices": [
+            "蓓絲阿嬤揉麵糰的桌子",
+            "門口那塊會跳的石頭",
+            "鐵砧，敲兩下表示要翻面",
+            "燒紅的鐵，敲兩下就變黑"
+          ],
+          "answer": 2,
+          "explanation": "第三條說，要翻面以前「改敲鐵砧，敲兩下」，對方就要停住。歌裡也是敲兩下，等一等，再「翻一個身」。"
+        },
+        {
+          "id": "q6-hammer-clapping-p02-3",
+          "level": "infer",
+          "prompt": "歌裡的「紅紅的臉變黑了」，為什麼不可以再拍？",
+          "choices": [
+            "助手累了，臉都弄髒了",
+            "鐵變黑就涼了，拿起來不燙",
+            "天黑了，要關店回家",
+            "鐵變黑就硬了，再打會裂"
+          ],
+          "answer": 3,
+          "explanation": "第四條寫著，黑的鐵「已經硬了，再打會裂」。它「還是很燙」，並沒有涼。"
+        },
+        {
+          "id": "q6-hammer-clapping-p02-4",
+          "level": "interpret",
+          "prompt": "把歌和本子放在一起看，「戴格戴格，手放下」說的是什麼？",
+          "choices": [
+            "收工的時候，叫掄大鎚的人把鎚子放下來",
+            "打鐵鋪從前養的狗，要牠坐好",
+            "叫小孩不要伸手去摸黑色的鐵",
+            "叫拿小鎚的師傅先回家休息"
+          ],
+          "answer": 0,
+          "explanation": "第五條說，收工的時候大鎚「都要慢慢放下來」。歌裡這一句，手要慢慢放到地上，不可以有聲音。所以戴格就是那個掄大鎚的人。"
+        }
+      ],
+      "next": "d02"
+    },
+    "d02": {
+      "type": "narration",
+      "text": "奧拉夫把那張紙拿回去，手指頭停在最後一行。他先在嘴巴裡念了一遍，沒有聲音，再小聲念了一遍。爐子裡的炭啪地響了一下。",
+      "en": "Olaf took the paper back. His finger stopped on the last line. He said it once without a sound, and then he said it again very quietly.",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "戴格。……戴格，手放下。這句是我說的，天天說。他聽不到，坐在門口的小孩都聽到了。",
+      "en": "Dag. \"Dag, put it down.\" Those are my words. I said them every evening. He couldn't hear me, but the children by the door could.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "不是狗，也不是馬。",
+      "en": "So he isn't a dog. And he isn't a horse.",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "他放得好輕。十二斤的鎚子放在地上，一點聲音都沒有。怕吵到隔壁的嬰兒。",
+      "en": "He put it down so softly. Seven kilos of iron, and not a sound. There was a baby next door, and he didn't want to wake it.",
+      "listen": "softly",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "……那個嬰兒，就是諾兒的小阿姨。",
+      "en": "That baby was Noel's aunt.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "整條街一起打一根門閂",
+      "text": "太陽已經照到城樓的藤上面了。\n\n奧拉夫走到門口，對著井邊喊：「諾兒！把妳那幾個拍手的都叫過來！罩子不夠，全部站到街對面，不可以過來！」\n\n三個女孩跑過來，後面跟著四個男孩，再後面是柏妮、奈達、桶匠，還有手上都是麵粉的蓓絲阿嬤。打鐵鋪沒有這麼大，大家就在街對面站成一排。\n\n「妳們拍，」奧拉夫說，「尤金照著打。不要聽我的，聽她們的。」\n\n「我聽小孩的？」尤金說。\n\n「你就當作在跳舞。」柏妮說。\n\n「我也不會跳舞。」\n\n門閂從火裡拿出來，紅得發亮，連街對面的人都覺得臉熱熱的，往後退了一步。諾兒吸了一口氣。\n\n「小的先走，」\n\n叮。\n\n「大的跟上，」\n\n咚。\n\n尤金嚇了一跳。剛剛那一下，剛好打在裂縫上，不歪也不斜。\n\n「小的走哪裡，大的走哪裡，」\n\n叮，咚。叮，咚。叮，咚。叮，咚。\n\n整條街的人都在拍手。奈達拍得最大聲。小龍用尾巴拍地上，這次一下也沒有錯，因為牠把眼睛閉起來了，用腳聽。\n\n「敲敲桌子，等一等，」\n\n叮叮。奧拉夫敲在鐵砧上。尤金的大鎚舉在頭頂上，停住了。他自己也不敢相信，張著嘴巴，看著那把停在半空中的鎚子。奧拉夫把門閂翻了過來。\n\n「翻一個身，換一邊，」\n\n叮，咚。叮，咚。\n\n門閂進了四次火，出了四次火，裂縫越來越短，後來就看不見了。尤金的汗滴在自己補好的鞋子上。唱到第五遍，紅色慢慢從兩頭退到中間，變成暗暗的，再變成黑的。\n\n「紅紅的臉變黑了，」\n\n沒有人再打。\n\n奧拉夫把小鎚放倒，讓它躺在鐵砧上，輕輕的。最後一句，孩子們沒有念，都在看他。\n\n他清了清喉嚨。\n\n「戴格，戴格，」他說，「手放下。」\n\n尤金彎下腰，慢慢地，把十二斤的大鎚放到地上。\n\n一點聲音也沒有。",
+      "glossary": [
+        {
+          "word": "裂縫",
+          "meaning": "裂開的一條細細的縫"
+        },
+        {
+          "word": "不歪也不斜",
+          "meaning": "剛剛好，在正中間"
+        }
+      ],
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "門閂裝回去了。兩個守門的人推了三次，推不動，高興得又推了一次。奧拉夫沒有去看，他坐在門外的舊砧旁邊，膝蓋上橫放著大鎚，拿著一支很細的鑿子，刻得很慢。",
+      "en": "The bar was back in its place. The guards pushed it three times, and it didn't move, so they pushed it once more just for fun. Olaf didn't go to watch. He sat outside with the big hammer on his knees and cut something into the handle.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "兩個字。就兩個字而已，我怎麼會想不起來。……這次刻深一點，刻在手不會握到的地方。",
+      "en": "It's such a short name. How could I forget it? This time, I'll cut it deeper, where nobody's hand will rub it away.",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "奧拉夫伯伯，那我們還可以拍嗎？這是人家的名字耶，我們一直說他是狗。",
+      "en": "Can we still play it, Uncle Olaf? It's someone's name, and we said that he was a dog!",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "要拍，天天拍。可是停的地方要停好，不可以偷懶。鎚子是不等人的。",
+      "en": "Play it every day. But you have to stop properly. A hammer doesn't wait for anyone.",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "奧拉夫寫了一封信，請信差送到海邊，每一個打船錨的地方都問問看。他寫了又劃掉，寫了又劃掉，後來一個字也沒有留，只畫了一把小鎚，躺著的。",
+      "en": "Olaf wrote a letter to every place by the sea where they made anchors. He wrote some words and crossed them out again and again. In the end, there wasn't a single word on it. He had only drawn a small hammer, lying on its side.",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "躺著的小鎚，是「停」的意思。你要叫他不要再打鐵了嗎？",
+      "en": "A small hammer on its side means \"stop.\" Are you telling him to stop working?",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "olaf",
+      "text": "是說，收工了，過來坐。……他看得懂。別人看不懂，就不是他。",
+      "en": "It means that the day's work is over, so come and sit down. He'll understand. If somebody doesn't, then it isn't him.",
+      "listen": "understand",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "narration",
+      "text": "巷口的街燈亮了。井邊又傳來拍手的聲音，一輕，一重。這次唱到最後一句，比平常慢了一點。奧拉夫停下鑿子，等她們唱完，才繼續刻第二個字。",
+      "en": "The street lamp was lit. By the well, the clapping had started again, light and heavy. They sang the last line a little more slowly than before. Olaf waited until it was over, and then he went on with the name.",
+      "next": "e09"
+    },
+    "e09": {
+      "type": "ending",
+      "endingId": "bud-put-it-down",
+      "title": "大鎚的柄上，又刻了戴格的名字",
+      "entry": "東門的門閂裂了，鄰居都跟不上奧拉夫的鎚子。井邊的拍手歌，一句一句對起來，就是兩個人打鐵的規矩：小鎚指路，大鎚跟上，敲鐵砧兩下就停。最後一句裡的戴格不是狗，也不是馬，是從前幫奧拉夫掄大鎚的人，他耳朵聽不到，歌是他教小孩的。孩子們拍手，尤金照著打，門閂修好了，名字也刻回去了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 30
+        },
+        {
+          "kind": "item",
+          "id": "plum-braid"
+        }
+      ]
+    }
+  }
+}

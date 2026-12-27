@@ -1,0 +1,423 @@
+{
+  "zone": "everlight-market",
+  "by": "kingdom",
+  "stages": [
+    {
+      "share": 0,
+      "text": "招牌上的字淡了，賣東西的人就把東西直接掛出來。賣鞋的掛鞋，賣鍋的掛鍋，賣羊的那一家吵得不得了。",
+      "see": [
+        "攤子上插著手寫的小紙條",
+        "長棚的屋頂在滴水",
+        "小孩從布攤底下鑽過去",
+        "有人在井邊搶第一桶水"
+      ]
+    },
+    {
+      "share": 0.34,
+      "text": "有人想起自己攤子的名字，大聲念了三遍。隔壁的也想起來了，念得比他更大聲。",
+      "see": [
+        "招牌重新描過一次",
+        "榕樹下多了兩張凳子",
+        "停車場多了一輛外地的車",
+        "賣湯麵的試了新的味道"
+      ]
+    },
+    {
+      "share": 0.67,
+      "text": "車子多到要排隊進城。漢森拿著兩面小旗子站在路中間，左邊的向左，右邊的向左。",
+      "see": [
+        "長棚裡沒有空的攤子",
+        "彩色的小旗從這一邊拉到那一邊",
+        "外地人蹲在地上比價錢",
+        "狗也認識了新的狗"
+      ]
+    },
+    {
+      "share": 1,
+      "text": "天黑了，燈一盞一盞掛出來，市集還不想收。戈登喊了三聲「關門囉」，沒有一個人站起來。",
+      "see": [
+        "長棚的門開到很晚",
+        "外地來的人有了固定的攤子",
+        "小孩在榕樹下睡著了",
+        "城門洞裡都是喊名字的回音"
+      ]
+    }
+  ],
+  "traces": [
+    {
+      "id": "tr-market-open",
+      "from": "done:ch-g0-last-line",
+      "kind": "prop",
+      "sprite": "trace-paper-pinned|detail-note-stack",
+      "name": "新貼的紙條",
+      "at": [
+        19,
+        16
+      ],
+      "talk": [
+        "長棚旁邊的木樁上貼滿了紙條，都是用炭筆寫的：「賣布，往左」「賣鍋子，往右」「廁所，一直走」。最底下一張寫著：「招牌的字沒有了，先看這裡。」"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g3-winter",
+      "from": "done:ch-g3-harbor-bowl",
+      "kind": "swap",
+      "sprite": "trace-roasted-apples|detail-basket",
+      "name": "冬天的烤蘋果",
+      "replaces": "season-basket",
+      "talk": [
+        "蘋果放在石頭上慢慢烤，皮皺皺的，裡面燙得像小火爐。賣的人每賣一個，就要喊一次「先吹三下」。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g3-spring",
+      "from": "done:ch-g3-missing-sign",
+      "kind": "swap",
+      "sprite": "trace-strawberry-basket|detail-basket",
+      "name": "春天的草莓",
+      "replaces": "season-basket",
+      "talk": [
+        "第一籃草莓來了，紅紅的，大小都不一樣。小的甜，大的好看，買一把就兩種都有。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g3-summer",
+      "from": "done:ch-g3-eleventh-chime",
+      "kind": "swap",
+      "sprite": "trace-luffa-3|detail-basket",
+      "name": "夏天的絲瓜",
+      "replaces": "season-basket",
+      "talk": [
+        "絲瓜長得比手臂還長。賣菜的人說，老了也不用丟，晒乾了可以刷背。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g4-autumn",
+      "from": "done:ch-g4-eighth-well",
+      "kind": "swap",
+      "sprite": "trace-pear-strings|detail-basket",
+      "name": "秋天的梨子乾",
+      "replaces": "season-basket",
+      "talk": [
+        "梨子切成片，用線串起來晒。去年的南瓜椅子換人坐了，今年坐的是一隻貓。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g4-winter",
+      "from": "done:ch-g4-flour-bin",
+      "kind": "swap",
+      "sprite": "trace-onion-strings|detail-basket",
+      "name": "冬天的洋蔥串",
+      "replaces": "season-basket",
+      "talk": [
+        "洋蔥一串一串掛著，像在排隊。買的人都說不會哭，回家切了才知道。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g4-spring",
+      "from": "done:ch-g4-clean-paper",
+      "kind": "swap",
+      "sprite": "trace-plot-water-spinach-3|detail-basket",
+      "name": "春天的青菜",
+      "replaces": "season-basket",
+      "talk": [
+        "綠綠的葉子還帶著露水。賣菜的人今年多收了一個小幫手，負責把蝸牛請回菜園。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g4-summer",
+      "from": "done:ch-g4-unseen-river",
+      "kind": "swap",
+      "sprite": "trace-melon-fruit|detail-basket",
+      "name": "夏天的瓜",
+      "replaces": "season-basket",
+      "talk": [
+        "賣瓜的人拍一拍，耳朵靠過去聽。買瓜的人也拍一拍，其實大家都不知道要聽什麼。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g5-autumn",
+      "from": "done:ch-g5-empty-chair",
+      "kind": "swap",
+      "sprite": "trace-plot-sweet-potato-3|detail-basket",
+      "name": "秋天的地瓜",
+      "replaces": "season-basket",
+      "talk": [
+        "地瓜上還有泥巴。插小旗子的那一家，今年贏了第三次，隔壁的說要檢查他們家的土。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g5-winter",
+      "from": "done:ch-g5-cliff-line",
+      "kind": "swap",
+      "sprite": "trace-plot-radish-3|detail-basket",
+      "name": "冬天的白蘿蔔",
+      "replaces": "season-basket",
+      "talk": [
+        "蘿蔔白白胖胖的，最大的那一條要兩隻手抱。買的人抱著它走，好像抱著一個小嬰兒。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g5-spring",
+      "from": "done:ch-g5-missing-word",
+      "kind": "swap",
+      "sprite": "trace-plot-strawberry-3|detail-basket",
+      "name": "連盆子賣的草莓",
+      "replaces": "season-basket",
+      "talk": [
+        "今年的草莓連盆子一起賣。賣菜的人說，摘完了可以自己再種，明年就不用來買了。說完，他想了一下，好像虧了。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g5-summer",
+      "from": "done:ch-g5-low-tide",
+      "kind": "swap",
+      "sprite": "trace-plot-tomato-3|detail-basket",
+      "name": "夏天的番茄",
+      "replaces": "season-basket",
+      "talk": [
+        "外地人帶來的種子，去年種死了，今年活了。紅紅的，酸酸的，有人說是菜，有人說是水果，吵到太陽下山。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g6-autumn",
+      "from": "done:ch-g6-open-tower",
+      "kind": "swap",
+      "sprite": "trace-plot-pumpkin-3|detail-basket",
+      "name": "秋天的大南瓜",
+      "replaces": "season-basket",
+      "talk": [
+        "今年的南瓜真的可以坐。賣菜的人在旁邊寫：「坐一下不用錢，坐裂了要買回去煮湯。」"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g6-winter",
+      "from": "done:ch-g6-no-winter-road",
+      "kind": "swap",
+      "sprite": "trace-plot-cabbage-3|detail-basket",
+      "name": "冬天的高麗菜",
+      "replaces": "season-basket",
+      "talk": [
+        "天氣越冷，高麗菜越甜。賣菜的小幫手長高了，現在換他喊價錢，喊到一半，聲音會突然變粗。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g6-spring",
+      "from": "done:ch-g6-window-room",
+      "kind": "swap",
+      "sprite": "trace-plot-bean-sprout-3|detail-basket",
+      "name": "春天的豆子",
+      "replaces": "season-basket",
+      "talk": [
+        "豆莢鼓鼓的，剝開來，裡面排得好整齊。榕樹下的人一面剝一面聊天，剝到後來，都不知道是誰買的。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g6-summer",
+      "from": "done:ch-g6-eight-ships",
+      "kind": "swap",
+      "sprite": "trace-sour-apples|detail-basket",
+      "name": "夏天的青蘋果",
+      "replaces": "season-basket",
+      "talk": [
+        "酸得臉會皺起來。提姆說，配鹽就不酸了，他一口氣示範了四個。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g7-autumn",
+      "from": "done:ch-g7-our-side-latch",
+      "kind": "swap",
+      "sprite": "trace-pear-peel|detail-basket",
+      "name": "秋天的梨子",
+      "replaces": "season-basket",
+      "talk": [
+        "山上來的梨子，每一顆都用紙包著。賣菜的人說，一顆一顆包的人，一定很喜歡梨子。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-market-g7-winter",
+      "from": "done:ch-g7-bread-still-hot",
+      "kind": "swap",
+      "sprite": "trace-potato-cuttings|detail-basket",
+      "name": "冬天的馬鈴薯",
+      "replaces": "season-basket",
+      "talk": [
+        "長了芽的不能吃，賣菜的人另外放一籃，不收錢，給要種的人拿。籃子空得很快。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-dove-ladle",
+      "from": "done:q3-hole-in-the-roof",
+      "kind": "prop",
+      "sprite": "trace-horn-spoons|detail-wash-basin",
+      "name": "井邊的水瓢",
+      "at": [
+        13,
+        12
+      ],
+      "on": "market-well",
+      "talk": [
+        "井邊的鐵鉤上掛著一支長柄的水瓢，誰渴了誰用。柄上刻著小小的兩個字：「朵芙」。",
+        "提姆說，小孩的嘴巴太小了，喝兩瓢也不算。"
+      ],
+      "art": "water-ladle：木頭長柄水瓢，掛在井邊的鐵鉤上，瓢底還滴著水（1×1 格）"
+    },
+    {
+      "id": "tr-nail-board",
+      "from": "done:q3-hole-in-the-roof",
+      "kind": "prop",
+      "sprite": "detail-nail-box",
+      "name": "用剩的釘子",
+      "at": [
+        11,
+        7
+      ],
+      "room": "long-hall",
+      "talk": [
+        "補屋頂剩下的六根釘子，放在盒子裡。蓋子上寫著：「下次漏水用。」"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-egg-shelf",
+      "from": "done:q5-numbers-on-the-post",
+      "kind": "prop",
+      "sprite": "trace-hen-on-eggs|detail-basket",
+      "name": "放蛋的小木板",
+      "at": [
+        15,
+        5
+      ],
+      "room": "long-hall",
+      "on": "hall-post-c",
+      "talk": [
+        "一塊小木板釘在柱子低低的地方，中間挖了一個圓圓的洞，放蛋不會滾下去。木板旁邊有三根稻草，排得整整齊齊。"
+      ],
+      "art": "egg-shelf：柱子低處的小木板，中間一個淺圓窩，放一顆帶殼雞蛋，旁邊三根排齊的稻草（1×1 格）"
+    },
+    {
+      "id": "tr-patched-roof",
+      "from": "stage:1",
+      "kind": "prop",
+      "sprite": "trace-bunting|detail-air-rack",
+      "name": "長棚的小旗子",
+      "at": [
+        24,
+        17
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "on": "market-hall",
+      "talk": [
+        "布攤剩下的碎布，縫成一面一面的小旗子，從長棚拉到榕樹。有一面是用褲子的口袋縫的，裡面還有一顆釦子。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-timm-stall-1",
+      "from": "stage:1",
+      "kind": "prop",
+      "sprite": "trace-stool|crate",
+      "name": "提姆的凳子",
+      "at": [
+        21,
+        26
+      ],
+      "talk": [
+        "一張凳子，一塊木板，上面放著三個鈴鐺和一條鞋帶。紙條上寫著：「提姆的店。人在跑腿，自己拿，錢放底下。」"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-timm-stall-2",
+      "from": "stage:2",
+      "kind": "swap",
+      "sprite": "trace-plank-table|table",
+      "name": "提姆的桌子",
+      "replaces": "tr-timm-stall-1",
+      "talk": [
+        "凳子換成了桌子。東西多了，有鈴鐺、鞋帶、一把少了一齒的梳子。旁邊多了一個更小的孩子，正在替他跑腿。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-timm-stall-3",
+      "from": "stage:3",
+      "kind": "swap",
+      "sprite": "trace-market-stall|stall",
+      "name": "提姆的攤子",
+      "replaces": "tr-timm-stall-1",
+      "talk": [
+        "桌子有屋頂了，是寶琳不用的那一塊布。提姆現在坐著收錢，坐不到一下子又站起來，說他的腳還沒有習慣。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-new-noodle",
+      "from": "stage:2",
+      "kind": "prop",
+      "sprite": "trace-two-pots|detail-pot-beans",
+      "name": "湯麵鋪的兩個鍋子",
+      "at": [
+        11,
+        30
+      ],
+      "on": "noodle-house",
+      "talk": [
+        "忘了從前那鍋湯怎麼煮，老闆就試了新的。左邊是像從前的，右邊是新的。排隊的人，右邊比較多，他有一點高興，又有一點不高興。"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-far-carter",
+      "from": "stage:2",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "外地的車夫",
+      "at": [
+        29,
+        36
+      ],
+      "talk": [
+        "「我第一次來，本來只要停一下。」他坐在車上啃餅，「這是第三天了。我每次要走，就有人叫我再試吃一種東西。」"
+      ],
+      "art": null
+    },
+    {
+      "id": "tr-banyan-lanterns",
+      "from": "stage:3",
+      "kind": "prop",
+      "sprite": "trace-hanging-lantern-iron|detail-hanging-lamp",
+      "name": "樹上的提燈",
+      "at": [
+        15,
+        21
+      ],
+      "on": "banyan",
+      "talk": [
+        "榕樹的鬚上掛了十幾盞提燈，都是出門的人留下來的。天黑以後回來，拿下自己的那一盞，照著路回家。"
+      ],
+      "art": null
+    }
+  ]
+}

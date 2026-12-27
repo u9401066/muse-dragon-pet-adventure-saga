@@ -6,6 +6,9 @@ import crossroadsInn from './crossroads-inn.json';
 import eastBridge from './east-bridge.json';
 import eastPost from './east-post.json';
 import eveningBell from './evening-bell.json';
+import everlightEastgate from './everlight-eastgate.json';
+import everlightMarket from './everlight-market.json';
+import everlightOldwall from './everlight-oldwall.json';
 import everlightTower from './everlight-tower.json';
 import everlight from './everlight.json';
 import greyford from './greyford.json';
@@ -34,6 +37,9 @@ export const files: readonly unknown[] = [
   eastBridge,
   eastPost,
   eveningBell,
+  everlightEastgate,
+  everlightMarket,
+  everlightOldwall,
   everlightTower,
   everlight,
   greyford,

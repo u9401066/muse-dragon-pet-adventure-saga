@@ -60,6 +60,14 @@ export function gatesOf(zone: Zone, room: string | null): Gate[] {
   ];
 }
 
+/** 從隔壁那張圖走過來，站在哪裡：對面那個出口往裡面一格多，才不會一到就又碰到出口。沒有路接回去就是 null */
+export function arrival(zone: Zone, from: string): [number, number] | null {
+  const back = zone.exits?.find((e) => e.to === from);
+  if (!back) return null;
+  const [dx, dy] = { north: [0, 1], south: [0, -1], west: [1, 0], east: [-1, 0] }[back.dir] as [number, number];
+  return [(back.at[0] + 0.5 + dx) * TILE, (back.at[1] + 0.5 + dy) * TILE];
+}
+
 /** 站在這裡碰不碰得到這個通道。邊緣出口要真的走到邊上，免得一進地圖就冒出按鈕 */
 export function atGate(g: Gate, x: number, y: number): boolean {
   const dx = Math.abs(x - g.x), dy = Math.abs(y - g.y);

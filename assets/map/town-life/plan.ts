@@ -12,6 +12,9 @@ import type { Setting, Trade } from './atlas.ts';
 // 先找有關聯的店面，再退往相鄰的院子。數字是為地圖中不同區位保留的第二選擇。
 const briefs: Record<string, string> = {
   'everlight': 'bread:bakery herb:herb-house lamp:shop-house paper:school',
+  'everlight-market': 'lamp:south-inn dye:cloth-shop clay:pot-shop bread:noodle-house barrel:honey-shop',
+  'everlight-eastgate': 'dye:dye-yard timber:cooperage barrel:cooperage bread:cake-house wool:weaver-house smith:smithy',
+  'everlight-oldwall': 'stone:wall-row-east timber:sweep-house herb:goat-house grain:bean-house clay:odds-shop',
   'millstone': 'grain:mill clay:house-b herb:school',
   'three-lamps-harbor': 'fish:net-house barrel:boat-shed salt:lost-found bread:inn',
   'crossroads-inn': 'smith:smithy bread:inn barrel:stable timber:relay-house lamp:inn',

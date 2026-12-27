@@ -1,0 +1,443 @@
+{
+  "questId": "q3-hole-in-the-roof",
+  "title": "沒有人要補的洞",
+  "curriculum": [
+    "國 Bc-II-2",
+    "社 Cb-II-1",
+    "綜 Bb-II-1"
+  ],
+  "grade": 3,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-market",
+  "giver": "戈登",
+  "note": "長棚的屋頂破了一個洞，每個人都說那一塊板子不是自己的。戈登阿公請你們進去問問看。",
+  "needs": [
+    "done:ch-g3-millstone-wall"
+  ],
+  "cast": {
+    "elder": "戈登",
+    "boy": "提姆",
+    "woman": "寶琳",
+    "man": "漢森"
+  },
+  "beats": [
+    {
+      "object": "gordon",
+      "at": "a01",
+      "until": "b01",
+      "objective": "戈登阿公拿著掃把，一直在掃水，去問問他"
+    },
+    {
+      "object": "roof-bucket",
+      "at": "b01",
+      "until": "c01",
+      "objective": "走進長棚，看看走道中間的木桶"
+    },
+    {
+      "object": "roof-book",
+      "at": "c01",
+      "until": "d01",
+      "objective": "長棚裡有一本板子簿，去翻翻看"
+    },
+    {
+      "object": "market-well",
+      "at": "d01",
+      "objective": "戈登阿公在井邊休息，把找到的事告訴他"
+    }
+  ],
+  "adds": [
+    {
+      "id": "roof-bucket",
+      "kind": "clue",
+      "sprite": "barrel",
+      "name": "接水的木桶",
+      "at": [
+        10,
+        7
+      ],
+      "talk": [
+        "水從很高的屋頂滴下來，咚，咚，咚。桶子旁邊有半塊舊木板。"
+      ],
+      "room": "long-hall",
+      "when": "before"
+    },
+    {
+      "id": "roof-book",
+      "kind": "clue",
+      "sprite": "ledger",
+      "name": "板子簿",
+      "at": [
+        13,
+        8
+      ],
+      "talk": [
+        "一本又厚又重的簿子。一頁寫一塊木板，寫著是誰出的，底下畫了什麼圖。"
+      ],
+      "room": "long-hall"
+    }
+  ],
+  "changes": [
+    {
+      "object": "gordon",
+      "talk": [
+        "今天掃出去的都是灰塵，一滴水也沒有。",
+        "我每次走過那塊板子底下，都會抬頭看一下，叫她一聲。她叫朵芙，不叫「喂，水」。"
+      ]
+    },
+    {
+      "object": "roof-book",
+      "talk": [
+        "第十六塊那一頁多了幾行新的字：「朵芙的板子壞了，大家一起補。用了四十三根釘子。以後再壞，喝過井水的人都要來。」"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "看不見天空的大街",
+    "kind": "place",
+    "text": "臺灣的鹿港從前有一條大街，叫「不見天」。街道窄窄的，店家在街的上面搭起長長的屋頂，從這一家接到那一家。夏天擋太陽，下雨天擋雨，冬天擋很大的北風和風沙，買東西的人不用撐傘。屋頂上開了天窗，讓光照進來。九十多年前，當時的政府說這樣不衛生，又想把路拓寬，就把屋頂都拆掉了。現在走在鹿港的中山路上，抬頭就看得到天空。",
+    "sketch": [
+      "長長的屋頂",
+      "天窗",
+      "兩旁的店",
+      "走道"
+    ],
+    "sources": [
+      "https://tcmb.culture.tw/zh-tw/detail?indexCode=Culture_Place&id=503937",
+      "https://www.ntl.edu.tw/public/Attachment/3111116102396.pdf",
+      "https://taifuten.com/story/%E3%80%90%E5%90%8D%E5%96%AE%E4%B9%8B%E5%BE%8C%E3%80%91%E8%87%BA%E4%B8%AD%E5%B7%9E%E4%B9%8B%E7%BE%8E%E7%9A%84%E7%B4%80%E9%8C%84%E8%A7%80%E9%BB%9E%E2%94%80%E6%9D%BE%E6%9C%AC%E5%85%89%E6%B2%BB",
+      "https://zh.wikipedia.org/zh-hant/%E4%B8%8D%E8%A6%8B%E5%A4%A9%E8%A1%97"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "雨下了一整個早上。買東西的人都擠進長棚裡，只有戈登阿公站在外面，拿著掃把，一直把水往外掃。他掃出去一次，水又自己流回來一次。",
+      "en": "It is raining. Everyone runs into the long hall. Gordon has a broom. He pushes the water out, and it comes back.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "這不是外面的水，是棚子裡面流出來的！我掃了三遍，它流了四遍。",
+      "en": "This water is from inside the hall!",
+      "listen": "water",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "棚子裡怎麼會下雨？上面不是有屋頂嗎？",
+      "en": "Rain in the hall? But it has a roof.",
+      "listen": "roof",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "走道上面破了一個洞。那個屋頂是一塊一塊板子拼起來的，一個人出一塊。誰的壞了，誰就要補。",
+      "en": "There is a hole. Many people made this roof. Everyone gave one board.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "可是我問了一個早上，每個人都跟我說：「那一塊不是我的。」",
+      "en": "I ask everyone. They all say, \"It is not mine.\"",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那就是洞自己的。洞也要有一塊板子吧？",
+      "en": "Then it is the hole's board!",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "你們幫我進去問問。他們一起講話的時候，我只聽得到「不是我」。",
+      "en": "Please go in and ask them for me.",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "長棚裡好多人。走道正中間放著一個木桶，水從很高的屋頂滴下來，咚，咚，咚。桶子旁邊躺著半塊舊木板，是昨天晚上被風吹下來的。",
+      "en": "There is a bucket in the middle. Drip, drip, drip. Next to it is half of an old board.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "每一塊板子底下都有圖喔！你看，雞蛋攤上面畫一顆蛋，布攤上面畫一把剪刀。這樣就知道是誰的。",
+      "en": "Look up! The egg shop has an egg. The cloth shop has scissors.",
+      "listen": "egg",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "narration",
+      "text": "你們蹲下來看那半塊木板。圖是用燒熱的鐵燙上去的，黑黑的，一個圓圈，後面拖著一條長尾巴。尾巴畫到一半，木板就斷了。",
+      "en": "You look at the board. There is a circle with a long tail. Then the board is broken.",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "不要看我！我是賣平底鍋沒錯，可是我的板子在那邊，好好的，上面畫了三個鍋子！",
+      "en": "Not me! I sell pans, but my board is over there!",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我覺得是蝌蚪。可是，誰會來市集賣蝌蚪？",
+      "en": "Is it a baby frog? But who sells baby frogs?",
+      "next": "b05a"
+    },
+    "b05a": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "提姆，你上次也說，你看到一條龍在菜攤賣蘿蔔。",
+      "en": "Tim, you said a dragon sells radishes!",
+      "next": "b05b"
+    },
+    "b05b": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "那是我。我只是站在蘿蔔旁邊，看看而已。",
+      "en": "That was me. I only looked.",
+      "next": "b05c"
+    },
+    "b05c": {
+      "type": "narration",
+      "text": "你們又問了三個攤子。賣繩子的人說是一個套圈，賣鏡子的人說是一面鏡子，修湯匙的人說，那當然是湯匙。每個人看到的，都是自己賣的東西。",
+      "en": "You ask three more people. \"A rope!\" says the rope man. \"A mirror!\" says the mirror woman. They all see the things they sell.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "是蘿蔔。……我肚子餓的時候，看什麼都像蘿蔔。",
+      "en": "It is a radish. I am hungry.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "我們不要用猜的。這麼多塊板子，一定有人把它們寫下來。",
+      "en": "Stop guessing. Somebody wrote this down.",
+      "expr": "determined",
+      "next": "b08"
+    },
+    "b08": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "有啊，有一本板子簿，就放在那邊。平常沒有人看，大家吵架的時候才會去翻。",
+      "en": "Yes. There is a book over there. Go and read it.",
+      "listen": "book",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "板子簿又厚又重，紙都黃了。你跟希爾薇一起把它攤開，從第一頁開始找。第一塊是門口的，再來一塊一塊往裡面數，數到走道中間，剛好是第十六塊。",
+      "en": "The book is big and old. You start from page one. The hole is number sixteen.",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "hand": "page",
+      "title": "長棚的板子簿",
+      "text": "【怎麼數】\n從南邊的門口開始，一塊一塊往裡面數。誰出的板子，就在底下燙上誰的圖。板子壞了，抬頭看圖，誰的圖就找誰來補。\n\n【第十三塊】一隻手，伸出兩根手指頭。\n賣手套的出的。他說一隻手太普通了，要有一點姿勢。鐵太燙，另外三根手指頭還沒畫完，他就跑掉了。\n\n【第十四塊】一顆蛋。\n雞蛋攤出的。夏天太陽太大，晒裂了，補過一次。\n\n【第十五塊】一條魚，旁邊一個鹽罐。\n本來是賣魚乾的人出的。他搬到港口去了，把攤子讓給賣鹽的人，板子也一起讓給他，所以多畫了一個鹽罐。\n\n【第十六塊】一個圓圈，一條長尾巴。\n朵芙出的。這一塊在走道上面，底下沒有攤子，本來沒有人肯出。朵芙說，她沒有攤子，可是她每天都在走道上走來走去，她也站在這個屋頂底下，所以她要出一塊。板子要三十六枚銅幣，她分六次付完。\n\n【第十七塊】一把剪刀。\n布攤出的。剪刀燙反了。他說沒關係，反正大家要把頭仰起來看，也看不出來。\n\n【要記得】\n攤子讓給別人的時候，板子也要一起讓，圖要補畫上去。不然以後壞了，沒有人知道要找誰。",
+      "glossary": [
+        {
+          "word": "讓給",
+          "meaning": "自己不要了，交給別人"
+        },
+        {
+          "word": "仰起來",
+          "meaning": "抬高，臉朝上面"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q3-hole-in-the-roof-p01-1",
+          "level": "retrieve",
+          "prompt": "第十五塊板子為什麼畫了兩個圖？",
+          "choices": [
+            "攤子和板子，都從賣魚乾的人換成賣鹽的人",
+            "賣魚乾的人也賣鹽，所以畫了兩樣東西",
+            "那塊板子晒裂了，補的時候多畫了一個",
+            "兩個人一起出錢，才買得起一塊板子"
+          ],
+          "answer": 0,
+          "explanation": "板子簿上寫著，賣魚乾的人搬走了，「把攤子讓給賣鹽的人，板子也一起讓給他，所以多畫了一個鹽罐」。晒裂了補過一次的，是第十四塊。"
+        },
+        {
+          "id": "q3-hole-in-the-roof-p01-2",
+          "level": "infer",
+          "prompt": "第十六塊壞了，為什麼沒有人承認是自己的？",
+          "choices": [
+            "大家都知道是朵芙的，故意不說",
+            "朵芙沒有把三十六枚銅幣付完",
+            "朵芙沒有攤子，她的板子就沒有人接",
+            "那一塊板子的底下，沒有畫圖"
+          ],
+          "answer": 2,
+          "explanation": "別的板子會跟著攤子，一起讓給下一個人。朵芙「沒有攤子」，她不來了，板子就沒有人接。錢她分六次付完了，圖也畫了。"
+        },
+        {
+          "id": "q3-hole-in-the-roof-p01-3",
+          "level": "infer",
+          "prompt": "朵芙沒有攤子，為什麼還要出一塊板子？",
+          "choices": [
+            "她想把那塊板子賣給賣鹽的人",
+            "她覺得自己每天也用到這個屋頂",
+            "有人規定每個人都要付三十六枚",
+            "她想在走道中間擺一個新的攤子"
+          ],
+          "answer": 1,
+          "explanation": "她說「她也站在這個屋頂底下，所以她要出一塊」。那一塊本來「沒有人肯出」，沒有人逼她。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "朵芙……沒有攤子，每天在走道上走來走去。她到底是做什麼的呢？",
+      "en": "Dove. She had no shop. She walked up and down. What was her job?",
+      "listen": "walked",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "走來走去，還有一個圓圈跟一條尾巴。我知道了，她養了一隻老鼠！",
+      "en": "I know! She had a mouse!",
+      "listen": "mouse",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我問了一圈，沒有人聽過這個名字。可是戈登阿公小時候，就睡在雞蛋籃子旁邊！那就是第十四塊的下面！",
+      "en": "Gordon was a little boy here. He slept next to the eggs!",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "雨停了，太陽出來，井邊的石板乾了一半。戈登阿公坐在那裡休息，掃把靠在膝蓋上。你用手指頭沾了水，在乾的地方畫一個圓圈，再畫一條長長的尾巴。阿公低下頭，看了很久。",
+      "en": "Gordon sits by the well. You draw a circle and a long tail with water. He looks at it for a long time.",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "這是水瓢。……這是一支水瓢呀！走來走去的那個人，是賣水的！",
+      "en": "It is a water spoon! She was the water seller!",
+      "expr": "surprised",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "小孩的嘴巴太小了",
+      "text": "戈登那一年六歲。夏天的長棚熱得像爐子裡面，他躺在雞蛋籃子旁邊，不敢翻身，汗一直流進耳朵裡。\n\n這時候，他會聽到木桶搖晃的聲音，咿呀，咿呀。一個女人挑著兩桶水，從走道的這一頭走到那一頭，手上拿著一支長長的水瓢。\n\n「涼水！一瓢一枚！」\n\n大人給一枚銅幣，喝一瓢。戈登沒有錢，只好把嘴巴閉緊，看著她走過去。她走過去了，又倒退兩步，蹲下來，把水瓢拿到他前面。\n\n「小孩的嘴巴太小了，」她說，「算不出來要收多少，不算。」\n\n那天以後，戈登每天都在等那個聲音。\n\n下雨天沒有人要買水，她還是來。她把空桶子放在漏水的地方，滿了就提出去倒。戈登問她，怎麼不回家睡覺？她指一指頭上。\n\n「那一塊是我的。」她說，「我來看看它有沒有漏。」\n\n戈登從來沒有問過她的名字。大家都喊她「喂，水！」，他也跟著喊。\n\n後來市集挖了一口井。大家都好高興，喝水不用錢了，隊伍排得好長。\n\n「就是這一口。」戈登把手放在井邊的石頭上，「我那天也在排隊，喝了三大碗。到了晚上我才想到，今天沒有聽到桶子的聲音。」",
+      "glossary": [
+        {
+          "word": "水瓢",
+          "meaning": "舀水用的東西，有長長的柄"
+        },
+        {
+          "word": "挑",
+          "meaning": "用肩膀扛著扁擔，兩頭掛東西"
+        }
+      ],
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "大家都沒有說話。提姆看看井，又看看自己的肚子。他今天早上才在這裡喝過水，喝了好多。",
+      "en": "Nobody talks. Tim looks at the well. He drank here this morning.",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "我也喝過這裡的水，我也要出！我沒有板子，可是我有一根釘子，撿到的，是直的！",
+      "en": "I drink this water, too. I have no board, but I have a nail!",
+      "listen": "nail",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "對呀。朵芙沒有攤子，沒有人接她的板子，那就大家接。喝過井水的人，一個人出一根釘子！",
+      "en": "Everyone drinks here. So everyone gives one nail!",
+      "next": "d05a"
+    },
+    "d05a": {
+      "type": "narration",
+      "text": "提姆把這件事說給每一個攤子聽。剛開始大家聽不懂，屋頂破了，跟井有什麼關係？他就從頭說一遍，說到水瓢，說到小孩的嘴巴太小了。說到第三遍，賣繩子的人不等他說完，就開始找釘子。",
+      "en": "Tim tells everyone about Dove and her water. The rope man listens. Then he looks for a nail.",
+      "next": "d05b"
+    },
+    "d05b": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我也喝了十幾年的井水，從來沒有想過，以前的水是有人挑來的。",
+      "en": "I drink from the well every day. I never thought about her.",
+      "next": "d06"
+    },
+    "d06": {
+      "type": "narration",
+      "text": "提姆跑遍了整個市集。寶琳出了一塊新木板，其他的人把釘子放進木盒裡，長的，短的，還有從馬蹄上掉下來的。你也放了一根。停車場的漢森爬上長梯，戈登阿公在下面扶著，小孩都站到長椅後面去。",
+      "en": "Tim runs around the market. Pauline brings a new board. The others bring nails, and you bring one, too. Hansen goes up the ladder.",
+      "next": "d07"
+    },
+    "d07": {
+      "type": "narration",
+      "text": "咚，咚，咚。這一次是釘釘子的聲音。一塊板子用了四十三根釘子，屋頂不漏了。板子底下燙了一支水瓢，柄畫得長長的，旁邊還寫了兩個字：朵芙。",
+      "en": "Bang, bang, bang! There are forty-three nails in one board. Under it, there is a water spoon and a name. Dove.",
+      "next": "d08"
+    },
+    "d08": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "四十三根，我一根一根數的！這下風來一百次，也吹不走了。提姆，你那一根真的是直的！",
+      "en": "Forty-three nails! The wind cannot take it now.",
+      "listen": "wind",
+      "next": "d09"
+    },
+    "d09": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "朵芙……朵芙。這名字很好喊啊。我小時候天天看到她，怎麼就沒有問一聲呢？",
+      "en": "Dove. It is a good name. Why did I never ask her?",
+      "next": "d10"
+    },
+    "d10": {
+      "type": "line",
+      "speaker": "sylvie",
+      "text": "阿公，您現在就可以喊她啊。",
+      "en": "You can say it now, Gordon.",
+      "expr": "gentle",
+      "next": "e01"
+    },
+    "e01": {
+      "type": "ending",
+      "endingId": "forty-three-nails",
+      "title": "大家用四十三根釘子補好朵芙的板子",
+      "entry": "長棚的走道上破了一個洞，每個人都說板子不是自己的。板子簿上寫著，那一塊是朵芙出的。她沒有攤子，天天在走道上賣水。市集有了井，她就沒有再來。戈登阿公喝過她的水，今天才知道她的名字。喝過井水的人一人出一根釘子，把新的板子釘上去了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 15
+        },
+        {
+          "kind": "item",
+          "id": "grove-honey"
+        }
+      ]
+    }
+  }
+}

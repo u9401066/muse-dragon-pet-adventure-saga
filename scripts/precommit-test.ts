@@ -113,7 +113,8 @@ if (contentJson.size > 0) {
 
 // 3) 增量 smoke + edge test
 if (tests.size > 0) {
-  execSync(`bun test ${[...tests].join(' ')}`, { stdio: 'inherit' });
+  // 好幾個人同時用一臺電腦時，走遍全書的檢查會超過預設的 5 秒；放寬等候，檢查的內容不變
+  execSync(`bun test --timeout 120000 ${[...tests].join(' ')}`, { stdio: 'inherit' });
 }
 
 // 4) 只重跑這次有改地圖、任務或痕跡的地區，不寫回資料。

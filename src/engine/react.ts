@@ -14,7 +14,7 @@ const named = (re: RegExp) => (o: Thing) => re.test(o.name);
 
 /** 碰了也不回應的：說明寫著推不動、不要摸，或是沒有點火、結了冰。有反應就和文字打架，有的還會說破線索 */
 export const QUIET: ReadonlySet<string> = new Set(['chime-1', 'chime-7', 'chime-11', 'great-bell', 'guest-hearth', 'fire-altar', 'great-lamp', 'floor-lamp', 'gate-candle', 'lamp-door', 'cellar-window',
-  'lamp-one', 'lamp-two', 'tower-window', 'back-lamp', 'ice-basin']);
+  'lamp-one', 'lamp-two', 'tower-window', 'back-lamp', 'ice-basin', 'quiet-hearth']);
 /** 時間停住的地方，走到第幾階（docs/traces.md）才醒過來；以前什麼都不會動，也沒有聲音 */
 export const WAKES: Readonly<Record<string, number>> = { 'late-pear': 1, greyford: 3 };
 

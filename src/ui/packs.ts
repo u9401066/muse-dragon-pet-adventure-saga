@@ -4,7 +4,7 @@ import type { Pack } from '../content/pack.ts';
 import type { SaveData } from '../save/types.ts';
 import { levelAt, shares } from '../engine/reach.ts';
 import { again } from '../../assets/runtime/steady.ts';
-import { addPack, zones } from './content.ts';
+import { addPack, towns, zones } from './content.ts';
 
 type Source = (id: string) => Promise<Pack>;
 let source: Source | null = null;
@@ -30,11 +30,11 @@ export const roadPacks = (region: string): string[] => (roadTales.some((t) => t.
 export const bankOf = (grade: number): string => `grade-${grade}`;
 /** 照各科程度，現在抽得到哪幾個年級的題 */
 export const nearGrades = (p: Pick<SaveData['progress'], 'subjects'>): number[] => [...new Set(Object.values(p.subjects).flatMap((s) => [...shares(s.reach).map((x) => x.grade), levelAt(s.reach)]))].sort();
-/** 開戰與解咒用的題庫，以及這個地區的劇本 */
-export const zonePacks = (id: string): string[] => { const z = zones.find((e) => e.id === id); return z ? (z.home ? [id] : [id, bankOf(z.grade)]) : []; };
+/** 開戰與解咒用的題庫，以及這個地區的劇本。城區要先有那座城的劇本，才知道霧散了沒 */
+export const zonePacks = (id: string): string[] => { const z = zones.find((e) => e.id === id); return z ? (z.home ? [id] : [...(z.ward ? [z.ward] : []), id, bankOf(z.grade)]) : []; };
 /** 翻開一本存檔前要有的：自己年級、走過的地區、錯題本裡的題目 */
 export function savePacks({ player, progress }: SaveData): string[] {
-  const been = [...zones.filter((z) => progress.story[z.story]).map((z) => z.id), ...questZones.filter((q) => progress.story[q.id]).map((q) => q.zone), ...(player.mapPos ? [player.mapPos.zone] : [])];
+  const been = [...towns.filter((z) => progress.story[z.story]).map((z) => z.id), ...questZones.filter((q) => progress.story[q.id]).map((q) => q.zone), ...(player.mapPos ? [player.mapPos.zone] : [])];
   const grades = [player.grade, ...nearGrades(progress), ...[...progress.wrongBook, ...Object.keys(progress.review)].flatMap((id) => { const g = /(?:-g|^r|^e|^read-[res])([3-7])-/.exec(id)?.[1]; return g ? [Number(g)] : []; })]; // 序章的題是 g0，隨長明城下載，沒有自己的題庫
   const roads = roadTales.filter((t) => progress.story[t.id]).map((t) => roadPack(t.region));
   return [...new Set([...grades.map(bankOf), ...been.flatMap(zonePacks), ...roads])];

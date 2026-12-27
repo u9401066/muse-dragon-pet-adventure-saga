@@ -39,6 +39,9 @@ const cast: Record<string,string> = {
   戴皮帽的人:'hunt', 守牌子的人:'flax',
   康妮:'mona', 伍德:'percy', 卡斯帕:'dugan', 法蘭:'old-courier', 羅莎:'braid-girl', 騎驢子的醫生:'traveller', 木匠:'ewan', 送牛奶的阿嬤:'granny-wa', 桃麗:'tilda',
   芙洛阿嬤:'granny-wa', 羅比:'window-boy', 艾佛:'dugan', 席格:'barlow', 餵雞的小貴:'toby', 蓋文:'ewan', 安妮:'braid-girl', 安琪:'braid-girl', 莎莉:'pena', 迷路的人:'percy', 培恩:'percy', 諾恩:'traveller', 葛萊:'hunt', 奧利:'nida', 鋪路的大鬍子:'bigg', 吉博:'bigg', 洛倫:'flax', 路克:'cobbler', 波莉:'emma', 傑普:'shipwright',
+  // 長明城三個城區的新人物，專屬立牌還沒畫好以前先借這些（docs/npc-list.md）
+  寶琳:'emma', 南恩:'bess', 提姆:'bill', 戈登:'old-fisher', 漢森:'dugan', 柏妮:'apron', 蓓絲:'granny-wa', 尤金:'barlow', 諾兒:'braid-girl',
+  魯夫:'old-courier', 海倫:'marin', 妮爾:'ochre', 裘蒂:'mona', 柏德:'ferryman', 貝蒂:'pena', 傑可:'window-boy',
   伯恩:'barlow', 埃德的新幫手:'dugan', 培登:'dugan', 提默:'danny', 歐利:'danny', 米米:'braid-girl', 皮恩:'old-fisher', 嘉黛:'emma',
   奧拉夫:'dugan', 奈達:'pena', 班吉:'bill', 畢利:'bill', 跳地圖的孩子:'window-boy',
 };

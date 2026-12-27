@@ -558,6 +558,66 @@
         "晚上寫功課，燒到那條線，就要去睡覺。",
         "東門的最後一盞燈，我每天都會晚一點再吹。"
       ]
+    },
+    {
+      "id": "market-not-yet",
+      "kind": "clue",
+      "sprite": "detail-cart",
+      "name": "蓋著布的攤車",
+      "at": [
+        20,
+        34
+      ],
+      "talk": [
+        "攤車上蓋著大布，繩子還沒有解開。賣菜的人靠著車輪打瞌睡，帽子蓋在臉上。",
+        "車上插著一塊木牌，畫著一個太陽，太陽旁邊畫了一把鎖。市集還沒有開。"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "dye-crossing",
+      "kind": "clue",
+      "sprite": "detail-wash-tub",
+      "name": "擋在路上的大染缸",
+      "at": [
+        29,
+        17
+      ],
+      "talk": [
+        "四個人抬著一個大染缸過馬路，抬到一半，停下來換手。藍色的水晃來晃去，灑了一地。",
+        "「等一下！等一下再過！」他們喊，「不然你的腳會變藍色！」"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "stone-barrow",
+      "kind": "clue",
+      "sprite": "cart",
+      "name": "翻倒的石頭車",
+      "at": [
+        2,
+        17
+      ],
+      "talk": [
+        "一車石頭倒在路上，修牆的人蹲在旁邊，一塊一塊撿起來敲一敲，聽聽看有沒有裂。",
+        "「先不要過來，」她說，「石頭還會滾。」"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "market-post",
+      "kind": "clue",
+      "sprite": "detail-post",
+      "name": "指路的木牌",
+      "at": [
+        20,
+        33
+      ],
+      "talk": [
+        "木牌上畫著三個圖。往南是一把菜，往東是一件衣服，往西是一顆高麗菜。",
+        "兩邊都有菜，所以常常有人走錯。守城門的人說，走錯了也沒有關係，兩邊都買得到。"
+      ],
+      "when": "after"
     }
   ],
   "rooms": [
@@ -933,6 +993,33 @@
       "dir": "north",
       "label": "去看看塔前的帳篷",
       "to": "tower-square"
+    },
+    {
+      "at": [
+        19,
+        35
+      ],
+      "dir": "south",
+      "label": "走進南門市集",
+      "to": "everlight-market"
+    },
+    {
+      "at": [
+        30,
+        16
+      ],
+      "dir": "east",
+      "label": "走到東門街",
+      "to": "everlight-eastgate"
+    },
+    {
+      "at": [
+        1,
+        16
+      ],
+      "dir": "west",
+      "label": "走到城根",
+      "to": "everlight-oldwall"
     }
   ],
   "beats": [

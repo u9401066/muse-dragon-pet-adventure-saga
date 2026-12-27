@@ -27,7 +27,7 @@ import { gateOf as skillGate, TREE, type Who } from '../src/engine/skilltree.ts'
 import { apply, BERRY, countOf, stockOf, taipeiDate, type Content, type GameAction, type Result } from '../src/save/actions.ts';
 import { defaultSave, SLOTS, type DragonStage, type SaveData, type Slot, type Subject } from '../src/save/types.ts';
 import '../src/ui/packs-all.ts';
-import { content, cropById, FAR, folkAt, foes, heartFoe, heartOf, itemById, kingdom, lookup, mistOf, places, plotAt, questionsFor, quests, scriptOf, talesOn, zoneById, zones } from '../src/ui/content.ts';
+import { content, cropById, FAR, folkAt, foes, heartFoe, heartOf, itemById, kingdom, lookup, mistOf, places, plotAt, questionsFor, quests, scriptOf, talesOn, towns, zoneById } from '../src/ui/content.ts';
 import { gateOf, rival, stopOf, type Tune } from '../src/ui/flow.ts';
 import { marksIn, realm, stations, waysides } from '../src/ui/realm.ts';
 import { perksIn, teamFor } from '../src/ui/useBattle.ts';
@@ -81,7 +81,7 @@ export type Kid = (typeof KIDS)[number];
  * 路邊故事一開卷就全部打開，孩子不會一口氣走完整個王國，所以分到主線走那一區的那一章，其餘平均分到那一卷的四章。
  */
 export function stopsOf(): Stop[] {
-  const all: Stop[] = [], zoneOf = (s: Stop) => quests.find((q) => q.questId === s.leaf.id)?.zone ?? zones.find((z) => z.story === s.leaf.id)?.id ?? '';
+  const all: Stop[] = [], at = (s: Stop) => quests.find((q) => q.questId === s.leaf.id)?.zone ?? towns.find((z) => z.story === s.leaf.id)?.id ?? '', /** 城區的委託算在那座城 */ zoneOf = (s: Stop) => zoneById(at(s)).ward ?? at(s);
   novel((s) => all.push(s));
   const main = all.filter((s) => s.kind === 'main'), regionOf = (s: Stop) => kingdom.regions.find((r) => r.stops.some((x) => x.name === zoneById(zoneOf(s)).name))?.id;
   const reached = new Set<string>(), after = new Map<Stop, Stop[]>(main.map((m) => [m, []])), late: Stop[] = [];
@@ -479,7 +479,7 @@ export function walkBook(play: Play, kid: Kid, stops: readonly Stop[], tweak: Tw
       const t = script.tale!, g = kingdom.regions.findIndex((r) => r.id === t.region), spot = t.station ? stations.find((x) => x.id === t.station)!.at as Pt : realm().spots.find((x) => x.region === g && x.fork === t.stop! - 1)!.at;
       const hub = gateOf(zoneById(nearest(spot)!)), mist = mistOf(save.progress), from = road && lasts(pathOf(road, spot, mist)) < lasts(pathOf(hub, spot, mist)) ? road : hub;
       stroll(from, spot); road = spot;
-    } else enter(q ? zoneById(q.zone) : zones.find((z) => z.story === id)!);
+    } else enter(q ? zoneById(q.zone) : towns.find((z) => z.story === id)!);
     still = 0;
     for (const e of scenesOf(s)) { if (e.t !== 'read') still = 0; switch (e.t) {
       case 'read': { const sec = (e.zh / ASSUME.speed[which]! + e.sea / ASSUME.sea) * 60; still += sec; ch().plain = Math.max(ch().plain, still); pass(sec, 'read'); break; }

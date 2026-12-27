@@ -43,7 +43,7 @@ export function novel(tell: (s: Stop) => void = () => {}): Volume[] {
       grew = false;
       for (const q of quests) if (q.thread !== 'main' && stateOf(q, p) === 'open') {
         const at = zoneAt(q.zone), z = zones[at]!;
-        sides.push({ volume: z.home ? volume : z.grade, key: z.id, title: z.name, order: z.home ? -1 : TERMS.indexOf(z.term) * 10 + (z.seq ?? 0), leaf: run('side', q.questId, q.title, q.zone, q.nodes, q.beats) }); grew = true;
+        sides.push({ volume: z.home ? volume : z.ward ? q.grade : z.grade, key: z.id, title: z.name, order: z.home ? -1 : TERMS.indexOf(z.term) * 10 + (z.seq ?? 0), leaf: run('side', q.questId, q.title, q.zone, q.nodes, q.beats) }); grew = true;
       }
       if (!apart(p)) for (const t of tales) if (!p.story[t.taleId] && t.grade <= volume && (t.needs ?? []).every(holds)) {
         const g = regions.findIndex((r) => r.id === t.region);
@@ -54,7 +54,7 @@ export function novel(tell: (s: Stop) => void = () => {}): Volume[] {
   const book = parts.map(({ volume, terms }): Volume => {
     if (!p.flags.includes(`volume-${volume}`)) p.flags.push(`volume-${volume}`);
     const file = read<{ title?: string; acts: Record<string, unknown> }>(`narration/g${volume}.json`), acts = Object.keys(file.acts);
-    const where = (id: string) => zones.find((z) => z.story === id || z.id === quests.find((q) => q.questId === id)?.zone)!;
+    const where = (id: string) => zones.find((z) => (z.story === id && !z.ward) || z.id === quests.find((q) => q.questId === id)?.zone)!;
     /** 每一幕算哪一段：序章自己一段；別的幕回到長明城，就跟著前一幕走，一卷的開頭算上學期 */
     const termOf = new Map<string, string>();
     for (const [i, id] of acts.entries()) { const z = where(id); termOf.set(id, !z.home ? z.term : z.story === id ? 'home' : i > 0 && termOf.get(acts[i - 1]!) !== 'home' ? termOf.get(acts[i - 1]!)! : 'first'); }

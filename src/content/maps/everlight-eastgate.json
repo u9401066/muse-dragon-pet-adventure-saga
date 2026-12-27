@@ -1,0 +1,690 @@
+{
+  "id": "everlight-eastgate",
+  "name": "東門街",
+  "grade": 3,
+  "term": "first",
+  "seq": 9,
+  "story": "ch-g0-last-line",
+  "ward": "everlight",
+  "after": "ch-g0-last-line",
+  "epigraph": "閉著眼睛走，聞得到鐵、布和剛出爐的餅",
+  "spawn": [
+    3,
+    21
+  ],
+  "lamp": [
+    10,
+    20
+  ],
+  "exits": [
+    {
+      "at": [
+        0,
+        21
+      ],
+      "dir": "west",
+      "label": "往西，回長明城的大街",
+      "to": "everlight"
+    },
+    {
+      "at": [
+        35,
+        21
+      ],
+      "dir": "east",
+      "label": "走出東門，到城外"
+    }
+  ],
+  "beats": [],
+  "rows": [
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTT=========::=========TTTTTTTT",
+    "TTTTTTTT=========::=========TTTTTTTT",
+    "TTTTTTTT==TTTTTTT::TTTTTTT==TTTTTTTT",
+    "TTTHHHHT==TTTTTTT::TTTTTTT==THHHHTTT",
+    "TTTHHHHT==TTHHHTT::THHHTTT==THHHHTTT",
+    "TTTHHHHT==TTHHHTT::THHHTTT==THHHHTTT",
+    "TT.......:::::::::::::::::::======TT",
+    "TT.......:::::::::::::::::::======TT",
+    "TT.......=.......::.......========TT",
+    "TT.......=TTTTTTT::TTTTTTT========TT",
+    "TTTTTTTT==TTTTTTT::TTTTTTT==TTTTTTTT",
+    "TTTTTTTT==TTTTTTT::TTTTTTT==TTTTTTTT",
+    "TTTTTTTT==TTTTTTT::TTTTTTT==TTTTTTTT",
+    "TTTTTTTT==TTTTTTT::TTTTTTT==TTHHHHHT",
+    "TTTTTTTT==TTTTTTT::TTTTTTT==TTHHHHHT",
+    "TTTTTTTT==THHHTTT::TTHHHTT==TTHHHHHT",
+    "TTTTTTTT==THHHTTT::TTHHHTT==TTHHHHHT",
+    "::::::::==::::::::::::::::==::::::::",
+    "::::::::==::::::::::::::::==::::::::",
+    "TTTTTTTT==.......::.......==TTTTTTTT",
+    "TTTTTTTT==TTTTTTT::TTTTTTT==TTTTTTTT",
+    "TTTTTTTT==TTTTTTT::TTTTTTT==TTTTTTTT",
+    "TTTTTTTT==TTTTTTT::TTTTTTT==TTTTTTTT",
+    "TTTTTTTT==TTT::::::::::TTT==TTTTTTTT",
+    "TTTHHHTT==TTT::::::::::TTT==TTTTTTTT",
+    "TTTHHHTT==TTT::::::::::TTT==THHHHTTT",
+    "TTTHHHTT==TTT::::::::::TTT==THHHHTTT",
+    "TTTHHHTT==TTT::::::::::TTT==THHHHTTT",
+    "TT.......=TTT::::::::::TTT========TT",
+    "TT.......=TTTTTTT::TTTTTTT========TT",
+    "TT.......:::::::::::::::::::======TT",
+    "TTTTTTTT::::::::::::::::::::TTTTTTTT",
+    "TTTTTTTT==TTTTTTT::TTTTTTT==TTTTTTTT",
+    "TTTTTTTT==TTHHHTT::TTHHHTT==TTTTTTTT",
+    "TTTTTTTT==TTHHHTT::TTHHHTT==TTTTTTTT",
+    "TTTTTTTT=========::=========TTTTTTTT",
+    "TTTTTTTT=========::=========TTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT",
+    "TTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTTT"
+  ],
+  "objects": [
+    {
+      "id": "dye-yard",
+      "kind": "building",
+      "sprite": "house",
+      "name": "染坊",
+      "at": [
+        3,
+        7
+      ],
+      "size": [
+        4,
+        3
+      ],
+      "talk": [
+        "院子裡架著高高的竿子，一長條一長條的藍布掛在上面。風一吹，整個院子都在動。",
+        "柏妮說，看手就知道誰在染坊工作。她兩隻手到手腕都是藍的，洗了二十年也沒有白回來。"
+      ]
+    },
+    {
+      "id": "smithy",
+      "kind": "building",
+      "sprite": "smithy",
+      "name": "奧拉夫的打鐵鋪",
+      "at": [
+        29,
+        7
+      ],
+      "size": [
+        4,
+        3
+      ],
+      "talk": [
+        "門裡面有一條白線，寫著：「沒有戴罩子的人，請站在線外。」牆上還掛著一塊布：「閒人不可生火。」",
+        "叮，叮叮，咚。聲音從早上響到傍晚，隔壁的嬰兒聽慣了，太安靜反而會哭。"
+      ]
+    },
+    {
+      "id": "cooperage",
+      "kind": "building",
+      "sprite": "house",
+      "name": "桶匠的院子",
+      "at": [
+        29,
+        29
+      ],
+      "size": [
+        4,
+        3
+      ],
+      "talk": [
+        "彎彎的木片靠著牆晾乾，還沒有變成桶子。最大的那個桶已經箍好了，裡面坐著一隻貓。"
+      ]
+    },
+    {
+      "id": "stacked-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "四層屋",
+      "at": [
+        3,
+        28
+      ],
+      "size": [
+        3,
+        4
+      ],
+      "talk": [
+        "一間屋子疊著一間屋子，一共四層，住了四戶。外面的樓梯彎來彎去，走到最上面，要經過每一家的門口。",
+        "所以住在最上面的人，每天都知道三家人今天晚上吃什麼。"
+      ],
+      "door": {
+        "at": [
+          4,
+          31
+        ],
+        "to": "stair-room",
+        "label": "走進四層屋"
+      }
+    },
+    {
+      "id": "cake-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "蓓絲的餅鋪",
+      "at": [
+        11,
+        19
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "窗戶開著，餅的香味一直跑出來。門上寫著：「香味不收錢。站太久的，請買一個。」"
+      ]
+    },
+    {
+      "id": "cobbler-shop",
+      "kind": "building",
+      "sprite": "house",
+      "name": "補鞋鋪",
+      "at": [
+        21,
+        19
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "門口吊著一隻大靴子，比小孩還高。鳥在裡面做了窩，尤金說，今年不補那一隻。"
+      ]
+    },
+    {
+      "id": "east-gatehouse",
+      "kind": "building",
+      "sprite": "castle-ivy",
+      "name": "東門城樓",
+      "at": [
+        30,
+        17
+      ],
+      "size": [
+        5,
+        4
+      ],
+      "talk": [
+        "城樓上爬滿了藤，春天綠，秋天紅，只有爸爸和掃地的人分得出哪一扇窗戶藏在後面。",
+        "每天早上，送牛奶的車、送信的馬、去上工的人，都從這裡經過。站在旁邊看一會兒，就會跟著想出門。"
+      ]
+    },
+    {
+      "id": "weaver-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "織布人家",
+      "at": [
+        20,
+        8
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "門裡面傳出喀、喀、喀的聲音。停一下，就是線斷了；停很久，就是午餐時間到了。"
+      ]
+    },
+    {
+      "id": "comb-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "梳子店",
+      "at": [
+        12,
+        8
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "窗臺上擺著一排木梳。最大的那一把寫著：「梳馬用，梳爸爸也可以。」"
+      ]
+    },
+    {
+      "id": "milk-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "羊奶人家",
+      "at": [
+        12,
+        37
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "門口的木架上放著五個空罐子，每個罐子的繩結都不一樣。送奶的人不看門牌，看繩結。"
+      ]
+    },
+    {
+      "id": "button-house",
+      "kind": "building",
+      "sprite": "house",
+      "name": "釦子店",
+      "at": [
+        21,
+        37
+      ],
+      "size": [
+        3,
+        2
+      ],
+      "talk": [
+        "門板上釘著各種釦子當招牌，太陽一照就亮晶晶的。喜鵲來偷過兩次，所以現在下面多釘了一塊木板給牠站。"
+      ]
+    },
+    {
+      "id": "olaf",
+      "kind": "npc",
+      "sprite": "olaf",
+      "name": "奧拉夫",
+      "at": [
+        31,
+        11
+      ],
+      "talk": [
+        "站那邊，對，線的外面。……咦，我的夾子呢？剛才還在手上。",
+        "黑的鐵最會騙人，看起來不紅，其實燙得很。在我這裡，什麼都先當它是燙的。"
+      ]
+    },
+    {
+      "id": "nelda",
+      "kind": "npc",
+      "sprite": "wash-nelda",
+      "name": "奈達",
+      "at": [
+        16,
+        30
+      ],
+      "talk": [
+        "讓一讓，讓一讓！床單是乾淨的，你的手不是。……好啦，不是在罵你。",
+        "整條街誰家昨天吃了什麼，我看圍兜兜就知道。奧拉夫家都是洋蔥。"
+      ]
+    },
+    {
+      "id": "bernie",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "柏妮",
+      "at": [
+        6,
+        11
+      ],
+      "talk": [
+        "布從染缸裡拿出來是綠的，碰到風才慢慢變藍。每一次我都看，看了二十年，還是覺得好看。",
+        "不要摸，還沒乾！……來不及了。沒關係，那根手指頭會藍三天。"
+      ]
+    },
+    {
+      "id": "bess-gran",
+      "kind": "npc",
+      "sprite": "elder",
+      "name": "蓓絲",
+      "at": [
+        12,
+        23
+      ],
+      "talk": [
+        "我的餅從小吃到老，一個都沒有剩。你問我好不好吃？你看我的肚子就知道。",
+        "早上第一爐留給上工的人，第二爐留給小孩，第三爐留給說「我吃過了」的人。"
+      ]
+    },
+    {
+      "id": "eugene",
+      "kind": "npc",
+      "sprite": "man",
+      "name": "尤金",
+      "at": [
+        23,
+        23
+      ],
+      "talk": [
+        "鞋子會說話。鞋跟先磨破的人走路快，鞋尖先磨破的人愛踢石頭。你踢石頭，對不對？",
+        "補一隻收一隻的錢。有人兩隻都破了，只付得起一隻，我就兩隻各補一半。"
+      ],
+      "shop": "east-street"
+    },
+    {
+      "id": "noel",
+      "kind": "npc",
+      "sprite": "girl",
+      "name": "諾兒",
+      "at": [
+        20,
+        29
+      ],
+      "talk": [
+        "我住四層屋的第三層。樓上的人走路咚咚咚，樓下的人就拿掃帚頂天花板。我們家在中間，兩邊都聽得到。",
+        "這條街我閉著眼睛也走得回家。左轉聞到餅，右轉聞到染缸，聞到鐵味就是走太遠了。"
+      ],
+      "path": [
+        [
+          20,
+          32
+        ],
+        [
+          15,
+          32
+        ]
+      ]
+    },
+    {
+      "id": "lane-well",
+      "kind": "clue",
+      "sprite": "well",
+      "name": "巷子裡的井",
+      "at": [
+        18,
+        29
+      ],
+      "talk": [
+        "井欄的石頭被繩子磨出六道溝。等水的時候大家就聊天，所以裝一桶水，有時候要花一個上午。"
+      ]
+    },
+    {
+      "id": "dye-vat",
+      "kind": "clue",
+      "sprite": "detail-wash-tub",
+      "name": "染缸",
+      "at": [
+        4,
+        11
+      ],
+      "talk": [
+        "大木桶裝著深藍色的水，聞起來像放太久的菜。桶邊掛著一根攪布的長棍，下半截是藍的。"
+      ]
+    },
+    {
+      "id": "dye-lines",
+      "kind": "clue",
+      "sprite": "trace-dyed-yarn",
+      "name": "晾著的藍線",
+      "at": [
+        3,
+        12
+      ],
+      "talk": [
+        "一束一束的線，從最淺的藍排到最深的藍。柏妮說，下缸一次是淺的，下缸八次才會變成晚上的顏色。"
+      ]
+    },
+    {
+      "id": "dye-rack",
+      "kind": "clue",
+      "sprite": "detail-yard-rack",
+      "name": "晾布的高架",
+      "at": [
+        5,
+        13
+      ],
+      "size": [
+        1,
+        1
+      ],
+      "talk": [
+        "長長的布從架子上垂下來，剛好可以躲一個人。底下露出兩隻小孩的腳，不要說出來。"
+      ]
+    },
+    {
+      "id": "road-anvil",
+      "kind": "clue",
+      "sprite": "anvil",
+      "name": "路砧",
+      "at": [
+        30,
+        13
+      ],
+      "talk": [
+        "奧拉夫放在門外的舊砧，誰都可以用。中間打得凹下去了，剛好可以放一顆蛋。"
+      ],
+      "forge": true
+    },
+    {
+      "id": "smith-goods",
+      "kind": "clue",
+      "sprite": "detail-nail-box",
+      "name": "剛打好的鉤子",
+      "at": [
+        33,
+        12
+      ],
+      "talk": [
+        "一整盒鉤子，彎的地方還留著錘子印。旁邊寫著：「已經涼了。還是問一下再摸。」"
+      ]
+    },
+    {
+      "id": "hoops",
+      "kind": "clue",
+      "sprite": "barrel",
+      "name": "還沒箍好的桶子",
+      "at": [
+        29,
+        33
+      ],
+      "talk": [
+        "木片圍成一圈，用繩子暫時綁著，等鐵圈打好。輕輕推一下，整個桶都在晃，趕快把手收回來。"
+      ]
+    },
+    {
+      "id": "cooper-bench",
+      "kind": "clue",
+      "sprite": "detail-shed-bench",
+      "name": "桶匠的長工作檯",
+      "at": [
+        32,
+        33
+      ],
+      "talk": [
+        "檯子上捲著一堆刨花，又薄又長，拿起來可以當頭髮戴。桶匠的孩子戴了一整個早上。"
+      ]
+    },
+    {
+      "id": "stair-line",
+      "kind": "clue",
+      "sprite": "trace-laundry-line",
+      "name": "晒衣繩",
+      "at": [
+        3,
+        33
+      ],
+      "talk": [
+        "繩子從樓梯拉到對面的窗戶。襪子有大有小，最小的那一雙只有手指頭長，掛在正中間。"
+      ]
+    },
+    {
+      "id": "stair-line-b",
+      "kind": "clue",
+      "sprite": "detail-river-cloth",
+      "name": "床單",
+      "at": [
+        6,
+        33
+      ],
+      "talk": [
+        "剛洗好的床單，滴著水。奈達在邊邊縫了一小段紅線，紅線是她洗的，沒有紅線的不是她洗的，丟了不要來找她。"
+      ]
+    },
+    {
+      "id": "lane-lamp",
+      "kind": "clue",
+      "sprite": "lamp-lit",
+      "name": "巷口的街燈",
+      "at": [
+        10,
+        23
+      ],
+      "talk": [
+        "爸爸每天傍晚從這一盞開始點，一盞一盞點到城門。燈柱上有一塊特別亮的地方，是他扶梯子的位置。"
+      ]
+    },
+    {
+      "id": "lane-bench",
+      "kind": "clue",
+      "sprite": "detail-door-bench",
+      "name": "井邊的長凳",
+      "at": [
+        14,
+        28
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "talk": [
+        "凳子上有兩個凹下去的地方，中間隔著一個人的距離。那兩個老阿嬤每天坐在這裡，吵了三十年，一天也沒有缺席。"
+      ]
+    },
+    {
+      "id": "lane-pots",
+      "kind": "clue",
+      "sprite": "detail-window-pot",
+      "name": "窗邊的花盆",
+      "at": [
+        24,
+        12
+      ],
+      "talk": [
+        "盆子是破掉的茶壺，種著薄荷。壺嘴剛好可以把多的水流出來。"
+      ]
+    },
+    {
+      "id": "big-boot",
+      "kind": "clue",
+      "sprite": "detail-spare-boots",
+      "name": "等人來拿的鞋",
+      "at": [
+        20,
+        23
+      ],
+      "talk": [
+        "一排補好的鞋，鞋帶都打了蝴蝶結。有一雙放很久了，尤金每個月還是把灰擦掉一次。"
+      ]
+    }
+  ],
+  "rooms": [
+    {
+      "id": "stair-room",
+      "name": "四層屋的樓下",
+      "rows": [
+        "WWWWWWWWWWWW",
+        "WWWWWWWWWWWW",
+        "W__________W",
+        "W__________W",
+        "W__________W",
+        "W__________W",
+        "W__________W",
+        "W__________W",
+        "W__________W",
+        "WWWWWWDWWWWW"
+      ],
+      "spawn": [
+        6,
+        8
+      ],
+      "door": [
+        6,
+        9
+      ],
+      "objects": [
+        {
+          "id": "stair-oven",
+          "kind": "clue",
+          "sprite": "hearth",
+          "name": "四家共用的爐子",
+          "at": [
+            5,
+            2
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "talk": [
+            "四戶人家輪流用一個爐子。牆上畫著四個鍋子，今天輪到誰，就把木夾子夾在誰的鍋子上。"
+          ]
+        },
+        {
+          "id": "stair-bed",
+          "kind": "clue",
+          "sprite": "bed",
+          "name": "樓梯底下的小床",
+          "at": [
+            1,
+            3
+          ],
+          "size": [
+            1,
+            2
+          ],
+          "talk": [
+            "誰家的小孩發燒了，就睡在這裡，離爐子近，四家的大人下樓都會看一眼。"
+          ]
+        },
+        {
+          "id": "stair-table",
+          "kind": "clue",
+          "sprite": "table",
+          "name": "長桌",
+          "at": [
+            7,
+            5
+          ],
+          "size": [
+            2,
+            1
+          ],
+          "talk": [
+            "桌子是兩張拼起來的，一張高一點，一張矮一點，矮的那張墊了四塊餅乾一樣的木片。"
+          ]
+        },
+        {
+          "id": "stair-steps",
+          "kind": "clue",
+          "sprite": "ladder",
+          "name": "往樓上的梯子",
+          "at": [
+            10,
+            2
+          ],
+          "talk": [
+            "第一層一格一格都掃得很乾淨，第二層放著三雙鞋，第三層有一個洋娃娃。第四層太高了，看不見。"
+          ]
+        },
+        {
+          "id": "stair-hooks",
+          "kind": "clue",
+          "sprite": "trace-hat-hooks",
+          "name": "四根掛鉤",
+          "at": [
+            3,
+            2
+          ],
+          "talk": [
+            "四根鉤子，四種帽子。有一根鉤子特別低，是給諾兒掛的。她長高了，還是不准人家把它往上移。"
+          ]
+        },
+        {
+          "id": "stair-basket",
+          "kind": "clue",
+          "sprite": "detail-basket",
+          "name": "公用的籃子",
+          "at": [
+            9,
+            7
+          ],
+          "talk": [
+            "誰家東西煮多了，就放在籃子裡，誰要誰拿。今天有半顆高麗菜、兩個餅，還有一張字條：「謝謝你的醬，罐子我洗了。」"
+          ]
+        }
+      ]
+    }
+  ]
+}

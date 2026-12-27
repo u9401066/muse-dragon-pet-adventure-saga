@@ -1,0 +1,544 @@
+{
+  "questId": "q4-borrowed-embers",
+  "title": "借來的火",
+  "curriculum": [
+    "社 Cb-II-1",
+    "綜 Cb-II-1",
+    "國 Ac-II-3"
+  ],
+  "grade": 4,
+  "thread": "daily",
+  "status": "published",
+  "zone": "everlight-oldwall",
+  "giver": "貝蒂",
+  "note": "貝蒂和傑可搬進城根的空屋，家裡還沒有火。妮爾說，這裡的火都是跟鄰居借的，而且她把誰跟誰借過，全部寫在本子裡。",
+  "needs": [
+    "done:ch-g4-eighth-well"
+  ],
+  "cast": {
+    "woman": "貝蒂",
+    "boy": "傑可",
+    "girl": "妮爾",
+    "clerk": "裘蒂",
+    "shipwright": "海倫",
+    "elder": "魯夫",
+    "man": "柏德"
+  },
+  "solo": true,
+  "beats": [
+    {
+      "object": "new-neighbor",
+      "at": "a01",
+      "until": "b01",
+      "objective": "有人搬進了那間關著窗的屋子，去打個招呼"
+    },
+    {
+      "object": "quiet-hearth",
+      "at": "b01",
+      "until": "c01",
+      "objective": "走進屋子，看看那個冷掉的爐子"
+    },
+    {
+      "object": "nil",
+      "at": "c01",
+      "until": "d01",
+      "objective": "妮爾的本子裡寫了誰跟誰借過火，請她拿出來看"
+    },
+    {
+      "object": "jodie",
+      "at": "d01",
+      "until": "e01",
+      "objective": "黑罐子在裘蒂的舊貨鋪，去看看"
+    },
+    {
+      "object": "quiet-hearth",
+      "at": "e01",
+      "objective": "大家都到那間屋子去了，趕快跟上"
+    }
+  ],
+  "adds": [
+    {
+      "id": "new-neighbor",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "貝蒂",
+      "at": [
+        22,
+        28
+      ],
+      "talk": [
+        "車子上的東西不多，最大的是那個鍋子。等有了火，它就有用了。"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "new-boy",
+      "kind": "npc",
+      "sprite": "boy",
+      "name": "傑可",
+      "at": [
+        23,
+        29
+      ],
+      "talk": [
+        "我在數煙囪。別人家的都有煙，我們家的沒有。"
+      ],
+      "when": "before"
+    },
+    {
+      "id": "moving-cart",
+      "kind": "clue",
+      "sprite": "detail-smith-cart",
+      "name": "搬家的小車",
+      "at": [
+        17,
+        28
+      ],
+      "talk": [
+        "車上有兩條棉被、一個鍋子，還有一雙小孩的靴子。靴子裡塞滿了襪子，這樣就不用多帶一個袋子。"
+      ],
+      "size": [
+        2,
+        1
+      ],
+      "when": "before"
+    },
+    {
+      "id": "betty-home",
+      "kind": "npc",
+      "sprite": "woman",
+      "name": "貝蒂",
+      "at": [
+        7,
+        4
+      ],
+      "talk": [
+        "來，坐。湯還要一下子。那張小凳子有點矮，可是攪湯剛剛好。"
+      ],
+      "when": "after",
+      "room": "quiet-room"
+    },
+    {
+      "id": "jacko-home",
+      "kind": "npc",
+      "sprite": "boy",
+      "name": "傑可",
+      "at": [
+        4,
+        4
+      ],
+      "talk": [
+        "你看，地板這裡凹下去一點，是梅西站出來的。媽媽煮湯也站這裡，我站在後面，負責聞。",
+        "昨天養羊的那一家火熄了，是來跟我們借的！是我開的門！"
+      ],
+      "when": "after",
+      "room": "quiet-room"
+    }
+  ],
+  "changes": [
+    {
+      "object": "quiet-house",
+      "talk": [
+        "窗板打開了，窗臺上晒著兩雙靴子，一大一小。煙囪在冒煙。",
+        "門口放著一個黑罐子，洗得很乾淨，蓋子斜斜地蓋著。誰家要借火，請大人來敲門。"
+      ]
+    },
+    {
+      "object": "quiet-hearth",
+      "talk": [
+        "爐子裡燒著小小的火，鍋子裡有蘿蔔。左邊牆上那一隻黑黑的手還在，貝蒂掃地的時候，特別繞過去沒有擦。"
+      ]
+    },
+    {
+      "object": "quiet-table",
+      "talk": [
+        "桌面上有刀痕、杯子的圓印，還有一塊新的墨水漬。傑可說那是他的，跟別人的放在一起，看不太出來。"
+      ]
+    },
+    {
+      "object": "quiet-bed",
+      "talk": [
+        "床墊鋪開了，上面有兩條棉被。小的那一條，邊邊縫了一艘小船。"
+      ]
+    },
+    {
+      "object": "quiet-shelf",
+      "talk": [
+        "架子上有兩個碗、兩個杯子，湯鍋剛好放在最大的那一圈印子上。"
+      ]
+    },
+    {
+      "object": "quiet-window",
+      "talk": [
+        "草帽還掛在窗邊。貝蒂說，說不定人家哪一天會回來拿。"
+      ]
+    },
+    {
+      "object": "nil",
+      "talk": [
+        "我的本子要換新的了，因為又多了一家在冒煙。",
+        "那一格我塗得太用力，下面那一頁也黑了。沒關係，下一頁剛好是羊。"
+      ]
+    },
+    {
+      "object": "jodie",
+      "talk": [
+        "黑罐子不在這裡了，它回家了。你看架子上那一圈沒有灰塵的地方，就是它坐的位子。",
+        "我現在每一個罐子，都會先看看蓋子裡面。"
+      ]
+    }
+  ],
+  "remark": {
+    "title": "搬新家，先帶火進門",
+    "kind": "life",
+    "text": "臺灣有些人搬新家的時候，會準備一個小火爐，叫做「烘爐」，裡面放木炭，希望這個家越來越旺，像火一樣一直接下去。從前很多人用它煮飯、燒水，現在用的人越來越少了。要特別小心：燒木炭會產生一氧化碳，那種氣體看不見，也聞不到，吸多了會死掉。所以燒著的炭只能放在屋子外面通風的地方，不可以拿進屋裡，把窗戶打開也不行。要是覺得頭痛、想吐，馬上到外面去，找大人打 119。用火的事，一定要交給大人。",
+    "sketch": [
+      "烘爐",
+      "木炭",
+      "在外面點",
+      "大人來拿"
+    ],
+    "sources": [
+      "https://kmweb.moa.gov.tw/redirect_files.php?id=160822",
+      "https://dovoha.ccu.edu.tw/p/405-1159-72833,c208.php?Lang=zh-tw",
+      "https://www.cdc.gov/carbon-monoxide/about/index.html",
+      "https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Carbon-Monoxide-Information-Center/Charcoal",
+      "https://udn.com/news/story/7323/9239368",
+      "https://health.udn.com/health/story/6008/5965823",
+      "https://www.mohw.gov.tw/fp-16-28818-1.html"
+    ]
+  },
+  "nodes": {
+    "a01": {
+      "type": "narration",
+      "text": "城根有一間屋子，窗板關了好幾年。今天下午，門口停了一輛小車，車上有兩條棉被、一個鍋子，還有一個坐在鍋子旁邊的男孩。男孩抱著膝蓋，一直看著屋頂上的煙囪。",
+      "en": "For years, nobody lived in this house. Today, there was a cart at the door. A boy was sitting next to a pot, and he was looking at the chimney.",
+      "next": "a02"
+    },
+    "a02": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我們今天搬進來。我以前補船帆，現在來城裡縫帳篷。這是傑可，他有點冷。",
+      "en": "We moved in today. I made sails before. Now I make tents. This is Jacko, and he is cold.",
+      "listen": "tents",
+      "next": "a03"
+    },
+    "a03": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "媽媽，別人家的煙囪都有煙，我們家的沒有。",
+      "en": "Mom, every chimney has smoke. Ours has none.",
+      "listen": "smoke",
+      "next": "a04"
+    },
+    "a04": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "我們有木柴，可是點火的東西在路上淋溼了。天黑以前，總要想個辦法。",
+      "en": "We have wood, but our fire box got wet in the rain. We must find fire before dark.",
+      "next": "a05"
+    },
+    "a05": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "隔壁就有火呀。我聞到了，是煮蘿蔔湯的火。",
+      "en": "There is a fire next door. I can smell soup on it!",
+      "next": "a06"
+    },
+    "a06": {
+      "type": "narration",
+      "text": "妮爾從屋簷底下跑過來，懷裡抱著一本小簿子，鼻子上沾著煙灰。她看看貝蒂，看看傑可，又看看煙囪，嘴巴張得好大，好像等這一天等了很久。",
+      "en": "Nil ran over with a little notebook. She looked at Betty, at Jacko, and at the chimney. Her mouth was wide open.",
+      "next": "a07"
+    },
+    "a07": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "有人搬進來了！真的有人搬進來了！在城根，火不用買，都是跟鄰居借的！",
+      "en": "Somebody moved in! You do not buy fire here. You borrow it!",
+      "listen": "borrow",
+      "next": "a08"
+    },
+    "a08": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "不過要先看看爐子有沒有裂開，煙囪有沒有塞住。走，我帶你們去！",
+      "en": "But first, we must look at your stove. Come on!",
+      "next": "b01"
+    },
+    "b01": {
+      "type": "narration",
+      "text": "屋子裡很暗，可是沒有蜘蛛網，因為鄰居輪流來掃。爐子是用石頭砌的，左邊的牆上有一塊黑黑的疤，形狀像一隻張開的手。爐子前面的地板凹下去一點，剛好是一個人站的地方。",
+      "en": "It was dark in the house, but it was clean. On the wall by the stove, there was a black mark. It looked like an open hand.",
+      "next": "b02"
+    },
+    "b02": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "有人在這裡站過，站了好久好久。……那個人的腳，比媽媽的小。",
+      "en": "Somebody stood here for years. The feet were smaller than yours, Mom.",
+      "next": "b03"
+    },
+    "b03": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "牆上這塊黑的是怎麼弄的？好像有人拿很燙的鍋子，在這裡靠過。",
+      "en": "How did this black mark get here?",
+      "listen": "mark",
+      "next": "b04"
+    },
+    "b04": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "不知道，我每次都只掃到門口。從我會寫字開始，這間屋子在我的本子上就是空的，煙囪一次也沒有冒過煙。",
+      "en": "I don't know. This chimney never had any smoke. I wrote it all down.",
+      "next": "b05"
+    },
+    "b05": {
+      "type": "line",
+      "speaker": "man",
+      "text": "我是掃煙囪的柏德。你們家的煙囪，我剛剛爬上去看過了，很通。裡面有一隻鳥，我跟牠說這裡要住人了，牠就飛走了。",
+      "en": "I looked in the chimney. It's clean. There was a bird, but it left.",
+      "next": "b06"
+    },
+    "b06": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "那，借人家的火，要還什麼嗎？我現在只有一包鹽。",
+      "en": "So what do we give back for the fire? I only have some salt.",
+      "next": "b07"
+    },
+    "b07": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "不用還！……應該不用還吧？等一下，我好像寫過，有一個東西大家都忘了還。",
+      "en": "Nothing! Well, wait. I think there is something. Nobody ever gave it back.",
+      "next": "c01"
+    },
+    "c01": {
+      "type": "narration",
+      "text": "妮爾把本子攤開在地上。前面幾頁畫滿了煙囪，有煙的塗黑，沒有煙的空著。最後幾頁寫了好多字，是她一家一家去問來的。她說，她只是想知道，城根的火，第一個是誰家的。",
+      "en": "Nil opened her notebook. There was a chimney on every page. At the end, there was a lot of writing. She asked every house one question: Where did your fire come from?",
+      "next": "p01"
+    },
+    "p01": {
+      "type": "passage",
+      "hand": "page",
+      "title": "你家的火是跟誰借的",
+      "text": "【掃煙囪的柏德】\n前年冬天，煙囪掉下來一個鳥窩，把火蓋熄了。我去跟種菜的魯夫借，用他的湯鍋裝回來。鍋子還沒有洗，所以那天的火有一點蘿蔔味。\n\n【舊貨鋪的裘蒂】\n城根的人裡面，我搬來得最晚。修牆的海倫給了我一鍋火，裝在一個有蓋子的黑罐子裡。罐子還放在我的架子上，海倫說不是她的，叫我先收著。\n\n【種菜的魯夫】\n大雨那一年，水從牆縫一直流進來，一個晚上，整條街的爐子都熄了，只有一家沒有熄。我提著湯鍋去借，前面已經排了一個人。\n\n【修牆的海倫】\n排在魯夫前面的就是我！雖然全身都溼了，可是我跑得比他快。開門的人個子很小，爐子左邊的牆上，有一隻黑黑的手。她說那是她搬來的第一天，把燙的鍋子靠在牆上，燻出來的。她把一個黑罐子塞給我，說裝火一定要有蓋子，不然走到家，就只剩下煙。\n\n【我自己寫的】\n問到這裡，就問不下去了。大家都說「那一家」、「那一家」，可是沒有人記得，那一家的人叫什麼名字。我一直問名字，回到家才想到，我忘了問是哪一間屋子。",
+      "glossary": [
+        {
+          "word": "牆縫",
+          "meaning": "牆壁上細細長長的洞"
+        },
+        {
+          "word": "燻",
+          "meaning": "被煙弄黑"
+        }
+      ],
+      "questions": [
+        {
+          "id": "q4-borrowed-embers-p01-1",
+          "level": "retrieve",
+          "prompt": "柏德家的火，為什麼會熄掉？",
+          "choices": [
+            "大雨從牆縫流進爐子裡",
+            "魯夫的湯灑出來，澆熄了火",
+            "鳥窩掉下來，把火蓋住了",
+            "罐子沒有蓋子，走到家只剩煙"
+          ],
+          "answer": 2,
+          "explanation": "柏德說：「煙囪掉下來一個鳥窩，把火蓋熄了。」雨水流進來，是大雨那一年，整條街的爐子都熄掉的原因。"
+        },
+        {
+          "id": "q4-borrowed-embers-p01-2",
+          "level": "infer",
+          "prompt": "大雨那一年，只有一家的火沒有熄。那一家是哪一間屋子？",
+          "choices": [
+            "貝蒂和傑可今天搬進來的屋子",
+            "掃煙囪的柏德現在住的屋子",
+            "裘蒂賣舊東西的舊貨鋪",
+            "修牆的海倫自己的家"
+          ],
+          "answer": 0,
+          "explanation": "海倫說那一家「爐子左邊的牆上，有一隻黑黑的手」。你們剛才在貝蒂的新家裡，看過一樣的黑疤。"
+        },
+        {
+          "id": "q4-borrowed-embers-p01-3",
+          "level": "infer",
+          "prompt": "裘蒂架子上的黑罐子，本來是誰的？",
+          "choices": [
+            "修牆的海倫，她拿來裝石灰",
+            "種菜的魯夫，他拿來裝湯",
+            "裘蒂自己，她收來要賣的",
+            "大雨那年，借火給大家的那個人"
+          ],
+          "answer": 3,
+          "explanation": "海倫說，開門的人「把一個黑罐子塞給我」，後來海倫又用它裝火給裘蒂。魯夫和柏德裝火用的，都是魯夫的湯鍋。"
+        },
+        {
+          "id": "q4-borrowed-embers-p01-4",
+          "level": "infer",
+          "prompt": "貝蒂要是去跟柏德借火，那鍋火最早是從哪裡來的？",
+          "choices": [
+            "從修牆的海倫家來的",
+            "還是從貝蒂家的這個爐子來的",
+            "從煙囪上的鳥窩來的",
+            "從裘蒂的舊貨鋪來的"
+          ],
+          "answer": 1,
+          "explanation": "柏德的火是跟魯夫借的，魯夫的火是大雨那年跟「那一家」借的，那一家就是貝蒂現在的家。"
+        }
+      ],
+      "next": "c02"
+    },
+    "c02": {
+      "type": "line",
+      "speaker": "girl",
+      "text": "左邊的牆上，有一隻黑黑的手……我們剛剛才看過！",
+      "en": "A black hand on the wall! We just saw it!",
+      "next": "c03"
+    },
+    "c03": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "那是我們家！那一家就是我們家！",
+      "en": "That's our house! It's our house!",
+      "next": "c04"
+    },
+    "c04": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "等一下。所以，大家的火都是你們家的，現在你們家要去跟大家借你們家的火？",
+      "en": "Wait. All their fire came from your house. And now you want to borrow it back?",
+      "next": "o01"
+    },
+    "o01": {
+      "type": "order",
+      "prompt": "城根的火走了好幾家，今天又要走回去。照先後排好。",
+      "items": [
+        "大雨那天晚上，那一家的爐子沒有熄",
+        "海倫拿著黑罐子，裝了一鍋火回家",
+        "裘蒂搬來，海倫把火分給她",
+        "貝蒂搬進屋子，還沒有火"
+      ],
+      "hint": "誰先有火，才能分給別人。裘蒂說她搬來得最晚，那是在貝蒂來以前",
+      "explanation": "火先在那間屋子裡，海倫借走了，再分給後來搬來的裘蒂。最後，貝蒂搬進了火出發的那間屋子。",
+      "next": "d01"
+    },
+    "d01": {
+      "type": "narration",
+      "text": "裘蒂把黑罐子從架子上拿下來。罐子很重，外面燻得又黑又亮，蓋子是鐵做的。她說，每次有人問多少錢，她都說不賣。雖然想不起來是誰的，可是她知道，這是跟人家借的。",
+      "en": "Jodie took the black pot down. It was heavy, and the lid was iron. \"People want to buy it,\" she said, \"but I always say no. It isn't mine.\"",
+      "next": "d02"
+    },
+    "d02": {
+      "type": "line",
+      "speaker": "clerk",
+      "text": "我天天擦，擦得多亮啊，都可以照出我的……咦，蓋子裡面有字！我從來沒有擦過裡面！",
+      "en": "I clean it every day. But wait! There is writing inside the lid! I never looked there!",
+      "listen": "inside",
+      "next": "d03"
+    },
+    "d03": {
+      "type": "narration",
+      "text": "蓋子裡面的字，被煙燻得幾乎看不見了。你把蓋子斜斜地拿著，讓光從旁邊照過去，一筆一筆才慢慢清楚。上面寫著：「梅西家的，用完要還。」",
+      "en": "The words were almost black. You held the lid to the light, and then you could read them. \"This is Maisie's. Please give it back.\"",
+      "next": "d04"
+    },
+    "d04": {
+      "type": "line",
+      "speaker": "clerk",
+      "text": "梅西！對，是梅西！她個子好小，攪湯的時候都要站在凳子上。",
+      "en": "Maisie! Yes, that was her name! She was so small. She stood on a stool to make soup.",
+      "listen": "stool",
+      "next": "d05"
+    },
+    "d05": {
+      "type": "line",
+      "speaker": "clerk",
+      "text": "……人家寫得這麼清楚，要還。我們一個也沒有還。",
+      "en": "She wrote it so clearly. And we never gave it back.",
+      "next": "t01"
+    },
+    "t01": {
+      "type": "tale",
+      "title": "一鍋火走回家",
+      "text": "天快黑了。海倫從自己家的爐子裡，夾出五塊燒得紅紅的炭，放進黑罐子，蓋上蓋子。她戴著厚厚的手套，走在巷子正中間。\n\n「小孩離我三步。」她說，「我跌倒沒關係，不可以有人在我前面。」\n\n這條巷子，平常走一下子就到了，今天走了好久，因為每經過一家，門就會打開一次。\n\n魯夫拿出一把乾草。「點火要用這個。」他說，「我晒了三天，本來是要給羊的。」\n\n裘蒂抱著一張小凳子。她說這張凳子的腳太短，放在店裡一直沒有人要，現在她才想起來，是梅西搬走那天留下來的。\n\n柏德什麼都沒有拿。他先跑進屋子，把窗板推開一條縫，再把頭伸進煙囪裡看。「燒炭的時候，窗戶一定要開！」他的聲音從煙囪裡傳出來，嗡嗡的，「還有，沒有鳥！」\n\n海倫一面走，一面說梅西的事。\n\n「她女兒生了小孩，住在南邊，要她去幫忙。那天大家都來送她。她走到巷口，又走回來，說爐子裡的火還旺，不要浪費，叫我們回家拿鍋子。」\n\n「大家又借了一次？」妮爾問。\n\n「一人一鍋，借到爐子空了，她才鎖門。」\n\n傑可想了一下。「那她自己呢？她到了南邊，爐子是冷的，怎麼辦？」\n\n海倫停下來，看著手上的罐子。\n\n「她會去敲隔壁的門吧。」她說，「說不定，還順便替人家煮一鍋湯。」",
+      "glossary": [
+        {
+          "word": "炭",
+          "meaning": "木頭燒過以後，黑黑的，還可以再燒"
+        },
+        {
+          "word": "旺",
+          "meaning": "火燒得很大"
+        }
+      ],
+      "next": "e01"
+    },
+    "e01": {
+      "type": "narration",
+      "text": "海倫蹲在爐子前面，把炭倒在乾草上，輕輕地吹。先是一點煙，再來是一點紅，然後啪的一聲，整個屋子都亮了。傑可站在三步外面，脖子伸得好長，腳一步也沒有往前。",
+      "en": "Helen put the fire on the dry grass, and she blew. First there was smoke. Then the whole room was bright. Jacko stood three steps back and watched.",
+      "next": "e02"
+    },
+    "e02": {
+      "type": "line",
+      "speaker": "boy",
+      "text": "冒煙了！我們家冒煙了！妮爾，妳快去外面看，快去畫！",
+      "en": "There is smoke! Nil, go outside and look! Draw it!",
+      "next": "e03"
+    },
+    "e03": {
+      "type": "narration",
+      "text": "妮爾跑到外面，抬頭看了一下，趕快把本子翻開，找到空了好多年的那一格。她塗得太用力，炭筆啪一聲斷成兩截，她就用斷掉的那一截繼續塗。",
+      "en": "Nil ran out and looked up. Then she found the empty chimney in her book and made it black. She pressed too hard, and her pencil broke.",
+      "next": "e04"
+    },
+    "e04": {
+      "type": "line",
+      "speaker": "woman",
+      "text": "罐子我洗乾淨了，放在門口。蓋子裡的字，我照著描了一遍，後面多加了一句。",
+      "en": "I washed the pot. I wrote her words again, and I added some more.",
+      "listen": "washed",
+      "next": "e05"
+    },
+    "e05": {
+      "type": "narration",
+      "text": "你把蓋子翻過來。「梅西家的，用完要還。」後面多了一行新的字：「還了。誰家的火熄了，再來拿。」",
+      "en": "You turned the lid over. There was a new line. \"We gave it back. Is your fire out? Come and take it.\"",
+      "next": "e06"
+    },
+    "e06": {
+      "type": "line",
+      "speaker": "elder",
+      "text": "羊在咬我的褲子。我的乾草給你們了，牠還沒有吃飯。我要先回去了。",
+      "en": "The goat is eating my pants. You have its dinner. I must go home.",
+      "next": "e07"
+    },
+    "e07": {
+      "type": "line",
+      "speaker": "dragon",
+      "text": "以後大家都要來這裡借火。……那你們要天天煮湯喔。借火的人，肚子都會餓。",
+      "en": "Everyone will come here now. So please make soup every day. People get hungry.",
+      "next": "e08"
+    },
+    "e08": {
+      "type": "ending",
+      "endingId": "lid-name",
+      "title": "梅西的黑罐子回到她的爐子旁邊",
+      "entry": "貝蒂和傑可搬進空屋，要跟鄰居借火。妮爾問過每一家的火是從哪裡來的，一家一家往回找，最早的那一鍋，就是從這間屋子拿出去的。裘蒂的黑罐子蓋子裡寫著：「梅西家的，用完要還。」大雨那年，只有她家的火沒有熄。今天海倫把火送回來，罐子也還了。",
+      "rewards": [
+        {
+          "kind": "coins",
+          "amount": 20
+        },
+        {
+          "kind": "item",
+          "id": "soup-jar"
+        }
+      ]
+    }
+  }
+}
