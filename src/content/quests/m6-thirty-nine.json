@@ -406,8 +406,8 @@
     "d06": {
       "type": "line",
       "speaker": "cyrus",
-      "text": "門外面，還有二十一個。……好了，我說完了。都城裡一萬多個人，那一夜都活著。你坐在我的椅子上，聽了一整個下午。你告訴我，哪一個人做錯了？",
-      "en": "Twenty-one are still out there. But all the people in the city lived. You have sat in my chair all afternoon. Tell me, which of us did wrong?",
+      "text": "門外面，還有二十一個。……好了，我說完了。全國一萬多個人，那一夜都活著。你坐在我的椅子上，聽了一整個下午。你告訴我，哪一個人做錯了？",
+      "en": "Twenty-one are still out there. But everyone else in the kingdom lived. You have sat in my chair all afternoon. Tell me, which of us did wrong?",
       "next": "d07"
     },
     "d07": {
